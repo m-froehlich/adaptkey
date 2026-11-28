@@ -1,7 +1,8 @@
 # AdaptKey — Plan: Sprachpaket-Basis-Hinweis (dynamisch, de-referenziert über Kern-Verfahren)
 
-**Status: IMPLEMENTED (2026-11-28, §588, v1.3.34/634) — NOT yet device-confirmed (ausstehend:
-der dezente Zeilen-Hinweis auf allen Pack-Zeilen inklusive built-in-Englisch, der
+**Status: IMPLEMENTED (2026-11-28, §588 + §589-Geräte-Call, v1.3.34/634) — NOT yet
+device-confirmed in voller Breite (die Zeilen-Anordnung kam als „fast perfekt" mit einem
+Nachjustierungs-Call zurück, der in §589 im selben Release gelandet ist; ausstehend: der
 Frischinstallations-Toast auf einem Basis-Pack, Deutsch und die built-in-Zeile ohne Label).
 Umgearbeitet im zweiten Nutzer-Loop: die harte Score-Schwelle (12/13, ursprünglicher Entwurf) ist
 verworfen — die Einstufung leitet sich dynamisch aus dem Qualitäts-Ledger ab: ein Pack bekommt den
@@ -222,12 +223,16 @@ Referenz — die Meldungs-Botschaft wird automatisch strenger, ohne Code-Änderu
 ### 3.5 Der dezente Zeilen-Hinweis (beschlossen, dritter Loop)
 
 - **Beschlossen (Nutzer, 2026-11-28):** die Paketzeile selbst trägt den Hinweis — nicht nur der
-  Toast nach der Installation. In der Statuszeile steht zwischen Zustand (links) und
-  Verfügbarkeit (rechts) das kurze lokalisierte Label (`d602_pack_base_label`) **in dezenter
-  Signalfarbe** (gedämpfte Amber/Bronze-Textfarbe, `pack_base_label` — bewusst KEINE Vollfläche:
-  die Amber-Vollfläche bleibt das „Update pending"-Signal aus `space-update-marker.md`, D-594;
-  hier nur Text). Sichtbar genau dann, wenn `coreMissing` nicht leer ist — datengetrieben, mit
-  en über `BUNDLED_ENGLISH_CORE_MISSING` auch in der built-in-Zeile, nie für de.
+  Toast nach der Installation. Das kurze lokalisierte Label (`d602_pack_base_label`) steht als
+  **farbiger Suffix in der Verfügbarkeitsansicht**: `v56 · Q12 (Basis)` — ein TextView, dessen
+  Verfügbarkeitstext die normale Farbe behält, während das eingeklammerte Wort die gedämpfte
+  Bronze-Amber-Textfarbe (`pack_base_label`, light `#B26B00` / night `#E8B45A`) per
+  `ForegroundColorSpan` bekommt. **Geräte-Call (§589):** die ursprüngliche Platzierung zwischen
+  den beiden Spalten las „Basis v3 · Q12" lesen — die Einstufung gruppiert besser mit dem
+  Q-Wert, den sie erklärt. Bewusst NUR Textfarbe, keine Vollfläche: die Amber-Vollfläche bleibt
+  das „Update pending"-Signal aus `space-update-marker.md` (D-594). Sichtbar genau dann, wenn
+  `coreMissing` nicht leer ist — datengetrieben, mit en über `BUNDLED_ENGLISH_CORE_MISSING` auch
+  in der built-in-Zeile, nie für de.
 
 Bewusst nicht (D-600): kein Score-Schwellwert, kein `QualityTier`-Enum, kein
 `BASE_QUALITY_MAX_SCORE` (der erste Plan-Entwurf — gestrichen durch den Nutzer-Call).

@@ -9,6 +9,9 @@ import android.graphics.Typeface
 import android.net.Uri
 import android.os.Bundle
 import android.provider.DocumentsContract
+import android.text.Spannable
+import android.text.SpannableStringBuilder
+import android.text.style.ForegroundColorSpan
 import android.view.View
 import android.widget.Button
 import android.widget.LinearLayout
@@ -191,11 +194,15 @@ class LanguagePacksActivity : SettingsScreenActivity() {
      * pack, straight from the catalog, shown for every catalog language regardless of install
      * state) on the right. [rightText] null drops the right column (English's row).
      *
-     * D-600: [baseLabel] non-null renders the dezent base-quality label between the two - the
-     * localized short word in the muted amber [R.color.pack_base_label] text colour, deliberately
-     * a coloured TEXT, never a full fill (the amber full fill stays the space-update-marker's own
-     * "update pending" signal, D-594). The caller decides from the catalog's coreMissing data
-     * whether the label belongs; this helper only renders.
+     * D-600: [baseLabel] non-null renders the dezent base-quality rating as a coloured SUFFIX of
+     * the availability view itself - `v56 · Q12 (Basis)`, one TextView whose availability text
+     * keeps the plain colour while the parenthesized localized short word takes the muted
+     * bronze-amber [R.color.pack_base_label] via a [ForegroundColorSpan]. Device call (2026-11-28,
+     * §589): the original placement between the two columns read "Basis v3 · Q12", and the rating
+     * groups better with the Q value it explains. Deliberately a coloured TEXT, never a full fill
+     * (the amber full fill stays the space-update-marker's own "update pending" signal, D-594).
+     * The caller decides from the catalog's coreMissing data whether the label belongs; this
+     * helper only renders.
      */
     private fun buildStatusRow(leftText: String, rightText: String?, baseLabel: String? = null): View {
         val row = LinearLayout(this).apply {
@@ -209,19 +216,27 @@ class LanguagePacksActivity : SettingsScreenActivity() {
             text = leftText
             layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
         })
-        if (baseLabel != null) {
+        if (rightText != null || baseLabel != null) {
             row.addView(TextView(this).apply {
-                text = baseLabel
-                setTextColor(ContextCompat.getColor(this@LanguagePacksActivity, R.color.pack_base_label))
-                layoutParams = LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.WRAP_CONTENT,
-                    LinearLayout.LayoutParams.WRAP_CONTENT
-                ).apply { marginEnd = dp(8) }
-            })
-        }
-        if (rightText != null) {
-            row.addView(TextView(this).apply {
-                text = rightText
+                val styled = SpannableStringBuilder()
+                if (rightText != null) {
+                    styled.append(rightText)
+                }
+                if (baseLabel != null) {
+                    val start = styled.length
+                    styled.append(" (")
+                    styled.append(baseLabel)
+                    styled.append(")")
+                    styled.setSpan(
+                        ForegroundColorSpan(
+                            ContextCompat.getColor(this@LanguagePacksActivity, R.color.pack_base_label)
+                        ),
+                        start,
+                        styled.length,
+                        Spannable.SPAN_EXCLUSIVE_EXCLUSIVE
+                    )
+                }
+                text = styled
                 layoutParams = LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.WRAP_CONTENT,
                     LinearLayout.LayoutParams.WRAP_CONTENT

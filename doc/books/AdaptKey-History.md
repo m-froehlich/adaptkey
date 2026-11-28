@@ -27790,3 +27790,20 @@ including the en constant), full suite 2,042 green through the Android Studio JB
 so no pack and no reseed bump (M8-pin n/a). Remaining: the device round - the base label on pack
 rows including built-in English, the fresh-install toast on a base pack, German and the built-in
 row showing no label.
+
+
+## §589 - D-601 device call: the base label groups with the Q value - "v3 · Q12 (Basis)" instead of "Basis v3 · Q12" (rides the same 1.3.34/634 release, no bump - D-386 precedent)
+
+The device round on the 1.3.34 APK came back "fast perfekt" with one call: the dezent base label
+sat between the status line and the availability view and read "Basis v3 · Q12" - the user wants
+the rating grouped with the Q value it explains: `v3 · Q12 (Basis)`. `buildStatusRow` now renders
+the label as a coloured suffix of the availability view itself: one TextView built from a
+`SpannableStringBuilder`, the availability text in the plain colour, then " (Basis)" - the
+parenthesized localized short word - spanned with `ForegroundColorSpan(pack_base_label)`, so the
+muted bronze-amber survives while the parentheses do the grouping. The separate label TextView
+(and its spacer margin) is gone; the caller contract (pass `baseLabel` exactly when coreMissing is
+non-empty, English via its constant, never German) is unchanged. The D-594 amber-full-fill
+boundary stays untouched. No version bump: 1.3.34/634 is committed but not yet pushed, so the fix
+rides the same release (D-386 precedent). UI-only, imports gained Spannable/SpannableStringBuilder/
+ForegroundColorSpan. Plan 3.5 and the D-601 Progress entry reworded to the final arrangement;
+suite re-run green, APK rebuilt.
