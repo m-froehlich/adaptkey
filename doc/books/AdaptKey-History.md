@@ -27578,3 +27578,144 @@ gone, D-401 cursor control back. Progress D-593..D-596 resolved as device-confir
 beyond the reported cycle (night-mode contrast read, chevrons/pending-dot on amber, D-334 suppression
 display, landscape fallback) were not individually called out - they stay ordinary device-feedback
 items, nothing blocking.
+
+## §585 - D-597: the language-pack quality ledger lands - append-only measure classes in
+`dictionaries/quality_ledger.tsv`, the `quality_score.py` checker, and compiled-in start scores for
+all 31 packs pinned by `PackQualityLedgerTest` (code round, 1.3.31/631; no dictionary data change,
+so no pack and no reseed bump - M8-pin n/a)
+
+Origin: user idea (2026-11-28, plan `pack-quality-indicator.md`). The settings screen shows only an
+install state; how much curated work a pack carries is invisible, while the 31 packs differ wildly
+(de/en carry the full dictionary-quality cycles, the D-450 batch carries the full pipeline chain,
+nothing carries a colloquial register yet). The indicator is a **monotonically growing integer over
+an improvement ledger**, not a percentage - every increment stands for one concrete, named measure
+class, so improving the blueprint never pushes the other packs' numbers down.
+
+Mechanics: `dictionaries/quality_ledger.tsv` - one row per measure class (id Q01..Q16, fixed
+weight, title, source D-numbers, doc pointer), one column per packed language plus the bundled
+"en"; a pack's score is the sum of the weights of every class marked "x" in its column.
+Append-only by rule: rows and "x" marks are only ever added, weights are never re-weighted (higher-
+value follow-up work gets a NEW row - the accumulation-stage pattern), so monotonicity is
+structural. Two booking rules keep the numbers honest: initial-build content does NOT book (only
+post-build sharpening does - hence the pipeline packs' built-in bare-noun check books nothing while
+el/en's real D-444 retrofits do), and the procedure counts, not the yield (ms's source-limited
+Wortfamilien still book Q03/Q04; ties between differently-improved packs are accepted by design).
+`dictionaries/quality_score.py` prints and `--check`s the table; `PackQualityLedgerTest` pins every
+`LanguagePackCatalog.Entry.quality` to exactly its ledger column sum, so ledger and catalog can
+only move together (the same-commit bump discipline is the M8 family's new member). The "en" column
+is deliberately NOT pinned - English has no catalog entry, its score lives only in the ledger.
+
+The retrofit surface: `Entry` gained `quality: Int` (KDoc explains the compilation model - same as
+`version`, a compiled-in hint of the *available* pack, never fed into the update-available
+predicate, installed-pack score deliberately deferred with the archive-side version.txt extension,
+plan §3.7). Start scores from the archaeology over all 31 Entry comment blocks + the two quality
+plans: **de 23** (Q01/Q02/Q03/Q04/Q06/Q07/Q09/Q13/Q14), **en 18** (Q01/Q02/Q05/Q08/Q09/Q10/Q14,
+ledger-only), **el 16** (Q01/Q03/Q04/Q05/Q06 - the D-444 retrofit round shows), **pt 13**
+(Q03/Q06/Q13/Q15/Q16 - verbs-only paradigms booked as the narrower Q16, plural generator Q15),
+**12** for the twenty-six remaining pipeline packs (fr/es/it/nl/pl/tr + the whole D-450 batch +
+uz: Q03/Q04/Q06/Q13), **11** for az/ru/sr/uk (Q03/Q04/Q06 - no hints.tsv or built reform-conform
+like az, nothing to book). The archaeology corrected the plan's own draft estimate: the D-450
+round applied the complete pipeline chain to every one of its 17 languages (fallback-sourced ones
+included), so the "one-shot packs at 1-3" expectation was wrong and the plan's §3.4/§3.6 tables now
+carry the real numbers.
+
+The ledger also absorbed M12's residual work per the user's explicit call: the per-class procedure
+documentation (what a "-" needs before it can become an "x") landed as Guide section 7c - the
+booking rules plus sixteen per-class procedure write-ups with review/gate discipline and reference
+rounds; `dictionary-quality-next-level.md`'s M12 was re-scoped accordingly to the booking audit
+(its own sessions predate the ledger: M1/D-581 booked retroactively as Q09 de+en, M2/D-582 is pure
+harness process and deliberately books nothing, M3-M11 must book when they run). The ledger's
+columns are now the blueprint roll-out tracker: "what is missing in language X" is a column read.
+
+Tests: `PackQualityLedgerTest` (assumeTrue-guarded like the other repo-tree readers) +
+`LanguagePackCatalogTest` green through the Android Studio JBR; `quality_score.py --check` clean
+(16 classes, 32 columns). `versionCode` 630 -> 631, `versionName` "1.3.30" -> "1.3.31". Next in
+this plan: D-598 (the row display: endonym + localized name, two-column status line, built-in line
+for English) and D-599 (the 32-locale status strings).
+
+## §586 - D-598 (+ D-599): the language-pack rows show localized names, versions and the quality
+indicator - endonym + localized name with a "so similar"-dedup (190-pair snapshot), two-part status
+line (install state + version left, `v<available> · Q<quality>` right-aligned), English's built-in
+line alongside its kept disabled button, and the status strings reworked onto version placeholders
+across all 32 locales (code round, 1.3.32/632; UI-only, device check pending)
+
+D-598. New `settings/LanguagePackRowLabels.kt` - the rows' pure text formats as a plain unit-
+testable object (the `LanguagePackCatalog` pattern; the activity stays instrumented-test-only):
+`headingText` renders `endonym (localized name)` with the localized name from the platform's own
+CLDR data (`Locale.forLanguageTag(code).getDisplayLanguage(uiLocale)` - offline, no new data);
+`statusFor` returns the left status line as a (string resource, format args) pair - built-in /
+not installed / `Installed: <v>` / `Update available: <installed> -> <catalog>`; `availabilityText`
+is the language-neutral right half `v<version> · Q<quality>` from the catalog entry (plain
+interpolation, deliberately no locale formatting and no 32-locale string). `LanguagePacksActivity`
+renders the status line as a two-part horizontal row (left weight 1, right trailing), the heading
+through the helper, and English's row keeps its permanently disabled button (user call: it carries
+the row's visual structure; the "built-in" status line rides alongside it - the doubled information
+is accepted). The D-334-suppressed case simply reports `updateAvailable = false`, so the row falls
+back to `Installed: <v>` while the right side stays at the catalog's availability view. Update info
+lives on the LEFT per the user call; the availability column is constant for every catalog
+language regardless of install state.
+
+Two lessons landed mid-round. First: `Language` has a `UNKNOWN("??", "?")` classifier sentinel -
+the snapshot initially swept it in (32 phantom `->??` pairs); it never gets a row and the snapshot
+now walks the screen's languages (31 catalog entries + English) only. Second: the "own UI locale
+must suppress" assumption is NOT a CLDR identity - the JVM answers "Bahasa Indonesia" with
+"Indonesia", so `headingText` suppresses by rule (`displayLocale.language == pack language`), not
+by comparing words; same reasoning for any other wording drift.
+
+The "so similar it stops informing" rule (user call: "English (Englisch)" must never show):
+normalize both names (lowercase, NFD, strip combining marks, letters only), then suppress on exact
+equality, a shared prefix of >= 5 letters, or Damerau-Levenshtein similarity >= 0.7 - borderline
+pairs keep the parenthesis (shown beats suppressed; "Polski (Polnisch)" stays, while
+"Nederlands"/"Niederländisch" lands at distance 4/14 = 0.714 and suppresses, exactly the intended
+reading for quasi-identical names). `LanguagePackRowLabelsTest` pins the full suppression matrix:
+190 pairs over 32 screen languages x 32 maintained UI locales, established on the round's own JBR
+and re-reviewed on any diff, never re-pinned blind. Documented toolchain caveat in the test's KDoc:
+the desktop JVM lacks CLDR translations for some maintained UI locales (tl/fil/...) and falls back
+to the English name there, which suppresses a few pairs Android's fuller CLDR will likely render
+as a parenthesis - cosmetic either way, the pin documents the toolchain's behavior.
+
+D-599 (pulled forward in the same round). The values-only placeholder strings broke
+`UiLocaleConsistencyTest` immediately - the locale parity guard ("placeholders differ from
+English") is exactly the right watcher, so the 32-locale rework rode this round instead of waiting:
+`d280_status_installed` = "<installed>: %1$d" and `d280_status_update_available` = "<update>: %1$d
+→ %2$d" in every locale, each derived from that locale's own established wording (the update line
+drops the old "installed -" prefix and capitalizes the sentence start per language; fr keeps its
+typographic space before the colon; ru/uk keep the em-dash style's vocabulary as a plain sentence).
+`d280_status_not_installed` and `d280_builtin` untouched.
+
+Tests: `LanguagePackRowLabelsTest` (6: snapshot, gag/mandatory pairs, headings, status shapes,
+availability, similarity) green; full suite 2,040 green (2,033 + 1 D-597 ledger pin + 6) through
+the Android Studio JBR. `versionCode` 631 -> 632, `versionName` "1.3.31" -> "1.3.32". UI-only, no
+dictionary data change, so no pack and no reseed bump (M8-pin n/a). Plan `pack-quality-
+indicator.md` closes D-597/D-598/D-599; the remaining §5.2 step is the device check of the three
+row states (not installed / installed / update available) at the next device round.
+
+## §587 - D-598 device feedback lands: the built-in English row shows its bundled version + quality
+too - `v4 · Q18` from BUNDLED_DICTIONARY_VERSION + the new BUNDLED_ENGLISH_QUALITY (the ledger en
+column sum, now pinned), 1.3.33/633 (code round; UI-only, built-in row re-check pending)
+
+The device round on 1.3.32 came back "fast perfekt" - the three row states, the localized-name
+parentheticals (including the suppressed gag pairs) and the right-aligned availability column
+confirmed live. One call: the built-in English row must show its version AND its quality like every
+pack row ("beides müsste trotzdem verfügbar sein, mindestens aber der Q-Wert") - the plan's §4.5
+"bundled version deliberately not shown" reading is overruled by exactly this feedback.
+
+Both numbers exist for English; they only needed surfacing. Version:
+`DictionaryLoader.BUNDLED_DICTIONARY_VERSION` (4) - the bundled asset content counter, now public
+with its KDoc extended (it is English's only content-version number; its bump discipline is
+unchanged: every EN-asset change forces it AND the bundled reseed in the same commit, M8 pin).
+Quality: new `LanguagePackCatalog.BUNDLED_ENGLISH_QUALITY = 18` - the `en` column sum of the ledger,
+pinned by a new `PackQualityLedgerTest` case so an EN booking that forgets the constant fails like
+a missed catalog bump would (the constant replaces the "en deliberately not pinned" stance - it has
+a consumer now). The built-in row renders the same `availabilityText(4, 18)` shape as every pack
+row: `v4 · Q18`. The disabled button and the "built-in" line stay untouched; the version is
+information, not an update offer - English ships inside the APK.
+
+Tests: +1 (`D-598 the bundled English quality constant equals the ledger en column sum`), full
+suite 2,041 green through the Android Studio JBR. `versionCode` 632 -> 633, `versionName`
+"1.3.32" -> "1.3.33". UI-only, no dictionary data change, so no pack and no reseed bump (M8-pin
+n/a). Remaining: re-check the built-in row at the device.
+
+Device re-check confirmed 2026-11-28 ("Ja, perfekt") - the topic is closed: `pack-quality-
+indicator.md` moved to done with its status header closed, and AdaptKey-Progress gained the
+D-597/D-598/D-599 resolved entries.

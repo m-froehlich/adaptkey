@@ -35,8 +35,18 @@ object LanguagePackCatalog {
      *           `versionCode`/`versionName` - a language pack can be revised (or not) independently of any
      *           given app release, and this project's own workflow already bumps *something* on every round
      *           regardless, so a manual per-pack counter is simplest.
+     * @property quality D-597: this pack's quality indicator - the sum of the weights of every measure
+     *           class booked for this language in `dictionaries/quality_ledger.tsv` (append-only
+     *           improvement ledger; see that file's header and the language-contribution guide's own
+     *           "Quality ledger" section for the rules). Same compilation model as [version]: a
+     *           compiled-in hint of the *available* pack, bumped in the same commit as the version
+     *           whenever a ledger booking lands, and pinned by `PackQualityLedgerTest` to exactly the
+     *           ledger's column sums so the two can never drift apart. Deliberately NOT the installed
+     *           pack's score (nothing displays that; see the plan's §3.7 for the deferred archive-side
+     *           extension) and deliberately never fed into the update-available predicate - an update
+     *           decision stays purely version-based.
      */
-    data class Entry(val language: Language, val downloadUrl: String, val version: Int)
+    data class Entry(val language: Language, val downloadUrl: String, val version: Int, val quality: Int)
     
     /** All available language packs, in display order. */
     val ENTRIES: List<Entry> = listOf(
@@ -551,7 +561,8 @@ object LanguagePackCatalog {
             // links cleared. Catalog 52 -> 54 covers both rebuilds. D-581: the markup-artefact sweep
             // (nbsp rank 21/75, entity fragments, the 333 non-typable rows, typeability + denylist
             // gate checks) - pack 54 -> 55, pushed this time as part of the round (D-580 lesson).
-            version = 55
+            version = 55,
+            quality = 23
         ),
         Entry(
             Language.GREEK,
@@ -684,7 +695,8 @@ object LanguagePackCatalog {
             //
             // `dictionaries/el/version.txt` 6 -> 7, pack rebuilt and verified byte-identical after unzip,
             // `LanguagePackCatalog` version 6 -> 7. Data-only; no Kotlin touched.
-            version = 7
+            version = 7,
+            quality = 16
         ),
         Entry(
             Language.FRENCH,
@@ -800,7 +812,8 @@ object LanguagePackCatalog {
             // `LanguagePackCatalog` version 2 -> 3. Data-only; no Kotlin touched.
             // D-497-followup (§519, v1.2.78): a â / e é,è,ê,ë / i î,ï / u ù,û variants (the old one-hint workaround hints on t/w/y/z/k stay - deliberate duplication) - dictionaries/fr/version.txt 3 -> 4, this Entry 3 -> 4.
             // D-513 (Alt-Belegungs-Reform section 7.5): hints.tsv rewritten as a union-merge delta - the stale German-derived symbols (b=* c=÷ d=° l=~/ñ m=- n=+ v=/, fr w=è) dropped, every language's own letters kept verbatim. version.txt 4 -> 5, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 4 -> 5.
-            version = 5
+            version = 5,
+            quality = 12
         ),
         Entry(
             Language.SPANISH,
@@ -934,7 +947,8 @@ object LanguagePackCatalog {
             // `dictionaries/es/version.txt` 2 -> 3, pack rebuilt and verified byte-identical after unzip,
             // `LanguagePackCatalog` version 2 -> 3. Data-only; no Kotlin touched.
             // D-513 (Alt-Belegungs-Reform section 7.5): hints.tsv rewritten as a union-merge delta - the stale German-derived symbols (b=* c=÷ d=° l=~/ñ m=- n=+ v=/, fr w=è) dropped, every language's own letters kept verbatim. version.txt 3 -> 4, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 3 -> 4.
-            version = 4
+            version = 4,
+            quality = 12
         ),
         Entry(
             Language.PORTUGUESE,
@@ -1059,7 +1073,8 @@ object LanguagePackCatalog {
             // `LanguagePackCatalog` version 2 -> 3. Data-only; no Kotlin touched.
             // D-497-followup (§519, v1.2.78): a á,ã,â,à / e é,ê / o ó,õ,ô variants (corner glyphs of a/o now lead with á/ó) - dictionaries/pt/version.txt 3 -> 4, this Entry 3 -> 4.
             // D-513 (Alt-Belegungs-Reform section 7.5): hints.tsv rewritten as a union-merge delta - the stale German-derived symbols (b=* c=÷ d=° l=~/ñ m=- n=+ v=/, fr w=è) dropped, every language's own letters kept verbatim. version.txt 4 -> 5, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 4 -> 5.
-            version = 5
+            version = 5,
+            quality = 13
         ),
         Entry(
             Language.ITALIAN,
@@ -1142,7 +1157,8 @@ object LanguagePackCatalog {
             // `LanguagePackCatalog` version 1 -> 2. Data-only; no Kotlin touched.
             // D-497-followup (§519, v1.2.78): e è,é / o ò,ó / u ù,ú variants - dictionaries/it/version.txt 2 -> 3, this Entry 2 -> 3.
             // D-513 (Alt-Belegungs-Reform section 7.5): hints.tsv rewritten as a union-merge delta - the stale German-derived symbols (b=* c=÷ d=° l=~/ñ m=- n=+ v=/, fr w=è) dropped, every language's own letters kept verbatim. version.txt 3 -> 4, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 3 -> 4.
-            version = 4
+            version = 4,
+            quality = 12
         ),
         Entry(
             Language.DUTCH,
@@ -1243,7 +1259,8 @@ object LanguagePackCatalog {
             // `dictionaries/nl/version.txt` 1 -> 2, pack rebuilt and verified byte-identical after unzip,
             // `LanguagePackCatalog` version 1 -> 2. Data-only; no Kotlin touched.
             // D-513 (Alt-Belegungs-Reform section 7.5): hints.tsv rewritten as a union-merge delta - the stale German-derived symbols (b=* c=÷ d=° l=~/ñ m=- n=+ v=/, fr w=è) dropped, every language's own letters kept verbatim. version.txt 2 -> 3, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 2 -> 3.
-            version = 3
+            version = 3,
+            quality = 12
         ),
         Entry(
             Language.POLISH,
@@ -1341,7 +1358,8 @@ object LanguagePackCatalog {
             // `LanguagePackCatalog` version 1 -> 2. Data-only; no Kotlin touched.
             // D-497-followup (§519, v1.2.78): z ż,ź variant - dictionaries/pl/version.txt 2 -> 3, this Entry 2 -> 3.
             // D-513 (Alt-Belegungs-Reform section 7.5): hints.tsv rewritten as a union-merge delta - the stale German-derived symbols (b=* c=÷ d=° l=~/ñ m=- n=+ v=/, fr w=è) dropped, every language's own letters kept verbatim. version.txt 3 -> 4, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 3 -> 4.
-            version = 4
+            version = 4,
+            quality = 12
         ),
         Entry(
             Language.TURKISH,
@@ -1481,7 +1499,8 @@ object LanguagePackCatalog {
             // `dictionaries/tr/version.txt` 1 -> 2, pack rebuilt and verified byte-identical after unzip,
             // `LanguagePackCatalog` version 1 -> 2. Data-only; no Kotlin touched.
             // D-513 (Alt-Belegungs-Reform section 7.5): hints.tsv rewritten as a union-merge delta - the stale German-derived symbols (b=* c=÷ d=° l=~/ñ m=- n=+ v=/, fr w=è) dropped, every language's own letters kept verbatim. version.txt 2 -> 3, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 2 -> 3.
-            version = 3
+            version = 3,
+            quality = 12
         ),
         Entry(
             Language.SWEDISH,
@@ -1583,7 +1602,8 @@ object LanguagePackCatalog {
             // `LanguagePackCatalog` version 1 -> 2. Data-only; no Kotlin touched.
             // D-497-followup (§519, v1.2.78): a ä,å variant - dictionaries/sv/version.txt 2 -> 3, this Entry 2 -> 3.
             // D-513 (Alt-Belegungs-Reform section 7.5): hints.tsv rewritten as a union-merge delta - the stale German-derived symbols (b=* c=÷ d=° l=~/ñ m=- n=+ v=/, fr w=è) dropped, every language's own letters kept verbatim. version.txt 3 -> 4, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 3 -> 4.
-            version = 4
+            version = 4,
+            quality = 12
         ),
         Entry(
             Language.NORWEGIAN,
@@ -1672,7 +1692,8 @@ object LanguagePackCatalog {
             // `LanguagePackCatalog` version 1 -> 2. Data-only; no Kotlin touched.
             // D-497-followup (§519, v1.2.78): a å,æ variant - dictionaries/nb/version.txt 2 -> 3, this Entry 2 -> 3.
             // D-513 (Alt-Belegungs-Reform section 7.5): hints.tsv rewritten as a union-merge delta - the stale German-derived symbols (b=* c=÷ d=° l=~/ñ m=- n=+ v=/, fr w=è) dropped, every language's own letters kept verbatim. version.txt 3 -> 4, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 3 -> 4.
-            version = 4
+            version = 4,
+            quality = 12
         ),
         Entry(
             Language.DANISH,
@@ -1753,7 +1774,8 @@ object LanguagePackCatalog {
             // `LanguagePackCatalog` version 1 -> 2. Data-only; no Kotlin touched.
             // D-497-followup (§519, v1.2.78): a å,æ variant - dictionaries/da/version.txt 2 -> 3, this Entry 2 -> 3.
             // D-513 (Alt-Belegungs-Reform section 7.5): hints.tsv rewritten as a union-merge delta - the stale German-derived symbols (b=* c=÷ d=° l=~/ñ m=- n=+ v=/, fr w=è) dropped, every language's own letters kept verbatim. version.txt 3 -> 4, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 3 -> 4.
-            version = 4
+            version = 4,
+            quality = 12
         ),
         Entry(
             Language.FINNISH,
@@ -1869,7 +1891,8 @@ object LanguagePackCatalog {
             // `LanguagePackCatalog` version 1 -> 2. Data-only; no Kotlin touched.
             // D-497-followup (§519, v1.2.78): a ä,å variant (the confirmed optional one) - dictionaries/fi/version.txt 2 -> 3, this Entry 2 -> 3.
             // D-513 (Alt-Belegungs-Reform section 7.5): hints.tsv rewritten as a union-merge delta - the stale German-derived symbols (b=* c=÷ d=° l=~/ñ m=- n=+ v=/, fr w=è) dropped, every language's own letters kept verbatim. version.txt 3 -> 4, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 3 -> 4.
-            version = 4
+            version = 4,
+            quality = 12
         ),
         Entry(
             Language.CZECH,
@@ -1962,7 +1985,8 @@ object LanguagePackCatalog {
             // `LanguagePackCatalog` version 1 -> 2. Data-only; no Kotlin touched.
             // D-497-followup (§519, v1.2.78): e é,ě / u ú,ů variants - dictionaries/cs/version.txt 2 -> 3, this Entry 2 -> 3.
             // D-513 (Alt-Belegungs-Reform section 7.5): hints.tsv rewritten as a union-merge delta - the stale German-derived symbols (b=* c=÷ d=° l=~/ñ m=- n=+ v=/, fr w=è) dropped, every language's own letters kept verbatim. version.txt 3 -> 4, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 3 -> 4.
-            version = 4
+            version = 4,
+            quality = 12
         ),
         Entry(
             Language.SLOVAK,
@@ -2069,7 +2093,8 @@ object LanguagePackCatalog {
             // `LanguagePackCatalog` version 1 -> 2. Data-only; no Kotlin touched.
             // D-497-followup (§519, v1.2.78): a á,ä / o ó,ô / l ľ,ĺ variants (ĺ the confirmed optional one) - dictionaries/sk/version.txt 2 -> 3, this Entry 2 -> 3.
             // D-513 (Alt-Belegungs-Reform section 7.5): hints.tsv rewritten as a union-merge delta - the stale German-derived symbols (b=* c=÷ d=° l=~/ñ m=- n=+ v=/, fr w=è) dropped, every language's own letters kept verbatim. version.txt 3 -> 4, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 3 -> 4.
-            version = 4
+            version = 4,
+            quality = 12
         ),
         Entry(
             Language.HUNGARIAN,
@@ -2190,7 +2215,8 @@ object LanguagePackCatalog {
             // `LanguagePackCatalog` version 1 -> 2. Data-only; no Kotlin touched.
             // D-497-followup (§519, v1.2.78): o ó,ö,ő / u ú,ü,ű variants (the one genuine 3-variant case) - dictionaries/hu/version.txt 2 -> 3, this Entry 2 -> 3.
             // D-513 (Alt-Belegungs-Reform section 7.5): hints.tsv rewritten as a union-merge delta - the stale German-derived symbols (b=* c=÷ d=° l=~/ñ m=- n=+ v=/, fr w=è) dropped, every language's own letters kept verbatim. version.txt 3 -> 4, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 3 -> 4.
-            version = 4
+            version = 4,
+            quality = 12
         ),
         Entry(
             Language.ROMANIAN,
@@ -2282,7 +2308,8 @@ object LanguagePackCatalog {
             // `LanguagePackCatalog` version 1 -> 2. Data-only; no Kotlin touched.
             // D-497-followup (§519, v1.2.78): a ă,â variant - dictionaries/ro/version.txt 2 -> 3, this Entry 2 -> 3.
             // D-513 (Alt-Belegungs-Reform section 7.5): hints.tsv rewritten as a union-merge delta - the stale German-derived symbols (b=* c=÷ d=° l=~/ñ m=- n=+ v=/, fr w=è) dropped, every language's own letters kept verbatim. version.txt 3 -> 4, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 3 -> 4.
-            version = 4
+            version = 4,
+            quality = 12
         ),
         Entry(
             Language.CROATIAN,
@@ -2401,7 +2428,8 @@ object LanguagePackCatalog {
             // `LanguagePackCatalog` version 1 -> 2. Data-only; no Kotlin touched.
             // D-497-followup (§519, v1.2.78): c č,ć variant - dictionaries/hr/version.txt 2 -> 3, this Entry 2 -> 3.
             // D-513 (Alt-Belegungs-Reform section 7.5): hints.tsv rewritten as a union-merge delta - the stale German-derived symbols (b=* c=÷ d=° l=~/ñ m=- n=+ v=/, fr w=è) dropped, every language's own letters kept verbatim. version.txt 3 -> 4, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 3 -> 4.
-            version = 4
+            version = 4,
+            quality = 12
         ),
         Entry(
             Language.BOSNIAN,
@@ -2489,7 +2517,8 @@ object LanguagePackCatalog {
             // `LanguagePackCatalog` version 1 -> 2. Data-only; no Kotlin touched.
             // D-497-followup (§519, v1.2.78): c č,ć variant - dictionaries/bs/version.txt 2 -> 3, this Entry 2 -> 3.
             // D-513 (Alt-Belegungs-Reform section 7.5): hints.tsv rewritten as a union-merge delta - the stale German-derived symbols (b=* c=÷ d=° l=~/ñ m=- n=+ v=/, fr w=è) dropped, every language's own letters kept verbatim. version.txt 3 -> 4, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 3 -> 4.
-            version = 4
+            version = 4,
+            quality = 12
         ),
         Entry(
             Language.ESTONIAN,
@@ -2565,7 +2594,8 @@ object LanguagePackCatalog {
             // `LanguagePackCatalog` version 1 -> 2. Data-only; no Kotlin touched.
             // D-497-followup (§519, v1.2.78): o õ,ö variant - dictionaries/et/version.txt 2 -> 3, this Entry 2 -> 3.
             // D-513 (Alt-Belegungs-Reform section 7.5): hints.tsv rewritten as a union-merge delta - the stale German-derived symbols (b=* c=÷ d=° l=~/ñ m=- n=+ v=/, fr w=è) dropped, every language's own letters kept verbatim. version.txt 3 -> 4, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 3 -> 4.
-            version = 4
+            version = 4,
+            quality = 12
         ),
         Entry(
             Language.LATVIAN,
@@ -2642,7 +2672,8 @@ object LanguagePackCatalog {
             // `dictionaries/lv/version.txt` 1 -> 2, pack rebuilt and verified byte-identical after unzip,
             // `LanguagePackCatalog` version 1 -> 2. Data-only; no Kotlin touched.
             // D-513 (Alt-Belegungs-Reform section 7.5): hints.tsv rewritten as a union-merge delta - the stale German-derived symbols (b=* c=÷ d=° l=~/ñ m=- n=+ v=/, fr w=è) dropped, every language's own letters kept verbatim. version.txt 2 -> 3, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 2 -> 3.
-            version = 3
+            version = 3,
+            quality = 12
         ),
         Entry(
             Language.LITHUANIAN,
@@ -2726,7 +2757,8 @@ object LanguagePackCatalog {
             // hint/pre-selected popup cell, the second variant is the popup's new cell.
             // `dictionaries/lt/version.txt` 2 -> 3, pack rebuilt, this Entry 2 -> 3.
             // D-513 (Alt-Belegungs-Reform section 7.5): hints.tsv rewritten as a union-merge delta - the stale German-derived symbols (b=* c=÷ d=° l=~/ñ m=- n=+ v=/, fr w=è) dropped, every language's own letters kept verbatim. version.txt 3 -> 4, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 3 -> 4.
-            version = 4
+            version = 4,
+            quality = 12
         ),
         Entry(
             Language.MALAY,
@@ -2817,7 +2849,8 @@ object LanguagePackCatalog {
             // `dictionaries/ms/version.txt` 1 -> 2, pack rebuilt and verified byte-identical after unzip,
             // `LanguagePackCatalog` version 1 -> 2. Data-only; no Kotlin touched.
             // D-513 (Alt-Belegungs-Reform section 7.5): hints.tsv rewritten as a union-merge delta - the stale German-derived symbols (b=* c=÷ d=° l=~/ñ m=- n=+ v=/, fr w=è) dropped, every language's own letters kept verbatim. version.txt 2 -> 3, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 2 -> 3.
-            version = 3
+            version = 3,
+            quality = 12
         ),
         Entry(
             Language.INDONESIAN,
@@ -2922,7 +2955,8 @@ object LanguagePackCatalog {
             // `dictionaries/id/version.txt` 1 -> 2, pack rebuilt and verified byte-identical after unzip,
             // `LanguagePackCatalog` version 1 -> 2. Data-only; no Kotlin touched.
             // D-513 (Alt-Belegungs-Reform section 7.5): hints.tsv rewritten as a union-merge delta - the stale German-derived symbols (b=* c=÷ d=° l=~/ñ m=- n=+ v=/, fr w=è) dropped, every language's own letters kept verbatim. version.txt 2 -> 3, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 2 -> 3.
-            version = 3
+            version = 3,
+            quality = 12
         ),
         Entry(
             Language.SWAHILI,
@@ -3013,7 +3047,8 @@ object LanguagePackCatalog {
             // `dictionaries/sw/version.txt` 1 -> 2, pack rebuilt and verified byte-identical after unzip,
             // `LanguagePackCatalog` version 1 -> 2. Data-only; no Kotlin touched.
             // D-513 (Alt-Belegungs-Reform section 7.5): hints.tsv rewritten as a union-merge delta - the stale German-derived symbols (b=* c=÷ d=° l=~/ñ m=- n=+ v=/, fr w=è) dropped, every language's own letters kept verbatim. version.txt 2 -> 3, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 2 -> 3.
-            version = 3
+            version = 3,
+            quality = 12
         ),
         Entry(
             Language.TAGALOG,
@@ -3103,7 +3138,8 @@ object LanguagePackCatalog {
             // `dictionaries/tl/version.txt` 1 -> 2, pack rebuilt and verified byte-identical after unzip,
             // `LanguagePackCatalog` version 1 -> 2. Data-only; no Kotlin touched.
             // D-513 (Alt-Belegungs-Reform section 7.5): hints.tsv rewritten as a union-merge delta - the stale German-derived symbols (b=* c=÷ d=° l=~/ñ m=- n=+ v=/, fr w=è) dropped, every language's own letters kept verbatim. version.txt 2 -> 3, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 2 -> 3.
-            version = 3
+            version = 3,
+            quality = 12
         ),
         Entry(
             Language.SERBIAN,
@@ -3229,7 +3265,8 @@ object LanguagePackCatalog {
             //
             // `dictionaries/sr/version.txt` 1 -> 2, pack rebuilt and verified byte-identical after unzip,
             // `LanguagePackCatalog` version 1 -> 2. Data-only; no Kotlin touched.
-            version = 2
+            version = 2,
+            quality = 11
         ),
         Entry(
             Language.RUSSIAN,
@@ -3336,7 +3373,8 @@ object LanguagePackCatalog {
             //
             // `dictionaries/ru/version.txt` 1 -> 2, pack rebuilt and verified byte-identical after unzip,
             // `LanguagePackCatalog` version 1 -> 2. Data-only; no Kotlin touched.
-            version = 2
+            version = 2,
+            quality = 11
         ),
         Entry(
             Language.UKRAINIAN,
@@ -3420,7 +3458,8 @@ object LanguagePackCatalog {
             //
             // `dictionaries/uk/version.txt` 1 -> 2, pack rebuilt and verified byte-identical after unzip,
             // `LanguagePackCatalog` version 1 -> 2. Data-only; no Kotlin touched.
-            version = 2
+            version = 2,
+            quality = 11
         ),
         Entry(
             Language.AZERBAIJANI,
@@ -3529,7 +3568,8 @@ object LanguagePackCatalog {
             //
             // `dictionaries/az/version.txt` 1 -> 2, pack rebuilt and verified byte-identical after unzip,
             // `LanguagePackCatalog` version 1 -> 2. Data-only; no Kotlin touched.
-            version = 2
+            version = 2,
+            quality = 11
         ),
         Entry(
             Language.UZBEK,
@@ -3648,9 +3688,23 @@ object LanguagePackCatalog {
             // `dictionaries/uz/version.txt` 1 -> 2, pack rebuilt and verified byte-identical after unzip,
             // `LanguagePackCatalog` version 1 -> 2. Data-only; no Kotlin touched.
             // D-513 (Alt-Belegungs-Reform section 7.5): hints.tsv rewritten as a union-merge delta - the stale German-derived symbols (b=* c=÷ d=° l=~/ñ m=- n=+ v=/, fr w=è) dropped, every language's own letters kept verbatim. version.txt 2 -> 3, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 2 -> 3.
-            version = 3
+            version = 3,
+            quality = 12
         )
     )
+    
+    /**
+     * D-598: the bundled English dictionary's quality indicator - the `en` column sum of
+     * `dictionaries/quality_ledger.tsv`. English has no [Entry] (never a hosted pack, never
+     * installable), so this constant is its compiled-in copy of the score, pinned by
+     * `PackQualityLedgerTest` to exactly the ledger column like every [Entry.quality]; a booking in
+     * an EN data round (e.g. D-583's DE contractions' EN siblings, M11/D-591) bumps ledger and this
+     * constant in the same commit. Shown on the packs screen's built-in row next to
+     * `de.froehlichmedia.adaptkey.dictionary.DictionaryLoader.BUNDLED_DICTIONARY_VERSION` as
+     * `v4 · Q18` - the user call (2026-11-28 device round) asked for both values on the built-in
+     * row, not only on installable packs.
+     */
+    const val BUNDLED_ENGLISH_QUALITY = 18
     
     /**
      * D-593: the catalog entry for [language], or null when the language has no hosted pack

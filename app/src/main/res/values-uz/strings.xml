@@ -227,8 +227,8 @@
     <string name="d398_summary">Klaviatura o‘zi o‘sha tilga o‘tishidan oldin boshqa tildagi ketma-ket so‘zlar soni (0 = o‘chiq, faqat qo‘lda almashtirish).</string>
     <string name="d280_title">Til paketlari</string>
     <string name="d280_intro">Qo‘shimcha tillar ixtiyoriy yuklab olishdir (har birining lug‘ati ilovaga kiritilmagan, shuning uchun ilova kichik qoladi) - faylni brauzerda bir marta yuklab oling, so‘ng shu yerda import qiling. Shundan keyin bu ilovadagi hamma narsa kabi butunlay oflayn ishlaydi.</string>
-    <string name="d280_status_installed">O‘rnatilgan.</string>
-    <string name="d280_status_update_available">O‘rnatilgan - yangilanish mavjud.</string>
+    <string name="d280_status_installed">O‘rnatilgan: %1$d</string>
+    <string name="d280_status_update_available">Yangilanish mavjud: %1$d → %2$d</string>
     <string name="d594_space_update_label">Yangilanish mavjud</string>
     <string name="d280_status_not_installed">O‘rnatilmagan.</string>
     <string name="d280_download">1. Yuklab olish (brauzerda)</string>

@@ -227,8 +227,8 @@
     <string name="d398_summary">Efterföljande ord på ett annat språk innan tangentbordet byter till det av sig självt (0 = av, bara manuellt byte).</string>
     <string name="d280_title">Språkpaket</string>
     <string name="d280_intro">Ytterligare språk är valfria nedladdningar (varje språks ordlista ingår inte i appen, för att hålla den liten) - ladda ner filen en gång i webbläsaren och importera den sedan här. Därefter fungerar den helt offline, som allt annat i den här appen.</string>
-    <string name="d280_status_installed">Installerat.</string>
-    <string name="d280_status_update_available">Installerat - uppdatering tillgänglig.</string>
+    <string name="d280_status_installed">Installerat: %1$d</string>
+    <string name="d280_status_update_available">Uppdatering tillgänglig: %1$d → %2$d</string>
     <string name="d594_space_update_label">Uppdatering tillgänglig</string>
     <string name="d280_status_not_installed">Inte installerat.</string>
     <string name="d280_download">1. Ladda ner (i webbläsaren)</string>

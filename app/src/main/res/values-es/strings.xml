@@ -227,8 +227,8 @@
     <string name="d398_summary">Palabras seguidas en otro idioma antes de que el teclado cambie a él por sí solo (0 = desactivado, solo cambio manual).</string>
     <string name="d280_title">Paquetes de idioma</string>
     <string name="d280_intro">Los idiomas adicionales son descargas opcionales (el diccionario de cada uno no viene incluido en la aplicación, para mantenerla pequeña) - descarga el archivo una vez en el navegador y luego impórtalo aquí. Después funciona totalmente sin conexión, como todo lo demás en esta aplicación.</string>
-    <string name="d280_status_installed">Instalado.</string>
-    <string name="d280_status_update_available">Instalado - actualización disponible.</string>
+    <string name="d280_status_installed">Instalado: %1$d</string>
+    <string name="d280_status_update_available">Actualización disponible: %1$d → %2$d</string>
     <string name="d594_space_update_label">Actualización disponible</string>
     <string name="d280_status_not_installed">No instalado.</string>
     <string name="d280_download">1. Descargar (en el navegador)</string>

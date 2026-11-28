@@ -227,8 +227,8 @@
     <string name="d398_summary">Po sobě jdoucí slova v jiném jazyce, po kterých klávesnice na něj přepne sama (0 = vypnuto, jen ruční přepínání).</string>
     <string name="d280_title">Jazykové balíčky</string>
     <string name="d280_intro">Další jazyky jsou volitelná stažení (slovník každého z nich není součástí aplikace, aby zůstala malá) - stáhněte soubor jednou v prohlížeči a pak ho importujte zde. Poté funguje zcela offline jako všechno ostatní v této aplikaci.</string>
-    <string name="d280_status_installed">Nainstalováno.</string>
-    <string name="d280_status_update_available">Nainstalováno - je dostupná aktualizace.</string>
+    <string name="d280_status_installed">Nainstalováno: %1$d</string>
+    <string name="d280_status_update_available">Je dostupná aktualizace: %1$d → %2$d</string>
     <string name="d594_space_update_label">Je dostupná aktualizace</string>
     <string name="d280_status_not_installed">Nenainstalováno.</string>
     <string name="d280_download">1. Stáhnout (v prohlížeči)</string>

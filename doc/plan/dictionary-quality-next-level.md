@@ -90,7 +90,10 @@ für Code-Runden; Datenrunden ohne Bump (D-545-Präzedenz), Pack-Runden mit vers
   Assets-Bump (Reseed 3→4).
 - **M12 (D-592, zuletzt):** Blaupausen-Rollout: Gate-Defaults, Register-Floors und Konfusables-Audit
   als wiederverwendbare Schritte für die ~30 bestehenden Packs; Native-Speaker-Review-Umbrella
-  (Progress, Zeile ~1576) bleibt davon unberührt offen.
+  (Progress, Zeile ~1576) bleibt davon unberührt offen. — **Neu gefasst 2026-11-28:** das
+  Qualitäts-Ledger aus `pack-quality-indicator.md` (D-597) übernimmt Rollout-Tracking und
+  Disposition; M12 restriert sich auf Verfahrens-Doku je Klasse + Abarbeiten der offenen
+  Ledger-Zellen (siehe M12-Sektion).
 
 Aufwand: M1 eine Session, M2 ein bis zwei, M3/M4 je ein bis zwei (Datenrunden mit Review-Listen),
 M5 eine (Dokumentation + optional Korpus-Anbindung), M6 eine, M7 eine kleine Code-Runde,
@@ -405,10 +408,20 @@ Tier-3-Mini-LLM; die anderen Sprachpakete außer dem M12-Rollout-Rahmen.
 
 ### M12 — Blaupausen-Rollout auf die Sprachpakete — D-592
 
-- Nachdem DE stabil ist: Gate-Defaults (Typability, Denylist, Verwaiste-Bigramme) laufen für alle
-  Packs; Register-Floors und Konfusables-Audit als Guide-Schritte je Sprache; Priorität nach
-  Nutzung (de, en fertig; dann el, es, fr …). Der Native-Speaker-Review-Umbrella (Progress)
-  bleibt davon unberührt und offen.
+- **Neu gefasst 2026-11-28:** das Qualitäts-Ledger aus `pack-quality-indicator.md` (D-597) übernimmt
+  die Rollout-Disposition dieses Meilensteins — die Maßnahmeklassen des Ledgers sind die
+  verallgemeinerte Blaupause (Deutsch bleibt ihr Referenz-Beispiel, nicht ihr Inhalt). „Was fehlt
+  in Sprache X" ist eine Spaltenlese: alle Klassen mit `-` in Xs Spalte, priorisiert nach Nutzung
+  (de, en fertig; dann el, es, fr …). Die **ausführliche Verfahrens-Doku je Klasse** ist Teil von
+  D-597 (dort im Contribution-Guide gelandet) — nicht mehr Aufgabe dieses Meilensteins. M12
+  restriert sich damit auf zwei Teile: (1) das **Buchungs-Audit**: prüfen, ob die Runden M1–M11
+  ihre Maßnahmen sauber ins Ledger gebucht haben — die Runden-Sessions kennen den Ledger nicht,
+  M1 (D-581, Q09 de+en) ist retrospektiv gebucht, M2 (D-582, Golden-Set-Harness) ist Prozess ohne
+  Buchung; (2) das **Abarbeiten der offenen Zellen** Sprache für Sprache. Gate-Defaults
+  (Typability, Denylist, Verwaiste-Bigramme), Register-Floors und Konfusables-Audit bleiben die
+  ersten auszubuchenden Klassen; jede Anwendung bucht im selben Commit wie
+  version.txt/Catalog/Push. Der Native-Speaker-Review-Umbrella (Progress) bleibt davon unberührt
+  und offen.
 
 ---
 
@@ -443,7 +456,8 @@ Tier-3-Mini-LLM; die anderen Sprachpakete außer dem M12-Rollout-Rahmen.
 9. **M9/M10** (D-589/D-590) — entschieden (Purge + Erbe), Datenrunde + direkt anschließende
    Code-Runde.
 10. **M11** (D-591) — kleine EN-Runde auf dem Wege.
-11. **M12** (D-592) — Rollout, wenn die Blaupause steht.
+11. **M12** (D-592) — Rollout, wenn die Blaupause steht; Tracking/Disposition über das
+    Qualitäts-Ledger (`pack-quality-indicator.md`, D-597), siehe M12-Sektion.
 
 Jede Runde: eigene D-Nummer, eigener Commit, History/Progress je Runde (ab §581), Review-Liste
 vor jedem Datensweep, Golden-Set-Zahlen je Runde (ab M2). Code-Runden bumpen (ab 1.3.30/630),
@@ -467,6 +481,9 @@ eine Runde nach der anderen, in der Reihenfolge oben.
   (D-368-Nachsatz), Native-Review-Umbrella, EN-Gerätebestätigungs-Stubs.
 - `doc/recipes/AdaptKey-Language-Contribution-Guide.md` — Pack-/Pipeline-Prozess; M5/M4/M12
   ergänzen ihn (Register-Kalibrierung, Bigramm-Verfahren, Rollout).
+- `pack-quality-indicator.md` — das Qualitäts-Ledger (D-597): Rollout-Tracking und Disposition für
+  M12 (siehe M12-Sektion); jede Runde dieses Plans bucht ihre Maßnahme je Sprache im selben Commit
+  wie version.txt/Catalog/Push.
 - `dictionaries/quality_gate.py`, `dictionaries/confusables_scan.py`, `dictionaries/lemma_check.py`
   — die Gate-/Scan-Werkzeuge, die M1/M4/M6 erweitern.
 - `dictionaries/de/` (Pipeline: `extract_wiktionary_nouns.py`/`extract_wiktionary_verbs.py`/

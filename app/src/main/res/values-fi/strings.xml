@@ -227,8 +227,8 @@
     <string name="d398_summary">Peräkkäisiä sanoja toisella kielellä ennen kuin näppäimistö vaihtaa siihen itse (0 = pois, vain käsin vaihto).</string>
     <string name="d280_title">Kielipaketit</string>
     <string name="d280_intro">Lisäkielet ovat valinnaisia latauksia (kunkin sanakirja ei ole sovelluksen mukana, jotta se pysyy pienenä) - lataa tiedosto kerran selaimessa ja tuo se sitten tänne. Sen jälkeen se toimii täysin offline, kuten kaikki muukin tässä sovelluksessa.</string>
-    <string name="d280_status_installed">Asennettu.</string>
-    <string name="d280_status_update_available">Asennettu - päivitys saatavilla.</string>
+    <string name="d280_status_installed">Asennettu: %1$d</string>
+    <string name="d280_status_update_available">Päivitys saatavilla: %1$d → %2$d</string>
     <string name="d594_space_update_label">Päivitys saatavilla</string>
     <string name="d280_status_not_installed">Ei asennettu.</string>
     <string name="d280_download">1. Lataa (selaimessa)</string>

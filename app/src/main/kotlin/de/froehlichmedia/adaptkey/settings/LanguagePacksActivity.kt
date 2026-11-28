@@ -33,6 +33,7 @@ import de.froehlichmedia.adaptkey.language.Language
 import de.froehlichmedia.adaptkey.language.SpaceInstallFlashStore
 import java.io.File
 import java.text.Collator
+import java.util.Locale
 
 /**
  * D-280: install/remove screen for the languages beyond English (always bundled) - reachable from Settings
@@ -135,9 +136,23 @@ class LanguagePacksActivity : SettingsScreenActivity() {
     }
     
     /**
-     * D-454: the built-in English row - same heading style as [buildRow], but a single, permanently
-     * disabled button in place of the usual status text + action buttons, since English can be neither
-     * installed nor removed.
+     * D-598: the UI locale the row labels localize into - the app's own resolved locale (this app is
+     * per-app-language across 32 maintained locales), not necessarily the device default.
+     */
+    private fun displayLocale(): Locale =
+        resources.configuration.locales.get(0) ?: Locale.getDefault()
+    
+    /**
+     * D-454: the built-in English row - same heading + status-line treatment as [buildRow], and
+     * since the device round's user call (2026-11-28: "beides müsste trotzdem verfügbar sein")
+     * also the same right-aligned availability view as every pack row: the bundled English
+     * dictionary's own content version
+     * (`de.froehlichmedia.adaptkey.dictionary.DictionaryLoader.BUNDLED_DICTIONARY_VERSION`) and its
+     * ledger quality ([LanguagePackCatalog.BUNDLED_ENGLISH_QUALITY]). The permanently disabled
+     * button deliberately STAYS alongside the "built-in" status line (user call: it carries the
+     * row's visual structure - without it the English entry drowns between the button-bearing pack
+     * rows - and the doubled information is accepted); the version is NOT an update offer - English
+     * ships inside the APK and its content version moves with app releases only.
      */
     private fun buildBuiltInRow(language: Language): View {
         val row = LinearLayout(this).apply {
@@ -147,13 +162,51 @@ class LanguagePacksActivity : SettingsScreenActivity() {
             }
         }
         row.addView(TextView(this).apply {
-            text = "${flagFor(language)} ${language.endonym}"
+            text = "${flagFor(language)} ${LanguagePackRowLabels.headingText(language, displayLocale())}"
             setTypeface(typeface, Typeface.BOLD)
         })
+        row.addView(buildStatusRow(
+            getString(R.string.d280_builtin),
+            rightText = LanguagePackRowLabels.availabilityText(
+                DictionaryLoader.BUNDLED_DICTIONARY_VERSION,
+                LanguagePackCatalog.BUNDLED_ENGLISH_QUALITY
+            )
+        ))
         row.addView(Button(this).apply {
             setText(R.string.d280_builtin)
             isEnabled = false
         })
+        return row
+    }
+    
+    /**
+     * D-598: the two-part status line shared by both row kinds - the install state on the left
+     * (weight 1, the update info lives here per the user call), the availability view
+     * ([LanguagePackRowLabels.availabilityText]: available version + quality of the *available*
+     * pack, straight from the catalog, shown for every catalog language regardless of install
+     * state) on the right. [rightText] null drops the right column (English's row).
+     */
+    private fun buildStatusRow(leftText: String, rightText: String?): View {
+        val row = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            )
+        }
+        row.addView(TextView(this).apply {
+            text = leftText
+            layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+        })
+        if (rightText != null) {
+            row.addView(TextView(this).apply {
+                text = rightText
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.WRAP_CONTENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+                )
+            })
+        }
         return row
     }
     
@@ -201,18 +254,24 @@ class LanguagePacksActivity : SettingsScreenActivity() {
             }
         }
         row.addView(TextView(this).apply {
-            text = "${flagFor(entry.language)} ${entry.language.endonym}"
+            text = "${flagFor(entry.language)} ${LanguagePackRowLabels.headingText(entry.language, displayLocale())}"
             setTypeface(typeface, Typeface.BOLD)
         })
-        row.addView(TextView(this).apply {
-            setText(
-                when {
-                    updateAvailable -> R.string.d280_status_update_available
-                    installed -> R.string.d280_status_installed
-                    else -> R.string.d280_status_not_installed
-                }
+        // D-598: the status line is two-part now - the install state (with the version in it, and the
+        // update info per the user call) on the left, the catalog's available version + quality right-aligned.
+        val status = LanguagePackRowLabels.statusFor(
+            language = entry.language,
+            isInstalled = installed,
+            installedVersion = InstalledLanguagesStore.installedVersion(this, entry.language),
+            updateAvailable = updateAvailable,
+            catalogVersion = entry.version
+        )
+        row.addView(
+            buildStatusRow(
+                getString(status.resId, *status.args.toTypedArray()),
+                rightText = LanguagePackRowLabels.availabilityText(entry.version, entry.quality)
             )
-        })
+        )
         if (installed) {
             row.addView(Button(this).apply {
                 setText(R.string.d280_remove)

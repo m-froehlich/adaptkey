@@ -265,8 +265,11 @@
     <!-- D-454: no longer mentions English at all - it gets its own row (built-in) alongside every other
          language rather than being described separately in this intro. -->
     <string name="d280_intro">Additional languages are optional downloads (each one\'s dictionary is not bundled in the app, to keep it small) - download the file once in the browser, then import it here. Afterwards it works fully offline, like everything else in this app.</string>
-    <string name="d280_status_installed">Installed.</string>
-    <string name="d280_status_update_available">Installed - update available.</string>
+    <!-- D-598: the installed/update shapes carry the versions now (%1$d = installed, %2$d = catalog);
+         D-599 will rework the 32 locale files onto these placeholders - until then a locale that still
+         holds the old no-placeholder string shows it unchanged. -->
+    <string name="d280_status_installed">Installed: %1$d</string>
+    <string name="d280_status_update_available">Update available: %1$d → %2$d</string>
     <!-- D-594: the space-bar update marker's own second line - the settings screen's hint above, minus
          its "installed -" prefix and full stop: on the key the language endonym already says installed,
          and a key label carries no sentence punctuation. -->

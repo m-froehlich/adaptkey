@@ -338,6 +338,187 @@ the static corpus prior they are.
 
 ---
 
+## 7c. The quality ledger (`dictionaries/quality_ledger.tsv`, D-597)
+
+Every pack carries a **quality indicator** - the sum of the weights of every measure class booked
+for its language in the append-only improvement ledger `dictionaries/quality_ledger.tsv`. The
+compiled-in display copy is `LanguagePackCatalog.Entry.quality`, pinned by `PackQualityLedgerTest`
+to exactly the ledger's column sums; `dictionaries/quality_score.py` prints and checks the table
+standalone. The settings screen shows the *available* pack's score right-aligned next to its
+available version (`v56 · Q87` shape, D-598/D-599). Plan `pack-quality-indicator.md` owns the
+design decisions (monotonic integer, no percentages, ties between differently-improved packs are
+accepted); M12 of `dictionary-quality-next-level.md` uses the ledger's columns as its rollout
+tracker and audits that every round booked what it shipped.
+
+### The rules
+
+1. **One row per measure class, one column per language.** Cells are `x` (applied to this pack) or
+   `-`. A pack's score = Σ weights of its `x` rows.
+2. **Append-only.** Rows and `x` marks are only ever added; weights and ids are fixed forever
+   after their first commit. Higher-value follow-up work gets a NEW row (an accumulation stage,
+   e.g. a "+2 stage 2" row booked once a class's documented threshold is reached) - never a weight
+   bump. This is what makes monotonicity structural instead of disciplinary.
+3. **Initial-build content does not book; only post-build sharpening does.** The pipeline packs'
+   built-in bare-noun safety check books nothing (Q05 - only el/en's real retrofit fixes do), and
+   az's built-after-the-reform hints book nothing (Q13 - there was nothing left to apply). Without
+   this rule the initial build would book every class at once and the score would mean nothing.
+4. **The procedure counts, not the yield.** ms's source-limited Wortfamilien still book Q03/Q04;
+   the yield differences (native edition vs fallback, paradigm caps) live in each class's
+   documentation below, not in the cells. Ties between differently-improved packs are accepted by
+   design.
+5. **Bump discipline per data round:** book the ledger FIRST, then `dictionaries/<code>/version.txt`,
+   then the `LanguagePackCatalog` entry (**version AND quality in the same commit**), then push the
+   hosted pack (D-580 lesson). `quality_score.py --check` validates the table's structure; the pin
+   test refuses any catalog drift.
+6. **Only pack-data rounds book.** Pure code rounds (the veto threshold D-587, the golden-set
+   harness D-582, deployment pins D-588) ship to every language equally and never differentiate
+   packs. The bundled `en` column is still maintained (EN rounds are real work), but English has no
+   catalog entry and displays no score.
+
+### The measure classes (per-class procedure documentation)
+
+Each class below is the "how" its ledger row deliberately omits: what the class is, how to apply it
+to a language, what review/gate discipline is mandatory, and the round(s) that serve as the
+reference implementation. Run `python dictionaries/quality_score.py` after every booking.
+
+#### Q01 — Wikipedia/extraction noise sweep (weight 3)
+Post-build cleanup of extraction noise that survived the initial build: tokeniser artefacts
+(mojibake, entity fragments like `nbsp`/`amp` when not covered by Q09's denylist, LaTeX-command
+leaks, foreign function-word leaks, wrong-script confusables like the U+00B5-vs-µ duplicates).
+Method: band-scans by class signature (short low-frequency OTHER rows, wrong-script characters,
+duplicate-confusable lookup against the correctly-spelled higher-frequency twin), review every
+candidate individually with real linguistic judgement before removing, log `git diff --stat` per
+round. Reference implementations: de (D-306, D-402, D-504's `clean_dict.py`), el (D-425/D-426),
+en (D-568/D-569/D-570/D-576). Book only genuine post-build sweeps - noise already excluded by the
+initial pipeline does not book.
+
+#### Q02 — POS/homograph retagging campaign (weight 3)
+Systematic re-tagging of *existing* rows: noun/verb homographs (D-368's weak-verb-infinitive
+hypothesis scan, worked band by band down to the noise floor, ~1.4-2.2% hit rate), verb-in-OTHER
+sweeps (§306-§315), noun-only/proper-noun splits (D-461), EN's capitalisation re-tagging (D-574).
+Method: mechanical candidate scan -> per-candidate review -> retag -> pin the tag-order convention
+(`PartOfSpeech` enum order, OTHER last) and the capitalisation interplay (`isPureNoun`/`isNounOnly`)
+in the gate/evaluation tests. The scan hypothesis must be verified against real data before writing
+anything (D-368 round 3's 10,013 mechanical hits were mostly dative plurals - a grammar property,
+not frequency-dependent).
+
+#### Q03 — Lemma linking + real POS foundation (weight 4)
+The pack's first real grammatical foundation: native Wiktionary edition (kaikki.org, the mandatory
+source per the guide's own pre-flight rule - check the native file exists and matches the expected
+size relationship before starting), `extract_wiktionary.py`'s generic per-form extraction,
+`merge_wiktionary.py`'s median-ratio frequency calibration (noun/verb/adjective ratios from
+already-matched pairs), the collision rule (never write a form that already exists under any POS),
+and the per-language multi-word-form shape checks (D-447's whitespace rejection, D-441's
+pronoun-slot split, D-448's slash-recovery - each verified against real raw entries, never assumed
+to transfer). Every calibration ratio runs the mandatory sanity check; an impossible ratio is a
+found bug, not a number to ship (D-444-followup, D-447, D-449, D-450's lv/ms/id fixes).
+
+#### Q04 — Paradigm completion / Wortfamilien (weight 5)
+Generating the missing inflected forms of already-present lemmas from the native edition's real
+forms[] tables - "complete existing lemmas only, no vocabulary growth" scope (§322's precedent:
+rejected bulk-importing ~91,559 zero-bigram nouns). Frequency floors from the calibrated ratios,
+collision rule as Q03, structural scope decisions surfaced to the user rather than guessed (the
+Finnish/Hungarian possessive-suffix caps, D-450). A source-limited partial completion (Portuguese's
+verbs-only) books the narrower language-specific row instead (Q16 pattern), never a half-weight.
+
+#### Q05 — Bare-noun capitalisation safety fix, retrofit only (weight 2)
+For shipped packs whose tag sets contain exactly `{NOUN}` rows (CapitalisationEngine's rule 3
+reads the tag set unconditionally): `fix_bare_noun.py` adds `OTHER` to every such row, verified
+zero remaining bare-NOUN rows. Bookable only for real retrofit rounds (el's 46,608 rows, D-444;
+English's own D-444 fix) - packs built after Guide §8's step-4 mandate have the check structurally
+from day one and book nothing.
+
+#### Q06 — Lemma-column repair (weight 2)
+`lemma_repair.py`/`lemma_check.py` over an existing lemma column: flatten chains onto their deepest
+root (the one-hop resolver hands two family members different keys otherwise), resolve cycles
+(direction decided by real attestation data where it can discriminate - German's hand-settled pairs
+- and by documented drop-to-fail-open where it cannot, per the D-468 progress note), word/frequency/
+POS columns byte-identical before/after.
+
+#### Q07 — Individual data fixes (weight 1)
+The one-word-class round: missing words added, frequency bumps healing a real collision
+(D-330/D-473's dich/dir, D-480's wer, D-545's jetzt), a confirmed-noise single entry removed
+(D-466). Method: confirm the live behaviour against the real corpus numbers via a throwaway
+diagnostic test before touching anything (§481 precedent), check every QWERTY/QWERTZ-adjacent
+neighbour against CorrectionConfidence's live ratio math before setting a frequency, ride the
+50x-70x margin the confirmed-bad cases established. One booking per language for the class - not
+one row per fix; individual fixes accumulate toward a class's documented stage threshold (Q12's
+register floors grew exactly this way).
+
+#### Q08 — Contraction round (weight 3)
+Apostrophe contractions as a fixed, documented rank list with floors (D-571's 43 EN rows:
+`don't` 62,000 ... `ma'am` 1,000; the DE counterpart is planned D-583). Requires the apostrophe as
+a word character (D-544) to be meaningful; chip-first expectation (INDEL costs keep the silent bar
+high - §575), pin a representative contraction in the evaluation test, gate gains a
+contraction-coverage floor.
+
+#### Q09 — Markup-artifact sweep + typeability + gate denylist (weight 3)
+`quality_gate.py`'s language-neutral hardening plus the sweep it enables: denylist the markup
+class (`nbsp`, entity fragments, GT/Lt/ndash/mdash/amp), add the typeability check (no spaces or
+parentheses in a surface; apostrophe allowed), and for capitalising languages the lowercase-NOUN
+check. Sweep both dictionaries' artefacts (nbsp was rank 21 in de, rank 75 in en), keep typable
+fragments (jpg/www/http/de) deliberately lowered per the M1 decision. Reference: D-581, which
+landed de pack 55 + the bundled-EN reseed and pushed the hosted pack in-round (D-580 lesson).
+
+#### Q10 — Confusables audit (weight 3)
+`confusables_scan.py` against the language's OWN row layout (KeyboardProximity is layout-aware
+since D-442 - a non-Latin script needs its layout registered first, as Serbian's Cyrillic and the
+Jcuken layouts did). Raise the rare side of silent-risk pairs to `ceil(safe/75)`, remove junk
+pairs, keep only the curated blacklist; invariant: zero silent autocorrect pairs outside the
+blacklist, pinned in the evaluation test. Reference: en's D-573 (780 raises, 134 removals); de is
+planned D-586.
+
+#### Q11 — Bigram hygiene/revision (weight 3)
+Post-build bigram repair: orphaned rows (prev/next word absent from dict.tsv - split the genuine
+words in or drop the rows), foreign-language leakage pairs, non-alpha keys, then chat-context
+coverage (greeting/function-word continuations with documented floors, D-584's list). Rebuild
+method with sentence-boundary guard documented in the guide (§3/M4). Initial real-corpus bigrams
+do NOT book (every pipeline pack has them); only the post-build revision books.
+
+#### Q12 — Colloquial register floors round (weight 5)
+The messaging-register round: a curated floors catalogue (~300-600 entries, documented rank list
+per D-571's pattern) for greetings/particles/colloquialisms the encyclopedic corpus starves
+(danke 49 vs jedoch 27,743 - the core "minderwertige Chips" finding), plus apostrophe contractions
+where the language has them (book Q08 separately). Floors are the standard per D-585's decision;
+the build-time corpus blend is a documented option only. Golden-set before/after numbers ride the
+round (M3 is the first round whose gain is visible in those numbers).
+
+#### Q13 — Hints refinement (weight 1)
+`hints.tsv` post-build refinement: the D-513 union-merge delta (drop stale German-derived symbols,
+keep every language's own letters verbatim), D-497's multi-variant hints (a letter's second real
+variant becomes a popup cell), and base-map additions (D-521's `k=&`) that reach older installed
+packs via the union merge. Packs built after the reform are conform by construction - nothing to
+apply, nothing to book (az). Cyrillic packs have no hints.tsv at all (standalone code points, not
+diacritic composites) and book nothing.
+
+#### Q14 — Veto-blocker data fix (weight 1)
+The D-106 veto census for the language pair with EN (EN freq ≤ 20, this language ≥ 300): remove
+genuine blocker rows on both sides (D-567's `mut`/`Dur`/`muts`, `Dur` 501 -> 100), whitelist the
+legitimate rare-word remainder (`dictionaries/en/veto_victims_whitelist.txt`), and let the
+code-side frequency threshold (D-587) handle what data cannot. Both sides book (de and en booked
+the same round).
+
+#### Q15 / Q16 — Language-specific narrow-scope rows (weights as booked)
+The ledger allows rows that apply to exactly one language (pt's rule-based plural generator
+D-445-followup with its curated ambiguity skips; pt's verbs-only paradigm completion D-445 where
+the native edition documents noun/adjective inflection too sparsely for full Q04). Pattern: name
+the source limitation honestly in `source`/title, book the work that was actually done, leave the
+full class open so the missing scope stays visible to the M12 column read.
+
+### Why the ledger replaced the blueprint roll-out list
+
+M12 of `dictionary-quality-next-level.md` no longer maintains its own tracking list: the ledger's
+columns ARE the per-language roll-out state. "What is still missing in language X" is a column
+read - every class with `-` in X's column, prioritised by usage (de, en done; then el, es, fr ...).
+What a `-` needs before it can become an `x` is exactly the class's procedure section above; where
+a procedure already has a plan-owned home (D-585's register procedure, D-584's bigram method), the
+section defers to it rather than duplicating it. M12's remaining job is the booking audit - the
+rounds M3-M11 predate the ledger, so each must be checked (and booked, if a round landed before
+its booking did) the same way M1 (Q09 de+en) was booked retroactively here and M2 (pure harness
+process) was deliberately not booked at all.
+
+---
+
 ## 8. A "pretty good" one-shot pipeline (LLM-assisted, not a substitute for a native speaker)
 
 §§3-6 above describe *what* files a language pack needs and *how* to package/host them, once you already

@@ -55,8 +55,15 @@ object DictionaryLoader {
      * ndash/mdash/thinsp/deg(s)/middot(s)/apos removed; jpg/de/HTTP/HTTPS kept but lowered to
      * <= 200, OTHER) plus the matching bigram rows; without the bump no existing install would
      * see it (D-578's shape).
+     *
+     * D-598: public since the language-pack rows show the bundled English dictionary's content
+     * version alongside its quality indicator (`v4 · Q<en>` on the built-in row) - English has no
+     * pack, so this counter is its only content-version number, and the user call (2026-11-28,
+     * device round) asked for both values to be visible on the built-in row like on every pack row.
+     * Bump discipline unchanged: every EN-asset change forces this bump AND the bundled reseed in
+     * the same commit (M8 pin).
      */
-    private const val BUNDLED_DICTIONARY_VERSION = 4
+    const val BUNDLED_DICTIONARY_VERSION = 4
     
     /**
      * D-186: bump to force a one-time [SqliteDictionaryStore.purgeBundledDuplicatesFromLearned] on every

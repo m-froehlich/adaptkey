@@ -227,8 +227,8 @@
     <string name="d398_summary">Скільки слів поспіль іншою мовою, перш ніж клавіатура сама перемкнеться на неї (0 = вимкнено, лише ручне перемикання).</string>
     <string name="d280_title">Мовні пакети</string>
     <string name="d280_intro">Додаткові мови — необов’язкове завантаження (словник кожної не входить до застосунку, щоб він залишався невеликим): завантажте файл один раз у браузері, потім імпортуйте його тут. Після цього він працює повністю автономно, як і все інше в цьому застосунку.</string>
-    <string name="d280_status_installed">Встановлено.</string>
-    <string name="d280_status_update_available">Встановлено — доступне оновлення.</string>
+    <string name="d280_status_installed">Встановлено: %1$d</string>
+    <string name="d280_status_update_available">Доступне оновлення: %1$d → %2$d</string>
     <string name="d594_space_update_label">Доступне оновлення</string>
     <string name="d280_status_not_installed">Не встановлено.</string>
     <string name="d280_download">1. Завантажити (у браузері)</string>
