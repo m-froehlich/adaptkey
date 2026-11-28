@@ -69,16 +69,18 @@ object LanguagePackCatalog {
     // reference's core classes (the typing-behaviour expectation, see the ledger's `core` column
     // and plan `pack-quality-tier.md`) - today 28 of the 31 entries. Declared BEFORE [ENTRIES]:
     // the list's own Entry construction reads this default, so a declaration below the list would
-    // read it still-uninitialised (companion properties init in declaration order).
-    val DEFAULT_CORE_MISSING: Set<String> = setOf("Q01", "Q02", "Q07", "Q09", "Q14")
+    // read it still-uninitialised (companion properties init in declaration order). D-584: German
+    // booked Q11 (bigram hygiene), widening every pack's reference by that class.
+    val DEFAULT_CORE_MISSING: Set<String> = setOf("Q01", "Q02", "Q07", "Q09", "Q11", "Q14")
     
     /**
      * D-600: the bundled English dictionary's [Entry.coreMissing] analogue - English has no [Entry]
      * (never hosted, never installable), so its base-notice state lives in this constant, pinned by
      * `PackQualityLedgerTest` to exactly the ledger's `en`-column derivation like
-     * [BUNDLED_ENGLISH_QUALITY] is for the score. Today: English has the Q01/Q02/Q09/Q14 core
-     * classes (its own EN-cycle rounds) but not the Q07 individual-fixes round German has had
-     * repeatedly (D-327/D-329/D-330/D-402/D-466/D-469/D-473/D-476/D-480/D-545). Never rendered as a
+     * [BUNDLED_ENGLISH_QUALITY] is for the score. Today: English has the Q01/Q02/Q09/Q11/Q14 core
+     * classes (its own EN-cycle rounds plus D-584's bigram hygiene) but not the Q07 individual-fixes
+     * round German has had repeatedly (D-327/D-329/D-330/D-402/D-466/D-469/D-473/D-476/D-480/D-545).
+     * Never rendered as a
      * fresh-install toast (English is never installed), but shown as the built-in row's dezent base
      * label, exactly like every pack row's.
      */
@@ -597,8 +599,12 @@ object LanguagePackCatalog {
             // links cleared. Catalog 52 -> 54 covers both rebuilds. D-581: the markup-artefact sweep
             // (nbsp rank 21/75, entity fragments, the 333 non-typable rows, typeability + denylist
             // gate checks) - pack 54 -> 55, pushed this time as part of the round (D-580 lesson).
-            version = 55,
-            quality = 23,
+            // D-584: the bigram revision - 1,230 dead/junk bigram rows out (orphans, EN-leakage,
+            // non-alpha km²-class), 162 geographic dict gaps filled (NOUN,PROPER_NOUN, freq =
+            // max(bigram mass, 200)), the calibrated 113-pair chat-context ladder (nextword_chat
+            // @12 39% -> 100% in GermanChatEvaluationTest) - pack 55 -> 56, pushed in-round.
+            version = 56,
+            quality = 26,
             // D-600: German is the base-notice reference - it has every German-booked core class by
             // definition, so its missing set is always empty (the TSV derivation says the same; the
             // explicit emptySet() documents the intent and keeps the pin's German assertion honest).
@@ -739,8 +745,9 @@ object LanguagePackCatalog {
             quality = 16,
             // D-600: Greek has the Q01 noise sweep (D-425/D-426) but none of the other German-booked
             // core classes - its notice set is the reference minus Q01 (the default would overstate
-            // the gap by Q01).
-            coreMissing = setOf("Q02", "Q07", "Q09", "Q14")
+            // the gap by Q01). D-584: the reference widened by Q11 (bigram hygiene), Greek has not
+            // booked it.
+            coreMissing = setOf("Q02", "Q07", "Q09", "Q11", "Q14")
         ),
         Entry(
             Language.FRENCH,
@@ -3743,12 +3750,13 @@ object LanguagePackCatalog {
      * installable), so this constant is its compiled-in copy of the score, pinned by
      * `PackQualityLedgerTest` to exactly the ledger column like every [Entry.quality]; a booking in
      * an EN data round (e.g. D-583's DE contractions' EN siblings, M11/D-591) bumps ledger and this
-     * constant in the same commit. Shown on the packs screen's built-in row next to
+     * constant in the same commit. D-584: the EN bigram hygiene refresh booked Q11, 18 -> 21. Shown
+     * on the packs screen's built-in row next to
      * `de.froehlichmedia.adaptkey.dictionary.DictionaryLoader.BUNDLED_DICTIONARY_VERSION` as
-     * `v4 · Q18` - the user call (2026-11-28 device round) asked for both values on the built-in
+     * `v5 · Q21` - the user call (2026-11-28 device round) asked for both values on the built-in
      * row, not only on installable packs.
      */
-    const val BUNDLED_ENGLISH_QUALITY = 18
+    const val BUNDLED_ENGLISH_QUALITY = 21
     
     /**
      * D-593: the catalog entry for [language], or null when the language has no hosted pack

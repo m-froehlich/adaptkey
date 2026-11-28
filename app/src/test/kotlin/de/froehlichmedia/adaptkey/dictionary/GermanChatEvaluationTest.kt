@@ -52,13 +52,15 @@ import java.io.File
  *
  * The deliberately-printed-only categories are the documented **baseline gaps** that the following
  * rounds exist to close: `gap_lexicon` and `contraction` (missing chat words like "tschüss"/"ciao"/
- * "geht's" - M3/D-583's register + contraction rounds) and the chat-context half of `nextword_chat`
- * (dead bigram contexts after "danke "/"gute " - M4/D-584's bigram revision). Their measured miss
- * rate IS the Vorher number for those rounds; each round lifts the floors it makes true and records
- * Vorher/Nachher in the History. The harness is also the calibration instrument for the
- * "not yet device-tuned" ranking constants ([FUZZY_COST_DECAY], [PREFIX_LENGTH_DECAY], the
+ * "geht's" - M3/D-583's register + contraction rounds, still open). The chat-context half of
+ * `nextword_chat` was M4/D-584's measure and is now a floored category: the D-584 bigram revision
+ * lifted it from the D-582 baseline's 39% @12 to 100% @12 (the calibrated chat-context ladder lives
+ * in the bundled bigram table; see Guide §7c's Q11 class for the window rule). Their measured miss
+ * rate IS the Vorher number for the rounds that close them; each round lifts the floors it makes
+ * true and records Vorher/Nachher in the History. The harness is also the calibration instrument
+ * for the "not yet device-tuned" ranking constants ([FUZZY_COST_DECAY], [PREFIX_LENGTH_DECAY], the
  * trigram-backoff weight) - a tuning round sweeps them here and takes the device Gegenprobe per the
- * §575 pattern; this round only establishes the baseline and keeps the constants untouched.
+ * §575 pattern; this harness's data rounds keep the constants untouched.
  *
  * Deliberately out of scope (documented, not modelled): the A-03 language-classifier verdict and
  * A-13's recovery layer sit *on top* of these paths in `AdaptKeyService` and can only ever suppress
@@ -307,10 +309,10 @@ class GermanChatEvaluationTest {
         assertTrue(common.at3 * 100.0 / common.n >= 70.0,
             "the ordinary bigram pipeline degraded: $common")
         val chat = rates.getValue("nextword_chat")
-        // D-582 baseline floor only - the chat half is mostly documented gap (M4/D-584 lifts it);
-        // this keeps the measured stock from silently rotting before that round lands.
-        assertTrue(chat.at12 * 100.0 / chat.n >= 25.0,
-            "next-word chat contexts degraded below the D-582 floor: $chat")
+        // D-584 lift: the M4 bigram revision took this from the D-582 baseline's 39% @12 to 100% @12.
+        // Floor with headroom (rot-guard, not a target), same convention as the chip floors above.
+        assertTrue(chat.at12 * 100.0 / chat.n >= 75.0,
+            "next-word chat contexts degraded below the D-584 floor: $chat")
     }
 
     // ---------------------------------------------------------------- documented gaps (print-only)

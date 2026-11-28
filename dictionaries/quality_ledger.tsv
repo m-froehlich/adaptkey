@@ -44,7 +44,7 @@ Q07	1	y	individual data fixes (missing words, frequency calibration)	D-327 D-329
 Q08	3	y	contraction round (apostrophe floors)	D-571 (en) / planned D-583 (de)	Q08	-	-	-	-	-	-	x	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
 Q09	3	y	markup-artifact sweep + typeability + gate denylist	D-581 (de, en) / blueprint rollout rest = D-592	Q09	-	-	-	-	x	-	x	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
 Q10	3	y	confusables audit (zero silent pairs outside the blacklist)	D-573 (en) / planned D-586 (de)	Q10	-	-	-	-	-	-	x	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
-Q11	3	y	bigram hygiene/revision (post-build repair; initial real-corpus bigrams do not book)	planned D-584 (de, en)	Q11	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
+Q11	3	y	bigram hygiene/revision (post-build repair; initial real-corpus bigrams do not book)	D-584 (de, en)	Q11	-	-	-	-	x	-	x	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
 Q12	5	y	colloquial register floors round	planned D-583 (de) / D-591 (en)	Q12	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
 Q13	1	-	hints refinement (D-497 multi-variant + D-513 union-merge delta)	D-513 (+ D-497 follow-ups); az built reform-conform after the fact (nothing to apply); el/sr/ru/uk have no hints.tsv	Q13	-	x	x	x	x	-	-	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	-	x	-	x	x	x	x	-	x
 Q14	1	y	veto-blocker data fix	D-567 (de, en)	Q14	-	-	-	-	x	-	x	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-

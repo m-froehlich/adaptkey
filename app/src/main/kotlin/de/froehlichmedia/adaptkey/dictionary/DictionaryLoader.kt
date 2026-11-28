@@ -55,6 +55,9 @@ object DictionaryLoader {
      * ndash/mdash/thinsp/deg(s)/middot(s)/apos removed; jpg/de/HTTP/HTTPS kept but lowered to
      * <= 200, OTHER) plus the matching bigram rows; without the bump no existing install would
      * see it (D-578's shape).
+     * D-584: bumped again - the EN bigram hygiene refresh (3,135 orphan rows out incl. the
+     * non-alpha class and the gt-remnants; Greece re-added to the EN dict as the one chat-real
+     * D-570 casualty, PROPER_NOUN 1,722) - `v5 · Q21` on the built-in row now.
      *
      * D-598: public since the language-pack rows show the bundled English dictionary's content
      * version alongside its quality indicator (`v4 · Q<en>` on the built-in row) - English has no
@@ -63,7 +66,7 @@ object DictionaryLoader {
      * Bump discipline unchanged: every EN-asset change forces this bump AND the bundled reseed in
      * the same commit (M8 pin).
      */
-    const val BUNDLED_DICTIONARY_VERSION = 4
+    const val BUNDLED_DICTIONARY_VERSION = 5
     
     /**
      * D-186: bump to force a one-time [SqliteDictionaryStore.purgeBundledDuplicatesFromLearned] on every

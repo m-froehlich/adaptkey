@@ -11,9 +11,16 @@ bleibt (echte Verb-Familie amp/amping/amped, §4-Philosophie, Freigabe im Chip).
 **M2 (D-582) erledigt 2026-11-28 (§582): Golden-Set-Harness steht (203 kuratierte Fälle,
 `GermanChatEvaluationTest` über die drei Geräte-Pfade), Baseline dokumentiert — die Kernzahl:
 stille Chat-Typo-Reparatur Recall 44 % (die dakne-Klasse unter der MEDIUM-Bar); Vorher/Nachher
-ist ab jetzt für jede Runde Pflicht.** Nächste Runde: M3 (D-583, DE-Messaging-Register +
-Apostroph-Kontraktionen, Pack 56 — die erste Runde, deren sichtbarer Gewinn in diesen Zahlen
-steigt).**
+ist ab jetzt für jede Runde Pflicht.**
+**M4 (D-584) erledigt 2026-11-28 (§590), per Nutzer-Call vor M3: DE-Bigramm-Revision
+(1.230 Junk-Rows raus, 162 Geographie-ADDs, 113-Paar-Chat-Leiter — nextword_chat @12
+39 % → 100 %) + erster EN-Refresh (3.135 Orphan-Rows raus, Greece re-added); Pack 56
+gepusht, Q11 de+en gebucht, Reseed 5, Gate +3 Bigramm-Checks, beide Cuts grün.
+Abweichungen: Pack-Nummer 56 statt 57 (M3 rückt auf 57), Kontraktions-Paare (`wie geht's`)
+nach M3 verschoben — `geht's` ist noch nicht im dict. Nächste Runde: M3 (D-583,
+DE-Messaging-Register + Apostroph-Kontraktionen, jetzt Pack 57 — die erste Runde, deren
+sichtbarer Gewinn in diesen Zahlen steigt; sie erbt die golden-set-Vorher 0/6 Kontraktion,
+0/7 Lexikon-Lücken und den silent-Recall 0,44).**
 
 Origin: Nutzer-Anfrage (2026-11-26). Die Wörterbuch-Qualität soll „auf ein neues Level“: bessere
 Chips, besser funktionierende Auto-Korrektur, echter messbarer und sichtbarer Mehrwert. Deutsch ist
@@ -333,6 +340,12 @@ Tier-3-Mini-LLM; die anderen Sprachpakete außer dem M12-Rollout-Rahmen.
   `Language-Contribution-Guide` dokumentieren; EN-Bigramm-Refresh (M10-Rest des alten Plans)
   nach demselben Verfahren, Ziel-Aufwand klein halten (Refresh statt Neuaufbau).
 - DE-Runde als Pack 57 (oder mit M3 kombiniert, wenn die Review-Listen gleichzeitig fertig sind).
+- **Erledigt 2026-11-28 (§590), vor M3 (Nutzer-Call):** als Pack 56 (M3 erbt 57). Die
+  Kontraktions-Paare (`wie geht's`-Klasse) sind bewusst nach M3 verschoben — `geht's` existiert
+  erst nach M3s dict-ADDs; alle übrigen Paare der Liste sind gelandet (113, fenster-kalibriert).
+  Messung: Orphans 44.916 exakt vs. **1.628 runtime-gefoldet** (Lookup-Semantik des Stores ist
+  die messende), verwaiste Rows sind **lebende Junk-Chips** (`nextWords`-Fallthrough), Q11
+  de+en gebucht, nextword_chat @12 39 % → 100 %.
 
 ### M5 — Register-Kalibrierung als Verfahren (alle Sprachen) — D-585
 
@@ -446,8 +459,12 @@ Tier-3-Mini-LLM; die anderen Sprachpakete außer dem M12-Rollout-Rahmen.
    DE 189.430/79.393, EN 88.732/79.839, Pack 55 gepusht, Reseed 4, `amp`-Abweichung dokumentiert.**
 2. **M2** (D-582) direkt danach — Baseline auf dem bereinigten Stand, dann gilt Vorher/Nachher
    für alle weiteren Runden.
-3. **M3** (D-583) — der sichtbare Kern (Register + Kontraktionen), Pack 56.
-4. **M4** (D-584) — Bigramm-Revision, Pack 57; EN-Refresh parallel klein.
+3. **M3** (D-583) — der sichtbare Kern (Register + Kontraktionen), **jetzt Pack 57** (M4 hat
+   Pack 56 genommen, Nutzer-Call 2026-11-28); M3 übernimmt zusätzlich die Kontraktions-Paare
+   aus M4s Chat-Kontext-Liste (`wie geht's`-Klasse).
+4. **M4** (D-584) — Bigramm-Revision, ~~Pack 57~~ **Pack 56**; EN-Refresh parallel klein.
+   — **ERLEDIGT 2026-11-28 (§590), vor M3: DE 189.592/78.260, EN 88.733/76.719, Pack 56
+   gepusht, Reseed 5, Q11 de+en gebucht, nextword_chat @12 39 → 100.**
 5. **M5** (D-585) — Verfahrensdokumentation (Blend nur als dokumentierte Option, §4-3 entschieden).
 6. **M6** (D-586) — DE-Konfusables-Audit.
 7. **M7** (D-587) — entschieden (Schwelle bauen), kleine Code-Runde mit Bump.

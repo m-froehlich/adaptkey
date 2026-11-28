@@ -42,9 +42,30 @@
 #     German): the markup tokens that are real English words (lt/amp/reg/copy/para/dagger) plus the
 #     archaic rest aßt/buk/wob/gor. For the archaic four the D-206 blacklist mechanism itself was
 #     superseded by the D-473-followup (archaic spellings should not exist in the dictionary at all),
-#     so this denylist IS the modern "blacklist": removal + re-introduction fails the gate.
+#     so this denylist IS the modern "blacklist": removal + re-introduction fails the gate. D-584
+#     adds `daß` on the same D-473-followup logic (the dict carries `dass`).
+#
+# D-584 (the plan's M4 gate extension): when a sibling `bigram.tsv` sits next to the dict.tsv under
+# review, the gate also runs the BIGRAM HYGIENE (the Ziel-3 invariants of
+# `dictionary-quality-next-level.md`, documented in Guide §7c's Q11 class):
+#   - ORPHAN ROWS (must be 0): both sides must be known words of the dict under review, looked up
+#     exactly the way the runtime looks them up (lower-cased; see InMemoryDictionaryStore, whose
+#     unigram index is keyed entry.word.lowercase() and whose bundled bigram keys are
+#     previousWord.lowercase()+sep+word.lowercase()). Unknown continuations are NOT silently dead -
+#     store.nextWords() falls through to the raw successor and the suggestion bar shows the junk chip.
+#   - NON-ALPHA KEYS (must be 0): a key is letters or apostrophes only - the plan's km²-class rule.
+#     Real accented letters (é, ñ, á ...) pass; digits, symbols and whitespace fail.
+#   - FOREIGN-LEAKAGE (must be 0): rows where NEITHER side is known in this language's dict but BOTH
+#     sides are known in the other core vocabulary (de <-> en; resolved relative to this script,
+#     skipped gracefully when the other dict is absent). A labeled subset of the orphan check - it
+#     stays separate so a future loanword addition to one dict can never quietly re-admit the other
+#     language's corpus pairs (M3 adds sorry/nice/ok-class loanwords; this check must not start
+#     flagging `ok`-adjacent rows once `ok` is de-known, and it must still catch pairs like
+#     `bar->from` even if `from` ever became a de entry).
 
 import sys
+import os
+import re
 from collections import Counter
 
 # D-575: known-artefact denylist (the headline removals of D-567/D-568/D-569/D-570).
@@ -87,7 +108,57 @@ MARKUP_ARTEFACTS = {
 GERMAN_ARTEFACTS = {
     "lt", "amp", "reg", "copy", "para", "dagger",
     "aßt", "buk", "wob", "gor",
+    "daß",
 }
+
+
+# D-584: the sibling bigram.tsv's hygiene. The lookups mirror the runtime (plain lowercase, see
+# InMemoryDictionaryStore); the key rule is letters-or-apostrophes; the leakage check compares
+# against the other core vocabulary (de <-> en) resolved relative to THIS script.
+BIGRAM_OTHER_DICT = {
+    False: os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "app", "src", "main", "assets", "en", "dict.tsv"),
+    True: os.path.join(os.path.dirname(os.path.abspath(__file__)), "de", "dict.tsv"),
+}
+
+
+def _bigram_key_ok(word):
+    return all(ch.isalpha() or ch == "'" for ch in word)
+
+
+def bigram_checks(dict_path, words_lower, lang_en):
+    """Returns (orphans, non_alpha, leakage, row_count); checks run only when the sibling
+    bigram.tsv exists next to the dict under review (Guide §7c, Q11)."""
+    bigram_path = os.path.join(os.path.dirname(dict_path), "bigram.tsv")
+    if not os.path.exists(bigram_path):
+        return None, None, None, 0
+    other_path = BIGRAM_OTHER_DICT[lang_en]
+    other_words = set()
+    if os.path.exists(other_path):
+        with open(other_path, encoding="utf-8") as f:
+            for line in f:
+                parts = line.split("\t")
+                if parts and parts[0]:
+                    other_words.add(parts[0].lower())
+    orphans, non_alpha, leakage = [], [], []
+    rows = 0
+    with open(bigram_path, encoding="utf-8") as f:
+        for line in f:
+            line = line.rstrip("\n")
+            if not line:
+                continue
+            parts = line.split("\t")
+            if len(parts) != 3:
+                continue
+            rows += 1
+            prev, nxt = parts[0].lower(), parts[1].lower()
+            prev_known, next_known = prev in words_lower, nxt in words_lower
+            if not prev_known or not next_known:
+                orphans.append((parts[0], parts[1]))
+                if not prev_known and not next_known and prev in other_words and nxt in other_words:
+                    leakage.append((parts[0], parts[1]))
+            if not _bigram_key_ok(prev) or not _bigram_key_ok(nxt):
+                non_alpha.append((parts[0], parts[1]))
+    return orphans, non_alpha, leakage, rows
 
 
 def main(path, capitalises_nouns=False, lang_en=False):
@@ -135,6 +206,9 @@ def main(path, capitalises_nouns=False, lang_en=False):
             if by_lower.get(c.lower(), 0) < CONTRACTION_FLOOR
         ]
 
+    # D-584: sibling-bigram hygiene (runs whenever bigram.tsv sits next to the dict under review)
+    b_orphans, b_non_alpha, b_leakage, b_rows = bigram_checks(path, words_lower, lang_en)
+
     print(f"Total rows: {len(rows)}")
     print(f"Case-insensitive duplicates (must be 0): {len(dupes)}")
     if dupes:
@@ -172,11 +246,23 @@ def main(path, capitalises_nouns=False, lang_en=False):
         print(f"Lowercase bare-NOUN rows (must be 0, D-581): {len(lowercase_bare_noun)}")
         if lowercase_bare_noun:
             print("  sample:", lowercase_bare_noun[:10])
+    if b_orphans is not None:
+        print(f"Bigram rows reviewed (D-584 sibling hygiene): {b_rows}")
+        print(f"Bigram orphan rows (must be 0, D-584): {len(b_orphans)}")
+        if b_orphans:
+            print("  sample:", b_orphans[:10])
+        print(f"Bigram non-alpha keys (must be 0, D-584 km²-class rule): {len(b_non_alpha)}")
+        if b_non_alpha:
+            print("  sample:", b_non_alpha[:10])
+        print(f"Bigram foreign-leakage rows (must be 0, D-584 de<->en): {len(b_leakage)}")
+        if b_leakage:
+            print("  sample:", b_leakage[:10])
 
     ok = (not dupes and not non_positive and not orphaned_lemma and not bare_noun
           and not artefacts and not contraction_holes
           and not markup_artefacts and not nontypable
-          and not german_artefacts and not lowercase_bare_noun)
+          and not german_artefacts and not lowercase_bare_noun
+          and not b_orphans and not b_non_alpha and not b_leakage)
     print("QUALITY GATE:", "PASS" if ok else "FAIL")
     return 0 if ok else 1
 

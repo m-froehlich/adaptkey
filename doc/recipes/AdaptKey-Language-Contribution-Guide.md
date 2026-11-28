@@ -490,6 +490,52 @@ coverage (greeting/function-word continuations with documented floors, D-584's l
 method with sentence-boundary guard documented in the guide (§3/M4). Initial real-corpus bigrams
 do NOT book (every pipeline pack has them); only the post-build revision books.
 
+Reference implementation - D-584 (de, en; the numbers below are de's, en ran the same classes):
+
+1. **Runtime-folded orphan test.** A bigram row is an orphan when either side's *lower-cased* form
+   is absent from the dict's lower-cased key set - exactly the runtime's own lookup semantics
+   (`InMemoryDictionaryStore` keys unigrams and bigrams by `.lowercase()`). An exact-match count
+   over-counts massively: the dict stores nouns capitalised, the corpus bigrams carry raw tokens
+   (`menschen` is alive via dict's `Menschen`; D-582's pre-round count of 1,199 became 1,628 for
+   the same reason).
+2. **Orphan rows are live junk, not dead weight.** `store.nextWords()` falls through to the raw
+   successor for unknown words (`learned[successor]?.word ?: unigrams[successor]?.word ?:
+   successor`) and the prediction path never filters by known-ness - orphan rows surface as junk
+   chips (`du -> nord`, `max -> planck`, `in -> madrid`). Resolving them is chip work, not
+   hygiene theater.
+3. **Per-word decision: add-or-drop.** Genuine geography/chat words go into dict.tsv as
+   `NOUN,PROPER_NOUN` (precedent: `Berlin`/`Wien`/`Goethe`) with freq = max(bigram mass, 200)
+   and the row survives; persons, dated entities, villages, minor rivers, EN-words without a DE
+   reading, `daß`-class old orthography and non-alpha keys lose their rows. D-584's split:
+   162 adds, 1,213 row drops, 415 rows resolved by the adds.
+4. **The non-alpha rule is letters-or-apostrophes** (Unicode letters, `'` allowed for the EN
+   contraction future): `é`/`ñ`-class loanwords pass, the `km²`/`m³` digit-symbol class drops -
+   even when the word itself is dict-known (D-584 dropped those 17 known-word rows too; the dict
+   keeps its own `km²`-class, that pre-existing decision stands).
+5. **Leakage check de<->en.** Rows where NEITHER side is this language's dict-word but BOTH sides
+   are the other core vocabulary's (`bar->from`, `university->of`) - a labeled subset of the
+   orphan check, kept separate so a future loanword addition (M3's `sorry`/`nice`/`ok`) can never
+   quietly re-admit the other language's corpus pairs.
+6. **Chat-context floors must clear the 12-slot window.** The whole continuation machinery is
+   capped at 12 candidates (`maxCandidates`); a flat tier floods large contexts and evicts real
+   continuations (`ich->mich` 129 fell out of `ich`'s window behind fourteen tier-300 pairs - the
+   golden set caught it as a chip_pin regression). Calibrate each context's ladder against its
+   existing 12th-slot count and grade the grid so wanted words land inside the window while
+   existing continuations keep theirs; deeper grid entries still count as stock and still feed
+   the chip-ranking bigram bonus, only the prediction window is capped.
+7. **Golden-set numbers ride the round.** The calibrated ladder is measured by the language's
+   evaluation harness before the round commits: de went nextword_chat @12 39% -> 100% (M2
+   baseline -> D-584), the floor lifted 25% -> 75% with headroom.
+8. **EN refresh, small.** "Refresh" without a new corpus pull is the same hygiene pass over the
+   bundled `bigram.tsv` (D-584: 3,135 orphan rows out incl. the non-alpha class and `gt`
+   remnants; exactly one chat-real D-570 casualty re-added - `Greece`, PROPER_NOUN 1,722). The
+   D-575 denylist headlines (`United`/`Gulf`/`Bureau`/`Testament`/`Isle`/person tops) stay gone -
+   re-adding one is its own user decision, not a hygiene side effect. A full re-corpus refresh
+   remains a new-dump run through the builder, exactly like a new language's step 0.
+9. **Gate anchor.** `dictionaries/quality_gate.py` runs all three checks automatically when a
+   sibling `bigram.tsv` sits next to the dict under review (orphan rows 0, non-alpha keys 0,
+   foreign-leakage 0) - see the gate header's D-584 paragraph.
+
 #### Q12 — Colloquial register floors round (weight 5)
 The messaging-register round: a curated floors catalogue (~300-600 entries, documented rank list
 per D-571's pattern) for greetings/particles/colloquialisms the encyclopedic corpus starves
@@ -753,6 +799,12 @@ rather than silently treating it as equivalent to a language that does have its 
    explicitly, in your PR, the same way step 8 already asks you to. Such a language must also pass
    `--capitalises-nouns` to `dictionaries/quality_gate.py`, whose bare-NOUN check encodes the *other*
    convention and would otherwise report every correctly-tagged noun as a violation.
+
+   **Keep `bigram.tsv` next to `dict.tsv` (D-584).** When the sibling file exists, the gate also runs the
+   bigram hygiene - orphan rows (runtime-folded lookup, must be 0), non-alpha keys (letters/apostrophes
+   only, must be 0) and the de<->en foreign-leakage screen - see §7c's Q11 class for the per-check
+   rationale and the calibration rules. A language without a bigram table skips the block; a language
+   with one now owes it the same cleanliness as its dict.
 
    **Run `dictionaries/lemma_check.py` alongside it (D-467).** `quality_gate.py` only verifies that no
    `lemma` value points at a word that does not exist; this one checks the defects that survive that -
