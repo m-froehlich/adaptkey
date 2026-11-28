@@ -1,14 +1,11 @@
 # AdaptKey — Plan: Sprachpaket-Basis-Hinweis (dynamisch, de-referenziert über Kern-Verfahren)
 
-**Status: IMPLEMENTED (2026-11-28, §588 + §589-Geräte-Call, v1.3.34/634) — NOT yet
-device-confirmed in voller Breite (die Zeilen-Anordnung kam als „fast perfekt" mit einem
-Nachjustierungs-Call zurück, der in §589 im selben Release gelandet ist; ausstehend: der
-Frischinstallations-Toast auf einem Basis-Pack, Deutsch und die built-in-Zeile ohne Label).
-Umgearbeitet im zweiten Nutzer-Loop: die harte Score-Schwelle (12/13, ursprünglicher Entwurf) ist
-verworfen — die Einstufung leitet sich dynamisch aus dem Qualitäts-Ledger ab: ein Pack bekommt den
-Basis-Hinweis, solange ihm gegenüber der deutschen Referenz ein Kern-Verfahren
-(Korrektur-/Erwartungs-relevante Klasse) fehlt. Dritter Loop: der dezente Farb-Hinweis in den
-Paketzeilen selbst ist beschlossen und gelandet (§3.5).**
+**Status: CLOSED (2026-11-28, device-confirmed) — die dynamische Basis-Hinweis-Kalibrierung ist
+gelandet und vom Nutzer am Gerät bestätigt („Perfekt"): de-referenzierte Kern-Verfahren-Ableitung
+aus dem Qualitäts-Ledger statt harter Score-Schwelle (zweiter Loop — der erste Entwurf mit der
+12/13-Schwelle wurde verworfen), der dezente Zeilen-Hinweis in der Paketübersicht (dritter Loop)
+und die Geräte-Nachjustierung §589 (`v3 · Q12 (Basis)` — die Einstufung gruppiert mit dem
+Q-Wert). v1.3.34/634; die offenen Punkte §6 sind alle entschieden (§588/§589).**
 
 Origin: Nutzer-Anfrage (2026-11-28). Ursprünglicher Wunsch: wer ein Sprachpaket frisch
 installiert, soll benachrichtigt werden, wenn es nur Basis-Qualität hat — damit die Erwartungen
@@ -338,6 +335,11 @@ Bewusst nicht (D-600): kein Score-Schwellwert, kein `QualityTier`-Enum, kein
 3. Nur Frischinstallation, nie Updates; keine Amber-Variante; keine `installedQuality`-Persistenz;
    Toast statt Dialog; keine dritte `version.txt`-Zeile (durch das Referenz-Modell obsolet
    geworden, §4.1).
+
+**Alle vier Punkte sind mit der Umsetzung entschieden (§588/§589): die core-Menge wie empfohlen
+(Q08 core, aber inaktiv bis D-583 sie in de bucht), keine Klassen-Titel im Toast, der
+Zeilen-Hinweis kam per Geräte-Call des dritten Loops als farbiger Suffix der Verfügbarkeitsansicht
+(§3.5) und das `n`-Zeichen ist mit der core-Spalte eingeführt.**
 
 **Offen (klein; die Runde entscheidet, keiner blockiert):**
 

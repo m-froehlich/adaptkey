@@ -27807,3 +27807,7 @@ boundary stays untouched. No version bump: 1.3.34/634 is committed but not yet p
 rides the same release (D-386 precedent). UI-only, imports gained Spannable/SpannableStringBuilder/
 ForegroundColorSpan. Plan 3.5 and the D-601 Progress entry reworded to the final arrangement;
 suite re-run green, APK rebuilt.
+
+Device round closed the topic 2026-11-28 ("Perfekt") - the topic is device-confirmed: plan
+`pack-quality-tier.md` moved to done with its status header closed, and AdaptKey-Progress gained
+the D-600/D-601/D-602 resolved entries.
