@@ -7617,7 +7617,16 @@ class AdaptKeyService : InputMethodService() {
         // candidate was never displayed (an exact-match alternate the S-02 filter removed as the typed
         // spelling itself) keeps the historical back-append shape, since it has no slot to take.
         val withAmbiguousCasing = if (composing.isEmpty()) {
-            expandAmbiguousCasingInPlace(items)
+            // D-603-followup (user call 2026-11-28, superseding D-463's "always offer both" answer):
+            // the next-word window offers a candidate's own surface only. The expansion doubled every
+            // §6-ambiguous prediction into two slots (the device's Der/der, In/in, Das/das pairs after
+            // "wie" - learned NOUN-category entries over the bundled article rows) and, capped at C-03,
+            // crowded the genuinely next-ranked candidates (geht's after "wie") out of the bar. The
+            // commit outcome is unchanged: with an empty composing the NORMAL branch already capitalises
+            // per §6 at tap time (D-440-followup), so "das" commits as "Das" at a sentence start exactly
+            // like its removed dual chip did. The typing-time path below keeps both surfaces (D-404-
+            // followup design, untouched).
+            items
         } else {
             AmbiguousCasingPlacement.insertInPlace(items, pendingAmbiguousCasingChips, config.maxSuggestions)
         }
