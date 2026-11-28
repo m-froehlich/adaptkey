@@ -15,7 +15,7 @@ ist ab jetzt für jede Runde Pflicht.**
 **M4 (D-584) erledigt 2026-11-28 (§590), per Nutzer-Call vor M3: DE-Bigramm-Revision
 (1.230 Junk-Rows raus, 162 Geographie-ADDs, 113-Paar-Chat-Leiter — nextword_chat @12
 39 % → 100 %) + erster EN-Refresh (3.135 Orphan-Rows raus, Greece re-added); Pack 56
-gepusht, Q11 de+en gebucht, Reseed 5, Gate +3 Bigramm-Checks, beide Cuts grün.
+gepusht, Q11 de+en gebucht, Reseed 5, Gate +3 Bigramm-Checks, beide Cuts grün; device-confirmed 2026-11-28 (§591).
 Abweichungen: Pack-Nummer 56 statt 57 (M3 rückt auf 57), Kontraktions-Paare (`wie geht's`)
 nach M3 verschoben — `geht's` ist noch nicht im dict. Nächste Runde: M3 (D-583,
 DE-Messaging-Register + Apostroph-Kontraktionen, jetzt Pack 57 — die erste Runde, deren

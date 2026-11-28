@@ -27878,3 +27878,18 @@ foreign-leakage de<->en 0) - both cuts PASS (de --capitalises-nouns, en --lang e
 Q11 grew the per-check procedure (nine rules) and Guide §8 gained the keep-bigram-next-to-dict
 note. Full suite 2,042 green. Docs: History §590, Progress D-584, plan status header + §5
 order notes (M3 next, pack numbering shifted one up).
+
+## §591 - Docs: D-584 device-confirmed - the bigram revision's device cycle verified live on the 1.3.35/635 test build
+
+User device round on the signed 1.3.35/635 build (SHA256
+b3e1095c406750bf5094401d54e7974e631e446336d6892482b7f7d7cd9aeb65), same day as §590: verdict "Super. Das
+können wir abhaken." - the round's delivery checklist ran clean: the install reseeds the bundled
+EN data to v5 (the hygiene-refreshed bigram table and Greece ride the build - byte-verified
+against the repo before shipping), the amber space marker flagged the genuinely pending de pack
+56 (the D-593..D-596 marker cycle re-verified against a real update), the pack-56 import put the
+162 geographic dict words and the calibrated chat-context ladder live on the device (chips after
+"danke "/"gute "/"hallo "/"wie " now come from the bundled table - the harness's @12 100% holds
+where it matters), the built-in row shows v5 · Q21 (Basis) and the de row v56 · Q26, and the
+silent path stayed put (dur->dir still fires, no new silent corrections). Progress D-584 resolved
+as device-confirmed. M3/D-583 keeps its recorded Vorher numbers (contraction 0/6, gap_lexicon
+0/7, silent chat-typo recall 0.44) and is next (pack 57).
