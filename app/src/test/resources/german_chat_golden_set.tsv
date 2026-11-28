@@ -187,6 +187,11 @@ contraction	chip	läufts	-	-	läuft's	hit
 contraction	chip	tuts	-	-	tut's	hit
 contraction_case	chip	Gehts	-	-	geht's	hit
 contraction_case	chip	Machs	-	-	mach's	hit
+# D-583 device followup (2026-11-28): the wie->geht's pair landed at 800 (rank 19 of the densest
+# bigram window in the dict - 132 wie-continuations) and fell out of the maxCandidates=12 window
+# (Guide §7c rule 6); the device round caught it. Lifted to 2400 (rank 3, behind only die/der) and
+# measured here next to the existing wie->geht case.
+nextword_chat	nextword	-	wie	-	geht's	hit
 nextword_chat	nextword	-	ich	-	habe	hit
 nextword_chat	nextword	-	ich	-	bin	hit
 nextword_chat	nextword	-	ich	-	werde	hit

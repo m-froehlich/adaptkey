@@ -611,8 +611,11 @@ object LanguagePackCatalog {
             // apostrophe contractions geht's..tut's, kriegen/zocken/chillen-class verb families)
             // + 107 register lifts (danke 49 -> 15000, ich -> 15000, gestern 49 -> 4000, Grüße/Gruß,
             // Mal/Halt/Moment +OTHER register tag); gap_lexicon 0% and contraction 0% @3 -> floored
-            // (Q08 + Q12 booked de: 26 -> 34) - pack 56 -> 57, pushed in-round.
-            version = 57,
+            // (Q08 + Q12 booked de: 26 -> 34) - pack 56 -> 57, pushed in-round. Device followup:
+            // wie->geht's landed at 800 (rank 19 of 132 wie-continuations, the densest bigram
+            // window) and fell out of the maxCandidates=12 window - lifted to 2400 (rank 3,
+            // behind only die/der), golden-set case added - pack 57 -> 58.
+            version = 58,
             quality = 34,
             // D-600: German is the base-notice reference - it has every German-booked core class by
             // definition, so its missing set is always empty (the TSV derivation says the same; the

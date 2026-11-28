@@ -31,7 +31,13 @@ Frequenzgeometrie dokumentiert: ist/war/hat-Nachbarn + Warschau-Präfix), silent
 (Push über den eigenen git-Push), Q08+Q12 de gebucht (26→34), Catalog de 57/Q34, beide Gates
 grün. Offen: M5 (Register-Verfahren), M6 (Konfusables-Audit), M7 (Veto-Schwelle), M9/M10,
 M11, M12; der 1.3.35-Tester bekommt Pack 57 mit dem nächsten Gerätetest.**
-
+**Device-Runde 2026-11-28 (§593) auf 1.3.36/636 + Pack 57: größtenteils bestätigt (Chips,
+Kontraktionen, stille Reparaturen, Screen-Labels); gefunden: „Wie " schlug nicht geht's vor —
+das Paar lag auf 800 (Rang 19 von 132 wie-Continuations, dichtestes Bigramm-Fenster, D-584-
+Fensterregel) und fiel aus dem 12er-Fenster; Fix in Pack 58 (2400, Rang 3, Golden-Set-Fall
+nachgetragen — 212 Fälle, @12 100 %), Re-Test offen. Deployment-Lektion zweifach: CDN-/Browser-
+Cache zwischen Push und Download (D-580-Sibling) und „ein Paar ohne Golden-Set-Fall ist ein
+unvermessenes Paar" — die Fensterregel gilt auch für Nachtrags-Paare.**
 Origin: Nutzer-Anfrage (2026-11-26). Die Wörterbuch-Qualität soll „auf ein neues Level“: bessere
 Chips, besser funktionierende Auto-Korrektur, echter messbarer und sichtbarer Mehrwert. Deutsch ist
 die Blaupause; Englisch hat eine Sonderrolle, weil es **immer mitkonsultiert** wird (D-106-Veto,
