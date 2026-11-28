@@ -695,3 +695,4 @@ Konventionen:
 
 
 **Nächste freie Nummer: D-603.** (Höchste vergebene: D-602.)
+| D-603 | Nextword Window wkey Dedup | The next-word window dedups fold-variant duplicates (die/Der, in/In, das/Das) to one slot - the higher-scoring surface wins and keeps its word; chip typing keeps S-02/D-196 | ← Device finding of dictionary-quality-next-level.md |

@@ -734,8 +734,26 @@ class DictionarySuggestionProvider(
                 val bigramScore = rankingBigramFrequency(previousWord, word)
                 scores[word] = if (hasTrigramContext) bigramScore * TRIGRAM_BACKOFF_WEIGHT else bigramScore
             }
-        return scores.entries
-            .sortedByDescending { it.value }
+        // D-603: dedup fold-variant duplicates to one slot before the window cut. The learned overlay and
+        // the bundled rows are the same candidate at different surfaces (a learned "Der" over the bundled
+        // "der" row, "Gäste"/"Gaste", trigram path vs. bigram path) - before this fix each surface burned
+        // its own window slot, and on a real device with months of history that floods the window with
+        // die/Der + in/In + das/Das-style pairs while the genuinely next-ranked bundled candidate (e.g.
+        // geht's after "wie") falls out (History §593's device reading, the user's own call to soften the
+        // both-surfaces rule here: once an n-gram exists for one surface, only that surface is offered).
+        // The higher-scoring surface wins the slot and keeps its word as the display/commit form; the
+        // freed slots go to the next ranked candidates. Chip typing keeps its own surface rules (S-02/
+        // D-196 untouched) - this dedup is the next-word window only.
+        val deduped = LinkedHashMap<String, Pair<String, Double>>()
+        for ((word, value) in scores) {
+            val folded = diacriticFolding.fold(word.lowercase())
+            val current = deduped[folded]
+            if (current == null || current.second < value) {
+                deduped[folded] = word to value
+            }
+        }
+        return deduped.values
+            .sortedByDescending { it.second }
             .take(maxCandidates)
             .map { (word, value) -> Suggestion(word, value) }
     }
