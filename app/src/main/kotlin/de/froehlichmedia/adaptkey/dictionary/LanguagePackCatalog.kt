@@ -70,21 +70,24 @@ object LanguagePackCatalog {
     // and plan `pack-quality-tier.md`) - today 28 of the 31 entries. Declared BEFORE [ENTRIES]:
     // the list's own Entry construction reads this default, so a declaration below the list would
     // read it still-uninitialised (companion properties init in declaration order). D-584: German
-    // booked Q11 (bigram hygiene), widening every pack's reference by that class.
-    val DEFAULT_CORE_MISSING: Set<String> = setOf("Q01", "Q02", "Q07", "Q09", "Q11", "Q14")
+    // booked Q11 (bigram hygiene), widening every pack's reference by that class. D-583: German
+    // booked Q08 (contractions) and Q12 (register floors), widening it again.
+    val DEFAULT_CORE_MISSING: Set<String> =
+        setOf("Q01", "Q02", "Q07", "Q08", "Q09", "Q11", "Q12", "Q14")
     
     /**
      * D-600: the bundled English dictionary's [Entry.coreMissing] analogue - English has no [Entry]
      * (never hosted, never installable), so its base-notice state lives in this constant, pinned by
      * `PackQualityLedgerTest` to exactly the ledger's `en`-column derivation like
-     * [BUNDLED_ENGLISH_QUALITY] is for the score. Today: English has the Q01/Q02/Q09/Q11/Q14 core
-     * classes (its own EN-cycle rounds plus D-584's bigram hygiene) but not the Q07 individual-fixes
-     * round German has had repeatedly (D-327/D-329/D-330/D-402/D-466/D-469/D-473/D-476/D-480/D-545).
-     * Never rendered as a
+     * [BUNDLED_ENGLISH_QUALITY] is for the score. Today: English has the Q01/Q02/Q08/Q09/Q11/Q14
+     * core classes (its own EN-cycle rounds, D-571's contractions, D-584's bigram hygiene) but not
+     * the Q07 individual-fixes round German has had repeatedly (D-327/D-329/D-330/D-402/D-466/
+     * D-469/D-473/D-476/D-480/D-545) nor Q12's register floors (D-583's de round; en's own is
+     * D-591). Never rendered as a
      * fresh-install toast (English is never installed), but shown as the built-in row's dezent base
      * label, exactly like every pack row's.
      */
-    val BUNDLED_ENGLISH_CORE_MISSING: Set<String> = setOf("Q07")
+    val BUNDLED_ENGLISH_CORE_MISSING: Set<String> = setOf("Q07", "Q12")
     
     /** All available language packs, in display order. */
     val ENTRIES: List<Entry> = listOf(
@@ -603,8 +606,14 @@ object LanguagePackCatalog {
             // non-alpha km²-class), 162 geographic dict gaps filled (NOUN,PROPER_NOUN, freq =
             // max(bigram mass, 200)), the calibrated 113-pair chat-context ladder (nextword_chat
             // @12 39% -> 100% in GermanChatEvaluationTest) - pack 55 -> 56, pushed in-round.
-            version = 56,
-            quality = 26,
+            // D-583: the messaging register + contractions - 106 new chat surfaces (tschüss/ciao/
+            // moin-class greetings, haha/okay-class reactions, lg/hd-class abbreviations, the 12
+            // apostrophe contractions geht's..tut's, kriegen/zocken/chillen-class verb families)
+            // + 107 register lifts (danke 49 -> 15000, ich -> 15000, gestern 49 -> 4000, Grüße/Gruß,
+            // Mal/Halt/Moment +OTHER register tag); gap_lexicon 0% and contraction 0% @3 -> floored
+            // (Q08 + Q12 booked de: 26 -> 34) - pack 56 -> 57, pushed in-round.
+            version = 57,
+            quality = 34,
             // D-600: German is the base-notice reference - it has every German-booked core class by
             // definition, so its missing set is always empty (the TSV derivation says the same; the
             // explicit emptySet() documents the intent and keeps the pin's German assertion honest).
@@ -747,7 +756,7 @@ object LanguagePackCatalog {
             // core classes - its notice set is the reference minus Q01 (the default would overstate
             // the gap by Q01). D-584: the reference widened by Q11 (bigram hygiene), Greek has not
             // booked it.
-            coreMissing = setOf("Q02", "Q07", "Q09", "Q11", "Q14")
+            coreMissing = setOf("Q02", "Q07", "Q08", "Q09", "Q11", "Q12", "Q14")
         ),
         Entry(
             Language.FRENCH,

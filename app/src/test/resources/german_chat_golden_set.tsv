@@ -15,10 +15,11 @@
 #                no_silent - safety class: the path must NOT silently correct the token
 #                  (typed word is correct, rare-but-real, or deliberately left alone)
 #
-# Gap categories (gap_lexicon, contraction, and the explicitly-listed nextword_chat gaps) are
-# measured and printed for the D-582 baseline but carry no floor yet - M3 (D-583) must lift the
-# lexicon/contraction gaps, M4 (D-584) the next-word chat contexts; each round pins its own
-# Vorher/Nachher numbers in the History.
+# Gap categories: M4 (D-584) lifted the next-word chat contexts to a floored category. M3 (D-583,
+# 2026-11-28) lifted the lexicon and contraction gaps: `gap_lexicon` and `contraction` are now
+# floored rot-guards (Vorher 0% everywhere, the History entry §592 has the measured Nachher), and
+# the new `contraction_case` category measures the §6 sentence-start / D-196 chip-case forms
+# (capitalised typed token) as print-only stock. Each round pins its own Vorher/Nachher in the History.
 # category	mode	typed	previous	previous2	expected	kind
 greeting	chip	dank	-	-	danke	hit
 greeting	chip	danke	-	-	danke	hit
@@ -178,6 +179,14 @@ contraction	chip	ists	-	-	ist's	hit
 contraction	chip	wars	-	-	war's	hit
 contraction	chip	hats	-	-	hat's	hit
 contraction	chip	machs	-	-	mach's	hit
+# D-583 wave (2026-11-28): the register round's own cases - the four new contraction surfaces plus
+# the §6 sentence-start / D-196 chip-case forms (capitalised typed token, case-insensitive compare).
+contraction	chip	bleibts	-	-	bleibt's	hit
+contraction	chip	siehs	-	-	sieh's	hit
+contraction	chip	läufts	-	-	läuft's	hit
+contraction	chip	tuts	-	-	tut's	hit
+contraction_case	chip	Gehts	-	-	geht's	hit
+contraction_case	chip	Machs	-	-	mach's	hit
 nextword_chat	nextword	-	ich	-	habe	hit
 nextword_chat	nextword	-	ich	-	bin	hit
 nextword_chat	nextword	-	ich	-	werde	hit

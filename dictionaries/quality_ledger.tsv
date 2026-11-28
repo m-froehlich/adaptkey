@@ -15,8 +15,8 @@
 #     BEHAVIOUR - the base-notice expectation of plan `pack-quality-tier.md`:
 #     a language shows the base-quality notice while it lacks a core class that German (the
 #     reference; it can never show the notice itself) has booked. Core classes German has not
-#     booked yet are dormant (e.g. Q10/Q11/Q12 until the D-586/D-584/D-583 rounds) and create
-#     no expectation until German books them.
+#     booked yet are dormant (e.g. Q10 until the D-586 round; Q11/Q12 went live with D-584/D-583)
+#     and create no expectation until German books them.
 #   - ids are unique and Q-prefixed; weights are positive integers and NEVER re-weighted after landing.
 #   - Rows are only ever added; applying an existing class to a further language only extends that
 #     row's "x" marks. Higher-value follow-up work gets a NEW row (e.g. an accumulation stage),
@@ -41,11 +41,11 @@ Q04	5	-	paradigm completion (Wortfamilien)	s322 + adjective round + D-462 (de) /
 Q05	2	-	bare-noun capitalisation safety fix (retrofit rounds only)	D-444 (el, en); pipeline packs have the check structurally from initial build (Guide step 4) - nothing to book	Q05	-	-	-	-	-	x	x	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
 Q06	2	-	lemma-column repair (cycles + chain flattening)	D-467 (de) / D-468 (all other packs)	Q06	x	x	x	x	x	x	-	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x
 Q07	1	y	individual data fixes (missing words, frequency calibration)	D-327 D-329 D-330 D-402 D-466 D-469 D-473 D-476 D-480 D-545 (de)	Q07	-	-	-	-	x	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
-Q08	3	y	contraction round (apostrophe floors)	D-571 (en) / planned D-583 (de)	Q08	-	-	-	-	-	-	x	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
+Q08	3	y	contraction round (apostrophe floors)	D-571 (en) / D-583 (de)	Q08	-	-	-	-	x	-	x	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
 Q09	3	y	markup-artifact sweep + typeability + gate denylist	D-581 (de, en) / blueprint rollout rest = D-592	Q09	-	-	-	-	x	-	x	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
 Q10	3	y	confusables audit (zero silent pairs outside the blacklist)	D-573 (en) / planned D-586 (de)	Q10	-	-	-	-	-	-	x	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
 Q11	3	y	bigram hygiene/revision (post-build repair; initial real-corpus bigrams do not book)	D-584 (de, en)	Q11	-	-	-	-	x	-	x	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
-Q12	5	y	colloquial register floors round	planned D-583 (de) / D-591 (en)	Q12	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
+Q12	5	y	colloquial register floors round	D-583 (de) / planned D-591 (en)	Q12	-	-	-	-	x	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
 Q13	1	-	hints refinement (D-497 multi-variant + D-513 union-merge delta)	D-513 (+ D-497 follow-ups); az built reform-conform after the fact (nothing to apply); el/sr/ru/uk have no hints.tsv	Q13	-	x	x	x	x	-	-	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	-	x	-	x	x	x	x	-	x
 Q14	1	y	veto-blocker data fix	D-567 (de, en)	Q14	-	-	-	-	x	-	x	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
 Q15	2	-	pt plural generator (rule-based, curated skips)	D-445-followup (pt)	Q15	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	x	-	-	-	-	-	-	-	-	-	-

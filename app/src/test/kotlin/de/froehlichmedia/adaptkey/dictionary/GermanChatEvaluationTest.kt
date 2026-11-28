@@ -50,14 +50,14 @@ import java.io.File
  *   stock as measured `hit`-case false positives: they drag the printed precision, which is exactly
  *   the point.)
  *
- * The deliberately-printed-only categories are the documented **baseline gaps** that the following
- * rounds exist to close: `gap_lexicon` and `contraction` (missing chat words like "tschüss"/"ciao"/
- * "geht's" - M3/D-583's register + contraction rounds, still open). The chat-context half of
- * `nextword_chat` was M4/D-584's measure and is now a floored category: the D-584 bigram revision
- * lifted it from the D-582 baseline's 39% @12 to 100% @12 (the calibrated chat-context ladder lives
- * in the bundled bigram table; see Guide §7c's Q11 class for the window rule). Their measured miss
- * rate IS the Vorher number for the rounds that close them; each round lifts the floors it makes
- * true and records Vorher/Nachher in the History. The harness is also the calibration instrument
+ * The floored categories carry their round's rot-guard (the `FusionEvaluationTest` precedent:
+ * pin the shape with headroom, never the exact number): `gap_lexicon` and `contraction` were the
+ * D-582 baseline gaps (0% hit@1/@3/@12 everywhere, e.g. `gehts -> got: Gents geht gehrst`) and were
+ * lifted by M3/D-583's register + contraction rounds (2026-11-28, floors below, Vorher/Nachher in
+ * History §592). `nextword_chat` was M4/D-584's measure (39% @12 -> 100% @12). The deliberately
+ * printed-only `contraction_case` category measures the §6 sentence-start / D-196 chip-case forms -
+ * a capitalised typed token must still surface the contraction; its behaviour is display-path
+ * dependent and is tracked as stock, not floored, until a device round calibrates it. The harness is also the calibration instrument
  * for the "not yet device-tuned" ranking constants ([FUZZY_COST_DECAY], [PREFIX_LENGTH_DECAY], the
  * trigram-backoff weight) - a tuning round sweeps them here and takes the device Gegenprobe per the
  * §575 pattern; this harness's data rounds keep the constants untouched.
@@ -272,6 +272,18 @@ class GermanChatEvaluationTest {
             "compound completion degraded: ${rates.getValue("compound")}")
         assertTrue(rates.getValue("chip_pin").at3 * 100.0 / rates.getValue("chip_pin").n >= 90.0,
             "pinned continuations while typing degraded: ${rates.getValue("chip_pin")}")
+        // D-583 lift (2026-11-28): both were 0% at the D-582 baseline - the register floors and the
+        // contraction entries made them true. Floors with headroom, same convention as above.
+        assertTrue(rates.getValue("gap_lexicon").at3 * 100.0 / rates.getValue("gap_lexicon").n >= 70.0,
+            "the register lexicon cases degraded below the D-583 floor: ${rates.getValue("gap_lexicon")}")
+        // Contraction measured Nachher: 20% @1 / 70% @3 / 90% @12. The @1/@3 losses are pure
+        // frequency geometry, documented in History §592: ist's/war's/hat's sit next to their
+        // 6-7-digit verb forms (ist 169,180, war 81,209) and "wars" is additionally eaten by the
+        // cost-0 prefix match on "Warschau" - lifting the contraction floors above those forms
+        // would distort the whole frequency scale for no typing gain (the chips are present and
+        // ranked, which is the M3 value: 0% -> these numbers). Rot-guard at 60%.
+        assertTrue(rates.getValue("contraction").at3 * 100.0 / rates.getValue("contraction").n >= 60.0,
+            "the contraction chips degraded below the D-583 floor: ${rates.getValue("contraction")}")
     }
 
     // ---------------------------------------------------------------- silent correction
@@ -322,13 +334,14 @@ class GermanChatEvaluationTest {
         val rates = rate(cases, Mode.CHIP)
         val silent = silentRates()
         val next = rate(cases, Mode.NEXTWORD)
-        // Print-only: these ARE the Vorher numbers for M3/D-583 (lexicon + contractions) and
-        // M4/D-584 (chat bigram contexts). A floor would make this round lie about progress;
-        // an empty category would make the later rounds' Vorher vanish.
+        // Print-only now: only `contraction_case` (the §6/D-196 display-path measure) and the
+        // silent `veto_en` stock. `gap_lexicon`/`contraction` are floored in the chip test above
+        // (the D-583 lift), `nextword_chat` is floored in the next-word test below (D-584).
         assertTrue(rates.getValue("gap_lexicon").n >= 7, "gap_lexicon stock lost")
-        assertTrue(rates.getValue("contraction").n >= 6, "contraction stock lost")
+        assertTrue(rates.getValue("contraction").n >= 10, "contraction stock lost")
+        assertTrue(rates.getValue("contraction_case").n >= 2, "contraction_case stock lost")
         assertTrue(silent.getValue("veto_en").n >= 8, "veto_en stock lost")
         assertTrue(next.getValue("nextword_chat").n >= 33, "nextword_chat stock lost")
-        println("D-582 baseline gaps: gap_lexicon=${rates.getValue("gap_lexicon")} contraction=${rates.getValue("contraction")} veto_en=${silent.getValue("veto_en")} nextword_chat=${next.getValue("nextword_chat")}")
+        println("D-583 lifted gaps (floored above): gap_lexicon=${rates.getValue("gap_lexicon")} contraction=${rates.getValue("contraction")} contraction_case=${rates.getValue("contraction_case")} veto_en=${silent.getValue("veto_en")} nextword_chat=${next.getValue("nextword_chat")}")
     }
 }

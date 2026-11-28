@@ -373,8 +373,8 @@ tracker and audits that every round booked what it shipped.
    behind `weight`) marks the classes that define **typing behaviour** - the base-notice
    expectation of plan `pack-quality-tier.md`. A language shows the base-quality notice while it
    lacks a core class that **German (the reference) has booked**; German itself can never show the
-   notice, and core classes German has not booked yet (e.g. Q10/Q11/Q12 until the
-   D-586/D-584/D-583 rounds) are dormant - they create no expectation until German books them. A
+   notice, and core classes German has not booked yet (e.g. Q10 until the D-586 round; Q11/Q12
+   went live with D-584/D-583) are dormant - they create no expectation until German books them. A
    German booking of a core class widens every not-yet-caught-up pack's notice in the same commit;
    a language's own catch-up booking narrows its set back toward empty. `quality_score.py` derives
    the per-language missing sets; `LanguagePackCatalog.Entry.coreMissing` is the compiled-in copy
@@ -462,9 +462,10 @@ register floors grew exactly this way).
 
 #### Q08 — Contraction round (weight 3)
 Apostrophe contractions as a fixed, documented rank list with floors (D-571's 43 EN rows:
-`don't` 62,000 ... `ma'am` 1,000; the DE counterpart is planned D-583). Requires the apostrophe as
-a word character (D-544) to be meaningful; chip-first expectation (INDEL costs keep the silent bar
-high - §575), pin a representative contraction in the evaluation test, gate gains a
+`don't` 62,000 ... `ma'am` 1,000; de's D-583: 12 rows `geht's` 15,000 ... `tut's` 1,500, staffelt
+über/unter ihren Verbform-Nachbarn, @1/@3-Geometrie im History-Entry §592). Requires the apostrophe
+as a word character (D-544) to be meaningful; chip-first expectation (INDEL costs keep the silent
+bar high - §575), pin a representative contraction in the evaluation test, gate gains a
 contraction-coverage floor.
 
 #### Q09 — Markup-artifact sweep + typeability + gate denylist (weight 3)
@@ -542,7 +543,11 @@ per D-571's pattern) for greetings/particles/colloquialisms the encyclopedic cor
 (danke 49 vs jedoch 27,743 - the core "minderwertige Chips" finding), plus apostrophe contractions
 where the language has them (book Q08 separately). Floors are the standard per D-585's decision;
 the build-time corpus blend is a documented option only. Golden-set before/after numbers ride the
-round (M3 is the first round whose gain is visible in those numbers).
+round (M3 is the first round whose gain is visible in those numbers). Reference: de's D-583
+(213 curated actions: 106 new surfaces + 107 lifts, wave 2 after the user's chip call; one entry
+per wkey - case-colliding candidates are lifted on their existing line with the OTHER register
+tag appended, never duplicated; gap_lexicon 0% -> 100%, silent chat-typo recall 0.44 -> 0.68 at
+precision 1.00).
 
 #### Q13 — Hints refinement (weight 1)
 `hints.tsv` post-build refinement: the D-513 union-merge delta (drop stale German-derived symbols,

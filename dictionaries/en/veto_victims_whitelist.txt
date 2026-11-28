@@ -55,3 +55,16 @@ Neustadt
 Taunus
 orf
 Gar
+# D-583 (2026-11-28): the register round's new DE surfaces that are also legitimate rare EN
+# words - the D-569 whitelist philosophy for the reverse direction (plan M3 text); the EN side
+# keeps every one of these, the DE side now knows them too, so the veto census lists them here.
+och
+KP
+Wow
+ADE
+Poste
+LOL
+Nix
+adieu
+Maile
+Ciao

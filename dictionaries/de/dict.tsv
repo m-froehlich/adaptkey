@@ -344,7 +344,7 @@ Gemeinde	5229	NOUN
 politischen	5185	OTHER
 Folge	5168	NOUN,VERB
 Name	5161	NOUN
-ich	5153	OTHER
+ich	15000	OTHER
 einigen	5152	VERB,OTHER
 Familie	5149	NOUN
 Frauen	5140	NOUN	Frau
@@ -461,7 +461,7 @@ mehreren	4159	OTHER
 stellen	4157	VERB
 indem	4152	OTHER
 Ort	4151	NOUN
-Mal	4147	NOUN,VERB
+Mal	8000	NOUN,VERB,OTHER
 trotz	4118	PREPOSITION,OTHER
 frühen	4116	OTHER
 hohe	4115	OTHER
@@ -711,7 +711,7 @@ bekannte	2801	OTHER
 Deutschlands	2798	NOUN	Deutschland
 daraufhin	2796	OTHER
 moderne	2793	OTHER
-bald	2789	OTHER
+bald	3000	OTHER
 Basis	2788	NOUN
 unterscheiden	2786	VERB
 Baden	2782	NOUN,VERB,PROPER_NOUN
@@ -723,7 +723,7 @@ welches	2776	OTHER
 brachte	2772	OTHER
 Größe	2769	NOUN
 übernahm	2768	OTHER
-gleich	2765	ADJECTIVE,PREPOSITION,OTHER
+gleich	3000	ADJECTIVE,PREPOSITION,OTHER
 Schlacht	2763	NOUN
 daraus	2755	OTHER
 Länge	2753	NOUN
@@ -736,7 +736,7 @@ China	2736	NOUN,PROPER_NOUN
 Beispiele	2736	NOUN	Beispiel
 London	2736	NOUN,PROPER_NOUN
 zählen	2735	VERB
-genau	2733	ADJECTIVE,OTHER
+genau	3000	ADJECTIVE,OTHER
 nimmt	2732	OTHER
 Kirchen	2728	NOUN	Kirche
 mathrm	2727	OTHER
@@ -800,7 +800,7 @@ Quellen	2547	NOUN,VERB	Quelle
 verbreitet	2543	ADJECTIVE,OTHER
 andererseits	2539	OTHER
 Thomas	2536	NOUN,PROPER_NOUN
-wir	2536	OTHER
+wir	10000	OTHER
 Zeitpunkt	2535	NOUN
 allgemein	2533	ADJECTIVE,OTHER
 hinzu	2531	OTHER
@@ -927,7 +927,7 @@ freien	2234	OTHER
 versuchte	2232	OTHER
 Luft	2228	NOUN,PROPER_NOUN
 Organisation	2226	NOUN
-du	2226	OTHER
+du	12000	OTHER
 Bürgermeister	2220	NOUN
 Gründen	2216	NOUN,VERB,OTHER	Grund
 gebracht	2215	OTHER
@@ -1433,7 +1433,7 @@ manchen	1516	OTHER
 Spieler	1516	NOUN
 treten	1515	VERB
 Hochschule	1515	NOUN
-eigentlich	1513	ADJECTIVE,OTHER
+eigentlich	3000	ADJECTIVE,OTHER
 arabischen	1513	NOUN,OTHER	Arabisch
 natürlichen	1512	OTHER
 erlaubt	1508	OTHER
@@ -1520,7 +1520,7 @@ verhindern	1439	VERB
 religiösen	1439	OTHER
 ermöglichen	1437	VERB
 vorher	1437	OTHER
-naja	900	OTHER
+naja	1500	OTHER
 vorhin	900	OTHER
 Standort	1437	NOUN
 wirken	1436	VERB
@@ -1651,7 +1651,7 @@ Wörter	1304	NOUN	Wort
 Französisch	1304	NOUN,OTHER
 Unterschiede	1303	NOUN	Unterschied
 Zukunft	1302	NOUN
-klar	1300	ADJECTIVE,OTHER
+klar	3000	ADJECTIVE,OTHER
 früh	1300	ADJECTIVE,OTHER
 getrennt	1300	OTHER
 Klima	1300	NOUN
@@ -1838,7 +1838,7 @@ Los	1169	NOUN,OTHER
 Schwarze	1169	NOUN,OTHER	Schwarz
 Friedhof	1169	NOUN
 Ziele	1168	NOUN,VERB	Ziel
-uns	1167	OTHER
+uns	6000	OTHER
 falls	1167	OTHER
 Feld	1167	NOUN
 bestehende	1166	OTHER
@@ -1849,7 +1849,7 @@ lokalen	1165	OTHER
 entwickeln	1164	VERB
 errichtete	1164	OTHER
 Nordrhein	1163	NOUN
-mir	1162	OTHER
+mir	8000	OTHER
 Mannschaft	1161	NOUN
 Tabelle	1160	NOUN
 Hersteller	1160	NOUN
@@ -2136,7 +2136,7 @@ Bundesliga	1017	NOUN
 abgeleitet	1016	OTHER
 üblichen	1015	OTHER
 Fußball	1015	NOUN
-sofort	1014	OTHER
+sofort	2000	OTHER
 Dauer	1014	NOUN,VERB	dauern
 bestanden	1014	VERB,ADJECTIVE
 angeblich	1014	ADJECTIVE,OTHER
@@ -2263,7 +2263,7 @@ genaue	966	OTHER
 starben	965	VERB
 Gewicht	964	NOUN
 bin	964	VERB
-vielleicht	964	OTHER
+vielleicht	3000	OTHER
 Gestaltung	963	NOUN
 Wachstum	962	NOUN
 Apple	962	NOUN,PROPER_NOUN
@@ -2472,7 +2472,7 @@ Krone	893	NOUN
 Christoph	892	NOUN,PROPER_NOUN
 entstandenen	891	OTHER
 Litauen	891	NOUN,PROPER_NOUN
-mich	888	OTHER
+mich	8000	OTHER
 These	888	NOUN
 Seen	887	NOUN	See
 errichten	886	VERB
@@ -2512,7 +2512,7 @@ Ministerpräsident	876	NOUN
 brachten	875	VERB
 absolute	875	OTHER
 wandte	874	OTHER
-Top	874	NOUN,OTHER
+Top	1500	NOUN,OTHER
 Portugal	874	NOUN,PROPER_NOUN
 Bewegungen	874	NOUN	Bewegung
 leitete	874	OTHER
@@ -3366,7 +3366,7 @@ Zerfall	647	NOUN
 Künstlern	647	NOUN	Künstler
 Anti	647	NOUN,OTHER
 Stalin	647	NOUN,PROPER_NOUN
-wirklich	646	ADJECTIVE,OTHER
+wirklich	4000	ADJECTIVE,OTHER
 Unternehmens	646	NOUN	Unternehmen
 Verbündeten	646	NOUN,OTHER
 Dörfer	646	NOUN	Dorf
@@ -3650,7 +3650,7 @@ Mitgliedstaaten	587	NOUN	Mitgliedstaat
 Zyklus	587	NOUN
 auseinander	586	OTHER
 vierte	586	OTHER
-eben	586	ADJECTIVE,OTHER
+eben	4000	ADJECTIVE,OTHER
 Jugendliche	586	NOUN,ADJECTIVE	jugendlich
 Nachricht	586	NOUN
 Zustände	586	NOUN	Zustand
@@ -4217,7 +4217,7 @@ geprägte	512	OTHER
 Verfasser	512	NOUN
 Latein	512	NOUN
 letzteres	511	OTHER
-gerne	511	OTHER
+gerne	4000	OTHER
 verfolgte	511	OTHER
 organischen	511	OTHER
 sexuellen	510	OTHER
@@ -4290,7 +4290,7 @@ römischer	501	OTHER
 Dur	100	NOUN
 Rückgang	501	NOUN
 Kontinent	501	NOUN
-tja	500	OTHER
+tja	1500	OTHER
 vorliegen	500	VERB
 regelmäßigen	500	OTHER
 Theologen	500	NOUN	Theologe
@@ -4348,7 +4348,7 @@ fuhr	495	OTHER
 Tschechoslowakei	495	NOUN
 Dreieck	495	NOUN
 aufeinander	494	OTHER
-Moment	494	NOUN
+Moment	4000	NOUN,OTHER
 Subjekt	494	NOUN
 Alexandria	494	NOUN
 typischerweise	494	OTHER
@@ -4529,7 +4529,7 @@ sonstige	472	OTHER
 Haft	472	NOUN
 finanziell	472	ADJECTIVE,OTHER
 Disziplin	472	NOUN
-Bitte	472	NOUN,VERB,OTHER
+Bitte	15000	NOUN,VERB,OTHER
 Sklaverei	472	NOUN
 Beatles	472	NOUN
 besagt	471	OTHER
@@ -4976,7 +4976,7 @@ installiert	428	OTHER
 Gebet	428	NOUN
 Patent	428	NOUN
 Georges	427	NOUN	George
-ggf	427	OTHER
+ggf	1000	OTHER
 Jahrtausend	427	NOUN
 weitesten	427	OTHER
 Erweiterungen	427	NOUN	Erweiterung
@@ -5140,7 +5140,7 @@ geheimen	413	OTHER
 Kardinal	413	NOUN
 Rad	413	NOUN
 Vorsitzende	413	NOUN
-Posten	413	NOUN,VERB
+Posten	2000	NOUN,VERB
 Untergrund	413	NOUN
 Goethes	413	NOUN	Goethe
 Wittenberg	413	NOUN
@@ -5677,7 +5677,7 @@ falsche	369	OTHER
 löst	369	OTHER
 José	369	NOUN
 Alben	369	NOUN
-Na	369	NOUN,OTHER
+Na	1500	NOUN,OTHER
 untersuchten	369	VERB,OTHER
 Kommune	369	NOUN
 konzipiert	369	OTHER
@@ -5946,7 +5946,7 @@ charakteristische	351	OTHER
 Scott	351	NOUN
 Kindes	351	NOUN	Kind
 Bandbreite	351	NOUN
-joa	350	OTHER
+joa	1000	OTHER
 Ergebnissen	350	NOUN	Ergebnisse
 verkürzt	350	OTHER
 Stickstoff	350	NOUN
@@ -6216,7 +6216,7 @@ veröffentlichen	333	VERB
 Great	333	NOUN
 versprach	333	OTHER
 Bedürfnisse	333	NOUN
-Kriegen	333	NOUN,VERB	Krieg
+Kriegen	2500	NOUN,VERB	Krieg
 non	333	NOUN,OTHER
 Verletzungen	333	NOUN	Verletzung
 Sultan	333	NOUN
@@ -6958,7 +6958,7 @@ erfolgreicher	291	OTHER
 Anregung	291	NOUN
 relevant	291	ADJECTIVE,OTHER
 Prinzessin	291	NOUN
-dich	2275	OTHER
+dich	8000	OTHER
 schafft	291	OTHER
 gängigen	291	OTHER
 pflegte	291	OTHER
@@ -7098,7 +7098,7 @@ Grant	284	NOUN
 beinhalten	284	VERB
 erleichtert	284	ADJECTIVE,OTHER
 Jahrtausendwende	284	NOUN
-OH	284	NOUN,OTHER
+OH	1500	NOUN,OTHER
 beherrschte	284	OTHER
 wiederholte	284	OTHER
 Magnus	284	NOUN
@@ -7296,7 +7296,7 @@ Taste	276	NOUN
 Missionare	276	NOUN	Missionar
 dänisch	276	NOUN,ADJECTIVE,OTHER
 Chávez	276	NOUN
-Super	275	NOUN
+Super	4000	NOUN,OTHER
 Abenteuer	275	NOUN
 Bernard	275	NOUN
 bereitete	275	OTHER
@@ -7837,7 +7837,7 @@ gleichnamige	253	OTHER
 bezahlen	253	VERB
 Scheidung	253	NOUN
 Kalium	253	NOUN
-ne	253	OTHER
+ne	1500	OTHER
 Verfahrens	253	NOUN	Verfahren
 integrierten	253	OTHER
 abgeben	253	VERB
@@ -8903,7 +8903,7 @@ Locke	220	NOUN,VERB	locken
 Kanon	220	NOUN
 fern	220	ADJECTIVE,PREPOSITION,OTHER
 liefen	220	VERB
-Mach	220	NOUN,VERB
+Mach	3000	NOUN,VERB
 Italiener	220	NOUN
 Musée	220	NOUN
 rationale	220	OTHER
@@ -8930,7 +8930,7 @@ fühlen	219	VERB
 Jungsteinzeit	219	NOUN
 verkehrte	219	OTHER
 endeten	219	VERB
-euch	219	OTHER
+euch	6000	OTHER
 Brockhaus	219	NOUN
 wechselten	219	VERB,OTHER
 Jehovas	219	NOUN	
@@ -9595,7 +9595,7 @@ geschieden	201	VERB,ADJECTIVE
 flog	201	OTHER
 Denker	201	NOUN
 korrigiert	201	OTHER
-stimmt	201	OTHER
+stimmt	2500	OTHER
 Zählung	201	NOUN
 argumentierte	201	OTHER
 Blair	201	NOUN
@@ -9950,7 +9950,7 @@ Flughafens	192	NOUN	Flughafen
 anzupassen	192	VERB
 erscheinenden	192	OTHER
 praktizierten	192	VERB,OTHER
-Halt	192	NOUN,VERB
+Halt	4000	NOUN,VERB,OTHER
 mäßig	192	ADJECTIVE,OTHER
 virtuellen	192	OTHER
 neuem	192	OTHER
@@ -10917,7 +10917,7 @@ Nomen	172	NOUN
 Lebensqualität	172	NOUN
 Verdi	172	NOUN
 Dauerausstellung	172	NOUN
-HD	172	NOUN
+HD	1000	NOUN,OTHER
 map	172	NOUN,OTHER
 Kamerun	172	NOUN
 Käse	172	NOUN
@@ -11301,7 +11301,7 @@ Lautsprecher	165	NOUN
 Standardsprache	165	NOUN
 Simulation	165	NOUN
 zusammengelegt	165	OTHER
-Hallo	165	NOUN
+Hallo	10000	NOUN,OTHER
 Klosterkirche	165	NOUN
 Gaia	165	NOUN
 ÖDP	165	NOUN
@@ -11436,7 +11436,7 @@ Ermland	163	NOUN
 Pan	162	NOUN
 anschließen	162	VERB
 kürzeren	162	OTHER
-logisch	162	ADJECTIVE,OTHER
+logisch	2000	ADJECTIVE,OTHER
 vollzieht	162	OTHER
 Navigation	162	NOUN
 vereinfachte	162	OTHER
@@ -12199,7 +12199,7 @@ Nixon	151	NOUN
 Fette	151	NOUN,OTHER	Fett
 Anschlüsse	151	NOUN	Anschluss
 Gewerbegebiet	151	NOUN
-jein	150	OTHER
+jein	1000	OTHER
 nunja	150	OTHER
 Hauptfigur	150	NOUN
 behandelten	150	OTHER
@@ -13337,7 +13337,7 @@ NPD	135	NOUN
 Elektro	135	NOUN
 Steinzeit	135	NOUN
 Datenverarbeitung	135	NOUN
-einverstanden	135	ADJECTIVE,OTHER
+einverstanden	1000	ADJECTIVE,OTHER
 oberster	135	OTHER
 niedergelassen	135	VERB,ADJECTIVE
 Freiwilliger	157	NOUN,OTHER	freiwillig
@@ -13406,7 +13406,7 @@ Bausteine	134	NOUN	Baustein
 dots	134	OTHER
 auszudrücken	134	OTHER
 letzterem	134	OTHER
-egal	134	ADJECTIVE,OTHER
+egal	2500	ADJECTIVE,OTHER
 Geschwistern	134	NOUN	Geschwister
 besuche	211	NOUN,VERB	besuchen
 freundlich	134	ADJECTIVE,OTHER
@@ -14114,7 +14114,7 @@ vermochte	126	OTHER
 Südküste	126	NOUN
 knappe	126	OTHER
 Zivil	126	NOUN,OTHER
-evtl	126	OTHER
+evtl	1500	OTHER
 verschiebt	126	OTHER
 vorgetragen	126	OTHER
 gewandelt	126	OTHER
@@ -14883,7 +14883,7 @@ Irakkrieg	118	NOUN
 attraktiv	118	ADJECTIVE,OTHER
 ernsthafte	118	OTHER
 illustriert	118	OTHER
-echt	118	ADJECTIVE,OTHER
+echt	3000	ADJECTIVE,OTHER
 Haftung	118	NOUN
 ti	118	NOUN,OTHER
 Wechselstrom	118	NOUN
@@ -14965,7 +14965,7 @@ Wohnbevölkerung	118	NOUN
 Piano	118	NOUN,OTHER
 Kaiserreiches	118	NOUN
 Seelsorge	118	NOUN
-Ach	118	NOUN,OTHER
+Ach	1500	NOUN,OTHER
 Gezeiten	118	NOUN
 Kirchentag	118	NOUN
 Duo	118	NOUN
@@ -15104,7 +15104,7 @@ Nennwert	117	NOUN
 Sensor	117	NOUN
 Merowinger	117	NOUN
 Holsteins	117	NOUN	Holstein
-Prost	117	NOUN
+Prost	1500	NOUN,OTHER
 Łódź	117	NOUN
 gesorgt	116	OTHER
 Systemtheorie	116	NOUN
@@ -15260,7 +15260,7 @@ Urdu	115	NOUN
 Mi	115	NOUN,OTHER
 Octavian	115	NOUN
 nördlichste	115	OTHER
-Hi	115	NOUN,OTHER
+Hi	10000	NOUN,OTHER
 Sintflut	115	NOUN
 Gegengewicht	115	NOUN
 normaler	115	OTHER
@@ -15951,7 +15951,7 @@ Hänge	109	NOUN,OTHER	Hang
 Nordseeküste	109	NOUN
 trieben	109	OTHER
 Gebrüder	109	NOUN
-ka	109	NOUN,OTHER
+ka	1000	NOUN,OTHER
 ausgestorbene	109	OTHER
 Akkusativ	109	NOUN
 María	109	NOUN
@@ -16171,7 +16171,7 @@ braunen	107	NOUN,OTHER	Brauner
 Kraftfahrzeugen	107	NOUN	Kraftfahrzeug
 zuhause	107	NOUN,OTHER
 Räte	107	NOUN	Rat
-Nerven	107	NOUN	Nerv
+Nerven	1500	NOUN,VERB	Nerv
 Pumpen	107	NOUN,VERB
 glatt	107	ADJECTIVE,OTHER
 Kapiteln	107	NOUN	Kapitel
@@ -16200,7 +16200,7 @@ zustimmen	107	OTHER,VERB
 AmigaOS	107	NOUN
 Buche	107	NOUN,VERB
 voraussichtlich	107	ADJECTIVE,OTHER
-KP	107	NOUN,OTHER
+KP	1000	NOUN,OTHER
 Spiritualität	107	NOUN
 Kunstsammlung	107	NOUN
 Brühl	107	NOUN
@@ -17701,7 +17701,7 @@ Industrieländern	95	NOUN	Industrieland
 Weiterentwicklungen	95	NOUN	Weiterentwicklung
 inoffiziell	95	ADJECTIVE,OTHER
 verheerende	95	OTHER
-GiB	95	NOUN,VERB,OTHER
+GiB	3000	NOUN,VERB,OTHER
 Stanisław	95	NOUN
 Tolstoi	95	NOUN
 Intellektueller	95	NOUN,ADJECTIVE,OTHER	intellektuell
@@ -19798,7 +19798,7 @@ Palastes	83	NOUN
 Kirchenstaat	83	NOUN
 vermessen	83	VERB,ADJECTIVE
 StPO	83	NOUN
-Jo	83	NOUN,OTHER
+Jo	1000	NOUN,OTHER
 übermitteln	83	VERB
 integraler	83	OTHER
 umgekehrten	83	OTHER
@@ -20592,7 +20592,7 @@ Schengener	79	NOUN
 Rettungsdienst	79	NOUN
 Norddeutschlands	79	NOUN	Norddeutschland
 Defense	79	NOUN
-übrigens	79	OTHER
+übrigens	2000	OTHER
 Korb	79	NOUN
 Movement	79	NOUN
 Gesangs	79	NOUN	Gesang
@@ -21802,7 +21802,7 @@ gekühlt	73	ADJECTIVE,OTHER
 Ligaturen	73	NOUN	Ligatur
 Adelstitel	73	NOUN
 numerisch	73	ADJECTIVE,OTHER
-irgendwie	73	OTHER
+irgendwie	3000	OTHER
 Ryan	73	NOUN
 Vitruv	73	NOUN
 zugeschriebene	73	OTHER
@@ -24457,7 +24457,7 @@ Partitur	63	NOUN
 Grenzkontrollen	63	NOUN	Grenzkontrolle
 Verkehrsfläche	63	NOUN
 Baudenkmale	63	NOUN	Baudenkmal
-Mahlzeit	63	NOUN
+Mahlzeit	1000	NOUN,OTHER
 Pool	63	NOUN
 EA	63	NOUN
 Nukleinsäure	63	NOUN
@@ -24657,7 +24657,7 @@ Begründungen	62	NOUN	Begründung
 beobachtbaren	62	OTHER
 strafrechtliche	62	OTHER
 häuslichen	62	OTHER
-verdammt	62	ADJECTIVE,OTHER
+verdammt	2500	ADJECTIVE,OTHER
 Minderheitensprachen	62	NOUN	Minderheitensprache
 pakistanischen	62	OTHER
 Evangelist	62	NOUN
@@ -25660,7 +25660,7 @@ gelandet	59	OTHER
 Italienern	59	NOUN	Italiener
 mobilisieren	59	VERB
 Telefonie	59	NOUN
-ah	60	NOUN,OTHER
+ah	1500	NOUN,OTHER
 Nazionale	59	NOUN
 Tupel	59	NOUN
 Meersburg	59	NOUN
@@ -26332,7 +26332,7 @@ Regia	57	NOUN,OTHER
 baldigen	57	OTHER
 Manuskripts	57	NOUN	Manuskript
 bloßes	57	OTHER
-LG	57	NOUN,OTHER
+LG	1500	NOUN,OTHER
 zertifiziert	57	OTHER
 Augenzeugen	57	NOUN	Augenzeuge
 optimierte	57	OTHER
@@ -27223,7 +27223,7 @@ Verlierer	55	NOUN
 Fjodor	55	NOUN
 Corvinus	55	NOUN
 Florin	55	NOUN
-Gruß	55	NOUN
+Gruß	2500	NOUN
 Zeitreise	55	NOUN
 minütigen	55	OTHER
 Zugänge	55	NOUN	Zugang
@@ -29706,7 +29706,7 @@ Expressionisten	49	NOUN	Expressionist
 Karren	49	NOUN
 NC	49	NOUN
 Embargo	49	NOUN
-danke	49	NOUN,VERB,OTHER
+danke	15000	NOUN,VERB,OTHER
 mittelniederdeutsch	49	ADJECTIVE,OTHER
 Belarussisch	49	NOUN,OTHER
 Wolter	49	NOUN
@@ -29774,7 +29774,7 @@ gleichaltrigen	49	OTHER
 erläutern	49	VERB
 Cartoons	49	NOUN	Cartoon
 pazifistische	49	OTHER
-gestern	49	OTHER
+gestern	4000	OTHER
 Organisationsstruktur	49	NOUN
 Rudolfs	49	NOUN	Rudolf
 Lebensborn	49	NOUN
@@ -29900,7 +29900,7 @@ fünfziger	48	OTHER
 kulturellem	48	OTHER
 wichtigere	48	OTHER
 gi	48	NOUN,OTHER
-Mega	48	NOUN
+Mega	1500	NOUN,OTHER
 Asphalt	48	NOUN
 Alkoholen	48	NOUN	Alkohol
 Strukturformel	48	NOUN
@@ -31059,7 +31059,7 @@ verkleinern	46	VERB
 vielfältiges	46	OTHER
 Kompositum	46	NOUN
 effizientere	46	OTHER
-OK	800	NOUN,OTHER
+OK	4000	NOUN,OTHER
 Außenhaut	46	NOUN
 Gelenke	46	NOUN	Gelenk
 Ornamenten	46	NOUN	Ornament
@@ -32106,7 +32106,7 @@ gezündet	44	OTHER
 Spargel	44	NOUN
 zweitem	44	OTHER
 gerühmt	44	OTHER
-Chatten	44	NOUN,VERB
+Chatten	2500	NOUN,VERB
 strengere	44	OTHER
 ebenbürtig	44	ADJECTIVE,OTHER
 kaltem	44	OTHER
@@ -34916,7 +34916,7 @@ Kumite	40	NOUN
 Cheftrainer	40	NOUN
 Lütschine	40	NOUN
 würdest	40	VERB
-kriegt	40	VERB
+kriegt	1500	VERB
 Aran	39	NOUN
 Patch	39	NOUN
 Mason	39	NOUN
@@ -35351,7 +35351,7 @@ Wildschweinen	39	NOUN	Wildschwein
 geschriebener	39	OTHER
 gehenden	39	OTHER
 leibliche	39	OTHER
-Cool	39	NOUN,OTHER
+Cool	2500	NOUN,OTHER
 phantastische	39	OTHER
 Musils	39	NOUN	Musil
 Broschüren	39	NOUN	Broschüre
@@ -39319,7 +39319,7 @@ Landwirbeltiere	34	NOUN
 Eiablage	34	NOUN
 Anstiftung	34	NOUN
 Wetterau	34	NOUN
-Yo	34	NOUN,OTHER
+Yo	1000	NOUN,OTHER
 Salman	34	NOUN
 gebotene	34	OTHER
 gegründeter	34	OTHER
@@ -40043,7 +40043,7 @@ Charlottenburger	33	NOUN
 erschwinglich	33	ADJECTIVE,OTHER
 Tiefbau	33	NOUN
 zutreffende	33	OTHER
-schade	33	NOUN,VERB,ADJECTIVE,OTHER
+schade	2000	NOUN,VERB,ADJECTIVE,OTHER
 Georgius	33	NOUN
 einmaliges	33	OTHER
 angeleitet	33	OTHER
@@ -40383,7 +40383,7 @@ Makromoleküle	33	NOUN
 Stadtumbau	33	NOUN
 Wildkatzen	33	NOUN	Wildkatze
 Brasilianer	33	NOUN
-sorry	33	OTHER
+sorry	2500	OTHER
 Industriepark	33	NOUN
 Plauer	33	NOUN
 SSC	33	NOUN
@@ -42000,7 +42000,7 @@ Dokumentes	31	NOUN	Dokument
 modular	31	ADJECTIVE,OTHER
 antikommunistische	31	OTHER
 WIC	31	NOUN
-och	31	OTHER
+och	1000	OTHER
 geschlechtliche	31	OTHER
 Chambers	31	NOUN
 hydraulisch	31	ADJECTIVE,OTHER
@@ -44322,7 +44322,7 @@ Halbordnung	29	NOUN
 Videorekorder	29	NOUN
 Thors	29	NOUN	Thor
 Trondheim	29	NOUN
-nix	29	OTHER
+nix	2500	OTHER
 Shinji	29	NOUN
 Sachse	29	NOUN
 Durst	29	NOUN
@@ -44718,7 +44718,7 @@ Othmar	28	NOUN
 Products	28	NOUN
 Bildschirms	28	NOUN	Bildschirm
 besteuert	28	OTHER
-Hey	28	NOUN
+Hey	10000	NOUN,OTHER
 pluralistische	28	OTHER
 beurkundet	28	ADJECTIVE,OTHER
 Lebensdaten	28	NOUN
@@ -46129,7 +46129,7 @@ Lourdes	27	NOUN
 wiederholende	27	OTHER
 Pride	27	NOUN
 willentlich	27	ADJECTIVE,OTHER
-Toll	27	NOUN,OTHER
+Toll	2500	NOUN,OTHER
 Rechtskraft	27	NOUN
 fürchtet	27	OTHER
 Passivseite	27	NOUN
@@ -49698,7 +49698,7 @@ Jerez	25	NOUN
 Hurt	25	NOUN
 Lautsprechers	25	NOUN	Lautsprecher
 Schaben	25	NOUN,OTHER
-HM	25	NOUN,OTHER
+HM	1500	NOUN,OTHER
 Newsreader	25	NOUN
 Flügelhorn	25	NOUN
 České	25	NOUN
@@ -51964,7 +51964,7 @@ Robbe	23	NOUN
 Rocks	23	NOUN	Rock
 Kommunalpolitiker	23	NOUN
 PSOE	23	NOUN
-eh	23	NOUN,OTHER
+eh	4000	NOUN,OTHER
 Antonie	23	NOUN
 Freitod	23	NOUN
 Wohnsitze	23	NOUN	Wohnsitz
@@ -56051,7 +56051,7 @@ ausgelobt	21	OTHER
 umstrittenes	21	OTHER
 Gesamtgröße	21	NOUN
 Supraleitern	21	NOUN	Supraleiter
-ey	21	NOUN,OTHER
+ey	1000	NOUN,OTHER
 Startups	21	NOUN	Startup
 gelernten	21	OTHER
 Berufsverkehr	21	NOUN
@@ -57370,7 +57370,7 @@ erstarkenden	20	OTHER
 ausgeschiedenen	20	OTHER
 Militärintervention	20	NOUN
 Isola	20	NOUN
-Nice	20	NOUN
+Nice	2500	NOUN,OTHER
 kontrahiert	20	OTHER
 verkehrsgünstig	20	ADJECTIVE,OTHER
 Warentransport	20	NOUN
@@ -58026,7 +58026,7 @@ wessen	90	OTHER
 Bethlen	20	NOUN
 Erstattung	20	NOUN
 besorgten	20	VERB,OTHER
-Huch	20	NOUN
+Huch	1000	NOUN,OTHER
 einbeschriebenen	20	OTHER
 Ecks	20	NOUN	Eck
 Kathete	20	NOUN
@@ -58811,7 +58811,7 @@ Telstar	20	NOUN
 Triebfahrzeuge	20	NOUN	Triebfahrzeug
 Murrhardter	20	NOUN
 Rechtsgeschäfte	20	NOUN	Rechtsgeschäft
-klicken	20	NOUN,OTHER,VERB
+klicken	2000	NOUN,VERB,OTHER
 Bergstrecke	20	NOUN
 Federkraft	20	NOUN
 Hysterese	20	NOUN
@@ -60143,7 +60143,7 @@ Collector	19	NOUN,OTHER
 Konstruktor	19	NOUN
 POW	19	NOUN,OTHER
 exception	19	NOUN,OTHER
-HDL	19	NOUN
+HDL	1000	NOUN,OTHER
 Datasette	19	NOUN
 Schattendasein	19	NOUN
 Plugins	19	NOUN
@@ -62916,7 +62916,7 @@ Zynismus	18	NOUN
 Dimethylsulfat	18	NOUN
 nautischen	18	OTHER
 Drehmoments	18	NOUN	Drehmoment
-Grüße	18	NOUN,VERB	Gruß
+Grüße	4000	NOUN,VERB,OTHER	Gruß
 Métropole	18	NOUN
 Felsmalereien	18	NOUN
 Rollo	18	NOUN
@@ -63017,7 +63017,7 @@ Antiphonen	18	NOUN	Antiphon
 Mocenigo	18	NOUN
 kirchenpolitischen	18	OTHER
 Religionskritiker	18	NOUN
-NÖ	18	NOUN
+NÖ	1500	NOUN,OTHER
 festschrieb	18	OTHER
 Diebstahls	18	NOUN	Diebstahl
 Stadtsenat	18	NOUN
@@ -63154,7 +63154,7 @@ Zuzüge	18	NOUN	Zuzug
 Romanes	18	NOUN,OTHER
 Partnerschaftsvertrag	18	NOUN
 Shanty	18	NOUN
-Moin	18	NOUN
+Moin	6000	NOUN,OTHER
 prunkvoll	18	ADJECTIVE,OTHER
 Cranz	18	NOUN
 Holsten	18	NOUN
@@ -64199,7 +64199,7 @@ unerwarteter	17	OTHER
 Gersdorff	17	NOUN
 Kunstmuseums	17	NOUN
 Ziriden	17	NOUN
-Salut	17	NOUN,OTHER
+Salut	1500	NOUN,OTHER
 undurchsichtige	17	OTHER
 Kolonialregierung	17	NOUN
 Baubranche	17	NOUN
@@ -64834,7 +64834,7 @@ Wanzen	17	NOUN
 SpaceX	17	NOUN
 kräftiges	17	OTHER
 amis	17	NOUN,OTHER	Ami
-witzig	17	ADJECTIVE,OTHER
+witzig	1500	ADJECTIVE,OTHER
 Bibelexegese	17	NOUN
 Coeur	17	NOUN
 Guides	17	NOUN
@@ -69989,7 +69989,7 @@ statute	15	NOUN,OTHER
 unfrei	15	ADJECTIVE,OTHER
 Formenlehre	15	NOUN
 älterem	15	OTHER
-Poste	15	NOUN
+Poste	1000	NOUN,VERB
 Amateurastronomen	15	NOUN
 Kryptoanalyse	15	NOUN
 Flowers	15	NOUN,OTHER
@@ -73420,7 +73420,7 @@ verrotten	15	VERB
 zeigst	15	VERB
 haptisches	15	ADJECTIVE
 bewerte	15	VERB
-kriegst	15	VERB
+kriegst	1500	VERB
 zugesteht	14	OTHER
 Zerfallsprodukt	14	NOUN
 gefärbtes	14	OTHER
@@ -82300,7 +82300,7 @@ Astrobiologie	12	NOUN
 Jolies	12	NOUN	Jolie
 verspüren	12	VERB
 blickte	12	OTHER
-nett	12	ADJECTIVE,OTHER
+nett	2000	ADJECTIVE,OTHER
 verführerische	12	OTHER
 furchtbar	12	ADJECTIVE,OTHER
 Ryder	12	NOUN
@@ -92999,7 +92999,7 @@ Lichthof	11	NOUN
 Dissenters	11	NOUN
 Nude	11	NOUN
 Schwimmunterricht	11	NOUN
-OMG	11	NOUN
+OMG	1500	NOUN,OTHER
 Pels	11	NOUN
 herausziehen	11	NOUN,OTHER,VERB
 Hochlandrind	11	NOUN
@@ -107692,7 +107692,7 @@ Wirtschaftsblockade	9	NOUN
 Zand	9	NOUN
 Berberstämme	9	NOUN
 Duran	9	NOUN
-Meins	9	NOUN,OTHER
+Meins	2500	NOUN,OTHER
 Debayle	9	NOUN
 Idi	9	NOUN
 Nguema	9	NOUN
@@ -108944,7 +108944,7 @@ OpenDarwin	9	NOUN
 Organisationsbereiche	9	NOUN
 DRGs	9	NOUN
 WCAG	9	NOUN
-nich	9	OTHER
+nich	1500	OTHER
 KBV	9	NOUN
 MOF	9	NOUN
 Geschlechtsidentitäten	9	NOUN
@@ -111596,7 +111596,7 @@ nachspielen	8	NOUN,VERB	Nachspiel
 Logs	8	NOUN
 getippt	8	ADJECTIVE,OTHER
 Interjektionen	8	NOUN
-Lol	8	NOUN,OTHER
+Lol	1500	NOUN,OTHER
 Montague	8	NOUN
 Berufsbildern	8	NOUN	Berufsbild
 Pharmakotherapie	8	NOUN
@@ -111957,7 +111957,7 @@ Nagetier	8	NOUN
 majestätische	8	OTHER
 urbanisiert	8	OTHER
 Viña	8	NOUN
-VLT	8	NOUN
+VLT	1500	NOUN,OTHER
 Desarrollo	8	NOUN,OTHER
 Juventud	8	NOUN
 Jugendkriminalität	8	NOUN
@@ -149701,11 +149701,11 @@ schmücke	21	VERB	schmücken
 schmückst	21	VERB	schmücken
 schmücktest	21	VERB	schmücken
 schmücktet	21	VERB	schmücken
-kriegte	21	VERB	Krieg
+kriegte	1500	VERB	Krieg
 kriegtest	21	VERB	Krieg
 kriegten	21	VERB	Krieg
 kriegtet	21	VERB	Krieg
-gekriegt	21	VERB	Krieg
+gekriegt	1500	VERB	Krieg
 strukturiere	20	VERB	strukturieren
 strukturierst	20	VERB	strukturieren
 strukturiertest	20	VERB	strukturieren
@@ -184858,9 +184858,9 @@ charakterisiere	1	VERB	charakterisieren
 charakterisierst	1	VERB	charakterisieren
 charakterisiertest	1	VERB	charakterisieren
 charakterisiertet	1	VERB	charakterisieren
-chatte	1	VERB	chatten
-chattest	1	VERB	chatten
-chattet	1	VERB	chatten
+chatte	1000	VERB	chatten
+chattest	1000	VERB	chatten
+chattet	1000	VERB	chatten
 chattete	1	VERB	chatten
 chatteten	1	VERB	chatten
 chattetest	1	VERB	chatten
@@ -185889,7 +185889,7 @@ gebührtest	1	VERB
 gebührtet	1	VERB
 gebürgt	1	VERB	bürgen
 gebürstet	1	VERB	bürsten
-gechattet	1	VERB	chatten
+gechattet	1000	VERB	chatten
 gedachtest	1	VERB	gedenken
 gedachtet	1	VERB	gedenken
 gedatet	1	VERB	daten
@@ -185994,7 +185994,7 @@ gekeimt	1	VERB
 gekentert	1	VERB	kentern
 geklappt	1	VERB
 geklettert	1	VERB	klettern
-geklickt	1	VERB	klicken
+geklickt	1000	VERB	klicken
 geklingelt	1	VERB	klingeln
 geklopft	1	VERB	klopfen
 geklungen	1	VERB
@@ -186046,7 +186046,7 @@ gepfiffen	1	VERB
 gepflügt	1	VERB
 gepilgert	1	VERB
 geplatzt	1	VERB	platzen
-gepostet	1	VERB	posten
+gepostet	1000	VERB	posten
 gepunktet	1	VERB
 geputscht	1	VERB
 geputzt	1	VERB
@@ -186532,9 +186532,9 @@ kletterst	1	VERB	klettern
 kletterten	1	VERB	klettern
 klettertest	1	VERB	klettern
 klettertet	1	VERB	klettern
-klicke	1	VERB	klicken
-klickst	1	VERB	klicken
-klickt	1	VERB	klicken
+klicke	1000	VERB	klicken
+klickst	1000	VERB	klicken
+klickt	1000	VERB	klicken
 klickte	1	VERB	klicken
 klickten	1	VERB	klicken
 klicktest	1	VERB	klicken
@@ -187078,8 +187078,8 @@ portierst	1	VERB	portieren
 portierten	1	VERB	portieren
 portiertest	1	VERB	portieren
 portiertet	1	VERB	portieren
-postest	1	VERB	posten
-postet	1	VERB	posten
+postest	1000	VERB	posten
+postet	1000	VERB	posten
 postete	1	VERB	posten
 posteten	1	VERB	posten
 postetest	1	VERB	posten
@@ -189590,3 +189590,109 @@ zündetet	1	VERB	zünden
 überzeugtest	1	VERB	überzeugen
 überzeugtet	1	VERB	überzeugen
 lebensmüde	15	ADJECTIVE,OTHER
+tschüss	10000	OTHER
+tschau	6000	OTHER
+ciao	6000	OTHER
+servus	6000	OTHER
+dankeschön	6000	OTHER
+bitteschön	2500	OTHER
+merci	2500	OTHER
+tschö	2500	OTHER
+grüezi	1500	OTHER
+ade	1500	OTHER
+hallöchen	1500	OTHER
+okay	10000	OTHER
+krass	2500	OTHER
+wow	2500	OTHER
+haha	2500	OTHER
+hahaha	1500	OTHER
+hehe	1500	OTHER
+hihi	1500	OTHER
+hmm	1500	OTHER
+hmpf	1000	OTHER
+äh	1000	OTHER
+ähm	1500	OTHER
+öhm	1500	OTHER
+hä	1000	OTHER
+häh	1000	OTHER
+ohje	1500	OTHER
+boah	1000	OTHER
+digga	1000	OTHER
+ehrlich	2000	ADJECTIVE
+eig	1000	OTHER
+mfg	1500	OTHER
+ild	1000	OTHER
+checken	2500	VERB
+checke	1000	VERB	checken
+checkst	1000	VERB	checken
+checkt	1000	VERB	checken
+gecheckt	1000	VERB	checken
+zocken	2500	VERB
+zocke	1000	VERB	zocken
+zockst	1000	VERB	zocken
+zockt	1000	VERB	zocken
+gezockt	1000	VERB	zocken
+chillen	2000	VERB
+chille	1000	VERB	chillen
+chillst	1000	VERB	chillen
+chillt	1000	VERB	chillen
+gechillt	1000	VERB	chillen
+labern	2000	VERB
+laber	1000	VERB	labern
+laberst	1000	VERB	labern
+labert	1000	VERB	labern
+gelabert	1000	VERB	labern
+googeln	2000	VERB
+googel	1000	VERB	googeln
+googelt	1000	VERB	googeln
+gegoogelt	1000	VERB	googeln
+simsen	1500	VERB
+simst	1000	VERB	simsen
+gesimst	1000	VERB	simsen
+spammen	1500	VERB
+spamme	1000	VERB	spammen
+spammt	1000	VERB	spammen
+gespammt	1000	VERB	spammen
+mailen	1500	VERB
+maile	1000	VERB	mailen
+mailst	1000	VERB	mailen
+mailt	1000	VERB	mailen
+gemailt	1000	VERB	mailen
+deins	2500	OTHER
+geht's	15000	OTHER
+gibt's	12000	OTHER
+ist's	8000	OTHER
+mach's	6000	OTHER
+war's	5000	OTHER
+hat's	5000	OTHER
+kommt's	4000	OTHER
+gib's	3000	OTHER
+bleibt's	3000	OTHER
+sieh's	2000	OTHER
+läuft's	2000	OTHER
+tut's	1500	OTHER
+vllt	1500	OTHER
+idl	1000	OTHER
+pff	1000	OTHER
+mhm	1000	OTHER
+öh	1000	OTHER
+pfui	1000	OTHER
+igitt	1000	OTHER
+bäh	1000	OTHER
+geil	2500	ADJECTIVE
+scheiße	3000	ADJECTIVE
+gratuliere	2000	OTHER
+adieu	1000	OTHER
+grüßle	1000	OTHER
+nervst	1000	VERB	nerven
+nervt	1000	VERB	nerven
+genervt	1000	VERB	nerven
+meckern	1500	VERB
+mecker	1000	VERB	meckern
+meckerst	1000	VERB	meckern
+meckert	1000	VERB	meckern
+gemeckert	1000	VERB	meckern
+daddeln	1500	VERB
+daddle	1000	VERB	daddeln
+daddelt	1000	VERB	daddeln
+gedaddelt	1000	VERB	daddeln

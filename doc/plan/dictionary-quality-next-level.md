@@ -21,6 +21,16 @@ nach M3 verschoben — `geht's` ist noch nicht im dict. Nächste Runde: M3 (D-58
 DE-Messaging-Register + Apostroph-Kontraktionen, jetzt Pack 57 — die erste Runde, deren
 sichtbarer Gewinn in diesen Zahlen steigt; sie erbt die golden-set-Vorher 0/6 Kontraktion,
 0/7 Lexikon-Lücken und den silent-Recall 0,44).**
+**M3 (D-583) erledigt 2026-11-28 (§592), Katalog per Chip-Call verbreitert (Welle 2): 213
+kuratierte Aktionen (106 neue Chat-Oberflächen inkl. der 12 Kontraktionen `geht's`…`tut's`,
+107 Register-Anhebungen — danke 49→15.000, ich→15.000, Mal→8.000, gestern 49→4.000 …),
+ein Eintrag je wkey (Case-Kollisionen als Anhebung + OTHER-Tag). Golden-Set 203→211:
+gap_lexicon 0→100 %, particle 100 % @1, greeting 96 % @1, Kontraktion 0→20/70/90 (@3-Floor 60,
+Frequenzgeometrie dokumentiert: ist/war/hat-Nachbarn + Warschau-Präfix), silent-Recall
+0,44→0,68 bei precision 1,00. M4-Nachlese `wie→geht's` 800 gelegt; Pack 57 byte-verifiziert
+(Push über den eigenen git-Push), Q08+Q12 de gebucht (26→34), Catalog de 57/Q34, beide Gates
+grün. Offen: M5 (Register-Verfahren), M6 (Konfusables-Audit), M7 (Veto-Schwelle), M9/M10,
+M11, M12; der 1.3.35-Tester bekommt Pack 57 mit dem nächsten Gerätetest.**
 
 Origin: Nutzer-Anfrage (2026-11-26). Die Wörterbuch-Qualität soll „auf ein neues Level“: bessere
 Chips, besser funktionierende Auto-Korrektur, echter messbarer und sichtbarer Mehrwert. Deutsch ist
