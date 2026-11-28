@@ -27961,3 +27961,16 @@ existing wie->geht case keeps passing at its rank-10 slot), gates PASS both cuts
 deployment lesson twice over: the hosted-archive CDN/browser cache between push and download
 (D-580's sibling), and "a pair without a golden-set case is an unmeasured pair" - the window rule
 now applies to deferral follow-ups the same way it applies to the ladder itself.
+
+Post-fix device reading (same day): the pack-58 import landed correctly - the packs screen shows
+"Installiert: 58" next to the catalog copy the installed 636 build carries ("v57 · Q34", exactly
+§591's row pattern). The remaining "Wie " gap is personal override, not data: the suggestion list
+after "wie" is learned-dominated ("Der"/"In"/"Das"-class capitalised surfaces can only come from
+the learned store; even bundled geht 1300 is crowded out), and three of the visible slots are
+wkey-duplicates of the same candidate (die/Der, in/In, das/Das) - the next-word window dedupes by
+surface word, not by wkey, so a learned capitalised variant and its bundled lowercase twin each
+burn their own slot. Two follow-ups booked from this: (a) the user's immediate path is simply
+typing "wie geht's" a few times - the exact surface learns and surfaces from the personal signal,
+which is D-503's purpose; (b) a small next-round candidate: next-word window wkey-dedup (merge
+case-variant duplicates into one slot, canonical surface from the higher-scoring source). Pack 58
+itself stays correct for fresh devices - the golden set models exactly that device.

@@ -35,7 +35,10 @@ M11, M12; der 1.3.35-Tester bekommt Pack 57 mit dem nächsten Gerätetest.**
 Kontraktionen, stille Reparaturen, Screen-Labels); gefunden: „Wie " schlug nicht geht's vor —
 das Paar lag auf 800 (Rang 19 von 132 wie-Continuations, dichtestes Bigramm-Fenster, D-584-
 Fensterregel) und fiel aus dem 12er-Fenster; Fix in Pack 58 (2400, Rang 3, Golden-Set-Fall
-nachgetragen — 212 Fälle, @12 100 %), Re-Test offen. Deployment-Lektion zweifach: CDN-/Browser-
+nachgetragen — 212 Fälle, @12 100 %). Pack-58-Re-Test: Import sauber gelandet (Installiert: 58;
+„v57 · Q34" ist die Catalog-Kopie der 636-App); der „Wie "-Rest am Gerät ist Personal-Override
+(learned-dominiertes Fenster, wkey-Duplikat-Slots die/Der, in/In, das/Das) — kein Datenfehler;
+kleiner Follow-up-Kandidat gebucht: nextword-Fenster wkey-Dedup. Deployment-Lektion zweifach: CDN-/Browser-
 Cache zwischen Push und Download (D-580-Sibling) und „ein Paar ohne Golden-Set-Fall ist ein
 unvermessenes Paar" — die Fensterregel gilt auch für Nachtrags-Paare.**
 Origin: Nutzer-Anfrage (2026-11-26). Die Wörterbuch-Qualität soll „auf ein neues Level“: bessere
