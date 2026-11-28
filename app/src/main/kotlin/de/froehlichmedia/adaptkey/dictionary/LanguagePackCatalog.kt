@@ -45,8 +45,44 @@ object LanguagePackCatalog {
      *           pack's score (nothing displays that; see the plan's §3.7 for the deferred archive-side
      *           extension) and deliberately never fed into the update-available predicate - an update
      *           decision stays purely version-based.
+     * @property coreMissing D-600: the core measure classes (the ledger's `core` column - the
+     *           typing-behaviour expectation of plan `pack-quality-tier.md`) that the GERMAN
+     *           reference has booked and this pack has not. German itself is always empty (it is the
+     *           reference and can never show the base notice), English lives in
+     *           [BUNDLED_ENGLISH_CORE_MISSING]. Drives the base-quality notice: the packs screen's
+     *           dezent per-row label and the fresh-install toast, both non-empty ⇔ notice. Derived
+     *           from the ledger by `dictionaries/quality_score.py` in every data round and pinned by
+     *           `PackQualityLedgerTest` against the TSV derivation for EVERY entry - so
+     *           [DEFAULT_CORE_MISSING] only saves typing for the common all-of-reference-missing
+     *           case; a pack that deviates (partially caught up) MUST set the argument explicitly or
+     *           the pin fails in the same commit.
      */
-    data class Entry(val language: Language, val downloadUrl: String, val version: Int, val quality: Int)
+    data class Entry(
+        val language: Language,
+        val downloadUrl: String,
+        val version: Int,
+        val quality: Int,
+        val coreMissing: Set<String> = DEFAULT_CORE_MISSING
+    )
+    
+    // D-600: the default [Entry.coreMissing] for every pack that has booked NONE of the German
+    // reference's core classes (the typing-behaviour expectation, see the ledger's `core` column
+    // and plan `pack-quality-tier.md`) - today 28 of the 31 entries. Declared BEFORE [ENTRIES]:
+    // the list's own Entry construction reads this default, so a declaration below the list would
+    // read it still-uninitialised (companion properties init in declaration order).
+    val DEFAULT_CORE_MISSING: Set<String> = setOf("Q01", "Q02", "Q07", "Q09", "Q14")
+    
+    /**
+     * D-600: the bundled English dictionary's [Entry.coreMissing] analogue - English has no [Entry]
+     * (never hosted, never installable), so its base-notice state lives in this constant, pinned by
+     * `PackQualityLedgerTest` to exactly the ledger's `en`-column derivation like
+     * [BUNDLED_ENGLISH_QUALITY] is for the score. Today: English has the Q01/Q02/Q09/Q14 core
+     * classes (its own EN-cycle rounds) but not the Q07 individual-fixes round German has had
+     * repeatedly (D-327/D-329/D-330/D-402/D-466/D-469/D-473/D-476/D-480/D-545). Never rendered as a
+     * fresh-install toast (English is never installed), but shown as the built-in row's dezent base
+     * label, exactly like every pack row's.
+     */
+    val BUNDLED_ENGLISH_CORE_MISSING: Set<String> = setOf("Q07")
     
     /** All available language packs, in display order. */
     val ENTRIES: List<Entry> = listOf(
@@ -562,7 +598,11 @@ object LanguagePackCatalog {
             // (nbsp rank 21/75, entity fragments, the 333 non-typable rows, typeability + denylist
             // gate checks) - pack 54 -> 55, pushed this time as part of the round (D-580 lesson).
             version = 55,
-            quality = 23
+            quality = 23,
+            // D-600: German is the base-notice reference - it has every German-booked core class by
+            // definition, so its missing set is always empty (the TSV derivation says the same; the
+            // explicit emptySet() documents the intent and keeps the pin's German assertion honest).
+            coreMissing = emptySet()
         ),
         Entry(
             Language.GREEK,
@@ -696,7 +736,11 @@ object LanguagePackCatalog {
             // `dictionaries/el/version.txt` 6 -> 7, pack rebuilt and verified byte-identical after unzip,
             // `LanguagePackCatalog` version 6 -> 7. Data-only; no Kotlin touched.
             version = 7,
-            quality = 16
+            quality = 16,
+            // D-600: Greek has the Q01 noise sweep (D-425/D-426) but none of the other German-booked
+            // core classes - its notice set is the reference minus Q01 (the default would overstate
+            // the gap by Q01).
+            coreMissing = setOf("Q02", "Q07", "Q09", "Q14")
         ),
         Entry(
             Language.FRENCH,

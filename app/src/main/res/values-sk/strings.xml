@@ -388,7 +388,9 @@
     <string name="blacklist_origin_backup_import">Obnovené zo zálohy</string>
     <string name="blacklist_origin_bundled_seed">Súčasť aplikácie</string>
     <string name="blacklist_origin_unknown">Neznámy (zo staršej verzie)</string>
-    <string name="d506_pack_base_notice">Poznámka: Ručne upravený je dnes iba nemecký balík. Všetky ostatné jazyky – vrátane priloženej angličtiny – sú automaticky vytvorený základ: chýbajúce slová, nesprávne alebo nechcené opravy a podobné chyby zvyčajne pochádzajú z dát balíka, nie zo samotnej aplikácie. Ak jazyk dobre ovládate, môžete pomôcť jeho balík vylepšiť (viac v príručke pre prispievateľov v repozitári projektu).</string>
+    <string name="d506_pack_base_notice">Poznámka: jazykové balíky rastú v kolách - nemecký balík prešiel najviac z nich. Balík, ktorému ešte chýbajú základné vylepšenia opráv, tu nesie štítok základnej kvality a upozornenie sa zobrazí hneď po inštalácii. Chýbajúce slová, nesprávne alebo nechcené opravy zvyčajne pochádzajú z dát balíka, nie z samotnej aplikácie. Ak jazyk dobre ovládate, môžete pomôcť jeho balík vylepšiť (viac v príručke pre prispievateľov v repozitári projektu).</string>
+    <string name="d602_pack_base_label">Základ</string>
+    <string name="d601_imported_base_notice">Nainštalované v základnej kvalite: tento balík ešte neobsahuje všetky najnovšie vylepšenia opráv (ako nemecký). Nedokonalosti zvyčajne pochádzajú z dát balíka, nie z aplikácie - ak môžete pomôcť, pozrite príručku pre prispievateľov v repozitári projektu.</string>
     <string name="d515_apostrophe_key_title">Klávesa apostrofu</string>
     <string name="d515_apostrophe_key_summary">Zobraziť klávesu apostrofu (vpravo od l/m) aj na neanglických klávesniciach. Vypnuté: iba anglické klávesnice.</string>
     <string name="d516_glide_typing_title">Ťahanie prstom (glide typing)</string>

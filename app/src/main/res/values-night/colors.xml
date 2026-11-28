@@ -54,4 +54,8 @@
          D-596 green flash fill (space_installed_flash) are identical in both modes and stay in
          values/colors.xml per this file's own header rule. -->
     <color name="space_update_background">#FFA000</color>
+    <!-- D-600: the packs screen's dezent base-quality label - the muted bronze-amber text lightened
+         for the dark list surfaces (the light palette's #B26B00 would vanish against #202124).
+         Still quieter than the marker's amber: information, not action. -->
+    <color name="pack_base_label">#E8B45A</color>
 </resources>

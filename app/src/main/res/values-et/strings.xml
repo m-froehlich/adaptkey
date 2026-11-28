@@ -388,7 +388,9 @@
     <string name="blacklist_origin_backup_import">Taastatud varukopiost</string>
     <string name="blacklist_origin_bundled_seed">Kaasas rakendusega</string>
     <string name="blacklist_origin_unknown">Teadmata (varasemast versioonist)</string>
-    <string name="d506_pack_base_notice">Märkus: Praegu on käsitsi koostatud ainult saksa pakett. Kõik teised keeled – sealhulgas kaasas olev inglise keel – on automaatselt loodud alus: puuduvad sõnad, valed või soovimatud parandused ja sarnased vead tulevad tavaliselt paketi andmetest, mitte rakendusest endast. Kui valdate keelt hästi, saate aidata selle paketti parandada (vaadake projekti hoidla kaastöö juhendit).</string>
+    <string name="d506_pack_base_notice">Märkus: keelepaketid kasvavad voorudes - saksa paket on neist läbi teinud kõige rohkem. Pakil, kellel puuduvad veel paranduste põhitäiustused, on siin põhikvaliteedi silt ja teade ilmub kohe pärast paigaldamist. Puuduvad sõnad, valed või soovimatud parandused tulevad tavaliselt pakki andmetest, mitte rakendusest endast. Kui valdate keelt hästi, saate aidata selle paketti parandada (vaadake projekti hoidla kaastöö juhendit).</string>
+    <string name="d602_pack_base_label">Põhi</string>
+    <string name="d601_imported_base_notice">Paigaldatud põhikvaliteedis: selles pakis poleut veel kõik viimased parandus täiustused (nagu saksa keeles). Puudused tulevad tavaliselt pakki andmetest, mitte rakendusest - kui saad aidata, vaata projekti hoidla kaastöö juhendit.</string>
     <string name="d515_apostrophe_key_title">Apostrofi klahv</string>
     <string name="d515_apostrophe_key_summary">Kuva apostrofi klahv (l/m-st paremal) ka mitteingliskeelsetel klaviatuuridel. Väljas: ainult ingliskeelsed klaviatuurid.</string>
     <string name="d516_glide_typing_title">Libisev kirjutamine (glide typing)</string>

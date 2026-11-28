@@ -448,7 +448,9 @@
     <string name="blacklist_origin_backup_import">Aus Backup wiederhergestellt</string>
     <string name="blacklist_origin_bundled_seed">Mit der App mitgeliefert</string>
     <string name="blacklist_origin_unknown">Unbekannt (aus einer früheren Version)</string>
-    <string name="d506_pack_base_notice">Hinweis: Nur das deutsche Paket ist heute handkuratiert. Alle anderen Sprachen – einschließlich des mitgelieferten Englisch – sind eine automatisch erstellte Basis: Fehlende Wörter, falsche oder ungewollte Korrekturen und ähnliche Fehler stammen meist aus den Paketdaten, nicht aus der App selbst. Wenn du eine Sprache sicher beherrschst, kannst du helfen, ihr Paket zu verbessern (siehe den Contribution Guide im Projekt-Repository).</string>
+    <string name="d506_pack_base_notice">Hinweis: Sprachpakete wachsen in Runden – das deutsche Paket hat die meisten davon hinter sich. Ein Paket, dem Kern-Verbesserungen der Korrektur noch fehlen, trägt hier sein Basis-Qualitäts-Label, und die Meldung erscheint direkt nach der Installation. Fehlende Wörter, falsche oder ungewollte Korrekturen stammen meist aus den Paketdaten, nicht aus der App selbst. Wenn du eine Sprache sicher beherrschst, kannst du helfen, ihr Paket zu verbessern (siehe den Contribution Guide im Projekt-Repository).</string>
+    <string name="d602_pack_base_label">Basis</string>
+    <string name="d601_imported_base_notice">Mit Basis-Qualität installiert: Dieses Paket enthält die neuesten Korrektur-Verbesserungen (wie das deutsche) noch nicht vollständig. Unsicherheiten stammen meist aus den Paketdaten, nicht aus der App – siehe den Contribution Guide im Projekt-Repository, falls du helfen möchtest.</string>
     <string name="d515_apostrophe_key_title">Apostrophe-Taste</string>
     <string name="d515_apostrophe_key_summary">Apostrophe-Taste (rechts neben l bzw. m) auch in nicht-englischen Tastaturen anzeigen. Aus: nur englische Tastaturen.</string>
     <string name="d516_glide_typing_title">Gesteeneingabe (Glide-Typing)</string>

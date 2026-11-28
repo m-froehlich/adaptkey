@@ -388,7 +388,9 @@
     <string name="blacklist_origin_backup_import">Restaurada desde una copia de seguridad</string>
     <string name="blacklist_origin_bundled_seed">Incluida con la aplicación</string>
     <string name="blacklist_origin_unknown">Desconocido (de una versión anterior)</string>
-    <string name="d506_pack_base_notice">Nota: hoy solo el paquete alemán está curado a mano. Todos los demás idiomas – incluido el inglés – son una base creada automáticamente: palabras que faltan, correcciones erróneas o no deseadas y otros fallos suelen venir de los datos del paquete, no de la propia aplicación. Si conoces bien un idioma, puedes ayudar a mejorar su paquete (ver la guía de contribución en el repositorio del proyecto).</string>
+    <string name="d506_pack_base_notice">Nota: los paquetes de idioma crecen por rondas - el paquete alemán es el que más rondas ha tenido. Un paquete al que aún le faltan mejoras básicas de corrección lleva aquí su etiqueta de calidad básica, y el aviso aparece justo después de instalarlo. Las palabras que faltan, las correcciones erróneas o no deseadas suelen venir de los datos del paquete, no de la propia aplicación. Si conoces bien un idioma, puedes ayudar a mejorar su paquete (ver la guía de contribución en el repositorio del proyecto).</string>
+    <string name="d602_pack_base_label">Básico</string>
+    <string name="d601_imported_base_notice">Instalado con calidad básica: este paquete aún no incluye todas las últimas mejoras de corrección (como el alemán). Los fallos suelen venir de los datos del paquete, no de la app - consulta la guía de contribución en el repositorio del proyecto si puedes ayudar.</string>
     <string name="d515_apostrophe_key_title">Tecla de apóstrofo</string>
     <string name="d515_apostrophe_key_summary">Mostrar la tecla de apóstrofo (a la derecha de l/m) también en teclados no ingleses. Desactivado: solo teclados ingleses.</string>
     <string name="d516_glide_typing_title">Escritura gestual (glide typing)</string>

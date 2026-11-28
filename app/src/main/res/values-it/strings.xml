@@ -388,7 +388,9 @@
     <string name="blacklist_origin_backup_import">Ripristinata da un backup</string>
     <string name="blacklist_origin_bundled_seed">Inclusa con l\'app</string>
     <string name="blacklist_origin_unknown">Sconosciuto (da una versione precedente)</string>
-    <string name="d506_pack_base_notice">Nota: oggi solo il pacchetto tedesco è curato a mano. Tutte le altre lingue – compreso l’inglese integrato – sono una base creata automaticamente: parole mancanti, correzioni errate o indesiderate e simili difetti di solito derivano dai dati del pacchetto, non dall’app stessa. Se conosci bene una lingua, puoi contribuire a migliorarne il pacchetto (vedi la guida per i contributi nel repository del progetto).</string>
+    <string name="d506_pack_base_notice">Nota: i pacchetti linguistici crescono per round - quello tedesco ne ha affrontati più di tutti. Un pacchetto a cui mancano ancora i miglioramenti essenziali delle correzioni porta qui la sua etichetta di qualità di base, e l’avviso appare subito dopo l’installazione. Le parole mancanti, le correzioni errate o indesiderate di solito derivano dai dati del pacchetto, non dall’app stessa. Se conosci bene una lingua, puoi contribuire a migliorarne il pacchetto (vedi la guida per i contributi nel repository del progetto).</string>
+    <string name="d602_pack_base_label">Base</string>
+    <string name="d601_imported_base_notice">Installato con qualità di base: questo pacchetto non include ancora tutti gli ultimi miglioramenti di correzione (come quello tedesco). Le imperfezioni di solito derivano dai dati del pacchetto, non dall’app - consulta la guida per i contributi nel repository del progetto se puoi aiutare.</string>
     <string name="d515_apostrophe_key_title">Tasto apostrofo</string>
     <string name="d515_apostrophe_key_summary">Mostra il tasto apostrofo (a destra di l/m) anche sulle tastiere non inglesi. Disattivato: solo tastiere inglesi.</string>
     <string name="d516_glide_typing_title">Scrittura gestuale (glide typing)</string>

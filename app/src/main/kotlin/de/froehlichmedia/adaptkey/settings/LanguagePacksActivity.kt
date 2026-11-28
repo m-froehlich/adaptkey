@@ -170,7 +170,12 @@ class LanguagePacksActivity : SettingsScreenActivity() {
             rightText = LanguagePackRowLabels.availabilityText(
                 DictionaryLoader.BUNDLED_DICTIONARY_VERSION,
                 LanguagePackCatalog.BUNDLED_ENGLISH_QUALITY
-            )
+            ),
+            // D-600: English's base-notice state lives in the constant (never an install, never a
+            // toast) - the dezent label renders exactly like every pack row's.
+            baseLabel = if (LanguagePackCatalog.BUNDLED_ENGLISH_CORE_MISSING.isNotEmpty()) {
+                getString(R.string.d602_pack_base_label)
+            } else null
         ))
         row.addView(Button(this).apply {
             setText(R.string.d280_builtin)
@@ -185,8 +190,14 @@ class LanguagePacksActivity : SettingsScreenActivity() {
      * ([LanguagePackRowLabels.availabilityText]: available version + quality of the *available*
      * pack, straight from the catalog, shown for every catalog language regardless of install
      * state) on the right. [rightText] null drops the right column (English's row).
+     *
+     * D-600: [baseLabel] non-null renders the dezent base-quality label between the two - the
+     * localized short word in the muted amber [R.color.pack_base_label] text colour, deliberately
+     * a coloured TEXT, never a full fill (the amber full fill stays the space-update-marker's own
+     * "update pending" signal, D-594). The caller decides from the catalog's coreMissing data
+     * whether the label belongs; this helper only renders.
      */
-    private fun buildStatusRow(leftText: String, rightText: String?): View {
+    private fun buildStatusRow(leftText: String, rightText: String?, baseLabel: String? = null): View {
         val row = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             layoutParams = LinearLayout.LayoutParams(
@@ -198,6 +209,16 @@ class LanguagePacksActivity : SettingsScreenActivity() {
             text = leftText
             layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
         })
+        if (baseLabel != null) {
+            row.addView(TextView(this).apply {
+                text = baseLabel
+                setTextColor(ContextCompat.getColor(this@LanguagePacksActivity, R.color.pack_base_label))
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.WRAP_CONTENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+                ).apply { marginEnd = dp(8) }
+            })
+        }
         if (rightText != null) {
             row.addView(TextView(this).apply {
                 text = rightText
@@ -269,7 +290,12 @@ class LanguagePacksActivity : SettingsScreenActivity() {
         row.addView(
             buildStatusRow(
                 getString(status.resId, *status.args.toTypedArray()),
-                rightText = LanguagePackRowLabels.availabilityText(entry.version, entry.quality)
+                rightText = LanguagePackRowLabels.availabilityText(entry.version, entry.quality),
+                // D-600: the dezent base-quality label whenever the pack still misses a core class
+                // the German reference has booked - data straight from the catalog's coreMissing.
+                baseLabel = if (entry.coreMissing.isNotEmpty()) {
+                    getString(R.string.d602_pack_base_label)
+                } else null
             )
         )
         if (installed) {
@@ -418,12 +444,26 @@ class LanguagePacksActivity : SettingsScreenActivity() {
         runOnUiThread {
             setBusy(false)
             val mismatch = result.exceptionOrNull() as? LanguagePackInstaller.LanguageMismatchException
+            // D-600: a genuinely fresh install of a pack that still misses core classes the German
+            // reference has booked gets the base-quality notice INSTEAD of the plain success line
+            // (user call: fresh installers must not expect German-level correction behaviour).
+            // Updates never notify - installing the update that closes a core gap is exactly the
+            // moment the notice becomes obsolete. English is never installed, so it never toasts.
+            val importedMessage = if (
+                result.getOrNull() == LanguagePackInstaller.VersionCheck.INSTALL &&
+                !alreadyInstalled &&
+                entry.coreMissing.isNotEmpty()
+            ) {
+                getString(R.string.d601_imported_base_notice)
+            } else {
+                getString(R.string.d280_imported)
+            }
             val message = when {
                 mismatch != null -> getString(R.string.d280_language_mismatch, mismatch.declaredCode, mismatch.expectedCode)
                 result.isFailure -> getString(R.string.d280_import_failed)
                 result.getOrNull() == LanguagePackInstaller.VersionCheck.OLDER_THAN_INSTALLED -> getString(R.string.d280_older_than_installed)
                 result.getOrNull() == LanguagePackInstaller.VersionCheck.ALREADY_CURRENT -> getString(R.string.d280_already_current)
-                else -> getString(R.string.d280_imported)
+                else -> importedMessage
             }
             Toast.makeText(this, message, Toast.LENGTH_LONG).show()
             rebuild()

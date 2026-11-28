@@ -352,8 +352,11 @@ tracker and audits that every round booked what it shipped.
 
 ### The rules
 
-1. **One row per measure class, one column per language.** Cells are `x` (applied to this pack) or
-   `-`. A pack's score = Σ weights of its `x` rows.
+1. **One row per measure class, one column per language.** Cells are `x` (applied to this pack),
+   `-` (not applied yet) or `n` (not applicable - structurally satisfied without a booking; the
+   case is documented in the class's own procedure section, e.g. az's reform-conform hints for
+   Q13). A pack's score = Σ weights of its `x` rows. A `-` may become `x` (the work landed) or
+   `n` (a documented decision), an `n` may become `x`; an `x` never becomes anything else.
 2. **Append-only.** Rows and `x` marks are only ever added; weights and ids are fixed forever
    after their first commit. Higher-value follow-up work gets a NEW row (an accumulation stage,
    e.g. a "+2 stage 2" row booked once a class's documented threshold is reached) - never a weight
@@ -366,14 +369,26 @@ tracker and audits that every round booked what it shipped.
    the yield differences (native edition vs fallback, paradigm caps) live in each class's
    documentation below, not in the cells. Ties between differently-improved packs are accepted by
    design.
-5. **Bump discipline per data round:** book the ledger FIRST, then `dictionaries/<code>/version.txt`,
-   then the `LanguagePackCatalog` entry (**version AND quality in the same commit**), then push the
-   hosted pack (D-580 lesson). `quality_score.py --check` validates the table's structure; the pin
-   test refuses any catalog drift.
-6. **Only pack-data rounds book.** Pure code rounds (the veto threshold D-587, the golden-set
+5. **The `core` column and the base-notice calibration (D-600).** The `core` column (`y`/`-`,
+   behind `weight`) marks the classes that define **typing behaviour** - the base-notice
+   expectation of plan `pack-quality-tier.md`. A language shows the base-quality notice while it
+   lacks a core class that **German (the reference) has booked**; German itself can never show the
+   notice, and core classes German has not booked yet (e.g. Q10/Q11/Q12 until the
+   D-586/D-584/D-583 rounds) are dormant - they create no expectation until German books them. A
+   German booking of a core class widens every not-yet-caught-up pack's notice in the same commit;
+   a language's own catch-up booking narrows its set back toward empty. `quality_score.py` derives
+   the per-language missing sets; `LanguagePackCatalog.Entry.coreMissing` is the compiled-in copy
+   (default for a pack missing the whole reference, explicit override otherwise), pinned by
+   `PackQualityLedgerTest` against the TSV derivation for every entry.
+6. **Bump discipline per data round:** book the ledger FIRST, then `dictionaries/<code>/version.txt`,
+   then the `LanguagePackCatalog` entry (**version, quality AND coreMissing in the same commit**),
+   then push the hosted pack (D-580 lesson). `quality_score.py --check` validates the table's
+   structure; the pin test refuses any catalog drift.
+7. **Only pack-data rounds book.** Pure code rounds (the veto threshold D-587, the golden-set
    harness D-582, deployment pins D-588) ship to every language equally and never differentiate
    packs. The bundled `en` column is still maintained (EN rounds are real work), but English has no
-   catalog entry and displays no score.
+   catalog entry and displays no score (its base-notice state lives in
+   `LanguagePackCatalog.BUNDLED_ENGLISH_CORE_MISSING`).
 
 ### The measure classes (per-class procedure documentation)
 

@@ -10,15 +10,24 @@ column. The compiled-in display copy lives in `LanguagePackCatalog.Entry.quality
 `PackQualityLedgerTest` pins that field to exactly this script's column sums - so the three
 places (ledger, catalog, screen) cannot drift apart silently.
 
+D-600 (plan `pack-quality-tier.md`) adds two things on the same source:
+  - the `core` column: the measure classes that define TYPING BEHAVIOUR (the base-notice
+    expectation). A language shows the base-quality notice while it lacks a core class that the
+    German reference (which can never show the notice itself) has booked; core classes German
+    has not booked yet are dormant and create no expectation.
+  - the "n" cell: structurally satisfied without a booking (documented in the class's guide
+    section) - counts as fulfilled for the base-notice derivation.
+
 Usage:
-    python quality_score.py                # print the per-language scores table
+    python quality_score.py                # print the per-language scores + base-notice table
     python quality_score.py --check        # validate the ledger's structure; exit 1 on any error
     python quality_score.py --language de  # print only one language's score + booked classes
 
-Ledger rules (see the header comment inside `quality_ledger.tsv`): append-only, cells are "x"/"-",
-weights are fixed forever, initial-build content does not book, the procedure counts rather than
-the yield. Every blueprint data round books its row/extension FIRST, then bumps
-`dictionaries/<code>/version.txt` and the catalog entry (version AND quality) in the same commit.
+Ledger rules (see the header comment inside `quality_ledger.tsv`): append-only, cells are
+"x"/"-"/"n", weights are fixed forever, initial-build content does not book, the procedure counts
+rather than the yield. Every blueprint data round books its row/extension FIRST, then bumps
+`dictionaries/<code>/version.txt` and the catalog entry (version, quality AND coreMissing) in the
+same commit.
 """
 
 import argparse
@@ -46,17 +55,17 @@ def parse_ledger(path=LEDGER_PATH):
             continue
         fields = raw.split("\t")
         if languages is None:
-            if fields[:5] != ["id", "weight", "title", "source", "doc"]:
-                raise ValueError(f"line {line_no}: unexpected header: {fields[:5]}")
-            languages = fields[5:]
+            if fields[:6] != ["id", "weight", "core", "title", "source", "doc"]:
+                raise ValueError(f"line {line_no}: unexpected header: {fields[:6]}")
+            languages = fields[6:]
             continue
-        if len(fields) != 5 + len(languages):
+        if len(fields) != 6 + len(languages):
             raise ValueError(
                 f"line {line_no} ({fields[0] if fields else '?'}): {len(fields)} fields, "
-                f"expected {5 + len(languages)}"
+                f"expected {6 + len(languages)}"
             )
-        rows.append(dict(zip(["id", "weight", "title", "source", "doc"], fields[:5])))
-        rows[-1]["applied"] = {code: cell for code, cell in zip(languages, fields[5:])}
+        rows.append(dict(zip(["id", "weight", "core", "title", "source", "doc"], fields[:6])))
+        rows[-1]["applied"] = {code: cell for code, cell in zip(languages, fields[6:])}
     if languages is None:
         raise ValueError("no header row found")
     return languages, rows
@@ -90,12 +99,14 @@ def validate(languages, rows):
         unknown = sorted(set(row["applied"]) - set(KNOWN_LANGUAGES))
         if unknown:
             errors.append(f"{where}: unknown language column(s): {', '.join(unknown)}")
+        if row["core"] not in ("y", "-"):
+            errors.append(f"{where}: core column must be exactly 'y' or '-', got {row['core']!r}")
         bad_cells = sorted(
-            code for code, cell in row["applied"].items() if cell not in ("x", "-")
+            code for code, cell in row["applied"].items() if cell not in ("x", "-", "n")
         )
         if bad_cells:
             errors.append(
-                f"{where}: cells must be exactly 'x' or '-', bad: {', '.join(bad_cells)}"
+                f"{where}: cells must be exactly 'x', '-' or 'n', bad: {', '.join(bad_cells)}"
             )
     if not rows:
         errors.append("ledger has no measure rows")
@@ -109,6 +120,27 @@ def scores(languages, rows):
         applied = [row["id"] for row in rows if row["applied"][code] == "x"]
         weight_by_id = {row["id"]: int(row["weight"]) for row in rows}
         result[code] = (sum(weight_by_id[rid] for rid in applied), applied)
+    return result
+
+
+def core_missing(languages, rows, reference="de"):
+    """D-600: return {language: sorted list of missing core class ids} for every known language.
+
+    A language is missing a core class when the reference language ("de" - it can never show the
+    base notice itself, so it is never missing anything) has that class booked "x" and the
+    language's own cell is neither "x" (applied) nor "n" (structurally satisfied). Core classes
+    the reference has not booked yet are dormant: they create no expectation for anyone.
+    """
+    ref = {row["id"]: row for row in rows}
+    result = {}
+    for code in languages:
+        missing = sorted(
+            row["id"] for row in rows
+            if row["core"] == "y"
+            and ref[row["id"]]["applied"][reference] == "x"
+            and row["applied"][code] not in ("x", "n")
+        )
+        result[code] = missing
     return result
 
 
@@ -127,6 +159,7 @@ def main():
             sys.exit(1)
 
     table = scores(languages, rows)
+    notice = core_missing(languages, rows)
     if args.check:
         print(f"ledger OK: {len(rows)} classes, {len(languages)} language columns, "
               f"all cells well-formed")
@@ -139,12 +172,16 @@ def main():
             sys.exit(1)
         score, applied = table[code]
         print(f"{code}: quality {score} ({', '.join(applied) if applied else 'no classes booked'})")
+        missing = notice[code]
+        print(f"     base notice: {'YES, missing core: ' + ', '.join(missing) if missing else 'no'}")
         return
 
     width = max(len(code) for code in table)
     for code in sorted(table, key=lambda c: (-table[c][0], c)):
         score, applied = table[code]
-        print(f"{code:{width}}  {score:>3}  {' '.join(applied) if applied else '-'}")
+        missing = notice[code]
+        flag = f"  base-notice: missing {', '.join(missing)}" if missing else ""
+        print(f"{code:{width}}  {score:>3}  {' '.join(applied) if applied else '-'}{flag}")
 
 
 if __name__ == "__main__":

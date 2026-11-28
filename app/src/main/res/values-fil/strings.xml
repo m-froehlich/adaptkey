@@ -388,7 +388,9 @@
     <string name="blacklist_origin_backup_import">Naibalik mula sa backup</string>
     <string name="blacklist_origin_bundled_seed">Kasama ng app</string>
     <string name="blacklist_origin_unknown">Hindi kilala (mula sa mas lumang bersyon)</string>
-    <string name="d506_pack_base_notice">Paalala: Sa kasalukuyan, tanging ang Aleman na pakete ang manu-manong na-curate. Ang lahat ng iba pang wika – kabilang ang nakapaloob na Ingles – ay awtomatikong binuong basehan: mga kulang na salita, maling o ayaw na pagwawasto at katulad na mga glitch ay karaniwang nagmumula sa data ng pakete, hindi mula sa app mismo. Kung bihasa kayo sa isang wika, maaari kayong tumulong pagbutihin ang pakete nito (tingnan ang gabay sa pag-aambag sa repositoryo ng proyekto).</string>
+    <string name="d506_pack_base_notice">Paalala: ang mga pakete ng wika ay lumalago sa mga round - ang paketeng Aleman ang pinakamaraming nadaanan. Ang paketeng kulang pa sa mga pangunahing pagpapabuti ng pagwawasto ay may dala ditong label ng pangunahing kalidad, at ang abiso ay lumilitaw kaagad pagkatapos ng pag-install. Ang mga kulang na salita, maling o ayaw na pagwawasto ay karaniwang nagmumula sa data ng pakete, hindi mula sa app mismo. Kung bihasa kayo sa isang wika, maaari kayong tumulong pagbutihin ang pakete nito (tingnan ang gabay sa pag-aambag sa repositoryo ng proyekto).</string>
+    <string name="d602_pack_base_label">Pangunahin</string>
+    <string name="d601_imported_base_notice">Na-install sa pangunahing kalidad: hindi pa lubos na kasama sa paketeng ito ang mga pinakabagong pagpapabuti ng pagwawasto (tulad ng Aleman). Ang mga depekto ay karaniwang nagmumula sa data ng pakete, hindi sa app - tingnan ang gabay sa pag-aambag sa repositoryo ng proyekto kung maaari kang tumulong.</string>
     <string name="d515_apostrophe_key_title">Apostrope key</string>
     <string name="d515_apostrophe_key_summary">Ipakita ang apostrope key (sa kanan ng l/m) sa mga keyboard na hindi Ingles. Naka-off: mga keyboard na Ingles lang.</string>
     <string name="d516_glide_typing_title">Pag-slide sa pag-type (glide typing)</string>

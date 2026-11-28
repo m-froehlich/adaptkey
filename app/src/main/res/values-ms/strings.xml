@@ -388,7 +388,9 @@
     <string name="blacklist_origin_backup_import">Dipulihkan daripada sandaran</string>
     <string name="blacklist_origin_bundled_seed">Disertakan bersama apl</string>
     <string name="blacklist_origin_unknown">Tidak diketahui (daripada versi terdahulu)</string>
-    <string name="d506_pack_base_notice">Nota: Buat masa ini hanya paket Jerman yang disemak secara manual. Semua bahasa lain – termasuk bahasa Inggeris terbina dalam – adalah asas yang dibina secara automatik: perkataan yang tiada, pembetulan yang salah atau tidak diingini dan gangguan serupa biasanya datang daripada data paket, bukan daripada aplikasi itu sendiri. Jika anda menguasai sesuatu bahasa, anda boleh membantu menambah baik paketnya (lihat panduan sumbangan dalam repositori projek).</string>
+    <string name="d506_pack_base_notice">Nota: pakej bahasa berkembang secara pusingan - pakej Jerman telah melalui pusingan yang paling banyak. Pakej yang masih kekurangan penambahbaikan pembetulan teras memuatkan label kualiti asas di sini, dan notis muncul sejurus selepas pemasangan. Perkataan yang hilang, pembetulan yang salah atau tidak diingini biasanya datang daripada data pakej, bukan daripada aplikasi itu sendiri. Jika anda menguasai sesuatu bahasa dengan baik, anda boleh membantu memperbaiki pakejnya (lihat panduan sumbangan dalam repositori projek).</string>
+    <string name="d602_pack_base_label">Asas</string>
+    <string name="d601_imported_base_notice">Dipasang dengan kualiti asas: pakej ini belum memuatkan semua penambahbaikan pembetulan terkini (seperti pakej Jerman). Masalah biasanya datang daripada data pakej, bukan daripada aplikasi - lihat panduan sumbangan dalam repositori projek jika anda boleh membantu.</string>
     <string name="d515_apostrophe_key_title">Kekunci apostrof</string>
     <string name="d515_apostrophe_key_summary">Paparkan kekunci apostrof (di kanan l/m) pada papan kekunci bukan Inggeris juga. Mati: papan kekunci Inggeris sahaja.</string>
     <string name="d516_glide_typing_title">Taipan luncur (glide typing)</string>

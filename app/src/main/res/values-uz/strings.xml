@@ -388,7 +388,9 @@
     <string name="blacklist_origin_backup_import">Zaxira nusxadan tiklandi</string>
     <string name="blacklist_origin_bundled_seed">Ilova bilan birga keladi</string>
     <string name="blacklist_origin_unknown">Nomaʼlum (avvalgi versiyadan)</string>
-    <string name="d506_pack_base_notice">Eslatma: Hozircha faqat nemcha paket qo‘lda tahrirlangan. Boshqa barcha tillar – ichki o‘rnatilgan ingliz tili ham – avtomatik yaratilgan asos: yetishmayotgan so‘zlar, noto‘g‘ri yoki keraksiz tuzatishlar va shunga o‘xshash xatolar odatda paket ma’lumotlaridan keladi, ilovaning o‘zidan emas. Bir tilni yaxshi biladigan bo‘lsangiz, uning paketini yaxshilashga yordam bera olasiz (loyiha omboridagi hissa qo‘shuvchilar qo‘llanmasiga qarang).</string>
+    <string name="d506_pack_base_notice">Eslatma: til paketlari bosqichlarda o‘sadi - nemis paketi ularning ko‘pini bosib o‘tdi. Tuzatishning asosiy yaxshilanishlari hali yetishmayotgan paket bu yerda asos sifat belgisini olib yuradi va xabar o‘rnatilgandan keyin darhol ko‘rinadi. Yetishmayotgan so‘zlar, noto‘g‘ri yoki keraksiz tuzatishlar odatda paket ma’lumotlaridan keladi, ilovaning o‘zidan emas. Bir tilni yaxshi biladigan bo‘lsangiz, uning paketini yaxshilashga yordam bera olasiz (loyiha omboridagi hissa qo‘shuvchilar qo‘llanmasiga qarang).</string>
+    <string name="d602_pack_base_label">Asos</string>
+    <string name="d601_imported_base_notice">Asos sifatda o‘rnatildi: bu paketda eng so‘nggi tuzatish yaxshilanishlari (nemis paketidagi kabi) hali to‘liq emas. Kamchiliklar odatda paket ma’lumotlaridan keladi, ilovadan emas - yordam bera olsangiz, loyiha omboridagi hissa qo‘shuvchilar qo‘llanmasiga qarang.</string>
     <string name="d515_apostrophe_key_title">Apostrof tugmasi</string>
     <string name="d515_apostrophe_key_summary">Apostrof tugmasini (l/m dan oʻngda) inglizcha boʻlmagan klaviaturalarda ham koʻrsatish. Oʻchirilgan: faqat inglizcha klaviaturalar.</string>
     <string name="d516_glide_typing_title">Sirishtirib yozish (glide typing)</string>

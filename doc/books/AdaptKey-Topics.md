@@ -687,8 +687,11 @@ Konventionen:
 | D-597 | Pack Quality Ledger | improvement ledger (`dictionaries/quality_ledger.tsv`) with fixed-weight measure classes, scoring script, retroactive start scores for all packs, catalog `quality` field + sum pins | ← Plan `pack-quality-indicator.md` |
 | D-598 | Language Pack Row Display | LanguagePacksActivity rows: endonym + localized display name in parentheses, status line with installed version / update arrow, built-in line for English, right-aligned available version + quality score | ← Plan `pack-quality-indicator.md` |
 | D-599 | Pack Row Status Strings (32 Locales) | placeholder rework of the language-pack status strings (installed version, update arrow) across all 32 locale files | ← Plan `pack-quality-indicator.md` |
+| D-600 | Core Measure Calibration (Basis Notice) | core measure classes in the quality ledger (behavior-defining corrections); a pack shows the base notice while it misses a de-referenced core measure - dynamic, no score threshold | ← Plan `pack-quality-tier.md` |
+| D-601 | Fresh-Install Base-Quality Notice | fresh-install toast for packs with a non-empty catalog coreMissing vector (never for updates, never for de) | ← Plan `pack-quality-tier.md` |
+| D-602 | Base-Notice Strings (32 Locales) | d601 fresh-install base notice string + d506 static-text rework (drops the "only German" claim) across all 32 locale files | ← Plan `pack-quality-tier.md` |
 
 ---
 
 
-**Nächste freie Nummer: D-600.** (Höchste vergebene: D-599.)
+**Nächste freie Nummer: D-603.** (Höchste vergebene: D-602.)

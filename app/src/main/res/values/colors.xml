@@ -66,4 +66,9 @@
          persistent state. Identical in both modes (the light night-mode key_text stays legible on it),
          so it too stays out of values-night. -->
     <color name="space_installed_flash">#43A047</color>
+    <!-- D-600: the packs screen's dezent base-quality label - a muted bronze-amber TEXT colour,
+         deliberately not a full fill (the amber full fill stays the space-update-marker's "update
+         pending" signal, D-594; this one is an information, not an action). Darker and quieter
+         than the marker amber so the two never read as the same statement. -->
+    <color name="pack_base_label">#B26B00</color>
 </resources>

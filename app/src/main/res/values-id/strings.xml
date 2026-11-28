@@ -388,7 +388,9 @@
     <string name="blacklist_origin_backup_import">Dipulihkan dari cadangan</string>
     <string name="blacklist_origin_bundled_seed">Termasuk dalam aplikasi</string>
     <string name="blacklist_origin_unknown">Tidak diketahui (dari versi sebelumnya)</string>
-    <string name="d506_pack_base_notice">Catatan: Saat ini hanya paket Jerman yang dikurasi secara manual. Semua bahasa lain – termasuk bahasa Inggris bawaan – adalah dasar yang dibuat otomatis: kata yang hilang, koreksi yang salah atau tidak diinginkan, dan gangguan serupa biasanya berasal dari data paket, bukan dari aplikasi itu sendiri. Jika Anda menguasai suatu bahasa, Anda dapat membantu memperbaiki paketnya (lihat panduan kontribusi di repositori proyek).</string>
+    <string name="d506_pack_base_notice">Catatan: paket bahasa tumbuh dalam putaran - paket Jerman telah melewati paling banyak putaran. Paket yang masih kekurangan penyempurnaan koreksi inti memuat label kualitas dasar di sini, dan pemberitahuan muncul tepat setelah instalasi. Kata yang hilang, koreksi yang salah atau tidak diinginkan biasanya berasal dari data paket, bukan dari aplikasi itu sendiri. Jika Anda menguasai suatu bahasa dengan baik, Anda dapat membantu memperbaiki paketnya (lihat panduan kontribusi di repositori proyek).</string>
+    <string name="d602_pack_base_label">Dasar</string>
+    <string name="d601_imported_base_notice">Terpasang dengan kualitas dasar: paket ini belum memuat semua penyempurnaan koreksi terbaru (seperti paket Jerman). Kekurangan biasanya berasal dari data paket, bukan dari aplikasi - lihat panduan kontribusi di repositori proyek jika Anda ingin membantu.</string>
     <string name="d515_apostrophe_key_title">Tombol apostrof</string>
     <string name="d515_apostrophe_key_summary">Tampilkan tombol apostrof (di kanan l/m) juga pada papan ketik non-Inggris. Mati: hanya papan ketik Inggris.</string>
     <string name="d516_glide_typing_title">Mengetik geser (glide typing)</string>

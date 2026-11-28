@@ -46,14 +46,14 @@ class PackQualityLedgerTest {
             if (raw.isBlank() || raw.startsWith("#")) return@forEach
             val fields = raw.split("\t")
             if (languages.isEmpty()) {
-                // Header row: "id weight title source doc" + the language columns.
+                // Header row: "id weight core title source doc" + the language columns.
                 check(fields[0] == "id") { "unexpected first row: $raw" }
-                languages.addAll(fields.drop(5))
+                languages.addAll(fields.drop(6))
                 return@forEach
             }
             val id = fields[0]
             weightById[id] = fields[1].toInt()
-            fields.drop(5).forEachIndexed { index, cell ->
+            fields.drop(6).forEachIndexed { index, cell ->
                 if (cell == "x") {
                     applied.getOrPut(languages[index]) { mutableSetOf() }.add(id)
                 }
@@ -94,13 +94,13 @@ class PackQualityLedgerTest {
             if (raw.isBlank() || raw.startsWith("#")) return@forEach
             val fields = raw.split("\t")
             if (fields[0] == "id") {
-                enIndex = fields.drop(5).indexOf("en")
+                enIndex = fields.drop(6).indexOf("en")
                 check(enIndex >= 0) { "ledger has no en column" }
                 return@forEach
             }
             if (enIndex < 0) return@forEach
             weightById[fields[0]] = fields[1].toInt()
-            if (fields.drop(5)[enIndex] == "x") {
+            if (fields.drop(6)[enIndex] == "x") {
                 applied.add(fields[0])
             }
         }
@@ -110,6 +110,68 @@ class PackQualityLedgerTest {
             LanguagePackCatalog.BUNDLED_ENGLISH_QUALITY,
             "bundled English quality ${LanguagePackCatalog.BUNDLED_ENGLISH_QUALITY} != ledger en sum $expected " +
                 "(booked: $applied) - book the ledger first, then bump BUNDLED_ENGLISH_QUALITY in the same commit"
+        )
+    }
+    
+    /**
+     * D-600: pins every [LanguagePackCatalog.Entry.coreMissing] to exactly the ledger's
+     * German-reference core derivation - the set of `core` classes (the ledger's typing-behaviour
+     * column, plan `doc/plan/pack-quality-tier.md`) that `de` has booked "x" and the entry's own
+     * language has neither "x" nor "n". This is the dynamic base-notice calibration: a German data
+     * round booking a new core class widens every not-yet-caught-up pack's set (the test breaks,
+     * the round nicks the widened sets off), a language's own catch-up round narrows its set back
+     * to empty. German's own entry is derived the same way - it comes out empty by construction,
+     * because the reference set only contains classes German itself booked; the explicit
+     * `coreMissing = emptySet()` on the German entry must match that.
+     *
+     * English is pinned through its constant ([LanguagePackCatalog.BUNDLED_ENGLISH_CORE_MISSING])
+     * like the score above.
+     */
+    @Test
+    fun `D-600 every entry's coreMissing equals the ledger's German-reference core derivation`() {
+        val ledger = findLedger()
+        assumeTrue(ledger != null, "repo tree without dictionaries/ - ledger pin not runnable")
+        
+        val languages = mutableListOf<String>()
+        val coreById = mutableMapOf<String, Boolean>()
+        val applied = mutableMapOf<String, MutableMap<String, String>>() // language -> id -> cell
+        ledger!!.readLines().forEach { raw ->
+            if (raw.isBlank() || raw.startsWith("#")) return@forEach
+            val fields = raw.split("\t")
+            if (fields[0] == "id") {
+                languages.addAll(fields.drop(6))
+                return@forEach
+            }
+            coreById[fields[0]] = fields[2] == "y"
+            fields.drop(6).forEachIndexed { index, cell ->
+                applied.getOrPut(languages[index]) { mutableMapOf() }[fields[0]] = cell
+            }
+        }
+        
+        fun expectedMissing(code: String): Set<String> =
+            coreById.filter { (id, isCore) ->
+                isCore &&
+                    applied.getValue("de")[id] == "x" &&
+                    applied.getValue(code)[id] !in setOf("x", "n")
+            }.keys
+        
+        LanguagePackCatalog.ENTRIES.forEach { entry ->
+            val code = entry.language.code
+            assertTrue(code in languages, "$code has no ledger column")
+            assertEquals(
+                expectedMissing(code),
+                entry.coreMissing,
+                "$code: catalog coreMissing ${entry.coreMissing} != ledger derivation " +
+                    "${expectedMissing(code)} - rederive with `dictionaries/quality_score.py` and " +
+                    "set the entry's coreMissing explicitly (the DEFAULT only covers a pack missing " +
+                    "the whole reference)"
+            )
+        }
+        assertEquals(
+            expectedMissing("en"),
+            LanguagePackCatalog.BUNDLED_ENGLISH_CORE_MISSING,
+            "bundled English coreMissing ${LanguagePackCatalog.BUNDLED_ENGLISH_CORE_MISSING} != " +
+                "ledger en derivation ${expectedMissing("en")} - bump the constant in the same commit"
         )
     }
 }

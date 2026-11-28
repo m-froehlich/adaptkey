@@ -388,7 +388,9 @@
     <string name="blacklist_origin_backup_import">Przywrócono z kopii zapasowej</string>
     <string name="blacklist_origin_bundled_seed">Dołączone do aplikacji</string>
     <string name="blacklist_origin_unknown">Nieznane (z wcześniejszej wersji)</string>
-    <string name="d506_pack_base_notice">Uwaga: Obecnie ręcznie opracowany jest tylko pakiet niemiecki. Wszystkie pozostałe języki – w tym wbudowany angielski – to automatycznie zbudowana baza: brakujące słowa, błędne lub niechciane poprawki i podobne błędy wynikają zwykle z danych pakietu, a nie z samej aplikacji. Jeśli dobrze znasz jakiś język, możesz pomóc ulepszyć jego pakiet (zobacz przewodnik dla współtwórców w repozytorium projektu).</string>
+    <string name="d506_pack_base_notice">Uwaga: pakiety językowe rosną w rundach - niemiecki pakiet przeszedł przez najwięcej z nich. Pakiet, któremu nadal brakuje podstawowych ulepszeń korekty, nosi tutaj etykietę jakości podstawowej, a komunikat pojawia się zaraz po instalacji. Brakujące słowa, błędne lub niechciane poprawki zwykle pochodzą z danych pakietu, nie z samej aplikacji. Jeśli dobrze znasz jakiś język, możesz pomóc ulepszyć jego pakiet (zobacz przewodnik dla współtwórców w repozytorium projektu).</string>
+    <string name="d602_pack_base_label">Podstawa</string>
+    <string name="d601_imported_base_notice">Zainstalowano w jakości podstawowej: ten pakiet nie zawiera jeszcze wszystkich najnowszych ulepszeń korekty (jak niemiecki). Niedoskonałości zwykle pochodzą z danych pakietu, nie z aplikacji - jeśli możesz pomóc, zobacz przewodnik dla współtwórców w repozytorium projektu.</string>
     <string name="d515_apostrophe_key_title">Klawisz apostrofu</string>
     <string name="d515_apostrophe_key_summary">Pokaż klawisz apostrofu (na prawo od l/m) także na klawiaturach nieangielskich. Wyłączone: tylko klawiatury angielskie.</string>
     <string name="d516_glide_typing_title">Pisanie gestami (glide typing)</string>

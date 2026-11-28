@@ -27719,3 +27719,74 @@ n/a). Remaining: re-check the built-in row at the device.
 Device re-check confirmed 2026-11-28 ("Ja, perfekt") - the topic is closed: `pack-quality-
 indicator.md` moved to done with its status header closed, and AdaptKey-Progress gained the
 D-597/D-598/D-599 resolved entries.
+
+
+## §588 - D-600 (+D-601/D-602): the dynamic base-quality notice lands - German-referenced core-measure calibration instead of a hard score threshold, a dezent base label on every packs-screen row, the fresh-install toast swap - 1.3.34/634 (code round; device checks pending)
+
+The origin question (2026-11-28): a fresh installer of a base-quality pack should be told exactly
+that - and verified first: that notice never existed. D-506 is a static paragraph on the packs
+screen (since 1.2.92), `d280_imported` says only "Language installed.", and D-596's green flash is
+quality-blind. The first plan draft (a two-tier classification over a hard ledger-score threshold,
+base <= 12 / curated >= 13) was rejected by the user in the second loop, and the rejection is the
+design: a threshold measures how much investment a pack has, but the notice must express what
+behaviour to expect. Verhalten is class-wise, not scalar (pt with 210k booked verb forms but zero
+correction campaigns would sit above any threshold while its autocorrect stays as rough as any
+pipeline pack), and the expectation moves with every German-first data round - so the
+classification is now a **German-referenced core-measure derivation**, recalibrated by the ledger
+itself: a pack shows the base notice while it lacks a core class the German reference has booked.
+"Das wird immer das erste sein" - when a very important correction lands in German, every other
+dictionary shows the notice until it catches up; today that is 30 of 31 packs, exactly the
+"locker 28 bis 30" the user expected. The third loop added the user's call for the notice to live
+in the packs screen itself (dezent, per row), not only in the post-install toast.
+
+Mechanics: the ledger gains the `core` column (`y`/`-`, behind `weight` - Q01/Q02/Q07/Q08/Q09/
+Q10/Q11/Q12/Q14 are the typing-behaviour classes; Q03/Q04/Q05/Q06/Q13/Q15/Q16 are structure that
+defines no expectation spread) and a third cell meaning `n` ("structurally satisfied without a
+booking", documented per class in the guide - the az/Q13 precedent generalized; `x` never
+downgrades, `-` may become `x` or `n`, `n` may become `x`). Base notice for a language ⇔ a core
+class exists with `de = x` and the language's own cell neither `x` nor `n`: German can never show
+the notice (the derivation compares de to itself - no special case in code), core classes German
+has not booked yet are dormant (Q10/Q11/Q12 wake automatically with the D-586/D-584/D-583 rounds),
+and a language's own catch-up booking narrows its set toward empty. `quality_score.py` parses the
+six-meta-column shape, validates `x`/`-`/`n` + core `y`/`-`, derives and prints the per-language
+missing sets (`--language de` etc. now show a base-notice line): today de -, en {Q07}, el
+{Q02, Q07, Q09, Q14}, and the remaining 28 packs the full reference {Q01, Q02, Q07, Q09, Q14} -
+pt included, deliberately: its Q15/Q16 are structure, tilting no expectation.
+
+App side: `LanguagePackCatalog.Entry` gains `coreMissing: Set<String>` - the compiled-in hint
+pattern of `version`/`quality` (D-307/D-597), derived by the script in every data round and pinned
+per entry by a new `PackQualityLedgerTest` case against the TSV derivation. `DEFAULT_CORE_MISSING`
+(the whole reference) covers the 28 all-missing packs; German's entry sets `emptySet()` (the
+reference documents its own intent), Greek sets its partial set explicitly, and
+`BUNDLED_ENGLISH_CORE_MISSING = {Q07}` gives bundled English its constant (like
+BUNDLED_ENGLISH_QUALITY, §587). The constants are declared BEFORE `ENTRIES`: the list's own Entry
+constructions read the default, and companion properties initialise in declaration order - the
+first build ran the list against an uninitialised default (NullPointerException in clinit),
+caught by the tests, fixed by the move. UI: `buildStatusRow` renders a dezent base label
+(`d602_pack_base_label`, the localized short word in `pack_base_label` #B26B00 light / #E8B45A
+night - deliberately a coloured TEXT, never a full fill: the amber full fill stays D-594's
+"update pending" signal, and the two must never read as the same statement) between the status
+line and the availability view, shown exactly when coreMissing is non-empty, including the
+built-in English row, never for German. The fresh-install hook swaps the success toast in
+`importPack`'s INSTALL branch: `!alreadyInstalled` + non-empty coreMissing shows
+`d601_imported_base_notice` instead of `d280_imported`; updates never notify (installing the very
+update that closes a core gap obsoletes the notice), and English is never installed. The first
+draft's third `version.txt` line is gone with the threshold: the notice state is a relation to
+Germany's stand, not a pack-owned property - an archive cannot freeze it, the catalog vector is
+the only correct source.
+
+Strings: `d601_imported_base_notice` and `d602_pack_base_label` new, `d506_pack_base_notice`
+reworked - the outdated "today only the German pack is hand-curated" claim replaced everywhere by
+the rounds/core-missing wording - across all 32 locale files (Filipino lives at `values-fil`,
+Android's modern code for tl; `values-night` carries no strings.xml); the verify script confirms
+no unescaped apostrophes or raw ampersands, `UiLocaleConsistencyTest` satisfied. Guide §7c rules
+renumbered to 7: the n-cell, the core column/calibration rule (German = reference, dormant
+classes, booking discipline), and the extended bump discipline (version, quality AND coreMissing
+in the same commit).
+
+Tests: +1 (`D-600 every entry's coreMissing equals the ledger's German-reference core derivation`,
+including the en constant), full suite 2,042 green through the Android Studio JBR. `versionCode`
+633 -> 634, `versionName` "1.3.33" -> "1.3.34". UI + catalog-data only, no dictionary data change,
+so no pack and no reseed bump (M8-pin n/a). Remaining: the device round - the base label on pack
+rows including built-in English, the fresh-install toast on a base pack, German and the built-in
+row showing no label.

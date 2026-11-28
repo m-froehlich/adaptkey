@@ -388,7 +388,9 @@
     <string name="blacklist_origin_backup_import">Imerejeshwa kutoka kwenye nakala rudufu</string>
     <string name="blacklist_origin_bundled_seed">Inakuja na programu</string>
     <string name="blacklist_origin_unknown">Haijulikani (kutoka toleo la awali)</string>
-    <string name="d506_pack_base_notice">Taarifa: Kwa sasa ni kifurushi cha Kijerumani pekee kimethibitishwa kwa mkono. Lugha zote nyingine – ikijumuisha Kiingereza iliyojumlishwa – ni msingi uliotengenezwa kiotomatiki: maneno yaliyokosekana, marekebisho yasiyo sahihi au yasiyotakiwa na makosa kama hayo kwa kawaida hutokana na data ya kifurushi, si kutoka kwa programu yenyewe. Ukiwa unaujua lugha vyema, unaweza kusaidia kuboresha kifurushi chake (angalia mwongozo wa michango kwenye hazina ya mradi).</string>
+    <string name="d506_pack_base_notice">Taarifa: vifurushi vya lugha vinaota kwa vite - kifurushi cha Kijerumani kimevipita vingi zaidi. Kifurushi ambacho bado kinakosa maboresho ya msingi ya marekebisho kibeba lebo yake ya ubora wa msingi hapa, na taarifa huonekana mara moja baada ya usakinishaji. Maneno yaliyokosekana, marekebisho yasiyo sahihi au yasiyotakiwa hutokana kwa kawaida na data ya kifurushi, si kutoka kwenye programu yenyewe. Ukiwa unaujua lugha vyema, unaweza kusaidia kuboresha kifurushi chake (angalia mwongozo wa michango kwenye hazina ya mradi).</string>
+    <string name="d602_pack_base_label">Msingi</string>
+    <string name="d601_imported_base_notice">Imesakinishwa kwa ubora wa msingi: kifurushi hiki bado hakijani maboresho yote mapya ya marekebisho (kama kile cha Kijerumani). Makosa hutoka kwa kawaida kutoka kwenye data ya kifurushi, si kutoka kwenye programu - angalia mwongozo wa michango kwenye hazina ya mradi ukiwa unaweza kusaidia.</string>
     <string name="d515_apostrophe_key_title">Kitufe cha apostrof</string>
     <string name="d515_apostrophe_key_summary">Onyesha kitufe cha apostrof (kulia kwa l/m) kwenye kibodi zisizo za Kiingereza pia. Zima: kibodi za Kiingereza pekee.</string>
     <string name="d516_glide_typing_title">Kuchapisha kwa kusogeza (glide typing)</string>

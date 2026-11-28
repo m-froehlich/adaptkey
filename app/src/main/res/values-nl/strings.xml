@@ -388,7 +388,9 @@
     <string name="blacklist_origin_backup_import">Terugezet vanuit een back-up</string>
     <string name="blacklist_origin_bundled_seed">Ingebouwd in de app</string>
     <string name="blacklist_origin_unknown">Onbekend (uit een eerdere versie)</string>
-    <string name="d506_pack_base_notice">Let op: momenteel is alleen het Duitse pakket handmatig gecureerd. Alle andere talen – inclusief de ingebouwde Engelse – zijn een automatisch opgebouwde basis: ontbrekende woorden, verkeerde of ongewenste correcties en vergelijkbare fouten komen meestal uit de pakketgegevens, niet uit de app zelf. Als u een taal goed beheerst, kunt u helpen het bijbehorende paket te verbeteren (zie de bijdragegids in de projectrepository).</string>
+    <string name="d506_pack_base_notice">Let op: taalpakketten groeien in rondes - het Duitse pakket heeft de meeste ervan achter de rug. Een pakket dat nog kernverbeteringen van de correcties mist, draagt hier zijn basiskwaliteitslabel, en de melding verschijnt direct na de installatie. Ontbrekende woorden, verkeerde of ongewenste correcties komen meestal uit de pakketgegevens, niet uit de app zelf. Als u een taal goed beheerst, kunt u helpen het bijbehorende pakket te verbeteren (zie de bijdragegids in de projectrepository).</string>
+    <string name="d602_pack_base_label">Basis</string>
+    <string name="d601_imported_base_notice">Geïnstalleerd in basiskwaliteit: dit pakket bevat nog niet alle nieuwste verbeteringen van de correcties (zoals het Duitse). Gebreken komen meestal uit de pakketgegevens, niet uit de app - zie de bijdragegids in de projectrepository als je kunt helpen.</string>
     <string name="d515_apostrophe_key_title">Apostroftoets</string>
     <string name="d515_apostrophe_key_summary">Toon de apostroftoets (rechts van l/m) ook op niet-Engelse toetsenborden. Uit: alleen Engelse toetsenborden.</string>
     <string name="d516_glide_typing_title">Glide-typen (veegtypen)</string>

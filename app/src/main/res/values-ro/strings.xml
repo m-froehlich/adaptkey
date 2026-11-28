@@ -388,7 +388,9 @@
     <string name="blacklist_origin_backup_import">Restaurat dintr-o copie de siguranță</string>
     <string name="blacklist_origin_bundled_seed">Inclus în aplicație</string>
     <string name="blacklist_origin_unknown">Necunoscut (dintr-o versiune anterioară)</string>
-    <string name="d506_pack_base_notice">Notă: În prezent, doar pachetul german este curat manual. Toate celelalte limbi – inclusiv engleza integrată – sunt o bază construită automat: cuvinte lipsă, corecturi greșite sau nedorite și alte defecțiuni provin de obicei din datele pachetului, nu din aplicația în sine. Dacă cunoașteți bine o limbă, puteți ajuta la îmbunătățirea pachetului acesteia (vezi ghidul de contribuție din depozitul proiectului).</string>
+    <string name="d506_pack_base_notice">Notă: pachetele de limbă cresc în runde - pachetul german a trecut prin cele mai multe dintre ele. Un pachet căruia îi lipsesc încă îmbunătățirile esențiale ale corectării poartă aici eticheta sa de calitate de bază, iar notificarea apare imediat după instalare. Cuvintele lipsă, corecturile greșite sau nedorite provin de obicei din datele pachetului, nu din aplicația în sine. Dacă cunoști bine o limbă, poți ajuta la îmbunătățirea pachetului ei (vezi ghidul de contribuție în depozitul proiectului).</string>
+    <string name="d602_pack_base_label">De bază</string>
+    <string name="d601_imported_base_notice">Instalat cu calitate de bază: acest pachet nu include încă toate cele mai recente îmbunătățiri de corectare (ca cel german). Defectele provin de obicei din datele pachetului, nu din aplicație - vezi ghidul de contribuție în depozitul proiectului dacă poți ajuta.</string>
     <string name="d515_apostrophe_key_title">Tasta apostrof</string>
     <string name="d515_apostrophe_key_summary">Afișează tasta apostrof (la dreapta lui l/m) și pe tastaturile neengleze. Dezactivat: doar tastaturi engleze.</string>
     <string name="d516_glide_typing_title">Tastare prin glisare (glide typing)</string>
