@@ -542,7 +542,8 @@ The messaging-register round: a curated floors catalogue (~300-600 entries, docu
 per D-571's pattern) for greetings/particles/colloquialisms the encyclopedic corpus starves
 (danke 49 vs jedoch 27,743 - the core "minderwertige Chips" finding), plus apostrophe contractions
 where the language has them (book Q08 separately). Floors are the standard per D-585's decision;
-the build-time corpus blend is a documented option only. Golden-set before/after numbers ride the
+the build-time corpus blend is a documented option only. The full procedure - census, floor bands,
+neighbour check, review list, blend rules - lives in §7d below. Golden-set before/after numbers ride the
 round (M3 is the first round whose gain is visible in those numbers). Reference: de's D-583
 (213 curated actions: 106 new surfaces + 107 lifts, wave 2 after the user's chip call; one entry
 per wkey - case-colliding candidates are lifted on their existing line with the OTHER register
@@ -577,11 +578,77 @@ M12 of `dictionary-quality-next-level.md` no longer maintains its own tracking l
 columns ARE the per-language roll-out state. "What is still missing in language X" is a column
 read - every class with `-` in X's column, prioritised by usage (de, en done; then el, es, fr ...).
 What a `-` needs before it can become an `x` is exactly the class's procedure section above; where
-a procedure already has a plan-owned home (D-585's register procedure, D-584's bigram method), the
-section defers to it rather than duplicating it. M12's remaining job is the booking audit - the
+a procedure has its own deeper home (D-585's register procedure in §7d below, D-584's bigram method
+in Q11's rules above), the section defers to it rather than duplicating it. M12's remaining job is the booking audit - the
 rounds M3-M11 predate the ledger, so each must be checked (and booked, if a round landed before
 its booking did) the same way M1 (Q09 de+en) was booked retroactively here and M2 (pure harness
 process) was deliberately not booked at all.
+
+---
+
+## 7d. Register calibration as a procedure (D-585)
+
+The messaging-register round (Q12) started life as German's D-583: 213 curated actions born from a
+hand-measured census of how badly the encyclopedic build corpus starves chat vocabulary. This
+section makes that round repeatable for every language. It encodes the plan's §4-3 decision
+(`dictionary-quality-next-level.md`): **curated floors are the standard** - cheap, transparent,
+native-speakerable - and the build-time informal-corpus blend is a **documented option only**, for
+packs that cannot muster the floors manpower. de is the reference implementation.
+
+1. **Detect the skew before touching anything: the register census.** Hand-list ~20-40 chat-core
+   words of the language - greetings, thanks, closing formulas, particles, everyday adverbs, the
+   top pronouns, colloquial verbs - and read their frequency + rank from the pack's dict.tsv
+   against obviously-rarer encyclopedic neighbours. de's census (plan §1.3): `danke` 49
+   (rank 39,989) behind `jedoch` 27,743 (rank 74); `bitte` present only as the noun `Bitte` (472);
+   `tschüss`/`okay`/`haha`/`super`/`kriegen`/`nix` missing entirely. Entirely missing chat-core
+   words are the strongest signal, rank inversions the second.
+2. **The floors ladder, class by class.** Build a documented rank list (D-571's pattern) per
+   class: greetings/closings, particles/everyday adverbs, colloquial forms, pronouns, genuine
+   chat loanwords (the D-569 whitelist philosophy wherever the direction applies), contractions as
+   a separate Q08-class list. de's anchor bands: chip-first words at 15,000 (`danke`, `ich`,
+   `geht's`), strong everyday words 4,000-8,000 (`Mal`, `gestern`), common chat words
+   1,000-4,000, contraction floors 15,000 ... 1,500 stepped over/under their verb-form neighbours.
+   These are de's shape, not universal constants - calibrate per language against its census and
+   rule 3.
+3. **The neighbour check is mandatory.** Validate every assigned frequency against the surface's
+   fold/case neighbours and its likely silent-correction competitors - CorrectionConfidence's live
+   ratio math decides chip@1 vs chip@3 vs a silent flip. de's worked example: the contraction
+   `war's` folds to `wars`, colliding with `war` (81,209), `wäre`, `warst` and Warschau's prefix
+   dominance - the floors are stepped so the contraction wins its chip slots while a typed
+   war-form is never silently flipped (chip-first, §575's expectation; @1/@3/@12 = 20/70/90 with
+   the @3-floor 60 and the geometry documented in History §592).
+4. **One entry per wkey.** Case-colliding candidates are lifted on their existing line (the
+   colloquial reading tagged), never duplicated as a second surface; sentence-initial
+   capitalisation rides the §6 auto-caps (D-196), never a capitalised twin row.
+5. **Review list before anything applies.** The full candidate list - surface, old -> new
+   frequency, class, tag effect - goes to the round's review before any dict.tsv write (the
+   plan's data-round rule; D-583 ran it as the chip-approved wave 2 after the user widened the
+   catalogue).
+6. **Golden set before/after; floors commit as rot-guards with headroom.** Measure with the
+   language's evaluation harness (the D-582 pattern) and commit the floors as rot-guards with
+   headroom, never as targets. de's after (D-583): greeting 96% @1, particle 100% @1, gap_lexicon
+   0% -> 100%, silent chat-typo recall 0.44 -> 0.68 at precision 1.00. Gate anchor today: EN's
+   contraction headlines are gate-floored (D-575); register floors ride the golden-set rot-guards.
+   Promoting a language's headline floors into the gate itself is the natural extension when the
+   next language runs this procedure (M11's EN round, D-591, is the candidate).
+7. **Ledger + deployment discipline.** A register round books Q12 (plus Q08 when contractions
+   landed) FIRST, then `dictionaries/<code>/version.txt`, then the `LanguagePackCatalog` entry
+   (version + quality + coreMissing), then pushes the hosted pack - §7c rule 6 verbatim. This
+   section itself books nothing: a procedure is process, like the D-582 harness (§7c rule 7).
+8. **The documented option: the build-time informal-corpus blend.** For a language whose floors
+   manpower does not exist: blend the encyclopedic build corpus with an informal-corpus frequency
+   list (OpenSubtitles-class subtitle frequencies or `wordfreq` data) at BUILD TIME - never at
+   runtime, the app stays offline. License and attribution go into `CREDITS.md` before anything
+   lands. The blend's output is a candidate list like any other: it passes rule 5's review list
+   and never applies unseen. An initial-build blend books nothing (§7c rule 3); a post-build blend
+   sharpening round books Q12 exactly like a floors round. No codebase wiring exists today, by
+   decision (plan §4-3): de runs floors, and EN's planned colloquial round (D-591) is a floors
+   round.
+9. **Why this heals the root.** Chip ranking and CorrectionConfidence are log-frequency driven,
+   and the NOUN_REFERENCE_FREQUENCY saturation (D-227, reference 2000) assumes an honest frequency
+   distribution. Once everyday words carry honest chat-register frequencies, the saturation bites
+   genuinely rare nouns instead of encyclopedia-inflated everyday words - the D-545 hand-bump
+   (`jetzt` to 15,000) stops being a hero anecdote and becomes this procedure's normal case.
 
 ---
 

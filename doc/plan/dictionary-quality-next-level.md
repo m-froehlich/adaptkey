@@ -46,6 +46,12 @@ Register-/Kontraktions-Chips, stille Reparaturen, dedupliziertes und bundled-gec
 Next-Word-Fenster („Jetzt sieht es wirklich gut aus."). D-583 und D-603 device-confirmed.
 Nächste Runden laut §5: M5 (Register-Verfahren), M6 (Konfusables-Audit), M7 (Veto-Schwelle),
 M9/M10, M11, M12; der 1.3.18-Tester bekommt 1.3.40 + Pack 58 als nächsten Update-Pfad.**
+**M5 (D-585) erledigt 2026-11-29 (§599): die Register-Kalibrierung steht als reproduzierbares
+Verfahren im Guide (§7d, 9 Regeln) — kuratierte Floors als Standard, der Korpus-Blend als
+dokumentierte Option (§4-3), de Referenz-Beispiel. Prozessrunde ohne Ledger-Buchung (Regel 7)
+und ohne Daten-/Pack-Änderung; Golden-Set unverändert gemessen, Gates grün, Suite 2.046;
+Bump 1.3.41/641 + Release-APK auf ausdrücklichen Nutzer-Ruf. Nächste Runde: M6 (D-586,
+DE-Konfusables-Audit).**
 Origin: Nutzer-Anfrage (2026-11-26). Die Wörterbuch-Qualität soll „auf ein neues Level“: bessere
 Chips, besser funktionierende Auto-Korrektur, echter messbarer und sichtbarer Mehrwert. Deutsch ist
 die Blaupause; Englisch hat eine Sonderrolle, weil es **immer mitkonsultiert** wird (D-106-Veto,
@@ -383,6 +389,15 @@ Tier-3-Mini-LLM; die anderen Sprachpakete außer dem M12-Rollout-Rahmen.
   de ist Referenz-Beispiel. Synergie: die `NOUN_REFERENCE_FREQUENCY`-Sättigung (D-227) trifft
   nach der Kalibrierung tatsächlich seltene Nomen statt enzyklopädisch überhöhter Alltagswörter;
   der D-545-Handbump („jetzt“) wird zum Regelfall mit Verfahren.
+- **Erledigt 2026-11-29 (§599):** das Verfahren steht als Guide-§7d (9 Regeln: Register-Zensus,
+  Floors-Leiter je Klasse mit de-Ankerbändern, Pflicht-Nachbar-Check gegen die
+  CorrectionConfidence-Ratio-Mathematik, ein-Eintrag-je-wkey, Review-Liste vor jedem
+  dict.tsv-Schrieb, Golden-Set-Rot-Guards mit Headroom, Ledger-/Push-Disziplin, Blend-Option mit
+  CREDITS.md-Lizenz+Attribution und Build-Zeit-only, D-227-Wurzelheilung); Q12s Klassen-Sektion
+  und die §7c-Verweis-Stelle zeigen auf §7d. Bewusst keine Ledger-Buchung (Regel 7 — Prozess wie
+  M2), keine Daten-/Pack-Änderung; Golden-Set unverändert gemessen, beide Gate-Cuts PASS, Suite
+  2.046 grün. Bump 1.3.41/641 + Release-APK (Nutzer-Ruf; Doku-Runden bumpen normal nicht —
+  Abweichung dokumentiert). Nächste Runde: M6.
 
 ### M6 — DE-Konfusables-Audit (D-573-Präzedenz) — D-586
 
@@ -490,6 +505,8 @@ Tier-3-Mini-LLM; die anderen Sprachpakete außer dem M12-Rollout-Rahmen.
    — **ERLEDIGT 2026-11-28 (§590), vor M3: DE 189.592/78.260, EN 88.733/76.719, Pack 56
    gepusht, Reseed 5, Q11 de+en gebucht, nextword_chat @12 39 → 100.**
 5. **M5** (D-585) — Verfahrensdokumentation (Blend nur als dokumentierte Option, §4-3 entschieden).
+   — **ERLEDIGT 2026-11-29 (§599): Guide-§7d steht (9 Regeln), Blend dokumentiert, bewusst keine
+   Ledger-Buchung (Prozessrunde), Bump 1.3.41/641 + APK auf Nutzer-Ruf.**
 6. **M6** (D-586) — DE-Konfusables-Audit.
 7. **M7** (D-587) — entschieden (Schwelle bauen), kleine Code-Runde mit Bump.
 8. **M8** (D-588) begleitend ab Runde 1; der 1.3.18-Tester bekommt als allererstes das

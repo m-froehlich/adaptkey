@@ -28075,3 +28075,56 @@ on top where it earned it. D-583 and D-603 resolved as device-confirmed. Open bl
 (plan §5 order): M5 register procedure, M6 confusables audit, M7 veto threshold, M9/M10 verb tail
 + lemma inheritance, M11 EN colloquial round, M12 rollout; the 1.3.18 test user gets 1.3.40 +
 pack 58 as their next update path.
+
+## §599 - D-585: the register calibration procedure lands as Guide section 7d - the floors decision (§4-3) written down as a repeatable nine-rule procedure (docs-only round; 1.3.41/641 bump + release APK on the user's explicit call)
+
+The dictionary-quality-next-level plan's M5, the pure procedural round: what M3 did ad hoc for
+German becomes a documented, repeatable procedure any pack can run. New Guide section §7d
+"Register calibration as a procedure" with nine rules: (1) the register census detects the skew
+before anything is touched - hand-list ~20-40 chat-core words of the language, read frequency +
+rank against encyclopedic neighbours (de's worked example: danke 49/rank 39,989 behind jedoch
+27,743/rank 74, bitte alive only as the noun Bitte 472, tschüss/okay/haha/super/kriegen/nix
+missing entirely; entirely missing chat-core words are the strongest signal, rank inversions the
+second); (2) the class-by-class floors ladder as a documented rank list (D-571's pattern) with
+de's anchor bands - 15,000 chip-first (danke/ich/geht's), 4,000-8,000 strong everyday
+(Mal/gestern), 1,000-4,000 common chat words, contractions 15,000 ... 1,500 stepped over/under
+their verb-form neighbours - explicitly de's shape, not universal constants; (3) the mandatory
+neighbour check against CorrectionConfidence's live ratio math (de's worked war's/wars geometry:
+war 81,209 + wäre/warst + Warschau prefix dominance - floors stepped so the contraction wins its
+chip slots while a typed war-form is never silently flipped, chip-first per §575, @1/@3/@12
+20/70/90 with the @3-floor 60 documented in §592); (4) one entry per wkey - case collisions lift
+in place with the reading tagged, sentence-case rides §6 auto-caps (D-196), never a second
+surface; (5) the review list before any dict.tsv write (the plan's data-round rule; D-583 ran it
+as the chip-approved wave 2); (6) golden set before/after with floors committed as rot-guards
+with headroom, never targets (de's after: greeting 96% @1, particle 100% @1, gap_lexicon 0% ->
+100%, silent chat-typo recall 0.44 -> 0.68 at precision 1.00; gate anchor today: EN contraction
+headlines D-575-gated, register floors ride the golden-set rot-guards, per-language gate floors
+named as the natural M11/D-591 extension); (7) ledger + deployment discipline - Q12 (plus Q08
+for contractions) booked FIRST, then version.txt, then the catalog entry (version + quality +
+coreMissing), then the hosted push, §7c rule 6 verbatim; the procedure itself books nothing
+(process, like the D-582 harness, §7c rule 7); (8) the documented blend option -
+OpenSubtitles-class subtitle frequencies or wordfreq data as a BUILD-TIME blend input for packs
+without the floors manpower, never runtime (the app stays offline), license + attribution into
+CREDITS.md before anything lands, the blend output passing rule 5's review list like any
+candidate list, initial-build blends booking nothing (§7c rule 3) and post-build blend
+sharpening booking Q12 exactly like floors; no codebase wiring exists by decision (§4-3); (9)
+the root heal - chip ranking and CorrectionConfidence are log-frequency driven and D-227's
+NOUN_REFERENCE_FREQUENCY saturation (reference 2000) assumes an honest distribution; after
+calibration the saturation bites genuinely rare nouns instead of encyclopedia-inflated everyday
+words, and the D-545 jetzt hand-bump becomes this procedure's normal case.
+
+Q12's per-class section now defers to §7d, and §7c's "why the ledger" paragraph's forward
+reference ("D-585's register procedure") has its home.
+
+Verification: no dictionary data, no pack, no ledger cell, no catalog change - a procedural round
+deliberately unbooked like M2 (§7c rule 7). GermanChatEvaluationTest re-run on the untouched
+data: greeting 96% @1, particle 100% @1, contraction 20/70/90 (@12 90%), silent typo_chat recall
+0.68 precision 1.00, nextword_chat @12 100% - the D-583/D-603 state measured unchanged, exactly
+the expectation for a docs-only round. Gate PASS both mandated cuts (de --capitalises-nouns, en
+--lang en). Full suite 2,046 green.
+
+Deployment: version bump 1.3.40 -> 1.3.41 (640 -> 641) and a fresh release APK on the user's
+explicit round-close call - a deliberate, documented deviation (documentation rounds normally
+ride the next code bump); sha256 15d9afa2033713e8b6c78776bd7a976216e5e666bedbc659b49755857c17582e,
+37,132,408 bytes. Nothing to push (no pack, no reseed). Plan status header + M5 section + §5
+updated; Progress D-585 added. Next per §5: M6 (D-586), the DE confusables audit.
