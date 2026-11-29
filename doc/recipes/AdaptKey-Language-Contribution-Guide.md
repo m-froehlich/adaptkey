@@ -314,8 +314,9 @@ python dictionaries/en/build_en_dict.py
 ```
 
 runs every invariant the pipeline rounds established against the shipped asset - the quality gate
-(`quality_gate.py --lang en`: the base four checks plus the D-575 known-artefact denylist and the
-D-571 apostrophe-coverage floor), the confusables scan (zero pairs at or above AGGRESSIVE's own
+(`quality_gate.py --lang en`: the base four checks plus the D-575 known-artefact denylist, the
+D-571 apostrophe-coverage floor and the D-591 colloquial register floors), the confusables scan
+(zero pairs at or above AGGRESSIVE's own
 auto-apply bar 0.70 outside the bundled blacklist, D-573), the D-571 contraction coverage, the
 D-569 veto-victim census (must stay inside `dictionaries/en/veto_victims_whitelist.txt` - the
 single source of truth, also consumed by `EnglishDictionaryQualityEvaluationTest`), and prints the
@@ -554,11 +555,18 @@ per D-571's pattern) for greetings/particles/colloquialisms the encyclopedic cor
 where the language has them (book Q08 separately). Floors are the standard per D-585's decision;
 the build-time corpus blend is a documented option only. The full procedure - census, floor bands,
 neighbour check, review list, blend rules - lives in §7d below. Golden-set before/after numbers ride the
-round (M3 is the first round whose gain is visible in those numbers). Reference: de's D-583
+round (M3 is the first round whose gain is visible in those numbers). Reference implementations:
+de's D-583
 (213 curated actions: 106 new surfaces + 107 lifts, wave 2 after the user's chip call; one entry
 per wkey - case-colliding candidates are lifted on their existing line with the OTHER register
 tag appended, never duplicated; gap_lexicon 0% -> 100%, silent chat-typo recall 0.44 -> 0.68 at
-precision 1.00).
+precision 1.00) and en's D-591 (the small-round shape, M11: 14 lifts on their existing lines +
+11 lowercase OTHER adds with documented floors on the EN anchor bands - well 18,471 / now 10,526
+/ very 9,077 / just 5,846 / always 3,552 - harmonised with de's figures where the same surface
+exists there, okay 10,000 / OK 4,000; the ten previously-missing abbreviation surfaces measured
+rank 0 (junk-chip fallback) -> rank 1, `thx` 2 -> 1 ahead of the fuzzy giant `the`, and the
+`realy` silent flip healed `real` -> `really` - the lift itself fixed a wrong-word silent
+correction; the promoted gate floors are COLLOQUIAL_FLOORS in the en cut).
 
 #### Q13 — Hints refinement (weight 1)
 `hints.tsv` post-build refinement: the D-513 union-merge delta (drop stale German-derived symbols,
@@ -660,10 +668,11 @@ packs that cannot muster the floors manpower. de is the reference implementation
 6. **Golden set before/after; floors commit as rot-guards with headroom.** Measure with the
    language's evaluation harness (the D-582 pattern) and commit the floors as rot-guards with
    headroom, never as targets. de's after (D-583): greeting 96% @1, particle 100% @1, gap_lexicon
-   0% -> 100%, silent chat-typo recall 0.44 -> 0.68 at precision 1.00. Gate anchor today: EN's
-   contraction headlines are gate-floored (D-575); register floors ride the golden-set rot-guards.
-   Promoting a language's headline floors into the gate itself is the natural extension when the
-   next language runs this procedure (M11's EN round, D-591, is the candidate).
+   0% -> 100%, silent chat-typo recall 0.44 -> 0.68 at precision 1.00. Gate anchor: EN's
+   contraction headlines are gate-floored (D-575) and EN's register floors are gate-floored too
+   since D-591 (COLLOQUIAL_FLOORS in the en cut, mirrored by `build_en_dict.py` - §7d rule 6's
+   promotion candidate landed; de's floors ride the golden-set rot-guards). Promoting a further
+   language's headline floors into the gate follows the same pattern when its round runs.
 7. **Ledger + deployment discipline.** A register round books Q12 (plus Q08 when contractions
    landed) FIRST, then `dictionaries/<code>/version.txt`, then the `LanguagePackCatalog` entry
    (version + quality + coreMissing), then pushes the hosted pack - §7c rule 6 verbatim. This
@@ -675,8 +684,8 @@ packs that cannot muster the floors manpower. de is the reference implementation
    lands. The blend's output is a candidate list like any other: it passes rule 5's review list
    and never applies unseen. An initial-build blend books nothing (§7c rule 3); a post-build blend
    sharpening round books Q12 exactly like a floors round. No codebase wiring exists today, by
-   decision (plan §4-3): de runs floors, and EN's planned colloquial round (D-591) is a floors
-   round.
+   decision (plan §4-3): de runs floors, and en ran its colloquial round (D-591) as a floors round
+   too.
 9. **Why this heals the root.** Chip ranking and CorrectionConfidence are log-frequency driven,
    and the NOUN_REFERENCE_FREQUENCY saturation (D-227, reference 2000) assumes an honest frequency
    distribution. Once everyday words carry honest chat-register frequencies, the saturation bites

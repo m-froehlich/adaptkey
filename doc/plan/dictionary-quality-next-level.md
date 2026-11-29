@@ -115,6 +115,14 @@ own ≤ 200): 15 wandern hoch, 0 runter; Golden-Set `lemma_family` neu (11 Fäll
 @12 27 % → 100 %; beide Gates grün; keine Daten-/Pack-/Catalog-Änderung, keine Ledger-Buchung
 (Guide §7c Regel 7); Bump 1.3.46/646 + APK. Device-confirmed 2026-11-29 (Nutzer-Zyklus auf
 1.3.46/646, „Klappt alles“). Offen: M11 (D-591), M12 (D-592).**
+**M11 (D-591) erledigt 2026-11-29 (§605): die EN-Umgangssprache-Floors sind gelandet - 14
+Anhebungen + 11 Adds mit dokumentierten Floors (EN-Ankerbänder well/now/very/just/always;
+okay/OK auf den de-D-583-Spiegelwerten), Junk-Tags → OTHER, ein Eintrag je wkey; die zehn
+bisher fehlenden Abkürzungsflächen messen Rang 0 (Junk-Chips) → Rang 1, thx 2 → 1, der stille
+realy→real-Flip drehte auf realy→really, yall zeigt y'all ab Rang 5 (die Hall-Reimklasse als
+dokumentierter Rest, Vorher=Nachher); Gate +COLLOQUIAL_FLOORS (25 Flächen, en-Cut), Q12 en
+gebucht (21 → 26), Reseed 6, Catalog v6 · Q26, coreMissing {Q07}; beide Gates grün, Suite
+2.062 je Variante; Bump 1.3.47/647 + APK. Offen: M12 (D-592).**
 Origin: Nutzer-Anfrage (2026-11-26). Die Wörterbuch-Qualität soll „auf ein neues Level“: bessere
 Chips, besser funktionierende Auto-Korrektur, echter messbarer und sichtbarer Mehrwert. Deutsch ist
 die Blaupause; Englisch hat eine Sonderrolle, weil es **immer mitkonsultiert** wird (D-106-Veto,
@@ -538,6 +546,28 @@ Tier-3-Mini-LLM; die anderen Sprachpakete außer dem M12-Rollout-Rahmen.
   `fyi`, `thx`, `pls`, `y'all` (Kontraktion nach D-571-Ranglisten-Muster) ergänzen; Review-Liste;
   EN-Gate um Colloquial-Floors erweitern. Fährt mit dem nächsten Code-Bump als Reseed 3→4
   (D-578-Muster, vom M8-Pin erzwungen).
+- **Erledigt 2026-11-29 (§605), als Guide-§7d-Runde nach dem D-583-Präzedenz:** der Zensus
+  (scratchpad/d591_census.py) setzte den EN-Chat-Kern auf Rang 20.900-60.854 gegen die
+  EN-Ankerbänder (well 18.471 Rang 106 / now 10.526 / very 9.077 / just 5.846 / always 3.552);
+  25 chip-freigegebene Aktionen (scratchpad/d591_review_list.md): 14 Anhebungen auf bestehender
+  Zeile (ein Eintrag je wkey, keine Umbenennungen - de-D-583-Präzedenz; Junk-Tags → OTHER:
+  OK/okay/LOL/THX/PLs/IMO/BRB/NGL) + 11 Adds (btw/idk/fyi/y'all/omg/haha/nope/dunno/c'mon/tbh/
+  asap, kanonische lowercase-OTHER-Flächen). Messung (Probe, 28 Fälle, Vorher/Nachher): die
+  zehn fehlenden Flächen Rang 0 → 1, `thx` 2 → 1 (vor dem Fuzzy-Riesen `the`), `realy` Chip
+  6 → 2 **und** der stille Flip drehte von `real` (falsch) auf `really` - die Anhebung heilte
+  eine falsche stille Korrektur; `nope` verlor das falsche stille `hope`; die bereits
+  vorhandenen Anhebungen sind Rang-1-Rot-Guards mit Headroom (Vorher = Nachher); `yall` →
+  y'all ab Rang 5 sichtbar - dokumentierter Rest: die Cost-1-Substitutionsklasse (Hall/tall/
+  -all-Reime) bleibt vor der INDEL-Apostroph-Fläche, der falsche Hall-Silent ist Vorher=
+  Nachher; Kalibrier-Iteration 12.000 maß identisch, zurück auf den freigegebenen Floor 6.000.
+  Nachbar-Check alle Konkurrenten < 100×-Override; Veto-Zensus 44 → 43 (THX verließ die
+  ≤-20-Bande), Whitelist intakt; DE-Golden-Set Vorher = Nachher. Gate +D-591-COLLOQUIAL_FLOORS
+  (25 Flächen, fold-insensitiv, en-Cut; §7d-Regel-6-Promotion gelandet), build_en_dict.py
+  spiegelt (Stage 10), Evaluation-Rot-Guards (Floors, Rang-1-Klasse, realy/nope-Heilungen,
+  y'all-Pins). Ledger Q12 en zuerst (21 → 26), version.txt 5 → 6 (der Planstext „3→4" war
+  seit D-584 überholt - D-588 heilte den Stamp auf 5), BUNDLED_DICTIONARY_VERSION 6, Catalog
+  v6 · Q26 + coreMissing {Q07}; beide Gates PASS, Verify PASS (88.744 Rows), Suite 2.062 je
+  Variante; Bump 1.3.47/647 + APK. Offen bleibt für en nur Q07.
 
 ### M12 — Blaupausen-Rollout auf die Sprachpakete — D-592
 
@@ -610,6 +640,10 @@ Tier-3-Mini-LLM; die anderen Sprachpakete außer dem M12-Rollout-Rahmen.
     Bump 1.3.46/646 + APK. Device-confirmed 2026-11-29 („Klappt alles“).
     Offen: M11 (D-591), M12 (D-592).**
 10. **M11** (D-591) — kleine EN-Runde auf dem Wege.
+    — **ERLEDIGT 2026-11-29 (§605): 14 Anhebungen + 11 Adds mit dokumentierten Floors,
+    Gate +COLLOQUIAL_FLOORS, Q12 en gebucht (21 → 26), Reseed 6, Catalog v6 · Q26,
+    die zehn fehlenden Flächen Rang 0 → 1, realy-Silent-Heilung real → really; Bump
+    1.3.47/647 + APK. Offen: nur noch M12 (D-592).**
 11. **M12** (D-592) — Rollout, wenn die Blaupause steht; Tracking/Disposition über das
     Qualitäts-Ledger (`pack-quality-indicator.md`, D-597), siehe M12-Sektion.
 
