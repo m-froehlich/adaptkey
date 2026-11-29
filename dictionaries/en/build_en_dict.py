@@ -33,6 +33,7 @@
 # Usage: python dictionaries/en/build_en_dict.py
 
 import hashlib
+import re
 import io
 import math
 import sys
@@ -88,6 +89,19 @@ def check_version():
     if len(lines) < 2 or lines[1].strip() != "en":
         print(f"FAIL: version.txt does not declare 'en': {lines}")
         ok = False
+    # D-588: the stamp must carry the bundled reseed counter - the source-side mirror of the
+    # DeploymentPinsTest pin (D-578's lesson: the stamp sat at 1 while the counter read 5).
+    loader = BASE.parent.parent / "app" / "src" / "main" / "kotlin" / "de" / "froehlichmedia" / \
+        "adaptkey" / "dictionary" / "DictionaryLoader.kt"
+    if loader.exists():
+        match = re.search(r"BUNDLED_DICTIONARY_VERSION = (\d+)", loader.read_text(encoding="utf-8"))
+        if not match:
+            print("FAIL: BUNDLED_DICTIONARY_VERSION not found in DictionaryLoader.kt")
+            ok = False
+        elif lines and lines[0].strip() != match.group(1):
+            print(f"FAIL: version stamp {lines[0].strip()} != BUNDLED_DICTIONARY_VERSION "
+                  f"{match.group(1)} - every EN-asset change bumps both in the same commit (D-588)")
+            ok = False
     if ok:
         print(f"OK: version stamp {lines[0].strip()} / {lines[1].strip()}")
     return ok

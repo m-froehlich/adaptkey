@@ -293,6 +293,11 @@ a from-scratch, careful exercise if you take it on, not a quick copy-paste.
   `D-`-numbered entry to `AdaptKey-Spec.md`/`AdaptKey-Progress.md`/`AdaptKey-History.md`, the same way every
   other change in this project's history is recorded - `AdaptKey-Progress.md`'s "Current State" section has
   many examples of the expected shape and level of detail.
+- D-588 (`dictionary-quality-next-level.md`, M8): every round ships ONE changelog-capable line - a single
+  user-readable sentence saying what changed for the typist (not the mechanism) - as the opening sentence of
+  the round's History entry; release-note and feature-tip copy is built from these lines. Silent improvements
+  get their user-visible moment through the feature-tips plan (`feature-tips.md`); the line here is the
+  release-side twin of that channel.
 - Run `:app:assembleRelease :app:testDebugUnitTest` before opening the pull request; both must be green.
 
 ---
@@ -316,7 +321,11 @@ D-569 veto-victim census (must stay inside `dictionaries/en/veto_victims_whiteli
 single source of truth, also consumed by `EnglishDictionaryQualityEvaluationTest`), and prints the
 asset's sha256 as the byte-stable record for release notes. `dictionaries/en/version.txt` is the
 source-side stamp (the pack two-line convention: version + declared language; English bundles
-carry no runtime version - there is no pack download to compare against).
+carry no runtime version - there is no pack download to compare against). Since D-588 the stamp
+must equal `DictionaryLoader.BUNDLED_DICTIONARY_VERSION`: every EN-asset change forces the reseed
+counter AND the stamp in the same commit, pinned by `DeploymentPinsTest` and mirrored by this
+tool's `check_version` - the D-578 lesson (an asset change without the bump never reaches an
+existing install) plus the D-588 audit finding (the stamp had sat at 1 while the counter read 5).
 
 The canonical chain, each stage's script committed (see `build_en_dict.py`'s own header for the
 full list): `extract_wiktionary.py` (manual, the 22.9GB kaikki.org raw-wiktextract dump) ->
