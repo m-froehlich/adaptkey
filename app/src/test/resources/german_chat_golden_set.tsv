@@ -286,3 +286,31 @@ safe_known	silent	eig	-	-	-	no_silent
 safe_known	silent	eins	-	-	-	no_silent
 safe_known	silent	wa	-	-	-	no_silent
 safe_known	silent	et	-	-	-	no_silent
+
+# D-590 additions (2026-11-29, the chip-only lemma-family inheritance): rare-but-real inflected
+# forms of a big lemma inherit a damped share of the lemma's ranking frequency in the COMPLETION
+# paths only (max(own, 0.1 x F(lemma)), capped at 5,000 - below every curated floor; the D-583
+# contraction floors sit at 6,000). Fold-equal exact surfaces (the D-558 slot) and the fuzzy pool
+# deliberately keep their own ranking - the two measured crossings that shaped those guards
+# (Macht/machen at cap 10,000, then Machs/Mach and Siebs/sieben, History §604). The silent paths
+# stay own-frequency-based by construction (bestCorrection/diacriticRestoration never run the
+# chipScore root), so the whole no_silent class is untouched by design and is re-verified exact.
+# Measured Vorher -> Nachher on the real pack-60 data (probe over all 38 linked low-own candidates
+# with lemma freq >= 5000, own <= 200): 15 move up, 0 move down; these 11 are the movers, floors
+# below. Documented limits, not regressions: the plan's own example kaemen (52) carries NO lemma
+# link since the D-586/D-589 data rounds (the mechanism reads links as the data ships them - no
+# minting, the D-568 ands lesson), and the Genitiv-in-prefix cases whose typed prefix IS a big
+# word itself (Teiles/Lands/Names-class, 7 of 38) stay out of reach of any beta - the extra-char
+# prefix decay prices them correctly. A link-completion data round would activate the kaemen-class
+# flips (typed kaemen: kamen 4198x0.01=42 vs kaemen 0.1x4825=482 -> rank 1) without any code change.
+lemma_family	chip	Universitä	-	-	universitäts	hit
+lemma_family	chip	Ende	-	-	endes	hit
+lemma_family	chip	Oktobe	-	-	oktobers	hit
+lemma_family	chip	Novembe	-	-	novembers	hit
+lemma_family	chip	Bereic	-	-	bereichs	hit
+lemma_family	chip	Rahme	-	-	rahmens	hit
+lemma_family	chip	Entwicklun	-	-	entwicklungs	hit
+lemma_family	chip	Stand	-	-	standes	hit
+lemma_family	chip	gehö	-	-	gehöre	hit
+lemma_family	chip	lebt	-	-	lebtet	hit
+lemma_family	chip	lebte	-	-	lebtest	hit

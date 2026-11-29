@@ -97,6 +97,23 @@ und heben auf max(Bigramm-Masse, 200) - die einzige inhaltliche Abweichung, chip
 (Push = eigener git-Push), Golden-Set Vorher=Nachher (erwartet, Guide-Q17-Regel 5), Gates beide
 Cuts grün, Suite 4.100 (2.050 je Variante), Bump 1.3.45/645 + Release-APK (Nutzer-Ruf).
 Nächste Runde: M10 (D-590, Lemma-Familien-Erbe) - die §4-2-Paarung.**
+**M10 (D-590) erledigt 2026-11-29 (§604): das Lemma-Familien-Erbe steht - chip-only in den
+Completion-Pfaden über die D-412-Spalte (`max(own, β·F(lemma))`, β 0,1, Cap 5.000 - unter jedem
+kuratierten Floor, die D-583-Kontraktions-Floors sitzen bei 6.000; PROPER_NOUN-Familien und
+Selbst-Links ausgenommen; Fold-gleiche Exakt-Flächen (D-558-Slot) und die Fuzzy-Pools erben
+bewusst nicht; die stillen Pfade bleiben own-frequenz-basiert, `CorrectionConfidence` unberührt).
+Die Kalibrierung fischte zwei echte Kreuzungen: Cap 10.000 ließ `Macht`/`machen` über `mach's`
+steigen (Cap → 5.000), dann kreuzten `Machs`/`Mach` (Exakt-Slot) und `Siebs`/`Sieb` (Fuzzy-Pool) —
+strukturell gefixt durch die Completion-only-Eingrenzung; final alle Floors Vorher=Nachher
+byte-exakt (Kontraktion 20/70/90, contraction_case @3 100 %), 7 Guardrail-Unit-Tests.
+Ehrlichkeits-Befund: der Plan-Beispiel-Fall `kämen` trägt seit D-586/D-589 keinen Lemma-Link
+mehr - das Erbe liest die Links, wie die Daten sie liefern (kein Minting); eine kleine
+Link-Vervollständigungs-Datenrunde (Pack-61-Fenster, inkl. Link-Hygiene für die kriegen→Krieg-Klasse)
+würde die kämen-Klasse ohne Code-Änderung aktivieren (getippt `kämen`: kamen 4.198×0,01=42 vs.
+Erbe 482 → Rang 1). Gemessen: Probe über alle 38 gelinkten Low-Own-Kandidaten (Lemma ≥ 5.000,
+own ≤ 200): 15 wandern hoch, 0 runter; Golden-Set `lemma_family` neu (11 Fälle): @3 18 % → 63 %,
+@12 27 % → 100 %; beide Gates grün; keine Daten-/Pack-/Catalog-Änderung, keine Ledger-Buchung
+(Guide §7c Regel 7); Bump 1.3.46/646 + APK. Offen: M11 (D-591), M12 (D-592).**
 Origin: Nutzer-Anfrage (2026-11-26). Die Wörterbuch-Qualität soll „auf ein neues Level“: bessere
 Chips, besser funktionierende Auto-Korrektur, echter messbarer und sichtbarer Mehrwert. Deutsch ist
 die Blaupause; Englisch hat eine Sonderrolle, weil es **immer mitkonsultiert** wird (D-106-Veto,
@@ -502,6 +519,16 @@ Tier-3-Mini-LLM; die anderen Sprachpakete außer dem M12-Rollout-Rahmen.
   Cap gegen Top-Frequenz-Dominanz. M10 ist der Ausgleich für die in M9 gepurgen seltenen, aber
   echten Flexionsformen (`kämen`, `gegangen`-Klasse) — der Nutzer hat Purge + Erbe gemeinsam
   entschieden (2026-11-26, §4).
+- **Erledigt 2026-11-29 (§604):** die chipScore-Completion-Wurzel im `DictionarySuggestionProvider`
+  (Präfix-Pfade + D-116-Compound erben; Fuzzy-Pools und Fold-gleiche Exakt-Flächen bewusst nicht,
+  `bestCorrection`/`diacriticRestoration` bleiben auf dem plain `score`); β 0,1, Cap 5.000 (unter
+  jedem kuratierten Floor), PROPER_NOUN- und Selbst-Link-Guard. Die Kalibrierung fischte zwei echte
+  Kreuzungen (Cap 10.000: `Macht`/`machen` über `mach's`; danach `Machs`/`Mach` und `Siebs`/`sieben`)
+  und formte daraus die Completion-only-Eingrenzung - final alle Floors Vorher=Nachher. Der
+  Plan-Beispiel-Fall `kämen` hat real keinen Lemma-Link (D-586/D-589-Vorlauf) — dokumentiert, kein
+  Minting; eine kleine Link-Vervollständigungs-Datenrunde (inkl. Link-Hygiene) ist der
+  Nachzieh-Hebel. Golden-Set 241 → 252 (lemma_family 11 Fälle, @3 18 % → 63 %), Suite grün, Gates
+  beide Cuts PASS, keine Ledger-Buchung (Regel 7), Bump 1.3.46/646 + APK.
 
 ### M11 — EN-Umgangssprache-Runde — D-591
 
@@ -574,6 +601,11 @@ Tier-3-Mini-LLM; die anderen Sprachpakete außer dem M12-Rollout-Rahmen.
     gehalten + angehoben), DE 189.586 → 184.223 Zeilen, Pack 60, Q17 de gebucht (37 → 40),
     Golden-Set Vorher=Nachher, Gates grün, Suite 4.100; Bump 1.3.45/645 + APK. M10 (D-590)
     ist die nächste Runde.**
+    - **M10 ERLEDIGT 2026-11-29 (§604): das chip-only Lemma-Erbe steht - Completion-Pfade only
+    (β 0,1, Cap 5.000 unter jedem kuratierten Floor, PROPER_NOUN/Selbst-Link-Guard; Fuzzy-Pools und
+    Fold-gleiche Exakt-Flächen erben bewusst nicht), lemma_family 11 Fälle neu (@3 18 % → 63 %),
+    alle übrigen Floors Vorher=Nachher, Suite grün, Gates PASS, keine Ledger-Buchung (Regel 7);
+    Bump 1.3.46/646 + APK. Offen: M11 (D-591), M12 (D-592).**
 10. **M11** (D-591) — kleine EN-Runde auf dem Wege.
 11. **M12** (D-592) — Rollout, wenn die Blaupause steht; Tracking/Disposition über das
     Qualitäts-Ledger (`pack-quality-indicator.md`, D-597), siehe M12-Sektion.

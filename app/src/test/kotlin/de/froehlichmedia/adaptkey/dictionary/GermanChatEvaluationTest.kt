@@ -60,7 +60,12 @@ import java.io.File
  * pin the shape with headroom, never the exact number): `gap_lexicon` and `contraction` were the
  * D-582 baseline gaps (0% hit@1/@3/@12 everywhere, e.g. `gehts -> got: Gents geht gehrst`) and were
  * lifted by M3/D-583's register + contraction rounds (2026-11-28, floors below, Vorher/Nachher in
- * History §592). `nextword_chat` was M4/D-584's measure (39% @12 -> 100% @12). The deliberately
+ * History §592). `nextword_chat` was M4/D-584's measure (39% @12 -> 100% @12). `lemma_family` was
+ * M10/D-590's measure: the chip-only lemma-family inheritance in the completion paths (max(own,
+ * 0.1·F(lemma)), capped at 5,000 below every curated floor; fold-equal exact surfaces and the fuzzy
+ * pool deliberately keep their own ranking - the two measured crossings that shaped those guards)
+ * took the linked low-own forms from 18% to 64% @3 with every other
+ * floor Vorher = Nachher and the silent path untouched by construction (History §604). The deliberately
  * printed-only `contraction_case` category measures the §6 sentence-start / D-196 chip-case forms -
  * a capitalised typed token must still surface the contraction; its behaviour is display-path
  * dependent and is tracked as stock, not floored, until a device round calibrates it. The harness is also the calibration instrument
@@ -310,6 +315,11 @@ class GermanChatEvaluationTest {
         // ranked, which is the M3 value: 0% -> these numbers). Rot-guard at 60%.
         assertTrue(rates.getValue("contraction").at3 * 100.0 / rates.getValue("contraction").n >= 60.0,
             "the contraction chips degraded below the D-583 floor: ${rates.getValue("contraction")}")
+        // D-590 lift (2026-11-29): the lemma-family cases were ranked deep Vorher (7/11 within @3,
+        // 18%), the chip-only inheritance took them to 64% @3 with every existing floor unchanged
+        // (Vorher = Nachher everywhere else, History §604). Floor with headroom, same convention.
+        assertTrue(rates.getValue("lemma_family").at3 * 100.0 / rates.getValue("lemma_family").n >= 45.0,
+            "the lemma-family chips degraded below the D-590 floor: ${rates.getValue("lemma_family")}")
     }
 
     // ---------------------------------------------------------------- silent correction
@@ -371,6 +381,7 @@ class GermanChatEvaluationTest {
         assertTrue(rates.getValue("gap_lexicon").n >= 7, "gap_lexicon stock lost")
         assertTrue(rates.getValue("contraction").n >= 10, "contraction stock lost")
         assertTrue(rates.getValue("contraction_case").n >= 2, "contraction_case stock lost")
+        assertTrue(rates.getValue("lemma_family").n >= 11, "lemma_family stock lost")
         assertTrue(silent.getValue("veto_en").n >= 8, "veto_en stock lost")
         assertTrue(silent.getValue("blacklist_waiver").n >= 2, "blacklist_waiver stock lost")
         assertTrue(next.getValue("nextword_chat").n >= 33, "nextword_chat stock lost")

@@ -1489,4 +1489,109 @@ class DictionarySuggestionProviderTest {
         val words = provider.suggestionsFor("ists", null).map { it.word }
         assertTrue(words.contains("ist's"))
     }
+    
+    // ------------------------------------------------------------------ D-590
+    
+    @Test
+    fun `D-590 a rare linked form inherits a damped share of its lemma's frequency for chips`() {
+        // "Oktobers" (Genitiv, own 8 in the real corpus) of "Oktober": at the D-590 calibration
+        // (β 0.1, cap 5,000) the inherited share lifts the form above the unrelated mid-frequency
+        // completion it lost to before - the synthetic shape of the measured pack-60 case
+        // (typed "Oktobe": rank 5 -> 3, History §604).
+        store.putWord(WordEntry("Oktobers", 8L, setOf(PartOfSpeech.NOUN), "Oktober"))
+        store.putWord(WordEntry("Oktober", 8801L, setOf(PartOfSpeech.NOUN)))
+        store.putWord(WordEntry("Oktobarm", 90L, setOf(PartOfSpeech.ADJECTIVE)))
+        
+        val words = provider.suggestionsFor("oktob", null).map { it.word.lowercase() }
+        assertEquals(listOf("oktober", "oktobers", "oktobarm"), words.take(3))
+    }
+    
+    @Test
+    fun `D-590 no inheritance across a PROPER_NOUN family`() {
+        // A proper noun's family is its name, not its base word's usage mass: "dallaser" linked to the
+        // proper noun "Dallas" must keep its own ranking, so the unlinked sibling still wins the bar
+        // between the two rare forms. Without the guard the 90,000-frequency lemma would fling the
+        // 5-frequency form to the top (capped 450 vs 4.5 at the shared decay).
+        store.putWord(WordEntry("dallaser", 5L, setOf(PartOfSpeech.OTHER), "Dallas"))
+        store.putWord(WordEntry("Dallas", 90000L, setOf(PartOfSpeech.PROPER_NOUN)))
+        store.putWord(WordEntry("dallases", 50L, setOf(PartOfSpeech.OTHER)))
+        
+        val words = provider.suggestionsFor("dallas", null).map { it.word.lowercase() }
+        assertTrue(words.indexOf("dallases") < words.indexOf("dallaser"),
+            "the proper-noun family's rare form outranked its unlinked sibling: $words")
+    }
+    
+    @Test
+    fun `D-590 an inherited value is capped below the curated floor band`() {
+        // The cap's job (plan guardrail "Cap gegen Top-Frequenz-Dominanz"): an inherited value is
+        // capped at 5,000 - below every curated register floor (the D-583 contraction floors sit at
+        // 6,000; the calibration's real case was Macht/machen crossing mach's, History §604) - so even
+        // a million-frequency lemma cannot fling its 3-frequency form past a floor-band competitor at
+        // the same decay (capped 1,500 vs 4,500; uncapped 30,000 vs 4,500 would flip it).
+        store.putWord(WordEntry("xysos", 3L, setOf(PartOfSpeech.NOUN), "Xyso"))
+        store.putWord(WordEntry("Xyso", 1000000L, setOf(PartOfSpeech.NOUN)))
+        store.putWord(WordEntry("xysot", 15000L, setOf(PartOfSpeech.VERB)))
+        
+        val words = provider.suggestionsFor("xyso", null).map { it.word.lowercase() }
+        assertTrue(words.indexOf("xysot") < words.indexOf("xysos"),
+            "the capped inheritance should not leapfrog the floor-band word: $words")
+    }
+    
+    @Test
+    fun `D-590 a fold-equal exact surface keeps its own ranking (the D-558 slot)`() {
+        // The measured flip that shaped the guard (History §604), at the real pack-60 geometry: typed
+        // "machs", the case variant "Machs" (own 20, lemma `Mach` 3,000) must not inherit its way over
+        // the curated contraction chip "mach's" (6,000, cost-2 from the typed token). The D-558 demotion
+        // is armed exactly as on the device (the cost-1 non-nominal neighbour "mache" is the competing
+        // lowercase reading), so the guard is what keeps "Machs" at 0.2 instead of 3.0.
+        store.putWord(WordEntry("Machs", 20L, setOf(PartOfSpeech.NOUN), "mach"))
+        store.putWord(WordEntry("mach", 3000L, setOf(PartOfSpeech.NOUN)))
+        store.putWord(WordEntry("mach's", 6000L, setOf(PartOfSpeech.OTHER)))
+        store.putWord(WordEntry("mache", 197L, setOf(PartOfSpeech.OTHER)))
+        
+        val words = provider.suggestionsFor("machs", null, null, true) { false }.map { it.word.lowercase() }
+        assertTrue(words.indexOf("mach's") < words.indexOf("machs"),
+            "the fold-equal exact variant inherited over the contraction chip: $words")
+    }
+    
+    @Test
+    fun `D-590 the fuzzy pool stays own-frequency-based (no inheritance at edit cost)`() {
+        // The second measured crossing (History §604), at the real pack-60 geometry: the cost-1 fuzzy
+        // neighbour "Siebs" (own 18, lemma `sieben` 3,644) must not inherit its way over the curated
+        // contraction chip "sieh's" (2,000, cost-2 from the typed "siehs"). The literal-prefix match
+        // "siehst" keeps the D-328 escalation out of the pool, so this is purely the fuzzy path - which
+        // keeps the plain own-frequency ranking.
+        store.putWord(WordEntry("Siebs", 18L, setOf(PartOfSpeech.NOUN), "sieben"))
+        store.putWord(WordEntry("sieben", 3644L, setOf(PartOfSpeech.VERB)))
+        store.putWord(WordEntry("siehst", 21L, setOf(PartOfSpeech.OTHER)))
+        store.putWord(WordEntry("sieht", 2259L, setOf(PartOfSpeech.VERB)))
+        store.putWord(WordEntry("sieh's", 2000L, setOf(PartOfSpeech.OTHER)))
+        
+        val words = provider.suggestionsFor("siehs", null, null, true) { false }.map { it.word.lowercase() }
+        assertTrue(words.indexOf("sieh's") < words.indexOf("siebs"),
+            "the fuzzy neighbour inherited over the contraction chip: $words")
+    }
+    
+    @Test
+    fun `D-590 an unlinked form keeps its own ranking`() {
+        // The D-568 no-minting rule: the mechanism reads the lemma column as the data ships it. An
+        // unlinked row (the plan's own kaemen example carries no link since D-586/D-589) must rank
+        // exactly as before - no lemma is synthesised for it.
+        store.putWord(WordEntry("kämen", 52L, setOf(PartOfSpeech.VERB)))
+        store.putWord(WordEntry("kamen", 4198L, setOf(PartOfSpeech.VERB)))
+        
+        // Fold-equal (ä/a), so "kamen" is a cost-0 competitor at raw frequency - exactly the §1.10
+        // shape; the answer stays the own-frequency order.
+        assertEquals("kamen", provider.suggestionsFor("kämen", null).first().word.lowercase())
+    }
+    
+    @Test
+    fun `D-590 a self-linked form keeps its own ranking`() {
+        // lemma == word: the max() would be a no-op, but the guard keeps the lookup from firing at all
+        // and the ranking from ever depending on the merged entry's own value twice.
+        store.putWord(WordEntry("gehen", 2337L, setOf(PartOfSpeech.VERB), "gehen"))
+        store.putWord(WordEntry("geht", 100L, setOf(PartOfSpeech.VERB)))
+        
+        assertEquals("gehen", provider.suggestionsFor("gehen", null).first().word.lowercase())
+    }
 }

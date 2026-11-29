@@ -175,7 +175,7 @@ class DictionarySuggestionProvider(
                 }
                 val extraLength = entry.word.length - token.length
                 candidates[entry.word] =
-                    Suggestion(entry.word, scoreWithPrefixDistance(entry.word, entry.frequency, previousWord, previousPreviousWord, extraLength))
+                    Suggestion(entry.word, chipScoreWithPrefixDistance(entry.word, entry.frequency, previousWord, previousPreviousWord, extraLength))
             }
         }
         // D-328: escalation - when the literal (and umlaut-unfolded) prefix found nothing at all, also try
@@ -204,7 +204,7 @@ class DictionarySuggestionProvider(
                         }
                         val extraLength = entry.word.length - token.length
                         candidates[entry.word] =
-                            Suggestion(entry.word, scoreWithPrefixDistance(entry.word, entry.frequency, previousWord, previousPreviousWord, extraLength))
+                            Suggestion(entry.word, chipScoreWithPrefixDistance(entry.word, entry.frequency, previousWord, previousPreviousWord, extraLength))
                     }
                 }
             }
@@ -230,7 +230,7 @@ class DictionarySuggestionProvider(
                         }
                         val extraLength = entry.word.length - token.length
                         candidates[entry.word] =
-                            Suggestion(entry.word, scoreWithPrefixDistance(entry.word, entry.frequency, previousWord, previousPreviousWord, extraLength))
+                            Suggestion(entry.word, chipScoreWithPrefixDistance(entry.word, entry.frequency, previousWord, previousPreviousWord, extraLength))
                     }
                 }
             }
@@ -267,7 +267,7 @@ class DictionarySuggestionProvider(
         // path passes false and re-runs with true in one deferred pass once the token has been stable.
         if (includeExpensiveFallbacks && candidates.isEmpty()) {
             compoundCandidate(token, previousWord)?.let { word ->
-                candidates[word] = Suggestion(word, score(word, store.frequencyOf(word), previousWord, previousPreviousWord))
+                candidates[word] = Suggestion(word, chipScore(word, store.frequencyOf(word), previousWord, previousPreviousWord))
             }
         }
         return candidates
@@ -1199,6 +1199,67 @@ class DictionarySuggestionProvider(
     }
     
     /**
+     * D-590: chip-only lemma-family frequency inheritance - the §4-2 counterpart of the D-589 verb-tail
+     * purge. A rare but real inflected form of a big lemma (`kämen` of `kommen`, `Oktobers` of `Oktober`)
+     * carries almost no corpus frequency of its own and lost the bar's head slots to unrelated words;
+     * here a damped share of the lemma's own ranking frequency flows into the chip score:
+     * `max(own, β · F(lemma))`.
+     * 
+     * Deliberately chip-only, and deliberately NOT part of [score] itself: [score] stays the
+     * own-frequency ranking root that every silent-correction decision reads ([bestCorrection]'s
+     * cost-tie ordering and [diacriticRestoration]'s fold-equal selection are silent paths, and the
+     * plan pins them to own-frequency-based behaviour - "stille Korrektur bleibt own-frequenz-basiert";
+     * [candidateConfidence]/[shouldOverrideKnownWord] never ran through [score] to begin with). The
+     * inheritance lives in [chipScoreWithPrefixDistance]'s *completion* paths only (and [chipScore]'s
+     * compound reconstruction) - not in the fuzzy paths and not on a fold-equal exact surface, the two
+     * measured crossings that shaped those guards (see [chipScore]'s own KDoc) - so it can reorder what
+     * is *offered* while typing a longer form, but never what is silently applied and never the
+     * curated exact-match/contraction slot order.
+     * 
+     * No build-time minting (the D-568 `ands` lesson): the mechanism reads the D-412 lemma column as the
+     * data ships it - an unlinked row (`kämen` has carried no link since the D-586/D-589 data rounds
+     * depleted the plan's own example) keeps its own ranking, and nothing is synthesised for it.
+     * Guardrails: no inheritance across a [PartOfSpeech.PROPER_NOUN] family (a proper noun's family is
+     * its name, not its "base word's" usage mass), never across a self-link, and the inherited share is
+     * capped at [LEMMA_INHERITANCE_CAP] - below every curated register floor (the D-583 contraction
+     * floors sit at 6,000, the chat floors at 15,000), so an inherited form can never leapfrog a
+     * curated floor on inheritance alone. The calibration caught the loose version of exactly that:
+     * at cap 10,000 the everyday noun "Macht" (4,839, lemma `machen`) inherited ~9,386 and pushed the
+     * curated contraction chip "mach's" (6,000, cost-2 from the typed "machs") out of the @3 slots -
+     * the cap went to 5,000 and every contraction case measures Vorher = Nachher again (History §604).
+     * The lemma-family wins all inherit below 5,000, so the tightening cost none of them.
+     * 
+     * Cost note: the two extra indexed lookups ([DictionaryStore.entryOf] for the word's own lemma link
+     * and for the lemma entry) are gated behind the [LEMMA_INHERITANCE_CAP] check on [ownRanking], so the
+     * hot path's high-frequency candidates pay nothing; only the low-own tail with a real lemma link
+     * does - the same bounded-lookup discipline as [candidateConfidence]'s existing entry reads.
+     * 
+     * @param word the candidate word
+     * @param ownRanking the candidate's own already-learned-boosted ranking frequency ([rankingFrequency])
+     * @return [ownRanking], or the capped damped lemma share when that is the larger of the two
+     */
+    private fun lemmaFamilyRanking(word: String, ownRanking: Double): Double {
+        if (ownRanking >= LEMMA_INHERITANCE_CAP) {
+            return ownRanking
+        }
+        val entry = store.entryOf(word) ?: return ownRanking
+        if (entry.partsOfSpeech.contains(PartOfSpeech.PROPER_NOUN)) {
+            return ownRanking
+        }
+        val lemma = entry.lemma ?: return ownRanking
+        if (lemma.equals(word, ignoreCase = true)) {
+            return ownRanking
+        }
+        val lemmaEntry = store.entryOf(lemma) ?: return ownRanking
+        if (lemmaEntry.partsOfSpeech.contains(PartOfSpeech.PROPER_NOUN)) {
+            return ownRanking
+        }
+        val inherited = (LEMMA_INHERITANCE_BETA * rankingFrequency(lemma, lemmaEntry.frequency))
+            .coerceAtMost(LEMMA_INHERITANCE_CAP)
+        return maxOf(ownRanking, inherited)
+    }
+    
+    /**
      * D-205: [score], discounted by how far [word] actually is from the typed token - raised directly from
      * the user's own position that a candidate's *closeness* to the actual mistake should generally matter
      * more for the suggestion bar's ranking than how often it is used overall, mirroring [bestCorrection]'s
@@ -1266,6 +1327,56 @@ class DictionarySuggestionProvider(
         return score(word, frequency, previousWord, previousPreviousWord) * PREFIX_LENGTH_DECAY.pow(extraLength.coerceIn(0, PREFIX_LENGTH_DECAY_CAP))
     }
     
+    /**
+     * D-590: [score] with the chip-only lemma-family inheritance applied ([lemmaFamilyRanking]) - the
+     * ranking root of the suggestion-bar *completion* paths that have no edit-cost concept of their own
+     * (the prefix completion pool and [compoundCandidate]'s reconstruction). Two deliberate exclusions
+     * carry the plan's "chip-only, regressionsarm" line:
+     * 
+     * - the *fuzzy* paths ([scoreWithCost] - D-12 and D-117) keep the plain `score`: the fuzzy pool is
+     *   correction-adjacent space, and an inherited value there crosses tiers exactly where the curated
+     *   contraction surfaces live (measured: `Siebs` inheriting from `sieben` pushed the curated chip
+     *   `sieh's` down a slot, History §604);
+     * - within the completion pool itself, a candidate *fold-equal to what was typed* (`extraLength == 0`,
+     *   the D-558 case-rewrite slot) keeps its own frequency - that surface is owned by S-02/D-558's own
+     *   semantics (typed-in-full/exact input is already the closest match; see [demoteCaseRewriteBelowCompetitor]),
+     *   and inheritance there pushed `Machs` (own 20, lemma `Mach` 3,000) over the curated contraction
+     *   chip `mach's` (6,000, cost-2 from the typed "machs") - the measured flip that shaped this guard.
+     * 
+     * The silent paths ([bestCorrection], [diacriticRestoration]) keep the plain `score` throughout - see
+     * [lemmaFamilyRanking]'s own KDoc.
+     * 
+     * @param word the candidate word
+     * @param frequency the candidate's dictionary frequency
+     * @param previousWord the preceding word, for the same bigram bonus [score] applies
+     * @param previousPreviousWord the word before that, for the same trigram bonus [score] applies
+     * @return [score]'s own result with the damped lemma share folded into the base frequency
+     */
+    private fun chipScore(word: String, frequency: Long, previousWord: String?, previousPreviousWord: String? = null): Double {
+        return lemmaFamilyRanking(word, score(word, frequency, previousWord, previousPreviousWord))
+    }
+    
+    /**
+     * D-590: [scoreWithPrefixDistance]'s chip counterpart - the same [PREFIX_LENGTH_DECAY] discount
+     * (with its own [PREFIX_LENGTH_DECAY_CAP]) around the lemma-inherited base ([chipScore]), so the
+     * "closeness over raw frequency" principle keeps ruling the completion family exactly as before.
+     * Deliberately inheritance-free at [extraLength] == 0: a fold-equal exact surface is what was
+     * actually typed (or its own case variant) - the D-558 slot, whose ranking stays own-frequency-based
+     * (see [chipScore]'s own KDoc for the measured `Machs`/`mach's` flip that fixed this guard).
+     */
+    private fun chipScoreWithPrefixDistance(
+        word: String,
+        frequency: Long,
+        previousWord: String?,
+        previousPreviousWord: String?,
+        extraLength: Int
+    ): Double {
+        if (extraLength <= 0) {
+            return scoreWithPrefixDistance(word, frequency, previousWord, previousPreviousWord, extraLength)
+        }
+        return chipScore(word, frequency, previousWord, previousPreviousWord) * PREFIX_LENGTH_DECAY.pow(extraLength.coerceIn(0, PREFIX_LENGTH_DECAY_CAP))
+    }
+    
     companion object {
         
         private const val MIN_AUTOCORRECT_LENGTH = 2
@@ -1307,6 +1418,17 @@ class DictionarySuggestionProvider(
         // stops being a meaningful signal.
         private const val PREFIX_LENGTH_DECAY = 0.3
         private const val PREFIX_LENGTH_DECAY_CAP = 4
+        
+        // D-590: chip-only lemma-family inheritance - see lemmaFamilyRanking()'s own KDoc. β damps the
+        // lemma's ranking frequency into its rare inflected forms; the cap sits below EVERY curated
+        // register floor (the D-583 contraction floors at 6,000, the chat floors at 15,000) so an
+        // inherited form can never leapfrog a curated floor on inheritance alone - the first calibration
+        // (cap 10,000) crossed the contraction floor via Macht/machen vs mach's and was tightened to
+        // 5,000 with every lemma-family win intact (History §604). A considered
+        // starting point in the same "not yet device-tuned" class as FUZZY_COST_DECAY/PREFIX_LENGTH_DECAY -
+        // retunable here alone, no call site depends on the exact values.
+        private const val LEMMA_INHERITANCE_BETA = 0.1
+        private const val LEMMA_INHERITANCE_CAP = 5_000.0
         
         // D-328: neighbour-substituted prefix escalation - a typo early in a long word ("vetmut..." for
         // "vermut...") is invisible to both the literal prefix scan (no shared prefix) and the full-token
