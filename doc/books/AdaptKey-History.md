@@ -28280,3 +28280,14 @@ version bump 1.3.42 -> 1.3.43 (642 -> 643) in this round's concluding bump; the 
 provider changes and the golden-set calibration ride the build for the device glance. Next per
 §5: M9/M10 (D-589/D-590), the verb-tail purge + lemma inheritance.
 
+Round closed 2026-11-29 on the user's call - no concretely device-testable surface, the same
+closure class as D-586: the veto threshold acts in the silent-correction path, and with the
+current bundled data its golden-set verdict is Vorher = Nachher on every measured floor (the
+released §1.8 surfaces are fold-known German words the A-01/ratio calibration already shielded,
+and the aks/sue waiver behavior predates this round on the device), so its proof is the
+calibration itself - the veto_en released/kept pins, the new blacklist_waiver class and
+VETO_FOREIGN_FREQUENCY's worked numbers - plus the gates and the suite, not a device cycle. The
+threshold's own unlock materializes the next time an established-vs-rare foreign surface
+differs; a future EN/pack data round can measure it here as Vorher/Nachher. Next per §5:
+M9/M10 (D-589/D-590), the verb-tail purge + lemma inheritance.
+

@@ -74,7 +74,9 @@ dabei aufgedeckt und gelöst (Haltekraft war der EN-Veto AKS 18 im Harness, nich
 das Gerät feuert aks→als seit D-172 über den Blacklist-Waiver; der Harness spiegelt jetzt
 Blacklist-Seeding + Waiver-Zweig, neue blacklist_waiver-Klasse 2/2 mit Floor 0,99, veto_en 8/8
 mit week als Keep-side-Pin, safe_known 46/46). Gates PASS beide Cuts, Suite 2.047 grün, keine
-Ledger-Buchung (Guide §7c Regel 7). Nächste Runde: M9/M10 (D-589/D-590, Verb-Tail Purge +
+Ledger-Buchung (Guide §7c Regel 7). Runde 2026-11-29 auf Nutzer-Call geschlossen - keine
+konkrete Device-Testbarkeit (stiller Korrekturpfad, Golden-Set Vorher=Nachher), der Nachweis
+bleibt Kalibrierung/Golden-Set/Suite. Nächste Runde: M9/M10 (D-589/D-590, Verb-Tail Purge +
 Lemma-Erbe).**
 Origin: Nutzer-Anfrage (2026-11-26). Die Wörterbuch-Qualität soll „auf ein neues Level“: bessere
 Chips, besser funktionierende Auto-Korrektur, echter messbarer und sichtbarer Mehrwert. Deutsch ist
