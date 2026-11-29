@@ -755,7 +755,16 @@ class DictionarySuggestionProvider(
         return deduped.values
             .sortedByDescending { it.second }
             .take(maxCandidates)
-            .map { (word, value) -> Suggestion(word, value) }
+            .map { (word, value) ->
+                // D-603 close-out (user finding 2026-11-29): the window surfaces resolve through
+                // canonicalWordFor, whose learned-overlay casing (D-264: the casing actually typed -
+                // "Der"/"In"/"Das" at sentence starts) made bundled article rows read capitalised in
+                // the next-word bar. The bundled dictionary's own stored spelling is the neutral form
+                // here; §6 capitalises at the commit when the context says so (D-196: show = commit).
+                // A learned word without a bundled reading (the D-264 all-caps acronym case) keeps its
+                // typed surface - bundledCasingOf returns null for it.
+                Suggestion(store.bundledCasingOf(word.lowercase()) ?: word, value)
+            }
     }
     
     override fun isKnownWord(word: String): Boolean {

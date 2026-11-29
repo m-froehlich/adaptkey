@@ -60,6 +60,25 @@ class NextwordWindowDedupTest {
     }
 
     @Test
+    fun `next-word surfaces resolve to the bundled casing, not the typed learned casing`() {
+        val store = InMemoryDictionaryStore()
+        store.putWord(WordEntry("wie", 50000, setOf(PartOfSpeech.OTHER)))
+        store.putWord(WordEntry("der", 3078, setOf(PartOfSpeech.OTHER)))
+        store.putBigram("wie", "der", 3078)
+        // D-264: the learned entry keeps the casing actually typed (a sentence-start "Der")
+        store.learn("Der", "wie", null, seedFrequency = 0, categoryHint = null)
+        val list = provider(store).nextWordSuggestions("wie", null)
+        assertFalse(
+            list.any { it.word == "Der" },
+            "the typed learned casing must not surface in the next-word window: $list"
+        )
+        assertTrue(
+            list.any { it.word == "der" },
+            "the bundled dictionary's own spelling surfaces: $list"
+        )
+    }
+
+    @Test
     fun `a mature learned set cannot starve the bundled continuations out of the window`() {
         val store = InMemoryDictionaryStore()
         store.putWord(WordEntry("wie", 50000, setOf(PartOfSpeech.OTHER)))
