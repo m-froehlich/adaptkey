@@ -136,6 +136,13 @@ typo_common	silent	chabe	-	-	habe	hit
 typo_common	silent	binst	-	-	bist	hit
 silent_pinned	silent	dur	-	-	dir	hit
 silent_pinned	silent	mut	-	-	mit	hit
+# silent_off - typos ABOVE the silent bar by design (non-adjacent substitutions: k->n is not a
+# QWERTZ neighbour, so the confidence path must not silently rewrite them; chip-first instead,
+# per the D-589 device round's Soll call). The chips SHOULD offer the tap target (danke) - that
+# ranking gap is booked as un-tuned-constants/M10-pass material, not silently "fixed" here.
+# One violation fails the suite: a future tuning round lowering the bar must do so consciously.
+silent_off	silent	dakne	-	-	-	no_silent
+silent_off	silent	dakne	ich	-	-	no_silent
 safe_known	silent	und	-	-	-	no_silent
 safe_known	silent	ich	-	-	-	no_silent
 safe_known	silent	nicht	-	-	-	no_silent
