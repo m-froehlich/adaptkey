@@ -1687,7 +1687,7 @@ Angriff	1281	NOUN
 geringe	1280	OTHER
 Düsseldorf	1280	NOUN,PROPER_NOUN
 Formel	1279	NOUN
-et	1279	OTHER
+et	1613	OTHER
 schaffen	1279	VERB
 oberen	1279	OTHER
 nachgewiesen	1278	VERB
@@ -1838,7 +1838,7 @@ Los	1169	NOUN,OTHER
 Schwarze	1169	NOUN,OTHER	Schwarz
 Friedhof	1169	NOUN
 Ziele	1168	NOUN,VERB	Ziel
-uns	6000	OTHER
+uns	9282	OTHER
 falls	1167	OTHER
 Feld	1167	NOUN
 bestehende	1166	OTHER
@@ -2002,7 +2002,6 @@ jener	1088	OTHER
 Christentum	1087	NOUN
 Polizei	1086	NOUN
 Jugend	1086	NOUN
-on	1085	OTHER
 Tiefe	1083	NOUN,ADJECTIVE,OTHER	tief
 NSDAP	1083	NOUN
 tun	1082	VERB
@@ -3377,7 +3376,7 @@ Vermögen	645	NOUN,VERB
 fördern	645	VERB
 Minderheiten	645	NOUN	Minderheit
 Brüssel	645	NOUN,PROPER_NOUN
-eins	645	OTHER
+eins	2285	OTHER
 leichter	644	OTHER
 rief	644	OTHER
 Ausrichtung	644	NOUN
@@ -4861,7 +4860,6 @@ orientierten	437	VERB,OTHER
 Klang	437	NOUN,VERB
 vollkommen	437	ADJECTIVE,OTHER
 Grimm	437	NOUN
-do	437	OTHER
 Gliederung	437	NOUN
 längste	437	OTHER
 volle	437	OTHER
@@ -7396,7 +7394,7 @@ Gorbatschow	272	NOUN
 Liebknecht	272	NOUN
 Staffel	271	NOUN
 zuzuordnen	271	VERB
-harte	271	OTHER
+harte	378	OTHER
 Jahrzehnt	271	NOUN
 singen	271	NOUN,OTHER,VERB
 magnetischen	271	OTHER
@@ -7798,7 +7796,7 @@ greifen	255	VERB
 irischen	255	OTHER
 herrschen	255	VERB
 wohingegen	255	OTHER
-com	255	OTHER
+com	477	OTHER
 Novelle	255	NOUN
 Begeisterung	255	NOUN
 Auferstehung	255	NOUN
@@ -8110,7 +8108,7 @@ Versprechen	244	NOUN,VERB,OTHER
 freies	244	OTHER
 antreten	244	VERB
 entlehnt	244	OTHER
-deutschem	244	OTHER
+deutschem	265	OTHER
 unzureichend	244	ADJECTIVE,OTHER
 Nicolas	244	NOUN
 Beratung	244	NOUN
@@ -8361,7 +8359,7 @@ Auffassungen	236	NOUN	Auffassung
 Merz	236	NOUN
 Samstag	236	NOUN
 Nahverkehr	236	NOUN
-werfen	236	VERB
+werfen	1252	VERB
 Weltanschauung	236	NOUN
 vs	236	OTHER
 Übergabe	236	NOUN
@@ -9709,7 +9707,6 @@ Koordination	198	NOUN
 buddhistischen	198	OTHER
 Mühlen	198	NOUN	Mühle
 wechselt	198	OTHER
-ln	198	OTHER
 unterrichtete	198	OTHER
 Genitiv	198	NOUN
 Verbreitungsgebiet	198	NOUN
@@ -10293,7 +10290,7 @@ Ozon	184	NOUN
 Phosphat	184	NOUN,OTHER
 analytische	184	OTHER
 hellenistischen	184	OTHER
-heben	184	NOUN,VERB	Hebe
+heben	196	NOUN,VERB	Hebe
 drangen	184	VERB
 Zusammenleben	184	NOUN,VERB,OTHER
 Klöstern	184	NOUN	Kloster
@@ -10439,7 +10436,7 @@ Jude	181	NOUN
 Steven	181	NOUN
 Auswanderung	181	NOUN
 Asiens	181	NOUN	Asien
-over	181	OTHER
+over	1199	OTHER
 Tibet	181	NOUN
 löschen	181	NOUN,VERB,OTHER
 Organen	181	NOUN	Organ
@@ -10827,7 +10824,7 @@ gewonnene	173	OTHER
 Echtzeit	173	NOUN
 Miles	173	NOUN
 vornherein	173	VERB
-eigen	173	ADJECTIVE,OTHER
+eigen	734	ADJECTIVE,OTHER
 Hinwendung	173	NOUN
 Lloyd	173	NOUN
 trockene	173	OTHER
@@ -11249,7 +11246,7 @@ Sorben	166	NOUN
 teilbar	166	ADJECTIVE,OTHER
 Richards	166	NOUN	Richard
 Stadtgeschichte	166	NOUN
-wich	165	OTHER
+wich	2123	OTHER
 subjektiven	165	OTHER
 konstruieren	165	VERB
 stilistisch	165	ADJECTIVE,OTHER
@@ -11830,7 +11827,7 @@ Fame	156	NOUN
 schwächer	156	OTHER
 frische	156	NOUN,OTHER
 Treibstoff	156	NOUN
-weiters	156	OTHER
+weiters	210	OTHER
 Liber	156	NOUN
 Fluor	156	NOUN
 Aminosäure	156	NOUN
@@ -12453,7 +12450,7 @@ umfangreich	147	ADJECTIVE,OTHER
 Taxon	147	NOUN
 namhafte	147	OTHER
 DS	147	NOUN
-wa	147	OTHER
+wa	330	OTHER
 Vorgängen	147	NOUN	Vorgang
 Grundstücke	147	NOUN	Grundstück
 Schuljahr	147	NOUN
@@ -13105,7 +13102,7 @@ Bänder	138	NOUN	Band
 Harris	138	NOUN
 jagen	138	NOUN,OTHER,VERB
 markanten	138	OTHER
-sehe	138	OTHER
+sehe	209	OTHER
 Landesfläche	138	NOUN
 IEC	138	NOUN
 verzögerte	138	OTHER
@@ -13206,7 +13203,7 @@ Frömmigkeit	137	NOUN
 SZ	137	NOUN
 strukturell	137	ADJECTIVE,OTHER
 Westjordanland	137	NOUN
-erstem	137	OTHER
+erstem	278	OTHER
 subjektiv	137	ADJECTIVE,OTHER
 Spermien	137	NOUN
 Erlebnis	137	NOUN
@@ -13449,7 +13446,7 @@ Bruderschaft	134	NOUN
 Umkehrung	134	NOUN
 Leuchtturm	134	NOUN
 reichsten	134	OTHER
-Mao	134	NOUN
+Mao	143	NOUN
 vorzubereiten	134	VERB
 gehobenen	134	OTHER
 ernennen	134	OTHER,VERB
@@ -13688,7 +13685,6 @@ etlichen	131	OTHER
 einstige	131	OTHER
 Macke	131	NOUN
 Mäuse	131	NOUN	Maus
-ver	131	NOUN,OTHER
 Volksschule	131	NOUN
 Insassen	131	NOUN
 ablesen	131	OTHER,VERB
@@ -13966,7 +13962,6 @@ vorangestellt	128	OTHER
 Photon	128	NOUN
 glatten	128	OTHER
 Hauptaufgabe	128	NOUN
-his	128	NOUN,OTHER
 Southern	128	NOUN
 Dannenberg	128	NOUN
 Bantu	128	NOUN
@@ -14009,7 +14004,6 @@ Pharao	127	NOUN
 Ökonomen	127	NOUN	Ökonom
 festigen	127	OTHER,VERB
 Trojanischen	127	NOUN,OTHER	Trojanische
-res	127	OTHER
 Heerführer	127	NOUN
 Volksversammlung	127	NOUN
 Pfeiler	127	NOUN
@@ -16132,7 +16126,7 @@ eröffnen	107	OTHER,VERB
 konservativer	107	OTHER
 aufgestellte	107	OTHER
 bosnischen	107	NOUN,OTHER	Bosnisch
-hab	107	OTHER
+hab	167	OTHER
 rückt	107	OTHER
 einseitige	107	OTHER
 Konversion	107	NOUN
@@ -16442,7 +16436,7 @@ Großfürsten	105	NOUN	Großfürst
 Mer	105	NOUN,OTHER
 Torpedos	105	NOUN	Torpedo
 Fracht	105	NOUN
-Che	105	NOUN,OTHER
+Che	109	NOUN,OTHER
 Schlosskirche	105	NOUN
 umgeschlagen	105	OTHER
 Proportionen	105	NOUN	Proportion
@@ -19094,7 +19088,7 @@ Gewand	87	NOUN
 Computerspielen	86	NOUN	Computerspiel
 äquivalente	86	OTHER
 aufstrebende	86	OTHER
-Tell	86	NOUN
+Tell	245	NOUN
 aufzuhalten	86	VERB
 bestimmend	86	ADJECTIVE,OTHER
 Kramer	86	NOUN
@@ -19116,7 +19110,7 @@ Becher	86	NOUN
 Talente	86	NOUN	Talent
 Fremdherrschaft	86	NOUN
 Veteranen	86	NOUN	Veteran
-wem	86	OTHER
+wem	2398	OTHER
 archaischen	86	OTHER
 meinten	86	VERB
 Wörterbüchern	86	NOUN	Wörterbuch
@@ -19485,7 +19479,7 @@ nähern	84	VERB
 mögliches	84	OTHER
 unbestimmten	84	OTHER
 Konditionierung	84	NOUN
-gekannt	84	OTHER
+gekannt	129	OTHER
 revidiert	84	ADJECTIVE,OTHER
 Foster	84	NOUN
 Parteichef	84	NOUN
@@ -20434,7 +20428,7 @@ greifbar	79	ADJECTIVE,OTHER
 Platonismus	79	NOUN
 NOTOC	79	NOUN
 unterscheidbar	79	ADJECTIVE,OTHER
-weitete	79	OTHER
+weitete	210	OTHER
 Ängste	79	NOUN
 ausführlicher	79	OTHER
 übertreffen	79	VERB
@@ -20886,7 +20880,7 @@ Vorsatz	77	NOUN
 Bros	77	NOUN
 Unschuld	77	NOUN
 Grundzügen	77	NOUN	Grundzug
-wen	77	OTHER
+wen	3804	OTHER
 Limited	77	NOUN
 ästhetisch	77	ADJECTIVE,OTHER
 unterschiedlichster	77	OTHER
@@ -22499,7 +22493,7 @@ konvertierte	70	OTHER
 Hepburn	70	NOUN
 komischen	70	OTHER
 Adelsstand	70	NOUN
-liebt	70	OTHER
+liebt	166	OTHER
 zusammenarbeitete	70	OTHER
 Toilette	70	NOUN
 umgeformt	70	OTHER
@@ -22594,7 +22588,6 @@ grünes	70	OTHER
 Blütenstand	70	NOUN
 bestückt	70	OTHER
 Wuchshöhen	70	NOUN	Wuchshöhe
-lm	70	OTHER
 einhergeht	70	OTHER
 vermischen	70	VERB
 Iren	70	NOUN	Ire
@@ -22616,7 +22609,6 @@ kurzfristigen	70	OTHER
 Widersacher	70	NOUN
 Ölen	70	NOUN	Öle
 ausgebeutet	70	OTHER
-ke	70	OTHER
 Methodisten	70	NOUN	Methodist
 Ausbrüche	70	NOUN	Ausbruch
 billigte	70	OTHER
@@ -23365,7 +23357,7 @@ wechselseitig	67	ADJECTIVE,OTHER
 Exzentrizität	67	NOUN
 verschifft	67	OTHER
 tropisch	67	ADJECTIVE,OTHER
-weiterem	67	OTHER
+weiterem	98	OTHER
 gefälschten	67	OTHER
 Alkoholgehalt	67	NOUN
 erzwungenen	67	OTHER
@@ -23567,7 +23559,6 @@ flexiblen	66	OTHER
 Energiedichte	66	NOUN
 entsorgt	66	OTHER
 Riemann	66	NOUN
-dx	66	NOUN,OTHER
 Biedermeier	66	NOUN
 herzoglichen	66	OTHER
 Citratzyklus	66	NOUN
@@ -23944,7 +23935,7 @@ Vitellius	65	NOUN
 Bergwerke	65	NOUN	Bergwerk
 stört	65	OTHER
 Spirit	65	NOUN
-Zelt	65	NOUN
+Zelt	332	NOUN
 Spielwelt	65	NOUN
 verhafteten	65	NOUN,OTHER
 Halbton	65	NOUN
@@ -23988,7 +23979,7 @@ Vorpommerns	65	NOUN	Vorpommern
 barset	65	OTHER
 Subway	65	NOUN
 Visp	65	NOUN
-Welf	65	NOUN
+Welf	109	NOUN
 Bezirkes	65	NOUN	Bezirk
 Ostrava	65	NOUN
 Sukhothai	65	NOUN
@@ -24004,7 +23995,7 @@ Normung	64	NOUN
 Landkarten	64	NOUN	Landkarte
 Seymour	64	NOUN
 beruflich	64	ADJECTIVE,OTHER
-Juno	64	NOUN
+Juno	113	NOUN
 Bekunden	64	NOUN,VERB,OTHER
 Beichte	64	NOUN
 Eisenstein	64	NOUN
@@ -24253,7 +24244,6 @@ Wildkatze	64	NOUN
 Polymerisation	64	NOUN
 OCT	64	NOUN
 Rhenium	64	NOUN
-ij	64	OTHER
 Faulkner	64	NOUN
 Baldung	64	NOUN
 Zahnstange	64	NOUN
@@ -25329,7 +25319,7 @@ Flugsaurier	60	NOUN
 Gläsern	60	NOUN	Glas
 verallgemeinern	60	VERB
 dimensionalen	60	OTHER
-Sonn	60	NOUN
+Sonn	66	NOUN
 Sediment	60	NOUN
 gekrümmt	60	ADJECTIVE,OTHER
 Generalfeldmarschall	60	NOUN
@@ -25464,7 +25454,7 @@ Geistwesen	60	NOUN
 Gans	60	NOUN
 Comte	60	NOUN
 Hauptwohnsitze	60	NOUN	Hauptwohnsitz
-europäischem	60	OTHER
+europäischem	76	OTHER
 Pensionen	60	NOUN	Pension
 abzuschaffen	60	VERB
 kreisförmigen	60	OTHER
@@ -25828,7 +25818,7 @@ Ganzton	59	NOUN
 Ankläger	59	NOUN
 Savannen	59	NOUN	Savanne
 empor	59	OTHER
-Grippe	59	NOUN
+Grippe	75	NOUN
 Saalfeld	59	NOUN
 berechtigte	59	OTHER
 Advance	59	NOUN
@@ -26022,7 +26012,6 @@ Hammurapi	58	NOUN
 entschlüsseln	58	VERB
 Lautschrift	58	NOUN
 Finite	58	NOUN,ADJECTIVE,OTHER	finit
-con	58	NOUN,OTHER
 Kriegsverbrecher	58	NOUN
 FDA	58	NOUN
 Erythrozyten	58	NOUN
@@ -26737,7 +26726,7 @@ Avitus	56	NOUN
 zögerte	56	OTHER
 Anhieb	56	NOUN
 Schaltkreise	56	NOUN	Schaltkreis
-Motte	56	NOUN
+Motte	87	NOUN
 sortieren	56	NOUN,OTHER,VERB
 Femininum	56	NOUN
 Benzol	56	NOUN
@@ -26861,7 +26850,6 @@ biographische	56	OTHER
 magisch	56	ADJECTIVE,OTHER
 relationalen	56	OTHER
 debütierte	56	OTHER
-Rolls	56	NOUN
 Lutetium	56	NOUN
 Coltrane	56	NOUN
 vernetzte	56	OTHER
@@ -26884,7 +26872,6 @@ Kunsthaus	56	NOUN
 auseinandersetzt	56	OTHER
 Finn	56	NOUN,OTHER
 Südsee	56	NOUN
-det	56	OTHER
 Feuchtgebiete	56	NOUN	Feuchtgebiet
 lindern	56	VERB
 Verlegers	56	NOUN	Verleger
@@ -26966,7 +26953,7 @@ Krankheitserregern	55	NOUN	Krankheitserreger
 Rice	55	NOUN
 coli	55	OTHER
 Kinderbuch	55	NOUN
-Lane	55	NOUN
+Lane	125	NOUN
 Alphateilchen	55	NOUN
 Wasserstoffs	55	NOUN	Wasserstoff
 Californium	55	NOUN
@@ -28442,7 +28429,6 @@ Senate	52	NOUN	Senat
 Zusammenkünfte	52	NOUN	Zusammenkunft
 Kulturhaus	52	NOUN
 darstellenden	52	OTHER
-def	52	OTHER
 abgegebene	52	OTHER
 Mammographie	52	NOUN
 Sensitivität	52	NOUN
@@ -29109,7 +29095,7 @@ Face	50	NOUN,OTHER
 Eye	50	NOUN,OTHER
 aussichtslos	50	ADJECTIVE,OTHER
 Parteiprogramm	50	NOUN
-hoben	50	VERB
+hoben	61	VERB
 auszuweiten	50	VERB
 regelrechte	50	OTHER
 Umbauen	143	NOUN,VERB	Umbau
@@ -29372,7 +29358,6 @@ NADH	50	NOUN
 Taylors	50	NOUN	Taylor
 Protection	50	NOUN
 Palmer	50	NOUN
-gun	50	NOUN,OTHER
 Joseon	50	NOUN
 Dschingis	50	NOUN
 Eisberg	50	NOUN
@@ -30295,7 +30280,6 @@ Weyl	48	NOUN
 ahd	48	OTHER
 Auszüge	48	NOUN	Auszug
 Gorzów	48	NOUN
-lb	48	NOUN,OTHER
 konvertierten	48	VERB,OTHER
 Zivilverwaltung	48	NOUN
 Wochentage	48	NOUN	Wochentag
@@ -31078,7 +31062,7 @@ Intifada	46	NOUN
 überdauern	46	VERB
 Auerstedt	46	NOUN
 Zeugnissen	46	NOUN	Zeugnisse
-fass	138	NOUN,VERB	fassen
+fass	826	NOUN,VERB	fassen
 verbal	46	ADJECTIVE,OTHER
 vorletzte	46	ADJECTIVE,OTHER
 aufrechten	46	OTHER
@@ -31219,13 +31203,12 @@ Johns	46	NOUN	John
 Anhöhen	46	NOUN	Anhöhe
 bescherte	46	OTHER
 CIC	46	NOUN
-schob	46	OTHER
+schob	156	OTHER
 Gemeindeebene	46	NOUN
 Cosima	46	NOUN
 Rechtsanwälte	46	NOUN	Rechtsanwalt
 einhäusig	46	ADJECTIVE,OTHER
 Samenanlagen	46	NOUN	Samenanlage
-ze	46	NOUN,OTHER
 zweihäusig	46	OTHER
 Emulatoren	46	NOUN	Emulator
 assoziiertes	46	OTHER
@@ -32104,7 +32087,7 @@ Düngung	44	NOUN
 Laboratories	44	NOUN
 gezündet	44	OTHER
 Spargel	44	NOUN
-zweitem	44	OTHER
+zweitem	139	OTHER
 gerühmt	44	OTHER
 Chatten	2500	NOUN,VERB
 strengere	44	OTHER
@@ -32504,7 +32487,7 @@ kausale	43	OTHER
 gewaschen	43	VERB,ADJECTIVE
 parlement	43	NOUN,OTHER
 Ueber	43	NOUN
-häufigeren	43	OTHER
+häufigeren	51	OTHER
 Disease	43	NOUN,OTHER
 Kleinkinder	43	NOUN	Kleinkind
 basischen	43	OTHER
@@ -32544,7 +32527,7 @@ Benedict	43	NOUN
 Steinwerkzeuge	43	NOUN
 Grabkammer	43	NOUN
 prähistorische	43	OTHER
-Geschichts	43	NOUN
+Geschichts	93	NOUN
 Archivierung	43	NOUN
 Steifigkeit	43	NOUN
 Silbenschrift	43	NOUN
@@ -32797,7 +32780,7 @@ Düne	43	NOUN
 katholisches	43	OTHER
 touristischer	43	OTHER
 Herd	43	NOUN
-Karo	43	NOUN
+Karo	76	NOUN
 Spielkarten	43	NOUN	Spielkarte
 Rule	43	NOUN,OTHER
 redet	43	OTHER
@@ -33071,7 +33054,7 @@ Geldgeber	42	NOUN
 Cary	42	NOUN
 propagandistische	42	OTHER
 Flop	42	NOUN
-größtem	42	OTHER
+größtem	71	OTHER
 Täuschungen	42	NOUN	Täuschung
 Perkins	42	NOUN
 Production	42	NOUN,OTHER
@@ -33139,7 +33122,6 @@ gaußsche	42	NOUN,OTHER
 Haven	42	NOUN
 sterbende	42	OTHER
 Nordkaukasus	42	NOUN
-una	42	NOUN,OTHER
 Greatest	42	NOUN,OTHER
 Volumina	42	NOUN
 angemerkt	42	OTHER
@@ -33626,7 +33608,7 @@ Malakka	42	NOUN
 Pamuk	42	NOUN
 Electronica	42	NOUN
 Bulletin	42	NOUN
-sine	42	OTHER
+sine	2285	OTHER
 Vogelschutzgebiet	42	NOUN
 Arunachal	42	NOUN
 Please	42	NOUN
@@ -34038,7 +34020,7 @@ Zusammenbruchs	41	NOUN	Zusammenbruch
 Versuchspersonen	41	NOUN	Versuchsperson
 Berührungen	41	NOUN	Berührung
 Wikingern	41	NOUN	Wikinger
-Seife	41	NOUN
+Seife	67	NOUN
 Kopfbahnhof	41	NOUN
 IB	41	NOUN,OTHER
 Lokalbahn	41	NOUN
@@ -34176,7 +34158,7 @@ Entenvögel	41	NOUN
 NF	41	NOUN,OTHER
 Plantagenet	41	NOUN
 poetischer	41	OTHER
-Jaguar	41	NOUN
+Jaguar	122	NOUN
 Wohnplatz	41	NOUN
 Endangered	41	NOUN,OTHER
 Europaparlament	41	NOUN
@@ -34404,7 +34386,7 @@ Verfügungsgewalt	40	NOUN
 Enteignungen	40	NOUN	Enteignung
 Kriegsjahre	40	NOUN	Kriegsjahr
 Dauerhaftigkeit	40	NOUN
-Falk	40	NOUN
+Falk	64	NOUN
 Manifestation	40	NOUN
 Langeweile	40	NOUN
 Nirwana	40	NOUN
@@ -34800,7 +34782,6 @@ Druckluft	40	NOUN
 Gala	40	NOUN
 Taxons	40	NOUN	Taxon
 Westindischen	40	NOUN,OTHER	Westindische
-vie	40	OTHER
 Grundfarben	40	NOUN	Grundfarbe
 Fit	40	NOUN,OTHER
 Naturstein	40	NOUN
@@ -35514,7 +35495,6 @@ Plastizität	39	NOUN
 Plautdietsch	39	NOUN
 Grunge	39	NOUN
 Wälle	39	NOUN	Wall
-kan	39	NOUN,OTHER
 ausschließlichen	39	OTHER
 Nullmeridian	39	NOUN
 schweizerdeutschen	39	NOUN,OTHER	Schweizerdeutsch
@@ -35923,7 +35903,6 @@ Saargebiet	38	NOUN
 verfassungsmäßigen	38	OTHER
 Rechen	38	NOUN
 Werktag	38	NOUN
-tum	38	OTHER
 alljährlichen	38	OTHER
 Patenten	38	NOUN	Patent
 Carta	38	NOUN
@@ -35994,7 +35973,6 @@ vonnöten	38	ADJECTIVE,OTHER
 Westschweiz	38	NOUN
 Bombardier	38	NOUN
 WASG	38	NOUN
-well	38	NOUN,OTHER
 Brailleschrift	38	NOUN
 gemeinte	38	OTHER
 Wasserhaushalt	38	NOUN
@@ -36521,7 +36499,7 @@ elastisch	37	ADJECTIVE,OTHER
 empfingen	37	VERB
 Bogenschützen	37	NOUN	Bogenschütze
 Kraters	37	NOUN	Krater
-Rille	37	NOUN
+Rille	96	NOUN
 vorgetäuscht	37	OTHER
 Fluide	37	NOUN	Fluid
 unkontrollierte	37	OTHER
@@ -36700,7 +36678,6 @@ Hackman	37	NOUN
 Acetyl	37	NOUN
 Sauerteig	37	NOUN
 Pentium	37	NOUN
-ik	37	NOUN,OTHER
 angehende	37	OTHER
 Parusie	37	NOUN
 Elberfelder	37	NOUN
@@ -36967,7 +36944,7 @@ Quam	37	NOUN,OTHER
 Epilepsien	37	NOUN	Epilepsie
 Arbeitsstätten	37	NOUN	Arbeitsstätte
 angewandter	37	OTHER
-gebannt	37	OTHER
+gebannt	120	OTHER
 eisfrei	37	ADJECTIVE,OTHER
 Satellite	37	NOUN
 Genotyp	37	NOUN
@@ -37444,7 +37421,7 @@ Regionalsprachen	36	NOUN	Regionalsprache
 personenbezogene	36	OTHER
 études	36	NOUN,OTHER
 Magritte	36	NOUN
-vu	36	OTHER
+vu	160	OTHER
 montenegrinischen	36	NOUN,OTHER	Montenegrinisch
 štokavischen	36	NOUN,OTHER	štokavisch
 Gesamtstaates	36	NOUN
@@ -37652,7 +37629,7 @@ QCD	36	NOUN
 Gesichtern	36	NOUN	Gesicht
 Vergesellschaftung	36	NOUN
 Entwurfs	36	NOUN	Entwurf
-russischem	36	OTHER
+russischem	40	OTHER
 Gesamtkunstwerk	36	NOUN
 Untertauchen	36	NOUN,OTHER
 Shirts	36	NOUN	Shirt
@@ -37886,7 +37863,7 @@ Direkteinspritzung	36	NOUN
 fraktionierte	35	OTHER
 Begierde	35	NOUN
 Russells	35	NOUN	Russell
-beidem	35	OTHER
+beidem	158	OTHER
 Juliette	35	NOUN
 Selznick	35	NOUN
 selig	35	ADJECTIVE,OTHER
@@ -37898,7 +37875,7 @@ brutaler	35	OTHER
 schöpfte	35	OTHER
 schuldigen	86	NOUN,ADJECTIVE,OTHER	schuldig
 passiver	35	OTHER
-küssen	35	NOUN,VERB	Kuss
+küssen	61	NOUN,VERB	Kuss
 Leigh	35	NOUN
 Gestalter	35	NOUN
 Rohrbach	35	NOUN
@@ -38002,7 +37979,7 @@ Grundstimmung	35	NOUN
 Petronius	35	NOUN
 elitären	35	OTHER
 Einbildungskraft	35	NOUN
-gesteht	35	OTHER
+gesteht	112	OTHER
 Dunst	35	NOUN
 Festnahmen	35	NOUN	Festnahme
 Siedlungskern	35	NOUN
@@ -38414,7 +38391,7 @@ kommentieren	35	VERB
 Laon	35	NOUN
 Schlitz	35	NOUN
 Plastic	35	NOUN
-og	35	OTHER
+og	75	OTHER
 Pendels	35	NOUN	Pendel
 regelrechter	35	OTHER
 Wassermangel	35	NOUN
@@ -39756,7 +39733,7 @@ Weiterleben	33	NOUN,VERB,OTHER
 Clique	33	NOUN
 Zossen	33	NOUN
 diktierte	33	OTHER
-letztem	33	OTHER
+letztem	89	OTHER
 ernährte	33	OTHER
 berberischen	33	NOUN,OTHER	Berberisch
 Folterungen	33	NOUN	Folterung
@@ -39959,7 +39936,7 @@ Gibbons	33	NOUN	Gibbon
 Benedetto	33	NOUN
 heiter	33	ADJECTIVE,OTHER
 Gesellschaftsstruktur	33	NOUN
-vielem	33	OTHER
+vielem	88	OTHER
 Kampfpanzer	33	NOUN
 Dokumentationszentrum	33	NOUN
 Ballons	33	NOUN	Ballon
@@ -39980,7 +39957,7 @@ intensives	33	OTHER
 genuin	33	ADJECTIVE,OTHER
 Nike	33	NOUN
 Goodyear	33	NOUN
-versendet	33	OTHER
+versendet	151	OTHER
 Crick	33	NOUN
 Szenerie	33	NOUN
 hinüber	33	OTHER
@@ -40577,7 +40554,7 @@ gemäßigter	32	OTHER
 Chase	32	NOUN
 Friedensbedingungen	32	NOUN
 Treueid	32	NOUN
-rühren	32	VERB
+rühren	57	VERB
 ärmere	32	OTHER
 Abenden	32	NOUN	Abend
 mitgetragen	32	VERB
@@ -40687,7 +40664,7 @@ Hellblau	32	NOUN,OTHER
 NEOS	32	NOUN
 Fabrikanten	32	NOUN	Fabrikant
 vergoldet	32	ADJECTIVE,OTHER
-ehemaligem	32	OTHER
+ehemaligem	60	OTHER
 erschütterten	32	VERB,OTHER
 Plot	32	NOUN
 vollbracht	32	OTHER
@@ -40950,7 +40927,7 @@ Sporthallen	32	NOUN	Sporthalle
 Nachkommenschaft	32	NOUN
 narrativen	32	NOUN,OTHER	Narrativ
 Kyros	32	NOUN
-modernem	32	OTHER
+modernem	42	OTHER
 gestalteter	32	OTHER
 Inselkette	32	NOUN
 Demo	32	NOUN
@@ -40976,7 +40953,6 @@ Faktorisierung	32	NOUN
 attestierte	32	OTHER
 tauglich	32	ADJECTIVE,OTHER
 Verkabelung	32	NOUN
-ses	32	NOUN,OTHER
 schmückt	32	OTHER
 Lehrauftrag	32	NOUN
 Protestant	32	NOUN
@@ -41326,7 +41302,7 @@ privatrechtliche	32	OTHER
 Haitis	32	NOUN	
 selbständiges	32	OTHER
 Potenzierung	32	NOUN
-Reime	32	NOUN	Reim
+Reime	52	NOUN	Reim
 Vortrags	32	NOUN	Vortrag
 Übereignung	32	NOUN
 Barmen	32	NOUN
@@ -42073,7 +42049,7 @@ Schnecke	31	NOUN
 Metaphase	31	NOUN
 Ribonukleinsäure	31	NOUN
 Crossing	31	NOUN
-weitet	31	OTHER
+weitet	103	OTHER
 Graves	31	NOUN
 Parish	31	NOUN
 auffindbar	31	ADJECTIVE,OTHER
@@ -42356,7 +42332,6 @@ Messana	31	NOUN
 Ramkhamhaeng	31	NOUN
 Ang	30	NOUN,OTHER
 ausgeschlossenen	30	OTHER
-aut	30	NOUN,OTHER
 hinreichender	30	OTHER
 Leftrightarrow	30	NOUN,OTHER
 herzuleiten	30	VERB
@@ -42426,7 +42401,6 @@ Umbrüchen	30	NOUN	Umbruch
 Privilegierung	30	NOUN
 Sozialgeschichte	30	NOUN
 altenglisch	30	ADJECTIVE,OTHER
-nit	30	OTHER
 Politologe	30	NOUN
 entlehnten	30	VERB,OTHER
 Marian	30	NOUN
@@ -43077,7 +43051,7 @@ Nimwegen	30	NOUN
 Fernbahnhof	30	NOUN
 Trockenzeiten	30	NOUN	Trockenzeit
 Schärfentiefe	30	NOUN
-Aktoren	30	NOUN	Aktor
+Aktoren	35	NOUN	Aktor
 Poststraße	30	NOUN
 Tradierung	30	NOUN
 Harlow	30	NOUN
@@ -43481,7 +43455,7 @@ Datenlage	29	NOUN
 Lesens	29	NOUN
 Dorset	29	NOUN
 Guernica	29	NOUN
-weiteten	29	VERB,OTHER
+weiteten	98	VERB,OTHER
 Gesichtszüge	29	NOUN
 einsam	29	ADJECTIVE,OTHER
 Dalton	29	NOUN
@@ -43563,7 +43537,7 @@ fortsetzten	29	VERB
 Hidschra	29	NOUN
 Strawinsky	29	NOUN
 unwissenschaftlich	29	ADJECTIVE,OTHER
-rar	29	ADJECTIVE,OTHER
+rar	63	ADJECTIVE,OTHER
 Demut	29	NOUN
 Verführung	29	NOUN
 Aleister	29	NOUN
@@ -43927,7 +43901,6 @@ Hauptgott	29	NOUN
 Autonomiestatut	29	NOUN
 Wohneinheiten	29	NOUN
 tendierte	29	OTHER
-Week	29	NOUN
 Cafe	29	NOUN
 ganzheitliche	29	OTHER
 grammatikalischen	29	OTHER
@@ -44290,7 +44263,7 @@ Dienstherrn	29	NOUN	Dienstherr
 Gewässernamen	29	NOUN
 absehen	29	NOUN,OTHER,VERB
 statisches	29	OTHER
-damaligem	29	OTHER
+damaligem	35	OTHER
 überdecken	29	VERB
 Hoffman	29	NOUN
 Medwedew	29	NOUN
@@ -44689,7 +44662,7 @@ Arbeitsverhältnisses	28	NOUN	Arbeitsverhältnisse
 Bundesarbeitsgericht	28	NOUN
 Typisierung	28	NOUN
 entgegenstehen	28	VERB
-lauteten	28	VERB
+lauteten	34	VERB
 XXI	28	NOUN
 Octavia	28	NOUN
 akzeptable	28	OTHER
@@ -45030,7 +45003,7 @@ Erdöls	28	NOUN	Erdöl
 Weste	28	NOUN
 Hitachi	28	NOUN
 Cebit	28	NOUN
-frühem	28	OTHER
+frühem	55	OTHER
 Immanenz	28	NOUN
 Seligkeit	28	NOUN
 Geschichtsbücher	28	NOUN
@@ -45108,7 +45081,7 @@ Weißwein	28	NOUN
 Frösche	28	NOUN	Frosch
 versinken	28	VERB
 näherer	28	OTHER
-dreien	28	OTHER
+dreien	30	OTHER
 Entwicklungsstadien	28	NOUN
 Südbahnhof	28	NOUN
 ausdehnt	28	OTHER
@@ -45157,7 +45130,7 @@ Ausgleichsmandate	28	NOUN
 verstießen	28	VERB
 drückten	28	VERB
 Teilnehmerzahl	28	NOUN
-Ense	28	NOUN
+Ense	212	NOUN
 Grabrede	28	NOUN
 Herzkrankheit	28	NOUN
 Boat	28	NOUN,OTHER
@@ -45628,7 +45601,6 @@ Borgia	28	NOUN
 polnischsprachige	28	OTHER
 Projektil	28	NOUN
 Realunion	28	NOUN
-coll	28	NOUN,OTHER
 Volkstum	28	NOUN
 Poulenc	28	NOUN
 Infraschall	28	NOUN
@@ -45820,7 +45792,6 @@ Syria	27	NOUN
 Nobilität	27	NOUN
 Flavier	27	NOUN
 verlinkten	27	VERB,OTHER
-feet	27	NOUN,OTHER
 Neudefinition	27	NOUN
 manchem	27	OTHER
 Instinkt	27	NOUN
@@ -46133,7 +46104,7 @@ Toll	2500	NOUN,OTHER
 Rechtskraft	27	NOUN
 fürchtet	27	OTHER
 Passivseite	27	NOUN
-Hilfs	27	NOUN
+Hilfs	53	NOUN
 Fenchel	27	NOUN
 abzutrennen	27	VERB
 CoV	27	NOUN
@@ -46323,7 +46294,7 @@ alteingesessene	27	OTHER
 Bundesgesetzblatt	27	NOUN
 Verhaltensforschung	27	NOUN
 verwirren	27	VERB
-griechischem	27	OTHER
+griechischem	31	OTHER
 Jiménez	27	NOUN
 korrupt	27	ADJECTIVE,OTHER
 Inkunabeln	27	NOUN
@@ -47226,7 +47197,7 @@ Platzhalter	26	NOUN
 verfasster	26	OTHER
 erdgeschichtlichen	26	OTHER
 Zittern	26	NOUN,VERB,OTHER
-Armes	26	NOUN,OTHER	Arm
+Armes	48	NOUN,OTHER	Arm
 eingenommene	26	OTHER
 Vischer	26	NOUN
 durchsichtige	26	OTHER
@@ -48187,7 +48158,6 @@ nepalesischen	26	OTHER
 Manzarek	26	NOUN
 Neuhardenberg	26	NOUN
 Deltas	26	NOUN	Delta
-mun	26	NOUN,OTHER
 Suetonius	26	NOUN
 Uroš	26	NOUN
 Mazedonier	26	NOUN
@@ -49287,7 +49257,6 @@ Kammerdiener	25	NOUN
 Peers	25	NOUN	Peer
 Spionageabwehr	25	NOUN
 Schriftsystemen	25	NOUN	Schriftsystem
-ons	25	NOUN,OTHER
 Weißeritz	25	NOUN
 humiden	25	OTHER
 Staatstheaters	25	NOUN	Staatstheater
@@ -49363,7 +49332,6 @@ Schimpfwort	25	NOUN
 esoterisch	25	ADJECTIVE,OTHER
 Läuterung	25	NOUN
 einflossen	25	VERB
-Magia	25	NOUN,OTHER
 Weltsprache	25	NOUN
 Endmoräne	25	NOUN
 Speere	25	NOUN	Speer
@@ -49451,7 +49419,7 @@ Radaranlagen	25	NOUN
 IPS	25	NOUN,OTHER
 streift	25	OTHER
 Sonderschule	25	NOUN
-steten	25	OTHER
+steten	61	OTHER
 Brunnens	25	NOUN	Brunnen
 Podiebrad	25	NOUN
 eigenwilligen	25	OTHER
@@ -49896,7 +49864,6 @@ belästigt	24	OTHER
 Filmmusiken	24	NOUN	Filmmusik
 wirkungsvolle	24	OTHER
 Barthes	24	NOUN
-mot	24	NOUN,OTHER
 Grenzland	24	NOUN
 Anagramm	24	NOUN
 anspruchsvollere	24	OTHER
@@ -50238,7 +50205,6 @@ eingelegte	24	OTHER
 Einsatzbereiche	24	NOUN	Einsatzbereich
 Akustikkoppler	24	NOUN
 Telefonleitung	24	NOUN
-ue	24	NOUN,OTHER
 gekürzten	24	OTHER
 Observer	24	NOUN
 Carola	24	NOUN
@@ -51102,7 +51068,6 @@ Göschen	24	NOUN
 Calderón	24	NOUN
 Omer	24	NOUN
 ZH	24	NOUN,OTHER
-Wet	24	NOUN,OTHER
 Fremdbestimmung	24	NOUN
 Schaltmonat	24	NOUN
 verwaiste	24	OTHER
@@ -51552,7 +51517,7 @@ unbewohnbar	23	ADJECTIVE,OTHER
 Bourse	23	NOUN
 Beringstraße	23	NOUN
 bevorstand	23	OTHER
-ursprünglichsten	23	OTHER
+ursprünglichsten	29	OTHER
 Vollender	23	NOUN
 Erbringung	23	NOUN
 AGB	23	NOUN
@@ -52439,7 +52404,7 @@ Mastdarm	23	NOUN
 zweigte	23	OTHER
 überflüssigen	23	OTHER
 erinnere	23	OTHER
-ganzem	23	NOUN,OTHER
+ganzem	27	NOUN,OTHER
 manichäischen	23	OTHER
 häretisch	23	ADJECTIVE,OTHER
 Oetinger	23	NOUN
@@ -52527,7 +52492,7 @@ TAS	23	NOUN,OTHER
 überwogen	23	VERB
 Terentius	23	NOUN
 sprachwissenschaftlich	23	ADJECTIVE,OTHER
-katholischem	23	OTHER
+katholischem	37	OTHER
 Anwälten	23	NOUN	Anwalt
 erschüttern	23	VERB
 enormes	23	OTHER
@@ -52818,7 +52783,7 @@ LGBT	23	NOUN
 kBq	23	OTHER
 Kopplungskonstante	23	NOUN
 Lek	23	NOUN
-Laube	23	NOUN
+Laube	32	NOUN
 Wallraf	23	NOUN
 markanteste	23	OTHER
 Entry	23	NOUN,OTHER
@@ -52975,7 +52940,6 @@ Schwierigkeitsgrad	23	NOUN
 Janusz	23	NOUN
 Steinigung	23	NOUN
 Lucasfilm	23	NOUN
-ger	23	NOUN,OTHER
 Schatzkanzler	23	NOUN
 RSI	23	NOUN
 Coruña	23	NOUN
@@ -53820,7 +53784,6 @@ Abendstunden	22	NOUN
 Härtebereich	22	NOUN
 qualifizierter	22	OTHER
 Arbeitslosenquoten	22	NOUN	Arbeitslosenquote
-ser	22	NOUN,OTHER
 BMVg	22	NOUN
 Amtsgerichte	22	NOUN	Amtsgericht
 Corte	22	NOUN
@@ -53936,7 +53899,7 @@ Adonis	22	NOUN
 Massengräbern	22	NOUN	Massengrab
 verallgemeinernd	22	OTHER
 Überalterung	22	NOUN
-späterem	22	OTHER
+späterem	39	OTHER
 Levels	22	NOUN	Level
 Diebe	22	NOUN	Dieb
 BAFTA	22	NOUN
@@ -54404,7 +54367,7 @@ prozentige	22	OTHER
 Zöllner	22	NOUN
 Anhängsel	22	NOUN
 berittenen	22	OTHER
-gewesenen	22	OTHER
+gewesenen	28	OTHER
 tbinom	22	OTHER
 regulierte	22	OTHER
 symptomatisch	22	ADJECTIVE,OTHER
@@ -54421,7 +54384,6 @@ Vokabel	22	NOUN
 Himmelreich	22	NOUN
 Siliciums	22	NOUN	Silicium
 verschobene	22	OTHER
-jur	22	NOUN,OTHER
 Unterausschuss	22	NOUN
 Bundestagspräsident	22	NOUN
 beugte	22	OTHER
@@ -54986,7 +54948,7 @@ lästig	21	ADJECTIVE,OTHER
 Publications	21	NOUN
 Sonderheft	21	NOUN
 darzulegen	21	VERB
-stete	21	OTHER
+stete	31	OTHER
 Aki	21	NOUN,OTHER
 reduziertes	21	OTHER
 Fetische	21	NOUN	Fetisch
@@ -55751,7 +55713,7 @@ quartäre	21	NOUN,OTHER	Quartär
 Handelsware	21	NOUN
 Kurische	21	NOUN,OTHER
 Südwestfrankreich	21	NOUN
-gestehen	21	VERB
+gestehen	52	VERB
 abgebrochene	21	OTHER
 Kunstobjekte	21	NOUN	Kunstobjekt
 beliebigem	21	OTHER
@@ -56006,7 +55968,6 @@ Stadtraum	21	NOUN
 Miet	21	NOUN
 Kettler	21	NOUN
 Buschmann	21	NOUN
-Mahn	21	NOUN,VERB	mahnen
 Doppeldecker	21	NOUN
 brauen	21	NOUN,OTHER,VERB
 Muttergesellschaft	21	NOUN
@@ -56051,7 +56012,7 @@ ausgelobt	21	OTHER
 umstrittenes	21	OTHER
 Gesamtgröße	21	NOUN
 Supraleitern	21	NOUN	Supraleiter
-ey	1000	NOUN,OTHER
+ey	1306	NOUN,OTHER
 Startups	21	NOUN	Startup
 gelernten	21	OTHER
 Berufsverkehr	21	NOUN
@@ -56122,7 +56083,7 @@ Mittelgebirgsschwelle	21	NOUN
 Mettmanner	21	NOUN
 Kapuziner	21	NOUN
 Messestadt	21	NOUN
-bekanntem	21	OTHER
+bekanntem	31	OTHER
 Boll	21	NOUN
 Meetings	21	NOUN	Meeting
 liquide	21	NOUN,ADJECTIVE,OTHER	Liquid
@@ -56224,7 +56185,7 @@ Rankings	21	NOUN	Ranking
 Rotfuchs	21	NOUN
 leftarrow	21	OTHER
 Wiesel	21	NOUN
-Weh	21	NOUN,OTHER
+Weh	51	NOUN,OTHER
 Encyclopædia	21	NOUN
 Gorgias	21	NOUN
 krankhaften	21	OTHER
@@ -56319,7 +56280,7 @@ Torhüter	21	NOUN
 Grenzschicht	21	NOUN
 Bergrücken	21	NOUN
 Flörsheimer	21	NOUN
-Nea	21	NOUN
+Nea	59	NOUN
 überführte	21	OTHER
 Gehörknöchelchen	21	NOUN
 farbiges	21	OTHER
@@ -56630,7 +56591,7 @@ Grüningen	21	NOUN
 Pesaro	21	NOUN
 Reichsburg	21	NOUN
 Sondershäuser	21	NOUN
-Steh	21	NOUN,VERB,OTHER
+Steh	29	NOUN,VERB,OTHER
 Protisten	21	NOUN
 Delikten	21	NOUN	Delikt
 Smyth	21	NOUN
@@ -56678,7 +56639,7 @@ Serienreife	21	NOUN
 Bergsteigern	21	NOUN	Bergsteiger
 Saisonbeginn	21	NOUN
 ertränkt	21	OTHER
-gestimmten	21	OTHER
+gestimmten	47	OTHER
 Langenberg	21	NOUN
 Bernkastel	21	NOUN
 Rémy	21	NOUN
@@ -56792,7 +56753,7 @@ Godwinson	21	NOUN
 Skyros	21	NOUN
 Armillarsphäre	21	NOUN
 iTAN	21	OTHER
-Anstand	21	NOUN,OTHER
+Anstand	23	NOUN,OTHER
 Amazone	21	NOUN
 Sommerhaus	21	NOUN
 Diagenese	21	NOUN
@@ -56978,7 +56939,6 @@ Schlafkrankheit	20	NOUN
 Haltbarmachung	20	NOUN
 Energiestoffwechsel	20	NOUN
 Hämoglobins	20	NOUN	Hämoglobin
-Moo	20	NOUN
 herbeigeführten	20	OTHER
 Untersuchungsergebnisse	20	NOUN
 Landesgericht	20	NOUN
@@ -57006,7 +56966,7 @@ Liebschaften	20	NOUN	Liebschaft
 versperren	20	VERB
 errungenen	20	OTHER
 gnadenlos	20	ADJECTIVE,OTHER
-rührte	20	OTHER
+rührte	107	OTHER
 verziehen	20	VERB
 Magni	20	NOUN
 Peripatetiker	20	NOUN
@@ -57196,7 +57156,7 @@ iger	20	OTHER
 Leitspruch	20	NOUN
 kontaktierte	20	OTHER
 vorträgt	20	OTHER
-sogenanntem	20	OTHER
+sogenanntem	58	OTHER
 Rienzi	20	NOUN
 Gewalttätigkeit	20	NOUN
 Engelhardt	20	NOUN
@@ -57239,7 +57199,7 @@ Führerstand	20	NOUN
 verliebten	20	VERB,OTHER
 Literaturwissenschaftlerin	20	NOUN
 Nikotin	20	NOUN
-bemannt	20	ADJECTIVE,OTHER
+bemannt	129	ADJECTIVE,OTHER
 zurückzubringen	20	VERB
 beachtenswert	20	ADJECTIVE,OTHER
 Hitzeschild	20	NOUN
@@ -57409,7 +57369,6 @@ Siedepunktes	20	NOUN	Siedepunkt
 Resublimation	20	NOUN
 vermieten	20	VERB
 Literale	20	NOUN,OTHER
-Ends	20	NOUN,OTHER
 Rechnerarchitektur	20	NOUN
 Diskretisierung	20	NOUN
 Anschaffungskosten	20	NOUN
@@ -57619,7 +57578,7 @@ Stoffwechselweg	20	NOUN
 Proteasen	20	NOUN	Protease
 einsetzbaren	20	OTHER
 Baskenlandes	20	NOUN
-spanischem	20	OTHER
+spanischem	22	OTHER
 Thunfisch	20	NOUN
 Mantels	20	NOUN	Mantel
 anhingen	20	VERB
@@ -57818,7 +57777,6 @@ sprichwörtlichen	20	OTHER
 Hainbuchen	20	NOUN	Hainbuche
 jungsteinzeitlichen	20	OTHER
 Paläo	20	NOUN,OTHER
-Mas	20	NOUN,OTHER
 mitteleuropäischer	20	OTHER
 Horns	20	NOUN	Horn
 Mundhöhle	20	NOUN
@@ -57887,7 +57845,7 @@ flüchtenden	20	OTHER
 Haupttypen	20	NOUN
 neunter	20	OTHER
 Wanderprediger	20	NOUN
-Heiligem	20	NOUN,OTHER
+Heiligem	37	NOUN,OTHER
 Auferweckung	20	NOUN
 zusammenfanden	20	VERB
 eucharistischen	20	OTHER
@@ -58022,7 +57980,7 @@ Erin	20	NOUN
 Militärarzt	20	NOUN
 entluden	20	VERB
 gesamteuropäischen	20	OTHER
-wessen	90	OTHER
+wessen	167	OTHER
 Bethlen	20	NOUN
 Erstattung	20	NOUN
 besorgten	20	VERB,OTHER
@@ -58521,7 +58479,7 @@ Hornmoose	20	NOUN
 Lebermoosen	20	NOUN	Lebermoose
 Dualzahl	20	NOUN
 RalfR	20	NOUN
-git	20	NOUN,OTHER
+git	66	NOUN,OTHER
 Hauptspiegels	20	NOUN	Hauptspiegel
 Bundesratspräsident	20	NOUN
 WISTA	20	NOUN
@@ -58592,7 +58550,7 @@ ausbrechenden	20	OTHER
 clementia	20	NOUN,OTHER
 DphDdM	20	NOUN
 Rifle	20	NOUN
-gebührt	20	OTHER
+gebührt	32	OTHER
 Violinkonzert	20	NOUN
 Geschütz	20	NOUN
 gepachtet	20	OTHER
@@ -58693,7 +58651,7 @@ eindrucksvolles	20	OTHER
 Unerfahrenheit	20	NOUN
 Reservation	20	NOUN
 Mora	20	NOUN
-Maris	20	NOUN,OTHER
+Maris	35	NOUN,OTHER
 Lokalzeitung	20	NOUN
 Hallervorden	20	NOUN
 metallurgische	20	OTHER
@@ -58939,7 +58897,7 @@ Khieu	20	NOUN
 Samphan	20	NOUN
 Doesburg	20	NOUN
 Backsteinbauten	20	NOUN
-Marja	20	NOUN
+Marja	35	NOUN
 Heterosexualität	20	NOUN
 SunOS	20	NOUN
 Krippe	20	NOUN
@@ -59946,7 +59904,7 @@ Puy	19	NOUN
 mondänen	19	OTHER
 jesuitischen	19	OTHER
 Pascalschen	19	NOUN,OTHER
-gehn	19	OTHER
+gehn	51	OTHER
 Gebrechen	19	NOUN
 Asket	19	NOUN
 einstecken	19	VERB
@@ -60158,7 +60116,7 @@ Rohstoffpreise	19	NOUN
 modernistische	19	OTHER
 Kerntechnik	19	NOUN
 Frobenius	19	NOUN
-drittem	19	OTHER
+drittem	33	OTHER
 Interpretant	19	NOUN
 Fehlermeldungen	19	NOUN
 untergegangene	19	OTHER
@@ -60301,7 +60259,6 @@ Ackerbohne	19	NOUN
 Klüfte	19	NOUN
 Moldaus	19	NOUN
 Hainburg	19	NOUN
-vir	19	NOUN,OTHER
 zerstörerische	19	OTHER
 Engstellen	19	NOUN
 Untiefen	19	NOUN
@@ -60409,7 +60366,6 @@ Charity	19	NOUN
 herbeiführt	19	OTHER
 exponentielles	19	OTHER
 sicherste	19	OTHER
-ck	19	NOUN,OTHER
 subtilen	19	OTHER
 Versorgungsspannung	19	NOUN
 parasitäre	19	OTHER
@@ -60670,7 +60626,6 @@ Frosttage	19	NOUN
 Schaltsekunden	19	NOUN
 einsteinschen	19	NOUN,OTHER
 Antagonismus	19	NOUN
-Armed	19	NOUN
 Telecommunications	19	NOUN
 Gramont	19	NOUN
 Rhätische	19	NOUN
@@ -60789,7 +60744,7 @@ Empfangsantenne	19	NOUN
 erschießt	19	OTHER
 Hirntodes	19	NOUN
 Riesenast	19	NOUN
-Mau	19	NOUN
+Mau	143	NOUN
 Zertifikaten	19	NOUN
 Kanzleisprache	19	NOUN
 missachtete	19	OTHER
@@ -62343,7 +62298,7 @@ verfeinerten	18	VERB,OTHER
 phantastischer	18	OTHER
 richterlichen	18	OTHER
 Kantine	18	NOUN
-anhängig	18	ADJECTIVE,OTHER
+anhängig	23	ADJECTIVE,OTHER
 Castanea	18	NOUN
 Acetylcholin	18	NOUN
 Milchsaft	18	NOUN
@@ -62648,7 +62603,7 @@ Speicherprogrammierbare	18	NOUN,OTHER
 Zygmunt	18	NOUN
 Medienwissenschaftler	18	NOUN
 Werbewirtschaft	18	NOUN
-verpassen	18	VERB
+verpassen	21	VERB
 freut	18	OTHER
 Hauptzweig	18	NOUN
 Hurd	18	NOUN
@@ -62662,7 +62617,7 @@ Loschwitz	18	NOUN
 Kees	18	NOUN
 Helbig	18	NOUN
 Anlaufpunkt	18	NOUN
-Coop	18	NOUN
+Coop	34	NOUN
 parkähnlichen	18	OTHER
 Hanke	18	NOUN
 Fahrradverleihsystem	18	NOUN
@@ -63174,7 +63129,7 @@ Bebauungsdichte	18	NOUN
 dreigeschossigen	18	OTHER
 schweigend	18	OTHER
 Grachten	18	NOUN	Gracht
-gekannte	18	OTHER
+gekannte	38	OTHER
 zornig	18	ADJECTIVE,OTHER
 Qasim	18	NOUN
 Gegenstücke	18	NOUN	Gegenstück
@@ -63278,7 +63233,7 @@ Carré	18	NOUN
 Tenorsaxophon	18	NOUN
 Kestner	18	NOUN
 Hilton	18	NOUN
-him	18	OTHER
+him	64	OTHER
 Zeitmaß	18	NOUN
 Oort	18	NOUN
 Oortschen	18	NOUN	Oortsche
@@ -63484,7 +63439,7 @@ Sichtverbindung	18	NOUN
 Plagiat	18	NOUN
 Kinderpornografie	18	NOUN
 Suu	18	NOUN
-Tiden	18	NOUN	Tide
+Tiden	32	NOUN	Tide
 Datumsgrenze	18	NOUN
 Beherbergungsbetriebe	18	NOUN
 Axons	18	NOUN	Axon
@@ -63499,7 +63454,7 @@ Lofoten	18	NOUN
 Meade	18	NOUN
 Mitgliedsbeiträgen	18	NOUN	Mitgliedsbeitrag
 auferstehen	18	NOUN,OTHER,VERB
-seht	18	NOUN,OTHER
+seht	209	NOUN,OTHER
 Kinderrechte	18	NOUN
 Steinheimer	18	NOUN
 Greenbergs	18	NOUN	Greenberg
@@ -63569,7 +63524,6 @@ Harnleiter	18	NOUN
 Reflexionsgrad	18	NOUN
 Panamá	18	NOUN
 nvCJD	18	OTHER
-ner	18	OTHER
 Pip	18	NOUN
 vaginal	18	ADJECTIVE,OTHER
 quantenmechanischer	18	OTHER
@@ -63635,13 +63589,13 @@ sporadischen	18	OTHER
 Panamericana	18	NOUN
 Lamberg	18	NOUN
 vergänglichen	18	OTHER
-Shen	18	NOUN,OTHER
+Shen	29	NOUN,OTHER
 psychē	18	OTHER
 Tagfalter	18	NOUN
 Hundeartigen	18	NOUN,OTHER
 carotis	18	OTHER
 Friedrichsthal	18	NOUN
-siehst	18	OTHER
+siehst	21	OTHER
 chata	18	NOUN,OTHER
 Bonndorf	18	NOUN
 Nymphaea	18	NOUN
@@ -63976,7 +63930,7 @@ année	17	NOUN,OTHER
 Punier	17	NOUN
 Kristallstrukturen	17	NOUN
 Jugendsprache	17	NOUN
-Abteil	17	NOUN
+Abteil	59	NOUN
 Hausmeister	17	NOUN
 Kupferstichen	17	NOUN
 Aushub	17	NOUN
@@ -64145,7 +64099,7 @@ kontrollierbar	17	ADJECTIVE,OTHER
 Unmündigkeit	17	NOUN
 Würdigungen	17	NOUN
 Zwischenspiel	17	NOUN
-wichtigstem	17	OTHER
+wichtigstem	44	OTHER
 Enthusiasten	17	NOUN
 beflügelt	17	OTHER
 Computerhersteller	17	NOUN
@@ -64237,7 +64191,6 @@ Bloomberg	17	NOUN
 Jeu	17	NOUN,OTHER
 populärwissenschaftlicher	17	OTHER
 approximiert	17	OTHER
-Loo	17	NOUN
 Uhland	17	NOUN
 Salm	17	NOUN
 Nachruhm	17	NOUN
@@ -64948,7 +64901,7 @@ Feministin	17	NOUN
 Barbe	17	NOUN
 Alkoholkrankheit	17	NOUN
 traurigen	17	OTHER
-verwendetem	17	OTHER
+verwendetem	20	OTHER
 Negri	17	NOUN
 Vanadium	17	NOUN
 EFSA	17	NOUN
@@ -65229,7 +65182,7 @@ Volksetymologie	17	NOUN
 Goldschmiedekunst	17	NOUN
 Kunstgewerbemuseum	17	NOUN
 filigrane	17	OTHER
-verschiedenem	17	OTHER
+verschiedenem	93	OTHER
 Glaser	17	NOUN
 spielbare	17	OTHER
 einordnete	17	OTHER
@@ -65318,7 +65271,7 @@ Zugriffsrechte	17	NOUN
 ini	17	NOUN,OTHER
 Netzwerkprotokolle	17	NOUN
 HPFS	17	NOUN
-bestimmtem	17	OTHER
+bestimmtem	47	OTHER
 Désiré	17	NOUN
 Sukkulenten	17	NOUN,OTHER
 Diogo	17	NOUN
@@ -65443,7 +65396,7 @@ studia	17	OTHER
 Einzelsprache	17	NOUN
 Untermauerung	17	NOUN
 Évariste	17	NOUN
-jungem	17	OTHER
+jungem	30	OTHER
 Aufschlag	17	NOUN
 kunstgeschichtlichen	17	OTHER
 conditio	17	NOUN,OTHER
@@ -65487,7 +65440,7 @@ puncto	17	OTHER
 Anticodon	17	NOUN
 Eicheln	17	NOUN	Eichel
 Rhadamanthys	17	NOUN
-Lauge	17	NOUN
+Lauge	32	NOUN
 Ganztagsschule	17	NOUN
 Anglistik	17	NOUN
 außeruniversitären	17	OTHER
@@ -65597,7 +65550,7 @@ Wallburg	17	NOUN
 derben	17	OTHER
 Emirates	17	NOUN	Emirat
 Talstation	17	NOUN
-lateinischem	17	OTHER
+lateinischem	20	OTHER
 Industriehafen	17	NOUN
 Fluglärm	17	NOUN
 gelobten	17	OTHER
@@ -66472,7 +66425,6 @@ Ballträger	17	NOUN
 Linebacker	17	NOUN
 Verwertungsgesellschaft	17	NOUN
 Alif	17	NOUN
-Tov	17	NOUN
 Prüfling	17	NOUN
 Fränkel	17	NOUN
 Bezirksreform	17	NOUN
@@ -66999,7 +66951,7 @@ sprächen	16	VERB
 jeglichem	16	OTHER
 getriebene	16	OTHER
 zweistündigen	16	OTHER
-freuen	16	VERB
+freuen	30	VERB
 Gallienus	16	NOUN
 Lactantius	16	NOUN
 Lewin	16	NOUN
@@ -67105,7 +67057,7 @@ Singstimme	16	NOUN
 Gleichförmigkeit	16	NOUN
 Stickstoffverbindungen	16	NOUN
 kurzzeitiger	16	OTHER
-Caro	16	NOUN
+Caro	33	NOUN
 Chilesalpeter	16	NOUN
 Biotit	16	NOUN
 katalysierten	16	VERB,OTHER
@@ -67284,8 +67236,8 @@ Diözesanbischof	16	NOUN
 bewirbt	16	OTHER
 Ven	16	NOUN
 Generalsynode	16	NOUN
-Schurz	16	NOUN
-beißt	16	OTHER
+Schurz	31	NOUN
+beißt	54	OTHER
 angestiftet	16	OTHER
 stofflich	16	ADJECTIVE,OTHER
 mitgebrachte	16	OTHER
@@ -67304,7 +67256,7 @@ projektierte	16	OTHER
 Liebesgöttin	16	NOUN
 Nashörner	16	NOUN	Nashorn
 Sousa	16	NOUN
-Bai	16	NOUN
+Bai	55	NOUN
 aufsehenerregende	16	OTHER
 Weingüter	16	NOUN	Weingut
 geostationäre	16	OTHER
@@ -67745,7 +67697,7 @@ Autograph	16	NOUN
 hermeneutischen	16	OTHER
 beispielgebend	16	OTHER
 Päckchen	16	NOUN
-Tab	16	NOUN
+Tab	66	NOUN
 Falschmeldungen	16	NOUN	Falschmeldung
 unberechenbar	16	ADJECTIVE,OTHER
 Käfern	16	NOUN	Käfer
@@ -67796,7 +67748,6 @@ erachten	16	VERB
 eingeschlechtigen	16	OTHER
 Typusgattung	16	NOUN
 Voreinstellung	16	NOUN
-Fork	16	NOUN,OTHER
 Raspberry	16	NOUN,OTHER
 gleichmächtig	16	OTHER
 kontextfreie	16	OTHER
@@ -67858,7 +67809,7 @@ Lebensphasen	16	NOUN	Lebensphase
 fortdauernden	16	OTHER
 programmierbarer	16	OTHER
 Rutgers	16	NOUN
-zig	16	NOUN,OTHER
+zig	41	NOUN,OTHER
 Holzfäller	16	NOUN
 durchlebt	16	OTHER
 komödiantischen	16	OTHER
@@ -68095,8 +68046,8 @@ Cremer	16	NOUN
 anspielen	16	VERB
 anmen	16	OTHER
 Nachkriegsmoderne	16	NOUN
-chinesischem	16	OTHER
-neusten	16	OTHER
+chinesischem	18	OTHER
+neusten	40	OTHER
 neoklassizistische	16	OTHER
 spätromanische	16	OTHER
 Kokerei	16	NOUN
@@ -68771,7 +68722,7 @@ KiKA	16	NOUN
 PSV	16	NOUN
 Julija	16	NOUN
 Epistula	16	NOUN
-Laven	16	NOUN
+Laven	19	NOUN
 Sulcus	16	NOUN
 Gelegenheitsjobs	16	NOUN
 zuschauen	16	NOUN,OTHER,VERB
@@ -69211,7 +69162,7 @@ Museologie	16	NOUN
 Mei	16	NOUN,OTHER
 Amazonien	16	NOUN
 traditionsreichsten	16	OTHER
-Nerz	16	NOUN
+Nerz	20	NOUN
 verkennen	16	VERB
 Antennenträger	16	NOUN
 Altstadtkern	16	NOUN
@@ -69236,7 +69187,6 @@ Chajim	16	NOUN
 Umsiedler	16	NOUN
 Großkreise	16	NOUN	Großkreis
 missionierten	16	VERB
-Meet	16	NOUN,OTHER
 Destruction	16	NOUN,OTHER
 kumulative	16	OTHER
 BMBF	16	NOUN
@@ -69522,7 +69472,7 @@ Liegeplatz	16	NOUN
 Feldstecher	16	NOUN
 allemand	16	NOUN,OTHER
 Halloren	16	NOUN
-fill	16	OTHER
+fill	24	OTHER
 Tümpel	16	NOUN
 Volkskommissar	16	NOUN
 Augapfels	16	NOUN	Augapfel
@@ -69907,7 +69857,7 @@ Teamarbeit	15	NOUN
 provokativ	15	ADJECTIVE,OTHER
 Beier	15	NOUN
 Arbeitskämpfen	15	NOUN	Arbeitskampf
-gerungen	15	VERB
+gerungen	19	VERB
 Jugendschutz	15	NOUN
 Fachmagazin	15	NOUN
 synchronisierten	15	VERB,OTHER
@@ -69988,7 +69938,7 @@ Neuhumanismus	15	NOUN
 statute	15	NOUN,OTHER
 unfrei	15	ADJECTIVE,OTHER
 Formenlehre	15	NOUN
-älterem	15	OTHER
+älterem	24	OTHER
 Poste	1000	NOUN,VERB
 Amateurastronomen	15	NOUN
 Kryptoanalyse	15	NOUN
@@ -70356,7 +70306,7 @@ wiedergegründeten	15	OTHER
 Konquistador	15	NOUN
 Rosas	15	NOUN	Rosa
 Salpeterkrieg	15	NOUN
-gekannten	15	OTHER
+gekannten	31	OTHER
 libertären	15	OTHER
 País	15	NOUN,OTHER
 Comunista	15	NOUN
@@ -70384,7 +70334,6 @@ Präkambrium	15	NOUN
 Zellschicht	15	NOUN
 Ringelwürmern	15	NOUN	Ringelwürmer
 Spinnentieren	15	NOUN	Spinnentiere
-pri	15	NOUN,OTHER
 Augenbewegungen	15	NOUN
 Mantras	15	NOUN	Mantra
 Exorzismus	15	NOUN
@@ -70944,7 +70893,7 @@ Zeitabschnitten	15	NOUN	Zeitabschnitt
 Zwischenlager	15	NOUN
 Herrscherhäuser	15	NOUN	Herrscherhaus
 Blattgold	15	NOUN
-Anschnitt	15	NOUN
+Anschnitt	24	NOUN
 Fördermengen	15	NOUN	Fördermenge
 strahlenförmig	15	ADJECTIVE,OTHER
 Trichome	15	NOUN
@@ -71421,7 +71370,7 @@ Knife	15	NOUN
 Lehnübersetzungen	15	NOUN	Lehnübersetzung
 Monophthonge	15	NOUN
 mehrsilbigen	15	OTHER
-Otte	15	NOUN
+Otte	20	NOUN
 Satzteile	15	NOUN	Satzteil
 Basenpaarung	15	NOUN
 mRNAs	15	OTHER
@@ -71600,7 +71549,6 @@ Todesdatum	15	NOUN
 Parteiarbeit	15	NOUN
 Korallenbleiche	15	NOUN
 Soi	15	NOUN,OTHER
-iur	15	OTHER
 angehäuft	15	ADJECTIVE,OTHER
 Beckstein	15	NOUN
 Schaeffer	15	NOUN
@@ -72168,7 +72116,6 @@ Elbphilharmonie	15	NOUN
 Nordelbischen	15	NOUN,OTHER
 Fuhlsbüttel	15	NOUN
 Hansezeit	15	NOUN
-een	15	OTHER
 Landungsbrücken	15	NOUN	Landungsbrücke
 Wasserwegen	15	NOUN	Wasserweg
 Verkehrsmittelwahl	15	NOUN
@@ -72285,7 +72232,7 @@ Architekturmuseum	15	NOUN
 Rundfunkunion	15	NOUN
 Parkplätzen	15	NOUN	Parkplatz
 Wellenfront	15	NOUN
-hingeben	15	VERB
+hingeben	49	VERB
 Invisible	15	NOUN
 Massenpanik	15	NOUN
 Schleiermachers	15	NOUN	Schleiermacher
@@ -72666,7 +72613,6 @@ Synchronmaschinen	15	NOUN	Synchronmaschine
 Antriebsenergie	15	NOUN
 zoroastrischen	15	OTHER
 Auditor	15	NOUN
-Ant	15	NOUN
 verfremdete	15	OTHER
 Fußballplätze	15	NOUN	Fußballplatz
 Asam	15	NOUN
@@ -73089,7 +73035,7 @@ Kunstkammer	15	NOUN
 Vincke	15	NOUN
 Reithmann	15	NOUN
 Turnvater	15	NOUN
-Lehens	15	NOUN	Lehen
+Lehens	27	NOUN	Lehen
 Orseolo	15	NOUN
 Mieszkos	15	NOUN	Mieszko
 hinauszuzögern	15	VERB
@@ -73307,7 +73253,7 @@ Obleute	15	NOUN
 Bucharin	15	NOUN
 Ilmensee	15	NOUN
 Konitz	15	NOUN
-Karp	15	NOUN,OTHER
+Karp	76	NOUN,OTHER
 Klopstocks	15	NOUN	
 Wochenstunden	15	NOUN
 Teamchef	15	NOUN
@@ -73354,7 +73300,6 @@ Landesjugendring	15	NOUN
 Ujazd	15	NOUN
 Kramnik	15	NOUN
 Kasparows	15	NOUN	Kasparow
-Goth	15	NOUN,OTHER
 Udmurten	15	NOUN
 Kleefeld	15	NOUN
 Nicolais	15	NOUN	Nicolai
@@ -73628,7 +73573,7 @@ Marquess	14	NOUN
 Eton	14	NOUN
 ablehne	14	OTHER
 Whig	14	NOUN
-Ned	14	NOUN,OTHER
+Ned	59	NOUN,OTHER
 Frühmoderne	14	NOUN,OTHER
 Kalenderrechnung	14	NOUN
 abbildete	14	OTHER
@@ -73921,7 +73866,7 @@ entgegnet	14	OTHER
 ungeplant	14	ADJECTIVE,OTHER
 Composition	14	NOUN,OTHER
 hörende	14	OTHER
-ursprünglichem	14	OTHER
+ursprünglichem	20	OTHER
 betragsmäßig	14	OTHER
 Lähmungserscheinungen	14	NOUN
 Müsli	14	NOUN
@@ -74729,7 +74674,6 @@ Paget	14	NOUN
 IRS	14	NOUN
 Tumorgewebe	14	NOUN
 Stadiums	14	NOUN	Stadium
-fec	14	NOUN,OTHER
 Analoga	14	NOUN
 Cyanwasserstoff	14	NOUN
 Fruchtwand	14	NOUN
@@ -74813,7 +74757,7 @@ Corpora	14	NOUN
 lombardische	14	OTHER
 Scultetus	14	NOUN
 Röntgendiagnostik	14	NOUN
-offiziellem	14	OTHER
+offiziellem	18	OTHER
 Singing	14	NOUN,OTHER
 kompetenten	14	OTHER
 Lover	14	NOUN
@@ -74972,7 +74916,7 @@ Dressur	14	NOUN
 Absolvierung	14	NOUN
 Saefkow	14	NOUN
 Wirtschaftsgymnasium	14	NOUN
-Hana	14	NOUN
+Hana	43	NOUN
 Creator	14	NOUN,OTHER
 Sprachelemente	14	NOUN
 Assemblies	14	NOUN
@@ -75007,7 +74951,7 @@ Ikon	14	NOUN
 lösenden	14	OTHER
 innewohnende	14	OTHER
 vereinfachende	14	OTHER
-Ogden	14	NOUN
+Ogden	16	NOUN
 Duns	14	NOUN
 Unterprogrammen	14	NOUN	Unterprogramm
 Überraschungen	14	NOUN	Überraschung
@@ -75028,7 +74972,6 @@ Gleichanteil	14	NOUN
 Arbeitens	14	NOUN	Arbeit
 zulässiger	14	OTHER
 Erbsubstanz	14	NOUN
-har	14	NOUN,OTHER
 vervielfältigen	14	NOUN,OTHER,VERB
 Empfängerseite	14	NOUN
 algorithmischen	14	OTHER
@@ -75365,7 +75308,7 @@ Kantische	14	NOUN,OTHER
 abelschen	14	OTHER
 hydrolysiert	14	OTHER
 unbewegliche	14	OTHER
-gu	14	NOUN,OTHER
+gu	2589	NOUN,OTHER
 DRP	14	NOUN
 ABCD	14	NOUN
 wirkungsvoller	14	OTHER
@@ -76054,7 +75997,7 @@ Todesangst	14	NOUN
 spezifischere	14	OTHER
 Sauerstoffversorgung	14	NOUN
 Publikumspreis	14	NOUN
-Unterschieds	14	NOUN	Unterschied
+Unterschieds	18	NOUN	Unterschied
 aufgerufenen	14	OTHER
 Wahlkapitulation	14	NOUN
 Reichskleinodien	14	NOUN
@@ -76194,7 +76137,6 @@ Pepe	14	NOUN
 Arbeitserlaubnis	14	NOUN
 Percussion	14	NOUN
 talentierter	14	OTHER
-Hor	14	NOUN,OTHER
 Pons	14	NOUN,OTHER
 populistischen	14	OTHER
 innerparteilicher	14	OTHER
@@ -76410,7 +76352,7 @@ Desktops	14	NOUN	Desktop
 PLL	14	NOUN
 psychotischen	14	OTHER
 psychedelischen	14	OTHER
-Baz	14	NOUN
+Baz	55	NOUN
 Tobey	14	NOUN
 Sci	14	NOUN,OTHER
 Schadstoffgruppe	14	NOUN
@@ -76580,7 +76522,7 @@ Datenblättern	14	NOUN
 Monochromie	14	NOUN
 Citizens	14	NOUN	Citizen
 Wäscher	14	NOUN
-Wals	14	NOUN	Wal
+Wals	19	NOUN	Wal
 Agentis	14	NOUN
 Onkogene	14	NOUN
 Kunststoffverarbeitung	14	NOUN
@@ -77043,7 +76985,7 @@ Hubmaier	14	NOUN
 Arcimboldo	14	NOUN
 Tenasserim	14	NOUN
 Zinnaer	14	NOUN
-Katte	14	NOUN
+Katte	17	NOUN
 Kontinentalarmee	14	NOUN
 Baqqai	14	NOUN
 Pekinger	14	NOUN
@@ -77318,7 +77260,7 @@ Mirabal	14	NOUN
 Kettenantrieb	14	NOUN
 Wiegand	14	NOUN
 Fingerlöchern	14	NOUN	Fingerlöcher
-Birg	14	NOUN
+Birg	28	NOUN
 Coulthard	14	NOUN
 Seidels	14	NOUN	Seidel
 Widerspruchsbehörde	14	NOUN
@@ -77493,7 +77435,7 @@ Shoot	13	NOUN
 Teilaufgaben	13	NOUN
 auteurs	13	OTHER
 Studiosystem	13	NOUN
-Kael	13	NOUN
+Kael	76	NOUN
 Beweisbarkeit	13	NOUN
 Literaturverzeichnis	13	NOUN
 Außenseitern	13	NOUN	Außenseiter
@@ -77595,7 +77537,7 @@ verzieh	13	OTHER
 entriss	13	OTHER
 bereute	13	OTHER
 Perserreichs	13	NOUN	Perserreich
-hegen	13	VERB
+hegen	301	VERB
 Trunk	13	NOUN,OTHER
 fehlgeschlagen	13	VERB
 illegitimer	13	OTHER
@@ -78126,7 +78068,7 @@ kohärentes	13	OTHER
 testet	13	OTHER
 Großprojekten	13	NOUN	Großprojekt
 zurechtkommen	13	VERB
-früherem	13	OTHER
+früherem	26	OTHER
 continue	13	OTHER
 Vossischen	13	NOUN	Vossische
 Immaterialgüterrechte	13	NOUN
@@ -78259,7 +78201,7 @@ Betriebsstoffe	13	NOUN
 Umlaufvermögen	13	NOUN
 Gesamtvermögen	13	NOUN
 Hubbards	13	NOUN	Hubbard
-gesiegt	13	OTHER
+gesiegt	21	OTHER
 vulgare	13	OTHER
 Spätfolge	13	NOUN
 ungenießbar	13	ADJECTIVE,OTHER
@@ -78528,7 +78470,6 @@ Einwurf	13	NOUN
 abspringen	13	NOUN,OTHER,VERB
 Firestone	13	NOUN
 Implantat	13	NOUN
-Rim	13	NOUN
 skrupellosen	13	OTHER
 Spieleentwickler	13	NOUN
 unrealistische	13	OTHER
@@ -78659,7 +78600,7 @@ Koalitionsregierungen	13	NOUN	Koalitionsregierung
 Dimitrow	13	NOUN
 Pharmazeutika	13	NOUN
 Fernsehkanal	13	NOUN
-gestimmte	13	OTHER
+gestimmte	44	OTHER
 Kirchenslawisch	13	NOUN,OTHER
 Revolutionärs	13	NOUN
 UNAM	13	NOUN,OTHER
@@ -78716,7 +78657,7 @@ Bildseite	13	NOUN
 Marga	13	NOUN
 Wichita	13	NOUN
 Studiomusiker	13	NOUN
-Halls	13	NOUN	Hall
+Halls	21	NOUN	Hall
 Tonaufnahme	13	NOUN
 Eigenkompositionen	13	NOUN
 Rhesusfaktor	13	NOUN
@@ -78945,7 +78886,7 @@ eutektische	13	OTHER
 fluoreszierenden	13	OTHER
 Unbedenklichkeit	13	NOUN
 Getter	13	NOUN,OTHER
-geschriebenem	13	OTHER
+geschriebenem	17	OTHER
 Compuserve	13	NOUN
 Channels	13	NOUN,OTHER	Channel
 Kognitionswissenschaften	13	NOUN	Kognitionswissenschaft
@@ -79088,7 +79029,7 @@ Gauss	13	NOUN
 Bartels	13	NOUN	Bartel
 reklamierten	13	VERB,OTHER
 Seehandels	13	NOUN	Seehandel
-Maru	13	NOUN,OTHER
+Maru	22	NOUN,OTHER
 Ladekapazität	13	NOUN
 Niederelbe	13	NOUN
 Speicheradressen	13	NOUN	Speicheradresse
@@ -79430,7 +79371,7 @@ Abschwung	13	NOUN
 nahes	13	OTHER
 Geldangebot	13	NOUN
 Fernschreiber	13	NOUN
-Februars	13	NOUN	Februar
+Februars	32	NOUN	Februar
 edelsten	13	OTHER
 Savery	13	NOUN
 anzogen	13	VERB
@@ -79566,7 +79507,7 @@ Jagdhaus	13	NOUN
 Amtsmissbrauch	13	NOUN
 vorsätzlichen	13	OTHER
 unverzügliche	13	OTHER
-entfernteren	13	OTHER
+entfernteren	14	OTHER
 Führungspersonen	13	NOUN
 oberseits	13	OTHER
 Blütenzapfen	13	NOUN
@@ -79820,7 +79761,6 @@ Narrenzunft	13	NOUN
 Eckener	13	NOUN
 umrissenen	13	OTHER
 Berufsschulzentrum	13	NOUN
-ugs	13	OTHER
 Pestalozzischule	13	NOUN
 Geistigbehinderte	13	NOUN
 Spezialbibliothek	13	NOUN
@@ -80056,7 +79996,6 @@ Stocker	13	NOUN
 Altbau	13	NOUN
 Sportangebot	13	NOUN
 Kunsteisbahn	13	NOUN
-ine	13	NOUN,OTHER
 Schäffer	13	NOUN
 KMU	13	NOUN
 Sanatorien	13	NOUN
@@ -80549,7 +80488,7 @@ sperrigen	13	OTHER
 Dedalus	13	NOUN
 Strick	13	NOUN
 Syd	13	NOUN
-gerührt	13	OTHER
+gerührt	32	OTHER
 prügeln	13	VERB
 Kaempfer	13	NOUN
 voranschritt	13	OTHER
@@ -80578,7 +80517,6 @@ radikalisiert	13	OTHER
 rechtlosen	13	OTHER
 zuteilwerden	13	VERB
 Magnetfelds	13	NOUN	Magnetfeld
-ej	13	OTHER
 auslautendes	13	OTHER
 Vaterrolle	13	NOUN
 Folio	13	NOUN,OTHER
@@ -80998,7 +80936,6 @@ Investigative	13	NOUN,OTHER
 Kapern	13	NOUN,VERB,OTHER
 Desertifikation	13	NOUN
 energieintensive	13	OTHER
-hum	13	NOUN,OTHER
 Biopolymere	13	NOUN
 Stimmenthaltung	13	NOUN
 Oberhessischen	13	NOUN
@@ -81024,7 +80961,7 @@ Molkereien	13	NOUN	Molkerei
 Tierarzneimittel	13	NOUN
 Pazzi	13	NOUN
 Tenzing	13	NOUN
-ursprünglicheren	13	OTHER
+ursprünglicheren	29	OTHER
 Kang	13	NOUN
 Talkessels	13	NOUN	Talkessel
 Wirtschaftssubjekt	13	NOUN
@@ -81422,7 +81359,6 @@ Epiphanie	13	NOUN
 Orgelbaufirma	13	NOUN
 Grüfte	13	NOUN	Gruft
 Räderuhr	13	NOUN
-Reide	13	NOUN
 Gesenk	13	NOUN
 Rohling	13	NOUN
 coin	13	NOUN,OTHER
@@ -82308,7 +82244,7 @@ pulsierenden	12	OTHER
 galoppierenden	12	OTHER
 thermonuklearen	12	OTHER
 Farrell	12	NOUN
-freue	12	OTHER
+freue	27	OTHER
 spendeten	12	VERB
 Kongressabgeordneten	12	NOUN
 Gesetzesvorhaben	12	NOUN
@@ -82330,7 +82266,7 @@ Charaktertugenden	12	NOUN
 Nikomachos	12	NOUN
 naturgegeben	12	ADJECTIVE,OTHER
 universales	12	OTHER
-allgemeinsten	12	OTHER
+allgemeinsten	17	OTHER
 Fragenden	12	NOUN,OTHER
 unangemessene	12	OTHER
 banal	12	ADJECTIVE,OTHER
@@ -82430,7 +82366,6 @@ unnötiger	12	OTHER
 Ausbildungsmöglichkeiten	12	NOUN
 afghanischer	12	OTHER
 Herrschaftsgebilde	12	NOUN
-Turk	12	NOUN,OTHER
 Nordallianz	12	NOUN
 mächtigster	12	OTHER
 Konfliktpartei	12	NOUN
@@ -82570,7 +82505,7 @@ versklaven	12	VERB
 Parteiprogramms	12	NOUN	Parteiprogramm
 tagespolitische	12	OTHER
 ungesetzlichen	12	OTHER
-siegt	12	OTHER
+siegt	31	OTHER
 Monologe	12	NOUN	Monolog
 Vertuschung	12	NOUN
 Briefgeheimnis	12	NOUN
@@ -82585,7 +82520,7 @@ Thamer	12	NOUN
 unzerstörte	12	OTHER
 Obergruppenführer	12	NOUN
 Ehle	12	NOUN
-einzogen	12	VERB
+einzogen	20	VERB
 charakterliche	12	OTHER
 Aversion	12	NOUN
 Invaliden	12	NOUN	Invalide
@@ -82744,7 +82679,7 @@ neubabylonischen	12	OTHER
 Dopplung	12	NOUN
 Nim	12	NOUN,OTHER
 weggehen	12	VERB
-gerinnen	12	NOUN,OTHER,VERB	Gerinne
+gerinnen	19	NOUN,OTHER,VERB	Gerinne
 Verfeinerungen	12	NOUN	Verfeinerung
 Stockfisch	12	NOUN
 bergige	12	OTHER
@@ -83341,7 +83276,6 @@ nährstoffarm	12	ADJECTIVE,OTHER
 Grauwacken	12	NOUN	Grauwacke
 Inversionswetterlagen	12	NOUN	Inversionswetterlage
 Meuse	12	NOUN
-Hertog	12	NOUN
 ripuarische	12	NOUN,OTHER	Ripuarisch
 Katholieke	12	NOUN
 Eglise	12	NOUN
@@ -83354,7 +83288,7 @@ Luxusgütern	12	NOUN	Luxusgüter
 Warenhandel	12	NOUN
 Klassenstufen	12	NOUN	Klassenstufe
 Realschulabschluss	12	NOUN
-Butte	12	NOUN
+Butte	200	NOUN
 Brčko	12	NOUN
 Dinarischen	12	NOUN
 Vorkriegs	12	NOUN
@@ -83869,7 +83803,6 @@ Verkehrsgemeinschaft	12	NOUN
 Cascading	12	NOUN
 Versionsnummern	12	NOUN	Versionsnummer
 Arial	12	NOUN
-Serif	12	NOUN,OTHER
 auswählt	12	OTHER
 eingebundenen	12	OTHER
 einflussreiches	12	OTHER
@@ -84532,7 +84465,7 @@ Höhenwinkel	12	NOUN
 Draco	12	NOUN
 aufeinanderfolgen	12	VERB
 Hochländern	12	NOUN	Hochland
-oberem	12	OTHER
+oberem	18	OTHER
 boundary	12	NOUN,OTHER
 radiometrische	12	OTHER
 Mondgöttin	12	NOUN
@@ -84751,7 +84684,7 @@ herrlich	12	ADJECTIVE,OTHER
 gelacht	12	OTHER
 meistgelesene	12	OTHER
 Fäuste	12	NOUN	Faust
-hie	12	OTHER
+hie	38	OTHER
 Sondersprache	12	NOUN
 Polaroid	12	NOUN
 vierwöchigen	12	OTHER
@@ -84883,7 +84816,7 @@ Westalpen	12	NOUN
 Fichtelberg	12	NOUN
 pago	12	NOUN,OTHER
 stilisierter	12	OTHER
-Kerb	12	NOUN
+Kerb	18	NOUN
 Seal	12	NOUN
 Drehbewegungen	12	NOUN	Drehbewegung
 Messabweichung	12	NOUN
@@ -85149,7 +85082,6 @@ Teilblätter	12	NOUN
 Längenwachstum	12	NOUN
 Unkräutern	12	NOUN	Unkraut
 Hauptanbaugebiete	12	NOUN
-nin	12	NOUN,OTHER
 pflanzt	12	OTHER
 Abfassungszeit	12	NOUN
 Wil	12	NOUN
@@ -85436,7 +85368,7 @@ Aufsatzsammlungen	12	NOUN
 Werkausgaben	12	NOUN	Werkausgabe
 Kabbalah	12	NOUN
 Fastenbrechens	12	NOUN
-übertraten	12	VERB
+übertraten	27	VERB
 Malikiten	12	NOUN
 zugehört	12	OTHER
 tschetschenischen	12	OTHER
@@ -86065,7 +85997,7 @@ Ferries	12	NOUN
 SIP	12	NOUN
 Besteigungen	12	NOUN	Besteigung
 Aporie	12	NOUN
-Paros	12	NOUN
+Paros	57	NOUN
 oratore	12	OTHER
 Lerninhalte	12	NOUN
 Dientzenhofer	12	NOUN
@@ -86253,7 +86185,7 @@ Wahlkreisabgeordnete	12	NOUN
 dargebotenen	12	OTHER
 Wuchsformen	12	NOUN	Wuchsform
 Wong	12	NOUN
-jährigem	12	OTHER
+jährigem	15	OTHER
 Fortbildungszentrum	12	NOUN,OTHER
 Birkenrinde	12	NOUN
 Othmarschen	12	NOUN
@@ -86661,7 +86593,7 @@ UTM	12	NOUN
 Übergangsfunktion	12	NOUN
 Versicherungsnehmer	12	NOUN
 duldeten	12	VERB
-woll	12	NOUN,OTHER
+woll	99	NOUN,OTHER
 pdfTeX	12	OTHER
 Entgegennahme	12	NOUN
 Kulturbundes	12	NOUN
@@ -86713,7 +86645,6 @@ Woiwodschaftsstraße	12	NOUN
 Kunstliebhaber	12	NOUN
 Orthonormalsystem	12	NOUN
 Peenemünder	12	NOUN
-mat	12	OTHER
 Gemeindebezirke	12	NOUN	Gemeindebezirk
 Verzichtserklärung	12	NOUN
 Veterinärmedizinische	12	NOUN,OTHER
@@ -86738,7 +86669,7 @@ Synchrongeneratoren	12	NOUN	Synchrongenerator
 Winglet	12	NOUN
 Anpressdruck	12	NOUN
 Schilden	12	NOUN	Schild
-Maid	12	NOUN
+Maid	51	NOUN
 Hochfeld	12	NOUN
 Lampertheim	12	NOUN
 Henkell	12	NOUN
@@ -87122,7 +87053,7 @@ Vereinstaler	12	NOUN
 Bergisel	12	NOUN
 Speyside	12	NOUN
 Ergolding	12	NOUN
-Marot	12	NOUN
+Marot	32	NOUN
 Tangstedt	12	NOUN
 VHH	12	NOUN,OTHER
 Fingerlöcher	12	NOUN
@@ -87733,7 +87664,6 @@ Politiken	11	NOUN	Politik
 Halskette	11	NOUN
 Mateo	11	NOUN
 Fernsehpreis	11	NOUN
-Rebel	11	NOUN
 Vegetarian	11	NOUN,OTHER
 Muḥammad	11	NOUN
 Samaniden	11	NOUN
@@ -87804,7 +87734,7 @@ Treppenhäuser	11	NOUN	Treppenhaus
 Adept	11	NOUN
 biografisch	11	ADJECTIVE,OTHER
 cattle	11	NOUN,OTHER
-wirr	11	ADJECTIVE,OTHER
+wirr	1106	ADJECTIVE,OTHER
 satanistische	11	OTHER
 individualistische	11	OTHER
 Vollstrecker	11	NOUN
@@ -88222,7 +88152,7 @@ Gesamtansicht	11	NOUN
 ovaler	11	OTHER
 Fröschen	11	NOUN	Frosch
 Mixturen	11	NOUN
-sien	11	NOUN,OTHER
+sien	21	NOUN,OTHER
 fünfstelligen	11	OTHER
 planetarer	11	OTHER
 normieren	11	VERB
@@ -88515,7 +88445,6 @@ Leinenweberei	11	NOUN
 Hagemann	11	NOUN
 NRWision	11	NOUN,OTHER
 Stadtleben	11	NOUN
-bie	57	NOUN,ADJECTIVE	bi
 mechanisierten	11	VERB,OTHER
 Nahrungsspektrum	11	NOUN
 Siedlungsplatz	11	NOUN
@@ -88675,7 +88604,6 @@ Arbeitskollegen	11	NOUN
 bearbeiteter	11	OTHER
 HFS	11	NOUN
 Bildbetrachter	11	NOUN
-Processor	11	NOUN,OTHER
 Enough	11	NOUN,OTHER
 Ausländerinnen	11	NOUN	Ausländer
 Geldbörse	11	NOUN
@@ -89092,7 +89020,7 @@ Geschichtsdarstellung	11	NOUN
 Gerede	11	NOUN
 Selbstbetrachtungen	11	NOUN
 Lebensläufen	11	NOUN	Lebenslauf
-Thomae	11	NOUN
+Thomae	34	NOUN
 Komplemente	11	NOUN	Komplement
 Betablockern	11	NOUN	Betablocker
 Lipid	11	NOUN
@@ -89351,7 +89279,7 @@ sensationelle	11	OTHER
 zerstritt	11	OTHER
 étranger	11	OTHER
 Theoria	11	NOUN,OTHER
-dänischem	11	OTHER
+dänischem	13	OTHER
 Winkelminuten	11	NOUN
 weniges	11	NOUN,OTHER
 CMA	11	NOUN
@@ -89498,7 +89426,7 @@ Doppelfolge	11	NOUN
 Grundkurs	11	NOUN
 Unabhängigkeitskriegs	11	NOUN	Unabhängigkeitskrieg
 Yttriumoxid	11	NOUN
-raren	11	OTHER
+raren	13	OTHER
 Weidmann	11	NOUN
 Geschäftsprozesse	11	NOUN
 Preisniveaustabilität	11	NOUN
@@ -89668,7 +89596,7 @@ vielschichtiges	11	OTHER
 Wertemenge	11	NOUN
 Auslass	11	NOUN
 Hochsee	11	NOUN
-genanntem	11	OTHER
+genanntem	35	OTHER
 bedruckte	11	OTHER
 Staubpartikel	11	NOUN
 Fujifilm	11	NOUN
@@ -89678,7 +89606,7 @@ informativen	11	OTHER
 Mailing	11	NOUN
 Schleswigsche	11	NOUN,OTHER
 Sprachkenntnissen	11	NOUN	Sprachkenntnisse
-benommen	11	VERB,ADJECTIVE
+benommen	26	VERB,ADJECTIVE
 Mittelenglischen	11	NOUN,OTHER
 Torte	11	NOUN
 Mors	11	NOUN,OTHER
@@ -90145,7 +90073,7 @@ Ornithologen	11	NOUN	Ornithologe
 Entstehens	11	NOUN
 Versuchsleiter	11	NOUN
 herauszufiltern	11	VERB
-Sinns	11	NOUN	Sinn
+Sinns	56	NOUN	Sinn
 gefärbtem	11	OTHER
 adjektivisch	11	ADJECTIVE,OTHER
 vulkanischem	11	OTHER
@@ -90494,7 +90422,7 @@ verschmutzte	11	OTHER
 Walfangs	11	NOUN	Walfang
 Geschäftsführern	11	NOUN	Geschäftsführer
 Vorstandsmitgliedern	11	NOUN	Vorstandsmitglied
-niederländischem	11	OTHER
+niederländischem	14	OTHER
 undemokratisch	11	ADJECTIVE,OTHER
 Altkirchenslawisch	11	NOUN
 Geidorf	11	NOUN
@@ -90567,7 +90495,7 @@ Gliedes	11	NOUN
 Meton	11	NOUN
 dBm	11	NOUN,OTHER
 Sehnensatz	11	NOUN
-geradem	11	OTHER
+geradem	18	OTHER
 Sonnenblume	11	NOUN
 Leistungsvermögen	11	NOUN
 Renaissancebau	11	NOUN
@@ -90591,7 +90519,7 @@ Genregulation	11	NOUN
 wehrlosen	11	OTHER
 Physiognomie	11	NOUN
 Vizedirektor	11	NOUN
-Werber	11	NOUN
+Werber	15	NOUN
 Weende	11	NOUN
 Walkenried	11	NOUN
 Weender	11	NOUN
@@ -90667,7 +90595,7 @@ raucht	11	OTHER
 Palos	11	NOUN	Palo
 Fleischlieferanten	11	NOUN	Fleischlieferant
 klüger	11	OTHER
-erreichter	11	OTHER
+erreichter	17	OTHER
 Hongwu	11	NOUN
 umzingelt	11	OTHER
 Zeitlimit	11	NOUN
@@ -90718,7 +90646,7 @@ vergleichbarem	11	OTHER
 Äthers	11	NOUN	Äther
 umeinander	11	OTHER
 Markomannenkriege	11	NOUN
-bannte	11	OTHER
+bannte	22	OTHER
 Agrarkrise	11	NOUN
 widerspenstige	11	OTHER
 nützte	11	OTHER
@@ -90776,7 +90704,7 @@ Hominidae	11	NOUN
 stämmigen	11	OTHER
 Nasenlöcher	11	NOUN
 lästigen	11	OTHER
-östlichem	11	OTHER
+östlichem	20	OTHER
 Verbotsantrag	11	NOUN
 Kriegsfalle	11	NOUN	Kriegsfall
 Stuhles	11	NOUN
@@ -90850,7 +90778,6 @@ Prudentius	11	NOUN
 wirkungsgeschichtlich	11	ADJECTIVE,OTHER
 Minaretten	11	NOUN	Minarett
 verstellbaren	11	OTHER
-Rah	11	NOUN,OTHER
 Massenträgheit	11	NOUN
 Landwege	11	NOUN	Landweg
 sinkendem	11	OTHER
@@ -91294,7 +91221,7 @@ einspurigen	11	OTHER
 Seifenoper	11	NOUN
 Contagion	11	NOUN
 divergent	11	ADJECTIVE,OTHER
-Ronan	11	NOUN
+Ronan	34	NOUN
 überlebensgroßen	11	OTHER
 Profitrate	11	NOUN
 Frühschriften	11	NOUN
@@ -91597,7 +91524,7 @@ Mündungsarme	11	NOUN	Mündungsarm
 typographische	11	OTHER
 Volumes	11	NOUN
 Aouzou	11	NOUN
-Posts	11	NOUN
+Posts	14	NOUN
 einmündende	11	OTHER
 Kraftlinien	11	NOUN
 Naturschutzgesetz	11	NOUN
@@ -91624,13 +91551,12 @@ Náchod	11	NOUN
 Musikzeitschrift	11	NOUN
 liebster	11	NOUN,OTHER
 Macías	11	NOUN
-ehelich	11	ADJECTIVE,OTHER
+ehelich	27	ADJECTIVE,OTHER
 Filmprojektoren	11	NOUN	Filmprojektor
 Choreographie	11	NOUN
 Cline	11	NOUN
 Betriebsfrequenz	11	NOUN
 LLZ	11	NOUN
-dah	11	OTHER
 überlisten	11	VERB
 Lektionen	11	NOUN	Lektion
 Fernsehreihe	11	NOUN
@@ -92067,7 +91993,7 @@ Größenunterschied	11	NOUN
 Brutkolonie	11	NOUN
 Breitensuche	11	NOUN
 Tlingit	11	NOUN
-driften	11	NOUN,VERB	Drift
+driften	33	NOUN,VERB	Drift
 Pazifischer	11	NOUN
 Matic	11	NOUN,OTHER
 Quadratzahl	11	NOUN
@@ -92129,7 +92055,7 @@ panamaischen	11	OTHER
 Plum	11	NOUN
 Schleusentore	11	NOUN
 Schutzgott	11	NOUN
-linkem	11	OTHER
+linkem	21	OTHER
 Handlungsalternativen	11	NOUN
 Punktierung	11	NOUN
 Cycloaddition	11	NOUN
@@ -92226,7 +92152,7 @@ nachgeschlagen	11	VERB
 Gedankenstrich	11	NOUN
 Schura	11	NOUN
 Törleß	11	NOUN
-sieh	11	OTHER
+sieh	21	OTHER
 Endredaktion	11	NOUN
 Gewölbes	11	NOUN	Gewölbe
 Spitzbögen	11	NOUN
@@ -92394,7 +92320,6 @@ Lichtblitz	11	NOUN
 Norrmalm	11	NOUN
 Hochzeitsfeier	11	NOUN
 Wahlfach	11	NOUN
-uu	11	NOUN,OTHER
 Samhitā	11	NOUN
 Chimú	11	NOUN
 Neugranada	11	NOUN
@@ -92804,7 +92729,7 @@ Königsbach	11	NOUN
 Ganglion	11	NOUN
 Thalamus	11	NOUN
 Aras	11	NOUN	Ara
-demokratischem	11	OTHER
+demokratischem	16	OTHER
 Legionellen	11	NOUN
 Kleon	11	NOUN
 Missionswerk	11	NOUN
@@ -93386,7 +93311,7 @@ Nonylphenole	11	NOUN
 Hochdahler	11	NOUN
 JKA	11	NOUN
 Gensungen	11	NOUN
-Worf	11	NOUN
+Worf	55	NOUN
 Ricklingen	11	NOUN
 Eckpavillons	11	NOUN
 Kohrs	11	NOUN
@@ -93505,7 +93430,6 @@ Moei	11	NOUN
 Greste	11	NOUN
 Fellay	11	NOUN
 Lippertsreute	11	NOUN
-Burn	10	NOUN,OTHER
 Gammastrahler	10	NOUN
 Gitterkonstanten	10	NOUN
 Langfilm	10	NOUN
@@ -93727,7 +93651,6 @@ Rods	10	NOUN,OTHER
 instinktiven	10	OTHER
 Rittertum	10	NOUN
 unnütz	10	ADJECTIVE,OTHER
-bare	10	OTHER
 debattieren	10	VERB
 Subjektivierung	10	NOUN
 Beschäftigungsverhältnis	10	NOUN
@@ -93789,7 +93712,7 @@ Kriegsmaschinen	10	NOUN
 Kreismessung	10	NOUN
 Valla	10	NOUN
 syllogistische	10	OTHER
-Dings	10	NOUN	Ding
+Dings	11	NOUN	Ding
 aktual	10	OTHER
 Gegensatzpaare	10	NOUN	Gegensatzpaar
 Vorstellungsvermögen	10	NOUN
@@ -94384,7 +94307,7 @@ Glasröhrchen	10	NOUN
 asexuelle	10	OTHER
 baumartige	10	OTHER
 mitzubringen	10	VERB
-Motten	10	NOUN	Motte
+Motten	31	NOUN	Motte
 Miasmen	10	NOUN
 Schnäbel	10	NOUN
 Meeresküsten	10	NOUN	Meeresküste
@@ -94555,7 +94478,7 @@ Berufsoberschule	10	NOUN
 Langlauf	10	NOUN
 Schichtstufenland	10	NOUN
 Grenzach	10	NOUN
-Wyhlen	10	NOUN
+Wyhlen	20	NOUN
 Neckarraum	10	NOUN
 Zuflusses	10	NOUN
 Dekumatland	10	NOUN
@@ -94583,7 +94506,7 @@ Benutzerschnittstellen	10	NOUN	Benutzerschnittstelle
 umzusehen	10	VERB
 Abstraction	10	NOUN
 Bootloaders	10	NOUN	Bootloader
-Handling	10	NOUN,OTHER
+Handling	13	NOUN,OTHER
 Douce	10	NOUN,OTHER
 Danielle	10	NOUN
 versteigern	10	VERB
@@ -94787,7 +94710,7 @@ Gezeitenströme	10	NOUN
 Missionsgebiet	10	NOUN
 Industrieausstellung	10	NOUN
 Columbuskaje	10	NOUN
-Farge	10	NOUN
+Farge	19	NOUN
 Beckedorf	10	NOUN
 Senatskanzlei	10	NOUN
 Dienstgebäude	10	NOUN
@@ -94973,7 +94896,7 @@ Hasina	10	NOUN
 öffentlichkeitswirksamen	10	OTHER
 Minority	10	NOUN
 Mineralölprodukte	10	NOUN
-deutlicheren	10	OTHER
+deutlicheren	38	OTHER
 Pirin	10	NOUN
 Bogomilen	10	NOUN
 Vordringens	10	NOUN	Vordringen
@@ -95311,7 +95234,7 @@ unbeschränkter	10	OTHER
 Forderungskatalog	10	NOUN
 bevölkerungsreichen	10	OTHER
 Rotteck	10	NOUN
-Wyhl	10	NOUN
+Wyhl	49	NOUN
 Oberdeutsch	10	NOUN,OTHER
 aufgespießt	10	OTHER
 anorganisch	10	ADJECTIVE,OTHER
@@ -95513,7 +95436,6 @@ Thuringia	10	NOUN
 Hohenfels	10	NOUN
 Logopädie	10	NOUN
 Auswahlkriterien	10	NOUN
-Bold	10	NOUN,OTHER
 überschreibt	10	OTHER
 Outlook	10	NOUN
 schikaniert	10	OTHER
@@ -95708,7 +95630,7 @@ Klostergründung	10	NOUN
 Faces	10	NOUN
 antibiotische	10	OTHER
 induced	10	OTHER
-wägen	10	NOUN,OTHER,VERB
+wägen	11	NOUN,OTHER,VERB
 Pogo	10	NOUN
 Nutzungsrechten	10	NOUN	Nutzungsrecht
 salonfähig	10	ADJECTIVE,OTHER
@@ -95967,7 +95889,7 @@ Stari	10	NOUN
 Giurgiu	10	NOUN
 Schwarzstorch	10	NOUN
 Donauauen	10	NOUN
-Welse	10	NOUN	Wels
+Welse	46	NOUN	Wels
 Lebensraumtypen	10	NOUN
 Buchenwäldern	10	NOUN	Buchenwald
 Biosphärenpark	10	NOUN
@@ -96196,7 +96118,6 @@ Nahfeld	10	NOUN
 Feldtheorien	10	NOUN	Feldtheorie
 DARPA	10	NOUN
 begrenzende	10	OTHER
-Junk	10	NOUN,OTHER
 geschäftlicher	10	OTHER
 Gemeinschaftswährung	10	NOUN
 Tiefstwerte	10	NOUN
@@ -96297,7 +96218,7 @@ Feuchtsavannen	10	NOUN	Feuchtsavanne
 Sonnenfleckenzyklus	10	NOUN
 Mondrückseite	10	NOUN
 Lunationen	10	NOUN
-unterem	10	OTHER
+unterem	17	OTHER
 geologisches	10	OTHER
 Mondfinsternisse	10	NOUN
 Bedeckungen	10	NOUN	Bedeckung
@@ -96312,7 +96233,7 @@ Gebrauchtwagen	10	NOUN
 illegalem	10	OTHER
 mannigfaltig	10	ADJECTIVE,OTHER
 Musikbögen	10	NOUN
-Jah	10	NOUN,OTHER
+Jah	18	NOUN,OTHER
 Kokosnuss	10	NOUN
 Rundfunksenders	10	NOUN	Rundfunksender
 Fehr	10	NOUN
@@ -96602,7 +96523,7 @@ Symphonic	10	NOUN
 Bildmotive	10	NOUN
 räuberischen	10	OTHER
 Verdreifachung	10	NOUN
-bestehendem	10	OTHER
+bestehendem	17	OTHER
 Spitzentechnologie	10	NOUN
 zit	10	OTHER
 Erbisdorf	10	NOUN
@@ -96932,7 +96853,7 @@ CCR	10	NOUN
 Textsorte	10	NOUN
 ostgermanische	10	NOUN,OTHER
 elbgermanischen	10	OTHER
-Laufs	10	NOUN	Lauf
+Laufs	32	NOUN	Lauf
 Fettdruck	10	NOUN
 periodisches	10	OTHER
 Lehrwerk	10	NOUN
@@ -96944,7 +96865,6 @@ reagierenden	10	OTHER
 Jakobson	10	NOUN
 Musikstils	10	NOUN	Musikstil
 Gitarrenspiel	10	NOUN
-Blur	10	NOUN
 Romanhandlung	10	NOUN
 aufragende	10	OTHER
 bebautes	10	OTHER
@@ -97027,7 +96947,7 @@ Pektorale	10	NOUN
 Schäfte	10	NOUN	Schaft
 figürlicher	10	OTHER
 kunstgewerbliche	10	OTHER
-bisherigem	10	OTHER
+bisherigem	15	OTHER
 Bahnkurven	10	NOUN	Bahnkurve
 Bonickhausen	10	NOUN
 Alpenhauptkamms	10	NOUN
@@ -97565,7 +97485,7 @@ Gesundheitstourismus	10	NOUN
 Darjeeling	10	NOUN
 Steinmetzarbeiten	10	NOUN
 Yamuna	10	NOUN
-Rohan	10	NOUN
+Rohan	34	NOUN
 gemauert	10	OTHER
 Marshalls	10	NOUN	Marshall
 Subsystemen	10	NOUN	Subsystem
@@ -97992,7 +97912,6 @@ gutgeschrieben	10	VERB
 überblickt	10	OTHER
 Hexenturm	10	NOUN
 inhumanen	10	OTHER
-Frith	10	NOUN
 Lagerleitung	10	NOUN
 WVHA	10	NOUN
 desinfiziert	10	OTHER
@@ -98034,7 +97953,6 @@ Snack	10	NOUN
 essbaren	10	OTHER
 Waldecker	10	NOUN
 Willingen	10	NOUN
-Cur	10	NOUN,OTHER
 Memleben	10	NOUN
 Erdölfelder	10	NOUN
 Stoffgemischen	10	NOUN	Stoffgemische
@@ -98470,7 +98388,7 @@ Helder	10	NOUN
 Barriereinseln	10	NOUN
 sagenumwobene	10	OTHER
 Miesmuscheln	10	NOUN
-Liha	10	NOUN
+Liha	13	NOUN
 Carlowitz	10	NOUN
 stellende	10	OTHER
 Nachhaltigkeitsstrategie	10	NOUN
@@ -99127,7 +99045,7 @@ Panzerschiffe	10	NOUN	Panzerschiff
 Maschinengewehre	10	NOUN	Maschinengewehr
 befohlene	10	OTHER
 Ringebene	10	NOUN
-Punkts	10	NOUN	Punkt
+Punkts	17	NOUN	Punkt
 gröbere	10	OTHER
 Archipenko	10	NOUN
 Kurkreis	10	NOUN
@@ -99211,7 +99129,7 @@ Bedeutungsverschiebung	10	NOUN
 vernachlässige	10	OTHER
 extensa	10	OTHER
 cogitans	10	OTHER
-festeren	10	OTHER
+festeren	23	OTHER
 fadenförmige	10	OTHER
 Thyreozyten	10	NOUN
 Koppelung	10	NOUN
@@ -99500,7 +99418,7 @@ Zeckenarten	10	NOUN
 Höchstzins	10	NOUN
 widernatürlich	10	ADJECTIVE,OTHER
 Gais	10	NOUN
-bayerischem	10	NOUN,OTHER
+bayerischem	16	NOUN,OTHER
 matthäischen	10	OTHER
 Thomasevangelium	10	NOUN
 Unterbirma	10	NOUN
@@ -99633,7 +99551,7 @@ Franziskanerinnen	10	NOUN	Franziskaner
 Arma	10	NOUN
 Sportvereinigung	10	NOUN
 erstaunlicher	10	OTHER
-Paria	10	NOUN
+Paria	57	NOUN
 Ascanius	10	NOUN
 Nebenbuhler	10	NOUN
 Telephos	10	NOUN
@@ -99763,7 +99681,7 @@ Inventars	10	NOUN	Inventar
 Europacup	10	NOUN
 XXIV	10	NOUN
 Thronrede	10	NOUN
-nördlichem	10	OTHER
+nördlichem	25	OTHER
 Fortsetzungsroman	10	NOUN
 Innovationspreis	10	NOUN
 Strafrahmen	10	NOUN
@@ -100077,7 +99995,6 @@ gegenstandslosen	10	OTHER
 Königsgut	10	NOUN
 Priel	10	NOUN
 Verwaltungseinteilung	10	NOUN
-Sogn	10	NOUN,OTHER
 Reservearmee	10	NOUN
 Hattinger	10	NOUN,OTHER
 Unterhaltungskosten	10	NOUN
@@ -100250,7 +100167,7 @@ Vereinsvermögen	10	NOUN
 kantengewichteten	10	OTHER
 Urys	10	NOUN	Ury
 padevat	10	OTHER
-Sith	10	NOUN
+Sith	61	NOUN
 Alen	10	NOUN
 Bandel	10	NOUN
 Kantenzug	10	NOUN
@@ -100446,7 +100363,6 @@ Séance	10	NOUN
 Dampfbetrieb	10	NOUN
 Lanzmann	10	NOUN
 Arteriae	10	NOUN
-Schucht	10	NOUN
 DKV	10	NOUN
 Nizan	10	NOUN
 disklabel	10	OTHER
@@ -100829,7 +100745,6 @@ reorganisierten	9	VERB,OTHER
 vorrückte	9	OTHER
 Vitoria	9	NOUN
 Frühlingsvollmond	9	NOUN
-Kitchen	9	NOUN
 Denzel	9	NOUN
 Banderas	9	NOUN
 DreamWorks	9	NOUN
@@ -101206,7 +101121,7 @@ Mausefalle	9	NOUN
 ungeheurer	9	OTHER
 Mondumrundung	9	NOUN
 Minderheitsmeinung	9	NOUN
-unbemannt	9	ADJECTIVE,OTHER
+unbemannt	10	ADJECTIVE,OTHER
 Finest	9	NOUN,OTHER
 Filocalus	9	NOUN
 Friedensfest	9	NOUN
@@ -101494,7 +101409,6 @@ Patentschutz	9	NOUN
 Wissensbasis	9	NOUN
 determinierten	9	OTHER
 Steuerungssysteme	9	NOUN
-Methods	9	NOUN,OTHER
 erklärungsbedürftig	9	ADJECTIVE,OTHER
 panarabischen	9	OTHER
 altarabischen	9	OTHER
@@ -102421,7 +102335,7 @@ Bachelorstudium	9	NOUN
 Umschlägen	9	NOUN
 Papierformat	9	NOUN
 Briefpost	9	NOUN
-Bong	9	NOUN
+Bong	17	NOUN
 anzustecken	9	VERB
 Biowaffen	9	NOUN
 geheimdienstliche	9	OTHER
@@ -102682,7 +102596,7 @@ Großbetrieb	9	NOUN
 Festwagen	9	NOUN
 arbeitsfreien	9	OTHER
 Althorn	9	NOUN
-Basie	9	NOUN
+Basie	38	NOUN
 Learn	9	NOUN,OTHER
 Damn	9	NOUN,OTHER
 melodischer	9	OTHER
@@ -103043,7 +102957,7 @@ Kinematographie	9	NOUN
 Kunststil	9	NOUN
 entfesselten	9	VERB,OTHER
 Rentenmark	9	NOUN
-sozialistischem	9	OTHER
+sozialistischem	12	OTHER
 Bergner	9	NOUN
 Filmprojekten	9	NOUN
 Filminstitut	9	NOUN
@@ -103055,7 +102969,7 @@ zwielichtige	9	OTHER
 Haro	9	NOUN
 Nekes	9	NOUN
 Wortmann	9	NOUN
-Schweiger	9	NOUN
+Schweiger	28	NOUN
 Kinowelt	9	NOUN
 Carlotta	9	NOUN
 Mittelwertbildung	9	NOUN
@@ -103331,7 +103245,7 @@ PHB	9	NOUN
 Essentials	9	NOUN
 Kiesow	9	NOUN
 spannender	9	OTHER
-Rur	9	NOUN
+Rur	11	NOUN
 zweimonatlich	9	ADJECTIVE,OTHER
 Steinbocks	9	NOUN
 Dezembers	9	NOUN
@@ -103563,7 +103477,7 @@ Furanocumarine	9	NOUN
 Kerbel	9	NOUN
 Tukey	9	NOUN
 Signalprozessor	9	NOUN
-Aktor	9	NOUN
+Aktor	20	NOUN
 Gleitkommazahl	9	NOUN
 schleift	9	OTHER
 bringende	9	OTHER
@@ -103705,7 +103619,6 @@ Theologien	9	NOUN
 Prodikos	9	NOUN
 zuzumuten	9	VERB
 Prädikator	9	NOUN
-omne	9	OTHER
 Strebevermögen	9	NOUN
 unsittlich	9	ADJECTIVE,OTHER
 kommutieren	9	VERB
@@ -103777,7 +103690,6 @@ auseinandergezogen	9	VERB
 zubewegen	9	VERB
 oblique	9	ADJECTIVE,OTHER
 logarithmischer	9	OTHER
-Stuff	9	NOUN,OTHER
 undeutliche	9	OTHER
 Clipper	9	NOUN
 Erdgöttin	9	NOUN
@@ -103872,7 +103784,7 @@ Wellenberge	9	NOUN
 Noethers	9	NOUN
 Rigorosum	9	NOUN
 Essigsäuregärung	9	NOUN
-Menten	9	NOUN
+Menten	21	NOUN
 Energiebetrag	9	NOUN
 allosterisch	9	OTHER
 Makrofamilie	9	NOUN
@@ -103925,7 +103837,7 @@ Brutgebieten	9	NOUN
 Nestes	9	NOUN
 geknackt	9	OTHER
 Schnorr	9	NOUN
-Davie	9	NOUN
+Davie	24	NOUN
 ungünstigste	9	OTHER
 Rücktransformation	9	NOUN
 Polynomring	9	NOUN
@@ -104030,7 +103942,7 @@ Eingriffsmöglichkeiten	9	NOUN
 vorwegnehmen	9	VERB
 Renoirs	9	NOUN
 Burnett	9	NOUN
-jäh	9	ADJECTIVE,OTHER
+jäh	14	ADJECTIVE,OTHER
 skrupelloser	9	OTHER
 mittelmäßige	9	OTHER
 Unchained	9	NOUN
@@ -104219,7 +104131,7 @@ Zentauren	9	NOUN
 einsamer	9	OTHER
 Plattencover	9	NOUN
 Einhörner	9	NOUN
-Haden	9	NOUN
+Haden	22	NOUN
 Spielkarte	9	NOUN
 Suomen	9	NOUN
 Stufenwechsel	9	NOUN
@@ -105003,7 +104915,7 @@ fortdauernder	9	OTHER
 dringlicher	9	OTHER
 panhellenischen	9	OTHER
 Miniaturmalerei	9	NOUN
-Rud	9	NOUN
+Rud	11	NOUN
 Cierva	9	NOUN
 Blattverstellung	9	NOUN
 Großserie	9	NOUN
@@ -105417,7 +105329,7 @@ ausersehen	9	VERB
 jeunes	9	NOUN,OTHER
 Chiracs	9	NOUN
 Unterdialekte	9	NOUN
-traditionelleren	9	OTHER
+traditionelleren	10	OTHER
 Köpfchen	9	NOUN
 standardsprachlichen	9	OTHER
 Bereschit	9	NOUN
@@ -105507,7 +105419,6 @@ erwirkten	9	VERB
 Archivbestände	9	NOUN
 Privilegs	9	NOUN
 Kirchenrat	9	NOUN
-Ehr	9	NOUN,OTHER
 entrichtende	9	OTHER
 Wiederholungsfall	9	NOUN
 säumten	9	VERB
@@ -105780,7 +105691,7 @@ Kreditbegriff	9	NOUN
 Handelshäuser	9	NOUN
 kreisunmittelbare	9	OTHER
 Kreisbibliothek	9	NOUN
-Rong	9	NOUN
+Rong	13	NOUN
 Schäfers	9	NOUN
 Djebel	9	NOUN
 Verwaltungshauptamt	9	NOUN
@@ -105980,7 +105891,7 @@ Ifo	9	NOUN,OTHER
 Schellen	9	NOUN
 schlau	9	ADJECTIVE,OTHER
 Tastaturlayout	9	NOUN
-Laren	9	NOUN
+Laren	19	NOUN
 Salmo	9	NOUN
 Orlow	9	NOUN
 Smolensker	9	NOUN
@@ -106728,7 +106639,7 @@ Bütow	9	NOUN
 Krewo	9	NOUN
 Saybuscher	9	NOUN
 Altstädtische	9	NOUN,OTHER
-Brieg	9	NOUN
+Brieg	22	NOUN
 Wilanów	9	NOUN
 Hirschberger	9	NOUN
 Śląskie	9	NOUN,OTHER
@@ -106832,7 +106743,6 @@ Gorda	9	NOUN
 besterhaltene	9	OTHER
 Cidade	9	NOUN
 Verfassungsstaates	9	NOUN
-Rauh	9	NOUN,OTHER
 Produktionsvolumen	9	NOUN
 Raumkapseln	9	NOUN
 Cordwainer	9	NOUN
@@ -107087,7 +106997,7 @@ Pfahlgründung	9	NOUN
 Speicherbecken	9	NOUN
 Wanderkarten	9	NOUN
 Geschmackssinn	9	NOUN
-wuchtige	9	OTHER
+wuchtige	58	OTHER
 Bodentyp	9	NOUN
 Karstquellen	9	NOUN
 Quenstedt	9	NOUN
@@ -107103,7 +107013,6 @@ MDMA	9	NOUN
 Kaktus	9	NOUN
 vorbeigeführt	9	OTHER
 Kokons	9	NOUN
-Sunne	9	NOUN,OTHER
 Strahlungsgleichgewicht	9	NOUN
 absinkenden	9	OTHER
 Dokumenttypen	9	NOUN
@@ -107163,7 +107072,7 @@ Rocco	9	NOUN
 regionalisierte	9	OTHER
 Piesteritz	9	NOUN
 Windkraftnutzung	9	NOUN
-sächsischem	9	OTHER
+sächsischem	10	OTHER
 Doppelkapelle	9	NOUN
 Stephani	9	NOUN
 Lauenburgische	9	NOUN,OTHER
@@ -107198,7 +107107,7 @@ Woodville	9	NOUN
 Redens	9	NOUN
 rechteckigem	9	OTHER
 Phasenwinkel	9	NOUN
-Waben	9	NOUN
+Waben	13	NOUN
 Einwölbung	9	NOUN
 Glockenstube	9	NOUN
 Querschnitten	9	NOUN
@@ -107224,7 +107133,7 @@ serifenlose	9	OTHER
 Whittaker	9	NOUN
 Epidauros	9	NOUN
 Stahlrohr	9	NOUN
-typischem	9	OTHER
+typischem	11	OTHER
 Regionalentwicklung	9	NOUN
 exportorientierten	9	OTHER
 Freiheitsberaubung	9	NOUN
@@ -107482,7 +107391,7 @@ Mephistopheles	9	NOUN
 DMCA	9	NOUN
 gewünschtes	9	OTHER
 Kinderchirurgie	9	NOUN
-Reusen	9	NOUN
+Reusen	12	NOUN
 Mehrheitsbeteiligung	9	NOUN
 katarische	9	OTHER
 Objektivdurchmesser	9	NOUN
@@ -107528,7 +107437,7 @@ Weltbankgruppe	9	NOUN
 Viszeralchirurgie	9	NOUN
 Tennyson	9	NOUN
 Poems	9	NOUN
-Plath	9	NOUN
+Plath	67	NOUN
 drittkleinste	9	OTHER
 Kreisform	9	NOUN
 Krummhörn	9	NOUN
@@ -108015,7 +107924,6 @@ konjunkturelle	9	OTHER
 Inlandsverkehr	9	NOUN
 Claro	9	NOUN,OTHER
 Afrobeats	9	NOUN
-Gele	9	NOUN
 machtvollen	9	OTHER
 Ehrverletzung	9	NOUN
 ghanaische	9	OTHER
@@ -108413,7 +108321,7 @@ Radsatzwellen	9	NOUN
 TUIfly	9	NOUN
 Bundesdatenschutzgesetz	9	NOUN
 Tijuca	9	NOUN
-Spanning	9	NOUN
+Spanning	12	NOUN
 gebotener	9	OTHER
 Nordrussland	9	NOUN
 Rundfunkstaatsvertrag	9	NOUN
@@ -108447,7 +108355,7 @@ Henrichshütte	9	NOUN
 Kuki	9	NOUN
 FOMC	9	NOUN
 Polizeifahrzeuge	9	NOUN
-Abheilung	9	NOUN
+Abheilung	12	NOUN
 Genickschussanlage	9	NOUN
 Schutzhaftlagers	9	NOUN
 Forschungsinstituts	9	NOUN
@@ -108514,7 +108422,7 @@ Hüllhorst	9	NOUN
 bespitzelt	9	OTHER
 linksextremistischen	9	OTHER
 Haye	9	NOUN
-Fußfall	9	NOUN
+Fußfall	14	NOUN
 Diethelm	9	NOUN
 Spyris	9	NOUN
 Rogiers	9	NOUN
@@ -109056,7 +108964,7 @@ Schnellzugwagen	9	NOUN
 Keneallys	9	NOUN
 Glomerulus	9	NOUN
 Investmentbanking	9	NOUN
-Hansea	9	NOUN
+Hansea	16	NOUN
 Bavier	9	NOUN
 Shōrin	9	NOUN
 eingewechselt	9	OTHER
@@ -109108,7 +109016,7 @@ Sotomayor	9	NOUN
 Doughty	9	NOUN
 Genossenschaftsbewegung	9	NOUN
 Choralkantate	9	NOUN
-Janes	9	NOUN
+Janes	22	NOUN
 Neuverpflichtungen	9	NOUN
 Sportvorstand	9	NOUN
 Labbadia	9	NOUN
@@ -109150,7 +109058,7 @@ Fanfani	9	NOUN
 Mitfahrzentrale	9	NOUN
 Zipcar	9	NOUN
 Celine	9	NOUN
-Elfe	9	NOUN
+Elfe	15	NOUN
 Inhalationsanästhesie	9	NOUN
 Petershütte	9	NOUN
 Welper	9	NOUN
@@ -109484,7 +109392,7 @@ Ibrāhīm	8	NOUN
 Iskander	8	NOUN
 einhellige	8	OTHER
 Fortsetzer	8	NOUN
-Aram	8	NOUN
+Aram	11	NOUN
 Zeitabschnitts	8	NOUN	Zeitabschnitt
 Tontäfelchen	8	NOUN
 Handelsstationen	8	NOUN	Handelsstation
@@ -110465,7 +110373,7 @@ Oberstein	8	NOUN
 Gastrolle	8	NOUN
 Musikalben	8	NOUN
 Respect	8	NOUN
-liehen	8	VERB
+liehen	61	VERB
 Leistungskraft	8	NOUN
 Benchmarks	8	NOUN	Benchmark
 Bina	8	NOUN,OTHER
@@ -110542,7 +110450,6 @@ Rheinhäfen	8	NOUN
 Freizeitverkehr	8	NOUN
 Langzeitarchivierung	8	NOUN
 Fahl	8	NOUN,OTHER
-Reds	8	NOUN
 Schulgesetz	8	NOUN
 Prozessorzeit	8	NOUN
 Kommandosprache	8	NOUN
@@ -110637,7 +110544,7 @@ feurig	8	ADJECTIVE,OTHER
 Dernburg	8	NOUN
 Zweckverbandes	8	NOUN
 Tauentzienstraße	8	NOUN
-führendem	8	OTHER
+führendem	12	OTHER
 Nollendorfstraße	8	NOUN
 Ceciliengärten	8	NOUN
 rosafarben	8	ADJECTIVE,OTHER
@@ -110742,7 +110649,7 @@ campestris	8	OTHER
 Charm	8	NOUN,OTHER
 Bundesgesundheitsamtes	8	NOUN
 Teilblütenständen	8	NOUN	Teilblütenstände
-Charley	8	NOUN
+Charley	22	NOUN
 raueren	8	OTHER
 Blunt	8	NOUN
 vulgären	8	OTHER
@@ -110866,7 +110773,7 @@ EuroLeague	8	NOUN
 Basketballspiel	8	NOUN
 Ballsportarten	8	NOUN
 Basketballs	8	NOUN	Basketball
-anerkanntesten	8	OTHER
+anerkanntesten	10	OTHER
 Bestechungsgelder	8	NOUN
 GoodFellas	8	NOUN
 BAA	8	NOUN
@@ -111023,7 +110930,7 @@ entsendete	8	OTHER
 Standesstimme	8	NOUN
 Rois	8	NOUN
 Sichtbeton	8	NOUN
-gewähltem	8	OTHER
+gewähltem	9	OTHER
 entmischen	8	NOUN,OTHER,VERB
 Bluten	380	NOUN,OTHER	Blut
 Qualitätskriterium	8	NOUN
@@ -111046,7 +110953,7 @@ Wahlphase	8	NOUN
 nötigt	8	OTHER
 bundeseigenen	8	OTHER
 einfordert	8	OTHER
-Maunz	8	NOUN,OTHER
+Maunz	11	NOUN,OTHER
 wirtschaftsnahen	8	OTHER
 Altersrekord	8	NOUN
 Kanzlern	8	NOUN	Kanzler
@@ -111763,7 +111670,6 @@ existence	8	OTHER
 Wallaces	8	NOUN	Wallace
 Hirschgeweih	8	NOUN
 Pflanzenbau	8	NOUN
-saz	8	OTHER
 ganzseitige	8	OTHER
 fingiert	8	OTHER
 Beizjagd	8	NOUN
@@ -111799,7 +111705,7 @@ Singularform	8	NOUN
 Divergenzen	8	NOUN	Divergenz
 Attributs	8	NOUN	Attribut
 Cartoonist	8	NOUN
-Louie	8	NOUN
+Louie	17	NOUN
 Daredevil	8	NOUN
 Maillot	8	NOUN,OTHER
 siebzehnjährige	8	NOUN,OTHER
@@ -111852,7 +111758,6 @@ Schiffsgröße	8	NOUN
 Standardization	8	NOUN
 kommazahl	8	NOUN,OTHER
 standardkonformen	8	OTHER
-Coded	8	NOUN
 Programmierers	8	NOUN	Programmierer
 fehlerhaftes	8	OTHER
 Betriebssicherheit	8	NOUN
@@ -112573,7 +112478,7 @@ lebenserhaltenden	8	OTHER
 Seerechtsübereinkommen	8	NOUN
 präge	8	OTHER
 fairer	8	OTHER
-werfe	8	OTHER
+werfe	30	OTHER
 lückenlosen	8	OTHER
 marginalisierte	8	OTHER
 Autokraten	8	NOUN
@@ -112949,7 +112854,7 @@ Entfernungsmessungen	8	NOUN	Entfernungsmessung
 Vernes	8	NOUN	Verne
 Osterrechnung	8	NOUN
 Regenwaldgebieten	8	NOUN	Regenwaldgebiete
-Aby	8	NOUN
+Aby	29	NOUN
 guineische	8	OTHER
 Ivorer	8	NOUN
 zusammenzuleben	8	VERB
@@ -112990,7 +112895,7 @@ kubistisch	8	ADJECTIVE,OTHER
 Geisterstadt	8	NOUN
 Pinselstrichen	8	NOUN	Pinselstrich
 Passante	8	NOUN	Passant
-wuchtigen	8	OTHER
+wuchtigen	21	OTHER
 Materialwert	8	NOUN
 verschlissen	8	VERB,ADJECTIVE
 Garnisonstruppen	8	NOUN
@@ -113089,7 +112994,7 @@ Sichtwinkel	8	NOUN
 Greifer	8	NOUN
 Ventilator	8	NOUN
 Lichtleistung	8	NOUN
-Gels	8	NOUN	Gel
+Gels	19	NOUN	Gel
 einwandfreien	8	OTHER
 Gegenargument	8	NOUN
 Somateria	8	NOUN
@@ -113578,7 +113483,7 @@ holometabolen	8	OTHER
 Punktaugen	8	NOUN
 Puppenstadium	8	NOUN
 Ejakulat	8	NOUN
-engerem	8	OTHER
+engerem	10	OTHER
 Spitzmäuse	8	NOUN
 Maulwürfe	8	NOUN	Maulwurf
 Harthausen	8	NOUN
@@ -114351,7 +114256,7 @@ reichsunmittelbares	8	OTHER
 Reichsterritorien	8	NOUN
 Erbländer	8	NOUN
 Reichsrechten	8	NOUN	Reichsrechte
-Zugs	8	NOUN	Zug
+Zugs	41	NOUN	Zug
 Gille	8	NOUN
 Marcelle	8	NOUN
 Ausgleichspolitik	8	NOUN
@@ -114553,7 +114458,7 @@ herausfiltern	8	VERB
 KdU	8	NOUN
 anhebt	8	OTHER
 unparteiisch	8	ADJECTIVE,OTHER
-bereite	8	OTHER
+bereite	256	OTHER
 Cultur	8	NOUN
 Laotse	8	NOUN
 Luo	8	NOUN
@@ -114623,7 +114528,6 @@ Proteinsequenzen	8	NOUN
 Übertragungsfehler	8	NOUN
 Hintergrundrauschen	8	NOUN
 Calderen	8	NOUN
-Biot	8	NOUN
 kurzgeschlossen	8	VERB
 Fallunterscheidungen	8	NOUN	Fallunterscheidung
 Hinterautal	8	NOUN
@@ -114661,7 +114565,6 @@ Ghalib	8	NOUN
 Raga	8	NOUN
 Fürstenhöfe	8	NOUN	Fürstenhof
 gefächerte	8	OTHER
-sab	8	NOUN,OTHER
 Nilschlamm	8	NOUN
 Bewässerungskanäle	8	NOUN
 Regenfeldbau	8	NOUN
@@ -114981,7 +114884,7 @@ verinnerlichen	8	VERB
 kommunizierende	8	NOUN,OTHER
 Amöben	8	NOUN
 eineiiger	8	OTHER
-fiele	8	OTHER
+fiele	188	OTHER
 Sustainability	8	NOUN
 Weltgipfel	8	NOUN
 Instrumentariums	8	NOUN	Instrumentarium
@@ -115074,7 +114977,7 @@ wasserreichsten	8	OTHER
 Themenparks	8	NOUN	Themenpark
 Zementindustrie	8	NOUN
 Erwerbslose	8	NOUN
-wichtigem	8	OTHER
+wichtigem	21	OTHER
 Schulabbrecher	8	NOUN
 Aiman	8	NOUN
 minütiger	8	OTHER
@@ -115087,7 +114990,7 @@ Stephansplatz	8	NOUN
 rheinabwärts	8	OTHER
 Grenzsteine	8	NOUN	Grenzstein
 Streckenabschnitts	8	NOUN	Streckenabschnitt
-Bohn	8	NOUN
+Bohn	17	NOUN
 Madaus	8	NOUN
 herrschaftsfreien	8	OTHER
 Geheimbünden	8	NOUN	Geheimbund
@@ -115148,7 +115051,7 @@ sanctam	8	OTHER
 Caesarius	8	NOUN
 Akkons	8	NOUN	Akkon
 Sinowatz	8	NOUN
-oberstem	8	NOUN,OTHER
+oberstem	10	NOUN,OTHER
 missliebigen	8	OTHER
 Polytechnikums	8	NOUN	Polytechnikum
 Maschinenmodells	8	NOUN	Maschinenmodell
@@ -115303,7 +115206,7 @@ Empowerment	8	NOUN
 Gebärmutterhalskrebs	8	NOUN
 Seglern	8	NOUN	Segler
 punisch	8	NOUN,ADJECTIVE,OTHER
-Rammen	8	NOUN,VERB,OTHER
+Rammen	73	NOUN,VERB,OTHER
 Hauptgötter	8	NOUN	Hauptgott
 Stadtgöttin	8	NOUN
 gesäumte	8	OTHER
@@ -119180,7 +119083,7 @@ Regulationen	34	NOUN	Regulation
 Kirchturms	34	NOUN	Kirchturm
 Skis	34	NOUN	Ski
 Losts	34	NOUN	Lost
-Loste	34	NOUN	Lost
+Loste	42	NOUN	Lost
 Losten	34	NOUN	Lost
 Clane	34	NOUN	Clan
 Clanen	34	NOUN	Clan
@@ -119913,7 +119816,7 @@ Halbjahren	29	NOUN	Halbjahr
 Pleistozäne	29	NOUN	Pleistozän
 Chamn	29	NOUN	Cham
 Rückbesinnungen	29	NOUN	Rückbesinnung
-Bans	29	NOUN	Ban
+Bans	41	NOUN	Ban
 Banen	29	NOUN	Ban
 Minnas	29	NOUN	Minna
 Ganymede	29	NOUN	Ganymed
@@ -119927,7 +119830,7 @@ Kristallisationen	28	NOUN	Kristallisation
 Sortiments	28	NOUN	Sortiment
 Sortimente	28	NOUN	Sortiment
 Sortimenten	28	NOUN	Sortiment
-Hais	28	NOUN	Hai
+Hais	58	NOUN	Hai
 Erotiken	28	NOUN	Erotik
 Nitrates	28	NOUN	Nitrat
 Salzwassers	28	NOUN	Salzwasser
@@ -120866,7 +120769,7 @@ Straßenbaus	24	NOUN	Straßenbau
 Straßenbauten	24	NOUN	Straßenbau
 Gentechniken	24	NOUN	Gentechnik
 Farbstoffs	24	NOUN	Farbstoff
-Labe	24	NOUN	Lab
+Labe	52	NOUN	Lab
 Laben	24	NOUN	Lab
 Oppidums	24	NOUN	Oppidum
 Oppidan	24	NOUN	Oppidum
@@ -121146,7 +121049,7 @@ Minervas	23	NOUN	Minerva
 Johannesevangelien	23	NOUN	Johannesevangelium
 Forschungsgebietes	23	NOUN	Forschungsgebiet
 Forschungsgebieten	23	NOUN	Forschungsgebiet
-Junos	23	NOUN	Juno
+Junos	40	NOUN	Juno
 Beichten	23	NOUN	Beichte
 Frühphasen	23	NOUN	Frühphase
 Gleichrichters	23	NOUN	Gleichrichter
@@ -121788,7 +121691,7 @@ Häretikers	21	NOUN	Häretiker
 Freimaurereien	21	NOUN	Freimaurerei
 Anklägers	21	NOUN	Ankläger
 Anklägern	21	NOUN	Ankläger
-Grippen	21	NOUN	Grippe
+Grippen	50	NOUN	Grippe
 Homepages	21	NOUN	Homepage
 Bindestrichs	21	NOUN	Bindestrich
 Bindestrichen	21	NOUN	Bindestrich
@@ -124041,7 +123944,7 @@ Gegenpäpste	15	NOUN	Gegenpapst
 Gegenpäpsten	15	NOUN	Gegenpapst
 Lachses	15	NOUN	Lachs
 Lachsen	15	NOUN	Lachs
-Quells	15	NOUN	Quell
+Quells	22	NOUN	Quell
 Kriegswirtschaften	15	NOUN	Kriegswirtschaft
 Schutzmächten	15	NOUN	Schutzmacht
 Spitzers	15	NOUN	spitz
@@ -124434,9 +124337,9 @@ Periodizitäten	15	NOUN	Periodizität
 Eigenwertes	15	NOUN	Eigenwert
 Badeortes	15	NOUN	Badeort
 Gesellschaftskritiken	15	NOUN	Gesellschaftskritik
-Jaguars	15	NOUN	Jaguar
-Jaguare	15	NOUN	Jaguar
-Jaguaren	15	NOUN	Jaguar
+Jaguars	44	NOUN	Jaguar
+Jaguare	44	NOUN	Jaguar
+Jaguaren	44	NOUN	Jaguar
 Europaparlaments	15	NOUN	Europaparlament
 Europaparlamente	15	NOUN	Europaparlament
 Europaparlamenten	15	NOUN	Europaparlament
@@ -125305,7 +125208,7 @@ Theaterkritikern	13	NOUN	Theaterkritiker
 Urbilds	13	NOUN	Urbild
 Urbildern	13	NOUN	Urbild
 Glandes	13	NOUN	Glans
-Mitren	13	NOUN	Mitra
+Mitren	31	NOUN	Mitra
 Ungewissheiten	13	NOUN	Ungewissheit
 Boosters	13	NOUN	Booster
 Feudalismuse	13	NOUN	Feudalismus
@@ -129547,7 +129450,7 @@ Freiheitsgrads	9	NOUN	Freiheitsgrad
 Abkunften	9	NOUN	Abkunft
 Grats	9	NOUN	Grat
 Grate	9	NOUN	Grat
-Graten	9	NOUN	Grat
+Graten	14	NOUN	Grat
 Landverbindungen	9	NOUN	Landverbindung
 Kündigungsschutzes	9	NOUN	Kündigungsschutz
 Kündigungsschutze	9	NOUN	Kündigungsschutz
@@ -130184,7 +130087,7 @@ Spielballes	8	NOUN	Spielball
 Spielbälle	8	NOUN	Spielball
 Spielbällen	8	NOUN	Spielball
 Kalkulationen	8	NOUN	Kalkulation
-Togen	8	NOUN	Toga
+Togen	13	NOUN	Toga
 Andersdenkender	8	NOUN	Andersdenkende
 Vollzeiten	8	NOUN	Vollzeit
 Alleinstellungsmerkmales	8	NOUN	Alleinstellungsmerkmal
@@ -130565,7 +130468,7 @@ Eingeständnisse	8	NOUN	Eingeständnis
 Eingeständnissen	8	NOUN	Eingeständnis
 Sammelbeckens	8	NOUN	Sammelbecken
 Parteilinien	8	NOUN	Parteilinie
-Studis	8	NOUN	Studi
+Studis	23	NOUN	Studi
 Handelsgesetzbuchs	8	NOUN	Handelsgesetzbuch
 Handelsgesetzbücher	8	NOUN	Handelsgesetzbuch
 Handelsgesetzbüchern	8	NOUN	Handelsgesetzbuch
@@ -131889,7 +131792,7 @@ Fischereihäfen	7	NOUN	Fischereihafen
 Schlauchbootes	7	NOUN	Schlauchboot
 Armillarsphären	7	NOUN	Armillarsphäre
 Anstands	7	NOUN	Anstand
-Anstanden	7	NOUN	Anstand
+Anstanden	8	NOUN	Anstand
 Anstände	7	NOUN	Anstand
 Anständen	7	NOUN	Anstand
 Sommerhauses	7	NOUN	Sommerhaus
@@ -133201,7 +133104,7 @@ Köchinnen	7	NOUN	Köchin
 Europatourneen	7	NOUN	Europatournee
 Firnes	7	NOUN	Firn
 Firne	7	NOUN	Firn
-Firnen	7	NOUN	Firn
+Firnen	10	NOUN	Firn
 Optikers	7	NOUN	Optiker
 Optikern	7	NOUN	Optiker
 Abbildungsqualitäten	7	NOUN	Abbildungsqualität
@@ -134682,7 +134585,7 @@ Grooves	6	NOUN	Groove
 Grooven	6	NOUN	Groove
 Substantivierungen	6	NOUN	Substantivierung
 Impotenzen	6	NOUN	Impotenz
-Taren	6	NOUN	Tara
+Taren	22	NOUN	Tara
 Aufenthaltsrechtes	6	NOUN	Aufenthaltsrecht
 Aufenthaltsrechte	6	NOUN	Aufenthaltsrecht
 Aufenthaltsrechten	6	NOUN	Aufenthaltsrecht
@@ -135248,7 +135151,7 @@ Pauperismuse	6	NOUN	Pauperismus
 Pauperismusen	6	NOUN	Pauperismus
 Schurzes	6	NOUN	Schurz
 Schurze	6	NOUN	Schurz
-Schurzen	6	NOUN	Schurz
+Schurzen	11	NOUN	Schurz
 Kuipergürteln	6	NOUN	Kuipergürtel
 Totenkultes	6	NOUN	Totenkult
 Totenkulte	6	NOUN	Totenkult
@@ -135380,7 +135283,7 @@ Sechsers	6	NOUN	Sechser
 Sechsern	6	NOUN	Sechser
 Bodenfruchtbarkeiten	6	NOUN	Bodenfruchtbarkeit
 Länderebenen	6	NOUN	Länderebene
-Ablagen	6	NOUN	Ablage
+Ablagen	16	NOUN	Ablage
 Lindenholzes	6	NOUN	Lindenholz
 Lindenhölzer	6	NOUN	Lindenholz
 Lindenhölzern	6	NOUN	Lindenholz
@@ -135412,7 +135315,6 @@ Kunstbetriebe	6	NOUN	Kunstbetrieb
 Kunstbetrieben	6	NOUN	Kunstbetrieb
 Bilderschriften	6	NOUN	Bilderschrift
 Wehrkirchen	6	NOUN	Wehrkirche
-Forks	6	NOUN	Fork
 Menopausen	6	NOUN	Menopause
 Pflegeversicherungen	6	NOUN	Pflegeversicherung
 Kurzfassungen	6	NOUN	Kurzfassung
@@ -138526,7 +138428,6 @@ Lagerfeuers	5	NOUN	Lagerfeuer
 Lagerfeuern	5	NOUN	Lagerfeuer
 Viehweiden	5	NOUN	Viehweide
 Dunges	5	NOUN	Dung
-Dunge	5	NOUN	Dung
 Dungen	5	NOUN	Dung
 Bootsbaues	5	NOUN	Bootsbau
 Bootsbauten	5	NOUN	Bootsbau
@@ -138671,7 +138572,7 @@ Seenoten	5	NOUN	Seenot
 Utrums	5	NOUN	Utrum
 Utran	5	NOUN	Utrum
 Eiters	5	NOUN	Eiter
-Eitern	5	NOUN	Eiter
+Eitern	21	NOUN	Eiter
 Exklusivitäten	5	NOUN	Exklusivität
 Backsteingebäudes	5	NOUN	Backsteingebäude
 Backsteingebäuden	5	NOUN	Backsteingebäude
@@ -140223,7 +140124,7 @@ Cessnas	4	NOUN	Cessna
 Ultraleichtflugzeuges	4	NOUN	Ultraleichtflugzeug
 Mustangs	4	NOUN	Mustang
 Russkis	4	NOUN	Russki
-Elbs	4	NOUN	Elb
+Elbs	15	NOUN	Elb
 Notarzteinsatzfahrzeugs	4	NOUN	Notarzteinsatzfahrzeug
 Notarzteinsatzfahrzeuge	4	NOUN	Notarzteinsatzfahrzeug
 Notarzteinsatzfahrzeugen	4	NOUN	Notarzteinsatzfahrzeug
@@ -140349,7 +140250,7 @@ Transgressionen	4	NOUN	Transgression
 Reeden	4	NOUN	Reede
 Sterilitäten	4	NOUN	Sterilität
 Zweideutigkeiten	4	NOUN	Zweideutigkeit
-Hags	4	NOUN	Hag
+Hags	43	NOUN	Hag
 Obdaches	4	NOUN	Obdach
 Obdächer	4	NOUN	Obdach
 Obdächern	4	NOUN	Obdach
@@ -141325,7 +141226,7 @@ Abbranden	4	NOUN	Abbrand
 Abbrände	4	NOUN	Abbrand
 Abbränden	4	NOUN	Abbrand
 Lokalanästhesien	4	NOUN	Lokalanästhesie
-Verven	4	NOUN	Verve
+Verven	6	NOUN	Verve
 Einzelspielers	4	NOUN	Einzelspieler
 Einzelspielern	4	NOUN	Einzelspieler
 Staatsorganes	4	NOUN	Staatsorgan
@@ -141747,7 +141648,7 @@ Schabern	4	NOUN	Schaber
 Velodroms	4	NOUN	Velodrom
 Velodrome	4	NOUN	Velodrom
 Velodromen	4	NOUN	Velodrom
-Zehs	4	NOUN	Zeh
+Zehs	6	NOUN	Zeh
 Eroberungsversuchs	4	NOUN	Eroberungsversuch
 Eroberungsversuchen	4	NOUN	Eroberungsversuch
 Ölhafens	4	NOUN	Ölhafen
@@ -141786,7 +141687,6 @@ Thronanwärtern	4	NOUN	Thronanwärter
 Nichtschwimmers	4	NOUN	Nichtschwimmer
 Nichtschwimmern	4	NOUN	Nichtschwimmer
 Trauerarbeiten	4	NOUN	Trauerarbeit
-Rahen	4	NOUN	Rah
 Untergrundbewegungen	4	NOUN	Untergrundbewegung
 Grundierungen	4	NOUN	Grundierung
 Hartweizens	4	NOUN	Hartweizen
@@ -142801,7 +142701,7 @@ Weltanschauungsgemeinschaften	4	NOUN	Weltanschauungsgemeinschaft
 Berufsoberschulen	4	NOUN	Berufsoberschule
 Handlings	4	NOUN	Handling
 Handlinge	4	NOUN	Handling
-Handlingen	4	NOUN	Handling
+Handlingen	13	NOUN	Handling
 Bleichmittels	4	NOUN	Bleichmittel
 Bleichmitteln	4	NOUN	Bleichmittel
 Schädlingsbefalles	4	NOUN	Schädlingsbefall
@@ -142973,7 +142873,7 @@ Ventilationen	4	NOUN	Ventilation
 Jagdbombers	4	NOUN	Jagdbomber
 Jagdbombern	4	NOUN	Jagdbomber
 Chanukkas	4	NOUN	Chanukka
-Abweisungen	4	NOUN	Abweisung
+Abweisungen	5	NOUN	Abweisung
 Kinderwunsches	4	NOUN	Kinderwunsch
 Kinderwünsche	4	NOUN	Kinderwunsch
 Kinderwünschen	4	NOUN	Kinderwunsch
@@ -143092,7 +142992,7 @@ Feldlazarette	4	NOUN	Feldlazarett
 Feldlazaretten	4	NOUN	Feldlazarett
 Juxes	4	NOUN	Jux
 Juxe	4	NOUN	Jux
-Juxen	4	NOUN	Jux
+Juxen	48	NOUN	Jux
 Tintenstrahldruckers	4	NOUN	Tintenstrahldrucker
 Tintenstrahldruckern	4	NOUN	Tintenstrahldrucker
 Schuldverhältnisses	4	NOUN	Schuldverhältnis
@@ -143822,7 +143722,7 @@ Flamencos	4	NOUN	Flamenco
 Mieterhöhungen	4	NOUN	Mieterhöhung
 Wahrheitsfindungen	4	NOUN	Wahrheitsfindung
 Härtlings	4	NOUN	Härtling
-Härtlinge	4	NOUN	Härtling
+Härtlinge	9	NOUN	Härtling
 Härtlingen	4	NOUN	Härtling
 Stutzens	4	NOUN	Stutzen
 Hausmittels	4	NOUN	Hausmittel
@@ -144920,7 +144820,7 @@ Augenspiegeln	3	NOUN	Augenspiegel
 Todesgefahren	3	NOUN	Todesgefahr
 Ausstellungsstücks	3	NOUN	Ausstellungsstück
 Landwirtschaftsschulen	3	NOUN	Landwirtschaftsschule
-Aloen	3	NOUN	Aloe
+Aloen	14	NOUN	Aloe
 Wedgwoode	3	NOUN	Wedgwood
 Wedgwooden	3	NOUN	Wedgwood
 Ragwurzen	3	NOUN	Ragwurz
@@ -145119,7 +145019,7 @@ Potentiometers	3	NOUN	Potentiometer
 Potentiometern	3	NOUN	Potentiometer
 Kerbels	3	NOUN	Kerbel
 Kerbeln	3	NOUN	Kerbel
-Aktors	3	NOUN	Aktor
+Aktors	4	NOUN	Aktor
 Wurmfortsatzes	3	NOUN	Wurmfortsatz
 Wurmfortsätze	3	NOUN	Wurmfortsatz
 Wurmfortsätzen	3	NOUN	Wurmfortsatz
@@ -146311,7 +146211,7 @@ Schienenersatzverkehrs	3	NOUN	Schienenersatzverkehr
 Schienenersatzverkehre	3	NOUN	Schienenersatzverkehr
 Schienenersatzverkehren	3	NOUN	Schienenersatzverkehr
 Städtelandschaften	3	NOUN	Städtelandschaft
-Abheilungen	3	NOUN	Abheilung
+Abheilungen	5	NOUN	Abheilung
 Lurchs	3	NOUN	Lurch
 Lurche	3	NOUN	Lurch
 Lurchen	3	NOUN	Lurch
@@ -146330,8 +146230,8 @@ Autogamien	3	NOUN	Autogamie
 Deliriums	3	NOUN	Delirium
 Delirien	3	NOUN	Delirium
 Fußfalles	3	NOUN	Fußfall
-Fußfälle	3	NOUN	Fußfall
-Fußfällen	3	NOUN	Fußfall
+Fußfälle	5	NOUN	Fußfall
+Fußfällen	5	NOUN	Fußfall
 Arbeitslosenraten	3	NOUN	Arbeitslosenrate
 Druckstockes	3	NOUN	Druckstock
 Druckstöcke	3	NOUN	Druckstock
@@ -146938,7 +146838,6 @@ Altersrekordes	3	NOUN	Altersrekord
 Altersrekorde	3	NOUN	Altersrekord
 Altersrekorden	3	NOUN	Altersrekord
 Kohleverflüssigungen	3	NOUN	Kohleverflüssigung
-Kirs	3	NOUN	Kir
 Ölraffinerien	3	NOUN	Ölraffinerie
 Schienenverbindungen	3	NOUN	Schienenverbindung
 Staatsphilosophien	3	NOUN	Staatsphilosophie
@@ -149883,7 +149782,7 @@ erbeute	18	VERB	erbeuten
 erbeutest	18	VERB	erbeuten
 erbeutetest	18	VERB	erbeuten
 erbeutetet	18	VERB	erbeuten
-erbeut	18	VERB	erbeuten
+erbeut	46	VERB	erbeuten
 vorgeherrscht	18	VERB	vorherrschen
 versöhn	18	VERB	versöhnen
 versöhnst	18	VERB	versöhnen
@@ -150282,7 +150181,7 @@ versichere	13	VERB	versichern
 rühre	13	VERB	rühren
 rührst	13	VERB	rühren
 rührtest	13	VERB	rühren
-rührten	13	VERB	rühren
+rührten	32	VERB	rühren
 rührtet	13	VERB	rühren
 postuliere	13	VERB	postulieren
 postulierst	13	VERB	postulieren
@@ -150887,7 +150786,7 @@ hinwegtäuschtet	9	VERB	hinwegtäuschen
 gehinwegtäuscht	9	VERB	hinwegtäuschen
 hinwegtäusch	9	VERB	hinwegtäuschen
 ziere	9	VERB	zieren
-zierst	9	VERB	zieren
+zierst	26	VERB	zieren
 ziertest	9	VERB	zieren
 ziertet	9	VERB	zieren
 konserviere	9	VERB	konservieren
@@ -150916,7 +150815,7 @@ reichertest	9	VERB	reicheren
 reicherten	9	VERB	reicheren
 reichertet	9	VERB	reicheren
 gereichert	9	VERB	reicheren
-weiger	9	VERB	weigern
+weiger	103	VERB	weigern
 weigerst	9	VERB	weigern
 weigertest	9	VERB	weigern
 weigertet	9	VERB	weigern
@@ -151047,8 +150946,8 @@ entkräftetest	8	VERB	entkräften
 entkräfteten	8	VERB	entkräften
 entkräftetet	8	VERB	entkräften
 entkräft	8	VERB	entkräften
-sieze	8	VERB	siezen
-siezt	8	VERB	siezen
+sieze	129	VERB	siezen
+siezt	31	VERB	siezen
 siezte	8	VERB	siezen
 sieztest	8	VERB	siezen
 siezten	8	VERB	siezen
@@ -151310,7 +151209,7 @@ harmonisierte	7	VERB	harmonisieren
 harmonisiertest	7	VERB	harmonisieren
 harmonisiertet	7	VERB	harmonisieren
 gefreut	7	VERB	freuen
-freu	7	VERB	freuen
+freu	32	VERB	freuen
 enthülle	7	VERB	enthüllen
 enthüllst	7	VERB	enthüllen
 enthülltest	7	VERB	enthüllen
@@ -151605,7 +151504,7 @@ bereue	6	VERB	bereuen
 bereust	6	VERB	bereuen
 bereutest	6	VERB	bereuen
 bereuten	6	VERB	bereuen
-bereutet	6	VERB	bereuen
+bereutet	38	VERB	bereuen
 bereu	6	VERB	bereuen
 schleppst	6	VERB	schleppen
 schlepptest	6	VERB	schleppen
@@ -151632,11 +151531,11 @@ straffte	5	VERB	straffen
 strafftest	5	VERB	straffen
 strafften	5	VERB	straffen
 strafftet	5	VERB	straffen
-hege	5	VERB	hegen
+hege	20	VERB	hegen
 hegst	5	VERB	hegen
 hegtest	5	VERB	hegen
 hegtet	5	VERB	hegen
-heg	5	VERB	hegen
+heg	25	VERB	hegen
 begutachte	5	VERB	begutachten
 begutachtest	5	VERB	begutachten
 begutachtetest	5	VERB	begutachten
@@ -152149,7 +152048,7 @@ ionisierst	5	VERB	ionisieren
 ionisiertest	5	VERB	ionisieren
 ionisiertet	5	VERB	ionisieren
 ionisier	5	VERB	ionisieren
-drifte	5	VERB	Drift
+drifte	24	VERB	Drift
 driftest	5	VERB	Drift
 driftet	5	VERB	Drift
 driftete	5	VERB	Drift
@@ -152203,7 +152102,7 @@ glätt	4	VERB	glätten
 bannst	4	VERB	bannen
 bannt	4	VERB	bannen
 banntest	4	VERB	bannen
-bannten	4	VERB	bannen
+bannten	6	VERB	bannen
 banntet	4	VERB	bannen
 konfisziere	4	VERB	konfiszieren
 konfiszierst	4	VERB	konfiszieren
@@ -152396,12 +152295,12 @@ sublimierten	4	VERB	sublimieren
 sublimiertet	4	VERB	sublimieren
 feile	4	VERB	feilen
 feilst	4	VERB	feilen
-feilt	4	VERB	feilen
-feilte	4	VERB	feilen
+feilt	8	VERB	feilen
+feilte	9	VERB	feilen
 feiltest	4	VERB	feilen
 feilten	4	VERB	feilen
 feiltet	4	VERB	feilen
-gefeilt	4	VERB	feilen
+gefeilt	9	VERB	feilen
 schmiere	4	VERB	schmieren
 schmierst	4	VERB	schmieren
 schmiert	4	VERB	schmieren
@@ -153486,7 +153385,7 @@ affirmativstem	5	ADJECTIVE	affirmativ
 affirmativsten	5	ADJECTIVE	affirmativ
 affirmativster	5	ADJECTIVE	affirmativ
 affirmativstes	5	ADJECTIVE	affirmativ
-afrikanischem	8	ADJECTIVE	afrikanisch
+afrikanischem	9	ADJECTIVE	afrikanisch
 aggressivere	150	ADJECTIVE	aggressiv
 aggressiverem	150	ADJECTIVE	aggressiv
 aggressiveren	150	ADJECTIVE	aggressiv
@@ -154111,7 +154010,7 @@ angreifbares	12	ADJECTIVE	angreifbar
 angrenzendem	26	ADJECTIVE	angrenzend
 angrenzendes	26	ADJECTIVE	angrenzend
 anhängige	9	ADJECTIVE	anhängig
-anhängigem	9	ADJECTIVE	anhängig
+anhängigem	12	ADJECTIVE	anhängig
 anhängiger	9	ADJECTIVE	anhängig
 anhängiges	9	ADJECTIVE	anhängig
 anmutige	4	ADJECTIVE	anmutig
@@ -157983,7 +157882,7 @@ deutschnationalstem	6	ADJECTIVE	deutschnational
 deutschnationalsten	6	ADJECTIVE	deutschnational
 deutschnationalster	6	ADJECTIVE	deutschnational
 deutschnationalstes	6	ADJECTIVE	deutschnational
-deutschsprachigem	18	ADJECTIVE	deutschsprachig
+deutschsprachigem	21	ADJECTIVE	deutschsprachig
 dezente	4	ADJECTIVE	dezent
 dezentem	4	ADJECTIVE	dezent
 dezenten	4	ADJECTIVE	dezent
@@ -158257,7 +158156,7 @@ divergentestem	6	ADJECTIVE	divergent
 divergentesten	6	ADJECTIVE	divergent
 divergentester	6	ADJECTIVE	divergent
 divergentestes	6	ADJECTIVE	divergent
-diversem	6	ADJECTIVE	divers
+diversem	7	ADJECTIVE	divers
 diversere	6	ADJECTIVE	divers
 diverserem	6	ADJECTIVE	divers
 diverseren	6	ADJECTIVE	divers
@@ -159035,7 +158934,7 @@ eingestürztes	9	ADJECTIVE	eingestürzt
 eingleisigem	10	ADJECTIVE	eingleisig
 eingleisiger	10	ADJECTIVE	eingleisig
 eingleisiges	10	ADJECTIVE	eingleisig
-einheimischem	7	ADJECTIVE	einheimisch
+einheimischem	8	ADJECTIVE	einheimisch
 einheitlichere	202	ADJECTIVE	einheitlich
 einheitlicherem	202	ADJECTIVE	einheitlich
 einheitlicheren	202	ADJECTIVE	einheitlich
@@ -159503,7 +159402,7 @@ englischstem	1074	ADJECTIVE	englisch
 englischsten	1074	ADJECTIVE	englisch
 englischster	1074	ADJECTIVE	englisch
 englischstes	1074	ADJECTIVE	englisch
-englischsprachigem	4	ADJECTIVE	englischsprachig
+englischsprachigem	5	ADJECTIVE	englischsprachig
 englischsprachiges	4	ADJECTIVE	englischsprachig
 enormem	107	ADJECTIVE	enorm
 enormere	107	ADJECTIVE	enorm
@@ -163446,7 +163345,7 @@ getötetem	458	ADJECTIVE	getötet
 getötetes	458	ADJECTIVE	getötet
 gewahre	4	ADJECTIVE	gewahr
 gewahrem	4	ADJECTIVE	gewahr
-gewahren	4	ADJECTIVE,VERB	gewahr
+gewahren	5	ADJECTIVE,VERB	gewahr
 gewahrer	4	ADJECTIVE	gewahr
 gewahres	4	ADJECTIVE	gewahr
 gewaltfreiem	8	ADJECTIVE	gewaltfrei
@@ -166073,7 +165972,7 @@ jahrhundertelangem	90	ADJECTIVE	jahrhundertelang
 jahrhundertelanges	90	ADJECTIVE	jahrhundertelang
 jahrzehntelangem	94	ADJECTIVE	jahrzehntelang
 jahrzehntelanges	94	ADJECTIVE	jahrzehntelang
-jeweiligem	4	ADJECTIVE	jeweilig
+jeweiligem	44	ADJECTIVE	jeweilig
 journalistischem	10	ADJECTIVE	journalistisch
 journalistisches	10	ADJECTIVE	journalistisch
 judenfreie	8	ADJECTIVE	judenfrei
@@ -166095,7 +165994,7 @@ jugendlichstes	6	ADJECTIVE	jugendlich
 juristischem	74	ADJECTIVE	juristisch
 jähe	4	ADJECTIVE	jäh
 jähem	4	ADJECTIVE	jäh
-jäher	4	ADJECTIVE	jäh
+jäher	11	ADJECTIVE	jäh
 jähere	4	ADJECTIVE	jäh
 jäherem	4	ADJECTIVE	jäh
 jäheren	4	ADJECTIVE	jäh
@@ -167613,7 +167512,6 @@ lapidarstem	6	ADJECTIVE	lapidar
 lapidarsten	6	ADJECTIVE	lapidar
 lapidarster	6	ADJECTIVE	lapidar
 lapidarstes	6	ADJECTIVE	lapidar
-lassem	16	ADJECTIVE	lass
 lasser	16	ADJECTIVE	lass
 lassere	16	ADJECTIVE	lass
 lasserem	16	ADJECTIVE	lass
@@ -173296,7 +173194,7 @@ satirischstem	28	ADJECTIVE	satirisch
 satirischsten	28	ADJECTIVE	satirisch
 satirischster	28	ADJECTIVE	satirisch
 satirischstes	28	ADJECTIVE	satirisch
-satte	10	ADJECTIVE	satt
+satte	15	ADJECTIVE	satt
 sattem	10	ADJECTIVE	satt
 satten	10	ADJECTIVE	satt
 satter	10	ADJECTIVE	satt
@@ -184011,8 +183909,8 @@ abenteuerten	1	VERB
 abenteuertest	1	VERB
 abenteuertet	1	VERB
 abgeartet	1	VERB
-abgebracht	1	VERB	abbringen
-abgebunden	1	VERB	abbinden
+abgebracht	9	VERB	abbringen
+abgebunden	4	VERB	abbinden
 abgedriftet	1	VERB
 abgedrückt	1	VERB
 abgedämpft	1	VERB
@@ -184021,8 +183919,8 @@ abgeflossen	1	VERB	abfließen
 abgegangen	1	VERB	abgehen
 abgeglitten	1	VERB	abgleiten
 abgehangen	1	VERB
-abgekommen	1	VERB	abkommen
-abgelebt	1	VERB	ableben
+abgekommen	2	VERB	abkommen
+abgelebt	4	VERB	ableben
 abgeredet	1	VERB
 abgerollt	1	VERB	abrollen
 abgerutscht	1	VERB	abrutschen
@@ -184057,7 +183955,7 @@ altertest	1	VERB	altern
 altertet	1	VERB	altern
 angeblickt	1	VERB
 angefasst	1	VERB	anfassen
-angegrenzt	1	VERB	angrenzen
+angegrenzt	3	VERB	angrenzen
 angehangen	1	VERB
 angeklickt	1	VERB	anklicken
 angeklungen	1	VERB	anklingen
@@ -184157,7 +184055,7 @@ ausgestochen	1	VERB	ausstechen
 ausspioniert	1	VERB	ausspionieren
 aßest	1	VERB	essen
 backe	1	VERB	backen
-backt	1	VERB	backen
+backt	2	VERB	backen
 badest	1	VERB	baden
 badet	1	VERB	baden
 badete	1	VERB	baden
@@ -184187,7 +184085,7 @@ bandet	1	VERB	binden
 bargst	1	VERB
 bargt	1	VERB
 barst	1	VERB	bersten
-barsten	1	VERB	bersten
+barsten	13	VERB	bersten
 barstest	1	VERB	bersten
 barstet	1	VERB	bersten
 batest	1	VERB	bitten
@@ -184207,15 +184105,15 @@ beantragtet	1	VERB	beantragen
 beantworte	1	VERB	beantworten
 beantwortest	1	VERB	beantworten
 beantwortetest	1	VERB	beantworten
-beantwortetet	1	VERB	beantworten
+beantwortetet	2	VERB	beantworten
 beauftrag	1	VERB	beauftragen
 beauftrage	1	VERB	beauftragen
 beauftragst	1	VERB	beauftragen
 beauftragtest	1	VERB	beauftragen
 beauftragtet	1	VERB	beauftragen
-bebe	1	VERB	beben
-bebst	1	VERB	beben
-bebt	1	VERB	beben
+bebe	8	VERB	beben
+bebst	3	VERB	beben
+bebt	4	VERB	beben
 bebte	1	VERB	beben
 bebten	1	VERB	beben
 bebtest	1	VERB	beben
@@ -184267,10 +184165,9 @@ befielen	1	VERB	befallen
 befielst	1	VERB	befallen
 befielt	1	VERB	befallen
 befindest	1	VERB	befinden
-befing	1	VERB	befangen
+befing	2	VERB	befangen
 befingen	1	VERB	befangen
 befingst	1	VERB	befangen
-befingt	1	VERB	befangen
 befremde	1	VERB	befremden
 befremdest	1	VERB	befremden
 befremdetest	1	VERB	befremden
@@ -184278,7 +184175,6 @@ befremdetet	1	VERB	befremden
 befuhrst	1	VERB	befahren
 befuhrt	1	VERB	befahren
 befundest	1	VERB
-befundet	1	VERB
 befundete	1	VERB
 befundeten	1	VERB
 befundetest	1	VERB
@@ -184303,7 +184199,6 @@ befürchtetest	1	VERB	befürchten
 befürchtetet	1	VERB	befürchten
 begabst	1	VERB	begeben
 begannst	1	VERB
-begannt	1	VERB
 begebe	1	VERB	begeben
 begebt	1	VERB	begeben
 begeh	1	VERB	begehen
@@ -184317,7 +184212,6 @@ begibst	1	VERB	begeben
 begieße	1	VERB	begießen
 begießt	1	VERB	begießen
 begingst	1	VERB	begehen
-begingt	1	VERB	begehen
 beginnst	1	VERB
 begleiche	1	VERB	begleichen
 begleichst	1	VERB	begleichen
@@ -184330,7 +184224,7 @@ beglich	1	VERB	begleichen
 beglichst	1	VERB	begleichen
 beglicht	1	VERB	begleichen
 begoss	1	VERB	begießen
-begossen	1	VERB	begießen
+begossen	2	VERB	begießen
 begossest	1	VERB	begießen
 begosst	1	VERB	begießen
 begrab	1	VERB	begraben
@@ -184339,7 +184233,7 @@ begrabt	1	VERB	begraben
 begreife	1	VERB	begreifen
 begreifst	1	VERB	begreifen
 begriffst	1	VERB	begreifen
-begrifft	1	VERB	begreifen
+begrifft	9	VERB	begreifen
 begrubst	1	VERB	begraben
 begrubt	1	VERB	begraben
 begräbst	1	VERB	begraben
@@ -184386,11 +184280,11 @@ beizte	1	VERB	beizen
 beizten	1	VERB	beizen
 beiztest	1	VERB	beizen
 beiztet	1	VERB	beizen
-beiße	1	VERB	beißen
+beiße	3	VERB	beißen
 bekamst	1	VERB	bekommen
 bekamt	1	VERB	bekommen
 bekanntest	1	VERB	bekennen
-bekanntet	1	VERB	bekennen
+bekanntet	8	VERB	bekennen
 bekanntgeworden	1	VERB	bekanntwerden
 bekenne	1	VERB	bekennen
 bekennst	1	VERB	bekennen
@@ -184415,8 +184309,8 @@ belad	1	VERB	beladen
 belade	1	VERB	beladen
 beladet	1	VERB	beladen
 belangst	1	VERB
-belangte	1	VERB
-belangten	1	VERB
+belangte	11	VERB
+belangten	6	VERB
 belangtest	1	VERB
 belangtet	1	VERB
 belass	1	VERB	belassen
@@ -184433,14 +184327,14 @@ belichte	1	VERB	belichten
 belichtest	1	VERB	belichten
 belichtetest	1	VERB	belichten
 belichtetet	1	VERB	belichten
-belieb	1	VERB	belieben
+belieb	3	VERB	belieben
 beliebe	1	VERB	belieben
 beliebet	1	VERB	belieben
 beliebst	1	VERB	belieben
 beliebtest	1	VERB	belieben
-beliebtet	1	VERB	belieben
+beliebtet	3	VERB	belieben
 beliefst	1	VERB	belaufen
-belieft	1	VERB	belaufen
+belieft	10	VERB	belaufen
 beließest	1	VERB	belassen
 beließt	1	VERB	belassen
 bellst	1	VERB	bellen
@@ -184515,9 +184409,9 @@ berieft	1	VERB
 berietest	1	VERB	beraten
 berietet	1	VERB	beraten
 beringst	1	VERB
-beringt	1	VERB
-beringte	1	VERB
-beringten	1	VERB
+beringt	15	VERB
+beringte	4	VERB
+beringten	3	VERB
 beringtest	1	VERB
 beringtet	1	VERB
 berlinere	1	VERB
@@ -184560,7 +184454,7 @@ beschlage	1	VERB	beschlagen
 beschlagnahm	1	VERB
 beschlagnahmst	1	VERB
 beschlagnahmtest	1	VERB
-beschlagnahmtet	1	VERB
+beschlagnahmtet	2	VERB
 beschlagt	1	VERB	beschlagen
 beschließe	1	VERB	beschließen
 beschlossest	1	VERB	beschließen
@@ -184599,7 +184493,7 @@ besieg	1	VERB	besiegen
 besiege	1	VERB	besiegen
 besiegst	1	VERB	besiegen
 besiegtest	1	VERB	besiegen
-besiegtet	1	VERB	besiegen
+besiegtet	2	VERB	besiegen
 besing	1	VERB	besingen
 besinge	1	VERB	besingen
 besingst	1	VERB	besingen
@@ -184613,7 +184507,7 @@ besprecht	1	VERB	besprechen
 bespreng	1	VERB	besprengen
 besprenge	1	VERB	besprengen
 besprengst	1	VERB	besprengen
-besprengt	1	VERB	besprengen
+besprengt	3	VERB	besprengen
 besprengte	1	VERB	besprengen
 besprengten	1	VERB	besprengen
 besprengtest	1	VERB	besprengen
@@ -184629,12 +184523,12 @@ bestandet	1	VERB	bestehen
 besteche	1	VERB	bestechen
 bestecht	1	VERB	bestechen
 besteckst	1	VERB
-besteckt	1	VERB
+besteckt	2	VERB
 besteckte	1	VERB
 besteckten	1	VERB
 bestecktest	1	VERB
 bestecktet	1	VERB
-besteh	1	VERB	bestehen
+besteh	19	VERB	bestehen
 bestehst	1	VERB	bestehen
 besteig	1	VERB	besteigen
 besteige	1	VERB	besteigen
@@ -184663,7 +184557,7 @@ betetest	1	VERB
 betetet	1	VERB
 betrafst	1	VERB
 betraft	1	VERB
-betragt	1	VERB	betragen
+betragt	2	VERB	betragen
 betratest	1	VERB	betreten
 betratet	1	VERB	betreten
 betrefft	1	VERB
@@ -184692,7 +184586,7 @@ betteltet	1	VERB	betteln
 bettest	1	VERB
 bettet	1	VERB
 bettete	1	VERB
-betteten	1	VERB
+betteten	4	VERB
 bettetest	1	VERB
 bettetet	1	VERB
 bettle	1	VERB	betteln
@@ -184721,7 +184615,7 @@ bezeug	1	VERB	bezeugen
 bezeuge	1	VERB	bezeugen
 bezeugst	1	VERB	bezeugen
 bezeugtest	1	VERB	bezeugen
-bezeugtet	1	VERB	bezeugen
+bezeugtet	3	VERB	bezeugen
 beziehst	1	VERB	beziehen
 bezogst	1	VERB	beziehen
 bezogt	1	VERB	beziehen
@@ -184741,9 +184635,9 @@ bisst	1	VERB	beißen
 bittest	1	VERB	bitten
 blast	1	VERB	blasen
 bleibst	1	VERB	bleiben
-bleich	1	VERB
+bleich	40	VERB
 bleichst	1	VERB
-bleicht	1	VERB
+bleicht	3	VERB
 bleichte	1	VERB
 bleichten	1	VERB
 bleichtest	1	VERB
@@ -184787,18 +184681,18 @@ boxten	1	VERB	boxen
 boxtest	1	VERB	boxen
 boxtet	1	VERB	boxen
 brachst	1	VERB	brechen
-brachtest	1	VERB	bringen
-brachtet	1	VERB	bringen
+brachtest	4	VERB	bringen
+brachtet	4	VERB	bringen
 branntest	1	VERB	brennen
 branntet	1	VERB	brennen
 brat	1	VERB	braten
 brate	1	VERB	braten
 bratet	1	VERB	braten
-braue	1	VERB	brauen
+braue	2	VERB	brauen
 brause	1	VERB	brausen
 braust	1	VERB	brauen
-brauste	1	VERB	brausen
-brausten	1	VERB	brausen
+brauste	2	VERB	brausen
+brausten	2	VERB	brausen
 braustest	1	VERB	brausen
 braustet	1	VERB	brausen
 braute	1	VERB	brauen
@@ -184893,7 +184787,7 @@ demonstriere	1	VERB	demonstrieren
 demonstrierst	1	VERB	demonstrieren
 demonstriertest	1	VERB	demonstrieren
 demonstriertet	1	VERB	demonstrieren
-denkst	1	VERB	denken
+denkst	2	VERB	denken
 desinfizier	1	VERB	desinfizieren
 desinfiziere	1	VERB	desinfizieren
 desinfizierst	1	VERB	desinfizieren
@@ -185075,11 +184969,11 @@ ehrst	1	VERB	ehren
 ehrtest	1	VERB	ehren
 ehrtet	1	VERB	ehren
 eichst	1	VERB	eichen
-eicht	1	VERB	eichen
+eicht	7	VERB	eichen
 eichte	1	VERB	eichen
-eichten	1	VERB	eichen
-eichtest	1	VERB	eichen
-eichtet	1	VERB	eichen
+eichten	5	VERB	eichen
+eichtest	2	VERB	eichen
+eichtet	8	VERB	eichen
 eiere	1	VERB
 eierst	1	VERB
 eiert	1	VERB
@@ -185088,7 +184982,7 @@ eierten	1	VERB
 eiertest	1	VERB
 eiertet	1	VERB
 eingeblickt	1	VERB
-eingefunden	1	VERB	einfinden
+eingefunden	6	VERB	einfinden
 eingekehrt	1	VERB
 eingekommen	1	VERB	einkommen
 eingelaufen	1	VERB	einlaufen
@@ -185122,7 +185016,7 @@ entbind	1	VERB	entbinden
 entbinde	1	VERB	entbinden
 entbindest	1	VERB	entbinden
 entbindet	1	VERB	entbinden
-entere	1	VERB	entern
+entere	2	VERB	entern
 enterst	1	VERB	entern
 entert	1	VERB	entern
 enterte	1	VERB	entern
@@ -185150,10 +185044,10 @@ entführe	1	VERB	entführen
 entführst	1	VERB	entführen
 entführtest	1	VERB	entführen
 entführtet	1	VERB	entführen
-entgalt	1	VERB
-entgalten	1	VERB
-entgaltest	1	VERB
-entgaltet	1	VERB
+entgalt	2	VERB
+entgalten	41	VERB
+entgaltest	2	VERB
+entgaltet	2	VERB
 entgegengekommen	1	VERB	entgegenkommen
 entgegengestanden	1	VERB	entgegenstehen
 entgegengetreten	1	VERB	entgegentreten
@@ -185331,7 +185225,7 @@ erfuhrt	1	VERB	erfahren
 erfährst	1	VERB	erfahren
 ergabst	1	VERB	ergeben
 ergabt	1	VERB	ergeben
-ergebt	1	VERB	ergeben
+ergebt	5	VERB	ergeben
 ergeh	1	VERB	ergehen
 ergehe	1	VERB	ergehen
 ergehst	1	VERB	ergehen
@@ -185354,8 +185248,8 @@ ergräbst	1	VERB	ergraben
 ergräbt	1	VERB	ergraben
 erhaltet	1	VERB
 erhebst	1	VERB	erheben
-erhieltest	1	VERB
-erhieltet	1	VERB
+erhieltest	3	VERB
+erhieltet	3	VERB
 erhitz	1	VERB	erhitzen
 erhitze	1	VERB	erhitzen
 erhitztest	1	VERB	erhitzen
@@ -185409,7 +185303,7 @@ erliege	1	VERB	erliegen
 erliegst	1	VERB	erliegen
 erließest	1	VERB
 erließt	1	VERB
-erlisch	1	VERB	erlöschen
+erlisch	2	VERB	erlöschen
 erlischst	1	VERB	erlöschen
 erlittest	1	VERB	erleiden
 erlittet	1	VERB	erleiden
@@ -185465,7 +185359,6 @@ erriet	1	VERB	erraten
 errieten	1	VERB	erraten
 errietest	1	VERB	erraten
 errietet	1	VERB	erraten
-erring	1	VERB	erringen
 erringe	1	VERB	erringen
 erringst	1	VERB	erringen
 errät	1	VERB	erraten
@@ -185678,16 +185571,16 @@ festigst	1	VERB	festigen
 festigt	1	VERB	festigen
 festigtest	1	VERB	festigen
 festigtet	1	VERB	festigen
-fettest	1	VERB
+fettest	2	VERB
 fettet	1	VERB
-fettete	1	VERB
+fettete	2	VERB
 fetteten	1	VERB
-fettetest	1	VERB
-fettetet	1	VERB
+fettetest	2	VERB
+fettetet	2	VERB
 feuerst	1	VERB
 feuertest	1	VERB
 feuertet	1	VERB
-ficht	1	VERB	fechten
+ficht	7	VERB	fechten
 fichtst	1	VERB	fechten
 ficke	1	VERB	ficken
 fickst	1	VERB	ficken
@@ -185807,7 +185700,7 @@ funkelte	1	VERB	funkeln
 funkelten	1	VERB	funkeln
 funkeltest	1	VERB	funkeln
 funkeltet	1	VERB	funkeln
-funkle	1	VERB	funkeln
+funkle	5	VERB	funkeln
 fälltest	1	VERB
 fälltet	1	VERB
 fängst	1	VERB	fangen
@@ -185831,7 +185724,7 @@ garantierst	1	VERB	garantieren
 garantiertest	1	VERB	garantieren
 garantiertet	1	VERB	garantieren
 garst	1	VERB
-garte	1	VERB
+garte	6	VERB
 gartest	1	VERB
 gartet	1	VERB
 geabenteuert	1	VERB
@@ -185840,7 +185733,7 @@ gealtert	1	VERB	altern
 geangelt	1	VERB
 geankert	1	VERB
 geatmet	1	VERB	atmen
-gebahnt	1	VERB
+gebahnt	2	VERB
 geballt	1	VERB	ballen
 gebare	1	VERB	gebaren
 gebarst	1	VERB	gebaren
@@ -185871,7 +185764,7 @@ gebrachen	1	VERB	gebrechen
 gebraust	1	VERB	brausen
 gebricht	1	VERB	gebrechen
 gebrüllt	1	VERB	brüllen
-gebt	1	VERB	geben
+gebt	67	VERB	geben
 gebärd	1	VERB
 gebärdest	1	VERB
 gebärdet	1	VERB
@@ -185883,8 +185776,8 @@ gebäre	1	VERB	gebären
 gebärt	1	VERB	gebären
 gebühre	1	VERB
 gebührst	1	VERB
-gebührte	1	VERB
-gebührten	1	VERB
+gebührte	5	VERB
+gebührten	5	VERB
 gebührtest	1	VERB
 gebührtet	1	VERB
 gebürgt	1	VERB	bürgen
@@ -185897,7 +185790,7 @@ gedeihe	1	VERB	gedeihen
 gedeihst	1	VERB	gedeihen
 gedenkst	1	VERB	gedenken
 gediehst	1	VERB	gedeihen
-gedieht	1	VERB	gedeihen
+gedieht	3	VERB	gedeihen
 gedonnert	1	VERB
 gedrittelt	1	VERB
 gedunkelt	1	VERB	dunkeln
@@ -185910,8 +185803,8 @@ gefalle	1	VERB	gefallen
 gefallt	1	VERB	gefallen
 gefasert	1	VERB
 gefedert	1	VERB
-gefettet	1	VERB
-gefeuert	1	VERB
+gefettet	4	VERB
+gefeuert	10	VERB
 gefickt	1	VERB	ficken
 gefielst	1	VERB	gefallen
 gefielt	1	VERB	gefallen
@@ -185927,28 +185820,26 @@ gefrorst	1	VERB	gefrieren
 gefrort	1	VERB	gefrieren
 gefunkelt	1	VERB	funkeln
 gefällst	1	VERB	gefallen
-gegehrt	1	VERB	
-gegeiert	1	VERB
-gegeigt	1	VERB
-gegeistert	1	VERB
+gegehrt	2	VERB	
+gegeiert	10	VERB
+gegeigt	21	VERB
+gegeistert	4	VERB
 gegeizt	1	VERB
 gegeißelt	1	VERB
 gegendert	1	VERB
 gegerbt	1	VERB	gerben
 geglichen	1	VERB	gleichen
 geglitten	1	VERB	gleiten
-gegoren	1	VERB	gären
+gegoren	28	VERB	gären
 gegrast	1	VERB
-gegrenzt	1	VERB
 gegärtnert	1	VERB
 gehaftet	1	VERB
 gehallt	1	VERB
 gehaust	1	VERB	hausen
-geherbergt	1	VERB
+geherbergt	11	VERB
 geherbstet	1	VERB
 geherzt	1	VERB
 gehext	1	VERB
-gehr	1	VERB	
 gehre	1	VERB	
 gehrst	1	VERB	
 gehrt	1	VERB	
@@ -185960,18 +185851,18 @@ gehst	1	VERB	gehen
 gehustet	1	VERB	husten
 gehäutet	1	VERB
 geierst	1	VERB
-geiert	1	VERB
-geierte	1	VERB
-geierten	1	VERB
+geiert	2	VERB
+geierte	6	VERB
+geierten	2	VERB
 geiertest	1	VERB
 geiertet	1	VERB
 geig	1	VERB
 geigst	1	VERB
-geigt	1	VERB
-geigte	1	VERB
-geigten	1	VERB
-geigtest	1	VERB
-geigtet	1	VERB
+geigt	64	VERB
+geigte	27	VERB
+geigten	11	VERB
+geigtest	16	VERB
+geigtet	16	VERB
 geisterst	1	VERB
 geistert	1	VERB
 geisterte	1	VERB
@@ -186010,14 +185901,14 @@ gelaicht	1	VERB
 gelangst	1	VERB	gelangen
 gelangtest	1	VERB	gelangen
 gelangtet	1	VERB	gelangen
-gelastet	1	VERB
-geleuchtet	1	VERB	leuchten
+gelastet	4	VERB
+geleuchtet	3	VERB	leuchten
 gelichtet	1	VERB	lichten
 gelingst	1	VERB	gelingen
 geltet	1	VERB	gelten
 gelupft	1	VERB	lupfen
 gelächelt	1	VERB	lächeln
-gemocht	1	VERB	mögen
+gemocht	2	VERB	mögen
 gemodert	1	VERB	modern
 gemolken	1	VERB	melken
 gemordet	1	VERB
@@ -186061,8 +185952,8 @@ gerast	1	VERB	rasen
 gerastet	1	VERB
 gerate	1	VERB	geraten
 geratet	1	VERB	geraten
-gerauscht	1	VERB	rauschen
-gerbe	1	VERB	gerben
+gerauscht	2	VERB	rauschen
+gerbe	54	VERB	gerben
 gerbst	1	VERB	gerben
 gerbt	1	VERB	gerben
 gerbte	1	VERB	gerben
@@ -186086,18 +185977,18 @@ geröntgt	1	VERB	röntgen
 gerüttelt	1	VERB	rütteln
 gesalzen	1	VERB
 geschienen	1	VERB
-geschient	1	VERB
+geschient	11	VERB
 geschlichen	1	VERB	schleichen
 geschluckt	1	VERB	schlucken
 geschlüpft	1	VERB
 geschmerzt	1	VERB
 geschnürt	1	VERB
-geschockt	1	VERB
+geschockt	6	VERB
 geschoren	1	VERB
 geschreckt	1	VERB	schrecken
 geschrien	1	VERB
 geschritten	1	VERB	schreiten
-geschränkt	1	VERB
+geschränkt	17	VERB
 geschuftet	1	VERB
 geschwitzt	1	VERB	schwitzen
 geschwollen	1	VERB
@@ -186106,8 +185997,8 @@ geschächtet	1	VERB
 geschüttelt	1	VERB	schütteln
 gesintert	1	VERB	sintern
 gesnowboardet	1	VERB	snowboarden
-gesollt	1	VERB	sollen
-gesonnen	1	VERB
+gesollt	2	VERB	sollen
+gesonnen	19	VERB
 gesonnt	1	VERB	sonnen
 gesotten	1	VERB	sieden
 gespitzt	1	VERB
@@ -186126,11 +186017,11 @@ gestampft	1	VERB	stampfen
 gestandest	1	VERB	gestehen
 gestandet	1	VERB	gestehen
 gestaunt	1	VERB	staunen
-gestehe	1	VERB	gestehen
+gestehe	3	VERB	gestehen
 gestehst	1	VERB	gestehen
 gestockt	1	VERB	stocken
 gestottert	1	VERB	stottern
-gestraft	1	VERB
+gestraft	5	VERB
 gestrahlt	1	VERB
 gestreichelt	1	VERB	streicheln
 gestrickt	1	VERB	stricken
@@ -186155,12 +186046,12 @@ getönt	1	VERB
 getürmt	1	VERB
 gevögelt	1	VERB
 gewabert	1	VERB	wabern
-gewacht	1	VERB
-gewahrst	1	VERB
-gewahrte	1	VERB
+gewacht	9	VERB
+gewahrst	3	VERB
+gewahrte	2	VERB
 gewahrten	1	VERB
-gewahrtest	1	VERB
-gewahrtet	1	VERB
+gewahrtest	3	VERB
+gewahrtet	3	VERB
 gewalkt	1	VERB	walken
 gewallt	1	VERB
 gewaltet	1	VERB	walten
@@ -186169,22 +186060,22 @@ gewannst	1	VERB	gewinnen
 gewannt	1	VERB	gewinnen
 geweht	1	VERB	wehen
 geweidet	1	VERB
-geweint	1	VERB	weinen
+geweint	6	VERB	weinen
 geweitet	1	VERB	weiten
-gewettet	1	VERB
+gewettet	4	VERB
 gewichtest	1	VERB
 gewichtetest	1	VERB
 gewichtetet	1	VERB
 gewinnst	1	VERB	gewinnen
 gewirbelt	1	VERB	wirbeln
-gewirtschaftet	1	VERB
+gewirtschaftet	2	VERB
 gewittert	1	VERB
 gewurzelt	1	VERB
 gewütet	1	VERB	wüten
 gezapft	1	VERB	zapfen
 gezittert	1	VERB	zittern
 gezuckert	1	VERB
-gezweifelt	1	VERB
+gezweifelt	3	VERB
 gezwiebelt	1	VERB
 gezögert	1	VERB	zögern
 geätzt	1	VERB	ätzen
@@ -186208,12 +186099,11 @@ glittest	1	VERB	gleiten
 glittet	1	VERB	gleiten
 glühe	1	VERB	glühen
 glühst	1	VERB	glühen
-glühte	1	VERB	glühen
+glühte	2	VERB	glühen
 glühten	1	VERB	glühen
 glühtest	1	VERB	glühen
 glühtet	1	VERB	glühen
 gorst	1	VERB	gären
-gort	1	VERB	gären
 gossest	1	VERB	gießen
 gosst	1	VERB	gießen
 grabt	1	VERB	graben
@@ -186227,7 +186117,6 @@ greifst	1	VERB	greifen
 grenztest	1	VERB
 grenztet	1	VERB
 griffst	1	VERB	greifen
-grifft	1	VERB	greifen
 grille	1	VERB	grillen
 grillst	1	VERB	grillen
 grillt	1	VERB	grillen
@@ -186253,12 +186142,12 @@ gärtnerten	1	VERB
 gärtnertest	1	VERB
 gärtnertet	1	VERB
 hackst	1	VERB	hacken
-hackt	1	VERB	hacken
+hackt	2	VERB	hacken
 hackte	1	VERB	hacken
 hackten	1	VERB	hacken
 hacktest	1	VERB	hacken
 hacktet	1	VERB	hacken
-hafte	1	VERB
+hafte	378	VERB
 haftest	1	VERB
 hafteten	1	VERB
 haftetest	1	VERB
@@ -186295,17 +186184,17 @@ harmoniertest	1	VERB	harmonieren
 harmoniertet	1	VERB	harmonieren
 hattest	1	VERB	haben
 hattet	1	VERB	haben
-haue	1	VERB	hauen
-haust	1	VERB	hauen
+haue	4	VERB	hauen
+haust	4	VERB	hauen
 hauste	1	VERB	hausen
 hausten	1	VERB	hausen
 haustest	1	VERB	hausen
 haustet	1	VERB	hausen
 hauten	1	VERB	hauen
-hautest	1	VERB	hauen
-hautet	1	VERB	hauen
-heb	1	VERB
-hebst	1	VERB
+hautest	4	VERB	hauen
+hautet	4	VERB	hauen
+heb	6	VERB
+hebst	3	VERB
 heftest	1	VERB
 heftet	1	VERB
 heftete	1	VERB
@@ -186382,7 +186271,7 @@ hinterlegtet	1	VERB	hinterlegen
 hinterließest	1	VERB	hinterlassen
 hinterließt	1	VERB	hinterlassen
 hisse	1	VERB	hissen
-hisst	1	VERB	hissen
+hisst	5	VERB	hissen
 hisstest	1	VERB	hissen
 hisstet	1	VERB	hissen
 hobst	1	VERB
@@ -186505,7 +186394,7 @@ kippst	1	VERB	kippen
 kippten	1	VERB	kippen
 kipptest	1	VERB	kippen
 kipptet	1	VERB	kippen
-klag	1	VERB
+klag	40	VERB
 klagst	1	VERB
 klagtest	1	VERB
 klagtet	1	VERB
@@ -186690,7 +186579,7 @@ lachtest	1	VERB	lachen
 lachtet	1	VERB	lachen
 ladet	1	VERB	laden
 lagere	1	VERB
-lagerst	1	VERB
+lagerst	14	VERB
 lagertest	1	VERB
 lagertet	1	VERB
 lagst	1	VERB	liegen
@@ -186715,9 +186604,9 @@ lavierte	1	VERB	lavieren
 lavierten	1	VERB	lavieren
 laviertest	1	VERB	lavieren
 laviertet	1	VERB	lavieren
-lebst	1	VERB	leben
-lebtest	1	VERB	leben
-lebtet	1	VERB	leben
+lebst	4	VERB	leben
+lebtest	4	VERB	leben
+lebtet	4	VERB	leben
 legiere	1	VERB	legieren
 legierst	1	VERB	legieren
 legierte	1	VERB	legieren
@@ -186753,11 +186642,11 @@ lichteten	1	VERB	lichten
 lichtetest	1	VERB	lichten
 lichtetet	1	VERB	lichten
 liefst	1	VERB	laufen
-lieft	1	VERB	laufen
-lieg	1	VERB	liegen
+lieft	166	VERB	laufen
+lieg	8	VERB	liegen
 liegst	1	VERB	liegen
 liehst	1	VERB
-lieht	1	VERB
+lieht	166	VERB
 ließest	1	VERB	lassen
 ließt	1	VERB	lassen
 littest	1	VERB	leiden
@@ -186788,7 +186677,7 @@ lächelten	1	VERB	lächeln
 lächeltest	1	VERB	lächeln
 lächeltet	1	VERB	lächeln
 lächle	1	VERB	lächeln
-lädst	1	VERB	laden
+lädst	78	VERB	laden
 löte	1	VERB	löten
 lötest	1	VERB	löten
 lötet	1	VERB	löten
@@ -187200,7 +187089,7 @@ rammtest	1	VERB	rammen
 rammtet	1	VERB	rammen
 rangst	1	VERB
 rangt	1	VERB
-rann	1	VERB
+rann	206	VERB
 rannen	1	VERB
 rannst	1	VERB
 rannt	1	VERB
@@ -187215,12 +187104,12 @@ rastete	1	VERB
 rasteten	1	VERB
 rastetest	1	VERB
 rastetet	1	VERB
-ratet	1	VERB
-rauche	1	VERB	rauchen
-rauchst	1	VERB	rauchen
-rauchten	1	VERB	rauchen
-rauchtest	1	VERB	rauchen
-rauchtet	1	VERB	rauchen
+ratet	7	VERB
+rauche	2	VERB	rauchen
+rauchst	2	VERB	rauchen
+rauchten	2	VERB	rauchen
+rauchtest	2	VERB	rauchen
+rauchtet	2	VERB	rauchen
 rausche	1	VERB	rauschen
 rauschst	1	VERB	rauschen
 rauscht	1	VERB	rauschen
@@ -187241,16 +187130,16 @@ regiertest	1	VERB	regieren
 regiertet	1	VERB	regieren
 regle	1	VERB
 regst	1	VERB
-regtest	1	VERB
+regtest	2	VERB
 regtet	1	VERB
-reibe	1	VERB	reiben
+reibe	13	VERB	reiben
 reibst	1	VERB	reiben
 reibt	1	VERB	reiben
 reifst	1	VERB
 reiften	1	VERB
 reiftest	1	VERB
 reiftet	1	VERB
-reih	1	VERB
+reih	18	VERB
 reihst	1	VERB
 reihten	1	VERB
 reihtest	1	VERB
@@ -187401,7 +187290,7 @@ rückst	1	VERB	rücken
 rücktest	1	VERB	rücken
 rücktet	1	VERB	rücken
 rügst	1	VERB	rügen
-rügt	1	VERB	rügen
+rügt	2	VERB	rügen
 rügten	1	VERB	rügen
 rügtest	1	VERB	rügen
 rügtet	1	VERB	rügen
@@ -187417,8 +187306,8 @@ rüttelten	1	VERB	rütteln
 rütteltest	1	VERB	rütteln
 rütteltet	1	VERB	rütteln
 rüttle	1	VERB	rütteln
-sahst	1	VERB	sehen
-saht	1	VERB	sehen
+sahst	5	VERB	sehen
+saht	7	VERB	sehen
 salb	1	VERB
 salbst	1	VERB
 salbten	1	VERB
@@ -187481,7 +187370,7 @@ schichtete	1	VERB
 schichteten	1	VERB
 schichtetest	1	VERB
 schichtetet	1	VERB
-schieb	1	VERB	schieben
+schieb	8	VERB	schieben
 schiebst	1	VERB	schieben
 schiedest	1	VERB	scheiden
 schiedet	1	VERB	scheiden
@@ -187574,8 +187463,8 @@ schoben	1	VERB	schieben
 schobst	1	VERB	schieben
 schobt	1	VERB	schieben
 schockst	1	VERB
-schockt	1	VERB
-schockte	1	VERB
+schockt	2	VERB
+schockte	5	VERB
 schockten	1	VERB
 schocktest	1	VERB
 schocktet	1	VERB
@@ -187602,7 +187491,7 @@ schreite	1	VERB	schreiten
 schreitest	1	VERB	schreiten
 schriebst	1	VERB	schreiben
 schriebt	1	VERB	schreiben
-schrien	1	VERB
+schrien	53	VERB
 schriest	1	VERB
 schriet	1	VERB
 schrittest	1	VERB	schreiten
@@ -187719,13 +187608,13 @@ siedete	1	VERB	sieden
 siedeten	1	VERB	sieden
 siedetest	1	VERB	sieden
 siedetet	1	VERB	sieden
-siegst	1	VERB	siegen
-siegtest	1	VERB	siegen
-siegtet	1	VERB	siegen
+siegst	21	VERB	siegen
+siegtest	21	VERB	siegen
+siegtet	21	VERB	siegen
 singst	1	VERB	singen
 sinkst	1	VERB	sinken
 sinnst	1	VERB
-sinnt	1	VERB
+sinnt	2	VERB
 sinterst	1	VERB	sintern
 sintert	1	VERB	sintern
 sinterte	1	VERB	sintern
@@ -187865,7 +187754,7 @@ stapeltet	1	VERB
 staple	1	VERB
 starbst	1	VERB	sterben
 starbt	1	VERB	sterben
-starte	1	VERB	starten
+starte	2	VERB	starten
 startest	1	VERB	starten
 startetest	1	VERB	starten
 startetet	1	VERB	starten
@@ -187986,8 +187875,8 @@ summtet	1	VERB
 surfe	1	VERB	surfen
 surfst	1	VERB	surfen
 surft	1	VERB	surfen
-surfte	1	VERB	surfen
-surften	1	VERB	surfen
+surfte	10	VERB	surfen
+surften	9	VERB	surfen
 surftest	1	VERB	surfen
 surftet	1	VERB	surfen
 symbolisier	1	VERB	symbolisieren
@@ -188026,7 +187915,7 @@ taktierte	1	VERB	taktieren
 taktierten	1	VERB	taktieren
 taktiertest	1	VERB	taktieren
 taktiertet	1	VERB	taktieren
-tanze	1	VERB	tanzen
+tanze	33	VERB	tanzen
 tanztest	1	VERB	tanzen
 tanztet	1	VERB	tanzen
 tastest	1	VERB
@@ -188044,7 +187933,7 @@ telefonierte	1	VERB	telefonieren
 telefonierten	1	VERB	telefonieren
 telefoniertest	1	VERB	telefonieren
 telefoniertet	1	VERB	telefonieren
-teste	1	VERB	testen
+teste	13	VERB	testen
 testest	1	VERB	testen
 testetest	1	VERB	testen
 testetet	1	VERB	testen
@@ -188057,7 +187946,7 @@ tipptest	1	VERB	tippen
 tipptet	1	VERB	tippen
 trafst	1	VERB	treffen
 traft	1	VERB	treffen
-tragt	1	VERB	tragen
+tragt	3	VERB	tragen
 trankst	1	VERB	trinken
 trankt	1	VERB	trinken
 transkribiere	1	VERB	transkribieren
@@ -188089,13 +187978,13 @@ trenntet	1	VERB	trennen
 tretet	1	VERB	treten
 triebst	1	VERB	treiben
 triebt	1	VERB	treiben
-triff	1	VERB	treffen
+triff	12	VERB	treffen
 trinke	1	VERB	trinken
 trinkst	1	VERB	trinken
 trittst	1	VERB	treten
 trocknest	1	VERB
-trocknete	1	VERB
-trockneten	1	VERB
+trocknete	2	VERB
+trockneten	2	VERB
 trocknetest	1	VERB
 trocknetet	1	VERB
 trogst	1	VERB	trügen
@@ -188118,7 +188007,7 @@ trugst	1	VERB	tragen
 trugt	1	VERB	tragen
 trän	1	VERB	tränen
 tränst	1	VERB	tränen
-tränt	1	VERB	tränen
+tränt	27	VERB	tränen
 tränte	1	VERB	tränen
 tränten	1	VERB	tränen
 träntest	1	VERB	tränen
@@ -188214,7 +188103,7 @@ unterbrich	1	VERB	unterbrechen
 unterbrichst	1	VERB	unterbrechen
 unterdrückst	1	VERB
 unterdrücktest	1	VERB
-unterdrücktet	1	VERB
+unterdrücktet	2	VERB
 unterfang	1	VERB	unterfangen
 unterfange	1	VERB	unterfangen
 unterfangt	1	VERB	unterfangen
@@ -188252,9 +188141,9 @@ unterlasst	1	VERB	unterlassen
 unterlaufe	1	VERB	unterlaufen
 unterlauft	1	VERB	unterlaufen
 unterlege	1	VERB	unterlegen
-unterliefen	1	VERB	unterlaufen
+unterliefen	7	VERB	unterlaufen
 unterliefst	1	VERB	unterlaufen
-unterlieft	1	VERB	unterlaufen
+unterlieft	6	VERB	unterlaufen
 unterliegst	1	VERB	unterliegen
 unterließen	1	VERB	unterlassen
 unterließest	1	VERB	unterlassen
@@ -188311,7 +188200,7 @@ unterstütztet	1	VERB	unterstützen
 untersuche	1	VERB	untersuchen
 untersuchst	1	VERB	untersuchen
 untersuchtest	1	VERB	untersuchen
-untersuchtet	1	VERB	untersuchen
+untersuchtet	9	VERB	untersuchen
 unterteile	1	VERB	unterteilen
 unterteilst	1	VERB	unterteilen
 unterteiltest	1	VERB	unterteilen
@@ -188384,7 +188273,7 @@ verbleibst	1	VERB	verbleiben
 verbliebst	1	VERB	verbleiben
 verbliebt	1	VERB	verbleiben
 verbog	1	VERB	verbiegen
-verbogen	1	VERB	verbiegen
+verbogen	21	VERB	verbiegen
 verbogst	1	VERB	verbiegen
 verbogt	1	VERB	verbiegen
 verborg	1	VERB	verborgen
@@ -188403,13 +188292,13 @@ verbrachst	1	VERB	verbrechen
 verbrachtest	1	VERB	verbringen
 verbrachtet	1	VERB	verbringen
 verbranntest	1	VERB	verbrennen
-verbranntet	1	VERB	verbrennen
+verbranntet	3	VERB	verbrennen
 verbreche	1	VERB	verbrechen
 verbrecht	1	VERB	verbrechen
 verbreite	1	VERB	verbreiten
 verbreitest	1	VERB	verbreiten
 verbreitetest	1	VERB	verbreiten
-verbreitetet	1	VERB	verbreiten
+verbreitetet	2	VERB	verbreiten
 verbrenn	1	VERB	verbrennen
 verbrenne	1	VERB	verbrennen
 verbrennst	1	VERB	verbrennen
@@ -188470,7 +188359,7 @@ vereinnahmtest	1	VERB	vereinnahmen
 vereinnahmtet	1	VERB	vereinnahmen
 vereinst	1	VERB
 vereintest	1	VERB
-vereintet	1	VERB
+vereintet	3	VERB
 verfahre	1	VERB	verfahren
 verfahrt	1	VERB	verfahren
 verfalle	1	VERB	verfallen
@@ -188567,7 +188456,7 @@ verheirat	1	VERB	verheiraten
 verheirate	1	VERB	verheiraten
 verheiratest	1	VERB	verheiraten
 verheiratetest	1	VERB	verheiraten
-verheiratetet	1	VERB	verheiraten
+verheiratetet	5	VERB	verheiraten
 verheiß	1	VERB	verheißen
 verheiße	1	VERB	verheißen
 verhelfe	1	VERB	verhelfen
@@ -188627,7 +188516,6 @@ verlasen	1	VERB	verlesen
 verlasest	1	VERB	verlesen
 verlasst	1	VERB	verlassen
 verlast	1	VERB	verlesen
-verlauft	1	VERB	verlaufen
 verlege	1	VERB	verlegen
 verlegst	1	VERB	verlegen
 verlegtest	1	VERB	verlegen
@@ -188636,11 +188524,11 @@ verleihst	1	VERB
 verlese	1	VERB	verlesen
 verlest	1	VERB	verlesen
 verletztest	1	VERB	verletzen
-verletztet	1	VERB	verletzen
+verletztet	5	VERB	verletzen
 verliefst	1	VERB	verlaufen
-verlieft	1	VERB	verlaufen
+verlieft	5	VERB	verlaufen
 verliehst	1	VERB
-verlieht	1	VERB
+verlieht	3	VERB
 verlierst	1	VERB	verlieren
 verliest	1	VERB	verlesen
 verließest	1	VERB	verlassen
@@ -188651,7 +188539,7 @@ verlud	1	VERB	verladen
 verluden	1	VERB	verladen
 verludest	1	VERB	verladen
 verludet	1	VERB	verladen
-verlädst	1	VERB	verladen
+verlädst	5	VERB	verladen
 verlädt	1	VERB	verladen
 verlänger	1	VERB	verlängern
 verlängere	1	VERB	verlängern
@@ -188712,10 +188600,10 @@ versagst	1	VERB	versagen
 versagtest	1	VERB	versagen
 versagtet	1	VERB	versagen
 versahst	1	VERB	versehen
-versaht	1	VERB	versehen
-versanken	1	VERB	versinken
-versankst	1	VERB	versinken
-versankt	1	VERB	versinken
+versaht	2	VERB	versehen
+versanken	4	VERB	versinken
+versankst	2	VERB	versinken
+versankt	3	VERB	versinken
 verschanz	1	VERB	verschanzen
 verschanze	1	VERB	verschanzen
 verschanzte	1	VERB	verschanzen
@@ -188766,7 +188654,7 @@ verschmilz	1	VERB	verschmelzen
 verschmolzest	1	VERB	verschmelzen
 verschmolzt	1	VERB	verschmelzen
 verschobst	1	VERB	verschieben
-verschobt	1	VERB	verschieben
+verschobt	4	VERB	verschieben
 verschreibe	1	VERB	verschreiben
 verschreibst	1	VERB	verschreiben
 verschreibt	1	VERB	verschreiben
@@ -188795,8 +188683,8 @@ versehe	1	VERB	versehen
 verseht	1	VERB	versehen
 versende	1	VERB	versenden
 versendest	1	VERB	versenden
-versendete	1	VERB	versenden
-versendeten	1	VERB	versenden
+versendete	23	VERB	versenden
+versendeten	20	VERB	versenden
 versendetest	1	VERB	versenden
 versendetet	1	VERB	versenden
 versetze	1	VERB	versetzen
@@ -188854,7 +188742,7 @@ vertrau	1	VERB	vertrauen
 vertraue	1	VERB	vertrauen
 vertraust	1	VERB	vertrauen
 vertrautest	1	VERB	vertrauen
-vertrautet	1	VERB	vertrauen
+vertrautet	2	VERB	vertrauen
 vertreibe	1	VERB	vertreiben
 vertreibst	1	VERB	vertreiben
 vertretet	1	VERB	vertreten
@@ -188898,7 +188786,7 @@ verwirfst	1	VERB	verwerfen
 verwuchs	1	VERB	verwachsen
 verwuchsen	1	VERB	verwachsen
 verwuchsest	1	VERB	verwachsen
-verwuchst	1	VERB	verwachsen
+verwuchst	5	VERB	verwachsen
 verwächst	1	VERB	verwachsen
 verzeihe	1	VERB	verzeihen
 verzeihst	1	VERB	verzeihen
@@ -188978,9 +188866,9 @@ wabertet	1	VERB	wabern
 wachst	1	VERB
 wachtest	1	VERB
 wachtet	1	VERB
-wagst	1	VERB	wagen
-wagtest	1	VERB	wagen
-wagtet	1	VERB	wagen
+wagst	5	VERB	wagen
+wagtest	5	VERB	wagen
+wagtet	5	VERB	wagen
 wahrgesagt	1	VERB	wahrsagen
 walke	1	VERB	walken
 walkst	1	VERB	walken
@@ -189017,7 +188905,7 @@ wandest	1	VERB
 wandet	1	VERB
 wandtest	1	VERB	wenden
 wandtet	1	VERB	wenden
-wanke	1	VERB	wanken
+wanke	200	VERB	wanken
 wankst	1	VERB	wanken
 wankt	1	VERB	wanken
 wankte	1	VERB	wanken
@@ -189025,9 +188913,9 @@ wankten	1	VERB	wanken
 wanktest	1	VERB	wanken
 wanktet	1	VERB	wanken
 warbst	1	VERB	werben
-warbt	1	VERB	werben
+warbt	2	VERB	werben
 warfst	1	VERB	werfen
-warn	1	VERB	warnen
+warn	3	VERB	warnen
 warnst	1	VERB	warnen
 warntest	1	VERB	warnen
 warntet	1	VERB	warnen
@@ -189040,7 +188928,7 @@ webst	1	VERB	weben
 webt	1	VERB	weben
 weggegangen	1	VERB	weggehen
 wehst	1	VERB	wehen
-wehten	1	VERB	wehen
+wehten	2	VERB	wehen
 wehtest	1	VERB	wehen
 wehtet	1	VERB	wehen
 weichst	1	VERB	weichen
@@ -189076,12 +188964,12 @@ wertetest	1	VERB
 wertetet	1	VERB
 wettest	1	VERB
 wettet	1	VERB
-wettete	1	VERB
+wettete	2	VERB
 wetteten	1	VERB
 wettetest	1	VERB
 wettetet	1	VERB
 wichst	1	VERB	weichen
-wicht	1	VERB	weichen
+wicht	7	VERB	weichen
 widerfährt	1	VERB	widerfahren
 widergehallt	1	VERB
 widerlege	1	VERB	widerlegen
@@ -189113,14 +189001,14 @@ wiederholtest	1	VERB	wiederholen
 wiederholtet	1	VERB	wiederholen
 wieg	1	VERB	wiegen
 wiegst	1	VERB	wiegen
-wiegte	1	VERB	wiegen
+wiegte	2	VERB	wiegen
 wiegten	1	VERB	wiegen
 wiegtest	1	VERB	wiegen
 wiegtet	1	VERB	wiegen
 wiesest	1	VERB
 wiest	1	VERB
 windest	1	VERB
-wirb	1	VERB	werben
+wirb	15	VERB	werben
 wirbelst	1	VERB	wirbeln
 wirbelt	1	VERB	wirbeln
 wirbelte	1	VERB	wirbeln
@@ -189129,7 +189017,7 @@ wirbeltest	1	VERB	wirbeln
 wirbeltet	1	VERB	wirbeln
 wirble	1	VERB	wirbeln
 wirbst	1	VERB	werben
-wirf	1	VERB	werfen
+wirf	1106	VERB	werfen
 wirtschafte	1	VERB
 wirtschaftest	1	VERB
 wirtschaftet	1	VERB
@@ -189147,7 +189035,7 @@ wogt	1	VERB	wägen
 wolltest	1	VERB	wollen
 wolltet	1	VERB	wollen
 wuchsest	1	VERB	wachsen
-wuchst	1	VERB	wachsen
+wuchst	4	VERB	wachsen
 wurdest	1	VERB	werden
 wurdet	1	VERB	werden
 wurzelst	1	VERB
@@ -189161,7 +189049,7 @@ wuschst	1	VERB	waschen
 wuscht	1	VERB	waschen
 wusstest	1	VERB	wissen
 wusstet	1	VERB	wissen
-wäge	1	VERB	wägen
+wäge	37	VERB	wägen
 wägst	1	VERB	wägen
 wägt	1	VERB	wägen
 wünschst	1	VERB
@@ -189242,8 +189130,8 @@ zerspanten	1	VERB	zerspanen
 zerspantest	1	VERB	zerspanen
 zerspantet	1	VERB	zerspanen
 zeugst	1	VERB	zeugen
-zeugtest	1	VERB	zeugen
-zeugtet	1	VERB	zeugen
+zeugtest	16	VERB	zeugen
+zeugtet	16	VERB	zeugen
 ziehst	1	VERB	ziehen
 zielst	1	VERB
 zieltest	1	VERB
@@ -189284,7 +189172,7 @@ zusammengegangen	1	VERB	zusammengehen
 zusammengehangen	1	VERB
 zusammengekommen	1	VERB	zusammenkommen
 zusammengelaufen	1	VERB	zusammenlaufen
-zusammengelebt	1	VERB	zusammenleben
+zusammengelebt	3	VERB	zusammenleben
 zusammengeprallt	1	VERB
 zusammengespielt	1	VERB
 zusammengestoßen	1	VERB	zusammenstoßen
@@ -189380,11 +189268,11 @@ zündetet	1	VERB	zünden
 übergabst	1	VERB	übergeben
 übergabt	1	VERB	übergeben
 übergebe	1	VERB	übergeben
-übergebt	1	VERB	übergeben
+übergebt	3	VERB	übergeben
 übergedeckt	1	VERB	überdecken
 übergegossen	1	VERB	übergießen
 übergegriffen	1	VERB	übergreifen
-übergehangen	1	VERB
+übergehangen	2	VERB
 übergelegt	1	VERB	überlegen
 übergezogen	1	VERB	überziehen
 übergib	1	VERB	übergeben
@@ -189619,7 +189507,7 @@ ohje	1500	OTHER
 boah	1000	OTHER
 digga	1000	OTHER
 ehrlich	2000	ADJECTIVE
-eig	1000	OTHER
+eig	1936	OTHER
 mfg	1500	OTHER
 ild	1000	OTHER
 checken	2500	VERB

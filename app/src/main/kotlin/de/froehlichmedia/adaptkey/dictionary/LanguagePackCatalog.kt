@@ -71,9 +71,11 @@ object LanguagePackCatalog {
     // the list's own Entry construction reads this default, so a declaration below the list would
     // read it still-uninitialised (companion properties init in declaration order). D-584: German
     // booked Q11 (bigram hygiene), widening every pack's reference by that class. D-583: German
-    // booked Q08 (contractions) and Q12 (register floors), widening it again.
+    // booked Q08 (contractions) and Q12 (register floors), widening it again. D-586: German
+    // booked Q10 (the confusables audit - zero silent pairs outside the curated blacklist),
+    // widening it once more.
     val DEFAULT_CORE_MISSING: Set<String> =
-        setOf("Q01", "Q02", "Q07", "Q08", "Q09", "Q11", "Q12", "Q14")
+        setOf("Q01", "Q02", "Q07", "Q08", "Q09", "Q10", "Q11", "Q12", "Q14")
     
     /**
      * D-600: the bundled English dictionary's [Entry.coreMissing] analogue - English has no [Entry]
@@ -615,8 +617,14 @@ object LanguagePackCatalog {
             // wie->geht's landed at 800 (rank 19 of 132 wie-continuations, the densest bigram
             // window) and fell out of the maxCandidates=12 window - lifted to 2400 (rank 3,
             // behind only die/der), golden-set case added - pack 57 -> 58.
-            version = 58,
-            quality = 34,
+            // D-586: the confusables audit - the QWERTZ scan's 658 silent pairs (>= AGGRESSIVE's
+            // 0.70 known-override bar) healed to ZERO outside the curated blacklist: 521 rare
+            // sides raised to ceil(safeFreq/75) (werfen/uns/hab/gebt/wen/wem-class real words
+            // that every level could silently rewrite), 112 fragment/EN-stray/archaic-spelling/
+            // minted-wrong-form rows out (incl. 2 transitive lemma drops), 7 junk bigram rows
+            // out; the gate grows the D-586 invariant - pack 58 -> 59.
+            version = 59,
+            quality = 37,
             // D-600: German is the base-notice reference - it has every German-booked core class by
             // definition, so its missing set is always empty (the TSV derivation says the same; the
             // explicit emptySet() documents the intent and keeps the pin's German assertion honest).
@@ -758,8 +766,8 @@ object LanguagePackCatalog {
             // D-600: Greek has the Q01 noise sweep (D-425/D-426) but none of the other German-booked
             // core classes - its notice set is the reference minus Q01 (the default would overstate
             // the gap by Q01). D-584: the reference widened by Q11 (bigram hygiene), Greek has not
-            // booked it.
-            coreMissing = setOf("Q02", "Q07", "Q08", "Q09", "Q11", "Q12", "Q14")
+            // booked it. D-586: the reference widened by Q10 (the confusables audit), ditto.
+            coreMissing = setOf("Q02", "Q07", "Q08", "Q09", "Q10", "Q11", "Q12", "Q14")
         ),
         Entry(
             Language.FRENCH,

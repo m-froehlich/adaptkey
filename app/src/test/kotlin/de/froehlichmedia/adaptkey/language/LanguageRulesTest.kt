@@ -123,6 +123,18 @@ class LanguageRulesTest {
     fun `German curates a non-empty bundled blacklist`() {
         assertTrue(GermanRules.bundledConfusablesBlacklist().containsAll(setOf("due", "sue", "ddr", "aks")))
     }
+
+    @Test
+    fun `D-586 the German confusables blacklist stays exactly the gate's mirrored set`() {
+        // quality_gate.py's GERMAN_CONFUSABLES_BLACKLIST mirrors this set literally (the gate has
+        // no access to Kotlin); its D-586 invariant counts pairs outside exactly these words, so
+        // any side of this set changing without the gate changing would silently re-open or
+        // over-block the silent-correction paths. Exact equality, not containsAll.
+        assertEquals(
+            setOf("due", "sue", "ddr", "aks"),
+            GermanRules.bundledConfusablesBlacklist(),
+        )
+    }
     
     @Test
     fun `German blocks an inseparable prefix below the frequency ceiling`() {

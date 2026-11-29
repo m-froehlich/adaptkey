@@ -62,6 +62,19 @@
 #     language's corpus pairs (M3 adds sorry/nice/ok-class loanwords; this check must not start
 #     flagging `ok`-adjacent rows once `ok` is de-known, and it must still catch pairs like
 #     `bar->from` even if `from` ever became a de entry).
+#
+# D-586 (the plan's M6 gate extension, the DE side of the EN D-573 zero): under --capitalises-nouns
+# the gate runs the CONFUSABLES-ADJACENCY invariant - the repo's own confusables_scan over the QWERTZ
+# grid - and requires ZERO pairs at or above the AGGRESSIVE auto threshold (0.70,
+# AutocorrectAggressiveness; the strictest silent bar) outside the curated blacklist
+# (GermanRules.bundledConfusablesBlacklist(), mirrored here as the literal set with
+# LanguageRulesTest pinning the exact same set so the two cannot drift). A silent pair means: typing
+# a real rare word could be silently rewritten into a high-frequency neighbour by EVERY
+# aggressiveness level - the D-330 dein/sein false-positive class. The chip-only band below 0.70
+# stays the documented, accepted residual (an unwanted chip is ignorable - S-01's philosophy), the
+# same policy as the EN round. The threshold is read, not guessed: ceil(safeFreq/75) drops the ratio
+# to <= 75 and the known-word-override score to <= log(75)/log(500) = 0.695 < 0.70.
+
 
 import sys
 import os
@@ -119,6 +132,28 @@ BIGRAM_OTHER_DICT = {
     False: os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "app", "src", "main", "assets", "en", "dict.tsv"),
     True: os.path.join(os.path.dirname(os.path.abspath(__file__)), "de", "dict.tsv"),
 }
+
+# D-586: the German confusables invariant (capitalising languages). The layout is the German
+# grid; the bar is AGGRESSIVE's auto threshold (the strictest silent bar); the curated
+# blacklist mirrors GermanRules.bundledConfusablesBlacklist() exactly - LanguageRulesTest
+# pins that Kotlin set to these same four words, so the mirror cannot drift silently.
+CONFUSABLES_LAYOUT = "qwertz"
+CONFUSABLES_SILENT_BAR = 0.70  # AutocorrectAggressiveness.AGGRESSIVE.autoApplyThreshold
+GERMAN_CONFUSABLES_BLACKLIST = {"due", "sue", "ddr", "aks"}
+
+# the scan lives next to this script; import it lazily by path so the gate keeps working
+# from any working directory (the Guide calls it as `python ../quality_gate.py ...`)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from confusables_scan import scan as confusables_scan_run  # noqa: E402
+
+
+def confusables_checks(dict_path):
+    """Returns (residual_pairs, total_pairs) for the German silent-class invariant."""
+    findings = confusables_scan_run(dict_path, CONFUSABLES_LAYOUT, 1)
+    silent = [f for f in findings if f[0] >= CONFUSABLES_SILENT_BAR]
+    residual = [f for f in silent if f[1] not in GERMAN_CONFUSABLES_BLACKLIST]
+    return residual, len(findings)
+
 
 
 def _bigram_key_ok(word):
@@ -209,6 +244,12 @@ def main(path, capitalises_nouns=False, lang_en=False):
     # D-584: sibling-bigram hygiene (runs whenever bigram.tsv sits next to the dict under review)
     b_orphans, b_non_alpha, b_leakage, b_rows = bigram_checks(path, words_lower, lang_en)
 
+    # D-586: the German confusables invariant (capitalising languages today = German)
+    c_residual, c_total = (None, None)
+    if capitalises_nouns:
+        c_residual, c_total = confusables_checks(path)
+
+
     print(f"Total rows: {len(rows)}")
     print(f"Case-insensitive duplicates (must be 0): {len(dupes)}")
     if dupes:
@@ -257,12 +298,21 @@ def main(path, capitalises_nouns=False, lang_en=False):
         print(f"Bigram foreign-leakage rows (must be 0, D-584 de<->en): {len(b_leakage)}")
         if b_leakage:
             print("  sample:", b_leakage[:10])
+    if c_residual is not None:
+        print(f"Confusable pairs reviewed ({CONFUSABLES_LAYOUT}, D-586): {c_total}")
+        print(f"Silent confusable pairs outside the curated blacklist (must be 0, D-586): "
+              f"{len(c_residual)}")
+        if c_residual:
+            for score, risky, rf, safe, sf in c_residual[:10]:
+                print(f"  sample: {score:.3f} {risky}({rf}) -> {safe}({sf})")
+
 
     ok = (not dupes and not non_positive and not orphaned_lemma and not bare_noun
           and not artefacts and not contraction_holes
           and not markup_artefacts and not nontypable
           and not german_artefacts and not lowercase_bare_noun
-          and not b_orphans and not b_non_alpha and not b_leakage)
+          and not b_orphans and not b_non_alpha and not b_leakage
+          and not c_residual)
     print("QUALITY GATE:", "PASS" if ok else "FAIL")
     return 0 if ok else 1
 

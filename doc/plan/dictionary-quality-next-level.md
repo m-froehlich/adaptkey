@@ -52,6 +52,15 @@ dokumentierte Option (§4-3), de Referenz-Beispiel. Prozessrunde ohne Ledger-Buc
 und ohne Daten-/Pack-Änderung; Golden-Set unverändert gemessen, Gates grün, Suite 2.046;
 Bump 1.3.41/641 + Release-APK auf ausdrücklichen Nutzer-Ruf. Nächste Runde: M6 (D-586,
 DE-Konfusables-Audit).**
+**M6 (D-586) erledigt 2026-11-29 (§600): der Konfusables-Audit nach dem EN-D-573-Präzedenz -
+658 stille Paare (>= AGGRESSIVEs 0.70) auf 0 außerhalb der kuratierten Blacklist geheilt
+(521 Raises auf ceil(safeFreq/75): werfen/uns/hab/gebt/wen/wem-Klasse + Register-Floors
+geschützt; 112 Junk-Zeilen raus: Fragmente, EN-Strays on/do/his-Klasse, archaische
+Schreibungen, gemintete Falschformen; 7 Junk-Bigramme mit), Gate +D-586-Invariante
+(de-Cut, 4-Wort-Spiegel exakt gepinnt), Golden-Set 210->238 (aks/kannen gemessen-gepinnt,
+26 Kopfpaar-no_silent, safe_known 19->47 exakt sauber, alle Floors Vorher=Nachher),
+Q10 de gebucht (34->37, Core-Referenz +Q10 geweitet), Pack 59 byte-verifiziert, beide
+Gates grün. Nächste Runde: M7 (D-587, Veto-Frequenzschwelle, kleine Code-Runde).**
 Origin: Nutzer-Anfrage (2026-11-26). Die Wörterbuch-Qualität soll „auf ein neues Level“: bessere
 Chips, besser funktionierende Auto-Korrektur, echter messbarer und sichtbarer Mehrwert. Deutsch ist
 die Blaupause; Englisch hat eine Sonderrolle, weil es **immer mitkonsultiert** wird (D-106-Veto,
@@ -508,6 +517,9 @@ Tier-3-Mini-LLM; die anderen Sprachpakete außer dem M12-Rollout-Rahmen.
    — **ERLEDIGT 2026-11-29 (§599): Guide-§7d steht (9 Regeln), Blend dokumentiert, bewusst keine
    Ledger-Buchung (Prozessrunde), Bump 1.3.41/641 + APK auf Nutzer-Ruf.**
 6. **M6** (D-586) — DE-Konfusables-Audit.
+   - **ERLEDIGT 2026-11-29 (§600): 658 stille Paare -> 0 außerhalb der Blacklist,
+   DE 189.698 -> 189.586 Zeilen/78.254 Bigramm-Rows, Pack 59, Q10 de 34 -> 37,
+   Gate-Invariante im de-Cut, Golden-Set 210 -> 238.**
 7. **M7** (D-587) — entschieden (Schwelle bauen), kleine Code-Runde mit Bump.
 8. **M8** (D-588) begleitend ab Runde 1; der 1.3.18-Tester bekommt als allererstes das
    Update + Pack-Import und testet danach erneut.

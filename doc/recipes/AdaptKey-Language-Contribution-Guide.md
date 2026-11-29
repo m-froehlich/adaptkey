@@ -476,13 +476,14 @@ check. Sweep both dictionaries' artefacts (nbsp was rank 21 in de, rank 75 in en
 fragments (jpg/www/http/de) deliberately lowered per the M1 decision. Reference: D-581, which
 landed de pack 55 + the bundled-EN reseed and pushed the hosted pack in-round (D-580 lesson).
 
-#### Q10 — Confusables audit (weight 3)
+#### Q10 - Confusables audit (weight 3)
 `confusables_scan.py` against the language's OWN row layout (KeyboardProximity is layout-aware
 since D-442 - a non-Latin script needs its layout registered first, as Serbian's Cyrillic and the
 Jcuken layouts did). Raise the rare side of silent-risk pairs to `ceil(safe/75)`, remove junk
 pairs, keep only the curated blacklist; invariant: zero silent autocorrect pairs outside the
-blacklist, pinned in the evaluation test. Reference: en's D-573 (780 raises, 134 removals); de is
-planned D-586.
+blacklist, pinned in the evaluation test. Reference: en's D-573 (780 raises, 134 removals); de's
+D-586 (521 raises, 112 removals, the invariant lives in the gate's de cut with the curated set
+mirrored literally and pinned as exact equality on the Kotlin side).
 
 #### Q11 — Bigram hygiene/revision (weight 3)
 Post-build bigram repair: orphaned rows (prev/next word absent from dict.tsv - split the genuine

@@ -1,3 +1,12 @@
+# D-586 additions (2026-11-29, the confusables audit): the silent risk-pairs of the QWERTZ
+# scan are healed (529 raises to ceil(safeFreq/75), 108 fragment/stray/wrong-form removes),
+# the invariant lives in quality_gate.py (de cut) - zero pairs >= 0.70 outside the curated
+# blacklist. The safe_known additions pin this round's headline words against silent
+# rewriting (werfen/uns/hab/gebt/wen/wem/... - pre-round these sat at known-override scores
+# up to 1.0). Calibration cases measured then pinned: aks stays UN-corrected at the spec
+# default (unknown-path confidence below MEDIUM's bar - unlike dur->dir; a named target if
+# M7's confidence work wants the blacklisted confusable to fire), kannen (rare Kannen form)
+# is not diacritic-restored and not overridden, konnen->koennen was already pinned (umlaut).
 # D-582: German chat golden set - one curated chat case per line, TAB-separated.
 #
 # Columns:
@@ -237,3 +246,31 @@ chip_pin	chip	ic	hab	-	ich	hit
 chip_pin	chip	bi	du	-	bist	hit
 chip_pin	chip	h	ich	-	habe	hit
 chip_pin	chip	mi	ich	-	mich	hit
+safe_known	silent	aks	-	-	-	no_silent
+safe_known	silent	kannen	-	-	-	no_silent
+safe_known	silent	werfen	-	-	-	no_silent
+safe_known	silent	hab	-	-	-	no_silent
+safe_known	silent	gebt	-	-	-	no_silent
+safe_known	silent	uns	-	-	-	no_silent
+safe_known	silent	wen	-	-	-	no_silent
+safe_known	silent	wem	-	-	-	no_silent
+safe_known	silent	liebt	-	-	-	no_silent
+safe_known	silent	küssen	-	-	-	no_silent
+safe_known	silent	heben	-	-	-	no_silent
+safe_known	silent	wessen	-	-	-	no_silent
+safe_known	silent	wich	-	-	-	no_silent
+safe_known	silent	sehe	-	-	-	no_silent
+safe_known	silent	zelt	-	-	-	no_silent
+safe_known	silent	grippe	-	-	-	no_silent
+safe_known	silent	abteil	-	-	-	no_silent
+safe_known	silent	seife	-	-	-	no_silent
+safe_known	silent	jaguar	-	-	-	no_silent
+safe_known	silent	karo	-	-	-	no_silent
+safe_known	silent	paria	-	-	-	no_silent
+safe_known	silent	studis	-	-	-	no_silent
+safe_known	silent	dings	-	-	-	no_silent
+safe_known	silent	ey	-	-	-	no_silent
+safe_known	silent	eig	-	-	-	no_silent
+safe_known	silent	eins	-	-	-	no_silent
+safe_known	silent	wa	-	-	-	no_silent
+safe_known	silent	et	-	-	-	no_silent
