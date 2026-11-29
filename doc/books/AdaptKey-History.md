@@ -28291,3 +28291,56 @@ threshold's own unlock materializes the next time an established-vs-rare foreign
 differs; a future EN/pack data round can measure it here as Vorher/Nachher. Next per §5:
 M9/M10 (D-589/D-590), the verb-tail purge + lemma inheritance.
 
+## §602 - D-588: the deployment lessons became tests - catalog == version.txt == hosted archive for all 31 packs, the bundled reseed discipline pinned, the en stamp caught asleep at 1 and healed to 5, and every round now owes one changelog-capable line
+
+The plan's M8, the "Ankommen" guarantee (the plan's goal 7): a data round is only as good as its
+arrival on the existing install - the D-578 (reseed forgotten) and D-579 (catalog 52 vs packs
+53/54) lessons were documented, but nothing pinned them. Three pins in the new `DeploymentPinsTest`
+(the `PackQualityLedgerTest` shape: repo-tree candidates with `assumeTrue`, so a bare checkout
+skips and any tree with the dictionaries pins hard): (a) every `LanguagePackCatalog.Entry.version`
+equals the first line of its `dictionaries/<code>/version.txt` (the D-579 regression; the optional
+D-3177 second line is checked as the declared code when present); (b) every archive named by the
+entry's own downloadUrl (`language-packs/`, the raw-URL hosting) carries the same version inside
+its flat `version.txt` (the D-580 regression) - catalog, repo source and hosted archive can now
+only move together, the Guide §6 bump discipline made mechanical; (c) `DictionaryLoader.
+BUNDLED_DICTIONARY_VERSION` equals the en stamp `dictionaries/en/version.txt`, which must declare
+"en" (the D-578 regression: every EN-asset change forces the reseed counter AND the stamp in the
+same commit - M11's planned reseed 5 -> 6 will be forced by this pin, exactly as the plan's M11
+section predicts).
+
+The arrival audit found the round's one catch, precisely in the pin (c) class: all 31 catalog
+entries == repo version.txt == hosted zip (zero drift - D-584's push discipline held), but the en
+stamp had sat at 1 ever since its D-575 creation while the bundled counter read 5 - healed here to
+5 (a pure source-side metadata stamp: no dictionary bytes move, the asset's sha256 is untouched;
+nothing reads the stamp at runtime, the pack download comparison the second line serves does not
+exist for English). `build_en_dict.py`'s `check_version` now mirrors the same comparison (regex
+over `DictionaryLoader.kt`), so the EN verify step catches stamp drift outside the JVM suite too.
+Guide §7b states the stamp-counter equality; Guide §7 gains the M8 visibility duty - every round
+ships ONE changelog-capable user sentence (what changed for the typist, not the mechanism) as the
+opening of its History entry, the release-side twin of the feature-tips channel
+(`feature-tips.md`, whose silent-improvement tips make exactly these changes visible on the
+device; this History headline is the duty's first instance).
+
+Golden set measured Vorher = Nachher on every floor (a test-and-stamp round must move nothing):
+greeting 96% @1, particle 100%, gap_lexicon 100%, compound 75/91/100, contraction 20/70/90,
+chip_pin 100% @1, silent typo_chat recall 0.68 precision 1.00, typo_common 0.78/0.70,
+silent_pinned 2/2, safe_known 46/46, veto_en 8/8 clean, blacklist_waiver 2/2, umlaut 10/10,
+nextword_chat @12 100%. Gates PASS both cuts (de `--capitalises-nouns`, en `--lang en`); full
+suite 2,050 green (2,047 + 3). No dictionary data, no pack, no reseed, no catalog change, and no
+ledger booking per Guide §7c rule 7 - which names deployment pins D-588 verbatim as the
+code-round class that ships to every language equally.
+
+Protocol: the EN data rounds D-568-D-576 stay formally device-open - their content did reach the
+device with the reseed-5 application (§591, 2026-11-28), but the per-round verdicts are owed to
+the next device test, and the D-588 Progress entry now carries the concrete checklist (dont ->
+don't chip-first, the D-569 victim surfaces typing through clean, nbsp/GT/Lt/ndash absent from
+the chips, china/ottoman/sir staying lowercase, mut -> mit and dur -> dir still holding). Every
+future data round owes the D-580 device-import proof alongside its booking; the 1.3.18 tester's
+next update path is 1.3.44 + de pack 59 - his post-update feedback remains the true baseline of
+the "minderwertige Chips" report.
+
+Deployment: version bump 1.3.43 -> 1.3.44 (643 -> 644) in this round's concluding bump; the pins,
+the stamp heal and the verify-mirror ride the build for the device glance. Release APK sha256
+4586ab3790672b000e58399ff4850b69499743b09615f501edd333c4ee663d9e (37,132,408 bytes). Next per
+§5: M9/M10 (D-589/D-590), the verb-tail purge + lemma inheritance.
+

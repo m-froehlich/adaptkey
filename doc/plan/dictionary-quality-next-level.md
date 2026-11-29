@@ -78,6 +78,16 @@ Ledger-Buchung (Guide §7c Regel 7). Runde 2026-11-29 auf Nutzer-Call geschlosse
 konkrete Device-Testbarkeit (stiller Korrekturpfad, Golden-Set Vorher=Nachher), der Nachweis
 bleibt Kalibrierung/Golden-Set/Suite. Nächste Runde: M9/M10 (D-589/D-590, Verb-Tail Purge +
 Lemma-Erbe).**
+**M8 (D-588) erledigt 2026-11-29 (§602): die Deployment-Invarianten sind Tests - `DeploymentPinsTest`
+pinnt Catalog == `version.txt` == gehostetes Archiv (31/31 sauber, D-580-Kette mechanisiert) und
+`BUNDLED_DICTIONARY_VERSION` == en-Stamp; der Pin fing die D-578-Drift-Klasse auf Ankunft: der
+Stamp stand seit D-575 auf 1 gegen Zähler 5, auf 5 geheilt (Quell-Stempel, keine Daten-Bytes);
+`build_en_dict.py` spiegelt den Check, Guide §7b hält die Gleichheit fest. Sichtbarkeit: Guide §7
+macht die changelog-fähige Zeile je Runde zur Pflicht (Release-Zwilling zum feature-tips-Kanal).
+Golden-Set Vorher=Nachher, Gates grün, Suite 2.050 (+3), keine Ledger-Buchung (§7c Regel 7,
+namentlich). Protokoll: die EN-Runden D-568–D-576 wandern als Checkliste in den nächsten
+Gerätetest (Inhalt seit Reseed 5 am Gerät, §591); der 1.3.18-Tester bekommt 1.3.44 + Pack 59.
+Nächste Runde: M9/M10 (D-589/D-590).**
 Origin: Nutzer-Anfrage (2026-11-26). Die Wörterbuch-Qualität soll „auf ein neues Level“: bessere
 Chips, besser funktionierende Auto-Korrektur, echter messbarer und sichtbarer Mehrwert. Deutsch ist
 die Blaupause; Englisch hat eine Sonderrolle, weil es **immer mitkonsultiert** wird (D-106-Veto,
@@ -539,7 +549,9 @@ Tier-3-Mini-LLM; die anderen Sprachpakete außer dem M12-Rollout-Rahmen.
    Gate-Invariante im de-Cut, Golden-Set 210 -> 238.**
 7. **M7** (D-587) — entschieden (Schwelle bauen), kleine Code-Runde mit Bump.
 8. **M8** (D-588) begleitend ab Runde 1; der 1.3.18-Tester bekommt als allererstes das
-   Update + Pack-Import und testet danach erneut.
+   Update + Pack-Import und testet danach erneut. — **ERLEDIGT 2026-11-29 (§602): die drei Pins
+   stehen (`DeploymentPinsTest`: Catalog == version.txt == Archiv 31/31, BUNDLED_DICTIONARY_VERSION
+   == en-Stamp), die en-Stamp-Drift 1→5 ist geheilt, Suite 2.050; Tester-Pfad jetzt 1.3.44 + Pack 59.**
 9. **M9/M10** (D-589/D-590) — entschieden (Purge + Erbe), Datenrunde + direkt anschließende
    Code-Runde.
 10. **M11** (D-591) — kleine EN-Runde auf dem Wege.
