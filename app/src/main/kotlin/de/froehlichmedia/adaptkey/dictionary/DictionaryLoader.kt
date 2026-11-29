@@ -61,7 +61,8 @@ object DictionaryLoader {
      * D-591: bumped again - the EN colloquial register floors (M11/D-591, Q12's EN round: 14
      * lifts + 11 adds with documented floors - gonna/wanna/ok/okay/really-class up, the
      * btw/idk/fyi/y'all-class abbreviation surfaces in; gate + colloquial floors) -
-     * `v6 · Q26` on the built-in row now.
+     * `v6 · Q26` on the built-in row then. D-592: the M12 booking audit retro-booked Q13 (the
+     * D-513 phase E hints delta on the bundled asset) - `v6 · Q27` on the built-in row now.
      *
      * D-598: public since the language-pack rows show the bundled English dictionary's content
      * version alongside its quality indicator (`v4 · Q<en>` on the built-in row) - English has no

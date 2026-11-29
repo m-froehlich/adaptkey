@@ -451,7 +451,9 @@ For shipped packs whose tag sets contain exactly `{NOUN}` rows (CapitalisationEn
 reads the tag set unconditionally): `fix_bare_noun.py` adds `OTHER` to every such row, verified
 zero remaining bare-NOUN rows. Bookable only for real retrofit rounds (el's 46,608 rows, D-444;
 English's own D-444 fix) - packs built after Guide §8's step-4 mandate have the check structurally
-from day one and book nothing.
+from day one and book nothing. de never books this class either: it is a capitalises-nouns
+language (D-464), a bare NOUN is its intended tagging, so the retrofit is misaimed by construction
+and its cell stays "-" with nothing to apply (D-592 audit).
 
 #### Q06 — Lemma-column repair (weight 2)
 `lemma_repair.py`/`lemma_check.py` over an existing lemma column: flatten chains onto their deepest

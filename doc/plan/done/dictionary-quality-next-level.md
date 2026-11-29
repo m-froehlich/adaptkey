@@ -1,6 +1,8 @@
 # AdaptKey — Plan: Wörterbuch-Qualität Next Level (Deutsch als Blaupause, Englisch mit Sonderrolle)
 
-**Status: OFFEN — Ist-Analyse abgeschlossen (vermessen 2026-11-26), Maßnahmen M1–M12 ausgearbeitet.
+**Status: DONE — alle zwölf Maßnahmen M1–M12 erledigt (§581–§606); M12 (D-592) schloss 2026-11-29
+als Ledger-Buchungs-Audit, der eigentliche Sprachpakete-Rollout läuft ledger-getrieben als eigene
+Folge-Runden je Sprache weiter. Ist-Analyse abgeschlossen (vermessen 2026-11-26), Maßnahmen M1–M12 ausgearbeitet.
 Alle vier Entscheidungen getroffen (2026-11-26, je der Empfehlung, siehe §4): Veto-Schwelle bauen
 (M7), Verb-Tail Purge + Lemma-Erbe (M9+M10), Floors als Standard / Blend nur Doku (M5), Fragmente
 gesenkt behalten (M1). Umsetzung in Runden (§5); jede Runde hat ihren eigenen ruhenden
@@ -125,6 +127,24 @@ gebucht (21 → 26), Reseed 6, Catalog v6 · Q26, coreMissing {Q07}; beide Gates
 2.062 je Variante; Bump 1.3.47/647 + APK. Device-confirmed 2026-11-29 (Nutzer-Zyklus auf
 1.3.47/647, „Alles bestätigt“ - die Rang-1-Completions, die realy→really-Stillheilung,
 yall→y'all, die v6 · Q26-Zeile; Regressionssonden sauber, kein Irritant). Offen: M12 (D-592).**
+**M12 (D-592) erledigt 2026-11-29 (§606): die Runde schloss als Ledger-Buchungs-Audit + Doku
+(Nutzer-Lesart: das Ledger hat Rollout-Tracking und Verfahrens-Doku übernommen — „hauptsächlich
+Dokumentation"). Teil 1, das Audit: M1–M11 sämtlich verifiziert gebucht (Q09 de+en retro,
+Q08+Q12 de, Q11 de+en, Q10 de, Q17 de + en als dokumentiertes n, Q12 en) bzw. dokumentiert ohne
+Buchung (M2/M5/M7/M10, §7c Regel 7); Score-Gegenproben de 40 / en 26 gehalten, beide Gates PASS,
+Golden-Set + beide Pin-Tests grün im Vorher-Lauf. Eine echte Buchungslücke gefunden und im Commit
+geheilt: **Q13 en retroaktiv gebucht** — D-513 Phase E hatte die Union-Merge-Removals
+(`b=*;c=÷;d=°…` → `a=;o=;u=;s=`) aufs gebündelte EN-Asset selbst angewandt, die D-597-Archäologie
+(über Catalog-Entry-Kommentare gefahren) verpasste das kommentarlose gebündelte EN;
+`BUNDLED_ENGLISH_QUALITY` 26 → 27 im selben Commit (M8-artiger Pin), die built-in-Zeile liest ab
+dem nächsten Build `v6 · Q27`, kein Pack/Reseed/App-Bump (Anzeige-/Pin-Konstante, kein Inhalt).
+Doku-Korrekturen: Ledger-Kopf-n-Beispiel → Q17/en (der einzige echte n-Fall), Guide-Q05-Satz zu
+de (Kapitalisierungssprache bucht die Klasse nie), Q10 in die Core-Aufzählung des KDoc.
+Beobachtungen ohne Änderung: en Q03/Q04/Q06/Q07 bewusst offen (kein Lemma-Format), Q13 ro/uz in
+deren eigenen Runden prüfen. Teil 2 (Abarbeiten der offenen Zellen, el → es → fr …) läuft
+ledger-getrieben als eigene Datenrunden je Sprache nach Klassen-Prozedur mit §7c-Regel-6-
+Buchungsordnung — nicht mehr Stoff dieses Plans. Kein dict.tsv-Sweep; Audit-Zwischenartefakt
+`scratchpad/d592_audit_report.md` chip-freigegeben.**
 Origin: Nutzer-Anfrage (2026-11-26). Die Wörterbuch-Qualität soll „auf ein neues Level“: bessere
 Chips, besser funktionierende Auto-Korrektur, echter messbarer und sichtbarer Mehrwert. Deutsch ist
 die Blaupause; Englisch hat eine Sonderrolle, weil es **immer mitkonsultiert** wird (D-106-Veto,
@@ -592,6 +612,11 @@ Tier-3-Mini-LLM; die anderen Sprachpakete außer dem M12-Rollout-Rahmen.
   ersten auszubuchenden Klassen; jede Anwendung bucht im selben Commit wie
   version.txt/Catalog/Push. Der Native-Speaker-Review-Umbrella (Progress) bleibt davon unberührt
   und offen.
+- **ERLEDIGT 2026-11-29 (§606): Teil 1 (Buchungs-Audit) sauber — eine Lücke gefunden und
+  geschlossen (Q13 en, der D-513-Phase-E-Rest am gebündelten Asset, retro gebucht;
+  `BUNDLED_ENGLISH_QUALITY` 26 → 27); Teil 2 (offene Zellen) an das Ledger übergeben: Spaltenlese
+  je Sprache, Anwendungen als eigene Datenrunden nach Klassen-Prozedur (§7c/§7d). Plan DONE,
+  wandert in den done-Ordner.**
 
 ---
 
@@ -654,6 +679,8 @@ Tier-3-Mini-LLM; die anderen Sprachpakete außer dem M12-Rollout-Rahmen.
     Offen: nur noch M12 (D-592).**
 11. **M12** (D-592) — Rollout, wenn die Blaupause steht; Tracking/Disposition über das
     Qualitäts-Ledger (`pack-quality-indicator.md`, D-597), siehe M12-Sektion.
+    — **ERLEDIGT 2026-11-29 (§606): Buchungs-Audit grün (eine Lücke: Q13 en, retro gebucht,
+    en 26 → 27), die offenen Zellen ledger-getrieben an Folge-Runden übergeben; Plan DONE.**
 
 Jede Runde: eigene D-Nummer, eigener Commit, History/Progress je Runde (ab §581), Review-Liste
 vor jedem Datensweep, Golden-Set-Zahlen je Runde (ab M2). Code-Runden bumpen (ab 1.3.30/630),

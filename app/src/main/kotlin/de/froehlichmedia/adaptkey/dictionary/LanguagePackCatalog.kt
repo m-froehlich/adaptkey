@@ -81,7 +81,7 @@ object LanguagePackCatalog {
      * D-600: the bundled English dictionary's [Entry.coreMissing] analogue - English has no [Entry]
      * (never hosted, never installable), so its base-notice state lives in this constant, pinned by
      * `PackQualityLedgerTest` to exactly the ledger's `en`-column derivation like
-     * [BUNDLED_ENGLISH_QUALITY] is for the score. Today: English has the Q01/Q02/Q08/Q09/Q11/Q12/Q14
+     * [BUNDLED_ENGLISH_QUALITY] is for the score. Today: English has the Q01/Q02/Q08/Q09/Q10/Q11/Q12/Q14
      * core classes (its own EN-cycle rounds, D-571's contractions, D-584's bigram hygiene, D-591's
      * colloquial register floors) but not the Q07 individual-fixes round German has had repeatedly
      * (D-327/D-329/D-330/D-402/D-466/D-469/D-473/D-476/D-480/D-545). Q17 (the verb-tail purge,
@@ -3779,12 +3779,14 @@ object LanguagePackCatalog {
      * `PackQualityLedgerTest` to exactly the ledger column like every [Entry.quality]; a booking in
      * an EN data round bumps ledger and this constant in the same commit. D-584: the EN bigram
      * hygiene refresh booked Q11, 18 -> 21. D-591: the EN colloquial register floors (M11/D-591)
-     * booked Q12, 21 -> 26. Shown on the packs screen's built-in row next to
+     * booked Q12, 21 -> 26. D-592: the M12 booking audit retro-booked Q13 - D-513 phase E applied
+     * the union-merge removals to the bundled hints asset itself, the D-597 archaeology (driven by
+     * catalog-entry comments) had missed it - 26 -> 27. Shown on the packs screen's built-in row next to
      * `de.froehlichmedia.adaptkey.dictionary.DictionaryLoader.BUNDLED_DICTIONARY_VERSION` as
-     * `v6 · Q26` - the user call (2026-11-28 device round) asked for both values on the built-in
+     * `v6 · Q27` - the user call (2026-11-28 device round) asked for both values on the built-in
      * row, not only on installable packs.
      */
-    const val BUNDLED_ENGLISH_QUALITY = 26
+    const val BUNDLED_ENGLISH_QUALITY = 27
     
     /**
      * D-593: the catalog entry for [language], or null when the language has no hosted pack
