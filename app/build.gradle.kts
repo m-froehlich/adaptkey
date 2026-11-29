@@ -90,8 +90,8 @@ android {
         // dictionary's content version + its ledger quality (`v4 · Q18`), same shape as every pack
         // row. UI-only; no dictionary data change so no pack and no reseed bump (M8-pin n/a).
         // Built-in row re-check pending at the device.
-        versionCode = 639
-        versionName = "1.3.39"
+        versionCode = 640
+        versionName = "1.3.40"
         // The ONNX Runtime native libs (tier-3 mini-LLM) ship per ABI; keep only the ones real phones
         // use (arm64 + 32-bit arm), dropping the emulator-only x86/x86_64 libs (~43 MB). Device testing
         // of tier 3 therefore needs an arm device, not an x86_64 emulator.
