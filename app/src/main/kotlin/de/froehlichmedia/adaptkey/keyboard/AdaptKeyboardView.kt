@@ -1571,8 +1571,9 @@ class AdaptKeyboardView @JvmOverloads constructor(
      * equivalent, D-281) shows uppercase while Shift/Caps Lock is armed, matching [labelFor]'s own treatment
      * of the key's main label, rather than only the popup that already did this (D-168). Gated on
      * [AlternativeScript.extendsWord] - not a bare [Char.isLetter] check - for the identical reason D-168
-     * excludes a Greek letter borrowed as a math symbol (`p`'s own `π` hint, and, since D-285, `f`'s own `ƒ`
-     * function-symbol hint too): those are different symbols, not an upper-case form of the same one, so
+     * excludes a Greek letter borrowed as a math symbol (`p`'s own `π` hint, and - since D-285 on the
+     * hint, D-605 on the corner - `f`'s `ƒ` function-symbol glyph, today its left corner): those are
+     * different symbols, not an upper-case form of the same one, so
      * they must never be shown uppercased here. Restricted to the letters surface's own char keys, mirroring
      * [labelFor]'s identical guard for the identical reason (a symbol/calculator-page key's hint must never
      * gain a case it has no business having).

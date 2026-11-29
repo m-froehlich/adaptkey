@@ -90,14 +90,15 @@ object AzertyLayout {
         result.add(buildList {
             add(Key(label = "⇧", code = KeyCode.SHIFT, weight = proportions.shiftWeight))
             THIRD_ROW.forEachIndexed { index, c ->
-                // D-512 §2.8: `w` (AZERTY's first third-row key) carries the `+` left corner.
+                // D-605: AZERTY's former + slot key (`w`, §2.8) builds like any other letter now - the
+                // plus is the c key's left corner ([KeyboardLayout.BASE_LEFT_CORNERS]), the same
+                // per-letter data every Latin geometry shares.
                 add(
                     KeyboardLayout.letterKey(
                         c,
                         letterHints,
                         leftCorners = KeyboardLayout.BASE_LEFT_CORNERS,
-                        weight = thirdRowLetterWeight,
-                        plusSlot = index == 0
+                        weight = thirdRowLetterWeight
                     )
                 )
             }

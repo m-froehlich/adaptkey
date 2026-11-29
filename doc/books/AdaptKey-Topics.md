@@ -692,8 +692,9 @@ Konventionen:
 | D-602 | Base-Notice Strings (32 Locales) | d601 fresh-install base notice string + d506 static-text rework (drops the "only German" claim) across all 32 locale files | ← Plan `pack-quality-tier.md` |
 | D-603 | Nextword Window wkey Dedup | The next-word window dedups fold-variant duplicates (die/Der, in/In, das/Das) to one slot - the higher-scoring surface wins and keeps its word; chip typing keeps S-02/D-196 | ← Device finding of dictionary-quality-next-level.md |
 | D-604 | Minor Version Bump 1.4.12 | minor-version milestone marker closing the dictionary-quality-next-level plan (twelve rounds D-581..D-592 + the D-603 device finding), versionCode 648, no code change |
+| D-605 | Alt Assignment Operator Relocation | The Alt-assignment follow-up: `*` becomes f's right corner (the ƒ moves to f's left corner, s's star-left vacated), `+` moves from the retired y/z/w slot to c's LEFT corner, `-` lands on g's and `/` on v's right corner (both redundant to the comma popup, which stays); the stale base-copy f=ƒ drops from every overlay pack (lv's own low-quote keeps its corner) | ← User request (2026-11-29) |
 
 ---
 
 
-**Nächste freie Nummer: D-605.** (Höchste vergebene: D-604.)
+**Nächste freie Nummer: D-606.** (Höchste vergebene: D-605.)

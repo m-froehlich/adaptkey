@@ -123,7 +123,7 @@ class AzertyLayoutTest {
     }
     
     @Test
-    fun `D-512 the apostrophe key sits right of m and the w key leads the third row with the plus slot`() {
+    fun `D-605 the apostrophe key sits right of m and the w key is a plain corner-less letter again`() {
         val rows = AzertyLayout.rows()
         
         val apostropheKey = rows[2].last()
@@ -133,11 +133,21 @@ class AzertyLayoutTest {
         assertEquals("\"", apostropheKey.hint)
         assertNull(apostropheKey.leftHint)
         assertTrue(apostropheKey.alternatives.isEmpty())
-        // §2.8: w (AZERTY's first third-row key) carries the + left corner, screen-stable as a slot -
-        // left-corner-only, so the release default is the + itself (left-corner fallback).
-        assertEquals("+", rows[3].byChar('w').leftHint)
+        // D-605: AZERTY's former + slot key (w, §2.8) is a plain letter again - the plus lives on the
+        // c key's left corner now, the same per-letter data every Latin geometry shares. w carries no
+        // corner in the base map (the fr delta retired its w=è scatter-hint back in D-513), so it has
+        // no long-press at all - exactly the freed-b shape.
+        assertNull(rows[3].byChar('w').leftHint)
         assertNull(rows[3].byChar('w').hint)
-        assertEquals("+", rows[3].byChar('w').defaultCornerHint)
+        assertNull(rows[3].byChar('w').defaultCornerHint)
+        assertFalse(KeyboardLayout.hasLongPressAction(rows[3].byChar('w')))
+        // The + and / and - corners ride AZERTY's letter rows like the Latin layout's (c and v are the
+        // same third-row positions in every geometry; g and f sit on the middle row).
+        assertEquals("+", rows[3].byChar('c').leftHint)
+        assertEquals("+", rows[3].byChar('c').defaultCornerHint)
+        assertEquals("/", rows[3].byChar('v').hint)
+        assertEquals("-", rows[2].byChar('g').hint)
+        assertEquals(listOf("ƒ", "*"), rows[2].byChar('f').alternatives)
     }
     
     @Test

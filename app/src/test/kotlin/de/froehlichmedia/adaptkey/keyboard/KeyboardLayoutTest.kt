@@ -99,9 +99,10 @@ class KeyboardLayoutTest {
         val numberRow = KeyboardLayout.rows().first()
         
         assertEquals(listOf("/", "÷", "\\", "⁷", "&"), numberRow.byChar('7').alternatives)
-        // The v key's AltGr hint deliberately remains a direct-commit hint without a popup (D-498 scoped
-        // the backslash to the number row and the symbol pages).
+        // D-605: the v key now carries the slash as its own right corner (redundant to the comma popup
+        // and this 7-left cell) - still the direct-commit single-hint contract, no popup.
         val thirdRow = KeyboardLayout.rows()[3]
+        assertEquals("/", thirdRow.byChar('v').hint)
         assertTrue(thirdRow.byChar('v').alternatives.isEmpty())
     }
     
@@ -160,37 +161,79 @@ class KeyboardLayoutTest {
         assertEquals("π", rows[1].byChar('p').hint)
         // D-96/§2.10: × stays on x (÷ moved to the digit row's 7-middle).
         assertEquals("×", rows[3].byChar('x').hint)
-        // §29 follow-up: the function-symbol hint on f.
-        assertEquals("ƒ", rows[2].byChar('f').hint)
+        // D-605: * is f's release default (the ƒ moved to f's left corner), minus on g and slash on v
+        // ride as the comma popup's redundancies.
+        assertEquals("*", rows[2].byChar('f').hint)
+        assertEquals("-", rows[2].byChar('g').hint)
+        assertEquals("/", rows[3].byChar('v').hint)
     }
     
     @Test
-    fun `D-512 the letters page carries the reform's left corners`() {
+    fun `D-512 D-605 the letters page carries the reform's left corners`() {
         val rows = KeyboardLayout.rows()
         
         assertEquals("°", rows[2].byChar('d').leftHint)
         assertEquals("(", rows[3].byChar('n').leftHint)
         assertEquals(")", rows[3].byChar('m').leftHint)
-        assertEquals("*", rows[2].byChar('s').leftHint)
-        // §2.8: the + slot is the geometry's first third-row key (y under QWERTZ, z under QWERTY).
-        assertEquals("+", rows[3].byChar('y').leftHint)
-        assertEquals("+", KeyboardLayout.rows(qwerty = true)[3].byChar('z').leftHint)
+        // D-605: the ƒ lives on f's left corner now, beside its * release default - the corner pair
+        // itself is the straddle popup, the right-corner cell pre-selected.
+        assertEquals("ƒ", rows[2].byChar('f').leftHint)
+        assertEquals(listOf("ƒ", "*"), rows[2].byChar('f').alternatives)
+        assertEquals("*", rows[2].byChar('f').defaultCornerHint)
+        assertTrue(HorizontalLongPressPopup.isDualCornerStraddle(rows[2].byChar('f'), rows[2].byChar('f').alternatives))
+        // The star left s's corner with the same round: s is right-corner-only again (the direct-commit
+        // single-hint contract - a long-press commits the ß straight, no popup).
+        assertNull(rows[2].byChar('s').leftHint)
+        assertTrue(rows[2].byChar('s').alternatives.isEmpty())
+        assertEquals("ß", rows[2].byChar('s').defaultCornerHint)
+        // D-605: the + left corner moved onto the c key (the retired first-third-row-key slot).
+        assertEquals("+", rows[3].byChar('c').leftHint)
+        // c is left-corner-only for the base map (no pack letter): the lone left corner is the release
+        // default (no explicit popup data - the single-cell preview is the default-corner fallback, D-54).
+        assertNull(rows[3].byChar('c').hint)
+        assertTrue(rows[3].byChar('c').alternatives.isEmpty())
+        assertEquals("+", rows[3].byChar('c').defaultCornerHint)
+        assertEquals("+", KeyboardLayout.longPressSymbol(rows[3].byChar('c')))
+        assertTrue(KeyboardLayout.hasLongPressAction(rows[3].byChar('c')))
         // The dual-corner keys carry their corners as the straddle popup data (D-523: the d key is back
         // to the reform's exact °|$ - its currency attempt moved to the special-characters page).
         assertEquals(listOf("°", "$"), rows[2].byChar('d').alternatives)
         assertEquals(listOf("(", "ñ"), rows[3].byChar('n').alternatives)
-        assertEquals(listOf("*", "ß"), rows[2].byChar('s').alternatives)
         // m is left-corner-only: a lone left corner is the release default (no explicit popup data -
         // the single-cell preview is the default-corner fallback, D-54).
         assertNull(rows[3].byChar('m').hint)
         assertTrue(rows[3].byChar('m').alternatives.isEmpty())
         assertEquals(")", rows[3].byChar('m').defaultCornerHint)
         assertTrue(KeyboardLayout.hasLongPressAction(rows[3].byChar('m')))
-        // The + slot keys are left-corner-only the same way (y gains a long-press it never had, §3b).
+        // D-605: the former + slot keys are plain corner-less letters again (y under QWERTZ, z under
+        // QWERTY - no long-press at all for the base map, like the freed b).
         assertNull(rows[3].byChar('y').hint)
+        assertNull(rows[3].byChar('y').leftHint)
         assertTrue(rows[3].byChar('y').alternatives.isEmpty())
-        assertEquals("+", rows[3].byChar('y').defaultCornerHint)
-        assertTrue(KeyboardLayout.hasLongPressAction(rows[3].byChar('y')))
+        assertFalse(KeyboardLayout.hasLongPressAction(rows[3].byChar('y')))
+        assertNull(KeyboardLayout.rows(qwerty = true)[3].byChar('z').leftHint)
+        assertFalse(KeyboardLayout.hasLongPressAction(KeyboardLayout.rows(qwerty = true)[3].byChar('z')))
+    }
+    
+    @Test
+    fun `D-605 a language letter owning c keeps its right corner beside the plus left corner`() {
+        // tr owns c (ç) - the + adds the LEFT corner, the language letter stays the release default,
+        // and the corners form the ordinary straddle popup (the D-522 caret-slot rule, per-letter now).
+        val cKey = KeyboardLayout.rows(
+            letterHints = LetterHints.unionMerge(KeyboardLayout.DEFAULT_LETTER_HINTS, LetterHints.parseDelta("c=ç"))
+        )[3].byChar('c')
+        
+        assertEquals("ç", cKey.hint)
+        assertEquals("+", cKey.leftHint)
+        assertEquals(listOf("+", "ç"), cKey.alternatives)
+        assertEquals("ç", cKey.defaultCornerHint)
+        assertTrue(HorizontalLongPressPopup.isDualCornerStraddle(cKey, cKey.alternatives))
+        // The same straddle shape for a pack owning the f key's data slot - the delta's own letter as
+        // the release default is the D-301 invariant; the code-side ƒ left corner never displaces it.
+        val fKey = KeyboardLayout.rows(letterHints = mapOf('f' to "*"))[2].byChar('f')
+        assertEquals("*", fKey.hint)
+        assertEquals("ƒ", fKey.leftHint)
+        assertEquals(listOf("ƒ", "*"), fKey.alternatives)
     }
     
     @Test
@@ -209,10 +252,10 @@ class KeyboardLayoutTest {
     }
     
     @Test
-    fun `D-512 c v b are freed entirely - no corners, no popups, no long-press`() {
+    fun `D-605 b stays freed entirely - no corners, no popups, no long-press`() {
         val rows = KeyboardLayout.rows()
         
-        listOf('c', 'v', 'b').forEach { c ->
+        listOf('b').forEach { c ->
             val key = rows[3].byChar(c)
             assertNull(key.hint, "$c")
             assertNull(key.leftHint, "$c")
@@ -347,7 +390,11 @@ class KeyboardLayoutTest {
         // D-511: the release default is the right corner - 7's is now the ampersand (the slash is its left
         // corner, reachable by slide-left).
         assertEquals("&", KeyboardLayout.longPressSymbol(rows.first().byChar('7')))
-        assertNull(KeyboardLayout.longPressSymbol(rows[2].byChar('g')))
+        // D-605: g's minus and v's slash are direct-commit right corners; a left-corner-only key (m's
+        // paren) falls back to the left corner.
+        assertEquals("-", KeyboardLayout.longPressSymbol(rows[2].byChar('g')))
+        assertEquals("/", KeyboardLayout.longPressSymbol(rows[3].byChar('v')))
+        assertEquals(")", KeyboardLayout.longPressSymbol(rows[3].byChar('m')))
         assertNull(KeyboardLayout.longPressSymbol(rows[3].first()))
     }
     
@@ -358,7 +405,11 @@ class KeyboardLayoutTest {
         assertTrue(KeyboardLayout.hasLongPressAction(rows[1].byChar('q')))
         assertTrue(KeyboardLayout.hasLongPressAction(rows.first().byChar('7')))
         assertTrue(KeyboardLayout.hasLongPressAction(rows.last().first()))
-        assertFalse(KeyboardLayout.hasLongPressAction(rows[2].byChar('g')))
+        // D-605: g (minus) and v (slash) gained real long-presses; the former + slot key y lost its
+        // lone left corner and is corner-less again.
+        assertTrue(KeyboardLayout.hasLongPressAction(rows[2].byChar('g')))
+        assertTrue(KeyboardLayout.hasLongPressAction(rows[3].byChar('v')))
+        assertFalse(KeyboardLayout.hasLongPressAction(rows[3].byChar('y')))
         assertFalse(KeyboardLayout.hasLongPressAction(rows.last()[2]))
     }
     

@@ -388,6 +388,30 @@ letters page is back to the reform's exact data, and the currency key lives on t
   muted background of sin/deg/ABC/www.). The key opts out via `Key.specialStyling = false` and paints
   like any character key: an ordinary symbol key in role, no grey.
 
+**D-605 addendum - the operator relocation round (user request, 2026-11-29).** The letters page's
+operator corners move to where the frequency is: `f` releases `*` as its right corner - deliberately
+no longer semantically derivable, simply frequent - and its former `ƒ` function-symbol corner moves to
+f's LEFT corner in exchange, so f is a dual-corner straddle `[ƒ | *]` with the star as the release
+default; the star leaves s's left corner with the same round (s releases its `ß` directly again). The
+D-512 §2.8 `+` slot (the first third-row key: `y` QWERTZ, `z` QWERTY, `w` AZERTY) is retired - the
+plus rides `c`'s LEFT corner as per-key data now (c sits at the same third-row position in all three
+Latin geometries anyway): on a key with no pack letter (German/English c) the lone left corner is the
+release default and commits `+` directly on a long-press, while a pack letter (fr ç, cs č, tr ç,
+pl ć...) keeps its right corner/release default with the `+` as the popup's first cell - the user's
+explicit corner call. `-` joins `g` and `/` joins `v` as RIGHT corners, both redundant to the comma
+popup (which keeps them, as do the digit row's 6/7-left corners; `×` on x, `÷` on the 7-middle and
+`&` on k are unchanged, `b` stays freed entirely). The reach-across-languages half: every overlay
+pack's `hints.tsv` carried `f=ƒ` as a verbatim copy of the OLD base right corner - left in place, the
+union merge would have kept the ƒ as the release default and the reform would never have reached
+these languages - so the stale copy drops from every carrier: 24 pure drops, de via its exact
+base-parity rewrite (`f=*` added, `g=-`/`v=/` with it; `c` stays out of the hints data - its `+` is
+code-side), 25 packs bumped (de 60→61, all others +1), archives rebuilt and verified by reading the
+hints/version stamps back out. lv's own `f=„` low-quote typography (Latvian quotes read
+low...high) is never a base copy and keeps its corner, the base star appending to its popup; the
+non-Latin layouts (Greek, Cyrillic, Azerbaijani) receive no letters-page reform data (§2.12) and are
+untouched, as is az's own pack data. A language-letter rot-guard pins the drop for every overlay
+pack (`merged f == *`), mirroring the D-513 §7.5 retirement pins.
+
 Operationally this is a compiled-in universal BASE (the reformed German map, right corners + the per-key
 left corners as code) plus every pack's `hints.tsv` as a DELTA, merged by UNION - not the pre-reform
 whole-map replace: a delta entry's first variant becomes the right corner with the remaining variants as

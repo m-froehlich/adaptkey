@@ -161,9 +161,11 @@ object KeyboardLayout {
      * L-05 / C-08: default AltGr-style secondary symbols on selected letters - since D-512 these are the
      * reform's RIGHT corners (the release defaults) of the German base map. Exposed so the settings layer
      * can offer it as the reset baseline and as the fallback whenever a language has no hint set of its
-     * own (D-281). The reform's LEFT corners live separately in [BASE_LEFT_CORNERS], and `c`/`v`/`b`/`m`
-     * no longer carry a right corner at all: `c`/`v`/`b` are freed entirely (their `÷` `/` `*` live on the
-     * reformed digit row, §2.5) and `m`'s `)` is its left corner.
+     * own (D-281). The reform's LEFT corners live separately in [BASE_LEFT_CORNERS]. D-605: `f` releases
+     * `*` (its ƒ moved to the left corner), `g` carries the redundant `-` and `v` the redundant `/`
+     * (both also live in the comma popup), and beyond that `b`/`m` keep no base right corner: `b` stays
+     * freed entirely (its `*` lives on the reformed digit row, §2.5), `c` carries no right corner at all
+     * (its `+` is the left one, [BASE_LEFT_CORNERS]) and `m`'s `)` is its left corner.
      */
     val DEFAULT_LETTER_HINTS = mapOf(
         'q' to "@", 'e' to E_HINT, 'h' to "#",
@@ -176,8 +178,10 @@ object KeyboardLayout {
         'p' to PI_HINT,
         // D-96: × stays on x (§2.10's accepted ×÷ split - × here, ÷ on the digit row's 7-middle).
         'x' to "×",
-        // §29 follow-up: the function-symbol hint on f.
-        'f' to "ƒ",
+        // D-605: * is f's release default - no longer semantically derivable, deliberately
+        // frequency-driven; the ƒ (the function symbol) moves to f's LEFT corner in exchange, and
+        // the star leaves s's left corner with the same round (s releases its ß directly again).
+        'f' to "*",
         // D-521: the ampersand redundant to the number row's 7-right-corner (& stays there as the
         // release default; the k key keeps it reachable when C-09 hides the row). A language pack
         // owning k (pl %, cs %, ...) keeps its own letter as the release default - the universal
@@ -185,28 +189,34 @@ object KeyboardLayout {
         'k' to "&",
         'a' to A_HINT, 'o' to O_HINT, 'u' to "ü", 's' to "ß",
         // D-512 §2.6: ñ is the universal right corner of n on every Latin language (its ( is the left one).
-        'n' to "ñ"
+        'n' to "ñ",
+        // D-605: minus redundant to the comma popup (which keeps it, as does the digit row's 6-left).
+        // A pack owning g (fr œ, tr ğ, lv ģ, uz gʻ) keeps its letter as the release default - the
+        // base symbol appends to its popup per the standing union-merge rule.
+        'g' to "-",
+        // D-605: slash redundant to the comma popup (and the digit row's 7-left), v having been freed
+        // since the reform - no overlay pack owns v (az's own data rides replace semantics, §2.12).
+        'v' to "/"
     )
     
     /**
      * D-512: the reform's LEFT corners of the Latin letters page - fixed per key (§3): the d key's °
      * (its release default moved to $), the n key's ( beside the universal ñ, the m key's ) (the one
-     * corner it has - a lone left corner is the release default, so m commits `)`), and the s key's *
-     * (the one operator rescued from C-09's hidden-number-row loss). Scoped to the two Latin geometries
+     * corner it has - a lone left corner is the release default, so m commits `)`), and since D-605
+     * the f key's ƒ (beside its new * release default - the star left s's corner with the same round)
+     * and the c key's + (the former first-third-row-key slot's symbol, now a per-letter corner: on a
+     * key with no pack letter - German/English c - the lone left corner is the release default and
+     * commits `+` directly, while a pack letter (fr ç, cs č, tr ç, pl ć...) keeps its right corner/
+     * release default with the + as the popup's first cell). Scoped to the two Latin geometries
      * ([rows] and [AzertyLayout], which pass it explicitly): the non-Latin layouts receive only the
-     * reformed digit row (§2.12), not the letters-page corners. The `+` slot is geometry-dependent
-     * (the first third-row key: `y` QWERTZ, `z` QWERTY, `w` AZERTY) and is applied by [rows]/
-     * [AzertyLayout] via [letterKey]'s own [plusSlot] parameter, not by this per-letter map.
+     * reformed digit row (§2.12), not the letters-page corners.
      */
-    val BASE_LEFT_CORNERS = mapOf('d' to "°", 'n' to "(", 'm' to ")", 's' to "*")
-    
-    /** D-512 §2.8: the `+` carried by the first third-row key's slot (see [BASE_LEFT_CORNERS]'s KDoc). */
-    private const val PLUS_SLOT_LEFT_CORNER = "+"
+    val BASE_LEFT_CORNERS = mapOf('d' to "°", 'n' to "(", 'm' to ")", 'f' to "ƒ", 'c' to "+")
     
     /**
      * D-522: the `^` carried as the left corner of the caret slot - the top-row key sitting under the
-     * digit row's 6 (the reform's second geometry-stable letter slot beside [PLUS_SLOT_LEFT_CORNER]:
-     * `z` QWERTZ, `y` QWERTY, `y` AZERTY). Redundant to the number row's 6-right-corner `^` (C-09's
+     * digit row's 6 (the reform's remaining geometry-stable letter slot after D-605 retired the +
+     * slot: `z` QWERTZ, `y` QWERTY, `y` AZERTY). Redundant to the number row's 6-right-corner `^` (C-09's
      * hidden-row motivation, the same reasoning as D-521's `&`): the slot adds the LEFT corner, so a
      * language letter owning the right corner (fr â, cs ž, pl ż...) keeps it as the release default,
      * while a key with no right corner (German/English z/y) makes the lone left corner its release
@@ -298,9 +308,10 @@ object KeyboardLayout {
         result.add(buildList {
             add(Key(label = "⇧", code = KeyCode.SHIFT, weight = proportions.shiftWeight))
             thirdRowLetters.forEachIndexed { index, c ->
-                // D-512 §2.8: the `+` sits as the LEFT corner of the geometry's first third-row key
-                // (`y` QWERTZ, `z` QWERTY) - screen-stable as a slot, never displacing a language letter.
-                add(letterKey(c, letterHints, leftCorners = BASE_LEFT_CORNERS, weight = thirdRowLetterWeight, plusSlot = index == 0))
+                // D-605: the first third-row key's `+` slot (§2.8) is retired - the plus lives on the
+                // c key's left corner now ([BASE_LEFT_CORNERS]; c sits at the same third-row position
+                // in all three Latin geometries anyway), so the row builds like any other.
+                add(letterKey(c, letterHints, leftCorners = BASE_LEFT_CORNERS, weight = thirdRowLetterWeight))
             }
             add(Key(label = "⌫", code = KeyCode.DELETE, weight = proportions.backspaceWeight))
         })
@@ -454,11 +465,11 @@ object KeyboardLayout {
     /**
      * D-99 / §29 follow-up / D-336 / D-512: builds a letter key from the reform's explicit data - the
      * key's RIGHT corner ([letterHints]'s entry, or the first D-497 variant), its LEFT corner
-     * ([leftCorners], the reform's per-key map; overridden by [plusSlot] for the `+` slot or
-     * [caretSlot] for the `^` slot), and its popup alternatives assembled from that data ([BASE_HINT_EXTRAS]
+     * ([leftCorners], the reform's per-key map; overridden by [caretSlot] for the `^` slot), and its
+     * popup alternatives assembled from that data ([BASE_HINT_EXTRAS]
      * arming on the default hint, pack variants appending after the left corner, the corners themselves
      * forming a dual-corner key's own straddle popup). A letter with no hint and no left corner carries
-     * no popup at all - the freed `c`/`v`/`b` (§2.5).
+     * no popup at all - the freed `b` (§2.5; D-605 also freed the former + slot key again).
      *
      * D-523: a brief D-520 attempt routed the system region's currency through this builder as the d
      * key's corner slot; reverted - the d key is the reform's exact °|$ again, and the currency key
@@ -487,27 +498,22 @@ object KeyboardLayout {
      * `topRowKey` into a row-agnostic `letterKey` - the popup set never depended on row position, only on
      * the letter and its hint.
      * 
-     * @param plusSlot D-512 §2.8: true for the geometry's first third-row key (`y` QWERTZ, `z` QWERTY,
-     *        `w` AZERTY) - that key carries `+` as its left corner, screen-stable as a slot across
-     *        geometries, never displacing a language letter (which stays the right corner per the
-     *        standing rule).
      * @param caretSlot D-522: true for the geometry's top-row key under the number row's 6 (`z`
-     *        QWERTZ, `y` QWERTY, `y` AZERTY) - the same slot reasoning as [plusSlot], with `^` as the
-     *        left corner (redundant to the number row's 6-right-corner `^`). Disjoint from [plusSlot]
-     *        by construction (top row vs third row).
+     *        QWERTZ, `y` QWERTY, `y` AZERTY) - the reform's remaining slot reasoning, with `^` as the
+     *        left corner (redundant to the number row's 6-right-corner `^`). The former `+` slot of
+     *        D-512 §2.8 (the first third-row key) was retired by D-605 - the plus is a per-letter
+     *        left corner of `c` now, so no third-row slot parameter remains.
      */
     fun letterKey(
         c: Char,
         letterHints: Map<Char, String>,
         leftCorners: Map<Char, String> = emptyMap(),
         weight: Float = 1f,
-        plusSlot: Boolean = false,
         caretSlot: Boolean = false
     ): Key {
         val variants = letterHints[c]?.split(HINT_VARIANT_SEPARATOR)
         val hint = variants?.first()
         val leftCorner = when {
-            plusSlot -> PLUS_SLOT_LEFT_CORNER
             caretSlot -> CARET_SLOT_LEFT_CORNER
             else -> leftCorners[c]
         }

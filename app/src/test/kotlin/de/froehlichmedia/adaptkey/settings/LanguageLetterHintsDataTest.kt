@@ -27,7 +27,8 @@ class LanguageLetterHintsDataTest {
     fun `hints_en is the removal delta that keeps every German umlaut out (section 210 policy)`() {
         val delta = LetterHints.parseDelta(read("src/main/assets/en/hints.tsv", "app/src/main/assets/en/hints.tsv"))
         // D-513: English's whole delta is four explicit removals - the base stands otherwise (d $, n tilde-n
-        // with its paren left corner, m's paren, s's star), and the umlauts/ß never reach the English page.
+        // with its paren left corner, m's paren, f's star release default with the ƒ beside it since D-605,
+        // g's minus and v's slash redundancies), and the umlauts/ß never reach the English page.
         assertEquals(setOf('a', 'o', 'u', 's'), delta.keys)
         assertTrue(delta.values.all { it == null })
     }
@@ -60,7 +61,8 @@ class LanguageLetterHintsDataTest {
         assertEquals("ö", merged("tr")['o'])
         assertEquals("ü", merged("tr")['u'])
         assertEquals("ç", merged("tr")['c'])
-        assertEquals("ğ", merged("tr")['g'])
+        // D-605: g's base minus now appends behind the owned ğ (the release default stays Turkish's).
+        assertEquals("ğ,-", merged("tr")['g'])
         assertEquals("ş", merged("tr")['s'])
         // hu/pt lead variants kept exactly as the D-497-followup round fixed them.
         assertEquals("ó,ö,ő", merged("hu")['o'])
@@ -91,11 +93,36 @@ class LanguageLetterHintsDataTest {
         // es's l=tilde-n oddity died; fr's w=scatter-hint retired (section 2.8).
         assertNull(merged("es")['l'])
         assertNull(merged("fr")['w'])
-        // The freed keys carry no right corner from any pack (their left corners are code-side).
+        // The freed m key carries no right corner from any pack (its ) is code-side). D-605: v's base
+        // slash is every overlay language's right corner now (no pack owns v; the assertion pins that
+        // none of them resurrects anything else on the key).
         listOf("da", "fi", "fr", "hu", "pl", "sk", "tr", "cs").forEach { code ->
             assertNull(merged(code)['m'], "$code still carries an m entry")
-            assertNull(merged(code)['v'], "$code still carries a v entry")
+            assertEquals("/", merged(code)['v'], "$code carries a non-base v entry")
         }
+    }
+    
+    @Test
+    fun `D-605 every overlay pack's f releases the base star - no stale f-hook delta survives`() {
+        val base = KeyboardLayout.DEFAULT_LETTER_HINTS
+        fun merged(code: String): Map<Char, String> =
+            LetterHints.unionMerge(base, LetterHints.parseDelta(read("../dictionaries/$code/hints.tsv", "dictionaries/$code/hints.tsv")))
+        
+        // The D-513 section 7.5 lesson, applied to the D-605 round: every overlay pack carried f=<f-hook>
+        // as a verbatim copy of the OLD base right corner. Left in place it would win the union merge and
+        // keep the f-hook as the release default - the reform would never reach these languages. de is
+        // covered by its exact base-parity test above; az rides replace semantics (no overlay) and keeps
+        // its own data.
+        listOf(
+            "bs", "cs", "da", "es", "et", "fi", "fr", "hr", "hu", "id", "it", "lt",
+            "ms", "nb", "nl", "pl", "pt", "ro", "sk", "sv", "sw", "tl", "tr", "uz"
+        ).forEach { code ->
+            assertEquals("*", merged(code)['f'], "$code still carries a stale f entry")
+        }
+        // The one conscious exception: lv's f=<low double quote> is the language's own low-quote
+        // typography (Latvian quotes read <low>...<high>), never a base copy - it keeps the release
+        // default per the standing language-letter rule, the base star appending to its popup.
+        assertEquals("\u201e,*", merged("lv")['f'])
     }
     
     @Test
