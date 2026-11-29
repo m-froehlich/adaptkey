@@ -1066,6 +1066,9 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
         }
     }
     
+    /** D-603-followup: the guaranteed bundled remainder in [nextWords]' learned-priority cut. */
+    private val MIN_BUNDLED_NEXTWORD_SLOTS = 4
+
     override fun nextWords(previousWord: String, limit: Int): List<String> {
         if (previousWord.isEmpty() || limit <= 0) {
             return emptyList()
@@ -1096,7 +1099,20 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
             }
         }
         val (kept, rest) = counts.entries.partition { it.key in learnedWords }
-        val topRest = rest.sortedByDescending { it.value }.take((limit - kept.size).coerceAtLeast(0))
+        // D-603-followup (user call 2026-11-29, "da ist etwas im Argen"): D-438's kept-priority had no
+        // ceiling - on a mature device (>= [limit] learned continuations after a frequent word like
+        // "wie") topRest shrinks to zero and the bundled rows - the curated chat-context ladder, pack
+        // 58's wie->geht's - can structurally never reach the window again, even though
+        // [rankingBigramFrequency] would rank them far above the learned shares. Once the learned set
+        // actually fills the window, a guaranteed bundled remainder (only the long learned tail yields,
+        // a habitual personal continuation still holds its slot) un-starves the curated rows; the
+        // provider's own score (`rankingBigramFrequency`, both contributions in one comparable space)
+        // does the final ordering. Below the window size the cut stays exactly D-438.
+        val topRest = if (kept.size >= limit) {
+            rest.sortedByDescending { it.value }.take(minOf(MIN_BUNDLED_NEXTWORD_SLOTS, limit))
+        } else {
+            rest.sortedByDescending { it.value }.take(limit - kept.size)
+        }
         return (kept + topRest)
             .sortedByDescending { it.value }
             .map { (wkey, _) -> canonicalWordFor(wkey) }

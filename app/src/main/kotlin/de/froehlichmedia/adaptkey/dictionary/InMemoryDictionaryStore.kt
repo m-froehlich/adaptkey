@@ -257,6 +257,10 @@ class InMemoryDictionaryStore(private val clock: () -> Long = { System.currentTi
         return LearnedNgram(count, learnedBigramTouch[key] ?: 0L)
     }
     
+    // D-603-followup: the guaranteed bundled remainder in nextWords()' learned-priority cut -
+    // mirrors SqliteDictionaryStore's identical constant.
+    private val MIN_BUNDLED_NEXTWORD_SLOTS = 4
+
     override fun nextWords(previousWord: String, limit: Int): List<String> {
         if (previousWord.isEmpty() || limit <= 0) {
             return emptyList()
@@ -279,7 +283,14 @@ class InMemoryDictionaryStore(private val clock: () -> Long = { System.currentTi
         val topBundled = bundled.sortedByDescending { it.value }.take(limit)
         topBundled.forEach { (key, count) -> counts[key] = (counts[key] ?: 0L) + count }
         val (kept, rest) = counts.entries.partition { it.key in learnedKeys }
-        val topRest = rest.sortedByDescending { it.value }.take((limit - kept.size).coerceAtLeast(0))
+        // D-603-followup: the guaranteed bundled remainder - mirrors SqliteDictionaryStore's identical
+        // fix (user call 2026-11-29: once the learned set fills the window, the curated bundled rows
+        // were structurally starved out; below the window size the cut stays exactly D-438).
+        val topRest = if (kept.size >= limit) {
+            rest.sortedByDescending { it.value }.take(minOf(MIN_BUNDLED_NEXTWORD_SLOTS, limit))
+        } else {
+            rest.sortedByDescending { it.value }.take(limit - kept.size)
+        }
         return (kept + topRest)
             .sortedByDescending { it.value }
             .map { it.key.substring(prefix.length) }

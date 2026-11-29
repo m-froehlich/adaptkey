@@ -7,6 +7,7 @@ import de.froehlichmedia.adaptkey.language.GermanRules
 import de.froehlichmedia.adaptkey.suggestion.Umlaut
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
+import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 
 /**
@@ -56,5 +57,28 @@ class NextwordWindowDedupTest {
         val list = provider(store()).nextWordSuggestions("wie", null)
         assertEquals("Gäste", list.first().word)
         assertEquals("toll", list[1].word)
+    }
+
+    @Test
+    fun `a mature learned set cannot starve the bundled continuations out of the window`() {
+        val store = InMemoryDictionaryStore()
+        store.putWord(WordEntry("wie", 50000, setOf(PartOfSpeech.OTHER)))
+        store.putWord(WordEntry("geht's", 2400, setOf(PartOfSpeech.OTHER)))
+        store.putBigram("wie", "geht's", 2400)
+        // a mature device: 15 learned wie-continuations (>= the 12-candidate window), none of them geht's
+        repeat(15) { i ->
+            val w = "word$i"
+            store.putWord(WordEntry(w, 100, setOf(PartOfSpeech.OTHER)))
+            store.learn(w, "wie", null, seedFrequency = 0, categoryHint = null)
+        }
+        val list = provider(store).nextWordSuggestions("wie", null)
+        assertTrue(
+            list.any { it.word == "geht's" },
+            "bundled wie->geht's starved out of the window by the learned set: $list"
+        )
+        assertEquals(
+            "geht's", list.first().word,
+            "bundled 2400 must outrank the learned-boost shares in the score merge: $list"
+        )
     }
 }
