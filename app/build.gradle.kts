@@ -90,8 +90,13 @@ android {
         // dictionary's content version + its ledger quality (`v4 · Q18`), same shape as every pack
         // row. UI-only; no dictionary data change so no pack and no reseed bump (M8-pin n/a).
         // Built-in row re-check pending at the device.
-        versionCode = 643
-        versionName = "1.3.43"
+        // D-588: the deployment-pins round's concluding bump - the three invariant pins
+        // (DeploymentPinsTest: catalog == version.txt == hosted archive; BUNDLED_DICTIONARY_VERSION
+        // == the en stamp) and the en-stamp heal 1 -> 5 ride this build for the device glance.
+        // Test-and-stamp-only; no dictionary data change so no pack and no reseed (M8-pin n/a
+        // for this round's own assets).
+        versionCode = 644
+        versionName = "1.3.44"
         // The ONNX Runtime native libs (tier-3 mini-LLM) ship per ABI; keep only the ones real phones
         // use (arm64 + 32-bit arm), dropping the emulator-only x86/x86_64 libs (~43 MB). Device testing
         // of tier 3 therefore needs an arm device, not an x86_64 emulator.
