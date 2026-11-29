@@ -103,8 +103,14 @@ android {
         // the colloquial-floor gate check, the en reseed 5 -> 6 and the catalog stamps (quality
         // 21 -> 26, coreMissing {Q07}) ride this build for the device glance; full suite green,
         // release APK built below; no pack (EN is bundled), push rides the user's own git push.
-        versionCode = 648
-        versionName = "1.4.12"
+        // D-605: the Alt-assignment operator relocation's concluding bump - * as f's right corner
+        // (the f-hook beside it as the left one), the + slot retired onto c's left corner, minus on
+        // g and slash on v as comma-popup redundancies, and the stale f=f-hook base copy dropped
+        // from all 25 overlay packs (de 61) ride this build for the device glance; full suite green,
+        // release APK built below; pack push rides the user's own git push (hosted archives =
+        // language-packs/ raw URLs).
+        versionCode = 649
+        versionName = "1.4.13"
         // The ONNX Runtime native libs (tier-3 mini-LLM) ship per ABI; keep only the ones real phones
         // use (arm64 + 32-bit arm), dropping the emulator-only x86/x86_64 libs (~43 MB). Device testing
         // of tier 3 therefore needs an arm device, not an x86_64 emulator.
