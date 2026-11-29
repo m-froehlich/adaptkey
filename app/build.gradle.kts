@@ -95,8 +95,8 @@ android {
         // == the en stamp) and the en-stamp heal 1 -> 5 ride this build for the device glance.
         // Test-and-stamp-only; no dictionary data change so no pack and no reseed (M8-pin n/a
         // for this round's own assets).
-        versionCode = 644
-        versionName = "1.3.44"
+        versionCode = 645
+        versionName = "1.3.45"
         // The ONNX Runtime native libs (tier-3 mini-LLM) ship per ABI; keep only the ones real phones
         // use (arm64 + 32-bit arm), dropping the emulator-only x86/x86_64 libs (~43 MB). Device testing
         // of tier 3 therefore needs an arm device, not an x86_64 emulator.
