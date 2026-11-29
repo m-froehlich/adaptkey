@@ -3015,7 +3015,7 @@ psychological	857	OTHER
 reviews	857	NOUN,VERB	review
 vowel	856	NOUN,VERB
 starred	856	VERB	star
-really	856	VERB
+really	10000	OTHER
 offering	856	NOUN,VERB	offer
 immigration	855	NOUN,OTHER
 worth	855	NOUN,OTHER
@@ -17559,7 +17559,7 @@ MEP	63	NOUN,OTHER
 fractals	63	NOUN,OTHER	fractal
 MPEG	63	NOUN,OTHER
 asymptotes	63	NOUN,VERB	asymptote
-IMO	63	NOUN,OTHER
+IMO	3000	OTHER
 HTTPS	63	PROPER_NOUN
 homeomorphic	63	OTHER
 EISA	63	PROPER_NOUN
@@ -18148,7 +18148,7 @@ plugged	59	VERB	plug
 Kikuyu	59	NOUN,OTHER
 indexing	59	NOUN,VERB	index
 inspect	59	VERB
-OK	59	NOUN,VERB,ADJECTIVE
+OK	4000	OTHER
 cries	59	NOUN,VERB	cry
 antisymmetric	59	OTHER
 roleplaying	59	NOUN,VERB	roleplay
@@ -19378,7 +19378,7 @@ volatility	52	NOUN,OTHER
 ionizing	52	VERB	ionize
 estrogen	52	NOUN,OTHER
 pedagogical	52	OTHER
-gonna	52	OTHER
+gonna	10000	OTHER
 archived	52	VERB	archive
 sweets	52	NOUN,OTHER	sweet
 domed	52	VERB	dome
@@ -24769,7 +24769,7 @@ telepathy	32	NOUN,OTHER
 Hitachi	32	NOUN,OTHER
 kaiju	32	NOUN,OTHER
 QS	32	PROPER_NOUN
-Yeah	32	OTHER
+Yeah	8000	OTHER
 boomers	32	OTHER
 Manchurian	32	NOUN,OTHER
 HDTV	32	NOUN,OTHER
@@ -25485,7 +25485,7 @@ drawer	30	NOUN,OTHER
 stoppage	30	NOUN,OTHER
 formant	30	NOUN,OTHER
 Chesterfield	30	NOUN,OTHER
-Wanna	30	OTHER
+Wanna	8000	OTHER
 Frankfurter	30	NOUN,OTHER
 mascots	30	NOUN,VERB	mascot
 headgear	30	NOUN,OTHER
@@ -27833,7 +27833,7 @@ uparrow	25	OTHER
 Irons	25	OTHER
 Trianon	25	NOUN,OTHER
 lurid	25	OTHER
-Gotta	25	OTHER
+Gotta	6000	OTHER
 Pumpkins	25	OTHER
 inevitability	25	NOUN,OTHER
 pipelined	25	VERB	pipeline
@@ -28556,7 +28556,7 @@ displaystyle	23	OTHER
 pickles	23	NOUN,VERB	pickle
 uncharged	23	OTHER
 spacewalk	23	NOUN,VERB
-okay	23	NOUN,VERB,ADJECTIVE
+okay	10000	OTHER
 tucked	23	OTHER
 PRS	23	NOUN,OTHER
 cassettes	23	NOUN,VERB	cassette
@@ -35186,7 +35186,7 @@ Wooing	15	OTHER
 sizeof	15	OTHER
 shekels	15	NOUN,OTHER	shekel
 NAB	15	OTHER
-BRB	15	NOUN,OTHER
+BRB	2000	OTHER
 Behemoth	15	OTHER
 Chevy	15	NOUN,OTHER
 staring	17	NOUN,VERB	stare
@@ -37649,7 +37649,7 @@ limericks	13	OTHER
 reactance	13	NOUN,OTHER
 phosphorescence	13	NOUN,OTHER
 samarium	13	OTHER
-NGL	13	NOUN,OTHER
+NGL	2000	OTHER
 Wicks	13	OTHER
 Aspic	13	OTHER
 UGCC	13	PROPER_NOUN
@@ -41521,7 +41521,7 @@ buttresses	10	NOUN,VERB	buttress
 isomeric	10	OTHER
 enol	10	NOUN,OTHER
 fasteners	10	OTHER
-LOL	10	NOUN,VERB,PROPER_NOUN
+LOL	4000	OTHER
 chars	10	NOUN,VERB	char
 ARL	10	OTHER
 metabolised	10	VERB	metabolise
@@ -42267,7 +42267,7 @@ intoxicants	10	NOUN,OTHER	intoxicant
 IPT	10	NOUN,OTHER
 FRUD	10	PROPER_NOUN
 Doyen	10	OTHER
-THX	10	PROPER_NOUN
+THX	3000	OTHER
 Azoic	10	OTHER
 colorants	10	NOUN,OTHER	colorant
 NUS	10	PROPER_NOUN
@@ -48083,7 +48083,7 @@ carefree	7	OTHER
 revives	7	VERB	revive
 avowedly	7	OTHER
 sublimity	7	NOUN,OTHER
-Kinda	7	OTHER
+Kinda	4000	OTHER
 zakat	7	NOUN,OTHER
 populating	7	VERB	populate
 Trigonometrical	7	OTHER
@@ -64876,7 +64876,7 @@ PHPs	9	NOUN,OTHER	PHP
 PIDs	14	NOUN,OTHER	PID
 PKKs	10	NOUN,OTHER	PKK
 PKPs	5	NOUN,OTHER	PKP
-PLs	45	NOUN,OTHER	PL
+PLs	3000	OTHER	PL
 PLCCs	4	NOUN,OTHER	PLCC
 PLDs	5	NOUN,OTHER	PLD
 PLLs	4	NOUN,OTHER	PLL
@@ -88731,3 +88731,14 @@ ain't	1800	OTHER
 Greece	1722	PROPER_NOUN
 mustn't	1200	OTHER
 ma'am	1000	OTHER
+btw	3000	OTHER
+idk	3000	OTHER
+fyi	3000	OTHER
+y'all	6000	OTHER
+omg	3000	OTHER
+haha	3000	OTHER
+nope	3000	OTHER
+dunno	3000	OTHER
+c'mon	3000	OTHER
+tbh	2000	OTHER
+asap	2000	OTHER

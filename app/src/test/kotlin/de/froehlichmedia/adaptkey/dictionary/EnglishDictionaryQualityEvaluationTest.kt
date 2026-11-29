@@ -19,7 +19,8 @@ import org.junit.jupiter.api.Test
 import java.io.File
 
 /**
- * D-567/D-568/D-569/D-570/D-571/D-573/D-574 (the english-dictionary-quality plan, M9): evaluation of
+ * D-567/D-568/D-569/D-570/D-571/D-573/D-574/D-591 (the english-dictionary-quality plan's M9 and
+ * `dictionary-quality-next-level.md`'s M11): evaluation of
  * the plan's outcomes against the *real* bundled English dictionary and the real German dictionary -
  * deliberately an evaluation in the `SplitEvaluationTest`/`FusionEvaluationTest`/
  * `JetztRankingEvaluationTest` sense, not strict unit tests. Each assertion pins an outcome that a
@@ -193,5 +194,88 @@ class EnglishDictionaryQualityEvaluationTest {
         assertEquals("sir", engine.capitalise("sir", ctx()), "'Dear sir' stays small")
         assertEquals("American", engine.capitalise("american", ctx()), "the demonym forces up")
         assertEquals("Germans", engine.capitalise("germans", ctx()), "the demonym plural forces up")
+    }
+
+    /**
+     * D-591: the colloquial register floors (Q12's EN round) - the same fold-insensitive floor map
+     * the gate carries, pinned here as rot-guards with headroom. The floors are the EN anchor bands
+     * of the round's census (well 18,471 / now 10,526 / very 9,077 / just 5,846 / always 3,552),
+     * kept at de's D-583 figures where the same surface exists there (okay 10,000, OK 4,000).
+     */
+    @Test
+    fun `D-591 the colloquial register floors hold`() {
+        val floors = mapOf(
+            "gonna" to 10000, "Wanna" to 8000, "OK" to 4000, "okay" to 10000, "really" to 10000,
+            "Yeah" to 8000, "Gotta" to 6000, "Kinda" to 4000, "LOL" to 4000, "y'all" to 6000,
+            "btw" to 3000, "idk" to 3000, "fyi" to 3000, "omg" to 3000, "haha" to 3000,
+            "nope" to 3000, "dunno" to 3000, "c'mon" to 3000, "THX" to 3000, "PLs" to 3000,
+            "IMO" to 3000,
+            "BRB" to 2000, "NGL" to 2000, "tbh" to 2000, "asap" to 2000,
+        )
+        for ((word, floor) in floors) {
+            val freq = enFreq[word] ?: error("$word missing from en/dict.tsv (D-591)")
+            assertTrue(freq >= floor, "$word($freq) drifted below its D-591 floor $floor")
+        }
+    }
+
+    /**
+     * D-591: the ten surfaces that were MISSING entirely complete at rank 1 (their Vorher state
+     * was the junk-chip fallback: btw->[BTS, bow, BT], idk->[id, JDK, ISO], fyi->[FBI, Fi, chi],
+     * nope->[hope, Pope, note] with the wrong silent `hope`, asap->[swap, SAP, ASP], c'mon []
+     * ...), and `thx` (lifted 10 -> 3,000) overtakes the fuzzy giant `the` it used to lose to.
+     */
+    @Test
+    fun `D-591 the chat abbreviation surfaces complete at rank 1`() {
+        for (typed in listOf(
+            "btw", "idk", "fyi", "tbh", "omg", "haha", "nope", "dunno", "c'mon", "asap",
+            "thx", "pls", "ok", "okay",
+        )) {
+            val chips = enProvider.suggestionsFor(
+                typed, null, includeExpensiveFallbacks = true,
+            ).map { it.word }
+            assertEquals(
+                typed,
+                chips.firstOrNull()?.lowercase(),
+                "'$typed' must complete at rank 1 after D-591: $chips",
+            )
+        }
+    }
+
+    /**
+     * D-591: the round's two silent-path heals, pinned exactly. Vorher: `realy` silently flipped
+     * to `real` (cost-1 deletion into the bigger lemma) while `really` sat at rank 6, and `nope`
+     * did not exist so it silently flipped to `hope`. Nachher: `really` (10,000) wins its own
+     * typo back and `nope` (3,000) is known, which closes the correction path outright.
+     */
+    @Test
+    fun `D-591 realy silently heals to really and nope stays known`() {
+        assertEquals("really", enProvider.autocorrectFor("realy", null), "realy -> really")
+        assertEquals(null, enProvider.autocorrectFor("nope", null), "nope is known - no silent flip")
+    }
+
+    /**
+     * D-591: the y'all contraction (the D-571 pattern's newest member). Typed with the apostrophe
+     * it is known and completes at rank 1; typed as `yall` it surfaces on the bar (rank <= 5,
+     * absent before the round). The documented residual: the cost-1 substitution class
+     * (Hall 2,935 / tall 510 / the -all rhyme family) stays ahead of the INDEL-apostrophe
+     * surface, and the wrong `Hall` silent flip predates the round unchanged (Vorher =
+     * Nachher there) - the D-571 dont->don't chip-first does NOT replicate inside the -all
+     * rhyme family, measured at floors 6,000 and 12,000 alike.
+     */
+    @Test
+    fun `D-591 y'all is known and surfaces for typed yall`() {
+        assertTrue(enProvider.isKnownWord("y'all"), "y'all must be a dictionary word (D-591)")
+        val yall = enProvider.suggestionsFor("yall", null, includeExpensiveFallbacks = true)
+            .map { it.word }
+        val rank = yall.indexOfFirst { it.equals("y'all", ignoreCase = true) } + 1
+        assertTrue(rank in 1..5, "typed 'yall' must surface y'all within the bar: $yall")
+        val apostrophe = enProvider.suggestionsFor(
+            "y'all", null, includeExpensiveFallbacks = true,
+        ).map { it.word }
+        assertEquals(
+            "y'all",
+            apostrophe.firstOrNull()?.lowercase(),
+            "'y'all' must complete at rank 1: $apostrophe",
+        )
     }
 }

@@ -22,7 +22,10 @@
 #   7. D-571    scratchpad/d571_m4_apply.py              (contractions, fixed documented ranks)
 #   8. D-573    scratchpad/d573_m5_analyze.py + d573_m5_apply.py     (confusables heal)
 #   9. D-574    scratchpad/d574_m7_review.py + d574_m7_apply.py      (noun-only re-tagging)
-#  10. verify   THIS SCRIPT (gates + invariants + sha256 record)
+#  10. D-591    scratchpad/d591_apply.py                     (the colloquial register floors,
+#               chip-approved review list scratchpad/d591_review_list.md; 14 lifts + 11 adds,
+#               documented floors = the gate's COLLOQUIAL_FLOORS)
+#  11. verify   THIS SCRIPT (gates + invariants + sha256 record)
 #
 # The pre-D-422 base dictionary no longer exists, so stages 2-9 are not re-runnable from scratch
 # against the original sources; they ARE deterministic on their inputs (each script asserts its
@@ -52,6 +55,16 @@ EN_BLACKLIST = {"ae", "ij", "iy", "iz", "ne"}
 CORE_CONTRACTIONS = {
     "don't", "it's", "I'm", "didn't", "can't", "that's", "isn't", "won't", "I'll", "let's",
     "doesn't",
+}
+
+# D-591: the colloquial register floors (the gate's COLLOQUIAL_FLOORS mirror; same fold-
+# insensitive check so the verify reports the same verdict as the gate).
+COLLOQUIAL_FLOORS = {
+    "gonna": 10000, "wanna": 8000, "ok": 4000, "okay": 10000, "really": 10000,
+    "yeah": 8000, "gotta": 6000, "kinda": 4000, "lol": 4000, "y'all": 6000,
+    "btw": 3000, "idk": 3000, "fyi": 3000, "omg": 3000, "haha": 3000,
+    "nope": 3000, "dunno": 3000, "c'mon": 3000, "thx": 3000, "pls": 3000, "imo": 3000,
+    "brb": 2000, "ngl": 2000, "tbh": 2000, "asap": 2000,
 }
 
 
@@ -188,6 +201,16 @@ def check_contraction_coverage(rows):
         print(f"FAIL: contraction coverage hole (D-571): {missing}")
         return False
     print(f"OK: contraction coverage ({len(CORE_CONTRACTIONS)} core forms present)")
+    holes = [
+        f"{c}({words.get(c.lower(), 0)}<{floor})"
+        for c, floor in COLLOQUIAL_FLOORS.items()
+        if words.get(c.lower(), 0) < floor
+    ]
+    if holes:
+        print(f"FAIL: colloquial floor holes (D-591): {holes[:10]}")
+        return False
+    print(f"OK: colloquial floor coverage ({len(COLLOQUIAL_FLOORS)} surfaces at/above their "
+          f"documented floors)")
     return True
 
 

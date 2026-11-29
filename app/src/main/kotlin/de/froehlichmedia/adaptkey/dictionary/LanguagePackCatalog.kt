@@ -81,17 +81,17 @@ object LanguagePackCatalog {
      * D-600: the bundled English dictionary's [Entry.coreMissing] analogue - English has no [Entry]
      * (never hosted, never installable), so its base-notice state lives in this constant, pinned by
      * `PackQualityLedgerTest` to exactly the ledger's `en`-column derivation like
-     * [BUNDLED_ENGLISH_QUALITY] is for the score. Today: English has the Q01/Q02/Q08/Q09/Q11/Q14
-     * core classes (its own EN-cycle rounds, D-571's contractions, D-584's bigram hygiene) but not
-     * the Q07 individual-fixes round German has had repeatedly (D-327/D-329/D-330/D-402/D-466/
-     * D-469/D-473/D-476/D-480/D-545) nor Q12's register floors (D-583's de round; en's own is
-     * D-591). Q17 (the verb-tail purge, D-589) is booked "n" for English - the bundled EN has no
-     * minted verb-form tail (the D-568..D-576 rounds pruned that class; its freq-1 remainder is
-     * 654 rows, 649 of them ADJECTIVE), so it does not widen this set. Never rendered as a
-     * fresh-install toast (English is never installed), but shown as the built-in row's dezent base
-     * label, exactly like every pack row's.
+     * [BUNDLED_ENGLISH_QUALITY] is for the score. Today: English has the Q01/Q02/Q08/Q09/Q11/Q12/Q14
+     * core classes (its own EN-cycle rounds, D-571's contractions, D-584's bigram hygiene, D-591's
+     * colloquial register floors) but not the Q07 individual-fixes round German has had repeatedly
+     * (D-327/D-329/D-330/D-402/D-466/D-469/D-473/D-476/D-480/D-545). Q17 (the verb-tail purge,
+     * D-589) is booked "n" for English - the bundled EN has no minted verb-form tail (the
+     * D-568..D-576 rounds pruned that class; its freq-1 remainder is 654 rows, 649 of them
+     * ADJECTIVE), so it does not widen this set. Never rendered as a fresh-install toast (English
+     * is never installed), but shown as the built-in row's dezent base label, exactly like every
+     * pack row's.
      */
-    val BUNDLED_ENGLISH_CORE_MISSING: Set<String> = setOf("Q07", "Q12")
+    val BUNDLED_ENGLISH_CORE_MISSING: Set<String> = setOf("Q07")
     
     /** All available language packs, in display order. */
     val ENTRIES: List<Entry> = listOf(
@@ -3777,14 +3777,14 @@ object LanguagePackCatalog {
      * `dictionaries/quality_ledger.tsv`. English has no [Entry] (never a hosted pack, never
      * installable), so this constant is its compiled-in copy of the score, pinned by
      * `PackQualityLedgerTest` to exactly the ledger column like every [Entry.quality]; a booking in
-     * an EN data round (e.g. D-583's DE contractions' EN siblings, M11/D-591) bumps ledger and this
-     * constant in the same commit. D-584: the EN bigram hygiene refresh booked Q11, 18 -> 21. Shown
-     * on the packs screen's built-in row next to
+     * an EN data round bumps ledger and this constant in the same commit. D-584: the EN bigram
+     * hygiene refresh booked Q11, 18 -> 21. D-591: the EN colloquial register floors (M11/D-591)
+     * booked Q12, 21 -> 26. Shown on the packs screen's built-in row next to
      * `de.froehlichmedia.adaptkey.dictionary.DictionaryLoader.BUNDLED_DICTIONARY_VERSION` as
-     * `v5 · Q21` - the user call (2026-11-28 device round) asked for both values on the built-in
+     * `v6 · Q26` - the user call (2026-11-28 device round) asked for both values on the built-in
      * row, not only on installable packs.
      */
-    const val BUNDLED_ENGLISH_QUALITY = 21
+    const val BUNDLED_ENGLISH_QUALITY = 26
     
     /**
      * D-593: the catalog entry for [language], or null when the language has no hosted pack

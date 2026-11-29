@@ -58,6 +58,10 @@ object DictionaryLoader {
      * D-584: bumped again - the EN bigram hygiene refresh (3,135 orphan rows out incl. the
      * non-alpha class and the gt-remnants; Greece re-added to the EN dict as the one chat-real
      * D-570 casualty, PROPER_NOUN 1,722) - `v5 · Q21` on the built-in row now.
+     * D-591: bumped again - the EN colloquial register floors (M11/D-591, Q12's EN round: 14
+     * lifts + 11 adds with documented floors - gonna/wanna/ok/okay/really-class up, the
+     * btw/idk/fyi/y'all-class abbreviation surfaces in; gate + colloquial floors) -
+     * `v6 · Q26` on the built-in row now.
      *
      * D-598: public since the language-pack rows show the bundled English dictionary's content
      * version alongside its quality indicator (`v4 · Q<en>` on the built-in row) - English has no
@@ -66,7 +70,7 @@ object DictionaryLoader {
      * Bump discipline unchanged: every EN-asset change forces this bump AND the bundled reseed in
      * the same commit (M8 pin).
      */
-    const val BUNDLED_DICTIONARY_VERSION = 5
+    const val BUNDLED_DICTIONARY_VERSION = 6
     
     /**
      * D-186: bump to force a one-time [SqliteDictionaryStore.purgeBundledDuplicatesFromLearned] on every

@@ -74,6 +74,21 @@
 # stays the documented, accepted residual (an unwanted chip is ignorable - S-01's philosophy), the
 # same policy as the EN round. The threshold is read, not guessed: ceil(safeFreq/75) drops the ratio
 # to <= 75 and the known-word-override score to <= log(75)/log(500) = 0.695 < 0.70.
+#
+# D-591 (the plan's M11 gate extension, the EN colloquial register floors, Q12's EN round): the
+# register floors the D-585 procedure promised per language are promoted into the gate for EN -
+# Guide §7d rule 6's named candidate. Each surface must hold its documented floor frequency,
+# checked fold-insensitively (the runtime's own lookup semantics; the dict stores Wanna/OK/THX/
+# PLs at their D-571/D-576-era surfaces, chat types the lowercase fold). Presence is covered too:
+# a missing surface reads 0 and fails. The floors are the EN anchor bands of the round's census
+# (well 18,471 rank 106 / now 10,526 / very 9,077 / just 5,846 / always 3,552), kept at de's
+# D-583 figures where the same surface exists there (okay 10,000, OK 4,000). The Vorher/Nachher
+# probe (scratchpad/d591_vorher_ranks.tsv / nachher) measured the visible movements: the ten
+# missing abbreviation surfaces went rank 0 (junk-chip fallback) -> rank 1, `thx` 2 -> 1 (ahead
+# of the fuzzy giant "the"), and the `realy` silent flip healed real -> really; `yall` surfaces
+# y'all on the bar (rank <= 5; the Hall-class cost-1 substitution neighbours stay ahead of the
+# INDEL-apostrophe surface - the documented residual, the D-571 dont->don't chip-first does not
+# replicate inside the -all rhyme family).
 
 
 import sys
@@ -105,6 +120,17 @@ CONTRACTION_FLOOR = 1000
 CORE_CONTRACTIONS = {
     "don't", "it's", "I'm", "didn't", "can't", "that's", "isn't", "won't", "I'll", "let's",
     "doesn't",
+}
+
+# D-591: the EN colloquial register floors (Q12's EN round; the EN anchor bands of the round's
+# census, fold-insensitive like every runtime lookup). A surface below its floor - or absent,
+# which reads 0 - fails the gate.
+COLLOQUIAL_FLOORS = {
+    "gonna": 10000, "wanna": 8000, "ok": 4000, "okay": 10000, "really": 10000,
+    "yeah": 8000, "gotta": 6000, "kinda": 4000, "lol": 4000, "y'all": 6000,
+    "btw": 3000, "idk": 3000, "fyi": 3000, "omg": 3000, "haha": 3000,
+    "nope": 3000, "dunno": 3000, "c'mon": 3000, "thx": 3000, "pls": 3000, "imo": 3000,
+    "brb": 2000, "ngl": 2000, "tbh": 2000, "asap": 2000,
 }
 
 # D-581: markup/entity tokens that are words in NO served language - base denylist, always on.
@@ -234,11 +260,17 @@ def main(path, capitalises_nouns=False, lang_en=False):
                            and r[0] and r[0][0].islower()]
 
     contraction_holes = []
+    colloquial_holes = []
     if lang_en:
         by_lower = {w.lower(): f for w, f, _, _ in rows}
         contraction_holes = [
             c for c in CORE_CONTRACTIONS
             if by_lower.get(c.lower(), 0) < CONTRACTION_FLOOR
+        ]
+        colloquial_holes = [
+            f"{c}({by_lower.get(c.lower(), 0)}<{floor})"
+            for c, floor in COLLOQUIAL_FLOORS.items()
+            if by_lower.get(c.lower(), 0) < floor
         ]
 
     # D-584: sibling-bigram hygiene (runs whenever bigram.tsv sits next to the dict under review)
@@ -274,6 +306,10 @@ def main(path, capitalises_nouns=False, lang_en=False):
               f"{len(contraction_holes)}")
         if contraction_holes:
             print("  sample:", contraction_holes[:10])
+        print(f"Colloquial floor holes (below the documented floor, D-591): "
+              f"{len(colloquial_holes)}")
+        if colloquial_holes:
+            print("  sample:", colloquial_holes[:10])
     print(f"Markup-artefact rows (must be 0, D-581 base denylist): {len(markup_artefacts)}")
     if markup_artefacts:
         print("  sample:", markup_artefacts[:10])
@@ -308,7 +344,7 @@ def main(path, capitalises_nouns=False, lang_en=False):
 
 
     ok = (not dupes and not non_positive and not orphaned_lemma and not bare_noun
-          and not artefacts and not contraction_holes
+          and not artefacts and not contraction_holes and not colloquial_holes
           and not markup_artefacts and not nontypable
           and not german_artefacts and not lowercase_bare_noun
           and not b_orphans and not b_non_alpha and not b_leakage
