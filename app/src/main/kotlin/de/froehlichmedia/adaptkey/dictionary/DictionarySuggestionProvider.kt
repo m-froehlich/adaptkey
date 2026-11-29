@@ -771,6 +771,19 @@ class DictionarySuggestionProvider(
         return store.isKnownWord(word) && !store.isBlacklisted(word) // A-04
     }
     
+    /**
+     * D-587: the veto's frequency half - the same store entry view [isKnownWord] consults (bundled
+     * + learned merged, case-folded), deliberately NOT the blacklist-filtered verdict, so the
+     * D-106 stage-2 veto in [de.froehlichmedia.adaptkey.AdaptKeyService.knownInOtherLanguage] sees
+     * the word's genuine standing in this language: a blacklisted word is not a correction target
+     * here, but it is still a word of this language, and its real frequency is what the
+     * VETO_FOREIGN_FREQUENCY bar is calibrated against (see CorrectionConfidence's own KDoc for
+     * the D-164 sue/due reasoning).
+     */
+    override fun frequencyOf(word: String): Long {
+        return store.frequencyOf(word)
+    }
+    
     override fun autocorrectFor(input: String, previousWord: String?): String? {
         return bestCorrection(input, previousWord, MAX_CORRECTION_COST)?.candidate
     }

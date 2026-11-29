@@ -28214,3 +28214,69 @@ push happens through the user's own git push (no separate hosting step).
 
 Round closed 2026-11-29 on the user's call - no concretely device-testable surface: the audit acts in the silent-correction path (nothing that was silently rewritten before shows a chip or a marker), so its proof is the gate invariant, the 47-case golden-set safety class and the suite, not a device cycle. Pack 59 still reaches existing installs through the ordinary update marker + import once pushed. Next per §5: M7 (D-587), the veto frequency threshold - a small code round calibrated against the golden-set counter-cases this round stocked (aks-class).
 
+## §601 - D-587: the D-106 veto is frequency-scaled (VETO_FOREIGN_FREQUENCY 50, per consulted foreign language) - the §1.8 victim class releases, the D-164 class stays armed, and the release path's first run falsified the D-586 aks pin: the hold was the harness's EN veto all along, not the confidence path; the harness now mirrors the device's blacklist seeding and waiver
+
+The plan's M7, the §4-1 decision ("Schwelle bauen", 2026-11-26) - the old EN plan's M10 sketch
+(`knownInOtherLanguage` verlangt z. B. Frequenz >= 50 in der Fremdsprache) finally built, as a pure
+code round: no dictionary data, no pack, no reseed, no catalog change, and per the Guide's §7c
+rule 7 no ledger booking (that rule names this exact round). The veto's verdict in
+`AdaptKeyService.knownInOtherLanguage` now reads `isKnownWord && frequencyOf >=
+CorrectionConfidence.VETO_FOREIGN_FREQUENCY` (50) per consulted foreign language; the frequency
+half arrives through the new `SuggestionProvider.frequencyOf` (the store's own bundled+learned
+merged entry view, deliberately NOT blacklist-filtered - a blacklisted word is not a correction
+target, but it is still a word of that language, and the bar is calibrated against its genuine
+frequency). All five call sites inherit the scaling through the one function: the
+autocorrect/fusion suppression in `finalizeAndCommit`, the pending-correction chip, and the three
+D-494 learning gates - the last deliberately, so a rare foreign word typed deliberately and
+repeatedly now learns into the active store like any other unknown word instead of staying
+permanently shielded by a frequency-1 foreign entry.
+
+Calibration (per the plan: "der Schwellwert wird über die M2-Golden-Set-Gegenfälle kalibriert"):
+50 sits 2.5x above the entire post-D-569/D-576 victim residue (every EN frequency <= 20: `gab` 7,
+`mutter` 6, `spiel` 11, `grad` 15, `praxis` 15, `casanova` 10, `bares` 4, `barer` 13 - `ort`,
+`gar`, `sten`, `bip` are not EN rows at all anymore) and below the words that must keep their
+protection: the D-164 counter-class `sue` (en 189) / `due` (en 11,775), where the veto stays
+armed on top of the active-language blacklist waiver. The released surfaces stay safe through the
+already-calibrated paths - every one of them is a fold-known German word, so A-01 plus
+`REQUIRED_OVERRIDE_RATIO`'s 500x bar
+holds them - and not only formally: the nearest cost-1 neighbour of the class, `mutter`->`Butter`,
+is the RARER word in this corpus (216 vs 3,226, ratio 0.07 - below 1.0, where
+`forKnownWordOverride` returns 0.0 outright); a token German does not know goes through
+`forUnknownToken` like any typo. Honest
+empirical finding on the way: the §1.8 zensus was an EN-only measurement, and a per-language bar
+means OTHER installed languages keep vetoing through their own established entries (`grad` hr
+18,595 / bs 13,524, `ort` sv 11,298, `sten` da 2,011 / sv 1,391, `gar` lv 4,276, `casanova` it
+148, `sue` it 25,756, `due` it 47,687) - deliberately kept: a pack's own established word
+protects that pack's users; the default de+en device releases the class, exactly what the plan
+analyzed.
+
+Golden set (Vorher = Nachher on every measured floor - the release moved nothing): greeting 96%
+@1, particle 100%, gap_lexicon 100%, contraction 20/70/90, chip floors unchanged, silent
+typo_chat recall 0.68 precision 1.00, typo_common 0.70/0.78, silent_pinned 2/2 (dur->dir,
+mut->mit), umlaut 10/10, nextword_chat 100% @12, safe_known 46/46 exact-clean, veto_en 8/8
+clean. The stock grows the kept-side pin `week` (en 2003, no German reading - an established
+foreign word the released class must not drag down with it) and moves the curated confusables to
+a new `blacklist_waiver` class (recall floor 0.99).
+
+The aks resolution - the round's real discovery. The first Nachher run FAILED the safety class
+exactly once: `aks` -> `als` now fired. That falsified the D-586 pin's premise ("the unknown-path
+confidence for aks->als sits below MEDIUM's bar"): the hold was this harness's EN veto
+(`AKS`, freq 18 < 50), never the confidence path - `aks`->`als` is a cost-1 adjacent edit to a
+191k-frequency word and scores 1.0. The device has fired it all along through the D-172 blacklist
+waiver (`aks` is seeded into the German blacklist precisely so it loses to `als`, the identical
+mechanism as due/sue->die/sie) - the harness simply never modeled the blacklist seeding. Fixed
+by making the harness fully faithful: it now seeds `GermanRules.bundledConfusablesBlacklist()`
+exactly like `installStores.seedBundledBlacklist`, and `silent()` mirrors the veto's own first
+branch (active-language blacklist waiver) before the EN veto. `aks`->`als` and `sue`->`sie`
+moved into `blacklist_waiver` as measured-and-pinned device truth (the D-586 pin's own comment
+had named M7 as the round allowed to flip it); safe_known 47 -> 46; veto_en stays 8 via `week`.
+Device behavior is unchanged by this round - the release path is shielded by the same
+calibration that was already there.
+
+Verification: gates PASS both cuts (de `--capitalises-nouns` with the D-586 invariant, en
+`--lang en`); full suite 2,047 green (unchanged count - the floors grew inside existing test
+methods). No ledger cell (Guide §7c rule 7), no pack, no reseed, no catalog change. Deployment:
+version bump 1.3.42 -> 1.3.43 (642 -> 643) in this round's concluding bump; the veto/constant/
+provider changes and the golden-set calibration ride the build for the device glance. Next per
+§5: M9/M10 (D-589/D-590), the verb-tail purge + lemma inheritance.
+

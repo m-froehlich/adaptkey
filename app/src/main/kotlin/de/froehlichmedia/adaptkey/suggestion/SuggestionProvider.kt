@@ -52,6 +52,22 @@ interface SuggestionProvider {
     fun isKnownWord(word: String): Boolean
     
     /**
+     * D-587: the word's own frequency in this provider's language, from the same merged
+     * bundled+learned entry view [isKnownWord] reads - so the two answers are consistent by
+     * construction: 0 exactly when the word is unknown here. Consulted by the D-106 stage-2
+     * cross-language veto ([de.froehlichmedia.adaptkey.AdaptKeyService.knownInOtherLanguage]),
+     * which since D-587 is frequency-scaled: a foreign-language entry only trips the veto once
+     * it is an established word of that language (at least
+     * [de.froehlichmedia.adaptkey.dictionary.CorrectionConfidence.VETO_FOREIGN_FREQUENCY]), so
+     * rare-but-legitimate foreign words (the D-106 veto victim class) stop deadening German
+     * silent-correction paths on their own surfaces.
+     *
+     * @param word the word to look up (any case)
+     * @return the dictionary frequency, or 0 when the word is unknown in this language
+     */
+    fun frequencyOf(word: String): Long
+    
+    /**
      * The replacement an autocorrect would apply to [input] on the next delimiter, if any (S-06).
      *
      * @param input the current composing token

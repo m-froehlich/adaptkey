@@ -48,7 +48,13 @@ import java.io.File
  *   a real false positive of the current confidence path, candidate material for the M5/M7
  *   confidence-calibration work. "nich"->"noch", "eurch"->"durch" and "mehrr"->"mehre" stay IN the
  *   stock as measured `hit`-case false positives: they drag the printed precision, which is exactly
- *   the point.)
+ *   the point.) Since D-587 the veto_en stock is the threshold's own calibration class: the
+ *   released §1.8 surfaces (every EN frequency <= 20) are pinned no_silent through the *release*
+ *   path (A-01 + the 500x known-override bar), `week` (en 2003, no German reading) through the
+ *   kept veto - and the curated confusables (`aks`, `sue`) moved to the `blacklist_waiver` class,
+ *   which mirrors the device's D-157/D-164/D-176 waiver: the harness seeds the same bundled
+ *   blacklist the service seeds and fires them into their German targets (`aks`->`als`,
+ *   `sue`->`sie`), exactly as the device has since D-172.
  *
  * The floored categories carry their round's rot-guard (the `FusionEvaluationTest` precedent:
  * pin the shape with headroom, never the exact number): `gap_lexicon` and `contraction` were the
@@ -89,6 +95,7 @@ class GermanChatEvaluationTest {
 
         private lateinit var deProvider: DictionarySuggestionProvider
         private lateinit var enProvider: DictionarySuggestionProvider
+        private lateinit var deStore: InMemoryDictionaryStore
         private lateinit var cases: List<Case>
 
         private fun find(vararg candidates: String): File? =
@@ -110,8 +117,15 @@ class GermanChatEvaluationTest {
                 "dictionary/golden-set data not reachable from ${File(".").absolutePath}",
             )
 
-            val deStore = InMemoryDictionaryStore()
+            deStore = InMemoryDictionaryStore()
             DictionaryAssetParser.parseWords(dict!!.readText(Charsets.UTF_8)).forEach { deStore.putWord(it) }
+            // D-587: mirror the device's installStores() seeding (seedBundledBlacklist) - the
+            // D-157/D-164/D-176 waiver class. Without it the silent() mirror below cannot read the
+            // veto's own first branch, and the curated confusables (due/sue/ddr/aks) read as
+            // veto-held when the device fires them into their German confusable targets.
+            GermanRules.bundledConfusablesBlacklist().forEach {
+                deStore.blacklist(it, BlacklistCategory.BUNDLED, BlacklistOrigin.BUNDLED_SEED, System.currentTimeMillis())
+            }
             DictionaryAssetParser.parseBigrams(bigram!!.readText(Charsets.UTF_8))
                 .forEach { deStore.putBigram(it.previousWord, it.word, it.count) }
             // The same construction the device uses for the active German language (GermanRules,
@@ -159,12 +173,24 @@ class GermanChatEvaluationTest {
      * The silent-correction decision path, wired exactly as the device wires it
      * (`AdaptKeyService`'s autocorrect entry): diacritic restoration first (D-48, runs before the
      * veto - "fur" must reach "für" even though English knows "fur"), then the D-106
-     * known-in-another-language veto against the real bundled English dictionary, then the
-     * provider's own correction at the spec-default aggressiveness.
+     * known-in-another-language veto - frequency-scaled since D-587
+     * ([CorrectionConfidence.VETO_FOREIGN_FREQUENCY]; the device consults every installed language,
+     * this harness the bundled EN cut) - with the veto's own first branch mirrored: a token
+     * blacklisted in the ACTIVE language waives the veto outright (D-157/D-164/D-176 - the curated
+     * confusables sue/due/ddr/aks lose to their German targets), then the provider's own
+     * correction at the spec-default aggressiveness.
      */
     private fun silent(c: Case): String? =
         deProvider.diacriticRestoration(c.typed, c.prev())
-            ?: if (enProvider.isKnownWord(c.typed)) null else deProvider.autocorrectFor(c.typed, c.prev())
+            ?: if (deStore.isBlacklisted(c.typed)) {
+                deProvider.autocorrectFor(c.typed, c.prev())
+            } else if (enProvider.isKnownWord(c.typed) &&
+                enProvider.frequencyOf(c.typed) >= CorrectionConfidence.VETO_FOREIGN_FREQUENCY
+            ) {
+                null
+            } else {
+                deProvider.autocorrectFor(c.typed, c.prev())
+            }
 
     private fun nextWords(c: Case): List<Suggestion> = deProvider.nextWordSuggestions(c.prev()!!, c.prev2())
 
@@ -303,6 +329,11 @@ class GermanChatEvaluationTest {
         // The device-confirmed pair (D-580: dur->dir, mut->mit) must always fire.
         val pinned = rates.getValue("silent_pinned")
         assertTrue(pinned.recall >= 0.99, "the device-confirmed dur/mut repairs broke: $pinned")
+        // The D-164/D-172 waiver class (sue->sie, aks->als): a token blacklisted in the active
+        // language waives the D-106 veto and loses to its curated German confusable - the device
+        // fires these today, and the D-587 release path must not change that.
+        val waiver = rates.getValue("blacklist_waiver")
+        assertTrue(waiver.recall >= 0.99, "the blacklist-waiver confusables broke: $waiver")
         // The umlaut/ß restorations were 10/10 at the D-582 baseline - the one path that is already
         // fully reliable; hold it near its measured value.
         val umlaut = rates.getValue("umlaut")
@@ -341,7 +372,8 @@ class GermanChatEvaluationTest {
         assertTrue(rates.getValue("contraction").n >= 10, "contraction stock lost")
         assertTrue(rates.getValue("contraction_case").n >= 2, "contraction_case stock lost")
         assertTrue(silent.getValue("veto_en").n >= 8, "veto_en stock lost")
+        assertTrue(silent.getValue("blacklist_waiver").n >= 2, "blacklist_waiver stock lost")
         assertTrue(next.getValue("nextword_chat").n >= 33, "nextword_chat stock lost")
-        println("D-583 lifted gaps (floored above): gap_lexicon=${rates.getValue("gap_lexicon")} contraction=${rates.getValue("contraction")} contraction_case=${rates.getValue("contraction_case")} veto_en=${silent.getValue("veto_en")} nextword_chat=${next.getValue("nextword_chat")}")
+        println("D-583 lifted gaps (floored above): gap_lexicon=${rates.getValue("gap_lexicon")} contraction=${rates.getValue("contraction")} contraction_case=${rates.getValue("contraction_case")} veto_en=${silent.getValue("veto_en")} blacklist_waiver=${silent.getValue("blacklist_waiver")} nextword_chat=${next.getValue("nextword_chat")}")
     }
 }

@@ -8960,6 +8960,20 @@ class AdaptKeyService : InputMethodService() {
      * mentioned here only because it is seeded alongside "due"/"sue" in the same place
      * ([installStores]'s `seedBundledBlacklist`).
      * 
+     * D-587: the "known" verdict is frequency-scaled - a foreign entry only trips the veto once it
+     * is an established word of its language, at least
+     * [CorrectionConfidence.VETO_FOREIGN_FREQUENCY] (50). The plain known-anywhere check let the
+     * D-106 zensus's residue (34 whitelisted legitimate English words, every EN frequency <= 20)
+     * deaden German silent corrections on exactly their own surfaces, and no data-side cure exists
+     * for them - pruning would damage real English typing, and raising a real word's frequency to
+     * defeat a code-side gate is the wrong tool (D-569's whitelist is their home). Established
+     * words keep full protection: the D-164 `sue`/`due` class stays armed at its real frequencies
+     * (189/11,775) on top of the blacklist waiver above, and the bar applies per consulted
+     * language, so an installed pack's own established word keeps protecting its users. The D-494
+     * learning gates below inherit the same verdict deliberately: a rare foreign word typed
+     * deliberately and repeatedly now learns into the active store like any other unknown word,
+     * instead of staying permanently shielded by a frequency-1 foreign entry.
+     * 
      * D-218: [activeLang] is an explicit parameter (defaulting to the live [activeLanguage] field for every
      * existing call site) rather than always reading [activeLanguage] directly, so [pendingCorrectionCandidate]
      * can pass in a value already snapshotted on the main thread before dispatching to the background
@@ -8967,12 +8981,13 @@ class AdaptKeyService : InputMethodService() {
      * 
      * @param token the composing token (any case)
      * @param activeLang the language to treat as "active" for this check
-     * @return true when any non-active language's dictionary already knows this exact word
+     * @return true when any non-active language's dictionary knows this word as an established
+     *         entry (D-587: its own frequency at least [CorrectionConfidence.VETO_FOREIGN_FREQUENCY])
      */
     // D-494 follow-up (review D-496, §515): per-token cache of the cross-language verdict. finalizeAndCommit()
     // runs learnWord() and reinforceFromTier3() back-to-back in the same synchronous commit for the SAME
     // word - AdaptiveLearning.learningSignal returns the committed word itself - so the reinforcement's
-    // re-ask would repeat the full scan (blacklist query + isKnownWord per installed language, all
+    // re-ask would repeat the full scan (blacklist query + isKnownWord/frequencyOf per installed language, all
     // main-thread SQLite) milliseconds after the identical one. Any call for a different token naturally
     // invalidates the cache via the token check at the reader.
     private var knownElsewhereVerdictToken: String? = null
@@ -8982,7 +8997,12 @@ class AdaptKeyService : InputMethodService() {
         val known = if (dictionaryStore.isBlacklisted(token)) {
             false
         } else {
-            providers.any { (language, otherProvider) -> language != activeLang && otherProvider.isKnownWord(token) }
+            // D-587: the frequency half of the verdict - see the KDoc below and
+            // CorrectionConfidence.VETO_FOREIGN_FREQUENCY for the calibration and its reasoning.
+            providers.any { (language, otherProvider) ->
+                language != activeLang && otherProvider.isKnownWord(token) &&
+                    otherProvider.frequencyOf(token) >= CorrectionConfidence.VETO_FOREIGN_FREQUENCY
+            }
         }
         knownElsewhereVerdictToken = token
         knownElsewhereVerdict = known

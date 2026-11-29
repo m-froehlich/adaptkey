@@ -47,6 +47,13 @@ class StubSuggestionProvider : SuggestionProvider {
         return knownWords.contains(word.lowercase())
     }
     
+    // D-587: consistent with isKnownWord above by construction - a position-derived rank is not a
+    // dictionary frequency, so the stub answers 0 (below every VETO_FOREIGN_FREQUENCY bar) rather
+    // than inventing one; the veto threshold only ever matters for the real provider.
+    override fun frequencyOf(word: String): Long {
+        return 0L
+    }
+    
     override fun autocorrectFor(input: String, previousWord: String?): String? {
         val token = input.lowercase()
         if (token.length < 2 || isKnownWord(token)) {

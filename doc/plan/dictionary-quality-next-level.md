@@ -61,6 +61,21 @@ Schreibungen, gemintete Falschformen; 7 Junk-Bigramme mit), Gate +D-586-Invarian
 26 Kopfpaar-no_silent, safe_known 19->47 exakt sauber, alle Floors Vorher=Nachher),
 Q10 de gebucht (34->37, Core-Referenz +Q10 geweitet), Pack 59 byte-verifiziert, beide
 Gates grün. Nächste Runde: M7 (D-587, Veto-Frequenzschwelle, kleine Code-Runde). Runde 2026-11-29 auf Nutzer-Call geschlossen - keine konkrete Device-Testbarkeit, der Nachweis bleibt Gate/Golden-Set/Suite.**
+**M7 (D-587) erledigt 2026-11-29 (§601): der D-106-Veto ist frequenzskaliert -
+`knownInOtherLanguage` vetoiert erst ab `CorrectionConfidence.VETO_FOREIGN_FREQUENCY` = 50
+in der jeweiligen Fremdsprache (neues `SuggestionProvider.frequencyOf`); alle fünf Aufrufstellen
+erben. Die §1.8-Restklasse (alle EN-Frequenzen ≤ 20) ist damit frei, die D-164-Klasse
+(sue 189/due 11.775) bleibt bewaffnet, die freigegebenen Flächen hält A-01 + die 500×-Ratio
+(mutter→Butter: 216 vs 3.226 — der Nachbar ist seltener, Override 0,0). Empirie-Ergebnis:
+der §1.8-Zensus war EN-only — andere installierte Sprachen vetohen ihr eigenes etabliertes
+Wort weiter (grad hr 18.595, ort sv 11.298 …), gewollte je-Sprache-Semantik; das Default-Gerät
+(de+en) gibt die Klasse frei. Golden-Set: alle Floors Vorher=Nachher; der D-586-aks-Pin wurde
+dabei aufgedeckt und gelöst (Haltekraft war der EN-Veto AKS 18 im Harness, nicht die Confidence —
+das Gerät feuert aks→als seit D-172 über den Blacklist-Waiver; der Harness spiegelt jetzt
+Blacklist-Seeding + Waiver-Zweig, neue blacklist_waiver-Klasse 2/2 mit Floor 0,99, veto_en 8/8
+mit week als Keep-side-Pin, safe_known 46/46). Gates PASS beide Cuts, Suite 2.047 grün, keine
+Ledger-Buchung (Guide §7c Regel 7). Nächste Runde: M9/M10 (D-589/D-590, Verb-Tail Purge +
+Lemma-Erbe).**
 Origin: Nutzer-Anfrage (2026-11-26). Die Wörterbuch-Qualität soll „auf ein neues Level“: bessere
 Chips, besser funktionierende Auto-Korrektur, echter messbarer und sichtbarer Mehrwert. Deutsch ist
 die Blaupause; Englisch hat eine Sonderrolle, weil es **immer mitkonsultiert** wird (D-106-Veto,

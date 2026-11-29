@@ -3,10 +3,14 @@
 # the invariant lives in quality_gate.py (de cut) - zero pairs >= 0.70 outside the curated
 # blacklist. The safe_known additions pin this round's headline words against silent
 # rewriting (werfen/uns/hab/gebt/wen/wem/... - pre-round these sat at known-override scores
-# up to 1.0). Calibration cases measured then pinned: aks stays UN-corrected at the spec
-# default (unknown-path confidence below MEDIUM's bar - unlike dur->dir; a named target if
-# M7's confidence work wants the blacklisted confusable to fire), kannen (rare Kannen form)
-# is not diacritic-restored and not overridden, konnen->koennen was already pinned (umlaut).
+# up to 1.0). Calibration cases: kannen (rare Kannen form) is not diacritic-restored and
+# not overridden, konnen->koennen was already pinned (umlaut). aks was pinned UN-corrected
+# in this round with a named pointer to M7 - D-587 resolved it: the hold was this harness's
+# EN veto (AKS, freq 18 < the new VETO_FOREIGN_FREQUENCY), not the confidence path; the
+# device fires aks->als through the D-172 blacklist waiver all along, so the harness now
+# mirrors that waiver too (the blacklist_waiver class, sue->sie with it) and veto_en's
+# kept-side pin is week (en 2003, no German reading - an established foreign word the
+# released class must not drag down with it).
 # D-582: German chat golden set - one curated chat case per line, TAB-separated.
 #
 # Columns:
@@ -157,8 +161,9 @@ veto_en	silent	mutter	-	-	-	no_silent
 veto_en	silent	spiel	-	-	-	no_silent
 veto_en	silent	grad	-	-	-	no_silent
 veto_en	silent	praxis	-	-	-	no_silent
-veto_en	silent	sue	-	-	-	no_silent
 veto_en	silent	bip	-	-	-	no_silent
+veto_en	silent	week	-	-	-	no_silent
+blacklist_waiver	silent	sue	-	-	sie	hit
 umlaut	silent	grun	-	-	grün	hit
 umlaut	silent	strase	-	-	straße	hit
 umlaut	silent	strasse	-	-	straße	hit
@@ -246,7 +251,7 @@ chip_pin	chip	ic	hab	-	ich	hit
 chip_pin	chip	bi	du	-	bist	hit
 chip_pin	chip	h	ich	-	habe	hit
 chip_pin	chip	mi	ich	-	mich	hit
-safe_known	silent	aks	-	-	-	no_silent
+blacklist_waiver	silent	aks	-	-	als	hit
 safe_known	silent	kannen	-	-	-	no_silent
 safe_known	silent	werfen	-	-	-	no_silent
 safe_known	silent	hab	-	-	-	no_silent

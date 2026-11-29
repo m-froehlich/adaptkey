@@ -149,6 +149,38 @@ object CorrectionConfidence {
     const val SPLIT_AUTO_APPLY_CONFIDENCE = 0.90
     
     /**
+     * D-587: the minimum frequency a FOREIGN-language dictionary entry must carry to trip the
+     * D-106 stage-2 cross-language veto (`AdaptKeyService.knownInOtherLanguage`) - the veto's
+     * frequency scaling, decided in `dictionary-quality-next-level.md` §4-1 ("Schwelle bauen",
+     * 2026-11-26, per this file's own constants-and-worked-numbers pattern). Until D-587 the veto
+     * was a plain "known anywhere" check with no frequency vote, so the D-106 zensus's residue -
+     * 34 whitelisted legitimate English words (EN frequency <= 20, German frequency >= 300:
+     * `gab` en 7 / de 12,521, `ort` 4 / 4,151, `mutter` 6 / 3,226, `spiel` 11 / 1,766,
+     * `grad` 15 / 1,435, `praxis` 15 / 1,917, `bares` 4 / 1,250, `barer` 13 / 1,250,
+     * `casanova` 10 / 1,028, ...) - deadened German silent-correction paths on exactly their own
+     * surfaces. Data pruning cannot remove them (they are real English words; D-569's whitelist is
+     * their home), and raising their frequency would be wrong for the same reason - so the veto
+     * learns to distinguish established foreign words from rare ones.
+     *
+     * 50 sits 2.5x above the entire victim class (every EN frequency in the D-569/D-576 residue is
+     * <= 20) and below the words that must KEEP their veto protection: the D-164 counter-class
+     * `sue` (en 189) / `due` (en 11,775), where an established English word is one adjacent edit
+     * from a German one - for those the veto stays armed on top of the active-language blacklist
+     * waiver (`GermanRules.bundledConfusablesBlacklist`), exactly the D-164 semantics. The released
+     * surfaces stay safe through the already-calibrated paths: a token the active language knows
+     * itself is guarded by A-01 plus [REQUIRED_OVERRIDE_RATIO]'s 500x bar (all eight golden-set
+     * veto_en surfaces are fold-known German words), and a token it does not know goes through
+     * [forUnknownToken]'s confidence like any typo. The bar applies per consulted foreign language
+     * (any language whose own entry meets it vetoes) - the bundled EN cut is the always-consulted
+     * case the zensus measured, and a pack's genuinely established word stays protected on a device
+     * that carries that pack.
+     *
+     * Calibration cases: `GermanChatEvaluationTest`'s `veto_en` stock (the §1.8 surfaces, pinned
+     * no_silent - after D-587 through the release path, `sue` through the kept veto).
+     */
+    const val VETO_FOREIGN_FREQUENCY = 50L
+    
+    /**
      * D-473: confidence for a D-39 raw-coordinate-correction candidate (T-02) - previously missing entirely
      * for a typed token that is not itself a known dictionary word: [de.froehlichmedia.adaptkey.
      * AdaptKeyService.rawCoordinateCorrection] applied whatever [de.froehlichmedia.adaptkey.suggestion.
