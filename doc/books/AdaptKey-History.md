@@ -28488,3 +28488,6 @@ observation (the completions-less gibberish chip fallback surfacing rare nouns, 
 measured unchanged by this round - `danke` (15,000, unlinked, ≥ cap) never enters the inherited
 pool and stays held by the same chip-offer threshold as before; the gap's home remains the M2
 constant-tuning class (chipOfferThreshold), not the lemma pass.
+
+Device addendum (2026-11-29, the user's cycle on 1.3.46/646): confirmed - "Klappt alles". The lemma-family chips and the contraction regression probes read clean on the user's device; no irritant reported, nothing re-opened. D-590 is device-confirmed; next per §5: M11 (D-591, the EN colloquial round) or the small lemma-link completion data round (the kämen-class activator with its link-hygiene pass), the user's pick.
+

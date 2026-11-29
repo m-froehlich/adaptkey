@@ -113,7 +113,8 @@ würde die kämen-Klasse ohne Code-Änderung aktivieren (getippt `kämen`: kamen
 Erbe 482 → Rang 1). Gemessen: Probe über alle 38 gelinkten Low-Own-Kandidaten (Lemma ≥ 5.000,
 own ≤ 200): 15 wandern hoch, 0 runter; Golden-Set `lemma_family` neu (11 Fälle): @3 18 % → 63 %,
 @12 27 % → 100 %; beide Gates grün; keine Daten-/Pack-/Catalog-Änderung, keine Ledger-Buchung
-(Guide §7c Regel 7); Bump 1.3.46/646 + APK. Offen: M11 (D-591), M12 (D-592).**
+(Guide §7c Regel 7); Bump 1.3.46/646 + APK. Device-confirmed 2026-11-29 (Nutzer-Zyklus auf
+1.3.46/646, „Klappt alles“). Offen: M11 (D-591), M12 (D-592).**
 Origin: Nutzer-Anfrage (2026-11-26). Die Wörterbuch-Qualität soll „auf ein neues Level“: bessere
 Chips, besser funktionierende Auto-Korrektur, echter messbarer und sichtbarer Mehrwert. Deutsch ist
 die Blaupause; Englisch hat eine Sonderrolle, weil es **immer mitkonsultiert** wird (D-106-Veto,
@@ -529,6 +530,7 @@ Tier-3-Mini-LLM; die anderen Sprachpakete außer dem M12-Rollout-Rahmen.
   Minting; eine kleine Link-Vervollständigungs-Datenrunde (inkl. Link-Hygiene) ist der
   Nachzieh-Hebel. Golden-Set 241 → 252 (lemma_family 11 Fälle, @3 18 % → 63 %), Suite grün, Gates
   beide Cuts PASS, keine Ledger-Buchung (Regel 7), Bump 1.3.46/646 + APK.
+  Device-confirmed 2026-11-29 (§604-Addendum).
 
 ### M11 — EN-Umgangssprache-Runde — D-591
 
@@ -605,7 +607,8 @@ Tier-3-Mini-LLM; die anderen Sprachpakete außer dem M12-Rollout-Rahmen.
     (β 0,1, Cap 5.000 unter jedem kuratierten Floor, PROPER_NOUN/Selbst-Link-Guard; Fuzzy-Pools und
     Fold-gleiche Exakt-Flächen erben bewusst nicht), lemma_family 11 Fälle neu (@3 18 % → 63 %),
     alle übrigen Floors Vorher=Nachher, Suite grün, Gates PASS, keine Ledger-Buchung (Regel 7);
-    Bump 1.3.46/646 + APK. Offen: M11 (D-591), M12 (D-592).**
+    Bump 1.3.46/646 + APK. Device-confirmed 2026-11-29 („Klappt alles“).
+    Offen: M11 (D-591), M12 (D-592).**
 10. **M11** (D-591) — kleine EN-Runde auf dem Wege.
 11. **M12** (D-592) — Rollout, wenn die Blaupause steht; Tracking/Disposition über das
     Qualitäts-Ledger (`pack-quality-indicator.md`, D-597), siehe M12-Sektion.
