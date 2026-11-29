@@ -122,7 +122,9 @@ bisher fehlenden Abkürzungsflächen messen Rang 0 (Junk-Chips) → Rang 1, thx 
 realy→real-Flip drehte auf realy→really, yall zeigt y'all ab Rang 5 (die Hall-Reimklasse als
 dokumentierter Rest, Vorher=Nachher); Gate +COLLOQUIAL_FLOORS (25 Flächen, en-Cut), Q12 en
 gebucht (21 → 26), Reseed 6, Catalog v6 · Q26, coreMissing {Q07}; beide Gates grün, Suite
-2.062 je Variante; Bump 1.3.47/647 + APK. Offen: M12 (D-592).**
+2.062 je Variante; Bump 1.3.47/647 + APK. Device-confirmed 2026-11-29 (Nutzer-Zyklus auf
+1.3.47/647, „Alles bestätigt“ - die Rang-1-Completions, die realy→really-Stillheilung,
+yall→y'all, die v6 · Q26-Zeile; Regressionssonden sauber, kein Irritant). Offen: M12 (D-592).**
 Origin: Nutzer-Anfrage (2026-11-26). Die Wörterbuch-Qualität soll „auf ein neues Level“: bessere
 Chips, besser funktionierende Auto-Korrektur, echter messbarer und sichtbarer Mehrwert. Deutsch ist
 die Blaupause; Englisch hat eine Sonderrolle, weil es **immer mitkonsultiert** wird (D-106-Veto,
@@ -568,6 +570,11 @@ Tier-3-Mini-LLM; die anderen Sprachpakete außer dem M12-Rollout-Rahmen.
   seit D-584 überholt - D-588 heilte den Stamp auf 5), BUNDLED_DICTIONARY_VERSION 6, Catalog
   v6 · Q26 + coreMissing {Q07}; beide Gates PASS, Verify PASS (88.744 Rows), Suite 2.062 je
   Variante; Bump 1.3.47/647 + APK. Offen bleibt für en nur Q07.
+- **Device-confirmed 2026-11-29 (Nutzer-Zyklus auf 1.3.47/647, „Alles bestätigt“): die
+  Rang-1-Completions (fyi/omg/btw/asap/tbh-Klasse), die realy→really-Stillheilung, thx vor
+  the, yall→y'all auf der Leiste und die v6 · Q26-Zeile lesen sich sauber; die
+  Regressionssonden (dont→don't, de-Kontraktionsklasse) unverändert, kein Irritant, nichts
+  wieder geöffnet.**
 
 ### M12 — Blaupausen-Rollout auf die Sprachpakete — D-592
 
@@ -643,7 +650,8 @@ Tier-3-Mini-LLM; die anderen Sprachpakete außer dem M12-Rollout-Rahmen.
     — **ERLEDIGT 2026-11-29 (§605): 14 Anhebungen + 11 Adds mit dokumentierten Floors,
     Gate +COLLOQUIAL_FLOORS, Q12 en gebucht (21 → 26), Reseed 6, Catalog v6 · Q26,
     die zehn fehlenden Flächen Rang 0 → 1, realy-Silent-Heilung real → really; Bump
-    1.3.47/647 + APK. Offen: nur noch M12 (D-592).**
+    1.3.47/647 + APK. Device-confirmed 2026-11-29 („Alles bestätigt“).
+    Offen: nur noch M12 (D-592).**
 11. **M12** (D-592) — Rollout, wenn die Blaupause steht; Tracking/Disposition über das
     Qualitäts-Ledger (`pack-quality-indicator.md`, D-597), siehe M12-Sektion.
 
