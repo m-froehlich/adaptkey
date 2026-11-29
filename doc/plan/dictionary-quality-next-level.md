@@ -60,7 +60,7 @@ Schreibungen, gemintete Falschformen; 7 Junk-Bigramme mit), Gate +D-586-Invarian
 (de-Cut, 4-Wort-Spiegel exakt gepinnt), Golden-Set 210->238 (aks/kannen gemessen-gepinnt,
 26 Kopfpaar-no_silent, safe_known 19->47 exakt sauber, alle Floors Vorher=Nachher),
 Q10 de gebucht (34->37, Core-Referenz +Q10 geweitet), Pack 59 byte-verifiziert, beide
-Gates grün. Nächste Runde: M7 (D-587, Veto-Frequenzschwelle, kleine Code-Runde).**
+Gates grün. Nächste Runde: M7 (D-587, Veto-Frequenzschwelle, kleine Code-Runde). Runde 2026-11-29 auf Nutzer-Call geschlossen - keine konkrete Device-Testbarkeit, der Nachweis bleibt Gate/Golden-Set/Suite.**
 Origin: Nutzer-Anfrage (2026-11-26). Die Wörterbuch-Qualität soll „auf ein neues Level“: bessere
 Chips, besser funktionierende Auto-Korrektur, echter messbarer und sichtbarer Mehrwert. Deutsch ist
 die Blaupause; Englisch hat eine Sonderrolle, weil es **immer mitkonsultiert** wird (D-106-Veto,

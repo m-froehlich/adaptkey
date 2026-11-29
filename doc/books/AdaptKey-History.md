@@ -28212,3 +28212,5 @@ de 59/Q37 and the gate/test code ride the build for the device glance; release A
 6395fa59227603995dbacf3c2098b14709b83086d7d8d9af075e3e3b1741f135 (37,132,408 bytes). The pack
 push happens through the user's own git push (no separate hosting step).
 
+Round closed 2026-11-29 on the user's call - no concretely device-testable surface: the audit acts in the silent-correction path (nothing that was silently rewritten before shows a chip or a marker), so its proof is the gate invariant, the 47-case golden-set safety class and the suite, not a device cycle. Pack 59 still reaches existing installs through the ordinary update marker + import once pushed. Next per §5: M7 (D-587), the veto frequency threshold - a small code round calibrated against the golden-set counter-cases this round stocked (aks-class).
+
