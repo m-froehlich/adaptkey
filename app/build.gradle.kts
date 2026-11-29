@@ -40,6 +40,9 @@ android {
         // D-450-followup: explicit user request bumped 1.1.78 -> 1.2.0 - a minor-version milestone marker,
         // not a further third-digit step, requested on the same commit that adds the first Cyrillic-script
         // language pack (Serbian) and the non-Latin-layout generalisation it required.
+        // D-604: explicit user request bumped 1.3.47 -> 1.4.12 - a minor-version milestone marker closing the
+        // dictionary-quality-next-level plan (the twelve rounds D-581..D-592 plus the D-603 nextword-window
+        // device finding); no code change accompanies this bump.
         // D-508: the gesture/long-press calibration for slow users - the space long-press arm cancels on
         // motion alone (D-380's smear protection deliberately dropped for the space bar), an armed-but-
         // never-moved slow tap commits its space, the swipe travel becomes user-scalable (space/field
@@ -100,8 +103,8 @@ android {
         // the colloquial-floor gate check, the en reseed 5 -> 6 and the catalog stamps (quality
         // 21 -> 26, coreMissing {Q07}) ride this build for the device glance; full suite green,
         // release APK built below; no pack (EN is bundled), push rides the user's own git push.
-        versionCode = 647
-        versionName = "1.3.47"
+        versionCode = 648
+        versionName = "1.4.12"
         // The ONNX Runtime native libs (tier-3 mini-LLM) ship per ABI; keep only the ones real phones
         // use (arm64 + 32-bit arm), dropping the emulator-only x86/x86_64 libs (~43 MB). Device testing
         // of tier 3 therefore needs an arm device, not an x86_64 emulator.

@@ -690,9 +690,10 @@ Konventionen:
 | D-600 | Core Measure Calibration (Basis Notice) | core measure classes in the quality ledger (behavior-defining corrections); a pack shows the base notice while it misses a de-referenced core measure - dynamic, no score threshold | ← Plan `pack-quality-tier.md` |
 | D-601 | Fresh-Install Base-Quality Notice | fresh-install toast for packs with a non-empty catalog coreMissing vector (never for updates, never for de) | ← Plan `pack-quality-tier.md` |
 | D-602 | Base-Notice Strings (32 Locales) | d601 fresh-install base notice string + d506 static-text rework (drops the "only German" claim) across all 32 locale files | ← Plan `pack-quality-tier.md` |
+| D-603 | Nextword Window wkey Dedup | The next-word window dedups fold-variant duplicates (die/Der, in/In, das/Das) to one slot - the higher-scoring surface wins and keeps its word; chip typing keeps S-02/D-196 | ← Device finding of dictionary-quality-next-level.md |
+| D-604 | Minor Version Bump 1.4.12 | minor-version milestone marker closing the dictionary-quality-next-level plan (twelve rounds D-581..D-592 + the D-603 device finding), versionCode 648, no code change |
 
 ---
 
 
-**Nächste freie Nummer: D-603.** (Höchste vergebene: D-602.)
-| D-603 | Nextword Window wkey Dedup | The next-word window dedups fold-variant duplicates (die/Der, in/In, das/Das) to one slot - the higher-scoring surface wins and keeps its word; chip typing keeps S-02/D-196 | ← Device finding of dictionary-quality-next-level.md |
+**Nächste freie Nummer: D-605.** (Höchste vergebene: D-604.)
