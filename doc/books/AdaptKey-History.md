@@ -28404,4 +28404,21 @@ Deployment: version bump 1.3.44 -> 1.3.45 (644 -> 645) in this round's concludin
 catalog/pack work rides the build for the device glance. Release APK sha256
 616339699937f64005aa8dfad58646290039948c925836fd14a65fd304991bdf (37,132,408 bytes).
 
+Device-confirmed the same day (the user's own cycle on 1.3.45/645 + de pack 60): the D-580 import
+proof delivered ("Installed: 60", the row shows "v60 · Q40"), the chip long tail clean, the kept
+du-ladder live. The one reported surprise - typed "dakne" neither corrects silently nor surfaces
+danke among its chips (Daunen/Dämme/Däne/Damme instead) - traced to the round's device-test tip
+being wrong, not to the data: "dakne" was never a member of the firing class (k -> n is not a
+QWERTZ-adjacent substitution, so it sits above the silent bar, as designed). A throwaway
+diagnostic against the real provider reproduces the device exactly on the pack-60 data (silent
+null; chips [Daunen Dämme Raine Däne Damme]) AND, byte-identically, on the pre-D-589 HEAD dict
+(same silent null, same chips) - Vorher == Vorher-before-the-round, nothing moved. The danke
+silent class the harness actually pins is the adjacent-key typos (dankw/hallp/wirklih/jezt/
+moinn/heutw); "danne" itself does not fire either (a measured miss, unchanged since before the
+round) - D-583's prose "die dakne-Klasse feuert" was always class shorthand for the danke typo
+family, never this surface. Observation kept, not booked: a completions-less gibberish token's
+chip fallback surfaces rare nouns (Daunen 19 / Däne 19 / Damme 15) - the pre-existing
+expensive-fallback shape, unchanged by this round; candidate material for the same long-end
+ranking pass M10 (D-590) touches anyway.
+
 
