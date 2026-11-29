@@ -95,8 +95,13 @@ android {
         // == the en stamp) and the en-stamp heal 1 -> 5 ride this build for the device glance.
         // Test-and-stamp-only; no dictionary data change so no pack and no reseed (M8-pin n/a
         // for this round's own assets).
-        versionCode = 646
-        versionName = "1.3.46"
+        // D-591: the EN colloquial register floors round's concluding bump - the 14 lifts + 11 adds
+        // (gonna/wanna/ok/okay/really-class up, btw/idk/fyi/y'all-class in, documented floors),
+        // the colloquial-floor gate check, the en reseed 5 -> 6 and the catalog stamps (quality
+        // 21 -> 26, coreMissing {Q07}) ride this build for the device glance; full suite green,
+        // release APK built below; no pack (EN is bundled), push rides the user's own git push.
+        versionCode = 647
+        versionName = "1.3.47"
         // The ONNX Runtime native libs (tier-3 mini-LLM) ship per ABI; keep only the ones real phones
         // use (arm64 + 32-bit arm), dropping the emulator-only x86/x86_64 libs (~43 MB). Device testing
         // of tier 3 therefore needs an arm device, not an x86_64 emulator.
