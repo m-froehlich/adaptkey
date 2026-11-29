@@ -41,6 +41,11 @@ nachgetragen — 212 Fälle, @12 100 %). Pack-58-Re-Test: Import sauber gelandet
 kleiner Follow-up-Kandidat gebucht: nextword-Fenster wkey-Dedup. Deployment-Lektion zweifach: CDN-/Browser-
 Cache zwischen Push und Download (D-580-Sibling) und „ein Paar ohne Golden-Set-Fall ist ein
 unvermessenes Paar" — die Fensterregel gilt auch für Nachtrags-Paare.**
+**Device-Abschluss 2026-11-29 (§598): die ganze Kette bestätigt live auf 1.3.40/640 + de pack 58 —
+Register-/Kontraktions-Chips, stille Reparaturen, dedupliziertes und bundled-gecasedetes
+Next-Word-Fenster („Jetzt sieht es wirklich gut aus."). D-583 und D-603 device-confirmed.
+Nächste Runden laut §5: M5 (Register-Verfahren), M6 (Konfusables-Audit), M7 (Veto-Schwelle),
+M9/M10, M11, M12; der 1.3.18-Tester bekommt 1.3.40 + Pack 58 als nächsten Update-Pfad.**
 Origin: Nutzer-Anfrage (2026-11-26). Die Wörterbuch-Qualität soll „auf ein neues Level“: bessere
 Chips, besser funktionierende Auto-Korrektur, echter messbarer und sichtbarer Mehrwert. Deutsch ist
 die Blaupause; Englisch hat eine Sonderrolle, weil es **immer mitkonsultiert** wird (D-106-Veto,
