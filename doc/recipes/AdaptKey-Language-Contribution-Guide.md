@@ -582,6 +582,29 @@ the native edition documents noun/adjective inflection too sparsely for full Q04
 the source limitation honestly in `source`/title, book the work that was actually done, leave the
 full class open so the missing scope stays visible to the M12 column read.
 
+#### Q17 — Verb-tail purge (weight 3)
+The unattested minted-form tail a conservative paradigm import leaves behind: de's D-462 rest
+imported never-attested verb forms at frequency floor 1 (`abenteuere`/`abenteuerst`-class), and by
+the D-589 round the freq <= 1 band was 5,372 rows, 100% VERB. Method: (1) measure the class first
+(freq <= 1 rows by POS - a healthy pack has no all-VERB band this size; the plan-level decision
+purge vs floors vs purge + lemma inheritance is surfaced to the user, never guessed). (2) The class
+decision replaces the per-word linguistic review of thousands of rows - but the review list must
+carry the data-attested exception class: any purge surface that curated post-build data still
+attests (chat-context bigram rows, register floors, confusable raises) STAYS and lifts to
+`max(attesting mass, 200)` per the D-584 add rule - de kept the 9 `du -> arbeite/bleib/geh/kenn/
+lern/ruf/trink/wart/zahlst` ladder forms the D-584 curated bigrams carry, purging them would
+orphan live rows and roll back D-584's next-word work. (3) Consistency before applying: no lemma
+link from outside may point into the purge set (de: 0), and the gate's sibling-bigram hygiene must
+stay at orphans 0 after the sweep. (4) The real rare forms the purge gives up (`kämen`,
+`gegangen`-class) are served at RUNTIME by the lemma-family inheritance - the purge is deliberately
+paired with that inheritance round (de: D-590), never shipped alone into a ranking that reads
+own-frequency only. (5) Golden set before/after must hold every floor; the tail lives at the long
+end the harness deliberately does not reach, so Vorher = Nachher is the expected result, not a
+failure. (6) A language with no minted tail books "n" with the measurement documented (en: 654
+freq-1 remainder, 649 of them ADJECTIVE - a different, D-568..D-576-pruned class, not this one).
+Reference: de's D-589 (5,363 rows out, 9 keepers lifted, 189,586 -> 184,223 rows; paired with
+D-590).
+
 ### Why the ledger replaced the blueprint roll-out list
 
 M12 of `dictionary-quality-next-level.md` no longer maintains its own tracking list: the ledger's

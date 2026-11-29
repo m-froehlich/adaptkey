@@ -88,6 +88,15 @@ Golden-Set Vorher=Nachher, Gates grün, Suite 2.050 (+3), keine Ledger-Buchung (
 namentlich). Protokoll: die EN-Runden D-568–D-576 wandern als Checkliste in den nächsten
 Gerätetest (Inhalt seit Reseed 5 am Gerät, §591); der 1.3.18-Tester bekommt 1.3.44 + Pack 59.
 Nächste Runde: M9/M10 (D-589/D-590).**
+**M9 (D-589) erledigt 2026-11-29 (§603): der Verb-Schwanz ist weg - 5.372 freq≤1-Zeilen gemessen
+(100 % VERB, D-462-Minting-Rest; das Planmaß 5.591 schrumpfte ehrlich durch D-586s Vorarbeit),
+5.363 gepurgt, dict 189.586 → 184.223; die 9 D-584-Chat-Leiter-Formen (du→gehst-Klasse) bleiben
+und heben auf max(Bigramm-Masse, 200) - die einzige inhaltliche Abweichung, chip-freigegeben
+(scratchpad/d589_review_list.md). Ledger-Klasse Q17 neu (de 37→40, en n dokumentiert), Kernreferenz
++Q17, Guide §7c-Q17-Sektion, version.txt 60, Catalog 60/Q40, Pack 60 gebaut + byte-verifiziert
+(Push = eigener git-Push), Golden-Set Vorher=Nachher (erwartet, Guide-Q17-Regel 5), Gates beide
+Cuts grün, Suite 4.100 (2.050 je Variante), Bump 1.3.45/645 + Release-APK (Nutzer-Ruf).
+Nächste Runde: M10 (D-590, Lemma-Familien-Erbe) - die §4-2-Paarung.**
 Origin: Nutzer-Anfrage (2026-11-26). Die Wörterbuch-Qualität soll „auf ein neues Level“: bessere
 Chips, besser funktionierende Auto-Korrektur, echter messbarer und sichtbarer Mehrwert. Deutsch ist
 die Blaupause; Englisch hat eine Sonderrolle, weil es **immer mitkonsultiert** wird (D-106-Veto,
@@ -475,6 +484,13 @@ Tier-3-Mini-LLM; die anderen Sprachpakete außer dem M12-Rollout-Rahmen.
   M10-Runtime-Erbe** — die nie attestierten Formen fliegen (B1/B2-Analyse aus D-462 als
   Grundlage für die Review-Liste), echte seltene Formen werden über D-590 bedient. Die Runde
   ist eine Datenrunde (Purge) mit direkt anschließender M10-Code-Runde.
+- **Erledigt 2026-11-29 (§603):** Stand bei Umzug 5.372 Zeilen (100 % VERB; D-586 hatte echte
+  Freq-1-Formen angehoben und gemintete Falschformen entfernt). 5.363 gepurgt, dict
+  189.586 → 184.223; die 9 D-584-Chat-Leiter-Formen (`du →`-Bigramme, Masse 100–260) bleiben
+  und heben auf max(Bigramm-Masse, 200) — chip-freigegebene Abweichung zur „alle fliegen“-
+  Formulierung, sonst Gate-Orphans + D-584-Rollback. Ledger Q17 (de 37→40, en n), Guide §7c
+  Q17-Sektion, Pack 60 (byte-verifiziert), Golden-Set Vorher=Nachher, beide Gates grün,
+  Suite 4.100; Bump 1.3.45/645 + APK. M10 (D-590) folgt als die §4-2-Paarung.
 
 ### M10 — Lemma-Familien-Ranking (optional, nach M9) — D-590
 
@@ -553,7 +569,11 @@ Tier-3-Mini-LLM; die anderen Sprachpakete außer dem M12-Rollout-Rahmen.
    stehen (`DeploymentPinsTest`: Catalog == version.txt == Archiv 31/31, BUNDLED_DICTIONARY_VERSION
    == en-Stamp), die en-Stamp-Drift 1→5 ist geheilt, Suite 2.050; Tester-Pfad jetzt 1.3.44 + Pack 59.**
 9. **M9/M10** (D-589/D-590) — entschieden (Purge + Erbe), Datenrunde + direkt anschließende
-   Code-Runde.
+    Code-Runde.
+    - **M9 ERLEDIGT 2026-11-29 (§603): 5.363 freq-1-Verbzeilen raus (9 D-584-Leiter-Formen
+    gehalten + angehoben), DE 189.586 → 184.223 Zeilen, Pack 60, Q17 de gebucht (37 → 40),
+    Golden-Set Vorher=Nachher, Gates grün, Suite 4.100; Bump 1.3.45/645 + APK. M10 (D-590)
+    ist die nächste Runde.**
 10. **M11** (D-591) — kleine EN-Runde auf dem Wege.
 11. **M12** (D-592) — Rollout, wenn die Blaupause steht; Tracking/Disposition über das
     Qualitäts-Ledger (`pack-quality-indicator.md`, D-597), siehe M12-Sektion.

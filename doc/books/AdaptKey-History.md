@@ -28344,3 +28344,64 @@ the stamp heal and the verify-mirror ride the build for the device glance. Relea
 4586ab3790672b000e58399ff4850b69499743b09615f501edd333c4ee663d9e (37,132,408 bytes). Next per
 §5: M9/M10 (D-589/D-590), the verb-tail purge + lemma inheritance.
 
+
+## §603 - D-589: the verb-tail purge lands - 5,363 never-attested D-462-minted freq-1 verb forms out of the German dictionary, the D-584 chat-ladder attestations kept and lifted, ledger class Q17 opened (de pack 60, 1.3.45/645)
+
+For the typist: the junk chips at the very long tail are gone - prefixes like "abenteu" stop
+serving minted one-off verb forms, and the correction buckets stop spending their scan capacity
+on them; nothing a real user typed was removed.
+
+The measure: the freq <= 1 band held 5,372 rows, 100% VERB - the D-462 rest (the plan's §1.9; the
+conservative import minted never-attested forms at floor 1). The plan's 2026-11-26 measure of
+5,591 shrank honestly: D-586 already raised the real freq-1 forms its confusable scan touched and
+removed the minted-wrong class. All 5,363 purged per the §4-2 class decision (purge + lemma
+inheritance - the class decision replaces the per-word linguistic review of thousands of rows):
+dict.tsv 189,586 -> 184,223 rows, bigram.tsv untouched at 78,254.
+
+The review list's one content deviation, chip-approved (`scratchpad/d589_review_list.md`): nine
+tail surfaces carry D-584's curated `du ->` chat-context bigrams (arbeitest/bleibst/gehst/kennst/
+lernst/rufst/trinkst/wartest/zahlst, masses 100-260). Purging them would orphan live rows (the
+D-584 sibling gate fires) and roll back D-584's next-word work at one stroke - they stay and lift
+to max(bigram mass, 200) per the D-584 add rule (kennst 260, the rest 200), surface and lemma
+shape byte-unchanged. Consistency verified before applying: zero lemma links from outside the tail
+point into it, zero golden-set cases touch it (the 239 cases intersect the tail empty).
+
+The bookkeeping per Guide §7c rule 6, literally in order: ledger FIRST - Q17 "verb-tail purge"
+opened (weight 3, core y; rule 2's higher-value follow-up = a new row, never a weight bump): de x
+(37 -> 40), en n with the measurement documented (the bundled EN's freq-1 remainder is 654 rows,
+649 ADJECTIVE - the D-568..D-576-pruned class, not a minted tail), all other languages "-". The
+German-reference core set widens by Q17: DEFAULT_CORE_MISSING and the Greek explicit set gain it,
+English's bundled set stays {Q07, Q12} (an "n" is not a miss). Guide §7c gains the Q17 procedure
+section: measure the band first, the chip-approved review list with the data-attested exception
+class, the consistency checks, the D-590 pairing rule, and the Vorher = Nachher expectation. Then
+version.txt 59 -> 60, then the catalog (version 60, quality 40, the derivation kept), then the
+pack: rebuilt, dict.tsv byte-verified inside the zip (sha256
+eabc001d7c8afdc694527816740266b95ddba0cdb07ec9719c30d1e31ee67c0c), the hosted push rides the
+user's own git push (raw-URL hosting - DeploymentPinsTest's (b) holds by construction).
+
+Measured: golden set Vorher = Nachher on every floor (greeting 96% @1, particle 100%, gap_lexicon
+100%, compound 75/91/100, contraction 20/70/90, chip_pin 100% @1, silent typo_chat recall 0.68
+precision 1.00, typo_common 0.78/0.70, silent_pinned 2/2, safe_known 46/46, veto_en 8/8,
+blacklist_waiver 2/2, umlaut 10/10, nextword_chat @12 100%) - the expected result, not a failure:
+the tail lives at the long end the harness deliberately does not reach (Guide Q17 rule 5). Gates
+PASS both cuts (de `--capitalises-nouns` with sibling-bigram orphans 0 and the D-586 invariant 0,
+en `--lang en`); full suite green (2,050 per variant, 4,100 across debug + release).
+
+Side finding, deliberately NOT fixed in-round: `lemma_check.py` fails identically on HEAD and
+after the sweep - the nerven -> nerv chain (genervt/nervst/nervt -> nerven -> nerv, 3 rows).
+D-586 already carried this exact note; it stays open as a Q06-class follow-up needing a
+linguistic call (drop nerven's link as a verb self-base vs flatten the three forms to the noun
+nerv), booked to nothing here.
+
+Device surface, for the next device cycle (this round HAS a typist-visible surface, unlike
+D-586/D-587's silent-path rounds): the pack-import proof (Installed: 60, "v60 · Q40"), the chip
+long tail ("abenteu" serves no minted form anymore), the kept ladder ("du " keeps serving
+gehst/kennst-class continuations), and common verbs untouched. Next per §5: M10 (D-590), the
+lemma-family inheritance - the code round explicitly paired with this purge by the §4-2 decision,
+which serves the real rare forms the purge gave up (kämen/gegangen-class).
+
+Deployment: version bump 1.3.44 -> 1.3.45 (644 -> 645) in this round's concluding bump; the
+catalog/pack work rides the build for the device glance. Release APK sha256
+616339699937f64005aa8dfad58646290039948c925836fd14a65fd304991bdf (37,132,408 bytes).
+
+

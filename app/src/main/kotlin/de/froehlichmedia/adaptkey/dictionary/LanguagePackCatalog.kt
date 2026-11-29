@@ -73,9 +73,9 @@ object LanguagePackCatalog {
     // booked Q11 (bigram hygiene), widening every pack's reference by that class. D-583: German
     // booked Q08 (contractions) and Q12 (register floors), widening it again. D-586: German
     // booked Q10 (the confusables audit - zero silent pairs outside the curated blacklist),
-    // widening it once more.
+    // widening it once more. D-589: German booked Q17 (the verb-tail purge), widening it again.
     val DEFAULT_CORE_MISSING: Set<String> =
-        setOf("Q01", "Q02", "Q07", "Q08", "Q09", "Q10", "Q11", "Q12", "Q14")
+        setOf("Q01", "Q02", "Q07", "Q08", "Q09", "Q10", "Q11", "Q12", "Q14", "Q17")
     
     /**
      * D-600: the bundled English dictionary's [Entry.coreMissing] analogue - English has no [Entry]
@@ -85,7 +85,9 @@ object LanguagePackCatalog {
      * core classes (its own EN-cycle rounds, D-571's contractions, D-584's bigram hygiene) but not
      * the Q07 individual-fixes round German has had repeatedly (D-327/D-329/D-330/D-402/D-466/
      * D-469/D-473/D-476/D-480/D-545) nor Q12's register floors (D-583's de round; en's own is
-     * D-591). Never rendered as a
+     * D-591). Q17 (the verb-tail purge, D-589) is booked "n" for English - the bundled EN has no
+     * minted verb-form tail (the D-568..D-576 rounds pruned that class; its freq-1 remainder is
+     * 654 rows, 649 of them ADJECTIVE), so it does not widen this set. Never rendered as a
      * fresh-install toast (English is never installed), but shown as the built-in row's dezent base
      * label, exactly like every pack row's.
      */
@@ -623,8 +625,13 @@ object LanguagePackCatalog {
             // that every level could silently rewrite), 112 fragment/EN-stray/archaic-spelling/
             // minted-wrong-form rows out (incl. 2 transitive lemma drops), 7 junk bigram rows
             // out; the gate grows the D-586 invariant - pack 58 -> 59.
-            version = 59,
-            quality = 37,
+            // D-589: the verb-tail purge - the 5,363 never-attested D-462-minted freq-1 verb
+            // forms (abenteuere-class) out of dict.tsv; the 9 du->X chat-ladder forms the D-584
+            // curated bigrams attest stay and lift to max(bigram mass, 200). 189,586 -> 184,223
+            // rows; chip work moved to the lemma-family inheritance (D-590, next round).
+            // Q17 booked (de 37 -> 40) - pack 59 -> 60, pushed in-round.
+            version = 60,
+            quality = 40,
             // D-600: German is the base-notice reference - it has every German-booked core class by
             // definition, so its missing set is always empty (the TSV derivation says the same; the
             // explicit emptySet() documents the intent and keeps the pin's German assertion honest).
@@ -767,7 +774,8 @@ object LanguagePackCatalog {
             // core classes - its notice set is the reference minus Q01 (the default would overstate
             // the gap by Q01). D-584: the reference widened by Q11 (bigram hygiene), Greek has not
             // booked it. D-586: the reference widened by Q10 (the confusables audit), ditto.
-            coreMissing = setOf("Q02", "Q07", "Q08", "Q09", "Q10", "Q11", "Q12", "Q14")
+            // D-589: the reference widened by Q17 (the verb-tail purge), ditto.
+            coreMissing = setOf("Q02", "Q07", "Q08", "Q09", "Q10", "Q11", "Q12", "Q14", "Q17")
         ),
         Entry(
             Language.FRENCH,
