@@ -623,6 +623,37 @@ gelöst.** Device-Runde: größtenteils bestätigt (Chips, Kontraktionen, stille
   `BackupExporterImporterRoboTest` +2 (Round Trip bewahrt Fläche+Provenienz; UNKNOWN→BACKUP_IMPORT). Spec
   W-03/W-04/A-04-Addenda, Topics D-606-Zeile (nächste freie D-607), History §609.
 
+- **D-607 [Pending Learn Expiry] - IMPLEMENTED (§610) - NOT yet device-confirmed: der Anwärter verjährt - ein noch
+  nicht promovierter Wortzähler (D-37/W-02), der 7 Tage unangetippt bleibt, startet beim nächsten Tippen wieder bei 1,
+  statt die Schwelle monatelang später still zu vollenden; Bestands-Anwärter gelten als „soeben getippt“.**
+  Nutzer-Request (2026-11-30, „Ein Anwärter für die Gelernte Wörter muss verjähren… Wenn aber dieser Anwärter einige
+  Tage nicht mehr getippt wird, fliegt er wieder raus“, Nachtrag: „bereits existierende Kandidaten alle auf ‚jetzt‘
+  setzen, damit sie nicht sofort wieder verschwinden/verjähren“), zwei Calls derselben Sitzung: 7 Tage, fest
+  verdrahtet (keine Einstellung).
+  Befund: `PendingLearnStore` trug seit D-37 einen nackten int ohne Zeitstempel, nichts räumte ihn weg - ein Zähler
+  überlebte Neustarts und Stille, ein einmal getipptes Wort wurde beim zweiten Tippen Monate später sofort gelernt,
+  und Einmal-Anwärter lagen ewig in der Datei. D-389 verjährt nur *gelernte* Wörter, D-177 nur die
+  provisorisch-vergessen-Markierung; der Anwärter war der eine transiente Zustand ohne Uhr.
+  Mechanismus: jedes `increment()` stempelt seinen Moment (`lastTouched:`-Namespace - ein Doppelpunkt kann nie in
+  einem Token liegen, keine Key-Kollision); den strenge-über-Vergleich (wie D-177, 7×24 h, `PENDING_EXPIRY_DAYS = 7`)
+  gilt lazy beim nächsten `increment()` - der Korrektheits-Anker: der verjährte Zähler startet bei 1, jeder andere
+  zählt hoch und frischt den Stempel gratis auf. `decrement()` (A-07-Undo) ist kein Touch - der Stempel bleibt,
+  solange der Zähler über 0 liegt; bei 0 fallen Zähler und Stempel zusammen; `clear()` nimmt beide; `count()` liest
+  Verjährt als 0.
+  Migration: pre-D-607-Einträge ohne Stempel gelten bewusst als frisch - der Sweep überspringt sie, das nächste
+  `increment()` sät „jetzt“, damit das Update bereits verdiente Zähler nie einbüßt; ihre 7-Tage-Uhr startet beim
+  ersten Touch nach dem Update.
+  Sweep: der D-389-Tagesdurchlauf trägt den Anwärter-Reclaim mit (`maybeSweepExpiredLearnedWords` →
+  `maybeRunDailyExpirySweeps`, derselbe Throttle-Key `KEY_LEARNED_WORD_EXPIRY_LAST_SWEEP`, kein neuer Key, keine
+  Migration) - reine Speicher-Rückgewinnung, der lazy Check bleibt der Anker.
+  Bewusst nicht in der Runde: keine Einstellung (Nutzer-Call; D-389s Fenster bleibt die einzige
+  Verjährungseinstellung), keine UI-Fläche (ein Anwärter war immer unsichtbar), Backups unverändert
+  (Anwärter-Zähler wurden nie exportiert - ein restauriertes Backup verdient seine Zähler neu).
+  Tests: `PendingLearnStoreRoboTest` +8 (Verjährung startet bei 1 + Stempel-Frischung, frisch zählt hoch, Legacy
+  zählt hoch und säät den Stempel, count liest verjährt als 0, Dekrement entfernt den Stempel bei 0 / hält ihn
+  mid-count, Clear nimmt beide, Sweep räumt nur den Verjährten zwischen frisch/verjährt/legacy, leerer Sweep).
+  Spec W-02/W-05-Addenda, Topics D-607-Zeile (Fußzeile geheilt: nächste freie D-608), History §610.
+
 - **D-554 [Wisch-Hoch: Zahlenreihe + Extra-Reihe] - IMPLEMENTED (§562, v1.3.24/624) - NOT yet device-confirmed: the C-09-off letters surface gets
   its digits back by gesture - the §48 swipe-up reveals the number row together with the extra row.**
   User request (2026-11-19); the digits-as-Alt-Belegung alternative was rejected by the user themselves

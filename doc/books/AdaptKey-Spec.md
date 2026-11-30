@@ -2720,6 +2720,20 @@ different-casing override learning for that whole class. A verdict is computed o
 between the ordinary commit's `learnWord`/`reinforceFromTier3` pair, and `learnWordStrong`'s callers can
 tell whether it actually learned (the undo-relearn path must only pop its D-331 record when it did).
 
+D-607: a pending count is a clocked state, not an immortal one. Every increment stamps its own moment, and
+a count untouched for **7 days** expires - deliberately hard-wired (no setting, explicit user call),
+mirroring D-177's provisional-forgotten mark at its 7-day default. The expiry is enforced lazily at the
+next increment: a stale count no longer silently completes its threshold months later (a word typed once
+and once again half a year apart used to promote on that second commit - a count was bare storage since
+D-37, with no timestamp and no sweep); instead it restarts at 1, so the candidate must earn every
+occurrence of its threshold inside the window. Every increment refreshes the stamp for free, so a word
+typed once every few days keeps counting up. A decrement (A-07's undo) is not a touch: it leaves the stamp
+alone while the count stays above zero. Entries written before D-607 carry no stamp and are deliberately
+treated as freshly touched - the sweep skips them and the next increment seeds the stamp with "now" (the
+user's explicit migration call: already-earned candidates must not vanish with the app update); their
+7-day clock starts at their first post-update touch. Storage reclaim rides the D-389 sweep's once-a-day
+throttle (see W-05).
+
 ### W-03 - "Gelernt: X" Promotion Confirmation *(D-247)*
 The moment a word is genuinely promoted to the learned dictionary (W-02's threshold crossed this exact
 commit - never on an ordinary reinforcement of an already-learned word, which would fire constantly and add
@@ -2812,7 +2826,11 @@ currently selected duration directly in the settings list, not only once its dia
 Runs as a small, once-a-day housekeeping sweep (throttled against the real time it last actually ran, not
 this service's own process lifecycle), across every installed language's own learned-word store, not only
 the currently active one - each language accumulates its own learned vocabulary independently (§10/D-280),
-so a language not currently in use would otherwise never have its own stale entries swept at all. Deliberately
+so a language not currently in use would otherwise never have its own stale entries swept at all.
+D-607: the same pass also reclaims [PendingLearnStore]'s own expired pending counts (W-02's 7-day window,
+hard-wired there) - pure storage reclaim, since the pending store's own lazy check at increment time is
+the correctness anchor; the sweep exists only so a count that is never touched again does not sit in the
+file forever. Deliberately
 scoped to individual learned words alone, not the learned bigram/trigram tables (S-07) - D-429 gave those
 their own `last_touched` column too, but only for S-07's own ranking-recency boost (D-365/D-411's mechanism);
 extending this expiry sweep itself to bigrams/trigrams remains a deliberately separate, not-yet-built

@@ -1206,7 +1206,7 @@ class AdaptKeyService : InputMethodService() {
     private fun loadDictionariesAsync() {
         Thread {
             val loaded = DictionaryLoader.loadStores(this)
-            maybeSweepExpiredLearnedWords(loaded)
+            maybeRunDailyExpirySweeps(loaded)
             handler.post { installStores(loaded) }
         }.start()
     }
@@ -1216,7 +1216,12 @@ class AdaptKeyService : InputMethodService() {
      * short-lived service restarting repeatedly must not re-run this every time it starts), un-learns
      * every learned word - across every installed language, not only the currently active one - that has
      * gone untouched longer than [AdaptSettings.learnedWordExpiryWindow] (see [LearnedWordExpirySweep] for
-     * the actual sweep logic). Called from the same background thread [loadDictionariesAsync] already
+     * the actual sweep logic). D-607: the same pass also reclaims [PendingLearnStore]'s own expired
+     * pending counts (7 untouched days, hard-wired there) - pure storage reclaim, the store's own lazy
+     * check at increment time is the correctness anchor - so both expiry mechanisms share one throttle
+     * and one key ([SettingsStore.KEY_LEARNED_WORD_EXPIRY_LAST_SWEEP], no migration; a per-mechanism
+     * stamp would buy nothing for two once-a-day passes that are allowed to run together). Called from
+     * the same background thread [loadDictionariesAsync] already
      * loads the real per-language stores on, before they are ever installed onto the main thread - a rare
      * first run (or one after a long gap) could otherwise un-learn a meaningful number of words in one
      * pass, and per-word `forget()` SQLite deletes belong off the main thread the same way every other
@@ -1224,7 +1229,7 @@ class AdaptKeyService : InputMethodService() {
      * 
      * @param loadedStores the just-loaded real per-language stores, not yet installed onto [stores]
      */
-    private fun maybeSweepExpiredLearnedWords(loadedStores: Map<Language, DictionaryStore>) {
+    private fun maybeRunDailyExpirySweeps(loadedStores: Map<Language, DictionaryStore>) {
         val prefs = SettingsStore.prefs(this)
         val now = System.currentTimeMillis()
         val lastSweep = prefs.getLong(SettingsStore.KEY_LEARNED_WORD_EXPIRY_LAST_SWEEP, 0L)
@@ -1232,6 +1237,7 @@ class AdaptKeyService : InputMethodService() {
             return
         }
         loadedStores.values.forEach { store -> LearnedWordExpirySweep.sweep(store, now, settings.learnedWordExpiryWindow) }
+        PendingLearnStore.sweepExpired(this, now)
         prefs.edit().putLong(SettingsStore.KEY_LEARNED_WORD_EXPIRY_LAST_SWEEP, now).apply()
     }
     
