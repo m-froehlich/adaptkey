@@ -395,4 +395,84 @@ class HorizontalLongPressPopupTest {
         )
         assertEquals(300f - 242f, HorizontalLongPressPopup.rowLeft(300f, List(10) { 44f }, placement.anchorIndex, 15f, 1000f))
     }
+    
+    // D-614: the selection hysteresis. Geometry as in the tests above: three equal 40px cells at
+    // rowLeft 240 - spans [240,280) idx0, [280,320) idx1, [320,360) idx2 - so the idx1/idx2 boundary
+    // sits at x=320 and a penetration is measured from there into the target cell's own span.
+    private val hystWidths = listOf(40f, 40f, 40f)
+    private val hystNone = HorizontalLongPressPopup.NO_CELL_SELECTED
+    
+    private fun resolveHysteresis(
+        pointerX: Float,
+        currentIndex: Int,
+        cameFromIndex: Int = hystNone,
+        anchorIndex: Int = 1,
+        enterPx: Float = 12f,
+        returnPx: Float = 6f
+    ): HorizontalLongPressPopup.PopupSelection {
+        return HorizontalLongPressPopup.resolveIndexWithHysteresis(
+            pointerX, 240f, hystWidths, currentIndex, cameFromIndex, anchorIndex, enterPx, returnPx
+        )
+    }
+    
+    @Test
+    fun `D-614 a smear not deeper than the threshold keeps the selected cell`() {
+        // 10px past the idx1/idx2 boundary is a smear (threshold 12): the selection stays on idx1,
+        // whatever the raw containment says.
+        assertEquals(HorizontalLongPressPopup.PopupSelection(1, hystNone), resolveHysteresis(330f, currentIndex = 1))
+        // Mirror side: 10px into idx0 past the idx0/idx1 boundary at 280 stays on idx1 as well.
+        assertEquals(HorizontalLongPressPopup.PopupSelection(1, hystNone), resolveHysteresis(270f, currentIndex = 1))
+    }
+    
+    @Test
+    fun `D-614 deeper than the threshold selects the neighbouring entry`() {
+        // 13px into idx2: past the threshold, and the departure cell becomes the cameFrom state.
+        assertEquals(HorizontalLongPressPopup.PopupSelection(2, 1), resolveHysteresis(333f, currentIndex = 1))
+        // 13px into idx0 from idx1: the same rule leftward.
+        assertEquals(HorizontalLongPressPopup.PopupSelection(0, 1), resolveHysteresis(267f, currentIndex = 1))
+    }
+    
+    @Test
+    fun `D-614 the way back to the cell just left needs only half the threshold`() {
+        // Selection sits on idx2, having come from idx1 (shared boundary at 320). A 5px retreat is not
+        // enough (return threshold 6) ...
+        assertEquals(HorizontalLongPressPopup.PopupSelection(2, 1), resolveHysteresis(317f, currentIndex = 2, cameFromIndex = 1))
+        // ... a 7px retreat flips back, and the state remembers where THAT came from.
+        assertEquals(HorizontalLongPressPopup.PopupSelection(1, 2), resolveHysteresis(313f, currentIndex = 2, cameFromIndex = 1))
+    }
+    
+    @Test
+    fun `D-614 a fast slide lands on the deepest genuinely reached cell`() {
+        // The finger rests 30px inside idx2: both hops (0->1 at 50px, 1->2 at 30px) clear the threshold.
+        assertEquals(HorizontalLongPressPopup.PopupSelection(2, 0), resolveHysteresis(350f, currentIndex = 0))
+        // The finger rests only 5px inside idx2: hop 0->1 clears (45px), hop 1->2 does not (5px <= 12),
+        // so the selection lands on idx1 instead of teleporting to the raw containment result.
+        assertEquals(HorizontalLongPressPopup.PopupSelection(1, 0), resolveHysteresis(325f, currentIndex = 0))
+    }
+    
+    @Test
+    fun `D-614 the no-cell sentinel stays until the finger genuinely enters a cell`() {
+        // D-520: while nothing is selected the hops start from the anchor cell (over the host key) -
+        // an 11px slide into idx2 keeps the sentinel (the release default stays in charge), a 13px
+        // slide resolves it, remembering the anchor as the departure cell.
+        assertEquals(HorizontalLongPressPopup.PopupSelection(hystNone, hystNone), resolveHysteresis(331f, currentIndex = hystNone))
+        assertEquals(HorizontalLongPressPopup.PopupSelection(2, 1), resolveHysteresis(333f, currentIndex = hystNone))
+    }
+    
+    @Test
+    fun `D-614 the finger inside the selected or anchor cell returns the state unchanged`() {
+        assertEquals(HorizontalLongPressPopup.PopupSelection(1, 0), resolveHysteresis(300f, currentIndex = 1, cameFromIndex = 0))
+        // Sentinel + finger still over the anchor cell: nothing resolved.
+        assertEquals(HorizontalLongPressPopup.PopupSelection(hystNone, hystNone), resolveHysteresis(300f, currentIndex = hystNone))
+    }
+    
+    @Test
+    fun `D-614 invalid thresholds are rejected`() {
+        assertThrows(IllegalArgumentException::class.java) {
+            HorizontalLongPressPopup.resolveIndexWithHysteresis(300f, 240f, hystWidths, 1, hystNone, 1, enterPx = -1f, returnPx = 0f)
+        }
+        assertThrows(IllegalArgumentException::class.java) {
+            HorizontalLongPressPopup.resolveIndexWithHysteresis(300f, 240f, hystWidths, 1, hystNone, 1, enterPx = 12f, returnPx = -1f)
+        }
+    }
 }

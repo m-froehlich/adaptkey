@@ -157,6 +157,8 @@
     <string name="c09_summary">Püsiv numbririda tähtede kohal (L-06).</string>
     <string name="d32_title">Pika vajutuse viivitus</string>
     <string name="d32_summary">Kui kaua klahvi all hoida, enne kui selle alternatiivid ilmuvad, ms (D-32).</string>
+    <string name="d614_alt_popup_hysteresis_title">Alt-popupi histerees</string>
+    <string name="d614_alt_popup_hysteresis_summary">Kui kaugele peab sõrm valitud elemendi servast libisema, et valida naaberelement, dp-des; tagasitee vajab ainult pooli (D-614).</string>
     <string name="double_tap_delay_title">Topeltpuudutuse viivitus</string>
     <string name="double_tap_delay_summary">Maksimaalne aeg kahe puudutuse vahel, et need loetaks topeltpuudutuseks, ms - Shifti suur-/väiketähe vahetus, tühistav Tagasilüke topeltpuudutus ja kleepuv Tagasilüke jagavad kõik seda akent.</string>
     <string name="d507_combined_key_title">Kombineeritud klahv (!?#/Emoji)</string>

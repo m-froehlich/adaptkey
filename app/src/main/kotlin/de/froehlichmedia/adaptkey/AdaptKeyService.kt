@@ -1619,6 +1619,8 @@ class AdaptKeyService : InputMethodService() {
             view.refreshSystemHapticLevel()
             // D-32: configurable long-press delay.
             view.longPressDelayMs = s.longPressDelayMs
+            // D-614: the alt-popup selection hysteresis (12 dp default; the way back is always half).
+            view.altPopupHysteresisDp = s.altPopupHysteresisDp
             // D-361: whether/how long a fast Backspace tap/hold biases resolution toward Backspace for
             // whichever key sits next to it - reuses the double-tap delay setting's own current value as
             // the window, per the user's own call, rather than a separately tuned duration.

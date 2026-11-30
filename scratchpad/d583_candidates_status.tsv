@@ -1,0 +1,161 @@
+word	action	floor	current	current_pos	lemma_plan	case_variants
+danke	ANHEBEN	15000	49	NOUN,VERB,OTHER		
+bitte	NEU	15000	-	-		Bitte
+hallo	NEU	10000	-	-		Hallo
+tschüss	NEU	10000	-	-		
+tschau	NEU	6000	-	-		
+ciao	NEU	6000	-	-		
+moin	NEU	6000	-	-		Moin
+servus	NEU	6000	-	-		
+hey	NEU	10000	-	-		Hey
+hi	NEU	10000	-	-		Hi
+tschö	NEU	2500	-	-		
+grüezi	NEU	1500	-	-		
+ade	NEU	1500	-	-		
+dankeschön	NEU	6000	-	-		
+bitteschön	NEU	2500	-	-		
+merci	NEU	2500	-	-		
+gerne	ANHEBEN	4000	511	OTHER		
+hallöchen	NEU	1500	-	-		
+okay	NEU	10000	-	-		
+ok	NEU	4000	-	-		OK
+super	NEU	4000	-	-		Super
+toll	NEU	2500	-	-		Toll
+cool	NEU	2500	-	-		Cool
+krass	NEU	2500	-	-		
+nice	NEU	2500	-	-		Nice
+sorry	ANHEBEN	2500	33	OTHER		
+wow	NEU	2500	-	-		
+mega	NEU	1500	-	-		Mega
+top	NEU	1500	-	-		Top
+haha	NEU	2500	-	-		
+hahaha	NEU	1500	-	-		
+hehe	NEU	1500	-	-		
+hihi	NEU	1500	-	-		
+lol	NEU	1500	-	-		Lol
+omg	NEU	1500	-	-		OMG
+hm	NEU	1500	-	-		HM
+hmm	NEU	1500	-	-		
+hmpf	NEU	1000	-	-		
+äh	NEU	1000	-	-		
+ähm	NEU	1500	-	-		
+öhm	NEU	1500	-	-		
+hä	NEU	1000	-	-		
+häh	NEU	1000	-	-		
+ah	ANHEBEN	1500	60	NOUN,OTHER		
+oh	NEU	1500	-	-		OH
+ach	NEU	1500	-	-		Ach
+och	ANHEBEN	1000	31	OTHER		
+ohje	NEU	1500	-	-		
+na	NEU	1500	-	-		Na
+naja	ANHEBEN	1500	900	OTHER		
+joa	ANHEBEN	1000	350	OTHER		
+jo	NEU	1000	-	-		Jo
+tja	ANHEBEN	1500	500	OTHER		
+nö	NEU	1500	-	-		NÖ
+ne	ANHEBEN	1500	253	OTHER		
+jein	ANHEBEN	1000	150	OTHER		
+ey	ANHEBEN	1000	21	NOUN,OTHER		
+yo	NEU	1000	-	-		Yo
+boah	NEU	1000	-	-		
+digga	NEU	1000	-	-		
+ich	ANHEBEN	15000	5153	OTHER		
+du	ANHEBEN	12000	2226	OTHER		
+wir	ANHEBEN	10000	2536	OTHER		
+mich	ANHEBEN	8000	888	OTHER		
+mir	ANHEBEN	8000	1162	OTHER		
+dich	ANHEBEN	8000	2275	OTHER		
+dir	OK	12713	12713	OTHER		
+uns	ANHEBEN	6000	1167	OTHER		
+euch	ANHEBEN	6000	219	OTHER		
+mal	NEU	8000	-	-		Mal
+halt	NEU	4000	-	-		Halt
+eben	ANHEBEN	4000	586	ADJECTIVE,OTHER		
+wohl	OK	3380	3380	OTHER		
+eigentlich	ANHEBEN	3000	1513	ADJECTIVE,OTHER		
+wirklich	ANHEBEN	4000	646	ADJECTIVE,OTHER		
+vielleicht	ANHEBEN	3000	964	OTHER		
+irgendwie	ANHEBEN	3000	73	OTHER		
+gestern	ANHEBEN	4000	49	OTHER		
+gleich	ANHEBEN	3000	2765	ADJECTIVE,PREPOSITION,OTHER		
+moment	NEU	4000	-	-		Moment
+genau	ANHEBEN	3000	2733	ADJECTIVE,OTHER		
+klar	ANHEBEN	3000	1300	ADJECTIVE,OTHER		
+echt	ANHEBEN	3000	118	ADJECTIVE,OTHER		
+bestimmt	OK	2995	2995	ADJECTIVE,OTHER		
+übrigens	ANHEBEN	2000	79	OTHER		
+ehrlich	NEU	2000	-	-		
+egal	ANHEBEN	2500	134	ADJECTIVE,OTHER		
+vlt	NEU	1500	-	-		VLT
+evtl	ANHEBEN	1500	126	OTHER		
+eig	NEU	1000	-	-		
+lg	NEU	1500	-	-		LG
+mfg	NEU	1500	-	-		
+hd	NEU	1000	-	-		HD
+hdl	NEU	1000	-	-		HDL
+ild	NEU	1000	-	-		
+ka	ANHEBEN	1000	109	NOUN,OTHER		
+kp	NEU	1000	-	-		KP
+kriegen	NEU	2500	-	-		Kriegen
+kriegst	ANHEBEN	1500	15	VERB		
+kriegt	ANHEBEN	1500	40	VERB		
+kriegte	ANHEBEN	1500	21	VERB	Krieg	
+gekriegt	ANHEBEN	1500	21	VERB	Krieg	
+checken	NEU	2500	-	-		
+checke	NEU	1000	-	-	checken	
+checkst	NEU	1000	-	-	checken	
+checkt	NEU	1000	-	-	checken	
+gecheckt	NEU	1000	-	-	checken	
+zocken	NEU	2500	-	-		
+zocke	NEU	1000	-	-	zocken	
+zockst	NEU	1000	-	-	zocken	
+zockt	NEU	1000	-	-	zocken	
+gezockt	NEU	1000	-	-	zocken	
+chillen	NEU	2000	-	-		
+chille	NEU	1000	-	-	chillen	
+chillst	NEU	1000	-	-	chillen	
+gechillt	NEU	1000	-	-	chillen	
+labern	NEU	2000	-	-		
+laber	NEU	1000	-	-	labern	
+laberst	NEU	1000	-	-	labern	
+labert	NEU	1000	-	-	labern	
+gelabert	NEU	1000	-	-	labern	
+googeln	NEU	2000	-	-		
+googel	NEU	1000	-	-	googeln	
+googelt	NEU	1000	-	-	googeln	
+gegoogelt	NEU	1000	-	-	googeln	
+simsen	NEU	1500	-	-		
+simst	NEU	1000	-	-	simsen	
+gesimst	NEU	1000	-	-	simsen	
+spammen	NEU	1500	-	-		
+spamme	NEU	1000	-	-	spammen	
+spammt	NEU	1000	-	-	spammen	
+gespammt	NEU	1000	-	-	spammen	
+chatten	NEU	2500	-	-		Chatten
+chatte	ANHEBEN	1000	1	VERB	chatten	
+chattest	ANHEBEN	1000	1	VERB	chatten	
+chattet	ANHEBEN	1000	1	VERB	chatten	
+gechattet	ANHEBEN	1000	1	VERB	chatten	
+posten	NEU	2000	-	-		Posten
+poste	NEU	1000	-	-	posten	Poste
+postet	ANHEBEN	1000	1	VERB	posten	
+gepostet	ANHEBEN	1000	1	VERB	posten	
+mailen	NEU	1500	-	-		
+mailst	NEU	1000	-	-	mailen	
+gemailt	NEU	1000	-	-	mailen	
+nix	ANHEBEN	2500	29	OTHER		
+deins	NEU	2500	-	-		
+meins	NEU	2500	-	-		Meins
+nich	ANHEBEN	1500	9	OTHER		
+geht's	NEU	15000	-	-		
+gibt's	NEU	12000	-	-		
+ist's	NEU	8000	-	-		
+mach's	NEU	6000	-	-		
+war's	NEU	5000	-	-		
+hat's	NEU	5000	-	-		
+kommt's	NEU	4000	-	-		
+gib's	NEU	3000	-	-		
+bleibt's	NEU	3000	-	-		
+sieh's	NEU	2000	-	-		
+läuft's	NEU	2000	-	-		
+tut's	NEU	1500	-	-		

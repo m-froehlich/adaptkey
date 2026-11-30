@@ -182,6 +182,8 @@
     <string name="c09_summary">Persistent digit row above the letters (L-06). When off, a swipe up for the extra row temporarily brings the digits back (D-554).</string>
     <string name="d32_title">Long-press delay</string>
     <string name="d32_summary">How long to hold a key before its alternatives pop up, in ms (D-32).</string>
+    <string name="d614_alt_popup_hysteresis_title">Alt-popup hysteresis</string>
+    <string name="d614_alt_popup_hysteresis_summary">How far the finger must slide past the selected alternative\'s edge before the neighbouring entry is selected, in dp; moving back needs half (D-614).</string>
     <string name="double_tap_delay_title">Double-tap delay</string>
     <string name="double_tap_delay_summary">Maximum time between two taps to count as a double-tap, in ms - Shift case-toggle, double-tap Backspace to revert, and sticky Backspace all share this window.</string>
     <string name="d507_combined_key_title">Combined key (!?#/Emoji)</string>

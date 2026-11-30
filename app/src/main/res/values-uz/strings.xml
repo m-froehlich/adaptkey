@@ -157,6 +157,8 @@
     <string name="c09_summary">Harflar ustidagi doimiy raqamlar qatori (L-06).</string>
     <string name="d32_title">Uzoq bosish kechikishi</string>
     <string name="d32_summary">Variantlari paydo bo‘lishidan oldin tugmani qancha ushlab turish, ms da (D-32).</string>
+    <string name="d614_alt_popup_hysteresis_title">Alt-popup gisterizi</string>
+    <string name="d614_alt_popup_hysteresis_summary">Barmoq tanlangan yozuv chetidan qancha surishi kerak, qo’shni yozuv tanlanishi uchun, dp da; qaytish uchun yarimi yetarli (D-614).</string>
     <string name="double_tap_delay_title">Ikkilangan bosish kechikishi</string>
     <string name="double_tap_delay_summary">Ikki bosish ikkilangan bosish hisoblanishi uchun ular orasidagi maksimal vaqt, ms da - Shift bilan registr almashtirish, bekor qilish uchun Backspace’ni ikki marta bosish va yopishqoq Backspace shu oynani baham ko‘radi.</string>
     <string name="d507_combined_key_title">Birlashtirilgan tugma (!?#/Emoji)</string>

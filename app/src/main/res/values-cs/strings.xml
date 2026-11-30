@@ -157,6 +157,8 @@
     <string name="c09_summary">Trvalá řada číslic nad písmeny (L-06).</string>
     <string name="d32_title">Zpoždění dlouhého stisku</string>
     <string name="d32_summary">Jak dlouho držet klávesu, než se objeví její alternativy, v ms (D-32).</string>
+    <string name="d614_alt_popup_hysteresis_title">Hystereze alternativní nabídky</string>
+    <string name="d614_alt_popup_hysteresis_summary">Jak dale musí prst sklouznout přes hranu vybrané položky, než se vybere sousední, v dp; pro návrat stačí polovina (D-614).</string>
     <string name="double_tap_delay_title">Zpoždění dvojitého klepnutí</string>
     <string name="double_tap_delay_summary">Nejdelší doba mezi dvěma klepnutími, aby se počítala jako dvojité, v ms - přepínání velikosti písmen Shiftem, dvojité klepnutí na Backspace pro vrácení a lepkavý Backspace sdílejí toto okno.</string>
     <string name="d507_combined_key_title">Kombinovaná klávesa (!?#/Emoji)</string>

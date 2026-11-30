@@ -157,6 +157,8 @@
     <string name="c09_summary">Állandó számjegysor a betűk fölött (L-06).</string>
     <string name="d32_title">Hosszú nyomás késleltetése</string>
     <string name="d32_summary">Meddig kell nyomva tartani egy billentyűt, mielőtt az alternatívái megjelennek, ms-ban (D-32).</string>
+    <string name="d614_alt_popup_hysteresis_title">Alt-popup hiszterézis</string>
+    <string name="d614_alt_popup_hysteresis_summary">Mennyit kell az ujjnak a kijelölt bejegyzés széle fölé csúsznia, míg a szomszédos kiválasztódik, dp-ben; a visszaút csak a felét igényli (D-614).</string>
     <string name="double_tap_delay_title">Dupla érintés késleltetése</string>
     <string name="double_tap_delay_summary">A két érintés közötti legnagyobb idő, hogy dupla érintésnek számítson, ms-ban - a Shift kis-/nagybetű-váltása, a visszavonó dupla Backspace-érintés és a ragadós Backspace mind ezt az ablakot használja.</string>
     <string name="d507_combined_key_title">Kombinált billentyű (!?#/Emoji)</string>

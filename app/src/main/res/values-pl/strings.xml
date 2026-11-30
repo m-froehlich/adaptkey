@@ -157,6 +157,8 @@
     <string name="c09_summary">Stały rząd cyfr nad literami (L-06).</string>
     <string name="d32_title">Opóźnienie długiego naciśnięcia</string>
     <string name="d32_summary">Jak długo trzymać klawisz, zanim pojawią się jego alternatywy, w ms (D-32).</string>
+    <string name="d614_alt_popup_hysteresis_title">Histereza popupu alternatyw</string>
+    <string name="d614_alt_popup_hysteresis_summary">O jaką odległość palec musi przesunąć za krawędź wybranego wpisu, aby zaznaczony został sąsiedni, w dp; powrót wymaga tylko połowy (D-614).</string>
     <string name="double_tap_delay_title">Opóźnienie podwójnego dotknięcia</string>
     <string name="double_tap_delay_summary">Maksymalny czas między dwoma dotknięciami, by liczyć się jako podwójne, w ms - przełączanie wielkości liter Shiftem, podwójne dotknięcie Backspace cofające i lepki Backspace dzielą to okno.</string>
     <string name="d507_combined_key_title">Klawisz kombinowany (!?#/Emoji)</string>

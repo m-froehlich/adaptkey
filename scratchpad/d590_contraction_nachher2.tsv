@@ -1,0 +1,12 @@
+D590C	typed='gehts'	want='geht's'	rank=2	top7=Gents:10.0 geht's:1.5 geht:0.4983 Betts:0.0074 Gehry:0.0026000000000000003 Getty:0.0018000000000000002
+D590C	typed='gibts'	want='gibt's'	rank=3	top7=Gifts:59.0 gibt:2.1834000000000002 gibt's:1.2 gib's:0.3 Giftstoffe:0.29969999999999997 Giftstoffen:0.08099999999999999 Gifte:0.0039000000000000003
+D590C	typed='ists'	want='ist's'	rank=2	top7=ist:16.918 ist's:0.8 STS:0.012100000000000001 IATA:0.006200000000000001 Jets:0.006 Ichs:0.0045000000000000005 its:0.0045000000000000005
+D590C	typed='wars'	want='war's'	rank=0	top7=wäre:27.1 warst:27.0 war:8.1209 Warschau:6.399 Warschauer:3.7422 Ware:2.63 Wars:1.6500000000000001
+D590C	typed='hats'	want='hat's'	rank=2	top7=hat:3.1433 hat's:0.5 Haus:0.4338 Hags:0.43 Hans:0.32080000000000003 GATS:0.3 haha:0.25
+D590C	typed='machs'	want='mach's'	rank=4	top7=Machs:3.0 machst:3.0 mache:1.97 mach's:0.6 Macht:0.4839 Mach:0.3 Sachs:0.0269
+D590C	typed='bleibts'	want='bleibt's'	rank=1	top7=bleibt's:0.3 bleibt:0.2099
+D590C	typed='siehs'	want='sieh's'	rank=5	top7=siehe:96.75 siehst:6.3 Siebs:3.6440000000000006 sieht:0.22590000000000002 sieh's:0.2 siebe:0.152 Siegs:0.1
+D590C	typed='läufts'	want='läuft's'	rank=1	top7=läuft's:0.2 läuft:0.055400000000000005 kaufte:0.0396 Laufes:0.00702 Laufs:0.00702 Lauchs:0.0015
+D590C	typed='tuts'	want='tut's'	rank=5	top7=Tutsi:15.899999999999999 Tutsis:1.71 Tutsin:1.71 Guts:0.25 tut's:0.15 gute:0.1495 Ruts:0.13
+D590C	typed='Gehts'	want='geht's'	rank=2	top7=Gents:10.0 geht's:1.5 geht:0.4983 Betts:0.0074 Gehry:0.0026000000000000003 Getty:0.0018000000000000002
+D590C	typed='Machs'	want='mach's'	rank=4	top7=Machs:3.0 machst:3.0 mache:1.97 mach's:0.6 Macht:0.4839 Mach:0.3 Sachs:0.0269

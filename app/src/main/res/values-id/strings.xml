@@ -157,6 +157,8 @@
     <string name="c09_summary">Baris angka permanen di atas huruf (L-06).</string>
     <string name="d32_title">Jeda tekan lama</string>
     <string name="d32_summary">Berapa lama menahan tombol sebelum alternatifnya muncul, dalam md (D-32).</string>
+    <string name="d614_alt_popup_hysteresis_title">Histeresis popup alternatif</string>
+    <string name="d614_alt_popup_hysteresis_summary">Seberapa jauh jari harus meluncur melewati tepi entri terpilih sebelum entri tetangga dipilih, dalam dp; kembali hanya butuh setengahnya (D-614).</string>
     <string name="double_tap_delay_title">Jeda ketuk ganda</string>
     <string name="double_tap_delay_summary">Waktu maksimum antara dua ketukan agar dihitung sebagai ketuk ganda, dalam md - pengalih huruf besar/kecil Shift, ketuk ganda Backspace untuk membatalkan, dan Backspace lengket semuanya berbagi jendela ini.</string>
     <string name="d507_combined_key_title">Tombol gabungan (!?#/Emoji)</string>

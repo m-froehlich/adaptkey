@@ -157,6 +157,8 @@
     <string name="c09_summary">Baris digit kekal di atas huruf (L-06).</string>
     <string name="d32_title">Kelewatan tekan lama</string>
     <string name="d32_summary">Berapa lama menahan kekunci sebelum alternatifnya muncul, dalam ms (D-32).</string>
+    <string name="d614_alt_popup_hysteresis_title">Histeresis popup alt</string>
+    <string name="d614_alt_popup_hysteresis_summary">Sejauh mana jari perlu meluncur melebihi tepi entri terpilih sebelum entri bersebelahan dipilih, dalam dp; berbalik hanya perlu separuh (D-614).</string>
     <string name="double_tap_delay_title">Kelewatan ketik dua kali</string>
     <string name="double_tap_delay_summary">Masa maksimum antara dua ketikan untuk dikira sebagai ketik dua kali, dalam ms - togol huruf besar/kecil Shift, ketik dua kali Backspace untuk membuat asal, dan Backspace melekit semuanya berkongsi tetingkap ini.</string>
     <string name="d507_combined_key_title">Kekunci gabungan (!?#/Emoji)</string>

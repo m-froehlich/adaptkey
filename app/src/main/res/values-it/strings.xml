@@ -157,6 +157,8 @@
     <string name="c09_summary">Riga di cifre permanente sopra le lettere (L-06).</string>
     <string name="d32_title">Ritardo della pressione lunga</string>
     <string name="d32_summary">Quanto tenere premuto un tasto prima che compaiano le sue alternative, in ms (D-32).</string>
+    <string name="d614_alt_popup_hysteresis_title">Isteresi del popup alternativo</string>
+    <string name="d614_alt_popup_hysteresis_summary">Quanto deve scivolare il dito oltre il bordo della voce selezionata prima che venga scelta quella vicina, in dp; il ritorno richiede solo metà (D-614).</string>
     <string name="double_tap_delay_title">Ritardo del doppio tocco</string>
     <string name="double_tap_delay_summary">Tempo massimo tra due tocchi per contare come doppio tocco, in ms - il cambio di maiuscola con Maiusc, il doppio tocco su Backspace per annullare e il Backspace adesivo condividono tutti questa finestra.</string>
     <string name="d507_combined_key_title">Tasto combinato (!?#/Emoji)</string>

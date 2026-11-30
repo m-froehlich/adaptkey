@@ -157,6 +157,8 @@
     <string name="c09_summary">Nuolatinė skaitmenų eilutė virš raidžių (L-06).</string>
     <string name="d32_title">Ilgo paspaudimo delsa</string>
     <string name="d32_summary">Kiek laiko laikyti klavišą, kol pasirodys jo alternatyvos, ms (D-32).</string>
+    <string name="d614_alt_popup_hysteresis_title">Alt-iškylančiojo lango histerezė</string>
+    <string name="d614_alt_popup_hysteresis_summary">Kiek pirštas turi nuslysti už pasirinkto įrašo krašto, kad būtų pasirinktas kaimyninis įrašas, dp; grįžti reikia tik pusės (D-614).</string>
     <string name="double_tap_delay_title">Dvigubo palietimo delsa</string>
     <string name="double_tap_delay_summary">Didžiausias laikas tarp dviejų palietimų, kad jie būtų laikomi dvigubu palietimu, ms - Shift registro perjungimas, dvigubas palietimas Backspace atšaukimui ir lipnus Backspace visi dalijasi šiuo langu.</string>
     <string name="d507_combined_key_title">Kombinuotas klavišas (!?#/Emoji)</string>

@@ -157,6 +157,8 @@
     <string name="c09_summary">Pastāvīga ciparu rinda virs burtiem (L-06).</string>
     <string name="d32_title">Ilgās nospiešanas aizkave</string>
     <string name="d32_summary">Cik ilgi turēt taustiņu, līdz parādās tā alternatīvas, ms (D-32).</string>
+    <string name="d614_alt_popup_hysteresis_title">Alt-popup histēze</string>
+    <string name="d614_alt_popup_hysteresis_summary">Cik tālu pirkstam jānoslīd pāri atlasītā ieraksta malai, lai tiktu atlasīts blakus ieraksts, dp; atgriešanai pietiek ar pusi (D-614).</string>
     <string name="double_tap_delay_title">Dubultpieskāriena aizkave</string>
     <string name="double_tap_delay_summary">Maksimālais laiks starp diviem pieskārieniem, lai tie skaitītos par dubultpieskārienu, ms - Shift reģistra pārslēgšana, dubultpieskāriens Atpakaļdzēsei atsaukšanai un lipīgā Atpakaļdzēse visi koplieto šo logu.</string>
     <string name="d507_combined_key_title">Apvienotais taustiņš (!?#/Emoji)</string>

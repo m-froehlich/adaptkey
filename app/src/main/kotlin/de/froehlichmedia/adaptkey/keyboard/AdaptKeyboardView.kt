@@ -870,6 +870,17 @@ class AdaptKeyboardView @JvmOverloads constructor(
     var longPressDelayMs: Long = (ViewConfiguration.getLongPressTimeout() * 0.8f).toLong()
     
     /**
+     * D-614: the alt-popup selection hysteresis, in dp - how far the finger must penetrate past the
+     * shared boundary of the currently selected popup cell before the neighbouring entry is selected;
+     * the way back to the cell just left always needs half of it. Set from the settings; defaults to
+     * 12 dp (comfortably above the ~8 dp system touch slop the D-198 gate already demands, well below
+     * a deliberate neighbour-bound slide of the ~40 dp-minimal cells). The literal mirrors the shipped
+     * default AdaptSettings.DEFAULT_ALT_POPUP_HYSTERESIS_DP - this view deliberately does not import
+     * the settings layer (the service pushes every value in), so the pairing stays a documented one.
+     */
+    var altPopupHysteresisDp: Int = 12
+    
+    /**
      * D-361: whether a Backspace tap/repeat tick temporarily biases [resolveKey] toward Backspace itself
      * for any key geometrically adjacent to it - set from the settings (default on).
      */
@@ -1154,10 +1165,16 @@ class AdaptKeyboardView @JvmOverloads constructor(
      * D-520: the alternating popup's "no cell selected" sentinel - the popup opened but the finger
      * never slid to a cell, so a release commits the key's own release default ([Key.defaultCornerHint],
      * the corner currency drawn on the key, deliberately absent from this popup's cells). Once the
-     * finger moves, [updatePopupSelection] resolves a real cell index from the pointer x, exactly like
-     * every other popup's selection, and that cell commits.
+     * finger moves, [updatePopupSelection] resolves a real cell index from the pointer x through the
+     * D-614 hysteresis, exactly like every other popup's selection, and that cell commits. The same
+     * value doubles as [popupCameFromIndex]'s "no known departure cell" state.
      */
-    private val POPUP_NO_CELL_SELECTED = -1
+    private val POPUP_NO_CELL_SELECTED = HorizontalLongPressPopup.NO_CELL_SELECTED
+    // D-614: the selection's hysteresis state - the cell the current selection came from (the way back
+    // to it is discounted to the half threshold), and the anchor cell the hops start from while the
+    // D-520 sentinel above still holds (the cell over the host key, set in openPopup()).
+    private var popupCameFromIndex = POPUP_NO_CELL_SELECTED
+    private var popupAnchorIndex = 0
     private var popupRowLeft = 0f
     private var popupRowTop = 0f
     // D-144: the floor every cell width is coerced to, and the horizontal padding added around a cell's own
@@ -2635,6 +2652,10 @@ class AdaptKeyboardView @JvmOverloads constructor(
             popupAlternatives = placement.row
             popupCellWidths = displayWidths
             popupSelectedIndex = POPUP_NO_CELL_SELECTED
+            // D-614: the first selection must survive a sub-threshold smear - the D-520 sentinel stays
+            // until the finger genuinely enters a cell, measured from the anchor over the host key.
+            popupCameFromIndex = POPUP_NO_CELL_SELECTED
+            popupAnchorIndex = placement.anchorIndex
             popupKey = key
             invalidate()
             return
@@ -2653,6 +2674,9 @@ class AdaptKeyboardView @JvmOverloads constructor(
             popupAlternatives = placement.alternatives
             popupCellWidths = placement.cellWidths
             popupSelectedIndex = placement.preSelectedIndex
+            // D-614: a fresh popup starts with no departure cell - the first move pays the full threshold.
+            popupCameFromIndex = POPUP_NO_CELL_SELECTED
+            popupAnchorIndex = placement.preSelectedIndex
             popupKey = key
             invalidate()
             return
@@ -2697,6 +2721,9 @@ class AdaptKeyboardView @JvmOverloads constructor(
         popupAlternatives = finalAlternatives
         popupCellWidths = finalCellWidths
         popupSelectedIndex = preSelected
+        // D-614: a fresh popup starts with no departure cell - the first move pays the full threshold.
+        popupCameFromIndex = POPUP_NO_CELL_SELECTED
+        popupAnchorIndex = preSelected
         popupKey = key
         invalidate()
     }
@@ -2736,9 +2763,24 @@ class AdaptKeyboardView @JvmOverloads constructor(
         if (popupKey == null || popupAlternatives.isEmpty()) {
             return
         }
-        val next = HorizontalLongPressPopup.selectedIndex(pointerX, popupRowLeft, popupCellWidths)
-        if (next != popupSelectedIndex) {
-            popupSelectedIndex = next
+        // D-614: the raw containment result only wins once the finger has penetrated deeper than the
+        // configured hysteresis past the shared cell boundary - the light smear of a held long-press
+        // keeps the release default selected, while the way back to the cell just left is discounted
+        // to half the threshold so backtracking stays forgiving without flip-flopping at the boundary.
+        val enterPx = dp(altPopupHysteresisDp.coerceAtLeast(0).toFloat())
+        val next = HorizontalLongPressPopup.resolveIndexWithHysteresis(
+            pointerX = pointerX,
+            rowLeft = popupRowLeft,
+            cellWidths = popupCellWidths,
+            currentIndex = popupSelectedIndex,
+            cameFromIndex = popupCameFromIndex,
+            anchorIndex = popupAnchorIndex,
+            enterPx = enterPx,
+            returnPx = enterPx / 2f
+        )
+        if (next.index != popupSelectedIndex) {
+            popupSelectedIndex = next.index
+            popupCameFromIndex = next.cameFromIndex
             invalidate()
         }
     }
@@ -2772,6 +2814,8 @@ class AdaptKeyboardView @JvmOverloads constructor(
             popupKey = null
             popupAlternatives = emptyList()
             popupCellWidths = emptyList()
+            // D-614: the hysteresis state dies with the popup (openPopup() re-seeds it anyway).
+            popupCameFromIndex = POPUP_NO_CELL_SELECTED
             invalidate()
         }
     }

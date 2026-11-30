@@ -90,6 +90,123 @@ object HorizontalLongPressPopup {
     }
     
     /**
+     * D-614: the "no cell selected" sentinel, shared by [PopupSelection.index] and
+     * [PopupSelection.cameFromIndex] - the view's own D-520 alternating-popup sentinel (its popup
+     * opened but the finger never reached a cell) and "no known departure cell" mean the same
+     * nothing-yet state.
+     */
+    const val NO_CELL_SELECTED = -1
+    
+    /**
+     * D-614: the popup selection's hysteresis state - [index] is the selected cell (or
+     * [NO_CELL_SELECTED]), [cameFromIndex] the cell that selection came from (or [NO_CELL_SELECTED]
+     * while nothing has been selected yet). The way back to [cameFromIndex] is discounted (the
+     * return threshold), every other move pays the full entry threshold.
+     */
+    data class PopupSelection(val index: Int, val cameFromIndex: Int) {
+        companion object {
+            
+            /** D-614: nothing selected yet, no known departure cell. */
+            val NONE = PopupSelection(NO_CELL_SELECTED, NO_CELL_SELECTED)
+        }
+    }
+    
+    /**
+     * D-614: [selectedIndex] with the user-configurable alt-popup selection hysteresis applied. The raw
+     * containment result only wins once the finger has penetrated deeper than [enterPx] past the shared
+     * boundary of the currently selected cell (measured into the neighbouring cell's own span) - so the
+     * light smear of a held long-press never drags the selection off the release default, while a small
+     * but deliberate move still reaches the neighbour comfortably (12 dp default: comfortably above the
+     * system touch slop the D-198 gate already requires, well below a real neighbour-bound trip). Once
+     * the selection HAS moved, the way back to [cameFromIndex] - the cell just left - needs only
+     * [returnPx] (the caller passes half of enterPx), so backtracking out of a wrong cell stays
+     * forgiving without ever flip-flopping at the boundary. Every other new cell pays the full
+     * [enterPx] again.
+     *
+     * A fast slide that has already swept past several cells is resolved hop by hop from
+     * [currentIndex] toward the raw result, each hop gated by its own boundary's penetration, so the
+     * selection lands on the deepest cell the finger genuinely reached rather than teleporting. While
+     * nothing is selected yet ([currentIndex] == [NO_CELL_SELECTED], the D-520 alternating popup's
+     * opening state) the hops start from [anchorIndex] instead - the cell over the host key - so the
+     * first selection too demands a genuine [enterPx] penetration and the straight release still
+     * commits the key's own default.
+     *
+     * @param pointerX the current pointer x (view pixels)
+     * @param rowLeft the x of the row's left edge (from [rowLeft])
+     * @param cellWidths each cell's own width, left to right; must be non-empty, every width > 0
+     * @param currentIndex the hysteresis state's selected cell ([NO_CELL_SELECTED] while none)
+     * @param cameFromIndex the cell [currentIndex] came from, when any ([NO_CELL_SELECTED] while none)
+     * @param anchorIndex the cell the hops start from while [currentIndex] is [NO_CELL_SELECTED]
+     *   (the D-520 anchor / the pre-selected cell); clamped into range
+     * @param enterPx the full penetration (px) demanded past a shared boundary to enter a new cell
+     * @param returnPx the discounted penetration demanded to move back into [cameFromIndex]
+     * @return the resolved [PopupSelection]; unchanged from the input when no threshold is exceeded
+     * @throws IllegalArgumentException when [cellWidths] is empty, any width is not positive, or a
+     *   threshold is negative
+     */
+    fun resolveIndexWithHysteresis(
+        pointerX: Float,
+        rowLeft: Float,
+        cellWidths: List<Float>,
+        currentIndex: Int,
+        cameFromIndex: Int,
+        anchorIndex: Int,
+        enterPx: Float,
+        returnPx: Float
+    ): PopupSelection {
+        require(cellWidths.isNotEmpty()) { "cellWidths must not be empty" }
+        require(cellWidths.all { it > 0f }) { "every cell width must be > 0" }
+        require(enterPx >= 0f) { "enterPx must not be negative" }
+        require(returnPx >= 0f) { "returnPx must not be negative" }
+        val raw = selectedIndex(pointerX, rowLeft, cellWidths)
+        // Defensively in range: a corrupt state must never walk the loop out of the row's own bounds.
+        val current = currentIndex.coerceIn(NO_CELL_SELECTED, cellWidths.size - 1)
+        if (raw == current) {
+            return PopupSelection(current, cameFromIndex)
+        }
+        // D-520: while nothing is selected yet the hops start from the anchor cell - the finger's own
+        // resting cell over the host key - so the sentinel survives a sub-threshold smear.
+        val origin = if (current == NO_CELL_SELECTED) {
+            anchorIndex.coerceIn(0, cellWidths.size - 1)
+        } else {
+            current
+        }
+        if (raw == origin) {
+            return PopupSelection(current, cameFromIndex)
+        }
+        val direction = if (raw > origin) 1 else -1
+        var walked = origin
+        while (walked != raw) {
+            val target = walked + direction
+            val threshold = if (target == cameFromIndex) returnPx else enterPx
+            val penetration = if (direction > 0) {
+                pointerX - cellLeftEdge(target, rowLeft, cellWidths)
+            } else {
+                cellRightEdge(target, rowLeft, cellWidths) - pointerX
+            }
+            if (penetration > threshold) {
+                walked = target
+            } else {
+                break
+            }
+        }
+        if (walked == origin) {
+            return PopupSelection(current, cameFromIndex)
+        }
+        return PopupSelection(walked, origin)
+    }
+    
+    /** D-614: the left edge of cell [index], measured from [rowLeft] across the preceding widths. */
+    private fun cellLeftEdge(index: Int, rowLeft: Float, cellWidths: List<Float>): Float {
+        return rowLeft + cellWidths.take(index).sum()
+    }
+    
+    /** D-614: the right edge of cell [index] (exclusive), per its own width. */
+    private fun cellRightEdge(index: Int, rowLeft: Float, cellWidths: List<Float>): Float {
+        return cellLeftEdge(index, rowLeft, cellWidths) + cellWidths[index]
+    }
+    
+    /**
      * Whether centring [cellWidths] over [keyCenterX] (with [preSelectedIndex] as the pre-selected cell)
      * would need [rowLeft] to clamp the row leftward - i.e. the popup has no room to grow rightward
      * from the key's own position, exactly the geometry a key near a row's right edge runs into.

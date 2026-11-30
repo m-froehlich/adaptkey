@@ -77,6 +77,15 @@ class SettingsMapperTest {
     }
     
     @Test
+    fun `D-614 altPopupHysteresisDp defaults to 12 and clamps into 4-24`() {
+        assertEquals(AdaptSettings.DEFAULT_ALT_POPUP_HYSTERESIS_DP, SettingsMapper.toAdaptSettings(RawSettings()).altPopupHysteresisDp)
+        assertEquals(AdaptSettings.DEFAULT_ALT_POPUP_HYSTERESIS_DP, AdaptSettings().altPopupHysteresisDp)
+        assertEquals(SettingsMapper.MIN_ALT_POPUP_HYSTERESIS_DP, SettingsMapper.toAdaptSettings(RawSettings(altPopupHysteresisDp = 1)).altPopupHysteresisDp)
+        assertEquals(SettingsMapper.MAX_ALT_POPUP_HYSTERESIS_DP, SettingsMapper.toAdaptSettings(RawSettings(altPopupHysteresisDp = 99)).altPopupHysteresisDp)
+        assertEquals(18, SettingsMapper.toAdaptSettings(RawSettings(altPopupHysteresisDp = 18)).altPopupHysteresisDp)
+    }
+    
+    @Test
     fun `maxSuggestions is clamped into the recommended range`() {
         assertEquals(SettingsMapper.MIN_MAX_SUGGESTIONS, SettingsMapper.toSuggestionConfig(RawSettings(maxSuggestions = 0)).maxSuggestions)
         assertEquals(SettingsMapper.MAX_MAX_SUGGESTIONS, SettingsMapper.toSuggestionConfig(RawSettings(maxSuggestions = 99)).maxSuggestions)

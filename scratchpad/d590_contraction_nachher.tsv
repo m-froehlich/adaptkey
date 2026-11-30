@@ -1,0 +1,12 @@
+D590C	typed='gehts'	want='geht's'	rank=2	top5=Gents geht's geht Betts Gehry
+D590C	typed='gibts'	want='gibt's'	rank=3	top5=Gifts gibt gibt's gib's Giftstoffe
+D590C	typed='ists'	want='ist's'	rank=2	top5=ist ist's STS IATA Jets
+D590C	typed='wars'	want='war's'	rank=0	top5=wäre warst war Warschau Warschauer
+D590C	typed='hats'	want='hat's'	rank=2	top5=hat hat's Haus Hags Hans
+D590C	typed='machs'	want='mach's'	rank=4	top5=Machs machst mache mach's Macht
+D590C	typed='bleibts'	want='bleibt's'	rank=1	top5=bleibt's bleibt
+D590C	typed='siehs'	want='sieh's'	rank=5	top5=siehe siehst Siebs sieht sieh's
+D590C	typed='läufts'	want='läuft's'	rank=1	top5=läuft's läuft kaufte Laufes Laufs
+D590C	typed='tuts'	want='tut's'	rank=5	top5=Tutsi Tutsis Tutsin Guts tut's
+D590C	typed='Gehts'	want='geht's'	rank=2	top5=Gents geht's geht Betts Gehry
+D590C	typed='Machs'	want='mach's'	rank=4	top5=Machs machst mache mach's Macht

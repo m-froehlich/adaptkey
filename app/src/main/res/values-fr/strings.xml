@@ -157,6 +157,8 @@
     <string name="c09_summary">Rangée de chiffres permanente au-dessus des lettres (L-06).</string>
     <string name="d32_title">Délai d\'appui long</string>
     <string name="d32_summary">Durée de maintien d\'une touche avant l\'apparition de ses alternatives, en ms (D-32).</string>
+    <string name="d614_alt_popup_hysteresis_title">Histérésis du pop-up alternatif</string>
+    <string name="d614_alt_popup_hysteresis_summary">Distance dont le doigt doit glisser au-delà du bord de l\'alternative sélectionnée avant que la voisine ne soit choisie, en dp ; le retour n\'exige que la moitié (D-614).</string>
     <string name="double_tap_delay_title">Délai de double appui</string>
     <string name="double_tap_delay_summary">Durée maximale entre deux appuis pour compter comme un double appui, en ms - la bascule de casse avec Maj, le double appui sur Retour arrière pour annuler et le Retour arrière collant partagent tous cette fenêtre.</string>
     <string name="d507_combined_key_title">Touche combinée (!?#/Emoji)</string>

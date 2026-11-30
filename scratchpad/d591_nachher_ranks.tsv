@@ -1,0 +1,28 @@
+D591	typed='gonn'	want='gonna'	rownk=1	top3=[gonna, Bonn, Gong]	silent=null
+D591	typed='gonna'	want='gonna'	rownk=1	top3=[gonna, Donna, gongs]	silent=null
+D591	typed='wann'	want='Wanna'	rownk=1	top3=[Wanna, want, Ann]	silent=Wanna
+D591	typed='wanna'	want='Wanna'	rownk=1	top3=[Wanna, Panna]	silent=null
+D591	typed='ok'	want='OK'	rownk=1	top3=[OK, okay, OKs]	silent=null
+D591	typed='okay'	want='okay'	rownk=1	top3=[okay, okays, okayed]	silent=null
+D591	typed='reall'	want='really'	rownk=1	top3=[really, reallies, reallied]	silent=null
+D591	typed='really'	want='really'	rownk=1	top3=[really, reallying, rally]	silent=null
+D591	typed='btw'	want='btw'	rownk=1	top3=[btw, BTS, bow]	silent=null
+D591	typed='idk'	want='idk'	rownk=1	top3=[idk, id, JDK]	silent=null
+D591	typed='fyi'	want='fyi'	rownk=1	top3=[fyi, FBI, Fi]	silent=null
+D591	typed='tbh'	want='tbh'	rownk=1	top3=[tbh, th, thy]	silent=null
+D591	typed='omg'	want='omg'	rownk=1	top3=[omg, IMG, OMB]	silent=null
+D591	typed='haha'	want='haha'	rownk=1	top3=[haha, Hana, Maya]	silent=null
+D591	typed='nope'	want='nope'	rownk=1	top3=[nope, hope, Pope]	silent=null
+D591	typed='dunno'	want='dunno'	rownk=1	top3=[dunno, Sunni]	silent=null
+D591	typed='c'mon'	want='c'mon'	rownk=1	top3=[c'mon]	silent=null
+D591	typed='asap'	want='asap'	rownk=1	top3=[asap, swap, SAP]	silent=null
+D591	typed='yall'	want='y'all'	rownk=5	top3=[Hall, tall, all]	silent=Hall
+D591	typed='thx'	want='THX'	rownk=1	top3=[THX, the, th]	silent=null
+D591	typed='pls'	want='PLs'	rownk=1	top3=[PLs, PLSS, ols]	silent=null
+D591	typed='imo'	want='IMO'	rownk=1	top3=[IMO, IMOs, im]	silent=null
+D591	typed='brb'	want='BRB'	rownk=1	top3=[BRB, BRBs, BDB]	silent=null
+D591	typed='ngl'	want='NGL'	rownk=1	top3=[NGL, NGLs, NFL]	silent=null
+D591	typed='yeah'	want='Yeah'	rownk=1	top3=[Yeah, year, team]	silent=null
+D591	typed='gotta'	want='Gotta'	rownk=1	top3=[Gotta, Lotta, Cotta]	silent=null
+D591	typed='kinda'	want='Kinda'	rownk=1	top3=[Kinda, kinds, kind]	silent=null
+D591	typed='realy'	want='really'	rownk=2	top3=[Realty, really, realgar]	silent=really

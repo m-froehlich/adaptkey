@@ -65,6 +65,10 @@ object SettingsStore {
     const val KEY_KEY_SOUND = "d05_key_sound"
     const val KEY_KEY_HAPTICS = "d06_key_haptics"
     const val KEY_LONGPRESS_DELAY = "d32_longpress_delay_ms"
+    // D-614: the alt-popup selection hysteresis (in dp) - how far the finger must slide past the
+    // selected popup cell's edge before the neighbouring alternative is selected; the way back is
+    // always half of it, hard-wired (never a second setting).
+    const val KEY_ALT_POPUP_HYSTERESIS_DP = "d614_alt_popup_hysteresis_dp"
     const val KEY_DOUBLE_TAP_DELAY = "double_tap_delay_ms"
     const val KEY_CAPS_LOCK_HAPTICS = "caps_lock_haptics_enabled"
     const val KEY_SPACE_BELOW_NUMBER_ROW = "d55_space_below_number_row"
@@ -163,6 +167,9 @@ object SettingsStore {
     /** Default stored integer for the long-press delay slider (D-32, 320 ms). */
     const val DEF_LONGPRESS_DELAY = 320
     
+    /** Default stored integer for the D-614 alt-popup hysteresis slider (12 dp). */
+    const val DEF_ALT_POPUP_HYSTERESIS_DP = AdaptSettings.DEFAULT_ALT_POPUP_HYSTERESIS_DP
+    
     /** Default stored integer for the double-tap delay slider (the generic G-05/D-348/D-361 window, 400 ms). */
     const val DEF_DOUBLE_TAP_DELAY = 400
     
@@ -258,6 +265,7 @@ object SettingsStore {
             keySoundEnabled = p.getBoolean(KEY_KEY_SOUND, false),
             keyHapticsEnabled = p.getBoolean(KEY_KEY_HAPTICS, false),
             longPressDelayMs = p.getInt(KEY_LONGPRESS_DELAY, DEF_LONGPRESS_DELAY).toLong(),
+            altPopupHysteresisDp = p.getInt(KEY_ALT_POPUP_HYSTERESIS_DP, DEF_ALT_POPUP_HYSTERESIS_DP),
             doubleTapDelayMs = p.getInt(KEY_DOUBLE_TAP_DELAY, DEF_DOUBLE_TAP_DELAY).toLong(),
             capsLockHapticsEnabled = p.getBoolean(KEY_CAPS_LOCK_HAPTICS, DEF_CAPS_LOCK_HAPTICS),
             extraSpaceBelowNumberRowDp = p.getInt(KEY_SPACE_BELOW_NUMBER_ROW, DEF_EXTRA_SPACING),
@@ -473,6 +481,7 @@ object SettingsStore {
         KEY_SHIFT_GRACE,
         KEY_LLM_THRESHOLD,
         KEY_LONGPRESS_DELAY,
+        KEY_ALT_POPUP_HYSTERESIS_DP,
         KEY_DOUBLE_TAP_DELAY,
         KEY_BACKSPACE_STICKY_ENABLED,
         KEY_TOUCH_LEARNING_ENABLED,

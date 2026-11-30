@@ -157,6 +157,8 @@
     <string name="c09_summary">Safu ya kudumu ya tarakimu juu ya herufi (L-06).</string>
     <string name="d32_title">Ucheleweshaji wa kubonyeza kwa muda mrefu</string>
     <string name="d32_summary">Muda wa kushikilia kitufe kabla chaguo zake hazijatokea, kwa ms (D-32).</string>
+    <string name="d614_alt_popup_hysteresis_title">Histeresia ya alt-popup</string>
+    <string name="d614_alt_popup_hysteresis_summary">Ni umbali gani kidole kinapaswa kusonga zaidi ya ukingo wa chaguo lililochaguliwa kabla ya jirani kuchaguliwa, kwa dp; kurudi kunahitaji nusu tu (D-614).</string>
     <string name="double_tap_delay_title">Ucheleweshaji wa mguso maradufu</string>
     <string name="double_tap_delay_summary">Muda wa juu kati ya miguso miwili ili ihesabiwe kama mguso maradufu, kwa ms - kubadilisha ukubwa wa herufi kwa Shift, kugusa Backspace mara mbili kutengua, na Backspace inayogandana zote hushiriki dirisha hili.</string>
     <string name="d507_combined_key_title">Kitufe cha pamoja (!?#/Emoji)</string>

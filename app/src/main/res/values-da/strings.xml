@@ -157,6 +157,8 @@
     <string name="c09_summary">Fast cifferrække over bogstaverne (L-06).</string>
     <string name="d32_title">Forsinkelse for langt tryk</string>
     <string name="d32_summary">Hvor længe en tast holdes nede, før dens alternativer dukker op, i ms (D-32).</string>
+    <string name="d614_alt_popup_hysteresis_title">Alt-popup-hysterese</string>
+    <string name="d614_alt_popup_hysteresis_summary">Hvor langt fingeren skal glide forbi det valgte alternativs kant, før nabopunktet vælges, i dp; tilbage kræver kun halvdelen (D-614).</string>
     <string name="double_tap_delay_title">Dobbelttryksforsinkelse</string>
     <string name="double_tap_delay_summary">Maksimal tid mellem to tryk for at tælle som dobbelttryk, i ms - skift af store/små bogstaver med Skift, dobbelttryk på Tilbage for at fortryde og klæbende Tilbage deler alle dette vindue.</string>
     <string name="d507_combined_key_title">Kombineret tast (!?#/Emoji)</string>

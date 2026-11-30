@@ -179,6 +179,9 @@ import de.froehlichmedia.adaptkey.suggestion.SuggestionConfig
  *           [KeyProportions.fundedBottomRow], never from the space bar). At runtime the key is
  *           additionally hidden while C-27 puts the emoji mode in the combined key's own slot - the
  *           service resolves that; this stored value stays as-is.
+ * @property altPopupHysteresisDp D-614: the alt-popup selection hysteresis in dp (4-24, default 12) -
+ *           how far the finger must penetrate past the selected popup cell's shared boundary before
+ *           the neighbouring entry is selected; the way back to the cell just left always needs half.
  */
 data class AdaptSettings(
     val keyProportions: KeyProportions = KeyProportions.DEFAULT,
@@ -221,10 +224,20 @@ data class AdaptSettings(
     val backspaceRepeatInitialDelayMs: Long = DEFAULT_BACKSPACE_REPEAT_INITIAL_DELAY_MS,
     val bottomInsetMode: BottomInsetMode = BottomInsetMode.DEFAULT,
     val showApostropheKey: Boolean = false, // D-515: the apostrophe key on non-English layouts (default off)
-    val showBottomRowEmojiKey: Boolean = true // D-555: the dedicated bottom-row emoji key (default on)
+    val showBottomRowEmojiKey: Boolean = true, // D-555: the dedicated bottom-row emoji key (default on)
+    val altPopupHysteresisDp: Int = DEFAULT_ALT_POPUP_HYSTERESIS_DP // D-614: the alt-popup smear hysteresis
 ) {
     
     companion object {
+        
+        /**
+         * Default D-614 alt-popup selection hysteresis, in dp - how far the finger must slide past the
+         * selected popup cell's edge before the neighbouring alternative is selected (the way back to
+         * the cell just left always needs half of it). 12 dp sits comfortably above the ~8 dp system
+         * touch slop the D-198 gate already demands, while a deliberate neighbour-bound move still
+         * lands well within the ~40 dp-minimal popup cells.
+         */
+        const val DEFAULT_ALT_POPUP_HYSTERESIS_DP = 12
         
         /** Default shift grace window (C-07, 300 ms per §10). */
         const val DEFAULT_SHIFT_GRACE_WINDOW_MS = 300L

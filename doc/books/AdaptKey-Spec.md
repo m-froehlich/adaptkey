@@ -298,6 +298,20 @@ active language's own default; it is not user-configurable (D-301: a former per-
 incorrectly with the per-language default above, silently reintroducing cross-language hint bleed the moment
 any single symbol was customised, so the override layer was removed entirely rather than fixed).
 
+**D-614 addendum - the alt-popup selection hysteresis (user request, 2026-11-30).** Within an open multi-entry
+popup the selection itself becomes hysteretic, on top of the smear tolerances above: the finger must penetrate
+deeper than a configurable threshold past the selected cell's shared boundary (measured into the neighbour's
+own span, not as total travel from the touch-down point) before the neighbouring entry is selected - the light
+smear of a held long-press keeps the release default selected, while a small but deliberate move still reaches
+the neighbour. The way back to the cell just left always needs only half the threshold (hard-wired 2:1,
+deliberately never a second setting), and a fast sweep across several cells resolves hop by hop, each hop gated
+by its own boundary, so the selection lands on the deepest cell the finger genuinely reached. Slider
+`d614_alt_popup_hysteresis_dp`, 4-24 dp, default **12** (comfortably above the ~8 dp system touch slop the
+D-198 gate already demands, well below a deliberate neighbour-bound slide of the ~40 dp-minimal cells); the
+D-520 alternating popup's no-cell sentinel resolves only past the same threshold measured from its anchor
+cell, so a straight release still commits the corner default. Single-entry popups need no guard - with no
+neighbour there is nothing to mis-select.
+
 **D-512/D-513 addendum - the reform's letters page, and the base+delta union merge.** The letters page's
 corner assignment is the reform's §3 base map, explicit per key: `d` carries `°` as its left corner with `$`
 as the new release default (° was), `n` carries `(` left with the universally-added `ñ` right (the plus that

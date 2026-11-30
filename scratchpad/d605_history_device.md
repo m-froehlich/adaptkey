@@ -1,0 +1,2 @@
+
+Device-confirmed (2026-11-30, the user's cycle on 1.4.13/649): "Passt perfekt auf dem Gerät." The round's surface read clean on the device - f's star as the long-press release default with the f-hook reachable on slide-left, c's direct-commit plus (the lone left corner), g's minus and v's slash, the vacated y/z/w slots without a long-press, and the 25 bumped overlay packs arriving as ordinary updates; no irritant reported, nothing re-opened. D-605 is device-confirmed. The hosted pack push rides the user's own git push.

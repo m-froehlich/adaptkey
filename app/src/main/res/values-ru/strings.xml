@@ -157,6 +157,8 @@
     <string name="c09_summary">Постоянный ряд цифр над буквами (L-06).</string>
     <string name="d32_title">Задержка долгого нажатия</string>
     <string name="d32_summary">Как долго удерживать клавишу, прежде чем появятся её варианты, в мс (D-32).</string>
+    <string name="d614_alt_popup_hysteresis_title">Гистерезис всплывающих альтернатив</string>
+    <string name="d614_alt_popup_hysteresis_summary">Насколько палец должен сдвинуться за край выбранного элемента, чтобы выбрался соседний, в dp; для возврата нужна лишь половина (D-614).</string>
     <string name="double_tap_delay_title">Задержка двойного нажатия</string>
     <string name="double_tap_delay_summary">Максимальное время между двумя нажатиями, чтобы они считались двойным нажатием, в мс — это окно общее для смены регистра Shift, двойного нажатия Backspace для отмены и липкого Backspace.</string>
     <string name="d507_combined_key_title">Комбинированная клавиша (!?#/Эмодзи)</string>

@@ -87,7 +87,13 @@ data class RawSettings(
      * combined `!?#` key (default ON). Pure pass-through - the C-27=Emoji suppression is resolved
      * by the service, never here (the pure layer adds no logic).
      */
-    val showBottomRowEmojiKey: Boolean = true
+    val showBottomRowEmojiKey: Boolean = true,
+    
+    /**
+     * D-614: the alt-popup selection hysteresis in dp (default 12). Pure pass-through - the clamp into
+     * the 4-24 dp range happens in [SettingsMapper.toAdaptSettings], like every numeric value.
+     */
+    val altPopupHysteresisDp: Int = AdaptSettings.DEFAULT_ALT_POPUP_HYSTERESIS_DP
 )
 
 /**
@@ -121,6 +127,12 @@ object SettingsMapper {
     
     /** D-32 maximum long-press delay in ms. */
     const val MAX_LONGPRESS_DELAY_MS = 600L
+    
+    /** D-614 minimum alt-popup selection hysteresis in dp (still above mere sensor noise). */
+    const val MIN_ALT_POPUP_HYSTERESIS_DP = 4
+    
+    /** D-614 maximum alt-popup selection hysteresis in dp (nearly a whole minimal cell's width). */
+    const val MAX_ALT_POPUP_HYSTERESIS_DP = 24
     
     /** Minimum double-tap delay in ms (the generic window shared by G-05/D-348/D-361, see [AdaptSettings.DEFAULT_DOUBLE_TAP_DELAY_MS]). */
     const val MIN_DOUBLE_TAP_DELAY_MS = 200L
@@ -381,7 +393,8 @@ object SettingsMapper {
             ),
             bottomInsetMode = BottomInsetMode.fromKey(raw.bottomInsetModeKey),
             showApostropheKey = raw.showApostropheKey,
-            showBottomRowEmojiKey = raw.showBottomRowEmojiKey
+            showBottomRowEmojiKey = raw.showBottomRowEmojiKey,
+            altPopupHysteresisDp = raw.altPopupHysteresisDp.coerceIn(MIN_ALT_POPUP_HYSTERESIS_DP, MAX_ALT_POPUP_HYSTERESIS_DP)
         )
     }
 }

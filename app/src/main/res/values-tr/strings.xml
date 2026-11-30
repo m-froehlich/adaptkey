@@ -157,6 +157,8 @@
     <string name="c09_summary">Harflerin üstünde kalıcı rakam satırı (L-06).</string>
     <string name="d32_title">Uzun basma gecikmesi</string>
     <string name="d32_summary">Bir tuşun seçenekleri açılmadan önce ne kadar basılı tutulacağı, ms cinsinden (D-32).</string>
+    <string name="d614_alt_popup_hysteresis_title">Alt-popup histerezisi</string>
+    <string name="d614_alt_popup_hysteresis_summary">Komşu öğe seçilmeden önce parmağın seçili öğenin kenarının ne kadar ötesine kayması gerektiği, dp cinsinden; geri dönmek yalnızca yarısını gerektirir (D-614).</string>
     <string name="double_tap_delay_title">Çift dokunma gecikmesi</string>
     <string name="double_tap_delay_summary">İki dokunuşun çift dokunma sayılması için aralarındaki en uzun süre, ms cinsinden - Shift ile büyük/küçük harf çevirme, geri almak için Geri Sil\'e çift dokunma ve yapışkan Geri Sil bu pencereyi paylaşır.</string>
     <string name="d507_combined_key_title">Birleşik tuş (!?#/Emoji)</string>

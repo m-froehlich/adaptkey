@@ -260,6 +260,19 @@
             app:seekBarIncrement="10"
             app:showSeekBarValue="true" />
 
+        <!-- D-614: the alt-popup selection hysteresis - how far the finger must slide past the selected
+             popup cell's edge (in dp) before the neighbouring entry is selected; the way back to the
+             cell just left is always half of this (hard-wired, never a second setting). -->
+        <SeekBarPreference
+            android:key="d614_alt_popup_hysteresis_dp"
+            android:title="@string/d614_alt_popup_hysteresis_title"
+            android:summary="@string/d614_alt_popup_hysteresis_summary"
+            android:defaultValue="12"
+            android:max="24"
+            app:min="4"
+            app:seekBarIncrement="1"
+            app:showSeekBarValue="true" />
+
         <SeekBarPreference
             android:key="double_tap_delay_ms"
             android:title="@string/double_tap_delay_title"

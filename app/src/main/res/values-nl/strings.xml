@@ -157,6 +157,8 @@
     <string name="c09_summary">Vaste cijferrij boven de letters (L-06).</string>
     <string name="d32_title">Vertraging bij lang indrukken</string>
     <string name="d32_summary">Hoe lang je een toets ingedrukt houdt voordat de alternatieven verschijnen, in ms (D-32).</string>
+    <string name="d614_alt_popup_hysteresis_title">Alt-popup-hysterese</string>
+    <string name="d614_alt_popup_hysteresis_summary">Hoe ver de vinger voorbij de rand van het geselecteerde alternatief moet glijden voordat de buur wordt gekozen, in dp; terugkeer vereist slechts de helft (D-614).</string>
     <string name="double_tap_delay_title">Dubbeltikvertraging</string>
     <string name="double_tap_delay_summary">Maximale tijd tussen twee tikken om als dubbeltik te tellen, in ms - het wisselen van hoofdletter met Shift, dubbeltik op Backspace om terug te draaien en klevende Backspace delen allemaal dit venster.</string>
     <string name="d507_combined_key_title">Gecombineerde toets (!?#/Emoji)</string>
