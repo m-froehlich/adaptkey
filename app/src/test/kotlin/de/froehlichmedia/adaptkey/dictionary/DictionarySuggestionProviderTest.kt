@@ -512,6 +512,41 @@ class DictionarySuggestionProviderTest {
     }
     
     @Test
+    fun `D-609 a first-key neighbour slip into a common noun silently autocorrects - ofeffer to Pfeffer`() {
+        // The user's reported class (2026-11-30, plan `first-key-neighbour-confidence.md`): typed with the
+        // left index finger, the p resolved as its neighbouring o, so the token comes out "ofeffer" - a
+        // cost-1 substitution whose only difference is the very first character. "Pfeffer" (157, NOUN, real
+        // bundled data) sits below MEDIUM's bar on the plain noun curve alone; the D-609 first-key bonus
+        // lifts exactly this shape over it. The D-114 "Virhin"->"Virgin" pin above stays untouched: its
+        // substitution is mid-word, so no flag, no bonus.
+        store.putWord(WordEntry("Pfeffer", 157L, partsOfSpeech = setOf(PartOfSpeech.NOUN)))
+        
+        assertEquals("Pfeffer", provider.autocorrectFor("ofeffer", null))
+    }
+    
+    @Test
+    fun `D-609 a mid-word neighbour slip into the same rare noun still does not autocorrect`() {
+        // The position needle: "pfefver" -> "Pfeffer" (f/v QWERTZ neighbours, cost 1 at position 4) has the
+        // same cost tier, the same candidate and the same frequency as the ofeffer case - only the position
+        // differs, so no bonus applies and the plain noun curve keeps it below MEDIUM's auto threshold.
+        store.putWord(WordEntry("Pfeffer", 157L, partsOfSpeech = setOf(PartOfSpeech.NOUN)))
+        
+        assertNull(provider.autocorrectFor("pfefver", null))
+    }
+    
+    @Test
+    fun `D-609 at CAUTIOUS the first-key neighbour correction stays chip-only`() {
+        // The aggressiveness gradation survives the bonus: CAUTIOUS's 0.90 auto threshold is deliberately
+        // out of reach for "Pfeffer" (157 + bonus ~ 0.765), so the most conservative level still only
+        // offers it - never silently applies.
+        val cautiousStore = InMemoryDictionaryStore()
+        cautiousStore.putWord(WordEntry("Pfeffer", 157L, partsOfSpeech = setOf(PartOfSpeech.NOUN)))
+        val cautious = DictionarySuggestionProvider(cautiousStore, diacriticFolding = Umlaut, aggressiveness = AutocorrectAggressiveness.CAUTIOUS)
+        
+        assertNull(cautious.autocorrectFor("ofeffer", null))
+    }
+    
+    @Test
     fun `D-115 D-125 an unknown regular verb inflection is protected, not corrected to a different known word`() {
         // Reproduces the reported bug: "beurteilst" (2nd person singular, not itself in the dictionary)
         // must not autocorrect to "beurteilt" (a different real inflected form) just because the latter is

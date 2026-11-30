@@ -67,27 +67,65 @@ class SqliteDictionaryStoreRoboTest {
     }
     
     @Test
+    fun neighbourBucketFloorKeepsALowFrequencyCandidateReachable() {
+        // D-609: the D-209 share formula (CANDIDATE_LIMIT / buckets) left the real bundled candidate
+        // "pfeffer" (157) at rank 217 of its p-bucket against a 222-seat cut for "ofeffer"'s 9 buckets -
+        // five seats from starvation. This replays the shape with the same margins: 290 more frequent
+        // same-bucket words (rank 291 for "pfeffer") against an 8-bucket search (old cut 250 -> dropped,
+        // new floor 300 -> kept). The own-char bucket is unaffected (D-209's uncapping still wins).
+        val store = store("d609-floor.db")
+        for (i in 1..290) {
+            store.putWord(WordEntry("pqw%03d".format(i), 400L, emptySet()))
+        }
+        store.putWord(WordEntry("pfeffer", 157L, emptySet()))
+        
+        val candidates = store.correctionCandidates("ofeffer", setOf('o', 'p', 'i', 'l', '8', '9', '0', 'ö'))
+        
+        assertTrue(
+            "expected the 300-seat neighbour floor to keep pfeffer (rank 291) reachable",
+            candidates.contains("pfeffer")
+        )
+        store.close()
+    }
+    
+    @Test
+    fun digitFirstCandidatesStayReachableInTheNeighbourBuckets() {
+        // D-041's own needle, re-pinned under D-609's bucket floor: a digit stays an ordinary neighbour
+        // character in correction, so a digit-initial candidate must keep coming back from the digit
+        // buckets whatever their budget ends up being (2/3 are QWERTZ-adjacent in the digit row).
+        val store = store("d609-digit.db")
+        store.putWord(WordEntry("3tage", 12L, emptySet()))
+        
+        val candidates = store.correctionCandidates("2tage", setOf('2', '3', '1', '4', 'w', 'e'))
+        
+        assertTrue(candidates.contains("3tage"))
+        store.close()
+    }
+    
+    @Test
     fun diacriticCandidatesAreBoundedByFrequencyInAnOrdinaryKeyboardNeighbourBucket() {
         val store = store("diacritic-cand-neighbour.db")
         // D-221: unlike the umlaut-variant bucket (see the dedicated test below), an ordinary keyboard-
-        // neighbour bucket unrelated to any umlaut variant now stays capped in diacriticCandidates() too,
+        // neighbour bucket unrelated to any umlaut variant stays capped in diacriticCandidates() -
         // mirroring correctionCandidates()'s own D-209 reasoning - the double coincidence of a first-key
         // typo AND that word also needing umlaut restoration is rarer still than a first-key typo alone.
+        // D-609: correctionCandidates()'s own neighbour buckets now carry the
+        // FIRST_CHAR_NEIGHBOUR_MIN_LIMIT floor under the share formula, so the correction-side assertion
+        // this test used to also make against the same seeding no longer holds there - by design; the
+        // correction side is pinned by neighbourBucketFloorKeepsALowFrequencyCandidateReachable instead.
         // D-209: the token itself ("zobel", not a real word) starts with 'z', not 'h' - so the 'h' bucket
         // here is reached only as a synthetic keyboard-neighbour char, exercising the still-capped case.
         listOf("haupt" to 500L, "hafen" to 400L, "hallo" to 300L, "hemde" to 200L, "hitze" to 100L, "hobel" to 1L)
             .forEach { (word, freq) -> store.putWord(WordEntry(word, freq, emptySet())) }
         // A large synthetic firstChars set (only 'h' actually matches any seeded word; the other 399 are
-        // disjoint Unicode code points no real word ever starts with) forces perBucketLimit down to
-        // CANDIDATE_LIMIT(2000)/400 = 5 - fewer than the six seeded words - without needing to seed
-        // thousands of real words to reach the real per-bucket cap in a fast unit test.
+        // disjoint Unicode code points no real word ever starts with) forces diacriticCandidates()'s own
+        // perBucketLimit down to CANDIDATE_LIMIT(2000)/400 = 5 - fewer than the six seeded words - without
+        // needing to seed thousands of real words to reach the real per-bucket cap in a fast unit test.
         val firstChars = (setOf('h') + (1..399).map { offset -> Char(8000 + offset) }).toSet()
         
-        val bounded = store.correctionCandidates("zobel", firstChars)
-        val alsoBounded = store.diacriticCandidates("zobel", firstChars)
+        val bounded = store.diacriticCandidates("zobel", firstChars)
         
         assertFalse(bounded.contains("hobel"))
-        assertFalse(alsoBounded.contains("hobel"))
         store.close()
     }
     

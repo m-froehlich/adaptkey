@@ -52,6 +52,13 @@ object CorrectionConfidence {
      * @param prefixShiftsAway [prefixShiftsAway]'s own result for this typed/candidate pair (D-354)
      * @param typedEndsInDigit D-371: whether the typed token itself ends in a digit (e.g. `"Str12"`) - see
      *        [DIGIT_SUFFIX_CONFIDENCE_CAP]'s own KDoc
+     * @param firstKeyNeighbour D-609: whether the candidate differs from the typed token *only* at the very
+     *        first character and those two characters are keyboard neighbours (o/p, q/w, ...) - a genuine
+     *        first-key slip, the user's reported class (left/right index finger typing shifts the effective
+     *        touch zones, so the outermost second-row keys commit as their neighbour). The string evidence
+     *        alone under-scores this shape: "ofeffer" -> "Pfeffer" (cost 1, frequency 157, NOUN) scored
+     *        ~0.665 on the noun curve - below even AGGRESSIVE's 0.70. The bonus is deliberately bounded
+     *        and applied *before* [capped], so the prefix/digit caps keep winning over it.
      * @return the confidence in `[0, 1]`
      */
     fun forUnknownToken(
@@ -59,9 +66,13 @@ object CorrectionConfidence {
         candidateFrequency: Long,
         candidateIsNounLike: Boolean,
         prefixShiftsAway: Boolean,
-        typedEndsInDigit: Boolean
+        typedEndsInDigit: Boolean,
+        firstKeyNeighbour: Boolean = false
     ): Double {
-        val raw = costFactor(cost) * frequencyFactor(candidateFrequency, candidateIsNounLike)
+        var raw = costFactor(cost) * frequencyFactor(candidateFrequency, candidateIsNounLike)
+        if (firstKeyNeighbour && cost <= ADJACENT_COST) {
+            raw = (raw + FIRST_KEY_NEIGHBOUR_BONUS).coerceAtMost(1.0)
+        }
         return capped(raw, prefixShiftsAway, typedEndsInDigit)
     }
     
@@ -264,6 +275,22 @@ object CorrectionConfidence {
     
     /** D-353: the discount applied to a candidate beyond a single adjacent-key edit - see this file's own class KDoc. */
     private const val CORRECTION_COST_PENALTY_FACTOR = 0.85
+    
+    /**
+     * D-609: the bounded boost a cost-1, first-character-only keyboard-neighbour substitution earns on top
+     * of [frequencyFactor] - the user's reported class (typed with a shifted finger pattern, the outermost
+     * second-row key commits as its neighbour: "ofeffer" for "Pfeffer", mirror-cased q/w for the other
+     * hand). Worked numbers: "Pfeffer" (157, NOUN, real bundled data) scores ln(157)/ln(2000) ~ 0.665 and
+     * sat below *every* aggressiveness auto threshold (MEDIUM 0.75, AGGRESSIVE 0.70); with the bonus it
+     * clears MEDIUM/AGGRESSIVE (0.765) while CAUTIOUS (0.90) keeps it chip-only - the level gradation
+     * survives. Nouns newly admitted at MEDIUM start at frequency ~140 (was ~300); non-nouns at ~9 (was
+     * ~12), consistent with D-227's own "a rare non-noun is an under-counted real word" reading. The
+     * position, not the curve, is what keeps D-114's horror case out: "Virhin" -> "Virgin" differs at
+     * position 3, so the provider never sets the flag there - and even a wrongly-set flag would only lift
+     * "Virgin" (62) to ~0.64, still below AGGRESSIVE. Applied before [capped], so prefix shifts stay
+     * capped at [PREFIX_CONFIDENCE_CAP] regardless.
+     */
+    private const val FIRST_KEY_NEIGHBOUR_BONUS = 0.10
     
     /**
      * D-353: the non-noun candidate frequency at which [frequencyFactor] saturates to 1.0 - deliberately

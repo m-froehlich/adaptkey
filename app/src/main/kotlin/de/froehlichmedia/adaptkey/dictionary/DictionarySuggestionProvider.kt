@@ -378,12 +378,22 @@ class DictionarySuggestionProvider(
         // resulting confidence so it can only ever auto-apply at AGGRESSIVE - see
         // CorrectionConfidence.DIGIT_SUFFIX_CONFIDENCE_CAP's own KDoc for the exact threshold placement.
         val endsInDigit = token.isNotEmpty() && token.last().isDigit()
+        // D-609: a cost-1 substitution whose only difference is the very first character, with the two
+        // characters being keyboard neighbours (o/p, q/w, ...), is a genuine first-key slip and earns
+        // [CorrectionConfidence.FIRST_KEY_NEIGHBOUR_BONUS]. Cost 1 already implies an equal-length single
+        // substitution, so a differing first pair of characters pins the substitution to position 0; a
+        // mid-word slip ("Virhin" -> "Virgin", position 3) never gets the flag - the position is exactly
+        // what separates D-114's protected case from the admitted one.
+        val firstKeyNeighbour = cost <= ADJACENT_SUB_COST && token.isNotEmpty() && candidateLower.isNotEmpty() &&
+            candidateLower.first() != token.first() &&
+            keyboardProximity.adjacent(token.first(), candidateLower.first())
         return CorrectionConfidence.forUnknownToken(
             cost,
             frequency,
             isNounLike,
             CorrectionConfidence.prefixShiftsAway(token, candidateLower),
-            endsInDigit
+            endsInDigit,
+            firstKeyNeighbour
         )
     }
     

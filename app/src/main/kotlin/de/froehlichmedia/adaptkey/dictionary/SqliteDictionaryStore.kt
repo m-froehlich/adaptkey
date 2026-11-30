@@ -1239,7 +1239,14 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
         // come back in wkey order, and German umlaut letters (ö = U+00F6 etc.) sort after all of a-z, so a
         // common umlaut word like "können" fell past the LIMIT while a rare same-shape word ("kannen") stayed
         // - and "konnen" mis-corrected to "kannen". Frequency order keeps the umlaut words reachable.
-        val perBucketLimit = maxOf(1, CANDIDATE_LIMIT / firstChars.size)
+        // D-609: the neighbour buckets additionally never drop below FIRST_CHAR_NEIGHBOUR_MIN_LIMIT - the
+        // pure share formula (2000 / 9 buckets = 222 for "ofeffer") left the user's own reported candidate
+        // "pfeffer" (157) at rank 217 of its p-bucket, five seats from starvation, so one further frequent
+        // word or one more searched bucket would have silently removed the candidate before the confidence
+        // gate ever saw it (the same shape as D-209's "Kita" starvation, reached from the neighbour side).
+        // Worst case is 9 buckets x 300 = 2700 candidates vs the previous ~2000 - bounded, and confirmed
+        // against the D-217/D-220 bestCorrectionMs timing on device.
+        val perBucketLimit = maxOf(FIRST_CHAR_NEIGHBOUR_MIN_LIMIT, CANDIDATE_LIMIT / firstChars.size)
         // D-209: the token's own first-character bucket is never capped, unlike the keyboard-neighbour
         // buckets (reached only for a first-key typo, a much rarer case) - see correctionCandidatesInternal's
         // own KDoc for the reasoning and the real repro ("Kita", frequency 17, crowded out by 389 more
@@ -1649,5 +1656,11 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
         
         // Upper bound on autocorrect candidates scanned per keystroke (bounds worst-case latency).
         private const val CANDIDATE_LIMIT = 2000
+        
+        // D-609: the floor under [CANDIDATE_LIMIT]'s per-bucket share for the capped keyboard-neighbour
+        // buckets - see [correctionCandidates]'s own comment above the perBucketLimit line for the worked
+        // "pfeffer" case. The own-character (D-209) and umlaut-variant (D-221) buckets stay uncapped and
+        // are unaffected.
+        private const val FIRST_CHAR_NEIGHBOUR_MIN_LIMIT = 300
     }
 }

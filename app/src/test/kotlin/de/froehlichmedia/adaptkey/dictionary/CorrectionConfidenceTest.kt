@@ -92,6 +92,43 @@ class CorrectionConfidenceTest {
     }
     
     @Test
+    fun `forUnknownToken D-609 a first-key neighbour substitution clears MEDIUM - ofeffer to Pfeffer`() {
+        // "ofeffer" -> "Pfeffer" (cost 1, frequency 157, tagged NOUN, real bundled data): the typed token's
+        // only difference is its very first character (o/p are QWERTZ neighbours - the user's reported
+        // left-index-finger class, mirror-cased q/w for the other hand). The plain noun curve alone scored
+        // ~0.665, below even AGGRESSIVE's 0.70; the D-609 bonus lifts exactly this shape over
+        // MEDIUM/AGGRESSIVE while CAUTIOUS keeps it chip-only, and every level's chip floor still clears.
+        val score = CorrectionConfidence.forUnknownToken(1, 157L, true, false, false, firstKeyNeighbour = true)
+        assertTrue(score >= AutocorrectAggressiveness.MEDIUM.autoApplyThreshold, "expected >= 0.75, was $score")
+        assertTrue(score >= AutocorrectAggressiveness.AGGRESSIVE.autoApplyThreshold, "expected >= 0.70, was $score")
+        assertTrue(score < AutocorrectAggressiveness.CAUTIOUS.autoApplyThreshold, "expected < 0.90, was $score")
+        for (level in AutocorrectAggressiveness.entries) {
+            assertTrue(score >= level.chipOfferThreshold, "expected >= ${level.chipOfferThreshold} at $level, was $score")
+        }
+    }
+    
+    @Test
+    fun `forUnknownToken D-609 even a wrongly-set first-key flag cannot lift the D-114 Virgin case`() {
+        // Belt-and-suspenders on top of the provider-level position needle: "Virgin" (62, NOUN) is D-114's
+        // own reported bug, and its substitution sits at position 3 (h/g), so the provider never sets the
+        // flag. This proves the bonus alone could not reopen it even if a caller ever mis-computed the
+        // position: 62 stays below every aggressiveness level's auto threshold with the flag set.
+        val score = CorrectionConfidence.forUnknownToken(1, 62L, true, false, false, firstKeyNeighbour = true)
+        for (level in AutocorrectAggressiveness.entries) {
+            assertTrue(score < level.autoApplyThreshold, "expected < ${level.autoApplyThreshold} at $level, was $score")
+        }
+    }
+    
+    @Test
+    fun `forUnknownToken D-609 the prefix cap still wins over the first-key neighbour bonus`() {
+        // A cost-1 first-key neighbour slip that ALSO shifts a plausible German prefix (the
+        // "aberkennen" -> "anerkennen" shape) must stay capped: the bonus is applied before capped(), so a
+        // prefix-shifting candidate never silently applies at any level, exactly as before D-609.
+        val score = CorrectionConfidence.forUnknownToken(1, 1_000_000L, true, true, false, firstKeyNeighbour = true)
+        assertEquals(0.55, score, 1e-9)
+    }
+    
+    @Test
     fun `forKnownWordOverride never fires beyond a single adjacent edit - D-113`() {
         assertEquals(0.0, CorrectionConfidence.forKnownWordOverride(2, 49L, 7228L, false))
     }

@@ -693,6 +693,41 @@ gelöst.** Device-Runde: größtenteils bestätigt (Chips, Kontraktionen, stille
   Pin (zwei Wörter blockiert, drittes hebt, D-608-Kommentar), german_chat_golden_set.tsv +3 silent_pinned-Treffer (rin allein / nach „Test" /
   nach „Raum" -> „ein"). Topics D-608-Zeile (nächste freie D-609), History §611, Bump 1.4.15 -> 1.4.16 (651 -> 652).
 
+- **D-609 [First-Key Neighbour Confidence] - IMPLEMENTED (§612) - NOT yet device-confirmed: Ersttasten-Nachbar-Slips in ein gängiges
+  Nomen werden ab Mittel still korrigiert („Ofeffer“ -> „Pfeffer“, spiegelbildlich q/w) - eine Kosten-1-Ersetzung, deren einzige Abweichung
+  am ersten Zeichen liegt, bekommt +0,10 Vertrauen; der D-114-Fall „Virhin“ -> „Virgin“ (mid-word) bleibt strukturell ausgeschlossen, und der
+  „pfeffer“-Kandidat (Rang 217 von 222 im p-Bucket) ist durch die 300er-Bucket-Untergrenze nicht mehr fünf Plätze vom stillen Verhungern entfernt.**
+  Nutzer-Request (2026-11-30): linker Zeigefinger, Tippzonen entsprechend verschoben, trotzdem dauernd „Ofeffer“ und andere O-statt-P-Fehler;
+  Wunsch: „das P mit sehr viel mehr Konfidenz zum O auto korrigiert“, ausdrücklich ohne LLM („nur um Nachbareinträge im Wörterbuch“),
+  Autokorrektur Mittel. Analyse (Plan `first-key-neighbour-confidence.md`): der Kandidat wird gefunden (D-038-Buckets) und die Kosten sind
+  wirklich 1 - aber die Konfidenz = 1,0 × ln(157)/ln(2000) ≈ 0,665 lag unter JEDER Auto-Schwelle (Mittel 0,75, sogar Aggressiv 0,70), nur die
+  Chip-Schwelle (0,30) war erreicht. Der D-039-Rohkoordinaten-Anker hätte voller Konfidenz angewendet, erzeugt „pfeffer“ aber nur, wenn der
+  Runner-up der ersten exakten Taste p ist - dasselbe Modell, das den Tipp falsch aufgelöst hat, ist der Richter; plus eine dokumentierte
+  Trainings-Asymmetrie (Record unter der geometrischen Taste, Commit unter dem kompensierten Pick), die die Fangerweiterung selbstverstärkt -
+  bewusst out of scope.
+  Warum keine Nomen-Strafe-Abschaffung (vom Nutzer explizit geprüft): die Bereinigungsrunden (D-504/D-584/D-586/D-589) haben die GETAGGTE
+  PROPER_NOUN-Klasse sauber (0 Zeilen < 100), aber die Schutzklasse ist plain NOUN: 116.390 Zeilen (12-49: 51.940, 50-99: 9.971,
+  100-299: 7.496), Stichproben ~25-30% Artefakte, und „Virgin“ (62, plain NOUN, dict.tsv Zeile 24763) lebt - Wegfall hieße 1,0 und
+  „Virhin“ -> „Virgin“ still auf jedem Level gegen zwei gepinnte Tests. Differenzieren statt Streichen ist als Backlog-Idee ohne eigene
+  D-Nummer registriert (doc/plan/backlog.md, des Nutzers „massiver Hebel“, in dessen eigener Session) - bewusst nicht mit D-609 vermischt.
+  Zwei Änderungen: (1) `FIRST_KEY_NEIGHBOUR_BONUS = 0,10` in forUnknownToken (nur Kosten 1, vor den D-354/D-371-Caps angewendet, Klemme 1,0;
+  der Provider setzt das Flag zentral in candidateConfidence: Kosten 1 + einzige Abweichung an Position 0 + QWERTZ-Nachbarschaft). Arbeitszahlen:
+  „Pfeffer“ 0,665 -> 0,765 über Mittel/Aggressiv, Vorsichtig (0,90) bleibt Chip-only; Nomen neu still bei Mittel ab freq ~140 (vorher ~300),
+  Aggressiv ab ~96; Nicht-Nomen 12 -> 9 (D-227-lesart-konsistent). (2) `FIRST_CHAR_NEIGHBOUR_MIN_LIMIT = 300` als Floor unter der
+  Anteilsteilung der gekappten Nachbar-Buckets (D-209s „Kita“-Form von der Nachbar-Seite: „pfeffer“ Rang 217/222 - fünf Plätze Marge;
+  Worst Case 9 × 300 = 2700 vs ~2000 Kandidaten, gegen bestCorrectionMs auf dem Gerät zu bestätigen, dokumentierter Fallback: kleines
+  eigenes Digit-Budget).
+  Tests: `CorrectionConfidenceTest` +3 (Golden ofeffer >= Mittel/Aggressiv, < Vorsichtig, alle Chip-Floors; „Virgin“-Nadel - selbst ein
+  fälschlich gesetztes Flag hebt freq 62 über keine Schwelle; Präfix-Cap schlägt den Bonus bei 0,55), `DictionarySuggestionProviderTest` +3
+  (Golden still bei Mittel, Positions-Nadel „pfefver“ -> „Pfeffer“ mid-word nur Chip, Vorsichtig-Chip-only-Pin), `SqliteDictionaryStoreRoboTest`
+  +2 (290er-Crowd-Out-Replay der echten 217/222-Marge - alte Grenze 250 wirft raus, neuer Floor 300 hält - und D-041-Digit-Nadel). Der
+  D-221-Test `diacriticCandidatesAreBounded...` wurde geteilt: seine correctionCandidates-Seite pinnte exakt die anteilsteil-Kappung, die D-609
+  by Design hebt; die diacriticCandidates-Hälfte (unveränderte Semantik) bleibt die Kapp-Nadel, die Korrektur-Seite deckt der dedizierte
+  Floor-Test ab. Kein anderes Bestandstest-Pin betraf die geänderten Pfade; D-114/D-227/D-354/D-371-Pins, Ohren/Ihren-Bodenkante und die acht
+  goldenen Veto-Flächen unverändert grün. Suite grün (2.099 je Variante, 0 Fehler), assembleDebug/assembleRelease grün. Plan
+  `first-key-neighbour-confidence.md` (Umsetzung fertig, Geräteabnahme §7 offen), Topics D-609-Zeile (nächste freie D-610), History §612,
+  Spec §36-D-609-Addendum, Bump 1.4.16 -> 1.4.17 (652 -> 653).
+
 - **D-554 [Wisch-Hoch: Zahlenreihe + Extra-Reihe] - IMPLEMENTED (§562, v1.3.24/624) - NOT yet device-confirmed: the C-09-off letters surface gets
   its digits back by gesture - the §48 swipe-up reveals the number row together with the extra row.**
   User request (2026-11-19); the digits-as-Alt-Belegung alternative was rejected by the user themselves

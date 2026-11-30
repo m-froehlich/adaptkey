@@ -113,8 +113,8 @@ android {
         // only installed packs' profiles and the minWords guard moves 2 -> 3 (the "Test rin" -> "run"
         // repro) ride this build for the device glance; full suite green, release APK built below;
         // no pack/data change, push rides the user's own git push.
-        versionCode = 652
-        versionName = "1.4.16"
+        versionCode = 653
+        versionName = "1.4.17"
         // The ONNX Runtime native libs (tier-3 mini-LLM) ship per ABI; keep only the ones real phones
         // use (arm64 + 32-bit arm), dropping the emulator-only x86/x86_64 libs (~43 MB). Device testing
         // of tier 3 therefore needs an arm device, not an x86_64 emulator.

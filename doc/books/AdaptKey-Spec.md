@@ -3463,6 +3463,26 @@ is never suppressed either). Reuses C-22 rather than a dedicated setting - a del
 directly: this is a graduated risk-tolerance question C-22 already models end to end, not a genuinely
 independent axis that would need its own control.
 
+D-609: a cost-1 substitution whose only difference is the very first character, with those two characters
+keyboard neighbours, is a first-key slip and earns a bounded +0.10 bonus in `CorrectionConfidence.forUnknownToken`
+- the user's reported class (a shifted finger pattern makes the outermost second-row keys commit as their
+neighbour: "ofeffer" for "Pfeffer", mirror-cased q/w for the other hand). The position is evidence the formula
+previously ignored, and it is exactly what separates this admitted class from D-114's protected
+"Virhin" → "Virgin" case (substitution at position 3, so the flag is never set - and even a wrongly-set flag
+would keep frequency 62 below every auto threshold). "Pfeffer" (157, NOUN, real bundled data) moves from below
+every auto threshold (~0.665) to clearing Medium/Aggressive (0.765); Cautious keeps it chip-only, so the level
+gradation survives; nouns are newly silent at Medium from frequency ~140 (was ~300), at Aggressive from ~96;
+non-nouns from ~9 (was ~12), consistent with D-227's own under-counted-real-word reading. The bonus is applied
+*before* the D-354/D-371 caps, which keep winning over it. The same round floors `correctionCandidates`' capped
+keyboard-neighbour first-char buckets at 300 (`FIRST_CHAR_NEIGHBOUR_MIN_LIMIT`): the pure share formula
+(2000/9 = 222 for "ofeffer") had left the real candidate "pfeffer" (157) at rank 217 of its bucket, five seats
+from silent starvation (D-209's shape, reached from the neighbour side); the own-character (D-209) and
+umlaut-variant (D-221) buckets stay uncapped. The noun-penalty question the round explicitly examined - whether
+the dictionary cleanup rounds made the noun curve obsolete - is answered no for now: the tagged PROPER_NOUN class
+is clean, but the effective protection lives in the still artifact-contaminated plain-NOUN class and the pinned
+D-114 case itself; differentiating the curve (retag + split reference frequencies) is a registered backlog idea,
+deliberately not part of this round.
+
 ---
 
 ## 37. Auto-Caps Is A Position Property, Not An Event - Closing D-405's Predicted Live-Arming Gaps (D-406) [Auto-Caps: Positions-Eigenschaft]
