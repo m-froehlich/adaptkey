@@ -375,6 +375,10 @@
     <!-- D-488: blacklist confirmation chip, its reject zone, and per-entry provenance (drafts). -->
     <string name="suggestion_blacklist_confirm_label">Must nimekiri: %1$s</string>
     <string name="suggestion_keep_label">Säilita</string>
+
+    <!-- D-606: the "Groß gelernt: X" confirmation chip and its reject drag's drop-zone label. -->
+    <string name="suggestion_learned_caps_confirm_label">Õpitud suurtähega: %1$s – jätta?</string>
+    <string name="suggestion_caps_reject_label">Ära õpi</string>
     <string name="learned_words_removed_pending">%1$s unustatud. Kui sa selle uuesti kirjutad, küsib AdaptKey.</string>
     <string name="blacklist_entry_info_action">Näita päritolu</string>
     <string name="blacklist_info_origin_label">Päritolu</string>
@@ -388,6 +392,11 @@
     <string name="blacklist_origin_backup_import">Taastatud varukopiost</string>
     <string name="blacklist_origin_bundled_seed">Kaasas rakendusega</string>
     <string name="blacklist_origin_unknown">Teadmata (varasemast versioonist)</string>
+
+    <!-- D-606: the casing-scoped entries - Blacklist editor list suffix (they block one exact
+         spelling only, never the lowercase stock word) and the "i" popup's own origin label. -->
+    <string name="blacklist_origin_caps_reject">Õpitud suurtähega ja tagasi lükatud</string>
+    <string name="blacklist_casing_suffix">ainult täpne kirjakuju</string>
     <string name="d506_pack_base_notice">Märkus: keelepaketid kasvavad voorudes - saksa paket on neist läbi teinud kõige rohkem. Pakil, kellel puuduvad veel paranduste põhitäiustused, on siin põhikvaliteedi silt ja teade ilmub kohe pärast paigaldamist. Puuduvad sõnad, valed või soovimatud parandused tulevad tavaliselt pakki andmetest, mitte rakendusest endast. Kui valdate keelt hästi, saate aidata selle paketti parandada (vaadake projekti hoidla kaastöö juhendit).</string>
     <string name="d602_pack_base_label">Põhi</string>
     <string name="d601_imported_base_notice">Paigaldatud põhikvaliteedis: selles pakis poleut veel kõik viimased parandus täiustused (nagu saksa keeles). Puudused tulevad tavaliselt pakki andmetest, mitte rakendusest - kui saad aidata, vaata projekti hoidla kaastöö juhendit.</string>

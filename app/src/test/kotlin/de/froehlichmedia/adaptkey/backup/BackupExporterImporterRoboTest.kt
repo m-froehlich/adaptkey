@@ -67,6 +67,62 @@ class BackupExporterImporterRoboTest {
     }
     
     @Test
+    fun theCasingBlacklistSurvivesTheExportImportRoundTripOnTheExactSurface() {
+        val context = RuntimeEnvironment.getApplication()
+        InstalledLanguagesStore.add(context, Language.GERMAN)
+        val germanStore = SqliteDictionaryStore(context, DictionaryLoader.databaseName(Language.GERMAN))
+        // D-606: the exact rejected surface (capitalized) - the round trip must preserve it byte-for-byte,
+        // provenance included.
+        germanStore.blacklistCasing("Fröhlich", BlacklistOrigin.CAPS_REJECT, 555L)
+        
+        val bundle = BackupExporter.export(context)
+        val roundTripped = BackupJsonCodec.decode(BackupJsonCodec.encode(bundle))
+        requireNotNull(roundTripped)
+        BackupImporter.import(context, roundTripped)
+        
+        assertTrue(germanStore.isCasingBlacklisted("Fröhlich"))
+        assertFalse(germanStore.isCasingBlacklisted("fröhlich"))
+        assertFalse(germanStore.isBlacklisted("fröhlich"))
+        val entry = germanStore.userCasingBlacklistEntries().single()
+        assertEquals("Fröhlich", entry.word)
+        assertEquals(BlacklistOrigin.CAPS_REJECT, entry.origin)
+        assertEquals(555L, entry.addedAtMillis)
+    }
+    
+    @Test
+    fun anImportedCasingEntryWithoutProvenanceBecomesABackupImport() {
+        val context = RuntimeEnvironment.getApplication()
+        InstalledLanguagesStore.add(context, Language.GERMAN)
+        val germanStore = SqliteDictionaryStore(context, DictionaryLoader.databaseName(Language.GERMAN))
+        val bundle = BackupBundle(
+            formatVersion = BackupBundle.CURRENT_FORMAT_VERSION,
+            appVersionName = "0.9.2",
+            exportedAtEpochMillis = 0L,
+            settings = emptyMap(),
+            credentials = emptyList(),
+            languages = mapOf(
+                Language.GERMAN to LanguageSection(
+                    learnedWords = emptyList(),
+                    learnedBigrams = emptyList(),
+                    learnedTrigrams = emptyList(),
+                    blacklist = emptyList(),
+                    pendingBlacklist = emptyList(),
+                    // D-606: an UNKNOWN origin (a hand-edited file, or a future forward-compat case)
+                    // stamps BACKUP_IMPORT, mirroring the folded blacklist's own rule.
+                    casingBlacklist = listOf(BlacklistEntry("Jetzt", BlacklistCategory.USER, BlacklistOrigin.UNKNOWN, 0L))
+                )
+            )
+        )
+        
+        BackupImporter.import(context, bundle)
+        
+        val entry = germanStore.userCasingBlacklistEntries().single()
+        assertEquals("Jetzt", entry.word)
+        assertEquals(BlacklistOrigin.BACKUP_IMPORT, entry.origin)
+        assertTrue(germanStore.isCasingBlacklisted("Jetzt"))
+    }
+    
+    @Test
     fun importSkipsALanguageSectionForALanguageNotInstalledOnThisDevice() {
         val context = RuntimeEnvironment.getApplication()
         // Deliberately not installed: InstalledLanguagesStore has nothing added, and Greek is never bundled.

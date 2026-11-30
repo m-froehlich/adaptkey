@@ -375,6 +375,10 @@
     <!-- D-488: blacklist confirmation chip, its reject zone, and per-entry provenance (drafts). -->
     <string name="suggestion_blacklist_confirm_label">Senarai hitam: %1$s</string>
     <string name="suggestion_keep_label">Simpan</string>
+
+    <!-- D-606: the "Groß gelernt: X" confirmation chip and its reject drag's drop-zone label. -->
+    <string name="suggestion_learned_caps_confirm_label">Dipelajari huruf besar: %1$s — kekalkan?</string>
+    <string name="suggestion_caps_reject_label">Jangan belajar</string>
     <string name="learned_words_removed_pending">%1$s dilupakan. Jika anda menaipnya lagi, AdaptKey akan bertanya.</string>
     <string name="blacklist_entry_info_action">Tunjukkan asalan</string>
     <string name="blacklist_info_origin_label">Asalan</string>
@@ -388,6 +392,11 @@
     <string name="blacklist_origin_backup_import">Dipulihkan daripada sandaran</string>
     <string name="blacklist_origin_bundled_seed">Disertakan bersama apl</string>
     <string name="blacklist_origin_unknown">Tidak diketahui (daripada versi terdahulu)</string>
+
+    <!-- D-606: the casing-scoped entries - Blacklist editor list suffix (they block one exact
+         spelling only, never the lowercase stock word) and the "i" popup's own origin label. -->
+    <string name="blacklist_origin_caps_reject">Dipelajari huruf besar dan ditolak</string>
+    <string name="blacklist_casing_suffix">ejaan tepat sahaja</string>
     <string name="d506_pack_base_notice">Nota: pakej bahasa berkembang secara pusingan - pakej Jerman telah melalui pusingan yang paling banyak. Pakej yang masih kekurangan penambahbaikan pembetulan teras memuatkan label kualiti asas di sini, dan notis muncul sejurus selepas pemasangan. Perkataan yang hilang, pembetulan yang salah atau tidak diingini biasanya datang daripada data pakej, bukan daripada aplikasi itu sendiri. Jika anda menguasai sesuatu bahasa dengan baik, anda boleh membantu memperbaiki pakejnya (lihat panduan sumbangan dalam repositori projek).</string>
     <string name="d602_pack_base_label">Asas</string>
     <string name="d601_imported_base_notice">Dipasang dengan kualiti asas: pakej ini belum memuatkan semua penambahbaikan pembetulan terkini (seperti pakej Jerman). Masalah biasanya datang daripada data pakej, bukan daripada aplikasi - lihat panduan sumbangan dalam repositori projek jika anda boleh membantu.</string>

@@ -96,6 +96,15 @@ class SuggestionController(private val config: SuggestionConfig) {
          * every other pinned special chip does. */
         BLACKLIST_CONFIRM,
         
+        /** D-606: the "Groß gelernt: X" confirmation chip - the bar's full takeover while a
+         * [LearnedCasingConfirmation] is pending, mirroring [BLACKLIST_CONFIRM]'s slot precedence with
+         * the opposite polarity: the learned entry was already written when the chip armed (write-first),
+         * so tapping it - or typing past it, or a field change - keeps the entry, and only the drag-down
+         * into the keyboard area rejects it (unlearn + casing-scoped veto, never the folded blacklist).
+         * Built and pushed directly to the suggestion bar by the service, bypassing this class's own
+         * [update]/[displayed] like every pinned special chip. */
+        LEARNED_CAPS_CONFIRM,
+        
         /** D-404-followup: one casing variant of a §6-rule-5-ambiguous noun (`CapitalisationEngine.
          * isAmbiguousCasing` - "Weg" `NOUN,OTHER`), e.g. "Weg"/"weg". Built and pushed directly to the
          * suggestion bar - never routed through [update]/[displayed]'s own capitalisation-at-render step

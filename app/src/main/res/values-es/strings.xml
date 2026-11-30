@@ -375,6 +375,10 @@
     <!-- D-488: blacklist confirmation chip, its reject zone, and per-entry provenance (drafts). -->
     <string name="suggestion_blacklist_confirm_label">Lista negra: %1$s</string>
     <string name="suggestion_keep_label">Conservar</string>
+
+    <!-- D-606: the "Groß gelernt: X" confirmation chip and its reject drag's drop-zone label. -->
+    <string name="suggestion_learned_caps_confirm_label">Aprendido en mayúscula: %1$s, ¿mantener?</string>
+    <string name="suggestion_caps_reject_label">No aprender</string>
     <string name="learned_words_removed_pending">%1$s olvidada. Si la vuelves a escribir, AdaptKey te preguntará.</string>
     <string name="blacklist_entry_info_action">Mostrar origen</string>
     <string name="blacklist_info_origin_label">Origen</string>
@@ -388,6 +392,11 @@
     <string name="blacklist_origin_backup_import">Restaurada desde una copia de seguridad</string>
     <string name="blacklist_origin_bundled_seed">Incluida con la aplicación</string>
     <string name="blacklist_origin_unknown">Desconocido (de una versión anterior)</string>
+
+    <!-- D-606: the casing-scoped entries - Blacklist editor list suffix (they block one exact
+         spelling only, never the lowercase stock word) and the "i" popup's own origin label. -->
+    <string name="blacklist_origin_caps_reject">Aprendido en mayúscula y rechazado</string>
+    <string name="blacklist_casing_suffix">solo la grafía exacta</string>
     <string name="d506_pack_base_notice">Nota: los paquetes de idioma crecen por rondas - el paquete alemán es el que más rondas ha tenido. Un paquete al que aún le faltan mejoras básicas de corrección lleva aquí su etiqueta de calidad básica, y el aviso aparece justo después de instalarlo. Las palabras que faltan, las correcciones erróneas o no deseadas suelen venir de los datos del paquete, no de la propia aplicación. Si conoces bien un idioma, puedes ayudar a mejorar su paquete (ver la guía de contribución en el repositorio del proyecto).</string>
     <string name="d602_pack_base_label">Básico</string>
     <string name="d601_imported_base_notice">Instalado con calidad básica: este paquete aún no incluye todas las últimas mejoras de corrección (como el alemán). Los fallos suelen venir de los datos del paquete, no de la app - consulta la guía de contribución en el repositorio del proyecto si puedes ayudar.</string>

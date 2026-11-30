@@ -33,6 +33,13 @@ enum class BlacklistOrigin {
      * service start. Provenance of a re-seed never overwrites an existing row's own values. */
     BUNDLED_SEED,
     
+    /** D-606: written by the "Groß gelernt: X" confirmation chip's drag-down rejection - the user
+     * rejected a capitalized learned override of a bundled non-noun word, and the exact capitalized
+     * surface (never its lowercase stock reading, which the main [DictionaryStore.blacklist] table
+     * would fold away) is excluded from every future promotion via the casing-scoped table
+     * ([DictionaryStore.blacklistCasing]). */
+    CAPS_REJECT,
+    
     /** A pre-D-488 entry (no provenance was recorded when it was written), or an entry whose stored
      * origin value could not be parsed. Displayed as "unknown (from an earlier version)". */
     UNKNOWN
@@ -43,7 +50,9 @@ enum class BlacklistOrigin {
  * its category, and the [BlacklistOrigin] plus timestamp answering "when, how and why is this here".
  * Read-side only; writes go through [DictionaryStore.blacklist] with the same facts.
  *
- * @property word the blacklisted word, in the store's lower-cased key form
+ * @property word the blacklisted word, in the store's lower-cased key form - except for a D-606
+ *           casing-scoped entry ([BlacklistOrigin.CAPS_REJECT]), where it is the exact rejected surface
+ *           (e.g. "Fröhlich"), since matching those rows is case-sensitive by design
  * @property category the blacklist category (USER vs BUNDLED)
  * @property origin how the entry came to be (see [BlacklistOrigin])
  * @property addedAtMillis when the entry was written (epoch millis), or 0 when unknown

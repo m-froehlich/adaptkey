@@ -375,6 +375,10 @@
     <!-- D-488: blacklist confirmation chip, its reject zone, and per-entry provenance (drafts). -->
     <string name="suggestion_blacklist_confirm_label">Čierna listina: %1$s</string>
     <string name="suggestion_keep_label">Ponechať</string>
+
+    <!-- D-606: the "Groß gelernt: X" confirmation chip and its reject drag's drop-zone label. -->
+    <string name="suggestion_learned_caps_confirm_label">Naučené veľkým: %1$s – ponechať?</string>
+    <string name="suggestion_caps_reject_label">Neučiť sa</string>
     <string name="learned_words_removed_pending">%1$s zabudnuté. Ak ho napíšete znova, AdaptKey sa opýta.</string>
     <string name="blacklist_entry_info_action">Zobraziť pôvod</string>
     <string name="blacklist_info_origin_label">Pôvod</string>
@@ -388,6 +392,11 @@
     <string name="blacklist_origin_backup_import">Obnovené zo zálohy</string>
     <string name="blacklist_origin_bundled_seed">Súčasť aplikácie</string>
     <string name="blacklist_origin_unknown">Neznámy (zo staršej verzie)</string>
+
+    <!-- D-606: the casing-scoped entries - Blacklist editor list suffix (they block one exact
+         spelling only, never the lowercase stock word) and the "i" popup's own origin label. -->
+    <string name="blacklist_origin_caps_reject">Naučené veľkým a odmietnuté</string>
+    <string name="blacklist_casing_suffix">iba presný zápis</string>
     <string name="d506_pack_base_notice">Poznámka: jazykové balíky rastú v kolách - nemecký balík prešiel najviac z nich. Balík, ktorému ešte chýbajú základné vylepšenia opráv, tu nesie štítok základnej kvality a upozornenie sa zobrazí hneď po inštalácii. Chýbajúce slová, nesprávne alebo nechcené opravy zvyčajne pochádzajú z dát balíka, nie z samotnej aplikácie. Ak jazyk dobre ovládate, môžete pomôcť jeho balík vylepšiť (viac v príručke pre prispievateľov v repozitári projektu).</string>
     <string name="d602_pack_base_label">Základ</string>
     <string name="d601_imported_base_notice">Nainštalované v základnej kvalite: tento balík ešte neobsahuje všetky najnovšie vylepšenia opráv (ako nemecký). Nedokonalosti zvyčajne pochádzajú z dát balíka, nie z aplikácie - ak môžete pomôcť, pozrite príručku pre prispievateľov v repozitári projektu.</string>

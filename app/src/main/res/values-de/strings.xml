@@ -435,6 +435,10 @@
     <!-- D-488: blacklist confirmation chip, its reject zone, and per-entry provenance (drafts). -->
     <string name="suggestion_blacklist_confirm_label">Blacklist: %1$s</string>
     <string name="suggestion_keep_label">Behalten</string>
+
+    <!-- D-606: the "Groß gelernt: X" confirmation chip and its reject drag's drop-zone label. -->
+    <string name="suggestion_learned_caps_confirm_label">Groß gelernt: %1$s – behalten?</string>
+    <string name="suggestion_caps_reject_label">Nicht lernen</string>
     <string name="learned_words_removed_pending">%1$s vergessen. Tippt du es wieder, fragt AdaptKey nach.</string>
     <string name="blacklist_entry_info_action">Herkunft anzeigen</string>
     <string name="blacklist_info_origin_label">Ursprung</string>
@@ -448,6 +452,11 @@
     <string name="blacklist_origin_backup_import">Aus Backup wiederhergestellt</string>
     <string name="blacklist_origin_bundled_seed">Mit der App mitgeliefert</string>
     <string name="blacklist_origin_unknown">Unbekannt (aus einer früheren Version)</string>
+
+    <!-- D-606: the casing-scoped entries - Blacklist editor list suffix (they block one exact
+         spelling only, never the lowercase stock word) and the "i" popup's own origin label. -->
+    <string name="blacklist_origin_caps_reject">Groß gelernt und abgelehnt</string>
+    <string name="blacklist_casing_suffix">nur exakte Schreibweise</string>
     <string name="d506_pack_base_notice">Hinweis: Sprachpakete wachsen in Runden – das deutsche Paket hat die meisten davon hinter sich. Ein Paket, dem Kern-Verbesserungen der Korrektur noch fehlen, trägt hier sein Basis-Qualitäts-Label, und die Meldung erscheint direkt nach der Installation. Fehlende Wörter, falsche oder ungewollte Korrekturen stammen meist aus den Paketdaten, nicht aus der App selbst. Wenn du eine Sprache sicher beherrschst, kannst du helfen, ihr Paket zu verbessern (siehe den Contribution Guide im Projekt-Repository).</string>
     <string name="d602_pack_base_label">Basis</string>
     <string name="d601_imported_base_notice">Mit Basis-Qualität installiert: Dieses Paket enthält die neuesten Korrektur-Verbesserungen (wie das deutsche) noch nicht vollständig. Unsicherheiten stammen meist aus den Paketdaten, nicht aus der App – siehe den Contribution Guide im Projekt-Repository, falls du helfen möchtest.</string>

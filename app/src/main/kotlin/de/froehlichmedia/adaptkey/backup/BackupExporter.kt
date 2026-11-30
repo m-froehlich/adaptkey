@@ -28,7 +28,10 @@ object BackupExporter {
                 learnedBigrams = store.learnedBigramEntries(),
                 learnedTrigrams = store.learnedTrigramEntries(),
                 blacklist = store.userBlacklistEntries(),
-                pendingBlacklist = store.pendingBlacklistEntries()
+                pendingBlacklist = store.pendingBlacklistEntries(),
+                // D-606: a rejected "Fröhlich" must survive a device switch like any other personal
+                // exclusion - without it the target device would silently re-promote the surface.
+                casingBlacklist = store.userCasingBlacklistEntries()
             )
         }
         return BackupBundle(

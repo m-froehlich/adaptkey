@@ -375,6 +375,10 @@
     <!-- D-488: blacklist confirmation chip, its reject zone, and per-entry provenance (drafts). -->
     <string name="suggestion_blacklist_confirm_label">Qara siyahı: %1$s</string>
     <string name="suggestion_keep_label">Saxla</string>
+
+    <!-- D-606: the "Groß gelernt: X" confirmation chip and its reject drag's drop-zone label. -->
+    <string name="suggestion_learned_caps_confirm_label">Böyük öyrənildi: %1$s — saxlansın?</string>
+    <string name="suggestion_caps_reject_label">Öyrənmə</string>
     <string name="learned_words_removed_pending">%1$s unuduldu. Yenidən yazsanız, AdaptKey soruşacaq.</string>
     <string name="blacklist_entry_info_action">Mənbəyi göstər</string>
     <string name="blacklist_info_origin_label">Mənbə</string>
@@ -388,6 +392,11 @@
     <string name="blacklist_origin_backup_import">Ehtiyat nüsxədən bərpa edildi</string>
     <string name="blacklist_origin_bundled_seed">Tətbiqlə birlikdə gəlir</string>
     <string name="blacklist_origin_unknown">Naməlum (əvvəlki versiyadan)</string>
+
+    <!-- D-606: the casing-scoped entries - Blacklist editor list suffix (they block one exact
+         spelling only, never the lowercase stock word) and the "i" popup's own origin label. -->
+    <string name="blacklist_origin_caps_reject">Böyük öyrənilib, rədd edilib</string>
+    <string name="blacklist_casing_suffix">yalnız dəqiq yazılış</string>
     <string name="d506_pack_base_notice">Qeyd: dil paketləri mərhələlərlə böyüyür - alman paketi onların əksəriyyətini keçib. Düzəlişin əsas təkmilləşdirmələri hələ çatışmayan paket burada əsas keyfiyyət etiketini daşıyır və mesaj quraşdırmadan dərhal sonra görünür. Çatışmayan sözlər, yanlış və ya lazımsız düzəlişlər adətən paketin məlumatlarından gəlir, tətbiqin özündən yox. Bir dili yaxşı bilirsinizsə, onun paketini təkmilləşdirməyə kömək edə bilərsiniz (layihə deposundakı töhfə bələdçisinə baxın).</string>
     <string name="d602_pack_base_label">Əsas</string>
     <string name="d601_imported_base_notice">Əsas keyfiyyətlə quraşdırıldı: Bu paketdə ən son düzəliş təkmilləşdirmələri (alman paketindəki kimi) hələ tam deyil. Qüsurlar adətən paketin məlumatlarından gəlir, tətbiqdən yox - kömək edə bilirsinizsə, layihə deposundakı töhfə bələdçisinə baxın.</string>

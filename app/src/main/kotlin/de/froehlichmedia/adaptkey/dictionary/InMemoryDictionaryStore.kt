@@ -30,6 +30,9 @@ class InMemoryDictionaryStore(private val clock: () -> Long = { System.currentTi
     private val blacklistOrigin = HashMap<String, BlacklistOrigin>()
     private val blacklistAddedAt = HashMap<String, Long>()
     private val pendingBlacklist = HashMap<String, Long>()
+    // D-606: casing-scoped rejections - keyed by the EXACT surface, never lowered, unlike [blacklist]'s
+    // folded keys. Mirrors SqliteDictionaryStore's own blacklist_casing table.
+    private val casingBlacklist = HashMap<String, BlacklistEntry>()
     // D-411: last-touched epoch millis per learned entry, mirroring SqliteDictionaryStore's own
     // last_touched column - stamped by every learned/unlearn write, uniformly, same reasoning as there.
     private val learnedTouch = HashMap<String, Long>()
@@ -389,6 +392,31 @@ class InMemoryDictionaryStore(private val clock: () -> Long = { System.currentTi
     
     override fun blacklistedWords(): List<String> {
         return blacklist.keys.sorted()
+    }
+    
+    override fun blacklistCasing(surface: String, origin: BlacklistOrigin, addedAtMillis: Long) {
+        if (casingBlacklist.containsKey(surface)) {
+            // D-606: an existing row keeps its original provenance - the same contract [blacklist]'s
+            // own upsert follows.
+            return
+        }
+        casingBlacklist[surface] = BlacklistEntry(surface, BlacklistCategory.USER, origin, addedAtMillis)
+    }
+    
+    override fun casingBlacklistEntry(surface: String): BlacklistEntry? {
+        return casingBlacklist[surface]
+    }
+    
+    override fun casingBlacklistedEntries(): List<BlacklistEntry> {
+        return casingBlacklist.values.toList()
+    }
+    
+    override fun unblacklistCasing(surface: String) {
+        casingBlacklist.remove(surface)
+    }
+    
+    override fun isCasingBlacklisted(surface: String): Boolean {
+        return casingBlacklist.containsKey(surface)
     }
     
     override fun isEmpty(): Boolean {

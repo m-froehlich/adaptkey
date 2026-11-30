@@ -7,7 +7,9 @@ package de.froehlichmedia.adaptkey.dictionary
  * Data-access abstraction for the personal dictionary (tier-1 n-gram), the blacklist (A-04) and
  * part-of-speech annotations (§6).
  * 
- * All word arguments are matched case-insensitively; stored entries keep their canonical case.
+ * All word arguments are matched case-insensitively; stored entries keep their canonical case. The one
+ * deliberate exception is the D-606 casing-scoped blacklist family (`blacklistCasing` and friends), which
+ * matches exact surfaces only - see its own KDoc for why.
  * Two implementations exist: {@link InMemoryDictionaryStore} (pure Kotlin, used for unit tests)
  * and {@link SqliteDictionaryStore} (the persistent on-device store). Ranking and policy live in
  * {@link DictionarySuggestionProvider}, not here, so this layer stays a thin store.
@@ -462,6 +464,68 @@ interface DictionaryStore {
      * @return the blacklisted words in their stored (lower-cased) key form, sorted alphabetically
      */
     fun blacklistedWords(): List<String>
+    
+    /**
+     * D-606: adds a *casing-scoped* blacklist entry for the exact surface [surface] - the one
+     * rejected spelling and nothing else. Where [blacklist] folds every key to lowercase (so a row
+     * written for "Fröhlich" also suppresses "fröhlich"), this table matches case-sensitively by
+     * design: blacklisting "Fröhlich" must never touch the bundled stock word "fröhlich", whose
+     * readings, suggestions and next-word context keep working untouched. The only consumer is the
+     * learning pipeline's promotion gate ([isCasingBlacklisted]) - a rejected surface can never be
+     * promoted again, while every folded lookup ([isBlacklisted] and its ~22 call sites across
+     * corrections, suggestions and glide) deliberately never consults this table.
+     *
+     * The provenance contract mirrors [blacklist]'s own: an already-existing row for the same exact
+     * surface keeps its original origin/timestamp.
+     *
+     * @param surface the exact rejected spelling (e.g. "Fröhlich"); stored as-is
+     * @param origin D-488-style provenance (see [BlacklistOrigin]) - the D-606 chip writes
+     *        [BlacklistOrigin.CAPS_REJECT]
+     * @param addedAtMillis when the entry was written (epoch millis)
+     */
+    fun blacklistCasing(
+        surface: String,
+        origin: BlacklistOrigin = BlacklistOrigin.UNKNOWN,
+        addedAtMillis: Long = 0L
+    )
+    
+    /**
+     * D-606: [surface]'s casing-scoped row together with its provenance, or null when that exact
+     * surface was never rejected. Purely exact-match: a query for "fröhlich" answers false even when
+     * "Fröhlich" is rejected, and vice versa.
+     *
+     * @param surface the exact surface to look up
+     * @return the entry, or null
+     */
+    fun casingBlacklistEntry(surface: String): BlacklistEntry?
+    
+    /**
+     * D-606: every casing-scoped row, for the Blacklist editor (which lists them alongside the
+     * folded entries, under their exact surface, so a rejected "Fröhlich" is findable and removable
+     * there - removing it re-admits the surface to the learning pipeline).
+     *
+     * @return all entries, unordered; [BlacklistEntry.word] carries the exact surface
+     */
+    fun casingBlacklistedEntries(): List<BlacklistEntry>
+    
+    /**
+     * D-606: removes the casing-scoped entry for the exact [surface], re-admitting it to the learning
+     * pipeline. Exact-match like every method in this family - a folded [unblacklist] call with the
+     * lowercase spelling never touches a casing row.
+     *
+     * @param surface the exact surface to re-admit
+     */
+    fun unblacklistCasing(surface: String)
+    
+    /**
+     * D-606: whether the exact [surface] carries a casing-scoped rejection - the promotion gate's
+     * only question. Never folds, and never consults the folded blacklist table: the stock word's
+     * own readings stay live regardless of what happened to the capitalized spelling.
+     *
+     * @param surface the exact surface to check
+     * @return true when that exact spelling was rejected via [blacklistCasing]
+     */
+    fun isCasingBlacklisted(surface: String): Boolean
     
     /**
      * @return true if no unigrams are stored yet (used to decide whether to seed)

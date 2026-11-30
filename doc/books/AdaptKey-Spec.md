@@ -1995,6 +1995,20 @@ exactly as W-01 shows it, next to the same copy-to-clipboard button, but read-on
 save, unlike W-01's own casing-correction field) with no positive/save button at all. "Remove" takes the same
 position W-01's own "Forget" occupies; Cancel is unchanged.
 
+D-606: the blacklist has a second, case-sensitive half - each language's store carries a `blacklist_casing`
+table of exact surfaces (never lowered), consulted only by the learning pipeline's promotion gate, written by
+the "Groß gelernt: X" confirmation chip's drag-down rejection (origin `CAPS_REJECT`, see W-04's addendum).
+Where the folded table above cannot express "only the capitalized spelling" (its key is lowered at write and
+at every lookup, so a row for "Fröhlich" would also condemn the stock word "fröhlich"), the casing table
+matches exactly: a rejected "Fröhlich" can never be promoted again while the bundled stock word keeps its
+readings, suggestions and next-word context untouched. The editor lists these rows beside the folded ones,
+under their exact surface with an "exact spelling only" suffix; removal goes through the exact-match API and
+never touches a folded row that may legitimately coexist. They travel through backups (§21, v3) like any
+other personal exclusion. Documented for a future round, deliberately not fixed here: the folded table's
+conflation also exists on the GESTURE path - a trash-drag/forbid aimed at a capitalized bundled word writes
+the folded key and takes the stock word with it (marked at [SqliteDictionaryStore.blacklist] and the
+service's onBlacklistWord entry).
+
 ### A-05 - Retroactive Word Split on Missed Space
 D-410: the inseparable-verb-prefix veto, the feminine-`-in` exception, and the regular-verb/adjective-
 inflection protections described below are all specifically German grammar - they apply only while German is
@@ -2727,7 +2741,10 @@ stronger than the shallow zone, for when the user is certain the word should nev
 recurs. **D-488 addendum:** the deep zone no longer writes outright - it arms the same confirmation chip
 G-04's own bundled-word drag arms (origin `W03_FORBID`), and only the chip tap writes; until then the word
 simply stays learned. No exception is carved out for this path: the D-488 invariant is "no permanent entry
-without an explicit chip tap", uniformly.
+without an explicit chip tap", uniformly. **D-606 addendum:** a promotion of the W-04 non-noun-capital shape
+does NOT pin this chip at all - it arms its own takeover confirmation instead (see W-04's addendum); the
+write-first polarity is the mirror image of this one ("the tap is the only write" becomes "the drag-down is
+the only unlearn").
 
 ### W-04 - Case-Sensitive Override of a Bundled Word's Own Casing
 A bundled word typed in its own already-canonical casing has nothing to learn (unchanged - see A-04's own
@@ -2758,6 +2775,19 @@ for its own, separately-cased promotion through the ordinary W-02 threshold exac
 different casing - not swallowed by this exception just because the difference happens to sit on the first
 character. Reaching the same casing decision at a sentence start (where §6 would supply a capital regardless
 of what the word actually is) still counts as nothing to learn, as before.
+
+**D-606 addendum - a capitalized override of a known non-noun needs its own confirmation, and its rejection
+vetoes the exact surface.** When the promotion crossing W-02's threshold is the §6-shaped capitalization of a
+bundled word whose own tags carry no noun reading (no `NOUN`/`PROPER_NOUN`; `NOUN_OR_VERB`-rework rows carry
+both tags and count as noun-capable; empty tags never trigger), the entry is still written (write-first - a
+learning is ordinary typing's status quo), but the "❗ Groß gelernt: X – behalten?" chip takes over the
+suggestion bar over it (the D-488 chip's takeover precedence, the two machines excluding each other). Tap,
+typing past it (the same two-commit yield) and a field change all KEEP the entry; only the drag-down into the
+keyboard rejects it - forget, pending-count clear, and a casing-scoped veto. The trigger is deliberately
+narrow: only a first-character-only difference (an acronym-style deeper override is recognisably deliberate and
+keeps silent learning), only mid-sentence (at a sentence start D-271 prevents the learning outright), and only
+when the stock word's knowledge actually says non-noun. The mirrored lowercase-override-of-a-noun case stays
+silent - that surface carries no wrong-capital interference.
 
 ### W-05 - Automatic Expiry of Unused Learned Words *(D-389, C-24)*
 A learned word that has gone untouched (never reinforced by a further commit, re-cased, or otherwise

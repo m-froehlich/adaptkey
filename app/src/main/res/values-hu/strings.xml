@@ -375,6 +375,10 @@
     <!-- D-488: blacklist confirmation chip, its reject zone, and per-entry provenance (drafts). -->
     <string name="suggestion_blacklist_confirm_label">Feketelista: %1$s</string>
     <string name="suggestion_keep_label">Megtartás</string>
+
+    <!-- D-606: the "Groß gelernt: X" confirmation chip and its reject drag's drop-zone label. -->
+    <string name="suggestion_learned_caps_confirm_label">Nagybetűvel megtanulva: %1$s – megtartani?</string>
+    <string name="suggestion_caps_reject_label">Ne tanulja meg</string>
     <string name="learned_words_removed_pending">%1$s elfelejtve. Ha újra beírja, az AdaptKey megkérdezi.</string>
     <string name="blacklist_entry_info_action">Eredet megjelenítése</string>
     <string name="blacklist_info_origin_label">Eredet</string>
@@ -388,6 +392,11 @@
     <string name="blacklist_origin_backup_import">Biztonsági mentésből visszaállítva</string>
     <string name="blacklist_origin_bundled_seed">Az alkalmazással érkezik</string>
     <string name="blacklist_origin_unknown">Ismeretlen (korábbi verzióból)</string>
+
+    <!-- D-606: the casing-scoped entries - Blacklist editor list suffix (they block one exact
+         spelling only, never the lowercase stock word) and the "i" popup's own origin label. -->
+    <string name="blacklist_origin_caps_reject">Nagybetűvel megtanulva és elutasítva</string>
+    <string name="blacklist_casing_suffix">csak a pontos írásmód</string>
     <string name="d506_pack_base_notice">Megjegyzés: a nyelvi csomagok körökben nőnek - a német csomag járt közülük a legtöbbben. Az a csomag, amelynek még hiányoznak a javítás alapvető fejlesztései, itt az alap minőség címkéjét viseli, és az értesítés közvetlenül a telepítés után jelenik meg. A hiányzó szavak, a hibás vagy nem kívánt javítások általában a csomag adataiból származnak, nem magából az alkalmazásból. Ha jól ismersz egy nyelvet, segíthetsz a csomagja fejlesztésében (lásd a projekttároló hozzájárulási útmutatóját).</string>
     <string name="d602_pack_base_label">Alap</string>
     <string name="d601_imported_base_notice">Alap minőségben telepítve: ez a csomag még nem tartalmazza a legújabb javítási fejlesztéseket (mint a német). A hibák általában a csomag adataiból származnak, nem az alkalmazásból - ha tudsz segíteni, lásd a projekttároló hozzájárulási útmutatóját.</string>

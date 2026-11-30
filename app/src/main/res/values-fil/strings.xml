@@ -375,6 +375,10 @@
     <!-- D-488: blacklist confirmation chip, its reject zone, and per-entry provenance (drafts). -->
     <string name="suggestion_blacklist_confirm_label">Blacklist: %1$s</string>
     <string name="suggestion_keep_label">Panatilihin</string>
+
+    <!-- D-606: the "Groß gelernt: X" confirmation chip and its reject drag's drop-zone label. -->
+    <string name="suggestion_learned_caps_confirm_label">Natutunan nang malaki: %1$s — panatilihin?</string>
+    <string name="suggestion_caps_reject_label">Huwag matutunan</string>
     <string name="learned_words_removed_pending">Nakalimutan ang %1$s. Kung i-type muli ito, magtatanong ang AdaptKey.</string>
     <string name="blacklist_entry_info_action">Ipakita ang pinagmulan</string>
     <string name="blacklist_info_origin_label">Pinagmulan</string>
@@ -388,6 +392,11 @@
     <string name="blacklist_origin_backup_import">Naibalik mula sa backup</string>
     <string name="blacklist_origin_bundled_seed">Kasama ng app</string>
     <string name="blacklist_origin_unknown">Hindi kilala (mula sa mas lumang bersyon)</string>
+
+    <!-- D-606: the casing-scoped entries - Blacklist editor list suffix (they block one exact
+         spelling only, never the lowercase stock word) and the "i" popup's own origin label. -->
+    <string name="blacklist_origin_caps_reject">Natutunan nang malaki at tinanggihan</string>
+    <string name="blacklist_casing_suffix">eksaktong baybay lamang</string>
     <string name="d506_pack_base_notice">Paalala: ang mga pakete ng wika ay lumalago sa mga round - ang paketeng Aleman ang pinakamaraming nadaanan. Ang paketeng kulang pa sa mga pangunahing pagpapabuti ng pagwawasto ay may dala ditong label ng pangunahing kalidad, at ang abiso ay lumilitaw kaagad pagkatapos ng pag-install. Ang mga kulang na salita, maling o ayaw na pagwawasto ay karaniwang nagmumula sa data ng pakete, hindi mula sa app mismo. Kung bihasa kayo sa isang wika, maaari kayong tumulong pagbutihin ang pakete nito (tingnan ang gabay sa pag-aambag sa repositoryo ng proyekto).</string>
     <string name="d602_pack_base_label">Pangunahin</string>
     <string name="d601_imported_base_notice">Na-install sa pangunahing kalidad: hindi pa lubos na kasama sa paketeng ito ang mga pinakabagong pagpapabuti ng pagwawasto (tulad ng Aleman). Ang mga depekto ay karaniwang nagmumula sa data ng pakete, hindi sa app - tingnan ang gabay sa pag-aambag sa repositoryo ng proyekto kung maaari kang tumulong.</string>

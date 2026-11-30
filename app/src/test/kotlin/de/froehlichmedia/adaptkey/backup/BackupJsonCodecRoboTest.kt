@@ -141,6 +141,35 @@ class BackupJsonCodecRoboTest {
     }
     
     @Test
+    fun encodeWritesTheCasingBlacklistUnderItsExactSurfaceAndRoundTripsIt() {
+        val bundle = sampleBundle().copy(
+            languages = sampleBundle().languages.toMutableMap().apply {
+                put(
+                    Language.GERMAN,
+                    sampleBundle().languages.getValue(Language.GERMAN).copy(
+                        // D-606: the exact surface travels byte-for-byte - lowering here would silently
+                        // re-admit the rejected spelling on the target device.
+                        casingBlacklist = listOf(BlacklistEntry("Fröhlich", BlacklistCategory.USER, BlacklistOrigin.CAPS_REJECT, 555L))
+                    )
+                )
+            }
+        )
+        val json = BackupJsonCodec.encode(bundle)
+        
+        val section = JSONObject(json).getJSONObject("languages").getJSONObject("de")
+        val casing = section.getJSONArray("casingBlacklist")
+        assertEquals(1, casing.length())
+        val entry = casing.getJSONObject(0)
+        assertEquals("Fröhlich", entry.getString("word"))
+        assertEquals("CAPS_REJECT", entry.getString("origin"))
+        assertEquals(555L, entry.getLong("addedAtMillis"))
+        
+        val decoded = BackupJsonCodec.decode(json)
+        val roundTripped = decoded?.languages?.get(Language.GERMAN)?.casingBlacklist?.single()
+        assertEquals(BlacklistEntry("Fröhlich", BlacklistCategory.USER, BlacklistOrigin.CAPS_REJECT, 555L), roundTripped)
+    }
+    
+    @Test
     fun decodeStillReadsAV1PlainStringBlacklistAsUnknownProvenance() {
         // D-488: a pre-v2 file's blacklist is a plain string array - still accepted, read as
         // UNKNOWN/0 so the importer can stamp it BACKUP_IMPORT on this device.
@@ -167,5 +196,35 @@ class BackupJsonCodecRoboTest {
         val entry = decoded?.languages?.get(Language.GERMAN)?.blacklist?.single()
         assertEquals(BlacklistEntry("unwort", BlacklistCategory.USER, BlacklistOrigin.UNKNOWN, 0L), entry)
         assertTrue(decoded?.formatVersion == 1)
+    }
+    
+    @Test
+    fun decodeReadsAPreD606SectionWithoutACasingKeyAsEmpty() {
+        // D-606: a v1/v2 file's language section has no casingBlacklist key - it decodes as an empty
+        // list and imports nothing there.
+        val languages = JSONObject().put(
+            "de",
+            JSONObject()
+                .put("learnedWords", JSONArray())
+                .put("learnedBigrams", JSONArray())
+                .put("learnedTrigrams", JSONArray())
+                .put("blacklist", JSONArray())
+                .put("pendingBlacklist", JSONArray())
+        )
+        val json = JSONObject()
+            .put("formatVersion", 2)
+            .put("appVersionName", "1.4.13")
+            .put("exportedAtEpochMillis", 0L)
+            .put("settings", JSONObject())
+            .put("credentials", JSONArray())
+            .put("languages", languages)
+            .toString()
+        
+        val decoded = BackupJsonCodec.decode(json)
+        
+        assertEquals(
+            emptyList<BlacklistEntry>(),
+            decoded?.languages?.get(Language.GERMAN)?.casingBlacklist
+        )
     }
 }

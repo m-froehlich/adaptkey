@@ -152,6 +152,10 @@ import de.froehlichmedia.adaptkey.suggestion.BlacklistConfirmation
 import de.froehlichmedia.adaptkey.suggestion.BlacklistConfirmationOutcome
 import de.froehlichmedia.adaptkey.suggestion.BlacklistConfirmationRequest
 import de.froehlichmedia.adaptkey.suggestion.BlacklistConfirmationResult
+import de.froehlichmedia.adaptkey.suggestion.LearnedCasingConfirmation
+import de.froehlichmedia.adaptkey.suggestion.LearnedCasingConfirmationOutcome
+import de.froehlichmedia.adaptkey.suggestion.LearnedCasingConfirmationRequest
+import de.froehlichmedia.adaptkey.suggestion.LearnedCasingConfirmationResult
 import de.froehlichmedia.adaptkey.suggestion.ClipboardExtraction
 import de.froehlichmedia.adaptkey.suggestion.ClipboardPreview
 import de.froehlichmedia.adaptkey.suggestion.KeyboardProximityRegistry
@@ -210,11 +214,22 @@ class AdaptKeyService : InputMethodService() {
     // a drag-down (reject) or typing on / leaving the field (ignore). Nothing ever writes the blacklist
     // until the tap - see confirmBlacklistConfirmation().
     private val blacklistConfirmation = BlacklistConfirmation()
+    
+    // D-606: the "Groß gelernt: X" confirmation chip's state machine - armed by the promotion of the
+    // §6-shaped capitalization of a bundled non-noun word (isSuspiciousCapitalizedOverride); resolved by
+    // the tap or typing on (keep - the entry was written first), a field change (keep, chip dismissed) or
+    // the drag-down (reject: unlearn + casing-scoped veto). Mirror of the D-488 machine with the opposite
+    // polarity; the two machines exclude each other (one takeover chip at a time).
+    private val capsLearnConfirmation = LearnedCasingConfirmation()
     // D-488: true for exactly the one learnWord()/learnHyphenCompound() call that ARMED the chip from the
     // escalation branch - the arming commit itself must not count toward the chip's two-commit yield
     // threshold (the user has not typed past the chip yet at that moment); noteCommitForBlacklistConfirm()
     // consumes it once and skips that count.
     private var blacklistConfirmArmedDuringCommit = false
+    // D-606: the same single-shot skip, for the "Groß gelernt: X" chip - its arming promotion is the very
+    // commit that would otherwise tick the yield counter (noteCommitForBlacklistConfirm's tail), so the
+    // flag tells that tail to consume the tick once.
+    private var capsConfirmArmedDuringCommit = false
     // D-323: the fixed-height row hosting suggestionBar plus clearClipboardButtonView/cancelEmojiSearchButtonView
     // (see onCreateInputView) - a sibling of inlineSuggestionsBar in inputRoot with its own non-zero height that
     // never depended on its children's visibility, so hiding only suggestionBar left this row's own reserved
@@ -1298,6 +1313,10 @@ class AdaptKeyService : InputMethodService() {
         // D-488: the blacklist confirmation chip's reject drag (drag down into the keyboard area).
         bar.onBlacklistConfirmRejected =
             SuggestionBarView.OnBlacklistConfirmRejectedListener { word -> rejectBlacklistConfirmation(word) }
+        // D-606: the "Groß gelernt: X" chip's reject drag (same gesture, own listener - the two rejects
+        // settle different machines with opposite polarity).
+        bar.onCapsLearnConfirmRejected =
+            SuggestionBarView.OnCapsLearnConfirmRejectedListener { word -> rejectCapsLearnConfirmation(word) }
         // D-144: a downward swipe on the bar itself dismisses/closes too, not only on the keyboard body.
         bar.onSwipeDown = SuggestionBarView.OnSwipeDownListener { dismissKeyboardOrCloseExtraRow() }
         bar.visibility = View.VISIBLE
@@ -1640,6 +1659,16 @@ class AdaptKeyService : InputMethodService() {
         // user's own typing) is instead forgotten outright and only provisionally marked - see
         // learnWord()'s own isPendingBlacklistRecurrence() check for what happens if it gets learned
         // again before the mark expires.
+        //
+        // D-606 Nebenbefund (documented, deliberately NOT fixed in the D-606 round): whatever this path
+        // eventually writes goes through DictionaryStore.blacklist, which folds its key to lowercase - so
+        // a trash-drag (or the W-03 deep zone) aimed at the capitalized "Fröhlich" permanently condemns
+        // the bundled stock adjective "fröhlich" with it, same key. D-606's own chip was built precisely
+        // so a *learning* rejection never has that collateral (its veto lives in the exact-match
+        // blacklist_casing table instead); this gesture path still has it. Healing it means routing
+        // casing-sensitive rejections through that same exact-match table - a deliberate future round of
+        // its own, with BlacklistActivity/backup semantics to carry along; see also the mirrored note at
+        // SqliteDictionaryStore.blacklist().
         if (dictionaryStore.isBundledWord(word)) {
             armBlacklistConfirm(word, BlacklistOrigin.GESTURE_G04, clearsPendingMark = false)
         } else {
@@ -1713,6 +1742,12 @@ class AdaptKeyService : InputMethodService() {
      * re-entry is exactly the class of reentrancy this service avoids).
      */
     private fun armBlacklistConfirm(word: String, origin: BlacklistOrigin, clearsPendingMark: Boolean, refreshNow: Boolean = true): Boolean {
+        // D-606: the two takeover chips exclude each other in both directions - while a "Groß gelernt: X"
+        // chip is up, a G-04/W-03 drag finds a pending machine and must not stack a second takeover over
+        // it (the first armed chip wins, mirroring BlacklistConfirmation.arm's own first-one-wins rule).
+        if (capsLearnConfirmation.pending != null) {
+            return false
+        }
         if (!blacklistConfirmation.arm(BlacklistConfirmationRequest(word, origin, clearsPendingMark))) {
             return false
         }
@@ -1796,9 +1831,85 @@ class AdaptKeyService : InputMethodService() {
     private fun noteCommitForBlacklistConfirm() {
         if (blacklistConfirmArmedDuringCommit) {
             blacklistConfirmArmedDuringCommit = false
-            return
+        } else {
+            settleBlacklistConfirmation(blacklistConfirmation.onCommit())
         }
-        settleBlacklistConfirmation(blacklistConfirmation.onCommit())
+        // D-606: the "Groß gelernt: X" chip ticks with the same commit tail - its own arming promotion is
+        // skipped once via the flag, and the two-commit yield resolves as an explicit KEPT (no store
+        // write either way; a KEPT settle only clears the chip). The if/else keeps the tick itself (not
+        // just the settle) off the arming commit, exactly like the D-488 skip above.
+        if (capsConfirmArmedDuringCommit) {
+            capsConfirmArmedDuringCommit = false
+        } else {
+            settleCapsLearnConfirmation(capsLearnConfirmation.onCommit())
+        }
+    }
+    
+    /**
+     * D-606: the shared tail of [promoteOrCountPending]'s promotion branch - arms the "Groß gelernt: X"
+     * confirmation over a just-written capitalized override, unless a chip is already up (the D-488
+     * escalation's own, or a previous caps one - the first armed takeover wins, see
+     * [armBlacklistConfirm]'s mirrored guard). The caller maps the returned boolean onto
+     * [LearnOutcome.PROMOTED_CAPS_CONFIRM] vs. the ordinary [LearnOutcome.PROMOTED].
+     */
+    private fun armCapsLearnConfirmDuringCommit(word: String, context: String?, contextContext: String?): Boolean {
+        if (!capsLearnConfirmation.arm(LearnedCasingConfirmationRequest(word, context, contextContext))) {
+            return false
+        }
+        capsConfirmArmedDuringCommit = true
+        diag("AdaptKeyBlacklist", "caps-learn-confirm armed: word=$word")
+        return true
+    }
+    
+    /**
+     * D-606: the "Groß gelernt: X" chip's tap resolution - an explicit keep. Nothing is written or
+     * undone: the entry the arming promotion wrote simply stands (the write-first polarity - the mirror
+     * image of [confirmBlacklistConfirmation], whose tap is the only write).
+     */
+    private fun keepCapsLearnConfirmation() {
+        settleCapsLearnConfirmation(capsLearnConfirmation.confirm())
+    }
+    
+    /**
+     * D-606: the chip's "reject" resolution - the drag-down into the keyboard area. Unlearns the entry
+     * the arming promotion wrote, clears its pending count, and writes the casing-scoped veto for the
+     * exact surface ([DictionaryStore.blacklistCasing] with [BlacklistOrigin.CAPS_REJECT]) - so the
+     * spelling can never be promoted again while the bundled stock word (a different surface, never
+     * consulted by the exact-match veto) keeps working untouched. This is the round's entire point: the
+     * previously silent path either asked (chip up) or, once rejected, never came back.
+     */
+    private fun rejectCapsLearnConfirmation(word: String) {
+        settleCapsLearnConfirmation(capsLearnConfirmation.reject())
+    }
+    
+    /**
+     * D-606: applies one [LearnedCasingConfirmationResult] - the store writes on REJECTED (unlearn of
+     * exactly the promotion's own n-gram context, pending-count clear, casing veto with provenance),
+     * nothing on KEPT/NONE - then refreshes the bar so the chip (or its absence) is rendered.
+     */
+    private fun settleCapsLearnConfirmation(result: LearnedCasingConfirmationResult, refreshBar: Boolean = true) {
+        val request = result.request ?: return
+        when (result.outcome) {
+            LearnedCasingConfirmationOutcome.KEPT -> {
+                diag("AdaptKeyBlacklist", "caps-learn-confirm kept: word=${request.word}")
+            }
+            
+            LearnedCasingConfirmationOutcome.REJECTED -> {
+                // Unlearn the promotion's own writes (frequency + this promotion's n-gram context) with
+                // the request's recorded context, the same exactness A-07's own LearnRecord-driven
+                // unlearn works with - then make the surface permanently unpromotable, scoped to its
+                // exact spelling.
+                dictionaryStore.unlearn(request.word, request.previousWord, request.previousPreviousWord)
+                PendingLearnStore.clear(this, request.word)
+                dictionaryStore.blacklistCasing(request.word, BlacklistOrigin.CAPS_REJECT, System.currentTimeMillis())
+                diag("AdaptKeyBlacklist", "caps-learn-confirm rejected: word=${request.word}")
+            }
+            
+            LearnedCasingConfirmationOutcome.NONE -> return
+        }
+        if (refreshBar) {
+            refreshSuggestions()
+        }
     }
     
     /**
@@ -3095,6 +3206,21 @@ class AdaptKeyService : InputMethodService() {
         )
     }
     
+    /**
+     * D-606: the "Groß gelernt: X" confirmation chip itself - a red exclamation, then the localized
+     * "learned capitalized" question (the same ❗ treatment the D-488 chip gets, for the same reason:
+     * this bar is a takeover demanding a decision, and unlike the informational green "Gelernt: X" chip
+     * it can still be answered). Tapping keeps, dragging down rejects, typing on keeps - see
+     * [LearnedCasingConfirmation] and the two settle functions.
+     */
+    private fun capsLearnConfirmChip(word: String): SuggestionController.DisplayItem {
+        return SuggestionController.DisplayItem(
+            text = "❗ " + getString(R.string.suggestion_learned_caps_confirm_label, word),
+            kind = SuggestionController.Kind.LEARNED_CAPS_CONFIRM,
+            word = word
+        )
+    }
+    
     // D-529: the effective list pushed by the last [setSuggestionBarItems] call. After every word
     // commit the same content currently reaches this one choke point 2-4 times (showNextWordPredictions
     // and armShiftForNextWord both call showSuggestions(); the debounced Shift re-derivation adds
@@ -3110,8 +3236,12 @@ class AdaptKeyService : InputMethodService() {
         // slot precedence the loading/clipboard/credential chips' dedicated takeovers use) - pinned here,
         // at the one choke point every ordinary refresh funnels through, so no keystroke's refresh can
         // push it off the bar. Resolved via confirmBlacklistConfirmation()/rejectBlacklistConfirmation()
-        // or the two-commit yield.
-        val effectiveItems = blacklistConfirmation.pending?.let { listOf(blacklistConfirmChip(it)) } ?: items
+        // or the two-commit yield. D-606: the "Groß gelernt: X" confirmation gets the same takeover when
+        // ITS machine is the one pending (the two machines exclude each other, so at most one branch
+        // below can ever fire); a KEPT resolution restores ordinary content exactly like a rejection.
+        val effectiveItems = blacklistConfirmation.pending?.let { listOf(blacklistConfirmChip(it)) }
+            ?: capsLearnConfirmation.pending?.let { listOf(capsLearnConfirmChip(it.word)) }
+            ?: items
         if (effectiveItems == lastPushedSuggestionItems) {
             return
         }
@@ -6204,8 +6334,13 @@ class AdaptKeyService : InputMethodService() {
         // clears the escalation's pending mark, and must never carry the chip over into the next field
         // (the same defensive field-exit rule emoji-search capture mode follows). No bar refresh here:
         // this field's own clearSuggestions() below rebuilds it anyway.
+        // D-606: the "Groß gelernt: X" chip exits the same way - but as a DISMISS, not a reject: a
+        // learning that already happened is not retracted by leaving a field (the machine's
+        // opposite-polarity counterpart of this exact rule).
         settleBlacklistConfirmation(blacklistConfirmation.reject(), refreshBar = false)
         blacklistConfirmArmedDuringCommit = false
+        settleCapsLearnConfirmation(capsLearnConfirmation.dismiss(), refreshBar = false)
+        capsConfirmArmedDuringCommit = false
         resetWordEndShift()
             ic.commitText(delimiter, 1)
             // D-174 / D-190: mirror what just landed in the real document into the in-memory fallback
@@ -7984,6 +8119,17 @@ class AdaptKeyService : InputMethodService() {
          * [DictionaryStore.unlearn]. */
         PROMOTED,
         
+        /**
+         * D-606: exactly [PROMOTED] - [DictionaryStore.learn] wrote the fresh entry, the pending count
+         * was cleared, family learning is dispatched, A-07's undo reverses it identically - plus the
+         * "Groß gelernt: X" confirmation chip armed over it (see [isSuspiciousCapitalizedOverride] for
+         * the trigger). The one behavioural difference to [PROMOTED]: the ordinary "Gelernt: X" chip is
+         * deliberately NOT pinned for this outcome - the takeover chip replaces it, and after its
+         * resolution the ordinary predictions render without a redundant informational chip (the entry's
+         * existence is what the takeover just told the user about).
+         */
+        PROMOTED_CAPS_CONFIRM,
+        
         /** The word was new and not yet promoted - only [PendingLearnStore] was incremented. */
         PENDING
     }
@@ -8161,6 +8307,18 @@ class AdaptKeyService : InputMethodService() {
             // still recorded, so next-word prediction keeps improving without flooding the editor.
             dictionaryStore.learnContext(word, context, contextContext)
             LearnOutcome.SKIPPED
+        } else if (dictionaryStore.isCasingBlacklisted(word)) {
+            // D-606: this exact surface was rejected via the "Groß gelernt: X" chip's drag-down - the
+            // casing-scoped veto forbids every future promotion of precisely this spelling. Placement
+            // BEFORE the learnedCasingOf branch: a removed entry (forget, editor) must stay removed, and
+            // a still-existing one (reachable only through an editor/backup write that predates the
+            // veto) must not be reinforced either. Branch shape mirrors the blacklist branch below:
+            // clear any stale pending count and skip the unigram outright - the n-gram context is
+            // deliberately NOT recorded either, since the whole point of the veto is "this surface's
+            // personal history ends here" while the bundled stock word (a different surface) keeps
+            // learning its own context in the bundled-casing branch above.
+            PendingLearnStore.clear(this, word)
+            LearnOutcome.SKIPPED
         } else if (dictionaryStore.learnedCasingOf(word) != null) {
             // Already has a learned entry - either a genuinely previously-learned word (not bundled at
             // all), or an already-established differently-cased override of a bundled one - reinforce it
@@ -8222,9 +8380,72 @@ class AdaptKeyService : InputMethodService() {
         if (pendingCount >= learnThresholdFor(word)) {
             dictionaryStore.learn(word, context, contextContext, seedFrequency = pendingCount.toLong(), categoryHint = categoryHint)
             PendingLearnStore.clear(this, word)
+            // D-606: a promotion whose surface is the §6-shaped capitalization of a bundled word the
+            // dictionary knows only as a NON-noun is exactly the "Groß gelernt" class whose wrongly
+            // learned entries later interfere (D-439's mid-sentence override path is the intended
+            // feature; auto-caps slips and German nominalizations are the false-positive sides of the
+            // same coin). The entry IS written (write-first - a learning is ordinary typing's status
+            // quo), but the confirmation chip arms over the bar: tap/typing-on keeps it, the drag-down
+            // unlearns it and vetoes the exact surface. An already-armed D-488 chip (the escalation
+            // branch above) wins - one takeover chip at a time, the first one armed.
+            if (isSuspiciousCapitalizedOverride(word) &&
+                armCapsLearnConfirmDuringCommit(word, context, contextContext)
+            ) {
+                return LearnOutcome.PROMOTED_CAPS_CONFIRM
+            }
             return LearnOutcome.PROMOTED
         }
         return LearnOutcome.PENDING
+    }
+    
+    /**
+     * D-606: whether [word]'s promotion is the "groß gelerntes Nicht-Nomen" shape the confirmation chip
+     * exists for - and nothing else. Four conditions, each with its own escape hatch:
+     *
+     * 1. The word is a bundled entry in some casing ([bundledCasingOf]) - the chip's question ("the
+     *    dictionary knows this word only as a non-noun, is this capital right?") is meaningless for a
+     *    word with no stock reading at all, and the D-404 noun hint already covers those.
+     * 2. Only the first character differs from the bundled casing ([differsOnlyInFirstChar]) - anything
+     *    beyond that (an acronym's "MSCI", a stylised "FRoh") is recognisably deliberate and keeps the
+     *    ordinary silent D-264 override learning.
+     * 3. The token was NOT at a sentence start - there, D-271 already prevents the learning outright, so
+     *    there is nothing to confirm (and without this guard the chip could never fire at all, since
+     *    every sentence-start commit of a bundled word takes the skip branch above instead).
+     * 4. The bundled stock word's own tags (a folded read - the stock entry's readings) carry NO noun
+     *    reading. `NOUN` covers D-342's NOUN_OR_VERB rework's outputs (those rows carry both tags), and
+     *    [PartOfSpeech.PROPER_NOUN] counts as noun-capable too; an empty/unannotated entry never
+     *    triggers the chip ("bekannt als nicht-Nomen" requires knowing, not guessing).
+     *
+     * False positives are accepted by design and resolved BY the chip: a homograph surname (D-439's own
+     * "Fröhlich") and a German nominalization are legitimate capitalizations a deliberate user keeps
+     * with one tap or by simply typing on - while an accidental one (a repeated auto-caps slip, a
+     * wrongly-tagged noun the data gap class keeps producing) is now one drag away from permanently
+     * fixed. Deliberately NOT part of the trigger: the mirrored lowercase-override-of-a-noun case
+     * (typing "fröhlich" over a bundled capitalized noun) - that surface carries no wrong-capital
+     * interference, so it keeps learning silently.
+     *
+     * @param word the word just promoted (its exact committed casing)
+     * @return true when the D-606 confirmation chip must arm over this promotion
+     */
+    private fun isSuspiciousCapitalizedOverride(word: String): Boolean {
+        if (!word.first().isUpperCase()) {
+            return false
+        }
+        if (tokenSentenceStart) {
+            return false
+        }
+        val bundledCasing = dictionaryStore.bundledCasingOf(word) ?: return false
+        if (bundledCasing == word) {
+            return false
+        }
+        if (!differsOnlyInFirstChar(word, bundledCasing)) {
+            return false
+        }
+        val tags = dictionaryStore.partsOfSpeech(word)
+        if (tags.isEmpty()) {
+            return false
+        }
+        return tags.none { it == PartOfSpeech.NOUN || it == PartOfSpeech.PROPER_NOUN }
     }
     
     /**
@@ -8241,13 +8462,19 @@ class AdaptKeyService : InputMethodService() {
      * `refreshSuggestions()`'s own orchestrator-capture pattern (a later language switch or model
      * removal must not make an in-flight background task write into the wrong store or crash on a closed
      * one). [Tier3Provider.predictFamily] is synchronous and heavy, like [Tier3Provider.predict] itself, so
-     * it must never run on this (the IME's) calling thread.
+     * it must never run on this (the IME's) calling thread. D-606: [LearnOutcome.PROMOTED_CAPS_CONFIRM]
+     * qualifies too - it is a [PROMOTED] with a chip on top, not a different write.
      * 
      * @param word the word just learned (its own canonical casing)
      * @param outcome this call's own [learnWord]/[learnWordStrong] outcome
      */
     private fun dispatchFamilyLearning(word: String, outcome: LearnOutcome) {
-        if (outcome != LearnOutcome.LEARNED && outcome != LearnOutcome.PROMOTED) {
+        // D-606: PROMOTED_CAPS_CONFIRM wrote the same entry a PROMOTED one did, so its family-learning
+        // eligibility is identical.
+        if (outcome != LearnOutcome.LEARNED &&
+            outcome != LearnOutcome.PROMOTED &&
+            outcome != LearnOutcome.PROMOTED_CAPS_CONFIRM
+        ) {
             return
         }
         val provider = onnxProvider ?: return
@@ -8365,7 +8592,9 @@ class AdaptKeyService : InputMethodService() {
     private fun unlearnWord(record: LearnRecord) {
         when (record.outcome) {
             LearnOutcome.SKIPPED -> {}
-            LearnOutcome.LEARNED, LearnOutcome.PROMOTED ->
+            // D-606: PROMOTED_CAPS_CONFIRM reverses identically - the entry behind it was written the
+            // same way; only the chip over it differed.
+            LearnOutcome.LEARNED, LearnOutcome.PROMOTED, LearnOutcome.PROMOTED_CAPS_CONFIRM ->
                 dictionaryStore.unlearn(record.word, record.previousWord, record.previousPreviousWord)
             LearnOutcome.PENDING -> PendingLearnStore.decrement(this, record.word)
         }
@@ -8440,7 +8669,13 @@ class AdaptKeyService : InputMethodService() {
      *         the pop assumes the record `rememberForBackspaceUnlearn` just added actually exists.
      */
     private fun learnWordStrong(word: String?): Boolean {
-        if (word.isNullOrEmpty() || !isLearnableWord(word) || dictionaryStore.isBlacklisted(word)) {
+        if (word.isNullOrEmpty() || !isLearnableWord(word) ||
+            dictionaryStore.isBlacklisted(word) || dictionaryStore.isCasingBlacklisted(word)
+        ) {
+            // D-606: the casing-scoped veto gates this authoritative path exactly like the folded one -
+            // the undo-relearn and fusion-fragment callers are deliberate user corrections, but a surface
+            // the user explicitly rejected via the D-606 chip stays rejected ("blacklisting is meant to be
+            // a lasting exclusion from every learning pipeline", the D-253 reasoning extended to casings).
             return false
         }
         val bundledCasing = dictionaryStore.bundledCasingOf(word)
@@ -8705,6 +8940,11 @@ class AdaptKeyService : InputMethodService() {
             // D-488: the explicit confirm - the ONLY tap that ever leads to a blacklist write from the
             // keyboard surface (see settleBlacklistConfirmation for what it writes).
             SuggestionController.Kind.BLACKLIST_CONFIRM -> confirmBlacklistConfirmation()
+            
+            // D-606: the explicit keep - the mirror image of the tap above with the opposite polarity:
+            // the entry was already written, so this tap only confirms the status quo (the mirror of
+            // "the tap is the only write" is "the drag-down is the only unlearn").
+            SuggestionController.Kind.LEARNED_CAPS_CONFIRM -> keepCapsLearnConfirmation()
             
             // D-247: purely informational + a drag target (see SuggestionBarView's own two-zone handling) -
             // a plain tap commits nothing; it just dismisses the confirmation back to ordinary predictions,

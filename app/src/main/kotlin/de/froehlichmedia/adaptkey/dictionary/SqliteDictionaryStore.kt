@@ -107,6 +107,14 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
         database.execSQL(
             "CREATE TABLE IF NOT EXISTS $TABLE_PENDING_BLACKLIST (wkey TEXT PRIMARY KEY, ts INTEGER NOT NULL)"
         )
+        // D-606: the casing-scoped blacklist - exact surfaces only (the column is literally named
+        // `surface`: unlike TABLE_BLACKLIST's `wkey`, its value is never lowered). Additive/idempotent
+        // like every other table in this method, reaching an already-installed device without a
+        // DATABASE_VERSION bump. A rejected "Fröhlich" lives here while the bundled stock word
+        // "fröhlich" stays completely untouched in TABLE_WORDS/TABLE_BLACKLIST terms.
+        database.execSQL(
+            "CREATE TABLE IF NOT EXISTS $TABLE_BLACKLIST_CASING (surface TEXT PRIMARY KEY, origin TEXT, added_at INTEGER)"
+        )
         // D-178: tracks the bundled dictionary content version so DictionaryLoader can tell an
         // already-seeded store apart from one still holding pre-D-177 words that were learned straight into
         // TABLE_WORDS, back when learn() had no separate table to write to yet.
@@ -896,6 +904,31 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
     }
     
     /**
+     * D-606: every casing-scoped rejection, for the backup/export feature (§21) - a rejected
+     * "Fröhlich" must survive a device switch exactly like any other personal exclusion, or the
+     * rejected surface silently becomes promotable again on the target device. Every row is
+     * user-created by construction (the chip is the only writer), so no category filter is needed.
+     *
+     * @return every casing-scoped entry with its provenance, ordered alphabetically
+     */
+    fun userCasingBlacklistEntries(): List<BlacklistEntry> {
+        val result = ArrayList<BlacklistEntry>()
+        db.rawQuery("SELECT surface, origin, added_at FROM $TABLE_BLACKLIST_CASING ORDER BY surface ASC", null).use { cursor ->
+            while (cursor.moveToNext()) {
+                result.add(
+                    BlacklistEntry(
+                        word = cursor.getString(0),
+                        category = BlacklistCategory.USER,
+                        origin = runCatching { BlacklistOrigin.valueOf(cursor.getString(1)) }.getOrDefault(BlacklistOrigin.UNKNOWN),
+                        addedAtMillis = if (cursor.isNull(2)) 0L else cursor.getLong(2)
+                    )
+                )
+            }
+        }
+        return result
+    }
+    
+    /**
      * D-278: every provisional-pending-blacklist mark (G-04/W-01), for the backup/export feature (§21).
      * 
      * @return every row of [TABLE_PENDING_BLACKLIST], in no particular order
@@ -1306,6 +1339,16 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
     
     override fun blacklist(word: String, category: BlacklistCategory, origin: BlacklistOrigin, addedAtMillis: Long) {
         val key = word.lowercase()
+        // D-606 Nebenbefund (documented, deliberately NOT fixed in the D-606 round): this fold is the
+        // one place where a rejection aimed at ONE casing silently hits BOTH. Every G-04/W-03/escalation
+        // write routes through here, so today a user dragging the capitalized "Fröhlich" into the trash
+        // (or forbidding it via the W-03 chip's deep zone) writes wkey "fröhlich" and thereby condemns
+        // the bundled stock adjective "fröhlich" too - exactly the "a normal word is on the blacklist"
+        // symptom class D-253/D-254 fought, just reached through the casing rather than the word.
+        // D-606's own TABLE_BLACKLIST_CASING is the exact-match template for healing this: a future
+        // round can either route casing-sensitive rejections there or teach this table a surface
+        // column, but that changes the semantics of every existing row and all folded lookups at once
+        // and was explicitly out of D-606's scope.
         if (blacklistCategory(key) != null) {
             // D-488: an existing row keeps its original provenance - only the category updates (see the
             // interface's own contract). The old INSERT OR REPLACE would have silently reset when/how the
@@ -1388,6 +1431,65 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
             }
         }
         return result
+    }
+    
+    override fun blacklistCasing(surface: String, origin: BlacklistOrigin, addedAtMillis: Long) {
+        if (casingBlacklistEntry(surface) != null) {
+            // D-606: an existing row keeps its original provenance - the same contract [blacklist]'s
+            // own upsert follows (a repeat rejection cannot reset an entry's age).
+            return
+        }
+        val values = ContentValues().apply {
+            // Deliberately NOT lowered - [surface] is the exact rejected spelling, and every read in
+            // this family matches it case-sensitively (see [casingBlacklistEntry]'s KDoc).
+            put("surface", surface)
+            put("origin", origin.name)
+            put("added_at", addedAtMillis)
+        }
+        db.insertWithOnConflict(TABLE_BLACKLIST_CASING, null, values, SQLiteDatabase.CONFLICT_REPLACE)
+    }
+    
+    override fun casingBlacklistEntry(surface: String): BlacklistEntry? {
+        db.rawQuery(
+            "SELECT surface, origin, added_at FROM $TABLE_BLACKLIST_CASING WHERE surface = ?",
+            // Exact match, no lowering anywhere - that is the entire point of this table (D-606).
+            arrayOf(surface)
+        ).use { cursor ->
+            if (!cursor.moveToFirst()) {
+                return null
+            }
+            return BlacklistEntry(
+                word = cursor.getString(0),
+                category = BlacklistCategory.USER,
+                origin = runCatching { BlacklistOrigin.valueOf(cursor.getString(1)) }.getOrDefault(BlacklistOrigin.UNKNOWN),
+                addedAtMillis = if (cursor.isNull(2)) 0L else cursor.getLong(2)
+            )
+        }
+    }
+    
+    override fun casingBlacklistedEntries(): List<BlacklistEntry> {
+        val result = ArrayList<BlacklistEntry>()
+        db.rawQuery("SELECT surface, origin, added_at FROM $TABLE_BLACKLIST_CASING", null).use { cursor ->
+            while (cursor.moveToNext()) {
+                result.add(
+                    BlacklistEntry(
+                        word = cursor.getString(0),
+                        category = BlacklistCategory.USER,
+                        origin = runCatching { BlacklistOrigin.valueOf(cursor.getString(1)) }.getOrDefault(BlacklistOrigin.UNKNOWN),
+                        addedAtMillis = if (cursor.isNull(2)) 0L else cursor.getLong(2)
+                    )
+                )
+            }
+        }
+        return result
+    }
+    
+    override fun unblacklistCasing(surface: String) {
+        db.delete(TABLE_BLACKLIST_CASING, "surface = ?", arrayOf(surface))
+    }
+    
+    override fun isCasingBlacklisted(surface: String): Boolean {
+        return casingBlacklistEntry(surface) != null
     }
     
     override fun isEmpty(): Boolean {
@@ -1537,6 +1639,7 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
         private const val TABLE_LEARNED_BIGRAMS = "learned_bigrams"
         private const val TABLE_LEARNED_TRIGRAMS = "learned_trigrams"
         private const val TABLE_PENDING_BLACKLIST = "pending_blacklist"
+    private const val TABLE_BLACKLIST_CASING = "blacklist_casing"
         private const val TABLE_META = "meta"
         private const val META_KEY_BUNDLED_VERSION = "bundled_version"
         private const val META_KEY_INSTALLED_PACK_VERSION = "installed_pack_version"

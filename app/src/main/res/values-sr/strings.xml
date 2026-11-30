@@ -375,6 +375,10 @@
     <!-- D-488: blacklist confirmation chip, its reject zone, and per-entry provenance (drafts). -->
     <string name="suggestion_blacklist_confirm_label">Црна листа: %1$s</string>
     <string name="suggestion_keep_label">Задржи</string>
+
+    <!-- D-606: the "Groß gelernt: X" confirmation chip and its reject drag's drop-zone label. -->
+    <string name="suggestion_learned_caps_confirm_label">Научено великим: %1$s – задржати?</string>
+    <string name="suggestion_caps_reject_label">Не учи</string>
     <string name="learned_words_removed_pending">%1$s заборављено. Ако га поново укуцате, AdaptKey ће питати.</string>
     <string name="blacklist_entry_info_action">Прикажи порекло</string>
     <string name="blacklist_info_origin_label">Порекло</string>
@@ -388,6 +392,11 @@
     <string name="blacklist_origin_backup_import">Обновљено из резервне копије</string>
     <string name="blacklist_origin_bundled_seed">Испоручује се са апликацијом</string>
     <string name="blacklist_origin_unknown">Непознато (из старије верзије)</string>
+
+    <!-- D-606: the casing-scoped entries - Blacklist editor list suffix (they block one exact
+         spelling only, never the lowercase stock word) and the "i" popup's own origin label. -->
+    <string name="blacklist_origin_caps_reject">Научено великим и одбијено</string>
+    <string name="blacklist_casing_suffix">само тачан правопис</string>
     <string name="d506_pack_base_notice">Напомена: језички пакети расту у круговима - немачки пакет прошао је кроз највише њих. Пакет којем још недостају основна побољшања исправки овде носи ознаку основног квалитета, а порука се појављује одмах након инсталације. Недостајуће речи, погрешне или непотребне исправке обично долазе из података пакета, а не из саме апликације. Ако добро знате језик, можете помоћи да се његов пакет побољша (видети водич за сараднике у репозиторијуму пројекта).</string>
     <string name="d602_pack_base_label">Основа</string>
     <string name="d601_imported_base_notice">Инсталирано са основним квалитетом: овај пакет још не садржи сва најновија побољшања исправки (као немачки). Недостаци обично долазе из података пакета, а не из апликације - ако можете помоћи, видети водич за сараднике у репозиторијуму пројекта.</string>

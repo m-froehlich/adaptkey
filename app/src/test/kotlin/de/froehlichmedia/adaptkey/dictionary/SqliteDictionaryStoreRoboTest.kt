@@ -6,6 +6,7 @@ package de.froehlichmedia.adaptkey.dictionary
 import de.froehlichmedia.adaptkey.suggestion.Umlaut
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -839,6 +840,66 @@ class SqliteDictionaryStoreRoboTest {
             store.blacklistEntry("unwort")
         )
         assertEquals(1, store.blacklistedEntries().size)
+        store.close()
+    }
+    
+    @Test
+    fun casingBlacklistRoundTripsCaseSensitivelyAndNeverTouchesTheFoldedTable() {
+        val store = store("blacklist-casing.db")
+        
+        store.blacklistCasing("Fröhlich", BlacklistOrigin.CAPS_REJECT, 1234L)
+        assertEquals(
+            BlacklistEntry("Fröhlich", BlacklistCategory.USER, BlacklistOrigin.CAPS_REJECT, 1234L),
+            store.casingBlacklistEntry("Fröhlich")
+        )
+        // The entire point (D-606): the veto is exact-match only - no casing folds into it, and no
+        // folded lookup ever consults it.
+        assertTrue(store.isCasingBlacklisted("Fröhlich"))
+        assertFalse(store.isCasingBlacklisted("fröhlich"))
+        assertFalse(store.isCasingBlacklisted("FRÖHLICH"))
+        assertFalse(store.isBlacklisted("fröhlich"))
+        assertFalse(store.isBlacklisted("Fröhlich"))
+        assertTrue(store.blacklistedWords().isEmpty())
+        
+        // D-606: the provenance contract mirrors blacklist()'s own - a repeat write keeps the original.
+        store.blacklistCasing("Fröhlich", BlacklistOrigin.BACKUP_IMPORT, 9999L)
+        assertEquals(BlacklistOrigin.CAPS_REJECT, store.casingBlacklistEntry("Fröhlich")?.origin)
+        assertEquals(1234L, store.casingBlacklistEntry("Fröhlich")?.addedAtMillis)
+        assertEquals(1, store.casingBlacklistedEntries().size)
+        
+        // The editor's removal path re-admits the surface.
+        store.unblacklistCasing("Fröhlich")
+        assertFalse(store.isCasingBlacklisted("Fröhlich"))
+        assertNull(store.casingBlacklistEntry("Fröhlich"))
+        store.close()
+    }
+    
+    @Test
+    fun preD606DatabasesGetTheCasingTableAdditivelyOnFirstOpen() {
+        // Build a pre-D-606 database by hand - exactly the on-disk shape an already-installed device
+        // carries: every table of the previous schema, no blacklist_casing anywhere.
+        val context = RuntimeEnvironment.getApplication()
+        val name = "blacklist-casing-migration.db"
+        context.deleteDatabase(name)
+        val oldDb = context.openOrCreateDatabase(name, android.content.Context.MODE_PRIVATE, null)
+        oldDb.execSQL("CREATE TABLE words (wkey TEXT PRIMARY KEY, word TEXT NOT NULL, freq INTEGER NOT NULL, pos TEXT NOT NULL, lemma TEXT)")
+        oldDb.execSQL("CREATE TABLE bigrams (prevkey TEXT NOT NULL, wkey TEXT NOT NULL, count INTEGER NOT NULL, PRIMARY KEY (prevkey, wkey))")
+        oldDb.execSQL("CREATE TABLE blacklist (wkey TEXT PRIMARY KEY, category TEXT NOT NULL, origin TEXT, added_at INTEGER)")
+        oldDb.execSQL("CREATE TABLE learned (wkey TEXT PRIMARY KEY, word TEXT NOT NULL, freq INTEGER NOT NULL, pos TEXT NOT NULL, last_touched INTEGER NOT NULL DEFAULT 0, lemma TEXT)")
+        oldDb.execSQL("CREATE TABLE learned_bigrams (prevkey TEXT NOT NULL, wkey TEXT NOT NULL, count INTEGER NOT NULL, last_touched INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (prevkey, wkey))")
+        oldDb.execSQL("CREATE TABLE learned_trigrams (w1key TEXT NOT NULL, w2key TEXT NOT NULL, wkey TEXT NOT NULL, count INTEGER NOT NULL, last_touched INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (w1key, w2key, wkey))")
+        oldDb.execSQL("CREATE TABLE pending_blacklist (wkey TEXT PRIMARY KEY, ts INTEGER NOT NULL)")
+        oldDb.execSQL("CREATE TABLE meta (key TEXT PRIMARY KEY, value TEXT NOT NULL)")
+        oldDb.version = 1
+        oldDb.close()
+        
+        val store = store(name)
+        
+        // The additive CREATE TABLE IF NOT EXISTS must have brought the table up without any destructive
+        // version bump, and the first rejection writes and reads straight through.
+        store.blacklistCasing("Jetzt", BlacklistOrigin.CAPS_REJECT, 777L)
+        assertTrue(store.isCasingBlacklisted("Jetzt"))
+        assertFalse(store.isCasingBlacklisted("jetzt"))
         store.close()
     }
     

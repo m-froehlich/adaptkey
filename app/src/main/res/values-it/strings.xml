@@ -375,6 +375,10 @@
     <!-- D-488: blacklist confirmation chip, its reject zone, and per-entry provenance (drafts). -->
     <string name="suggestion_blacklist_confirm_label">Lista nera: %1$s</string>
     <string name="suggestion_keep_label">Mantieni</string>
+
+    <!-- D-606: the "Groß gelernt: X" confirmation chip and its reject drag's drop-zone label. -->
+    <string name="suggestion_learned_caps_confirm_label">Appreso in maiuscolo: %1$s — mantenere?</string>
+    <string name="suggestion_caps_reject_label">Non imparare</string>
     <string name="learned_words_removed_pending">%1$s dimenticata. Se la digiti di nuovo, AdaptKey te lo chiederà.</string>
     <string name="blacklist_entry_info_action">Mostra origine</string>
     <string name="blacklist_info_origin_label">Origine</string>
@@ -388,6 +392,11 @@
     <string name="blacklist_origin_backup_import">Ripristinata da un backup</string>
     <string name="blacklist_origin_bundled_seed">Inclusa con l\'app</string>
     <string name="blacklist_origin_unknown">Sconosciuto (da una versione precedente)</string>
+
+    <!-- D-606: the casing-scoped entries - Blacklist editor list suffix (they block one exact
+         spelling only, never the lowercase stock word) and the "i" popup's own origin label. -->
+    <string name="blacklist_origin_caps_reject">Appreso in maiuscolo e rifiutato</string>
+    <string name="blacklist_casing_suffix">solo la grafia esatta</string>
     <string name="d506_pack_base_notice">Nota: i pacchetti linguistici crescono per round - quello tedesco ne ha affrontati più di tutti. Un pacchetto a cui mancano ancora i miglioramenti essenziali delle correzioni porta qui la sua etichetta di qualità di base, e l’avviso appare subito dopo l’installazione. Le parole mancanti, le correzioni errate o indesiderate di solito derivano dai dati del pacchetto, non dall’app stessa. Se conosci bene una lingua, puoi contribuire a migliorarne il pacchetto (vedi la guida per i contributi nel repository del progetto).</string>
     <string name="d602_pack_base_label">Base</string>
     <string name="d601_imported_base_notice">Installato con qualità di base: questo pacchetto non include ancora tutti gli ultimi miglioramenti di correzione (come quello tedesco). Le imperfezioni di solito derivano dai dati del pacchetto, non dall’app - consulta la guida per i contributi nel repository del progetto se puoi aiutare.</string>

@@ -375,6 +375,10 @@
     <!-- D-488: blacklist confirmation chip, its reject zone, and per-entry provenance (drafts). -->
     <string name="suggestion_blacklist_confirm_label">Чорний список: %1$s</string>
     <string name="suggestion_keep_label">Залишити</string>
+
+    <!-- D-606: the "Groß gelernt: X" confirmation chip and its reject drag's drop-zone label. -->
+    <string name="suggestion_learned_caps_confirm_label">Запам’ятовано з великої: %1$s — залишити?</string>
+    <string name="suggestion_caps_reject_label">Не запам’ятовувати</string>
     <string name="learned_words_removed_pending">%1$s забуто. Якщо ви введете його знову, AdaptKey запитає.</string>
     <string name="blacklist_entry_info_action">Показати походження</string>
     <string name="blacklist_info_origin_label">Походження</string>
@@ -388,6 +392,11 @@
     <string name="blacklist_origin_backup_import">Відновлено з резервної копії</string>
     <string name="blacklist_origin_bundled_seed">Постачається з програмою</string>
     <string name="blacklist_origin_unknown">Невідомо (з попередньої версії)</string>
+
+    <!-- D-606: the casing-scoped entries - Blacklist editor list suffix (they block one exact
+         spelling only, never the lowercase stock word) and the "i" popup's own origin label. -->
+    <string name="blacklist_origin_caps_reject">Запам’ятовано з великої та відхилено</string>
+    <string name="blacklist_casing_suffix">лише точне написання</string>
     <string name="d506_pack_base_notice">Примітка: мовні пакети зростають раундами - німецький пакет пройшов через більшість із них. Пакет, якому ще бракує ключових покращень виправлень, носить тут позначку базової якості, і повідомлення з\'являється одразу після встановлення. Відсутні слова, помилкові чи небажані виправлення зазвичай походять із даних пакета, а не з самої програми. Якщо ви добре володієте мовою, ви можете допомогти покращити її пакет (дивіться посібник учасника у репозиторії проєкту).</string>
     <string name="d602_pack_base_label">База</string>
     <string name="d601_imported_base_notice">Встановлено з базовою якістю: у цьому пакеті ще немає всіх останніх покращень виправлень (як у німецькому). Недоліки зазвичай походять із даних пакета, а не з самої програми - якщо можете допомогти, дивіться посібник учасника у репозиторії проєкту.</string>

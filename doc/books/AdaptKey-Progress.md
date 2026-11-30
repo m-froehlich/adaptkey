@@ -570,6 +570,59 @@ gelöst.** Device-Runde: größtenteils bestätigt (Chips, Kontraktionen, stille
 
 - **D-605 [Alt Assignment Operator Relocation] - RESOLVED, device-confirmed (2026-11-30, §608 + device addendum: der Nutzer-Zyklus auf 1.4.13/649 bestätigt die Runde - „Passt perfekt auf dem Gerät", kein Irritant, nichts wieder geöffnet; bump 1.4.12 -> 1.4.13 (648 -> 649) + Release-APK sha256 d43c586ff61366eb4ed1a46f434d52e36c9d6024f38651065cf6acec706b6be9; Nutzer-Request vom 2026-11-29, Ecken-Call für `+` in derselben Sitzung geklärt: LINKE Ecke auf c): die Operatoren-Verlagerungsrunde der Alt-Belegung - `*` wird Rechts-Ecke (Release-Default) des f, das ƒ (Spezial-f) wandert als Kompensation auf f's LINKE Ecke (Dual-Corner-Straddle `[ƒ | *]`), die linke `*`-Ecke des s fällt mit derselben Runde weg (s committet ß wieder direkt); der §2.8-`+`-Slot (erste dritte-Reihe-Taste y/z/w) ist retired - das `+` liegt jetzt als per-letter LINKE Ecke auf dem c (dritte Reihe, dritter Key, in allen drei lateinischen Geometrien screen-stabil): ohne Pack-Buchstaben (de/en) ist die lone left corner der Release-Default und committet `+` direkt, ein Pack-Buchstabe (fr ç, cs č, tr ç, pl ć ...) behält seine rechte Ecke mit dem `+` als erster Popup-Zelle; `-` auf g und `/` auf v als RECHTE Ecken, beide redundant zum Komma-Popup (bleibt) und zur Zahlreihe (bleibt); b bleibt frei. Pack-Ripple nach D-513-§7.5-Präzedenz: die veraltete Basiskopie `f=ƒ` flog aus ALLEN 24 Overlay-Packs (Union-Merge hätte sonst die ƒ als Release-Default behalten - die Reform hätte diese Sprachen nie erreicht), de zurück auf exakte Basemap-Parität (`f=*`, `g=-`/`v=/` neu, c bewusst außen - dessen + ist code-seitig), 25 Packs gebumpt (de 60→61, Rest +1), Zips neu gebaut und aus dem Archiv verifiziert; lv's eigenes `f=„` (low-quote-Typografie, Lettisch liest low...high) ist nie Basiskopie und behält seine Ecke (Base-Stern hängt ans Popup). Rot-Guard-Test pinnt `merged f == *` für jedes Overlay-Pack + die lv-Ausnahme; Nicht-Latein (Griechisch, Kyrillisch, az) unberührt (§2.12).** Code: `DEFAULT_LETTER_HINTS` (f/g/v), `BASE_LEFT_CORNERS` (ƒ auf f, + auf c, s-Resteintrag weg), plusSlot-Maschinie entfernt (`letterKey`/`rows`/`AzertyLayout`), Tests (KeyboardLayoutTest, AzertyLayoutTest, LanguageLetterHintsDataTest: tr g Append `ğ,-`, v-Basis-Pin, D-605-Rot-Guard).
 
+- **D-606 [Learned-Caps Confirmation Chip] - IMPLEMENTED (§609) - NOT yet device-confirmed: ein als nicht-Nomen bekanntes
+  Wort, das Groß gelernt wurde, bekommt seine eigene Bestätigung; die Ablehnung landet auf der Blacklist - nur in der
+  großen Schreibweise, nie das kleine Stock-Wort.**
+  Nutzer-Request (2026-11-30, „Wenn ein als nicht-Nomen bekanntes Wort Groß gelernt wurde, braucht es eine Bestätigung.
+  Sonst stört der oft falsche Eintrag später. Bei Ablehnung auf die Blacklist, natürlich nur in der Großen Schreibweise,
+  nicht das kleine Stock-Wort."), die Bewertungsrunde pinnte das Design vor dem Code: Bestätigung statt Verbot
+  (D-264/D-439's bewusster Override und die Homograph-Eigennamen-Klasse bleiben bedienbar - der Chip wird durch Handeln
+  entschieden, nie durch Weitertippen), ein präzise geschnürter Trigger, und der Befund, der die Runde nötig machte: die
+  gefoldete Blacklist ([SqliteDictionaryStore.blacklist] senkt den Key) kann „nur die große Schreibweise" nicht ausdrücken,
+  deshalb bekam die Ablehnung ein eigenes exaktes Zuhause. Die D-547/§560-Jetzt-Runde hatte die Anzeige-Seite dieser
+  Eintragsklasse repariert; diese Runde schließt die Schreib-Seite.
+  Trigger (`isSuspiciousCapitalizedOverride`, geprüft an der EINEN Promotion-Grenze in `promoteOrCountPending`):
+  gebündelte Lesart existiert, die Fläche unterscheidet sich NUR im ersten Buchstaben (alles darüber - Acronym-Stil -
+  bleibt erkennbar absichtlich und lernt still weiter), NICHT am Satzanfang (dort besitzt D-271 die Form - nichts zu
+  bestätigen), und die gebündelten Tags des Stock-Worts tragen keine NOUN/PROPER_NOUN-Lesart (leere Tags triggern nie -
+  „bekannt als nicht-Nomen" erfordert Wissen; D-342's NOUN_OR_VERB-Zeilen tragen beide Tags und gelten als nomenfähig).
+  Der gespiegelte Klein-Override-eines-Nouns-Fall bleibt bewusst still - diese Fläche trägt kein Falsch-Groß-Interferenz.
+  Chip (`LearnedCasingConfirmation`, das reine JVM-Spiegelbild der D-488-Maschine mit umgekehrter Polarität): der Eintrag
+  WIRD geschrieben (write-first - Lernen ist der Status quo des normalen Tippens), und der „❗ Groß gelernt: X – behalten?"
+ -Chip übernimmt die Leiste am [setSuggestionBarItems]-Choke-Point (gleiche Slot-Präzedenz wie der D-488-Chip; die beiden
+  Maschinen schließen sich gegenseitig aus - first armed wins, und `armBlacklistConfirm` lehnt ab, solange der Caps-Chip
+  oben ist). Tap = Behalten, zwei Commits vorbegetippt = Behalten (dieselbe Yield-Schwelle - durchtippen fühlt sich bei
+  beiden Chips identisch an), Feldwechsel = Behalten-und-Weg (das Verlassen eines Felds ist keine Aussage über ein
+  bereits geschehenes Lernen), und der Drag-down in die Tastatur ist die EINE aktive Ablehnung: `forget` +
+  `PendingLearnStore.clear` + die Casus-Veto, alles gegen den Promotion-eigenen aufgezeichneten N-Gramm-Kontext, damit
+  das Undo exakt ist. Ein `LearnOutcome.PROMOTED_CAPS_CONFIRM` läuft unverändert durch die ganze Pipeline (A-07-Undo,
+  D-248-Backspace-Verlernen, Family-Learning) - nur der grüne „Gelernt: X"-Chip wird dafür bewusst NICHT gepinnt (der
+  Takeover hat es dem Nutzer schon gesagt).
+  Veto ([DictionaryStore.blacklistCasing] + vier Geschwister): neue additive Tabelle `blacklist_casing` (surface TEXT
+  PRIMARY KEY, origin, added_at - die Spalte heißt wortwörtlich `surface`, wird NIE gesenkt) im jeweils sprachigen Store,
+  case-sensitiv gematcht, NUR von der Lern-Pipeline konsultiert (neuer learnWord-Zweig vor der learnedCasingOf-Verstärkung,
+  plus learnWordStrong-Gate am autoritativen Pfad) - alle ~22 gefoldeten `isBlacklisted`-Call-Sites (Korrektur/Vorschläge/
+  Glide/Repair) sind per Konstruktion unberührt: „fröhlich" behält Lesarten, Vorschläge und Next-Word-Kontext, während
+  „Fröhlich" nie wieder promoted werden kann. Entfernung über den Blacklist-Editor, der die Exakt-Flächen-Zeilen jetzt
+  neben den gefoldeten listet (Suffix „nur exakte Schreibweise", Entfernung via `unblacklistCasing`, Provenienz-Popup mit
+  dem neuen `CAPS_REJECT`-Origin). Backups bumpen auf v3: jede Sprachsektion trägt `casingBlacklist` (im Decode-Pfad
+  optional - eine v1/v2-Datei liest als leer), Export via `userCasingBlacklistEntries()`, Import durch dasselbe
+  UNKNOWN→BACKUP_IMPORT-Mapping wie die gefoldete Blacklist. UI-Strings ×4 (Chip-Label, Drag-Zone „Nicht lernen",
+  Origin-Label, Listen-Suffix) über alle 32 Locales gemäß UiLocaleConsistencyTest-Vertrag.
+  Nebenbefund dokumentiert, bewusst NICHT gefixt: die Fold-Konflation ist auch ein Geste-Pfad-Problem - ein G-04
+  Trash-Drag (oder die W-03-Tiefe) auf ein groß gebündeltes Wort schreibt heute den gefoldeten Key und verdammt das
+  Stock-Wort mit; genau diese Defektklasse hat der neue Chip für Lern-Ablehnungen vermieden. Markiert an beiden Stellen
+  ([SqliteDictionaryStore.blacklist]'s Fold und [onBlacklistWord]'s Eintritt) mit der Exakt-Tabelle als Heilungs-Vorlage;
+  eine eigene künftige Casus-Semantik-Runde.
+  Tests: `LearnedCasingConfirmationTest` +7 (Maschine: Arm/Tap-Behalten, First-Arm-Wins, Reject trägt den
+  Promotion-Kontext, Yield=Behalten, Feldwechsel=Behalten, No-ops ohne Pending, Counter-Reset),
+  `InMemoryDictionaryStoreTest` +4 (Exakt-Match-Veto, Provenienz-Behaltung, Wieder-Zulassung, Koexistenz mit der
+  gefoldeten Tabelle), `SqliteDictionaryStoreRoboTest` +2 (case-sensitiver Round Trip inkl. Isolation der gefoldeten
+  Tabelle; die pre-D-606-Datenbank bekommt die Tabelle additiv beim ersten Öffnen), `BackupJsonCodecRoboTest` +2
+  (Exakt-Flächen-Encode/Round Trip; eine pre-D-606-Sektion ohne den Key dekodiert leer),
+  `BackupExporterImporterRoboTest` +2 (Round Trip bewahrt Fläche+Provenienz; UNKNOWN→BACKUP_IMPORT). Spec
+  W-03/W-04/A-04-Addenda, Topics D-606-Zeile (nächste freie D-607), History §609.
+
 - **D-554 [Wisch-Hoch: Zahlenreihe + Extra-Reihe] - IMPLEMENTED (§562, v1.3.24/624) - NOT yet device-confirmed: the C-09-off letters surface gets
   its digits back by gesture - the §48 swipe-up reveals the number row together with the extra row.**
   User request (2026-11-19); the digits-as-Alt-Belegung alternative was rejected by the user themselves

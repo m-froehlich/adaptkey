@@ -375,6 +375,10 @@
     <!-- D-488: blacklist confirmation chip, its reject zone, and per-entry provenance (drafts). -->
     <string name="suggestion_blacklist_confirm_label">Daftar hitam: %1$s</string>
     <string name="suggestion_keep_label">Simpan</string>
+
+    <!-- D-606: the "Groß gelernt: X" confirmation chip and its reject drag's drop-zone label. -->
+    <string name="suggestion_learned_caps_confirm_label">Dipelajari kapital: %1$s — pertahankan?</string>
+    <string name="suggestion_caps_reject_label">Jangan pelajari</string>
     <string name="learned_words_removed_pending">%1$s dilupakan. Jika Anda mengetiknya lagi, AdaptKey akan bertanya.</string>
     <string name="blacklist_entry_info_action">Tampilkan asal</string>
     <string name="blacklist_info_origin_label">Asal</string>
@@ -388,6 +392,11 @@
     <string name="blacklist_origin_backup_import">Dipulihkan dari cadangan</string>
     <string name="blacklist_origin_bundled_seed">Termasuk dalam aplikasi</string>
     <string name="blacklist_origin_unknown">Tidak diketahui (dari versi sebelumnya)</string>
+
+    <!-- D-606: the casing-scoped entries - Blacklist editor list suffix (they block one exact
+         spelling only, never the lowercase stock word) and the "i" popup's own origin label. -->
+    <string name="blacklist_origin_caps_reject">Dipelajari kapital dan ditolak</string>
+    <string name="blacklist_casing_suffix">hanya ejaan persis</string>
     <string name="d506_pack_base_notice">Catatan: paket bahasa tumbuh dalam putaran - paket Jerman telah melewati paling banyak putaran. Paket yang masih kekurangan penyempurnaan koreksi inti memuat label kualitas dasar di sini, dan pemberitahuan muncul tepat setelah instalasi. Kata yang hilang, koreksi yang salah atau tidak diinginkan biasanya berasal dari data paket, bukan dari aplikasi itu sendiri. Jika Anda menguasai suatu bahasa dengan baik, Anda dapat membantu memperbaiki paketnya (lihat panduan kontribusi di repositori proyek).</string>
     <string name="d602_pack_base_label">Dasar</string>
     <string name="d601_imported_base_notice">Terpasang dengan kualitas dasar: paket ini belum memuat semua penyempurnaan koreksi terbaru (seperti paket Jerman). Kekurangan biasanya berasal dari data paket, bukan dari aplikasi - lihat panduan kontribusi di repositori proyek jika Anda ingin membantu.</string>

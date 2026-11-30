@@ -44,6 +44,7 @@ object BackupJsonCodec {
     private const val FIELD_LEARNED_TRIGRAMS = "learnedTrigrams"
     private const val FIELD_BLACKLIST = "blacklist"
     private const val FIELD_PENDING_BLACKLIST = "pendingBlacklist"
+    private const val FIELD_CASING_BLACKLIST = "casingBlacklist"
     
     private const val FIELD_WORD = "word"
     private const val FIELD_POS = "pos"
@@ -196,6 +197,18 @@ object BackupJsonCodec {
             pending.put(pendingObj)
         }
         obj.put(FIELD_PENDING_BLACKLIST, pending)
+        // D-606: the casing-scoped rejections travel exactly like the folded blacklist above, but under
+        // their exact surface (no lowering anywhere in this section's round-trip - that is the data's
+        // entire point).
+        val casingBlacklist = JSONArray()
+        section.casingBlacklist.forEach { entry ->
+            val entryObj = JSONObject()
+            entryObj.put(FIELD_WORD, entry.word)
+            entryObj.put(FIELD_ORIGIN, entry.origin.name)
+            entryObj.put(FIELD_ADDED_AT, entry.addedAtMillis)
+            casingBlacklist.put(entryObj)
+        }
+        obj.put(FIELD_CASING_BLACKLIST, casingBlacklist)
         return obj
     }
     
@@ -251,6 +264,21 @@ object BackupJsonCodec {
             val pendingObj = pendingArray.getJSONObject(i)
             PendingBlacklistEntry(pendingObj.getString(FIELD_WORD), pendingObj.getLong(FIELD_TIMESTAMP))
         }
-        return LanguageSection(learnedWords, learnedBigrams, learnedTrigrams, blacklist, pendingBlacklist)
+        // D-606: the v3 casing section - optional, so a v1/v2 file (whose sections have no such key)
+        // decodes as empty and imports nothing here; the exporter of this build always writes the key.
+        val casingBlacklist = obj.optJSONArray(FIELD_CASING_BLACKLIST)?.let { casingArray ->
+            (0 until casingArray.length()).mapNotNull { i ->
+                val entryObj = casingArray.getJSONObject(i)
+                val origin = runCatching { BlacklistOrigin.valueOf(entryObj.getString(FIELD_ORIGIN)) }
+                    .getOrDefault(BlacklistOrigin.UNKNOWN)
+                BlacklistEntry(
+                    entryObj.getString(FIELD_WORD),
+                    BlacklistCategory.USER,
+                    origin,
+                    entryObj.optLong(FIELD_ADDED_AT, 0L)
+                )
+            }
+        } ?: emptyList()
+        return LanguageSection(learnedWords, learnedBigrams, learnedTrigrams, blacklist, pendingBlacklist, casingBlacklist)
     }
 }

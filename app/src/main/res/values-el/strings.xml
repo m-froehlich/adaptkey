@@ -435,6 +435,10 @@
     <!-- D-488: blacklist confirmation chip, its reject zone, and per-entry provenance (drafts). -->
     <string name="suggestion_blacklist_confirm_label">Λίστα αποκλεισμού: %1$s</string>
     <string name="suggestion_keep_label">Διατήρηση</string>
+
+    <!-- D-606: the "Groß gelernt: X" confirmation chip and its reject drag's drop-zone label. -->
+    <string name="suggestion_learned_caps_confirm_label">Έμαθα με κεφαλαίο: %1$s — διατήρηση;</string>
+    <string name="suggestion_caps_reject_label">Χωρίς εκμάθηση</string>
     <string name="learned_words_removed_pending">%1$s ξεχάστηκε. Αν το πληκτρολογήσεις ξανά, το AdaptKey θα σε ρωτήσει.</string>
     <string name="blacklist_entry_info_action">Προβολή προέλευσης</string>
     <string name="blacklist_info_origin_label">Προέλευση</string>
@@ -448,6 +452,11 @@
     <string name="blacklist_origin_backup_import">Επαναφέρθηκε από αντίγραφο ασφαλείας</string>
     <string name="blacklist_origin_bundled_seed">Συμβαδίλειο με την εφαρμογή</string>
     <string name="blacklist_origin_unknown">Άγνωστο (από προηγούμενη έκδοση)</string>
+
+    <!-- D-606: the casing-scoped entries - Blacklist editor list suffix (they block one exact
+         spelling only, never the lowercase stock word) and the "i" popup's own origin label. -->
+    <string name="blacklist_origin_caps_reject">Εκμαθημένο με κεφαλαίο και απορριφθέν</string>
+    <string name="blacklist_casing_suffix">μόνο η ακριβής ορθογραφία</string>
     <string name="d506_pack_base_notice">Σημείωση: τα γλωσσικά πακέτα μεγαλώνουν σε γύρους - το γερμανικό πακέτο έχει περάσει από τους περισσότερους από αυτούς. Ένα πακέτο που εξακολουθεί να λείπουν βασικές βελτιώσεις διόρθωσης φέρει εδώ την ετικέτα βασικής ποιότητας, και η ειδοποίηση εμφανίζεται αμέσως μετά την εγκατάσταση. Λέξεις που λείπουν, λανθασμένες ή ανεπιθύμητες διορθώσεις προέρχονται συνήθως από τα δεδομένα του πακέτου, όχι από την ίδια την εφαρμογή. Αν γνωρίζετε καλά μια γλώσσα, μπορείτε να βοηθήσετε στη βελτίωση του πακέτου της (βλ. οδηγό συνεισφοράς στο αποθετήριο του έργου).</string>
     <string name="d602_pack_base_label">Βασικό</string>
     <string name="d601_imported_base_notice">Εγκαταστάθηκε με βασική ποιότητα: αυτό το πακέτο δεν περιλαμβάνει ακόμη όλες τις τελευταίες βελτιώσεις διόρθωσης (όπως το γερμανικό). Οι ατέλειες προέρχονται συνήθως από τα δεδομένα του πακέτου, όχι από την εφαρμογή - αν μπορείτε να βοηθήσετε, δείτε τον οδηγό συνεισφοράς στο αποθετήριο του έργου.</string>

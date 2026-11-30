@@ -54,6 +54,11 @@ class BlacklistActivity : SettingsScreenActivity() {
     private lateinit var emptyView: TextView
     private lateinit var adapter: ArrayAdapter<String>
     private val words = ArrayList<String>()
+    // D-606: the exact-surface entries of the casing-scoped table (blacklist_casing), listed alongside
+    // the folded ones so a rejected "Fröhlich" is findable and removable here. Removal and the provenance
+    // popup must route to the casing-scoped store methods for these rows - a folded unblacklist call
+    // would miss them by design (that is the whole point of the exact-match table).
+    private val casingWords = HashSet<String>()
     // D-206: bundled entries (e.g. the archaic-spelling seed) are rarely of interest and should rarely be
     // removed at all - the list starts filtered to user-added entries only; this reveals bundled ones too.
     private var showBundled = false
@@ -184,7 +189,14 @@ class BlacklistActivity : SettingsScreenActivity() {
             .setView(container)
             .setNegativeButton(android.R.string.cancel, null)
             .setNeutralButton(R.string.blacklist_remove_confirm_action) { _, _ ->
-                store.unblacklist(word)
+                // D-606: a casing-scoped row is removed through its own exact-match API - a folded
+                // unblacklist call can never reach it (by design), and must not: removing "Fröhlich"
+                // here must not touch a folded "fröhlich" row that may legitimately exist beside it.
+                if (word in casingWords) {
+                    store.unblacklistCasing(word)
+                } else {
+                    store.unblacklist(word)
+                }
                 Toast.makeText(this, getString(R.string.blacklist_removed, word), Toast.LENGTH_SHORT).show()
                 refresh()
             }
@@ -218,7 +230,10 @@ class BlacklistActivity : SettingsScreenActivity() {
      * (origin UNKNOWN, timestamp 0) honestly says so.
      */
     private fun showBlacklistEntryInfo(word: String) {
-        val entry = store.blacklistEntry(word) ?: return
+        // D-606: casing-scoped rows read their provenance from the exact-match table; a folded lookup
+        // would answer null for them (also by design).
+        val entry = (if (word in casingWords) store.casingBlacklistEntry(word) else store.blacklistEntry(word))
+            ?: return
         val originLabel = when (entry.origin) {
             BlacklistOrigin.GESTURE_G04 -> getString(R.string.blacklist_origin_gesture_g04)
             BlacklistOrigin.ESCALATION -> getString(R.string.blacklist_origin_escalation)
@@ -226,6 +241,7 @@ class BlacklistActivity : SettingsScreenActivity() {
             BlacklistOrigin.EDITOR_MANUAL -> getString(R.string.blacklist_origin_editor_manual)
             BlacklistOrigin.BACKUP_IMPORT -> getString(R.string.blacklist_origin_backup_import)
             BlacklistOrigin.BUNDLED_SEED -> getString(R.string.blacklist_origin_bundled_seed)
+            BlacklistOrigin.CAPS_REJECT -> getString(R.string.blacklist_origin_caps_reject)
             BlacklistOrigin.UNKNOWN -> getString(R.string.blacklist_origin_unknown)
         }
         val addedLabel = if (entry.addedAtMillis > 0L) {
@@ -280,14 +296,31 @@ class BlacklistActivity : SettingsScreenActivity() {
      */
     private fun refresh() {
         words.clear()
+        casingWords.clear()
         // D-206: hide BUNDLED entries by default (showBundled = false) - a bundled entry (e.g. the
         // archaic-spelling seed, or the cross-language confusables of §107/§113) is rarely of interest and
         // should rarely be removed at all, unlike a USER entry a person deliberately added themselves.
         words.addAll(store.blacklistedWords().filter { showBundled || store.blacklistCategory(it) == BlacklistCategory.USER })
+        // D-606: the casing-scoped rejections ride in the same list, under their exact surface - they are
+        // all user-created by construction (the D-606 chip is the only writer), so showBundled does not
+        // apply to them.
+        val casingEntries = store.casingBlacklistedEntries()
+        casingEntries.forEach { entry ->
+            words.add(entry.word)
+            casingWords.add(entry.word)
+        }
         val collator = Collator.getInstance(Locale(language.code))
         words.sortWith(compareBy(collator) { it })
         adapter.clear()
-        adapter.addAll(words.map { word -> "$word  (${store.blacklistCategory(word)?.name ?: ""})" })
+        adapter.addAll(words.map { word ->
+            if (word in casingWords) {
+                // D-606: an exact-surface row - the suffix says what makes it different from the folded
+                // entries around it (it only blocks this one spelling).
+                "$word  (USER · ${getString(R.string.blacklist_casing_suffix)})"
+            } else {
+                "$word  (${store.blacklistCategory(word)?.name ?: ""})"
+            }
+        })
         adapter.notifyDataSetChanged()
         emptyView.visibility = if (words.isEmpty()) TextView.VISIBLE else TextView.GONE
     }

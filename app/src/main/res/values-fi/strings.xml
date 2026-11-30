@@ -375,6 +375,10 @@
     <!-- D-488: blacklist confirmation chip, its reject zone, and per-entry provenance (drafts). -->
     <string name="suggestion_blacklist_confirm_label">Musta lista: %1$s</string>
     <string name="suggestion_keep_label">Säilytä</string>
+
+    <!-- D-606: the "Groß gelernt: X" confirmation chip and its reject drag's drop-zone label. -->
+    <string name="suggestion_learned_caps_confirm_label">Opittu isolla: %1$s – säilytetäänkö?</string>
+    <string name="suggestion_caps_reject_label">Älä opi</string>
     <string name="learned_words_removed_pending">%1$s unohdettu. Jos kirjoitat sen uudelleen, AdaptKey kysyy.</string>
     <string name="blacklist_entry_info_action">Näytä alkuperä</string>
     <string name="blacklist_info_origin_label">Alkuperä</string>
@@ -388,6 +392,11 @@
     <string name="blacklist_origin_backup_import">Palautettu varmuuskopiosta</string>
     <string name="blacklist_origin_bundled_seed">Sisältyy sovellukseen</string>
     <string name="blacklist_origin_unknown">Tuntematon (aiemmasta versiosta)</string>
+
+    <!-- D-606: the casing-scoped entries - Blacklist editor list suffix (they block one exact
+         spelling only, never the lowercase stock word) and the "i" popup's own origin label. -->
+    <string name="blacklist_origin_caps_reject">Opittu isolla ja hylätty</string>
+    <string name="blacklist_casing_suffix">vain tarkka kirjoitusasu</string>
     <string name="d506_pack_base_notice">Huomautus: kielipaketit kasvavat kierroksittain - saksalainen paketti on käynyt läpi eniten niistä. Paketti, jolta vielä puuttuvat korjauksen ydinparannukset, kantaa tässä perustason merkintää, ja ilmoitus näkyy heti asennuksen jälkeen. Puuttuvat sanat, väärät tai ei-toivotut korjaukset johtuvat yleensä paketin tiedoista, ei sovelluksesta itsestään. Jos osaat jonkin kielen hyvin, voit auttaa parantamaan sen pakettia (katso projektin varaston avustusopas).</string>
     <string name="d602_pack_base_label">Perus</string>
     <string name="d601_imported_base_notice">Asennettu perustasolla: tämä paketti ei sisä vielä kaikkia uusimpia korjausparannuksia (kuten saksalainen). Viat johtuvat yleensä paketin tiedoista, ei sovelluksesta - katso projektin varaston avustusopas, jos voit auttaa.</string>

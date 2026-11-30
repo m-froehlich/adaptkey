@@ -375,6 +375,10 @@
     <!-- D-488: blacklist confirmation chip, its reject zone, and per-entry provenance (drafts). -->
     <string name="suggestion_blacklist_confirm_label">Svarteliste: %1$s</string>
     <string name="suggestion_keep_label">Behold</string>
+
+    <!-- D-606: the "Groß gelernt: X" confirmation chip and its reject drag's drop-zone label. -->
+    <string name="suggestion_learned_caps_confirm_label">Lært med stor bokstav: %1$s – beholde?</string>
+    <string name="suggestion_caps_reject_label">Ikke lær</string>
     <string name="learned_words_removed_pending">%1$s glemt. Hvis du skriver det igjen, spør AdaptKey.</string>
     <string name="blacklist_entry_info_action">Vis opprinnelse</string>
     <string name="blacklist_info_origin_label">Opprinnelse</string>
@@ -388,6 +392,11 @@
     <string name="blacklist_origin_backup_import">Gjenopprettet fra en sikkerhetskopi</string>
     <string name="blacklist_origin_bundled_seed">Leveres med appen</string>
     <string name="blacklist_origin_unknown">Ukjent (fra en tidligere versjon)</string>
+
+    <!-- D-606: the casing-scoped entries - Blacklist editor list suffix (they block one exact
+         spelling only, never the lowercase stock word) and the "i" popup's own origin label. -->
+    <string name="blacklist_origin_caps_reject">Lært med stor bokstav og avvist</string>
+    <string name="blacklist_casing_suffix">kun nøyaktig stavemåte</string>
     <string name="d506_pack_base_notice">Merk: språkpakker vokser i runder - den tyske pakken har vært gjennom flest av dem. En pakke som fortsatt mangler kjerneforbedringer av korrigeringen bærer sitt basiskvalitetsmerke her, og meldingen vises rett etter installasjonen. Manglende ord, feil eller uønskede rettelser kommer vanligvis fra pakkens data, ikke fra selve appen. Hvis du kan et språk godt, kan du hjelpe til med å forbedre pakken (se bidragsguiden i prosjektets kodebibliotek).</string>
     <string name="d602_pack_base_label">Basis</string>
     <string name="d601_imported_base_notice">Installert i basiskvalitet: denne pakken inneholder ikke alle de nyeste korrigeringforbedringene ennå (som den tyske gjør). Feil kommer vanligvis fra pakkens data, ikke fra appen - se bidragsguiden i prosjektets kodebibliotek hvis du kan hjelpe.</string>

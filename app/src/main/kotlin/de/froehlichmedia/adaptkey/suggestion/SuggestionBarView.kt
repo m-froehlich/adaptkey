@@ -43,6 +43,11 @@ import de.froehlichmedia.adaptkey.gesture.TouchSequenceTracker
  * (reuses G-04's own red styling, [onForbidLearned] - permanent blacklist). Scoped to this one chip kind
  * only - an ordinary suggestion keeps exactly G-04's original single-zone behaviour.
  * 
+ * D-606: a [SuggestionController.Kind.LEARNED_CAPS_CONFIRM] chip ("Groß gelernt: X") is the D-488 chip's
+ * keep/reject twin with the opposite polarity - its drag-down into the keyboard is the *rejection* of the
+ * just-written capitalized override ([onCapsLearnConfirmRejected]), its tap/typing-on keeps it. Same
+ * collision contract as D-488: a down-drag starting on this chip is never a G-03 dismiss.
+ * 
  * D-144: a downward swipe anywhere on the bar (any chip, the verbatim chip, or an empty gap) notifies
  * [onSwipeDown] - mirroring [de.froehlichmedia.adaptkey.keyboard.AdaptKeyboardView]'s own G-03
  * swipe-down-to-dismiss, which previously only reacted on the keyboard's own key field, not this row.
@@ -87,6 +92,15 @@ class SuggestionBarView @JvmOverloads constructor(
         fun onBlacklistConfirmRejected(word: String)
     }
     
+    /** D-606: invoked when a [SuggestionController.Kind.LEARNED_CAPS_CONFIRM] chip is dragged down into
+     * the keyboard area and released there - rejects the pending learned-capitalized override (unlearn +
+     * casing-scoped veto). By contract, a down-drag starting on this chip is ALWAYS this reject and never
+     * D-144's swipe-down-to-dismiss, exactly mirroring the D-488 chip's own collision rule. */
+    fun interface OnCapsLearnConfirmRejectedListener {
+        
+        fun onCapsLearnConfirmRejected(word: String)
+    }
+    
     /** D-144: invoked when a downward swipe anywhere on the bar dismisses/closes, mirroring G-03. */
     fun interface OnSwipeDownListener {
         
@@ -102,6 +116,9 @@ class SuggestionBarView @JvmOverloads constructor(
     var onForbidLearned: OnForbidLearnedListener? = null
     
     var onBlacklistConfirmRejected: OnBlacklistConfirmRejectedListener? = null
+    
+    // D-606: the "Groß gelernt: X" chip's own reject drag (drag down into the keyboard area).
+    var onCapsLearnConfirmRejected: OnCapsLearnConfirmRejectedListener? = null
     
     var onSwipeDown: OnSwipeDownListener? = null
     
@@ -132,7 +149,12 @@ class SuggestionBarView @JvmOverloads constructor(
     // D-488: the blacklist-confirmation chip's own reject drag. A downward drag STARTING ON the confirm
     // chip (decided at ACTION_DOWN) is always this reject and never D-144's swipe-down-to-dismiss - the
     // two share the same direction classifier, so the reject claim below must run ahead of it.
+    // D-606: the "Groß gelernt: X" chip claims the very same gesture; [rejectKind] remembers which chip
+    // the claim started on, so the release routes to the right listener and the armed overlay paints the
+    // right label (the D-488 reject keeps the word, the D-606 reject unlearns it - the zones must not
+    // share one wording).
     private var rejectWord: String? = null
+    private var rejectKind: SuggestionController.Kind? = null
     private var rejectIntercepting = false
     private var rejectArmed = false
     // D-495: single-pointer-per-gesture tracking - the same tap-composition guard the keyboard body and
@@ -235,6 +257,11 @@ class SuggestionBarView @JvmOverloads constructor(
             // its own colour rather than a reuse: verbatim's blue already means "keep as typed",
             // learned's green means "just learned", and the trash overlay's red-on-red would vanish.
             item.kind == SuggestionController.Kind.BLACKLIST_CONFIRM -> R.color.suggestion_blacklist_confirm_text
+            // D-606: the "Groß gelernt: X" confirmation chip - the same "stop, decide first" red and
+            // the same bold treatment: it is the bar's full takeover demanding a decision, and a new
+            // colour would imply a third semantic that does not exist (it is the learned chip's green
+            // twin wearing the confirm chip's urgency).
+            item.kind == SuggestionController.Kind.LEARNED_CAPS_CONFIRM -> R.color.suggestion_blacklist_confirm_text
             else -> R.color.suggestion_text
         }
         return TextView(context).apply {
@@ -252,7 +279,10 @@ class SuggestionBarView @JvmOverloads constructor(
             }
             // D-488: bold - the confirmation chip must read as an action demanding a decision, not as one
             // more suggestion in the row.
-            if (item.kind == SuggestionController.Kind.BLACKLIST_CONFIRM) {
+            // D-606: the "Groß gelernt: X" chip reads bold for the identical reason.
+            if (item.kind == SuggestionController.Kind.BLACKLIST_CONFIRM ||
+                item.kind == SuggestionController.Kind.LEARNED_CAPS_CONFIRM
+            ) {
                 setTypeface(typeface, Typeface.BOLD)
             }
             // D-318: italic marks it as "what you typed", not another tappable emoji result next to it.
@@ -318,9 +348,19 @@ class SuggestionBarView @JvmOverloads constructor(
                 setDragZone(DragZone.NONE)
                 // D-488: a touch starting on the confirmation chip is tracked for its own downward
                 // reject drag - independent of the upward G-04/D-247 machinery above (the confirm chip
-                // is deliberately not upward-draggable; dragging it up means nothing).
+                // is deliberately not upward-draggable; dragging it up means nothing). D-606: the
+                // "Groß gelernt: X" chip claims the same gesture, with the kind recorded so the
+                // release dispatches to the right listener.
                 val underTouch = itemAt(ev.x)
-                rejectWord = if (underTouch?.kind == SuggestionController.Kind.BLACKLIST_CONFIRM) underTouch.word else null
+                val rejectCandidate = if (underTouch?.kind == SuggestionController.Kind.BLACKLIST_CONFIRM ||
+                    underTouch?.kind == SuggestionController.Kind.LEARNED_CAPS_CONFIRM
+                ) {
+                    underTouch
+                } else {
+                    null
+                }
+                rejectWord = rejectCandidate?.word
+                rejectKind = rejectCandidate?.kind
                 rejectIntercepting = false
                 rejectArmed = false
             }
@@ -421,12 +461,20 @@ class SuggestionBarView @JvmOverloads constructor(
                 
                 MotionEvent.ACTION_UP -> {
                     val word = rejectWord
+                    val kind = rejectKind
                     val armed = rejectArmed && touchTracker.ownsRelease(ev.getPointerId(ev.actionIndex)) &&
                         ev.findPointerIndex(touchTracker.trackedPointerId) >= 0
                     cancelDrag()
                     touchTracker.end()
                     if (word != null && armed) {
-                        onBlacklistConfirmRejected?.onBlacklistConfirmRejected(word)
+                        // D-606: the "Groß gelernt: X" chip's release routes to its own listener - the
+                        // two rejects look identical but settle different machines with opposite
+                        // polarity (keep vs unlearn), so they must never share a callback.
+                        if (kind == SuggestionController.Kind.LEARNED_CAPS_CONFIRM) {
+                            onCapsLearnConfirmRejected?.onCapsLearnConfirmRejected(word)
+                        } else {
+                            onBlacklistConfirmRejected?.onBlacklistConfirmRejected(word)
+                        }
                     }
                     return true
                 }
@@ -596,11 +644,17 @@ class SuggestionBarView @JvmOverloads constructor(
         // "Vergessen" zone uses - the semantic is the mirror image ("Behalten": release keeps the word,
         // nothing is blacklisted). Drawn before the G-04 zones below can never matter - the two drags
         // are mutually exclusive by direction, and rejectArmed is only ever true while the reject owns
-        // the gesture.
+        // the gesture. D-606: the "Groß gelernt: X" chip's release in this same zone *unlearns*, so its
+        // overlay reads "Nicht lernen" instead - the two zones must never share one wording.
         if (rejectArmed) {
             canvas.drawRect(0f, 0f, width.toFloat(), height.toFloat(), forgetPaint)
             val keepBaseline = height / 2f - (forgetTextPaint.descent() + forgetTextPaint.ascent()) / 2f
-            canvas.drawText(context.getString(R.string.suggestion_keep_label), width / 2f, keepBaseline, forgetTextPaint)
+            val keepLabelRes = if (rejectKind == SuggestionController.Kind.LEARNED_CAPS_CONFIRM) {
+                R.string.suggestion_caps_reject_label
+            } else {
+                R.string.suggestion_keep_label
+            }
+            canvas.drawText(context.getString(keepLabelRes), width / 2f, keepBaseline, forgetTextPaint)
         }
         // G-04 / D-247: while armed, paint the current drop zone over the visible bar (drawn after the
         // children, in view coordinates so it stays fixed regardless of horizontal scroll). FORGET only
@@ -729,7 +783,9 @@ class SuggestionBarView @JvmOverloads constructor(
         // interception should not carry over into whatever now occupies the bar.
         swipeDownIntercepting = false
         // D-488: same staleness reasoning for the reject drag - a bar rebuild mid-gesture cancels it.
+        // D-606: the kind rides along, so a cancelled claim cannot leak into the next release's dispatch.
         rejectWord = null
+        rejectKind = null
         rejectIntercepting = false
         rejectArmed = false
         setDragZone(DragZone.NONE)

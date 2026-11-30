@@ -91,6 +91,15 @@ object BackupImporter {
                 store.markPendingBlacklist(entry.word, entry.timestampMillis)
             }
         }
+        // D-606: the casing-scoped rejections restore through their own exact-match API - the same
+        // UNKNOWN→BACKUP_IMPORT mapping the folded blacklist above uses, provenance otherwise intact.
+        section.casingBlacklist.forEach { entry ->
+            if (entry.origin == BlacklistOrigin.UNKNOWN) {
+                store.blacklistCasing(entry.word, BlacklistOrigin.BACKUP_IMPORT, System.currentTimeMillis())
+            } else {
+                store.blacklistCasing(entry.word, entry.origin, entry.addedAtMillis)
+            }
+        }
     }
     
     private fun importSettings(context: Context, settings: Map<String, Any>) {

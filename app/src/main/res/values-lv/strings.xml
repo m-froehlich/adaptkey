@@ -375,6 +375,10 @@
     <!-- D-488: blacklist confirmation chip, its reject zone, and per-entry provenance (drafts). -->
     <string name="suggestion_blacklist_confirm_label">Melnais saraksts: %1$s</string>
     <string name="suggestion_keep_label">Paturēt</string>
+
+    <!-- D-606: the "Groß gelernt: X" confirmation chip and its reject drag's drop-zone label. -->
+    <string name="suggestion_learned_caps_confirm_label">Apgūts ar lielo burtu: %1$s – paturēt?</string>
+    <string name="suggestion_caps_reject_label">Neiemācīties</string>
     <string name="learned_words_removed_pending">%1$s aizmirsts. Ja to ierakstīsiet vēlreiz, AdaptKey pajautās.</string>
     <string name="blacklist_entry_info_action">Rādīt izcelsmi</string>
     <string name="blacklist_info_origin_label">Izcelsme</string>
@@ -388,6 +392,11 @@
     <string name="blacklist_origin_backup_import">Atjaunots no dublējuma</string>
     <string name="blacklist_origin_bundled_seed">Iekļauts lietotnē</string>
     <string name="blacklist_origin_unknown">Nezināms (no iepriekšējās versijas)</string>
+
+    <!-- D-606: the casing-scoped entries - Blacklist editor list suffix (they block one exact
+         spelling only, never the lowercase stock word) and the "i" popup's own origin label. -->
+    <string name="blacklist_origin_caps_reject">Apgūts ar lielo burtu un noraidīts</string>
+    <string name="blacklist_casing_suffix">tikai precīzs rakstījums</string>
     <string name="d506_pack_base_notice">Piezīme: valodu pakotnes aug apļos - vācu pakotne ir izgājusi cauri visvairāk no tiem. Pakotne, kurai vēl trūkst labojumu pamatuzlabojumu, šeit nes savu pamata līmeņa etiķeti, un paziņojums parādās uzreiz pēc instalēšanas. Trūkstošie vārdi, kļūdainie vai nevēlamie labojumi parasti nāk no pakotnes datiem, nevis no pašas lietotnes. Ja labi pārvaldāt kādu valodu, varat palīdzēt uzlabot tās pakotni (skat. projekta krātuves ieguldījumu ceļvedi).</string>
     <string name="d602_pack_base_label">Pamats</string>
     <string name="d601_imported_base_notice">Instalēts pamata līmenī: šajā paketnē vēl nav visu jaunāko labojumu uzlabojumu (kā vācu). Nepilnības parasti nāk no pakotnes datiem, nevis no lietotnes - ja varat palīdzēt, skatiet projekta krātuves ieguldījumu ceļvedi.</string>

@@ -693,6 +693,7 @@ Konventionen:
 | D-603 | Nextword Window wkey Dedup | The next-word window dedups fold-variant duplicates (die/Der, in/In, das/Das) to one slot - the higher-scoring surface wins and keeps its word; chip typing keeps S-02/D-196 | ← Device finding of dictionary-quality-next-level.md |
 | D-604 | Minor Version Bump 1.4.12 | minor-version milestone marker closing the dictionary-quality-next-level plan (twelve rounds D-581..D-592 + the D-603 device finding), versionCode 648, no code change |
 | D-605 | Alt Assignment Operator Relocation | The Alt-assignment follow-up: `*` becomes f's right corner (the ƒ moves to f's left corner, s's star-left vacated), `+` moves from the retired y/z/w slot to c's LEFT corner, `-` lands on g's and `/` on v's right corner (both redundant to the comma popup, which stays); the stale base-copy f=ƒ drops from every overlay pack (lv's own low-quote keeps its corner) | ← User request (2026-11-29) |
+| D-606 | Learned-Caps Confirmation Chip | a capitalized learned override of a bundled non-noun word (D-264/D-439's mid-sentence path) gets its own "Groß gelernt: X" confirmation chip at promotion; the drag-down rejection unlearns the entry and vetoes the exact capitalized surface in a new case-sensitive blacklist_casing table - never the lowercase stock word; backup v3 carries the rejections | ← User request (2026-11-30) |
 
 ---
 

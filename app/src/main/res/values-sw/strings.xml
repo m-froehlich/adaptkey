@@ -375,6 +375,10 @@
     <!-- D-488: blacklist confirmation chip, its reject zone, and per-entry provenance (drafts). -->
     <string name="suggestion_blacklist_confirm_label">Orodha nyeusi: %1$s</string>
     <string name="suggestion_keep_label">Weka</string>
+
+    <!-- D-606: the "Groß gelernt: X" confirmation chip and its reject drag's drop-zone label. -->
+    <string name="suggestion_learned_caps_confirm_label">Imejifunzwa kwa herufi kubwa: %1$s — hifadhi?</string>
+    <string name="suggestion_caps_reject_label">Usijifunze</string>
     <string name="learned_words_removed_pending">%1$s imesahaulishwa. Ukiandika tena, AdaptKey itakuuliza.</string>
     <string name="blacklist_entry_info_action">Onyesha chanzo</string>
     <string name="blacklist_info_origin_label">Chanzo</string>
@@ -388,6 +392,11 @@
     <string name="blacklist_origin_backup_import">Imerejeshwa kutoka kwenye nakala rudufu</string>
     <string name="blacklist_origin_bundled_seed">Inakuja na programu</string>
     <string name="blacklist_origin_unknown">Haijulikani (kutoka toleo la awali)</string>
+
+    <!-- D-606: the casing-scoped entries - Blacklist editor list suffix (they block one exact
+         spelling only, never the lowercase stock word) and the "i" popup's own origin label. -->
+    <string name="blacklist_origin_caps_reject">Imejifunzwa kwa herufi kubwa na kukataliwa</string>
+    <string name="blacklist_casing_suffix">tahajia sahihi tu</string>
     <string name="d506_pack_base_notice">Taarifa: vifurushi vya lugha vinaota kwa vite - kifurushi cha Kijerumani kimevipita vingi zaidi. Kifurushi ambacho bado kinakosa maboresho ya msingi ya marekebisho kibeba lebo yake ya ubora wa msingi hapa, na taarifa huonekana mara moja baada ya usakinishaji. Maneno yaliyokosekana, marekebisho yasiyo sahihi au yasiyotakiwa hutokana kwa kawaida na data ya kifurushi, si kutoka kwenye programu yenyewe. Ukiwa unaujua lugha vyema, unaweza kusaidia kuboresha kifurushi chake (angalia mwongozo wa michango kwenye hazina ya mradi).</string>
     <string name="d602_pack_base_label">Msingi</string>
     <string name="d601_imported_base_notice">Imesakinishwa kwa ubora wa msingi: kifurushi hiki bado hakijani maboresho yote mapya ya marekebisho (kama kile cha Kijerumani). Makosa hutoka kwa kawaida kutoka kwenye data ya kifurushi, si kutoka kwenye programu - angalia mwongozo wa michango kwenye hazina ya mradi ukiwa unaweza kusaidia.</string>

@@ -669,4 +669,56 @@ class InMemoryDictionaryStoreTest {
         assertEquals(BlacklistOrigin.ESCALATION, entries.getValue("a").origin)
         assertEquals(BlacklistOrigin.BUNDLED_SEED, entries.getValue("b").origin)
     }
+    
+    @Test
+    fun `D-606 casing blacklist matches the exact surface and folds nothing`() {
+        store.blacklistCasing("Fröhlich", BlacklistOrigin.CAPS_REJECT, 1234L)
+        
+        assertTrue(store.isCasingBlacklisted("Fröhlich"))
+        assertEquals(
+            BlacklistEntry("Fröhlich", BlacklistCategory.USER, BlacklistOrigin.CAPS_REJECT, 1234L),
+            store.casingBlacklistEntry("Fröhlich")
+        )
+        // The entire point: neither the capitalization nor the stock word folds into the veto.
+        assertFalse(store.isCasingBlacklisted("fröhlich"))
+        assertFalse(store.isCasingBlacklisted("FRÖHLICH"))
+        assertFalse(store.isBlacklisted("fröhlich"))
+        assertFalse(store.isBlacklisted("Fröhlich"))
+        assertEquals(emptyList<String>(), store.blacklistedWords())
+    }
+    
+    @Test
+    fun `D-606 re-rejecting keeps the original provenance`() {
+        store.blacklistCasing("Jetzt", BlacklistOrigin.CAPS_REJECT, 1234L)
+        
+        store.blacklistCasing("Jetzt", BlacklistOrigin.BACKUP_IMPORT, 9999L)
+        
+        assertEquals(
+            BlacklistEntry("Jetzt", BlacklistCategory.USER, BlacklistOrigin.CAPS_REJECT, 1234L),
+            store.casingBlacklistEntry("Jetzt")
+        )
+    }
+    
+    @Test
+    fun `D-606 unblacklisting the exact surface re-admits it to the learning pipeline`() {
+        store.blacklistCasing("Fröhlich", BlacklistOrigin.CAPS_REJECT, 1234L)
+        
+        store.unblacklistCasing("Fröhlich")
+        
+        assertFalse(store.isCasingBlacklisted("Fröhlich"))
+        assertNull(store.casingBlacklistEntry("Fröhlich"))
+        assertEquals(emptyList<BlacklistEntry>(), store.casingBlacklistedEntries())
+    }
+    
+    @Test
+    fun `D-606 casing entries never mix with the folded blacklist table`() {
+        store.blacklist("fröhlich", BlacklistCategory.USER, BlacklistOrigin.GESTURE_G04, 1L)
+        store.blacklistCasing("Fröhlich", BlacklistOrigin.CAPS_REJECT, 2L)
+        
+        // Both rows coexist independently; removing the casing row must not touch the folded one and
+        // vice versa.
+        store.unblacklistCasing("Fröhlich")
+        assertTrue(store.isBlacklisted("fröhlich"))
+        assertFalse(store.isCasingBlacklisted("Fröhlich"))
+    }
 }

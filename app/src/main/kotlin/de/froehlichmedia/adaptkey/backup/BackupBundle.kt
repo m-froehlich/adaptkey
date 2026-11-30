@@ -50,8 +50,12 @@ data class BackupBundle(
          * build cleanly rejects a v2 file via [formatVersion] instead of crashing on the new shape,
          * while this build still reads v1 files (their blacklist words import as
          * [de.froehlichmedia.adaptkey.dictionary.BlacklistOrigin.BACKUP_IMPORT], origin-wise).
+         * v3 (D-606): each language section additionally carries its casing-scoped blacklist
+         * (`casingBlacklist`, the exact rejected surfaces) - an older build rejects a v3 file the same
+         * clean way, while this build still reads v1/v2 (the missing section decodes as empty, the
+         * established optional-shape pattern the v1 blacklist strings already follow).
          */
-        const val CURRENT_FORMAT_VERSION = 2
+        const val CURRENT_FORMAT_VERSION = 3
     }
 }
 
@@ -66,11 +70,15 @@ data class BackupBundle(
  * @property blacklist every [de.froehlichmedia.adaptkey.dictionary.BlacklistCategory.USER] blacklist
  *           entry, each with its own D-488 provenance (origin + when it was added)
  * @property pendingBlacklist every still-pending provisional-blacklist mark (G-04/W-01)
+ * @property casingBlacklist every D-606 casing-scoped rejection of this language (the exact surfaces the
+ *           "Groß gelernt: X" chip's drag-down vetoed) - optional in the decode path so a v1/v2 file's
+ *           missing section reads as empty; v3 (this build) always writes it
  */
 data class LanguageSection(
     val learnedWords: List<WordEntry>,
     val learnedBigrams: List<DictionaryAssetParser.Bigram>,
     val learnedTrigrams: List<TrigramEntry>,
     val blacklist: List<BlacklistEntry>,
-    val pendingBlacklist: List<PendingBlacklistEntry>
+    val pendingBlacklist: List<PendingBlacklistEntry>,
+    val casingBlacklist: List<BlacklistEntry> = emptyList()
 )

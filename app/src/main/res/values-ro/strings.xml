@@ -375,6 +375,10 @@
     <!-- D-488: blacklist confirmation chip, its reject zone, and per-entry provenance (drafts). -->
     <string name="suggestion_blacklist_confirm_label">Listă neagră: %1$s</string>
     <string name="suggestion_keep_label">Păstrează</string>
+
+    <!-- D-606: the "Groß gelernt: X" confirmation chip and its reject drag's drop-zone label. -->
+    <string name="suggestion_learned_caps_confirm_label">Învățat cu majusculă: %1$s – păstrat?</string>
+    <string name="suggestion_caps_reject_label">Nu învăța</string>
     <string name="learned_words_removed_pending">%1$s uitat. Dacă îl scrieți din nou, AdaptKey vă va întreba.</string>
     <string name="blacklist_entry_info_action">Afișează originea</string>
     <string name="blacklist_info_origin_label">Origine</string>
@@ -388,6 +392,11 @@
     <string name="blacklist_origin_backup_import">Restaurat dintr-o copie de siguranță</string>
     <string name="blacklist_origin_bundled_seed">Inclus în aplicație</string>
     <string name="blacklist_origin_unknown">Necunoscut (dintr-o versiune anterioară)</string>
+
+    <!-- D-606: the casing-scoped entries - Blacklist editor list suffix (they block one exact
+         spelling only, never the lowercase stock word) and the "i" popup's own origin label. -->
+    <string name="blacklist_origin_caps_reject">Învățat cu majusculă și respins</string>
+    <string name="blacklist_casing_suffix">doar ortografia exactă</string>
     <string name="d506_pack_base_notice">Notă: pachetele de limbă cresc în runde - pachetul german a trecut prin cele mai multe dintre ele. Un pachet căruia îi lipsesc încă îmbunătățirile esențiale ale corectării poartă aici eticheta sa de calitate de bază, iar notificarea apare imediat după instalare. Cuvintele lipsă, corecturile greșite sau nedorite provin de obicei din datele pachetului, nu din aplicația în sine. Dacă cunoști bine o limbă, poți ajuta la îmbunătățirea pachetului ei (vezi ghidul de contribuție în depozitul proiectului).</string>
     <string name="d602_pack_base_label">De bază</string>
     <string name="d601_imported_base_notice">Instalat cu calitate de bază: acest pachet nu include încă toate cele mai recente îmbunătățiri de corectare (ca cel german). Defectele provin de obicei din datele pachetului, nu din aplicație - vezi ghidul de contribuție în depozitul proiectului dacă poți ajuta.</string>

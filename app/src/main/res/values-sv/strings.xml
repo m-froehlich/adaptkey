@@ -375,6 +375,10 @@
     <!-- D-488: blacklist confirmation chip, its reject zone, and per-entry provenance (drafts). -->
     <string name="suggestion_blacklist_confirm_label">Svartlista: %1$s</string>
     <string name="suggestion_keep_label">Behåll</string>
+
+    <!-- D-606: the "Groß gelernt: X" confirmation chip and its reject drag's drop-zone label. -->
+    <string name="suggestion_learned_caps_confirm_label">Inlärt med versal: %1$s – behålla?</string>
+    <string name="suggestion_caps_reject_label">Lär inte</string>
     <string name="learned_words_removed_pending">%1$s glömt. Om du skriver det igen frågar AdaptKey.</string>
     <string name="blacklist_entry_info_action">Visa ursprung</string>
     <string name="blacklist_info_origin_label">Ursprung</string>
@@ -388,6 +392,11 @@
     <string name="blacklist_origin_backup_import">Återställd från en säkerhetskopia</string>
     <string name="blacklist_origin_bundled_seed">Ingår i appen</string>
     <string name="blacklist_origin_unknown">Okänt (från en tidigare version)</string>
+
+    <!-- D-606: the casing-scoped entries - Blacklist editor list suffix (they block one exact
+         spelling only, never the lowercase stock word) and the "i" popup's own origin label. -->
+    <string name="blacklist_origin_caps_reject">Inlärt med versal och avvisat</string>
+    <string name="blacklist_casing_suffix">endast exakt stavning</string>
     <string name="d506_pack_base_notice">Obs: språkpaket växer i omgångar - det tyska paketet har gått igenom flest av dem. Ett paket som fortfarande saknar kärnförbättringar av korrigeringen bär sin baskvalitetsmärkning här, och meddelandet visas direkt efter installationen. Saknade ord, felaktiga eller oönskade rättelser kommer vanligtvis från paketets data, inte från appen själv. Om du kan ett språk väl kan du hjälpa till att förbättra dess paket (se bidragsguiden i projektets arkiv).</string>
     <string name="d602_pack_base_label">Bas</string>
     <string name="d601_imported_base_notice">Installerad i bas kvalitet: det här paketet innehåller ännu inte alla de senaste korrigeringförbättringarna (som det tyska gör). Brister kommer vanligtvis från paketets data, inte från appen - se bidragsguiden i projektets arkiv om du kan hjälpa till.</string>

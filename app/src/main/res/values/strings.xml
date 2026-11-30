@@ -20,6 +20,13 @@
     <string name="suggestion_blacklist_confirm_label">Blacklist: %1$s</string>
     <string name="suggestion_keep_label">Keep</string>
 
+    <!-- D-606: the "Groß gelernt: X" confirmation chip ("❗ " is prefixed in code) and its reject drag's
+         drop-zone label. The capitalized entry is ALREADY learned when the chip shows - the mirror image
+         of the D-488 chip: tapping it (or typing past it) keeps the entry, dragging down into the
+         keyboard rejects it (unlearn + that exact spelling never learned again). -->
+    <string name="suggestion_learned_caps_confirm_label">Learned capitalized: %1$s — keep?</string>
+    <string name="suggestion_caps_reject_label">Don\'t learn</string>
+
     <!-- Info & privacy category (shown first on the settings screen). -->
     <string name="cat_info">Info &amp; Privacy</string>
     <string name="info_privacy_title">No internet, no tracking</string>
@@ -387,6 +394,11 @@
     <string name="blacklist_origin_backup_import">Restored from a backup</string>
     <string name="blacklist_origin_bundled_seed">Bundled with the app</string>
     <string name="blacklist_origin_unknown">Unknown (from an earlier version)</string>
+
+    <!-- D-606: the casing-scoped entries - Blacklist editor list suffix (they block one exact spelling
+         only, never the lowercase stock word) and the per-entry "ⓘ" popup's own origin label. -->
+    <string name="blacklist_origin_caps_reject">Rejected capitalized learning</string>
+    <string name="blacklist_casing_suffix">exact spelling only</string>
 
     <!-- Learned-words editor (D-177). -->
     <string name="learned_words_title">Learned Words</string>
