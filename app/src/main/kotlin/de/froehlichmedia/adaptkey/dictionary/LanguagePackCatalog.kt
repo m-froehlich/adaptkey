@@ -631,7 +631,24 @@ object LanguagePackCatalog {
             // rows; chip work moved to the lemma-family inheritance (D-590, next round).
             // Q17 booked (de 37 -> 40) - pack 59 -> 60, pushed in-round.
             // D-605 (Alt assignment follow-up): hints.tsv back to exact base-map parity - f=ƒ -> f=*, the new g=- and v=/ right corners added (c stays out: its + is the code-side left corner). version.txt 60 -> 61, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 60 -> 61.
-            version = 61,
+            //
+            // D-613 (data-only): "Marcin" (15, bare NOUN) out, "Marvin" (400, NOUN,PROPER_NOUN) in - the user's
+            // typo pair: "Marvin" mistyped with the QWERTZ-adjacent v/c keys commits "Marcin", and A-01 then
+            // protected the typo forever (Marvin was NOT bundled at all, so no silent override could ever
+            // fire either - the D-473 dich/dir downgrade lever is structurally useless here, since a learned
+            // "Marvin" reinforcement count can never reach the 500x override ratio against any bundled
+            // "Marcin" frequency). The Polish pack keeps its own "marcin" (1076, PROPER_NOUN) - Polish users
+            // of the German surface learn the name locally, per the user's explicit call. Marvin at 400 is
+            // deliberate behaviour, not corpus mimicry: ln(400)/ln(2000) ~ 0.788 clears MEDIUM's 0.75 with a
+            // buffer above the exact floor (the D-473 precedent) so typed "Marcin" (unknown) silently
+            // corrects to the bundled name at the default level; comparable 90s German first names in the
+            // corpus (Mike 162, Dennis 89, Marvel 85) set the plausibility band, D-545 the set-to-behave
+            // precedent. Collision-checked before the value was picked: the only Lev-1 neighbours are
+            // "Martin" (2062, ratio 5.2 -> 0.265) and "Marin" (63, ratio 6.3 -> 0.297) - far below every
+            // silent-override bar (AGGRESSIVE 0.70), and the QWERTZ confusables scan stays at zero pairs.
+            // version.txt 61 -> 62, pack rebuilt and verified byte-identical after unzip,
+            // LanguagePackCatalog version 61 -> 62.
+            version = 62,
             quality = 40,
             // D-600: German is the base-notice reference - it has every German-booked core class by
             // definition, so its missing set is always empty (the TSV derivation says the same; the

@@ -5292,6 +5292,7 @@ Erasmus	400	NOUN
 Experten	400	NOUN
 Indianer	400	NOUN
 Base	400	NOUN
+Marvin	400	NOUN,PROPER_NOUN
 kommerzielle	399	OTHER
 Überfall	399	NOUN,VERB
 Individuum	399	NOUN
@@ -72442,7 +72443,6 @@ Wikitext	15	NOUN
 Gamow	15	NOUN
 Kuratowski	15	NOUN
 Poussin	15	NOUN
-Marcin	15	NOUN
 durchschauen	15	VERB
 unproduktiven	15	OTHER
 Sherwood	15	NOUN

@@ -700,8 +700,9 @@ Konventionen:
 | D-610 | Plain-Noun Noise Purge (de) | the plain capitalized NOUN class becomes clean by construction (the D-504 residue class named by the first-key-neighbour round, ~116k rows, ~25-30% artifacts): every row is either proven real (Wiktionary nomen shield / lemma link / compound shield) or leaves the class - PROPER_NOUN retag for genuine names and brands, evidence-backed drop for junk and EN strays, POS fix for mistags; new ledger row Q18, de pack 62 | ← Plan `plain-noun-noise-purge.md` (2026-11-30) |
 | D-611 | Noun Curve Split | CorrectionConfidence splits the noun curve: PROPER_NOUN keeps the 2000 reference (rare proper names like "Virgin" stay protected on every level), plain NOUN relaxes toward the non-noun curve (calibration ladder 400 -> 100 -> 25, where the noun penalty is fully gone) - the penalty survives only where it models real corpus epistemics; gated on the D-610 artifact census (<2%) | ← Plan `plain-noun-noise-purge.md` (2026-11-30) |
 | D-612 | Acronym Canonical Restore: Any Casing | the D-457 acronym canonical restore fires for every typed casing of a known all-caps entry, not only the all-lowercase one - "Etf"/"Ter"/"Msci" (mid-sentence via Shift, or at a sentence start via the pre-armed shift) commit as "ETF"/"TER"/"MSCI" instead of half-cased; the A-07/D-348 revert covers the rare deliberate "Nato"-style capitalisation, C-28-off still skips the restore entirely | ← User request (2026-11-30) |
+| D-613 | German Name Pair Marcin/Marvin | data-only de dictionary fix: the Polish name "Marcin" (15, bare NOUN, ungebräuchlich in the entire German Sprachraum) leaves the dictionary and the genuinely German-used 90s first name "Marvin" enters at 400 (NOUN,PROPER_NOUN) - the v/c QWERTZ-adjacent typo "Marcin" can no longer block autocorrect and now silently corrects to the bundled "Marvin" (confidence 0.788 >= MEDIUM's 0.75), de pack 62 | ← User request (2026-11-30) |
 
 ---
 
 
-**Nächste freie Nummer: D-613.** (Höchste vergebene: D-612.)
+**Nächste freie Nummer: D-614.** (Höchste vergebene: D-613.)
