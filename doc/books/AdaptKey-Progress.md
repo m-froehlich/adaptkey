@@ -728,7 +728,7 @@ gelöst.** Device-Runde: größtenteils bestätigt (Chips, Kontraktionen, stille
   `first-key-neighbour-confidence.md` (Umsetzung fertig, Geräteabnahme §7 offen), Topics D-609-Zeile (nächste freie D-610), History §612,
   Spec §36-D-609-Addendum, Bump 1.4.16 -> 1.4.17 (652 -> 653).
 
-- **D-612 [Acronym Canonical Restore: Any Casing] - IMPLEMENTED (§613) - NOT yet device-confirmed: der D-457-Akronym-Kanon-Restore greift bei
+- **D-612 [Acronym Canonical Restore: Any Casing] - RESOLVED, device-confirmed (2026-11-30, §613 + device addendum: der Nutzer-Zyklus auf 1.4.18/654 bestätigt die Runde - "Funktioniert", kein Irritant, nichts wieder geöffnet): der D-457-Akronym-Kanon-Restore greift bei
   jeder getippten Schreibweise eines bekannten All-Caps-Eintrags - „Etf“/„Ter“/„Msci“ committen als „ETF“/„TER“/„MSCI“ statt halbgroß.**
   Nutzer-Request (2026-11-30): klein getippt wird bereits still restored („etf“ -> „ETF“, D-457-followup), erst-groß getippt zeigte nur den
   Chip und blieb halbgroß - und am Satzanfang traf es ohnehin jeden: der vorbewaffnete Shift (D-405/D-406) landet als Großbuchstabe im
