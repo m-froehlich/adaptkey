@@ -227,6 +227,8 @@
     <string name="d280_pref_summary">Instalează sau elimină limbi de scriere suplimentare (C-19).</string>
     <string name="d398_title">Schimbare automată a limbii</string>
     <string name="d398_summary">Cuvinte consecutive într-o altă limbă înainte ca tastatura să treacă singură la ea (0 = dezactivat, doar schimbare manuală).</string>
+    <string name="d615_title">Schimbă aranjamentul la schimbarea limbii</string>
+    <string name="d615_summary">La o schimbare explicită a limbii (glisare pe bara de spațiu, pachet lingvistic nou instalat), aranjamentul tastaturii se schimbă și el, de ex. de la QWERTZ la QWERTY. Schimbările automate lasă aranjamentul neschimbat.</string>
     <string name="d280_title">Pachete de limbă</string>
     <string name="d280_intro">Limbile suplimentare sunt descărcări opționale (dicționarul fiecăreia nu este inclus în aplicație, ca aceasta să rămână mică) - descarcă fișierul o dată în browser, apoi importă-l aici. După aceea funcționează complet offline, ca tot restul acestei aplicații.</string>
     <string name="d280_status_installed">Instalat: %1$d</string>

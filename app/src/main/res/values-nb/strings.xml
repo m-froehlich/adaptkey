@@ -227,6 +227,8 @@
     <string name="d280_pref_summary">Installer eller fjern flere skrivespråk (C-19).</string>
     <string name="d398_title">Automatisk språkbytte</string>
     <string name="d398_summary">Påfølgende ord på et annet språk før tastaturet bytter til det av seg selv (0 = av, bare manuelt bytte).</string>
+    <string name="d615_title">Bytt layout ved språkbytte</string>
+    <string name="d615_summary">Ved et eksplisitt språkbytte (sveip på mellomromstasten, nyanlagt språkpakke) endrer tastaturoppsettet seg også, f.eks. fra QWERTZ til QWERTY. Automatiske bytter lar oppsettet være uendret.</string>
     <string name="d280_title">Språkpakker</string>
     <string name="d280_intro">Flere språk er valgfrie nedlastinger (hvert språks ordliste følger ikke med appen, for å holde den liten) - last ned filen én gang i nettleseren, og importer den deretter her. Etterpå fungerer den helt frakoblet, som alt annet i denne appen.</string>
     <string name="d280_status_installed">Installert: %1$d</string>

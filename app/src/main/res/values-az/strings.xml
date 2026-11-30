@@ -227,6 +227,8 @@
     <string name="d280_pref_summary">Əlavə yazı dillərini quraşdırın və ya silin (C-19).</string>
     <string name="d398_title">Avtomatik dil dəyişmə</string>
     <string name="d398_summary">Klaviaturanın özü həmin dilə keçməzdən əvvəl başqa dildə ardıcıl sözlərin sayı (0 = söndürülüb, yalnız əl ilə dəyişmə).</string>
+    <string name="d615_title">Dil dəyişməsində düzümü də dəyiş</string>
+    <string name="d615_summary">Açıq dil dəyişməsində (boşluq düyməsində sürüşmə, yeni quraşdırılmış dil paketi) klaviatura düzümü də dəyişir, məs. QWERTZ-dən QWERTY-yə. Avtomatik dəyişmələr düzümü dəyişmir.</string>
     <string name="d280_title">Dil paketləri</string>
     <string name="d280_intro">Əlavə dillər könüllü yükləmədir (hər birinin lüğəti tətbiqə daxil deyil, ona görə tətbiq kiçik qalır) - faylı brauzerdə bir dəfə yükləyin, sonra burada idxal edin. Bundan sonra bu tətbiqdəki hər şey kimi tamamilə oflayn işləyir.</string>
     <string name="d280_status_installed">Quraşdırılıb: %1$d</string>

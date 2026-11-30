@@ -227,6 +227,8 @@
     <string name="d280_pref_summary">További gépelési nyelvek telepítése vagy eltávolítása (C-19).</string>
     <string name="d398_title">Automatikus nyelvváltás</string>
     <string name="d398_summary">Egymást követő szavak egy másik nyelven, mielőtt a billentyűzet magától átvált arra (0 = ki, csak kézi váltás).</string>
+    <string name="d615_title">Elrendezés váltása nyelvváltáskor</string>
+    <string name="d615_summary">Kifejezett nyelvváltásnál (seperés a szóközön, újonnan telepített nyelvi csomag) a billentyűzet elrendezése is vált, pl. QWERTZ-ről QWERTY-re. Az automatikus váltások nem érintik az elrendezést.</string>
     <string name="d280_title">Nyelvi csomagok</string>
     <string name="d280_intro">A további nyelvek opcionális letöltések (mindegyik szótára nincs benne az alkalmazásban, hogy kicsi maradjon) - töltsd le a fájlt egyszer a böngészőben, majd importáld itt. Utána teljesen offline működik, mint minden más ebben az alkalmazásban.</string>
     <string name="d280_status_installed">Telepítve: %1$d</string>

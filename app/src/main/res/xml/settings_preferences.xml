@@ -91,6 +91,15 @@
             app:seekBarIncrement="1"
             app:showSeekBarValue="true" />
 
+        <!-- D-615: an explicit language switch (G-01 space swipe, D-502 fresh install) takes the new
+            language's own layout along, e.g. QWERTZ -> QWERTY; automatic switches keep the D-400 pin.
+            Default on - the community finding's direction (see AdaptSettings' own KDoc). -->
+        <SwitchPreferenceCompat
+            android:key="d615_layout_follows_explicit_language_switch"
+            android:title="@string/d615_title"
+            android:summary="@string/d615_summary"
+            android:defaultValue="true" />
+
         <Preference
             android:key="c05_blacklist"
             android:title="@string/c05_title"

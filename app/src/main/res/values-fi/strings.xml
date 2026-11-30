@@ -227,6 +227,8 @@
     <string name="d280_pref_summary">Asenna tai poista lisäkirjoituskieliä (C-19).</string>
     <string name="d398_title">Automaattinen kielenvaihto</string>
     <string name="d398_summary">Peräkkäisiä sanoja toisella kielellä ennen kuin näppäimistö vaihtaa siihen itse (0 = pois, vain käsin vaihto).</string>
+    <string name="d615_title">Vaihda asettelua kielen vaihtuessa</string>
+    <string name="d615_summary">Selkeässä kielenvaihdossa (veto välilyöntinäppäimellä, juuri asennettu kielipaketti) näppäimistön asettelu vaihtuu mukaan, esim. QWERTZ:stä QWERTY:hin. Automaattiset vaihdot jättävät asettelun ennalleen.</string>
     <string name="d280_title">Kielipaketit</string>
     <string name="d280_intro">Lisäkielet ovat valinnaisia latauksia (kunkin sanakirja ei ole sovelluksen mukana, jotta se pysyy pienenä) - lataa tiedosto kerran selaimessa ja tuo se sitten tänne. Sen jälkeen se toimii täysin offline, kuten kaikki muukin tässä sovelluksessa.</string>
     <string name="d280_status_installed">Asennettu: %1$d</string>

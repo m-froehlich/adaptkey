@@ -350,6 +350,16 @@ class AdaptKeyService : InputMethodService() {
     // English here too, the one language DictionaryLoader.BUNDLED_LANGUAGES always guarantees is loaded.
     private var activeLanguage = Language.ENGLISH
     
+    // D-615: whether activeLanguage was reached by an EXPLICIT user choice (the G-01 space swipe or
+    // D-502's fresh-install adoption) or by an automatic one (the D-130 sustained-language promotion,
+    // the removed-language fallback). With layoutFollowsExplicitLanguageSwitch on, only an explicit
+    // choice takes its own physical layout with it; automatic switches keep the D-400 pin to the system
+    // language. In-memory mirror of ActiveLanguageStore's persisted bit - the store is the source of
+    // truth across restarts (loaded in onCreate next to activeLanguage itself), this field serves every
+    // derivation in between, and every switch site updates both together. Defaults to false (the same
+    // conservative direction as the store's own missing-bit default).
+    private var activeLanguageExplicit = false
+    
     // D-130/D-398: consecutive commits routed to some language OTHER than activeLanguage by A-03/resolveDict()
     // - once this reaches settings.sustainedLanguageSwitchThreshold, trackSustainedLanguageUsage() promotes
     // it to a real switch (a stored threshold of 0 disables the mechanism entirely). Originally English-only
@@ -993,6 +1003,10 @@ class AdaptKeyService : InputMethodService() {
         // Restore the alphabet the user last switched to (G-01), so it survives a service restart - loaded
         // before the installStores() call below, which validates it against what is actually installed.
         activeLanguage = ActiveLanguageStore.load(this)
+        // D-615: and how it was reached (explicit G-01 swipe / D-502 fresh install vs. the automatic
+        // D-130 promotion / removed-language fallback) - the persisted bit drives the layout derivation
+        // across restarts, see activeLanguageExplicit's own comment.
+        activeLanguageExplicit = ActiveLanguageStore.loadExplicit(this)
         // Start with instant empty in-memory stores so the keyboard is responsive immediately, then load
         // the real per-language lexicons off the main thread — importing ~0.5M rows into SQLite on the
         // main thread would ANR. Until the load finishes (first run only) there are simply no suggestions.
@@ -1114,11 +1128,20 @@ class AdaptKeyService : InputMethodService() {
         val persisted = ActiveLanguageStore.load(this)
         if (persisted != activeLanguage) {
             activeLanguage = persisted
+            // D-615: adopt the persisted bit together with the language - the D-502 fresh-install
+            // adoption (the one external writer, LanguagePacksActivity's import flow) persists
+            // explicit = true, so the resident service counts that switch as explicit from the same
+            // moment it adopts the language itself. A language-unchanged re-read keeps the in-memory
+            // bit as-is: no external writer touches the bit without also changing the language.
+            activeLanguageExplicit = ActiveLanguageStore.loadExplicit(this)
             activeLanguageChanged = true
         }
         if (activeLanguage !in newStores) {
             activeLanguage = Language.ENGLISH
-            ActiveLanguageStore.save(this, activeLanguage)
+            // D-615: the removed-language fallback is an automatic switch - it keeps the D-400 pin
+            // (layout stays with the system language), in-memory and persisted alike.
+            activeLanguageExplicit = false
+            ActiveLanguageStore.save(this, activeLanguage, explicit = false)
             activeLanguageChanged = true
         }
         if (activeLanguageChanged) {
@@ -1194,9 +1217,20 @@ class AdaptKeyService : InputMethodService() {
      * [onConfigurationChanged], and [installStores]'s own removed-language fallback above). `applySettings()`
      * separately reapplies the same [SettingsStore.loadLetterHints] result whenever any setting changes -
      * both paths agree, since either resolves for the same [activeLanguage].
+     *
+     * D-615: the D-400 pin now yields for an explicit language switch - when [activeLanguageExplicit]
+     * says the language was reached by the G-01 swipe or D-502's fresh-install adoption AND the
+     * [AdaptSettings.layoutFollowsExplicitLanguageSwitch] setting is on, the derivation passes
+     * `explicit = true` and the active language's own layout wins (DE->EN: QWERTY, DE->FR: AZERTY).
+     * Automatic switches keep the full pin, and the setting off reproduces today's behaviour exactly.
+     * The letter hints below always follow the active language regardless - that half was never pinned.
      */
     private fun applyActiveLanguageToView() {
-        keyboardView?.layoutKind = LayoutRegistry.kindFor(Locale.getDefault(), activeLanguage)
+        keyboardView?.layoutKind = LayoutRegistry.kindFor(
+            Locale.getDefault(),
+            activeLanguage,
+            explicit = activeLanguageExplicit && settings.layoutFollowsExplicitLanguageSwitch
+        )
         keyboardView?.letterHints = SettingsStore.loadLetterHints(this, activeLanguage)
         // D-434: also refresh settings' own abbreviations (§6 sentence-boundary detection) here -
         // toggleLanguage() never calls applySettings()/reloads settings wholesale on a plain G-01 swipe
@@ -1666,6 +1700,11 @@ class AdaptKeyService : InputMethodService() {
         // D-139/D-110: toggling diagnostic recording takes effect immediately; turning it off also clears
         // whatever was recorded so far (DiagnosticLog.enabled's own setter), not just stops adding to it.
         DiagnosticLog.enabled = s.diagnosticLogEnabled
+        // D-615: the layout derivation now consults a setting, so flipping it on the settings screen must
+        // re-derive at once (the same immediate-effect convention the toggles above follow) - re-running
+        // the single derivation keeps the view honest for the unchanged language, just with the new
+        // explicit-switch layout answer.
+        applyActiveLanguageToView()
         // D-486: a changed "room below the keyboard" choice applies at once, on the insets the window already
         // has - not only when the system next happens to deliver new ones.
         inputRoot?.let { root ->
@@ -4855,8 +4894,12 @@ class AdaptKeyService : InputMethodService() {
         // D-130: acknowledge the switch on the space bar - captures the outgoing label before it changes.
         keyboardView?.beginLanguageChangeFade()
         activeLanguage = if (forward) LanguageCycle.next(activeLanguage, installed) else LanguageCycle.previous(activeLanguage, installed)
-        // Persist the switch so the chosen alphabet survives a service restart.
-        ActiveLanguageStore.save(this, activeLanguage)
+        // Persist the switch so the chosen alphabet survives a service restart. D-615: it was reached
+        // EXPLICITLY (the G-01 swipe itself), so it takes its own layout with it whenever
+        // layoutFollowsExplicitLanguageSwitch is on - both in this moment and after a restart, via the
+        // persisted bit applyActiveLanguageToView() re-reads through [activeLanguageExplicit].
+        activeLanguageExplicit = true
+        ActiveLanguageStore.save(this, activeLanguage, explicit = true)
         applyActiveLanguageToView()
         // D-03: keep the space-bar language label in sync with the switch.
         updateSpaceLabel()
@@ -6195,7 +6238,14 @@ class AdaptKeyService : InputMethodService() {
         // D-130: acknowledge the switch on the space bar, the same way the manual G-01 swipe now does.
         keyboardView?.beginLanguageChangeFade()
         activeLanguage = tokenLanguage
-        ActiveLanguageStore.save(this, activeLanguage)
+        // D-615: this promotion is AUTOMATIC - the active language changes, but the layout must keep the
+        // D-400 pin to the system language (typing five English words must never rearrange the keys),
+        // in-memory and persisted alike so a restart reproduces the same pinned layout. The one automatic
+        // layout change that still happens is the non-Latin override inside [LayoutRegistry.kindFor]:
+        // a Cyrillic-sibling promotion (Russian typed while Ukrainian is active, say) genuinely needs its
+        // own layout to stay typeable at all - physical necessity, not the preference this bit gates.
+        activeLanguageExplicit = false
+        ActiveLanguageStore.save(this, activeLanguage, explicit = false)
         applyActiveLanguageToView()
         updateSpaceLabel()
         clearSuggestions()

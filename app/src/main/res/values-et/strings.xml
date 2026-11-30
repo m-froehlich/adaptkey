@@ -227,6 +227,8 @@
     <string name="d280_pref_summary">Installi või eemalda täiendavaid kirjutuskeeli (C-19).</string>
     <string name="d398_title">Automaatne keelevahetus</string>
     <string name="d398_summary">Järjestikused sõnad teises keeles, enne kui klaviatuur sellele ise üle lülitub (0 = väljas, ainult käsitsi vahetus).</string>
+    <string name="d615_title">Paigutus ka keele vahetamisel</string>
+    <string name="d615_summary">Otsese keele vahetuse korral (pühkimine tühikuklahvil, äsja paigaldatud keelepakett) vahetub klaviatuuri paigutus kaasa, nt QWERTZ-st QWERTY-sse. Automaatsed vahetused jätavad paigutuse muutmata.</string>
     <string name="d280_title">Keelepaketid</string>
     <string name="d280_intro">Täiendavad keeled on valikulised allalaadimised (igaühe sõnastik ei ole rakenduses kaasas, et see väiksena püsiks) - laadi fail üks kord brauseris alla ja impordi siin. Pärast seda töötab see täiesti võrguühenduseta, nagu kõik muugi selles rakenduses.</string>
     <string name="d280_status_installed">Installitud: %1$d</string>

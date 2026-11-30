@@ -254,6 +254,8 @@
 
     <string name="d398_title">Automatischer Sprachwechsel</string>
     <string name="d398_summary">Aufeinanderfolgende Wörter in einer anderen Sprache, bevor die Tastatur von selbst dorthin wechselt (0 = aus, nur manueller Wechsel).</string>
+    <string name="d615_title">Layout beim Sprachwechsel umschalten</string>
+    <string name="d615_summary">Bei einem expliziten Sprachwechsel (Wisch über die Leertaste, neu installiertes Sprachpaket) wechselt das Tastaturlayout mit, z. B. von QWERTZ auf QWERTY. Automatische Wechsel lassen das Layout unverändert.</string>
     <string name="d280_title">Sprachpakete</string>
     <string name="d280_intro">Englisch ist immer verfügbar. Jede weitere Sprache ist ein optionaler Download (ihr Wörterbuch liegt nicht in der App, damit sie klein bleibt) - einmalig im Browser herunterladen, dann die Datei importieren. Danach funktioniert es vollständig offline, wie alles andere hier auch.</string>
     <string name="d280_status_installed">Installiert: %1$d</string>

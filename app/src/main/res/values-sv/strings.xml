@@ -227,6 +227,8 @@
     <string name="d280_pref_summary">Installera eller ta bort ytterligare skrivspråk (C-19).</string>
     <string name="d398_title">Automatiskt språkbyte</string>
     <string name="d398_summary">Efterföljande ord på ett annat språk innan tangentbordet byter till det av sig självt (0 = av, bara manuellt byte).</string>
+    <string name="d615_title">Byt layout vid språkbyte</string>
+    <string name="d615_summary">Vid ett uttryckligt språkbyte (svep på mellanslagstangenten, nyanterat språkpaket) byter tangentbordslayouten med, t.ex. från QWERTZ till QWERTY. Automatiska byten lämnar layouten oförändrad.</string>
     <string name="d280_title">Språkpaket</string>
     <string name="d280_intro">Ytterligare språk är valfria nedladdningar (varje språks ordlista ingår inte i appen, för att hålla den liten) - ladda ner filen en gång i webbläsaren och importera den sedan här. Därefter fungerar den helt offline, som allt annat i den här appen.</string>
     <string name="d280_status_installed">Installerat: %1$d</string>

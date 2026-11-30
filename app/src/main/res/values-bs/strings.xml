@@ -227,6 +227,8 @@
     <string name="d280_pref_summary">Instalirajte ili uklonite dodatne jezike kucanja (C-19).</string>
     <string name="d398_title">Automatska promjena jezika</string>
     <string name="d398_summary">Uzastopne riječi na drugom jeziku nakon kojih tastatura sama prelazi na njega (0 = isključeno, samo ručna promjena).</string>
+    <string name="d615_title">Promijeni raspored kod promjene jezika</string>
+    <string name="d615_summary">Kod izrične promjene jezika (prevlačenje po razmaku, novoinstalirani jezički paket) raspored tipkovnice se mijenja zajedno, npr. s QWERTZ na QWERTY. Automatske promjene ne mijenjaju raspored.</string>
     <string name="d280_title">Jezički paketi</string>
     <string name="d280_intro">Dodatni jezici neobavezna su preuzimanja (rječnik svakog od njih nije uključen u aplikaciju da bi ostala mala) - preuzmite datoteku jednom u pregledniku, a zatim je ovdje uvezite. Poslije radi potpuno van mreže, kao i sve ostalo u ovoj aplikaciji.</string>
     <string name="d280_status_installed">Instalirano: %1$d</string>

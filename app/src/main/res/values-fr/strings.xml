@@ -227,6 +227,8 @@
     <string name="d280_pref_summary">Installer ou supprimer des langues de saisie supplémentaires (C-19).</string>
     <string name="d398_title">Changement de langue automatique</string>
     <string name="d398_summary">Nombre de mots consécutifs dans une autre langue avant que le clavier bascule de lui-même (0 = désactivé, changement manuel uniquement).</string>
+    <string name="d615_title">Changer la disposition lors du changement de langue</string>
+    <string name="d615_summary">Lors d\'un changement de langue explicite (balayage sur la barre d\'espace, pack de langue nouvellement installé), la disposition du clavier change aussi, p. ex. de QWERTZ à QWERTY. Les changements automatiques ne la modifient pas.</string>
     <string name="d280_title">Packs de langue</string>
     <string name="d280_intro">Les langues supplémentaires sont des téléchargements facultatifs (le dictionnaire de chacune n\'est pas inclus dans l\'application, pour la garder légère) - téléchargez le fichier une fois dans le navigateur, puis importez-le ici. Ensuite, tout fonctionne entièrement hors ligne, comme le reste de cette application.</string>
     <string name="d280_status_installed">Installée : %1$d</string>

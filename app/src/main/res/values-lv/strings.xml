@@ -227,6 +227,8 @@
     <string name="d280_pref_summary">Instalējiet vai noņemiet papildu rakstīšanas valodas (C-19).</string>
     <string name="d398_title">Automātiska valodas maiņa</string>
     <string name="d398_summary">Secīgi vārdi citā valodā, pēc kuriem tastatūra pati pārslēdzas uz to (0 = izslēgts, tikai manuāla maiņa).</string>
+    <string name="d615_title">Mainīt izkārtojumu, mainot valodu</string>
+    <string name="d615_summary">Pie tiešas valodas maiņas (vilkt pa tukšumtaustiņu, tikko uzstādīta valodas pakotne) tastatūras izkārtojums mainās līdzi, piem., no QWERTZ uz QWERTY. Automātiskās maiņas atstāj izkārtojumu nemainītu.</string>
     <string name="d280_title">Valodu pakotnes</string>
     <string name="d280_intro">Papildu valodas ir neobligātas lejupielādes (katras vārdnīca nav iekļauta lietotnē, lai tā paliktu maza) - lejupielādējiet failu vienreiz pārlūkā, pēc tam importējiet to šeit. Pēc tam tas darbojas pilnībā bezsaistē, tāpat kā viss pārējais šajā lietotnē.</string>
     <string name="d280_status_installed">Instalēta: %1$d</string>

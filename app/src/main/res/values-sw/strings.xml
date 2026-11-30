@@ -227,6 +227,8 @@
     <string name="d280_pref_summary">Sakinisha au ondoa lugha za ziada za kuandika (C-19).</string>
     <string name="d398_title">Kubadilisha lugha kiotomatiki</string>
     <string name="d398_summary">Maneno mfululizo katika lugha nyingine kabla kibodi haijabadilika yenyewe kwenda lugha hiyo (0 = imezimwa, ubadilishaji wa mkono pekee).</string>
+    <string name="d615_title">Badilisha mpangilio unapobadilisha lugha</string>
+    <string name="d615_summary">Katika mabadiliko ya wazi ya lugha (kuteleza kwenye ubao wa nafasi, furushi jipya la lugha), mpangilio wa kibodi hubadilika pia, mf. kutoka QWERTZ hadi QWERTY. Mabadiliko ya kiotomatiki hayabadilishi mpangilio.</string>
     <string name="d280_title">Vifurushi vya lugha</string>
     <string name="d280_intro">Lugha za ziada ni upakuaji wa hiari (kamusi ya kila moja haijajumuishwa kwenye programu, ili iwe ndogo) - pakua faili mara moja kwenye kivinjari, kisha iingize hapa. Baada ya hapo hufanya kazi kabisa bila mtandao, kama kila kitu kingine katika programu hii.</string>
     <string name="d280_status_installed">Imesakinishwa: %1$d</string>

@@ -127,4 +127,32 @@ class LayoutRegistryTest {
         // A system language this app has no Language entry for at all behaves the same way.
         assertEquals(LayoutKind.LATIN_QWERTZ, LayoutRegistry.kindFor(Locale("ja"), Language.GERMAN))
     }
+    
+    @Test
+    fun `D-615 an explicit switch takes the active language's own layout with it, overriding the D-400 pin`() {
+        // The community finding behind D-615: the D-400 pin had also swallowed the layout change the
+        // manual G-01 swipe always performed before D-400. With explicit = true (the caller only sets it
+        // for the G-01 swipe / D-502 fresh install AND the D-615 setting on), the active language's own
+        // layout wins for Latin languages too - system German, explicit switch to English: QWERTY.
+        assertEquals(LayoutKind.LATIN_QWERTY, LayoutRegistry.kindFor(Locale.GERMANY, Language.ENGLISH, explicit = true))
+        // System German, explicit switch to French: AZERTY, not the pinned QWERTZ.
+        assertEquals(LayoutKind.LATIN_AZERTY, LayoutRegistry.kindFor(Locale.GERMANY, Language.FRENCH, explicit = true))
+        // System English (no dedicated layout), explicit switch to German: QWERTZ, not plain QWERTY.
+        assertEquals(LayoutKind.LATIN_QWERTZ, LayoutRegistry.kindFor(Locale.US, Language.GERMAN, explicit = true))
+        // The same-language case is unchanged either way - explicit German on a German system: QWERTZ.
+        assertEquals(LayoutKind.LATIN_QWERTZ, LayoutRegistry.kindFor(Locale.GERMANY, Language.GERMAN, explicit = true))
+    }
+    
+    @Test
+    fun `D-615 the non-Latin override holds for an explicit switch too, and the default keeps D-400's pin`() {
+        // The non-Latin override is a physical necessity, not a preference - it wins with or without
+        // explicit, so an explicit switch into Greek/Cyrillic behaves exactly as before D-615.
+        assertEquals(LayoutKind.GREEK, LayoutRegistry.kindFor(Locale.GERMANY, Language.GREEK, explicit = true))
+        assertEquals(LayoutKind.SERBIAN_CYRILLIC, LayoutRegistry.kindFor(Locale.GERMANY, Language.SERBIAN, explicit = true))
+        // The parameter defaults to false: every pre-existing two-argument call (the D-400 tests above
+        // included) keeps pinning the layout to the system language, so automatic switches (the D-130
+        // promotion, the removed-language fallback) never rearrange keys.
+        assertEquals(LayoutKind.LATIN_QWERTZ, LayoutRegistry.kindFor(Locale.GERMANY, Language.ENGLISH))
+        assertEquals(LayoutKind.GREEK, LayoutRegistry.kindFor(Locale.GERMANY, Language.GREEK))
+    }
 }

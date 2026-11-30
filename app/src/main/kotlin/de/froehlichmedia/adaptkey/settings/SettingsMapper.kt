@@ -81,7 +81,6 @@ data class RawSettings(
     val backspaceRepeatInitialDelayMs: Long = AdaptSettings.DEFAULT_BACKSPACE_REPEAT_INITIAL_DELAY_MS,
     val bottomInsetModeKey: String? = null,
     val showApostropheKey: Boolean = false, // D-515: the apostrophe key on non-English layouts (default off)
-    
     /**
      * D-555: whether the letters page's bottom row carries the dedicated emoji key right of the
      * combined `!?#` key (default ON). Pure pass-through - the C-27=Emoji suppression is resolved
@@ -93,7 +92,14 @@ data class RawSettings(
      * D-614: the alt-popup selection hysteresis in dp (default 12). Pure pass-through - the clamp into
      * the 4-24 dp range happens in [SettingsMapper.toAdaptSettings], like every numeric value.
      */
-    val altPopupHysteresisDp: Int = AdaptSettings.DEFAULT_ALT_POPUP_HYSTERESIS_DP
+    val altPopupHysteresisDp: Int = AdaptSettings.DEFAULT_ALT_POPUP_HYSTERESIS_DP,
+    
+    /**
+     * D-615: whether an explicit language switch (G-01 space swipe, D-502 fresh-install adoption) takes
+     * the new language's own physical layout with it (default on). Pure pass-through - see
+     * [AdaptSettings.layoutFollowsExplicitLanguageSwitch] for the full semantics.
+     */
+    val layoutFollowsExplicitLanguageSwitch: Boolean = true
 )
 
 /**
@@ -394,7 +400,8 @@ object SettingsMapper {
             bottomInsetMode = BottomInsetMode.fromKey(raw.bottomInsetModeKey),
             showApostropheKey = raw.showApostropheKey,
             showBottomRowEmojiKey = raw.showBottomRowEmojiKey,
-            altPopupHysteresisDp = raw.altPopupHysteresisDp.coerceIn(MIN_ALT_POPUP_HYSTERESIS_DP, MAX_ALT_POPUP_HYSTERESIS_DP)
+            altPopupHysteresisDp = raw.altPopupHysteresisDp.coerceIn(MIN_ALT_POPUP_HYSTERESIS_DP, MAX_ALT_POPUP_HYSTERESIS_DP),
+            layoutFollowsExplicitLanguageSwitch = raw.layoutFollowsExplicitLanguageSwitch
         )
     }
 }

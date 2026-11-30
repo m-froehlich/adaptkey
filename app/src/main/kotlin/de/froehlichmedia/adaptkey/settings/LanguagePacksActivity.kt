@@ -438,7 +438,11 @@ class LanguagePacksActivity : SettingsScreenActivity() {
                     // The resident AdaptKeyService picks the persisted switch up via installStores()'s
                     // own re-read of ActiveLanguageStore (no keyboard restart needed).
                     if (!alreadyInstalled) {
-                        ActiveLanguageStore.save(this, language)
+                        // D-615: a fresh install is an EXPLICIT switch (the user deliberately installed
+                        // the pack - confirmed as the explicit direction for D-502), so it takes its own
+                        // layout with it whenever layoutFollowsExplicitLanguageSwitch is on. The resident
+                        // service adopts both halves via installStores()'s own re-read below.
+                        ActiveLanguageStore.save(this, language, explicit = true)
                     }
                 }
                 LanguagePackInstaller.VersionCheck.ALREADY_CURRENT, LanguagePackInstaller.VersionCheck.OLDER_THAN_INSTALLED -> {

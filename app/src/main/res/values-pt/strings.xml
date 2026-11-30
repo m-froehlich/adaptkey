@@ -227,6 +227,8 @@
     <string name="d280_pref_summary">Instalar ou remover idiomas de digitação adicionais (C-19).</string>
     <string name="d398_title">Troca de idioma automática</string>
     <string name="d398_summary">Palavras seguidas em outro idioma antes de o teclado trocar para ele por conta própria (0 = desativado, só troca manual).</string>
+    <string name="d615_title">Mudar disposição ao mudar de idioma</string>
+    <string name="d615_summary">Numa mudança de idioma explícita (deslizar na barra de espaço, pacote de idioma recém-instalado), a disposição do teclado muda junto, p. ex. de QWERTZ para QWERTY. Mudanças automáticas deixam a disposição inalterada.</string>
     <string name="d280_title">Pacotes de idioma</string>
     <string name="d280_intro">Os idiomas adicionais são downloads opcionais (o dicionário de cada um não vem no aplicativo, para mantê-lo pequeno) - baixe o arquivo uma vez no navegador e importe-o aqui. Depois funciona totalmente off-line, como todo o resto deste aplicativo.</string>
     <string name="d280_status_installed">Instalado: %1$d</string>

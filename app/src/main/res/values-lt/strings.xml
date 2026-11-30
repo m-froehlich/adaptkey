@@ -227,6 +227,8 @@
     <string name="d280_pref_summary">Įdiekite ar pašalinkite papildomas rašymo kalbas (C-19).</string>
     <string name="d398_title">Automatinis kalbos keitimas</string>
     <string name="d398_summary">Iš eilės einantys žodžiai kita kalba, po kurių klaviatūra pati persijungia į ją (0 = išjungta, tik rankinis keitimas).</string>
+    <string name="d615_title">Keisti išdėstymą keičiant kalbą</string>
+    <string name="d615_summary">Esant aiškiam kalbos pakeitimui (braukimas ant tarpo klavišo, naujai įdiegtas kalbos paketas) klaviatūros išdėstymas keičiasi kartu, pvz. iš QWERTZ į QWERTY. Automatiniai pakeitimai išdėstymo nekeičia.</string>
     <string name="d280_title">Kalbų paketai</string>
     <string name="d280_intro">Papildomos kalbos yra neprivalomi atsisiuntimai (kiekvienos žodynas neįtrauktas į programą, kad ji išliktų maža) - atsisiųskite failą vieną kartą naršyklėje, o tada importuokite čia. Po to jis veikia visiškai neprisijungęs, kaip ir viskas kita šioje programoje.</string>
     <string name="d280_status_installed">Įdiegta: %1$d</string>

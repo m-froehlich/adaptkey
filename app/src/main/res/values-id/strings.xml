@@ -227,6 +227,8 @@
     <string name="d280_pref_summary">Pasang atau hapus bahasa pengetikan tambahan (C-19).</string>
     <string name="d398_title">Pergantian bahasa otomatis</string>
     <string name="d398_summary">Kata berturut-turut dalam bahasa lain sebelum papan ketik beralih sendiri ke bahasa itu (0 = mati, hanya pergantian manual).</string>
+    <string name="d615_title">Ubah tata letak saat ganti bahasa</string>
+    <string name="d615_summary">Saat perubahan bahasa eksplisit (geser pada bilah spasi, paket bahasa yang baru dipasang), tata letak papan ketik ikut berubah, mis. dari QWERTZ ke QWERTY. Perubahan otomatis membiarkan tata letak tetap.</string>
     <string name="d280_title">Paket bahasa</string>
     <string name="d280_intro">Bahasa tambahan adalah unduhan opsional (kamus masing-masing tidak disertakan dalam aplikasi, agar tetap kecil) - unduh berkas sekali di peramban, lalu impor di sini. Setelah itu berfungsi sepenuhnya luring, seperti semua yang lain di aplikasi ini.</string>
     <string name="d280_status_installed">Terpasang: %1$d</string>

@@ -227,6 +227,8 @@
     <string name="d280_pref_summary">Extra typetalen installeren of verwijderen (C-19).</string>
     <string name="d398_title">Automatisch van taal wisselen</string>
     <string name="d398_summary">Opeenvolgende woorden in een andere taal voordat het toetsenbord er zelf naar overschakelt (0 = uit, alleen handmatig wisselen).</string>
+    <string name="d615_title">Layout mee-wisselen bij taalwissel</string>
+    <string name="d615_summary">Bij een expliciete taalwissel (swipe over de spatiebalk, nieuw geïnstalleerd taalpakket) wisselt de toetsenbordlayout mee, bijv. van QWERTZ naar QWERTY. Automatische wissels laten de layout onveranderd.</string>
     <string name="d280_title">Taalpakketten</string>
     <string name="d280_intro">Extra talen zijn optionele downloads (het woordenboek van elk ervan zit niet in de app, om die klein te houden) - download het bestand eenmalig in de browser en importeer het hier. Daarna werkt het volledig offline, zoals al het andere in deze app.</string>
     <string name="d280_status_installed">Geïnstalleerd: %1$d</string>

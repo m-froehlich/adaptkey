@@ -227,6 +227,8 @@
     <string name="d280_pref_summary">Installér eller fjern flere skrivesprog (C-19).</string>
     <string name="d398_title">Automatisk sprogskift</string>
     <string name="d398_summary">Efterfølgende ord på et andet sprog, før tastaturet skifter til det af sig selv (0 = fra, kun manuelt skift).</string>
+    <string name="d615_title">Skift layout ved sprogskift</string>
+    <string name="d615_summary">Ved et eksplicit sprogskift (strøg på mellemrumstasten, nyinstallteret sprogpakke) skifter tastaturlayoutet med, f.eks. fra QWERTZ til QWERTY. Automatiske skift lader layoutet være uændret.</string>
     <string name="d280_title">Sprogpakker</string>
     <string name="d280_intro">Flere sprog er valgfrie downloads (hvert sprogs ordbog følger ikke med appen, for at holde den lille) - hent filen én gang i browseren, og importér den derefter her. Bagefter fungerer den helt offline, som alt andet i denne app.</string>
     <string name="d280_status_installed">Installeret: %1$d</string>

@@ -182,6 +182,15 @@ import de.froehlichmedia.adaptkey.suggestion.SuggestionConfig
  * @property altPopupHysteresisDp D-614: the alt-popup selection hysteresis in dp (4-24, default 12) -
  *           how far the finger must penetrate past the selected popup cell's shared boundary before
  *           the neighbouring entry is selected; the way back to the cell just left always needs half.
+ * @property layoutFollowsExplicitLanguageSwitch D-615: whether an EXPLICIT language switch takes the new
+ *           language's own physical layout with it (default **on** - the community finding behind D-615:
+ *           the D-400 pin had also swallowed the layout change the manual G-01 space swipe always
+ *           performed before D-400, e.g. QWERTZ -> QWERTY when swiping German -> English). Explicit means
+ *           the G-01 swipe and D-502's fresh-install adoption; the automatic switches (the D-130
+ *           sustained-language promotion, the removed-language fallback) never rearrange keys, setting on
+ *           or off - the original D-400 rationale stays true exactly for the case it was made for. The
+ *           non-Latin override (Greek, Cyrillic) is unaffected either way: it is a physical necessity,
+ *           not a preference.
  */
 data class AdaptSettings(
     val keyProportions: KeyProportions = KeyProportions.DEFAULT,
@@ -225,7 +234,8 @@ data class AdaptSettings(
     val bottomInsetMode: BottomInsetMode = BottomInsetMode.DEFAULT,
     val showApostropheKey: Boolean = false, // D-515: the apostrophe key on non-English layouts (default off)
     val showBottomRowEmojiKey: Boolean = true, // D-555: the dedicated bottom-row emoji key (default on)
-    val altPopupHysteresisDp: Int = DEFAULT_ALT_POPUP_HYSTERESIS_DP // D-614: the alt-popup smear hysteresis
+    val altPopupHysteresisDp: Int = DEFAULT_ALT_POPUP_HYSTERESIS_DP, // D-614: the alt-popup smear hysteresis
+    val layoutFollowsExplicitLanguageSwitch: Boolean = true // D-615: explicit switches take their layout along
 ) {
     
     companion object {

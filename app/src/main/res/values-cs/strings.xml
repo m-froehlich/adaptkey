@@ -227,6 +227,8 @@
     <string name="d280_pref_summary">Instalace nebo odebrání dalších jazyků psaní (C-19).</string>
     <string name="d398_title">Automatické přepínání jazyka</string>
     <string name="d398_summary">Po sobě jdoucí slova v jiném jazyce, po kterých klávesnice na něj přepne sama (0 = vypnuto, jen ruční přepínání).</string>
+    <string name="d615_title">Přepnout rozložení při změně jazyka</string>
+    <string name="d615_summary">Při výslovné změně jazyka (přejetí po mezerníku, nově nainstalovaný jazykový balíček) se rozložení klávesnice přepne spolu s ním, např. z QWERTZ na QWERTY. Automatické změny rozložení nemění.</string>
     <string name="d280_title">Jazykové balíčky</string>
     <string name="d280_intro">Další jazyky jsou volitelná stažení (slovník každého z nich není součástí aplikace, aby zůstala malá) - stáhněte soubor jednou v prohlížeči a pak ho importujte zde. Poté funguje zcela offline jako všechno ostatní v této aplikaci.</string>
     <string name="d280_status_installed">Nainstalováno: %1$d</string>

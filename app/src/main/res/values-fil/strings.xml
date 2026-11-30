@@ -227,6 +227,8 @@
     <string name="d280_pref_summary">Mag-install o mag-alis ng karagdagang mga wika sa pagta-type (C-19).</string>
     <string name="d398_title">Awtomatikong pagpapalit ng wika</string>
     <string name="d398_summary">Magkakasunod na salita sa ibang wika bago kusang lumipat doon ang keyboard (0 = naka-off, manwal na pagpapalit lang).</string>
+    <string name="d615_title">Palitan ang layout sa pagpalit ng wika</string>
+    <string name="d615_summary">Sa tuwirang pagpalit ng wika (pag-swipe sa space bar, bagong na-install na language pack), nagbabago rin ang layout ng keyboard, hal. QWERTZ patungong QWERTY. Hindi binabago ng mga awtomatikong pagpalit ang layout.</string>
     <string name="d280_title">Mga language pack</string>
     <string name="d280_intro">Ang karagdagang mga wika ay opsyonal na download (ang diksyunaryo ng bawat isa ay hindi kasama sa app, para manatili itong maliit) - i-download ang file nang isang beses sa browser, saka i-import dito. Pagkatapos nito ay gumagana ito nang ganap na offline, tulad ng lahat ng iba pa sa app na ito.</string>
     <string name="d280_status_installed">Naka-install: %1$d</string>

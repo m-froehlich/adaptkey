@@ -126,12 +126,28 @@ object LayoutRegistry {
      *    switching to German or French is *already* a clear, deliberate switch, so it may as well land on
      *    that language's own correct layout rather than an arbitrary QWERTY default).
      *
+     * D-615: [explicit] extends exactly that second case's own logic ("an explicit switch is already a
+     * deliberate choice, so it may as well land on the right layout") to the ordinary Latin-to-Latin
+     * case - the community finding behind D-615 is that the D-400 pin also swallowed the layout change
+     * the manual G-01 swipe had always performed before D-400, which was collateral of the same fix, not
+     * what anyone had asked for. With [explicit] set (the caller gates this on an *explicit* switch -
+     * the G-01 space swipe or D-502's fresh-install adoption - AND the D-615 setting being on), the
+     * active language's own layout wins for Latin languages too: DE->EN really lands on QWERTY,
+     * DE->FR on AZERTY. The non-Latin override above is unaffected either way - it wins with or without
+     * [explicit], since it is a physical necessity, not a preference. Automatic switches (the D-130
+     * sustained-language promotion, the removed-language fallback) pass [explicit] = false and keep the
+     * full D-400 pin: typing five English words must never rearrange the keys
+     * ("niemand will plötzlich von QWERTZ auf QWERTY wechseln" - the original D-400 rationale, which
+     * stays true exactly for the case it was made for).
+     *
      * @param systemLocale the device's own system locale (e.g. [Locale.getDefault])
      * @param activeLanguage the currently active dictionary/suggestion language (G-01)
+     * @param explicit D-615: true when [activeLanguage] was reached by an explicit user choice and the
+     *        D-615 setting lets an explicit choice take its own layout with it
      * @return the layout kind to actually show
      */
-    fun kindFor(systemLocale: Locale, activeLanguage: Language): LayoutKind {
-        if (activeLanguage in NON_LATIN_LANGUAGES) {
+    fun kindFor(systemLocale: Locale, activeLanguage: Language, explicit: Boolean = false): LayoutKind {
+        if (explicit || activeLanguage in NON_LATIN_LANGUAGES) {
             return kindFor(activeLanguage)
         }
         val systemLanguage = Language.fromCode(systemLocale.language)

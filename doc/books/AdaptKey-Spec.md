@@ -734,6 +734,22 @@ this app has no layout convention for at all) and the user explicitly switches t
 language, the layout follows *that* language's own convention directly rather than defaulting to plain
 QWERTY - an explicit switch is already a deliberate choice, so it may as well land on the right layout.
 
+**D-615 addendum: an explicit language switch takes its layout along after all - the user decides.** The
+community finding behind D-615 is that the D-400 pin also swallowed the layout change the manual G-01
+space swipe had always performed before D-400 (QWERTZ -> QWERTY when swiping German -> English) - collateral
+of the same fix, not something anyone had asked for, since the D-400 complaint was only ever about the
+automatic promotion. The D-400 pin therefore now yields for explicit switches, gated by the new boolean
+setting (default on): an *explicit* switch - the G-01 space swipe, and D-502's fresh-install adoption -
+shows the new language's own layout (German -> English: QWERTY, German -> French: AZERTY), while the
+automatic switches (the D-130 sustained-language promotion, the removed-language fallback) keep the pin
+exactly as above, setting on or off - the original rationale stays true exactly for the case it was made
+for. Which of the two ways the active language was reached is persisted next to the language itself
+(`ActiveLanguageStore`'s explicit bit), so the distinction survives service restarts: an explicitly
+chosen English stays QWERTY after a reboot, an auto-promoted English stays QWERTZ on a German device.
+Pre-D-615 installs read the absent bit as false - the conservative direction that reproduces the plain
+D-400 pin until the user's next explicit switch writes it. The non-Latin override above is unaffected
+either way: it is a physical necessity, not a preference.
+
 **D-502 addendum: a freshly installed language pack becomes the active language.** Installing a language
 pack for a language not installed before (a genuine first install - never an update of an existing pack,
 which must not yank the keyboard out from under the language currently being typed) selects that language

@@ -93,6 +93,20 @@ class SettingsStoreRoboTest {
     }
     
     @Test
+    fun d615ExplicitSwitchLayoutToggleDefaultsOnAndRoundTripsThroughItsStoredKey() {
+        val context = RuntimeEnvironment.getApplication()
+        val defaults = SettingsStore.load(context)
+        assertTrue(defaults.layoutFollowsExplicitLanguageSwitch)
+        
+        PreferenceManager.getDefaultSharedPreferences(context).edit()
+            .putBoolean(SettingsStore.KEY_LAYOUT_FOLLOWS_EXPLICIT_LANGUAGE_SWITCH, false)
+            .commit()
+        
+        val settings = SettingsStore.load(context)
+        assertFalse(settings.layoutFollowsExplicitLanguageSwitch)
+    }
+    
+    @Test
     fun d490DoubleTapBackspaceUndoDefaultsOnWithNoKeyWrittenAndAnExplicitStoredValueWins() {
         val context = RuntimeEnvironment.getApplication()
         val prefs = PreferenceManager.getDefaultSharedPreferences(context)

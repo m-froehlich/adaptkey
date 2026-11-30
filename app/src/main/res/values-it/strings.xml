@@ -227,6 +227,8 @@
     <string name="d280_pref_summary">Installa o rimuovi lingue di scrittura aggiuntive (C-19).</string>
     <string name="d398_title">Cambio lingua automatico</string>
     <string name="d398_summary">Parole consecutive in un\'altra lingua prima che la tastiera passi da sola a quella lingua (0 = disattivato, solo cambio manuale).</string>
+    <string name="d615_title">Cambia disposizione al cambio di lingua</string>
+    <string name="d615_summary">Con un cambio lingua esplicito (scorrimento sulla barra spaziatrice, pacchetto lingua appena installato) la disposizione della tastiera cambia insieme, es. da QWERTZ a QWERTY. I cambi automatici non la modificano.</string>
     <string name="d280_title">Pacchetti lingua</string>
     <string name="d280_intro">Le lingue aggiuntive sono download facoltativi (il dizionario di ciascuna non è incluso nell\'app, per mantenerla leggera) - scarica il file una volta nel browser, poi importalo qui. Dopo funziona completamente offline, come tutto il resto in questa app.</string>
     <string name="d280_status_installed">Installata: %1$d</string>

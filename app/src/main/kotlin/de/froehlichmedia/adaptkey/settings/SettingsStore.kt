@@ -99,6 +99,9 @@ object SettingsStore {
     // AdaptSettings.autoMergeEnabled's own fail-closed default for a never-touched preference.
     const val KEY_AUTO_MERGE_AGGRESSIVENESS = "d391_auto_merge_aggressiveness"
     const val KEY_SUSTAINED_LANGUAGE_SWITCH_THRESHOLD = "d398_sustained_language_switch_threshold"
+    // D-615: whether an explicit language switch (G-01 space swipe, D-502 fresh install) takes the new
+    // language's own physical layout with it - see AdaptSettings.layoutFollowsExplicitLanguageSwitch.
+    const val KEY_LAYOUT_FOLLOWS_EXPLICIT_LANGUAGE_SWITCH = "d615_layout_follows_explicit_language_switch"
     const val KEY_LEARNED_WORD_EXPIRY_WINDOW = "d389_learned_word_expiry_window"
     const val KEY_CURSOR_CONTROL_ENABLED = "d401_cursor_control"
     const val KEY_SURFACE_SWIPE_ENABLED = "d19_surface_swipe"
@@ -218,6 +221,9 @@ object SettingsStore {
     /** Default stored integer for the D-398 sustained-language-switch-threshold slider (5 words). */
     const val DEF_SUSTAINED_LANGUAGE_SWITCH_THRESHOLD = AdaptSettings.DEFAULT_SUSTAINED_LANGUAGE_SWITCH_THRESHOLD
     
+    /** Default stored boolean for the D-615 explicit-switch-layout toggle (on - the community finding's direction). */
+    const val DEF_LAYOUT_FOLLOWS_EXPLICIT_LANGUAGE_SWITCH = true
+    
     /** Default stored boolean for the D-515 apostrophe-key-on-non-English-layouts toggle (off). */
     const val DEF_SHOW_APOSTROPHE_KEY = false
     
@@ -284,6 +290,9 @@ object SettingsStore {
             autoMergeAggressivenessKey = p.getString(KEY_AUTO_MERGE_AGGRESSIVENESS, null),
             sustainedLanguageSwitchThreshold = p.getInt(
                 KEY_SUSTAINED_LANGUAGE_SWITCH_THRESHOLD, DEF_SUSTAINED_LANGUAGE_SWITCH_THRESHOLD
+            ),
+            layoutFollowsExplicitLanguageSwitch = p.getBoolean(
+                KEY_LAYOUT_FOLLOWS_EXPLICIT_LANGUAGE_SWITCH, DEF_LAYOUT_FOLLOWS_EXPLICIT_LANGUAGE_SWITCH
             ),
             learnedWordExpiryWindowKey = p.getString(KEY_LEARNED_WORD_EXPIRY_WINDOW, null),
             cursorControlEnabled = p.getBoolean(KEY_CURSOR_CONTROL_ENABLED, DEF_CURSOR_CONTROL_ENABLED),
@@ -472,6 +481,7 @@ object SettingsStore {
         KEY_AUTOCORRECT_AGGRESSIVENESS,
         KEY_AUTO_MERGE_AGGRESSIVENESS,
         KEY_SUSTAINED_LANGUAGE_SWITCH_THRESHOLD,
+        KEY_LAYOUT_FOLLOWS_EXPLICIT_LANGUAGE_SWITCH,
         KEY_DOUBLE_TAP_BACKSPACE_UNDO,
         KEY_HIGHLIGHT_COLOR,
         KEY_RESORT_DELAY,

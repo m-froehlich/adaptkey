@@ -227,6 +227,8 @@
     <string name="d280_pref_summary">Ek yazma dillerini yükle veya kaldır (C-19).</string>
     <string name="d398_title">Otomatik dil değiştirme</string>
     <string name="d398_summary">Klavyenin kendiliğinden o dile geçmesinden önce başka bir dilde art arda yazılan sözcükler (0 = kapalı, yalnızca elle değiştirme).</string>
+    <string name="d615_title">Dil değişiminde düzeni de değiştir</string>
+    <string name="d615_summary">Açık bir dil değişiminde (boşluk tuşunda kaydırma, yeni yüklenen dil paketi) klavye düzeni de değişir, ör. QWERTZ\'den QWERTY\'ye. Otomatik değişimler düzeni olduğu gibi bırakır.</string>
     <string name="d280_title">Dil paketleri</string>
     <string name="d280_intro">Ek diller isteğe bağlı indirmelerdir (her birinin sözlüğü uygulamayı küçük tutmak için uygulamada yer almaz) - dosyayı tarayıcıda bir kez indir, sonra buraya içe aktar. Ardından, bu uygulamadaki her şey gibi tamamen çevrimdışı çalışır.</string>
     <string name="d280_status_installed">Yüklü: %1$d</string>

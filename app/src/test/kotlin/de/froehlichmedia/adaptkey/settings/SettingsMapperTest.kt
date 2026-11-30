@@ -240,6 +240,12 @@ class SettingsMapperTest {
     }
     
     @Test
+    fun `D-615 layoutFollowsExplicitLanguageSwitch flag passes through unchanged, defaulting to on`() {
+        assertTrue(SettingsMapper.toAdaptSettings(RawSettings()).layoutFollowsExplicitLanguageSwitch)
+        assertFalse(SettingsMapper.toAdaptSettings(RawSettings(layoutFollowsExplicitLanguageSwitch = false)).layoutFollowsExplicitLanguageSwitch)
+    }
+    
+    @Test
     fun `G-03 swipeDownDismissEnabled flag passes through unchanged, defaulting to on`() {
         assertTrue(SettingsMapper.toAdaptSettings(RawSettings()).swipeDownDismissEnabled)
         assertFalse(SettingsMapper.toAdaptSettings(RawSettings(swipeDownDismissEnabled = false)).swipeDownDismissEnabled)
