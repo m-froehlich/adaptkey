@@ -109,8 +109,8 @@ android {
         // from all 25 overlay packs (de 61) ride this build for the device glance; full suite green,
         // release APK built below; pack push rides the user's own git push (hosted archives =
         // language-packs/ raw URLs).
-        versionCode = 649
-        versionName = "1.4.13"
+        versionCode = 650
+        versionName = "1.4.14"
         // The ONNX Runtime native libs (tier-3 mini-LLM) ship per ABI; keep only the ones real phones
         // use (arm64 + 32-bit arm), dropping the emulator-only x86/x86_64 libs (~43 MB). Device testing
         // of tier 3 therefore needs an arm device, not an x86_64 emulator.
