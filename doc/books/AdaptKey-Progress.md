@@ -654,6 +654,45 @@ gelöst.** Device-Runde: größtenteils bestätigt (Chips, Kontraktionen, stille
   mid-count, Clear nimmt beide, Sweep räumt nur den Verjährten zwischen frisch/verjährt/legacy, leerer Sweep).
   Spec W-02/W-05-Addenda, Topics D-607-Zeile (Fußzeile geheilt: nächste freie D-608), History §610.
 
+- **D-608 [Installed-Language A-03 Routing] - IMPLEMENTED (§611) - NOT yet device-confirmed: die A-03-Klassifikatoren urteilen nur noch über
+  installierte Sprachen, und der minWords-Guard steigt 2 -> 3 - ein Zwei-Wort-Kontext im Listenpunkt („Test rin") routed nicht mehr nach
+  Englisch („run") und wird nicht mehr von einer nie installierten Sprache („Raum rin" als ROMANISCH) blockiert.**
+  Nutzer-Request (2026-11-30, nach der rin/run-Analyse-Sitzung): Geräte-Repro Google Notizen, Listenpunkt, Deutsch aktiv, der Editor exponiert
+  nur die eigene Zeile - „Test rin" committete „run", „Rin" am Zeilenanfang korrekt „Ein", „Raum rin" blieb unverbatim stehen, obwohl die Leiste
+  „ein" als ersten Chip zeigte. Die Vermutung des Nutzers („die letzten 5 Wörter kollabieren hier auf genau eines") traf es fast: der Kontext ist
+  `"$tokenContextBefore$typed"` - das noch unkorrigierte Token ist selbst das zweite Wort, und die Zeile hält nichts davor. Der zweite Call pinnte
+  das Design: eine nicht installierte Sprache darf den Foreign-Check nie gewinnen und die Autokorrektur nie blockieren („Ich habe Rumänisch nicht
+  als Sprachpaket installiert ... die Auto-Korrektur sollte nicht blockiert werden von einer Sprache, die ich nicht installiert habe"); Option A
+  (minWords 2 -> 3) ausdrücklich gebilligt. Das Setting sustainedLanguageSwitchThreshold=0 stellte sich als unrelated heraus (D-398: 0 schaltet
+  die Promotion komplett ab; der Classifier-Guard ist eine separate Konstante ohne Setting).
+  Messung (echte Profile, Harness-Form des GermanChatEvaluationTest, temporäre Diagnostik inzwischen entfernt): der Full-Asset-Klassifikator
+  (25 Sprachen, die meisten von niemandem installiert) wählte ENGLISH für „Test rin" bei 0,04 Konfidenz (EN-Store - dessen Dikt kennt „run" mit
+  4.295 - exakt das gemeldete „run"; das deutsche Dikt hat kein kleines „run", nur das Duden-Nomen „Run" mit 100, und der deutsche Pfad
+  korrigierte „rin" -> „ein" in jeder Verdrahtung mit hoher Konfidenz, auch mit gelerntem „run" ×33), ROMANIAN für „Raum rin" bei 0,02
+  (suppressAutocorrect=true - der Verbatim-Commit; die Chips kamen weiter vom deutsch gebliebenen Provider, deshalb Chip „ein" ohne Korrektur),
+  DUTCH für „gerade Test rin", NORWEGIAN für „let us go rin" - Gewinner springen bei nahe null Konfidenz durchs Alphabet, die Signatur einer
+  relativen Margin auf winzigen absoluten Distanzen über zu weitem Feld. Das D-106-Veto konsultiert dagegen längst nur installierte Sprachen -
+  der Classifier vor resolveDict() war die inkonsistente Hälfte.
+  Zwei Änderungen, beide exakt die Nutzer-Calls: (1) minWords 2 -> 3 (LanguageClassifier-Default, D-608-KDoc) - ein zweites Wort genügt nicht
+  mehr, denn es ist das zu korrigierende Token; der LanguageClassifierTest-Pin „ein zweites Wort hebt den Guard" wird zur D-608-Umkehrung
+  (zwei Wörter bleiben UNKNOWN/nicht-foreign, ein drittes hebt - „the quick over"). (2) rebuildLanguageClassifiers() im AdaptKeyService, gerufen
+  aus installStores: beide Klassifikatoren bauen aus `languageProfiles.filterKeys { it in providers.keys }` - die installierten Packs, dieselbe
+  Grenze wie das D-106-Veto. installStores ist der eine Punkt, an dem jede Installations-Änderung durchläuft (Bootstrap UND der D-280-Listener
+  bei Pack-Installation/-Entfernung im laufenden Betrieb), der Classifier re-scoped also im selben Moment wie die Stores; onCreate lädt das
+  (winzige) Profil-Asset vor dem ersten installStores und baut die Klassifikatoren nicht mehr selbst. Die kyrillische Sibling-Instanz behält
+  ihren CYRILLIC_LANGUAGES-Scope über dem Installiert-Filter - resolveDict()'s eigener providers.containsKey-Guard machte das Routing dort
+  längst installiert-bewusst, das Verhalten ist unverändert.
+  Verifikation am Repro (installiertes Feld {Deutsch, Englisch}): „Test rin", „Raum rin" (und „Rin") bleiben deutsch -> „ein"; echter
+  englischer Kontext („hey are you coming rin") routet weiter nach Englisch; „gerade Test rin"/„kleiner Raum rin" bleiben deutsch; mit dem
+  Installiert-Feld kann eine nicht installierte Sprache strukturell nie mehr gewinnen - die alte Suppress-Klasse ist unmöglich, nicht nur
+  unwahrscheinlich. Akzeptierter Trade-off, dokumentiert: ein dünner 3-Wort-Englisch-Kontext („let us go rin"), den das Vollfeld via
+  NORWEGISCH-Sieg + Suppression „löste", bleibt jetzt deutsch-konservativ (isForeign false bei nur zwei Profilen, Margin unter 0,15) - dieselbe
+  konservative Richtung wie §43 beim einzelnen Wort; längere echte Englisch-Kontexte (4+ Wörter) feuern weiter.
+  Tests: `InstalledLanguageRoutingTest` (neu, echte Profile, das Default-de+en-Installationsset: die drei Repro-Kontexte bleiben deutsch,
+  echtes Englisch routet weiter, das Installiert-Feld kann nie eine nicht installierte Sprache wählen), `LanguageClassifierTest` umgeschriebener
+  Pin (zwei Wörter blockiert, drittes hebt, D-608-Kommentar), german_chat_golden_set.tsv +3 silent_pinned-Treffer (rin allein / nach „Test" /
+  nach „Raum" -> „ein"). Topics D-608-Zeile (nächste freie D-609), History §611, Bump 1.4.15 -> 1.4.16 (651 -> 652).
+
 - **D-554 [Wisch-Hoch: Zahlenreihe + Extra-Reihe] - IMPLEMENTED (§562, v1.3.24/624) - NOT yet device-confirmed: the C-09-off letters surface gets
   its digits back by gesture - the §48 swipe-up reveals the number row together with the extra row.**
   User request (2026-11-19); the digits-as-Alt-Belegung alternative was rejected by the user themselves

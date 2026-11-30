@@ -62,15 +62,27 @@ class LanguageClassifierTest {
         assertEquals(Language.ENGLISH, permissive.classify("over").language)
         assertTrue(permissive.isForeign("over"))
         
-        // The default minWords = 2 blocks the exact same single word outright.
+        // The default minWords = 3 blocks the exact same single word outright.
         val guarded = twoLanguageClassifier()
         assertEquals(Language.UNKNOWN, guarded.classify("over").language)
         assertFalse(guarded.isForeign("over"))
     }
     
     @Test
-    fun `paragraph 43 a second word is enough to lift the minWords guard`() {
-        assertTrue(twoLanguageClassifier().isForeign("quick over"))
+    fun `D-608 two words are still not enough to lift the minWords guard - the typed token is one of them`() {
+        // D-608: resolveDict() classifies "$tokenContextBefore$typed" - the token under correction is
+        // itself the context's second word, so a "two-word" context in a current-line-only field (Google
+        // Notes list items) is previous word + typo candidate: the thinnest possible sample with its
+        // noisiest word included. The old minWords=2 default let exactly such pairs decide ("Test rin"
+        // won ENGLISH at 0.04 confidence on the real profiles and routed to the English store; "Raum
+        // rin" won ROMANIAN and suppressed autocorrect outright). Three words are required now.
+        // With the toy profiles a two-word English pair ("quick over") would still confidently win
+        // English past minNgrams - pinned here as exactly the shape the guard must keep blocking.
+        val guarded = twoLanguageClassifier()
+        assertEquals(Language.UNKNOWN, guarded.classify("quick over").language)
+        assertFalse(guarded.isForeign("quick over"))
+        // A third word lifts the guard again - the guard is a word-count floor, not a language veto.
+        assertTrue(twoLanguageClassifier().isForeign("the quick over"))
     }
     
     @Test

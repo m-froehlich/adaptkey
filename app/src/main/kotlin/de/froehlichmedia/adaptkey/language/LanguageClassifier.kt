@@ -23,6 +23,17 @@ import kotlin.math.abs
  * every one resolved correctly the moment a second word joined them. [minWords] guards against this
  * directly, on top of (not instead of) [minNgrams].
  *
+ * D-608 (user finding 2026-11-30): the default [minWords] guard moved from 2 to 3. The 2-word guard
+ * assumed both words were already committed context, but `resolveDict()` classifies
+ * `"$tokenContextBefore$typed"` - the still-uncorrected token under correction is itself the context's
+ * second word. In a list-editor app whose field only ever exposes the current line (Google Notes list
+ * items), every first-word-in-the-line commit therefore classified exactly TWO words, one of them a
+ * typo candidate - the thinnest possible sample, with the noisiest word included. Measured on the
+ * real bundled profiles: "Test rin" won ENGLISH at 0.04 confidence (routed to the English store,
+ * autocorrected rin->run) and "Raum rin" won ROMANIAN at 0.02 (a language the user never installed,
+ * silently suppressing autocorrect outright), while "Rin" alone stayed German. A second word is no
+ * longer enough; the same repro resolves correctly at three.
+ *
  * Everything here is deterministic and free of Android, so it is unit-tested directly and validated
  * against a held-out corpus in the evaluation suite. Detection never rewrites text; it only informs
  * whether German autocorrect should apply (the A-03 guard) and, later, per-language filtering.
@@ -31,13 +42,14 @@ import kotlin.math.abs
  * @param minNgrams the minimum number of input n-grams required to attempt a Latin-script decision;
  *        below this the input is too short and [Language.UNKNOWN] is returned
  * @param minWords the minimum number of whitespace-separated words required to attempt a Latin-script
- *        decision, independent of [minNgrams] - a single word is never enough (see above)
+ *        decision, independent of [minNgrams] - a single word is never enough (see above); since D-608
+ *        two are not either, because the typed token itself is one of them
  * @param profileSize the profile length, also the per-n-gram penalty for an out-of-place miss
  */
 class LanguageClassifier(
     private val profiles: Map<Language, CharNgramProfile>,
     private val minNgrams: Int = 8,
-    private val minWords: Int = 2,
+    private val minWords: Int = 3,
     private val greekThreshold: Double = 0.5,
     private val profileSize: Int = 200
 ) {

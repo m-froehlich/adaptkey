@@ -695,8 +695,9 @@ Konventionen:
 | D-605 | Alt Assignment Operator Relocation | The Alt-assignment follow-up: `*` becomes f's right corner (the ƒ moves to f's left corner, s's star-left vacated), `+` moves from the retired y/z/w slot to c's LEFT corner, `-` lands on g's and `/` on v's right corner (both redundant to the comma popup, which stays); the stale base-copy f=ƒ drops from every overlay pack (lv's own low-quote keeps its corner) | ← User request (2026-11-29) |
 | D-606 | Learned-Caps Confirmation Chip | a capitalized learned override of a bundled non-noun word (D-264/D-439's mid-sentence path) gets its own "Groß gelernt: X" confirmation chip at promotion; the drag-down rejection unlearns the entry and vetoes the exact capitalized surface in a new case-sensitive blacklist_casing table - never the lowercase stock word; backup v3 carries the rejections | ← User request (2026-11-30) |
 | D-607 | Pending Learn Expiry | a pending (not-yet-promoted) word count (D-37/W-02) untouched for 7 days expires - hard-wired, no setting - so the next increment starts over at 1 instead of silently completing the threshold months later; every increment stamps its last-touched moment, the D-389 daily sweep piggybacks the storage reclaim, and pre-D-607 counts without a stamp are seeded as freshly touched (an update never voids counts already earned) | ← User request (2026-11-30) |
+| D-608 | Installed-Language A-03 Routing | the A-03 classifiers are rebuilt from the installed language packs' own profiles only (an uninstalled language can no longer win the classification and block autocorrect), and the minWords guard moves 2 -> 3 - the typed token itself is the context's second word, so two-word list-item contexts ("Test rin" won ENGLISH/rin->run, "Raum rin" won ROMANIAN/suppressed on the real profiles) stay German | ← User request (2026-11-30) |
 
 ---
 
 
-**Nächste freie Nummer: D-608.** (Höchste vergebene: D-607.)
+**Nächste freie Nummer: D-609.** (Höchste vergebene: D-608.)

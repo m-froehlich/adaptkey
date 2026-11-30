@@ -314,3 +314,6 @@ lemma_family	chip	Stand	-	-	standes	hit
 lemma_family	chip	gehö	-	-	gehöre	hit
 lemma_family	chip	lebt	-	-	lebtet	hit
 lemma_family	chip	lebte	-	-	lebtest	hit
+silent_pinned	silent	rin	-	-	ein	hit
+silent_pinned	silent	rin	Test	-	ein	hit
+silent_pinned	silent	rin	Raum	-	ein	hit

@@ -120,6 +120,7 @@ import de.froehlichmedia.adaptkey.keyboard.SignFlip
 import de.froehlichmedia.adaptkey.keyboard.SymbolLayout
 import de.froehlichmedia.adaptkey.keyboard.VisualCaretServo
 import de.froehlichmedia.adaptkey.language.ActiveLanguageStore
+import de.froehlichmedia.adaptkey.language.CharNgramProfile
 import de.froehlichmedia.adaptkey.language.InstalledLanguagesStore
 import de.froehlichmedia.adaptkey.language.Language
 import de.froehlichmedia.adaptkey.language.LanguageClassifier
@@ -298,17 +299,24 @@ class AdaptKeyService : InputMethodService() {
     private val hyphenChain = mutableListOf<String>()
     
     // A-03: on-device language detector. Starts empty (every result UNKNOWN -> guard is a no-op) and is
-    // replaced with the profile-backed classifier in onCreate. When the recent context is confidently
-    // non-German, the German autocorrect is held back so foreign words are not mangled.
+    // rebuilt with the profile-backed classifier by installStores()'s D-608 rebuild below. When the recent
+    // context is confidently non-German, the German autocorrect is held back so foreign words are not mangled.
     private var languageClassifier = LanguageClassifier(emptyMap())
     
+    // D-608: the bundled per-language char-trigram profiles (LanguageProfileLoader's parse of the
+    // language_profiles.tsv asset), loaded once in onCreate and re-filtered per classifier rebuild - the
+    // asset itself covers every language the dictionary build ever produced a profile for, which is NOT
+    // the set of languages this user has actually installed (see rebuildLanguageClassifiers's own KDoc).
+    private lateinit var languageProfiles: Map<Language, CharNgramProfile>
+    
     // D-450-followup: a SECOND classifier instance, scoped to only LayoutRegistry.CYRILLIC_LANGUAGES's own
-    // profiles (built once in onCreate from the same asset languageClassifier itself loads from) - used
+    // profiles (built in onCreate from the same asset languageClassifier itself loads from) - used
     // exclusively by resolveDict()'s own Cyrillic-sibling branch, never consulted while a Latin language is
     // active. A dedicated instance rather than filtering languageClassifier's own profiles per call: the
-    // filtered map is identical on every call (it depends only on which language packs are bundled, not on
+    // filtered map is identical on every call (it depends only on which language packs are installed, not on
     // typed text), so building it once is strictly better than repeating the filter on every keystroke, and
     // keeping two named instances makes each call site's own intent obvious without a comment every time.
+    // D-608: both instances are rebuilt from the installed-language subset by installStores().
     private var cyrillicClassifier = LanguageClassifier(emptyMap())
     
     // §9 / C-06: tier-3 mini-LLM orchestration. Defaults to the inert no-op backend; when the user has
@@ -988,14 +996,14 @@ class AdaptKeyService : InputMethodService() {
         // Start with instant empty in-memory stores so the keyboard is responsive immediately, then load
         // the real per-language lexicons off the main thread — importing ~0.5M rows into SQLite on the
         // main thread would ANR. Until the load finishes (first run only) there are simply no suggestions.
+        // D-608: the A-03 profiles load before installStores() so that call's own classifier rebuild can
+        // already see them (the asset parse is tiny - it was loaded inline in onCreate before this round).
+        languageProfiles = LanguageProfileLoader.loadProfiles(this)
         installStores(DictionaryLoader.activeLanguages(this).associateWith { InMemoryDictionaryStore() })
         loadDictionariesAsync()
         emojiDataset = EmojiDatasetLoader.load(this)
         emojiKeywordIndex = EmojiKeywordLoader.load(this)
         recentEmojis = RecentEmojiStore.load(this)
-        val languageProfiles = LanguageProfileLoader.loadProfiles(this)
-        languageClassifier = LanguageClassifier(languageProfiles)
-        cyrillicClassifier = LanguageClassifier(languageProfiles.filterKeys { it in LayoutRegistry.CYRILLIC_LANGUAGES })
         loadTier3ProviderAsync()
         SettingsStore.prefs(this).registerOnSharedPreferenceChangeListener(prefsListener)
         OffsetStore.prefs(this).registerOnSharedPreferenceChangeListener(offsetModelPrefsListener)
@@ -1101,6 +1109,7 @@ class AdaptKeyService : InputMethodService() {
             )
         }
         engines = newStores.mapValues { (language, store) -> CapitalisationEngine(store, CasingRulesRegistry.rulesFor(language)) }
+        rebuildLanguageClassifiers()
         var activeLanguageChanged = false
         val persisted = ActiveLanguageStore.load(this)
         if (persisted != activeLanguage) {
@@ -1125,6 +1134,42 @@ class AdaptKeyService : InputMethodService() {
             activeLayoutKind()
         )
         newStores.forEach { (language, store) -> seedBundledBlacklist(language, store) }
+    }
+    
+    /**
+     * D-608 (user finding 2026-11-30): rebuilds both A-03 classifiers from the profiles of the languages
+     * that are actually INSTALLED ([providers]'s own key set - the just-installed stores), not from every
+     * profile the bundled language_profiles.tsv asset happens to carry. Previously both instances were
+     * built once in onCreate from the full asset (25 languages) and never revisited, so a language the
+     * user never installed could still WIN the classification and - the harmful direction - suppress
+     * autocorrect outright: the reported device case typed "Raum rin" (a Google Notes list item, German
+     * active, the field exposing only the current line) and ROMANIAN - never installed, never typed by
+     * this user - won the out-of-place comparison at 0.02 confidence, so resolveDict() returned
+     * suppressAutocorrect=true and the token committed verbatim even though the German correction
+     * ("ein") stood ready. The same logic applies to every other direction of the guard: the D-106
+     * veto already consults only installed languages' dictionaries ("English is always consulted, and
+     * so is every other language reachable via the G-01 cycle" - read: providers' own keys), so the
+     * classifier that FEEDS resolveDict() judging uninstalled languages was the inconsistent half. A
+     * user's installed packs are exactly the languages they understand or at least intend to type;
+     * anything else cannot plausibly be what they meant, and must never block a correction.
+     *
+     * Deliberately called from [installStores] rather than onCreate: that is the one point every
+     * installed-language change flows through (the initial bootstrap AND the D-280
+     * installedLanguagesPrefsListener's reload for a pack installed/removed while the service is
+     * resident), so a pack added or removed mid-session re-scopes the classifier the same moment its
+     * dictionary appears/disappears - previously only the stores were refreshed there.
+     *
+     * The Cyrillic sibling instance keeps its own CYRILLIC_LANGUAGES scope (D-450-followup) on top of
+     * the installed filter; resolveDict()'s own `providers.containsKey` guard there already made the
+     * routing installed-aware, so this only aligns the classifier's internal ranking with the same
+     * boundary (behaviour for the reported class is unchanged - a non-installed sibling could never be
+     * routed to anyway).
+     */
+    private fun rebuildLanguageClassifiers() {
+        languageClassifier = LanguageClassifier(languageProfiles.filterKeys { it in providers.keys })
+        cyrillicClassifier = LanguageClassifier(
+            languageProfiles.filterKeys { it in LayoutRegistry.CYRILLIC_LANGUAGES && it in providers.keys }
+        )
     }
     
     /**
