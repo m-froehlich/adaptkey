@@ -1,7 +1,8 @@
 # AdaptKey — Plan: Plain-Noun Noise Purge (de) + Nomen-Kurven-Split
 
-**Status: OFFEN — nicht begonnen. Phase 1 (D-610, Datenrunde) und Phase 2 (D-611, Code-Runde)
-sind bewusst getrennt; Phase 2 startet nur, wenn das Phasen-Gate (§4.1) genommen ist.
+**Status: OFFEN — die vier Entscheidungs-Punkte (§5) sind vom Nutzer bestätigt (2026-11-30,
+„Das war wirksam“, Vorschläge unverändert übernommen). Phase 1 (D-610, Datenrunde) kann mit dem
+Zensus starten; Phase 2 (D-611, Code-Runde) bleibt ans Phasen-Gate (§4.1) gebunden.
 Eine Wörterbuch-Runde nach der anderen, Review-Liste vor jedem Sweep.**
 
 Origin: Nutzer-Anfrage (2026-11-30) — Anschluss an die O→P-Runde (D-609,
@@ -322,18 +323,22 @@ Code-Runde — **keine Ledger-Buchung** (Guide §7c Regel 7). Bump nach
 
 ## 5. Entscheidungs-Punkte (der Nutzer/Runde beschließt, der Plan schlägt vor)
 
-1. **Standard-Schicksal Unbelegtes:** PROPER_NOUN-Retag statt Drop — *Vorschlag: so* (§3.1
-   Grundsatz). Alternative „Drop statt Retag" wäre aggressiver, verletzt aber die
+**Alle vier Punkte vom Nutzer bestätigt (2026-11-30, „Das war wirksam“) — die Vorschläge gelten
+unverändert.**
+
+1. **Standard-Schicksal Unbelegtes:** PROPER_NOUN-Retag statt Drop — *Vorschlag: so, bestätigt*
+   (§3.1 Grundsatz). Alternative „Drop statt Retag“ wäre aggressiver, verletzt aber die
    D-504-Regel, dass Frequenz allein nie über Wort-gegen-Name entscheidet, und löscht
    möglicherweise echte Wörter.
-2. **Q18: weight 4, core y** — *Vorschlag: so* (§3.7, inkl. der dokumentierten
+2. **Q18: weight 4, core y** — *Vorschlag: so, bestätigt* (§3.7, inkl. der dokumentierten
    Base-Notice-Konsequenz). Alternativen: weight 3 (Q01-Parität) oder core `-` (kein
    D-600-Ratchet — dann ist die Klasse für die anderen Packs keine Erwartung; würde dem
-   „über das Quality Ledger auf andere Sprachen"-Ziel widersprechen).
-3. **Tranchierung:** ob 12–49 als eigene Tranche mit eigenem Pack (62 + 63) läuft — *Vorschlag:
-   der Zensus entscheidet*; nicht mehr als eine Datensweep-Runde auf einmal.
-4. **Phase-2-Referenz:** Kalibrierleiter §4.3 — *Vorschlag: R = 100 als Startpunkt der Runde,
-   mit R = 25 als ausdrücklichem Zielbild, falls Zensus, Golden Set und Geräte-Runde es tragen.*
+   „über das Quality Ledger auf andere Sprachen“-Ziel widersprechen).
+3. **Tranchierung:** ob 12–49 als eigene Tranche mit eigenem Pack (62 + 63) läuft — *Vorschlag
+   bestätigt: der Zensus entscheidet*; nicht mehr als eine Datensweep-Runde auf einmal.
+4. **Phase-2-Referenz:** Kalibrierleiter §4.3 — *Vorschlag bestätigt: R = 100 als Startpunkt der
+   Runde, mit R = 25 als ausdrücklichem Zielbild, falls Zensus, Golden Set und Geräte-Runde es
+   tragen.*
 
 ## 6. Tests (Zusammenfassung)
 
