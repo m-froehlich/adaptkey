@@ -7,7 +7,9 @@ package de.froehlichmedia.adaptkey.capitalisation
  * The positional and field context used to decide a token's capitalisation (§6).
  *
  * @property explicitFirstUpper the user explicitly typed/shifted the first letter as uppercase;
- *           an explicit uppercase is never lowercased (hierarchy rule 1)
+ *           an explicit uppercase is never lowercased (hierarchy rule 1). The acronym canonical
+ *           restore ahead of the hierarchy is the one deliberate exception (D-457, any casing since
+ *           D-612): a known all-caps entry's own spelling replaces a differently-cased typing of it.
  * @property sentenceStart the token starts a sentence (field start, or after `.`/`!`/`?` + space) - D-405:
  *           kept on this class and still populated by every caller, but deliberately no longer read inside
  *           [CapitalisationEngine.capitalise] itself; sentence-start capitalisation is applied live instead

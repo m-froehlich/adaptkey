@@ -113,8 +113,14 @@ android {
         // only installed packs' profiles and the minWords guard moves 2 -> 3 (the "Test rin" -> "run"
         // repro) ride this build for the device glance; full suite green, release APK built below;
         // no pack/data change, push rides the user's own git push.
-        versionCode = 653
-        versionName = "1.4.17"
+        // D-612: the acronym canonical restore round's concluding bump - the D-457 restore fires for
+        // every typed casing of a known all-caps entry ("Etf"/"Ter"/"Msci" commit as "ETF"/"TER"/"MSCI"
+        // instead of half-cased; the A-07/D-348 revert covers the rare deliberate "Nato"-style
+        // capitalisation, C-28-off still skips the restore entirely) rides this build for the device
+        // glance; full suite green, release APK built below; no pack/data change, push rides the
+        // user's own git push.
+        versionCode = 654
+        versionName = "1.4.18"
         // The ONNX Runtime native libs (tier-3 mini-LLM) ship per ABI; keep only the ones real phones
         // use (arm64 + 32-bit arm), dropping the emulator-only x86/x86_64 libs (~43 MB). Device testing
         // of tier 3 therefore needs an arm device, not an x86_64 emulator.

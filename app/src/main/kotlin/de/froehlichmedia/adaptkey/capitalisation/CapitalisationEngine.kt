@@ -19,7 +19,10 @@ import de.froehlichmedia.adaptkey.suggestion.Acronym
  *    typing aid only (see [de.froehlichmedia.adaptkey.AdaptKeyService.armShiftForNextWord]/[ShiftGrace]),
  *    never a commit-time correction; by the time a token reaches [capitalise], whatever casing it carries
  *    already reflects the user's own choice, whether that is the pre-armed suggestion or a deliberate
- *    override.
+ *    override. One pre-hierarchy exception is deliberate: the acronym canonical restore below (D-457,
+ *    widened to every typed casing by D-612) replaces a differently-cased typing of a known all-caps
+ *    entry with the entry's own spelling - that spelling is dictionary data, not a casing decision,
+ *    and the A-07/D-348 revert takes a wrongly-applied restore back in one gesture.
  * 2. Editor-mandated capitalisation ([CapsMode]); linguistic rules never lowercase a field-required
  *    capital.
  * 3. Proper nouns and pure nouns (a word that exists only as a noun) are capitalised.
@@ -89,14 +92,23 @@ class CapitalisationEngine(private val store: DictionaryStore, private val casin
         // (uppercaseFirst/lowercaseFirst), so none of them could ever reconstruct "LLM" from "llm" even once
         // correctly deciding "uppercase" for it (isPureNoun was already true here - the result was still
         // only "Llm"). [store.entryOf] resolves case-insensitively and returns the entry's own real casing,
-        // so this is checked directly rather than guessed at. Skipped when [word] already carries the
-        // acronym's own shape (the two branches inside the `when` below already handle that exactly) and
-        // when the caller's own first character was an explicit, deliberate choice (rule 1 - context.
-        // explicitFirstUpper - still wins outright, unchanged; this is a narrower, later-priority fallback
-        // for the reported all-lowercase-typing case specifically, not a new standing exception to rule 1).
-        // D-500: the acronym canonical restore is one of the linguistic force-capitalisation rules -
-        // with the C-28 switch off it is skipped, so "llm" typed fully lowercase commits as typed.
-        if (autoCapsEnabled && !context.explicitFirstUpper && !Acronym.isAcronym(word)) {
+        // so this is checked directly rather than guessed at.
+        // D-612: the restore is no longer confined to the all-lowercase typing case. It used to be skipped
+        // whenever the typed first character was already uppercase (rule 1 - context.explicitFirstUpper -
+        // then still won outright), which kept exactly the user's reported gap: "Etf"/"Ter"/"Msci" showed
+        // the "ETF" chip but committed half-cased - mid-sentence under a deliberate Shift, and at a sentence
+        // start too, where armShiftForNextWord's pre-armed capital (D-405/D-406) lands as an uppercase first
+        // character that is not the user's own casing choice at all. The user's call to widen it: the revert
+        // (A-07/D-348) takes a wrongly-applied restore back in one gesture, so the every-typing miss class
+        // outweighs the rare deliberate first-upper spelling of an acronym-shaped entry ("Nato" for a
+        // learned "NATO" now also restores). The canonical spelling of an all-caps entry is dictionary data,
+        // not a casing decision: rule 1 keeps ruling every casing choice below (explicitFirstUpper -> upper
+        // at the `when`), this step only replaces a differently-cased typing of a known acronym with the
+        // entry's own spelling. Skipped when [word] already carries the acronym's own shape (the two
+        // branches inside the `when` below already handle that exactly - and D-404's veto never autocorrects
+        // an all-caps token away). D-500: the acronym canonical restore is one of the linguistic force-
+        // capitalisation rules - with the C-28 switch off it is skipped, so "llm"/"Etf" commit exactly as typed.
+        if (autoCapsEnabled && !Acronym.isAcronym(word)) {
             val canonical = store.entryOf(word)?.word
             if (canonical != null && Acronym.isAcronym(canonical)) {
                 return canonical

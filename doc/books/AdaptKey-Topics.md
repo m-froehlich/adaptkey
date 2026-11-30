@@ -699,8 +699,9 @@ Konventionen:
 | D-609 | First-Key Neighbour Confidence | a cost-1 keyboard-neighbour substitution whose only difference is the very first character earns a bounded +0.10 confidence bonus in forUnknownToken ("ofeffer" -> "Pfeffer", freq 157 NOUN, silently autocorrects at MEDIUM) while D-114's "Virhin" -> "Virgin" (mid-word, no bonus) stays chip-only; the first-char neighbour buckets get a 300 floor so the 217-of-222 "pfeffer" margin (D-209's cap starvation) stops one word from killing the class | ← Plan `first-key-neighbour-confidence.md` (2026-11-30) |
 | D-610 | Plain-Noun Noise Purge (de) | the plain capitalized NOUN class becomes clean by construction (the D-504 residue class named by the first-key-neighbour round, ~116k rows, ~25-30% artifacts): every row is either proven real (Wiktionary nomen shield / lemma link / compound shield) or leaves the class - PROPER_NOUN retag for genuine names and brands, evidence-backed drop for junk and EN strays, POS fix for mistags; new ledger row Q18, de pack 62 | ← Plan `plain-noun-noise-purge.md` (2026-11-30) |
 | D-611 | Noun Curve Split | CorrectionConfidence splits the noun curve: PROPER_NOUN keeps the 2000 reference (rare proper names like "Virgin" stay protected on every level), plain NOUN relaxes toward the non-noun curve (calibration ladder 400 -> 100 -> 25, where the noun penalty is fully gone) - the penalty survives only where it models real corpus epistemics; gated on the D-610 artifact census (<2%) | ← Plan `plain-noun-noise-purge.md` (2026-11-30) |
+| D-612 | Acronym Canonical Restore: Any Casing | the D-457 acronym canonical restore fires for every typed casing of a known all-caps entry, not only the all-lowercase one - "Etf"/"Ter"/"Msci" (mid-sentence via Shift, or at a sentence start via the pre-armed shift) commit as "ETF"/"TER"/"MSCI" instead of half-cased; the A-07/D-348 revert covers the rare deliberate "Nato"-style capitalisation, C-28-off still skips the restore entirely | ← User request (2026-11-30) |
 
 ---
 
 
-**Nächste freie Nummer: D-612.** (Höchste vergebene: D-611.)
+**Nächste freie Nummer: D-613.** (Höchste vergebene: D-612.)

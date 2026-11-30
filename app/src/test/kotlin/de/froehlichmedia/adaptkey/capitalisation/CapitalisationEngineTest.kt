@@ -233,14 +233,31 @@ class CapitalisationEngineTest {
     }
     
     @Test
-    fun `D-457-followup explicit user input still wins over the acronym's own canonical casing`() {
-        // Rule 1 (explicit user input) must stay absolute - a deliberately typed capital first letter is
-        // never overridden by the canonical-acronym lookup, even if it case-insensitively matches one.
+    fun `D-612 the first-char-capitalised spelling of a learned acronym resolves to its real casing`() {
+        // The user's report: "Etf"/"Ter"/"Msci" showed the "ETF" chip but committed half-cased - the
+        // D-457-followup restore was deliberately scoped to all-lowercase typing (rule 1 winning
+        // outright), and a sentence start made no difference either, since the pre-armed shift (D-405)
+        // lands its capital as an "explicit" first character anyway. D-612 widened the restore to every
+        // typed casing by the user's own call: the revert (A-07/D-348) takes a wrongly-applied restore
+        // back in one gesture, so the miss class outweighed the rare deliberate "Nato"-style
+        // capitalisation of an acronym-shaped entry. The old pin ("Llm" stayed "Llm" under explicit
+        // input) is inverted by design.
         val store = InMemoryDictionaryStore().apply {
             learn("LLM", null, null, categoryHint = PartOfSpeech.NOUN)
         }
         val engine = CapitalisationEngine(store)
-        assertEquals("Llm", engine.capitalise("Llm", ctx(explicit = true)))
+        assertEquals("LLM", engine.capitalise("Llm", ctx(explicit = true)))
+    }
+    
+    @Test
+    fun `D-612 a mixed-case typing of a learned acronym resolves the same way`() {
+        // Policy is uniform across case variants: "llm" already restored (D-457-followup), a stray
+        // mid-word shift ("LlM") restores identically - the entry's own spelling wins either way.
+        val store = InMemoryDictionaryStore().apply {
+            learn("LLM", null, null, categoryHint = PartOfSpeech.NOUN)
+        }
+        val engine = CapitalisationEngine(store)
+        assertEquals("LLM", engine.capitalise("LlM", ctx(explicit = true)))
     }
     
     @Test
@@ -341,5 +358,7 @@ class CapitalisationEngineTest {
         val acronymEngine = CapitalisationEngine(store)
         assertEquals("LLM", acronymEngine.capitalise("llm", ctx(explicit = false)))
         assertEquals("llm", acronymEngine.capitalise("llm", ctx(explicit = false), autoCapsEnabled = false))
+        assertEquals("LLM", acronymEngine.capitalise("Llm", ctx(explicit = true)))
+        assertEquals("Llm", acronymEngine.capitalise("Llm", ctx(explicit = true), autoCapsEnabled = false))
     }
 }

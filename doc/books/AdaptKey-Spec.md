@@ -1767,6 +1767,19 @@ the query's casing) - if that canonical form is itself an acronym, it is returne
 whole hierarchy for it. Skipped whenever the caller's own first character was an explicit, deliberate choice
 (`context.explicitFirstUpper`) - rule 1 keeps its existing absolute priority.
 
+D-612: that skip is gone - the restore fires for every typed casing of a known all-caps entry. The old
+rule-1 skip kept exactly the reported gap: `"Etf"`/`"Ter"`/`"Msci"` showed the all-caps chip but committed
+half-cased, mid-sentence under a deliberate Shift and at a sentence start alike (the pre-armed Shift,
+D-405/D-406, lands an uppercase first character that is not the user's own casing choice at all - the
+distinction "explicit vs. auto-armed" was not representable in `explicitFirstUpper` anyway). The canonical
+spelling of a known all-caps entry is dictionary data, not a casing *choice*, so the restore replaces a
+differently-cased typing of it whatever the casing; rule 1 keeps ruling every casing decision below (an
+explicit uppercase is still never lowercased). The user's own trade-off call: the revert (A-07/D-348) takes
+a wrongly-applied restore back in one gesture, so the every-typing miss class outweighed the rare deliberate
+first-upper spelling of an acronym-shaped entry (`"Nato"` for a learned `"NATO"` now also restores). The
+C-28 off state keeps skipping the restore entirely (D-500), and an already all-caps token is never touched
+(D-404's own veto).
+
 D-449-followup: the single-character mapping every rule above ultimately applies (upper-casing/lower-casing a
 word's first character, or the whole word under C-04's `CHARACTERS` mode) is itself a per-language convention,
 not a universal constant - Turkish (and the closely related Azerbaijani, should it ever be built) distinguish

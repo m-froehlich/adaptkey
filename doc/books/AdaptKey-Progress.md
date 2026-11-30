@@ -728,6 +728,35 @@ gelöst.** Device-Runde: größtenteils bestätigt (Chips, Kontraktionen, stille
   `first-key-neighbour-confidence.md` (Umsetzung fertig, Geräteabnahme §7 offen), Topics D-609-Zeile (nächste freie D-610), History §612,
   Spec §36-D-609-Addendum, Bump 1.4.16 -> 1.4.17 (652 -> 653).
 
+- **D-612 [Acronym Canonical Restore: Any Casing] - IMPLEMENTED (§613) - NOT yet device-confirmed: der D-457-Akronym-Kanon-Restore greift bei
+  jeder getippten Schreibweise eines bekannten All-Caps-Eintrags - „Etf“/„Ter“/„Msci“ committen als „ETF“/„TER“/„MSCI“ statt halbgroß.**
+  Nutzer-Request (2026-11-30): klein getippt wird bereits still restored („etf“ -> „ETF“, D-457-followup), erst-groß getippt zeigte nur den
+  Chip und blieb halbgroß - und am Satzanfang traf es ohnehin jeden: der vorbewaffnete Shift (D-405/D-406) landet als Großbuchstabe im
+  Composing, `contextFor()` leitet daraus explicitFirstUpper=true, und der alte Gate (`!context.explicitFirstUpper`) übersprang den Restore -
+  die Unterscheidung „explizit vs. vorbewaffnet“ war im einen Boolean gar nicht darstellbar, der Restore wirkte faktisch nur mitten im Satz.
+  Die Autokorrektur-Pipeline war nie beteiligt: bestCorrections Kandidatenpool schließt fall-gleiche Kandidaten bewusst aus (ein reiner
+  Case-Rewrite ist keine Edit-Distanz-Korrektur), der Chip las die Kanon-Schreibweise direkt aus dem Store, der S-06-Pending-Preview
+  resolve-te still zu null (`capitalise(candidate) == input`), und der Commit fiel durch Regel 1 in uppercaseFirst - das nur das erste
+  Zeichen anfasst und niemals eine Mehrfach-Großschreibung rekonstruieren kann.
+  Die Abwägung machte der Nutzer selbst: der Revert (A-07/D-348) nimmt eine falsch angewandte Korrektur mit einer Geste zurück - die
+  Verpass-Klasse bei jeder Tippweise (seine „99 Fälle“) wiegt schwerer als die seltene bewusste Erst-groß-Schreibweise eines
+  akronymförmigen Eintrags (sein „1 Fall“: „Nato“ neben gelerntem „NATO“ wird jetzt ebenfalls restored). Die kanonische Schreibweise eines
+  All-Caps-Eintrags ist Wörterbuch-Daten, keine Casing-Entscheidung: Regel 1 regiert weiter jede Casing-Entscheidung darunter
+  (explicitFirstUpper -> upper im `when` unangetastet - ein expliziter Großbuchstabe wird nie kleingeschrieben), der bereits all-caps
+  getippte Token behält seinen D-404-Sinn (isAcronym(word) überspringt den Restore; der lowercaseFirst-Fallback mangelt weiter nie
+  „LLM“ -> „lLM“), und C-28-aus überspringt den Restore komplett (D-500) - mit ausgeschalteter Auto-Caps committet „llm“/„Etf“ als
+  getippt. Chip-Anzeige unverändert (der Kandidat ist schon all-caps); der S-06-Pending-Preview gewinnt gratis Parität - dieselbe
+  capitalise kündigt „Etf -> ETF“ jetzt VOR dem Commit an, der exakt das anwendet (vorher resolve-te er still zu nichts). Ein
+  revert-bestätigter Retry bypassed capitalise komplett (D-403/D-359-followup), der Revert hält.
+  Tests: `CapitalisationEngineTest` - der alte D-457-followup-Pin („Llm“ blieb „Llm“ bei expliziter Eingabe) by design invertiert zu
+  `D-612 the first-char-capitalised spelling of a learned acronym resolves to its real casing` („Llm“ -> „LLM“, explicit), plus
+  Mixed-Case-Nadel („LlM“ -> „LLM“); der D-500-Skip-Test bekommt die expliziten Hälften („Llm“ -> „LLM“ bei C-28 an, „Llm“ als getippt
+  bei C-28 aus). Kein anderes Pin betraf die geänderten Pfade - D-457-Hybrid-Pins, D-558/D-461-Regel-1-Pins, PendingPreviewTest
+  (injizierte capitalise-Lambdas) und die D-404/D-457-Pins des Providers grün. Suite grün (2.100 je Variante, 0 Fehler; die bekannte
+  Kotlin-Daemon-Stale-Handle-Klasse „Zugriff verweigert“, D-608/D-609-dokumentiert, traf die Release-Variant-Kompilate und wurde vom
+  daemon-losen Fallback beantwortet). Topics D-612-Zeile (nächste freie D-613), History §613, Spec §6-D-612-Addendum,
+  Bump 1.4.17 -> 1.4.18 (653 -> 654).
+
 - **D-554 [Wisch-Hoch: Zahlenreihe + Extra-Reihe] - IMPLEMENTED (§562, v1.3.24/624) - NOT yet device-confirmed: the C-09-off letters surface gets
   its digits back by gesture - the §48 swipe-up reveals the number row together with the extra row.**
   User request (2026-11-19); the digits-as-Alt-Belegung alternative was rejected by the user themselves
