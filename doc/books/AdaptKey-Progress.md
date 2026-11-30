@@ -668,7 +668,7 @@ gelöst.** Device-Runde: größtenteils bestätigt (Chips, Kontraktionen, stille
   mid-count, Clear nimmt beide, Sweep räumt nur den Verjährten zwischen frisch/verjährt/legacy, leerer Sweep).
   Spec W-02/W-05-Addenda, Topics D-607-Zeile (Fußzeile geheilt: nächste freie D-608), History §610.
 
-- **D-608 [Installed-Language A-03 Routing] - IMPLEMENTED (§611) - NOT yet device-confirmed: die A-03-Klassifikatoren urteilen nur noch über
+- **D-608 [Installed-Language A-03 Routing] - RESOLVED, device-confirmed (2026-11-30, §611 + device addendum: der Nutzer-Zyklus auf 1.4.16/652 bestätigt die Runde - "Funktioniert perfekt", kein Irritant, nichts wieder geöffnet): die A-03-Klassifikatoren urteilen nur noch über
   installierte Sprachen, und der minWords-Guard steigt 2 -> 3 - ein Zwei-Wort-Kontext im Listenpunkt („Test rin") routed nicht mehr nach
   Englisch („run") und wird nicht mehr von einer nie installierten Sprache („Raum rin" als ROMANISCH) blockiert.**
   Nutzer-Request (2026-11-30, nach der rin/run-Analyse-Sitzung): Geräte-Repro Google Notizen, Listenpunkt, Deutsch aktiv, der Editor exponiert
