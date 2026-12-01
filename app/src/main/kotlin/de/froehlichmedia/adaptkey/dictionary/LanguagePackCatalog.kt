@@ -82,19 +82,17 @@ object LanguagePackCatalog {
      * D-600: the bundled English dictionary's [Entry.coreMissing] analogue - English has no [Entry]
      * (never hosted, never installable), so its base-notice state lives in this constant, pinned by
      * `PackQualityLedgerTest` to exactly the ledger's `en`-column derivation like
-     * [BUNDLED_ENGLISH_QUALITY] is for the score. Today: English has the Q01/Q02/Q08/Q09/Q10/Q11/Q12/Q14
+     * [BUNDLED_ENGLISH_QUALITY] is for the score. Today: English has the Q01/Q02/Q08/Q09/Q10/Q11/Q12/Q14/Q18
      * core classes (its own EN-cycle rounds, D-571's contractions, D-584's bigram hygiene, D-591's
-     * colloquial register floors) but not the Q07 individual-fixes round German has had repeatedly
-     * (D-327/D-329/D-330/D-402/D-466/D-469/D-473/D-476/D-480/D-545). Q17 (the verb-tail purge,
+     * colloquial register floors, D-616.1's plain-NOUN purge) but not the Q07 individual-fixes round German has
+     * had repeatedly (D-327/D-329/D-330/D-402/D-466/D-469/D-473/D-476/D-480/D-545). Q17 (the verb-tail purge,
      * D-589) is booked "n" for English - the bundled EN has no minted verb-form tail (the
      * D-568..D-576 rounds pruned that class; its freq-1 remainder is 654 rows, 649 of them
-     * ADJECTIVE), so it does not widen this set. D-610's Q18 (the plain-NOUN purge) is not booked
-     * for English yet either (its own plain-NOUN class has a different shape - capitalisation is
-     * no word-class signal there) and widens this set. Never rendered as a fresh-install toast
+     * ADJECTIVE), so it does not widen this set. Never rendered as a fresh-install toast
      * (English is never installed), but shown as the built-in row's dezent base label, exactly
      * like every pack row's.
      */
-    val BUNDLED_ENGLISH_CORE_MISSING: Set<String> = setOf("Q07", "Q18")
+    val BUNDLED_ENGLISH_CORE_MISSING: Set<String> = setOf("Q07")
     
     /** All available language packs, in display order. */
     val ENTRIES: List<Entry> = listOf(
@@ -3844,12 +3842,14 @@ object LanguagePackCatalog {
      * hygiene refresh booked Q11, 18 -> 21. D-591: the EN colloquial register floors (M11/D-591)
      * booked Q12, 21 -> 26. D-592: the M12 booking audit retro-booked Q13 - D-513 phase E applied
      * the union-merge removals to the bundled hints asset itself, the D-597 archaeology (driven by
-     * catalog-entry comments) had missed it - 26 -> 27. Shown on the packs screen's built-in row next to
+     * catalog-entry comments) had missed it - 26 -> 27. D-616.1: the plain-NOUN purge (Q18, the
+     * plan `english-ledger-catch-up.md` round 1) booked 27 -> 31. Shown on the packs screen's
+     * built-in row next to
      * `de.froehlichmedia.adaptkey.dictionary.DictionaryLoader.BUNDLED_DICTIONARY_VERSION` as
-     * `v6 · Q27` - the user call (2026-11-28 device round) asked for both values on the built-in
+     * `v6 · Q31` - the user call (2026-11-28 device round) asked for both values on the built-in
      * row, not only on installable packs.
      */
-    const val BUNDLED_ENGLISH_QUALITY = 27
+    const val BUNDLED_ENGLISH_QUALITY = 31
     
     /**
      * D-593: the catalog entry for [language], or null when the language has no hosted pack

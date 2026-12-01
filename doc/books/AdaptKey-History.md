@@ -28764,3 +28764,58 @@ Große fix, 0 orphans, 0 lowercase bare-NOUN, 0 bigram orphans/leakage, 0 silent
 outside the curated waiver), quality_score --check green. Full suite green (2,113 per variant,
 4,226 total, 0 failures). The version bump rides its own concluding commit; push rides the
 user's own git push.
+
+## §618 - D-616: English Ledger Catch-Up, round 1 - the plain-NOUN purge books Q18/en, and the
+five-round plan starts as dependent sessions
+
+User request (2026-12-01): with the week's remaining credits, bring the bundled English dictionary's
+quality up to the German reference level, working FROM the ledger (`english-ledger-catch-up.md`, D-616).
+The column read against de: de 44, en 27, base notice {Q07, Q18}. The plan splits the five missing
+classes into transferable (Q18, Q03, Q06, Q04) and individual (Q07) work, states the base-notice exit
+(Q07+Q18 -> 32) and the structural ceiling (43:44 - Q17/en is the documented `n`, offset by en's Q05
+which de never books), and orders the rounds Q18 -> Q07 -> Q03 -> Q06 -> Q04. Per the user's process
+call: round 1 runs in this session, rounds 2-5 live as their own dependent sidebar sessions; inside
+every round NO version bump and NO APK - only a commit without push.
+
+Census first (house rule), report-only over the bundled asset (`scratchpad/d616_q18_census.py`, seed
+616): **8,518 plain-NOUN rows carrying uppercase** (vs de's 114,603) in 16 evidence classes, and the
+lowercase plain-NOUN band (44,968 rows) a **clean finding**: 0 mojibake, 133 Unicode loanwords that
+pass the letters-or-apostrophes rule (facade/protégé/naïve class), 65 short function words, 32
+deliberately-lowered file/unit words (jpg/png/mph, the M1 decision) - nothing to apply. The EN shields
+differ from de's: capitalisation is no word-class signal, and the committed Wiktionary noun shield
+(dictionaries/en/wiktionary_nouns.tsv, 222k headwords) documents BOTH cases for many words
+(`king` AND `King`, `china` AND `Canada`-style lowercase variants), so word-vs-name could not ride the
+shield alone - the both-cases class became the round's review class. The D-574/D-570 decision corpora
+(214 always-capital keeps, 4,286 retags, the name sweep) rode along as curated shields; the mixed-format
+lemma column (43,437 links, with a visibly broken class: did->de, has->ha, his->hi, had->get - the
+M12 audit's "no lemma format" note is really a mixed 3/4-column asset) was deliberately NOT used as a
+shield; its repair is round 3 (Q03/en).
+
+Hand-judgment scope: the freq >= 100 both-caps band fully row by row (264 rows), the 12-49/50-99/<12
+bands by band-scan + curated keep lists per the de band discipline (3 samples x 50 eyeballed, seed
+616), and the small review classes (REVIEW-both 38, REVIEW-multipos 46, RETAG-cand 53, lowshield 2,
+MIXEDCASE 103, ROMAN 9) row by row. Decision balance (`scratchpad/d616_q18_decisions.tsv`):
+**936 KEEP - the ordinary English words the dict only stores capitalized (National, King, Union, God,
+Act, Apple, Fox, Jersey, Cheddar, Riesling, Gouda, Greyhound, Frisbee, pH ...) stay plain NOUN;
+7,582 RETAG - names/brands/acronyms/titles (Russia, Washington, US, GDP, BBC, II, Mr, Dr, St ...) gain
+PROPER_NOUN at the enum position, NOUN,OTHER -> NOUN,PROPER_NOUN,OTHER; 0 drops** (the D-610 Grundsatz:
+unshielded mass retags, frequency alone never decides word-vs-name). Known limits documented in the
+review list: the naive plural-family strip (Mars->Mar), the shield's both-case noise, and the
+deliberately retagged foreign artifacts (La 3,314, Ba, Bene - a future function-word sweep's residue).
+
+Apply (`scratchpad/d616_q18_apply.py`, assert-guarded): exactly 7,582 rows retagged, word/freq/tag
+order/lemma byte-identical (column counts 45,307 x 3 / 43,437 x 4 unchanged; PROPER_NOUN rows
+336 -> 7,918; plain capitalized NOUN remaining exactly the 936 keeps). Behavior-neutral by
+construction (nounLike treats NOUN and PROPER_NOUN identically) - the payoff is the clean-by-
+construction class plus the later curve-split option. Gates: `quality_gate.py --lang en` PASS,
+confusables 0 silent pairs outside the blacklist, contraction coverage OK, colloquial floors OK,
+veto-victim census 43/70 whitelist words (no new noise), `build_en_dict.py` BUILD VERIFY PASS
+(sha256 290fb79d58594a9b...). Ledger booked FIRST in the commit: Q18/en `x`, en **27 -> 31**;
+`quality_score.py --check` green. Per the user's round call the deployment chain stops after the
+pin copies: `BUNDLED_ENGLISH_QUALITY` 31 and `BUNDLED_ENGLISH_CORE_MISSING` {Q07, Q18} -> {Q07}
+(`PackQualityLedgerTest` would refuse catalog drift otherwise) - **no version.txt/reseed bump and no
+APK**: the D-578 lesson means this asset change cannot reach an existing install until the concluding
+reseed round before the next release; that step is deliberately parked, not skipped-and-forgotten.
+Tests: PackQualityLedgerTest/DeploymentPinsTest/EnglishDictionaryQualityEvaluationTest focused, then
+the full unit suite green (0 failures). History §618, Progress D-616, plan chips stamped. Next:
+round 2 (Q07/en) in its own session - the base-notice exit - then Q03 -> Q06 -> Q04 toward 43:44.
