@@ -162,10 +162,12 @@ BIGRAM_OTHER_DICT = {
 # D-586: the German confusables invariant (capitalising languages). The layout is the German
 # grid; the bar is AGGRESSIVE's auto threshold (the strictest silent bar); the curated
 # blacklist mirrors GermanRules.bundledConfusablesBlacklist() exactly - LanguageRulesTest
-# pins that Kotlin set to these same four words, so the mirror cannot drift silently.
+# pins that Kotlin set to these same words, so the mirror cannot drift silently. D-610 adds
+# alge/maa/beete: casing-repair renames (Alte/Maa/Beste) made them cost-1 neighbours of other
+# real words - legit-word-vs-legit-word pairs, waived like the originals.
 CONFUSABLES_LAYOUT = "qwertz"
 CONFUSABLES_SILENT_BAR = 0.70  # AutocorrectAggressiveness.AGGRESSIVE.autoApplyThreshold
-GERMAN_CONFUSABLES_BLACKLIST = {"due", "sue", "ddr", "aks"}
+GERMAN_CONFUSABLES_BLACKLIST = {"due", "sue", "ddr", "aks", "alge", "maa", "beete"}
 
 # the scan lives next to this script; import it lazily by path so the gate keeps working
 # from any working directory (the Guide calls it as `python ../quality_gate.py ...`)
@@ -174,10 +176,12 @@ from confusables_scan import scan as confusables_scan_run  # noqa: E402
 
 
 def confusables_checks(dict_path):
-    """Returns (residual_pairs, total_pairs) for the German silent-class invariant."""
+    """Returns (residual_pairs, total_pairs) for the German silent-class invariant.
+    Membership is fold-based, like the runtime's own blacklist consultation."""
     findings = confusables_scan_run(dict_path, CONFUSABLES_LAYOUT, 1)
+    blacklist = {b.casefold() for b in GERMAN_CONFUSABLES_BLACKLIST}
     silent = [f for f in findings if f[0] >= CONFUSABLES_SILENT_BAR]
-    residual = [f for f in silent if f[1] not in GERMAN_CONFUSABLES_BLACKLIST]
+    residual = [f for f in silent if f[1].casefold() not in blacklist]
     return residual, len(findings)
 
 

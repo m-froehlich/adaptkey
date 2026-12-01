@@ -1,9 +1,11 @@
 # AdaptKey — Plan: Plain-Noun Noise Purge (de) + Nomen-Kurven-Split
 
-**Status: OFFEN — die vier Entscheidungs-Punkte (§5) sind vom Nutzer bestätigt (2026-11-30,
-„Das war wirksam“, Vorschläge unverändert übernommen). Phase 1 (D-610, Datenrunde) kann mit dem
-Zensus starten; Phase 2 (D-611, Code-Runde) bleibt ans Phasen-Gate (§4.1) gebunden.
-Eine Wörterbuch-Runde nach der anderen, Review-Liste vor jedem Sweep.**
+**Status: OFFEN — Phase 1 (D-610) IMPLEMENTED 2026-12-01 (§617): Sweep gefahren (116.389 Zeilen:
+93.308 belegt, 20.637 Retag, 1.364 Tag-Fixes, 112 Renames, 968 Drops + 59 Waisen-Links;
+183.195 Zeilen, Pack 63, Q18 gebucht de 44), Gates PASS, Golden Set Vorher = Nachher, Suite grün
+(4.226). Geräteabnahme (§7 Phase 1) offen; Phase 2 (D-611) bleibt ans Phasen-Gate (§4.1) gebunden
+— der Artefakt-Zensus wird auf dem neuen dict.tsv gemessen. Eine Wörterbuch-Runde nach der
+anderen, Review-Liste vor jedem Sweep.**
 
 Origin: Nutzer-Anfrage (2026-11-30) — Anschluss an die O→P-Runde (D-609,
 `first-key-neighbour-confidence.md`, Abschnitt 6): der Wunsch, die Nomen-Strafe der

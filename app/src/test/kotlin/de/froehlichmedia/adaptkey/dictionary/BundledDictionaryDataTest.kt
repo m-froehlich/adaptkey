@@ -4,6 +4,7 @@
 package de.froehlichmedia.adaptkey.dictionary
 
 import de.froehlichmedia.adaptkey.suggestion.Umlaut
+import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
@@ -48,5 +49,22 @@ class BundledDictionaryDataTest {
         
         // Index 4 is the 's' between "Tipp" and "til" - flagged space-ambiguous in the real device report.
         assertNull(repair.trySplit("Tippstil", setOf(4)))
+    }
+
+    @Test
+    fun `D-610 rot-guards - Pfeffer stays a plain NOUN and Virgin is PROPER_NOUN-tagged`() {
+        // The plain-Noun Noise Purge's contract, pinned against the real data: the reference
+        // word of the noun-curve calibration ("Pfeffer", 157) must never gain PROPER_NOUN (the
+        // D-609 first-key bonus and any later curve split are calibrated on it staying plain),
+        // and the D-114 horror pair's own name surface ("Virgin", 62) must carry PROPER_NOUN -
+        // the tag that keeps it chip-only under every aggressiveness level once the curves split.
+        val byWord = DictionaryAssetParser
+            .parseWords(read("../dictionaries/de/dict.tsv", "dictionaries/de/dict.tsv"))
+            .associateBy { it.word }
+        assertEquals(setOf(PartOfSpeech.NOUN), byWord.getValue("Pfeffer").partsOfSpeech)
+        assertTrue(
+            byWord.getValue("Virgin").partsOfSpeech.contains(PartOfSpeech.PROPER_NOUN),
+            "Virgin lost its PROPER_NOUN tag - the D-114 class is unprotected again",
+        )
     }
 }

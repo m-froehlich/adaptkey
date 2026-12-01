@@ -74,8 +74,9 @@ object LanguagePackCatalog {
     // booked Q08 (contractions) and Q12 (register floors), widening it again. D-586: German
     // booked Q10 (the confusables audit - zero silent pairs outside the curated blacklist),
     // widening it once more. D-589: German booked Q17 (the verb-tail purge), widening it again.
+    // D-610: German booked Q18 (the plain-NOUN proper-name/brand purge), widening it again.
     val DEFAULT_CORE_MISSING: Set<String> =
-        setOf("Q01", "Q02", "Q07", "Q08", "Q09", "Q10", "Q11", "Q12", "Q14", "Q17")
+        setOf("Q01", "Q02", "Q07", "Q08", "Q09", "Q10", "Q11", "Q12", "Q14", "Q17", "Q18")
     
     /**
      * D-600: the bundled English dictionary's [Entry.coreMissing] analogue - English has no [Entry]
@@ -87,11 +88,13 @@ object LanguagePackCatalog {
      * (D-327/D-329/D-330/D-402/D-466/D-469/D-473/D-476/D-480/D-545). Q17 (the verb-tail purge,
      * D-589) is booked "n" for English - the bundled EN has no minted verb-form tail (the
      * D-568..D-576 rounds pruned that class; its freq-1 remainder is 654 rows, 649 of them
-     * ADJECTIVE), so it does not widen this set. Never rendered as a fresh-install toast (English
-     * is never installed), but shown as the built-in row's dezent base label, exactly like every
-     * pack row's.
+     * ADJECTIVE), so it does not widen this set. D-610's Q18 (the plain-NOUN purge) is not booked
+     * for English yet either (its own plain-NOUN class has a different shape - capitalisation is
+     * no word-class signal there) and widens this set. Never rendered as a fresh-install toast
+     * (English is never installed), but shown as the built-in row's dezent base label, exactly
+     * like every pack row's.
      */
-    val BUNDLED_ENGLISH_CORE_MISSING: Set<String> = setOf("Q07")
+    val BUNDLED_ENGLISH_CORE_MISSING: Set<String> = setOf("Q07", "Q18")
     
     /** All available language packs, in display order. */
     val ENTRIES: List<Entry> = listOf(
@@ -648,8 +651,25 @@ object LanguagePackCatalog {
             // silent-override bar (AGGRESSIVE 0.70), and the QWERTZ confusables scan stays at zero pairs.
             // version.txt 61 -> 62, pack rebuilt and verified byte-identical after unzip,
             // LanguagePackCatalog version 61 -> 62.
-            version = 62,
-            quality = 40,
+            //
+            // D-610 (plain-Noun Noise Purge): the D-504 residue class finally swept - every plain
+            // NOUN row (NOUN-tagged, no PROPER_NOUN; 116,389 rows) is either proven real
+            // (Wiktionary nomen shield 70,500 / lemma links 5,801 / Fugen-aware compound shield
+            // 12,006 / derivation-suffix shield 2,802 / genitive-of-noun 499 / demonym curation)
+            // or leaves the class: 20,637 retags to PROPER_NOUN (names/brands/places - chip-only
+            // for ever), 1,364 lowercase tag fixes (waren->VERB, europäischen->ADJECTIVE class),
+            // 112 casing renames (deutsche->Deutsche, meister->Meister, schütze->Schütze), 968
+            // evidence-backed drops (EN corpus noise >=50 like The/New/University, EN-plural/
+            // gerund artefacts, true roman numerals, truncation residues like Fernseh/Kontroll,
+            // the Stes(2108)/Newe fragment class) + 59 orphan-lemma EN-plural followups + 968
+            // bigram hygiene rows (D-584 discipline) + the 3 legit-word silent pairs the renames
+            // created (alge->Alte, maa->Max, beete->Beste) curated into the D-586 blacklist.
+            // 184,223 -> 183,195 rows; behaviour-neutral today (nounLike treats NOUN and
+            // PROPER_NOUN identically - the phase-2 curve split, D-611, is the payoff).
+            // Q18 booked (de 40 -> 44) - version.txt 62 -> 63, pack rebuilt and byte-verified
+            // after unzip, LanguagePackCatalog version 62 -> 63.
+            version = 63,
+            quality = 44,
             // D-600: German is the base-notice reference - it has every German-booked core class by
             // definition, so its missing set is always empty (the TSV derivation says the same; the
             // explicit emptySet() documents the intent and keeps the pin's German assertion honest).
@@ -793,7 +813,8 @@ object LanguagePackCatalog {
             // the gap by Q01). D-584: the reference widened by Q11 (bigram hygiene), Greek has not
             // booked it. D-586: the reference widened by Q10 (the confusables audit), ditto.
             // D-589: the reference widened by Q17 (the verb-tail purge), ditto.
-            coreMissing = setOf("Q02", "Q07", "Q08", "Q09", "Q10", "Q11", "Q12", "Q14", "Q17")
+            // D-610: the reference widened by Q18 (the plain-NOUN proper-name/brand purge), ditto.
+            coreMissing = setOf("Q02", "Q07", "Q08", "Q09", "Q10", "Q11", "Q12", "Q14", "Q17", "Q18")
         ),
         Entry(
             Language.FRENCH,

@@ -615,6 +615,49 @@ freq-1 remainder, 649 of them ADJECTIVE - a different, D-568..D-576-pruned class
 Reference: de's D-589 (5,363 rows out, 9 keepers lifted, 189,586 -> 184,223 rows; paired with
 D-590).
 
+#### Q18 — Plain-NOUN proper-name/brand purge (weight 4)
+The residue class D-504 could not see: capitalized rows tagged plain NOUN (no PROPER_NOUN tag). de's
+case was ~116k rows with ~25-30% Wikipedia-noise artifacts (person/place names, brands, EN strays,
+inflection fragments), and the class pays the noun confidence penalty (the D-353 curve), so its
+cleanliness IS autocorrect behaviour - this class is also the prerequisite for any later curve
+split (the noun penalty can only relax if the class it protects is clean by construction). Method
+(de's D-610, the reference implementation): (0) census first - classify every plain-NOUN row by
+evidence, report counts per frequency band and evidence class, and get the review list approved
+BEFORE any sweep (the review list is the round's artifact, never a side effect; logs stay in
+scratchpad). (1) Shields decide word-vs-name; frequency never does. The shields, in order: the
+language's Wiktionary noun-lemma shield incl. genitive/plural columns (de: 119k lemmas / 364k
+forms - and the shield has data errors: de's "Risiko" carried plural "Risikos", so the real plural
+"Risiken" needed a hand keep), lemma-link chains, a Fugen-aware compound split (plain adjacency
+fails German compounds: Atmungs-kette needs the s-connector, Hoch-waesser needs umlaut unfolding,
+3-char bound stems like Rad-verkehr are out of reach - accept the miss, the retag default is
+harmless), a derivation-suffix shield (-ung/-keit/-heit/-schaft/-ling/-nis/-tum/-ität/-ation: the
+shield has a systematic gap there - Umkehrung/Einbindung-class fully real nouns), genitive-of-noun
+(-s/-es over a plain-NOUN stem row: Stromes), and demonyms curated BY HAND (Flensburger keeps
+NOUN, Parker retags - morphology cannot tell a demonym from a surname, de's 49-candidate class was
+judged row by row). (2) The default fate for every unshielded row is the PROPER_NOUN retag, never
+the drop - the D-504 rule stands: frequency alone never decides word-vs-name; a wrongly retagged
+real word keeps its chip, a wrongly dropped one is gone. Drops need per-row evidence: EN-corpus
+noise >= 50 against a curated list, EN plural/gerund/attach artefacts whose stem exists in the EN
+dictionary but has no German row, true roman numerals (acronym-shaped lookalikes like CD/DVD/XML
+retag instead), truncation residues (surface + e/en is a higher-frequency shield lemma: Kontroll ->
+Kontrolle), mojibake/fragments. (3) The lowercase NOUN band is its own review class: declined
+adjective forms fix to ADJECTIVE via a stem row (europäischen -> europäisch), verb-infinitive
+shapes to VERB (schreiben - the junk NOUN row was blocking the real verb lemma from ever being
+inserted by the collision rule), shield-backed casing renames to the lemma surface (schütze ->
+Schütze, meister -> Meister), particles/units to OTHER; German/en-homographs (rot, ah, eh, plus,
+pi, gamma, bitten, sag - ALL EN-fold hits too!) are kept via a curated list, checked casefolded.
+(4) Phase discipline: the sweep is behaviour-neutral by construction (nounLike treats NOUN and
+PROPER_NOUN identically), so golden set Vorher = Nachher on every floor is the expected result,
+not a failure - the payoff is the later curve split. (5) Sweep your own follow-ups: orphaned
+lemma links into dropped heads (de: 59 EN-plural forms), sibling-bigram hygiene per D-584
+(de: 508 rows), and NEW cost-1 silent pairs created by casing renames - legit-word-vs-legit-word
+pairs take the curated confusables waiver (de: alge/maa/beete joining due/sue/ddr/aks; mind the
+gate's duplicate check - lower() puts ß-adjacent renames like Große next to große). (6) Gate must
+pass both cuts; ledger + version.txt + catalog + push per the §7c bump discipline. A language
+whose plain-NOUN class is smaller books less work - the procedure counts, not the yield.
+Reference: de's D-610 (116,389 rows: 93,308 proven keep, 20,637 retag, 1,364 tag fixes, 112
+renames, 968 drops + 59 orphan-lemma followups; 184,223 -> 183,195 rows; bigram 78,254 -> 77,746).
+
 ### Why the ledger replaced the blueprint roll-out list
 
 M12 of `dictionary-quality-next-level.md` no longer maintains its own tracking list: the ledger's

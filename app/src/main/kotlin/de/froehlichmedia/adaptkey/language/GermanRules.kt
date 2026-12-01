@@ -204,8 +204,11 @@ object GermanRules : LanguageRules {
     // teach it to their own personal dictionary instead. Removed from `dictionaries/de/dict.tsv` in the same
     // round (verified first: none of the 24 had any lemma-linked family member of their own to take with
     // them). "due"/"sue"/"ddr"/"aks" are a structurally different case - genuine cross-language/other-typo
-    // confusables, not archaic spellings - and stay exactly as they were.
+    // confusables, not archaic spellings - and stay exactly as they were. D-610 adds "alge"/"maa"/"beete":
+    // genuine German words whose casing-repair renames (Alte, Maa, Beste - real substantivized nouns) made
+    // them cost-1 silent-pair neighbours of other real words; the pairs are legit-word-vs-legit-word, so the
+    // curated waiver is the correct tool (the D-586/D-587 precedent), not a data change.
     private val BUNDLED_CONFUSABLES_BLACKLIST = setOf(
-        "due", "sue", "ddr", "aks"
+        "due", "sue", "ddr", "aks", "alge", "maa", "beete"
     )
 }
