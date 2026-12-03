@@ -3852,13 +3852,22 @@ object LanguagePackCatalog {
      * column) verified a no-op (0 self-links/0 cycles/0 chains, repair dry run 0 changes: D-468
      * had already flattened the bundled EN's chains in September, and round 3 introduced no
      * structural defects), booked per the ledger's own procedure-counts rule. (The plan's stale
-     * "36 -> 38" arithmetic predates D-616.2's n-decision, which books nothing.) Shown on the
-     * packs screen's built-in row next to
+     * "36 -> 38" arithmetic predates D-616.2's n-decision, which books nothing.) D-616.5: the
+     * paradigm completion (Q04, round 5) booked 37 -> 42 - the D-422 mint's own calibrated
+     * ratios reproduced exactly on today's data (0.407/0.484/0.067), the census sliced the
+     * 1,436 residual mint candidates down to the 333 that hang off unlinked 3-column lemmas
+     * (the confirmed complete-existing-lemmas-only scope; the 1,103 form-of-form candidates
+     * would re-chain the column round 4 just verified flat), and the word-by-word review
+     * minted 76 genuine forms (59 noun plurals incl. 17 acronym plurals, 9 real verb forms,
+     * 8 standard comparatives) while 247 stayed skipped in documented classes (D-568's
+     * function-word re-mint band, non-words, D-570 reversals united/commons, 4 would-be veto
+     * victims, 10 confusables conflicts led by mane->mans, PROMs/OOPs casing traps). Shown on
+     * the packs screen's built-in row next to
      * `de.froehlichmedia.adaptkey.dictionary.DictionaryLoader.BUNDLED_DICTIONARY_VERSION` as
-     * `v6 · Q37` - the user call (2026-11-28 device round) asked for both values on the built-in
+     * `v6 · Q42` - the user call (2026-11-28 device round) asked for both values on the built-in
      * row, not only on installable packs.
      */
-    const val BUNDLED_ENGLISH_QUALITY = 37
+    const val BUNDLED_ENGLISH_QUALITY = 42
     
     /**
      * D-593: the catalog entry for [language], or null when the language has no hosted pack

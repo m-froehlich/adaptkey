@@ -29040,3 +29040,101 @@ variant, 4,226 total, 0 failures). History §622, Progress D-616 round-4 addendu
 header + round-4 chips stamped (with the corrected 35 -> 37 arithmetic). Review list
 `scratchpad/d616_r4_review_list.md`; commit without push; push rides the user's own git push.
 Round 5 (Q04/en, paradigm completion) remains as the plan's last round.
+
+## §623 - D-616: English Ledger Catch-Up, round 5 - the paradigm completion books Q04/en: the
+D-422 mint's own ratios reproduce exactly, 76 genuine forms mint from the 333 in-scope
+residues, and en lands at its structural ceiling 42:44
+
+Typist-visible in one line: the pinned keyboard behaviours are untouched; the built-in row
+reads `v6 · Q42`; the dictionary carries 76 new inflected forms (smithed, vanning/vanned,
+leafs, pottering/pottered, miced, keeling, hemming; kinder, messier, wilder, iller, hipper,
+pinker, balder, tangier; modi, tali, folles, gentes, familiae, megara, œuvres, airways,
+chargers, coopers, aquatics, billings, wobblies, and 17 acronym plurals from AIs to ACIs).
+
+Scope first, surfaced through the question tool and confirmed 2026-12-03:
+**complete-existing-lemmas-only, no vocabulary growth** (§322's/D-322's own discipline) -
+and the same round surfaced the corrected booking arithmetic, **en 37 → 42**: the plan chip's
+"38 → 43" predates D-616.2's `n`-decision, which books nothing - the same correction class as
+round 4's own chip (the D-450 discipline: structure decisions are surfaced, never guessed).
+
+The census (`scratchpad/d616_r5_census.py`, report-only, merge_wiktionary's matching logic
+replayed line-for-line: D-CASE-GUARD, collision rule, invariant skips, the merge's
+nouns->verbs->adjectives precedence) answers the plan's two questions. What the D-422 mint
+covers: matched lemmas 28,579 nouns / 6,930 verbs / 931 adjectives with their forms present
+as **26,403 / 27,050 / 1,799 pairs**; the D-CASE-GUARD skips stay closed (5,442 / 977 / 113
+case-collision lemmas). Where the rest stands: of the 45,349 three-column rows, **30,149 sit
+case-exact in the committed extracts and 15,200 live outside them** (the Wikipedia-corpus
+base - source-limited per ledger rule 4, the ms precedent). The round's first result is the
+ratio sanity check per Guide Q03/Q04: the three medians recomputed on today's data reproduce
+D-422's §368 records **exactly** - noun **0.4071** (n=26,403) vs 0.407, verb **0.4841**
+(n=27,050) vs 0.484, adjective **0.0667** (n=1,799) vs 0.066 (+1.0%) - inside the German
+§322 family (0.355/0.417); no impossible ratio, nothing to investigate, the floors compute
+from the reproduced numbers.
+
+The scope application is where the 1,436 absent-form candidates shrink to the round's real
+material: **1,103 of them hang off 4-column form lemmas** (the -ings chain: otherings,
+secondings, havings, ables ...) and leave the scope by the confirmed definition itself -
+unlinked = own lemma (plan §1.1), a linked row is a form, and minting form-of-form would
+re-chain the very column round 4 booked as verified flat (0/0/0). **In-scope: 333.**
+
+The review (`scratchpad/d616_r5_review_list.md`, chip-approved before anything applied) ran
+D-568's word-by-word discipline over all 333: **76 MINT / 247 SKIP in 11 documented
+classes** (`scratchpad/d616_r5_decisions.tsv`, UNCLASSIFIED assert = 0). The keep side: 59
+noun plurals - including the real Latin/Greek plurals modi/tali/folles/gentes/familiae/
+megara/œuvres and **17 acronym plurals** (D-570's keep class 2, round 3's acronym-plural
+keep class) - 9 real verb forms of current usage, 8 standard comparatives (monosyllable
+rule / y->ier). The skip side with its named calls: 105 non-words (bornt, wifes - a
+misspelling of wives - previouses, newing/newed ...), **59 closed-class re-mints - the
+census's top band is literally §568's removal class back (ands@292,626 rank 5, thats,
+withs, atting/atted, thises, weres ...), and the PINNED_TOP_25 test would fail anyway**,
+36 marginals, 22 name-flexion mints (Berlins, Frenched/Frenching - the Mussolinier/
+Mussoliniest precedent), 13 non-standard comparatives (moderner, specialer ...), **10
+confusables conflicts - the pre-check ran the scanner's own formula (adjacent-key
+substitution, ratioFactor = ln(ratio)/ln(500)) and found 13 new silent pairs at/above
+AGGRESSIVE's own 0.70 bar, led by mane(22) -> mans(3,200): D-330-dein/sein's exact shape;
+the mints were dropped, not waived - a missed completion is the far safer failure, the
+D-CASE-GUARD's own philosophy** (with mans/manning, ids, sears, yanks, tali, yods,
+renominations, Baltis, familiae)**,** 4 would-be veto victims (Hanses/Maus/rotes/starker -
+mint <= 20 whose lowercase is a German word >= 300; the pre-check caught starker before
+the list shipped), 2 casing traps (PROMs/OOPs: proms/oops do not exist lowercase, so the
+acronym mint would surface a wrong-cased everyday word through D-613's canonical restore),
+2 documented D-570 reversals (united - §570's largest force-cap removal, absent lowercase
+ever since - and commons; both noted as Q07-material, `n` -> `x` stays open under the
+append-only rules), and 2 inflated marginals (reds@2,298, federals@1,582). Every mint was
+verified against its committed raw-table row (round 3's ground-truth discipline); bigram
+attestation checked and honest (0 hits for all 333 - the frequency-selective table simply
+does not attest them; the committed extracts are the attestation). Shape checks: 0
+whitespace, 0 slash, 0 apostrophe mints.
+
+Apply (`scratchpad/d616_r5_apply.py`, fail-closed asserts, Nutzer-Go 2026-12-03):
+**88,744 -> 88,820 rows** (+76: 59 NOUN,OTHER / 9 VERB / 8 ADJECTIVE, append-only at the
+tail - original byte-prefix asserted, floors max(1, round(freq x ratio)) from the reproduced
+ratios; 0 case-insensitive duplicates, 0 dangling links, 0 self-links, 0 chains). One
+honest process note: the first apply pass minted the noun forms bare-NOUN ({NOUN}) - the
+quality gate's own D-444 check caught it before anything else ran, the asset was restored
+to HEAD, and the apply re-ran with the NOUN,OTHER convention (the VERB/ADJECTIVE single-tag
+precedent confirmed against AAing/darker before re-applying).
+
+Gates on the final asset: `quality_gate.py --lang en` **PASS** (bare-NOUN 0, denylist/
+contractions/colloquial floors/typeability/bigram hygiene clean), confusables unchanged
+(the same 7 AUTO-APPLY pairs, all inside
+`EnglishRules.bundledConfusablesBlacklist()` - **0 silent pairs outside the curated
+blacklist**), `build_en_dict.py` **BUILD VERIFY PASS**, sha256
+**6ec7e333e2a82264e893e4d4167eed1b9b00b8ed24cd0c3cb81ec7b86e124be7** (88,820 rows), veto
+census 43/70 unchanged, `quality_score.py --check` green. Ledger booked FIRST in the commit:
+**Q04/en `-` -> `x`, en 37 -> 42**, `BUNDLED_ENGLISH_QUALITY` 37 -> **42** (its comment
+records the round), `BUNDLED_ENGLISH_CORE_MISSING` stays **empty** (Q04 is non-core; the en
+derivation has been empty since §621). The park is lifted by user decision 2026-12-03
+(question tool): the **concluding reseed** rides as its own bump commit after this one -
+`dictionaries/en/version.txt` and `DictionaryLoader.BUNDLED_DICTIONARY_VERSION` **6 -> 7**
+(DeploymentPinsTest pins the equality), the app at 1.4.22/658, release APK + sha256 recorded
+in that commit's message - the D-610 precedent (52324456), and the D-578 lesson applied:
+this is the step that carries the four EN data rounds' assets to existing installs. Tests:
+PackQualityLedgerTest/DeploymentPinsTest/EnglishDictionaryQualityEvaluationTest focused,
+then the full unit suite green. Docs: History §623, Progress D-616 round-5 addendum, plan
+status header + round-5 chips stamped (with the corrected 37 -> 42 arithmetic). Review list
+`scratchpad/d616_r5_review_list.md`; both commits without push; push rides the user's own
+git push. The plan is textually at its documented end: **en 42 : de 44** - the structural
+residue is Q17/en = `n` (never bookable), offset by en's Q05 (2), which de by construction
+never books; closer to German is structurally impossible for en (the 42:44 ceiling
+documented since §621).

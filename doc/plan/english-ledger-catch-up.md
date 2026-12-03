@@ -1,6 +1,25 @@
 # AdaptKey — Plan: English Ledger Catch-Up (en)
 
-**Status: OFFEN — Runde 4 (Q06/en) IMPLEMENTED 2026-12-03, Commit ohne Push (§622): die
+**Status: OFFEN — Runde 5 (Q04/en) IMPLEMENTED 2026-12-03, Commit ohne Push (§623): die
+Paradigma-Vervollständigung ist gefahren — Scope zuerst bestätigt (complete-existing-lemmas-only,
+§322/D-322; korrigierte Arithmetik **37 → 42**, der Chip „38 → 43" stammte von vor Runde 2s
+`n`-Entscheidung). Die Ratio-Sanity je Guide Q03/Q04 reproduziert D-422s §368-Records exakt
+(0,4071/0,4841/0,0667 — kein Bug); vom Merge-Replay sind 1.436 Formen absent, **333 in-scope**
+(3-Spalten-Lemmata; die 1.103 Form-an-Form-Kandidaten scheiden per Scope aus und würden Runde 4s
+verifiziert flache Spalte re-verketten). Review-Liste `scratchpad/d616_r5_review_list.md`,
+Nutzer-Go 2026-12-03: **76 MINT / 247 SKIP** in 11 dokumentierten Klassen (59 NOUN,OTHER inkl.
+17 Akronym-Plurale, 9 VERB, 8 Komparative; Skips u. a. 105 Non-Wörter, 59 D-568-Funktionswort-
+Re-Mints — die Census-Spitze ist §568s Entfernungsklasse, PINNED_TOP_25 blockt —, 10
+Confusables-Konflikte mit mane→mans als Ernstfall — Drop statt Waiver —, 4 Veto-Victims,
+PROMs/OOPs-Casing-Fallen, united/commons als D-570-Rücknahme + Q07-Notiz). Apply assert-geprüft:
+88.744 → **88.820** (append-only, 0 Case-Dupes/dangling/Selbst-Links/Chains; der erste Durchlauf
+mintete bare-NOUN — das D-444-Gate fing es, Re-Apply mit NOUN,OTHER). Gates grün, BUILD VERIFY
+sha256 6ec7e333..., Suite grün. Ledger FIRST: **Q04/en `x`, en 37 → 42**;
+`BUNDLED_ENGLISH_QUALITY` **42**, CORE_MISSING bleibt leer (Q04 non-core). **Abschluss-Reseed
+vom Park geholt (Nutzer-Entscheidung 2026-12-03)**: version.txt/BUNDLED_DICTIONARY_VERSION
+**6 → 7** + App 1.4.22/658 als eigener Bump-Commit (D-610-Präzedenz) nach diesem Commit.
+**Plan am dokumentierten Ende: en 42 : de 44** — die strukturelle Restdifferenz ist Q17/en =
+`n` (nie buchbar), kompensiert durch en's Q05 (2); näher geht es strukturell nicht. Runde 4 (Q06/en) IMPLEMENTED 2026-12-03, Commit ohne Push (§622): die
 Lemma-Spalten-Reparatur ist ein **verifizierter No-Op** — lemma_check.py/lemma_repair.py über
 die gesamte Spalte (88.744 Zeilen / **43.395 Links** = 43.437 minus Runde 3s 42 Unlinks):
 0 Selbst-Links, 0 Zyklen, 0 Chains, Repair-Dry-Run 0 Änderungen. Herleitung des flachen
@@ -43,8 +62,7 @@ Klassen, 936 KEEP / 7.582 RETAG / 0 Drops, Q18/en `x` → en 27 → 31. **Bewuss
 (Nutzer-Vorgabe, alle 5 Runden): version.txt/Reseed-Bump und APK** — nach D-578 erreicht die
 Asset-Änderung Bestandsinstallationen erst mit der Abschluss-Reseed-Runde vor dem nächsten
 Release. Benanntes Residual der Runde 3: 2.343 Prefix-OK-Links nicht roh-bestätigt (94,5 %
-sind es) — Material für Runde 4 (Q06)/Mint-Sweep. Runden 4 und 5 laufen als eigene
-abhängige Sessions (4 braucht Runde 3).**
+sind es) — Material für Runde 4 (Q06)/Mint-Sweep.**
 
 Origin: Nutzer-Anfrage (2026-12-01, Rest-Credits der Woche) — den gebündelten englischen
 Wortschatz anhand des Quality Ledgers auf das deutsche Niveau hieven. Der Nutzer unterscheidet
@@ -279,14 +297,29 @@ Die Punktestände je Runde: 27 → **31** (Q18) → **32** (Q07, Basis-Hinweis e
 
 ### Runde 5 — Q04/en (übertragbar, 5 Punkte, braucht Runde 3)
 
-- [ ] Scope-Entscheidung surfacen: complete-existing-lemmas-only (D-322-Präzedenz)
-- [ ] Quellen-Census: D-422-Mint-Abdeckung vs. Rest; Ratio-Sanity-Checks
-- [ ] Completion mit Floors + Collision Rule, Review-Liste vorher
-- [ ] Ledger Q04/en `x` (38 → 43) + Deployment-Kette
+- [x] Scope-Entscheidung surfacen: complete-existing-lemmas-only (D-322-Präzedenz) — bestätigt
+  (question-Werkzeug 2026-12-03; dazu die korrigierte Buchungs-Arithmetik 37 → 42)
+- [x] Quellen-Census: D-422-Mint-Abdeckung vs. Rest; Ratio-Sanity-Checks — bestanden:
+  0,4071/0,4841/0,0667 reproduzieren §368 exakt (+0/+0/+1 %, de-Familie 0,355/0,417), kein Bug;
+  Abdeckung gemessen (Lemmata 28.579/6.930/931, Formen vorhanden 26.403/27.050/1.799), die
+  3-Spalten-Hälfte: 30.149 case-exakt in den Quellen, 15.200 außerhalb (source-limited, Regel 4)
+- [x] Completion mit Floors + Collision Rule, Review-Liste vorher — `scratchpad/d616_r5_review_list.md`:
+  In-Scope 333 (3-Spalten-Lemmata; die 1.103 Form-an-Form-Kandidaten per Scope ausgeschlossen —
+  sie würden Runde 4s verifiziert flache Lemma-Spalte re-verketten), **76 MINT / 247 SKIP** in 11
+  dokumentierten Klassen, Nutzer-Go 2026-12-03; Confusables-Vorabcheck mit echter Scanner-Formel
+  (13 Paare ≥ 0,70 → 10 Mints verworfen, mane→mans als Ernstfall)
+- [x] Ledger Q04/en `x` (**37 → 42** — Korrektur gegen den vor Runde 2 geschriebenen Chip
+  „38 → 43": Q07/en wurde als `n` gebucht, ein `n` bucht nichts) + Deployment-Kette:
+  `BUNDLED_ENGLISH_QUALITY` **42**, `BUNDLED_ENGLISH_CORE_MISSING` bleibt leer (Q04 non-core);
+  Apply 88.744 → **88.820** (+76: 59 NOUN,OTHER inkl. 17 Akronym-Plurale / 9 VERB / 8 ADJECTIVE),
+  append-only byte-prefix, Gates grün (BUILD VERIFY sha256 6ec7e333...); version.txt/Reseed
+  **durch Nutzer-Entscheidung 2026-12-03 vom Park geholt**: 6 → 7 als eigener Bump-Commit
+  (D-610-Präzedenz) nach diesem Commit
 
-**Erreicht nach Runde 2:** nicht mehr „Basis“. **Erreicht nach Runde 5:** 43:44 — die
-strukturelle Restdifferenz ist Q17/en = `n` (nie buchbar), kompensiert durch en's Q05 (2), das
-de nie bucht.
+**Erreicht nach Runde 2:** nicht mehr „Basis". **Erreicht nach Runde 5:** **42:44** (die
+Chip-Arithmetik „43:44" stammte aus der Zeit vor Runde 2s `n`-Entscheidung — ein `n` bucht
+nichts) — die strukturelle Restdifferenz ist Q17/en = `n` (nie buchbar), kompensiert durch
+en's Q05 (2), das de nie bucht; näher am Deutschen geht es für en strukturell nicht.
 
 ## 6. Abnahme (Gerät)
 
