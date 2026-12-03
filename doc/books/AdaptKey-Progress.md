@@ -429,6 +429,20 @@ in every prompt.
   (re-downloaded and sha256-verified byte-identical to the local build); `gh` was re-authenticated since
   the v1.3.29 REST detour. F-Droid's bot is expected to pick the tag up automatically
   (`AutoUpdateMode: Version`).
+- **2026-12-03: v1.4.24 (`versionCode` 660) released by RELEASE RECIPE** - the D-616 English Ledger
+  Catch-Up (five data rounds), the D-617 post-round regression sweep (Bosch/Bösch de pack 64, the
+  personal-only next-word casing, the chip-tap hyphen-chain leak) and D-618 (the verbatim chip's own
+  setting + the chip-commit space, device-confirmed same day); versions 1.4.21-1.4.23 ride along
+  untagged, untagged-intermediate precedent. Tag `v1.4.24` (annotated, "AdaptKey 1.4.24") on `352297df`,
+  the round's closing docs commit (D-618 device-confirmed, title trim included). Fresh origin clone at
+  the tag (`build/release-v1.4.24/`, keystore copied in and removed afterwards), `--no-build-cache
+  --no-configuration-cache`; APK sha256 18e658e3...1737, 37,178,204 bytes (byte-identical to the
+  close-out commit's documented device-glance build), versionCode 660/versionName 1.4.24
+  (aapt2-verified), cert `3201509b...ee3666e` unchanged (apksigner-verified), 910 zip entries (entry
+  names identical to v1.3.29's), no vcs/dependency-metadata block, v2-only signing block. GitHub release
+  `v1.4.24` live with the asset exactly `AdaptKey.apk` (re-downloaded and sha256-verified byte-identical
+  to the local build). F-Droid's bot is expected to pick the tag up automatically
+  (`AutoUpdateMode: Version`).
 - **Still open:**
   - The next release: tag it and follow the RELEASE RECIPE above - F-Droid picks up new tags automatically
     (`AutoUpdateMode: Version`, `UpdateCheckMode: Tags`), no new MR needed.
