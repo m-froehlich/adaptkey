@@ -250,6 +250,10 @@ class InMemoryDictionaryStore(private val clock: () -> Long = { System.currentTi
         return (bigrams[key] ?: 0L) + (learnedBigrams[key] ?: 0L)
     }
     
+    override fun bundledBigramFrequency(previousWord: String, word: String): Long {
+        return bigrams[bigramKey(previousWord, word)] ?: 0L
+    }
+
     override fun learnedBigramFrequency(previousWord: String, word: String): Long {
         return learnedBigrams[bigramKey(previousWord, word)] ?: 0L
     }

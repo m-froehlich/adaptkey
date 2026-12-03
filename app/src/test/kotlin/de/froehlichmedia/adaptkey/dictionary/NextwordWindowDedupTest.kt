@@ -23,6 +23,11 @@ import org.junit.jupiter.api.Test
  * The fold-variant pair ("Gäste" vs. "Gaste": distinct wkeys, identical after `Umlaut.fold`) is the
  * deterministic in-store stand-in for the device's learned-vs-bundled case duplicates - same dedup
  * code path (`DictionarySuggestionProvider.orderedContinuations`), same fold comparison.
+ *
+ * D-617 adds the surface side of the same window: §597's bundled-casing resolution stays for
+ * corpus-owned continuations (bundled bigram carries prev->word), while a personal-only one keeps
+ * the learned entry's own casing - the deliberately typed D-439 surface the bundled adjective's
+ * lowercase must not erase.
  */
 class NextwordWindowDedupTest {
 
@@ -98,6 +103,32 @@ class NextwordWindowDedupTest {
         assertEquals(
             "geht's", list.first().word,
             "bundled 2400 must outrank the learned-boost shares in the score merge: $list"
+        )
+    }
+
+    @Test
+    fun `D-617 a personal-only bigram keeps the learned entry's own casing`() {
+        // The user's device state: the bundled corpus carries NO bigram rows for "Marvin" at all, so
+        // the (Marvin -> Fröhlich) continuation is carried by the learned bigram table alone, and the
+        // learned entry's casing is the deliberately typed D-439 surface (the surname, typed
+        // capitalized mid-sentence - the bundled dictionary only knows the adjective "fröhlich").
+        // §597's unconditional bundled-casing resolution erased exactly this surface; the window must
+        // keep the learned casing for a personal-only continuation (show = commit, D-196: the tap
+        // commits the shown surface for next-word chips, D-440-followup).
+        val store = InMemoryDictionaryStore()
+        store.putWord(WordEntry("Marvin", 400, setOf(PartOfSpeech.NOUN, PartOfSpeech.PROPER_NOUN)))
+        store.putWord(WordEntry("fröhlich", 62, setOf(PartOfSpeech.ADJECTIVE, PartOfSpeech.OTHER)))
+        store.learn("Fröhlich", "Marvin", null, seedFrequency = 3, categoryHint = PartOfSpeech.NOUN)
+        // guard the fixture: no bundled bigram row may carry marvin -> anything
+        assertEquals(0L, store.bundledBigramFrequency("Marvin", "fröhlich"))
+        val list = provider(store).nextWordSuggestions("Marvin", null)
+        assertTrue(
+            list.any { it.word == "Fröhlich" },
+            "the deliberately typed learned surname must survive in a personal-only continuation: $list"
+        )
+        assertFalse(
+            list.any { it.word == "fröhlich" },
+            "the bundled adjective's lowercase must not replace the learned surface here: $list"
         )
     }
 }

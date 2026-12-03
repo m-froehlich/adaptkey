@@ -261,6 +261,22 @@ interface DictionaryStore {
      * @return the stored, self-learned-only bigram count, or 0 when unknown/never learned
      */
     fun learnedBigramFrequency(previousWord: String, word: String): Long
+
+    /**
+     * D-617: the bundled corpus's own bigram contribution in isolation - whether the BUNDLED table
+     * carries [previousWord] -> [word] at all (the mirror of [learnedBigramFrequency]). [bigramFrequency]
+     * stays the combined count for every ranking read; this exists only so the next-word window's
+     * surface resolution can tell a corpus-owned continuation (the bundled spelling is the neutral
+     * form, the D-603 §597 close-out) from a personal-only one (no bundled bigram carries the pair,
+     * so the learned entry's own casing is the deliberately typed D-439 surface and must survive -
+     * the user's "Marvin" -> "Fröhlich" class, erased to the bundled adjective's lowercase by §597's
+     * unconditional resolution).
+     *
+     * @param previousWord the preceding word
+     * @param word the following word
+     * @return the bundled table's own bigram count, or 0 when unknown
+     */
+    fun bundledBigramFrequency(previousWord: String, word: String): Long = 0L
     
     /**
      * D-429: [learnedBigramFrequency]'s own last-touched timestamp alongside its count - exclusively for

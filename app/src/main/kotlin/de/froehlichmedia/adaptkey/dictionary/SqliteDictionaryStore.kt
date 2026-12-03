@@ -1070,10 +1070,10 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
         return bundledBigramFrequency(previousWord, word) + learnedBigramFrequency(previousWord, word)
     }
     
-    private fun bundledBigramFrequency(previousWord: String, word: String): Long {
+    override fun bundledBigramFrequency(previousWord: String, word: String): Long {
         return bigramFrequencyIn(TABLE_BIGRAMS, previousWord, word)
     }
-    
+
     override fun learnedBigramFrequency(previousWord: String, word: String): Long {
         return bigramFrequencyIn(TABLE_LEARNED_BIGRAMS, previousWord, word)
     }

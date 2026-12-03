@@ -773,7 +773,27 @@ class DictionarySuggestionProvider(
                 // here; §6 capitalises at the commit when the context says so (D-196: show = commit).
                 // A learned word without a bundled reading (the D-264 all-caps acronym case) keeps its
                 // typed surface - bundledCasingOf returns null for it.
-                Suggestion(store.bundledCasingOf(word.lowercase()) ?: word, value)
+                // D-617 (user finding 2026-12-03, the §597 rule's own cost): the bundled spelling is
+                // the neutral form only where the BUNDLED corpus actually owns the continuation. When
+                // no bundled bigram carries prev->word (bundledBigramFrequency == 0 - "Marvin" has no
+                // bundled successor rows at all), the continuation is carried by the personal tables
+                // alone, and the learned entry's casing is then the deliberately typed D-439 surface
+                // ("Fröhlich", the surname against the bundled adjective) - resolving it to the
+                // bundled adjective's lowercase erased the user's own name. Corpus-owned rows (the
+                // bundled wie->der/das/in rows) keep §597's bundled casing unchanged, and the fold
+                // dedup above is unaffected (one slot per candidate either way). The extra store
+                // lookup fires only for a surfaced candidate whose learned casing differs from the
+                // bundled one - an indexed (prevkey, wkey) read on at most the window's candidates.
+                val wkey = word.lowercase()
+                val bundledSurface = store.bundledCasingOf(wkey)
+                val learnedSurface = if (bundledSurface != null) store.learnedCasingOf(wkey) else null
+                val surface = when {
+                    bundledSurface == null -> word
+                    learnedSurface == null || learnedSurface == bundledSurface -> bundledSurface
+                    store.bundledBigramFrequency(previousWord, wkey) > 0L -> bundledSurface
+                    else -> learnedSurface
+                }
+                Suggestion(surface, value)
             }
     }
     
