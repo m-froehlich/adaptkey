@@ -1,8 +1,9 @@
 # AdaptKey — Plan: Verbatim-Chip Setting + Chip-Commit mit Leerzeichen (S-06: dokumentieren, abschaltbar, sauber annehmen)
 
-**Status: OFFEN — Umsetzung abgeschlossen: Code + Unit-Tests grün (2026-12-03, 2.117 Tests je
-Variante, 1.4.24/versionCode 660 als Abschluss-Bump), Strings in allen 32 Locales; Geräteabnahme
-(§7) offen.**
+**Status: ABGESCHLOSSEN — Umsetzung + Geräteabnahme abgeschlossen (2026-12-03): Code + Unit-Tests
+grün (2.117 je Variante), 1.4.24/versionCode 660 ohne weiteren Bump (Nutzer-Vorgabe), Titel in
+allen 32 Locales auf den nackten Chip-Namen gekürzt (Nutzer-Fund: gekürzte Titelzeile); Plan
+nach done/ verschoben.**
 
 Origin: Nutzer-Anfrage (2026-12-03) — zwei Hälften in einer Runde:
 
@@ -118,3 +119,7 @@ Origin: Nutzer-Anfrage (2026-12-03) — zwei Hälften in einer Runde:
 3. Wort mitten in bereits getipptem Text wiederholen ⇒ Verbatim-Tap fügt **keinen** Space ein.
 4. „mut“-Kontext (D-558): kein Verbatim-Chip (Bestand, unverändert); Setting AUS ändert daran
    nichts.
+
+Abgenommen (2026-12-03, 1.4.24/660): bestätigt - „Das ist bestätigt.“; einziger Fund die zu
+lange, in der Liste gekürzte Titelzeile → Titel in allen 32 Locales auf den nackten Chip-Namen
+gekürzt (DE „wie getippt“-Vorschlag, Commit 13fb300f), Summaries unverändert ausführlich.

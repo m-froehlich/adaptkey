@@ -29279,3 +29279,16 @@ Commits: plan + topics (b3d51ab0), code + strings + tests (63ee4d69), docs, then
 concluding bump 1.4.23 -> 1.4.24 (659 -> 660). Push rides the user's own git push; device
 glance pending (the user's own cycle).
 
+**Device-confirmed (2026-12-03, the user's cycle on 1.4.24/660):** "Das ist bestätigt." The
+round closes as designed: the switch stands in "Correction & Suggestions" beside D-353's
+slider and documents the affordance through its own label, off hides only the
+quotation-marked chip while the replacement preview stays pinned, and the verbatim tap
+commits the literal typed word with the trailing space. One cosmetic finding, fixed in the
+same close-out: the title line truncated in the settings list ("Einzig die Titelzeile des
+Settings ist zu lang und wird gekürzt. Dort reicht 'wie getippt'-Vorschlag") - all 32 locale
+titles shorten to the bare chip name (DE keeps the user's own wording verbatim), the
+summaries keep the full explanation. No behavior change and no extra bump (user decision):
+the rebuilt device-glance APK still reads 1.4.24/660 aapt2-verified (sha256
+18e658e3466d5a44343b42903a2a109eb13dcaa7fbb962aaa761c431f2581737, 37,178,204 bytes).
+Commits: title trim (13fb300f), closing docs; push rides the user's own git push.
+
