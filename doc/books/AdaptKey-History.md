@@ -29230,3 +29230,52 @@ typed the sequence once, but never with intent) - healed on the spot by drag-to-
 with no recurrence possible once the leak is closed; "Trogata-Team" self-learns through the
 habitual "Trogata-" + chip "Team" flow (two closes to promotion, the D-607 pending window
 covers the gap). No irritant reported, nothing re-opened.
+
+## §625 - D-618: the verbatim chip gets its own setting, and its tap commits like a chip acceptance (1.4.24/660)
+
+The same S-06 chip the user once called a mystery (§566's "mut" round, resolved by D-558's
+competitor gate) resurfaced as a deliberate two-part request: a quotation-marked chip the user
+had never understood should at least document itself, and the tap that keeps the typed word
+should finish the word the way every chip acceptance does. The user's framing: "Wenn in den
+Settings steht 'Zeige den wie-getippt-Vorschlag als erstes, wenn das Wort still korrigiert
+werden soll', dann lernt man schon dadurch, was es ist" - and, on the missing space, "Das
+sollte doch sinnvoll und richtig sein, oder?" (confirmed, with the guard: never a blind space).
+
+Part A - the setting (`d618_verbatim_chip`, default ON per user decision). The switch sits in
+"Correction & Suggestions" beside D-353's aggressiveness slider, and its label is the feature's
+documentation by design. End to end: `SuggestionConfig.showVerbatimChip` (KDoc states the
+split), `RawSettings` + `toSuggestionConfig` passthrough (the service needs no wiring -
+`config = settings.suggestionConfig` flows as always), `SettingsStore` key + default + loader
+line + the `EXPORT_SETTINGS_KEY_ORDER` row beside `KEY_MAX_SUGGESTIONS`, and
+`SuggestionController.displayed()` gating the verbatim item on the flag. Off hides ONLY the
+verbatim chip: the pending-replacement preview stays pinned first and tappable (user decision:
+the bar keeps showing - and accepting - what the next delimiter would silently apply), the
+D-364 case-insensitive dedupe is untouched, and the feature-tip S-06 precedence (which reads
+`displayed()`) degrades automatically to no-op. What goes with the chip is its learn-on-tap
+channel; the dictionary keeps every other learning path (D-142/D-247/D-37, the Learned Words
+editor). Title + summary strings landed in all 32 locale files beside the d353 anchor (Cyrillic
+for ru/sr/uk, typographic quotes only), the German one with the user's own wording.
+
+Part B - the verbatim tap commits like a chip acceptance. The old branch finished composing and
+stopped; now `suggestionTrailingSpace(ic)` is evaluated BEFORE `finishComposingText()` (the
+exact moment NORMAL/COMPOUND evaluate it - it reads composing plus the document around the
+caret), the non-empty space is committed after the kept word, and the shared post-commit steps
+run: `pendingSuggestionSpace` (D-29: an immediately following punctuation eats the space we
+just added), `suppressNextReclaimSpaceReset` (D-123's guard against the commit's own
+onUpdateSelection echo resetting that flag via reclaimWordAtCaret), `armShiftForNextWord`.
+Unchanged: `declineAutocorrect`, the S-06 learnWord signal (B-03), D-617's
+closeHyphenChainOnTap, clearSuggestions; still no dedicated undo window (the NORMAL shape -
+only the COMPOUND acceptance arms one, D-289's exception).
+
+Tests: SuggestionControllerTest +2 (setting off hides the verbatim chip while the replacement
+stays pinned first, words ["gut", "gute"]; setting off keeps the D-364 replacement dedupe on
+the "teyt" -> "Text" shape) and SettingsMapperTest +1 (flag passthrough true/false/default-on);
+the existing S-06 pins cover the default-on path unchanged. Full unit suite green on this state
+(2,117 per variant, 0 failures; +3 over the D-617 state). No harness for the service surface
+(the D-612/D-614/D-617 precedent) - part B's commit shape is assembled from the same proven
+NORMAL/COMPOUND building blocks and needs the plan §7 device checklist. Topics D-618 row in the
+plan commit (next free D-619), Progress D-618 entry, this section, the Spec S-06 addendum.
+Commits: plan + topics (b3d51ab0), code + strings + tests (63ee4d69), docs, then the
+concluding bump 1.4.23 -> 1.4.24 (659 -> 660). Push rides the user's own git push; device
+glance pending (the user's own cycle).
+

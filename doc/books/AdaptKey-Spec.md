@@ -1382,6 +1382,20 @@ word in its raw, uncapitalised dictionary form; without this, the same underlyin
 twice (e.g. "Text" as the replacement, "text" - not yet recognised as the same word - as an ordinary
 suggestion too).
 
+D-618: surfacing the verbatim chip itself is a user setting (`d618_verbatim_chip`, default on, the
+SwitchPreferenceCompat beside D-353's aggressiveness slider - the switch's own label documents the
+affordance). Off hides only the verbatim chip: the pending replacement stays pinned first and tappable, and
+D-364's dedupe is unaffected - the bar still shows (and accepts) exactly what the next delimiter would
+silently apply, so the switch removes the "keep as typed" escape hatch (and the chip's own learn-on-tap
+channel), never the preview of the pending change. The verbatim tap commits like any chip acceptance: the
+literal typed word is what finishComposingText leaves, plus the same context-aware trailing space every
+chip acceptance adds (`suggestionTrailingSpace`'s own guard - no space mid-text or where whitespace/'-'/space-eating
+punctuation already follows), with the shared post-commit steps (D-29's punctuation-eats-space arming,
+D-123's reclaim echo guard, the next-word shift arm). declineAutocorrect, the learn-on-tap signal (B-03)
+and D-617's hyphen-chain close are unchanged, and the tap still arms no dedicated undo window (the NORMAL
+shape - only the COMPOUND acceptance keeps its own, D-289).
+
+
 ### S-07 - Next-Word Prediction
 A genuine next-word suggestion (not merely a completion of the current token) is offered before the next
 word is typed, using a bigram baseline elevated by tier-3 when available. When a personal (learned-only, no

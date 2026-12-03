@@ -1,6 +1,8 @@
 # AdaptKey — Plan: Verbatim-Chip Setting + Chip-Commit mit Leerzeichen (S-06: dokumentieren, abschaltbar, sauber annehmen)
 
-**Status: OFFEN — Umsetzung angelaufen (2026-12-03).**
+**Status: OFFEN — Umsetzung abgeschlossen: Code + Unit-Tests grün (2026-12-03, 2.117 Tests je
+Variante, 1.4.24/versionCode 660 als Abschluss-Bump), Strings in allen 32 Locales; Geräteabnahme
+(§7) offen.**
 
 Origin: Nutzer-Anfrage (2026-12-03) — zwei Hälften in einer Runde:
 
