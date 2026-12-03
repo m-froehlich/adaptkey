@@ -28819,3 +28819,31 @@ reseed round before the next release; that step is deliberately parked, not skip
 Tests: PackQualityLedgerTest/DeploymentPinsTest/EnglishDictionaryQualityEvaluationTest focused, then
 the full unit suite green (0 failures). History §618, Progress D-616, plan chips stamped. Next:
 round 2 (Q07/en) in its own session - the base-notice exit - then Q03 -> Q06 -> Q04 toward 43:44.
+
+## §619 - D-616: English Ledger Catch-Up, round 2 - the Q07/en intake stands ready, and the round
+deliberately stays open on the user's usage phase
+
+State stamp (2026-12-03, docs-only): round 2 (Q07/en, the base-notice exit) has its intake
+infrastructure but no findings yet, so Q07/en books nothing - Guide Q07's rule stands that the class
+books only with real individual fixes, one booking per language. en stays 31 with the base notice
+{Q07}; no data, no pack, no code, no bump, and nothing in the tree but untracked scratchpad.
+
+The intake log (`scratchpad/d616_r2_usage_log.md`, the plan §2.2 format: typed / received / expected
++ context, dated per finding) is in place with the three fix classes spelled out (missing word, a
+frequency collision healed under the neighbour-margin check against CorrectionConfidence, a
+confirmed-noise single entry removed) and the house rules verbatim: review list before every sweep,
+one dictionary round at a time, and the §481 precedent (D-466) - a throwaway diagnostic against the
+real numbers before any data change. The diagnostic harness (`scratchpad/d616_r2_diagnose.py`,
+read-only over the bundled dict.tsv/bigram.tsv) replicates CorrectionConfidence's live math -
+ratioFactor ln(ratio)/ln(500), frequency factors ln/ln(25) and ln/ln(2000), prefix/digit caps
+0.55/0.72 - against the three auto thresholds (CAUTIOUS 0.90, MEDIUM 0.75, AGGRESSIVE 0.70) and
+reports word rows, bigram attestation and cost-1 neighbours per finding. Smoke-tested against real
+numbers: sue->due = 62.3x -> 0.665, exactly the confirmed-bad 50x-70x band, silent at no level (the
+Levenshtein cost is a flagged proxy - the runtime's D-28 INDEL costs with keyboard proximity are
+the real thing, and the binding measurement stays the evaluation test).
+
+The user's round-3 call (2026-12-03): round 3 (Q03/en) may attach to this commit - with Q07 left
+open, the plan's chip arithmetic shifts deliberately: the Q03/en booking goes **31 -> 35** (not
+32 -> 36), `BUNDLED_ENGLISH_QUALITY` 35, and `BUNDLED_ENGLISH_CORE_MISSING` keeps {Q07} - the base
+notice stays until the usage round books Q07 and takes the set to empty. Plan status header and
+chips stamped accordingly; the round stays open, push rides the user's own git push.

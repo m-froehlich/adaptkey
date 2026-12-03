@@ -1,16 +1,21 @@
 # AdaptKey — Plan: English Ledger Catch-Up (en)
 
-**Status: OFFEN — Runde 1 (Q18/en) IMPLEMENTED 2026-12-01, Commit ohne Push (§618): Census
-8.518 plain-NOUN-Zeilen groß / 16 Klassen, lowercase-Band Clean-Befund; Kurat-Entscheidungen
-936 KEEP / 7.582 RETAG / 0 Drops (`scratchpad/d616_q18_review_list.md` + `d616_q18_decisions.tsv`,
-nutzer-freigegeben), Apply assert-geprüft (Lemma byte-identisch, PROPER_NOUN 336 → 7.918), Gates
-PASS (quality_gate --lang en, Confusables 0, Kontraktionen, Colloquial-Floors, Veto-Zensus 43/70,
-build_en_dict VERIFY, sha256 290fb79d...), Ledger FIRST: Q18/en `x` → **en 27 → 31**, Basis-Hinweis
-nur noch {Q07}; `BUNDLED_ENGLISH_QUALITY` 31, `BUNDLED_ENGLISH_CORE_MISSING` {Q07} im selben Commit
-(Pin-Kopien). **Bewusst geparkt (Nutzer-Vorgabe, alle 5 Runden): version.txt/Reseed-Bump und APK** —
-nach D-578 erreicht die Asset-Änderung Bestandsinstallationen erst mit der Abschluss-Reseed-Runde vor
-dem nächsten Release. Suite grün (fokussiert + voll). Runden 2–5 laufen als eigene abhängige Sessions;
-Runde 2 = Q07/en (der Basis-Ausstieg).**
+**Status: OFFEN — Runde 2 (Q07/en) angelegt, Stand-Commit ohne Buchung (2026-12-03, §619): das
+Intake-Format (`scratchpad/d616_r2_usage_log.md`: getippt / bekommen / erwartet + Kontext, je Fund
+datiert) und der Wegwerf-Diagnose-Harness (`scratchpad/d616_r2_diagnose.py`, nur lesend,
+CorrectionConfidence-Live-Mathematik nachgebaut — Smoke sue→due 62,3x → 0.665, das
+bestätigt-schlecht-Band) stehen; die Nutzungsphase läuft, Funde noch keine — **Q07/en bucht nicht**
+(Guide Q07: eine Buchung pro Sprache, nur mit echten Fixes), en bleibt **31**, Basis-Hinweis weiter
+{Q07}. **Nutzer-Freigabe (2026-12-03): Runde 3 (Q03/en) schließt an diesen Stand-Commit an** —
+bewusste Konto-Abweichung dokumentiert: die Q03-Buchung geht **31 → 35** (statt 32 → 36),
+`BUNDLED_ENGLISH_QUALITY` 35, `BUNDLED_ENGLISH_CORE_MISSING` hält {Q07}, bis die Nutzungsphase Q07
+nachzieht (dann 35 → 36 und der Basis-Hinweis erlischt). Runde 1 (Q18/en) IMPLEMENTED 2026-12-01,
+Commit 4a2e668e ohne Push (§618): 8.518 plain-NOUN-Zeilen / 16 Klassen, 936 KEEP / 7.582 RETAG /
+0 Drops, Q18/en `x` → en 27 → 31, Pin-Kopien `BUNDLED_ENGLISH_QUALITY` 31 /
+`BUNDLED_ENGLISH_CORE_MISSING` {Q07}. **Bewusst geparkt (Nutzer-Vorgabe, alle 5 Runden):
+version.txt/Reseed-Bump und APK** — nach D-578 erreicht die Asset-Änderung Bestandsinstallationen
+erst mit der Abschluss-Reseed-Runde vor dem nächsten Release. Runden 2–5 laufen als eigene
+abhängige Sessions.**
 
 Origin: Nutzer-Anfrage (2026-12-01, Rest-Credits der Woche) — den gebündelten englischen
 Wortschatz anhand des Quality Ledgers auf das deutsche Niveau hieven. Der Nutzer unterscheidet
@@ -204,9 +209,9 @@ Die Punktestände je Runde: 27 → **31** (Q18) → **32** (Q07, Basis-Hinweis e
 
 ### Runde 2 — Q07/en (individuell, core, 1 Punkt) — **der Basis-Ausstieg**
 
-- [ ] Intake-Format anlegen (getippt / bekommen / erwartet + Kontext)
-- [ ] Nutzungsphase: intensive EN-Benutzung, jedes Alltags-Stolpern ins Log
-- [ ] Triage-Runde: jeder Fix mit Diagnosetest + Nachbarmarge-Check (Guide Q07)
+- [x] Intake-Format anlegen (getippt / bekommen / erwartet + Kontext) — `scratchpad/d616_r2_usage_log.md`
+- [ ] Nutzungsphase: intensive EN-Benutzung, jedes Alltags-Stolpern ins Log — läuft (Stand 2026-12-03: Funde noch keine)
+- [ ] Triage-Runde: jeder Fix mit Diagnosetest + Nachbarmarge-Check (Guide Q07) — Werkzeug steht: `scratchpad/d616_r2_diagnose.py`
 - [ ] Ledger Q07/en `x` (31 → 32) + Deployment-Kette — **`BUNDLED_ENGLISH_CORE_MISSING` → leer,
   Basis-Hinweis erlischt (Minimum-Ziel erreicht)**
 
@@ -216,7 +221,7 @@ Die Punktestände je Runde: 27 → **31** (Q18) → **32** (Q07, Basis-Hinweis e
 - [ ] Link-Zensus: ~560 Präfix-Mismatch-Zeilen einzeln; kaputte Klasse (`did→de`, `has→ha`,
   `his→hi`, `had→get`) reparieren, Irregularia kuratiert halten
 - [ ] Collision Rule + Multi-Word-Shape-Checks gegen echte Rohdaten verifizieren
-- [ ] Ledger Q03/en `x` (32 → 36) + Deployment-Kette
+- [ ] Ledger Q03/en `x` (32 → 36; solange Q07 offen ist: **31 → 35**, §619-Abweichung) + Deployment-Kette
 
 ### Runde 4 — Q06/en (übertragbar, 2 Punkte, braucht Runde 3)
 
