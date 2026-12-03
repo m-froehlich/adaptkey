@@ -70,8 +70,16 @@ object DictionaryLoader {
      * device round) asked for both values to be visible on the built-in row like on every pack row.
      * Bump discipline unchanged: every EN-asset change forces this bump AND the bundled reseed in
      * the same commit (M8 pin).
+     * D-616: bumped again - the English Ledger Catch-Up's five rounds ride together in this one
+     * reseed (the plan's rounds ran bump-parked by user call, and the concluding reseed was
+     * taken out of the park at the last chip, 2026-12-03): D-616.1 the plain-NOUN purge
+     * (Q18/en, 7,582 retags), D-616.3 the lemma-link repair (Q03/en, 15 R / 42 U / 504 K),
+     * D-616.4 the lemma-column structural repair (Q06/en, verified no-op), D-616.5 the paradigm
+     * completion (Q04/en, 76 genuine forms minted from the calibrated D-422 ratios; the Q07/en
+     * intake closed as the documented `n`) - en's ledger sum lands at its structural ceiling,
+     * `v7 · Q42` on the built-in row now.
      */
-    const val BUNDLED_DICTIONARY_VERSION = 6
+    const val BUNDLED_DICTIONARY_VERSION = 7
     
     /**
      * D-186: bump to force a one-time [SqliteDictionaryStore.purgeBundledDuplicatesFromLearned] on every
