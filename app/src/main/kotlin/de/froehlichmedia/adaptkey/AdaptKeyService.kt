@@ -7871,7 +7871,19 @@ class AdaptKeyService : InputMethodService() {
         // B-03/D-289: pinned ahead of everything else, the same "built outside SuggestionController, never
         // ranked against the ordinary candidates" shape CREDENTIAL/LEARNED already use - see
         // hyphenCompoundSuggestion()'s own KDoc for why a score-based approach could not reliably win here.
-        val withCompound = hyphenCompoundSuggestion()?.let { listOf(it) + withAmbiguousCasing } ?: withAmbiguousCasing
+        // D-617: except when the ordinary list already surfaces the same word - the learned compound row
+        // also reaches the prefix candidates, and the unconditional prepend produced the reported
+        // duplicate ("Trogata-bitte" twice on one bar, the pin in front plus its own ordinary chip
+        // behind). The pin exists to guarantee visibility when ranking would bury the compound; where
+        // the bar already shows it at its own ranked slot, that slot is the guarantee.
+        val compoundChip = hyphenCompoundSuggestion()
+        val withCompound = if (compoundChip != null &&
+            withAmbiguousCasing.none { it.word.equals(compoundChip.word, ignoreCase = true) }
+        ) {
+            listOf(compoundChip) + withAmbiguousCasing
+        } else {
+            withAmbiguousCasing
+        }
         // D-346: when the bar would otherwise be empty and a deferred fuzzy/expensive search is still in
         // flight, show a "…" placeholder so the user knows the keyboard is still looking - replaced by the
         // real results (or an empty bar) once the deferred search completes (expensiveSuggestionPending is
@@ -8619,6 +8631,28 @@ class AdaptKeyService : InputMethodService() {
     }
     
     /**
+     * D-617: the chip-tap twin of [finalizeAndCommit]'s own [updateHyphenChain] call - see
+     * [onSuggestionClicked]'s head comment for the leak this closes. [openChain] is the chain
+     * captured (and already cleared) when the tap arrived; empty means no chain was open and the
+     * call is a no-op returning null without any write, so the word-committing branches can call
+     * it unconditionally. Re-arming the captured segments keeps [updateHyphenChain]'s own
+     * semantics verbatim: the tapped word + trailing space is its closing delimiter, exactly the
+     * manual path's plain commit.
+     *
+     * @param word the word the tap just committed
+     * @param openChain the chain segments captured at tap time (empty when none was open)
+     * @return the compound's own [LearnRecord] the moment the chain actually closed (including a
+     *         fresh promotion), or null (no chain was open, or the close stayed pending)
+     */
+    private fun closeHyphenChainOnTap(word: String, openChain: List<String>): LearnRecord? {
+        if (openChain.isEmpty()) {
+            return null
+        }
+        hyphenChain.addAll(openChain)
+        return updateHyphenChain(word, " ")
+    }
+
+    /**
      * B-03/D-289: learns [compound] (a full hyphen-joined chain, e.g. "Trogata-Team", already reconstructed
      * exactly as typed/cased by [updateHyphenChain]) into the same learned-word overlay an ordinary word
      * uses - promoted after only [HYPHEN_COMPOUND_LEARN_THRESHOLD] confirmations, deliberately lower than
@@ -8844,6 +8878,18 @@ class AdaptKeyService : InputMethodService() {
         val ic = currentInputConnection ?: return
         clearUndo()
         pendingMergeChar = null
+        // D-617: a chip tap never flows through finalizeAndCommit, so an open hyphen-compound chain
+        // (typed "Trogata-" still waiting for its closing segment) must be resolved here and now -
+        // dropped for every tap that does not land a word after the open hyphen, closed with the
+        // committed word where one does (the word-committing branches below call
+        // closeHyphenChainOnTap with the captured chain). Cleared first, so even an early-return
+        // branch can never leave the chain open across the tap - the reported class: the chain
+        // stayed open across the habitual "Team" chip tap after "Trogata-", and the NEXT committed
+        // word silently closed it as an invented compound ("Trogata-bitte" / "Trogata-Elena", both
+        // promoted at HYPHEN_COMPOUND_LEARN_THRESHOLD and never typed with a hyphen by anyone),
+        // while the intended "Trogata-Team" never learned at all.
+        val openHyphenChain = hyphenChain.toList()
+        hyphenChain.clear()
         when (item.kind) {
             // S-06: keep exactly what was typed and cancel the pending autocorrect for this occurrence.
             SuggestionController.Kind.VERBATIM -> {
@@ -8853,6 +8899,11 @@ class AdaptKeyService : InputMethodService() {
                 controller.declineAutocorrect()
                 // S-06: repeated verbatim confirmation is a learning signal (cf. B-03).
                 learnWord(typed)
+                // D-617: the verbatim word landed directly after an open hyphen exactly like a
+                // manually typed close would ("Trogata-" + verbatim-kept "Team" reads
+                // "Trogata-Team" in the field) - the chain closes with it, never leaking into a
+                // later unrelated word.
+                closeHyphenChainOnTap(typed, openHyphenChain)
                 clearSuggestions()
             }
             
@@ -8872,6 +8923,8 @@ class AdaptKeyService : InputMethodService() {
                 // codebase ever produces a multi-word candidate - so it needs applySplit()'s own per-half
                 // capitalisation and undo/learn wiring, not the single-word path below.
                 if (item.word.contains(' ')) {
+                    // D-617: the chain was already dropped in onSuggestionClicked's head - a
+                    // multi-word split chip is never a single hyphen-chain closing segment.
                     applyMidWordSplitSuggestion(ic, item.word, trailingSpace)
                     return
                 }
@@ -8913,11 +8966,18 @@ class AdaptKeyService : InputMethodService() {
                 ic.commitText(word + trailingSpace, 1)
                 clearComposing()
                 learnWord(word)
+                // D-617: the tap landed word + trailing space after an open hyphen exactly like a
+                // manual finalizeAndCommit would - the chain closes with the committed word (the
+                // habitual "Trogata-" + chip "Team" flow finally learns "Trogata-Team", the same
+                // event a manual typing close always was).
+                val compoundRecord = closeHyphenChainOnTap(word, openHyphenChain)
                 // D-88: tapping a bar suggestion is always an accepted suggestion, regardless of whether it
                 // happens to match what was typed.
                 notifySuggestionAccepted(word)
                 // D-43: after accepting a bar word, predict the next one so the flow continues.
-                showNextWordPredictions()
+                // D-617: a fresh compound promotion from the chain close outranks the word's own,
+                // mirroring finalizeAndCommit's own priority.
+                showNextWordPredictions(compoundRecord?.word?.takeIf { compoundRecord.outcome == LearnOutcome.PROMOTED })
                 // D-29: arm the trailing space added here so an immediately following punctuation removes
                 // it - only when a space was actually added above; a pre-existing one mid-text is real
                 // document content, not ours to eat.
@@ -8944,6 +9004,9 @@ class AdaptKeyService : InputMethodService() {
                 val trailingSpace = suggestionTrailingSpace(ic)
                 ic.commitText(item.word + trailingSpace, 1)
                 clearComposing()
+                // D-617: the accepted compound supersedes any open chain's pending segments - the
+                // whole hyphen-joined word is what landed, nothing of the old chain remains to
+                // close (the chain was already dropped in onSuggestionClicked's head).
                 val learnRecord = learnHyphenCompound(item.word)
                 notifySuggestionAccepted(item.word)
                 undoTyped = priorComposing
@@ -8974,6 +9037,9 @@ class AdaptKeyService : InputMethodService() {
                 ic.commitText(item.word + trailingSpace, 1)
                 clearComposing()
                 learnWord(item.word)
+                // D-617: same chain close as the NORMAL branch - the casing chip commits a real
+                // word + space, exactly a manual close when a chain is open.
+                closeHyphenChainOnTap(item.word, openHyphenChain)
                 notifySuggestionAccepted(item.word)
                 showNextWordPredictions()
                 pendingSuggestionSpace = trailingSpace.isNotEmpty()
@@ -9099,6 +9165,10 @@ class AdaptKeyService : InputMethodService() {
                     if (pending.learn) {
                         learnWord(pending.word)
                     }
+                    // D-617: the glide release's word landed after an open hyphen exactly like a
+                    // manual close - the chain resolves with it (learning is independent of the
+                    // pending word's own learn flag: the compound event is the chain's own).
+                    closeHyphenChainOnTap(pending.word, openHyphenChain)
                     notifySuggestionAccepted(pending.word)
                     pendingSuggestionSpace = trailingSpace.isNotEmpty()
                     suppressNextReclaimSpaceReset = true
