@@ -119,15 +119,13 @@ android {
         // capitalisation, C-28-off still skips the restore entirely) rides this build for the device
         // glance; full suite green, release APK built below; no pack/data change, push rides the
         // user's own git push.
-        // D-617: the post-round regression sweep's concluding bump - the provenance-aware next-word
-        // surface resolution (personal-only continuations keep the learned entry's own casing,
-        // corpus-owned keep §597's bundled spelling) and the chip-tap hyphen-chain resolution
-        // (closeHyphenChainOnTap in the four word-committing branches, the pinned COMPOUND chip no
-        // longer duplicating its own ordinary candidate) ride this build for the device glance, with
-        // the de pack 64 (Bosch in, Bösch out) arriving as the hosted archive; full suite green
-        // (2,114 per variant), release APK built below.
-        versionCode = 659
-        versionName = "1.4.23"
+        // D-618: the verbatim chip's own setting and the chip-acceptance verbatim commit ride this
+        // build for the device glance - the d618_verbatim_chip switch (default ON, the label documents
+        // the S-06 affordance; off keeps the pinned replacement preview) and the verbatim tap's
+        // suggestionTrailingSpace space with the D-29/D-123/armShift post-commit steps; full suite
+        // green (2,117 per variant), release APK built below.
+        versionCode = 660
+        versionName = "1.4.24"
         // The ONNX Runtime native libs (tier-3 mini-LLM) ship per ABI; keep only the ones real phones
         // use (arm64 + 32-bit arm), dropping the emulator-only x86/x86_64 libs (~43 MB). Device testing
         // of tier 3 therefore needs an arm device, not an x86_64 emulator.
