@@ -29138,3 +29138,82 @@ git push. The plan is textually at its documented end: **en 42 : de 44** - the s
 residue is Q17/en = `n` (never bookable), offset by en's Q05 (2), which de by construction
 never books; closer to German is structurally impossible for en (the 42:44 ceiling
 documented since §621).
+
+## §624 - D-617: the post-round regression sweep - Bosch/Bösch data, the learned casing in personal-only next-word continuations, and the invented hyphen compounds (1.4.23/659)
+
+The user reported three regressions in one round, all read as fallout of "die letzte große
+Deutsche Wörterbuchreihe" - and each decomposed to its own exact mechanism, fixed without moving
+anything the recent rounds pinned (the D-603 chain §594-§597 above all, the user's explicit
+"der Fix darf nichts von neulich kaputt machen").
+
+**1. "Bosch" committed as "Bösch" (de data, pack 64).** The bundled dictionary knew "Boschs"
+(11, the genitive) and the fold-equal neighbour "Bösch" (10, NOUN,PROPER_NOUN) - but not "Bosch"
+itself, so the typed token was unknown and its Umlaut-fold-equal twin (ö folds to o, D-144)
+won as a cost-0 candidate. "Bösch" is neither a German word nor the name the user means; it
+leaves the dictionary on the user's explicit call (the D-504 rule that frequency alone never
+decides word-vs-name is untouched - this is a user decision, not a frequency call; the real
+words Böschung/Böschungen stay). "Bosch" enters at 400 beside "Marvin" (400), the D-613
+convention: an exact bundled match needs no correction at all, ln(400)/ln(2000) ~ 0.788 keeps
+it above MEDIUM's silent floor with buffer. Lev-1 neighbours "Busch" (295) and "Frosch" (51)
+form no QWERTZ-adjacent pair, and the D-586 confusables scan confirms 0 silent pairs (3,320
+reviewed). 183,195 rows in, 183,195 rows out; quality gate PASS (--capitalises-nouns);
+de version.txt 63 -> 64, pack rebuilt and byte-verified after unzip, catalog 63 -> 64. No
+ledger change (Q07 already booked, append-only). No app bump for the data itself (the
+D-567/D-577/D-613 precedent) - the round's code parts carry 1.4.23 below.
+
+**2. The learned bigram's own casing erased in the next-word window (code part 1).** The user's
+own report named the chain: "wir haben vor wenigen Tagen genau diese Probleme bekämpft, dass
+große und kleine Chips nicht sauber angeboten wurden - dabei ist das wohl kaputt gegangen."
+Exactly right, and the break is §597's close-out cost: the D-603 bundled-casing resolution
+applies to every window surface, and the bundled dictionary knows the ADJECTIVE "fröhlich"
+(62) but not the surname - so the deliberately typed D-439 learned entry "Fröhlich" (the
+round that coined it used "Fröhlich" as its own worked example of a legitimate capitalized
+override) was displayed and committed lowercase after "Marvin", exactly where the user's
+bigram is the ONLY evidence: the bundled corpus carries no "marvin" bigram rows at all
+(verified in the source data; the article rows wie->der/das/in sit at 3078/2149/1945). The fix
+makes §597 provenance-aware in `orderedContinuations`: corpus-owned continuations (a bundled
+bigram carries prev->word) keep the bundled casing unchanged - §594's fold dedup, §596's
+guaranteed bundled remainder and the §597 device finding ("die Der geht's auch Das bei etwa
+geht") stay exactly as device-confirmed, pinned by the untouched tests; a personal-only
+continuation (bundledBigramFrequency == 0, the new DictionaryStore read - the mirror of
+learnedBigramFrequency, default 0 like the interface's other optional reads) keeps the learned
+entry's own casing. Show = commit (D-196): the D-440-followup tap path commits the shown
+surface for next-word chips, so the chip now commits "Fröhlich". The extra store lookup fires
+only for a surfaced candidate whose learned casing differs from the bundled one (an indexed
+prevkey/wkey read on at most the window's candidates). Test: `NextwordWindowDedupTest` +1 - the
+fixture guards the no-bundled-bigram precondition, asserts the surname survives and the
+lowercase never surfaces - with the §597 pin unchanged and green beside it.
+
+**3. Invented hyphen compounds ("Trogata-bitte" twice, "Trogata-Elena") after a bare
+"Trogata" (code part 2).** Not a dictionary regression at all, but the user's report decoded
+cleanly once read against the learning paths: `onSuggestionClicked`'s word-committing branches
+(NORMAL/VERBATIM/AMBIGUOUS_CASE/GLIDE_CANDIDATE) commit their word + trailing space WITHOUT
+flowing through `finalizeAndCommit`, so `updateHyphenChain` never ran for them. A chain opened
+by typing "Trogata-" stayed open across the habitual "Team" chip tap (the very completion the
+B-03/D-289 compound chip invites), and the NEXT committed word closed it as a compound -
+"Trogata-bitte" (promoted at HYPHEN_COMPOUND_LEARN_THRESHOLD = 2, hence seen twice),
+"Trogata-Elena" - while the intended "Trogata-Team" never learned at all, because the tap was
+the completion and the chain never closed WITH "Team". The compound duplicate ("zwei mal") was
+the second half: the pinned COMPOUND chip was prepended unconditionally, so the highest-freq
+garbage compound appeared as the pin AND as its own ordinary prefix candidate. Fix: (1)
+`onSuggestionClicked` captures and clears the chain in its head (an early-return branch - the
+D-122 split chip, the D-238 merge chip - can never leave it open either); (2) the four
+word-committing branches call the new `closeHyphenChainOnTap(word, openChain)`, which re-arms
+the captured segments and runs `updateHyphenChain(word, " ")` verbatim - a tap lands word +
+trailing space, exactly the manual path's plain commit, so "Trogata-" + chip "Team" finally
+learns "Trogata-Team" (a fresh promotion outranks the word's own in the following prediction,
+mirroring finalizeAndCommit's own priority; the COMPOUND tap supersedes the old chain's
+segments by construction); (3) `showSuggestions` prepends the pinned COMPOUND chip only when
+the ordinary list does not already surface the same word. The already-promoted garbage rows on
+a device stay until forgotten (W-03 drag-down / the Learned Words editor - local data, not
+bundled); the fix only stops new ones. No unit harness exists for the service surface (the
+established shape for service-side rounds, D-612/D-614 precedent).
+
+Tests: full unit suite green on the round's final state (2,114 per variant, 0 failures; +1
+over the D-616 state for the new pin), focused data-round set green after part 1
+(DeploymentPinsTest/PackQualityLedgerTest/LanguagePackCatalogTest/GermanChatEvaluationTest, 21
+tests). Topics D-617 row in the data commit (next free D-618), Progress D-617 entry, this
+section. Commits: data part (3e3c512a), code part 1 (ffb954f8), code part 2 (9edbb306), docs,
+then the concluding bump 1.4.22 -> 1.4.23 (658 -> 659) - the code parts are the round's
+feature; the de pack 64 rides to devices as the hosted archive per the D-580 lesson. Push
+rides the user's own git push; device glance pending (the user's own cycle).
