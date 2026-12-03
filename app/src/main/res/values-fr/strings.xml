@@ -142,7 +142,7 @@
     <string name="d352_auto_split_mode_off">Désactivé</string>
     <string name="d353_autocorrect_aggressiveness_title">Correction automatique</string>
     <string name="d353_autocorrect_aggressiveness_summary">Avec quelle ardeur une correction est appliquée. Désactivé : rien n\'est jamais modifié en silence, seulement proposé d\'un toucher. Prudent applique moins de corrections automatiquement, Agressif davantage.</string>
-    <string name="d618_verbatim_chip_title">Puce « tel que tapé » en correction silencieuse</string>
+    <string name="d618_verbatim_chip_title">Puce « tel que tapé »</string>
     <string name="d618_verbatim_chip_summary">Affiche la puce « tel que tapé » en premier lorsque le mot serait corrigé en silence - la toucher conserve votre saisie (un espace est ajouté) et apprend le mot au clavier.</string>
     <string name="d353_autocorrect_aggressiveness_off">Désactivé</string>
     <string name="d353_autocorrect_aggressiveness_cautious">Prudent</string>

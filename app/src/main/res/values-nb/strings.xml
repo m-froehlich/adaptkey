@@ -142,7 +142,7 @@
     <string name="d352_auto_split_mode_off">Av</string>
     <string name="d353_autocorrect_aggressiveness_title">Autokorrigering</string>
     <string name="d353_autocorrect_aggressiveness_summary">Hvor ivrig en korrigering brukes. Av: ingenting endres noen gang i det stille, det tilbys bare som et trykk. Forsiktig bruker færre korrigeringer automatisk, Aggressiv flere.</string>
-    <string name="d618_verbatim_chip_title">„Som skrevet“-brikke ved lydløs retting</string>
+    <string name="d618_verbatim_chip_title">„Som skrevet“-brikke</string>
     <string name="d618_verbatim_chip_summary">Viser brikken „som skrevet“ først når ordet ville blitt rettet lydløst - et trykk beholder det du skrev (et mellomrom legges til) og lærer tastaturet ordet.</string>
     <string name="d353_autocorrect_aggressiveness_off">Av</string>
     <string name="d353_autocorrect_aggressiveness_cautious">Forsiktig</string>

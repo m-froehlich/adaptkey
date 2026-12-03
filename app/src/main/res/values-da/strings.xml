@@ -142,7 +142,7 @@
     <string name="d352_auto_split_mode_off">Fra</string>
     <string name="d353_autocorrect_aggressiveness_title">Autokorrektion</string>
     <string name="d353_autocorrect_aggressiveness_summary">Hvor ivrigt en korrektion anvendes. Fra: intet ændres nogensinde stille, det tilbydes kun som et tryk. Forsigtig anvender færre korrektioner automatisk, Aggressiv flere.</string>
-    <string name="d618_verbatim_chip_title">„Som skrevet“-chip ved lydløs rettelse</string>
+    <string name="d618_verbatim_chip_title">„Som skrevet“-chip</string>
     <string name="d618_verbatim_chip_summary">Viser chippet „som skrevet“ først, når ordet ville blive rettet lydløst - et tryk beholder din indtastning (der tilføjes et mellemrum) og lærer tastaturet ordet.</string>
     <string name="d353_autocorrect_aggressiveness_off">Fra</string>
     <string name="d353_autocorrect_aggressiveness_cautious">Forsigtig</string>

@@ -142,7 +142,7 @@
     <string name="d352_auto_split_mode_off">Desativado</string>
     <string name="d353_autocorrect_aggressiveness_title">Correção automática</string>
     <string name="d353_autocorrect_aggressiveness_summary">Com que empenho uma correção é aplicada. Desativada: nada é alterado em silêncio, só oferecido com um toque. Cautelosa aplica menos correções automaticamente, Agressiva mais.</string>
-    <string name="d618_verbatim_chip_title">Chip „tal como escrito“ na correção silenciosa</string>
+    <string name="d618_verbatim_chip_title">Chip „tal como escrito“</string>
     <string name="d618_verbatim_chip_summary">Mostra o chip „tal como escrito“ em primeiro lugar quando a palavra seria corrigida em silêncio - tocar nele mantém o que escreveu (é acrescentado um espaço) e ensina a palavra ao teclado.</string>
     <string name="d353_autocorrect_aggressiveness_off">Desativada</string>
     <string name="d353_autocorrect_aggressiveness_cautious">Cautelosa</string>

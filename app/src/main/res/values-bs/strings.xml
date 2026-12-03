@@ -142,7 +142,7 @@
     <string name="d352_auto_split_mode_off">Isključeno</string>
     <string name="d353_autocorrect_aggressiveness_title">Automatska ispravka</string>
     <string name="d353_autocorrect_aggressiveness_summary">Koliko se revno ispravka primjenjuje. Isključeno: ništa se nikad ne mijenja tiho, samo se nudi kao dodir. Oprezno automatski primjenjuje manje ispravki, Agresivno više.</string>
-    <string name="d618_verbatim_chip_title">Čip „kao otkucano“ pri tihom ispravljanju</string>
+    <string name="d618_verbatim_chip_title">Čip „kao otkucano“</string>
     <string name="d618_verbatim_chip_summary">Prikazuje čip „kao otkucano“ kao prvi kad bi riječ bila tiho ispravljena - dodir zadržava vaš unos (dodaje se razmak) i uči tipkovnicu riječ.</string>
     <string name="d353_autocorrect_aggressiveness_off">Isključeno</string>
     <string name="d353_autocorrect_aggressiveness_cautious">Oprezno</string>

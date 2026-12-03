@@ -142,7 +142,7 @@
     <string name="d352_auto_split_mode_off">Mati</string>
     <string name="d353_autocorrect_aggressiveness_title">Koreksi otomatis</string>
     <string name="d353_autocorrect_aggressiveness_summary">Seberapa bersemangat koreksi diterapkan. Mati: tidak ada yang pernah diubah diam-diam, hanya ditawarkan sebagai ketukan. Hati-hati menerapkan lebih sedikit koreksi secara otomatis, Agresif lebih banyak.</string>
-    <string name="d618_verbatim_chip_title">Chip „seperti yang diketik“ pada koreksi senyap</string>
+    <string name="d618_verbatim_chip_title">Chip „seperti yang diketik“</string>
     <string name="d618_verbatim_chip_summary">Menampilkan chip „seperti yang diketik“ di awal saat kata akan dikoreksi senyap - mengetuknya mempertahankan masukan Anda (spasi ditambahkan) dan mengajarkan kata ke papan ketik.</string>
     <string name="d353_autocorrect_aggressiveness_off">Mati</string>
     <string name="d353_autocorrect_aggressiveness_cautious">Hati-hati</string>

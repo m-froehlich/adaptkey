@@ -142,7 +142,7 @@
     <string name="d352_auto_split_mode_off">Väljas</string>
     <string name="d353_autocorrect_aggressiveness_title">Automaatparandus</string>
     <string name="d353_autocorrect_aggressiveness_summary">Kui innukalt parandust rakendatakse. Väljas: midagi ei muudeta kunagi vaikselt, ainult pakutakse puudutusena. Ettevaatlik rakendab automaatselt vähem parandusi, Agressiivne rohkem.</string>
-    <string name="d618_verbatim_chip_title">„Nagu kirjutati“ märgend vaikselt parandamisel</string>
+    <string name="d618_verbatim_chip_title">„Nagu kirjutati“ märgend</string>
     <string name="d618_verbatim_chip_summary">Kuvab märgendi „nagu kirjutati“ esimesena, kui sõna parandataks vaikselt - puudutus jätab sisestatu muutmata (lisatakse tühik) ja õpetab sõna klaviatuurile.</string>
     <string name="d353_autocorrect_aggressiveness_off">Väljas</string>
     <string name="d353_autocorrect_aggressiveness_cautious">Ettevaatlik</string>

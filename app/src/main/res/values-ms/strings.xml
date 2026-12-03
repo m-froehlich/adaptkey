@@ -142,7 +142,7 @@
     <string name="d352_auto_split_mode_off">Mati</string>
     <string name="d353_autocorrect_aggressiveness_title">Pembetulan automatik</string>
     <string name="d353_autocorrect_aggressiveness_summary">Betapa bersemangat pembetulan dikenakan. Mati: tiada apa yang pernah diubah secara senyap, hanya ditawarkan sebagai ketikan. Berhati-hati mengenakan lebih sedikit pembetulan secara automatik, Agresif lebih banyak.</string>
-    <string name="d618_verbatim_chip_title">Cip „seperti ditaip“ pada pembetulan senyap</string>
+    <string name="d618_verbatim_chip_title">Cip „seperti ditaip“</string>
     <string name="d618_verbatim_chip_summary">Menunjukkan cip „seperti ditaip“ dahulu apabila perkataan akan dibetulkan secara senyap - mengetuknya mengekalkan input anda (ruang ditambah) dan mengajar perkataan itu kepada papan kekunci.</string>
     <string name="d353_autocorrect_aggressiveness_off">Mati</string>
     <string name="d353_autocorrect_aggressiveness_cautious">Berhati-hati</string>

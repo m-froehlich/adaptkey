@@ -142,7 +142,7 @@
     <string name="d352_auto_split_mode_off">O‘chiq</string>
     <string name="d353_autocorrect_aggressiveness_title">Avtotuzatish</string>
     <string name="d353_autocorrect_aggressiveness_summary">Tuzatishlar qanchalik ishtiyoq bilan qo‘llanishi. O‘chiq: hech narsa jimgina o‘zgartirilmaydi, faqat bosish sifatida taklif qilinadi. Ehtiyotkor avtomatik ravishda kamroq tuzatish qo‘llaydi, Tajovuzkor ko‘proq.</string>
-    <string name="d618_verbatim_chip_title">„Yozilganidek“ belgisi jim tuzatishda</string>
+    <string name="d618_verbatim_chip_title">„Yozilganidek“ belgisi</string>
     <string name="d618_verbatim_chip_summary">So‘z jim tuzatilsa, „yozilganidek“ belgisini birinchi ko‘rsatadi - bosish yozganingizni saqlaydi (probel qo‘shiladi) va so‘zni klaviaturaga o‘rgatadi.</string>
     <string name="d353_autocorrect_aggressiveness_off">O‘chiq</string>
     <string name="d353_autocorrect_aggressiveness_cautious">Ehtiyotkor</string>

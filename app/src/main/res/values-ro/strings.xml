@@ -142,7 +142,7 @@
     <string name="d352_auto_split_mode_off">Dezactivat</string>
     <string name="d353_autocorrect_aggressiveness_title">Autocorectare</string>
     <string name="d353_autocorrect_aggressiveness_summary">Cât de zelos este aplicată o corectare. Dezactivat: nimic nu este schimbat niciodată în tăcere, doar oferit ca o atingere. Prudent aplică automat mai puține corectări, Agresiv mai multe.</string>
-    <string name="d618_verbatim_chip_title">Chipul „cum a fost scris“ la corectarea silențioasă</string>
+    <string name="d618_verbatim_chip_title">Chipul „cum a fost scris“</string>
     <string name="d618_verbatim_chip_summary">Afișează chipul „cum a fost scris” primul atunci când cuvântul ar fi corectat în tăcere - atingerea păstrează ce ați scris (se adaugă un spațiu) și învață tastatura cuvântul.</string>
     <string name="d353_autocorrect_aggressiveness_off">Dezactivat</string>
     <string name="d353_autocorrect_aggressiveness_cautious">Prudent</string>

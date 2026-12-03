@@ -142,7 +142,7 @@
     <string name="d352_auto_split_mode_off">Pois</string>
     <string name="d353_autocorrect_aggressiveness_title">Automaattinen korjaus</string>
     <string name="d353_autocorrect_aggressiveness_summary">Kuinka innokkaasti korjaus tehdään. Pois: mitään ei koskaan muuteta hiljaa, vain tarjotaan napautuksena. Varovainen tekee vähemmän korjauksia automaattisesti, Aggressiivinen enemmän.</string>
-    <string name="d618_verbatim_chip_title">„Kirjoitetun mukainen“ osake hiljaisessa korjauksessa</string>
+    <string name="d618_verbatim_chip_title">„Kirjoitetun mukainen“ osake</string>
     <string name="d618_verbatim_chip_summary">Näyttää „kirjoitetun mukainen“ -osakkeen ensimmäisenä, kun sana korjattaisiin hiljaa - napautus säilyttää syötteesi (välilyönti lisätään) ja opettaa sanan näppäimistölle.</string>
     <string name="d353_autocorrect_aggressiveness_off">Pois</string>
     <string name="d353_autocorrect_aggressiveness_cautious">Varovainen</string>

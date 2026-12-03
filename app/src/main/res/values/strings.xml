@@ -166,7 +166,7 @@
     <string name="d352_auto_split_mode_off">Off</string>
     <string name="d353_autocorrect_aggressiveness_title">Autocorrect</string>
     <string name="d353_autocorrect_aggressiveness_summary">How eagerly a correction is applied. Off: nothing is ever changed silently, only offered as a tap. Cautious applies fewer corrections automatically, Aggressive more.</string>
-    <string name="d618_verbatim_chip_title">\"As typed\" chip on silent correction</string>
+    <string name="d618_verbatim_chip_title">\"As typed\" chip</string>
     <string name="d618_verbatim_chip_summary">Shows an \"as typed\" chip first whenever the word would be silently corrected - tapping it keeps your input (a space is added) and teaches the keyboard the word.</string>
     <string name="d353_autocorrect_aggressiveness_off">Off</string>
     <string name="d353_autocorrect_aggressiveness_cautious">Cautious</string>

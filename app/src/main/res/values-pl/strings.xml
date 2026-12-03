@@ -142,7 +142,7 @@
     <string name="d352_auto_split_mode_off">Wyłączone</string>
     <string name="d353_autocorrect_aggressiveness_title">Autokorekta</string>
     <string name="d353_autocorrect_aggressiveness_summary">Jak chętnie stosowana jest korekta. Wyłączona: nic nie jest zmieniane po cichu, tylko proponowane jako dotknięcie. Ostrożna stosuje automatycznie mniej korekt, Agresywna więcej.</string>
-    <string name="d618_verbatim_chip_title">Kafelek „dokładnie jak wpisano“ przy cichej poprawce</string>
+    <string name="d618_verbatim_chip_title">Kafelek „dokładnie jak wpisano“</string>
     <string name="d618_verbatim_chip_summary">Pokazuje kafelek „dokładnie jak wpisano“ jako pierwszy, gdy słowo miałoby być poprawione po cichu - dotknięcie zachowuje wpisany tekst (dodawana jest spacja) i uczy klawiaturę słowa.</string>
     <string name="d353_autocorrect_aggressiveness_off">Wyłączona</string>
     <string name="d353_autocorrect_aggressiveness_cautious">Ostrożna</string>

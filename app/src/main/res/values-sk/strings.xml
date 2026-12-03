@@ -142,7 +142,7 @@
     <string name="d352_auto_split_mode_off">Vypnuté</string>
     <string name="d353_autocorrect_aggressiveness_title">Automatické opravy</string>
     <string name="d353_autocorrect_aggressiveness_summary">Ako horlivo sa oprava použije. Vypnuté: nič sa nikdy nemení potichu, len sa ponúkne ako klepnutie. Opatrné použije menej opráv automaticky, Agresívne viac.</string>
-    <string name="d618_verbatim_chip_title">Čip „ako napísané“ pri tichej oprave</string>
+    <string name="d618_verbatim_chip_title">Čip „ako napísané“</string>
     <string name="d618_verbatim_chip_summary">Zobrazí čip „ako napísané“ ako prvý, keď má byť slovo poticho opravené - klepnutie zachová váš zápis (medzera sa pridá) a naučí klávesnicu slovo.</string>
     <string name="d353_autocorrect_aggressiveness_off">Vypnuté</string>
     <string name="d353_autocorrect_aggressiveness_cautious">Opatrné</string>

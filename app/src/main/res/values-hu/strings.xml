@@ -142,7 +142,7 @@
     <string name="d352_auto_split_mode_off">Ki</string>
     <string name="d353_autocorrect_aggressiveness_title">Automatikus javítás</string>
     <string name="d353_autocorrect_aggressiveness_summary">Milyen buzgón alkalmazza a javítást. Ki: semmi sem módosul csendben, csak érintésként kínálja fel. Óvatos kevesebb javítást alkalmaz automatikusan, Agresszív többet.</string>
-    <string name="d618_verbatim_chip_title">„Úgy, ahogy begépelte“ címke csendes javításnál</string>
+    <string name="d618_verbatim_chip_title">„Úgy, ahogy begépelte“ címke</string>
     <string name="d618_verbatim_chip_summary">A „úgy, ahogy begépelte“ címkét mutatja elsőként, amikor a szót csendben kijavítaná - az érintés megtartja a beírtakat (szóköz kerül hozzá) és megtanítja a szót a billentyűzetnek.</string>
     <string name="d353_autocorrect_aggressiveness_off">Ki</string>
     <string name="d353_autocorrect_aggressiveness_cautious">Óvatos</string>
