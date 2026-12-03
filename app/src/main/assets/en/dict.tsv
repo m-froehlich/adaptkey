@@ -12,7 +12,7 @@ that	183937	NOUN,OTHER
 with	175545	NOUN,PREPOSITION
 on	159632	VERB,PREPOSITION
 from	125499	PREPOSITION
-his	112204	NOUN,OTHER	hi
+his	112204	NOUN,OTHER	he
 are	107856	OTHER
 it	107499	NOUN,OTHER
 an	99176	NOUN,PREPOSITION
@@ -26,8 +26,8 @@ this	76777	NOUN,OTHER
 not	61552	NOUN,OTHER
 have	60958	NOUN,VERB
 also	60843	OTHER
-had	58623	VERB	get
-has	56460	NOUN,VERB	ha
+had	58623	VERB	have
+has	56460	NOUN,VERB	have
 their	55092	OTHER
 its	54582	NOUN,OTHER	it
 one	52833	NOUN,VERB
@@ -156,7 +156,7 @@ series	11501	NOUN,OTHER
 North	11489	OTHER
 international	11478	NOUN,OTHER
 power	11436	NOUN,VERB
-did	11360	VERB	de
+did	11360	VERB	do
 set	11349	NOUN,VERB
 even	11202	NOUN,VERB,ADJECTIVE
 using	11187	NOUN,VERB	use
@@ -332,7 +332,7 @@ every	6447	OTHER
 built	6437	VERB	build
 research	6435	NOUN,VERB
 Sea	6433	OTHER
-came	6421	NOUN,VERB,PREPOSITION	cum
+came	6421	NOUN,VERB,PREPOSITION	come
 does	6418	VERB	do
 France	6416	PROPER_NOUN
 Act	6409	NOUN,OTHER
@@ -739,7 +739,7 @@ sold	3343	VERB	sell
 results	3342	NOUN,VERB	result
 already	3340	OTHER
 Israel	3337	PROPER_NOUN
-come	3331	VERB,PREPOSITION	cum
+come	3331	VERB,PREPOSITION
 front	3325	NOUN,VERB
 AD	3321	NOUN,PROPER_NOUN,OTHER
 oil	3318	NOUN,VERB
@@ -1447,7 +1447,7 @@ politics	1841	NOUN,VERB	politic
 flow	1840	NOUN,VERB
 fell	1837	NOUN,VERB,ADJECTIVE	fall
 attention	1836	NOUN,OTHER
-comes	1836	VERB	cum
+comes	1836	VERB	come
 cycle	1835	NOUN,VERB
 reform	1833	NOUN,VERB
 authors	1829	NOUN,OTHER	author
@@ -1811,7 +1811,7 @@ constitutional	1503	NOUN,OTHER
 voice	1502	NOUN,VERB
 lives	1502	NOUN,VERB	life
 agency	1502	NOUN,OTHER
-coming	1502	NOUN,VERB	cum
+coming	1502	NOUN,VERB	come
 glass	1501	NOUN,VERB
 concluded	1499	VERB	conclude
 fight	1496	NOUN,VERB
@@ -4134,7 +4134,7 @@ tested	586	VERB	test
 pushed	586	VERB	push
 equally	586	OTHER
 fairly	586	OTHER
-SS	586	NOUN,PROPER_NOUN,OTHER	St
+SS	586	NOUN,PROPER_NOUN,OTHER
 calculus	586	NOUN,OTHER
 glucose	586	NOUN,OTHER
 confidence	585	NOUN,OTHER
@@ -4778,7 +4778,7 @@ gift	487	NOUN,VERB
 embassy	487	NOUN,OTHER
 static	487	NOUN,OTHER
 chapters	487	NOUN,VERB	chapter
-feed	487	NOUN,VERB	fee
+feed	487	NOUN,VERB
 lift	487	NOUN,VERB
 filter	487	NOUN,VERB
 abundant	487	OTHER
@@ -6197,7 +6197,7 @@ cloth	348	NOUN,OTHER
 missed	348	OTHER
 fabric	348	NOUN,VERB
 bounded	348	VERB	bind
-fed	348	NOUN,VERB	fee
+fed	348	NOUN,VERB	feed
 Jesuit	348	NOUN,PROPER_NOUN,OTHER
 Latvian	348	NOUN,PROPER_NOUN
 extraction	347	NOUN,OTHER
@@ -7130,7 +7130,7 @@ bold	282	VERB,ADJECTIVE
 commuter	282	NOUN,OTHER
 fun	282	VERB
 unitary	282	NOUN,OTHER
-yes	282	NOUN,VERB	ye
+yes	282	NOUN,VERB
 valve	282	NOUN,VERB
 psychiatric	282	NOUN,OTHER
 appoint	282	VERB
@@ -13277,7 +13277,7 @@ Betty	105	NOUN,PROPER_NOUN,OTHER
 Bo	105	OTHER
 ironically	105	OTHER
 dear	105	NOUN,ADJECTIVE
-dubious	105	ADJECTIVE	automatic
+dubious	105	ADJECTIVE
 groupings	105	NOUN,OTHER	group
 fortresses	105	NOUN,VERB	fortress
 vertebrate	105	NOUN,OTHER
@@ -47237,7 +47237,7 @@ wallpapers	7	NOUN,VERB	wallpaper
 Divi	7	OTHER
 madder	7	NOUN,VERB,ADJECTIVE	mad
 combing	7	NOUN,VERB	comb
-felting	7	NOUN,VERB	feel
+felting	7	NOUN,VERB
 overheat	7	NOUN,VERB
 Odia	7	NOUN,PROPER_NOUN,OTHER
 aches	7	NOUN,VERB	ache
@@ -50249,7 +50249,7 @@ Surinamese	6	NOUN,PROPER_NOUN,OTHER
 RTC	6	NOUN,PROPER_NOUN,OTHER
 VVD	6	PROPER_NOUN
 gymnasia	6	OTHER
-teething	6	NOUN,VERB	tooth
+teething	6	NOUN,VERB
 Sais	6	NOUN,PROPER_NOUN,OTHER
 hydraulically	6	OTHER
 turbocharger	6	NOUN,OTHER
@@ -54212,7 +54212,7 @@ Ajivikas	5	NOUN,PROPER_NOUN,OTHER	Ajivika
 Theravadin	5	NOUN,PROPER_NOUN,OTHER
 tasty	5	NOUN,ADJECTIVE
 rakes	27	NOUN,VERB	rake
-spoked	5	VERB	speak
+spoked	5	VERB
 exalt	5	VERB
 Carolinians	5	NOUN,PROPER_NOUN,OTHER	Carolinian
 DbC	5	OTHER
@@ -60325,7 +60325,7 @@ receivable	4	NOUN,OTHER
 Toilette	4	OTHER
 redhead	4	NOUN,OTHER
 Stary	4	OTHER
-comings	4	NOUN,OTHER	cum
+comings	4	NOUN,OTHER	come
 primatial	4	OTHER
 heavyweights	4	NOUN,OTHER	heavyweight
 Kisan	4	OTHER
@@ -67086,7 +67086,7 @@ bleds	9	NOUN,OTHER	bleed
 bleedings	79	NOUN,OTHER	bleed
 blendings	48	NOUN,OTHER	blend
 blessednesses	4	NOUN,OTHER	blessedness
-blews	18	NOUN,OTHER	blow
+blews	18	NOUN,OTHER
 blights	23	NOUN,VERB	blight
 blindings	11	NOUN,OTHER	blind
 blindnesses	61	NOUN,OTHER	blindness
@@ -67211,7 +67211,7 @@ bottlenoses	18	NOUN,OTHER	bottlenose
 bottlings	15	NOUN,OTHER	bottle
 botulisms	4	NOUN,OTHER	botulism
 boudoirs	2	NOUN,OTHER	boudoir
-boughts	337	NOUN,OTHER	buy
+boughts	337	NOUN,OTHER
 bouillis	9	NOUN,OTHER	bouilli
 bouncings	18	NOUN,OTHER	bounce
 boundednesses	5	NOUN,OTHER	boundedness
@@ -69459,7 +69459,7 @@ drainages	89	NOUN,OTHER	drainage
 drainings	22	NOUN,OTHER	drain
 dramatisations	6	NOUN,OTHER	dramatisation
 dramaturgies	4	NOUN,OTHER	dramaturgy
-dranks	30	NOUN,OTHER	drink
+dranks	30	NOUN,OTHER
 drapes	6	NOUN,VERB	drape
 drapings	2	NOUN,OTHER	drape
 drastics	41	NOUN,OTHER	drastic
@@ -70236,7 +70236,7 @@ featherings	3	NOUN,OTHER	feather
 featherweights	2	NOUN,OTHER	featherweight
 featurings	560	NOUN,OTHER	feature
 fecundities	4	NOUN,OTHER	fecundity
-feds	142	NOUN,VERB	fee
+feds	142	NOUN,VERB	feed
 federalisations	3	NOUN,OTHER	federalisation
 federalisms	34	NOUN,OTHER	federalism
 federalizations	2	NOUN,OTHER	federalization
@@ -70249,7 +70249,7 @@ fellatios	13	NOUN,OTHER	fellatio
 fellings	3	NOUN,OTHER	fall
 felsics	13	NOUN,OTHER	felsic
 felts	640	NOUN,VERB	feel
-feltings	3	NOUN,OTHER	feel
+feltings	3	NOUN,OTHER	felting
 feminines	170	NOUN,OTHER	feminine
 femininities	13	NOUN,OTHER	femininity
 feminizations	2	NOUN,OTHER	feminization
@@ -77804,7 +77804,7 @@ teats	26	NOUN,OTHER	teat
 teatimes	2	NOUN,OTHER	teatime
 technicals	679	NOUN,OTHER	technical
 tediums	2	NOUN,OTHER	tedium
-teethings	2	NOUN,OTHER	tooth
+teethings	2	NOUN,OTHER	teething
 teetotalers	5	NOUN,OTHER	teetotaler
 teffs	2	NOUN,OTHER	teff
 telangiectasias	2	NOUN,OTHER	telangiectasia
@@ -78704,7 +78704,7 @@ usefulnesses	44	NOUN,OTHER	usefulness
 userbases	2	NOUN,OTHER	userbase
 userspaces	2	NOUN,OTHER	userspace
 usherings	15	NOUN,OTHER	usher
-usings	4558	NOUN,OTHER	use
+usings	4558	NOUN,OTHER
 usuals	318	NOUN,OTHER	usual
 usurpations	13	NOUN,OTHER	usurpation
 usurpings	6	NOUN,OTHER	usurp
@@ -79111,7 +79111,7 @@ wizardries	4	NOUN,OTHER	wizardry
 wks	4	NOUN,OTHER	wk
 woads	8	NOUN,VERB	woad
 woks	3	NOUN,VERB	wok
-wokes	11	NOUN,OTHER	wake
+wokes	11	NOUN,OTHER
 womanhoods	6	NOUN,OTHER	womanhood
 womanizers	5	NOUN,OTHER	womanizer
 wombs	22	NOUN,OTHER	womb
@@ -79195,7 +79195,7 @@ yells	10	NOUN,VERB	yell
 yellings	6	NOUN,OTHER	yell
 yellowings	4	NOUN,OTHER	yellow
 yerbas	4	NOUN,OTHER	yerba
-yeses	115	NOUN,VERB	ye
+yeses	115	NOUN,VERB	yes
 yesterdays	20	NOUN,OTHER	yesterday
 yetzers	3	NOUN,OTHER	yetzer
 yews	22	NOUN,OTHER	yew
@@ -81545,8 +81545,8 @@ droguing	6	VERB	drogue
 drogued	6	VERB	drogue
 droned	54	VERB	drone
 drooped	15	VERB	droop
-droving	192	VERB	drive
-droved	192	VERB	drive
+droving	192	VERB
+droved	192	VERB
 drugging	752	VERB	drug
 drunkens	39	VERB	drunken
 drunkening	39	VERB	drunken
@@ -81903,7 +81903,7 @@ feinting	5	VERB	feint
 feinted	5	VERB	feint
 fellowing	592	VERB	fellow
 fellowed	592	VERB	fellow
-felted	761	VERB	feel
+felted	761	VERB
 femming	30	VERB	femme
 femmed	30	VERB	femme
 fends	17	VERB	fend
@@ -82022,8 +82022,8 @@ fledges	2	VERB	fledge
 fleeted	828	VERB	fleet
 fletched	2	VERB	fletch
 flickered	10	VERB	flicker
-fliering	2	VERB	fly
-fliered	2	VERB	fly
+fliering	2	VERB
+fliered	2	VERB
 flighting	1239	VERB	flight
 flighted	1239	VERB	flight
 flimsying	4	VERB	flimsy
@@ -82413,9 +82413,9 @@ grenaded	26	VERB	grenade
 greps	6	VERB	grep
 grepping	6	VERB	grep
 grepped	6	VERB	grep
-grews	940	VERB	grow
-grewing	940	VERB	grow
-grewed	940	VERB	grow
+grews	940	VERB
+grewing	940	VERB
+grewed	940	VERB
 greying	320	VERB	grey
 greyed	320	VERB	grey
 greyscaling	4	VERB	greyscale
@@ -83316,9 +83316,9 @@ liqueured	27	VERB	liqueur
 liquidates	7	VERB	liquidate
 liquoring	55	VERB	liquor
 liquored	55	VERB	liquor
-lits	147	VERB	light
-litting	147	VERB	light
-litted	147	VERB	light
+lits	147	VERB
+litting	147	VERB
+litted	147	VERB
 lithing	4	VERB	lithe
 lithed	4	VERB	lithe
 lithographing	11	VERB	lithograph
@@ -83571,7 +83571,7 @@ metricked	281	VERB	metric
 mezzanining	5	VERB	mezzanine
 mezzanined	5	VERB	mezzanine
 micing	17	VERB	mic
-mices	154	VERB	mouse
+mices	154	VERB
 microing	146	VERB	micro
 microed	146	VERB	micro
 microchipping	7	VERB	microchip
@@ -85296,9 +85296,9 @@ sandboxing	7	VERB	sandbox
 sandboxed	7	VERB	sandbox
 sandpapering	5	VERB	sandpaper
 sandpapered	5	VERB	sandpaper
-sangs	146	VERB	sing
-sanging	146	VERB	sing
-sanged	146	VERB	sing
+sangs	146	VERB
+sanging	146	VERB
+sanged	146	VERB
 sanguining	8	VERB	sanguine
 sanguined	8	VERB	sanguine
 sanitizes	2	VERB	sanitize
@@ -85515,8 +85515,8 @@ shoaled	15	VERB	shoal
 shoeing	64	VERB	shoe
 shoestringing	3	VERB	shoestring
 shoestringed	3	VERB	shoestring
-shooking	28	VERB	shake
-shooked	28	VERB	shake
+shooking	28	VERB
+shooked	28	VERB
 shopped	186	VERB	shop
 shortcutting	10	VERB	shortcut
 shortcutted	10	VERB	shortcut
@@ -85660,8 +85660,8 @@ slendering	38	VERB	slender
 slendered	38	VERB	slender
 sleuthing	5	VERB	sleuth
 sleuthed	5	VERB	sleuth
-slewing	28	VERB	slay
-slewed	28	VERB	slay
+slewing	28	VERB
+slewed	28	VERB
 slicking	16	VERB	slick
 slicked	16	VERB	slick
 slimming	50	VERB	slim
@@ -85858,7 +85858,7 @@ splinting	2	VERB	splint
 splinted	2	VERB	splint
 spoilering	3	VERB	spoiler
 spoilered	3	VERB	spoiler
-spoking	483	VERB	speak
+spoking	483	VERB
 sponging	21	VERB	sponge
 sponged	21	VERB	sponge
 sponsoning	3	VERB	sponson
@@ -86304,8 +86304,8 @@ teaing	282	VERB	tea
 teaed	282	VERB	tea
 teching	192	VERB	tech
 teched	192	VERB	tech
-teeths	218	VERB	tooth
-teethed	218	VERB	tooth
+teeths	218	VERB
+teethed	218	VERB
 telecasting	18	VERB	telecast
 telegramming	49	VERB	telegram
 telegrammed	49	VERB	telegram
@@ -86568,8 +86568,8 @@ triumphing	148	VERB	triumph
 trivializes	3	VERB	trivialize
 trivializing	3	VERB	trivialize
 trivialized	3	VERB	trivialize
-trodding	2	VERB	tread
-trodded	2	VERB	tread
+trodding	2	VERB
+trodded	2	VERB
 trolled	36	VERB	troll
 trolleying	23	VERB	trolley
 trolleyed	23	VERB	trolley
@@ -87064,9 +87064,9 @@ wobbling	7	VERB	wobble
 wobbled	7	VERB	wobble
 woking	3	VERB	wok
 woked	3	VERB	wok
-wokens	4	VERB	wake
-wokening	4	VERB	wake
-wokened	4	VERB	wake
+wokens	4	VERB
+wokening	4	VERB
+wokened	4	VERB
 wolfs	268	VERB	wolf
 wolfing	268	VERB	wolf
 wolfed	268	VERB	wolf
@@ -87128,8 +87128,8 @@ yellowed	565	VERB	yellow
 yens	32	VERB	yen
 yenning	32	VERB	yen
 yenned	32	VERB	yen
-yessing	137	VERB	ye
-yessed	137	VERB	ye
+yessing	137	VERB	yes
+yessed	137	VERB	yes
 yoking	30	VERB	yoke
 yoked	30	VERB	yoke
 yolking	14	VERB	yolk
@@ -88654,8 +88654,8 @@ wittier	3	ADJECTIVE	witty
 wittiest	3	ADJECTIVE	witty
 wobblier	1	ADJECTIVE	wobbly
 wobbliest	1	ADJECTIVE	wobbly
-woker	2	ADJECTIVE	wake
-wokest	2	ADJECTIVE	wake
+woker	2	ADJECTIVE
+wokest	2	ADJECTIVE
 womanlier	1	ADJECTIVE	womanly
 womanliest	1	ADJECTIVE	womanly
 wonderfuller	12	ADJECTIVE	wonderful

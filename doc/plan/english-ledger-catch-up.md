@@ -1,21 +1,32 @@
 # AdaptKey — Plan: English Ledger Catch-Up (en)
 
-**Status: OFFEN — Runde 2 (Q07/en) angelegt, Stand-Commit ohne Buchung (2026-12-03, §619): das
-Intake-Format (`scratchpad/d616_r2_usage_log.md`: getippt / bekommen / erwartet + Kontext, je Fund
-datiert) und der Wegwerf-Diagnose-Harness (`scratchpad/d616_r2_diagnose.py`, nur lesend,
+**Status: OFFEN — Runde 3 (Q03/en) IMPLEMENTED 2026-12-03, Commit ohne Push (§620): Census über
+alle 43.437 Lemma-Links — Mischformat dokumentiert (45.307 × 3 / 43.437 × 4, 0 dangling, 0
+Selbst-Links, 0 Zyklen, 0 Chains) und die M12-Audit-Notiz „en hat kein Lemma-FORMAT (3 Spalten)"
+als ungenau korrigiert; Format-Entscheidung **unlinkiert = eigenes Lemma** (de-Präzedenz, nichts
+umformatiert). Alle 560 Mismatch-Zeilen einzeln gegen die Wiktionary-Rohdaten gerichtet
+(`scratchpad/d616_r3_census.py`): **15 Repairs** (did→do, has→have, had→have, his→he —
+plan-benannt; dazu die Kopfzeilen-Familien came/comes/coming/comings→come, yeses/yessed/
+yessing→yes, fed/feds→feed, feltings→felting, teethings→teething), **42 Unlinks** (6 Kopfzeilen
+mit Fremd-Pointer: feed→fee, come→cum, yes→ye, felting→feel, teething→tooth, dubious→automatic;
+36 Nicht-Wort-Mints aus echten Familien entgiftet) — **0 Drops**, word/freq/POS byte-identisch —
+**504 dokumentierte Keeps** (371 roh-bestätigt, 133 root-konsistent); Apply assert-geprüft
+(88.744 Zeilen konstant, sha256 ac8d18e1...), Gates grün, Suite grün (4.226, 0 Fehler). Ledger
+FIRST: Q03/en `x` → en 31 → **35** — die §619-Konto-Abweichung: Q07/en bleibt bewusst offen auf
+der Nutzungsphase, Basis-Hinweis weiter {Q07} (Q03 ist nicht-core), 35 → 36 mit der Q07-Buchung;
+`BUNDLED_ENGLISH_QUALITY` **35**, `BUNDLED_ENGLISH_CORE_MISSING` hält {Q07} (Pin-Kopien).
+Runde 2 (Q07/en) angelegt, Stand-Commit ohne Buchung (2026-12-03, §619): das Intake-Format
+(`scratchpad/d616_r2_usage_log.md`: getippt / bekommen / erwartet + Kontext, je Fund datiert) und
+der Wegwerf-Diagnose-Harness (`scratchpad/d616_r2_diagnose.py`, nur lesend,
 CorrectionConfidence-Live-Mathematik nachgebaut — Smoke sue→due 62,3x → 0.665, das
 bestätigt-schlecht-Band) stehen; die Nutzungsphase läuft, Funde noch keine — **Q07/en bucht nicht**
-(Guide Q07: eine Buchung pro Sprache, nur mit echten Fixes), en bleibt **31**, Basis-Hinweis weiter
-{Q07}. **Nutzer-Freigabe (2026-12-03): Runde 3 (Q03/en) schließt an diesen Stand-Commit an** —
-bewusste Konto-Abweichung dokumentiert: die Q03-Buchung geht **31 → 35** (statt 32 → 36),
-`BUNDLED_ENGLISH_QUALITY` 35, `BUNDLED_ENGLISH_CORE_MISSING` hält {Q07}, bis die Nutzungsphase Q07
-nachzieht (dann 35 → 36 und der Basis-Hinweis erlischt). Runde 1 (Q18/en) IMPLEMENTED 2026-12-01,
-Commit 4a2e668e ohne Push (§618): 8.518 plain-NOUN-Zeilen / 16 Klassen, 936 KEEP / 7.582 RETAG /
-0 Drops, Q18/en `x` → en 27 → 31, Pin-Kopien `BUNDLED_ENGLISH_QUALITY` 31 /
-`BUNDLED_ENGLISH_CORE_MISSING` {Q07}. **Bewusst geparkt (Nutzer-Vorgabe, alle 5 Runden):
+(Guide Q07: eine Buchung pro Sprache, nur mit echten Fixes). Runde 1 (Q18/en) IMPLEMENTED
+2026-12-01, Commit 4a2e668e ohne Push (§618): 8.518 plain-NOUN-Zeilen / 16 Klassen, 936 KEEP /
+7.582 RETAG / 0 Drops, Q18/en `x` → en 27 → 31. **Bewusst geparkt (Nutzer-Vorgabe, alle 5 Runden):
 version.txt/Reseed-Bump und APK** — nach D-578 erreicht die Asset-Änderung Bestandsinstallationen
-erst mit der Abschluss-Reseed-Runde vor dem nächsten Release. Runden 2–5 laufen als eigene
-abhängige Sessions.**
+erst mit der Abschluss-Reseed-Runde vor dem nächsten Release. Benanntes Residual der Runde 3:
+2.343 Prefix-OK-Links nicht roh-bestätigt (94,5 % sind es) — Material für Runde 4 (Q06)/Mint-Sweep.
+Runden 2, 4 und 5 laufen als eigene abhängige Sessions (4 braucht diese Runde).**
 
 Origin: Nutzer-Anfrage (2026-12-01, Rest-Credits der Woche) — den gebündelten englischen
 Wortschatz anhand des Quality Ledgers auf das deutsche Niveau hieven. Der Nutzer unterscheidet
@@ -217,11 +228,21 @@ Die Punktestände je Runde: 27 → **31** (Q18) → **32** (Q07, Basis-Hinweis e
 
 ### Runde 3 — Q03/en (übertragbar, 4 Punkte)
 
-- [ ] Format-Entscheidung dokumentieren (unlinkiert = eigenes Lemma) + Audit-Notiz „3 Spalten“ korrigieren
-- [ ] Link-Zensus: ~560 Präfix-Mismatch-Zeilen einzeln; kaputte Klasse (`did→de`, `has→ha`,
-  `his→hi`, `had→get`) reparieren, Irregularia kuratiert halten
-- [ ] Collision Rule + Multi-Word-Shape-Checks gegen echte Rohdaten verifizieren
-- [ ] Ledger Q03/en `x` (32 → 36; solange Q07 offen ist: **31 → 35**, §619-Abweichung) + Deployment-Kette
+- [x] Format-Entscheidung dokumentiert (unlinkiert = eigenes Lemma, de-Präzedenz; nichts
+  umformatiert — 45.307 × 3 / 43.437 × 4 gemessen) + Audit-Notiz „3 Spalten" als Mischformat
+  korrigiert (§620)
+- [x] Link-Zensus: alle 560 Präfix-Mismatch-Zeilen einzeln gegen die Wiktionary-Rohdaten gerichtet
+  (`scratchpad/d616_r3_census.py`/.tsv, seed-frei deterministisch, Stichproben im Ausdruck); kaputte
+  Klasse repariert (`did→de`→**do**, `has→ha`→**have**, `his→hi`→**he**, `had→get`→**have** + die
+  Kopfzeilen-Familien cum/ye/fee), Irregularia kuratiert gehalten — Bilanz: **15 R / 42 U / 504 K**
+  (`scratchpad/d616_r3_decisions.tsv`, Validierung PASS), 0 Drops; benanntes Residual: 2.343
+  Prefix-OK-Links nicht roh-bestätigt → Runde 4 (Q06)/Mint-Sweep
+- [x] Collision Rule (es wird keine Zeile geschrieben — nur Spalte 4 von 57 Zeilen; 0 dangling /
+  0 Selbst-Links / 0 Chains nach Apply) + Multi-Word-Shape-Checks (0 Whitespace, 0 Slash; cc:d →
+  cc und WiFi-ing/barista-ing dokumentiert) gegen echte Rohdaten verifiziert
+- [x] Ledger Q03/en `x` (31 → **35**, §619-Abweichung solange Q07 offen) + Deployment-Kette:
+  `BUNDLED_ENGLISH_QUALITY` 35, `BUNDLED_ENGLISH_CORE_MISSING` hält {Q07}; version.txt/Reseed
+  geparkt auf 6; Suite grün (4.226, 0 Fehler); Commit ohne Push
 
 ### Runde 4 — Q06/en (übertragbar, 2 Punkte, braucht Runde 3)
 

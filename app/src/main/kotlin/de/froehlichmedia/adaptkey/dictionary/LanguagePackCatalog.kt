@@ -3843,13 +3843,16 @@ object LanguagePackCatalog {
      * booked Q12, 21 -> 26. D-592: the M12 booking audit retro-booked Q13 - D-513 phase E applied
      * the union-merge removals to the bundled hints asset itself, the D-597 archaeology (driven by
      * catalog-entry comments) had missed it - 26 -> 27. D-616.1: the plain-NOUN purge (Q18, the
-     * plan `english-ledger-catch-up.md` round 1) booked 27 -> 31. Shown on the packs screen's
-     * built-in row next to
+     * plan `english-ledger-catch-up.md` round 1) booked 27 -> 31. D-616.3: the lemma-link repair
+     * (Q03, round 3) booked 31 -> 35 - attached to the round-2 state commit per the user's
+     * explicit clearance (2026-12-03): Q07/en stays deliberately open on the usage phase, so the
+     * score passes 35 on its way to the plan's 36 once the usage round books Q07. Shown on the
+     * packs screen's built-in row next to
      * `de.froehlichmedia.adaptkey.dictionary.DictionaryLoader.BUNDLED_DICTIONARY_VERSION` as
-     * `v6 · Q31` - the user call (2026-11-28 device round) asked for both values on the built-in
+     * `v6 · Q35` - the user call (2026-11-28 device round) asked for both values on the built-in
      * row, not only on installable packs.
      */
-    const val BUNDLED_ENGLISH_QUALITY = 31
+    const val BUNDLED_ENGLISH_QUALITY = 35
     
     /**
      * D-593: the catalog entry for [language], or null when the language has no hosted pack

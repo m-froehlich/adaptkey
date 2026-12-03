@@ -28847,3 +28847,99 @@ open, the plan's chip arithmetic shifts deliberately: the Q03/en booking goes **
 32 -> 36), `BUNDLED_ENGLISH_QUALITY` 35, and `BUNDLED_ENGLISH_CORE_MISSING` keeps {Q07} - the base
 notice stays until the usage round books Q07 and takes the set to empty. Plan status header and
 chips stamped accordingly; the round stays open, push rides the user's own git push.
+
+## §620 - D-616: English Ledger Catch-Up, round 3 - the lemma links land in their real word
+families, Q03/en books, and the M12 audit's "no lemma format" note is corrected
+
+Typist-visible in one line: did, has, had and his now belong to their real families (do, have,
+he) instead of nonsense ones - chip ranking's family share and the Tier-3 family view read
+them under the correct headword instead of "hi", "get" and "de".
+
+Census first (house rule), report-only over all 43,437 lemma links of the bundled asset
+(`scratchpad/d616_r3_census.py`): the asset is the documented **mixed format** - 45,307 rows x
+3 columns (the Wikipedia-corpus base) and 43,437 rows x 4 with a lemma link (the D-422
+Wiktionary merge), 0 dangling, 0 self-links, 0 cycles, **0 chains** (strictly one hop, the
+deepest-root convention the app itself resolves). This corrects the M12 audit's "en has no
+lemma FORMAT (3 columns)" note (`scratchpad/d592_audit_report.md`): en has de's mixed format
+(99,174 x 3 / 84,021 x 4 on the German side), and the format decision is documented, not
+changed - **unlinked = its own lemma** (the de-Präzedenz D-467/D-468); nothing is reformatted
+to 4 columns, and an UNLINK is the targeted inverse (a row loses a wrong pointer and becomes
+its own lemma). 42,877 links share their lemma's first-3 characters; the **560 mismatch rows**
+were judged one by one against the committed extraction files (`dictionaries/en/wiktionary_
+{verbs,nouns,adjectives}.tsv` - the merge links a form to the entry claiming it, so the raw
+tables are the review's ground truth, per Guide Q03's "verified against real raw entries,
+never assumed").
+
+Where the broken class comes from (the raw finding): the extraction carries real kaikki junk
+entries whose "first hit wins" won in the merge-era runs - the verb entry `de` claiming
+did/dein/diz/dyun, `got` claiming had, the nouns `ha`/`hi` claiming has/his as plurals, the
+verb `fee` claiming feed, plus regularization entries whose lemma is itself a form (`grew`,
+`spoke`, `lit`, `sang`, `felt`, `teeth`, `trod`, `drove`, `slew`, `flier`, `woke`, `woken`).
+Today's links are the fossil of those runs; three real headwords still carry the junk entry's
+claim (`feed`->fee, `come`->cum, `yes`->ye).
+
+The Q03/en standard (de-Präzedenz): a form points at the root of the paradigm that owns it -
+homograph collisions resolve to the real English paradigm, never to the junk claimant; the
+target is always an unlinked root (the app resolves exactly one hop). Decision balance
+(`scratchpad/d616_r3_decisions.tsv`, validated: every R target exists and is a root by apply
+time, no self-links, pointer ownership exact, row count unchanged - PASS):
+**15 REPAIRS** - the plan-named class did->do, has->have, had->have, his->he (his is
+plan-named and morphology-verified; pronouns sit outside the extraction's buckets, raw-silent
+- documented as such), plus the real families came/comes/coming/comings->come,
+yeses/yessed/yessing->yes, fed/feds->feed, feltings->felting, teethings->teething;
+**42 UNLINKS** - 6 headwords with foreign pointers (feed, come, yes, felting, teething,
+dubious->automatic) and 36 non-word regularization mints de-polluted from REAL families
+(grewed/grewing/grews out of grow's family, lits/litted/litting out of light's, sangs/
+sanging/sanged out of sing's, shooked/shooking, spoked/spoking, teeths/teethed, wokens/
+wokening/wokened, fliered/fliering, droved/droving, slewed/slewing, blews, mices, dranks,
+wokes, woker/wokest, boughts, trodded/trodding, usings, SS out of the St-abbrev claim) -
+**0 drops** (word/freq/POS byte-identical, D-610 Grundsatz);
+**504 documented KEEPS** - 371 raw-confirmed paradigms (the legitimate irregulars is->be,
+wrote->write, feet->foot, mice->mouse, noed->no, the acronym plurals MPs->MP/OSes->OS/
+Mesdemoiselles->Mademoiselle/Batswana->Motswana ...) and 133 root-consistent
+intermediate-vs-root links (founded->find via found->find, bounds->bind via bound->bind,
+grounds->grind via ground->grind, fellest->fall via fell->fall - the homograph heads found,
+better, best, worst, fell, bound, ground, saw, left, spoke carry their dominant reading as
+the link; changing that would split high-frequency families and build chains). Conscious
+boundary cases documented: the junk-internal de-family (diz/dein/dyun/dizzed) stays - the de
+family is itself junk, no real family polluted; able->can (the can entry's own forms table),
+utmost->utter, cc:d->cc, flier->fly are raw-confirmed quirk keeps.
+
+Collision rule and shape checks (Guide Q03, against real data): the round writes NO row - it
+rewrites/removes column 4 of exactly 57 lines - so the collision rule is satisfied by
+construction (validated: 0 dangling, 0 self-links, 0 chains after apply, row count 88,744
+unchanged); the merge pipeline's own behavior corroborates it (0 self-links, 0 dangling
+across the whole 43,437). Multi-word shape checks: 0 whitespace, 0 slash in word or lemma
+column (the extraction rejects space/apostrophe forms outright); the inventory is one colon
+surface (cc:d->cc, raw-confirmed quirk keep) and two hyphen surfaces (WiFi-ing, barista-ing,
+prefix band - no action). POS-veto census (558 disjoint tag sets, proceedings->proceed class)
+is report-only: the mechanism never merges POS across the lemma pointer.
+
+Apply (`scratchpad/d616_r3_apply.py`, assert-guarded): exactly 57 rows - 15 link rewrites,
+42 pointer removals (including the one prefix-OK-band row `feed` required as the fed/feds
+root), word/freq/POS columns byte-identical, rows 88,744 -> 88,744, post-invariants 0
+dangling / 0 self / 0 chains, sha256 ac8d18e155f95b4c... Conscious limit named: of the
+42,877 prefix-OK links, 40,534 (94.5%) are raw-confirmed and **2,343 are not** - the same
+defect shapes (intermediate-vs-root, mints like timeses/timesing/timesed->time, knowns->know,
+writtens->write, junk claims like hindered->hind) stay OUT of this round (one dictionary round
+at a time), named as the natural material for round 4 (Q06, `lemma_check.py`/`lemma_repair.py`)
+or a later mint sweep; the full contradict list is in `scratchpad/d616_r3_census.tsv`.
+
+Gates: `quality_gate.py --lang en` PASS (0 duplicates, 0 orphaned lemma links, denylist/
+contraction/colloquial floors clean, bigram hygiene clean), confusables 0 silent pairs
+outside the bundled blacklist (lemma-independent - this round changes only pointers),
+veto-victim census 43/70 whitelist words, `build_en_dict.py` BUILD VERIFY PASS (version stamp
+6/en, sha256 ac8d18e155f95b4cb9f9a89ef93f4f5f379bf7eff8c4fe6658092c097e283d17, 88,744 rows).
+Ledger booked FIRST in the commit: Q03/en `x`, en **31 -> 35** - the deliberate account
+deviation cleared with the round-2 state stamp (§619): Q07/en stays open on the usage phase,
+so the base notice keeps {Q07} (Q03 is non-core) and the score passes 35 on its way to the
+plan's 36 once the usage round books Q07. `quality_score.py --check` green; deployment chain
+per the frozen plan: `BUNDLED_ENGLISH_QUALITY` **35**, `BUNDLED_ENGLISH_CORE_MISSING` keeps
+{Q07} (`PackQualityLedgerTest` pins), **no version.txt/reseed bump and no APK** (parked per
+the user's standing round call; the D-578 lesson stands - the asset change reaches existing
+installs only with the concluding reseed round before the next release). Tests:
+PackQualityLedgerTest/DeploymentPinsTest/EnglishDictionaryQualityEvaluationTest focused, then
+the full unit suite green (2,113 per variant, 4,226 total, 0 failures). History §620, Progress
+D-616 round-3 addendum, plan chips stamped. Next: round 2's usage phase feeds Q07 whenever the
+user's findings land (35 -> 36, notice gone), then rounds 4 (Q06, needs this round) and 5
+(Q04) in their own sessions; push rides the user's own git push.
