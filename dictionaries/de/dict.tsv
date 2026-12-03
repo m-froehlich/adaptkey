@@ -5247,6 +5247,7 @@ Experten	400	NOUN
 Indianer	400	NOUN
 Base	400	NOUN
 Marvin	400	NOUN,PROPER_NOUN
+Bosch	400	NOUN,PROPER_NOUN
 kommerzielle	399	OTHER
 Überfall	399	NOUN,VERB
 Individuum	399	NOUN
@@ -97422,7 +97423,6 @@ Brienne	10	NOUN,PROPER_NOUN
 Theodoliten	10	NOUN	Theodolit
 Ostflanke	10	NOUN
 Asper	10	NOUN,PROPER_NOUN
-Bösch	10	NOUN,PROPER_NOUN
 Verwässerung	10	NOUN
 Widerspruchsverfahren	10	NOUN
 Wirtschaftskreislauf	10	NOUN

@@ -669,7 +669,23 @@ object LanguagePackCatalog {
             // PROPER_NOUN identically - the phase-2 curve split, D-611, is the payoff).
             // Q18 booked (de 40 -> 44) - version.txt 62 -> 63, pack rebuilt and byte-verified
             // after unzip, LanguagePackCatalog version 62 -> 63.
-            version = 63,
+            //
+            // D-617 (data part, regression from the dictionary rounds): "Bösch" (10, NOUN,PROPER_NOUN)
+            // out, "Bosch" (400, NOUN,PROPER_NOUN) in - the user's report "tippe ich Bosch, wird das zu
+            // Bösch korrigiert": the surname/company "Bosch" was NOT bundled at all, so the typed token
+            // was unknown and its Umlaut-fold-equal neighbour "Bösch" (D-144's fold: ö == o) won as a
+            // cost-0 candidate - "Bösch" is neither a German word nor the name the user means, and it
+            // leaves the dictionary on the user's explicit call (the D-504 rule that frequency alone
+            // never decides word-vs-name is untouched: this is a user decision, not a frequency call;
+            // the real words Böschung/Böschungen stay). "Bosch" enters at 400 beside "Marvin" (400),
+            // the D-613 convention: an exact bundled match needs no correction at all, and
+            // ln(400)/ln(2000) ~ 0.788 keeps it above MEDIUM's silent floor with buffer. Collision
+            // check: the only Lev-1 neighbours are "Busch" (295) and "Frosch" (51) - o/u is not a
+            // QWERTZ-adjacent pair, and the D-586 confusables scan confirms 0 silent pairs (3,320
+            // reviewed). 183,195 rows in, 183,195 rows out; quality gate PASS (--capitalises-nouns:
+            // bare-NOUN/D-581/D-584/D-586 all clean). version.txt 63 -> 64, pack rebuilt and
+            // byte-verified after unzip, LanguagePackCatalog version 63 -> 64.
+            version = 64,
             quality = 44,
             // D-600: German is the base-notice reference - it has every German-booked core class by
             // definition, so its missing set is always empty (the TSV derivation says the same; the
