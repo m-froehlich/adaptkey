@@ -40,7 +40,7 @@ Q03	4	-	lemma linking + real POS foundation	s320-s321 (de) / D-424 (el) / D-441+
 Q04	5	-	paradigm completion (Wortfamilien)	s322 + adjective round + D-462 (de) / D-424 (el) / D-444 (fr/es) / D-446 D-447 D-448 D-449 / D-450 + D-450-followup (all remaining); pt verbs-only scope books Q16 instead	Q04	x	x	x	x	x	x	-	x	x	x	x	x	x	x	x	x	x	x	x	x	x	-	x	x	x	x	x	x	x	x	x	x
 Q05	2	-	bare-noun capitalisation safety fix (retrofit rounds only)	D-444 (el, en); pipeline packs have the check structurally from initial build (Guide step 4) - nothing to book	Q05	-	-	-	-	-	x	x	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
 Q06	2	-	lemma-column repair (cycles + chain flattening)	D-467 (de) / D-468 (all other packs)	Q06	x	x	x	x	x	x	-	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x
-Q07	1	y	individual data fixes (missing words, frequency calibration)	D-327 D-329 D-330 D-402 D-466 D-469 D-473 D-476 D-480 D-545 (de)	Q07	-	-	-	-	x	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
+Q07	1	y	individual data fixes (missing words, frequency calibration)	D-327 D-329 D-330 D-402 D-466 D-469 D-473 D-476 D-480 D-545 (de)	Q07	-	-	-	-	x	-	n	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
 Q08	3	y	contraction round (apostrophe floors)	D-571 (en) / D-583 (de)	Q08	-	-	-	-	x	-	x	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
 Q09	3	y	markup-artifact sweep + typeability + gate denylist	D-581 (de, en) / blueprint rollout rest = D-592	Q09	-	-	-	-	x	-	x	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
 Q10	3	y	confusables audit (zero silent pairs outside the blacklist)	D-573 (en) / D-586 (de)	Q10	-	-	-	-	x	-	x	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-

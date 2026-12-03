@@ -470,7 +470,14 @@ diagnostic test before touching anything (§481 precedent), check every QWERTY/Q
 neighbour against CorrectionConfidence's live ratio math before setting a frequency, ride the
 50x-70x margin the confirmed-bad cases established. One booking per language for the class - not
 one row per fix; individual fixes accumulate toward a class's documented stage threshold (Q12's
-register floors grew exactly this way).
+register floors grew exactly this way). The class's material exists only where real typing usage
+exists: a language whose users never type it cannot produce findings, and that case books `n` -
+documented 2026-12-03 for the bundled English dictionary (D-616.2's round decision): the user's
+own usage profile (English rarely typed) cannot supply the fixes this section's method requires,
+so the source stays empty by decision rather than by luck of timing. The intake log stays in
+place (scratchpad/d616_r2_usage_log.md, plan `english-ledger-catch-up.md` section 2.2) and an
+`n` may become `x` under the append-only rules the moment real findings land - until then an
+`n` is not "missing", so it neither books weight nor holds a base notice open.
 
 #### Q08 — Contraction round (weight 3)
 Apostrophe contractions as a fixed, documented rank list with floors (D-571's 43 EN rows:

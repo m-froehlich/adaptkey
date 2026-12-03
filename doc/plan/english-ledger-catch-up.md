@@ -1,32 +1,34 @@
 # AdaptKey — Plan: English Ledger Catch-Up (en)
 
-**Status: OFFEN — Runde 3 (Q03/en) IMPLEMENTED 2026-12-03, Commit ohne Push (§620): Census über
-alle 43.437 Lemma-Links — Mischformat dokumentiert (45.307 × 3 / 43.437 × 4, 0 dangling, 0
-Selbst-Links, 0 Zyklen, 0 Chains) und die M12-Audit-Notiz „en hat kein Lemma-FORMAT (3 Spalten)"
-als ungenau korrigiert; Format-Entscheidung **unlinkiert = eigenes Lemma** (de-Präzedenz, nichts
-umformatiert). Alle 560 Mismatch-Zeilen einzeln gegen die Wiktionary-Rohdaten gerichtet
-(`scratchpad/d616_r3_census.py`): **15 Repairs** (did→do, has→have, had→have, his→he —
-plan-benannt; dazu die Kopfzeilen-Familien came/comes/coming/comings→come, yeses/yessed/
-yessing→yes, fed/feds→feed, feltings→felting, teethings→teething), **42 Unlinks** (6 Kopfzeilen
-mit Fremd-Pointer: feed→fee, come→cum, yes→ye, felting→feel, teething→tooth, dubious→automatic;
-36 Nicht-Wort-Mints aus echten Familien entgiftet) — **0 Drops**, word/freq/POS byte-identisch —
-**504 dokumentierte Keeps** (371 roh-bestätigt, 133 root-konsistent); Apply assert-geprüft
-(88.744 Zeilen konstant, sha256 ac8d18e1...), Gates grün, Suite grün (4.226, 0 Fehler). Ledger
-FIRST: Q03/en `x` → en 31 → **35** — die §619-Konto-Abweichung: Q07/en bleibt bewusst offen auf
-der Nutzungsphase, Basis-Hinweis weiter {Q07} (Q03 ist nicht-core), 35 → 36 mit der Q07-Buchung;
-`BUNDLED_ENGLISH_QUALITY` **35**, `BUNDLED_ENGLISH_CORE_MISSING` hält {Q07} (Pin-Kopien).
-Runde 2 (Q07/en) angelegt, Stand-Commit ohne Buchung (2026-12-03, §619): das Intake-Format
-(`scratchpad/d616_r2_usage_log.md`: getippt / bekommen / erwartet + Kontext, je Fund datiert) und
-der Wegwerf-Diagnose-Harness (`scratchpad/d616_r2_diagnose.py`, nur lesend,
-CorrectionConfidence-Live-Mathematik nachgebaut — Smoke sue→due 62,3x → 0.665, das
-bestätigt-schlecht-Band) stehen; die Nutzungsphase läuft, Funde noch keine — **Q07/en bucht nicht**
-(Guide Q07: eine Buchung pro Sprache, nur mit echten Fixes). Runde 1 (Q18/en) IMPLEMENTED
-2026-12-01, Commit 4a2e668e ohne Push (§618): 8.518 plain-NOUN-Zeilen / 16 Klassen, 936 KEEP /
-7.582 RETAG / 0 Drops, Q18/en `x` → en 27 → 31. **Bewusst geparkt (Nutzer-Vorgabe, alle 5 Runden):
-version.txt/Reseed-Bump und APK** — nach D-578 erreicht die Asset-Änderung Bestandsinstallationen
-erst mit der Abschluss-Reseed-Runde vor dem nächsten Release. Benanntes Residual der Runde 3:
-2.343 Prefix-OK-Links nicht roh-bestätigt (94,5 % sind es) — Material für Runde 4 (Q06)/Mint-Sweep.
-Runden 2, 4 und 5 laufen als eigene abhängige Sessions (4 braucht diese Runde).**
+**Status: OFFEN — Runde 2 (Q07/en) geschlossen durch dokumentierte Nutzer-Entscheidung
+(2026-12-03, §621): das EN-Paket wird nur selten genutzt, die Nutzungsphase kann die
+individuellen Funde der Klasse (fehlende Wörter, Frequenz-Kollisionen, confirmed-noise) nie
+liefern — Q07/en wird **`n` statt `x`** gebucht (regelkonform: das Ledger erlaubt `-` → `n`
+als dokumentierte Entscheidung; Präzedenz Q17/en = `n`; ein `x` ohne echte Funde kam nie in
+Frage, Guide Q07). Der **Basis-Hinweis erlischt** (`BUNDLED_ENGLISH_CORE_MISSING` → leer,
+Pin-Kopien), en bleibt **35** (ein `n` bucht nichts), Plan-Deckel bis auf Weiteres **42:44**
+statt 43:44; das Intake-Log bleibt liegen, `n` → `x` bleibt unter den Append-only-Regeln
+offen für künftige Funde. Runde 3 (Q03/en) IMPLEMENTED 2026-12-03, Commit ohne Push (§620):
+Census über alle 43.437 Lemma-Links — Mischformat dokumentiert (45.307 × 3 / 43.437 × 4, 0
+dangling, 0 Selbst-Links, 0 Zyklen, 0 Chains) und die M12-Audit-Notiz „en hat kein
+Lemma-FORMAT (3 Spalten)" als ungenau korrigiert; Format-Entscheidung **unlinkiert = eigenes
+Lemma** (de-Präzedenz, nichts umformatiert). Alle 560 Mismatch-Zeilen einzeln gegen die
+Wiktionary-Rohdaten gerichtet (`scratchpad/d616_r3_census.py`): **15 Repairs** (did→do,
+has→have, had→have, his→he — plan-benannt; dazu die Kopfzeilen-Familien
+came/comes/coming/comings→come, yeses/yessed/yessing→yes, fed/feds→feed, feltings→felting,
+teethings→teething), **42 Unlinks** (6 Kopfzeilen mit Fremd-Pointer: feed→fee, come→cum,
+yes→ye, felting→feel, teething→tooth, dubious→automatic; 36 Nicht-Wort-Mints aus echten
+Familien entgiftet) — **0 Drops**, word/freq/POS byte-identisch — **504 dokumentierte
+Keeps** (371 roh-bestätigt, 133 root-konsistent); Apply assert-geprüft (88.744 Zeilen
+konstant, sha256 ac8d18e1...), Gates grün, Suite grün (4.226, 0 Fehler). Ledger FIRST:
+Q03/en `x` → en 31 → **35**; `BUNDLED_ENGLISH_QUALITY` **35** (Pin-Kopien). Runde 1 (Q18/en)
+IMPLEMENTED 2026-12-01, Commit 4a2e668e ohne Push (§618): 8.518 plain-NOUN-Zeilen / 16
+Klassen, 936 KEEP / 7.582 RETAG / 0 Drops, Q18/en `x` → en 27 → 31. **Bewusst geparkt
+(Nutzer-Vorgabe, alle 5 Runden): version.txt/Reseed-Bump und APK** — nach D-578 erreicht die
+Asset-Änderung Bestandsinstallationen erst mit der Abschluss-Reseed-Runde vor dem nächsten
+Release. Benanntes Residual der Runde 3: 2.343 Prefix-OK-Links nicht roh-bestätigt (94,5 %
+sind es) — Material für Runde 4 (Q06)/Mint-Sweep. Runden 4 und 5 laufen als eigene
+abhängige Sessions (4 braucht Runde 3).**
 
 Origin: Nutzer-Anfrage (2026-12-01, Rest-Credits der Woche) — den gebündelten englischen
 Wortschatz anhand des Quality Ledgers auf das deutsche Niveau hieven. Der Nutzer unterscheidet
@@ -218,13 +220,18 @@ Die Punktestände je Runde: 27 → **31** (Q18) → **32** (Q07, Basis-Hinweis e
   (Abschluss-Reseed-Runde vor dem nächsten Release, D-578-Lektion im Kopf behalten)
 - [x] Docs: History §618, Progress D-616, Plan-Header-Stempel
 
-### Runde 2 — Q07/en (individuell, core, 1 Punkt) — **der Basis-Ausstieg**
+### Runde 2 — Q07/en (individuell, core, 1 Punkt) — **der Basis-Ausstieg, per Nutzer-Entscheidung als `n` geschlossen (§621)**
 
 - [x] Intake-Format anlegen (getippt / bekommen / erwartet + Kontext) — `scratchpad/d616_r2_usage_log.md`
-- [ ] Nutzungsphase: intensive EN-Benutzung, jedes Alltags-Stolpern ins Log — läuft (Stand 2026-12-03: Funde noch keine)
-- [ ] Triage-Runde: jeder Fix mit Diagnosetest + Nachbarmarge-Check (Guide Q07) — Werkzeug steht: `scratchpad/d616_r2_diagnose.py`
-- [ ] Ledger Q07/en `x` (31 → 32) + Deployment-Kette — **`BUNDLED_ENGLISH_CORE_MISSING` → leer,
-  Basis-Hinweis erlischt (Minimum-Ziel erreicht)**
+- [x] Nutzungsphase: intensive EN-Benutzung, jedes Alltags-Stolpern ins Log — **durch
+  Nutzer-Entscheidung 2026-12-03 beendet: EN wird nur selten genutzt, die Nutzungsphase kann die
+  individuellen Funde nie liefern**
+- [x] Triage-Runde: jeder Fix mit Diagnosetest + Nachbarmarge-Check (Guide Q07) — Werkzeug stand
+  bereit (`scratchpad/d616_r2_diagnose.py`); ohne Funde keine Triage-Objekte
+- [x] Ledger Q07/en **`n` statt `x`** (Fall in der Klassen-Sektion Guide Q07 dokumentiert, §621) +
+  Deployment-Kette — **`BUNDLED_ENGLISH_CORE_MISSING` → leer, Basis-Hinweis erlischt
+  (Minimum-Ziel per Entscheidung erreicht)**; en bleibt 35, `n` → `x` offen für künftige Funde
+  (Intake-Log bleibt liegen); Deckel bis auf Weiteres 42:44 statt 43:44 (dokumentiert, akzeptiert)
 
 ### Runde 3 — Q03/en (übertragbar, 4 Punkte)
 

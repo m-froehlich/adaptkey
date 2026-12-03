@@ -28943,3 +28943,40 @@ the full unit suite green (2,113 per variant, 4,226 total, 0 failures). History 
 D-616 round-3 addendum, plan chips stamped. Next: round 2's usage phase feeds Q07 whenever the
 user's findings land (35 -> 36, notice gone), then rounds 4 (Q06, needs this round) and 5
 (Q04) in their own sessions; push rides the user's own git push.
+
+## §621 - D-616: English Ledger Catch-Up, round 2 closed by a documented decision - Q07/en
+books `n`, the base notice goes dark, and the plan's minimum goal lands by decision, not fixes
+
+Typist-visible in one line: the built-in English row loses its base-quality label - every core
+class the German reference has is now either booked or documented not-applicable for English.
+
+The round's own premise was the honest blocker: Q07 (individual data fixes) materializes only
+from real typing usage - missing words, frequency collisions healed under the neighbour-margin
+check, confirmed-noise removals (Guide Q07's method, the D-330/D-473/D-480/D-545/D-466
+precedents) - and the user's statement of 2026-12-03 (English is only rarely typed, so no
+fine-grained findings can be contributed) means that source stays empty permanently, not just
+for now. The ledger's own rules resolve exactly this shape: a `-` may become `n`, a documented
+decision; an `n` is not "missing"; and `n` -> `x` stays open under the append-only rules the
+moment real findings land. Booking `x` without findings was never on the table - Guide Q07's
+own rule (no findings, no booking) stood since the round-2 state stamp (§619).
+
+The decision (user-confirmed 2026-12-03 through the round's question tool, the surfaced-not-
+guessed discipline): **Q07/en `-` -> `n`**. Documentation per the ledger's own convention -
+the case lives in the class's own procedure section: Guide Q07 now states that a language
+whose users never type it cannot produce findings and books `n`, with the intake log
+(`scratchpad/d616_r2_usage_log.md`) kept in place and `n` -> `x` open. Ledger booked FIRST in
+the commit, `quality_score.py --check` green: **en stays 35** (an `n` books nothing), and
+en's base-notice set derives **empty** - the plan's minimum goal from §618's column read (the
+base-notice exit) lands by decision instead of fixes, recorded as exactly that. Deployment
+chain per the frozen plan: `BUNDLED_ENGLISH_CORE_MISSING` {Q07} -> **empty** (the built-in
+row's dezent base label goes away, like the German reference row's), `BUNDLED_ENGLISH_QUALITY`
+stays **35** (its comment documents the `n` alongside Q17's), `PackQualityLedgerTest` pins,
+**no version.txt/reseed bump and no APK** (parked per the standing round call, D-578 lesson).
+Account consequences named in the decision and accepted: while Q07 stays `n`, the plan's
+closing arithmetic is **42:44** instead of 43:44 (Q05/en's +2 offsets Q17/en's `n` at -3 only
+to within 2); a later `n` -> `x` fix round returns the planned 43:44. Tests:
+PackQualityLedgerTest/DeploymentPinsTest/EnglishDictionaryQualityEvaluationTest focused, then
+the full unit suite green (2,113 per variant, 4,226 total, 0 failures). History §621, Progress
+D-616 round-2 close-out, plan status header + round-2 chips stamped as resolved-by-decision.
+Rounds 4 (Q06) and 5 (Q04) are unaffected - round 3 was their only dependency; push rides the
+user's own git push.

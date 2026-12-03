@@ -82,17 +82,20 @@ object LanguagePackCatalog {
      * D-600: the bundled English dictionary's [Entry.coreMissing] analogue - English has no [Entry]
      * (never hosted, never installable), so its base-notice state lives in this constant, pinned by
      * `PackQualityLedgerTest` to exactly the ledger's `en`-column derivation like
-     * [BUNDLED_ENGLISH_QUALITY] is for the score. Today: English has the Q01/Q02/Q08/Q09/Q10/Q11/Q12/Q14/Q18
-     * core classes (its own EN-cycle rounds, D-571's contractions, D-584's bigram hygiene, D-591's
-     * colloquial register floors, D-616.1's plain-NOUN purge) but not the Q07 individual-fixes round German has
-     * had repeatedly (D-327/D-329/D-330/D-402/D-466/D-469/D-473/D-476/D-480/D-545). Q17 (the verb-tail purge,
-     * D-589) is booked "n" for English - the bundled EN has no minted verb-form tail (the
-     * D-568..D-576 rounds pruned that class; its freq-1 remainder is 654 rows, 649 of them
-     * ADJECTIVE), so it does not widen this set. Never rendered as a fresh-install toast
-     * (English is never installed), but shown as the built-in row's dezent base label, exactly
-     * like every pack row's.
+     * [BUNDLED_ENGLISH_QUALITY] is for the score. Today empty: English books every core class the
+     * German reference has - Q01/Q02/Q08/Q09/Q10/Q11/Q12/Q14/Q18 (its own EN-cycle rounds, D-571's
+     * contractions, D-584's bigram hygiene, D-591's colloquial register floors, D-616.1's plain-NOUN
+     * purge) and, since D-616.2's round decision (2026-12-03), Q07 as a documented "n": the
+     * individual-fixes round's material comes only from real typing usage, the user's usage profile
+     * (English rarely typed) cannot supply findings, and the append-only rules leave an `n` ->
+     * `x` open the moment real findings land (the intake log stays in place). Q17 (the verb-tail
+     * purge, D-589) is booked "n" for English the same way - the bundled EN has no minted verb-form
+     * tail (the D-568..D-576 rounds pruned that class; its freq-1 remainder is 654 rows, 649 of them
+     * ADJECTIVE). An `n` is not "missing", so it neither books weight nor holds this set open.
+     * Never rendered as a fresh-install toast (English is never installed), but shown as the
+     * built-in row's dezent base label - empty here, exactly like the German reference row's.
      */
-    val BUNDLED_ENGLISH_CORE_MISSING: Set<String> = setOf("Q07")
+    val BUNDLED_ENGLISH_CORE_MISSING: Set<String> = emptySet()
     
     /** All available language packs, in display order. */
     val ENTRIES: List<Entry> = listOf(
