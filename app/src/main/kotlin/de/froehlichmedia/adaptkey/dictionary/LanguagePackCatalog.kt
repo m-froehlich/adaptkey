@@ -3847,15 +3847,18 @@ object LanguagePackCatalog {
      * the union-merge removals to the bundled hints asset itself, the D-597 archaeology (driven by
      * catalog-entry comments) had missed it - 26 -> 27. D-616.1: the plain-NOUN purge (Q18, the
      * plan `english-ledger-catch-up.md` round 1) booked 27 -> 31. D-616.3: the lemma-link repair
-     * (Q03, round 3) booked 31 -> 35 - attached to the round-2 state commit per the user's
-     * explicit clearance (2026-12-03): Q07/en stays deliberately open on the usage phase, so the
-     * score passes 35 on its way to the plan's 36 once the usage round books Q07. Shown on the
+     * (Q03, round 3) booked 31 -> 35. D-616.4: the lemma-column structural repair (Q06, round 4)
+     * booked 35 -> 37 - the class's procedure (lemma_check.py/lemma_repair.py over the whole
+     * column) verified a no-op (0 self-links/0 cycles/0 chains, repair dry run 0 changes: D-468
+     * had already flattened the bundled EN's chains in September, and round 3 introduced no
+     * structural defects), booked per the ledger's own procedure-counts rule. (The plan's stale
+     * "36 -> 38" arithmetic predates D-616.2's n-decision, which books nothing.) Shown on the
      * packs screen's built-in row next to
      * `de.froehlichmedia.adaptkey.dictionary.DictionaryLoader.BUNDLED_DICTIONARY_VERSION` as
-     * `v6 · Q35` - the user call (2026-11-28 device round) asked for both values on the built-in
+     * `v6 · Q37` - the user call (2026-11-28 device round) asked for both values on the built-in
      * row, not only on installable packs.
      */
-    const val BUNDLED_ENGLISH_QUALITY = 35
+    const val BUNDLED_ENGLISH_QUALITY = 37
     
     /**
      * D-593: the catalog entry for [language], or null when the language has no hosted pack

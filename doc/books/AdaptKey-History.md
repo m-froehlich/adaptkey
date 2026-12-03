@@ -28980,3 +28980,63 @@ the full unit suite green (2,113 per variant, 4,226 total, 0 failures). History 
 D-616 round-2 close-out, plan status header + round-2 chips stamped as resolved-by-decision.
 Rounds 4 (Q06) and 5 (Q04) are unaffected - round 3 was their only dependency; push rides the
 user's own git push.
+
+## §622 - D-616: English Ledger Catch-Up, round 4 - the lemma-column structural repair books
+Q06/en as a verified no-op: the whole-column procedure ran, and the column was already flat
+
+Typist-visible in one line: none - the asset is byte-identical (round 3's sha256 record stands
+unchanged); the built-in row's score moves to `v6 · Q37`.
+
+Round 4's scope is the plan's own definition (Q06, weight 2, non-core, dependency round 3 -
+met at 66df8d14): `dictionaries/lemma_check.py`/`lemma_repair.py` over the entire column -
+flatten chains onto their deepest root, resolve cycles (direction by real attestation, else
+documented drop-to-fail-open, the D-468 precedent), word/frequency/POS columns byte-identical.
+The census and the repair dry run over all 88,744 rows / **43,395 links** (43,437 minus round
+3's 42 unlinks - the difference is exactly round 3's own accounting): **0 self-links, 0
+cycles, 0 chains, LEMMA CHECK PASS; repair dry run 0 changes** - there is no apply content.
+The flat state is derived, not assumed: (1) **D-468 (§484) already flattened the bundled EN**
+on 2026-09-17 as one of its 31 packs - "2,496 rows changed, 0 cycles - chains only" - and (2)
+nothing since could re-introduce a structural defect: no new link was ever written after
+D-468 (round 1 kept the lemma column deliberately out of its shields; round 3 only
+rewrote/removed column 4 of 57 rows), and the pre-round-3 column itself measures 0/0/0 at
+43,437 links, proving round 3's 57 link edits landed on flat roots.
+
+The booking rests on the ledger's own rule 4 ("the procedure counts, not the yield"): the
+class's procedure - check plus repair over the entire current column, including round 3's 57
+rewritten link cells, with the 0/0/0 invariants and the byte-identity requirement - is
+executed fresh and confirmed; the zero yield lives in the class's documentation, not in the
+cell. **Q06/en `-` -> `x`, en 35 -> 37** (the plan's stale "36 -> 38" chip arithmetic predates
+D-616.2's `n`-decision, which books nothing - surfaced to the user through the round's
+question tool and confirmed for the corrected path), `BUNDLED_ENGLISH_QUALITY` 35 -> **37**
+in the same commit (its comment records the no-op), `BUNDLED_ENGLISH_CORE_MISSING` stays
+**empty** (Q06 is non-core; the en derivation has been empty since §621), `PackQualityLedgerTest`
+pins.
+
+Byte-identity proven, not asserted: the repair writes nothing, the asset's sha256
+ac8d18e155f95b4cb9f9a89ef93f4f5f379bf7eff8c4fe6658092c097e283d17 (round 3's BUILD VERIFY
+record) reproduces exactly, `git diff` on `app/src/main/assets/en/dict.tsv` is empty, and the
+evaluation test's Vorher = Nachher expectation is trivially satisfied.
+
+The census's two screening bands, documented rather than silently dropped: the `--suspects`
+subscan finds **10 hits**, all morphologically real paradigms with frequency asymmetry
+(according<-accord, data<-datum, species<-specie, ground<-grind, parties<-partie,
+politics<-politic, headquarters<-headquarter, entitled<-entitle, clothing<-clothe,
+situated<-situate) - documented keeps: the suspects band is out of Q06's scope per D-468's own
+rejection (a frequency tie-break would silently reintroduce the suppletive-paradigm judgment
+call under another name), and a link change for any of them would be Q07-class individual work
+(Q07/en = `n`). Round 3's named residual is addressed and stays open: the 2,343 prefix-OK
+links without raw confirmation are no structural defect (lemma_check passes over exactly
+them); they are link-quality material (Q03-class mint/intermediate shapes, full list in
+`scratchpad/d616_r3_census.tsv`) for a later mint round - not booked, not forgotten.
+
+Gates identical to the pre-round measurements: `quality_gate.py --lang en` PASS, confusables
+7 AUTO-APPLY pairs (the ij/iz/ae/iy/ne junk two-letter rows) all inside
+`EnglishRules.bundledConfusablesBlacklist()` - 0 silent pairs outside the curated blacklist,
+`build_en_dict.py` BUILD VERIFY PASS (sha256 above), `quality_score.py --check` green. Ledger
+booked FIRST in the commit. Per the user's standing round call: **no version.txt/reseed bump
+and no APK** (parked, D-578 lesson). Tests: PackQualityLedgerTest/DeploymentPinsTest/
+EnglishDictionaryQualityEvaluationTest focused, then the full unit suite green (2,113 per
+variant, 4,226 total, 0 failures). History §622, Progress D-616 round-4 addendum, plan status
+header + round-4 chips stamped (with the corrected 35 -> 37 arithmetic). Review list
+`scratchpad/d616_r4_review_list.md`; commit without push; push rides the user's own git push.
+Round 5 (Q04/en, paradigm completion) remains as the plan's last round.

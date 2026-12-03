@@ -1,6 +1,22 @@
 # AdaptKey — Plan: English Ledger Catch-Up (en)
 
-**Status: OFFEN — Runde 2 (Q07/en) geschlossen durch dokumentierte Nutzer-Entscheidung
+**Status: OFFEN — Runde 4 (Q06/en) IMPLEMENTED 2026-12-03, Commit ohne Push (§622): die
+Lemma-Spalten-Reparatur ist ein **verifizierter No-Op** — lemma_check.py/lemma_repair.py über
+die gesamte Spalte (88.744 Zeilen / **43.395 Links** = 43.437 minus Runde 3s 42 Unlinks):
+0 Selbst-Links, 0 Zyklen, 0 Chains, Repair-Dry-Run 0 Änderungen. Herleitung des flachen
+Zustands: D-468 (Lemma-Reparatur: 31 Pakete, §484) hat en 2026-09-17 bereits geflattet
+(„2.496 rows changed, 0 cycles — chains only"); kein neuer Link seit D-468, und der Vor-R3-
+Bestand misst ebenfalls 0/0/0 — Runde 3s 57 Link-Edits landeten auf flachen Roots. Buchung
+nach Guide-7c-Regel 4 (das Verfahren zählt, nicht die Ernte): Q06/en `x` → en 35 → **37**
+(die Chip-Arithmetik „36 → 38" war vor Runde 2s `n`-Entscheidung geschrieben — ein `n` bucht
+nichts); `BUNDLED_ENGLISH_QUALITY` **37** im selben Commit (Pin-Kopie),
+`BUNDLED_ENGLISH_CORE_MISSING` bleibt leer (Q06 non-core). word/freq/POS byte-identisch
+durch Nicht-Schreiben: sha256 ac8d18e1... exakt reproduziert, git diff am Asset leer.
+Suspects-Band (10 Treffer) als dokumentierte Keeps; Runde-3-Residual (2.343 Prefix-OK-Links
+nicht roh-bestätigt) adressiert und **offen benannt** für eine spätere Mint-Runde. Gates
+grün (quality_gate, Confusables 0 außerhalb der Blacklist, build_en_dict VERIFY, Evaluation
+Vorher = Nachher trivial), Suite grün (4.226, 0 Fehler); Review-Liste
+`scratchpad/d616_r4_review_list.md`, Nutzer-Go 2026-12-03. Runde 2 (Q07/en) geschlossen durch dokumentierte Nutzer-Entscheidung
 (2026-12-03, §621): das EN-Paket wird nur selten genutzt, die Nutzungsphase kann die
 individuellen Funde der Klasse (fehlende Wörter, Frequenz-Kollisionen, confirmed-noise) nie
 liefern — Q07/en wird **`n` statt `x`** gebucht (regelkonform: das Ledger erlaubt `-` → `n`
@@ -253,8 +269,13 @@ Die Punktestände je Runde: 27 → **31** (Q18) → **32** (Q07, Basis-Hinweis e
 
 ### Runde 4 — Q06/en (übertragbar, 2 Punkte, braucht Runde 3)
 
-- [ ] `lemma_check.py`/`lemma_repair.py`: Ketten flattening, Zyklen auflösen, andere Spalten byte-identisch
-- [ ] Ledger Q06/en `x` (36 → 38) + Deployment-Kette
+- [x] `lemma_check.py`/`lemma_repair.py`: Ketten flattening, Zyklen auflösen, andere Spalten byte-identisch
+  — verifizierter No-Op (§622): 0 Selbst-Links / 0 Zyklen / 0 Chains über alle 43.395 Links, Repair-Dry-Run
+  0 Änderungen; D-468 hat en 2026-09-17 bereits geflattet (2.496 Zeilen, 0 Zyklen — chains only), Runde 3
+  keine strukturellen Defekte (Vor-R3 ebenfalls 0/0/0); Asset byte-identisch (sha256 ac8d18e1... reproduziert)
+- [x] Ledger Q06/en `x` (35 → **37** — korrigiert gegen den vor Runde 2 geschriebenen Chip „36 → 38": Q07/en
+  wurde als `n` gebucht, ein `n` bucht nichts) + Deployment-Kette: `BUNDLED_ENGLISH_QUALITY` 37,
+  `BUNDLED_ENGLISH_CORE_MISSING` bleibt leer (Q06 non-core), quality_score --check grün, Pin-Tests grün
 
 ### Runde 5 — Q04/en (übertragbar, 5 Punkte, braucht Runde 3)
 
