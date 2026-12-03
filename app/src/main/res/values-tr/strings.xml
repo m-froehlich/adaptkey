@@ -142,6 +142,8 @@
     <string name="d352_auto_split_mode_off">Kapalı</string>
     <string name="d353_autocorrect_aggressiveness_title">Otomatik düzeltme</string>
     <string name="d353_autocorrect_aggressiveness_summary">Bir düzeltmenin ne kadar hevesle uygulanacağı. Kapalı: hiçbir şey sessizce değiştirilmez, yalnızca dokunuşla sunulur. İhtiyatlı daha az düzeltmeyi otomatik uygular, Agresif daha fazlasını.</string>
+    <string name="d618_verbatim_chip_title">„Yazıldığı gibi“ çipi sessiz düzeltmede</string>
+    <string name="d618_verbatim_chip_summary">Kelime sessizce düzeltilecekse „yazıldığı gibi“ çipini önce gösterir - dokunmak yazdığınızı korur (boşluk eklenir) ve kelimeyi klavyeye öğretir.</string>
     <string name="d353_autocorrect_aggressiveness_off">Kapalı</string>
     <string name="d353_autocorrect_aggressiveness_cautious">İhtiyatlı</string>
     <string name="d353_autocorrect_aggressiveness_medium">Orta</string>

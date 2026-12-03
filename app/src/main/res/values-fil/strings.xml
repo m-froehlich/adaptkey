@@ -142,6 +142,8 @@
     <string name="d352_auto_split_mode_off">Naka-off</string>
     <string name="d353_autocorrect_aggressiveness_title">Autocorrect</string>
     <string name="d353_autocorrect_aggressiveness_summary">Kung gaano kasabik inilalapat ang pagwawasto. Naka-off: walang binabago nang tahimik, iniaalok lang bilang tap. Maingat ay mas kaunting pagwawasto ang awtomatikong inilalapat, Agresibo ay mas marami.</string>
+    <string name="d618_verbatim_chip_title">Chip na „para sa na-type“ sa tahimik na pagwawasto</string>
+    <string name="d618_verbatim_chip_summary">Ipinapakita ang chip na „para sa na-type“ muna kapag tahimik na itatama ang salita - ang pag-tap ay nagpapanatili sa iyong input (may idaragdag na espasyo) at itinuturo ang salita sa keyboard.</string>
     <string name="d353_autocorrect_aggressiveness_off">Naka-off</string>
     <string name="d353_autocorrect_aggressiveness_cautious">Maingat</string>
     <string name="d353_autocorrect_aggressiveness_medium">Katamtaman</string>

@@ -151,6 +151,8 @@
     <string name="d352_auto_split_mode_off">Aus</string>
     <string name="d353_autocorrect_aggressiveness_title">Autokorrektur</string>
     <string name="d353_autocorrect_aggressiveness_summary">Wie bereitwillig eine Korrektur angewendet wird. Aus: nichts wird still verändert, nur als Vorschlag angeboten. Vorsichtig wendet weniger automatisch an, Aggressiv mehr.</string>
+    <string name="d618_verbatim_chip_title">„Wie getippt“-Vorschlag bei stiller Korrektur</string>
+    <string name="d618_verbatim_chip_summary">Zeigt den „wie getippt“-Vorschlag als erstes, wenn das Wort still korrigiert werden soll - Antippen behält deine Eingabe (ein Leerzeichen wird angefügt) und lernt das Wort.</string>
     <string name="d353_autocorrect_aggressiveness_off">Aus</string>
     <string name="d353_autocorrect_aggressiveness_cautious">Vorsichtig</string>
     <string name="d353_autocorrect_aggressiveness_medium">Mittel</string>

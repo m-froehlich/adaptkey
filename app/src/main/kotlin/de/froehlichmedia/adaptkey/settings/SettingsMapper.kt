@@ -33,6 +33,7 @@ data class RawSettings(
     val reSortDelayMs: Long = SuggestionConfig().reSortDelayMs,
     val highlightEnabled: Boolean = SuggestionConfig().highlightEnabled,
     val highlightColor: Int = SuggestionConfig.DEFAULT_HIGHLIGHT_COLOR,
+    val showVerbatimChip: Boolean = SuggestionConfig().showVerbatimChip,
     val showNumberRow: Boolean = true,
     val letterHints: Map<Char, String> = KeyboardLayout.DEFAULT_LETTER_HINTS,
     val abbreviations: Set<String> = Abbreviations.GERMAN,
@@ -224,7 +225,8 @@ object SettingsMapper {
             maxSuggestions = raw.maxSuggestions.coerceIn(MIN_MAX_SUGGESTIONS, MAX_MAX_SUGGESTIONS),
             reSortDelayMs = raw.reSortDelayMs.coerceIn(MIN_RESORT_DELAY_MS, MAX_RESORT_DELAY_MS),
             highlightEnabled = raw.highlightEnabled,
-            highlightColor = raw.highlightColor
+            highlightColor = raw.highlightColor,
+            showVerbatimChip = raw.showVerbatimChip
         )
     }
     

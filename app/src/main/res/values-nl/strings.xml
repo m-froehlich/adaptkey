@@ -142,6 +142,8 @@
     <string name="d352_auto_split_mode_off">Uit</string>
     <string name="d353_autocorrect_aggressiveness_title">Autocorrectie</string>
     <string name="d353_autocorrect_aggressiveness_summary">Hoe gretig een correctie wordt toegepast. Uit: er wordt nooit iets stilletjes gewijzigd, alleen als tik aangeboden. Voorzichtig past minder correcties automatisch toe, Agressief meer.</string>
+    <string name="d618_verbatim_chip_title">Chip „zoals getypt“ bij stille correctie</string>
+    <string name="d618_verbatim_chip_summary">Toont de chip „zoals getypt“ eerst wanneer het woord stilletjes gecorrigeerd zou worden - tikken behoudt uw invoer (er wordt een spatie toegevoegd) en leert het woord aan het toetsenbord.</string>
     <string name="d353_autocorrect_aggressiveness_off">Uit</string>
     <string name="d353_autocorrect_aggressiveness_cautious">Voorzichtig</string>
     <string name="d353_autocorrect_aggressiveness_medium">Gemiddeld</string>

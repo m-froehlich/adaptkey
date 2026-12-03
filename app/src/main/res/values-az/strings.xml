@@ -142,6 +142,8 @@
     <string name="d352_auto_split_mode_off">Söndürülüb</string>
     <string name="d353_autocorrect_aggressiveness_title">Avtomatik düzəliş</string>
     <string name="d353_autocorrect_aggressiveness_summary">Düzəlişlərin nə qədər həvəslə tətbiq olunduğu. Söndürülüb: heç nə səssizcə dəyişdirilmir, yalnız toxunuş kimi təklif olunur. Ehtiyatlı avtomatik olaraq daha az düzəliş tətbiq edir, Aqressiv daha çox.</string>
+    <string name="d618_verbatim_chip_title">„Yazıldığı kimi“ çipi sessiz düzəlişdə</string>
+    <string name="d618_verbatim_chip_summary">Söz sessizcə düzəldiləcəkdisə „yazıldığı kimi“ çipini birinci göstərir - toxunmaq yazdığınızı saxlayır (boşluq əlavə olunur) və sözü klaviaturaya öyrədir.</string>
     <string name="d353_autocorrect_aggressiveness_off">Söndürülüb</string>
     <string name="d353_autocorrect_aggressiveness_cautious">Ehtiyatlı</string>
     <string name="d353_autocorrect_aggressiveness_medium">Orta</string>

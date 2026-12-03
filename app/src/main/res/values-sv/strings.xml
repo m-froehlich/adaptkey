@@ -142,6 +142,8 @@
     <string name="d352_auto_split_mode_off">Av</string>
     <string name="d353_autocorrect_aggressiveness_title">Autokorrigering</string>
     <string name="d353_autocorrect_aggressiveness_summary">Hur ivrigt en korrigering tillämpas. Av: ingenting ändras någonsin tyst, det erbjuds bara som ett tryck. Försiktig tillämpar färre korrigeringar automatiskt, Aggressiv fler.</string>
+    <string name="d618_verbatim_chip_title">„Som skrivet“-chip vid tyst rättning</string>
+    <string name="d618_verbatim_chip_summary">Visar chippet „som skrivet“ först när ordet skulle rättas tyst - ett tryck behåller det du skrev (ett mellanslag läggs till) och lär tangentbordet ordet.</string>
     <string name="d353_autocorrect_aggressiveness_off">Av</string>
     <string name="d353_autocorrect_aggressiveness_cautious">Försiktig</string>
     <string name="d353_autocorrect_aggressiveness_medium">Medel</string>

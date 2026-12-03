@@ -142,6 +142,8 @@
     <string name="d352_auto_split_mode_off">Вимк.</string>
     <string name="d353_autocorrect_aggressiveness_title">Автовиправлення</string>
     <string name="d353_autocorrect_aggressiveness_summary">Наскільки охоче застосовуються виправлення. Вимк.: нічого не змінюється мовчки, виправлення лише пропонуються. Обережно — менше виправлень застосовується автоматично, Агресивно — більше.</string>
+    <string name="d618_verbatim_chip_title">Чип „як набрано“ під час тихого виправлення</string>
+    <string name="d618_verbatim_chip_summary">Показує чип „як набрано“ першим, коли слово було б виправлено непомітно - торкання зберігає введений текст (додається пробіл) і навчає клавіатуру цього слова.</string>
     <string name="d353_autocorrect_aggressiveness_off">Вимк.</string>
     <string name="d353_autocorrect_aggressiveness_cautious">Обережно</string>
     <string name="d353_autocorrect_aggressiveness_medium">Помірно</string>

@@ -15,7 +15,9 @@ package de.froehlichmedia.adaptkey.suggestion
  * - S-04: reordering by probability happens only on [resort], which the host calls after the
  *   configured input pause.
  * - S-06: when an autocorrect is pending, a verbatim "keep as typed" chip is pinned at the far left,
- *   exempt from stabilisation, followed by the proposed replacement.
+ *   exempt from stabilisation, followed by the proposed replacement. D-618: surfacing the verbatim
+ *   chip itself is switchable ([SuggestionConfig.showVerbatimChip], default on) - off hides only the
+ *   verbatim chip; the replacement preview stays pinned either way.
  */
 class SuggestionController(private val config: SuggestionConfig) {
     
@@ -223,13 +225,18 @@ class SuggestionController(private val config: SuggestionConfig) {
     
     /**
      * @return the entries to render, left to right: the verbatim chip and its proposed replacement
-     *         first when an autocorrect is pending (S-06), then the stabilised suggestions
+     *         first when an autocorrect is pending (S-06), then the stabilised suggestions. D-618:
+     *         with [SuggestionConfig.showVerbatimChip] off the verbatim chip is skipped but the
+     *         replacement is still pinned - the bar keeps showing (and accepting) what the next
+     *         delimiter would silently apply, only the "keep as typed" escape hatch goes.
      */
     fun displayed(): List<DisplayItem> {
         val items = ArrayList<DisplayItem>()
         val replacement = pendingReplacement
         if (replacement != null) {
-            items.add(DisplayItem(text = "\"$input\"", kind = Kind.VERBATIM, word = input))
+            if (config.showVerbatimChip) {
+                items.add(DisplayItem(text = "\"$input\"", kind = Kind.VERBATIM, word = input))
+            }
             items.add(DisplayItem(text = replacement, kind = Kind.NORMAL, word = replacement))
         }
         // D-364: compared case-insensitively - the caller pre-capitalises `replacement` (D-111/D-112's own

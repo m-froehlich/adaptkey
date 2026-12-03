@@ -142,6 +142,8 @@
     <string name="d352_auto_split_mode_off">Išjungta</string>
     <string name="d353_autocorrect_aggressiveness_title">Automatinis taisymas</string>
     <string name="d353_autocorrect_aggressiveness_summary">Kaip uoliai taikomas taisymas. Išjungta: niekas niekada nekeičiama tyliai, tik siūloma kaip palietimas. Atsargus taiko mažiau taisymų automatiškai, Agresyvus daugiau.</string>
+    <string name="d618_verbatim_chip_title">„Kaip parašyta“ žetonas esant tyliam taisymui</string>
+    <string name="d618_verbatim_chip_summary">Rodys „kaip parašyta“ žetoną pirmiausia, kai žodis būtų tyliai pataisytas - palietimas išlaiko jūsų įvestį (pridedamas tarpas) ir išmoko klaviatūrą šio žodžio.</string>
     <string name="d353_autocorrect_aggressiveness_off">Išjungta</string>
     <string name="d353_autocorrect_aggressiveness_cautious">Atsargus</string>
     <string name="d353_autocorrect_aggressiveness_medium">Vidutinis</string>

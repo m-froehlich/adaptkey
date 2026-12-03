@@ -142,6 +142,8 @@
     <string name="d352_auto_split_mode_off">Desactivado</string>
     <string name="d353_autocorrect_aggressiveness_title">Autocorrección</string>
     <string name="d353_autocorrect_aggressiveness_summary">Con qué ímpetu se aplica una corrección. Desactivado: nada se cambia nunca en silencio, solo se ofrece con un toque. Prudente aplica menos correcciones automáticamente, Agresivo más.</string>
+    <string name="d618_verbatim_chip_title">Chip «tal como se escribió» en la corrección silenciosa</string>
+    <string name="d618_verbatim_chip_summary">Muestra el chip «tal como se escribió» en primer lugar cuando la palabra se corregiría en silencio - tocarlo conserva lo escrito (se añade un espacio) y enseña la palabra al teclado.</string>
     <string name="d353_autocorrect_aggressiveness_off">Desactivado</string>
     <string name="d353_autocorrect_aggressiveness_cautious">Prudente</string>
     <string name="d353_autocorrect_aggressiveness_medium">Medio</string>

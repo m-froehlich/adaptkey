@@ -102,6 +102,9 @@ object SettingsStore {
     // D-615: whether an explicit language switch (G-01 space swipe, D-502 fresh install) takes the new
     // language's own physical layout with it - see AdaptSettings.layoutFollowsExplicitLanguageSwitch.
     const val KEY_LAYOUT_FOLLOWS_EXPLICIT_LANGUAGE_SWITCH = "d615_layout_follows_explicit_language_switch"
+    // D-618: whether the S-06 verbatim "keep as typed" chip is surfaced when an autocorrect is pending
+    // (default on - the switch's own label documents the feature; off keeps the replacement preview).
+    const val KEY_SHOW_VERBATIM_CHIP = "d618_verbatim_chip"
     const val KEY_LEARNED_WORD_EXPIRY_WINDOW = "d389_learned_word_expiry_window"
     const val KEY_CURSOR_CONTROL_ENABLED = "d401_cursor_control"
     const val KEY_SURFACE_SWIPE_ENABLED = "d19_surface_swipe"
@@ -223,7 +226,10 @@ object SettingsStore {
     
     /** Default stored boolean for the D-615 explicit-switch-layout toggle (on - the community finding's direction). */
     const val DEF_LAYOUT_FOLLOWS_EXPLICIT_LANGUAGE_SWITCH = true
-    
+
+    /** Default stored boolean for the D-618 verbatim-chip toggle (on - S-06 stays the default affordance). */
+    const val DEF_SHOW_VERBATIM_CHIP = true
+
     /** Default stored boolean for the D-515 apostrophe-key-on-non-English-layouts toggle (off). */
     const val DEF_SHOW_APOSTROPHE_KEY = false
     
@@ -294,6 +300,7 @@ object SettingsStore {
             layoutFollowsExplicitLanguageSwitch = p.getBoolean(
                 KEY_LAYOUT_FOLLOWS_EXPLICIT_LANGUAGE_SWITCH, DEF_LAYOUT_FOLLOWS_EXPLICIT_LANGUAGE_SWITCH
             ),
+            showVerbatimChip = p.getBoolean(KEY_SHOW_VERBATIM_CHIP, DEF_SHOW_VERBATIM_CHIP),
             learnedWordExpiryWindowKey = p.getString(KEY_LEARNED_WORD_EXPIRY_WINDOW, null),
             cursorControlEnabled = p.getBoolean(KEY_CURSOR_CONTROL_ENABLED, DEF_CURSOR_CONTROL_ENABLED),
             surfaceSwipeEnabled = p.getBoolean(KEY_SURFACE_SWIPE_ENABLED, DEF_SURFACE_SWIPE_ENABLED),
@@ -486,6 +493,7 @@ object SettingsStore {
         KEY_HIGHLIGHT_COLOR,
         KEY_RESORT_DELAY,
         KEY_MAX_SUGGESTIONS,
+        KEY_SHOW_VERBATIM_CHIP,
         KEY_AUTO_CAPITALISATION,
         KEY_COMMA_LINE_NOT_SENTENCE_START,
         KEY_SHIFT_GRACE,

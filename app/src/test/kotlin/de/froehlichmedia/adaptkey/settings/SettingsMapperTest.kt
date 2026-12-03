@@ -105,6 +105,13 @@ class SettingsMapperTest {
         assertTrue(config.highlightEnabled)
         assertEquals(0x12345678, config.highlightColor)
     }
+
+    @Test
+    fun `D-618 showVerbatimChip passes through unchanged and defaults to on`() {
+        assertTrue(SettingsMapper.toSuggestionConfig(RawSettings(showVerbatimChip = true)).showVerbatimChip)
+        assertFalse(SettingsMapper.toSuggestionConfig(RawSettings(showVerbatimChip = false)).showVerbatimChip)
+        assertTrue(SettingsMapper.toSuggestionConfig(RawSettings()).showVerbatimChip)
+    }
     
     @Test
     fun `D-55 extra row spacing is clamped into the 0-25 range`() {

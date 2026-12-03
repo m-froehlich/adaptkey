@@ -142,6 +142,8 @@
     <string name="d352_auto_split_mode_off">Imezimwa</string>
     <string name="d353_autocorrect_aggressiveness_title">Usahihishaji otomatiki</string>
     <string name="d353_autocorrect_aggressiveness_summary">Jinsi usahihishaji unavyotumika kwa hamu. Imezimwa: hakuna kinachobadilishwa kimya kimya, hutolewa tu kama mguso. Tahadhari hutumia usahihishaji mchache kiotomatiki, Ukali zaidi.</string>
+    <string name="d618_verbatim_chip_title">Kipande cha „kama ulivyochapisha“ katika usahihishaji kimya</string>
+    <string name="d618_verbatim_chip_summary">Huonyesha kipande cha „kama ulivyochapisha“ kwanza wakati neno lingesahihishwa kimya - kuigusa kunahifadhi ulichochapisha (nafasi huongezwa) na kufundisha kibodi neno hilo.</string>
     <string name="d353_autocorrect_aggressiveness_off">Imezimwa</string>
     <string name="d353_autocorrect_aggressiveness_cautious">Tahadhari</string>
     <string name="d353_autocorrect_aggressiveness_medium">Wastani</string>

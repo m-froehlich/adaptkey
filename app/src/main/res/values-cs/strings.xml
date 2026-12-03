@@ -142,6 +142,8 @@
     <string name="d352_auto_split_mode_off">Vypnuto</string>
     <string name="d353_autocorrect_aggressiveness_title">Automatické opravy</string>
     <string name="d353_autocorrect_aggressiveness_summary">Jak horlivě se oprava použije. Vypnuto: nic se nikdy nemění potichu, jen se nabídne jako klepnutí. Opatrné použije méně oprav automaticky, Agresivní více.</string>
+    <string name="d618_verbatim_chip_title">Čip „jak napsáno“ při tiché opravě</string>
+    <string name="d618_verbatim_chip_summary">Zobrazí čip „jak napsáno“ jako první, když má být slovo potichu opraveno - klepnutí zachová váš zápis (mezera se přidá) a naučí klávesnici slovo.</string>
     <string name="d353_autocorrect_aggressiveness_off">Vypnuto</string>
     <string name="d353_autocorrect_aggressiveness_cautious">Opatrné</string>
     <string name="d353_autocorrect_aggressiveness_medium">Střední</string>

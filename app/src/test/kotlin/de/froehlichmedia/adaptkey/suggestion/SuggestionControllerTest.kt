@@ -117,6 +117,32 @@ class SuggestionControllerTest {
     }
     
     @Test
+    fun `D-618 setting off hides the verbatim chip but keeps the replacement pinned first`() {
+        val controller = SuggestionController(SuggestionConfig(showVerbatimChip = false))
+        controller.update("gu", listOf(Suggestion("gut", 5.0), Suggestion("gute", 3.0)), "gut")
+        
+        val items = controller.displayed()
+        assertTrue(items.none { it.kind == SuggestionController.Kind.VERBATIM })
+        // The pending replacement keeps its pinned first slot - the bar still shows (and accepts)
+        // what the next delimiter would silently apply; only the "keep as typed" escape hatch goes.
+        assertEquals(SuggestionController.Kind.NORMAL, items[0].kind)
+        assertEquals("gut", items[0].word)
+        assertEquals(listOf("gut", "gute"), items.map { it.word })
+    }
+    
+    @Test
+    fun `D-618 setting off keeps the D-364 replacement dedupe`() {
+        // The D-364 shape (this file above) with the verbatim chip hidden: the pre-capitalised
+        // replacement "Text" must still suppress its differently-cased stableOrder twin.
+        val controller = SuggestionController(SuggestionConfig(showVerbatimChip = false))
+        controller.update("teyt", listOf(Suggestion("text", 5.0)), "Text")
+        
+        val items = controller.displayed()
+        assertEquals(listOf("Text"), items.map { it.word })
+        assertTrue(items.none { it.kind == SuggestionController.Kind.VERBATIM })
+    }
+    
+    @Test
     fun `clear resets all state`() {
         val controller = controller()
         controller.update("ab", listOf(Suggestion("abc", 5.0)), "abx")

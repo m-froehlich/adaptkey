@@ -142,6 +142,8 @@
     <string name="d352_auto_split_mode_off">Izslēgts</string>
     <string name="d353_autocorrect_aggressiveness_title">Automātiskā labošana</string>
     <string name="d353_autocorrect_aggressiveness_summary">Cik dedzīgi labojums tiek lietots. Izslēgts: nekas nekad netiek mainīts klusi, tikai piedāvāts kā pieskāriens. Piesardzīgi automātiski lieto mazāk labojumu, Agresīvi vairāk.</string>
+    <string name="d618_verbatim_chip_title">„Kā ierakstīts“ chips klusā labošanas gadījumā</string>
+    <string name="d618_verbatim_chip_summary">Rāda chipu „kā ierakstīts“ pirmajā vietā, kad vārds tiktu klusi labots - pieskāriens saglabā jūsu ievadi (tiek pievienota atstarpe) un iemāca tastatūrai šo vārdu.</string>
     <string name="d353_autocorrect_aggressiveness_off">Izslēgts</string>
     <string name="d353_autocorrect_aggressiveness_cautious">Piesardzīgi</string>
     <string name="d353_autocorrect_aggressiveness_medium">Vidēji</string>

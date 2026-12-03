@@ -10,12 +10,18 @@ package de.froehlichmedia.adaptkey.suggestion
  * @property reSortDelayMs pause with no input after which the bar re-sorts (C-02 / S-04, 0-600 ms, default 0 - D-556)
  * @property highlightEnabled whether a recognised, complete word is highlighted while composing (C-04 / S-05)
  * @property highlightColor the highlight colour as an ARGB int (C-04 / S-05)
+ * @property showVerbatimChip whether the S-06 verbatim "keep as typed" chip is surfaced at all
+ *   (D-618, default on). Off hides only the verbatim chip itself: the pending-replacement preview
+ *   stays pinned and tappable, so the bar still shows what the next delimiter would silently
+ *   apply - the switch removes the "keep as typed" escape hatch (and with it the chip's own
+ *   learn-on-tap channel), never the preview of the pending change.
  */
 data class SuggestionConfig(
     val maxSuggestions: Int = 8,
     val reSortDelayMs: Long = 0L,
     val highlightEnabled: Boolean = true,
-    val highlightColor: Int = DEFAULT_HIGHLIGHT_COLOR
+    val highlightColor: Int = DEFAULT_HIGHLIGHT_COLOR,
+    val showVerbatimChip: Boolean = true
 ) {
     
     init {

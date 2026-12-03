@@ -142,6 +142,8 @@
     <string name="d352_auto_split_mode_off">Выкл.</string>
     <string name="d353_autocorrect_aggressiveness_title">Автокоррекция</string>
     <string name="d353_autocorrect_aggressiveness_summary">Насколько охотно применяются исправления. Выкл.: ничего не меняется молча, исправления только предлагаются. Осторожно — меньше исправлений применяется автоматически, Агрессивно — больше.</string>
+    <string name="d618_verbatim_chip_title">Чип „как набрано“ при тихом исправлении</string>
+    <string name="d618_verbatim_chip_summary">Показывает чип „как набрано“ первым, когда слово было бы исправлено незаметно - нажатие сохраняет ваш ввод (добавляется пробел) и обучает клавиатуру этому слову.</string>
     <string name="d353_autocorrect_aggressiveness_off">Выкл.</string>
     <string name="d353_autocorrect_aggressiveness_cautious">Осторожно</string>
     <string name="d353_autocorrect_aggressiveness_medium">Умеренно</string>

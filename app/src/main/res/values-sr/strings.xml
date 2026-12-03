@@ -142,6 +142,8 @@
     <string name="d352_auto_split_mode_off">Искључено</string>
     <string name="d353_autocorrect_aggressiveness_title">Аутоматска исправка</string>
     <string name="d353_autocorrect_aggressiveness_summary">Колико се ревно исправка примењује. Искључено: ништа се никад не мења тихо, само се нуди као додир. Опрезно аутоматски примењује мање исправки, Агресивно више.</string>
+    <string name="d618_verbatim_chip_title">Чип „као откуцано“ при тихом исправљању</string>
+    <string name="d618_verbatim_chip_summary">Приказује чип „као откуцано“ као први кад би реч била тихо исправљена - додир задржава ваш унос (додаје се размак) и учи тастатуру реч.</string>
     <string name="d353_autocorrect_aggressiveness_off">Искључено</string>
     <string name="d353_autocorrect_aggressiveness_cautious">Опрезно</string>
     <string name="d353_autocorrect_aggressiveness_medium">Средње</string>

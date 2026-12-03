@@ -151,6 +151,8 @@
     <string name="d352_auto_split_mode_off">Ανενεργό</string>
     <string name="d353_autocorrect_aggressiveness_title">Αυτόματη διόρθωση</string>
     <string name="d353_autocorrect_aggressiveness_summary">Πόσο πρόθυμα εφαρμόζεται μια διόρθωση. Ανενεργό: τίποτα δεν αλλάζει σιωπηλά, μόνο ως πρόταση. Προσεκτικό εφαρμόζει λιγότερες διορθώσεις αυτόματα, Επιθετικό περισσότερες.</string>
+    <string name="d618_verbatim_chip_title">Chip „όπως πληκτρολογήθηκε“ στη σιωπηλή διόρθωση</string>
+    <string name="d618_verbatim_chip_summary">Εμφανίζει το chip „όπως πληκτρολογήθηκε“ πρώτο, όταν η λέξη θα διορθωνόταν σιωπηλά - το άγγιγμα διατηρεί αυτό που πληκτρολογήσατε (προστίθεται κενό) και μαθαίνει στο πληκτρολόγιο τη λέξη.</string>
     <string name="d353_autocorrect_aggressiveness_off">Ανενεργό</string>
     <string name="d353_autocorrect_aggressiveness_cautious">Προσεκτικό</string>
     <string name="d353_autocorrect_aggressiveness_medium">Μεσαίο</string>

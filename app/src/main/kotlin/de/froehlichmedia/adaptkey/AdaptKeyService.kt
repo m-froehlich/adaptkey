@@ -8894,7 +8894,17 @@ class AdaptKeyService : InputMethodService() {
             // S-06: keep exactly what was typed and cancel the pending autocorrect for this occurrence.
             SuggestionController.Kind.VERBATIM -> {
                 val typed = composing.toString()
+                // D-618: the verbatim tap commits like any chip acceptance - the kept word plus the
+                // context-aware trailing space. suggestionTrailingSpace is evaluated BEFORE the
+                // finishComposingText below (it reads composing + the document around the caret, exactly
+                // when NORMAL/COMPOUND evaluate it before their own commit): no space mid-text or when
+                // whitespace/'-'/space-eating punctuation already follows, so the kept word never glues
+                // or doubles a separator.
+                val trailingSpace = suggestionTrailingSpace(ic)
                 ic.finishComposingText()
+                if (trailingSpace.isNotEmpty()) {
+                    ic.commitText(trailingSpace, 1)
+                }
                 clearComposing()
                 controller.declineAutocorrect()
                 // S-06: repeated verbatim confirmation is a learning signal (cf. B-03).
@@ -8904,6 +8914,13 @@ class AdaptKeyService : InputMethodService() {
                 // "Trogata-Team" in the field) - the chain closes with it, never leaking into a
                 // later unrelated word.
                 closeHyphenChainOnTap(typed, openHyphenChain)
+                // D-618: the same post-commit steps every chip acceptance runs: an immediately
+                // following punctuation removes the space we just added (D-29), the commit's own
+                // onUpdateSelection echo must not reset that flag (D-123's reclaim guard), and the
+                // next word gets the sentence-start shift treatment.
+                pendingSuggestionSpace = trailingSpace.isNotEmpty()
+                suppressNextReclaimSpaceReset = true
+                armShiftForNextWord(ic)
                 clearSuggestions()
             }
             
