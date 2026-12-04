@@ -420,5 +420,11 @@
     <string name="d559_reset_dialog_confirm">Resetiraj</string>
     <string name="d559_reset_dialog_cancel">Odustani</string>
     <string name="d559_reset_done">Savjeti će se ponovno prikazati pri sljedećem aktiviranju svake funkcije.</string>
+    <string name="d619_tip_clipboard_chip">✨ Nešto kopirano? Vaš tekst čeka na traci prijedloga kao chip - dodirnite za lijepljenje.</string>
+    <string name="d620_tip_emoji_search_chip">✨ Pretraga emojija: upišite naziv u panel i pojavit će se odgovarajući emojiji.</string>
+    <string name="d621_tip_nextword_chip">✨ Traka prijedloga predlaže vašu sljedeću riječ - dovoljan je dodir.</string>
+    <string name="d622_tip_language_chip">✨ Od sada %1$s - AdaptKey slijedio je vašu promjenu jezika. Prevucite po razmaku za ručnu promjenu.</string>
+    <string name="d623_tip_glide_chip">✨ To je bio glide: vaš potez postao je „%1$s”.</string>
+    <string name="d624_tip_tier3_chip">✨ Mini jezični model sada pogađa s vama - više prijedloga na traci.</string>
 </resources>
 

@@ -420,5 +420,11 @@
     <string name="d559_reset_dialog_confirm">Réinitialiser</string>
     <string name="d559_reset_dialog_cancel">Annuler</string>
     <string name="d559_reset_done">Les astuces réapparaîtront au prochain déclenchement de chaque fonction.</string>
+    <string name="d619_tip_clipboard_chip">✨ Quelque chose de copié ? Votre texte attend dans la barre sous forme de pastille - appuyez pour le coller.</string>
+    <string name="d620_tip_emoji_search_chip">✨ Recherche d\'emojis : tapez un nom dans le panneau et les emojis correspondants apparaissent.</string>
+    <string name="d621_tip_nextword_chip">✨ La barre propose votre prochain mot - un appui suffit.</string>
+    <string name="d622_tip_language_chip">✨ Désormais %1$s - AdaptKey a suivi votre changement de langue. Balayez la barre d\'espace pour changer manuellement.</string>
+    <string name="d623_tip_glide_chip">✨ C\'était le glide : votre balayage est devenu « %1$s ».</string>
+    <string name="d624_tip_tier3_chip">✨ Le mini-modèle de langue devine désormais avec vous - plus de suggestions dans la barre.</string>
 </resources>
 

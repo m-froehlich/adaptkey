@@ -420,5 +420,11 @@
     <string name="d559_reset_dialog_confirm">Resetare</string>
     <string name="d559_reset_dialog_cancel">Anulare</string>
     <string name="d559_reset_done">Sfaturile vor apărea din nou la următoarea activare a fiecărei funcții.</string>
+    <string name="d619_tip_clipboard_chip">✨ Ceva copiat? Textul tău așteaptă în bară ca chip - atinge-l pentru a-l lipi.</string>
+    <string name="d620_tip_emoji_search_chip">✨ Căutare de emoji: scrie un nume în panou și apar emoji-urile potrivite.</string>
+    <string name="d621_tip_nextword_chip">✨ Bara îți sugerează următorul cuvânt - o simplă atingere este suficientă.</string>
+    <string name="d622_tip_language_chip">✨ De acum %1$s - AdaptKey a urmat schimbarea ta de limbă. Glisează pe bara de spațiu pentru a schimba manual.</string>
+    <string name="d623_tip_glide_chip">✨ Asta a fost glide: glisarea ta a devenit „%1$s”.</string>
+    <string name="d624_tip_tier3_chip">✨ Mini-modelul de limbă ghicește acum cu tine - mai multe sugestii în bară.</string>
 </resources>
 

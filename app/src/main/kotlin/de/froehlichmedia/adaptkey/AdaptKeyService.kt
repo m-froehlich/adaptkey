@@ -2876,6 +2876,10 @@ class AdaptKeyService : InputMethodService() {
         val chips = buildClipboardChips() ?: return false
         setSuggestionBarItems(chips)
         suggestionBar?.visibility = View.VISIBLE
+        // D-619: the chips are on the bar - the one teachable clipboard moment. Arming here means
+        // the takeover shows on the NEXT ordinary refresh, after the user has seen the chips work
+        // (they themselves push directly past the tip injector, so this moment is never covered).
+        maybeArmClipboardTip()
         return true
     }
     
@@ -4257,6 +4261,11 @@ class AdaptKeyService : InputMethodService() {
             return
         }
         glidePendingCommit = GlidePendingCommit(cased, word.learn)
+        // D-623: the stroke resolved to a real word - the "mein Wisch hat funktioniert" moment,
+        // whatever path later commits it (the delimiter via finalizeAndCommit or the GLIDE_CANDIDATE
+        // tap). Never reachable without the glide opt-in, so the tip cannot fire for users who
+        // never turned glide on.
+        maybeArmGlideTip(cased)
         diag(
             "AdaptKeyGlide",
             "release: pending word=$cased learned=${word.learn} top=${top?.word ?: "none"} " +
@@ -6303,6 +6312,11 @@ class AdaptKeyService : InputMethodService() {
         updateSpaceLabel()
         clearSuggestions()
         Toast.makeText(this, languageLabel(activeLanguage), Toast.LENGTH_SHORT).show()
+        // D-622: beside the toast, not instead of it (Nutzer-Call §4 call 3 of plan
+        // `feature-tips-rollout.md`) - the toast is the immediate feedback, the tip is the
+        // explanation, and its text teaches the G-01 space swipe. No commit runs in this function,
+        // so there is no tick interplay at all.
+        maybeArmLanguagePromotionTip()
         armShiftForNextWord(ic)
     }
     
@@ -7783,6 +7797,13 @@ class AdaptKeyService : InputMethodService() {
     private fun applyTier3Outcome(input: String, pending: String?, outcome: Tier3Outcome, extras: List<Suggestion> = emptyList()) {
         lastTier3Result = outcome.tier3
         lastCapProposal = outcome.capitalisation
+        // D-624: the first successful refine with a real backend - `activated` is false with the
+        // inert NoopTier3Provider, so the tip can never fire without an installed model. Arming
+        // before the refresh below means the takeover shows in the very beat the model first
+        // contributed (Suggestion stays origin-free - existence-teaching, not an acceptance claim).
+        if (outcome.activated && outcome.suggestions.isNotEmpty()) {
+            maybeArmTier3Tip()
+        }
         controller.update(input, outcome.suggestions + extras, pending)
         showSuggestions()
         scheduleResort()
@@ -7844,18 +7865,93 @@ class AdaptKeyService : InputMethodService() {
      *        Nutzer-Call of 2026-11-18 ("mit echtem Beispiel")
      */
     private fun maybeArmAutocorrectTip(typed: String, committed: String) {
-        if (FeatureTipStore.isShown(this, FeatureTipId.AUTOCORRECT)) {
-            return
+        maybeArmFeatureTip(
+            FeatureTipId.AUTOCORRECT,
+            getString(R.string.d559_tip_autocorrect_chip, typed, committed)
+        )
+    }
+    
+    /**
+     * D-619: the clipboard-chips tip, armed the first time [showClipboardChipIfAvailable] actually
+     * pushes the chips. Deliberately armed at the SHOWING (Nutzer-Call 2026-12-04, §4 call 1): the
+     * tap might never happen, the showing always does - and the takeover lands on the next ordinary
+     * refresh, never over the chip moment itself (the clipboard chips push directly past the tip
+     * injector, so the user first SEES the feature, then gets it explained).
+     */
+    private fun maybeArmClipboardTip() {
+        maybeArmFeatureTip(FeatureTipId.CLIPBOARD_CHIPS, getString(R.string.d619_tip_clipboard_chip))
+    }
+    
+    /**
+     * D-620: the emoji-search tip, armed at the first RESULT commit (Nutzer-Call §4 call 2: the
+     * proof of value, not merely entering the capture mode). The commit and the way back to the
+     * ordinary pipeline have both already run when this fires.
+     */
+    private fun maybeArmEmojiSearchTip() {
+        maybeArmFeatureTip(FeatureTipId.EMOJI_SEARCH, getString(R.string.d620_tip_emoji_search_chip))
+    }
+    
+    /**
+     * D-621: the next-word tip, armed at the first prediction acceptance (a [SuggestionController.
+     * Kind.NORMAL] tap with empty composing - the discriminator is captured BEFORE
+     * clearComposing(), the arming runs AFTER the commit's own [noteWordCommitted] tick, so the
+     * accepting commit never counts toward the fresh tip).
+     */
+    private fun maybeArmNextWordTip() {
+        maybeArmFeatureTip(FeatureTipId.NEXTWORD_ACCEPT, getString(R.string.d621_tip_nextword_chip))
+    }
+    
+    /**
+     * D-622: the language-promotion tip, armed at the first D-130 sustained-language promotion,
+     * beside the existing toast (Nutzer-Call §4 call 3: toast = immediate feedback, tip =
+     * explanation). There is no commit in that function, so no tick interplay at all; the chip
+     * text carries the promoted language's label and teaches the G-01 space swipe.
+     */
+    private fun maybeArmLanguagePromotionTip() {
+        maybeArmFeatureTip(
+            FeatureTipId.LANGUAGE_PROMOTION,
+            getString(R.string.d622_tip_language_chip, languageLabel(activeLanguage))
+        )
+    }
+    
+    /**
+     * D-623: the glide tip, armed at the first successfully resolved stroke - the "mein Wisch hat
+     * funktioniert" moment, whatever path later commits the word (delimiter via finalizeAndCommit
+     * or the GLIDE_CANDIDATE tap). Never reachable without the glide opt-in.
+     */
+    private fun maybeArmGlideTip(word: String) {
+        maybeArmFeatureTip(FeatureTipId.GLIDE, getString(R.string.d623_tip_glide_chip, word))
+    }
+    
+    /**
+     * D-624: the tier-3 tip, armed at the first non-empty refine with a real backend
+     * ([de.froehlichmedia.adaptkey.prediction.Tier3Outcome.activated] - with the inert
+     * [de.froehlichmedia.adaptkey.prediction.NoopTier3Provider] it can never fire). [Suggestion]
+     * stays origin-free, so this is existence-teaching at the refine event, not an acceptance
+     * claim.
+     */
+    private fun maybeArmTier3Tip() {
+        maybeArmFeatureTip(FeatureTipId.TIER3_REFINE, getString(R.string.d624_tip_tier3_chip))
+    }
+    
+    /**
+     * D-560/D-561: the shared arming seam behind every [maybeArm*Tip] helper - store check fresh
+     * at the trigger moment (the overview page's reset works without a restart), one-active rule
+     * via [FeatureTips.arm], and the persistence write exactly at arming (the first display,
+     * never at dismissal - D-561's "Schreibzeitpunkt" reasoning).
+     *
+     * @return whether the tip was armed (and therefore just persisted as shown)
+     */
+    private fun maybeArmFeatureTip(id: FeatureTipId, chipText: String): Boolean {
+        if (FeatureTipStore.isShown(this, id)) {
+            return false
         }
-        if (!featureTips.arm(
-                FeatureTipId.AUTOCORRECT,
-                getString(R.string.d559_tip_autocorrect_chip, typed, committed)
-            )
-        ) {
-            return
+        if (!featureTips.arm(id, chipText)) {
+            return false
         }
-        FeatureTipStore.markShown(this, FeatureTipId.AUTOCORRECT)
-        diag("AdaptKeySuggest", "featureTip armed: AUTOCORRECT typed=\"$typed\" committed=\"$committed\"")
+        FeatureTipStore.markShown(this, id)
+        diag("AdaptKeySuggest", "featureTip armed: $id")
+        return true
     }
     
     /**
@@ -9018,6 +9114,11 @@ class AdaptKeyService : InputMethodService() {
         // while the intended "Trogata-Team" never learned at all.
         val openHyphenChain = hyphenChain.toList()
         hyphenChain.clear()
+        // D-621: captured while composing still holds the tap-time state - a NORMAL tap with empty
+        // composing is definitionally a next-word prediction acceptance (D-43's own path, incl. the
+        // D-410/D-376 time and speed-unit suggestions). Everything the commit below does wipes the
+        // discriminator (clearComposing), so this is the only moment to know it.
+        val nextWordAcceptance = composing.isEmpty() && item.kind == SuggestionController.Kind.NORMAL
         when (item.kind) {
             // S-06: keep exactly what was typed and cancel the pending autocorrect for this occurrence.
             SuggestionController.Kind.VERBATIM -> {
@@ -9119,6 +9220,12 @@ class AdaptKeyService : InputMethodService() {
                 // D-88: tapping a bar suggestion is always an accepted suggestion, regardless of whether it
                 // happens to match what was typed.
                 notifySuggestionAccepted(word)
+                // D-621: this tap accepted a next-word prediction - armed AFTER the commit's own tick
+                // (learnWord/noteWordCommitted ran above), so the accepting commit never counts toward
+                // the fresh tip; showNextWordPredictions below renders the takeover in the same beat.
+                if (nextWordAcceptance) {
+                    maybeArmNextWordTip()
+                }
                 // D-43: after accepting a bar word, predict the next one so the flow continues.
                 // D-617: a fresh compound promotion from the chain close outranks the word's own,
                 // mirroring finalizeAndCommit's own priority.
@@ -9273,6 +9380,9 @@ class AdaptKeyService : InputMethodService() {
             SuggestionController.Kind.EMOJI_SEARCH_RESULT -> {
                 commitEmoji(item.word)
                 exitEmojiSearch()
+                // D-620: the first result landed and the ordinary pipeline is back - the proof-of-value
+                // moment (Nutzer-Call §4 call 2: the result, not the mode entry).
+                maybeArmEmojiSearchTip()
             }
             
             // D-318: purely informational (the query typed so far) - a tap does nothing, mirroring LEARNED.

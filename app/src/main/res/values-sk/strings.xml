@@ -420,5 +420,11 @@
     <string name="d559_reset_dialog_confirm">Resetovať</string>
     <string name="d559_reset_dialog_cancel">Zrušiť</string>
     <string name="d559_reset_done">Tipy sa znovu zobrazia pri ďalšom spustení danej funkcie.</string>
+    <string name="d619_tip_clipboard_chip">✨ Niečo skopírované? Váš text čaká na lište ako chip - klepnutím vložíte.</string>
+    <string name="d620_tip_emoji_search_chip">✨ Hľadanie emoji: napíšte názov v paneli a objavia sa zodpovedajúce emoji.</string>
+    <string name="d621_tip_nextword_chip">✨ Lišta navrhuje vaše ďalšie slovo - stačí klepnúť.</string>
+    <string name="d622_tip_language_chip">✨ Od teraz %1$s - AdaptKey nasledoval vašu zmenu jazyka. Prejdite po medzerníku na ručnú zmenu.</string>
+    <string name="d623_tip_glide_chip">✨ To bol glide: váš ťah sa stal „%1$s“.</string>
+    <string name="d624_tip_tier3_chip">✨ Mini jazykový model teraz háda s vami - viac návrhov na lište.</string>
 </resources>
 

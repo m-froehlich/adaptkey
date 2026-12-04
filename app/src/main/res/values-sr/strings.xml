@@ -420,5 +420,11 @@
     <string name="d559_reset_dialog_confirm">Ресетуј</string>
     <string name="d559_reset_dialog_cancel">Откажи</string>
     <string name="d559_reset_done">Савети ће се поново појавити при следећем покретању сваке функције.</string>
+    <string name="d619_tip_clipboard_chip">✨ Нешто копирано? Ваш текст чека у траци предлога као чип - додирните да га уметнете.</string>
+    <string name="d620_tip_emoji_search_chip">✨ Претрага емођија: укуцајте назив у панелу и појавиће се одговарајуће емођије.</string>
+    <string name="d621_tip_nextword_chip">✨ Трака предлога предлаже вашу следећу реч - довољно је додирнути.</string>
+    <string name="d622_tip_language_chip">✨ Од сада %1$s - AdaptKey је пратио вашу промену језика. Превуците по размаку да бисте ручно променили.</string>
+    <string name="d623_tip_glide_chip">✨ То је био глайд: ваш потез је постао «%1$s».</string>
+    <string name="d624_tip_tier3_chip">✨ Мини-језички модел сада погађа с вама - више предлога у траци.</string>
 </resources>
 

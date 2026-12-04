@@ -420,5 +420,11 @@
     <string name="d559_reset_dialog_confirm">Nulstil</string>
     <string name="d559_reset_dialog_cancel">Annuller</string>
     <string name="d559_reset_done">Tipsene vises igen, næste gang hver funktion aktiveres.</string>
+    <string name="d619_tip_clipboard_chip">✨ Noget kopieret? Din tekst venter i forslagslinjen som chip - tryk for at indsætte.</string>
+    <string name="d620_tip_emoji_search_chip">✨ Emoji-søgning: skriv et navn i panelet, og de matchende emojis vises.</string>
+    <string name="d621_tip_nextword_chip">✨ Linjen foreslår dit næste ord - ét tryk er nok.</string>
+    <string name="d622_tip_language_chip">✨ Fra nu af %1$s - AdaptKey fulgte dit sprogskifte. Stryg på mellemrumstasten for at skifte manuelt.</string>
+    <string name="d623_tip_glide_chip">✨ Det var glide: dit strøg blev »%1$s«.</string>
+    <string name="d624_tip_tier3_chip">✨ Den lille sprogmodel gætter nu med - flere forslag i forslagslinjen.</string>
 </resources>
 

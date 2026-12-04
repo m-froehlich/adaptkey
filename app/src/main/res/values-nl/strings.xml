@@ -420,5 +420,11 @@
     <string name="d559_reset_dialog_confirm">Herstellen</string>
     <string name="d559_reset_dialog_cancel">Annuleren</string>
     <string name="d559_reset_done">De tips verschijnen opnieuw zodra elke functie de volgende keer actief wordt.</string>
+    <string name="d619_tip_clipboard_chip">✨ Iets gekopieerd? Je tekst staat als chip in de balk - tik om te plakken.</string>
+    <string name="d620_tip_emoji_search_chip">✨ Emoji-zoeken: typ een naam in het paneel en de bijpassende emoji\'s verschijnen.</string>
+    <string name="d621_tip_nextword_chip">✨ De balk suggereert je volgende woord - tikken is genoeg.</string>
+    <string name="d622_tip_language_chip">✨ Vanaf nu %1$s - AdaptKey volgde je taalwissel. Veeg over de spatiebalk om handmatig te wisselen.</string>
+    <string name="d623_tip_glide_chip">✨ Dat was glide: je veeg werd “%1$s”.</string>
+    <string name="d624_tip_tier3_chip">✨ Het minitaalmodel gokt nu mee - meer suggesties in de balk.</string>
 </resources>
 

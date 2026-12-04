@@ -420,5 +420,11 @@
     <string name="d559_reset_dialog_confirm">Nollaa</string>
     <string name="d559_reset_dialog_cancel">Peruuta</string>
     <string name="d559_reset_done">Vihjeet näkyvät uudelleen, kun kukin toiminto käynnistyy seuraavan kerran.</string>
+    <string name="d619_tip_clipboard_chip">✨ Jotain kopioitu? Tekstisi odottaa ehdotuspalkissa chipinä - liitä napauttamalla.</string>
+    <string name="d620_tip_emoji_search_chip">✨ Emoji-haku: kirjoita nimi paneeliin, ja sopivat emojit ilmestyvät.</string>
+    <string name="d621_tip_nextword_chip">✨ Palkki ehdottaa seuraavan sanasi - napautus riittää.</string>
+    <string name="d622_tip_language_chip">✨ Tästä eteenpäin %1$s - AdaptKey seurasi kielenvaihtoasi. Vaihda käsin pyyhkäisemällä välilyöntinäppäimellä.</string>
+    <string name="d623_tip_glide_chip">✨ Se oli glide: pyyhkäisystäsi tuli ”%1$s”.</string>
+    <string name="d624_tip_tier3_chip">✨ Minikielimalli arvaa nyt kanssasi - lisää ehdotuksia palkissa.</string>
 </resources>
 

@@ -179,6 +179,14 @@
     <string name="d559_reset_dialog_confirm">Reset</string>
     <string name="d559_reset_dialog_cancel">Cancel</string>
     <string name="d559_reset_done">The tips will appear again the next time each feature kicks in.</string>
+    <!-- D-619..D-624: the six rollout tips - each fires once at its feature's first helpful moment.
+         Keep every locale's chip format short; the bar is one narrow line. -->
+    <string name="d619_tip_clipboard_chip">✨ Something copied? Your text sits in the bar as a chip - tap to paste it.</string>
+    <string name="d620_tip_emoji_search_chip">✨ Emoji search: type a name in the panel and matching emojis appear.</string>
+    <string name="d621_tip_nextword_chip">✨ The bar suggests your next word - tapping is enough.</string>
+    <string name="d622_tip_language_chip">✨ From now on %1$s - AdaptKey followed your language switch. Swipe the space bar to switch manually.</string>
+    <string name="d623_tip_glide_chip">✨ That was glide: your swipe became \"%1$s\".</string>
+    <string name="d624_tip_tier3_chip">✨ The mini language model is now guessing along - more matches in the bar.</string>
     <string name="d353_autocorrect_aggressiveness_off">Off</string>
     <string name="d353_autocorrect_aggressiveness_cautious">Cautious</string>
     <string name="d353_autocorrect_aggressiveness_medium">Medium</string>

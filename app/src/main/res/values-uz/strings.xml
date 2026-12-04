@@ -420,5 +420,11 @@
     <string name="d559_reset_dialog_confirm">Tiklash</string>
     <string name="d559_reset_dialog_cancel">Bekor qilish</string>
     <string name="d559_reset_done">Maslahatlar har bir funksiya yana ishga tushganda qaytadan ko‘rsatiladi.</string>
+    <string name="d619_tip_clipboard_chip">✨ Biror narsa nusxalandimi? Matningiz taklif panelida chip sifatida kutmoqda - qo‘yish uchun bosing.</string>
+    <string name="d620_tip_emoji_search_chip">✨ Emoji qidiruv: panelda bir nom yozing va mos emojilar paydo bo‘ladi.</string>
+    <string name="d621_tip_nextword_chip">✨ Panel keyingi so‘zingizni taklif qiladi - bosish kifaya.</string>
+    <string name="d622_tip_language_chip">✨ Endilikda %1$s - AdaptKey til almashganuvingizni kuzatdi. Qo‘lda almashtirish uchun probeldan suring.</string>
+    <string name="d623_tip_glide_chip">✨ Bu glide edi: suringiz “%1$s” bo‘ldi.</string>
+    <string name="d624_tip_tier3_chip">✨ Mini til modeli endi siz bilan birga topadi - panelda ko‘proq takliflar.</string>
 </resources>
 

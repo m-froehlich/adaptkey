@@ -420,5 +420,11 @@
     <string name="d559_reset_dialog_confirm">Atiestatīt</string>
     <string name="d559_reset_dialog_cancel">Atcelt</string>
     <string name="d559_reset_done">Padomi tiks rādīti atkārtoti, kad katra funkcija tiks aktivēta nākamreiz.</string>
+    <string name="d619_tip_clipboard_chip">✨ Kaut kas nokopēts? Jūsu teksts gaida ieteikumu joslā kā chip - pieskarieties, lai ielīmētu.</string>
+    <string name="d620_tip_emoji_search_chip">✨ Emocijzīmju meklēšana: ierakstiet nosaukumu panelī, un parādīsies atbilstošās emocijzīmes.</string>
+    <string name="d621_tip_nextword_chip">✨ Josla ieteic jūsu nākamo vārdu - pietiek ar pieskārienu.</string>
+    <string name="d622_tip_language_chip">✨ No šī brīža %1$s - AdaptKey sekoja jūsu valodas maiņai. Manuālai maiņai velciet pa atstarpes taustiņu.</string>
+    <string name="d623_tip_glide_chip">✨ Tas bija glide: jūsu vilkums kļuva par “%1$s”.</string>
+    <string name="d624_tip_tier3_chip">✨ Mini valodas modelis tagad min kopā ar jums - vairāk ieteikumu joslā.</string>
 </resources>
 

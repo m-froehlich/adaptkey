@@ -420,5 +420,11 @@
     <string name="d559_reset_dialog_confirm">Lähtesta</string>
     <string name="d559_reset_dialog_cancel">Tühista</string>
     <string name="d559_reset_done">Vihjed kuvatakse uuesti, kui iga funktsioon järgmisel korral käivitub.</string>
+    <string name="d619_tip_clipboard_chip">✨ Midagi kopeeritud? Sinu tekst ootab soovitusribal killuna - kleebimiseks puuduta.</string>
+    <string name="d620_tip_emoji_search_chip">✨ Emoji-otsing: kirjuta paneelile nimi ja ilmuvad sobivad emojid.</string>
+    <string name="d621_tip_nextword_chip">✨ Riba soovitab sinu järgmist sõna - piisab puudutusest.</string>
+    <string name="d622_tip_language_chip">✨ Alates nüüdsest %1$s - AdaptKey järgis sinu keele vahetust. Käsitsi vahetamiseks pühkige tühikuklahvil.</string>
+    <string name="d623_tip_glide_chip">✨ See oli glide: sinu pühkimisest sai „%1$s“.</string>
+    <string name="d624_tip_tier3_chip">✨ Minikeelemudel arvab nüüd sinuga kaasa - rohkem soovitusi ribal.</string>
 </resources>
 

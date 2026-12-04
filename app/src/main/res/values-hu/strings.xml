@@ -420,5 +420,11 @@
     <string name="d559_reset_dialog_confirm">Visszaállítás</string>
     <string name="d559_reset_dialog_cancel">Mégse</string>
     <string name="d559_reset_done">A tippek a funkció következő aktiválásakor újra megjelennek.</string>
+    <string name="d619_tip_clipboard_chip">✨ Valamit másolt? A szöveged chipként vár a javasoltsávban - koppintással illeszthető be.</string>
+    <string name="d620_tip_emoji_search_chip">✨ Emoji-keresés: írd be a nevét a panelen, és megjelennek a megfelelő emojik.</string>
+    <string name="d621_tip_nextword_chip">✨ A sáv javasolja a következő szavadat - egy koppintás elég.</string>
+    <string name="d622_tip_language_chip">✨ Mostantól %1$s - az AdaptKey követte a nyelvváltást. Húzd végig a szóközt a kézi váltáshoz.</string>
+    <string name="d623_tip_glide_chip">✨ Ez volt a glide: a húzásodból „%1$s” lett.</string>
+    <string name="d624_tip_tier3_chip">✨ A mini nyelvi modell mostantól veled talál - több javaslat a sávban.</string>
 </resources>
 

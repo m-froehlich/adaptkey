@@ -480,5 +480,11 @@
     <string name="d559_reset_dialog_confirm">Zurücksetzen</string>
     <string name="d559_reset_dialog_cancel">Abbrechen</string>
     <string name="d559_reset_done">Die Hinweise erscheinen wieder, sobald das jeweilige Feature das nächste Mal zuschlägt.</string>
+    <string name="d619_tip_clipboard_chip">✨ Etwas kopiert? Dein Text sitzt als Chip in der Leiste - tippen fügt ihn ein.</string>
+    <string name="d620_tip_emoji_search_chip">✨ Emoji-Suche: im Panel einen Namen tippen, passende Emojis erscheinen.</string>
+    <string name="d621_tip_nextword_chip">✨ Die Leiste schlägt dein nächstes Wort vor - tippen genügt.</string>
+    <string name="d622_tip_language_chip">✨ Ab jetzt %1$s - AdaptKey ist dem Sprachwechsel gefolgt. Auf der Leertaste wischen wechselt manuell.</string>
+    <string name="d623_tip_glide_chip">✨ Das war Glide: aus deinem Wisch wurde „%1$s“.</string>
+    <string name="d624_tip_tier3_chip">✨ Das Mini-Sprachmodell rät jetzt mit - mehr Treffer in der Leiste.</string>
 </resources>
 

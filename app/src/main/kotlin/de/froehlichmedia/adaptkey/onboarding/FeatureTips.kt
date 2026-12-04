@@ -18,7 +18,49 @@ enum class FeatureTipId {
      * own future tip, and one that fires at nearly every sentence start) and never by a chip tap
      * (a user action, not the app acting on its own).
      */
-    AUTOCORRECT
+    AUTOCORRECT,
+    
+    /**
+     * D-619: the first push of the clipboard chips (D-36/D-266) - the moment a fresh field opens
+     * and the clipboard still holds a fresh clip. Arming at the SHOWING, never at a tap (the tap
+     * might never happen); the takeover lands on the next ordinary refresh, so the chip moment
+     * itself is never covered (the chips push directly, past the tip injector).
+     */
+    CLIPBOARD_CHIPS,
+    
+    /**
+     * D-620: the first emoji-search result commit (D-317) - the proof of value, not merely
+     * entering the capture mode.
+     */
+    EMOJI_SEARCH,
+    
+    /**
+     * D-621: the first accepted next-word prediction - a [de.froehlichmedia.adaptkey.suggestion.
+     * SuggestionController.Kind.NORMAL] chip tapped with empty composing (the D-43
+     * prediction/time/speedUnit acceptance path).
+     */
+    NEXTWORD_ACCEPT,
+    
+    /**
+     * D-622: the first D-130 sustained-language promotion - the moment the keyboard followed the
+     * user's language switch on its own. Beside the existing toast, not instead of it; the chip
+     * text carries the promoted language's label and teaches the G-01 space swipe.
+     */
+    LANGUAGE_PROMOTION,
+    
+    /**
+     * D-623: the first successfully resolved glide stroke (D-516/G-09). Only reachable with the
+     * glide opt-in active - without it this tip never fires, by design.
+     */
+    GLIDE,
+    
+    /**
+     * D-624: the first non-empty tier-3 refine ([de.froehlichmedia.adaptkey.prediction.Tier3Outcome.
+     * activated] with real suggestions, never with [de.froehlichmedia.adaptkey.prediction.
+     * NoopTier3Provider]). [Suggestion] stays origin-free, so the trigger is the refine event -
+     * honest existence-teaching rather than "this chip came from the model".
+     */
+    TIER3_REFINE
 }
 
 /**

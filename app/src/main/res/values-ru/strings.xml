@@ -420,5 +420,11 @@
     <string name="d559_reset_dialog_confirm">Сбросить</string>
     <string name="d559_reset_dialog_cancel">Отмена</string>
     <string name="d559_reset_done">Подсказки снова появятся при следующем срабатывании каждой функции.</string>
+    <string name="d619_tip_clipboard_chip">✨ Что-то скопировано? Ваш текст ждёт в панели как чип - коснитесь, чтобы вставить.</string>
+    <string name="d620_tip_emoji_search_chip">✨ Поиск эмодзи: введите имя в панели, и появятся подходящие эмодзи.</string>
+    <string name="d621_tip_nextword_chip">✨ Панель подсказывает ваше следующее слово - достаточно коснуться.</string>
+    <string name="d622_tip_language_chip">✨ Отныне %1$s - AdaptKey последовал за вашей сменой языка. Смахните по пробелу, чтобы сменить вручную.</string>
+    <string name="d623_tip_glide_chip">✨ Это был глайд: ваш росчерк стал «%1$s».</string>
+    <string name="d624_tip_tier3_chip">✨ Мини-языковая модель теперь угадывает вместе с вами - больше подсказок в панели.</string>
 </resources>
 

@@ -480,5 +480,11 @@
     <string name="d559_reset_dialog_confirm">Επαναφορά</string>
     <string name="d559_reset_dialog_cancel">Ακύρωση</string>
     <string name="d559_reset_done">Οι συμβουλές θα εμφανιστούν ξανά την επόμενη φορά που κάθε λειτουργία θα ενεργοποιηθεί.</string>
+    <string name="d619_tip_clipboard_chip">✨ Κάτι αντιγράφηκε; Το κείμενό σας περιμένει στη μπάρα ως chip - αγγίξτε για επικόλληση.</string>
+    <string name="d620_tip_emoji_search_chip">✨ Αναζήτηση emoji: πληκτρολογήστε ένα όνομα στο πάνελ και εμφανίζονται τα αντίστοιχα emoji.</string>
+    <string name="d621_tip_nextword_chip">✨ Η μπάρα προτείνει την επόμενη λέξη σας - ένα άγγιγμα αρκεί.</string>
+    <string name="d622_tip_language_chip">✨ Από εδώ και στο εξής %1$s - το AdaptKey ακολούθησε την αλλαγή γλώσσας. Σαρώστε το πλήκτρο διαστήματος για χειροκίνητη αλλαγή.</string>
+    <string name="d623_tip_glide_chip">✨ Αυτό ήταν glide: η σάρωσή σας έγινε «%1$s».</string>
+    <string name="d624_tip_tier3_chip">✨ Το μίνι γλωσσικό μοντέλο μαντεύει πλέον μαζί σας - περισσότερες προτάσεις στη μπάρα.</string>
 </resources>
 

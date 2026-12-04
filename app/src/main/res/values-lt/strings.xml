@@ -420,5 +420,11 @@
     <string name="d559_reset_dialog_confirm">Atstatyti</string>
     <string name="d559_reset_dialog_cancel">Atšaukti</string>
     <string name="d559_reset_done">Patarimai vėl pasirodys, kitą kartą įjungus atitinkamą funkciją.</string>
+    <string name="d619_tip_clipboard_chip">✨ Ką nors nukopijuota? Jūsų tekstas laukia siūlymų juostoje kaip chip - įklijuoti palieskite.</string>
+    <string name="d620_tip_emoji_search_chip">✨ Emojių paieška: įrašykite pavadinimą į skydą ir pasirodys atitinkamos emoji.</string>
+    <string name="d621_tip_nextword_chip">✨ Juosta siūlo jūsų kitą žodį - užtenka paliesti.</string>
+    <string name="d622_tip_language_chip">✨ Nuo šiol %1$s - AdaptKey sekė jūsų kalbos pakeitimą. Rankiniu būdu pakeisti - perbraukite tarpo klavišą.</string>
+    <string name="d623_tip_glide_chip">✨ Tai buvo glide: jūsų brūkšnys tapo „%1$s“.</string>
+    <string name="d624_tip_tier3_chip">✨ Mini kalbos modelis dabar spėja kartu su jumis - daugiau pasiūlymų juostoje.</string>
 </resources>
 

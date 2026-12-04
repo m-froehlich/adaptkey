@@ -420,5 +420,11 @@
     <string name="d559_reset_dialog_confirm">Sıfırla</string>
     <string name="d559_reset_dialog_cancel">İptal</string>
     <string name="d559_reset_done">İpuçları, her özellik bir sonraki kez devreye girdiğinde yeniden gösterilecek.</string>
+    <string name="d619_tip_clipboard_chip">✨ Bir şey mi kopyaladınız? Metniniz çubukta çip olarak bekliyor - yapıştırmak için dokunun.</string>
+    <string name="d620_tip_emoji_search_chip">✨ Emoji arama: panelde bir ad yazın, eşleşen emojiler görünür.</string>
+    <string name="d621_tip_nextword_chip">✨ Çubuk bir sonraki kelimenizi öneriyor - dokunmanız yeterli.</string>
+    <string name="d622_tip_language_chip">✨ Artık %1$s - AdaptKey dil değişiminizi izledi. Elle değiştirmek için boşluk tuşuna kaydırın.</string>
+    <string name="d623_tip_glide_chip">✨ Bu glide\'ydi: kaydırmanız “%1$s” oldu.</string>
+    <string name="d624_tip_tier3_chip">✨ Mini dil modeli artık sizinle tahmin ediyor - çubukta daha fazla öneri.</string>
 </resources>
 

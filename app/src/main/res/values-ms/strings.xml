@@ -420,5 +420,11 @@
     <string name="d559_reset_dialog_confirm">Set semula</string>
     <string name="d559_reset_dialog_cancel">Batal</string>
     <string name="d559_reset_done">Tip akan dipaparkan lagi apabila setiap ciri dicetuskan pada kali berikutnya.</string>
+    <string name="d619_tip_clipboard_chip">✨ Ada yang disalin? Teks anda menunggu di bar cadangan sebagai chip - sentuh untuk menampal.</string>
+    <string name="d620_tip_emoji_search_chip">✨ Carian emoji: taip satu nama dalam panel dan emoji yang sepadan akan muncul.</string>
+    <string name="d621_tip_nextword_chip">✨ Bar mencadangkan perkataan seterusnya anda - sentuh sahaja.</string>
+    <string name="d622_tip_language_chip">✨ Mulai sekarang %1$s - AdaptKey mengikut pertukaran bahasa anda. Leret pada bar ruang untuk menukar secara manual.</string>
+    <string name="d623_tip_glide_chip">✨ Itu ialah glide: leretan anda menjadi “%1$s”.</string>
+    <string name="d624_tip_tier3_chip">✨ Model bahasa mini kini meneka bersama anda - lebih banyak cadangan dalam bar.</string>
 </resources>
 

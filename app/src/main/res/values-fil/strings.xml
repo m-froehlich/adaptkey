@@ -420,5 +420,11 @@
     <string name="d559_reset_dialog_confirm">I-reset</string>
     <string name="d559_reset_dialog_cancel">Kanselahin</string>
     <string name="d559_reset_done">Ang mga tip ay lalabas ulit kapag muling gumana ang bawat feature.</string>
+    <string name="d619_tip_clipboard_chip">✨ May nakopya? Ang teksto mo ay naghihintay sa bar bilang chip - pindutin para i-paste.</string>
+    <string name="d620_tip_emoji_search_chip">✨ Paghahanap ng emoji: mag-type ng pangalan sa panel at lalabas ang katugmang emoji.</string>
+    <string name="d621_tip_nextword_chip">✨ Inirerekomenda ng bar ang susunod mong salita - isang pindot lang.</string>
+    <string name="d622_tip_language_chip">✨ Mula ngayon %1$s - sinunod ng AdaptKey ang paglipat mo ng wika. I-swipe sa space bar para manuwal na magpalit.</string>
+    <string name="d623_tip_glide_chip">✨ Iyon ay glide: naging “%1$s” ang iyong swipe.</string>
+    <string name="d624_tip_tier3_chip">✨ Gumagaya na ang mini language model - mas maraming suhestiyon sa bar.</string>
 </resources>
 

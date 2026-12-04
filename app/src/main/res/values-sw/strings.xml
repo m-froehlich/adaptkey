@@ -420,5 +420,11 @@
     <string name="d559_reset_dialog_confirm">Anza upya</string>
     <string name="d559_reset_dialog_cancel">Ghairi</string>
     <string name="d559_reset_done">Vidokezo vitaonyeshwa tena kila kipengele kikifanya kazi mara inayofuata.</string>
+    <string name="d619_tip_clipboard_chip">✨ Umecopy kitu? Maandishi yako yanaksubiri kwenye ukanda kama chip - gusa kubandika.</string>
+    <string name="d620_tip_emoji_search_chip">✨ Utafutaji wa emoji: andika jina kwenye paneli na emoji zinazofanaka zitaonekana.</string>
+    <string name="d621_tip_nextword_chip">✨ Ukanda unapendekeza neno lako lijalo - kugusa kunatosha.</string>
+    <string name="d622_tip_language_chip">✨ Kuanzia sasa %1$s - AdaptKey imefuata mabadiliko yako ya lugha. Sogeza kwenye kitufe cha nafasi kubadilisha kwa mkono.</string>
+    <string name="d623_tip_glide_chip">✨ Hiku kilikuwa glide: kusogeza kwako kimewa “%1$s”.</string>
+    <string name="d624_tip_tier3_chip">✨ Mfumo mdogo wa lugha sasa unagessa pamoja nawe - mapendekezo zaidi kwenye ukanda.</string>
 </resources>
 

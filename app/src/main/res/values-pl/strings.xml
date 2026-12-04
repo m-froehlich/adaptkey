@@ -420,5 +420,11 @@
     <string name="d559_reset_dialog_confirm">Resetuj</string>
     <string name="d559_reset_dialog_cancel">Anuluj</string>
     <string name="d559_reset_done">Wskazówki pojawią się ponownie przy następnym uruchomieniu danej funkcji.</string>
+    <string name="d619_tip_clipboard_chip">✨ Coś skopiowano? Twój tekst czeka na pasku jako chip - dotknij, aby wkleić.</string>
+    <string name="d620_tip_emoji_search_chip">✨ Wyszukiwanie emoji: wpisz nazwę w panelu, a pojawią się pasujące emoji.</string>
+    <string name="d621_tip_nextword_chip">✨ Pasek podpowiada Twoje następne słowo - wystarczy dotknąć.</string>
+    <string name="d622_tip_language_chip">✨ Od teraz %1$s - AdaptKey poszedł za Twoją zmianą języka. Przesuń po spacji, aby zmienić ręcznie.</string>
+    <string name="d623_tip_glide_chip">✨ To był glide: Twoje przesunięcie stało się „%1$s”.</string>
+    <string name="d624_tip_tier3_chip">✨ Mini model językowy teraz zgaduje razem z Tobą - więcej podpowiedzi na pasku.</string>
 </resources>
 
