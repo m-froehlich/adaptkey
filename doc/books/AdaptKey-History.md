@@ -29292,3 +29292,63 @@ the rebuilt device-glance APK still reads 1.4.24/660 aapt2-verified (sha256
 18e658e3466d5a44343b42903a2a109eb13dcaa7fbb962aaa761c431f2581737, 37,178,204 bytes).
 Commits: title trim (13fb300f), closing docs; push rides the user's own git push.
 
+
+## §626 - D-559: feature tips - the once-per-feature first-use announcements in the suggestion bar (1.4.25/661)
+
+The visibility wish behind the whole tips channel (§533's dictionary rounds already feed it
+retroactively): "Ich möchte gerne neuen Benutzern die tollen Features zeigen, bzw. sie darauf
+aufmerksam machen. Anfangen will ich mit der auto-Korrektur." Three hard constraints came with
+the request, and they shaped everything: the typing flow must never be interrupted ("sonst
+schlachtet man mich und die App wird herabgewertet"), the tip fires at the first
+still-unannounced occurrence rather than the app's literal first, and a dezent reset must live
+on the "Was AdaptKey alles Kann" page - available, but never in the main menu. The four open
+calls were answered the same day, each choosing the proposal as made: trigger = all four
+silent-correction path classes (word replacement incl. umlaut restoration and raw-coordinate
+repair, A-05 split, A-06 merge, D-391 fusion - never §6 capitalisation alone, never chip taps),
+display = takeover, auto-hide = two word commits, chip text = the real typed/corrected pair.
+Number archaeology: the plan's original placeholder numbers D-546..D-553 collided with the
+now-stack (D-546..D-548, D-554..D-558) and were renumbered D-559..D-566 on 2026-11-21 - the
+topics book is the binding list.
+
+Implementation in one sentence: the generic machine (`onboarding/FeatureTips`, the
+D-488/D-606 BlacklistConfirmation shape, one active tip, tap / two-commit budget / field
+change) plus `FeatureTipStore` (per-id flag written at ARMING time, never at dismissal; the
+whole `feature_tip_shown_` prefix excluded from the backup export, because a freshly set-up
+device is meant to re-show the tips). The service's four trigger sites arm strictly AFTER
+their own commit, which is why the budget tick needs no skip flag of the D-488/D-606 kind:
+the commit tail `noteCommitForBlacklistConfirm()` became the shared `noteWordCommitted()`
+(one call site, inside learnWord) and the fresh tip is armed only after that tick has
+passed. Two ordinary render points inject the takeover - `showSuggestions()` behind the
+cursor-control/glide gates, AND `showNextWordPredictions()` (the D-247 learned-chip push
+bypasses showSuggestions entirely, so a single-site injection would have let the tip live
+for exactly one refresh after arming) - and the precedence chain falls out for free:
+blacklist confirm at the choke point outranks the tip, the gates hold it off entirely, the
+direct pushers run past it while they live. The one deliberate yield is the S-06 verbatim
+chip (`showsVerbatimChip`), aligned with the D-618 contract: with the verbatim setting OFF
+there is no escape hatch to protect, so the tip does NOT yield (D-618's own Progress entry
+expected exactly this "degrades into nothing" shape). The chip itself is violet - the bar's
+first free semantics after blue=verbatim, green=learned/confirm, orange=loading,
+red=decide/blacklist - a bold pill with the ✨ prefix. The reset is a link-coloured
+TextView under the D-518 footer note with the standard confirm dialog; it works without any
+restart because the flags are re-read at each trigger, never cached at startup.
+
+Two round lessons worth keeping: the strings pass (`scratchpad/d559_strings.py`) inserts
+BYTES, not text - Python's universal-newline handling would have silently rewritten all 31
+locale files CRLF→LF and turned a 7-line addition into an 800-line diff per file (the files
+are CRLF-dominant with tolerated LF leftovers from the D-618 pass); and the commit-tail
+rename (noteCommitForBlacklistConfirm → noteWordCommitted) is the D-563 semantic widening -
+since this round it is the ordinary word commit's bookkeeping tail, not a blacklist-only one.
+
+Rode 1.4.25/661 (bump 006cbeb3; device-glance APK sha256 1adaaad82768571485b41659036f75c5dbc55afda0715352190d3437716a9168,
+37,214,504 bytes, aapt2-verified, apksigner cert 3201509b...ee3666e). Device confirmation:
+the user's cycle on 1.4.25/661 - "Funktioniert perfekt. Können wir abhaken." - no irritant,
+nothing re-opened; the round closes on that basis. Commits: e7d3cd6c code, ef02a255 docs,
+006cbeb3 bump; push rides the user's own git push. Outlook (plan §8): the mechanism is
+generic and deliberately bored to extend - one `FeatureTipId` entry, one trigger site, one
+string set per future tip; candidates in order of wow: glide (only once it is opted in),
+clipboard chips (every user who copies anything meets them), emoji search, next-word
+prediction acceptance, the D-130 sustained-language promotion, tier-3 LLM predictions;
+auto-split/merge stay folded into the autocorrect tip unless the user ever wants them
+announced as their own feature.
+
+

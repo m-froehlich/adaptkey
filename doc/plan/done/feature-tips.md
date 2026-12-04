@@ -1,11 +1,12 @@
 # AdaptKey — Plan: Feature-Tips (Erstnutzung-Hinweise in der Chip-Leiste)
 
-**Status: OFFEN — IMPLEMENTIERT (2026-12-04), Geräte-Runde ausstehend** (bleibt laut
-`verbatim-chip-setting.md`-Präzedenz offen, bis der Nutzer-Eigentest die Runde schließt; Checkliste
-in §5.7). Die vier Kern-Calls sind entschieden (§4, alle Nutzer-Calls vom 2026-11-18, je der eigene
-Vorschlag): Trigger = alle vier stillen Korrektur-Pfade, Anzeige = Takeover, Auto-Ausblenden = nach
-2 Wort-Commits, Chip-Text = mit echtem Beispiel. Die zwei Neben-Punkte (Backup-Ausschluss,
-violette Chip-Farbe) stehen auf den empfohlenen Werten und wurden nicht widersprochen.
+**Status: ABGESCHLOSSEN — Umsetzung + Geräteabnahme abgeschlossen (2026-12-04): Code + Unit-Tests
+grün (2.126 je Variante), 1.4.25/versionCode 661 als Abschluss-Bump (006cbeb3), Device-Glance-APK
+vom Nutzer auf dem Gerät bestätigt („Funktioniert perfekt. Können wir abhaken."); Plan nach done/
+verschoben, History §626. Die vier Kern-Calls (§4, alle vom 2026-11-18, je der eigene Vorschlag):
+Trigger = alle vier stillen Korrektur-Pfade, Anzeige = Takeover, Auto-Ausblenden = nach 2
+Wort-Commits, Chip-Text = mit echtem Beispiel. Die zwei Neben-Punkte (Backup-Ausschluss,
+violette Chip-Farbe) stehen auf den empfohlenen Werten und wurden nicht widersprochen.**
 
 Origin: Nutzer-Anfrage (2026-11-18) — neuen Benutzern die automatisch wirkenden Features zeigen,
 angefangen mit der Auto-Korrektur: bei der **ersten ausgelösten, noch nicht gemeldeten**
