@@ -58,4 +58,10 @@
          for the dark list surfaces (the light palette's #B26B00 would vanish against #202124).
          Still quieter than the marker's amber: information, not action. -->
     <color name="pack_base_label">#E8B45A</color>
+    <!-- D-564: the feature-tip chip's dark pair - the violet lightened for the dark bar (the light
+         palette's #7C4DFF would sink into #292A2D, the same lift every other chip text gets here)
+         and the pill wash deepened to a dark-violet tint that stays visible against the dark bar
+         background without glowing. -->
+    <color name="suggestion_feature_tip_text">#C9A7FF</color>
+    <color name="suggestion_feature_tip_background">#3A2F55</color>
 </resources>

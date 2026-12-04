@@ -8,6 +8,7 @@ import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.Typeface
+import android.graphics.drawable.GradientDrawable
 import android.util.AttributeSet
 import android.util.TypedValue
 import android.view.Gravity
@@ -262,6 +263,10 @@ class SuggestionBarView @JvmOverloads constructor(
             // colour would imply a third semantic that does not exist (it is the learned chip's green
             // twin wearing the confirm chip's urgency).
             item.kind == SuggestionController.Kind.LEARNED_CAPS_CONFIRM -> R.color.suggestion_blacklist_confirm_text
+            // D-564: the feature-tip chip - violet, the bar's first free chip semantics (discovery/
+            // hint), deliberately not a reuse of any belegte colour (blue=verbatim, green=learned/
+            // confirm, orange=loading, red=decide/blacklist).
+            item.kind == SuggestionController.Kind.FEATURE_TIP -> R.color.suggestion_feature_tip_text
             else -> R.color.suggestion_text
         }
         return TextView(context).apply {
@@ -284,6 +289,23 @@ class SuggestionBarView @JvmOverloads constructor(
                 item.kind == SuggestionController.Kind.LEARNED_CAPS_CONFIRM
             ) {
                 setTypeface(typeface, Typeface.BOLD)
+            }
+            // D-564: the feature-tip chip is bold too - not "decide now" urgency but "this is not one
+            // more prediction"; the pill background below carries the rest of the prominence, so the
+            // type size stays the ordinary 16sp (larger reads loud fast, the opposite of "nicht nerven").
+            // The pill is a rounded GradientDrawable (the clearClipboardButtonView precedent from the
+            // service's own suggestion row), vertically inset so it reads as a capsule, not a full-row
+            // band; the trailing margin gives it air against the neighbours like a pinned chip deserves.
+            if (item.kind == SuggestionController.Kind.FEATURE_TIP) {
+                setTypeface(typeface, Typeface.BOLD)
+                background = GradientDrawable().apply {
+                    setColor(ContextCompat.getColor(context, R.color.suggestion_feature_tip_background))
+                    cornerRadius = dp(FEATURE_TIP_CORNER_RADIUS_DP).toFloat()
+                }
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.WRAP_CONTENT,
+                    LinearLayout.LayoutParams.MATCH_PARENT
+                ).apply { setMargins(0, dp(FEATURE_TIP_VERTICAL_INSET_DP), dp(FEATURE_TIP_TRAILING_GAP_DP), dp(FEATURE_TIP_VERTICAL_INSET_DP)) }
             }
             // D-318: italic marks it as "what you typed", not another tappable emoji result next to it.
             if (query) {
@@ -815,5 +837,12 @@ class SuggestionBarView @JvmOverloads constructor(
         private const val LOADING_TEXT_SP = 20f
         private const val LOADING_TICK_MS = 400L
         private const val LOADING_MAX_DOTS = 3
+        
+        // D-564: the feature-tip pill's own shaping - a fully-round capsule corner (half the bar's
+        // 44dp row, vertically inset by the same 4dp on top and bottom) and an 8dp trailing gap so
+        // the pinned takeover chip keeps a little air against whatever neighbour follows it later.
+        private const val FEATURE_TIP_CORNER_RADIUS_DP = 18
+        private const val FEATURE_TIP_VERTICAL_INSET_DP = 4
+        private const val FEATURE_TIP_TRAILING_GAP_DP = 8
     }
 }

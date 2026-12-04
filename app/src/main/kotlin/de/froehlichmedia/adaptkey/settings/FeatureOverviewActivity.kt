@@ -5,14 +5,19 @@ package de.froehlichmedia.adaptkey.settings
 
 import android.graphics.Typeface
 import android.os.Bundle
+import android.util.TypedValue
 import android.view.View
 import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.TextView
+import android.widget.Toast
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import de.froehlichmedia.adaptkey.R
+import de.froehlichmedia.adaptkey.onboarding.FeatureTipStore
 
 /**
  * D-89: a full, scrollable overview of every AdaptKey feature (see [FeatureCatalog]), so a feature a user
@@ -59,6 +64,39 @@ class FeatureOverviewActivity : SettingsScreenActivity() {
         ).apply { topMargin = (NOTE_SPACING_DP * resources.displayMetrics.density).toInt() }
         note.layoutParams = noteParams
         list.addView(note)
+        // D-565: the feature tips' dezent reset - a plain link-styled afterword to the afterword, not a
+        // numbered entry and not a main-menu item (the user's own placement request). Tap = confirm
+        // dialog (what resetting means), then FeatureTipStore.resetAll + a toast; the running keyboard
+        // service reads the flags freshly at its trigger sites, so the next correction announces again
+        // without any restart - exactly the demo/lecture flow the reset exists for.
+        val resetLink = TextView(this)
+        resetLink.setText(R.string.d559_reset_link)
+        resetLink.setTextColor(ContextCompat.getColor(this, R.color.link_text))
+        resetLink.setTextSize(TypedValue.COMPLEX_UNIT_SP, RESET_LINK_SP)
+        resetLink.setOnClickListener { confirmResetFeatureTips() }
+        val resetParams = LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.WRAP_CONTENT,
+            ViewGroup.LayoutParams.WRAP_CONTENT
+        ).apply { topMargin = (RESET_SPACING_DP * resources.displayMetrics.density).toInt() }
+        resetLink.layoutParams = resetParams
+        list.addView(resetLink)
+    }
+    
+    /**
+     * D-565: the reset's confirmation step - the flag clear is one tap and irreversible for the
+     * current state (until each feature triggers again), so it gets the app's standard dialog shape
+     * and a toast confirmation, mirroring the settings screen's own onboarding replay entry.
+     */
+    private fun confirmResetFeatureTips() {
+        AlertDialog.Builder(this)
+            .setTitle(R.string.d559_reset_dialog_title)
+            .setMessage(R.string.d559_reset_dialog_message)
+            .setPositiveButton(R.string.d559_reset_dialog_confirm) { _, _ ->
+                FeatureTipStore.resetAll(this)
+                Toast.makeText(this, R.string.d559_reset_done, Toast.LENGTH_SHORT).show()
+            }
+            .setNegativeButton(R.string.d559_reset_dialog_cancel, null)
+            .show()
     }
     
     private fun buildEntryView(entry: FeatureCatalog.Entry, topMarginPx: Int): LinearLayout {
@@ -87,5 +125,11 @@ class FeatureOverviewActivity : SettingsScreenActivity() {
         
         // D-518: the trailing note's extra separation from the last numbered entry.
         private const val NOTE_SPACING_DP = 24f
+        
+        // D-565: the reset link - deliberately smaller than the entries' text and a full spacing step
+        // below the note: dezent, but coloured (link_text) so it still reads as klickbar (the D-192
+        // "Learn more" precedent's own trick).
+        private const val RESET_LINK_SP = 14f
+        private const val RESET_SPACING_DP = 24f
     }
 }

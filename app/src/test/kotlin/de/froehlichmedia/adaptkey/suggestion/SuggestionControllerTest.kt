@@ -143,6 +143,28 @@ class SuggestionControllerTest {
     }
     
     @Test
+    fun `D-562 showsVerbatimChip tracks the S-06 chip, pending or not`() {
+        // The feature-tip takeover yields while the "keep as typed" chip is on the bar - and,
+        // per the D-618 contract, deliberately NOT when the setting hides that chip (no escape
+        // hatch to protect; the pinned replacement preview alone is not a yield) nor while a
+        // plain next-word prediction bar is up (pendingAutocorrect null).
+        val on = controller()
+        assertTrue(!on.showsVerbatimChip)
+        on.update("gu", listOf(Suggestion("gut", 5.0)), "gut")
+        assertTrue(on.showsVerbatimChip)
+        on.declineAutocorrect()
+        assertTrue(!on.showsVerbatimChip)
+        
+        val off = SuggestionController(SuggestionConfig(showVerbatimChip = false))
+        off.update("gu", listOf(Suggestion("gut", 5.0)), "gut")
+        assertTrue(!off.showsVerbatimChip, "no verbatim chip on the bar, no yield")
+        
+        val predictions = controller()
+        predictions.update("", listOf(Suggestion("und", 5.0)), null)
+        assertTrue(!predictions.showsVerbatimChip)
+    }
+    
+    @Test
     fun `clear resets all state`() {
         val controller = controller()
         controller.update("ab", listOf(Suggestion("abc", 5.0)), "abx")

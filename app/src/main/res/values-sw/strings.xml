@@ -413,5 +413,12 @@
     <string name="d89_f39_title">Kuchapisha kwa kusogeza (glide typing)</string>
     <string name="d89_f39_desc">Hiari: chora neno kwa mstari mmoja unaoendelea juu ya herufi - maelezano bora huandikwa kwa niaba yako, pamoja na kamusi, kuunganisha alama za sauti na muktadha wako binafsi. Imezimwa kwa chaguo-msingi.</string>
     <string name="d89_footer_note">Kumbuka: tangu mageuzi ya mgawanyo mbadala wa vitufe, ukurasa wa herufi unatoa vibonyezo vinavyohusika vya kawaida moja kwa moja - vitufe vya kona mbili, safu ya nambari pamoja na ishara zake na vichenjaji vya kubonyeza kwa muda vikiwemo - kuandika ya kila siku hauhitaji kwenda kurasa za vibonyezo maalum kabisa.</string>
+    <string name="d559_tip_autocorrect_chip">✨ Usahihishaji otomatiki: “%1$s” → “%2$s”</string>
+    <string name="d559_reset_link">Anza upya vidokezo</string>
+    <string name="d559_reset_dialog_title">Uanze upya vidokezo?</string>
+    <string name="d559_reset_dialog_message">Vidokezo vinavyoonyeshwa mara moja kwa kila kipengele katika ukanda wa mapendekezo (mfano baada ya usahihishaji wa kwanza wa otomatiki) vitaonyeshwa tena kila kipengele kikifanya kazi mara inayofuata.</string>
+    <string name="d559_reset_dialog_confirm">Anza upya</string>
+    <string name="d559_reset_dialog_cancel">Ghairi</string>
+    <string name="d559_reset_done">Vidokezo vitaonyeshwa tena kila kipengele kikifanya kazi mara inayofuata.</string>
 </resources>
 

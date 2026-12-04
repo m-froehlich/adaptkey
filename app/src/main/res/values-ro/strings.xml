@@ -413,5 +413,12 @@
     <string name="d89_f39_title">Tastare prin glisare (glide typing)</string>
     <string name="d89_f39_desc">Opțional: desenează un cuvânt într-o singură linie continuă peste litere - cea mai bună potrivire se scrie pentru tine, cu dicționar, replierea diacriticelor și context personal. Dezactivat în mod implicit.</string>
     <string name="d89_footer_note">Notă: de la reforma atribuirii alternative a tastelor, pagina de litere face practic toate caracterele relevante direct disponibile - taste cu colț dublu, rândul de cifre cu propriile simboluri și ferestrele pop-up de apăsare lungă incluse - tastarea zilnică nu are nevoie niciodată de o vizită la paginile de caractere speciale.</string>
+    <string name="d559_tip_autocorrect_chip">✨ Corectare automată: „%1$s” → „%2$s”</string>
+    <string name="d559_reset_link">Resetează sfaturile</string>
+    <string name="d559_reset_dialog_title">Resetați sfaturile?</string>
+    <string name="d559_reset_dialog_message">Sfaturile afișate o singură dată pentru fiecare funcție în bara de sugestii (de exemplu după prima corectare automată) vor apărea din nou la următoarea activare a fiecărei funcții.</string>
+    <string name="d559_reset_dialog_confirm">Resetare</string>
+    <string name="d559_reset_dialog_cancel">Anulare</string>
+    <string name="d559_reset_done">Sfaturile vor apărea din nou la următoarea activare a fiecărei funcții.</string>
 </resources>
 

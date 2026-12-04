@@ -26,10 +26,13 @@ class FeatureOverviewActivityRoboTest {
         
         val list = activity.findViewById<LinearLayout>(R.id.feature_overview_list)
         // D-518: the catalog entries plus the one trailing italic note (d89_footer_note) after them.
-        assertEquals(FeatureCatalog.ENTRIES.size + 1, list.childCount)
+        // D-565: plus the feature tips' reset link as the very last child.
+        assertEquals(FeatureCatalog.ENTRIES.size + 2, list.childCount)
         val firstEntry = list.getChildAt(0) as LinearLayout
         assertEquals(2, firstEntry.childCount)
-        val note = list.getChildAt(list.childCount - 1) as android.widget.TextView
+        val note = list.getChildAt(list.childCount - 2) as android.widget.TextView
         assertEquals(activity.getString(R.string.d89_footer_note), note.text.toString())
+        val resetLink = list.getChildAt(list.childCount - 1) as android.widget.TextView
+        assertEquals(activity.getString(R.string.d559_reset_link), resetLink.text.toString())
     }
 }

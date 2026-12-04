@@ -413,5 +413,12 @@
     <string name="d89_f39_title">Liukukirjoitus (glide typing)</string>
     <string name="d89_f39_desc">Valinnainen: piirrä sana yhtenäisenä viivana kirjainten yli - paras osuma kirjoitetaan puolestasi, sanakirja, diakriittien taitto ja henkilökohtainen konteksti mukaan lukien. Oletuksena pois.</string>
     <string name="d89_footer_note">Huom: vaihtoehtoisen näppäinjärjestelyn uudistuksen jälkeen kirjainsivu tarjoaa lähes kaikki oleelliset merkit suoraan - kaksoiskulmanäppäimet, numerorivi omine symboleineen ja pitkän painalluksen ponnahdusikkunat mukaan lukien - jokapäiväinen kirjoittaminen ei koskaan tarvitse käyntiä erikoismerkkisivuilla.</string>
+    <string name="d559_tip_autocorrect_chip">✨ Automaattinen korjaus: ”%1$s” → ”%2$s”</string>
+    <string name="d559_reset_link">Nollaa vihjeet</string>
+    <string name="d559_reset_dialog_title">Nollataanko vihjeet?</string>
+    <string name="d559_reset_dialog_message">Vihjeet, jotka näkyvät kerran toimintoa kohden ehdotuspalkissa (esimerkiksi ensimmäisen automaattisen korjauksen jälkeen), näkyvät uudelleen, kun kukin toiminto käynnistyy seuraavan kerran.</string>
+    <string name="d559_reset_dialog_confirm">Nollaa</string>
+    <string name="d559_reset_dialog_cancel">Peruuta</string>
+    <string name="d559_reset_done">Vihjeet näkyvät uudelleen, kun kukin toiminto käynnistyy seuraavan kerran.</string>
 </resources>
 

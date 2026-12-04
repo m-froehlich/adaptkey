@@ -413,5 +413,12 @@
     <string name="d89_f39_title">Scrittura gestuale (glide typing)</string>
     <string name="d89_f39_desc">Opzionale: disegna una parola con un unico tratto continuo sulle lettere - la corrispondenza migliore viene scritta per te, con dizionario, riporto dei diacritici e contesto personale. Disattivata per impostazione predefinita.</string>
     <string name="d89_footer_note">Nota: dalla riforma dell\'assegnazione alternativa dei tasti, la pagina delle lettere rende praticamente tutti i caratteri rilevanti direttamente disponibili - tasti con doppio angolo, riga delle cifre con i propri simboli e popup di pressione prolungata inclusi - la digitazione quotidiana non ha mai bisogno di un passaggio dalle pagine dei caratteri speciali.</string>
+    <string name="d559_tip_autocorrect_chip">✨ Correzione automatica: «%1$s» → «%2$s»</string>
+    <string name="d559_reset_link">Reimposta i suggerimenti</string>
+    <string name="d559_reset_dialog_title">Reimpostare i suggerimenti?</string>
+    <string name="d559_reset_dialog_message">I suggerimenti mostrati una sola volta per funzione nella barra dei suggerimenti (ad esempio dopo la prima correzione automatica) riappariranno al prossimo utilizzo di ciascuna funzione.</string>
+    <string name="d559_reset_dialog_confirm">Reimposta</string>
+    <string name="d559_reset_dialog_cancel">Annulla</string>
+    <string name="d559_reset_done">I suggerimenti riappariranno al prossimo utilizzo di ciascuna funzione.</string>
 </resources>
 

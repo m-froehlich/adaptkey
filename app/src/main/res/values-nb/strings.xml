@@ -413,5 +413,12 @@
     <string name="d89_f39_title">Glide-tasting (sveveskriving)</string>
     <string name="d89_f39_desc">Valgfritt: tegn et ord i én sammenhengende bevegelse over bokstavene - best treff skrives for deg, med ordbok, diakritisk sammenslåing og personlig kontekst. Av som standard.</string>
     <string name="d89_footer_note">Merk: siden den alternative tastendreformsreformen tilbyr bokstavssiden praktisk talt alle relevante tegn direkte - dobbelthjørnetaster, sifferaden med egne symboler og langtrykksvinduer inkludert - hverdagens skriving trenger aldri en omvei til spesialtegn-sidene.</string>
+    <string name="d559_tip_autocorrect_chip">✨ Autokorrektur: «%1$s» → «%2$s»</string>
+    <string name="d559_reset_link">Tilbakestill tips</string>
+    <string name="d559_reset_dialog_title">Tilbakestille tips?</string>
+    <string name="d559_reset_dialog_message">Tipsene som vises én gang per funksjon i forslagsraden (for eksempel etter den første autokorreksjonen), vises igjen neste gang hver funksjon utløses.</string>
+    <string name="d559_reset_dialog_confirm">Tilbakestill</string>
+    <string name="d559_reset_dialog_cancel">Avbryt</string>
+    <string name="d559_reset_done">Tipsene vises igjen neste gang hver funksjon utløses.</string>
 </resources>
 

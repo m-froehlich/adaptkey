@@ -133,7 +133,17 @@ class SuggestionController(private val config: SuggestionConfig) {
          * [update]/[displayed] like every other takeover). Purely informational: the finger that owns
          * the stroke cannot tap it, and a stale tap after the release must not re-commit anything -
          * the released word's alternates are ordinary [NORMAL] chips. */
-        GLIDE_CANDIDATE
+        GLIDE_CANDIDATE,
+        
+        /** D-559/D-562: the feature-tip takeover chip - the suggestion bar's once-per-feature "look
+         * what the app can do" announcement (first entry: the D-559 autocorrect tip), shown after the
+         * install's first still-unannounced silent correction. Built by the service from the tip's
+         * already-finished text (the onboarding package's ActiveTip carries it) and injected by the
+         * ordinary render pipeline as the bar's sole content (the takeover shape [BLACKLIST_CONFIRM]
+         * established), never routed through [update]/[displayed] - there is no composing token to
+         * rank it against. Purely informational: a tap dismisses the tip and never commits anything
+         * (see [word]'s own emptiness). */
+        FEATURE_TIP
     }
     
     /**
@@ -214,6 +224,18 @@ class SuggestionController(private val config: SuggestionConfig) {
     fun declineAutocorrect() {
         pendingReplacement = null
     }
+    
+    /**
+     * D-562: true while the S-06 verbatim "keep as typed" chip is on the bar - the feature-tip
+     * takeover yields to it, so the announcement can never rob the user of the keep-as-typed
+     * decision. Exactly [displayed]'s own VERBATIM condition (a pending replacement AND
+     * [SuggestionConfig.showVerbatimChip]): with the D-618 setting off there is no escape hatch to
+     * protect - the user has chosen "never ask", the pinned replacement preview keeps flowing below
+     * every takeover as it already does, and the tip does not step aside (the D-618 Progress entry's
+     * own "the precedence degrades into nothing" expectation).
+     */
+    val showsVerbatimChip: Boolean
+        get() = pendingReplacement != null && config.showVerbatimChip
     
     /** Clears all state, e.g. after a token has been committed. */
     fun clear() {

@@ -413,5 +413,12 @@
     <string name="d89_f39_title">Slydantis rašymas (glide typing)</string>
     <string name="d89_f39_desc">Nebūtina: nupiešk žodį viena nenutrūkstama linija per raides - geriausias atitikmušas parašomas už tave, su žodynu, diakritinių ženklų sudengimu ir asmeniniu kontekstu. Pagal nutylėjimą išjungta.</string>
     <string name="d89_footer_note">Pastaba: nuo alternatyvios klaviatūros paskirstymo reformos raidžių puslapis padaro beveik visus svarbius simbolius tiesiogiai prieinamus - dvigubo kampo klavišai, skaitmenų eilė su savais simboliais ir ilgo paspaudimo iškylantieji langai įskaitant - kasdieniam rašymui niekada nereikia užsukti į specialiųjų simbolių puslapius.</string>
+    <string name="d559_tip_autocorrect_chip">✨ Automatinis taisymas: „%1$s“ → „%2$s“</string>
+    <string name="d559_reset_link">Atstatyti patarimus</string>
+    <string name="d559_reset_dialog_title">Atstatyti patarimus?</string>
+    <string name="d559_reset_dialog_message">Patarimai, vieną kartą kiekvienai funkcijai rodomi siūlymų juostoje (pvz., po pirmojo automatinio taisymo), vėl pasirodys, kitą kartą įjungus atitinkamą funkciją.</string>
+    <string name="d559_reset_dialog_confirm">Atstatyti</string>
+    <string name="d559_reset_dialog_cancel">Atšaukti</string>
+    <string name="d559_reset_done">Patarimai vėl pasirodys, kitą kartą įjungus atitinkamą funkciją.</string>
 </resources>
 

@@ -413,5 +413,12 @@
     <string name="d89_f39_title">Pisanie gestami (glide typing)</string>
     <string name="d89_f39_desc">Opcjonalnie: przesuń palcem po literach jednym ciągiem - najlepsze dopasowanie zostanie wpisane za ciebie, ze słownikiem, odwzorowaniem diakrytyków i osobistym kontekstem. Domyślnie wyłączone.</string>
     <string name="d89_footer_note">Uwaga: od reformy alternatywnego przypisania klawiszy strona liter udostępnia praktycznie wszystkie istotne znaki bezpośrednio - klawisze z podwójnym narożnikiem, rząd cyfr z własnymi symbolami i wyskakujące okna długiego przytrzymania włącznie - codzienne pisanie nigdy nie potrzebuje wycieczki na strony znaków specjalnych.</string>
+    <string name="d559_tip_autocorrect_chip">✨ Autokorekta: „%1$s” → „%2$s”</string>
+    <string name="d559_reset_link">Zresetuj wskazówki</string>
+    <string name="d559_reset_dialog_title">Zresetować wskazówki?</string>
+    <string name="d559_reset_dialog_message">Wskazówki pokazywane raz na funkcję na pasku podpowiedzi (np. po pierwszej autokorekcie) pojawią się ponownie przy następnym uruchomieniu danej funkcji.</string>
+    <string name="d559_reset_dialog_confirm">Resetuj</string>
+    <string name="d559_reset_dialog_cancel">Anuluj</string>
+    <string name="d559_reset_done">Wskazówki pojawią się ponownie przy następnym uruchomieniu danej funkcji.</string>
 </resources>
 

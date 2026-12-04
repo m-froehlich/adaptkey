@@ -71,4 +71,12 @@
          pending" signal, D-594; this one is an information, not an action). Darker and quieter
          than the marker amber so the two never read as the same statement. -->
     <color name="pack_base_label">#B26B00</color>
+    <!-- D-564: the feature-tip chip's pair - violet, the suggestion bar's first free chip semantics
+         ("look what the app can do", a discovery, not a state and not a decision). Text: a kräftiges
+         Material Deep Purple A200-class violet, clearly apart from verbatim's blue (keep as typed),
+         learned/confirm's green, loading's orange and the blacklist/confirm red. Background: the
+         angedeckte pill wash behind the takeover chip, quieter than the text so the ✨ line reads
+         first. Both colours are mode-dependent and have their values-night twins. -->
+    <color name="suggestion_feature_tip_text">#7C4DFF</color>
+    <color name="suggestion_feature_tip_background">#E8DDFF</color>
 </resources>

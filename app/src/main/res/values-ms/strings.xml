@@ -413,5 +413,12 @@
     <string name="d89_f39_title">Taipan luncur (glide typing)</string>
     <string name="d89_f39_desc">Pilihan: lukis satu perkataan dalam satu garisan berterusan merentas huruf - padanan terbaik ditaip untuk anda, dengan kamus, pelipatan diakritik dan konteks peribadi. Dimatikan secara lalai.</string>
     <string name="d89_footer_note">Nota: sejak pembaharuan penugasan kekunci alternatif, halaman huruf menyediakan hampir semua aksara relevan secara terus - kekunci sudut berganda, baris digit dengan simbolnya sendiri dan tetingkap pop tekanan panjang termasuk - menaip harian tidak pernah perlu singgah ke halaman aksara khas.</string>
+    <string name="d559_tip_autocorrect_chip">✨ Pembetulan automatik: “%1$s” → “%2$s”</string>
+    <string name="d559_reset_link">Set semula tip</string>
+    <string name="d559_reset_dialog_title">Set semula tip?</string>
+    <string name="d559_reset_dialog_message">Tip yang dipaparkan sekali bagi setiap ciri dalam bar cadangan (contohnya selepas pembetulan automatik pertama) akan dipaparkan lagi apabila setiap ciri dicetuskan pada kali berikutnya.</string>
+    <string name="d559_reset_dialog_confirm">Set semula</string>
+    <string name="d559_reset_dialog_cancel">Batal</string>
+    <string name="d559_reset_done">Tip akan dipaparkan lagi apabila setiap ciri dicetuskan pada kali berikutnya.</string>
 </resources>
 

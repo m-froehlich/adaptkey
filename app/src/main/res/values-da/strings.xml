@@ -413,5 +413,12 @@
     <string name="d89_f39_title">Glide-indtastning (strøgskrivning)</string>
     <string name="d89_f39_desc">Valgfrit: tegn et ord i én sammenhængende bevægelse over bogstaverne - det bedste match skrives for dig, med ordbog, diakritisk sammenfoldning og personlig kontekst. Fra som standard.</string>
     <string name="d89_footer_note">Bemærk: siden den alternative tastetildelingsreform tilbyder bogstavssiden praktisk talt alle relevante tegn direkte - dobbelthjørnetaster, cifferækken med egne symboler og langtrykspopups inkluderet - hverdagsskrivning behøver aldrig en omvej til specialtegn-siderne.</string>
+    <string name="d559_tip_autocorrect_chip">✨ Autokorrektur: »%1$s« → »%2$s«</string>
+    <string name="d559_reset_link">Nulstil tips</string>
+    <string name="d559_reset_dialog_title">Nulstil tips?</string>
+    <string name="d559_reset_dialog_message">Tipsene, der vises én gang pr. funktion i forslagslinjen (f.eks. efter den første autokorrektur), vises igen, næste gang hver funktion aktiveres.</string>
+    <string name="d559_reset_dialog_confirm">Nulstil</string>
+    <string name="d559_reset_dialog_cancel">Annuller</string>
+    <string name="d559_reset_done">Tipsene vises igen, næste gang hver funktion aktiveres.</string>
 </resources>
 

@@ -413,5 +413,12 @@
     <string name="d89_f39_title">Sirishtirib yozish (glide typing)</string>
     <string name="d89_f39_desc">Ixtiyoriy: so\'zni harflar ustidan uzluksiz bir chiziq bilan chizing - eng yaxshi moslik siz uchun yoziladi; lug\'at, diakritik moslashtirish va shaxsiy kontekst bilan. Standart bo\'yicha o\'chirilgan.</string>
     <string name="d89_footer_note">Eslatma: alternativ tugma taqsimoti islohotidan beri harflar sahifasi deyarli barcha tegishli belgilarni to\'g\'ridan-to\'g\'ri mavjud qiladi - ikki burchakli tugmalar, o\'z belgilari bilan raqamlar qatori va uzoq bosish oynalari ham shu jumladan - kundalik yozish uchun maxsus belgilar sahifalariga murojaat qilish hech qachon kerak emas.</string>
+    <string name="d559_tip_autocorrect_chip">✨ Avtomatik tuzatish: “%1$s” → “%2$s”</string>
+    <string name="d559_reset_link">Maslahatlarni tiklash</string>
+    <string name="d559_reset_dialog_title">Maslahatlarni tiklashmi?</string>
+    <string name="d559_reset_dialog_message">Taklif panelida har bir funksiya uchun bir marta ko‘rsatiladigan maslahatlar (masalan, birinchi avtomatik tuzatishdan so‘ng) har bir funksiya yana ishga tushganda qaytadan ko‘rsatiladi.</string>
+    <string name="d559_reset_dialog_confirm">Tiklash</string>
+    <string name="d559_reset_dialog_cancel">Bekor qilish</string>
+    <string name="d559_reset_done">Maslahatlar har bir funksiya yana ishga tushganda qaytadan ko‘rsatiladi.</string>
 </resources>
 

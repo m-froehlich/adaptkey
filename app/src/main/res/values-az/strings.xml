@@ -413,5 +413,12 @@
     <string name="d89_f39_title">Sürüşərək yazma (glide typing)</string>
     <string name="d89_f39_desc">İstəyə bağlı: sözu hərflər üzərində fasiləsiz bir xəttlə çizin - ən yaxşı uyğunluq sizin əvəzinizə yazılır; lüğət, diakritik uyğunlaşdırma və şəxsi kontekst daxil olmaqla. Standart olaraq bağlı.</string>
     <string name="d89_footer_note">Qeyd: alternativ düymə bölgüsü islahatından bəri hərf səhifəsi demək olar bütün müvafiq simvolları birbaşa əlçatan edir - ikiqutbu düymələr, öz simvolları ilə rəqəm sırası və uzun basma pəncərələri daxil olmaqla - gündəlik yazma üçün xüsusi simvol səhifələrinə müraciət heç vaxt lazım deyil.</string>
+    <string name="d559_tip_autocorrect_chip">✨ Avtomatik düzəliş: «%1$s» → «%2$s»</string>
+    <string name="d559_reset_link">Məsləhətləri sıfırla</string>
+    <string name="d559_reset_dialog_title">Məsləhətlər sıfırlansın?</string>
+    <string name="d559_reset_dialog_message">Təklif panelində hər funksiya üçün bir dəfə göstərilən məsləhətlər (məsələn, ilk avtomatik düzəlişdən sonra) hər funksiya növbəti dəfə işə düşəndə yenidən göstəriləcək.</string>
+    <string name="d559_reset_dialog_confirm">Sıfırla</string>
+    <string name="d559_reset_dialog_cancel">Ləğv et</string>
+    <string name="d559_reset_done">Məsləhətlər hər funksiya növbəti dəfə işə düşəndə yenidən göstəriləcək.</string>
 </resources>
 

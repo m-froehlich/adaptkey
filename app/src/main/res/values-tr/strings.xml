@@ -413,5 +413,12 @@
     <string name="d89_f39_title">Kaydırarak yazma (glide typing)</string>
     <string name="d89_f39_desc">İsteğe bağlı: bir kelimeyi harflerin üzerinde kesintisiz bir çizgiyle çizin - en iyi eşleşme sizin adınıza yazılır; sözlük, diakritik eşleme ve kişisel bağlam dahil. Varsayılan olarak kapalı.</string>
     <string name="d89_footer_note">Not: alternatif tuş ataması reformundan bu yana harf sayfası ilgili karakterlerin neredeyse tamamını doğrudan sunar - çift köşeli tuşlar, kendi sembolleriyle rakam sırası ve uzun basma pencereleri dahil - günlük yazma için özel karakter sayfalarına uğramak hiç gerekmez.</string>
+    <string name="d559_tip_autocorrect_chip">✨ Otomatik düzeltme: “%1$s” → “%2$s”</string>
+    <string name="d559_reset_link">İpuçlarını sıfırla</string>
+    <string name="d559_reset_dialog_title">İpuçları sıfırlansın mı?</string>
+    <string name="d559_reset_dialog_message">Öneri çubuğunda her özellik için bir kez gösterilen ipuçları (örneğin ilk otomatik düzeltmeden sonra), her özellik bir sonraki kez devreye girdiğinde yeniden gösterilecek.</string>
+    <string name="d559_reset_dialog_confirm">Sıfırla</string>
+    <string name="d559_reset_dialog_cancel">İptal</string>
+    <string name="d559_reset_done">İpuçları, her özellik bir sonraki kez devreye girdiğinde yeniden gösterilecek.</string>
 </resources>
 

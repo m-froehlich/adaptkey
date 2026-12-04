@@ -413,5 +413,12 @@
     <string name="d89_f39_title">Klizno tipkanje (glide typing)</string>
     <string name="d89_f39_desc">Neobavezno: nacrtaj riječ jednim povezanim pokretom preko slova - najbolja podudarnost upisuje se umjesto tebe, uz rječnik, preslikavanje dijakritika i osobni kontekst. Zadano isključeno.</string>
     <string name="d89_footer_note">Napomena: od reforme alternativne raspodjele tipki stranica slova čini praktički sve relevantne znakove izravno dostupnima - tipke s dvostrukim kutom, red znamenki s vlastitim simbolima i skočni prozori dugog pritiska uključeni - svakodnevno tipkanje nikada ne treba posjet stranicama posebnih znakova.</string>
+    <string name="d559_tip_autocorrect_chip">✨ Automatska korekcija: „%1$s” → „%2$s”</string>
+    <string name="d559_reset_link">Resetiraj savjete</string>
+    <string name="d559_reset_dialog_title">Resetirati savjete?</string>
+    <string name="d559_reset_dialog_message">Savjeti koji se u traci prijedloga prikazuju jednom po funkciji (npr. nakon prve automatske korekcije) prikazat će se ponovno pri sljedećem aktiviranju svake funkcije.</string>
+    <string name="d559_reset_dialog_confirm">Resetiraj</string>
+    <string name="d559_reset_dialog_cancel">Odustani</string>
+    <string name="d559_reset_done">Savjeti će se ponovno prikazati pri sljedećem aktiviranju svake funkcije.</string>
 </resources>
 

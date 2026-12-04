@@ -413,5 +413,12 @@
     <string name="d89_f39_title">Libisev kirjutamine (glide typing)</string>
     <string name="d89_f39_desc">Valikuline: joonista sõna ühe katkematu joonega tähtede peale - parim vaste kirjutatakse sinu eest, koos sõnaraamatu, diakriitika-teisenduse ja isikliku kontekstiga. Vaikimisi väljas.</string>
     <string name="d89_footer_note">Märkus: alternatiivse klahvijaotuse reformi järel pakub tähtede leht peaaegu kõiki olulisi märke otse - topelt-nurgaklahvid, numbrite rida oma sümbolitega ja pikalt vajutamise hüpikaknad kaasa arvatud - igapäevane tippimine ei vaja kunagi külastust erimärkide lehtedele.</string>
+    <string name="d559_tip_autocorrect_chip">✨ Automaatkorrektsus: „%1$s“ → „%2$s“</string>
+    <string name="d559_reset_link">Lähtesta vihjed</string>
+    <string name="d559_reset_dialog_title">Lähtestada vihjed?</string>
+    <string name="d559_reset_dialog_message">Soovitusribal iga funktsiooni kohta korra kuvatavad vihjed (näiteks pärast esimest automaatskorrektsiooni) kuvatakse uuesti, kui iga funktsioon järgmisel korral käivitub.</string>
+    <string name="d559_reset_dialog_confirm">Lähtesta</string>
+    <string name="d559_reset_dialog_cancel">Tühista</string>
+    <string name="d559_reset_done">Vihjed kuvatakse uuesti, kui iga funktsioon järgmisel korral käivitub.</string>
 </resources>
 

@@ -413,5 +413,12 @@
     <string name="d89_f39_title">Csúszó gépelés (glide typing)</string>
     <string name="d89_f39_desc">Opcionális: rajzolj egy szót egy folyamatos vonallal a betűk fölött - a legjobb találat beíródik helyetted, szótárral, ékezet-hajtogatással és személyes kontextussal. Alapból ki.</string>
     <string name="d89_footer_note">Megjegyzés: az alternatív billentyűhozzárendelés reformja óta a betűoldal a releváns karakterek gyakorlatilag mindegyikét közvetlenül elérhetővé teszi - duplasarkú billentyűk, a saját szimbólumokkal rendelkező numsor és a hosszú nyomás felugró ablakai is - a mindennapi gépelésnek soha nincs szüksége kitérésre a speciális karakterek oldalaira.</string>
+    <string name="d559_tip_autocorrect_chip">✨ Automatikus javítás: „%1$s” → „%2$s”</string>
+    <string name="d559_reset_link">Tippek visszaállítása</string>
+    <string name="d559_reset_dialog_title">Visszaállítja a tippeket?</string>
+    <string name="d559_reset_dialog_message">A javasoltsávban funkciónként egyszer megjelenő tippek (például az első automatikus javítás után) a funkció következő aktiválásakor újra megjelennek.</string>
+    <string name="d559_reset_dialog_confirm">Visszaállítás</string>
+    <string name="d559_reset_dialog_cancel">Mégse</string>
+    <string name="d559_reset_done">A tippek a funkció következő aktiválásakor újra megjelennek.</string>
 </resources>
 

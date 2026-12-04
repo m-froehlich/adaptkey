@@ -413,5 +413,12 @@
     <string name="d89_f39_title">Mengetik geser (glide typing)</string>
     <string name="d89_f39_desc">Opsional: gambar sebuah kata dalam satu garisan menerus di atas huruf - padanan terbaik diketik untukmu, dengan kamus, pelipatan diakritik dan konteks pribadi. Dimatikan secara bawaan.</string>
     <string name="d89_footer_note">Catatan: sejak reformasi penugasan tombol alternatif, halaman huruf menyediakan hampir semua karakter relevan secara langsung - tombol sudut ganda, barisan digit dengan simbolnya sendiri, dan jendela pop tekanan panjang termasuk - mengetik sehari-hari tidak pernah perlu mampir ke halaman karakter khusus.</string>
+    <string name="d559_tip_autocorrect_chip">✨ Koreksi otomatis: “%1$s” → “%2$s”</string>
+    <string name="d559_reset_link">Setel ulang tips</string>
+    <string name="d559_reset_dialog_title">Setel ulang tips?</string>
+    <string name="d559_reset_dialog_message">Tips yang ditampilkan sekali per fitur di bilah saran (misalnya setelah koreksi otomatis pertama) akan ditampilkan lagi saat masing-masing fitur aktif berikutnya.</string>
+    <string name="d559_reset_dialog_confirm">Setel ulang</string>
+    <string name="d559_reset_dialog_cancel">Batal</string>
+    <string name="d559_reset_done">Tips akan muncul lagi saat masing-masing fitur aktif berikutnya.</string>
 </resources>
 

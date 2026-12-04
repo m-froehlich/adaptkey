@@ -413,5 +413,12 @@
     <string name="d89_f39_title">Pag-slide sa pag-type (glide typing)</string>
     <string name="d89_f39_desc">Opsyonal: guhit ang salita sa isang tuloy-tuloy na linya sa mga titik - ang pinakamahusay na tugma ay mai-type para sa iyo, kasama ang diksyunaryo, pag-tiklop ng mga diakritiko at personal na konteksto. Nakasara bilang default.</string>
     <string name="d89_footer_note">Paalala: mula nang reporma sa alternatibong pagtatalaga ng mga key, ginagawang direktang available ng pahina ng mga titik ang praktikal na lahat ng mahahalagang karakter - mga key na dobleng sulok, ang hilera ng mga digit na may sariling mga simbolo, at mga pop-up ng mahabang pagpindot kasama - hindi kailanman kailangan ng pang-araw-araw na pag-type na daanan ang mga pahina ng mga espesyal na karakter.</string>
+    <string name="d559_tip_autocorrect_chip">✨ Awtomatikong pagwawasto: “%1$s” → “%2$s”</string>
+    <string name="d559_reset_link">I-reset ang mga tip</string>
+    <string name="d559_reset_dialog_title">I-reset ang mga tip?</string>
+    <string name="d559_reset_dialog_message">Ang mga tip na ipinapakita nang isang beses bawat feature sa bar ng mga suhestiyon (halimbawa pagkatapos ng unang awtomatikong pagwawasto) ay ipapakita ulit kapag muling gumana ang bawat feature.</string>
+    <string name="d559_reset_dialog_confirm">I-reset</string>
+    <string name="d559_reset_dialog_cancel">Kanselahin</string>
+    <string name="d559_reset_done">Ang mga tip ay lalabas ulit kapag muling gumana ang bawat feature.</string>
 </resources>
 

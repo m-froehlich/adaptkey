@@ -413,5 +413,12 @@
     <string name="d89_f39_title">Glide-typen (veegtypen)</string>
     <string name="d89_f39_desc">Optioneel: trek een woord in één doorlopende lijn over de letters - de beste match wordt voor je getypt, met woordenboek, diakrieten-samenvoeging en persoonlijke context. Standaard uit.</string>
     <string name="d89_footer_note">Let op: sinds de alternatieve-toetsindelingshervorming biedt de letterspagina vrijwel alle relevante tekens direct - dubbelhoektoetsen, de cijferrij met eigen symbolen en de ingedrukt-houd-popups inbegrepen - alledaags typen heeft nooit een omweg naar de specialetekenspagina\'s nodig.</string>
+    <string name="d559_tip_autocorrect_chip">✨ Autocorrectie: “%1$s” → “%2$s”</string>
+    <string name="d559_reset_link">Tips herstellen</string>
+    <string name="d559_reset_dialog_title">Tips herstellen?</string>
+    <string name="d559_reset_dialog_message">De tips die per functie één keer in de suggestiebalk verschijnen (bijvoorbeeld na de eerste autocorrectie) verschijnen opnieuw zodra elke functie de volgende keer actief wordt.</string>
+    <string name="d559_reset_dialog_confirm">Herstellen</string>
+    <string name="d559_reset_dialog_cancel">Annuleren</string>
+    <string name="d559_reset_done">De tips verschijnen opnieuw zodra elke functie de volgende keer actief wordt.</string>
 </resources>
 

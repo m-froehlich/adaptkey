@@ -413,5 +413,12 @@
     <string name="d89_f39_title">Glide-typing (svepskrivning)</string>
     <string name="d89_f39_desc">Valfritt: rita ett ord i ett sammanhängande stråk över bokstäverna - bästa träffen skrivs åt dig, med ordbok, diakritisk sammanfogning och personlig kontext. Av som standard.</string>
     <string name="d89_footer_note">Obs: sedan den alternativa tangenttilldelningsreformen erbjuder bokstavssidan praktiskt taget alla relevanta tecken direkt - dubbelhörnstangenter, sifferaden med egna symboler och långtryckspopups inräknade - vardagligt skrivande behöver aldrig en omväg till specialteckensidorna.</string>
+    <string name="d559_tip_autocorrect_chip">✨ Autokorrigering: ”%1$s” → ”%2$s”</string>
+    <string name="d559_reset_link">Återställ tips</string>
+    <string name="d559_reset_dialog_title">Återställa tips?</string>
+    <string name="d559_reset_dialog_message">Tipsen som visas en gång per funktion i förslagsfältet (till exempel efter den första autokorrigeringen) visas igen nästa gång respektive funktion aktiveras.</string>
+    <string name="d559_reset_dialog_confirm">Återställ</string>
+    <string name="d559_reset_dialog_cancel">Avbryt</string>
+    <string name="d559_reset_done">Tipsen visas igen nästa gång respektive funktion aktiveras.</string>
 </resources>
 

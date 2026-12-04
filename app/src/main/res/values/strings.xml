@@ -168,6 +168,17 @@
     <string name="d353_autocorrect_aggressiveness_summary">How eagerly a correction is applied. Off: nothing is ever changed silently, only offered as a tap. Cautious applies fewer corrections automatically, Aggressive more.</string>
     <string name="d618_verbatim_chip_title">\"As typed\" chip</string>
     <string name="d618_verbatim_chip_summary">Shows an \"as typed\" chip first whenever the word would be silently corrected - tapping it keeps your input (a space is added) and teaches the keyboard the word.</string>
+    <!-- D-559/D-565/D-566: the feature tips - the once-per-feature first-use announcements in the
+         suggestion bar, plus the reset link on the feature overview page. The chip text deliberately
+         shows the real before/after pair (Nutzer-Call 2026-11-18); keep every locale's chip format
+         short, the bar is one narrow line. -->
+    <string name="d559_tip_autocorrect_chip">✨ Autocorrect: \"%1$s\" → \"%2$s\"</string>
+    <string name="d559_reset_link">Reset feature tips</string>
+    <string name="d559_reset_dialog_title">Reset feature tips?</string>
+    <string name="d559_reset_dialog_message">The tips shown once per feature in the suggestion bar (for example after the first autocorrect) will be shown again the next time each feature kicks in.</string>
+    <string name="d559_reset_dialog_confirm">Reset</string>
+    <string name="d559_reset_dialog_cancel">Cancel</string>
+    <string name="d559_reset_done">The tips will appear again the next time each feature kicks in.</string>
     <string name="d353_autocorrect_aggressiveness_off">Off</string>
     <string name="d353_autocorrect_aggressiveness_cautious">Cautious</string>
     <string name="d353_autocorrect_aggressiveness_medium">Medium</string>

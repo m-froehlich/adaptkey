@@ -129,6 +129,12 @@ import de.froehlichmedia.adaptkey.language.LanguageProfileLoader
 import de.froehlichmedia.adaptkey.language.LanguageRulesRegistry
 import de.froehlichmedia.adaptkey.language.SuggestedLanguages
 import de.froehlichmedia.adaptkey.language.SpaceInstallFlashStore
+import de.froehlichmedia.adaptkey.onboarding.ActiveTip
+import de.froehlichmedia.adaptkey.onboarding.FeatureTipId
+import de.froehlichmedia.adaptkey.onboarding.FeatureTips
+import de.froehlichmedia.adaptkey.onboarding.FeatureTipStore
+import de.froehlichmedia.adaptkey.onboarding.OnboardingStore
+import de.froehlichmedia.adaptkey.onboarding.OnboardingView
 import de.froehlichmedia.adaptkey.prediction.AdaptiveLearning
 import de.froehlichmedia.adaptkey.prediction.CapitalisationProposal
 import de.froehlichmedia.adaptkey.prediction.HighCertaintyCapitalisation
@@ -137,8 +143,6 @@ import de.froehlichmedia.adaptkey.prediction.Tier3FamilyRequest
 import de.froehlichmedia.adaptkey.prediction.Tier3Orchestrator
 import de.froehlichmedia.adaptkey.prediction.Tier3Outcome
 import de.froehlichmedia.adaptkey.prediction.Tier3Result
-import de.froehlichmedia.adaptkey.onboarding.OnboardingStore
-import de.froehlichmedia.adaptkey.onboarding.OnboardingView
 import de.froehlichmedia.adaptkey.prediction.onnx.OnnxTier3Provider
 import de.froehlichmedia.adaptkey.prediction.onnx.Tier3ModelStorage
 import de.froehlichmedia.adaptkey.settings.AdaptSettings
@@ -222,13 +226,20 @@ class AdaptKeyService : InputMethodService() {
     // the drag-down (reject: unlearn + casing-scoped veto). Mirror of the D-488 machine with the opposite
     // polarity; the two machines exclude each other (one takeover chip at a time).
     private val capsLearnConfirmation = LearnedCasingConfirmation()
+    // D-559/D-560: the feature-tip machine - at most one first-use announcement chip ("look what the
+    // app can do") active at a time, armed by the install's first still-unannounced silent correction
+    // (FeatureTipStore decides whether a trigger may arm at all; the flag is written at arming, D-561).
+    // Resolved by a tap, the D-563 two-commit budget (ticked in noteWordCommitted) or the field change.
+    // Never blocks typing: the chip rides the ordinary render pipeline (D-562) and yields to a pending
+    // S-06 replacement preview, so autocorrect itself stays fully functional underneath it.
+    private val featureTips = FeatureTips()
     // D-488: true for exactly the one learnWord()/learnHyphenCompound() call that ARMED the chip from the
     // escalation branch - the arming commit itself must not count toward the chip's two-commit yield
-    // threshold (the user has not typed past the chip yet at that moment); noteCommitForBlacklistConfirm()
+    // threshold (the user has not typed past the chip yet at that moment); noteWordCommitted()
     // consumes it once and skips that count.
     private var blacklistConfirmArmedDuringCommit = false
     // D-606: the same single-shot skip, for the "Groß gelernt: X" chip - its arming promotion is the very
-    // commit that would otherwise tick the yield counter (noteCommitForBlacklistConfirm's tail), so the
+    // commit that would otherwise tick the yield counter (noteWordCommitted's tail), so the
     // flag tells that tail to consume the tick once.
     private var capsConfirmArmedDuringCommit = false
     // D-323: the fixed-height row hosting suggestionBar plus clearClipboardButtonView/cancelEmojiSearchButtonView
@@ -1852,7 +1863,7 @@ class AdaptKeyService : InputMethodService() {
     
     /**
      * D-488: the D-177 escalation branch's arming variant - the flag tells this same commit's own tail
-     * [noteCommitForBlacklistConfirm] call not to count the arming commit toward the yield threshold.
+     * [noteWordCommitted] call not to count the arming commit toward the yield threshold.
      * Set only when the arm actually landed (a chip already pending for another word leaves the count
      * untouched).
      */
@@ -1919,22 +1930,31 @@ class AdaptKeyService : InputMethodService() {
      * rejects it (never blacklists) exactly like the drag-down would. The commit that ARMED the chip
      * from the escalation branch is skipped once via [blacklistConfirmArmedDuringCommit]: at that
      * moment the user has not typed past the chip yet.
+     *
+     * D-606: the "Groß gelernt: X" chip ticks with the same commit tail - its own arming promotion is
+     * skipped once via the flag, and the two-commit yield resolves as an explicit KEPT (no store
+     * write either way; a KEPT settle only clears the chip). The if/else keeps the tick itself (not
+     * just the settle) off the arming commit, exactly like the D-488 skip above.
+     *
+     * D-563: the feature-tip machine ticks in the same tail - a word committed while a tip is up is
+     * exactly the "next word" its budget counts ([FeatureTips.onWordCommitted]). It needs no skip
+     * flag of its own: every feature-tip arming site runs in finalizeAndCommit's own tail, AFTER this
+     * commit's learnWord() (and therefore this tick) has already returned, so the triggering commit
+     * can never tick the tip it just armed. Renamed from noteCommitForBlacklistConfirm: since D-563
+     * this is the ordinary word commit's shared bookkeeping tail, not a blacklist-only one.
      */
-    private fun noteCommitForBlacklistConfirm() {
+    private fun noteWordCommitted() {
         if (blacklistConfirmArmedDuringCommit) {
             blacklistConfirmArmedDuringCommit = false
         } else {
             settleBlacklistConfirmation(blacklistConfirmation.onCommit())
         }
-        // D-606: the "Groß gelernt: X" chip ticks with the same commit tail - its own arming promotion is
-        // skipped once via the flag, and the two-commit yield resolves as an explicit KEPT (no store
-        // write either way; a KEPT settle only clears the chip). The if/else keeps the tick itself (not
-        // just the settle) off the arming commit, exactly like the D-488 skip above.
         if (capsConfirmArmedDuringCommit) {
             capsConfirmArmedDuringCommit = false
         } else {
             settleCapsLearnConfirmation(capsLearnConfirmation.onCommit())
         }
+        featureTips.onWordCommitted()
     }
     
     /**
@@ -3450,6 +3470,9 @@ class AdaptKeyService : InputMethodService() {
         composing.setLength(0)
         // D-536: same rule as clearComposing's own - the pending glide word dies with the field.
         glidePendingCommit = null
+        // D-563: same rule - the feature tip dies with the field, never resumes in the next one (the
+        // shown flag is already persisted, so nothing is ever re-shown because of this).
+        featureTips.onFieldFinished()
         clearSuggestions()
         // D-68: the typing pattern (T-04) is no longer re-derived here - it is now an explicit user choice
         // (see CalibrationActivity), not something inferred from live typing.
@@ -5858,6 +5881,13 @@ class AdaptKeyService : InputMethodService() {
             if (split != null) {
                 val committedLength = applySplit(ic, split, delimiter, typed)
                 armShiftForNextWordUnlessOpener(ic, delimiter)
+                // D-559: the case-locked commit's own silent A-05 split is still an automatic
+                // correction (the case lock only ever spoke to the casing, never to whether the
+                // token is one word) - arm after applySplit returned, so this commit's own tick
+                // (inside its learnWord calls) ran before the tip armed and can never count toward
+                // it. The chip shows the resolved halves, the linguistic fix itself; their §6
+                // casing lives inside applySplit and is deliberately not duplicated here.
+                maybeArmAutocorrectTip(typed, split.resolvedLeft + " " + split.resolvedRight)
                 return committedLength
             }
             return commitVerbatim(ic, delimiter)
@@ -5913,6 +5943,10 @@ class AdaptKeyService : InputMethodService() {
             if (merged != null) {
                 val committedLength = applyMerge(ic, merged, delimiter)
                 armShiftForNextWordUnlessOpener(ic, delimiter)
+                // D-559: the A-06 merge is a silent correction - arm after applyMerge returned
+                // (see the case-locked split site for the tick-before-arm reasoning). The chip
+                // shows the raw reconstruction; the §6 casing lives inside applyMerge.
+                maybeArmAutocorrectTip(typed, merged)
                 return committedLength
             }
         }
@@ -5949,6 +5983,11 @@ class AdaptKeyService : InputMethodService() {
                 val committedLength = applyFusion(ic, previousWordForFusion, typed, fusion.fused, delimiter)
                 if (committedLength != null) {
                     armShiftForNextWordUnlessOpener(ic, delimiter)
+                    // D-559: the D-391 fusion is a silent correction - arm after applyFusion returned
+                    // (the tick-before-arm reasoning of the split sites applies identically). The
+                    // chip shows the two typed words joining into the fused one; the §6 casing of
+                    // what landed lives inside applyFusion.
+                    maybeArmAutocorrectTip("$previousWordForFusion $typed", fusion.fused)
                     return committedLength
                 }
             }
@@ -6070,6 +6109,11 @@ class AdaptKeyService : InputMethodService() {
             )
             val committedLength = applySplit(ic, split, delimiter, typed)
             armShiftForNextWordUnlessOpener(ic, delimiter)
+            // D-559: the ordinary path's silent A-05 split - arm after applySplit returned (the
+            // tick-before-arm reasoning of the case-locked split site applies identically). The chip
+            // shows the resolved halves, the linguistic fix itself; their §6 casing lives inside
+            // applySplit and is deliberately not duplicated here.
+            maybeArmAutocorrectTip(typed, split.resolvedLeft + " " + split.resolvedRight)
             return committedLength
         }
         
@@ -6177,6 +6221,15 @@ class AdaptKeyService : InputMethodService() {
         // enough edge case not to need its own UI.
         val justPromoted = compoundRecord?.word?.takeIf { compoundRecord.outcome == LearnOutcome.PROMOTED }
             ?: learnRecord.word.takeIf { learnRecord.outcome == LearnOutcome.PROMOTED }
+        // D-559: this commit silently replaced the typed word - arm the autocorrect tip (exactly the
+        // correction chain here; §6 capitalisation alone never triggers, a different feature with its
+        // own future tip and one that fires at nearly every sentence start). The commit's budget tick
+        // already ran inside learnWord()/noteWordCommitted, and arming only happens after it - so the
+        // triggering commit itself can never count toward the fresh tip's budget (D-563's no-skip-flag
+        // reasoning). The chip shows the real pair, what landed (finalWord) over what was typed.
+        if (corrected != typed) {
+            maybeArmAutocorrectTip(typed, finalWord)
+        }
         showNextWordPredictions(justPromoted)
         armShiftForNextWordUnlessOpener(ic, delimiter)
         trackSustainedLanguageUsage(ic, dictChoice.language)
@@ -7774,6 +7827,51 @@ class AdaptKeyService : InputMethodService() {
         }
     }
     
+    /**
+     * D-559/D-560/D-561: the one arming seam for the autocorrect feature tip, called from
+     * [finalizeAndCommit]'s four silent-correction sites (the replacement chain, the A-05 split, the
+     * A-06 merge, the D-391 fusion) - always AFTER the commit itself has run, so the commit's own
+     * [noteWordCommitted] tick can never count toward the tip armed here (D-563 needs no skip flag
+     * for exactly that reason). Whether the trigger may arm at all is re-read from the store at this
+     * moment, never cached: only the install's FIRST still-unannounced correction shows the tip
+     * (the user's explicit requirement), and the feature-overview page's reset must take effect
+     * without any restart.
+     *
+     * @param typed exactly what the user typed
+     * @param committed what the app silently put in its place (as it actually landed where knowable;
+     *        the split's resolved halves and the merge/fusion's raw reconstruction stand in where the
+     *        §6 casing is applied inside the apply* helpers) - the chip shows this real pair, per the
+     *        Nutzer-Call of 2026-11-18 ("mit echtem Beispiel")
+     */
+    private fun maybeArmAutocorrectTip(typed: String, committed: String) {
+        if (FeatureTipStore.isShown(this, FeatureTipId.AUTOCORRECT)) {
+            return
+        }
+        if (!featureTips.arm(
+                FeatureTipId.AUTOCORRECT,
+                getString(R.string.d559_tip_autocorrect_chip, typed, committed)
+            )
+        ) {
+            return
+        }
+        FeatureTipStore.markShown(this, FeatureTipId.AUTOCORRECT)
+        diag("AdaptKeySuggest", "featureTip armed: AUTOCORRECT typed=\"$typed\" committed=\"$committed\"")
+    }
+    
+    /**
+     * D-562: the takeover chip for an active tip - built directly against the bar (the etablierte
+     * "built outside SuggestionController" shape of LEARNED/CREDENTIAL/LOADING), [SuggestionController.
+     * Kind.FEATURE_TIP] is purely informational and its [DisplayItem.word] deliberately empty: a tap
+     * dismisses, it never commits anything.
+     */
+    private fun featureTipChip(tip: ActiveTip): SuggestionController.DisplayItem {
+        return SuggestionController.DisplayItem(
+            text = tip.chipText,
+            kind = SuggestionController.Kind.FEATURE_TIP,
+            word = ""
+        )
+    }
+    
     private fun showSuggestions() {
         // D-401-followup: the same gate refreshSuggestions() has, repeated here as the actual rendering
         // choke point - resortRunnable (S-04's deferred re-sort, scheduled *before* the gesture armed) calls
@@ -7792,6 +7890,23 @@ class AdaptKeyService : InputMethodService() {
         // stale callers are held off. finishGlideSession()/discardGlidePreview() restore the ordinary
         // pipeline afterwards.
         if (glideSessionActive) {
+            return
+        }
+        // D-562: the feature-tip takeover - while a tip is active, it IS the bar's content (the
+        // Nutzer-Call of 2026-11-18: takeover, not a pinned chip), re-asserted on every ordinary
+        // refresh so no keystroke can push it off. Everything dedicated keeps its precedence for
+        // free: cursor-control/glide never reach this point (the two gates above), the blacklist
+        // takeover replaces the whole push at setSuggestionBarItems' own choke point, and the direct
+        // pushers (clipboard/credential/emoji-search/glide candidate) simply run past the tip while
+        // they live - the tip is back on the next ordinary refresh as long as its budget runs.
+        // The one deliberate yield: the S-06 verbatim "keep as typed" chip (showsVerbatimChip - the
+        // D-618 setting-off case is deliberately NOT a yield: there is no escape hatch to protect,
+        // the user chose "never ask", so the tip takes over as D-618's own Progress entry expects).
+        // The tip stays armed; only this one word shows ordinary content.
+        val featureTip = featureTips.active
+        if (featureTip != null && !controller.showsVerbatimChip) {
+            setSuggestionBarItems(listOf(featureTipChip(featureTip)))
+            suggestionBar?.visibility = View.VISIBLE
             return
         }
         // D-452 (temporary diagnostic): total wall time for this function - see refreshSuggestions()'s own
@@ -8115,6 +8230,18 @@ class AdaptKeyService : InputMethodService() {
             listOfNotNull(beforeCursor?.let { timeSuggestion(it) }, beforeCursor?.let { speedUnitSuffixSuggestion(it) })
         controller.clear()
         controller.update("", predictions, null)
+        // D-562: the tip takeover outranks this function's own content - both the fresh D-247 "Gelernt:
+        // X" chip and the predictions. The takeover is momentary (tap / two-commit budget / field
+        // change), and the controller state built above stays intact: the tip's tap branch restores the
+        // bar with a fresh showNextWordPredictions(), the budget path with the committing word's own.
+        // No S-06 yield is needed at this site: update("", ...) has just cleared any pending
+        // replacement - this function only ever runs right after a commit.
+        val featureTip = featureTips.active
+        if (featureTip != null) {
+            setSuggestionBarItems(listOf(featureTipChip(featureTip)))
+            suggestionBar?.visibility = View.VISIBLE
+            return
+        }
         if (justPromoted != null) {
             // D-247: Kind.LEARNED needs its own DisplayItem, not just a high-scoring Suggestion, so it is
             // built directly and prepended - the same "built outside SuggestionController" shape D-36/D-142's
@@ -8474,8 +8601,9 @@ class AdaptKeyService : InputMethodService() {
         rememberForBackspaceUnlearn(record)
         // D-488: this commit counts toward the pending confirmation chip's yield threshold (two commits
         // typed on past the chip = ignored). The arming commit itself is skipped once via the flag the
-        // escalation branch set - the user had not typed past the chip yet at that point.
-        noteCommitForBlacklistConfirm()
+        // escalation branch set - the user had not typed past the chip yet at that point. D-563: the
+        // feature-tip budget ticks in the same tail (see noteWordCommitted).
+        noteWordCommitted()
         return record
     }
     
@@ -9152,6 +9280,16 @@ class AdaptKeyService : InputMethodService() {
             
             // D-346: purely informational placeholder - a tap does nothing.
             SuggestionController.Kind.LOADING -> Unit
+            
+            // D-562/D-563: the feature-tip chip's tap - dismiss and bring the ordinary next-word
+            // predictions right back (the same restore the LEARNED branch runs). Nothing is ever
+            // committed by a tip, and the head-of-function clearUndo() is as harmless here as it is
+            // for LEARNED; the open hyphen chain dropped in the head stays dropped, exactly the
+            // D-617 contract every early-return branch already lives with.
+            SuggestionController.Kind.FEATURE_TIP -> {
+                featureTips.onTap()
+                showNextWordPredictions()
+            }
             
             // D-414-followup: migrated from the extra row's own button - the identical, always-immediate,
             // suppression-bypassing reclaim a tap there used to perform.

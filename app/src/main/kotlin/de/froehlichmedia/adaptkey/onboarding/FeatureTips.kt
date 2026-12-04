@@ -1,0 +1,112 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Froehlich Media
+
+package de.froehlichmedia.adaptkey.onboarding
+
+/**
+ * D-559/D-560: the feature tips' catalog. One entry per automatically-acting feature that gets a
+ * first-use announcement in the suggestion bar; each id owns its trigger site (in the service) and
+ * its string set. [AUTOCORRECT] is the first; the plan's outlook table (plan `feature-tips.md`,
+ * section "Ausblick") lists the candidates for later ids.
+ */
+enum class FeatureTipId {
+    
+    /**
+     * The install's first still-unannounced silent correction - a word replacement (dictionary
+     * autocorrect, umlaut restoration, D-39 raw-coordinate repair), an A-05 split, an A-06 merge or
+     * a D-391 fusion. Deliberately NOT triggered by §6 capitalisation (a different feature with its
+     * own future tip, and one that fires at nearly every sentence start) and never by a chip tap
+     * (a user action, not the app acting on its own).
+     */
+    AUTOCORRECT
+}
+
+/**
+ * D-563: a tip's display payload while it owns the suggestion bar - its id plus the finished chip
+ * text. The service builds the text at arming time with the tip's real before/after words, so this
+ * class stays free of any Android/locale dependency (the same shape that keeps
+ * `BlacklistConfirmation` JVM-testable). A tap, the commit budget or a field change ends the tip;
+ * nothing is ever committed by it.
+ */
+data class ActiveTip(val id: FeatureTipId, val chipText: String)
+
+/**
+ * D-560: the pure state machine behind the feature-tip chip. Holds at most one active tip; the chip
+ * takes the suggestion bar over (D-562's takeover, injected by the service's ordinary render
+ * pipeline) until it ends one of three ways:
+ *
+ * - **Tap = dismiss** ([onTap]) - purely informational, never commits anything.
+ * - **Budget = dismiss** ([onWordCommitted]): each subsequently committed word counts; the second
+ *   one yields the bar (the user's own framing: gone "nach dem nächsten oder übernächsten Wort" -
+ *   two commits give the tip one word's worth of reading time without it sticking around).
+ * - **Field change = dismiss** ([onFieldFinished]) - a tip never resumes across a field boundary.
+ *
+ * Whether a trigger may arm at all is the persistence layer's decision (`FeatureTipStore`: exactly
+ * the first, still-unannounced occurrence ever shows - the user's explicit requirement, "nicht bei
+ * der ersten Auto-Korrektur der App, sondern bei der ersten, die noch nicht gemeldet wurde"); this
+ * machine only shapes the active window. Free of any Android dependency so it can be unit-tested on
+ * the JVM; the service owns rendering, the store writes and the trigger sites, exactly like
+ * `BlacklistConfirmation`'s own division of labour.
+ */
+class FeatureTips {
+    
+    /** The currently active tip, or null while no chip is up. */
+    var active: ActiveTip? = null
+        private set
+    
+    private var commitsSinceArmed = 0
+    
+    /**
+     * Arms [id] with its finished [chipText], unless a tip is already active - the first one wins
+     * (a second feature's trigger while one tip is up is dropped; it was never marked shown, so it
+     * triggers again at its feature's next occurrence).
+     *
+     * @return true when [id] was armed - the caller marks it shown in `FeatureTipStore` right after
+     *         this (D-561: at arming, i.e. the first display, never at dismissal)
+     */
+    fun arm(id: FeatureTipId, chipText: String): Boolean {
+        if (active != null) {
+            return false
+        }
+        active = ActiveTip(id, chipText)
+        commitsSinceArmed = 0
+        return true
+    }
+    
+    /** The chip was tapped: dismissed outright, nothing committed. */
+    fun onTap() {
+        active = null
+    }
+    
+    /**
+     * One subsequently committed word while the tip is up. The first commit keeps it up (the user is
+     * simply mid-flow; the tip stays readable for one more word), the second yields the bar - the
+     * same two-commit yield `BlacklistConfirmation` established for its own chip.
+     */
+    fun onWordCommitted() {
+        if (active == null) {
+            return
+        }
+        commitsSinceArmed++
+        if (commitsSinceArmed >= COMMIT_BUDGET) {
+            active = null
+        }
+    }
+    
+    /** The input field ended (or the keyboard hid): dismissed, never resumed in the next field. */
+    fun onFieldFinished() {
+        active = null
+    }
+    
+    companion object {
+        
+        /**
+         * How many words committed while the tip is up end it: two. The tip appears at a commit
+         * boundary; the first following commit is the word typed right past it, the second means the
+         * user has moved on (Nutzer-Call 2026-11-18, §4 of plan `feature-tips.md`). Deliberately a
+         * named, visible constant like `SuggestionBarView`'s own FLY_* and LOADING_* tuning material -
+         * this number is exactly the "liest sich gut vs. nervt" knob the device round will judge.
+         */
+        const val COMMIT_BUDGET = 2
+    }
+}

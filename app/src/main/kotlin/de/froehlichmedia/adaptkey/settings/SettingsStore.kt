@@ -540,6 +540,18 @@ object SettingsStore {
     val EXPORT_EXCLUDED_KEYS = setOf(KEY_DIAGNOSTIC_LOG_ENABLED, KEY_CALIBRATION_OFFERED, KEY_LEARNED_WORD_EXPIRY_LAST_SWEEP)
     
     /**
+     * D-561: the key prefix of the feature-tip flags
+     * ([de.froehlichmedia.adaptkey.onboarding.FeatureTipStore.KEY_PREFIX] - one-shot announcement
+     * bookkeeping in the same default preferences file, never-exported for the same class of reason
+     * as [KEY_CALIBRATION_OFFERED] above: a freshly set-up device is meant to re-show the tips,
+     * deliberate re-discovery rather than carried state). Matched by PREFIX rather than added to
+     * [EXPORT_EXCLUDED_KEYS] key by key, because the unknown-key fallthrough in [exportableSettings]
+     * would otherwise carry every future tip id's flag into the backup until someone remembered to
+     * extend that list.
+     */
+    private val EXPORT_EXCLUDED_KEY_PREFIXES = setOf(de.froehlichmedia.adaptkey.onboarding.FeatureTipStore.KEY_PREFIX)
+    
+    /**
      * D-278/D-304: every currently-stored preference value meant for the export/import backup (§21), in
      * [EXPORT_SETTINGS_KEY_ORDER]'s own display order - [de.froehlichmedia.adaptkey.backup.BackupExporter]'s
      * source for the bundle's settings section, replacing a raw [SharedPreferences.getAll] dump (whose
@@ -547,15 +559,17 @@ object SettingsStore {
      * carry every one of [EXPORT_EXCLUDED_KEYS] along with everything else).
      * 
      * Any stored key this build's [EXPORT_SETTINGS_KEY_ORDER] does not (yet) list, and that is not one of
-     * [EXPORT_EXCLUDED_KEYS] either - a future preference this list has not been updated for, or a stray
-     * leftover from a removed one - is still included, appended afterwards in alphabetical order, so a gap in
-     * that list can never silently drop data from an export.
+     * [EXPORT_EXCLUDED_KEYS] or [EXPORT_EXCLUDED_KEY_PREFIXES] either - a future preference this list has not
+     * been updated for, or a stray leftover from a removed one - is still included, appended afterwards in
+     * alphabetical order, so a gap in that list can never silently drop data from an export.
      * 
      * @param context any valid context
      * @return the exportable settings, key-value pairs in display order
      */
     fun exportableSettings(context: Context): Map<String, Any> {
-        val all = (prefs(context).all.filterValues { it != null }.mapValues { it.value as Any }) - EXPORT_EXCLUDED_KEYS
+        val all = (prefs(context).all.filterValues { it != null }.mapValues { it.value as Any })
+            .filterKeys { key -> EXPORT_EXCLUDED_KEY_PREFIXES.none { key.startsWith(it) } } -
+            EXPORT_EXCLUDED_KEYS
         val result = LinkedHashMap<String, Any>()
         EXPORT_SETTINGS_KEY_ORDER.forEach { key -> all[key]?.let { result[key] = it } }
         (all.keys - result.keys).sorted().forEach { key -> result[key] = all.getValue(key) }

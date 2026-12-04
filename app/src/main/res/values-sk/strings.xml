@@ -413,5 +413,12 @@
     <string name="d89_f39_title">Ťahanie prstom (glide typing)</string>
     <string name="d89_f39_desc">Voliteľné: nakreslite slovo jedným súvislým ťahom cez písmená - najlepšia zhoda sa napíše za vás, vrátane slovníka, skladania diakritiky a osobného kontextu. Predvolene vypnuté.</string>
     <string name="d89_footer_note">Poznámka: od reformy alternatívneho priradenia kláves stránka písmen sprístupňuje prakticky všetky relevantné znaky priamo - klávesy s dvojitým rohom, rad číslic s vlastnými symbolmi a vyskakovacie okná dlhého stlačenia vrátane - bežné písanie nikdy nepotrebuje výlet na stránky špeciálnych znakov.</string>
+    <string name="d559_tip_autocorrect_chip">✨ Automatická oprava: „%1$s“ → „%2$s“</string>
+    <string name="d559_reset_link">Resetovať tipy</string>
+    <string name="d559_reset_dialog_title">Resetovať tipy?</string>
+    <string name="d559_reset_dialog_message">Tipy zobrazované raz na funkciu v lište návrhov (napr. po prvej automatickej oprave) sa znovu zobrazia pri ďalšom spustení danej funkcie.</string>
+    <string name="d559_reset_dialog_confirm">Resetovať</string>
+    <string name="d559_reset_dialog_cancel">Zrušiť</string>
+    <string name="d559_reset_done">Tipy sa znovu zobrazia pri ďalšom spustení danej funkcie.</string>
 </resources>
 

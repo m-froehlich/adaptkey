@@ -413,5 +413,12 @@
     <string name="d89_f39_title">Slīdošā rakstīšana (glide typing)</string>
     <string name="d89_f39_desc">Neobligāti: zīmē vārdu ar vienu nepārtrauktu līniju pār burtiem - labākā atbilstība tiek uzrakstīta jūsu vietā, ar vārdnīcu, diakritisko zīmju savienošanu un personīgo kontekstu. Pēc noklusējuma izslēgts.</string>
     <string name="d89_footer_note">Piezīme: kopš alternatīvo taustiņu piešķiršanas reformas burtu lapa padara gandrīz visus būtiskos simbolus tieši pieejamus - dubultā stūra taustiņi, ciparu rinda ar savējiem simboliem un ilgas nospiešanas uznirstošie logi ieskaitot - ikdienas rakstīšanai nekad nav vajadzīgs apmeklējums īpašo simbolu lapām.</string>
+    <string name="d559_tip_autocorrect_chip">✨ Automātiskā labošana: “%1$s” → “%2$s”</string>
+    <string name="d559_reset_link">Atiestatīt padomus</string>
+    <string name="d559_reset_dialog_title">Atiestatīt padomus?</string>
+    <string name="d559_reset_dialog_message">Padomi, kas ieteikumu joslā tiek rādīti vienu reizi vienā funkcijā (piemēram, pēc pirmās automātiskās labošanas), tiks rādīti atkārtoti, kad katra funkcija tiks aktivēta nākamreiz.</string>
+    <string name="d559_reset_dialog_confirm">Atiestatīt</string>
+    <string name="d559_reset_dialog_cancel">Atcelt</string>
+    <string name="d559_reset_done">Padomi tiks rādīti atkārtoti, kad katra funkcija tiks aktivēta nākamreiz.</string>
 </resources>
 

@@ -413,5 +413,12 @@
     <string name="d89_f39_title">Escrita por gestos (glide typing)</string>
     <string name="d89_f39_desc">Opcional: desenhe uma palavra num único traço contínuo sobre as letras - a melhor correspondência é escrita por si, com dicionário, repliegue de diacríticos e contexto pessoal. Desativado por predefinição.</string>
     <string name="d89_footer_note">Nota: desde a reforma da atribuição alternativa de teclas, a página de letras torna praticamente todos os caracteres relevantes diretamente disponíveis - teclas de canto duplo, fila de dígitos com os seus próprios símbolos e popups de premição longa incluídos - a escrita quotidiana nunca precisa de uma visita às páginas de caracteres especiais.</string>
+    <string name="d559_tip_autocorrect_chip">✨ Correção automática: «%1$s» → «%2$s»</string>
+    <string name="d559_reset_link">Repor as dicas</string>
+    <string name="d559_reset_dialog_title">Repor as dicas?</string>
+    <string name="d559_reset_dialog_message">As dicas apresentadas uma vez por função na barra de sugestões (por exemplo, após a primeira correção automática) voltarão a aparecer na próxima vez que cada função for acionada.</string>
+    <string name="d559_reset_dialog_confirm">Repor</string>
+    <string name="d559_reset_dialog_cancel">Cancelar</string>
+    <string name="d559_reset_done">As dicas voltarão a aparecer na próxima vez que cada função for acionada.</string>
 </resources>
 
