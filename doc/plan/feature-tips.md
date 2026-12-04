@@ -1,10 +1,11 @@
 # AdaptKey — Plan: Feature-Tips (Erstnutzung-Hinweise in der Chip-Leiste)
 
-**Status: OFFEN — entscheidungsreif.** Die vier Kern-Calls sind entschieden (§4, alle
-Nutzer-Calls vom 2026-11-18, je der eigene Vorschlag): Trigger = alle vier stillen Korrektur-Pfade,
-Anzeige = Takeover, Auto-Ausblenden = nach 2 Wort-Commits, Chip-Text = mit echtem Beispiel. Die
-zwei Neben-Punkte (Backup-Ausschluss, violette Chip-Farbe) stehen auf den empfohlenen Werten und
-wurden nicht widersprochen. Umsetzung kann starten (§5).
+**Status: OFFEN — IMPLEMENTIERT (2026-12-04), Geräte-Runde ausstehend** (bleibt laut
+`verbatim-chip-setting.md`-Präzedenz offen, bis der Nutzer-Eigentest die Runde schließt; Checkliste
+in §5.7). Die vier Kern-Calls sind entschieden (§4, alle Nutzer-Calls vom 2026-11-18, je der eigene
+Vorschlag): Trigger = alle vier stillen Korrektur-Pfade, Anzeige = Takeover, Auto-Ausblenden = nach
+2 Wort-Commits, Chip-Text = mit echtem Beispiel. Die zwei Neben-Punkte (Backup-Ausschluss,
+violette Chip-Farbe) stehen auf den empfohlenen Werten und wurden nicht widersprochen.
 
 Origin: Nutzer-Anfrage (2026-11-18) — neuen Benutzern die automatisch wirkenden Features zeigen,
 angefangen mit der Auto-Korrektur: bei der **ersten ausgelösten, noch nicht gemeldeten**
@@ -207,12 +208,15 @@ Form.**
   zurück, solange ihr Budget läuft).
 - **S-06-Schutz (wichtigster Fluss-Punkt)**: wird **während** der Meldung ein neues Wort mit pendentem
   Autocorrect komponiert, hat der Verbatim-Chip Vorrang vor dem Tip — sonst würde ausgerechnet die
-  Meldung, die die Korrektur anpreist, dem Nutzer die „so getippt lassen"-Option wegnehmen. Also:
-  sobald `controller.displayed()` einen `VERBATIM`-Eintrag liefert, weicht der Tip für dieses Wort aus
-  (kein Injizieren in diesem Refresh). Der Tip bleibt armiert (sein Budget tickt weiter); nur dieses
-  eine Wort zeigt ordentlichen Inhalt. Damit ist S-06 in 100 % der Fälle intakt und die Meldung
-  verpasst nie etwas Wichtiges. A-07 (Backspace-Rückgängig) funktioniert während der Meldung
-  unverändert weiter — der Tap-Fluss wird an keiner Stelle angetastet.
+  Meldung, die die Korrektur anpreist, dem Nutzer die „so getippt lassen"-Option wegnehmen. Also: solange
+  die Leiste den `VERBATIM`-Eintrag zeigt (`SuggestionController.showsVerbatimChip`, exakt
+  `displayed()`s eigene Bedingung), weicht der Tip für dieses Wort aus (kein Injizieren in diesem
+  Refresh). D-618-Rand (im Progress-Eintrag D-618 explizit erwartet): mit dem Verbatim-Setting **aus**
+  gibt es keinen Escape-Hatch zu schützen — der Nutzer hat „nicht fragen" gewählt, der gepinnte
+  Replacement-Preview fließt wie gehabt unter jedem Takeover, und der Tip weicht **nicht** aus. Der Tip
+  bleibt armiert (sein Budget tickt weiter); nur dieses eine Wort zeigt ordentlichen Inhalt. Damit ist
+  S-06 in allen Fällen intakt und die Meldung verpasst nie etwas Wichtiges. A-07 (Backspace-Rückgängig)
+  funktioniert während der Meldung unverändert weiter — der Tap-Fluss wird an keiner Stelle angetastet.
 - Neuer `SuggestionController.Kind.FEATURE_TIP` (reiner Informations-Chip wie `LEARNED`/`LOADING`;
   built outside `update()/displayed()` — das etablierte „direct push"-Shape). `SuggestionController`
   selbst braucht sonst **keine** Änderung.
@@ -268,14 +272,14 @@ Form.**
 Neu (Namen nach D-Konvention, englisch als Referenz in `values/strings.xml`, Übersetzungs-Skript nach
 `scratchpad/d516_strings.py`-Präzedenz, Validierung über `UiLocaleConsistencyTest`):
 
-1. `d546_tip_autocorrect_chip` — Format mit 2 Platzhaltern (getippt, korrigiert), deutsch z. B.:
+1. `d559_tip_autocorrect_chip` — Format mit 2 Platzhaltern (getippt, korrigiert), deutsch z. B.:
    „✨ Auto-Korrektur: „%1$s" → „%2$s"". Kurz halten — die Anfrage-Priorität ist Lesbarkeit in der
    schmalen Leiste; ausführlich steht das Feature längst auf der Übersichtsseite.
-2. `d546_reset_link` — „Feature-Hinweise zurücksetzen".
-3. `d546_reset_dialog_title`, `d546_reset_dialog_message`, `d546_reset_dialog_confirm`.
+2. `d559_reset_link` — „Feature-Hinweise zurücksetzen".
+3. `d559_reset_dialog_title`, `d559_reset_dialog_message`, `d559_reset_dialog_confirm`.
    (Abbrechen: vorhandene generische Cancel-Resource wiederverwenden, falls eine existiert — vor der
    Anlage prüfen, sonst vierter String.)
-4. `d546_reset_done` — Toast.
+4. `d559_reset_done` — Toast.
 
 ## 4. Nutzer-Calls (entschieden, 2026-11-18)
 
