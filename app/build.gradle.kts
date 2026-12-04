@@ -124,8 +124,8 @@ android {
         // the S-06 affordance; off keeps the pinned replacement preview) and the verbatim tap's
         // suggestionTrailingSpace space with the D-29/D-123/armShift post-commit steps; full suite
         // green (2,117 per variant), release APK built below.
-        versionCode = 661
-        versionName = "1.4.25"
+        versionCode = 662
+        versionName = "1.4.26"
         // The ONNX Runtime native libs (tier-3 mini-LLM) ship per ABI; keep only the ones real phones
         // use (arm64 + 32-bit arm), dropping the emulator-only x86/x86_64 libs (~43 MB). Device testing
         // of tier 3 therefore needs an arm device, not an x86_64 emulator.
