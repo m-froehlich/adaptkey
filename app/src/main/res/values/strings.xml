@@ -187,6 +187,13 @@
     <string name="d622_tip_language_chip">✨ From now on %1$s - AdaptKey followed your language switch. Swipe the space bar to switch manually.</string>
     <string name="d623_tip_glide_chip">✨ That was glide: your swipe became \"%1$s\".</string>
     <string name="d624_tip_tier3_chip">✨ The mini language model is now guessing along - more matches in the bar.</string>
+    <!-- D-626: the five gesture tips, served one per keyboard session (D-627) for existing
+         installs. Keep every locale's chip format short; the bar is one narrow line. -->
+    <string name="d626_tip_gesture_page_swipe">✨ Swipe across the keyboard - that is how you switch between letters and numbers/symbols.</string>
+    <string name="d626_tip_gesture_word_delete">✨ Swiping on backspace deletes the whole word - give it a try!</string>
+    <string name="d626_tip_gesture_cursor_control">✨ Hold the space bar: cursor and selection can be controlled precisely that way.</string>
+    <string name="d626_tip_gesture_language_swipe">✨ Swiping on the space bar switches the language - no menu needed.</string>
+    <string name="d626_tip_gesture_dismiss">✨ Swiping down hides the keyboard - one swipe, done.</string>
     <string name="d353_autocorrect_aggressiveness_off">Off</string>
     <string name="d353_autocorrect_aggressiveness_cautious">Cautious</string>
     <string name="d353_autocorrect_aggressiveness_medium">Medium</string>

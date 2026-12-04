@@ -428,5 +428,10 @@
     <string name="d624_tip_tier3_chip">✨ Model bahasa mini sekarang menebak bersama Anda - lebih banyak saran di bilah.</string>
     <string name="onboarding_gestures_title">Gestur: satu usapan cukup</string>
     <string name="onboarding_gestures_body">AdaptKey penuh dengan gestur - lima untuk setiap hari:\\n• Usap di papan ketik: beralih antara huruf dan angka/simbol\\n• Usap di backspace: menghapus satu kata penuh\\n• Tahan bilah spasi: mengatur kursor dan seleksi\\n• Usap di bilah spasi: mengganti bahasa\\n• Usap ke bawah: sembunyikan papan ketik\\n\\nGestur dan trik lainnya ada di halaman "Apa yang bisa AdaptKey" (di pengaturan).</string>
+    <string name="d626_tip_gesture_page_swipe">✨ Usap di papan ketik - begitulah cara beralih antara huruf dan angka/simbol.</string>
+    <string name="d626_tip_gesture_word_delete">✨ Mengusap di backspace menghapus satu kata penuh - coba saja!</string>
+    <string name="d626_tip_gesture_cursor_control">✨ Tahan bilah spasi: kursor dan seleksi bisa diatur presisi seperti itu.</string>
+    <string name="d626_tip_gesture_language_swipe">✨ Mengusap di bilah spasi mengganti bahasa - tanpa menu.</string>
+    <string name="d626_tip_gesture_dismiss">✨ Mengusap ke bawah menyembunyikan papan ketik - satu usapan, selesai.</string>
 </resources>
 

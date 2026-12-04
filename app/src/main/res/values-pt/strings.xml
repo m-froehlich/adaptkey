@@ -428,5 +428,10 @@
     <string name="d624_tip_tier3_chip">✨ O miniprocesso de linguagem agora adivinha consigo - mais sugestões na barra.</string>
     <string name="onboarding_gestures_title">Gestos: um gesto basta</string>
     <string name="onboarding_gestures_body">O AdaptKey está cheio de gestos - os cinco de todos os dias:\\n• Deslize sobre o teclado: alterne entre letras e números/símbolos\\n• Deslize sobre o backspace: apaga a palavra inteira\\n• Mantenha a barra de espaço: controla cursor e seleção\\n• Deslize na barra de espaço: muda o idioma\\n• Deslize para baixo: esconde o teclado\\n\\nMais gestos e truques estão na página "O que o AdaptKey sabe fazer" (nas definições).</string>
+    <string name="d626_tip_gesture_page_swipe">✨ Deslize sobre o teclado - assim alterna entre letras e números/símbolos.</string>
+    <string name="d626_tip_gesture_word_delete">✨ Deslizar no backspace apaga a palavra inteira - experimente!</string>
+    <string name="d626_tip_gesture_cursor_control">✨ Mantenha a barra de espaço: cursor e seleção controlam-se com precisão assim.</string>
+    <string name="d626_tip_gesture_language_swipe">✨ Deslizar na barra de espaço muda o idioma - sem menus.</string>
+    <string name="d626_tip_gesture_dismiss">✨ Deslizar para baixo esconde o teclado - um gesto e pronto.</string>
 </resources>
 

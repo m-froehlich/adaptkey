@@ -428,5 +428,10 @@
     <string name="d624_tip_tier3_chip">✨ Minikielimalli arvaa nyt kanssasi - lisää ehdotuksia palkissa.</string>
     <string name="onboarding_gestures_title">Eleet: yksi pyyhkäisy riittää</string>
     <string name="onboarding_gestures_body">AdaptKey on täynnä eleitä - viisi jokaiselle päivälle:\\n• Pyyhkäise näppäimistön yli: vaihto kirjainten ja lukujen/symbolien välillä\\n• Pyyhkäise askelpalauttimella: poistaa koko sanan\\n• Pidä välilyöntiä painettuna: ohjaa kohdistinta ja valintaa\\n• Pyyhkäise välilyönnillä: vaihda kieltä\\n• Pyyhkäise alaspäin: piilota näppäimistö\\n\\nLisää eleitä ja niksejä sivulla "Mitä AdaptKey osaa" (asetuksissa).</string>
+    <string name="d626_tip_gesture_page_swipe">✨ Pyyhkäise näppäimistön yli - näin vaihdat kirjainten ja lukujen/symbolien välillä.</string>
+    <string name="d626_tip_gesture_word_delete">✨ Pyyhkäisy askelpalauttimella poistaa koko sanan - kokeile!</string>
+    <string name="d626_tip_gesture_cursor_control">✨ Pidä välilyöntiä painettuna: kohdistinta ja valintaa ohjataan niin tarkasti.</string>
+    <string name="d626_tip_gesture_language_swipe">✨ Pyyhkäisy välilyönnillä vaihtaa kieltä - ilman valikkoa.</string>
+    <string name="d626_tip_gesture_dismiss">✨ Pyyhkäisy alaspäin piilottaa näppäimistön - yksi pyyhkäisy, valmista.</string>
 </resources>
 

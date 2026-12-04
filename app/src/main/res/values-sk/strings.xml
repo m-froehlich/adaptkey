@@ -428,5 +428,10 @@
     <string name="d624_tip_tier3_chip">✨ Mini jazykový model teraz háda s vami - viac návrhov na lište.</string>
     <string name="onboarding_gestures_title">Gestá: jedno prejdenie stačí</string>
     <string name="onboarding_gestures_body">AdaptKey je plný gest - päť na každý deň:\\n• Prejdite po klávesnici: prepínanie medzi písmenami a číslami/symbolmi\\n• Prejdite po backspace: zmaže celé slovo\\n• Podržte medzerník: ovládanie kurzoru a výberu\\n• Prejdite po medzerníku: zmena jazyka\\n• Prejdite dole: skryje klávesnicu\\n\\nViac gest a trikov na stránke „Čo vie AdaptKey“ (v nastaveniach).</string>
+    <string name="d626_tip_gesture_page_swipe">✨ Prejdite po klávesnici - tak prepínate medzi písmenami a číslami/symbolmi.</string>
+    <string name="d626_tip_gesture_word_delete">✨ Prejdenie po backspace zmaže celé slovo - skúste to!</string>
+    <string name="d626_tip_gesture_cursor_control">✨ Podržte medzerník: kurzor a výber sa ovládajú práve tak presne.</string>
+    <string name="d626_tip_gesture_language_swipe">✨ Prejdenie po medzerníku zmení jazyk - bez menu.</string>
+    <string name="d626_tip_gesture_dismiss">✨ Prejdenie dole skryje klávesnicu - jedno prejdenie a hotovo.</string>
 </resources>
 

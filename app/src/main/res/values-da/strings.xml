@@ -428,5 +428,10 @@
     <string name="d624_tip_tier3_chip">✨ Den lille sprogmodel gætter nu med - flere forslag i forslagslinjen.</string>
     <string name="onboarding_gestures_title">Gesturer: ét strøg er nok</string>
     <string name="onboarding_gestures_body">AdaptKey er fuldt af gesturer - de fem til hver dag:\\n• Stryg hen over tastaturet: skift mellem bogstaver og tal/symboler\\n• Stryg på slettetasten: sletter hele ordet\\n• Hold mellemrumstasten: styr markør og markering\\n• Stryg på mellemrumstasten: skift sprog\\n• Stryg nedad: skjul tastaturet\\n\\nFlere gesturer og tricks på siden "Hvad AdaptKey kan" (i indstillingerne).</string>
+    <string name="d626_tip_gesture_page_swipe">✨ Stryg hen over tastaturet - sådan skifter du mellem bogstaver og tal/symboler.</string>
+    <string name="d626_tip_gesture_word_delete">✨ At stryge på slettetasten sletter hele ordet - prøv det!</string>
+    <string name="d626_tip_gesture_cursor_control">✨ Hold mellemrumstasten nede: markør og markering styres præcis sådan.</string>
+    <string name="d626_tip_gesture_language_swipe">✨ At stryge på mellemrumstasten skifter sprog - uden menu.</string>
+    <string name="d626_tip_gesture_dismiss">✨ At stryge nedad skjuler tastaturet - ét strøg, færdig.</string>
 </resources>
 

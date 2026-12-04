@@ -428,5 +428,10 @@
     <string name="d624_tip_tier3_chip">✨ Minikeelemudel arvab nüüd sinuga kaasa - rohkem soovitusi ribal.</string>
     <string name="onboarding_gestures_title">Gestid: üks pühkimine piisab</string>
     <string name="onboarding_gestures_body">AdaptKey on gestidest täis - viis iga päeva jaoks:\\n• Pühkige klaviatuuril: lülitumine tähtede ja numbride/sümbolite vahel\\n• Pühkige backspace\'il: kustutab terve sõna\\n• Hoidke tühikuklahvi all: juhib kursorit ja valikut\\n• Pühkige tühikuklahvil: vahetab keelt\\n• Pühkige allapoole: peidab klaviatuuri\\n\\nRohkem geste ja trikke lehel "Mida AdaptKey oskab" (seadetes).</string>
+    <string name="d626_tip_gesture_page_swipe">✨ Pühkige klaviatuuril - nii vahetate tähtede ja numbride/sümbolite vahel.</string>
+    <string name="d626_tip_gesture_word_delete">✨ Pühkimine backspace\'il kustutab terve sõna - proovige!</string>
+    <string name="d626_tip_gesture_cursor_control">✨ Hoidke tühikuklahvi all: kursorit ja valikut saab nii täpselt juhtida.</string>
+    <string name="d626_tip_gesture_language_swipe">✨ Pühkimine tühikuklahvil vahetab keelt - ilma menüüta.</string>
+    <string name="d626_tip_gesture_dismiss">✨ Pühkimine allapoole peidab klaviatuuri - üks pühkimus, valmis.</string>
 </resources>
 

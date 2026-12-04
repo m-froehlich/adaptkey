@@ -45,6 +45,16 @@ object FeatureTipStore {
     }
     
     /**
+     * D-626: the set of already-announced ids, read once per session by the service's
+     * [GestureTipQueue.onSessionStarted] - the remaining gesture queue is derived from this, no
+     * separate queue persistence of its own.
+     */
+    fun shownIds(context: Context): Set<FeatureTipId> {
+        val prefs = PreferenceManager.getDefaultSharedPreferences(context)
+        return FeatureTipId.entries.filterTo(HashSet()) { prefs.getBoolean(keyFor(it), false) }
+    }
+    
+    /**
      * D-565: clears every tip flag, so each feature's next trigger announces again - the demo/lecture
      * reset behind the feature-overview page's dezent link. The service reads these flags freshly at
      * its trigger sites (never cached at startup), so this takes effect without any restart.

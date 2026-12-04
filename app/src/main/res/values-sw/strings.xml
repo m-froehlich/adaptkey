@@ -428,5 +428,10 @@
     <string name="d624_tip_tier3_chip">✨ Mfumo mdogo wa lugha sasa unagessa pamoja nawe - mapendekezo zaidi kwenye ukanda.</string>
     <string name="onboarding_gestures_title">Ishara: kusogeza mara moja kunatosha</string>
     <string name="onboarding_gestures_body">AdaptKey imejaa ishara - tano za kila siku:\\n• Sogeza kwenye kibodi: kubadiliana kati ya herufi na nambari/alama\\n• Sogeza kwenye backspace: kufuta neno zima\\n• Shikilia kitufe cha nafasi: kudhibiti kishazi na uteuzi\\n• Sogeza kwenye kitufe cha nafasi: kubadilisha lugha\\n• Sogeza chini: kuficha kibodi\\n\\nIshara na vifaa vingi zaidi viko kwenye ukurasa "Vinachoweza AdaptKey" (katika mipangilio).</string>
+    <string name="d626_tip_gesture_page_swipe">✨ Sogeza kwenye kibodi - ndivyo kubadiliana kati ya herufi na nambari/alama.</string>
+    <string name="d626_tip_gesture_word_delete">✨ Kusogeza kwenye backspace kunafuta neno zima - jaribu!</string>
+    <string name="d626_tip_gesture_cursor_control">✨ Shikilia kitufe cha nafasi: kishazi na uteuzi vinadhibitiwa kwa usahihi hivyo.</string>
+    <string name="d626_tip_gesture_language_swipe">✨ Kusogeza kwenye kitufe cha nafasi kinabadilisha lugha - bila menyu.</string>
+    <string name="d626_tip_gesture_dismiss">✨ Kusogeza chini kunaficha kibodi - kusogeza mara moja, imekamilika.</string>
 </resources>
 

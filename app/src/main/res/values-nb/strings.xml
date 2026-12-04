@@ -428,5 +428,10 @@
     <string name="d624_tip_tier3_chip">✨ Den lille språkmodellen gjetter nå med deg - flere forslag i forslagsraden.</string>
     <string name="onboarding_gestures_title">Gesturer: ett sveip er nok</string>
     <string name="onboarding_gestures_body">AdaptKey er fullt av gesturer - de fem til hver dag:\\n• Sveip over tastaturet: bytt mellom bokstaver og tall/symboler\\n• Sveip på slettetasten: sletter hele ordet\\n• Hold mellomromstasten: styr markør og utvalg\\n• Sveip på mellomromstasten: bytt språk\\n• Sveip nedover: skjul tastaturet\\n\\nFlere gesturer og triks på siden "Hva AdaptKey kan" (i innstillingene).</string>
+    <string name="d626_tip_gesture_page_swipe">✨ Sveip over tastaturet - slik bytter du mellom bokstaver og tall/symboler.</string>
+    <string name="d626_tip_gesture_word_delete">✨ Å sveipe på slettetasten sletter hele ordet - prøv det!</string>
+    <string name="d626_tip_gesture_cursor_control">✨ Hold mellomromstasten inne: markør og utvalg styres presist slik.</string>
+    <string name="d626_tip_gesture_language_swipe">✨ Å sveipe på mellomromstasten bytter språk - uten meny.</string>
+    <string name="d626_tip_gesture_dismiss">✨ Å sveipe nedover skjuler tastaturet - ett sveip, ferdig.</string>
 </resources>
 

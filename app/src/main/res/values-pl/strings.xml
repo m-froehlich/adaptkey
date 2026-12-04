@@ -428,5 +428,10 @@
     <string name="d624_tip_tier3_chip">✨ Mini model językowy teraz zgaduje razem z Tobą - więcej podpowiedzi na pasku.</string>
     <string name="onboarding_gestures_title">Gesty: jedno przesunięcie wystarczy</string>
     <string name="onboarding_gestures_body">AdaptKey pełen jest gestów - pięć na każdy dzień:\\n• Przesuń po klawiaturze: przełączanie między literami a cyframi/symbolami\\n• Przesuń po backspace: usuwa całe słowo\\n• Przytrzymaj spację: sterowanie kursorem i zaznaczeniem\\n• Przesuń po spacji: zmiana języka\\n• Przesuń w dół: ukryj klawiaturę\\n\\nWięcej gestów i trików na stronie „Co potrafi AdaptKey” (w ustawieniach).</string>
+    <string name="d626_tip_gesture_page_swipe">✨ Przesuń po klawiaturze - tak przełączasz między literami a cyframi/symbolami.</string>
+    <string name="d626_tip_gesture_word_delete">✨ Przesunięcie po backspace usuwa całe słowo - wypróbuj!</string>
+    <string name="d626_tip_gesture_cursor_control">✨ Przytrzymaj spację: kursor i zaznaczenie steruje się właśnie tak precyzyjnie.</string>
+    <string name="d626_tip_gesture_language_swipe">✨ Przesunięcie po spacji zmienia język - bez menu.</string>
+    <string name="d626_tip_gesture_dismiss">✨ Przesunięcie w dół ukrywa klawiaturę - jedno przesunięcie i gotowe.</string>
 </resources>
 

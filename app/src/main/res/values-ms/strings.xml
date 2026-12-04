@@ -428,5 +428,10 @@
     <string name="d624_tip_tier3_chip">✨ Model bahasa mini kini meneka bersama anda - lebih banyak cadangan dalam bar.</string>
     <string name="onboarding_gestures_title">Gesti: satu leretan sahaja cukup</string>
     <string name="onboarding_gestures_body">AdaptKey penuh dengan gesti - lima untuk setiap hari:\\n• Leret di papan kekunci: bertukar antara huruf dan nombor/simbol\\n• Leret di backspace: memadam keseluruhan perkataan\\n• Tekan dan tahan bar ruang: kawal kursor dan pilihan\\n• Leret di bar ruang: tukar bahasa\\n• Leret ke bawah: sembunyikan papan kekunci\\n\\nLebih banyak gesti dan tip di halaman "Apa yang AdaptKey boleh lakukan" (dalam tetapan).</string>
+    <string name="d626_tip_gesture_page_swipe">✨ Leret di papan kekunci - begitulah anda bertukar antara huruf dan nombor/simbol.</string>
+    <string name="d626_tip_gesture_word_delete">✨ Meleret di backspace memadam keseluruhan perkataan - cuba!</string>
+    <string name="d626_tip_gesture_cursor_control">✨ Tekan dan tahan bar ruang: kursor dan pilihan dikawal dengan tepi begitu.</string>
+    <string name="d626_tip_gesture_language_swipe">✨ Meleret di bar ruang menukar bahasa - tanpa menu.</string>
+    <string name="d626_tip_gesture_dismiss">✨ Meleret ke bawah menyembunyikan papan kekunci - satu leretan, siap.</string>
 </resources>
 

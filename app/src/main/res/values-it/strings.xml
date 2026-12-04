@@ -428,5 +428,10 @@
     <string name="d624_tip_tier3_chip">✨ Il minimodello linguistico ora indovina con te - più suggerimenti nella barra.</string>
     <string name="onboarding_gestures_title">Gesti: uno swipe basta</string>
     <string name="onboarding_gestures_body">AdaptKey è pieno di gesti - i cinque di ogni giorno:\\n• Scorri sulla tastiera: passa tra lettere e numeri/simboli\\n• Scorri su backspace: cancella la parola intera\\n• Tieni premuta la barra spaziatrice: controlla cursore e selezione\\n• Scorri sulla barra spaziatrice: cambia lingua\\n• Scorri verso il basso: nascondi la tastiera\\n\\nAltri gesti e trucchi sono nella pagina "Cosa sa fare AdaptKey" (nelle impostazioni).</string>
+    <string name="d626_tip_gesture_page_swipe">✨ Scorri sulla tastiera - così passi tra lettere e numeri/simboli.</string>
+    <string name="d626_tip_gesture_word_delete">✨ Scorrere su backspace cancella la parola intera - provalo!</string>
+    <string name="d626_tip_gesture_cursor_control">✨ Tieni premuta la barra spaziatrice: cursore e selezione si controllano con precisione.</string>
+    <string name="d626_tip_gesture_language_swipe">✨ Scorrere sulla barra spaziatrice cambia lingua - senza menu.</string>
+    <string name="d626_tip_gesture_dismiss">✨ Scorrere verso il basso nasconde la tastiera - uno swipe e basta.</string>
 </resources>
 

@@ -428,5 +428,10 @@
     <string name="d624_tip_tier3_chip">✨ Mini dil modeli artık sizinle tahmin ediyor - çubukta daha fazla öneri.</string>
     <string name="onboarding_gestures_title">Hareketler: tek kaydırma yeter</string>
     <string name="onboarding_gestures_body">AdaptKey hareketlerle dolu - her günün beş tanesi:\\n• Klavyenin üzerinden kaydırın: harfler ve rakamlar/simgeler arasında geçiş\\n• Backspace üzerinde kaydırın: bütün kelimeyi siler\\n• Boşluk tuşunu basılı tutun: imleç ve seçim kontrolü\\n• Boşluk tuşunda kaydırın: dili değiştirir\\n• Aşağı kaydırın: klavyeyi gizler\\n\\nDaha fazla hareket ve püf noktası "AdaptKey neler yapabilir" sayfasında (ayarlarda).</string>
+    <string name="d626_tip_gesture_page_swipe">✨ Klavyenin üzerinden kaydırın - harfler ile rakamlar/simgeler arasında böyle geçersiniz.</string>
+    <string name="d626_tip_gesture_word_delete">✨ Backspace üzerinde kaydırmak bütün kelimeyi siler - deneyin!</string>
+    <string name="d626_tip_gesture_cursor_control">✨ Boşluk tuşunu basılı tutun: imleç ve seçim böyle hassas biçimde kontrol edilir.</string>
+    <string name="d626_tip_gesture_language_swipe">✨ Boşluk tuşunda kaydırmak dili değiştirir - menü gerekmez.</string>
+    <string name="d626_tip_gesture_dismiss">✨ Aşağı kaydırmak klavyeyi gizler - tek kaydırma, tamam.</string>
 </resources>
 

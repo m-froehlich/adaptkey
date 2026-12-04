@@ -428,5 +428,10 @@
     <string name="d624_tip_tier3_chip">✨ Het minitaalmodel gokt nu mee - meer suggesties in de balk.</string>
     <string name="onboarding_gestures_title">Gebaren: één swipe is genoeg</string>
     <string name="onboarding_gestures_body">AdaptKey staat vol met gebaren - de vijf van elke dag:\\n• Veeg over het toetsenbord: wissel tussen letters en cijfers/symbolen\\n• Veeg op backspace: verwijder het hele woord\\n• Houd de spatiebalk ingedrukt: bedien cursor en selectie\\n• Veeg op de spatiebalk: wissel van taal\\n• Veeg naar beneden: verberg het toetsenbord\\n\\nMeer gebaren en trucjes staan op de pagina "Wat AdaptKey kan" (in de instellingen).</string>
+    <string name="d626_tip_gesture_page_swipe">✨ Veeg over het toetsenbord - zo wissel je tussen letters en cijfers/symbolen.</string>
+    <string name="d626_tip_gesture_word_delete">✨ Veegen op backspace verwijdert het hele woord - probeer het uit!</string>
+    <string name="d626_tip_gesture_cursor_control">✨ Houd de spatiebalk vast: cursor en selectie laten zich zo precies bedienen.</string>
+    <string name="d626_tip_gesture_language_swipe">✨ Veegen op de spatiebalk wisselt de taal - zonder menu.</string>
+    <string name="d626_tip_gesture_dismiss">✨ Naar beneden veegen verbergt het toetsenbord - één swipe, klaar.</string>
 </resources>
 

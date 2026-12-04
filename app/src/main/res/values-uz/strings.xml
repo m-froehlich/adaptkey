@@ -428,5 +428,10 @@
     <string name="d624_tip_tier3_chip">✨ Mini til modeli endi siz bilan birga topadi - panelda ko‘proq takliflar.</string>
     <string name="onboarding_gestures_title">Imo-ishoralar: bir surish kifaya</string>
     <string name="onboarding_gestures_body">AdaptKey imo-ishoralarga boy - har kunning beshitasi:\\n• Klaviaturada suriing: harflar va raqamlar/belgilar o‘rtasida o‘tish\\n• Backspace da suring: butun so‘zni o‘chiradi\\n• Probeldni bosib turing: kursor va tanlovni boshqaradi\\n• Probeldsuring: tilni almashtiradi\\n• Pastga suring: klaviaturani yashiradi\\n\\nBoshqa imo-ishoralar va fokuslar "AdaptKey nimalar qila oladi" sahifasida (sozlamalarda).</string>
+    <string name="d626_tip_gesture_page_swipe">✨ Klaviaturada suring - harflar va raqamlar/belgilar o‘rtasida shunday o‘tasiz.</string>
+    <string name="d626_tip_gesture_word_delete">✨ Backspace da surish butun so‘zni o‘chiradi - sinab ko‘ring!</string>
+    <string name="d626_tip_gesture_cursor_control">✨ Probeldni bosib turing: kursor va tanlov shunday aniq boshqariladi.</string>
+    <string name="d626_tip_gesture_language_swipe">✨ Probeldsuring tilni almashtiradi - menusiz.</string>
+    <string name="d626_tip_gesture_dismiss">✨ Pastga surish klaviaturani yashiradi - bir surish, tayyor.</string>
 </resources>
 

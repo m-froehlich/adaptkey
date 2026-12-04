@@ -428,5 +428,10 @@
     <string name="d624_tip_tier3_chip">✨ Мини-языковая модель теперь угадывает вместе с вами - больше подсказок в панели.</string>
     <string name="onboarding_gestures_title">Жесты: один росчерк достаточен</string>
     <string name="onboarding_gestures_body">AdaptKey полон жестов - пять на каждый день:\\n• Смахните по клавиатуре: переключение между буквами и цифрами/символами\\n• Смахните по backspace: удалить всё слово\\n• Удерживайте пробел: управление курсором и выделением\\n• Смахните по пробелу: сменить язык\\n• Смахните вниз: скрыть клавиатуру\\n\\nБольше жестов и хитростей - на странице «Что умеет AdaptKey» (в настройках).</string>
+    <string name="d626_tip_gesture_page_swipe">✨ Смахните по клавиатуре - так переключаются между буквами и цифрами/символами.</string>
+    <string name="d626_tip_gesture_word_delete">✨ Смахивание по backspace удаляет всё слово - попробуйте!</string>
+    <string name="d626_tip_gesture_cursor_control">✨ Удерживайте пробел: курсор и выделение управляются точно так.</string>
+    <string name="d626_tip_gesture_language_swipe">✨ Смахивание по пробелу меняет язык - без меню.</string>
+    <string name="d626_tip_gesture_dismiss">✨ Смахивание вниз скрывает клавиатуру - один жест и готово.</string>
 </resources>
 

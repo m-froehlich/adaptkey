@@ -428,5 +428,10 @@
     <string name="d624_tip_tier3_chip">✨ Mini jezični model sada pogađa s vama - više prijedloga na traci.</string>
     <string name="onboarding_gestures_title">Geste: jedan potez je dovoljan</string>
     <string name="onboarding_gestures_body">AdaptKey pun je gesta - pet za svaki dan:\\n• Prevucite po tipkovnici: prebacivanje između slova i brojeva/simbola\\n• Prevucite po backspace: briše cijelu riječ\\n• Držite razmaknicu: upravljanje kursorom i odabirom\\n• Prevucite po razmaku: promjena jezika\\n• Prevucite dolje: sakrijte tipkovnicu\\n\\nViše gesta i trikova na stranici „Što AdaptKey umije” (u postavkama).</string>
+    <string name="d626_tip_gesture_page_swipe">✨ Prevucite po tipkovnici - tako prebacujete između slova i brojeva/simbola.</string>
+    <string name="d626_tip_gesture_word_delete">✨ Prevlačenje po backspace briše cijelu riječ - isprobajte!</string>
+    <string name="d626_tip_gesture_cursor_control">✨ Držite razmaknicu: kursor i odabir upravljaju se baš tako precizno.</string>
+    <string name="d626_tip_gesture_language_swipe">✨ Prevlačenje po razmaku mijenja jezik - bez izbornika.</string>
+    <string name="d626_tip_gesture_dismiss">✨ Prevlačenje dolje skriva tipkovnicu - jedan potez, gotovo.</string>
 </resources>
 

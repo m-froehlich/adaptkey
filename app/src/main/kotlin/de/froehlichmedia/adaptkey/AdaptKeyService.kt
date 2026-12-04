@@ -133,6 +133,7 @@ import de.froehlichmedia.adaptkey.onboarding.ActiveTip
 import de.froehlichmedia.adaptkey.onboarding.FeatureTipId
 import de.froehlichmedia.adaptkey.onboarding.FeatureTips
 import de.froehlichmedia.adaptkey.onboarding.FeatureTipStore
+import de.froehlichmedia.adaptkey.onboarding.GestureTipQueue
 import de.froehlichmedia.adaptkey.onboarding.OnboardingStore
 import de.froehlichmedia.adaptkey.onboarding.OnboardingView
 import de.froehlichmedia.adaptkey.prediction.AdaptiveLearning
@@ -233,6 +234,12 @@ class AdaptKeyService : InputMethodService() {
     // Never blocks typing: the chip rides the ordinary render pipeline (D-562) and yields to a pending
     // S-06 replacement preview, so autocorrect itself stays fully functional underneath it.
     private val featureTips = FeatureTips()
+    // D-626/D-627: the gesture-tip queue for existing installs - one gesture tip per keyboard
+    // session, in the fixed GestureTipQueue.SESSION_ORDER, until every gesture has been announced.
+    // The session starts in onCreate (remaining derived from the store's shown-flags), and the
+    // queue is served from the word-commit tail (noteWordCommitted), always after the tick and
+    // only when no event tip is active - event tips always outrank it.
+    private val gestureTipQueue = GestureTipQueue()
     // D-488: true for exactly the one learnWord()/learnHyphenCompound() call that ARMED the chip from the
     // escalation branch - the arming commit itself must not count toward the chip's two-commit yield
     // threshold (the user has not typed past the chip yet at that moment); noteWordCommitted()
@@ -1009,6 +1016,9 @@ class AdaptKeyService : InputMethodService() {
         settings = SettingsStore.load(this)
         config = settings.suggestionConfig
         controller = SuggestionController(config)
+        // D-626/D-627: a new keyboard session - the remaining gesture queue is derived from the
+        // store's shown-flags (no separate queue persistence), and the grace counter resets.
+        gestureTipQueue.onSessionStarted(FeatureTipStore.shownIds(this))
         offsetModel = OffsetStore.load(this)
         offsetModelPattern = OffsetStore.loadDetectedPattern(this)
         // Restore the alphabet the user last switched to (G-01), so it survives a service restart - loaded
@@ -1955,6 +1965,14 @@ class AdaptKeyService : InputMethodService() {
             settleCapsLearnConfirmation(capsLearnConfirmation.onCommit())
         }
         featureTips.onWordCommitted()
+        // D-626/D-627: the gesture-tip queue is served in the same tail, strictly AFTER the tick -
+        // the serving commit can never count toward the tip it just armed. At most once per session,
+        // never while an event tip is active (event tips always outrank the queue), and only after
+        // the session's grace commits; a missed slot lapses with the session.
+        val queuedTip = gestureTipQueue.onWordCommitted(featureTips.active != null)
+        if (queuedTip != null) {
+            maybeArmFeatureTip(queuedTip, getString(gestureTipChipRes(queuedTip)))
+        }
     }
     
     /**
@@ -7952,6 +7970,20 @@ class AdaptKeyService : InputMethodService() {
         FeatureTipStore.markShown(this, id)
         diag("AdaptKeySuggest", "featureTip armed: $id")
         return true
+    }
+    
+    /**
+     * D-626: the chip text resource for a queued gesture tip - the gesture ids only ever reach
+     * this mapping through [GestureTipQueue.onWordCommitted]'s returns, so the `else` arm is a
+     * programming-error guard, never a runtime path.
+     */
+    private fun gestureTipChipRes(id: FeatureTipId): Int = when (id) {
+        FeatureTipId.GESTURE_PAGE_SWIPE -> R.string.d626_tip_gesture_page_swipe
+        FeatureTipId.GESTURE_WORD_DELETE -> R.string.d626_tip_gesture_word_delete
+        FeatureTipId.GESTURE_CURSOR_CONTROL -> R.string.d626_tip_gesture_cursor_control
+        FeatureTipId.GESTURE_LANGUAGE_SWIPE -> R.string.d626_tip_gesture_language_swipe
+        FeatureTipId.GESTURE_DISMISS -> R.string.d626_tip_gesture_dismiss
+        else -> error("not a gesture tip: $id")
     }
     
     /**

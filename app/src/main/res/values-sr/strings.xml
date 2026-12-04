@@ -428,5 +428,10 @@
     <string name="d624_tip_tier3_chip">✨ Мини-језички модел сада погађа с вама - више предлога у траци.</string>
     <string name="onboarding_gestures_title">Гестови: један потез је довољан</string>
     <string name="onboarding_gestures_body">AdaptKey је пун гестова - пет за сваки дан:\\n• Превуците по тастатури: пребацивање између слова и бројева/симбола\\n• Превуците по backspace: брише целу реч\\n• Држите размак: управљање курсором и селекцијом\\n• Превуците по размаку: промена језика\\n• Превуците надоле: сакријте тастатуру\\n\\nВише гестова и трикова - на страници „Шта AdaptKey уме“ (у подешавањима).</string>
+    <string name="d626_tip_gesture_page_swipe">✨ Превуците по тастатури - тако пребацујете између слова и бројева/симбола.</string>
+    <string name="d626_tip_gesture_word_delete">✨ Превлачење по backspace брише целу реч - испробајте!</string>
+    <string name="d626_tip_gesture_cursor_control">✨ Држите размак: курсор и селекција се тако прецизно управљају.</string>
+    <string name="d626_tip_gesture_language_swipe">✨ Превлачење по размаку мења језик - без менија.</string>
+    <string name="d626_tip_gesture_dismiss">✨ Превлачење надоле сакрива тастатуру - један потез, готово.</string>
 </resources>
 

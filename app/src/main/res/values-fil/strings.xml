@@ -428,5 +428,10 @@
     <string name="d624_tip_tier3_chip">✨ Gumagaya na ang mini language model - mas maraming suhestiyon sa bar.</string>
     <string name="onboarding_gestures_title">Mga galaw: isang swipe ay sapat na</string>
     <string name="onboarding_gestures_body">Puno ng galaw ang AdaptKey - ang lima para sa araw-araw:\\n• Mag-swipe sa keyboard: paglipat sa pagitan ng mga letra at numero/simbolo\\n• Mag-swipe sa backspace: buburahin ang buong salita\\n• Pindutin nang matagal ang space bar: pagkontrol ng cursor at selection\\n• Mag-swipe sa space bar: pagpalit ng wika\\n• Mag-swipe pababa: itago ang keyboard\\n\\nIba pang galaw at trick nasa page na "Anong kayang gawin ng AdaptKey" (sa mga setting).</string>
+    <string name="d626_tip_gesture_page_swipe">✨ Mag-swipe sa keyboard - ganyan ka pala lumipat sa mga letra at numero/simbolo.</string>
+    <string name="d626_tip_gesture_word_delete">✨ Ang pag-swipe sa backspace ay bubura ng buong salita - subukan!</string>
+    <string name="d626_tip_gesture_cursor_control">✨ Pindutin nang matagal ang space bar: ang cursor at selection ay kontroladong kontrolado nito.</string>
+    <string name="d626_tip_gesture_language_swipe">✨ Ang pag-swipe sa space bar ay nagpapalit ng wika - walang menu.</string>
+    <string name="d626_tip_gesture_dismiss">✨ Ang pag-swipe pababa ay nagtatago ng keyboard - isang swipe, tapos.</string>
 </resources>
 

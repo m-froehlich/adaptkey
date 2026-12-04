@@ -60,7 +60,20 @@ enum class FeatureTipId {
      * NoopTier3Provider]). [Suggestion] stays origin-free, so the trigger is the refine event -
      * honest existence-teaching rather than "this chip came from the model".
      */
-    TIER3_REFINE
+    TIER3_REFINE,
+    
+    /**
+     * D-626: the five gesture tips, served sequentially from [GestureTipQueue] for existing
+     * installs - gestures have no natural "first use" event (whoever performs one already knows
+     * it), so they are SCHEDULED instead: one per keyboard session, in the fixed
+     * [GestureTipQueue.SESSION_ORDER], until the queue is exhausted. The ids exist so the store's
+     * per-id flags and the overview page's reset treat them exactly like the event tips.
+     */
+    GESTURE_PAGE_SWIPE,
+    GESTURE_WORD_DELETE,
+    GESTURE_CURSOR_CONTROL,
+    GESTURE_LANGUAGE_SWIPE,
+    GESTURE_DISMISS
 }
 
 /**

@@ -428,5 +428,10 @@
     <string name="d624_tip_tier3_chip">✨ Mini kalbos modelis dabar spėja kartu su jumis - daugiau pasiūlymų juostoje.</string>
     <string name="onboarding_gestures_title">Gestai: vienas brūkšnas pakanka</string>
     <string name="onboarding_gestures_body">AdaptKey pilnas gestų - penki kiekvienai dienai:\\n• Perbraukite klaviatūra: perjungimas tarp raidžių ir skaičių/simbolių\\n• Perbraukite backspace: ištrina visą žodį\\n• Laikykite tarpo klavišą: valdo žymeklį ir žymėjimą\\n• Perbraukite tarpo klavišu: keičia kalbą\\n• Perbraukite žemyn: paslepia klaviatūrą\\n\\nDaugiau gestų ir gudrybių puslapyje „Ką moka AdaptKey“ (nustatymuose).</string>
+    <string name="d626_tip_gesture_page_swipe">✨ Perbraukite klaviatūra - taip perjungiate tarp raidžių ir skaičių/simbolių.</string>
+    <string name="d626_tip_gesture_word_delete">✨ Perbraukimas po backspace ištrina visą žodį - išbandykite!</string>
+    <string name="d626_tip_gesture_cursor_control">✨ Laikykite tarpo klavišą: žymeklis ir žymėjimas taip valdomi tiksliai.</string>
+    <string name="d626_tip_gesture_language_swipe">✨ Perbraukimas po tarpo klavišu keičia kalbą - be meniu.</string>
+    <string name="d626_tip_gesture_dismiss">✨ Perbraukimas žemyn slepia klaviatūrą - vienas brūkšnys, baigta.</string>
 </resources>
 
