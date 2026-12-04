@@ -13,6 +13,16 @@ package de.froehlichmedia.adaptkey.onboarding
 enum class OnboardingStep {
     WELCOME,
     LANGUAGE_SELECTION,
+    
+    /**
+     * D-625: the gestures step - the five everyday gestures (f08 page swipe, f10 word delete, f36
+     * cursor control, f09 space language swipe, f11 dismiss) plus a dezent pointer to the rest.
+     * Sits between the language step and the optional model/calibration steps, because gestures
+     * belong to the core typing experience either way; for existing installs this step is
+     * reachable through the settings screen's own onboarding replay entry, and the D-626
+     * gesture-tip queue carries the same content to them regardless.
+     */
+    GESTURES,
     MODEL_IMPORT,
     CALIBRATION
 }
@@ -27,6 +37,7 @@ object Onboarding {
     val STEPS: List<OnboardingStep> = listOf(
         OnboardingStep.WELCOME,
         OnboardingStep.LANGUAGE_SELECTION,
+        OnboardingStep.GESTURES,
         OnboardingStep.MODEL_IMPORT,
         OnboardingStep.CALIBRATION
     )

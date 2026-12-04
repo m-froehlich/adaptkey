@@ -426,5 +426,7 @@
     <string name="d622_tip_language_chip">✨ Nuo šiol %1$s - AdaptKey sekė jūsų kalbos pakeitimą. Rankiniu būdu pakeisti - perbraukite tarpo klavišą.</string>
     <string name="d623_tip_glide_chip">✨ Tai buvo glide: jūsų brūkšnys tapo „%1$s“.</string>
     <string name="d624_tip_tier3_chip">✨ Mini kalbos modelis dabar spėja kartu su jumis - daugiau pasiūlymų juostoje.</string>
+    <string name="onboarding_gestures_title">Gestai: vienas brūkšnas pakanka</string>
+    <string name="onboarding_gestures_body">AdaptKey pilnas gestų - penki kiekvienai dienai:\\n• Perbraukite klaviatūra: perjungimas tarp raidžių ir skaičių/simbolių\\n• Perbraukite backspace: ištrina visą žodį\\n• Laikykite tarpo klavišą: valdo žymeklį ir žymėjimą\\n• Perbraukite tarpo klavišu: keičia kalbą\\n• Perbraukite žemyn: paslepia klaviatūrą\\n\\nDaugiau gestų ir gudrybių puslapyje „Ką moka AdaptKey“ (nustatymuose).</string>
 </resources>
 

@@ -486,5 +486,7 @@
     <string name="d622_tip_language_chip">✨ Ab jetzt %1$s - AdaptKey ist dem Sprachwechsel gefolgt. Auf der Leertaste wischen wechselt manuell.</string>
     <string name="d623_tip_glide_chip">✨ Das war Glide: aus deinem Wisch wurde „%1$s“.</string>
     <string name="d624_tip_tier3_chip">✨ Das Mini-Sprachmodell rät jetzt mit - mehr Treffer in der Leiste.</string>
+    <string name="onboarding_gestures_title">Gesten: eine Wisch genügt</string>
+    <string name="onboarding_gestures_body">AdaptKey ist voller Gesten - die fünf für jeden Tag:\\n• Über die Tastatur wischen: zwischen Buchstaben und Zahlen/Symbolen wechseln\\n• Auf der Entfernen-Taste wischen: das ganze Wort löschen\\n• Die Leertaste halten: Cursor und Auswahl steuern\\n• Auf der Leertaste wischen: die Sprache wechseln\\n• Nach unten wischen: die Tastatur ausblenden\\n\\nMehr Gesten und Tricks stehen auf der „Was AdaptKey alles kann“-Seite (in den Einstellungen).</string>
 </resources>
 

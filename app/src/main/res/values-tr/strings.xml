@@ -426,5 +426,7 @@
     <string name="d622_tip_language_chip">✨ Artık %1$s - AdaptKey dil değişiminizi izledi. Elle değiştirmek için boşluk tuşuna kaydırın.</string>
     <string name="d623_tip_glide_chip">✨ Bu glide\'ydi: kaydırmanız “%1$s” oldu.</string>
     <string name="d624_tip_tier3_chip">✨ Mini dil modeli artık sizinle tahmin ediyor - çubukta daha fazla öneri.</string>
+    <string name="onboarding_gestures_title">Hareketler: tek kaydırma yeter</string>
+    <string name="onboarding_gestures_body">AdaptKey hareketlerle dolu - her günün beş tanesi:\\n• Klavyenin üzerinden kaydırın: harfler ve rakamlar/simgeler arasında geçiş\\n• Backspace üzerinde kaydırın: bütün kelimeyi siler\\n• Boşluk tuşunu basılı tutun: imleç ve seçim kontrolü\\n• Boşluk tuşunda kaydırın: dili değiştirir\\n• Aşağı kaydırın: klavyeyi gizler\\n\\nDaha fazla hareket ve püf noktası "AdaptKey neler yapabilir" sayfasında (ayarlarda).</string>
 </resources>
 

@@ -426,5 +426,7 @@
     <string name="d622_tip_language_chip">✨ Från och med nu %1$s - AdaptKey följde ditt språkbyte. Svep på mellanslagstangenten för att byta manuellt.</string>
     <string name="d623_tip_glide_chip">✨ Det var glide: ditt svep blev ”%1$s”.</string>
     <string name="d624_tip_tier3_chip">✨ Den lilla språkmodellen gissar nu med dig - fler förslag i förslagsfältet.</string>
+    <string name="onboarding_gestures_title">Gester: ett svep räcker</string>
+    <string name="onboarding_gestures_body">AdaptKey är fullt av gester - de fem varje dag:\\n• Svep över tangentbordet: växla mellan bokstäver och siffror/symboler\\n• Svep på backstegstangenten: raderar hela ordet\\n• Håll mellanslagstangenten: styr markör och markering\\n• Svep på mellanslagstangenten: byt språk\\n• Svep nedåt: dölj tangentbordet\\n\\nFler gester och trick finns på sidan "Vad AdaptKey kan" (i inställningarna).</string>
 </resources>
 

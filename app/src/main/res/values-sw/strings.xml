@@ -426,5 +426,7 @@
     <string name="d622_tip_language_chip">✨ Kuanzia sasa %1$s - AdaptKey imefuata mabadiliko yako ya lugha. Sogeza kwenye kitufe cha nafasi kubadilisha kwa mkono.</string>
     <string name="d623_tip_glide_chip">✨ Hiku kilikuwa glide: kusogeza kwako kimewa “%1$s”.</string>
     <string name="d624_tip_tier3_chip">✨ Mfumo mdogo wa lugha sasa unagessa pamoja nawe - mapendekezo zaidi kwenye ukanda.</string>
+    <string name="onboarding_gestures_title">Ishara: kusogeza mara moja kunatosha</string>
+    <string name="onboarding_gestures_body">AdaptKey imejaa ishara - tano za kila siku:\\n• Sogeza kwenye kibodi: kubadiliana kati ya herufi na nambari/alama\\n• Sogeza kwenye backspace: kufuta neno zima\\n• Shikilia kitufe cha nafasi: kudhibiti kishazi na uteuzi\\n• Sogeza kwenye kitufe cha nafasi: kubadilisha lugha\\n• Sogeza chini: kuficha kibodi\\n\\nIshara na vifaa vingi zaidi viko kwenye ukurasa "Vinachoweza AdaptKey" (katika mipangilio).</string>
 </resources>
 

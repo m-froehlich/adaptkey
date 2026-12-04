@@ -426,5 +426,7 @@
     <string name="d622_tip_language_chip">✨ Fra nu af %1$s - AdaptKey fulgte dit sprogskifte. Stryg på mellemrumstasten for at skifte manuelt.</string>
     <string name="d623_tip_glide_chip">✨ Det var glide: dit strøg blev »%1$s«.</string>
     <string name="d624_tip_tier3_chip">✨ Den lille sprogmodel gætter nu med - flere forslag i forslagslinjen.</string>
+    <string name="onboarding_gestures_title">Gesturer: ét strøg er nok</string>
+    <string name="onboarding_gestures_body">AdaptKey er fuldt af gesturer - de fem til hver dag:\\n• Stryg hen over tastaturet: skift mellem bogstaver og tal/symboler\\n• Stryg på slettetasten: sletter hele ordet\\n• Hold mellemrumstasten: styr markør og markering\\n• Stryg på mellemrumstasten: skift sprog\\n• Stryg nedad: skjul tastaturet\\n\\nFlere gesturer og tricks på siden "Hvad AdaptKey kan" (i indstillingerne).</string>
 </resources>
 

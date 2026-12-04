@@ -426,5 +426,7 @@
     <string name="d622_tip_language_chip">✨ Alates nüüdsest %1$s - AdaptKey järgis sinu keele vahetust. Käsitsi vahetamiseks pühkige tühikuklahvil.</string>
     <string name="d623_tip_glide_chip">✨ See oli glide: sinu pühkimisest sai „%1$s“.</string>
     <string name="d624_tip_tier3_chip">✨ Minikeelemudel arvab nüüd sinuga kaasa - rohkem soovitusi ribal.</string>
+    <string name="onboarding_gestures_title">Gestid: üks pühkimine piisab</string>
+    <string name="onboarding_gestures_body">AdaptKey on gestidest täis - viis iga päeva jaoks:\\n• Pühkige klaviatuuril: lülitumine tähtede ja numbride/sümbolite vahel\\n• Pühkige backspace\'il: kustutab terve sõna\\n• Hoidke tühikuklahvi all: juhib kursorit ja valikut\\n• Pühkige tühikuklahvil: vahetab keelt\\n• Pühkige allapoole: peidab klaviatuuri\\n\\nRohkem geste ja trikke lehel "Mida AdaptKey oskab" (seadetes).</string>
 </resources>
 

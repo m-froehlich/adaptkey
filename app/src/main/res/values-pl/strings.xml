@@ -426,5 +426,7 @@
     <string name="d622_tip_language_chip">✨ Od teraz %1$s - AdaptKey poszedł za Twoją zmianą języka. Przesuń po spacji, aby zmienić ręcznie.</string>
     <string name="d623_tip_glide_chip">✨ To był glide: Twoje przesunięcie stało się „%1$s”.</string>
     <string name="d624_tip_tier3_chip">✨ Mini model językowy teraz zgaduje razem z Tobą - więcej podpowiedzi na pasku.</string>
+    <string name="onboarding_gestures_title">Gesty: jedno przesunięcie wystarczy</string>
+    <string name="onboarding_gestures_body">AdaptKey pełen jest gestów - pięć na każdy dzień:\\n• Przesuń po klawiaturze: przełączanie między literami a cyframi/symbolami\\n• Przesuń po backspace: usuwa całe słowo\\n• Przytrzymaj spację: sterowanie kursorem i zaznaczeniem\\n• Przesuń po spacji: zmiana języka\\n• Przesuń w dół: ukryj klawiaturę\\n\\nWięcej gestów i trików na stronie „Co potrafi AdaptKey” (w ustawieniach).</string>
 </resources>
 

@@ -426,5 +426,7 @@
     <string name="d622_tip_language_chip">✨ Mula ngayon %1$s - sinunod ng AdaptKey ang paglipat mo ng wika. I-swipe sa space bar para manuwal na magpalit.</string>
     <string name="d623_tip_glide_chip">✨ Iyon ay glide: naging “%1$s” ang iyong swipe.</string>
     <string name="d624_tip_tier3_chip">✨ Gumagaya na ang mini language model - mas maraming suhestiyon sa bar.</string>
+    <string name="onboarding_gestures_title">Mga galaw: isang swipe ay sapat na</string>
+    <string name="onboarding_gestures_body">Puno ng galaw ang AdaptKey - ang lima para sa araw-araw:\\n• Mag-swipe sa keyboard: paglipat sa pagitan ng mga letra at numero/simbolo\\n• Mag-swipe sa backspace: buburahin ang buong salita\\n• Pindutin nang matagal ang space bar: pagkontrol ng cursor at selection\\n• Mag-swipe sa space bar: pagpalit ng wika\\n• Mag-swipe pababa: itago ang keyboard\\n\\nIba pang galaw at trick nasa page na "Anong kayang gawin ng AdaptKey" (sa mga setting).</string>
 </resources>
 

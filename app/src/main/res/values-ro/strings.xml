@@ -426,5 +426,7 @@
     <string name="d622_tip_language_chip">✨ De acum %1$s - AdaptKey a urmat schimbarea ta de limbă. Glisează pe bara de spațiu pentru a schimba manual.</string>
     <string name="d623_tip_glide_chip">✨ Asta a fost glide: glisarea ta a devenit „%1$s”.</string>
     <string name="d624_tip_tier3_chip">✨ Mini-modelul de limbă ghicește acum cu tine - mai multe sugestii în bară.</string>
+    <string name="onboarding_gestures_title">Geste: o singură glisare este suficientă</string>
+    <string name="onboarding_gestures_body">AdaptKey este plin de geste - cele cinci de fiecare zi:\\n• Glisează peste tastatură: comută între litere și cifre/simboluri\\n• Glisează pe backspace: șterge tot cuvântul\\n• Ține apăsată bara de spațiu: controlează cursorul și selecția\\n• Glisează pe bara de spațiu: schimbă limba\\n• Glisează în jos: ascunde tastatura\\n\\nMai multe geste și trucuri pe pagina „Ce poate face AdaptKey” (în setări).</string>
 </resources>
 

@@ -426,5 +426,7 @@
     <string name="d622_tip_language_chip">✨ Endilikda %1$s - AdaptKey til almashganuvingizni kuzatdi. Qo‘lda almashtirish uchun probeldan suring.</string>
     <string name="d623_tip_glide_chip">✨ Bu glide edi: suringiz “%1$s” bo‘ldi.</string>
     <string name="d624_tip_tier3_chip">✨ Mini til modeli endi siz bilan birga topadi - panelda ko‘proq takliflar.</string>
+    <string name="onboarding_gestures_title">Imo-ishoralar: bir surish kifaya</string>
+    <string name="onboarding_gestures_body">AdaptKey imo-ishoralarga boy - har kunning beshitasi:\\n• Klaviaturada suriing: harflar va raqamlar/belgilar o‘rtasida o‘tish\\n• Backspace da suring: butun so‘zni o‘chiradi\\n• Probeldni bosib turing: kursor va tanlovni boshqaradi\\n• Probeldsuring: tilni almashtiradi\\n• Pastga suring: klaviaturani yashiradi\\n\\nBoshqa imo-ishoralar va fokuslar "AdaptKey nimalar qila oladi" sahifasida (sozlamalarda).</string>
 </resources>
 

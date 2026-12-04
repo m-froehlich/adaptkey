@@ -426,5 +426,7 @@
     <string name="d622_tip_language_chip">✨ Fra nå av %1$s - AdaptKey fulgte språkbyttet ditt. Sveip på mellomromstasten for å bytte manuelt.</string>
     <string name="d623_tip_glide_chip">✨ Det var glide: sveipet ditt ble «%1$s».</string>
     <string name="d624_tip_tier3_chip">✨ Den lille språkmodellen gjetter nå med deg - flere forslag i forslagsraden.</string>
+    <string name="onboarding_gestures_title">Gesturer: ett sveip er nok</string>
+    <string name="onboarding_gestures_body">AdaptKey er fullt av gesturer - de fem til hver dag:\\n• Sveip over tastaturet: bytt mellom bokstaver og tall/symboler\\n• Sveip på slettetasten: sletter hele ordet\\n• Hold mellomromstasten: styr markør og utvalg\\n• Sveip på mellomromstasten: bytt språk\\n• Sveip nedover: skjul tastaturet\\n\\nFlere gesturer og triks på siden "Hva AdaptKey kan" (i innstillingene).</string>
 </resources>
 

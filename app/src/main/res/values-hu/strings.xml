@@ -426,5 +426,7 @@
     <string name="d622_tip_language_chip">✨ Mostantól %1$s - az AdaptKey követte a nyelvváltást. Húzd végig a szóközt a kézi váltáshoz.</string>
     <string name="d623_tip_glide_chip">✨ Ez volt a glide: a húzásodból „%1$s” lett.</string>
     <string name="d624_tip_tier3_chip">✨ A mini nyelvi modell mostantól veled talál - több javaslat a sávban.</string>
+    <string name="onboarding_gestures_title">Gesztusok: egy húzás elég</string>
+    <string name="onboarding_gestures_body">Az AdaptKey tele van gesztusokkal - az öt minden napra:\\n• Húzz végig a billentyűzeten: váltás betűk és számok/szimbólumok között\\n• Húzz a backspace-en: az egész szót törli\\n• Tartsd lenyomva a szóközt: kurzor és kijelölés irányítása\\n• Húzz a szóközön: nyelv váltása\\n• Húzz lefelé: elrejti a billentyűzetet\\n\\nTöbb gesztus és trükk a „Mit tud az AdaptKey” oldalon (a beállításokban).</string>
 </resources>
 

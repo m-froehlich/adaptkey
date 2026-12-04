@@ -426,5 +426,7 @@
     <string name="d622_tip_language_chip">✨ De agora em diante %1$s - o AdaptKey seguiu a sua mudança de idioma. Deslize na barra de espaço para mudar manualmente.</string>
     <string name="d623_tip_glide_chip">✨ Isso foi glide: o seu gesto tornou-se «%1$s».</string>
     <string name="d624_tip_tier3_chip">✨ O miniprocesso de linguagem agora adivinha consigo - mais sugestões na barra.</string>
+    <string name="onboarding_gestures_title">Gestos: um gesto basta</string>
+    <string name="onboarding_gestures_body">O AdaptKey está cheio de gestos - os cinco de todos os dias:\\n• Deslize sobre o teclado: alterne entre letras e números/símbolos\\n• Deslize sobre o backspace: apaga a palavra inteira\\n• Mantenha a barra de espaço: controla cursor e seleção\\n• Deslize na barra de espaço: muda o idioma\\n• Deslize para baixo: esconde o teclado\\n\\nMais gestos e truques estão na página "O que o AdaptKey sabe fazer" (nas definições).</string>
 </resources>
 

@@ -426,5 +426,7 @@
     <string name="d622_tip_language_chip">✨ Od sada %1$s - AdaptKey slijedio je vašu promjenu jezika. Prevucite po razmaku za ručnu promjenu.</string>
     <string name="d623_tip_glide_chip">✨ To je bio glide: vaš potez postao je „%1$s”.</string>
     <string name="d624_tip_tier3_chip">✨ Mini jezični model sada pogađa s vama - više prijedloga na traci.</string>
+    <string name="onboarding_gestures_title">Geste: jedan potez je dovoljan</string>
+    <string name="onboarding_gestures_body">AdaptKey pun je gesta - pet za svaki dan:\\n• Prevucite po tipkovnici: prebacivanje između slova i brojeva/simbola\\n• Prevucite po backspace: briše cijelu riječ\\n• Držite razmaknicu: upravljanje kursorom i odabirom\\n• Prevucite po razmaku: promjena jezika\\n• Prevucite dolje: sakrijte tipkovnicu\\n\\nViše gesta i trikova na stranici „Što AdaptKey umije” (u postavkama).</string>
 </resources>
 

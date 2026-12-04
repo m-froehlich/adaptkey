@@ -426,5 +426,7 @@
     <string name="d622_tip_language_chip">✨ Mulai sekarang %1$s - AdaptKey mengikuti pergantian bahasa Anda. Geser pada bilah spasi untuk beralih manual.</string>
     <string name="d623_tip_glide_chip">✨ Itu adalah glide: usapan Anda menjadi “%1$s”.</string>
     <string name="d624_tip_tier3_chip">✨ Model bahasa mini sekarang menebak bersama Anda - lebih banyak saran di bilah.</string>
+    <string name="onboarding_gestures_title">Gestur: satu usapan cukup</string>
+    <string name="onboarding_gestures_body">AdaptKey penuh dengan gestur - lima untuk setiap hari:\\n• Usap di papan ketik: beralih antara huruf dan angka/simbol\\n• Usap di backspace: menghapus satu kata penuh\\n• Tahan bilah spasi: mengatur kursor dan seleksi\\n• Usap di bilah spasi: mengganti bahasa\\n• Usap ke bawah: sembunyikan papan ketik\\n\\nGestur dan trik lainnya ada di halaman "Apa yang bisa AdaptKey" (di pengaturan).</string>
 </resources>
 

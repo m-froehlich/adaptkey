@@ -426,5 +426,7 @@
     <string name="d622_tip_language_chip">✨ No šī brīža %1$s - AdaptKey sekoja jūsu valodas maiņai. Manuālai maiņai velciet pa atstarpes taustiņu.</string>
     <string name="d623_tip_glide_chip">✨ Tas bija glide: jūsu vilkums kļuva par “%1$s”.</string>
     <string name="d624_tip_tier3_chip">✨ Mini valodas modelis tagad min kopā ar jums - vairāk ieteikumu joslā.</string>
+    <string name="onboarding_gestures_title">Gesti: viens vilciens pietiek</string>
+    <string name="onboarding_gestures_body">AdaptKey ir pilns ar gestiem - pieci katrai dienai:\\n• Velciet pa tastatūru: pārslēgšanās starp burtiem un cipariem/simboliem\\n• Velciet pa atkāpšanas taustiņu: izdzēš visu vārdu\\n• Turiet atstarpes taustiņu: vada kursoru un iezīmēšanu\\n• Velciet pa atstarpes taustiņu: maina valodu\\n• Velciet uz leju: paslēpj tastatūru\\n\\nVairāk gestu un triku lapā „Ko prot AdaptKey” (iestatījumos).</string>
 </resources>
 

@@ -426,5 +426,7 @@
     <string name="d622_tip_language_chip">✨ Da adesso %1$s - AdaptKey ha seguito il tuo cambio di lingua. Scorri sulla barra spaziatrice per cambiare manualmente.</string>
     <string name="d623_tip_glide_chip">✨ Era glide: il tuo tratto è diventato «%1$s».</string>
     <string name="d624_tip_tier3_chip">✨ Il minimodello linguistico ora indovina con te - più suggerimenti nella barra.</string>
+    <string name="onboarding_gestures_title">Gesti: uno swipe basta</string>
+    <string name="onboarding_gestures_body">AdaptKey è pieno di gesti - i cinque di ogni giorno:\\n• Scorri sulla tastiera: passa tra lettere e numeri/simboli\\n• Scorri su backspace: cancella la parola intera\\n• Tieni premuta la barra spaziatrice: controlla cursore e selezione\\n• Scorri sulla barra spaziatrice: cambia lingua\\n• Scorri verso il basso: nascondi la tastiera\\n\\nAltri gesti e trucchi sono nella pagina "Cosa sa fare AdaptKey" (nelle impostazioni).</string>
 </resources>
 

@@ -426,5 +426,7 @@
     <string name="d622_tip_language_chip">✨ Mulai sekarang %1$s - AdaptKey mengikut pertukaran bahasa anda. Leret pada bar ruang untuk menukar secara manual.</string>
     <string name="d623_tip_glide_chip">✨ Itu ialah glide: leretan anda menjadi “%1$s”.</string>
     <string name="d624_tip_tier3_chip">✨ Model bahasa mini kini meneka bersama anda - lebih banyak cadangan dalam bar.</string>
+    <string name="onboarding_gestures_title">Gesti: satu leretan sahaja cukup</string>
+    <string name="onboarding_gestures_body">AdaptKey penuh dengan gesti - lima untuk setiap hari:\\n• Leret di papan kekunci: bertukar antara huruf dan nombor/simbol\\n• Leret di backspace: memadam keseluruhan perkataan\\n• Tekan dan tahan bar ruang: kawal kursor dan pilihan\\n• Leret di bar ruang: tukar bahasa\\n• Leret ke bawah: sembunyikan papan kekunci\\n\\nLebih banyak gesti dan tip di halaman "Apa yang AdaptKey boleh lakukan" (dalam tetapan).</string>
 </resources>
 

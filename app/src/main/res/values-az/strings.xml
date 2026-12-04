@@ -426,5 +426,7 @@
     <string name="d622_tip_language_chip">✨ Bundan sonra %1$s - AdaptKey dil dəyişmənizi izlədi. Əl ilə dəyişmək üçün boşluq düyməsində sürüşdürün.</string>
     <string name="d623_tip_glide_chip">✨ Bu glide idi: sürüşdürməniz «%1$s» oldu.</string>
     <string name="d624_tip_tier3_chip">✨ Mini dil modeli artıq sizinlə birlikdə tapanır - paneldə daha çox təklif.</string>
+    <string name="onboarding_gestures_title">Gestlər: bir sürüşdürmə kifayətdir</string>
+    <string name="onboarding_gestures_body">AdaptKey gestlərlə dolu - hər günün beşi:\\n• Klaviaturada sürüşdürün: hərflər və rəqəmlər/simvollar arasında keçid\\n• Backspace-də sürüşdürün: bütün sözü silir\\n• Boşluq düyməsini basılı tutun: kursoru və seçimi idarə edir\\n• Boşluq düyməsində sürüşdürün: dili dəyişir\\n• Aşağı sürüşdürün: klaviaturanı gizlədir\\n\\nDaha çox gest və fəndlər "AdaptKey nələr edə bilir" səhifəsində (tənzimləmələrdə).</string>
 </resources>
 

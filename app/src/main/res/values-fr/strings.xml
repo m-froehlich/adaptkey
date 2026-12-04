@@ -426,5 +426,7 @@
     <string name="d622_tip_language_chip">✨ Désormais %1$s - AdaptKey a suivi votre changement de langue. Balayez la barre d\'espace pour changer manuellement.</string>
     <string name="d623_tip_glide_chip">✨ C\'était le glide : votre balayage est devenu « %1$s ».</string>
     <string name="d624_tip_tier3_chip">✨ Le mini-modèle de langue devine désormais avec vous - plus de suggestions dans la barre.</string>
+    <string name="onboarding_gestures_title">Gestes : un seul geste suffit</string>
+    <string name="onboarding_gestures_body">AdaptKey est plein de gestes - les cinq de chaque jour :\\n• Balayer le clavier : basculer entre lettres et chiffres/symboles\\n• Balayer sur retour arrière : supprimer tout le mot\\n• Maintenir la barre d\'espace : contrôler le curseur et la sélection\\n• Balayer sur la barre d\'espace : changer de langue\\n• Balayer vers le bas : masquer le clavier\\n\\nD\'autres gestes et astuces se trouvent sur la page « Ce qu\'AdaptKey sait faire » (dans les réglages).</string>
 </resources>
 

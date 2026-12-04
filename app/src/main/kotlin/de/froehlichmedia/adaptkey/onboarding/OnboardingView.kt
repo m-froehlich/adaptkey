@@ -147,6 +147,15 @@ class OnboardingView(context: Context) : LinearLayout(context) {
                 actionButton.visibility = View.VISIBLE
             }
             
+            // D-625: the gestures step - the five everyday gestures plus the dezent pointer to the
+            // rest. Purely informational (no action button): the gestures are performed on the
+            // keyboard itself, this step only makes them known.
+            OnboardingStep.GESTURES -> {
+                titleView.setText(R.string.onboarding_gestures_title)
+                bodyView.setText(R.string.onboarding_gestures_body)
+                actionButton.visibility = View.GONE
+            }
+            
             OnboardingStep.MODEL_IMPORT -> {
                 titleView.setText(R.string.onboarding_model_title)
                 bodyView.setText(R.string.onboarding_model_body)
@@ -170,6 +179,7 @@ class OnboardingView(context: Context) : LinearLayout(context) {
             OnboardingStep.MODEL_IMPORT -> onOpenModelImport?.invoke()
             OnboardingStep.CALIBRATION -> onOpenCalibration?.invoke()
             OnboardingStep.WELCOME -> Unit
+            OnboardingStep.GESTURES -> Unit
         }
     }
     

@@ -426,5 +426,7 @@
     <string name="d622_tip_language_chip">✨ Od teraz %1$s - AdaptKey nasledoval vašu zmenu jazyka. Prejdite po medzerníku na ručnú zmenu.</string>
     <string name="d623_tip_glide_chip">✨ To bol glide: váš ťah sa stal „%1$s“.</string>
     <string name="d624_tip_tier3_chip">✨ Mini jazykový model teraz háda s vami - viac návrhov na lište.</string>
+    <string name="onboarding_gestures_title">Gestá: jedno prejdenie stačí</string>
+    <string name="onboarding_gestures_body">AdaptKey je plný gest - päť na každý deň:\\n• Prejdite po klávesnici: prepínanie medzi písmenami a číslami/symbolmi\\n• Prejdite po backspace: zmaže celé slovo\\n• Podržte medzerník: ovládanie kurzoru a výberu\\n• Prejdite po medzerníku: zmena jazyka\\n• Prejdite dole: skryje klávesnicu\\n\\nViac gest a trikov na stránke „Čo vie AdaptKey“ (v nastaveniach).</string>
 </resources>
 
