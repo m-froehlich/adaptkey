@@ -1,9 +1,11 @@
 # AdaptKey — Plan: Feature-Tips Rollout (sechs weitere Tips) + Gesten-Prominenz
 
-**Status: OFFEN — Entwurf, wartet auf die Nutzer-Calls in §4.** Noch nichts umgesetzt. Nummern-
-vorschlag D-619–D-628 (nächste freie Nummer laut Topics-Buch: D-619; die verbindliche Liste steht
-in `doc/books/AdaptKey-Topics.md` und wird im Plan-Commit mit passenden Rows bestückt, damit es
-keine Kollision wie bei D-546–D-553 gibt).
+**Status: ABGESCHLOSSEN — Umsetzung + Geräteabnahme abgeschlossen (2026-12-05): Code + Unit-Tests
+grün (2.133 je Variante), 1.4.26/versionCode 662 als Abschluss-Bump (b35e2607), Device-Glance-APK
+vom Nutzer auf dem Gerät bestätigt („Das scheint alles super zu funktionieren. Bitte abhaken.");
+Plan nach done/ verschoben, History §627, Progress D-619 RESOLVED. Alle sieben Nutzer-Calls (§4)
+wie empfohlen entschieden (2026-12-04); die Nummern D-619–D-628 wurden beim Plan-Commit im
+Topics-Buch reserviert (keine Kollision diesmal).**
 
 Origin: Nutzer-Antwort (2026-12-04, nach der D-559-Geräteabnahme „Funktioniert perfekt") — alle
 sechs vorgeschlagenen Tips freigegeben (Clipboard-Chips, Emoji-Suche, Nächstes-Wort,

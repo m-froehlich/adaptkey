@@ -29352,3 +29352,64 @@ auto-split/merge stay folded into the autocorrect tip unless the user ever wants
 announced as their own feature.
 
 
+## §627 - D-619..D-628: the feature-tips rollout - six event tips, the gestures step, and the gesture-tip queue (1.4.26/662)
+
+The channel's second round, requested the day after D-559's device confirmation: all six
+proposed tips approved in one answer, plus the explicit demand that the gestures "müssen
+wirklich sehr prominent beworben werden. Viele wissen sonst gar nicht, dass sie zur Verfügung
+stehen und wie einfach und intuitiv sie die Bedienung machen. Wenn das Onboarding das leistet,
+gerne." All seven open calls of plan `feature-tips-rollout.md` were answered "as recommended".
+
+M1 - the six event tips, each armed at its feature's own first helpful moment (the mechanism
+itself needed no change, the D-559 arming seam `maybeArmFeatureTip` just gained siblings):
+D-619 CLIPBOARD_CHIPS at the first clipboard-chip PUSH (deliberately the showing, not a tap
+that might never happen; the chips push directly past the tip injector, so the takeover lands
+on the next ordinary refresh - the user first SEES the feature, then gets it explained);
+D-620 EMOJI_SEARCH at the first result commit, not the mode entry (proof of value); D-621
+NEXTWORD_ACCEPT at the first NORMAL tap with empty composing - the discriminator is captured
+at onSuggestionClicked's head, BEFORE clearComposing wipes it, and the arming runs after the
+commit's own learnWord tick, so the accepting commit never counts toward the fresh tip
+(D-563's no-skip-flag reasoning, reused); D-622 LANGUAGE_PROMOTION beside the existing D-130
+toast (toast = feedback, tip = explanation), its chip text carrying the promoted language's
+label and teaching the G-01 space swipe; D-623 GLIDE at the first successfully resolved stroke
+(finishGlideSession with a pending candidate - only reachable with the opt-in); D-624
+TIER3_REFINE at the first non-empty applyTier3Outcome with `activated` true (Tier3Outcome
+already reports real-backend activation, so `Suggestion` stays origin-free - existence
+teaching at the refine event, honestly not an acceptance claim).
+
+M2 - the gestures on both legs. D-625: the new GESTURES onboarding step (between language
+selection and model import), one multi-line body with the five everyday gestures as bullets
+(f08 page swipe, f10 word delete, f36 cursor control, f09 language swipe, f11 dismiss) plus
+the dezent pointer to the overview page - prominent for new installs, replayable for anyone.
+D-626/D-627: the gesture-tip QUEUE for existing installs, the round's only mechanism
+extension - gestures have no natural first-use event (whoever performs one already knows it),
+so they are scheduled instead: ONE gesture tip per keyboard session, in the fixed order
+page-swipe -> word-delete -> cursor control -> language swipe -> dismiss, derived from the
+store's shown-flags at service start (no separate queue persistence; the five GESTURE_* ids
+exist so the per-id flags and the overview page's resetAll treat them like event tips). Pacing
+as decided: a 10-commit grace window (SESSION_GRACE_COMMITS, named tuning constant beside
+COMMIT_BUDGET), at most one serve per session, and the slot comes due exactly at the
+grace-th commit - served when the bar is free, LAPSED when an event tip held it (event tips
+always outrank the queue; blocking before the threshold consumes nothing). The queue is a
+pure, Android-free planner (`onboarding/GestureTipQueue`) served from the word-commit tail
+strictly after the tick, so the serving commit can never count toward the tip it arms.
+
+Round lessons: the OnboardingTest's step pins (count 4, the old successor chain) were missed
+in the D-625 commit and the full suite caught them at the next run - fixed in a dedicated
+follow-up commit; enum-step growth must always travel with its test pins in the same commit.
+The strings passes (scratchpad/d619_tips_strings.py, d625_onboarding_strings.py,
+d626_gesture_strings.py) reused the D-559 byte-level CRLF-preserving insertion - ~18 new
+strings x 32 locales, three idempotent passes, zero EOL noise.
+
+Rode 1.4.25 -> 1.4.26 (661 -> 662, bump b35e2607; device-glance APK sha256
+31885c337577b8d5a4ca965ff59154683bef819adf6a9c24e1d871096e6de807, 37,273,148 bytes,
+aapt2-verified, apksigner cert 3201509b...ee3666e). Device confirmation: the user's cycle on
+1.4.26/662 - "Das scheint alles super zu funktionieren. Bitte abhaken." - no irritant,
+nothing re-opened; the round closes on that basis. Commits: 4f6c0a51 plan (+topics rows
+D-619..D-628), fa9851e0 M1, df1f3ee7 M2a, f06d8b5c M2b, 473f8714 the OnboardingTest
+follow-up, b35e2607 (bump), the closing docs; push rides the user's own
+git push. The channel stays open by design: the reset link covers every future tip, and a new
+tip remains one id + one trigger site + one string set.
+
+
+
