@@ -29412,4 +29412,66 @@ git push. The channel stays open by design: the reset link covers every future t
 tip remains one id + one trigger site + one string set.
 
 
+## §628 - D-629/D-630/D-643: the chip-casing round - the bundle-less branch keeps the learned casing, the acronym restore learns the plural s, and the stock's one wrong-cased continuation repaired (1.4.27/663)
+
+The user's batch round of 2026-12-07, plan `chip-casing-fixes.md` (order chip 1 of the ten-task batch):
+two casing findings in the suggestion bar, plus a stock-level demand the user added during planning - "MSCI
+" surfaced the raw lowercase wkey "world" over the deliberately learned "World", "etfs" offered only the
+noun-shaped "Etfs" (and ranked the longer "ETFs" over the exact "ETF" after "etf"), and a stock bigram must
+NEVER propose a wrong-cased continuation, so the stock itself has to be repaired where it is wrong.
+
+D-629 (the caps regression): the D-617 shape gated the learned-casing lookup on a bundled entry existing
+(provider :789), so a continuation whose wkey the bundled dictionary does not know at all never even asked
+the learned overlay and fell through `bundledSurface == null -> word` - and de carries neither an msci
+bigram nor "world" at all (one store per language, DictionaryLoader's per-language .db, so the nl corpus's
+msci->world row never reaches the German store - the planning round's first Befund correction: the
+regression could not be the corpus-overpaint story the plan first told). The fix: the lookup is
+unconditional and the bundle-less branch keeps the learned surface - no corpus rival exists there, the
+personal evidence is the only casing evidence. The PLANNED personal-top-precedence stage (a personal
+bigram beats the corpus bigram at the same context) was DROPPED during implementation planning, and the
+reason is recorded because it matters: the learn flow (service :8643-8655) records learned bigrams for
+ordinary bundled-word typing via learnContext, so the device carries high-count learned bigrams for
+wie->der together with its learned Der/Das/In overrides - the exact flood the user's own §593 device
+finding flushed - and vielen->dank is data-identical to wie->der; no rule can separate the deliberate
+"Dank" from the accidental "Der". The Dank class is therefore fixed at the stock level (D-643), the D-617
+branches stay untouched, and the D-617/§597 pin (bundled casing wins against a learned "Der" at a
+corpus-owned context) stays green untouched - exactly what the plan's own pin demanded.
+
+D-630 (acronym casing in chips): the D-457/D-612 canonical restore checked the entry's shape with the
+plain all-caps check, and `isAcronym("ETFs")` is false - the German +s inflected form of an acronym was
+never recognized as acronym data, so the typed "etfs"/"Etfs" showed and committed the §6-noun-shaped
+"Etfs". The restore's guard widens to `Acronym.isAcronymish` (all-caps stem plus ONE trailing lowercase
+s; deliberately narrow - "Autos", "aus" and mixed-case typings never pass). Chip preview and commit share
+the same capitalise() call (D-196 show = commit), so one widened guard fixes both paths. Plus the narrow
+sibling ranking: among prefix candidates whose surface is acronym-shaped, the exact-length match leads the
+group via a stable within-group reorder ("ETF" before "ETFs" after "etf") - the group keeps its score
+order behind the exact sibling and every non-group candidate keeps its exact rank (no general exact
+override; D-367's own "natu" precedent untouched).
+
+D-643 (the stock repair, the user's reviewed census decision): the census (scratchpad/
+d643_stock_casing_census.py) swept every de bigram continuation against its fold-key entry - the bigram
+rows carry fold keys only, so a wrong-cased proposal comes from the words entry, not the bigram row. The
+verdict: exactly ONE true candidate in the whole corpus - "dank" (945, OTHER): the konposition owned the
+fold slot and the noun was absent entirely (de/bigram.tsv vielen->dank 600 is the reported case); classes
+A (lowercase noun-only surfaces) and C (continuations without any entry) are empty, and all 2,030
+determiner-evidence class-B rows are correctly-lowercase adjective/ordinal/numeral/particle inflections.
+Repair per the user's answer: "Dank" (945, NOUN,OTHER) - the noun reading wins the fold slot (the
+stock-only window test pins "Vielen " -> "Dank" with NO personal evidence, the user's own rule "keinesfalls
+die falsche Schreibweise vorschlagen"), the OTHER tag keeps §6 rule 4's ambiguity so the konposition typing
+is never force-capitalised. 183,195 rows in/out, LF-only preserved; de version.txt 64 -> 65, pack rebuilt
+and byte-verified after unzip (zip sha256 a55c998c...), LanguagePackCatalog de 64 -> 65 (quality stays 44,
+the D-617 data-part precedent). Existing devices' learned "Dank" overrides become stock-equal and are
+cleaned by the D-639 mechanism (chip 8's plan) on the pack update - planned collision, wanted.
+
+Tests +9: AcronymTest +3, CapitalisationEngineTest +3, NextwordWindowDedupTest +2 (the MSCI bundle-less
+branch; the corrected-stock "Vielen "->"Dank" fixture), DictionarySuggestionProviderTest +1 (the exact
+sibling leads). Full suite green on both variants (2,142 per variant, 0 failures; +9 over the D-559
+state); DeploymentPinsTest green on the data state (catalog == version.txt == archive, all three at 65).
+Commits: d541f688 plan amendment (+topics row D-643, next free checked against the list - the batch
+commit's "next free D-642" was already stale through space-update-shortcut-tip.md), 8c5eb32f code+tests,
+f4cd79f9 data, the closing docs, then the concluding bump 1.4.26 -> 1.4.27 (662 -> 663). Device glance
+(the user's cycle): "MSCI " -> chip "World"; "Vielen " -> "Dank"; "etfs" -> "ETFs" (commit "ETFs"); after
+"etf" -> "ETF" before "ETFs"; after the pack-65 update also without personal evidence "Vielen " -> "Dank".
+
+
 

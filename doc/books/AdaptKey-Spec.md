@@ -1824,6 +1824,15 @@ first-upper spelling of an acronym-shaped entry (`"Nato"` for a learned `"NATO"`
 C-28 off state keeps skipping the restore entirely (D-500), and an already all-caps token is never touched
 (D-404's own veto).
 
+D-630: the entry-shape check widens from `isAcronym(canonical)` to `Acronym.isAcronymish(canonical)` - an
+acronym's own German +s inflected form ("ETFs", "PKWs", "CDs": the all-caps acronym stem plus one trailing
+lowercase s) is acronym data like "LLM", but the plain check rejected it, so the typed "etfs"/"Etfs" never
+restored and showed/committed the §6-noun-shaped "Etfs" (the user's report). Deliberately narrow: an
+ordinary word's +s form ("Autos" over "Auto") never passes - its stem is not all-caps - and a mixed-case
+typing that is not the +s shape is not recognized either, since the restore compares the ENTRY's canonical
+form, not the typing. The C-28 off state keeps skipping the restore entirely (D-500), and the D-457
+all-caps veto is untouched.
+
 D-449-followup: the single-character mapping every rule above ultimately applies (upper-casing/lower-casing a
 word's first character, or the whole word under C-04's `CHARACTERS` mode) is itself a per-language convention,
 not a universal constant - Turkish (and the closely related Azerbaijani, should it ever be built) distinguish
