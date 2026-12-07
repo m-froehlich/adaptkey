@@ -35,6 +35,7 @@ import de.froehlichmedia.adaptkey.diagnostics.DiagnosticLog
 import de.froehlichmedia.adaptkey.gesture.OverlapRescuePolicy
 import de.froehlichmedia.adaptkey.gesture.SwipeDirection
 import de.froehlichmedia.adaptkey.gesture.SwipeGesture
+import de.froehlichmedia.adaptkey.gesture.SwipeThreshold
 import de.froehlichmedia.adaptkey.gesture.TouchSequenceTracker
 import de.froehlichmedia.adaptkey.glide.GlideGestureController
 import de.froehlichmedia.adaptkey.glide.GlideKeyGeometry
@@ -976,8 +977,15 @@ class AdaptKeyboardView @JvmOverloads constructor(
     // D-20 / D-35: field gestures (dismiss-down, surface swipe, word-delete) need a clearly larger travel
     // so a faint motion no longer triggers them; the space-bar language swipe (G-01) stays smaller,
     // proportional to the narrow space bar, but still deliberate.
+    // D-631: the word-delete swipe (G-02, swipe left on backspace) is the one field gesture that leaves
+    // that larger world - measured at the three-key-width field distance it was device-unreachable (the
+    // finger would have to cross roughly a third of the keyboard), so it moves into the same 44 dp world
+    // as the space class's base, beside which the constant lives. The touch-slop and D-380 smear
+    // tolerances are untouched: a sub-distance drift still classifies as nothing, so a smeared
+    // backspace tap never becomes a word deleter.
     private val fieldSwipeThresholdPx = dp(110f)
     private val spaceSwipeThresholdPx = dp(44f)
+    private val wordDeleteSwipeThresholdPx = dp(44f)
     
     // D-05: lazily resolved so SoundPool is only built when the sound feedback is actually used. D-05/D-06
     // (§14 fix): the toggles must be authoritative, so the feedback bypasses the system "touch sounds" /
@@ -3201,9 +3209,12 @@ class AdaptKeyboardView @JvmOverloads constructor(
      * The swipe direction [dx]/[dy] resolves to for [key], if the travel already clears that gesture's own
      * required distance - the direction is first detected with the small threshold, then the dominant-axis
      * travel must clear the threshold that applies to that specific gesture: the small
-     * [spaceSwipeThresholdPx] (D-57: +15%) for the space-bar language swipe (G-01), a three-key-width
-     * distance (D-46; D-57: -15%) for the horizontal page swipe, and the plain [fieldSwipeThresholdPx]
-     * three-key-width distance for the vertical field gestures (dismiss-down, up-to-symbols).
+     * [spaceSwipeThresholdPx] (D-57: +15%) for the space-bar language swipe (G-01), the same 44 dp world
+     * for the word-delete swipe (G-02 on backspace, D-631 - the one field gesture that never scales with
+     * the keyboard width), a three-key-width distance (D-46; D-57: -15%) for the horizontal page swipe,
+     * and the plain three-key-width field distance for the vertical field gestures (dismiss-down,
+     * up-to-symbols). The per-gesture selection itself lives in the pure [SwipeThreshold] (unit-pinned);
+     * this function only feeds it the measured geometry and applies the verdict.
      * 
      * D-380: shared between [resolveSwipe]'s own release-time dispatch and the ACTION_MOVE handler's own
      * long-press-cancel gate - a smear that has left the pressed key's bounds but not yet reached here
@@ -3232,22 +3243,18 @@ class AdaptKeyboardView @JvmOverloads constructor(
         }
         val horizontal = direction == SwipeDirection.LEFT || direction == SwipeDirection.RIGHT
         val travel = if (horizontal) abs(dx) else abs(dy)
-        val isLanguageSwipe = key.code == KeyCode.SPACE && horizontal
-        // D-46: a field swipe must travel roughly three key-widths before it counts, so a short drift no
-        // longer flips the page. A key-width is a tenth of the keyboard width (the top row holds ten keys);
-        // fall back to the fixed distance until the view has been measured.
-        val fieldRequired = if (width > 0) maxOf(fieldSwipeThresholdPx, 3f * (width / 10f)) else fieldSwipeThresholdPx
-        // D-57: the horizontal page swipe was a touch too wide - shorten it by 15%. The space-bar language
-        // swipe, still too easy to trigger by accident, is made 15% harder. Vertical field gestures
-        // (swipe-down-to-dismiss, up-to-symbols) keep the plain fieldRequired distance and are untouched.
-        // D-508: both bases are additionally scaled by their user-facing percentage settings, applied to
-        // the whole per-gesture requirement (key-width fallback and D-57 factors included), so the
-        // calibrated shape survives scaling unchanged.
-        val required = when {
-            isLanguageSwipe -> spaceSwipeThresholdPx * SPACE_SWIPE_FACTOR * spaceSwipeScaleFactor
-            horizontal -> fieldRequired * PAGE_SWIPE_FACTOR * fieldSwipeScaleFactor
-            else -> fieldRequired * fieldSwipeScaleFactor
-        }
+        // D-46/D-57/D-508/D-631: the per-gesture selection (including the D-46 key-width fallback and
+        // both D-508 percentage scales) is the pure SwipeThreshold's own pinned logic.
+        val required = SwipeThreshold.requiredTravelPx(
+            keyCode = key.code,
+            direction = direction,
+            keyboardWidthPx = width,
+            fieldSwipeThresholdPx = fieldSwipeThresholdPx,
+            spaceSwipeThresholdPx = spaceSwipeThresholdPx,
+            wordDeleteSwipeThresholdPx = wordDeleteSwipeThresholdPx,
+            fieldSwipeScaleFactor = fieldSwipeScaleFactor,
+            spaceSwipeScaleFactor = spaceSwipeScaleFactor
+        )
         val cleared = travel >= required
         if (verbose) {
             logTouch(
@@ -3822,10 +3829,6 @@ class AdaptKeyboardView @JvmOverloads constructor(
         // Settings.System constant, confirmed instead directly against AOSP's VibratorService source
         // (updateVibrationIntensityLocked()), which reads this exact raw key.
         private const val SYSTEM_HAPTIC_INTENSITY_KEY = "haptic_feedback_intensity"
-        
-        // D-57: the horizontal page swipe needs 15% less travel; the space-bar language swipe needs 15% more.
-        private const val PAGE_SWIPE_FACTOR = 0.85f
-        private const val SPACE_SWIPE_FACTOR = 1.15f
         
         // D-58: the page-change slide - quick enough to stay snappy, slow enough to actually be seen.
         private const val SLIDE_DURATION_MS = 180L
