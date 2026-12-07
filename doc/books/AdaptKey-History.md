@@ -29474,4 +29474,44 @@ f4cd79f9 data, the closing docs, then the concluding bump 1.4.26 -> 1.4.27 (662 
 "etf" -> "ETF" before "ETFs"; after the pack-65 update also without personal evidence "Vielen " -> "Dank".
 
 
+## §629 - the first device cycle's two misses: the D-494 shield narrows to its flood class, and the acronym sibling ranking moves from list order to a score boost (1.4.28/664)
+
+The 1.4.27/663 + pack-65 device cycle split the chip-casing round exactly along its seams: "Vielen ->
+Dank" and "etfs -> ETFs" confirmed (the capitalisation/stock side works), while "MSCI -> world" stayed
+broken and "etf -> ETFs ETF" kept the wrong order - the two provider-side fixes had not arrived.
+
+MSCI: the shipped bundle-less branch was correct but had nothing to show. "world" is a bundled ENGLISH
+word (assets en/dict.tsv, world 26321 NOUN,VERB), so every typed "MSCI World" commit ran into the D-494
+shield (de bundledCasing null + knownInOtherLanguage -> learnContext only, no unigram): the learned
+"World" the branch needs is structurally impossible through ordinary typing - only the casing-less
+bigram existed, learnedCasingOf stayed null, and the chip kept the raw wkey. The user's reviewed call
+(D-629b): the shield narrows to its own flood class. It keeps skipping the unigram for a foreign word
+typed in its OWN bundled casing ("world" beside English "world") and at a sentence start (the capital
+is the pre-armed shift, not a choice - the bundled branch's D-271 exception mirrored), while a
+mid-sentence DIFFERENTLY-cased typing ("MSCI World") is a deliberate D-439/D-264 casing override and
+reaches the ordinary promotion path (W-02 threshold, the D-606 chip where applicable). shieldedBy
+OtherLanguageCasing() walks the installed stores' bundledCasingOf, called only after knownInOther
+Language returned true, so the extra fold reads stay on the narrow foreign-word set. The flood stays
+closed (foreign words in their own casing still shield), and German orthography agrees with the new
+learnings: a substantivised anglicism ("der Download", "das Meeting") is capitalised. One retype of
+"MSCI World" after the update seeds the learned entry - the casing of past typings was never stored
+anywhere (bigrams carry fold keys only), which is why no migration could ever have fixed the device
+state.
+
+ETF: the shipped ranking rotated the provider's ranked list, and the device showed the lead never
+arrives - the controller re-sorts by score at several points (S-03's appended pass and S-04's resort()
+both run strict score order), discarding the rotation at the first resort. The ranking now boosts the
+exact-length sibling's SCORE to just above the best other acronym-shaped group member, rank-preserving
+outside the group (capped below the lowest non-group score above the group's ceiling): no non-group
+candidate changes rank, and S-03/S-04 then carry the order themselves. The test gained the score-carries
+pin (order must equal pure score order) - the lesson in one line: a reorder that the next sort-by-score
+discards is not a fix.
+
+Commits: b9c87d2a (plan section 3b + the score-boost followup), a7bee561 (the shield narrowing), the
+closing docs, then the concluding bump 1.4.27 -> 1.4.28 (663 -> 664). Device glance (the user's cycle):
+retype "MSCI World" once after the update to seed the learned override, then "MSCI " -> chip "World";
+"etf" -> "ETF" before "ETFs" (after the S-04 pause the score order holds); "Vielen " -> "Dank" and
+"etfs" -> "ETFs" stay as confirmed on 1.4.27.
+
+
 

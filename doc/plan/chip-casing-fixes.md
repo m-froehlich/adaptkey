@@ -148,7 +148,7 @@ Provider-Seiten. Diagnose:
    Zweig fiel korrekt auf den rohen Wkey zurück. Die vom Plan unterstellte Wort-Lernung ist durch den
    Schild strukturell unmöglich — der Nutzer-Satz "MSCI World ist von mir gelernt" stimmt auf
    Bigramm-Ebene, kann aber auf Wort-Ebene nie wahr werden.
-   **Nachsteuerung D-629b (Nutzer-Call offen):** der Schild wird auf gleich-schreibende Tippeungen
+   **Nachsteuerung D-629b (Nutzer-Go 2026-12-07: "Schild verengen"):** der Schild wird auf gleich-schreibende Tippeungen
    verengt — `bundledCasing == null && knownInOtherLanguage && (tokenSentenceStart || word ==
    elsewhereCasing)` bleibt Schild (nur learnContext), jede mid-sentence ABWEICHende Schreibweise
    ("World" neben englischem "world") läuft in den ordentlichen Promotion-Pfad (Threshold + Kategorie-
