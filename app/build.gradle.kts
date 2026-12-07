@@ -119,14 +119,14 @@ android {
         // capitalisation, C-28-off still skips the restore entirely) rides this build for the device
         // glance; full suite green, release APK built below; no pack/data change, push rides the
         // user's own git push.
-        // D-629/D-630/D-643: the chip-casing round rides this build for the device glance - the
-        // bundle-less branch keeps the learned surface ("MSCI " -> "World"), the D-457/D-612 acronym
-        // restore widens to the German +s inflected form ("etfs" -> "ETFs" shown and committed), the
-        // acronym-shaped siblings' exact-length match leads their group ("ETF" before "ETFs" after
-        // "etf"), and the de stock's one wrong-cased continuation is repaired ("Vielen " -> "Dank",
-        // pack 65); full suite green (2,142 per variant).
-        versionCode = 663
-        versionName = "1.4.27"
+        // D-629b/D-630-followup: the first device cycle's two misses ride this build - the D-494
+        // other-language shield narrows to its flood class (a mid-sentence differently-cased typing
+        // like "MSCI World" beside the English "world" now promotes a learned override, so the
+        // bundle-less next-word branch has a surface to show; one retype seeds it), and the D-630
+        // acronym sibling ranking becomes a rank-preserving score boost (the controller re-sorts by
+        // score at S-03/S-04, so the list-order cut never arrived; "ETF" before "ETFs" after "etf").
+        versionCode = 664
+        versionName = "1.4.28"
         // The ONNX Runtime native libs (tier-3 mini-LLM) ship per ABI; keep only the ones real phones
         // use (arm64 + 32-bit arm), dropping the emulator-only x86/x86_64 libs (~43 MB). Device testing
         // of tier 3 therefore needs an arm device, not an x86_64 emulator.
