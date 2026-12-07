@@ -125,8 +125,14 @@ android {
         // bundle-less next-word branch has a surface to show; one retype seeds it), and the D-630
         // acronym sibling ranking becomes a rank-preserving score boost (the controller re-sorts by
         // score at S-03/S-04, so the list-order cut never arrived; "ETF" before "ETFs" after "etf").
-        versionCode = 664
-        versionName = "1.4.28"
+        // D-631: the word-delete swipe (G-02, swipe left on backspace) becomes reachable - its own
+        // 44 dp threshold class beside the space base (was the unreachable 93.5 px field distance),
+        // the hold's release-time tap suppression restored (dead since v1.0.93: every hold release
+        // fired one extra single delete), and a genuinely directed stroke ends the repeat while
+        // D-340's slide-off survival and D-07's accelerating hold stay verbatim; the X-01 field log
+        // rides the same build, so the user's device cycle is both acceptance and diagnosis.
+        versionCode = 665
+        versionName = "1.4.29"
         // The ONNX Runtime native libs (tier-3 mini-LLM) ship per ABI; keep only the ones real phones
         // use (arm64 + 32-bit arm), dropping the emulator-only x86/x86_64 libs (~43 MB). Device testing
         // of tier 3 therefore needs an arm device, not an x86_64 emulator.
