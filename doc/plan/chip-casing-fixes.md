@@ -2,7 +2,8 @@
 
 **Status: OFFEN — Planung (2026-12-07); Reihenfolge-Chip 1 von 10, Umsetzung noch nicht begonnen.
 Befund am 2026-12-07 gegen Code und Korpora verifiziert; der MSCI-Mechanismus der Erstfassung war falsch
-und ist in §1/§2 korrigiert (der Dank-Fall bleibt wie beschrieben).**
+und ist in §1/§2 korrigiert (der Dank-Fall bleibt wie beschrieben). Nutzer-Call (2026-12-07): falsche
+Schreibweisen auch am Stock selbst reparieren — neuer §3a (D-643). Umsetzung wartet auf das Go.**
 
 Origin: Nutzer-Anfrage (2026-12-07) — zwei Casing-Funde in der Vorschlagsleiste, in einer Runde, weil beide
 die Frage "zeigt der Chip die richtige Schreibweise?" betreffen:
@@ -29,6 +30,10 @@ die Frage "zeigt der Chip die richtige Schreibweise?" betreffen:
   Eintrag (gelernt oder gebündelt) akronymförmig ist, zeigt die kanonische Schreibweise ("etfs" → Chip
   "ETFs"). Zusätzlich eine enge Rang-Feile: unter All-Caps-Geschwistern schlägt der exakte Eintrag
   (`wkey == Token`) rein längere Prefix-Completions ("ETF" vor "ETFs" nach "etf").
+- **D-643:** der Stock selbst wird korrigiert — wo der gebündelte Korpus auf einen Kontext mit geforderter
+  Großschreibung eine kleine Fortsetzung bereithält ("vielen dank"), wird die Stock-Surface am Korpus
+  repariert (dict.tsv, de). Das Bigramm soll die falsche Schreibweise nie vorschlagen, auch ohne
+  persönliche Evidenz.
 - Kein Feature-Tip (Bugfixrunde; Tips des Kanals `done/feature-tips.md` unberührt).
 - Ein gemeinsamer Abschluss-Bump für die Runde (D-617-Präzedenz: drei Funde, ein Bump).
 
@@ -65,6 +70,15 @@ die Frage "zeigt der Chip die richtige Schreibweise?" betreffen:
   im de-Corpus (600), `msci→world` nur im nl-Corpus (10; Nebenfunde fi/pl) — für den de-Store irrelevant.
   de dict.tsv: "dank" (klein, 945, einzige Zeile), "world"/"World" gar nicht. Die Regel muss beide Wege
   abdecken: den bündellosen Zweig (MSCI) und den Korpus-Bigramm-Zweig (Dank).
+- Nutzer-Call-Datenbefund (2026-12-07): die bigram.tsv-Zeile trägt selbst keine Schreibweise (Fold-Keys
+  only) — `vielen→dank` ist in dieser Form weder richtig noch falsch; die falsche Schreibweise entsteht in
+  der Surface-Auflösung aus dem gebündelten Wörterbuch-Eintrag zum Fold-Key ("dank", OTHER, 945 — das
+  Substantiv "Dank" fehlt im Stock komplett). `putWordInternal` schreibt CONFLICT_REPLACE
+  (`SqliteDictionaryStore.kt:1585`): ein Fold-Key trägt genau EINE Bündel-Surface, die Korpus-Reparatur
+  entscheidet pro Fold-Key. Die falsche Klasse ist eng: die übrigen "vielen→"-Fortsetzungen sind korrekt
+  kleine Dativ-Plurale ("Fällen", "Ländern", ...), "besten→film" ist korrekt klein (Dativ), "herzlichen"
+  hat gar keine Bigramm-Zeilen — der Sweep klassifiziert über POS/Kontext und entscheidet im Review, nicht
+  pauschal.
 
 ## 2. D-629 — persönliche Bigramm-Oberstufe in der Casing-Resolution
 
@@ -102,6 +116,31 @@ Die Auflösung in `DictionarySuggestionProvider.kt:768-796` bekommt vor der D-61
   Fassung: **nur** unter All-Caps-Geschwistern — kein allgemeines Exact-Override, das D-367s
   "natu"-Präzedenzfall oder gewöhnliche Completions umsortieren würde.
 
+## 3a. D-643 — Stock-Korrektur: Continuation-Surfaces am de-Korpus reparieren
+
+Nutzer-Call (2026-12-07): "MSCI World" und "Vielen Dank" sind persönlich angelernt — die §2-Regel (D-629)
+deckt genau das ab, ohne Stock-Bezug. Darüber hinaus soll der Stock selbst korrigiert werden: steht eine
+Fortsetzung im Korpus in falscher Schreibweise bereit, wird sie dort repariert, samt anderer derartiger
+Vorkommnisse — "das Bigramm sollte keinesfalls die falsche Schreibweise vorschlagen".
+
+- **Ort der Reparatur:** `dictionaries/de/dict.tsv` (Surface/POS), nicht die bigram.tsv — sie trägt nur
+  Fold-Keys (§1). Für `dank`: Substantiv-Surface "Dank" (NOUN) als Fold-Surface eintragen bzw. die
+  Konposition ersetzen — ein Fold-Key trägt genau eine Bündel-Surface; wo beide Lesarten chat-real sind,
+  entscheidet der Review-Liste-Eintrag.
+- **Sweep:** alle de-Bigramm-Fortsetzungen censieren, deren Kontextklasse Großschreibung verlangt, während
+  die aufgelöste Bündel-Surface klein ist oder die korrekte Surface fehlt. Kontextklassen über POS der
+  Vorgänger (adjektivisch/artikelähnlich: "vielen", "besten", ...) plus NOUN-Klassifikation der Fortsetzung;
+  Gegenrichtung (falsch groß mitten im Satz) mitcensieren und im Review mitentscheiden. D-616-Disziplin:
+  census.tsv, review list, decisions.tsv — Nutzer-Review vor dem Apply.
+- **Auslieferung:** `dictionaries/de/version.txt` 64 → 65 (D-334-Reseed auf installierten Geräten — nur die
+  gebündelten Tabellen, Learned-Overlay unberührt), Catalog-Notiz im `LanguagePackCatalog`, Data-Commit
+  (dict.tsv + version.txt) getrennt vom Code. Andere Sprachkorpora bleiben außen vor (Nutzerkontext de; das
+  Sweep-Skript bleibt für Folgerunden wiederverwendbar).
+- **Zusammenspiel:** D-629 bleibt die persönliche Oberstufe (der Nutzer verlässt sich ausdrücklich nicht
+  auf das Stock-Bigramm). Nach dem Pack-Update räumt die D-639-Logik (Plan `learned-words-stock-purge.md`)
+  eine nun stockgleiche gelernte Zeile ab — geplante Kollision, gewollt; die D-629-Stufe 1 bleibt für
+  künftige Abweichungen wirksam.
+
 ## 4. Tests
 
 - `NextwordWindowDedupTest` +3: (a) bündelloser Zweig — gelerntes "World" plus gelerntes Bigramm
@@ -110,12 +149,17 @@ Die Auflösung in `DictionarySuggestionProvider.kt:768-796` bekommt vor der D-61
   (c) der §597-Pin bleibt daneben unverändert grün (Korpus-Kontext ohne gelerntes Bigramm bleibt bündelig).
 - Provider-Tests +2: "etfs"-Token zeigt den Chip "ETFs" (Fixture lernt "ETF"/"ETFs"); nach "etf" rangt
   "ETF" vor "ETFs".
+- Provider-Test +1 (Stock-only, D-643): korrigierter Stock in der Fixture, OHNE gelernte Zeilen → nach
+  "vielen" Chip "Dank" — der Nutzer-Satz "keinesfalls die falsche Schreibweise vorschlagen", gepinnt ohne
+  persönliche Evidenz.
 - Vollsuite je Variante als Runden-Gate; kein Service-Harness (D-612/D-614/D-617/D-618-Präzedenz).
 
 ## 5. Docs, Nummern, Commits, Version
 
-- Topics-Zeilen D-629/D-630 sind im Einführungs-Commit dieses Plans gebucht (`doc/books/AdaptKey-Topics.md`).
-- Docs-Runde am Rundenende: History §-Eintrag, Progress D-629/D-630; Spec-Addendum, falls die
+- Topics-Zeilen D-629/D-630 sind im Einführungs-Commit dieses Plans gebucht; die D-643-Zeile kommt mit dem
+  Plan-Commit dazu (freie Nummer gegen die Themenliste geprüft — das "next free D-642" aus der Zehn-Pläne-
+  Commit-Message ist durch `space-update-shortcut-tip.md` überholt).
+- Docs-Runde am Rundenende: History §-Eintrag, Progress D-629/D-630/D-643; Spec-Addendum, falls die
   D-603/D-617-Casing-Dokumentation berührt wird.
 - **`rules/version-bump.md` lesen und befolgen:** ein gemeinsamer Abschluss-Bump als eigener Commit NACH
   grüner Vollsuite (beide Varianten) und VOR dem Device-Glance-Build; die aktuellen versionCode/versionName-
@@ -123,4 +167,4 @@ Die Auflösung in `DictionarySuggestionProvider.kt:768-796` bekommt vor der D-61
 - Plan nach Abschluss per `git mv` nach `done/` verschieben, Status-Header anpassen
   (`doc/plan/README.md`, Präzedenz `done/verbatim-chip-setting.md`).
 - Gerät (Nutzer-Zyklus): "MSCI " → Chip "World"; "Vielen " → "Dank"; "etfs" → "ETFs"; nach "etf" → "ETF"
-  vor "ETFs".
+  vor "ETFs". Stock-only (D-643): nach dem Pack-Update auch ohne persönliche Evidenz "Vielen " → "Dank".
