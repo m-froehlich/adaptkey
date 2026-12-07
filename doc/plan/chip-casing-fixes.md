@@ -4,7 +4,7 @@
 Tests sind gelandet; offen ist nur der Runden-Abschluss (Bump) und die Geräte-Bestätigung (Nutzer-Zyklus).
 Reihenfolge-Chip 1 von 10. Befund am 2026-12-07 gegen Code und Korpora verifiziert; der MSCI-Mechanismus der
 Erstfassung war falsch und ist in §1/§2 korrigiert (der Dank-Fall bleibt wie beschrieben). Nutzer-Call
-(2026-12-07): falsche Schreibweisen auch am Stock selbst reparieren — §3a (D-643), Apply gebucht.**
+(2026-12-07): falsche Schreibweisen auch am Stock selbst reparieren — §3c (D-643), Apply gebucht.**
 
 Origin: Nutzer-Anfrage (2026-12-07) — zwei Casing-Funde in der Vorschlagsleiste, in einer Runde, weil beide
 die Frage "zeigt der Chip die richtige Schreibweise?" betreffen:
@@ -25,7 +25,7 @@ die Frage "zeigt der Chip die richtige Schreibweise?" betreffen:
   Zweig: der gelernte Casing-Lookup war an einen gebündelten Eintrag gekoppelt und lief nie — ein
   Kandidat, dessen wkey das Bündel gar nicht kennt ("MSCI" → "World": de trägt weder ein msci-Bigramm
   noch "world"), fiel auf den rohen Klein-Wkey zurück. Künftig gewinnt dort die gelernte Surface; der
-  Dank-Fall wird über die Stock-Reparatur des §3a gelöst, nicht über die Regel (Begründung in §2).
+  Dank-Fall wird über die Stock-Reparatur des §3c gelöst, nicht über die Regel (Begründung in §2).
 - **D-630:** die D-612-Akronym-Kanonisierung wandert (auch) in die Chip-Vorschau: ein Token, dessen Fold-
   Eintrag (gelernt oder gebündelt) akronymförmig ist, zeigt die kanonische Schreibweise ("etfs" → Chip
   "ETFs"). Zusätzlich eine enge Rang-Feile: unter All-Caps-Geschwistern schlägt der exakte Eintrag
@@ -93,7 +93,7 @@ D-617-Frage — die kollidiert mit den Pins, siehe den Verwerfungs-Absatz unten)
    entgegenzusetzen.
 2. **Korpus-eigener Zweig unverändert (D-617):** `bundledBigramFrequency(prev, wkey) > 0` → Bündel-Surface,
    sonst (personal-only) → gelernte Surface. Der Dank-Fall wird bewusst NICHT über die Regel gelöst,
-   sondern über die Stock-Reparatur des §3a — nach der korrigierten dict.tsv-Surface ist das gebündelte
+   sondern über die Stock-Reparatur des §3c — nach der korrigierten dict.tsv-Surface ist das gebündelte
    "Dank" ohnehin korrekt, für jeden Nutzer und jeden Kontext.
 
 - **Warum KEINE persönliche Oberstufe (Erstfassung verworfen):** ordinäres Tippen eines gebündelten Worts
@@ -105,7 +105,7 @@ D-617-Frage — die kollidiert mit den Pins, siehe den Verwerfungs-Absatz unten)
   gelerntes Bigramm + gelerntes "Dank") haben datenseitig IDENTISCHE Form — keine Regel kann sie
   unterscheiden, und der D-617-Pin-Test (sein `learn("Der", "wie")` erzeugt beide Zeilen) wäre rot
   geworden. Der Nutzer-Satz "keinesfalls die falsche Schreibweise" entscheidet die Klasse daher am Stock
-  selbst (§3a), nicht an der Regel.
+  selbst (§3c), nicht an der Regel.
 - Fallback unverändert: gelernte Surface null im bündellosen Zweig → roher `word`-Wkey (Bigramme tragen
   keine Schreibweise, §1). Identitätsfälle bleiben bytengleich; D-603-Dedup unberührt (`nextWords` liefert
   Wkeys, ein Slot pro Fold sowieso).
@@ -125,8 +125,42 @@ D-617-Frage — die kollidiert mit den Pins, siehe den Verwerfungs-Absatz unten)
   Längen-Match (`wkey == getippter Token`) rein längere Completions ("ETF" vor "ETFs" nach "etf"). Enge
   Fassung: **nur** unter All-Caps-Geschwistern — kein allgemeines Exact-Override, das D-367s
   "natu"-Präzedenzfall oder gewöhnliche Completions umsortieren würde.
+- **Gerätebefund 1. Zyklus (2026-12-07) — Mechanik korrigiert:** die erste Fassung drehte die
+  Listenreihenfolge des Providers — die kam auf dem Gerät NICHT an: der Controller sortiert an mehreren
+  Stellen neu nach Score (S-03-Anhang `appended.sortedByDescending { score }`, S-04-`resort()` strikt
+  nach Score), die Reorder-Sortierung wurde beim ersten Resort wieder weggeworfen. Der Fix muss den
+  **Score** heben, nicht die Reihenfolge: der exakte Geschwister-Match bekommt den höchsten
+  Geschwister-Score (+ ε), rangschonend gekappt am niedrigsten Nicht-Gruppen-Score über ihm — die
+  Gruppe gewinnt intern, außerhalb der Gruppe ändert sich kein Rang, und S-03/S-04 tragen die Ordnung
+  selbst weiter.
 
-## 3a. D-643 — Stock-Korrektur: Continuation-Surfaces am de-Korpus reparieren
+## 3b. Gerätebefund 1. Zyklus (2026-12-07, 1.4.27/663 + de pack 65) — zwei Nachsteuerungen
+
+Nutzer-Zyklus nach dem ersten Bump: "Vielen → Dank" ✓ und "etfs → ETFs" ✓ (die beiden
+Capitalisation-/Stock-Seiten wirken), aber "MSCI → world" ✗ und "etf → ETFs ETF" ✗ — genau die beiden
+Provider-Seiten. Diagnose:
+
+1. **MSCI (die D-629-Fix hatte keine Surface zu zeigen):** `world` ist ein gebündeltes ENGLISCHES Wort
+   (`app/src/main/assets/en/dict.tsv`: `world 26321 NOUN,VERB`). Jedes getippte "MSCI World" läuft im
+   deutschen Keyboard in den **D-494-Schild** (`AdaptKeyService.kt:8656`: de-bundledCasing null +
+   `knownInOtherLanguage` → nur `learnContext`, nie ein Wort-Eintrag) — das gelernte "World" existiert
+   auf dem Gerät nur als casingsloses Bigramm, `learnedCasingOf("world")` ist null, und der bündellose
+   Zweig fiel korrekt auf den rohen Wkey zurück. Die vom Plan unterstellte Wort-Lernung ist durch den
+   Schild strukturell unmöglich — der Nutzer-Satz "MSCI World ist von mir gelernt" stimmt auf
+   Bigramm-Ebene, kann aber auf Wort-Ebene nie wahr werden.
+   **Nachsteuerung D-629b (Nutzer-Call offen):** der Schild wird auf gleich-schreibende Tippeungen
+   verengt — `bundledCasing == null && knownInOtherLanguage && (tokenSentenceStart || word ==
+   elsewhereCasing)` bleibt Schild (nur learnContext), jede mid-sentence ABWEICHende Schreibweise
+   ("World" neben englischem "world") läuft in den ordentlichen Promotion-Pfad (Threshold + Kategorie-
+   Hint; D-494s Flutklasse — englische Wörter in EIGENER Schreibweise — bleibt geschlossen).
+   Nebeneffekt mit deutscher Orthografie im Einklang: substantivisch genutzte Anglizismen ("der
+   Download", "das Meeting") lernen künftig ihre Großschreibung. Alternativen verworfen: Bigramm-
+   Surface-Spalte (Schema-Change, Bootstrap-Rennen gegen den falschen Chip-Tap) und Editor-Only
+   (manuelle Arbeit pro Wort).
+2. **etf (die Rang-Feile griff nicht):** siehe §3 — Listen-Reorder vs. Score-Resort; Fix als
+   rangschonender Score-Boost (§3).
+
+## 3c. D-643 — Stock-Korrektur: Continuation-Surfaces am de-Korpus reparieren
 
 Nutzer-Call (2026-12-07): "MSCI World" und "Vielen Dank" sind persönlich angelernt — die §2-Regel (D-629)
 deckt genau das ab, ohne Stock-Bezug. Darüber hinaus soll der Stock selbst korrigiert werden: steht eine

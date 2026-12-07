@@ -190,11 +190,17 @@ class DictionarySuggestionProviderTest {
         // The user's device: "ETF" and "ETFs" both learned (no stock rows carry them), and after a typed
         // "etf" the longer "ETFs" outranked the exact "ETF" on raw frequency alone. Among the
         // acronym-shaped siblings the exact-length match now leads - while ordinary completions keep
-        // their own scores untouched (stable within-group reorder, no general exact override).
+        // their own scores untouched (rank-preserving score boost, no general exact override).
         store.putWord(WordEntry("ETF", 3L))
         store.putWord(WordEntry("ETFs", 7L))
         
-        assertEquals(listOf("ETF", "ETFs"), provider.suggestionsFor("etf", null).map { it.word })
+        val list = provider.suggestionsFor("etf", null)
+        assertEquals(listOf("ETF", "ETFs"), list.map { it.word })
+        // The first device cycle showed that a list-order-only reorder never arrives: the controller
+        // re-sorts by score at S-03/S-04. The lead must live in the SCORE itself - order and pure
+        // score order have to agree, or the fix would silently decay at the first resort again.
+        assertEquals(list.sortedByDescending { it.score }, list,
+            "the exact sibling's lead must be carried by its score, not the list order: $list")
     }
     
     @Test

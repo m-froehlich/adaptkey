@@ -113,33 +113,47 @@ class DictionarySuggestionProvider(
         }
         val pinned = pinnedContinuations(token, previousWord, previousPreviousWord)
         val pinnedWords = pinned.mapTo(HashSet()) { it.word }
-        val ranked = candidates.values.filter { it.word !in pinnedWords }.sortedByDescending { it.score }
-        return (pinned + promoteExactAcronymSibling(token, ranked)).take(maxCandidates)
+        val ranked = boostExactAcronymSibling(token, candidates.values)
+            .filter { it.word !in pinnedWords }
+            .sortedByDescending { it.score }
+        return (pinned + ranked).take(maxCandidates)
     }
     
     /**
-     * D-630: within the ranked prefix candidates, the acronym-shaped siblings' own exact-length match
-     * outranks the group's strictly longer completions, regardless of the raw frequency gap between the
-     * learned entries - after a typed "etf" the exact "ETF" leads its own group, ahead of the longer
-     * "ETFs" completion the user's device learned later and typed more often. Deliberately a stable
-     * within-group reorder only: the group keeps its score order among itself (the exact sibling first,
-     * the longer ones unchanged behind it), and every non-group candidate keeps its exact rank - no
-     * general exact-match override that would reorder D-367's own "natu" precedent or ordinary
-     * completions. Rank-relevant only here, in the typing path - the next-word window has no typed
-     * prefix to be exact against.
+     * D-630: among the prefix candidates whose surface is acronym-shaped, the exact-length match
+     * (wkey == typed token) outranks the group's strictly longer completions regardless of the raw
+     * frequency gap between the learned entries - after a typed "etf" the exact "ETF" leads its own
+     * group, ahead of the longer "ETFs" the user's device learned later and typed more often.
+     * 
+     * The boost lives in the SCORE, deliberately not in a list reorder: the first cut rotated the
+     * ranked list, and the device showed that this never arrives - the controller re-sorts by score
+     * at several points (S-03's appended pass and S-04's resort() both run strict score order), so
+     * the rotated order was discarded at the first resort. Rank-preserving outside the group: the
+     * exact sibling's score rises to just above the best other group member, capped below the lowest
+     * non-group score that sits above the group's ceiling, so no non-group candidate changes rank
+     * (D-367's own "natu" precedent and ordinary completions keep their exact positions, and S-03/
+     * S-04 then carry the order themselves). Rank-relevant only here, in the typing path - the
+     * next-word window has no typed prefix to be exact against.
      */
-    private fun promoteExactAcronymSibling(token: String, ranked: List<Suggestion>): List<Suggestion> {
-        val groupIndices = ranked.withIndex().filter { Acronym.isAcronymish(it.value.word) }.map { it.index }
-        if (groupIndices.size < 2) {
-            return ranked
+    private fun boostExactAcronymSibling(token: String, candidates: Collection<Suggestion>): List<Suggestion> {
+        val group = candidates.filter { Acronym.isAcronymish(it.word) }
+        val exactWords = group.filter { it.word.lowercase() == token }.mapTo(HashSet()) { it.word }
+        if (group.size < 2 || exactWords.isEmpty()) {
+            return candidates.toList()
         }
-        if (groupIndices.none { ranked[it].word.lowercase() == token }) {
-            return ranked
+        val ceiling = group.filter { it.word !in exactWords }.maxOf { it.score }
+        val cap = candidates
+            .filter { !Acronym.isAcronymish(it.word) && it.score > ceiling }
+            .minOfOrNull { it.score }
+        val epsilon = 1e-9.coerceAtLeast(ceiling * 1e-12)
+        return candidates.map { suggestion ->
+            if (suggestion.word in exactWords) {
+                val target = minOf(ceiling + epsilon, cap?.minus(epsilon) ?: Double.MAX_VALUE)
+                suggestion.copy(score = maxOf(suggestion.score, target))
+            } else {
+                suggestion
+            }
         }
-        val exactFirst = groupIndices.map { ranked[it] }.sortedByDescending { it.word.lowercase() == token }
-        val result = ranked.toMutableList()
-        groupIndices.forEachIndexed { position, index -> result[index] = exactFirst[position] }
-        return result
     }
     
     /**
