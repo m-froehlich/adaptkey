@@ -720,4 +720,22 @@ Konventionen:
 ---
 
 
-**Nächste freie Nummer: D-629.** (Höchste vergebene: D-628.)
+## D-629–D-688
+
+| Nr. | Kurzbezeichner | Thema (Originaltitel, gekürzt) |
+|-----|----------------|--------------------------------|
+| D-629 | Next-Word Casing: Personal Bigram Wins | the caps regression: a personal learned bigram ("MSCI"->"World", "Vielen Dank") keeps its learned casing even when the bundled corpus knows the same pair - the D-617 provenance rule gains a personal top precedence; §597/D-617 pins stay green | ← Plan `chip-casing-fixes.md` (2026-12-07) |
+| D-630 | Acronym Casing In Chips | the D-612 acronym canonical restore reaches the chip/preview path ("etfs" surfaces "ETFs", not "Etfs") + all-caps sibling ranking: the exact-length entry outranks strictly longer prefix completions ("ETF" before "ETFs" after "etf") | ← Plan `chip-casing-fixes.md` (2026-12-07) |
+| D-631 | Backspace Word-Delete Swipe Broken | G-02 (swipe left on backspace deletes the last word) never fires - analyze the guard chain (110 dp field threshold vs. the per-key space class; the D-07 repeat suppression after the first tick), instrument, fix, keep hold-repeat intact; the existing GESTURE_WORD_DELETE tip becomes honest | ← User request (2026-12-07) |
+| D-632 | Period Comma Instant Alt-Swipe | a swipe on the period/comma keys opens their alt popup instantly (per-key threshold, D-614 hysteresis intact), bypassing the page-swipe on exactly these two keys; feature tip armed at the first swipe-opened popup | ← User request (2026-12-07) |
+| D-633 | URL Page Question Mark | the URL bottom row gains "?" - options: primary alt on the slash key (recommended), into the period TLD popup, or the D-632 instant-popup pattern; user discussion first | ← Plan `question-mark-and-page-navigation.md` (2026-12-07) |
+| D-634 | Special Page Question Mark On Exclamation | the special-characters page's "!" key gets its first alternatives with "?" as the primary (right-corner) alt, mirroring the neighbouring ( ) / popup keys | ← Plan `question-mark-and-page-navigation.md` (2026-12-07) |
+| D-635 | Math Page Auto-Only Navigation | the manual math-page paths retire: the D-19 cycle becomes letters <-> special page, the page-2 "?123" button drops, the combined-key symbol jump retires or retargets; the math page stays auto-selected for PHONE/NUMBER/DATETIME fields exactly like URL/email; user discussion first, no setting in round one | ← Plan `question-mark-and-page-navigation.md` (2026-12-07) |
+| D-636 | Alt Hint Visibility Setting | a new boolean (default show) hides both corner alt-assignment glyphs while every popup path keeps working untouched; the D-98 more-alternatives triangle stays (user call) | ← User request (2026-12-07) |
+| D-637 | Long-Press Delay Floor Extension | the long-press delay range reaches further down (150 ms floor today) for extreme fast typists - only after the swipe-conflict analysis pins the smear-tolerance cancel semantics; calibration profiles untouched | ← User request (2026-12-07) |
+| D-638 | Space Weight Setting Fate | the c01_space_weight slider's purpose decoded (it trades space width against the comma/period targets, L-02) and the setting removed - the space weight pins to the 3.2 default, email keeps its own fixed 1.8 | ← User request (2026-12-07) |
+| D-639 | Learned Purge On Dictionary Update | after every pack install/update and bundled reseed, learned word rows whose exact surface is now bundled are deleted (casing overrides survive), their pending counts reset, bigram/trigram rows kept (canonicalWordFor falls back to the bundled entry); the D-186 one-time purge generalized | ← User request (2026-12-07) |
+| D-640 | Import Picker Recent-First | the pack/model import picker shows the fresh download at the top - the public SDK has NO sort-order extra (android-35 verified), so the fix reconsiders the EXTRA_INITIAL_URI Downloads hint (the Recent view is newest-first); device verification then decision | ← User request (2026-12-07) |
+| D-641 | LLM Casus Next-Word | the mini-LLM joins next-word production at the empty-composing moment (today it only refines a composing token): casus-correct continuation chips behind a new battery setting + battery-saver pause, accepted chips learn bigrams, word families fill on the fly, learned lemma links become exportable (backup + stock TSV); design discussion first, then M1-M3 | ← User request (2026-12-07) |
+
+**Nächste freie Nummer: D-642.** (Höchste vergebene: D-641.)
