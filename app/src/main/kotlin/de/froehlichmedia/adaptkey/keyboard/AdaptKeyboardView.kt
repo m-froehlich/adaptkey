@@ -1828,7 +1828,10 @@ class AdaptKeyboardView @JvmOverloads constructor(
                 // word-delete gesture, not a hold, and should still be recognised promptly) - but only
                 // before the first repeat tick has fired (D-340): once the hold is genuinely active,
                 // sliding the finger off the key must not abort the repeat; it continues until the finger
-                // is lifted (ACTION_UP/ACTION_CANCEL).
+                // is lifted (ACTION_UP/ACTION_CANCEL). D-631 (§2.3) refines exactly that case: a movement
+                // that leaves the key AND already clears the swipe's own required distance is a genuine
+                // directed stroke - a G-02 word-delete attempt, not a hold - and ends the repeat, while
+                // every sub-distance slide-off keeps deleting until the lift.
                 if (pressedKey != null) {
                     val heldKey = pressedKey!!
                     // D-508: the D-380 smear protection deliberately does not apply to the space bar -
@@ -1857,8 +1860,26 @@ class AdaptKeyboardView @JvmOverloads constructor(
                         cancelPendingLongPress()
                     }
                 }
-                if (pressedKey != null && !backspaceRepeated && movedBeyondSlop(x, y)) {
-                    cancelBackspaceRepeat()
+                if (pressedKey != null && movedBeyondSlop(x, y)) {
+                    val heldKey = pressedKey!!
+                    if (!backspaceRepeated) {
+                        // D-340 (unchanged): only before the first repeat tick fires can a finger
+                        // movement still cancel the hold - preserving G-02's prompt recognition for a
+                        // genuine swipe that happens before the 400 ms INITIAL_DELAY_MS.
+                        cancelBackspaceRepeat()
+                    } else if (heldKey.code == KeyCode.DELETE &&
+                        movedOutsideKey(x, y) &&
+                        swipeDirectionIfFarEnough(heldKey, x - downX, y - downY) != null
+                    ) {
+                        // D-631 (§2.3): once the hold is repeating, only a genuinely directed stroke -
+                        // outside the key AND already clearing the swipe's own required distance, the
+                        // exact bar the D-380 long-press gate established - ends the repeat and frees
+                        // the release to classify as the word delete (the release gate no longer blocks
+                        // on the repeat, and backspaceHoldFired keeps the tap fallback quiet). A
+                        // sub-distance slide-off keeps deleting until the finger lifts (D-340's own
+                        // request), a still finger keeps accelerating (D-07) - all three coexist.
+                        cancelBackspaceRepeat()
+                    }
                 }
                 return true
             }
