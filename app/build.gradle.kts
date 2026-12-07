@@ -131,8 +131,17 @@ android {
         // fired one extra single delete), and a genuinely directed stroke ends the repeat while
         // D-340's slide-off survival and D-07's accelerating hold stay verbatim; the X-01 field log
         // rides the same build, so the user's device cycle is both acceptance and diagnosis.
-        versionCode = 665
-        versionName = "1.4.29"
+        // D-632: the period/comma round's concluding bump - a swipe on the letters surface's period
+        // and comma keys opens their alt popup instantly (the OPEN_ALT_POPUP policy ranked behind
+        // G-03's dismissal and ahead of the §48 settings row and the D-19 page switch, the shared
+        // isAltPopupSwipeKey predicate, the per-key 44 dp class generalized from the D-631 class, the
+        // popup over the exact long-press path with the D-614 hysteresis and the fast-flick release
+        // completion, the D-380 smear gate Space-like for these two keys) and the ALT_SWIPE feature
+        // tip armed at the first swipe-opened popup (one chip string, all 32 locales) ride this build
+        // for the device glance; full suite green on the bumped state (2,155 per variant, 0 failures,
+        // +7 pins), release APK built below; no pack/data change, push rides the user's own git push.
+        versionCode = 666
+        versionName = "1.4.30"
         // The ONNX Runtime native libs (tier-3 mini-LLM) ship per ABI; keep only the ones real phones
         // use (arm64 + 32-bit arm), dropping the emulator-only x86/x86_64 libs (~43 MB). Device testing
         // of tier 3 therefore needs an arm device, not an x86_64 emulator.
