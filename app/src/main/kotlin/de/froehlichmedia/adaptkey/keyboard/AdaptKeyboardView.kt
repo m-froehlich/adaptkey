@@ -820,6 +820,16 @@ class AdaptKeyboardView @JvmOverloads constructor(
     private var backspaceStep = 0
     private var backspaceRepeated = false
     
+    // D-631 (restoring D-07 / D-539): whether at least one repeat tick fired during THIS backspace press -
+    // deliberately surviving cancelBackspaceRepeat(), which resets [backspaceRepeated] so its END event
+    // fires exactly once. The release paths read the flag AFTER that reset ran (the top of ACTION_UP), so
+    // reading [backspaceRepeated] there always saw false ever since the reset moved into the cancel
+    // (v1.0.93's D-414-followup) - the hold's tap suppression was structurally dead and every hold release
+    // fired one extra single delete on top of the ticks' deletions. Set at the first tick, cleared only in
+    // beginPress (every new press starts clean, the D-30 precedent); read at this press's release paths
+    // only, so a stale true can never leak into another key's tap.
+    private var backspaceHoldFired = false
+    
     // D-361: when a Backspace tap/repeat tick last actually happened - resolveKey() consults this to
     // decide whether the sticky zone below is currently active. 0 (never happened this session) is
     // deliberately far enough in the past that SystemClock.uptimeMillis() - 0 always exceeds any realistic
@@ -2024,7 +2034,13 @@ class AdaptKeyboardView @JvmOverloads constructor(
                     // parked or killed it visibly already.
                     logTouch("dropTap: reason=dead_release key=${key.id} heldMs=${SystemClock.uptimeMillis() - pressDownAtMs}")
                 }
-                // D-07: once a backspace hold has repeated, the release must not also fire a tap delete.
+                // D-07: once a backspace hold has repeated, the release must not also fire a tap delete -
+                // the tap fallback below is guarded by backspaceHoldFired, which (unlike the dead
+                // backspaceRepeated read this gate used to carry) survives cancelBackspaceRepeat()'s
+                // reset at the top of this action (D-631). Swipe ELIGIBILITY no longer depends on the
+                // repeat at all: a held backspace whose finger genuinely moved (the continuity gate
+                // below) classifies exactly like any other release, and a stationary hold release falls
+                // through the tap fallback's suppression - nothing, exactly what a hold should do.
                 // D-495: a dead or foreign release acts on nothing (`ownsRelease`); and even an owned
                 // release only classifies as a swipe when its own sequence was observed moving beyond
                 // the slop (the continuity gate) - a stationary release is a tap, exactly the outcome
@@ -2034,7 +2050,7 @@ class AdaptKeyboardView @JvmOverloads constructor(
                 // decision saw.
                 val swipeDx = event.x - downX
                 val swipeDy = event.y - downY
-                if (key != null && ownsRelease && !longPressFired && !backspaceRepeated) {
+                if (key != null && ownsRelease && !longPressFired) {
                     // §4 / D-20: a swipe is offered to the listener only once it clears the per-gesture
                     // threshold (small for the space-bar language swipe, large for the field gestures); if
                     // consumed it suppresses the tap, otherwise the resolved key is emitted as usual (T-01).
@@ -2043,12 +2059,16 @@ class AdaptKeyboardView @JvmOverloads constructor(
                     } else {
                         false
                     }
-                    if (!consumed) {
+                    if (consumed) {
+                        // D-631 diagnosis: the swipe was recognised and consumed - the gate/threshold
+                        // facts themselves rode the swipeGate line out of swipeDirectionIfFarEnough.
+                        logTouch("releaseSwipe: key=${key.id} dx=${swipeDx.toInt()} dy=${swipeDy.toInt()}")
+                    } else if (!backspaceHoldFired) {
                         // D-631 diagnosis: a swipe-attempt release that fell back to a tap (motion was
-                        // observed but a gate or the threshold said no), and a hold release whose extra
-                        // tap delete fires - both are exactly the shapes the G-02 round has to see in
-                        // the field log. A plain no-motion tap stays silent (the established log style).
-                        if (continuousMotion || repeatFiredBeforeRelease) {
+                        // observed but a gate or the threshold said no) - exactly the shapes the G-02
+                        // round has to see in the field log. A plain no-motion tap stays silent (the
+                        // established log style).
+                        if (continuousMotion) {
                             logTouch(
                                 "releaseTap: key=${key.id} dx=${swipeDx.toInt()} dy=${swipeDy.toInt()} " +
                                     "motion=$continuousMotion repeat=$repeatFiredBeforeRelease"
@@ -2070,16 +2090,22 @@ class AdaptKeyboardView @JvmOverloads constructor(
                         val weight = pendingRecordWeight
                         longPressHandler.post { onKeyListener?.onKey(key, tapX, tapY, ambiguity, weight) }
                     } else {
-                        // D-631 diagnosis: the swipe was recognised and consumed - the gate/threshold
-                        // facts themselves rode the swipeGate line out of swipeDirectionIfFarEnough.
-                        logTouch("releaseSwipe: key=${key.id} dx=${swipeDx.toInt()} dy=${swipeDy.toInt()}")
+                        // D-07 restored (D-631): a release whose press repeated acts on nothing beyond the
+                        // ticks' own deletions - the exact suppression the gate's dead backspaceRepeated
+                        // read used to provide before the D-414-followup reset made it vacuous (v1.0.93).
+                        // Covers both a stationary hold and a sub-threshold slide; the field log shows
+                        // the release was seen and swallowed instead of silently re-tapping.
+                        logTouch(
+                            "holdRelease: key=${key.id} dx=${swipeDx.toInt()} dy=${swipeDy.toInt()} " +
+                                "motion=$continuousMotion repeat=$repeatFiredBeforeRelease"
+                        )
                     }
                 } else if (key != null) {
-                    // D-631 diagnosis: a press release the gate itself refused (a foreign release, a
-                    // fired long-press arm or - nominally - a repeated backspace hold). repeat= shows
-                    // the PRE-cancel capture from the top of this action: the release decision's own
-                    // backspaceRepeated read is always false, because cancelBackspaceRepeat() above
-                    // already reset it - the field log makes that visible instead of hiding it.
+                    // D-631 diagnosis: a press release the gate itself refused (a foreign release, or a
+                    // fired long-press arm). repeat= shows the PRE-cancel capture from the top of this
+                    // action: the release decision's own backspaceRepeated read is always false, because
+                    // cancelBackspaceRepeat() above already reset it - the field log makes that visible
+                    // instead of hiding it.
                     logTouch(
                         "dropSwipe: reason=release_gate key=${key.id} dx=${swipeDx.toInt()} dy=${swipeDy.toInt()} " +
                             "owns=$ownsRelease longPress=$longPressFired repeat=$repeatFiredBeforeRelease " +
@@ -2132,7 +2158,11 @@ class AdaptKeyboardView @JvmOverloads constructor(
         pressedKey = null
         pressedKeyRect = null
         invalidate()
-        if (!backspaceRepeated) {
+        // D-537: a stranded press whose hold repeated drops exactly like the ordinary release path's
+        // D-07 suppression - its deletes already happened, committing would double them. backspaceHoldFired
+        // survives the cancelBackspaceRepeat() above (D-631), so the guard actually sees the hold; the
+        // backspaceRepeated read this used to carry was always false by the time it ran.
+        if (!backspaceHoldFired) {
             flash(key)
             val tapX = downX
             val tapY = downY
@@ -2210,6 +2240,8 @@ class AdaptKeyboardView @JvmOverloads constructor(
         // D-30: clear the backspace-repeat suppression from any previous hold, so a new touch is
         // never wrongly swallowed (otherwise the keyboard freezes after a held backspace).
         backspaceRepeated = false
+        // D-631: the release-suppression twin (D-07) resets with it - every new press starts clean.
+        backspaceHoldFired = false
         // D-05 / D-06: optional press feedback (both default off). D-396: SYMBOL/LETTERS/NUMERIC (the
         // D-531 page chain's keys) are mode switches; every other key is ordinary press feedback.
         playKeyFeedback(
@@ -3166,6 +3198,9 @@ class AdaptKeyboardView @JvmOverloads constructor(
                     return
                 }
                 backspaceRepeated = true
+                // D-631: the release-suppression flag - unlike backspaceRepeated above, this one must
+                // survive cancelBackspaceRepeat()'s reset (see its own KDoc).
+                backspaceHoldFired = true
                 // D-361: a still-active hold keeps the sticky zone freshly armed too, so releasing right at
                 // the end of a fast hold and immediately re-tapping still benefits from it.
                 lastBackspaceActivationAtMs = SystemClock.uptimeMillis()
