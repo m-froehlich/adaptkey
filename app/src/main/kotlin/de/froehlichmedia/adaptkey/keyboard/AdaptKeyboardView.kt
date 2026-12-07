@@ -1952,6 +1952,11 @@ class AdaptKeyboardView @JvmOverloads constructor(
             }
             
             MotionEvent.ACTION_UP -> {
+                // D-631 diagnosis: captured BEFORE cancelBackspaceRepeat() below resets the flag - at
+                // the release decision further down it would always read false (the reset runs at the
+                // top of this action), and showing the release-time value is exactly what the field
+                // log has to reveal. Pure capture: nothing below reads it for a decision.
+                val repeatFiredBeforeRelease = backspaceRepeated
                 cancelPendingLongPress()
                 cancelBackspaceRepeat()
                 // D-528: the last pointer lifting may be a parked press's own finger (its companion was
@@ -2016,16 +2021,31 @@ class AdaptKeyboardView @JvmOverloads constructor(
                 // release only classifies as a swipe when its own sequence was observed moving beyond
                 // the slop (the continuity gate) - a stationary release is a tap, exactly the outcome
                 // resolveSwipe's below-threshold case always had.
+                // D-631 diagnosis: the release displacement hoisted once - the same values
+                // resolveSwipe() consumes below, so the log lines report exactly the numbers the
+                // decision saw.
+                val swipeDx = event.x - downX
+                val swipeDy = event.y - downY
                 if (key != null && ownsRelease && !longPressFired && !backspaceRepeated) {
                     // §4 / D-20: a swipe is offered to the listener only once it clears the per-gesture
                     // threshold (small for the space-bar language swipe, large for the field gestures); if
                     // consumed it suppresses the tap, otherwise the resolved key is emitted as usual (T-01).
                     val consumed = if (continuousMotion) {
-                        resolveSwipe(key, event.x - downX, event.y - downY)
+                        resolveSwipe(key, swipeDx, swipeDy)
                     } else {
                         false
                     }
                     if (!consumed) {
+                        // D-631 diagnosis: a swipe-attempt release that fell back to a tap (motion was
+                        // observed but a gate or the threshold said no), and a hold release whose extra
+                        // tap delete fires - both are exactly the shapes the G-02 round has to see in
+                        // the field log. A plain no-motion tap stays silent (the established log style).
+                        if (continuousMotion || repeatFiredBeforeRelease) {
+                            logTouch(
+                                "releaseTap: key=${key.id} dx=${swipeDx.toInt()} dy=${swipeDy.toInt()} " +
+                                    "motion=$continuousMotion repeat=$repeatFiredBeforeRelease"
+                            )
+                        }
                         // D-04: briefly flash the key so even a fast tap is visibly acknowledged.
                         flash(key)
                         // D-219: the actual key processing is posted rather than called inline, so it can
@@ -2041,7 +2061,22 @@ class AdaptKeyboardView @JvmOverloads constructor(
                         val ambiguity = pendingAmbiguity
                         val weight = pendingRecordWeight
                         longPressHandler.post { onKeyListener?.onKey(key, tapX, tapY, ambiguity, weight) }
+                    } else {
+                        // D-631 diagnosis: the swipe was recognised and consumed - the gate/threshold
+                        // facts themselves rode the swipeGate line out of swipeDirectionIfFarEnough.
+                        logTouch("releaseSwipe: key=${key.id} dx=${swipeDx.toInt()} dy=${swipeDy.toInt()}")
                     }
+                } else if (key != null) {
+                    // D-631 diagnosis: a press release the gate itself refused (a foreign release, a
+                    // fired long-press arm or - nominally - a repeated backspace hold). repeat= shows
+                    // the PRE-cancel capture from the top of this action: the release decision's own
+                    // backspaceRepeated read is always false, because cancelBackspaceRepeat() above
+                    // already reset it - the field log makes that visible instead of hiding it.
+                    logTouch(
+                        "dropSwipe: reason=release_gate key=${key.id} dx=${swipeDx.toInt()} dy=${swipeDy.toInt()} " +
+                            "owns=$ownsRelease longPress=$longPressFired repeat=$repeatFiredBeforeRelease " +
+                            "motion=$continuousMotion"
+                    )
                 }
                 return true
             }
@@ -3178,11 +3213,21 @@ class AdaptKeyboardView @JvmOverloads constructor(
      * @param key the key the gesture started on
      * @param dx the horizontal displacement so far
      * @param dy the vertical displacement so far
+     * @param verbose D-631 diagnosis: emit the swipeGate log line at whichever exit the call takes -
+     *        the direction floor or the per-gesture distance, with the travel, the effective required
+     *        distance and the verdict. Only the release-time dispatch ([resolveSwipe]) passes true; the
+     *        ACTION_MOVE long-press gate calls per move event and must stay silent.
      * @return the swipe direction, or null when [dx]/[dy] do not clear its own required distance yet
      */
-    private fun swipeDirectionIfFarEnough(key: Key, dx: Float, dy: Float): SwipeDirection? {
+    private fun swipeDirectionIfFarEnough(key: Key, dx: Float, dy: Float, verbose: Boolean = false): SwipeDirection? {
         val direction = SwipeGesture.classify(dx, dy, spaceSwipeThresholdPx)
         if (direction == SwipeDirection.NONE) {
+            if (verbose) {
+                logTouch(
+                    "swipeGate: key=${key.id} dir=NONE dx=${dx.toInt()} dy=${dy.toInt()} " +
+                        "required=${spaceSwipeThresholdPx.toInt()} clear=false reason=below_direction_floor"
+                )
+            }
             return null
         }
         val horizontal = direction == SwipeDirection.LEFT || direction == SwipeDirection.RIGHT
@@ -3203,7 +3248,14 @@ class AdaptKeyboardView @JvmOverloads constructor(
             horizontal -> fieldRequired * PAGE_SWIPE_FACTOR * fieldSwipeScaleFactor
             else -> fieldRequired * fieldSwipeScaleFactor
         }
-        return if (travel >= required) direction else null
+        val cleared = travel >= required
+        if (verbose) {
+            logTouch(
+                "swipeGate: key=${key.id} dir=$direction travel=${travel.toInt()} " +
+                    "required=${required.toInt()} clear=$cleared"
+            )
+        }
+        return if (cleared) direction else null
     }
     
     /**
@@ -3215,7 +3267,7 @@ class AdaptKeyboardView @JvmOverloads constructor(
      * @return true when the swipe was recognised and consumed (suppressing the tap)
      */
     private fun resolveSwipe(key: Key, dx: Float, dy: Float): Boolean {
-        val direction = swipeDirectionIfFarEnough(key, dx, dy) ?: return false
+        val direction = swipeDirectionIfFarEnough(key, dx, dy, verbose = true) ?: return false
         // D-516/G-09 conflict matrix (plan §4.1): while glide is on, a letters-surface letter-key
         // stroke can never be a page swipe - it is either a glide (which never reaches this method,
         // its release commits instead) or falls back to a plain tap, exactly like the D-19
