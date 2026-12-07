@@ -685,7 +685,24 @@ object LanguagePackCatalog {
             // reviewed). 183,195 rows in, 183,195 rows out; quality gate PASS (--capitalises-nouns:
             // bare-NOUN/D-581/D-584/D-586 all clean). version.txt 63 -> 64, pack rebuilt and
             // byte-verified after unzip, LanguagePackCatalog version 63 -> 64.
-            version = 64,
+            //
+            // D-643 (data part, the chip-casing round's stock repair, the user's own call: the bigram
+            // must never propose a wrong-cased continuation): the census (scratchpad/
+            // d643_stock_casing_census.py) swept every de bigram continuation against its fold-key
+            // entry and found exactly ONE true candidate in the whole corpus - "dank" (945, OTHER):
+            // the konposition owns the fold slot and the noun is absent entirely, so "Vielen " could
+            // only ever surface lowercase "dank" (the D-629 corpus-bigram class; de/bigram.tsv
+            // vielen->dank 600). Every other determiner-evidence continuation (2,030 rows at floor
+            // 20) is a correctly-lowercase adjective/ordinal/numeral/particle inflection; classes A
+            // (lowercase noun-only surfaces) and C (continuations without any entry) are empty - the
+            // corpus' capitalisation discipline is otherwise sound. Repair per the user's review:
+            // "Dank" (945, NOUN,OTHER) - the noun reading wins the fold slot (the chip/commit surface
+            // for every user and context, no personal evidence needed - the D-643 stock-only window
+            // test pins it), and the OTHER tag keeps §6 rule 4's ambiguity (the konposition typing
+            // "dank dem Zufall" is never force-capitalised). 183,195 rows in, 183,195 rows out,
+            // LF-only preserved; version.txt 64 -> 65, pack rebuilt and byte-verified after unzip
+            // (dict.tsv and bigram.tsv byte-equal to the sources, version 65 read back).
+            version = 65,
             quality = 44,
             // D-600: German is the base-notice reference - it has every German-booked core class by
             // definition, so its missing set is always empty (the TSV derivation says the same; the
