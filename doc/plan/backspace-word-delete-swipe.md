@@ -1,6 +1,6 @@
 # AdaptKey — Plan: Backspace-Wortlösch-Wisch (G-02) wirkt nicht — analysieren und beheben
 
-**Status: OFFEN — Planung (2026-12-07); Reihenfolge-Chip 2 von 10, Umsetzung noch nicht begonnen.**
+**Status: IMPLEMENTIERT (2026-12-07, Chip 2 umgesetzt, 1.4.29/665) — Geräte-Abnahme durch den Nutzer ausstehend; bleibt bis zur Bestätigung hier (das chip-casing-Muster), dann Verschiebung nach done/.**
 
 Origin: Nutzer-Anfrage (2026-12-07): "Es gibt bereits eine Funktion, dass Swipe left auf Backspace das ganze
 letzte Wort löschen soll. Das funktioniert nicht. Wir müssen das analysieren und beheben."
@@ -21,6 +21,23 @@ letzte Wort löschen soll. Das funktioniert nicht. Wir müssen das analysieren u
   macht ihn funktionierend.
 
 ## 1. Befund (Analyse 2026-12-07)
+
+### Re-Verifikation und Umsetzung (Chip 2, 2026-12-07)
+
+Re-lokalisiert, bevor etwas angefasst wurde: die Policy liegt in `app/src/main/kotlin/de/froehlichmedia/adaptkey/gesture/KeyGesture.kt`
+(Paket `gesture`, nicht `keyboard`), und der Repeat armt nach `BackspaceRepeat.INITIAL_DELAY_MS` = 400 ms
+(nutzerkonfigurierbar 200-800 ms) — nicht nach der Long-Press-Verzögerung. Beide Hauptverdächtigen bestätigt;
+die Nachverfolgung zu Verdacht 2 überholte den Plan: die im §2.3 angenommene Release-Suppression
+(`backspaceRepeated` am Release-Gate) ist seit v1.0.93 strukturell tot — `cancelBackspaceRepeat()`
+(D-414-followup, 6deca473) resettet das Flag am Anfang jedes ACTION_UP, bevor das Gate es liest. Folge:
+jedes Hold-Release feuerte ein Extra-Einzellöschen (D-07-Bruch), und die §2.3-"Freigabe" hatte nichts zum
+Freigeben. Fix-Reihenfolge je §2, vier Commits: X-01-Instrumentierung (eigener Commit, kein Verhalten);
+§2.2 Schwellen-Klasse (pure `gesture/SwipeThreshold`, Wortlösch-Wisch in die 44-dp-Welt neben
+`spaceSwipeThresholdPx`, breitenunabhängig, D-508-skaliert, +6 Pins; Beispielmaß 93,5 px → 44 px auf einer
+360-px-Tastatur); D-07-Suppression über `backspaceHoldFired` restauriert (überlebt den Cancel-Reset bewusst,
+Reset nur in beginPress; D-539-Stranded-Drop mitrestauriert); §2.3 Stroke-Cancel am MOVE-Gate (nach dem
+ersten Tick nur noch eine Bewegung, die die Taste verlässt UND die Wisch-Distanz räumt — die D-380-Leiste;
+D-340s Slide-off bleibt wörtlich erhalten). Vollsuite je Commit grün (2.148 je Variante, +6).
 
 - Policy: `KeyCode.DELETE` + `SwipeDirection.LEFT` → `GestureAction.DELETE_WORD`
   (`app/src/main/kotlin/de/froehlichmedia/adaptkey/keyboard/KeyGesture.kt:63`); RIGHT bewusst NONE.

@@ -29517,5 +29517,54 @@ Device confirmation addendum (2026-12-07, the second cycle on 1.4.28/664, "MSCI 
 for seeding): "Jetzt passt alles. Das Thema können wir abhaken." - all four checks green, no irritant,
 nothing re-opened; the round closes on that basis and plan `chip-casing-fixes.md` moves to done/.
 
+## §630 - D-631: the backspace word-delete swipe becomes reachable - a per-key threshold class, the hold's tap suppression restored from a silent v1.0.93 regression, and the directed stroke ends the repeat (1.4.29/665)
+
+The user's report (2026-12-07, Reihenfolge-Chip 2 of the ten-task batch): "Es gibt bereits eine Funktion,
+dass Swipe left auf Backspace das ganze letzte Wort löschen soll. Das funktioniert nicht. Wir müssen das
+analysieren und beheben." - G-02, advertised in the gesture family as f10 (D-625/D-626) and taught by the
+existing GESTURE_WORD_DELETE tip (the D-626 queue): the round makes that promise honest, no new tip (plan
+`backspace-word-delete-swipe.md`).
+
+Re-verification before touching anything (the plan's Befund is an analysis, not ground truth): the policy
+path is intact (KeyGesture DELETE+LEFT → DELETE_WORD, AdaptKeyService.handleSwipe → deleteWord with
+WordBoundary), and two killers live in the view's release path. THE threshold: the word-delete swipe
+travelled in the field class - max(110 dp, three key-widths) × 0.85 (D-57's page trim) × the D-508 user
+scale = 93.5 px on a 360 px keyboard, roughly a third of the keyboard's width, for a key at the very edge;
+the space-bar language swipe (G-01) clears at 50.6 px. THE repeat - where re-tracing beat the plan's own
+analysis: the suppression the plan blamed ("backspaceRepeated suppresses the release classification") has
+been STRUCTURALLY DEAD since v1.0.93, because cancelBackspaceRepeat() (the D-414-followup, 6deca473) resets
+the flag at the top of every ACTION_UP, before the gate reads it. Two live consequences: every hold release
+fired one extra single delete on top of the ticks' own deletions (the D-07 promise broken silently for
+months), and the plan's §2.3 premise had nothing left to lift. Also re-located: the policy lives in the
+gesture package (not keyboard), and the repeat arms after BackspaceRepeat.INITIAL_DELAY_MS = 400 ms
+(user-configurable 200-800 ms), not the long-press timeout.
+
+The fix, four commits in the plan's own order. (1) The X-01-style field log at the release decision first
+(own commit, no behavior): releaseSwipe / releaseTap / holdRelease / dropSwipe lines with a pre-cancel
+repeat capture (the flag read AT the gate is always false - the log shows the truth instead of hiding it),
+and swipeGate lines carrying direction, travel, effective required distance and verdict from both of
+swipeDirectionIfFarEnough's exits - verbose only on the release-time dispatch, so the ACTION_MOVE
+long-press gate keeps its per-move silence. (2) The threshold class: the required-distance selection
+extracted verbatim into the pure gesture/SwipeThreshold (the SwipeGesture/TouchSequenceTracker pattern),
+and the word-delete swipe moves into its own 44 dp world beside the space base - width-independent,
+D-508-scaled, pinned in SwipeThresholdTest (+6). Sub-distance drifts classify as nothing: touch-slop and
+the D-380 smear tolerances stay untouched, and the caller's 44 px direction-detection floor means a
+sub-100% user scale never drops below the floor - a smeared backspace tap never becomes a word deleter.
+Right stays NONE; D-248 untouched; G-02 stays allowed in URL/E-Mail mode (plan §2.4, deliberate). (3) The
+hold contract: backspaceHoldFired - set at the first tick, cleared only in beginPress, deliberately
+surviving cancelBackspaceRepeat()'s reset - guards the tap fallback instead of the dead flag read, and the
+release gate drops the dead term from its swipe-eligibility side (a held backspace whose finger genuinely
+moved classifies exactly like any other release; the continuity gate still decides). The D-539
+stranded-press drop is restored with the same flag. (4) The stroke gate: the ACTION_MOVE cancel splits by
+intent - before the first tick, movement still cancels the pending repeat (D-340 unchanged); after ticks,
+only a movement that leaves the key AND already clears the swipe's own required distance - the exact bar
+the D-380 long-press gate established for "deliberate gesture, not smear" - ends the repeat and frees the
+release to classify. A still finger keeps accelerating (D-07), a sub-distance slide-off keeps deleting
+until the lift (D-340 verbatim), a directed leftward stroke word-deletes: all three coexist on one key.
+
+Full suite green per commit (2,148 per variant, 0 failures; +6 over the 1.4.28 state). Device acceptance
+rides the user's cycle on 1.4.29/665 - the instrumentation ships in the same build, so the acceptance log
+doubles as the diagnosis confirmation the plan's §2.1 asked for. Push rides the user's own git push.
+
 
 
