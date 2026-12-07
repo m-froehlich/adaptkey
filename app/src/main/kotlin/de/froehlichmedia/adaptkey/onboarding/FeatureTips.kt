@@ -63,6 +63,14 @@ enum class FeatureTipId {
     TIER3_REFINE,
     
     /**
+     * D-632: the first swipe-opened period/comma alt popup - the instant-popup gesture itself is the
+     * trigger (both of the view's swipe-open sites report it, the mid-stroke open and the fast-flick
+     * release commit). Armed at the OPENING: the selection-commit moment belongs to the finger, the
+     * popup never covers the tip (the takeover lands on the next ordinary refresh, the D-619 shape).
+     */
+    ALT_SWIPE,
+    
+    /**
      * D-626: the five gesture tips, served sequentially from [GestureTipQueue] for existing
      * installs - gestures have no natural "first use" event (whoever performs one already knows
      * it), so they are SCHEDULED instead: one per keyboard session, in the fixed

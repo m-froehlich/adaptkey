@@ -433,5 +433,6 @@
     <string name="d626_tip_gesture_cursor_control">✨ Maintenez la barre d\'espace : curseur et sélection se contrôlent précisément ainsi.</string>
     <string name="d626_tip_gesture_language_swipe">✨ Balayer sur la barre d\'espace change la langue - sans menu.</string>
     <string name="d626_tip_gesture_dismiss">✨ Balayer vers le bas masque le clavier - un geste, c\'est fait.</string>
+    <string name="d632_tip_alt_swipe_chip">✨ Une courte glisse sur . ou , ouvre ses symboles aussitôt - glissez dessus et relâchez pour l\'écrire.</string>
 </resources>
 

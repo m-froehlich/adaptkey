@@ -433,5 +433,6 @@
     <string name="d626_tip_gesture_cursor_control">✨ Држите размак: курсор и селекција се тако прецизно управљају.</string>
     <string name="d626_tip_gesture_language_swipe">✨ Превлачење по размаку мења језик - без менија.</string>
     <string name="d626_tip_gesture_dismiss">✨ Превлачење надоле сакрива тастатуру - један потез, готово.</string>
+    <string name="d632_tip_alt_swipe_chip">✨ Кратко превлачење по . или , одмах отвара симболе - доведите до знака и пустите да се укуца.</string>
 </resources>
 

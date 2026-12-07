@@ -433,5 +433,6 @@
     <string name="d626_tip_gesture_cursor_control">✨ Probeldni bosib turing: kursor va tanlov shunday aniq boshqariladi.</string>
     <string name="d626_tip_gesture_language_swipe">✨ Probeldsuring tilni almashtiradi - menusiz.</string>
     <string name="d626_tip_gesture_dismiss">✨ Pastga surish klaviaturani yashiradi - bir surish, tayyor.</string>
+    <string name="d632_tip_alt_swipe_chip">✨ . yoki , tugmasida tez surish belgilarni zudlik bilan ochadi - bir belgiga surib qo‘yib yuboring, yoziladi.</string>
 </resources>
 

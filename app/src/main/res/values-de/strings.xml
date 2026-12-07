@@ -493,5 +493,6 @@
     <string name="d626_tip_gesture_cursor_control">✨ Leertaste halten: Cursor und Auswahl lassen sich so präzise steuern.</string>
     <string name="d626_tip_gesture_language_swipe">✨ Auf der Leertaste wischen wechselt die Sprache - ohne Menü.</string>
     <string name="d626_tip_gesture_dismiss">✨ Nach unten wischen blendet die Tastatur aus - ein Wisch, fertig.</string>
+    <string name="d632_tip_alt_swipe_chip">✨ Kurzes Wischen auf . oder , öffnet die Symbole sofort - auf ein Zeichen ziehen und loslassen.</string>
 </resources>
 

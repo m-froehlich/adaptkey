@@ -433,5 +433,6 @@
     <string name="d626_tip_gesture_cursor_control">✨ Mantenha a barra de espaço: cursor e seleção controlam-se com precisão assim.</string>
     <string name="d626_tip_gesture_language_swipe">✨ Deslizar na barra de espaço muda o idioma - sem menus.</string>
     <string name="d626_tip_gesture_dismiss">✨ Deslizar para baixo esconde o teclado - um gesto e pronto.</string>
+    <string name="d632_tip_alt_swipe_chip">✨ Um deslize rápido em . ou , abre os símbolos na hora - deslize até um e solte para escrevê-lo.</string>
 </resources>
 

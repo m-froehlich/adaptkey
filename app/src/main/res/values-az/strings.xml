@@ -433,5 +433,6 @@
     <string name="d626_tip_gesture_cursor_control">✨ Boşluq düyməsini basılı tutun: kursor və seçim belə dəqiq idarə olunur.</string>
     <string name="d626_tip_gesture_language_swipe">✨ Boşluq düyməsində sürüşdürmə dili dəyişir - menyusuz.</string>
     <string name="d626_tip_gesture_dismiss">✨ Aşağı sürüşdürmə klaviaturanı gizlədir - bir sürüşdürmə, hazır.</string>
+    <string name="d632_tip_alt_swipe_chip">✨ . və ya , düyməsində sürətli sürüşdürmə simvolları dərhal açır - bir simvola sürüşdürün və yazması üçün buraxın.</string>
 </resources>
 

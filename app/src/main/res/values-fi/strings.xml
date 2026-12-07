@@ -433,5 +433,6 @@
     <string name="d626_tip_gesture_cursor_control">✨ Pidä välilyöntiä painettuna: kohdistinta ja valintaa ohjataan niin tarkasti.</string>
     <string name="d626_tip_gesture_language_swipe">✨ Pyyhkäisy välilyönnillä vaihtaa kieltä - ilman valikkoa.</string>
     <string name="d626_tip_gesture_dismiss">✨ Pyyhkäisy alaspäin piilottaa näppäimistön - yksi pyyhkäisy, valmista.</string>
+    <string name="d632_tip_alt_swipe_chip">✨ Nopea pyyhkäisy pisteessä tai pilkussa avaa symbolit heti - pyyhkäise merkille ja päästä irti, niin se kirjoittuu.</string>
 </resources>
 

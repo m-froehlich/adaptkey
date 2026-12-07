@@ -433,5 +433,6 @@
     <string name="d626_tip_gesture_cursor_control">✨ Tahan bilah spasi: kursor dan seleksi bisa diatur presisi seperti itu.</string>
     <string name="d626_tip_gesture_language_swipe">✨ Mengusap di bilah spasi mengganti bahasa - tanpa menu.</string>
     <string name="d626_tip_gesture_dismiss">✨ Mengusap ke bawah menyembunyikan papan ketik - satu usapan, selesai.</string>
+    <string name="d632_tip_alt_swipe_chip">✨ Usapan cepat di . atau , langsung membuka simbolnya - usap ke satu simbol dan lepas untuk mengetiknya.</string>
 </resources>
 

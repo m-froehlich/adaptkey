@@ -433,5 +433,6 @@
     <string name="d626_tip_gesture_cursor_control">✨ Hoidke tühikuklahvi all: kursorit ja valikut saab nii täpselt juhtida.</string>
     <string name="d626_tip_gesture_language_swipe">✨ Pühkimine tühikuklahvil vahetab keelt - ilma menüüta.</string>
     <string name="d626_tip_gesture_dismiss">✨ Pühkimine allapoole peidab klaviatuuri - üks pühkimus, valmis.</string>
+    <string name="d632_tip_alt_swipe_chip">✨ Kiire pühkimine punktil või kommal avab sümbolid kohe - pühkige sümbolini ja vabastage, see kirjutatakse.</string>
 </resources>
 

@@ -433,5 +433,6 @@
     <string name="d626_tip_gesture_cursor_control">✨ Tekan dan tahan bar ruang: kursor dan pilihan dikawal dengan tepi begitu.</string>
     <string name="d626_tip_gesture_language_swipe">✨ Meleret di bar ruang menukar bahasa - tanpa menu.</string>
     <string name="d626_tip_gesture_dismiss">✨ Meleret ke bawah menyembunyikan papan kekunci - satu leretan, siap.</string>
+    <string name="d632_tip_alt_swipe_chip">✨ Leret pantas di . atau , terus membuka simbolnya - leret ke satu simbol dan lepaskan untuk menaipnya.</string>
 </resources>
 

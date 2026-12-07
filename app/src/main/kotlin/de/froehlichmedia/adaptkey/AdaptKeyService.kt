@@ -4771,6 +4771,8 @@ class AdaptKeyService : InputMethodService() {
         // D-595: the space-bar update marker's navigation shortcut - always wired (the override applies
         // regardless of the cursor-control setting); emoji search nulls it again while it captures.
         view.onSpaceUpdateNavigateListener = AdaptKeyboardView.OnSpaceUpdateNavigateListener { openLanguagePacksFromSpaceMarker() }
+        // D-632: the swipe-opened period/comma popup is the ALT_SWIPE feature tip's trigger site.
+        view.onAltSwipeListener = AdaptKeyboardView.OnAltSwipeListener { maybeArmAltSwipeTip() }
         // D-516/G-09: the glide stroke lifecycle (null while emoji search captures the keyboard).
         view.onGlideListener = glideListener
     }
@@ -4800,6 +4802,9 @@ class AdaptKeyService : InputMethodService() {
         // space long-press stays a plain no-op exactly as before (the view-side candidate checks the
         // listener, so no space long-press is even scheduled). Restored by wireLetterKeyListeners().
         view?.onSpaceUpdateNavigateListener = null
+        // D-632: the same for the instant-popup tip's trigger - the capture mode's swipe-opened popup
+        // announces nothing (its commit is a local search action, restored by wireLetterKeyListeners()).
+        view?.onAltSwipeListener = null
         // D-401: the space-bar cursor-control gesture must never arm while search captures every keystroke
         // locally (see this function's own class KDoc) - cursorControlEnabled is the one flag the view
         // itself gates arming on, so forcing it off here is enough; restored from the real setting in
@@ -7957,6 +7962,18 @@ class AdaptKeyService : InputMethodService() {
      */
     private fun maybeArmTier3Tip() {
         maybeArmFeatureTip(FeatureTipId.TIER3_REFINE, getString(R.string.d624_tip_tier3_chip))
+    }
+    
+    /**
+     * D-632: the instant alt-popup tip, armed at the first swipe-opened period/comma popup - both of
+     * the view's swipe-open sites report through [de.froehlichmedia.adaptkey.keyboard.
+     * AdaptKeyboardView.OnAltSwipeListener] (the mid-stroke open and the fast-flick release commit are
+     * the same gesture opening the same popup). Armed at the OPENING, never at the commit: the popup
+     * moment belongs to the finger, and the takeover lands on the next ordinary refresh (the D-619
+     * shape), so the freshly discovered gesture is never covered by its own explanation.
+     */
+    private fun maybeArmAltSwipeTip() {
+        maybeArmFeatureTip(FeatureTipId.ALT_SWIPE, getString(R.string.d632_tip_alt_swipe_chip))
     }
     
     /**

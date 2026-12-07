@@ -433,5 +433,6 @@
     <string name="d626_tip_gesture_cursor_control">✨ Håll mellanslagstangenten: markör och markering styrs precis så.</string>
     <string name="d626_tip_gesture_language_swipe">✨ Att svepa på mellanslagstangenten byter språk - utan meny.</string>
     <string name="d626_tip_gesture_dismiss">✨ Att svepa nedåt döljer tangentbordet - ett svep, klart.</string>
+    <string name="d632_tip_alt_swipe_chip">✨ Ett snabbt svep på . eller , öppnar symbolerna direkt - svep till ett tecken och släpp för att skriva det.</string>
 </resources>
 

@@ -433,5 +433,6 @@
     <string name="d626_tip_gesture_cursor_control">✨ Držite razmaknicu: kursor i odabir upravljaju se baš tako precizno.</string>
     <string name="d626_tip_gesture_language_swipe">✨ Prevlačenje po razmaku mijenja jezik - bez izbornika.</string>
     <string name="d626_tip_gesture_dismiss">✨ Prevlačenje dolje skriva tipkovnicu - jedan potez, gotovo.</string>
+    <string name="d632_tip_alt_swipe_chip">✨ Brzo prevlačenje po . ili , odmah otvara simbole - prevucite do znaka i pustite, upisat će se.</string>
 </resources>
 

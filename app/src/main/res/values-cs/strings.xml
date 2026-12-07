@@ -433,5 +433,6 @@
     <string name="d626_tip_gesture_cursor_control">✨ Podržte mezerník: kurzor a výběr se ovládají právě tak přesně.</string>
     <string name="d626_tip_gesture_language_swipe">✨ Přejetí po mezerníku změní jazyk - bez menu.</string>
     <string name="d626_tip_gesture_dismiss">✨ Přejetí dolů skryje klávesnici - jedno přejetí a hotovo.</string>
+    <string name="d632_tip_alt_swipe_chip">✨ Rychlé přejetí po . nebo , hned otevře symboly - přejeďte na znak a pusťte, napíše se.</string>
 </resources>
 

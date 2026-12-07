@@ -493,5 +493,6 @@
     <string name="d626_tip_gesture_cursor_control">✨ Κρατήστε το πλήκτρο διαστήματος: δρομέας και επιλογή ελέγχονται ακριβώς έτσι.</string>
     <string name="d626_tip_gesture_language_swipe">✨ Σάρωση στο πλήκτρο διαστήματος αλλάζει γλώσσα - χωρίς μενού.</string>
     <string name="d626_tip_gesture_dismiss">✨ Σάρωση προς τα κάτω κρύβει το πληκτρολόγιο - μία σάρωση, τέλος.</string>
+    <string name="d632_tip_alt_swipe_chip">✨ Ένα γρήγορο σάρωμα στο . ή στο , ανοίγει αμέσως τα σύμβολα - σαρώστε μέχρι ένα σύμβολο και αφήστε, θα γραφτεί.</string>
 </resources>
 

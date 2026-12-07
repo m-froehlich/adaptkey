@@ -433,5 +433,6 @@
     <string name="d626_tip_gesture_cursor_control">✨ Houd de spatiebalk vast: cursor en selectie laten zich zo precies bedienen.</string>
     <string name="d626_tip_gesture_language_swipe">✨ Veegen op de spatiebalk wisselt de taal - zonder menu.</string>
     <string name="d626_tip_gesture_dismiss">✨ Naar beneden veegen verbergt het toetsenbord - één swipe, klaar.</string>
+    <string name="d632_tip_alt_swipe_chip">✨ Een korte veeg op . of , opent de symbolen meteen - veeg naar een teken en laat los om het te typen.</string>
 </resources>
 

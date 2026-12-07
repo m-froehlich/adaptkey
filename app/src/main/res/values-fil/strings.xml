@@ -433,5 +433,6 @@
     <string name="d626_tip_gesture_cursor_control">✨ Pindutin nang matagal ang space bar: ang cursor at selection ay kontroladong kontrolado nito.</string>
     <string name="d626_tip_gesture_language_swipe">✨ Ang pag-swipe sa space bar ay nagpapalit ng wika - walang menu.</string>
     <string name="d626_tip_gesture_dismiss">✨ Ang pag-swipe pababa ay nagtatago ng keyboard - isang swipe, tapos.</string>
+    <string name="d632_tip_alt_swipe_chip">✨ Mabilis na swipe sa tuldok o kuwit - bubuksan agad ang mga simbolo nito; dumako sa isang simbolo at bitawan para ma-type.</string>
 </resources>
 

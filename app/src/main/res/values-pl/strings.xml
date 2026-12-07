@@ -433,5 +433,6 @@
     <string name="d626_tip_gesture_cursor_control">✨ Przytrzymaj spację: kursor i zaznaczenie steruje się właśnie tak precyzyjnie.</string>
     <string name="d626_tip_gesture_language_swipe">✨ Przesunięcie po spacji zmienia język - bez menu.</string>
     <string name="d626_tip_gesture_dismiss">✨ Przesunięcie w dół ukrywa klawiaturę - jedno przesunięcie i gotowe.</string>
+    <string name="d632_tip_alt_swipe_chip">✨ Szybkie przesunięcie po . lub , od razu otwiera symbole - przesuń na znak i puść, by go wpisać.</string>
 </resources>
 

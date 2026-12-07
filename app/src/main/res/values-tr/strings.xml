@@ -433,5 +433,6 @@
     <string name="d626_tip_gesture_cursor_control">✨ Boşluk tuşunu basılı tutun: imleç ve seçim böyle hassas biçimde kontrol edilir.</string>
     <string name="d626_tip_gesture_language_swipe">✨ Boşluk tuşunda kaydırmak dili değiştirir - menü gerekmez.</string>
     <string name="d626_tip_gesture_dismiss">✨ Aşağı kaydırmak klavyeyi gizler - tek kaydırma, tamam.</string>
+    <string name="d632_tip_alt_swipe_chip">✨ . veya , tuşunda hızlı bir kaydırma simgeleri anında açar - bir simgeye kaydırın ve yazması için bırakın.</string>
 </resources>
 

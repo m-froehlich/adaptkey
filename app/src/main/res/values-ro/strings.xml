@@ -433,5 +433,6 @@
     <string name="d626_tip_gesture_cursor_control">✨ Ține apăsată bara de spațiu: cursorul și selecția se controlează precis așa.</string>
     <string name="d626_tip_gesture_language_swipe">✨ Glisarea pe bara de spațiu schimbă limba - fără meniu.</string>
     <string name="d626_tip_gesture_dismiss">✨ Glisarea în jos ascunde tastatura - o glisare, gata.</string>
+    <string name="d632_tip_alt_swipe_chip">✨ O glisare rapidă pe . sau , deschide simbolurile pe loc - glisează până la unul și eliberează pentru a-l scrie.</string>
 </resources>
 

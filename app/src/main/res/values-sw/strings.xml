@@ -433,5 +433,6 @@
     <string name="d626_tip_gesture_cursor_control">✨ Shikilia kitufe cha nafasi: kishazi na uteuzi vinadhibitiwa kwa usahihi hivyo.</string>
     <string name="d626_tip_gesture_language_swipe">✨ Kusogeza kwenye kitufe cha nafasi kinabadilisha lugha - bila menyu.</string>
     <string name="d626_tip_gesture_dismiss">✨ Kusogeza chini kunaficha kibodi - kusogeza mara moja, imekamilika.</string>
+    <string name="d632_tip_alt_swipe_chip">✨ Kusogeza haraka kwenye . au , hufungua alama zake mara moja - sogeza hadi alama moja na uachie iandikwe.</string>
 </resources>
 

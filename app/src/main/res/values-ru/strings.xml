@@ -433,5 +433,6 @@
     <string name="d626_tip_gesture_cursor_control">✨ Удерживайте пробел: курсор и выделение управляются точно так.</string>
     <string name="d626_tip_gesture_language_swipe">✨ Смахивание по пробелу меняет язык - без меню.</string>
     <string name="d626_tip_gesture_dismiss">✨ Смахивание вниз скрывает клавиатуру - один жест и готово.</string>
+    <string name="d632_tip_alt_swipe_chip">✨ Быстрый свайп по . или , сразу открывает символы - доведите до нужного и отпустите.</string>
 </resources>
 

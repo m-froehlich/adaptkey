@@ -433,5 +433,6 @@
     <string name="d626_tip_gesture_cursor_control">✨ Hold mellemrumstasten nede: markør og markering styres præcis sådan.</string>
     <string name="d626_tip_gesture_language_swipe">✨ At stryge på mellemrumstasten skifter sprog - uden menu.</string>
     <string name="d626_tip_gesture_dismiss">✨ At stryge nedad skjuler tastaturet - ét strøg, færdig.</string>
+    <string name="d632_tip_alt_swipe_chip">✨ Et hurtigt strøg på . eller , åbner symbolerne med det samme - stryg til et tegn og slip for at skrive det.</string>
 </resources>
 

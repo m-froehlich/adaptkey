@@ -433,5 +433,6 @@
     <string name="d626_tip_gesture_cursor_control">✨ Hold mellomromstasten inne: markør og utvalg styres presist slik.</string>
     <string name="d626_tip_gesture_language_swipe">✨ Å sveipe på mellomromstasten bytter språk - uten meny.</string>
     <string name="d626_tip_gesture_dismiss">✨ Å sveipe nedover skjuler tastaturet - ett sveip, ferdig.</string>
+    <string name="d632_tip_alt_swipe_chip">✨ Et raskt sveip på . eller , åpner symbolene med en gang - sveip til et tegn og slipp for å skrive det.</string>
 </resources>
 

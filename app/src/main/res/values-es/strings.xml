@@ -433,5 +433,6 @@
     <string name="d626_tip_gesture_cursor_control">✨ Mantén la barra espaciadora: cursor y selección se controlan con precisión así.</string>
     <string name="d626_tip_gesture_language_swipe">✨ Deslizar sobre la barra espaciadora cambia el idioma - sin menús.</string>
     <string name="d626_tip_gesture_dismiss">✨ Deslizar hacia abajo oculta el teclado - un gesto y listo.</string>
+    <string name="d632_tip_alt_swipe_chip">✨ Una pasada rápida por . o , abre sus símbolos al instante - desliza hacia uno y suelta para escribirlo.</string>
 </resources>
 
