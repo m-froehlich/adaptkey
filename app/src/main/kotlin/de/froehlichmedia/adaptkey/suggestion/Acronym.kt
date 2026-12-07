@@ -31,4 +31,26 @@ object Acronym {
     fun isAcronym(word: String): Boolean {
         return word.length >= MIN_LENGTH && word.all { it.isUpperCase() }
     }
+    
+    /**
+     * D-630: recognises an acronym's own German inflected spelling ("ETFs", "PKWs", "CDs") as
+     * acronym-shaped: the all-caps acronym stem plus one trailing lowercase 's'. The plain
+     * [isAcronym] check correctly rejects these - not every character is uppercase - but the
+     * D-457/D-612 canonical restore in [de.froehlichmedia.adaptkey.capitalisation.CapitalisationEngine]
+     * relies on that exact check to recognise a known entry's own spelling, so a learned "ETFs" was
+     * never restored from its typed "etfs"/"Etfs" spellings: the entry is acronym data just like
+     * "LLM", only carrying German's one lowercase declension ending. Deliberately narrow: exactly one
+     * trailing lowercase 's' in front of a full all-caps stem of at least [MIN_LENGTH] characters -
+     * an ordinary sentence-start capitalised word ("Autos" over a stem "Auto") never passes, and a
+     * mixed-case typing that is not the +s shape ("eTF", "LlM") is not recognised either.
+     *
+     * @param word the word to check (any case)
+     * @return true when [word] is an acronym or an acronym's +s inflected form
+     */
+    fun isAcronymish(word: String): Boolean {
+        if (isAcronym(word)) {
+            return true
+        }
+        return word.length >= MIN_LENGTH + 1 && word.last() == 's' && isAcronym(word.dropLast(1))
+    }
 }

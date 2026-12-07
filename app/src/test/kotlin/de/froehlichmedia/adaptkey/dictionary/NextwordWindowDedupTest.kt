@@ -7,6 +7,7 @@ import de.froehlichmedia.adaptkey.language.GermanRules
 import de.froehlichmedia.adaptkey.suggestion.Umlaut
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
+import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 
@@ -129,6 +130,55 @@ class NextwordWindowDedupTest {
         assertFalse(
             list.any { it.word == "fröhlich" },
             "the bundled adjective's lowercase must not replace the learned surface here: $list"
+        )
+    }
+
+    @Test
+    fun `D-629 a bundle-less continuation keeps the learned entry's own casing`() {
+        // The reported regression: "MSCI " surfaced the raw lowercase wkey "world". de carries neither
+        // an msci bigram nor a "world" entry at all (one store per language - DictionaryLoader's
+        // adaptkey_dictionary_<code>.db - so the nl corpus's msci->world row never reaches the German
+        // store), so the candidate arrives through the learned bigram alone - and the D-617 shape
+        // gated the learnedCasingOf lookup on a bundled entry existing, so the deliberately learned
+        // "World" was never even asked. With no bundled entry there is no corpus rival: the learned
+        // surface is the only casing evidence, and the bundle-less branch keeps it.
+        val store = InMemoryDictionaryStore()
+        store.putWord(WordEntry("MSCI", 120, setOf(PartOfSpeech.PROPER_NOUN)))
+        store.learn("World", "MSCI", null, seedFrequency = 4, categoryHint = PartOfSpeech.PROPER_NOUN)
+        // guard the fixture: no bundled trace of the continuation at all
+        assertNull(store.bundledCasingOf("World"))
+        assertEquals(0L, store.bundledBigramFrequency("MSCI", "World"))
+        val list = provider(store).nextWordSuggestions("MSCI", null)
+        assertTrue(
+            list.any { it.word == "World" },
+            "the learned surface must survive the bundle-less branch: $list"
+        )
+        assertFalse(
+            list.any { it.word == "world" },
+            "the raw lowercase wkey must not replace the learned surface here: $list"
+        )
+    }
+
+    @Test
+    fun `D-643 corrected stock proposes the capitalised continuation without any personal evidence`() {
+        // The user's rule: the bigram must never suggest the wrong spelling. After the D-643 stock
+        // repair the bundled surface itself is the noun ("Dank" as the fold-key entry's own spelling,
+        // replacing the lowercase konposition), so the window proposes it with NO learned rows at all -
+        // every user, every context, personal evidence or not.
+        val store = InMemoryDictionaryStore()
+        store.putWord(WordEntry("vielen", 80000, setOf(PartOfSpeech.OTHER)))
+        store.putWord(WordEntry("Dank", 945, setOf(PartOfSpeech.NOUN, PartOfSpeech.OTHER)))
+        store.putBigram("vielen", "dank", 600)
+        // guard the fixture: no personal evidence whatsoever
+        assertEquals(0L, store.learnedBigramFrequency("vielen", "Dank"))
+        val list = provider(store).nextWordSuggestions("vielen", null)
+        assertTrue(
+            list.any { it.word == "Dank" },
+            "the corrected bundled surface must surface as the continuation: $list"
+        )
+        assertFalse(
+            list.any { it.word == "dank" },
+            "the lowercase konposition surface must not survive the repair: $list"
         )
     }
 }

@@ -108,9 +108,12 @@ class CapitalisationEngine(private val store: DictionaryStore, private val casin
         // branches inside the `when` below already handle that exactly - and D-404's veto never autocorrects
         // an all-caps token away). D-500: the acronym canonical restore is one of the linguistic force-
         // capitalisation rules - with the C-28 switch off it is skipped, so "llm"/"Etf" commit exactly as typed.
+        // D-630: the entry-shape check widens to [Acronym.isAcronymish] - a learned "ETFs" is acronym data
+        // like "LLM", but the plain all-caps check rejected its German +s inflected form, so the user's
+        // typed "etfs"/"Etfs" never restored and committed as the §6-noun-shaped "Etfs" instead.
         if (autoCapsEnabled && !Acronym.isAcronym(word)) {
             val canonical = store.entryOf(word)?.word
-            if (canonical != null && Acronym.isAcronym(canonical)) {
+            if (canonical != null && Acronym.isAcronymish(canonical)) {
                 return canonical
             }
         }

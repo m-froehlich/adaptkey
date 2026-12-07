@@ -113,8 +113,33 @@ class DictionarySuggestionProvider(
         }
         val pinned = pinnedContinuations(token, previousWord, previousPreviousWord)
         val pinnedWords = pinned.mapTo(HashSet()) { it.word }
-        return (pinned + candidates.values.filter { it.word !in pinnedWords }.sortedByDescending { it.score })
-            .take(maxCandidates)
+        val ranked = candidates.values.filter { it.word !in pinnedWords }.sortedByDescending { it.score }
+        return (pinned + promoteExactAcronymSibling(token, ranked)).take(maxCandidates)
+    }
+    
+    /**
+     * D-630: within the ranked prefix candidates, the acronym-shaped siblings' own exact-length match
+     * outranks the group's strictly longer completions, regardless of the raw frequency gap between the
+     * learned entries - after a typed "etf" the exact "ETF" leads its own group, ahead of the longer
+     * "ETFs" completion the user's device learned later and typed more often. Deliberately a stable
+     * within-group reorder only: the group keeps its score order among itself (the exact sibling first,
+     * the longer ones unchanged behind it), and every non-group candidate keeps its exact rank - no
+     * general exact-match override that would reorder D-367's own "natu" precedent or ordinary
+     * completions. Rank-relevant only here, in the typing path - the next-word window has no typed
+     * prefix to be exact against.
+     */
+    private fun promoteExactAcronymSibling(token: String, ranked: List<Suggestion>): List<Suggestion> {
+        val groupIndices = ranked.withIndex().filter { Acronym.isAcronymish(it.value.word) }.map { it.index }
+        if (groupIndices.size < 2) {
+            return ranked
+        }
+        if (groupIndices.none { ranked[it].word.lowercase() == token }) {
+            return ranked
+        }
+        val exactFirst = groupIndices.map { ranked[it] }.sortedByDescending { it.word.lowercase() == token }
+        val result = ranked.toMutableList()
+        groupIndices.forEachIndexed { position, index -> result[index] = exactFirst[position] }
+        return result
     }
     
     /**
@@ -786,8 +811,18 @@ class DictionarySuggestionProvider(
                 // bundled one - an indexed (prevkey, wkey) read on at most the window's candidates.
                 val wkey = word.lowercase()
                 val bundledSurface = store.bundledCasingOf(wkey)
-                val learnedSurface = if (bundledSurface != null) store.learnedCasingOf(wkey) else null
+                // D-629: the learned casing lookup is now UNCONDITIONAL. The D-617 shape gated it on a
+                // bundled entry existing, so a continuation whose wkey the bundled dictionary does not
+                // know at all never even asked the learned overlay: de carries neither an msci bigram nor
+                // "world" (one store per language - DictionaryLoader's adaptkey_dictionary_<code>.db - so
+                // the nl corpus's msci->world row never reaches it), the candidate arrives through the
+                // learned bigram alone, and the old bundledSurface == null -> word branch surfaced the raw
+                // lowercase wkey over the deliberately learned "World". With no bundled entry there is no
+                // corpus rival, so the learned surface is the only casing evidence there is - personal-only
+                // evidence in exactly D-617's own sense, one branch earlier.
+                val learnedSurface = store.learnedCasingOf(wkey)
                 val surface = when {
+                    bundledSurface == null && learnedSurface != null -> learnedSurface
                     bundledSurface == null -> word
                     learnedSurface == null || learnedSurface == bundledSurface -> bundledSurface
                     store.bundledBigramFrequency(previousWord, wkey) > 0L -> bundledSurface

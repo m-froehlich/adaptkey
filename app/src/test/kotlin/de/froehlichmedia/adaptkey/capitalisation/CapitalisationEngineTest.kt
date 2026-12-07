@@ -265,6 +265,39 @@ class CapitalisationEngineTest {
         assertEquals("Haus", engine.capitalise("haus", ctx(explicit = false)))
     }
     
+    @Test
+    fun `D-630 the typed lowercase spelling of a learned plural acronym restores to its real casing`() {
+        // The user's report: typing "etfs" surfaced and committed "Etfs" - the D-457/D-612 restore
+        // skipped the learned "ETFs" because the plain all-caps check rejected its German +s inflected
+        // form. The entry is acronym data like "LLM", only carrying the one lowercase declension
+        // ending; the widened isAcronymish check recognises it, and chip preview and commit share the
+        // same capitalise() call (D-196 show = commit), so one guard fixes both.
+        val store = InMemoryDictionaryStore().apply {
+            learn("ETF", null, null, categoryHint = PartOfSpeech.NOUN)
+            learn("ETFs", null, null, categoryHint = PartOfSpeech.NOUN)
+        }
+        val pluralEngine = CapitalisationEngine(store)
+        assertEquals("ETFs", pluralEngine.capitalise("etfs", ctx(explicit = false)))
+    }
+    
+    @Test
+    fun `D-630 the first-char-capitalised spelling of a learned plural acronym restores the same way`() {
+        // The D-612 policy is uniform across typed casings - the §6 noun-shaped "Etfs" (Shift slip,
+        // ambiguous-noun default) restores identically to the entry's own spelling.
+        val store = InMemoryDictionaryStore().apply {
+            learn("ETFs", null, null, categoryHint = PartOfSpeech.NOUN)
+        }
+        val pluralEngine = CapitalisationEngine(store)
+        assertEquals("ETFs", pluralEngine.capitalise("Etfs", ctx(explicit = true)))
+    }
+    
+    @Test
+    fun `D-630 an ordinary lowercase word with a +s-shaped non-acronym entry is unaffected`() {
+        // The widened check must not start restoring ordinary nouns: "Haus" is a fold-equal entry of
+        // "haus", but its shape is no acronym stem.
+        assertEquals("Haus", engine.capitalise("haus", ctx(explicit = false)))
+    }
+    
     /**
      * D-461: the store the proper-noun-ambiguity cases below run against. "Weg" is the real, confirmed
      * regression - D-368 retagged it `NOUN,VERB` precisely so "weg sein" would stop being capitalised, and

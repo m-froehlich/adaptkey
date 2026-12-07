@@ -186,6 +186,18 @@ class DictionarySuggestionProviderTest {
     }
     
     @Test
+    fun `D-630 the exact acronym match outranks its longer acronym sibling after the same prefix`() {
+        // The user's device: "ETF" and "ETFs" both learned (no stock rows carry them), and after a typed
+        // "etf" the longer "ETFs" outranked the exact "ETF" on raw frequency alone. Among the
+        // acronym-shaped siblings the exact-length match now leads - while ordinary completions keep
+        // their own scores untouched (stable within-group reorder, no general exact override).
+        store.putWord(WordEntry("ETF", 3L))
+        store.putWord(WordEntry("ETFs", 7L))
+        
+        assertEquals(listOf("ETF", "ETFs"), provider.suggestionsFor("etf", null).map { it.word })
+    }
+    
+    @Test
     fun `A-04 blacklisted words are excluded from suggestions`() {
         store.putWord(WordEntry("Hund", 10L))
         store.putWord(WordEntry("Haus", 100L))
