@@ -1,6 +1,8 @@
 # AdaptKey — Plan: Chip-Casing-Fixes (Bigram-Caps-Regression + Akronym-Casing in Chips)
 
-**Status: OFFEN — Planung (2026-12-07); Reihenfolge-Chip 1 von 10, Umsetzung noch nicht begonnen.**
+**Status: OFFEN — Planung (2026-12-07); Reihenfolge-Chip 1 von 10, Umsetzung noch nicht begonnen.
+Befund am 2026-12-07 gegen Code und Korpora verifiziert; der MSCI-Mechanismus der Erstfassung war falsch
+und ist in §1/§2 korrigiert (der Dank-Fall bleibt wie beschrieben).**
 
 Origin: Nutzer-Anfrage (2026-12-07) — zwei Casing-Funde in der Vorschlagsleiste, in einer Runde, weil beide
 die Frage "zeigt der Chip die richtige Schreibweise?" betreffen:
@@ -19,9 +21,10 @@ die Frage "zeigt der Chip die richtige Schreibweise?" betreffen:
 
 - **D-629:** die D-617-Provenienzregel der Next-Word-Casing-Auflösung bekommt eine persönliche Oberstufe:
   existiert zum Kontext `(prev, wkey)` ein **eigenes gelerntes Bigramm**, gewinnt die gelernte Schreibweise —
-  auch wenn der Bündel-Korpus dieselbe Wortfolge kennt. Das ist die Regression: der Korpus kennt Folgen der
-  Klasse "msci world"/"vielen dank" und übermalt seither das bewusst gelernte großgeschriebene "World"/"Dank"
-  — genau dort, wo das persönliche Bigramm die stärkste Evidenz ist.
+  auch wenn der Bündel-Korpus dieselbe Wortfolge kennt. Das ist die Regression (Mechanik in §1 verifiziert
+  und gegenüber der Erstfassung korrigiert): der Dank-Fall wird per Korpus-Bigramm übermalt, der MSCI-Fall
+  fällt heute durch den bündellosen Zweig, der die gelernte Surface nie fragt — in beiden Fällen gewinnt
+  künftig das persönliche Bigramm an genau diesem Kontext.
 - **D-630:** die D-612-Akronym-Kanonisierung wandert (auch) in die Chip-Vorschau: ein Token, dessen Fold-
   Eintrag (gelernt oder gebündelt) akronymförmig ist, zeigt die kanonische Schreibweise ("etfs" → Chip
   "ETFs"). Zusätzlich eine enge Rang-Feile: unter All-Caps-Geschwistern schlägt der exakte Eintrag
@@ -38,10 +41,16 @@ die Frage "zeigt der Chip die richtige Schreibweise?" betreffen:
 - §597 (D-603-Abschluss) löste jedes Fenster-Surface **unbedingt** auf Bündel-Casing auf; D-617 Teil 1
   machte das provenienzbewusst (`dictionary/DictionarySuggestionProvider.kt:768-796`):
   `bundledBigramFrequency(prev, wkey) > 0` → Bündel-Surface, sonst gelernte Surface ("Fröhlich" überlebt).
-  **Die Lücke:** die Regel ignoriert, ob gerade zum diesem Kontext ein persönliches Bigramm existiert. Ein
-  Korpus-Bigramm macht den Kontext "corpus-owned" und übermalt damit das bewusst gelernte große Surface —
-  exakt die gemeldete Regression. Nebenbefund: "dank" liegt als kleingeschriebene Konposition im Bündel
-  neben dem Substantiv "Dank" — derselbe Fold-Key, Bündel-Surface gewinnt heute.
+  **Die Lücke (verifiziert — zwei Wege):** die Regel ignoriert, ob gerade zu diesem Kontext ein persönliches
+  Bigramm existiert, und sie überspringt die gelernte Surface im bündellosen Zweig ganz: der `learnedCasingOf`-
+  Lookup ist an `bundledSurface != null` gekoppelt (Provider :789) und `bundledSurface == null -> word` (:791)
+  zeigt den rohen Klein-Wkey. Genau dort fällt "MSCI world" heute rein: **ein Store pro Sprache**
+  (`DictionaryLoader.kt:19/116/146` — `adaptkey_dictionary_<code>.db`, `TABLE_BIGRAMS` nur aus dem eigenen
+  bigram.tsv), de trägt weder ein msci-Bigramm noch "world" (dict.tsv: 0 Treffer) — der gelernte "World"-
+  Eintrag wird schlicht nie gefragt. Der Dank-Fall ist der beschriebene Korpus-Bigramm-Weg: "dank" liegt als
+  kleingeschriebene Konposition im Bündel (de dict.tsv:2298, freq 945, einzige Zeile zum Fold-Key) neben dem
+  gelernten Substantiv "Dank" — de/bigram.tsv:5596 `vielen→dank` (600) macht den Kontext "corpus-owned",
+  Bündel-Surface gewinnt heute. Das nl-Corpus kennt zwar `msci→world` (10), erreicht den de-Store aber nie.
 - D-630: "etfs" ist ein eigener wkey; de `dict.tsv` trägt keine ETF-Zeilen (verifiziert) — "ETF"/"ETFs"
   leben gerätepersistent als gelernte All-Caps-Einträge. Prefix-Completion mergt gebündelt + gelernt pro
   wkey, gelernte Schreibweise gewinnt (`unigramsByPrefix()`, `SqliteDictionaryStore.kt:1013-1031`); ein Chip
@@ -52,8 +61,10 @@ die Frage "zeigt der Chip die richtige Schreibweise?" betreffen:
 - Ranking der Prefix-Candidates: `obviousCandidates()` / `chipScoreWithPrefixDistance`
   (`DictionarySuggestionProvider.kt:171-180`) — reine Frequenz-/Prefix-Distanz-Konkurrenz, keine
   Akronym-Sonderregel. Wer "ETFs" öfter getippt hat, rangt nach "etf" über "ETF".
-- Im Chip verifizieren (Datenbefund, kein Muss für die Regel): ob `dictionaries/de/bigram.tsv` Zeilen der
-  Klasse `msci→world` / `vielen→dank` trägt — die Regel muss in beiden Fällen stimmen.
+- Datenbefund (2026-12-07 verifiziert, ersetzt die offene Chip-Frage der Erstfassung): `vielen→dank` steht
+  im de-Corpus (600), `msci→world` nur im nl-Corpus (10; Nebenfunde fi/pl) — für den de-Store irrelevant.
+  de dict.tsv: "dank" (klein, 945, einzige Zeile), "world"/"World" gar nicht. Die Regel muss beide Wege
+  abdecken: den bündellosen Zweig (MSCI) und den Korpus-Bigramm-Zweig (Dank).
 
 ## 2. D-629 — persönliche Bigramm-Oberstufe in der Casing-Resolution
 
@@ -67,6 +78,13 @@ Die Auflösung in `DictionarySuggestionProvider.kt:768-796` bekommt vor der D-61
 - Wirksam nur dort, wo gelernte und gebündelte Schreibweise auseinanderlaufen; Identitätsfälle bleiben
   bytengleich. `learnedBigramFrequency` existiert bereits (D-617 hat `bundledBigramFrequency` als dessen
   Spiegel gebaut) — der Zusatz-Lookup ist derselbe indizierte `(prevkey, wkey)`-Lesungstyp.
+- **Mechanik (korrigierte Fassung):** der `learnedCasingOf`-Lookup wird bedingungslos geführt (heute an
+  `bundledSurface != null` gekoppelt, Provider :789) und die Stufenordnung herrscht in beiden Zweigen — auch
+  im bündellosen (`bundledSurface == null`), der heute per `-> word` (:791) an der gelernten Surface
+  vorbeiläuft. Gelernte Surface null → unveränderter `word`-Fallback (Bigramme tragen keine Schreibweise,
+  §1); Stufe 2 greift nur bei `bundledSurface != null` (eine verwaiste Bündel-Bigramm-Zeile ohne
+  Wörterbuch-Eintrag fällt nie auf ein null-Surface). D-603-Dedup unberührt: `nextWords` liefert Wkeys,
+  ein Slot pro Fold sowieso.
 - Pins bleiben grün: §594-Dedup, §596-Bündel-Rest, §597-Gerätebefund ("etwa geht der/das" — reine
   Korpus-Kontexte ohne gelerntes Bigramm laufen über Stufe 2), D-617 ("Marvin → Fröhlich": persönliches
   Bigramm → Stufe 1, gleiches Ergebnis), D-606-"Groß gelernt"-Bestätigungschip unberührt.
@@ -86,9 +104,10 @@ Die Auflösung in `DictionarySuggestionProvider.kt:768-796` bekommt vor der D-61
 
 ## 4. Tests
 
-- `NextwordWindowDedupTest` +2: (a) persönliches Bigramm behält gelernte Caps gegen ein Bündel-Bigramm
-  desselben Kontexts ("msci" → "World" trotz bündeliger Rivalen, "vielen" → "Dank"), (b) der §597-Pin
-  bleibt daneben unverändert grün (Korpus-Kontext ohne gelerntes Bigramm bleibt bündelig).
+- `NextwordWindowDedupTest` +3: (a) bündelloser Zweig — gelerntes "World" plus gelerntes Bigramm
+  "msci"→"world", kein Bündel-Eintrag für "world", kein de-msci-Bigramm → Chip "World" (heute: "world"),
+  (b) Korpus-Bigramm-Zweig — gelerntes "Dank" gegen Bündel-"dank" samt `vielen→dank` (600) → Chip "Dank",
+  (c) der §597-Pin bleibt daneben unverändert grün (Korpus-Kontext ohne gelerntes Bigramm bleibt bündelig).
 - Provider-Tests +2: "etfs"-Token zeigt den Chip "ETFs" (Fixture lernt "ETF"/"ETFs"); nach "etf" rangt
   "ETF" vor "ETFs".
 - Vollsuite je Variante als Runden-Gate; kein Service-Harness (D-612/D-614/D-617/D-618-Präzedenz).
