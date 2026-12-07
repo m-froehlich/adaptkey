@@ -29513,5 +29513,9 @@ retype "MSCI World" once after the update to seed the learned override, then "MS
 "etf" -> "ETF" before "ETFs" (after the S-04 pause the score order holds); "Vielen " -> "Dank" and
 "etfs" -> "ETFs" stay as confirmed on 1.4.27.
 
+Device confirmation addendum (2026-12-07, the second cycle on 1.4.28/664, "MSCI World" retyped once
+for seeding): "Jetzt passt alles. Das Thema können wir abhaken." - all four checks green, no irritant,
+nothing re-opened; the round closes on that basis and plan `chip-casing-fixes.md` moves to done/.
+
 
 

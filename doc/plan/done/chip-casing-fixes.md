@@ -1,10 +1,13 @@
 # AdaptKey — Plan: Chip-Casing-Fixes (Bigram-Caps-Regression + Akronym-Casing in Chips)
 
-**Status: OFFEN — Umgesetzt (§628, 2026-12-07): Code (D-629/D-630), Daten (D-643 „Dank", de pack 65) und
-Tests sind gelandet; offen ist nur der Runden-Abschluss (Bump) und die Geräte-Bestätigung (Nutzer-Zyklus).
-Reihenfolge-Chip 1 von 10. Befund am 2026-12-07 gegen Code und Korpora verifiziert; der MSCI-Mechanismus der
-Erstfassung war falsch und ist in §1/§2 korrigiert (der Dank-Fall bleibt wie beschrieben). Nutzer-Call
-(2026-12-07): falsche Schreibweisen auch am Stock selbst reparieren — §3c (D-643), Apply gebucht.**
+**Status: ABGESCHLOSSEN — Umsetzung + Geräteabnahme abgeschlossen (2026-12-07): die Nachrunde 1.4.28/664
+(D-629b Schild-Verengung + D-630 Score-Boost) vom Nutzer auf dem Gerät bestätigt — "Jetzt passt alles. Das
+Thema können wir abhaken."; Code + Tests grün (2.142 je Variante), de pack 65 byte-verifiziert.
+Reihenfolge-Chip 1 von 10 des Batch vom 2026-12-07. Befund am 2026-12-07 gegen Code und Korpora verifiziert;
+der MSCI-Mechanismus der Erstfassung war falsch und ist in §1/§2 korrigiert (der Dank-Fall bleibt wie
+beschrieben). Nutzer-Call (2026-12-07): falsche Schreibweisen auch am Stock selbst reparieren — §3c
+(D-643), Apply gebucht; 1. Gerätezyklus (§3b) mit zwei Fehlschlägen führte zu D-629b und der
+Score-Boost-Korrektur (§3).**
 
 Origin: Nutzer-Anfrage (2026-12-07) — zwei Casing-Funde in der Vorschlagsleiste, in einer Runde, weil beide
 die Frage "zeigt der Chip die richtige Schreibweise?" betreffen:
