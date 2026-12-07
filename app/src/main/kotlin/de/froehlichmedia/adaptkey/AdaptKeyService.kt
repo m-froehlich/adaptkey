@@ -8653,7 +8653,7 @@ class AdaptKeyService : InputMethodService() {
                 dictionaryStore.learnContext(word, context, contextContext)
             }
             LearnOutcome.SKIPPED
-        } else if (bundledCasing == null && knownInOtherLanguage(word)) {
+        } else if (bundledCasing == null && knownInOtherLanguage(word) && shieldedByOtherLanguageCasing(word)) {
             // D-494: a word that is a known word in some OTHER language's bundled dictionary - English above
             // all, which is always consulted here - must never enter this language's learned store. The D-106
             // stage-2 shield existed on the correction side only (the autocorrect veto, the D-477 fusion
@@ -8675,6 +8675,18 @@ class AdaptKeyService : InputMethodService() {
             // word blacklisted in THIS language falls through to the blacklist branch below and is skipped
             // there. The outcome follows the D-327 split: the unigram is skipped, but the n-gram context is
             // still recorded, so next-word prediction keeps improving without flooding the editor.
+            // D-629b (the user's reviewed call after the first 1.4.27 device cycle): the shield narrows to
+            // its own flood class via [shieldedByOtherLanguageCasing] - a word typed in some other
+            // language's OWN bundled casing ("world" beside the English "world") still skips the unigram,
+            // but a mid-sentence DIFFERENTLY-cased typing ("MSCI World" beside the English "world") is a
+            // deliberate D-439/D-264 casing override and falls through to the ordinary promotion path
+            // below. Without it, the learned "World" entry that the bundle-less next-word branch (D-629)
+            // needs to surface was structurally impossible: only the casing-less bigram ever existed, so
+            // the chip kept showing the raw wkey. The W-02 threshold plus the D-606 confirmation chip keep
+            // the slip class out, the D-494 flood (foreign words typed in their own casing) stays closed,
+            // and German orthography agrees with the new learnings - a substantivised anglicism ("der
+            // Download", "das Meeting") is capitalised. One retype of the pair after the update seeds the
+            // entry: the casing of past typings was never stored anywhere (bigrams carry fold keys only).
             dictionaryStore.learnContext(word, context, contextContext)
             LearnOutcome.SKIPPED
         } else if (dictionaryStore.isCasingBlacklisted(word)) {
@@ -9717,6 +9729,32 @@ class AdaptKeyService : InputMethodService() {
         knownElsewhereVerdictToken = token
         knownElsewhereVerdict = known
         return known
+    }
+    
+    /**
+     * D-629b: whether [word] is actually shielded by the D-494 other-language gate. The shield's flood
+     * class is a foreign word typed in its OWN bundled casing ("world" beside the English "world") -
+     * that still skips the unigram. A mid-sentence DIFFERENTLY-cased typing ("MSCI World" beside the
+     * English "world") is a deliberate D-439/D-264 casing override, not a stray foreign word, and must
+     * reach the ordinary promotion path: it is the only way the learned entry that the bundle-less
+     * next-word branch (D-629) surfaces can ever come to exist, and the W-02 threshold plus the D-606
+     * confirmation chip keep one-off slips out. A sentence-start capital is never a casing choice
+     * (the pre-armed shift, D-405/D-406 - mirroring the bundled-branch's own D-271 exception), so it
+     * stays shielded whatever the casing.
+     *
+     * Only called after `knownInOtherLanguage(word)` returned true, so the scan below runs for the
+     * narrow set of foreign words on an otherwise-native keyboard.
+     *
+     * @param word the committed token (the casing actually typed)
+     * @return true when the token keeps its D-494 unigram shield
+     */
+    private fun shieldedByOtherLanguageCasing(word: String): Boolean {
+        if (tokenSentenceStart) {
+            return true
+        }
+        return stores.any { (language, store) ->
+            language != activeLanguage && store.bundledCasingOf(word) == word
+        }
     }
     
     private fun contextFor(typed: String): CapitalisationContext {
