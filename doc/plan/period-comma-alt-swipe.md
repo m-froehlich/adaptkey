@@ -1,7 +1,11 @@
 # AdaptKey — Plan: Punkt/Komma — Alt-Popup ohne Verzögerung per Wisch
 
-**Status: OFFEN — Planung (2026-12-07); Reihenfolge-Chip 3 von 10, Umsetzung noch nicht begonnen. Läuft vor
-`question-mark-and-page-navigation.md` — dessen URL-Diskussion kann dieses Muster als Option zitieren.**
+**Status: IMPLEMENTIERT (2026-12-07), Geräte-Abnahme ausstehend — der Plan BLEIBT in `doc/plan/`, bis der
+Nutzer die Geräterunde bestätigt (das chip-casing/backspace-Präzedenz), dann `git mv` nach `done/` mit dem
+ABGESCHLOSSEN-Header. Reihenfolge-Chip 3 von 11 des Batch vom 2026-12-07. Umsetzung in zwei Code-Commits
+(90e96f95 Geste + Schwelle, d2bf1881 Tip + Strings) + Docs + Abschluss-Bump; Code + Tests grün (2.155 je
+Variante, +7 Pins gegenüber dem 1.4.29-Stand). Die Umsetzungs-Entscheidungen stehen in §5, der
+Geräte-Checkliste in §6.**
 
 Origin: Nutzer-Anfrage (2026-12-07): "Auf dem Punkt und dem Komma auf der Hauptseite wäre es gut, wenn es ein
 Swipe ohne weitere Verzögerung das Alt-Popup aufrufen würde, also unter Umgehung/Ignorierung der Swipe-Geste
@@ -80,3 +84,66 @@ hochschrauben."
 - **`rules/version-bump.md` lesen und befolgen:** ein Abschluss-Bump als eigener Commit nach grünem Build
   (Geste + Tip eine Runde, ein Bump).
 - Plan nach Abschluss per `git mv` nach `done/`, Status-Header anpassen.
+
+## 5. Umsetzung dokumentiert (2026-12-07)
+
+Die Befund-Zeilenangaben wurden vor dem Anfassen re-lokalisiert und bestätigt (Policy im Paket
+`gesture`, KeyGesture.kt-Regeln :57-59/:84, AdaptKeyboardView-Schwellen bei :996-998, D-380-Gate im
+ACTION_MOVE, Popup-Pfad `openPopup` inkl. D-614). §2.1-§2.3 und §2.5 sind wie geplant umgesetzt, mit
+diesen dokumentierten Entscheidungen:
+
+1. **Schwellen-Klasse: die Chip-2-Klasse wiederverwendet, kein Parallelbau** (die Chip-Vorgabe
+   "prüfe, ob dein per-key Weg dieselbe neue Klasse nutzen kann" beantwortet): die D-631-44-dp-Klasse
+   ist zur gemeinsamen per-key-Klasse verallgemeinert - `wordDeleteSwipeThresholdPx` heißt jetzt
+   `perKeySwipeThresholdPx` (View-Konstante und `SwipeThreshold`-Parameter), und
+   `SwipeThreshold.requiredTravelPx` erkennt den Alt-Popup-Wisch über dieselbe Prädikat-Funktion, die
+   auch die Policy benutzt (`KeyGesture.isAltPopupSwipeKey` - Policy und Schwelle können nicht
+   auseinanderlaufen; dafür hat die Schwelle `char`/`surface`/`urlMode`/`emailMode` dazu bekommen).
+   LEFT/RIGHT/UP reiten die 44-dp-Welt, DOWN behält die Feld-Distanz, URL/E-Mail/Symbols bleiben in
+   ihren alten Klassen.
+2. **Regel-Rang (§2.1):** die OPEN_ALT_POPUP-Regel sitzt hinter der G-03-DOWN-Prüfung (der
+   Abwärts-Wisch bleibt der globale Escape Hatch und wischt die Tastatur weg - genau wie überall) und
+   vor der §48-UP-Regel (Aufwisch auf `.` schlägt die Settings-Reihe, Plan §3-Pin) und der D-19-Regel.
+   NONE trägt nichts. Eine zweite CHAR-Ebene braucht die Policy: `resolve()` hat den `char`-Parameter
+   bekommen (default null, alle alten Call-Sites kompilieren unverändert).
+3. **Wer führt aus?** Die View konsumiert den OPEN_ALT_POPUP-Befund selbst (beide Wisch-Stellen) - das
+   Popup ist View-Mechanik, der Service sieht die Aktion nie (sein handleSwipe-Zweig ist eine
+   defensive `false` für die erschöpfende when-Form, dokumentiert). Damit öffnet das Popup
+   **mitten im Stroke** (Sobald der Weg die per-key-Distanz räumt: Long-Press-Arm stirbt, Popup öffnet
+   über den exakten Long-Press-Pfad inkl. D-451-Open-Haptic, der laufende Touch wird zur
+   Popup-Auswahl-Ziehung, der Release commitet über D-614) - und der **Schnipp-Fall** (MOVE-Events
+   haben die Linie nie mitten im Stroke geräumt) wird am Release vervollständigt: öffnen, die Zelle
+   am Release-Punkt wählen, committen - was derselbe Wisch eine Spur langsamer live getrieben hätte.
+   Der Arm-Erstling `OnAltSwipeListener` meldet beide Öffnungsstellen an den Service (Tip-Trigger).
+4. **§2.3 D-380-Smear-Frage entschieden wie empfohlen - wie Space behandeln:** die Punkt/Komma-Wische
+   sind bewusst; "ein bewegter Finger ist kein Halte-Intent" gilt jetzt auch für sie (die Taste
+   verlassen ODER über den Slop hinaus bewegen cancelt den Long-Press-Arm). Ein ruhig gehaltener
+   Finger öffnet das Popup weiterhin den gewöhnlichen Long-Press-Weg, und ein Stroke, der die Distanz
+   räumt, hat oben schon geöffnet. Der D-380-Smear-Schutz (ein verwischter Hold öffnet weiter den
+   Buchstaben-Popup) würde genau diese Wisch-Intents bekämpfen.
+5. **§2.4 Nutzer-Call (2026-12-07, in der Umsetzungs-Session gestellt und beantwortet):** Ausweitung
+   auf alle CHAR-Tasten bei ausgeschaltetem Seitenwechsel-Wisch - **Nein, nur Punkt/Komma** (die
+   Empfehlung des Plans gefolgt, bewusst nicht gebaut, hier dokumentiert).
+6. **Tip (§2.5):** Id `ALT_SWIPE` (der Plan nannte `ALT_SWIPE` als Beispiel), armiert beim ersten
+   Wisch-Öffnen (beide Öffnungsstellen zählen - dieselbe Geste öffnet dasselbe Popup), Arming beim
+   ÖFFNEN, nie beim Commit (der Popup-Moment gehört dem Finger, der Takeover kommt mit dem nächsten
+   ordentlichen Refresh - D-619-Form); in der Emoji-Suche gecaptured wie die anderen Listener.
+   String in allen 32 Locale-Ordnern via `scratchpad/d632_strings.py` (byteweise CRLF-erhaltend,
+   D-559/D-619-Präzedenz). Der Kanal (`feature-tips.md`) deckt Store-Flag, Budget, Takeover,
+   Reset-Button und Backup-Ausschluss automatisch - der Name-only-Verweis nach der Plan-README-Regel.
+
+## 6. Geräte-Checkliste (die Abnahme fährt der Nutzer)
+
+- **Popup sofort:** auf der Buchstabenseite über `.` oder `,` wischen (kein Halten!) - das Popup
+  öffnet sich während des Wischs, ohne Long-Press-Wartezeit.
+- **Auswahl ohne Wartezeit:** in der geöffneten Reihe auf `!`/`?` (bzw. `/` `:` `;` `_` `-` beim
+  Komma) ziehen und loslassen - das Zeichen committet sofort; die D-614-Totzone wirkt weiter
+  (leichtes Zittern wechselt die Zelle nicht).
+- **Seitenwechsel unverändert:** horizontaler Wisch über einen Buchstaben (z. B. `a`) wechselt wie
+  bisher die Seite; Wisch auf Space bleibt Sprachwechsel; runterwischt blendet weiter aus.
+- **D-614-Hysterese:** im geöffneten Punkt-Popup bleibt die eigene Grundtaste (`.`) vorselektiert,
+  bis der Finger eine Zelle deutlich erreicht hat; zurück geht leichter als vorwärts.
+- **Tip einmalig:** beim ersten Wisch-Öffnen erscheint der ✨-Chip in der Vorschlagsleiste, danach nie
+  wieder (Reset auf der Feature-Übersichtsseite zeigt ihn erneut, falls gewünscht).
+- Falls etwas nicht wie beschrieben wirkt: das Log (Einstellungen → Diagnose) zeigt die
+  altSwipeOpen-/altSwipeCommit-/swipeGate-Zeilen - Ausschnitt mitschicken, dann entscheidet der Befund.

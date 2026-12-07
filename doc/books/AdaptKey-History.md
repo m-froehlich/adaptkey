@@ -29573,4 +29573,54 @@ regression's fix felt on device), slide-off keeps deleting, right stays dead. Th
 basis and plan `backspace-word-delete-swipe.md` moves to done/.
 
 
+## §631 - D-632: the period/comma keys open their alt popup instantly - the per-key swipe bypasses the page switch on exactly these two keys, with its own first-use tip (implementation round, device acceptance pending)
+
+The user's request (2026-12-07, Reihenfolge-Chip 3 of the eleven-task batch): "Auf dem Punkt und dem Komma
+auf der Hauptseite wäre es gut, wenn es ein Swipe ohne weitere Verzögerung das Alt-Popup aufrufen würde,
+also unter Umgehung/Ignorierung der Swipe-Geste für den Page Wechsel." (plan `period-comma-alt-swipe.md`)
+- the letters surface's period key (`! . ?`, D-51 order) and comma key (`/ - , : ; _`, D-499) are today
+pure long-press popups, and their horizontal swipes fall through the D-19 page rule at the three-key-width
+field distance: both facts conter the wanted instant popup. The Befund's line numbers were re-located
+against the code before touching anything and all confirmed.
+
+The implementation, two code commits. (1) 90e96f95, the gesture: KeyGesture.resolve gains the char
+parameter (period/comma are KeyCode.CHAR - the category alone cannot tell them apart) and the
+OPEN_ALT_POPUP rule, ranked BEHIND the G-03 DOWN check (the downward dismissal is the global escape hatch
+and stays global - the plan's ranking sentence names the UP rule and the D-19 rule only) and AHEAD of the
+§48 UP rule (an upward swipe on `.` beats the extra row, the plan's own test pin) and the D-19 rule;
+URL/email mode and every non-letters surface stay untouched via the shared KeyGesture.isAltPopupSwipeKey
+predicate (their period keys carry the TLD popups with their own mechanics, the D-143/D-158 shape), and a
+NONE direction carries no action like everywhere else. The view consumes the OPEN_ALT_POPUP verdict itself
+- the popup is view mechanics, so the action never reaches the service's swipe dispatch (its arm is a
+defensive false keeping the exhaustive when honest). A stroke that clears the per-key distance mid-move
+opens the popup right there: the long-press arm dies first, the popup opens through the exact long-press
+path (same openPopup placement, D-44 centring, D-451 popup-open haptic), the ongoing touch continues as
+the popup's own selection drag with the D-614 hysteresis, and the release commits the reached cell; the
+fast-flick case whose MOVE events never crossed the line mid-stroke is completed at the release (open,
+select at the release point, commit - what the same gesture would have done a touch slower). The D-380
+smear question (plan §2.3) is decided as the plan recommends, like Space: the period/comma swipes are
+deliberate, so motion alone (leaving the key or beyond the slop) cancels their long-press arm - a still
+hold still opens the popup the ordinary long-press way, and the smear-hold protection would fight exactly
+the swipe intent. The threshold: the D-631 44 dp class is generalized into the shared per-key class
+(wordDeleteSwipeThresholdPx renamed to perKeySwipeThresholdPx - the Chip-2 class reused, no second parallel
+44 dp constant) and SwipeThreshold.requiredTravelPx gains char/surface/urlMode/emailMode so policy and
+threshold can never disagree about which keys the feature covers. (2) d2bf1881, the tip: the ALT_SWIPE
+FeatureTipId armed at the first swipe-opened popup (the view's OnAltSwipeListener seam fired from both
+swipe-open sites, armed at the OPENING never at the commit - the D-619 shape), the channel covering store
+flag, backup exclusion, resetAll and budget automatically, and the one chip string in all 32 locale files
+via scratchpad/d632_strings.py (byte-level, CRLF preserved).
+
+§2.4, the one user call, was asked in the session and answered: no generalization to all letter keys when
+the page swipe is switched off - only period/comma (the plan's own recommendation followed, deliberately
+not built). Tests: KeyGestureTest +2 (all popup directions incl. the up-swipe-beats-settings-row pin, DOWN
+stays dismissal, NONE stays dead, other letter keys/URL/email/symbols unchanged) and SwipeThresholdTest +3
+(the per-key class for both keys in every popup direction, width-independent; DOWN keeps the field
+distance; the gating pins), FeatureTipsTest +2 (the new tip arms exactly once; every id derives a unique
+KEY_PREFIX store key - the structural pin behind resetAll covering it), UiLocaleConsistencyTest green.
+Full suite green on both variants (2,155 each, 0 failures; +7 over the 1.4.29 state). The device checklist
+lives in the plan's §6; the round's concluding bump rides the next commit (rules/version-bump.md: one bump,
+own commit, after green, before the build). Push rides the user's own git push.
+
+
+
 
