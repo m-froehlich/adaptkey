@@ -1,6 +1,12 @@
 # AdaptKey — Plan: Backspace-Wortlösch-Wisch (G-02) wirkt nicht — analysieren und beheben
 
-**Status: IMPLEMENTIERT (2026-12-07, Chip 2 umgesetzt, 1.4.29/665) — Geräte-Abnahme durch den Nutzer ausstehend; bleibt bis zur Bestätigung hier (das chip-casing-Muster), dann Verschiebung nach done/.**
+**Status: ABGESCHLOSSEN — Umsetzung + Geräteabnahme abgeschlossen (2026-12-07): die Runde 1.4.29/665 vom
+Nutzer auf dem Gerät bestätigt — "Das funktioniert ganz wunderbar. Das können wir abschließen."; Code +
+Tests grün (2.148 je Variante, +6 Pins). Reihenfolge-Chip 2 von 10 des Batch vom 2026-12-07. Befund am
+2026-12-07 gegen den Code re-verifiziert (das §1-Addendum): der Schwellen-Killer bestätigt, der
+Repeat-Verdacht überholt — die Release-Suppression war seit v1.0.93 strukturell tot (jedes Hold-Release
+feuerte ein Extra-Einzellöschen) und wurde über `backspaceHoldFired` restauriert; D-340/D-380 bleiben
+wörtlich.**
 
 Origin: Nutzer-Anfrage (2026-12-07): "Es gibt bereits eine Funktion, dass Swipe left auf Backspace das ganze
 letzte Wort löschen soll. Das funktioniert nicht. Wir müssen das analysieren und beheben."

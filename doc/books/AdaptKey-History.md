@@ -29566,5 +29566,11 @@ Full suite green per commit (2,148 per variant, 0 failures; +6 over the 1.4.28 s
 rides the user's cycle on 1.4.29/665 - the instrumentation ships in the same build, so the acceptance log
 doubles as the diagnosis confirmation the plan's §2.1 asked for. Push rides the user's own git push.
 
+Device confirmation addendum (2026-12-07, the user's cycle on 1.4.29/665): "Das funktioniert ganz
+wunderbar. Das können wir abschließen." - the word-delete swipe fires as designed (slow deliberate drag
+and fast swipe alike), the hold keeps accelerating and releases without the extra delete (the v1.0.93
+regression's fix felt on device), slide-off keeps deleting, right stays dead. The round closes on that
+basis and plan `backspace-word-delete-swipe.md` moves to done/.
+
 
 
