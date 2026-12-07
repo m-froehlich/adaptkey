@@ -29621,6 +29621,13 @@ Full suite green on both variants (2,155 each, 0 failures; +7 over the 1.4.29 st
 lives in the plan's §6; the round's concluding bump rides the next commit (rules/version-bump.md: one bump,
 own commit, after green, before the build). Push rides the user's own git push.
 
+Device confirmation addendum (2026-12-07, the user's cycle on 1.4.30/666): "Super gut. Funktioniert genau
+so wie es soll." - all five checks of the plan's §6 checklist confirmed on device: the swipe across period
+and comma opens the alt popup immediately (no long-press wait), the selection (`!`/`?` and the comma row's
+`/` `:` `;` `_` `-`) commits without waiting, the page switch on every other key stays untouched, the
+D-614 hysteresis is felt, and the ALT_SWIPE tip appears exactly once. The round closes on that basis and
+plan `period-comma-alt-swipe.md` moves to done/.
+
 
 
 

@@ -1,10 +1,10 @@
 # AdaptKey — Plan: Punkt/Komma — Alt-Popup ohne Verzögerung per Wisch
 
-**Status: IMPLEMENTIERT (2026-12-07), Geräte-Abnahme ausstehend — der Plan BLEIBT in `doc/plan/`, bis der
-Nutzer die Geräterunde bestätigt (das chip-casing/backspace-Präzedenz), dann `git mv` nach `done/` mit dem
-ABGESCHLOSSEN-Header. Reihenfolge-Chip 3 von 11 des Batch vom 2026-12-07. Umsetzung in zwei Code-Commits
-(90e96f95 Geste + Schwelle, d2bf1881 Tip + Strings) + Docs + Abschluss-Bump; Code + Tests grün (2.155 je
-Variante, +7 Pins gegenüber dem 1.4.29-Stand). Die Umsetzungs-Entscheidungen stehen in §5, der
+**Status: ABGESCHLOSSEN — Umsetzung + Geräteabnahme abgeschlossen (2026-12-07): die Runde 1.4.30/666 vom
+Nutzer auf dem Gerät bestätigt — "Super gut. Funktioniert genau so wie es soll."; Code + Tests grün
+(2.155 je Variante, +7 Pins gegenüber dem 1.4.29-Stand). Reihenfolge-Chip 3 von 11 des Batch vom
+2026-12-07. Umsetzung in zwei Code-Commits (90e96f95 Geste + Schwelle, d2bf1881 Tip + Strings) + Docs +
+Abschluss-Bump 1.4.29 -> 1.4.30 (665 -> 666). Die Umsetzungs-Entscheidungen stehen in §5, die
 Geräte-Checkliste in §6.**
 
 Origin: Nutzer-Anfrage (2026-12-07): "Auf dem Punkt und dem Komma auf der Hauptseite wäre es gut, wenn es ein
