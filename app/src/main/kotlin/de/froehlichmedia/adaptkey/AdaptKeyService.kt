@@ -5125,6 +5125,13 @@ class AdaptKeyService : InputMethodService() {
             }
             
             GestureAction.NONE -> false
+            
+            // D-632: the letters surface's period/comma instant alt-popup swipe never reaches here -
+            // the view consumes the OPEN_ALT_POPUP verdict itself (the popup is view mechanics: it opens
+            // mid-stroke, the same touch's release commits through the D-614 hysteresis, and the
+            // fast-flick release commit runs inside the view's own resolveSwipe), so this arm exists to
+            // keep the exhaustive when honest rather than as a live path.
+            GestureAction.OPEN_ALT_POPUP -> false
         }
     }
     

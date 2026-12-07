@@ -32,6 +32,8 @@ import kotlin.math.abs
 import java.util.Locale
 import de.froehlichmedia.adaptkey.R
 import de.froehlichmedia.adaptkey.diagnostics.DiagnosticLog
+import de.froehlichmedia.adaptkey.gesture.GestureAction
+import de.froehlichmedia.adaptkey.gesture.KeyGesture
 import de.froehlichmedia.adaptkey.gesture.OverlapRescuePolicy
 import de.froehlichmedia.adaptkey.gesture.SwipeDirection
 import de.froehlichmedia.adaptkey.gesture.SwipeGesture
@@ -164,6 +166,18 @@ class AdaptKeyboardView @JvmOverloads constructor(
     }
     
     /**
+     * D-632: invoked when a swipe opened a period/comma alt popup - the instant-popup gesture's own
+     * event, the feature tip's trigger site (the service arms its first-use announcement here). Fired
+     * from both of the view's swipe-open sites (the mid-stroke open and the fast-flick release commit):
+     * both ARE the swipe opening the popup. Nulled while emoji search captures the keyboard, like the
+     * other listeners.
+     */
+    fun interface OnAltSwipeListener {
+        
+        fun onAltSwipePopupOpened()
+    }
+    
+    /**
      * D-516/G-09: callbacks for the glide-typing stroke lifecycle. The view owns the touch stream,
      * the claim classification ([GlideGestureController]) and the trail drawing; the listener (the
      * service) owns recognition and every composing/commit side. [onGlideReleased] carries the
@@ -250,6 +264,9 @@ class AdaptKeyboardView @JvmOverloads constructor(
 
     /** D-595: the space-bar update marker's navigation shortcut (see [OnSpaceUpdateNavigateListener]). */
     var onSpaceUpdateNavigateListener: OnSpaceUpdateNavigateListener? = null
+
+    /** D-632: the swipe-opened period/comma popup event (see [OnAltSwipeListener]). */
+    var onAltSwipeListener: OnAltSwipeListener? = null
 
     /** D-516/G-09: the glide-typing stroke lifecycle; null while the feature or the field forbids it. */
     var onGlideListener: OnGlideListener? = null
@@ -987,15 +1004,19 @@ class AdaptKeyboardView @JvmOverloads constructor(
     // D-20 / D-35: field gestures (dismiss-down, surface swipe, word-delete) need a clearly larger travel
     // so a faint motion no longer triggers them; the space-bar language swipe (G-01) stays smaller,
     // proportional to the narrow space bar, but still deliberate.
-    // D-631: the word-delete swipe (G-02, swipe left on backspace) is the one field gesture that leaves
-    // that larger world - measured at the three-key-width field distance it was device-unreachable (the
-    // finger would have to cross roughly a third of the keyboard), so it moves into the same 44 dp world
-    // as the space class's base, beside which the constant lives. The touch-slop and D-380 smear
-    // tolerances are untouched: a sub-distance drift still classifies as nothing, so a smeared
-    // backspace tap never becomes a word deleter.
+    // D-631/D-632: the per-key swipes (the word-delete swipe, G-02, and the period/comma instant
+    // alt-popup swipe) are the field gestures that leave that larger world - measured at the
+    // three-key-width field distance the word delete was device-unreachable (the finger would have to
+    // cross roughly a third of the keyboard) and the alt-popup swipe would be far too slow for a
+    // feature whose whole point is "ohne Verzögerung" - so both live in the same 44 dp world as the
+    // space class's base, beside which the constant lives, and the pure SwipeThreshold shares
+    // KeyGesture.isAltPopupSwipeKey so policy and threshold can never disagree about its keys. The
+    // touch-slop and D-380 smear tolerances are untouched: a sub-distance drift still classifies as
+    // nothing, so a smeared backspace tap never becomes a word deleter and a smeared period tap never
+    // becomes a popup open.
     private val fieldSwipeThresholdPx = dp(110f)
     private val spaceSwipeThresholdPx = dp(44f)
-    private val wordDeleteSwipeThresholdPx = dp(44f)
+    private val perKeySwipeThresholdPx = dp(44f)
     
     // D-05: lazily resolved so SoundPool is only built when the sound feedback is actually used. D-05/D-06
     // (§14 fix): the toggles must be authoritative, so the feedback bypasses the system "touch sounds" /
@@ -1834,6 +1855,22 @@ class AdaptKeyboardView @JvmOverloads constructor(
                 // every sub-distance slide-off keeps deleting until the lift.
                 if (pressedKey != null) {
                     val heldKey = pressedKey!!
+                    // D-632: on the letters surface's period/comma keys a swipe that has cleared the
+                    // per-key distance IS the popup request - it opens right here, mid-stroke, instead of
+                    // waiting for the long-press timeout: the pending long-press arm dies, the popup
+                    // opens through the exact long-press path, and the ongoing touch continues as the
+                    // popup's own selection drag (the MOVE branch at the top of this action picks it up);
+                    // the release commits the reached cell. A downward stroke is no popup request - G-03's
+                    // dismissal owns it (KeyGesture resolves DOWN to DISMISS_KEYBOARD and the release
+                    // dispatch forwards it to the service as before), so only left/right/up open here.
+                    if (KeyGesture.isAltPopupSwipeKey(heldKey.code, heldKey.char, surface, urlMode, emailMode)) {
+                        val altDirection = swipeDirectionIfFarEnough(heldKey, x - downX, y - downY)
+                        if (altDirection != null && altDirection != SwipeDirection.DOWN) {
+                            cancelPendingLongPress()
+                            openAltSwipePopup(heldKey)
+                            return true
+                        }
+                    }
                     // D-508: the D-380 smear protection deliberately does not apply to the space bar -
                     // its purpose (a smeared hold still opens a letter key's popup) has no meaning on a
                     // key with no long-press popup, whose width lets a real gesture travel its whole
@@ -1843,7 +1880,16 @@ class AdaptKeyboardView @JvmOverloads constructor(
                     // already uses, making "a moving finger is no hold intent" uniform. A deliberate
                     // cursor gesture is unaffected: hold still to the haptic, then drag (sub-slop
                     // wobble during the hold keeps arming).
-                    val cancelLongPress = if (heldKey.code == KeyCode.SPACE) {
+                    // D-632 (plan §2.3, the plan's own recommendation adopted): the period/comma keys join
+                    // the space side of this gate - their swipes are deliberate, so "a moving finger is no
+                    // hold intent" holds for them too: motion (leaving the key or beyond the slop)
+                    // cancels their long-press arm, a still hold still opens the popup the ordinary
+                    // long-press way, and a stroke that goes the distance has opened the popup above
+                    // already. The D-380 smear-hold protection (a smeared hold still opens a letter key's
+                    // popup) would fight exactly that intent.
+                    val cancelLongPress = if (heldKey.code == KeyCode.SPACE ||
+                        KeyGesture.isAltPopupSwipeKey(heldKey.code, heldKey.char, surface, urlMode, emailMode)
+                    ) {
                         movedOutsideKey(x, y) || movedBeyondSlop(x, y)
                     } else if (glideEligible(heldKey)) {
                         // D-516/G-09 conflict matrix (plan §4.1, D-380 row): while glide is on, a
@@ -3266,11 +3312,12 @@ class AdaptKeyboardView @JvmOverloads constructor(
      * required distance - the direction is first detected with the small threshold, then the dominant-axis
      * travel must clear the threshold that applies to that specific gesture: the small
      * [spaceSwipeThresholdPx] (D-57: +15%) for the space-bar language swipe (G-01), the same 44 dp world
-     * for the word-delete swipe (G-02 on backspace, D-631 - the one field gesture that never scales with
-     * the keyboard width), a three-key-width distance (D-46; D-57: -15%) for the horizontal page swipe,
-     * and the plain three-key-width field distance for the vertical field gestures (dismiss-down,
-     * up-to-symbols). The per-gesture selection itself lives in the pure [SwipeThreshold] (unit-pinned);
-     * this function only feeds it the measured geometry and applies the verdict.
+     * for the per-key swipes (the word-delete swipe on backspace, G-02/D-631 - the one field gesture that
+     * never scales with the keyboard width - and D-632's instant alt-popup swipe on the period/comma keys),
+     * a three-key-width distance (D-46; D-57: -15%) for the horizontal page swipe, and the plain
+     * three-key-width field distance for the vertical field gestures (dismiss-down, up-to-settings). The
+     * per-gesture selection itself lives in the pure [SwipeThreshold] (unit-pinned); this function only
+     * feeds it the measured geometry and applies the verdict.
      * 
      * D-380: shared between [resolveSwipe]'s own release-time dispatch and the ACTION_MOVE handler's own
      * long-press-cancel gate - a smear that has left the pressed key's bounds but not yet reached here
@@ -3299,17 +3346,22 @@ class AdaptKeyboardView @JvmOverloads constructor(
         }
         val horizontal = direction == SwipeDirection.LEFT || direction == SwipeDirection.RIGHT
         val travel = if (horizontal) abs(dx) else abs(dy)
-        // D-46/D-57/D-508/D-631: the per-gesture selection (including the D-46 key-width fallback and
-        // both D-508 percentage scales) is the pure SwipeThreshold's own pinned logic.
+        // D-46/D-57/D-508/D-631/D-632: the per-gesture selection (including the D-46 key-width fallback,
+        // both D-508 percentage scales and the D-632 surface/mode gating) is the pure SwipeThreshold's
+        // own pinned logic.
         val required = SwipeThreshold.requiredTravelPx(
             keyCode = key.code,
             direction = direction,
             keyboardWidthPx = width,
             fieldSwipeThresholdPx = fieldSwipeThresholdPx,
             spaceSwipeThresholdPx = spaceSwipeThresholdPx,
-            wordDeleteSwipeThresholdPx = wordDeleteSwipeThresholdPx,
+            perKeySwipeThresholdPx = perKeySwipeThresholdPx,
             fieldSwipeScaleFactor = fieldSwipeScaleFactor,
-            spaceSwipeScaleFactor = spaceSwipeScaleFactor
+            spaceSwipeScaleFactor = spaceSwipeScaleFactor,
+            char = key.char,
+            surface = surface,
+            urlMode = urlMode,
+            emailMode = emailMode
         )
         val cleared = travel >= required
         if (verbose) {
@@ -3331,6 +3383,18 @@ class AdaptKeyboardView @JvmOverloads constructor(
      */
     private fun resolveSwipe(key: Key, dx: Float, dy: Float): Boolean {
         val direction = swipeDirectionIfFarEnough(key, dx, dy, verbose = true) ?: return false
+        // D-632: the fast-flick completion. A stroke whose MOVE events never cleared the per-key
+        // distance mid-stroke reaches its release with the displacement over the line - the popup opens
+        // here at the release, selects the cell the release point reached (the same D-614 rules as any
+        // popup move) and commits it, exactly what the same gesture would have done had the finger been
+        // a touch slower: the popup mechanics are the view's own, so the view consumes the verdict
+        // KeyGesture.resolve() reports and the action never reaches the service's swipe dispatch.
+        if (KeyGesture.resolve(key.code, direction, surface, urlMode, emailMode, key.char) ==
+            GestureAction.OPEN_ALT_POPUP
+        ) {
+            commitAltSwipeAtRelease(key, downX + dx)
+            return true
+        }
         // D-516/G-09 conflict matrix (plan §4.1): while glide is on, a letters-surface letter-key
         // stroke can never be a page swipe - it is either a glide (which never reaches this method,
         // its release commits instead) or falls back to a plain tap, exactly like the D-19
@@ -3351,6 +3415,43 @@ class AdaptKeyboardView @JvmOverloads constructor(
             }
         }
         return onSwipeListener?.onSwipe(key, direction) == true
+    }
+    
+    /**
+     * D-632: opens [key]'s alt popup on a swipe - the exact long-press open path (same [openPopup]
+     * placement, D-44 centring and D-451 popup-open haptic included), just triggered by the stroke
+     * crossing the per-key distance instead of by the hold timeout. Reported to
+     * [onAltSwipeListener] so the service can arm its first-use feature tip (D-632's ALT_SWIPE).
+     *
+     * @return whether the popup actually opened (the two period/comma keys always carry alternatives;
+     *         the guard keeps a key without any from opening an empty popup)
+     */
+    private fun openAltSwipePopup(key: Key): Boolean {
+        val alternatives = popupAlternativesFor(key)
+        if (alternatives.isEmpty()) {
+            return false
+        }
+        playPopupOpenHaptic()
+        logTouch("altSwipeOpen: key=${key.id}")
+        openPopup(key, alternatives)
+        onAltSwipeListener?.onAltSwipePopupOpened()
+        return true
+    }
+    
+    /**
+     * D-632: the fast-flick completion of the instant alt-popup swipe - see [resolveSwipe]. Opens the
+     * popup, lets the release point select the cell it reached (the ordinary D-614 hysteresis rules)
+     * and commits through the ordinary release path, all within this one call: the finger is already
+     * up, so nothing is left waiting - the popup that opens and closes here is the same mechanics a
+     * slower stroke would have driven live.
+     */
+    private fun commitAltSwipeAtRelease(key: Key, x: Float) {
+        if (!openAltSwipePopup(key)) {
+            return
+        }
+        updatePopupSelection(x)
+        logTouch("altSwipeCommit: key=${key.id} cell=$popupSelectedIndex")
+        commitPopupSelection()
     }
     
     private fun bottomLetterBoxes(): List<KeyBox> {

@@ -143,4 +143,38 @@ class KeyGestureTest {
         // Down dismisses like from everywhere.
         assertEquals(GestureAction.DISMISS_KEYBOARD, KeyGesture.resolve(KeyCode.EMOJI, SwipeDirection.DOWN))
     }
+    
+    @Test
+    fun `D-632 a swipe on period and comma opens the alt popup instantly on the letters surface`() {
+        // Every popup direction - left, right and up - opens the popup; the plan's test list pins the
+        // up-swipe explicitly ("Aufwisch auf `.` schlägt die Settings-Reihe").
+        assertEquals(GestureAction.OPEN_ALT_POPUP, KeyGesture.resolve(KeyCode.CHAR, SwipeDirection.LEFT, char = '.'))
+        assertEquals(GestureAction.OPEN_ALT_POPUP, KeyGesture.resolve(KeyCode.CHAR, SwipeDirection.RIGHT, char = '.'))
+        assertEquals(GestureAction.OPEN_ALT_POPUP, KeyGesture.resolve(KeyCode.CHAR, SwipeDirection.UP, char = '.'))
+        assertEquals(GestureAction.OPEN_ALT_POPUP, KeyGesture.resolve(KeyCode.CHAR, SwipeDirection.LEFT, char = ','))
+        assertEquals(GestureAction.OPEN_ALT_POPUP, KeyGesture.resolve(KeyCode.CHAR, SwipeDirection.RIGHT, char = ','))
+        assertEquals(GestureAction.OPEN_ALT_POPUP, KeyGesture.resolve(KeyCode.CHAR, SwipeDirection.UP, char = ','))
+        // The downward dismissal is the global escape hatch and stays global - exactly these two keys
+        // bypass the page swipe and the settings row, never G-03.
+        assertEquals(GestureAction.DISMISS_KEYBOARD, KeyGesture.resolve(KeyCode.CHAR, SwipeDirection.DOWN, char = '.'))
+        assertEquals(GestureAction.DISMISS_KEYBOARD, KeyGesture.resolve(KeyCode.CHAR, SwipeDirection.DOWN, char = ','))
+        // An unclassified direction carries no action, like everywhere else.
+        assertEquals(GestureAction.NONE, KeyGesture.resolve(KeyCode.CHAR, SwipeDirection.NONE, char = '.'))
+    }
+    
+    @Test
+    fun `D-632 other letter keys, URL mode, email mode and non-letters surfaces keep their old swipes`() {
+        // Every other CHAR key keeps the D-19 page swipe / §48 settings row.
+        assertEquals(GestureAction.SWITCH_SURFACE_NEXT, KeyGesture.resolve(KeyCode.CHAR, SwipeDirection.LEFT, char = 'a'))
+        assertEquals(GestureAction.OPEN_SETTINGS_ROW, KeyGesture.resolve(KeyCode.CHAR, SwipeDirection.UP, char = 'a'))
+        // URL/email mode reshapes the letters surface's bottom row: their period key carries the TLD
+        // popups with its own mechanics, and the page swipe stays there - the D-143/D-158 shape.
+        assertEquals(GestureAction.SWITCH_SURFACE_NEXT, KeyGesture.resolve(KeyCode.CHAR, SwipeDirection.LEFT, urlMode = true, char = '.'))
+        assertEquals(GestureAction.OPEN_SETTINGS_ROW, KeyGesture.resolve(KeyCode.CHAR, SwipeDirection.UP, urlMode = true, char = '.'))
+        assertEquals(GestureAction.SWITCH_SURFACE_PREV, KeyGesture.resolve(KeyCode.CHAR, SwipeDirection.RIGHT, emailMode = true, char = '.'))
+        // A non-letters surface likewise (the D-19 world; the symbol pages carry no period key today,
+        // but the gate is the surface, not the layout).
+        assertEquals(GestureAction.SWITCH_SURFACE_NEXT, KeyGesture.resolve(KeyCode.CHAR, SwipeDirection.LEFT, InputSurface.SYMBOLS, char = '.'))
+        assertEquals(GestureAction.OPEN_SETTINGS_ROW, KeyGesture.resolve(KeyCode.CHAR, SwipeDirection.UP, InputSurface.SYMBOLS, char = ','))
+    }
 }

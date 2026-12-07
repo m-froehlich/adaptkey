@@ -32,5 +32,13 @@ enum class GestureAction {
     SWITCH_SURFACE_PREV,
     
     /** §48: an upward swipe anywhere on the keyboard (except the combined key, L-03) reveals the settings row. */
-    OPEN_SETTINGS_ROW
+    OPEN_SETTINGS_ROW,
+    
+    /**
+     * D-632: a swipe (left, right or up) on the letters surface's period/comma keys opens their alt
+     * popup immediately - no long-press wait. The view consumes this action itself: the popup is view
+     * mechanics (it opens mid-stroke and the same touch's release commits through the D-614 hysteresis),
+     * so [de.froehlichmedia.adaptkey.AdaptKeyService] never dispatches it.
+     */
+    OPEN_ALT_POPUP
 }
