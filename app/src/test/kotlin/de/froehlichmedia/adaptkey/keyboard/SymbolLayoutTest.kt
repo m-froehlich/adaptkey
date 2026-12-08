@@ -212,10 +212,12 @@ class SymbolLayoutTest {
         val row = SymbolLayout.rows(2, locale = Locale.US)[2]
         
         assertEquals("!\"§$%&/()=".toList(), row.map { it.char ?: it.label.first() })
-        // D-498: `/` additionally carries the backslash as its single direct-commit hint; everything else
-        // except the bracket keys and the currency key (index 3) stays plain.
+        // D-498: `/` additionally carries the backslash as its single direct-commit hint; D-634: the `!`
+        // carries `?` as its right-corner primary alt. Everything else except the bracket keys and the
+        // currency key (index 3) stays plain.
         assertTrue(row.filterIndexed { index, _ -> index != 3 }.none { key ->
-            key.char != '(' && key.char != ')' && key.char != '/' && (key.hint != null || key.alternatives.isNotEmpty())
+            key.char != '(' && key.char != ')' && key.char != '/' && key.char != '!' &&
+                (key.hint != null || key.alternatives.isNotEmpty())
         })
     }
     
@@ -225,6 +227,24 @@ class SymbolLayoutTest {
         
         assertEquals("\\", row.byChar('/').hint)
         assertTrue(row.byChar('/').alternatives.isEmpty())
+    }
+    
+    @Test
+    fun `D-634 the exclamation key gains the question mark as its right-corner primary alt`() {
+        val row = SymbolLayout.rows(2)[2]
+        val exclamationKey = row.byChar('!')
+        
+        // The key itself stays `!`; the corner and the popup carry the new `?`.
+        assertEquals('!', exclamationKey.char)
+        assertEquals("?", exclamationKey.hint)
+        assertNull(exclamationKey.leftHint)
+        assertEquals(listOf("!", "?"), exclamationKey.alternatives)
+        // The key's own `!` sits in the popup, so the value-based pre-selection keeps a straight
+        // long-press release on `!`; the single corner (no left hint) keeps the ordinary centred
+        // placement, and the key is an ordinary popup key - not the currency slot's arrangement.
+        assertFalse(exclamationKey.alternatingPopup)
+        assertFalse(HorizontalLongPressPopup.isDualCornerStraddle(exclamationKey, exclamationKey.alternatives))
+        assertTrue(KeyboardLayout.hasLongPressAction(exclamationKey))
     }
     
     @Test
