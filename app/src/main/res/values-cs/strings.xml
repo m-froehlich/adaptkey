@@ -37,7 +37,7 @@
     <string name="d89_f07_title">Trvalá řada číslic</string>
     <string name="d89_f07_desc">Číslice jsou ve vlastní řadě nad písmeny, každá se svým symbolem se Shiftem na jeden dlouhý stisk; v nastavení lze vypnout, pokud chcete.</string>
     <string name="d89_f08_title">Přejíždění mezi písmeny a symboly</string>
-    <string name="d89_f08_desc">Přejetí doleva nebo doprava kdekoli na klávesách prochází stránku s písmeny a obě stránky symbolů — není třeba hledat malou klávesu «!?#».</string>
+    <string name="d89_f08_desc">Přejetí doleva nebo doprava kdekoli na klávesách prochází stránku s písmeny a stránku symbolů — není třeba hledat malou klávesu «!?#».</string>
     <string name="d89_f09_title">Přepínání jazyka mezerníkem</string>
     <string name="d89_f09_desc">Přejetím doleva nebo doprava po mezerníku změníte jazyk, ve kterém píšete.</string>
     <string name="d89_f10_title">Přejetí pro smazání celého slova</string>
@@ -113,7 +113,7 @@
     <string name="d401_cursor_control_title">Gesto ovládání kurzoru</string>
     <string name="d401_cursor_control_summary">Dlouze stiskněte mezerník a táhnutím posouvejte kurzor; zůstaňte v klidu a přepnete na výběr textu.</string>
     <string name="d19_surface_swipe_title">Přepínání stránek klávesnice přejetím</string>
-    <string name="d19_surface_swipe_summary">Prejetím doleva nebo doprava přes klávesnici přepnete mezi stránkou písmen a stránkami symbolů. Když je vypnuto, přepínají pouze klávesy stránek (!?# / ?123 / ABC). Když je tažení prstem zapnuté, stránka písmen se přepíná pouze klávesou !?#.</string>
+    <string name="d19_surface_swipe_summary">Prejetím doleva nebo doprava přes klávesnici přepnete mezi stránkou písmen a stránkou symbolů. Když je vypnuto, přepínají pouze klávesy stránek (!?# / ABC). Když je tažení prstem zapnuté, stránka písmen se přepíná pouze klávesou !?#.</string>
     <string name="g03_swipe_down_dismiss_title">Přejetím dolů zavřít klávesnici</string>
     <string name="g03_swipe_down_dismiss_summary">Přejetí prstem dolů po klávesnici ji zavře. Když je vypnuto, zavře se jen doplňkový řádek a klávesnice zůstane otevřená.</string>
     <string name="d508_space_swipe_scale_title">Vzdálenost přejetí pro jazyk</string>
@@ -427,8 +427,8 @@
     <string name="d623_tip_glide_chip">✨ To byl glide: váš tah se stal „%1$s”.</string>
     <string name="d624_tip_tier3_chip">✨ Mini jazykový model teď hádá s vámi - více návrhů na liště.</string>
     <string name="onboarding_gestures_title">Gesta: jedno přejetí stačí</string>
-    <string name="onboarding_gestures_body">AdaptKey je plný gest - pět pro každý den:\\n• Přejeďte po klávesnici: přepínání mezi písmeny a číslicemi/symboly\\n• Přejeďte po backspace: smaže celé slovo\\n• Podržte mezerník: ovládání kurzoru a výběru\\n• Přejeďte po mezerníku: změna jazyka\\n• Přejeďte dolů: skryje klávesnici\\n\\nVíce gest a triků na stránce „Co umí AdaptKey“ (v nastavení).</string>
-    <string name="d626_tip_gesture_page_swipe">✨ Přejeďte po klávesnici - tak přepínáte mezi písmeny a číslicemi/symboly.</string>
+    <string name="onboarding_gestures_body">AdaptKey je plný gest - pět pro každý den:\\n• Přejeďte po klávesnici: přepínání mezi písmeny a symboly\\n• Přejeďte po backspace: smaže celé slovo\\n• Podržte mezerník: ovládání kurzoru a výběru\\n• Přejeďte po mezerníku: změna jazyka\\n• Přejeďte dolů: skryje klávesnici\\n\\nVíce gest a triků na stránce „Co umí AdaptKey“ (v nastavení).</string>
+    <string name="d626_tip_gesture_page_swipe">✨ Přejeďte po klávesnici - tak přepínáte mezi písmeny a symboly.</string>
     <string name="d626_tip_gesture_word_delete">✨ Přejetí po backspace smaže celé slovo - zkuste to!</string>
     <string name="d626_tip_gesture_cursor_control">✨ Podržte mezerník: kurzor a výběr se ovládají právě tak přesně.</string>
     <string name="d626_tip_gesture_language_swipe">✨ Přejetí po mezerníku změní jazyk - bez menu.</string>

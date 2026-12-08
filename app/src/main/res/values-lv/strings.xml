@@ -37,7 +37,7 @@
     <string name="d89_f07_title">Pastāvīga ciparu rinda</string>
     <string name="d89_f07_desc">Cipari atrodas savā rindā virs burtiem, katrs ar savu Shift simbolu vienas ilgas nospiešanas attālumā; ja vēlaties, iestatījumos var izslēgt.</string>
     <string name="d89_f08_title">Vilkšana starp burtiem un simboliem</string>
-    <string name="d89_f08_desc">Vilkšana pa kreisi vai pa labi jebkur uz taustiņiem pārlapo burtu lapu un abas simbolu lapas — nav jāmeklē mazais «!?#» taustiņš.</string>
+    <string name="d89_f08_desc">Vilkšana pa kreisi vai pa labi jebkur uz taustiņiem pārlapo burtu lapu un simbolu lapu — nav jāmeklē mazais «!?#» taustiņš.</string>
     <string name="d89_f09_title">Valodas maiņa ar atstarpes taustiņu</string>
     <string name="d89_f09_desc">Velciet pa kreisi vai pa labi pa atstarpes taustiņu, lai mainītu valodu, kurā rakstāt.</string>
     <string name="d89_f10_title">Vilkšana, lai dzēstu veselu vārdu</string>
@@ -113,7 +113,7 @@
     <string name="d401_cursor_control_title">Kursora vadības žests</string>
     <string name="d401_cursor_control_summary">Ilgi turiet atstarpes taustiņu, lai pārvietotu kursoru, velkot; stāviet mierīgi, lai pārslēgtos uz teksta atlasi.</string>
     <string name="d19_surface_swipe_title">Tastatūras lapu pārslēgšana ar vilkšanu</string>
-    <string name="d19_surface_swipe_summary">Velciet pa kreisi vai pa labi pāri tastatūrai, lai pārslēgtos starp burtu lapu un simbolu lapām. Ja izslēgts, pārslēdz tikai lapu taustiņi (!?# / ?123 / ABC). Kad slīdošā rakstīšana ir ieslēgta, burtu lapa mainās tikai ar taustiņu !?#.</string>
+    <string name="d19_surface_swipe_summary">Velciet pa kreisi vai pa labi pāri tastatūrai, lai pārslēgtos starp burtu lapu un simbolu lapu. Ja izslēgts, pārslēdz tikai lapu taustiņi (!?# / ABC). Kad slīdošā rakstīšana ir ieslēgta, burtu lapa mainās tikai ar taustiņu !?#.</string>
     <string name="g03_swipe_down_dismiss_title">Velciet uz leju, lai aizvērtu tastatūru</string>
     <string name="g03_swipe_down_dismiss_summary">Vilkšana uz leju pa tastatūru to aizver. Ja izslēgts, tiek aizvērta tikai papildu rinda, un tastatūra paliek atvērta.</string>
     <string name="d508_space_swipe_scale_title">Valodas parslēgšanas vilkšanas attālums</string>
@@ -427,8 +427,8 @@
     <string name="d623_tip_glide_chip">✨ Tas bija glide: jūsu vilkums kļuva par “%1$s”.</string>
     <string name="d624_tip_tier3_chip">✨ Mini valodas modelis tagad min kopā ar jums - vairāk ieteikumu joslā.</string>
     <string name="onboarding_gestures_title">Gesti: viens vilciens pietiek</string>
-    <string name="onboarding_gestures_body">AdaptKey ir pilns ar gestiem - pieci katrai dienai:\\n• Velciet pa tastatūru: pārslēgšanās starp burtiem un cipariem/simboliem\\n• Velciet pa atkāpšanas taustiņu: izdzēš visu vārdu\\n• Turiet atstarpes taustiņu: vada kursoru un iezīmēšanu\\n• Velciet pa atstarpes taustiņu: maina valodu\\n• Velciet uz leju: paslēpj tastatūru\\n\\nVairāk gestu un triku lapā „Ko prot AdaptKey” (iestatījumos).</string>
-    <string name="d626_tip_gesture_page_swipe">✨ Velciet pa tastatūru - tā pārslēdzaties starp burtiem un cipariem/simboliem.</string>
+    <string name="onboarding_gestures_body">AdaptKey ir pilns ar gestiem - pieci katrai dienai:\\n• Velciet pa tastatūru: pārslēgšanās starp burtiem un simboliem\\n• Velciet pa atkāpšanas taustiņu: izdzēš visu vārdu\\n• Turiet atstarpes taustiņu: vada kursoru un iezīmēšanu\\n• Velciet pa atstarpes taustiņu: maina valodu\\n• Velciet uz leju: paslēpj tastatūru\\n\\nVairāk gestu un triku lapā „Ko prot AdaptKey” (iestatījumos).</string>
+    <string name="d626_tip_gesture_page_swipe">✨ Velciet pa tastatūru - tā pārslēdzaties starp burtiem un simboliem.</string>
     <string name="d626_tip_gesture_word_delete">✨ Vilkošana pa atkāpšanas taustiņu izdzēš visu vārdu - pamēģiniet!</string>
     <string name="d626_tip_gesture_cursor_control">✨ Turiet atstarpes taustiņu: kursors un iezīmējums šādi precīzi vadās.</string>
     <string name="d626_tip_gesture_language_swipe">✨ Vilkošana pa atstarpes taustiņu maina valodu - bez izvēlnes.</string>

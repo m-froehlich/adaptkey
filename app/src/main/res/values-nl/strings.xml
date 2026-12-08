@@ -37,7 +37,7 @@
     <string name="d89_f07_title">Vaste cijferrij</string>
     <string name="d89_f07_desc">De cijfers staan op een eigen rij boven de letters, elk met zijn Shift-symbool één lange druk verwijderd; uit te zetten in de instellingen als je dat liever hebt.</string>
     <string name="d89_f08_title">Vegen tussen letters en symbolen</string>
-    <string name="d89_f08_desc">Een veeg naar links of rechts ergens op de toetsen bladert door de letterpagina en beide symboolpagina\'s — je hoeft niet naar de kleine «!?#»-toets te zoeken.</string>
+    <string name="d89_f08_desc">Een veeg naar links of rechts ergens op de toetsen bladert door de letterpagina en de symboolpagina — je hoeft niet naar de kleine «!?#»-toets te zoeken.</string>
     <string name="d89_f09_title">Taal wisselen met de spatiebalk</string>
     <string name="d89_f09_desc">Veeg naar links of rechts over de spatiebalk om te wisselen in welke taal je typt.</string>
     <string name="d89_f10_title">Vegen om een heel woord te wissen</string>
@@ -113,7 +113,7 @@
     <string name="d401_cursor_control_title">Gebaar voor cursorbesturing</string>
     <string name="d401_cursor_control_summary">Druk lang op de spatiebalk om de cursor door te slepen te verplaatsen; houd stil om over te schakelen naar tekstselectie.</string>
     <string name="d19_surface_swipe_title">Vegen om van toetsenbordpagina te wisselen</string>
-    <string name="d19_surface_swipe_summary">Veeg naar links of rechts over het toetsenbord om te wisselen tussen de letterpagina en de symboolpagina\'s. Indien uit, wisselen alleen de paginatoetsen (!?# / ?123 / ABC). Met glide-typen ingeschakeld wisselt de letterspagina alleen via de !?#-toets.</string>
+    <string name="d19_surface_swipe_summary">Veeg naar links of rechts over het toetsenbord om te wisselen tussen de letterpagina en de symboolpagina. Indien uit, wisselen alleen de paginatoetsen (!?# / ABC). Met glide-typen ingeschakeld wisselt de letterspagina alleen via de !?#-toets.</string>
     <string name="g03_swipe_down_dismiss_title">Omlaag vegen sluit het toetsenbord</string>
     <string name="g03_swipe_down_dismiss_summary">Omlaag vegen over het toetsenbord sluit het. Indien uit, sluit het alleen de extra rij en blijft het toetsenbord open.</string>
     <string name="d508_space_swipe_scale_title">Swipeafstand taalwissel</string>
@@ -427,8 +427,8 @@
     <string name="d623_tip_glide_chip">✨ Dat was glide: je veeg werd “%1$s”.</string>
     <string name="d624_tip_tier3_chip">✨ Het minitaalmodel gokt nu mee - meer suggesties in de balk.</string>
     <string name="onboarding_gestures_title">Gebaren: één swipe is genoeg</string>
-    <string name="onboarding_gestures_body">AdaptKey staat vol met gebaren - de vijf van elke dag:\\n• Veeg over het toetsenbord: wissel tussen letters en cijfers/symbolen\\n• Veeg op backspace: verwijder het hele woord\\n• Houd de spatiebalk ingedrukt: bedien cursor en selectie\\n• Veeg op de spatiebalk: wissel van taal\\n• Veeg naar beneden: verberg het toetsenbord\\n\\nMeer gebaren en trucjes staan op de pagina "Wat AdaptKey kan" (in de instellingen).</string>
-    <string name="d626_tip_gesture_page_swipe">✨ Veeg over het toetsenbord - zo wissel je tussen letters en cijfers/symbolen.</string>
+    <string name="onboarding_gestures_body">AdaptKey staat vol met gebaren - de vijf van elke dag:\\n• Veeg over het toetsenbord: wissel tussen letters en symbolen\\n• Veeg op backspace: verwijder het hele woord\\n• Houd de spatiebalk ingedrukt: bedien cursor en selectie\\n• Veeg op de spatiebalk: wissel van taal\\n• Veeg naar beneden: verberg het toetsenbord\\n\\nMeer gebaren en trucjes staan op de pagina "Wat AdaptKey kan" (in de instellingen).</string>
+    <string name="d626_tip_gesture_page_swipe">✨ Veeg over het toetsenbord - zo wissel je tussen letters en symbolen.</string>
     <string name="d626_tip_gesture_word_delete">✨ Veegen op backspace verwijdert het hele woord - probeer het uit!</string>
     <string name="d626_tip_gesture_cursor_control">✨ Houd de spatiebalk vast: cursor en selectie laten zich zo precies bedienen.</string>
     <string name="d626_tip_gesture_language_swipe">✨ Veegen op de spatiebalk wisselt de taal - zonder menu.</string>

@@ -37,7 +37,7 @@
     <string name="d89_f07_title">Nuolatinė skaičių eilutė</string>
     <string name="d89_f07_desc">Skaitmenys yra savo eilutėje virš raidžių, kiekvienas su savo Shift simboliu vieno ilgo paspaudimo atstumu; jei norite, nustatymuose galima išjungti.</string>
     <string name="d89_f08_title">Braukimas tarp raidžių ir simbolių</string>
-    <string name="d89_f08_desc">Braukimas kairėn ar dešinėn bet kur ant klavišų perjungia raidžių puslapį ir abu simbolių puslapius — nereikia ieškoti mažo «!?#» klavišo.</string>
+    <string name="d89_f08_desc">Braukimas kairėn ar dešinėn bet kur ant klavišų perjungia raidžių puslapį ir simbolių puslapį — nereikia ieškoti mažo «!?#» klavišo.</string>
     <string name="d89_f09_title">Kalbos keitimas tarpo klavišu</string>
     <string name="d89_f09_desc">Braukite kairėn ar dešinėn per tarpo klavišą, kad pakeistumėte kalbą, kuria rašote.</string>
     <string name="d89_f10_title">Braukimas viso žodžio ištrynimui</string>
@@ -113,7 +113,7 @@
     <string name="d401_cursor_control_title">Žymeklio valdymo gestas</string>
     <string name="d401_cursor_control_summary">Ilgai paspauskite tarpo klavišą, kad tempdami perkeltumėte žymeklį; nejudėkite, kad pereitumėte prie teksto žymėjimo.</string>
     <string name="d19_surface_swipe_title">Klaviatūros puslapių perjungimas braukiant</string>
-    <string name="d19_surface_swipe_summary">Braukite kairėn arba dešinėn per klaviatūrą, kad perjungtumėte raidžių puslapį ir simbolių puslapius. Išjungus perjungia tik puslapių klavišai (!?# / ?123 / ABC). Kai slydantis rašymas įjungtas, raidžių puslapis keičiasi tik klavišu !?#.</string>
+    <string name="d19_surface_swipe_summary">Braukite kairėn arba dešinėn per klaviatūrą, kad perjungtumėte raidžių puslapį ir simbolių puslapį. Išjungus perjungia tik puslapių klavišai (!?# / ABC). Kai slydantis rašymas įjungtas, raidžių puslapis keičiasi tik klavišu !?#.</string>
     <string name="g03_swipe_down_dismiss_title">Perbraukite žemyn, kad uždarytumėte klaviatūrą</string>
     <string name="g03_swipe_down_dismiss_summary">Perbraukus žemyn per klaviatūrą, ji užsidaro. Išjungus uždaroma tik papildoma eilutė, o klaviatūra lieka atidaryta.</string>
     <string name="d508_space_swipe_scale_title">Kalbos perjungimo brūkšnio atstumas</string>
@@ -427,8 +427,8 @@
     <string name="d623_tip_glide_chip">✨ Tai buvo glide: jūsų brūkšnys tapo „%1$s“.</string>
     <string name="d624_tip_tier3_chip">✨ Mini kalbos modelis dabar spėja kartu su jumis - daugiau pasiūlymų juostoje.</string>
     <string name="onboarding_gestures_title">Gestai: vienas brūkšnas pakanka</string>
-    <string name="onboarding_gestures_body">AdaptKey pilnas gestų - penki kiekvienai dienai:\\n• Perbraukite klaviatūra: perjungimas tarp raidžių ir skaičių/simbolių\\n• Perbraukite backspace: ištrina visą žodį\\n• Laikykite tarpo klavišą: valdo žymeklį ir žymėjimą\\n• Perbraukite tarpo klavišu: keičia kalbą\\n• Perbraukite žemyn: paslepia klaviatūrą\\n\\nDaugiau gestų ir gudrybių puslapyje „Ką moka AdaptKey“ (nustatymuose).</string>
-    <string name="d626_tip_gesture_page_swipe">✨ Perbraukite klaviatūra - taip perjungiate tarp raidžių ir skaičių/simbolių.</string>
+    <string name="onboarding_gestures_body">AdaptKey pilnas gestų - penki kiekvienai dienai:\\n• Perbraukite klaviatūra: perjungimas tarp raidžių ir simbolių\\n• Perbraukite backspace: ištrina visą žodį\\n• Laikykite tarpo klavišą: valdo žymeklį ir žymėjimą\\n• Perbraukite tarpo klavišu: keičia kalbą\\n• Perbraukite žemyn: paslepia klaviatūrą\\n\\nDaugiau gestų ir gudrybių puslapyje „Ką moka AdaptKey“ (nustatymuose).</string>
+    <string name="d626_tip_gesture_page_swipe">✨ Perbraukite klaviatūra - taip perjungiate tarp raidžių ir simbolių.</string>
     <string name="d626_tip_gesture_word_delete">✨ Perbraukimas po backspace ištrina visą žodį - išbandykite!</string>
     <string name="d626_tip_gesture_cursor_control">✨ Laikykite tarpo klavišą: žymeklis ir žymėjimas taip valdomi tiksliai.</string>
     <string name="d626_tip_gesture_language_swipe">✨ Perbraukimas po tarpo klavišu keičia kalbą - be meniu.</string>

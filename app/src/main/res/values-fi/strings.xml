@@ -37,7 +37,7 @@
     <string name="d89_f07_title">Kiinteä numerorivi</string>
     <string name="d89_f07_desc">Numerot ovat omalla rivillään kirjainten yläpuolella, kukin Shift-symbolinsa yhden pitkän painalluksen päässä; voit kytkeä sen pois asetuksista, jos haluat.</string>
     <string name="d89_f08_title">Pyyhkäisy kirjainten ja symbolien välillä</string>
-    <string name="d89_f08_desc">Vasemmalle tai oikealle pyyhkäisy mistä tahansa näppäinten kohdasta selaa kirjainsivun ja molemmat symbolisivut — pientä «!?#»-näppäintä ei tarvitse etsiä.</string>
+    <string name="d89_f08_desc">Vasemmalle tai oikealle pyyhkäisy mistä tahansa näppäinten kohdasta selaa kirjainsivun ja symbolisivun — pientä «!?#»-näppäintä ei tarvitse etsiä.</string>
     <string name="d89_f09_title">Kielen vaihto välilyöntinäppäimellä</string>
     <string name="d89_f09_desc">Pyyhkäise välilyöntinäppäimellä vasemmalle tai oikealle vaihtaaksesi kirjoituskieltä.</string>
     <string name="d89_f10_title">Pyyhkäisy koko sanan poistamiseksi</string>
@@ -113,7 +113,7 @@
     <string name="d401_cursor_control_title">Kohdistimen hallintaele</string>
     <string name="d401_cursor_control_summary">Paina välilyöntinäppäintä pitkään siirtääksesi kohdistinta vetämällä; pysy paikallaan siirtyäksesi tekstin valintaan.</string>
     <string name="d19_surface_swipe_title">Vaihda näppäimistön sivua pyyhkäisemällä</string>
-    <string name="d19_surface_swipe_summary">Pyyhkäise näppäimistön yli vasemmalle tai oikealle vaihtaaksesi kirjainsivun ja symbolisivujen välillä. Kun pois päältä, vain sivunäppäimet (!?# / ?123 / ABC) vaihtavat. Kun liukukirjoitus on käytössä, kirjainsivu vaihtuu vain !?#-näppäimellä.</string>
+    <string name="d19_surface_swipe_summary">Pyyhkäise näppäimistön yli vasemmalle tai oikealle vaihtaaksesi kirjainsivun ja symbolisivun välillä. Kun pois päältä, vain sivunäppäimet (!?# / ABC) vaihtavat. Kun liukukirjoitus on käytössä, kirjainsivu vaihtuu vain !?#-näppäimellä.</string>
     <string name="g03_swipe_down_dismiss_title">Sulje näppäimistö pyyhkäisemällä alas</string>
     <string name="g03_swipe_down_dismiss_summary">Pyyhkäisy alaspäin näppäimistön päällä sulkee sen. Kun pois päältä, se sulkee vain lisärivin ja näppäimistö pysyy auki.</string>
     <string name="d508_space_swipe_scale_title">Kielen vaihdon pyyhkäisymatka</string>
@@ -427,8 +427,8 @@
     <string name="d623_tip_glide_chip">✨ Se oli glide: pyyhkäisystäsi tuli ”%1$s”.</string>
     <string name="d624_tip_tier3_chip">✨ Minikielimalli arvaa nyt kanssasi - lisää ehdotuksia palkissa.</string>
     <string name="onboarding_gestures_title">Eleet: yksi pyyhkäisy riittää</string>
-    <string name="onboarding_gestures_body">AdaptKey on täynnä eleitä - viisi jokaiselle päivälle:\\n• Pyyhkäise näppäimistön yli: vaihto kirjainten ja lukujen/symbolien välillä\\n• Pyyhkäise askelpalauttimella: poistaa koko sanan\\n• Pidä välilyöntiä painettuna: ohjaa kohdistinta ja valintaa\\n• Pyyhkäise välilyönnillä: vaihda kieltä\\n• Pyyhkäise alaspäin: piilota näppäimistö\\n\\nLisää eleitä ja niksejä sivulla "Mitä AdaptKey osaa" (asetuksissa).</string>
-    <string name="d626_tip_gesture_page_swipe">✨ Pyyhkäise näppäimistön yli - näin vaihdat kirjainten ja lukujen/symbolien välillä.</string>
+    <string name="onboarding_gestures_body">AdaptKey on täynnä eleitä - viisi jokaiselle päivälle:\\n• Pyyhkäise näppäimistön yli: vaihto kirjainten ja symbolien välillä\\n• Pyyhkäise askelpalauttimella: poistaa koko sanan\\n• Pidä välilyöntiä painettuna: ohjaa kohdistinta ja valintaa\\n• Pyyhkäise välilyönnillä: vaihda kieltä\\n• Pyyhkäise alaspäin: piilota näppäimistö\\n\\nLisää eleitä ja niksejä sivulla "Mitä AdaptKey osaa" (asetuksissa).</string>
+    <string name="d626_tip_gesture_page_swipe">✨ Pyyhkäise näppäimistön yli - näin vaihdat kirjainten ja symbolien välillä.</string>
     <string name="d626_tip_gesture_word_delete">✨ Pyyhkäisy askelpalauttimella poistaa koko sanan - kokeile!</string>
     <string name="d626_tip_gesture_cursor_control">✨ Pidä välilyöntiä painettuna: kohdistinta ja valintaa ohjataan niin tarkasti.</string>
     <string name="d626_tip_gesture_language_swipe">✨ Pyyhkäisy välilyönnillä vaihtaa kieltä - ilman valikkoa.</string>

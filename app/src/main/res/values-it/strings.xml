@@ -37,7 +37,7 @@
     <string name="d89_f07_title">Riga dei numeri permanente</string>
     <string name="d89_f07_desc">Le cifre restano su una riga propria sopra le lettere, ciascuna con il suo simbolo maiuscolo a una pressione lunga; si può disattivare nelle impostazioni se preferisci.</string>
     <string name="d89_f08_title">Scorrere tra lettere e simboli</string>
-    <string name="d89_f08_desc">Uno scorrimento a sinistra o a destra in un punto qualsiasi dei tasti passa dalla pagina delle lettere alle due pagine dei simboli — senza cercare il piccolo tasto «!?#».</string>
+    <string name="d89_f08_desc">Uno scorrimento a sinistra o a destra in un punto qualsiasi dei tasti passa dalla pagina delle lettere alla pagina dei simboli — senza cercare il piccolo tasto «!?#».</string>
     <string name="d89_f09_title">Cambio lingua con la barra spaziatrice</string>
     <string name="d89_f09_desc">Scorri a sinistra o a destra sulla barra spaziatrice per cambiare la lingua in cui scrivi.</string>
     <string name="d89_f10_title">Scorrere per cancellare un\'intera parola</string>
@@ -113,7 +113,7 @@
     <string name="d401_cursor_control_title">Gesto di controllo del cursore</string>
     <string name="d401_cursor_control_summary">Tieni premuta la barra spaziatrice per spostare il cursore trascinando; resta fermo per passare alla selezione del testo.</string>
     <string name="d19_surface_swipe_title">Scorri per cambiare pagina della tastiera</string>
-    <string name="d19_surface_swipe_summary">Scorri a sinistra o a destra sulla tastiera per passare dalla pagina delle lettere alle pagine dei simboli. Se disattivato, cambiano solo i tasti di pagina (!?# / ?123 / ABC). Con la scrittura gestuale attiva, la pagina delle lettere cambia solo tramite il tasto !?#.</string>
+    <string name="d19_surface_swipe_summary">Scorri a sinistra o a destra sulla tastiera per passare dalla pagina delle lettere alla pagina dei simboli. Se disattivato, cambiano solo i tasti di pagina (!?# / ABC). Con la scrittura gestuale attiva, la pagina delle lettere cambia solo tramite il tasto !?#.</string>
     <string name="g03_swipe_down_dismiss_title">Scorri verso il basso per chiudere la tastiera</string>
     <string name="g03_swipe_down_dismiss_summary">Uno scorrimento verso il basso sulla tastiera la chiude. Se disattivato, chiude solo la riga aggiuntiva e la tastiera resta aperta.</string>
     <string name="d508_space_swipe_scale_title">Distanza dello scorrimento lingua</string>
@@ -427,8 +427,8 @@
     <string name="d623_tip_glide_chip">✨ Era glide: il tuo tratto è diventato «%1$s».</string>
     <string name="d624_tip_tier3_chip">✨ Il minimodello linguistico ora indovina con te - più suggerimenti nella barra.</string>
     <string name="onboarding_gestures_title">Gesti: uno swipe basta</string>
-    <string name="onboarding_gestures_body">AdaptKey è pieno di gesti - i cinque di ogni giorno:\\n• Scorri sulla tastiera: passa tra lettere e numeri/simboli\\n• Scorri su backspace: cancella la parola intera\\n• Tieni premuta la barra spaziatrice: controlla cursore e selezione\\n• Scorri sulla barra spaziatrice: cambia lingua\\n• Scorri verso il basso: nascondi la tastiera\\n\\nAltri gesti e trucchi sono nella pagina "Cosa sa fare AdaptKey" (nelle impostazioni).</string>
-    <string name="d626_tip_gesture_page_swipe">✨ Scorri sulla tastiera - così passi tra lettere e numeri/simboli.</string>
+    <string name="onboarding_gestures_body">AdaptKey è pieno di gesti - i cinque di ogni giorno:\\n• Scorri sulla tastiera: passa tra lettere e simboli\\n• Scorri su backspace: cancella la parola intera\\n• Tieni premuta la barra spaziatrice: controlla cursore e selezione\\n• Scorri sulla barra spaziatrice: cambia lingua\\n• Scorri verso il basso: nascondi la tastiera\\n\\nAltri gesti e trucchi sono nella pagina "Cosa sa fare AdaptKey" (nelle impostazioni).</string>
+    <string name="d626_tip_gesture_page_swipe">✨ Scorri sulla tastiera - così passi tra lettere e simboli.</string>
     <string name="d626_tip_gesture_word_delete">✨ Scorrere su backspace cancella la parola intera - provalo!</string>
     <string name="d626_tip_gesture_cursor_control">✨ Tieni premuta la barra spaziatrice: cursore e selezione si controllano con precisione.</string>
     <string name="d626_tip_gesture_language_swipe">✨ Scorrere sulla barra spaziatrice cambia lingua - senza menu.</string>

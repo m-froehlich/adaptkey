@@ -37,7 +37,7 @@
     <string name="d89_f07_title">Rangée de chiffres permanente</string>
     <string name="d89_f07_desc">Les chiffres restent sur leur propre rangée au-dessus des lettres, chacun avec son symbole majuscule à un appui long ; désactivable dans les paramètres si vous préférez.</string>
     <string name="d89_f08_title">Glisser entre lettres et symboles</string>
-    <string name="d89_f08_desc">Un balayage vers la gauche ou la droite n\'importe où sur les touches fait défiler la page des lettres et les deux pages de symboles — inutile de chercher la petite touche « !?# ».</string>
+    <string name="d89_f08_desc">Un balayage vers la gauche ou la droite n\'importe où sur les touches fait défiler la page des lettres et la page de symboles — inutile de chercher la petite touche « !?# ».</string>
     <string name="d89_f09_title">Changement de langue par la barre d\'espace</string>
     <string name="d89_f09_desc">Balayez vers la gauche ou la droite sur la barre d\'espace pour changer la langue de saisie.</string>
     <string name="d89_f10_title">Balayer pour supprimer un mot entier</string>
@@ -113,7 +113,7 @@
     <string name="d401_cursor_control_title">Geste de contrôle du curseur</string>
     <string name="d401_cursor_control_summary">Un appui long sur la barre d\'espace déplace le curseur par glissement ; restez immobile pour passer à la sélection de texte.</string>
     <string name="d19_surface_swipe_title">Balayer pour changer de page du clavier</string>
-    <string name="d19_surface_swipe_summary">Balayez vers la gauche ou la droite sur le clavier pour passer de la page des lettres aux pages de symboles. Si désactivé, seules les touches de page (!?# / ?123 / ABC) permettent de changer. Avec la saisie gestuelle active, la page des lettres ne change que via la touche !?#.</string>
+    <string name="d19_surface_swipe_summary">Balayez vers la gauche ou la droite sur le clavier pour passer de la page des lettres à la page de symboles. Si désactivé, seules les touches de page (!?# / ABC) permettent de changer. Avec la saisie gestuelle active, la page des lettres ne change que via la touche !?#.</string>
     <string name="g03_swipe_down_dismiss_title">Balayer vers le bas pour fermer le clavier</string>
     <string name="g03_swipe_down_dismiss_summary">Un balayage vers le bas sur le clavier le ferme. Désactivé, il ferme seulement la rangée supplémentaire et le clavier reste ouvert.</string>
     <string name="d508_space_swipe_scale_title">Distance du balayage de langue</string>
@@ -427,8 +427,8 @@
     <string name="d623_tip_glide_chip">✨ C\'était le glide : votre balayage est devenu « %1$s ».</string>
     <string name="d624_tip_tier3_chip">✨ Le mini-modèle de langue devine désormais avec vous - plus de suggestions dans la barre.</string>
     <string name="onboarding_gestures_title">Gestes : un seul geste suffit</string>
-    <string name="onboarding_gestures_body">AdaptKey est plein de gestes - les cinq de chaque jour :\\n• Balayer le clavier : basculer entre lettres et chiffres/symboles\\n• Balayer sur retour arrière : supprimer tout le mot\\n• Maintenir la barre d\'espace : contrôler le curseur et la sélection\\n• Balayer sur la barre d\'espace : changer de langue\\n• Balayer vers le bas : masquer le clavier\\n\\nD\'autres gestes et astuces se trouvent sur la page « Ce qu\'AdaptKey sait faire » (dans les réglages).</string>
-    <string name="d626_tip_gesture_page_swipe">✨ Balayez le clavier - voilà comment basculer entre lettres et chiffres/symboles.</string>
+    <string name="onboarding_gestures_body">AdaptKey est plein de gestes - les cinq de chaque jour :\\n• Balayer le clavier : basculer entre lettres et symboles\\n• Balayer sur retour arrière : supprimer tout le mot\\n• Maintenir la barre d\'espace : contrôler le curseur et la sélection\\n• Balayer sur la barre d\'espace : changer de langue\\n• Balayer vers le bas : masquer le clavier\\n\\nD\'autres gestes et astuces se trouvent sur la page « Ce qu\'AdaptKey sait faire » (dans les réglages).</string>
+    <string name="d626_tip_gesture_page_swipe">✨ Balayez le clavier - voilà comment basculer entre lettres et symboles.</string>
     <string name="d626_tip_gesture_word_delete">✨ Balayer sur retour arrière supprime tout le mot - essayez !</string>
     <string name="d626_tip_gesture_cursor_control">✨ Maintenez la barre d\'espace : curseur et sélection se contrôlent précisément ainsi.</string>
     <string name="d626_tip_gesture_language_swipe">✨ Balayer sur la barre d\'espace change la langue - sans menu.</string>

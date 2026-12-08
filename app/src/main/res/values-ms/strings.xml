@@ -37,7 +37,7 @@
     <string name="d89_f07_title">Baris nombor kekal</string>
     <string name="d89_f07_desc">Digit berada pada baris tersendiri di atas huruf, masing-masing dengan simbol Shift-nya satu tekan lama jauhnya; boleh dimatikan dalam tetapan jika anda suka.</string>
     <string name="d89_f08_title">Leret antara huruf dan simbol</string>
-    <string name="d89_f08_desc">Leretan ke kiri atau kanan di mana-mana pada kekunci beralih antara halaman huruf dan kedua-dua halaman simbol — tidak perlu mencari kekunci kecil «!?#».</string>
+    <string name="d89_f08_desc">Leretan ke kiri atau kanan di mana-mana pada kekunci beralih antara halaman huruf dan halaman simbol — tidak perlu mencari kekunci kecil «!?#».</string>
     <string name="d89_f09_title">Pertukaran bahasa dengan bar ruang</string>
     <string name="d89_f09_desc">Leret ke kiri atau kanan pada bar ruang untuk menukar bahasa yang anda taip.</string>
     <string name="d89_f10_title">Leret untuk memadam satu perkataan penuh</string>
@@ -113,7 +113,7 @@
     <string name="d401_cursor_control_title">Gerak isyarat kawalan kursor</string>
     <string name="d401_cursor_control_summary">Tekan lama bar ruang untuk menggerakkan kursor dengan menyeret; diam sebentar untuk beralih kepada pemilihan teks.</string>
     <string name="d19_surface_swipe_title">Leret untuk menukar halaman papan kekunci</string>
-    <string name="d19_surface_swipe_summary">Leret ke kiri atau kanan pada papan kekunci untuk bertukar antara halaman huruf dan halaman simbol. Apabila dimatikan, hanya kekunci halaman (!?# / ?123 / ABC) yang menukar. Semasa taipan luncur aktif, halaman huruf hanya bertukar melalui kekunci !?#.</string>
+    <string name="d19_surface_swipe_summary">Leret ke kiri atau kanan pada papan kekunci untuk bertukar antara halaman huruf dan halaman simbol. Apabila dimatikan, hanya kekunci halaman (!?# / ABC) yang menukar. Semasa taipan luncur aktif, halaman huruf hanya bertukar melalui kekunci !?#.</string>
     <string name="g03_swipe_down_dismiss_title">Leret ke bawah untuk menutup papan kekunci</string>
     <string name="g03_swipe_down_dismiss_summary">Leretan ke bawah pada papan kekunci menutupnya. Jika dimatikan, ia hanya menutup baris tambahan dan papan kekunci kekal terbuka.</string>
     <string name="d508_space_swipe_scale_title">Jarak leret bahasa</string>
@@ -427,8 +427,8 @@
     <string name="d623_tip_glide_chip">✨ Itu ialah glide: leretan anda menjadi “%1$s”.</string>
     <string name="d624_tip_tier3_chip">✨ Model bahasa mini kini meneka bersama anda - lebih banyak cadangan dalam bar.</string>
     <string name="onboarding_gestures_title">Gesti: satu leretan sahaja cukup</string>
-    <string name="onboarding_gestures_body">AdaptKey penuh dengan gesti - lima untuk setiap hari:\\n• Leret di papan kekunci: bertukar antara huruf dan nombor/simbol\\n• Leret di backspace: memadam keseluruhan perkataan\\n• Tekan dan tahan bar ruang: kawal kursor dan pilihan\\n• Leret di bar ruang: tukar bahasa\\n• Leret ke bawah: sembunyikan papan kekunci\\n\\nLebih banyak gesti dan tip di halaman "Apa yang AdaptKey boleh lakukan" (dalam tetapan).</string>
-    <string name="d626_tip_gesture_page_swipe">✨ Leret di papan kekunci - begitulah anda bertukar antara huruf dan nombor/simbol.</string>
+    <string name="onboarding_gestures_body">AdaptKey penuh dengan gesti - lima untuk setiap hari:\\n• Leret di papan kekunci: bertukar antara huruf dan simbol\\n• Leret di backspace: memadam keseluruhan perkataan\\n• Tekan dan tahan bar ruang: kawal kursor dan pilihan\\n• Leret di bar ruang: tukar bahasa\\n• Leret ke bawah: sembunyikan papan kekunci\\n\\nLebih banyak gesti dan tip di halaman "Apa yang AdaptKey boleh lakukan" (dalam tetapan).</string>
+    <string name="d626_tip_gesture_page_swipe">✨ Leret di papan kekunci - begitulah anda bertukar antara huruf dan simbol.</string>
     <string name="d626_tip_gesture_word_delete">✨ Meleret di backspace memadam keseluruhan perkataan - cuba!</string>
     <string name="d626_tip_gesture_cursor_control">✨ Tekan dan tahan bar ruang: kursor dan pilihan dikawal dengan tepi begitu.</string>
     <string name="d626_tip_gesture_language_swipe">✨ Meleret di bar ruang menukar bahasa - tanpa menu.</string>

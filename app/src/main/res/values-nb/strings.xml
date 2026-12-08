@@ -37,7 +37,7 @@
     <string name="d89_f07_title">Fast tallrad</string>
     <string name="d89_f07_desc">Sifrene ligger på en egen rad over bokstavene, hver med sitt skift-symbol ett langt trykk unna; kan slås av i innstillingene hvis du foretrekker det.</string>
     <string name="d89_f08_title">Sveip mellom bokstaver og symboler</string>
-    <string name="d89_f08_desc">Et sveip til venstre eller høyre hvor som helst på tastene blar gjennom bokstavsiden og begge symbolsidene — du slipper å lete etter den lille «!?#»-tasten.</string>
+    <string name="d89_f08_desc">Et sveip til venstre eller høyre hvor som helst på tastene blar gjennom bokstavsiden og symbolsiden — du slipper å lete etter den lille «!?#»-tasten.</string>
     <string name="d89_f09_title">Språkbytte med mellomromstasten</string>
     <string name="d89_f09_desc">Sveip til venstre eller høyre på mellomromstasten for å bytte språk du skriver på.</string>
     <string name="d89_f10_title">Sveip for å slette et helt ord</string>
@@ -113,7 +113,7 @@
     <string name="d401_cursor_control_title">Bevegelse for markørstyring</string>
     <string name="d401_cursor_control_summary">Trykk lenge på mellomromstasten for å flytte markøren ved å dra; hold deg i ro for å bytte til tekstmarkering.</string>
     <string name="d19_surface_swipe_title">Sveip for å bytte tastaturside</string>
-    <string name="d19_surface_swipe_summary">Sveip til venstre eller høyre over tastaturet for å bytte mellom bokstavsiden og symbolsidene. Når av, bytter bare sidetastene (!?# / ?123 / ABC). Med glide-tasting på bytter bokstavsiden kun via !?#-tasten.</string>
+    <string name="d19_surface_swipe_summary">Sveip til venstre eller høyre over tastaturet for å bytte mellom bokstavsiden og symbolsiden. Når av, bytter bare sidetastene (!?# / ABC). Med glide-tasting på bytter bokstavsiden kun via !?#-tasten.</string>
     <string name="g03_swipe_down_dismiss_title">Sveip ned for å lukke tastaturet</string>
     <string name="g03_swipe_down_dismiss_summary">Et sveip nedover på tastaturet lukker det. Når av, lukker det bare den ekstra raden, og tastaturet forblir åpent.</string>
     <string name="d508_space_swipe_scale_title">Strykeavstand for språkskifte</string>
@@ -427,8 +427,8 @@
     <string name="d623_tip_glide_chip">✨ Det var glide: sveipet ditt ble «%1$s».</string>
     <string name="d624_tip_tier3_chip">✨ Den lille språkmodellen gjetter nå med deg - flere forslag i forslagsraden.</string>
     <string name="onboarding_gestures_title">Gesturer: ett sveip er nok</string>
-    <string name="onboarding_gestures_body">AdaptKey er fullt av gesturer - de fem til hver dag:\\n• Sveip over tastaturet: bytt mellom bokstaver og tall/symboler\\n• Sveip på slettetasten: sletter hele ordet\\n• Hold mellomromstasten: styr markør og utvalg\\n• Sveip på mellomromstasten: bytt språk\\n• Sveip nedover: skjul tastaturet\\n\\nFlere gesturer og triks på siden "Hva AdaptKey kan" (i innstillingene).</string>
-    <string name="d626_tip_gesture_page_swipe">✨ Sveip over tastaturet - slik bytter du mellom bokstaver og tall/symboler.</string>
+    <string name="onboarding_gestures_body">AdaptKey er fullt av gesturer - de fem til hver dag:\\n• Sveip over tastaturet: bytt mellom bokstaver og symboler\\n• Sveip på slettetasten: sletter hele ordet\\n• Hold mellomromstasten: styr markør og utvalg\\n• Sveip på mellomromstasten: bytt språk\\n• Sveip nedover: skjul tastaturet\\n\\nFlere gesturer og triks på siden "Hva AdaptKey kan" (i innstillingene).</string>
+    <string name="d626_tip_gesture_page_swipe">✨ Sveip over tastaturet - slik bytter du mellom bokstaver og symboler.</string>
     <string name="d626_tip_gesture_word_delete">✨ Å sveipe på slettetasten sletter hele ordet - prøv det!</string>
     <string name="d626_tip_gesture_cursor_control">✨ Hold mellomromstasten inne: markør og utvalg styres presist slik.</string>
     <string name="d626_tip_gesture_language_swipe">✨ Å sveipe på mellomromstasten bytter språk - uten meny.</string>

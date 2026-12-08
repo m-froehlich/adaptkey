@@ -37,7 +37,7 @@
     <string name="d89_f07_title">Doimiy raqamlar qatori</string>
     <string name="d89_f07_desc">Raqamlar harflar ustidagi o‘z qatorida turadi, har birining Shift belgisi bir uzoq bosish masofasida; xohlasangiz sozlamalarda o‘chirish mumkin.</string>
     <string name="d89_f08_title">Harflar va belgilar orasida surish</string>
-    <string name="d89_f08_desc">Tugmalarning istalgan joyida chapga yoki o‘ngga surish harflar sahifasi va ikkala belgilar sahifasi orasida almashtiradi — kichik «!?#» tugmasini qidirish shart emas.</string>
+    <string name="d89_f08_desc">Tugmalarning istalgan joyida chapga yoki o‘ngga surish harflar sahifasi va belgilar sahifasi orasida almashtiradi — kichik «!?#» tugmasini qidirish shart emas.</string>
     <string name="d89_f09_title">Probel tugmasi bilan til almashtirish</string>
     <string name="d89_f09_desc">Yozish tilini almashtirish uchun probel tugmasida chapga yoki o‘ngga suring.</string>
     <string name="d89_f10_title">Butun so‘zni o‘chirish uchun surish</string>
@@ -113,7 +113,7 @@
     <string name="d401_cursor_control_title">Kursorni boshqarish ishorasi</string>
     <string name="d401_cursor_control_summary">Kursorni sudrab siljitish uchun probel tugmasini uzoq bosing; matn tanlashga o‘tish uchun qimirlamay turing.</string>
     <string name="d19_surface_swipe_title">Klaviatura sahifalarini surib almashtirish</string>
-    <string name="d19_surface_swipe_summary">Harflar sahifasi va belgilar sahifalari orasida o\'tish uchun klaviatura bo\'ylab chapga yoki o\'ngga suring. O\'chirilganda faqat sahifa tugmalari (!?# / ?123 / ABC) almashtiradi. Sirishtirib yozish yoqilganda harflar sahifasi faqat !?# tugmasi orqali almashadi.</string>
+    <string name="d19_surface_swipe_summary">Harflar sahifasi va belgilar sahifasi orasida o\'tish uchun klaviatura bo\'ylab chapga yoki o\'ngga suring. O\'chirilganda faqat sahifa tugmalari (!?# / ABC) almashtiradi. Sirishtirib yozish yoqilganda harflar sahifasi faqat !?# tugmasi orqali almashadi.</string>
     <string name="g03_swipe_down_dismiss_title">Klaviaturani yopish uchun pastga suring</string>
     <string name="g03_swipe_down_dismiss_summary">Klaviatura ustida pastga surish uni yopadi. O‘chirilganda faqat qo‘shimcha qator yopiladi va klaviatura ochiq qoladi.</string>
     <string name="d508_space_swipe_scale_title">Til almashtirish siljish masofasi</string>
@@ -427,8 +427,8 @@
     <string name="d623_tip_glide_chip">✨ Bu glide edi: suringiz “%1$s” bo‘ldi.</string>
     <string name="d624_tip_tier3_chip">✨ Mini til modeli endi siz bilan birga topadi - panelda ko‘proq takliflar.</string>
     <string name="onboarding_gestures_title">Imo-ishoralar: bir surish kifaya</string>
-    <string name="onboarding_gestures_body">AdaptKey imo-ishoralarga boy - har kunning beshitasi:\\n• Klaviaturada suriing: harflar va raqamlar/belgilar o‘rtasida o‘tish\\n• Backspace da suring: butun so‘zni o‘chiradi\\n• Probeldni bosib turing: kursor va tanlovni boshqaradi\\n• Probeldsuring: tilni almashtiradi\\n• Pastga suring: klaviaturani yashiradi\\n\\nBoshqa imo-ishoralar va fokuslar "AdaptKey nimalar qila oladi" sahifasida (sozlamalarda).</string>
-    <string name="d626_tip_gesture_page_swipe">✨ Klaviaturada suring - harflar va raqamlar/belgilar o‘rtasida shunday o‘tasiz.</string>
+    <string name="onboarding_gestures_body">AdaptKey imo-ishoralarga boy - har kunning beshitasi:\\n• Klaviaturada suriing: harflar va belgilar o‘rtasida o‘tish\\n• Backspace da suring: butun so‘zni o‘chiradi\\n• Probeldni bosib turing: kursor va tanlovni boshqaradi\\n• Probeldsuring: tilni almashtiradi\\n• Pastga suring: klaviaturani yashiradi\\n\\nBoshqa imo-ishoralar va fokuslar "AdaptKey nimalar qila oladi" sahifasida (sozlamalarda).</string>
+    <string name="d626_tip_gesture_page_swipe">✨ Klaviaturada suring - harflar va belgilar o‘rtasida shunday o‘tasiz.</string>
     <string name="d626_tip_gesture_word_delete">✨ Backspace da surish butun so‘zni o‘chiradi - sinab ko‘ring!</string>
     <string name="d626_tip_gesture_cursor_control">✨ Probeldni bosib turing: kursor va tanlov shunday aniq boshqariladi.</string>
     <string name="d626_tip_gesture_language_swipe">✨ Probeldsuring tilni almashtiradi - menusiz.</string>

@@ -37,7 +37,7 @@
     <string name="d89_f07_title">Püsiv numbririda</string>
     <string name="d89_f07_desc">Numbrid on tähtede kohal omaette real, igaüks oma Shifti sümboliga ühe pika vajutuse kaugusel; soovi korral saab seadetes välja lülitada.</string>
     <string name="d89_f08_title">Pühkimine tähtede ja sümbolite vahel</string>
-    <string name="d89_f08_desc">Vasakule või paremale pühkimine klahvide mis tahes kohas käib läbi tähelehe ja mõlemad sümbolilehed — väikest «!?#» klahvi pole vaja otsida.</string>
+    <string name="d89_f08_desc">Vasakule või paremale pühkimine klahvide mis tahes kohas käib läbi tähelehe ja sümbolilehe — väikest «!?#» klahvi pole vaja otsida.</string>
     <string name="d89_f09_title">Keelevahetus tühikuklahviga</string>
     <string name="d89_f09_desc">Pühi tühikuklahvil vasakule või paremale, et vahetada kirjutamiskeelt.</string>
     <string name="d89_f10_title">Pühkimine terve sõna kustutamiseks</string>
@@ -113,7 +113,7 @@
     <string name="d401_cursor_control_title">Kursori juhtimise žest</string>
     <string name="d401_cursor_control_summary">Vajuta pikalt tühikuklahvi, et liigutada kursorit lohistades; püsi paigal, et lülituda teksti valimisele.</string>
     <string name="d19_surface_swipe_title">Klaviatuuri lehtede vahetamine pühkides</string>
-    <string name="d19_surface_swipe_summary">Pühi üle klaviatuuri vasakule või paremale, et vahetada tähtede lehe ja sümbolilehtede vahel. Kui väljas, vahetavad ainult leheklahvid (!?# / ?123 / ABC). Kui libisev kirjutamine on sees, vahetub tähtede leht ainult klahviga !?#.</string>
+    <string name="d19_surface_swipe_summary">Pühi üle klaviatuuri vasakule või paremale, et vahetada tähtede lehe ja sümbolilehe vahel. Kui väljas, vahetavad ainult leheklahvid (!?# / ABC). Kui libisev kirjutamine on sees, vahetub tähtede leht ainult klahviga !?#.</string>
     <string name="g03_swipe_down_dismiss_title">Pühi alla, et klaviatuur sulgeda</string>
     <string name="g03_swipe_down_dismiss_summary">Allapoole pühkimine klaviatuuril sulgeb selle. Kui väljas, sulgub ainult lisarida ja klaviatuur jääb avatuks.</string>
     <string name="d508_space_swipe_scale_title">Keelevahetuse pühkimiskaugus</string>
@@ -427,8 +427,8 @@
     <string name="d623_tip_glide_chip">✨ See oli glide: sinu pühkimisest sai „%1$s“.</string>
     <string name="d624_tip_tier3_chip">✨ Minikeelemudel arvab nüüd sinuga kaasa - rohkem soovitusi ribal.</string>
     <string name="onboarding_gestures_title">Gestid: üks pühkimine piisab</string>
-    <string name="onboarding_gestures_body">AdaptKey on gestidest täis - viis iga päeva jaoks:\\n• Pühkige klaviatuuril: lülitumine tähtede ja numbride/sümbolite vahel\\n• Pühkige backspace\'il: kustutab terve sõna\\n• Hoidke tühikuklahvi all: juhib kursorit ja valikut\\n• Pühkige tühikuklahvil: vahetab keelt\\n• Pühkige allapoole: peidab klaviatuuri\\n\\nRohkem geste ja trikke lehel "Mida AdaptKey oskab" (seadetes).</string>
-    <string name="d626_tip_gesture_page_swipe">✨ Pühkige klaviatuuril - nii vahetate tähtede ja numbride/sümbolite vahel.</string>
+    <string name="onboarding_gestures_body">AdaptKey on gestidest täis - viis iga päeva jaoks:\\n• Pühkige klaviatuuril: lülitumine tähtede ja sümbolite vahel\\n• Pühkige backspace\'il: kustutab terve sõna\\n• Hoidke tühikuklahvi all: juhib kursorit ja valikut\\n• Pühkige tühikuklahvil: vahetab keelt\\n• Pühkige allapoole: peidab klaviatuuri\\n\\nRohkem geste ja trikke lehel "Mida AdaptKey oskab" (seadetes).</string>
+    <string name="d626_tip_gesture_page_swipe">✨ Pühkige klaviatuuril - nii vahetate tähtede ja sümbolite vahel.</string>
     <string name="d626_tip_gesture_word_delete">✨ Pühkimine backspace\'il kustutab terve sõna - proovige!</string>
     <string name="d626_tip_gesture_cursor_control">✨ Hoidke tühikuklahvi all: kursorit ja valikut saab nii täpselt juhtida.</string>
     <string name="d626_tip_gesture_language_swipe">✨ Pühkimine tühikuklahvil vahetab keelt - ilma menüüta.</string>

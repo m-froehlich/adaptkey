@@ -56,7 +56,7 @@
     <string name="d89_f07_title">Persistent number row</string>
     <string name="d89_f07_desc">Digits stay on a row of their own above the letters, each with its shifted symbol one long-press away; switch it off in settings if you prefer.</string>
     <string name="d89_f08_title">Swipe between letters and symbols</string>
-    <string name="d89_f08_desc">A left/right swipe anywhere on the keys cycles through the letter page and both symbol pages — no need to reach for the small "!?#" key.</string>
+    <string name="d89_f08_desc">A left/right swipe anywhere on the keys cycles through the letter page and the special-characters page — no need to reach for the small "!?#" key.</string>
     <string name="d89_f09_title">Space-bar language switch</string>
     <string name="d89_f09_desc">Swipe left or right on the space bar to switch which language you\'re typing in.</string>
     <string name="d89_f10_title">Swipe to delete a whole word</string>
@@ -136,7 +136,7 @@
     <string name="d401_cursor_control_title">Cursor control gesture</string>
     <string name="d401_cursor_control_summary">Long-press the space bar to move the cursor by dragging; hold still to switch to text selection.</string>
     <string name="d19_surface_swipe_title">Swipe to switch keyboard pages</string>
-    <string name="d19_surface_swipe_summary">Swipe left or right across the keyboard to switch between the letters page and the symbol pages. When off, only the page keys (!?# / ?123 / ABC) switch. With glide typing on, the letters page switches pages only via the !?# key.</string>
+    <string name="d19_surface_swipe_summary">Swipe left or right across the keyboard to switch between the letters page and the special-characters page. When off, only the page keys (!?# / ABC) switch. With glide typing on, the letters page switches pages only via the !?# key.</string>
     <string name="g03_swipe_down_dismiss_title">Swipe down to close the keyboard</string>
     <string name="g03_swipe_down_dismiss_summary">A downward swipe on the keyboard closes it. When off, it only closes the extra row and the keyboard stays open.</string>
     <string name="d508_space_swipe_scale_title">Language swipe distance</string>
@@ -189,7 +189,7 @@
     <string name="d624_tip_tier3_chip">✨ The mini language model is now guessing along - more matches in the bar.</string>
     <!-- D-626: the five gesture tips, served one per keyboard session (D-627) for existing
          installs. Keep every locale's chip format short; the bar is one narrow line. -->
-    <string name="d626_tip_gesture_page_swipe">✨ Swipe across the keyboard - that is how you switch between letters and numbers/symbols.</string>
+    <string name="d626_tip_gesture_page_swipe">✨ Swipe across the keyboard - that is how you switch between letters and symbols.</string>
     <string name="d626_tip_gesture_word_delete">✨ Swiping on backspace deletes the whole word - give it a try!</string>
     <string name="d626_tip_gesture_cursor_control">✨ Hold the space bar: cursor and selection can be controlled precisely that way.</string>
     <string name="d626_tip_gesture_language_swipe">✨ Swiping on the space bar switches the language - no menu needed.</string>
@@ -352,7 +352,7 @@
          onboarding_welcome_body precedent). Keep every locale's line structure; the bullets and
          the reference to the overview page travel with the translation. -->
     <string name="onboarding_gestures_title">Gestures: one swipe is enough</string>
-    <string name="onboarding_gestures_body">AdaptKey is full of gestures - the five for every day:\n• Swipe across the keyboard: switch between letters and numbers/symbols\n• Swipe on backspace: delete the whole word\n• Hold the space bar: control cursor and selection\n• Swipe on the space bar: switch the language\n• Swipe down: hide the keyboard\n\nMore gestures and tricks live on the \"What AdaptKey can do\" page (Settings).</string>
+    <string name="onboarding_gestures_body">AdaptKey is full of gestures - the five for every day:\n• Swipe across the keyboard: switch between letters and symbols\n• Swipe on backspace: delete the whole word\n• Hold the space bar: control cursor and selection\n• Swipe on the space bar: switch the language\n• Swipe down: hide the keyboard\n\nMore gestures and tricks live on the \"What AdaptKey can do\" page (Settings).</string>
     <string name="onboarding_model_title">Optional mini-AI</string>
     <string name="onboarding_model_body">Optionally, a small AI (mini-LLM) can improve the suggestions when the normal model is unsure — entirely on the device. The model (~273 MB) is not included: you download it once via the browser and import it. Afterwards everything stays offline. You can skip this now and add it any time later.</string>
     <string name="onboarding_model_action">Set up model</string>

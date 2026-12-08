@@ -37,7 +37,7 @@
     <string name="d89_f07_title">Baris angka permanen</string>
     <string name="d89_f07_desc">Angka berada di baris tersendiri di atas huruf, masing-masing dengan simbol Shift-nya satu tekan lama jauhnya; dapat dimatikan di pengaturan jika Anda suka.</string>
     <string name="d89_f08_title">Geser antara huruf dan simbol</string>
-    <string name="d89_f08_desc">Geseran ke kiri atau kanan di mana saja pada tombol berpindah antara halaman huruf dan kedua halaman simbol — tidak perlu mencari tombol kecil «!?#».</string>
+    <string name="d89_f08_desc">Geseran ke kiri atau kanan di mana saja pada tombol berpindah antara halaman huruf dan halaman simbol — tidak perlu mencari tombol kecil «!?#».</string>
     <string name="d89_f09_title">Pergantian bahasa dengan bilah spasi</string>
     <string name="d89_f09_desc">Geser ke kiri atau kanan pada bilah spasi untuk mengganti bahasa yang Anda ketik.</string>
     <string name="d89_f10_title">Geser untuk menghapus satu kata utuh</string>
@@ -113,7 +113,7 @@
     <string name="d401_cursor_control_title">Gestur kontrol kursor</string>
     <string name="d401_cursor_control_summary">Tekan lama bilah spasi untuk memindahkan kursor dengan menyeret; diam sejenak untuk beralih ke pemilihan teks.</string>
     <string name="d19_surface_swipe_title">Geser untuk berganti halaman keyboard</string>
-    <string name="d19_surface_swipe_summary">Geser ke kiri atau kanan di keyboard untuk beralih antara halaman huruf dan halaman simbol. Jika nonaktif, hanya tombol halaman (!?# / ?123 / ABC) yang beralih. Saat mengetik geser aktif, halaman huruf hanya beralih melalui tombol !?#.</string>
+    <string name="d19_surface_swipe_summary">Geser ke kiri atau kanan di keyboard untuk beralih antara halaman huruf dan halaman simbol. Jika nonaktif, hanya tombol halaman (!?# / ABC) yang beralih. Saat mengetik geser aktif, halaman huruf hanya beralih melalui tombol !?#.</string>
     <string name="g03_swipe_down_dismiss_title">Geser ke bawah untuk menutup keyboard</string>
     <string name="g03_swipe_down_dismiss_summary">Geser ke bawah pada keyboard untuk menutupnya. Jika nonaktif, hanya baris tambahan yang ditutup dan keyboard tetap terbuka.</string>
     <string name="d508_space_swipe_scale_title">Jarak geser bahasa</string>
@@ -427,8 +427,8 @@
     <string name="d623_tip_glide_chip">✨ Itu adalah glide: usapan Anda menjadi “%1$s”.</string>
     <string name="d624_tip_tier3_chip">✨ Model bahasa mini sekarang menebak bersama Anda - lebih banyak saran di bilah.</string>
     <string name="onboarding_gestures_title">Gestur: satu usapan cukup</string>
-    <string name="onboarding_gestures_body">AdaptKey penuh dengan gestur - lima untuk setiap hari:\\n• Usap di papan ketik: beralih antara huruf dan angka/simbol\\n• Usap di backspace: menghapus satu kata penuh\\n• Tahan bilah spasi: mengatur kursor dan seleksi\\n• Usap di bilah spasi: mengganti bahasa\\n• Usap ke bawah: sembunyikan papan ketik\\n\\nGestur dan trik lainnya ada di halaman "Apa yang bisa AdaptKey" (di pengaturan).</string>
-    <string name="d626_tip_gesture_page_swipe">✨ Usap di papan ketik - begitulah cara beralih antara huruf dan angka/simbol.</string>
+    <string name="onboarding_gestures_body">AdaptKey penuh dengan gestur - lima untuk setiap hari:\\n• Usap di papan ketik: beralih antara huruf dan simbol\\n• Usap di backspace: menghapus satu kata penuh\\n• Tahan bilah spasi: mengatur kursor dan seleksi\\n• Usap di bilah spasi: mengganti bahasa\\n• Usap ke bawah: sembunyikan papan ketik\\n\\nGestur dan trik lainnya ada di halaman "Apa yang bisa AdaptKey" (di pengaturan).</string>
+    <string name="d626_tip_gesture_page_swipe">✨ Usap di papan ketik - begitulah cara beralih antara huruf dan simbol.</string>
     <string name="d626_tip_gesture_word_delete">✨ Mengusap di backspace menghapus satu kata penuh - coba saja!</string>
     <string name="d626_tip_gesture_cursor_control">✨ Tahan bilah spasi: kursor dan seleksi bisa diatur presisi seperti itu.</string>
     <string name="d626_tip_gesture_language_swipe">✨ Mengusap di bilah spasi mengganti bahasa - tanpa menu.</string>

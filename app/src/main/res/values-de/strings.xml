@@ -43,7 +43,7 @@
     <string name="d89_f07_title">Feste Zahlenreihe</string>
     <string name="d89_f07_desc">Ziffern stehen dauerhaft in einer eigenen Reihe über den Buchstaben, jede mit ihrem Shift-Symbol per langem Druck erreichbar; in den Einstellungen abschaltbar.</string>
     <string name="d89_f08_title">Wischen zwischen Buchstaben und Sonderzeichen</string>
-    <string name="d89_f08_desc">Ein Wisch nach links oder rechts an beliebiger Stelle auf den Tasten wechselt zwischen der Buchstabenseite und beiden Sonderzeichen-Seiten – ohne Umweg über die kleine „!?#"-Taste.</string>
+    <string name="d89_f08_desc">Ein Wisch nach links oder rechts an beliebiger Stelle auf den Tasten wechselt zwischen der Buchstabenseite und der Sonderzeichen-Seite – ohne Umweg über die kleine „!?#"-Taste.</string>
     <string name="d89_f09_title">Sprachwechsel über die Leertaste</string>
     <string name="d89_f09_desc">Wische auf der Leertaste nach links oder rechts, um die Eingabesprache zu wechseln.</string>
     <string name="d89_f10_title">Ganzes Wort per Wisch löschen</string>
@@ -123,7 +123,7 @@
     <string name="d401_cursor_control_title">Cursor-Steuerungsgeste</string>
     <string name="d401_cursor_control_summary">Langes Drücken der Leertaste bewegt per Ziehen den Cursor; kurz stillhalten wechselt zur Textauswahl.</string>
     <string name="d19_surface_swipe_title">Wischen zum Seitenwechsel</string>
-    <string name="d19_surface_swipe_summary">Nach links oder rechts über die Tastatur wischen wechselt zwischen der Buchstaben-Seite und den Symbol-Seiten. Wenn aus, wechseln nur die Seiten-Tasten (!?# / ?123 / ABC). Bei aktiver Gesteeneingabe (Glide-Typing) schaltet auf der Buchstaben-Seite nur die !?#-Taste.</string>
+    <string name="d19_surface_swipe_summary">Nach links oder rechts über die Tastatur wischen wechselt zwischen der Buchstaben-Seite und der Sonderzeichen-Seite. Wenn aus, wechseln nur die Seiten-Tasten (!?# / ABC). Bei aktiver Gesteeneingabe (Glide-Typing) schaltet auf der Buchstaben-Seite nur die !?#-Taste.</string>
     <string name="g03_swipe_down_dismiss_title">Nach unten wischen schließt die Tastatur</string>
     <string name="g03_swipe_down_dismiss_summary">Nach unten über die Tastatur wischen schließt sie. Wenn aus, schließt die Geste nur die Zusatzzeile und die Tastatur bleibt offen.</string>
     <string name="d508_space_swipe_scale_title">Sprachwechsel-Wegdistanz</string>
@@ -487,8 +487,8 @@
     <string name="d623_tip_glide_chip">✨ Das war Glide: aus deinem Wisch wurde „%1$s“.</string>
     <string name="d624_tip_tier3_chip">✨ Das Mini-Sprachmodell rät jetzt mit - mehr Treffer in der Leiste.</string>
     <string name="onboarding_gestures_title">Gesten: eine Wisch genügt</string>
-    <string name="onboarding_gestures_body">AdaptKey ist voller Gesten - die fünf für jeden Tag:\\n• Über die Tastatur wischen: zwischen Buchstaben und Zahlen/Symbolen wechseln\\n• Auf der Entfernen-Taste wischen: das ganze Wort löschen\\n• Die Leertaste halten: Cursor und Auswahl steuern\\n• Auf der Leertaste wischen: die Sprache wechseln\\n• Nach unten wischen: die Tastatur ausblenden\\n\\nMehr Gesten und Tricks stehen auf der „Was AdaptKey alles kann“-Seite (in den Einstellungen).</string>
-    <string name="d626_tip_gesture_page_swipe">✨ Wisch über die Tastatur - so wechselst du zwischen Buchstaben und Zahlen/Symbolen.</string>
+    <string name="onboarding_gestures_body">AdaptKey ist voller Gesten - die fünf für jeden Tag:\\n• Über die Tastatur wischen: zwischen Buchstaben und Symbolen wechseln\\n• Auf der Entfernen-Taste wischen: das ganze Wort löschen\\n• Die Leertaste halten: Cursor und Auswahl steuern\\n• Auf der Leertaste wischen: die Sprache wechseln\\n• Nach unten wischen: die Tastatur ausblenden\\n\\nMehr Gesten und Tricks stehen auf der „Was AdaptKey alles kann“-Seite (in den Einstellungen).</string>
+    <string name="d626_tip_gesture_page_swipe">✨ Wisch über die Tastatur - so wechselst du zwischen Buchstaben und Symbolen.</string>
     <string name="d626_tip_gesture_word_delete">✨ Auf ⌫ wischen löscht das ganze Wort - probier es aus!</string>
     <string name="d626_tip_gesture_cursor_control">✨ Leertaste halten: Cursor und Auswahl lassen sich so präzise steuern.</string>
     <string name="d626_tip_gesture_language_swipe">✨ Auf der Leertaste wischen wechselt die Sprache - ohne Menü.</string>

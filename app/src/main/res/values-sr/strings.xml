@@ -37,7 +37,7 @@
     <string name="d89_f07_title">Стални ред бројева</string>
     <string name="d89_f07_desc">Цифре су у сопственом реду изнад слова, свака са својим симболом уз Shift на један дуги притисак; може се искључити у подешавањима ако желите.</string>
     <string name="d89_f08_title">Превлачење између слова и симбола</string>
-    <string name="d89_f08_desc">Превлачење улево или удесно било где на тастерима пролази кроз страницу са словима и обе странице симбола — не треба тражити мали тастер «!?#».</string>
+    <string name="d89_f08_desc">Превлачење улево или удесно било где на тастерима пролази кроз страницу са словима и страницу симбола — не треба тражити мали тастер «!?#».</string>
     <string name="d89_f09_title">Промена језика размакницом</string>
     <string name="d89_f09_desc">Превуците улево или удесно по размакници да бисте променили језик на ком куцате.</string>
     <string name="d89_f10_title">Превлачење за брисање целе речи</string>
@@ -113,7 +113,7 @@
     <string name="d401_cursor_control_title">Гест управљања показивачем</string>
     <string name="d401_cursor_control_summary">Дуго притисните размакницу да бисте померали показивач повлачењем; останите мирни да бисте прешли на одабир текста.</string>
     <string name="d19_surface_swipe_title">Превлачење за промену страница тастатуре</string>
-    <string name="d19_surface_swipe_summary">Превуците лево или десно преко тастатуре за прелазак између стране са словима и страна симбола. Када је искључено, пребацују само тастери страница (!?# / ?123 / ABC). Кад је клизно куцање укључено, страна слова мења се само тастером !?#.</string>
+    <string name="d19_surface_swipe_summary">Превуците лево или десно преко тастатуре за прелазак између стране са словима и стране симбола. Када је искључено, пребацују само тастери страница (!?# / ABC). Кад је клизно куцање укључено, страна слова мења се само тастером !?#.</string>
     <string name="g03_swipe_down_dismiss_title">Prevuci nadole za zatvaranje tastature</string>
     <string name="g03_swipe_down_dismiss_summary">Prevlačenje nadole po tastaturi je zatvara. Kada je isključeno, zatvara se samo dodatni red, a tastatura ostaje otvorena.</string>
     <string name="d508_space_swipe_scale_title">Дужина превлачења за језик</string>
@@ -427,8 +427,8 @@
     <string name="d623_tip_glide_chip">✨ То је био глайд: ваш потез је постао «%1$s».</string>
     <string name="d624_tip_tier3_chip">✨ Мини-језички модел сада погађа с вама - више предлога у траци.</string>
     <string name="onboarding_gestures_title">Гестови: један потез је довољан</string>
-    <string name="onboarding_gestures_body">AdaptKey је пун гестова - пет за сваки дан:\\n• Превуците по тастатури: пребацивање између слова и бројева/симбола\\n• Превуците по backspace: брише целу реч\\n• Држите размак: управљање курсором и селекцијом\\n• Превуците по размаку: промена језика\\n• Превуците надоле: сакријте тастатуру\\n\\nВише гестова и трикова - на страници „Шта AdaptKey уме“ (у подешавањима).</string>
-    <string name="d626_tip_gesture_page_swipe">✨ Превуците по тастатури - тако пребацујете између слова и бројева/симбола.</string>
+    <string name="onboarding_gestures_body">AdaptKey је пун гестова - пет за сваки дан:\\n• Превуците по тастатури: пребацивање између слова и симбола\\n• Превуците по backspace: брише целу реч\\n• Држите размак: управљање курсором и селекцијом\\n• Превуците по размаку: промена језика\\n• Превуците надоле: сакријте тастатуру\\n\\nВише гестова и трикова - на страници „Шта AdaptKey уме“ (у подешавањима).</string>
+    <string name="d626_tip_gesture_page_swipe">✨ Превуците по тастатури - тако пребацујете између слова и симбола.</string>
     <string name="d626_tip_gesture_word_delete">✨ Превлачење по backspace брише целу реч - испробајте!</string>
     <string name="d626_tip_gesture_cursor_control">✨ Држите размак: курсор и селекција се тако прецизно управљају.</string>
     <string name="d626_tip_gesture_language_swipe">✨ Превлачење по размаку мења језик - без менија.</string>

@@ -37,7 +37,7 @@
     <string name="d89_f07_title">Trajni redak brojeva</string>
     <string name="d89_f07_desc">Znamenke su u vlastitom retku iznad slova, svaka sa svojim simbolom uz Shift na jedan dugi pritisak; može se isključiti u postavkama ako želite.</string>
     <string name="d89_f08_title">Povlačenje između slova i simbola</string>
-    <string name="d89_f08_desc">Povlačenje ulijevo ili udesno bilo gdje na tipkama prolazi kroz stranicu sa slovima i obje stranice simbola — ne treba tražiti malu tipku «!?#».</string>
+    <string name="d89_f08_desc">Povlačenje ulijevo ili udesno bilo gdje na tipkama prolazi kroz stranicu sa slovima i stranicu simbola — ne treba tražiti malu tipku «!?#».</string>
     <string name="d89_f09_title">Promjena jezika razmaknicom</string>
     <string name="d89_f09_desc">Povucite ulijevo ili udesno po razmaknici da biste promijenili jezik na kojem tipkate.</string>
     <string name="d89_f10_title">Povlačenje za brisanje cijele riječi</string>
@@ -113,7 +113,7 @@
     <string name="d401_cursor_control_title">Gesta upravljanja pokazivačem</string>
     <string name="d401_cursor_control_summary">Dugo pritisnite razmaknicu da biste pomicali pokazivač povlačenjem; ostanite mirni da biste prešli na odabir teksta.</string>
     <string name="d19_surface_swipe_title">Prevlačenje za promjenu stranica tipkovnice</string>
-    <string name="d19_surface_swipe_summary">Prevucite lijevo ili desno preko tipkovnice za prelazak između stranice sa slovima i stranica simbola. Kada je isključeno, prebacuju samo tipke stranica (!?# / ?123 / ABC). Kad je klizno tipkanje uključeno, stranica slova mijenja se samo tipkom !?#.</string>
+    <string name="d19_surface_swipe_summary">Prevucite lijevo ili desno preko tipkovnice za prelazak između stranice sa slovima i stranice simbola. Kada je isključeno, prebacuju samo tipke stranica (!?# / ABC). Kad je klizno tipkanje uključeno, stranica slova mijenja se samo tipkom !?#.</string>
     <string name="g03_swipe_down_dismiss_title">Povuci prema dolje za zatvaranje tipkovnice</string>
     <string name="g03_swipe_down_dismiss_summary">Povlačenje prema dolje po tipkovnici je zatvara. Kada je isključeno, zatvara se samo dodatni red, a tipkovnica ostaje otvorena.</string>
     <string name="d508_space_swipe_scale_title">Duljina poteza za jezik</string>
@@ -427,8 +427,8 @@
     <string name="d623_tip_glide_chip">✨ To je bio glide: vaš potez postao je „%1$s”.</string>
     <string name="d624_tip_tier3_chip">✨ Mini jezični model sada pogađa s vama - više prijedloga na traci.</string>
     <string name="onboarding_gestures_title">Geste: jedan potez je dovoljan</string>
-    <string name="onboarding_gestures_body">AdaptKey pun je gesta - pet za svaki dan:\\n• Prevucite po tipkovnici: prebacivanje između slova i brojeva/simbola\\n• Prevucite po backspace: briše cijelu riječ\\n• Držite razmaknicu: upravljanje kursorom i odabirom\\n• Prevucite po razmaku: promjena jezika\\n• Prevucite dolje: sakrijte tipkovnicu\\n\\nViše gesta i trikova na stranici „Što AdaptKey umije” (u postavkama).</string>
-    <string name="d626_tip_gesture_page_swipe">✨ Prevucite po tipkovnici - tako prebacujete između slova i brojeva/simbola.</string>
+    <string name="onboarding_gestures_body">AdaptKey pun je gesta - pet za svaki dan:\\n• Prevucite po tipkovnici: prebacivanje između slova i simbola\\n• Prevucite po backspace: briše cijelu riječ\\n• Držite razmaknicu: upravljanje kursorom i odabirom\\n• Prevucite po razmaku: promjena jezika\\n• Prevucite dolje: sakrijte tipkovnicu\\n\\nViše gesta i trikova na stranici „Što AdaptKey umije” (u postavkama).</string>
+    <string name="d626_tip_gesture_page_swipe">✨ Prevucite po tipkovnici - tako prebacujete između slova i simbola.</string>
     <string name="d626_tip_gesture_word_delete">✨ Prevlačenje po backspace briše cijelu riječ - isprobajte!</string>
     <string name="d626_tip_gesture_cursor_control">✨ Držite razmaknicu: kursor i odabir upravljaju se baš tako precizno.</string>
     <string name="d626_tip_gesture_language_swipe">✨ Prevlačenje po razmaku mijenja jezik - bez izbornika.</string>

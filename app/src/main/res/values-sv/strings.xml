@@ -37,7 +37,7 @@
     <string name="d89_f07_title">Fast sifferrad</string>
     <string name="d89_f07_desc">Siffrorna ligger på en egen rad ovanför bokstäverna, var och en med sin skift-symbol ett långt tryck bort; kan stängas av i inställningarna om du föredrar det.</string>
     <string name="d89_f08_title">Svep mellan bokstäver och symboler</string>
-    <string name="d89_f08_desc">Ett svep åt vänster eller höger var som helst på tangenterna bläddrar genom bokstavssidan och båda symbolsidorna — du behöver inte leta efter den lilla «!?#»-tangenten.</string>
+    <string name="d89_f08_desc">Ett svep åt vänster eller höger var som helst på tangenterna bläddrar genom bokstavssidan och symbolsidan — du behöver inte leta efter den lilla «!?#»-tangenten.</string>
     <string name="d89_f09_title">Språkbyte med mellanslagstangenten</string>
     <string name="d89_f09_desc">Svep åt vänster eller höger på mellanslagstangenten för att byta vilket språk du skriver på.</string>
     <string name="d89_f10_title">Svep för att radera ett helt ord</string>
@@ -113,7 +113,7 @@
     <string name="d401_cursor_control_title">Gest för markörstyrning</string>
     <string name="d401_cursor_control_summary">Tryck länge på mellanslagstangenten för att flytta markören genom att dra; håll still för att växla till textmarkering.</string>
     <string name="d19_surface_swipe_title">Svep för att byta tangentbordssida</string>
-    <string name="d19_surface_swipe_summary">Svep åt vänster eller höger över tangentbordet för att växla mellan bokstavssidan och symbolsidorna. När av växlar endast sidotangenterna (!?# / ?123 / ABC). Med glide-typing på byter bokstavssidan sida endast via !?#-tangenten.</string>
+    <string name="d19_surface_swipe_summary">Svep åt vänster eller höger över tangentbordet för att växla mellan bokstavssidan och symbolsidan. När av växlar endast sidotangenterna (!?# / ABC). Med glide-typing på byter bokstavssidan sida endast via !?#-tangenten.</string>
     <string name="g03_swipe_down_dismiss_title">Svep nedåt för att stänga tangentbordet</string>
     <string name="g03_swipe_down_dismiss_summary">Ett svep nedåt på tangentbordet stänger det. När av stänger det bara den extra raden och tangentbordet förblir öppet.</string>
     <string name="d508_space_swipe_scale_title">Svepavstånd för språkbyte</string>
@@ -427,8 +427,8 @@
     <string name="d623_tip_glide_chip">✨ Det var glide: ditt svep blev ”%1$s”.</string>
     <string name="d624_tip_tier3_chip">✨ Den lilla språkmodellen gissar nu med dig - fler förslag i förslagsfältet.</string>
     <string name="onboarding_gestures_title">Gester: ett svep räcker</string>
-    <string name="onboarding_gestures_body">AdaptKey är fullt av gester - de fem varje dag:\\n• Svep över tangentbordet: växla mellan bokstäver och siffror/symboler\\n• Svep på backstegstangenten: raderar hela ordet\\n• Håll mellanslagstangenten: styr markör och markering\\n• Svep på mellanslagstangenten: byt språk\\n• Svep nedåt: dölj tangentbordet\\n\\nFler gester och trick finns på sidan "Vad AdaptKey kan" (i inställningarna).</string>
-    <string name="d626_tip_gesture_page_swipe">✨ Svep över tangentbordet - så växlar du mellan bokstäver och siffror/symboler.</string>
+    <string name="onboarding_gestures_body">AdaptKey är fullt av gester - de fem varje dag:\\n• Svep över tangentbordet: växla mellan bokstäver och symboler\\n• Svep på backstegstangenten: raderar hela ordet\\n• Håll mellanslagstangenten: styr markör och markering\\n• Svep på mellanslagstangenten: byt språk\\n• Svep nedåt: dölj tangentbordet\\n\\nFler gester och trick finns på sidan "Vad AdaptKey kan" (i inställningarna).</string>
+    <string name="d626_tip_gesture_page_swipe">✨ Svep över tangentbordet - så växlar du mellan bokstäver och symboler.</string>
     <string name="d626_tip_gesture_word_delete">✨ Att svepa på backstegstangenten raderar hela ordet - testa!</string>
     <string name="d626_tip_gesture_cursor_control">✨ Håll mellanslagstangenten: markör och markering styrs precis så.</string>
     <string name="d626_tip_gesture_language_swipe">✨ Att svepa på mellanslagstangenten byter språk - utan meny.</string>

@@ -37,7 +37,7 @@
     <string name="d89_f07_title">Rând permanent de cifre</string>
     <string name="d89_f07_desc">Cifrele stau pe un rând propriu deasupra literelor, fiecare cu simbolul său cu Shift la o apăsare lungă distanță; poate fi dezactivat din setări dacă preferi.</string>
     <string name="d89_f08_title">Glisare între litere și simboluri</string>
-    <string name="d89_f08_desc">O glisare la stânga sau la dreapta oriunde pe taste parcurge pagina cu litere și ambele pagini de simboluri — nu mai trebuie să cauți mica tastă «!?#».</string>
+    <string name="d89_f08_desc">O glisare la stânga sau la dreapta oriunde pe taste parcurge pagina cu litere și pagina de simboluri — nu mai trebuie să cauți mica tastă «!?#».</string>
     <string name="d89_f09_title">Schimbarea limbii cu bara de spațiu</string>
     <string name="d89_f09_desc">Glisează la stânga sau la dreapta pe bara de spațiu ca să schimbi limba în care scrii.</string>
     <string name="d89_f10_title">Glisare pentru a șterge un cuvânt întreg</string>
@@ -113,7 +113,7 @@
     <string name="d401_cursor_control_title">Gest de control al cursorului</string>
     <string name="d401_cursor_control_summary">Apasă lung bara de spațiu ca să muți cursorul prin tragere; stai nemișcat ca să treci la selectarea textului.</string>
     <string name="d19_surface_swipe_title">Glisare pentru schimbarea paginii tastaturii</string>
-    <string name="d19_surface_swipe_summary">Glisați la stânga sau la dreapta pe tastatură pentru a comuta între pagina de litere și paginile de simboluri. Când este dezactivat, comută doar tastele de pagină (!?# / ?123 / ABC). Cu tastarea prin glisare activă, pagina de litere comută doar prin tasta !?#.</string>
+    <string name="d19_surface_swipe_summary">Glisați la stânga sau la dreapta pe tastatură pentru a comuta între pagina de litere și pagina de simboluri. Când este dezactivat, comută doar tastele de pagină (!?# / ABC). Cu tastarea prin glisare activă, pagina de litere comută doar prin tasta !?#.</string>
     <string name="g03_swipe_down_dismiss_title">Glisați în jos pentru a închide tastatura</string>
     <string name="g03_swipe_down_dismiss_summary">O glisare în jos pe tastatură o închide. Când este dezactivat, închide doar rândul suplimentar, iar tastatura rămâne deschisă.</string>
     <string name="d508_space_swipe_scale_title">Distanța glisării pentru limbă</string>
@@ -427,8 +427,8 @@
     <string name="d623_tip_glide_chip">✨ Asta a fost glide: glisarea ta a devenit „%1$s”.</string>
     <string name="d624_tip_tier3_chip">✨ Mini-modelul de limbă ghicește acum cu tine - mai multe sugestii în bară.</string>
     <string name="onboarding_gestures_title">Geste: o singură glisare este suficientă</string>
-    <string name="onboarding_gestures_body">AdaptKey este plin de geste - cele cinci de fiecare zi:\\n• Glisează peste tastatură: comută între litere și cifre/simboluri\\n• Glisează pe backspace: șterge tot cuvântul\\n• Ține apăsată bara de spațiu: controlează cursorul și selecția\\n• Glisează pe bara de spațiu: schimbă limba\\n• Glisează în jos: ascunde tastatura\\n\\nMai multe geste și trucuri pe pagina „Ce poate face AdaptKey” (în setări).</string>
-    <string name="d626_tip_gesture_page_swipe">✨ Glisează peste tastatură - așa comuți între litere și cifre/simboluri.</string>
+    <string name="onboarding_gestures_body">AdaptKey este plin de geste - cele cinci de fiecare zi:\\n• Glisează peste tastatură: comută între litere și simboluri\\n• Glisează pe backspace: șterge tot cuvântul\\n• Ține apăsată bara de spațiu: controlează cursorul și selecția\\n• Glisează pe bara de spațiu: schimbă limba\\n• Glisează în jos: ascunde tastatura\\n\\nMai multe geste și trucuri pe pagina „Ce poate face AdaptKey” (în setări).</string>
+    <string name="d626_tip_gesture_page_swipe">✨ Glisează peste tastatură - așa comuți între litere și simboluri.</string>
     <string name="d626_tip_gesture_word_delete">✨ Glisarea pe backspace șterge tot cuvântul - încearcă!</string>
     <string name="d626_tip_gesture_cursor_control">✨ Ține apăsată bara de spațiu: cursorul și selecția se controlează precis așa.</string>
     <string name="d626_tip_gesture_language_swipe">✨ Glisarea pe bara de spațiu schimbă limba - fără meniu.</string>

@@ -37,7 +37,7 @@
     <string name="d89_f07_title">Safu ya nambari ya kudumu</string>
     <string name="d89_f07_desc">Tarakimu hukaa kwenye safu yake juu ya herufi, kila moja ikiwa na alama yake ya Shift umbali wa mbonyezo mmoja mrefu; inaweza kuzimwa kwenye mipangilio ukipenda.</string>
     <string name="d89_f08_title">Telezesha kati ya herufi na alama</string>
-    <string name="d89_f08_desc">Kutelezesha kushoto au kulia mahali popote kwenye vitufe hupitia ukurasa wa herufi na kurasa zote mbili za alama — hakuna haja ya kutafuta kitufe kidogo cha «!?#».</string>
+    <string name="d89_f08_desc">Kutelezesha kushoto au kulia mahali popote kwenye vitufe hupitia ukurasa wa herufi na ukurasa wa alama — hakuna haja ya kutafuta kitufe kidogo cha «!?#».</string>
     <string name="d89_f09_title">Kubadilisha lugha kwa upau wa nafasi</string>
     <string name="d89_f09_desc">Telezesha kushoto au kulia kwenye upau wa nafasi ili kubadilisha lugha unayoandika.</string>
     <string name="d89_f10_title">Telezesha kufuta neno zima</string>
@@ -113,7 +113,7 @@
     <string name="d401_cursor_control_title">Ishara ya kudhibiti kielekezi</string>
     <string name="d401_cursor_control_summary">Bonyeza kwa muda mrefu upau wa nafasi ili kusogeza kielekezi kwa kuburuta; tulia ili kubadilisha kwenda uteuzi wa maandishi.</string>
     <string name="d19_surface_swipe_title">Telezesha ili kubadilisha kurasa za kibodi</string>
-    <string name="d19_surface_swipe_summary">Telezesha kushoto au kulia kwenye kibodi ili kubadilisha kati ya ukurasa wa herufi na kurasa za alama. Ikizimwa, vitufe vya kurasa pekee ndivyo hubadilisha (!?# / ?123 / ABC). Kuchapisha kwa kusogeza kikiwa kimewashwa, ukurasa wa herufi hubadilika kwa kitufe cha !?# pekee.</string>
+    <string name="d19_surface_swipe_summary">Telezesha kushoto au kulia kwenye kibodi ili kubadilisha kati ya ukurasa wa herufi na ukurasa wa alama. Ikizimwa, vitufe vya kurasa pekee ndivyo hubadilisha (!?# / ABC). Kuchapisha kwa kusogeza kikiwa kimewashwa, ukurasa wa herufi hubadilika kwa kitufe cha !?# pekee.</string>
     <string name="g03_swipe_down_dismiss_title">Telezesha chini ili kufunga kibodi</string>
     <string name="g03_swipe_down_dismiss_summary">Kutelezesha chini kwenye kibodi kunaifunga. Ikizimwa, inafunga tu safu ya ziada na kibodi inabaki wazi.</string>
     <string name="d508_space_swipe_scale_title">Umbali wa kusogeza lugha</string>
@@ -427,8 +427,8 @@
     <string name="d623_tip_glide_chip">✨ Hiku kilikuwa glide: kusogeza kwako kimewa “%1$s”.</string>
     <string name="d624_tip_tier3_chip">✨ Mfumo mdogo wa lugha sasa unagessa pamoja nawe - mapendekezo zaidi kwenye ukanda.</string>
     <string name="onboarding_gestures_title">Ishara: kusogeza mara moja kunatosha</string>
-    <string name="onboarding_gestures_body">AdaptKey imejaa ishara - tano za kila siku:\\n• Sogeza kwenye kibodi: kubadiliana kati ya herufi na nambari/alama\\n• Sogeza kwenye backspace: kufuta neno zima\\n• Shikilia kitufe cha nafasi: kudhibiti kishazi na uteuzi\\n• Sogeza kwenye kitufe cha nafasi: kubadilisha lugha\\n• Sogeza chini: kuficha kibodi\\n\\nIshara na vifaa vingi zaidi viko kwenye ukurasa "Vinachoweza AdaptKey" (katika mipangilio).</string>
-    <string name="d626_tip_gesture_page_swipe">✨ Sogeza kwenye kibodi - ndivyo kubadiliana kati ya herufi na nambari/alama.</string>
+    <string name="onboarding_gestures_body">AdaptKey imejaa ishara - tano za kila siku:\\n• Sogeza kwenye kibodi: kubadiliana kati ya herufi na alama\\n• Sogeza kwenye backspace: kufuta neno zima\\n• Shikilia kitufe cha nafasi: kudhibiti kishazi na uteuzi\\n• Sogeza kwenye kitufe cha nafasi: kubadilisha lugha\\n• Sogeza chini: kuficha kibodi\\n\\nIshara na vifaa vingi zaidi viko kwenye ukurasa "Vinachoweza AdaptKey" (katika mipangilio).</string>
+    <string name="d626_tip_gesture_page_swipe">✨ Sogeza kwenye kibodi - ndivyo kubadiliana kati ya herufi na alama.</string>
     <string name="d626_tip_gesture_word_delete">✨ Kusogeza kwenye backspace kunafuta neno zima - jaribu!</string>
     <string name="d626_tip_gesture_cursor_control">✨ Shikilia kitufe cha nafasi: kishazi na uteuzi vinadhibitiwa kwa usahihi hivyo.</string>
     <string name="d626_tip_gesture_language_swipe">✨ Kusogeza kwenye kitufe cha nafasi kinabadilisha lugha - bila menyu.</string>

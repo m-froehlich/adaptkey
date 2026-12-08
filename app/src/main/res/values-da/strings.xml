@@ -37,7 +37,7 @@
     <string name="d89_f07_title">Fast talrække</string>
     <string name="d89_f07_desc">Cifrene ligger i en egen række over bogstaverne, hver med sit skift-symbol et langt tryk væk; kan slås fra i indstillingerne, hvis du foretrækker det.</string>
     <string name="d89_f08_title">Stryg mellem bogstaver og symboler</string>
-    <string name="d89_f08_desc">Et stryg til venstre eller højre et vilkårligt sted på tasterne blader gennem bogstavsiden og begge symbolsider — du behøver ikke lede efter den lille «!?#»-tast.</string>
+    <string name="d89_f08_desc">Et stryg til venstre eller højre et vilkårligt sted på tasterne blader gennem bogstavsiden og symbolsiden — du behøver ikke lede efter den lille «!?#»-tast.</string>
     <string name="d89_f09_title">Sprogskift med mellemrumstasten</string>
     <string name="d89_f09_desc">Stryg til venstre eller højre på mellemrumstasten for at skifte det sprog, du skriver på.</string>
     <string name="d89_f10_title">Stryg for at slette et helt ord</string>
@@ -113,7 +113,7 @@
     <string name="d401_cursor_control_title">Bevægelse til markørstyring</string>
     <string name="d401_cursor_control_summary">Tryk længe på mellemrumstasten for at flytte markøren ved at trække; hold dig i ro for at skifte til tekstmarkering.</string>
     <string name="d19_surface_swipe_title">Stryg for at skifte tastaturside</string>
-    <string name="d19_surface_swipe_summary">Stryg til venstre eller højre hen over tastaturet for at skifte mellem bogstavssiden og symbolsiderne. Når slået fra, skifter kun sidetasterne (!?# / ?123 / ABC). Med glide-indtastning til skifter bogstavssiden kun via !?#-tasten.</string>
+    <string name="d19_surface_swipe_summary">Stryg til venstre eller højre hen over tastaturet for at skifte mellem bogstavssiden og symbolsiden. Når slået fra, skifter kun sidetasterne (!?# / ABC). Med glide-indtastning til skifter bogstavssiden kun via !?#-tasten.</string>
     <string name="g03_swipe_down_dismiss_title">Stryg nedad for at lukke tastaturet</string>
     <string name="g03_swipe_down_dismiss_summary">Et stryg nedad på tastaturet lukker det. Når slået fra, lukker det kun den ekstra række, og tastaturet forbliver åbent.</string>
     <string name="d508_space_swipe_scale_title">Strygeafstand for sprogskift</string>
@@ -427,8 +427,8 @@
     <string name="d623_tip_glide_chip">✨ Det var glide: dit strøg blev »%1$s«.</string>
     <string name="d624_tip_tier3_chip">✨ Den lille sprogmodel gætter nu med - flere forslag i forslagslinjen.</string>
     <string name="onboarding_gestures_title">Gesturer: ét strøg er nok</string>
-    <string name="onboarding_gestures_body">AdaptKey er fuldt af gesturer - de fem til hver dag:\\n• Stryg hen over tastaturet: skift mellem bogstaver og tal/symboler\\n• Stryg på slettetasten: sletter hele ordet\\n• Hold mellemrumstasten: styr markør og markering\\n• Stryg på mellemrumstasten: skift sprog\\n• Stryg nedad: skjul tastaturet\\n\\nFlere gesturer og tricks på siden "Hvad AdaptKey kan" (i indstillingerne).</string>
-    <string name="d626_tip_gesture_page_swipe">✨ Stryg hen over tastaturet - sådan skifter du mellem bogstaver og tal/symboler.</string>
+    <string name="onboarding_gestures_body">AdaptKey er fuldt af gesturer - de fem til hver dag:\\n• Stryg hen over tastaturet: skift mellem bogstaver og symboler\\n• Stryg på slettetasten: sletter hele ordet\\n• Hold mellemrumstasten: styr markør og markering\\n• Stryg på mellemrumstasten: skift sprog\\n• Stryg nedad: skjul tastaturet\\n\\nFlere gesturer og tricks på siden "Hvad AdaptKey kan" (i indstillingerne).</string>
+    <string name="d626_tip_gesture_page_swipe">✨ Stryg hen over tastaturet - sådan skifter du mellem bogstaver og symboler.</string>
     <string name="d626_tip_gesture_word_delete">✨ At stryge på slettetasten sletter hele ordet - prøv det!</string>
     <string name="d626_tip_gesture_cursor_control">✨ Hold mellemrumstasten nede: markør og markering styres præcis sådan.</string>
     <string name="d626_tip_gesture_language_swipe">✨ At stryge på mellemrumstasten skifter sprog - uden menu.</string>

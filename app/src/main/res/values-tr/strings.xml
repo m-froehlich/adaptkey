@@ -37,7 +37,7 @@
     <string name="d89_f07_title">Kalıcı rakam satırı</string>
     <string name="d89_f07_desc">Rakamlar harflerin üstünde kendi satırında durur, her biri uzun basmayla ulaşılan Shift simgesiyle; istersen ayarlardan kapatabilirsin.</string>
     <string name="d89_f08_title">Harfler ve simgeler arasında kaydırma</string>
-    <string name="d89_f08_desc">Tuşların herhangi bir yerinde sola veya sağa kaydırmak harf sayfasında ve iki simge sayfasında gezdirir — küçük «!?#» tuşunu aramana gerek kalmaz.</string>
+    <string name="d89_f08_desc">Tuşların herhangi bir yerinde sola veya sağa kaydırmak harf sayfasında ve simge sayfasında gezdirir — küçük «!?#» tuşunu aramana gerek kalmaz.</string>
     <string name="d89_f09_title">Boşluk çubuğuyla dil değiştirme</string>
     <string name="d89_f09_desc">Yazdığın dili değiştirmek için boşluk çubuğunda sola veya sağa kaydır.</string>
     <string name="d89_f10_title">Bütün bir sözcüğü silmek için kaydırma</string>
@@ -113,7 +113,7 @@
     <string name="d401_cursor_control_title">İmleç kontrol hareketi</string>
     <string name="d401_cursor_control_summary">İmleci sürükleyerek taşımak için boşluk çubuğuna uzun bas; metin seçimine geçmek için sabit dur.</string>
     <string name="d19_surface_swipe_title">Klavye sayfasını kaydırarak değiştir</string>
-    <string name="d19_surface_swipe_summary">Harf sayfası ile simge sayfaları arasında geçiş yapmak için klavyede sola veya sağa kaydırın. Kapalıyken yalnızca sayfa tuşları (!?# / ?123 / ABC) geçiş yapar. Kaydırarak yazma açıkken harf sayfası yalnızca !?# tuşuyla değişir.</string>
+    <string name="d19_surface_swipe_summary">Harf sayfası ile simge sayfası arasında geçiş yapmak için klavyede sola veya sağa kaydırın. Kapalıyken yalnızca sayfa tuşları (!?# / ABC) geçiş yapar. Kaydırarak yazma açıkken harf sayfası yalnızca !?# tuşuyla değişir.</string>
     <string name="g03_swipe_down_dismiss_title">Klavyeyi kapatmak için aşağı kaydırın</string>
     <string name="g03_swipe_down_dismiss_summary">Klavyede aşağı kaydırmak onu kapatır. Kapalıyken yalnızca ek satırı kapatır ve klavye açık kalır.</string>
     <string name="d508_space_swipe_scale_title">Dil kaydırma mesafesi</string>
@@ -427,8 +427,8 @@
     <string name="d623_tip_glide_chip">✨ Bu glide\'ydi: kaydırmanız “%1$s” oldu.</string>
     <string name="d624_tip_tier3_chip">✨ Mini dil modeli artık sizinle tahmin ediyor - çubukta daha fazla öneri.</string>
     <string name="onboarding_gestures_title">Hareketler: tek kaydırma yeter</string>
-    <string name="onboarding_gestures_body">AdaptKey hareketlerle dolu - her günün beş tanesi:\\n• Klavyenin üzerinden kaydırın: harfler ve rakamlar/simgeler arasında geçiş\\n• Backspace üzerinde kaydırın: bütün kelimeyi siler\\n• Boşluk tuşunu basılı tutun: imleç ve seçim kontrolü\\n• Boşluk tuşunda kaydırın: dili değiştirir\\n• Aşağı kaydırın: klavyeyi gizler\\n\\nDaha fazla hareket ve püf noktası "AdaptKey neler yapabilir" sayfasında (ayarlarda).</string>
-    <string name="d626_tip_gesture_page_swipe">✨ Klavyenin üzerinden kaydırın - harfler ile rakamlar/simgeler arasında böyle geçersiniz.</string>
+    <string name="onboarding_gestures_body">AdaptKey hareketlerle dolu - her günün beş tanesi:\\n• Klavyenin üzerinden kaydırın: harfler ve simgeler arasında geçiş\\n• Backspace üzerinde kaydırın: bütün kelimeyi siler\\n• Boşluk tuşunu basılı tutun: imleç ve seçim kontrolü\\n• Boşluk tuşunda kaydırın: dili değiştirir\\n• Aşağı kaydırın: klavyeyi gizler\\n\\nDaha fazla hareket ve püf noktası "AdaptKey neler yapabilir" sayfasında (ayarlarda).</string>
+    <string name="d626_tip_gesture_page_swipe">✨ Klavyenin üzerinden kaydırın - harfler ile simgeler arasında böyle geçersiniz.</string>
     <string name="d626_tip_gesture_word_delete">✨ Backspace üzerinde kaydırmak bütün kelimeyi siler - deneyin!</string>
     <string name="d626_tip_gesture_cursor_control">✨ Boşluk tuşunu basılı tutun: imleç ve seçim böyle hassas biçimde kontrol edilir.</string>
     <string name="d626_tip_gesture_language_swipe">✨ Boşluk tuşunda kaydırmak dili değiştirir - menü gerekmez.</string>

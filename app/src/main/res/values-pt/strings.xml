@@ -37,7 +37,7 @@
     <string name="d89_f07_title">Fileira de números permanente</string>
     <string name="d89_f07_desc">Os dígitos ficam em uma fileira própria acima das letras, cada um com o seu símbolo de maiúsculas a um toque longo; dá para desativar nas configurações, se preferir.</string>
     <string name="d89_f08_title">Deslizar entre letras e símbolos</string>
-    <string name="d89_f08_desc">Um deslize para a esquerda ou a direita em qualquer lugar das teclas percorre a página de letras e as duas páginas de símbolos — sem precisar procurar a pequena tecla «!?#».</string>
+    <string name="d89_f08_desc">Um deslize para a esquerda ou a direita em qualquer lugar das teclas percorre a página de letras e a página de símbolos — sem precisar procurar a pequena tecla «!?#».</string>
     <string name="d89_f09_title">Troca de idioma pela barra de espaço</string>
     <string name="d89_f09_desc">Deslize para a esquerda ou a direita na barra de espaço para trocar o idioma em que você digita.</string>
     <string name="d89_f10_title">Deslizar para apagar uma palavra inteira</string>
@@ -113,7 +113,7 @@
     <string name="d401_cursor_control_title">Gesto de controle do cursor</string>
     <string name="d401_cursor_control_summary">Mantenha pressionada a barra de espaço para mover o cursor arrastando; fique parado para passar à seleção de texto.</string>
     <string name="d19_surface_swipe_title">Deslizar para mudar de página do teclado</string>
-    <string name="d19_surface_swipe_summary">Deslize para a esquerda ou direita no teclado para alternar entre a página de letras e as páginas de símbolos. Quando desativado, apenas as teclas de página (!?# / ?123 / ABC) alternam. Com a escrita por gestos ativa, a página de letras só muda através da tecla !?#.</string>
+    <string name="d19_surface_swipe_summary">Deslize para a esquerda ou direita no teclado para alternar entre a página de letras e a página de símbolos. Quando desativado, apenas as teclas de página (!?# / ABC) alternam. Com a escrita por gestos ativa, a página de letras só muda através da tecla !?#.</string>
     <string name="g03_swipe_down_dismiss_title">Deslizar para baixo fecha o teclado</string>
     <string name="g03_swipe_down_dismiss_summary">Deslizar para baixo sobre o teclado fecha-o. Quando desativado, fecha apenas a linha extra e o teclado continua aberto.</string>
     <string name="d508_space_swipe_scale_title">Distancia do deslize de idioma</string>
@@ -427,8 +427,8 @@
     <string name="d623_tip_glide_chip">✨ Isso foi glide: o seu gesto tornou-se «%1$s».</string>
     <string name="d624_tip_tier3_chip">✨ O miniprocesso de linguagem agora adivinha consigo - mais sugestões na barra.</string>
     <string name="onboarding_gestures_title">Gestos: um gesto basta</string>
-    <string name="onboarding_gestures_body">O AdaptKey está cheio de gestos - os cinco de todos os dias:\\n• Deslize sobre o teclado: alterne entre letras e números/símbolos\\n• Deslize sobre o backspace: apaga a palavra inteira\\n• Mantenha a barra de espaço: controla cursor e seleção\\n• Deslize na barra de espaço: muda o idioma\\n• Deslize para baixo: esconde o teclado\\n\\nMais gestos e truques estão na página "O que o AdaptKey sabe fazer" (nas definições).</string>
-    <string name="d626_tip_gesture_page_swipe">✨ Deslize sobre o teclado - assim alterna entre letras e números/símbolos.</string>
+    <string name="onboarding_gestures_body">O AdaptKey está cheio de gestos - os cinco de todos os dias:\\n• Deslize sobre o teclado: alterne entre letras e símbolos\\n• Deslize sobre o backspace: apaga a palavra inteira\\n• Mantenha a barra de espaço: controla cursor e seleção\\n• Deslize na barra de espaço: muda o idioma\\n• Deslize para baixo: esconde o teclado\\n\\nMais gestos e truques estão na página "O que o AdaptKey sabe fazer" (nas definições).</string>
+    <string name="d626_tip_gesture_page_swipe">✨ Deslize sobre o teclado - assim alterna entre letras e símbolos.</string>
     <string name="d626_tip_gesture_word_delete">✨ Deslizar no backspace apaga a palavra inteira - experimente!</string>
     <string name="d626_tip_gesture_cursor_control">✨ Mantenha a barra de espaço: cursor e seleção controlam-se com precisão assim.</string>
     <string name="d626_tip_gesture_language_swipe">✨ Deslizar na barra de espaço muda o idioma - sem menus.</string>

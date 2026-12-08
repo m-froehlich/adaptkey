@@ -37,7 +37,7 @@
     <string name="d89_f07_title">Daimi rəqəm cərgəsi</string>
     <string name="d89_f07_desc">Rəqəmlər hərflərin üstündə öz cərgəsində yerləşir, hər birinin Shift simvolu bir uzun basma məsafəsindədir; istəsəniz parametrlərdən söndürə bilərsiniz.</string>
     <string name="d89_f08_title">Hərflər və simvollar arasında sürüşdürmə</string>
-    <string name="d89_f08_desc">Düymələrin istənilən yerində sola və ya sağa sürüşdürmək hərf səhifəsi və hər iki simvol səhifəsi arasında keçid edir — kiçik «!?#» düyməsini axtarmağa ehtiyac yoxdur.</string>
+    <string name="d89_f08_desc">Düymələrin istənilən yerində sola və ya sağa sürüşdürmək hərf səhifəsi və simvol səhifəsi arasında keçid edir — kiçik «!?#» düyməsini axtarmağa ehtiyac yoxdur.</string>
     <string name="d89_f09_title">Boşluq düyməsi ilə dil dəyişmə</string>
     <string name="d89_f09_desc">Yazı dilini dəyişmək üçün boşluq düyməsində sola və ya sağa sürüşdürün.</string>
     <string name="d89_f10_title">Bütöv sözü silmək üçün sürüşdürmə</string>
@@ -113,7 +113,7 @@
     <string name="d401_cursor_control_title">Kursor idarəetmə jesti</string>
     <string name="d401_cursor_control_summary">Kursoru sürükləməklə hərəkət etdirmək üçün boşluq düyməsini uzun basın; mətn seçiminə keçmək üçün hərəkətsiz durun.</string>
     <string name="d19_surface_swipe_title">Klaviatura səhifələrini sürüşdürərək dəyiş</string>
-    <string name="d19_surface_swipe_summary">Hərflər səhifəsi ilə simvol səhifələri arasında keçmək üçün klaviatura üzərində sola və ya sağa sürüşdürün. Söndürüləndə yalnız səhifə düymələri (!?# / ?123 / ABC) keçid edir. Sürüşərək yazma açık olduqda hərf səhifəsi yalnız !?# düyməsi ilə dəyişir.</string>
+    <string name="d19_surface_swipe_summary">Hərflər səhifəsi ilə simvol səhifəsi arasında keçmək üçün klaviatura üzərində sola və ya sağa sürüşdürün. Söndürüləndə yalnız səhifə düymələri (!?# / ABC) keçid edir. Sürüşərək yazma açık olduqda hərf səhifəsi yalnız !?# düyməsi ilə dəyişir.</string>
     <string name="g03_swipe_down_dismiss_title">Klaviaturanı bağlamaq üçün aşağı sürüşdürün</string>
     <string name="g03_swipe_down_dismiss_summary">Klaviaturada aşağı sürüşdürmə onu bağlayır. Söndürüləndə yalnız əlavə sıra bağlanır, klaviatura açıq qalır.</string>
     <string name="d508_space_swipe_scale_title">Dil sürüşmə məsafəsi</string>
@@ -427,8 +427,8 @@
     <string name="d623_tip_glide_chip">✨ Bu glide idi: sürüşdürməniz «%1$s» oldu.</string>
     <string name="d624_tip_tier3_chip">✨ Mini dil modeli artıq sizinlə birlikdə tapanır - paneldə daha çox təklif.</string>
     <string name="onboarding_gestures_title">Gestlər: bir sürüşdürmə kifayətdir</string>
-    <string name="onboarding_gestures_body">AdaptKey gestlərlə dolu - hər günün beşi:\\n• Klaviaturada sürüşdürün: hərflər və rəqəmlər/simvollar arasında keçid\\n• Backspace-də sürüşdürün: bütün sözü silir\\n• Boşluq düyməsini basılı tutun: kursoru və seçimi idarə edir\\n• Boşluq düyməsində sürüşdürün: dili dəyişir\\n• Aşağı sürüşdürün: klaviaturanı gizlədir\\n\\nDaha çox gest və fəndlər "AdaptKey nələr edə bilir" səhifəsində (tənzimləmələrdə).</string>
-    <string name="d626_tip_gesture_page_swipe">✨ Klaviaturada sürüşdürün - hərflər və rəqəmlər/simvollar arasında belə keçirsiniz.</string>
+    <string name="onboarding_gestures_body">AdaptKey gestlərlə dolu - hər günün beşi:\\n• Klaviaturada sürüşdürün: hərflər və simvollar arasında keçid\\n• Backspace-də sürüşdürün: bütün sözü silir\\n• Boşluq düyməsini basılı tutun: kursoru və seçimi idarə edir\\n• Boşluq düyməsində sürüşdürün: dili dəyişir\\n• Aşağı sürüşdürün: klaviaturanı gizlədir\\n\\nDaha çox gest və fəndlər "AdaptKey nələr edə bilir" səhifəsində (tənzimləmələrdə).</string>
+    <string name="d626_tip_gesture_page_swipe">✨ Klaviaturada sürüşdürün - hərflər və simvollar arasında belə keçirsiniz.</string>
     <string name="d626_tip_gesture_word_delete">✨ Backspace-də sürüşdürmə bütün sözü silir - sınayın!</string>
     <string name="d626_tip_gesture_cursor_control">✨ Boşluq düyməsini basılı tutun: kursor və seçim belə dəqiq idarə olunur.</string>
     <string name="d626_tip_gesture_language_swipe">✨ Boşluq düyməsində sürüşdürmə dili dəyişir - menyusuz.</string>

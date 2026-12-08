@@ -37,7 +37,7 @@
     <string name="d89_f07_title">Stały rząd cyfr</string>
     <string name="d89_f07_desc">Cyfry mają własny rząd nad literami, każda z symbolem z Shiftem pod długim naciśnięciem; można to wyłączyć w ustawieniach, jeśli wolisz.</string>
     <string name="d89_f08_title">Przesuwanie między literami a symbolami</string>
-    <string name="d89_f08_desc">Przesunięcie w lewo lub w prawo w dowolnym miejscu klawiszy przełącza stronę liter i obie strony symboli — bez szukania małego klawisza «!?#».</string>
+    <string name="d89_f08_desc">Przesunięcie w lewo lub w prawo w dowolnym miejscu klawiszy przełącza stronę liter i stronę symboli — bez szukania małego klawisza «!?#».</string>
     <string name="d89_f09_title">Zmiana języka spacją</string>
     <string name="d89_f09_desc">Przesuń palcem w lewo lub w prawo po spacji, aby zmienić język pisania.</string>
     <string name="d89_f10_title">Przesunięcie, by usunąć cały wyraz</string>
@@ -113,7 +113,7 @@
     <string name="d401_cursor_control_title">Gest sterowania kursorem</string>
     <string name="d401_cursor_control_summary">Przytrzymaj spację, aby przesuwać kursor przeciąganiem; zatrzymaj się, aby przejść do zaznaczania tekstu.</string>
     <string name="d19_surface_swipe_title">Przesuwanie, aby zmienić stronę klawiatury</string>
-    <string name="d19_surface_swipe_summary">Przesuń w lewo lub w prawo po klawiaturze, aby przełączać między stroną liter a stronami symboli. Po wyłączeniu przełączają tylko klawisze stron (!?# / ?123 / ABC). Gdy pisanie gestami jest włączone, strona liter zmienia się tylko klawiszem !?#.</string>
+    <string name="d19_surface_swipe_summary">Przesuń w lewo lub w prawo po klawiaturze, aby przełączać między stroną liter a stroną symboli. Po wyłączeniu przełączają tylko klawisze stron (!?# / ABC). Gdy pisanie gestami jest włączone, strona liter zmienia się tylko klawiszem !?#.</string>
     <string name="g03_swipe_down_dismiss_title">Przesuń w dół, aby zamknąć klawiaturę</string>
     <string name="g03_swipe_down_dismiss_summary">Przesunięcie w dół po klawiaturze zamyka ją. Gdy wyłączone, zamyka tylko dodatkowy rząd, a klawiatura pozostaje otwarta.</string>
     <string name="d508_space_swipe_scale_title">Dystans przesunięcia języka</string>
@@ -427,8 +427,8 @@
     <string name="d623_tip_glide_chip">✨ To był glide: Twoje przesunięcie stało się „%1$s”.</string>
     <string name="d624_tip_tier3_chip">✨ Mini model językowy teraz zgaduje razem z Tobą - więcej podpowiedzi na pasku.</string>
     <string name="onboarding_gestures_title">Gesty: jedno przesunięcie wystarczy</string>
-    <string name="onboarding_gestures_body">AdaptKey pełen jest gestów - pięć na każdy dzień:\\n• Przesuń po klawiaturze: przełączanie między literami a cyframi/symbolami\\n• Przesuń po backspace: usuwa całe słowo\\n• Przytrzymaj spację: sterowanie kursorem i zaznaczeniem\\n• Przesuń po spacji: zmiana języka\\n• Przesuń w dół: ukryj klawiaturę\\n\\nWięcej gestów i trików na stronie „Co potrafi AdaptKey” (w ustawieniach).</string>
-    <string name="d626_tip_gesture_page_swipe">✨ Przesuń po klawiaturze - tak przełączasz między literami a cyframi/symbolami.</string>
+    <string name="onboarding_gestures_body">AdaptKey pełen jest gestów - pięć na każdy dzień:\\n• Przesuń po klawiaturze: przełączanie między literami a symbolami\\n• Przesuń po backspace: usuwa całe słowo\\n• Przytrzymaj spację: sterowanie kursorem i zaznaczeniem\\n• Przesuń po spacji: zmiana języka\\n• Przesuń w dół: ukryj klawiaturę\\n\\nWięcej gestów i trików na stronie „Co potrafi AdaptKey” (w ustawieniach).</string>
+    <string name="d626_tip_gesture_page_swipe">✨ Przesuń po klawiaturze - tak przełączasz między literami a symbolami.</string>
     <string name="d626_tip_gesture_word_delete">✨ Przesunięcie po backspace usuwa całe słowo - wypróbuj!</string>
     <string name="d626_tip_gesture_cursor_control">✨ Przytrzymaj spację: kursor i zaznaczenie steruje się właśnie tak precyzyjnie.</string>
     <string name="d626_tip_gesture_language_swipe">✨ Przesunięcie po spacji zmienia język - bez menu.</string>
