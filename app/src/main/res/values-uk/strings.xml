@@ -409,7 +409,10 @@
     <string name="d602_pack_base_label">База</string>
     <string name="d601_imported_base_notice">Встановлено з базовою якістю: у цьому пакеті ще немає всіх останніх покращень виправлень (як у німецькому). Недоліки зазвичай походять із даних пакета, а не з самої програми - якщо можете допомогти, дивіться посібник учасника у репозиторії проєкту.</string>
     <string name="d515_apostrophe_key_title">Клавіша апострофа</string>
-    <string name="d515_apostrophe_key_summary">Показувати клавішу апострофа (праворуч від l/m) і на неанглійських клавіатурах. Вимк.: лише англійські клавіатури.</string>
+    <string name="d515_apostrophe_key_mode_summary">Де показується клавіша апострофа (праворуч від l/m). Без неї апостроф залишається на сторінці символів.</string>
+    <string name="d515_apostrophe_key_mode_never">Ніколи</string>
+    <string name="d515_apostrophe_key_mode_english_only">Лише англійські розкладки</string>
+    <string name="d515_apostrophe_key_mode_all">Усі розкладки</string>
     <string name="d516_glide_typing_title">Неперервний ввід (glide typing)</string>
     <string name="d516_glide_typing_summary">Накресліть слово однією суцільною лінією по літерах, щоб набрати його. Типово вимкнено; коли увімкнено, сторінка літер перемикається лише клавішею !?#.</string>
     <string name="d89_f39_title">Неперервний ввід (glide typing)</string>

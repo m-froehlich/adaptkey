@@ -8,6 +8,7 @@ import de.froehlichmedia.adaptkey.dictionary.AutoMergeAggressiveness
 import de.froehlichmedia.adaptkey.dictionary.AutoSplitMode
 import de.froehlichmedia.adaptkey.dictionary.AutocorrectAggressiveness
 import de.froehlichmedia.adaptkey.dictionary.LearnedWordExpiryWindow
+import de.froehlichmedia.adaptkey.keyboard.ApostropheKeyMode
 import de.froehlichmedia.adaptkey.keyboard.BottomInsetMode
 import de.froehlichmedia.adaptkey.keyboard.CombinedKeyMode
 import de.froehlichmedia.adaptkey.keyboard.KeyProportions
@@ -81,7 +82,14 @@ data class RawSettings(
     val fieldSwipeScalePercent: Int = AdaptSettings.DEFAULT_FIELD_SWIPE_SCALE,
     val backspaceRepeatInitialDelayMs: Long = AdaptSettings.DEFAULT_BACKSPACE_REPEAT_INITIAL_DELAY_MS,
     val bottomInsetModeKey: String? = null,
-    val showApostropheKey: Boolean = false, // D-515: the apostrophe key on non-English layouts (default off)
+    /**
+     * Where the apostrophe key is shown: the stored mode string, or null while it has never been written.
+     * When non-null it wins over [legacyShowApostropheKey] (see [SettingsMapper.toApostropheKeyMode]).
+     */
+    val apostropheKeyModeKey: String? = null,
+    
+    /** D-515's legacy boolean (true = all layouts, false = English only), the migration source only. */
+    val legacyShowApostropheKey: Boolean = false,
     /**
      * D-555: whether the letters page's bottom row carries the dedicated emoji key right of the
      * combined `!?#` key (default ON). Pure pass-through - the C-27=Emoji suppression is resolved
@@ -255,6 +263,22 @@ object SettingsMapper {
     }
     
     /**
+     * Resolves the apostrophe-key mode. A stored value always wins (clamped via [ApostropheKeyMode.fromKey]);
+     * only while it has never been written does D-515's legacy boolean decide (true = [ApostropheKeyMode.ALL],
+     * false = [ApostropheKeyMode.ENGLISH_ONLY], the default).
+     *
+     * @param raw the raw stored values
+     * @return the resolved [ApostropheKeyMode]
+     */
+    fun toApostropheKeyMode(raw: RawSettings): ApostropheKeyMode {
+        return if (raw.apostropheKeyModeKey == null) {
+            if (raw.legacyShowApostropheKey) ApostropheKeyMode.ALL else ApostropheKeyMode.DEFAULT
+        } else {
+            ApostropheKeyMode.fromKey(raw.apostropheKeyModeKey)
+        }
+    }
+    
+    /**
      * Resolves the D-507 combined-key mode. A stored D-507 value always wins (clamped via
      * [CombinedKeyMode.fromKey]); only while it has never been written does D-59's legacy boolean decide,
      * whose two states map losslessly onto the new enum (true = `?123` toggle, false = hidden). A fresh
@@ -403,7 +427,7 @@ object SettingsMapper {
                 MIN_BACKSPACE_REPEAT_INITIAL_DELAY_MS, MAX_BACKSPACE_REPEAT_INITIAL_DELAY_MS
             ),
             bottomInsetMode = BottomInsetMode.fromKey(raw.bottomInsetModeKey),
-            showApostropheKey = raw.showApostropheKey,
+            apostropheKeyMode = toApostropheKeyMode(raw),
             showBottomRowEmojiKey = raw.showBottomRowEmojiKey,
             showAltHints = raw.showAltHints,
             altPopupHysteresisDp = raw.altPopupHysteresisDp.coerceIn(MIN_ALT_POPUP_HYSTERESIS_DP, MAX_ALT_POPUP_HYSTERESIS_DP),

@@ -409,7 +409,10 @@
     <string name="d602_pack_base_label">Básico</string>
     <string name="d601_imported_base_notice">Instalado com qualidade básica: este pacote ainda não inclui todas as melhorias de correção mais recentes (como o alemão). As falhas geralmente vêm dos dados do pacote, não da aplicação - veja o guia de contribuição no repositório do projeto se puder ajudar.</string>
     <string name="d515_apostrophe_key_title">Tecla de apóstrofo</string>
-    <string name="d515_apostrophe_key_summary">Mostrar a tecla de apóstrofo (à direita de l/m) também em teclados não ingleses. Desativado: apenas teclados ingleses.</string>
+    <string name="d515_apostrophe_key_mode_summary">Onde a tecla de apóstrofo (à direita de l/m) é mostrada. Sem ela, o apóstrofo continua na página de símbolos.</string>
+    <string name="d515_apostrophe_key_mode_never">Nunca</string>
+    <string name="d515_apostrophe_key_mode_english_only">Apenas layouts ingleses</string>
+    <string name="d515_apostrophe_key_mode_all">Todos os layouts</string>
     <string name="d516_glide_typing_title">Escrita por gestos (glide typing)</string>
     <string name="d516_glide_typing_summary">Desenhe uma palavra num único traço contínuo sobre as letras para a escrever. Desativado por predefinição; quando ativo, a página de letras só muda através da tecla !?#.</string>
     <string name="d89_f39_title">Escrita por gestos (glide typing)</string>

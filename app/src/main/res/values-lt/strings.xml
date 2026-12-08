@@ -409,7 +409,10 @@
     <string name="d602_pack_base_label">Pagrindas</string>
     <string name="d601_imported_base_notice">Įdiegta pagrindiniu lygiu: šiame pakete dar nėra visų naujausių taisymo patobulinimų (kaip vokiečių). Trūkumai paprastai kyla iš paketo duomenų, o ne iš programos - jei galite padėti, žiūrėkite projekto saugyklos talkininko vadovą.</string>
     <string name="d515_apostrophe_key_title">Apostrofo klavišas</string>
-    <string name="d515_apostrophe_key_summary">Rodyti apostrofo klavišą (dešinėje nuo l/m) ir ne anglų kalbos klaviatūrose. Išjungta: tik anglų klaviatūros.</string>
+    <string name="d515_apostrophe_key_mode_summary">Kur rodomas apostrofo klavišas (dešinėje nuo l/m). Be jo apostrofas lieka simbolių puslapyje.</string>
+    <string name="d515_apostrophe_key_mode_never">Niekada</string>
+    <string name="d515_apostrophe_key_mode_english_only">Tik anglų išdėstymai</string>
+    <string name="d515_apostrophe_key_mode_all">Visi išdėstymai</string>
     <string name="d516_glide_typing_title">Slydantis rašymas (glide typing)</string>
     <string name="d516_glide_typing_summary">Nupiešk žodį viena nenutrūkstama linija per raides ir jis bus parašytas. Pagal nutylėjimą išjungta; įjungus raidžių puslapis keičiasi tik klavišu !?#.</string>
     <string name="d89_f39_title">Slydantis rašymas (glide typing)</string>

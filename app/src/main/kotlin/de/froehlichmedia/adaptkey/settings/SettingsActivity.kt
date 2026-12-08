@@ -345,6 +345,8 @@ class SettingsActivity : SettingsScreenActivity(), PreferenceFragmentCompat.OnPr
             }
         
         override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
+            // Before inflating: the list preferences would otherwise persist their defaults over a legacy value.
+            SettingsStore.migrateLegacyPrefs(SettingsStore.prefs(requireContext()))
             val screen = screen
             if (screen == null) {
                 buildRootScreen()
@@ -474,6 +476,7 @@ class SettingsActivity : SettingsScreenActivity(), PreferenceFragmentCompat.OnPr
             setupListPreferenceCurrentValueSummary(SettingsStore.KEY_BOTTOM_INSET_MODE, R.string.d486_summary)
             // D-507: same treatment as the other plain ListPreferences.
             setupListPreferenceCurrentValueSummary(SettingsStore.KEY_COMBINED_KEY_MODE, R.string.d507_combined_key_summary)
+            setupListPreferenceCurrentValueSummary(SettingsStore.KEY_APOSTROPHE_KEY_MODE, R.string.d515_apostrophe_key_mode_summary)
             
             // D-191: the runtime permission dialog only appears the moment the user actually opts in here,
             // never proactively - turning the toggle on with the permission not yet granted blocks the

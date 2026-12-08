@@ -8,6 +8,7 @@ import de.froehlichmedia.adaptkey.dictionary.AutoMergeAggressiveness
 import de.froehlichmedia.adaptkey.dictionary.AutoSplitMode
 import de.froehlichmedia.adaptkey.dictionary.AutocorrectAggressiveness
 import de.froehlichmedia.adaptkey.dictionary.LearnedWordExpiryWindow
+import de.froehlichmedia.adaptkey.keyboard.ApostropheKeyMode
 import de.froehlichmedia.adaptkey.keyboard.BottomInsetMode
 import de.froehlichmedia.adaptkey.keyboard.CombinedKeyMode
 import de.froehlichmedia.adaptkey.keyboard.KeyProportions
@@ -63,10 +64,26 @@ class SettingsMapperTest {
     }
     
     @Test
-    fun `D-515 showApostropheKey defaults to off and an explicit value passes through`() {
-        assertFalse(SettingsMapper.toAdaptSettings(RawSettings()).showApostropheKey)
-        assertFalse(AdaptSettings().showApostropheKey)
-        assertTrue(SettingsMapper.toAdaptSettings(RawSettings(showApostropheKey = true)).showApostropheKey)
+    fun `apostropheKeyMode defaults to English only at every site`() {
+        assertEquals(ApostropheKeyMode.ENGLISH_ONLY, SettingsMapper.toAdaptSettings(RawSettings()).apostropheKeyMode)
+        assertEquals(ApostropheKeyMode.ENGLISH_ONLY, AdaptSettings().apostropheKeyMode)
+        assertEquals(ApostropheKeyMode.ENGLISH_ONLY, ApostropheKeyMode.DEFAULT)
+    }
+    
+    @Test
+    fun `apostropheKeyMode falls back to the legacy D-515 boolean only while no mode is stored`() {
+        assertEquals(ApostropheKeyMode.ALL, SettingsMapper.toApostropheKeyMode(RawSettings(legacyShowApostropheKey = true)))
+        assertEquals(ApostropheKeyMode.ENGLISH_ONLY, SettingsMapper.toApostropheKeyMode(RawSettings(legacyShowApostropheKey = false)))
+        assertEquals(
+            ApostropheKeyMode.NEVER,
+            SettingsMapper.toApostropheKeyMode(RawSettings(apostropheKeyModeKey = "never", legacyShowApostropheKey = true))
+        )
+        assertEquals(ApostropheKeyMode.ALL, SettingsMapper.toAdaptSettings(RawSettings(apostropheKeyModeKey = "all")).apostropheKeyMode)
+        // A corrupt stored value falls back to the default, not to the legacy boolean.
+        assertEquals(
+            ApostropheKeyMode.ENGLISH_ONLY,
+            SettingsMapper.toApostropheKeyMode(RawSettings(apostropheKeyModeKey = "bogus", legacyShowApostropheKey = true))
+        )
     }
     
     @Test

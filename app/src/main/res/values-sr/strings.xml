@@ -409,7 +409,10 @@
     <string name="d602_pack_base_label">Основа</string>
     <string name="d601_imported_base_notice">Инсталирано са основним квалитетом: овај пакет још не садржи сва најновија побољшања исправки (као немачки). Недостаци обично долазе из података пакета, а не из апликације - ако можете помоћи, видети водич за сараднике у репозиторијуму пројекта.</string>
     <string name="d515_apostrophe_key_title">Тастер апострофа</string>
-    <string name="d515_apostrophe_key_summary">Прикажи тастер апострофа (десно од l/m) и на неенглеским тастатурама. Искључено: само енглеске тастатуре.</string>
+    <string name="d515_apostrophe_key_mode_summary">Где се приказује тастер апострофа (десно од l/m). Без њега апостроф остаје на страници симбола.</string>
+    <string name="d515_apostrophe_key_mode_never">Никад</string>
+    <string name="d515_apostrophe_key_mode_english_only">Само енглески распореди</string>
+    <string name="d515_apostrophe_key_mode_all">Сви распореди</string>
     <string name="d516_glide_typing_title">Клизно куцање (glide typing)</string>
     <string name="d516_glide_typing_summary">Нацртај реч једним повезаним покретом преко слова и биће уписана. Подразумевано искључено; кад је укључено, страна слова мења се само тастером !?#.</string>
     <string name="d89_f39_title">Клизно куцање (glide typing)</string>

@@ -409,7 +409,10 @@
     <string name="d602_pack_base_label">Əsas</string>
     <string name="d601_imported_base_notice">Əsas keyfiyyətlə quraşdırıldı: Bu paketdə ən son düzəliş təkmilləşdirmələri (alman paketindəki kimi) hələ tam deyil. Qüsurlar adətən paketin məlumatlarından gəlir, tətbiqdən yox - kömək edə bilirsinizsə, layihə deposundakı töhfə bələdçisinə baxın.</string>
     <string name="d515_apostrophe_key_title">Apostrof düyməsi</string>
-    <string name="d515_apostrophe_key_summary">Apostrof düyməsini (l/m-dən sağda) ingiliscə olmayan klaviaturalarda da göstər. Bağlı: yalnız ingiliscə klaviaturalar.</string>
+    <string name="d515_apostrophe_key_mode_summary">Apostrof düyməsinin harada göstərildiyi (l/m-dən sağda). Onsuz apostrof simvol səhifəsində qalır.</string>
+    <string name="d515_apostrophe_key_mode_never">Heç vaxt</string>
+    <string name="d515_apostrophe_key_mode_english_only">Yalnız ingilis düzənləri</string>
+    <string name="d515_apostrophe_key_mode_all">Bütün düzənlər</string>
     <string name="d516_glide_typing_title">Sürüşərək yazma (glide typing)</string>
     <string name="d516_glide_typing_summary">Sözu hərflər üzərində fasiləsiz bir xəttlə çizin və yazılsın. Standart olaraq bağlı; açıq olduqda hərf səhifəsi yalnız !?# düyməsi ilə dəyişir.</string>
     <string name="d89_f39_title">Sürüşərək yazma (glide typing)</string>

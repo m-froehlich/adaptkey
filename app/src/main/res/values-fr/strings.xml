@@ -409,7 +409,10 @@
     <string name="d602_pack_base_label">Basique</string>
     <string name="d601_imported_base_notice">Installé avec une qualité de base : ce paquet ne comprend pas encore toutes les dernières améliorations de correction (contrairement à l’allemand). Les anomalies viennent généralement des données du paquet, pas de l’application - voir le guide de contribution dans le dépôt du projet si vous pouvez aider.</string>
     <string name="d515_apostrophe_key_title">Touche apostrophe</string>
-    <string name="d515_apostrophe_key_summary">Afficher la touche apostrophe (à droite de l/m) aussi sur les claviers non anglais. Désactivé : claviers anglais uniquement.</string>
+    <string name="d515_apostrophe_key_mode_summary">Où la touche apostrophe (à droite de l/m) est affichée. Sans elle, l’apostrophe reste sur la page des symboles.</string>
+    <string name="d515_apostrophe_key_mode_never">Jamais</string>
+    <string name="d515_apostrophe_key_mode_english_only">Dispositions anglaises uniquement</string>
+    <string name="d515_apostrophe_key_mode_all">Toutes les dispositions</string>
     <string name="d516_glide_typing_title">Saisie gestuelle (glide typing)</string>
     <string name="d516_glide_typing_summary">Tracez un mot en un seul trait continu sur les lettres pour l\'écrire. Désactivée par défaut ; lorsqu\'elle est active, la page des lettres ne change que via la touche !?#.</string>
     <string name="d89_f39_title">Saisie gestuelle (glide typing)</string>

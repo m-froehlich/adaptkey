@@ -409,7 +409,10 @@
     <string name="d602_pack_base_label">Põhi</string>
     <string name="d601_imported_base_notice">Paigaldatud põhikvaliteedis: selles pakis poleut veel kõik viimased parandus täiustused (nagu saksa keeles). Puudused tulevad tavaliselt pakki andmetest, mitte rakendusest - kui saad aidata, vaata projekti hoidla kaastöö juhendit.</string>
     <string name="d515_apostrophe_key_title">Apostrofi klahv</string>
-    <string name="d515_apostrophe_key_summary">Kuva apostrofi klahv (l/m-st paremal) ka mitteingliskeelsetel klaviatuuridel. Väljas: ainult ingliskeelsed klaviatuurid.</string>
+    <string name="d515_apostrophe_key_mode_summary">Kus apostrofi klahvi näidatakse (l/m-st paremal). Ilma selleta jääb apostrof sümbolilehele.</string>
+    <string name="d515_apostrophe_key_mode_never">Mitte kunagi</string>
+    <string name="d515_apostrophe_key_mode_english_only">Ainult ingliskeelsed paigutused</string>
+    <string name="d515_apostrophe_key_mode_all">Kõik paigutused</string>
     <string name="d516_glide_typing_title">Libisev kirjutamine (glide typing)</string>
     <string name="d516_glide_typing_summary">Joonista sõna ühe katkematu joonega tähtede peale ja see kirjutatakse. Vaikimisi väljas; kui sees, vahetub tähtede leht ainult klahviga !?#.</string>
     <string name="d89_f39_title">Libisev kirjutamine (glide typing)</string>

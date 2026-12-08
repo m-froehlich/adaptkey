@@ -4,6 +4,7 @@
 package de.froehlichmedia.adaptkey.settings
 
 import androidx.preference.PreferenceManager
+import de.froehlichmedia.adaptkey.keyboard.ApostropheKeyMode
 import de.froehlichmedia.adaptkey.keyboard.CombinedKeyMode
 import de.froehlichmedia.adaptkey.prediction.LlmActivationThreshold
 import org.junit.Assert.assertEquals
@@ -193,6 +194,54 @@ class SettingsStoreRoboTest {
             .commit()
         
         assertEquals(CombinedKeyMode.EMOJI, SettingsStore.load(context).combinedKeyMode)
+    }
+    
+    @Test
+    fun apostropheKeyModeFreshInstallIsEnglishOnlyWithNoKeysWritten() {
+        val context = RuntimeEnvironment.getApplication()
+        val prefs = PreferenceManager.getDefaultSharedPreferences(context)
+        
+        assertEquals(ApostropheKeyMode.ENGLISH_ONLY, SettingsStore.load(context).apostropheKeyMode)
+        assertFalse(prefs.contains(SettingsStore.KEY_APOSTROPHE_KEY_MODE))
+        assertFalse(prefs.contains(SettingsStore.KEY_LEGACY_APOSTROPHE_KEY))
+    }
+    
+    @Test
+    fun apostropheKeyModeLegacyTrueMigratesToAllAndScrubsTheOldKey() {
+        val context = RuntimeEnvironment.getApplication()
+        val prefs = PreferenceManager.getDefaultSharedPreferences(context)
+        prefs.edit().putBoolean(SettingsStore.KEY_LEGACY_APOSTROPHE_KEY, true).commit()
+        
+        assertEquals(ApostropheKeyMode.ALL, SettingsStore.load(context).apostropheKeyMode)
+        assertEquals("all", prefs.getString(SettingsStore.KEY_APOSTROPHE_KEY_MODE, null))
+        assertFalse(prefs.contains(SettingsStore.KEY_LEGACY_APOSTROPHE_KEY))
+        // Idempotent: later loads are a plain read of the migrated value.
+        assertEquals(ApostropheKeyMode.ALL, SettingsStore.load(context).apostropheKeyMode)
+    }
+    
+    @Test
+    fun apostropheKeyModeLegacyFalseMigratesToEnglishOnly() {
+        val context = RuntimeEnvironment.getApplication()
+        val prefs = PreferenceManager.getDefaultSharedPreferences(context)
+        prefs.edit().putBoolean(SettingsStore.KEY_LEGACY_APOSTROPHE_KEY, false).commit()
+        
+        assertEquals(ApostropheKeyMode.ENGLISH_ONLY, SettingsStore.load(context).apostropheKeyMode)
+        assertEquals("english_only", prefs.getString(SettingsStore.KEY_APOSTROPHE_KEY_MODE, null))
+        assertFalse(prefs.contains(SettingsStore.KEY_LEGACY_APOSTROPHE_KEY))
+    }
+    
+    @Test
+    fun apostropheKeyModeAStoredModeWinsAndAStaleLegacyKeyIsScrubbed() {
+        val context = RuntimeEnvironment.getApplication()
+        val prefs = PreferenceManager.getDefaultSharedPreferences(context)
+        prefs.edit()
+            .putString(SettingsStore.KEY_APOSTROPHE_KEY_MODE, "never")
+            .putBoolean(SettingsStore.KEY_LEGACY_APOSTROPHE_KEY, true)
+            .commit()
+        
+        assertEquals(ApostropheKeyMode.NEVER, SettingsStore.load(context).apostropheKeyMode)
+        assertEquals("never", prefs.getString(SettingsStore.KEY_APOSTROPHE_KEY_MODE, null))
+        assertFalse(prefs.contains(SettingsStore.KEY_LEGACY_APOSTROPHE_KEY))
     }
     
     @Test

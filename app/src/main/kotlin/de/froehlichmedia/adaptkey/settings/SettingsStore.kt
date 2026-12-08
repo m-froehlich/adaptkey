@@ -8,6 +8,7 @@ import android.content.SharedPreferences
 import android.graphics.Color
 import androidx.preference.PreferenceManager
 import de.froehlichmedia.adaptkey.capitalisation.Abbreviations
+import de.froehlichmedia.adaptkey.keyboard.ApostropheKeyMode
 import de.froehlichmedia.adaptkey.keyboard.CombinedKeyMode
 import de.froehlichmedia.adaptkey.keyboard.KeyboardLayout
 import de.froehlichmedia.adaptkey.keyboard.LayoutRegistry
@@ -115,10 +116,16 @@ object SettingsStore {
     const val KEY_FIELD_SWIPE_SCALE = "d508_field_swipe_scale"
     const val KEY_BACKSPACE_REPEAT_INITIAL_DELAY = "d508_backspace_repeat_initial_delay_ms"
     const val KEY_BOTTOM_INSET_MODE = "d486_bottom_inset_mode"
-    // D-515: the apostrophe key's opt-in for the non-English Latin layouts (QWERTZ/AZERTY); the
-    // English-style QWERTY arrangement always shows it. Default OFF - a German/AZERTY middle row keeps
-    // its canonical length unless the user asks for the extra key.
-    const val KEY_SHOW_APOSTROPHE_KEY = "d515_apostrophe_key"
+    // Where the apostrophe key is shown (never / English layouts only / all layouts), replacing the
+    // D-515 boolean below.
+    const val KEY_APOSTROPHE_KEY_MODE = "d515_apostrophe_key_mode"
+    
+    /**
+     * D-515's boolean (true = the key on the non-English layouts too), kept only as the one-time
+     * migration source for [KEY_APOSTROPHE_KEY_MODE] (and for old backups that still import it):
+     * [loadApostropheKeyMode] removes it once read.
+     */
+    const val KEY_LEGACY_APOSTROPHE_KEY = "d515_apostrophe_key"
     
     // D-555: the dedicated bottom-row emoji key right of the combined `!?#` key (default ON - the
     // user's revised assessment: emojis matter in some situations, and the row funds the key from
@@ -233,8 +240,8 @@ object SettingsStore {
     /** Default stored boolean for the D-618 verbatim-chip toggle (on - S-06 stays the default affordance). */
     const val DEF_SHOW_VERBATIM_CHIP = true
 
-    /** Default stored boolean for the D-515 apostrophe-key-on-non-English-layouts toggle (off). */
-    const val DEF_SHOW_APOSTROPHE_KEY = false
+    /** Default of the legacy D-515 boolean (off = English layouts only). */
+    const val DEF_LEGACY_APOSTROPHE_KEY = false
     
     /** Default stored boolean for the D-555 bottom-row emoji-key toggle (on - default-on per the plan). */
     const val DEF_SHOW_BOTTOM_ROW_EMOJI_KEY = true
@@ -263,6 +270,8 @@ object SettingsStore {
         // D-507: captured before [loadCombinedKeyMode]'s one-time migration removes the legacy key, so
         // the RawSettings below always describes the same pre-migration snapshot.
         val legacySymbolKeyEnabled = p.getBoolean(KEY_SYMBOL_KEY, true)
+        // Same for the apostrophe key's legacy boolean ([loadApostropheKeyMode]).
+        val legacyApostropheKey = p.getBoolean(KEY_LEGACY_APOSTROPHE_KEY, DEF_LEGACY_APOSTROPHE_KEY)
         val raw = RawSettings(
             spaceWeight = p.getInt(KEY_SPACE_WEIGHT, DEF_SPACE_WEIGHT) / WEIGHT_SCALE,
             commaWeight = p.getInt(KEY_COMMA_WEIGHT, DEF_COMMA_WEIGHT) / WEIGHT_SCALE,
@@ -316,7 +325,8 @@ object SettingsStore {
             fieldSwipeScalePercent = p.getInt(KEY_FIELD_SWIPE_SCALE, DEF_FIELD_SWIPE_SCALE),
             backspaceRepeatInitialDelayMs = p.getInt(KEY_BACKSPACE_REPEAT_INITIAL_DELAY, DEF_BACKSPACE_REPEAT_INITIAL_DELAY).toLong(),
             bottomInsetModeKey = p.getString(KEY_BOTTOM_INSET_MODE, null),
-            showApostropheKey = p.getBoolean(KEY_SHOW_APOSTROPHE_KEY, DEF_SHOW_APOSTROPHE_KEY),
+            apostropheKeyModeKey = loadApostropheKeyMode(p),
+            legacyShowApostropheKey = legacyApostropheKey,
             showBottomRowEmojiKey = p.getBoolean(KEY_SHOW_BOTTOM_ROW_EMOJI_KEY, DEF_SHOW_BOTTOM_ROW_EMOJI_KEY),
             showAltHints = p.getBoolean(KEY_ALT_HINTS_VISIBLE, DEF_ALT_HINTS_VISIBLE)
         )
@@ -361,13 +371,73 @@ object SettingsStore {
         if (!p.contains(KEY_SYMBOL_KEY)) {
             return null
         }
-        val migrated = if (p.getBoolean(KEY_SYMBOL_KEY, true)) {
-            CombinedKeyMode.DEFAULT.name.lowercase()
-        } else {
-            CombinedKeyMode.OFF.name.lowercase()
-        }
+        val migrated = combinedKeyModeFromLegacy(p.getBoolean(KEY_SYMBOL_KEY, true))
         p.edit().putString(KEY_COMBINED_KEY_MODE, migrated).remove(KEY_SYMBOL_KEY).apply()
         return migrated
+    }
+    
+    /**
+     * Reads the apostrophe-key mode's stored string, migrating D-515's boolean exactly once: while the
+     * new key has never been written, the old meaning is persisted under it (true = `all`, false =
+     * `english_only`). The legacy key is removed whenever present, so a stale boolean (e.g. from an old
+     * backup import) never lingers. Like [loadCombinedKeyMode] this is a persistence cleanup only -
+     * [SettingsMapper.toApostropheKeyMode] derives the same answer from the un-migrated [RawSettings].
+     * Cheap: two in-memory map reads, and an async [SharedPreferences.Editor.apply] at most once.
+     *
+     * @param p the shared default preferences
+     * @return the stored mode value, or null while neither the mode nor the legacy boolean was written
+     */
+    private fun loadApostropheKeyMode(p: SharedPreferences): String? {
+        val stored = p.getString(KEY_APOSTROPHE_KEY_MODE, null)
+        if (!p.contains(KEY_LEGACY_APOSTROPHE_KEY)) {
+            return stored
+        }
+        if (stored != null) {
+            p.edit().remove(KEY_LEGACY_APOSTROPHE_KEY).apply()
+            return stored
+        }
+        val migrated = apostropheKeyModeFromLegacy(p.getBoolean(KEY_LEGACY_APOSTROPHE_KEY, DEF_LEGACY_APOSTROPHE_KEY))
+        p.edit().putString(KEY_APOSTROPHE_KEY_MODE, migrated).remove(KEY_LEGACY_APOSTROPHE_KEY).apply()
+        return migrated
+    }
+    
+    private fun combinedKeyModeFromLegacy(symbolKey: Boolean): String =
+        (if (symbolKey) CombinedKeyMode.DEFAULT else CombinedKeyMode.OFF).name.lowercase()
+    
+    private fun apostropheKeyModeFromLegacy(apostropheKey: Boolean): String =
+        (if (apostropheKey) ApostropheKeyMode.ALL else ApostropheKeyMode.ENGLISH_ONLY).name.lowercase()
+    
+    /**
+     * Runs the one-time legacy-boolean migrations ([loadCombinedKeyMode], [loadApostropheKeyMode]) without
+     * a full [load]. The settings screen calls this before inflating, since its list preferences would
+     * otherwise persist their XML default under the new key first and shadow a legacy value.
+     *
+     * @param p the shared default preferences
+     */
+    fun migrateLegacyPrefs(p: SharedPreferences) {
+        loadCombinedKeyMode(p)
+        loadApostropheKeyMode(p)
+    }
+    
+    /**
+     * Rewrites the legacy booleans in an imported settings map (a backup made before the mode keys
+     * existed) into their mode keys, so they win over the importing device's stored mode. A mode key
+     * already in the map takes precedence; the legacy keys themselves are always dropped.
+     *
+     * @param settings the backup's settings map
+     * @return the map to apply
+     */
+    fun translateLegacySettings(settings: Map<String, Any>): Map<String, Any> {
+        val result = LinkedHashMap(settings)
+        val symbolKey = result.remove(KEY_SYMBOL_KEY)
+        if (symbolKey is Boolean && KEY_COMBINED_KEY_MODE !in result) {
+            result[KEY_COMBINED_KEY_MODE] = combinedKeyModeFromLegacy(symbolKey)
+        }
+        val apostropheKey = result.remove(KEY_LEGACY_APOSTROPHE_KEY)
+        if (apostropheKey is Boolean && KEY_APOSTROPHE_KEY_MODE !in result) {
+            result[KEY_APOSTROPHE_KEY_MODE] = apostropheKeyModeFromLegacy(apostropheKey)
+        }
+        return result
     }
     
     /**
@@ -518,7 +588,7 @@ object SettingsStore {
         KEY_FIELD_SWIPE_SCALE,
         KEY_BACKSPACE_REPEAT_INITIAL_DELAY,
         KEY_NUMBER_ROW,
-        KEY_SHOW_APOSTROPHE_KEY,
+        KEY_APOSTROPHE_KEY_MODE,
         KEY_COMBINED_KEY_MODE,
         KEY_SHOW_BOTTOM_ROW_EMOJI_KEY,
         KEY_ALT_HINTS_VISIBLE,

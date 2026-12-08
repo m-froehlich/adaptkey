@@ -409,7 +409,10 @@
     <string name="d602_pack_base_label">Basis</string>
     <string name="d601_imported_base_notice">Geïnstalleerd in basiskwaliteit: dit pakket bevat nog niet alle nieuwste verbeteringen van de correcties (zoals het Duitse). Gebreken komen meestal uit de pakketgegevens, niet uit de app - zie de bijdragegids in de projectrepository als je kunt helpen.</string>
     <string name="d515_apostrophe_key_title">Apostroftoets</string>
-    <string name="d515_apostrophe_key_summary">Toon de apostroftoets (rechts van l/m) ook op niet-Engelse toetsenborden. Uit: alleen Engelse toetsenborden.</string>
+    <string name="d515_apostrophe_key_mode_summary">Waar de apostroftoets (rechts van l/m) wordt getoond. Zonder deze toets blijft de apostrof op de symboolpagina.</string>
+    <string name="d515_apostrophe_key_mode_never">Nooit</string>
+    <string name="d515_apostrophe_key_mode_english_only">Alleen Engelse indelingen</string>
+    <string name="d515_apostrophe_key_mode_all">Alle indelingen</string>
     <string name="d516_glide_typing_title">Glide-typen (veegtypen)</string>
     <string name="d516_glide_typing_summary">Trek een woord in één doorlopende lijn over de letters om het te typen. Standaard uit; wanneer ingeschakeld, wisselt de letterspagina alleen via de !?#-toets.</string>
     <string name="d89_f39_title">Glide-typen (veegtypen)</string>

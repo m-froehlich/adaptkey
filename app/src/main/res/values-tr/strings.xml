@@ -409,7 +409,10 @@
     <string name="d602_pack_base_label">Temel</string>
     <string name="d601_imported_base_notice">Temel kalitede kuruldu: bu paket en son düzeltme iyileştirmelerinin (Almanca paketteki gibi) tamamını henüz içermiyor. Kusurlar genellikle paket verilerinden gelir, uygulamadan değil - yardımcı olabilirseniz proje deposundaki katkı kılavuzuna bakın.</string>
     <string name="d515_apostrophe_key_title">Kesme işareti tuşu</string>
-    <string name="d515_apostrophe_key_summary">Kesme işareti tuşunu (l/m\'nin sağında) İngilizce olmayan klavyelerde de göster. Kapalı: yalnızca İngilizce klavyeler.</string>
+    <string name="d515_apostrophe_key_mode_summary">Kesme işareti tuşunun nerede gösterileceği (l/m tuşunun sağında). Tuş olmadan kesme işareti sembol sayfasında kalır.</string>
+    <string name="d515_apostrophe_key_mode_never">Asla</string>
+    <string name="d515_apostrophe_key_mode_english_only">Yalnızca İngilizce düzenler</string>
+    <string name="d515_apostrophe_key_mode_all">Tüm düzenler</string>
     <string name="d516_glide_typing_title">Kaydırarak yazma (glide typing)</string>
     <string name="d516_glide_typing_summary">Bir kelimeyi harflerin üzerinde kesintisiz bir çizgiyle çizin ve yazılsın. Varsayılan olarak kapalı; açıkken harf sayfası yalnızca !?# tuşuyla değişir.</string>
     <string name="d89_f39_title">Kaydırarak yazma (glide typing)</string>

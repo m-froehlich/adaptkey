@@ -409,7 +409,10 @@
     <string name="d602_pack_base_label">Základ</string>
     <string name="d601_imported_base_notice">Nainštalované v základnej kvalite: tento balík ešte neobsahuje všetky najnovšie vylepšenia opráv (ako nemecký). Nedokonalosti zvyčajne pochádzajú z dát balíka, nie z aplikácie - ak môžete pomôcť, pozrite príručku pre prispievateľov v repozitári projektu.</string>
     <string name="d515_apostrophe_key_title">Klávesa apostrofu</string>
-    <string name="d515_apostrophe_key_summary">Zobraziť klávesu apostrofu (vpravo od l/m) aj na neanglických klávesniciach. Vypnuté: iba anglické klávesnice.</string>
+    <string name="d515_apostrophe_key_mode_summary">Kde sa zobrazuje klávesa apostrofu (vpravo od l/m). Bez nej zostáva apostrof na stránke symbolov.</string>
+    <string name="d515_apostrophe_key_mode_never">Nikdy</string>
+    <string name="d515_apostrophe_key_mode_english_only">Iba anglické rozloženia</string>
+    <string name="d515_apostrophe_key_mode_all">Všetky rozloženia</string>
     <string name="d516_glide_typing_title">Ťahanie prstom (glide typing)</string>
     <string name="d516_glide_typing_summary">Nakreslite slovo jedným súvislým ťahom cez písmená a bude napísané. Predvolene vypnuté; pri zapnutí sa stránka písmen prepína iba klávesou !?#.</string>
     <string name="d89_f39_title">Ťahanie prstom (glide typing)</string>

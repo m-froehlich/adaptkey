@@ -409,7 +409,10 @@
     <string name="d602_pack_base_label">Alap</string>
     <string name="d601_imported_base_notice">Alap minőségben telepítve: ez a csomag még nem tartalmazza a legújabb javítási fejlesztéseket (mint a német). A hibák általában a csomag adataiból származnak, nem az alkalmazásból - ha tudsz segíteni, lásd a projekttároló hozzájárulási útmutatóját.</string>
     <string name="d515_apostrophe_key_title">Aposztróf billentyű</string>
-    <string name="d515_apostrophe_key_summary">Az aposztróf billentyű (az l/m jobb oldalán) megjelenítése a nem angol billentyűzeteken is. Ki: csak angol billentyűzeteken.</string>
+    <string name="d515_apostrophe_key_mode_summary">Hol jelenjen meg az aposztróf billentyű (az l/m jobb oldalán). Nélküle az aposztróf a szimbólumoldalon marad.</string>
+    <string name="d515_apostrophe_key_mode_never">Soha</string>
+    <string name="d515_apostrophe_key_mode_english_only">Csak angol kiosztások</string>
+    <string name="d515_apostrophe_key_mode_all">Minden kiosztás</string>
     <string name="d516_glide_typing_title">Csúszó gépelés (glide typing)</string>
     <string name="d516_glide_typing_summary">Rajzolj egy szót egy folyamatos vonallal a betűk fölött, és beíródik. Alapból ki; bekapcsolva a betűoldal csak a !?# gombbal vált.</string>
     <string name="d89_f39_title">Csúszó gépelés (glide typing)</string>

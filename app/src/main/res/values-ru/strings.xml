@@ -409,7 +409,10 @@
     <string name="d602_pack_base_label">База</string>
     <string name="d601_imported_base_notice">Установлено с базовым качеством: в этом пакете ещё нет всех последних улучшений исправлений (как в немецком). Недочёты обычно исходят из данных пакета, а не из самой программы - если можете помочь, см. руководство для участников в репозитории проекта.</string>
     <string name="d515_apostrophe_key_title">Клавиша апострофа</string>
-    <string name="d515_apostrophe_key_summary">Показывать клавишу апострофа (справа от l/m) и на неанглийских клавиатурах. Выкл.: только английские клавиатуры.</string>
+    <string name="d515_apostrophe_key_mode_summary">Где показывается клавиша апострофа (справа от l/m). Без неё апостроф остаётся на странице символов.</string>
+    <string name="d515_apostrophe_key_mode_never">Никогда</string>
+    <string name="d515_apostrophe_key_mode_english_only">Только английские раскладки</string>
+    <string name="d515_apostrophe_key_mode_all">Все раскладки</string>
     <string name="d516_glide_typing_title">Непрерывный ввод (glide typing)</string>
     <string name="d516_glide_typing_summary">Проведите слово одной непрерывной линией по буквам, чтобы его набрать. По умолчанию выключено; когда включено, страница букв переключается только клавишей !?#.</string>
     <string name="d89_f39_title">Непрерывный ввод (glide typing)</string>

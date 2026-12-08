@@ -409,7 +409,10 @@
     <string name="d602_pack_base_label">Asas</string>
     <string name="d601_imported_base_notice">Dipasang dengan kualiti asas: pakej ini belum memuatkan semua penambahbaikan pembetulan terkini (seperti pakej Jerman). Masalah biasanya datang daripada data pakej, bukan daripada aplikasi - lihat panduan sumbangan dalam repositori projek jika anda boleh membantu.</string>
     <string name="d515_apostrophe_key_title">Kekunci apostrof</string>
-    <string name="d515_apostrophe_key_summary">Paparkan kekunci apostrof (di kanan l/m) pada papan kekunci bukan Inggeris juga. Mati: papan kekunci Inggeris sahaja.</string>
+    <string name="d515_apostrophe_key_mode_summary">Di mana kekunci apostrof dipaparkan (di kanan l/m). Tanpanya, apostrof kekal di halaman simbol.</string>
+    <string name="d515_apostrophe_key_mode_never">Tidak sekali-kali</string>
+    <string name="d515_apostrophe_key_mode_english_only">Susun atur Inggeris sahaja</string>
+    <string name="d515_apostrophe_key_mode_all">Semua susun atur</string>
     <string name="d516_glide_typing_title">Taipan luncur (glide typing)</string>
     <string name="d516_glide_typing_summary">Lukis satu perkataan dalam satu garisan berterusan merentas huruf untuk menaipnya. Dimatikan secara lalai; semasa aktif, halaman huruf hanya bertukar melalui kekunci !?#.</string>
     <string name="d89_f39_title">Taipan luncur (glide typing)</string>

@@ -9,14 +9,16 @@
         android:summary="@string/c09_summary"
         android:defaultValue="true" />
 
-    <!-- D-515: the dedicated apostrophe key (D-512) on the NON-English Latin layouts - default off,
-         so a German/AZERTY middle row keeps its canonical length; the English-style QWERTY arrangement
-         always shows the key (the view resolves the effective flag per layout kind). -->
-    <SwitchPreferenceCompat
-        android:key="d515_apostrophe_key"
+    <!-- Where the dedicated apostrophe key (D-512) shows: never / English layouts only (default) /
+         all layouts. Replaces the D-515 switch; its stored boolean is migrated on load. A plain
+         ListPreference like d507 - the current choice shows in the row (D-419). -->
+    <ListPreference
+        android:key="d515_apostrophe_key_mode"
         android:title="@string/d515_apostrophe_key_title"
-        android:summary="@string/d515_apostrophe_key_summary"
-        android:defaultValue="false" />
+        android:summary="@string/d515_apostrophe_key_mode_summary"
+        android:entries="@array/d515_apostrophe_key_mode_labels"
+        android:entryValues="@array/d515_apostrophe_key_mode_values"
+        android:defaultValue="english_only" />
 
     <!-- D-507: the combined key's slot function, one three-value setting (the user's own decision -
          a single enum instead of two coupled booleans, so "both at once" cannot exist and no

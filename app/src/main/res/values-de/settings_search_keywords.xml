@@ -59,7 +59,7 @@
 
         <!-- Layout -->
         <item>c09_number_row|Zahl, Zahlen, Ziffern, 123, obere Reihe, Zahlenreihe</item>
-        <item>d515_apostrophe_key|Hochkomma, Auslassungszeichen, Anführungszeichen, Satzzeichen</item>
+        <item>d515_apostrophe_key_mode|Hochkomma, Auslassungszeichen, Anführungszeichen, Satzzeichen</item>
         <item>d507_combined_key_mode|Emoji, Sonderzeichen, Symbole, Satzzeichen</item>
         <item>d555_bottom_row_emoji_key|Emoji, Smiley, Emoticon</item>
         <item>d636_alt_hints_visible|Ecken, Eckzeichen, Symbole, lange drücken, Alternativen, anzeigen, verstecken, ausblenden, aufgeräumte Tasten</item>

@@ -409,7 +409,10 @@
     <string name="d602_pack_base_label">Perus</string>
     <string name="d601_imported_base_notice">Asennettu perustasolla: tämä paketti ei sisä vielä kaikkia uusimpia korjausparannuksia (kuten saksalainen). Viat johtuvat yleensä paketin tiedoista, ei sovelluksesta - katso projektin varaston avustusopas, jos voit auttaa.</string>
     <string name="d515_apostrophe_key_title">Heittomerkkinäppäin</string>
-    <string name="d515_apostrophe_key_summary">Näytä heittomerkkinäppäin (l/m:n oikealla puolella) myös ei-enganninkielisillä näppäimistöillä. Pois käytöstä: vain englanninkieliset näppäimistöt.</string>
+    <string name="d515_apostrophe_key_mode_summary">Missä heittomerkkinäppäin näytetään (l/m:n oikealla puolella). Ilman sitä heittomerkki löytyy yhä symbolisivulta.</string>
+    <string name="d515_apostrophe_key_mode_never">Ei koskaan</string>
+    <string name="d515_apostrophe_key_mode_english_only">Vain englanninkieliset asettelut</string>
+    <string name="d515_apostrophe_key_mode_all">Kaikki asettelut</string>
     <string name="d516_glide_typing_title">Liukukirjoitus (glide typing)</string>
     <string name="d516_glide_typing_summary">Piirrä sana yhtenäisenä viivana kirjainten yli kirjoittaaksesi sen. Oletuksena pois; kun käytössä, kirjainsivu vaihtuu vain !?#-näppäimellä.</string>
     <string name="d89_f39_title">Liukukirjoitus (glide typing)</string>

@@ -409,7 +409,10 @@
     <string name="d602_pack_base_label">Basis</string>
     <string name="d601_imported_base_notice">Installeret i basiskvalitet: denne pakke indeholder endnu ikke alle de nyeste korrektionsforbedringer (som den tyske gør). Fejl kommer normalt fra pakkens data, ikke fra appen - se bidragsguiden i projektets repo, hvis du kan hjælpe.</string>
     <string name="d515_apostrophe_key_title">Apostroftast</string>
-    <string name="d515_apostrophe_key_summary">Vis apostroftasten (til højre for l/m) også på ikke-engelske tastaturer. Fra: kun engelske tastaturer.</string>
+    <string name="d515_apostrophe_key_mode_summary">Hvor apostroftasten vises (til højre for l/m). Uden den findes apostroffen stadig på symbolsiden.</string>
+    <string name="d515_apostrophe_key_mode_never">Aldrig</string>
+    <string name="d515_apostrophe_key_mode_english_only">Kun engelske layouts</string>
+    <string name="d515_apostrophe_key_mode_all">Alle layouts</string>
     <string name="d516_glide_typing_title">Glide-indtastning (strøgskrivning)</string>
     <string name="d516_glide_typing_summary">Tegn et ord i én sammenhængende bevægelse over bogstaverne for at skrive det. Fra som standard; når til, skifter bogstavssiden kun via !?#-tasten.</string>
     <string name="d89_f39_title">Glide-indtastning (strøgskrivning)</string>

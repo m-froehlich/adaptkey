@@ -409,7 +409,10 @@
     <string name="d602_pack_base_label">Base</string>
     <string name="d601_imported_base_notice">Installato con qualità di base: questo pacchetto non include ancora tutti gli ultimi miglioramenti di correzione (come quello tedesco). Le imperfezioni di solito derivano dai dati del pacchetto, non dall’app - consulta la guida per i contributi nel repository del progetto se puoi aiutare.</string>
     <string name="d515_apostrophe_key_title">Tasto apostrofo</string>
-    <string name="d515_apostrophe_key_summary">Mostra il tasto apostrofo (a destra di l/m) anche sulle tastiere non inglesi. Disattivato: solo tastiere inglesi.</string>
+    <string name="d515_apostrophe_key_mode_summary">Dove viene mostrato il tasto apostrofo (a destra di l/m). Senza di esso, l’apostrofo resta nella pagina dei simboli.</string>
+    <string name="d515_apostrophe_key_mode_never">Mai</string>
+    <string name="d515_apostrophe_key_mode_english_only">Solo layout inglesi</string>
+    <string name="d515_apostrophe_key_mode_all">Tutti i layout</string>
     <string name="d516_glide_typing_title">Scrittura gestuale (glide typing)</string>
     <string name="d516_glide_typing_summary">Disegna una parola con un unico tratto continuo sulle lettere per scriverla. Disattivata per impostazione predefinita; quando attiva, la pagina delle lettere cambia solo tramite il tasto !?#.</string>
     <string name="d89_f39_title">Scrittura gestuale (glide typing)</string>

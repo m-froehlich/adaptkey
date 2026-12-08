@@ -409,7 +409,10 @@
     <string name="d602_pack_base_label">De bază</string>
     <string name="d601_imported_base_notice">Instalat cu calitate de bază: acest pachet nu include încă toate cele mai recente îmbunătățiri de corectare (ca cel german). Defectele provin de obicei din datele pachetului, nu din aplicație - vezi ghidul de contribuție în depozitul proiectului dacă poți ajuta.</string>
     <string name="d515_apostrophe_key_title">Tasta apostrof</string>
-    <string name="d515_apostrophe_key_summary">Afișează tasta apostrof (la dreapta lui l/m) și pe tastaturile neengleze. Dezactivat: doar tastaturi engleze.</string>
+    <string name="d515_apostrophe_key_mode_summary">Unde este afișată tasta apostrof (la dreapta lui l/m). Fără ea, apostroful rămâne pe pagina de simboluri.</string>
+    <string name="d515_apostrophe_key_mode_never">Niciodată</string>
+    <string name="d515_apostrophe_key_mode_english_only">Doar aranjamente engleze</string>
+    <string name="d515_apostrophe_key_mode_all">Toate aranjamentele</string>
     <string name="d516_glide_typing_title">Tastare prin glisare (glide typing)</string>
     <string name="d516_glide_typing_summary">Desenează un cuvânt într-o singură linie continuă peste litere pentru a-l scrie. Dezactivat în mod implicit; când este activ, pagina de litere comută doar prin tasta !?#.</string>
     <string name="d89_f39_title">Tastare prin glisare (glide typing)</string>

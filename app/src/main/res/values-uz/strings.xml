@@ -409,7 +409,10 @@
     <string name="d602_pack_base_label">Asos</string>
     <string name="d601_imported_base_notice">Asos sifatda o‘rnatildi: bu paketda eng so‘nggi tuzatish yaxshilanishlari (nemis paketidagi kabi) hali to‘liq emas. Kamchiliklar odatda paket ma’lumotlaridan keladi, ilovadan emas - yordam bera olsangiz, loyiha omboridagi hissa qo‘shuvchilar qo‘llanmasiga qarang.</string>
     <string name="d515_apostrophe_key_title">Apostrof tugmasi</string>
-    <string name="d515_apostrophe_key_summary">Apostrof tugmasini (l/m dan oʻngda) inglizcha boʻlmagan klaviaturalarda ham koʻrsatish. Oʻchirilgan: faqat inglizcha klaviaturalar.</string>
+    <string name="d515_apostrophe_key_mode_summary">Apostrof tugmasi qayerda koʻrsatiladi (l/m dan oʻngda). Usiz apostrof belgilar sahifasida qoladi.</string>
+    <string name="d515_apostrophe_key_mode_never">Hech qachon</string>
+    <string name="d515_apostrophe_key_mode_english_only">Faqat inglizcha tartiblar</string>
+    <string name="d515_apostrophe_key_mode_all">Barcha tartiblar</string>
     <string name="d516_glide_typing_title">Sirishtirib yozish (glide typing)</string>
     <string name="d516_glide_typing_summary">So\'zni harflar ustidan uzluksiz bir chiziq bilan chizing va yoziladi. Standart bo\'yicha o\'chirilgan; yoqilganda harflar sahifasi faqat !?# tugmasi orqali almashadi.</string>
     <string name="d89_f39_title">Sirishtirib yozish (glide typing)</string>

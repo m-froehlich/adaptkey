@@ -61,7 +61,7 @@
 
         <!-- Layout -->
         <item>c09_number_row|number, numbers, digits, 123, top row</item>
-        <item>d515_apostrophe_key|quote, \', punctuation, apostrophe</item>
+        <item>d515_apostrophe_key_mode|quote, \', punctuation, apostrophe</item>
         <item>d507_combined_key_mode|emoji, symbols, special characters, punctuation</item>
         <item>d555_bottom_row_emoji_key|emoji, smiley, emoticon, 😊</item>
         <item>d636_alt_hints_visible|corner, corners, glyphs, symbols on keys, long press, alternatives, hide, cleaner keys</item>

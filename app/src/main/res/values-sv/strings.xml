@@ -409,7 +409,10 @@
     <string name="d602_pack_base_label">Bas</string>
     <string name="d601_imported_base_notice">Installerad i bas kvalitet: det här paketet innehåller ännu inte alla de senaste korrigeringförbättringarna (som det tyska gör). Brister kommer vanligtvis från paketets data, inte från appen - se bidragsguiden i projektets arkiv om du kan hjälpa till.</string>
     <string name="d515_apostrophe_key_title">Apostroftangent</string>
-    <string name="d515_apostrophe_key_summary">Visa apostroftangenten (till höger om l/m) även på icke-engelska tangentbord. Av: endast engelska tangentbord.</string>
+    <string name="d515_apostrophe_key_mode_summary">Var apostroftangenten visas (till höger om l/m). Utan den finns apostrofen kvar på symbolsidan.</string>
+    <string name="d515_apostrophe_key_mode_never">Aldrig</string>
+    <string name="d515_apostrophe_key_mode_english_only">Endast engelska layouter</string>
+    <string name="d515_apostrophe_key_mode_all">Alla layouter</string>
     <string name="d516_glide_typing_title">Glide-typing (svepskrivning)</string>
     <string name="d516_glide_typing_summary">Rita ett ord i ett sammanhängande stråk över bokstäverna för att skriva det. Av som standard; när det är på byter bokstavssidan sida endast via !?#-tangenten.</string>
     <string name="d89_f39_title">Glide-typing (svepskrivning)</string>
