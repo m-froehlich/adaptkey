@@ -69,6 +69,9 @@ import de.froehlichmedia.adaptkey.dictionary.AutoSplitMode
 import de.froehlichmedia.adaptkey.dictionary.AutocorrectAggressiveness
 import de.froehlichmedia.adaptkey.dictionary.BlacklistCategory
 import de.froehlichmedia.adaptkey.dictionary.BlacklistOrigin
+import de.froehlichmedia.adaptkey.dictionary.ContactNameDictionaryStore
+import de.froehlichmedia.adaptkey.dictionary.ContactNameLexicon
+import de.froehlichmedia.adaptkey.dictionary.ContactNamesSource
 import de.froehlichmedia.adaptkey.dictionary.CorrectionConfidence
 import de.froehlichmedia.adaptkey.dictionary.DictionaryLoader
 import de.froehlichmedia.adaptkey.dictionary.DictionaryStore
@@ -626,6 +629,14 @@ class AdaptKeyService : InputMethodService() {
     private var contactEmailCache: List<String>? = null
     private val contactsExecutor = Executors.newSingleThreadExecutor()
     
+    // Address-book names as in-memory known words (contact_names_enabled): one lexicon shared by the
+    // per-language read-side decorators the providers and capitalisation engines run on. Never persisted.
+    private val contactNameLexicon = ContactNameLexicon()
+    private var contactNameStores: Map<Language, ContactNameDictionaryStore> = emptyMap()
+    private val contactNamesSource by lazy {
+        ContactNamesSource(this, handler, contactsExecutor, contactNameLexicon) { prewarmContactNameStores() }
+    }
+    
     // A-03: the text before the cursor captured at token start, so the language of the recent context
     // (this text plus the token being typed) can be judged without re-reading the field per keystroke.
     private var tokenContextBefore = ""
@@ -1135,15 +1146,19 @@ class AdaptKeyService : InputMethodService() {
      */
     private fun installStores(newStores: Map<Language, DictionaryStore>) {
         stores = newStores
+        contactNameStores = newStores.mapValues { (_, store) -> ContactNameDictionaryStore(store, contactNameLexicon) }
         autocorrectAggressiveness = settings.autocorrectAggressiveness
-        providers = newStores.mapValues { (language, store) ->
+        providers = contactNameStores.mapValues { (language, store) ->
             DictionarySuggestionProvider(
                 store, config.maxSuggestions * 2, autocorrectAggressiveness,
                 LanguageRulesRegistry.rulesFor(language), SettingsStore.loadDiacriticFolding(this, language),
                 keyboardProximity = KeyboardProximityRegistry.forLayoutKind(LayoutRegistry.kindFor(language))
             )
         }
-        engines = newStores.mapValues { (language, store) -> CapitalisationEngine(store, CasingRulesRegistry.rulesFor(language)) }
+        engines = contactNameStores.mapValues { (language, store) -> CapitalisationEngine(store, CasingRulesRegistry.rulesFor(language)) }
+        if (!contactNameLexicon.index.isEmpty()) {
+            prewarmContactNameStores()
+        }
         rebuildLanguageClassifiers()
         var activeLanguageChanged = false
         val persisted = ActiveLanguageStore.load(this)
@@ -1640,7 +1655,7 @@ class AdaptKeyService : InputMethodService() {
             autocorrectAggressiveness = s.autocorrectAggressiveness
             controller = SuggestionController(config)
             if (this::stores.isInitialized) {
-                providers = stores.mapValues { (language, store) ->
+                providers = contactNameStores.mapValues { (language, store) ->
                     DictionarySuggestionProvider(
                         store, config.maxSuggestions * 2, autocorrectAggressiveness,
                         LanguageRulesRegistry.rulesFor(language), SettingsStore.loadDiacriticFolding(this, language),
@@ -1657,6 +1672,7 @@ class AdaptKeyService : InputMethodService() {
                 provider = providers.getValue(Language.ENGLISH)
             }
         }
+        contactNamesSource.setEnabled(s.contactNamesEnabled)
         keyboardView?.let { view ->
             view.proportions = s.keyProportions
             view.showNumberRow = s.showNumberRow
@@ -2990,6 +3006,12 @@ class AdaptKeyService : InputMethodService() {
         suggestionBar?.visibility = View.VISIBLE
     }
     
+    /** Resolves each contact name's dictionary membership per language off the main thread. */
+    private fun prewarmContactNameStores() {
+        val targets = contactNameStores.values.toList()
+        contactsExecutor.execute { targets.forEach { it.prewarm() } }
+    }
+    
     /**
      * D-191: [CredentialStore]'s own entries plus any already-loaded [contactEmailCache] addresses, wrapped
      * as ordinary (never-persisted) [CredentialEntry] values with `frequency = 0` so they flow through
@@ -3511,6 +3533,7 @@ class AdaptKeyService : InputMethodService() {
         tier3Executor.shutdownNow()
         expensiveSuggestionExecutor.shutdownNow()
         composingPreviewExecutor.shutdownNow()
+        contactNamesSource.release()
         contactsExecutor.shutdownNow()
         onnxProvider?.close()
         onnxProvider = null
@@ -8677,6 +8700,10 @@ class AdaptKeyService : InputMethodService() {
                 dictionaryStore.learnContext(word, context, contextContext)
             }
             LearnOutcome.SKIPPED
+        } else if (bundledCasing == null && isContactOnlyName(word)) {
+            // A contact name the dictionary does not know is already known in memory; learning it (or its
+            // context) would copy the address book into the on-disk store.
+            LearnOutcome.SKIPPED
         } else if (bundledCasing == null && knownInOtherLanguage(word) && shieldedByOtherLanguageCasing(word)) {
             // D-494: a word that is a known word in some OTHER language's bundled dictionary - English above
             // all, which is always consulted here - must never enter this language's learned store. The D-106
@@ -9162,8 +9189,13 @@ class AdaptKeyService : InputMethodService() {
         } else {
             knownInOtherLanguage(signal)
         }
-        if (knownElsewhere) return
+        if (knownElsewhere || isContactOnlyName(signal)) return
         dictionaryStore.learn(signal, contextWord)
+    }
+    
+    /** A contact name ([contactNameLexicon]) the active on-disk dictionary does not know - never learned. */
+    private fun isContactOnlyName(word: String): Boolean {
+        return contactNameLexicon.index.contains(word) && !dictionaryStore.isKnownWord(word)
     }
     
     private fun onSuggestionClicked(item: SuggestionController.DisplayItem) {
