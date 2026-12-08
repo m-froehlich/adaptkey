@@ -51,6 +51,10 @@ class SkinTest {
         assertEquals(KeyStyle.LETTER, gboard.styleFor(KeyCode.EMOJI, null, true))
         assertEquals(KeyStyle.MODIFIER, gboard.styleFor(KeyCode.DELETE, null, true))
         assertTrue(gboard.pillSwitchAndAccentKeys)
+        // Off the letters page, '.' and ',' stay plain keys among the digits and symbols.
+        assertEquals(KeyStyle.LETTER, gboard.styleFor(KeyCode.CHAR, '.', true, lettersSurface = false))
+        assertEquals(KeyStyle.LETTER, gboard.styleFor(KeyCode.CHAR, ',', true, lettersSurface = false))
+        assertEquals(KeyStyle.ACCENT, gboard.styleFor(KeyCode.ENTER, null, true, lettersSurface = false))
     }
     
     @Test
