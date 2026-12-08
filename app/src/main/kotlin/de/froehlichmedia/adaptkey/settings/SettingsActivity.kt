@@ -26,6 +26,7 @@ import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.fragment.app.FragmentManager
 import androidx.core.content.ContextCompat
 import androidx.preference.ListPreference
 import androidx.preference.Preference
@@ -72,10 +73,23 @@ class SettingsActivity : SettingsScreenActivity(), PreferenceFragmentCompat.OnPr
                 .beginTransaction()
                 .replace(R.id.settings_container, SettingsFragment())
                 .commit()
-            // Direct entry into a sub-screen (e.g. from a settings search); back still leads to the root.
-            SettingsScreens.byId(intent.getStringExtra(EXTRA_SCREEN))?.let { screen ->
-                openScreen(screen, intent.getStringExtra(EXTRA_PREFERENCE_KEY))
-            }
+            openDeepLink(intent)
+        }
+    }
+    
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        if (SettingsScreens.byId(intent.getStringExtra(EXTRA_SCREEN)) != null) {
+            supportFragmentManager.popBackStack(null, FragmentManager.POP_BACK_STACK_INCLUSIVE)
+            openDeepLink(intent)
+        }
+    }
+    
+    /** Direct entry into a sub-screen (e.g. from a settings search); back still leads to the root. */
+    private fun openDeepLink(intent: Intent) {
+        SettingsScreens.byId(intent.getStringExtra(EXTRA_SCREEN))?.let { screen ->
+            openScreen(screen, intent.getStringExtra(EXTRA_PREFERENCE_KEY))
         }
     }
     
@@ -174,7 +188,10 @@ class SettingsActivity : SettingsScreenActivity(), PreferenceFragmentCompat.OnPr
                 return
             }
             setPreferencesFromResource(screen.xmlRes, rootKey)
-            arguments?.getString(ARG_PREFERENCE_KEY)?.let { scrollToPreference(it) }
+            // Only on first creation, so a recreated screen keeps the user's own scroll position.
+            if (savedInstanceState == null) {
+                arguments?.getString(ARG_PREFERENCE_KEY)?.let { scrollToPreference(it) }
+            }
             // D-478: the system's per-app language screen only exists from Android 13 (API 33).
             findPreference<Preference>("d478_ui_language")?.isVisible = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
             
@@ -326,6 +343,11 @@ class SettingsActivity : SettingsScreenActivity(), PreferenceFragmentCompat.OnPr
         /** The root page: one entry per sub-screen, with its glyph and a summary of its contents. */
         private fun buildRootScreen() {
             val context = preferenceManager.context
+            // Inflating every screen once persists their XML defaults, as opening the former single page
+            // did - backups (which export prefs.all) then include settings on never-opened screens.
+            for (screen in SettingsScreens.all) {
+                preferenceManager.inflateFromResource(context, screen.xmlRes, null)
+            }
             val root = preferenceManager.createPreferenceScreen(context)
             for (child in SettingsScreens.childrenOf(null)) {
                 root.addPreference(Preference(context).apply {

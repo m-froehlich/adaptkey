@@ -6,6 +6,7 @@ package de.froehlichmedia.adaptkey.settings
 import androidx.appcompat.app.ActionBar
 import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
+import androidx.preference.PreferenceManager
 import de.froehlichmedia.adaptkey.R
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
@@ -43,7 +44,36 @@ class SettingsHierarchyRoboTest {
         "d06_key_haptics", "caps_lock_haptics_enabled", "d278_backup", "d_diag_enabled", "d_diag_log"
     )
     
+    /**
+     * Every `android:defaultValue` of the former settings_preferences.xml. Its seven topic categories'
+     * keys (`cat_*_group`, titles only, never persisted or referenced in code) are gone on purpose: the
+     * root page's entries replace those headers.
+     */
+    private val formerDefaults = mapOf(
+        "d474_touch_learning" to "true", "d398_sustained_language_switch_threshold" to "5",
+        "d615_layout_follows_explicit_language_switch" to "true", "d389_learned_word_expiry_window" to "never",
+        "d177_pending_blacklist_expiry_days" to "7", "d224_save_credentials" to "true",
+        "d191_contacts_suggestions_enabled" to "false", "d353_autocorrect_aggressiveness" to "medium",
+        "d618_verbatim_chip" to "true", "d352_auto_split_mode" to "automatic",
+        "d391_auto_merge_aggressiveness" to "off", "d348_double_tap_backspace_undo" to "true",
+        "c04_highlight_color" to "#FF43A047", "d556_resort_delay_ms" to "0", "c03_max_suggestions" to "8",
+        "d500_auto_capitalisation" to "true", "c10_comma_line_not_sentence_start" to "true",
+        "c07_shift_grace_ms" to "300", "c06_llm_threshold" to "medium", "d32_longpress_delay_ms" to "320",
+        "d614_alt_popup_hysteresis_dp" to "12", "double_tap_delay_ms" to "400",
+        "d508_backspace_repeat_initial_delay_ms" to "400", "d361_backspace_sticky" to "true",
+        "d401_cursor_control" to "true", "d19_surface_swipe" to "true", "g03_swipe_down_dismiss" to "true",
+        "d516_glide_typing" to "false", "d508_space_swipe_scale" to "100", "d508_field_swipe_scale" to "100",
+        "c09_number_row" to "true", "d515_apostrophe_key" to "false", "d507_combined_key_mode" to "symbol",
+        "d555_bottom_row_emoji_key" to "true", "d55_space_below_number_row" to "7",
+        "d55_space_above_space_row" to "7", "c01_space_weight" to "320", "c01_comma_weight" to "140",
+        "c01_period_weight" to "140", "c01_backspace_extra" to "10", "c01_shift_extra" to "0",
+        "d486_bottom_inset_mode" to "auto", "d05_key_sound" to "false", "d06_key_haptics" to "false",
+        "caps_lock_haptics_enabled" to "true", "d_diag_enabled" to "false"
+    )
+    
     private val context get() = RuntimeEnvironment.getApplication()
+    
+    private fun allEntries() = SettingsScreens.all.flatMap { SettingsScreens.entriesOf(context, it) }
     
     private fun shownFragment(activity: SettingsActivity): PreferenceFragmentCompat {
         activity.supportFragmentManager.executePendingTransactions()
@@ -57,6 +87,35 @@ class SettingsHierarchyRoboTest {
         }
         assertEquals("no key may appear on two screens", keys.size, keys.toSet().size)
         assertEquals(formerKeys, keys.toSet())
+    }
+    
+    @Test
+    fun `every former default is unchanged`() {
+        val defaults = allEntries().filter { it.defaultValue != null }.associate { it.key to it.defaultValue }
+        assertEquals(formerDefaults, defaults)
+    }
+    
+    @Test
+    fun `opening only the root persists the defaults of every screen`() {
+        val prefs = PreferenceManager.getDefaultSharedPreferences(context)
+        prefs.edit().clear().commit()
+        Robolectric.buildActivity(SettingsActivity::class.java).setup().get()
+        
+        // As before the split, the string sliders and SeekBarPreferences defaulting to 0 (their initial
+        // value, so androidx skips the write) are not persisted.
+        val sliders = allEntries().filter { it.tag == "LabeledSeekBarPreference" }.map { it.key }.toSet()
+        val expected = formerDefaults - sliders - setOf("d556_resort_delay_ms", "c01_shift_extra")
+        assertEquals(expected, prefs.all.filterKeys { it in expected }.mapValues { it.value.toString() })
+    }
+    
+    @Test
+    fun `a new deep-link intent opens its screen above the root`() {
+        val controller = Robolectric.buildActivity(SettingsActivity::class.java).setup()
+        val activity = controller.get()
+        controller.newIntent(SettingsActivity.intentFor(context, SettingsScreens.LAYOUT, "d486_bottom_inset_mode"))
+        
+        assertNotNull(shownFragment(activity).findPreference<Preference>("d486_bottom_inset_mode"))
+        assertEquals(1, activity.supportFragmentManager.backStackEntryCount)
     }
     
     @Test

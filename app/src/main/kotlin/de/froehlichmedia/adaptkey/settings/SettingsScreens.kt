@@ -29,8 +29,8 @@ data class SettingsScreen(
     val parentId: String? = null
 )
 
-/** A preference declared in a screen's XML. */
-data class SettingsScreenEntry(val key: String, val tag: String) {
+/** A preference declared in a screen's XML; [defaultValue] is the raw `android:defaultValue`, if any. */
+data class SettingsScreenEntry(val key: String, val tag: String, val defaultValue: String? = null) {
     /** Whether this is a group header (category) rather than a setting/action row. */
     val isGroup: Boolean
         get() = tag == "PreferenceCategory" || tag == "PreferenceScreen"
@@ -101,7 +101,9 @@ object SettingsScreens {
                     continue
                 }
                 val key = parser.getAttributeValue(ANDROID_NS, "key") ?: continue
-                result += SettingsScreenEntry(key, parser.name.substringAfterLast('.'))
+                result += SettingsScreenEntry(
+                    key, parser.name.substringAfterLast('.'), parser.getAttributeValue(ANDROID_NS, "defaultValue")
+                )
             }
         } finally {
             parser.close()
