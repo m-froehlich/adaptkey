@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Online build: the privacy claims reflect that this build holds the INTERNET permission
+         (used only for the direct downloads). Overrides the main source set's strings. -->
+    <string name="info_privacy_title">Jokio sekimo, rašymas neprisijungus</string>
+    <string name="info_privacy_summary">Ši internetinė versija turi interneto leidimą tik kalbų paketams ir mini-LLM atsisiųsti jūsų prašymu. Rašymas niekada nenaudoja tinklo; niekas „nesiunčiama namo“.</string>
+    <string name="d89_f18_title">Rašymas neprisijungus</string>
+    <string name="d89_f18_desc">Rašymas niekada nenaudoja tinklo. Ši internetinė versija turi interneto leidimą tik jūsų pačių pradėtiems atsisiuntimams; neprisijungusi versija jo visai neprašo.</string>
+</resources>

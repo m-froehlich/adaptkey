@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Online build: the privacy claims reflect that this build holds the INTERNET permission
+         (used only for the direct downloads). Overrides the main source set's strings. -->
+    <string name="info_privacy_title">Sin rastreo, escritura sin conexión</string>
+    <string name="info_privacy_summary">Esta versión en línea tiene el permiso de Internet solo para descargar, cuando lo pides, paquetes de idioma y el mini-LLM. La escritura nunca usa la red; nada se envía «a casa».</string>
+    <string name="d89_f18_title">Escritura sin conexión</string>
+    <string name="d89_f18_desc">La escritura nunca usa la red. Esta versión en línea tiene el permiso de Internet únicamente para las descargas que inicias tú; la versión sin conexión no solicita ninguno.</string>
+</resources>

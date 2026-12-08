@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Online build: the privacy claims reflect that this build holds the INTERNET permission
+         (used only for the direct downloads). Overrides the main source set's strings. -->
+    <string name="info_privacy_title">Ei seurantaa, kirjoitus offline-tilassa</string>
+    <string name="info_privacy_summary">Tällä online-versiolla on internet-lupa vain kielipakettien ja mini-LLM:n lataamiseen pyynnöstäsi. Kirjoittaminen ei koskaan käytä verkkoa; mitään ei ”soiteta kotiin”.</string>
+    <string name="d89_f18_title">Kirjoitus offline-tilassa</string>
+    <string name="d89_f18_desc">Kirjoittaminen ei koskaan käytä verkkoa. Tällä online-versiolla on internet-lupa yksinomaan itse käynnistämiäsi latauksia varten; offline-versio ei pyydä sitä lainkaan.</string>
+</resources>

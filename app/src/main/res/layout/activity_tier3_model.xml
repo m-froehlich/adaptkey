@@ -11,6 +11,7 @@
         android:orientation="vertical">
 
         <TextView
+            android:id="@+id/tier3_intro"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/c06_model_intro" />
@@ -22,19 +23,84 @@
             android:layout_marginTop="16dp"
             android:textStyle="bold" />
 
-        <Button
-            android:id="@+id/tier3_download"
+        <!-- Online build only (gone in the offline build): the prominent direct download with its
+             progress, and the "Manual install" disclosure row that collapses the section below. -->
+        <LinearLayout
+            android:id="@+id/tier3_direct_section"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:text="@string/c06_model_download" />
+            android:orientation="vertical"
+            android:visibility="gone">
 
-        <Button
-            android:id="@+id/tier3_import"
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/tier3_direct_install"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="@string/net_direct_install" />
+
+            <ProgressBar
+                android:id="@+id/tier3_progress"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:max="100"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/tier3_progress_text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/tier3_cancel"
+                style="?attr/materialButtonOutlinedStyle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@android:string/cancel"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/tier3_manual_toggle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp" />
+
+        </LinearLayout>
+
+        <!-- The manual browser-download + import path: always shown in the offline build, collapsed
+             behind the disclosure row in the online build. -->
+        <LinearLayout
+            android:id="@+id/tier3_manual_section"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="@string/c06_model_import" />
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tier3_manual_hint"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/net_manual_hint"
+                android:visibility="gone" />
+
+            <Button
+                android:id="@+id/tier3_download"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="@string/c06_model_download" />
+
+            <Button
+                android:id="@+id/tier3_import"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/c06_model_import" />
+
+        </LinearLayout>
 
         <Button
             android:id="@+id/tier3_remove"
@@ -44,6 +110,7 @@
             android:text="@string/c06_model_remove" />
 
         <TextView
+            android:id="@+id/tier3_privacy"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"

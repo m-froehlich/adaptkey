@@ -536,5 +536,25 @@
     <string name="d89_f39_title">Glide typing</string>
     <string name="d89_f39_desc">Optional: draw a word in one continuous stroke across the letters, and the best match is typed for you - with dictionary, diacritic folding and personal context. Off by default.</string>
     <string name="d89_footer_note">Note: since the alternative key-assignment reform, the letters page makes practically all relevant characters directly available - dual-corner keys, the digits row with its own symbols, and the long-press popups included - so everyday typing never needs a trip to the special-character pages.</string>
+    <string name="net_direct_install">Download &amp; install</string>
+    <string name="net_direct_update">Download &amp; update</string>
+    <string name="net_direct_reinstall">Download &amp; reinstall</string>
+    <string name="net_manual_install">Manual install</string>
+    <string name="net_manual_expanded">expanded</string>
+    <string name="net_manual_collapsed">collapsed</string>
+    <string name="net_manual_hint">Alternatively, download the file in your browser and import it here:</string>
+    <string name="net_progress">Downloading … %1$s / %2$s</string>
+    <string name="net_progress_unknown">Downloading … %1$s</string>
+    <string name="net_installing">Installing …</string>
+    <string name="net_error_network">No connection. Check your internet connection and try again.</string>
+    <string name="net_error_http">Download failed (server responded %1$d).</string>
+    <string name="net_error_too_large">Download aborted: the file is larger than expected.</string>
+    <string name="net_error_corrupt">The downloaded file is damaged (checksum or archive check failed). Please try again.</string>
+    <string name="net_error_insecure">Download refused: the server redirected to an insecure address.</string>
+    <string name="net_error_storage">Not enough free storage for the download.</string>
+    <string name="net_cancelled">Download cancelled.</string>
+    <string name="d280_intro_online">Additional languages are optional downloads (not bundled, to keep the app small). Tap \"Download &amp; install\" on a language – afterwards it works fully offline, like everything else in this app.</string>
+    <string name="c06_model_intro_online">The tier-3 mini-LLM (C-06) is optional. The model (~273 MB) is not bundled in the app. Tap \"Download &amp; install\" to fetch it once – afterwards everything runs on the device.</string>
+    <string name="c06_model_privacy_online">This online build uses its internet permission only for these downloads: the model comes straight from Hugging Face, pinned to a fixed version and checked against its SHA-256 checksum. Typing itself never uses the network.</string>
 </resources>
 

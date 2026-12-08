@@ -494,5 +494,25 @@
     <string name="d626_tip_gesture_language_swipe">✨ Auf der Leertaste wischen wechselt die Sprache - ohne Menü.</string>
     <string name="d626_tip_gesture_dismiss">✨ Nach unten wischen blendet die Tastatur aus - ein Wisch, fertig.</string>
     <string name="d632_tip_alt_swipe_chip">✨ Kurzes Wischen auf . oder , öffnet die Symbole sofort - auf ein Zeichen ziehen und loslassen.</string>
+    <string name="net_direct_install">Herunterladen &amp; installieren</string>
+    <string name="net_direct_update">Herunterladen &amp; aktualisieren</string>
+    <string name="net_direct_reinstall">Herunterladen &amp; neu installieren</string>
+    <string name="net_manual_install">Manuelle Installation</string>
+    <string name="net_manual_expanded">ausgeklappt</string>
+    <string name="net_manual_collapsed">eingeklappt</string>
+    <string name="net_manual_hint">Alternativ die Datei im Browser herunterladen und hier importieren:</string>
+    <string name="net_progress">Wird heruntergeladen … %1$s / %2$s</string>
+    <string name="net_progress_unknown">Wird heruntergeladen … %1$s</string>
+    <string name="net_installing">Wird installiert …</string>
+    <string name="net_error_network">Keine Verbindung. Prüfe deine Internetverbindung und versuche es erneut.</string>
+    <string name="net_error_http">Download fehlgeschlagen (Server-Antwort %1$d).</string>
+    <string name="net_error_too_large">Download abgebrochen: Die Datei ist größer als erwartet.</string>
+    <string name="net_error_corrupt">Die heruntergeladene Datei ist beschädigt (Prüfsumme oder Archivprüfung fehlgeschlagen). Bitte versuche es erneut.</string>
+    <string name="net_error_insecure">Download verweigert: Der Server hat auf eine unsichere Adresse umgeleitet.</string>
+    <string name="net_error_storage">Nicht genug freier Speicher für den Download.</string>
+    <string name="net_cancelled">Download abgebrochen.</string>
+    <string name="d280_intro_online">Weitere Sprachen sind optionale Downloads (nicht in der App enthalten, damit sie klein bleibt). Tippe bei einer Sprache auf „Herunterladen &amp; installieren“ – danach funktioniert sie vollständig offline, wie alles in dieser App.</string>
+    <string name="c06_model_intro_online">Das Tier-3-Mini-LLM (C-06) ist optional. Das Modell (~273 MB) ist nicht in der App enthalten. Tippe auf „Herunterladen &amp; installieren“, um es einmalig zu laden – danach läuft alles auf dem Gerät.</string>
+    <string name="c06_model_privacy_online">Diese Online-Version nutzt ihre Internetberechtigung nur für diese Downloads: Das Modell kommt direkt von Hugging Face, auf eine feste Version festgelegt und gegen seine SHA-256-Prüfsumme geprüft. Das Tippen selbst nutzt nie das Netzwerk.</string>
 </resources>
 

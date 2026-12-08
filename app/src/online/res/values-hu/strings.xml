@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Online build: the privacy claims reflect that this build holds the INTERNET permission
+         (used only for the direct downloads). Overrides the main source set's strings. -->
+    <string name="info_privacy_title">Nincs követés, offline gépelés</string>
+    <string name="info_privacy_summary">Ennek az online változatnak csak azért van internet-engedélye, hogy kérésedre nyelvi csomagokat és a mini-LLM-et töltsön le. A gépelés soha nem használja a hálózatot; semmi sem „telefonál haza”.</string>
+    <string name="d89_f18_title">Offline gépelés</string>
+    <string name="d89_f18_desc">A gépelés soha nem használja a hálózatot. Ennek az online változatnak kizárólag az általad indított letöltésekhez van internet-engedélye; az offline változat egyáltalán nem kér ilyet.</string>
+</resources>

@@ -434,5 +434,25 @@
     <string name="d626_tip_gesture_language_swipe">✨ Probeldsuring tilni almashtiradi - menusiz.</string>
     <string name="d626_tip_gesture_dismiss">✨ Pastga surish klaviaturani yashiradi - bir surish, tayyor.</string>
     <string name="d632_tip_alt_swipe_chip">✨ . yoki , tugmasida tez surish belgilarni zudlik bilan ochadi - bir belgiga surib qo‘yib yuboring, yoziladi.</string>
+    <string name="net_direct_install">Yuklab olish va o‘rnatish</string>
+    <string name="net_direct_update">Yuklab olish va yangilash</string>
+    <string name="net_direct_reinstall">Yuklab olish va qayta o‘rnatish</string>
+    <string name="net_manual_install">Qo‘lda o‘rnatish</string>
+    <string name="net_manual_expanded">yoyilgan</string>
+    <string name="net_manual_collapsed">yig‘ilgan</string>
+    <string name="net_manual_hint">Yoki faylni brauzerda yuklab olib, shu yerda import qiling:</string>
+    <string name="net_progress">Yuklab olinmoqda … %1$s / %2$s</string>
+    <string name="net_progress_unknown">Yuklab olinmoqda … %1$s</string>
+    <string name="net_installing">O‘rnatilmoqda …</string>
+    <string name="net_error_network">Ulanish yo‘q. Internet ulanishini tekshirib, qayta urinib ko‘ring.</string>
+    <string name="net_error_http">Yuklab olib bo‘lmadi (server javobi %1$d).</string>
+    <string name="net_error_too_large">Yuklab olish to‘xtatildi: fayl kutilganidan katta.</string>
+    <string name="net_error_corrupt">Yuklab olingan fayl buzilgan (nazorat yig‘indisi yoki arxiv tekshiruvi muvaffaqiyatsiz). Qayta urinib ko‘ring.</string>
+    <string name="net_error_insecure">Yuklab olish rad etildi: server xavfsiz bo‘lmagan manzilga yo‘naltirdi.</string>
+    <string name="net_error_storage">Yuklab olish uchun bo‘sh xotira yetarli emas.</string>
+    <string name="net_cancelled">Yuklab olish bekor qilindi.</string>
+    <string name="d280_intro_online">Qo‘shimcha tillar ixtiyoriy yuklamalardir (ilova kichik bo‘lishi uchun kiritilmagan). Til yonidagi “Yuklab olish va o‘rnatish” tugmasini bosing – shundan so‘ng u ushbu ilovadagi hamma narsa kabi butunlay oflayn ishlaydi.</string>
+    <string name="c06_model_intro_online">3-daraja mini-LLM (C-06) ixtiyoriy. Model (~273 MB) ilovaga kiritilmagan. Uni bir marta olish uchun “Yuklab olish va o‘rnatish” tugmasini bosing – shundan so‘ng hammasi qurilmada ishlaydi.</string>
+    <string name="c06_model_privacy_online">Ushbu onlayn versiya internet ruxsatidan faqat shu yuklamalar uchun foydalanadi: model to‘g‘ridan-to‘g‘ri Hugging Face’dan keladi, aniq versiyaga bog‘langan va SHA-256 nazorat yig‘indisi bilan tekshiriladi. Yozishning o‘zi hech qachon tarmoqdan foydalanmaydi.</string>
 </resources>
 

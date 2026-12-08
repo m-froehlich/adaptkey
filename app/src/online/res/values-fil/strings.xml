@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Online build: the privacy claims reflect that this build holds the INTERNET permission
+         (used only for the direct downloads). Overrides the main source set's strings. -->
+    <string name="info_privacy_title">Walang tracking, offline na pag-type</string>
+    <string name="info_privacy_summary">May pahintulot sa internet ang online na bersyong ito para lamang mag-download ng mga language pack at ng mini-LLM kapag hiniling mo. Hindi kailanman gumagamit ng network ang pag-type; walang \"pinapadala pauwi\".</string>
+    <string name="d89_f18_title">Offline na pag-type</string>
+    <string name="d89_f18_desc">Hindi kailanman gumagamit ng network ang pag-type. May pahintulot sa internet ang online na bersyong ito para lamang sa mga download na ikaw mismo ang nagsimula; walang hinihinging pahintulot ang offline na bersyon.</string>
+</resources>

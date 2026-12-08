@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Online build: the privacy claims reflect that this build holds the INTERNET permission
+         (used only for the direct downloads). Overrides the main source set's strings. -->
+    <string name="info_privacy_title">Bez izsekošanas, rakstīšana bezsaistē</string>
+    <string name="info_privacy_summary">Šai tiešsaistes versijai ir interneta atļauja tikai valodu pakotņu un mini-LLM lejupielādei pēc jūsu pieprasījuma. Rakstīšana nekad neizmanto tīklu; nekas netiek “sūtīts mājās”.</string>
+    <string name="d89_f18_title">Rakstīšana bezsaistē</string>
+    <string name="d89_f18_desc">Rakstīšana nekad neizmanto tīklu. Šai tiešsaistes versijai ir interneta atļauja tikai jūsu pašu sāktām lejupielādēm; bezsaistes versija to nepieprasa vispār.</string>
+</resources>

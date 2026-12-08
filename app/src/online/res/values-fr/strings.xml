@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Online build: the privacy claims reflect that this build holds the INTERNET permission
+         (used only for the direct downloads). Overrides the main source set's strings. -->
+    <string name="info_privacy_title">Aucun pistage, saisie hors ligne</string>
+    <string name="info_privacy_summary">Cette version en ligne ne détient l\'autorisation Internet que pour télécharger, à votre demande, les packs de langue et le mini-LLM. La saisie n\'utilise jamais le réseau ; rien n\'est « envoyé à la maison ».</string>
+    <string name="d89_f18_title">Saisie hors ligne</string>
+    <string name="d89_f18_desc">La saisie n\'utilise jamais le réseau. Cette version en ligne détient l\'autorisation Internet uniquement pour les téléchargements que vous lancez vous-même ; la version hors ligne n\'en demande aucune.</string>
+</resources>

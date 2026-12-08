@@ -434,5 +434,25 @@
     <string name="d626_tip_gesture_language_swipe">✨ Przesunięcie po spacji zmienia język - bez menu.</string>
     <string name="d626_tip_gesture_dismiss">✨ Przesunięcie w dół ukrywa klawiaturę - jedno przesunięcie i gotowe.</string>
     <string name="d632_tip_alt_swipe_chip">✨ Szybkie przesunięcie po . lub , od razu otwiera symbole - przesuń na znak i puść, by go wpisać.</string>
+    <string name="net_direct_install">Pobierz i zainstaluj</string>
+    <string name="net_direct_update">Pobierz i zaktualizuj</string>
+    <string name="net_direct_reinstall">Pobierz i zainstaluj ponownie</string>
+    <string name="net_manual_install">Instalacja ręczna</string>
+    <string name="net_manual_expanded">rozwinięte</string>
+    <string name="net_manual_collapsed">zwinięte</string>
+    <string name="net_manual_hint">Możesz też pobrać plik w przeglądarce i zaimportować go tutaj:</string>
+    <string name="net_progress">Pobieranie … %1$s / %2$s</string>
+    <string name="net_progress_unknown">Pobieranie … %1$s</string>
+    <string name="net_installing">Instalowanie …</string>
+    <string name="net_error_network">Brak połączenia. Sprawdź połączenie z internetem i spróbuj ponownie.</string>
+    <string name="net_error_http">Pobieranie nie powiodło się (odpowiedź serwera %1$d).</string>
+    <string name="net_error_too_large">Pobieranie przerwane: plik jest większy niż oczekiwano.</string>
+    <string name="net_error_corrupt">Pobrany plik jest uszkodzony (błąd sumy kontrolnej lub weryfikacji archiwum). Spróbuj ponownie.</string>
+    <string name="net_error_insecure">Pobieranie odrzucone: serwer przekierował na niezabezpieczony adres.</string>
+    <string name="net_error_storage">Za mało wolnego miejsca na pobranie.</string>
+    <string name="net_cancelled">Pobieranie anulowane.</string>
+    <string name="d280_intro_online">Dodatkowe języki to opcjonalne pobrania (nie są dołączone, aby aplikacja była mała). Stuknij „Pobierz i zainstaluj” przy języku – potem działa w pełni offline, jak wszystko inne w tej aplikacji.</string>
+    <string name="c06_model_intro_online">Mini-LLM poziomu 3 (C-06) jest opcjonalny. Model (~273 MB) nie jest dołączony do aplikacji. Stuknij „Pobierz i zainstaluj”, aby pobrać go jeden raz – potem wszystko działa na urządzeniu.</string>
+    <string name="c06_model_privacy_online">Ta wersja online używa uprawnienia do internetu tylko do tych pobrań: model pochodzi bezpośrednio z Hugging Face, przypięty do stałej wersji i sprawdzony sumą kontrolną SHA-256. Samo pisanie nigdy nie korzysta z sieci.</string>
 </resources>
 

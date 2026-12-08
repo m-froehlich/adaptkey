@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Online build: the privacy claims reflect that this build holds the INTERNET permission
+         (used only for the direct downloads). Overrides the main source set's strings. -->
+    <string name="info_privacy_title">Без праћења, куцање ван мреже</string>
+    <string name="info_privacy_summary">Ова онлајн верзија има дозволу за интернет само за преузимање језичких пакета и мини-LLM-а на ваш захтев. Куцање никада не користи мрежу; ништа се „не јавља кући”.</string>
+    <string name="d89_f18_title">Куцање ван мреже</string>
+    <string name="d89_f18_desc">Куцање никада не користи мрежу. Ова онлајн верзија има дозволу за интернет искључиво за преузимања која сами покренете; верзија ван мреже је уопште не тражи.</string>
+</resources>

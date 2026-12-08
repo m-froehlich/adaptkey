@@ -434,5 +434,25 @@
     <string name="d626_tip_gesture_language_swipe">✨ Veegen op de spatiebalk wisselt de taal - zonder menu.</string>
     <string name="d626_tip_gesture_dismiss">✨ Naar beneden veegen verbergt het toetsenbord - één swipe, klaar.</string>
     <string name="d632_tip_alt_swipe_chip">✨ Een korte veeg op . of , opent de symbolen meteen - veeg naar een teken en laat los om het te typen.</string>
+    <string name="net_direct_install">Downloaden en installeren</string>
+    <string name="net_direct_update">Downloaden en bijwerken</string>
+    <string name="net_direct_reinstall">Downloaden en opnieuw installeren</string>
+    <string name="net_manual_install">Handmatige installatie</string>
+    <string name="net_manual_expanded">uitgevouwen</string>
+    <string name="net_manual_collapsed">ingevouwen</string>
+    <string name="net_manual_hint">Je kunt het bestand ook in de browser downloaden en hier importeren:</string>
+    <string name="net_progress">Downloaden … %1$s / %2$s</string>
+    <string name="net_progress_unknown">Downloaden … %1$s</string>
+    <string name="net_installing">Installeren …</string>
+    <string name="net_error_network">Geen verbinding. Controleer je internetverbinding en probeer het opnieuw.</string>
+    <string name="net_error_http">Download mislukt (serverantwoord %1$d).</string>
+    <string name="net_error_too_large">Download afgebroken: het bestand is groter dan verwacht.</string>
+    <string name="net_error_corrupt">Het gedownloade bestand is beschadigd (controlesom of archiefcontrole mislukt). Probeer het opnieuw.</string>
+    <string name="net_error_insecure">Download geweigerd: de server stuurde door naar een onveilig adres.</string>
+    <string name="net_error_storage">Niet genoeg vrije opslag voor de download.</string>
+    <string name="net_cancelled">Download geannuleerd.</string>
+    <string name="d280_intro_online">Extra talen zijn optionele downloads (niet meegeleverd, zodat de app klein blijft). Tik bij een taal op ‘Downloaden en installeren’ – daarna werkt die volledig offline, zoals alles in deze app.</string>
+    <string name="c06_model_intro_online">Het mini-LLM van niveau 3 (C-06) is optioneel. Het model (~273 MB) zit niet in de app. Tik op ‘Downloaden en installeren’ om het eenmalig op te halen – daarna draait alles op het apparaat.</string>
+    <string name="c06_model_privacy_online">Deze online versie gebruikt haar internettoestemming alleen voor deze downloads: het model komt rechtstreeks van Hugging Face, vastgezet op een vaste versie en gecontroleerd met de SHA-256-controlesom. Het typen zelf gebruikt nooit het netwerk.</string>
 </resources>
 

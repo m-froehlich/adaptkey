@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Online build: the privacy claims reflect that this build holds the INTERNET permission
+         (used only for the direct downloads). Overrides the main source set's strings. -->
+    <string name="info_privacy_title">Kuzatuvsiz, oflayn yozish</string>
+    <string name="info_privacy_summary">Ushbu onlayn versiyada internet ruxsati faqat so‘rovingiz bo‘yicha til paketlari va mini-LLM’ni yuklab olish uchun bor. Yozish hech qachon tarmoqdan foydalanmaydi; hech narsa “uyga jo‘natilmaydi”.</string>
+    <string name="d89_f18_title">Oflayn yozish</string>
+    <string name="d89_f18_desc">Yozish hech qachon tarmoqdan foydalanmaydi. Ushbu onlayn versiyada internet ruxsati faqat o‘zingiz boshlagan yuklamalar uchun bor; oflayn versiya uni umuman so‘ramaydi.</string>
+</resources>

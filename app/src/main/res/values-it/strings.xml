@@ -434,5 +434,25 @@
     <string name="d626_tip_gesture_language_swipe">✨ Scorrere sulla barra spaziatrice cambia lingua - senza menu.</string>
     <string name="d626_tip_gesture_dismiss">✨ Scorrere verso il basso nasconde la tastiera - uno swipe e basta.</string>
     <string name="d632_tip_alt_swipe_chip">✨ Una scorrata veloce su . o , apre i suoi simboli all\'istante - scorri sopra e rilascia per scriverlo.</string>
+    <string name="net_direct_install">Scarica e installa</string>
+    <string name="net_direct_update">Scarica e aggiorna</string>
+    <string name="net_direct_reinstall">Scarica e reinstalla</string>
+    <string name="net_manual_install">Installazione manuale</string>
+    <string name="net_manual_expanded">espanso</string>
+    <string name="net_manual_collapsed">compresso</string>
+    <string name="net_manual_hint">In alternativa, scarica il file nel browser e importalo qui:</string>
+    <string name="net_progress">Download in corso … %1$s / %2$s</string>
+    <string name="net_progress_unknown">Download in corso … %1$s</string>
+    <string name="net_installing">Installazione …</string>
+    <string name="net_error_network">Nessuna connessione. Controlla la connessione a Internet e riprova.</string>
+    <string name="net_error_http">Download non riuscito (risposta del server %1$d).</string>
+    <string name="net_error_too_large">Download interrotto: il file è più grande del previsto.</string>
+    <string name="net_error_corrupt">Il file scaricato è danneggiato (verifica del checksum o dell\'archivio non riuscita). Riprova.</string>
+    <string name="net_error_insecure">Download rifiutato: il server ha reindirizzato a un indirizzo non sicuro.</string>
+    <string name="net_error_storage">Spazio di archiviazione insufficiente per il download.</string>
+    <string name="net_cancelled">Download annullato.</string>
+    <string name="d280_intro_online">Le lingue aggiuntive sono download facoltativi (non incluse, per mantenere l\'app leggera). Tocca «Scarica e installa» su una lingua – poi funziona completamente offline, come tutto il resto di questa app.</string>
+    <string name="c06_model_intro_online">Il mini-LLM di livello 3 (C-06) è facoltativo. Il modello (~273 MB) non è incluso nell\'app. Tocca «Scarica e installa» per scaricarlo una volta – poi tutto funziona sul dispositivo.</string>
+    <string name="c06_model_privacy_online">Questa versione online usa il permesso Internet solo per questi download: il modello arriva direttamente da Hugging Face, fissato a una versione precisa e verificato con il suo checksum SHA-256. La digitazione non usa mai la rete.</string>
 </resources>
 

@@ -12,6 +12,7 @@ import android.os.Bundle
 import android.provider.DocumentsContract
 import android.view.View
 import android.widget.Button
+import android.widget.ProgressBar
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
@@ -19,9 +20,13 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import de.froehlichmedia.adaptkey.R
+import de.froehlichmedia.adaptkey.download.DirectDownloadJob
+import de.froehlichmedia.adaptkey.download.DirectDownloads
 import de.froehlichmedia.adaptkey.download.DownloadFileSupport
+import de.froehlichmedia.adaptkey.download.DownloadRequest
 import de.froehlichmedia.adaptkey.prediction.onnx.Tier3ModelInstaller
 import de.froehlichmedia.adaptkey.prediction.onnx.Tier3ModelStorage
+import java.io.File
 
 /**
  * Model-import screen for the optional tier-3 mini-LLM (§9 / C-06).
@@ -36,6 +41,12 @@ import de.froehlichmedia.adaptkey.prediction.onnx.Tier3ModelStorage
  * [de.froehlichmedia.adaptkey.settings.LanguagePacksActivity]'s own identical KDoc for the full reasoning
  * (D-386's folder-grant automation turned out to be unusable on a real device; [DownloadFileSupport]'s
  * post-import cleanup is still shared by both screens).
+ *
+ * Online build ([DirectDownloads.downloader] non-null): a prominent "Download & install" fetches the pinned
+ * model file ([MODEL_DIRECT_URL], verified against [MODEL_SIZE_BYTES] and [MODEL_SHA256]) into the cache
+ * and hands it to the same [Tier3ModelInstaller.install] the manual import uses; the browser-download +
+ * import buttons move into a "Manual install" disclosure, collapsed by default. The offline build keeps the
+ * screen as it was.
  */
 class Tier3ModelActivity : SettingsScreenActivity() {
     
@@ -44,6 +55,35 @@ class Tier3ModelActivity : SettingsScreenActivity() {
     private lateinit var importButton: Button
     private lateinit var removeButton: Button
     private var busy = false
+    
+    /** Non-null only in the online build. */
+    private val downloader = DirectDownloads.downloader
+    private var manualExpanded = false
+    private lateinit var directInstallButton: Button
+    private lateinit var cancelButton: Button
+    private lateinit var progressBar: ProgressBar
+    private lateinit var progressText: TextView
+    private lateinit var manualToggle: TextView
+    private lateinit var manualSection: View
+    
+    private val downloadListener = object : DirectDownloadJob.Listener<Long> {
+        override fun onProgress(bytesRead: Long, totalBytes: Long) = updateProgressViews()
+        override fun onInstalling() {
+            statusView.setText(R.string.c06_model_importing)
+            updateProgressViews()
+        }
+        override fun onFinished(result: Result<Long>) {
+            runningJob = null
+            setBusy(false)
+            val message = when {
+                result.isSuccess -> getString(R.string.c06_model_imported)
+                else -> DirectDownloadUi.errorMessage(this@Tier3ModelActivity, result.exceptionOrNull())
+                    ?: getString(R.string.c06_model_import_failed)
+            }
+            Toast.makeText(this@Tier3ModelActivity, message, Toast.LENGTH_LONG).show()
+            refresh()
+        }
+    }
     
     private val openDocument = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
         val uri = result.data?.data
@@ -85,7 +125,104 @@ class Tier3ModelActivity : SettingsScreenActivity() {
         importButton.setOnClickListener { startImport() }
         removeButton.setOnClickListener { removeModel() }
         
+        if (downloader != null) {
+            setUpDirectDownload()
+        }
+        
         refresh()
+    }
+    
+    /** Online build: shows the direct-download section and collapses the manual path behind its disclosure. */
+    private fun setUpDirectDownload() {
+        findViewById<TextView>(R.id.tier3_intro).setText(R.string.c06_model_intro_online)
+        findViewById<TextView>(R.id.tier3_privacy).setText(R.string.c06_model_privacy_online)
+        findViewById<View>(R.id.tier3_manual_hint).visibility = View.VISIBLE
+        findViewById<View>(R.id.tier3_direct_section).visibility = View.VISIBLE
+        directInstallButton = findViewById(R.id.tier3_direct_install)
+        cancelButton = findViewById(R.id.tier3_cancel)
+        progressBar = findViewById(R.id.tier3_progress)
+        progressText = findViewById(R.id.tier3_progress_text)
+        manualSection = findViewById(R.id.tier3_manual_section)
+        val toggleTemplate = findViewById<TextView>(R.id.tier3_manual_toggle)
+        // Replace the placeholder with the shared disclosure row (same look as the language-pack rows).
+        val parent = toggleTemplate.parent as android.view.ViewGroup
+        val index = parent.indexOfChild(toggleTemplate)
+        parent.removeViewAt(index)
+        manualToggle = DirectDownloadUi.manualToggle(this, manualExpanded) {
+            manualExpanded = !manualExpanded
+            applyManualExpanded()
+        }
+        parent.addView(manualToggle, index, toggleTemplate.layoutParams)
+        applyManualExpanded()
+        directInstallButton.setOnClickListener { startDirectDownload() }
+        cancelButton.setOnClickListener {
+            cancelButton.isEnabled = false
+            runningJob?.cancel()
+        }
+        // A download started before a configuration change keeps running - re-attach to it.
+        runningJob?.let { job ->
+            setBusy(true)
+            job.attach(downloadListener)
+        }
+    }
+    
+    private fun applyManualExpanded() {
+        DirectDownloadUi.bindManualToggle(manualToggle, manualExpanded)
+        manualSection.visibility = if (manualExpanded) View.VISIBLE else View.GONE
+    }
+    
+    override fun onDestroy() {
+        super.onDestroy()
+        runningJob?.let { job ->
+            job.attach(null)
+            // Leaving the screen ends the download; a mere re-creation (rotation) keeps it running.
+            if (isFinishing) {
+                job.cancel()
+            }
+        }
+    }
+    
+    /**
+     * Online build: downloads the pinned model file over HTTPS (exact size + SHA-256 checked) into the
+     * cache and installs it via [Tier3ModelInstaller.install] - the manual import's own installer.
+     */
+    private fun startDirectDownload() {
+        val activeDownloader = downloader ?: return
+        if (busy) {
+            return
+        }
+        // The download lands in the cache and is then copied into the model directory, so both copies
+        // briefly coexist.
+        if (cacheDir.usableSpace < MODEL_SIZE_BYTES * 2 + STORAGE_RESERVE_BYTES) {
+            Toast.makeText(this, R.string.net_error_storage, Toast.LENGTH_LONG).show()
+            return
+        }
+        val modelDir = Tier3ModelStorage.modelDir(this)
+        val job = DirectDownloadJob(
+            activeDownloader,
+            DownloadRequest(MODEL_DIRECT_URL, MODEL_SIZE_BYTES, MODEL_SIZE_BYTES, MODEL_SHA256),
+            File(cacheDir, DOWNLOADED_MODEL_FILE_NAME)
+        ) { file -> file.inputStream().use { Tier3ModelInstaller.install(it, modelDir) } }
+        runningJob = job
+        job.attach(downloadListener)
+        setBusy(true)
+        job.start()
+    }
+    
+    private fun updateProgressViews() {
+        val job = runningJob ?: return
+        if (job.installing) {
+            progressBar.isIndeterminate = true
+            progressText.setText(R.string.net_installing)
+            cancelButton.isEnabled = false
+            return
+        }
+        val percent = DirectDownloadUi.percent(job.bytesRead, job.totalBytes)
+        progressBar.isIndeterminate = percent < 0
+        if (percent >= 0) {
+            progressBar.progress = percent
+        }
+        progressText.text = DirectDownloadUi.progressText(this, job.bytesRead, job.totalBytes)
     }
     
     private fun openDownloadPage() {
@@ -152,12 +289,30 @@ class Tier3ModelActivity : SettingsScreenActivity() {
         downloadButton.isEnabled = !value
         importButton.isEnabled = !value
         removeButton.isEnabled = !value
+        if (downloader != null) {
+            val downloading = value && runningJob != null
+            directInstallButton.isEnabled = !value
+            directInstallButton.visibility = if (downloading) View.GONE else View.VISIBLE
+            progressBar.visibility = if (downloading) View.VISIBLE else View.GONE
+            progressText.visibility = if (downloading) View.VISIBLE else View.GONE
+            cancelButton.visibility = if (downloading) View.VISIBLE else View.GONE
+            cancelButton.isEnabled = downloading
+            if (downloading) {
+                updateProgressViews()
+            }
+        }
     }
     
     private fun refresh() {
         val installed = Tier3ModelStorage.isModelInstalled(this)
         statusView.text = getString(if (installed) R.string.c06_model_present else R.string.c06_model_absent)
         removeButton.isEnabled = installed && !busy
+        if (downloader != null) {
+            if (runningJob?.installing == true) {
+                statusView.setText(R.string.c06_model_importing)
+            }
+            directInstallButton.setText(if (installed) R.string.net_direct_reinstall else R.string.net_direct_install)
+        }
     }
     
     companion object {
@@ -165,6 +320,32 @@ class Tier3ModelActivity : SettingsScreenActivity() {
         // Public, stable Hugging Face URL of the quantised SmolLM2-360M model graph (Apache-2.0).
         private const val MODEL_URL =
             "https://huggingface.co/HuggingFaceTB/SmolLM2-360M-Instruct/resolve/main/onnx/model_q4f16.onnx?download=true"
+        
+        /**
+         * Online build: the same model file as [MODEL_URL], but pinned to one repository revision, so the
+         * size and checksum below stay valid even if the upstream `main` branch changes.
+         */
+        internal const val MODEL_DIRECT_URL =
+            "https://huggingface.co/HuggingFaceTB/SmolLM2-360M-Instruct/resolve/" +
+                "a10cc1512eabd3dde888204e902eca88bddb4951/onnx/model_q4f16.onnx"
+        
+        /** Exact size of the pinned model file (verified 2026-12-08). */
+        internal const val MODEL_SIZE_BYTES = 272_737_275L
+        
+        /** SHA-256 of the pinned model file (verified 2026-12-08; equals Hugging Face's LFS object id). */
+        internal const val MODEL_SHA256 = "cc63370efc2aca6d5307518b85162777132cc5b8d68eeb8154ea9b5fce09ad46"
+        
+        /** Free space kept on top of the two model copies before a direct download may start. */
+        private const val STORAGE_RESERVE_BYTES = 50L * 1024 * 1024
+        
+        /** Online build: the cache file the direct download lands in before it is installed. */
+        private const val DOWNLOADED_MODEL_FILE_NAME = "model-download.onnx"
+        
+        /**
+         * Online build: the one running direct download, kept in the companion so a screen re-created by a
+         * configuration change re-attaches instead of losing the progress.
+         */
+        private var runningJob: DirectDownloadJob<Long>? = null
         
         /**
          * D-433-followup: the mini-LLM's full value-proposition explanation, shown as a plain dialog rather

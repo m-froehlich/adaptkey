@@ -434,5 +434,25 @@
     <string name="d626_tip_gesture_language_swipe">✨ Att svepa på mellanslagstangenten byter språk - utan meny.</string>
     <string name="d626_tip_gesture_dismiss">✨ Att svepa nedåt döljer tangentbordet - ett svep, klart.</string>
     <string name="d632_tip_alt_swipe_chip">✨ Ett snabbt svep på . eller , öppnar symbolerna direkt - svep till ett tecken och släpp för att skriva det.</string>
+    <string name="net_direct_install">Ladda ner och installera</string>
+    <string name="net_direct_update">Ladda ner och uppdatera</string>
+    <string name="net_direct_reinstall">Ladda ner och installera om</string>
+    <string name="net_manual_install">Manuell installation</string>
+    <string name="net_manual_expanded">expanderad</string>
+    <string name="net_manual_collapsed">komprimerad</string>
+    <string name="net_manual_hint">Du kan också ladda ner filen i webbläsaren och importera den här:</string>
+    <string name="net_progress">Laddar ner … %1$s / %2$s</string>
+    <string name="net_progress_unknown">Laddar ner … %1$s</string>
+    <string name="net_installing">Installerar …</string>
+    <string name="net_error_network">Ingen anslutning. Kontrollera internetanslutningen och försök igen.</string>
+    <string name="net_error_http">Nedladdningen misslyckades (serversvar %1$d).</string>
+    <string name="net_error_too_large">Nedladdningen avbröts: filen är större än väntat.</string>
+    <string name="net_error_corrupt">Den nedladdade filen är skadad (kontrollsumma eller arkivkontroll misslyckades). Försök igen.</string>
+    <string name="net_error_insecure">Nedladdningen nekades: servern omdirigerade till en osäker adress.</string>
+    <string name="net_error_storage">Inte tillräckligt med ledigt lagringsutrymme för nedladdningen.</string>
+    <string name="net_cancelled">Nedladdningen avbröts.</string>
+    <string name="d280_intro_online">Ytterligare språk är valfria nedladdningar (ingår inte, så att appen förblir liten). Tryck på ”Ladda ner och installera” vid ett språk – därefter fungerar det helt offline, som allt annat i den här appen.</string>
+    <string name="c06_model_intro_online">Nivå 3-mini-LLM:en (C-06) är valfri. Modellen (~273 MB) ingår inte i appen. Tryck på ”Ladda ner och installera” för att hämta den en gång – därefter körs allt på enheten.</string>
+    <string name="c06_model_privacy_online">Den här onlineversionen använder internetbehörigheten bara för dessa nedladdningar: modellen kommer direkt från Hugging Face, låst till en fast version och kontrollerad mot sin SHA-256-kontrollsumma. Själva skrivandet använder aldrig nätverket.</string>
 </resources>
 

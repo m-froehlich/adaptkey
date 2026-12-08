@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Online build: the privacy claims reflect that this build holds the INTERNET permission
+         (used only for the direct downloads). Overrides the main source set's strings. -->
+    <string name="info_privacy_title">İzleme yok, çevrimdışı yazma</string>
+    <string name="info_privacy_summary">Bu çevrimiçi sürüm internet iznine yalnızca, istediğinde dil paketlerini ve mini-LLM\'i indirmek için sahiptir. Yazma asla ağı kullanmaz; hiçbir şey \"eve telefon etmez\".</string>
+    <string name="d89_f18_title">Çevrimdışı yazma</string>
+    <string name="d89_f18_desc">Yazma asla ağı kullanmaz. Bu çevrimiçi sürüm internet iznine yalnızca kendi başlattığın indirmeler için sahiptir; çevrimdışı sürüm hiç istemez.</string>
+</resources>

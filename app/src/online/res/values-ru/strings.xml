@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Online build: the privacy claims reflect that this build holds the INTERNET permission
+         (used only for the direct downloads). Overrides the main source set's strings. -->
+    <string name="info_privacy_title">Без слежки, набор офлайн</string>
+    <string name="info_privacy_summary">Эта онлайн-версия имеет разрешение на доступ к интернету только для загрузки языковых пакетов и мини-LLM по вашему запросу. Набор текста никогда не использует сеть; ничего не «отправляется домой».</string>
+    <string name="d89_f18_title">Набор офлайн</string>
+    <string name="d89_f18_desc">Набор текста никогда не использует сеть. Эта онлайн-версия имеет разрешение на доступ к интернету исключительно для загрузок, которые вы запускаете сами; офлайн-версия его вообще не запрашивает.</string>
+</resources>

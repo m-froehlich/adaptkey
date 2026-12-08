@@ -494,5 +494,25 @@
     <string name="d626_tip_gesture_language_swipe">✨ Σάρωση στο πλήκτρο διαστήματος αλλάζει γλώσσα - χωρίς μενού.</string>
     <string name="d626_tip_gesture_dismiss">✨ Σάρωση προς τα κάτω κρύβει το πληκτρολόγιο - μία σάρωση, τέλος.</string>
     <string name="d632_tip_alt_swipe_chip">✨ Ένα γρήγορο σάρωμα στο . ή στο , ανοίγει αμέσως τα σύμβολα - σαρώστε μέχρι ένα σύμβολο και αφήστε, θα γραφτεί.</string>
+    <string name="net_direct_install">Λήψη και εγκατάσταση</string>
+    <string name="net_direct_update">Λήψη και ενημέρωση</string>
+    <string name="net_direct_reinstall">Λήψη και επανεγκατάσταση</string>
+    <string name="net_manual_install">Χειροκίνητη εγκατάσταση</string>
+    <string name="net_manual_expanded">αναπτυγμένο</string>
+    <string name="net_manual_collapsed">συμπτυγμένο</string>
+    <string name="net_manual_hint">Εναλλακτικά, κατεβάστε το αρχείο στο πρόγραμμα περιήγησης και εισαγάγετέ το εδώ:</string>
+    <string name="net_progress">Λήψη … %1$s / %2$s</string>
+    <string name="net_progress_unknown">Λήψη … %1$s</string>
+    <string name="net_installing">Εγκατάσταση …</string>
+    <string name="net_error_network">Δεν υπάρχει σύνδεση. Ελέγξτε τη σύνδεση στο διαδίκτυο και δοκιμάστε ξανά.</string>
+    <string name="net_error_http">Η λήψη απέτυχε (απάντηση διακομιστή %1$d).</string>
+    <string name="net_error_too_large">Η λήψη διακόπηκε: το αρχείο είναι μεγαλύτερο από το αναμενόμενο.</string>
+    <string name="net_error_corrupt">Το αρχείο που λήφθηκε είναι κατεστραμμένο (απέτυχε ο έλεγχος αθροίσματος ή αρχειοθήκης). Δοκιμάστε ξανά.</string>
+    <string name="net_error_insecure">Η λήψη απορρίφθηκε: ο διακομιστής ανακατεύθυνε σε μη ασφαλή διεύθυνση.</string>
+    <string name="net_error_storage">Δεν υπάρχει αρκετός ελεύθερος χώρος για τη λήψη.</string>
+    <string name="net_cancelled">Η λήψη ακυρώθηκε.</string>
+    <string name="d280_intro_online">Οι επιπλέον γλώσσες είναι προαιρετικές λήψεις (δεν περιλαμβάνονται, ώστε η εφαρμογή να μένει μικρή). Πατήστε «Λήψη και εγκατάσταση» σε μια γλώσσα – μετά λειτουργεί εντελώς εκτός σύνδεσης, όπως και όλα τα υπόλοιπα σε αυτή την εφαρμογή.</string>
+    <string name="c06_model_intro_online">Το mini-LLM επιπέδου 3 (C-06) είναι προαιρετικό. Το μοντέλο (~273 MB) δεν περιλαμβάνεται στην εφαρμογή. Πατήστε «Λήψη και εγκατάσταση» για να το κατεβάσετε μία φορά – μετά όλα εκτελούνται στη συσκευή.</string>
+    <string name="c06_model_privacy_online">Αυτή η online έκδοση χρησιμοποιεί την άδεια διαδικτύου μόνο για αυτές τις λήψεις: το μοντέλο έρχεται απευθείας από το Hugging Face, κλειδωμένο σε σταθερή έκδοση και ελεγμένο με το άθροισμα SHA-256. Η ίδια η πληκτρολόγηση δεν χρησιμοποιεί ποτέ το δίκτυο.</string>
 </resources>
 

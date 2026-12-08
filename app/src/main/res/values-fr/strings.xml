@@ -434,5 +434,25 @@
     <string name="d626_tip_gesture_language_swipe">✨ Balayer sur la barre d\'espace change la langue - sans menu.</string>
     <string name="d626_tip_gesture_dismiss">✨ Balayer vers le bas masque le clavier - un geste, c\'est fait.</string>
     <string name="d632_tip_alt_swipe_chip">✨ Une courte glisse sur . ou , ouvre ses symboles aussitôt - glissez dessus et relâchez pour l\'écrire.</string>
+    <string name="net_direct_install">Télécharger et installer</string>
+    <string name="net_direct_update">Télécharger et mettre à jour</string>
+    <string name="net_direct_reinstall">Télécharger et réinstaller</string>
+    <string name="net_manual_install">Installation manuelle</string>
+    <string name="net_manual_expanded">développé</string>
+    <string name="net_manual_collapsed">réduit</string>
+    <string name="net_manual_hint">Vous pouvez aussi télécharger le fichier dans le navigateur et l\'importer ici :</string>
+    <string name="net_progress">Téléchargement … %1$s / %2$s</string>
+    <string name="net_progress_unknown">Téléchargement … %1$s</string>
+    <string name="net_installing">Installation …</string>
+    <string name="net_error_network">Pas de connexion. Vérifiez votre connexion Internet et réessayez.</string>
+    <string name="net_error_http">Échec du téléchargement (réponse du serveur %1$d).</string>
+    <string name="net_error_too_large">Téléchargement interrompu : le fichier est plus gros que prévu.</string>
+    <string name="net_error_corrupt">Le fichier téléchargé est endommagé (échec de la somme de contrôle ou de la vérification de l\'archive). Veuillez réessayer.</string>
+    <string name="net_error_insecure">Téléchargement refusé : le serveur a redirigé vers une adresse non sécurisée.</string>
+    <string name="net_error_storage">Espace de stockage insuffisant pour le téléchargement.</string>
+    <string name="net_cancelled">Téléchargement annulé.</string>
+    <string name="d280_intro_online">Les langues supplémentaires sont des téléchargements facultatifs (non incluses, pour garder l\'application légère). Touchez « Télécharger et installer » sur une langue – ensuite, elle fonctionne entièrement hors ligne, comme le reste de cette application.</string>
+    <string name="c06_model_intro_online">Le mini-LLM de niveau 3 (C-06) est facultatif. Le modèle (~273 MB) n\'est pas inclus dans l\'application. Touchez « Télécharger et installer » pour le récupérer une fois – ensuite, tout s\'exécute sur l\'appareil.</string>
+    <string name="c06_model_privacy_online">Cette version en ligne n\'utilise son autorisation Internet que pour ces téléchargements : le modèle vient directement de Hugging Face, figé sur une version précise et vérifié par sa somme de contrôle SHA-256. La saisie elle-même n\'utilise jamais le réseau.</string>
 </resources>
 

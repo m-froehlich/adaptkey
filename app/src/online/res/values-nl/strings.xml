@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Online build: the privacy claims reflect that this build holds the INTERNET permission
+         (used only for the direct downloads). Overrides the main source set's strings. -->
+    <string name="info_privacy_title">Geen tracking, offline typen</string>
+    <string name="info_privacy_summary">Deze online versie heeft de internettoestemming alleen om op jouw verzoek taalpakketten en het mini-LLM te downloaden. Typen gebruikt nooit het netwerk; er wordt niets ‘naar huis gebeld’.</string>
+    <string name="d89_f18_title">Offline typen</string>
+    <string name="d89_f18_desc">Typen gebruikt nooit het netwerk. Deze online versie heeft de internettoestemming uitsluitend voor downloads die je zelf start; de offline versie vraagt er helemaal geen.</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Online build: the privacy claims reflect that this build holds the INTERNET permission
+         (used only for the direct downloads). Overrides the main source set's strings. -->
+    <string name="info_privacy_title">No tracking, offline typing</string>
+    <string name="info_privacy_summary">This online build holds the internet permission only to download language packs and the mini-LLM when you ask for it. Typing never uses the network; nothing is \"phoned home\".</string>
+    <string name="d89_f18_title">Offline typing</string>
+    <string name="d89_f18_desc">Typing never uses the network. This online build holds the internet permission solely for downloads you start yourself; the offline build requests none at all.</string>
+</resources>

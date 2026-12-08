@@ -434,5 +434,25 @@
     <string name="d626_tip_gesture_language_swipe">✨ Boşluk tuşunda kaydırmak dili değiştirir - menü gerekmez.</string>
     <string name="d626_tip_gesture_dismiss">✨ Aşağı kaydırmak klavyeyi gizler - tek kaydırma, tamam.</string>
     <string name="d632_tip_alt_swipe_chip">✨ . veya , tuşunda hızlı bir kaydırma simgeleri anında açar - bir simgeye kaydırın ve yazması için bırakın.</string>
+    <string name="net_direct_install">İndir ve yükle</string>
+    <string name="net_direct_update">İndir ve güncelle</string>
+    <string name="net_direct_reinstall">İndir ve yeniden yükle</string>
+    <string name="net_manual_install">Elle yükleme</string>
+    <string name="net_manual_expanded">genişletildi</string>
+    <string name="net_manual_collapsed">daraltıldı</string>
+    <string name="net_manual_hint">İstersen dosyayı tarayıcıda indirip buraya içe aktarabilirsin:</string>
+    <string name="net_progress">İndiriliyor … %1$s / %2$s</string>
+    <string name="net_progress_unknown">İndiriliyor … %1$s</string>
+    <string name="net_installing">Yükleniyor …</string>
+    <string name="net_error_network">Bağlantı yok. İnternet bağlantını kontrol edip tekrar dene.</string>
+    <string name="net_error_http">İndirme başarısız (sunucu yanıtı %1$d).</string>
+    <string name="net_error_too_large">İndirme durduruldu: dosya beklenenden büyük.</string>
+    <string name="net_error_corrupt">İndirilen dosya bozuk (sağlama toplamı veya arşiv denetimi başarısız). Lütfen tekrar dene.</string>
+    <string name="net_error_insecure">İndirme reddedildi: sunucu güvenli olmayan bir adrese yönlendirdi.</string>
+    <string name="net_error_storage">İndirme için yeterli boş depolama alanı yok.</string>
+    <string name="net_cancelled">İndirme iptal edildi.</string>
+    <string name="d280_intro_online">Ek diller isteğe bağlı indirmelerdir (uygulamayı küçük tutmak için dahil değildir). Bir dilde \"İndir ve yükle\"ye dokun – ardından bu uygulamadaki her şey gibi tamamen çevrimdışı çalışır.</string>
+    <string name="c06_model_intro_online">Seviye 3 mini-LLM (C-06) isteğe bağlıdır. Model (~273 MB) uygulamaya dahil değildir. Bir kez almak için \"İndir ve yükle\"ye dokun – ardından her şey cihazda çalışır.</string>
+    <string name="c06_model_privacy_online">Bu çevrimiçi sürüm internet iznini yalnızca bu indirmeler için kullanır: model doğrudan Hugging Face\'ten gelir, sabit bir sürüme bağlıdır ve SHA-256 sağlama toplamıyla doğrulanır. Yazmanın kendisi asla ağı kullanmaz.</string>
 </resources>
 

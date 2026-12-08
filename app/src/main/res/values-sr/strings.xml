@@ -434,5 +434,25 @@
     <string name="d626_tip_gesture_language_swipe">✨ Превлачење по размаку мења језик - без менија.</string>
     <string name="d626_tip_gesture_dismiss">✨ Превлачење надоле сакрива тастатуру - један потез, готово.</string>
     <string name="d632_tip_alt_swipe_chip">✨ Кратко превлачење по . или , одмах отвара симболе - доведите до знака и пустите да се укуца.</string>
+    <string name="net_direct_install">Преузми и инсталирај</string>
+    <string name="net_direct_update">Преузми и ажурирај</string>
+    <string name="net_direct_reinstall">Преузми и поново инсталирај</string>
+    <string name="net_manual_install">Ручна инсталација</string>
+    <string name="net_manual_expanded">проширено</string>
+    <string name="net_manual_collapsed">скупљено</string>
+    <string name="net_manual_hint">Датотеку можете и да преузмете у прегледачу и увезете је овде:</string>
+    <string name="net_progress">Преузимање … %1$s / %2$s</string>
+    <string name="net_progress_unknown">Преузимање … %1$s</string>
+    <string name="net_installing">Инсталирање …</string>
+    <string name="net_error_network">Нема везе. Проверите интернет везу и покушајте поново.</string>
+    <string name="net_error_http">Преузимање није успело (одговор сервера %1$d).</string>
+    <string name="net_error_too_large">Преузимање прекинуто: датотека је већа од очекиване.</string>
+    <string name="net_error_corrupt">Преузета датотека је оштећена (провера контролног збира или архиве није успела). Покушајте поново.</string>
+    <string name="net_error_insecure">Преузимање одбијено: сервер је преусмерио на небезбедну адресу.</string>
+    <string name="net_error_storage">Нема довољно слободног простора за преузимање.</string>
+    <string name="net_cancelled">Преузимање отказано.</string>
+    <string name="d280_intro_online">Додатни језици су необавезна преузимања (нису укључени, да би апликација остала мала). Додирните „Преузми и инсталирај” код језика – након тога ради потпуно ван мреже, као и све остало у овој апликацији.</string>
+    <string name="c06_model_intro_online">Мини-LLM нивоа 3 (C-06) необавезан је. Модел (~273 MB) није укључен у апликацију. Додирните „Преузми и инсталирај” да бисте га једном преузели – након тога све ради на уређају.</string>
+    <string name="c06_model_privacy_online">Ова онлајн верзија користи дозволу за интернет само за ова преузимања: модел долази директно са Hugging Face-а, везан за фиксну верзију и проверен SHA-256 контролним збиром. Само куцање никада не користи мрежу.</string>
 </resources>
 

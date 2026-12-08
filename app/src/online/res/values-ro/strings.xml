@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Online build: the privacy claims reflect that this build holds the INTERNET permission
+         (used only for the direct downloads). Overrides the main source set's strings. -->
+    <string name="info_privacy_title">Fără urmărire, tastare offline</string>
+    <string name="info_privacy_summary">Această versiune online are permisiunea de internet doar pentru a descărca, la cererea ta, pachete de limbă și mini-LLM-ul. Tastarea nu folosește niciodată rețeaua; nimic nu este „trimis acasă”.</string>
+    <string name="d89_f18_title">Tastare offline</string>
+    <string name="d89_f18_desc">Tastarea nu folosește niciodată rețeaua. Această versiune online are permisiunea de internet exclusiv pentru descărcările pornite de tine; versiunea offline nu cere deloc.</string>
+</resources>

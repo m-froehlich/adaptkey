@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Online build: the privacy claims reflect that this build holds the INTERNET permission
+         (used only for the direct downloads). Overrides the main source set's strings. -->
+    <string name="info_privacy_title">Bez praćenja, izvanmrežno tipkanje</string>
+    <string name="info_privacy_summary">Ova mrežna verzija ima dopuštenje za internet samo za preuzimanje jezičnih paketa i mini-LLM-a na vaš zahtjev. Tipkanje nikad ne koristi mrežu; ništa se „ne javlja kući”.</string>
+    <string name="d89_f18_title">Izvanmrežno tipkanje</string>
+    <string name="d89_f18_desc">Tipkanje nikad ne koristi mrežu. Ova mrežna verzija ima dopuštenje za internet isključivo za preuzimanja koja sami pokrenete; izvanmrežna verzija ga uopće ne traži.</string>
+</resources>

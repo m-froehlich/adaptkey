@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Online build: the privacy claims reflect that this build holds the INTERNET permission
+         (used only for the direct downloads). Overrides the main source set's strings. -->
+    <string name="info_privacy_title">Kein Tracking, offline tippen</string>
+    <string name="info_privacy_summary">Diese Online-Version hat die Internetberechtigung nur, um auf Wunsch Sprachpakete und das Mini-LLM herunterzuladen. Das Tippen nutzt nie das Netzwerk; nichts wird „nach Hause telefoniert“.</string>
+    <string name="d89_f18_title">Offline tippen</string>
+    <string name="d89_f18_desc">Das Tippen nutzt nie das Netzwerk. Diese Online-Version hat die Internetberechtigung ausschließlich für Downloads, die du selbst startest; die Offline-Version fordert gar keine an.</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Online build: the privacy claims reflect that this build holds the INTERNET permission
+         (used only for the direct downloads). Overrides the main source set's strings. -->
+    <string name="info_privacy_title">Tiada penjejakan, menaip di luar talian</string>
+    <string name="info_privacy_summary">Versi dalam talian ini mempunyai kebenaran internet hanya untuk memuat turun pek bahasa dan mini-LLM apabila anda memintanya. Menaip tidak pernah menggunakan rangkaian; tiada apa-apa yang \"dihantar pulang\".</string>
+    <string name="d89_f18_title">Menaip di luar talian</string>
+    <string name="d89_f18_desc">Menaip tidak pernah menggunakan rangkaian. Versi dalam talian ini mempunyai kebenaran internet semata-mata untuk muat turun yang anda mulakan sendiri; versi luar talian tidak memintanya langsung.</string>
+</resources>

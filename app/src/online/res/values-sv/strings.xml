@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Online build: the privacy claims reflect that this build holds the INTERNET permission
+         (used only for the direct downloads). Overrides the main source set's strings. -->
+    <string name="info_privacy_title">Ingen spårning, offlineskrivning</string>
+    <string name="info_privacy_summary">Den här onlineversionen har internetbehörigheten bara för att ladda ner språkpaket och mini-LLM:en när du ber om det. Skrivandet använder aldrig nätverket; inget ”ringer hem”.</string>
+    <string name="d89_f18_title">Offlineskrivning</string>
+    <string name="d89_f18_desc">Skrivandet använder aldrig nätverket. Den här onlineversionen har internetbehörigheten enbart för nedladdningar du själv startar; offlineversionen begär ingen alls.</string>
+</resources>

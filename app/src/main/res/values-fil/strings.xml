@@ -434,5 +434,25 @@
     <string name="d626_tip_gesture_language_swipe">✨ Ang pag-swipe sa space bar ay nagpapalit ng wika - walang menu.</string>
     <string name="d626_tip_gesture_dismiss">✨ Ang pag-swipe pababa ay nagtatago ng keyboard - isang swipe, tapos.</string>
     <string name="d632_tip_alt_swipe_chip">✨ Mabilis na swipe sa tuldok o kuwit - bubuksan agad ang mga simbolo nito; dumako sa isang simbolo at bitawan para ma-type.</string>
+    <string name="net_direct_install">I-download at i-install</string>
+    <string name="net_direct_update">I-download at i-update</string>
+    <string name="net_direct_reinstall">I-download at i-install muli</string>
+    <string name="net_manual_install">Manwal na pag-install</string>
+    <string name="net_manual_expanded">nakabukas</string>
+    <string name="net_manual_collapsed">nakasara</string>
+    <string name="net_manual_hint">O kaya, i-download ang file sa browser at i-import ito rito:</string>
+    <string name="net_progress">Nagda-download … %1$s / %2$s</string>
+    <string name="net_progress_unknown">Nagda-download … %1$s</string>
+    <string name="net_installing">Ini-install …</string>
+    <string name="net_error_network">Walang koneksyon. Tingnan ang iyong koneksyon sa internet at subukang muli.</string>
+    <string name="net_error_http">Nabigo ang pag-download (tugon ng server %1$d).</string>
+    <string name="net_error_too_large">Itinigil ang pag-download: mas malaki ang file kaysa inaasahan.</string>
+    <string name="net_error_corrupt">Sira ang na-download na file (nabigo ang checksum o pagsusuri ng archive). Pakisubukang muli.</string>
+    <string name="net_error_insecure">Tinanggihan ang pag-download: nag-redirect ang server sa isang hindi secure na address.</string>
+    <string name="net_error_storage">Kulang ang libreng storage para sa pag-download.</string>
+    <string name="net_cancelled">Kinansela ang pag-download.</string>
+    <string name="d280_intro_online">Ang mga karagdagang wika ay opsyonal na download (hindi kasama, para manatiling maliit ang app). I-tap ang \"I-download at i-install\" sa isang wika – pagkatapos ay gagana ito nang ganap na offline, tulad ng lahat ng iba pa sa app na ito.</string>
+    <string name="c06_model_intro_online">Opsyonal ang tier 3 mini-LLM (C-06). Hindi kasama sa app ang model (~273 MB). I-tap ang \"I-download at i-install\" para kunin ito nang isang beses – pagkatapos ay tatakbo ang lahat sa device.</string>
+    <string name="c06_model_privacy_online">Ginagamit ng online na bersyong ito ang pahintulot sa internet para lamang sa mga download na ito: direktang nagmumula ang model sa Hugging Face, naka-pin sa isang tiyak na bersyon at sinusuri gamit ang SHA-256 checksum nito. Hindi kailanman gumagamit ng network ang pag-type mismo.</string>
 </resources>
 

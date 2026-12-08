@@ -434,5 +434,25 @@
     <string name="d626_tip_gesture_language_swipe">✨ Mengusap di bilah spasi mengganti bahasa - tanpa menu.</string>
     <string name="d626_tip_gesture_dismiss">✨ Mengusap ke bawah menyembunyikan papan ketik - satu usapan, selesai.</string>
     <string name="d632_tip_alt_swipe_chip">✨ Usapan cepat di . atau , langsung membuka simbolnya - usap ke satu simbol dan lepas untuk mengetiknya.</string>
+    <string name="net_direct_install">Unduh &amp; pasang</string>
+    <string name="net_direct_update">Unduh &amp; perbarui</string>
+    <string name="net_direct_reinstall">Unduh &amp; pasang ulang</string>
+    <string name="net_manual_install">Pemasangan manual</string>
+    <string name="net_manual_expanded">diluaskan</string>
+    <string name="net_manual_collapsed">diciutkan</string>
+    <string name="net_manual_hint">Atau, unduh file di browser lalu impor di sini:</string>
+    <string name="net_progress">Mengunduh … %1$s / %2$s</string>
+    <string name="net_progress_unknown">Mengunduh … %1$s</string>
+    <string name="net_installing">Memasang …</string>
+    <string name="net_error_network">Tidak ada koneksi. Periksa koneksi internet Anda dan coba lagi.</string>
+    <string name="net_error_http">Unduhan gagal (respons server %1$d).</string>
+    <string name="net_error_too_large">Unduhan dihentikan: file lebih besar dari yang diharapkan.</string>
+    <string name="net_error_corrupt">File yang diunduh rusak (pemeriksaan checksum atau arsip gagal). Silakan coba lagi.</string>
+    <string name="net_error_insecure">Unduhan ditolak: server mengalihkan ke alamat yang tidak aman.</string>
+    <string name="net_error_storage">Penyimpanan kosong tidak cukup untuk unduhan.</string>
+    <string name="net_cancelled">Unduhan dibatalkan.</string>
+    <string name="d280_intro_online">Bahasa tambahan adalah unduhan opsional (tidak disertakan, agar aplikasi tetap kecil). Ketuk \"Unduh &amp; pasang\" pada sebuah bahasa – setelah itu bahasa tersebut bekerja sepenuhnya offline, seperti semua hal lain di aplikasi ini.</string>
+    <string name="c06_model_intro_online">Mini-LLM tingkat 3 (C-06) bersifat opsional. Model (~273 MB) tidak disertakan dalam aplikasi. Ketuk \"Unduh &amp; pasang\" untuk mengambilnya sekali – setelah itu semuanya berjalan di perangkat.</string>
+    <string name="c06_model_privacy_online">Versi online ini menggunakan izin internetnya hanya untuk unduhan ini: model diambil langsung dari Hugging Face, dikunci ke versi tetap dan diperiksa dengan checksum SHA-256. Mengetik sendiri tidak pernah menggunakan jaringan.</string>
 </resources>
 

@@ -434,5 +434,25 @@
     <string name="d626_tip_gesture_language_swipe">✨ Vilkošana pa atstarpes taustiņu maina valodu - bez izvēlnes.</string>
     <string name="d626_tip_gesture_dismiss">✨ Vilkošana uz leju paslēpj tastatūru - viens vilciens, gatavs.</string>
     <string name="d632_tip_alt_swipe_chip">✨ Ātra vilkšana pa punktu vai komatu uzreiz atver simbolus - velciet līdz zīmei un atlaidiet, un tā tiks ierakstīta.</string>
+    <string name="net_direct_install">Lejupielādēt un instalēt</string>
+    <string name="net_direct_update">Lejupielādēt un atjaunināt</string>
+    <string name="net_direct_reinstall">Lejupielādēt un pārinstalēt</string>
+    <string name="net_manual_install">Manuāla instalēšana</string>
+    <string name="net_manual_expanded">izvērsts</string>
+    <string name="net_manual_collapsed">sakļauts</string>
+    <string name="net_manual_hint">Varat arī lejupielādēt failu pārlūkā un importēt to šeit:</string>
+    <string name="net_progress">Notiek lejupielāde … %1$s / %2$s</string>
+    <string name="net_progress_unknown">Notiek lejupielāde … %1$s</string>
+    <string name="net_installing">Notiek instalēšana …</string>
+    <string name="net_error_network">Nav savienojuma. Pārbaudiet interneta savienojumu un mēģiniet vēlreiz.</string>
+    <string name="net_error_http">Lejupielāde neizdevās (servera atbilde %1$d).</string>
+    <string name="net_error_too_large">Lejupielāde pārtraukta: fails ir lielāks, nekā gaidīts.</string>
+    <string name="net_error_corrupt">Lejupielādētais fails ir bojāts (neizdevās kontrolsummas vai arhīva pārbaude). Mēģiniet vēlreiz.</string>
+    <string name="net_error_insecure">Lejupielāde noraidīta: serveris novirzīja uz nedrošu adresi.</string>
+    <string name="net_error_storage">Lejupielādei nepietiek brīvas krātuves.</string>
+    <string name="net_cancelled">Lejupielāde atcelta.</string>
+    <string name="d280_intro_online">Papildu valodas ir neobligātas lejupielādes (nav iekļautas, lai lietotne paliktu maza). Pie valodas pieskarieties “Lejupielādēt un instalēt” – pēc tam tā darbojas pilnīgi bezsaistē, tāpat kā viss pārējais šajā lietotnē.</string>
+    <string name="c06_model_intro_online">3. līmeņa mini-LLM (C-06) nav obligāts. Modelis (~273 MB) nav iekļauts lietotnē. Pieskarieties “Lejupielādēt un instalēt”, lai to vienreiz iegūtu – pēc tam viss darbojas ierīcē.</string>
+    <string name="c06_model_privacy_online">Šī tiešsaistes versija izmanto interneta atļauju tikai šīm lejupielādēm: modelis nāk tieši no Hugging Face, piesaistīts noteiktai versijai un pārbaudīts ar SHA-256 kontrolsummu. Pati rakstīšana nekad neizmanto tīklu.</string>
 </resources>
 

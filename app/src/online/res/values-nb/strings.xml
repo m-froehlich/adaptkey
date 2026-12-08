@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Online build: the privacy claims reflect that this build holds the INTERNET permission
+         (used only for the direct downloads). Overrides the main source set's strings. -->
+    <string name="info_privacy_title">Ingen sporing, frakoblet skriving</string>
+    <string name="info_privacy_summary">Denne nettversjonen har internettillatelsen kun for å laste ned språkpakker og mini-LLM-en når du ber om det. Skriving bruker aldri nettverket; ingenting «ringer hjem».</string>
+    <string name="d89_f18_title">Frakoblet skriving</string>
+    <string name="d89_f18_desc">Skriving bruker aldri nettverket. Denne nettversjonen har internettillatelsen utelukkende for nedlastinger du starter selv; den frakoblede versjonen ber ikke om noen.</string>
+</resources>

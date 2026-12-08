@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Online build: the privacy claims reflect that this build holds the INTERNET permission
+         (used only for the direct downloads). Overrides the main source set's strings. -->
+    <string name="info_privacy_title">Tanpa pelacakan, mengetik offline</string>
+    <string name="info_privacy_summary">Versi online ini memiliki izin internet hanya untuk mengunduh paket bahasa dan mini-LLM atas permintaan Anda. Mengetik tidak pernah menggunakan jaringan; tidak ada yang \"dikirim pulang\".</string>
+    <string name="d89_f18_title">Mengetik offline</string>
+    <string name="d89_f18_desc">Mengetik tidak pernah menggunakan jaringan. Versi online ini memiliki izin internet semata-mata untuk unduhan yang Anda mulai sendiri; versi offline tidak meminta izin itu sama sekali.</string>
+</resources>

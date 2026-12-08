@@ -434,5 +434,25 @@
     <string name="d626_tip_gesture_language_swipe">✨ Kusogeza kwenye kitufe cha nafasi kinabadilisha lugha - bila menyu.</string>
     <string name="d626_tip_gesture_dismiss">✨ Kusogeza chini kunaficha kibodi - kusogeza mara moja, imekamilika.</string>
     <string name="d632_tip_alt_swipe_chip">✨ Kusogeza haraka kwenye . au , hufungua alama zake mara moja - sogeza hadi alama moja na uachie iandikwe.</string>
+    <string name="net_direct_install">Pakua na usakinishe</string>
+    <string name="net_direct_update">Pakua na usasishe</string>
+    <string name="net_direct_reinstall">Pakua na usakinishe upya</string>
+    <string name="net_manual_install">Usakinishaji wa mkono</string>
+    <string name="net_manual_expanded">imepanuliwa</string>
+    <string name="net_manual_collapsed">imekunjwa</string>
+    <string name="net_manual_hint">Vinginevyo, pakua faili kwenye kivinjari kisha uiingize hapa:</string>
+    <string name="net_progress">Inapakua … %1$s / %2$s</string>
+    <string name="net_progress_unknown">Inapakua … %1$s</string>
+    <string name="net_installing">Inasakinisha …</string>
+    <string name="net_error_network">Hakuna muunganisho. Kagua muunganisho wako wa intaneti kisha ujaribu tena.</string>
+    <string name="net_error_http">Upakuaji umeshindwa (jibu la seva %1$d).</string>
+    <string name="net_error_too_large">Upakuaji umesitishwa: faili ni kubwa kuliko ilivyotarajiwa.</string>
+    <string name="net_error_corrupt">Faili iliyopakuliwa imeharibika (ukaguzi wa checksum au wa kumbukumbu umeshindwa). Tafadhali jaribu tena.</string>
+    <string name="net_error_insecure">Upakuaji umekataliwa: seva ilielekeza kwenye anwani isiyo salama.</string>
+    <string name="net_error_storage">Hakuna nafasi ya kutosha ya hifadhi kwa upakuaji.</string>
+    <string name="net_cancelled">Upakuaji umeghairiwa.</string>
+    <string name="d280_intro_online">Lugha za ziada ni vipakuliwa vya hiari (havijajumuishwa, ili programu ibaki ndogo). Gusa \"Pakua na usakinishe\" kwenye lugha – baada ya hapo inafanya kazi bila mtandao kabisa, kama kila kitu kingine katika programu hii.</string>
+    <string name="c06_model_intro_online">Mini-LLM ya kiwango cha 3 (C-06) ni ya hiari. Modeli (~273 MB) haijajumuishwa kwenye programu. Gusa \"Pakua na usakinishe\" ili kuipata mara moja – baada ya hapo kila kitu kinaendeshwa kwenye kifaa.</string>
+    <string name="c06_model_privacy_online">Toleo hili la mtandaoni linatumia ruhusa yake ya intaneti kwa vipakuliwa hivi pekee: modeli inatoka moja kwa moja Hugging Face, imefungwa kwenye toleo maalum na kukaguliwa kwa checksum yake ya SHA-256. Kuandika kwenyewe hakutumii mtandao kamwe.</string>
 </resources>
 

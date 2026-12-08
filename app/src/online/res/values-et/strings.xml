@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Online build: the privacy claims reflect that this build holds the INTERNET permission
+         (used only for the direct downloads). Overrides the main source set's strings. -->
+    <string name="info_privacy_title">Jälgimiseta, trükkimine võrguühenduseta</string>
+    <string name="info_privacy_summary">Sel võrguversioonil on interneti luba ainult keelepakettide ja mini-LLM-i allalaadimiseks sinu soovil. Trükkimine ei kasuta kunagi võrku; midagi ei „helistata koju“.</string>
+    <string name="d89_f18_title">Trükkimine võrguühenduseta</string>
+    <string name="d89_f18_desc">Trükkimine ei kasuta kunagi võrku. Sel võrguversioonil on interneti luba üksnes sinu enda alustatud allalaadimiste jaoks; võrguühenduseta versioon ei küsi seda üldse.</string>
+</resources>

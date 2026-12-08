@@ -434,5 +434,25 @@
     <string name="d626_tip_gesture_language_swipe">✨ Pühkimine tühikuklahvil vahetab keelt - ilma menüüta.</string>
     <string name="d626_tip_gesture_dismiss">✨ Pühkimine allapoole peidab klaviatuuri - üks pühkimus, valmis.</string>
     <string name="d632_tip_alt_swipe_chip">✨ Kiire pühkimine punktil või kommal avab sümbolid kohe - pühkige sümbolini ja vabastage, see kirjutatakse.</string>
+    <string name="net_direct_install">Laadi alla ja paigalda</string>
+    <string name="net_direct_update">Laadi alla ja uuenda</string>
+    <string name="net_direct_reinstall">Laadi alla ja paigalda uuesti</string>
+    <string name="net_manual_install">Käsitsi paigaldamine</string>
+    <string name="net_manual_expanded">laiendatud</string>
+    <string name="net_manual_collapsed">ahendatud</string>
+    <string name="net_manual_hint">Teise võimalusena laadi fail brauseris alla ja impordi see siia:</string>
+    <string name="net_progress">Allalaadimine … %1$s / %2$s</string>
+    <string name="net_progress_unknown">Allalaadimine … %1$s</string>
+    <string name="net_installing">Paigaldamine …</string>
+    <string name="net_error_network">Ühendus puudub. Kontrolli internetiühendust ja proovi uuesti.</string>
+    <string name="net_error_http">Allalaadimine ebaõnnestus (serveri vastus %1$d).</string>
+    <string name="net_error_too_large">Allalaadimine katkestati: fail on oodatust suurem.</string>
+    <string name="net_error_corrupt">Allalaaditud fail on rikutud (kontrollsumma või arhiivi kontroll ebaõnnestus). Proovi uuesti.</string>
+    <string name="net_error_insecure">Allalaadimine keelati: server suunas ebaturvalisele aadressile.</string>
+    <string name="net_error_storage">Allalaadimiseks pole piisavalt vaba salvestusruumi.</string>
+    <string name="net_cancelled">Allalaadimine tühistati.</string>
+    <string name="d280_intro_online">Lisakeeled on valikulised allalaadimised (ei kuulu rakendusse, et see jääks väikeseks). Puuduta keele juures „Laadi alla ja paigalda“ – seejärel töötab see täielikult võrguühenduseta, nagu kõik muu selles rakenduses.</string>
+    <string name="c06_model_intro_online">3. taseme mini-LLM (C-06) on valikuline. Mudel (~273 MB) ei kuulu rakendusse. Puuduta „Laadi alla ja paigalda“, et see üks kord alla laadida – seejärel töötab kõik seadmes.</string>
+    <string name="c06_model_privacy_online">See võrguversioon kasutab interneti luba ainult nende allalaadimiste jaoks: mudel tuleb otse Hugging Face\'ist, lukustatud kindlale versioonile ja kontrollitud SHA-256 kontrollsummaga. Trükkimine ise ei kasuta kunagi võrku.</string>
 </resources>
 

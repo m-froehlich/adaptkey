@@ -434,5 +434,25 @@
     <string name="d626_tip_gesture_language_swipe">✨ Meleret di bar ruang menukar bahasa - tanpa menu.</string>
     <string name="d626_tip_gesture_dismiss">✨ Meleret ke bawah menyembunyikan papan kekunci - satu leretan, siap.</string>
     <string name="d632_tip_alt_swipe_chip">✨ Leret pantas di . atau , terus membuka simbolnya - leret ke satu simbol dan lepaskan untuk menaipnya.</string>
+    <string name="net_direct_install">Muat turun &amp; pasang</string>
+    <string name="net_direct_update">Muat turun &amp; kemas kini</string>
+    <string name="net_direct_reinstall">Muat turun &amp; pasang semula</string>
+    <string name="net_manual_install">Pemasangan manual</string>
+    <string name="net_manual_expanded">dikembangkan</string>
+    <string name="net_manual_collapsed">dikuncupkan</string>
+    <string name="net_manual_hint">Sebagai alternatif, muat turun fail dalam pelayar dan import di sini:</string>
+    <string name="net_progress">Memuat turun … %1$s / %2$s</string>
+    <string name="net_progress_unknown">Memuat turun … %1$s</string>
+    <string name="net_installing">Memasang …</string>
+    <string name="net_error_network">Tiada sambungan. Semak sambungan internet anda dan cuba lagi.</string>
+    <string name="net_error_http">Muat turun gagal (respons pelayan %1$d).</string>
+    <string name="net_error_too_large">Muat turun dihentikan: fail lebih besar daripada yang dijangka.</string>
+    <string name="net_error_corrupt">Fail yang dimuat turun rosak (semakan checksum atau arkib gagal). Sila cuba lagi.</string>
+    <string name="net_error_insecure">Muat turun ditolak: pelayan mengubah hala ke alamat yang tidak selamat.</string>
+    <string name="net_error_storage">Storan kosong tidak mencukupi untuk muat turun.</string>
+    <string name="net_cancelled">Muat turun dibatalkan.</string>
+    <string name="d280_intro_online">Bahasa tambahan ialah muat turun pilihan (tidak disertakan, supaya aplikasi kekal kecil). Ketik \"Muat turun &amp; pasang\" pada sesuatu bahasa – selepas itu ia berfungsi sepenuhnya di luar talian, seperti semua yang lain dalam aplikasi ini.</string>
+    <string name="c06_model_intro_online">Mini-LLM peringkat 3 (C-06) adalah pilihan. Model (~273 MB) tidak disertakan dalam aplikasi. Ketik \"Muat turun &amp; pasang\" untuk mendapatkannya sekali – selepas itu semuanya berjalan pada peranti.</string>
+    <string name="c06_model_privacy_online">Versi dalam talian ini menggunakan kebenaran internetnya hanya untuk muat turun ini: model datang terus dari Hugging Face, dikunci pada versi tetap dan disemak dengan checksum SHA-256. Menaip itu sendiri tidak pernah menggunakan rangkaian.</string>
 </resources>
 

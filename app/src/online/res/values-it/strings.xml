@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Online build: the privacy claims reflect that this build holds the INTERNET permission
+         (used only for the direct downloads). Overrides the main source set's strings. -->
+    <string name="info_privacy_title">Nessun tracciamento, digitazione offline</string>
+    <string name="info_privacy_summary">Questa versione online ha il permesso Internet solo per scaricare, su tua richiesta, i pacchetti lingua e il mini-LLM. La digitazione non usa mai la rete; nulla viene «inviato a casa».</string>
+    <string name="d89_f18_title">Digitazione offline</string>
+    <string name="d89_f18_desc">La digitazione non usa mai la rete. Questa versione online ha il permesso Internet esclusivamente per i download che avvii tu; la versione offline non ne richiede nessuno.</string>
+</resources>

@@ -434,5 +434,25 @@
     <string name="d626_tip_gesture_language_swipe">✨ Glisarea pe bara de spațiu schimbă limba - fără meniu.</string>
     <string name="d626_tip_gesture_dismiss">✨ Glisarea în jos ascunde tastatura - o glisare, gata.</string>
     <string name="d632_tip_alt_swipe_chip">✨ O glisare rapidă pe . sau , deschide simbolurile pe loc - glisează până la unul și eliberează pentru a-l scrie.</string>
+    <string name="net_direct_install">Descarcă și instalează</string>
+    <string name="net_direct_update">Descarcă și actualizează</string>
+    <string name="net_direct_reinstall">Descarcă și reinstalează</string>
+    <string name="net_manual_install">Instalare manuală</string>
+    <string name="net_manual_expanded">extins</string>
+    <string name="net_manual_collapsed">restrâns</string>
+    <string name="net_manual_hint">Alternativ, descarcă fișierul în browser și importă-l aici:</string>
+    <string name="net_progress">Se descarcă … %1$s / %2$s</string>
+    <string name="net_progress_unknown">Se descarcă … %1$s</string>
+    <string name="net_installing">Se instalează …</string>
+    <string name="net_error_network">Nicio conexiune. Verifică conexiunea la internet și încearcă din nou.</string>
+    <string name="net_error_http">Descărcarea a eșuat (răspunsul serverului %1$d).</string>
+    <string name="net_error_too_large">Descărcare întreruptă: fișierul este mai mare decât era de așteptat.</string>
+    <string name="net_error_corrupt">Fișierul descărcat este deteriorat (verificarea sumei de control sau a arhivei a eșuat). Încearcă din nou.</string>
+    <string name="net_error_insecure">Descărcare refuzată: serverul a redirecționat către o adresă nesigură.</string>
+    <string name="net_error_storage">Spațiu de stocare insuficient pentru descărcare.</string>
+    <string name="net_cancelled">Descărcare anulată.</string>
+    <string name="d280_intro_online">Limbile suplimentare sunt descărcări opționale (nu sunt incluse, pentru ca aplicația să rămână mică). Atinge „Descarcă și instalează” la o limbă – apoi funcționează complet offline, ca tot restul acestei aplicații.</string>
+    <string name="c06_model_intro_online">Mini-LLM-ul de nivel 3 (C-06) este opțional. Modelul (~273 MB) nu este inclus în aplicație. Atinge „Descarcă și instalează” pentru a-l obține o dată – apoi totul rulează pe dispozitiv.</string>
+    <string name="c06_model_privacy_online">Această versiune online folosește permisiunea de internet doar pentru aceste descărcări: modelul vine direct de la Hugging Face, fixat pe o versiune anume și verificat cu suma de control SHA-256. Tastarea în sine nu folosește niciodată rețeaua.</string>
 </resources>
 

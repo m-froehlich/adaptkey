@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Online build: the privacy claims reflect that this build holds the INTERNET permission
+         (used only for the direct downloads). Overrides the main source set's strings. -->
+    <string name="info_privacy_title">Hakuna ufuatiliaji, kuandika bila mtandao</string>
+    <string name="info_privacy_summary">Toleo hili la mtandaoni lina ruhusa ya intaneti kwa ajili ya kupakua vifurushi vya lugha na mini-LLM unapoomba tu. Kuandika hakutumii mtandao kamwe; hakuna kinachotumwa \"nyumbani\".</string>
+    <string name="d89_f18_title">Kuandika bila mtandao</string>
+    <string name="d89_f18_desc">Kuandika hakutumii mtandao kamwe. Toleo hili la mtandaoni lina ruhusa ya intaneti kwa vipakuliwa unavyoanzisha mwenyewe pekee; toleo lisilo la mtandaoni haliombi ruhusa hiyo kabisa.</string>
+</resources>

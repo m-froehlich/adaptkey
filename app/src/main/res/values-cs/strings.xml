@@ -434,5 +434,25 @@
     <string name="d626_tip_gesture_language_swipe">✨ Přejetí po mezerníku změní jazyk - bez menu.</string>
     <string name="d626_tip_gesture_dismiss">✨ Přejetí dolů skryje klávesnici - jedno přejetí a hotovo.</string>
     <string name="d632_tip_alt_swipe_chip">✨ Rychlé přejetí po . nebo , hned otevře symboly - přejeďte na znak a pusťte, napíše se.</string>
+    <string name="net_direct_install">Stáhnout a nainstalovat</string>
+    <string name="net_direct_update">Stáhnout a aktualizovat</string>
+    <string name="net_direct_reinstall">Stáhnout a přeinstalovat</string>
+    <string name="net_manual_install">Ruční instalace</string>
+    <string name="net_manual_expanded">rozbaleno</string>
+    <string name="net_manual_collapsed">sbaleno</string>
+    <string name="net_manual_hint">Případně stáhněte soubor v prohlížeči a importujte ho zde:</string>
+    <string name="net_progress">Stahování … %1$s / %2$s</string>
+    <string name="net_progress_unknown">Stahování … %1$s</string>
+    <string name="net_installing">Instalace …</string>
+    <string name="net_error_network">Žádné připojení. Zkontrolujte připojení k internetu a zkuste to znovu.</string>
+    <string name="net_error_http">Stahování se nezdařilo (odpověď serveru %1$d).</string>
+    <string name="net_error_too_large">Stahování přerušeno: soubor je větší, než se čekalo.</string>
+    <string name="net_error_corrupt">Stažený soubor je poškozený (selhal kontrolní součet nebo kontrola archivu). Zkuste to znovu.</string>
+    <string name="net_error_insecure">Stahování odmítnuto: server přesměroval na nezabezpečenou adresu.</string>
+    <string name="net_error_storage">Nedostatek volného místa pro stahování.</string>
+    <string name="net_cancelled">Stahování zrušeno.</string>
+    <string name="d280_intro_online">Další jazyky jsou volitelná stahování (nejsou součástí aplikace, aby zůstala malá). U jazyka klepněte na „Stáhnout a nainstalovat“ – pak funguje zcela offline, jako vše ostatní v této aplikaci.</string>
+    <string name="c06_model_intro_online">Mini-LLM úrovně 3 (C-06) je volitelný. Model (~273 MB) není součástí aplikace. Klepnutím na „Stáhnout a nainstalovat“ ho jednou stáhnete – pak vše běží v zařízení.</string>
+    <string name="c06_model_privacy_online">Tato online verze používá oprávnění k internetu jen pro tato stahování: model pochází přímo z Hugging Face, je připnutý na pevnou verzi a ověřený kontrolním součtem SHA-256. Samotné psaní nikdy síť nepoužívá.</string>
 </resources>
 

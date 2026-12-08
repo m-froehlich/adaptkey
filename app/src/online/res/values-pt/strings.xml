@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Online build: the privacy claims reflect that this build holds the INTERNET permission
+         (used only for the direct downloads). Overrides the main source set's strings. -->
+    <string name="info_privacy_title">Sem rastreio, escrita offline</string>
+    <string name="info_privacy_summary">Esta versão online tem a permissão de Internet apenas para transferir, a pedido, pacotes de idioma e o mini-LLM. A escrita nunca usa a rede; nada é «enviado para casa».</string>
+    <string name="d89_f18_title">Escrita offline</string>
+    <string name="d89_f18_desc">A escrita nunca usa a rede. Esta versão online tem a permissão de Internet exclusivamente para transferências que inicia; a versão offline não pede nenhuma.</string>
+</resources>

@@ -434,5 +434,25 @@
     <string name="d626_tip_gesture_language_swipe">✨ Смахивание по пробелу меняет язык - без меню.</string>
     <string name="d626_tip_gesture_dismiss">✨ Смахивание вниз скрывает клавиатуру - один жест и готово.</string>
     <string name="d632_tip_alt_swipe_chip">✨ Быстрый свайп по . или , сразу открывает символы - доведите до нужного и отпустите.</string>
+    <string name="net_direct_install">Скачать и установить</string>
+    <string name="net_direct_update">Скачать и обновить</string>
+    <string name="net_direct_reinstall">Скачать и переустановить</string>
+    <string name="net_manual_install">Ручная установка</string>
+    <string name="net_manual_expanded">развёрнуто</string>
+    <string name="net_manual_collapsed">свёрнуто</string>
+    <string name="net_manual_hint">Или скачайте файл в браузере и импортируйте его здесь:</string>
+    <string name="net_progress">Загрузка … %1$s / %2$s</string>
+    <string name="net_progress_unknown">Загрузка … %1$s</string>
+    <string name="net_installing">Установка …</string>
+    <string name="net_error_network">Нет соединения. Проверьте подключение к интернету и повторите попытку.</string>
+    <string name="net_error_http">Не удалось скачать (ответ сервера %1$d).</string>
+    <string name="net_error_too_large">Загрузка прервана: файл больше ожидаемого.</string>
+    <string name="net_error_corrupt">Скачанный файл повреждён (не пройдена проверка контрольной суммы или архива). Повторите попытку.</string>
+    <string name="net_error_insecure">Загрузка отклонена: сервер перенаправил на небезопасный адрес.</string>
+    <string name="net_error_storage">Недостаточно свободного места для загрузки.</string>
+    <string name="net_cancelled">Загрузка отменена.</string>
+    <string name="d280_intro_online">Дополнительные языки — необязательные загрузки (не входят в приложение, чтобы оно оставалось небольшим). Нажмите «Скачать и установить» у нужного языка — после этого он работает полностью автономно, как и всё остальное в этом приложении.</string>
+    <string name="c06_model_intro_online">Мини-LLM уровня 3 (C-06) необязателен. Модель (~273 MB) не входит в приложение. Нажмите «Скачать и установить», чтобы получить её один раз, — после этого всё работает на устройстве.</string>
+    <string name="c06_model_privacy_online">Эта онлайн-версия использует разрешение на доступ к интернету только для этих загрузок: модель берётся прямо с Hugging Face, закреплена за фиксированной версией и проверяется по контрольной сумме SHA-256. Сам набор текста никогда не использует сеть.</string>
 </resources>
 

@@ -434,5 +434,25 @@
     <string name="d626_tip_gesture_language_swipe">✨ Perbraukimas po tarpo klavišu keičia kalbą - be meniu.</string>
     <string name="d626_tip_gesture_dismiss">✨ Perbraukimas žemyn slepia klaviatūrą - vienas brūkšnys, baigta.</string>
     <string name="d632_tip_alt_swipe_chip">✨ Greitas perbraukimas po taško arba kablelio iškart atverčia simbolius - braukite iki ženklo ir atleiskite, jis įrašys.</string>
+    <string name="net_direct_install">Atsisiųsti ir įdiegti</string>
+    <string name="net_direct_update">Atsisiųsti ir atnaujinti</string>
+    <string name="net_direct_reinstall">Atsisiųsti ir įdiegti iš naujo</string>
+    <string name="net_manual_install">Rankinis diegimas</string>
+    <string name="net_manual_expanded">išskleista</string>
+    <string name="net_manual_collapsed">suskleista</string>
+    <string name="net_manual_hint">Arba atsisiųskite failą naršyklėje ir importuokite jį čia:</string>
+    <string name="net_progress">Siunčiama … %1$s / %2$s</string>
+    <string name="net_progress_unknown">Siunčiama … %1$s</string>
+    <string name="net_installing">Diegiama …</string>
+    <string name="net_error_network">Nėra ryšio. Patikrinkite interneto ryšį ir bandykite dar kartą.</string>
+    <string name="net_error_http">Atsisiųsti nepavyko (serverio atsakymas %1$d).</string>
+    <string name="net_error_too_large">Atsisiuntimas nutrauktas: failas didesnis nei tikėtasi.</string>
+    <string name="net_error_corrupt">Atsisiųstas failas sugadintas (nepavyko kontrolinės sumos arba archyvo patikra). Bandykite dar kartą.</string>
+    <string name="net_error_insecure">Atsisiuntimas atmestas: serveris nukreipė į nesaugų adresą.</string>
+    <string name="net_error_storage">Atsisiuntimui nepakanka laisvos vietos.</string>
+    <string name="net_cancelled">Atsisiuntimas atšauktas.</string>
+    <string name="d280_intro_online">Papildomos kalbos – pasirenkami atsisiuntimai (neįtrauktos, kad programėlė liktų maža). Prie kalbos palieskite „Atsisiųsti ir įdiegti“ – po to ji veikia visiškai neprisijungus, kaip ir visa kita šioje programėlėje.</string>
+    <string name="c06_model_intro_online">3 lygio mini-LLM (C-06) yra pasirenkamas. Modelis (~273 MB) neįtrauktas į programėlę. Palieskite „Atsisiųsti ir įdiegti“, kad jį vieną kartą gautumėte – po to viskas veikia įrenginyje.</string>
+    <string name="c06_model_privacy_online">Ši internetinė versija interneto leidimą naudoja tik šiems atsisiuntimams: modelis gaunamas tiesiai iš Hugging Face, susietas su konkrečia versija ir patikrintas SHA-256 kontroline suma. Pats rašymas niekada nenaudoja tinklo.</string>
 </resources>
 

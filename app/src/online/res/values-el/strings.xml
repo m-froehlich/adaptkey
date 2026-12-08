@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Online build: the privacy claims reflect that this build holds the INTERNET permission
+         (used only for the direct downloads). Overrides the main source set's strings. -->
+    <string name="info_privacy_title">Χωρίς παρακολούθηση, πληκτρολόγηση εκτός σύνδεσης</string>
+    <string name="info_privacy_summary">Αυτή η online έκδοση έχει την άδεια διαδικτύου μόνο για να κατεβάζει, όταν το ζητήσετε, πακέτα γλωσσών και το mini-LLM. Η πληκτρολόγηση δεν χρησιμοποιεί ποτέ το δίκτυο· τίποτα δεν «στέλνεται στο σπίτι».</string>
+    <string name="d89_f18_title">Πληκτρολόγηση εκτός σύνδεσης</string>
+    <string name="d89_f18_desc">Η πληκτρολόγηση δεν χρησιμοποιεί ποτέ το δίκτυο. Αυτή η online έκδοση έχει την άδεια διαδικτύου αποκλειστικά για λήψεις που ξεκινάτε εσείς· η έκδοση εκτός σύνδεσης δεν ζητά καμία.</string>
+</resources>

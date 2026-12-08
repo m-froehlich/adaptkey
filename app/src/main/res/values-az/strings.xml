@@ -434,5 +434,25 @@
     <string name="d626_tip_gesture_language_swipe">✨ Boşluq düyməsində sürüşdürmə dili dəyişir - menyusuz.</string>
     <string name="d626_tip_gesture_dismiss">✨ Aşağı sürüşdürmə klaviaturanı gizlədir - bir sürüşdürmə, hazır.</string>
     <string name="d632_tip_alt_swipe_chip">✨ . və ya , düyməsində sürətli sürüşdürmə simvolları dərhal açır - bir simvola sürüşdürün və yazması üçün buraxın.</string>
+    <string name="net_direct_install">Yüklə və quraşdır</string>
+    <string name="net_direct_update">Yüklə və yenilə</string>
+    <string name="net_direct_reinstall">Yüklə və yenidən quraşdır</string>
+    <string name="net_manual_install">Əl ilə quraşdırma</string>
+    <string name="net_manual_expanded">açılıb</string>
+    <string name="net_manual_collapsed">yığılıb</string>
+    <string name="net_manual_hint">Alternativ olaraq faylı brauzerdə yükləyib burada idxal edin:</string>
+    <string name="net_progress">Yüklənir … %1$s / %2$s</string>
+    <string name="net_progress_unknown">Yüklənir … %1$s</string>
+    <string name="net_installing">Quraşdırılır …</string>
+    <string name="net_error_network">Bağlantı yoxdur. İnternet bağlantısını yoxlayıb yenidən cəhd edin.</string>
+    <string name="net_error_http">Yükləmə alınmadı (server cavabı %1$d).</string>
+    <string name="net_error_too_large">Yükləmə dayandırıldı: fayl gözləniləndən böyükdür.</string>
+    <string name="net_error_corrupt">Yüklənmiş fayl zədələnib (yoxlama cəmi və ya arxiv yoxlaması uğursuz oldu). Yenidən cəhd edin.</string>
+    <string name="net_error_insecure">Yükləmə rədd edildi: server təhlükəsiz olmayan ünvana yönləndirdi.</string>
+    <string name="net_error_storage">Yükləmə üçün kifayət qədər boş yaddaş yoxdur.</string>
+    <string name="net_cancelled">Yükləmə ləğv edildi.</string>
+    <string name="d280_intro_online">Əlavə dillər könüllü yükləmələrdir (tətbiq kiçik qalsın deyə daxil edilməyib). Dilin yanında “Yüklə və quraşdır” düyməsinə toxunun – bundan sonra o, bu tətbiqdəki hər şey kimi tamamilə oflayn işləyir.</string>
+    <string name="c06_model_intro_online">Səviyyə 3 mini-LLM (C-06) könüllüdür. Model (~273 MB) tətbiqə daxil deyil. Onu bir dəfə almaq üçün “Yüklə və quraşdır” düyməsinə toxunun – bundan sonra hər şey cihazda işləyir.</string>
+    <string name="c06_model_privacy_online">Bu onlayn versiya internet icazəsindən yalnız bu yükləmələr üçün istifadə edir: model birbaşa Hugging Face-dən gəlir, sabit versiyaya bağlanıb və SHA-256 yoxlama cəmi ilə yoxlanılır. Yazmağın özü heç vaxt şəbəkədən istifadə etmir.</string>
 </resources>
 

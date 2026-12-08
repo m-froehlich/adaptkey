@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Online build: the privacy claims reflect that this build holds the INTERNET permission
+         (used only for the direct downloads). Overrides the main source set's strings. -->
+    <string name="info_privacy_title">Žiadne sledovanie, písanie offline</string>
+    <string name="info_privacy_summary">Táto online verzia má povolenie na internet len na stiahnutie jazykových balíkov a mini-LLM, keď o to požiadate. Písanie nikdy sieť nepoužíva; nič sa „neposiela domov“.</string>
+    <string name="d89_f18_title">Písanie offline</string>
+    <string name="d89_f18_desc">Písanie nikdy sieť nepoužíva. Táto online verzia má povolenie na internet výhradne na stiahnutia, ktoré sami spustíte; offline verzia žiadne nežiada.</string>
+</resources>

@@ -434,5 +434,25 @@
     <string name="d626_tip_gesture_language_swipe">✨ Pyyhkäisy välilyönnillä vaihtaa kieltä - ilman valikkoa.</string>
     <string name="d626_tip_gesture_dismiss">✨ Pyyhkäisy alaspäin piilottaa näppäimistön - yksi pyyhkäisy, valmista.</string>
     <string name="d632_tip_alt_swipe_chip">✨ Nopea pyyhkäisy pisteessä tai pilkussa avaa symbolit heti - pyyhkäise merkille ja päästä irti, niin se kirjoittuu.</string>
+    <string name="net_direct_install">Lataa ja asenna</string>
+    <string name="net_direct_update">Lataa ja päivitä</string>
+    <string name="net_direct_reinstall">Lataa ja asenna uudelleen</string>
+    <string name="net_manual_install">Manuaalinen asennus</string>
+    <string name="net_manual_expanded">laajennettu</string>
+    <string name="net_manual_collapsed">tiivistetty</string>
+    <string name="net_manual_hint">Voit myös ladata tiedoston selaimessa ja tuoda sen tähän:</string>
+    <string name="net_progress">Ladataan … %1$s / %2$s</string>
+    <string name="net_progress_unknown">Ladataan … %1$s</string>
+    <string name="net_installing">Asennetaan …</string>
+    <string name="net_error_network">Ei yhteyttä. Tarkista internetyhteys ja yritä uudelleen.</string>
+    <string name="net_error_http">Lataus epäonnistui (palvelimen vastaus %1$d).</string>
+    <string name="net_error_too_large">Lataus keskeytettiin: tiedosto on odotettua suurempi.</string>
+    <string name="net_error_corrupt">Ladattu tiedosto on vioittunut (tarkistussumma tai arkiston tarkistus epäonnistui). Yritä uudelleen.</string>
+    <string name="net_error_insecure">Lataus estettiin: palvelin ohjasi suojaamattomaan osoitteeseen.</string>
+    <string name="net_error_storage">Tallennustilaa ei ole tarpeeksi latausta varten.</string>
+    <string name="net_cancelled">Lataus peruttiin.</string>
+    <string name="d280_intro_online">Lisäkielet ovat valinnaisia latauksia (eivät sisälly sovellukseen, jotta se pysyy pienenä). Napauta kielen kohdalla ”Lataa ja asenna” – sen jälkeen se toimii täysin offline-tilassa, kuten kaikki muukin tässä sovelluksessa.</string>
+    <string name="c06_model_intro_online">Tason 3 mini-LLM (C-06) on valinnainen. Malli (~273 MB) ei sisälly sovellukseen. Napauta ”Lataa ja asenna” noutaaksesi sen kerran – sen jälkeen kaikki toimii laitteella.</string>
+    <string name="c06_model_privacy_online">Tämä online-versio käyttää internet-lupaansa vain näihin latauksiin: malli tulee suoraan Hugging Facesta, lukittuna kiinteään versioon ja tarkistettuna SHA-256-tarkistussummaa vasten. Itse kirjoittaminen ei koskaan käytä verkkoa.</string>
 </resources>
 
