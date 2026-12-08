@@ -196,6 +196,8 @@
     <string name="d191_contacts_suggestions_title">Magmungkahi ng mga email ng contact</string>
     <string name="d191_contacts_suggestions_summary">Nag-aalok ng mga email address mula sa iyong address book kasama ng mga naka-save mong credential, kapag pinayagan na. Ang mga contact mo ay binabasa nang live at hindi kailanman iniimbak sa app na ito. Ang pag-on nito ay hihingi ng pahintulot sa Mga Contact nang isang beses, mismo dito.</string>
     <string name="d191_contacts_permission_denied">Hindi ibinigay ang pahintulot sa Mga Contact - mananatiling naka-off ang mga mungkahi mula sa mga contact.</string>
+    <string name="d191_contact_names_title">Magmungkahi ng mga pangalan mula sa contact</string>
+    <string name="d191_contact_names_summary">Nagiging kilalang salita ang mga pangalan sa iyong address book: iminumungkahi habang nagta-type at hindi kailanman ina-autocorrect. Sa memorya lang itinatago, hindi kailanman sine-save o isinasama sa backup. Kapag binuksan, hihingin dito nang isang beses ang pahintulot sa Contacts.</string>
     <string name="c07_title">Grace window ng Shift</string>
     <string name="c07_summary">Nagbabantay laban sa nakagugulat na paggamit ng malalaking letra sa mga field (0–500 ms).</string>
     <string name="d500_auto_capitalisation_title">Awtomatikong malaking titik</string>

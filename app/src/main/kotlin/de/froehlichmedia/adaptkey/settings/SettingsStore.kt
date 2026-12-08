@@ -88,6 +88,7 @@ object SettingsStore {
     const val KEY_PENDING_BLACKLIST_EXPIRY_DAYS = "d177_pending_blacklist_expiry_days"
     const val KEY_SAVE_CREDENTIALS = "d224_save_credentials"
     const val KEY_CONTACTS_SUGGESTIONS_ENABLED = "d191_contacts_suggestions_enabled"
+    const val KEY_CONTACT_NAMES_ENABLED = "d191_contact_names_enabled"
     const val KEY_DOUBLE_TAP_BACKSPACE_UNDO = "d348_double_tap_backspace_undo"
     const val KEY_BACKSPACE_STICKY_ENABLED = "d361_backspace_sticky"
     const val KEY_TOUCH_LEARNING_ENABLED = "d474_touch_learning"
@@ -206,6 +207,7 @@ object SettingsStore {
     
     /** Default stored boolean for the D-474 touch-zone learning toggle (on). */
     const val DEF_TOUCH_LEARNING_ENABLED = true
+    const val DEF_CONTACT_NAMES_ENABLED = false
     
     /** Default stored boolean for the D-401 cursor-control gesture toggle (on - see AdaptSettings' own KDoc). */
     const val DEF_CURSOR_CONTROL_ENABLED = true
@@ -303,6 +305,7 @@ object SettingsStore {
             pendingBlacklistExpiryDays = p.getInt(KEY_PENDING_BLACKLIST_EXPIRY_DAYS, DEF_PENDING_BLACKLIST_EXPIRY_DAYS),
             saveCredentials = p.getBoolean(KEY_SAVE_CREDENTIALS, true),
             contactsSuggestionsEnabled = p.getBoolean(KEY_CONTACTS_SUGGESTIONS_ENABLED, false),
+            contactNamesEnabled = p.getBoolean(KEY_CONTACT_NAMES_ENABLED, DEF_CONTACT_NAMES_ENABLED),
             doubleTapBackspaceUndo = p.getBoolean(KEY_DOUBLE_TAP_BACKSPACE_UNDO, DEF_DOUBLE_TAP_BACKSPACE_UNDO),
             backspaceStickyEnabled = p.getBoolean(KEY_BACKSPACE_STICKY_ENABLED, DEF_BACKSPACE_STICKY_ENABLED),
             touchLearningEnabled = p.getBoolean(KEY_TOUCH_LEARNING_ENABLED, DEF_TOUCH_LEARNING_ENABLED),
@@ -561,6 +564,7 @@ object SettingsStore {
         KEY_LEARNED_WORD_EXPIRY_WINDOW,
         KEY_SAVE_CREDENTIALS,
         KEY_CONTACTS_SUGGESTIONS_ENABLED,
+        KEY_CONTACT_NAMES_ENABLED,
         KEY_AUTO_SPLIT_MODE,
         KEY_AUTOCORRECT_AGGRESSIVENESS,
         KEY_AUTO_MERGE_AGGRESSIVENESS,

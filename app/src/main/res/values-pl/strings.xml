@@ -196,6 +196,8 @@
     <string name="d191_contacts_suggestions_title">Podpowiadaj e-maile z kontaktów</string>
     <string name="d191_contacts_suggestions_summary">Po udzieleniu zgody podpowiada adresy e-mail z książki adresowej obok zapisanych danych logowania. Kontakty są czytane na żywo i nigdy nie są przechowywane w tej aplikacji. Włączenie tego raz prosi tutaj o uprawnienie do Kontaktów.</string>
     <string name="d191_contacts_permission_denied">Nie przyznano uprawnienia do Kontaktów - sugestie z kontaktów pozostają wyłączone.</string>
+    <string name="d191_contact_names_title">Podpowiadaj imiona z kontaktów</string>
+    <string name="d191_contact_names_summary">Imiona i nazwiska z książki adresowej stają się znanymi słowami: są podpowiadane podczas pisania i nigdy nie są autokorygowane. Przechowywane tylko w pamięci, nigdy nie są zapisywane ani kopiowane w kopii zapasowej. Włączenie raz poprosi tutaj o uprawnienie do kontaktów.</string>
     <string name="c07_title">Okno tolerancji Shift</string>
     <string name="c07_summary">Chroni przed zaskakującym pisaniem wielkimi literami w polach (0–500 ms).</string>
     <string name="d500_auto_capitalisation_title">Automatyczna wielka litera</string>

@@ -196,6 +196,8 @@
     <string name="d191_contacts_suggestions_title">Soovita kontaktide e-posti aadresse</string>
     <string name="d191_contacts_suggestions_summary">Pakub pärast loa andmist salvestatud mandaatide kõrval e-posti aadresse sinu aadressiraamatust. Sinu kontakte loetakse reaalajas ja neid ei salvestata kunagi selles rakenduses. Selle sisselülitamine küsib Kontaktide luba üks kord, just siin.</string>
     <string name="d191_contacts_permission_denied">Kontaktide luba pole antud - kontaktide soovitused jäävad välja lülitatuks.</string>
+    <string name="d191_contact_names_title">Soovita nimesid kontaktidest</string>
+    <string name="d191_contact_names_summary">Aadressiraamatu nimed muutuvad tuntud sõnadeks: neid pakutakse trükkimise ajal ja neid ei parandata kunagi automaatselt. Hoitakse ainult mälus, ei salvestata ega varundata kunagi. Sisselülitamisel küsitakse siin üks kord kontaktide luba.</string>
     <string name="c07_title">Shifti armuaken</string>
     <string name="c07_summary">Kaitseb väljade üllatava suurtähtede kasutamise eest (0–500 ms).</string>
     <string name="d500_auto_capitalisation_title">Automaatne suurtäht</string>

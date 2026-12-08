@@ -196,6 +196,8 @@
     <string name="d191_contacts_suggestions_title">Kontakt e-poçtlarını təklif et</string>
     <string name="d191_contacts_suggestions_summary">İcazə verildikdə, saxlanmış etibarnamələrinizlə yanaşı ünvan kitabçanızdakı e-poçt ünvanlarını təklif edir. Kontaktlarınız canlı oxunur və bu tətbiqdə heç vaxt saxlanmır. Aktivləşdirmək Kontaktlar icazəsini bir dəfə, elə burada soruşur.</string>
     <string name="d191_contacts_permission_denied">Kontaktlar icazəsi verilməyib - kontaktlardan təkliflər söndürülü qalır.</string>
+    <string name="d191_contact_names_title">Kontaktlardan adları təklif et</string>
+    <string name="d191_contact_names_summary">Ünvan kitabçanızdakı adlar tanınan sözlərə çevrilir: yazarkən təklif olunur və heç vaxt avtomatik düzəldilmir. Yalnız yaddaşda saxlanılır, heç vaxt yazılmır və ehtiyat nüsxəyə düşmür. Aktivləşdirəndə Kontaktlar icazəsi bir dəfə burada soruşulur.</string>
     <string name="c07_title">Shift tolerantlıq pəncərəsi</string>
     <string name="c07_summary">Sahələrdə gözlənilməz böyük hərf istifadəsindən qoruyur (0–500 ms).</string>
     <string name="d500_auto_capitalisation_title">Avtomatik böyük hərf</string>

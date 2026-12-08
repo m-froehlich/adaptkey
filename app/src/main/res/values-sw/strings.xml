@@ -196,6 +196,8 @@
     <string name="d191_contacts_suggestions_title">Pendekeza barua pepe za anwani</string>
     <string name="d191_contacts_suggestions_summary">Hutoa anwani za barua pepe kutoka kwenye kitabu chako cha anwani pamoja na vitambulisho vilivyohifadhiwa, mara tu inaporuhusiwa. Anwani zako husomwa moja kwa moja na hazihifadhiwi kamwe katika programu hii. Kuiwasha huomba ruhusa ya Anwani mara moja, hapa hapa.</string>
     <string name="d191_contacts_permission_denied">Ruhusa ya Anwani haijatolewa - mapendekezo kutoka kwa anwani yanabaki yamezimwa.</string>
+    <string name="d191_contact_names_title">Pendekeza majina kutoka kwa anwani</string>
+    <string name="d191_contact_names_summary">Majina kutoka kitabu chako cha anwani yanakuwa maneno yanayojulikana: yanapendekezwa unapoandika na hayasahihishwi kiotomatiki kamwe. Yanahifadhiwa kwenye kumbukumbu pekee, hayahifadhiwi wala kuwekwa kwenye nakala rudufu. Kuiwasha kunaomba ruhusa ya Anwani mara moja hapa.</string>
     <string name="c07_title">Dirisha la uvumilivu la Shift</string>
     <string name="c07_summary">Hulinda dhidi ya matumizi ya kushangaza ya herufi kubwa kwenye sehemu (0–500 ms).</string>
     <string name="d500_auto_capitalisation_title">Herufi kubwa za kiotomatiki</string>

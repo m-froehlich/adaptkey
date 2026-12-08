@@ -196,6 +196,8 @@
     <string name="d191_contacts_suggestions_title">Névjegyek e-mail-címeinek javaslata</string>
     <string name="d191_contacts_suggestions_summary">Engedély után a mentett hitelesítési adatok mellett a címjegyzékedből is felkínál e-mail-címeket. A névjegyeid élőben olvasódnak, és soha nem tárolódnak ebben az alkalmazásban. A bekapcsolás egyszer, itt kéri a Névjegyek engedélyt.</string>
     <string name="d191_contacts_permission_denied">A Névjegyek engedély nincs megadva - a névjegyekből származó javaslatok kikapcsolva maradnak.</string>
+    <string name="d191_contact_names_title">Nevek javaslása a névjegyekből</string>
+    <string name="d191_contact_names_summary">A címjegyzék nevei ismert szavakká válnak: gépelés közben felajánlja őket, és soha nem javítja ki őket automatikusan. Csak a memóriában tárolódnak, soha nem kerülnek mentésre vagy biztonsági másolatba. Bekapcsoláskor egyszer itt kéri a Névjegyek engedélyt.</string>
     <string name="c07_title">Shift türelmi ablak</string>
     <string name="c07_summary">Véd a mezők meglepő nagybetűzése ellen (0–500 ms).</string>
     <string name="d500_auto_capitalisation_title">Automatikus nagybetű</string>

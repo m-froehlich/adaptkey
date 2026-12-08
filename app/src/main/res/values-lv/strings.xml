@@ -196,6 +196,8 @@
     <string name="d191_contacts_suggestions_title">Ieteikt kontaktpersonu e-pastus</string>
     <string name="d191_contacts_suggestions_summary">Pēc atļaujas piedāvā e-pasta adreses no jūsu adrešu grāmatas līdzās saglabātajiem akreditācijas datiem. Jūsu kontaktpersonas tiek lasītas tiešraidē un nekad netiek glabātas šajā lietotnē. Ieslēdzot to, vienreiz tieši šeit tiek lūgta Kontaktpersonu atļauja.</string>
     <string name="d191_contacts_permission_denied">Kontaktpersonu atļauja nav piešķirta - ieteikumi no kontaktpersonām paliek izslēgti.</string>
+    <string name="d191_contact_names_title">Ieteikt vārdus no kontaktiem</string>
+    <string name="d191_contact_names_summary">Adrešu grāmatas vārdi kļūst par zināmiem vārdiem: tie tiek ieteikti rakstot un nekad netiek automātiski laboti. Tiek glabāti tikai atmiņā, nekad netiek saglabāti vai dublēti. Ieslēdzot šeit vienreiz tiek pieprasīta kontaktu atļauja.</string>
     <string name="c07_title">Shift pielaides logs</string>
     <string name="c07_summary">Pasargā no pārsteidzošas lauku rakstīšanas ar lielajiem burtiem (0–500 ms).</string>
     <string name="d500_auto_capitalisation_title">Automātiskais lielais burts</string>

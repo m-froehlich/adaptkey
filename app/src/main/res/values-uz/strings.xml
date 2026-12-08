@@ -196,6 +196,8 @@
     <string name="d191_contacts_suggestions_title">Kontakt e-pochtalarini taklif qilish</string>
     <string name="d191_contacts_suggestions_summary">Ruxsat berilganda, saqlangan hisob ma’lumotlaringiz bilan birga manzillar kitobingizdagi e-pochta manzillarini taklif qiladi. Kontaktlaringiz jonli o‘qiladi va bu ilovada hech qachon saqlanmaydi. Yoqish Kontaktlar ruxsatini bir marta, aynan shu yerda so‘raydi.</string>
     <string name="d191_contacts_permission_denied">Kontaktlar ruxsati berilmagan - kontaktlardan takliflar o‘chiq qoladi.</string>
+    <string name="d191_contact_names_title">Kontaktlardan ismlarni taklif qilish</string>
+    <string name="d191_contact_names_summary">Manzillar kitobidagi ismlar tanish so\'zlarga aylanadi: yozish paytida taklif qilinadi va hech qachon avtomatik tuzatilmaydi. Faqat xotirada saqlanadi, hech qachon yozib qo\'yilmaydi yoki zaxiralanmaydi. Yoqilganda Kontaktlar ruxsati bu yerda bir marta so\'raladi.</string>
     <string name="c07_title">Shift bag‘rikenglik oynasi</string>
     <string name="c07_summary">Maydonlarda kutilmagan bosh harf ishlatilishidan himoya qiladi (0–500 ms).</string>
     <string name="d500_auto_capitalisation_title">Avtomatik katta harf</string>

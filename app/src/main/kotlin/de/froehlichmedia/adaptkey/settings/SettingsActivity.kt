@@ -270,6 +270,7 @@ class SettingsActivity : SettingsScreenActivity(), PreferenceFragmentCompat.OnPr
         companion object {
             const val ARG_SCREEN = "screen"
             const val ARG_PREFERENCE_KEY = "preference_key"
+            private const val STATE_PENDING_CONTACTS_TOGGLE = "pending_contacts_toggle"
             
             /** The [LabeledSeekBarPreference]s: key to (labels array, values array); also indexed by the settings search. */
             internal val LABELED_SLIDERS: Map<String, Pair<Int, Int>> = mapOf(
@@ -335,7 +336,7 @@ class SettingsActivity : SettingsScreenActivity(), PreferenceFragmentCompat.OnPr
         // risk missing the callback if the process is recreated mid-request).
         private val contactsPermissionLauncher: ActivityResultLauncher<String> =
             registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-                val toggle = findPreference<SwitchPreferenceCompat>("d191_contacts_suggestions_enabled")
+                val toggle = findPreference<SwitchPreferenceCompat>(pendingContactsToggleKey)
                 if (granted) {
                     toggle?.isChecked = true
                 } else {
@@ -343,6 +344,14 @@ class SettingsActivity : SettingsScreenActivity(), PreferenceFragmentCompat.OnPr
                     Toast.makeText(requireContext(), R.string.d191_contacts_permission_denied, Toast.LENGTH_SHORT).show()
                 }
             }
+        
+        // Which contacts switch (D-191 emails or contact names) asked for READ_CONTACTS; both share the launcher.
+        private var pendingContactsToggleKey = SettingsStore.KEY_CONTACTS_SUGGESTIONS_ENABLED
+        
+        override fun onSaveInstanceState(outState: Bundle) {
+            super.onSaveInstanceState(outState)
+            outState.putString(STATE_PENDING_CONTACTS_TOGGLE, pendingContactsToggleKey)
+        }
         
         override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
             // Before inflating: the list preferences would otherwise persist their defaults over a legacy value.
@@ -360,6 +369,7 @@ class SettingsActivity : SettingsScreenActivity(), PreferenceFragmentCompat.OnPr
                     pendingHighlightKey = it
                 }
             }
+            savedInstanceState?.getString(STATE_PENDING_CONTACTS_TOGGLE)?.let { pendingContactsToggleKey = it }
             // D-478: the system's per-app language screen only exists from Android 13 (API 33).
             findPreference<Preference>("d478_ui_language")?.isVisible = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
             
@@ -484,15 +494,19 @@ class SettingsActivity : SettingsScreenActivity(), PreferenceFragmentCompat.OnPr
             // resolves the switch to its final state once Android answers. Already-granted (the ordinary
             // case once turned on before) and turning it off both go straight through - neither needs the
             // system dialog, and a previously-granted permission is never asked for again.
-            findPreference<SwitchPreferenceCompat>("d191_contacts_suggestions_enabled")?.setOnPreferenceChangeListener { _, newValue ->
-                val wantsOn = newValue as Boolean
-                val alreadyGranted = ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.READ_CONTACTS) ==
-                    PackageManager.PERMISSION_GRANTED
-                if (wantsOn && !alreadyGranted) {
-                    contactsPermissionLauncher.launch(Manifest.permission.READ_CONTACTS)
-                    false
-                } else {
-                    true
+            // The contact-names switch shares the same flow.
+            for (key in listOf(SettingsStore.KEY_CONTACTS_SUGGESTIONS_ENABLED, SettingsStore.KEY_CONTACT_NAMES_ENABLED)) {
+                findPreference<SwitchPreferenceCompat>(key)?.setOnPreferenceChangeListener { _, newValue ->
+                    val wantsOn = newValue as Boolean
+                    val alreadyGranted = ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.READ_CONTACTS) ==
+                        PackageManager.PERMISSION_GRANTED
+                    if (wantsOn && !alreadyGranted) {
+                        pendingContactsToggleKey = key
+                        contactsPermissionLauncher.launch(Manifest.permission.READ_CONTACTS)
+                        false
+                    } else {
+                        true
+                    }
                 }
             }
         }
@@ -856,6 +870,5 @@ class SettingsActivity : SettingsScreenActivity(), PreferenceFragmentCompat.OnPr
             }
             return if (typedValue.resourceId != 0) ContextCompat.getColor(requireContext(), typedValue.resourceId) else typedValue.data
         }
-        
     }
 }

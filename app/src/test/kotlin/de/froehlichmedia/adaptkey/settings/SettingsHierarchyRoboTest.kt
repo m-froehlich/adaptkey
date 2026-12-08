@@ -43,7 +43,8 @@ class SettingsHierarchyRoboTest {
         "d55_space_below_number_row",
         "d55_space_above_space_row", "c01_space_weight", "c01_comma_weight", "c01_period_weight",
         "c01_backspace_extra", "c01_shift_extra", "d486_bottom_inset_mode", "d05_key_sound",
-        "d06_key_haptics", "caps_lock_haptics_enabled", "d278_backup", "d_diag_enabled", "d_diag_log"
+        "d06_key_haptics", "caps_lock_haptics_enabled", "d278_backup", "d_diag_enabled", "d_diag_log",
+        "d191_contact_names_enabled"
     )
     
     /**
@@ -72,7 +73,8 @@ class SettingsHierarchyRoboTest {
         "d55_space_above_space_row" to "7", "c01_space_weight" to "320", "c01_comma_weight" to "140",
         "c01_period_weight" to "140", "c01_backspace_extra" to "10", "c01_shift_extra" to "0",
         "d486_bottom_inset_mode" to "auto", "d05_key_sound" to "false", "d06_key_haptics" to "false",
-        "caps_lock_haptics_enabled" to "true", "d_diag_enabled" to "false"
+        "caps_lock_haptics_enabled" to "true", "d_diag_enabled" to "false",
+        "d191_contact_names_enabled" to "false"
     )
     
     private val context get() = RuntimeEnvironment.getApplication()

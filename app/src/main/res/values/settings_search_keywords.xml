@@ -29,6 +29,7 @@
         <item>d142_credentials|login, username, email, accounts, autofill</item>
         <item>d224_save_credentials|login, username, email, autofill, remember</item>
         <item>d191_contacts_suggestions_enabled|contacts, address book, email, people, permission</item>
+        <item>d191_contact_names_enabled|names, contacts, address book, people, proper nouns, capitalisation</item>
 
         <!-- Correction & suggestions -->
         <item>d353_autocorrect_aggressiveness|autocorrection, auto correct, spelling, typo, fix, correction, strength</item>

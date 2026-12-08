@@ -88,5 +88,14 @@
         android:summary="@string/d191_contacts_suggestions_summary"
         android:defaultValue="false" />
 
+    <!-- Address-book names as known words for suggestion and capitalisation - opt-in, default off.
+         Shares D-191's READ_CONTACTS flow (this switch requests the permission on tap); the names
+         never touch the on-disk dictionary - they are learned neither as words nor as context. -->
+    <SwitchPreferenceCompat
+        android:key="d191_contact_names_enabled"
+        android:title="@string/d191_contact_names_title"
+        android:summary="@string/d191_contact_names_summary"
+        android:defaultValue="false" />
+
 
 </PreferenceScreen>

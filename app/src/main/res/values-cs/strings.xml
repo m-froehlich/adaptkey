@@ -196,6 +196,8 @@
     <string name="d191_contacts_suggestions_title">Navrhovat e-maily kontaktů</string>
     <string name="d191_contacts_suggestions_summary">Po povolení nabízí e-mailové adresy z vašeho adresáře vedle uložených přihlašovacích údajů. Vaše kontakty se čtou živě a nikdy se v této aplikaci neukládají. Zapnutí požádá o oprávnění ke Kontaktům jednou, přímo zde.</string>
     <string name="d191_contacts_permission_denied">Oprávnění ke Kontaktům nebylo uděleno - návrhy z kontaktů zůstávají vypnuté.</string>
+    <string name="d191_contact_names_title">Navrhovat jména z kontaktů</string>
+    <string name="d191_contact_names_summary">Jména z adresáře se stanou známými slovy: nabízejí se při psaní a nikdy se automaticky neopravují. Drží se jen v paměti, nikdy se neukládají ani nezálohují. Zapnutí si jednou přímo zde vyžádá oprávnění ke kontaktům.</string>
     <string name="c07_title">Okno tolerance Shiftu</string>
     <string name="c07_summary">Chrání před překvapivým psaním velkých písmen v polích (0–500 ms).</string>
     <string name="d500_auto_capitalisation_title">Automatické velké písmeno</string>

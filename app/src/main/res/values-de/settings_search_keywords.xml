@@ -27,6 +27,7 @@
         <item>d142_credentials|Anmeldung, Login, Benutzername, E-Mail, Konten, automatisch ausfüllen</item>
         <item>d224_save_credentials|Anmeldung, Login, Benutzername, E-Mail, merken, speichern</item>
         <item>d191_contacts_suggestions_enabled|Kontakte, Adressbuch, E-Mail, Personen, Berechtigung</item>
+        <item>d191_contact_names_enabled|Namen, Kontakte, Adressbuch, Personen, Eigennamen, Großschreibung</item>
 
         <!-- Korrektur & Vorschläge -->
         <item>d353_autocorrect_aggressiveness|Autokorrektur, Rechtschreibung, Tippfehler, korrigieren, Korrektur, Stärke</item>

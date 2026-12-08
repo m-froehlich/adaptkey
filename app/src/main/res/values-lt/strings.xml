@@ -196,6 +196,8 @@
     <string name="d191_contacts_suggestions_title">Siūlyti kontaktų el. paštus</string>
     <string name="d191_contacts_suggestions_summary">Kai leidžiama, siūlo el. pašto adresus iš jūsų adresų knygelės greta išsaugotų prisijungimo duomenų. Jūsų kontaktai skaitomi tiesiogiai ir niekada nesaugomi šioje programoje. Įjungus tai vieną kartą, kaip tik čia, prašoma Kontaktų leidimo.</string>
     <string name="d191_contacts_permission_denied">Kontaktų leidimas nesuteiktas - pasiūlymai iš kontaktų lieka išjungti.</string>
+    <string name="d191_contact_names_title">Siūlyti vardus iš kontaktų</string>
+    <string name="d191_contact_names_summary">Adresų knygos vardai tampa žinomais žodžiais: jie siūlomi rašant ir niekada automatiškai netaisomi. Laikomi tik atmintyje, niekada neišsaugomi ir nekuriamos jų atsarginės kopijos. Įjungus čia vieną kartą paprašoma leidimo kontaktams.</string>
     <string name="c07_title">Shift tolerancijos langas</string>
     <string name="c07_summary">Apsaugo nuo netikėto didžiųjų raidžių rašymo laukuose (0–500 ms).</string>
     <string name="d500_auto_capitalisation_title">Automatinė didžioji raidė</string>

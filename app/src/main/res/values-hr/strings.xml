@@ -196,6 +196,8 @@
     <string name="d191_contacts_suggestions_title">Predlaži e-adrese kontakata</string>
     <string name="d191_contacts_suggestions_summary">Kad se dopusti, nudi e-adrese iz vašeg imenika uz spremljene vjerodajnice. Vaši se kontakti čitaju uživo i nikad se ne pohranjuju u ovoj aplikaciji. Uključivanje jednom traži dopuštenje za Kontakte, upravo ovdje.</string>
     <string name="d191_contacts_permission_denied">Dopuštenje za Kontakte nije odobreno - prijedlozi iz kontakata ostaju isključeni.</string>
+    <string name="d191_contact_names_title">Predlaži imena iz kontakata</string>
+    <string name="d191_contact_names_summary">Imena iz imenika postaju poznate riječi: predlažu se tijekom tipkanja i nikad se ne ispravljaju automatski. Drže se samo u memoriji, nikad se ne spremaju niti sigurnosno kopiraju. Uključivanje jednom ovdje traži dopuštenje za kontakte.</string>
     <string name="c07_title">Prozor tolerancije za Shift</string>
     <string name="c07_summary">Štiti od iznenađujućeg pisanja velikih slova u poljima (0–500 ms).</string>
     <string name="d500_auto_capitalisation_title">Automatsko veliko slovo</string>
