@@ -7,9 +7,12 @@ import java.text.Normalizer
 import java.util.Locale
 import kotlin.math.ln
 
-/** The searchable fields of a [SearchDocument], with their BM25F weights (title > keywords > summary/entries > breadcrumb). */
+/**
+ * The searchable fields of a [SearchDocument], with their BM25F weights (title > keywords > summary/entries >
+ * breadcrumb); the title outweighs the others combined, so a title hit beats a keyword-plus-summary hit.
+ */
 enum class SearchField(val weight: Double) {
-    TITLE(3.0),
+    TITLE(5.0),
     KEYWORDS(2.0),
     SUMMARY(1.0),
     ENTRIES(1.0),
@@ -29,8 +32,9 @@ data class SearchHit(val id: String, val score: Double, val matchedTokens: Int)
  * Every query token is OR'ed; a document's score is the sum over the tokens it matches, each token taking its
  * best-scoring index term, times the share of query tokens matched (so documents matching more tokens rank
  * higher). A token matches a term exactly, as a prefix if it is the token still being typed (last token, no
- * trailing separator), or within one edit (transpositions included) if it has at least [TYPO_MIN_LENGTH]
- * characters; the latter two are penalized. Ties keep the documents' input order.
+ * trailing separator), or - only if it is no index term itself - within one edit (transpositions included) of
+ * a term, both having at least [TYPO_MIN_LENGTH] characters; the latter two are penalized. Ties keep the
+ * documents' input order.
  */
 class SettingsSearchEngine(documents: List<SearchDocument>, private val k1: Double = 1.2, private val b: Double = 0.75) {
 
@@ -134,7 +138,8 @@ class SettingsSearchEngine(documents: List<SearchDocument>, private val k1: Doub
         if (token in postings) {
             result[token] = 1.0
         }
-        val typo = token.length >= TYPO_MIN_LENGTH
+        // A correctly spelled term is not a typo of its neighbours ("sound" is not "found").
+        val typo = token.length >= TYPO_MIN_LENGTH && token !in postings
         if (!allowPrefix && !typo) {
             return result
         }
@@ -144,7 +149,7 @@ class SettingsSearchEngine(documents: List<SearchDocument>, private val k1: Doub
             }
             val factor = when {
                 allowPrefix && term.startsWith(token) -> PREFIX_FACTOR
-                typo && withinOneEdit(token, term) -> TYPO_FACTOR
+                typo && term.length >= TYPO_MIN_LENGTH && withinOneEdit(token, term) -> TYPO_FACTOR
                 else -> continue
             }
             result[term] = factor
@@ -165,8 +170,9 @@ class SettingsSearchEngine(documents: List<SearchDocument>, private val k1: Doub
         )
 
         /**
-         * Lowercases, folds diacritics (ä -> a, ß -> ss) and splits on everything but letters and digits; a
-         * whitespace-delimited chunk made only of symbols (e.g. `'` or `@`) is kept whole as one token.
+         * Lowercases, folds diacritics (ä -> a, ß -> ss) and splits on everything but letters and digits; in a
+         * whitespace-delimited chunk made only of symbols ("'", "(!?#)") each symbol but brackets and
+         * separators ([SEPARATORS]) is a token of its own.
          */
         fun tokenize(text: String): List<String> {
             val tokens = mutableListOf<String>()
@@ -176,9 +182,15 @@ class SettingsSearchEngine(documents: List<SearchDocument>, private val k1: Doub
                 }
                 val folded = fold(chunk)
                 if (folded.none { it.isLetterOrDigit() }) {
-                    // A list separator glued to a symbol ("',") is not part of it.
-                    val symbol = if (folded.length > 1) folded.trimEnd(',', ';') else folded
-                    tokens += symbol.ifEmpty { folded }
+                    var i = 0
+                    while (i < folded.length) {
+                        val end = folded.offsetByCodePoints(i, 1)
+                        val symbol = folded.substring(i, end)
+                        if (symbol !in SEPARATORS) {
+                            tokens += symbol
+                        }
+                        i = end
+                    }
                     continue
                 }
                 val current = StringBuilder()
@@ -198,6 +210,11 @@ class SettingsSearchEngine(documents: List<SearchDocument>, private val k1: Doub
         }
 
         private val WHITESPACE = Regex("\\s+")
+
+        /** Punctuation that only structures text ("Export / import", "A › B", "(…)"); never a token. */
+        private val SEPARATORS = setOf(
+            "-", "–", "—", "/", "\\", "&", "›", "»", "«", "…", "·", "|", ",", ";", "(", ")", "[", "]", "{", "}"
+        )
 
         /** Lowercase and strip diacritics: "Lautstärke" -> "lautstarke", "Größe" -> "grosse". */
         fun fold(text: String): String {

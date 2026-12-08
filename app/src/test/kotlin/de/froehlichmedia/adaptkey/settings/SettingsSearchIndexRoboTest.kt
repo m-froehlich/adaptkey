@@ -75,6 +75,11 @@ class SettingsSearchIndexRoboTest {
         assertEquals("d278_backup", top("export"))
         assertEquals(SettingsScreens.BACKUP_DIAGNOSTICS.id, top("backup"))
         assertEquals("c09_number_row", top("number row"))
+        assertEquals("c09_number_row", top("number"))
+        // Correct words pull in no typo neighbours (them, mode); separators are no terms.
+        assertTrue(index.search("theme ").none { it.id == "d142_credentials" })
+        assertTrue(index.search("-").isEmpty())
+        assertTrue(index.search("›").isEmpty())
         assertEquals("d353_autocorrect_aggressiveness", top("autocorrect"))
     }
 

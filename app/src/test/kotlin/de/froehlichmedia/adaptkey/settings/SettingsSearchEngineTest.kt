@@ -108,6 +108,39 @@ class SettingsSearchEngineTest {
     }
 
     @Test
+    fun `a correctly spelled word or a short term gets no typo matches`() {
+        val near = SettingsSearchEngine(
+            listOf(doc("them", "Show them"), doc("mode", "Mode"), doc("found", "Found"), doc("sound", "Sound"))
+        )
+        assertTrue(near.search("theme ").isEmpty())
+        assertTrue(near.search("model ").isEmpty())
+        assertEquals(listOf("sound"), near.search("sound ").map { it.id })
+    }
+
+    @Test
+    fun `a title hit beats a keyword plus summary hit`() {
+        val pair = SettingsSearchEngine(
+            listOf(
+                doc("max", "Maximum suggestions", "The number of suggestions shown.", "count, number"),
+                doc("row", "Number row", "Digits above the letters.", "digits")
+            )
+        )
+        assertEquals("row", pair.search("number").first().id)
+    }
+
+    @Test
+    fun `separators are no tokens but lone symbols in brackets are`() {
+        val symbols = SettingsSearchEngine(
+            listOf(doc("combined", "Combined key", "Punctuation on one key (!?#)", breadcrumb = "Layout › Keys"), doc("export", "Export / import"))
+        )
+        assertTrue(symbols.search("-").isEmpty())
+        assertTrue(symbols.search("/").isEmpty())
+        assertTrue(symbols.search("›").isEmpty())
+        assertEquals(listOf("combined"), symbols.search("#").map { it.id })
+        assertEquals(listOf("combined"), symbols.search("?").map { it.id })
+    }
+
+    @Test
     fun `documents matching more query tokens rank higher`() {
         val ranked = engine.search("space width")
         assertEquals("space_width", ranked.first().id)
@@ -144,6 +177,8 @@ class SettingsSearchEngineTest {
         assertEquals(listOf("e", "g", "a", "b", "123"), SettingsSearchEngine.tokenize("e.g. A-B 123"))
         assertEquals(listOf("strasse", "uber"), SettingsSearchEngine.tokenize("Straße, Über!"))
         assertEquals(listOf("quote", "'", "punctuation"), SettingsSearchEngine.tokenize("quote, ', punctuation"))
+        assertEquals(listOf("!", "?", "#", "\uD83D\uDE0A"), SettingsSearchEngine.tokenize("(!?#) (\uD83D\uDE0A)"))
+        assertEquals(listOf("a", "b", "c"), SettingsSearchEngine.tokenize("A › B - / & … C"))
     }
 
     @Test

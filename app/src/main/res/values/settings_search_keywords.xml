@@ -60,7 +60,7 @@
         <item>d508_field_swipe_scale|swipe, gesture, distance, sensitivity, delete word</item>
 
         <!-- Layout -->
-        <item>c09_number_row|numbers, digits, 123, top row</item>
+        <item>c09_number_row|number, numbers, digits, 123, top row</item>
         <item>d515_apostrophe_key|quote, \', punctuation, apostrophe</item>
         <item>d507_combined_key_mode|emoji, symbols, special characters, punctuation</item>
         <item>d555_bottom_row_emoji_key|emoji, smiley, emoticon, 😊</item>
