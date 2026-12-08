@@ -5,7 +5,9 @@ package de.froehlichmedia.adaptkey.emoji
 
 import android.content.Context
 import android.graphics.drawable.GradientDrawable
+import android.os.SystemClock
 import android.util.AttributeSet
+import android.util.Log
 import android.util.TypedValue
 import android.view.Gravity
 import android.view.View
@@ -140,6 +142,13 @@ class EmojiPanelView @JvmOverloads constructor(
     }
     
     private fun selectTab(category: EmojiCategory?) {
+        val start = SystemClock.uptimeMillis()
+        val built = category != null && category !in categoryGrids
+        selectTabNow(category)
+        Log.d(TAG, "selectTab: ${category ?: "RECENT"} built=$built tookMs=${SystemClock.uptimeMillis() - start}")
+    }
+    
+    private fun selectTabNow(category: EmojiCategory?) {
         selectedCategory = category
         val grid = if (category == null) {
             if (recentGridStale) {
@@ -266,6 +275,7 @@ class EmojiPanelView @JvmOverloads constructor(
     
     companion object {
         
+        private const val TAG = "AdaptKeyEmoji"
         private const val GRID_COLUMNS = 7
         private const val TAB_BAR_HEIGHT_DP = 44
         private const val GRID_HEIGHT_DP = 216

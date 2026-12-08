@@ -472,7 +472,8 @@ class AdaptKeyService : InputMethodService() {
     private lateinit var emojiDataset: EmojiDataset
     private var recentEmojis: List<String> = emptyList()
     // D-317: L-03's emoji search (CLDR-derived, DE+EN merged). Loaded once, alongside emojiDataset.
-    private lateinit var emojiKeywordIndex: EmojiKeywordIndex
+    // Loaded lazily (prewarmed off the main thread in onCreate) - only emoji search needs it.
+    private val emojiKeywordIndex: EmojiKeywordIndex by lazy { EmojiKeywordLoader.load(this) }
     // D-317: whether the keyboard is currently capturing keystrokes into emojiSearchQuery instead of the
     // real InputConnection - see enterEmojiSearch()/exitEmojiSearch() for the listener-swap mechanism.
     private var emojiSearchActive = false
@@ -513,8 +514,12 @@ class AdaptKeyService : InputMethodService() {
      * see [reloadOffsetModel]'s own updated KDoc for why those alone were not reliably enough.
      */
     private val offsetModelPrefsListener = SharedPreferences.OnSharedPreferenceChangeListener { _, _ ->
-        reloadOffsetModel()
+        // Our own persistOffsetModel() write already matches the live model - no need to re-parse it.
+        if (!persistingOffsetModel) {
+            reloadOffsetModel()
+        }
     }
+    private var persistingOffsetModel = false
     
     /**
      * D-280: mirrors [offsetModelPrefsListener] - a language pack installed or removed from
@@ -1053,7 +1058,7 @@ class AdaptKeyService : InputMethodService() {
         installStores(DictionaryLoader.activeLanguages(this).associateWith { InMemoryDictionaryStore() })
         loadDictionariesAsync()
         emojiDataset = EmojiDatasetLoader.load(this)
-        emojiKeywordIndex = EmojiKeywordLoader.load(this)
+        Thread { emojiKeywordIndex }.start()
         recentEmojis = RecentEmojiStore.load(this)
         loadTier3ProviderAsync()
         SettingsStore.prefs(this).registerOnSharedPreferenceChangeListener(prefsListener)
@@ -1576,6 +1581,7 @@ class AdaptKeyService : InputMethodService() {
     private var stableWindowActive = false
     private var inputWrapper: FrameLayout? = null
     private val insetsLocation = IntArray(2)
+    private var lastReportedContentTop = -1
     
     override fun setInputView(view: View?) {
         super.setInputView(view)
@@ -1642,6 +1648,11 @@ class AdaptKeyService : InputMethodService() {
         val finalTop = (actualTop - (extraRow?.pendingHeightDeltaPx ?: 0)).coerceIn(0, decor.height)
         outInsets.contentTopInsets = finalTop
         outInsets.visibleTopInsets = finalTop
+        if (finalTop != lastReportedContentTop) {
+            // One line per host-visible keyboard-top change (the host app re-lays out on each).
+            diag("AdaptKey", "insets: contentTop $lastReportedContentTop -> $finalTop (window ${decor.height})")
+            lastReportedContentTop = finalTop
+        }
         outInsets.touchableInsets = InputMethodService.Insets.TOUCHABLE_INSETS_REGION
         // The union of the current and final keyboard area: constant while the row opens.
         outInsets.touchableRegion.set(0, minOf(actualTop, finalTop).coerceAtLeast(0), decor.width, decor.height)
@@ -3650,7 +3661,13 @@ class AdaptKeyService : InputMethodService() {
             reloadOffsetModel()
             return
         }
-        OffsetStore.save(this, model)
+        // apply() notifies listeners synchronously on the main thread, so the flag covers our own write.
+        persistingOffsetModel = true
+        try {
+            OffsetStore.save(this, model)
+        } finally {
+            persistingOffsetModel = false
+        }
     }
     
     override fun onFinishInput() {
@@ -5081,6 +5098,13 @@ class AdaptKeyService : InputMethodService() {
      *        [InputSurface.SYMBOLS]
      */
     private fun setSurface(next: InputSurface, forward: Boolean = next == InputSurface.SYMBOLS, targetSymbolPage: Int = symbolPage) {
+        val start = SystemClock.uptimeMillis()
+        val previous = surface
+        setSurfaceNow(next, forward, targetSymbolPage)
+        diag("AdaptKey", "setSurface: $previous -> $next page=$symbolPage tookMs=${SystemClock.uptimeMillis() - start}")
+    }
+    
+    private fun setSurfaceNow(next: InputSurface, forward: Boolean, targetSymbolPage: Int) {
         surface = next
         val page = if (next == InputSurface.SYMBOLS) targetSymbolPage else 1
         if (next != InputSurface.EMOJI) {
@@ -5117,6 +5141,12 @@ class AdaptKeyService : InputMethodService() {
      * @param forward true for a right swipe (advances through the cycle), false for a left swipe (goes back)
      */
     private fun toggleLanguage(ic: InputConnection, forward: Boolean) {
+        val start = SystemClock.uptimeMillis()
+        toggleLanguageNow(ic, forward)
+        diag("AdaptKey", "toggleLanguage: now=$activeLanguage tookMs=${SystemClock.uptimeMillis() - start}")
+    }
+    
+    private fun toggleLanguageNow(ic: InputConnection, forward: Boolean) {
         val installed = InstalledLanguagesStore.load(this)
         // D-502: with no language pack beyond the always-bundled English the cycle cannot reach a different
         // language at all - swallow the swipe silently (this function returning normally still counts the
