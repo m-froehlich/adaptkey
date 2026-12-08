@@ -149,8 +149,17 @@ android {
         // feature, the still-hold long-press and G-03 stay verbatim. Follow-up bump for the device
         // glance; full suite green (2,155 per variant, 0 failures, unchanged); push rides the user's
         // own git push.
-        versionCode = 667
-        versionName = "1.4.31"
+        // D-633/D-634/D-635: the question-mark-and-page-navigation round's concluding bump - the URL
+        // row's / key carries ? as its left corner (the popup opens with the ? cell, the / stays the
+        // value-based release default, the right corner keeps the D-98 triangle via the widened
+        // free-corner rule), the special-characters page's ! key gains ? as its first primary alt
+        // (right corner, alternatives ["!", "?"]), the math page goes auto-only (the D-19 cycle is
+        // two-part letters <-> special characters, the page-2 ?123 button is the ABC return now, the
+        // combined key's long-press is the one manual route onto the number layer, its up-swipe
+        // retired), and the four user-facing string families follow across all 32 locales; no pack/
+        // data change, push rides the user's own git push.
+        versionCode = 668
+        versionName = "1.4.32"
         // The ONNX Runtime native libs (tier-3 mini-LLM) ship per ABI; keep only the ones real phones
         // use (arm64 + 32-bit arm), dropping the emulator-only x86/x86_64 libs (~43 MB). Device testing
         // of tier 3 therefore needs an arm device, not an x86_64 emulator.
