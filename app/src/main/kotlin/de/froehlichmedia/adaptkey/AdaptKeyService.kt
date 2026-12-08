@@ -1636,9 +1636,15 @@ class AdaptKeyService : InputMethodService() {
         if (!stableWindowActive) {
             return
         }
-        val root = inputRoot ?: return
         val decor = window?.window?.decorView ?: return
-        if (!root.isShown || root.height == 0) {
+        val root = inputRoot
+        if (root == null || !root.isShown || root.height == 0) {
+            // Nothing laid out yet: super would report the full-height window's top (0) and swallow every
+            // touch on the app, so report no keyboard area at all.
+            outInsets.contentTopInsets = decor.height
+            outInsets.visibleTopInsets = decor.height
+            outInsets.touchableInsets = InputMethodService.Insets.TOUCHABLE_INSETS_REGION
+            outInsets.touchableRegion.setEmpty()
             return
         }
         root.getLocationInWindow(insetsLocation)
