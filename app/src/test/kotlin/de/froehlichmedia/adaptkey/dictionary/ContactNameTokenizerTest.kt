@@ -42,6 +42,31 @@ class ContactNameTokenizerTest {
     }
 
     @Test
+    fun `particles and titles are dropped whatever their case`() {
+        assertEquals(
+            listOf("Leonardo", "Vinci", "Ana", "Armas", "John", "Smith", "Jane", "Doe", "Pierre", "Lefèvre"),
+            tokens("Leonardo Da Vinci", "Ana De Armas", "St.John Smith", "Dr. Jane Doe Jr", "Pierre le Lefèvre")
+        )
+    }
+
+    @Test
+    fun `short tokens follow one rule regardless of case`() {
+        assertEquals(listOf("Tom", "Eva", "Max", "Wei"), tokens("tom", "eva max", "Li Wei", "Al"))
+    }
+
+    @Test
+    fun `a whole given or family field is kept even when short or a particle`() {
+        val fields = sequenceOf(
+            ContactNameField("Li", isNamePart = true),
+            ContactNameField("do", isNamePart = true),
+            ContactNameField("TOM", isNamePart = true),
+            ContactNameField("de la Cruz", isNamePart = true),
+            ContactNameField("Ed", isNamePart = false)
+        )
+        assertEquals(listOf("Li", "Do", "Tom", "Cruz"), ContactNameTokenizer.tokenizeFields(fields))
+    }
+
+    @Test
     fun `duplicates are removed case-insensitively, first occurrence wins`() {
         assertEquals(listOf("Sabine", "Meyer"), tokens("Sabine", null, "", "SABINE Meyer", "sabine meyer"))
     }

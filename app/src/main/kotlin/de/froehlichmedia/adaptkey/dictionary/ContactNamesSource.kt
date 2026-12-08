@@ -115,11 +115,11 @@ class ContactNamesSource(
             val fields = sequence {
                 while (cursor.moveToNext()) {
                     for (column in projection.indices) {
-                        yield(cursor.getString(column))
+                        yield(ContactNameField(cursor.getString(column), isNamePart = column == GIVEN_COLUMN || column == FAMILY_COLUMN))
                     }
                 }
             }
-            ContactNameTokenizer.tokenize(fields, NAME_TOKEN_LIMIT)
+            ContactNameTokenizer.tokenizeFields(fields, NAME_TOKEN_LIMIT)
         }.orEmpty()
     }
 
@@ -149,6 +149,8 @@ class ContactNamesSource(
     companion object {
         private const val TAG = "AdaptKeyContacts"
         const val NAME_TOKEN_LIMIT = 5000
+        private const val GIVEN_COLUMN = 0
+        private const val FAMILY_COLUMN = 2
         const val RELOAD_DEBOUNCE_MS = 3000L
     }
 }

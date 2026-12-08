@@ -6,35 +6,49 @@ package de.froehlichmedia.adaptkey.dictionary
 import java.text.Normalizer
 
 /**
+ * One raw address-book name field. [isNamePart] marks a structured given/family name field, whose
+ * single token is kept even when it is short or looks like a particle ("Li", "Do").
+ */
+class ContactNameField(val text: String?, val isNamePart: Boolean = false)
+
+/**
  * Turns raw address-book name fields (given/middle/family/display name) into the word tokens the
  * keyboard should know: "Anna-Lena O'Brien" -> Anna, Lena, O'Brien.
  *
  * Rules: hyphens and other separators split; apostrophes stay inside a token (normalised to the
  * apostrophe key's own `'`); whitespace chunks that look like an email/URL are skipped; a token with a
- * digit is dropped; emoji and other symbols act as separators; tokens shorter than two letters are
- * dropped. Casing: mixed-case surfaces ("McAllister") are kept, all-lowercase ones are title-cased
- * except short particles ("van", "de", which are dropped), shouting all-caps ones of four or more
- * letters are title-cased. Deduplicated case-insensitively, first occurrence wins.
+ * digit is dropped; emoji and other symbols act as separators; single letters are dropped. Tokens of two
+ * letters or fewer and particles/titles ("de", "van", "Dr") are dropped regardless of case, unless the
+ * token is a whole given/family field on its own. Casing: mixed-case surfaces ("McAllister") are kept,
+ * all-lowercase ones are title-cased, all-caps ones of four or more letters (or a whole given/family
+ * field) are title-cased, shorter all-caps ones ("IBM") are kept. Deduplicated case-insensitively,
+ * first occurrence wins.
  */
 object ContactNameTokenizer {
 
-    private const val MIN_LENGTH = 2
     private const val MAX_LENGTH = 40
-    private const val MAX_LOWERCASE_PARTICLE_LENGTH = 3
+    private const val MAX_SHORT_LENGTH = 2
+    private const val MIN_SHOUTING_LENGTH = 4
+
+    private val PARTICLES = setOf(
+        "da", "de", "del", "della", "der", "des", "di", "do", "dos", "du", "la", "le", "ten", "ter",
+        "van", "von", "zu", "st", "dr", "jr", "sr", "mr", "mrs", "ms", "prof"
+    )
 
     /**
      * @param fields raw name fields, nulls/blank allowed
      * @param limit maximum number of distinct tokens returned
      * @return distinct name tokens in first-seen order
      */
-    fun tokenize(fields: Sequence<String?>, limit: Int = Int.MAX_VALUE): List<String> {
+    fun tokenizeFields(fields: Sequence<ContactNameField>, limit: Int = Int.MAX_VALUE): List<String> {
         val seen = HashSet<String>()
         val result = ArrayList<String>()
         for (field in fields) {
-            if (field.isNullOrBlank()) {
+            val text = field.text
+            if (text.isNullOrBlank()) {
                 continue
             }
-            for (token in tokensOf(field)) {
+            for (token in tokensOf(text, field.isNamePart)) {
                 if (seen.add(token.lowercase())) {
                     result.add(token)
                     if (result.size >= limit) {
@@ -46,12 +60,14 @@ object ContactNameTokenizer {
         return result
     }
 
-    fun tokenize(fields: Iterable<String?>, limit: Int = Int.MAX_VALUE): List<String> = tokenize(fields.asSequence(), limit)
+    /** Free-text fields (no given/family exception). */
+    fun tokenize(fields: Iterable<String?>, limit: Int = Int.MAX_VALUE): List<String> =
+        tokenizeFields(fields.asSequence().map { ContactNameField(it) }, limit)
 
     /** The tokens of one raw field, in order, possibly with duplicates. */
-    fun tokensOf(field: String): List<String> {
+    fun tokensOf(field: String, isNamePart: Boolean = false): List<String> {
         val normalized = Normalizer.normalize(field, Normalizer.Form.NFC)
-        val result = ArrayList<String>()
+        val raw = ArrayList<String>()
         for (chunk in normalized.split(WHITESPACE)) {
             if (chunk.isEmpty() || looksLikeAddress(chunk)) {
                 continue
@@ -64,15 +80,16 @@ object ContactNameTokenizer {
                     c in APOSTROPHES -> run.append('\'')
                     c.isDigit() -> poisoned = true
                     else -> {
-                        flush(run, poisoned, result)
+                        flush(run, poisoned, raw)
                         run.setLength(0)
                         poisoned = false
                     }
                 }
             }
-            flush(run, poisoned, result)
+            flush(run, poisoned, raw)
         }
-        return result
+        val whole = isNamePart && raw.size == 1
+        return raw.mapNotNull { normalizeCase(it, whole) }
     }
 
     private fun flush(run: StringBuilder, poisoned: Boolean, out: MutableList<String>) {
@@ -80,18 +97,20 @@ object ContactNameTokenizer {
             return
         }
         val trimmed = run.toString().trim('\'')
-        if (trimmed.length < MIN_LENGTH || trimmed.length > MAX_LENGTH || trimmed.count { it.isLetter() } < MIN_LENGTH) {
+        if (trimmed.length > MAX_LENGTH || trimmed.count { it.isLetter() } < 2) {
             return
         }
-        normalizeCase(trimmed)?.let { out.add(it) }
+        out.add(trimmed)
     }
 
-    private fun normalizeCase(token: String): String? {
+    private fun normalizeCase(token: String, whole: Boolean): String? {
         val letters = token.filter { it.isLetter() }
+        if (!whole && (letters.length <= MAX_SHORT_LENGTH || token.lowercase() in PARTICLES)) {
+            return null
+        }
         return when {
-            letters.all { it.isLowerCase() } ->
-                if (token.length <= MAX_LOWERCASE_PARTICLE_LENGTH) null else titleCase(token)
-            letters.all { it.isUpperCase() } && letters.length >= 4 -> titleCase(token.lowercase())
+            letters.all { it.isLowerCase() } -> titleCase(token)
+            letters.all { it.isUpperCase() } && (whole || letters.length >= MIN_SHOUTING_LENGTH) -> titleCase(token.lowercase())
             else -> token
         }
     }
@@ -191,4 +210,10 @@ class ContactNameIndex private constructor(
 class ContactNameLexicon {
     @Volatile
     var index: ContactNameIndex = ContactNameIndex.EMPTY
+
+    /** Whether [word] is a contact name [store] does not know; such a word is never learned. */
+    fun isNameOnly(word: String, store: DictionaryStore): Boolean = index.contains(word) && !store.isKnownWord(word)
+
+    /** [word] as n-gram learning context, or null for a contact-only name (never written as context). */
+    fun learningContext(word: String?, store: DictionaryStore): String? = word?.takeUnless { isNameOnly(it, store) }
 }
