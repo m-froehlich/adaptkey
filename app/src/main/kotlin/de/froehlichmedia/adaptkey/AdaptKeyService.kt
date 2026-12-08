@@ -50,6 +50,7 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import java.util.Locale
 import java.util.concurrent.Executors
+import java.util.concurrent.Future
 import java.util.concurrent.atomic.AtomicInteger
 import kotlin.math.abs
 import de.froehlichmedia.adaptkey.capitalisation.CapitalisationContext
@@ -929,16 +930,21 @@ class AdaptKeyService : InputMethodService() {
         // "autocorrect disabled entirely" case.
         val needsSplitChipRefresh = !settings.autocorrectEnabled || autoSplitMode == AutoSplitMode.CHIP_ONLY
         val seq = expensiveSuggestionSeq.get()
+        // Captured here: selectActiveDictionary reassigns both on every key.
+        val repair = tokenRepair
+        val previewProvider = provider
+        val barrier = dictionaryWriter.barrier()
         composingPreviewExecutor.execute {
             if (seq != expensiveSuggestionSeq.get()) {
                 return@execute
             }
+            awaitQuietly(barrier)
             val split = if (needsSplit) {
-                tokenRepair.trySplit(expected, ambiguous, previous) { seq != expensiveSuggestionSeq.get() }
+                repair.trySplit(expected, ambiguous, previous) { seq != expensiveSuggestionSeq.get() }
             } else {
                 null
             }
-            val highlighted = highlightEnabled && !editingMidWord && provider.isKnownWord(expected)
+            val highlighted = highlightEnabled && !editingMidWord && previewProvider.isKnownWord(expected)
             handler.post {
                 val freshIc = currentInputConnection
                 if (seq == expensiveSuggestionSeq.get() && freshIc != null && composing.toString() == expected) {
@@ -7440,7 +7446,8 @@ class AdaptKeyService : InputMethodService() {
         includeExpensiveFallbacks: Boolean = false,
         precomputedExpensiveCandidates: List<Suggestion>? = null,
         precomputedPendingCandidate: String? = null,
-        precomputedHasObviousCandidate: Boolean? = null
+        precomputedHasObviousCandidate: Boolean? = null,
+        precomputedAmbiguousCasing: List<SuggestionController.DisplayItem>? = null
     ) {
         // D-211: any fresh (non-deferred) refresh reflects a state change that supersedes a background
         // expensive-fallback search already in flight - bumping the sequence here (before every early
@@ -7553,7 +7560,11 @@ class AdaptKeyService : InputMethodService() {
         // re-running the entire expensive candidate search from scratch. Timers kept in place (cheap) to
         // confirm the fix on the next real device log, same as this project's own standing convention.
         val ambiguousCasingStartedAt = SystemClock.uptimeMillis()
-        pendingAmbiguousCasingChips = if (duringRepeat) emptyList() else ambiguousCasingChips(input, candidates)
+        pendingAmbiguousCasingChips = when {
+            duringRepeat -> emptyList()
+            precomputedAmbiguousCasing != null -> precomputedAmbiguousCasing
+            else -> ambiguousCasingChips(input, candidates, dictionaryStore)
+        }
         val ambiguousCasingMs = SystemClock.uptimeMillis() - ambiguousCasingStartedAt
         // D-160/D-208/D-211/D-215: schedule the deferred pass (fuzzy neighbours plus, once those also find
         // nothing, the expensive last-resort fallbacks) whenever the hot path ran without them - no longer
@@ -7763,6 +7774,34 @@ class AdaptKeyService : InputMethodService() {
     }
     
     /**
+     * Takes the token's [PipelineSnapshot]. Call right after [selectActiveDictionary] returned [choice],
+     * so the active provider/store/token repair are the ones for that choice.
+     */
+    private fun pipelineSnapshot(choice: DictChoice): PipelineSnapshot {
+        return PipelineSnapshot(
+            tokenLanguage = choice.language,
+            activeLanguage = activeLanguage,
+            contextSuppressesAutocorrect = choice.suppressAutocorrect,
+            provider = provider,
+            store = dictionaryStore,
+            tokenRepair = tokenRepair,
+            providers = providers,
+            stores = stores,
+            previousWord = previousWord,
+            previousPreviousWord = previousPreviousWord,
+            autocorrectEnabled = settings.autocorrectEnabled,
+            autoSplitMode = settings.autoSplitMode,
+            autoCapitalisation = settings.autoCapitalisation,
+            spaceAmbiguousIndices = spaceAmbiguousIndices()
+        )
+    }
+    
+    /** Waits for [future] on a background thread; its outcome is irrelevant, only its completion. */
+    private fun awaitQuietly(future: Future<*>?) {
+        future?.let { runCatching { it.get() } }
+    }
+    
+    /**
      * D-211/D-215: the actual deferred-pass search, dispatched only once [expensiveSuggestionRunnable]
      * fires (i.e. [input] has been stable for [EXPENSIVE_SUGGESTION_DELAY_MS]) - runs entirely on
      * [expensiveSuggestionExecutor], never the main thread. A superseded call bails before touching the
@@ -7774,9 +7813,8 @@ class AdaptKeyService : InputMethodService() {
      * D-218: also runs [pendingCorrectionCandidate] here now, alongside `suggestionsFor` - the same
      * background executor, the same staleness guard, and the same single `refreshSuggestions` call applies
      * both results together, rather than a second independent dispatch that would recompute `activeLanguage`
-     * a second time for no reason. `language` is read once here, on the main thread, before the executor
-     * lambda even starts, exactly like [input]/[previous] themselves - see [knownInOtherLanguage]'s own KDoc
-     * for why a background read of the live field would not be safe.
+     * a second time for no reason. The whole pipeline (provider, stores, active language) is read once
+     * here, on the main thread, as a [PipelineSnapshot] - the live fields are reassigned on every key.
      * 
      * @param input the composing token this search is for
      * @param previous the preceding word for n-gram context, or null at a fresh start
@@ -7786,15 +7824,19 @@ class AdaptKeyService : InputMethodService() {
      */
     private fun dispatchExpensiveSuggestionSearch(input: String, previous: String?, previousPrevious: String?) {
         val seq = expensiveSuggestionSeq.get()
-        val language = activeLanguage
+        val snapshot = pipelineSnapshot(selectActiveDictionary("$tokenContextBefore$input"))
+        val barrier = dictionaryWriter.barrier()
         expensiveSuggestionExecutor.execute {
             if (seq != expensiveSuggestionSeq.get()) {
                 return@execute
             }
+            awaitQuietly(barrier)
+            val provider = snapshot.provider
             val expanded = provider.suggestionsFor(input, previous, previousPrevious, includeExpensiveFallbacks = true) {
                 seq != expensiveSuggestionSeq.get()
             }
-            val pendingCandidate = pendingCorrectionCandidate(input, previous, language)
+            val ambiguousCasing = ambiguousCasingChips(input, expanded, snapshot.store)
+            val pendingCandidate = pendingCorrectionCandidate(input, previous, snapshot)
             // D-452-followup: computed here, on this same background executor, rather than left for
             // refreshSuggestions()'s own extras block to call synchronously on the main thread (twice, per
             // its own prior form) - see [precomputedHasObviousCandidate]'s own KDoc for the device-confirmed
@@ -7808,6 +7850,7 @@ class AdaptKeyService : InputMethodService() {
                     refreshSuggestions(
                         includeExpensiveFallbacks = true,
                         precomputedExpensiveCandidates = expanded,
+                        precomputedAmbiguousCasing = ambiguousCasing,
                         precomputedPendingCandidate = pendingCandidate,
                         precomputedHasObviousCandidate = hasObviousCandidate
                     )
@@ -7827,24 +7870,28 @@ class AdaptKeyService : InputMethodService() {
      * 
      * @param input the composing token to search a replacement for
      * @param previousWord the preceding word for n-gram tie-breaking, or null at a fresh start
-     * @param language the language to treat as active for this search (snapshotted by the caller - see
-     *        [knownInOtherLanguage]'s own KDoc)
+     * @param snapshot the token's pipeline, taken on the main thread (providers, store, active language)
      * @return the replacement word in its own canonical case, or null when none applies
      */
-    private fun pendingCorrectionCandidate(input: String, previousWord: String?, language: Language): String? {
+    private fun pendingCorrectionCandidate(input: String, previousWord: String?, snapshot: PipelineSnapshot): String? {
+        val language = snapshot.activeLanguage
         // D-204: mirrors finalizeAndCommit()'s own diacriticWord-first precedence - diacriticRestoration has
         // no confidence gate at all (D-114), while autocorrectFor()/bestCorrection() always applies one
         // (D-353), so a rare-but-exact diacritic match (e.g. "Grüße", frequency 18) must be consulted
         // separately rather than assumed to already be covered by the cost-0 case below.
         val diacriticCandidate = if (language == Language.GERMAN) {
-            providers.getValue(Language.GERMAN).diacriticRestoration(input, previousWord)
+            snapshot.providers.getValue(Language.GERMAN).diacriticRestoration(input, previousWord)
         } else {
             null
         }
         // D-106 stage 2: never pend a silent replacement for a word already known in another consulted
         // language (mandatory English + every G-01-cycle language) - the active language's own completions
         // are still shown as usual, only the impending-autocorrect chip is suppressed.
-        return diacriticCandidate ?: if (knownInOtherLanguage(input, language)) null else provider.autocorrectFor(input, previousWord)
+        if (diacriticCandidate != null) {
+            return diacriticCandidate
+        }
+        val knownElsewhere = CommitPlanner.knownElsewhere(input, snapshot.store, snapshot.providers, language)
+        return if (knownElsewhere) null else snapshot.provider.autocorrectFor(input, previousWord)
     }
     
     /**
@@ -8288,7 +8335,11 @@ class AdaptKeyService : InputMethodService() {
      * @return the dual-casing chips to offer - one per genuinely ambiguous candidate word once [input]
      *         matches it exactly, two while [input] is still only a prefix of it
      */
-    private fun ambiguousCasingChips(input: String, candidates: List<Suggestion>): List<SuggestionController.DisplayItem> {
+    private fun ambiguousCasingChips(
+        input: String,
+        candidates: List<Suggestion>,
+        store: DictionaryStore
+    ): List<SuggestionController.DisplayItem> {
         if (input.isEmpty()) {
             return emptyList()
         }
@@ -8305,7 +8356,7 @@ class AdaptKeyService : InputMethodService() {
             // candidate - both its casings belong exactly there, lower first.
             val word = candidate.word
             val key = word.lowercase()
-            if (!seen.add(key) || !CapitalisationEngine.isAmbiguousCasing(dictionaryStore.partsOfSpeech(word))) {
+            if (!seen.add(key) || !CapitalisationEngine.isAmbiguousCasing(store.partsOfSpeech(word))) {
                 continue
             }
             val lower = word.replaceFirstChar { it.lowercaseChar() }
@@ -9824,16 +9875,9 @@ class AdaptKeyService : InputMethodService() {
     private var knownElsewhereVerdict = false
     
     private fun knownInOtherLanguage(token: String, activeLang: Language = activeLanguage): Boolean {
-        val known = if (dictionaryStore.isBlacklisted(token)) {
-            false
-        } else {
-            // D-587: the frequency half of the verdict - see the KDoc below and
-            // CorrectionConfidence.VETO_FOREIGN_FREQUENCY for the calibration and its reasoning.
-            providers.any { (language, otherProvider) ->
-                language != activeLang && otherProvider.isKnownWord(token) &&
-                    otherProvider.frequencyOf(token) >= CorrectionConfidence.VETO_FOREIGN_FREQUENCY
-            }
-        }
+        // Main thread only (it writes the verdict cache); background work calls CommitPlanner.knownElsewhere
+        // with a PipelineSnapshot instead.
+        val known = CommitPlanner.knownElsewhere(token, dictionaryStore, providers, activeLang)
         knownElsewhereVerdictToken = token
         knownElsewhereVerdict = known
         return known
