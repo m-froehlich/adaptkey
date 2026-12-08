@@ -563,6 +563,7 @@ class AdaptKeyboardView @JvmOverloads constructor(
         }
         slideAnimator?.cancel()
         val outgoing = ArrayList(keyRects)
+        val outgoingLetters = surface == InputSurface.LETTERS
         // D-86: growing into more rows resizes right away, so the incoming page is never short on space;
         // shrinking into fewer still defers the resize until the slide ends (D-76's original fix, avoiding
         // a visible mid-slide jump).
@@ -575,6 +576,7 @@ class AdaptKeyboardView @JvmOverloads constructor(
             requestLayout()
         }
         slideOutKeyRects = outgoing
+        slideOutLettersSurface = outgoingLetters
         // D-76: forward slides the outgoing page off to the right (matching a right/"next" swipe dragging
         // it away) and brings the new page in from the left - see drawKeys()'s use of slideSign.
         slideSign = if (forward) -1f else 1f
@@ -754,6 +756,7 @@ class AdaptKeyboardView @JvmOverloads constructor(
     // holds the outgoing page's geometry for the duration of the animation; empty when no slide is active.
     private var slideAnimator: ValueAnimator? = null
     private var slideOutKeyRects: List<Pair<Key, RectF>> = emptyList()
+    private var slideOutLettersSurface = true
     private var slideSign = 1f
     private var slideT = 0f
     // D-76: while true, requestLayout() (below) is a no-op - see switchPage()'s KDoc for why.
@@ -1426,14 +1429,14 @@ class AdaptKeyboardView @JvmOverloads constructor(
         if (slideOutKeyRects.isNotEmpty()) {
             canvas.save()
             canvas.translate(-slideT * width * slideSign, 0f)
-            drawKeys(canvas, slideOutKeyRects)
+            drawKeys(canvas, slideOutKeyRects, slideOutLettersSurface)
             canvas.restore()
             canvas.save()
             canvas.translate((1f - slideT) * width * slideSign, 0f)
-            drawKeys(canvas, keyRects)
+            drawKeys(canvas, keyRects, surface == InputSurface.LETTERS)
             canvas.restore()
         } else {
-            drawKeys(canvas, keyRects)
+            drawKeys(canvas, keyRects, surface == InputSurface.LETTERS)
         }
         if (cursorControlActive) {
             canvas.restore()
@@ -1453,7 +1456,7 @@ class AdaptKeyboardView @JvmOverloads constructor(
         return key.code == KeyCode.CHAR && key.char == SymbolLayout.MINUS_SIGN
     }
     
-    private fun drawKeys(canvas: Canvas, rects: List<Pair<Key, RectF>>) {
+    private fun drawKeys(canvas: Canvas, rects: List<Pair<Key, RectF>>, lettersSurface: Boolean) {
         for ((key, slotRect) in rects) {
             // D-59: the disabled combined key is drawn as empty space, keeping its slot (neighbours do not grow).
             if (isHiddenKey(key)) {
@@ -1466,7 +1469,7 @@ class AdaptKeyboardView @JvmOverloads constructor(
                 keyDrawRect.set(slotRect.left + keyInsetXPx, slotRect.top + keyInsetYPx, slotRect.right - keyInsetXPx, slotRect.bottom - keyInsetYPx)
                 keyDrawRect
             }
-            val style = skin.styleFor(key.code, key.char, key.specialStyling)
+            val style = skin.styleFor(key.code, key.char, key.specialStyling, lettersSurface)
             val restPaint = when (style) {
                 KeyStyle.LETTER -> keyPaint
                 KeyStyle.MODIFIER -> specialKeyPaint
@@ -1539,9 +1542,11 @@ class AdaptKeyboardView @JvmOverloads constructor(
                 // is playing, instead of jumping straight to the new text.
                 drawFadingSpaceLabel(canvas, cx, baseline)
             } else {
-                val labelColor = when (style) {
-                    KeyStyle.SWITCH -> skin.switchKeyText
-                    KeyStyle.ACCENT -> skin.accentKeyText
+                // Pressed/flashed keys share the pressed fill, so they take the ordinary label colour.
+                val labelColor = when {
+                    paint !== restPaint -> skin.keyText
+                    style == KeyStyle.SWITCH -> skin.switchKeyText
+                    style == KeyStyle.ACCENT -> skin.accentKeyText
                     else -> skin.keyText
                 }
                 if (labelColor != skin.keyText) {

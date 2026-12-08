@@ -116,10 +116,14 @@ data class Skin(
     val isLight: Boolean
         get() = luminance(keyboardBackground) > 0.5f
 
-    fun styleFor(code: KeyCode, char: Char?, specialStyling: Boolean): KeyStyle {
+    /**
+     * The key's style role. [lettersSurface] limits [punctuationAsModifier] to the letters page, so the
+     * symbol and numeric pages' '.' and ',' stay plain keys among their digit/symbol neighbours.
+     */
+    fun styleFor(code: KeyCode, char: Char?, specialStyling: Boolean, lettersSurface: Boolean = true): KeyStyle {
         return when {
             code == KeyCode.CHAR || !specialStyling ->
-                if (punctuationAsModifier && (char == ',' || char == '.')) KeyStyle.MODIFIER else KeyStyle.LETTER
+                if (punctuationAsModifier && lettersSurface && (char == ',' || char == '.')) KeyStyle.MODIFIER else KeyStyle.LETTER
             code == KeyCode.ENTER -> KeyStyle.ACCENT
             code == KeyCode.SYMBOL || code == KeyCode.LETTERS || code == KeyCode.NUMERIC -> KeyStyle.SWITCH
             spaceAndEmojiAsLetter && (code == KeyCode.SPACE || code == KeyCode.EMOJI) -> KeyStyle.LETTER
