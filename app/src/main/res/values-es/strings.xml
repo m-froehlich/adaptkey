@@ -129,6 +129,14 @@
     <string name="d508_profile_applied">Perfil aplicado</string>
     <string name="d508_backspace_repeat_initial_delay_title">Retardo de repetición de retroceso</string>
     <string name="d508_backspace_repeat_initial_delay_summary">Cuánto debe mantenerse pulsado el retroceso antes de empezar a repetir, en ms.</string>
+    <string name="backspace_repeat_speed_title">Velocidad de repetición del retroceso</string>
+    <string name="backspace_repeat_speed_summary">Qué tan rápido sigue borrando el retroceso mantenido una vez que empieza la repetición.</string>
+    <string name="backspace_repeat_speed_very_slow">Muy lenta (50 %)</string>
+    <string name="backspace_repeat_speed_slow">Lenta (75 %)</string>
+    <string name="backspace_repeat_speed_normal">Normal (100 %)</string>
+    <string name="backspace_repeat_speed_fast">Rápida (150 %)</string>
+    <string name="backspace_repeat_speed_very_fast">Muy rápida (200 %)</string>
+    <string name="backspace_repeat_speed_fastest">La más rápida (300 %)</string>
     <string name="d401_hint_stage1">Arrastra para mover el cursor. Quédate quieto para seleccionar.</string>
     <string name="d401_hint_stage2">Arrastra para seleccionar texto. Toca para terminar.</string>
     <string name="c01_shift_title">Ancho extra de Mayús</string>

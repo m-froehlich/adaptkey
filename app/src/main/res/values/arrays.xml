@@ -141,4 +141,23 @@
         <item>aggressive</item>
     </string-array>
 
+    <!-- Backspace repeat speed (label / stored percent), slowest first; 100 is the default timing. -->
+    <string-array name="backspace_repeat_speed_labels">
+        <item>@string/backspace_repeat_speed_very_slow</item>
+        <item>@string/backspace_repeat_speed_slow</item>
+        <item>@string/backspace_repeat_speed_normal</item>
+        <item>@string/backspace_repeat_speed_fast</item>
+        <item>@string/backspace_repeat_speed_very_fast</item>
+        <item>@string/backspace_repeat_speed_fastest</item>
+    </string-array>
+
+    <string-array name="backspace_repeat_speed_values">
+        <item>50</item>
+        <item>75</item>
+        <item>100</item>
+        <item>150</item>
+        <item>200</item>
+        <item>300</item>
+    </string-array>
+
 </resources>

@@ -129,6 +129,14 @@
     <string name="d508_profile_applied">Profil digunakan</string>
     <string name="d508_backspace_repeat_initial_delay_title">Jeda pengulangan backspace</string>
     <string name="d508_backspace_repeat_initial_delay_summary">Berapa lama backspace perlu ditahan sebelum mula berulang, dalam ms.</string>
+    <string name="backspace_repeat_speed_title">Kelajuan ulangan backspace</string>
+    <string name="backspace_repeat_speed_summary">Seberapa pantas backspace yang ditahan terus memadam setelah ulangan bermula.</string>
+    <string name="backspace_repeat_speed_very_slow">Sangat perlahan (50%)</string>
+    <string name="backspace_repeat_speed_slow">Perlahan (75%)</string>
+    <string name="backspace_repeat_speed_normal">Biasa (100%)</string>
+    <string name="backspace_repeat_speed_fast">Pantas (150%)</string>
+    <string name="backspace_repeat_speed_very_fast">Sangat pantas (200%)</string>
+    <string name="backspace_repeat_speed_fastest">Terpantas (300%)</string>
     <string name="d401_hint_stage1">Seret untuk menggerakkan kursor. Diam untuk memilih.</string>
     <string name="d401_hint_stage2">Seret untuk memilih teks. Ketik untuk selesai.</string>
     <string name="c01_shift_title">Lebar tambahan Shift</string>

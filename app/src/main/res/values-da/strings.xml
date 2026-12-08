@@ -129,6 +129,14 @@
     <string name="d508_profile_applied">Profil anvendt</string>
     <string name="d508_backspace_repeat_initial_delay_title">Tilbagetast-gentagelsesforsinkelse</string>
     <string name="d508_backspace_repeat_initial_delay_summary">Hvor længe tilbagetasten skal holdes nede, før gentagelsen begynder, i ms.</string>
+    <string name="backspace_repeat_speed_title">Gentagelseshastighed for tilbagetast</string>
+    <string name="backspace_repeat_speed_summary">Hvor hurtigt en nedholdt tilbagetast bliver ved med at slette, når gentagelsen er begyndt.</string>
+    <string name="backspace_repeat_speed_very_slow">Meget langsom (50 %)</string>
+    <string name="backspace_repeat_speed_slow">Langsom (75 %)</string>
+    <string name="backspace_repeat_speed_normal">Normal (100 %)</string>
+    <string name="backspace_repeat_speed_fast">Hurtig (150 %)</string>
+    <string name="backspace_repeat_speed_very_fast">Meget hurtig (200 %)</string>
+    <string name="backspace_repeat_speed_fastest">Hurtigst (300 %)</string>
     <string name="d401_hint_stage1">Træk for at flytte markøren. Hold dig i ro for at markere.</string>
     <string name="d401_hint_stage2">Træk for at markere tekst. Tryk for at afslutte.</string>
     <string name="c01_shift_title">Ekstra bredde til Skift</string>

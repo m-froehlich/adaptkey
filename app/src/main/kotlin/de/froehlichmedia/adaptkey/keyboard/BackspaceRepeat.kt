@@ -45,6 +45,43 @@ object BackspaceRepeat {
      */
     const val WORD_DELAY_MS = 300L
     
+    /** Default repeat speed in percent: the tick timing above, unscaled. */
+    const val DEFAULT_SPEED_PERCENT = 100
+    
+    /** Slowest selectable repeat speed in percent (every tick delay doubled). */
+    const val MIN_SPEED_PERCENT = 50
+    
+    /** Fastest selectable repeat speed in percent (every tick delay cut to a third). */
+    const val MAX_SPEED_PERCENT = 300
+    
+    /** Shortest tick delay any speed may produce, so even the fastest step stays a visible repeat. */
+    const val MIN_TICK_DELAY_MS = 15L
+    
+    /**
+     * Resolves a stored speed setting (the percent as a string, e.g. "150") into a percent within
+     * [MIN_SPEED_PERCENT]..[MAX_SPEED_PERCENT]; a missing or unparsable value falls back to
+     * [DEFAULT_SPEED_PERCENT].
+     *
+     * @param key the stored value, or null when never written
+     * @return the clamped speed in percent
+     */
+    fun speedPercentFromKey(key: String?): Int {
+        val parsed = key?.trim()?.toIntOrNull() ?: return DEFAULT_SPEED_PERCENT
+        return parsed.coerceIn(MIN_SPEED_PERCENT, MAX_SPEED_PERCENT)
+    }
+    
+    /**
+     * The word-wise cadence ([WORD_DELAY_MS]) at the given repeat speed.
+     *
+     * @param speedFactor the repeat speed as a factor (1.0 = default); delays scale by 1 / [speedFactor]
+     * @return the word-wise tick delay in milliseconds, never below [MIN_TICK_DELAY_MS]
+     * @throws IllegalArgumentException when [speedFactor] is not positive
+     */
+    fun wordDelayMs(speedFactor: Double = 1.0): Long {
+        require(speedFactor > 0.0) { "speedFactor must be > 0" }
+        return Math.round(WORD_DELAY_MS / speedFactor).coerceAtLeast(MIN_TICK_DELAY_MS)
+    }
+    
     /**
      * Whether the deletion at this point in the hold should remove a whole word rather than a single
      * character (D-07): true once [charsDeleted] has reached [WORD_MODE_AFTER_CHARS].
@@ -59,18 +96,23 @@ object BackspaceRepeat {
     /**
      * The delay before the next deletion, given how many characters have been removed so far: the moderate
      * character-wise decay while below the word threshold, and the slower fixed word-wise cadence at/after
-     * it (D-31).
+     * it (D-31). Every delay (start, floor and word cadence) is divided by [speedFactor], so the curve keeps
+     * its shape at any speed; [speedFactor] 1.0 reproduces the unscaled timing exactly. No delay ever drops
+     * below [MIN_TICK_DELAY_MS].
      *
      * @param charsDeleted the number of characters removed so far during the hold
+     * @param speedFactor the user's repeat speed as a factor (1.0 = default, 2.0 = twice as fast)
      * @return the delay in milliseconds until the next deletion
-     * @throws IllegalArgumentException when [charsDeleted] is negative
+     * @throws IllegalArgumentException when [charsDeleted] is negative or [speedFactor] is not positive
      */
-    fun nextDelayMs(charsDeleted: Int): Long {
+    fun nextDelayMs(charsDeleted: Int, speedFactor: Double = 1.0): Long {
         require(charsDeleted >= 0) { "charsDeleted must be >= 0" }
+        require(speedFactor > 0.0) { "speedFactor must be > 0" }
         if (deletesWord(charsDeleted)) {
-            return WORD_DELAY_MS
+            return wordDelayMs(speedFactor)
         }
-        val decayed = (CHAR_START_DELAY_MS * CHAR_ACCELERATION.pow(charsDeleted)).toLong()
-        return decayed.coerceAtLeast(CHAR_MIN_DELAY_MS)
+        val floor = Math.round(CHAR_MIN_DELAY_MS / speedFactor).coerceAtLeast(MIN_TICK_DELAY_MS)
+        val decayed = (CHAR_START_DELAY_MS / speedFactor * CHAR_ACCELERATION.pow(charsDeleted)).toLong()
+        return decayed.coerceAtLeast(floor)
     }
 }

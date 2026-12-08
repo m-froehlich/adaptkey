@@ -48,6 +48,16 @@ class SettingsStoreRoboTest {
     }
     
     @Test
+    fun backspaceRepeatSpeedDefaultsToTheUnscaledTimingAndAStoredValueIsRead() {
+        val context = RuntimeEnvironment.getApplication()
+        assertEquals(100, SettingsStore.load(context).backspaceRepeatSpeedPercent)
+        PreferenceManager.getDefaultSharedPreferences(context).edit()
+            .putString(SettingsStore.KEY_BACKSPACE_REPEAT_SPEED, "150")
+            .commit()
+        assertEquals(150, SettingsStore.load(context).backspaceRepeatSpeedPercent)
+    }
+    
+    @Test
     fun highlightDefaultsOnWithNothingStored() {
         val context = RuntimeEnvironment.getApplication()
         assertTrue(SettingsStore.load(context).suggestionConfig.highlightEnabled)

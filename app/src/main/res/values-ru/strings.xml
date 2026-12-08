@@ -129,6 +129,14 @@
     <string name="d508_profile_applied">Профиль применён</string>
     <string name="d508_backspace_repeat_initial_delay_title">Задержка повтора backspace</string>
     <string name="d508_backspace_repeat_initial_delay_summary">Как долго нужно удерживать backspace, прежде чем начнётся повтор, в мс.</string>
+    <string name="backspace_repeat_speed_title">Скорость повтора backspace</string>
+    <string name="backspace_repeat_speed_summary">Как быстро удерживаемый backspace продолжает удалять после начала повтора.</string>
+    <string name="backspace_repeat_speed_very_slow">Очень медленно (50 %)</string>
+    <string name="backspace_repeat_speed_slow">Медленно (75 %)</string>
+    <string name="backspace_repeat_speed_normal">Обычно (100 %)</string>
+    <string name="backspace_repeat_speed_fast">Быстро (150 %)</string>
+    <string name="backspace_repeat_speed_very_fast">Очень быстро (200 %)</string>
+    <string name="backspace_repeat_speed_fastest">Быстрее всего (300 %)</string>
     <string name="d401_hint_stage1">Перетаскивайте, чтобы двигать курсор. Замрите, чтобы выделять.</string>
     <string name="d401_hint_stage2">Перетаскивайте, чтобы выделять текст. Нажмите, чтобы завершить.</string>
     <string name="c01_shift_title">Дополнительная ширина Shift</string>

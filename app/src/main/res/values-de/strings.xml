@@ -139,6 +139,14 @@
     <string name="d508_profile_applied">Profil angewendet</string>
     <string name="d508_backspace_repeat_initial_delay_title">Backspace-Repeat-Verzögerung</string>
     <string name="d508_backspace_repeat_initial_delay_summary">Wie lange die Rücktaste gehalten werden muss, bevor das Wiederholen beginnt, in ms.</string>
+    <string name="backspace_repeat_speed_title">Wiederholgeschwindigkeit der Rücktaste</string>
+    <string name="backspace_repeat_speed_summary">Wie schnell die gehaltene Rücktaste weiterlöscht, sobald das Wiederholen begonnen hat.</string>
+    <string name="backspace_repeat_speed_very_slow">Sehr langsam (50 %)</string>
+    <string name="backspace_repeat_speed_slow">Langsam (75 %)</string>
+    <string name="backspace_repeat_speed_normal">Normal (100 %)</string>
+    <string name="backspace_repeat_speed_fast">Schnell (150 %)</string>
+    <string name="backspace_repeat_speed_very_fast">Sehr schnell (200 %)</string>
+    <string name="backspace_repeat_speed_fastest">Am schnellsten (300 %)</string>
     <string name="d401_hint_stage1">Ziehen bewegt den Cursor. Stillhalten wechselt zur Auswahl.</string>
     <string name="d401_hint_stage2">Ziehen wählt Text aus. Tippen beendet.</string>
     <string name="c01_shift_title">Zusatzbreite der Shift-Taste</string>

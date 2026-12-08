@@ -5590,7 +5590,8 @@ class AdaptKeyService : InputMethodService() {
      * @return the delay in milliseconds before the next repeat tick
      */
     private fun handleBackspaceRepeat(step: Int): Long {
-        val ic = currentInputConnection ?: return BackspaceRepeat.WORD_DELAY_MS
+        val speedFactor = settings.backspaceRepeatSpeedPercent / 100.0
+        val ic = currentInputConnection ?: return BackspaceRepeat.wordDelayMs(speedFactor)
         if (step == 0) {
             backspaceHeldChars = 0
             clearUndo()
@@ -5620,8 +5621,9 @@ class AdaptKeyService : InputMethodService() {
         } else if (deleteOneBefore(ic)) {
             backspaceHeldChars++
         }
-        // D-31: the next-tick delay follows the char/word-wise phase from the running deletion count.
-        return BackspaceRepeat.nextDelayMs(backspaceHeldChars)
+        // D-31: the next-tick delay follows the char/word-wise phase from the running deletion count,
+        // scaled by the user's repeat speed setting.
+        return BackspaceRepeat.nextDelayMs(backspaceHeldChars, speedFactor)
     }
     
     /**

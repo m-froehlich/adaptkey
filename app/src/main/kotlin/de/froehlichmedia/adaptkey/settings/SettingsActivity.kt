@@ -183,6 +183,11 @@ class SettingsActivity : SettingsScreenActivity() {
                 R.array.d391_auto_merge_aggressiveness_labels,
                 R.array.d391_auto_merge_aggressiveness_values
             )
+            setupLabeledSlider(
+                SettingsStore.KEY_BACKSPACE_REPEAT_SPEED,
+                R.array.backspace_repeat_speed_labels,
+                R.array.backspace_repeat_speed_values
+            )
             
             // Read live from the actual installed package rather than a hand-maintained string resource,
             // which would inevitably drift out of sync with the real versionName in app/build.gradle.kts.
