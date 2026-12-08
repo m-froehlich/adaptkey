@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Key behaviour sub-screen; registered in SettingsScreens. -->
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <!-- D-508: the input-tempo profiles - an apply-once action that writes concrete values into the
+         delay/swipe sliders below (no persistent profile state; the sliders stay the single source
+         of truth, per the D-301 lesson). The dialog and the write live in SettingsFragment. -->
+    <Preference
+        android:key="d508_calibration_profile"
+        android:title="@string/d508_profile_title"
+        android:summary="@string/d508_profile_summary" />
+
+    <SeekBarPreference
+        android:key="d32_longpress_delay_ms"
+        android:title="@string/d32_title"
+        android:summary="@string/d32_summary"
+        android:defaultValue="320"
+        android:max="600"
+        app:min="150"
+        app:seekBarIncrement="10"
+        app:showSeekBarValue="true" />
+
+    <!-- D-614: the alt-popup selection hysteresis - how far the finger must slide past the selected
+         popup cell's edge (in dp) before the neighbouring entry is selected; the way back to the
+         cell just left is always half of this (hard-wired, never a second setting). -->
+    <SeekBarPreference
+        android:key="d614_alt_popup_hysteresis_dp"
+        android:title="@string/d614_alt_popup_hysteresis_title"
+        android:summary="@string/d614_alt_popup_hysteresis_summary"
+        android:defaultValue="12"
+        android:max="24"
+        app:min="4"
+        app:seekBarIncrement="1"
+        app:showSeekBarValue="true" />
+
+    <SeekBarPreference
+        android:key="double_tap_delay_ms"
+        android:title="@string/double_tap_delay_title"
+        android:summary="@string/double_tap_delay_summary"
+        android:defaultValue="400"
+        android:max="800"
+        app:min="200"
+        app:seekBarIncrement="10"
+        app:showSeekBarValue="true" />
+
+    <!-- D-508: the D-07 repeat's first-tick delay, made user-configurable (and profile-varied). -->
+    <SeekBarPreference
+        android:key="d508_backspace_repeat_initial_delay_ms"
+        android:title="@string/d508_backspace_repeat_initial_delay_title"
+        android:summary="@string/d508_backspace_repeat_initial_delay_summary"
+        android:defaultValue="400"
+        android:max="800"
+        app:min="200"
+        app:seekBarIncrement="50"
+        app:showSeekBarValue="true" />
+
+    <SwitchPreferenceCompat
+        android:key="d361_backspace_sticky"
+        android:title="@string/d361_backspace_sticky_title"
+        android:summary="@string/d361_backspace_sticky_summary"
+        android:defaultValue="true" />
+
+    <SwitchPreferenceCompat
+        android:key="d401_cursor_control"
+        android:title="@string/d401_cursor_control_title"
+        android:summary="@string/d401_cursor_control_summary"
+        android:defaultValue="true" />
+
+    <SwitchPreferenceCompat
+        android:key="d19_surface_swipe"
+        android:title="@string/d19_surface_swipe_title"
+        android:summary="@string/d19_surface_swipe_summary"
+        android:defaultValue="true" />
+
+    <SwitchPreferenceCompat
+        android:key="g03_swipe_down_dismiss"
+        android:title="@string/g03_swipe_down_dismiss_title"
+        android:summary="@string/g03_swipe_down_dismiss_summary"
+        android:defaultValue="true" />
+
+    <!-- D-516/G-09: glide typing - opt-in, default off. While on, the letters page's horizontal
+         page swipe (D-19) is swallowed in favour of glide strokes starting on a letter key; the
+         D-19 switch's own summary carries the corresponding hint. -->
+    <SwitchPreferenceCompat
+        android:key="d516_glide_typing"
+        android:title="@string/d516_glide_typing_title"
+        android:summary="@string/d516_glide_typing_summary"
+        android:defaultValue="false" />
+
+    <!-- D-508: user-facing swipe travel scaling, percentages over the calibrated base distances
+         (44 dp space language swipe, 110 dp / three key widths field gestures; the D-57 per-gesture
+         factors apply on top). Plain SeekBarPreference like d32 - the value is a percentage, not a
+         raw dp/px, so the calibrated shape survives scaling unchanged. -->
+    <SeekBarPreference
+        android:key="d508_space_swipe_scale"
+        android:title="@string/d508_space_swipe_scale_title"
+        android:summary="@string/d508_space_swipe_scale_summary"
+        android:defaultValue="100"
+        android:max="160"
+        app:min="80"
+        app:seekBarIncrement="5"
+        app:showSeekBarValue="true" />
+
+    <SeekBarPreference
+        android:key="d508_field_swipe_scale"
+        android:title="@string/d508_field_swipe_scale_title"
+        android:summary="@string/d508_field_swipe_scale_summary"
+        android:defaultValue="100"
+        android:max="160"
+        app:min="80"
+        app:seekBarIncrement="5"
+        app:showSeekBarValue="true" />
+
+
+</PreferenceScreen>

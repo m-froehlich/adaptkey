@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Calibration sub-screen; registered in SettingsScreens. -->
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <!-- D-237: the only top-level entry now - style picking, the live zone overlay, and the
+         reset action all live inside CalibrationActivity itself. -->
+    <Preference
+        android:key="k01_calibration"
+        android:title="@string/k01_title"
+        android:summary="@string/k01_summary">
+        <intent
+            android:targetPackage="de.froehlichmedia.adaptkey"
+            android:targetClass="de.froehlichmedia.adaptkey.settings.CalibrationActivity" />
+    </Preference>
+
+    <!-- D-474: freezes T-03's learning (nothing already learned is discarded). -->
+    <SwitchPreferenceCompat
+        android:key="d474_touch_learning"
+        android:title="@string/d474_touch_learning_title"
+        android:summary="@string/d474_touch_learning_summary"
+        android:defaultValue="true" />
+
+
+</PreferenceScreen>

@@ -4,6 +4,7 @@
 package de.froehlichmedia.adaptkey.settings
 
 import android.Manifest
+import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
 import android.content.pm.PackageManager
@@ -40,8 +41,9 @@ import de.froehlichmedia.adaptkey.touch.TypingPattern
 /**
  * Settings entry point for the configurable parameters (C-01 … C-09).
  * 
- * Hosts a {@code androidx.preference} screen and is wired as both the launcher activity and the IME
- * settings activity (see {@code res/xml/method.xml}). The controls write to the default shared
+ * Hosts the {@code androidx.preference} settings hierarchy (a root page listing [SettingsScreens], each
+ * sub-screen pushed onto the back stack in the same activity) and is wired as both the launcher activity
+ * and the IME settings activity (see {@code res/xml/method.xml}). The controls write to the default shared
  * preferences, which {@link SettingsStore} reads back and the running keyboard applies live. C-05
  * (blacklist) opens its own editor; C-06 (LLM threshold) is a plain list preference persisted here and
  * consumed by the tier-3 orchestration (inert while the mini-LLM backend is the no-op stub).
@@ -52,9 +54,10 @@ import de.froehlichmedia.adaptkey.touch.TypingPattern
  * "ask the first time an email field is focused" convenience that was considered is not built - it would
  * mean launching this settings screen out from under whatever app the user is actually typing in, mid-edit.
  */
-class SettingsActivity : SettingsScreenActivity() {
+class SettingsActivity : SettingsScreenActivity(), PreferenceFragmentCompat.OnPreferenceStartFragmentCallback {
     
-    // D-484: the root has the title but no up arrow - back here leaves the app.
+    // D-484: the root has the title but no up arrow - back here leaves the app. Sub-screens turn the
+    // arrow on via [onScreenShown].
     override val showUpButton: Boolean
         get() = false
     
@@ -69,11 +72,70 @@ class SettingsActivity : SettingsScreenActivity() {
                 .beginTransaction()
                 .replace(R.id.settings_container, SettingsFragment())
                 .commit()
+            // Direct entry into a sub-screen (e.g. from a settings search); back still leads to the root.
+            SettingsScreens.byId(intent.getStringExtra(EXTRA_SCREEN))?.let { screen ->
+                openScreen(screen, intent.getStringExtra(EXTRA_PREFERENCE_KEY))
+            }
         }
     }
     
-    /** The preference screen itself. */
+    override fun onPreferenceStartFragment(caller: PreferenceFragmentCompat, pref: Preference): Boolean {
+        val screen = SettingsScreens.byId(pref.extras.getString(SettingsFragment.ARG_SCREEN)) ?: return false
+        openScreen(screen, null)
+        return true
+    }
+    
+    private fun openScreen(screen: SettingsScreen, preferenceKey: String?) {
+        supportFragmentManager
+            .beginTransaction()
+            .replace(R.id.settings_container, SettingsFragment.newInstance(screen, preferenceKey))
+            .addToBackStack(screen.id)
+            .commit()
+    }
+    
+    /** Called by the resumed [SettingsFragment]: toolbar title and up arrow follow the shown screen. */
+    internal fun onScreenShown(screen: SettingsScreen?) {
+        title = getString(screen?.titleRes ?: R.string.settings_title)
+        supportActionBar?.setDisplayHomeAsUpEnabled(screen != null)
+    }
+    
+    companion object {
+        /** [SettingsScreen.id] of the sub-screen to open directly. */
+        const val EXTRA_SCREEN = "de.froehlichmedia.adaptkey.settings.EXTRA_SCREEN"
+        
+        /** Optional preference key to scroll to within [EXTRA_SCREEN]. */
+        const val EXTRA_PREFERENCE_KEY = "de.froehlichmedia.adaptkey.settings.EXTRA_PREFERENCE_KEY"
+        
+        /** @return an intent opening [screen] (above the root page), scrolled to [preferenceKey] if given */
+        fun intentFor(context: Context, screen: SettingsScreen, preferenceKey: String? = null): Intent =
+            Intent(context, SettingsActivity::class.java)
+                .putExtra(EXTRA_SCREEN, screen.id)
+                .putExtra(EXTRA_PREFERENCE_KEY, preferenceKey)
+    }
+    
+    /**
+     * Hosts every page of the hierarchy: without [ARG_SCREEN] the root page (one entry per
+     * [SettingsScreens.all] screen), otherwise that screen's XML. All programmatic wiring below
+     * null-checks its preference, so it applies on whichever screen declares the key.
+     */
     class SettingsFragment : PreferenceFragmentCompat() {
+        
+        companion object {
+            const val ARG_SCREEN = "screen"
+            const val ARG_PREFERENCE_KEY = "preference_key"
+            
+            fun newInstance(screen: SettingsScreen, preferenceKey: String? = null): SettingsFragment =
+                SettingsFragment().apply {
+                    arguments = Bundle().apply {
+                        putString(ARG_SCREEN, screen.id)
+                        putString(ARG_PREFERENCE_KEY, preferenceKey)
+                    }
+                }
+        }
+        
+        /** The shown sub-screen, or null on the root page. */
+        private val screen: SettingsScreen?
+            get() = SettingsScreens.byId(arguments?.getString(ARG_SCREEN))
         
         // D-543: live-syncs the switches this screen renders with the keyboard-side extra-row
         // toggles - the extra row's glide toggle writes the same preference this screen shows, but
@@ -106,7 +168,13 @@ class SettingsActivity : SettingsScreenActivity() {
             }
         
         override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
-            setPreferencesFromResource(R.xml.settings_preferences, rootKey)
+            val screen = screen
+            if (screen == null) {
+                buildRootScreen()
+                return
+            }
+            setPreferencesFromResource(screen.xmlRes, rootKey)
+            arguments?.getString(ARG_PREFERENCE_KEY)?.let { scrollToPreference(it) }
             // D-478: the system's per-app language screen only exists from Android 13 (API 33).
             findPreference<Preference>("d478_ui_language")?.isVisible = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
             
@@ -149,15 +217,8 @@ class SettingsActivity : SettingsScreenActivity() {
                 // shortcut read as one function.
                 "d516_glide_typing" to ExtraRowView.GLIDE_ICON,
                 // Category headers (v3) - PreferenceCategory is a Preference too, and its own Material
-                // layout already reserves the identical icon-frame column (confirmed directly in the
-                // androidx.preference AAR's preference_category_material.xml before relying on it).
-                "cat_info_group" to "ℹ",
-                "cat_calibration_group" to "◎",
-                "cat_dictionary_group" to "📚",
-                "cat_capitalisation_group" to "✓",
-                "cat_key_behavior_group" to "⌨",
-                "cat_layout_group" to "▦",
-                "cat_feedback_group" to "♪",
+                // layout already reserves the identical icon-frame column. The other topics' glyphs now
+                // sit on their root entries (SettingsScreens).
                 "cat_backup_group" to "☁",
                 "cat_diagnostics_group" to "☰"
             ).forEach { (key, glyph) ->
@@ -262,6 +323,23 @@ class SettingsActivity : SettingsScreenActivity() {
             }
         }
         
+        /** The root page: one entry per sub-screen, with its glyph and a summary of its contents. */
+        private fun buildRootScreen() {
+            val context = preferenceManager.context
+            val root = preferenceManager.createPreferenceScreen(context)
+            for (child in SettingsScreens.childrenOf(null)) {
+                root.addPreference(Preference(context).apply {
+                    key = child.id
+                    setTitle(child.titleRes)
+                    setSummary(child.summaryRes)
+                    icon = GlyphIconDrawable(context, child.glyph)
+                    fragment = SettingsFragment::class.java.name
+                    extras.putString(ARG_SCREEN, child.id)
+                })
+            }
+            preferenceScreen = root
+        }
+        
         /**
          * D-407/D-408: wires a [LabeledSeekBarPreference]'s [LabeledSeekBarPreference.labels]/
          * [LabeledSeekBarPreference.values] from the given string-array resources - shared by every such
@@ -298,7 +376,10 @@ class SettingsActivity : SettingsScreenActivity() {
             // keyboardSideToggleListener's own KDoc.
             preferenceManager.sharedPreferences
                 ?.registerOnSharedPreferenceChangeListener(keyboardSideToggleListener)
-            maybeOfferCalibration()
+            (activity as? SettingsActivity)?.onScreenShown(screen)
+            if (screen == null) {
+                maybeOfferCalibration()
+            }
             // D-237: refreshes after returning from CalibrationActivity with a newly (or re-)chosen style -
             // onCreatePreferences() alone would only ever show whatever was current the moment the screen
             // was first built.

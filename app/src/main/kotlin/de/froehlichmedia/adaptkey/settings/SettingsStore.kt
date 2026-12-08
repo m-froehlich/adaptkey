@@ -34,7 +34,7 @@ import de.froehlichmedia.adaptkey.touch.TypingPattern
  */
 object SettingsStore {
     
-    // Preference keys; must match res/xml/settings_preferences.xml.
+    // Preference keys; must match the settings screens' XML (res/xml/settings_*.xml, see SettingsScreens).
     const val KEY_SPACE_WEIGHT = "c01_space_weight"
     const val KEY_COMMA_WEIGHT = "c01_comma_weight"
     const val KEY_PERIOD_WEIGHT = "c01_period_weight"
@@ -95,7 +95,7 @@ object SettingsStore {
     // slider's own "Off" position (AutocorrectAggressiveness.OFF_KEY), no migration of any old stored value.
     const val KEY_AUTOCORRECT_AGGRESSIVENESS = "d353_autocorrect_aggressiveness"
     // D-391: the cross-word fusion mechanism's own dedicated setting, deliberately separate from C-22 - see
-    // AutoMergeAggressiveness's own KDoc for why. Defaults to "off" in settings_preferences.xml, matching
+    // AutoMergeAggressiveness's own KDoc for why. Defaults to "off" in settings_correction.xml, matching
     // AdaptSettings.autoMergeEnabled's own fail-closed default for a never-touched preference.
     const val KEY_AUTO_MERGE_AGGRESSIVENESS = "d391_auto_merge_aggressiveness"
     const val KEY_SUSTAINED_LANGUAGE_SWITCH_THRESHOLD = "d398_sustained_language_switch_threshold"
@@ -128,7 +128,7 @@ object SettingsStore {
     
     /**
      * D-389: epoch millis the daily [de.froehlichmedia.adaptkey.dictionary.LearnedWordExpirySweep] last
-     * actually ran - internal throttling bookkeeping, not a user-facing setting (no `settings_preferences.xml`
+     * actually ran - internal throttling bookkeeping, not a user-facing setting (no `settings_*.xml`
      * row), same shape as [KEY_CALIBRATION_OFFERED] below. Excluded from export for the same reason: a
      * restored device should re-derive its own sweep cadence from its own recent history, not inherit
      * another device's.
@@ -137,7 +137,7 @@ object SettingsStore {
     
     /**
      * D-304: the one-time K-01 calibration-offer flag ([SettingsActivity.SettingsFragment.maybeOfferCalibration]) -
-     * not a `settings_preferences.xml` row at all, but still stored in this same default preferences file.
+     * not a `settings_*.xml` row at all, but still stored in this same default preferences file.
      * Moved here (from a private constant on that fragment) so [exportableSettings] can exclude it by name
      * instead of it silently falling through that function's own "any other stored key" fallback.
      */
@@ -474,7 +474,7 @@ object SettingsStore {
     const val NO_HIGHLIGHT_VALUE = "none"
     
     /**
-     * D-278/D-304: the settings screen's own current category/row order (`res/xml/settings_preferences.xml`),
+     * D-278/D-304: the settings screens' original single-page category/row order (now split over `res/xml/settings_*.xml`),
      * used by [exportableSettings] so an exported backup file's settings section reads in the same order the
      * user actually sees on screen, not [SharedPreferences.getAll]'s own arbitrary hash order. Every key in
      * [EXPORT_EXCLUDED_KEYS] is deliberately absent - see that set's own KDoc for why.
