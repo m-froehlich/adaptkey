@@ -483,7 +483,7 @@ class AdaptKeyService : InputMethodService() {
     // D-36-followup: keeps clipboardPeekAvailable current the moment the clipboard content actually changes,
     // without polling it - registered once for the service's lifetime in onCreate()/unregistered in
     // onDestroy(), mirroring prefsListener's own registration discipline below.
-    private val clipboardPrimaryClipListener = ClipboardManager.OnPrimaryClipChangedListener { updateClipboardPeekAvailability() }
+    private val clipboardPrimaryClipListener = ClipboardManager.OnPrimaryClipChangedListener { refreshClipboardSnapshotAsync() }
     
     // Only real settings keys reload the configuration (not feature-tip/onboarding/sweep bookkeeping),
     // and a burst of writes (backup import, migrations) is coalesced into one reload on the next loop.
@@ -802,8 +802,9 @@ class AdaptKeyService : InputMethodService() {
         currentInputConnection?.let { updatePendingSpaceIndicator(it) }
         // D-36-followup: also the natural re-check point for the peek button's own 5-minute staleness - the
         // caret settling on a new position happens often enough during real typing that a dedicated timer
-        // would add for no real benefit; see updateClipboardPeekAvailability()'s own KDoc.
-        updateClipboardPeekAvailability()
+        // would add for no real benefit; see updateClipboardPeekAvailability()'s own KDoc. Served from the
+        // cached clipboard snapshot here (no clipboard IPC on every caret settle).
+        updateClipboardPeekAvailability(useCache = true)
         showSuggestions()
     }
     
@@ -2983,13 +2984,54 @@ class AdaptKeyService : InputMethodService() {
      * @return the chips to show, or null when there is nothing fresh/readable to offer
      */
     private fun buildClipboardChips(): List<SuggestionController.DisplayItem>? {
-        val clip = clipboardManager?.takeIf { it.hasPrimaryClip() }?.primaryClip ?: return null
+        val snapshot = resolveClipboardSnapshot()
+        clipboardSnapshotGeneration++
+        clipboardSnapshot = snapshot
+        return snapshot.freshChips(System.currentTimeMillis())
+    }
+    
+    /**
+     * The resolved clipboard chips and the clip's timestamp, so the freshness re-check at caret settles
+     * needs no clipboard IPC. Refreshed synchronously wherever chips are about to be shown, and in the
+     * background whenever the clip changes.
+     */
+    private class ClipboardSnapshot(val timestamp: Long, val chips: List<SuggestionController.DisplayItem>?) {
+        fun freshChips(now: Long): List<SuggestionController.DisplayItem>? =
+            chips?.takeIf { ClipboardPreview.isFresh(timestamp, now) }
+    }
+    
+    private var clipboardSnapshot: ClipboardSnapshot? = null
+    private var clipboardSnapshotGeneration = 0
+    private val clipboardExecutor = Executors.newSingleThreadExecutor()
+    
+    private fun refreshClipboardSnapshotAsync() {
+        val generation = ++clipboardSnapshotGeneration
+        clipboardExecutor.execute {
+            val snapshot = runCatching { resolveClipboardSnapshot() }.getOrNull() ?: return@execute
+            handler.post {
+                if (generation == clipboardSnapshotGeneration) {
+                    clipboardSnapshot = snapshot
+                    clipboardPeekAvailable = snapshot.freshChips(System.currentTimeMillis()) != null
+                }
+            }
+        }
+    }
+    
+    /** Reads the primary clip (clipboard IPC, possibly a file read) - callable from any thread. */
+    private fun resolveClipboardSnapshot(): ClipboardSnapshot {
+        val clip = clipboardManager?.takeIf { it.hasPrimaryClip() }?.primaryClip ?: return ClipboardSnapshot(0L, null)
         if (clip.itemCount == 0) {
-            return null
+            return ClipboardSnapshot(0L, null)
         }
-        if (!ClipboardPreview.isFresh(clip.description.timestamp, System.currentTimeMillis())) {
-            return null
+        val timestamp = clip.description.timestamp
+        // A stale clip never becomes fresh again - skip reading it.
+        if (!ClipboardPreview.isFresh(timestamp, System.currentTimeMillis())) {
+            return ClipboardSnapshot(timestamp, null)
         }
+        return ClipboardSnapshot(timestamp, clipboardChipsFor(clip))
+    }
+    
+    private fun clipboardChipsFor(clip: ClipData): List<SuggestionController.DisplayItem>? {
         val text = resolveClipboardText(clip, clip.getItemAt(0)) ?: return null
         val sensitive = isSensitiveClip(clip)
         val label = ClipboardPreview.label(text, sensitive) ?: return null
@@ -3069,8 +3111,13 @@ class AdaptKeyService : InputMethodService() {
      * stale). Deliberately not called from [setSuggestionBarItems] itself - see [clipboardPeekAvailable]'s
      * own KDoc for why that hot path must stay IPC-free.
      */
-    private fun updateClipboardPeekAvailability() {
-        clipboardPeekAvailable = buildClipboardChips() != null
+    private fun updateClipboardPeekAvailability(useCache: Boolean = false) {
+        val cached = clipboardSnapshot
+        clipboardPeekAvailable = if (useCache && cached != null) {
+            cached.freshChips(System.currentTimeMillis()) != null
+        } else {
+            buildClipboardChips() != null
+        }
     }
     
     /**
@@ -3645,6 +3692,7 @@ class AdaptKeyService : InputMethodService() {
         expensiveSuggestionExecutor.shutdownNow()
         composingPreviewExecutor.shutdownNow()
         contactsExecutor.shutdownNow()
+        clipboardExecutor.shutdownNow()
         onnxProvider?.close()
         onnxProvider = null
         super.onDestroy()
