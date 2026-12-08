@@ -22,7 +22,7 @@ class EditorIpcCounter {
     /** Text/selection writes sent to the editor. */
     var mutations = 0L
 }
-    
+
 /**
  * Transparent pass-through that tallies the service's editor traffic into [counter]. Every call is
  * delegated unchanged; only counters are touched. `getSurroundingText` is not overridden (API 31 type

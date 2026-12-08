@@ -7301,12 +7301,18 @@ class AdaptKeyService : InputMethodService() {
      * not (the long-press-letter path, matching its pre-existing composingTaps gap).
      * 
      * D-159: the absolute document offset of the new composing region's start is now resolved here
-     * unconditionally, via [InputConnection.getExtractedText] - not only when letters follow the caret too
+     * unconditionally, from the same atomic read (see [readEditorSnapshot]) - not only when letters follow the caret too
      * - since [onUpdateSelection]'s ownEdit check depends on it for every composing token, not only a
      * genuine mid-word reclaim (see [composingAnchor]'s own KDoc). When extraction is unavailable (a rare
      * editor quirk) the anchor is simply left unresolved (-1) rather than aborting the reclaim outright;
      * [onUpdateSelection] already treats an unresolved anchor conservatively (never wipes), so this degrades
      * gracefully instead of silently orphaning the surrounding text in the document.
+     * 
+     * Perf: on API 31+ the read is a bounded `getSurroundingText` window (one round-trip, so D-347's
+     * atomicity holds), re-read whole only when the word reaches the window edge. Accepted difference:
+     * [tokenContextBefore] then holds at most the window's text before the word (~256 chars, versus the
+     * whole document before) - more than the 80 chars [captureTokenContext] gives every other token, and
+     * the language classifier only uses the last [LANGUAGE_WINDOW] words; only a tier-3 model sees less.
      * 
      * @param ic the current input connection
      * @param tap the raw tap to record for the reclaimed characters, or null to leave them untracked
@@ -10068,11 +10074,17 @@ class AdaptKeyService : InputMethodService() {
      * [reclaimSurroundingWord]'s own D-347 v2 fix deliberately moved away from, after a real device log
      * showed two independent Binder round-trips observing two different document snapshots on a fast-moving
      * caret in Gemini's own search field (the same field this chip most needed to work correctly in). Now
-     * reuses [reclaimSurroundingWord]'s exact mechanism: one atomic `getExtractedText()` round-trip, sliced
-     * at its own reported selection, fed straight into [WordExtent.reclaim] - the identical ground-truth
+     * reuses [reclaimSurroundingWord]'s mechanism: one atomic round-trip, sliced at its own reported
+     * selection, fed straight into [WordExtent.reclaim] - the identical ground-truth
      * function the real reclaim commits with, not a hand-rolled reimplementation of the same "is there a
      * word touching the caret" truth value that could silently drift out of sync with it. Purely a read,
      * never `setComposingRegion` - safe to call regardless of suppression.
+     * 
+     * Perf: the read is [readEditorSnapshot]'s one-character `getSurroundingText(1, 1)` window (API 31+;
+     * else the whole extract), no offset needed. Even an editor relying on the framework's default
+     * `getSurroundingText` (three local reads) stays atomic: the IME side issues ONE Binder call, which the
+     * editor answers in a single dispatch on its own thread - nothing can move the caret in between, unlike
+     * separate `getTextBefore/AfterCursor` calls from here. Cached per (echo, write serial).
      * 
      * D-421: reported showing briefly, then hiding again, right after tapping into a *second* word (the
      * first tap into a fresh field never auto-reclaimed at all - see [onStartInputView]'s own D-421 note -
@@ -10550,4 +10562,3 @@ class AdaptKeyService : InputMethodService() {
         private const val CONTACT_EMAIL_LIMIT = 2000
     }
 }
-    
