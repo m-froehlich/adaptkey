@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- German search keywords, searched in addition to the English ones (see values/settings_search_keywords.xml). -->
+<resources>
+    <string-array name="settings_search_keywords">
+        <!-- Screens -->
+        <item>screen_calibration|kalibrieren, Genauigkeit, Berührung, Tippen, Versatz, Einrichtung</item>
+        <item>screen_dictionary|Wörter, Wortschatz, Sprache, Wörterbuch, Rechtschreibung</item>
+        <item>screen_correction|Autokorrektur, Rechtschreibung, Vorschläge, Großschreibung, Großbuchstaben</item>
+        <item>screen_keys|Tasten, Gesten, Wischen, Verzögerung, Zeit, lange drücken</item>
+        <item>screen_layout|Layout, Größe, Breite, Höhe, Reihen, Tasten, Aussehen</item>
+        <item>screen_feedback|Ton, Klang, Vibration, vibrieren, Haptik, Klick, Rückmeldung</item>
+        <item>screen_backup_diagnostics|Sicherung, Wiederherstellen, Export, Import, Protokoll, Fehlersuche</item>
+        <item>screen_info|Über, Datenschutz, Lizenz, Version, Hilfe</item>
+
+        <!-- Kalibrierung -->
+        <item>k01_calibration|kalibrieren, Kalibrierung, Genauigkeit, Daumen, Finger, Tippstil, Versatz</item>
+        <item>d474_touch_learning|lernen, anpassen, Berührung, Genauigkeit, Kalibrierung, Trefferzonen</item>
+
+        <!-- Wörterbuch -->
+        <item>d280_language_packs|Sprachen, Sprachpakete, Wörterbücher, herunterladen, installieren, Sprache hinzufügen</item>
+        <item>d398_sustained_language_switch_threshold|Spracherkennung, mehrsprachig, zweisprachig, automatisch wechseln</item>
+        <item>d615_layout_follows_explicit_language_switch|QWERTZ, QWERTY, AZERTY, Tastaturlayout, Sprache</item>
+        <item>c05_blacklist|sperren, blockieren, ignorieren, ausschließen, Sperrliste, Wörter</item>
+        <item>d177_learned_words|Wörterbuch, eigenes Wörterbuch, Benutzerwörterbuch, Wortschatz, entfernen, löschen, Wörter</item>
+        <item>d389_learned_word_expiry_window|ablaufen, vergessen, verlernen, aufräumen, alte Wörter</item>
+        <item>d177_pending_blacklist_expiry_days|vergessen, entfernte Wörter, wieder lernen, Tage</item>
+        <item>d142_credentials|Anmeldung, Login, Benutzername, E-Mail, Konten, automatisch ausfüllen</item>
+        <item>d224_save_credentials|Anmeldung, Login, Benutzername, E-Mail, merken, speichern</item>
+        <item>d191_contacts_suggestions_enabled|Kontakte, Adressbuch, E-Mail, Personen, Berechtigung</item>
+
+        <!-- Korrektur & Vorschläge -->
+        <item>d353_autocorrect_aggressiveness|Autokorrektur, Rechtschreibung, Tippfehler, korrigieren, Korrektur, Stärke</item>
+        <item>d618_verbatim_chip|wörtlich, Original, wie getippt, behalten, Korrektur rückgängig</item>
+        <item>d352_auto_split_mode|Leerzeichen, fehlendes Leerzeichen, trennen, getrennte Wörter</item>
+        <item>d391_auto_merge_aggressiveness|zusammenfügen, verbinden, zusammenführen, Leerzeichen, Wörter</item>
+        <item>d348_double_tap_backspace_undo|rückgängig, zurücknehmen, löschen, Rücktaste, Korrektur</item>
+        <item>c04_highlight_color|Farbe, Hervorhebung, Vorschlagsleiste, Akzentfarbe</item>
+        <item>d556_resort_delay_ms|sortieren, Reihenfolge, Vorschlagsleiste, Verzögerung</item>
+        <item>c03_max_suggestions|Vorschläge, Vorhersagen, Kandidaten, Anzahl</item>
+        <item>d500_auto_capitalisation|Großschreibung, groß schreiben, Großbuchstaben, Substantive, Nomen, Satzanfang</item>
+        <item>c10_comma_line_not_sentence_start|Großschreibung, Komma, Anrede, Grußformel, Brief, E-Mail</item>
+        <item>c07_shift_grace_ms|Umschalttaste, Großbuchstaben, Zeit, Verzögerung</item>
+        <item>c06_model|KI, künstliche Intelligenz, Sprachmodell, Modell, herunterladen, Kontext</item>
+        <item>c06_llm_threshold|KI, künstliche Intelligenz, Sprachmodell, Schwelle</item>
+
+        <!-- Tastenverhalten -->
+        <item>d508_calibration_profile|Profil, Voreinstellung, Geschwindigkeit, langsam, schnell, Tempo</item>
+        <item>d32_longpress_delay_ms|lange drücken, halten, Popup, Verzögerung, Alternativen, Akzente, Umlaute</item>
+        <item>d614_alt_popup_hysteresis_dp|Popup, Akzente, Umlaute, Alternativen, gleiten, Empfindlichkeit</item>
+        <item>double_tap_delay_ms|Doppeltippen, Doppelklick, Zeit, Verzögerung, Umschalttaste</item>
+        <item>d508_backspace_repeat_initial_delay_ms|löschen, Rücktaste, wiederholen, halten, Verzögerung</item>
+        <item>d361_backspace_sticky|löschen, Rücktaste, wiederholen, Eingabetaste, vertippt</item>
+        <item>d401_cursor_control|Cursor, Schreibmarke, bewegen, Pfeil, markieren, Auswahl, Leertaste</item>
+        <item>d19_surface_swipe|wischen, Geste, Seiten, Sonderzeichen, Zahlen</item>
+        <item>g03_swipe_down_dismiss|wischen, Geste, schließen, ausblenden, verbergen</item>
+        <item>d516_glide_typing|Wischtippen, Gestenschreiben, Swype, gleiten, ziehen</item>
+        <item>d508_space_swipe_scale|wischen, Geste, Leertaste, Sprache, Strecke, Empfindlichkeit</item>
+        <item>d508_field_swipe_scale|wischen, Geste, Strecke, Empfindlichkeit, Wort löschen</item>
+
+        <!-- Layout -->
+        <item>c09_number_row|Zahlen, Ziffern, 123, obere Reihe, Zahlenreihe</item>
+        <item>d515_apostrophe_key|Hochkomma, Auslassungszeichen, Anführungszeichen, Satzzeichen</item>
+        <item>d507_combined_key_mode|Emoji, Sonderzeichen, Symbole, Satzzeichen</item>
+        <item>d555_bottom_row_emoji_key|Emoji, Smiley, Emoticon</item>
+        <item>d55_space_below_number_row|Abstand, Lücke, Zahlen, vertippen</item>
+        <item>d55_space_above_space_row|Abstand, Lücke, Eingabetaste, vertippen</item>
+        <item>c01_space_weight|Leertaste, Leerzeichen, Größe, Breite</item>
+        <item>c01_comma_weight|Komma, Größe, Breite, Satzzeichen</item>
+        <item>c01_period_weight|Punkt, Größe, Breite, Satzzeichen</item>
+        <item>c01_backspace_extra|löschen, Rücktaste, Größe, Breite</item>
+        <item>c01_shift_extra|Umschalttaste, Großbuchstaben, Größe, Breite</item>
+        <item>d486_bottom_inset_mode|Höhe, unten, Navigationsleiste, Gestenleiste, Abstand, Rand, Position</item>
+
+        <!-- Tastenrückmeldung -->
+        <item>d05_key_sound|Ton, Klang, Klick, Geräusch, Lautstärke</item>
+        <item>d06_key_haptics|Haptik, vibrieren, Rückmeldung, summen</item>
+        <item>caps_lock_haptics_enabled|Haptik, vibrieren, Feststelltaste, Umschalttaste</item>
+
+        <!-- Sicherung & Diagnose -->
+        <item>d278_backup|Sicherung, Backup, Wiederherstellen, Export, Import, übertragen, speichern, Datei</item>
+        <item>d_diag_enabled|Fehlersuche, Protokoll, Log, Fehler, melden, Diagnose</item>
+        <item>d_diag_log|Fehlersuche, Protokoll, Log, Fehler, melden, teilen</item>
+
+        <!-- Info & Datenschutz -->
+        <item>info_privacy|Datenschutz, Internet, Tracking, Daten, offline, Berechtigungen</item>
+        <item>info_license|Lizenz, GPL, Open Source, freie Software, Urheberrecht</item>
+        <item>info_version|Version, Build, Über, Aktualisierung</item>
+        <item>onboarding_replay|Anleitung, Einführung, Willkommen, Hilfe</item>
+        <item>d89_feature_overview|Funktionen, Hilfe, Über, Überblick, Anleitung</item>
+        <item>d478_ui_language|Sprache, Übersetzung, Oberfläche, App-Sprache</item>
+    </string-array>
+</resources>

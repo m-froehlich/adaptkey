@@ -138,6 +138,16 @@ class SettingsActivity : SettingsScreenActivity(), PreferenceFragmentCompat.OnPr
             const val ARG_SCREEN = "screen"
             const val ARG_PREFERENCE_KEY = "preference_key"
             
+            /** The [LabeledSeekBarPreference]s: key to (labels array, values array); also indexed by the settings search. */
+            internal val LABELED_SLIDERS: Map<String, Pair<Int, Int>> = mapOf(
+                SettingsStore.KEY_AUTOCORRECT_AGGRESSIVENESS to
+                    (R.array.d353_autocorrect_aggressiveness_labels to R.array.d353_autocorrect_aggressiveness_values),
+                SettingsStore.KEY_AUTO_SPLIT_MODE to
+                    (R.array.d352_auto_split_mode_labels to R.array.d352_auto_split_mode_values),
+                SettingsStore.KEY_AUTO_MERGE_AGGRESSIVENESS to
+                    (R.array.d391_auto_merge_aggressiveness_labels to R.array.d391_auto_merge_aggressiveness_values)
+            )
+            
             fun newInstance(screen: SettingsScreen, preferenceKey: String? = null): SettingsFragment =
                 SettingsFragment().apply {
                     arguments = Bundle().apply {
@@ -246,21 +256,9 @@ class SettingsActivity : SettingsScreenActivity(), PreferenceFragmentCompat.OnPr
             // attribute declaration exists for it, unlike ListPreference's built-in android:entries/
             // entryValues) - set here instead, the same place info_version/d89_feature_overview's own
             // programmatic setup lives.
-            setupLabeledSlider(
-                SettingsStore.KEY_AUTOCORRECT_AGGRESSIVENESS,
-                R.array.d353_autocorrect_aggressiveness_labels,
-                R.array.d353_autocorrect_aggressiveness_values
-            )
-            setupLabeledSlider(
-                SettingsStore.KEY_AUTO_SPLIT_MODE,
-                R.array.d352_auto_split_mode_labels,
-                R.array.d352_auto_split_mode_values
-            )
-            setupLabeledSlider(
-                SettingsStore.KEY_AUTO_MERGE_AGGRESSIVENESS,
-                R.array.d391_auto_merge_aggressiveness_labels,
-                R.array.d391_auto_merge_aggressiveness_values
-            )
+            for ((key, arrays) in LABELED_SLIDERS) {
+                setupLabeledSlider(key, arrays.first, arrays.second)
+            }
             
             // Read live from the actual installed package rather than a hand-maintained string resource,
             // which would inevitably drift out of sync with the real versionName in app/build.gradle.kts.
