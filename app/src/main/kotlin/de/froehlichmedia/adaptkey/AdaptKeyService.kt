@@ -886,6 +886,10 @@ class AdaptKeyService : InputMethodService() {
     private var lastPipelineSnapshot: PipelineSnapshot? = null
     private var lastPipelineInput: String? = null
     
+    // The precomputed commit decision for the composing token (see requestCommitPlan / finalizeAndCommit).
+    private val commitPlanExecutor = Executors.newSingleThreadExecutor()
+    private val commitPlanSlot = LatestTaskSlot<CommitPlanKey, CommitPlan>()
+    
     // Learning writes (learn/learnContext/unlearn/reinforcement) run here, in commit order, one
     // transaction each - see DictionaryWriter for the ordering and read-after-write rules.
     private val dictionaryWriter = DictionaryWriter(Executors.newSingleThreadExecutor()) { e ->
@@ -3562,6 +3566,7 @@ class AdaptKeyService : InputMethodService() {
         // Queued learns still complete; only new submissions run inline from here on.
         dictionaryWriter.shutdown()
         suggestExecutor.shutdownNow()
+        commitPlanExecutor.shutdownNow()
         expensiveSuggestionExecutor.shutdownNow()
         composingPreviewExecutor.shutdownNow()
         contactsExecutor.shutdownNow()
@@ -5855,6 +5860,31 @@ class AdaptKeyService : InputMethodService() {
      *         prior edits in the same batch, see its own KDoc for why that mattered
      */
     private fun finalizeAndCommit(ic: InputConnection, delimiter: String, spaceInferred: Char? = null): Int {
+        val startedAt = SystemClock.uptimeMillis()
+        val outerTrace = commitPlanTrace
+        commitPlanTrace = null
+        try {
+            return commitComposingToken(ic, delimiter, spaceInferred)
+        } finally {
+            // One line per word commit that reached the correction chain: main-thread time of the whole
+            // commit vs the background time of the plan it used.
+            commitPlanTrace?.let { trace ->
+                diag("AdaptKeyHaptics") {
+                    "pipeline commit: plan=${trace.status} mainMs=${SystemClock.uptimeMillis() - startedAt} " +
+                        "bgMs=${trace.bgMs} planWaitMs=${trace.waitMs}"
+                }
+            }
+            commitPlanTrace = outerTrace
+        }
+    }
+    
+    /** How the commit plan lookup of the commit in progress went, for its timing line. */
+    private class CommitPlanTrace(val status: LatestTaskSlot.Status, val waitMs: Long, val bgMs: Long)
+    
+    private var commitPlanTrace: CommitPlanTrace? = null
+    
+    /** [finalizeAndCommit]'s body. */
+    private fun commitComposingToken(ic: InputConnection, delimiter: String, spaceInferred: Char?): Int {
         val mergeChar = pendingMergeChar
         pendingMergeChar = null
         
@@ -6005,13 +6035,33 @@ class AdaptKeyService : InputMethodService() {
         // refreshSuggestions()'s own identical call site (see its own D-458 note); this app already has the
         // correct, no-extra-space convention elsewhere (the sentence string built for the tier-3 prompt).
         val dictChoice = selectActiveDictionary("$tokenContextBefore$typed")
+        // The decision reads below must see earlier commits' queued learning writes, as when those ran
+        // synchronously; at typing speed they have long finished.
+        dictionaryWriter.awaitIdle()
+        // The background plan for exactly this key, if it read the same store generation; otherwise (or
+        // past a short wait for one still running) every step below runs synchronously as before.
+        val commitSnapshot = pipelineSnapshot(dictChoice)
+        val planWaitStartedAt = SystemClock.uptimeMillis()
+        val taken = commitPlanSlot.take(commitSnapshot.planKey(typed, revertConfirmed), COMMIT_PLAN_MAX_WAIT_MS) {
+            it.generation == commitSnapshot.storeGeneration()
+        }
+        val plan = taken.value
+        commitPlanSlot.clear()
+        commitPlanTrace = CommitPlanTrace(taken.status, SystemClock.uptimeMillis() - planWaitStartedAt, plan?.totalMs ?: 0L)
         // D-172 (temporary diagnostic): the previous round's diag only showed the OR'd suppressAutocorrect,
         // which conflates two entirely different sources (A-03's foreign-language classification vs D-106
         // stage 2's cross-language protection) and never showed tokenContextBefore itself - needed now that
         // dictChoice.suppressAutocorrect was confirmed true for a context that should be a single word
         // (isForeign()'s own minWords=2 gate re-verified by hand against the current source and should not
         // have fired) - logging the raw context string is the only way to actually see why.
-        val knownElsewhere = knownInOtherLanguage(typed)
+        val knownElsewhere = if (plan != null) {
+            // The verdict cache reinforceFromTier3 reads, written here on the main thread.
+            knownElsewhereVerdictToken = typed
+            knownElsewhereVerdict = plan.knownElsewhere
+            plan.knownElsewhere
+        } else {
+            knownInOtherLanguage(typed)
+        }
         diag("AdaptKeyJitter") {
             "finalizeAndCommit: tokenContextBefore=\"$tokenContextBefore\" dictChoice.suppressAutocorrect=" +
                 "${dictChoice.suppressAutocorrect} knownInOtherLanguage=$knownElsewhere"
@@ -6022,7 +6072,9 @@ class AdaptKeyService : InputMethodService() {
         // threading a new check through each of them separately. D-403/D-359: revertConfirmed folds into
         // the exact same variable for the exact same reason - a confirmed revert-retry is verbatim exactly
         // like the toggle-off case, it just needs one commit's worth of it rather than a standing setting.
-        val suppressAutocorrect = dictChoice.suppressAutocorrect || knownElsewhere || !settings.autocorrectEnabled || revertConfirmed
+        val suppressAutocorrect = CommitPlanner.suppressAutocorrect(
+            dictChoice.suppressAutocorrect, knownElsewhere, settings.autocorrectEnabled, revertConfirmed
+        )
         
         // A-06: merge the token onto a preceding spurious letter-ambiguous space, when linguistically valid.
         // D-234: also gated - a merge silently substitutes different text for what was typed, exactly the
@@ -6110,10 +6162,10 @@ class AdaptKeyService : InputMethodService() {
         // itself a silent substitution the toggle promises to suppress. D-403/D-359: revertConfirmed is a
         // second, narrower such exception, for the same reason - checked explicitly rather than folded into
         // suppressAutocorrect, mirroring how the toggle itself is handled.
-        val diacriticWord = if (!revertConfirmed && activeLanguage == Language.GERMAN && settings.autocorrectEnabled) {
-            providers.getValue(Language.GERMAN).diacriticRestoration(typed, previousWord)
+        val diacriticWord = if (plan != null) {
+            plan.diacriticWord
         } else {
-            null
+            CommitPlanner.diacriticWord(typed, previousWord, activeLanguage, settings.autocorrectEnabled, revertConfirmed, providers)
         }
         val diacriticMs = SystemClock.uptimeMillis() - diacriticStartedAt
         // D-207: a single search now answers both "what's the best correction" and "is it high-confidence
@@ -6123,8 +6175,13 @@ class AdaptKeyService : InputMethodService() {
         // suppressAutocorrect, as the old highConfidenceWord alone was) - split is vetoed by diacriticWord
         // regardless, so computing this at all in that case was already pure waste.
         val bestCorrectionStartedAt = SystemClock.uptimeMillis()
-        val bestCorrection = if (diacriticWord != null || suppressAutocorrect) null else provider.bestCorrectionFor(typed, previousWord)
+        val bestCorrection = if (plan != null) {
+            plan.bestCorrection
+        } else {
+            CommitPlanner.bestCorrection(typed, previousWord, provider, diacriticWord, suppressAutocorrect)
+        }
         val bestCorrectionMs = SystemClock.uptimeMillis() - bestCorrectionStartedAt
+        val bgBestCorrectionMs = plan?.bestCorrectionMs ?: 0L
         // A-03: an unsupported foreign context leaves the token as typed; otherwise the selected language's
         // autocorrect applies (A-01 enforced in provider). D-39: when the ordinary edit-distance autocorrect
         // finds nothing, fall back to raw-coordinate correction - walk the token's actual raw taps (T-02) and
@@ -6167,13 +6224,11 @@ class AdaptKeyService : InputMethodService() {
         // autocorrected != null - any correction bestCorrection() actually returned already cleared that
         // exact threshold internally, so "found at all" and "confidence-cleared" are the same condition here.
         val split = if (
-            diacriticWord != null ||
-            autocorrected != null ||
-            rawCorrected != null ||
-            suppressAutocorrect ||
-            settings.autoSplitMode != AutoSplitMode.AUTOMATIC
+            !CommitPlanner.splitAllowed(diacriticWord, autocorrected, rawCorrected, suppressAutocorrect, settings.autoSplitMode)
         ) {
             null
+        } else if (plan != null && plan.splitComputed) {
+            plan.split
         } else {
             // D-473: the backstop for when no competing correction exists at all to veto against (e.g.
             // "Schwimmtasche" -> "schwimmt"+"Asche", where nothing else in this chain found anything) -
@@ -6184,8 +6239,7 @@ class AdaptKeyService : InputMethodService() {
             // aggressiveness level - SPLIT_AUTO_APPLY_CONFIDENCE (0.90; a split rewrites two words, not
             // one) on top of forSplit's own SPLIT_SILENT_HALF_FREQUENCY floor (300; both halves of this
             // very example sit below it, so it can no longer apply silently at all).
-            tokenRepair.trySplit(typed, spaceAmbiguousIndices(), previousWord)
-                ?.takeIf { it.confidence >= CorrectionConfidence.SPLIT_AUTO_APPLY_CONFIDENCE }
+            CommitPlanner.split(typed, spaceAmbiguousIndices(), previousWord, tokenRepair)
         }
         val splitMs = SystemClock.uptimeMillis() - splitStartedAt
         if (split != null) {
@@ -6193,7 +6247,8 @@ class AdaptKeyService : InputMethodService() {
             // ever reached, so it gets its own timing line here instead.
             diag("AdaptKeyHaptics") {
                 "finalizeAndCommit: timing diacriticMs=$diacriticMs bestCorrectionMs=$bestCorrectionMs " +
-                    "rawCorrectedMs=$rawCorrectedMs splitMs=$splitMs (split found)"
+                    "rawCorrectedMs=$rawCorrectedMs splitMs=$splitMs (split found) " +
+                    "bgBestCorrectionMs=$bgBestCorrectionMs plan=${taken.status}"
             }
             val committedLength = applySplit(ic, split, delimiter, typed)
             armShiftForNextWordUnlessOpener(ic, delimiter)
@@ -6219,7 +6274,7 @@ class AdaptKeyService : InputMethodService() {
         // the non-split path, the one D-217's own handleKey timing log actually pointed at.
         diag("AdaptKeyHaptics") {
             "finalizeAndCommit: timing diacriticMs=$diacriticMs bestCorrectionMs=$bestCorrectionMs " +
-                "splitMs=$splitMs rawCorrectedMs=$rawCorrectedMs"
+                "splitMs=$splitMs rawCorrectedMs=$rawCorrectedMs bgBestCorrectionMs=$bgBestCorrectionMs plan=${taken.status}"
         }
         // D-140: when the D-39 raw-coordinate fallback (not an ordinary dictionary/diacritic correction)
         // produced this correction, capture the single tap it actually changed - before clearComposing()
@@ -6233,7 +6288,9 @@ class AdaptKeyService : InputMethodService() {
         // §9 adaptive learning: capture the tier-3 result and pre-commit knowledge before learnWord mutates it.
         val tier3Result = lastTier3Result
         val contextWord = previousWord
-        val tier1KnewCorrected = provider.isKnownWord(corrected)
+        // The plan's capitalisation inputs hold for its expected word only (not a raw-coordinate one).
+        val planForCorrected = plan?.takeIf { it.expectedCorrected == corrected }
+        val tier1KnewCorrected = planForCorrected?.tier1KnewExpected ?: provider.isKnownWord(corrected)
         // D-403/D-359-followup: a confirmed revert-retry (revertConfirmed) already forces corrected == typed
         // (every substitution mechanism above is gated on suppressAutocorrect/revertConfirmed) - but
         // capitalisation.capitalise() itself was never part of that protection, and §6 rules 3/4 (pure/proper
@@ -6267,7 +6324,11 @@ class AdaptKeyService : InputMethodService() {
                 contextFor(typed),
                 llmForcesUpper,
                 autoCapsEnabled = settings.autoCapitalisation,
-                lowercaseCompetitor = if (settings.autoCapitalisation) provider.competingLowercaseWord(corrected) else null
+                lowercaseCompetitor = when {
+                    !settings.autoCapitalisation -> null
+                    planForCorrected != null && planForCorrected.competitorComputed -> planForCorrected.competitorForExpected
+                    else -> provider.competingLowercaseWord(corrected)
+                }
             )
         }
         // D-139 (temporary diagnostic): the actual permanent write to the field - typed vs. what got
@@ -7822,7 +7883,7 @@ class AdaptKeyService : InputMethodService() {
      * as in the synchronous version, so the bar ends up identical, only a few milliseconds later.
      *
      * A result is dropped when another refresh started meanwhile ([hotSuggestionGate]) or the composing
-     * text changed.
+     * text changed. The commit plan for the token is requested here too, in parallel.
      *
      * @param refreshStartedAt when the dispatching [refreshSuggestions] call started, for the timing line
      */
@@ -7833,6 +7894,7 @@ class AdaptKeyService : InputMethodService() {
         lastPipelineInput = input
         // Background reads see every learning write queued before this key, as the synchronous search did.
         val barrier = dictionaryWriter.barrier()
+        requestCommitPlan(input, snapshot, barrier)
         val dispatchedAt = SystemClock.uptimeMillis()
         val dispatchMs = dispatchedAt - refreshStartedAt
         suggestExecutor.execute {
@@ -7886,6 +7948,26 @@ class AdaptKeyService : InputMethodService() {
         )
     }
     
+    /**
+     * Starts computing the commit decision for [input] on [commitPlanExecutor], unless one for the same
+     * key is already held; a request for a different key cancels the older one. [finalizeAndCommit] uses
+     * it when its own key and the store generation still match.
+     */
+    private fun requestCommitPlan(input: String, snapshot: PipelineSnapshot, barrier: Future<*>?) {
+        if (composingCaseLocked || '_' in input || !snapshot.stores.values.all { it.isThreadSafe }) {
+            return
+        }
+        val key = snapshot.planKey(input, revertConfirmed = false)
+        if (commitPlanSlot.holds(key)) {
+            return
+        }
+        val task = commitPlanSlot.request(key) { isCancelled ->
+            awaitQuietly(barrier)
+            CommitPlanner.plan(snapshot, input, SystemClock::uptimeMillis, isCancelled)
+        }
+        commitPlanExecutor.execute(task)
+    }
+    
     /** Waits for [future] on a background thread; its outcome is irrelevant, only its completion. */
     private fun awaitQuietly(future: Future<*>?) {
         future?.let { runCatching { it.get() } }
@@ -7918,6 +8000,8 @@ class AdaptKeyService : InputMethodService() {
             lastPipelineInput == input && it.previousWord == previous && it.previousPreviousWord == previousPrevious
         } ?: pipelineSnapshot(selectActiveDictionary("$tokenContextBefore$input"))
         val barrier = dictionaryWriter.barrier()
+        // Usually already held from the hot pass; covers a token no hot pass ran for.
+        requestCommitPlan(input, snapshot, barrier)
         expensiveSuggestionExecutor.execute {
             if (seq != expensiveSuggestionSeq.get()) {
                 return@execute
@@ -10445,6 +10529,11 @@ class AdaptKeyService : InputMethodService() {
         // there is real evidence of a pause. Longer than the gap between keystrokes of fluent typing, short
         // enough that the bar/preview still fills at any natural pause. A starting value, easy to retune.
         private const val EXPENSIVE_SUGGESTION_DELAY_MS = 200L
+        
+        // How long a commit waits for its still-running background plan before deciding synchronously.
+        // The plan started at the token's last key, so its remaining time is shorter than a fresh
+        // synchronous run; past this bound the synchronous chain is no worse than before the plan existed.
+        private const val COMMIT_PLAN_MAX_WAIT_MS = 30L
         
         // D-401-followup: the text-window size lineBoundsFor()/adjacentLineStart() request
         // via getTextBeforeCursor()/getTextAfterCursor() to find line-boundary newlines - generous enough
