@@ -1188,8 +1188,9 @@ class AdaptKeyService : InputMethodService() {
         dictionaryStore = english
         provider = providers.getValue(Language.ENGLISH)
         capitalisation = engines.getValue(Language.ENGLISH)
+        // The name-aware store, so a contact name counts as recognised and is never split.
         tokenRepair = TokenRepair(
-            english, LanguageRulesRegistry.rulesFor(Language.ENGLISH), SettingsStore.loadDiacriticFolding(this, Language.ENGLISH),
+            contactNameStores.getValue(Language.ENGLISH), LanguageRulesRegistry.rulesFor(Language.ENGLISH), SettingsStore.loadDiacriticFolding(this, Language.ENGLISH),
             activeLayoutKind()
         )
         newStores.forEach { (language, store) -> seedBundledBlacklist(language, store) }
@@ -1798,7 +1799,9 @@ class AdaptKeyService : InputMethodService() {
         // casing-sensitive rejections through that same exact-match table - a deliberate future round of
         // its own, with BlacklistActivity/backup semantics to carry along; see also the mirrored note at
         // SqliteDictionaryStore.blacklist().
-        if (dictionaryStore.isBundledWord(word)) {
+        // A contact name keeps coming back from the address book after a forget, so it takes the
+        // bundled-word route: the confirmed blacklist entry hides it like any other word.
+        if (dictionaryStore.isBundledWord(word) || contactNameLexicon.index.contains(word)) {
             armBlacklistConfirm(word, BlacklistOrigin.GESTURE_G04, clearsPendingMark = false)
         } else {
             forgetSelfTaughtWord(word)
@@ -8664,8 +8667,8 @@ class AdaptKeyService : InputMethodService() {
         // D-37: an already-*learned* word is reinforced immediately; a genuinely new word is only counted
         // up and promoted once it has been committed learnThresholdFor(word) times (D-202: higher for a
         // suspected unsplit compound), so a one-off typo is not eagerly learned as a real word.
-        val context = previousWord
-        val contextContext = previousPreviousWord
+        val context = learningContext(previousWord)
+        val contextContext = context?.let { learningContext(previousPreviousWord) }
         // D-404 (tier 3, non-LLM path): a word typed capitalised at its first letter, but only mid-sentence
         // (never at sentence start, where every word is capitalised regardless of its real category) is
         // assumed to be a noun - passed as a hint only, never overriding an already-known category (see
@@ -8992,7 +8995,7 @@ class AdaptKeyService : InputMethodService() {
      * @return the outcome, for the caller's own promotion-chip/undo-arming decision
      */
     private fun learnHyphenCompound(compound: String): LearnRecord {
-        if (dictionaryStore.isBlacklisted(compound)) {
+        if (dictionaryStore.isBlacklisted(compound) || compound.split('-').any { isContactOnlyName(it) }) {
             return LearnRecord(compound, null, null, LearnOutcome.SKIPPED)
         }
         if (isPendingBlacklistRecurrence(compound)) {
@@ -9144,11 +9147,11 @@ class AdaptKeyService : InputMethodService() {
         // threshold, so a foreign-dictionary word must be refused here all the more (its callers are the
         // undo-relearn and fusion-fragment paths; the ordinary commit-time learnWord() has already recorded
         // the n-gram context for this word).
-        if (knownInOtherLanguage(word)) {
+        if (knownInOtherLanguage(word) || isContactOnlyName(word)) {
             return false
         }
-        val context = previousWord
-        val contextContext = previousPreviousWord
+        val context = learningContext(previousWord)
+        val contextContext = context?.let { learningContext(previousPreviousWord) }
         // D-404: see learnWord()'s own identical categoryHint reasoning.
         val categoryHint = if (word.first().isUpperCase() && !tokenSentenceStart) PartOfSpeech.NOUN else null
         dictionaryStore.learn(word, context, contextContext, categoryHint = categoryHint)
@@ -9190,13 +9193,17 @@ class AdaptKeyService : InputMethodService() {
             knownInOtherLanguage(signal)
         }
         if (knownElsewhere || isContactOnlyName(signal)) return
-        dictionaryStore.learn(signal, contextWord)
+        dictionaryStore.learn(signal, learningContext(contextWord))
     }
     
-    /** A contact name ([contactNameLexicon]) the active on-disk dictionary does not know - never learned. */
-    private fun isContactOnlyName(word: String): Boolean {
-        return contactNameLexicon.index.contains(word) && !dictionaryStore.isKnownWord(word)
-    }
+    /**
+     * A contact name ([contactNameLexicon]) the active on-disk dictionary does not know. Such a name is
+     * never learned, neither as a word nor as n-gram context ([learningContext]), so the address book
+     * never reaches the learned store or backups.
+     */
+    private fun isContactOnlyName(word: String): Boolean = contactNameLexicon.isNameOnly(word, dictionaryStore)
+
+    private fun learningContext(word: String?): String? = contactNameLexicon.learningContext(word, dictionaryStore)
     
     private fun onSuggestionClicked(item: SuggestionController.DisplayItem) {
         val ic = currentInputConnection ?: return
@@ -9708,7 +9715,7 @@ class AdaptKeyService : InputMethodService() {
         capitalisation = engines.getValue(choice.language)
         dictionaryStore = stores.getValue(choice.language)
         tokenRepair = TokenRepair(
-            dictionaryStore, LanguageRulesRegistry.rulesFor(choice.language), SettingsStore.loadDiacriticFolding(this, choice.language),
+            contactNameStores.getValue(choice.language), LanguageRulesRegistry.rulesFor(choice.language), SettingsStore.loadDiacriticFolding(this, choice.language),
             activeLayoutKind()
         )
         return choice

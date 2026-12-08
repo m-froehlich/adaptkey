@@ -7,7 +7,6 @@ import de.froehlichmedia.adaptkey.suggestion.Umlaut
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNull
-import org.junit.jupiter.api.Assertions.assertSame
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 
@@ -82,6 +81,63 @@ class ContactNameDictionaryStoreTest {
         val direct = base.unigramsByPrefix("sa", 10)
         assertEquals(direct, store.unigramsByPrefix("sa", 10))
         val candidates = base.correctionCandidates("sagn", setOf('s'))
-        assertSame(candidates.size, store.correctionCandidates("sagn", setOf('s')).size)
+        assertEquals(candidates, store.correctionCandidates("sagn", setOf('s')))
+    }
+
+    @Test
+    fun `a name learned or forgotten later is seen live - no duplicate, no loss`() {
+        names("Malte")
+        store.prewarm()
+        base.learn("Malte", null, null)
+        assertEquals(listOf("Malte"), store.unigramsByPrefix("mal", 10).map { it.word })
+        assertEquals(listOf("Malte"), store.correctionCandidates("malre", setOf('m')).filter { it.equals("malte", true) })
+
+        base.forget("Malte")
+        assertEquals(listOf("Malte"), store.unigramsByPrefix("mal", 10).map { it.word })
+        assertEquals(ContactNameDictionaryStore.NAME_FREQUENCY, store.frequencyOf("malte"))
+    }
+
+    @Test
+    fun `a bundled name is not added twice once resolved, even beyond the delegate's limit`() {
+        base.putWord(WordEntry("sabine", 5L))
+        base.putWord(WordEntry("sache", 800L))
+        names("Sabine")
+        store.prewarm()
+
+        assertEquals(listOf("sache"), store.unigramsByPrefix("sa", 1).map { it.word })
+        assertEquals(5L, store.frequencyOf("Sabine"))
+        assertEquals("sabine", store.learnedCasingOf("Sabine"))
+    }
+
+    @Test
+    fun `a contact-only name is never split by token repair`() {
+        base.putWord(WordEntry("rose", 10L))
+        base.putWord(WordEntry("marie", 10L))
+        assertEquals("rose", TokenRepair(base, diacriticFolding = Umlaut).trySplit("rosemarie", emptySet())?.left)
+
+        names("Rosemarie")
+        assertNull(TokenRepair(store, diacriticFolding = Umlaut).trySplit("rosemarie", emptySet()))
+    }
+
+    @Test
+    fun `a blacklisted name is no longer suggested or known`() {
+        names("Sabine")
+        base.blacklist("Sabine", BlacklistCategory.USER, BlacklistOrigin.GESTURE_G04, 0L)
+
+        assertFalse(provider.isKnownWord("sabine"))
+        assertTrue(provider.suggestionsFor("sabi", null).none { it.word == "Sabine" })
+    }
+
+    @Test
+    fun `a contact-only name is never learning context, a dictionary word is`() {
+        base.putWord(WordEntry("Sabine", 47L))
+        names("Malte", "Sabine")
+
+        assertTrue(lexicon.isNameOnly("malte", base))
+        assertFalse(lexicon.isNameOnly("Sabine", base))
+        assertNull(lexicon.learningContext("Malte", base))
+        assertEquals("Sabine", lexicon.learningContext("Sabine", base))
+        assertEquals("kommt", lexicon.learningContext("kommt", base))
+        assertNull(lexicon.learningContext(null, base))
     }
 }

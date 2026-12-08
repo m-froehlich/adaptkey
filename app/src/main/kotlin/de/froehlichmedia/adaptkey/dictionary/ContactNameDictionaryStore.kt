@@ -3,8 +3,6 @@
 
 package de.froehlichmedia.adaptkey.dictionary
 
-import java.util.concurrent.ConcurrentHashMap
-
 /**
  * Read-side decorator that makes address-book names ([ContactNameLexicon]) known words of [delegate]
  * without ever writing them into it: every write goes straight to [delegate], the names live only in
@@ -14,7 +12,9 @@ import java.util.concurrent.ConcurrentHashMap
  *   is offered for its prefix and as a correction candidate, in the contact's own casing.
  * - Every name (known to the delegate or not) reports a [learnedCasingOf], so the provider treats it like
  *   a personally taught word and never overrides it with a more frequent neighbour (D-403 path).
- * - Words the delegate knows keep the delegate's entry, frequency and casing unchanged.
+ * - Words the delegate knows keep the delegate's entry, frequency and casing unchanged; single-word
+ *   lookups ask the delegate live, list lookups dedupe by key.
+ * - A name blacklisted in the delegate stays filtered by the provider's own blacklist checks.
  *
  * With an empty lexicon every call is a plain pass-through.
  */
@@ -23,36 +23,39 @@ class ContactNameDictionaryStore(
     private val lexicon: ContactNameLexicon
 ) : DictionaryStore by delegate {
 
-    // Whether the delegate knows a name's key; names are few and the bundled lexicon does not change
-    // under a store instance, so one lookup per name and index is enough.
-    private val delegateKnows = ConcurrentHashMap<String, Boolean>()
+    /** Lower-cased keys of [index]'s names that the delegate's bundled (read-only) data knows. */
+    private class BundledNames(val index: ContactNameIndex, val keys: Set<String>)
 
+    // Resolved off the main thread by [prewarm]; until then no name counts as bundled and list results
+    // are deduped against the delegate's own entries by key, so the hot path never queries per name.
     @Volatile
-    private var cachedFor: ContactNameIndex? = null
+    private var bundled: BundledNames? = null
 
-    private fun names(): ContactNameIndex {
-        val index = lexicon.index
-        if (cachedFor !== index) {
-            delegateKnows.clear()
-            cachedFor = index
-        }
-        return index
+    private fun names(): ContactNameIndex = lexicon.index
+
+    private fun isBundledName(names: ContactNameIndex, surface: String): Boolean {
+        val resolved = bundled ?: return false
+        return resolved.index === names && surface.lowercase() in resolved.keys
     }
 
-    /** The surface of [word] when it is a contact name the delegate does not know, else null. */
-    private fun extraSurface(names: ContactNameIndex, word: String): String? {
-        val surface = names.surfaceOf(word) ?: return null
-        return if (knownToDelegate(surface)) null else surface
-    }
-
-    private fun knownToDelegate(surface: String): Boolean =
-        delegateKnows.getOrPut(surface.lowercase()) { delegate.isKnownWord(surface) }
-
-    /** Resolves [knownToDelegate] for every current name; call off the main thread after a reload. */
+    /** Resolves which current names the bundled dictionary knows; call off the main thread after a reload. */
     fun prewarm() {
         val names = names()
-        names.byPrefix("", names.size).forEach { knownToDelegate(it) }
+        if (bundled?.index === names) {
+            return
+        }
+        val keys = HashSet<String>()
+        for (surface in names.byPrefix("", names.size)) {
+            if (delegate.isBundledWord(surface)) {
+                keys.add(surface.lowercase())
+            }
+        }
+        bundled = BundledNames(names, keys)
     }
+
+    /** Whether [word] is a contact name the delegate does not know (bundled or learned). */
+    private fun isNameOnly(names: ContactNameIndex, word: String): Boolean =
+        names.contains(word) && !delegate.isKnownWord(word)
 
     private fun nameEntry(surface: String) = WordEntry(surface, NAME_FREQUENCY, PROPER_NOUN_ONLY)
 
@@ -63,17 +66,17 @@ class ContactNameDictionaryStore(
             return base
         }
         val matches = names.byPrefix(prefix.lowercase(), limit)
-        if (matches.isEmpty()) {
-            return base
-        }
-        val merged = ArrayList<WordEntry>(base.size + matches.size)
-        merged.addAll(base)
+        var merged: ArrayList<WordEntry>? = null
         for (surface in matches) {
-            if (!knownToDelegate(surface)) {
-                merged.add(nameEntry(surface))
+            if (isBundledName(names, surface) || base.any { it.word.equals(surface, ignoreCase = true) }) {
+                continue
             }
+            if (merged == null) {
+                merged = ArrayList<WordEntry>(base.size + matches.size).apply { addAll(base) }
+            }
+            merged.add(nameEntry(surface))
         }
-        if (merged.size == base.size) {
+        if (merged == null) {
             return base
         }
         merged.sortByDescending { it.frequency }
@@ -85,7 +88,7 @@ class ContactNameDictionaryStore(
     }
 
     override fun entryOf(word: String): WordEntry? {
-        return delegate.entryOf(word) ?: extraSurface(names(), word)?.let(::nameEntry)
+        return delegate.entryOf(word) ?: names().surfaceOf(word)?.let(::nameEntry)
     }
 
     override fun frequencyOf(word: String): Long {
@@ -93,7 +96,7 @@ class ContactNameDictionaryStore(
         if (frequency > 0L) {
             return frequency
         }
-        return if (extraSurface(names(), word) != null) NAME_FREQUENCY else frequency
+        return if (isNameOnly(names(), word)) NAME_FREQUENCY else frequency
     }
 
     override fun partsOfSpeech(word: String): Set<PartOfSpeech> {
@@ -101,14 +104,14 @@ class ContactNameDictionaryStore(
         if (pos.isNotEmpty()) {
             return pos
         }
-        return if (extraSurface(names(), word) != null) PROPER_NOUN_ONLY else pos
+        return if (isNameOnly(names(), word)) PROPER_NOUN_ONLY else pos
     }
 
     override fun learnedCasingOf(word: String): String? {
         delegate.learnedCasingOf(word)?.let { return it }
         val surface = names().surfaceOf(word) ?: return null
-        // A name the delegate already knows keeps its own casing (bundled casing wins, as before).
-        return if (knownToDelegate(surface)) delegate.bundledCasingOf(word) ?: surface else surface
+        // A name the bundled dictionary knows keeps its bundled casing.
+        return delegate.bundledCasingOf(word) ?: surface
     }
 
     override fun correctionCandidates(token: String): List<String> {
@@ -130,7 +133,7 @@ class ContactNameDictionaryStore(
         }
         // Same length window as the SQLite buckets (one edit either way).
         val extra = names.correctionCandidates(firstChars, token.length - 1, token.length + 1)
-            .filterNot { knownToDelegate(it) }
+            .filterNot { surface -> isBundledName(names, surface) || base.any { it.equals(surface, ignoreCase = true) } }
         return if (extra.isEmpty()) base else base + extra
     }
 
