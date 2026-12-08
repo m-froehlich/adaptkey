@@ -29648,5 +29648,56 @@ swipe-instant-popup feature, the still-hold long-press and the surrounding gestu
 switch, dismissal) all unchanged. The topic closes.
 
 
+## §632 - D-633/D-634/D-635: the question marks find their pages and the math page goes auto-only - ? on the URL slash key's left corner, ? as the special page's first primary alt, and the swipe cycle reduced to letters <-> special characters (implementation round, device acceptance pending)
+
+The user's request (2026-12-07, Reihenfolge-Chip 4 of the eleven-task batch, plan
+`question-mark-and-page-navigation.md`, three parts): the URL keyboard has no way to type a question
+mark (D-633), the special-characters page has none either (D-634), and the math page should leave the
+manual navigation (D-635). The plan is a discussion plan - D-634 concrete and unstrittig, D-633/D-635
+carrying user calls - and the Befund's line numbers were re-located against the code before touching
+anything, all confirmed with the D-632 chip-3 shifts included (the up-swipe rule now at KeyGesture :121,
+the service's OPEN_SYMBOL_LAYER handler at :5088-5094, initialSurfaceFor at :10139; semantics unchanged).
+
+D-634 was built directly (the plan's own no-call-needed part, 7827e418): the special-characters page
+gains its first question mark - the shifted-symbols row's `!` key carries `?` as its primary alt, the
+D-509 right corner showing the `?` itself, the popup the two cells with the key's own `!` pre-selected
+by value (a straight long-press release still types `!`, the slide commits `?`), the neighbouring ( )
+popup-key mechanics; the future D-636 visibility setting will gate the new corner automatically.
+
+The three calls were asked bundled and answered (2026-12-08), two of them deviating from the plan's
+recommendations. D-633: the user places the `?` on the slash key's LEFT corner, the right corner keeping
+the D-98 more-alternatives triangle, the `?` cell hanging off the popup's left ("Passt das?" - yes,
+verified against the mechanics: the popup centres the value-pre-selected `/` over the finger and grows
+rightward, so the leading cell is the one that lands left). URL_SLASH_ALTERNATIVES decouples from
+COMMA_ALTERNATIVES after three rounds of deliberate aliasing (D-144's no-slash rule dropped 2026-10-26,
+D-499's slash cell absorbed, now D-633's leading `?`), and the view's triangle rule fills any FREE right
+corner (was: only when the key had no left corner at all) - no existing key flips, the URL slash key
+being the first left-only key with a popup (665c3edb; the Greek layout rides the shared urlBottomRow
+unchanged). D-635: the user keeps the combined key's long-press deliberately ("kann mal praktisch sein"
+- it is the number layer's one manual route now), retires its up-swipe, and amends the plan's plain
+drop: the special page's `?123` button is REPLACED by `ABC`, the direct return to letters. No setting
+(the plan's recommendation followed). The D-19 cycle is two-part (letters <-> special-characters page,
+exactly the original request's wording), the number layer sits outside the cycle (a backward swipe from
+it follows its own ABC logic - to letters; a forward one continues to the special page),
+GestureAction.OPEN_SYMBOL_LAYER left the enum with its service handler (an up-swipe on the combined key
+resolves to NONE in every of its modes, the §48 exclusion intact - D-507's "its tap is its whole
+function" now covers all of them), and KeyCode.NUMERIC left the enum with its last emitter (f73098c7);
+the reserved-but-inert slot treatment covers the page-2 ABC through the existing LETTERS rule. The
+strings follow (the plan's §4.5 item, no new tip): four string families across all 32 locales
+mechanically adjusted - the D-626 page-swipe tip and the onboarding gestures body lose the numbers
+wording, the D-19 settings summary speaks of the one special-characters page and the page-key
+enumeration loses its `?123` entry, the D-89 f08 feature description describes the single page
+(0ac5571d).
+
+Tests: SymbolLayoutTest +1 (the D-634 corner/alternatives/placement pin, the D-102 row-three plainness
+pin extended past the new `!`; the page-2 bottom-row pins flipped to ABC/LETTERS), PanelNavigationTest
+(the two-part cycle, the outside-of-cycle swipe, the long-press route renamed), KeyGestureTest (the
+swallowed up-swipe pinned twice: NONE, never the settings row), KeyboardLayoutTest +2 (the left-corner
+shape, the decoupled list with its comma tail, the popup armed, not the dual-corner straddle). Full
+suite green on both variants (2,157 each, 0 failures; +2 over the 1.4.31 state). The device checklist
+lives in the plan's §6; the round's concluding bump rides the next commit (rules/version-bump.md: one
+bump, own commit, after green, before the build). Push rides the user's own git push.
+
+
 
 
