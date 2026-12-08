@@ -8,6 +8,7 @@ import de.froehlichmedia.adaptkey.dictionary.AutoMergeAggressiveness
 import de.froehlichmedia.adaptkey.dictionary.AutoSplitMode
 import de.froehlichmedia.adaptkey.dictionary.AutocorrectAggressiveness
 import de.froehlichmedia.adaptkey.dictionary.LearnedWordExpiryWindow
+import de.froehlichmedia.adaptkey.keyboard.ApostropheKeyMode
 import de.froehlichmedia.adaptkey.keyboard.BackspaceRepeat
 import de.froehlichmedia.adaptkey.keyboard.BottomInsetMode
 import de.froehlichmedia.adaptkey.keyboard.CombinedKeyMode
@@ -169,10 +170,9 @@ import de.froehlichmedia.adaptkey.suggestion.SuggestionConfig
  * @property bottomInsetMode D-486: how much room is kept free below the keyboard (default
  *           [BottomInsetMode.DEFAULT], automatic) - a three-position slider, last in the Layout category, for
  *           phones whose reported navigation/gesture insets do not match what is really on screen.
- * @property showApostropheKey D-515: whether the dedicated apostrophe key (D-512 §2.2) also sits right of
- *           `l`/`m` on the NON-English Latin layouts (QWERTZ/AZERTY); default OFF - the English-style
- *           QWERTY arrangement always shows it, a German/AZERTY middle row keeps its canonical length
- *           unless the user opts in.
+ * @property apostropheKeyMode where the dedicated apostrophe key (D-512 §2.2) sits right of `l`/`m`:
+ *           never, on the English-style QWERTY arrangement only (default, D-515's original behaviour), or
+ *           on QWERTZ/AZERTY too.
  * @property showBottomRowEmojiKey D-555: whether the letters page's bottom row carries the dedicated
  *           emoji key right of the combined `!?#` key (default **ON** - the user's revised assessment:
  *           emojis matter, and the row funds the key from the L-02 widening via
@@ -232,7 +232,7 @@ data class AdaptSettings(
     val fieldSwipeScalePercent: Int = DEFAULT_FIELD_SWIPE_SCALE,
     val backspaceRepeatInitialDelayMs: Long = DEFAULT_BACKSPACE_REPEAT_INITIAL_DELAY_MS,
     val bottomInsetMode: BottomInsetMode = BottomInsetMode.DEFAULT,
-    val showApostropheKey: Boolean = false, // D-515: the apostrophe key on non-English layouts (default off)
+    val apostropheKeyMode: ApostropheKeyMode = ApostropheKeyMode.DEFAULT,
     val showBottomRowEmojiKey: Boolean = true, // D-555: the dedicated bottom-row emoji key (default on)
     val altPopupHysteresisDp: Int = DEFAULT_ALT_POPUP_HYSTERESIS_DP, // D-614: the alt-popup smear hysteresis
     val layoutFollowsExplicitLanguageSwitch: Boolean = true // D-615: explicit switches take their layout along
