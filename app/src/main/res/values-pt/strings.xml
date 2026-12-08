@@ -434,5 +434,14 @@
     <string name="d626_tip_gesture_language_swipe">✨ Deslizar na barra de espaço muda o idioma - sem menus.</string>
     <string name="d626_tip_gesture_dismiss">✨ Deslizar para baixo esconde o teclado - um gesto e pronto.</string>
     <string name="d632_tip_alt_swipe_chip">✨ Um deslize rápido em . ou , abre os símbolos na hora - deslize até um e solte para escrevê-lo.</string>
+    <string name="settings_screen_backup_diagnostics_title">Backup e diagnóstico</string>
+    <string name="settings_screen_calibration_summary">Calibração do estilo de digitação, aprendizagem do toque</string>
+    <string name="settings_screen_dictionary_summary">Pacotes de idioma, troca de idioma, lista negra, palavras aprendidas, nomes de usuário salvos, contatos</string>
+    <string name="settings_screen_correction_summary">Correção automática, separação e junção de palavras, sugestões, maiúsculas, mini-LLM</string>
+    <string name="settings_screen_keys_summary">Ritmo de digitação, tempos de toque longo e toque duplo, backspace, gestos de deslizar, digitação deslizante</string>
+    <string name="settings_screen_layout_summary">Linha de números, teclas extras, espaçamento, larguras das teclas, espaço abaixo do teclado</string>
+    <string name="settings_screen_feedback_summary">Som das teclas e vibração</string>
+    <string name="settings_screen_backup_diagnostics_summary">Exportar e importar configurações, registro de diagnóstico</string>
+    <string name="settings_screen_info_summary">Privacidade, licença, versão, introdução, visão geral dos recursos</string>
 </resources>
 

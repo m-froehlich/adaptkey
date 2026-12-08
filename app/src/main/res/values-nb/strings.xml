@@ -434,5 +434,14 @@
     <string name="d626_tip_gesture_language_swipe">✨ Å sveipe på mellomromstasten bytter språk - uten meny.</string>
     <string name="d626_tip_gesture_dismiss">✨ Å sveipe nedover skjuler tastaturet - ett sveip, ferdig.</string>
     <string name="d632_tip_alt_swipe_chip">✨ Et raskt sveip på . eller , åpner symbolene med en gang - sveip til et tegn og slipp for å skrive det.</string>
+    <string name="settings_screen_backup_diagnostics_title">Sikkerhetskopi og diagnostikk</string>
+    <string name="settings_screen_calibration_summary">Kalibrering av skrivestil, berøringslæring</string>
+    <string name="settings_screen_dictionary_summary">Språkpakker, språkbytte, svarteliste, lærte ord, lagrede brukernavn, kontakter</string>
+    <string name="settings_screen_correction_summary">Autokorrektur, oppdeling og sammenslåing av ord, forslag, store bokstaver, mini-LLM</string>
+    <string name="settings_screen_keys_summary">Skrivetempo, tider for langt trykk og dobbelttrykk, slettetast, sveipebevegelser, sveipeskriving</string>
+    <string name="settings_screen_layout_summary">Tallrad, ekstra taster, avstander, tastebredder, plass under tastaturet</string>
+    <string name="settings_screen_feedback_summary">Tastelyd og vibrasjon</string>
+    <string name="settings_screen_backup_diagnostics_summary">Eksport og import av innstillinger, diagnoselogg</string>
+    <string name="settings_screen_info_summary">Personvern, lisens, versjon, introduksjon, funksjonsoversikt</string>
 </resources>
 

@@ -434,5 +434,14 @@
     <string name="d626_tip_gesture_language_swipe">✨ Att svepa på mellanslagstangenten byter språk - utan meny.</string>
     <string name="d626_tip_gesture_dismiss">✨ Att svepa nedåt döljer tangentbordet - ett svep, klart.</string>
     <string name="d632_tip_alt_swipe_chip">✨ Ett snabbt svep på . eller , öppnar symbolerna direkt - svep till ett tecken och släpp för att skriva det.</string>
+    <string name="settings_screen_backup_diagnostics_title">Säkerhetskopia och diagnostik</string>
+    <string name="settings_screen_calibration_summary">Kalibrering av skrivstil, beröringsinlärning</string>
+    <string name="settings_screen_dictionary_summary">Språkpaket, språkbyte, svartlista, inlärda ord, sparade användarnamn, kontakter</string>
+    <string name="settings_screen_correction_summary">Autokorrigering, delning och sammanslagning av ord, förslag, versaler, mini-LLM</string>
+    <string name="settings_screen_keys_summary">Skrivtempo, tider för långt tryck och dubbeltryck, backsteg, svepgester, svepskrivning</string>
+    <string name="settings_screen_layout_summary">Sifferrad, extra tangenter, avstånd, tangentbredder, utrymme under tangentbordet</string>
+    <string name="settings_screen_feedback_summary">Tangentljud och vibration</string>
+    <string name="settings_screen_backup_diagnostics_summary">Export och import av inställningar, diagnoslogg</string>
+    <string name="settings_screen_info_summary">Integritet, licens, version, introduktion, funktionsöversikt</string>
 </resources>
 

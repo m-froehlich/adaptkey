@@ -434,5 +434,14 @@
     <string name="d626_tip_gesture_language_swipe">✨ Probeldsuring tilni almashtiradi - menusiz.</string>
     <string name="d626_tip_gesture_dismiss">✨ Pastga surish klaviaturani yashiradi - bir surish, tayyor.</string>
     <string name="d632_tip_alt_swipe_chip">✨ . yoki , tugmasida tez surish belgilarni zudlik bilan ochadi - bir belgiga surib qo‘yib yuboring, yoziladi.</string>
+    <string name="settings_screen_backup_diagnostics_title">Zaxira nusxa va diagnostika</string>
+    <string name="settings_screen_calibration_summary">Yozish uslubini kalibrlash, teginishni o‘rganish</string>
+    <string name="settings_screen_dictionary_summary">Til paketlari, tilni almashtirish, qora ro‘yxat, o‘rganilgan so‘zlar, saqlangan foydalanuvchi nomlari, kontaktlar</string>
+    <string name="settings_screen_correction_summary">Avtotuzatish, so‘zlarni ajratish va birlashtirish, takliflar, bosh harflar, mini-LLM</string>
+    <string name="settings_screen_keys_summary">Yozish sur’ati, uzoq bosish va ikki marta teginish vaqtlari, o‘chirish tugmasi, surish imo-ishoralari, surib yozish</string>
+    <string name="settings_screen_layout_summary">Raqamlar qatori, qo‘shimcha tugmalar, oraliqlar, tugma kengliklari, klaviatura ostidagi joy</string>
+    <string name="settings_screen_feedback_summary">Tugma ovozi va tebranish</string>
+    <string name="settings_screen_backup_diagnostics_summary">Sozlamalarni eksport va import qilish, diagnostika jurnali</string>
+    <string name="settings_screen_info_summary">Maxfiylik, litsenziya, versiya, tanishuv, funksiyalar sharhi</string>
 </resources>
 

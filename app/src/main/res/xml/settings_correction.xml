@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Correction & suggestions sub-screen; registered in SettingsScreens. -->
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <de.froehlichmedia.adaptkey.settings.LabeledSeekBarPreference
+        android:key="d353_autocorrect_aggressiveness"
+        android:title="@string/d353_autocorrect_aggressiveness_title"
+        android:summary="@string/d353_autocorrect_aggressiveness_summary"
+        android:defaultValue="medium" />
+
+    <!-- D-618: the S-06 verbatim "keep as typed" chip, surfaced whenever an autocorrect is
+         pending (default on). Off hides only the verbatim chip - the pending-replacement
+         preview stays pinned and tappable, so the bar still previews what the next delimiter
+         would silently apply; what goes is the keep-as-typed escape hatch (and the chip's own
+         learn-on-tap channel). The switch's own label is the feature's documentation. -->
+    <SwitchPreferenceCompat
+        android:key="d618_verbatim_chip"
+        android:title="@string/d618_verbatim_chip_title"
+        android:summary="@string/d618_verbatim_chip_summary"
+        android:defaultValue="true" />
+
+    <de.froehlichmedia.adaptkey.settings.LabeledSeekBarPreference
+        android:key="d352_auto_split_mode"
+        android:title="@string/d352_auto_split_mode_title"
+        android:summary="@string/d352_auto_split_mode_summary"
+        android:defaultValue="automatic" />
+
+    <de.froehlichmedia.adaptkey.settings.LabeledSeekBarPreference
+        android:key="d391_auto_merge_aggressiveness"
+        android:title="@string/d391_auto_merge_aggressiveness_title"
+        android:summary="@string/d391_auto_merge_aggressiveness_summary"
+        android:defaultValue="off" />
+
+    <SwitchPreferenceCompat
+        android:key="d348_double_tap_backspace_undo"
+        android:title="@string/d348_double_tap_backspace_undo_title"
+        android:summary="@string/d348_double_tap_backspace_undo_summary"
+        android:defaultValue="true" />
+
+    <ListPreference
+        android:key="c04_highlight_color"
+        android:title="@string/c04_color_title"
+        android:entries="@array/c04_color_labels"
+        android:entryValues="@array/c04_color_values"
+        android:defaultValue="#FF43A047" />
+
+    <SeekBarPreference
+        android:key="d556_resort_delay_ms"
+        android:title="@string/c02_title"
+        android:summary="@string/c02_summary"
+        android:defaultValue="0"
+        android:max="600"
+        app:min="0"
+        app:seekBarIncrement="50"
+        app:showSeekBarValue="true" />
+
+    <SeekBarPreference
+        android:key="c03_max_suggestions"
+        android:title="@string/c03_title"
+        android:summary="@string/c03_summary"
+        android:defaultValue="8"
+        android:max="10"
+        app:min="3"
+        app:seekBarIncrement="1"
+        app:showSeekBarValue="true" />
+
+    <SwitchPreferenceCompat
+        android:key="d500_auto_capitalisation"
+        android:title="@string/d500_auto_capitalisation_title"
+        android:summary="@string/d500_auto_capitalisation_summary"
+        android:defaultValue="true" />
+
+    <SwitchPreferenceCompat
+        android:key="c10_comma_line_not_sentence_start"
+        android:title="@string/c10_title"
+        android:summary="@string/c10_summary"
+        android:defaultValue="true" />
+
+    <SeekBarPreference
+        android:key="c07_shift_grace_ms"
+        android:title="@string/c07_title"
+        android:summary="@string/c07_summary"
+        android:defaultValue="300"
+        android:max="500"
+        app:min="0"
+        app:seekBarIncrement="50"
+        app:showSeekBarValue="true" />
+
+    <de.froehlichmedia.adaptkey.settings.Tier3ModelPreference
+        android:key="c06_model"
+        android:title="@string/c06_model_pref_title"
+        android:summary="@string/c06_model_pref_summary" />
+
+    <ListPreference
+        android:key="c06_llm_threshold"
+        android:title="@string/c06_title"
+        android:summary="@string/c06_summary"
+        android:entries="@array/c06_threshold_labels"
+        android:entryValues="@array/c06_threshold_values"
+        android:defaultValue="medium" />
+
+
+</PreferenceScreen>

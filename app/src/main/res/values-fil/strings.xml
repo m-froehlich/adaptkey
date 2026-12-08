@@ -434,5 +434,14 @@
     <string name="d626_tip_gesture_language_swipe">✨ Ang pag-swipe sa space bar ay nagpapalit ng wika - walang menu.</string>
     <string name="d626_tip_gesture_dismiss">✨ Ang pag-swipe pababa ay nagtatago ng keyboard - isang swipe, tapos.</string>
     <string name="d632_tip_alt_swipe_chip">✨ Mabilis na swipe sa tuldok o kuwit - bubuksan agad ang mga simbolo nito; dumako sa isang simbolo at bitawan para ma-type.</string>
+    <string name="settings_screen_backup_diagnostics_title">Backup at diagnostics</string>
+    <string name="settings_screen_calibration_summary">Pag-calibrate ng istilo ng pag-type, pag-aaral ng pindot</string>
+    <string name="settings_screen_dictionary_summary">Mga language pack, pagpapalit ng wika, blacklist, mga natutunang salita, mga naka-save na username, mga contact</string>
+    <string name="settings_screen_correction_summary">Autocorrect, paghihiwalay at pagsasama ng salita, mga mungkahi, malalaking titik, mini-LLM</string>
+    <string name="settings_screen_keys_summary">Bilis ng pag-type, oras ng matagal na pindot at double-tap, backspace, mga swipe gesture, glide typing</string>
+    <string name="settings_screen_layout_summary">Hanay ng numero, mga dagdag na key, pagitan, lapad ng key, espasyo sa ilalim ng keyboard</string>
+    <string name="settings_screen_feedback_summary">Tunog ng key at vibration</string>
+    <string name="settings_screen_backup_diagnostics_summary">Pag-export at pag-import ng settings, diagnostic log</string>
+    <string name="settings_screen_info_summary">Privacy, lisensya, bersyon, pagpapakilala, buod ng mga feature</string>
 </resources>
 

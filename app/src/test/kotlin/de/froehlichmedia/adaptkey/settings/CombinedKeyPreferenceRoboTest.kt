@@ -30,7 +30,9 @@ import org.robolectric.annotation.Config
 class CombinedKeyPreferenceRoboTest {
     
     private fun preference(): ListPreference {
-        val activity = Robolectric.buildActivity(SettingsActivity::class.java).setup().get()
+        val intent = SettingsActivity.intentFor(RuntimeEnvironment.getApplication(), SettingsScreens.LAYOUT)
+        val activity = Robolectric.buildActivity(SettingsActivity::class.java, intent).setup().get()
+        activity.supportFragmentManager.executePendingTransactions()
         val fragment = activity.supportFragmentManager.findFragmentById(R.id.settings_container) as PreferenceFragmentCompat
         val preference = fragment.findPreference<ListPreference>(SettingsStore.KEY_COMBINED_KEY_MODE)
         assertNotNull("the setting must be a ListPreference", preference)

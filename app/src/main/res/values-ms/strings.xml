@@ -434,5 +434,14 @@
     <string name="d626_tip_gesture_language_swipe">✨ Meleret di bar ruang menukar bahasa - tanpa menu.</string>
     <string name="d626_tip_gesture_dismiss">✨ Meleret ke bawah menyembunyikan papan kekunci - satu leretan, siap.</string>
     <string name="d632_tip_alt_swipe_chip">✨ Leret pantas di . atau , terus membuka simbolnya - leret ke satu simbol dan lepaskan untuk menaipnya.</string>
+    <string name="settings_screen_backup_diagnostics_title">Sandaran &amp; diagnostik</string>
+    <string name="settings_screen_calibration_summary">Penentukuran gaya menaip, pembelajaran sentuhan</string>
+    <string name="settings_screen_dictionary_summary">Pek bahasa, pertukaran bahasa, senarai hitam, perkataan yang dipelajari, nama pengguna yang disimpan, kenalan</string>
+    <string name="settings_screen_correction_summary">Autopembetulan, pemisahan dan penggabungan perkataan, cadangan, huruf besar, mini-LLM</string>
+    <string name="settings_screen_keys_summary">Tempo input, masa tekan lama dan ketik dua kali, backspace, gerak isyarat leret, menaip leret</string>
+    <string name="settings_screen_layout_summary">Baris nombor, kekunci tambahan, jarak, lebar kekunci, ruang di bawah papan kekunci</string>
+    <string name="settings_screen_feedback_summary">Bunyi kekunci dan getaran</string>
+    <string name="settings_screen_backup_diagnostics_summary">Eksport dan import tetapan, log diagnostik</string>
+    <string name="settings_screen_info_summary">Privasi, lesen, versi, pengenalan, gambaran keseluruhan ciri</string>
 </resources>
 

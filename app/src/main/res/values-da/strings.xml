@@ -434,5 +434,14 @@
     <string name="d626_tip_gesture_language_swipe">✨ At stryge på mellemrumstasten skifter sprog - uden menu.</string>
     <string name="d626_tip_gesture_dismiss">✨ At stryge nedad skjuler tastaturet - ét strøg, færdig.</string>
     <string name="d632_tip_alt_swipe_chip">✨ Et hurtigt strøg på . eller , åbner symbolerne med det samme - stryg til et tegn og slip for at skrive det.</string>
+    <string name="settings_screen_backup_diagnostics_title">Sikkerhedskopi og diagnostik</string>
+    <string name="settings_screen_calibration_summary">Kalibrering af skrivestil, berøringslæring</string>
+    <string name="settings_screen_dictionary_summary">Sprogpakker, sprogskift, blokeringsliste, lærte ord, gemte brugernavne, kontakter</string>
+    <string name="settings_screen_correction_summary">Autokorrektur, opdeling og sammenføjning af ord, forslag, store bogstaver, mini-LLM</string>
+    <string name="settings_screen_keys_summary">Skrivetempo, tider for langt tryk og dobbelttryk, slettetast, strygebevægelser, glidende skrivning</string>
+    <string name="settings_screen_layout_summary">Talrække, ekstra taster, afstande, tastebredder, plads under tastaturet</string>
+    <string name="settings_screen_feedback_summary">Tastelyd og vibration</string>
+    <string name="settings_screen_backup_diagnostics_summary">Eksport og import af indstillinger, diagnoselog</string>
+    <string name="settings_screen_info_summary">Privatliv, licens, version, introduktion, funktionsoversigt</string>
 </resources>
 

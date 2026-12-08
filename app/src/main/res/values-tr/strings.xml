@@ -434,5 +434,14 @@
     <string name="d626_tip_gesture_language_swipe">✨ Boşluk tuşunda kaydırmak dili değiştirir - menü gerekmez.</string>
     <string name="d626_tip_gesture_dismiss">✨ Aşağı kaydırmak klavyeyi gizler - tek kaydırma, tamam.</string>
     <string name="d632_tip_alt_swipe_chip">✨ . veya , tuşunda hızlı bir kaydırma simgeleri anında açar - bir simgeye kaydırın ve yazması için bırakın.</string>
+    <string name="settings_screen_backup_diagnostics_title">Yedekleme ve tanılama</string>
+    <string name="settings_screen_calibration_summary">Yazma stili kalibrasyonu, dokunma öğrenimi</string>
+    <string name="settings_screen_dictionary_summary">Dil paketleri, dil değiştirme, kara liste, öğrenilen kelimeler, kayıtlı kullanıcı adları, kişiler</string>
+    <string name="settings_screen_correction_summary">Otomatik düzeltme, kelime ayırma ve birleştirme, öneriler, büyük harf, mini-LLM</string>
+    <string name="settings_screen_keys_summary">Yazma temposu, uzun basma ve çift dokunma süreleri, geri silme, kaydırma hareketleri, kaydırarak yazma</string>
+    <string name="settings_screen_layout_summary">Rakam satırı, ek tuşlar, boşluklar, tuş genişlikleri, klavyenin altındaki alan</string>
+    <string name="settings_screen_feedback_summary">Tuş sesi ve titreşim</string>
+    <string name="settings_screen_backup_diagnostics_summary">Ayarları dışa ve içe aktarma, tanılama günlüğü</string>
+    <string name="settings_screen_info_summary">Gizlilik, lisans, sürüm, tanıtım, özelliklere genel bakış</string>
 </resources>
 

@@ -434,5 +434,14 @@
     <string name="d626_tip_gesture_language_swipe">✨ Veegen op de spatiebalk wisselt de taal - zonder menu.</string>
     <string name="d626_tip_gesture_dismiss">✨ Naar beneden veegen verbergt het toetsenbord - één swipe, klaar.</string>
     <string name="d632_tip_alt_swipe_chip">✨ Een korte veeg op . of , opent de symbolen meteen - veeg naar een teken en laat los om het te typen.</string>
+    <string name="settings_screen_backup_diagnostics_title">Back-up &amp; diagnose</string>
+    <string name="settings_screen_calibration_summary">Kalibratie van typestijl, aanraakleren</string>
+    <string name="settings_screen_dictionary_summary">Taalpakketten, taalwissel, zwarte lijst, geleerde woorden, opgeslagen gebruikersnamen, contacten</string>
+    <string name="settings_screen_correction_summary">Autocorrectie, woorden splitsen en samenvoegen, suggesties, hoofdletters, mini-LLM</string>
+    <string name="settings_screen_keys_summary">Typetempo, tijden voor lang indrukken en dubbeltikken, backspace, veegbewegingen, glijdend typen</string>
+    <string name="settings_screen_layout_summary">Cijferrij, extra toetsen, tussenruimte, toetsbreedtes, ruimte onder het toetsenbord</string>
+    <string name="settings_screen_feedback_summary">Toetsgeluid en trillen</string>
+    <string name="settings_screen_backup_diagnostics_summary">Instellingen exporteren en importeren, diagnoselogboek</string>
+    <string name="settings_screen_info_summary">Privacy, licentie, versie, introductie, functieoverzicht</string>
 </resources>
 

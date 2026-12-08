@@ -434,5 +434,14 @@
     <string name="d626_tip_gesture_language_swipe">✨ Prevlačenje po razmaku mijenja jezik - bez izbornika.</string>
     <string name="d626_tip_gesture_dismiss">✨ Prevlačenje dolje skriva tipkovnicu - jedan potez, gotovo.</string>
     <string name="d632_tip_alt_swipe_chip">✨ Brzo prevlačenje po . ili , odmah otvara simbole - prevucite do znaka i pustite, upisat će se.</string>
+    <string name="settings_screen_backup_diagnostics_title">Sigurnosna kopija i dijagnostika</string>
+    <string name="settings_screen_calibration_summary">Kalibracija stila tipkanja, učenje dodira</string>
+    <string name="settings_screen_dictionary_summary">Jezični paketi, promjena jezika, crna lista, naučene riječi, spremljena korisnička imena, kontakti</string>
+    <string name="settings_screen_correction_summary">Automatsko ispravljanje, razdvajanje i spajanje riječi, prijedlozi, velika slova, mini-LLM</string>
+    <string name="settings_screen_keys_summary">Tempo unosa, vrijeme dugog pritiska i dvostrukog dodira, brisanje, pokreti povlačenja, klizno tipkanje</string>
+    <string name="settings_screen_layout_summary">Red brojeva, dodatne tipke, razmaci, širine tipki, prostor ispod tipkovnice</string>
+    <string name="settings_screen_feedback_summary">Zvuk tipki i vibracija</string>
+    <string name="settings_screen_backup_diagnostics_summary">Izvoz i uvoz postavki, dijagnostički zapisnik</string>
+    <string name="settings_screen_info_summary">Privatnost, licenca, verzija, uvod, pregled značajki</string>
 </resources>
 
