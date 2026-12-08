@@ -29704,7 +29704,18 @@ Und es kostet Zeit, wenn man an das Fragezeichen ran will."). The key takes the 
 hint shape of its row neighbours (the `/` key's `\`, the `-` key's `_`): the `?` stays the right corner,
 a long-press commits the `?` directly - no popup, no selection wait. Correction commit f69dfb9c (the
 D-634 pin flipped to the empty-alternatives single-hint shape); full suite green on both variants
-(2,157 per variant, 0 failures, unchanged count). The plan's §3 carries the supersession note.
+(2,157 per variant, 0 failures, unchanged count). The plan's §3 carries the supersession note. The
+follow-up bump 1.4.32 -> 1.4.33 (668 -> 669) carried the correction together with the merged GitHub PRs
+#23 (settings hierarchy) and #32 (settings search) plus the 2 GB test-worker heap bump their Robolectric
+classes needed (the first merged-state suite run OOMed the default heap mid-suite), full suite green on
+the bumped state (2,196 per variant, 0 failures, +39 over the pre-merge count).
+
+Device confirmation (2026-12-08, the user's cycle on 1.4.33/669): "Alles perfekt. Bitte schließe den
+Punkt ab." - the round's §6 checklist confirmed on the follow-up build (the URL `?` on the slash key's
+left corner, the special page's `!` committing the `?` directly on a long-press, the page's `ABC` return,
+the auto-opened math page with its `ABC` exit, the two-part swipe, the kept `!?#` long-press route, the
+swallowed up-swipe), together with the settings-hierarchy/search changes from the merged PRs. The round
+closes on that basis and plan `question-mark-and-page-navigation.md` moves to done/.
 
 
 

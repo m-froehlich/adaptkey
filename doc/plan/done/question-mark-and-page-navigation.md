@@ -1,13 +1,18 @@
 # AdaptKey — Plan: Fragezeichen (URL- und Sonderzeichenseite) + Math-Seite nur noch automatisch
 
-**Status: IMPLEMENTIERT — Geraeteabnahme ausstehend (2026-12-08, §632; Bump 1.4.31 -> 1.4.32/668). Der Plan
-BLEIBT bis zur Bestätigung in doc/plan/ (chip-casing/backspace/period-comma-Präzedenz) und wandert danach
-per git mv nach done/ (ABGESCHLOSSEN-Header). Die drei Calls sind beantwortet - §2 Call 1: ? als LINKE
-Ecke der /-Taste mit Popup-Zelle ? ganz vorne (Nutzer, Abweichung von der Empfehlung; das rechte Ecksymbol
-bleibt das D-98-Dreieck - die View-Regel füllt jetzt jede freie rechte Ecke); §4 Call 2: Long-Press auf
-!?# BLEIBT als der eine manuelle Weg auf die Math-Seite (Abweichung von der Empfehlung), Wisch nach oben
-gestrichen, und der ?123-Button wird durch ABC ersetzt statt entfällt (direkter Rückweg, Abweichung vom
-Plan-Text); §4 Call 3: kein Setting (Empfehlung gefolgt). Läuft nach `period-comma-alt-swipe.md` und
+**Status: ABGESCHLOSSEN — Umsetzung + Geräteabnahme abgeschlossen (2026-12-08): die Runde 1.4.32/668 vom
+Nutzer geprüft — „Fast perfekt" mit einer Korrektur (das `!` selbst raus aus seinem Alt-Popup, §3-
+Nachbesserung f69dfb9c), und der Nachfolge-Build 1.4.33/669 — mit der Korrektur sowie den gemergten
+GitHub-PRs #23/#32 samt Test-Heap-Bump — bestätigt: „Alles perfekt. Bitte schließe den Punkt ab."
+Reihenfolge-Chip 4 von 11 des Batch vom 2026-12-07. Umsetzung in drei Code-Commits (7827e418 D-634,
+f73098c7 D-635 + 0ac5571d Strings, 665c3edb D-633) + Docs + Abschluss-Bump 1.4.31 -> 1.4.32 (667 -> 668)
+und Follow-up-Bump 1.4.32 -> 1.4.33 (668 -> 669). Die drei Calls sind beantwortet - §2 Call 1: ? als
+LINKE Ecke der /-Taste mit Popup-Zelle ? ganz vorne (Nutzer, Abweichung von der Empfehlung; das rechte
+Ecksymbol bleibt das D-98-Dreieck - die View-Regel füllt jetzt jede freie rechte Ecke); §4 Call 2:
+Long-Press auf !?# BLEIBT als der eine manuelle Weg auf die Math-Seite (Abweichung von der Empfehlung),
+Wisch nach oben gestrichen, und der ?123-Button wird durch ABC ersetzt statt entfällt (direkter Rückweg,
+Abweichung vom Plan-Text); §4 Call 3: kein Setting (Empfehlung gefolgt). Die Umsetzungs-Entscheidungen
+stehen in §2/§4, die Geräte-Checkliste in §6. Läuft nach `period-comma-alt-swipe.md` und
 `alt-hints-visibility.md`-Verwandtschaft ist informativ (neue Ecksymbole respektieren das D-636-Setting
 automatisch).**
 
