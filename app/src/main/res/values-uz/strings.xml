@@ -434,5 +434,9 @@
     <string name="d626_tip_gesture_language_swipe">✨ Probeldsuring tilni almashtiradi - menusiz.</string>
     <string name="d626_tip_gesture_dismiss">✨ Pastga surish klaviaturani yashiradi - bir surish, tayyor.</string>
     <string name="d632_tip_alt_swipe_chip">✨ . yoki , tugmasida tez surish belgilarni zudlik bilan ochadi - bir belgiga surib qo‘yib yuboring, yoziladi.</string>
+    <string name="keyboard_setup_enable_title">AdaptKey’ni yoqish</string>
+    <string name="keyboard_setup_enable_summary">AdaptKey’ni tizimning klaviatura sozlamalarida yoqing</string>
+    <string name="keyboard_setup_switch_title">AdaptKey’ga o‘tish</string>
+    <string name="keyboard_setup_switch_summary">AdaptKey’ni klaviaturangiz sifatida tanlang</string>
 </resources>
 

@@ -536,5 +536,9 @@
     <string name="d89_f39_title">Glide typing</string>
     <string name="d89_f39_desc">Optional: draw a word in one continuous stroke across the letters, and the best match is typed for you - with dictionary, diacritic folding and personal context. Off by default.</string>
     <string name="d89_footer_note">Note: since the alternative key-assignment reform, the letters page makes practically all relevant characters directly available - dual-corner keys, the digits row with its own symbols, and the long-press popups included - so everyday typing never needs a trip to the special-character pages.</string>
+    <string name="keyboard_setup_enable_title">Enable AdaptKey</string>
+    <string name="keyboard_setup_enable_summary">Turn on AdaptKey in the system keyboard settings</string>
+    <string name="keyboard_setup_switch_title">Switch to AdaptKey</string>
+    <string name="keyboard_setup_switch_summary">Choose AdaptKey as your keyboard</string>
 </resources>
 

@@ -434,5 +434,9 @@
     <string name="d626_tip_gesture_language_swipe">✨ Pyyhkäisy välilyönnillä vaihtaa kieltä - ilman valikkoa.</string>
     <string name="d626_tip_gesture_dismiss">✨ Pyyhkäisy alaspäin piilottaa näppäimistön - yksi pyyhkäisy, valmista.</string>
     <string name="d632_tip_alt_swipe_chip">✨ Nopea pyyhkäisy pisteessä tai pilkussa avaa symbolit heti - pyyhkäise merkille ja päästä irti, niin se kirjoittuu.</string>
+    <string name="keyboard_setup_enable_title">Ota AdaptKey käyttöön</string>
+    <string name="keyboard_setup_enable_summary">Ota AdaptKey käyttöön järjestelmän näppäimistöasetuksissa</string>
+    <string name="keyboard_setup_switch_title">Vaihda AdaptKeyhin</string>
+    <string name="keyboard_setup_switch_summary">Valitse AdaptKey näppäimistöksesi</string>
 </resources>
 

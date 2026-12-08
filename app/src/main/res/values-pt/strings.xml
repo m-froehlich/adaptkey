@@ -434,5 +434,9 @@
     <string name="d626_tip_gesture_language_swipe">✨ Deslizar na barra de espaço muda o idioma - sem menus.</string>
     <string name="d626_tip_gesture_dismiss">✨ Deslizar para baixo esconde o teclado - um gesto e pronto.</string>
     <string name="d632_tip_alt_swipe_chip">✨ Um deslize rápido em . ou , abre os símbolos na hora - deslize até um e solte para escrevê-lo.</string>
+    <string name="keyboard_setup_enable_title">Ativar o AdaptKey</string>
+    <string name="keyboard_setup_enable_summary">Ative o AdaptKey nas definições de teclado do sistema</string>
+    <string name="keyboard_setup_switch_title">Mudar para o AdaptKey</string>
+    <string name="keyboard_setup_switch_summary">Escolha o AdaptKey como o seu teclado</string>
 </resources>
 

@@ -434,5 +434,9 @@
     <string name="d626_tip_gesture_language_swipe">✨ Смахивание по пробелу меняет язык - без меню.</string>
     <string name="d626_tip_gesture_dismiss">✨ Смахивание вниз скрывает клавиатуру - один жест и готово.</string>
     <string name="d632_tip_alt_swipe_chip">✨ Быстрый свайп по . или , сразу открывает символы - доведите до нужного и отпустите.</string>
+    <string name="keyboard_setup_enable_title">Включить AdaptKey</string>
+    <string name="keyboard_setup_enable_summary">Включите AdaptKey в системных настройках клавиатуры</string>
+    <string name="keyboard_setup_switch_title">Переключиться на AdaptKey</string>
+    <string name="keyboard_setup_switch_summary">Выберите AdaptKey в качестве клавиатуры</string>
 </resources>
 

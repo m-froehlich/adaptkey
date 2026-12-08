@@ -434,5 +434,9 @@
     <string name="d626_tip_gesture_language_swipe">✨ Boşluk tuşunda kaydırmak dili değiştirir - menü gerekmez.</string>
     <string name="d626_tip_gesture_dismiss">✨ Aşağı kaydırmak klavyeyi gizler - tek kaydırma, tamam.</string>
     <string name="d632_tip_alt_swipe_chip">✨ . veya , tuşunda hızlı bir kaydırma simgeleri anında açar - bir simgeye kaydırın ve yazması için bırakın.</string>
+    <string name="keyboard_setup_enable_title">AdaptKey\'i etkinleştir</string>
+    <string name="keyboard_setup_enable_summary">AdaptKey\'i sistem klavye ayarlarında açın</string>
+    <string name="keyboard_setup_switch_title">AdaptKey\'e geç</string>
+    <string name="keyboard_setup_switch_summary">AdaptKey\'i klavyeniz olarak seçin</string>
 </resources>
 

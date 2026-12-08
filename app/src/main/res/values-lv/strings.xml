@@ -434,5 +434,9 @@
     <string name="d626_tip_gesture_language_swipe">✨ Vilkošana pa atstarpes taustiņu maina valodu - bez izvēlnes.</string>
     <string name="d626_tip_gesture_dismiss">✨ Vilkošana uz leju paslēpj tastatūru - viens vilciens, gatavs.</string>
     <string name="d632_tip_alt_swipe_chip">✨ Ātra vilkšana pa punktu vai komatu uzreiz atver simbolus - velciet līdz zīmei un atlaidiet, un tā tiks ierakstīta.</string>
+    <string name="keyboard_setup_enable_title">Iespējot AdaptKey</string>
+    <string name="keyboard_setup_enable_summary">Ieslēdziet AdaptKey sistēmas tastatūras iestatījumos</string>
+    <string name="keyboard_setup_switch_title">Pārslēgties uz AdaptKey</string>
+    <string name="keyboard_setup_switch_summary">Izvēlieties AdaptKey kā savu tastatūru</string>
 </resources>
 

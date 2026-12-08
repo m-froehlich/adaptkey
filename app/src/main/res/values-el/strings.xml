@@ -494,5 +494,9 @@
     <string name="d626_tip_gesture_language_swipe">✨ Σάρωση στο πλήκτρο διαστήματος αλλάζει γλώσσα - χωρίς μενού.</string>
     <string name="d626_tip_gesture_dismiss">✨ Σάρωση προς τα κάτω κρύβει το πληκτρολόγιο - μία σάρωση, τέλος.</string>
     <string name="d632_tip_alt_swipe_chip">✨ Ένα γρήγορο σάρωμα στο . ή στο , ανοίγει αμέσως τα σύμβολα - σαρώστε μέχρι ένα σύμβολο και αφήστε, θα γραφτεί.</string>
+    <string name="keyboard_setup_enable_title">Ενεργοποίηση του AdaptKey</string>
+    <string name="keyboard_setup_enable_summary">Ενεργοποιήστε το AdaptKey στις ρυθμίσεις πληκτρολογίου του συστήματος</string>
+    <string name="keyboard_setup_switch_title">Εναλλαγή στο AdaptKey</string>
+    <string name="keyboard_setup_switch_summary">Επιλέξτε το AdaptKey ως πληκτρολόγιό σας</string>
 </resources>
 

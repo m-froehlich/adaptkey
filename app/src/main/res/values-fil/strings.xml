@@ -434,5 +434,9 @@
     <string name="d626_tip_gesture_language_swipe">✨ Ang pag-swipe sa space bar ay nagpapalit ng wika - walang menu.</string>
     <string name="d626_tip_gesture_dismiss">✨ Ang pag-swipe pababa ay nagtatago ng keyboard - isang swipe, tapos.</string>
     <string name="d632_tip_alt_swipe_chip">✨ Mabilis na swipe sa tuldok o kuwit - bubuksan agad ang mga simbolo nito; dumako sa isang simbolo at bitawan para ma-type.</string>
+    <string name="keyboard_setup_enable_title">I-enable ang AdaptKey</string>
+    <string name="keyboard_setup_enable_summary">I-on ang AdaptKey sa mga setting ng keyboard ng system</string>
+    <string name="keyboard_setup_switch_title">Lumipat sa AdaptKey</string>
+    <string name="keyboard_setup_switch_summary">Piliin ang AdaptKey bilang iyong keyboard</string>
 </resources>
 

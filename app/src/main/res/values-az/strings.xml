@@ -434,5 +434,9 @@
     <string name="d626_tip_gesture_language_swipe">✨ Boşluq düyməsində sürüşdürmə dili dəyişir - menyusuz.</string>
     <string name="d626_tip_gesture_dismiss">✨ Aşağı sürüşdürmə klaviaturanı gizlədir - bir sürüşdürmə, hazır.</string>
     <string name="d632_tip_alt_swipe_chip">✨ . və ya , düyməsində sürətli sürüşdürmə simvolları dərhal açır - bir simvola sürüşdürün və yazması üçün buraxın.</string>
+    <string name="keyboard_setup_enable_title">AdaptKey-i aktivləşdir</string>
+    <string name="keyboard_setup_enable_summary">AdaptKey-i sistemin klaviatura ayarlarında aktiv edin</string>
+    <string name="keyboard_setup_switch_title">AdaptKey-ə keç</string>
+    <string name="keyboard_setup_switch_summary">AdaptKey-i klaviaturanız kimi seçin</string>
 </resources>
 

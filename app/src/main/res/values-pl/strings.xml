@@ -434,5 +434,9 @@
     <string name="d626_tip_gesture_language_swipe">✨ Przesunięcie po spacji zmienia język - bez menu.</string>
     <string name="d626_tip_gesture_dismiss">✨ Przesunięcie w dół ukrywa klawiaturę - jedno przesunięcie i gotowe.</string>
     <string name="d632_tip_alt_swipe_chip">✨ Szybkie przesunięcie po . lub , od razu otwiera symbole - przesuń na znak i puść, by go wpisać.</string>
+    <string name="keyboard_setup_enable_title">Włącz AdaptKey</string>
+    <string name="keyboard_setup_enable_summary">Włącz AdaptKey w systemowych ustawieniach klawiatury</string>
+    <string name="keyboard_setup_switch_title">Przełącz na AdaptKey</string>
+    <string name="keyboard_setup_switch_summary">Wybierz AdaptKey jako swoją klawiaturę</string>
 </resources>
 

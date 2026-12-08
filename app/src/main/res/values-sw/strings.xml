@@ -434,5 +434,9 @@
     <string name="d626_tip_gesture_language_swipe">✨ Kusogeza kwenye kitufe cha nafasi kinabadilisha lugha - bila menyu.</string>
     <string name="d626_tip_gesture_dismiss">✨ Kusogeza chini kunaficha kibodi - kusogeza mara moja, imekamilika.</string>
     <string name="d632_tip_alt_swipe_chip">✨ Kusogeza haraka kwenye . au , hufungua alama zake mara moja - sogeza hadi alama moja na uachie iandikwe.</string>
+    <string name="keyboard_setup_enable_title">Washa AdaptKey</string>
+    <string name="keyboard_setup_enable_summary">Washa AdaptKey katika mipangilio ya kibodi ya mfumo</string>
+    <string name="keyboard_setup_switch_title">Badili hadi AdaptKey</string>
+    <string name="keyboard_setup_switch_summary">Chagua AdaptKey kama kibodi yako</string>
 </resources>
 

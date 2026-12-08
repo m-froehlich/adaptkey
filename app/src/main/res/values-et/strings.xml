@@ -434,5 +434,9 @@
     <string name="d626_tip_gesture_language_swipe">✨ Pühkimine tühikuklahvil vahetab keelt - ilma menüüta.</string>
     <string name="d626_tip_gesture_dismiss">✨ Pühkimine allapoole peidab klaviatuuri - üks pühkimus, valmis.</string>
     <string name="d632_tip_alt_swipe_chip">✨ Kiire pühkimine punktil või kommal avab sümbolid kohe - pühkige sümbolini ja vabastage, see kirjutatakse.</string>
+    <string name="keyboard_setup_enable_title">Luba AdaptKey</string>
+    <string name="keyboard_setup_enable_summary">Lülita AdaptKey süsteemi klaviatuuriseadetes sisse</string>
+    <string name="keyboard_setup_switch_title">Vaheta AdaptKey vastu</string>
+    <string name="keyboard_setup_switch_summary">Vali AdaptKey oma klaviatuuriks</string>
 </resources>
 

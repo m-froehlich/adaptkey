@@ -434,5 +434,9 @@
     <string name="d626_tip_gesture_language_swipe">✨ Perbraukimas po tarpo klavišu keičia kalbą - be meniu.</string>
     <string name="d626_tip_gesture_dismiss">✨ Perbraukimas žemyn slepia klaviatūrą - vienas brūkšnys, baigta.</string>
     <string name="d632_tip_alt_swipe_chip">✨ Greitas perbraukimas po taško arba kablelio iškart atverčia simbolius - braukite iki ženklo ir atleiskite, jis įrašys.</string>
+    <string name="keyboard_setup_enable_title">Įjungti AdaptKey</string>
+    <string name="keyboard_setup_enable_summary">Įjunkite AdaptKey sistemos klaviatūros nustatymuose</string>
+    <string name="keyboard_setup_switch_title">Perjungti į AdaptKey</string>
+    <string name="keyboard_setup_switch_summary">Pasirinkite AdaptKey kaip savo klaviatūrą</string>
 </resources>
 

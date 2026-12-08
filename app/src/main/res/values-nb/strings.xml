@@ -434,5 +434,9 @@
     <string name="d626_tip_gesture_language_swipe">✨ Å sveipe på mellomromstasten bytter språk - uten meny.</string>
     <string name="d626_tip_gesture_dismiss">✨ Å sveipe nedover skjuler tastaturet - ett sveip, ferdig.</string>
     <string name="d632_tip_alt_swipe_chip">✨ Et raskt sveip på . eller , åpner symbolene med en gang - sveip til et tegn og slipp for å skrive det.</string>
+    <string name="keyboard_setup_enable_title">Aktiver AdaptKey</string>
+    <string name="keyboard_setup_enable_summary">Slå på AdaptKey i systemets tastaturinnstillinger</string>
+    <string name="keyboard_setup_switch_title">Bytt til AdaptKey</string>
+    <string name="keyboard_setup_switch_summary">Velg AdaptKey som tastatur</string>
 </resources>
 

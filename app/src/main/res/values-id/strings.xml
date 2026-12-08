@@ -434,5 +434,9 @@
     <string name="d626_tip_gesture_language_swipe">✨ Mengusap di bilah spasi mengganti bahasa - tanpa menu.</string>
     <string name="d626_tip_gesture_dismiss">✨ Mengusap ke bawah menyembunyikan papan ketik - satu usapan, selesai.</string>
     <string name="d632_tip_alt_swipe_chip">✨ Usapan cepat di . atau , langsung membuka simbolnya - usap ke satu simbol dan lepas untuk mengetiknya.</string>
+    <string name="keyboard_setup_enable_title">Aktifkan AdaptKey</string>
+    <string name="keyboard_setup_enable_summary">Aktifkan AdaptKey di setelan keyboard sistem</string>
+    <string name="keyboard_setup_switch_title">Beralih ke AdaptKey</string>
+    <string name="keyboard_setup_switch_summary">Pilih AdaptKey sebagai keyboard Anda</string>
 </resources>
 

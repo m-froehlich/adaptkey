@@ -434,5 +434,9 @@
     <string name="d626_tip_gesture_language_swipe">✨ Prejdenie po medzerníku zmení jazyk - bez menu.</string>
     <string name="d626_tip_gesture_dismiss">✨ Prejdenie dole skryje klávesnicu - jedno prejdenie a hotovo.</string>
     <string name="d632_tip_alt_swipe_chip">✨ Rýchle prejdenie po . alebo , hneď otvorí symboly - prejdite na znak a pustite, napíše sa.</string>
+    <string name="keyboard_setup_enable_title">Povoliť AdaptKey</string>
+    <string name="keyboard_setup_enable_summary">Zapnite AdaptKey v systémových nastaveniach klávesnice</string>
+    <string name="keyboard_setup_switch_title">Prepnúť na AdaptKey</string>
+    <string name="keyboard_setup_switch_summary">Vyberte AdaptKey ako svoju klávesnicu</string>
 </resources>
 

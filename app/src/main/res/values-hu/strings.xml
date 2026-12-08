@@ -434,5 +434,9 @@
     <string name="d626_tip_gesture_language_swipe">✨ A szóközön húzás váltja a nyelvet - menü nélkül.</string>
     <string name="d626_tip_gesture_dismiss">✨ Lefelé húzás elrejti a billentyűzetet - egy húzás, kész.</string>
     <string name="d632_tip_alt_swipe_chip">✨ Egy gyors húzás a . vagy , billentyűn azonnal nyitja a szimbólumokat - húzz rá egy jelre és engedd el.</string>
+    <string name="keyboard_setup_enable_title">AdaptKey engedélyezése</string>
+    <string name="keyboard_setup_enable_summary">Kapcsolja be az AdaptKey-t a rendszer billentyűzetbeállításaiban</string>
+    <string name="keyboard_setup_switch_title">Váltás AdaptKey-re</string>
+    <string name="keyboard_setup_switch_summary">Válassza az AdaptKey-t billentyűzetként</string>
 </resources>
 

@@ -434,5 +434,9 @@
     <string name="d626_tip_gesture_language_swipe">✨ Glisarea pe bara de spațiu schimbă limba - fără meniu.</string>
     <string name="d626_tip_gesture_dismiss">✨ Glisarea în jos ascunde tastatura - o glisare, gata.</string>
     <string name="d632_tip_alt_swipe_chip">✨ O glisare rapidă pe . sau , deschide simbolurile pe loc - glisează până la unul și eliberează pentru a-l scrie.</string>
+    <string name="keyboard_setup_enable_title">Activează AdaptKey</string>
+    <string name="keyboard_setup_enable_summary">Activați AdaptKey în setările de tastatură ale sistemului</string>
+    <string name="keyboard_setup_switch_title">Comută la AdaptKey</string>
+    <string name="keyboard_setup_switch_summary">Alegeți AdaptKey ca tastatură</string>
 </resources>
 
