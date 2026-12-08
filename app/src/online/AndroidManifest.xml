@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Online build only: used solely by the "Download & install" buttons for language packs and the
+         mini-LLM model (HTTPS only). The default offline build declares no INTERNET permission. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+</manifest>

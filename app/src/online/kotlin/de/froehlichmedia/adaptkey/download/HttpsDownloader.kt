@@ -1,0 +1,207 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Froehlich Media
+
+package de.froehlichmedia.adaptkey.download
+
+import java.io.File
+import java.io.FileOutputStream
+import java.io.IOException
+import java.io.InputStream
+import java.net.HttpURLConnection
+import java.net.MalformedURLException
+import java.net.URL
+import java.security.MessageDigest
+import java.util.concurrent.atomic.AtomicBoolean
+
+/**
+ * The online build's [Downloader]: plain [HttpURLConnection] (no extra dependency), https only - the start
+ * URL and every redirect target must be https, redirects are followed by hand (at most [maxRedirects]) so
+ * a downgrade to http can never happen silently. The body is streamed into `<destination>.part` while a
+ * SHA-256 is computed on the fly; size limit, pinned size and pinned checksum are enforced before the
+ * `.part` file is renamed into place.
+ *
+ * @param openConnection opens a connection for a URL - replaced by a fake in unit tests
+ */
+class HttpsDownloader(
+    private val openConnection: (URL) -> HttpURLConnection = { it.openConnection() as HttpURLConnection },
+    private val connectTimeoutMillis: Int = 15_000,
+    private val readTimeoutMillis: Int = 30_000,
+    private val maxRedirects: Int = 5
+) : Downloader {
+    
+    override fun download(
+        request: DownloadRequest,
+        destination: File,
+        cancelled: AtomicBoolean,
+        progress: DownloadProgress
+    ) {
+        var url = requireHttps(request.url)
+        var redirects = 0
+        while (true) {
+            checkCancelled(cancelled)
+            val connection = try {
+                openConnection(url)
+            } catch (e: IOException) {
+                throw networkFailure(e)
+            }
+            try {
+                connection.instanceFollowRedirects = false
+                connection.connectTimeout = connectTimeoutMillis
+                connection.readTimeout = readTimeoutMillis
+                connection.useCaches = false
+                // No transparent gzip: the declared length must be the real file length.
+                connection.setRequestProperty("Accept-Encoding", "identity")
+                connection.setRequestProperty("User-Agent", "AdaptKey")
+                val status = try {
+                    connection.responseCode
+                } catch (e: IOException) {
+                    throw networkFailure(e)
+                }
+                when (status) {
+                    in REDIRECT_STATUSES -> {
+                        val location = connection.getHeaderField("Location")
+                            ?: throw DownloadException(DownloadException.Reason.HTTP, "redirect without Location", status)
+                        if (++redirects > maxRedirects) {
+                            throw DownloadException(DownloadException.Reason.HTTP, "too many redirects", status)
+                        }
+                        url = requireHttps(
+                            try {
+                                URL(url, location).toString()
+                            } catch (e: MalformedURLException) {
+                                throw DownloadException(DownloadException.Reason.INSECURE_URL, "bad redirect: $location", cause = e)
+                            }
+                        )
+                    }
+                    HttpURLConnection.HTTP_OK -> {
+                        receive(connection, request, destination, cancelled, progress)
+                        return
+                    }
+                    else -> throw DownloadException(DownloadException.Reason.HTTP, "HTTP $status", status)
+                }
+            } finally {
+                connection.disconnect()
+            }
+        }
+    }
+    
+    private fun receive(
+        connection: HttpURLConnection,
+        request: DownloadRequest,
+        destination: File,
+        cancelled: AtomicBoolean,
+        progress: DownloadProgress
+    ) {
+        val declared = connection.contentLengthLong
+        if (declared > request.maxBytes) {
+            throw DownloadException(DownloadException.Reason.TOO_LARGE, "declared $declared > ${request.maxBytes}")
+        }
+        val expectedSize = request.expectedSize
+        if (expectedSize != null && declared >= 0 && declared != expectedSize) {
+            throw DownloadException(DownloadException.Reason.CORRUPT, "declared size $declared, expected $expectedSize")
+        }
+        val total = if (declared >= 0) declared else expectedSize ?: -1L
+        val part = File(destination.path + PART_SUFFIX)
+        destination.parentFile?.mkdirs()
+        try {
+            val input: InputStream = try {
+                connection.inputStream
+            } catch (e: IOException) {
+                throw networkFailure(e)
+            }
+            val sha256 = input.use { copyChecked(it, part, request.maxBytes, total, cancelled, progress) }
+            val received = part.length()
+            if (declared >= 0 && received != declared) {
+                throw DownloadException(DownloadException.Reason.NETWORK, "connection closed after $received of $declared bytes")
+            }
+            if (expectedSize != null && received != expectedSize) {
+                throw DownloadException(DownloadException.Reason.CORRUPT, "received $received bytes, expected $expectedSize")
+            }
+            val expectedSha256 = request.expectedSha256
+            if (expectedSha256 != null && !sha256.equals(expectedSha256, ignoreCase = true)) {
+                throw DownloadException(DownloadException.Reason.CORRUPT, "SHA-256 mismatch: $sha256")
+            }
+            destination.delete()
+            if (!part.renameTo(destination)) {
+                throw DownloadException(DownloadException.Reason.STORAGE, "cannot move download into place: $destination")
+            }
+        } catch (e: Throwable) {
+            part.delete()
+            throw e
+        }
+    }
+    
+    /** Streams [input] into [target], enforcing [maxBytes]; returns the lowercase hex SHA-256. */
+    private fun copyChecked(
+        input: InputStream,
+        target: File,
+        maxBytes: Long,
+        total: Long,
+        cancelled: AtomicBoolean,
+        progress: DownloadProgress
+    ): String {
+        val digest = MessageDigest.getInstance("SHA-256")
+        val buffer = ByteArray(BUFFER_SIZE)
+        var read = 0L
+        val output = try {
+            FileOutputStream(target)
+        } catch (e: IOException) {
+            throw DownloadException(DownloadException.Reason.STORAGE, "cannot write $target", cause = e)
+        }
+        output.use { out ->
+            while (true) {
+                checkCancelled(cancelled)
+                val n = try {
+                    input.read(buffer)
+                } catch (e: IOException) {
+                    throw networkFailure(e)
+                }
+                if (n < 0) {
+                    break
+                }
+                read += n
+                if (read > maxBytes) {
+                    throw DownloadException(DownloadException.Reason.TOO_LARGE, "more than $maxBytes bytes")
+                }
+                digest.update(buffer, 0, n)
+                try {
+                    out.write(buffer, 0, n)
+                } catch (e: IOException) {
+                    throw DownloadException(DownloadException.Reason.STORAGE, "cannot write $target", cause = e)
+                }
+                progress.onProgress(read, total)
+            }
+        }
+        return digest.digest().joinToString("") { "%02x".format(it) }
+    }
+    
+    private fun checkCancelled(cancelled: AtomicBoolean) {
+        if (cancelled.get()) {
+            throw DownloadException(DownloadException.Reason.CANCELLED, "cancelled")
+        }
+    }
+    
+    private fun networkFailure(e: IOException): IOException =
+        e as? DownloadException ?: DownloadException(DownloadException.Reason.NETWORK, e.toString(), cause = e)
+    
+    companion object {
+        
+        private const val PART_SUFFIX = ".part"
+        private const val BUFFER_SIZE = 64 * 1024
+        private val REDIRECT_STATUSES = setOf(301, 302, 303, 307, 308)
+        
+        /** True when [url] parses as an absolute https URL with a host - the only kind ever fetched. */
+        fun isAllowedUrl(url: String): Boolean = try {
+            val parsed = URL(url)
+            parsed.protocol.equals("https", ignoreCase = true) && !parsed.host.isNullOrEmpty()
+        } catch (_: MalformedURLException) {
+            false
+        }
+        
+        private fun requireHttps(url: String): URL {
+            if (!isAllowedUrl(url)) {
+                throw DownloadException(DownloadException.Reason.INSECURE_URL, "refusing non-https URL: $url")
+            }
+            return URL(url)
+        }
+    }
+}

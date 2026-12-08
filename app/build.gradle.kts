@@ -149,7 +149,23 @@ android {
             abiFilters += listOf("arm64-v8a", "armeabi-v7a")
         }
     }
-    
+
+    // Two builds from one source tree, same applicationId and signing key so a user can switch between them:
+    // "offline" is the provably-offline default (no INTERNET permission, no networking code compiled in);
+    // "online" adds INTERNET (src/online/AndroidManifest.xml) and a direct "Download & install" for language
+    // packs and the mini-LLM model. The flavor-specific code lives in src/offline and src/online.
+    flavorDimensions += "net"
+    productFlavors {
+        create("offline") {
+            dimension = "net"
+            isDefault = true
+        }
+        create("online") {
+            dimension = "net"
+            versionNameSuffix = "-online"
+        }
+    }
+
     signingConfigs {
         // D-223: only defined when keystore.properties actually exists, so a checkout without a release
         // keystore set up yet still configures cleanly - :app:assembleRelease itself would fail without
@@ -196,8 +212,10 @@ android {
     // "app-debug.apk" name unchanged - it is still occasionally useful and was never the point of confusion.
     applicationVariants.all {
         if (buildType.name == "release") {
+            // The offline flavor keeps the established "AdaptKey.apk" name (the GitHub/F-Droid asset).
+            val apkName = if (flavorName == "online") "AdaptKey-online.apk" else "AdaptKey.apk"
             outputs.all {
-                (this as com.android.build.gradle.internal.api.BaseVariantOutputImpl).outputFileName = "AdaptKey.apk"
+                (this as com.android.build.gradle.internal.api.BaseVariantOutputImpl).outputFileName = apkName
             }
         }
     }
