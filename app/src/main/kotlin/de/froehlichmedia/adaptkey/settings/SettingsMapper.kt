@@ -14,6 +14,7 @@ import de.froehlichmedia.adaptkey.keyboard.KeyProportions
 import de.froehlichmedia.adaptkey.keyboard.KeyboardLayout
 import de.froehlichmedia.adaptkey.prediction.LlmActivationThreshold
 import de.froehlichmedia.adaptkey.suggestion.SuggestionConfig
+import de.froehlichmedia.adaptkey.theme.KeyboardSkin
 
 /**
  * Raw, primitive settings values exactly as read from persistent storage, before validation.
@@ -100,7 +101,9 @@ data class RawSettings(
      * the new language's own physical layout with it (default on). Pure pass-through - see
      * [AdaptSettings.layoutFollowsExplicitLanguageSwitch] for the full semantics.
      */
-    val layoutFollowsExplicitLanguageSwitch: Boolean = true
+    val layoutFollowsExplicitLanguageSwitch: Boolean = true,
+    /** The stored keyboard skin key; unknown or missing values resolve to [KeyboardSkin.DEFAULT]. */
+    val keyboardSkinKey: String? = null
 )
 
 /**
@@ -403,7 +406,8 @@ object SettingsMapper {
             showApostropheKey = raw.showApostropheKey,
             showBottomRowEmojiKey = raw.showBottomRowEmojiKey,
             altPopupHysteresisDp = raw.altPopupHysteresisDp.coerceIn(MIN_ALT_POPUP_HYSTERESIS_DP, MAX_ALT_POPUP_HYSTERESIS_DP),
-            layoutFollowsExplicitLanguageSwitch = raw.layoutFollowsExplicitLanguageSwitch
+            layoutFollowsExplicitLanguageSwitch = raw.layoutFollowsExplicitLanguageSwitch,
+            keyboardSkin = KeyboardSkin.fromKey(raw.keyboardSkinKey)
         )
     }
 }

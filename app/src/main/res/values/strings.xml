@@ -536,5 +536,11 @@
     <string name="d89_f39_title">Glide typing</string>
     <string name="d89_f39_desc">Optional: draw a word in one continuous stroke across the letters, and the best match is typed for you - with dictionary, diacritic folding and personal context. Off by default.</string>
     <string name="d89_footer_note">Note: since the alternative key-assignment reform, the letters page makes practically all relevant characters directly available - dual-corner keys, the digits row with its own symbols, and the long-press popups included - so everyday typing never needs a trip to the special-character pages.</string>
+    <string name="keyboard_skin_title">Keyboard skin</string>
+    <string name="keyboard_skin_summary">The look of the keys, suggestion bar and panels. Classic is the original AdaptKey look; Gboard style uses softer colours, rounder keys and an accent-coloured Enter key.</string>
+    <string name="keyboard_skin_classic">Classic</string>
+    <string name="keyboard_skin_gboard">Gboard style (follows system)</string>
+    <string name="keyboard_skin_gboard_light">Gboard style light</string>
+    <string name="keyboard_skin_gboard_dark">Gboard style dark</string>
 </resources>
 

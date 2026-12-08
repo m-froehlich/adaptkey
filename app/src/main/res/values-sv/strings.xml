@@ -434,5 +434,11 @@
     <string name="d626_tip_gesture_language_swipe">✨ Att svepa på mellanslagstangenten byter språk - utan meny.</string>
     <string name="d626_tip_gesture_dismiss">✨ Att svepa nedåt döljer tangentbordet - ett svep, klart.</string>
     <string name="d632_tip_alt_swipe_chip">✨ Ett snabbt svep på . eller , öppnar symbolerna direkt - svep till ett tecken och släpp för att skriva det.</string>
+    <string name="keyboard_skin_title">Tangentbordets utseende</string>
+    <string name="keyboard_skin_summary">Utseendet på tangenterna, förslagsfältet och panelerna. Klassisk är AdaptKeys ursprungliga utseende; Gboard-stil använder mjukare färger, rundare tangenter och en framhävd Enter-tangent.</string>
+    <string name="keyboard_skin_classic">Klassisk</string>
+    <string name="keyboard_skin_gboard">Gboard-stil (följer systemet)</string>
+    <string name="keyboard_skin_gboard_light">Gboard-stil, ljus</string>
+    <string name="keyboard_skin_gboard_dark">Gboard-stil, mörk</string>
 </resources>
 

@@ -434,5 +434,11 @@
     <string name="d626_tip_gesture_language_swipe">✨ Meleret di bar ruang menukar bahasa - tanpa menu.</string>
     <string name="d626_tip_gesture_dismiss">✨ Meleret ke bawah menyembunyikan papan kekunci - satu leretan, siap.</string>
     <string name="d632_tip_alt_swipe_chip">✨ Leret pantas di . atau , terus membuka simbolnya - leret ke satu simbol dan lepaskan untuk menaipnya.</string>
+    <string name="keyboard_skin_title">Rupa papan kekunci</string>
+    <string name="keyboard_skin_summary">Rupa kekunci, bar cadangan dan panel. Klasik ialah rupa asal AdaptKey; gaya Gboard menggunakan warna lebih lembut, kekunci lebih bulat dan kekunci Enter yang diserlahkan.</string>
+    <string name="keyboard_skin_classic">Klasik</string>
+    <string name="keyboard_skin_gboard">Gaya Gboard (ikut sistem)</string>
+    <string name="keyboard_skin_gboard_light">Gaya Gboard cerah</string>
+    <string name="keyboard_skin_gboard_dark">Gaya Gboard gelap</string>
 </resources>
 

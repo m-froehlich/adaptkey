@@ -434,5 +434,11 @@
     <string name="d626_tip_gesture_language_swipe">✨ Kusogeza kwenye kitufe cha nafasi kinabadilisha lugha - bila menyu.</string>
     <string name="d626_tip_gesture_dismiss">✨ Kusogeza chini kunaficha kibodi - kusogeza mara moja, imekamilika.</string>
     <string name="d632_tip_alt_swipe_chip">✨ Kusogeza haraka kwenye . au , hufungua alama zake mara moja - sogeza hadi alama moja na uachie iandikwe.</string>
+    <string name="keyboard_skin_title">Mwonekano wa kibodi</string>
+    <string name="keyboard_skin_summary">Mwonekano wa vitufe, upau wa mapendekezo na paneli. Kawaida ni mwonekano asili wa AdaptKey; mtindo wa Gboard hutumia rangi laini zaidi, vitufe vya mviringo zaidi na kitufe cha Enter kilichoangaziwa.</string>
+    <string name="keyboard_skin_classic">Kawaida</string>
+    <string name="keyboard_skin_gboard">Mtindo wa Gboard (hufuata mfumo)</string>
+    <string name="keyboard_skin_gboard_light">Mtindo wa Gboard, mwangavu</string>
+    <string name="keyboard_skin_gboard_dark">Mtindo wa Gboard, mweusi</string>
 </resources>
 

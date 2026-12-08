@@ -434,5 +434,11 @@
     <string name="d626_tip_gesture_language_swipe">✨ Veegen op de spatiebalk wisselt de taal - zonder menu.</string>
     <string name="d626_tip_gesture_dismiss">✨ Naar beneden veegen verbergt het toetsenbord - één swipe, klaar.</string>
     <string name="d632_tip_alt_swipe_chip">✨ Een korte veeg op . of , opent de symbolen meteen - veeg naar een teken en laat los om het te typen.</string>
+    <string name="keyboard_skin_title">Uiterlijk van het toetsenbord</string>
+    <string name="keyboard_skin_summary">Het uiterlijk van de toetsen, de suggestiebalk en de panelen. Klassiek is het oorspronkelijke AdaptKey-uiterlijk; Gboard-stijl gebruikt zachtere kleuren, rondere toetsen en een gemarkeerde Enter-toets.</string>
+    <string name="keyboard_skin_classic">Klassiek</string>
+    <string name="keyboard_skin_gboard">Gboard-stijl (volgt systeem)</string>
+    <string name="keyboard_skin_gboard_light">Gboard-stijl licht</string>
+    <string name="keyboard_skin_gboard_dark">Gboard-stijl donker</string>
 </resources>
 

@@ -434,5 +434,11 @@
     <string name="d626_tip_gesture_language_swipe">✨ Prejdenie po medzerníku zmení jazyk - bez menu.</string>
     <string name="d626_tip_gesture_dismiss">✨ Prejdenie dole skryje klávesnicu - jedno prejdenie a hotovo.</string>
     <string name="d632_tip_alt_swipe_chip">✨ Rýchle prejdenie po . alebo , hneď otvorí symboly - prejdite na znak a pustite, napíše sa.</string>
+    <string name="keyboard_skin_title">Vzhľad klávesnice</string>
+    <string name="keyboard_skin_summary">Vzhľad klávesov, lišty návrhov a panelov. Klasický je pôvodný vzhľad AdaptKey; štýl Gboard používa jemnejšie farby, okrúhlejšie klávesy a zvýraznený kláves Enter.</string>
+    <string name="keyboard_skin_classic">Klasický</string>
+    <string name="keyboard_skin_gboard">Štýl Gboard (podľa systému)</string>
+    <string name="keyboard_skin_gboard_light">Štýl Gboard, svetlý</string>
+    <string name="keyboard_skin_gboard_dark">Štýl Gboard, tmavý</string>
 </resources>
 

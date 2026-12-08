@@ -434,5 +434,11 @@
     <string name="d626_tip_gesture_language_swipe">✨ Przesunięcie po spacji zmienia język - bez menu.</string>
     <string name="d626_tip_gesture_dismiss">✨ Przesunięcie w dół ukrywa klawiaturę - jedno przesunięcie i gotowe.</string>
     <string name="d632_tip_alt_swipe_chip">✨ Szybkie przesunięcie po . lub , od razu otwiera symbole - przesuń na znak i puść, by go wpisać.</string>
+    <string name="keyboard_skin_title">Wygląd klawiatury</string>
+    <string name="keyboard_skin_summary">Wygląd klawiszy, paska podpowiedzi i paneli. Klasyczny to oryginalny wygląd AdaptKey; styl Gboard używa łagodniejszych kolorów, bardziej zaokrąglonych klawiszy i wyróżnionego klawisza Enter.</string>
+    <string name="keyboard_skin_classic">Klasyczny</string>
+    <string name="keyboard_skin_gboard">Styl Gboard (zgodnie z systemem)</string>
+    <string name="keyboard_skin_gboard_light">Styl Gboard, jasny</string>
+    <string name="keyboard_skin_gboard_dark">Styl Gboard, ciemny</string>
 </resources>
 

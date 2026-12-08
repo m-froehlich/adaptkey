@@ -434,5 +434,11 @@
     <string name="d626_tip_gesture_language_swipe">✨ Perbraukimas po tarpo klavišu keičia kalbą - be meniu.</string>
     <string name="d626_tip_gesture_dismiss">✨ Perbraukimas žemyn slepia klaviatūrą - vienas brūkšnys, baigta.</string>
     <string name="d632_tip_alt_swipe_chip">✨ Greitas perbraukimas po taško arba kablelio iškart atverčia simbolius - braukite iki ženklo ir atleiskite, jis įrašys.</string>
+    <string name="keyboard_skin_title">Klaviatūros išvaizda</string>
+    <string name="keyboard_skin_summary">Klavišų, pasiūlymų juostos ir skydelių išvaizda. Klasikinė – originali AdaptKey išvaizda; Gboard stilius naudoja švelnesnes spalvas, apvalesnius klavišus ir paryškintą Enter klavišą.</string>
+    <string name="keyboard_skin_classic">Klasikinė</string>
+    <string name="keyboard_skin_gboard">Gboard stilius (pagal sistemą)</string>
+    <string name="keyboard_skin_gboard_light">Gboard stilius, šviesus</string>
+    <string name="keyboard_skin_gboard_dark">Gboard stilius, tamsus</string>
 </resources>
 

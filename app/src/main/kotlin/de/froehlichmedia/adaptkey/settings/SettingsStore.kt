@@ -18,6 +18,7 @@ import de.froehlichmedia.adaptkey.suggestion.DataDiacriticFolding
 import de.froehlichmedia.adaptkey.suggestion.DiacriticFolding
 import de.froehlichmedia.adaptkey.suggestion.NoOpDiacriticFolding
 import de.froehlichmedia.adaptkey.suggestion.SuggestionConfig
+import de.froehlichmedia.adaptkey.theme.KeyboardSkin
 import de.froehlichmedia.adaptkey.touch.TypingPattern
 
 /**
@@ -125,6 +126,9 @@ object SettingsStore {
     // the L-02 widening). Hidden at runtime while C-27 puts the emoji mode in the combined key's
     // own slot (the service resolves that; the stored value stays as-is).
     const val KEY_SHOW_BOTTOM_ROW_EMOJI_KEY = "d555_bottom_row_emoji_key"
+    
+    // The keyboard skin (classic / gboard / gboard_light / gboard_dark), see KeyboardSkin.
+    const val KEY_KEYBOARD_SKIN = "keyboard_skin"
     
     /**
      * D-389: epoch millis the daily [de.froehlichmedia.adaptkey.dictionary.LearnedWordExpirySweep] last
@@ -236,6 +240,9 @@ object SettingsStore {
     /** Default stored boolean for the D-555 bottom-row emoji-key toggle (on - default-on per the plan). */
     const val DEF_SHOW_BOTTOM_ROW_EMOJI_KEY = true
     
+    /** Default keyboard skin: classic, today's look. */
+    val DEF_KEYBOARD_SKIN = KeyboardSkin.DEFAULT.key
+    
     /**
      * @param context any valid context
      * @return the shared default preferences backing both the settings screen and this store
@@ -311,7 +318,8 @@ object SettingsStore {
             backspaceRepeatInitialDelayMs = p.getInt(KEY_BACKSPACE_REPEAT_INITIAL_DELAY, DEF_BACKSPACE_REPEAT_INITIAL_DELAY).toLong(),
             bottomInsetModeKey = p.getString(KEY_BOTTOM_INSET_MODE, null),
             showApostropheKey = p.getBoolean(KEY_SHOW_APOSTROPHE_KEY, DEF_SHOW_APOSTROPHE_KEY),
-            showBottomRowEmojiKey = p.getBoolean(KEY_SHOW_BOTTOM_ROW_EMOJI_KEY, DEF_SHOW_BOTTOM_ROW_EMOJI_KEY)
+            showBottomRowEmojiKey = p.getBoolean(KEY_SHOW_BOTTOM_ROW_EMOJI_KEY, DEF_SHOW_BOTTOM_ROW_EMOJI_KEY),
+            keyboardSkinKey = p.getString(KEY_KEYBOARD_SKIN, DEF_KEYBOARD_SKIN)
         )
         return SettingsMapper.toAdaptSettings(raw)
     }
@@ -510,6 +518,7 @@ object SettingsStore {
         KEY_SPACE_SWIPE_SCALE,
         KEY_FIELD_SWIPE_SCALE,
         KEY_BACKSPACE_REPEAT_INITIAL_DELAY,
+        KEY_KEYBOARD_SKIN,
         KEY_NUMBER_ROW,
         KEY_SHOW_APOSTROPHE_KEY,
         KEY_COMBINED_KEY_MODE,

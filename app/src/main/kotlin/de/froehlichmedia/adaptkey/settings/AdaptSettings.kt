@@ -15,6 +15,7 @@ import de.froehlichmedia.adaptkey.keyboard.KeyProportions
 import de.froehlichmedia.adaptkey.keyboard.KeyboardLayout
 import de.froehlichmedia.adaptkey.prediction.LlmActivationThreshold
 import de.froehlichmedia.adaptkey.suggestion.SuggestionConfig
+import de.froehlichmedia.adaptkey.theme.KeyboardSkin
 
 /**
  * Fully resolved and validated keyboard configuration (C-01 … C-10).
@@ -191,6 +192,7 @@ import de.froehlichmedia.adaptkey.suggestion.SuggestionConfig
  *           or off - the original D-400 rationale stays true exactly for the case it was made for. The
  *           non-Latin override (Greek, Cyrillic) is unaffected either way: it is a physical necessity,
  *           not a preference.
+ * @property keyboardSkin the keyboard's look (default [KeyboardSkin.CLASSIC], today's colours and shapes).
  */
 data class AdaptSettings(
     val keyProportions: KeyProportions = KeyProportions.DEFAULT,
@@ -235,7 +237,8 @@ data class AdaptSettings(
     val showApostropheKey: Boolean = false, // D-515: the apostrophe key on non-English layouts (default off)
     val showBottomRowEmojiKey: Boolean = true, // D-555: the dedicated bottom-row emoji key (default on)
     val altPopupHysteresisDp: Int = DEFAULT_ALT_POPUP_HYSTERESIS_DP, // D-614: the alt-popup smear hysteresis
-    val layoutFollowsExplicitLanguageSwitch: Boolean = true // D-615: explicit switches take their layout along
+    val layoutFollowsExplicitLanguageSwitch: Boolean = true, // D-615: explicit switches take their layout along
+    val keyboardSkin: KeyboardSkin = KeyboardSkin.DEFAULT
 ) {
     
     companion object {

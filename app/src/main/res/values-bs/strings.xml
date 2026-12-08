@@ -434,5 +434,11 @@
     <string name="d626_tip_gesture_language_swipe">✨ Prevlačenje po razmaku mijenja jezik - bez menija.</string>
     <string name="d626_tip_gesture_dismiss">✨ Prevlačenje dolje sakriva tastaturu - jedan potez, gotovo.</string>
     <string name="d632_tip_alt_swipe_chip">✨ Brzo prevlačenje po . ili , odmah otvara simbole - prevucite do znaka i pustite, upisaće se.</string>
+    <string name="keyboard_skin_title">Izgled tastature</string>
+    <string name="keyboard_skin_summary">Izgled tipki, trake s prijedlozima i panela. Klasični je originalni izgled AdaptKeya; Gboard stil koristi mekše boje, zaobljenije tipke i istaknutu tipku Enter.</string>
+    <string name="keyboard_skin_classic">Klasični</string>
+    <string name="keyboard_skin_gboard">Gboard stil (prati sistem)</string>
+    <string name="keyboard_skin_gboard_light">Gboard stil, svijetli</string>
+    <string name="keyboard_skin_gboard_dark">Gboard stil, tamni</string>
 </resources>
 

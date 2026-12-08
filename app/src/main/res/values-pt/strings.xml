@@ -434,5 +434,11 @@
     <string name="d626_tip_gesture_language_swipe">✨ Deslizar na barra de espaço muda o idioma - sem menus.</string>
     <string name="d626_tip_gesture_dismiss">✨ Deslizar para baixo esconde o teclado - um gesto e pronto.</string>
     <string name="d632_tip_alt_swipe_chip">✨ Um deslize rápido em . ou , abre os símbolos na hora - deslize até um e solte para escrevê-lo.</string>
+    <string name="keyboard_skin_title">Aparência do teclado</string>
+    <string name="keyboard_skin_summary">A aparência das teclas, da barra de sugestões e dos painéis. Clássico é a aparência original do AdaptKey; o estilo Gboard usa cores mais suaves, teclas mais arredondadas e uma tecla Enter destacada.</string>
+    <string name="keyboard_skin_classic">Clássico</string>
+    <string name="keyboard_skin_gboard">Estilo Gboard (segue o sistema)</string>
+    <string name="keyboard_skin_gboard_light">Estilo Gboard claro</string>
+    <string name="keyboard_skin_gboard_dark">Estilo Gboard escuro</string>
 </resources>
 

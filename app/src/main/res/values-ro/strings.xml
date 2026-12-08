@@ -434,5 +434,11 @@
     <string name="d626_tip_gesture_language_swipe">✨ Glisarea pe bara de spațiu schimbă limba - fără meniu.</string>
     <string name="d626_tip_gesture_dismiss">✨ Glisarea în jos ascunde tastatura - o glisare, gata.</string>
     <string name="d632_tip_alt_swipe_chip">✨ O glisare rapidă pe . sau , deschide simbolurile pe loc - glisează până la unul și eliberează pentru a-l scrie.</string>
+    <string name="keyboard_skin_title">Aspectul tastaturii</string>
+    <string name="keyboard_skin_summary">Aspectul tastelor, al barei de sugestii și al panourilor. Clasic este aspectul original AdaptKey; stilul Gboard folosește culori mai blânde, taste mai rotunjite și o tastă Enter evidențiată.</string>
+    <string name="keyboard_skin_classic">Clasic</string>
+    <string name="keyboard_skin_gboard">Stil Gboard (urmează sistemul)</string>
+    <string name="keyboard_skin_gboard_light">Stil Gboard deschis</string>
+    <string name="keyboard_skin_gboard_dark">Stil Gboard întunecat</string>
 </resources>
 

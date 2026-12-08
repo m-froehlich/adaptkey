@@ -97,6 +97,21 @@
         <item>auto</item>
     </string-array>
 
+    <!-- Keyboard skin (label / stored value); the values are KeyboardSkin's own keys. -->
+    <string-array name="keyboard_skin_labels">
+        <item>@string/keyboard_skin_classic</item>
+        <item>@string/keyboard_skin_gboard</item>
+        <item>@string/keyboard_skin_gboard_light</item>
+        <item>@string/keyboard_skin_gboard_dark</item>
+    </string-array>
+
+    <string-array name="keyboard_skin_values">
+        <item>classic</item>
+        <item>gboard</item>
+        <item>gboard_light</item>
+        <item>gboard_dark</item>
+    </string-array>
+
     <!-- D-507 what the bottom-row combined key's slot carries (label / stored value), "off" first per the
          standing rule; the values are CombinedKeyMode's own names. -->
     <string-array name="d507_combined_key_labels">

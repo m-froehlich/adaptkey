@@ -434,5 +434,11 @@
     <string name="d626_tip_gesture_language_swipe">✨ Balayer sur la barre d\'espace change la langue - sans menu.</string>
     <string name="d626_tip_gesture_dismiss">✨ Balayer vers le bas masque le clavier - un geste, c\'est fait.</string>
     <string name="d632_tip_alt_swipe_chip">✨ Une courte glisse sur . ou , ouvre ses symboles aussitôt - glissez dessus et relâchez pour l\'écrire.</string>
+    <string name="keyboard_skin_title">Apparence du clavier</string>
+    <string name="keyboard_skin_summary">L\'apparence des touches, de la barre de suggestions et des panneaux. Classique est l\'apparence d\'origine d\'AdaptKey ; le style Gboard utilise des couleurs plus douces, des touches plus arrondies et une touche Entrée mise en valeur.</string>
+    <string name="keyboard_skin_classic">Classique</string>
+    <string name="keyboard_skin_gboard">Style Gboard (suit le système)</string>
+    <string name="keyboard_skin_gboard_light">Style Gboard clair</string>
+    <string name="keyboard_skin_gboard_dark">Style Gboard sombre</string>
 </resources>
 

@@ -494,5 +494,11 @@
     <string name="d626_tip_gesture_language_swipe">✨ Σάρωση στο πλήκτρο διαστήματος αλλάζει γλώσσα - χωρίς μενού.</string>
     <string name="d626_tip_gesture_dismiss">✨ Σάρωση προς τα κάτω κρύβει το πληκτρολόγιο - μία σάρωση, τέλος.</string>
     <string name="d632_tip_alt_swipe_chip">✨ Ένα γρήγορο σάρωμα στο . ή στο , ανοίγει αμέσως τα σύμβολα - σαρώστε μέχρι ένα σύμβολο και αφήστε, θα γραφτεί.</string>
+    <string name="keyboard_skin_title">Εμφάνιση πληκτρολογίου</string>
+    <string name="keyboard_skin_summary">Η εμφάνιση των πλήκτρων, της γραμμής προτάσεων και των πάνελ. Το Κλασικό είναι η αρχική εμφάνιση του AdaptKey· το στυλ Gboard χρησιμοποιεί πιο απαλά χρώματα, πιο στρογγυλά πλήκτρα και τονισμένο πλήκτρο Enter.</string>
+    <string name="keyboard_skin_classic">Κλασικό</string>
+    <string name="keyboard_skin_gboard">Στυλ Gboard (ακολουθεί το σύστημα)</string>
+    <string name="keyboard_skin_gboard_light">Στυλ Gboard, ανοιχτό</string>
+    <string name="keyboard_skin_gboard_dark">Στυλ Gboard, σκούρο</string>
 </resources>
 

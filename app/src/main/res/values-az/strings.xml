@@ -434,5 +434,11 @@
     <string name="d626_tip_gesture_language_swipe">✨ Boşluq düyməsində sürüşdürmə dili dəyişir - menyusuz.</string>
     <string name="d626_tip_gesture_dismiss">✨ Aşağı sürüşdürmə klaviaturanı gizlədir - bir sürüşdürmə, hazır.</string>
     <string name="d632_tip_alt_swipe_chip">✨ . və ya , düyməsində sürətli sürüşdürmə simvolları dərhal açır - bir simvola sürüşdürün və yazması üçün buraxın.</string>
+    <string name="keyboard_skin_title">Klaviatura görünüşü</string>
+    <string name="keyboard_skin_summary">Düymələrin, təklif zolağının və panellərin görünüşü. Klassik – AdaptKey-in orijinal görünüşüdür; Gboard üslubu daha yumşaq rənglər, daha yumru düymələr və vurğulanmış Enter düyməsi istifadə edir.</string>
+    <string name="keyboard_skin_classic">Klassik</string>
+    <string name="keyboard_skin_gboard">Gboard üslubu (sistemə uyğun)</string>
+    <string name="keyboard_skin_gboard_light">Gboard üslubu, açıq</string>
+    <string name="keyboard_skin_gboard_dark">Gboard üslubu, tünd</string>
 </resources>
 

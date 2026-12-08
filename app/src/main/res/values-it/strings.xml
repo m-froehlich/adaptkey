@@ -434,5 +434,11 @@
     <string name="d626_tip_gesture_language_swipe">✨ Scorrere sulla barra spaziatrice cambia lingua - senza menu.</string>
     <string name="d626_tip_gesture_dismiss">✨ Scorrere verso il basso nasconde la tastiera - uno swipe e basta.</string>
     <string name="d632_tip_alt_swipe_chip">✨ Una scorrata veloce su . o , apre i suoi simboli all\'istante - scorri sopra e rilascia per scriverlo.</string>
+    <string name="keyboard_skin_title">Aspetto della tastiera</string>
+    <string name="keyboard_skin_summary">L\'aspetto dei tasti, della barra dei suggerimenti e dei pannelli. Classico è l\'aspetto originale di AdaptKey; lo stile Gboard usa colori più morbidi, tasti più arrotondati e un tasto Invio evidenziato.</string>
+    <string name="keyboard_skin_classic">Classico</string>
+    <string name="keyboard_skin_gboard">Stile Gboard (segue il sistema)</string>
+    <string name="keyboard_skin_gboard_light">Stile Gboard chiaro</string>
+    <string name="keyboard_skin_gboard_dark">Stile Gboard scuro</string>
 </resources>
 

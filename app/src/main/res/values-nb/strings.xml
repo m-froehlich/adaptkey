@@ -434,5 +434,11 @@
     <string name="d626_tip_gesture_language_swipe">✨ Å sveipe på mellomromstasten bytter språk - uten meny.</string>
     <string name="d626_tip_gesture_dismiss">✨ Å sveipe nedover skjuler tastaturet - ett sveip, ferdig.</string>
     <string name="d632_tip_alt_swipe_chip">✨ Et raskt sveip på . eller , åpner symbolene med en gang - sveip til et tegn og slipp for å skrive det.</string>
+    <string name="keyboard_skin_title">Tastaturutseende</string>
+    <string name="keyboard_skin_summary">Utseendet på tastene, forslagslinjen og panelene. Klassisk er AdaptKeys opprinnelige utseende; Gboard-stil bruker mykere farger, rundere taster og en fremhevet Enter-tast.</string>
+    <string name="keyboard_skin_classic">Klassisk</string>
+    <string name="keyboard_skin_gboard">Gboard-stil (følger systemet)</string>
+    <string name="keyboard_skin_gboard_light">Gboard-stil, lys</string>
+    <string name="keyboard_skin_gboard_dark">Gboard-stil, mørk</string>
 </resources>
 

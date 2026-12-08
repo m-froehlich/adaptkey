@@ -434,5 +434,11 @@
     <string name="d626_tip_gesture_language_swipe">✨ Pyyhkäisy välilyönnillä vaihtaa kieltä - ilman valikkoa.</string>
     <string name="d626_tip_gesture_dismiss">✨ Pyyhkäisy alaspäin piilottaa näppäimistön - yksi pyyhkäisy, valmista.</string>
     <string name="d632_tip_alt_swipe_chip">✨ Nopea pyyhkäisy pisteessä tai pilkussa avaa symbolit heti - pyyhkäise merkille ja päästä irti, niin se kirjoittuu.</string>
+    <string name="keyboard_skin_title">Näppäimistön ulkoasu</string>
+    <string name="keyboard_skin_summary">Näppäinten, ehdotuspalkin ja paneelien ulkoasu. Klassinen on AdaptKeyn alkuperäinen ulkoasu; Gboard-tyyli käyttää pehmeämpiä värejä, pyöreämpiä näppäimiä ja korostettua Enter-näppäintä.</string>
+    <string name="keyboard_skin_classic">Klassinen</string>
+    <string name="keyboard_skin_gboard">Gboard-tyyli (seuraa järjestelmää)</string>
+    <string name="keyboard_skin_gboard_light">Gboard-tyyli, vaalea</string>
+    <string name="keyboard_skin_gboard_dark">Gboard-tyyli, tumma</string>
 </resources>
 

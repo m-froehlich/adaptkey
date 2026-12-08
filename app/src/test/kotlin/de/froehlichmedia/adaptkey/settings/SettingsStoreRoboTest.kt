@@ -6,6 +6,7 @@ package de.froehlichmedia.adaptkey.settings
 import androidx.preference.PreferenceManager
 import de.froehlichmedia.adaptkey.keyboard.CombinedKeyMode
 import de.froehlichmedia.adaptkey.prediction.LlmActivationThreshold
+import de.froehlichmedia.adaptkey.theme.KeyboardSkin
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -30,6 +31,17 @@ class SettingsStoreRoboTest {
         val settings = SettingsStore.load(context)
         assertEquals(LlmActivationThreshold.DEFAULT, settings.llmActivationThreshold)
         assertEquals(true, settings.commaLineNotSentenceStart)
+    }
+    
+    @Test
+    fun keyboardSkinDefaultsToClassicAndReadsStoredValue() {
+        val context = RuntimeEnvironment.getApplication()
+        assertEquals(KeyboardSkin.CLASSIC, SettingsStore.load(context).keyboardSkin)
+        assertEquals(KeyboardSkin.CLASSIC.key, SettingsStore.DEF_KEYBOARD_SKIN)
+        PreferenceManager.getDefaultSharedPreferences(context).edit()
+            .putString(SettingsStore.KEY_KEYBOARD_SKIN, "gboard_dark")
+            .commit()
+        assertEquals(KeyboardSkin.GBOARD_DARK, SettingsStore.load(context).keyboardSkin)
     }
     
     @Test

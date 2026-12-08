@@ -434,5 +434,11 @@
     <string name="d626_tip_gesture_language_swipe">✨ Vilkošana pa atstarpes taustiņu maina valodu - bez izvēlnes.</string>
     <string name="d626_tip_gesture_dismiss">✨ Vilkošana uz leju paslēpj tastatūru - viens vilciens, gatavs.</string>
     <string name="d632_tip_alt_swipe_chip">✨ Ātra vilkšana pa punktu vai komatu uzreiz atver simbolus - velciet līdz zīmei un atlaidiet, un tā tiks ierakstīta.</string>
+    <string name="keyboard_skin_title">Tastatūras izskats</string>
+    <string name="keyboard_skin_summary">Taustiņu, ieteikumu joslas un paneļu izskats. Klasiskais ir AdaptKey sākotnējais izskats; Gboard stils izmanto maigākas krāsas, apaļākus taustiņus un izceltu taustiņu Enter.</string>
+    <string name="keyboard_skin_classic">Klasiskais</string>
+    <string name="keyboard_skin_gboard">Gboard stils (atbilstoši sistēmai)</string>
+    <string name="keyboard_skin_gboard_light">Gboard stils, gaišs</string>
+    <string name="keyboard_skin_gboard_dark">Gboard stils, tumšs</string>
 </resources>
 

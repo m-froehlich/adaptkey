@@ -14,6 +14,7 @@ import de.froehlichmedia.adaptkey.keyboard.KeyProportions
 import de.froehlichmedia.adaptkey.keyboard.KeyboardLayout
 import de.froehlichmedia.adaptkey.prediction.LlmActivationThreshold
 import de.froehlichmedia.adaptkey.suggestion.SuggestionConfig
+import de.froehlichmedia.adaptkey.theme.KeyboardSkin
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
@@ -232,6 +233,16 @@ class SettingsMapperTest {
             BottomInsetMode.AUTO,
             SettingsMapper.toAdaptSettings(RawSettings(bottomInsetModeKey = "garbage")).bottomInsetMode
         )
+    }
+    
+    @Test
+    fun `keyboardSkin resolves the stored key, defaulting to classic`() {
+        assertEquals(KeyboardSkin.CLASSIC, SettingsMapper.toAdaptSettings(RawSettings()).keyboardSkin)
+        assertEquals(KeyboardSkin.CLASSIC, AdaptSettings().keyboardSkin)
+        for (skin in KeyboardSkin.entries) {
+            assertEquals(skin, SettingsMapper.toAdaptSettings(RawSettings(keyboardSkinKey = skin.key)).keyboardSkin)
+        }
+        assertEquals(KeyboardSkin.CLASSIC, SettingsMapper.toAdaptSettings(RawSettings(keyboardSkinKey = "garbage")).keyboardSkin)
     }
     
     @Test

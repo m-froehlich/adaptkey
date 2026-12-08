@@ -434,5 +434,11 @@
     <string name="d626_tip_gesture_language_swipe">✨ Pühkimine tühikuklahvil vahetab keelt - ilma menüüta.</string>
     <string name="d626_tip_gesture_dismiss">✨ Pühkimine allapoole peidab klaviatuuri - üks pühkimus, valmis.</string>
     <string name="d632_tip_alt_swipe_chip">✨ Kiire pühkimine punktil või kommal avab sümbolid kohe - pühkige sümbolini ja vabastage, see kirjutatakse.</string>
+    <string name="keyboard_skin_title">Klaviatuuri välimus</string>
+    <string name="keyboard_skin_summary">Klahvide, soovituste riba ja paneelide välimus. Klassikaline on AdaptKey algne välimus; Gboardi stiil kasutab pehmemaid värve, ümaramaid klahve ja esiletõstetud sisestusklahvi.</string>
+    <string name="keyboard_skin_classic">Klassikaline</string>
+    <string name="keyboard_skin_gboard">Gboardi stiil (järgib süsteemi)</string>
+    <string name="keyboard_skin_gboard_light">Gboardi stiil, hele</string>
+    <string name="keyboard_skin_gboard_dark">Gboardi stiil, tume</string>
 </resources>
 

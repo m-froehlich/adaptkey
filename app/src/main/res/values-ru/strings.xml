@@ -434,5 +434,11 @@
     <string name="d626_tip_gesture_language_swipe">✨ Смахивание по пробелу меняет язык - без меню.</string>
     <string name="d626_tip_gesture_dismiss">✨ Смахивание вниз скрывает клавиатуру - один жест и готово.</string>
     <string name="d632_tip_alt_swipe_chip">✨ Быстрый свайп по . или , сразу открывает символы - доведите до нужного и отпустите.</string>
+    <string name="keyboard_skin_title">Оформление клавиатуры</string>
+    <string name="keyboard_skin_summary">Внешний вид клавиш, панели подсказок и панелей. Классическое — исходное оформление AdaptKey; стиль Gboard использует более мягкие цвета, скруглённые клавиши и выделенную клавишу Enter.</string>
+    <string name="keyboard_skin_classic">Классическое</string>
+    <string name="keyboard_skin_gboard">Стиль Gboard (как в системе)</string>
+    <string name="keyboard_skin_gboard_light">Стиль Gboard, светлый</string>
+    <string name="keyboard_skin_gboard_dark">Стиль Gboard, тёмный</string>
 </resources>
 

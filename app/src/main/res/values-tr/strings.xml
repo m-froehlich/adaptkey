@@ -434,5 +434,11 @@
     <string name="d626_tip_gesture_language_swipe">✨ Boşluk tuşunda kaydırmak dili değiştirir - menü gerekmez.</string>
     <string name="d626_tip_gesture_dismiss">✨ Aşağı kaydırmak klavyeyi gizler - tek kaydırma, tamam.</string>
     <string name="d632_tip_alt_swipe_chip">✨ . veya , tuşunda hızlı bir kaydırma simgeleri anında açar - bir simgeye kaydırın ve yazması için bırakın.</string>
+    <string name="keyboard_skin_title">Klavye görünümü</string>
+    <string name="keyboard_skin_summary">Tuşların, öneri çubuğunun ve panellerin görünümü. Klasik, AdaptKey\'in özgün görünümüdür; Gboard stili daha yumuşak renkler, daha yuvarlak tuşlar ve vurgulu bir Enter tuşu kullanır.</string>
+    <string name="keyboard_skin_classic">Klasik</string>
+    <string name="keyboard_skin_gboard">Gboard stili (sistemi izler)</string>
+    <string name="keyboard_skin_gboard_light">Gboard stili, açık</string>
+    <string name="keyboard_skin_gboard_dark">Gboard stili, koyu</string>
 </resources>
 

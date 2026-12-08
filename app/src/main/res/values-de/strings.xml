@@ -494,5 +494,11 @@
     <string name="d626_tip_gesture_language_swipe">✨ Auf der Leertaste wischen wechselt die Sprache - ohne Menü.</string>
     <string name="d626_tip_gesture_dismiss">✨ Nach unten wischen blendet die Tastatur aus - ein Wisch, fertig.</string>
     <string name="d632_tip_alt_swipe_chip">✨ Kurzes Wischen auf . oder , öffnet die Symbole sofort - auf ein Zeichen ziehen und loslassen.</string>
+    <string name="keyboard_skin_title">Tastatur-Design</string>
+    <string name="keyboard_skin_summary">Das Aussehen der Tasten, der Vorschlagsleiste und der Panels. Klassisch ist das ursprüngliche AdaptKey-Design; der Gboard-Stil nutzt weichere Farben, rundere Tasten und eine farbig hervorgehobene Enter-Taste.</string>
+    <string name="keyboard_skin_classic">Klassisch</string>
+    <string name="keyboard_skin_gboard">Gboard-Stil (folgt dem System)</string>
+    <string name="keyboard_skin_gboard_light">Gboard-Stil hell</string>
+    <string name="keyboard_skin_gboard_dark">Gboard-Stil dunkel</string>
 </resources>
 
