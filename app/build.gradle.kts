@@ -166,8 +166,18 @@ android {
         // indexed screens, per-locale keywords) plus the test-worker heap bump they need; full suite
         // green on the bumped state (2,196 per variant, 0 failures); device-glance build follows this
         // commit - the device round accepts on 1.4.33/669; push rides the user's own git push.
-        versionCode = 669
-        versionName = "1.4.33"
+        // D-636 (2026-12-08): the alt-hints-visibility round's concluding bump, arrived by merging the
+        // user's own open GitHub PR 25 (merge-first) - both corner glyph families (right/left hints, the
+        // +- sign-flip glyph, the D-98 more-alternatives triangle) behind one draw-only gate, default ON;
+        // popups, long-press, the D-614 hysteresis and all swipes untouched. The PR's show_key_hints key
+        // renamed to the schema-conform d636_alt_hints_visible, the switch moved onto the layout
+        // sub-screen the PR's flat-file edit had missed, search-keyword rows added, the hierarchy-pin
+        // fixtures grown with the new key; the kept deviations (triangle hides when OFF, PR wording)
+        // documented in the plan's section 5 addendum. Full suite green on the bumped state (2,204 per
+        // variant, 0 failures); device-glance build follows this commit - the device round accepts on
+        // 1.4.34/670; push rides the user's own git push.
+        versionCode = 670
+        versionName = "1.4.34"
         // The ONNX Runtime native libs (tier-3 mini-LLM) ship per ABI; keep only the ones real phones
         // use (arm64 + 32-bit arm), dropping the emulator-only x86/x86_64 libs (~43 MB). Device testing
         // of tier 3 therefore needs an arm device, not an x86_64 emulator.
