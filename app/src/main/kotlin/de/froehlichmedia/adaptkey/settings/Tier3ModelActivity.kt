@@ -121,6 +121,7 @@ class Tier3ModelActivity : SettingsScreenActivity() {
         downloadButton = findViewById(R.id.tier3_download)
         importButton = findViewById(R.id.tier3_import)
         removeButton = findViewById(R.id.tier3_remove)
+        SettingsButtons.applyDestructive(removeButton)
         
         downloadButton.setOnClickListener { openDownloadPage() }
         importButton.setOnClickListener { startImport() }

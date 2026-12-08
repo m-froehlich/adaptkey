@@ -72,7 +72,8 @@
         </LinearLayout>
 
         <!-- The manual browser-download + import path: always shown in the offline build, collapsed
-             behind the disclosure row in the online build. -->
+             behind the disclosure row in the online build. Outlined in both: secondary to the filled
+             "Download & install" (SettingsButtons); Remove is outlined with error-coloured text. -->
         <LinearLayout
             android:id="@+id/tier3_manual_section"
             android:layout_width="match_parent"
@@ -86,15 +87,17 @@
                 android:text="@string/net_manual_hint"
                 android:visibility="gone" />
 
-            <Button
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/tier3_download"
+                style="?attr/materialButtonOutlinedStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:text="@string/c06_model_download" />
 
-            <Button
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/tier3_import"
+                style="?attr/materialButtonOutlinedStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
@@ -102,8 +105,9 @@
 
         </LinearLayout>
 
-        <Button
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/tier3_remove"
+            style="?attr/materialButtonOutlinedStyle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"

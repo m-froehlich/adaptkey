@@ -41,8 +41,15 @@ object DirectDownloadUi {
         }
     }
     
-    /** "Downloading … 12 MB / 50 MB" (or without the total when the server declared none). */
+    /**
+     * "Downloading … 12 MB / 50 MB" (or without the total when the server declared none, and just
+     * "Downloading …" until the first bytes or a declared size arrive - never a bare "0 B").
+     */
     fun progressText(context: Context, bytesRead: Long, totalBytes: Long): String {
+        if (bytesRead <= 0 && totalBytes <= 0) {
+            // Every locale puts the size placeholder last, so this is the plain "Downloading …".
+            return context.getString(R.string.net_progress_unknown, "").trimEnd()
+        }
         val read = Formatter.formatShortFileSize(context, bytesRead)
         return if (totalBytes > 0) {
             context.getString(R.string.net_progress, read, Formatter.formatShortFileSize(context, totalBytes))
