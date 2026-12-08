@@ -9,6 +9,7 @@ import android.content.res.Resources
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
+import android.util.Log
 import androidx.annotation.StringRes
 import de.froehlichmedia.adaptkey.R
 import java.util.Locale
@@ -46,6 +47,7 @@ class SettingsSearchIndex(val items: List<SettingsSearchItem>, private val engin
 
     companion object {
         const val MAX_RESULTS = 30
+        private const val TAG = "SettingsSearchIndex"
         const val BREADCRUMB_SEPARATOR = " › "
         private const val SUMMARY_MAX_CHARS = 110
 
@@ -74,7 +76,18 @@ class SettingsSearchIndex(val items: List<SettingsSearchItem>, private val engin
             val mainHandler = Handler(Looper.getMainLooper())
             // Queued behind the build on the same single thread, so this never waits for long.
             executor.execute {
-                val index = runCatching { future.get() }.getOrNull() ?: return@execute
+                val index = try {
+                    future.get()
+                } catch (e: Exception) {
+                    // Not cached, so the next load() retries.
+                    Log.e(TAG, "Building the settings search index failed", e)
+                    synchronized(this) {
+                        if (cached?.second === future) {
+                            cached = null
+                        }
+                    }
+                    return@execute
+                }
                 mainHandler.post { onReady(index) }
             }
             return future
