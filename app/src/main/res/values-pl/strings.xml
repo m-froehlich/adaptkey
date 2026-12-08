@@ -442,6 +442,6 @@
     <string name="settings_screen_layout_summary">Rząd cyfr, dodatkowe klawisze, odstępy, szerokości klawiszy, miejsce pod klawiaturą</string>
     <string name="settings_screen_feedback_summary">Dźwięk klawiszy i wibracje</string>
     <string name="settings_screen_backup_diagnostics_summary">Eksport i import ustawień, dziennik diagnostyczny</string>
-    <string name="settings_screen_info_summary">Prywatność, licencja, wersja, wprowadzenie, przegląd funkcji, język aplikacji</string>
+    <string name="settings_screen_info_summary">Prywatność, licencja, wersja, wprowadzenie, przegląd funkcji</string>
 </resources>
 

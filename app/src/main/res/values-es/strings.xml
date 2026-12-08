@@ -442,6 +442,6 @@
     <string name="settings_screen_layout_summary">Fila de números, teclas adicionales, espaciado, anchos de tecla, espacio bajo el teclado</string>
     <string name="settings_screen_feedback_summary">Sonido de teclas y vibración</string>
     <string name="settings_screen_backup_diagnostics_summary">Exportar e importar ajustes, registro de diagnóstico</string>
-    <string name="settings_screen_info_summary">Privacidad, licencia, versión, introducción, resumen de funciones, idioma de la app</string>
+    <string name="settings_screen_info_summary">Privacidad, licencia, versión, introducción, resumen de funciones</string>
 </resources>
 

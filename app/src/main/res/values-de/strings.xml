@@ -502,6 +502,6 @@
     <string name="settings_screen_layout_summary">Zahlenreihe, Zusatztasten, Abstände, Tastenbreiten, Platz unter der Tastatur</string>
     <string name="settings_screen_feedback_summary">Tastenton und Vibration</string>
     <string name="settings_screen_backup_diagnostics_summary">Einstellungen exportieren und importieren, Diagnoseprotokoll</string>
-    <string name="settings_screen_info_summary">Datenschutz, Lizenz, Version, Einführung, Funktionsübersicht, App-Sprache</string>
+    <string name="settings_screen_info_summary">Datenschutz, Lizenz, Version, Einführung, Funktionsübersicht</string>
 </resources>
 

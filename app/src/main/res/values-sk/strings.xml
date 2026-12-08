@@ -442,6 +442,6 @@
     <string name="settings_screen_layout_summary">Rad číslic, doplnkové klávesy, medzery, šírky kláves, miesto pod klávesnicou</string>
     <string name="settings_screen_feedback_summary">Zvuk kláves a vibrácie</string>
     <string name="settings_screen_backup_diagnostics_summary">Export a import nastavení, diagnostický denník</string>
-    <string name="settings_screen_info_summary">Súkromie, licencia, verzia, úvod, prehľad funkcií, jazyk aplikácie</string>
+    <string name="settings_screen_info_summary">Súkromie, licencia, verzia, úvod, prehľad funkcií</string>
 </resources>
 

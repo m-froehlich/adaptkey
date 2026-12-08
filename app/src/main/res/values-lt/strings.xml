@@ -442,6 +442,6 @@
     <string name="settings_screen_layout_summary">Skaičių eilutė, papildomi klavišai, tarpai, klavišų pločiai, vieta po klaviatūra</string>
     <string name="settings_screen_feedback_summary">Klavišų garsas ir vibracija</string>
     <string name="settings_screen_backup_diagnostics_summary">Nustatymų eksportas ir importas, diagnostikos žurnalas</string>
-    <string name="settings_screen_info_summary">Privatumas, licencija, versija, įvadas, funkcijų apžvalga, programos kalba</string>
+    <string name="settings_screen_info_summary">Privatumas, licencija, versija, įvadas, funkcijų apžvalga</string>
 </resources>
 

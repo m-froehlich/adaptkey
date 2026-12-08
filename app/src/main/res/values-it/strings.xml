@@ -442,6 +442,6 @@
     <string name="settings_screen_layout_summary">Riga dei numeri, tasti aggiuntivi, spaziature, larghezze dei tasti, spazio sotto la tastiera</string>
     <string name="settings_screen_feedback_summary">Suono dei tasti e vibrazione</string>
     <string name="settings_screen_backup_diagnostics_summary">Esportazione e importazione delle impostazioni, registro diagnostico</string>
-    <string name="settings_screen_info_summary">Privacy, licenza, versione, introduzione, panoramica delle funzioni, lingua dell\'app</string>
+    <string name="settings_screen_info_summary">Privacy, licenza, versione, introduzione, panoramica delle funzioni</string>
 </resources>
 

@@ -442,6 +442,6 @@
     <string name="settings_screen_layout_summary">Raqamlar qatori, qo‘shimcha tugmalar, oraliqlar, tugma kengliklari, klaviatura ostidagi joy</string>
     <string name="settings_screen_feedback_summary">Tugma ovozi va tebranish</string>
     <string name="settings_screen_backup_diagnostics_summary">Sozlamalarni eksport va import qilish, diagnostika jurnali</string>
-    <string name="settings_screen_info_summary">Maxfiylik, litsenziya, versiya, tanishuv, funksiyalar sharhi, ilova tili</string>
+    <string name="settings_screen_info_summary">Maxfiylik, litsenziya, versiya, tanishuv, funksiyalar sharhi</string>
 </resources>
 

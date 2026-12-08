@@ -442,6 +442,6 @@
     <string name="settings_screen_layout_summary">Számsor, extra billentyűk, térközök, billentyűszélességek, hely a billentyűzet alatt</string>
     <string name="settings_screen_feedback_summary">Billentyűhang és rezgés</string>
     <string name="settings_screen_backup_diagnostics_summary">Beállítások exportálása és importálása, diagnosztikai napló</string>
-    <string name="settings_screen_info_summary">Adatvédelem, licenc, verzió, bemutató, funkcióáttekintés, alkalmazás nyelve</string>
+    <string name="settings_screen_info_summary">Adatvédelem, licenc, verzió, bemutató, funkcióáttekintés</string>
 </resources>
 

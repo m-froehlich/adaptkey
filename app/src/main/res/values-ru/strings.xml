@@ -442,6 +442,6 @@
     <string name="settings_screen_layout_summary">Ряд цифр, дополнительные клавиши, отступы, ширина клавиш, место под клавиатурой</string>
     <string name="settings_screen_feedback_summary">Звук клавиш и вибрация</string>
     <string name="settings_screen_backup_diagnostics_summary">Экспорт и импорт настроек, журнал диагностики</string>
-    <string name="settings_screen_info_summary">Конфиденциальность, лицензия, версия, введение, обзор функций, язык приложения</string>
+    <string name="settings_screen_info_summary">Конфиденциальность, лицензия, версия, введение, обзор функций</string>
 </resources>
 

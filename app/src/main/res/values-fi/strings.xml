@@ -442,6 +442,6 @@
     <string name="settings_screen_layout_summary">Numerorivi, lisänäppäimet, välit, näppäinten leveydet, tila näppäimistön alla</string>
     <string name="settings_screen_feedback_summary">Näppäinääni ja värinä</string>
     <string name="settings_screen_backup_diagnostics_summary">Asetusten vienti ja tuonti, diagnostiikkaloki</string>
-    <string name="settings_screen_info_summary">Tietosuoja, lisenssi, versio, esittely, ominaisuuksien yleiskatsaus, sovelluksen kieli</string>
+    <string name="settings_screen_info_summary">Tietosuoja, lisenssi, versio, esittely, ominaisuuksien yleiskatsaus</string>
 </resources>
 

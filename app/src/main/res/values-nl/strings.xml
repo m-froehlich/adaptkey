@@ -442,6 +442,6 @@
     <string name="settings_screen_layout_summary">Cijferrij, extra toetsen, tussenruimte, toetsbreedtes, ruimte onder het toetsenbord</string>
     <string name="settings_screen_feedback_summary">Toetsgeluid en trillen</string>
     <string name="settings_screen_backup_diagnostics_summary">Instellingen exporteren en importeren, diagnoselogboek</string>
-    <string name="settings_screen_info_summary">Privacy, licentie, versie, introductie, functieoverzicht, app-taal</string>
+    <string name="settings_screen_info_summary">Privacy, licentie, versie, introductie, functieoverzicht</string>
 </resources>
 

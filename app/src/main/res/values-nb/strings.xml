@@ -442,6 +442,6 @@
     <string name="settings_screen_layout_summary">Tallrad, ekstra taster, avstander, tastebredder, plass under tastaturet</string>
     <string name="settings_screen_feedback_summary">Tastelyd og vibrasjon</string>
     <string name="settings_screen_backup_diagnostics_summary">Eksport og import av innstillinger, diagnoselogg</string>
-    <string name="settings_screen_info_summary">Personvern, lisens, versjon, introduksjon, funksjonsoversikt, appspråk</string>
+    <string name="settings_screen_info_summary">Personvern, lisens, versjon, introduksjon, funksjonsoversikt</string>
 </resources>
 

@@ -442,6 +442,6 @@
     <string name="settings_screen_layout_summary">Numbririda, lisaklahvid, vahed, klahvide laiused, ruum klaviatuuri all</string>
     <string name="settings_screen_feedback_summary">Klahviheli ja vibratsioon</string>
     <string name="settings_screen_backup_diagnostics_summary">Seadete eksport ja import, diagnostikalogi</string>
-    <string name="settings_screen_info_summary">Privaatsus, litsents, versioon, tutvustus, funktsioonide ülevaade, rakenduse keel</string>
+    <string name="settings_screen_info_summary">Privaatsus, litsents, versioon, tutvustus, funktsioonide ülevaade</string>
 </resources>
 

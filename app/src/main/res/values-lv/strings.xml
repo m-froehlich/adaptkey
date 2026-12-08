@@ -442,6 +442,6 @@
     <string name="settings_screen_layout_summary">Ciparu rinda, papildu taustiņi, atstarpes, taustiņu platumi, vieta zem tastatūras</string>
     <string name="settings_screen_feedback_summary">Taustiņu skaņa un vibrācija</string>
     <string name="settings_screen_backup_diagnostics_summary">Iestatījumu eksports un imports, diagnostikas žurnāls</string>
-    <string name="settings_screen_info_summary">Privātums, licence, versija, ievads, funkciju pārskats, lietotnes valoda</string>
+    <string name="settings_screen_info_summary">Privātums, licence, versija, ievads, funkciju pārskats</string>
 </resources>
 

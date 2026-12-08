@@ -442,6 +442,6 @@
     <string name="settings_screen_layout_summary">Sifferrad, extra tangenter, avstånd, tangentbredder, utrymme under tangentbordet</string>
     <string name="settings_screen_feedback_summary">Tangentljud och vibration</string>
     <string name="settings_screen_backup_diagnostics_summary">Export och import av inställningar, diagnoslogg</string>
-    <string name="settings_screen_info_summary">Integritet, licens, version, introduktion, funktionsöversikt, appspråk</string>
+    <string name="settings_screen_info_summary">Integritet, licens, version, introduktion, funktionsöversikt</string>
 </resources>
 

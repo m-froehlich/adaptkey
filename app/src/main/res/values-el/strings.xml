@@ -502,6 +502,6 @@
     <string name="settings_screen_layout_summary">Σειρά αριθμών, επιπλέον πλήκτρα, αποστάσεις, πλάτη πλήκτρων, χώρος κάτω από το πληκτρολόγιο</string>
     <string name="settings_screen_feedback_summary">Ήχος πλήκτρων και δόνηση</string>
     <string name="settings_screen_backup_diagnostics_summary">Εξαγωγή και εισαγωγή ρυθμίσεων, αρχείο διαγνωστικών</string>
-    <string name="settings_screen_info_summary">Απόρρητο, άδεια, έκδοση, εισαγωγή, επισκόπηση λειτουργιών, γλώσσα εφαρμογής</string>
+    <string name="settings_screen_info_summary">Απόρρητο, άδεια, έκδοση, εισαγωγή, επισκόπηση λειτουργιών</string>
 </resources>
 

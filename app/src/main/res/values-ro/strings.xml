@@ -442,6 +442,6 @@
     <string name="settings_screen_layout_summary">Rândul de cifre, taste suplimentare, spațiere, lățimea tastelor, spațiu sub tastatură</string>
     <string name="settings_screen_feedback_summary">Sunetul tastelor și vibrații</string>
     <string name="settings_screen_backup_diagnostics_summary">Exportul și importul setărilor, jurnal de diagnosticare</string>
-    <string name="settings_screen_info_summary">Confidențialitate, licență, versiune, introducere, prezentarea funcțiilor, limba aplicației</string>
+    <string name="settings_screen_info_summary">Confidențialitate, licență, versiune, introducere, prezentarea funcțiilor</string>
 </resources>
 

@@ -545,6 +545,6 @@
     <string name="settings_screen_layout_summary">Number row, extra keys, spacing, key widths, room below the keyboard</string>
     <string name="settings_screen_feedback_summary">Key sound and vibration</string>
     <string name="settings_screen_backup_diagnostics_summary">Export and import settings, diagnostic log</string>
-    <string name="settings_screen_info_summary">Privacy, licence, version, introduction, feature overview, app language</string>
+    <string name="settings_screen_info_summary">Privacy, licence, version, introduction, feature overview</string>
 </resources>
 

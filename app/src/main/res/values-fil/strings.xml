@@ -442,6 +442,6 @@
     <string name="settings_screen_layout_summary">Hanay ng numero, mga dagdag na key, pagitan, lapad ng key, espasyo sa ilalim ng keyboard</string>
     <string name="settings_screen_feedback_summary">Tunog ng key at vibration</string>
     <string name="settings_screen_backup_diagnostics_summary">Pag-export at pag-import ng settings, diagnostic log</string>
-    <string name="settings_screen_info_summary">Privacy, lisensya, bersyon, pagpapakilala, buod ng mga feature, wika ng app</string>
+    <string name="settings_screen_info_summary">Privacy, lisensya, bersyon, pagpapakilala, buod ng mga feature</string>
 </resources>
 
