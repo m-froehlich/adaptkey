@@ -10,6 +10,7 @@ import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.RectF
+import android.graphics.Typeface
 import android.media.AudioAttributes
 import android.media.SoundPool
 import android.os.Build
@@ -27,7 +28,6 @@ import android.view.HapticFeedbackConstants
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewConfiguration
-import androidx.core.content.ContextCompat
 import kotlin.math.abs
 import java.util.Locale
 import de.froehlichmedia.adaptkey.R
@@ -42,6 +42,9 @@ import de.froehlichmedia.adaptkey.gesture.TouchSequenceTracker
 import de.froehlichmedia.adaptkey.glide.GlideGestureController
 import de.froehlichmedia.adaptkey.glide.GlideKeyGeometry
 import de.froehlichmedia.adaptkey.glide.GlidePoint
+import de.froehlichmedia.adaptkey.theme.KeyStyle
+import de.froehlichmedia.adaptkey.theme.Skin
+import de.froehlichmedia.adaptkey.theme.SkinResolver
 import de.froehlichmedia.adaptkey.touch.AmbiguityBands
 import de.froehlichmedia.adaptkey.touch.AmbiguityResult
 import de.froehlichmedia.adaptkey.touch.KeyBox
@@ -1077,27 +1080,36 @@ class AdaptKeyboardView @JvmOverloads constructor(
     private val rowHeightPx = dp(54f)
     // D-21 (§13): a few px of cell padding between keys (Gboard-like) so they read as separate keys.
     private val gapPx = dp(5f)
-    private val keyRadiusPx = dp(6f)
+    private var keyRadiusPx = dp(6f)
     
-    private val keyPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = ContextCompat.getColor(context, R.color.key_background)
-    }
+    // The resolved skin (colours, key shapes); [applySkin] pushes it into the Paints below.
+    private var skin: Skin = SkinResolver.classic(context)
+    private var keyInsetXPx = 0f
+    private var keyInsetYPx = 0f
+    private var keyShadowPx = 0f
+    // Scratch rects for the per-key draw, so onDraw allocates nothing.
+    private val keyDrawRect = RectF()
+    private val keyShadowRect = RectF()
+    private val popupCellRect = RectF()
     
-    private val specialKeyPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = ContextCompat.getColor(context, R.color.key_background_special)
+    private val keyPaint = Paint(Paint.ANTI_ALIAS_FLAG)
+    
+    private val specialKeyPaint = Paint(Paint.ANTI_ALIAS_FLAG)
+    private val switchKeyPaint = Paint(Paint.ANTI_ALIAS_FLAG)
+    private val accentKeyPaint = Paint(Paint.ANTI_ALIAS_FLAG)
+    private val keyShadowPaint = Paint(Paint.ANTI_ALIAS_FLAG)
+    private val keyBorderPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        style = Paint.Style.STROKE
     }
     
     // D-04: a distinct pressed colour (not key_background_special, which the special keys already use at
     // rest) so every key - including the space bar, shift and enter - visibly flashes when pressed.
-    private val pressedKeyPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = ContextCompat.getColor(context, R.color.key_background_pressed)
-    }
+    private val pressedKeyPaint = Paint(Paint.ANTI_ALIAS_FLAG)
     
     // D-337: a bold stroked border drawn around the Shift key while Caps Lock is engaged (Option A: a
     // persistent frame, visually distinct from the momentary pressedKeyPaint fill flash). Does not change the
     // key's size or position - only an overlay stroke, so neighbour keys and hit-targets stay untouched.
     private val capsLockBorderPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = ContextCompat.getColor(context, R.color.caps_lock_border)
         style = Paint.Style.STROKE
         strokeWidth = dp(3f)
     }
@@ -1106,7 +1118,6 @@ class AdaptKeyboardView @JvmOverloads constructor(
     // the same subtle colour as the corner hint glyphs (key_hint) rather than a new accent colour, since the
     // whole point is a quiet confirmation, not a loud one.
     private val pendingSpaceIndicatorPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = ContextCompat.getColor(context, R.color.key_hint)
         style = Paint.Style.FILL
     }
     
@@ -1116,7 +1127,6 @@ class AdaptKeyboardView @JvmOverloads constructor(
     // Sized and positioned as considered starting points, easy to retune on device feedback - same
     // precedent as every other visual constant in this file.
     private val spaceSwipeHintPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = ContextCompat.getColor(context, R.color.key_hint)
         textAlign = Paint.Align.CENTER
         textSize = dp(14f)
     }
@@ -1125,11 +1135,8 @@ class AdaptKeyboardView @JvmOverloads constructor(
     // dedicated colour, not key_text: the night palette's light key_text would vanish on the amber).
     // The second line is sized between the corner hints (11dp) and the label (20dp), same
     // considered-starting-point precedent as every other visual constant in this file.
-    private val spaceUpdateBackgroundPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = ContextCompat.getColor(context, R.color.space_update_background)
-    }
+    private val spaceUpdateBackgroundPaint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val spaceUpdateTextPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = ContextCompat.getColor(context, R.color.space_update_text)
         textAlign = Paint.Align.CENTER
         textSize = dp(SpaceUpdateMarker.SUB_TEXT_SIZE_DP)
     }
@@ -1137,33 +1144,27 @@ class AdaptKeyboardView @JvmOverloads constructor(
     
     // D-596: the one-shot green "install confirmed" fill, replacing the space key's ordinary paint for
     // the flash duration (see spaceInstalledFlashActive above).
-    private val spaceInstalledFlashPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = ContextCompat.getColor(context, R.color.space_installed_flash)
-    }
+    private val spaceInstalledFlashPaint = Paint(Paint.ANTI_ALIAS_FLAG)
     
     // D-401: the cursor-control gesture's own crosshair - Stage 1 (moving the caret) reuses the app's
     // established accent blue (link_text/caps_lock_border's own colour); Stage 2 (selecting) switches to
     // the already-established "confirmed/active" green (suggestion_learned_text's own colour) rather than
     // introducing either as a new, dedicated colour resource.
     private val cursorControlCursorPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = ContextCompat.getColor(context, R.color.link_text)
         style = Paint.Style.STROKE
         strokeWidth = dp(2.5f)
     }
     private val cursorControlSelectionPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = ContextCompat.getColor(context, R.color.suggestion_learned_text)
         style = Paint.Style.STROKE
         strokeWidth = dp(2.5f)
     }
     
     private val textPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = ContextCompat.getColor(context, R.color.key_text)
         textAlign = Paint.Align.CENTER
         textSize = dp(20f)
     }
     
     private val hintPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = ContextCompat.getColor(context, R.color.key_hint)
         textAlign = Paint.Align.RIGHT
         textSize = dp(11f)
     }
@@ -1171,7 +1172,6 @@ class AdaptKeyboardView @JvmOverloads constructor(
     // D-509: the left corner's own paint - identical to [hintPaint] except its alignment, so a left-corner
     // glyph starts at the key's left-edge inset (the right corner keeps ending at the right-edge inset).
     private val leftHintPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = ContextCompat.getColor(context, R.color.key_hint)
         textAlign = Paint.Align.LEFT
         textSize = dp(11f)
     }
@@ -1181,7 +1181,6 @@ class AdaptKeyboardView @JvmOverloads constructor(
     // per-segment alpha set at draw time, so the shared Paint is mutated only inside this view's own
     // draw call, never while other draws hold it.
     private val glideTrailPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = ContextCompat.getColor(context, R.color.key_hint)
         style = Paint.Style.STROKE
         strokeWidth = dp(2.5f)
         strokeCap = Paint.Cap.ROUND
@@ -1226,16 +1225,11 @@ class AdaptKeyboardView @JvmOverloads constructor(
     // (5 units - a little less than the D-55 space-row gap; a half-cell was too much).
     private val popupSingleNudgePx = dp(5f)
     
-    private val popupBackgroundPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = ContextCompat.getColor(context, R.color.key_background)
-    }
+    private val popupBackgroundPaint = Paint(Paint.ANTI_ALIAS_FLAG)
     
-    private val popupSelectedPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = ContextCompat.getColor(context, R.color.key_background_pressed)
-    }
+    private val popupSelectedPaint = Paint(Paint.ANTI_ALIAS_FLAG)
     
     private val popupBorderPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = ContextCompat.getColor(context, R.color.suggestion_divider)
         style = Paint.Style.STROKE
         strokeWidth = dp(1f)
     }
@@ -1244,23 +1238,63 @@ class AdaptKeyboardView @JvmOverloads constructor(
     // D-501: the colours are resources (values-night adapts them to the dark palette) rather than the
     // former literals, like every other colour this view draws.
     private val touchModelFillPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = ContextCompat.getColor(context, R.color.touch_model_fill)
         style = Paint.Style.FILL
     }
     
     private val touchModelStrokePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = ContextCompat.getColor(context, R.color.touch_model_stroke)
         style = Paint.Style.STROKE
         strokeWidth = dp(1f)
     }
     
     private val touchModelDotPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = ContextCompat.getColor(context, R.color.touch_model_dot)
         style = Paint.Style.FILL
     }
     
     init {
-        setBackgroundColor(ContextCompat.getColor(context, R.color.keyboard_background))
+        applySkin(skin)
+    }
+    
+    /** Updates every skinned Paint and dimension in place and redraws; never called from onDraw. */
+    fun applySkin(newSkin: Skin) {
+        skin = newSkin
+        setBackgroundColor(newSkin.keyboardBackground)
+        keyPaint.color = newSkin.keyBackground
+        specialKeyPaint.color = newSkin.modifierKeyBackground
+        switchKeyPaint.color = newSkin.switchKeyBackground
+        accentKeyPaint.color = newSkin.accentKeyBackground
+        pressedKeyPaint.color = newSkin.keyPressedBackground
+        keyShadowPaint.color = newSkin.keyShadow
+        keyBorderPaint.color = newSkin.keyBorder
+        keyBorderPaint.strokeWidth = dp(newSkin.keyBorderWidthDp)
+        capsLockBorderPaint.color = newSkin.capsLockBorder
+        pendingSpaceIndicatorPaint.color = newSkin.keyHint
+        spaceSwipeHintPaint.color = newSkin.keyHint
+        spaceUpdateBackgroundPaint.color = newSkin.spaceUpdateBackground
+        spaceUpdateTextPaint.color = newSkin.spaceUpdateText
+        spaceInstalledFlashPaint.color = newSkin.spaceInstalledFlash
+        cursorControlCursorPaint.color = newSkin.cursorAccent
+        cursorControlSelectionPaint.color = newSkin.barLearnedText
+        textPaint.color = newSkin.keyText
+        hintPaint.color = newSkin.keyHint
+        leftHintPaint.color = newSkin.keyHint
+        glideTrailPaint.color = newSkin.glideTrail
+        popupBackgroundPaint.color = newSkin.popupBackground
+        popupSelectedPaint.color = newSkin.popupSelected
+        popupBorderPaint.color = newSkin.popupBorder
+        touchModelFillPaint.color = newSkin.touchModelFill
+        touchModelStrokePaint.color = newSkin.touchModelStroke
+        touchModelDotPaint.color = newSkin.touchModelDot
+        val typeface = if (newSkin.labelWeight == 400 || Build.VERSION.SDK_INT < Build.VERSION_CODES.P) {
+            null
+        } else {
+            Typeface.create(Typeface.DEFAULT, newSkin.labelWeight, false)
+        }
+        textPaint.typeface = typeface
+        keyRadiusPx = dp(newSkin.keyCornerRadiusDp)
+        keyInsetXPx = dp(newSkin.keyInsetHorizontalDp)
+        keyInsetYPx = dp(newSkin.keyInsetVerticalDp)
+        keyShadowPx = dp(newSkin.keyShadowDp)
+        invalidate()
     }
     
     private fun rebuildRows() {
@@ -1420,10 +1454,24 @@ class AdaptKeyboardView @JvmOverloads constructor(
     }
     
     private fun drawKeys(canvas: Canvas, rects: List<Pair<Key, RectF>>) {
-        for ((key, rect) in rects) {
+        for ((key, slotRect) in rects) {
             // D-59: the disabled combined key is drawn as empty space, keeping its slot (neighbours do not grow).
             if (isHiddenKey(key)) {
                 continue
+            }
+            // The skin's visual inset; the slot rect itself (touch geometry) stays untouched.
+            val rect = if (keyInsetXPx == 0f && keyInsetYPx == 0f) {
+                slotRect
+            } else {
+                keyDrawRect.set(slotRect.left + keyInsetXPx, slotRect.top + keyInsetYPx, slotRect.right - keyInsetXPx, slotRect.bottom - keyInsetYPx)
+                keyDrawRect
+            }
+            val style = skin.styleFor(key.code, key.char, key.specialStyling)
+            val restPaint = when (style) {
+                KeyStyle.LETTER -> keyPaint
+                KeyStyle.MODIFIER -> specialKeyPaint
+                KeyStyle.SWITCH -> switchKeyPaint
+                KeyStyle.ACCENT -> accentKeyPaint
             }
             // D-594: the space bar's amber update-marker fill - below the press feedback (a pressed
             // space must keep its ordinary flash) but above the ordinary paints.
@@ -1433,15 +1481,14 @@ class AdaptKeyboardView @JvmOverloads constructor(
                 // pressedKey already points at it, so the following frame's highlight reads as a new blink.
                 // D-527: a §53 TEXT key may opt out of the special function-key styling - the currency
                 // key is an ordinary symbol key in role and paints like any character key.
-                key === paintSuppressedKey -> if (key.code == KeyCode.CHAR || !key.specialStyling) keyPaint else specialKeyPaint
+                key === paintSuppressedKey -> restPaint
                 key === pressedKey || key === flashKey -> pressedKeyPaint
                 // D-596: the one-shot green install confirmation outranks the marker fill - the install
                 // has just happened, the "done" flash is the more current truth (and the service has
                 // already recomputed the marker off by the time this can show).
                 key.code == KeyCode.SPACE && spaceInstalledFlashActive -> spaceInstalledFlashPaint
                 key.code == KeyCode.SPACE && spaceMarker -> spaceUpdateBackgroundPaint
-                key.code == KeyCode.CHAR || !key.specialStyling -> keyPaint
-                else -> specialKeyPaint
+                else -> restPaint
             }
             // D-217 (temporary diagnostic): the first frame that actually paints flashKey is the answer to
             // "how fast did the flash effect update" - logged once per flash (flashTimingPending), not on
@@ -1454,11 +1501,23 @@ class AdaptKeyboardView @JvmOverloads constructor(
                     prefix = "flash"
                 )
             }
-            canvas.drawRoundRect(rect, keyRadiusPx, keyRadiusPx, paint)
+            val radius = if (skin.pillSwitchAndAccentKeys && (style == KeyStyle.SWITCH || style == KeyStyle.ACCENT)) {
+                minOf(rect.width(), rect.height()) / 2f
+            } else {
+                keyRadiusPx
+            }
+            if (keyShadowPx > 0f) {
+                keyShadowRect.set(rect.left, rect.top + keyShadowPx, rect.right, rect.bottom + keyShadowPx)
+                canvas.drawRoundRect(keyShadowRect, radius, radius, keyShadowPaint)
+            }
+            canvas.drawRoundRect(rect, radius, radius, paint)
+            if (keyBorderPaint.strokeWidth > 0f) {
+                canvas.drawRoundRect(rect, radius, radius, keyBorderPaint)
+            }
             // D-337: a bold border around the Shift key while Caps Lock is engaged - drawn after the
             // background fill so the stroke sits on top of it, but before the label so the glyph stays clear.
             if (key.code == KeyCode.SHIFT && capsLock) {
-                canvas.drawRoundRect(rect, keyRadiusPx, keyRadiusPx, capsLockBorderPaint)
+                canvas.drawRoundRect(rect, radius, radius, capsLockBorderPaint)
             }
             // D-416: a quiet dot above the space key's own label while a deferred A-12 auto-space is
             // genuinely pending - the only on-screen confirmation left now that the space is no longer
@@ -1480,7 +1539,18 @@ class AdaptKeyboardView @JvmOverloads constructor(
                 // is playing, instead of jumping straight to the new text.
                 drawFadingSpaceLabel(canvas, cx, baseline)
             } else {
-                canvas.drawText(label, cx, baseline, textPaint)
+                val labelColor = when (style) {
+                    KeyStyle.SWITCH -> skin.switchKeyText
+                    KeyStyle.ACCENT -> skin.accentKeyText
+                    else -> skin.keyText
+                }
+                if (labelColor != skin.keyText) {
+                    textPaint.color = labelColor
+                    canvas.drawText(label, cx, baseline, textPaint)
+                    textPaint.color = skin.keyText
+                } else {
+                    canvas.drawText(label, cx, baseline, textPaint)
+                }
             }
             
             // D-502: the G-01 language-swipe chevrons flanking the language label, shown only where the
@@ -1665,7 +1735,8 @@ class AdaptKeyboardView @JvmOverloads constructor(
     }
     
     private fun drawPopupCell(canvas: Canvas, left: Float, top: Float, cellWidth: Float, text: String, selected: Boolean) {
-        val cell = RectF(left, top, left + cellWidth, top + popupCellHeightPx)
+        val cell = popupCellRect
+        cell.set(left, top, left + cellWidth, top + popupCellHeightPx)
         canvas.drawRoundRect(cell, keyRadiusPx, keyRadiusPx, popupBackgroundPaint)
         if (selected) {
             canvas.drawRoundRect(cell, keyRadiusPx, keyRadiusPx, popupSelectedPaint)

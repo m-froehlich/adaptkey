@@ -29,6 +29,7 @@ import android.util.TypedValue
 import android.view.Gravity
 import android.view.KeyEvent
 import android.view.View
+import android.view.ViewGroup
 import android.view.inputmethod.CursorAnchorInfo
 import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.ExtractedTextRequest
@@ -175,6 +176,8 @@ import de.froehlichmedia.adaptkey.suggestion.SuggestionController
 import de.froehlichmedia.adaptkey.suggestion.SuggestionProvider
 import de.froehlichmedia.adaptkey.suggestion.SpeedUnitCompletion
 import de.froehlichmedia.adaptkey.suggestion.TimePattern
+import de.froehlichmedia.adaptkey.theme.KeyboardSkin
+import de.froehlichmedia.adaptkey.theme.SkinResolver
 import de.froehlichmedia.adaptkey.touch.AmbiguityResult
 import de.froehlichmedia.adaptkey.touch.OffsetModel
 import de.froehlichmedia.adaptkey.touch.OffsetStore
@@ -282,6 +285,9 @@ class AdaptKeyService : InputMethodService() {
     // newer call and quietly no-op, without needing a tracked Runnable reference to cancel.
     private var inlineSuggestionsGeneration = 0
     private var inputRoot: LinearLayout? = null
+    
+    // The skin choice + night mode the current input view was last painted with (null = not yet).
+    private var appliedSkinKey: Pair<KeyboardSkin, Boolean>? = null
     private var offsetModel: OffsetModel? = null
     // D-74: the typing pattern the currently-held offsetModel was loaded under, so a later save can detect
     // whether the calibration screen has since replaced the persisted model with a different pattern from
@@ -1497,19 +1503,9 @@ class AdaptKeyService : InputMethodService() {
             applyWindowInsetsPadding(v, insets)
             insets
         }
-        // D-136: without this, the system's own gesture-area controls (the pill / back indicator) render
-        // with whatever appearance the window would otherwise inherit, independent of what background
-        // colour AdaptKey itself paints beneath them - poor contrast was reported on at least one device.
-        // Since D-501 the keyboard follows the system's night mode (R.color.keyboard_background has a
-        // values-night variant), so the controls render dark-on-light in day mode and light-on-dark at
-        // night, derived from the configuration this input view is being created with; the framework
-        // recreates the view on a mid-session configuration change, so a live day/night flip re-derives
-        // this for free.
-        window?.window?.let { win ->
-            val isNightMode = (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
-                Configuration.UI_MODE_NIGHT_YES
-            WindowInsetsControllerCompat(win, root).isAppearanceLightNavigationBars = !isNightMode
-        }
+        // D-136: the gesture-area controls' light/dark appearance is set from the skin (applySkinIfChanged,
+        // run by applySettings below); the framework recreates this view on a day/night flip.
+        appliedSkinKey = null
         applySettings()
         // D-03: show the input language on the space bar from the first frame.
         updateSpaceLabel()
@@ -1713,6 +1709,7 @@ class AdaptKeyService : InputMethodService() {
         // D-532: the extra row's glide toggle mirrors the setting, so a change made on the settings
         // screen (or by the toggle itself) keeps the button's state honest whenever the row is open.
         extraRow?.glideTypingActive = s.glideTypingEnabled
+        applySkinIfChanged(s.keyboardSkin)
         // §56: the accepted-word flight matches the user's actual configured highlight colour (C-04/S-05),
         // not just its default.
         suggestionBar?.flyColor = config.highlightColor
@@ -1731,6 +1728,37 @@ class AdaptKeyService : InputMethodService() {
         inputRoot?.let { root ->
             if (root.isAttachedToWindow) {
                 ViewCompat.getRootWindowInsets(root)?.let { insets -> applyWindowInsetsPadding(root, insets) }
+            }
+        }
+    }
+    
+    /**
+     * Resolves the chosen skin for the current night mode and pushes it into every keyboard surface -
+     * only when the choice or the night mode changed since the last push (applySettings runs often).
+     */
+    private fun applySkinIfChanged(choice: KeyboardSkin) {
+        val key = choice to SkinResolver.isNight(this)
+        if (key == appliedSkinKey || inputRoot == null) {
+            return
+        }
+        appliedSkinKey = key
+        val skin = SkinResolver.resolve(choice, this)
+        keyboardView?.applySkin(skin)
+        suggestionBar?.applySkin(skin)
+        extraRow?.applySkin(skin)
+        emojiPanel?.applySkin(skin)
+        for (button in listOfNotNull(clearClipboardButtonView, cancelEmojiSearchButtonView, clipboardPeekButtonView)) {
+            (button.background as? GradientDrawable)?.setColor(skin.barButtonBackground)
+            val frame = button as? ViewGroup ?: continue
+            for (i in 0 until frame.childCount) {
+                (frame.getChildAt(i) as? TextView)?.setTextColor(skin.barText)
+            }
+        }
+        inputRoot?.let { root ->
+            root.setBackgroundColor(skin.keyboardBackground)
+            // D-136: the system's gesture-area controls contrast with whatever the skin paints beneath them.
+            window?.window?.let { win ->
+                WindowInsetsControllerCompat(win, root).isAppearanceLightNavigationBars = skin.isLight
             }
         }
     }

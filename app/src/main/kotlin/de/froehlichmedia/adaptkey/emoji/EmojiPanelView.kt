@@ -14,8 +14,8 @@ import android.widget.HorizontalScrollView
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
-import androidx.core.content.ContextCompat
-import de.froehlichmedia.adaptkey.R
+import de.froehlichmedia.adaptkey.theme.Skin
+import de.froehlichmedia.adaptkey.theme.SkinResolver
 
 /**
  * Emoji panel (L-03): a category tab bar over a scrollable emoji grid, replacing the letter
@@ -62,6 +62,8 @@ class EmojiPanelView @JvmOverloads constructor(
     
     private var recentEmojis: List<String> = emptyList()
     
+    private var skin: Skin = SkinResolver.classic(context)
+    
     // null selects the "recent" tab.
     private var selectedCategory: EmojiCategory? = null
     
@@ -75,7 +77,7 @@ class EmojiPanelView @JvmOverloads constructor(
     
     init {
         orientation = VERTICAL
-        setBackgroundColor(ContextCompat.getColor(context, R.color.keyboard_background))
+        setBackgroundColor(skin.emojiPanelBackground)
         
         val tabScroll = HorizontalScrollView(context).apply {
             isHorizontalScrollBarEnabled = false
@@ -91,6 +93,19 @@ class EmojiPanelView @JvmOverloads constructor(
         addView(gridScroll)
         
         rebuildTabs()
+    }
+    
+    /** Re-colours the panel and its tabs from [newSkin] (the emoji grid itself has no colours). */
+    fun applySkin(newSkin: Skin) {
+        skin = newSkin
+        setBackgroundColor(newSkin.emojiPanelBackground)
+        for (i in 0 until tabBar.childCount) {
+            val tab = tabBar.getChildAt(i) as? TextView ?: continue
+            tab.setTextColor(newSkin.emojiTabText)
+            if (tab.background != null) {
+                tab.background = framedTabBackground()
+            }
+        }
     }
     
     /**
@@ -155,7 +170,7 @@ class EmojiPanelView @JvmOverloads constructor(
             text = icon
             gravity = Gravity.CENTER
             setTextSize(TypedValue.COMPLEX_UNIT_SP, TAB_TEXT_SIZE_SP)
-            setTextColor(ContextCompat.getColor(context, R.color.key_text))
+            setTextColor(skin.emojiTabText)
             setPadding(dp(TAB_PADDING_DP), 0, dp(TAB_PADDING_DP), 0)
             layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.MATCH_PARENT).apply {
                 if (framed) {
@@ -166,12 +181,16 @@ class EmojiPanelView @JvmOverloads constructor(
             isClickable = true
             setOnClickListener { onClick() }
             if (framed) {
-                background = GradientDrawable().apply {
-                    setColor(ContextCompat.getColor(context, R.color.key_background_special))
-                    setStroke(dp(FRAMED_TAB_STROKE_DP), ContextCompat.getColor(context, R.color.key_hint))
-                    cornerRadius = dp(FRAMED_TAB_CORNER_RADIUS_DP).toFloat()
-                }
+                background = framedTabBackground()
             }
+        }
+    }
+    
+    private fun framedTabBackground(): GradientDrawable {
+        return GradientDrawable().apply {
+            setColor(skin.emojiFramedTabFill)
+            setStroke(dp(FRAMED_TAB_STROKE_DP), skin.emojiFramedTabStroke)
+            cornerRadius = dp(skin.buttonCornerRadiusDp.toInt()).toFloat()
         }
     }
     
@@ -188,7 +207,6 @@ class EmojiPanelView @JvmOverloads constructor(
         private const val TAB_PADDING_DP = 10
         private const val FRAMED_TAB_MARGIN_DP = 5
         private const val FRAMED_TAB_STROKE_DP = 1
-        private const val FRAMED_TAB_CORNER_RADIUS_DP = 8
         private const val EMOJI_TEXT_SIZE_SP = 22f
         private const val TAB_TEXT_SIZE_SP = 18f
         private const val SEARCH_ICON = "🔍"
