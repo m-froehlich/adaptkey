@@ -106,6 +106,8 @@ class SettingsActivity : SettingsScreenActivity() {
             }
         
         override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
+            // Before inflating: the list preferences would otherwise persist their defaults over a legacy value.
+            SettingsStore.migrateLegacyPrefs(SettingsStore.prefs(requireContext()))
             setPreferencesFromResource(R.xml.settings_preferences, rootKey)
             // D-478: the system's per-app language screen only exists from Android 13 (API 33).
             findPreference<Preference>("d478_ui_language")?.isVisible = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU

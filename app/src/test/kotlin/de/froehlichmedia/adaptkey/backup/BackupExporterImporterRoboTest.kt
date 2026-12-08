@@ -235,4 +235,37 @@ class BackupExporterImporterRoboTest {
         assertEquals(8, SettingsStore.prefs(context).getInt(SettingsStore.KEY_MAX_SUGGESTIONS, -1))
         assertTrue(CredentialStore.isEmpty(context))
     }
+    
+    @Test
+    fun importingAnOldBackupTranslatesTheLegacyBooleansOverTheDevicesStoredModes() {
+        val context = RuntimeEnvironment.getApplication()
+        SettingsStore.prefs(context).edit()
+            .putString(SettingsStore.KEY_APOSTROPHE_KEY_MODE, "english_only")
+            .putString(SettingsStore.KEY_COMBINED_KEY_MODE, "symbol")
+            .apply()
+        val bundle = BackupBundle(
+            formatVersion = BackupBundle.CURRENT_FORMAT_VERSION,
+            appVersionName = "1.4.0",
+            exportedAtEpochMillis = 0L,
+            settings = mapOf<String, Any>(SettingsStore.KEY_LEGACY_APOSTROPHE_KEY to true, SettingsStore.KEY_SYMBOL_KEY to false),
+            credentials = emptyList(),
+            languages = emptyMap()
+        )
+        
+        BackupImporter.import(context, bundle)
+        
+        val prefs = SettingsStore.prefs(context)
+        assertEquals("all", prefs.getString(SettingsStore.KEY_APOSTROPHE_KEY_MODE, null))
+        assertEquals("off", prefs.getString(SettingsStore.KEY_COMBINED_KEY_MODE, null))
+        assertFalse(prefs.contains(SettingsStore.KEY_LEGACY_APOSTROPHE_KEY))
+        assertFalse(prefs.contains(SettingsStore.KEY_SYMBOL_KEY))
+    }
+    
+    @Test
+    fun aModeKeyInTheBackupWinsOverItsLegacyBoolean() {
+        val translated = SettingsStore.translateLegacySettings(
+            mapOf(SettingsStore.KEY_LEGACY_APOSTROPHE_KEY to true, SettingsStore.KEY_APOSTROPHE_KEY_MODE to "never")
+        )
+        assertEquals(mapOf<String, Any>(SettingsStore.KEY_APOSTROPHE_KEY_MODE to "never"), translated)
+    }
 }

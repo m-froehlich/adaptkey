@@ -364,11 +364,7 @@ object SettingsStore {
         if (!p.contains(KEY_SYMBOL_KEY)) {
             return null
         }
-        val migrated = if (p.getBoolean(KEY_SYMBOL_KEY, true)) {
-            CombinedKeyMode.DEFAULT.name.lowercase()
-        } else {
-            CombinedKeyMode.OFF.name.lowercase()
-        }
+        val migrated = combinedKeyModeFromLegacy(p.getBoolean(KEY_SYMBOL_KEY, true))
         p.edit().putString(KEY_COMBINED_KEY_MODE, migrated).remove(KEY_SYMBOL_KEY).apply()
         return migrated
     }
@@ -393,13 +389,48 @@ object SettingsStore {
             p.edit().remove(KEY_LEGACY_APOSTROPHE_KEY).apply()
             return stored
         }
-        val migrated = if (p.getBoolean(KEY_LEGACY_APOSTROPHE_KEY, DEF_LEGACY_APOSTROPHE_KEY)) {
-            ApostropheKeyMode.ALL.name.lowercase()
-        } else {
-            ApostropheKeyMode.ENGLISH_ONLY.name.lowercase()
-        }
+        val migrated = apostropheKeyModeFromLegacy(p.getBoolean(KEY_LEGACY_APOSTROPHE_KEY, DEF_LEGACY_APOSTROPHE_KEY))
         p.edit().putString(KEY_APOSTROPHE_KEY_MODE, migrated).remove(KEY_LEGACY_APOSTROPHE_KEY).apply()
         return migrated
+    }
+    
+    private fun combinedKeyModeFromLegacy(symbolKey: Boolean): String =
+        (if (symbolKey) CombinedKeyMode.DEFAULT else CombinedKeyMode.OFF).name.lowercase()
+    
+    private fun apostropheKeyModeFromLegacy(apostropheKey: Boolean): String =
+        (if (apostropheKey) ApostropheKeyMode.ALL else ApostropheKeyMode.ENGLISH_ONLY).name.lowercase()
+    
+    /**
+     * Runs the one-time legacy-boolean migrations ([loadCombinedKeyMode], [loadApostropheKeyMode]) without
+     * a full [load]. The settings screen calls this before inflating, since its list preferences would
+     * otherwise persist their XML default under the new key first and shadow a legacy value.
+     *
+     * @param p the shared default preferences
+     */
+    fun migrateLegacyPrefs(p: SharedPreferences) {
+        loadCombinedKeyMode(p)
+        loadApostropheKeyMode(p)
+    }
+    
+    /**
+     * Rewrites the legacy booleans in an imported settings map (a backup made before the mode keys
+     * existed) into their mode keys, so they win over the importing device's stored mode. A mode key
+     * already in the map takes precedence; the legacy keys themselves are always dropped.
+     *
+     * @param settings the backup's settings map
+     * @return the map to apply
+     */
+    fun translateLegacySettings(settings: Map<String, Any>): Map<String, Any> {
+        val result = LinkedHashMap(settings)
+        val symbolKey = result.remove(KEY_SYMBOL_KEY)
+        if (symbolKey is Boolean && KEY_COMBINED_KEY_MODE !in result) {
+            result[KEY_COMBINED_KEY_MODE] = combinedKeyModeFromLegacy(symbolKey)
+        }
+        val apostropheKey = result.remove(KEY_LEGACY_APOSTROPHE_KEY)
+        if (apostropheKey is Boolean && KEY_APOSTROPHE_KEY_MODE !in result) {
+            result[KEY_APOSTROPHE_KEY_MODE] = apostropheKeyModeFromLegacy(apostropheKey)
+        }
+        return result
     }
     
     /**

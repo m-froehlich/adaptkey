@@ -10,6 +10,7 @@ import de.froehlichmedia.adaptkey.R
 import de.froehlichmedia.adaptkey.settings.SettingsActivity
 import de.froehlichmedia.adaptkey.settings.SettingsStore
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -68,6 +69,19 @@ class ApostropheKeyModeRoboTest {
         val application = RuntimeEnvironment.getApplication()
         val current = application.getString(R.string.pref_current_value, application.getString(R.string.apostrophe_key_mode_english_only))
         assertTrue(preference.summary.toString().endsWith(current))
+    }
+    
+    @Test
+    fun `the settings screen migrates the legacy switch before persisting its default`() {
+        val prefs = SettingsStore.prefs(RuntimeEnvironment.getApplication())
+        prefs.edit().putBoolean(SettingsStore.KEY_LEGACY_APOSTROPHE_KEY, true).commit()
+        
+        val activity = Robolectric.buildActivity(SettingsActivity::class.java).setup().get()
+        val fragment = activity.supportFragmentManager.findFragmentById(R.id.settings_container) as PreferenceFragmentCompat
+        
+        assertEquals("all", fragment.findPreference<ListPreference>(SettingsStore.KEY_APOSTROPHE_KEY_MODE)!!.value)
+        assertEquals("all", prefs.getString(SettingsStore.KEY_APOSTROPHE_KEY_MODE, null))
+        assertFalse(prefs.contains(SettingsStore.KEY_LEGACY_APOSTROPHE_KEY))
     }
     
     private companion object {
