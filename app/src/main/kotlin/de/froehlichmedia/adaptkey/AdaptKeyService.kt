@@ -2641,6 +2641,11 @@ class AdaptKeyService : InputMethodService() {
         // Pick up any changes made in the settings screen since the keyboard was last shown.
         settings = SettingsStore.load(this)
         applySettings()
+        // Refresh caches made stale by the settings editors (e.g. the blacklist) before typing starts.
+        if (::stores.isInitialized) {
+            val warm = stores.values.toList()
+            expensiveSuggestionExecutor.execute { warm.forEach { runCatching { it.warmCaches() } } }
+        }
         // Reflect the active alphabet (G-01) on the freshly (re)created keyboard view.
         applyActiveLanguageToView()
         // D-143: same defensive re-push, in case the view was (re)created after onStartInput already

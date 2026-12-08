@@ -1417,35 +1417,48 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
         // round can either route casing-sensitive rejections there or teach this table a surface
         // column, but that changes the semantics of every existing row and all folded lookups at once
         // and was explicitly out of D-606's scope.
-        if (blacklistEntryFromDb(key) != null) {
-            // D-488: an existing row keeps its original provenance - only the category updates (see the
-            // interface's own contract). The old INSERT OR REPLACE would have silently reset when/how the
-            // row came to be on every idempotent D-278 reseed and on every repeat gesture.
-            db.execSQL(
-                "UPDATE $TABLE_BLACKLIST SET category = ? WHERE wkey = ?",
-                arrayOf(category.name, key)
-            )
+        // The DB write and the in-memory update happen under one lock, so concurrent writes on this
+        // instance apply to the set in the same order as to the table.
+        synchronized(blacklistLock) {
+            if (blacklistEntryFromDb(key) != null) {
+                // D-488: an existing row keeps its original provenance - only the category updates (see the
+                // interface's own contract). The old INSERT OR REPLACE would have silently reset when/how the
+                // row came to be on every idempotent D-278 reseed and on every repeat gesture.
+                db.execSQL(
+                    "UPDATE $TABLE_BLACKLIST SET category = ? WHERE wkey = ?",
+                    arrayOf(category.name, key)
+                )
+            } else {
+                val values = ContentValues().apply {
+                    put("wkey", key)
+                    put("category", category.name)
+                    put("origin", origin.name)
+                    put("added_at", addedAtMillis)
+                }
+                db.insertWithOnConflict(TABLE_BLACKLIST, null, values, SQLiteDatabase.CONFLICT_REPLACE)
+            }
             noteBlacklistWrite(key, present = true)
-            return
         }
-        val values = ContentValues().apply {
-            put("wkey", key)
-            put("category", category.name)
-            put("origin", origin.name)
-            put("added_at", addedAtMillis)
-        }
-        db.insertWithOnConflict(TABLE_BLACKLIST, null, values, SQLiteDatabase.CONFLICT_REPLACE)
-        noteBlacklistWrite(key, present = true)
     }
     
     override fun unblacklist(word: String) {
         val key = word.lowercase()
-        db.delete(TABLE_BLACKLIST, "wkey = ?", arrayOf(key))
-        noteBlacklistWrite(key, present = false)
+        synchronized(blacklistLock) {
+            db.delete(TABLE_BLACKLIST, "wkey = ?", arrayOf(key))
+            noteBlacklistWrite(key, present = false)
+        }
     }
     
     override fun isBlacklisted(word: String): Boolean {
         return blacklistKeys().contains(word.lowercase())
+    }
+    
+    /**
+     * Reloads the blacklist set if another instance wrote the table since it was loaded. Call off the
+     * main thread (e.g. when the input view starts) so the per-key lookups find a fresh set.
+     */
+    override fun warmCaches() {
+        blacklistKeys()
     }
     
     /** The blacklisted keys, reloaded only when some instance wrote the table since the last load. */
@@ -1469,19 +1482,17 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
     }
     
     /**
-     * Called after a committed blacklist write: applies it to this instance's set in place when no other
-     * write slipped in since the set was loaded, otherwise leaves the set to reload on the next read.
+     * Called under [blacklistLock] after a committed blacklist write: applies it to this instance's set
+     * in place when no other write slipped in since the set was loaded, otherwise leaves it to reload.
      */
     private fun noteBlacklistWrite(key: String, present: Boolean) {
         noteWrite()
-        synchronized(blacklistLock) {
-            val before = blacklistSnapshot
-            val generation = counters.blacklist.incrementAndGet()
-            if (before != null && before.generation == generation - 1) {
-                val keys = HashSet(before.keys)
-                if (present) keys.add(key) else keys.remove(key)
-                blacklistSnapshot = BlacklistSnapshot(generation, keys)
-            }
+        val before = blacklistSnapshot
+        val generation = counters.blacklist.incrementAndGet()
+        if (before != null && before.generation == generation - 1) {
+            val keys = HashSet(before.keys)
+            if (present) keys.add(key) else keys.remove(key)
+            blacklistSnapshot = BlacklistSnapshot(generation, keys)
         }
     }
     
