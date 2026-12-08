@@ -458,5 +458,11 @@
     <string name="keyboard_setup_enable_summary">Slå på AdaptKey i systemets tangentbordsinställningar</string>
     <string name="keyboard_setup_switch_title">Byt till AdaptKey</string>
     <string name="keyboard_setup_switch_summary">Välj AdaptKey som ditt tangentbord</string>
+    <string name="d644_keyboard_skin_title">Tangentbordets utseende</string>
+    <string name="d644_keyboard_skin_summary">Utseendet på tangenterna, förslagsfältet och panelerna. Klassisk är AdaptKeys ursprungliga utseende; Gboard-stil använder mjukare färger, rundare tangenter och en framhävd Enter-tangent.</string>
+    <string name="d644_keyboard_skin_classic">Klassisk</string>
+    <string name="d644_keyboard_skin_gboard">Gboard-stil (följer systemet)</string>
+    <string name="d644_keyboard_skin_gboard_light">Gboard-stil, ljus</string>
+    <string name="d644_keyboard_skin_gboard_dark">Gboard-stil, mörk</string>
 </resources>
 

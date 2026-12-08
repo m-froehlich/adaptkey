@@ -740,4 +740,6 @@ Konventionen:
 | D-642 | Tip Space Update Shortcut | once-per-feature tip armed at the FIRST display of the space-bar update marker (D-593/D-594), teaching the D-595 long-press-on-space shortcut into LanguagePacksActivity; existing installs arm at their next pending-update display, a rejected arm (another tip active) self-heals at the next marker refresh | ← Plan `space-update-shortcut-tip.md` (2026-12-07) |
 | D-643 | Next-Word Stock Casing Repair | the bundled corpus itself never proposes a wrong-cased continuation: de dict.tsv continuation surfaces repaired at the source (fold-key surface/POS - e.g. "vielen"->"Dank", the noun absent from stock entirely; bigram.tsv rows carry fold keys only), POS/context census + review list per the D-616 discipline, de version.txt 64->65 rides the D-334 reseed; composes with D-629 (personal top precedence) and D-639 (stock-equal learned rows cleaned after the update) | ← Plan `chip-casing-fixes.md` (2026-12-07) |
 
-**Nächste freie Nummer: D-644.** (Höchste vergebene: D-643.)
+| D-644 | Keyboard Skins | the keyboard's look becomes a setting: classic (today's look) plus Gboard-style palettes (system-following/light/dark), one skin applied across keyboard, suggestion bar, extra row and emoji panel; arrived by merging external GitHub PR 26 (nielstron), stored key aligned to the schema-conform d644_keyboard_skin | ← External PR 26 (merged 2026-12-08) |
+
+**Nächste freie Nummer: D-645.** (Höchste vergebene: D-644.)

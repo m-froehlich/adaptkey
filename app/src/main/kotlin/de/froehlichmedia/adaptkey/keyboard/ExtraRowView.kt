@@ -16,11 +16,11 @@ import android.view.View
 import android.view.ViewConfiguration
 import android.widget.FrameLayout
 import android.widget.TextView
-import androidx.core.content.ContextCompat
-import de.froehlichmedia.adaptkey.R
 import de.froehlichmedia.adaptkey.gesture.SwipeDirection
 import de.froehlichmedia.adaptkey.gesture.SwipeGesture
 import de.froehlichmedia.adaptkey.gesture.TouchSequenceTracker
+import de.froehlichmedia.adaptkey.theme.Skin
+import de.froehlichmedia.adaptkey.theme.SkinResolver
 
 /**
  * §48 / §51: the swipe-up extra row - the emoji button (left edge) and a settings gear (right edge),
@@ -128,6 +128,8 @@ class ExtraRowView @JvmOverloads constructor(
     /** Whether the row is currently open (or mid-opening); false once fully closed. */
     var isOpen: Boolean = false
         private set
+    
+    private var skin: Skin = SkinResolver.classic(context)
     
     /**
      * D-142: reflects whether credential mode is currently active for the focused field, so the button's
@@ -250,7 +252,7 @@ class ExtraRowView @JvmOverloads constructor(
     private val touchTracker = TouchSequenceTracker()
     
     init {
-        content.setBackgroundColor(ContextCompat.getColor(context, R.color.keyboard_background))
+        content.setBackgroundColor(skin.extraRowBackground)
         // D-142: the credential-mode button sits at the row's very left edge, ahead of the emoji button.
         content.addView(
             credentialModeButton,
@@ -531,8 +533,8 @@ class ExtraRowView @JvmOverloads constructor(
     
     private fun credentialModeBackground(active: Boolean): GradientDrawable {
         return GradientDrawable().apply {
-            setColor(ContextCompat.getColor(context, if (active) R.color.key_background_pressed else R.color.key_background_special))
-            cornerRadius = dp(BUTTON_CORNER_RADIUS_DP).toFloat()
+            setColor(if (active) skin.extraRowButtonActive else skin.extraRowButton)
+            cornerRadius = dp(skin.buttonCornerRadiusDp.toInt()).toFloat()
         }
     }
     
@@ -540,12 +542,9 @@ class ExtraRowView @JvmOverloads constructor(
         return TextView(context).apply {
             text = glyph
             gravity = Gravity.CENTER
-            setTextColor(ContextCompat.getColor(context, R.color.key_text))
+            setTextColor(skin.extraRowButtonText)
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 22f)
-            background = GradientDrawable().apply {
-                setColor(ContextCompat.getColor(context, R.color.key_background_special))
-                cornerRadius = dp(BUTTON_CORNER_RADIUS_DP).toFloat()
-            }
+            background = credentialModeBackground(false)
             isClickable = true
             setOnClickListener { onClick() }
         }
@@ -553,6 +552,23 @@ class ExtraRowView @JvmOverloads constructor(
     
     private fun dp(value: Int): Int {
         return (value * resources.displayMetrics.density).toInt()
+    }
+    
+    /** Re-colours the row and its buttons (active states kept) from [newSkin]. */
+    fun applySkin(newSkin: Skin) {
+        skin = newSkin
+        content.setBackgroundColor(newSkin.extraRowBackground)
+        for (button in listOf(emojiButton, settingsButton)) {
+            button.setTextColor(newSkin.extraRowButtonText)
+            button.background = credentialModeBackground(false)
+        }
+        credentialModeButton.background = credentialModeBackground(credentialModeActive)
+        touchZoneToggleButton.background = credentialModeBackground(touchZoneVisible)
+        urlModeToggleButton.background = credentialModeBackground(urlModeActive)
+        glideToggleButton.background = credentialModeBackground(glideTypingActive)
+        for (button in listOf(credentialModeButton, touchZoneToggleButton, urlModeToggleButton, glideToggleButton)) {
+            button.setTextColor(newSkin.extraRowButtonText)
+        }
     }
     
     /**
@@ -589,7 +605,6 @@ class ExtraRowView @JvmOverloads constructor(
         // D-142: three reverse-repeats of a 220ms fade reads as a clear, brief pulse without lingering.
         private const val FLASH_DURATION_MS = 220L
         private const val FLASH_REPEAT_COUNT = 3
-        private const val BUTTON_CORNER_RADIUS_DP = 8
         
         // D-58 precedent (AdaptKeyboardView's own page-slide): quick enough to stay snappy, slow enough
         // to actually be seen.

@@ -458,5 +458,11 @@
     <string name="keyboard_setup_enable_summary">Activați AdaptKey în setările de tastatură ale sistemului</string>
     <string name="keyboard_setup_switch_title">Comută la AdaptKey</string>
     <string name="keyboard_setup_switch_summary">Alegeți AdaptKey ca tastatură</string>
+    <string name="d644_keyboard_skin_title">Aspectul tastaturii</string>
+    <string name="d644_keyboard_skin_summary">Aspectul tastelor, al barei de sugestii și al panourilor. Clasic este aspectul original AdaptKey; stilul Gboard folosește culori mai blânde, taste mai rotunjite și o tastă Enter evidențiată.</string>
+    <string name="d644_keyboard_skin_classic">Clasic</string>
+    <string name="d644_keyboard_skin_gboard">Stil Gboard (urmează sistemul)</string>
+    <string name="d644_keyboard_skin_gboard_light">Stil Gboard deschis</string>
+    <string name="d644_keyboard_skin_gboard_dark">Stil Gboard întunecat</string>
 </resources>
 

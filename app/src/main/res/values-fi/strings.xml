@@ -458,5 +458,11 @@
     <string name="keyboard_setup_enable_summary">Ota AdaptKey käyttöön järjestelmän näppäimistöasetuksissa</string>
     <string name="keyboard_setup_switch_title">Vaihda AdaptKeyhin</string>
     <string name="keyboard_setup_switch_summary">Valitse AdaptKey näppäimistöksesi</string>
+    <string name="d644_keyboard_skin_title">Näppäimistön ulkoasu</string>
+    <string name="d644_keyboard_skin_summary">Näppäinten, ehdotuspalkin ja paneelien ulkoasu. Klassinen on AdaptKeyn alkuperäinen ulkoasu; Gboard-tyyli käyttää pehmeämpiä värejä, pyöreämpiä näppäimiä ja korostettua Enter-näppäintä.</string>
+    <string name="d644_keyboard_skin_classic">Klassinen</string>
+    <string name="d644_keyboard_skin_gboard">Gboard-tyyli (seuraa järjestelmää)</string>
+    <string name="d644_keyboard_skin_gboard_light">Gboard-tyyli, vaalea</string>
+    <string name="d644_keyboard_skin_gboard_dark">Gboard-tyyli, tumma</string>
 </resources>
 

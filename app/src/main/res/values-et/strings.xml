@@ -458,5 +458,11 @@
     <string name="keyboard_setup_enable_summary">Lülita AdaptKey süsteemi klaviatuuriseadetes sisse</string>
     <string name="keyboard_setup_switch_title">Vaheta AdaptKey vastu</string>
     <string name="keyboard_setup_switch_summary">Vali AdaptKey oma klaviatuuriks</string>
+    <string name="d644_keyboard_skin_title">Klaviatuuri välimus</string>
+    <string name="d644_keyboard_skin_summary">Klahvide, soovituste riba ja paneelide välimus. Klassikaline on AdaptKey algne välimus; Gboardi stiil kasutab pehmemaid värve, ümaramaid klahve ja esiletõstetud sisestusklahvi.</string>
+    <string name="d644_keyboard_skin_classic">Klassikaline</string>
+    <string name="d644_keyboard_skin_gboard">Gboardi stiil (järgib süsteemi)</string>
+    <string name="d644_keyboard_skin_gboard_light">Gboardi stiil, hele</string>
+    <string name="d644_keyboard_skin_gboard_dark">Gboardi stiil, tume</string>
 </resources>
 

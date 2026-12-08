@@ -458,5 +458,11 @@
     <string name="keyboard_setup_enable_summary">Zapněte AdaptKey v systémovém nastavení klávesnice</string>
     <string name="keyboard_setup_switch_title">Přepnout na AdaptKey</string>
     <string name="keyboard_setup_switch_summary">Vyberte AdaptKey jako svou klávesnici</string>
+    <string name="d644_keyboard_skin_title">Vzhled klávesnice</string>
+    <string name="d644_keyboard_skin_summary">Vzhled kláves, lišty návrhů a panelů. Klasický je původní vzhled AdaptKey; styl Gboard používá jemnější barvy, kulatější klávesy a zvýrazněnou klávesu Enter.</string>
+    <string name="d644_keyboard_skin_classic">Klasický</string>
+    <string name="d644_keyboard_skin_gboard">Styl Gboard (podle systému)</string>
+    <string name="d644_keyboard_skin_gboard_light">Styl Gboard, světlý</string>
+    <string name="d644_keyboard_skin_gboard_dark">Styl Gboard, tmavý</string>
 </resources>
 

@@ -3,6 +3,16 @@
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
+    <!-- D-644: the keyboard's look; classic is today's look and the default. One skin across
+         keyboard, suggestion bar, extra row and emoji panel (see theme/KeyboardSkin). -->
+    <ListPreference
+        android:key="d644_keyboard_skin"
+        android:title="@string/d644_keyboard_skin_title"
+        android:summary="@string/d644_keyboard_skin_summary"
+        android:entries="@array/d644_keyboard_skin_labels"
+        android:entryValues="@array/d644_keyboard_skin_values"
+        android:defaultValue="classic" />
+
     <SwitchPreferenceCompat
         android:key="c09_number_row"
         android:title="@string/c09_title"

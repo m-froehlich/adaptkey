@@ -458,5 +458,11 @@
     <string name="keyboard_setup_enable_summary">Schakel AdaptKey in bij de toetsenbordinstellingen van het systeem</string>
     <string name="keyboard_setup_switch_title">Overschakelen naar AdaptKey</string>
     <string name="keyboard_setup_switch_summary">Kies AdaptKey als je toetsenbord</string>
+    <string name="d644_keyboard_skin_title">Uiterlijk van het toetsenbord</string>
+    <string name="d644_keyboard_skin_summary">Het uiterlijk van de toetsen, de suggestiebalk en de panelen. Klassiek is het oorspronkelijke AdaptKey-uiterlijk; Gboard-stijl gebruikt zachtere kleuren, rondere toetsen en een gemarkeerde Enter-toets.</string>
+    <string name="d644_keyboard_skin_classic">Klassiek</string>
+    <string name="d644_keyboard_skin_gboard">Gboard-stijl (volgt systeem)</string>
+    <string name="d644_keyboard_skin_gboard_light">Gboard-stijl licht</string>
+    <string name="d644_keyboard_skin_gboard_dark">Gboard-stijl donker</string>
 </resources>
 

@@ -458,5 +458,11 @@
     <string name="keyboard_setup_enable_summary">Attiva AdaptKey nelle impostazioni della tastiera di sistema</string>
     <string name="keyboard_setup_switch_title">Passa ad AdaptKey</string>
     <string name="keyboard_setup_switch_summary">Scegli AdaptKey come tastiera</string>
+    <string name="d644_keyboard_skin_title">Aspetto della tastiera</string>
+    <string name="d644_keyboard_skin_summary">L\'aspetto dei tasti, della barra dei suggerimenti e dei pannelli. Classico è l\'aspetto originale di AdaptKey; lo stile Gboard usa colori più morbidi, tasti più arrotondati e un tasto Invio evidenziato.</string>
+    <string name="d644_keyboard_skin_classic">Classico</string>
+    <string name="d644_keyboard_skin_gboard">Stile Gboard (segue il sistema)</string>
+    <string name="d644_keyboard_skin_gboard_light">Stile Gboard chiaro</string>
+    <string name="d644_keyboard_skin_gboard_dark">Stile Gboard scuro</string>
 </resources>
 

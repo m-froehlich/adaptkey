@@ -458,5 +458,11 @@
     <string name="keyboard_setup_enable_summary">Ieslēdziet AdaptKey sistēmas tastatūras iestatījumos</string>
     <string name="keyboard_setup_switch_title">Pārslēgties uz AdaptKey</string>
     <string name="keyboard_setup_switch_summary">Izvēlieties AdaptKey kā savu tastatūru</string>
+    <string name="d644_keyboard_skin_title">Tastatūras izskats</string>
+    <string name="d644_keyboard_skin_summary">Taustiņu, ieteikumu joslas un paneļu izskats. Klasiskais ir AdaptKey sākotnējais izskats; Gboard stils izmanto maigākas krāsas, apaļākus taustiņus un izceltu taustiņu Enter.</string>
+    <string name="d644_keyboard_skin_classic">Klasiskais</string>
+    <string name="d644_keyboard_skin_gboard">Gboard stils (atbilstoši sistēmai)</string>
+    <string name="d644_keyboard_skin_gboard_light">Gboard stils, gaišs</string>
+    <string name="d644_keyboard_skin_gboard_dark">Gboard stils, tumšs</string>
 </resources>
 

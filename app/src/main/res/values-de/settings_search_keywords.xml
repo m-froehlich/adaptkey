@@ -51,6 +51,7 @@
         <item>double_tap_delay_ms|Doppeltippen, Doppelklick, Zeit, Verzögerung, Umschalttaste</item>
         <item>d508_backspace_repeat_initial_delay_ms|löschen, Rücktaste, wiederholen, halten, Verzögerung</item>
         <item>d508_backspace_repeat_speed_percent|Rücktaste, wiederholen, Geschwindigkeit, schnell, langsam, löschen</item>
+        <item>d644_keyboard_skin|Design, Aussehen, Farben, Themedarstellung, Erscheinungsbild, Stil</item>
         <item>d361_backspace_sticky|löschen, Rücktaste, wiederholen, Eingabetaste, vertippt</item>
         <item>d401_cursor_control|Cursor, Schreibmarke, bewegen, Pfeil, markieren, Auswahl, Leertaste</item>
         <item>d19_surface_swipe|wischen, Geste, Seiten, Sonderzeichen, Zahlen</item>

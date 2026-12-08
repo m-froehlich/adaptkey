@@ -7,6 +7,7 @@ import androidx.preference.PreferenceManager
 import de.froehlichmedia.adaptkey.keyboard.ApostropheKeyMode
 import de.froehlichmedia.adaptkey.keyboard.CombinedKeyMode
 import de.froehlichmedia.adaptkey.prediction.LlmActivationThreshold
+import de.froehlichmedia.adaptkey.theme.KeyboardSkin
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -42,6 +43,17 @@ class SettingsStoreRoboTest {
             .commit()
         assertTrue(SettingsStore.load(context).contactNamesEnabled)
         assertTrue(SettingsStore.exportableSettings(context).containsKey(SettingsStore.KEY_CONTACT_NAMES_ENABLED))
+    }
+    
+    @Test
+    fun keyboardSkinDefaultsToClassicAndReadsStoredValue() {
+        val context = RuntimeEnvironment.getApplication()
+        assertEquals(KeyboardSkin.CLASSIC, SettingsStore.load(context).keyboardSkin)
+        assertEquals(KeyboardSkin.CLASSIC.key, SettingsStore.DEF_KEYBOARD_SKIN)
+        PreferenceManager.getDefaultSharedPreferences(context).edit()
+            .putString(SettingsStore.KEY_KEYBOARD_SKIN, "gboard_dark")
+            .commit()
+        assertEquals(KeyboardSkin.GBOARD_DARK, SettingsStore.load(context).keyboardSkin)
     }
     
     @Test

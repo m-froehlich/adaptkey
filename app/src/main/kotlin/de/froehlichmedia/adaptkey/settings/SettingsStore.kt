@@ -19,6 +19,7 @@ import de.froehlichmedia.adaptkey.suggestion.DataDiacriticFolding
 import de.froehlichmedia.adaptkey.suggestion.DiacriticFolding
 import de.froehlichmedia.adaptkey.suggestion.NoOpDiacriticFolding
 import de.froehlichmedia.adaptkey.suggestion.SuggestionConfig
+import de.froehlichmedia.adaptkey.theme.KeyboardSkin
 import de.froehlichmedia.adaptkey.touch.TypingPattern
 
 /**
@@ -139,6 +140,9 @@ object SettingsStore {
     // D-636: whether the keys' corner long-press glyphs are drawn. Draw-only - the popup is unaffected.
     const val KEY_ALT_HINTS_VISIBLE = "d636_alt_hints_visible"
     
+    // The keyboard skin (classic / gboard / gboard_light / gboard_dark), see KeyboardSkin.
+    const val KEY_KEYBOARD_SKIN = "d644_keyboard_skin"
+    
     /**
      * D-389: epoch millis the daily [de.froehlichmedia.adaptkey.dictionary.LearnedWordExpirySweep] last
      * actually ran - internal throttling bookkeeping, not a user-facing setting (no `settings_*.xml`
@@ -256,6 +260,9 @@ object SettingsStore {
     /** Default for [KEY_ALT_HINTS_VISIBLE] (on - today's behaviour, D-636). */
     const val DEF_ALT_HINTS_VISIBLE = true
     
+    /** Default keyboard skin: classic, today's look. */
+    val DEF_KEYBOARD_SKIN = KeyboardSkin.DEFAULT.key
+    
     /**
      * @param context any valid context
      * @return the shared default preferences backing both the settings screen and this store
@@ -337,7 +344,8 @@ object SettingsStore {
             apostropheKeyModeKey = loadApostropheKeyMode(p),
             legacyShowApostropheKey = legacyApostropheKey,
             showBottomRowEmojiKey = p.getBoolean(KEY_SHOW_BOTTOM_ROW_EMOJI_KEY, DEF_SHOW_BOTTOM_ROW_EMOJI_KEY),
-            showAltHints = p.getBoolean(KEY_ALT_HINTS_VISIBLE, DEF_ALT_HINTS_VISIBLE)
+            showAltHints = p.getBoolean(KEY_ALT_HINTS_VISIBLE, DEF_ALT_HINTS_VISIBLE),
+            keyboardSkinKey = p.getString(KEY_KEYBOARD_SKIN, DEF_KEYBOARD_SKIN)
         )
         return SettingsMapper.toAdaptSettings(raw)
     }
@@ -598,6 +606,7 @@ object SettingsStore {
         KEY_FIELD_SWIPE_SCALE,
         KEY_BACKSPACE_REPEAT_INITIAL_DELAY,
         KEY_BACKSPACE_REPEAT_SPEED,
+        KEY_KEYBOARD_SKIN,
         KEY_NUMBER_ROW,
         KEY_APOSTROPHE_KEY_MODE,
         KEY_COMBINED_KEY_MODE,

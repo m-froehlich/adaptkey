@@ -458,5 +458,11 @@
     <string name="keyboard_setup_enable_summary">AdaptKey-i sistemin klaviatura ayarlarında aktiv edin</string>
     <string name="keyboard_setup_switch_title">AdaptKey-ə keç</string>
     <string name="keyboard_setup_switch_summary">AdaptKey-i klaviaturanız kimi seçin</string>
+    <string name="d644_keyboard_skin_title">Klaviatura görünüşü</string>
+    <string name="d644_keyboard_skin_summary">Düymələrin, təklif zolağının və panellərin görünüşü. Klassik – AdaptKey-in orijinal görünüşüdür; Gboard üslubu daha yumşaq rənglər, daha yumru düymələr və vurğulanmış Enter düyməsi istifadə edir.</string>
+    <string name="d644_keyboard_skin_classic">Klassik</string>
+    <string name="d644_keyboard_skin_gboard">Gboard üslubu (sistemə uyğun)</string>
+    <string name="d644_keyboard_skin_gboard_light">Gboard üslubu, açıq</string>
+    <string name="d644_keyboard_skin_gboard_dark">Gboard üslubu, tünd</string>
 </resources>
 

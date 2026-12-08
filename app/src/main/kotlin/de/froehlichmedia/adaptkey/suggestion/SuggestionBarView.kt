@@ -19,12 +19,13 @@ import android.view.animation.DecelerateInterpolator
 import android.widget.HorizontalScrollView
 import android.widget.LinearLayout
 import android.widget.TextView
-import androidx.core.content.ContextCompat
 import de.froehlichmedia.adaptkey.R
 import de.froehlichmedia.adaptkey.gesture.DragToTrash
 import de.froehlichmedia.adaptkey.gesture.SwipeDirection
 import de.froehlichmedia.adaptkey.gesture.SwipeGesture
 import de.froehlichmedia.adaptkey.gesture.TouchSequenceTracker
+import de.froehlichmedia.adaptkey.theme.Skin
+import de.froehlichmedia.adaptkey.theme.SkinResolver
 
 /**
  * Horizontally scrollable suggestion strip (S-01).
@@ -178,24 +179,20 @@ class SuggestionBarView @JvmOverloads constructor(
     // it; whether it actually arms (drop zone shown / release commits) still needs the zone's own threshold.
     private val interceptThresholdPx = ViewConfiguration.get(context).scaledTouchSlop.toFloat()
     
-    private val trashPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = ContextCompat.getColor(context, R.color.suggestion_trash_background)
-    }
+    private var skin: Skin = SkinResolver.classic(context)
+    
+    private val trashPaint = Paint(Paint.ANTI_ALIAS_FLAG)
     
     private val trashTextPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = ContextCompat.getColor(context, R.color.suggestion_trash_text)
         textAlign = Paint.Align.CENTER
         textSize = dp(16).toFloat()
     }
     
     // D-247: the LEARNED chip's own shallow "Vergessen" zone - a fixed green, independent of the
     // user-configurable C-04/S-05 highlight colour (see the colour resource's own comment).
-    private val forgetPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = ContextCompat.getColor(context, R.color.suggestion_forget_background)
-    }
+    private val forgetPaint = Paint(Paint.ANTI_ALIAS_FLAG)
     
     private val forgetTextPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = ContextCompat.getColor(context, R.color.suggestion_forget_text)
         textAlign = Paint.Align.CENTER
         textSize = dp(16).toFloat()
     }
@@ -218,9 +215,25 @@ class SuggestionBarView @JvmOverloads constructor(
     init {
         isFillViewport = true
         isHorizontalScrollBarEnabled = false
-        setBackgroundColor(ContextCompat.getColor(context, R.color.suggestion_bar_background))
         layoutParams = LayoutParams(LayoutParams.MATCH_PARENT, dp(44))
         addView(container)
+        applySkin(skin)
+    }
+    
+    /** Re-colours the bar from [newSkin]; chips pick it up on the next [setItems], current ones are re-tinted. */
+    fun applySkin(newSkin: Skin) {
+        skin = newSkin
+        setBackgroundColor(newSkin.barBackground)
+        trashPaint.color = newSkin.trashBackground
+        trashTextPaint.color = newSkin.trashText
+        forgetPaint.color = newSkin.forgetBackground
+        forgetTextPaint.color = newSkin.forgetText
+        if (items.size == container.childCount) {
+            for (i in items.indices) {
+                (container.getChildAt(i) as? TextView)?.setTextColor(chipTextColor(items[i]))
+            }
+        }
+        invalidate()
     }
     
     /**
@@ -239,36 +252,37 @@ class SuggestionBarView @JvmOverloads constructor(
         }
     }
     
-    private fun chipFor(item: SuggestionController.DisplayItem): View {
-        val verbatim = item.kind == SuggestionController.Kind.VERBATIM
-        // D-247: a fixed green, independent of the C-04/S-05 highlight colour (see the colour resource's
-        // own comment) - colours the text only, mirroring D-25's own "colour the text, not the background"
-        // precedent, same as the verbatim chip already does.
-        val query = item.kind == SuggestionController.Kind.EMOJI_SEARCH_QUERY
-        val loading = item.kind == SuggestionController.Kind.LOADING
-        val colorRes = when {
-            verbatim -> R.color.suggestion_verbatim_text
-            item.kind == SuggestionController.Kind.LEARNED -> R.color.suggestion_learned_text
+    private fun chipTextColor(item: SuggestionController.DisplayItem): Int {
+        return when {
+            item.kind == SuggestionController.Kind.VERBATIM -> skin.barVerbatimText
+            // D-247: a fixed green, independent of the C-04/S-05 highlight colour - colours the text only.
+            item.kind == SuggestionController.Kind.LEARNED -> skin.barLearnedText
             // D-401-followup: the same green as the gesture's own Stage 2 crosshair colour (AdaptKeyboardView)
             // - "confirmed/active", reused rather than a new dedicated colour.
-            item.kind == SuggestionController.Kind.CURSOR_CONTROL_DONE -> R.color.suggestion_learned_text
-            query -> R.color.suggestion_search_query_text
-            loading -> R.color.suggestion_loading_text
+            item.kind == SuggestionController.Kind.CURSOR_CONTROL_DONE -> skin.barLearnedText
+            item.kind == SuggestionController.Kind.EMOJI_SEARCH_QUERY -> skin.barQueryText
+            item.kind == SuggestionController.Kind.LOADING -> skin.barLoadingText
             // D-488: the blacklist confirmation chip - a dedicated, strong red ("stop, decide first"),
             // its own colour rather than a reuse: verbatim's blue already means "keep as typed",
             // learned's green means "just learned", and the trash overlay's red-on-red would vanish.
-            item.kind == SuggestionController.Kind.BLACKLIST_CONFIRM -> R.color.suggestion_blacklist_confirm_text
+            item.kind == SuggestionController.Kind.BLACKLIST_CONFIRM -> skin.barConfirmText
             // D-606: the "Groß gelernt: X" confirmation chip - the same "stop, decide first" red and
             // the same bold treatment: it is the bar's full takeover demanding a decision, and a new
             // colour would imply a third semantic that does not exist (it is the learned chip's green
             // twin wearing the confirm chip's urgency).
-            item.kind == SuggestionController.Kind.LEARNED_CAPS_CONFIRM -> R.color.suggestion_blacklist_confirm_text
+            item.kind == SuggestionController.Kind.LEARNED_CAPS_CONFIRM -> skin.barConfirmText
             // D-564: the feature-tip chip - violet, the bar's first free chip semantics (discovery/
             // hint), deliberately not a reuse of any belegte colour (blue=verbatim, green=learned/
             // confirm, orange=loading, red=decide/blacklist).
-            item.kind == SuggestionController.Kind.FEATURE_TIP -> R.color.suggestion_feature_tip_text
-            else -> R.color.suggestion_text
+            item.kind == SuggestionController.Kind.FEATURE_TIP -> skin.featureTipText
+            else -> skin.barText
         }
+    }
+    
+    private fun chipFor(item: SuggestionController.DisplayItem): View {
+        val verbatim = item.kind == SuggestionController.Kind.VERBATIM
+        val query = item.kind == SuggestionController.Kind.EMOJI_SEARCH_QUERY
+        val loading = item.kind == SuggestionController.Kind.LOADING
         return TextView(context).apply {
             // D-362-followup: the loading chip starts directly in the tick animation's own first frame
             // (three dots, matching the Runnable's own starting `dots = LOADING_MAX_DOTS` below), not
@@ -277,7 +291,7 @@ class SuggestionBarView @JvmOverloads constructor(
             // animation actually started.
             text = if (loading) ".".repeat(LOADING_MAX_DOTS) else item.text
             gravity = Gravity.CENTER
-            setTextColor(ContextCompat.getColor(context, colorRes))
+            setTextColor(chipTextColor(item))
             setTextSize(TypedValue.COMPLEX_UNIT_SP, if (loading) LOADING_TEXT_SP else 16f)
             if (verbatim) {
                 setTypeface(typeface, Typeface.BOLD)
@@ -299,7 +313,7 @@ class SuggestionBarView @JvmOverloads constructor(
             if (item.kind == SuggestionController.Kind.FEATURE_TIP) {
                 setTypeface(typeface, Typeface.BOLD)
                 background = GradientDrawable().apply {
-                    setColor(ContextCompat.getColor(context, R.color.suggestion_feature_tip_background))
+                    setColor(skin.featureTipBackground)
                     cornerRadius = dp(FEATURE_TIP_CORNER_RADIUS_DP).toFloat()
                 }
                 layoutParams = LinearLayout.LayoutParams(

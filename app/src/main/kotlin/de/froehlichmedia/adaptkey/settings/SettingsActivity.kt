@@ -509,6 +509,7 @@ class SettingsActivity : SettingsScreenActivity(), PreferenceFragmentCompat.OnPr
             // D-507: same treatment as the other plain ListPreferences.
             setupListPreferenceCurrentValueSummary(SettingsStore.KEY_COMBINED_KEY_MODE, R.string.d507_combined_key_summary)
             setupListPreferenceCurrentValueSummary(SettingsStore.KEY_APOSTROPHE_KEY_MODE, R.string.d515_apostrophe_key_mode_summary)
+            setupListPreferenceCurrentValueSummary(SettingsStore.KEY_KEYBOARD_SKIN, R.string.d644_keyboard_skin_summary)
             
             // D-191: the runtime permission dialog only appears the moment the user actually opts in here,
             // never proactively - turning the toggle on with the permission not yet granted blocks the
