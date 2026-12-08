@@ -125,7 +125,7 @@ data class Skin(
             code == KeyCode.CHAR || !specialStyling ->
                 if (punctuationAsModifier && lettersSurface && (char == ',' || char == '.')) KeyStyle.MODIFIER else KeyStyle.LETTER
             code == KeyCode.ENTER -> KeyStyle.ACCENT
-            code == KeyCode.SYMBOL || code == KeyCode.LETTERS || code == KeyCode.NUMERIC -> KeyStyle.SWITCH
+            code == KeyCode.SYMBOL || code == KeyCode.LETTERS -> KeyStyle.SWITCH
             spaceAndEmojiAsLetter && (code == KeyCode.SPACE || code == KeyCode.EMOJI) -> KeyStyle.LETTER
             else -> KeyStyle.MODIFIER
         }
