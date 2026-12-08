@@ -409,7 +409,7 @@ class DictionarySuggestionProvider(
      */
     private fun candidateConfidence(token: String, candidate: String, candidateLower: String, cost: Int): Double {
         val entry = store.entryOf(candidate)
-        val frequency = entry?.frequency ?: store.frequencyOf(candidate)
+        val frequency = entry?.frequency ?: 0L
         val isNounLike = entry?.partsOfSpeech?.any {
             it == PartOfSpeech.NOUN || it == PartOfSpeech.PROPER_NOUN
         } ?: true
@@ -647,7 +647,7 @@ class DictionarySuggestionProvider(
             .asSequence()
             .filter { candidate ->
                 val lower = candidate.lowercase()
-                lower != token && !store.isBlacklisted(candidate) && diacriticFolding.foldVariants(lower).contains(folded)
+                lower != token && diacriticFolding.foldVariants(lower).contains(folded) && !store.isBlacklisted(candidate)
             }
             .maxByOrNull { score(it, store.frequencyOf(it), previousWord) }
     }
@@ -942,11 +942,15 @@ class DictionarySuggestionProvider(
             return null
         }
         val folded = diacriticFolding.fold(token)
+        // A-01 below only lets a known token be replaced by a candidate within ADJACENT_SUB_COST, and the
+        // scan's winner is the lowest-cost candidate, so a known token never needs the wider budget.
+        val tokenIsKnown = isKnownWord(token)
+        val scanCost = if (tokenIsKnown) minOf(maxCost, ADJACENT_SUB_COST) else maxCost
         val best = store.correctionCandidates(token, candidateFirstChars(token))
             .asSequence()
-            .filter { it.lowercase() != token && !store.isBlacklisted(it) }
+            .filter { it.lowercase() != token }
             .mapNotNull { candidate ->
-                val cost = correctionCost(folded, candidate.lowercase(), maxCost)
+                val cost = correctionCost(folded, candidate.lowercase(), scanCost)
                 // D-220: the cost check runs before frequencyOf() is ever called, not after - the token's
                 // own first-character bucket is uncapped (D-209), so a common initial letter (e.g. H/G) can
                 // hold hundreds of candidates most of which the cheap, pure-CPU cost check alone already
@@ -955,10 +959,12 @@ class DictionarySuggestionProvider(
                 // finalizeAndCommit()'s own new D-220 timing log showed bestCorrectionMs at 200-400ms for an
                 // already-correct, common-initial-letter word (isKnownWord() alone does not short-circuit
                 // this search - see the A-01 override check below - so the search always ran regardless).
-                if (cost > maxCost) {
+                // The blacklist is a pure filter, so it runs after the cheap cost check (A-04).
+                if (cost > scanCost || store.isBlacklisted(candidate)) {
                     return@mapNotNull null
                 }
-                val frequency = store.entryOf(candidate)?.frequency ?: store.frequencyOf(candidate)
+                // Both stores answer frequencyOf() as entryOf()?.frequency ?: 0.
+                val frequency = store.entryOf(candidate)?.frequency ?: 0L
                 // D-356: only ever consulted as a tie-break (see compareBy below) - computed here, once per
                 // already cost-filtered candidate, rather than inside the comparator itself, which would
                 // otherwise re-run this DP on every pairwise comparison minWithOrNull makes.
@@ -975,7 +981,7 @@ class DictionarySuggestionProvider(
         // unrelated words that merely happen to sit within the wider two-edit autocorrect budget
         // ("spreche" is a cost-2 edit from "Sprache" - e/a are not adjacent keys - so a common verb form
         // was losing to a far more frequent, but entirely different, noun).
-        if (isKnownWord(token)) {
+        if (tokenIsKnown) {
             if (!(best.cost <= ADJACENT_SUB_COST && shouldOverrideKnownWord(token, best.candidate))) {
                 return null
             }
@@ -1139,11 +1145,11 @@ class DictionarySuggestionProvider(
         var bestFrequency = 0L
         for (candidate in store.correctionCandidates(token, candidateFirstChars(token))) {
             val lower = candidate.lowercase()
-            if (lower == token || store.isBlacklisted(candidate)) {
-                continue // A-04
-            }
-            if (correctionCost(folded, lower, ADJACENT_SUB_COST) > ADJACENT_SUB_COST) {
+            if (lower == token || correctionCost(folded, lower, ADJACENT_SUB_COST) > ADJACENT_SUB_COST) {
                 continue
+            }
+            if (store.isBlacklisted(candidate)) {
+                continue // A-04
             }
             val entry = store.entryOf(candidate) ?: continue
             val candidatePos = entry.partsOfSpeech
