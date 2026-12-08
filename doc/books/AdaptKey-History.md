@@ -29787,3 +29787,41 @@ asked for with "Kannst du ihn als gemergt markieren und schließen?" - had GitHu
 PR 25 merged, with our own merge commit e76d90c2 recorded as the merge commit and the earlier reported
 conflicts moot. Plan `alt-hints-visibility.md` moves to done/ with the ABGESCHLOSSEN header (the one-file
 git mv); the theme closes.
+
+## §634 - the external-PR merge rounds: six of nielstron's PRs land merge-first, the device round corrects the apostrophe mode and renames the classic skin
+
+The session's brief (2026-12-08): "Ich möchte gerne die offenen PRs mergen. Sie haben alle Konflikte,
+meist auf den UI Strings. Kannst du sie dir durchsehen und auf einmal lösen? Oder muss man das PR für PR
+machen? Mich interessieren als erstes: 24, 27, 31, 34." - answered and executed as one merge-first
+session (the answer: it must be PR by PR technically, but sequential integration into the moved-forward
+main shrinks every following conflict, exactly the PR 25 precedent).
+
+Round 1 (1.4.35/671): PR 24 (the apostrophe key's three-way mode after D-515's boolean, migrated once per
+the D-507 template, key aligned to d515_apostrophe_key_mode), PR 27 (contact names as in-memory known
+words behind an opt-in switch sharing the D-191 permission flow - never persisted, never learned as a
+word or context, key d191_contact_names_enabled), PR 31 (the Enable/Switch-to-AdaptKey root row, never
+persisted), PR 34 (the backspace repeat-speed slider, key d508_backspace_repeat_speed_percent). Every PR
+had edited the pre-#23 flat settings_preferences.xml (modify/delete kept the split, the row ported onto
+its sub-screen) and unprefixed keys/strings (all aligned to the dNNN_ schema across all 32 locales,
+keyword rows EN/DE, hierarchy pins grown). Full suite green at 2,265 per variant.
+
+Round 2 (1.4.36/672): PR 26 as the new D-644 (keyboard skins, classic + Gboard-style
+system/light/dark, key d644_keyboard_skin, topics row booked) with one merge adaptation (the skin's
+page-switch style drops the retired KeyCode.NUMERIC), and PR 36 (the dictionary-reload race fix - a
+dictionaryLoadLock serializes the per-prefs-write loadStores calls; overlapping loads of a fresh pack
+database crashed with "table already exists" / SQLITE_BUSY).
+
+The device round on 1.4.36/672 came back with two findings and the closure: (1) "Die Apostrophtaste
+verschwindet bei 'nur englisch' bei allen Layouts." - real design flaw, not a migration bug: the D-400
+layout pin keeps a German-system device on the QWERTZ arrangement for every language, so PR 24's
+arrangement-only check (layoutKind == LATIN_QWERTY) hid the key from every reachable surface. Fixed by
+keying ENGLISH_ONLY on the typing language as well (English typing shows the key on any arrangement;
+the QWERTY-arrangement invariant stays; NEVER/ALL unchanged; the view rebuilds only when the resolution
+actually flips). (2) "'Klassisch' klingt so minderwertig und veraltet. Nennen wir es einfach 'Original
+AdaptKey'." - the D-644 classic skin's label renamed to the brand in all 32 locales, summaries'
+second sentences rewritten per locale, the stored value "classic" untouched. The user confirmed
+everything else: "Den Rest bestätige ich hiermit als 'funktioniert'. Schließe alles diesbezüglich ab."
+Follow-up bump 1.4.36 -> 1.4.37 (672 -> 673), device-glance APK sha256 055c2317…, cert match; suite
+green per variant. The four perf PRs (28/29/30/33) stay deliberately open for a dedicated review round -
+the user wants them examined closely because they reach deep into the typing path ("ich muss bis
+Donnerstag auf mein Nutzungslimit achten").
