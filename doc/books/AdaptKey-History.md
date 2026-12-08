@@ -29698,6 +29698,14 @@ suite green on both variants (2,157 each, 0 failures; +2 over the 1.4.31 state).
 lives in the plan's §6; the round's concluding bump rides the next commit (rules/version-bump.md: one
 bump, own commit, after green, before the build). Push rides the user's own git push.
 
+Device cycle and follow-up (2026-12-08, the user's round on 1.4.32/668): "Fast perfekt" - with one
+pre-close correction: the exclamation key's own `!` leaves its alt popup ("Das braucht man da nicht.
+Und es kostet Zeit, wenn man an das Fragezeichen ran will."). The key takes the single direct-commit
+hint shape of its row neighbours (the `/` key's `\`, the `-` key's `_`): the `?` stays the right corner,
+a long-press commits the `?` directly - no popup, no selection wait. Correction commit f69dfb9c (the
+D-634 pin flipped to the empty-alternatives single-hint shape); full suite green on both variants
+(2,157 per variant, 0 failures, unchanged count). The plan's §3 carries the supersession note.
+
 
 
 

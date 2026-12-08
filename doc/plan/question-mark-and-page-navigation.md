@@ -85,6 +85,11 @@ denn `/` bleibt Straight-Tap)?
   Grundtaste `!` bleibt vor-selektiert (Straight-Release tippt `!`), `?` als Primär-Alt = rechtes Ecksymbol;
   D-284-Uppercasing unter Shift folgt automatisch (ist für `!`/`?` eh identisch).
 - Genau wie vom Nutzer vorschlagen; kein Call nötig — Umsetzung direkt mit der Runde.
+- **Nachbesserung (Nutzer, 2026-12-08, Gerätezyklus auf 1.4.32/668 — „Fast perfekt"): das `!` selbst
+  fliegt aus dem Alt-Popup** („Das braucht man da nicht. Und es kostet Zeit, wenn man an das Fragezeichen
+  ran will.") — die Taste ist jetzt die Single-Direct-Commit-Hint-Form der Nachbarn (`/`→`\`, `-`→`_`):
+  das `?` bleibt die rechte Ecke, ein Long-Press committet es direkt, ohne Popup und ohne Auswahl-Weg.
+  Der obige Absatz beschreibt den überholten Zwei-Zellen-Stand.
 
 ## 4. D-635 — Math-Seite nur noch automatisch (Diskussion, Bewertung)
 
