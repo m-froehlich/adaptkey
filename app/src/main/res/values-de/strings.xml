@@ -494,5 +494,16 @@
     <string name="d626_tip_gesture_language_swipe">✨ Auf der Leertaste wischen wechselt die Sprache - ohne Menü.</string>
     <string name="d626_tip_gesture_dismiss">✨ Nach unten wischen blendet die Tastatur aus - ein Wisch, fertig.</string>
     <string name="d632_tip_alt_swipe_chip">✨ Kurzes Wischen auf . oder , öffnet die Symbole sofort - auf ein Zeichen ziehen und loslassen.</string>
+    <string name="settings_screen_backup_diagnostics_title">Sicherung &amp; Diagnose</string>
+    <string name="settings_screen_calibration_summary">Kalibrierung des Tippstils, Touch-Lernen</string>
+    <string name="settings_screen_dictionary_summary">Sprachpakete, Sprachwechsel, Sperrliste, gelernte Wörter, gespeicherte Benutzernamen, Kontakte</string>
+    <string name="settings_screen_correction_summary">Autokorrektur, Wörter trennen und zusammenfügen, Vorschläge, Großschreibung, Mini-LLM</string>
+    <string name="settings_screen_keys_summary">Eingabetempo, Lang- und Doppeltipp-Zeiten, Rücktaste, Wischgesten, Gleitschreiben</string>
+    <string name="settings_screen_layout_summary">Zahlenreihe, Zusatztasten, Abstände, Tastenbreiten, Platz unter der Tastatur</string>
+    <string name="settings_screen_feedback_summary">Tastenton und Vibration</string>
+    <string name="settings_screen_backup_diagnostics_summary">Einstellungen exportieren und importieren, Diagnoseprotokoll</string>
+    <string name="settings_screen_info_summary">Datenschutz, Lizenz, Version, Einführung, Funktionsübersicht</string>
+    <string name="settings_search_hint">Einstellungen durchsuchen</string>
+    <string name="settings_search_no_results">Keine passenden Einstellungen</string>
 </resources>
 

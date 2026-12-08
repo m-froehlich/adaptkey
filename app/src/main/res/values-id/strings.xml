@@ -434,5 +434,16 @@
     <string name="d626_tip_gesture_language_swipe">✨ Mengusap di bilah spasi mengganti bahasa - tanpa menu.</string>
     <string name="d626_tip_gesture_dismiss">✨ Mengusap ke bawah menyembunyikan papan ketik - satu usapan, selesai.</string>
     <string name="d632_tip_alt_swipe_chip">✨ Usapan cepat di . atau , langsung membuka simbolnya - usap ke satu simbol dan lepas untuk mengetiknya.</string>
+    <string name="settings_screen_backup_diagnostics_title">Cadangan &amp; diagnostik</string>
+    <string name="settings_screen_calibration_summary">Kalibrasi gaya mengetik, pembelajaran sentuhan</string>
+    <string name="settings_screen_dictionary_summary">Paket bahasa, pergantian bahasa, daftar hitam, kata yang dipelajari, nama pengguna tersimpan, kontak</string>
+    <string name="settings_screen_correction_summary">Koreksi otomatis, pemisahan dan penggabungan kata, saran, huruf kapital, mini-LLM</string>
+    <string name="settings_screen_keys_summary">Tempo input, waktu tekan lama dan ketuk dua kali, backspace, gerakan geser, mengetik geser</string>
+    <string name="settings_screen_layout_summary">Baris angka, tombol tambahan, jarak, lebar tombol, ruang di bawah keyboard</string>
+    <string name="settings_screen_feedback_summary">Suara tombol dan getaran</string>
+    <string name="settings_screen_backup_diagnostics_summary">Ekspor dan impor pengaturan, log diagnostik</string>
+    <string name="settings_screen_info_summary">Privasi, lisensi, versi, pengenalan, ikhtisar fitur</string>
+    <string name="settings_search_hint">Cari pengaturan</string>
+    <string name="settings_search_no_results">Tidak ada pengaturan yang cocok</string>
 </resources>
 

@@ -434,5 +434,16 @@
     <string name="d626_tip_gesture_language_swipe">✨ Prejdenie po medzerníku zmení jazyk - bez menu.</string>
     <string name="d626_tip_gesture_dismiss">✨ Prejdenie dole skryje klávesnicu - jedno prejdenie a hotovo.</string>
     <string name="d632_tip_alt_swipe_chip">✨ Rýchle prejdenie po . alebo , hneď otvorí symboly - prejdite na znak a pustite, napíše sa.</string>
+    <string name="settings_screen_backup_diagnostics_title">Záloha a diagnostika</string>
+    <string name="settings_screen_calibration_summary">Kalibrácia štýlu písania, učenie dotykov</string>
+    <string name="settings_screen_dictionary_summary">Jazykové balíky, prepínanie jazyka, čierna listina, naučené slová, uložené používateľské mená, kontakty</string>
+    <string name="settings_screen_correction_summary">Automatické opravy, rozdeľovanie a spájanie slov, návrhy, veľké písmená, mini-LLM</string>
+    <string name="settings_screen_keys_summary">Tempo písania, čas dlhého stlačenia a dvojitého ťuknutia, Backspace, gestá potiahnutia, písanie ťahom</string>
+    <string name="settings_screen_layout_summary">Rad číslic, doplnkové klávesy, medzery, šírky kláves, miesto pod klávesnicou</string>
+    <string name="settings_screen_feedback_summary">Zvuk kláves a vibrácie</string>
+    <string name="settings_screen_backup_diagnostics_summary">Export a import nastavení, diagnostický denník</string>
+    <string name="settings_screen_info_summary">Súkromie, licencia, verzia, úvod, prehľad funkcií</string>
+    <string name="settings_search_hint">Hľadať v nastaveniach</string>
+    <string name="settings_search_no_results">Žiadne zodpovedajúce nastavenia</string>
 </resources>
 

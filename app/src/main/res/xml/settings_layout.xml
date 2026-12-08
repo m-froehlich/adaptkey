@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Layout sub-screen; registered in SettingsScreens. -->
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <SwitchPreferenceCompat
+        android:key="c09_number_row"
+        android:title="@string/c09_title"
+        android:summary="@string/c09_summary"
+        android:defaultValue="true" />
+
+    <!-- D-515: the dedicated apostrophe key (D-512) on the NON-English Latin layouts - default off,
+         so a German/AZERTY middle row keeps its canonical length; the English-style QWERTY arrangement
+         always shows the key (the view resolves the effective flag per layout kind). -->
+    <SwitchPreferenceCompat
+        android:key="d515_apostrophe_key"
+        android:title="@string/d515_apostrophe_key_title"
+        android:summary="@string/d515_apostrophe_key_summary"
+        android:defaultValue="false" />
+
+    <!-- D-507: the combined key's slot function, one three-value setting (the user's own decision -
+         a single enum instead of two coupled booleans, so "both at once" cannot exist and no
+         cross-setting dependency wiring is needed). A plain ListPreference like c06/d486 - the
+         current choice shows in the row (D-419); "off" first per the standing rule. Replaces D-59's
+         boolean switch; the legacy stored value is migrated on load. -->
+    <ListPreference
+        android:key="d507_combined_key_mode"
+        android:title="@string/d507_combined_key_title"
+        android:summary="@string/d507_combined_key_summary"
+        android:entries="@array/d507_combined_key_labels"
+        android:entryValues="@array/d507_combined_key_values"
+        android:defaultValue="symbol" />
+
+    <!-- D-555: the dedicated bottom-row emoji key right of the combined `!?#` key - default ON
+         (the user's revised assessment: emojis matter). The key's width is funded from the L-02
+         widening of comma and full stop (the surplus rule), never from the space bar; the C-27
+         emoji mode hides the dedicated key at runtime (no duplicate 😊). -->
+    <SwitchPreferenceCompat
+        android:key="d555_bottom_row_emoji_key"
+        android:title="@string/d555_emoji_key_title"
+        android:summary="@string/d555_emoji_key_summary"
+        android:defaultValue="true" />
+
+    <SeekBarPreference
+        android:key="d55_space_below_number_row"
+        android:title="@string/d55_below_title"
+        android:summary="@string/d55_below_summary"
+        android:defaultValue="7"
+        android:max="25"
+        app:min="0"
+        app:seekBarIncrement="1"
+        app:showSeekBarValue="true" />
+
+    <SeekBarPreference
+        android:key="d55_space_above_space_row"
+        android:title="@string/d55_above_title"
+        android:summary="@string/d55_above_summary"
+        android:defaultValue="7"
+        android:max="25"
+        app:min="0"
+        app:seekBarIncrement="1"
+        app:showSeekBarValue="true" />
+
+    <SeekBarPreference
+        android:key="c01_space_weight"
+        android:title="@string/c01_space_title"
+        android:summary="@string/c01_space_summary"
+        android:defaultValue="320"
+        android:max="600"
+        app:min="100"
+        app:seekBarIncrement="10"
+        app:showSeekBarValue="true" />
+
+    <SeekBarPreference
+        android:key="c01_comma_weight"
+        android:title="@string/c01_comma_title"
+        android:defaultValue="140"
+        android:max="300"
+        app:min="50"
+        app:seekBarIncrement="10"
+        app:showSeekBarValue="true" />
+
+    <SeekBarPreference
+        android:key="c01_period_weight"
+        android:title="@string/c01_period_title"
+        android:defaultValue="140"
+        android:max="300"
+        app:min="50"
+        app:seekBarIncrement="10"
+        app:showSeekBarValue="true" />
+
+    <SeekBarPreference
+        android:key="c01_backspace_extra"
+        android:title="@string/c01_backspace_title"
+        android:summary="@string/c01_backspace_summary"
+        android:defaultValue="10"
+        android:max="50"
+        app:min="0"
+        app:seekBarIncrement="1"
+        app:showSeekBarValue="true" />
+
+    <SeekBarPreference
+        android:key="c01_shift_extra"
+        android:title="@string/c01_shift_title"
+        android:summary="@string/c01_shift_summary"
+        android:defaultValue="0"
+        android:max="50"
+        app:min="0"
+        app:seekBarIncrement="1"
+        app:showSeekBarValue="true" />
+
+    <!-- D-486: a plain ListPreference like c06_llm_threshold (the user's preferred look - the current
+         choice shown in the row, D-419); the inline DropDownPreference prototype was rejected. -->
+    <ListPreference
+        android:key="d486_bottom_inset_mode"
+        android:title="@string/d486_title"
+        android:summary="@string/d486_summary"
+        android:entries="@array/d486_bottom_inset_labels"
+        android:entryValues="@array/d486_bottom_inset_values"
+        android:defaultValue="auto" />
+
+
+</PreferenceScreen>

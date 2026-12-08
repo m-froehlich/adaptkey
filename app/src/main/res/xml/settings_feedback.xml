@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Feedback sub-screen; registered in SettingsScreens. -->
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <SwitchPreferenceCompat
+        android:key="d05_key_sound"
+        android:title="@string/d05_sound_title"
+        android:summary="@string/d05_sound_summary"
+        android:defaultValue="false" />
+
+    <SwitchPreferenceCompat
+        android:key="d06_key_haptics"
+        android:title="@string/d06_haptics_title"
+        android:summary="@string/d06_haptics_summary"
+        android:defaultValue="false" />
+
+    <SwitchPreferenceCompat
+        android:key="caps_lock_haptics_enabled"
+        android:title="@string/caps_lock_haptics_title"
+        android:summary="@string/caps_lock_haptics_summary"
+        android:defaultValue="true" />
+
+
+</PreferenceScreen>

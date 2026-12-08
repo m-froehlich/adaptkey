@@ -434,5 +434,16 @@
     <string name="d626_tip_gesture_language_swipe">✨ Glisarea pe bara de spațiu schimbă limba - fără meniu.</string>
     <string name="d626_tip_gesture_dismiss">✨ Glisarea în jos ascunde tastatura - o glisare, gata.</string>
     <string name="d632_tip_alt_swipe_chip">✨ O glisare rapidă pe . sau , deschide simbolurile pe loc - glisează până la unul și eliberează pentru a-l scrie.</string>
+    <string name="settings_screen_backup_diagnostics_title">Copie de rezervă și diagnosticare</string>
+    <string name="settings_screen_calibration_summary">Calibrarea stilului de tastare, învățarea atingerilor</string>
+    <string name="settings_screen_dictionary_summary">Pachete de limbă, schimbarea limbii, listă neagră, cuvinte învățate, nume de utilizator salvate, contacte</string>
+    <string name="settings_screen_correction_summary">Corectare automată, separarea și unirea cuvintelor, sugestii, majuscule, mini-LLM</string>
+    <string name="settings_screen_keys_summary">Ritmul de tastare, timpii de apăsare lungă și dublă atingere, backspace, gesturi de glisare, tastare prin glisare</string>
+    <string name="settings_screen_layout_summary">Rândul de cifre, taste suplimentare, spațiere, lățimea tastelor, spațiu sub tastatură</string>
+    <string name="settings_screen_feedback_summary">Sunetul tastelor și vibrații</string>
+    <string name="settings_screen_backup_diagnostics_summary">Exportul și importul setărilor, jurnal de diagnosticare</string>
+    <string name="settings_screen_info_summary">Confidențialitate, licență, versiune, introducere, prezentarea funcțiilor</string>
+    <string name="settings_search_hint">Caută în setări</string>
+    <string name="settings_search_no_results">Nicio setare potrivită</string>
 </resources>
 

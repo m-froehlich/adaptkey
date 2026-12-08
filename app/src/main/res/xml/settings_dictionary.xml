@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dictionary sub-screen; registered in SettingsScreens. -->
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <Preference
+        android:key="d280_language_packs"
+        android:title="@string/d280_pref_title"
+        android:summary="@string/d280_pref_summary">
+        <intent
+            android:targetPackage="de.froehlichmedia.adaptkey"
+            android:targetClass="de.froehlichmedia.adaptkey.settings.LanguagePacksActivity" />
+    </Preference>
+
+    <SeekBarPreference
+        android:key="d398_sustained_language_switch_threshold"
+        android:title="@string/d398_title"
+        android:summary="@string/d398_summary"
+        android:defaultValue="5"
+        android:max="8"
+        app:min="0"
+        app:seekBarIncrement="1"
+        app:showSeekBarValue="true" />
+
+    <!-- D-615: an explicit language switch (G-01 space swipe, D-502 fresh install) takes the new
+        language's own layout along, e.g. QWERTZ -> QWERTY; automatic switches keep the D-400 pin.
+        Default on - the community finding's direction (see AdaptSettings' own KDoc). -->
+    <SwitchPreferenceCompat
+        android:key="d615_layout_follows_explicit_language_switch"
+        android:title="@string/d615_title"
+        android:summary="@string/d615_summary"
+        android:defaultValue="true" />
+
+    <Preference
+        android:key="c05_blacklist"
+        android:title="@string/c05_title"
+        android:summary="@string/c05_summary">
+        <intent
+            android:targetPackage="de.froehlichmedia.adaptkey"
+            android:targetClass="de.froehlichmedia.adaptkey.settings.BlacklistActivity" />
+    </Preference>
+
+    <Preference
+        android:key="d177_learned_words"
+        android:title="@string/d177_learned_words_title"
+        android:summary="@string/d177_learned_words_summary">
+        <intent
+            android:targetPackage="de.froehlichmedia.adaptkey"
+            android:targetClass="de.froehlichmedia.adaptkey.settings.LearnedWordsActivity" />
+    </Preference>
+
+    <ListPreference
+        android:key="d389_learned_word_expiry_window"
+        android:title="@string/d389_title"
+        android:summary="@string/d389_summary"
+        android:entries="@array/d389_expiry_window_labels"
+        android:entryValues="@array/d389_expiry_window_values"
+        android:defaultValue="never" />
+
+    <SeekBarPreference
+        android:key="d177_pending_blacklist_expiry_days"
+        android:title="@string/d177_expiry_title"
+        android:summary="@string/d177_expiry_summary"
+        android:defaultValue="7"
+        android:max="30"
+        app:min="1"
+        app:seekBarIncrement="1"
+        app:showSeekBarValue="true" />
+
+    <Preference
+        android:key="d142_credentials"
+        android:title="@string/d142_credentials_title"
+        android:summary="@string/d142_credentials_summary">
+        <intent
+            android:targetPackage="de.froehlichmedia.adaptkey"
+            android:targetClass="de.froehlichmedia.adaptkey.settings.CredentialsActivity" />
+    </Preference>
+
+    <SwitchPreferenceCompat
+        android:key="d224_save_credentials"
+        android:title="@string/d224_save_credentials_title"
+        android:summary="@string/d224_save_credentials_summary"
+        android:defaultValue="true" />
+
+    <SwitchPreferenceCompat
+        android:key="d191_contacts_suggestions_enabled"
+        android:title="@string/d191_contacts_suggestions_title"
+        android:summary="@string/d191_contacts_suggestions_summary"
+        android:defaultValue="false" />
+
+
+</PreferenceScreen>

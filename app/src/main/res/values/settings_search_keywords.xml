@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Extra search keywords (synonyms users might type) per settings preference key or screen id, as
+     "key|keyword, keyword, ...". The English list is always searched; a locale's own list (values-xx) is
+     searched in addition where one exists. -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string-array name="settings_search_keywords" tools:ignore="MissingTranslation">
+        <!-- Screens -->
+        <item>screen_calibration|calibrate, accuracy, touch, tap, offset, setup</item>
+        <item>screen_dictionary|words, vocabulary, language, dictionary, spelling</item>
+        <item>screen_correction|autocorrect, spelling, suggestions, predictions, capital, uppercase</item>
+        <item>screen_keys|keys, gestures, swipe, delay, timing, long press</item>
+        <item>screen_layout|layout, size, width, height, rows, keys, appearance</item>
+        <item>screen_feedback|sound, vibration, haptic, buzz, click, feedback</item>
+        <item>screen_backup_diagnostics|backup, restore, export, import, log, debug</item>
+        <item>screen_info|about, privacy, license, version, help</item>
+
+        <!-- Calibration -->
+        <item>k01_calibration|calibrate, calibration, accuracy, thumb, finger, typing style, offset</item>
+        <item>d474_touch_learning|adaptive, learning, touch, accuracy, calibration, offset, adapt</item>
+
+        <!-- Dictionary -->
+        <item>d280_language_packs|languages, language packs, dictionaries, download, install, add language</item>
+        <item>d398_sustained_language_switch_threshold|language detection, multilingual, bilingual, auto switch, automatic</item>
+        <item>d615_layout_follows_explicit_language_switch|qwerty, qwertz, azerty, layout, keyboard layout, language</item>
+        <item>c05_blacklist|block, banned, ignore, exclude, blocklist, words</item>
+        <item>d177_learned_words|dictionary, personal dictionary, user dictionary, vocabulary, remove, delete, words</item>
+        <item>d389_learned_word_expiry_window|expire, forget, unlearn, cleanup, old words</item>
+        <item>d177_pending_blacklist_expiry_days|forget, removed words, relearn, days</item>
+        <item>d142_credentials|login, username, email, accounts, autofill</item>
+        <item>d224_save_credentials|login, username, email, autofill, remember</item>
+        <item>d191_contacts_suggestions_enabled|contacts, address book, email, people, permission</item>
+
+        <!-- Correction & suggestions -->
+        <item>d353_autocorrect_aggressiveness|autocorrection, auto correct, spelling, typo, fix, correction, strength</item>
+        <item>d618_verbatim_chip|verbatim, original, literal, keep, undo correction</item>
+        <item>d352_auto_split_mode|space, missing space, split, separate words</item>
+        <item>d391_auto_merge_aggressiveness|join, combine, merge, space, words</item>
+        <item>d348_double_tap_backspace_undo|undo, revert, delete, backspace, correction</item>
+        <item>c04_highlight_color|color, colour, highlight, suggestion bar, accent</item>
+        <item>d556_resort_delay_ms|sort, order, suggestion bar, delay, timing</item>
+        <item>c03_max_suggestions|suggestions, predictions, candidates, count, number</item>
+        <item>d500_auto_capitalisation|capital, capitalization, uppercase, caps, nouns, sentence</item>
+        <item>c10_comma_line_not_sentence_start|capital, uppercase, comma, greeting, salutation, letter, email</item>
+        <item>c07_shift_grace_ms|shift, capital, uppercase, timing, delay</item>
+        <item>c06_model|ai, llm, language model, model, download, smart, context</item>
+        <item>c06_llm_threshold|ai, llm, language model, threshold, smart</item>
+
+        <!-- Key behaviour -->
+        <item>d508_calibration_profile|profile, preset, speed, slow, fast, tempo, timing</item>
+        <item>d32_longpress_delay_ms|long press, hold, popup, delay, timing, alternatives, accents</item>
+        <item>d614_alt_popup_hysteresis_dp|popup, accents, alternatives, slide, sensitivity</item>
+        <item>double_tap_delay_ms|double tap, double click, timing, delay, shift</item>
+        <item>d508_backspace_repeat_initial_delay_ms|delete, backspace, repeat, hold, delay, timing</item>
+        <item>d361_backspace_sticky|delete, backspace, repeat, enter, mistake</item>
+        <item>d401_cursor_control|cursor, move, arrow, select, selection, trackpad, spacebar</item>
+        <item>d19_surface_swipe|swipe, gesture, pages, symbols, numbers</item>
+        <item>g03_swipe_down_dismiss|swipe, gesture, close, hide, dismiss</item>
+        <item>d516_glide_typing|swipe typing, gesture typing, swype, glide, slide, trace</item>
+        <item>d508_space_swipe_scale|swipe, gesture, spacebar, language, distance, sensitivity</item>
+        <item>d508_field_swipe_scale|swipe, gesture, distance, sensitivity, delete word</item>
+
+        <!-- Layout -->
+        <item>c09_number_row|number, numbers, digits, 123, top row</item>
+        <item>d515_apostrophe_key|quote, \', punctuation, apostrophe</item>
+        <item>d507_combined_key_mode|emoji, symbols, special characters, punctuation</item>
+        <item>d555_bottom_row_emoji_key|emoji, smiley, emoticon, 😊</item>
+        <item>d55_space_below_number_row|gap, spacing, padding, numbers, mistakes</item>
+        <item>d55_space_above_space_row|gap, spacing, padding, enter, mistakes</item>
+        <item>c01_space_weight|spacebar, space, size, width</item>
+        <item>c01_comma_weight|comma, size, width, punctuation</item>
+        <item>c01_period_weight|period, dot, full stop, size, width, punctuation</item>
+        <item>c01_backspace_extra|delete, backspace, size, width</item>
+        <item>c01_shift_extra|shift, caps, size, width</item>
+        <item>d486_bottom_inset_mode|height, bottom, navigation bar, gesture bar, padding, margin, position</item>
+
+        <!-- Key-press feedback -->
+        <item>d05_key_sound|sound, audio, click, noise, tone, volume</item>
+        <item>d06_key_haptics|haptic, haptics, buzz, vibrate, feedback</item>
+        <item>caps_lock_haptics_enabled|haptic, buzz, vibrate, caps lock, shift</item>
+
+        <!-- Backup & diagnostics -->
+        <item>d278_backup|backup, restore, export, import, transfer, save, file</item>
+        <item>d_diag_enabled|debug, log, logging, bug, report, diagnostics</item>
+        <item>d_diag_log|debug, log, bug, report, share</item>
+
+        <!-- Info & privacy -->
+        <item>info_privacy|privacy, internet, tracking, data, offline, permissions</item>
+        <item>info_license|license, licence, gpl, open source, copyright</item>
+        <item>info_version|version, build, about, update</item>
+        <item>onboarding_replay|tutorial, introduction, welcome, onboarding, help, guide</item>
+        <item>d89_feature_overview|features, help, about, overview, guide</item>
+        <item>d478_ui_language|language, translation, locale, interface, app language</item>
+    </string-array>
+</resources>

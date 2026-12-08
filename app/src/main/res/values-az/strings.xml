@@ -434,5 +434,16 @@
     <string name="d626_tip_gesture_language_swipe">✨ Boşluq düyməsində sürüşdürmə dili dəyişir - menyusuz.</string>
     <string name="d626_tip_gesture_dismiss">✨ Aşağı sürüşdürmə klaviaturanı gizlədir - bir sürüşdürmə, hazır.</string>
     <string name="d632_tip_alt_swipe_chip">✨ . və ya , düyməsində sürətli sürüşdürmə simvolları dərhal açır - bir simvola sürüşdürün və yazması üçün buraxın.</string>
+    <string name="settings_screen_backup_diagnostics_title">Ehtiyat nüsxə və diaqnostika</string>
+    <string name="settings_screen_calibration_summary">Yazı üslubunun kalibrlənməsi, toxunuş öyrənmə</string>
+    <string name="settings_screen_dictionary_summary">Dil paketləri, dil dəyişmə, qara siyahı, öyrənilmiş sözlər, saxlanmış istifadəçi adları, kontaktlar</string>
+    <string name="settings_screen_correction_summary">Avtokorreksiya, sözlərin ayrılması və birləşdirilməsi, təkliflər, böyük hərf, mini-LLM</string>
+    <string name="settings_screen_keys_summary">Yazma tempi, uzun basma və iki dəfə toxunma vaxtı, silmə düyməsi, sürüşdürmə jestləri, sürüşdürərək yazma</string>
+    <string name="settings_screen_layout_summary">Rəqəm sırası, əlavə düymələr, aralıqlar, düymə enləri, klaviatura altındakı yer</string>
+    <string name="settings_screen_feedback_summary">Düymə səsi və vibrasiya</string>
+    <string name="settings_screen_backup_diagnostics_summary">Ayarların ixracı və idxalı, diaqnostika jurnalı</string>
+    <string name="settings_screen_info_summary">Məxfilik, lisenziya, versiya, təqdimat, funksiyalara baxış</string>
+    <string name="settings_search_hint">Ayarlarda axtar</string>
+    <string name="settings_search_no_results">Uyğun ayar tapılmadı</string>
 </resources>
 

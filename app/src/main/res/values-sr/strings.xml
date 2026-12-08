@@ -434,5 +434,16 @@
     <string name="d626_tip_gesture_language_swipe">✨ Превлачење по размаку мења језик - без менија.</string>
     <string name="d626_tip_gesture_dismiss">✨ Превлачење надоле сакрива тастатуру - један потез, готово.</string>
     <string name="d632_tip_alt_swipe_chip">✨ Кратко превлачење по . или , одмах отвара симболе - доведите до знака и пустите да се укуца.</string>
+    <string name="settings_screen_backup_diagnostics_title">Резервна копија и дијагностика</string>
+    <string name="settings_screen_calibration_summary">Калибрација стила куцања, учење додира</string>
+    <string name="settings_screen_dictionary_summary">Језички пакети, промена језика, црна листа, научене речи, сачувана корисничка имена, контакти</string>
+    <string name="settings_screen_correction_summary">Аутоматско исправљање, раздвајање и спајање речи, предлози, велика слова, мини-LLM</string>
+    <string name="settings_screen_keys_summary">Темпо уноса, време дугог притиска и двоструког додира, брисање, покрети превлачења, клизно куцање</string>
+    <string name="settings_screen_layout_summary">Ред бројева, додатни тастери, размаци, ширине тастера, простор испод тастатуре</string>
+    <string name="settings_screen_feedback_summary">Звук тастера и вибрација</string>
+    <string name="settings_screen_backup_diagnostics_summary">Извоз и увоз подешавања, дијагностички дневник</string>
+    <string name="settings_screen_info_summary">Приватност, лиценца, верзија, увод, преглед функција</string>
+    <string name="settings_search_hint">Претражи подешавања</string>
+    <string name="settings_search_no_results">Нема одговарајућих подешавања</string>
 </resources>
 

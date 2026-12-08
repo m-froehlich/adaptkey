@@ -536,5 +536,17 @@
     <string name="d89_f39_title">Glide typing</string>
     <string name="d89_f39_desc">Optional: draw a word in one continuous stroke across the letters, and the best match is typed for you - with dictionary, diacritic folding and personal context. Off by default.</string>
     <string name="d89_footer_note">Note: since the alternative key-assignment reform, the letters page makes practically all relevant characters directly available - dual-corner keys, the digits row with its own symbols, and the long-press popups included - so everyday typing never needs a trip to the special-character pages.</string>
+    <!-- Settings hierarchy: root entries (titles reuse cat_*) and their content summaries. -->
+    <string name="settings_screen_backup_diagnostics_title">Backup &amp; diagnostics</string>
+    <string name="settings_screen_calibration_summary">Typing style calibration, touch learning</string>
+    <string name="settings_screen_dictionary_summary">Language packs, language switching, blacklist, learned words, saved usernames, contacts</string>
+    <string name="settings_screen_correction_summary">Autocorrect, word splitting and merging, suggestions, capitalisation, mini-LLM</string>
+    <string name="settings_screen_keys_summary">Input tempo, long-press and double-tap timing, backspace, swipe gestures, glide typing</string>
+    <string name="settings_screen_layout_summary">Number row, extra keys, spacing, key widths, room below the keyboard</string>
+    <string name="settings_screen_feedback_summary">Key sound and vibration</string>
+    <string name="settings_screen_backup_diagnostics_summary">Export and import settings, diagnostic log</string>
+    <string name="settings_screen_info_summary">Privacy, licence, version, introduction, feature overview</string>
+    <string name="settings_search_hint">Search settings</string>
+    <string name="settings_search_no_results">No matching settings</string>
 </resources>
 

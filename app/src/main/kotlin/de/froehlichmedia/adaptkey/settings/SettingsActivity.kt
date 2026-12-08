@@ -4,33 +4,48 @@
 package de.froehlichmedia.adaptkey.settings
 
 import android.Manifest
+import android.animation.ValueAnimator
+import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
 import android.content.pm.PackageManager
 import android.graphics.Color
 import android.graphics.Typeface
+import android.graphics.drawable.ColorDrawable
 import android.os.Build
 import android.os.Bundle
 import android.text.Spannable
 import android.text.SpannableString
+import android.text.SpannableStringBuilder
 import android.text.style.ForegroundColorSpan
 import android.text.style.StyleSpan
 import android.util.TypedValue
+import android.view.Menu
+import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ArrayAdapter
 import android.widget.CheckedTextView
 import android.widget.Toast
+import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
+import androidx.annotation.VisibleForTesting
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.widget.SearchView
+import androidx.fragment.app.FragmentManager
+import androidx.core.animation.doOnEnd
 import androidx.core.content.ContextCompat
 import androidx.preference.ListPreference
 import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
+import androidx.preference.PreferenceGroup
 import androidx.preference.PreferenceManager
+import androidx.preference.PreferenceScreen
 import androidx.preference.SwitchPreferenceCompat
+import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.color.MaterialColors
 import de.froehlichmedia.adaptkey.R
 import de.froehlichmedia.adaptkey.keyboard.ExtraRowView
 import de.froehlichmedia.adaptkey.onboarding.OnboardingStore
@@ -40,8 +55,9 @@ import de.froehlichmedia.adaptkey.touch.TypingPattern
 /**
  * Settings entry point for the configurable parameters (C-01 … C-09).
  * 
- * Hosts a {@code androidx.preference} screen and is wired as both the launcher activity and the IME
- * settings activity (see {@code res/xml/method.xml}). The controls write to the default shared
+ * Hosts the {@code androidx.preference} settings hierarchy (a root page listing [SettingsScreens], each
+ * sub-screen pushed onto the back stack in the same activity) and is wired as both the launcher activity
+ * and the IME settings activity (see {@code res/xml/method.xml}). The controls write to the default shared
  * preferences, which {@link SettingsStore} reads back and the running keyboard applies live. C-05
  * (blacklist) opens its own editor; C-06 (LLM threshold) is a plain list preference persisted here and
  * consumed by the tier-3 orchestration (inert while the mini-LLM backend is the no-op stub).
@@ -52,11 +68,32 @@ import de.froehlichmedia.adaptkey.touch.TypingPattern
  * "ask the first time an email field is focused" convenience that was considered is not built - it would
  * mean launching this settings screen out from under whatever app the user is actually typing in, mid-edit.
  */
-class SettingsActivity : SettingsScreenActivity() {
+class SettingsActivity : SettingsScreenActivity(), PreferenceFragmentCompat.OnPreferenceStartFragmentCallback {
     
-    // D-484: the root has the title but no up arrow - back here leaves the app.
+    // D-484: the root has the title but no up arrow - back here leaves the app. Sub-screens turn the
+    // arrow on via [onScreenShown].
     override val showUpButton: Boolean
         get() = false
+    
+    /** The sub-screen currently shown, or null on the root page (the only page with the search field). */
+    private var shownScreen: SettingsScreen? = null
+    
+    private var searchItem: MenuItem? = null
+    
+    /** The search index once built (off the main thread); until then queries wait for it. */
+    @VisibleForTesting
+    internal var searchIndex: SettingsSearchIndex? = null
+        private set
+    
+    /** A search query to restore once the menu exists (after recreation). */
+    private var pendingSearchQuery: String? = null
+    
+    // While the search field is open, back closes it (restoring the root entries) instead of leaving.
+    private val closeSearchOnBack = object : OnBackPressedCallback(false) {
+        override fun handleOnBackPressed() {
+            searchItem?.collapseActionView()
+        }
+    }
     
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -64,16 +101,218 @@ class SettingsActivity : SettingsScreenActivity() {
         // D-483: the manifest label (= launcher label) is the plain app name, so the screen's own title is
         // set here.
         title = getString(R.string.settings_title)
+        onBackPressedDispatcher.addCallback(this, closeSearchOnBack)
+        pendingSearchQuery = savedInstanceState?.getString(STATE_SEARCH_QUERY)
+        SettingsSearchIndex.load(this) { index ->
+            if (!isDestroyed) {
+                searchIndex = index
+                refreshSearchResults()
+            }
+        }
         if (savedInstanceState == null) {
             supportFragmentManager
                 .beginTransaction()
                 .replace(R.id.settings_container, SettingsFragment())
                 .commit()
+            openDeepLink(intent)
         }
     }
     
-    /** The preference screen itself. */
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        if (SettingsScreens.byId(intent.getStringExtra(EXTRA_SCREEN)) != null) {
+            // Restores the root entries while the root is still the shown page.
+            searchItem?.collapseActionView()
+            supportFragmentManager.popBackStack(null, FragmentManager.POP_BACK_STACK_INCLUSIVE)
+            openDeepLink(intent)
+        }
+    }
+    
+    /** Direct entry into a sub-screen (e.g. from a settings search); back still leads to the root. */
+    private fun openDeepLink(intent: Intent) {
+        SettingsScreens.byId(intent.getStringExtra(EXTRA_SCREEN))?.let { screen ->
+            openScreen(screen, intent.getStringExtra(EXTRA_PREFERENCE_KEY))
+        }
+    }
+    
+    override fun onPreferenceStartFragment(caller: PreferenceFragmentCompat, pref: Preference): Boolean {
+        val screen = SettingsScreens.byId(pref.extras.getString(SettingsFragment.ARG_SCREEN)) ?: return false
+        openScreen(screen, null)
+        return true
+    }
+    
+    private fun openScreen(screen: SettingsScreen, preferenceKey: String?) {
+        supportFragmentManager
+            .beginTransaction()
+            .replace(R.id.settings_container, SettingsFragment.newInstance(screen, preferenceKey))
+            .addToBackStack(screen.id)
+            .commit()
+    }
+    
+    /** Called by the resumed [SettingsFragment]: toolbar title, up arrow and search field follow the shown screen. */
+    internal fun onScreenShown(screen: SettingsScreen?) {
+        shownScreen = screen
+        title = getString(screen?.titleRes ?: R.string.settings_title)
+        supportActionBar?.setDisplayHomeAsUpEnabled(screen != null)
+        searchItem?.isVisible = screen == null
+        // The root never comes back showing results of a search that is no longer open.
+        if (screen == null && searchItem?.isActionViewExpanded != true) {
+            rootFragment()?.showRootEntries()
+        }
+    }
+    
+    override fun onCreateOptionsMenu(menu: Menu): Boolean {
+        menuInflater.inflate(R.menu.settings_search, menu)
+        val item = menu.findItem(R.id.settings_search)
+        val searchView = item.actionView as SearchView
+        searchView.queryHint = getString(R.string.settings_search_hint)
+        searchView.maxWidth = Int.MAX_VALUE
+        searchView.setOnQueryTextListener(object : SearchView.OnQueryTextListener {
+            override fun onQueryTextChange(newText: String): Boolean {
+                showSearchResults(newText)
+                return true
+            }
+            
+            override fun onQueryTextSubmit(query: String): Boolean {
+                // Enter opens the top result.
+                val top = searchIndex?.search(query, 1)?.firstOrNull()
+                if (top != null) {
+                    openSearchResult(top)
+                } else {
+                    searchView.clearFocus()
+                }
+                return true
+            }
+        })
+        item.setOnActionExpandListener(object : MenuItem.OnActionExpandListener {
+            override fun onMenuItemActionExpand(item: MenuItem): Boolean {
+                closeSearchOnBack.isEnabled = true
+                return true
+            }
+            
+            override fun onMenuItemActionCollapse(item: MenuItem): Boolean {
+                closeSearchOnBack.isEnabled = false
+                rootFragment()?.showRootEntries()
+                return true
+            }
+        })
+        item.isVisible = shownScreen == null
+        searchItem = item
+        pendingSearchQuery?.let { query ->
+            pendingSearchQuery = null
+            item.expandActionView()
+            searchView.setQuery(query, false)
+        }
+        return true
+    }
+    
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        val item = searchItem
+        if (item != null && item.isActionViewExpanded) {
+            outState.putString(STATE_SEARCH_QUERY, (item.actionView as SearchView).query.toString())
+        }
+    }
+    
+    /** The root page's fragment, if it is the one shown. */
+    private fun rootFragment(): SettingsFragment? =
+        (supportFragmentManager.findFragmentById(R.id.settings_container) as? SettingsFragment)?.takeIf { it.isRoot }
+    
+    private fun refreshSearchResults() {
+        val item = searchItem ?: return
+        if (item.isActionViewExpanded) {
+            showSearchResults((item.actionView as SearchView).query.toString())
+        }
+    }
+    
+    /** Replaces the root entries with the results for [query]; a blank query restores them. */
+    private fun showSearchResults(query: String) {
+        val fragment = rootFragment() ?: return
+        if (query.isBlank()) {
+            fragment.showRootEntries()
+            return
+        }
+        // Not built yet: the index's ready callback re-runs the current query.
+        val index = searchIndex ?: return
+        fragment.showSearchResults(index.search(query))
+    }
+    
+    /** Closes the search and opens [item]'s screen, scrolled to and highlighting its preference. */
+    internal fun openSearchResult(item: SettingsSearchItem) {
+        searchItem?.collapseActionView()
+        openDeepLink(intentFor(this, item.screen, item.preferenceKey))
+    }
+    
+    companion object {
+        /** [SettingsScreen.id] of the sub-screen to open directly. */
+        const val EXTRA_SCREEN = "de.froehlichmedia.adaptkey.settings.EXTRA_SCREEN"
+        
+        /** Optional preference key to scroll to (and briefly highlight) within [EXTRA_SCREEN]. */
+        const val EXTRA_PREFERENCE_KEY = "de.froehlichmedia.adaptkey.settings.EXTRA_PREFERENCE_KEY"
+        
+        private const val STATE_SEARCH_QUERY = "search_query"
+        
+        /** @return an intent opening [screen] (above the root page), scrolled to [preferenceKey] if given */
+        fun intentFor(context: Context, screen: SettingsScreen, preferenceKey: String? = null): Intent =
+            Intent(context, SettingsActivity::class.java)
+                .putExtra(EXTRA_SCREEN, screen.id)
+                .putExtra(EXTRA_PREFERENCE_KEY, preferenceKey)
+    }
+    
+    /**
+     * Hosts every page of the hierarchy: without [ARG_SCREEN] the root page (one entry per
+     * [SettingsScreens.all] screen), otherwise that screen's XML. All programmatic wiring below
+     * null-checks its preference, so it applies on whichever screen declares the key.
+     */
     class SettingsFragment : PreferenceFragmentCompat() {
+        
+        companion object {
+            const val ARG_SCREEN = "screen"
+            const val ARG_PREFERENCE_KEY = "preference_key"
+            
+            /** The [LabeledSeekBarPreference]s: key to (labels array, values array); also indexed by the settings search. */
+            internal val LABELED_SLIDERS: Map<String, Pair<Int, Int>> = mapOf(
+                SettingsStore.KEY_AUTOCORRECT_AGGRESSIVENESS to
+                    (R.array.d353_autocorrect_aggressiveness_labels to R.array.d353_autocorrect_aggressiveness_values),
+                SettingsStore.KEY_AUTO_SPLIT_MODE to
+                    (R.array.d352_auto_split_mode_labels to R.array.d352_auto_split_mode_values),
+                SettingsStore.KEY_AUTO_MERGE_AGGRESSIVENESS to
+                    (R.array.d391_auto_merge_aggressiveness_labels to R.array.d391_auto_merge_aggressiveness_values)
+            )
+            
+            private const val HIGHLIGHT_ATTEMPTS = 20
+            private const val HIGHLIGHT_RETRY_MS = 50L
+            private const val HIGHLIGHT_DURATION_MS = 1400L
+            private const val HIGHLIGHT_ALPHA = 80
+            
+            fun newInstance(screen: SettingsScreen, preferenceKey: String? = null): SettingsFragment =
+                SettingsFragment().apply {
+                    arguments = Bundle().apply {
+                        putString(ARG_SCREEN, screen.id)
+                        putString(ARG_PREFERENCE_KEY, preferenceKey)
+                    }
+                }
+        }
+        
+        /** The shown sub-screen, or null on the root page. */
+        private val screen: SettingsScreen?
+            get() = SettingsScreens.byId(arguments?.getString(ARG_SCREEN))
+        
+        /** Whether this is the root page (which hosts the search results). */
+        internal val isRoot: Boolean
+            get() = screen == null
+        
+        /** The root page's own entries, kept while search results replace them. */
+        private var rootEntries: PreferenceScreen? = null
+        
+        /** The deep-link target to highlight once the list is laid out. */
+        private var pendingHighlightKey: String? = null
+        
+        /** The preference most recently highlighted. */
+        @VisibleForTesting
+        internal var lastHighlightedKey: String? = null
+            private set
         
         // D-543: live-syncs the switches this screen renders with the keyboard-side extra-row
         // toggles - the extra row's glide toggle writes the same preference this screen shows, but
@@ -106,7 +345,19 @@ class SettingsActivity : SettingsScreenActivity() {
             }
         
         override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
-            setPreferencesFromResource(R.xml.settings_preferences, rootKey)
+            val screen = screen
+            if (screen == null) {
+                buildRootScreen()
+                return
+            }
+            setPreferencesFromResource(screen.xmlRes, rootKey)
+            // Only on first creation, so a recreated screen keeps the user's own scroll position.
+            if (savedInstanceState == null) {
+                arguments?.getString(ARG_PREFERENCE_KEY)?.let {
+                    scrollToPreference(it)
+                    pendingHighlightKey = it
+                }
+            }
             // D-478: the system's per-app language screen only exists from Android 13 (API 33).
             findPreference<Preference>("d478_ui_language")?.isVisible = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
             
@@ -149,15 +400,8 @@ class SettingsActivity : SettingsScreenActivity() {
                 // shortcut read as one function.
                 "d516_glide_typing" to ExtraRowView.GLIDE_ICON,
                 // Category headers (v3) - PreferenceCategory is a Preference too, and its own Material
-                // layout already reserves the identical icon-frame column (confirmed directly in the
-                // androidx.preference AAR's preference_category_material.xml before relying on it).
-                "cat_info_group" to "ℹ",
-                "cat_calibration_group" to "◎",
-                "cat_dictionary_group" to "📚",
-                "cat_capitalisation_group" to "✓",
-                "cat_key_behavior_group" to "⌨",
-                "cat_layout_group" to "▦",
-                "cat_feedback_group" to "♪",
+                // layout already reserves the identical icon-frame column. The other topics' glyphs now
+                // sit on their root entries (SettingsScreens).
                 "cat_backup_group" to "☁",
                 "cat_diagnostics_group" to "☰"
             ).forEach { (key, glyph) ->
@@ -168,21 +412,9 @@ class SettingsActivity : SettingsScreenActivity() {
             // attribute declaration exists for it, unlike ListPreference's built-in android:entries/
             // entryValues) - set here instead, the same place info_version/d89_feature_overview's own
             // programmatic setup lives.
-            setupLabeledSlider(
-                SettingsStore.KEY_AUTOCORRECT_AGGRESSIVENESS,
-                R.array.d353_autocorrect_aggressiveness_labels,
-                R.array.d353_autocorrect_aggressiveness_values
-            )
-            setupLabeledSlider(
-                SettingsStore.KEY_AUTO_SPLIT_MODE,
-                R.array.d352_auto_split_mode_labels,
-                R.array.d352_auto_split_mode_values
-            )
-            setupLabeledSlider(
-                SettingsStore.KEY_AUTO_MERGE_AGGRESSIVENESS,
-                R.array.d391_auto_merge_aggressiveness_labels,
-                R.array.d391_auto_merge_aggressiveness_values
-            )
+            for ((key, arrays) in LABELED_SLIDERS) {
+                setupLabeledSlider(key, arrays.first, arrays.second)
+            }
             
             // Read live from the actual installed package rather than a hand-maintained string resource,
             // which would inevitably drift out of sync with the real versionName in app/build.gradle.kts.
@@ -262,6 +494,119 @@ class SettingsActivity : SettingsScreenActivity() {
             }
         }
         
+        /** The root page: one entry per sub-screen, with its glyph and a summary of its contents. */
+        private fun buildRootScreen() {
+            val context = preferenceManager.context
+            // Inflating every screen once persists their XML defaults, as opening the former single page
+            // did - backups (which export prefs.all) then include settings on never-opened screens.
+            for (screen in SettingsScreens.all) {
+                preferenceManager.inflateFromResource(context, screen.xmlRes, null)
+            }
+            val root = preferenceManager.createPreferenceScreen(context)
+            for (child in SettingsScreens.childrenOf(null)) {
+                root.addPreference(Preference(context).apply {
+                    key = child.id
+                    setTitle(child.titleRes)
+                    setSummary(child.summaryRes)
+                    icon = GlyphIconDrawable(context, child.glyph)
+                    fragment = SettingsFragment::class.java.name
+                    extras.putString(ARG_SCREEN, child.id)
+                })
+            }
+            preferenceScreen = root
+            rootEntries = root
+        }
+        
+        /** Shows [results] (or a "nothing found" row) in place of the root entries. */
+        internal fun showSearchResults(results: List<SettingsSearchItem>) {
+            val context = preferenceManager.context
+            val accent = MaterialColors.getColor(context, androidx.appcompat.R.attr.colorPrimary, Color.GRAY)
+            val screen = preferenceManager.createPreferenceScreen(context)
+            if (results.isEmpty()) {
+                screen.addPreference(Preference(context).apply {
+                    setTitle(R.string.settings_search_no_results)
+                    isSelectable = false
+                })
+            }
+            for (item in results) {
+                screen.addPreference(Preference(context).apply {
+                    title = item.title
+                    summary = SpannableStringBuilder().apply {
+                        if (item.breadcrumb.isNotEmpty()) {
+                            append(item.breadcrumb, ForegroundColorSpan(accent), Spannable.SPAN_EXCLUSIVE_EXCLUSIVE)
+                            if (item.summary.isNotEmpty()) {
+                                append('\n')
+                            }
+                        }
+                        append(item.summary)
+                    }
+                    icon = GlyphIconDrawable(context, item.screen.glyph)
+                    isPersistent = false
+                    setOnPreferenceClickListener {
+                        (activity as? SettingsActivity)?.openSearchResult(item)
+                        true
+                    }
+                })
+            }
+            preferenceScreen = screen
+        }
+        
+        /** Restores the root entries after a search. */
+        internal fun showRootEntries() {
+            val root = rootEntries ?: return
+            if (preferenceScreen !== root) {
+                preferenceScreen = root
+            }
+        }
+        
+        override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+            super.onViewCreated(view, savedInstanceState)
+            pendingHighlightKey?.let { key ->
+                pendingHighlightKey = null
+                highlightPreference(key, 0)
+            }
+        }
+        
+        /** Flashes [key]'s row once the scroll has brought it on screen (retrying while it is laid out). */
+        private fun highlightPreference(key: String, attempt: Int) {
+            val list = listView ?: return
+            list.postDelayed({
+                val position = (list.adapter as? PreferenceGroup.PreferencePositionCallback)
+                    ?.getPreferenceAdapterPosition(key) ?: -1
+                val row = list.findViewHolderForAdapterPosition(position)?.itemView
+                when {
+                    position < 0 -> Unit
+                    row != null -> flash(list, row, position, key)
+                    attempt < HIGHLIGHT_ATTEMPTS -> highlightPreference(key, attempt + 1)
+                }
+            }, HIGHLIGHT_RETRY_MS)
+        }
+        
+        /** Two short pulses of the theme's primary colour over [row], stopped once the row shows another position. */
+        private fun flash(list: RecyclerView, row: View, position: Int, key: String) {
+            lastHighlightedKey = key
+            val overlay = ColorDrawable(MaterialColors.getColor(row, androidx.appcompat.R.attr.colorPrimary))
+            overlay.alpha = 0
+            row.foreground = overlay
+            ValueAnimator.ofInt(0, HIGHLIGHT_ALPHA, 0, HIGHLIGHT_ALPHA, 0).apply {
+                duration = HIGHLIGHT_DURATION_MS
+                addUpdateListener {
+                    // Scrolled away or recycled for another preference.
+                    if (list.getChildAdapterPosition(row) != position) {
+                        it.cancel()
+                    } else {
+                        overlay.alpha = it.animatedValue as Int
+                    }
+                }
+                doOnEnd {
+                    if (row.foreground === overlay) {
+                        row.foreground = null
+                    }
+                }
+                start()
+            }
+        }
+        
         /**
          * D-407/D-408: wires a [LabeledSeekBarPreference]'s [LabeledSeekBarPreference.labels]/
          * [LabeledSeekBarPreference.values] from the given string-array resources - shared by every such
@@ -298,7 +643,10 @@ class SettingsActivity : SettingsScreenActivity() {
             // keyboardSideToggleListener's own KDoc.
             preferenceManager.sharedPreferences
                 ?.registerOnSharedPreferenceChangeListener(keyboardSideToggleListener)
-            maybeOfferCalibration()
+            (activity as? SettingsActivity)?.onScreenShown(screen)
+            if (screen == null) {
+                maybeOfferCalibration()
+            }
             // D-237: refreshes after returning from CalibrationActivity with a newly (or re-)chosen style -
             // onCreatePreferences() alone would only ever show whatever was current the moment the screen
             // was first built.

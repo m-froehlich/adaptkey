@@ -434,5 +434,16 @@
     <string name="d626_tip_gesture_language_swipe">✨ A szóközön húzás váltja a nyelvet - menü nélkül.</string>
     <string name="d626_tip_gesture_dismiss">✨ Lefelé húzás elrejti a billentyűzetet - egy húzás, kész.</string>
     <string name="d632_tip_alt_swipe_chip">✨ Egy gyors húzás a . vagy , billentyűn azonnal nyitja a szimbólumokat - húzz rá egy jelre és engedd el.</string>
+    <string name="settings_screen_backup_diagnostics_title">Biztonsági mentés és diagnosztika</string>
+    <string name="settings_screen_calibration_summary">Gépelési stílus kalibrálása, érintéstanulás</string>
+    <string name="settings_screen_dictionary_summary">Nyelvi csomagok, nyelvváltás, tiltólista, tanult szavak, mentett felhasználónevek, névjegyek</string>
+    <string name="settings_screen_correction_summary">Automatikus javítás, szavak szétválasztása és összevonása, javaslatok, nagybetűk, mini-LLM</string>
+    <string name="settings_screen_keys_summary">Gépelési tempó, hosszú nyomás és dupla koppintás ideje, visszatörlés, csúsztatási gesztusok, csúsztatásos gépelés</string>
+    <string name="settings_screen_layout_summary">Számsor, extra billentyűk, térközök, billentyűszélességek, hely a billentyűzet alatt</string>
+    <string name="settings_screen_feedback_summary">Billentyűhang és rezgés</string>
+    <string name="settings_screen_backup_diagnostics_summary">Beállítások exportálása és importálása, diagnosztikai napló</string>
+    <string name="settings_screen_info_summary">Adatvédelem, licenc, verzió, bemutató, funkcióáttekintés</string>
+    <string name="settings_search_hint">Keresés a beállításokban</string>
+    <string name="settings_search_no_results">Nincs egyező beállítás</string>
 </resources>
 

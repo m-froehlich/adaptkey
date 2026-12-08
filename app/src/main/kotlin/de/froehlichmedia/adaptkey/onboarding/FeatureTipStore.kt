@@ -10,7 +10,7 @@ import androidx.preference.PreferenceManager
  * D-561: persists, per [FeatureTipId], whether that tip has already been announced - in the default
  * shared preferences, exactly like [OnboardingStore] and
  * `de.froehlichmedia.adaptkey.settings.SettingsStore.KEY_CALIBRATION_OFFERED` (D-304): one-time
- * announcement bookkeeping, not a `settings_preferences.xml` row and not a user setting.
+ * announcement bookkeeping, not a `settings_*.xml` row and not a user setting.
  *
  * The flag is written at ARMING time (the tip's first display), never at dismissal: writing it at
  * the end would re-show the tip after every service restart within its budget window - exactly the

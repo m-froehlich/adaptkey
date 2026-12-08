@@ -434,5 +434,16 @@
     <string name="d626_tip_gesture_language_swipe">✨ Vilkošana pa atstarpes taustiņu maina valodu - bez izvēlnes.</string>
     <string name="d626_tip_gesture_dismiss">✨ Vilkošana uz leju paslēpj tastatūru - viens vilciens, gatavs.</string>
     <string name="d632_tip_alt_swipe_chip">✨ Ātra vilkšana pa punktu vai komatu uzreiz atver simbolus - velciet līdz zīmei un atlaidiet, un tā tiks ierakstīta.</string>
+    <string name="settings_screen_backup_diagnostics_title">Dublējums un diagnostika</string>
+    <string name="settings_screen_calibration_summary">Rakstīšanas stila kalibrēšana, pieskārienu apgūšana</string>
+    <string name="settings_screen_dictionary_summary">Valodu pakotnes, valodas pārslēgšana, melnais saraksts, apgūtie vārdi, saglabātie lietotājvārdi, kontakti</string>
+    <string name="settings_screen_correction_summary">Automātiskā labošana, vārdu sadalīšana un apvienošana, ieteikumi, lielie burti, mini-LLM</string>
+    <string name="settings_screen_keys_summary">Ievades temps, ilgās nospiešanas un dubultskāriena laiki, atpakaļatkāpe, vilkšanas žesti, rakstīšana ar vilkšanu</string>
+    <string name="settings_screen_layout_summary">Ciparu rinda, papildu taustiņi, atstarpes, taustiņu platumi, vieta zem tastatūras</string>
+    <string name="settings_screen_feedback_summary">Taustiņu skaņa un vibrācija</string>
+    <string name="settings_screen_backup_diagnostics_summary">Iestatījumu eksports un imports, diagnostikas žurnāls</string>
+    <string name="settings_screen_info_summary">Privātums, licence, versija, ievads, funkciju pārskats</string>
+    <string name="settings_search_hint">Meklēt iestatījumos</string>
+    <string name="settings_search_no_results">Nav atbilstošu iestatījumu</string>
 </resources>
 
