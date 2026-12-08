@@ -443,5 +443,7 @@
     <string name="settings_screen_feedback_summary">Звук клавиш и вибрация</string>
     <string name="settings_screen_backup_diagnostics_summary">Экспорт и импорт настроек, журнал диагностики</string>
     <string name="settings_screen_info_summary">Конфиденциальность, лицензия, версия, введение, обзор функций</string>
+    <string name="settings_search_hint">Поиск настроек</string>
+    <string name="settings_search_no_results">Подходящих настроек нет</string>
 </resources>
 

@@ -443,5 +443,7 @@
     <string name="settings_screen_feedback_summary">Klavišų garsas ir vibracija</string>
     <string name="settings_screen_backup_diagnostics_summary">Nustatymų eksportas ir importas, diagnostikos žurnalas</string>
     <string name="settings_screen_info_summary">Privatumas, licencija, versija, įvadas, funkcijų apžvalga</string>
+    <string name="settings_search_hint">Ieškoti nustatymų</string>
+    <string name="settings_search_no_results">Atitinkančių nustatymų nėra</string>
 </resources>
 

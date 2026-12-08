@@ -4,35 +4,47 @@
 package de.froehlichmedia.adaptkey.settings
 
 import android.Manifest
+import android.animation.ValueAnimator
 import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
 import android.content.pm.PackageManager
 import android.graphics.Color
 import android.graphics.Typeface
+import android.graphics.drawable.ColorDrawable
 import android.os.Build
 import android.os.Bundle
 import android.text.Spannable
 import android.text.SpannableString
+import android.text.SpannableStringBuilder
 import android.text.style.ForegroundColorSpan
 import android.text.style.StyleSpan
 import android.util.TypedValue
+import android.view.Menu
+import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ArrayAdapter
 import android.widget.CheckedTextView
 import android.widget.Toast
+import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
+import androidx.annotation.VisibleForTesting
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.widget.SearchView
 import androidx.fragment.app.FragmentManager
+import androidx.core.animation.doOnEnd
 import androidx.core.content.ContextCompat
 import androidx.preference.ListPreference
 import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
+import androidx.preference.PreferenceGroup
 import androidx.preference.PreferenceManager
+import androidx.preference.PreferenceScreen
 import androidx.preference.SwitchPreferenceCompat
+import com.google.android.material.color.MaterialColors
 import de.froehlichmedia.adaptkey.R
 import de.froehlichmedia.adaptkey.keyboard.ExtraRowView
 import de.froehlichmedia.adaptkey.onboarding.OnboardingStore
@@ -62,12 +74,40 @@ class SettingsActivity : SettingsScreenActivity(), PreferenceFragmentCompat.OnPr
     override val showUpButton: Boolean
         get() = false
     
+    /** The sub-screen currently shown, or null on the root page (the only page with the search field). */
+    private var shownScreen: SettingsScreen? = null
+    
+    private var searchItem: MenuItem? = null
+    
+    /** The search index once built (off the main thread); until then queries wait for it. */
+    @VisibleForTesting
+    internal var searchIndex: SettingsSearchIndex? = null
+        private set
+    
+    /** A search query to restore once the menu exists (after recreation). */
+    private var pendingSearchQuery: String? = null
+    
+    // While the search field is open, back closes it (restoring the root entries) instead of leaving.
+    private val closeSearchOnBack = object : OnBackPressedCallback(false) {
+        override fun handleOnBackPressed() {
+            searchItem?.collapseActionView()
+        }
+    }
+    
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_settings)
         // D-483: the manifest label (= launcher label) is the plain app name, so the screen's own title is
         // set here.
         title = getString(R.string.settings_title)
+        onBackPressedDispatcher.addCallback(this, closeSearchOnBack)
+        pendingSearchQuery = savedInstanceState?.getString(STATE_SEARCH_QUERY)
+        SettingsSearchIndex.load(this) { index ->
+            if (!isDestroyed) {
+                searchIndex = index
+                refreshSearchResults()
+            }
+        }
         if (savedInstanceState == null) {
             supportFragmentManager
                 .beginTransaction()
@@ -107,18 +147,98 @@ class SettingsActivity : SettingsScreenActivity(), PreferenceFragmentCompat.OnPr
             .commit()
     }
     
-    /** Called by the resumed [SettingsFragment]: toolbar title and up arrow follow the shown screen. */
+    /** Called by the resumed [SettingsFragment]: toolbar title, up arrow and search field follow the shown screen. */
     internal fun onScreenShown(screen: SettingsScreen?) {
+        shownScreen = screen
         title = getString(screen?.titleRes ?: R.string.settings_title)
         supportActionBar?.setDisplayHomeAsUpEnabled(screen != null)
+        searchItem?.isVisible = screen == null
+    }
+    
+    override fun onCreateOptionsMenu(menu: Menu): Boolean {
+        menuInflater.inflate(R.menu.settings_search, menu)
+        val item = menu.findItem(R.id.settings_search)
+        val searchView = item.actionView as SearchView
+        searchView.queryHint = getString(R.string.settings_search_hint)
+        searchView.maxWidth = Int.MAX_VALUE
+        searchView.setOnQueryTextListener(object : SearchView.OnQueryTextListener {
+            override fun onQueryTextChange(newText: String): Boolean {
+                showSearchResults(newText)
+                return true
+            }
+            
+            override fun onQueryTextSubmit(query: String): Boolean {
+                searchView.clearFocus()
+                return true
+            }
+        })
+        item.setOnActionExpandListener(object : MenuItem.OnActionExpandListener {
+            override fun onMenuItemActionExpand(item: MenuItem): Boolean {
+                closeSearchOnBack.isEnabled = true
+                return true
+            }
+            
+            override fun onMenuItemActionCollapse(item: MenuItem): Boolean {
+                closeSearchOnBack.isEnabled = false
+                rootFragment()?.showRootEntries()
+                return true
+            }
+        })
+        item.isVisible = shownScreen == null
+        searchItem = item
+        pendingSearchQuery?.let { query ->
+            pendingSearchQuery = null
+            item.expandActionView()
+            searchView.setQuery(query, false)
+        }
+        return true
+    }
+    
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        val item = searchItem
+        if (item != null && item.isActionViewExpanded) {
+            outState.putString(STATE_SEARCH_QUERY, (item.actionView as SearchView).query.toString())
+        }
+    }
+    
+    /** The root page's fragment, if it is the one shown. */
+    private fun rootFragment(): SettingsFragment? =
+        (supportFragmentManager.findFragmentById(R.id.settings_container) as? SettingsFragment)?.takeIf { it.isRoot }
+    
+    private fun refreshSearchResults() {
+        val item = searchItem ?: return
+        if (item.isActionViewExpanded) {
+            showSearchResults((item.actionView as SearchView).query.toString())
+        }
+    }
+    
+    /** Replaces the root entries with the results for [query]; a blank query restores them. */
+    private fun showSearchResults(query: String) {
+        val fragment = rootFragment() ?: return
+        if (query.isBlank()) {
+            fragment.showRootEntries()
+            return
+        }
+        // Not built yet: the index's ready callback re-runs the current query.
+        val index = searchIndex ?: return
+        fragment.showSearchResults(index.search(query))
+    }
+    
+    /** Closes the search and opens [item]'s screen, scrolled to and highlighting its preference. */
+    internal fun openSearchResult(item: SettingsSearchItem) {
+        searchItem?.collapseActionView()
+        openDeepLink(intentFor(this, item.screen, item.preferenceKey))
     }
     
     companion object {
         /** [SettingsScreen.id] of the sub-screen to open directly. */
         const val EXTRA_SCREEN = "de.froehlichmedia.adaptkey.settings.EXTRA_SCREEN"
         
-        /** Optional preference key to scroll to within [EXTRA_SCREEN]. */
+        /** Optional preference key to scroll to (and briefly highlight) within [EXTRA_SCREEN]. */
         const val EXTRA_PREFERENCE_KEY = "de.froehlichmedia.adaptkey.settings.EXTRA_PREFERENCE_KEY"
+        
+        private const val STATE_SEARCH_QUERY = "search_query"
         
         /** @return an intent opening [screen] (above the root page), scrolled to [preferenceKey] if given */
         fun intentFor(context: Context, screen: SettingsScreen, preferenceKey: String? = null): Intent =
@@ -148,6 +268,11 @@ class SettingsActivity : SettingsScreenActivity(), PreferenceFragmentCompat.OnPr
                     (R.array.d391_auto_merge_aggressiveness_labels to R.array.d391_auto_merge_aggressiveness_values)
             )
             
+            private const val HIGHLIGHT_ATTEMPTS = 20
+            private const val HIGHLIGHT_RETRY_MS = 50L
+            private const val HIGHLIGHT_DURATION_MS = 1400L
+            private const val HIGHLIGHT_ALPHA = 80
+            
             fun newInstance(screen: SettingsScreen, preferenceKey: String? = null): SettingsFragment =
                 SettingsFragment().apply {
                     arguments = Bundle().apply {
@@ -160,6 +285,21 @@ class SettingsActivity : SettingsScreenActivity(), PreferenceFragmentCompat.OnPr
         /** The shown sub-screen, or null on the root page. */
         private val screen: SettingsScreen?
             get() = SettingsScreens.byId(arguments?.getString(ARG_SCREEN))
+        
+        /** Whether this is the root page (which hosts the search results). */
+        internal val isRoot: Boolean
+            get() = screen == null
+        
+        /** The root page's own entries, kept while search results replace them. */
+        private var rootEntries: PreferenceScreen? = null
+        
+        /** The deep-link target to highlight once the list is laid out. */
+        private var pendingHighlightKey: String? = null
+        
+        /** The preference most recently highlighted. */
+        @VisibleForTesting
+        internal var lastHighlightedKey: String? = null
+            private set
         
         // D-543: live-syncs the switches this screen renders with the keyboard-side extra-row
         // toggles - the extra row's glide toggle writes the same preference this screen shows, but
@@ -200,7 +340,10 @@ class SettingsActivity : SettingsScreenActivity(), PreferenceFragmentCompat.OnPr
             setPreferencesFromResource(screen.xmlRes, rootKey)
             // Only on first creation, so a recreated screen keeps the user's own scroll position.
             if (savedInstanceState == null) {
-                arguments?.getString(ARG_PREFERENCE_KEY)?.let { scrollToPreference(it) }
+                arguments?.getString(ARG_PREFERENCE_KEY)?.let {
+                    scrollToPreference(it)
+                    pendingHighlightKey = it
+                }
             }
             // D-478: the system's per-app language screen only exists from Android 13 (API 33).
             findPreference<Preference>("d478_ui_language")?.isVisible = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
@@ -358,6 +501,90 @@ class SettingsActivity : SettingsScreenActivity(), PreferenceFragmentCompat.OnPr
                 })
             }
             preferenceScreen = root
+            rootEntries = root
+        }
+        
+        /** Shows [results] (or a "nothing found" row) in place of the root entries. */
+        internal fun showSearchResults(results: List<SettingsSearchItem>) {
+            val context = preferenceManager.context
+            val accent = MaterialColors.getColor(context, androidx.appcompat.R.attr.colorPrimary, Color.GRAY)
+            val screen = preferenceManager.createPreferenceScreen(context)
+            if (results.isEmpty()) {
+                screen.addPreference(Preference(context).apply {
+                    setTitle(R.string.settings_search_no_results)
+                    isSelectable = false
+                })
+            }
+            for (item in results) {
+                screen.addPreference(Preference(context).apply {
+                    title = item.title
+                    summary = SpannableStringBuilder().apply {
+                        if (item.breadcrumb.isNotEmpty()) {
+                            append(item.breadcrumb, ForegroundColorSpan(accent), Spannable.SPAN_EXCLUSIVE_EXCLUSIVE)
+                            if (item.summary.isNotEmpty()) {
+                                append('\n')
+                            }
+                        }
+                        append(item.summary)
+                    }
+                    icon = GlyphIconDrawable(context, item.screen.glyph)
+                    isPersistent = false
+                    setOnPreferenceClickListener {
+                        (activity as? SettingsActivity)?.openSearchResult(item)
+                        true
+                    }
+                })
+            }
+            preferenceScreen = screen
+        }
+        
+        /** Restores the root entries after a search. */
+        internal fun showRootEntries() {
+            val root = rootEntries ?: return
+            if (preferenceScreen !== root) {
+                preferenceScreen = root
+            }
+        }
+        
+        override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+            super.onViewCreated(view, savedInstanceState)
+            pendingHighlightKey?.let { key ->
+                pendingHighlightKey = null
+                highlightPreference(key, 0)
+            }
+        }
+        
+        /** Flashes [key]'s row once the scroll has brought it on screen (retrying while it is laid out). */
+        private fun highlightPreference(key: String, attempt: Int) {
+            val list = listView ?: return
+            list.postDelayed({
+                val position = (list.adapter as? PreferenceGroup.PreferencePositionCallback)
+                    ?.getPreferenceAdapterPosition(key) ?: -1
+                val row = list.findViewHolderForAdapterPosition(position)?.itemView
+                when {
+                    position < 0 -> Unit
+                    row != null -> flash(row, key)
+                    attempt < HIGHLIGHT_ATTEMPTS -> highlightPreference(key, attempt + 1)
+                }
+            }, HIGHLIGHT_RETRY_MS)
+        }
+        
+        /** Two short pulses of the theme's primary colour over [row]. */
+        private fun flash(row: View, key: String) {
+            lastHighlightedKey = key
+            val overlay = ColorDrawable(MaterialColors.getColor(row, androidx.appcompat.R.attr.colorPrimary))
+            overlay.alpha = 0
+            row.foreground = overlay
+            ValueAnimator.ofInt(0, HIGHLIGHT_ALPHA, 0, HIGHLIGHT_ALPHA, 0).apply {
+                duration = HIGHLIGHT_DURATION_MS
+                addUpdateListener { overlay.alpha = it.animatedValue as Int }
+                doOnEnd {
+                    if (row.foreground === overlay) {
+                        row.foreground = null
+                    }
+                }
+                start()
+            }
         }
         
         /**

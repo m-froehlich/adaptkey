@@ -443,5 +443,7 @@
     <string name="settings_screen_feedback_summary">Zvuk kláves a vibrácie</string>
     <string name="settings_screen_backup_diagnostics_summary">Export a import nastavení, diagnostický denník</string>
     <string name="settings_screen_info_summary">Súkromie, licencia, verzia, úvod, prehľad funkcií</string>
+    <string name="settings_search_hint">Hľadať v nastaveniach</string>
+    <string name="settings_search_no_results">Žiadne zodpovedajúce nastavenia</string>
 </resources>
 

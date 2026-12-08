@@ -443,5 +443,7 @@
     <string name="settings_screen_feedback_summary">Tuş sesi ve titreşim</string>
     <string name="settings_screen_backup_diagnostics_summary">Ayarları dışa ve içe aktarma, tanılama günlüğü</string>
     <string name="settings_screen_info_summary">Gizlilik, lisans, sürüm, tanıtım, özelliklere genel bakış</string>
+    <string name="settings_search_hint">Ayarlarda ara</string>
+    <string name="settings_search_no_results">Eşleşen ayar yok</string>
 </resources>
 

@@ -443,5 +443,7 @@
     <string name="settings_screen_feedback_summary">Tangentljud och vibration</string>
     <string name="settings_screen_backup_diagnostics_summary">Export och import av inställningar, diagnoslogg</string>
     <string name="settings_screen_info_summary">Integritet, licens, version, introduktion, funktionsöversikt</string>
+    <string name="settings_search_hint">Sök i inställningar</string>
+    <string name="settings_search_no_results">Inga matchande inställningar</string>
 </resources>
 

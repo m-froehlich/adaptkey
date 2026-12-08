@@ -443,5 +443,7 @@
     <string name="settings_screen_feedback_summary">Tastelyd og vibration</string>
     <string name="settings_screen_backup_diagnostics_summary">Eksport og import af indstillinger, diagnoselog</string>
     <string name="settings_screen_info_summary">Privatliv, licens, version, introduktion, funktionsoversigt</string>
+    <string name="settings_search_hint">Søg i indstillinger</string>
+    <string name="settings_search_no_results">Ingen matchende indstillinger</string>
 </resources>
 

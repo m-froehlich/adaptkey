@@ -443,5 +443,7 @@
     <string name="settings_screen_feedback_summary">Suara tombol dan getaran</string>
     <string name="settings_screen_backup_diagnostics_summary">Ekspor dan impor pengaturan, log diagnostik</string>
     <string name="settings_screen_info_summary">Privasi, lisensi, versi, pengenalan, ikhtisar fitur</string>
+    <string name="settings_search_hint">Cari pengaturan</string>
+    <string name="settings_search_no_results">Tidak ada pengaturan yang cocok</string>
 </resources>
 

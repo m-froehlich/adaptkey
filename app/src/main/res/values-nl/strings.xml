@@ -443,5 +443,7 @@
     <string name="settings_screen_feedback_summary">Toetsgeluid en trillen</string>
     <string name="settings_screen_backup_diagnostics_summary">Instellingen exporteren en importeren, diagnoselogboek</string>
     <string name="settings_screen_info_summary">Privacy, licentie, versie, introductie, functieoverzicht</string>
+    <string name="settings_search_hint">Instellingen doorzoeken</string>
+    <string name="settings_search_no_results">Geen overeenkomende instellingen</string>
 </resources>
 

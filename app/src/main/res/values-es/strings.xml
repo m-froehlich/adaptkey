@@ -443,5 +443,7 @@
     <string name="settings_screen_feedback_summary">Sonido de teclas y vibración</string>
     <string name="settings_screen_backup_diagnostics_summary">Exportar e importar ajustes, registro de diagnóstico</string>
     <string name="settings_screen_info_summary">Privacidad, licencia, versión, introducción, resumen de funciones</string>
+    <string name="settings_search_hint">Buscar ajustes</string>
+    <string name="settings_search_no_results">No hay ajustes coincidentes</string>
 </resources>
 

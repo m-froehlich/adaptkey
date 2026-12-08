@@ -443,5 +443,7 @@
     <string name="settings_screen_feedback_summary">Son des touches et vibration</string>
     <string name="settings_screen_backup_diagnostics_summary">Exporter et importer les réglages, journal de diagnostic</string>
     <string name="settings_screen_info_summary">Confidentialité, licence, version, introduction, aperçu des fonctions</string>
+    <string name="settings_search_hint">Rechercher dans les paramètres</string>
+    <string name="settings_search_no_results">Aucun paramètre correspondant</string>
 </resources>
 
