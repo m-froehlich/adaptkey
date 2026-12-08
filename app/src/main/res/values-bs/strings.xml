@@ -130,13 +130,7 @@
     <string name="d508_backspace_repeat_initial_delay_title">Odgoda ponavljanja backspace</string>
     <string name="d508_backspace_repeat_initial_delay_summary">Koliko dugo treba držati backspace prije nego što počne ponavljati, u ms.</string>
     <string name="backspace_repeat_speed_title">Brzina ponavljanja backspacea</string>
-    <string name="backspace_repeat_speed_summary">Koliko brzo držani backspace nastavlja brisati nakon što ponavljanje počne.</string>
-    <string name="backspace_repeat_speed_very_slow">Vrlo sporo (50 %)</string>
-    <string name="backspace_repeat_speed_slow">Sporo (75 %)</string>
-    <string name="backspace_repeat_speed_normal">Normalno (100 %)</string>
-    <string name="backspace_repeat_speed_fast">Brzo (150 %)</string>
-    <string name="backspace_repeat_speed_very_fast">Vrlo brzo (200 %)</string>
-    <string name="backspace_repeat_speed_fastest">Najbrže (300 %)</string>
+    <string name="backspace_repeat_speed_summary">Koliko brzo držani backspace nastavlja brisati nakon što ponavljanje počne (1× = zadano).</string>
     <string name="d401_hint_stage1">Povucite za pomjeranje pokazivača. Ostanite mirni za odabir.</string>
     <string name="d401_hint_stage2">Povucite za odabir teksta. Dodirnite za završetak.</string>
     <string name="c01_shift_title">Dodatna širina tipke Shift</string>

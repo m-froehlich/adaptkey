@@ -130,13 +130,7 @@
     <string name="d508_backspace_repeat_initial_delay_title">Backspace ismétlés késleltetése</string>
     <string name="d508_backspace_repeat_initial_delay_summary">Milyen sokáig kell nyomva tartani a backspace-t, amíg elkezd ismételni, ms-ben.</string>
     <string name="backspace_repeat_speed_title">A backspace ismétlési sebessége</string>
-    <string name="backspace_repeat_speed_summary">Milyen gyorsan töröl tovább a nyomva tartott backspace, miután az ismétlés elindult.</string>
-    <string name="backspace_repeat_speed_very_slow">Nagyon lassú (50 %)</string>
-    <string name="backspace_repeat_speed_slow">Lassú (75 %)</string>
-    <string name="backspace_repeat_speed_normal">Normál (100 %)</string>
-    <string name="backspace_repeat_speed_fast">Gyors (150 %)</string>
-    <string name="backspace_repeat_speed_very_fast">Nagyon gyors (200 %)</string>
-    <string name="backspace_repeat_speed_fastest">Leggyorsabb (300 %)</string>
+    <string name="backspace_repeat_speed_summary">Milyen gyorsan töröl tovább a nyomva tartott backspace, miután az ismétlés elindult (1× = alapértelmezett).</string>
     <string name="d401_hint_stage1">Húzd a kurzor mozgatásához. Maradj mozdulatlan a kijelöléshez.</string>
     <string name="d401_hint_stage2">Húzd a szöveg kijelöléséhez. Érintsd meg a befejezéshez.</string>
     <string name="c01_shift_title">A Shift extra szélessége</string>

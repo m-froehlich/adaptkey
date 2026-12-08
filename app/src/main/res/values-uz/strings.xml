@@ -130,13 +130,7 @@
     <string name="d508_backspace_repeat_initial_delay_title">Backspace takrorlash kechikishi</string>
     <string name="d508_backspace_repeat_initial_delay_summary">Backspace takrorlanishni boshlashidan oldin qancha bosib turilishi kerak, ms.</string>
     <string name="backspace_repeat_speed_title">Backspace takrorlash tezligi</string>
-    <string name="backspace_repeat_speed_summary">Takrorlash boshlangandan keyin bosib turilgan backspace qanchalik tez o‘chirishda davom etishi.</string>
-    <string name="backspace_repeat_speed_very_slow">Juda sekin (50%)</string>
-    <string name="backspace_repeat_speed_slow">Sekin (75%)</string>
-    <string name="backspace_repeat_speed_normal">Oddiy (100%)</string>
-    <string name="backspace_repeat_speed_fast">Tez (150%)</string>
-    <string name="backspace_repeat_speed_very_fast">Juda tez (200%)</string>
-    <string name="backspace_repeat_speed_fastest">Eng tez (300%)</string>
+    <string name="backspace_repeat_speed_summary">Takrorlash boshlangandan keyin bosib turilgan backspace qanchalik tez o‘chirishda davom etishi (1× = standart).</string>
     <string name="d401_hint_stage1">Kursorni siljitish uchun sudrang. Tanlash uchun qimirlamay turing.</string>
     <string name="d401_hint_stage2">Matnni tanlash uchun sudrang. Tugatish uchun bosing.</string>
     <string name="c01_shift_title">Shift qo‘shimcha kengligi</string>

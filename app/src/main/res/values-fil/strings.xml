@@ -130,13 +130,7 @@
     <string name="d508_backspace_repeat_initial_delay_title">Antala ng pag-uulit ng backspace</string>
     <string name="d508_backspace_repeat_initial_delay_summary">Gaano katagal dapat pindutin ang backspace bago magsimulang umulit, sa ms.</string>
     <string name="backspace_repeat_speed_title">Bilis ng pag-ulit ng backspace</string>
-    <string name="backspace_repeat_speed_summary">Gaano kabilis patuloy na nagbubura ang pinindot na backspace kapag nagsimula na ang pag-ulit.</string>
-    <string name="backspace_repeat_speed_very_slow">Napakabagal (50%)</string>
-    <string name="backspace_repeat_speed_slow">Mabagal (75%)</string>
-    <string name="backspace_repeat_speed_normal">Normal (100%)</string>
-    <string name="backspace_repeat_speed_fast">Mabilis (150%)</string>
-    <string name="backspace_repeat_speed_very_fast">Napakabilis (200%)</string>
-    <string name="backspace_repeat_speed_fastest">Pinakamabilis (300%)</string>
+    <string name="backspace_repeat_speed_summary">Gaano kabilis patuloy na nagbubura ang pinindot na backspace kapag nagsimula na ang pag-ulit (1× = default).</string>
     <string name="d401_hint_stage1">I-drag para ilipat ang cursor. Manatiling tahimik para pumili.</string>
     <string name="d401_hint_stage2">I-drag para pumili ng teksto. I-tap para tapusin.</string>
     <string name="c01_shift_title">Dagdag na lapad ng Shift</string>

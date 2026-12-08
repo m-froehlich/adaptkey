@@ -130,13 +130,7 @@
     <string name="d508_backspace_repeat_initial_delay_title">Atraso de repetição do backspace</string>
     <string name="d508_backspace_repeat_initial_delay_summary">Quanto tempo o backspace deve ser mantido antes de começar a repetir, em ms.</string>
     <string name="backspace_repeat_speed_title">Velocidade de repetição do backspace</string>
-    <string name="backspace_repeat_speed_summary">Quão rápido o backspace mantido continua a apagar depois que a repetição começa.</string>
-    <string name="backspace_repeat_speed_very_slow">Muito lenta (50%)</string>
-    <string name="backspace_repeat_speed_slow">Lenta (75%)</string>
-    <string name="backspace_repeat_speed_normal">Normal (100%)</string>
-    <string name="backspace_repeat_speed_fast">Rápida (150%)</string>
-    <string name="backspace_repeat_speed_very_fast">Muito rápida (200%)</string>
-    <string name="backspace_repeat_speed_fastest">A mais rápida (300%)</string>
+    <string name="backspace_repeat_speed_summary">Quão rápido o backspace mantido continua a apagar depois que a repetição começa (1× = padrão).</string>
     <string name="d401_hint_stage1">Arraste para mover o cursor. Fique parado para selecionar.</string>
     <string name="d401_hint_stage2">Arraste para selecionar o texto. Toque para terminar.</string>
     <string name="c01_shift_title">Largura extra do Shift</string>

@@ -130,13 +130,7 @@
     <string name="d508_backspace_repeat_initial_delay_title">Întârzierea repetării backspace</string>
     <string name="d508_backspace_repeat_initial_delay_summary">Cât timp trebuie ținut apăsat backspace înainte să înceapă să se repete, în ms.</string>
     <string name="backspace_repeat_speed_title">Viteza de repetare a backspace</string>
-    <string name="backspace_repeat_speed_summary">Cât de repede continuă backspace ținut apăsat să șteargă după ce repetarea a început.</string>
-    <string name="backspace_repeat_speed_very_slow">Foarte lent (50 %)</string>
-    <string name="backspace_repeat_speed_slow">Lent (75 %)</string>
-    <string name="backspace_repeat_speed_normal">Normal (100 %)</string>
-    <string name="backspace_repeat_speed_fast">Rapid (150 %)</string>
-    <string name="backspace_repeat_speed_very_fast">Foarte rapid (200 %)</string>
-    <string name="backspace_repeat_speed_fastest">Cel mai rapid (300 %)</string>
+    <string name="backspace_repeat_speed_summary">Cât de repede continuă backspace ținut apăsat să șteargă după ce repetarea a început (1× = implicit).</string>
     <string name="d401_hint_stage1">Trage ca să muți cursorul. Stai nemișcat ca să selectezi.</string>
     <string name="d401_hint_stage2">Trage ca să selectezi textul. Atinge ca să termini.</string>
     <string name="c01_shift_title">Lățime suplimentară pentru Shift</string>

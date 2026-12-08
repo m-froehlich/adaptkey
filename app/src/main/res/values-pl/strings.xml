@@ -130,13 +130,7 @@
     <string name="d508_backspace_repeat_initial_delay_title">Opóźnienie powtarzania backspace</string>
     <string name="d508_backspace_repeat_initial_delay_summary">Jak długo trzeba przytrzymać backspace, zanim zacznie się powtarzać, w ms.</string>
     <string name="backspace_repeat_speed_title">Szybkość powtarzania backspace</string>
-    <string name="backspace_repeat_speed_summary">Jak szybko przytrzymany backspace dalej usuwa, gdy powtarzanie już się zaczęło.</string>
-    <string name="backspace_repeat_speed_very_slow">Bardzo wolno (50%)</string>
-    <string name="backspace_repeat_speed_slow">Wolno (75%)</string>
-    <string name="backspace_repeat_speed_normal">Normalnie (100%)</string>
-    <string name="backspace_repeat_speed_fast">Szybko (150%)</string>
-    <string name="backspace_repeat_speed_very_fast">Bardzo szybko (200%)</string>
-    <string name="backspace_repeat_speed_fastest">Najszybciej (300%)</string>
+    <string name="backspace_repeat_speed_summary">Jak szybko przytrzymany backspace dalej usuwa, gdy powtarzanie już się zaczęło (1× = domyślnie).</string>
     <string name="d401_hint_stage1">Przeciągnij, aby przesunąć kursor. Zatrzymaj się, aby zaznaczać.</string>
     <string name="d401_hint_stage2">Przeciągnij, aby zaznaczyć tekst. Dotknij, aby zakończyć.</string>
     <string name="c01_shift_title">Dodatkowa szerokość Shift</string>

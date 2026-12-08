@@ -130,13 +130,7 @@
     <string name="d508_backspace_repeat_initial_delay_title">Backspace-herhaalvertraging</string>
     <string name="d508_backspace_repeat_initial_delay_summary">Hoe lang de backspace ingedrukt moet blijven voordat het herhalen begint, in ms.</string>
     <string name="backspace_repeat_speed_title">Herhaalsnelheid van backspace</string>
-    <string name="backspace_repeat_speed_summary">Hoe snel een ingedrukte backspace blijft wissen zodra het herhalen is begonnen.</string>
-    <string name="backspace_repeat_speed_very_slow">Zeer langzaam (50%)</string>
-    <string name="backspace_repeat_speed_slow">Langzaam (75%)</string>
-    <string name="backspace_repeat_speed_normal">Normaal (100%)</string>
-    <string name="backspace_repeat_speed_fast">Snel (150%)</string>
-    <string name="backspace_repeat_speed_very_fast">Zeer snel (200%)</string>
-    <string name="backspace_repeat_speed_fastest">Snelst (300%)</string>
+    <string name="backspace_repeat_speed_summary">Hoe snel een ingedrukte backspace blijft wissen zodra het herhalen is begonnen (1× = standaard).</string>
     <string name="d401_hint_stage1">Sleep om de cursor te verplaatsen. Houd stil om te selecteren.</string>
     <string name="d401_hint_stage2">Sleep om tekst te selecteren. Tik om te voltooien.</string>
     <string name="c01_shift_title">Extra breedte van Shift</string>

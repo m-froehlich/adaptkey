@@ -130,13 +130,7 @@
     <string name="d508_backspace_repeat_initial_delay_title">Geri düymə təkrarı gecikməsi</string>
     <string name="d508_backspace_repeat_initial_delay_summary">Geri düymənin təkrarlamağa başlamazdan əvvəl nə qədər basılı tutulmalı olduğu, ms.</string>
     <string name="backspace_repeat_speed_title">Geri düyməsinin təkrar sürəti</string>
-    <string name="backspace_repeat_speed_summary">Təkrar başladıqdan sonra basılı geri düyməsinin nə qədər sürətlə silməyə davam etdiyi.</string>
-    <string name="backspace_repeat_speed_very_slow">Çox yavaş (50%)</string>
-    <string name="backspace_repeat_speed_slow">Yavaş (75%)</string>
-    <string name="backspace_repeat_speed_normal">Normal (100%)</string>
-    <string name="backspace_repeat_speed_fast">Sürətli (150%)</string>
-    <string name="backspace_repeat_speed_very_fast">Çox sürətli (200%)</string>
-    <string name="backspace_repeat_speed_fastest">Ən sürətli (300%)</string>
+    <string name="backspace_repeat_speed_summary">Təkrar başladıqdan sonra basılı geri düyməsinin nə qədər sürətlə silməyə davam etdiyi (1× = standart).</string>
     <string name="d401_hint_stage1">Kursoru hərəkət etdirmək üçün sürükləyin. Seçmək üçün hərəkətsiz durun.</string>
     <string name="d401_hint_stage2">Mətni seçmək üçün sürükləyin. Bitirmək üçün toxunun.</string>
     <string name="c01_shift_title">Shift-in əlavə eni</string>

@@ -37,7 +37,7 @@ class BackspaceRepeatSpeedPreferenceRoboTest {
         
         assertEquals(BackspaceRepeat.SPEED_STEPS_PERCENT.map { it.toString() }, preference.values)
         assertEquals(preference.values.size, preference.labels.size)
-        assertTrue(preference.labels.all { it.isNotBlank() })
+        assertEquals(listOf("0.5×", "0.75×", "1×", "1.5×", "2×", "3×"), preference.labels.map { it.toString() })
     }
     
     @Test

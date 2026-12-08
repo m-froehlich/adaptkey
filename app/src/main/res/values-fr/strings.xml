@@ -130,13 +130,7 @@
     <string name="d508_backspace_repeat_initial_delay_title">Délai de répétition du retour arrière</string>
     <string name="d508_backspace_repeat_initial_delay_summary">Durée pendant laquelle le retour arrière doit être maintenu avant de commencer à se répéter, en ms.</string>
     <string name="backspace_repeat_speed_title">Vitesse de répétition du retour arrière</string>
-    <string name="backspace_repeat_speed_summary">Vitesse à laquelle le retour arrière maintenu continue d’effacer une fois la répétition lancée.</string>
-    <string name="backspace_repeat_speed_very_slow">Très lente (50 %)</string>
-    <string name="backspace_repeat_speed_slow">Lente (75 %)</string>
-    <string name="backspace_repeat_speed_normal">Normale (100 %)</string>
-    <string name="backspace_repeat_speed_fast">Rapide (150 %)</string>
-    <string name="backspace_repeat_speed_very_fast">Très rapide (200 %)</string>
-    <string name="backspace_repeat_speed_fastest">La plus rapide (300 %)</string>
+    <string name="backspace_repeat_speed_summary">Vitesse à laquelle le retour arrière maintenu continue d’effacer une fois la répétition lancée (1× = par défaut).</string>
     <string name="d401_hint_stage1">Faites glisser pour déplacer le curseur. Restez immobile pour sélectionner.</string>
     <string name="d401_hint_stage2">Faites glisser pour sélectionner le texte. Touchez pour terminer.</string>
     <string name="c01_shift_title">Largeur supplémentaire de Maj</string>

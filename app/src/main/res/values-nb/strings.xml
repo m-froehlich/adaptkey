@@ -130,13 +130,7 @@
     <string name="d508_backspace_repeat_initial_delay_title">Slettetast-gjentakelsesforsinkelse</string>
     <string name="d508_backspace_repeat_initial_delay_summary">Hvor lenge slettetasten må holdes nede før gjentakelsen begynner, i ms.</string>
     <string name="backspace_repeat_speed_title">Gjentakelseshastighet for slettetasten</string>
-    <string name="backspace_repeat_speed_summary">Hvor raskt en nedholdt slettetast fortsetter å slette når gjentakelsen har startet.</string>
-    <string name="backspace_repeat_speed_very_slow">Svært sakte (50 %)</string>
-    <string name="backspace_repeat_speed_slow">Sakte (75 %)</string>
-    <string name="backspace_repeat_speed_normal">Normal (100 %)</string>
-    <string name="backspace_repeat_speed_fast">Rask (150 %)</string>
-    <string name="backspace_repeat_speed_very_fast">Svært rask (200 %)</string>
-    <string name="backspace_repeat_speed_fastest">Raskest (300 %)</string>
+    <string name="backspace_repeat_speed_summary">Hvor raskt en nedholdt slettetast fortsetter å slette når gjentakelsen har startet (1× = standard).</string>
     <string name="d401_hint_stage1">Dra for å flytte markøren. Hold deg i ro for å markere.</string>
     <string name="d401_hint_stage2">Dra for å markere tekst. Trykk for å avslutte.</string>
     <string name="c01_shift_title">Ekstra bredde for Skift</string>
