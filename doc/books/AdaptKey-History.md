@@ -29642,7 +29642,10 @@ drag. The swipe-instant-popup feature, the ordinary still-hold long-press and G-
 untouched; the rule after the fix: the popup opens at whichever comes first - the per-key swipe distance
 or the DOWN-anchored long-press timeout. View glue only, nothing to pin (the no-view-harness precedent);
 full suite green, unchanged (2,155 per variant, 0 failures); follow-up bump 1.4.30 -> 1.4.31 (666 -> 667);
-device round on 1.4.31/667.
+device round on 1.4.31/667. Device confirmation (2026-12-08, the user's cycle on 1.4.31/667): "Funktioniert
+perfekt. Gerne abschließen." - the repro is fixed (the popup arrives from the touch-down, mid-smear), the
+swipe-instant-popup feature, the still-hold long-press and the surrounding gestures (page switch, language
+switch, dismissal) all unchanged. The topic closes.
 
 
 

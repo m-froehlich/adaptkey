@@ -6,7 +6,8 @@ Nutzer auf dem Gerät bestätigt — "Super gut. Funktioniert genau so wie es so
 2026-12-07. Umsetzung in zwei Code-Commits (90e96f95 Geste + Schwelle, d2bf1881 Tip + Strings) + Docs +
 Abschluss-Bump 1.4.29 -> 1.4.30 (665 -> 666). Nachfassen (2026-12-08): der Slow-Smear-Longpress
 korrigiert (§7, das Feld-Feedback übersteuert die §5-Punkt-4-Entscheidung), Follow-up-Bump 1.4.30 ->
-1.4.31 (666 -> 667). Die Umsetzungs-Entscheidungen stehen in §5, die Geräte-Checkliste in §6.**
+1.4.31 (666 -> 667), auf 1.4.31/667 vom Gerät bestätigt — "Funktioniert perfekt. Gerne abschließen."
+Die Umsetzungs-Entscheidungen stehen in §5, die Geräte-Checkliste in §6.**
 
 Origin: Nutzer-Anfrage (2026-12-07): "Auf dem Punkt und dem Komma auf der Hauptseite wäre es gut, wenn es ein
 Swipe ohne weitere Verzögerung das Alt-Popup aufrufen würde, also unter Umgehung/Ignorierung der Swipe-Geste
@@ -177,3 +178,7 @@ Tasten feuert die Gate-Distanz-Prüfung jetzt nur noch bei einem Abwärts-Stroke
 die Ausblend-Distanz räumt (G-03 bleibt prompt). View-Glue only - keine Pure-Layer-Änderung, nichts zu
 pinnen (der etablierte kein-View-Harness-Präzedenz); Suite grün je Variante (2.155, 0 Fehler, unverändert).
 Follow-up-Bump 1.4.30 -> 1.4.31 (666 -> 667) als eigener Commit; Geräterunde auf 1.4.31/667.
+Gerätezyklus (2026-12-08, 1.4.31/667): "Funktioniert perfekt. Gerne abschließen." - der Repro ist
+behoben (das Popup kommt ab dem Aufsetzen, mitten im langsamen Smieren), die Sofort-Wisch bleibt
+instant, der Stillhalt-Long-Press und die Umgebung (Seitenwechsel, Sprachwechsel, Ausblenden)
+unverändert. Das Thema ist damit geschlossen.
