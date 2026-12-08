@@ -878,6 +878,14 @@ class AdaptKeyService : InputMethodService() {
     // under WAL (D-212) instead of queueing behind one another on a shared thread.
     private val composingPreviewExecutor = Executors.newSingleThreadExecutor()
     
+    // The per-key hot candidate search (see dispatchHotSuggestionPass); results are applied only while
+    // their generation is still current.
+    private val suggestExecutor = Executors.newSingleThreadExecutor()
+    private val hotSuggestionGate = GenerationGate()
+    // The token's pipeline as of the latest hot dispatch, reused by the deferred pass for the same input.
+    private var lastPipelineSnapshot: PipelineSnapshot? = null
+    private var lastPipelineInput: String? = null
+    
     // Learning writes (learn/learnContext/unlearn/reinforcement) run here, in commit order, one
     // transaction each - see DictionaryWriter for the ordering and read-after-write rules.
     private val dictionaryWriter = DictionaryWriter(Executors.newSingleThreadExecutor()) { e ->
@@ -3553,6 +3561,7 @@ class AdaptKeyService : InputMethodService() {
         tier3Executor.shutdownNow()
         // Queued learns still complete; only new submissions run inline from here on.
         dictionaryWriter.shutdown()
+        suggestExecutor.shutdownNow()
         expensiveSuggestionExecutor.shutdownNow()
         composingPreviewExecutor.shutdownNow()
         contactsExecutor.shutdownNow()
@@ -7447,14 +7456,21 @@ class AdaptKeyService : InputMethodService() {
         precomputedExpensiveCandidates: List<Suggestion>? = null,
         precomputedPendingCandidate: String? = null,
         precomputedHasObviousCandidate: Boolean? = null,
-        precomputedAmbiguousCasing: List<SuggestionController.DisplayItem>? = null
+        precomputedAmbiguousCasing: List<SuggestionController.DisplayItem>? = null,
+        precomputedHot: HotPassResult? = null
     ) {
+        val refreshStartedAt = SystemClock.uptimeMillis()
         // D-211: any fresh (non-deferred) refresh reflects a state change that supersedes a background
         // expensive-fallback search already in flight - bumping the sequence here (before every early
         // return below) is what that search polls to recognise itself as stale, both before it starts and
-        // partway through (see expensiveSuggestionSeq's own field KDoc).
-        if (!includeExpensiveFallbacks) {
+        // partway through (see expensiveSuggestionSeq's own field KDoc). The hot pass's own result landing
+        // is not a new state - it belongs to the refresh that dispatched it.
+        if (!includeExpensiveFallbacks && precomputedHot == null) {
             expensiveSuggestionSeq.incrementAndGet()
+        }
+        // Every other refresh (including the deferred result landing) supersedes a hot pass in flight.
+        if (precomputedHot == null) {
+            hotSuggestionGate.advance()
         }
         // D-401-followup: the cursor/selection-control gesture's own explicit request - no suggestion
         // computation at all (dictionary lookups, chip refresh) while it is active, not merely a hidden
@@ -7521,6 +7537,13 @@ class AdaptKeyService : InputMethodService() {
         // list is wanted here too); its own pendingCorrectionCandidate result simply never reaches the
         // preview - the same background cost every ordinary token already pays.
         val foreignContext = activeDict.suppressAutocorrect
+        // The hot candidate search runs on suggestExecutor; the bar keeps its last state until the result
+        // re-enters here as [precomputedHot] (see dispatchHotSuggestionPass).
+        if (!duringRepeat && !includeExpensiveFallbacks && precomputedHot == null && dictionaryStore.isThreadSafe) {
+            scheduleExpensiveSuggestionSearch()
+            dispatchHotSuggestionPass(input, activeDict, refreshStartedAt)
+            return
+        }
         // D-153: provider.suggestionsFor() runs several uncached dictionary lookups per call (a prefix
         // scan, fuzzy-neighbour edit-distance search, and conditionally a compound-split attempt - see its
         // own KDoc, which already names D-138's exact lesson) and grew heavier still after D-138 shipped
@@ -7538,6 +7561,7 @@ class AdaptKeyService : InputMethodService() {
         val candidatesStartedAt = SystemClock.uptimeMillis()
         val candidates = when {
             duringRepeat -> emptyList()
+            precomputedHot != null -> precomputedHot.candidates
             precomputedExpensiveCandidates != null -> precomputedExpensiveCandidates
             else -> provider.suggestionsFor(input, previousWord, previousPreviousWord, includeExpensiveFallbacks)
         }
@@ -7562,6 +7586,7 @@ class AdaptKeyService : InputMethodService() {
         val ambiguousCasingStartedAt = SystemClock.uptimeMillis()
         pendingAmbiguousCasingChips = when {
             duringRepeat -> emptyList()
+            precomputedHot != null -> precomputedHot.ambiguousCasing
             precomputedAmbiguousCasing != null -> precomputedAmbiguousCasing
             else -> ambiguousCasingChips(input, candidates, dictionaryStore)
         }
@@ -7574,10 +7599,9 @@ class AdaptKeyService : InputMethodService() {
         // EXPENSIVE_SUGGESTION_DELAY_MS of real stability before dispatching anything at all - not to
         // protect the main thread (expensiveSuggestionExecutor already does that, see its own field KDoc),
         // but because none of this is perceivable mid-burst, so it is not worth computing yet either.
-        if (!duringRepeat && !includeExpensiveFallbacks) {
-            handler.removeCallbacks(expensiveSuggestionRunnable)
-            handler.postDelayed(expensiveSuggestionRunnable, EXPENSIVE_SUGGESTION_DELAY_MS)
-            expensiveSuggestionPending = true
+        // The hot dispatch above schedules it itself, and its result landing here must not reschedule it.
+        if (!duringRepeat && !includeExpensiveFallbacks && precomputedHot == null) {
+            scheduleExpensiveSuggestionSearch()
         } else if (duringRepeat) {
             // D-346: a backspace-repeat refresh never schedules a deferred pass (and just bumped the seq
             // above), so any previously-pending search is now stale with no replacement scheduled.
@@ -7773,6 +7797,72 @@ class AdaptKeyService : InputMethodService() {
         }
     }
     
+    /** D-160/D-215: (re)starts the debounce before the deferred pass for the current token. */
+    private fun scheduleExpensiveSuggestionSearch() {
+        handler.removeCallbacks(expensiveSuggestionRunnable)
+        handler.postDelayed(expensiveSuggestionRunnable, EXPENSIVE_SUGGESTION_DELAY_MS)
+        expensiveSuggestionPending = true
+    }
+    
+    /**
+     * The hot candidate search's background result, handed back to [refreshSuggestions].
+     *
+     * @property candidates `suggestionsFor` without the expensive fallbacks
+     * @property ambiguousCasing [ambiguousCasingChips] for [candidates]
+     */
+    private class HotPassResult(
+        val candidates: List<Suggestion>,
+        val ambiguousCasing: List<SuggestionController.DisplayItem>
+    )
+    
+    /**
+     * Runs the per-key candidate search ([SuggestionProvider.suggestionsFor] plus the ambiguous-casing
+     * lookups) on [suggestExecutor] and re-enters [refreshSuggestions] with the result on the main thread.
+     * Everything after the candidate search (extras, pending preview, tier 3, rendering) then runs exactly
+     * as in the synchronous version, so the bar ends up identical, only a few milliseconds later.
+     *
+     * A result is dropped when another refresh started meanwhile ([hotSuggestionGate]) or the composing
+     * text changed.
+     *
+     * @param refreshStartedAt when the dispatching [refreshSuggestions] call started, for the timing line
+     */
+    private fun dispatchHotSuggestionPass(input: String, choice: DictChoice, refreshStartedAt: Long) {
+        val token = hotSuggestionGate.current()
+        val snapshot = pipelineSnapshot(choice)
+        lastPipelineSnapshot = snapshot
+        lastPipelineInput = input
+        // Background reads see every learning write queued before this key, as the synchronous search did.
+        val barrier = dictionaryWriter.barrier()
+        val dispatchedAt = SystemClock.uptimeMillis()
+        val dispatchMs = dispatchedAt - refreshStartedAt
+        suggestExecutor.execute {
+            if (!hotSuggestionGate.isCurrent(token)) {
+                return@execute
+            }
+            awaitQuietly(barrier)
+            val startedAt = SystemClock.uptimeMillis()
+            val candidates = snapshot.provider.suggestionsFor(
+                input, snapshot.previousWord, snapshot.previousPreviousWord, includeExpensiveFallbacks = false
+            ) { !hotSuggestionGate.isCurrent(token) }
+            val ambiguousCasing = ambiguousCasingChips(input, candidates, snapshot.store)
+            val bgMs = SystemClock.uptimeMillis() - startedAt
+            handler.post {
+                if (!hotSuggestionGate.isCurrent(token) || composing.toString() != input) {
+                    diag("AdaptKeySuggest") { "pipeline key: input=\"$input\" dropped stale bgMs=$bgMs" }
+                    return@post
+                }
+                val applyStartedAt = SystemClock.uptimeMillis()
+                refreshSuggestions(precomputedHot = HotPassResult(candidates, ambiguousCasing))
+                val appliedAt = SystemClock.uptimeMillis()
+                diag("AdaptKeyHaptics") {
+                    "pipeline key: input=\"$input\" mainMs=${dispatchMs + appliedAt - applyStartedAt} " +
+                        "dispatchMainMs=$dispatchMs applyMainMs=${appliedAt - applyStartedAt} bgMs=$bgMs " +
+                        "latencyMs=${appliedAt - dispatchedAt}"
+                }
+            }
+        }
+    }
+    
     /**
      * Takes the token's [PipelineSnapshot]. Call right after [selectActiveDictionary] returned [choice],
      * so the active provider/store/token repair are the ones for that choice.
@@ -7824,7 +7914,9 @@ class AdaptKeyService : InputMethodService() {
      */
     private fun dispatchExpensiveSuggestionSearch(input: String, previous: String?, previousPrevious: String?) {
         val seq = expensiveSuggestionSeq.get()
-        val snapshot = pipelineSnapshot(selectActiveDictionary("$tokenContextBefore$input"))
+        val snapshot = lastPipelineSnapshot?.takeIf {
+            lastPipelineInput == input && it.previousWord == previous && it.previousPreviousWord == previousPrevious
+        } ?: pipelineSnapshot(selectActiveDictionary("$tokenContextBefore$input"))
         val barrier = dictionaryWriter.barrier()
         expensiveSuggestionExecutor.execute {
             if (seq != expensiveSuggestionSeq.get()) {
