@@ -1502,6 +1502,29 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
     
     override fun writeGeneration(): Long = counters.writes.get()
     
+    // SQLiteDatabase serialises connections itself; the caches here are synchronized or immutable.
+    override val isThreadSafe: Boolean
+        get() = true
+    
+    /**
+     * Non-exclusive, so WAL readers on other threads keep reading the last committed state meanwhile.
+     * The writes inside bump the generation before the commit is visible to those readers, so a reader
+     * may cache pre-commit rows under the new generation; the bump after [SQLiteDatabase.endTransaction]
+     * invalidates them.
+     */
+    override fun <T> inWriteTransaction(block: () -> T): T {
+        val database = db
+        database.beginTransactionNonExclusive()
+        try {
+            val result = block()
+            database.setTransactionSuccessful()
+            return result
+        } finally {
+            database.endTransaction()
+            noteWrite()
+        }
+    }
+    
     override fun blacklistCategory(word: String): BlacklistCategory? {
         return blacklistEntry(word)?.category
     }
