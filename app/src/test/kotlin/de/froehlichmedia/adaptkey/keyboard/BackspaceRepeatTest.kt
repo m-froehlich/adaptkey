@@ -101,7 +101,7 @@ class BackspaceRepeatTest {
     
     @Test
     fun `every selectable speed keeps the curve monotone and word mode slower than the char floor`() {
-        for (percent in listOf(50, 75, 100, 150, 200, 300)) {
+        for (percent in BackspaceRepeat.SPEED_STEPS_PERCENT) {
             val factor = percent / 100.0
             var previous = Long.MAX_VALUE
             for (chars in 0 until BackspaceRepeat.WORD_MODE_AFTER_CHARS) {
@@ -120,11 +120,15 @@ class BackspaceRepeatTest {
     }
     
     @Test
-    fun `a stored speed resolves to a clamped percent with the default as fallback`() {
+    fun `a stored speed resolves to a selectable step with the default as fallback`() {
         assertEquals(BackspaceRepeat.DEFAULT_SPEED_PERCENT, BackspaceRepeat.speedPercentFromKey(null))
         assertEquals(BackspaceRepeat.DEFAULT_SPEED_PERCENT, BackspaceRepeat.speedPercentFromKey("fast"))
         assertEquals(150, BackspaceRepeat.speedPercentFromKey(" 150 "))
-        assertEquals(BackspaceRepeat.MIN_SPEED_PERCENT, BackspaceRepeat.speedPercentFromKey("10"))
-        assertEquals(BackspaceRepeat.MAX_SPEED_PERCENT, BackspaceRepeat.speedPercentFromKey("1000"))
+        assertEquals(BackspaceRepeat.DEFAULT_SPEED_PERCENT, BackspaceRepeat.speedPercentFromKey("10"))
+        assertEquals(BackspaceRepeat.DEFAULT_SPEED_PERCENT, BackspaceRepeat.speedPercentFromKey("1000"))
+        assertEquals(BackspaceRepeat.DEFAULT_SPEED_PERCENT, BackspaceRepeat.speedPercentFromKey("120"))
+        for (step in BackspaceRepeat.SPEED_STEPS_PERCENT) {
+            assertEquals(step, BackspaceRepeat.speedPercentFromKey(step.toString()))
+        }
     }
 }

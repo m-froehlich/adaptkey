@@ -35,7 +35,7 @@ class BackspaceRepeatSpeedPreferenceRoboTest {
     fun `the slider offers six speeds slowest first, each with a label`() {
         val preference = preference()
         
-        assertEquals(listOf("50", "75", "100", "150", "200", "300"), preference.values)
+        assertEquals(BackspaceRepeat.SPEED_STEPS_PERCENT.map { it.toString() }, preference.values)
         assertEquals(preference.values.size, preference.labels.size)
         assertTrue(preference.labels.all { it.isNotBlank() })
     }

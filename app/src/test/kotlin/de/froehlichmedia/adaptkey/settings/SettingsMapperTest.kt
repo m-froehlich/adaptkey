@@ -445,13 +445,13 @@ class SettingsMapperTest {
     }
     
     @Test
-    fun `backspace repeat speed defaults to 100 percent and is parsed and clamped`() {
+    fun `backspace repeat speed defaults to 100 percent and accepts only the selectable steps`() {
         assertEquals(100, AdaptSettings.DEFAULT_BACKSPACE_REPEAT_SPEED_PERCENT)
         assertEquals(100, SettingsMapper.toAdaptSettings(RawSettings()).backspaceRepeatSpeedPercent)
         assertEquals(100, AdaptSettings.DEFAULT.backspaceRepeatSpeedPercent)
         assertEquals(200, SettingsMapper.toAdaptSettings(RawSettings(backspaceRepeatSpeedKey = "200")).backspaceRepeatSpeedPercent)
-        assertEquals(50, SettingsMapper.toAdaptSettings(RawSettings(backspaceRepeatSpeedKey = "5")).backspaceRepeatSpeedPercent)
-        assertEquals(300, SettingsMapper.toAdaptSettings(RawSettings(backspaceRepeatSpeedKey = "900")).backspaceRepeatSpeedPercent)
+        assertEquals(100, SettingsMapper.toAdaptSettings(RawSettings(backspaceRepeatSpeedKey = "5")).backspaceRepeatSpeedPercent)
+        assertEquals(100, SettingsMapper.toAdaptSettings(RawSettings(backspaceRepeatSpeedKey = "900")).backspaceRepeatSpeedPercent)
         assertEquals(100, SettingsMapper.toAdaptSettings(RawSettings(backspaceRepeatSpeedKey = "garbage")).backspaceRepeatSpeedPercent)
     }
     

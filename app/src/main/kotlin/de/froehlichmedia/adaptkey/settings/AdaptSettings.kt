@@ -168,7 +168,8 @@ import de.froehlichmedia.adaptkey.suggestion.SuggestionConfig
  *           "slow press" complaint family, so a slow single deletion does not accidentally repeat.
  * @property backspaceRepeatSpeedPercent the speed of the accelerating repeat delete's ticks once it runs, in
  *           percent (default 100 = the unscaled [de.froehlichmedia.adaptkey.keyboard.BackspaceRepeat] timing,
- *           50-300): every tick delay is divided by percent / 100. Not part of the input-tempo profiles.
+ *           one of [de.froehlichmedia.adaptkey.keyboard.BackspaceRepeat.SPEED_STEPS_PERCENT]): every tick delay
+ *           is divided by percent / 100. Not part of the input-tempo profiles.
  * @property bottomInsetMode D-486: how much room is kept free below the keyboard (default
  *           [BottomInsetMode.DEFAULT], automatic) - a three-position slider, last in the Layout category, for
  *           phones whose reported navigation/gesture insets do not match what is really on screen.

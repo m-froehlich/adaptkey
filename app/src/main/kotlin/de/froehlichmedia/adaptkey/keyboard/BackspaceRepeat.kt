@@ -48,26 +48,27 @@ object BackspaceRepeat {
     /** Default repeat speed in percent: the tick timing above, unscaled. */
     const val DEFAULT_SPEED_PERCENT = 100
     
-    /** Slowest selectable repeat speed in percent (every tick delay doubled). */
-    const val MIN_SPEED_PERCENT = 50
-    
-    /** Fastest selectable repeat speed in percent (every tick delay cut to a third). */
-    const val MAX_SPEED_PERCENT = 300
+    /**
+     * The selectable repeat speeds in percent, slowest first - the settings slider's stored values (50 % doubles
+     * every tick delay, 300 % cuts it to a third).
+     */
+    val SPEED_STEPS_PERCENT: List<Int> = listOf(50, 75, 100, 150, 200, 300)
     
     /** Shortest tick delay any speed may produce, so even the fastest step stays a visible repeat. */
     const val MIN_TICK_DELAY_MS = 15L
     
     /**
-     * Resolves a stored speed setting (the percent as a string, e.g. "150") into a percent within
-     * [MIN_SPEED_PERCENT]..[MAX_SPEED_PERCENT]; a missing or unparsable value falls back to
-     * [DEFAULT_SPEED_PERCENT].
+     * Resolves a stored speed setting (the percent as a string, e.g. "150") into one of the
+     * [SPEED_STEPS_PERCENT]; a missing, unparsable or off-step value (e.g. from a hand-edited backup) falls
+     * back to [DEFAULT_SPEED_PERCENT] - the same position the settings slider shows for it, so the screen
+     * never shows a different speed than the one in effect.
      *
      * @param key the stored value, or null when never written
-     * @return the clamped speed in percent
+     * @return the speed in percent, always one of [SPEED_STEPS_PERCENT]
      */
     fun speedPercentFromKey(key: String?): Int {
         val parsed = key?.trim()?.toIntOrNull() ?: return DEFAULT_SPEED_PERCENT
-        return parsed.coerceIn(MIN_SPEED_PERCENT, MAX_SPEED_PERCENT)
+        return if (parsed in SPEED_STEPS_PERCENT) parsed else DEFAULT_SPEED_PERCENT
     }
     
     /**
