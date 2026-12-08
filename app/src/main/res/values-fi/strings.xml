@@ -434,5 +434,14 @@
     <string name="d626_tip_gesture_language_swipe">✨ Pyyhkäisy välilyönnillä vaihtaa kieltä - ilman valikkoa.</string>
     <string name="d626_tip_gesture_dismiss">✨ Pyyhkäisy alaspäin piilottaa näppäimistön - yksi pyyhkäisy, valmista.</string>
     <string name="d632_tip_alt_swipe_chip">✨ Nopea pyyhkäisy pisteessä tai pilkussa avaa symbolit heti - pyyhkäise merkille ja päästä irti, niin se kirjoittuu.</string>
+    <string name="settings_screen_backup_diagnostics_title">Varmuuskopio ja diagnostiikka</string>
+    <string name="settings_screen_calibration_summary">Kirjoitustyylin kalibrointi, kosketusten oppiminen</string>
+    <string name="settings_screen_dictionary_summary">Kielipaketit, kielen vaihto, estolista, opitut sanat, tallennetut käyttäjänimet, yhteystiedot</string>
+    <string name="settings_screen_correction_summary">Automaattinen korjaus, sanojen jakaminen ja yhdistäminen, ehdotukset, isot kirjaimet, mini-LLM</string>
+    <string name="settings_screen_keys_summary">Kirjoitustahti, pitkän painalluksen ja kaksoisnapautuksen ajat, askelpalautin, pyyhkäisyeleet, liukukirjoitus</string>
+    <string name="settings_screen_layout_summary">Numerorivi, lisänäppäimet, välit, näppäinten leveydet, tila näppäimistön alla</string>
+    <string name="settings_screen_feedback_summary">Näppäinääni ja värinä</string>
+    <string name="settings_screen_backup_diagnostics_summary">Asetusten vienti ja tuonti, diagnostiikkaloki</string>
+    <string name="settings_screen_info_summary">Tietosuoja, lisenssi, versio, esittely, ominaisuuksien yleiskatsaus, sovelluksen kieli</string>
 </resources>
 

@@ -434,5 +434,14 @@
     <string name="d626_tip_gesture_language_swipe">✨ Kusogeza kwenye kitufe cha nafasi kinabadilisha lugha - bila menyu.</string>
     <string name="d626_tip_gesture_dismiss">✨ Kusogeza chini kunaficha kibodi - kusogeza mara moja, imekamilika.</string>
     <string name="d632_tip_alt_swipe_chip">✨ Kusogeza haraka kwenye . au , hufungua alama zake mara moja - sogeza hadi alama moja na uachie iandikwe.</string>
+    <string name="settings_screen_backup_diagnostics_title">Hifadhi nakala na uchunguzi</string>
+    <string name="settings_screen_calibration_summary">Kusawazisha mtindo wa kuandika, kujifunza miguso</string>
+    <string name="settings_screen_dictionary_summary">Vifurushi vya lugha, kubadilisha lugha, orodha ya marufuku, maneno yaliyojifunzwa, majina ya mtumiaji yaliyohifadhiwa, anwani</string>
+    <string name="settings_screen_correction_summary">Usahihishaji otomatiki, kutenganisha na kuunganisha maneno, mapendekezo, herufi kubwa, mini-LLM</string>
+    <string name="settings_screen_keys_summary">Kasi ya kuandika, muda wa kubonyeza kwa muda mrefu na kugusa mara mbili, kufuta, ishara za kutelezesha, kuandika kwa kutelezesha</string>
+    <string name="settings_screen_layout_summary">Safu ya nambari, vitufe vya ziada, nafasi, upana wa vitufe, nafasi chini ya kibodi</string>
+    <string name="settings_screen_feedback_summary">Sauti ya vitufe na mtetemo</string>
+    <string name="settings_screen_backup_diagnostics_summary">Kuhamisha na kuleta mipangilio, kumbukumbu ya uchunguzi</string>
+    <string name="settings_screen_info_summary">Faragha, leseni, toleo, utangulizi, muhtasari wa vipengele, lugha ya programu</string>
 </resources>
 

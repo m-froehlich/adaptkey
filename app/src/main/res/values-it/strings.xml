@@ -434,5 +434,14 @@
     <string name="d626_tip_gesture_language_swipe">✨ Scorrere sulla barra spaziatrice cambia lingua - senza menu.</string>
     <string name="d626_tip_gesture_dismiss">✨ Scorrere verso il basso nasconde la tastiera - uno swipe e basta.</string>
     <string name="d632_tip_alt_swipe_chip">✨ Una scorrata veloce su . o , apre i suoi simboli all\'istante - scorri sopra e rilascia per scriverlo.</string>
+    <string name="settings_screen_backup_diagnostics_title">Backup e diagnostica</string>
+    <string name="settings_screen_calibration_summary">Calibrazione dello stile di digitazione, apprendimento del tocco</string>
+    <string name="settings_screen_dictionary_summary">Pacchetti lingua, cambio lingua, lista nera, parole apprese, nomi utente salvati, contatti</string>
+    <string name="settings_screen_correction_summary">Correzione automatica, divisione e unione di parole, suggerimenti, maiuscole, mini-LLM</string>
+    <string name="settings_screen_keys_summary">Ritmo di digitazione, tempi di pressione prolungata e doppio tocco, backspace, gesti di scorrimento, digitazione a scorrimento</string>
+    <string name="settings_screen_layout_summary">Riga dei numeri, tasti aggiuntivi, spaziature, larghezze dei tasti, spazio sotto la tastiera</string>
+    <string name="settings_screen_feedback_summary">Suono dei tasti e vibrazione</string>
+    <string name="settings_screen_backup_diagnostics_summary">Esportazione e importazione delle impostazioni, registro diagnostico</string>
+    <string name="settings_screen_info_summary">Privacy, licenza, versione, introduzione, panoramica delle funzioni, lingua dell\'app</string>
 </resources>
 

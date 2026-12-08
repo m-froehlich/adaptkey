@@ -434,5 +434,14 @@
     <string name="d626_tip_gesture_language_swipe">✨ Pühkimine tühikuklahvil vahetab keelt - ilma menüüta.</string>
     <string name="d626_tip_gesture_dismiss">✨ Pühkimine allapoole peidab klaviatuuri - üks pühkimus, valmis.</string>
     <string name="d632_tip_alt_swipe_chip">✨ Kiire pühkimine punktil või kommal avab sümbolid kohe - pühkige sümbolini ja vabastage, see kirjutatakse.</string>
+    <string name="settings_screen_backup_diagnostics_title">Varukoopia ja diagnostika</string>
+    <string name="settings_screen_calibration_summary">Tippimisstiili kalibreerimine, puutekoolitus</string>
+    <string name="settings_screen_dictionary_summary">Keelepaketid, keele vahetamine, must nimekiri, õpitud sõnad, salvestatud kasutajanimed, kontaktid</string>
+    <string name="settings_screen_correction_summary">Automaatparandus, sõnade poolitamine ja liitmine, soovitused, suurtähed, mini-LLM</string>
+    <string name="settings_screen_keys_summary">Sisestustempo, pika vajutuse ja topeltpuudutuse ajad, tagasilüke, pühkimisžestid, libistamisega kirjutamine</string>
+    <string name="settings_screen_layout_summary">Numbririda, lisaklahvid, vahed, klahvide laiused, ruum klaviatuuri all</string>
+    <string name="settings_screen_feedback_summary">Klahviheli ja vibratsioon</string>
+    <string name="settings_screen_backup_diagnostics_summary">Seadete eksport ja import, diagnostikalogi</string>
+    <string name="settings_screen_info_summary">Privaatsus, litsents, versioon, tutvustus, funktsioonide ülevaade, rakenduse keel</string>
 </resources>
 

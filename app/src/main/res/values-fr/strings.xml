@@ -434,5 +434,14 @@
     <string name="d626_tip_gesture_language_swipe">✨ Balayer sur la barre d\'espace change la langue - sans menu.</string>
     <string name="d626_tip_gesture_dismiss">✨ Balayer vers le bas masque le clavier - un geste, c\'est fait.</string>
     <string name="d632_tip_alt_swipe_chip">✨ Une courte glisse sur . ou , ouvre ses symboles aussitôt - glissez dessus et relâchez pour l\'écrire.</string>
+    <string name="settings_screen_backup_diagnostics_title">Sauvegarde et diagnostic</string>
+    <string name="settings_screen_calibration_summary">Calibrage du style de frappe, apprentissage tactile</string>
+    <string name="settings_screen_dictionary_summary">Packs de langue, changement de langue, liste noire, mots appris, identifiants enregistrés, contacts</string>
+    <string name="settings_screen_correction_summary">Correction automatique, séparation et fusion de mots, suggestions, majuscules, mini-LLM</string>
+    <string name="settings_screen_keys_summary">Rythme de saisie, délais d\'appui long et de double appui, retour arrière, gestes de balayage, saisie gestuelle</string>
+    <string name="settings_screen_layout_summary">Rangée de chiffres, touches supplémentaires, espacements, largeurs des touches, espace sous le clavier</string>
+    <string name="settings_screen_feedback_summary">Son des touches et vibration</string>
+    <string name="settings_screen_backup_diagnostics_summary">Exporter et importer les réglages, journal de diagnostic</string>
+    <string name="settings_screen_info_summary">Confidentialité, licence, version, introduction, aperçu des fonctions, langue de l\'appli</string>
 </resources>
 

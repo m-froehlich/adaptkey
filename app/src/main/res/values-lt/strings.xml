@@ -434,5 +434,14 @@
     <string name="d626_tip_gesture_language_swipe">✨ Perbraukimas po tarpo klavišu keičia kalbą - be meniu.</string>
     <string name="d626_tip_gesture_dismiss">✨ Perbraukimas žemyn slepia klaviatūrą - vienas brūkšnys, baigta.</string>
     <string name="d632_tip_alt_swipe_chip">✨ Greitas perbraukimas po taško arba kablelio iškart atverčia simbolius - braukite iki ženklo ir atleiskite, jis įrašys.</string>
+    <string name="settings_screen_backup_diagnostics_title">Atsarginė kopija ir diagnostika</string>
+    <string name="settings_screen_calibration_summary">Rašymo stiliaus kalibravimas, prisilietimų mokymasis</string>
+    <string name="settings_screen_dictionary_summary">Kalbų paketai, kalbos keitimas, juodasis sąrašas, išmokti žodžiai, išsaugoti naudotojų vardai, kontaktai</string>
+    <string name="settings_screen_correction_summary">Automatinis taisymas, žodžių skaidymas ir sujungimas, pasiūlymai, didžiosios raidės, mini-LLM</string>
+    <string name="settings_screen_keys_summary">Įvesties tempas, ilgo paspaudimo ir dvigubo bakstelėjimo laikas, trynimo klavišas, braukimo gestai, rašymas braukiant</string>
+    <string name="settings_screen_layout_summary">Skaičių eilutė, papildomi klavišai, tarpai, klavišų pločiai, vieta po klaviatūra</string>
+    <string name="settings_screen_feedback_summary">Klavišų garsas ir vibracija</string>
+    <string name="settings_screen_backup_diagnostics_summary">Nustatymų eksportas ir importas, diagnostikos žurnalas</string>
+    <string name="settings_screen_info_summary">Privatumas, licencija, versija, įvadas, funkcijų apžvalga, programos kalba</string>
 </resources>
 

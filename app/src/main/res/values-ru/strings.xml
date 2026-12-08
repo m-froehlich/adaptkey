@@ -434,5 +434,14 @@
     <string name="d626_tip_gesture_language_swipe">✨ Смахивание по пробелу меняет язык - без меню.</string>
     <string name="d626_tip_gesture_dismiss">✨ Смахивание вниз скрывает клавиатуру - один жест и готово.</string>
     <string name="d632_tip_alt_swipe_chip">✨ Быстрый свайп по . или , сразу открывает символы - доведите до нужного и отпустите.</string>
+    <string name="settings_screen_backup_diagnostics_title">Резервное копирование и диагностика</string>
+    <string name="settings_screen_calibration_summary">Калибровка стиля набора, обучение касаниям</string>
+    <string name="settings_screen_dictionary_summary">Языковые пакеты, смена языка, чёрный список, изученные слова, сохранённые имена пользователей, контакты</string>
+    <string name="settings_screen_correction_summary">Автокоррекция, разделение и слияние слов, подсказки, заглавные буквы, мини-LLM</string>
+    <string name="settings_screen_keys_summary">Темп ввода, время долгого нажатия и двойного касания, Backspace, жесты смахивания, непрерывный ввод</string>
+    <string name="settings_screen_layout_summary">Ряд цифр, дополнительные клавиши, отступы, ширина клавиш, место под клавиатурой</string>
+    <string name="settings_screen_feedback_summary">Звук клавиш и вибрация</string>
+    <string name="settings_screen_backup_diagnostics_summary">Экспорт и импорт настроек, журнал диагностики</string>
+    <string name="settings_screen_info_summary">Конфиденциальность, лицензия, версия, введение, обзор функций, язык приложения</string>
 </resources>
 
