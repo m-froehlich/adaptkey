@@ -167,6 +167,8 @@
     <string name="d507_combined_key_summary">Co dělá kombinovaná klávesa v dolní řadě: přechod na stránku speciálních znaků (!?#), otevření panelu emoji nebo nic - klávesa zmizí a její místo zůstane prázdné (D-507).</string>
     <string name="d555_emoji_key_title">Klávesa emoji</string>
     <string name="d555_emoji_key_summary">Zobrazit klávesu emoji (přímo vpravo od klávesy speciálních znaků). Čárka a tečka za to věnují svou šíři nad šíří písmene. Vypnuto: spodní řádek jako dříve.</string>
+    <string name="show_key_hints_title">Zobrazit symboly dlouhého stisku na klávesách</string>
+    <string name="show_key_hints_summary">Zobrazovat v rozích kláves alternativní znaky dostupné dlouhým stiskem. Vypnuto: čistší klávesy; dlouhý stisk funguje dál.</string>
     <string name="d507_mode_off">Vypnuto</string>
     <string name="d507_mode_symbols">Pouze !?#</string>
     <string name="d507_mode_emoji">Pouze emoji</string>

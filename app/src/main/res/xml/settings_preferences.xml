@@ -413,6 +413,13 @@
             android:summary="@string/d555_emoji_key_summary"
             android:defaultValue="true" />
 
+        <!-- Corner long-press glyphs on keys (hints, ◢, ±). Draw-only: long-press keeps working. -->
+        <SwitchPreferenceCompat
+            android:key="show_key_hints"
+            android:title="@string/show_key_hints_title"
+            android:summary="@string/show_key_hints_summary"
+            android:defaultValue="true" />
+
         <SeekBarPreference
             android:key="d55_space_below_number_row"
             android:title="@string/d55_below_title"

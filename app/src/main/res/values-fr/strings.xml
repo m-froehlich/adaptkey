@@ -167,6 +167,8 @@
     <string name="d507_combined_key_summary">Ce que fait la touche combinée de la rangée du bas : aller à la page des caractères spéciaux (!?#), ouvrir le panneau d\'émojis, ou rien - la touche disparaît et son emplacement reste vide (D-507).</string>
     <string name="d555_emoji_key_title">Touche emoji</string>
     <string name="d555_emoji_key_summary">Afficher une touche emoji (juste à droite de la touche des caractères spéciaux). La virgule et le point cèdent leur largeur supplémentaire au-dessus de la largeur d\'une lettre. Désactivé : rangée du bas comme avant.</string>
+    <string name="show_key_hints_title">Afficher les symboles d\'appui long sur les touches</string>
+    <string name="show_key_hints_summary">Affiche dans les coins des touches les caractères alternatifs accessibles par appui long. Désactivé : touches plus épurées ; l\'appui long fonctionne toujours.</string>
     <string name="d507_mode_off">Désactivé</string>
     <string name="d507_mode_symbols">!?# uniquement</string>
     <string name="d507_mode_emoji">Emoji uniquement</string>
