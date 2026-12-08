@@ -547,4 +547,18 @@ interface DictionaryStore {
      * @return true if no unigrams are stored yet (used to decide whether to seed)
      */
     fun isEmpty(): Boolean
+    
+    /**
+     * A counter that changes after every write that can affect a read (words, n-grams, blacklist), so
+     * callers can cache derived results and drop them once the store changed. Readable from any thread.
+     *
+     * @return the current write generation, or [UNTRACKED_GENERATION] when the store does not track
+     *         writes (callers must then not cache)
+     */
+    fun writeGeneration(): Long = UNTRACKED_GENERATION
+    
+    companion object {
+        /** [writeGeneration]'s value for a store that does not track its writes. */
+        const val UNTRACKED_GENERATION = -1L
+    }
 }

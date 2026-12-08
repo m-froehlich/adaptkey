@@ -40,12 +40,24 @@ class InMemoryDictionaryStore(private val clock: () -> Long = { System.currentTi
     // SqliteDictionaryStore's own learned_bigrams/learned_trigrams `last_touched` columns.
     private val learnedBigramTouch = HashMap<String, Long>()
     private val learnedTrigramTouch = HashMap<String, Long>()
+    private val generation = java.util.concurrent.atomic.AtomicLong()
     
-    override fun putWord(entry: WordEntry) {
+    override fun writeGeneration(): Long = generation.get()
+    
+    /** Runs one write and bumps [writeGeneration] afterwards (also on an early return). */
+    private inline fun <T> write(block: () -> T): T {
+        try {
+            return block()
+        } finally {
+            generation.incrementAndGet()
+        }
+    }
+    
+    override fun putWord(entry: WordEntry): Unit = write {
         unigrams[entry.word.lowercase()] = entry
     }
     
-    override fun putBigram(previousWord: String, word: String, count: Long) {
+    override fun putBigram(previousWord: String, word: String, count: Long): Unit = write {
         bigrams[bigramKey(previousWord, word)] = count
     }
     
@@ -55,7 +67,7 @@ class InMemoryDictionaryStore(private val clock: () -> Long = { System.currentTi
         previousPreviousWord: String?,
         seedFrequency: Long,
         categoryHint: PartOfSpeech?
-    ) {
+    ): Unit = write {
         val key = word.lowercase()
         val existing = learned[key]
         // D-264: a fresh learned entry uses the casing actually typed/committed, not the bundled entry's
@@ -123,7 +135,7 @@ class InMemoryDictionaryStore(private val clock: () -> Long = { System.currentTi
         }
     }
     
-    override fun learnContext(word: String, previousWord: String?, previousPreviousWord: String?) {
+    override fun learnContext(word: String, previousWord: String?, previousPreviousWord: String?): Unit = write {
         // D-327: only the n-gram context, never the unigram - see the interface KDoc.
         if (previousWord != null) {
             val bigramKey = bigramKey(previousWord, word)
@@ -137,7 +149,7 @@ class InMemoryDictionaryStore(private val clock: () -> Long = { System.currentTi
         }
     }
     
-    override fun unlearn(word: String, previousWord: String?, previousPreviousWord: String?) {
+    override fun unlearn(word: String, previousWord: String?, previousPreviousWord: String?): Unit = write {
         val key = word.lowercase()
         val existing = learned[key]
         if (existing != null) {
@@ -174,7 +186,7 @@ class InMemoryDictionaryStore(private val clock: () -> Long = { System.currentTi
         }
     }
     
-    override fun forget(word: String) {
+    override fun forget(word: String): Unit = write {
         val key = word.lowercase()
         learned.remove(key)
         learnedTouch.remove(key)
@@ -199,7 +211,7 @@ class InMemoryDictionaryStore(private val clock: () -> Long = { System.currentTi
     }
     
     
-    override fun setLearnedLemma(word: String, lemma: String?) {
+    override fun setLearnedLemma(word: String, lemma: String?): Unit = write {
         val key = word.lowercase()
         val existing = learned[key] ?: return
         learned[key] = existing.copy(lemma = lemma)
@@ -351,7 +363,7 @@ class InMemoryDictionaryStore(private val clock: () -> Long = { System.currentTi
         category: BlacklistCategory,
         origin: BlacklistOrigin,
         addedAtMillis: Long
-    ) {
+    ): Unit = write {
         val key = word.lowercase()
         blacklist[key] = category
         if (blacklistOrigin.containsKey(key)) {
@@ -364,7 +376,7 @@ class InMemoryDictionaryStore(private val clock: () -> Long = { System.currentTi
         blacklistAddedAt[key] = addedAtMillis
     }
     
-    override fun unblacklist(word: String) {
+    override fun unblacklist(word: String): Unit = write {
         val key = word.lowercase()
         blacklist.remove(key)
         blacklistOrigin.remove(key)
