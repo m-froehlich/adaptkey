@@ -16,7 +16,7 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 
 /**
- * Checks that [AdaptKeyboardView.showKeyHints] really gates every corner glyph drawn by drawKeys
+ * Checks that [AdaptKeyboardView.showAltHints] really gates every corner glyph drawn by drawKeys
  * (right/left hints, the more-alternatives triangle, the sign-flip glyph) and leaves the keys' long-press
  * data untouched.
  */
@@ -36,7 +36,7 @@ class KeyCornerHintsDrawRoboTest {
     }
     
     private fun privateField(view: AdaptKeyboardView, name: String): Any =
-        AdaptKeyboardView::class.java.getDeclaredField(name).apply { isAccessible = true }.get(view)
+        AdaptKeyboardView::class.java.getDeclaredField(name).apply { isAccessible = true }.get(view)!!
     
     private fun newView(): AdaptKeyboardView = AdaptKeyboardView(RuntimeEnvironment.getApplication()).apply {
         // Number row off, as the digit corner hints (if enabled) then sit on the top letter row.
@@ -89,17 +89,17 @@ class KeyCornerHintsDrawRoboTest {
     }
     
     @Test
-    fun `showKeyHints off draws no corner glyph at all`() {
+    fun `showAltHints off draws no corner glyph at all`() {
         val view = newView()
-        view.showKeyHints = false
+        view.showAltHints = false
         assertEquals(emptyList<String>(), drawnCorners(view))
     }
     
     @Test
-    fun `showKeyHints leaves the long-press data untouched`() {
+    fun `showAltHints leaves the long-press data untouched`() {
         val view = newView()
         val before = longPressData(view)
-        view.showKeyHints = false
+        view.showAltHints = false
         assertEquals(before, longPressData(view))
         assertTrue(before.any { it.third.isNotEmpty() })
     }

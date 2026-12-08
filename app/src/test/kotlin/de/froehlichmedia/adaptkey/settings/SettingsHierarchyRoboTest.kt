@@ -23,7 +23,8 @@ import org.robolectric.annotation.Config
 @Config(sdk = [34])
 class SettingsHierarchyRoboTest {
     
-    /** Every non-category key of the former single-page settings_preferences.xml. */
+    /** Every non-category key of the former single-page settings_preferences.xml, carried on through
+     *  the split: post-split keys join here in screen order (D-636's d636_alt_hints_visible is the first). */
     private val formerKeys = setOf(
         "info_privacy", "info_license", "info_version", "onboarding_replay", "d89_feature_overview",
         "d478_ui_language", "k01_calibration", "d474_touch_learning", "d280_language_packs",
@@ -38,16 +39,18 @@ class SettingsHierarchyRoboTest {
         "double_tap_delay_ms", "d508_backspace_repeat_initial_delay_ms", "d361_backspace_sticky",
         "d401_cursor_control", "d19_surface_swipe", "g03_swipe_down_dismiss", "d516_glide_typing",
         "d508_space_swipe_scale", "d508_field_swipe_scale", "c09_number_row", "d515_apostrophe_key",
-        "d507_combined_key_mode", "d555_bottom_row_emoji_key", "d55_space_below_number_row",
+        "d507_combined_key_mode", "d555_bottom_row_emoji_key", "d636_alt_hints_visible",
+        "d55_space_below_number_row",
         "d55_space_above_space_row", "c01_space_weight", "c01_comma_weight", "c01_period_weight",
         "c01_backspace_extra", "c01_shift_extra", "d486_bottom_inset_mode", "d05_key_sound",
         "d06_key_haptics", "caps_lock_haptics_enabled", "d278_backup", "d_diag_enabled", "d_diag_log"
     )
     
     /**
-     * Every `android:defaultValue` of the former settings_preferences.xml. Its seven topic categories'
-     * keys (`cat_*_group`, titles only, never persisted or referenced in code) are gone on purpose: the
-     * root page's entries replace those headers.
+     * Every `android:defaultValue` of the former settings_preferences.xml, carried on through the split
+     * (post-split keys join in screen order - D-636's d636_alt_hints_visible is the first). Its seven topic
+     * categories' keys (`cat_*_group`, titles only, never persisted or referenced in code) are gone on
+     * purpose: the root page's entries replace those headers.
      */
     private val formerDefaults = mapOf(
         "d474_touch_learning" to "true", "d398_sustained_language_switch_threshold" to "5",
@@ -64,7 +67,8 @@ class SettingsHierarchyRoboTest {
         "d401_cursor_control" to "true", "d19_surface_swipe" to "true", "g03_swipe_down_dismiss" to "true",
         "d516_glide_typing" to "false", "d508_space_swipe_scale" to "100", "d508_field_swipe_scale" to "100",
         "c09_number_row" to "true", "d515_apostrophe_key" to "false", "d507_combined_key_mode" to "symbol",
-        "d555_bottom_row_emoji_key" to "true", "d55_space_below_number_row" to "7",
+        "d555_bottom_row_emoji_key" to "true", "d636_alt_hints_visible" to "true",
+        "d55_space_below_number_row" to "7",
         "d55_space_above_space_row" to "7", "c01_space_weight" to "320", "c01_comma_weight" to "140",
         "c01_period_weight" to "140", "c01_backspace_extra" to "10", "c01_shift_extra" to "0",
         "d486_bottom_inset_mode" to "auto", "d05_key_sound" to "false", "d06_key_haptics" to "false",

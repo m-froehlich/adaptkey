@@ -1703,7 +1703,7 @@ class AdaptKeyService : InputMethodService() {
             // 😊 key would be redundant). The service resolves the effective flag; the layouts
             // never see CombinedKeyMode.
             view.showEmojiKey = s.showBottomRowEmojiKey && s.combinedKeyMode != CombinedKeyMode.EMOJI
-            view.showKeyHints = s.showKeyHints
+            view.showAltHints = s.showAltHints
             // D-92: the calculator page's currency/decimal-separator keys follow the device's system
             // locale (not the active keyboard alphabet - German and Greek never disagree on either point).
             view.systemLocale = resources.configuration.locales.get(0)

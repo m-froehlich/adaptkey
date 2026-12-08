@@ -660,8 +660,8 @@ class AdaptKeyboardView @JvmOverloads constructor(
             invalidate()
         }
     
-    /** Whether the corner long-press glyphs are drawn ([KeyCornerHints]); draw-only, the popup is unaffected. */
-    var showKeyHints: Boolean = true
+    /** Whether the corner alt-hint glyphs are drawn ([KeyCornerHints]); draw-only, the popup is unaffected. */
+    var showAltHints: Boolean = true
         set(value) {
             if (field == value) return
             field = value
@@ -1499,7 +1499,7 @@ class AdaptKeyboardView @JvmOverloads constructor(
             
             val hint = key.hint
             val leftHint = key.leftHint
-            if (KeyCornerHints.visible(key.code, showKeyHints)) {
+            if (KeyCornerHints.visible(key.code, showAltHints)) {
                 if (hint != null) {
                     canvas.drawText(cornerHintDisplayTextFor(key, hint), rect.right - dp(6f), rect.top + dp(14f), hintPaint)
                 } else if (isSignFlipKey(key)) {

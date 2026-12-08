@@ -167,8 +167,8 @@
     <string name="d507_combined_key_summary">Ko apvienotais taustiņš apakšējā rindā dara: pāreja uz īpašo zīmju lapu (!?#), emocijzīmju paneļa atvēršana vai nekas - taustiņš pazūd un tā vieta paliek tukša (D-507).</string>
     <string name="d555_emoji_key_title">Emocijzīmju taustiņš</string>
     <string name="d555_emoji_key_summary">Rādīt emocijzīmju taustiņu (tieši pa labi no īpašo simbolu taustiņa). Komats un punkts tam atdod savu papildu platumu virs burtu platuma. Izslēgts: apakšējā rinda kā iepriekš.</string>
-    <string name="show_key_hints_title">Rādīt ilgās nospiešanas simbolus uz taustiņiem</string>
-    <string name="show_key_hints_summary">Rādīt taustiņu stūros alternatīvās rakstzīmes, kas pieejamas ar ilgu nospiešanu. Izslēgts: tīrāki taustiņi; ilgā nospiešana joprojām darbojas.</string>
+    <string name="d636_alt_hints_title">Rādīt ilgās nospiešanas simbolus uz taustiņiem</string>
+    <string name="d636_alt_hints_summary">Rādīt taustiņu stūros alternatīvās rakstzīmes, kas pieejamas ar ilgu nospiešanu. Izslēgts: tīrāki taustiņi; ilgā nospiešana joprojām darbojas.</string>
     <string name="d507_mode_off">Izslēgts</string>
     <string name="d507_mode_symbols">Tikai !?#</string>
     <string name="d507_mode_emoji">Tikai emocijzīmes</string>

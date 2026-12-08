@@ -77,11 +77,11 @@ class SettingsMapperTest {
     }
     
     @Test
-    fun `showKeyHints defaults to on and an explicit value passes through`() {
-        assertTrue(SettingsMapper.toAdaptSettings(RawSettings()).showKeyHints)
-        assertTrue(AdaptSettings().showKeyHints)
-        assertTrue(SettingsStore.DEF_SHOW_KEY_HINTS)
-        assertFalse(SettingsMapper.toAdaptSettings(RawSettings(showKeyHints = false)).showKeyHints)
+    fun `showAltHints defaults to on and an explicit value passes through`() {
+        assertTrue(SettingsMapper.toAdaptSettings(RawSettings()).showAltHints)
+        assertTrue(AdaptSettings().showAltHints)
+        assertTrue(SettingsStore.DEF_ALT_HINTS_VISIBLE)
+        assertFalse(SettingsMapper.toAdaptSettings(RawSettings(showAltHints = false)).showAltHints)
     }
     
     @Test

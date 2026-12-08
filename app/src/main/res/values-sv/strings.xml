@@ -167,8 +167,8 @@
     <string name="d507_combined_key_summary">Vad den kombinerade tangenten i nedersta raden gör: gå till sidan med specialtecken (!?#), öppna emoji-panelen eller ingenting - tangenten försvinner och dess plats förblir tom (D-507).</string>
     <string name="d555_emoji_key_title">Emoji-tangent</string>
     <string name="d555_emoji_key_summary">Visa en emoji-tangent (direkt till höger om specialteckenstangenten). Komma och punkt avstår från sin extra bredd över bokstavsbredd. Av: undre raden som förut.</string>
-    <string name="show_key_hints_title">Visa långtryckssymboler på tangenterna</string>
-    <string name="show_key_hints_summary">Visa de alternativa tecken som nås med långt tryck i tangenternas hörn. Av: renare tangenter; långt tryck fungerar fortfarande.</string>
+    <string name="d636_alt_hints_title">Visa långtryckssymboler på tangenterna</string>
+    <string name="d636_alt_hints_summary">Visa de alternativa tecken som nås med långt tryck i tangenternas hörn. Av: renare tangenter; långt tryck fungerar fortfarande.</string>
     <string name="d507_mode_off">Av</string>
     <string name="d507_mode_symbols">Endast !?#</string>
     <string name="d507_mode_emoji">Endast emoji</string>

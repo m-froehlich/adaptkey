@@ -126,8 +126,8 @@ object SettingsStore {
     // own slot (the service resolves that; the stored value stays as-is).
     const val KEY_SHOW_BOTTOM_ROW_EMOJI_KEY = "d555_bottom_row_emoji_key"
     
-    // Whether the keys' corner long-press glyphs are drawn. Draw-only - the popup is unaffected.
-    const val KEY_SHOW_KEY_HINTS = "show_key_hints"
+    // D-636: whether the keys' corner long-press glyphs are drawn. Draw-only - the popup is unaffected.
+    const val KEY_ALT_HINTS_VISIBLE = "d636_alt_hints_visible"
     
     /**
      * D-389: epoch millis the daily [de.froehlichmedia.adaptkey.dictionary.LearnedWordExpirySweep] last
@@ -239,8 +239,8 @@ object SettingsStore {
     /** Default stored boolean for the D-555 bottom-row emoji-key toggle (on - default-on per the plan). */
     const val DEF_SHOW_BOTTOM_ROW_EMOJI_KEY = true
     
-    /** Default for [KEY_SHOW_KEY_HINTS] (on - today's behaviour). */
-    const val DEF_SHOW_KEY_HINTS = true
+    /** Default for [KEY_ALT_HINTS_VISIBLE] (on - today's behaviour, D-636). */
+    const val DEF_ALT_HINTS_VISIBLE = true
     
     /**
      * @param context any valid context
@@ -318,7 +318,7 @@ object SettingsStore {
             bottomInsetModeKey = p.getString(KEY_BOTTOM_INSET_MODE, null),
             showApostropheKey = p.getBoolean(KEY_SHOW_APOSTROPHE_KEY, DEF_SHOW_APOSTROPHE_KEY),
             showBottomRowEmojiKey = p.getBoolean(KEY_SHOW_BOTTOM_ROW_EMOJI_KEY, DEF_SHOW_BOTTOM_ROW_EMOJI_KEY),
-            showKeyHints = p.getBoolean(KEY_SHOW_KEY_HINTS, DEF_SHOW_KEY_HINTS)
+            showAltHints = p.getBoolean(KEY_ALT_HINTS_VISIBLE, DEF_ALT_HINTS_VISIBLE)
         )
         return SettingsMapper.toAdaptSettings(raw)
     }
@@ -521,7 +521,7 @@ object SettingsStore {
         KEY_SHOW_APOSTROPHE_KEY,
         KEY_COMBINED_KEY_MODE,
         KEY_SHOW_BOTTOM_ROW_EMOJI_KEY,
-        KEY_SHOW_KEY_HINTS,
+        KEY_ALT_HINTS_VISIBLE,
         KEY_SPACE_BELOW_NUMBER_ROW,
         KEY_SPACE_ABOVE_SPACE_ROW,
         KEY_SPACE_WEIGHT,

@@ -167,8 +167,8 @@
     <string name="d507_combined_key_summary">Qué hace la tecla combinada de la fila inferior: ir a la página de caracteres especiales (!?#), abrir el panel de emojis o nada - la tecla desaparece y su hueco queda vacío (D-507).</string>
     <string name="d555_emoji_key_title">Tecla de emojis</string>
     <string name="d555_emoji_key_summary">Mostrar una tecla de emojis (justo a la derecha de la tecla de caracteres especiales). La coma y el punto ceden su anchura extra por encima de la anchura de una letra. Desactivado: fila inferior como antes.</string>
-    <string name="show_key_hints_title">Mostrar símbolos de pulsación larga en las teclas</string>
-    <string name="show_key_hints_summary">Muestra en las esquinas de las teclas los caracteres alternativos accesibles con pulsación larga. Desactivado: teclas más limpias; la pulsación larga sigue funcionando.</string>
+    <string name="d636_alt_hints_title">Mostrar símbolos de pulsación larga en las teclas</string>
+    <string name="d636_alt_hints_summary">Muestra en las esquinas de las teclas los caracteres alternativos accesibles con pulsación larga. Desactivado: teclas más limpias; la pulsación larga sigue funcionando.</string>
     <string name="d507_mode_off">Desactivado</string>
     <string name="d507_mode_symbols">Solo !?#</string>
     <string name="d507_mode_emoji">Solo emojis</string>

@@ -89,8 +89,8 @@ data class RawSettings(
      */
     val showBottomRowEmojiKey: Boolean = true,
     
-    /** Whether the keys' corner long-press glyphs are drawn (default ON). Pure pass-through. */
-    val showKeyHints: Boolean = true,
+    /** Whether the keys' corner alt-hint glyphs are drawn (default ON). Pure pass-through. */
+    val showAltHints: Boolean = true,
     
     /**
      * D-614: the alt-popup selection hysteresis in dp (default 12). Pure pass-through - the clamp into
@@ -405,7 +405,7 @@ object SettingsMapper {
             bottomInsetMode = BottomInsetMode.fromKey(raw.bottomInsetModeKey),
             showApostropheKey = raw.showApostropheKey,
             showBottomRowEmojiKey = raw.showBottomRowEmojiKey,
-            showKeyHints = raw.showKeyHints,
+            showAltHints = raw.showAltHints,
             altPopupHysteresisDp = raw.altPopupHysteresisDp.coerceIn(MIN_ALT_POPUP_HYSTERESIS_DP, MAX_ALT_POPUP_HYSTERESIS_DP),
             layoutFollowsExplicitLanguageSwitch = raw.layoutFollowsExplicitLanguageSwitch
         )

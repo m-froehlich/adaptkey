@@ -167,8 +167,8 @@
     <string name="d507_combined_key_summary">Wat de gecombineerde toets in de onderste rij doet: naar de pagina met speciale tekens gaan (!?#), het emoji-paneel openen of niets - de toets verdwijnt en zijn plek blijft leeg (D-507).</string>
     <string name="d555_emoji_key_title">Emoji-toets</string>
     <string name="d555_emoji_key_summary">Toon een emoji-toets (direct rechts van de speciale-tekens-toets). Komma en punt geven hun extra breedte boven de letterbreedte af. Uit: onderste rij als voorheen.</string>
-    <string name="show_key_hints_title">Lang-indruksymbolen op toetsen tonen</string>
-    <string name="show_key_hints_summary">Toon de alternatieve tekens die via lang indrukken bereikbaar zijn in de hoeken van de toetsen. Uit: rustigere toetsen; lang indrukken werkt nog steeds.</string>
+    <string name="d636_alt_hints_title">Lang-indruksymbolen op toetsen tonen</string>
+    <string name="d636_alt_hints_summary">Toon de alternatieve tekens die via lang indrukken bereikbaar zijn in de hoeken van de toetsen. Uit: rustigere toetsen; lang indrukken werkt nog steeds.</string>
     <string name="d507_mode_off">Uit</string>
     <string name="d507_mode_symbols">Alleen !?#</string>
     <string name="d507_mode_emoji">Alleen emoji</string>

@@ -14,10 +14,10 @@ object KeyCornerHints {
     
     /**
      * @param keyCode the key's [KeyCode]
-     * @param showKeyHints the user setting "Show long-press symbols on keys"
+     * @param showAltHints the user setting D-636 ("the corner alt-hint glyphs are drawn")
      */
-    fun visible(keyCode: KeyCode, showKeyHints: Boolean): Boolean {
+    fun visible(keyCode: KeyCode, showAltHints: Boolean): Boolean {
         // The combined `?123` key never shows a corner - it already reads "?123".
-        return showKeyHints && keyCode != KeyCode.SYMBOL
+        return showAltHints && keyCode != KeyCode.SYMBOL
     }
 }

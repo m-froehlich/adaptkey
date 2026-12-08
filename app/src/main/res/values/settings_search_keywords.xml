@@ -64,6 +64,7 @@
         <item>d515_apostrophe_key|quote, \', punctuation, apostrophe</item>
         <item>d507_combined_key_mode|emoji, symbols, special characters, punctuation</item>
         <item>d555_bottom_row_emoji_key|emoji, smiley, emoticon, 😊</item>
+        <item>d636_alt_hints_visible|corner, corners, glyphs, symbols on keys, long press, alternatives, hide, cleaner keys</item>
         <item>d55_space_below_number_row|gap, spacing, padding, numbers, mistakes</item>
         <item>d55_space_above_space_row|gap, spacing, padding, enter, mistakes</item>
         <item>c01_space_weight|spacebar, space, size, width</item>

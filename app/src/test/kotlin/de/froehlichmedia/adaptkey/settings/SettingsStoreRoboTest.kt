@@ -137,16 +137,16 @@ class SettingsStoreRoboTest {
     }
     
     @Test
-    fun showKeyHintsDefaultsOnWithNoKeyWrittenAndAnExplicitStoredValueWins() {
+    fun showAltHintsDefaultsOnWithNoKeyWrittenAndAnExplicitStoredValueWins() {
         val context = RuntimeEnvironment.getApplication()
         val prefs = PreferenceManager.getDefaultSharedPreferences(context)
         
-        assertTrue(SettingsStore.load(context).showKeyHints)
-        assertFalse(prefs.contains(SettingsStore.KEY_SHOW_KEY_HINTS))
+        assertTrue(SettingsStore.load(context).showAltHints)
+        assertFalse(prefs.contains(SettingsStore.KEY_ALT_HINTS_VISIBLE))
         
-        prefs.edit().putBoolean(SettingsStore.KEY_SHOW_KEY_HINTS, false).commit()
+        prefs.edit().putBoolean(SettingsStore.KEY_ALT_HINTS_VISIBLE, false).commit()
         
-        assertFalse(SettingsStore.load(context).showKeyHints)
+        assertFalse(SettingsStore.load(context).showAltHints)
     }
     
     @Test

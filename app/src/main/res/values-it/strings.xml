@@ -167,8 +167,8 @@
     <string name="d507_combined_key_summary">Cosa fa il tasto combinato nella riga inferiore: passare alla pagina dei caratteri speciali (!?#), aprire il pannello delle emoji o niente - il tasto scompare e il suo spazio resta vuoto (D-507).</string>
     <string name="d555_emoji_key_title">Tasto emoji</string>
     <string name="d555_emoji_key_summary">Mostra un tasto emoji (subito a destra del tasto dei caratteri speciali). Virgola e punto cedono la loro larghezza extra sopra la larghezza di una lettera. Disattivato: riga inferiore come prima.</string>
-    <string name="show_key_hints_title">Mostra i simboli della pressione prolungata sui tasti</string>
-    <string name="show_key_hints_summary">Mostra negli angoli dei tasti i caratteri alternativi raggiungibili con pressione prolungata. Disattivato: tasti più puliti; la pressione prolungata funziona comunque.</string>
+    <string name="d636_alt_hints_title">Mostra i simboli della pressione prolungata sui tasti</string>
+    <string name="d636_alt_hints_summary">Mostra negli angoli dei tasti i caratteri alternativi raggiungibili con pressione prolungata. Disattivato: tasti più puliti; la pressione prolungata funziona comunque.</string>
     <string name="d507_mode_off">Disattivato</string>
     <string name="d507_mode_symbols">Solo !?#</string>
     <string name="d507_mode_emoji">Solo emoji</string>
