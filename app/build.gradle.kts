@@ -188,8 +188,16 @@ android {
         // split settings screens with search-keyword rows and grown hierarchy pins. Full suite green on
         // the bumped state (2,265 per variant, 0 failures, +61 over the pre-merge 2,204); the
         // device-glance build follows this commit; push rides the user's own git push.
-        versionCode = 671
-        versionName = "1.4.35"
+        // The second external-PR merge round's concluding bump (2026-12-08): PR 26 (D-644 keyboard
+        // skins - classic plus Gboard-style system-following/light/dark palettes, one skin across
+        // keyboard, suggestion bar, extra row and emoji panel, arrived by merging external GitHub PR 26
+        // with the key aligned to d644_keyboard_skin) and PR 36 (the dictionary-reload race fix - a
+        // dictionaryLoadLock serializes the per-prefs-write loadStores calls, two overlapping loads of
+        // a fresh pack database crashed with 'table already exists' / SQLITE_BUSY). The skin's
+        // page-switch style drops the retired KeyCode.NUMERIC (D-635). Full suite green on the bumped
+        // state; the device-glance build follows this commit; push rides the user's own git push.
+        versionCode = 672
+        versionName = "1.4.36"
         // The ONNX Runtime native libs (tier-3 mini-LLM) ship per ABI; keep only the ones real phones
         // use (arm64 + 32-bit arm), dropping the emulator-only x86/x86_64 libs (~43 MB). Device testing
         // of tier 3 therefore needs an arm device, not an x86_64 emulator.
