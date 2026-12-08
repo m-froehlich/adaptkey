@@ -459,8 +459,8 @@
     <string name="keyboard_setup_switch_title">Váltás AdaptKey-re</string>
     <string name="keyboard_setup_switch_summary">Válassza az AdaptKey-t billentyűzetként</string>
     <string name="d644_keyboard_skin_title">Billentyűzet megjelenése</string>
-    <string name="d644_keyboard_skin_summary">A billentyűk, a javaslatsáv és a panelek megjelenése. A Klasszikus az AdaptKey eredeti megjelenése; a Gboard stílus lágyabb színeket, kerekebb billentyűket és kiemelt Enter billentyűt használ.</string>
-    <string name="d644_keyboard_skin_classic">Klasszikus</string>
+    <string name="d644_keyboard_skin_summary">A billentyűk, a javaslatsáv és a panelek megjelenése. Az Original AdaptKey a klasszikus megjelenés; a Gboard stílus lágyabb színeket, kerekebb billentyűket és kiemelt Enter billentyűt használ.</string>
+    <string name="d644_keyboard_skin_classic">Original AdaptKey</string>
     <string name="d644_keyboard_skin_gboard">Gboard stílus (a rendszert követi)</string>
     <string name="d644_keyboard_skin_gboard_light">Gboard stílus, világos</string>
     <string name="d644_keyboard_skin_gboard_dark">Gboard stílus, sötét</string>

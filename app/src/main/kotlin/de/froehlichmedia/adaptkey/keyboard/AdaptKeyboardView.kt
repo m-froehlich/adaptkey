@@ -639,13 +639,33 @@ class AdaptKeyboardView @JvmOverloads constructor(
     
     /**
      * Where the dedicated apostrophe key (D-512 §2.2) sits right of `l`/`m`: never, on the English-style
-     * QWERTY arrangement only (default), or on QWERTZ/AZERTY too. [rowsFor] resolves it per [layoutKind]
-     * via [ApostropheKeyMode.showsKey]; the service pushes the setting here.
+     * QWERTY arrangement or English typing only (default), or on QWERTZ/AZERTY too. [rowsFor] resolves it
+     * per [layoutKind] and [apostropheTypingEnglish] via [ApostropheKeyMode.showsKey]; the service pushes
+     * the setting here.
      */
     var apostropheKeyMode: ApostropheKeyMode = ApostropheKeyMode.DEFAULT
         set(value) {
             field = value
             rebuildRows()
+        }
+    
+    /**
+     * D-515-followup (device round 1.4.36/672): whether the active typing language is English. The
+     * ENGLISH_ONLY mode resolves against the arrangement OR this bit - the D-400 layout pin keeps a
+     * German-system device on QWERTZ even while typing English, so an arrangement-only check hid the key
+     * from English text (and, with no explicit D-615 switch, from every surface the user could reach).
+     * Rebuilds only when the mode's resolved visibility actually flips, so the ordinary language
+     * promotions never rebuild the letters page.
+     */
+    var apostropheTypingEnglish: Boolean = false
+        set(value) {
+            val before = field
+            field = value
+            if (before != value &&
+                apostropheKeyMode.showsKey(layoutKind, before) != apostropheKeyMode.showsKey(layoutKind, value)
+            ) {
+                rebuildRows()
+            }
         }
     
     
@@ -1332,10 +1352,10 @@ class AdaptKeyboardView @JvmOverloads constructor(
                 LayoutKind.SERBIAN_CYRILLIC -> SerbianLayout.rows(proportions, effectiveShowNumberRow, urlMode, emailMode, systemLocale, showEmojiKey = showEmojiKey)
                 LayoutKind.RUSSIAN_CYRILLIC -> JcukenLayout.rows(proportions, effectiveShowNumberRow, urlMode, emailMode, systemLocale, ukrainian = false, showEmojiKey = showEmojiKey)
                 LayoutKind.UKRAINIAN_CYRILLIC -> JcukenLayout.rows(proportions, effectiveShowNumberRow, urlMode, emailMode, systemLocale, ukrainian = true, showEmojiKey = showEmojiKey)
-                LayoutKind.LATIN_AZERTY -> AzertyLayout.rows(proportions, effectiveShowNumberRow, letterHints, urlMode, emailMode, systemLocale, showApostropheKey = apostropheKeyMode.showsKey(layoutKind), showEmojiKey = showEmojiKey)
+                LayoutKind.LATIN_AZERTY -> AzertyLayout.rows(proportions, effectiveShowNumberRow, letterHints, urlMode, emailMode, systemLocale, showApostropheKey = apostropheKeyMode.showsKey(layoutKind, apostropheTypingEnglish), showEmojiKey = showEmojiKey)
                 LayoutKind.LATIN_AZERBAIJANI -> AzerbaijaniLayout.rows(proportions, effectiveShowNumberRow, letterHints, urlMode, emailMode, systemLocale, showEmojiKey = showEmojiKey)
-                LayoutKind.LATIN_QWERTZ -> KeyboardLayout.rows(proportions, effectiveShowNumberRow, letterHints, qwerty = false, urlMode = urlMode, emailMode = emailMode, locale = systemLocale, showApostropheKey = apostropheKeyMode.showsKey(layoutKind), showEmojiKey = showEmojiKey)
-                LayoutKind.LATIN_QWERTY -> KeyboardLayout.rows(proportions, effectiveShowNumberRow, letterHints, qwerty = true, urlMode = urlMode, emailMode = emailMode, locale = systemLocale, showApostropheKey = apostropheKeyMode.showsKey(layoutKind), showEmojiKey = showEmojiKey)
+                LayoutKind.LATIN_QWERTZ -> KeyboardLayout.rows(proportions, effectiveShowNumberRow, letterHints, qwerty = false, urlMode = urlMode, emailMode = emailMode, locale = systemLocale, showApostropheKey = apostropheKeyMode.showsKey(layoutKind, apostropheTypingEnglish), showEmojiKey = showEmojiKey)
+                LayoutKind.LATIN_QWERTY -> KeyboardLayout.rows(proportions, effectiveShowNumberRow, letterHints, qwerty = true, urlMode = urlMode, emailMode = emailMode, locale = systemLocale, showApostropheKey = apostropheKeyMode.showsKey(layoutKind, apostropheTypingEnglish), showEmojiKey = showEmojiKey)
             }
             
             InputSurface.SYMBOLS -> SymbolLayout.rows(targetSymbolPage, proportions, systemLocale)

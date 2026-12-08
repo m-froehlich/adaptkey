@@ -23,12 +23,16 @@ enum class ApostropheKeyMode {
     
     /**
      * @param layoutKind the letters surface's current geometry
+     * @param typingEnglish whether the active typing language is English - the ENGLISH_ONLY mode keys on
+     *        this as well, because the D-400 layout pin keeps a German-system device on QWERTZ even while
+     *        English is being typed (the device round's finding: an arrangement-only check hid the key
+     *        everywhere on such a device)
      * @return whether that geometry's middle row carries the apostrophe key in this mode
      */
-    fun showsKey(layoutKind: LayoutKind): Boolean {
+    fun showsKey(layoutKind: LayoutKind, typingEnglish: Boolean = false): Boolean {
         return when (this) {
             NEVER -> false
-            ENGLISH_ONLY -> layoutKind == LayoutKind.LATIN_QWERTY
+            ENGLISH_ONLY -> layoutKind == LayoutKind.LATIN_QWERTY || typingEnglish
             ALL -> true
         }
     }

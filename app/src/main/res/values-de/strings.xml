@@ -519,8 +519,8 @@
     <string name="keyboard_setup_switch_title">Zu AdaptKey wechseln</string>
     <string name="keyboard_setup_switch_summary">AdaptKey als Tastatur auswählen</string>
     <string name="d644_keyboard_skin_title">Tastatur-Design</string>
-    <string name="d644_keyboard_skin_summary">Das Aussehen der Tasten, der Vorschlagsleiste und der Panels. Klassisch ist das ursprüngliche AdaptKey-Design; der Gboard-Stil nutzt weichere Farben, rundere Tasten und eine farbig hervorgehobene Enter-Taste.</string>
-    <string name="d644_keyboard_skin_classic">Klassisch</string>
+    <string name="d644_keyboard_skin_summary">Das Aussehen der Tasten, der Vorschlagsleiste und der Panels. Original AdaptKey ist das klassische Design; der Gboard-Stil nutzt weichere Farben, rundere Tasten und eine farbig hervorgehobene Enter-Taste.</string>
+    <string name="d644_keyboard_skin_classic">Original AdaptKey</string>
     <string name="d644_keyboard_skin_gboard">Gboard-Stil (folgt dem System)</string>
     <string name="d644_keyboard_skin_gboard_light">Gboard-Stil hell</string>
     <string name="d644_keyboard_skin_gboard_dark">Gboard-Stil dunkel</string>

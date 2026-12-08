@@ -29,10 +29,11 @@ import org.robolectric.annotation.Config
 @Config(sdk = [34])
 class ApostropheKeyModeRoboTest {
     
-    private fun charKeyCount(kind: LayoutKind, mode: ApostropheKeyMode?): Int {
+    private fun charKeyCount(kind: LayoutKind, mode: ApostropheKeyMode?, typingEnglish: Boolean = false): Int {
         val view = AdaptKeyboardView(RuntimeEnvironment.getApplication())
         view.showNumberRow = false
         view.layoutKind = kind
+        view.apostropheTypingEnglish = typingEnglish
         if (mode != null) {
             view.apostropheKeyMode = mode
         }
@@ -56,6 +57,24 @@ class ApostropheKeyModeRoboTest {
         val byDefault = charKeyCount(LayoutKind.LATIN_QWERTZ, null)
         assertEquals(byDefault, charKeyCount(LayoutKind.LATIN_QWERTZ, ApostropheKeyMode.NEVER))
         assertEquals(byDefault + 1, charKeyCount(LayoutKind.LATIN_QWERTZ, ApostropheKeyMode.ALL))
+    }
+    
+    @Test
+    fun `the pinned QWERTZ arrangement keeps the key for English typing with English only`() {
+        // The device round's finding (1.4.36/672): the D-400 layout pin keeps a German-system device on
+        // QWERTZ for every language, so the ENGLISH_ONLY mode must key on the typing language as well -
+        // the view's own setter rebuilds the letters page when the language bit flips the resolution.
+        val without = charKeyCount(LayoutKind.LATIN_QWERTZ, ApostropheKeyMode.ENGLISH_ONLY)
+        assertEquals(without + 1, charKeyCount(LayoutKind.LATIN_QWERTZ, ApostropheKeyMode.ENGLISH_ONLY, typingEnglish = true))
+        // The language bit never rescues Never, and switching the bit off hides it again.
+        val view = AdaptKeyboardView(RuntimeEnvironment.getApplication())
+        view.showNumberRow = false
+        view.layoutKind = LayoutKind.LATIN_QWERTZ
+        view.apostropheKeyMode = ApostropheKeyMode.NEVER
+        view.apostropheTypingEnglish = true
+        val neverCount = view.charKeyGeometry().size
+        view.apostropheTypingEnglish = false
+        assertEquals(neverCount, view.charKeyGeometry().size)
     }
     
     @Test

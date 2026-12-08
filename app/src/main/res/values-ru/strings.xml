@@ -459,8 +459,8 @@
     <string name="keyboard_setup_switch_title">Переключиться на AdaptKey</string>
     <string name="keyboard_setup_switch_summary">Выберите AdaptKey в качестве клавиатуры</string>
     <string name="d644_keyboard_skin_title">Оформление клавиатуры</string>
-    <string name="d644_keyboard_skin_summary">Внешний вид клавиш, панели подсказок и панелей. Классическое — исходное оформление AdaptKey; стиль Gboard использует более мягкие цвета, скруглённые клавиши и выделенную клавишу Enter.</string>
-    <string name="d644_keyboard_skin_classic">Классическое</string>
+    <string name="d644_keyboard_skin_summary">Внешний вид клавиш, панели подсказок и панелей. Original AdaptKey — классическое оформление; стиль Gboard использует более мягкие цвета, скруглённые клавиши и выделенную клавишу Enter.</string>
+    <string name="d644_keyboard_skin_classic">Original AdaptKey</string>
     <string name="d644_keyboard_skin_gboard">Стиль Gboard (как в системе)</string>
     <string name="d644_keyboard_skin_gboard_light">Стиль Gboard, светлый</string>
     <string name="d644_keyboard_skin_gboard_dark">Стиль Gboard, тёмный</string>

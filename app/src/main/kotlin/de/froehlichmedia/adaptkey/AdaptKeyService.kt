@@ -1274,6 +1274,9 @@ class AdaptKeyService : InputMethodService() {
             activeLanguage,
             explicit = activeLanguageExplicit && settings.layoutFollowsExplicitLanguageSwitch
         )
+        // D-515-followup: the apostrophe key's ENGLISH_ONLY mode follows the typing language too - the
+        // layout pin above can keep QWERTZ while English is being typed, and the key must still show.
+        keyboardView?.apostropheTypingEnglish = activeLanguage == Language.ENGLISH
         keyboardView?.letterHints = SettingsStore.loadLetterHints(this, activeLanguage)
         // D-434: also refresh settings' own abbreviations (§6 sentence-boundary detection) here -
         // toggleLanguage() never calls applySettings()/reloads settings wholesale on a plain G-01 swipe
@@ -1684,6 +1687,7 @@ class AdaptKeyService : InputMethodService() {
             view.letterHints = s.letterHints
             // Where the apostrophe key shows - the view resolves it per layout kind.
             view.apostropheKeyMode = s.apostropheKeyMode
+            view.apostropheTypingEnglish = activeLanguage == Language.ENGLISH
             // D-05 / D-06: optional key-press sound + haptics (both default off).
             view.soundEnabled = s.keySoundEnabled
             view.hapticsEnabled = s.keyHapticsEnabled

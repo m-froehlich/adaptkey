@@ -34,6 +34,19 @@ class ApostropheKeyModeTest {
     }
     
     @Test
+    fun `English only follows the typing language too - the D-400 layout pin keeps QWERTZ while English is typed`() {
+        // The device round's finding (1.4.36/672): a German-system device stays on the QWERTZ arrangement
+        // for every language, so the arrangement-only check hid the key everywhere. English typing must
+        // show it; other languages on the same pinned arrangement must not.
+        assertTrue(ApostropheKeyMode.ENGLISH_ONLY.showsKey(LayoutKind.LATIN_QWERTZ, typingEnglish = true))
+        assertTrue(ApostropheKeyMode.ENGLISH_ONLY.showsKey(LayoutKind.LATIN_AZERTY, typingEnglish = true))
+        assertFalse(ApostropheKeyMode.ENGLISH_ONLY.showsKey(LayoutKind.LATIN_QWERTZ, typingEnglish = false))
+        // The language bit never rescues Never.
+        assertFalse(ApostropheKeyMode.NEVER.showsKey(LayoutKind.LATIN_QWERTY, typingEnglish = true))
+        assertTrue(ApostropheKeyMode.ALL.showsKey(LayoutKind.LATIN_QWERTZ, typingEnglish = false))
+    }
+    
+    @Test
     fun `All shows the key and Never hides it on every Latin geometry with the key`() {
         for (kind in listOf(LayoutKind.LATIN_QWERTY, LayoutKind.LATIN_QWERTZ, LayoutKind.LATIN_AZERTY)) {
             assertTrue(ApostropheKeyMode.ALL.showsKey(kind), "$kind")
