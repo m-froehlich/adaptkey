@@ -558,6 +558,9 @@ class AdaptKeyService : InputMethodService() {
     // CountingInputConnection wrapper (see getCurrentInputConnection). mutations doubles as a write serial.
     private val editorIpc = EditorIpcCounter()
     private var countingIc: CountingInputConnection? = null
+    // Set once this connection's getSurroundingText answered null or without an offset: offset-needing
+    // reads then go straight to getExtractedText instead of paying two round-trips each time.
+    private var surroundingOffsetUnsupported = false
     // Marks for the per-word tallies logged with finalizeAndCommit's timing line.
     private var wordIpcReadsMark = 0L
     private var wordIpcFullExtractsMark = 0L
@@ -2100,6 +2103,7 @@ class AdaptKeyService : InputMethodService() {
         if (cached != null && cached.target === raw) {
             return cached
         }
+        surroundingOffsetUnsupported = false
         return CountingInputConnection(raw, editorIpc).also { countingIc = it }
     }
     
@@ -2119,16 +2123,20 @@ class AdaptKeyService : InputMethodService() {
      * One atomic editor read around the selection. On API 31+ a bounded `getSurroundingText(before,
      * after)` window; falls back to the whole-document `getExtractedText` (the only option below API 31)
      * when the editor answers null or cannot report the window's absolute offset (the framework's default
-     * implementation, used by editors that do not override it, reports -1).
+     * implementation, used by editors that do not override it, reports -1). Such an answer is remembered
+     * per connection ([surroundingOffsetUnsupported]) so later offset-needing reads cost one round-trip.
      *
      * @param needOffset false when the caller only slices around the selection and never uses absolute
      *   positions - then a window without a known offset is accepted too
      * @return the snapshot, or null when the editor provides no ground truth at all
      */
     private fun readEditorSnapshot(ic: InputConnection, before: Int, after: Int, needOffset: Boolean = true): EditorSnapshot? {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && !(needOffset && surroundingOffsetUnsupported)) {
             editorIpc.reads++
             val surrounding = ic.getSurroundingText(before, after, 0)
+            if (needOffset && (surrounding == null || surrounding.offset < 0)) {
+                surroundingOffsetUnsupported = true
+            }
             if (surrounding != null && (surrounding.offset >= 0 || !needOffset)) {
                 return EditorSnapshot(
                     text = surrounding.text,
@@ -2156,6 +2164,7 @@ class AdaptKeyService : InputMethodService() {
         // Positions from the previous field/connection mean nothing here.
         caretLedger.clear()
         reclaimPossibleCacheEcho = -1L
+        surroundingOffsetUnsupported = false
         // D-110 (temporary diagnostic): a fixed root cause was found and fixed in ShiftGrace for fields
         // that declare no caps flag at all, but it is not certain that is the *whole* story for the
         // originally-reported eBay Kleinanzeigen field - this logs exactly the EditorInfo fields
@@ -3589,6 +3598,7 @@ class AdaptKeyService : InputMethodService() {
         // Positions from the previous field/connection mean nothing here.
         caretLedger.clear()
         reclaimPossibleCacheEcho = -1L
+        surroundingOffsetUnsupported = false
         // D-317: never carry emoji-search capture mode over into the next field - leaving the field entirely
         // (e.g. the target app finishes, or focus moves via any path other than this keyboard's own cancel
         // button/Enter) must not strand the next field's keyboard with keystrokes still being captured
