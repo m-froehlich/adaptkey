@@ -44,6 +44,7 @@ import androidx.preference.PreferenceGroup
 import androidx.preference.PreferenceManager
 import androidx.preference.PreferenceScreen
 import androidx.preference.SwitchPreferenceCompat
+import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.color.MaterialColors
 import de.froehlichmedia.adaptkey.R
 import de.froehlichmedia.adaptkey.keyboard.ExtraRowView
@@ -121,6 +122,8 @@ class SettingsActivity : SettingsScreenActivity(), PreferenceFragmentCompat.OnPr
         super.onNewIntent(intent)
         setIntent(intent)
         if (SettingsScreens.byId(intent.getStringExtra(EXTRA_SCREEN)) != null) {
+            // Restores the root entries while the root is still the shown page.
+            searchItem?.collapseActionView()
             supportFragmentManager.popBackStack(null, FragmentManager.POP_BACK_STACK_INCLUSIVE)
             openDeepLink(intent)
         }
@@ -153,6 +156,10 @@ class SettingsActivity : SettingsScreenActivity(), PreferenceFragmentCompat.OnPr
         title = getString(screen?.titleRes ?: R.string.settings_title)
         supportActionBar?.setDisplayHomeAsUpEnabled(screen != null)
         searchItem?.isVisible = screen == null
+        // The root never comes back showing results of a search that is no longer open.
+        if (screen == null && searchItem?.isActionViewExpanded != true) {
+            rootFragment()?.showRootEntries()
+        }
     }
     
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
@@ -168,7 +175,13 @@ class SettingsActivity : SettingsScreenActivity(), PreferenceFragmentCompat.OnPr
             }
             
             override fun onQueryTextSubmit(query: String): Boolean {
-                searchView.clearFocus()
+                // Enter opens the top result.
+                val top = searchIndex?.search(query, 1)?.firstOrNull()
+                if (top != null) {
+                    openSearchResult(top)
+                } else {
+                    searchView.clearFocus()
+                }
                 return true
             }
         })
@@ -563,21 +576,28 @@ class SettingsActivity : SettingsScreenActivity(), PreferenceFragmentCompat.OnPr
                 val row = list.findViewHolderForAdapterPosition(position)?.itemView
                 when {
                     position < 0 -> Unit
-                    row != null -> flash(row, key)
+                    row != null -> flash(list, row, position, key)
                     attempt < HIGHLIGHT_ATTEMPTS -> highlightPreference(key, attempt + 1)
                 }
             }, HIGHLIGHT_RETRY_MS)
         }
         
-        /** Two short pulses of the theme's primary colour over [row]. */
-        private fun flash(row: View, key: String) {
+        /** Two short pulses of the theme's primary colour over [row], stopped once the row shows another position. */
+        private fun flash(list: RecyclerView, row: View, position: Int, key: String) {
             lastHighlightedKey = key
             val overlay = ColorDrawable(MaterialColors.getColor(row, androidx.appcompat.R.attr.colorPrimary))
             overlay.alpha = 0
             row.foreground = overlay
             ValueAnimator.ofInt(0, HIGHLIGHT_ALPHA, 0, HIGHLIGHT_ALPHA, 0).apply {
                 duration = HIGHLIGHT_DURATION_MS
-                addUpdateListener { overlay.alpha = it.animatedValue as Int }
+                addUpdateListener {
+                    // Scrolled away or recycled for another preference.
+                    if (list.getChildAdapterPosition(row) != position) {
+                        it.cancel()
+                    } else {
+                        overlay.alpha = it.animatedValue as Int
+                    }
+                }
                 doOnEnd {
                     if (row.foreground === overlay) {
                         row.foreground = null

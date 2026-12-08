@@ -24,6 +24,7 @@ import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
+import org.robolectric.android.controller.ActivityController
 import org.robolectric.annotation.Config
 import java.time.Duration
 
@@ -32,6 +33,7 @@ import java.time.Duration
 @Config(sdk = [34])
 class SettingsSearchRoboTest {
 
+    private lateinit var controller: ActivityController<SettingsActivity>
     private lateinit var activity: SettingsActivity
 
     @Before
@@ -39,7 +41,12 @@ class SettingsSearchRoboTest {
         // No calibration offer dialog over the root page.
         PreferenceManager.getDefaultSharedPreferences(RuntimeEnvironment.getApplication()).edit()
             .putBoolean(SettingsStore.KEY_CALIBRATION_OFFERED, true).commit()
-        activity = Robolectric.buildActivity(SettingsActivity::class.java).setup().get()
+        controller = Robolectric.buildActivity(SettingsActivity::class.java).setup()
+        activity = controller.get()
+        awaitIndex()
+    }
+
+    private fun awaitIndex() {
         val deadline = System.currentTimeMillis() + 10_000
         while (activity.searchIndex == null && System.currentTimeMillis() < deadline) {
             Thread.sleep(10)
@@ -129,6 +136,51 @@ class SettingsSearchRoboTest {
         assertFalse(searchItem().isActionViewExpanded)
         assertFalse(activity.isFinishing)
         assertEquals(rootTitles, titles(shownFragment()))
+    }
+
+    @Test
+    fun `the last row of a long screen is scrolled to and highlighted`() {
+        val item = activity.searchIndex!!.items.first { it.preferenceKey == SettingsStore.KEY_BOTTOM_INSET_MODE }
+        activity.openSearchResult(item)
+        val sub = shownFragment()
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(2))
+        assertEquals(SettingsStore.KEY_BOTTOM_INSET_MODE, sub.lastHighlightedKey)
+    }
+
+    @Test
+    fun `enter opens the top result`() {
+        search("vibration").setQuery("vibration", true)
+        val sub = shownFragment()
+        assertFalse(sub.isRoot)
+        assertNotNull(sub.findPreference<Preference>("d06_key_haptics"))
+        assertFalse(searchItem().isActionViewExpanded)
+    }
+
+    @Test
+    fun `an open query survives recreation`() {
+        search("swipe")
+        val expected = titles(shownFragment())
+        assertTrue(expected.isNotEmpty())
+        controller.recreate()
+        activity = controller.get()
+        awaitIndex()
+        assertTrue(searchItem().isActionViewExpanded)
+        assertEquals("swipe", (searchItem().actionView as SearchView).query.toString())
+        assertEquals(expected, titles(shownFragment()))
+    }
+
+    @Test
+    fun `a deep link arriving during a search closes it and back restores the root entries`() {
+        search("vibr")
+        controller.newIntent(SettingsActivity.intentFor(activity, SettingsScreens.LAYOUT, SettingsStore.KEY_BOTTOM_INSET_MODE))
+        assertFalse(shownFragment().isRoot)
+        assertFalse(searchItem().isActionViewExpanded)
+
+        activity.onBackPressedDispatcher.onBackPressed()
+        val root = shownFragment()
+        assertTrue(root.isRoot)
+        assertEquals(SettingsScreens.all.map { activity.getString(it.titleRes) }, titles(root))
+        assertFalse(searchItem().isActionViewExpanded)
     }
 
     @Test
