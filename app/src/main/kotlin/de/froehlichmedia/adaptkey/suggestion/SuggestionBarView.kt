@@ -238,7 +238,9 @@ class SuggestionBarView @JvmOverloads constructor(
         // (loading ticker, feature-tip pill) are built fresh, as before.
         for ((index, item) in items.withIndex()) {
             val existing = container.getChildAt(index)
-            if (existing is ReusableChip && isReusableKind(item)) {
+            // While a finger is down, a chip showing a different item is replaced, not relabelled: removing
+            // it cancels its touch, so the release can never commit a word the user did not see.
+            if (existing is ReusableChip && isReusableKind(item) && (!touchActive || existing.tag == item)) {
                 bindChip(existing, item)
                 continue
             }
@@ -417,6 +419,22 @@ class SuggestionBarView @JvmOverloads constructor(
             layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.MATCH_PARENT)
             isClickable = true
             setOnClickListener { onItemClick?.onItemClick(item) }
+        }
+    }
+    
+    // True from ACTION_DOWN until the gesture ends; see setItems.
+    private var touchActive = false
+    
+    override fun dispatchTouchEvent(ev: MotionEvent): Boolean {
+        if (ev.actionMasked == MotionEvent.ACTION_DOWN) {
+            touchActive = true
+        }
+        try {
+            return super.dispatchTouchEvent(ev)
+        } finally {
+            if (ev.actionMasked == MotionEvent.ACTION_UP || ev.actionMasked == MotionEvent.ACTION_CANCEL) {
+                touchActive = false
+            }
         }
     }
     
@@ -886,6 +904,7 @@ class SuggestionBarView @JvmOverloads constructor(
         super.onDetachedFromWindow()
         // §56: an in-flight animation must not keep posting invalidate() against a detached view.
         flyAnimator?.cancel()
+        touchActive = false
     }
     
     companion object {

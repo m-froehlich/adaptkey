@@ -3,6 +3,12 @@
 
 package de.froehlichmedia.adaptkey.suggestion
 
+import android.app.Activity
+import android.graphics.Rect
+import android.os.Looper
+import android.os.SystemClock
+import android.view.MotionEvent
+import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import de.froehlichmedia.adaptkey.suggestion.SuggestionController.DisplayItem
@@ -11,8 +17,10 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertSame
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 
 /** Pins [SuggestionBarView.setItems]' in-place chip reuse: same rendering, no new views per update. */
@@ -82,5 +90,59 @@ class SuggestionBarChipReuseRoboTest {
         assertEquals(listOf("tip", "b"), chips(bar).map { it.text.toString() })
         bar.setItems(emptyList())
         assertEquals(0, chips(bar).size)
+    }
+    
+    // Attached to a window so the posted click actually runs.
+    private fun layOut(bar: SuggestionBarView) {
+        if (!bar.isAttachedToWindow) {
+            Robolectric.buildActivity(Activity::class.java).setup().get().setContentView(bar, ViewGroup.LayoutParams(1080, ViewGroup.LayoutParams.WRAP_CONTENT))
+            shadowOf(Looper.getMainLooper()).idle()
+        }
+        bar.measure(
+            View.MeasureSpec.makeMeasureSpec(1080, View.MeasureSpec.EXACTLY),
+            View.MeasureSpec.makeMeasureSpec(150, View.MeasureSpec.EXACTLY)
+        )
+        bar.layout(0, 0, bar.measuredWidth, bar.measuredHeight)
+    }
+    
+    private fun touch(bar: SuggestionBarView, action: Int, x: Float, y: Float, downTime: Long) {
+        val event = MotionEvent.obtain(downTime, SystemClock.uptimeMillis(), action, x, y, 0)
+        bar.dispatchTouchEvent(event)
+        event.recycle()
+    }
+    
+    private fun tapAcrossUpdate(update: List<DisplayItem>?): List<DisplayItem> {
+        val bar = newBar()
+        val clicked = ArrayList<DisplayItem>()
+        bar.onItemClick = SuggestionBarView.OnItemClickListener { clicked.add(it) }
+        bar.setItems(listOf(item("hallo"), item("halle")))
+        layOut(bar)
+        val chip = chips(bar)[0]
+        val rect = Rect(0, 0, chip.width, chip.height)
+        bar.offsetDescendantRectToMyCoords(chip, rect)
+        val downTime = SystemClock.uptimeMillis()
+        touch(bar, MotionEvent.ACTION_DOWN, rect.exactCenterX(), rect.exactCenterY(), downTime)
+        if (update != null) {
+            bar.setItems(update)
+            layOut(bar)
+        }
+        touch(bar, MotionEvent.ACTION_UP, rect.exactCenterX(), rect.exactCenterY(), downTime)
+        shadowOf(Looper.getMainLooper()).idle()
+        return clicked
+    }
+    
+    @Test
+    fun `a tap on a chip reports its item`() {
+        assertEquals(listOf(item("hallo")), tapAcrossUpdate(null))
+    }
+    
+    @Test
+    fun `a tap spanning an update that keeps the chip's item still reports it`() {
+        assertEquals(listOf(item("hallo")), tapAcrossUpdate(listOf(item("hallo"), item("Halle"))))
+    }
+    
+    @Test
+    fun `a tap spanning an update never reports the word that replaced the one under the finger`() {
+        assertEquals(emptyList<DisplayItem>(), tapAcrossUpdate(listOf(item("hello"), item("halle"))))
     }
 }

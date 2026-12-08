@@ -10,6 +10,7 @@ import android.util.AttributeSet
 import android.util.Log
 import android.util.TypedValue
 import android.view.Gravity
+import android.view.MotionEvent
 import android.view.View
 import android.widget.FrameLayout
 import android.widget.GridLayout
@@ -86,6 +87,27 @@ class EmojiPanelView @JvmOverloads constructor(
     
     // Detached cells kept for reuse when a grid shrinks (the recent tab), so refills create no new views.
     private val spareCells = ArrayList<TextView>()
+    
+    // True from ACTION_DOWN until the gesture ends; see fillGrid.
+    private var touchActive = false
+    
+    override fun dispatchTouchEvent(ev: MotionEvent): Boolean {
+        if (ev.actionMasked == MotionEvent.ACTION_DOWN) {
+            touchActive = true
+        }
+        try {
+            return super.dispatchTouchEvent(ev)
+        } finally {
+            if (ev.actionMasked == MotionEvent.ACTION_UP || ev.actionMasked == MotionEvent.ACTION_CANCEL) {
+                touchActive = false
+            }
+        }
+    }
+    
+    override fun onDetachedFromWindow() {
+        super.onDetachedFromWindow()
+        touchActive = false
+    }
     
     private val cellClickListener = View.OnClickListener { cell ->
         (cell.tag as? String)?.let { onEmojiSelectedListener?.onEmojiSelected(it) }
@@ -198,7 +220,19 @@ class EmojiPanelView @JvmOverloads constructor(
         for ((index, item) in emoji.withIndex()) {
             if (index < grid.childCount) {
                 val cell = grid.getChildAt(index) as TextView
-                if (cell.tag != item) {
+                if (cell.tag == item) {
+                    continue
+                }
+                if (touchActive) {
+                    // A finger may be on this cell: swap in another cell instead of relabelling it, so the
+                    // removal cancels that touch (as the old full rebuild did) and no other emoji is sent.
+                    grid.removeViewAt(index)
+                    val fresh = spareCells.removeLastOrNull() ?: emojiCell()
+                    spareCells.add(cell)
+                    fresh.text = item
+                    fresh.tag = item
+                    grid.addView(fresh, index)
+                } else {
                     cell.text = item
                     cell.tag = item
                 }
