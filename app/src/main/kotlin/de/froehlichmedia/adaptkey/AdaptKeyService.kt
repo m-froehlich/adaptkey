@@ -72,6 +72,7 @@ import de.froehlichmedia.adaptkey.dictionary.BlacklistCategory
 import de.froehlichmedia.adaptkey.dictionary.BlacklistOrigin
 import de.froehlichmedia.adaptkey.dictionary.CorrectionConfidence
 import de.froehlichmedia.adaptkey.dictionary.DictionaryLoader
+import de.froehlichmedia.adaptkey.dictionary.DictionaryWriter
 import de.froehlichmedia.adaptkey.dictionary.DictionaryStore
 import de.froehlichmedia.adaptkey.dictionary.DictionarySuggestionProvider
 import de.froehlichmedia.adaptkey.dictionary.InMemoryDictionaryStore
@@ -875,6 +876,12 @@ class AdaptKeyService : InputMethodService() {
     // reusing expensiveSuggestionExecutor itself) so the two searches can run concurrently with each other
     // under WAL (D-212) instead of queueing behind one another on a shared thread.
     private val composingPreviewExecutor = Executors.newSingleThreadExecutor()
+    
+    // Learning writes (learn/learnContext/unlearn/reinforcement) run here, in commit order, one
+    // transaction each - see DictionaryWriter for the ordering and read-after-write rules.
+    private val dictionaryWriter = DictionaryWriter(Executors.newSingleThreadExecutor()) { e ->
+        Log.w("AdaptKeyLearn", "dictionary write failed", e)
+    }
     
     // D-213: composingPreviewRunnable's own InputConnection-touching work (isEditingMidWord, updateComposing)
     // stays on the main thread - Android's InputConnection contract expects the IME's own main thread, not
@@ -1822,6 +1829,7 @@ class AdaptKeyService : InputMethodService() {
      * again via A-11's own backspace unlearn, silently left it permanently blacklisted.
      */
     private fun forgetSelfTaughtWord(word: String) {
+        dictionaryWriter.awaitIdle()
         dictionaryStore.forget(word)
         dictionaryStore.markPendingBlacklist(word, System.currentTimeMillis())
     }
@@ -1837,6 +1845,7 @@ class AdaptKeyService : InputMethodService() {
         if (word.isBlank() || !this::dictionaryStore.isInitialized) {
             return
         }
+        dictionaryWriter.awaitIdle()
         dictionaryStore.forget(word)
         showNextWordPredictions()
     }
@@ -1926,6 +1935,7 @@ class AdaptKeyService : InputMethodService() {
         val request = result.request ?: return
         when (result.outcome) {
             BlacklistConfirmationOutcome.CONFIRMED -> {
+                dictionaryWriter.awaitIdle()
                 dictionaryStore.blacklist(request.word, BlacklistCategory.USER, request.origin, System.currentTimeMillis())
                 if (request.clearsPendingMark) {
                     dictionaryStore.clearPendingBlacklist(request.word)
@@ -2042,6 +2052,7 @@ class AdaptKeyService : InputMethodService() {
                 // the request's recorded context, the same exactness A-07's own LearnRecord-driven
                 // unlearn works with - then make the surface permanently unpromotable, scoped to its
                 // exact spelling.
+                dictionaryWriter.awaitIdle()
                 dictionaryStore.unlearn(request.word, request.previousWord, request.previousPreviousWord)
                 PendingLearnStore.clear(this, request.word)
                 dictionaryStore.blacklistCasing(request.word, BlacklistOrigin.CAPS_REJECT, System.currentTimeMillis())
@@ -3534,6 +3545,8 @@ class AdaptKeyService : InputMethodService() {
         clipboardManager?.removePrimaryClipChangedListener(clipboardPrimaryClipListener)
         persistOffsetModel()
         tier3Executor.shutdownNow()
+        // Queued learns still complete; only new submissions run inline from here on.
+        dictionaryWriter.shutdown()
         expensiveSuggestionExecutor.shutdownNow()
         composingPreviewExecutor.shutdownNow()
         contactsExecutor.shutdownNow()
@@ -6682,6 +6695,7 @@ class AdaptKeyService : InputMethodService() {
         // nonetheless accumulated pending/learned progress (e.g. through a habitual, identically-repeated
         // typo) has that progress un-learned, exactly like A-11's own reach-back mechanism.
         val previousRecord = recentLearnRecords.lastOrNull { it.word == previousWordText }
+        dictionaryWriter.awaitWritesTouching(previousWordText)
         val unlearntWord = if (previousRecord != null && !dictionaryStore.isKnownWord(previousWordText.lowercase())) {
             unlearnWord(previousRecord)
             recentLearnRecords.remove(previousRecord)
@@ -8663,6 +8677,22 @@ class AdaptKeyService : InputMethodService() {
             word.any { it.isLetter() }
     }
     
+    /**
+     * Queues [write] against the store active right now (captured here, on the main thread).
+     *
+     * @param word the word whose rows [write] changes, so dependent decisions can wait for it
+     */
+    private fun queueDictionaryWrite(word: String, write: (DictionaryStore) -> Unit) {
+        val store = dictionaryStore
+        if (!store.isThreadSafe) {
+            // The in-memory bootstrap store: written on the main thread, as its readers are.
+            dictionaryWriter.awaitIdle()
+            write(store)
+            return
+        }
+        dictionaryWriter.submit(listOf(word)) { store.inWriteTransaction { write(store) } }
+    }
+    
     private fun learnWord(word: String?): LearnRecord {
         // Adaptive learning: only learn pure word-character tokens of at least MIN_LEARN_LENGTH (D-247;
         // D-544 widened the character set from letters-only to letters + the apostrophe key's own
@@ -8672,6 +8702,10 @@ class AdaptKeyService : InputMethodService() {
         if (word.isNullOrEmpty() || !isLearnableWord(word)) {
             return LearnRecord(word ?: "", previousWord, previousPreviousWord, LearnOutcome.SKIPPED)
         }
+        // The decision below reads rows earlier commits' queued writes change (learned casing, compound
+        // fragments), so it waits for them; at typing speed they finished long ago. This commit's own
+        // write is queued below and never waited for here.
+        dictionaryWriter.awaitIdle()
         // D-37: an already-*learned* word is reinforced immediately; a genuinely new word is only counted
         // up and promoted once it has been committed learnThresholdFor(word) times (D-202: higher for a
         // suspected unsplit compound), so a one-off typo is not eagerly learned as a real word.
@@ -8708,7 +8742,7 @@ class AdaptKeyService : InputMethodService() {
             // records only the bigram/trigram, not the unigram, so the Learned Words editor stays clean; a
             // blacklisted word's context is never recorded, mirroring learn()'s own caller-side guard.
             if (!dictionaryStore.isBlacklisted(word)) {
-                dictionaryStore.learnContext(word, context, contextContext)
+                queueDictionaryWrite(word) { it.learnContext(word, context, contextContext) }
             }
             LearnOutcome.SKIPPED
         } else if (bundledCasing == null && knownInOtherLanguage(word) && shieldedByOtherLanguageCasing(word)) {
@@ -8745,7 +8779,7 @@ class AdaptKeyService : InputMethodService() {
             // and German orthography agrees with the new learnings - a substantivised anglicism ("der
             // Download", "das Meeting") is capitalised. One retype of the pair after the update seeds the
             // entry: the casing of past typings was never stored anywhere (bigrams carry fold keys only).
-            dictionaryStore.learnContext(word, context, contextContext)
+            queueDictionaryWrite(word) { it.learnContext(word, context, contextContext) }
             LearnOutcome.SKIPPED
         } else if (dictionaryStore.isCasingBlacklisted(word)) {
             // D-606: this exact surface was rejected via the "Groß gelernt: X" chip's drag-down - the
@@ -8764,7 +8798,7 @@ class AdaptKeyService : InputMethodService() {
             // all), or an already-established differently-cased override of a bundled one - reinforce it
             // directly; learn() itself keeps that entry's own already-established casing fixed regardless
             // of this exact call's casing (see its own KDoc).
-            dictionaryStore.learn(word, context, contextContext, categoryHint = categoryHint)
+            queueDictionaryWrite(word) { it.learn(word, context, contextContext, categoryHint = categoryHint) }
             LearnOutcome.LEARNED
         } else if (isPendingBlacklistRecurrence(word)) {
             // D-177 / D-488: this exact word was provisionally forgotten (G-04 drag-to-trash, or the
@@ -8819,7 +8853,9 @@ class AdaptKeyService : InputMethodService() {
     ): LearnOutcome {
         val pendingCount = PendingLearnStore.increment(this, word)
         if (pendingCount >= learnThresholdFor(word)) {
-            dictionaryStore.learn(word, context, contextContext, seedFrequency = pendingCount.toLong(), categoryHint = categoryHint)
+            queueDictionaryWrite(word) {
+                it.learn(word, context, contextContext, seedFrequency = pendingCount.toLong(), categoryHint = categoryHint)
+            }
             PendingLearnStore.clear(this, word)
             // D-606: a promotion whose surface is the §6-shaped capitalization of a bundled word the
             // dictionary knows only as a NON-noun is exactly the "Groß gelernt" class whose wrongly
@@ -8882,6 +8918,8 @@ class AdaptKeyService : InputMethodService() {
         if (!differsOnlyInFirstChar(word, bundledCasing)) {
             return false
         }
+        // Read after the promotion's own queued learn, as before the writes moved off the main thread.
+        dictionaryWriter.awaitWritesTouching(word)
         val tags = dictionaryStore.partsOfSpeech(word)
         if (tags.isEmpty()) {
             return false
@@ -8922,7 +8960,8 @@ class AdaptKeyService : InputMethodService() {
         val store = dictionaryStore
         tier3Executor.execute {
             val result = runCatching { provider.predictFamily(Tier3FamilyRequest(word)) }.getOrNull() ?: return@execute
-            Tier3FamilyApplier.apply(store, result)
+            // On the writer, so it lands after the learn that triggered it.
+            dictionaryWriter.submit(listOf(word)) { store.inWriteTransaction { Tier3FamilyApplier.apply(store, result) } }
         }
     }
     
@@ -8999,6 +9038,7 @@ class AdaptKeyService : InputMethodService() {
      * @return the outcome, for the caller's own promotion-chip/undo-arming decision
      */
     private fun learnHyphenCompound(compound: String): LearnRecord {
+        dictionaryWriter.awaitWritesTouching(compound)
         if (dictionaryStore.isBlacklisted(compound)) {
             return LearnRecord(compound, null, null, LearnOutcome.SKIPPED)
         }
@@ -9009,13 +9049,13 @@ class AdaptKeyService : InputMethodService() {
             armBlacklistConfirmDuringCommit(compound)
         }
         val outcome = if (dictionaryStore.learnedCasingOf(compound) != null) {
-            dictionaryStore.learn(compound, null, null)
+            queueDictionaryWrite(compound) { it.learn(compound, null, null) }
             LearnOutcome.LEARNED
         } else {
             val pendingCount = PendingLearnStore.increment(this, compound)
             if (pendingCount >= HYPHEN_COMPOUND_LEARN_THRESHOLD) {
                 // D-388: see learnWord()'s own identical reasoning.
-                dictionaryStore.learn(compound, null, null, seedFrequency = pendingCount.toLong())
+                queueDictionaryWrite(compound) { it.learn(compound, null, null, seedFrequency = pendingCount.toLong()) }
                 PendingLearnStore.clear(this, compound)
                 LearnOutcome.PROMOTED
             } else {
@@ -9058,7 +9098,7 @@ class AdaptKeyService : InputMethodService() {
             // D-606: PROMOTED_CAPS_CONFIRM reverses identically - the entry behind it was written the
             // same way; only the chip over it differed.
             LearnOutcome.LEARNED, LearnOutcome.PROMOTED, LearnOutcome.PROMOTED_CAPS_CONFIRM ->
-                dictionaryStore.unlearn(record.word, record.previousWord, record.previousPreviousWord)
+                queueDictionaryWrite(record.word) { it.unlearn(record.word, record.previousWord, record.previousPreviousWord) }
             LearnOutcome.PENDING -> PendingLearnStore.decrement(this, record.word)
         }
     }
@@ -9132,6 +9172,7 @@ class AdaptKeyService : InputMethodService() {
      *         the pop assumes the record `rememberForBackspaceUnlearn` just added actually exists.
      */
     private fun learnWordStrong(word: String?): Boolean {
+        word?.let { dictionaryWriter.awaitWritesTouching(it) }
         if (word.isNullOrEmpty() || !isLearnableWord(word) ||
             dictionaryStore.isBlacklisted(word) || dictionaryStore.isCasingBlacklisted(word)
         ) {
@@ -9158,7 +9199,7 @@ class AdaptKeyService : InputMethodService() {
         val contextContext = previousPreviousWord
         // D-404: see learnWord()'s own identical categoryHint reasoning.
         val categoryHint = if (word.first().isUpperCase() && !tokenSentenceStart) PartOfSpeech.NOUN else null
-        dictionaryStore.learn(word, context, contextContext, categoryHint = categoryHint)
+        queueDictionaryWrite(word) { it.learn(word, context, contextContext, categoryHint = categoryHint) }
         PendingLearnStore.clear(this, word)
         dispatchFamilyLearning(word, LearnOutcome.LEARNED)
         previousPreviousWord = previousWord
@@ -9197,7 +9238,7 @@ class AdaptKeyService : InputMethodService() {
             knownInOtherLanguage(signal)
         }
         if (knownElsewhere) return
-        dictionaryStore.learn(signal, contextWord)
+        queueDictionaryWrite(signal) { it.learn(signal, contextWord) }
     }
     
     private fun onSuggestionClicked(item: SuggestionController.DisplayItem) {
