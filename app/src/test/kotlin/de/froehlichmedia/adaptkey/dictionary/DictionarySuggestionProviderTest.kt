@@ -984,6 +984,13 @@ class DictionarySuggestionProviderTest {
     }
     
     @Test
+    fun `a cancelled bestCorrectionFor scan stops and finds nothing`() {
+        store.putWord(WordEntry("kleinen", 200L))
+        assertNull(provider.bestCorrectionFor("kleiben", null) { true })
+        assertEquals("kleinen", provider.bestCorrectionFor("kleiben", null) { false }?.word)
+    }
+    
+    @Test
     fun `D-116 an unlisted compound is reconstructed from a known noun first part and a correctable rest`() {
         // Reproduces the reported case: "Beitragsjahren" itself is too rare for the dictionary, but its
         // first part ("Beitrag") is known and its typo'd rest ("jahreb") is a cost-1 slip (b/n are adjacent

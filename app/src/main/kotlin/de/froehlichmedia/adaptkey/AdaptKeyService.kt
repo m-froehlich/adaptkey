@@ -882,6 +882,9 @@ class AdaptKeyService : InputMethodService() {
     // their generation is still current.
     private val suggestExecutor = Executors.newSingleThreadExecutor()
     private val hotSuggestionGate = GenerationGate()
+    // The composing text whose hot pass is dispatched but not yet rendered: while it equals composing, the
+    // bar still shows chips built for an earlier text (see onSuggestionClicked).
+    private var hotPassPendingInput: String? = null
     // The token's pipeline as of the latest hot dispatch, reused by the deferred pass for the same input.
     private var lastPipelineSnapshot: PipelineSnapshot? = null
     private var lastPipelineInput: String? = null
@@ -6038,12 +6041,13 @@ class AdaptKeyService : InputMethodService() {
         // The decision reads below must see earlier commits' queued learning writes, as when those ran
         // synchronously; at typing speed they have long finished.
         dictionaryWriter.awaitIdle()
-        // The background plan for exactly this key, if it read the same store generation; otherwise (or
-        // past a short wait for one still running) every step below runs synchronously as before.
+        // The background plan for exactly this key, if it read the same store generation (waited for when
+        // it is already running, never when it is still queued); otherwise every step below runs
+        // synchronously as before.
         val commitSnapshot = pipelineSnapshot(dictChoice)
         val planWaitStartedAt = SystemClock.uptimeMillis()
         val taken = commitPlanSlot.take(commitSnapshot.planKey(typed, revertConfirmed), COMMIT_PLAN_MAX_WAIT_MS) {
-            it.generation == commitSnapshot.storeGeneration()
+            isPlanUsable(it, commitSnapshot)
         }
         val plan = taken.value
         commitPlanSlot.clear()
@@ -7533,6 +7537,8 @@ class AdaptKeyService : InputMethodService() {
         if (precomputedHot == null) {
             hotSuggestionGate.advance()
         }
+        // Set again below if this call dispatches a new hot pass.
+        hotPassPendingInput = null
         // D-401-followup: the cursor/selection-control gesture's own explicit request - no suggestion
         // computation at all (dictionary lookups, chip refresh) while it is active, not merely a hidden
         // bar - this is the single choke point every trigger (reclaim, the deferred/expensive background
@@ -7892,6 +7898,7 @@ class AdaptKeyService : InputMethodService() {
         val snapshot = pipelineSnapshot(choice)
         lastPipelineSnapshot = snapshot
         lastPipelineInput = input
+        hotPassPendingInput = input
         // Background reads see every learning write queued before this key, as the synchronous search did.
         val barrier = dictionaryWriter.barrier()
         requestCommitPlan(input, snapshot, barrier)
@@ -7958,7 +7965,8 @@ class AdaptKeyService : InputMethodService() {
             return
         }
         val key = snapshot.planKey(input, revertConfirmed = false)
-        if (commitPlanSlot.holds(key)) {
+        // A finished plan a commit would reject (a store write landed since, or it is too old) is redone.
+        if (commitPlanSlot.holds(key) { isPlanUsable(it, snapshot) }) {
             return
         }
         val task = commitPlanSlot.request(key) { isCancelled ->
@@ -7966,6 +7974,15 @@ class AdaptKeyService : InputMethodService() {
             CommitPlanner.plan(snapshot, input, SystemClock::uptimeMillis, isCancelled)
         }
         commitPlanExecutor.execute(task)
+    }
+    
+    /**
+     * @return whether [plan] still decides exactly as the synchronous chain would now: it read the store
+     *         generation [snapshot] sees and is recent enough for the learned-word recency boosts
+     */
+    private fun isPlanUsable(plan: CommitPlan, snapshot: PipelineSnapshot): Boolean {
+        return plan.generation == snapshot.storeGeneration() &&
+            SystemClock.uptimeMillis() - plan.computedAt <= COMMIT_PLAN_MAX_AGE_MS
     }
     
     /** Waits for [future] on a background thread; its outcome is irrelevant, only its completion. */
@@ -7996,8 +8013,12 @@ class AdaptKeyService : InputMethodService() {
      */
     private fun dispatchExpensiveSuggestionSearch(input: String, previous: String?, previousPrevious: String?) {
         val seq = expensiveSuggestionSeq.get()
+        // Reused only while the live pipeline is still the one it captured (no installStores, language or
+        // A-03 routing change since the hot dispatch).
         val snapshot = lastPipelineSnapshot?.takeIf {
-            lastPipelineInput == input && it.previousWord == previous && it.previousPreviousWord == previousPrevious
+            lastPipelineInput == input && it.previousWord == previous && it.previousPreviousWord == previousPrevious &&
+                it.provider === provider && it.store === dictionaryStore && it.tokenRepair === tokenRepair &&
+                it.providers === providers && it.stores === stores && it.activeLanguage == activeLanguage
         } ?: pipelineSnapshot(selectActiveDictionary("$tokenContextBefore$input"))
         val barrier = dictionaryWriter.barrier()
         // Usually already held from the hot pass; covers a token no hot pass ran for.
@@ -8011,7 +8032,12 @@ class AdaptKeyService : InputMethodService() {
             val expanded = provider.suggestionsFor(input, previous, previousPrevious, includeExpensiveFallbacks = true) {
                 seq != expensiveSuggestionSeq.get()
             }
-            val ambiguousCasing = ambiguousCasingChips(input, expanded, snapshot.store)
+            // The bootstrap store is not thread-safe: its chips are built on the main thread, as before.
+            val ambiguousCasing = if (snapshot.store.isThreadSafe) {
+                ambiguousCasingChips(input, expanded, snapshot.store)
+            } else {
+                null
+            }
             val pendingCandidate = pendingCorrectionCandidate(input, previous, snapshot)
             // D-452-followup: computed here, on this same background executor, rather than left for
             // refreshSuggestions()'s own extras block to call synchronously on the main thread (twice, per
@@ -9187,8 +9213,17 @@ class AdaptKeyService : InputMethodService() {
         val store = dictionaryStore
         tier3Executor.execute {
             val result = runCatching { provider.predictFamily(Tier3FamilyRequest(word)) }.getOrNull() ?: return@execute
-            // On the writer, so it lands after the learn that triggered it.
-            dictionaryWriter.submit(listOf(word)) { store.inWriteTransaction { Tier3FamilyApplier.apply(store, result) } }
+            if (!store.isThreadSafe) {
+                // The bootstrap store: applied right here, exactly as before the writer existed.
+                Tier3FamilyApplier.apply(store, result)
+                return@execute
+            }
+            // On the writer, so it lands after the learn that triggered it - as a background write: the
+            // main thread never waited for a family apply, so commits do not wait for it now either. Keyed
+            // by every form it writes, so a decision about one of them still waits for it.
+            dictionaryWriter.submit(listOf(word) + result.family, background = true) {
+                store.inWriteTransaction { Tier3FamilyApplier.apply(store, result) }
+            }
         }
     }
     
@@ -9470,6 +9505,15 @@ class AdaptKeyService : InputMethodService() {
     
     private fun onSuggestionClicked(item: SuggestionController.DisplayItem) {
         val ic = currentInputConnection ?: return
+        // The bar has not caught up with the composing text yet (its hot pass is still running), so a word
+        // chip on it belongs to an earlier text - e.g. a next-word prediction after the next word's first
+        // letter. The synchronous pipeline never showed such a chip; ignore the tap rather than replace the
+        // typed text with it. The current chips land within milliseconds.
+        if (hotPassPendingInput != null && hotPassPendingInput == composing.toString() &&
+            item.kind in STALE_BAR_WORD_KINDS
+        ) {
+            return
+        }
         clearUndo()
         pendingMergeChar = null
         // D-617: a chip tap never flows through finalizeAndCommit, so an open hyphen-compound chain
@@ -10530,10 +10574,22 @@ class AdaptKeyService : InputMethodService() {
         // enough that the bar/preview still fills at any natural pause. A starting value, easy to retune.
         private const val EXPENSIVE_SUGGESTION_DELAY_MS = 200L
         
-        // How long a commit waits for its still-running background plan before deciding synchronously.
-        // The plan started at the token's last key, so its remaining time is shorter than a fresh
-        // synchronous run; past this bound the synchronous chain is no worse than before the plan existed.
-        private const val COMMIT_PLAN_MAX_WAIT_MS = 30L
+        // How long a commit waits for its background plan once that plan is running (a plan still queued
+        // is never waited for, see LatestTaskSlot.take). A running plan does the same work the synchronous
+        // chain would, and has already done part of it, so finishing it is always the cheaper option; this
+        // bound only guards against a plan that hangs, and is not expected to be reached.
+        private const val COMMIT_PLAN_MAX_WAIT_MS = 1_000L
+        
+        // A plan older than this is redone/ignored: the learned-word boosts read the wall clock.
+        private const val COMMIT_PLAN_MAX_AGE_MS = 60_000L
+        
+        // Chips that act on the composing text, ignored while the bar is behind it (see onSuggestionClicked).
+        private val STALE_BAR_WORD_KINDS = setOf(
+            SuggestionController.Kind.NORMAL,
+            SuggestionController.Kind.VERBATIM,
+            SuggestionController.Kind.COMPOUND,
+            SuggestionController.Kind.AMBIGUOUS_CASE
+        )
         
         // D-401-followup: the text-window size lineBoundsFor()/adjacentLineStart() request
         // via getTextBeforeCursor()/getTextAfterCursor() to find line-boundary newlines - generous enough

@@ -105,6 +105,30 @@ class DictionaryWriterTest {
     }
     
     @Test
+    fun `background writes are ordered but not waited for by awaitIdle, only by their own keys`() {
+        val log = Collections.synchronizedList(mutableListOf<String>())
+        val release = CountDownLatch(1)
+        writer.submit(listOf("haus")) { log.add("learn haus") }
+        writer.submit(listOf("haus", "häuser"), background = true) {
+            release.await(5, TimeUnit.SECONDS)
+            log.add("family haus")
+        }
+        val startedAt = System.nanoTime()
+        writer.awaitIdle()
+        writer.awaitWritesTouching("maus")
+        assertTrue(System.nanoTime() - startedAt < TimeUnit.SECONDS.toNanos(1))
+        assertEquals(listOf("learn haus"), log.toList())
+        assertTrue(writer.hasPendingWrite("Häuser"))
+        // A later ordinary write still runs after the background one.
+        writer.submit(listOf("maus")) { log.add("learn maus") }
+        release.countDown()
+        writer.awaitWritesTouching("häuser")
+        assertFalse(writer.hasPendingWrite("häuser"))
+        writer.awaitIdle()
+        assertEquals(listOf("learn haus", "family haus", "learn maus"), log.toList())
+    }
+    
+    @Test
     fun `no barrier before the first write`() {
         assertNull(writer.barrier())
         writer.awaitIdle()

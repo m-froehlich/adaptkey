@@ -30,17 +30,23 @@ class DictionaryWriter(
     private val pendingKeys = HashMap<String, Int>()
     private val submitLock = Any()
     
+    // The latest write of any kind, and the latest one not submitted as background.
     @Volatile
     private var last: Future<*>? = null
+    @Volatile
+    private var lastForeground: Future<*>? = null
     
     /**
      * Queues [write].
      *
      * @param keys the words whose rows [write] changes (any case)
+     * @param background a write nobody used to wait for (e.g. the tier-3 family apply, which ran on its
+     *        own thread before): still ordered with every other write and still covered by
+     *        [awaitWritesTouching] for its [keys], but [awaitIdle] and [barrier] do not wait for it
      * @param write the write itself, run on the writer thread
      * @return a future that completes once [write] has run (successfully or not)
      */
-    fun submit(keys: Collection<String>, write: () -> Unit): Future<*> {
+    fun submit(keys: Collection<String>, background: Boolean = false, write: () -> Unit): Future<*> {
         val lowered = keys.map { it.lowercase() }
         synchronized(pendingKeys) {
             for (key in lowered) {
@@ -64,6 +70,9 @@ class DictionaryWriter(
                 task.run()
             }
             last = task
+            if (!background) {
+                lastForeground = task
+            }
         }
         return task
     }
@@ -78,20 +87,20 @@ class DictionaryWriter(
     fun isBusy(): Boolean = last?.isDone == false
     
     /**
-     * @return a future that completes once every write submitted so far has run, or null when none
-     *         was ever submitted
+     * @return a future that completes once every non-background write submitted so far has run, or null
+     *         when none was ever submitted
      */
-    fun barrier(): Future<*>? = last
+    fun barrier(): Future<*>? = lastForeground
     
-    /** Blocks until every write submitted so far has run. */
+    /** Blocks until every non-background write submitted so far has run. */
     fun awaitIdle() {
-        last?.let { runCatching { it.get() } }
+        lastForeground?.let { runCatching { it.get() } }
     }
     
     /** Blocks until every write submitted so far has run, but only if one of them touches [word]. */
     fun awaitWritesTouching(word: String) {
         if (hasPendingWrite(word)) {
-            awaitIdle()
+            last?.let { runCatching { it.get() } }
         }
     }
     

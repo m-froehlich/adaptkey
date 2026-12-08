@@ -117,6 +117,8 @@ internal class PipelineIdentity(private vararg val parts: Any) {
  * @property tier1KnewExpected whether the provider knew [expectedCorrected] before this commit
  * @property competitorForExpected the §6 rule-3 lowercase competitor for [expectedCorrected]
  * @property competitorComputed whether [competitorForExpected] was computed (C-28 on, not a revert)
+ * @property computedAt the planner clock when the plan started; the learned-word boosts read the wall
+ *        clock (recency steps), so a caller should not use a plan computed long before the commit
  */
 internal class CommitPlan(
     val key: CommitPlanKey,
@@ -131,7 +133,8 @@ internal class CommitPlan(
     val competitorComputed: Boolean,
     val competitorForExpected: String?,
     val bestCorrectionMs: Long,
-    val totalMs: Long
+    val totalMs: Long,
+    val computedAt: Long
 )
 
 /**
@@ -189,9 +192,10 @@ internal object CommitPlanner {
         previousWord: String?,
         provider: SuggestionProvider,
         diacriticWord: String?,
-        suppress: Boolean
+        suppress: Boolean,
+        isCancelled: () -> Boolean = { false }
     ): Correction? {
-        return if (diacriticWord != null || suppress) null else provider.bestCorrectionFor(typed, previousWord)
+        return if (diacriticWord != null || suppress) null else provider.bestCorrectionFor(typed, previousWord, isCancelled)
     }
 
     /** D-404/D-473/D-352: a split is only tried once every safer correction found nothing. */
@@ -262,7 +266,7 @@ internal object CommitPlanner {
             return null
         }
         val bestStartedAt = clock()
-        val bestCorrection = bestCorrection(typed, previous, snapshot.provider, diacriticWord, suppress)
+        val bestCorrection = bestCorrection(typed, previous, snapshot.provider, diacriticWord, suppress, isCancelled)
         val bestCorrectionMs = clock() - bestStartedAt
         if (isCancelled()) {
             return null
@@ -286,7 +290,7 @@ internal object CommitPlanner {
         return CommitPlan(
             snapshot.planKey(typed, revertConfirmed = false), generation, knownElsewhere, diacriticWord, bestCorrection,
             splitComputed, split, expected, tier1Knew, competitorComputed, competitor,
-            bestCorrectionMs, clock() - startedAt
+            bestCorrectionMs, clock() - startedAt, startedAt
         )
     }
 }
