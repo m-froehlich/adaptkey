@@ -554,6 +554,28 @@ class AdaptKeyService : InputMethodService() {
     // absence of evidence.
     private var lastEchoComposingSpanPresent = true
     
+    // Editor IPC accounting: every read/write through currentInputConnection is tallied by the
+    // CountingInputConnection wrapper (see getCurrentInputConnection). mutations doubles as a write serial.
+    private val editorIpc = EditorIpcCounter()
+    private var countingIc: CountingInputConnection? = null
+    // Marks for the per-word tallies logged with finalizeAndCommit's timing line.
+    private var wordIpcReadsMark = 0L
+    private var wordIpcFullExtractsMark = 0L
+    
+    // Carets our own edits are expected to produce - lets onUpdateSelection classify stale echoes and
+    // lets the post-commit reclaim skip its read without IPC. See ExpectedCaretLedger.
+    private val caretLedger = ExpectedCaretLedger()
+    // Bumped on every onUpdateSelection; keys reclaimPossibleCache together with editorIpc.mutations.
+    private var selectionEchoSerial = 0L
+    private var reclaimPossibleCacheEcho = -1L
+    private var reclaimPossibleCacheMutation = -1L
+    private var reclaimPossibleCacheValue = false
+    
+    // True while the character after the composing token's end is known (from the reclaim read at
+    // token start) - it is then never a word character (WordExtent's run stops before it), so
+    // isEditingMidWord needs no per-letter IPC. Reset with the token.
+    private var tokenEndFollowerKnown = false
+    
     // composingCaseLocked marks a token whose casing the user fixed explicitly (G-05 double-tap Shift
     // toggle), so it is committed verbatim (bypassing autocorrect and §6).
     private var composingCaseLocked = false
@@ -2068,8 +2090,72 @@ class AdaptKeyService : InputMethodService() {
         DiagnosticLog.record("[$tag] $message")
     }
     
+    /**
+     * Wraps the framework's connection in a [CountingInputConnection] (one wrapper per underlying
+     * connection, reused) so every editor read/write is tallied in [editorIpc]. Pure delegation otherwise.
+     */
+    override fun getCurrentInputConnection(): InputConnection? {
+        val raw = super.getCurrentInputConnection() ?: return null
+        val cached = countingIc
+        if (cached != null && cached.target === raw) {
+            return cached
+        }
+        return CountingInputConnection(raw, editorIpc).also { countingIc = it }
+    }
+    
+    /**
+     * The editor reads since the previous word's commit (includes that commit's post-commit reclaim and
+     * this word's own per-letter reads), formatted for the timing line, and restarts the tally.
+     */
+    private fun takeWordIpcTally(): String {
+        val line = "wordEditorReads=${editorIpc.reads - wordIpcReadsMark} " +
+            "wordFullExtracts=${editorIpc.fullExtracts - wordIpcFullExtractsMark}"
+        wordIpcReadsMark = editorIpc.reads
+        wordIpcFullExtractsMark = editorIpc.fullExtracts
+        return line
+    }
+    
+    /**
+     * One atomic editor read around the selection. On API 31+ a bounded `getSurroundingText(before,
+     * after)` window; falls back to the whole-document `getExtractedText` (the only option below API 31)
+     * when the editor answers null or cannot report the window's absolute offset (the framework's default
+     * implementation, used by editors that do not override it, reports -1).
+     *
+     * @param needOffset false when the caller only slices around the selection and never uses absolute
+     *   positions - then a window without a known offset is accepted too
+     * @return the snapshot, or null when the editor provides no ground truth at all
+     */
+    private fun readEditorSnapshot(ic: InputConnection, before: Int, after: Int, needOffset: Boolean = true): EditorSnapshot? {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            editorIpc.reads++
+            val surrounding = ic.getSurroundingText(before, after, 0)
+            if (surrounding != null && (surrounding.offset >= 0 || !needOffset)) {
+                return EditorSnapshot(
+                    text = surrounding.text,
+                    rawSelStart = surrounding.selectionStart,
+                    rawSelEnd = surrounding.selectionEnd,
+                    startOffset = surrounding.offset,
+                    bounded = true,
+                    requestedBefore = before,
+                    requestedAfter = after
+                )
+            }
+        }
+        val extracted = ic.getExtractedText(ExtractedTextRequest(), 0) ?: return null
+        return EditorSnapshot(
+            text = extracted.text ?: "",
+            rawSelStart = extracted.selectionStart,
+            rawSelEnd = extracted.selectionEnd,
+            startOffset = extracted.startOffset,
+            bounded = false
+        )
+    }
+    
     override fun onStartInput(info: EditorInfo?, restarting: Boolean) {
         super.onStartInput(info, restarting)
+        // Positions from the previous field/connection mean nothing here.
+        caretLedger.clear()
+        reclaimPossibleCacheEcho = -1L
         // D-110 (temporary diagnostic): a fixed root cause was found and fixed in ShiftGrace for fields
         // that declare no caps flag at all, but it is not certain that is the *whole* story for the
         // originally-reported eBay Kleinanzeigen field - this logs exactly the EditorInfo fields
@@ -2202,6 +2288,8 @@ class AdaptKeyService : InputMethodService() {
         // reflects the most recently confirmed reality regardless of how this particular call is handled.
         selectionCollapsed = newSelStart == newSelEnd
         liveSelectionEnd = newSelEnd
+        selectionEchoSerial++
+        val echoMatchesOwnEdit = caretLedger.onEcho(newSelStart, newSelEnd, SystemClock.uptimeMillis())
         // D-492 (2026-10-30 paste shape): the editor's own composing-span report, recorded the same
         // unconditional way - see lastEchoComposingSpanPresent's own field KDoc for what consumes it
         // (and what must never: any destructive decision, per spec invariant 2).
@@ -2288,16 +2376,23 @@ class AdaptKeyService : InputMethodService() {
         // edit (ignore it, newer state is already correct); truth elsewhere means a genuinely external
         // change that must reset the composing state exactly as before. The extra IPC read only ever
         // happens for mismatching callbacks - the in-sync common case above stays read-free.
+        // An echo matching a caret one of our own edits produced and that has not been echoed yet is
+        // such a stale echo by construction - no ground-truth read needed (ExpectedCaretLedger).
+        if (echoMatchesOwnEdit) {
+            diag("AdaptKeyJitter", "onUpdateSelection: STALE ECHO of own edit (ledger, expected=$expected, reported=[$newSelStart,$newSelEnd]) - ignored without IPC")
+            return
+        }
         val ic = currentInputConnection ?: return
-        val extracted = ic.getExtractedText(ExtractedTextRequest(), 0)
-        if (extracted == null) {
+        // Only the selection is needed: a zero-width bounded read where supported, else the whole extract.
+        val truth = readEditorSnapshot(ic, 0, 0)
+        if (truth == null) {
             // No ground truth available (rare editor quirk) - same conservative do-nothing as the unknown-
             // anchor case above, for the same reason.
             diag("AdaptKeyJitter", "onUpdateSelection: mismatch (expected=$expected) but ground truth unavailable - ignored conservatively")
             return
         }
-        val actualStart = ComposingAnchor.resolve(extracted.startOffset, extracted.selectionStart, 0)
-        val actualEnd = ComposingAnchor.resolve(extracted.startOffset, extracted.selectionEnd, 0)
+        val actualStart = truth.absoluteSelStart
+        val actualEnd = truth.absoluteSelEnd
         if (SelectionTruth.isAtExpectedCaret(expected, actualStart, actualEnd)) {
             diag("AdaptKeyJitter", "onUpdateSelection: STALE ECHO of own edit (expected=$expected, reported=[$newSelStart,$newSelEnd]) - ignored")
             return
@@ -2362,8 +2457,10 @@ class AdaptKeyService : InputMethodService() {
         if (ic == null) {
             return false
         }
+        // The window exactly covers the token when the caret sits at the expected edit point - the only
+        // case the decider can verify; any other caret is Unverifiable whatever the window size.
         val extracted = if (composing.isNotEmpty() && composingAnchor >= 0 && !lastEchoComposingSpanPresent) {
-            ic.getExtractedText(ExtractedTextRequest(), 0)
+            readEditorSnapshot(ic, composingCursor, composing.length - composingCursor)
         } else {
             null
         }
@@ -2374,8 +2471,8 @@ class AdaptKeyService : InputMethodService() {
             lastEchoSpanPresent = lastEchoComposingSpanPresent,
             extractedStartOffset = extracted?.startOffset ?: 0,
             extractedText = extracted?.text ?: "",
-            extractedSelStart = extracted?.selectionStart ?: 0,
-            extractedSelEnd = extracted?.selectionEnd ?: 0
+            extractedSelStart = extracted?.rawSelStart ?: 0,
+            extractedSelEnd = extracted?.rawSelEnd ?: 0
         )
         return when (decision) {
             is ComposingSpanReMark.Decision.NothingToDo -> true
@@ -2591,7 +2688,16 @@ class AdaptKeyService : InputMethodService() {
             } else {
                 pendingSuggestionSpace = false
             }
-            reclaimSurroundingWord(ic, tap = null)
+            // The usual post-commit case: the caret is exactly where our own commit put it, confirmed by
+            // its echo, nothing was written since, and the commit already knew no word touches that caret
+            // - the reclaim would be a no-op, so take its result without the editor read.
+            val ownNoOpCaret = caretLedger.settledNoOpCaret(editorIpc.mutations)
+            if (ownNoOpCaret >= 0 && selectionCollapsed && liveSelectionEnd == ownNoOpCaret) {
+                composingAnchor = ownNoOpCaret
+                diag("AdaptKeyJitter", "reclaimWordAtCaret: caret $ownNoOpCaret is our own commit's, nothing to reclaim - read skipped")
+            } else {
+                reclaimSurroundingWord(ic, tap = null)
+            }
             if (composing.isEmpty()) {
                 return
             }
@@ -3477,6 +3583,9 @@ class AdaptKeyService : InputMethodService() {
     
     override fun onFinishInput() {
         super.onFinishInput()
+        // Positions from the previous field/connection mean nothing here.
+        caretLedger.clear()
+        reclaimPossibleCacheEcho = -1L
         // D-317: never carry emoji-search capture mode over into the next field - leaving the field entirely
         // (e.g. the target app finishes, or focus moves via any path other than this keyboard's own cancel
         // button/Enter) must not strand the next field's keyboard with keystrokes still being captured
@@ -3552,6 +3661,8 @@ class AdaptKeyService : InputMethodService() {
         // return, including the A-07 undo one right below) is the one choke point that always logs it,
         // mirroring `diag()`'s own single-choke-point reasoning. Remove once D-217 is closed for good.
         val handledAt = SystemClock.uptimeMillis()
+        val ipcReadsAtStart = editorIpc.reads
+        val ipcFullExtractsAtStart = editorIpc.fullExtracts
         try {
             // D-536: a pending glide word commits at any word-boundary key - a letter (which would
             // otherwise extend the preview token), a digit/punctuation delimiter, Space, Enter, or a
@@ -3802,7 +3913,8 @@ class AdaptKeyService : InputMethodService() {
             diag(
                 "AdaptKeyHaptics",
                 "handleKey: key=${key.code}${key.char?.let { " '$it'" } ?: ""} t=$handledAt processed in " +
-                    "${SystemClock.uptimeMillis() - handledAt}ms"
+                    "${SystemClock.uptimeMillis() - handledAt}ms editorReads=${editorIpc.reads - ipcReadsAtStart} " +
+                    "fullExtracts=${editorIpc.fullExtracts - ipcFullExtractsAtStart}"
             )
         }
     }
@@ -6144,7 +6256,7 @@ class AdaptKeyService : InputMethodService() {
             diag(
                 "AdaptKeyHaptics",
                 "finalizeAndCommit: timing diacriticMs=$diacriticMs bestCorrectionMs=$bestCorrectionMs " +
-                    "rawCorrectedMs=$rawCorrectedMs splitMs=$splitMs (split found)"
+                    "rawCorrectedMs=$rawCorrectedMs splitMs=$splitMs (split found) ${takeWordIpcTally()}"
             )
             val committedLength = applySplit(ic, split, delimiter, typed)
             armShiftForNextWordUnlessOpener(ic, delimiter)
@@ -6172,7 +6284,7 @@ class AdaptKeyService : InputMethodService() {
         diag(
             "AdaptKeyHaptics",
             "finalizeAndCommit: timing diacriticMs=$diacriticMs bestCorrectionMs=$bestCorrectionMs " +
-                "splitMs=$splitMs rawCorrectedMs=$rawCorrectedMs"
+                "splitMs=$splitMs rawCorrectedMs=$rawCorrectedMs ${takeWordIpcTally()}"
         )
         // D-140: when the D-39 raw-coordinate fallback (not an ordinary dictionary/diacritic correction)
         // produced this correction, capture the single tap it actually changed - before clearComposing()
@@ -6228,10 +6340,20 @@ class AdaptKeyService : InputMethodService() {
         // still caught here.
         diag("AdaptKeyJitter", "finalizeAndCommit: typed=\"$typed\" -> finalWord=\"$finalWord\" delimiter=\"$delimiter\"")
         
+        val commitAnchor = composingAnchor
+        val commitFollowerKnown = tokenEndFollowerKnown
         ic.setComposingText(finalWord, 1)
         ic.finishComposingText()
         clearComposing()
         ic.commitText(delimiter, 1)
+        if (commitAnchor >= 0) {
+            // The commit's own caret; a reclaim there is a no-op when the committed text ends in a
+            // non-word character and the token's follower (never a word character) is known.
+            val committedLength = finalWord.length + delimiter.length
+            val lastCommitted = if (delimiter.isNotEmpty()) delimiter.last() else finalWord.lastOrNull()
+            val reclaimNoOp = commitFollowerKnown && lastCommitted != null && !WordExtent.isWordChar(lastCommitted)
+            caretLedger.record(commitAnchor + committedLength, SystemClock.uptimeMillis(), editorIpc.mutations, reclaimNoOp)
+        }
         val learnRecord = learnWord(finalWord)
         reinforceFromTier3(finalWord, tier3Result, contextWord, tier1KnewCorrected)
         
@@ -7059,6 +7181,9 @@ class AdaptKeyService : InputMethodService() {
                 ic.endBatchEdit()
             }
         }
+        if (composingAnchor >= 0) {
+            caretLedger.record(composingAnchor + composingCursor, SystemClock.uptimeMillis(), editorIpc.mutations)
+        }
     }
     
     /**
@@ -7094,6 +7219,7 @@ class AdaptKeyService : InputMethodService() {
         composingTaps.clear()
         composingCursor = 0
         composingAnchor = -1
+        tokenEndFollowerKnown = false
         // D-536: the pending glide word's whole point is its still-live composing preview - no
         // preview, no boundary commit. Every teardown path that goes through here (field changes,
         // caret-move reclaims, selection consumption, the finalize itself) therefore drops the
@@ -7183,19 +7309,27 @@ class AdaptKeyService : InputMethodService() {
         // see splitComposingAtCaretAndCommit's own D-122 note); deriving both fragments from its own `.text`
         // (sliced at its own `.selectionStart`/`.selectionEnd`) guarantees they describe the exact same
         // document snapshot, closing the race for real instead of merely narrowing it further.
-        val extracted = ic.getExtractedText(ExtractedTextRequest(), 0)
-        val text = extracted?.text ?: ""
-        val selStart = (extracted?.selectionStart ?: 0).coerceIn(0, text.length)
-        val selEnd = (extracted?.selectionEnd ?: selStart).coerceIn(selStart, text.length)
-        val before = text.subSequence(0, selStart).toString()
-        val after = text.subSequence(selEnd, text.length).toString()
-        val reclaim = WordExtent.reclaim(before, after)
+        // Perf: on API 31+ a bounded getSurroundingText window (equally one round-trip) replaces the
+        // whole-document extract; when the word touching the caret reaches the window edge it may extend
+        // further, so the whole extract is re-read instead (rare: a run of RECLAIM_WINDOW_* letters).
+        var extracted = readEditorSnapshot(ic, RECLAIM_WINDOW_BEFORE, RECLAIM_WINDOW_AFTER)
+        var reclaim = WordExtent.reclaim(extracted?.before ?: "", extracted?.after ?: "")
+        if (extracted != null && extracted.reclaimTouchesEdge(reclaim)) {
+            diag("AdaptKeyJitter", "reclaimSurroundingWord: word reaches the read window's edge - whole-text fallback")
+            extracted = ic.getExtractedText(ExtractedTextRequest(), 0)?.let {
+                EditorSnapshot(it.text ?: "", it.selectionStart, it.selectionEnd, it.startOffset, bounded = false)
+            }
+            reclaim = WordExtent.reclaim(extracted?.before ?: "", extracted?.after ?: "")
+        }
+        val before = extracted?.before?.toString() ?: ""
         // D-87 / D-159: see ComposingAnchor for why startOffset must be added, not just selectionStart alone.
         val anchor = if (extracted != null) {
-            ComposingAnchor.resolve(extracted.startOffset, selStart, reclaim.before.length)
+            ComposingAnchor.resolve(extracted.startOffset, extracted.selStart, reclaim.before.length)
         } else {
             -1
         }
+        // The read saw past the word's end, so the token's follower is known (see the field).
+        tokenEndFollowerKnown = anchor >= 0 && extracted?.followerKnown(reclaim) == true
         if (reclaim.before.isEmpty() && reclaim.after.isEmpty()) {
             composingAnchor = anchor
             return
@@ -7358,6 +7492,12 @@ class AdaptKeyService : InputMethodService() {
      * here too - a caret parked between "ist'" and "s" of a committed "ist's" is genuinely mid-word.
      */
     private fun isEditingMidWord(ic: InputConnection): Boolean {
+        // Perf: while composing with a known anchor, updateComposing keeps the real caret at
+        // anchor + composingCursor, so the character after it is either the token's own next character
+        // or - at the token's end - the follower the reclaim read already saw (never a word character).
+        if (tokenEndFollowerKnown && composing.isNotEmpty() && composingAnchor >= 0) {
+            return composingCursor < composing.length && WordExtent.isWordChar(composing[composingCursor])
+        }
         val after = ic.getTextAfterCursor(1, 0)
         return !after.isNullOrEmpty() && WordExtent.isWordChar(after[0])
     }
@@ -9934,12 +10074,28 @@ class AdaptKeyService : InputMethodService() {
         if (loginFieldKind != LoginFieldKind.NONE || urlMode || noSuggestionsField || composing.isNotEmpty() || reclaimPending) {
             return false
         }
-        val extracted = ic.getExtractedText(ExtractedTextRequest(), 0) ?: return false
-        val text = extracted.text ?: return false
-        val selStart = extracted.selectionStart.coerceIn(0, text.length)
-        val selEnd = extracted.selectionEnd.coerceIn(selStart, text.length)
-        val reclaim = WordExtent.reclaim(text.subSequence(0, selStart), text.subSequence(selEnd, text.length))
-        return reclaim.before.isNotEmpty() || reclaim.after.isNotEmpty()
+        // Perf: our own settled commit already proved no word touches the caret - no read needed.
+        val ownNoOpCaret = caretLedger.settledNoOpCaret(editorIpc.mutations)
+        if (ownNoOpCaret >= 0 && selectionCollapsed && liveSelectionEnd == ownNoOpCaret) {
+            return false
+        }
+        // Perf: the answer only changes with the selection (a new echo) or our own writes - cached per
+        // (echo, write serial), since showSuggestions re-asks several times per caret position.
+        if (reclaimPossibleCacheEcho == selectionEchoSerial && reclaimPossibleCacheMutation == editorIpc.mutations) {
+            return reclaimPossibleCacheValue
+        }
+        // Only the characters directly at the caret decide, so a one-character window suffices.
+        val snapshot = readEditorSnapshot(ic, 1, 1, needOffset = false)
+        val result = if (snapshot == null) {
+            false
+        } else {
+            val reclaim = WordExtent.reclaim(snapshot.before, snapshot.after)
+            reclaim.before.isNotEmpty() || reclaim.after.isNotEmpty()
+        }
+        reclaimPossibleCacheEcho = selectionEchoSerial
+        reclaimPossibleCacheMutation = editorIpc.mutations
+        reclaimPossibleCacheValue = result
+        return result
     }
     
     /**
@@ -10187,6 +10343,11 @@ class AdaptKeyService : InputMethodService() {
     companion object {
         
         private const val MAX_CONTEXT_LOOKBACK = 80
+        // Bounded reclaim read (API 31+): before leaves well over MAX_CONTEXT_LOOKBACK of context beside a
+        // word, since a reclaim takes tokenContextBefore from it; a word reaching either edge re-reads the
+        // whole text (EditorSnapshot.reclaimTouchesEdge).
+        private const val RECLAIM_WINDOW_BEFORE = 256
+        private const val RECLAIM_WINDOW_AFTER = 64
         
         // A-03: how many trailing words of context feed the language detector (spec: last 3-5 words).
         private const val LANGUAGE_WINDOW = 5
@@ -10376,3 +10537,4 @@ class AdaptKeyService : InputMethodService() {
         private const val CONTACT_EMAIL_LIMIT = 2000
     }
 }
+    
