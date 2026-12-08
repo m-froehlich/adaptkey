@@ -27,7 +27,8 @@ object KeyboardLayout {
     
     // L-03/D-531: the combined special-characters key - drawn as `!?#` by the view (or the emoji glyph
     // in the D-507 emoji mode); the label here is inert data (the view's labelFor always overrides it).
-    // A long-press or an upward swipe goes straight to the number layer (PanelNavigation.onSwitchToSymbols).
+    // Its long-press goes straight to the number layer (PanelNavigation.onSwitchToSymbols) - since
+    // D-635 the one manual route onto that page, the up-swipe having retired with it.
     private const val SYMBOL_KEY_LABEL = "😊"
     private const val SYMBOL_KEY_HINT = "123"
     

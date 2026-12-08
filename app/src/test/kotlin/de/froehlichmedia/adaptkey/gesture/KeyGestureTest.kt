@@ -107,8 +107,12 @@ class KeyGestureTest {
     }
     
     @Test
-    fun `an upward swipe on the combined key switches to the symbol layer`() {
-        assertEquals(GestureAction.OPEN_SYMBOL_LAYER, KeyGesture.resolve(KeyCode.SYMBOL, SwipeDirection.UP))
+    fun `D-635 the combined key's upward swipe is swallowed - no layer switch, no settings row`() {
+        // D-635 retired the L-03 layer switch (the long-press is the kept manual route onto the number
+        // layer). The §48 exclusion keeps applying to the key in every one of its modes, so the swipe
+        // resolves to NONE rather than falling through to the settings row - D-507's "its tap is its
+        // whole function" now covers all of them.
+        assertEquals(GestureAction.NONE, KeyGesture.resolve(KeyCode.SYMBOL, SwipeDirection.UP))
     }
     
     @Test
@@ -128,8 +132,9 @@ class KeyGestureTest {
         assertEquals(GestureAction.OPEN_SETTINGS_ROW, KeyGesture.resolve(KeyCode.CHAR, SwipeDirection.UP))
         assertEquals(GestureAction.OPEN_SETTINGS_ROW, KeyGesture.resolve(KeyCode.SPACE, SwipeDirection.UP))
         assertEquals(GestureAction.OPEN_SETTINGS_ROW, KeyGesture.resolve(KeyCode.DELETE, SwipeDirection.UP))
-        // The combined key keeps its own L-03 upward gesture instead.
-        assertEquals(GestureAction.OPEN_SYMBOL_LAYER, KeyGesture.resolve(KeyCode.SYMBOL, SwipeDirection.UP))
+        // The combined key stays excluded in every mode since D-635: its upward swipe is swallowed
+        // outright (its own layer switch retired, its tap is its whole function).
+        assertEquals(GestureAction.NONE, KeyGesture.resolve(KeyCode.SYMBOL, SwipeDirection.UP))
     }
     
     @Test

@@ -3786,12 +3786,10 @@ class AdaptKeyService : InputMethodService() {
                 // GONE while the panel shows, so the key can never be tapped while it is open.
                 KeyCode.EMOJI -> setSurface(InputSurface.EMOJI)
                 
-                // L-03: the number layer's "ABC" key returns to letters.
+                // L-03: the symbol pages' "ABC" keys return to letters (page 1's column key, and -
+                // D-635 - page 2's own key, which was the `?123` hop on to the number layer before
+                // the number layer left the manual chain).
                 KeyCode.LETTERS -> setSurface(InputSurface.LETTERS)
-                
-                // D-531: the special-characters page's `?123` key - on to the number layer (the chain's
-                // middle hop; back to letters is the number layer's own ABC, or a D-19 swipe).
-                KeyCode.NUMERIC -> setSurface(InputSurface.SYMBOLS, targetSymbolPage = 1)
                 
                 // §53 (D-103/D-104): a multi-character key (e.g. the calculator page's sin/deg) commits its
                 // own label verbatim, exactly like any other symbol - finalising whatever token was in
@@ -3888,7 +3886,9 @@ class AdaptKeyService : InputMethodService() {
             // something else now - only the genuine `!?#` mode switches; emoji/off are a deliberate no-op
             // (unreachable in practice: "off" hides the key, and the emoji glyph has no long-press action
             // of its own, but [KeyboardLayout.hasLongPressAction] is still true for KeyCode.SYMBOL).
-            // D-531: the shortcut goes straight to the number layer (page 1).
+            // D-531: the shortcut goes straight to the number layer (page 1). D-635: the user kept this
+            // long-press deliberately ("kann mal praktisch sein") - with the up-swipe retired and the
+            // `?123` hop gone, it is the number layer's one manual route.
             KeyCode.SYMBOL -> {
                 if (settings.combinedKeyMode == CombinedKeyMode.SYMBOL) {
                     val page = PanelNavigation.onSwitchToSymbols()
@@ -5080,18 +5080,11 @@ class AdaptKeyService : InputMethodService() {
                 true
             }
             
-            // L-03: upward swipe on the combined key switches straight to the number layer (D-531: page 1).
-            // D-507: only while the key's slot actually carries that function - in the emoji mode the swipe
-            // is deliberately swallowed without acting (the key has no second, hidden gesture; its tap is its
-            // whole function), exactly like the "off" mode's hidden key. The KEY_GESTURE exclusion that
-            // keeps the combined key from opening the extra row on an up-swipe stays as it is.
-            GestureAction.OPEN_SYMBOL_LAYER -> {
-                if (settings.combinedKeyMode == CombinedKeyMode.SYMBOL) {
-                    val page = PanelNavigation.onSwitchToSymbols()
-                    setSurface(page.surface, targetSymbolPage = page.symbolPage)
-                }
-                true
-            }
+            // L-03/D-635: the combined key's upward swipe no longer carries the layer switch - the
+            // OPEN_SYMBOL_LAYER action retired with the two-part cycle, and the long-press (which the
+            // user kept, 2026-12-08) is the one manual route onto the number layer. The KEY_GESTURE
+            // exclusion that keeps the combined key from opening the extra row on an up-swipe stays as
+            // it is; the swipe is swallowed without acting, exactly like in the emoji/off modes.
             
             // §48: upward swipe anywhere else reveals the extra row. D-554 (plan
             // `swipe-up-number-row.md`): when C-09 hides the number row, a swipe started on the letters

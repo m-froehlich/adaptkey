@@ -22,8 +22,8 @@ enum class GestureAction {
     /** G-01: a right swipe on the space bar switches to the next input language. */
     LANGUAGE_NEXT,
     
-    /** L-03: an upward swipe on the combined emoji / ?123 key switches to the numeric/symbol layer. */
-    OPEN_SYMBOL_LAYER,
+    // L-03's OPEN_SYMBOL_LAYER (the combined key's upward layer switch) retired with D-635: the number
+    // layer is auto-only plus the kept long-press, so no swipe action leads there any more.
     
     /** D-19: a right swipe across the key field advances to the next surface/page (letters → symbols → numbers). */
     SWITCH_SURFACE_NEXT,
@@ -31,7 +31,7 @@ enum class GestureAction {
     /** D-19: a left swipe across the key field goes back to the previous surface/page. */
     SWITCH_SURFACE_PREV,
     
-    /** §48: an upward swipe anywhere on the keyboard (except the combined key, L-03) reveals the settings row. */
+    /** §48: an upward swipe anywhere on the keyboard (except the combined key, whose swipe stays swallowed since D-635) reveals the settings row. */
     OPEN_SETTINGS_ROW,
     
     /**

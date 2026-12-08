@@ -2314,10 +2314,10 @@ class AdaptKeyboardView @JvmOverloads constructor(
         backspaceRepeated = false
         // D-631: the release-suppression twin (D-07) resets with it - every new press starts clean.
         backspaceHoldFired = false
-        // D-05 / D-06: optional press feedback (both default off). D-396: SYMBOL/LETTERS/NUMERIC (the
-        // D-531 page chain's keys) are mode switches; every other key is ordinary press feedback.
+        // D-05 / D-06: optional press feedback (both default off). D-396: SYMBOL/LETTERS (the D-531
+        // page chain's keys) are mode switches; every other key is ordinary press feedback.
         playKeyFeedback(
-            if (key.code == KeyCode.SYMBOL || key.code == KeyCode.LETTERS || key.code == KeyCode.NUMERIC) {
+            if (key.code == KeyCode.SYMBOL || key.code == KeyCode.LETTERS) {
                 HapticTier.MODE_SWITCH
             } else {
                 HapticTier.KEY_PRESS
@@ -3848,21 +3848,21 @@ class AdaptKeyboardView @JvmOverloads constructor(
     }
     
     /**
-     * D-59 / D-100 (correction), D-507, D-531: whether [key] occupies a slot that is currently disabled
-     * but must stay reserved rather than collapse - the combined key (only the "off" mode hides it; the
-     * emoji mode SHOWS it, drawn with the emoji glyph - it is the panel's second entry point, not a
-     * disabled slot), or either symbol page's own page-switch key: page 1's `ABC` (return to letters)
-     * and page 2's `?123` (D-531, on to the number layer) both hide in the non-symbol modes, since
-     * without the letters page's `!?#` key the symbol layers are unreachable and the chain breaks.
-     * Page 1's `ABC` must keep its slot so the D-100 column/grid layout's per-row cell count stays
-     * consistent; page 2's key keeps its slot too (a later correction) purely so its neighbouring
-     * `space` key doesn't grow to fill the gap and end up looking oversized - both now use this same
-     * reserved-but-inert treatment instead of D-93's original omit-and-grow.
+     * D-59 / D-100 (correction), D-507, D-531, D-635: whether [key] occupies a slot that is currently
+     * disabled but must stay reserved rather than collapse - the combined key (only the "off" mode hides
+     * it; the emoji mode SHOWS it, drawn with the emoji glyph - it is the panel's second entry point,
+     * not a disabled slot), or either symbol page's own back key: page 1's `ABC` (return to letters),
+     * and page 2's key - `?123` under D-531 (on to the number layer), `ABC` since D-635 (the direct
+     * return, the number layer no longer reachable from here) - both hide in the non-symbol modes,
+     * since without the letters page's `!?#` key the symbol layers are unreachable and the chain
+     * breaks. Page 1's `ABC` must keep its slot so the D-100 column/grid layout's per-row cell count
+     * stays consistent; page 2's key keeps its slot too (a later correction) purely so its
+     * neighbouring `space` key doesn't grow to fill the gap and end up looking oversized - both now
+     * use this same reserved-but-inert treatment instead of D-93's original omit-and-grow.
      */
     private fun isHiddenKey(key: Key): Boolean {
         return (key.code == KeyCode.SYMBOL && combinedKeyMode == CombinedKeyMode.OFF) ||
-            (key.code == KeyCode.LETTERS && surface == InputSurface.SYMBOLS && combinedKeyMode != CombinedKeyMode.SYMBOL) ||
-            (key.code == KeyCode.NUMERIC && combinedKeyMode != CombinedKeyMode.SYMBOL)
+            (key.code == KeyCode.LETTERS && surface == InputSurface.SYMBOLS && combinedKeyMode != CombinedKeyMode.SYMBOL)
     }
     
     private fun labelFor(key: Key): String {

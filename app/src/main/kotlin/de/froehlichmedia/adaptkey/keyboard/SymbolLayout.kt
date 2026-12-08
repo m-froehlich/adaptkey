@@ -6,14 +6,17 @@ package de.froehlichmedia.adaptkey.keyboard
 import java.util.Locale
 
 /**
- * D-92 / D-100: the two `?123` pages, reached by a long-press or upward swipe on the combined emoji /
- * `?123` key (L-03), or a D-19 full-field swipe. Page 1 is a genuine calculator layout (digit block,
- * arithmetic operators, currency, decimal separator). Page 2 (D-102) is the fallback place to reach
- * digits and their shifted symbols when the main page's number row is hidden (C-09) - plus the handful of
- * other leftover characters and the main page's letter alt-hints, distributed here since there's room.
- * D-100 removed the page-toggle key from both pages entirely - the D-19 swipe (or the `ABC` detour back to
- * the letters page) is now the only way to move between them. Mirrors the alpha layout's row shape
- * (proportions, weights) so the same [KeyProportions] configuration (C-01) applies unchanged.
+ * D-92 / D-100: the two symbol pages. Page 1 is a genuine calculator layout (digit block, arithmetic
+ * operators, currency, decimal separator) that D-635 reserves for automatic opening (number/date/phone
+ * fields) plus the combined key's kept long-press - its `ABC` key (and, since D-635, page 2's own `ABC`
+ * key) is the way back to letters. Page 2 (D-102) is the fallback place to reach digits and their
+ * shifted symbols when the main page's number row is hidden (C-09) - plus the handful of other leftover
+ * characters and the main page's letter alt-hints, distributed here since there's room.
+ * D-100 removed the page-toggle key from both pages entirely, and D-635 completed the retreat: the
+ * D-19 swipe toggles letters <-> page 2 only, page 2's `ABC` returns straight to letters, and no key
+ * leads on to page 1 any more.
+ * Mirrors the alpha layout's row shape (proportions, weights) so the same [KeyProportions] configuration
+ * (C-01) applies unchanged.
  */
 object SymbolLayout {
     
@@ -142,12 +145,12 @@ object SymbolLayout {
     private val EXCLAMATION_ALTERNATIVES = listOf("!", QUESTION_MARK_ALT)
     
     /**
-     * Builds the symbol/numeric keyboard for [page]. Page 1's `ABC` key and page 2's `?123` key
-     * (D-531) are always present in the returned rows, regardless of whether the combined key (D-59)
-     * is enabled - their slots must stay reserved (page 1 for the calculator column's proportions,
-     * D-100; page 2 so `space` doesn't grow to fill the gap and look oversized). [AdaptKeyboardView]
-     * hides them visually and makes them inert when the setting is off, the same way it already treats
-     * the disabled combined key.
+     * Builds the symbol/numeric keyboard for [page]. Page 1's `ABC` key and page 2's back key
+     * (`ABC` since D-635, the direct return to letters; was `?123`, D-531) are always present in the
+     * returned rows, regardless of whether the combined key (D-59) is enabled - their slots must stay
+     * reserved (page 1 for the calculator column's proportions, D-100; page 2 so `space` doesn't grow
+     * to fill the gap and look oversized). [AdaptKeyboardView] hides them visually and makes them inert
+     * when the setting is off, the same way it already treats the disabled combined key.
      * 
      * @param page the symbol page, 1 (calculator) or 2 (special characters, the D-531 re-scoped catch-all)
      * @param proportions the key-proportion configuration (C-01); defaults to [KeyProportions.DEFAULT]
@@ -261,15 +264,16 @@ object SymbolLayout {
         // _ as its alt (correction), redundant with elsewhere by explicit request.
         result.add(CATCHALL_LETTER_HINTS.map { c -> catchAllLetterHintKey(c) })
         
-        // Row 5 (corrected): the page-switch key's slot next to space stays reserved when hidden
+        // Row 5: the page's own back key's slot next to space stays reserved when hidden
         // (D-59/D-100-style, via AdaptKeyboardView) rather than collapsing (D-93's old omit-and-grow) -
         // so space doesn't grow to fill the gap and end up looking oversized when the combined ?123 key
-        // is disabled. D-531: this page's key is the `?123` number-layer toggle now (was `ABC` - the
-        // letters page is reached via the number page's own ABC, or a swipe), so the chain reads
-        // letters `!?#` -> this page `?123` -> number layer `ABC` -> letters.
+        // is disabled. D-531 made this page's key the `?123` number-layer toggle; D-635 (user decision,
+        // 2026-12-08) replaces it with `ABC` - the direct return to the letters page, because the number
+        // layer is no longer reachable from here (auto-open and the `!?#` long-press are its only doors,
+        // and neither hands back through this page).
         result.add(
             listOf(
-                Key(label = "?123", code = KeyCode.NUMERIC, weight = proportions.symbolWeight),
+                Key(label = "ABC", code = KeyCode.LETTERS, weight = proportions.symbolWeight),
                 Key(label = "space", code = KeyCode.SPACE, char = ' ', weight = proportions.spaceWeight),
                 Key(label = "↵", code = KeyCode.ENTER, weight = proportions.enterWeight)
             )

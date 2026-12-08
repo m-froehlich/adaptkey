@@ -15,15 +15,12 @@ enum class KeyCode {
     SPACE,
     SYMBOL,
     
-    /** L-03: the "ABC" key on the numeric layer (calculator page), returning to the letter view. */
-    LETTERS,
-    
     /**
-     * D-531: the `?123` key on the special-characters page (the reform's second page), switching to
-     * the numeric layer - the calculator page the reform re-scoped to genuinely numeric input
-     * (number/date/phone fields, which open it on their own).
+     * L-03: the "ABC" keys on the symbol pages, returning to the letter view (page 1's column key,
+     * and - since D-635 - page 2's own back key, which was the `?123` hop on to the number layer
+     * before the number layer left the manual chain).
      */
-    NUMERIC,
+    LETTERS,
     
     /**
      * D-555: the dedicated bottom-row emoji key right of the combined `!?#` key (letters surface

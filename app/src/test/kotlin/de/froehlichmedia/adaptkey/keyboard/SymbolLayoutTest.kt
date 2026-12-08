@@ -12,7 +12,7 @@ import org.junit.jupiter.api.Test
 import java.util.Locale
 
 /**
- * Unit tests for the D-92 / D-100 / D-102 `?123` layer: page 1 (calculator) and page 2 (number-row
+ * Unit tests for the D-92 / D-100 / D-102 symbol layer: page 1 (calculator) and page 2 (number-row
  * alternative / catch-all).
  */
 class SymbolLayoutTest {
@@ -316,11 +316,13 @@ class SymbolLayoutTest {
     }
     
     @Test
-    fun `D-531 page 2 bottom row hosts the number-layer toggle, space and enter with no sentence punctuation`() {
+    fun `D-635 page 2 bottom row hosts the letters return key, space and enter with no sentence punctuation`() {
         val bottomRow = SymbolLayout.rows(2).last()
         
-        assertEquals(KeyCode.NUMERIC, bottomRow[0].code)
-        assertEquals("?123", bottomRow[0].label)
+        // D-635 (user decision): the page's key is the `ABC` return to letters now (was the `?123`
+        // number-layer toggle, D-531) - the number layer is no longer reachable from this page.
+        assertEquals(KeyCode.LETTERS, bottomRow[0].code)
+        assertEquals("ABC", bottomRow[0].label)
         assertEquals(KeyCode.SPACE, bottomRow[1].code)
         assertEquals(KeyCode.ENTER, bottomRow[2].code)
         assertNull(bottomRow.firstOrNull { it.char == ',' || it.char == '.' })
@@ -335,14 +337,16 @@ class SymbolLayoutTest {
     }
     
     @Test
-    fun `corrected - both pages' page-switch keys are always present, their reserved-slot hiding is AdaptKeyboardView's job`() {
+    fun `corrected - both pages' back keys are always present, their reserved-slot hiding is AdaptKeyboardView's job`() {
         val page1Row5 = SymbolLayout.rows(1)[4]
         val page2Bottom = SymbolLayout.rows(2).last()
         
         assertEquals(5, page1Row5.size)
         assertEquals(KeyCode.LETTERS, page1Row5[0].code)
         
-        assertEquals(KeyCode.NUMERIC, page2Bottom[0].code)
+        // D-635: page 2's back key is an ABC key now (it was `?123` under D-531), same slot, same
+        // reserved-but-inert treatment when the combined key is disabled.
+        assertEquals(KeyCode.LETTERS, page2Bottom[0].code)
     }
     
     @Test

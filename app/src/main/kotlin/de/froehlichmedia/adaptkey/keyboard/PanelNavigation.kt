@@ -10,8 +10,11 @@ package de.froehlichmedia.adaptkey.keyboard
  * 
  * D-531: the symbol mode's key is the `!?#` special-characters-page toggle now - the number layer itself
  * is only needed for genuinely numeric input (number/date/phone fields, which open it automatically),
- * so the letters page's own key leads to the special-characters page instead, and that page's own
- * `?123` key ([KeyCode.NUMERIC]) is the one way onto the number layer.
+ * so the letters page's own key leads to the special-characters page instead.
+ * D-635 (user decisions, 2026-12-08): the special-characters page's own key is its `ABC` return to
+ * letters, and the number layer's one manual route is the combined key's long-press (the user kept it
+ * deliberately: "kann mal praktisch sein") - the up-swipe retired with the D-19 swipe cycle, which is
+ * two-part since D-635 (letters <-> special-characters page).
  *
  * The stored values are `off` / `symbol` / `emoji` - keep them in sync with `arrays.xml`
  * (`d507_combined_key_values`). Declared with "off" first (the standing rule for pick-one settings),
@@ -49,8 +52,12 @@ enum class CombinedKeyMode {
 /**
  * Pure transition policy for the combined emoji / special-characters key and its surrounding "back"
  * affordances (L-03). D-531: the page chain is letters -(!?#)-> special-characters page -(?123)->
- * number layer -(ABC)-> letters; the D-19 swipe cycle visits the same pages in the same order, so
- * the gesture is simply the fast-forward of the key path.
+ * number layer -(ABC)-> letters; the D-19 swipe cycle visited the same pages in the same order, so
+ * the gesture was simply the fast-forward of the key path.
+ * D-635 (user decisions, 2026-12-08): the number layer left the chain and the cycle - the chain is
+ * letters -(!?#)-> special-characters page -(ABC)-> letters, the D-19 swipe is its two-part
+ * fast-forward, and the number layer stays reachable only by auto-open and the combined key's
+ * long-press (the kept manual shortcut).
  */
 object PanelNavigation {
     
@@ -86,9 +93,11 @@ object PanelNavigation {
     }
     
     /**
-     * A long-press or upward swipe on the combined key always switches straight to the numeric layer -
-     * the number page (D-531: the calculator page the reform reserved for genuinely numeric input, and
-     * the one page no key leads to any more, so the shortcut is its only direct route from letters).
+     * D-635: a long-press on the combined key switches straight to the numeric layer - the number page
+     * (the calculator page the reform reserved for genuinely numeric input). The user kept this one
+     * manual route onto the number layer deliberately ("kann mal praktisch sein") while the D-19 cycle
+     * and the up-swipe let go of the page (2026-12-08): it is now the only way an ordinary field ever
+     * shows the number layer on purpose.
      * 
      * @return the [InputSurface.SYMBOLS] page 1
      */
@@ -104,20 +113,23 @@ object PanelNavigation {
      */
     data class Page(val surface: InputSurface, val symbolPage: Int)
     
-    // D-19/D-531: letters -> special-characters page (2) -> number layer (1), cycled by a full-field
-    // horizontal swipe - the same chain the keys build (letters `!?#` -> page 2's `?123` -> page 1's
-    // `ABC`), so a swipe is simply the fast-forward of the button path.
+    // D-19/D-531: letters -> special-characters page (2), cycled by a full-field horizontal swipe -
+    // the same chain the keys build (letters `!?#` -> page 2's `ABC`), so a swipe is simply the
+    // fast-forward of the button path. D-635 (user decision): the number layer left the cycle - the
+    // swipe now toggles letters <-> special-characters page only, exactly the user's original request
+    // ("den Seitenwechsel nur zwischen Haupt- und Special-Page ermöglichen").
     private val SWIPE_CYCLE = listOf(
         Page(InputSurface.LETTERS, 1),
-        Page(InputSurface.SYMBOLS, SPECIAL_KEYS_PAGE),
-        Page(InputSurface.SYMBOLS, 1)
+        Page(InputSurface.SYMBOLS, SPECIAL_KEYS_PAGE)
     )
     
     /**
      * The surface/page a D-19 horizontal swipe moves to. A right swipe ([forward] true) advances through
-     * [letters → special-characters page → number layer] and wraps; a left swipe goes back. The emoji
-     * surface is treated as the letter view (its own tap affordance leaves it), so a swipe from emoji
-     * lands on the special-characters page.
+     * [letters → special-characters page] and wraps; a left swipe goes back. The emoji surface is treated
+     * as the letter view (its own tap affordance leaves it), so a swipe from emoji lands on the
+     * special-characters page. D-635: the number layer is outside the cycle now - a swipe from it
+     * follows its own exit affordance: backward returns to letters (its `ABC`'s destination), forward
+     * continues on to the special-characters page.
      * 
      * @param current the currently shown surface
      * @param symbolPage the current numeric/symbol page (used only when [current] is [InputSurface.SYMBOLS])
@@ -125,10 +137,14 @@ object PanelNavigation {
      * @return the surface/page to switch to
      */
     fun swipePage(current: InputSurface, symbolPage: Int, forward: Boolean): Page {
+        // D-635: the auto-opened/long-pressed number layer sits outside the two-part cycle - it is
+        // handled explicitly instead of being folded into the letter view (which would send a backward
+        // swipe around the wrap to the special page, against the layer's own ABC logic).
+        if (current == InputSurface.SYMBOLS && symbolPage != SPECIAL_KEYS_PAGE) {
+            return if (forward) Page(InputSurface.SYMBOLS, SPECIAL_KEYS_PAGE) else Page(InputSurface.LETTERS, 1)
+        }
         val normalised = if (current == InputSurface.EMOJI) InputSurface.LETTERS else current
-        val index = SWIPE_CYCLE.indexOfFirst {
-            it.surface == normalised && (normalised != InputSurface.SYMBOLS || it.symbolPage == symbolPage)
-        }.coerceAtLeast(0)
+        val index = SWIPE_CYCLE.indexOfFirst { it.surface == normalised }.coerceAtLeast(0)
         val size = SWIPE_CYCLE.size
         val next = if (forward) (index + 1) % size else (index - 1 + size) % size
         return SWIPE_CYCLE[next]

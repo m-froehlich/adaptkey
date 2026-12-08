@@ -8,21 +8,24 @@ import de.froehlichmedia.adaptkey.keyboard.KeyCode
 
 /**
  * Pure policy mapping a swipe (the key it started on, plus its [SwipeDirection]) onto a
- * [GestureAction] (§4 G-01 … G-03, the L-03 upward swipe on the combined emoji / ?123 key, §48's
- * upward-swipe settings row, and D-632's instant alt-popup swipe on the period/comma keys).
+ * [GestureAction] (§4 G-01 … G-03, §48's upward-swipe settings row, D-632's instant alt-popup swipe
+ * on the period/comma keys; the L-03 upward layer switch on the combined emoji / ?123 key retired
+ * with D-635).
  *
  * A downward swipe dismisses the keyboard regardless of the key underneath (G-03); an upward swipe
- * reveals the settings row regardless of the key underneath too (§48), except on the combined key,
- * which keeps its own upward gesture; and except on the letters surface's period/comma keys, whose
- * swipe opens their alt popup immediately (D-632 - the one per-key override, ranked before the §48
- * rule, exactly like the Space language swipe is). A horizontal swipe is key-specific: left on
- * backspace deletes a word (G-02), left / right on the space bar switches language (G-01) - but only
- * on the letters surface, and not while D-143's URL mode is active there either (D-92 / D-143: the
- * smaller space keys on the `?123` pages, and the narrower URL-mode space key, have no language of
- * their own to switch, so a horizontal swipe there is an ordinary surface swipe like everywhere else) -,
- * up on the combined key switches to the numeric/symbol layer (L-03), and left / right anywhere else
- * on the key field switches the surface/page (D-19). Everything else carries no gesture and resolves
- * to [GestureAction.NONE], leaving the touch to be handled as a tap.
+ * reveals the settings row regardless of the key underneath too (§48), with two exceptions ranked
+ * before it: the letters surface's period/comma keys, whose swipe opens their alt popup immediately
+ * (D-632 - the one per-key override, exactly like the Space language swipe is), and the combined key,
+ * whose upward swipe stays swallowed - D-635 retired its layer switch (the user kept the long-press
+ * instead), so the key's tap is its whole function, D-507's reasoning now in every of its modes. A
+ * horizontal swipe is key-specific: left on backspace deletes a word (G-02), left / right on the space
+ * bar switches language (G-01) - but only on the letters surface, and not while D-143's URL mode is
+ * active there either (D-92 / D-143: the smaller space keys on the symbol pages, and the narrower
+ * URL-mode space key, have no language of their own to switch, so a horizontal swipe there is an
+ * ordinary surface swipe like everywhere else). A horizontal swipe anywhere else on the key field
+ * switches the surface/page (D-19 - since D-635 between the letters page and the special-characters
+ * page only). Everything else carries no gesture and resolves to [GestureAction.NONE], leaving the
+ * touch to be handled as a tap.
  */
 object KeyGesture {
     
@@ -93,7 +96,10 @@ object KeyGesture {
             return GestureAction.OPEN_ALT_POPUP
         }
         // §48: an upward swipe reveals the settings row from anywhere, mirroring G-03 above - except the
-        // combined emoji/?123 key, which keeps its own L-03 upward gesture (switch to the symbol layer).
+        // combined emoji/?123 key, whose upward swipe stays swallowed: D-635 retired the L-03 layer
+        // switch (the long-press is the kept manual route onto the number layer), and the D-507
+        // reasoning - the key's tap is its whole function, no second hidden gesture - now covers every
+        // one of its modes.
         if (direction == SwipeDirection.UP && keyCode != KeyCode.SYMBOL) {
             return GestureAction.OPEN_SETTINGS_ROW
         }
@@ -116,9 +122,10 @@ object KeyGesture {
                 surfaceSwipe(direction)
             }
             
-            // L-03: swipe up on the combined emoji / ?123 key switches to the numeric/symbol layer; a
-            // horizontal swipe there is an ordinary surface swipe (D-19).
-            KeyCode.SYMBOL -> if (direction == SwipeDirection.UP) GestureAction.OPEN_SYMBOL_LAYER else surfaceSwipe(direction)
+            // L-03/D-635: the combined emoji/?123 key has no vertical gesture of its own any more - the
+            // up-swipe's layer switch retired with the two-part cycle; a horizontal swipe there is an
+            // ordinary surface swipe (D-19).
+            KeyCode.SYMBOL -> surfaceSwipe(direction)
             
             // D-19: left / right anywhere else on the key field switches the surface/page.
             else -> surfaceSwipe(direction)

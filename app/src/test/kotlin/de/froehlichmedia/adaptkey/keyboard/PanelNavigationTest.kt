@@ -26,7 +26,7 @@ class PanelNavigationTest {
     }
     
     @Test
-    fun `D-531 a long-press or swipe-up goes straight to the number layer (page 1)`() {
+    fun `D-531 D-635 a long-press goes straight to the number layer (page 1)`() {
         assertEquals(PanelNavigation.Page(InputSurface.SYMBOLS, 1), PanelNavigation.onSwitchToSymbols())
     }
     
@@ -59,23 +59,31 @@ class PanelNavigationTest {
     }
     
     @Test
-    fun `D-19 D-531 a forward swipe cycles letters to the special-characters page to the number layer and wraps`() {
+    fun `D-19 D-635 the swipe cycle is two-part - letters and the special-characters page only`() {
+        // Forward: letters -> special page -> wraps back to letters.
         assertEquals(
             PanelNavigation.Page(InputSurface.SYMBOLS, PanelNavigation.SPECIAL_KEYS_PAGE),
             PanelNavigation.swipePage(InputSurface.LETTERS, 1, forward = true)
         )
-        assertEquals(PanelNavigation.Page(InputSurface.SYMBOLS, 1), PanelNavigation.swipePage(InputSurface.SYMBOLS, PanelNavigation.SPECIAL_KEYS_PAGE, forward = true))
-        assertEquals(PanelNavigation.Page(InputSurface.LETTERS, 1), PanelNavigation.swipePage(InputSurface.SYMBOLS, 1, forward = true))
+        assertEquals(PanelNavigation.Page(InputSurface.LETTERS, 1), PanelNavigation.swipePage(InputSurface.SYMBOLS, PanelNavigation.SPECIAL_KEYS_PAGE, forward = true))
+        // Backward: the reverse.
+        assertEquals(PanelNavigation.Page(InputSurface.LETTERS, 1), PanelNavigation.swipePage(InputSurface.SYMBOLS, PanelNavigation.SPECIAL_KEYS_PAGE, forward = false))
+        assertEquals(
+            PanelNavigation.Page(InputSurface.SYMBOLS, PanelNavigation.SPECIAL_KEYS_PAGE),
+            PanelNavigation.swipePage(InputSurface.LETTERS, 1, forward = false)
+        )
     }
     
     @Test
-    fun `D-19 a backward swipe reverses the cycle`() {
-        assertEquals(PanelNavigation.Page(InputSurface.SYMBOLS, 1), PanelNavigation.swipePage(InputSurface.LETTERS, 1, forward = false))
+    fun `D-635 the number layer sits outside the cycle - a swipe from it follows its own ABC exit`() {
+        // The auto-opened/long-pressed number layer (page 1) normalises to the letter view, its own
+        // exit affordance: a forward swipe continues on to the special-characters page, a backward one
+        // returns to letters.
         assertEquals(
             PanelNavigation.Page(InputSurface.SYMBOLS, PanelNavigation.SPECIAL_KEYS_PAGE),
-            PanelNavigation.swipePage(InputSurface.SYMBOLS, 1, forward = false)
+            PanelNavigation.swipePage(InputSurface.SYMBOLS, 1, forward = true)
         )
-        assertEquals(PanelNavigation.Page(InputSurface.LETTERS, 1), PanelNavigation.swipePage(InputSurface.SYMBOLS, PanelNavigation.SPECIAL_KEYS_PAGE, forward = false))
+        assertEquals(PanelNavigation.Page(InputSurface.LETTERS, 1), PanelNavigation.swipePage(InputSurface.SYMBOLS, 1, forward = false))
     }
     
     @Test
