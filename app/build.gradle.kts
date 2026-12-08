@@ -235,6 +235,12 @@ android {
             isIncludeAndroidResources = true
             all {
                 it.useJUnitPlatform()
+                // The settings-search/hierarchy PRs (merged 2026-12-08) added four Robolectric classes,
+                // and the whole suite shares one forked worker JVM per variant - the added resident
+                // memory on top of the dictionary-heavy tests (SplitEvaluationTest's random-pair
+                // populations) OOMed the default heap mid-suite (java.lang.OutOfMemoryError: Java heap
+                // space in DictionaryAssetParser.parsePos). 2 GB keeps every existing test set green.
+                it.maxHeapSize = "2g"
             }
         }
     }
