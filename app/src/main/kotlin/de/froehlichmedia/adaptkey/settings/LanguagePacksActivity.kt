@@ -33,10 +33,12 @@ import de.froehlichmedia.adaptkey.dictionary.DictionaryLoader
 import de.froehlichmedia.adaptkey.dictionary.LanguagePackCatalog
 import de.froehlichmedia.adaptkey.dictionary.LanguagePackInstaller
 import de.froehlichmedia.adaptkey.dictionary.LanguagePackStorage
+import de.froehlichmedia.adaptkey.dictionary.PackDownloadSource
 import de.froehlichmedia.adaptkey.download.DirectDownloadJob
 import de.froehlichmedia.adaptkey.download.DirectDownloads
 import de.froehlichmedia.adaptkey.download.DownloadFileSupport
 import de.froehlichmedia.adaptkey.download.DownloadRequest
+import de.froehlichmedia.adaptkey.download.DownloadResult
 import de.froehlichmedia.adaptkey.language.ActiveLanguageStore
 import de.froehlichmedia.adaptkey.language.InstalledLanguagesStore
 import de.froehlichmedia.adaptkey.language.Language
@@ -503,6 +505,10 @@ class LanguagePacksActivity : SettingsScreenActivity() {
      * the same version/language checks and installer as a manual import. The catalog carries no per-pack
      * checksum (the hosted packs may be revised without an app release, D-308), so integrity rests on the
      * TLS transfer, the size limit and the installer's own archive validation.
+     * 
+     * An update of a pack installed by an earlier direct download is a conditional request with the
+     * validators remembered in [PackDownloadSource]: an unchanged archive ends as "already up to date"
+     * without downloading it again. A pack installed manually has none and is downloaded in full.
      */
     private fun startDirectDownload(entry: LanguagePackCatalog.Entry) {
         val activeDownloader = downloader ?: return
@@ -511,11 +517,18 @@ class LanguagePacksActivity : SettingsScreenActivity() {
         }
         val appContext = applicationContext
         val wasInstalled = entry.language in InstalledLanguagesStore.load(this)
+        val languageDir = LanguagePackStorage.languageDir(this, entry.language)
+        val conditional = if (wasInstalled) PackDownloadSource.read(languageDir, entry.downloadUrl) else null
         val job = DirectDownloadJob(
             activeDownloader,
-            DownloadRequest(entry.downloadUrl, MAX_PACK_DOWNLOAD_BYTES, allowedHosts = PACK_DOWNLOAD_HOSTS),
+            DownloadRequest(
+                entry.downloadUrl,
+                MAX_PACK_DOWNLOAD_BYTES,
+                allowedHosts = PACK_DOWNLOAD_HOSTS,
+                conditional = conditional
+            ),
             File(cacheDir, DOWNLOADED_ARCHIVE_FILE_NAME)
-        ) { file -> PackInstallOutcome(applyStagedPack(appContext, file, entry, wasInstalled), wasInstalled) }
+        ) { result, file -> PackInstallOutcome(installDownloaded(appContext, result, file, entry, wasInstalled), wasInstalled) }
         if (!job.start()) {
             // The mini-LLM screen's download is still running (one download at a time).
             Toast.makeText(this, R.string.net_busy_other, Toast.LENGTH_LONG).show()
@@ -818,6 +831,35 @@ class LanguagePacksActivity : SettingsScreenActivity() {
                     // until a future app release raises the catalog further.
                     InstalledLanguagesStore.suppressCatalogVersion(context, language, entry.version)
                 }
+            }
+            return check
+        }
+        
+        /**
+         * Online build: the install step of a direct download. A [DownloadResult.NotModified] answer means the
+         * installed pack is exactly the hosted archive - handled like an import that found the same version
+         * ([applyStagedPack]'s ALREADY_CURRENT path). A downloaded archive goes through [applyStagedPack];
+         * unless it turned out older than the installed pack, its validators are remembered for the next
+         * update check ([PackDownloadSource]).
+         */
+        private fun installDownloaded(
+            context: Context,
+            result: DownloadResult,
+            file: File,
+            entry: LanguagePackCatalog.Entry,
+            alreadyInstalled: Boolean
+        ): LanguagePackInstaller.VersionCheck {
+            if (result !is DownloadResult.Downloaded) {
+                InstalledLanguagesStore.suppressCatalogVersion(context, entry.language, entry.version)
+                return LanguagePackInstaller.VersionCheck.ALREADY_CURRENT
+            }
+            val check = applyStagedPack(context, file, entry, alreadyInstalled)
+            if (check != LanguagePackInstaller.VersionCheck.OLDER_THAN_INSTALLED) {
+                PackDownloadSource.write(
+                    LanguagePackStorage.languageDir(context, entry.language),
+                    entry.downloadUrl,
+                    result.validators
+                )
             }
             return check
         }

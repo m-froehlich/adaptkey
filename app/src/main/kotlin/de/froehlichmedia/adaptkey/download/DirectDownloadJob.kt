@@ -12,8 +12,9 @@ import java.util.concurrent.Executors
 
 /**
  * One "Download & install" run: downloads [request] into [destination] on a background thread, then hands
- * the verified file to [install] (still on that thread - the screen's own existing import code path) and
- * deletes [destination] again. Progress, the start of the install phase and the outcome are delivered on
+ * the [DownloadResult] and the verified file to [install] (still on that thread - the screen's own existing
+ * import code path) and deletes [destination] again. For [DownloadResult.NotModified] (a conditional request
+ * whose file did not change) [destination] does not exist and [install] only records the outcome. Progress, the start of the install phase and the outcome are delivered on
  * the main thread to the currently attached [Listener]; a screen re-created mid-download (rotation)
  * re-attaches to the same job, and an outcome that arrives while no listener is attached is kept until the
  * next [attach] - unless the screen was left for good ([discard]). Cancelling works during the download
@@ -30,7 +31,7 @@ class DirectDownloadJob<T>(
     private val downloader: Downloader,
     private val request: DownloadRequest,
     private val destination: File,
-    private val install: (File) -> T
+    private val install: (DownloadResult, File) -> T
 ) {
     
     /** Main-thread callbacks of a running job. */
@@ -112,7 +113,7 @@ class DirectDownloadJob<T>(
         // A download interrupted by a process death may have left its files behind.
         deleteLeftovers(destination)
         val outcome = runCatching {
-            downloader.download(request, destination, cancellation) { read, total ->
+            val downloaded = downloader.download(request, destination, cancellation) { read, total ->
                 val now = SystemClock.uptimeMillis()
                 if (now - lastProgressPost >= PROGRESS_INTERVAL_MILLIS || read == total) {
                     lastProgressPost = now
@@ -126,11 +127,13 @@ class DirectDownloadJob<T>(
             if (cancellation.isCancelled) {
                 throw DownloadException(DownloadException.Reason.CANCELLED, "cancelled")
             }
-            handler.post {
-                installing = true
-                listener?.onInstalling()
+            if (downloaded is DownloadResult.Downloaded) {
+                handler.post {
+                    installing = true
+                    listener?.onInstalling()
+                }
             }
-            install(destination)
+            install(downloaded, destination)
         }
         destination.delete()
         handler.post {

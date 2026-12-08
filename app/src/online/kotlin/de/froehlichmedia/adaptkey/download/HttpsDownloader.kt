@@ -20,6 +20,11 @@ import java.security.MessageDigest
  * SHA-256 is computed on the fly; size limit, pinned size and pinned checksum are enforced before the
  * `.part` file is renamed into place.
  *
+ * A request with [DownloadRequest.conditional] validators sends them as `If-None-Match` / `If-Modified-Since`
+ * on every hop (the same https and host checks apply); a 304 - or a 200 whose strong `ETag` and length equal
+ * the remembered ones (a server ignoring the condition) - ends in [DownloadResult.NotModified] without
+ * reading the body.
+ *
  * @param openConnection opens a connection for a URL - replaced by a fake in unit tests
  */
 class HttpsDownloader(
@@ -34,7 +39,8 @@ class HttpsDownloader(
         destination: File,
         cancellation: DownloadCancellation,
         progress: DownloadProgress
-    ) {
+    ): DownloadResult {
+        val conditional = request.conditional?.takeIf { it.isUsable }
         var url = requireAllowed(request.url, request.allowedHosts)
         var redirects = 0
         while (true) {
@@ -53,6 +59,12 @@ class HttpsDownloader(
                 // No transparent gzip: the declared length must be the real file length.
                 connection.setRequestProperty("Accept-Encoding", "identity")
                 connection.setRequestProperty("User-Agent", "AdaptKey")
+                if (conditional != null) {
+                    conditional.etag?.takeIf { it.isNotBlank() }?.let { connection.setRequestProperty("If-None-Match", it) }
+                    conditional.lastModified?.takeIf { it.isNotBlank() }?.let {
+                        connection.setRequestProperty("If-Modified-Since", it)
+                    }
+                }
                 val status = try {
                     connection.responseCode
                 } catch (e: IOException) {
@@ -74,9 +86,23 @@ class HttpsDownloader(
                             request.allowedHosts
                         )
                     }
+                    HttpURLConnection.HTTP_NOT_MODIFIED -> {
+                        if (conditional == null) {
+                            throw DownloadException(DownloadException.Reason.HTTP, "HTTP $status", status)
+                        }
+                        return DownloadResult.NotModified
+                    }
                     HttpURLConnection.HTTP_OK -> {
+                        val validators = DownloadValidators(
+                            etag = connection.getHeaderField("ETag"),
+                            lastModified = connection.getHeaderField("Last-Modified"),
+                            contentLength = connection.contentLengthLong
+                        )
+                        if (conditional != null && isSameFile(conditional, validators)) {
+                            return DownloadResult.NotModified
+                        }
                         receive(connection, request, destination, cancellation, progress)
-                        return
+                        return DownloadResult.Downloaded(validators)
                     }
                     else -> throw DownloadException(DownloadException.Reason.HTTP, "HTTP $status", status)
                 }
@@ -196,6 +222,17 @@ class HttpsDownloader(
         
         private const val BUFFER_SIZE = 64 * 1024
         private val REDIRECT_STATUSES = setOf(301, 302, 303, 307, 308)
+        
+        /**
+         * True when [current] describes the same file as the remembered [previous] although the server
+         * answered 200 - only on a strong `ETag` match plus an equal, known length (a weak ETag or a mere
+         * `Last-Modified` date is not enough to skip a download).
+         */
+        internal fun isSameFile(previous: DownloadValidators, current: DownloadValidators): Boolean {
+            val etag = current.etag ?: return false
+            return !etag.startsWith("W/") && etag == previous.etag &&
+                current.contentLength >= 0 && current.contentLength == previous.contentLength
+        }
         
         /** True when [url] parses as an absolute https URL with a host - the only kind ever fetched. */
         fun isAllowedUrl(url: String): Boolean = try {

@@ -230,7 +230,7 @@ class Tier3ModelActivity : SettingsScreenActivity() {
             activeDownloader,
             DownloadRequest(MODEL_DIRECT_URL, MODEL_SIZE_BYTES, MODEL_SIZE_BYTES, MODEL_SHA256, MODEL_DOWNLOAD_HOSTS),
             File(cacheDir, DOWNLOADED_MODEL_FILE_NAME)
-        ) { file -> file.inputStream().use { Tier3ModelInstaller.install(it, modelDir) } }
+        ) { _, file -> file.inputStream().use { Tier3ModelInstaller.install(it, modelDir) } }
         if (!job.start()) {
             // A language-pack download is still running (one download at a time).
             Toast.makeText(this, R.string.net_busy_other, Toast.LENGTH_LONG).show()

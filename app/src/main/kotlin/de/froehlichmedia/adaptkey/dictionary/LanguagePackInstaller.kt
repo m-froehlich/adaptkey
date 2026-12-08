@@ -313,6 +313,8 @@ object LanguagePackInstaller {
         if (!languageDir.isDirectory && !languageDir.mkdirs()) {
             throw IOException("cannot create language pack directory: $languageDir")
         }
+        // The files below no longer come from the remembered download (if any).
+        PackDownloadSource.delete(languageDir)
         moveToFinal(File(languageDir, WORDS_ENTRY_NAME), pack.words)
         pack.bigrams?.let { moveToFinal(File(languageDir, BIGRAMS_ENTRY_NAME), it) }
         pack.hints?.let { moveToFinal(File(languageDir, HINTS_ENTRY_NAME), it) }
@@ -340,6 +342,7 @@ object LanguagePackInstaller {
         File(languageDir, HINTS_ENTRY_NAME).delete()
         File(languageDir, ABBREVIATIONS_ENTRY_NAME).delete()
         File(languageDir, DIACRITICS_ENTRY_NAME).delete()
+        PackDownloadSource.delete(languageDir)
         val removed = File(languageDir, WORDS_ENTRY_NAME).delete()
         // Best-effort: only actually deletes once the directory is empty, exactly the state the deletes
         // above just left it in (barring a stray unrelated file, harmless either way).

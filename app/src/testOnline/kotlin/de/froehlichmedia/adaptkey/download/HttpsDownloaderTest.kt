@@ -9,6 +9,8 @@ import de.froehlichmedia.adaptkey.settings.Tier3ModelActivity
 import org.junit.jupiter.api.Assertions.assertArrayEquals
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
+import org.junit.jupiter.api.Assertions.assertNull
+import org.junit.jupiter.api.Assertions.assertSame
 import org.junit.jupiter.api.Assertions.assertThrows
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
@@ -308,5 +310,108 @@ class HttpsDownloaderTest {
         assertEquals(DownloadException.Reason.CANCELLED, error.reason)
         assertTrue(script.connections.single().disconnected)
         assertTrue(System.nanoTime() - started < TimeUnit.SECONDS.toNanos(5), "cancel must not wait for a timeout")
+    }
+    
+    private val previous = DownloadValidators("\"abc\"", "Tue, 01 Dec 2026 10:00:00 GMT", 10_000)
+    
+    private fun conditionalRequest(url: String = "https://example.org/a.zip", validators: DownloadValidators = previous) =
+        DownloadRequest(url, 1_000_000, allowedHosts = testHosts, conditional = validators)
+    
+    private fun run(script: Script, request: DownloadRequest): DownloadResult =
+        HttpsDownloader(openConnection = script::open).download(request, File(dir, "out.bin"), DownloadCancellation()) { _, _ -> }
+    
+    @Test
+    fun `a conditional request sends the validators and a 304 downloads nothing`() {
+        val script = Script({ FakeConnection(it, 304) })
+        val result = run(script, conditionalRequest())
+        assertSame(DownloadResult.NotModified, result)
+        val connection = script.connections.single()
+        assertEquals("\"abc\"", connection.getRequestProperty("If-None-Match"))
+        assertEquals("Tue, 01 Dec 2026 10:00:00 GMT", connection.getRequestProperty("If-Modified-Since"))
+        assertTrue(dir.listFiles()!!.isEmpty())
+        assertTrue(connection.disconnected)
+    }
+    
+    @Test
+    fun `an unconditional request sends no validators and treats a 304 as an HTTP failure`() {
+        val script = Script({ FakeConnection(it, 304) })
+        val error = failure(script, request("https://example.org/a.zip", 1_000_000))
+        assertEquals(DownloadException.Reason.HTTP, error.reason)
+        assertEquals(304, error.httpStatus)
+        assertNull(script.connections.single().getRequestProperty("If-None-Match"))
+        assertNull(script.connections.single().getRequestProperty("If-Modified-Since"))
+    }
+    
+    @Test
+    fun `validators without ETag or date make no conditional request`() {
+        val script = Script({ FakeConnection(it, 304) })
+        val error = failure(script, conditionalRequest(validators = DownloadValidators(null, null, 10_000)))
+        assertEquals(DownloadException.Reason.HTTP, error.reason)
+        assertNull(script.connections.single().getRequestProperty("If-None-Match"))
+    }
+    
+    @Test
+    fun `a changed file is downloaded and its new validators returned`() {
+        val headers = mapOf("ETag" to "\"def\"", "Last-Modified" to "Mon, 07 Dec 2026 09:00:00 GMT")
+        val script = Script({ FakeConnection(it, 200, headers, payload = body) })
+        val result = run(script, conditionalRequest())
+        assertTrue(result is DownloadResult.Downloaded)
+        assertEquals(
+            DownloadValidators("\"def\"", "Mon, 07 Dec 2026 09:00:00 GMT", body.size.toLong()),
+            (result as DownloadResult.Downloaded).validators
+        )
+        assertArrayEquals(body, File(dir, "out.bin").readBytes())
+    }
+    
+    @Test
+    fun `a 200 with the same strong ETag and length is not downloaded again`() {
+        var bodyRead = false
+        val script = Script({
+            FakeConnection(it, 200, mapOf("ETag" to "\"abc\""), payload = body, stream = { _ ->
+                bodyRead = true
+                ByteArrayInputStream(body)
+            })
+        })
+        assertSame(DownloadResult.NotModified, run(script, conditionalRequest()))
+        assertFalse(bodyRead)
+        assertTrue(dir.listFiles()!!.isEmpty())
+    }
+    
+    @Test
+    fun `a weak ETag match or a different length still downloads`() {
+        val weak = DownloadValidators("W/\"abc\"", null, 10_000)
+        assertFalse(HttpsDownloader.isSameFile(weak, weak))
+        assertFalse(HttpsDownloader.isSameFile(previous, previous.copy(contentLength = 9_999)))
+        assertFalse(HttpsDownloader.isSameFile(previous, previous.copy(contentLength = -1)))
+        assertTrue(HttpsDownloader.isSameFile(previous, previous.copy(lastModified = null)))
+        val script = Script({ FakeConnection(it, 200, mapOf("ETag" to "W/\"abc\""), payload = body) })
+        assertTrue(run(script, conditionalRequest(validators = weak)) is DownloadResult.Downloaded)
+    }
+    
+    @Test
+    fun `a conditional request follows redirects with the validators on every hop`() {
+        val script = Script(
+            { FakeConnection(it, 302, mapOf("Location" to "https://cdn.example.net/a.zip")) },
+            { FakeConnection(it, 304) }
+        )
+        assertSame(DownloadResult.NotModified, run(script, conditionalRequest()))
+        assertEquals(listOf("https://example.org/a.zip", "https://cdn.example.net/a.zip"), script.opened)
+        script.connections.forEach { assertEquals("\"abc\"", it.getRequestProperty("If-None-Match")) }
+    }
+    
+    @Test
+    fun `a conditional request keeps the host allowlist and https-only redirects`() {
+        val foreign = Script({ FakeConnection(it, 302, mapOf("Location" to "https://evil.example.com/a.zip")) })
+        assertEquals(DownloadException.Reason.INSECURE_URL, failure(foreign, conditionalRequest()).reason)
+        assertEquals(1, foreign.opened.size)
+        val downgrade = Script({ FakeConnection(it, 302, mapOf("Location" to "http://example.org/a.zip")) })
+        assertEquals(DownloadException.Reason.INSECURE_URL, failure(downgrade, conditionalRequest()).reason)
+        assertEquals(1, downgrade.opened.size)
+        val start = Script()
+        assertEquals(
+            DownloadException.Reason.INSECURE_URL,
+            failure(start, conditionalRequest(url = "https://evil.example.com/a.zip")).reason
+        )
+        assertTrue(start.opened.isEmpty())
     }
 }

@@ -25,9 +25,37 @@ interface Downloader {
      * @param cancellation checked between chunks; the implementation also registers an abort hook on it so
      *        that a cancel ends a blocked connect or read at once ([DownloadException.Reason.CANCELLED])
      * @param progress called on the downloading thread after every chunk
+     * @return [DownloadResult.Downloaded] with the server's validators of the file, or - only for a request
+     *         with [DownloadRequest.conditional] validators - [DownloadResult.NotModified] when the server
+     *         still serves that same file (nothing is downloaded, [destination] is not created)
      * @throws DownloadException for every expected failure (see [DownloadException.Reason])
      */
-    fun download(request: DownloadRequest, destination: File, cancellation: DownloadCancellation, progress: DownloadProgress)
+    fun download(request: DownloadRequest, destination: File, cancellation: DownloadCancellation, progress: DownloadProgress): DownloadResult
+}
+
+/** The outcome of a successful [Downloader.download]. */
+sealed class DownloadResult {
+    
+    /** The file was fetched into the destination; [validators] are what the server sent with it. */
+    class Downloaded(val validators: DownloadValidators) : DownloadResult()
+    
+    /** The server still serves the file described by [DownloadRequest.conditional] - nothing was downloaded. */
+    object NotModified : DownloadResult()
+}
+
+/**
+ * The HTTP validators a server sent with a file - remembered per installed file so that a later update check
+ * can ask "changed since?" (`If-None-Match` / `If-Modified-Since`) instead of downloading the whole file again.
+ *
+ * @property etag the `ETag` header as sent (quotes and a `W/` prefix included), or null
+ * @property lastModified the `Last-Modified` header as sent, or null
+ * @property contentLength the declared length of the file, or -1 when unknown
+ */
+data class DownloadValidators(val etag: String?, val lastModified: String?, val contentLength: Long) {
+    
+    /** True when there is anything a conditional request can use. */
+    val isUsable: Boolean
+        get() = !etag.isNullOrBlank() || !lastModified.isNullOrBlank()
 }
 
 /**
@@ -77,13 +105,16 @@ const val DOWNLOAD_PART_SUFFIX = ".part"
  * @property expectedSha256 the lowercase hex SHA-256 when known (pinned files), or null
  * @property allowedHosts the hosts the start URL and every redirect may point to - an entry also admits its
  *           subdomains (`hf.co` admits `us.aws.cdn.hf.co`)
+ * @property conditional the validators of the copy already installed, or null - makes the request
+ *           conditional, so an unchanged file ends in [DownloadResult.NotModified] without a download
  */
 class DownloadRequest(
     val url: String,
     val maxBytes: Long,
     val expectedSize: Long? = null,
     val expectedSha256: String? = null,
-    val allowedHosts: Set<String>
+    val allowedHosts: Set<String>,
+    val conditional: DownloadValidators? = null
 )
 
 /** Progress of a running download; [totalBytes] is -1 when the server did not declare a size. */
