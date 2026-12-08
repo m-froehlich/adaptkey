@@ -5,6 +5,7 @@ package de.froehlichmedia.adaptkey.dictionary
 
 import android.content.Context
 import de.froehlichmedia.adaptkey.language.Language
+import de.froehlichmedia.adaptkey.settings.LanguageResourceCaches
 import java.io.File
 import java.io.Reader
 
@@ -131,5 +132,6 @@ object LanguagePackStorage {
         // Best-effort: File.delete() on a directory only succeeds when it is already empty, exactly the
         // state the deletes above just left it in (barring a stray unrelated file, harmless either way).
         languageDir(context, language).delete()
+        LanguageResourceCaches.invalidateAll()
     }
 }

@@ -384,6 +384,10 @@ object SettingsStore {
      * @return [language]'s merged per-key map, or the compiled-in default when [language] has none
      */
     fun loadLetterHints(context: Context, language: Language = ActiveLanguageStore.load(context)): Map<Char, String> {
+        return LanguageResourceCaches.letterHints.getOrLoad(language) { readLetterHints(context, language) }
+    }
+    
+    private fun readLetterHints(context: Context, language: Language): Map<Char, String> {
         val delta = LanguageLetterHintsLoader.loadDeltaFor(context, language)
         return if (LayoutRegistry.consumesLatinHintOverlay(language)) {
             LetterHints.unionMerge(KeyboardLayout.DEFAULT_LETTER_HINTS, delta)
@@ -403,7 +407,9 @@ object SettingsStore {
      * @return [language]'s own abbreviation set, or [Abbreviations.GERMAN] when [language] has none
      */
     fun loadAbbreviations(context: Context, language: Language = ActiveLanguageStore.load(context)): Set<String> {
-        return LanguageAbbreviationsLoader.loadFor(context, language) ?: Abbreviations.GERMAN
+        return LanguageResourceCaches.abbreviations.getOrLoad(language) {
+            LanguageAbbreviationsLoader.loadFor(context, language) ?: Abbreviations.GERMAN
+        }
     }
     
     /**
@@ -420,12 +426,52 @@ object SettingsStore {
      * @return [language]'s own [DiacriticFolding]
      */
     fun loadDiacriticFolding(context: Context, language: Language = ActiveLanguageStore.load(context)): DiacriticFolding {
+        return LanguageResourceCaches.diacriticFolding.getOrLoad(language) { readDiacriticFolding(context, language) }
+    }
+    
+    private fun readDiacriticFolding(context: Context, language: Language): DiacriticFolding {
         val hardcoded = DiacriticFoldingRegistry.foldingFor(language)
         if (hardcoded !== NoOpDiacriticFolding) {
             return hardcoded
         }
         val table = LanguageDiacriticsLoader.loadFor(context, language) ?: return NoOpDiacriticFolding
         return DataDiacriticFolding(table)
+    }
+    
+    /**
+     * Loads [languages]' hints, abbreviations and diacritic folding into the in-memory cache, so later
+     * loads on the main thread do no file IO. Meant for a background thread.
+     */
+    fun prewarmLanguageResources(context: Context, languages: Collection<Language>) {
+        languages.forEach { language ->
+            loadLetterHints(context, language)
+            loadAbbreviations(context, language)
+            loadDiacriticFolding(context, language)
+        }
+    }
+    
+    /**
+     * Keys in the default preferences file that are internal bookkeeping rather than settings: writing
+     * them must not reload the configuration (see [affectsSettings]).
+     */
+    private val NON_SETTINGS_KEYS = setOf(
+        KEY_LEARNED_WORD_EXPIRY_LAST_SWEEP,
+        KEY_CALIBRATION_OFFERED,
+        KEY_LEGACY_RESORT_DELAY,
+        de.froehlichmedia.adaptkey.onboarding.OnboardingStore.KEY_COMPLETED
+    )
+    
+    /**
+     * @param key the changed key as delivered by an [SharedPreferences.OnSharedPreferenceChangeListener]
+     *        (null when the whole file was cleared)
+     * @return whether a change of [key] can change [load]'s result - false for feature-tip flags,
+     *         onboarding/calibration-offer flags and the expiry-sweep stamp
+     */
+    fun affectsSettings(key: String?): Boolean {
+        if (key == null) {
+            return true
+        }
+        return key !in NON_SETTINGS_KEYS && !key.startsWith(de.froehlichmedia.adaptkey.onboarding.FeatureTipStore.KEY_PREFIX)
     }
     
     /**

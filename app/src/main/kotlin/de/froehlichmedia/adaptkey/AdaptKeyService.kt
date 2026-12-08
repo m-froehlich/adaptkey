@@ -484,9 +484,25 @@ class AdaptKeyService : InputMethodService() {
     // onDestroy(), mirroring prefsListener's own registration discipline below.
     private val clipboardPrimaryClipListener = ClipboardManager.OnPrimaryClipChangedListener { updateClipboardPeekAvailability() }
     
-    private val prefsListener = SharedPreferences.OnSharedPreferenceChangeListener { _, _ ->
-        settings = SettingsStore.load(this)
-        applySettings()
+    // Only real settings keys reload the configuration (not feature-tip/onboarding/sweep bookkeeping),
+    // and a burst of writes (backup import, migrations) is coalesced into one reload on the next loop.
+    private val prefsListener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
+        if (SettingsStore.affectsSettings(key) && !settingsReloadPending) {
+            settingsReloadPending = true
+            handler.post(settingsReloadRunnable)
+        }
+    }
+    private var settingsReloadPending = false
+    private val settingsReloadRunnable = Runnable {
+        settingsReloadPending = false
+        val start = SystemClock.uptimeMillis()
+        val reloaded = SettingsStore.load(this)
+        val changed = reloaded != settings
+        settings = reloaded
+        if (changed) {
+            applySettings()
+        }
+        diag("AdaptKey", "settingsReload: changed=$changed tookMs=${SystemClock.uptimeMillis() - start}")
     }
     
     /**
@@ -1305,6 +1321,8 @@ class AdaptKeyService : InputMethodService() {
      */
     private fun loadDictionariesAsync() {
         Thread {
+            // Warm the per-language hint/abbreviation/diacritic caches off the main thread.
+            SettingsStore.prewarmLanguageResources(this, DictionaryLoader.activeLanguages(this))
             val loaded = DictionaryLoader.loadStores(this)
             maybeRunDailyExpirySweeps(loaded)
             handler.post { installStores(loaded) }
@@ -3504,6 +3522,8 @@ class AdaptKeyService : InputMethodService() {
     override fun onDestroy() {
         handler.removeCallbacks(resortRunnable)
         SettingsStore.prefs(this).unregisterOnSharedPreferenceChangeListener(prefsListener)
+        handler.removeCallbacks(settingsReloadRunnable)
+        settingsReloadPending = false
         OffsetStore.prefs(this).unregisterOnSharedPreferenceChangeListener(offsetModelPrefsListener)
         InstalledLanguagesStore.prefs(this).unregisterOnSharedPreferenceChangeListener(installedLanguagesPrefsListener)
         clipboardManager?.removePrimaryClipChangedListener(clipboardPrimaryClipListener)

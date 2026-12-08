@@ -5,6 +5,7 @@ package de.froehlichmedia.adaptkey.dictionary
 
 import de.froehlichmedia.adaptkey.language.InstalledLanguagesStore
 import de.froehlichmedia.adaptkey.language.Language
+import de.froehlichmedia.adaptkey.settings.LanguageResourceCaches
 import java.io.File
 import java.io.IOException
 import java.util.zip.ZipFile
@@ -109,6 +110,7 @@ object LanguagePackInstaller {
     fun install(archive: File, packDir: File, language: Language): Int {
         val pack = extract(archive, language, packDir)
         write(packDir, pack)
+        LanguageResourceCaches.invalidateAll()
         return pack.version
     }
     
