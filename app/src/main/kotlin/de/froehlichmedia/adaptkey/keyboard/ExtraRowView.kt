@@ -485,6 +485,20 @@ class ExtraRowView @JvmOverloads constructor(
     }
     
     /**
+     * How much taller (positive) or shorter (negative) the row's reserved height will be once a running
+     * open/close animation ends - 0 when idle. Lets the service report the final keyboard top to the host
+     * app once instead of on every animation frame.
+     */
+    val pendingHeightDeltaPx: Int
+        get() {
+            if (heightAnimator == null) {
+                return 0
+            }
+            val target = if (isOpen) dp(ROW_HEIGHT_DP) else 0
+            return target - (layoutParams?.height ?: 0)
+        }
+    
+    /**
      * D-132: animates [layoutParams]' `height` itself from [from] to [to] px, so the row's reserved space
      * in its parent [android.widget.LinearLayout] grows/shrinks smoothly (the standard `ValueAnimator.ofInt`
      * + `requestLayout()`-per-frame pattern - there is no dedicated Android height property to animate).

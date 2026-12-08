@@ -29,6 +29,7 @@ import android.util.TypedValue
 import android.view.Gravity
 import android.view.KeyEvent
 import android.view.View
+import android.view.ViewGroup
 import android.view.inputmethod.CursorAnchorInfo
 import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.ExtractedTextRequest
@@ -1002,9 +1003,7 @@ class AdaptKeyService : InputMethodService() {
         if (root != null && root.isAttachedToWindow) {
             val insets = ViewCompat.getRootWindowInsets(root)
             if (insets != null) {
-                val statusBars = insets.getInsets(WindowInsetsCompat.Type.statusBars())
-                val cutout = insets.getInsets(WindowInsetsCompat.Type.displayCutout())
-                val expectedTop = maxOf(statusBars.top, cutout.top)
+                val expectedTop = topInsetPaddingFor(insets)
                 // D-274: mirrors applyWindowInsetsPadding()'s own bottomInset computation exactly, including
                 // its D-260 space-touch-extension subtraction - see lastAppliedSpaceExtensionPx's own comment
                 // above for why comparing against the raw, un-subtracted inset here was wrong. D-486: the
@@ -1533,7 +1532,14 @@ class AdaptKeyService : InputMethodService() {
         applySettings()
         // D-03: show the input language on the space bar from the first frame.
         updateSpaceLabel()
-        return root
+        // A transparent full-height wrapper (see applyStableWindowLayout); it clips like the old
+        // wrap-content window did, so nothing draws above the keyboard's own top edge.
+        val wrapper = FrameLayout(this)
+        wrapper.addView(root, FrameLayout.LayoutParams(
+            FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.WRAP_CONTENT, Gravity.BOTTOM
+        ))
+        inputWrapper = wrapper
+        return wrapper
     }
     
     /**
@@ -1554,8 +1560,90 @@ class AdaptKeyService : InputMethodService() {
         onboardingView?.visibility = if (show) View.VISIBLE else View.GONE
         inputRoot?.let { root ->
             root.minimumHeight = if (show) resources.displayMetrics.heightPixels else 0
+            // The top padding depends on whether onboarding is shown (topInsetPaddingFor).
+            if (stableWindowActive && root.isAttachedToWindow) {
+                ViewCompat.getRootWindowInsets(root)?.let { insets -> applyWindowInsetsPadding(root, insets) }
+            }
             root.requestLayout()
         }
+    }
+    
+    /**
+     * Whether the IME window is kept at full height ([applyStableWindowLayout]): true outside the
+     * fullscreen (extract) mode once the input view exists.
+     */
+    private var stableWindowActive = false
+    private var inputWrapper: FrameLayout? = null
+    private val insetsLocation = IntArray(2)
+    
+    override fun setInputView(view: View?) {
+        super.setInputView(view)
+        applyStableWindowLayout()
+    }
+    
+    override fun updateFullscreenMode() {
+        super.updateFullscreenMode()
+        applyStableWindowLayout()
+    }
+    
+    /**
+     * Keeps the IME window at a constant full height with the keyboard bottom-aligned in a transparent
+     * wrapper, so page/tab/extra-row height changes only re-lay out our own views instead of resizing the
+     * window on every change (and every animation frame). [onComputeInsets] reports the visible keyboard
+     * top to the host and limits touches to it. The fullscreen extract mode keeps the platform layout.
+     */
+    private fun applyStableWindowLayout() {
+        val win = window?.window ?: return
+        val wrapper = inputWrapper ?: return
+        val stable = STABLE_WINDOW_HEIGHT && !isFullscreenMode
+        val height = if (stable) ViewGroup.LayoutParams.MATCH_PARENT else ViewGroup.LayoutParams.WRAP_CONTENT
+        if (stable && win.attributes.height != ViewGroup.LayoutParams.MATCH_PARENT) {
+            win.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
+        }
+        win.findViewById<View>(android.R.id.inputArea)?.let { area ->
+            area.layoutParams?.let { lp ->
+                if (lp.height != height) {
+                    lp.height = height
+                    area.layoutParams = lp
+                }
+            }
+        }
+        wrapper.layoutParams?.let { lp ->
+            if (lp.height != height) {
+                lp.height = height
+                wrapper.layoutParams = lp
+            }
+        }
+        if (stableWindowActive != stable) {
+            stableWindowActive = stable
+            inputRoot?.let { root ->
+                if (root.isAttachedToWindow) {
+                    ViewCompat.getRootWindowInsets(root)?.let { insets -> applyWindowInsetsPadding(root, insets) }
+                }
+            }
+        }
+    }
+    
+    override fun onComputeInsets(outInsets: InputMethodService.Insets) {
+        super.onComputeInsets(outInsets)
+        if (!stableWindowActive) {
+            return
+        }
+        val root = inputRoot ?: return
+        val decor = window?.window?.decorView ?: return
+        if (!root.isShown || root.height == 0) {
+            return
+        }
+        root.getLocationInWindow(insetsLocation)
+        val actualTop = insetsLocation[1]
+        // While the extra row animates, report where the keyboard top ends up, so the host app re-lays
+        // out once per open/close instead of on every frame.
+        val finalTop = (actualTop - (extraRow?.pendingHeightDeltaPx ?: 0)).coerceIn(0, decor.height)
+        outInsets.contentTopInsets = finalTop
+        outInsets.visibleTopInsets = finalTop
+        outInsets.touchableInsets = InputMethodService.Insets.TOUCHABLE_INSETS_REGION
+        // The union of the current and final keyboard area: constant while the row opens.
+        outInsets.touchableRegion.set(0, minOf(actualTop, finalTop).coerceAtLeast(0), decor.width, decor.height)
     }
     
     /**
@@ -1581,15 +1669,13 @@ class AdaptKeyService : InputMethodService() {
      * the real nav bar for no reason.
      */
     private fun applyWindowInsetsPadding(view: View, insets: WindowInsetsCompat) {
-        val statusBars = insets.getInsets(WindowInsetsCompat.Type.statusBars())
-        val cutout = insets.getInsets(WindowInsetsCompat.Type.displayCutout())
         val inset = resolveBottomInset(insets)
         val appliedExtensionPx = keyboardView?.setSpaceTouchExtension(inset.reclaimableGestureZonePx) ?: 0
         // D-274: recorded so windowInsetsRecheckRunnable's own "expected" computation can mirror this exact
         // subtraction instead of permanently disagreeing with it - see that field's own comment.
         lastAppliedSpaceExtensionPx = appliedExtensionPx
         val bottomInset = (inset.totalPx - appliedExtensionPx).coerceAtLeast(0)
-        view.setPadding(0, maxOf(statusBars.top, cutout.top), 0, bottomInset)
+        view.setPadding(0, topInsetPaddingFor(insets), 0, bottomInset)
         logBottomInsets(insets, inset, appliedExtensionPx, bottomInset)
     }
     
@@ -1599,6 +1685,20 @@ class AdaptKeyService : InputMethodService() {
      * computation of [applyWindowInsetsPadding] and [windowInsetsRecheckRunnable], so the two cannot drift
      * apart.
      */
+    /**
+     * The status-bar/cutout padding at the top of [inputRoot]. With the stable full-height window the
+     * window always overlaps the status bar, so the padding only applies while onboarding stretches the
+     * input view to the top - the only case in which the old wrap-content window reached it.
+     */
+    private fun topInsetPaddingFor(insets: WindowInsetsCompat): Int {
+        if (stableWindowActive && onboardingView?.visibility != View.VISIBLE) {
+            return 0
+        }
+        val statusBars = insets.getInsets(WindowInsetsCompat.Type.statusBars())
+        val cutout = insets.getInsets(WindowInsetsCompat.Type.displayCutout())
+        return maxOf(statusBars.top, cutout.top)
+    }
+    
     private fun resolveBottomInset(insets: WindowInsetsCompat): BottomInsetPolicy.Result {
         val bars = insets.getInsets(WindowInsetsCompat.Type.navigationBars())
         val gestures = insets.getInsets(WindowInsetsCompat.Type.systemGestures())
@@ -10302,6 +10402,9 @@ class AdaptKeyService : InputMethodService() {
         // Retuned 1000->500ms per direct request - the user's own first keystroke usually lands before a
         // full second elapses, which would make the correction moot by the time it ran.
         private const val WINDOW_INSETS_RECHECK_DELAY_MS = 500L
+        
+        /** Kill switch for the constant-height IME window ([applyStableWindowLayout]). */
+        private const val STABLE_WINDOW_HEIGHT = true
         
         // D-250: a single one-shot check (§104) did not catch the race reliably enough - retuned to this
         // many repeat checks, WINDOW_INSETS_RECHECK_DELAY_MS apart, on the assumption that the repeated
