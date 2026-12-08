@@ -77,6 +77,14 @@ class SettingsMapperTest {
     }
     
     @Test
+    fun `showKeyHints defaults to on and an explicit value passes through`() {
+        assertTrue(SettingsMapper.toAdaptSettings(RawSettings()).showKeyHints)
+        assertTrue(AdaptSettings().showKeyHints)
+        assertTrue(SettingsStore.DEF_SHOW_KEY_HINTS)
+        assertFalse(SettingsMapper.toAdaptSettings(RawSettings(showKeyHints = false)).showKeyHints)
+    }
+    
+    @Test
     fun `D-614 altPopupHysteresisDp defaults to 12 and clamps into 4-24`() {
         assertEquals(AdaptSettings.DEFAULT_ALT_POPUP_HYSTERESIS_DP, SettingsMapper.toAdaptSettings(RawSettings()).altPopupHysteresisDp)
         assertEquals(AdaptSettings.DEFAULT_ALT_POPUP_HYSTERESIS_DP, AdaptSettings().altPopupHysteresisDp)

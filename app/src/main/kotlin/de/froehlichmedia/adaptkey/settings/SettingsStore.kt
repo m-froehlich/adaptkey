@@ -126,6 +126,9 @@ object SettingsStore {
     // own slot (the service resolves that; the stored value stays as-is).
     const val KEY_SHOW_BOTTOM_ROW_EMOJI_KEY = "d555_bottom_row_emoji_key"
     
+    // Whether the keys' corner long-press glyphs are drawn. Draw-only - the popup is unaffected.
+    const val KEY_SHOW_KEY_HINTS = "show_key_hints"
+    
     /**
      * D-389: epoch millis the daily [de.froehlichmedia.adaptkey.dictionary.LearnedWordExpirySweep] last
      * actually ran - internal throttling bookkeeping, not a user-facing setting (no `settings_*.xml`
@@ -236,6 +239,9 @@ object SettingsStore {
     /** Default stored boolean for the D-555 bottom-row emoji-key toggle (on - default-on per the plan). */
     const val DEF_SHOW_BOTTOM_ROW_EMOJI_KEY = true
     
+    /** Default for [KEY_SHOW_KEY_HINTS] (on - today's behaviour). */
+    const val DEF_SHOW_KEY_HINTS = true
+    
     /**
      * @param context any valid context
      * @return the shared default preferences backing both the settings screen and this store
@@ -311,7 +317,8 @@ object SettingsStore {
             backspaceRepeatInitialDelayMs = p.getInt(KEY_BACKSPACE_REPEAT_INITIAL_DELAY, DEF_BACKSPACE_REPEAT_INITIAL_DELAY).toLong(),
             bottomInsetModeKey = p.getString(KEY_BOTTOM_INSET_MODE, null),
             showApostropheKey = p.getBoolean(KEY_SHOW_APOSTROPHE_KEY, DEF_SHOW_APOSTROPHE_KEY),
-            showBottomRowEmojiKey = p.getBoolean(KEY_SHOW_BOTTOM_ROW_EMOJI_KEY, DEF_SHOW_BOTTOM_ROW_EMOJI_KEY)
+            showBottomRowEmojiKey = p.getBoolean(KEY_SHOW_BOTTOM_ROW_EMOJI_KEY, DEF_SHOW_BOTTOM_ROW_EMOJI_KEY),
+            showKeyHints = p.getBoolean(KEY_SHOW_KEY_HINTS, DEF_SHOW_KEY_HINTS)
         )
         return SettingsMapper.toAdaptSettings(raw)
     }
@@ -514,6 +521,7 @@ object SettingsStore {
         KEY_SHOW_APOSTROPHE_KEY,
         KEY_COMBINED_KEY_MODE,
         KEY_SHOW_BOTTOM_ROW_EMOJI_KEY,
+        KEY_SHOW_KEY_HINTS,
         KEY_SPACE_BELOW_NUMBER_ROW,
         KEY_SPACE_ABOVE_SPACE_ROW,
         KEY_SPACE_WEIGHT,

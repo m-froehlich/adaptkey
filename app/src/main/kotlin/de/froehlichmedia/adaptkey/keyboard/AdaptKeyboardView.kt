@@ -660,6 +660,14 @@ class AdaptKeyboardView @JvmOverloads constructor(
             invalidate()
         }
     
+    /** Whether the corner long-press glyphs are drawn ([KeyCornerHints]); draw-only, the popup is unaffected. */
+    var showKeyHints: Boolean = true
+        set(value) {
+            if (field == value) return
+            field = value
+            invalidate()
+        }
+    
     /**
      * D-507 (replacing D-59's `symbolKeyEnabled` boolean): what the bottom-row combined key's slot
      * carries - the `?123` numeric/symbol toggle (the default), the emoji panel, or nothing. Only the
@@ -1491,9 +1499,7 @@ class AdaptKeyboardView @JvmOverloads constructor(
             
             val hint = key.hint
             val leftHint = key.leftHint
-            // D-47 / §49: no "123" corner hint on the combined key - it always already reads "?123".
-            val suppressHint = key.code == KeyCode.SYMBOL
-            if (!suppressHint) {
+            if (KeyCornerHints.visible(key.code, showKeyHints)) {
                 if (hint != null) {
                     canvas.drawText(cornerHintDisplayTextFor(key, hint), rect.right - dp(6f), rect.top + dp(14f), hintPaint)
                 } else if (isSignFlipKey(key)) {

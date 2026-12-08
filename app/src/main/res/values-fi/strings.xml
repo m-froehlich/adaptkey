@@ -167,6 +167,8 @@
     <string name="d507_combined_key_summary">Mitä alimmalla rivillä oleva yhdistetty näppäin tekee: siirtyminen erikoismerkkien sivulle (!?#), emoji-paneelin avaaminen tai ei mitään - näppäin katoaa ja sen paikka jää tyhjäksi (D-507).</string>
     <string name="d555_emoji_key_title">Emoji-näppäin</string>
     <string name="d555_emoji_key_summary">Näytä emoji-näppäin (heti erikoismerkkinäppäimen oikealla puolella). Pilkku ja piste luovuttavat sitä varten ylimääräisen leveytensä kirjaimen leveyden yltä. Pois käytöstä: alarivi kuten ennen.</string>
+    <string name="show_key_hints_title">Näytä pitkän painalluksen merkit näppäimissä</string>
+    <string name="show_key_hints_summary">Näytä pitkällä painalluksella saatavat vaihtoehtoiset merkit näppäinten kulmissa. Pois: siistimmät näppäimet; pitkä painallus toimii edelleen.</string>
     <string name="d507_mode_off">Pois</string>
     <string name="d507_mode_symbols">Vain !?#</string>
     <string name="d507_mode_emoji">Vain emojit</string>

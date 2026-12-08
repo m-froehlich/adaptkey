@@ -137,6 +137,19 @@ class SettingsStoreRoboTest {
     }
     
     @Test
+    fun showKeyHintsDefaultsOnWithNoKeyWrittenAndAnExplicitStoredValueWins() {
+        val context = RuntimeEnvironment.getApplication()
+        val prefs = PreferenceManager.getDefaultSharedPreferences(context)
+        
+        assertTrue(SettingsStore.load(context).showKeyHints)
+        assertFalse(prefs.contains(SettingsStore.KEY_SHOW_KEY_HINTS))
+        
+        prefs.edit().putBoolean(SettingsStore.KEY_SHOW_KEY_HINTS, false).commit()
+        
+        assertFalse(SettingsStore.load(context).showKeyHints)
+    }
+    
+    @Test
     fun d507FreshInstallDefaultsToTheSymbolModeWithNoKeysWritten() {
         val context = RuntimeEnvironment.getApplication()
         val prefs = PreferenceManager.getDefaultSharedPreferences(context)

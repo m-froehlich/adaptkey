@@ -167,6 +167,8 @@
     <string name="d507_combined_key_summary">Co robi klawisz kombinowany w dolnym rzędzie: przejście na stronę znaków specjalnych (!?#), otwieranie panelu emoji albo nic - klawisz znika, a jego miejsce pozostaje puste (D-507).</string>
     <string name="d555_emoji_key_title">Klawisz emoji</string>
     <string name="d555_emoji_key_summary">Pokaż klawisz emoji (bezpośrednio na prawo od klawisza znaków specjalnych). Przecinek i kropka oddają na to swoją nadwyżkę szerokości ponad szerokość litery. Wyłączone: dolny rząd jak wcześniej.</string>
+    <string name="show_key_hints_title">Pokazuj symbole długiego naciśnięcia na klawiszach</string>
+    <string name="show_key_hints_summary">Wyświetlaj w rogach klawiszy znaki alternatywne dostępne po długim naciśnięciu. Wyłączone: czystsze klawisze; długie naciśnięcie nadal działa.</string>
     <string name="d507_mode_off">Wyłączone</string>
     <string name="d507_mode_symbols">Tylko !?#</string>
     <string name="d507_mode_emoji">Tylko emoji</string>

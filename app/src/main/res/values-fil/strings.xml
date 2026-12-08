@@ -167,6 +167,8 @@
     <string name="d507_combined_key_summary">Ano ang ginagawa ng pinagsamang pindutan sa pinakailalim na hanay: paglipat sa pahina ng mga espesyal na karakter (!?#), pagbukas ng emoji panel, o wala - mawawala ang pindutan at mananatiling bakante ang puwang nito (D-507).</string>
     <string name="d555_emoji_key_title">Emoji key</string>
     <string name="d555_emoji_key_summary">Ipakita ang emoji key (kanan agad ng special-characters key). Ang kuwit at tuldok ay nagbibigay ng kanilang dagdag na lapad sa itaas ng lapad ng titik. Naka-off: ilalim na hanay gaya ng dati.</string>
+    <string name="show_key_hints_title">Ipakita ang mga simbolo ng long-press sa mga key</string>
+    <string name="show_key_hints_summary">Ipakita sa sulok ng mga key ang mga alternatibong character na makukuha sa long-press. Naka-off: mas malinis na mga key; gumagana pa rin ang long-press.</string>
     <string name="d507_mode_off">Naka-off</string>
     <string name="d507_mode_symbols">!?# lang</string>
     <string name="d507_mode_emoji">Emoji lang</string>
