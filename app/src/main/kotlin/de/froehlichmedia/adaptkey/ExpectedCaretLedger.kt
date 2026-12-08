@@ -8,11 +8,11 @@ package de.froehlichmedia.adaptkey
  * onUpdateSelection echoes can be classified without a synchronous editor read.
  *
  * Echoes arrive asynchronously and lag behind local state (see [SelectionTruth]). An echo that matches
- * an *outstanding* entry - recorded, not yet echoed, not expired - is a stale echo of our own edit and
- * needs no ground-truth IPC. Entries are retired as soon as an echo matches them or any later entry
- * (the match is taken against the latest entry with that caret, so retirement is as aggressive as
- * possible), which keeps a user tap that lands on an already-echoed position from ever being mistaken
- * for a stale echo; [ttlMs] bounds anything an editor never echoes (coalesced batch states).
+ * the *oldest outstanding* entry - recorded, not yet echoed, not expired, next in issue order - is a stale
+ * echo of our own edit and needs no ground-truth IPC, as long as the editor has echoed every own caret so far
+ * ([echoesInOrder]). An echo matching a newer entry retires everything up to it and marks the editor as
+ * skipping echoes, so a user tap that lands on an already-echoed position or behind a coalesced echo is
+ * never mistaken for a stale echo; [ttlMs] bounds anything an editor never echoes.
  *
  * The ledger also tracks a "settled" state: the most recent echo confirmed the most recent recorded
  * caret. Together with the caller's editor-mutation serial (any later write invalidates it) this lets
@@ -33,10 +33,21 @@ class ExpectedCaretLedger(
     private var settledCaret = -1
     private var settledNoOp = false
     private var settledMutationSerial = -1L
+    private var echoSkipped = false
+    private var lastReportedCaret = -1
+    
+    /**
+     * False once this connection skipped the echo of an own caret (an echo matched a newer entry). On
+     * such editors an in-order match no longer proves a stale echo - a user tap can land on an own caret
+     * whose echo was coalesced away - so callers must verify with a read.
+     */
+    val echoesInOrder: Boolean
+        get() = !echoSkipped
     
     /**
      * Records the caret an edit just issued is expected to leave behind. Clears the settled state - a new
-     * own edit is in flight.
+     * own edit is in flight. A caret equal to the newest outstanding entry (or, with none outstanding, to
+     * the last reported caret) is merged into it, since the editor sends no selection echo for it.
      *
      * @param caret the absolute collapsed caret position the edit produces
      * @param nowMs the current uptime
@@ -47,6 +58,18 @@ class ExpectedCaretLedger(
         if (caret < 0) {
             return
         }
+        clearSettled()
+        // The editor reports a selection only when it changes: an edit leaving the caret where the
+        // previous own edit (or the last report) put it gets no echo of its own.
+        if (size > 0 && carets[size - 1] == caret) {
+            times[size - 1] = nowMs
+            noOps[size - 1] = reclaimNoOp
+            mutationSerials[size - 1] = mutationSerial
+            return
+        }
+        if (size == 0 && caret == lastReportedCaret) {
+            return
+        }
         if (size == capacity) {
             removeFirst(1)
         }
@@ -55,26 +78,32 @@ class ExpectedCaretLedger(
         noOps[size] = reclaimNoOp
         mutationSerials[size] = mutationSerial
         size++
-        clearSettled()
     }
     
     /**
      * Feeds one onUpdateSelection echo through the ledger.
      *
-     * @return true when the echo matched an outstanding expected caret (a stale or in-sync echo of the
-     *   IME's own edit); false when it matched nothing the ledger knows about
+     * @return the index of the matched outstanding entry in issue order (0 = the oldest, i.e. the echo
+     *   arrived in order), or [NO_MATCH]. Only an in-order match proves a stale echo: an editor that
+     *   skips echoes can deliver a user tap onto a newer own caret whose echo never came.
      */
-    fun onEcho(selStart: Int, selEnd: Int, nowMs: Long): Boolean {
+    fun onEcho(selStart: Int, selEnd: Int, nowMs: Long): Int {
         expire(nowMs)
+        lastReportedCaret = if (selStart == selEnd) selStart else -1
         if (selStart != selEnd) {
             clearSettled()
-            return false
+            return NO_MATCH
         }
         var match = -1
-        for (i in size - 1 downTo 0) {
-            if (carets[i] == selStart) {
-                match = i
-                break
+        if (size > 0 && carets[0] == selStart) {
+            // Next echo in issue order.
+            match = 0
+        } else {
+            for (i in size - 1 downTo 1) {
+                if (carets[i] == selStart) {
+                    match = i
+                    break
+                }
             }
         }
         if (match < 0) {
@@ -82,7 +111,11 @@ class ExpectedCaretLedger(
             if (selStart != settledCaret) {
                 clearSettled()
             }
-            return false
+            return NO_MATCH
+        }
+        if (match > 0) {
+            // Earlier own carets were never echoed: this editor coalesces or skips echoes.
+            echoSkipped = true
         }
         if (match == size - 1) {
             settledCaret = carets[match]
@@ -92,7 +125,7 @@ class ExpectedCaretLedger(
             clearSettled()
         }
         removeFirst(match + 1)
-        return true
+        return match
     }
     
     /**
@@ -117,6 +150,8 @@ class ExpectedCaretLedger(
     /** Forgets everything (field change, connection loss). */
     fun clear() {
         size = 0
+        echoSkipped = false
+        lastReportedCaret = -1
         clearSettled()
     }
     
@@ -151,5 +186,6 @@ class ExpectedCaretLedger(
     companion object {
         const val DEFAULT_CAPACITY = 16
         const val DEFAULT_TTL_MS = 1000L
+        const val NO_MATCH = -1
     }
 }

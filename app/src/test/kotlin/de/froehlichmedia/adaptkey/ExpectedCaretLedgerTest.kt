@@ -20,8 +20,51 @@ class ExpectedCaretLedgerTest {
         val ledger = ExpectedCaretLedger()
         ledger.record(5, nowMs = 0, mutationSerial = 1)
         ledger.record(6, nowMs = 1, mutationSerial = 2)
-        assertTrue(ledger.onEcho(6, 6, nowMs = 2))
+        assertTrue(ledger.onEcho(6, 6, nowMs = 2) >= 0)
         assertEquals(0, ledger.outstanding(nowMs = 2))
+    }
+    
+    @Test
+    fun `in-order echoes on a non-skipping editor keep the ledger trusted`() {
+        val ledger = ExpectedCaretLedger()
+        ledger.record(11, nowMs = 0, mutationSerial = 1)
+        ledger.record(12, nowMs = 1, mutationSerial = 2)
+        assertEquals(0, ledger.onEcho(11, 11, nowMs = 2))
+        assertEquals(0, ledger.onEcho(12, 12, nowMs = 3))
+        assertTrue(ledger.echoesInOrder)
+    }
+    
+    @Test
+    fun `a skipped echo marks the editor untrusted for in-order matches`() {
+        // The editor coalesced A+1 into A+2's echo. Later, typing 'b','c' fast leaves A+3, A+4
+        // outstanding and the user taps back to A+3 with only that final state echoed: index 0 matches,
+        // but the editor is known to skip echoes, so the caller must verify with a read.
+        val ledger = ExpectedCaretLedger()
+        ledger.record(11, nowMs = 0, mutationSerial = 1)
+        ledger.record(12, nowMs = 1, mutationSerial = 2)
+        assertEquals(1, ledger.onEcho(12, 12, nowMs = 2))
+        assertFalse(ledger.echoesInOrder)
+        ledger.record(13, nowMs = 3, mutationSerial = 3)
+        ledger.record(14, nowMs = 4, mutationSerial = 4)
+        assertEquals(0, ledger.onEcho(13, 13, nowMs = 5))
+        assertFalse(ledger.echoesInOrder)
+        ledger.clear()
+        assertTrue(ledger.echoesInOrder)
+    }
+    
+    @Test
+    fun `an edit leaving the caret unchanged merges instead of waiting for an echo`() {
+        // The editor reports no selection change for it, so a separate entry would later look skipped.
+        val ledger = ExpectedCaretLedger()
+        ledger.record(5, nowMs = 0, mutationSerial = 1)
+        ledger.record(5, nowMs = 1, mutationSerial = 2)
+        assertEquals(1, ledger.outstanding(nowMs = 1))
+        assertEquals(0, ledger.onEcho(5, 5, nowMs = 2))
+        ledger.record(5, nowMs = 3, mutationSerial = 3)
+        assertEquals(0, ledger.outstanding(nowMs = 3))
+        ledger.record(6, nowMs = 4, mutationSerial = 4)
+        assertEquals(0, ledger.onEcho(6, 6, nowMs = 5))
+        assertTrue(ledger.echoesInOrder)
     }
     
     @Test
@@ -30,9 +73,9 @@ class ExpectedCaretLedgerTest {
         val ledger = ExpectedCaretLedger()
         ledger.record(10, nowMs = 0, mutationSerial = 1)
         ledger.record(11, nowMs = 1, mutationSerial = 2)
-        assertTrue(ledger.onEcho(10, 10, nowMs = 5))
+        assertTrue(ledger.onEcho(10, 10, nowMs = 5) >= 0)
         assertEquals(1, ledger.outstanding(nowMs = 5))
-        assertTrue(ledger.onEcho(11, 11, nowMs = 6))
+        assertTrue(ledger.onEcho(11, 11, nowMs = 6) >= 0)
         assertEquals(0, ledger.outstanding(nowMs = 6))
     }
     
@@ -43,10 +86,10 @@ class ExpectedCaretLedgerTest {
         ledger.record(1, nowMs = 0, mutationSerial = 1)
         ledger.record(2, nowMs = 1, mutationSerial = 2)
         ledger.record(3, nowMs = 2, mutationSerial = 3)
-        assertTrue(ledger.onEcho(1, 1, nowMs = 3))
-        assertTrue(ledger.onEcho(2, 2, nowMs = 4))
-        assertTrue(ledger.onEcho(3, 3, nowMs = 5))
-        assertFalse(ledger.onEcho(2, 2, nowMs = 400))
+        assertTrue(ledger.onEcho(1, 1, nowMs = 3) >= 0)
+        assertTrue(ledger.onEcho(2, 2, nowMs = 4) >= 0)
+        assertTrue(ledger.onEcho(3, 3, nowMs = 5) >= 0)
+        assertEquals(ExpectedCaretLedger.NO_MATCH, ledger.onEcho(2, 2, nowMs = 400))
     }
     
     @Test
@@ -55,27 +98,30 @@ class ExpectedCaretLedgerTest {
         val ledger = ExpectedCaretLedger()
         ledger.record(7, nowMs = 0, mutationSerial = 1)
         ledger.record(9, nowMs = 0, mutationSerial = 2)
-        assertTrue(ledger.onEcho(9, 9, nowMs = 1))
-        assertFalse(ledger.onEcho(7, 7, nowMs = 2))
+        assertTrue(ledger.onEcho(9, 9, nowMs = 1) >= 0)
+        assertEquals(ExpectedCaretLedger.NO_MATCH, ledger.onEcho(7, 7, nowMs = 2))
     }
     
     @Test
-    fun `repeated caret values match the latest entry`() {
-        // Type, backspace: 3,4,3. The first echo 3 retires all three; the late echo 4 falls back to IPC.
+    fun `repeated caret values match in issue order`() {
+        // Type, backspace: 3,4,3 - echoed in order, each retires one entry.
         val ledger = ExpectedCaretLedger()
         ledger.record(3, nowMs = 0, mutationSerial = 1)
         ledger.record(4, nowMs = 1, mutationSerial = 2)
         ledger.record(3, nowMs = 2, mutationSerial = 3)
-        assertTrue(ledger.onEcho(3, 3, nowMs = 3))
-        assertFalse(ledger.onEcho(4, 4, nowMs = 4))
+        assertEquals(0, ledger.onEcho(3, 3, nowMs = 3))
+        assertEquals(0, ledger.onEcho(4, 4, nowMs = 4))
+        assertEquals(0, ledger.onEcho(3, 3, nowMs = 5))
+        assertEquals(ExpectedCaretLedger.NO_MATCH, ledger.onEcho(4, 4, nowMs = 6))
+        assertTrue(ledger.echoesInOrder)
     }
     
     @Test
     fun `unknown carets and real selections never match`() {
         val ledger = ExpectedCaretLedger()
         ledger.record(5, nowMs = 0, mutationSerial = 1)
-        assertFalse(ledger.onEcho(4, 4, nowMs = 1))
-        assertFalse(ledger.onEcho(5, 8, nowMs = 1))
+        assertEquals(ExpectedCaretLedger.NO_MATCH, ledger.onEcho(4, 4, nowMs = 1))
+        assertEquals(ExpectedCaretLedger.NO_MATCH, ledger.onEcho(5, 8, nowMs = 1))
         assertEquals(1, ledger.outstanding(nowMs = 1))
     }
     
@@ -83,7 +129,7 @@ class ExpectedCaretLedgerTest {
     fun `entries expire after the ttl`() {
         val ledger = ExpectedCaretLedger(ttlMs = 100)
         ledger.record(5, nowMs = 0, mutationSerial = 1)
-        assertFalse(ledger.onEcho(5, 5, nowMs = 101))
+        assertEquals(ExpectedCaretLedger.NO_MATCH, ledger.onEcho(5, 5, nowMs = 101))
     }
     
     @Test
@@ -93,7 +139,7 @@ class ExpectedCaretLedgerTest {
         ledger.record(2, nowMs = 0, mutationSerial = 2)
         ledger.record(3, nowMs = 0, mutationSerial = 3)
         assertEquals(2, ledger.outstanding(nowMs = 0))
-        assertFalse(ledger.onEcho(1, 1, nowMs = 1))
+        assertEquals(ExpectedCaretLedger.NO_MATCH, ledger.onEcho(1, 1, nowMs = 1))
     }
     
     @Test
@@ -107,7 +153,7 @@ class ExpectedCaretLedgerTest {
     fun `clear forgets outstanding entries and the settled state`() {
         val ledger = ExpectedCaretLedger()
         ledger.record(5, nowMs = 0, mutationSerial = 1, reclaimNoOp = true)
-        assertTrue(ledger.onEcho(5, 5, nowMs = 1))
+        assertTrue(ledger.onEcho(5, 5, nowMs = 1) >= 0)
         ledger.record(6, nowMs = 2, mutationSerial = 2)
         ledger.clear()
         assertEquals(0, ledger.outstanding(nowMs = 2))
@@ -119,7 +165,7 @@ class ExpectedCaretLedgerTest {
         val ledger = ExpectedCaretLedger()
         ledger.record(12, nowMs = 0, mutationSerial = 7, reclaimNoOp = true)
         assertEquals(-1, ledger.settledNoOpCaret(currentMutationSerial = 7))
-        assertTrue(ledger.onEcho(12, 12, nowMs = 5))
+        assertTrue(ledger.onEcho(12, 12, nowMs = 5) >= 0)
         assertEquals(12, ledger.settledNoOpCaret(currentMutationSerial = 7))
         assertEquals(-1, ledger.settledNoOpCaret(currentMutationSerial = 8))
     }
@@ -128,7 +174,7 @@ class ExpectedCaretLedgerTest {
     fun `a commit not known to be a no-op never settles as one`() {
         val ledger = ExpectedCaretLedger()
         ledger.record(12, nowMs = 0, mutationSerial = 7, reclaimNoOp = false)
-        assertTrue(ledger.onEcho(12, 12, nowMs = 5))
+        assertTrue(ledger.onEcho(12, 12, nowMs = 5) >= 0)
         assertEquals(-1, ledger.settledNoOpCaret(currentMutationSerial = 7))
     }
     
@@ -137,7 +183,7 @@ class ExpectedCaretLedgerTest {
         val ledger = ExpectedCaretLedger()
         ledger.record(12, nowMs = 0, mutationSerial = 1, reclaimNoOp = true)
         ledger.record(13, nowMs = 1, mutationSerial = 2)
-        assertTrue(ledger.onEcho(12, 12, nowMs = 2))
+        assertTrue(ledger.onEcho(12, 12, nowMs = 2) >= 0)
         assertEquals(-1, ledger.settledNoOpCaret(currentMutationSerial = 2))
     }
     
@@ -145,10 +191,10 @@ class ExpectedCaretLedgerTest {
     fun `a repeated echo of the settled caret keeps it settled, any other echo clears it`() {
         val ledger = ExpectedCaretLedger()
         ledger.record(12, nowMs = 0, mutationSerial = 1, reclaimNoOp = true)
-        assertTrue(ledger.onEcho(12, 12, nowMs = 1))
-        assertFalse(ledger.onEcho(12, 12, nowMs = 2))
+        assertTrue(ledger.onEcho(12, 12, nowMs = 1) >= 0)
+        assertEquals(ExpectedCaretLedger.NO_MATCH, ledger.onEcho(12, 12, nowMs = 2))
         assertEquals(12, ledger.settledNoOpCaret(currentMutationSerial = 1))
-        assertFalse(ledger.onEcho(11, 11, nowMs = 3))
+        assertEquals(ExpectedCaretLedger.NO_MATCH, ledger.onEcho(11, 11, nowMs = 3))
         assertEquals(-1, ledger.settledNoOpCaret(currentMutationSerial = 1))
     }
     
@@ -156,7 +202,7 @@ class ExpectedCaretLedgerTest {
     fun `a new record clears the settled state`() {
         val ledger = ExpectedCaretLedger()
         ledger.record(12, nowMs = 0, mutationSerial = 1, reclaimNoOp = true)
-        assertTrue(ledger.onEcho(12, 12, nowMs = 1))
+        assertTrue(ledger.onEcho(12, 12, nowMs = 1) >= 0)
         ledger.record(13, nowMs = 2, mutationSerial = 1)
         assertEquals(-1, ledger.settledNoOpCaret(currentMutationSerial = 1))
     }
@@ -165,8 +211,8 @@ class ExpectedCaretLedgerTest {
     fun `a selection echo clears the settled state`() {
         val ledger = ExpectedCaretLedger()
         ledger.record(12, nowMs = 0, mutationSerial = 1, reclaimNoOp = true)
-        assertTrue(ledger.onEcho(12, 12, nowMs = 1))
-        assertFalse(ledger.onEcho(10, 12, nowMs = 2))
+        assertTrue(ledger.onEcho(12, 12, nowMs = 1) >= 0)
+        assertEquals(ExpectedCaretLedger.NO_MATCH, ledger.onEcho(10, 12, nowMs = 2))
         assertEquals(-1, ledger.settledNoOpCaret(currentMutationSerial = 1))
     }
 }

@@ -2289,7 +2289,10 @@ class AdaptKeyService : InputMethodService() {
         selectionCollapsed = newSelStart == newSelEnd
         liveSelectionEnd = newSelEnd
         selectionEchoSerial++
-        val echoMatchesOwnEdit = caretLedger.onEcho(newSelStart, newSelEnd, SystemClock.uptimeMillis())
+        // Only the next echo in issue order, on an editor that has echoed every own caret so far, proves a
+        // stale echo; anything else keeps the ground-truth read below.
+        val echoMatchesOwnEdit = caretLedger.onEcho(newSelStart, newSelEnd, SystemClock.uptimeMillis()) == 0 &&
+            caretLedger.echoesInOrder
         // D-492 (2026-10-30 paste shape): the editor's own composing-span report, recorded the same
         // unconditional way - see lastEchoComposingSpanPresent's own field KDoc for what consumes it
         // (and what must never: any destructive decision, per spec invariant 2).
@@ -2376,8 +2379,8 @@ class AdaptKeyService : InputMethodService() {
         // edit (ignore it, newer state is already correct); truth elsewhere means a genuinely external
         // change that must reset the composing state exactly as before. The extra IPC read only ever
         // happens for mismatching callbacks - the in-sync common case above stays read-free.
-        // An echo matching a caret one of our own edits produced and that has not been echoed yet is
-        // such a stale echo by construction - no ground-truth read needed (ExpectedCaretLedger).
+        // An in-order echo of a caret one of our own edits produced, on an editor that never skipped an
+        // own echo, is such a stale echo by construction - no ground-truth read needed (ExpectedCaretLedger).
         if (echoMatchesOwnEdit) {
             diag("AdaptKeyJitter", "onUpdateSelection: STALE ECHO of own edit (ledger, expected=$expected, reported=[$newSelStart,$newSelEnd]) - ignored without IPC")
             return
