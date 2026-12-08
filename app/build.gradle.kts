@@ -176,8 +176,20 @@ android {
         // documented in the plan's section 5 addendum. Full suite green on the bumped state (2,204 per
         // variant, 0 failures); device-glance build follows this commit - the device round accepts on
         // 1.4.34/670; push rides the user's own git push.
-        versionCode = 670
-        versionName = "1.4.34"
+        // The external-PR merge round's concluding bump (2026-12-08): four of nielstron's open GitHub
+        // PRs merged merge-first into the moved-forward main, each with its own review verdict riding
+        // the merge commit - PR 24 (the apostrophe key becomes three-way: never / English layouts only /
+        // all layouts, the D-515 boolean migrating once, key aligned to d515_apostrophe_key_mode), PR 27
+        // (address-book names as in-memory known words behind an opt-in switch sharing the D-191
+        // permission flow, never persisted nor learned, key aligned to d191_contact_names_enabled), PR
+        // 31 (the Enable / Switch to AdaptKey row at the top of the settings root, never persisted), PR
+        // 34 (the backspace repeat-speed slider, 50-300 % in steps over every repeat tick delay with a
+        // 15 ms floor, key aligned to d508_backspace_repeat_speed_percent). All four ported onto the
+        // split settings screens with search-keyword rows and grown hierarchy pins. Full suite green on
+        // the bumped state (2,265 per variant, 0 failures, +61 over the pre-merge 2,204); the
+        // device-glance build follows this commit; push rides the user's own git push.
+        versionCode = 671
+        versionName = "1.4.35"
         // The ONNX Runtime native libs (tier-3 mini-LLM) ship per ABI; keep only the ones real phones
         // use (arm64 + 32-bit arm), dropping the emulator-only x86/x86_64 libs (~43 MB). Device testing
         // of tier 3 therefore needs an arm device, not an x86_64 emulator.

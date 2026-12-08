@@ -13,6 +13,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 
 /**
@@ -24,7 +25,11 @@ import org.robolectric.annotation.Config
 class BackspaceRepeatSpeedPreferenceRoboTest {
     
     private fun preference(): LabeledSeekBarPreference {
-        val activity = Robolectric.buildActivity(SettingsActivity::class.java).setup().get()
+        val application = RuntimeEnvironment.getApplication()
+        val controller = Robolectric.buildActivity(SettingsActivity::class.java).setup()
+        val activity = controller.get()
+        controller.newIntent(SettingsActivity.intentFor(application, SettingsScreens.KEYS, SettingsStore.KEY_BACKSPACE_REPEAT_SPEED))
+        activity.supportFragmentManager.executePendingTransactions()
         val fragment = activity.supportFragmentManager.findFragmentById(R.id.settings_container) as PreferenceFragmentCompat
         val preference = fragment.findPreference<LabeledSeekBarPreference>(SettingsStore.KEY_BACKSPACE_REPEAT_SPEED)
         assertNotNull("the setting must be a labelled slider", preference)

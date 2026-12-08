@@ -55,6 +55,12 @@ class SettingsSearchRoboTest {
         assertNotNull("index not built", activity.searchIndex)
     }
 
+    /** The root page's titles: the keyboard-setup row (visible here - no IME is enabled in the test
+     *  environment) first, then one entry per screen. */
+    private fun rootTitles(): List<String> =
+        listOf(activity.getString(R.string.keyboard_setup_enable_title)) +
+            SettingsScreens.all.map { activity.getString(it.titleRes) }
+
     private fun idle() = shadowOf(Looper.getMainLooper()).idle()
 
     private fun shownFragment(): SettingsActivity.SettingsFragment {
@@ -113,19 +119,18 @@ class SettingsSearchRoboTest {
         activity.onBackPressedDispatcher.onBackPressed()
         val back = shownFragment()
         assertTrue(back.isRoot)
-        assertEquals(SettingsScreens.all.map { activity.getString(it.titleRes) }, titles(back))
+        assertEquals(rootTitles(), titles(back))
         assertTrue(searchItem().isVisible)
     }
 
     @Test
     fun `clearing the query restores the root entries and back closes the search`() {
-        val rootTitles = SettingsScreens.all.map { activity.getString(it.titleRes) }
-        val searchView = search("export")
+                val searchView = search("export")
         assertEquals(activity.getString(R.string.d278_pref_title), titles(shownFragment()).first())
 
         searchView.setQuery("", false)
         idle()
-        assertEquals(rootTitles, titles(shownFragment()))
+        assertEquals(rootTitles(), titles(shownFragment()))
 
         searchView.setQuery("zzzzqqq", false)
         idle()
@@ -135,7 +140,7 @@ class SettingsSearchRoboTest {
         idle()
         assertFalse(searchItem().isActionViewExpanded)
         assertFalse(activity.isFinishing)
-        assertEquals(rootTitles, titles(shownFragment()))
+        assertEquals(rootTitles(), titles(shownFragment()))
     }
 
     @Test
@@ -179,7 +184,7 @@ class SettingsSearchRoboTest {
         activity.onBackPressedDispatcher.onBackPressed()
         val root = shownFragment()
         assertTrue(root.isRoot)
-        assertEquals(SettingsScreens.all.map { activity.getString(it.titleRes) }, titles(root))
+        assertEquals(rootTitles(), titles(root))
         assertFalse(searchItem().isActionViewExpanded)
     }
 
