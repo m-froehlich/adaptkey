@@ -40,16 +40,26 @@ entirely offline afterwards.
   word-end shift for casing/camelCase.
 - **Emoji panel** with recents, and a two-page symbol/number layer.
 - **Optional on-device mini-LLM (tier 3, opt-in, work in progress):** when the n-gram is uncertain, a
-  small local model (SmolLM2-360M via ONNX Runtime) can improve predictions. It is never bundled or
-  downloaded by the app; you import it yourself, and it stays fully offline.
+  small local model (SmolLM2-360M via ONNX Runtime) can improve predictions. It is never bundled; in the
+  default offline build you download and import it yourself (the `online` build can fetch it directly), and
+  inference stays fully on the device.
 
 ## Building
 
 Requires Android Studio with an Android SDK (compileSdk 35, minSdk 26). Kotlin, AGP 8.7.3.
 
 ```
-./gradlew :app:assembleDebug :app:testDebugUnitTest
+./gradlew :app:assembleOfflineDebug :app:testOfflineDebugUnitTest
 ```
+
+Two product flavors share one source tree, application ID and signing key:
+
+- **`offline`** (default, the published `AdaptKey.apk`): no INTERNET permission and no networking code;
+  language packs and the mini-LLM are downloaded in the browser and imported via the system file picker.
+- **`online`** (`versionName` suffix `-online`, release APK `AdaptKey-online.apk`): adds the INTERNET
+  permission, used only by a direct HTTPS "Download & install" for language packs and the mini-LLM; the
+  manual import stays available under "Manual install". Build with `:app:assembleOnlineDebug` /
+  `:app:testOnlineDebugUnitTest`.
 
 The pure logic (touch model, suggestion/autocorrect/capitalisation policy, language detection,
 tokenizer, …) is covered by JVM unit tests; the thin Android layers (views, service, storage) are left

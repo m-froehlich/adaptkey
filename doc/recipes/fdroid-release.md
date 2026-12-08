@@ -21,7 +21,9 @@ erfordern (aktuell: GitLab-Kommentare an fdroiddata / Pipeline-Re-Runs dort).
    Channels und History §533):** Frischen Clone des Repos anlegen (NIE einen Worktree), Tag
    auschecken, `keystore.properties`, `release.keystore` und `local.properties` hineinkopieren,
    `JAVA_HOME` auf das Android-Studio-JBR setzen, dann
-   `gradlew :app:assembleRelease --no-build-cache --no-configuration-cache`. Danach die drei
+   `gradlew :app:assembleOfflineRelease --no-build-cache --no-configuration-cache` (APK unter
+   `app/build/outputs/apk/offline/release/AdaptKey.apk`; F-Droid baut nur den `offline`-Flavor, im
+   fdroiddata-Rezept `gradle: [offline]`). Danach die drei
    kopierten Dateien aus dem Clone löschen.
 5. **Verifizieren:** `aapt2 dump badging` (versionCode/versionName korrekt), `apksigner verify
    --print-certs` (Cert `3201509b...ee3666e`), Zip-Einträge zählen und auf vcs-/dependency-Blöcke
