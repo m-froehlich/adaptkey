@@ -134,15 +134,14 @@ object SymbolLayout {
     // which is also why the standalone underscore key in row 1 above could be dropped (§29 follow-up).
     private const val UNDERSCORE_HINT = "_"
     
-    // D-634: the shifted-symbols row's leading `!` key gains `?` as its primary alt - the user's own
+    // D-634: the shifted-symbols row's leading `!` key carries `?` as its primary alt - the user's own
     // placement call, the special-characters page having had no question mark anywhere. The right corner
-    // shows the `?` (D-509: a key showing a corner advertises its popup through that corner itself), the
-    // popup is the two cells `! ?` with the key's own `!` pre-selected by value - a straight long-press
-    // release still types `!`, a slide right commits the `?`. The single-corner shape (no left hint)
-    // keeps the popup on the ordinary centred placement, and D-284's shift-casing is a no-op for these
-    // two glyphs.
+    // shows the `?` (D-509: a key showing a corner advertises its action through that corner itself),
+    // and per the user's pre-acceptance follow-up (2026-12-08) the key's own `!` stays OUT of a popup:
+    // the single direct-commit hint shape (like the row's `/`-`\` and `-`-`_` hints) - a long-press
+    // commits the `?` directly, no popup and no selection wait on the way to it. D-284's shift-casing
+    // is a no-op for these two glyphs.
     private const val QUESTION_MARK_ALT = "?"
-    private val EXCLAMATION_ALTERNATIVES = listOf("!", QUESTION_MARK_ALT)
     
     /**
      * Builds the symbol/numeric keyboard for [page]. Page 1's `ABC` key and page 2's back key
@@ -303,10 +302,12 @@ object SymbolLayout {
     /** D-102 (corrected): gives `(` / `)` in the shifted-symbols row their own bracket-family popup too.
      *  D-498: the row's own `/` gains `\` as its single direct-commit hint - the shifted-symbols row is
      *  the one place the slash is a primary key, so this (not a popup cell) is where the backslash lands
-     *  next to it. D-634: the row's leading `!` gains `?` as its primary (right-corner) alt. */
+     *  next to it. D-634: the row's leading `!` gains `?` as its primary (right-corner) alt - since the
+     *  user's pre-acceptance follow-up (2026-12-08) as the single direct-commit hint (no popup: the
+     *  key's own `!` has no business as a popup cell next to itself). */
     private fun catchAllNumberSymbolKey(c: Char): Key {
         return when (c) {
-            '!' -> charKey(c, hint = QUESTION_MARK_ALT, alternatives = EXCLAMATION_ALTERNATIVES)
+            '!' -> charKey(c, hint = QUESTION_MARK_ALT)
             '(' -> charKey(c, alternatives = OPEN_BRACKET_ALTERNATIVES)
             ')' -> charKey(c, alternatives = CLOSE_BRACKET_ALTERNATIVES)
             '/' -> charKey(c, hint = BACKSLASH_HINT)

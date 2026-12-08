@@ -234,16 +234,15 @@ class SymbolLayoutTest {
         val row = SymbolLayout.rows(2)[2]
         val exclamationKey = row.byChar('!')
         
-        // The key itself stays `!`; the corner and the popup carry the new `?`.
+        // The key itself stays `!`; the corner carries the new `?`. Per the user's pre-acceptance
+        // follow-up (2026-12-08) the key's own `!` does NOT appear as a popup cell - the single
+        // direct-commit hint shape (like the row's / - \ and - - _ hints): a long-press commits the
+        // `?` directly, no popup and no selection wait on the way to it.
         assertEquals('!', exclamationKey.char)
         assertEquals("?", exclamationKey.hint)
         assertNull(exclamationKey.leftHint)
-        assertEquals(listOf("!", "?"), exclamationKey.alternatives)
-        // The key's own `!` sits in the popup, so the value-based pre-selection keeps a straight
-        // long-press release on `!`; the single corner (no left hint) keeps the ordinary centred
-        // placement, and the key is an ordinary popup key - not the currency slot's arrangement.
+        assertTrue(exclamationKey.alternatives.isEmpty())
         assertFalse(exclamationKey.alternatingPopup)
-        assertFalse(HorizontalLongPressPopup.isDualCornerStraddle(exclamationKey, exclamationKey.alternatives))
         assertTrue(KeyboardLayout.hasLongPressAction(exclamationKey))
     }
     
