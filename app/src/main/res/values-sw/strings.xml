@@ -451,6 +451,11 @@
     <string name="net_error_insecure">Upakuaji umekataliwa: seva ilielekeza kwenye anwani isiyo salama.</string>
     <string name="net_error_storage">Hakuna nafasi ya kutosha ya hifadhi kwa upakuaji.</string>
     <string name="net_cancelled">Upakuaji umeghairiwa.</string>
+    <string name="net_busy_other">Upakuaji mwingine bado unaendelea. Tafadhali subiri hadi ukamilike.</string>
+    <string name="net_leave_title">Simamisha upakuaji?</string>
+    <string name="net_leave_message">Ukitoka kwenye skrini hii, upakuaji unaoendelea utasimamishwa.</string>
+    <string name="net_leave_confirm">Simamisha upakuaji</string>
+    <string name="net_leave_keep">Endelea kupakua</string>
     <string name="d280_intro_online">Lugha za ziada ni vipakuliwa vya hiari (havijajumuishwa, ili programu ibaki ndogo). Gusa \"Pakua na usakinishe\" kwenye lugha – baada ya hapo inafanya kazi bila mtandao kabisa, kama kila kitu kingine katika programu hii.</string>
     <string name="c06_model_intro_online">Mini-LLM ya kiwango cha 3 (C-06) ni ya hiari. Modeli (~273 MB) haijajumuishwa kwenye programu. Gusa \"Pakua na usakinishe\" ili kuipata mara moja – baada ya hapo kila kitu kinaendeshwa kwenye kifaa.</string>
     <string name="c06_model_privacy_online">Toleo hili la mtandaoni linatumia ruhusa yake ya intaneti kwa vipakuliwa hivi pekee: modeli inatoka moja kwa moja Hugging Face, imefungwa kwenye toleo maalum na kukaguliwa kwa checksum yake ya SHA-256. Kuandika kwenyewe hakutumii mtandao kamwe.</string>

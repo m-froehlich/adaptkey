@@ -451,6 +451,11 @@
     <string name="net_error_insecure">Download afvist: serveren omdirigerede til en usikker adresse.</string>
     <string name="net_error_storage">Ikke nok ledig lagerplads til downloaden.</string>
     <string name="net_cancelled">Download annulleret.</string>
+    <string name="net_busy_other">En anden download kører stadig. Vent, til den er færdig.</string>
+    <string name="net_leave_title">Stop download?</string>
+    <string name="net_leave_message">Hvis du forlader denne skærm, stoppes den igangværende download.</string>
+    <string name="net_leave_confirm">Stop download</string>
+    <string name="net_leave_keep">Fortsæt download</string>
     <string name="d280_intro_online">Ekstra sprog er valgfrie downloads (ikke inkluderet, så appen forbliver lille). Tryk på »Download og installer« ved et sprog – derefter fungerer det helt offline, ligesom alt andet i denne app.</string>
     <string name="c06_model_intro_online">Niveau 3-mini-LLM\'en (C-06) er valgfri. Modellen (~273 MB) følger ikke med appen. Tryk på »Download og installer« for at hente den én gang – derefter kører alt på enheden.</string>
     <string name="c06_model_privacy_online">Denne onlineversion bruger kun sin internettilladelse til disse downloads: modellen kommer direkte fra Hugging Face, låst til en fast version og kontrolleret mod sin SHA-256-kontrolsum. Selve skrivningen bruger aldrig netværket.</string>

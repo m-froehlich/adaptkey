@@ -15,6 +15,7 @@ import android.widget.Button
 import android.widget.ProgressBar
 import android.widget.TextView
 import android.widget.Toast
+import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -126,10 +127,18 @@ class Tier3ModelActivity : SettingsScreenActivity() {
         removeButton.setOnClickListener { removeModel() }
         
         if (downloader != null) {
+            manualExpanded = savedInstanceState?.getBoolean(STATE_MANUAL_EXPANDED) ?: false
             setUpDirectDownload()
         }
         
         refresh()
+    }
+    
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        if (downloader != null) {
+            outState.putBoolean(STATE_MANUAL_EXPANDED, manualExpanded)
+        }
     }
     
     /** Online build: shows the direct-download section and collapses the manual path behind its disclosure. */
@@ -159,11 +168,28 @@ class Tier3ModelActivity : SettingsScreenActivity() {
             cancelButton.isEnabled = false
             runningJob?.cancel()
         }
-        // A download started before a configuration change keeps running - re-attach to it.
-        runningJob?.let { job ->
+        val job = runningJob
+        if (job != null) {
+            // A download started before a configuration change keeps running - re-attach to it.
             setBusy(true)
             job.attach(downloadListener)
+        } else if (!DirectDownloadJob.isAnyRunning()) {
+            // A download killed with the process leaves up to the model's full size in the cache.
+            DirectDownloadJob.deleteLeftovers(File(cacheDir, DOWNLOADED_MODEL_FILE_NAME))
         }
+        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {
+                val running = runningJob
+                if (running != null && !running.installing && !running.isCancelled) {
+                    // Leaving stops the download - ask first, the model is several minutes of download.
+                    DirectDownloadUi.confirmLeaveDownload(this@Tier3ModelActivity) { finish() }
+                } else {
+                    isEnabled = false
+                    onBackPressedDispatcher.onBackPressed()
+                    isEnabled = true
+                }
+            }
+        })
     }
     
     private fun applyManualExpanded() {
@@ -175,9 +201,11 @@ class Tier3ModelActivity : SettingsScreenActivity() {
         super.onDestroy()
         runningJob?.let { job ->
             job.attach(null)
-            // Leaving the screen ends the download; a mere re-creation (rotation) keeps it running.
+            // Leaving the screen ends the download and drops its outcome; a mere re-creation (rotation)
+            // keeps it running and re-attaches.
             if (isFinishing) {
-                job.cancel()
+                job.discard()
+                runningJob = null
             }
         }
     }
@@ -200,13 +228,17 @@ class Tier3ModelActivity : SettingsScreenActivity() {
         val modelDir = Tier3ModelStorage.modelDir(this)
         val job = DirectDownloadJob(
             activeDownloader,
-            DownloadRequest(MODEL_DIRECT_URL, MODEL_SIZE_BYTES, MODEL_SIZE_BYTES, MODEL_SHA256),
+            DownloadRequest(MODEL_DIRECT_URL, MODEL_SIZE_BYTES, MODEL_SIZE_BYTES, MODEL_SHA256, MODEL_DOWNLOAD_HOSTS),
             File(cacheDir, DOWNLOADED_MODEL_FILE_NAME)
         ) { file -> file.inputStream().use { Tier3ModelInstaller.install(it, modelDir) } }
+        if (!job.start()) {
+            // A language-pack download is still running (one download at a time).
+            Toast.makeText(this, R.string.net_busy_other, Toast.LENGTH_LONG).show()
+            return
+        }
         runningJob = job
         job.attach(downloadListener)
         setBusy(true)
-        job.start()
     }
     
     private fun updateProgressViews() {
@@ -296,7 +328,7 @@ class Tier3ModelActivity : SettingsScreenActivity() {
             progressBar.visibility = if (downloading) View.VISIBLE else View.GONE
             progressText.visibility = if (downloading) View.VISIBLE else View.GONE
             cancelButton.visibility = if (downloading) View.VISIBLE else View.GONE
-            cancelButton.isEnabled = downloading
+            cancelButton.isEnabled = downloading && runningJob?.isCancelled != true
             if (downloading) {
                 updateProgressViews()
             }
@@ -334,6 +366,15 @@ class Tier3ModelActivity : SettingsScreenActivity() {
         
         /** SHA-256 of the pinned model file (verified 2026-12-08; equals Hugging Face's LFS object id). */
         internal const val MODEL_SHA256 = "cc63370efc2aca6d5307518b85162777132cc5b8d68eeb8154ea9b5fce09ad46"
+        
+        /**
+         * Online build: the hosts the model download (start URL and every redirect) may use - Hugging Face
+         * itself and its CDN (`us.aws.cdn.hf.co`, `cas-bridge.xethub.hf.co`, ...).
+         */
+        internal val MODEL_DOWNLOAD_HOSTS = setOf("huggingface.co", "hf.co")
+        
+        /** Online build: the saved-state key of the "Manual install" disclosure. */
+        private const val STATE_MANUAL_EXPANDED = "manual_expanded"
         
         /** Free space kept on top of the two model copies before a direct download may start. */
         private const val STORAGE_RESERVE_BYTES = 50L * 1024 * 1024

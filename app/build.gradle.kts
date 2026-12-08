@@ -1,3 +1,4 @@
+import com.android.build.api.artifact.SingleArtifact
 import java.io.FileInputStream
 import java.util.Properties
 
@@ -149,7 +150,7 @@ android {
             abiFilters += listOf("arm64-v8a", "armeabi-v7a")
         }
     }
-
+    
     // Two builds from one source tree, same applicationId and signing key so a user can switch between them:
     // "offline" is the provably-offline default (no INTERNET permission, no networking code compiled in);
     // "online" adds INTERNET (src/online/AndroidManifest.xml) and a direct "Download & install" for language
@@ -258,4 +259,34 @@ dependencies {
     testImplementation(libs.robolectric)
     testRuntimeOnly(libs.junit.platform.launcher)
     testRuntimeOnly(libs.junit.vintage.engine)
+}
+
+// The offline flavor's guarantee, enforced on every build of it (F-Droid and GitHub ship offline release
+// APKs): its merged manifest must not request INTERNET. The online flavor's own src/online/AndroidManifest.xml
+// is the only place that permission may come from - a library or main-manifest change that pulls it into
+// the offline build fails the build here instead of shipping silently.
+abstract class VerifyNoInternetPermission : DefaultTask() {
+    
+    @get:InputFile
+    @get:PathSensitive(PathSensitivity.NONE)
+    abstract val mergedManifest: RegularFileProperty
+    
+    @TaskAction
+    fun verify() {
+        val manifest = mergedManifest.get().asFile
+        if (Regex("\"android\\.permission\\.INTERNET\"").containsMatchIn(manifest.readText())) {
+            throw GradleException("The offline build must not request android.permission.INTERNET: $manifest")
+        }
+    }
+}
+
+androidComponents {
+    onVariants(selector().withFlavor("net" to "offline")) { variant ->
+        val taskName = "verify${variant.name.replaceFirstChar { it.uppercase() }}NoInternetPermission"
+        val verify = tasks.register<VerifyNoInternetPermission>(taskName) {
+            mergedManifest.set(variant.artifacts.get(SingleArtifact.MERGED_MANIFEST))
+        }
+        tasks.matching { it.name == "assemble${variant.name.replaceFirstChar { c -> c.uppercase() }}" }
+            .configureEach { dependsOn(verify) }
+    }
 }

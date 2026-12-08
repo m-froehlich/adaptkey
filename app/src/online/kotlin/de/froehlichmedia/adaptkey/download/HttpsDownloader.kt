@@ -11,12 +11,12 @@ import java.net.HttpURLConnection
 import java.net.MalformedURLException
 import java.net.URL
 import java.security.MessageDigest
-import java.util.concurrent.atomic.AtomicBoolean
 
 /**
  * The online build's [Downloader]: plain [HttpURLConnection] (no extra dependency), https only - the start
- * URL and every redirect target must be https, redirects are followed by hand (at most [maxRedirects]) so
- * a downgrade to http can never happen silently. The body is streamed into `<destination>.part` while a
+ * URL and every redirect target must be https and on one of the request's [DownloadRequest.allowedHosts];
+ * redirects are followed by hand (at most [maxRedirects]) so a downgrade to http or a detour to a foreign
+ * host can never happen silently. A cancel closes the open connection, so it takes effect immediately. The body is streamed into `<destination>.part` while a
  * SHA-256 is computed on the fly; size limit, pinned size and pinned checksum are enforced before the
  * `.part` file is renamed into place.
  *
@@ -32,18 +32,19 @@ class HttpsDownloader(
     override fun download(
         request: DownloadRequest,
         destination: File,
-        cancelled: AtomicBoolean,
+        cancellation: DownloadCancellation,
         progress: DownloadProgress
     ) {
-        var url = requireHttps(request.url)
+        var url = requireAllowed(request.url, request.allowedHosts)
         var redirects = 0
         while (true) {
-            checkCancelled(cancelled)
+            checkCancelled(cancellation)
             val connection = try {
                 openConnection(url)
             } catch (e: IOException) {
-                throw networkFailure(e)
+                throw networkFailure(e, cancellation)
             }
+            cancellation.setAbortHook { connection.disconnect() }
             try {
                 connection.instanceFollowRedirects = false
                 connection.connectTimeout = connectTimeoutMillis
@@ -55,7 +56,7 @@ class HttpsDownloader(
                 val status = try {
                     connection.responseCode
                 } catch (e: IOException) {
-                    throw networkFailure(e)
+                    throw networkFailure(e, cancellation)
                 }
                 when (status) {
                     in REDIRECT_STATUSES -> {
@@ -64,21 +65,23 @@ class HttpsDownloader(
                         if (++redirects > maxRedirects) {
                             throw DownloadException(DownloadException.Reason.HTTP, "too many redirects", status)
                         }
-                        url = requireHttps(
+                        url = requireAllowed(
                             try {
                                 URL(url, location).toString()
                             } catch (e: MalformedURLException) {
                                 throw DownloadException(DownloadException.Reason.INSECURE_URL, "bad redirect: $location", cause = e)
-                            }
+                            },
+                            request.allowedHosts
                         )
                     }
                     HttpURLConnection.HTTP_OK -> {
-                        receive(connection, request, destination, cancelled, progress)
+                        receive(connection, request, destination, cancellation, progress)
                         return
                     }
                     else -> throw DownloadException(DownloadException.Reason.HTTP, "HTTP $status", status)
                 }
             } finally {
+                cancellation.setAbortHook(null)
                 connection.disconnect()
             }
         }
@@ -88,7 +91,7 @@ class HttpsDownloader(
         connection: HttpURLConnection,
         request: DownloadRequest,
         destination: File,
-        cancelled: AtomicBoolean,
+        cancellation: DownloadCancellation,
         progress: DownloadProgress
     ) {
         val declared = connection.contentLengthLong
@@ -100,15 +103,17 @@ class HttpsDownloader(
             throw DownloadException(DownloadException.Reason.CORRUPT, "declared size $declared, expected $expectedSize")
         }
         val total = if (declared >= 0) declared else expectedSize ?: -1L
-        val part = File(destination.path + PART_SUFFIX)
+        val part = File(destination.path + DOWNLOAD_PART_SUFFIX)
         destination.parentFile?.mkdirs()
         try {
             val input: InputStream = try {
                 connection.inputStream
             } catch (e: IOException) {
-                throw networkFailure(e)
+                throw networkFailure(e, cancellation)
             }
-            val sha256 = input.use { copyChecked(it, part, request.maxBytes, total, cancelled, progress) }
+            val sha256 = input.use { copyChecked(it, part, request.maxBytes, total, cancellation, progress) }
+            // A cancel that closed the connection can also surface as a plain end of stream.
+            checkCancelled(cancellation)
             val received = part.length()
             if (declared >= 0 && received != declared) {
                 throw DownloadException(DownloadException.Reason.NETWORK, "connection closed after $received of $declared bytes")
@@ -136,7 +141,7 @@ class HttpsDownloader(
         target: File,
         maxBytes: Long,
         total: Long,
-        cancelled: AtomicBoolean,
+        cancellation: DownloadCancellation,
         progress: DownloadProgress
     ): String {
         val digest = MessageDigest.getInstance("SHA-256")
@@ -149,11 +154,11 @@ class HttpsDownloader(
         }
         output.use { out ->
             while (true) {
-                checkCancelled(cancelled)
+                checkCancelled(cancellation)
                 val n = try {
                     input.read(buffer)
                 } catch (e: IOException) {
-                    throw networkFailure(e)
+                    throw networkFailure(e, cancellation)
                 }
                 if (n < 0) {
                     break
@@ -174,18 +179,21 @@ class HttpsDownloader(
         return digest.digest().joinToString("") { "%02x".format(it) }
     }
     
-    private fun checkCancelled(cancelled: AtomicBoolean) {
-        if (cancelled.get()) {
+    private fun checkCancelled(cancellation: DownloadCancellation) {
+        if (cancellation.isCancelled) {
             throw DownloadException(DownloadException.Reason.CANCELLED, "cancelled")
         }
     }
     
-    private fun networkFailure(e: IOException): IOException =
-        e as? DownloadException ?: DownloadException(DownloadException.Reason.NETWORK, e.toString(), cause = e)
+    /** An I/O failure - or, when the user cancelled (the abort hook closed the connection), the cancel. */
+    private fun networkFailure(e: IOException, cancellation: DownloadCancellation): IOException = when {
+        e is DownloadException -> e
+        cancellation.isCancelled -> DownloadException(DownloadException.Reason.CANCELLED, "cancelled", cause = e)
+        else -> DownloadException(DownloadException.Reason.NETWORK, e.toString(), cause = e)
+    }
     
     companion object {
         
-        private const val PART_SUFFIX = ".part"
         private const val BUFFER_SIZE = 64 * 1024
         private val REDIRECT_STATUSES = setOf(301, 302, 303, 307, 308)
         
@@ -197,11 +205,24 @@ class HttpsDownloader(
             false
         }
         
-        private fun requireHttps(url: String): URL {
+        /** True when [host] is one of [allowedHosts] or a subdomain of one (case-insensitive). */
+        fun isAllowedHost(host: String, allowedHosts: Set<String>): Boolean {
+            val normalized = host.lowercase().trimEnd('.')
+            return allowedHosts.any { allowed ->
+                val suffix = allowed.lowercase()
+                normalized == suffix || normalized.endsWith(".$suffix")
+            }
+        }
+        
+        private fun requireAllowed(url: String, allowedHosts: Set<String>): URL {
             if (!isAllowedUrl(url)) {
                 throw DownloadException(DownloadException.Reason.INSECURE_URL, "refusing non-https URL: $url")
             }
-            return URL(url)
+            val parsed = URL(url)
+            if (!isAllowedHost(parsed.host, allowedHosts)) {
+                throw DownloadException(DownloadException.Reason.INSECURE_URL, "refusing host ${parsed.host}")
+            }
+            return parsed
         }
     }
 }

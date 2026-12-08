@@ -451,6 +451,11 @@
     <string name="net_error_insecure">Nedlasting avvist: serveren omdirigerte til en usikker adresse.</string>
     <string name="net_error_storage">Ikke nok ledig lagringsplass for nedlastingen.</string>
     <string name="net_cancelled">Nedlasting avbrutt.</string>
+    <string name="net_busy_other">En annen nedlasting pågår fortsatt. Vent til den er ferdig.</string>
+    <string name="net_leave_title">Stoppe nedlastingen?</string>
+    <string name="net_leave_message">Hvis du forlater denne skjermen, stoppes nedlastingen som pågår.</string>
+    <string name="net_leave_confirm">Stopp nedlasting</string>
+    <string name="net_leave_keep">Fortsett nedlastingen</string>
     <string name="d280_intro_online">Flere språk er valgfrie nedlastinger (ikke inkludert, slik at appen holdes liten). Trykk på «Last ned og installer» ved et språk – deretter fungerer det helt frakoblet, som alt annet i denne appen.</string>
     <string name="c06_model_intro_online">Nivå 3-mini-LLM-en (C-06) er valgfri. Modellen (~273 MB) følger ikke med appen. Trykk på «Last ned og installer» for å hente den én gang – deretter kjører alt på enheten.</string>
     <string name="c06_model_privacy_online">Denne nettversjonen bruker internettillatelsen kun til disse nedlastingene: modellen kommer rett fra Hugging Face, låst til en fast versjon og kontrollert mot SHA-256-kontrollsummen. Selve skrivingen bruker aldri nettverket.</string>

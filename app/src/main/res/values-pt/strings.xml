@@ -451,6 +451,11 @@
     <string name="net_error_insecure">Transferência recusada: o servidor redirecionou para um endereço inseguro.</string>
     <string name="net_error_storage">Armazenamento livre insuficiente para a transferência.</string>
     <string name="net_cancelled">Transferência cancelada.</string>
+    <string name="net_busy_other">Outro download ainda está em andamento. Aguarde até que termine.</string>
+    <string name="net_leave_title">Interromper o download?</string>
+    <string name="net_leave_message">Se você sair desta tela, o download em andamento será interrompido.</string>
+    <string name="net_leave_confirm">Interromper download</string>
+    <string name="net_leave_keep">Continuar baixando</string>
     <string name="d280_intro_online">Os idiomas adicionais são transferências opcionais (não incluídas, para manter a aplicação pequena). Toque em «Transferir e instalar» num idioma – depois funciona totalmente offline, como tudo o resto nesta aplicação.</string>
     <string name="c06_model_intro_online">O mini-LLM de nível 3 (C-06) é opcional. O modelo (~273 MB) não está incluído na aplicação. Toque em «Transferir e instalar» para o obter uma vez – depois tudo é executado no dispositivo.</string>
     <string name="c06_model_privacy_online">Esta versão online usa a permissão de Internet apenas para estas transferências: o modelo vem diretamente do Hugging Face, fixado numa versão concreta e verificado pela sua soma SHA-256. A escrita em si nunca usa a rede.</string>

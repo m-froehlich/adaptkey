@@ -451,6 +451,11 @@
     <string name="net_error_insecure">Unduhan ditolak: server mengalihkan ke alamat yang tidak aman.</string>
     <string name="net_error_storage">Penyimpanan kosong tidak cukup untuk unduhan.</string>
     <string name="net_cancelled">Unduhan dibatalkan.</string>
+    <string name="net_busy_other">Unduhan lain masih berjalan. Harap tunggu hingga selesai.</string>
+    <string name="net_leave_title">Hentikan unduhan?</string>
+    <string name="net_leave_message">Meninggalkan layar ini akan menghentikan unduhan yang sedang berjalan.</string>
+    <string name="net_leave_confirm">Hentikan unduhan</string>
+    <string name="net_leave_keep">Lanjutkan mengunduh</string>
     <string name="d280_intro_online">Bahasa tambahan adalah unduhan opsional (tidak disertakan, agar aplikasi tetap kecil). Ketuk \"Unduh &amp; pasang\" pada sebuah bahasa – setelah itu bahasa tersebut bekerja sepenuhnya offline, seperti semua hal lain di aplikasi ini.</string>
     <string name="c06_model_intro_online">Mini-LLM tingkat 3 (C-06) bersifat opsional. Model (~273 MB) tidak disertakan dalam aplikasi. Ketuk \"Unduh &amp; pasang\" untuk mengambilnya sekali – setelah itu semuanya berjalan di perangkat.</string>
     <string name="c06_model_privacy_online">Versi online ini menggunakan izin internetnya hanya untuk unduhan ini: model diambil langsung dari Hugging Face, dikunci ke versi tetap dan diperiksa dengan checksum SHA-256. Mengetik sendiri tidak pernah menggunakan jaringan.</string>

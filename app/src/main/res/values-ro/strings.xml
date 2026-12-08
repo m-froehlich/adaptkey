@@ -451,6 +451,11 @@
     <string name="net_error_insecure">Descărcare refuzată: serverul a redirecționat către o adresă nesigură.</string>
     <string name="net_error_storage">Spațiu de stocare insuficient pentru descărcare.</string>
     <string name="net_cancelled">Descărcare anulată.</string>
+    <string name="net_busy_other">O altă descărcare este încă în curs. Așteaptă să se termine.</string>
+    <string name="net_leave_title">Oprești descărcarea?</string>
+    <string name="net_leave_message">Dacă părăsești acest ecran, descărcarea în curs se oprește.</string>
+    <string name="net_leave_confirm">Oprește descărcarea</string>
+    <string name="net_leave_keep">Continuă descărcarea</string>
     <string name="d280_intro_online">Limbile suplimentare sunt descărcări opționale (nu sunt incluse, pentru ca aplicația să rămână mică). Atinge „Descarcă și instalează” la o limbă – apoi funcționează complet offline, ca tot restul acestei aplicații.</string>
     <string name="c06_model_intro_online">Mini-LLM-ul de nivel 3 (C-06) este opțional. Modelul (~273 MB) nu este inclus în aplicație. Atinge „Descarcă și instalează” pentru a-l obține o dată – apoi totul rulează pe dispozitiv.</string>
     <string name="c06_model_privacy_online">Această versiune online folosește permisiunea de internet doar pentru aceste descărcări: modelul vine direct de la Hugging Face, fixat pe o versiune anume și verificat cu suma de control SHA-256. Tastarea în sine nu folosește niciodată rețeaua.</string>

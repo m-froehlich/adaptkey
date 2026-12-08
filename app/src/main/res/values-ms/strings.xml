@@ -451,6 +451,11 @@
     <string name="net_error_insecure">Muat turun ditolak: pelayan mengubah hala ke alamat yang tidak selamat.</string>
     <string name="net_error_storage">Storan kosong tidak mencukupi untuk muat turun.</string>
     <string name="net_cancelled">Muat turun dibatalkan.</string>
+    <string name="net_busy_other">Muat turun lain masih berjalan. Sila tunggu sehingga ia selesai.</string>
+    <string name="net_leave_title">Hentikan muat turun?</string>
+    <string name="net_leave_message">Meninggalkan skrin ini akan menghentikan muat turun yang sedang berjalan.</string>
+    <string name="net_leave_confirm">Hentikan muat turun</string>
+    <string name="net_leave_keep">Teruskan muat turun</string>
     <string name="d280_intro_online">Bahasa tambahan ialah muat turun pilihan (tidak disertakan, supaya aplikasi kekal kecil). Ketik \"Muat turun &amp; pasang\" pada sesuatu bahasa – selepas itu ia berfungsi sepenuhnya di luar talian, seperti semua yang lain dalam aplikasi ini.</string>
     <string name="c06_model_intro_online">Mini-LLM peringkat 3 (C-06) adalah pilihan. Model (~273 MB) tidak disertakan dalam aplikasi. Ketik \"Muat turun &amp; pasang\" untuk mendapatkannya sekali – selepas itu semuanya berjalan pada peranti.</string>
     <string name="c06_model_privacy_online">Versi dalam talian ini menggunakan kebenaran internetnya hanya untuk muat turun ini: model datang terus dari Hugging Face, dikunci pada versi tetap dan disemak dengan checksum SHA-256. Menaip itu sendiri tidak pernah menggunakan rangkaian.</string>

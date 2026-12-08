@@ -451,6 +451,11 @@
     <string name="net_error_insecure">Téléchargement refusé : le serveur a redirigé vers une adresse non sécurisée.</string>
     <string name="net_error_storage">Espace de stockage insuffisant pour le téléchargement.</string>
     <string name="net_cancelled">Téléchargement annulé.</string>
+    <string name="net_busy_other">Un autre téléchargement est encore en cours. Veuillez attendre qu\'il soit terminé.</string>
+    <string name="net_leave_title">Arrêter le téléchargement ?</string>
+    <string name="net_leave_message">Quitter cet écran arrête le téléchargement en cours.</string>
+    <string name="net_leave_confirm">Arrêter le téléchargement</string>
+    <string name="net_leave_keep">Continuer le téléchargement</string>
     <string name="d280_intro_online">Les langues supplémentaires sont des téléchargements facultatifs (non incluses, pour garder l\'application légère). Touchez « Télécharger et installer » sur une langue – ensuite, elle fonctionne entièrement hors ligne, comme le reste de cette application.</string>
     <string name="c06_model_intro_online">Le mini-LLM de niveau 3 (C-06) est facultatif. Le modèle (~273 MB) n\'est pas inclus dans l\'application. Touchez « Télécharger et installer » pour le récupérer une fois – ensuite, tout s\'exécute sur l\'appareil.</string>
     <string name="c06_model_privacy_online">Cette version en ligne n\'utilise son autorisation Internet que pour ces téléchargements : le modèle vient directement de Hugging Face, figé sur une version précise et vérifié par sa somme de contrôle SHA-256. La saisie elle-même n\'utilise jamais le réseau.</string>

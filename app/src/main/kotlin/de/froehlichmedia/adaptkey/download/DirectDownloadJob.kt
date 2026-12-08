@@ -9,7 +9,6 @@ import android.os.SystemClock
 import java.io.File
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
-import java.util.concurrent.atomic.AtomicBoolean
 
 /**
  * One "Download & install" run: downloads [request] into [destination] on a background thread, then hands
@@ -17,7 +16,13 @@ import java.util.concurrent.atomic.AtomicBoolean
  * deletes [destination] again. Progress, the start of the install phase and the outcome are delivered on
  * the main thread to the currently attached [Listener]; a screen re-created mid-download (rotation)
  * re-attaches to the same job, and an outcome that arrives while no listener is attached is kept until the
- * next [attach]. Cancelling works during the download phase; the install phase always runs to completion.
+ * next [attach] - unless the screen was left for good ([discard]). Cancelling works during the download
+ * phase; the install phase always runs to completion.
+ *
+ * Only one job runs app-wide at a time ([isAnyRunning]): [start] refuses a second one, so a download on
+ * one screen can never sit silently queued behind a download still running on the other.
+ *
+ * All public members are main-thread only.
  *
  * @param T the install step's result
  */
@@ -36,9 +41,10 @@ class DirectDownloadJob<T>(
     }
     
     private val handler = Handler(Looper.getMainLooper())
-    private val cancelled = AtomicBoolean(false)
+    private val cancellation = DownloadCancellation()
     private var listener: Listener<T>? = null
     private var pendingResult: Result<T>? = null
+    private var discarded = false
     
     @Volatile
     private var lastProgressPost = 0L
@@ -55,17 +61,45 @@ class DirectDownloadJob<T>(
     var installing: Boolean = false
         private set
     
-    fun start() {
+    /** True once [cancel] (or [discard]) was requested. */
+    val isCancelled: Boolean
+        get() = cancellation.isCancelled
+    
+    /**
+     * Starts the job, unless another one is still running app-wide.
+     *
+     * @return false (and nothing started) when another job is still running
+     */
+    fun start(): Boolean {
+        if (running != null) {
+            return false
+        }
+        running = this
         EXECUTOR.execute { run() }
+        return true
     }
     
-    /** Requests cancellation; takes effect between chunks of the download phase. */
+    /** Requests cancellation; ends the download phase at once (the open connection is closed). */
     fun cancel() {
-        cancelled.set(true)
+        cancellation.cancel()
+    }
+    
+    /**
+     * The screen was left for good: cancels the download phase and drops the outcome instead of keeping it
+     * for a later [attach] (an install already under way still completes - just without a message).
+     */
+    fun discard() {
+        discarded = true
+        listener = null
+        pendingResult = null
+        cancellation.cancel()
     }
     
     /** Sets (or with null, clears) the main-thread listener; delivers a result that arrived meanwhile. */
     fun attach(newListener: Listener<T>?) {
+        if (discarded) {
+            return
+        }
         listener = newListener
         val pending = pendingResult
         if (newListener != null && pending != null) {
@@ -75,8 +109,10 @@ class DirectDownloadJob<T>(
     }
     
     private fun run() {
+        // A download interrupted by a process death may have left its files behind.
+        deleteLeftovers(destination)
         val outcome = runCatching {
-            downloader.download(request, destination, cancelled) { read, total ->
+            downloader.download(request, destination, cancellation) { read, total ->
                 val now = SystemClock.uptimeMillis()
                 if (now - lastProgressPost >= PROGRESS_INTERVAL_MILLIS || read == total) {
                     lastProgressPost = now
@@ -87,7 +123,7 @@ class DirectDownloadJob<T>(
                     }
                 }
             }
-            if (cancelled.get()) {
+            if (cancellation.isCancelled) {
                 throw DownloadException(DownloadException.Reason.CANCELLED, "cancelled")
             }
             handler.post {
@@ -98,6 +134,12 @@ class DirectDownloadJob<T>(
         }
         destination.delete()
         handler.post {
+            if (running === this) {
+                running = null
+            }
+            if (discarded) {
+                return@post
+            }
             val current = listener
             if (current != null) {
                 current.onFinished(outcome)
@@ -111,9 +153,23 @@ class DirectDownloadJob<T>(
         
         private const val PROGRESS_INTERVAL_MILLIS = 200L
         
-        /** One download at a time app-wide - the screens only ever start one anyway. */
         private val EXECUTOR: ExecutorService = Executors.newSingleThreadExecutor { runnable ->
             Thread(runnable, "AdaptKey-download").apply { isDaemon = true }
+        }
+        
+        /** The one job running app-wide (main-thread only). */
+        private var running: DirectDownloadJob<*>? = null
+        
+        /** True while any direct download or its install step is still running (main-thread only). */
+        fun isAnyRunning(): Boolean = running != null
+        
+        /**
+         * Deletes [destination] and its `.part` sibling - what a download killed mid-way (process death)
+         * leaves in the cache. Callers must make sure no job is running ([isAnyRunning]).
+         */
+        fun deleteLeftovers(destination: File) {
+            destination.delete()
+            File(destination.path + DOWNLOAD_PART_SUFFIX).delete()
         }
     }
 }

@@ -553,6 +553,11 @@
     <string name="net_error_insecure">Download refused: the server redirected to an insecure address.</string>
     <string name="net_error_storage">Not enough free storage for the download.</string>
     <string name="net_cancelled">Download cancelled.</string>
+    <string name="net_busy_other">Another download is still running. Please wait until it has finished.</string>
+    <string name="net_leave_title">Stop the download?</string>
+    <string name="net_leave_message">Leaving this screen stops the running download.</string>
+    <string name="net_leave_confirm">Stop download</string>
+    <string name="net_leave_keep">Keep downloading</string>
     <string name="d280_intro_online">Additional languages are optional downloads (not bundled, to keep the app small). Tap \"Download &amp; install\" on a language – afterwards it works fully offline, like everything else in this app.</string>
     <string name="c06_model_intro_online">The tier-3 mini-LLM (C-06) is optional. The model (~273 MB) is not bundled in the app. Tap \"Download &amp; install\" to fetch it once – afterwards everything runs on the device.</string>
     <string name="c06_model_privacy_online">This online build uses its internet permission only for these downloads: the model comes straight from Hugging Face, pinned to a fixed version and checked against its SHA-256 checksum. Typing itself never uses the network.</string>

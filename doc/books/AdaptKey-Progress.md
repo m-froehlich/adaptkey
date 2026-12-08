@@ -27,13 +27,15 @@ in every prompt.
 - The only system JDK is Corretto 25, which the older Gradle dislikes → builds MUST
   use the Android Studio bundled JBR (JDK 21) as `JAVA_HOME`.
 - Android SDK at `D:\Android\Sdk` (in `local.properties`, gitignored).
-- Command (Git Bash, from the project dir) - **`:app:assembleRelease` since D-223** (produces the real,
-  day-to-day install artifact, `app/build/outputs/apk/release/AdaptKey.apk`; `:app:testDebugUnitTest` still
+- Command (Git Bash, from the project dir) - **`:app:assembleRelease` since D-223**, with the `offline`/`online`
+  product flavors **`:app:assembleOfflineRelease`** (produces the real, day-to-day install artifact,
+  `app/build/outputs/apk/offline/release/AdaptKey.apk`; the online build is `:app:assembleOnlineRelease` ->
+  `apk/online/release/AdaptKey-online.apk`; `:app:testDebugUnitTest` (now both flavors) still
   targets the debug variant regardless - the Kotlin source itself is identical between variants, there is no
   separate "release" source set to test, so this is simply the established, no-signing-required unit-test
   task and needs no change):
   ```
-  JAVA_HOME="/c/Program Files/Android/Android Studio/jbr" ANDROID_HOME=/d/Android/Sdk ./gradlew :app:assembleRelease :app:testDebugUnitTest
+  JAVA_HOME="/c/Program Files/Android/Android Studio/jbr" ANDROID_HOME=/d/Android/Sdk ./gradlew :app:assembleOfflineRelease :app:testDebugUnitTest
   ```
 - A post-write hook normalises blank lines / CRLF and may reformat files after edits
   (do not fight it).

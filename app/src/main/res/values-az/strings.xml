@@ -451,6 +451,11 @@
     <string name="net_error_insecure">Yükləmə rədd edildi: server təhlükəsiz olmayan ünvana yönləndirdi.</string>
     <string name="net_error_storage">Yükləmə üçün kifayət qədər boş yaddaş yoxdur.</string>
     <string name="net_cancelled">Yükləmə ləğv edildi.</string>
+    <string name="net_busy_other">Başqa bir yükləmə hələ davam edir. Lütfən, bitməsini gözləyin.</string>
+    <string name="net_leave_title">Yükləmə dayandırılsın?</string>
+    <string name="net_leave_message">Bu ekrandan çıxsanız, davam edən yükləmə dayandırılacaq.</string>
+    <string name="net_leave_confirm">Yükləməni dayandır</string>
+    <string name="net_leave_keep">Yükləməyə davam et</string>
     <string name="d280_intro_online">Əlavə dillər könüllü yükləmələrdir (tətbiq kiçik qalsın deyə daxil edilməyib). Dilin yanında “Yüklə və quraşdır” düyməsinə toxunun – bundan sonra o, bu tətbiqdəki hər şey kimi tamamilə oflayn işləyir.</string>
     <string name="c06_model_intro_online">Səviyyə 3 mini-LLM (C-06) könüllüdür. Model (~273 MB) tətbiqə daxil deyil. Onu bir dəfə almaq üçün “Yüklə və quraşdır” düyməsinə toxunun – bundan sonra hər şey cihazda işləyir.</string>
     <string name="c06_model_privacy_online">Bu onlayn versiya internet icazəsindən yalnız bu yükləmələr üçün istifadə edir: model birbaşa Hugging Face-dən gəlir, sabit versiyaya bağlanıb və SHA-256 yoxlama cəmi ilə yoxlanılır. Yazmağın özü heç vaxt şəbəkədən istifadə etmir.</string>

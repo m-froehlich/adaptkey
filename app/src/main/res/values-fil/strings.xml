@@ -451,6 +451,11 @@
     <string name="net_error_insecure">Tinanggihan ang pag-download: nag-redirect ang server sa isang hindi secure na address.</string>
     <string name="net_error_storage">Kulang ang libreng storage para sa pag-download.</string>
     <string name="net_cancelled">Kinansela ang pag-download.</string>
+    <string name="net_busy_other">May isa pang download na tumatakbo pa. Pakihintay hanggang matapos ito.</string>
+    <string name="net_leave_title">Ihinto ang download?</string>
+    <string name="net_leave_message">Kapag umalis ka sa screen na ito, hihinto ang kasalukuyang download.</string>
+    <string name="net_leave_confirm">Ihinto ang download</string>
+    <string name="net_leave_keep">Ituloy ang download</string>
     <string name="d280_intro_online">Ang mga karagdagang wika ay opsyonal na download (hindi kasama, para manatiling maliit ang app). I-tap ang \"I-download at i-install\" sa isang wika – pagkatapos ay gagana ito nang ganap na offline, tulad ng lahat ng iba pa sa app na ito.</string>
     <string name="c06_model_intro_online">Opsyonal ang tier 3 mini-LLM (C-06). Hindi kasama sa app ang model (~273 MB). I-tap ang \"I-download at i-install\" para kunin ito nang isang beses – pagkatapos ay tatakbo ang lahat sa device.</string>
     <string name="c06_model_privacy_online">Ginagamit ng online na bersyong ito ang pahintulot sa internet para lamang sa mga download na ito: direktang nagmumula ang model sa Hugging Face, naka-pin sa isang tiyak na bersyon at sinusuri gamit ang SHA-256 checksum nito. Hindi kailanman gumagamit ng network ang pag-type mismo.</string>

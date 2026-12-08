@@ -451,6 +451,11 @@
     <string name="net_error_insecure">Letöltés elutasítva: a szerver nem biztonságos címre irányított át.</string>
     <string name="net_error_storage">Nincs elég szabad tárhely a letöltéshez.</string>
     <string name="net_cancelled">Letöltés megszakítva.</string>
+    <string name="net_busy_other">Egy másik letöltés még folyamatban van. Várd meg, amíg befejeződik.</string>
+    <string name="net_leave_title">Leállítod a letöltést?</string>
+    <string name="net_leave_message">Ha elhagyod ezt a képernyőt, a folyamatban lévő letöltés leáll.</string>
+    <string name="net_leave_confirm">Letöltés leállítása</string>
+    <string name="net_leave_keep">Letöltés folytatása</string>
     <string name="d280_intro_online">A további nyelvek opcionális letöltések (nem részei az alkalmazásnak, hogy kicsi maradjon). Koppints egy nyelvnél a „Letöltés és telepítés” gombra – utána teljesen offline működik, mint minden más ebben az alkalmazásban.</string>
     <string name="c06_model_intro_online">A 3. szintű mini-LLM (C-06) opcionális. A modell (~273 MB) nem része az alkalmazásnak. Koppints a „Letöltés és telepítés” gombra az egyszeri letöltéshez – utána minden az eszközön fut.</string>
     <string name="c06_model_privacy_online">Ez az online változat az internet-engedélyt csak ezekhez a letöltésekhez használja: a modell közvetlenül a Hugging Face-ről érkezik, rögzített verzióval, SHA-256 ellenőrzőösszeggel ellenőrizve. Maga a gépelés soha nem használja a hálózatot.</string>

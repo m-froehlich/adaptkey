@@ -13,6 +13,11 @@ erfordern (aktuell: GitLab-Kommentare an fdroiddata / Pipeline-Re-Runs dort).
    `origin/main`? Dann zuerst pushen. Ist noch gar kein Bump für die Runde erfolgt: STOPP und
    zurückfragen - Bumps gehören zur Feature-Runde (siehe `rules/version-bump.md`), nicht zum
    Release-Schieben.
+   **Blockierend beim ersten Tag mit den Flavors `offline`/`online`:** Der Build-Eintrag im
+   fdroiddata-Rezept muss `gradle: [offline]` haben (ein flavorloses `gradle: yes` baut beide APKs
+   und findet das Ergebnis nicht mehr unter `apk/release/`). Der Bot kopiert den letzten Eintrag -
+   vorher einmal per fdroiddata-MR umstellen lassen (fremdes Login: Nutzer). Ohne gemergte Umstellung
+   NICHT taggen.
 2. **Push:** `git push origin main` (alle noch lokalen Commits).
 3. **Tag:** Annotated Tag `v<versionName>` mit Message "AdaptKey <versionName>" auf den
    Release-Commit (Bump-Commit oder der darauf folgende Docs-Commit - Muster der letzten Releases),
@@ -25,7 +30,9 @@ erfordern (aktuell: GitLab-Kommentare an fdroiddata / Pipeline-Re-Runs dort).
    `app/build/outputs/apk/offline/release/AdaptKey.apk`; F-Droid baut nur den `offline`-Flavor, im
    fdroiddata-Rezept `gradle: [offline]`). Danach die drei
    kopierten Dateien aus dem Clone löschen.
-5. **Verifizieren:** `aapt2 dump badging` (versionCode/versionName korrekt), `apksigner verify
+5. **Verifizieren:** `aapt2 dump permissions AdaptKey.apk` darf `android.permission.INTERNET` NICHT
+   enthalten (sonst ist es das online-APK - Abbruch), `aapt2 dump badging` (versionCode/versionName
+   korrekt, ohne `-online`), `apksigner verify
    --print-certs` (Cert `3201509b...ee3666e`), Zip-Einträge zählen und auf vcs-/dependency-Blöcke
    prüfen (keine erlaubt, D-481), sha256 notieren. APK sichern unter
    `build/release-v<versionName>/AdaptKey.apk`.

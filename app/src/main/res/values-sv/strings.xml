@@ -451,6 +451,11 @@
     <string name="net_error_insecure">Nedladdningen nekades: servern omdirigerade till en osäker adress.</string>
     <string name="net_error_storage">Inte tillräckligt med ledigt lagringsutrymme för nedladdningen.</string>
     <string name="net_cancelled">Nedladdningen avbröts.</string>
+    <string name="net_busy_other">En annan nedladdning pågår fortfarande. Vänta tills den är klar.</string>
+    <string name="net_leave_title">Avbryta nedladdningen?</string>
+    <string name="net_leave_message">Om du lämnar den här skärmen avbryts den pågående nedladdningen.</string>
+    <string name="net_leave_confirm">Avbryt nedladdning</string>
+    <string name="net_leave_keep">Fortsätt ladda ner</string>
     <string name="d280_intro_online">Ytterligare språk är valfria nedladdningar (ingår inte, så att appen förblir liten). Tryck på ”Ladda ner och installera” vid ett språk – därefter fungerar det helt offline, som allt annat i den här appen.</string>
     <string name="c06_model_intro_online">Nivå 3-mini-LLM:en (C-06) är valfri. Modellen (~273 MB) ingår inte i appen. Tryck på ”Ladda ner och installera” för att hämta den en gång – därefter körs allt på enheten.</string>
     <string name="c06_model_privacy_online">Den här onlineversionen använder internetbehörigheten bara för dessa nedladdningar: modellen kommer direkt från Hugging Face, låst till en fast version och kontrollerad mot sin SHA-256-kontrollsumma. Själva skrivandet använder aldrig nätverket.</string>

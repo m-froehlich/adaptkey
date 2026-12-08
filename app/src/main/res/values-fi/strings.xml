@@ -451,6 +451,11 @@
     <string name="net_error_insecure">Lataus estettiin: palvelin ohjasi suojaamattomaan osoitteeseen.</string>
     <string name="net_error_storage">Tallennustilaa ei ole tarpeeksi latausta varten.</string>
     <string name="net_cancelled">Lataus peruttiin.</string>
+    <string name="net_busy_other">Toinen lataus on vielä käynnissä. Odota, kunnes se on valmis.</string>
+    <string name="net_leave_title">Pysäytetäänkö lataus?</string>
+    <string name="net_leave_message">Jos poistut tästä näkymästä, käynnissä oleva lataus pysähtyy.</string>
+    <string name="net_leave_confirm">Pysäytä lataus</string>
+    <string name="net_leave_keep">Jatka latausta</string>
     <string name="d280_intro_online">Lisäkielet ovat valinnaisia latauksia (eivät sisälly sovellukseen, jotta se pysyy pienenä). Napauta kielen kohdalla ”Lataa ja asenna” – sen jälkeen se toimii täysin offline-tilassa, kuten kaikki muukin tässä sovelluksessa.</string>
     <string name="c06_model_intro_online">Tason 3 mini-LLM (C-06) on valinnainen. Malli (~273 MB) ei sisälly sovellukseen. Napauta ”Lataa ja asenna” noutaaksesi sen kerran – sen jälkeen kaikki toimii laitteella.</string>
     <string name="c06_model_privacy_online">Tämä online-versio käyttää internet-lupaansa vain näihin latauksiin: malli tulee suoraan Hugging Facesta, lukittuna kiinteään versioon ja tarkistettuna SHA-256-tarkistussummaa vasten. Itse kirjoittaminen ei koskaan käytä verkkoa.</string>

@@ -451,6 +451,11 @@
     <string name="net_error_insecure">Yuklab olish rad etildi: server xavfsiz bo‘lmagan manzilga yo‘naltirdi.</string>
     <string name="net_error_storage">Yuklab olish uchun bo‘sh xotira yetarli emas.</string>
     <string name="net_cancelled">Yuklab olish bekor qilindi.</string>
+    <string name="net_busy_other">Boshqa yuklab olish hali davom etmoqda. Iltimos, tugashini kuting.</string>
+    <string name="net_leave_title">Yuklab olish to‘xtatilsinmi?</string>
+    <string name="net_leave_message">Bu ekrandan chiqsangiz, davom etayotgan yuklab olish to‘xtatiladi.</string>
+    <string name="net_leave_confirm">Yuklab olishni to‘xtatish</string>
+    <string name="net_leave_keep">Yuklab olishni davom ettirish</string>
     <string name="d280_intro_online">Qo‘shimcha tillar ixtiyoriy yuklamalardir (ilova kichik bo‘lishi uchun kiritilmagan). Til yonidagi “Yuklab olish va o‘rnatish” tugmasini bosing – shundan so‘ng u ushbu ilovadagi hamma narsa kabi butunlay oflayn ishlaydi.</string>
     <string name="c06_model_intro_online">3-daraja mini-LLM (C-06) ixtiyoriy. Model (~273 MB) ilovaga kiritilmagan. Uni bir marta olish uchun “Yuklab olish va o‘rnatish” tugmasini bosing – shundan so‘ng hammasi qurilmada ishlaydi.</string>
     <string name="c06_model_privacy_online">Ushbu onlayn versiya internet ruxsatidan faqat shu yuklamalar uchun foydalanadi: model to‘g‘ridan-to‘g‘ri Hugging Face’dan keladi, aniq versiyaga bog‘langan va SHA-256 nazorat yig‘indisi bilan tekshiriladi. Yozishning o‘zi hech qachon tarmoqdan foydalanmaydi.</string>

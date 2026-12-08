@@ -451,6 +451,11 @@
     <string name="net_error_insecure">Lejupielāde noraidīta: serveris novirzīja uz nedrošu adresi.</string>
     <string name="net_error_storage">Lejupielādei nepietiek brīvas krātuves.</string>
     <string name="net_cancelled">Lejupielāde atcelta.</string>
+    <string name="net_busy_other">Vēl notiek cita lejupielāde. Lūdzu, uzgaidiet, līdz tā beidzas.</string>
+    <string name="net_leave_title">Apturēt lejupielādi?</string>
+    <string name="net_leave_message">Aizverot šo ekrānu, notiekošā lejupielāde tiek apturēta.</string>
+    <string name="net_leave_confirm">Apturēt lejupielādi</string>
+    <string name="net_leave_keep">Turpināt lejupielādi</string>
     <string name="d280_intro_online">Papildu valodas ir neobligātas lejupielādes (nav iekļautas, lai lietotne paliktu maza). Pie valodas pieskarieties “Lejupielādēt un instalēt” – pēc tam tā darbojas pilnīgi bezsaistē, tāpat kā viss pārējais šajā lietotnē.</string>
     <string name="c06_model_intro_online">3. līmeņa mini-LLM (C-06) nav obligāts. Modelis (~273 MB) nav iekļauts lietotnē. Pieskarieties “Lejupielādēt un instalēt”, lai to vienreiz iegūtu – pēc tam viss darbojas ierīcē.</string>
     <string name="c06_model_privacy_online">Šī tiešsaistes versija izmanto interneta atļauju tikai šīm lejupielādēm: modelis nāk tieši no Hugging Face, piesaistīts noteiktai versijai un pārbaudīts ar SHA-256 kontrolsummu. Pati rakstīšana nekad neizmanto tīklu.</string>

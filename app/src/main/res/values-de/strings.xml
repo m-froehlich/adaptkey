@@ -511,6 +511,11 @@
     <string name="net_error_insecure">Download verweigert: Der Server hat auf eine unsichere Adresse umgeleitet.</string>
     <string name="net_error_storage">Nicht genug freier Speicher für den Download.</string>
     <string name="net_cancelled">Download abgebrochen.</string>
+    <string name="net_busy_other">Ein anderer Download läuft noch. Bitte warte, bis er abgeschlossen ist.</string>
+    <string name="net_leave_title">Download abbrechen?</string>
+    <string name="net_leave_message">Wenn du diesen Bildschirm verlässt, wird der laufende Download abgebrochen.</string>
+    <string name="net_leave_confirm">Download abbrechen</string>
+    <string name="net_leave_keep">Weiter herunterladen</string>
     <string name="d280_intro_online">Weitere Sprachen sind optionale Downloads (nicht in der App enthalten, damit sie klein bleibt). Tippe bei einer Sprache auf „Herunterladen &amp; installieren“ – danach funktioniert sie vollständig offline, wie alles in dieser App.</string>
     <string name="c06_model_intro_online">Das Tier-3-Mini-LLM (C-06) ist optional. Das Modell (~273 MB) ist nicht in der App enthalten. Tippe auf „Herunterladen &amp; installieren“, um es einmalig zu laden – danach läuft alles auf dem Gerät.</string>
     <string name="c06_model_privacy_online">Diese Online-Version nutzt ihre Internetberechtigung nur für diese Downloads: Das Modell kommt direkt von Hugging Face, auf eine feste Version festgelegt und gegen seine SHA-256-Prüfsumme geprüft. Das Tippen selbst nutzt nie das Netzwerk.</string>

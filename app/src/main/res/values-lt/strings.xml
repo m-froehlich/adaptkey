@@ -451,6 +451,11 @@
     <string name="net_error_insecure">Atsisiuntimas atmestas: serveris nukreipė į nesaugų adresą.</string>
     <string name="net_error_storage">Atsisiuntimui nepakanka laisvos vietos.</string>
     <string name="net_cancelled">Atsisiuntimas atšauktas.</string>
+    <string name="net_busy_other">Kitas atsisiuntimas dar vyksta. Palaukite, kol jis baigsis.</string>
+    <string name="net_leave_title">Sustabdyti atsisiuntimą?</string>
+    <string name="net_leave_message">Išėjus iš šio ekrano vykstantis atsisiuntimas sustabdomas.</string>
+    <string name="net_leave_confirm">Sustabdyti atsisiuntimą</string>
+    <string name="net_leave_keep">Tęsti atsisiuntimą</string>
     <string name="d280_intro_online">Papildomos kalbos – pasirenkami atsisiuntimai (neįtrauktos, kad programėlė liktų maža). Prie kalbos palieskite „Atsisiųsti ir įdiegti“ – po to ji veikia visiškai neprisijungus, kaip ir visa kita šioje programėlėje.</string>
     <string name="c06_model_intro_online">3 lygio mini-LLM (C-06) yra pasirenkamas. Modelis (~273 MB) neįtrauktas į programėlę. Palieskite „Atsisiųsti ir įdiegti“, kad jį vieną kartą gautumėte – po to viskas veikia įrenginyje.</string>
     <string name="c06_model_privacy_online">Ši internetinė versija interneto leidimą naudoja tik šiems atsisiuntimams: modelis gaunamas tiesiai iš Hugging Face, susietas su konkrečia versija ir patikrintas SHA-256 kontroline suma. Pats rašymas niekada nenaudoja tinklo.</string>

@@ -331,6 +331,27 @@ class LanguagePackInstallerTest {
     }
     
     @Test
+    fun `extract rejects an archive that inflates beyond the size cap and leaves nothing behind`(@TempDir dir: File) {
+        val archive = zipOf(dir, "dict.tsv" to "a".repeat(10_000))
+        
+        assertThrows(IOException::class.java) {
+            LanguagePackInstaller.extract(archive, Language.FRENCH, dir, maxExtractedBytes = 5_000)
+        }
+        
+        assertFalse(partFile(dir, "fr", "dict.tsv").exists())
+        assertFalse(File(dir, "fr").exists())
+    }
+    
+    @Test
+    fun `extract accepts an archive exactly at the size cap`(@TempDir dir: File) {
+        val archive = zipOf(dir, "dict.tsv" to "a".repeat(5_000))
+        
+        LanguagePackInstaller.extract(archive, Language.FRENCH, dir, maxExtractedBytes = 5_000)
+        
+        assertTrue(partFile(dir, "fr", "dict.tsv").exists())
+    }
+    
+    @Test
     fun `D-505 install replaces an installed pack while keeping the old files intact until write succeeds`(@TempDir dir: File) {
         LanguagePackInstaller.install(zipOf(dir, "dict.tsv" to "old\t1\n"), dir, Language.FRENCH)
         

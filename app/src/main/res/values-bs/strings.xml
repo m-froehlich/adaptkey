@@ -451,6 +451,11 @@
     <string name="net_error_insecure">Preuzimanje odbijeno: server je preusmjerio na nesigurnu adresu.</string>
     <string name="net_error_storage">Nema dovoljno slobodnog prostora za preuzimanje.</string>
     <string name="net_cancelled">Preuzimanje otkazano.</string>
+    <string name="net_busy_other">Drugo preuzimanje još traje. Pričekajte da se završi.</string>
+    <string name="net_leave_title">Zaustaviti preuzimanje?</string>
+    <string name="net_leave_message">Napuštanjem ovog ekrana zaustavlja se preuzimanje koje je u toku.</string>
+    <string name="net_leave_confirm">Zaustavi preuzimanje</string>
+    <string name="net_leave_keep">Nastavi preuzimanje</string>
     <string name="d280_intro_online">Dodatni jezici su neobavezna preuzimanja (nisu uključeni kako bi aplikacija ostala mala). Dodirnite „Preuzmi i instaliraj” kod jezika – nakon toga radi potpuno van mreže, kao i sve ostalo u ovoj aplikaciji.</string>
     <string name="c06_model_intro_online">Mini-LLM nivoa 3 (C-06) je neobavezan. Model (~273 MB) nije uključen u aplikaciju. Dodirnite „Preuzmi i instaliraj” da ga jednom preuzmete – nakon toga sve radi na uređaju.</string>
     <string name="c06_model_privacy_online">Ova online verzija koristi dozvolu za internet samo za ova preuzimanja: model dolazi direktno s Hugging Facea, vezan za fiksnu verziju i provjeren SHA-256 kontrolnim zbirom. Samo kucanje nikad ne koristi mrežu.</string>

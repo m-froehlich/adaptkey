@@ -20,6 +20,7 @@ import android.widget.ProgressBar
 import android.widget.ScrollView
 import android.widget.TextView
 import android.widget.Toast
+import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
@@ -69,9 +70,6 @@ import java.util.Locale
  * [applyStagedPack] step the manual import uses; the browser-download + import buttons move into a
  * per-row "Manual install" disclosure, collapsed by default. The offline build keeps the screen as it was.
  */
-/** Online build: a direct download's install result plus whether the language was installed before. */
-private class PackInstallOutcome(val check: LanguagePackInstaller.VersionCheck, val wasInstalled: Boolean)
-
 class LanguagePacksActivity : SettingsScreenActivity() {
     
     private lateinit var scrollRoot: ScrollView
@@ -148,17 +146,58 @@ class LanguagePacksActivity : SettingsScreenActivity() {
         container = findViewById(R.id.language_packs_container)
         if (downloader != null) {
             findViewById<TextView>(R.id.language_packs_intro).setText(R.string.d280_intro_online)
-            // A download started before a configuration change keeps running - re-attach to it.
-            runningJob?.let { job ->
+            savedInstanceState?.getStringArrayList(STATE_MANUAL_EXPANDED)?.forEach { code ->
+                Language.fromCode(code)?.let { manualExpanded.add(it) }
+            }
+            val job = runningJob
+            if (job != null) {
+                // A download started before a configuration change keeps running - re-attach to it.
                 busy = true
                 job.attach(downloadListener)
+            } else if (!DirectDownloadJob.isAnyRunning()) {
+                // A download killed with the process leaves its (possibly large) files in the cache.
+                DirectDownloadJob.deleteLeftovers(File(cacheDir, DOWNLOADED_ARCHIVE_FILE_NAME))
             }
+            onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+                override fun handleOnBackPressed() {
+                    val running = runningJob
+                    if (running != null && !running.installing && !running.isCancelled) {
+                        // Leaving stops the download - ask first, a large pack may be minutes in.
+                        DirectDownloadUi.confirmLeaveDownload(this@LanguagePacksActivity) { finish() }
+                    } else {
+                        isEnabled = false
+                        onBackPressedDispatcher.onBackPressed()
+                        isEnabled = true
+                    }
+                }
+            })
         }
         rebuild()
         // D-385-followup: scroll straight to the suggested row once it has been laid out - only on this
         // initial build, never on a later rebuild() triggered by an in-progress install (setBusy), which
         // would otherwise yank the scroll position out from under the user mid-interaction.
         highlightedRow?.let { row -> scrollRoot.post { scrollRoot.smoothScrollTo(0, row.top) } }
+    }
+    
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        if (downloader != null) {
+            outState.putStringArrayList(STATE_MANUAL_EXPANDED, ArrayList(manualExpanded.map { it.code }))
+        }
+    }
+    
+    override fun onDestroy() {
+        super.onDestroy()
+        runningJob?.let { job ->
+            job.attach(null)
+            // Leaving the screen ends the download and drops its outcome; a mere re-creation (rotation)
+            // keeps it running and re-attaches.
+            if (isFinishing) {
+                job.discard()
+                runningJob = null
+                runningEntry = null
+            }
+        }
     }
     
     /**
@@ -316,17 +355,6 @@ class LanguagePacksActivity : SettingsScreenActivity() {
      * to be already current (the hosted archive was stale), and the hint must not reappear until a future
      * app release raises the catalog version past what was dismissed.
      */
-    override fun onDestroy() {
-        super.onDestroy()
-        runningJob?.let { job ->
-            job.attach(null)
-            // Leaving the screen ends the download; a mere re-creation (rotation) keeps it running.
-            if (isFinishing) {
-                job.cancel()
-            }
-        }
-    }
-    
     private fun buildRow(entry: LanguagePackCatalog.Entry, installed: Boolean): View {
         val updateAvailable = installed &&
             InstalledLanguagesStore.installedVersion(this, entry.language) < entry.version &&
@@ -423,7 +451,7 @@ class LanguagePacksActivity : SettingsScreenActivity() {
             updateProgressViews()
             row.addView(MaterialButton(this, null, com.google.android.material.R.attr.materialButtonOutlinedStyle).apply {
                 setText(android.R.string.cancel)
-                isEnabled = !job.installing
+                isEnabled = !job.installing && !job.isCancelled
                 setOnClickListener {
                     isEnabled = false
                     job.cancel()
@@ -485,14 +513,18 @@ class LanguagePacksActivity : SettingsScreenActivity() {
         val wasInstalled = entry.language in InstalledLanguagesStore.load(this)
         val job = DirectDownloadJob(
             activeDownloader,
-            DownloadRequest(entry.downloadUrl, MAX_PACK_DOWNLOAD_BYTES),
+            DownloadRequest(entry.downloadUrl, MAX_PACK_DOWNLOAD_BYTES, allowedHosts = PACK_DOWNLOAD_HOSTS),
             File(cacheDir, DOWNLOADED_ARCHIVE_FILE_NAME)
         ) { file -> PackInstallOutcome(applyStagedPack(appContext, file, entry, wasInstalled), wasInstalled) }
+        if (!job.start()) {
+            // The mini-LLM screen's download is still running (one download at a time).
+            Toast.makeText(this, R.string.net_busy_other, Toast.LENGTH_LONG).show()
+            return
+        }
         runningJob = job
         runningEntry = entry
         job.attach(downloadListener)
         setBusy(true)
-        job.start()
     }
     
     private fun openDownloadPage(url: String) {
@@ -592,56 +624,6 @@ class LanguagePacksActivity : SettingsScreenActivity() {
         }
     }
     
-    /**
-     * The version/language check and install of an archive already staged as a local file - shared by the
-     * manual import ([importPack]) and the online build's direct download ([startDirectDownload]). Runs on a
-     * background thread; [context] is used for the stores only.
-     */
-    private fun applyStagedPack(
-        context: Context,
-        staged: File,
-        entry: LanguagePackCatalog.Entry,
-        alreadyInstalled: Boolean
-    ): LanguagePackInstaller.VersionCheck {
-        val language = entry.language
-        val version = LanguagePackInstaller.readVersion(staged, language)
-        val installedVersion = if (alreadyInstalled) InstalledLanguagesStore.installedVersion(context, language) else null
-        val check = LanguagePackInstaller.compareVersions(version, installedVersion)
-        when (check) {
-            LanguagePackInstaller.VersionCheck.INSTALL -> {
-                LanguagePackInstaller.install(staged, LanguagePackStorage.packDir(context), language)
-                InstalledLanguagesStore.add(context, language, version)
-                // D-596: the keyboard owes one green space-bar confirmation flash now - the
-                // resident service consumes the flag at its next field focus (see
-                // SpaceInstallFlashStore's own KDoc for why it is a prefs flag, not a service field).
-                SpaceInstallFlashStore.markPending(context)
-                // D-502: a genuinely fresh install - the language had no pack before this archive
-                // was imported - selects the new language in the keyboard right away, so it is
-                // actually visible the next time the keyboard opens (the reason a user installs a
-                // pack in the first place). An update of an existing pack deliberately does NOT
-                // touch the active language: re-importing a newer dictionary must never yank the
-                // keyboard out from under whichever language the user is currently typing in.
-                // The resident AdaptKeyService picks the persisted switch up via installStores()'s
-                // own re-read of ActiveLanguageStore (no keyboard restart needed).
-                if (!alreadyInstalled) {
-                    // D-615: a fresh install is an EXPLICIT switch (the user deliberately installed
-                    // the pack - confirmed as the explicit direction for D-502), so it takes its own
-                    // layout with it whenever layoutFollowsExplicitLanguageSwitch is on. The resident
-                    // service adopts both halves via installStores()'s own re-read below.
-                    ActiveLanguageStore.save(context, language, explicit = true)
-                }
-            }
-            LanguagePackInstaller.VersionCheck.ALREADY_CURRENT, LanguagePackInstaller.VersionCheck.OLDER_THAN_INSTALLED -> {
-                // D-334: the hosted archive is stale relative to the catalog's claimed version (or,
-                // D-386-followup, older than what's installed) - suppress the "update available"
-                // hint for this exact catalog version so it does not reappear on every rebuild()
-                // until a future app release raises the catalog further.
-                InstalledLanguagesStore.suppressCatalogVersion(context, language, entry.version)
-            }
-        }
-        return check
-    }
-    
     /** The outcome toast of a manual import or a direct download, then the list refresh. */
     private fun showPackResult(
         result: Result<LanguagePackInstaller.VersionCheck>,
@@ -730,6 +712,16 @@ class LanguagePacksActivity : SettingsScreenActivity() {
         private const val MAX_PACK_DOWNLOAD_BYTES = 200L * 1024 * 1024
         
         /**
+         * Online build: the only host a pack download (start URL and every redirect) may use - where
+         * [LanguagePackCatalog.Entry.downloadUrl] points. The packs carry no pinned checksum (D-308), so this
+         * keeps a redirect from fetching them anywhere else.
+         */
+        internal val PACK_DOWNLOAD_HOSTS = setOf("raw.githubusercontent.com")
+        
+        /** Online build: the saved-state key of the expanded "Manual install" rows (language codes). */
+        private const val STATE_MANUAL_EXPANDED = "manual_expanded"
+        
+        /**
          * Online build: the one running direct download and its row. Kept in the companion so a screen
          * re-created by a configuration change re-attaches instead of losing the progress.
          */
@@ -778,5 +770,59 @@ class LanguagePacksActivity : SettingsScreenActivity() {
             Language.AZERBAIJANI to "🇦🇿",
             Language.UZBEK to "🇺🇿"
         )
+        
+        /**
+         * The version/language check and install of an archive already staged as a local file - shared by
+         * the manual import ([importPack]) and the online build's direct download ([startDirectDownload]).
+         * Runs on a background thread. Lives in the companion so a running download's install step holds no
+         * reference to the (possibly already destroyed) activity - [context] is the application context.
+         */
+        private fun applyStagedPack(
+            context: Context,
+            staged: File,
+            entry: LanguagePackCatalog.Entry,
+            alreadyInstalled: Boolean
+        ): LanguagePackInstaller.VersionCheck {
+            val language = entry.language
+            val version = LanguagePackInstaller.readVersion(staged, language)
+            val installedVersion = if (alreadyInstalled) InstalledLanguagesStore.installedVersion(context, language) else null
+            val check = LanguagePackInstaller.compareVersions(version, installedVersion)
+            when (check) {
+                LanguagePackInstaller.VersionCheck.INSTALL -> {
+                    LanguagePackInstaller.install(staged, LanguagePackStorage.packDir(context), language)
+                    InstalledLanguagesStore.add(context, language, version)
+                    // D-596: the keyboard owes one green space-bar confirmation flash now - the
+                    // resident service consumes the flag at its next field focus (see
+                    // SpaceInstallFlashStore's own KDoc for why it is a prefs flag, not a service field).
+                    SpaceInstallFlashStore.markPending(context)
+                    // D-502: a genuinely fresh install - the language had no pack before this archive
+                    // was imported - selects the new language in the keyboard right away, so it is
+                    // actually visible the next time the keyboard opens (the reason a user installs a
+                    // pack in the first place). An update of an existing pack deliberately does NOT
+                    // touch the active language: re-importing a newer dictionary must never yank the
+                    // keyboard out from under whichever language the user is currently typing in.
+                    // The resident AdaptKeyService picks the persisted switch up via installStores()'s
+                    // own re-read of ActiveLanguageStore (no keyboard restart needed).
+                    if (!alreadyInstalled) {
+                        // D-615: a fresh install is an EXPLICIT switch (the user deliberately installed
+                        // the pack - confirmed as the explicit direction for D-502), so it takes its own
+                        // layout with it whenever layoutFollowsExplicitLanguageSwitch is on. The resident
+                        // service adopts both halves via installStores()'s own re-read below.
+                        ActiveLanguageStore.save(context, language, explicit = true)
+                    }
+                }
+                LanguagePackInstaller.VersionCheck.ALREADY_CURRENT, LanguagePackInstaller.VersionCheck.OLDER_THAN_INSTALLED -> {
+                    // D-334: the hosted archive is stale relative to the catalog's claimed version (or,
+                    // D-386-followup, older than what's installed) - suppress the "update available"
+                    // hint for this exact catalog version so it does not reappear on every rebuild()
+                    // until a future app release raises the catalog further.
+                    InstalledLanguagesStore.suppressCatalogVersion(context, language, entry.version)
+                }
+            }
+            return check
+        }
+        
+        /** Online build: a direct download's install result plus whether the language was installed before. */
+        private class PackInstallOutcome(val check: LanguagePackInstaller.VersionCheck, val wasInstalled: Boolean)
     }
 }

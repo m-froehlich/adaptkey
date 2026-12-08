@@ -451,6 +451,11 @@
     <string name="net_error_insecure">Allalaadimine keelati: server suunas ebaturvalisele aadressile.</string>
     <string name="net_error_storage">Allalaadimiseks pole piisavalt vaba salvestusruumi.</string>
     <string name="net_cancelled">Allalaadimine tühistati.</string>
+    <string name="net_busy_other">Teine allalaadimine on veel pooleli. Palun oota, kuni see lõpeb.</string>
+    <string name="net_leave_title">Peatada allalaadimine?</string>
+    <string name="net_leave_message">Sellelt ekraanilt lahkudes pooleliolev allalaadimine peatub.</string>
+    <string name="net_leave_confirm">Peata allalaadimine</string>
+    <string name="net_leave_keep">Jätka allalaadimist</string>
     <string name="d280_intro_online">Lisakeeled on valikulised allalaadimised (ei kuulu rakendusse, et see jääks väikeseks). Puuduta keele juures „Laadi alla ja paigalda“ – seejärel töötab see täielikult võrguühenduseta, nagu kõik muu selles rakenduses.</string>
     <string name="c06_model_intro_online">3. taseme mini-LLM (C-06) on valikuline. Mudel (~273 MB) ei kuulu rakendusse. Puuduta „Laadi alla ja paigalda“, et see üks kord alla laadida – seejärel töötab kõik seadmes.</string>
     <string name="c06_model_privacy_online">See võrguversioon kasutab interneti luba ainult nende allalaadimiste jaoks: mudel tuleb otse Hugging Face\'ist, lukustatud kindlale versioonile ja kontrollitud SHA-256 kontrollsummaga. Trükkimine ise ei kasuta kunagi võrku.</string>

@@ -298,7 +298,7 @@ a from-scratch, careful exercise if you take it on, not a quick copy-paste.
   the round's History entry; release-note and feature-tip copy is built from these lines. Silent improvements
   get their user-visible moment through the feature-tips plan (`feature-tips.md`); the line here is the
   release-side twin of that channel.
-- Run `:app:assembleRelease :app:testDebugUnitTest` before opening the pull request; both must be green.
+- Run `:app:assembleOfflineRelease :app:testDebugUnitTest` before opening the pull request; both must be green.
 
 ---
 

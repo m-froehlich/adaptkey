@@ -451,6 +451,11 @@
     <string name="net_error_insecure">Download rifiutato: il server ha reindirizzato a un indirizzo non sicuro.</string>
     <string name="net_error_storage">Spazio di archiviazione insufficiente per il download.</string>
     <string name="net_cancelled">Download annullato.</string>
+    <string name="net_busy_other">Un altro download è ancora in corso. Attendi che sia terminato.</string>
+    <string name="net_leave_title">Interrompere il download?</string>
+    <string name="net_leave_message">Uscendo da questa schermata il download in corso viene interrotto.</string>
+    <string name="net_leave_confirm">Interrompi download</string>
+    <string name="net_leave_keep">Continua il download</string>
     <string name="d280_intro_online">Le lingue aggiuntive sono download facoltativi (non incluse, per mantenere l\'app leggera). Tocca «Scarica e installa» su una lingua – poi funziona completamente offline, come tutto il resto di questa app.</string>
     <string name="c06_model_intro_online">Il mini-LLM di livello 3 (C-06) è facoltativo. Il modello (~273 MB) non è incluso nell\'app. Tocca «Scarica e installa» per scaricarlo una volta – poi tutto funziona sul dispositivo.</string>
     <string name="c06_model_privacy_online">Questa versione online usa il permesso Internet solo per questi download: il modello arriva direttamente da Hugging Face, fissato a una versione precisa e verificato con il suo checksum SHA-256. La digitazione non usa mai la rete.</string>

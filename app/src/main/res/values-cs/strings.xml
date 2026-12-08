@@ -451,6 +451,11 @@
     <string name="net_error_insecure">Stahování odmítnuto: server přesměroval na nezabezpečenou adresu.</string>
     <string name="net_error_storage">Nedostatek volného místa pro stahování.</string>
     <string name="net_cancelled">Stahování zrušeno.</string>
+    <string name="net_busy_other">Jiné stahování ještě probíhá. Počkejte prosím, až skončí.</string>
+    <string name="net_leave_title">Zastavit stahování?</string>
+    <string name="net_leave_message">Opuštěním této obrazovky se probíhající stahování zastaví.</string>
+    <string name="net_leave_confirm">Zastavit stahování</string>
+    <string name="net_leave_keep">Pokračovat ve stahování</string>
     <string name="d280_intro_online">Další jazyky jsou volitelná stahování (nejsou součástí aplikace, aby zůstala malá). U jazyka klepněte na „Stáhnout a nainstalovat“ – pak funguje zcela offline, jako vše ostatní v této aplikaci.</string>
     <string name="c06_model_intro_online">Mini-LLM úrovně 3 (C-06) je volitelný. Model (~273 MB) není součástí aplikace. Klepnutím na „Stáhnout a nainstalovat“ ho jednou stáhnete – pak vše běží v zařízení.</string>
     <string name="c06_model_privacy_online">Tato online verze používá oprávnění k internetu jen pro tato stahování: model pochází přímo z Hugging Face, je připnutý na pevnou verzi a ověřený kontrolním součtem SHA-256. Samotné psaní nikdy síť nepoužívá.</string>

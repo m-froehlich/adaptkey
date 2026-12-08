@@ -48,6 +48,12 @@ object LanguagePackInstaller {
     
     private const val TEMP_SUFFIX = ".part"
     private const val COPY_BUFFER_SIZE = 64 * 1024
+    
+    /**
+     * Upper bound for the total inflated size of the wanted entries of one archive - far above today's
+     * largest pack (Russian, ~215 MB inflated), low enough that a crafted archive cannot fill the storage.
+     */
+    const val MAX_EXTRACTED_BYTES = 1024L * 1024 * 1024
     private const val WORDS_ENTRY_NAME = "dict.tsv"
     private const val BIGRAMS_ENTRY_NAME = "bigram.tsv"
     private const val HINTS_ENTRY_NAME = "hints.tsv"
@@ -215,7 +221,12 @@ object LanguagePackInstaller {
      * @throws LanguageMismatchException when `version.txt`'s own declared language code is present and does
      *         not match [language]
      */
-    fun extract(archive: File, language: Language, packDir: File): ParsedPack {
+    fun extract(
+        archive: File,
+        language: Language,
+        packDir: File,
+        maxExtractedBytes: Long = MAX_EXTRACTED_BYTES
+    ): ParsedPack {
         // Preflight: central-directory validation and version/language check, no large entry inflated yet.
         val version = ZipFile(archive).use { zip ->
             if (zip.getEntry(WORDS_ENTRY_NAME) == null) {
@@ -236,6 +247,9 @@ object LanguagePackInstaller {
             // Copy loop: sequential streaming with per-entry CRC verification (ZipInputStream checks each
             // entry's CRC as it is drained - a corrupt payload fails here, never silently imports).
             ZipInputStream(archive.inputStream().buffered(COPY_BUFFER_SIZE)).use { zip ->
+                // The archive may come straight from the network (online build): a cap on the total
+                // inflated size keeps a highly compressed entry from filling the internal storage.
+                var extracted = 0L
                 var entry = zip.nextEntry
                 while (entry != null) {
                     val staged: File? = when (entry.name) {
@@ -248,7 +262,18 @@ object LanguagePackInstaller {
                     }
                     if (staged != null) {
                         staged.outputStream().use { output ->
-                            zip.copyTo(output, COPY_BUFFER_SIZE)
+                            val buffer = ByteArray(COPY_BUFFER_SIZE)
+                            while (true) {
+                                val n = zip.read(buffer)
+                                if (n < 0) {
+                                    break
+                                }
+                                extracted += n
+                                if (extracted > maxExtractedBytes) {
+                                    throw IOException("archive inflates to more than $maxExtractedBytes bytes")
+                                }
+                                output.write(buffer, 0, n)
+                            }
                         }
                     }
                     // Drains and CRC-verifies the current entry - wanted ones are drained by the copy

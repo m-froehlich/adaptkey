@@ -7,6 +7,7 @@ import android.content.Context
 import android.text.format.Formatter
 import android.util.TypedValue
 import android.widget.TextView
+import androidx.appcompat.app.AlertDialog
 import androidx.core.view.ViewCompat
 import de.froehlichmedia.adaptkey.R
 import de.froehlichmedia.adaptkey.download.DownloadException
@@ -70,6 +71,19 @@ object DirectDownloadUi {
             isFocusable = true
             setOnClickListener { onToggle() }
         }
+    
+    /**
+     * Asks before leaving a screen whose download is still running - leaving stops it. [onLeave] runs only
+     * when the user confirms; "keep downloading" simply closes the dialog.
+     */
+    fun confirmLeaveDownload(context: Context, onLeave: () -> Unit) {
+        AlertDialog.Builder(context)
+            .setTitle(R.string.net_leave_title)
+            .setMessage(R.string.net_leave_message)
+            .setPositiveButton(R.string.net_leave_confirm) { _, _ -> onLeave() }
+            .setNegativeButton(R.string.net_leave_keep, null)
+            .show()
+    }
     
     /** Updates an existing disclosure row's chevron and accessibility state. */
     fun bindManualToggle(view: TextView, expanded: Boolean) {
