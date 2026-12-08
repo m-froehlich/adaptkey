@@ -470,6 +470,11 @@ class ExtraRowView @JvmOverloads constructor(
      * the row was showing).
      */
     fun closeImmediately() {
+        // Already fully closed: nothing to reset (avoids a requestLayout on every keyboard show).
+        if (!isOpen && heightAnimator == null && visibility == View.GONE && (layoutParams?.height ?: 0) == 0) {
+            swipeDownIntercepting = false
+            return
+        }
         heightAnimator?.cancel()
         heightAnimator = null
         isOpen = false

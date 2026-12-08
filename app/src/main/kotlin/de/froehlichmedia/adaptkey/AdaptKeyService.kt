@@ -1263,12 +1263,14 @@ class AdaptKeyService : InputMethodService() {
      * The letter hints below always follow the active language regardless - that half was never pinned.
      */
     private fun applyActiveLanguageToView() {
-        keyboardView?.layoutKind = LayoutRegistry.kindFor(
-            Locale.getDefault(),
-            activeLanguage,
-            explicit = activeLanguageExplicit && settings.layoutFollowsExplicitLanguageSwitch
-        )
-        keyboardView?.letterHints = SettingsStore.loadLetterHints(this, activeLanguage)
+        keyboardView?.batchUpdate {
+            layoutKind = LayoutRegistry.kindFor(
+                Locale.getDefault(),
+                activeLanguage,
+                explicit = activeLanguageExplicit && settings.layoutFollowsExplicitLanguageSwitch
+            )
+            letterHints = SettingsStore.loadLetterHints(this@AdaptKeyService, activeLanguage)
+        }
         // D-434: also refresh settings' own abbreviations (§6 sentence-boundary detection) here -
         // toggleLanguage() never calls applySettings()/reloads settings wholesale on a plain G-01 swipe
         // (only the view needs an immediate visual update), so without this the previous language's
@@ -1649,6 +1651,18 @@ class AdaptKeyService : InputMethodService() {
      * mid-session is cheap and does not disturb an in-progress token.
      */
     private fun applySettings() {
+        val start = SystemClock.uptimeMillis()
+        // One row rebuild for all view setters below (and applyActiveLanguageToView at the end).
+        val view = keyboardView
+        if (view == null) {
+            applySettingsNow()
+        } else {
+            view.batchUpdate { applySettingsNow() }
+        }
+        diag("AdaptKey", "applySettings: tookMs=${SystemClock.uptimeMillis() - start}")
+    }
+    
+    private fun applySettingsNow() {
         val s = settings
         // D-353: also rebuilds when only autocorrectAggressiveness changed - a separate AdaptSettings field
         // from suggestionConfig, so the original suggestionConfig-only guard would silently never apply a
@@ -2638,9 +2652,8 @@ class AdaptKeyService : InputMethodService() {
         handler.postDelayed(windowInsetsRecheckRunnable, WINDOW_INSETS_RECHECK_DELAY_MS)
         // Pick up any changes made in the settings screen since the keyboard was last shown.
         settings = SettingsStore.load(this)
+        // applySettings() already ends with applyActiveLanguageToView().
         applySettings()
-        // Reflect the active alphabet (G-01) on the freshly (re)created keyboard view.
-        applyActiveLanguageToView()
         // D-143: same defensive re-push, in case the view was (re)created after onStartInput already
         // computed this field's urlMode.
         keyboardView?.urlMode = urlMode

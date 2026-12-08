@@ -27,6 +27,7 @@ import android.view.HapticFeedbackConstants
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewConfiguration
+import androidx.annotation.VisibleForTesting
 import androidx.core.content.ContextCompat
 import kotlin.math.abs
 import java.util.Locale
@@ -469,12 +470,18 @@ class AdaptKeyboardView @JvmOverloads constructor(
     
     var proportions: KeyProportions = KeyProportions.DEFAULT
         set(value) {
+            if (field == value) {
+                return
+            }
             field = value
             rebuildRows()
         }
     
     var showNumberRow: Boolean = true
         set(value) {
+            if (field == value) {
+                return
+            }
             field = value
             rebuildRows()
         }
@@ -492,6 +499,9 @@ class AdaptKeyboardView @JvmOverloads constructor(
      */
     var numberRowRevealed: Boolean = false
         set(value) {
+            if (field == value) {
+                return
+            }
             field = value
             rebuildRows()
         }
@@ -510,6 +520,9 @@ class AdaptKeyboardView @JvmOverloads constructor(
     /** Which layout is drawn (L-03): the letter view or the numeric/symbol layer. */
     var surface: InputSurface = InputSurface.LETTERS
         set(value) {
+            if (field == value) {
+                return
+            }
             field = value
             rebuildRows()
         }
@@ -517,6 +530,9 @@ class AdaptKeyboardView @JvmOverloads constructor(
     /** The active numeric/symbol layer page (L-03), 1 or 2; only relevant while [surface] is SYMBOLS. */
     var symbolPage: Int = 1
         set(value) {
+            if (field == value) {
+                return
+            }
             field = value
             rebuildRows()
         }
@@ -563,10 +579,15 @@ class AdaptKeyboardView @JvmOverloads constructor(
         // D-86: growing into more rows resizes right away, so the incoming page is never short on space;
         // shrinking into fewer still defers the resize until the slide ends (D-76's original fix, avoiding
         // a visible mid-slide jump).
-        val growing = rowsFor(newSurface, newSymbolPage).size > rows.size
+        val newRows = rowsFor(newSurface, newSymbolPage)
+        val growing = newRows.size > rows.size
         deferRequestLayout = true
+        batchDepth++
         surface = newSurface
         symbolPage = newSymbolPage
+        batchDepth--
+        rebuildPending = false
+        rebuildRows(newRows)
         deferRequestLayout = false
         if (growing) {
             requestLayout()
@@ -604,6 +625,9 @@ class AdaptKeyboardView @JvmOverloads constructor(
      */
     var layoutKind: LayoutKind = LayoutKind.LATIN_QWERTZ
         set(value) {
+            if (field == value) {
+                return
+            }
             field = value
             rebuildRows()
         }
@@ -616,6 +640,9 @@ class AdaptKeyboardView @JvmOverloads constructor(
      */
     var urlMode: Boolean = false
         set(value) {
+            if (field == value) {
+                return
+            }
             field = value
             rebuildRows()
         }
@@ -628,6 +655,9 @@ class AdaptKeyboardView @JvmOverloads constructor(
      */
     var emailMode: Boolean = false
         set(value) {
+            if (field == value) {
+                return
+            }
             field = value
             rebuildRows()
         }
@@ -641,6 +671,9 @@ class AdaptKeyboardView @JvmOverloads constructor(
      */
     var showApostropheKeyOnNonEnglishLayouts: Boolean = false
         set(value) {
+            if (field == value) {
+                return
+            }
             field = value
             rebuildRows()
         }
@@ -649,6 +682,9 @@ class AdaptKeyboardView @JvmOverloads constructor(
     /** Per-letter secondary-symbol map drawn as corner hints (L-05 / C-08), always [language]'s own default. */
     var letterHints: Map<Char, String> = KeyboardLayout.DEFAULT_LETTER_HINTS
         set(value) {
+            if (field == value) {
+                return
+            }
             field = value
             rebuildRows()
         }
@@ -671,6 +707,9 @@ class AdaptKeyboardView @JvmOverloads constructor(
      */
     var combinedKeyMode: CombinedKeyMode = CombinedKeyMode.DEFAULT
         set(value) {
+            if (field == value) {
+                return
+            }
             field = value
             invalidate()
         }
@@ -684,6 +723,9 @@ class AdaptKeyboardView @JvmOverloads constructor(
      */
     var showEmojiKey: Boolean = false
         set(value) {
+            if (field == value) {
+                return
+            }
             field = value
             rebuildRows()
         }
@@ -695,13 +737,20 @@ class AdaptKeyboardView @JvmOverloads constructor(
      */
     var systemLocale: Locale = Locale.getDefault()
         set(value) {
+            if (field == value) {
+                return
+            }
             field = value
-            invalidate()
+            // The rows embed locale-dependent keys (calculator currency/separators).
+            rebuildRows()
         }
     
     /** D-55: extra vertical spacing (dp) below the number row. */
     var extraSpaceBelowNumberRowDp: Int = 7
         set(value) {
+            if (field == value) {
+                return
+            }
             field = value
             requestLayout()
             invalidate()
@@ -710,6 +759,9 @@ class AdaptKeyboardView @JvmOverloads constructor(
     /** D-55: extra vertical spacing (dp) above the space/enter row. */
     var extraSpaceAboveSpaceRowDp: Int = 7
         set(value) {
+            if (field == value) {
+                return
+            }
             field = value
             requestLayout()
             invalidate()
@@ -741,7 +793,9 @@ class AdaptKeyboardView @JvmOverloads constructor(
      */
     private var systemHapticLevel: Int = HapticTier.KEY_PRESS.minSystemLevel
     
-    private var rows = KeyboardLayout.rows(proportions, effectiveShowNumberRow, letterHints)
+    // Built exactly like rebuildRows() would, so the changed-value guards on the setters never leave
+    // a differently-built initial row set in place.
+    private var rows = rowsFor(surface, symbolPage)
     private val keyRects = ArrayList<Pair<Key, RectF>>()
     private var pressedKey: Key? = null
     // D-108: the pressed key's own bounds, so a small in-key smear does not cancel a pending long-press.
@@ -1263,8 +1317,38 @@ class AdaptKeyboardView @JvmOverloads constructor(
         setBackgroundColor(ContextCompat.getColor(context, R.color.keyboard_background))
     }
     
-    private fun rebuildRows() {
-        rows = rowsFor(surface, symbolPage)
+    /**
+     * Applies several row-affecting properties with at most one [rebuildRows] at the end, instead of one
+     * rebuild (rows + key rects + requestLayout) per property. Nestable.
+     */
+    fun batchUpdate(block: AdaptKeyboardView.() -> Unit) {
+        batchDepth++
+        try {
+            block()
+        } finally {
+            batchDepth--
+            if (batchDepth == 0 && rebuildPending) {
+                rebuildPending = false
+                rebuildRows()
+            }
+        }
+    }
+    
+    private var batchDepth = 0
+    private var rebuildPending = false
+    
+    /** Number of [rebuildRows] runs so far - for tests that pin the changed-value guards. */
+    @VisibleForTesting
+    internal var rebuildCount = 0
+        private set
+    
+    private fun rebuildRows(precomputed: List<List<Key>>? = null) {
+        if (batchDepth > 0) {
+            rebuildPending = true
+            return
+        }
+        rebuildCount++
+        rows = precomputed ?: rowsFor(surface, symbolPage)
         if (width > 0) {
             layoutKeys(width)
         }
