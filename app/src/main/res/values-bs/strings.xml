@@ -407,7 +407,10 @@
     <string name="d602_pack_base_label">Osnovno</string>
     <string name="d601_imported_base_notice">Instalirano s osnovnim kvalitetom: ovaj paket još ne sadrži sva najnovija poboljšanja ispravki (kao njemački). Nesavršenosti obično dolaze iz podataka paketa, a ne iz aplikacije - ako možete pomoći, pogledajte vodič za doprinos u repozitoriju projekta.</string>
     <string name="d515_apostrophe_key_title">Tipka apostrofa</string>
-    <string name="d515_apostrophe_key_summary">Prikaži tipku apostrofa (desno od l/m) i na neengleskim tastaturama. Isključeno: samo engleske tastature.</string>
+    <string name="apostrophe_key_mode_summary">Gdje se prikazuje tipka apostrofa (desno od l/m). Bez nje apostrof ostaje na stranici simbola.</string>
+    <string name="apostrophe_key_mode_never">Nikad</string>
+    <string name="apostrophe_key_mode_english_only">Samo engleski rasporedi</string>
+    <string name="apostrophe_key_mode_all">Svi rasporedi</string>
     <string name="d516_glide_typing_title">Klizno kucanje (glide typing)</string>
     <string name="d516_glide_typing_summary">Nacrtaj riječ jednim povezanim pokretom preko slova i biće upisana. Podrazumijevano isključeno; kad je uključeno, stranica slova mijenja se samo tipkom !?#.</string>
     <string name="d89_f39_title">Klizno kucanje (glide typing)</string>

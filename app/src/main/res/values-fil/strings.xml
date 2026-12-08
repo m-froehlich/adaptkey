@@ -407,7 +407,10 @@
     <string name="d602_pack_base_label">Pangunahin</string>
     <string name="d601_imported_base_notice">Na-install sa pangunahing kalidad: hindi pa lubos na kasama sa paketeng ito ang mga pinakabagong pagpapabuti ng pagwawasto (tulad ng Aleman). Ang mga depekto ay karaniwang nagmumula sa data ng pakete, hindi sa app - tingnan ang gabay sa pag-aambag sa repositoryo ng proyekto kung maaari kang tumulong.</string>
     <string name="d515_apostrophe_key_title">Apostrope key</string>
-    <string name="d515_apostrophe_key_summary">Ipakita ang apostrope key (sa kanan ng l/m) sa mga keyboard na hindi Ingles. Naka-off: mga keyboard na Ingles lang.</string>
+    <string name="apostrophe_key_mode_summary">Kung saan ipinapakita ang apostrophe key (sa kanan ng l/m). Kung wala ito, nasa pahina ng mga simbolo pa rin ang apostrophe.</string>
+    <string name="apostrophe_key_mode_never">Hindi kailanman</string>
+    <string name="apostrophe_key_mode_english_only">Mga layout na Ingles lang</string>
+    <string name="apostrophe_key_mode_all">Lahat ng layout</string>
     <string name="d516_glide_typing_title">Pag-slide sa pag-type (glide typing)</string>
     <string name="d516_glide_typing_summary">Guhit ang salita sa isang tuloy-tuloy na linya sa mga titik para i-type ito. Nakasara bilang default; kapag naka-on, ang pahina ng mga titik ay nagpapalit lamang sa !?# key.</string>
     <string name="d89_f39_title">Pag-slide sa pag-type (glide typing)</string>

@@ -407,7 +407,10 @@
     <string name="d602_pack_base_label">Msingi</string>
     <string name="d601_imported_base_notice">Imesakinishwa kwa ubora wa msingi: kifurushi hiki bado hakijani maboresho yote mapya ya marekebisho (kama kile cha Kijerumani). Makosa hutoka kwa kawaida kutoka kwenye data ya kifurushi, si kutoka kwenye programu - angalia mwongozo wa michango kwenye hazina ya mradi ukiwa unaweza kusaidia.</string>
     <string name="d515_apostrophe_key_title">Kitufe cha apostrof</string>
-    <string name="d515_apostrophe_key_summary">Onyesha kitufe cha apostrof (kulia kwa l/m) kwenye kibodi zisizo za Kiingereza pia. Zima: kibodi za Kiingereza pekee.</string>
+    <string name="apostrophe_key_mode_summary">Mahali kitufe cha apostrofi kinaonyeshwa (kulia kwa l/m). Bila kitufe hicho, apostrofi inabaki kwenye ukurasa wa alama.</string>
+    <string name="apostrophe_key_mode_never">Kamwe</string>
+    <string name="apostrophe_key_mode_english_only">Mipangilio ya Kiingereza pekee</string>
+    <string name="apostrophe_key_mode_all">Mipangilio yote</string>
     <string name="d516_glide_typing_title">Kuchapisha kwa kusogeza (glide typing)</string>
     <string name="d516_glide_typing_summary">Chora neno kwa mstari mmoja unaoendelea juu ya herufi ili uandike. Imezimwa kwa chaguo-msingi; ikiwa imewashwa, ukurasa wa herufi hubadilika kwa kitufe cha !?# pekee.</string>
     <string name="d89_f39_title">Kuchapisha kwa kusogeza (glide typing)</string>

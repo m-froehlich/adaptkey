@@ -467,7 +467,10 @@
     <string name="d602_pack_base_label">Basis</string>
     <string name="d601_imported_base_notice">Mit Basis-Qualität installiert: Dieses Paket enthält die neuesten Korrektur-Verbesserungen (wie das deutsche) noch nicht vollständig. Unsicherheiten stammen meist aus den Paketdaten, nicht aus der App – siehe den Contribution Guide im Projekt-Repository, falls du helfen möchtest.</string>
     <string name="d515_apostrophe_key_title">Apostrophe-Taste</string>
-    <string name="d515_apostrophe_key_summary">Apostrophe-Taste (rechts neben l bzw. m) auch in nicht-englischen Tastaturen anzeigen. Aus: nur englische Tastaturen.</string>
+    <string name="apostrophe_key_mode_summary">Wo die Apostroph-Taste (rechts neben l bzw. m) angezeigt wird. Ohne sie bleibt der Apostroph auf der Sonderzeichenseite.</string>
+    <string name="apostrophe_key_mode_never">Nie</string>
+    <string name="apostrophe_key_mode_english_only">Nur englische Layouts</string>
+    <string name="apostrophe_key_mode_all">Alle Layouts</string>
     <string name="d516_glide_typing_title">Gesteeneingabe (Glide-Typing)</string>
     <string name="d516_glide_typing_summary">Ein Wort in einem durchgehenden Strich über die Buchstaben ziehen, um es zu schreiben. Standardmäßig aus; bei eingeschalteter Gesteeneingabe schaltet die Buchstaben-Seite nur noch über die !?#-Taste.</string>
     <string name="d89_f39_title">Gesteeneingabe (Glide-Typing)</string>

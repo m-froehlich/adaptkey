@@ -467,7 +467,10 @@
     <string name="d602_pack_base_label">Βασικό</string>
     <string name="d601_imported_base_notice">Εγκαταστάθηκε με βασική ποιότητα: αυτό το πακέτο δεν περιλαμβάνει ακόμη όλες τις τελευταίες βελτιώσεις διόρθωσης (όπως το γερμανικό). Οι ατέλειες προέρχονται συνήθως από τα δεδομένα του πακέτου, όχι από την εφαρμογή - αν μπορείτε να βοηθήσετε, δείτε τον οδηγό συνεισφοράς στο αποθετήριο του έργου.</string>
     <string name="d515_apostrophe_key_title">Πλήκτρο απόστρου</string>
-    <string name="d515_apostrophe_key_summary">Εμφάνιση του πλήκτρου απόστρου (δεξιά του l/m) και σε μη αγγλικά πληκτρολόγια. Ανενεργό: μόνο αγγλικά πληκτρολόγια.</string>
+    <string name="apostrophe_key_mode_summary">Πού εμφανίζεται το πλήκτρο απόστροφου (δεξιά του l/m). Χωρίς αυτό, η απόστροφος παραμένει στη σελίδα συμβόλων.</string>
+    <string name="apostrophe_key_mode_never">Ποτέ</string>
+    <string name="apostrophe_key_mode_english_only">Μόνο αγγλικές διατάξεις</string>
+    <string name="apostrophe_key_mode_all">Όλες οι διατάξεις</string>
     <string name="d516_glide_typing_title">Χειρονομική πληκτρολόγηση (glide typing)</string>
     <string name="d516_glide_typing_summary">Σχεδιάστε μια λέξη με ένα συνεχές τόξο πάνω από τα γράμματα για να τη γράψετε. Απενεργοποιημένη από προεπιλογή· όταν είναι ενεργή, η σελίδα γραμμάτων αλλάζει μόνο μέσω του πλήκτρου !?#.</string>
     <string name="d89_f39_title">Χειρονομική πληκτρολόγηση (glide typing)</string>

@@ -530,7 +530,10 @@
     <string name="d602_pack_base_label">Basic</string>
     <string name="d601_imported_base_notice">Installed at base quality: this pack does not yet include all the latest correction improvements (the German pack does). Glitches usually come from the pack\'s data, not from the app - see the contribution guide in the project repository if you can help.</string>
     <string name="d515_apostrophe_key_title">Apostrophe key</string>
-    <string name="d515_apostrophe_key_summary">Show the apostrophe key (right of l / m) on non-English keyboards as well. Off: English keyboards only.</string>
+    <string name="apostrophe_key_mode_summary">Where the apostrophe key is shown (right of l / m). Without it, the apostrophe stays on the symbol page.</string>
+    <string name="apostrophe_key_mode_never">Never</string>
+    <string name="apostrophe_key_mode_english_only">English layouts only</string>
+    <string name="apostrophe_key_mode_all">All layouts</string>
     <string name="d516_glide_typing_title">Glide typing</string>
     <string name="d516_glide_typing_summary">Draw a word in one continuous stroke across the letters to type it. Off by default; while on, the letters page switches pages only via the !?# key.</string>
     <string name="d89_f39_title">Glide typing</string>

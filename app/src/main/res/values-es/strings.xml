@@ -407,7 +407,10 @@
     <string name="d602_pack_base_label">Básico</string>
     <string name="d601_imported_base_notice">Instalado con calidad básica: este paquete aún no incluye todas las últimas mejoras de corrección (como el alemán). Los fallos suelen venir de los datos del paquete, no de la app - consulta la guía de contribución en el repositorio del proyecto si puedes ayudar.</string>
     <string name="d515_apostrophe_key_title">Tecla de apóstrofo</string>
-    <string name="d515_apostrophe_key_summary">Mostrar la tecla de apóstrofo (a la derecha de l/m) también en teclados no ingleses. Desactivado: solo teclados ingleses.</string>
+    <string name="apostrophe_key_mode_summary">Dónde se muestra la tecla de apóstrofo (a la derecha de l/m). Sin ella, el apóstrofo sigue en la página de símbolos.</string>
+    <string name="apostrophe_key_mode_never">Nunca</string>
+    <string name="apostrophe_key_mode_english_only">Solo distribuciones inglesas</string>
+    <string name="apostrophe_key_mode_all">Todas las distribuciones</string>
     <string name="d516_glide_typing_title">Escritura gestual (glide typing)</string>
     <string name="d516_glide_typing_summary">Dibuja una palabra en un solo trazo continuo sobre las letras para escribirla. Desactivada por defecto; cuando está activada, la página de letras solo cambia mediante la tecla !?#.</string>
     <string name="d89_f39_title">Escritura gestual (glide typing)</string>

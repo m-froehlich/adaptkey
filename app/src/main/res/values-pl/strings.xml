@@ -407,7 +407,10 @@
     <string name="d602_pack_base_label">Podstawa</string>
     <string name="d601_imported_base_notice">Zainstalowano w jakości podstawowej: ten pakiet nie zawiera jeszcze wszystkich najnowszych ulepszeń korekty (jak niemiecki). Niedoskonałości zwykle pochodzą z danych pakietu, nie z aplikacji - jeśli możesz pomóc, zobacz przewodnik dla współtwórców w repozytorium projektu.</string>
     <string name="d515_apostrophe_key_title">Klawisz apostrofu</string>
-    <string name="d515_apostrophe_key_summary">Pokaż klawisz apostrofu (na prawo od l/m) także na klawiaturach nieangielskich. Wyłączone: tylko klawiatury angielskie.</string>
+    <string name="apostrophe_key_mode_summary">Gdzie wyświetlany jest klawisz apostrofu (na prawo od l/m). Bez niego apostrof pozostaje na stronie symboli.</string>
+    <string name="apostrophe_key_mode_never">Nigdy</string>
+    <string name="apostrophe_key_mode_english_only">Tylko układy angielskie</string>
+    <string name="apostrophe_key_mode_all">Wszystkie układy</string>
     <string name="d516_glide_typing_title">Pisanie gestami (glide typing)</string>
     <string name="d516_glide_typing_summary">Przesuń palcem po literach jednym ciągiem, aby napisać słowo. Domyślnie wyłączone; gdy włączone, strona liter zmienia się tylko klawiszem !?#.</string>
     <string name="d89_f39_title">Pisanie gestami (glide typing)</string>

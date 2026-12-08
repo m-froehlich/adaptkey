@@ -111,6 +111,20 @@
         <item>emoji</item>
     </string-array>
 
+    <!-- Where the apostrophe key shows (label / stored value), "never" first per the standing rule; the
+         values are ApostropheKeyMode's own names. -->
+    <string-array name="apostrophe_key_mode_labels">
+        <item>@string/apostrophe_key_mode_never</item>
+        <item>@string/apostrophe_key_mode_english_only</item>
+        <item>@string/apostrophe_key_mode_all</item>
+    </string-array>
+
+    <string-array name="apostrophe_key_mode_values">
+        <item>never</item>
+        <item>english_only</item>
+        <item>all</item>
+    </string-array>
+
     <string-array name="d353_autocorrect_aggressiveness_values">
         <item>off</item>
         <item>cautious</item>

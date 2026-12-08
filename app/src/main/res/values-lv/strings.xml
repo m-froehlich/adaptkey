@@ -407,7 +407,10 @@
     <string name="d602_pack_base_label">Pamats</string>
     <string name="d601_imported_base_notice">Instalēts pamata līmenī: šajā paketnē vēl nav visu jaunāko labojumu uzlabojumu (kā vācu). Nepilnības parasti nāk no pakotnes datiem, nevis no lietotnes - ja varat palīdzēt, skatiet projekta krātuves ieguldījumu ceļvedi.</string>
     <string name="d515_apostrophe_key_title">Apostrofa taustiņš</string>
-    <string name="d515_apostrophe_key_summary">Rādīt apostrofa taustiņu (pa labi no l/m) arī neangļu tastatūrās. Izslēgts: tikai angļu tastatūras.</string>
+    <string name="apostrophe_key_mode_summary">Kur tiek rādīts apostrofa taustiņš (pa labi no l/m). Bez tā apostrofs paliek simbolu lapā.</string>
+    <string name="apostrophe_key_mode_never">Nekad</string>
+    <string name="apostrophe_key_mode_english_only">Tikai angļu izkārtojumi</string>
+    <string name="apostrophe_key_mode_all">Visi izkārtojumi</string>
     <string name="d516_glide_typing_title">Slīdošā rakstīšana (glide typing)</string>
     <string name="d516_glide_typing_summary">Zīmē vārdu ar vienu nepārtrauktu līniju pār burtiem, un tas tiks uzrakstīts. Pēc noklusējuma izslēgts; kad ieslēgts, burtu lapa mainās tikai ar taustiņu !?#.</string>
     <string name="d89_f39_title">Slīdošā rakstīšana (glide typing)</string>
