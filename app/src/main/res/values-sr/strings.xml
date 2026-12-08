@@ -452,5 +452,9 @@
     <string name="settings_screen_info_summary">Приватност, лиценца, верзија, увод, преглед функција</string>
     <string name="settings_search_hint">Претражи подешавања</string>
     <string name="settings_search_no_results">Нема одговарајућих подешавања</string>
+    <string name="keyboard_setup_enable_title">Омогући AdaptKey</string>
+    <string name="keyboard_setup_enable_summary">Укључите AdaptKey у системским подешавањима тастатуре</string>
+    <string name="keyboard_setup_switch_title">Пребаци на AdaptKey</string>
+    <string name="keyboard_setup_switch_summary">Изаберите AdaptKey као своју тастатуру</string>
 </resources>
 

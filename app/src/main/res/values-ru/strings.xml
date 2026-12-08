@@ -452,5 +452,9 @@
     <string name="settings_screen_info_summary">Конфиденциальность, лицензия, версия, введение, обзор функций</string>
     <string name="settings_search_hint">Поиск настроек</string>
     <string name="settings_search_no_results">Подходящих настроек нет</string>
+    <string name="keyboard_setup_enable_title">Включить AdaptKey</string>
+    <string name="keyboard_setup_enable_summary">Включите AdaptKey в системных настройках клавиатуры</string>
+    <string name="keyboard_setup_switch_title">Переключиться на AdaptKey</string>
+    <string name="keyboard_setup_switch_summary">Выберите AdaptKey в качестве клавиатуры</string>
 </resources>
 

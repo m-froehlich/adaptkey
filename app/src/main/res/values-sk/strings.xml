@@ -452,5 +452,9 @@
     <string name="settings_screen_info_summary">Súkromie, licencia, verzia, úvod, prehľad funkcií</string>
     <string name="settings_search_hint">Hľadať v nastaveniach</string>
     <string name="settings_search_no_results">Žiadne zodpovedajúce nastavenia</string>
+    <string name="keyboard_setup_enable_title">Povoliť AdaptKey</string>
+    <string name="keyboard_setup_enable_summary">Zapnite AdaptKey v systémových nastaveniach klávesnice</string>
+    <string name="keyboard_setup_switch_title">Prepnúť na AdaptKey</string>
+    <string name="keyboard_setup_switch_summary">Vyberte AdaptKey ako svoju klávesnicu</string>
 </resources>
 

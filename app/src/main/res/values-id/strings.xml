@@ -452,5 +452,9 @@
     <string name="settings_screen_info_summary">Privasi, lisensi, versi, pengenalan, ikhtisar fitur</string>
     <string name="settings_search_hint">Cari pengaturan</string>
     <string name="settings_search_no_results">Tidak ada pengaturan yang cocok</string>
+    <string name="keyboard_setup_enable_title">Aktifkan AdaptKey</string>
+    <string name="keyboard_setup_enable_summary">Aktifkan AdaptKey di setelan keyboard sistem</string>
+    <string name="keyboard_setup_switch_title">Beralih ke AdaptKey</string>
+    <string name="keyboard_setup_switch_summary">Pilih AdaptKey sebagai keyboard Anda</string>
 </resources>
 

@@ -452,5 +452,9 @@
     <string name="settings_screen_info_summary">Privatliv, licens, version, introduktion, funktionsoversigt</string>
     <string name="settings_search_hint">Søg i indstillinger</string>
     <string name="settings_search_no_results">Ingen matchende indstillinger</string>
+    <string name="keyboard_setup_enable_title">Aktivér AdaptKey</string>
+    <string name="keyboard_setup_enable_summary">Slå AdaptKey til i systemets tastaturindstillinger</string>
+    <string name="keyboard_setup_switch_title">Skift til AdaptKey</string>
+    <string name="keyboard_setup_switch_summary">Vælg AdaptKey som dit tastatur</string>
 </resources>
 

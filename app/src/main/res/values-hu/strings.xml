@@ -452,5 +452,9 @@
     <string name="settings_screen_info_summary">Adatvédelem, licenc, verzió, bemutató, funkcióáttekintés</string>
     <string name="settings_search_hint">Keresés a beállításokban</string>
     <string name="settings_search_no_results">Nincs egyező beállítás</string>
+    <string name="keyboard_setup_enable_title">AdaptKey engedélyezése</string>
+    <string name="keyboard_setup_enable_summary">Kapcsolja be az AdaptKey-t a rendszer billentyűzetbeállításaiban</string>
+    <string name="keyboard_setup_switch_title">Váltás AdaptKey-re</string>
+    <string name="keyboard_setup_switch_summary">Válassza az AdaptKey-t billentyűzetként</string>
 </resources>
 

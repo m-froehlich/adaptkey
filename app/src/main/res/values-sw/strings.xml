@@ -452,5 +452,9 @@
     <string name="settings_screen_info_summary">Faragha, leseni, toleo, utangulizi, muhtasari wa vipengele</string>
     <string name="settings_search_hint">Tafuta mipangilio</string>
     <string name="settings_search_no_results">Hakuna mipangilio inayolingana</string>
+    <string name="keyboard_setup_enable_title">Washa AdaptKey</string>
+    <string name="keyboard_setup_enable_summary">Washa AdaptKey katika mipangilio ya kibodi ya mfumo</string>
+    <string name="keyboard_setup_switch_title">Badili hadi AdaptKey</string>
+    <string name="keyboard_setup_switch_summary">Chagua AdaptKey kama kibodi yako</string>
 </resources>
 

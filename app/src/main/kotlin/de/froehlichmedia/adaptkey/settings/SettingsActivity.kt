@@ -14,6 +14,7 @@ import android.graphics.Typeface
 import android.graphics.drawable.ColorDrawable
 import android.os.Build
 import android.os.Bundle
+import android.provider.Settings
 import android.text.Spannable
 import android.text.SpannableString
 import android.text.SpannableStringBuilder
@@ -24,6 +25,7 @@ import android.view.Menu
 import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
+import android.view.inputmethod.InputMethodManager
 import android.widget.ArrayAdapter
 import android.widget.CheckedTextView
 import android.widget.Toast
@@ -260,6 +262,15 @@ class SettingsActivity : SettingsScreenActivity(), PreferenceFragmentCompat.OnPr
                 .putExtra(EXTRA_PREFERENCE_KEY, preferenceKey)
     }
     
+    // The input-method picker is a dialog over this activity, so choosing a keyboard there does not pass
+    // through onResume - the regained window focus is the cue to re-check the setup row instead.
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus) {
+            (supportFragmentManager.findFragmentById(R.id.settings_container) as? SettingsFragment)?.refreshKeyboardSetup()
+        }
+    }
+    
     /**
      * Hosts every page of the hierarchy: without [ARG_SCREEN] the root page (one entry per
      * [SettingsScreens.all] screen), otherwise that screen's XML. All programmatic wiring below
@@ -271,6 +282,13 @@ class SettingsActivity : SettingsScreenActivity(), PreferenceFragmentCompat.OnPr
             const val ARG_SCREEN = "screen"
             const val ARG_PREFERENCE_KEY = "preference_key"
             private const val STATE_PENDING_CONTACTS_TOGGLE = "pending_contacts_toggle"
+            
+            /** The keyboard-setup row's key; never persisted. */
+            const val KEY_KEYBOARD_SETUP = "keyboard_setup"
+            
+            // Ahead of every XML preference (those are numbered from 0 as they are added); small enough to
+            // sort first, far from Int.MIN_VALUE so Preference.compareTo's subtraction cannot overflow.
+            private const val KEYBOARD_SETUP_ORDER = -1000
             
             /** The [LabeledSeekBarPreference]s: key to (labels array, values array); also indexed by the settings search. */
             internal val LABELED_SLIDERS: Map<String, Pair<Int, Int>> = mapOf(
@@ -359,6 +377,8 @@ class SettingsActivity : SettingsScreenActivity(), PreferenceFragmentCompat.OnPr
             val screen = screen
             if (screen == null) {
                 buildRootScreen()
+                // The Enable/Switch-to-AdaptKey row sits at the top of the root page only.
+                addKeyboardSetupRow()
                 return
             }
             setPreferencesFromResource(screen.xmlRes, rootKey)
@@ -625,6 +645,63 @@ class SettingsActivity : SettingsScreenActivity(), PreferenceFragmentCompat.OnPr
         }
         
         /**
+         * Adds the keyboard-setup row at the very top of the root screen: a plain, non-persisted
+         * [Preference] built here rather than in XML, so it never reaches the stored settings or the
+         * backup and only the root shows it. [refreshKeyboardSetup] fills in its text and visibility.
+         */
+        private fun addKeyboardSetupRow() {
+            val row = Preference(requireContext()).apply {
+                key = KEY_KEYBOARD_SETUP
+                order = KEYBOARD_SETUP_ORDER
+                isPersistent = false
+                isVisible = false
+                icon = GlyphIconDrawable(requireContext(), "⌨")
+                setOnPreferenceClickListener {
+                    onKeyboardSetupClicked()
+                    true
+                }
+            }
+            preferenceScreen.addPreference(row)
+            refreshKeyboardSetup()
+        }
+        
+        /**
+         * Re-reads whether AdaptKey is enabled and selected and updates the setup row: "Enable AdaptKey"
+         * while it is not an enabled input method, "Switch to AdaptKey" while another keyboard is the
+         * current one, hidden once AdaptKey is in use.
+         */
+        fun refreshKeyboardSetup() {
+            val row = findPreference<Preference>(KEY_KEYBOARD_SETUP) ?: return
+            val context = context ?: return
+            val (titleRes, summaryRes) = when (KeyboardSetup.current(context)) {
+                KeyboardSetupState.ENABLE -> R.string.keyboard_setup_enable_title to R.string.keyboard_setup_enable_summary
+                KeyboardSetupState.SWITCH -> R.string.keyboard_setup_switch_title to R.string.keyboard_setup_switch_summary
+                KeyboardSetupState.DONE -> {
+                    row.isVisible = false
+                    return
+                }
+            }
+            val title = getString(titleRes)
+            row.title = SpannableString(title).apply {
+                setSpan(ForegroundColorSpan(ContextCompat.getColor(context, R.color.link_text)), 0, title.length, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE)
+                setSpan(StyleSpan(Typeface.BOLD), 0, title.length, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE)
+            }
+            row.summary = getString(summaryRes)
+            row.isVisible = true
+        }
+        
+        private fun onKeyboardSetupClicked() {
+            val context = requireContext()
+            when (KeyboardSetup.current(context)) {
+                KeyboardSetupState.ENABLE -> runCatching {
+                    startActivity(Intent(Settings.ACTION_INPUT_METHOD_SETTINGS))
+                }
+                KeyboardSetupState.SWITCH -> context.getSystemService(InputMethodManager::class.java)?.showInputMethodPicker()
+                KeyboardSetupState.DONE -> refreshKeyboardSetup()
+            }
+        }
+        
+        /**
          * D-407/D-408: wires a [LabeledSeekBarPreference]'s [LabeledSeekBarPreference.labels]/
          * [LabeledSeekBarPreference.values] from the given string-array resources - shared by every such
          * slider in this screen (C-22 autocorrect, D-352 word splitting, D-391 cross-word merge) rather than
@@ -672,6 +749,7 @@ class SettingsActivity : SettingsScreenActivity(), PreferenceFragmentCompat.OnPr
             // the install state only ever changes via the separate Tier3ModelActivity, so returning from it
             // must re-bind this row's view to pick up a fresh Tier3ModelStorage.isModelInstalled() read.
             findPreference<Tier3ModelPreference>("c06_model")?.refresh()
+            refreshKeyboardSetup()
         }
         
         override fun onPause() {

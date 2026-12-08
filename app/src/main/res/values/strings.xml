@@ -555,5 +555,9 @@
     <string name="settings_screen_info_summary">Privacy, licence, version, introduction, feature overview</string>
     <string name="settings_search_hint">Search settings</string>
     <string name="settings_search_no_results">No matching settings</string>
+    <string name="keyboard_setup_enable_title">Enable AdaptKey</string>
+    <string name="keyboard_setup_enable_summary">Turn on AdaptKey in the system keyboard settings</string>
+    <string name="keyboard_setup_switch_title">Switch to AdaptKey</string>
+    <string name="keyboard_setup_switch_summary">Choose AdaptKey as your keyboard</string>
 </resources>
 

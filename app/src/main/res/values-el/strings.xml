@@ -512,5 +512,9 @@
     <string name="settings_screen_info_summary">Απόρρητο, άδεια, έκδοση, εισαγωγή, επισκόπηση λειτουργιών</string>
     <string name="settings_search_hint">Αναζήτηση ρυθμίσεων</string>
     <string name="settings_search_no_results">Δεν βρέθηκαν ρυθμίσεις</string>
+    <string name="keyboard_setup_enable_title">Ενεργοποίηση του AdaptKey</string>
+    <string name="keyboard_setup_enable_summary">Ενεργοποιήστε το AdaptKey στις ρυθμίσεις πληκτρολογίου του συστήματος</string>
+    <string name="keyboard_setup_switch_title">Εναλλαγή στο AdaptKey</string>
+    <string name="keyboard_setup_switch_summary">Επιλέξτε το AdaptKey ως πληκτρολόγιό σας</string>
 </resources>
 

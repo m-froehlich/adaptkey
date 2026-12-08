@@ -452,5 +452,9 @@
     <string name="settings_screen_info_summary">Məxfilik, lisenziya, versiya, təqdimat, funksiyalara baxış</string>
     <string name="settings_search_hint">Ayarlarda axtar</string>
     <string name="settings_search_no_results">Uyğun ayar tapılmadı</string>
+    <string name="keyboard_setup_enable_title">AdaptKey-i aktivləşdir</string>
+    <string name="keyboard_setup_enable_summary">AdaptKey-i sistemin klaviatura ayarlarında aktiv edin</string>
+    <string name="keyboard_setup_switch_title">AdaptKey-ə keç</string>
+    <string name="keyboard_setup_switch_summary">AdaptKey-i klaviaturanız kimi seçin</string>
 </resources>
 

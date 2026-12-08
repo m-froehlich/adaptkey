@@ -452,5 +452,9 @@
     <string name="settings_screen_info_summary">Privatumas, licencija, versija, įvadas, funkcijų apžvalga</string>
     <string name="settings_search_hint">Ieškoti nustatymų</string>
     <string name="settings_search_no_results">Atitinkančių nustatymų nėra</string>
+    <string name="keyboard_setup_enable_title">Įjungti AdaptKey</string>
+    <string name="keyboard_setup_enable_summary">Įjunkite AdaptKey sistemos klaviatūros nustatymuose</string>
+    <string name="keyboard_setup_switch_title">Perjungti į AdaptKey</string>
+    <string name="keyboard_setup_switch_summary">Pasirinkite AdaptKey kaip savo klaviatūrą</string>
 </resources>
 

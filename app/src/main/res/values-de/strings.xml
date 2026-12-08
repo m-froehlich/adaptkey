@@ -512,5 +512,9 @@
     <string name="settings_screen_info_summary">Datenschutz, Lizenz, Version, Einführung, Funktionsübersicht</string>
     <string name="settings_search_hint">Einstellungen durchsuchen</string>
     <string name="settings_search_no_results">Keine passenden Einstellungen</string>
+    <string name="keyboard_setup_enable_title">AdaptKey aktivieren</string>
+    <string name="keyboard_setup_enable_summary">AdaptKey in den System-Tastatureinstellungen einschalten</string>
+    <string name="keyboard_setup_switch_title">Zu AdaptKey wechseln</string>
+    <string name="keyboard_setup_switch_summary">AdaptKey als Tastatur auswählen</string>
 </resources>
 

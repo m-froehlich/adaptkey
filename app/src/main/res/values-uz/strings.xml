@@ -452,5 +452,9 @@
     <string name="settings_screen_info_summary">Maxfiylik, litsenziya, versiya, tanishuv, funksiyalar sharhi</string>
     <string name="settings_search_hint">Sozlamalardan qidirish</string>
     <string name="settings_search_no_results">Mos sozlama topilmadi</string>
+    <string name="keyboard_setup_enable_title">AdaptKey’ni yoqish</string>
+    <string name="keyboard_setup_enable_summary">AdaptKey’ni tizimning klaviatura sozlamalarida yoqing</string>
+    <string name="keyboard_setup_switch_title">AdaptKey’ga o‘tish</string>
+    <string name="keyboard_setup_switch_summary">AdaptKey’ni klaviaturangiz sifatida tanlang</string>
 </resources>
 

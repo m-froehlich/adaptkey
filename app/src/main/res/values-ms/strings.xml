@@ -452,5 +452,9 @@
     <string name="settings_screen_info_summary">Privasi, lesen, versi, pengenalan, gambaran keseluruhan ciri</string>
     <string name="settings_search_hint">Cari tetapan</string>
     <string name="settings_search_no_results">Tiada tetapan yang sepadan</string>
+    <string name="keyboard_setup_enable_title">Dayakan AdaptKey</string>
+    <string name="keyboard_setup_enable_summary">Hidupkan AdaptKey dalam tetapan papan kekunci sistem</string>
+    <string name="keyboard_setup_switch_title">Tukar kepada AdaptKey</string>
+    <string name="keyboard_setup_switch_summary">Pilih AdaptKey sebagai papan kekunci anda</string>
 </resources>
 

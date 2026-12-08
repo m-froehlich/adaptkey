@@ -452,5 +452,9 @@
     <string name="settings_screen_info_summary">Privaatsus, litsents, versioon, tutvustus, funktsioonide ülevaade</string>
     <string name="settings_search_hint">Otsi seadetest</string>
     <string name="settings_search_no_results">Sobivaid seadeid ei leitud</string>
+    <string name="keyboard_setup_enable_title">Luba AdaptKey</string>
+    <string name="keyboard_setup_enable_summary">Lülita AdaptKey süsteemi klaviatuuriseadetes sisse</string>
+    <string name="keyboard_setup_switch_title">Vaheta AdaptKey vastu</string>
+    <string name="keyboard_setup_switch_summary">Vali AdaptKey oma klaviatuuriks</string>
 </resources>
 

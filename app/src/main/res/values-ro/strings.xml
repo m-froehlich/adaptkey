@@ -452,5 +452,9 @@
     <string name="settings_screen_info_summary">Confidențialitate, licență, versiune, introducere, prezentarea funcțiilor</string>
     <string name="settings_search_hint">Caută în setări</string>
     <string name="settings_search_no_results">Nicio setare potrivită</string>
+    <string name="keyboard_setup_enable_title">Activează AdaptKey</string>
+    <string name="keyboard_setup_enable_summary">Activați AdaptKey în setările de tastatură ale sistemului</string>
+    <string name="keyboard_setup_switch_title">Comută la AdaptKey</string>
+    <string name="keyboard_setup_switch_summary">Alegeți AdaptKey ca tastatură</string>
 </resources>
 

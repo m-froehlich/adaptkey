@@ -452,5 +452,9 @@
     <string name="settings_screen_info_summary">Integritet, licens, version, introduktion, funktionsöversikt</string>
     <string name="settings_search_hint">Sök i inställningar</string>
     <string name="settings_search_no_results">Inga matchande inställningar</string>
+    <string name="keyboard_setup_enable_title">Aktivera AdaptKey</string>
+    <string name="keyboard_setup_enable_summary">Slå på AdaptKey i systemets tangentbordsinställningar</string>
+    <string name="keyboard_setup_switch_title">Byt till AdaptKey</string>
+    <string name="keyboard_setup_switch_summary">Välj AdaptKey som ditt tangentbord</string>
 </resources>
 

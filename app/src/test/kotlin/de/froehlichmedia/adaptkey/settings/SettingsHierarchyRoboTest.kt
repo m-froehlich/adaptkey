@@ -130,7 +130,9 @@ class SettingsHierarchyRoboTest {
         val root = shownFragment(activity).preferenceScreen
         
         assertTrue(SettingsScreens.all.size in 5..9)
-        assertEquals(SettingsScreens.all.map { it.id }, (0 until root.preferenceCount).map { root.getPreference(it).key })
+        assertEquals(SettingsScreens.all.map { it.id },
+            (0 until root.preferenceCount).map { root.getPreference(it).key }
+                .filterNot { it == SettingsActivity.SettingsFragment.KEY_KEYBOARD_SETUP })
         for (screen in SettingsScreens.all) {
             assertEquals(screen, SettingsScreens.screenForKey(context, SettingsScreens.entriesOf(context, screen).last().key))
         }

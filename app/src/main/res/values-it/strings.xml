@@ -452,5 +452,9 @@
     <string name="settings_screen_info_summary">Privacy, licenza, versione, introduzione, panoramica delle funzioni</string>
     <string name="settings_search_hint">Cerca nelle impostazioni</string>
     <string name="settings_search_no_results">Nessuna impostazione corrispondente</string>
+    <string name="keyboard_setup_enable_title">Attiva AdaptKey</string>
+    <string name="keyboard_setup_enable_summary">Attiva AdaptKey nelle impostazioni della tastiera di sistema</string>
+    <string name="keyboard_setup_switch_title">Passa ad AdaptKey</string>
+    <string name="keyboard_setup_switch_summary">Scegli AdaptKey come tastiera</string>
 </resources>
 

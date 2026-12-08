@@ -452,5 +452,9 @@
     <string name="settings_screen_info_summary">Tietosuoja, lisenssi, versio, esittely, ominaisuuksien yleiskatsaus</string>
     <string name="settings_search_hint">Hae asetuksista</string>
     <string name="settings_search_no_results">Ei vastaavia asetuksia</string>
+    <string name="keyboard_setup_enable_title">Ota AdaptKey käyttöön</string>
+    <string name="keyboard_setup_enable_summary">Ota AdaptKey käyttöön järjestelmän näppäimistöasetuksissa</string>
+    <string name="keyboard_setup_switch_title">Vaihda AdaptKeyhin</string>
+    <string name="keyboard_setup_switch_summary">Valitse AdaptKey näppäimistöksesi</string>
 </resources>
 
