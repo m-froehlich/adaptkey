@@ -167,7 +167,7 @@
     <string name="d507_combined_key_summary">Apa yang kekunci gabungan dalam baris bawah buat: bertukar ke halaman aksara khas (!?#), membuka panel emoji, atau tiada - kekunci itu hilang dan tempatnya kekal kosong (D-507).</string>
     <string name="d555_emoji_key_title">Kekunci emoji</string>
     <string name="d555_emoji_key_summary">Paparkan kekunci emoji (terus di kanan kekunci aksara khas). Koma dan titik menyerahkan lebar tambahan mereka melebihi lebar huruf. Mati: baris bawah seperti sebelum.</string>
-    <string name="d636_alt_hints_title">Tunjukkan simbol tekan lama pada kekunci</string>
+    <string name="d636_alt_hints_title">Simbol tekan lama</string>
     <string name="d636_alt_hints_summary">Tunjukkan aksara alternatif yang boleh dicapai dengan tekan lama di penjuru kekunci. Mati: kekunci lebih kemas; tekan lama masih berfungsi.</string>
     <string name="d507_mode_off">Mati</string>
     <string name="d507_mode_symbols">!?# sahaja</string>

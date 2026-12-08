@@ -167,7 +167,7 @@
     <string name="d507_combined_key_summary">Mida teeb alumisel real olev kombineeritud klahv: üleminek erimärkide lehele (!?#), emoji-paneeli avamine või mitte midagi - klahv kaob ja selle koht jääb tühjaks (D-507).</string>
     <string name="d555_emoji_key_title">Emoji-klahv</string>
     <string name="d555_emoji_key_summary">Kuva emoji-klahv (kohe erisümbolite klahvist paremal). Koma ja punkt annavad selleks oma lisalaiuse tähelaiusest üle. Väljas: alumine rida nagu enne.</string>
-    <string name="d636_alt_hints_title">Näita pika vajutuse sümboleid klahvidel</string>
+    <string name="d636_alt_hints_title">Pika vajutuse sümbolid</string>
     <string name="d636_alt_hints_summary">Näita klahvide nurkades pika vajutusega saadaolevaid alternatiivmärke. Väljas: puhtamad klahvid; pikk vajutus töötab endiselt.</string>
     <string name="d507_mode_off">Väljas</string>
     <string name="d507_mode_symbols">Ainult !?#</string>

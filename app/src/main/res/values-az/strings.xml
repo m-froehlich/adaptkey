@@ -167,7 +167,7 @@
     <string name="d507_combined_key_summary">Aşağı sıradakı birləşdirilmiş düymə nə edir: xüsusi işarələr səhifəsinə keçid (!?#), emoji panelını açmaq və ya heç nə - düymə yox olur və yeri boş qalır (D-507).</string>
     <string name="d555_emoji_key_title">Emoji düyməsi</string>
     <string name="d555_emoji_key_summary">Xüsusi simvollar düyməsinin birbaşa sağında emoji düyməsini göstər. Vergül və nöqtə bunun üçün hərf enindən yuxarı olan əlavə enlərini verir. Bağlı: alt sıra əvvəlki kimi.</string>
-    <string name="d636_alt_hints_title">Düymələrdə uzun basma simvollarını göstər</string>
+    <string name="d636_alt_hints_title">Uzun basma simvolları</string>
     <string name="d636_alt_hints_summary">Uzun basma ilə əlçatan alternativ simvolları düymələrin küncündə göstər. Söndürülü: daha sadə düymələr; uzun basma yenə işləyir.</string>
     <string name="d507_mode_off">Bağlı</string>
     <string name="d507_mode_symbols">Yalnız !?#</string>

@@ -167,7 +167,7 @@
     <string name="d507_combined_key_summary">O que a tecla combinada da fileira inferior faz: ir para a página de caracteres especiais (!?#), abrir o painel de emojis ou nada - a tecla desaparece e o seu espaço fica vazio (D-507).</string>
     <string name="d555_emoji_key_title">Tecla de emoji</string>
     <string name="d555_emoji_key_summary">Mostrar uma tecla de emoji (logo à direita da tecla de caracteres especiais). A vírgula e o ponto cedem a sua largura extra acima da largura de uma letra. Desativado: linha inferior como antes.</string>
-    <string name="d636_alt_hints_title">Mostrar símbolos de toque longo nas teclas</string>
+    <string name="d636_alt_hints_title">Símbolos de toque longo</string>
     <string name="d636_alt_hints_summary">Mostra nos cantos das teclas os caracteres alternativos acessíveis com toque longo. Desativado: teclas mais limpas; o toque longo continua a funcionar.</string>
     <string name="d507_mode_off">Desativado</string>
     <string name="d507_mode_symbols">Apenas !?#</string>

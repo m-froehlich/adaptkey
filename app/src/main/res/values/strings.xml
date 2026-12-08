@@ -221,7 +221,7 @@
     <string name="d507_combined_key_summary">What the combined key in the bottom row does: jump to the special-characters page (!?#), open the emoji panel, or nothing - the key disappears and its slot stays empty (D-507).</string>
     <string name="d555_emoji_key_title">Emoji key</string>
     <string name="d555_emoji_key_summary">Show an emoji key (😊) directly right of the special-characters key. Comma and full stop give up their extra width above a letter\'s width to make room. Off: bottom row as before.</string>
-    <string name="d636_alt_hints_title">Show long-press symbols on keys</string>
+    <string name="d636_alt_hints_title">Long-press symbols</string>
     <string name="d636_alt_hints_summary">Draw the alternative characters reachable by long-press in the key corners. Off: cleaner keys; long-press still works.</string>
     <string name="d507_mode_off">Off</string>
     <string name="d507_mode_symbols">!?# only</string>

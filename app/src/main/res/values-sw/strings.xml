@@ -167,7 +167,7 @@
     <string name="d507_combined_key_summary">Kitufe cha pamoja kwenye safu ya chini kinafanya nini: kwenda ukurasa wa alama maalum (!?#), kufungua paneli ya emoji, au hakuna - kitufe kinatoweka na nafasi yake inabaki wazi (D-507).</string>
     <string name="d555_emoji_key_title">Kitufe cha emoji</string>
     <string name="d555_emoji_key_summary">Onyesha kitufe cha emoji (kulia mara moja kwa kitufe cha herufi maalum). Koma na nukta zinatoa upana wao wa ziada zaidi ya upana wa herufi. Zima: safu ya chini kama kawaida.</string>
-    <string name="d636_alt_hints_title">Onyesha alama za kubonyeza kwa muda mrefu kwenye vitufe</string>
+    <string name="d636_alt_hints_title">Alama za kubonyeza kwa muda mrefu</string>
     <string name="d636_alt_hints_summary">Onyesha herufi mbadala zinazopatikana kwa kubonyeza kwa muda mrefu kwenye pembe za vitufe. Imezimwa: vitufe safi zaidi; kubonyeza kwa muda mrefu bado kunafanya kazi.</string>
     <string name="d507_mode_off">Imezimwa</string>
     <string name="d507_mode_symbols">!?# pekee</string>

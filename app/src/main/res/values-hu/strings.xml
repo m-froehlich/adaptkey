@@ -167,7 +167,7 @@
     <string name="d507_combined_key_summary">Mit tesz az alsó sorban lévő kombinált billentyű: ugrás a speciális karakterek oldalára (!?#), az emoji-panel megnyitása vagy semmi - a billentyű eltűnik, a helye üresen marad (D-507).</string>
     <string name="d555_emoji_key_title">Emoji billentyű</string>
     <string name="d555_emoji_key_summary">Emoji billentyű megjelenítése (közvetlenül a speciális karakterek billentyűje jobbján). A vessző és a pont ehhez leadja a betűszélesség feletti többletszélességét. Ki: alsó sor, mint korábban.</string>
-    <string name="d636_alt_hints_title">Hosszú lenyomás szimbólumainak megjelenítése a billentyűkön</string>
+    <string name="d636_alt_hints_title">Hosszú lenyomás szimbólumai</string>
     <string name="d636_alt_hints_summary">A hosszú lenyomással elérhető alternatív karakterek megjelenítése a billentyűk sarkában. Ki: letisztultabb billentyűk; a hosszú lenyomás továbbra is működik.</string>
     <string name="d507_mode_off">Ki</string>
     <string name="d507_mode_symbols">Csak !?#</string>

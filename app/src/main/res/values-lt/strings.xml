@@ -167,7 +167,7 @@
     <string name="d507_combined_key_summary">Ką kombinuotas klavišas apatinėje eilėje daro: perjungimas į specialiųjų simbolių puslapį (!?#), emoji skydelio atvėrimas arba nieko - klavišas išnyksta, o jo vieta lieka tuščia (D-507).</string>
     <string name="d555_emoji_key_title">Emoji klavišas</string>
     <string name="d555_emoji_key_summary">Rodyti emoji klavišą (tiesiogiai dešinėje nuo specialiųjų simbolių klavišo). Kablelis ir taškas tam atiduoda savo papildomą plotį virš raidės pločio. Išjungta: apatinė eilutė kaip anksčiau.</string>
-    <string name="d636_alt_hints_title">Rodyti ilgo paspaudimo simbolius ant klavišų</string>
+    <string name="d636_alt_hints_title">Ilgo paspaudimo simboliai</string>
     <string name="d636_alt_hints_summary">Rodyti klavišų kampuose alternatyvius simbolius, pasiekiamus ilgu paspaudimu. Išjungta: švaresni klavišai; ilgas paspaudimas vis tiek veikia.</string>
     <string name="d507_mode_off">Išjungta</string>
     <string name="d507_mode_symbols">Tik !?#</string>

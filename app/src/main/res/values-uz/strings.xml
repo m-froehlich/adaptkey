@@ -167,7 +167,7 @@
     <string name="d507_combined_key_summary">Pastki qatordagi birlashtirilgan tugma nima qiladi: maxsus belgilar sahifasiga o\'tish (!?#), emoji panelini ochish yoki hech narsa - tugma yo\'qoladi va o\'rni bo\'sh qaladi (D-507).</string>
     <string name="d555_emoji_key_title">Emoji tugmasi</string>
     <string name="d555_emoji_key_summary">Emoji tugmasini (maxsus belgilar tugmasidan oʻngda) koʻrsatish. Vergul va nuqta buning uchun harf kengligidan oshiq kengligini beradi. Oʻchirilgan: pastki qator avvalgidek.</string>
-    <string name="d636_alt_hints_title">Tugmalarda uzoq bosish belgilarini ko\'rsatish</string>
+    <string name="d636_alt_hints_title">Uzoq bosish belgilari</string>
     <string name="d636_alt_hints_summary">Uzoq bosish orqali olinadigan muqobil belgilarni tugmalar burchagida ko\'rsatish. O\'chiq: tozaroq tugmalar; uzoq bosish baribir ishlaydi.</string>
     <string name="d507_mode_off">O‘chirilgan</string>
     <string name="d507_mode_symbols">Faqat !?#</string>

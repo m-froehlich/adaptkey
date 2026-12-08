@@ -167,7 +167,7 @@
     <string name="d507_combined_key_summary">Ce face tasta combinată din rândul de jos: trecerea la pagina de caractere speciale (!?#), deschiderea panoului de emoji sau nimic - tasta dispare, iar locul ei rămâne gol (D-507).</string>
     <string name="d555_emoji_key_title">Tastă emoji</string>
     <string name="d555_emoji_key_summary">Afișează o tastă emoji (imediat la dreapta tastei caracterelor speciale). Virgula și punctul cedează lățimea lor suplimentară peste lățimea unei litere. Dezactivat: rândul de jos ca înainte.</string>
-    <string name="d636_alt_hints_title">Afișează simbolurile de apăsare lungă pe taste</string>
+    <string name="d636_alt_hints_title">Simbolurile de apăsare lungă</string>
     <string name="d636_alt_hints_summary">Afișează în colțurile tastelor caracterele alternative accesibile prin apăsare lungă. Dezactivat: taste mai curate; apăsarea lungă funcționează în continuare.</string>
     <string name="d507_mode_off">Dezactivat</string>
     <string name="d507_mode_symbols">Doar !?#</string>

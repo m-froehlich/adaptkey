@@ -167,7 +167,7 @@
     <string name="d507_combined_key_summary">Hva den kombinerte tasten i nederste rad gjør: gå til siden med spesialtegn (!?#), åpne emoji-panelet eller ingenting - tasten forsvinner og plassen står tom (D-507).</string>
     <string name="d555_emoji_key_title">Emoji-tast</string>
     <string name="d555_emoji_key_summary">Vis en emoji-tast (rett til høyre for spesialtegnstasten). Komma og punktum gir fra seg ekstrabredden over bokstavbredden til formålet. Av: nederste rad som før.</string>
-    <string name="d636_alt_hints_title">Vis langt trykk-symboler på tastene</string>
+    <string name="d636_alt_hints_title">Langt trykk-symboler</string>
     <string name="d636_alt_hints_summary">Vis de alternative tegnene som nås med langt trykk, i tastenes hjørner. Av: renere taster; langt trykk virker fortsatt.</string>
     <string name="d507_mode_off">Av</string>
     <string name="d507_mode_symbols">Kun !?#</string>

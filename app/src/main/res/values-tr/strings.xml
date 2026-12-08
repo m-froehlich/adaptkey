@@ -167,7 +167,7 @@
     <string name="d507_combined_key_summary">Alt sıradaki birleşik tuşun yaptığı şey: özel karakterler sayfasına geçmek (!?#), emoji panelini açmak ya da hiçbir şey - tuş kaybolur ve yeri boş kalır (D-507).</string>
     <string name="d555_emoji_key_title">Emoji tuşu</string>
     <string name="d555_emoji_key_summary">Emoji tuşunu (özel karakterler tuşunun hemen sağında) göster. Virgül ve nokta bunun için harf genişliği üzerindeki fazla genişliklerini verir. Kapalı: alt sıra önceki gibi.</string>
-    <string name="d636_alt_hints_title">Tuşlarda uzun basma simgelerini göster</string>
+    <string name="d636_alt_hints_title">Uzun basma simgeleri</string>
     <string name="d636_alt_hints_summary">Uzun basmayla erişilen alternatif karakterleri tuşların köşelerinde göster. Kapalı: daha sade tuşlar; uzun basma yine çalışır.</string>
     <string name="d507_mode_off">Kapalı</string>
     <string name="d507_mode_symbols">Yalnızca !?#</string>
