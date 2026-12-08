@@ -1,0 +1,147 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Froehlich Media
+
+package de.froehlichmedia.adaptkey.dictionary
+
+import java.util.concurrent.ConcurrentHashMap
+
+/**
+ * Read-side decorator that makes address-book names ([ContactNameLexicon]) known words of [delegate]
+ * without ever writing them into it: every write goes straight to [delegate], the names live only in
+ * memory.
+ *
+ * - A name the delegate does not know becomes a known word with [NAME_FREQUENCY] and a PROPER_NOUN tag,
+ *   is offered for its prefix and as a correction candidate, in the contact's own casing.
+ * - Every name (known to the delegate or not) reports a [learnedCasingOf], so the provider treats it like
+ *   a personally taught word and never overrides it with a more frequent neighbour (D-403 path).
+ * - Words the delegate knows keep the delegate's entry, frequency and casing unchanged.
+ *
+ * With an empty lexicon every call is a plain pass-through.
+ */
+class ContactNameDictionaryStore(
+    private val delegate: DictionaryStore,
+    private val lexicon: ContactNameLexicon
+) : DictionaryStore by delegate {
+
+    // Whether the delegate knows a name's key; names are few and the bundled lexicon does not change
+    // under a store instance, so one lookup per name and index is enough.
+    private val delegateKnows = ConcurrentHashMap<String, Boolean>()
+
+    @Volatile
+    private var cachedFor: ContactNameIndex? = null
+
+    private fun names(): ContactNameIndex {
+        val index = lexicon.index
+        if (cachedFor !== index) {
+            delegateKnows.clear()
+            cachedFor = index
+        }
+        return index
+    }
+
+    /** The surface of [word] when it is a contact name the delegate does not know, else null. */
+    private fun extraSurface(names: ContactNameIndex, word: String): String? {
+        val surface = names.surfaceOf(word) ?: return null
+        return if (knownToDelegate(surface)) null else surface
+    }
+
+    private fun knownToDelegate(surface: String): Boolean =
+        delegateKnows.getOrPut(surface.lowercase()) { delegate.isKnownWord(surface) }
+
+    /** Resolves [knownToDelegate] for every current name; call off the main thread after a reload. */
+    fun prewarm() {
+        val names = names()
+        names.byPrefix("", names.size).forEach { knownToDelegate(it) }
+    }
+
+    private fun nameEntry(surface: String) = WordEntry(surface, NAME_FREQUENCY, PROPER_NOUN_ONLY)
+
+    override fun unigramsByPrefix(prefix: String, limit: Int): List<WordEntry> {
+        val base = delegate.unigramsByPrefix(prefix, limit)
+        val names = names()
+        if (names.isEmpty()) {
+            return base
+        }
+        val matches = names.byPrefix(prefix.lowercase(), limit)
+        if (matches.isEmpty()) {
+            return base
+        }
+        val merged = ArrayList<WordEntry>(base.size + matches.size)
+        merged.addAll(base)
+        for (surface in matches) {
+            if (!knownToDelegate(surface)) {
+                merged.add(nameEntry(surface))
+            }
+        }
+        if (merged.size == base.size) {
+            return base
+        }
+        merged.sortByDescending { it.frequency }
+        return if (merged.size > limit) merged.subList(0, limit).toList() else merged
+    }
+
+    override fun isKnownWord(word: String): Boolean {
+        return delegate.isKnownWord(word) || names().contains(word)
+    }
+
+    override fun entryOf(word: String): WordEntry? {
+        return delegate.entryOf(word) ?: extraSurface(names(), word)?.let(::nameEntry)
+    }
+
+    override fun frequencyOf(word: String): Long {
+        val frequency = delegate.frequencyOf(word)
+        if (frequency > 0L) {
+            return frequency
+        }
+        return if (extraSurface(names(), word) != null) NAME_FREQUENCY else frequency
+    }
+
+    override fun partsOfSpeech(word: String): Set<PartOfSpeech> {
+        val pos = delegate.partsOfSpeech(word)
+        if (pos.isNotEmpty()) {
+            return pos
+        }
+        return if (extraSurface(names(), word) != null) PROPER_NOUN_ONLY else pos
+    }
+
+    override fun learnedCasingOf(word: String): String? {
+        delegate.learnedCasingOf(word)?.let { return it }
+        val surface = names().surfaceOf(word) ?: return null
+        // A name the delegate already knows keeps its own casing (bundled casing wins, as before).
+        return if (knownToDelegate(surface)) delegate.bundledCasingOf(word) ?: surface else surface
+    }
+
+    override fun correctionCandidates(token: String): List<String> {
+        return withNameCandidates(delegate.correctionCandidates(token), token, token.lowercase().firstOrNull()?.let(::setOf).orEmpty())
+    }
+
+    override fun correctionCandidates(token: String, firstChars: Set<Char>): List<String> {
+        return withNameCandidates(delegate.correctionCandidates(token, firstChars), token, firstChars)
+    }
+
+    override fun diacriticCandidates(token: String, firstChars: Set<Char>): List<String> {
+        return withNameCandidates(delegate.diacriticCandidates(token, firstChars), token, firstChars)
+    }
+
+    private fun withNameCandidates(base: List<String>, token: String, firstChars: Set<Char>): List<String> {
+        val names = names()
+        if (names.isEmpty() || token.isEmpty()) {
+            return base
+        }
+        // Same length window as the SQLite buckets (one edit either way).
+        val extra = names.correctionCandidates(firstChars, token.length - 1, token.length + 1)
+            .filterNot { knownToDelegate(it) }
+        return if (extra.isEmpty()) base else base + extra
+    }
+
+    companion object {
+        /**
+         * Frequency a contact name gets when the dictionary does not know it - around the top 10% of
+         * the bundled English lexicon (median 15), so a name wins its own specific prefix but never
+         * crowds out common words on a short one.
+         */
+        const val NAME_FREQUENCY = 200L
+
+        private val PROPER_NOUN_ONLY = setOf(PartOfSpeech.PROPER_NOUN)
+    }
+}
