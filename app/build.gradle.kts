@@ -158,8 +158,16 @@ android {
         // combined key's long-press is the one manual route onto the number layer, its up-swipe
         // retired), and the four user-facing string families follow across all 32 locales; no pack/
         // data change, push rides the user's own git push.
-        versionCode = 668
-        versionName = "1.4.32"
+        // D-634 follow-up bump (2026-12-08): the special-characters page's ! key loses its own ! as a
+        // popup cell - the single direct-commit hint shape of its row neighbours (the ? stays the right
+        // corner, a long-press commits the ? directly, no popup and no selection wait). This build also
+        // carries the merged GitHub PRs #23 (settings hierarchy: the settings page splits into a root
+        // page with sub-screens) and #32 (settings search: a BM25F engine with prefix and typo matching,
+        // indexed screens, per-locale keywords) plus the test-worker heap bump they need; full suite
+        // green on the bumped state (2,196 per variant, 0 failures); device-glance build follows this
+        // commit - the device round accepts on 1.4.33/669; push rides the user's own git push.
+        versionCode = 669
+        versionName = "1.4.33"
         // The ONNX Runtime native libs (tier-3 mini-LLM) ship per ABI; keep only the ones real phones
         // use (arm64 + 32-bit arm), dropping the emulator-only x86/x86_64 libs (~43 MB). Device testing
         // of tier 3 therefore needs an arm device, not an x86_64 emulator.
