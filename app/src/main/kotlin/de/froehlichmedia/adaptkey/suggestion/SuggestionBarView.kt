@@ -19,6 +19,7 @@ import android.view.animation.DecelerateInterpolator
 import android.widget.HorizontalScrollView
 import android.widget.LinearLayout
 import android.widget.TextView
+import androidx.annotation.VisibleForTesting
 import androidx.core.content.ContextCompat
 import de.froehlichmedia.adaptkey.R
 import de.froehlichmedia.adaptkey.gesture.DragToTrash
@@ -229,31 +230,60 @@ class SuggestionBarView @JvmOverloads constructor(
      * @param items the ordered entries from the controller (left to right)
      */
     fun setItems(items: List<SuggestionController.DisplayItem>) {
-        container.removeAllViews()
         scrollX = 0
         cancelDrag()
         this.items.clear()
         this.items.addAll(items)
-        for (item in items) {
-            container.addView(chipFor(item))
+        // Ordinary chips are restyled in place instead of being recreated; only the special chips
+        // (loading ticker, feature-tip pill) are built fresh, as before.
+        for ((index, item) in items.withIndex()) {
+            val existing = container.getChildAt(index)
+            if (existing is ReusableChip && isReusableKind(item)) {
+                bindChip(existing, item)
+                continue
+            }
+            if (existing != null) {
+                container.removeViewAt(index)
+            }
+            container.addView(chipFor(item), index)
+        }
+        while (container.childCount > items.size) {
+            container.removeViewAt(container.childCount - 1)
         }
     }
     
-    private fun chipFor(item: SuggestionController.DisplayItem): View {
-        val verbatim = item.kind == SuggestionController.Kind.VERBATIM
-        // D-247: a fixed green, independent of the C-04/S-05 highlight colour (see the colour resource's
-        // own comment) - colours the text only, mirroring D-25's own "colour the text, not the background"
-        // precedent, same as the verbatim chip already does.
-        val query = item.kind == SuggestionController.Kind.EMOJI_SEARCH_QUERY
-        val loading = item.kind == SuggestionController.Kind.LOADING
-        val colorRes = when {
-            verbatim -> R.color.suggestion_verbatim_text
+    private fun isReusableKind(item: SuggestionController.DisplayItem): Boolean {
+        return item.kind != SuggestionController.Kind.LOADING && item.kind != SuggestionController.Kind.FEATURE_TIP
+    }
+    
+    private val reusableChipClickListener = View.OnClickListener { chip ->
+        (chip.tag as? SuggestionController.DisplayItem)?.let { onItemClick?.onItemClick(it) }
+    }
+    
+    /** Restyles a reusable chip for [item] - the same result [chipFor] produces for these kinds. */
+    private fun bindChip(chip: ReusableChip, item: SuggestionController.DisplayItem) {
+        chip.tag = item
+        chip.text = item.text
+        chip.setTextColor(ContextCompat.getColor(context, chipColorRes(item)))
+        val style = when (item.kind) {
+            SuggestionController.Kind.VERBATIM,
+            SuggestionController.Kind.BLACKLIST_CONFIRM,
+            SuggestionController.Kind.LEARNED_CAPS_CONFIRM -> Typeface.BOLD
+            SuggestionController.Kind.EMOJI_SEARCH_QUERY -> Typeface.ITALIC
+            else -> Typeface.NORMAL
+        }
+        chip.setTypeface(chip.baseTypeface, style)
+    }
+    
+    private fun chipColorRes(item: SuggestionController.DisplayItem): Int {
+        return when {
+            item.kind == SuggestionController.Kind.VERBATIM -> R.color.suggestion_verbatim_text
             item.kind == SuggestionController.Kind.LEARNED -> R.color.suggestion_learned_text
             // D-401-followup: the same green as the gesture's own Stage 2 crosshair colour (AdaptKeyboardView)
             // - "confirmed/active", reused rather than a new dedicated colour.
             item.kind == SuggestionController.Kind.CURSOR_CONTROL_DONE -> R.color.suggestion_learned_text
-            query -> R.color.suggestion_search_query_text
-            loading -> R.color.suggestion_loading_text
+            item.kind == SuggestionController.Kind.EMOJI_SEARCH_QUERY -> R.color.suggestion_search_query_text
+            item.kind == SuggestionController.Kind.LOADING -> R.color.suggestion_loading_text
             // D-488: the blacklist confirmation chip - a dedicated, strong red ("stop, decide first"),
             // its own colour rather than a reuse: verbatim's blue already means "keep as typed",
             // learned's green means "just learned", and the trash overlay's red-on-red would vanish.
@@ -269,6 +299,41 @@ class SuggestionBarView @JvmOverloads constructor(
             item.kind == SuggestionController.Kind.FEATURE_TIP -> R.color.suggestion_feature_tip_text
             else -> R.color.suggestion_text
         }
+    }
+    
+    private fun chipFor(item: SuggestionController.DisplayItem): View {
+        if (isReusableKind(item)) {
+            val chip = ReusableChip(context).apply {
+                gravity = Gravity.CENTER
+                setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f)
+                setPadding(dp(16), 0, dp(16), 0)
+                layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.MATCH_PARENT)
+                isClickable = true
+                setOnClickListener(reusableChipClickListener)
+            }
+            bindChip(chip, item)
+            return chip
+        }
+        return specialChipFor(item)
+    }
+    
+    /** The chip the non-reusing builder produces for [item] - for tests comparing it with a reused chip. */
+    @VisibleForTesting
+    internal fun unpooledChipForTest(item: SuggestionController.DisplayItem): TextView = specialChipFor(item) as TextView
+    
+    /** An ordinary suggestion chip that [setItems] restyles in place. */
+    private class ReusableChip(context: Context) : TextView(context) {
+        val baseTypeface: Typeface? = typeface
+    }
+    
+    private fun specialChipFor(item: SuggestionController.DisplayItem): View {
+        val verbatim = item.kind == SuggestionController.Kind.VERBATIM
+        // D-247: a fixed green, independent of the C-04/S-05 highlight colour (see the colour resource's
+        // own comment) - colours the text only, mirroring D-25's own "colour the text, not the background"
+        // precedent, same as the verbatim chip already does.
+        val query = item.kind == SuggestionController.Kind.EMOJI_SEARCH_QUERY
+        val loading = item.kind == SuggestionController.Kind.LOADING
+        val colorRes = chipColorRes(item)
         return TextView(context).apply {
             // D-362-followup: the loading chip starts directly in the tick animation's own first frame
             // (three dots, matching the Runnable's own starting `dots = LOADING_MAX_DOTS` below), not
