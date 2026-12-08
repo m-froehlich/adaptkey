@@ -113,5 +113,13 @@ Ecke füllt auch bei belegter linker, URL-`/`-Taste) samt Kommentar im Gate-Bloc
 Robolectric-Draw-Test läuft auf dem zusammengeführten Stand und deckt über die drei Flächen auch die
 D-633-`?`-Ecke und die D-634-`?`-Ecke ab (beide verschwinden bei AUS mit; Long-Press bleibt).
 
+**Nachtrag Gerätezyklus (2026-12-08, 1.4.34/670):** "Das hat perfekt funktioniert. Nur die Beschriftung
+(zumindest die Deutsche) ist noch zu lang und wird abgeschnitten. Bitte kürzen." - die Funktion selbst
+bestätigt; kosmetischer Fund nach dem D-618-Muster: alle 32 Locale-Titel auf den nackten Feature-Namen
+gekürzt (DE "Langdruck-Zeichen", EN "Long-press symbols", jede Sprache behält ihre eigene
+Substantiv-Phrase; Summaries bleiben ausführlich), string-text only ohne extra Bump (Sektions-Commit der
+offenen Runde per `rules/version-bump.md`), das Nachfolge-APK liest weiter 1.4.34/670. Das Thema bleibt
+offen bis zur Bestätigung des Nachfolge-Builds.
+
 Umsetzungsstand: IMPLEMENTIERT, Geräte-Abnahme ausstehend - der PR lief nie in einem Geräte-Build, der
 nächste Device-Glance-Build ist der erste. Geräteläufe nach §6.
