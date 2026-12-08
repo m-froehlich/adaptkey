@@ -443,5 +443,7 @@
     <string name="settings_screen_feedback_summary">Bunyi kekunci dan getaran</string>
     <string name="settings_screen_backup_diagnostics_summary">Eksport dan import tetapan, log diagnostik</string>
     <string name="settings_screen_info_summary">Privasi, lesen, versi, pengenalan, gambaran keseluruhan ciri</string>
+    <string name="settings_search_hint">Cari tetapan</string>
+    <string name="settings_search_no_results">Tiada tetapan yang sepadan</string>
 </resources>
 

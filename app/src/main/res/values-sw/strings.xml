@@ -443,5 +443,7 @@
     <string name="settings_screen_feedback_summary">Sauti ya vitufe na mtetemo</string>
     <string name="settings_screen_backup_diagnostics_summary">Kuhamisha na kuleta mipangilio, kumbukumbu ya uchunguzi</string>
     <string name="settings_screen_info_summary">Faragha, leseni, toleo, utangulizi, muhtasari wa vipengele</string>
+    <string name="settings_search_hint">Tafuta mipangilio</string>
+    <string name="settings_search_no_results">Hakuna mipangilio inayolingana</string>
 </resources>
 

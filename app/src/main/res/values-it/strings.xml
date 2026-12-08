@@ -443,5 +443,7 @@
     <string name="settings_screen_feedback_summary">Suono dei tasti e vibrazione</string>
     <string name="settings_screen_backup_diagnostics_summary">Esportazione e importazione delle impostazioni, registro diagnostico</string>
     <string name="settings_screen_info_summary">Privacy, licenza, versione, introduzione, panoramica delle funzioni</string>
+    <string name="settings_search_hint">Cerca nelle impostazioni</string>
+    <string name="settings_search_no_results">Nessuna impostazione corrispondente</string>
 </resources>
 

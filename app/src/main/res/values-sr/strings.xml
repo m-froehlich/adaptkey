@@ -443,5 +443,7 @@
     <string name="settings_screen_feedback_summary">Звук тастера и вибрација</string>
     <string name="settings_screen_backup_diagnostics_summary">Извоз и увоз подешавања, дијагностички дневник</string>
     <string name="settings_screen_info_summary">Приватност, лиценца, верзија, увод, преглед функција</string>
+    <string name="settings_search_hint">Претражи подешавања</string>
+    <string name="settings_search_no_results">Нема одговарајућих подешавања</string>
 </resources>
 

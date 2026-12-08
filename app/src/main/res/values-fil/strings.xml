@@ -443,5 +443,7 @@
     <string name="settings_screen_feedback_summary">Tunog ng key at vibration</string>
     <string name="settings_screen_backup_diagnostics_summary">Pag-export at pag-import ng settings, diagnostic log</string>
     <string name="settings_screen_info_summary">Privacy, lisensya, bersyon, pagpapakilala, buod ng mga feature</string>
+    <string name="settings_search_hint">Maghanap sa mga setting</string>
+    <string name="settings_search_no_results">Walang tugmang setting</string>
 </resources>
 

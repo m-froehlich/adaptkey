@@ -546,5 +546,7 @@
     <string name="settings_screen_feedback_summary">Key sound and vibration</string>
     <string name="settings_screen_backup_diagnostics_summary">Export and import settings, diagnostic log</string>
     <string name="settings_screen_info_summary">Privacy, licence, version, introduction, feature overview</string>
+    <string name="settings_search_hint">Search settings</string>
+    <string name="settings_search_no_results">No matching settings</string>
 </resources>
 

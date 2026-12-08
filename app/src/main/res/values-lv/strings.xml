@@ -443,5 +443,7 @@
     <string name="settings_screen_feedback_summary">Taustiņu skaņa un vibrācija</string>
     <string name="settings_screen_backup_diagnostics_summary">Iestatījumu eksports un imports, diagnostikas žurnāls</string>
     <string name="settings_screen_info_summary">Privātums, licence, versija, ievads, funkciju pārskats</string>
+    <string name="settings_search_hint">Meklēt iestatījumos</string>
+    <string name="settings_search_no_results">Nav atbilstošu iestatījumu</string>
 </resources>
 

@@ -443,5 +443,7 @@
     <string name="settings_screen_feedback_summary">Billentyűhang és rezgés</string>
     <string name="settings_screen_backup_diagnostics_summary">Beállítások exportálása és importálása, diagnosztikai napló</string>
     <string name="settings_screen_info_summary">Adatvédelem, licenc, verzió, bemutató, funkcióáttekintés</string>
+    <string name="settings_search_hint">Keresés a beállításokban</string>
+    <string name="settings_search_no_results">Nincs egyező beállítás</string>
 </resources>
 

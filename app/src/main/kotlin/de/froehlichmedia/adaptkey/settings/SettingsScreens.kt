@@ -5,6 +5,7 @@ package de.froehlichmedia.adaptkey.settings
 
 import android.content.Context
 import android.content.res.XmlResourceParser
+import androidx.annotation.ArrayRes
 import androidx.annotation.StringRes
 import androidx.annotation.XmlRes
 import de.froehlichmedia.adaptkey.R
@@ -29,8 +30,19 @@ data class SettingsScreen(
     val parentId: String? = null
 )
 
-/** A preference declared in a screen's XML; [defaultValue] is the raw `android:defaultValue`, if any. */
-data class SettingsScreenEntry(val key: String, val tag: String, val defaultValue: String? = null) {
+/**
+ * A preference declared in a screen's XML; [defaultValue] is the raw `android:defaultValue`, if any. The
+ * resource ids are 0 when the attribute is absent; [groupKey] is the enclosing category's key, if any.
+ */
+data class SettingsScreenEntry(
+    val key: String,
+    val tag: String,
+    val defaultValue: String? = null,
+    @StringRes val titleRes: Int = 0,
+    @StringRes val summaryRes: Int = 0,
+    @ArrayRes val entriesRes: Int = 0,
+    val groupKey: String? = null
+) {
     /** Whether this is a group header (category) rather than a setting/action row. */
     val isGroup: Boolean
         get() = tag == "PreferenceCategory" || tag == "PreferenceScreen"
@@ -95,15 +107,30 @@ object SettingsScreens {
     fun entriesOf(context: Context, screen: SettingsScreen): List<SettingsScreenEntry> {
         val result = mutableListOf<SettingsScreenEntry>()
         val parser = context.resources.getXml(screen.xmlRes)
+        // Open keyed categories as (depth, key), innermost last.
+        val groups = ArrayDeque<Pair<Int, String>>()
         try {
             while (parser.next() != XmlResourceParser.END_DOCUMENT) {
                 if (parser.eventType != XmlResourceParser.START_TAG) {
                     continue
                 }
+                while (groups.isNotEmpty() && groups.last().first >= parser.depth) {
+                    groups.removeLast()
+                }
                 val key = parser.getAttributeValue(ANDROID_NS, "key") ?: continue
-                result += SettingsScreenEntry(
-                    key, parser.name.substringAfterLast('.'), parser.getAttributeValue(ANDROID_NS, "defaultValue")
+                val entry = SettingsScreenEntry(
+                    key,
+                    parser.name.substringAfterLast('.'),
+                    parser.getAttributeValue(ANDROID_NS, "defaultValue"),
+                    parser.getAttributeResourceValue(ANDROID_NS, "title", 0),
+                    parser.getAttributeResourceValue(ANDROID_NS, "summary", 0),
+                    parser.getAttributeResourceValue(ANDROID_NS, "entries", 0),
+                    groups.lastOrNull()?.second
                 )
+                result += entry
+                if (entry.isGroup) {
+                    groups.addLast(parser.depth to key)
+                }
             }
         } finally {
             parser.close()

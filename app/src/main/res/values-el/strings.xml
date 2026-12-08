@@ -503,5 +503,7 @@
     <string name="settings_screen_feedback_summary">Ήχος πλήκτρων και δόνηση</string>
     <string name="settings_screen_backup_diagnostics_summary">Εξαγωγή και εισαγωγή ρυθμίσεων, αρχείο διαγνωστικών</string>
     <string name="settings_screen_info_summary">Απόρρητο, άδεια, έκδοση, εισαγωγή, επισκόπηση λειτουργιών</string>
+    <string name="settings_search_hint">Αναζήτηση ρυθμίσεων</string>
+    <string name="settings_search_no_results">Δεν βρέθηκαν ρυθμίσεις</string>
 </resources>
 

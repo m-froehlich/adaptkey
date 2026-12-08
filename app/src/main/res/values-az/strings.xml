@@ -443,5 +443,7 @@
     <string name="settings_screen_feedback_summary">Düymə səsi və vibrasiya</string>
     <string name="settings_screen_backup_diagnostics_summary">Ayarların ixracı və idxalı, diaqnostika jurnalı</string>
     <string name="settings_screen_info_summary">Məxfilik, lisenziya, versiya, təqdimat, funksiyalara baxış</string>
+    <string name="settings_search_hint">Ayarlarda axtar</string>
+    <string name="settings_search_no_results">Uyğun ayar tapılmadı</string>
 </resources>
 

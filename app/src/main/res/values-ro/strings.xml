@@ -443,5 +443,7 @@
     <string name="settings_screen_feedback_summary">Sunetul tastelor și vibrații</string>
     <string name="settings_screen_backup_diagnostics_summary">Exportul și importul setărilor, jurnal de diagnosticare</string>
     <string name="settings_screen_info_summary">Confidențialitate, licență, versiune, introducere, prezentarea funcțiilor</string>
+    <string name="settings_search_hint">Caută în setări</string>
+    <string name="settings_search_no_results">Nicio setare potrivită</string>
 </resources>
 

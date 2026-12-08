@@ -443,5 +443,7 @@
     <string name="settings_screen_feedback_summary">Dźwięk klawiszy i wibracje</string>
     <string name="settings_screen_backup_diagnostics_summary">Eksport i import ustawień, dziennik diagnostyczny</string>
     <string name="settings_screen_info_summary">Prywatność, licencja, wersja, wprowadzenie, przegląd funkcji</string>
+    <string name="settings_search_hint">Szukaj w ustawieniach</string>
+    <string name="settings_search_no_results">Brak pasujących ustawień</string>
 </resources>
 

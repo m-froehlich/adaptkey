@@ -443,5 +443,7 @@
     <string name="settings_screen_feedback_summary">Звук клавіш і вібрація</string>
     <string name="settings_screen_backup_diagnostics_summary">Експорт та імпорт налаштувань, журнал діагностики</string>
     <string name="settings_screen_info_summary">Конфіденційність, ліцензія, версія, вступ, огляд функцій</string>
+    <string name="settings_search_hint">Пошук налаштувань</string>
+    <string name="settings_search_no_results">Відповідних налаштувань немає</string>
 </resources>
 
