@@ -4,8 +4,9 @@
 Nutzer auf dem Gerät bestätigt — "Super gut. Funktioniert genau so wie es soll."; Code + Tests grün
 (2.155 je Variante, +7 Pins gegenüber dem 1.4.29-Stand). Reihenfolge-Chip 3 von 11 des Batch vom
 2026-12-07. Umsetzung in zwei Code-Commits (90e96f95 Geste + Schwelle, d2bf1881 Tip + Strings) + Docs +
-Abschluss-Bump 1.4.29 -> 1.4.30 (665 -> 666). Die Umsetzungs-Entscheidungen stehen in §5, die
-Geräte-Checkliste in §6.**
+Abschluss-Bump 1.4.29 -> 1.4.30 (665 -> 666). Nachfassen (2026-12-08): der Slow-Smear-Longpress
+korrigiert (§7, das Feld-Feedback übersteuert die §5-Punkt-4-Entscheidung), Follow-up-Bump 1.4.30 ->
+1.4.31 (666 -> 667). Die Umsetzungs-Entscheidungen stehen in §5, die Geräte-Checkliste in §6.**
 
 Origin: Nutzer-Anfrage (2026-12-07): "Auf dem Punkt und dem Komma auf der Hauptseite wäre es gut, wenn es ein
 Swipe ohne weitere Verzögerung das Alt-Popup aufrufen würde, also unter Umgehung/Ignorierung der Swipe-Geste
@@ -121,6 +122,10 @@ diesen dokumentierten Entscheidungen:
    Finger öffnet das Popup weiterhin den gewöhnlichen Long-Press-Weg, und ein Stroke, der die Distanz
    räumt, hat oben schon geöffnet. Der D-380-Smear-Schutz (ein verwischter Hold öffnet weiter den
    Buchstaben-Popup) würde genau diese Wisch-Intents bekämpfen.
+   **Vom Feld überholt (2026-12-08, siehe §7): die Punkt/Komma-Tasten zurück in den gewöhnlichen
+   D-380-Zweig — mit der Sofort-Wisch öffnen beide Auslöser dasselbe Popup, der Smear-Schutz
+   bekämpft also nichts mehr; das langsame Smieren bekommt sein Popup wieder bei der ab Tab-Down
+   zählenden Long-Press-Verzögerung, mitten im Zug.**
 5. **§2.4 Nutzer-Call (2026-12-07, in der Umsetzungs-Session gestellt und beantwortet):** Ausweitung
    auf alle CHAR-Tasten bei ausgeschaltetem Seitenwechsel-Wisch - **Nein, nur Punkt/Komma** (die
    Empfehlung des Plans gefolgt, bewusst nicht gebaut, hier dokumentiert).
@@ -147,3 +152,28 @@ diesen dokumentierten Entscheidungen:
   wieder (Reset auf der Feature-Übersichtsseite zeigt ihn erneut, falls gewünscht).
 - Falls etwas nicht wie beschrieben wirkt: das Log (Einstellungen → Diagnose) zeigt die
   altSwipeOpen-/altSwipeCommit-/swipeGate-Zeilen - Ausschnitt mitschicken, dann entscheidet der Befund.
+
+## 7. Nachfassen nach der Geräteabnahme (2026-12-08): der Slow-Smear-Longpress
+
+Geräte-Feedback einen Tag nach der Abnahme: die Sofort-Wisch funktioniert wunderbar, ABER ein langsames
+Smieren (Richtung Backspace, evtl. auch Enter) verzögert das Popup "ewig - scheinbar bis ich still halte
+und dann erst nach der Longpress Verzögerung"; "Ich laufe oft da rein." Befund: die §5-Punkt-4-Entscheidung
+(wie Space behandeln) ließ das D-380-Gate den Long-Press-Arm beim ersten sub-Distance-Movement töten - das
+Popup kam dann erst, wenn der Stroke die 44-dp-per-key-Distanz räumte. Für ein kurzes langsames Smieren
+(die Nachbar-Taste liegt innerhalb einer Tastenbreite, schon der Richtungs-Floor des Classify-Schritts
+liegt bei 44 dp) heißt das: sehr spät oder nie. Genau das Verhalten, das der Nutzer mit "der Longpress
+sollte auch in so einer Situation ab dem Tab Down zählen" beschreibt, war das alte D-380-Verhalten: der
+Arm überlebt das Smieren, das Popup öffnet bei der ab ACTION_DOWN zählenden Long-Press-Verzögerung,
+mitten im Zug, und der Zug läuft als Popup-Auswahl-Ziehung weiter.
+
+Fix (35ebffe8): die Punkt/Komma-Tasten verlassen die Space-Seite des Gates und nehmen wieder den
+gewöhnlichen D-380-else-Zweig - die Begründung des ursprünglichen Calls entfällt dabei konstruktiv: mit
+der Sofort-Wisch öffnen BEIDE Auslöser dasselbe Popup, der Smear-Schutz bekämpft also nichts mehr. Der
+Regel-Satz nach dem Fix: das Punkt/Komma-Popup öffnet, was zuerst kommt - die per-key-Wisch-Distanz
+(instant, mitten im Stroke, der Alt-Block läuft vor dem Gate und returned, die Distanz-Prüfung des Gates
+sieht diese Strokes nie) oder die ab Tab-Down zählende Long-Press-Verzögerung (langsames Smieren /
+Stillhalten). Unverändert: die Sofort-Wisch selbst, der normale Stillhalt-Long-Press, und für die beiden
+Tasten feuert die Gate-Distanz-Prüfung jetzt nur noch bei einem Abwärts-Stroke, der die Taste verlässt und
+die Ausblend-Distanz räumt (G-03 bleibt prompt). View-Glue only - keine Pure-Layer-Änderung, nichts zu
+pinnen (der etablierte kein-View-Harness-Präzedenz); Suite grün je Variante (2.155, 0 Fehler, unverändert).
+Follow-up-Bump 1.4.30 -> 1.4.31 (666 -> 667) als eigener Commit; Geräterunde auf 1.4.31/667.

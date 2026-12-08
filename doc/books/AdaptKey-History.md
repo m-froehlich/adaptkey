@@ -29628,6 +29628,22 @@ and comma opens the alt popup immediately (no long-press wait), the selection (`
 D-614 hysteresis is felt, and the ALT_SWIPE tip appears exactly once. The round closes on that basis and
 plan `period-comma-alt-swipe.md` moves to done/.
 
+Follow-up addendum (2026-12-08, the day after the acceptance): the slow smear, rather than a real swipe,
+toward the neighbour keys delayed the popup "ewig - scheinbar bis ich still halte und dann erst nach der
+Longpress Verzögerung" ("Ich laufe oft da rein"). Befund: the §2.3 space-like decision had the D-380 gate
+kill the long-press arm on the first sub-distance move, so the popup only ever came once the stroke
+cleared the 44 dp per-key distance - very late or never for a short slow smear (a neighbour key sits
+within one key-width; the direction-detection floor alone is 44 dp). The correction (35ebffe8) reverts the
+period/comma keys into the ordinary D-380 else-branch - and the original call's rationale falls away
+constructively, because with the instant-popup feature both triggers open the SAME popup, so the smear
+protection no longer fights anything: a slow smear keeps the arm alive and the popup opens at the
+long-press timeout counted from ACTION_DOWN, mid-smear, the smear continuing as the popup's own selection
+drag. The swipe-instant-popup feature, the ordinary still-hold long-press and G-03's dismissal stay
+untouched; the rule after the fix: the popup opens at whichever comes first - the per-key swipe distance
+or the DOWN-anchored long-press timeout. View glue only, nothing to pin (the no-view-harness precedent);
+full suite green, unchanged (2,155 per variant, 0 failures); follow-up bump 1.4.30 -> 1.4.31 (666 -> 667);
+device round on 1.4.31/667.
+
 
 
 
