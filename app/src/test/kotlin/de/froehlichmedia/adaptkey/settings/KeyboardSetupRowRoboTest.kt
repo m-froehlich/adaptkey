@@ -96,6 +96,18 @@ class KeyboardSetupRowRoboTest {
     }
     
     @Test
+    fun `tapping Switch to AdaptKey opens no activity and does not crash`() {
+        setEnabled(true)
+        setDefault(false)
+        val (activity, fragment) = launch()
+        val row = row(fragment)
+        
+        // showInputMethodPicker is not shadowed; the click must take the picker path, not the settings one.
+        row.onPreferenceClickListener!!.onPreferenceClick(row)
+        assertEquals(null, shadowOf(activity).nextStartedActivity)
+    }
+    
+    @Test
     fun `enabled and current hides the row`() {
         setEnabled(true)
         setDefault(true)
