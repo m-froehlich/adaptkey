@@ -9,6 +9,7 @@ import android.content.ClipDescription
 import android.content.ClipboardManager
 import android.content.Intent
 import android.content.SharedPreferences
+import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
 import android.content.res.Configuration
 import android.provider.ContactsContract
@@ -1022,6 +1023,7 @@ class AdaptKeyService : InputMethodService() {
     
     override fun onCreate() {
         super.onCreate()
+        DiagnosticLog.debugBuild = (applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE) != 0
         settings = SettingsStore.load(this)
         config = settings.suggestionConfig
         controller = SuggestionController(config)
@@ -2072,11 +2074,18 @@ class AdaptKeyService : InputMethodService() {
      *        smoking gun for the D-139 cascade if it ever actually fires)
      */
     private fun diag(tag: String, message: String, warn: Boolean = false) {
-        if (loginFieldKind == LoginFieldKind.PASSWORD) {
+        if (!DiagnosticLog.active || loginFieldKind == LoginFieldKind.PASSWORD) {
             return
         }
         if (warn) Log.w(tag, message) else Log.d(tag, message)
         DiagnosticLog.record("[$tag] $message")
+    }
+    
+    /** [diag] for the per-key call sites: [message] is only built when a line is actually written. */
+    private inline fun diag(tag: String, warn: Boolean = false, message: () -> String) {
+        if (DiagnosticLog.active && loginFieldKind != LoginFieldKind.PASSWORD) {
+            diag(tag, message(), warn)
+        }
     }
     
     override fun onStartInput(info: EditorInfo?, restarting: Boolean) {
@@ -3810,11 +3819,10 @@ class AdaptKeyService : InputMethodService() {
                 KeyCode.TEXT -> finalizeAndCommit(ic, key.label)
             }
         } finally {
-            diag(
-                "AdaptKeyHaptics",
+            diag("AdaptKeyHaptics") {
                 "handleKey: key=${key.code}${key.char?.let { " '$it'" } ?: ""} t=$handledAt processed in " +
                     "${SystemClock.uptimeMillis() - handledAt}ms"
-            )
+            }
         }
     }
     
@@ -5971,11 +5979,10 @@ class AdaptKeyService : InputMethodService() {
         // (isForeign()'s own minWords=2 gate re-verified by hand against the current source and should not
         // have fired) - logging the raw context string is the only way to actually see why.
         val knownElsewhere = knownInOtherLanguage(typed)
-        diag(
-            "AdaptKeyJitter",
+        diag("AdaptKeyJitter") {
             "finalizeAndCommit: tokenContextBefore=\"$tokenContextBefore\" dictChoice.suppressAutocorrect=" +
                 "${dictChoice.suppressAutocorrect} knownInOtherLanguage=$knownElsewhere"
-        )
+        }
         // D-234: the user-facing autocorrect toggle folds into the exact same suppression flag D-106
         // stage 2 already uses - bestCorrection/rawCoordinateCorrection/trySplit (below) all already gate on
         // this one variable, so disabling autocorrect entirely reuses that existing architecture instead of
@@ -6020,14 +6027,13 @@ class AdaptKeyService : InputMethodService() {
             val level = settings.autoMergeAggressiveness
             val rejection = fusion?.let { level.rejection(it) }
             if (fusion != null) {
-                diag(
-                    "AdaptKeyJitter",
+                diag("AdaptKeyJitter") {
                     "finalizeAndCommit: fusion candidate previous=\"$previousWordForFusion\" typed=\"$typed\" " +
                         "fused=\"${fusion.fused}\" frequency=${fusion.frequency} fragments=${fusion.fragments} " +
                         "oneLetter=${fusion.oneLetterFragment} level=$level " +
                         (rejection?.let { "rejected: $it" } ?: "accepted") +
                         " a03Foreign=${dictChoice.suppressAutocorrect}"
-                )
+                }
             }
             if (fusion != null && rejection == null) {
                 val committedLength = applyFusion(ic, previousWordForFusion, typed, fusion.fused, delimiter)
@@ -6152,11 +6158,10 @@ class AdaptKeyService : InputMethodService() {
         if (split != null) {
             // D-220: the split path returns before the dict=/suppressAutocorrect=/... diag further below is
             // ever reached, so it gets its own timing line here instead.
-            diag(
-                "AdaptKeyHaptics",
+            diag("AdaptKeyHaptics") {
                 "finalizeAndCommit: timing diacriticMs=$diacriticMs bestCorrectionMs=$bestCorrectionMs " +
                     "rawCorrectedMs=$rawCorrectedMs splitMs=$splitMs (split found)"
-            )
+            }
             val committedLength = applySplit(ic, split, delimiter, typed)
             armShiftForNextWordUnlessOpener(ic, delimiter)
             // D-559: the ordinary path's silent A-05 split - arm after applySplit returned (the
@@ -6173,18 +6178,16 @@ class AdaptKeyService : InputMethodService() {
         // (cost, frequency, blacklist, foreign-language classification) looking like it should fire. The
         // one variable this log did not previously show is which dictionary actually ran the check -
         // logged here so the next repro settles it instead of guessing further.
-        diag(
-            "AdaptKeyJitter",
+        diag("AdaptKeyJitter") {
             "finalizeAndCommit: dict=${dictChoice.language} suppressAutocorrect=$suppressAutocorrect " +
                 "diacriticWord=$diacriticWord autocorrected=$autocorrected rawCorrected=$rawCorrected"
-        )
+        }
         // D-220: see the split path's own timing line above for context - this is the same breakdown for
         // the non-split path, the one D-217's own handleKey timing log actually pointed at.
-        diag(
-            "AdaptKeyHaptics",
+        diag("AdaptKeyHaptics") {
             "finalizeAndCommit: timing diacriticMs=$diacriticMs bestCorrectionMs=$bestCorrectionMs " +
                 "splitMs=$splitMs rawCorrectedMs=$rawCorrectedMs"
-        )
+        }
         // D-140: when the D-39 raw-coordinate fallback (not an ordinary dictionary/diacritic correction)
         // produced this correction, capture the single tap it actually changed - before clearComposing()
         // below wipes composingTaps - so a rejected correction can precisely un-train just that one
@@ -6237,7 +6240,7 @@ class AdaptKeyService : InputMethodService() {
         // D-139 (temporary diagnostic): the actual permanent write to the field - typed vs. what got
         // committed, so a scramble that only shows up in the final text (not just while composing) is
         // still caught here.
-        diag("AdaptKeyJitter", "finalizeAndCommit: typed=\"$typed\" -> finalWord=\"$finalWord\" delimiter=\"$delimiter\"")
+        diag("AdaptKeyJitter") { "finalizeAndCommit: typed=\"$typed\" -> finalWord=\"$finalWord\" delimiter=\"$delimiter\"" }
         
         ic.setComposingText(finalWord, 1)
         ic.finishComposingText()
@@ -6998,7 +7001,7 @@ class AdaptKeyService : InputMethodService() {
         val text = composing.toString()
         // D-139 (temporary diagnostic): the exact string pushed to the field as composing text, on every
         // call - a scrambled/reordered result should show up directly in this sequence of log lines.
-        diag("AdaptKeyJitter", "updateComposing: text=\"$text\" anchor=$composingAnchor cursor=$composingCursor")
+        diag("AdaptKeyJitter") { "updateComposing: text=\"$text\" anchor=$composingAnchor cursor=$composingCursor" }
         // D-62: setComposingText always leaves the real cursor at the end of the composed text; while
         // editing mid-word (a reclaimed "after" fragment still follows composingCursor) a follow-up
         // setSelection() must pull it back to the logical edit point. Both calls are batched so the app
@@ -7513,7 +7516,7 @@ class AdaptKeyService : InputMethodService() {
             else -> provider.suggestionsFor(input, previousWord, previousPreviousWord, includeExpensiveFallbacks)
         }
         val candidatesMs = SystemClock.uptimeMillis() - candidatesStartedAt
-        diag("AdaptKeySuggest", "refreshSuggestions: candidates=${candidates.size} tookMs=$candidatesMs for input=\"$input\" duringRepeat=$duringRepeat includeExpensiveFallbacks=$includeExpensiveFallbacks")
+        diag("AdaptKeySuggest") { "refreshSuggestions: candidates=${candidates.size} tookMs=$candidatesMs for input=\"$input\" duringRepeat=$duringRepeat includeExpensiveFallbacks=$includeExpensiveFallbacks" }
         // D-404-followup: computed from this call's own candidates above (no separate dictionary query) -
         // see ambiguousCasingChips()'s own KDoc. showSuggestions() reads the stored result. D-546: the
         // matching word(s) are no longer excluded from the ordinary candidate list - the chips take their
@@ -7699,10 +7702,9 @@ class AdaptKeyService : InputMethodService() {
             }
         }
         val pendingMs = SystemClock.uptimeMillis() - pendingStartedAt
-        diag(
-            "AdaptKeySuggest",
+        diag("AdaptKeySuggest") {
             "refreshSuggestions: timing ambiguousCasingMs=$ambiguousCasingMs extrasMs=$extrasMs pendingMs=$pendingMs"
-        )
+        }
         val previous = previousWord
         val sentence = "$tokenContextBefore$input"
         // §9 / C-06: consult tier 3 when the tier-1 confidence is below the threshold (never with the
@@ -8186,7 +8188,7 @@ class AdaptKeyService : InputMethodService() {
             withLoading
         }
         // D-457 (temporary diagnostic): see refreshSuggestions()'s own note.
-        diag("AdaptKeySuggest", "showSuggestions: items=${items.size} withAmbiguousCasing=${withAmbiguousCasing.size} withCompound=${withCompound.size} withLoading=${withLoading.size} withReclaim=${withReclaim.size} tookMs=${SystemClock.uptimeMillis() - showSuggestionsStartedAt} final=${withReclaim.map { it.text }}")
+        diag("AdaptKeySuggest") { "showSuggestions: items=${items.size} withAmbiguousCasing=${withAmbiguousCasing.size} withCompound=${withCompound.size} withLoading=${withLoading.size} withReclaim=${withReclaim.size} tookMs=${SystemClock.uptimeMillis() - showSuggestionsStartedAt} final=${withReclaim.map { it.text }}" }
         setSuggestionBarItems(withReclaim)
         // D-50: the bar stays visible even when empty, so its slot never collapses and the keyboard below
         // it never jumps.
@@ -8389,7 +8391,10 @@ class AdaptKeyService : InputMethodService() {
         // check and strictly more correct for its letter lookbehind (it can now see a disqualifying
         // preceding letter the old 8-character window could not).
         val beforeCursor = currentInputConnection?.getTextBeforeCursor(TIME_LOOKBACK, 0)
-        val predictions = (if (previous == null) emptyList() else provider.nextWordSuggestions(previous, previousPreviousWord)) +
+        val nextWordStartedAt = SystemClock.uptimeMillis()
+        val continuations = if (previous == null) emptyList() else provider.nextWordSuggestions(previous, previousPreviousWord)
+        diag("AdaptKeySuggest") { "showNextWordPredictions: nextWordMs=${SystemClock.uptimeMillis() - nextWordStartedAt} count=${continuations.size}" }
+        val predictions = continuations +
             listOfNotNull(beforeCursor?.let { timeSuggestion(it) }, beforeCursor?.let { speedUnitSuffixSuggestion(it) })
         controller.clear()
         controller.update("", predictions, null)

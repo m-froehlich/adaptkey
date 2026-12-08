@@ -38,6 +38,17 @@ object DiagnosticLog {
             }
         }
     
+    /** Whether this is a debuggable build - logcat diagnostics stay on there without the toggle. */
+    @Volatile
+    var debugBuild: Boolean = false
+    
+    /**
+     * Whether diagnostic lines should be built and written at all (logcat and the ring buffer): in a
+     * debuggable build, or while recording is on.
+     */
+    val active: Boolean
+        get() = debugBuild || enabled
+    
     /**
      * Records [message] if [enabled] - a cheap no-op otherwise, so call sites can call this unconditionally
      * without their own enabled-check.

@@ -1448,7 +1448,7 @@ class AdaptKeyboardView @JvmOverloads constructor(
             // every subsequent frame it stays lit for.
             if (key === flashKey && flashTimingPending) {
                 flashTimingPending = false
-                logHaptics(
+                if (DiagnosticLog.active) logHaptics(
                     "flash painted key=${key.id} requested at $flashRequestedAt, visible after " +
                         "${SystemClock.uptimeMillis() - flashRequestedAt}ms",
                     prefix = "flash"
@@ -1691,7 +1691,7 @@ class AdaptKeyboardView @JvmOverloads constructor(
         // With these lines, the next repro names the delivery pattern definitively: "UP missing",
         // "CANCEL delivered", or "UP delivered" (which would point the search back into this file).
         // MOVE stays unlogged - it is the bulk volume and never commits anything on its own.
-        when (event.actionMasked) {
+        if (DiagnosticLog.active) when (event.actionMasked) {
             MotionEvent.ACTION_DOWN -> logTouch(
                 "touchEvent: action=DOWN pointers=${event.pointerCount} pointerId=${event.getPointerId(event.actionIndex)}"
             )
@@ -3183,6 +3183,9 @@ class AdaptKeyboardView @JvmOverloads constructor(
      * the old hardcoded prefix would have been actively misleading there.
      */
     private fun logHaptics(message: String, warn: Boolean = false, prefix: String = "playKeyFeedback") {
+        if (!DiagnosticLog.active) {
+            return
+        }
         val full = "$prefix: $message"
         if (warn) Log.w("AdaptKeyHaptics", full) else Log.d("AdaptKeyHaptics", full)
         DiagnosticLog.record("[AdaptKeyHaptics] $full")
@@ -3195,6 +3198,9 @@ class AdaptKeyboardView @JvmOverloads constructor(
      * coordinate and which key it resolved to is never typed content.
      */
     private fun logTouch(message: String) {
+        if (!DiagnosticLog.active) {
+            return
+        }
         Log.d("AdaptKeyTouch", message)
         DiagnosticLog.record("[AdaptKeyTouch] $message")
     }
@@ -3208,6 +3214,9 @@ class AdaptKeyboardView @JvmOverloads constructor(
      * (point/path/key counts) are geometry, not typed content.
      */
     private fun logGlide(message: String) {
+        if (!DiagnosticLog.active) {
+            return
+        }
         Log.d("AdaptKeyGlide", message)
         DiagnosticLog.record("[AdaptKeyGlide] $message")
     }
