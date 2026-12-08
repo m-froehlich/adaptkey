@@ -7717,15 +7717,14 @@ class AdaptKeyService : InputMethodService() {
             // rather than trusting the comment - see ambiguousCasingMs's own note.
             val tier3StartedAt = SystemClock.uptimeMillis()
             val outcome = tier3.predict(input, previous, sentence, candidates, settings.llmActivationThreshold, config.maxSuggestions)
-            diag("AdaptKeySuggest", "refreshSuggestions: timing tier3InlineMs=${SystemClock.uptimeMillis() - tier3StartedAt}")
+            diag("AdaptKeySuggest") { "refreshSuggestions: timing tier3InlineMs=${SystemClock.uptimeMillis() - tier3StartedAt}" }
             applyTier3Outcome(input, pending, outcome, extras)
             return
         }
         // A real backend runs the LLM: show the tier-1 suggestions immediately, then refine off-thread so
         // the IME never blocks. A stale result (the token changed meanwhile) is discarded via the sequence.
         controller.update(input, candidates + extras, pending)
-        showSuggestions()
-        scheduleResort()
+        showSuggestionsAndScheduleResort()
         val threshold = settings.llmActivationThreshold
         val limit = config.maxSuggestions
         // Capture the orchestrator on the main thread so the executor never reads the reassignable field.
@@ -7848,8 +7847,7 @@ class AdaptKeyService : InputMethodService() {
             maybeArmTier3Tip()
         }
         controller.update(input, outcome.suggestions + extras, pending)
-        showSuggestions()
-        scheduleResort()
+        showSuggestionsAndScheduleResort()
     }
     
     /**
@@ -7878,6 +7876,21 @@ class AdaptKeyService : InputMethodService() {
         val left = capitalisation.capitalise(split.resolvedLeft, contextFor(input))
         val right = capitalisation.capitalise(split.resolvedRight, followingPartContext())
         return Suggestion("$left $right", MAX_PRIORITY_SUGGESTION_SCORE)
+    }
+    
+    /**
+     * [showSuggestions] then [scheduleResort], rendering once instead of twice when the re-sort is
+     * immediate (S-04 at 0 ms): the first render would be replaced within the same frame.
+     */
+    private fun showSuggestionsAndScheduleResort() {
+        if (config.reSortDelayMs == 0L) {
+            handler.removeCallbacks(resortRunnable)
+            controller.resort()
+            showSuggestions()
+        } else {
+            showSuggestions()
+            scheduleResort()
+        }
     }
     
     private fun scheduleResort() {
