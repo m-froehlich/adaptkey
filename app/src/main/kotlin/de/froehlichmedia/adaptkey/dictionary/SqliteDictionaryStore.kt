@@ -678,7 +678,7 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
      */
     private fun linkLemma(word: String): String? {
         val lower = word.lowercase()
-        return LearnedLemmaLinking.findLemma(lower) { candidate -> candidate != lower && learnedCasingOf(candidate) != null }
+        return LearnedLemmaLinking.findLemma(lower) { candidate -> candidate != lower && learnedEntryOf(candidate) != null }
     }
     
     /**
