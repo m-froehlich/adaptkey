@@ -72,4 +72,23 @@ class LearnedBigramBoostTest {
         val touchedJustOver = now - 14 * day - 1
         assertEquals(250.0, LearnedBigramBoost.boost(50L, touchedJustOver, now), 0.001)
     }
+    
+    @Test
+    fun `stableRange is exactly the span over which the boost keeps its value`() {
+        val lastTouched = 100L * day
+        for (now in listOf(lastTouched - day, lastTouched + 3 * day, lastTouched + 30 * day)) {
+            val range = LearnedBigramBoost.stableRange(5L, lastTouched, now)
+            val value = LearnedBigramBoost.boost(5L, lastTouched, now)
+            assertTrue(now in range)
+            assertEquals(value, LearnedBigramBoost.boost(5L, lastTouched, range.first))
+            assertEquals(value, LearnedBigramBoost.boost(5L, lastTouched, range.last))
+            if (range.first != Long.MIN_VALUE) {
+                assertTrue(value != LearnedBigramBoost.boost(5L, lastTouched, range.first - 1))
+            }
+            if (range.last != Long.MAX_VALUE) {
+                assertTrue(value != LearnedBigramBoost.boost(5L, lastTouched, range.last + 1))
+            }
+        }
+        assertEquals(Long.MIN_VALUE..Long.MAX_VALUE, LearnedBigramBoost.stableRange(0L, lastTouched, lastTouched))
+    }
 }
