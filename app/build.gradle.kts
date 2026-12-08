@@ -140,8 +140,17 @@ android {
         // tip armed at the first swipe-opened popup (one chip string, all 32 locales) ride this build
         // for the device glance; full suite green on the bumped state (2,155 per variant, 0 failures,
         // +7 pins), release APK built below; no pack/data change, push rides the user's own git push.
-        versionCode = 666
-        versionName = "1.4.30"
+        // D-632 follow-up (2026-12-08): the slow-smear long-press restored - the period/comma keys
+        // leave the space bar's motion-cancels side of the D-380 long-press-cancel gate and take the
+        // ordinary smear-hold protection again (both triggers open the same popup, so the protection
+        // no longer fights anything): a slow smear keeps the arm alive and the popup opens at the
+        // long-press timeout counted from ACTION_DOWN, mid-smear (was: arm killed on the first
+        // sub-distance move, popup very late or never for a short slow smear); the swipe-instant-popup
+        // feature, the still-hold long-press and G-03 stay verbatim. Follow-up bump for the device
+        // glance; full suite green (2,155 per variant, 0 failures, unchanged); push rides the user's
+        // own git push.
+        versionCode = 667
+        versionName = "1.4.31"
         // The ONNX Runtime native libs (tier-3 mini-LLM) ship per ABI; keep only the ones real phones
         // use (arm64 + 32-bit arm), dropping the emulator-only x86/x86_64 libs (~43 MB). Device testing
         // of tier 3 therefore needs an arm device, not an x86_64 emulator.
