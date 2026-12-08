@@ -158,10 +158,12 @@ class LanguageClassifier(
     
     /** §43: the number of whitespace-separated words in [text], for the [minWords] guard. */
     private fun wordCount(text: String): Int {
-        return text.trim().split(Regex("\\s+")).count { it.isNotEmpty() }
+        return text.trim().split(WHITESPACE).count { it.isNotEmpty() }
     }
     
     companion object {
+        
+        private val WHITESPACE = Regex("\\s+")
         
         /**
          * Extracts the last [count] whitespace-separated words of [text].
@@ -174,7 +176,7 @@ class LanguageClassifier(
             if (count <= 0) {
                 return ""
             }
-            val words = text.trim().split(Regex("\\s+")).filter { it.isNotEmpty() }
+            val words = text.trim().split(WHITESPACE).filter { it.isNotEmpty() }
             if (words.isEmpty()) {
                 return ""
             }

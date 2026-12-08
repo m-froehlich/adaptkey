@@ -158,6 +158,7 @@ import de.froehlichmedia.adaptkey.suggestion.BlacklistConfirmation
 import de.froehlichmedia.adaptkey.suggestion.BlacklistConfirmationOutcome
 import de.froehlichmedia.adaptkey.suggestion.BlacklistConfirmationRequest
 import de.froehlichmedia.adaptkey.suggestion.BlacklistConfirmationResult
+import de.froehlichmedia.adaptkey.suggestion.DiacriticFolding
 import de.froehlichmedia.adaptkey.suggestion.LearnedCasingConfirmation
 import de.froehlichmedia.adaptkey.suggestion.LearnedCasingConfirmationOutcome
 import de.froehlichmedia.adaptkey.suggestion.LearnedCasingConfirmationRequest
@@ -301,6 +302,10 @@ class AdaptKeyService : InputMethodService() {
     private lateinit var provider: SuggestionProvider
     private lateinit var capitalisation: CapitalisationEngine
     private lateinit var tokenRepair: TokenRepair
+    // Per-language diacritic folding, resolved once per installStores (the loader reads an asset or pack
+    // file), and the (language, layout) tokenRepair was last built for, so a token does not rebuild it.
+    private var diacriticFoldings: Map<Language, DiacriticFolding> = emptyMap()
+    private var tokenRepairKey: Pair<Language, LayoutKind>? = null
     // Real per-language lexicons (A-03): German default, English auto-detected, Greek via the G-01 mode.
     private lateinit var stores: Map<Language, DictionaryStore>
     private lateinit var providers: Map<Language, DictionarySuggestionProvider>
@@ -628,7 +633,11 @@ class AdaptKeyService : InputMethodService() {
     
     // A-03: the text before the cursor captured at token start, so the language of the recent context
     // (this text plus the token being typed) can be judged without re-reading the field per keystroke.
+    // Capped like captureTokenContext's own read, also for the reclaim path's whole-text extract.
     private var tokenContextBefore = ""
+        set(value) {
+            field = if (value.length > MAX_CONTEXT_LOOKBACK) value.takeLast(MAX_CONTEXT_LOOKBACK) else value
+        }
     
     // T-05 / A-06: the letter inferred for the most recently committed letter-ambiguous space; armed for
     // the immediately following token, which may be merged back onto it (e.g. "aber  ald" -> "aber bald").
@@ -1135,11 +1144,12 @@ class AdaptKeyService : InputMethodService() {
      */
     private fun installStores(newStores: Map<Language, DictionaryStore>) {
         stores = newStores
+        diacriticFoldings = newStores.mapValues { (language, _) -> SettingsStore.loadDiacriticFolding(this, language) }
         autocorrectAggressiveness = settings.autocorrectAggressiveness
         providers = newStores.mapValues { (language, store) ->
             DictionarySuggestionProvider(
                 store, config.maxSuggestions * 2, autocorrectAggressiveness,
-                LanguageRulesRegistry.rulesFor(language), SettingsStore.loadDiacriticFolding(this, language),
+                LanguageRulesRegistry.rulesFor(language), diacriticFoldingFor(language),
                 keyboardProximity = KeyboardProximityRegistry.forLayoutKind(LayoutRegistry.kindFor(language))
             )
         }
@@ -1174,9 +1184,10 @@ class AdaptKeyService : InputMethodService() {
         provider = providers.getValue(Language.ENGLISH)
         capitalisation = engines.getValue(Language.ENGLISH)
         tokenRepair = TokenRepair(
-            english, LanguageRulesRegistry.rulesFor(Language.ENGLISH), SettingsStore.loadDiacriticFolding(this, Language.ENGLISH),
+            english, LanguageRulesRegistry.rulesFor(Language.ENGLISH), diacriticFoldingFor(Language.ENGLISH),
             activeLayoutKind()
         )
+        tokenRepairKey = null
         newStores.forEach { (language, store) -> seedBundledBlacklist(language, store) }
     }
     
@@ -1643,7 +1654,7 @@ class AdaptKeyService : InputMethodService() {
                 providers = stores.mapValues { (language, store) ->
                     DictionarySuggestionProvider(
                         store, config.maxSuggestions * 2, autocorrectAggressiveness,
-                        LanguageRulesRegistry.rulesFor(language), SettingsStore.loadDiacriticFolding(this, language),
+                        LanguageRulesRegistry.rulesFor(language), diacriticFoldingFor(language),
                         // D-545: the keyboardProximity argument installStores() passes was missed here -
                         // the D-353-era rebuild predates the parameter. Without it every provider silently
                         // fell back to the QWERTZ default after any suggestion/autocorrect settings change,
@@ -4151,7 +4162,7 @@ class AdaptKeyService : InputMethodService() {
         val trace = GlideTrace.resample(points) ?: return
         val generation = ++glideGeneration
         val store = dictionaryStore
-        val folding = SettingsStore.loadDiacriticFolding(this, activeLanguage)
+        val folding = diacriticFoldingFor(activeLanguage)
         val previous = previousWord
         val previousPrevious = previousPreviousWord
         diag(
@@ -4256,7 +4267,7 @@ class AdaptKeyService : InputMethodService() {
             if (layout != null && trace != null) {
                 retriedSync = true
                 results = GlideRecognizer(
-                    dictionaryStore, layout, SettingsStore.loadDiacriticFolding(this, activeLanguage)
+                    dictionaryStore, layout, diacriticFoldingFor(activeLanguage)
                 ).candidates(trace, previousWord, previousPreviousWord)
             }
         }
@@ -9675,11 +9686,20 @@ class AdaptKeyService : InputMethodService() {
         provider = providers.getValue(choice.language)
         capitalisation = engines.getValue(choice.language)
         dictionaryStore = stores.getValue(choice.language)
-        tokenRepair = TokenRepair(
-            dictionaryStore, LanguageRulesRegistry.rulesFor(choice.language), SettingsStore.loadDiacriticFolding(this, choice.language),
-            activeLayoutKind()
-        )
+        // TokenRepair is stateless, so the instance for an unchanged (language, layout) is reused.
+        val repairKey = choice.language to activeLayoutKind()
+        if (repairKey != tokenRepairKey) {
+            tokenRepair = TokenRepair(
+                dictionaryStore, LanguageRulesRegistry.rulesFor(choice.language), diacriticFoldingFor(choice.language),
+                repairKey.second
+            )
+            tokenRepairKey = repairKey
+        }
         return choice
+    }
+    
+    private fun diacriticFoldingFor(language: Language): DiacriticFolding {
+        return diacriticFoldings[language] ?: SettingsStore.loadDiacriticFolding(this, language)
     }
     
     /**
