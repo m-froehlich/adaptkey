@@ -1880,16 +1880,21 @@ class AdaptKeyboardView @JvmOverloads constructor(
                     // already uses, making "a moving finger is no hold intent" uniform. A deliberate
                     // cursor gesture is unaffected: hold still to the haptic, then drag (sub-slop
                     // wobble during the hold keeps arming).
-                    // D-632 (plan §2.3, the plan's own recommendation adopted): the period/comma keys join
-                    // the space side of this gate - their swipes are deliberate, so "a moving finger is no
-                    // hold intent" holds for them too: motion (leaving the key or beyond the slop)
-                    // cancels their long-press arm, a still hold still opens the popup the ordinary
-                    // long-press way, and a stroke that goes the distance has opened the popup above
-                    // already. The D-380 smear-hold protection (a smeared hold still opens a letter key's
-                    // popup) would fight exactly that intent.
-                    val cancelLongPress = if (heldKey.code == KeyCode.SPACE ||
-                        KeyGesture.isAltPopupSwipeKey(heldKey.code, heldKey.char, surface, urlMode, emailMode)
-                    ) {
+                    // D-632 (corrected on device feedback 2026-12-08, superseding the plan §2.3
+                    // recommendation): the period/comma keys keep the exact D-380 smear-hold protection
+                    // of every letter key. With the instant-popup feature both triggers open the SAME
+                    // popup, so the smear protection no longer fights anything: a slow smear (toward a
+                    // neighbour key or wherever) keeps the long-press arm alive and the popup opens at
+                    // the long-press timeout counted from ACTION_DOWN, mid-smear - the user's explicit
+                    // request ("der Longpress sollte auch in so einer Situation ab dem Tab Down zählen"),
+                    // where the space-like motion rule had killed the arm on the first sub-distance move
+                    // and delayed the popup until the stroke cleared the 44 dp distance (very late or
+                    // never for a short slow smear). A stroke that clears the per-key distance has
+                    // opened the popup instantly above and cancelled the arm itself, so this gate's
+                    // distance check never even sees those; for these keys it only ever fires on a
+                    // downward stroke that leaves the key and clears the dismissal's own field distance
+                    // (G-03's escape hatch stays prompt).
+                    val cancelLongPress = if (heldKey.code == KeyCode.SPACE) {
                         movedOutsideKey(x, y) || movedBeyondSlop(x, y)
                     } else if (glideEligible(heldKey)) {
                         // D-516/G-09 conflict matrix (plan §4.1, D-380 row): while glide is on, a
