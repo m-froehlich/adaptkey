@@ -29778,3 +29778,12 @@ the explanation layer). String-text only (d53e5a36, locale consistency and the s
 green), no extra bump - a section commit of the still-open feature per rules/version-bump.md, the rebuilt
 device-glance APK reads on 1.4.34/670 like the D-618 precedent. The theme stays open until the corrected
 build's confirmation.
+
+On the follow-up build (same 1.4.34/670, new sha256 3e9358e1…, the shortened titles riding d53e5a36) the
+user closes the round: "Perfekt. Bitte abschließen." - every plan §6 check thereby device-confirmed (OFF
+hides the corner symbols while popups, long-press, the D-614 hysteresis and all swipes stay untouched, ON
+behaves exactly like today, the backup export/import carries the switch). The push of main - explicitly
+asked for with "Kannst du ihn als gemergt markieren und schließen?" - had GitHub auto-mark the user's
+PR 25 merged, with our own merge commit e76d90c2 recorded as the merge commit and the earlier reported
+conflicts moot. Plan `alt-hints-visibility.md` moves to done/ with the ABGESCHLOSSEN header (the one-file
+git mv); the theme closes.

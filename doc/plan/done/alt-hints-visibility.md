@@ -1,10 +1,11 @@
 # AdaptKey — Plan: Alt-Hinweise versteckbar (Ecksymbole) — neues Setting
 
-**Status: IMPLEMENTIERT — Geräte-Abnahme ausstehend (2026-12-08). Umsetzung als MERGE-FIRST-Runde:
-der Nutzer-PR 25 rezensiert, in den weitergelaufenen main gemergt und gegen den Plan geschlossen
-(§5-Addendum). Der Plan bleibt bis zur Geräte-Bestätigung hier; danach `git mv` nach done/ mit
-ABGESCHLOSSEN-Header. Fachlich unabhängig; das im Fragezeichen-Plan (`question-mark-and-page-navigation.md`)
-neue `?`-Ecksymbol respektiert dieses Setting automatisch.**
+**Status: ABGESCHLOSSEN (2026-12-08, device-confirmed auf 1.4.34/670: "Perfekt. Bitte abschließen.").
+Umsetzung als MERGE-FIRST-Runde: der Nutzer-PR 25 rezensiert, in den weitergelaufenen main gemergt und
+gegen den Plan geschlossen (§5-Addendum); der Gerätezyklus bestätigte die Funktion mit dem einen
+kosmetischen Fund (Titel-Kürzung, D-618-Muster), der Nachfolge-Build schloss ab. Fachlich unabhängig; das
+im Fragezeichen-Plan (`question-mark-and-page-navigation.md`) neue `?`-Ecksymbol respektiert dieses
+Setting automatisch.**
 
 Origin: Nutzer-Anfrage (2026-12-07): "Es soll ein neues Setting geben, um die eingeblendeten Alt-Belegungen
 (rechtes und linkes Ecksymbol) zu verstecken. Selbstverständlich ist die Funktion davon unbeeinflusst.
