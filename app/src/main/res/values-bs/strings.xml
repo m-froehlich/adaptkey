@@ -129,6 +129,8 @@
     <string name="d508_profile_applied">Profil primijenjen</string>
     <string name="d508_backspace_repeat_initial_delay_title">Odgoda ponavljanja backspace</string>
     <string name="d508_backspace_repeat_initial_delay_summary">Koliko dugo treba držati backspace prije nego što počne ponavljati, u ms.</string>
+    <string name="d508_backspace_repeat_speed_title">Brzina ponavljanja backspacea</string>
+    <string name="d508_backspace_repeat_speed_summary">Koliko brzo držani backspace nastavlja brisati nakon što ponavljanje počne (1× = zadano).</string>
     <string name="d401_hint_stage1">Povucite za pomjeranje pokazivača. Ostanite mirni za odabir.</string>
     <string name="d401_hint_stage2">Povucite za odabir teksta. Dodirnite za završetak.</string>
     <string name="c01_shift_title">Dodatna širina tipke Shift</string>

@@ -155,4 +155,24 @@
         <item>aggressive</item>
     </string-array>
 
+    <!-- Backspace repeat speed (label / stored percent), slowest first; 100 is the default timing. The labels
+         are compact, locale-neutral multipliers so they fit the slider's narrow value label. -->
+    <string-array name="d508_backspace_repeat_speed_labels" translatable="false">
+        <item>0.5×</item>
+        <item>0.75×</item>
+        <item>1×</item>
+        <item>1.5×</item>
+        <item>2×</item>
+        <item>3×</item>
+    </string-array>
+
+    <string-array name="d508_backspace_repeat_speed_values">
+        <item>50</item>
+        <item>75</item>
+        <item>100</item>
+        <item>150</item>
+        <item>200</item>
+        <item>300</item>
+    </string-array>
+
 </resources>

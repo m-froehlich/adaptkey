@@ -129,6 +129,8 @@
     <string name="d508_profile_applied">Profil qo\'llanildi</string>
     <string name="d508_backspace_repeat_initial_delay_title">Backspace takrorlash kechikishi</string>
     <string name="d508_backspace_repeat_initial_delay_summary">Backspace takrorlanishni boshlashidan oldin qancha bosib turilishi kerak, ms.</string>
+    <string name="d508_backspace_repeat_speed_title">Backspace takrorlash tezligi</string>
+    <string name="d508_backspace_repeat_speed_summary">Takrorlash boshlangandan keyin bosib turilgan backspace qanchalik tez o‘chirishda davom etishi (1× = standart).</string>
     <string name="d401_hint_stage1">Kursorni siljitish uchun sudrang. Tanlash uchun qimirlamay turing.</string>
     <string name="d401_hint_stage2">Matnni tanlash uchun sudrang. Tugatish uchun bosing.</string>
     <string name="c01_shift_title">Shift qo‘shimcha kengligi</string>

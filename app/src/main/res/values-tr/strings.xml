@@ -129,6 +129,8 @@
     <string name="d508_profile_applied">Profil uygulandı</string>
     <string name="d508_backspace_repeat_initial_delay_title">Geri al tekrar gecikmesi</string>
     <string name="d508_backspace_repeat_initial_delay_summary">Geri al tuşunun tekrarlamaya başlamadan önce ne kadar basılı tutulması gerektiği, ms cinsinden.</string>
+    <string name="d508_backspace_repeat_speed_title">Geri al tuşu tekrar hızı</string>
+    <string name="d508_backspace_repeat_speed_summary">Basılı tutulan geri al tuşunun tekrar başladıktan sonra ne kadar hızlı silmeye devam ettiği (1× = varsayılan).</string>
     <string name="d401_hint_stage1">İmleci taşımak için sürükle. Seçmek için sabit dur.</string>
     <string name="d401_hint_stage2">Metni seçmek için sürükle. Bitirmek için dokun.</string>
     <string name="c01_shift_title">Ek Shift genişliği</string>

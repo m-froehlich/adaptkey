@@ -129,6 +129,8 @@
     <string name="d508_profile_applied">Profilis pritaikytas</string>
     <string name="d508_backspace_repeat_initial_delay_title">Backspace kartojimo vėlavimas</string>
     <string name="d508_backspace_repeat_initial_delay_summary">Kiek laiko reikia laikyti backspace, kol prasideda kartojimas, ms.</string>
+    <string name="d508_backspace_repeat_speed_title">Backspace kartojimo greitis</string>
+    <string name="d508_backspace_repeat_speed_summary">Kaip greitai laikomas backspace toliau trina, kai kartojimas jau prasidėjo (1× = numatytasis).</string>
     <string name="d401_hint_stage1">Tempkite žymekliui perkelti. Nejudėkite žymėti.</string>
     <string name="d401_hint_stage2">Tempkite tekstui žymėti. Palieskite baigti.</string>
     <string name="c01_shift_title">Papildomas Shift plotis</string>

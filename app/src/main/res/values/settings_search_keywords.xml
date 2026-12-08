@@ -52,6 +52,7 @@
         <item>d614_alt_popup_hysteresis_dp|popup, accents, alternatives, slide, sensitivity</item>
         <item>double_tap_delay_ms|double tap, double click, timing, delay, shift</item>
         <item>d508_backspace_repeat_initial_delay_ms|delete, backspace, repeat, hold, delay, timing</item>
+        <item>d508_backspace_repeat_speed_percent|backspace, repeat, speed, fast, slow, delete</item>
         <item>d361_backspace_sticky|delete, backspace, repeat, enter, mistake</item>
         <item>d401_cursor_control|cursor, move, arrow, select, selection, trackpad, spacebar</item>
         <item>d19_surface_swipe|swipe, gesture, pages, symbols, numbers</item>

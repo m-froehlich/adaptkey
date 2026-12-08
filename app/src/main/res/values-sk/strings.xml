@@ -129,6 +129,8 @@
     <string name="d508_profile_applied">Profil použitý</string>
     <string name="d508_backspace_repeat_initial_delay_title">Oneskorenie opakovania backspace</string>
     <string name="d508_backspace_repeat_initial_delay_summary">Ako dlho treba držať backspace, kým začne opakovať, v ms.</string>
+    <string name="d508_backspace_repeat_speed_title">Rýchlosť opakovania backspace</string>
+    <string name="d508_backspace_repeat_speed_summary">Ako rýchlo držaný backspace pokračuje v mazaní, keď sa opakovanie začne (1× = predvolené).</string>
     <string name="d401_hint_stage1">Ťahajte na posun kurzora. Zostaňte v pokoji na výber.</string>
     <string name="d401_hint_stage2">Ťahajte na výber textu. Klepnutím dokončíte.</string>
     <string name="c01_shift_title">Extra šírka Shiftu</string>

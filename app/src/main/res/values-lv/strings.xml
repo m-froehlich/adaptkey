@@ -129,6 +129,8 @@
     <string name="d508_profile_applied">Profils piemērots</string>
     <string name="d508_backspace_repeat_initial_delay_title">Atpakaļatkāpes atkārtošanās aizkave</string>
     <string name="d508_backspace_repeat_initial_delay_summary">Cik ilgi jātur atpakaļatkāpe, pirms sākas atkārtošanās, ms.</string>
+    <string name="d508_backspace_repeat_speed_title">Atpakaļatkāpes atkārtošanas ātrums</string>
+    <string name="d508_backspace_repeat_speed_summary">Cik ātri turētā atpakaļatkāpe turpina dzēst, kad atkārtošanās ir sākusies (1× = noklusējums).</string>
     <string name="d401_hint_stage1">Velciet, lai pārvietotu kursoru. Stāviet mierīgi, lai atlasītu.</string>
     <string name="d401_hint_stage2">Velciet, lai atlasītu tekstu. Pieskarieties, lai pabeigtu.</string>
     <string name="c01_shift_title">Shift papildu platums</string>

@@ -297,7 +297,9 @@ class SettingsActivity : SettingsScreenActivity(), PreferenceFragmentCompat.OnPr
                 SettingsStore.KEY_AUTO_SPLIT_MODE to
                     (R.array.d352_auto_split_mode_labels to R.array.d352_auto_split_mode_values),
                 SettingsStore.KEY_AUTO_MERGE_AGGRESSIVENESS to
-                    (R.array.d391_auto_merge_aggressiveness_labels to R.array.d391_auto_merge_aggressiveness_values)
+                    (R.array.d391_auto_merge_aggressiveness_labels to R.array.d391_auto_merge_aggressiveness_values),
+                SettingsStore.KEY_BACKSPACE_REPEAT_SPEED to
+                    (R.array.d508_backspace_repeat_speed_labels to R.array.d508_backspace_repeat_speed_values)
             )
             
             private const val HIGHLIGHT_ATTEMPTS = 20

@@ -170,6 +170,10 @@ import de.froehlichmedia.adaptkey.suggestion.SuggestionConfig
  *           accelerating repeat delete (D-07) fires its first tick (default 400 ms, the former hardcoded
  *           [de.froehlichmedia.adaptkey.keyboard.BackspaceRepeat.INITIAL_DELAY_MS]) - the third leg of the
  *           "slow press" complaint family, so a slow single deletion does not accidentally repeat.
+ * @property backspaceRepeatSpeedPercent the speed of the accelerating repeat delete's ticks once it runs, in
+ *           percent (default 100 = the unscaled [de.froehlichmedia.adaptkey.keyboard.BackspaceRepeat] timing,
+ *           one of [de.froehlichmedia.adaptkey.keyboard.BackspaceRepeat.SPEED_STEPS_PERCENT]): every tick delay
+ *           is divided by percent / 100. Not part of the input-tempo profiles.
  * @property bottomInsetMode D-486: how much room is kept free below the keyboard (default
  *           [BottomInsetMode.DEFAULT], automatic) - a three-position slider, last in the Layout category, for
  *           phones whose reported navigation/gesture insets do not match what is really on screen.
@@ -237,6 +241,7 @@ data class AdaptSettings(
     val spaceSwipeScalePercent: Int = DEFAULT_SPACE_SWIPE_SCALE,
     val fieldSwipeScalePercent: Int = DEFAULT_FIELD_SWIPE_SCALE,
     val backspaceRepeatInitialDelayMs: Long = DEFAULT_BACKSPACE_REPEAT_INITIAL_DELAY_MS,
+    val backspaceRepeatSpeedPercent: Int = DEFAULT_BACKSPACE_REPEAT_SPEED_PERCENT,
     val bottomInsetMode: BottomInsetMode = BottomInsetMode.DEFAULT,
     val apostropheKeyMode: ApostropheKeyMode = ApostropheKeyMode.DEFAULT,
     val showBottomRowEmojiKey: Boolean = true, // D-555: the dedicated bottom-row emoji key (default on)
@@ -280,6 +285,9 @@ data class AdaptSettings(
          * [BackspaceRepeat.INITIAL_DELAY_MS], which this setting makes user-configurable.
          */
         const val DEFAULT_BACKSPACE_REPEAT_INITIAL_DELAY_MS = BackspaceRepeat.INITIAL_DELAY_MS
+        
+        /** Default backspace repeat speed in percent - the unscaled [BackspaceRepeat] tick timing. */
+        const val DEFAULT_BACKSPACE_REPEAT_SPEED_PERCENT = BackspaceRepeat.DEFAULT_SPEED_PERCENT
         
         /** Default extra row spacing in dp (D-55). */
         const val DEFAULT_EXTRA_SPACING_DP = 7

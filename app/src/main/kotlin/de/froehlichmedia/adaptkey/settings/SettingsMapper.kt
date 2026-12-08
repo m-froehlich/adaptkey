@@ -9,6 +9,7 @@ import de.froehlichmedia.adaptkey.dictionary.AutoSplitMode
 import de.froehlichmedia.adaptkey.dictionary.AutocorrectAggressiveness
 import de.froehlichmedia.adaptkey.dictionary.LearnedWordExpiryWindow
 import de.froehlichmedia.adaptkey.keyboard.ApostropheKeyMode
+import de.froehlichmedia.adaptkey.keyboard.BackspaceRepeat
 import de.froehlichmedia.adaptkey.keyboard.BottomInsetMode
 import de.froehlichmedia.adaptkey.keyboard.CombinedKeyMode
 import de.froehlichmedia.adaptkey.keyboard.KeyProportions
@@ -82,6 +83,7 @@ data class RawSettings(
     val spaceSwipeScalePercent: Int = AdaptSettings.DEFAULT_SPACE_SWIPE_SCALE,
     val fieldSwipeScalePercent: Int = AdaptSettings.DEFAULT_FIELD_SWIPE_SCALE,
     val backspaceRepeatInitialDelayMs: Long = AdaptSettings.DEFAULT_BACKSPACE_REPEAT_INITIAL_DELAY_MS,
+    val backspaceRepeatSpeedKey: String? = null, // the repeat speed slider's stored percent ("100" = default)
     val bottomInsetModeKey: String? = null,
     /**
      * Where the apostrophe key is shown: the stored mode string, or null while it has never been written.
@@ -428,6 +430,7 @@ object SettingsMapper {
             backspaceRepeatInitialDelayMs = raw.backspaceRepeatInitialDelayMs.coerceIn(
                 MIN_BACKSPACE_REPEAT_INITIAL_DELAY_MS, MAX_BACKSPACE_REPEAT_INITIAL_DELAY_MS
             ),
+            backspaceRepeatSpeedPercent = BackspaceRepeat.speedPercentFromKey(raw.backspaceRepeatSpeedKey),
             bottomInsetMode = BottomInsetMode.fromKey(raw.bottomInsetModeKey),
             apostropheKeyMode = toApostropheKeyMode(raw),
             showBottomRowEmojiKey = raw.showBottomRowEmojiKey,

@@ -129,6 +129,8 @@
     <string name="d508_profile_applied">Profiil rakendatud</string>
     <string name="d508_backspace_repeat_initial_delay_title">Tagasivõtmeklahvi kordamise viivitus</string>
     <string name="d508_backspace_repeat_initial_delay_summary">Kui kaua tuleb tagasivõtmeklahvi hoida, enne kui kordamine algab, ms.</string>
+    <string name="d508_backspace_repeat_speed_title">Tagasivõtmeklahvi kordamise kiirus</string>
+    <string name="d508_backspace_repeat_speed_summary">Kui kiiresti all hoitud tagasivõtmeklahv kustutamist jätkab, kui kordamine on alanud (1× = vaikimisi).</string>
     <string name="d401_hint_stage1">Lohista kursori liigutamiseks. Püsi paigal valimiseks.</string>
     <string name="d401_hint_stage2">Lohista teksti valimiseks. Puuduta lõpetamiseks.</string>
     <string name="c01_shift_title">Shifti lisalaius</string>

@@ -129,6 +129,8 @@
     <string name="d508_profile_applied">Profil tillämpad</string>
     <string name="d508_backspace_repeat_initial_delay_title">Backstegsrepeteringsfördröjning</string>
     <string name="d508_backspace_repeat_initial_delay_summary">Hur länge backstegen måste hållas inne innan repeteringen börjar, i ms.</string>
+    <string name="d508_backspace_repeat_speed_title">Repeteringshastighet för backsteg</string>
+    <string name="d508_backspace_repeat_speed_summary">Hur snabbt ett nedhållet backsteg fortsätter radera när repeteringen har börjat (1× = standard).</string>
     <string name="d401_hint_stage1">Dra för att flytta markören. Håll still för att markera.</string>
     <string name="d401_hint_stage2">Dra för att markera text. Tryck för att avsluta.</string>
     <string name="c01_shift_title">Extra bredd för Skift</string>

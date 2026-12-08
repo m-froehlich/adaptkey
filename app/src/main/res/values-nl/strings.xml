@@ -129,6 +129,8 @@
     <string name="d508_profile_applied">Profiel toegepast</string>
     <string name="d508_backspace_repeat_initial_delay_title">Backspace-herhaalvertraging</string>
     <string name="d508_backspace_repeat_initial_delay_summary">Hoe lang de backspace ingedrukt moet blijven voordat het herhalen begint, in ms.</string>
+    <string name="d508_backspace_repeat_speed_title">Herhaalsnelheid van backspace</string>
+    <string name="d508_backspace_repeat_speed_summary">Hoe snel een ingedrukte backspace blijft wissen zodra het herhalen is begonnen (1× = standaard).</string>
     <string name="d401_hint_stage1">Sleep om de cursor te verplaatsen. Houd stil om te selecteren.</string>
     <string name="d401_hint_stage2">Sleep om tekst te selecteren. Tik om te voltooien.</string>
     <string name="c01_shift_title">Extra breedte van Shift</string>

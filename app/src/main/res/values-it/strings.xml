@@ -129,6 +129,8 @@
     <string name="d508_profile_applied">Profilo applicato</string>
     <string name="d508_backspace_repeat_initial_delay_title">Ritardo di ripetizione del backspace</string>
     <string name="d508_backspace_repeat_initial_delay_summary">Quanto a lungo bisogna tenere premuto il backspace prima che inizi a ripetere, in ms.</string>
+    <string name="d508_backspace_repeat_speed_title">Velocità di ripetizione del backspace</string>
+    <string name="d508_backspace_repeat_speed_summary">Quanto velocemente il backspace tenuto premuto continua a cancellare una volta iniziata la ripetizione (1× = predefinito).</string>
     <string name="d401_hint_stage1">Trascina per spostare il cursore. Resta fermo per selezionare.</string>
     <string name="d401_hint_stage2">Trascina per selezionare il testo. Tocca per finire.</string>
     <string name="c01_shift_title">Larghezza extra di Maiusc</string>

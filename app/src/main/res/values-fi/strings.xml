@@ -129,6 +129,8 @@
     <string name="d508_profile_applied">Profiili otettu käyttöön</string>
     <string name="d508_backspace_repeat_initial_delay_title">Askelpalauttimen toiston viive</string>
     <string name="d508_backspace_repeat_initial_delay_summary">Kuinka kauan askelpalautinta on pidettävä pohjassa ennen toiston alkamista, millisekunteina.</string>
+    <string name="d508_backspace_repeat_speed_title">Askelpalauttimen toistonopeus</string>
+    <string name="d508_backspace_repeat_speed_summary">Kuinka nopeasti pohjassa pidetty askelpalautin jatkaa poistamista, kun toisto on alkanut (1× = oletus).</string>
     <string name="d401_hint_stage1">Vedä siirtääksesi kohdistinta. Pysy paikallaan valitaksesi.</string>
     <string name="d401_hint_stage2">Vedä valitaksesi tekstiä. Napauta lopettaaksesi.</string>
     <string name="c01_shift_title">Shiftin lisäleveys</string>

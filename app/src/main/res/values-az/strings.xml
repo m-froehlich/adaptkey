@@ -129,6 +129,8 @@
     <string name="d508_profile_applied">Profil tətbiq edildi</string>
     <string name="d508_backspace_repeat_initial_delay_title">Geri düymə təkrarı gecikməsi</string>
     <string name="d508_backspace_repeat_initial_delay_summary">Geri düymənin təkrarlamağa başlamazdan əvvəl nə qədər basılı tutulmalı olduğu, ms.</string>
+    <string name="d508_backspace_repeat_speed_title">Geri düyməsinin təkrar sürəti</string>
+    <string name="d508_backspace_repeat_speed_summary">Təkrar başladıqdan sonra basılı geri düyməsinin nə qədər sürətlə silməyə davam etdiyi (1× = standart).</string>
     <string name="d401_hint_stage1">Kursoru hərəkət etdirmək üçün sürükləyin. Seçmək üçün hərəkətsiz durun.</string>
     <string name="d401_hint_stage2">Mətni seçmək üçün sürükləyin. Bitirmək üçün toxunun.</string>
     <string name="c01_shift_title">Shift-in əlavə eni</string>

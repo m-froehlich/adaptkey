@@ -139,6 +139,8 @@
     <string name="d508_profile_applied">Το προφίλ εφαρμόστηκε</string>
     <string name="d508_backspace_repeat_initial_delay_title">Καθυστέρηση επανάληψης backspace</string>
     <string name="d508_backspace_repeat_initial_delay_summary">Πόσο πρέπει να κρατηθεί το backspace πριν αρχίσει η επανάληψη, σε ms.</string>
+    <string name="d508_backspace_repeat_speed_title">Ταχύτητα επανάληψης backspace</string>
+    <string name="d508_backspace_repeat_speed_summary">Πόσο γρήγορα συνεχίζει να διαγράφει το κρατημένο backspace μόλις ξεκινήσει η επανάληψη (1× = προεπιλογή).</string>
     <string name="d401_hint_stage1">Σύρε για να μετακινήσεις τον δρομέα. Μείνε ακίνητος για επιλογή.</string>
     <string name="d401_hint_stage2">Σύρε για να επιλέξεις κείμενο. Πάτησε για να τελειώσεις.</string>
     <string name="c01_shift_title">Πρόσθετο πλάτος Shift</string>

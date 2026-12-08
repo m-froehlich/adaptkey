@@ -129,6 +129,8 @@
     <string name="d508_profile_applied">Profil appliqué</string>
     <string name="d508_backspace_repeat_initial_delay_title">Délai de répétition du retour arrière</string>
     <string name="d508_backspace_repeat_initial_delay_summary">Durée pendant laquelle le retour arrière doit être maintenu avant de commencer à se répéter, en ms.</string>
+    <string name="d508_backspace_repeat_speed_title">Vitesse de répétition du retour arrière</string>
+    <string name="d508_backspace_repeat_speed_summary">Vitesse à laquelle le retour arrière maintenu continue d’effacer une fois la répétition lancée (1× = par défaut).</string>
     <string name="d401_hint_stage1">Faites glisser pour déplacer le curseur. Restez immobile pour sélectionner.</string>
     <string name="d401_hint_stage2">Faites glisser pour sélectionner le texte. Touchez pour terminer.</string>
     <string name="c01_shift_title">Largeur supplémentaire de Maj</string>

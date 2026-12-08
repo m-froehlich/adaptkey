@@ -55,6 +55,14 @@
         app:seekBarIncrement="50"
         app:showSeekBarValue="true" />
 
+    <!-- How fast the repeat ticks once it runs: each step divides every tick delay by its percent
+         (100 = the unscaled BackspaceRepeat timing). Not part of the input-tempo profiles. -->
+    <de.froehlichmedia.adaptkey.settings.LabeledSeekBarPreference
+        android:key="d508_backspace_repeat_speed_percent"
+        android:title="@string/d508_backspace_repeat_speed_title"
+        android:summary="@string/d508_backspace_repeat_speed_summary"
+        android:defaultValue="100" />
+
     <SwitchPreferenceCompat
         android:key="d361_backspace_sticky"
         android:title="@string/d361_backspace_sticky_title"

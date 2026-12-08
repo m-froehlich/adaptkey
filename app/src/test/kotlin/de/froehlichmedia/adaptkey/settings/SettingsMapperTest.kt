@@ -477,6 +477,17 @@ class SettingsMapperTest {
     }
     
     @Test
+    fun `backspace repeat speed defaults to 100 percent and accepts only the selectable steps`() {
+        assertEquals(100, AdaptSettings.DEFAULT_BACKSPACE_REPEAT_SPEED_PERCENT)
+        assertEquals(100, SettingsMapper.toAdaptSettings(RawSettings()).backspaceRepeatSpeedPercent)
+        assertEquals(100, AdaptSettings.DEFAULT.backspaceRepeatSpeedPercent)
+        assertEquals(200, SettingsMapper.toAdaptSettings(RawSettings(backspaceRepeatSpeedKey = "200")).backspaceRepeatSpeedPercent)
+        assertEquals(100, SettingsMapper.toAdaptSettings(RawSettings(backspaceRepeatSpeedKey = "5")).backspaceRepeatSpeedPercent)
+        assertEquals(100, SettingsMapper.toAdaptSettings(RawSettings(backspaceRepeatSpeedKey = "900")).backspaceRepeatSpeedPercent)
+        assertEquals(100, SettingsMapper.toAdaptSettings(RawSettings(backspaceRepeatSpeedKey = "garbage")).backspaceRepeatSpeedPercent)
+    }
+    
+    @Test
     fun `G-06 capsLockHapticsEnabled defaults on and passes through`() {
         assertTrue(SettingsMapper.toAdaptSettings(RawSettings()).capsLockHapticsEnabled)
         assertFalse(SettingsMapper.toAdaptSettings(RawSettings(capsLockHapticsEnabled = false)).capsLockHapticsEnabled)

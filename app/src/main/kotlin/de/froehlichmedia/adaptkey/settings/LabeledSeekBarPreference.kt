@@ -124,7 +124,9 @@ class LabeledSeekBarPreference @JvmOverloads constructor(
     
     private fun resolveIndexFromStorage() {
         val stored = getPersistedString(xmlDefaultValue ?: "")
-        val index = values.indexOf(stored)
+        // A stored value no position offers (e.g. from a hand-edited backup) shows the XML default's position,
+        // which is also what the settings mappers fall back to - not the first position.
+        val index = values.indexOf(stored).takeIf { it >= 0 } ?: values.indexOf(xmlDefaultValue ?: "")
         selectedIndex = if (index >= 0) index else 0
     }
 }

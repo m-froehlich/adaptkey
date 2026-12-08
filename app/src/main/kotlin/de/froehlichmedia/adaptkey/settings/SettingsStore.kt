@@ -116,6 +116,8 @@ object SettingsStore {
     const val KEY_SPACE_SWIPE_SCALE = "d508_space_swipe_scale"
     const val KEY_FIELD_SWIPE_SCALE = "d508_field_swipe_scale"
     const val KEY_BACKSPACE_REPEAT_INITIAL_DELAY = "d508_backspace_repeat_initial_delay_ms"
+    // The repeat's tick speed in percent, stored as a string by its labelled slider (default "100").
+    const val KEY_BACKSPACE_REPEAT_SPEED = "d508_backspace_repeat_speed_percent"
     const val KEY_BOTTOM_INSET_MODE = "d486_bottom_inset_mode"
     // Where the apostrophe key is shown (never / English layouts only / all layouts), replacing the
     // D-515 boolean below.
@@ -230,6 +232,9 @@ object SettingsStore {
     /** Default stored integer for the D-508 backspace repeat initial delay slider (400 ms). */
     val DEF_BACKSPACE_REPEAT_INITIAL_DELAY = AdaptSettings.DEFAULT_BACKSPACE_REPEAT_INITIAL_DELAY_MS.toInt()
     
+    /** Default stored value for the backspace repeat speed slider ("100" percent, the unscaled timing). */
+    val DEF_BACKSPACE_REPEAT_SPEED = AdaptSettings.DEFAULT_BACKSPACE_REPEAT_SPEED_PERCENT.toString()
+    
     /** Default stored integer for the D-177 pending-blacklist expiry slider (7 days). */
     const val DEF_PENDING_BLACKLIST_EXPIRY_DAYS = AdaptSettings.DEFAULT_PENDING_BLACKLIST_EXPIRY_DAYS
     
@@ -327,6 +332,7 @@ object SettingsStore {
             spaceSwipeScalePercent = p.getInt(KEY_SPACE_SWIPE_SCALE, DEF_SPACE_SWIPE_SCALE),
             fieldSwipeScalePercent = p.getInt(KEY_FIELD_SWIPE_SCALE, DEF_FIELD_SWIPE_SCALE),
             backspaceRepeatInitialDelayMs = p.getInt(KEY_BACKSPACE_REPEAT_INITIAL_DELAY, DEF_BACKSPACE_REPEAT_INITIAL_DELAY).toLong(),
+            backspaceRepeatSpeedKey = p.getString(KEY_BACKSPACE_REPEAT_SPEED, null),
             bottomInsetModeKey = p.getString(KEY_BOTTOM_INSET_MODE, null),
             apostropheKeyModeKey = loadApostropheKeyMode(p),
             legacyShowApostropheKey = legacyApostropheKey,
@@ -591,6 +597,7 @@ object SettingsStore {
         KEY_SPACE_SWIPE_SCALE,
         KEY_FIELD_SWIPE_SCALE,
         KEY_BACKSPACE_REPEAT_INITIAL_DELAY,
+        KEY_BACKSPACE_REPEAT_SPEED,
         KEY_NUMBER_ROW,
         KEY_APOSTROPHE_KEY_MODE,
         KEY_COMBINED_KEY_MODE,

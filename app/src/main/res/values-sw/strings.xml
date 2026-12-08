@@ -129,6 +129,8 @@
     <string name="d508_profile_applied">Wasifu umetumika</string>
     <string name="d508_backspace_repeat_initial_delay_title">Muda wa kurudia backspace</string>
     <string name="d508_backspace_repeat_initial_delay_summary">Backspace inabidi ibonyezwe kwa muda gani kabla ya kuanza kurudia, kwa ms.</string>
+    <string name="d508_backspace_repeat_speed_title">Kasi ya kurudia ya backspace</string>
+    <string name="d508_backspace_repeat_speed_summary">Jinsi backspace iliyobonyezwa inavyoendelea kufuta haraka mara kurudia kunapoanza (1× = chaguo-msingi).</string>
     <string name="d401_hint_stage1">Buruta kusogeza kielekezi. Tulia kuteua.</string>
     <string name="d401_hint_stage2">Buruta kuteua maandishi. Gusa kumaliza.</string>
     <string name="c01_shift_title">Upana wa ziada wa Shift</string>
