@@ -1,8 +1,14 @@
 # AdaptKey — Plan: Fragezeichen (URL- und Sonderzeichenseite) + Math-Seite nur noch automatisch
 
-**Status: OFFEN — Planung (2026-12-07); Reihenfolge-Chip 4 von 10. Diskussionsplan: die Nutzer-Calls zuerst
-klären (in der Chip-Session fragen, mit Empfehlung), dann umsetzen. Läuft nach `period-comma-alt-swipe.md`
-und `alt-hints-visibility.md`-Verwandtschaft ist informativ (neue Ecksymbole respektieren das D-636-Setting
+**Status: IMPLEMENTIERT — Geraeteabnahme ausstehend (2026-12-08, §632; Bump 1.4.31 -> 1.4.32/668). Der Plan
+BLEIBT bis zur Bestätigung in doc/plan/ (chip-casing/backspace/period-comma-Präzedenz) und wandert danach
+per git mv nach done/ (ABGESCHLOSSEN-Header). Die drei Calls sind beantwortet - §2 Call 1: ? als LINKE
+Ecke der /-Taste mit Popup-Zelle ? ganz vorne (Nutzer, Abweichung von der Empfehlung; das rechte Ecksymbol
+bleibt das D-98-Dreieck - die View-Regel füllt jetzt jede freie rechte Ecke); §4 Call 2: Long-Press auf
+!?# BLEIBT als der eine manuelle Weg auf die Math-Seite (Abweichung von der Empfehlung), Wisch nach oben
+gestrichen, und der ?123-Button wird durch ABC ersetzt statt entfällt (direkter Rückweg, Abweichung vom
+Plan-Text); §4 Call 3: kein Setting (Empfehlung gefolgt). Läuft nach `period-comma-alt-swipe.md` und
+`alt-hints-visibility.md`-Verwandtschaft ist informativ (neue Ecksymbole respektieren das D-636-Setting
 automatisch).**
 
 Origin: Nutzer-Anfrage (2026-12-07), drei Teile:
@@ -118,6 +124,6 @@ umstellen; nur falls die Abnahme widerspricht, als eigene Runde überlegen.
   Runde mit einem gemeinsamen Abschluss-Bump als eigener Commit nach grünem Build (Zahlen aus
   `app/build.gradle.kts` ablesen).
 - Plan nach Abschluss per `git mv` nach `done/`, Status-Header anpassen.
-- Gerät: URL-Feld → `?` erreichbar über den neuen Weg; Sonderzeichenseite `!` zeigt `?` rechts; Zahlenfeld
+- Gerät: URL-Feld → `?` erreichbar über den neuen Weg (linke Ecke der `/`-Taste, Popup `?` links); Sonderzeichenseite `!` zeigt `?` rechts, Slide committet es; Sonderzeichenseite → `ABC` zurück zu den Buchstaben; kombinierte Taste Long-Press → Math-Seite (der gehaltene manuelle Weg); Aufwisch auf `!?#` tut nichts mehr; Zahlenfeld
   auto-öffnet die Math-Seite; Wisch wechselt nur noch Buchstaben ↔ Sonderzeichen; der Rückweg `ABC` aus der
   Math-Seite funktioniert.
