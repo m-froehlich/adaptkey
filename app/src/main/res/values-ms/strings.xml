@@ -194,6 +194,8 @@
     <string name="d191_contacts_suggestions_title">Cadangkan e-mel kenalan</string>
     <string name="d191_contacts_suggestions_summary">Menawarkan alamat e-mel daripada buku alamat anda di samping bukti kelayakan yang disimpan, setelah dibenarkan. Kenalan anda dibaca secara langsung dan tidak pernah disimpan dalam aplikasi ini. Menghidupkannya meminta kebenaran Kenalan sekali, tepat di sini.</string>
     <string name="d191_contacts_permission_denied">Kebenaran Kenalan tidak diberikan - cadangan daripada kenalan kekal mati.</string>
+    <string name="contact_names_title">Cadangkan nama daripada kenalan</string>
+    <string name="contact_names_summary">Nama daripada buku alamat anda menjadi perkataan yang dikenali: dicadangkan semasa menaip dan tidak sekali-kali diautobetulkan. Disimpan dalam memori sahaja, tidak pernah disimpan atau disandarkan. Menghidupkannya akan meminta kebenaran Kenalan sekali di sini.</string>
     <string name="c07_title">Tetingkap toleransi Shift</string>
     <string name="c07_summary">Melindungi daripada penggunaan huruf besar medan yang mengejutkan (0–500 ms).</string>
     <string name="d500_auto_capitalisation_title">Huruf besar automatik</string>

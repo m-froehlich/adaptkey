@@ -194,6 +194,8 @@
     <string name="d191_contacts_suggestions_title">Sugerir correos de contactos</string>
     <string name="d191_contacts_suggestions_summary">Ofrece direcciones de correo de tu agenda junto a tus credenciales guardadas, una vez permitido. Tus contactos se leen en directo y nunca se almacenan en esta aplicación. Activarlo pide una vez, aquí mismo, el permiso de Contactos.</string>
     <string name="d191_contacts_permission_denied">Permiso de Contactos no concedido - las sugerencias de contactos siguen desactivadas.</string>
+    <string name="contact_names_title">Sugerir nombres de los contactos</string>
+    <string name="contact_names_summary">Los nombres de tu agenda pasan a ser palabras conocidas: se sugieren al escribir y nunca se autocorrigen. Solo se guardan en memoria, nunca se almacenan ni se incluyen en copias de seguridad. Al activarlo se pide una vez aquí el permiso de Contactos.</string>
     <string name="c07_title">Ventana de gracia de Mayús</string>
     <string name="c07_summary">Protege frente a mayúsculas sorprendentes en los campos (0–500 ms).</string>
     <string name="d500_auto_capitalisation_title">Mayúsculas automáticas</string>

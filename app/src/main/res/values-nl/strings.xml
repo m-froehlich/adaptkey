@@ -194,6 +194,8 @@
     <string name="d191_contacts_suggestions_title">E-mailadressen van contacten voorstellen</string>
     <string name="d191_contacts_suggestions_summary">Biedt e-mailadressen uit je adresboek aan naast je opgeslagen inloggegevens, zodra dat is toegestaan. Je contacten worden live gelezen en nooit in deze app opgeslagen. Inschakelen vraagt hier eenmalig om de machtiging Contacten.</string>
     <string name="d191_contacts_permission_denied">Machtiging Contacten niet verleend - suggesties uit contacten blijven uit.</string>
+    <string name="contact_names_title">Namen uit contacten voorstellen</string>
+    <string name="contact_names_summary">Namen uit je adresboek worden bekende woorden: ze worden tijdens het typen voorgesteld en nooit automatisch weggecorrigeerd. Alleen in het geheugen bewaard, nooit opgeslagen of geback-upt. Bij inschakelen wordt hier eenmalig om de contactenmachtiging gevraagd.</string>
     <string name="c07_title">Respijtvenster voor Shift</string>
     <string name="c07_summary">Beschermt tegen verrassende hoofdlettergeving van velden (0–500 ms).</string>
     <string name="d500_auto_capitalisation_title">Automatische hoofdletters</string>

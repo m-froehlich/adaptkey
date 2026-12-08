@@ -194,6 +194,8 @@
     <string name="d191_contacts_suggestions_title">Foreslå kontakters e-mailadresser</string>
     <string name="d191_contacts_suggestions_summary">Tilbyder e-mailadresser fra din adressebog ved siden af dine gemte loginoplysninger, når det er tilladt. Dine kontakter læses live og gemmes aldrig i denne app. At slå det til beder om Kontakter-tilladelsen én gang, lige her.</string>
     <string name="d191_contacts_permission_denied">Kontakter-tilladelse ikke givet - forslag fra kontakter forbliver slået fra.</string>
+    <string name="contact_names_title">Foreslå navne fra kontakter</string>
+    <string name="contact_names_summary">Navne fra din adressebog bliver kendte ord: de foreslås, mens du skriver, og autokorrigeres aldrig væk. Holdes kun i hukommelsen, gemmes eller sikkerhedskopieres aldrig. Når du slår det til, bedes der én gang om tilladelse til kontakter her.</string>
     <string name="c07_title">Tolerancevindue for Skift</string>
     <string name="c07_summary">Beskytter mod overraskende store bogstaver i felter (0–500 ms).</string>
     <string name="d500_auto_capitalisation_title">Automatisk stort bogstav</string>

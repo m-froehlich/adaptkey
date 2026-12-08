@@ -194,6 +194,8 @@
     <string name="d191_contacts_suggestions_title">Sugerir e-mails dos contatos</string>
     <string name="d191_contacts_suggestions_summary">Oferece endereços de e-mail da sua agenda junto com as credenciais salvas, depois de permitido. Seus contatos são lidos na hora e nunca armazenados neste aplicativo. Ativar isto pede a permissão de Contatos uma vez, aqui mesmo.</string>
     <string name="d191_contacts_permission_denied">Permissão de Contatos não concedida - as sugestões de contatos continuam desativadas.</string>
+    <string name="contact_names_title">Sugerir nomes dos contactos</string>
+    <string name="contact_names_summary">Os nomes da sua agenda passam a ser palavras conhecidas: são sugeridos ao escrever e nunca corrigidos automaticamente. Mantidos apenas em memória, nunca guardados nem incluídos em cópias de segurança. Ao ativar, a permissão de Contactos é pedida uma vez aqui.</string>
     <string name="c07_title">Janela de tolerância do Shift</string>
     <string name="c07_summary">Protege contra capitalização inesperada de campos (0–500 ms).</string>
     <string name="d500_auto_capitalisation_title">Maiúsculas automáticas</string>

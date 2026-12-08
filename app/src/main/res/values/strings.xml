@@ -258,6 +258,8 @@
     <string name="d191_contacts_suggestions_title">Suggest contacts\' emails</string>
     <string name="d191_contacts_suggestions_summary">Offers email addresses from your address book alongside your saved credentials, once allowed. Your contacts are read live and never stored in this app. Turning this on asks for the Contacts permission once, right here.</string>
     <string name="d191_contacts_permission_denied">Contacts permission not granted - suggestions from contacts stay off.</string>
+    <string name="contact_names_title">Suggest names from contacts</string>
+    <string name="contact_names_summary">Names from your address book become known words: suggested while typing and never autocorrected away. Kept in memory only, never stored or backed up. Turning this on asks for the Contacts permission once, right here.</string>
 
     <string name="c07_title">Shift grace window</string>
     <string name="c07_summary">Guards against surprising field capitalisation (0–500 ms).</string>

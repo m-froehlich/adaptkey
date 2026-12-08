@@ -194,6 +194,8 @@
     <string name="d191_contacts_suggestions_title">Kişilerin e-postalarını öner</string>
     <string name="d191_contacts_suggestions_summary">İzin verildikten sonra, kayıtlı kimlik bilgilerinin yanında adres defterinden e-posta adresleri sunar. Kişilerin canlı okunur ve bu uygulamada asla saklanmaz. Bunu açmak, tam burada Kişiler iznini bir kez ister.</string>
     <string name="d191_contacts_permission_denied">Kişiler izni verilmedi - kişilerden öneriler kapalı kalır.</string>
+    <string name="contact_names_title">Kişilerden adlar öner</string>
+    <string name="contact_names_summary">Adres defterinizdeki adlar bilinen sözcüklere dönüşür: yazarken önerilir ve asla otomatik olarak düzeltilmez. Yalnızca bellekte tutulur, asla kaydedilmez veya yedeklenmez. Açıldığında Kişiler izni burada bir kez istenir.</string>
     <string name="c07_title">Shift tolerans penceresi</string>
     <string name="c07_summary">Alanlarda şaşırtıcı büyük harf kullanımına karşı korur (0–500 ms).</string>
     <string name="d500_auto_capitalisation_title">Otomatik büyük harf</string>

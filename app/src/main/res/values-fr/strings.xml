@@ -194,6 +194,8 @@
     <string name="d191_contacts_suggestions_title">Suggérer les e-mails des contacts</string>
     <string name="d191_contacts_suggestions_summary">Propose des adresses e-mail de votre carnet d\'adresses en plus de vos identifiants enregistrés, une fois autorisé. Vos contacts sont lus en direct et jamais stockés dans cette application. L\'activer demande une fois ici l\'autorisation d\'accès aux contacts.</string>
     <string name="d191_contacts_permission_denied">Autorisation d\'accès aux contacts non accordée - les suggestions de contacts restent désactivées.</string>
+    <string name="contact_names_title">Suggérer les noms des contacts</string>
+    <string name="contact_names_summary">Les noms de votre carnet d\'adresses deviennent des mots connus : ils sont suggérés pendant la saisie et jamais corrigés automatiquement. Conservés uniquement en mémoire, jamais enregistrés ni sauvegardés. L\'activation demande une seule fois ici l\'autorisation d\'accès aux contacts.</string>
     <string name="c07_title">Fenêtre de grâce de Maj</string>
     <string name="c07_summary">Protège contre une mise en majuscules surprenante des champs (0–500 ms).</string>
     <string name="d500_auto_capitalisation_title">Majuscules automatiques</string>

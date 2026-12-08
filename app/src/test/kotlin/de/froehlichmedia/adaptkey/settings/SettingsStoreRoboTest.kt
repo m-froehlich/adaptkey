@@ -30,6 +30,17 @@ class SettingsStoreRoboTest {
         val settings = SettingsStore.load(context)
         assertEquals(LlmActivationThreshold.DEFAULT, settings.llmActivationThreshold)
         assertEquals(true, settings.commaLineNotSentenceStart)
+        assertEquals(false, settings.contactNamesEnabled)
+    }
+    
+    @Test
+    fun contactNamesSwitchIsReadAndExported() {
+        val context = RuntimeEnvironment.getApplication()
+        PreferenceManager.getDefaultSharedPreferences(context).edit()
+            .putBoolean(SettingsStore.KEY_CONTACT_NAMES_ENABLED, true)
+            .commit()
+        assertTrue(SettingsStore.load(context).contactNamesEnabled)
+        assertTrue(SettingsStore.exportableSettings(context).containsKey(SettingsStore.KEY_CONTACT_NAMES_ENABLED))
     }
     
     @Test

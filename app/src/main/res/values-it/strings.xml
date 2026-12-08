@@ -194,6 +194,8 @@
     <string name="d191_contacts_suggestions_title">Suggerisci le e-mail dei contatti</string>
     <string name="d191_contacts_suggestions_summary">Propone indirizzi e-mail della tua rubrica insieme alle credenziali salvate, una volta consentito. I tuoi contatti vengono letti al momento e mai memorizzati in questa app. Attivarlo chiede una volta, proprio qui, l\'autorizzazione ai Contatti.</string>
     <string name="d191_contacts_permission_denied">Autorizzazione ai Contatti non concessa - i suggerimenti dai contatti restano disattivati.</string>
+    <string name="contact_names_title">Suggerisci nomi dai contatti</string>
+    <string name="contact_names_summary">I nomi della rubrica diventano parole note: vengono suggeriti durante la digitazione e mai corretti automaticamente. Tenuti solo in memoria, mai salvati né inclusi nei backup. L\'attivazione chiede una sola volta qui l\'autorizzazione ai contatti.</string>
     <string name="c07_title">Finestra di tolleranza di Maiusc</string>
     <string name="c07_summary">Protegge da maiuscole inattese nei campi (0–500 ms).</string>
     <string name="d500_auto_capitalisation_title">Maiuscole automatiche</string>

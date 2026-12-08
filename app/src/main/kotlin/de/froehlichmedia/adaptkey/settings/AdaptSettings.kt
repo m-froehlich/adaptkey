@@ -74,6 +74,9 @@ import de.froehlichmedia.adaptkey.suggestion.SuggestionConfig
  *           `READ_CONTACTS` at the point of use (defence in depth against a permission revoked externally
  *           after this was turned on). Contacts are read fresh at suggestion time and never persisted -
  *           storing them locally would be redundant with the address book itself.
+ * @property contactNamesEnabled whether address-book names are known words for suggestion and
+ *           correction in every language (default **off**, opt-in, needs `READ_CONTACTS`). The names
+ *           are held in memory only - never written to the dictionary database or a backup.
  * @property autocorrectEnabled D-234/D-407: whether a commit may ever silently replace what was typed -
  *           diacritic restoration, dictionary/raw-coordinate autocorrect, and the A-05/A-06 retroactive
  *           split/merge (default **on**). D-407: no longer its own stored toggle - derived from
@@ -213,6 +216,7 @@ data class AdaptSettings(
     val pendingBlacklistExpiryDays: Int = DEFAULT_PENDING_BLACKLIST_EXPIRY_DAYS,
     val saveCredentials: Boolean = true,
     val contactsSuggestionsEnabled: Boolean = false,
+    val contactNamesEnabled: Boolean = false,
     val autocorrectEnabled: Boolean = true,
     val autoCapitalisation: Boolean = true, // D-500/C-28: the §6 auto-capitalisation switch (default on)
     val doubleTapBackspaceUndo: Boolean = true, // D-490: the D-348 revert is the fresh-install default

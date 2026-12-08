@@ -194,6 +194,8 @@
     <string name="d191_contacts_suggestions_title">Föreslå kontakters e-postadresser</string>
     <string name="d191_contacts_suggestions_summary">Erbjuder e-postadresser från din adressbok vid sidan av dina sparade inloggningsuppgifter, när det tillåtits. Dina kontakter läses live och lagras aldrig i den här appen. Att slå på det här ber om Kontakter-behörigheten en gång, just här.</string>
     <string name="d191_contacts_permission_denied">Kontakter-behörigheten har inte beviljats - förslag från kontakter förblir av.</string>
+    <string name="contact_names_title">Föreslå namn från kontakter</string>
+    <string name="contact_names_summary">Namn från din adressbok blir kända ord: de föreslås medan du skriver och autokorrigeras aldrig bort. Hålls endast i minnet, sparas eller säkerhetskopieras aldrig. När du slår på det efterfrågas behörighet till kontakter en gång här.</string>
     <string name="c07_title">Skifts toleransfönster</string>
     <string name="c07_summary">Skyddar mot överraskande versalisering i fält (0–500 ms).</string>
     <string name="d500_auto_capitalisation_title">Automatisk stor bokstav</string>

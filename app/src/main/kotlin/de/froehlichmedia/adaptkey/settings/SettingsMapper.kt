@@ -64,6 +64,7 @@ data class RawSettings(
     val pendingBlacklistExpiryDays: Int = AdaptSettings.DEFAULT_PENDING_BLACKLIST_EXPIRY_DAYS,
     val saveCredentials: Boolean = true,
     val contactsSuggestionsEnabled: Boolean = false,
+    val contactNamesEnabled: Boolean = false,
     val autoCapitalisation: Boolean = true, // D-500/C-28: the §6 auto-capitalisation switch (default on)
     val doubleTapBackspaceUndo: Boolean = true, // D-490: the D-348 revert is the fresh-install default
     val backspaceStickyEnabled: Boolean = true,
@@ -377,6 +378,7 @@ object SettingsMapper {
             pendingBlacklistExpiryDays = raw.pendingBlacklistExpiryDays.coerceIn(MIN_PENDING_BLACKLIST_EXPIRY_DAYS, MAX_PENDING_BLACKLIST_EXPIRY_DAYS),
             saveCredentials = raw.saveCredentials,
             contactsSuggestionsEnabled = raw.contactsSuggestionsEnabled,
+            contactNamesEnabled = raw.contactNamesEnabled,
             autocorrectEnabled = toAutocorrectEnabled(raw),
             autoCapitalisation = raw.autoCapitalisation,
             doubleTapBackspaceUndo = raw.doubleTapBackspaceUndo,

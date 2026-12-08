@@ -189,6 +189,13 @@ class SettingsMapperTest {
     }
     
     @Test
+    fun `contactNamesEnabled flag passes through unchanged, defaulting to off`() {
+        assertFalse(SettingsMapper.toAdaptSettings(RawSettings()).contactNamesEnabled)
+        assertFalse(AdaptSettings.DEFAULT.contactNamesEnabled)
+        assertTrue(SettingsMapper.toAdaptSettings(RawSettings(contactNamesEnabled = true)).contactNamesEnabled)
+    }
+    
+    @Test
     fun `D-234 D-407 autocorrectEnabled is derived from the merged C-22 value, defaulting to on`() {
         assertTrue(SettingsMapper.toAdaptSettings(RawSettings()).autocorrectEnabled)
         assertTrue(SettingsMapper.toAdaptSettings(RawSettings(autocorrectAggressivenessKey = "aggressive")).autocorrectEnabled)
