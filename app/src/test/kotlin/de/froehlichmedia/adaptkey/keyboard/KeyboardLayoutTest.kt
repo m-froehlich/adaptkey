@@ -589,14 +589,33 @@ class KeyboardLayoutTest {
     }
     
     @Test
-    fun `D-499 the slash key's popup still aliases the comma list, slash cell included by explicit decision`() {
+    fun `D-633 the URL slash key carries the question mark as its left corner, popup opening with the ? cell`() {
+        val bottomRow = KeyboardLayout.rows(urlMode = true).last()
+        val slashKey = bottomRow.byChar('/')
+        
+        // The user's placement call (2026-12-08): `?` as the LEFT corner of the `/` key - the right
+        // corner stays free for the D-98 more-alternatives triangle (the view fills any free right
+        // corner), the straight tap and its own char stay `/`.
+        assertEquals("?", slashKey.leftHint)
+        assertNull(slashKey.hint)
+        assertEquals('/', slashKey.char)
+        // The popup opens with the `?` cell so it hangs off the popup's LEFT edge, while the
+        // value-based pre-selection keeps the `/` (index 1) as the straight-release default centred
+        // over the finger - and a left-only corner key is not the dual-corner straddle placement.
+        assertEquals(listOf("?", "/", "-", ",", ":", ";", "_"), slashKey.alternatives)
+        assertTrue(KeyboardLayout.hasLongPressAction(slashKey))
+        assertFalse(HorizontalLongPressPopup.isDualCornerStraddle(slashKey, slashKey.alternatives))
+    }
+    
+    @Test
+    fun `D-499 D-633 the URL slash popup is decoupled from the comma list, its slash cell kept by explicit decision`() {
         val bottomRow = KeyboardLayout.rows(urlMode = true).last()
         
-        // D-499: URL_SLASH_ALTERNATIVES deliberately keeps aliasing COMMA_ALTERNATIVES (user decision,
-        // 2026-10-26), so it now carries the `/` cell D-144 originally refused. The duplicate is harmless
-        // because D-44 pre-selects the key's own character by value - a straight-up release still types /.
-        assertEquals(KeyboardLayout.COMMA_ALTERNATIVES, bottomRow.byChar('/').alternatives)
-        assertTrue(bottomRow.byChar('/').alternatives.contains("/"))
+        // D-633: URL_SLASH_ALTERNATIVES no longer aliases COMMA_ALTERNATIVES - the list opens with the
+        // `?` cell (the key's left corner) and keeps the whole comma list behind it, the `/` cell
+        // D-499 re-added included. The comma key's own popup stays the untouched shared list.
+        assertEquals(listOf("?", "/", "-", ",", ":", ";", "_"), bottomRow.byChar('/').alternatives)
+        assertEquals(KeyboardLayout.COMMA_ALTERNATIVES, bottomRow.byChar('/').alternatives.drop(1))
     }
     
     @Test

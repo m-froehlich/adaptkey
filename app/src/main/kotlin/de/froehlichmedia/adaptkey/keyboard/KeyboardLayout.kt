@@ -71,23 +71,33 @@ object KeyboardLayout {
      * 
      * D-499: `/` is back, leftmost - re-introducing the redundancy §39 deliberately removed when the
      * slash moved to the `7` key's hint (D-96), per the user's explicit request. Deliberate shared state:
-     * [URL_SLASH_ALTERNATIVES] keeps aliasing this list (see its own KDoc for why the `/` cell it gains
-     * is harmless there); [EMAIL_AT_ALTERNATIVES] was decoupled in the same round.
+     * [EMAIL_AT_ALTERNATIVES] was decoupled from this list in the same round. [URL_SLASH_ALTERNATIVES]
+     * kept aliasing it until D-633 - see its own KDoc for why the alias was harmless and why it ended.
      */
     val COMMA_ALTERNATIVES = listOf("/", "-", ",", ":", ";", "_")
     
+    /** D-633: the URL-mode `/` key's left-corner glyph - the question mark, the user's own placement
+     *  call (2026-12-08): left corner, the right corner keeping the D-98 more-alternatives triangle
+     *  (the view's rule fills any free right corner, so a left-only corner key keeps its triangle). */
+    const val URL_QUESTION_MARK_ALT = "?"
+    
     /**
      * D-144 (was D-143's own first pass, corrected per direct feedback): the URL-mode `/` key's long-press
-     * set - deliberately still exactly [COMMA_ALTERNATIVES], unchanged by D-499's `/` re-addition.
+     * set - originally exactly [COMMA_ALTERNATIVES], unchanged by D-499's `/` re-addition.
      * 
-     * D-144's original "no `/` entry" rule is consciously dropped (user decision, 2026-10-26): the URL
-     * popup keeps aliasing the comma popup, so it now shows `/` as its first cell. The redundancy that
-     * rule guarded against is harmless here because of D-44's own value-based pre-selection - the key's
+     * D-144's original "no `/` entry" rule was consciously dropped (user decision, 2026-10-26): the URL
+     * popup kept aliasing the comma popup, so it showed `/` as its first cell. The redundancy that
+     * rule guarded against was harmless because of D-44's own value-based pre-selection - the key's
      * own character `/` is in the list, so a straight-up release still types `/` (the pre-selected cell
-     * IS `/`), and the duplicate cell merely shifts the real alternatives one position right. The comma
-     * still swaps places with the key's own primary the same way it always did.
+     * IS `/`), and the duplicate cell merely shifts the real alternatives one position right.
+     * 
+     * D-633 (user decision, 2026-12-08): the alias ended - the URL row's `/` key gains the question
+     * mark as its left corner ([URL_QUESTION_MARK_ALT]), and the popup opens with the `?` cell so it
+     * hangs off the row's LEFT while the pre-selected `/` (value-based, the straight-tap glyph) stays
+     * centred over the finger. `?` leads the list for exactly that geometry: the popup grows rightward
+     * around the pre-selected cell, so the leading cell is the one that lands left of it.
      */
-    val URL_SLASH_ALTERNATIVES = COMMA_ALTERNATIVES
+    val URL_SLASH_ALTERNATIVES = listOf(URL_QUESTION_MARK_ALT) + COMMA_ALTERNATIVES
     
     /**
      * D-222 (was D-143's own separate `https://` key's long-press set before the two keys merged): the
@@ -386,13 +396,14 @@ object KeyboardLayout {
     /**
      * D-143/D-222: the URL-mode bottom row, shared by [KeyboardLayout] and [GreekLayout] (URL entry doesn't
      * depend on the active typing alphabet - both show identical URL keys). Replaces the ordinary
-     * comma/space/period trio: `/` takes over the comma key's own primary position (its own alt popup
-     * unchanged, just demoted to an alternative - see [URL_SLASH_ALTERNATIVES]); a new `www.` key (§53
-     * [KeyCode.TEXT], its alt popup the everyday protocols, D-222) replaces D-143's own separate `https://`
-     * key - typing the protocol explicitly is rare enough on a phone that it does not need a key of its own,
-     * so the space key keeps its ordinary, full width instead of D-143's own drastic shrink; the full-stop
-     * key's alt popup is a locale-resolved TLD list instead of the ordinary sentence terminators (a URL
-     * practically never needs `!`/`?`, see [UrlLocale]).
+     * comma/space/period trio: `/` takes over the comma key's own primary position - since D-633 with
+     * the question mark as its left corner (its own long-press popup opening with the `?` cell, see
+     * [URL_SLASH_ALTERNATIVES], the right corner keeping the D-98 more-alternatives triangle); a new
+     * `www.` key (§53 [KeyCode.TEXT], its alt popup the everyday protocols, D-222) replaces D-143's own
+     * separate `https://` key - typing the protocol explicitly is rare enough on a phone that it does not
+     * need a key of its own, so the space key keeps its ordinary, full width instead of D-143's own
+     * drastic shrink; the full-stop key's alt popup is a locale-resolved TLD list instead of the ordinary
+     * sentence terminators (a URL practically never needs `!`/`?`, see [UrlLocale]).
      * 
      * @param proportions the key-proportion configuration (C-01)
      * @param locale the system locale the period key's TLD popup is resolved from ([UrlLocale])
@@ -402,7 +413,7 @@ object KeyboardLayout {
         return listOf(
             Key(label = SYMBOL_KEY_LABEL, code = KeyCode.SYMBOL, hint = SYMBOL_KEY_HINT, weight = proportions.symbolWeight),
             textKey("www.", alternatives = URL_PROTOCOL_ALTERNATIVES, weight = URL_WWW_KEY_WEIGHT),
-            charKey('/', alternatives = URL_SLASH_ALTERNATIVES, weight = proportions.commaWeight),
+            charKey('/', leftHint = URL_QUESTION_MARK_ALT, alternatives = URL_SLASH_ALTERNATIVES, weight = proportions.commaWeight),
             Key(label = "space", code = KeyCode.SPACE, char = ' ', weight = proportions.spaceWeight),
             charKey('.', alternatives = UrlLocale.periodAlternatives(locale), weight = proportions.periodWeight),
             Key(label = "↵", code = KeyCode.ENTER, weight = proportions.enterWeight)
@@ -581,8 +592,8 @@ object KeyboardLayout {
         letterKey(c, letterHints, leftCorners, caretSlot = caretSlot)
     
     
-    private fun charKey(c: Char, hint: String? = null, alternatives: List<String> = emptyList(), weight: Float = 1f): Key {
-        return Key(label = c.toString(), code = KeyCode.CHAR, char = c, hint = hint, alternatives = alternatives, weight = weight)
+    private fun charKey(c: Char, hint: String? = null, leftHint: String? = null, alternatives: List<String> = emptyList(), weight: Float = 1f): Key {
+        return Key(label = c.toString(), code = KeyCode.CHAR, char = c, hint = hint, leftHint = leftHint, alternatives = alternatives, weight = weight)
     }
     
     /** §53 / D-143: a key that commits its own multi-character [label] verbatim on a plain tap ([KeyCode.TEXT]). */

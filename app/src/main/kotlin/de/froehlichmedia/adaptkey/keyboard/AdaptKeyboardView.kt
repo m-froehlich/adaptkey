@@ -1505,12 +1505,17 @@ class AdaptKeyboardView @JvmOverloads constructor(
                     // misleading for this key - no popup ever appears. SIGN_FLIP_GLYPH ("±", the plus/minus
                     // ligature the user asked for) reads directly as "flips the sign" instead.
                     canvas.drawText(SIGN_FLIP_GLYPH, rect.right - dp(6f), rect.top + dp(14f), hintPaint)
-                } else if (leftHint == null && key.alternatives.size >= 2) {
+                } else if (key.alternatives.size >= 2) {
                     // D-98: a key with no corner glyph but a multi-alternative popup (D-01) - comma,
                     // period, the calculator page's ×/÷/=/currency keys, etc. - still gets a corner
                     // indicator instead of no visual cue at all, Gboard/AOSP-style.
                     // D-509: corner-aware - the triangle only fills a corner slot no real corner glyph
                     // occupies; a key showing a corner advertises its popup through that corner itself.
+                    // The RIGHT corner is the one it fills, and it stays free even when the LEFT corner
+                    // carries a glyph: D-633's URL-mode `/` key is left-only (`?` as its left corner) and
+                    // keeps its triangle here, so the popup stays advertised on the triangle side the
+                    // user asked to keep. Dual-corner keys never reach this branch - their own `hint`
+                    // is drawn by the first branch above.
                     canvas.drawText(MORE_ALTERNATIVES_GLYPH, rect.right - dp(6f), rect.top + dp(14f), hintPaint)
                 }
                 if (leftHint != null) {
