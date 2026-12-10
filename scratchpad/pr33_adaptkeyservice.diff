@@ -1,0 +1,840 @@
+diff --git a/app/src/main/kotlin/de/froehlichmedia/adaptkey/AdaptKeyService.kt b/app/src/main/kotlin/de/froehlichmedia/adaptkey/AdaptKeyService.kt
+index 91575c51..38496118 100644
+--- a/app/src/main/kotlin/de/froehlichmedia/adaptkey/AdaptKeyService.kt
++++ b/app/src/main/kotlin/de/froehlichmedia/adaptkey/AdaptKeyService.kt
+@@ -50,6 +50,7 @@ import androidx.core.view.WindowInsetsCompat
+ import androidx.core.view.WindowInsetsControllerCompat
+ import java.util.Locale
+ import java.util.concurrent.Executors
++import java.util.concurrent.Future
+ import java.util.concurrent.atomic.AtomicInteger
+ import kotlin.math.abs
+ import de.froehlichmedia.adaptkey.capitalisation.CapitalisationContext
+@@ -72,6 +73,7 @@ import de.froehlichmedia.adaptkey.dictionary.BlacklistCategory
+ import de.froehlichmedia.adaptkey.dictionary.BlacklistOrigin
+ import de.froehlichmedia.adaptkey.dictionary.CorrectionConfidence
+ import de.froehlichmedia.adaptkey.dictionary.DictionaryLoader
++import de.froehlichmedia.adaptkey.dictionary.DictionaryWriter
+ import de.froehlichmedia.adaptkey.dictionary.DictionaryStore
+ import de.froehlichmedia.adaptkey.dictionary.DictionarySuggestionProvider
+ import de.froehlichmedia.adaptkey.dictionary.InMemoryDictionaryStore
+@@ -876,6 +878,27 @@ class AdaptKeyService : InputMethodService() {
+     // under WAL (D-212) instead of queueing behind one another on a shared thread.
+     private val composingPreviewExecutor = Executors.newSingleThreadExecutor()
+     
++    // The per-key hot candidate search (see dispatchHotSuggestionPass); results are applied only while
++    // their generation is still current.
++    private val suggestExecutor = Executors.newSingleThreadExecutor()
++    private val hotSuggestionGate = GenerationGate()
++    // The composing text whose hot pass is dispatched but not yet rendered: while it equals composing, the
++    // bar still shows chips built for an earlier text (see onSuggestionClicked).
++    private var hotPassPendingInput: String? = null
++    // The token's pipeline as of the latest hot dispatch, reused by the deferred pass for the same input.
++    private var lastPipelineSnapshot: PipelineSnapshot? = null
++    private var lastPipelineInput: String? = null
++    
++    // The precomputed commit decision for the composing token (see requestCommitPlan / finalizeAndCommit).
++    private val commitPlanExecutor = Executors.newSingleThreadExecutor()
++    private val commitPlanSlot = LatestTaskSlot<CommitPlanKey, CommitPlan>()
++    
++    // Learning writes (learn/learnContext/unlearn/reinforcement) run here, in commit order, one
++    // transaction each - see DictionaryWriter for the ordering and read-after-write rules.
++    private val dictionaryWriter = DictionaryWriter(Executors.newSingleThreadExecutor()) { e ->
++        Log.w("AdaptKeyLearn", "dictionary write failed", e)
++    }
++    
+     // D-213: composingPreviewRunnable's own InputConnection-touching work (isEditingMidWord, updateComposing)
+     // stays on the main thread - Android's InputConnection contract expects the IME's own main thread, not
+     // an arbitrary background one - only the dictionary computation (trySplit()/isKnownWord()) is dispatched
+@@ -922,16 +945,21 @@ class AdaptKeyService : InputMethodService() {
+         // "autocorrect disabled entirely" case.
+         val needsSplitChipRefresh = !settings.autocorrectEnabled || autoSplitMode == AutoSplitMode.CHIP_ONLY
+         val seq = expensiveSuggestionSeq.get()
++        // Captured here: selectActiveDictionary reassigns both on every key.
++        val repair = tokenRepair
++        val previewProvider = provider
++        val barrier = dictionaryWriter.barrier()
+         composingPreviewExecutor.execute {
+             if (seq != expensiveSuggestionSeq.get()) {
+                 return@execute
+             }
++            awaitQuietly(barrier)
+             val split = if (needsSplit) {
+-                tokenRepair.trySplit(expected, ambiguous, previous) { seq != expensiveSuggestionSeq.get() }
++                repair.trySplit(expected, ambiguous, previous) { seq != expensiveSuggestionSeq.get() }
+             } else {
+                 null
+             }
+-            val highlighted = highlightEnabled && !editingMidWord && provider.isKnownWord(expected)
++            val highlighted = highlightEnabled && !editingMidWord && previewProvider.isKnownWord(expected)
+             handler.post {
+                 val freshIc = currentInputConnection
+                 if (seq == expensiveSuggestionSeq.get() && freshIc != null && composing.toString() == expected) {
+@@ -1822,6 +1850,7 @@ class AdaptKeyService : InputMethodService() {
+      * again via A-11's own backspace unlearn, silently left it permanently blacklisted.
+      */
+     private fun forgetSelfTaughtWord(word: String) {
++        dictionaryWriter.awaitIdle()
+         dictionaryStore.forget(word)
+         dictionaryStore.markPendingBlacklist(word, System.currentTimeMillis())
+     }
+@@ -1837,6 +1866,7 @@ class AdaptKeyService : InputMethodService() {
+         if (word.isBlank() || !this::dictionaryStore.isInitialized) {
+             return
+         }
++        dictionaryWriter.awaitIdle()
+         dictionaryStore.forget(word)
+         showNextWordPredictions()
+     }
+@@ -1926,6 +1956,7 @@ class AdaptKeyService : InputMethodService() {
+         val request = result.request ?: return
+         when (result.outcome) {
+             BlacklistConfirmationOutcome.CONFIRMED -> {
++                dictionaryWriter.awaitIdle()
+                 dictionaryStore.blacklist(request.word, BlacklistCategory.USER, request.origin, System.currentTimeMillis())
+                 if (request.clearsPendingMark) {
+                     dictionaryStore.clearPendingBlacklist(request.word)
+@@ -2042,6 +2073,7 @@ class AdaptKeyService : InputMethodService() {
+                 // the request's recorded context, the same exactness A-07's own LearnRecord-driven
+                 // unlearn works with - then make the surface permanently unpromotable, scoped to its
+                 // exact spelling.
++                dictionaryWriter.awaitIdle()
+                 dictionaryStore.unlearn(request.word, request.previousWord, request.previousPreviousWord)
+                 PendingLearnStore.clear(this, request.word)
+                 dictionaryStore.blacklistCasing(request.word, BlacklistOrigin.CAPS_REJECT, System.currentTimeMillis())
+@@ -3534,6 +3566,10 @@ class AdaptKeyService : InputMethodService() {
+         clipboardManager?.removePrimaryClipChangedListener(clipboardPrimaryClipListener)
+         persistOffsetModel()
+         tier3Executor.shutdownNow()
++        // Queued learns still complete; only new submissions run inline from here on.
++        dictionaryWriter.shutdown()
++        suggestExecutor.shutdownNow()
++        commitPlanExecutor.shutdownNow()
+         expensiveSuggestionExecutor.shutdownNow()
+         composingPreviewExecutor.shutdownNow()
+         contactsExecutor.shutdownNow()
+@@ -5827,6 +5863,31 @@ class AdaptKeyService : InputMethodService() {
+      *         prior edits in the same batch, see its own KDoc for why that mattered
+      */
+     private fun finalizeAndCommit(ic: InputConnection, delimiter: String, spaceInferred: Char? = null): Int {
++        val startedAt = SystemClock.uptimeMillis()
++        val outerTrace = commitPlanTrace
++        commitPlanTrace = null
++        try {
++            return commitComposingToken(ic, delimiter, spaceInferred)
++        } finally {
++            // One line per word commit that reached the correction chain: main-thread time of the whole
++            // commit vs the background time of the plan it used.
++            commitPlanTrace?.let { trace ->
++                diag("AdaptKeyHaptics") {
++                    "pipeline commit: plan=${trace.status} mainMs=${SystemClock.uptimeMillis() - startedAt} " +
++                        "bgMs=${trace.bgMs} planWaitMs=${trace.waitMs}"
++                }
++            }
++            commitPlanTrace = outerTrace
++        }
++    }
++    
++    /** How the commit plan lookup of the commit in progress went, for its timing line. */
++    private class CommitPlanTrace(val status: LatestTaskSlot.Status, val waitMs: Long, val bgMs: Long)
++    
++    private var commitPlanTrace: CommitPlanTrace? = null
++    
++    /** [finalizeAndCommit]'s body. */
++    private fun commitComposingToken(ic: InputConnection, delimiter: String, spaceInferred: Char?): Int {
+         val mergeChar = pendingMergeChar
+         pendingMergeChar = null
+         
+@@ -5977,13 +6038,34 @@ class AdaptKeyService : InputMethodService() {
+         // refreshSuggestions()'s own identical call site (see its own D-458 note); this app already has the
+         // correct, no-extra-space convention elsewhere (the sentence string built for the tier-3 prompt).
+         val dictChoice = selectActiveDictionary("$tokenContextBefore$typed")
++        // The decision reads below must see earlier commits' queued learning writes, as when those ran
++        // synchronously; at typing speed they have long finished.
++        dictionaryWriter.awaitIdle()
++        // The background plan for exactly this key, if it read the same store generation (waited for when
++        // it is already running, never when it is still queued); otherwise every step below runs
++        // synchronously as before.
++        val commitSnapshot = pipelineSnapshot(dictChoice)
++        val planWaitStartedAt = SystemClock.uptimeMillis()
++        val taken = commitPlanSlot.take(commitSnapshot.planKey(typed, revertConfirmed), COMMIT_PLAN_MAX_WAIT_MS) {
++            isPlanUsable(it, commitSnapshot)
++        }
++        val plan = taken.value
++        commitPlanSlot.clear()
++        commitPlanTrace = CommitPlanTrace(taken.status, SystemClock.uptimeMillis() - planWaitStartedAt, plan?.totalMs ?: 0L)
+         // D-172 (temporary diagnostic): the previous round's diag only showed the OR'd suppressAutocorrect,
+         // which conflates two entirely different sources (A-03's foreign-language classification vs D-106
+         // stage 2's cross-language protection) and never showed tokenContextBefore itself - needed now that
+         // dictChoice.suppressAutocorrect was confirmed true for a context that should be a single word
+         // (isForeign()'s own minWords=2 gate re-verified by hand against the current source and should not
+         // have fired) - logging the raw context string is the only way to actually see why.
+-        val knownElsewhere = knownInOtherLanguage(typed)
++        val knownElsewhere = if (plan != null) {
++            // The verdict cache reinforceFromTier3 reads, written here on the main thread.
++            knownElsewhereVerdictToken = typed
++            knownElsewhereVerdict = plan.knownElsewhere
++            plan.knownElsewhere
++        } else {
++            knownInOtherLanguage(typed)
++        }
+         diag("AdaptKeyJitter") {
+             "finalizeAndCommit: tokenContextBefore=\"$tokenContextBefore\" dictChoice.suppressAutocorrect=" +
+                 "${dictChoice.suppressAutocorrect} knownInOtherLanguage=$knownElsewhere"
+@@ -5994,7 +6076,9 @@ class AdaptKeyService : InputMethodService() {
+         // threading a new check through each of them separately. D-403/D-359: revertConfirmed folds into
+         // the exact same variable for the exact same reason - a confirmed revert-retry is verbatim exactly
+         // like the toggle-off case, it just needs one commit's worth of it rather than a standing setting.
+-        val suppressAutocorrect = dictChoice.suppressAutocorrect || knownElsewhere || !settings.autocorrectEnabled || revertConfirmed
++        val suppressAutocorrect = CommitPlanner.suppressAutocorrect(
++            dictChoice.suppressAutocorrect, knownElsewhere, settings.autocorrectEnabled, revertConfirmed
++        )
+         
+         // A-06: merge the token onto a preceding spurious letter-ambiguous space, when linguistically valid.
+         // D-234: also gated - a merge silently substitutes different text for what was typed, exactly the
+@@ -6082,10 +6166,10 @@ class AdaptKeyService : InputMethodService() {
+         // itself a silent substitution the toggle promises to suppress. D-403/D-359: revertConfirmed is a
+         // second, narrower such exception, for the same reason - checked explicitly rather than folded into
+         // suppressAutocorrect, mirroring how the toggle itself is handled.
+-        val diacriticWord = if (!revertConfirmed && activeLanguage == Language.GERMAN && settings.autocorrectEnabled) {
+-            providers.getValue(Language.GERMAN).diacriticRestoration(typed, previousWord)
++        val diacriticWord = if (plan != null) {
++            plan.diacriticWord
+         } else {
+-            null
++            CommitPlanner.diacriticWord(typed, previousWord, activeLanguage, settings.autocorrectEnabled, revertConfirmed, providers)
+         }
+         val diacriticMs = SystemClock.uptimeMillis() - diacriticStartedAt
+         // D-207: a single search now answers both "what's the best correction" and "is it high-confidence
+@@ -6095,8 +6179,13 @@ class AdaptKeyService : InputMethodService() {
+         // suppressAutocorrect, as the old highConfidenceWord alone was) - split is vetoed by diacriticWord
+         // regardless, so computing this at all in that case was already pure waste.
+         val bestCorrectionStartedAt = SystemClock.uptimeMillis()
+-        val bestCorrection = if (diacriticWord != null || suppressAutocorrect) null else provider.bestCorrectionFor(typed, previousWord)
++        val bestCorrection = if (plan != null) {
++            plan.bestCorrection
++        } else {
++            CommitPlanner.bestCorrection(typed, previousWord, provider, diacriticWord, suppressAutocorrect)
++        }
+         val bestCorrectionMs = SystemClock.uptimeMillis() - bestCorrectionStartedAt
++        val bgBestCorrectionMs = plan?.bestCorrectionMs ?: 0L
+         // A-03: an unsupported foreign context leaves the token as typed; otherwise the selected language's
+         // autocorrect applies (A-01 enforced in provider). D-39: when the ordinary edit-distance autocorrect
+         // finds nothing, fall back to raw-coordinate correction - walk the token's actual raw taps (T-02) and
+@@ -6139,13 +6228,11 @@ class AdaptKeyService : InputMethodService() {
+         // autocorrected != null - any correction bestCorrection() actually returned already cleared that
+         // exact threshold internally, so "found at all" and "confidence-cleared" are the same condition here.
+         val split = if (
+-            diacriticWord != null ||
+-            autocorrected != null ||
+-            rawCorrected != null ||
+-            suppressAutocorrect ||
+-            settings.autoSplitMode != AutoSplitMode.AUTOMATIC
++            !CommitPlanner.splitAllowed(diacriticWord, autocorrected, rawCorrected, suppressAutocorrect, settings.autoSplitMode)
+         ) {
+             null
++        } else if (plan != null && plan.splitComputed) {
++            plan.split
+         } else {
+             // D-473: the backstop for when no competing correction exists at all to veto against (e.g.
+             // "Schwimmtasche" -> "schwimmt"+"Asche", where nothing else in this chain found anything) -
+@@ -6156,8 +6243,7 @@ class AdaptKeyService : InputMethodService() {
+             // aggressiveness level - SPLIT_AUTO_APPLY_CONFIDENCE (0.90; a split rewrites two words, not
+             // one) on top of forSplit's own SPLIT_SILENT_HALF_FREQUENCY floor (300; both halves of this
+             // very example sit below it, so it can no longer apply silently at all).
+-            tokenRepair.trySplit(typed, spaceAmbiguousIndices(), previousWord)
+-                ?.takeIf { it.confidence >= CorrectionConfidence.SPLIT_AUTO_APPLY_CONFIDENCE }
++            CommitPlanner.split(typed, spaceAmbiguousIndices(), previousWord, tokenRepair)
+         }
+         val splitMs = SystemClock.uptimeMillis() - splitStartedAt
+         if (split != null) {
+@@ -6165,7 +6251,8 @@ class AdaptKeyService : InputMethodService() {
+             // ever reached, so it gets its own timing line here instead.
+             diag("AdaptKeyHaptics") {
+                 "finalizeAndCommit: timing diacriticMs=$diacriticMs bestCorrectionMs=$bestCorrectionMs " +
+-                    "rawCorrectedMs=$rawCorrectedMs splitMs=$splitMs (split found)"
++                    "rawCorrectedMs=$rawCorrectedMs splitMs=$splitMs (split found) " +
++                    "bgBestCorrectionMs=$bgBestCorrectionMs plan=${taken.status}"
+             }
+             val committedLength = applySplit(ic, split, delimiter, typed)
+             armShiftForNextWordUnlessOpener(ic, delimiter)
+@@ -6191,7 +6278,7 @@ class AdaptKeyService : InputMethodService() {
+         // the non-split path, the one D-217's own handleKey timing log actually pointed at.
+         diag("AdaptKeyHaptics") {
+             "finalizeAndCommit: timing diacriticMs=$diacriticMs bestCorrectionMs=$bestCorrectionMs " +
+-                "splitMs=$splitMs rawCorrectedMs=$rawCorrectedMs"
++                "splitMs=$splitMs rawCorrectedMs=$rawCorrectedMs bgBestCorrectionMs=$bgBestCorrectionMs plan=${taken.status}"
+         }
+         // D-140: when the D-39 raw-coordinate fallback (not an ordinary dictionary/diacritic correction)
+         // produced this correction, capture the single tap it actually changed - before clearComposing()
+@@ -6205,7 +6292,9 @@ class AdaptKeyService : InputMethodService() {
+         // -º9 adaptive learning: capture the tier-3 result and pre-commit knowledge before learnWord mutates it.
+         val tier3Result = lastTier3Result
+         val contextWord = previousWord
+-        val tier1KnewCorrected = provider.isKnownWord(corrected)
++        // The plan's capitalisation inputs hold for its expected word only (not a raw-coordinate one).
++        val planForCorrected = plan?.takeIf { it.expectedCorrected == corrected }
++        val tier1KnewCorrected = planForCorrected?.tier1KnewExpected ?: provider.isKnownWord(corrected)
+         // D-403/D-359-followup: a confirmed revert-retry (revertConfirmed) already forces corrected == typed
+         // (every substitution mechanism above is gated on suppressAutocorrect/revertConfirmed) - but
+         // capitalisation.capitalise() itself was never part of that protection, and -º6 rules 3/4 (pure/proper
+@@ -6239,7 +6328,11 @@ class AdaptKeyService : InputMethodService() {
+                 contextFor(typed),
+                 llmForcesUpper,
+                 autoCapsEnabled = settings.autoCapitalisation,
+-                lowercaseCompetitor = if (settings.autoCapitalisation) provider.competingLowercaseWord(corrected) else null
++                lowercaseCompetitor = when {
++                    !settings.autoCapitalisation -> null
++                    planForCorrected != null && planForCorrected.competitorComputed -> planForCorrected.competitorForExpected
++                    else -> provider.competingLowercaseWord(corrected)
++                }
+             )
+         }
+         // D-139 (temporary diagnostic): the actual permanent write to the field - typed vs. what got
+@@ -6682,6 +6775,7 @@ class AdaptKeyService : InputMethodService() {
+         // nonetheless accumulated pending/learned progress (e.g. through a habitual, identically-repeated
+         // typo) has that progress un-learned, exactly like A-11's own reach-back mechanism.
+         val previousRecord = recentLearnRecords.lastOrNull { it.word == previousWordText }
++        dictionaryWriter.awaitWritesTouching(previousWordText)
+         val unlearntWord = if (previousRecord != null && !dictionaryStore.isKnownWord(previousWordText.lowercase())) {
+             unlearnWord(previousRecord)
+             recentLearnRecords.remove(previousRecord)
+@@ -7426,15 +7520,25 @@ class AdaptKeyService : InputMethodService() {
+         includeExpensiveFallbacks: Boolean = false,
+         precomputedExpensiveCandidates: List<Suggestion>? = null,
+         precomputedPendingCandidate: String? = null,
+-        precomputedHasObviousCandidate: Boolean? = null
++        precomputedHasObviousCandidate: Boolean? = null,
++        precomputedAmbiguousCasing: List<SuggestionController.DisplayItem>? = null,
++        precomputedHot: HotPassResult? = null
+     ) {
++        val refreshStartedAt = SystemClock.uptimeMillis()
+         // D-211: any fresh (non-deferred) refresh reflects a state change that supersedes a background
+         // expensive-fallback search already in flight - bumping the sequence here (before every early
+         // return below) is what that search polls to recognise itself as stale, both before it starts and
+-        // partway through (see expensiveSuggestionSeq's own field KDoc).
+-        if (!includeExpensiveFallbacks) {
++        // partway through (see expensiveSuggestionSeq's own field KDoc). The hot pass's own result landing
++        // is not a new state - it belongs to the refresh that dispatched it.
++        if (!includeExpensiveFallbacks && precomputedHot == null) {
+             expensiveSuggestionSeq.incrementAndGet()
+         }
++        // Every other refresh (including the deferred result landing) supersedes a hot pass in flight.
++        if (precomputedHot == null) {
++            hotSuggestionGate.advance()
++        }
++        // Set again below if this call dispatches a new hot pass.
++        hotPassPendingInput = null
+         // D-401-followup: the cursor/selection-control gesture's own explicit request - no suggestion
+         // computation at all (dictionary lookups, chip refresh) while it is active, not merely a hidden
+         // bar - this is the single choke point every trigger (reclaim, the deferred/expensive background
+@@ -7500,6 +7604,13 @@ class AdaptKeyService : InputMethodService() {
+         // list is wanted here too); its own pendingCorrectionCandidate result simply never reaches the
+         // preview - the same background cost every ordinary token already pays.
+         val foreignContext = activeDict.suppressAutocorrect
++        // The hot candidate search runs on suggestExecutor; the bar keeps its last state until the result
++        // re-enters here as [precomputedHot] (see dispatchHotSuggestionPass).
++        if (!duringRepeat && !includeExpensiveFallbacks && precomputedHot == null && dictionaryStore.isThreadSafe) {
++            scheduleExpensiveSuggestionSearch()
++            dispatchHotSuggestionPass(input, activeDict, refreshStartedAt)
++            return
++        }
+         // D-153: provider.suggestionsFor() runs several uncached dictionary lookups per call (a prefix
+         // scan, fuzzy-neighbour edit-distance search, and conditionally a compound-split attempt - see its
+         // own KDoc, which already names D-138's exact lesson) and grew heavier still after D-138 shipped
+@@ -7517,6 +7628,7 @@ class AdaptKeyService : InputMethodService() {
+         val candidatesStartedAt = SystemClock.uptimeMillis()
+         val candidates = when {
+             duringRepeat -> emptyList()
++            precomputedHot != null -> precomputedHot.candidates
+             precomputedExpensiveCandidates != null -> precomputedExpensiveCandidates
+             else -> provider.suggestionsFor(input, previousWord, previousPreviousWord, includeExpensiveFallbacks)
+         }
+@@ -7539,7 +7651,12 @@ class AdaptKeyService : InputMethodService() {
+         // re-running the entire expensive candidate search from scratch. Timers kept in place (cheap) to
+         // confirm the fix on the next real device log, same as this project's own standing convention.
+         val ambiguousCasingStartedAt = SystemClock.uptimeMillis()
+-        pendingAmbiguousCasingChips = if (duringRepeat) emptyList() else ambiguousCasingChips(input, candidates)
++        pendingAmbiguousCasingChips = when {
++            duringRepeat -> emptyList()
++            precomputedHot != null -> precomputedHot.ambiguousCasing
++            precomputedAmbiguousCasing != null -> precomputedAmbiguousCasing
++            else -> ambiguousCasingChips(input, candidates, dictionaryStore)
++        }
+         val ambiguousCasingMs = SystemClock.uptimeMillis() - ambiguousCasingStartedAt
+         // D-160/D-208/D-211/D-215: schedule the deferred pass (fuzzy neighbours plus, once those also find
+         // nothing, the expensive last-resort fallbacks) whenever the hot path ran without them - no longer
+@@ -7549,10 +7666,9 @@ class AdaptKeyService : InputMethodService() {
+         // EXPENSIVE_SUGGESTION_DELAY_MS of real stability before dispatching anything at all - not to
+         // protect the main thread (expensiveSuggestionExecutor already does that, see its own field KDoc),
+         // but because none of this is perceivable mid-burst, so it is not worth computing yet either.
+-        if (!duringRepeat && !includeExpensiveFallbacks) {
+-            handler.removeCallbacks(expensiveSuggestionRunnable)
+-            handler.postDelayed(expensiveSuggestionRunnable, EXPENSIVE_SUGGESTION_DELAY_MS)
+-            expensiveSuggestionPending = true
++        // The hot dispatch above schedules it itself, and its result landing here must not reschedule it.
++        if (!duringRepeat && !includeExpensiveFallbacks && precomputedHot == null) {
++            scheduleExpensiveSuggestionSearch()
+         } else if (duringRepeat) {
+             // D-346: a backspace-repeat refresh never schedules a deferred pass (and just bumped the seq
+             // above), so any previously-pending search is now stale with no replacement scheduled.
+@@ -7748,6 +7864,132 @@ class AdaptKeyService : InputMethodService() {
+         }
+     }
+     
++    /** D-160/D-215: (re)starts the debounce before the deferred pass for the current token. */
++    private fun scheduleExpensiveSuggestionSearch() {
++        handler.removeCallbacks(expensiveSuggestionRunnable)
++        handler.postDelayed(expensiveSuggestionRunnable, EXPENSIVE_SUGGESTION_DELAY_MS)
++        expensiveSuggestionPending = true
++    }
++    
++    /**
++     * The hot candidate search's background result, handed back to [refreshSuggestions].
++     *
++     * @property candidates `suggestionsFor` without the expensive fallbacks
++     * @property ambiguousCasing [ambiguousCasingChips] for [candidates]
++     */
++    private class HotPassResult(
++        val candidates: List<Suggestion>,
++        val ambiguousCasing: List<SuggestionController.DisplayItem>
++    )
++    
++    /**
++     * Runs the per-key candidate search ([SuggestionProvider.suggestionsFor] plus the ambiguous-casing
++     * lookups) on [suggestExecutor] and re-enters [refreshSuggestions] with the result on the main thread.
++     * Everything after the candidate search (extras, pending preview, tier 3, rendering) then runs exactly
++     * as in the synchronous version, so the bar ends up identical, only a few milliseconds later.
++     *
++     * A result is dropped when another refresh started meanwhile ([hotSuggestionGate]) or the composing
++     * text changed. The commit plan for the token is requested here too, in parallel.
++     *
++     * @param refreshStartedAt when the dispatching [refreshSuggestions] call started, for the timing line
++     */
++    private fun dispatchHotSuggestionPass(input: String, choice: DictChoice, refreshStartedAt: Long) {
++        val token = hotSuggestionGate.current()
++        val snapshot = pipelineSnapshot(choice)
++        lastPipelineSnapshot = snapshot
++        lastPipelineInput = input
++        hotPassPendingInput = input
++        // Background reads see every learning write queued before this key, as the synchronous search did.
++        val barrier = dictionaryWriter.barrier()
++        requestCommitPlan(input, snapshot, barrier)
++        val dispatchedAt = SystemClock.uptimeMillis()
++        val dispatchMs = dispatchedAt - refreshStartedAt
++        suggestExecutor.execute {
++            if (!hotSuggestionGate.isCurrent(token)) {
++                return@execute
++            }
++            awaitQuietly(barrier)
++            val startedAt = SystemClock.uptimeMillis()
++            val candidates = snapshot.provider.suggestionsFor(
++                input, snapshot.previousWord, snapshot.previousPreviousWord, includeExpensiveFallbacks = false
++            ) { !hotSuggestionGate.isCurrent(token) }
++            val ambiguousCasing = ambiguousCasingChips(input, candidates, snapshot.store)
++            val bgMs = SystemClock.uptimeMillis() - startedAt
++            handler.post {
++                if (!hotSuggestionGate.isCurrent(token) || composing.toString() != input) {
++                    diag("AdaptKeySuggest") { "pipeline key: input=\"$input\" dropped stale bgMs=$bgMs" }
++                    return@post
++                }
++                val applyStartedAt = SystemClock.uptimeMillis()
++                refreshSuggestions(precomputedHot = HotPassResult(candidates, ambiguousCasing))
++                val appliedAt = SystemClock.uptimeMillis()
++                diag("AdaptKeyHaptics") {
++                    "pipeline key: input=\"$input\" mainMs=${dispatchMs + appliedAt - applyStartedAt} " +
++                        "dispatchMainMs=$dispatchMs applyMainMs=${appliedAt - applyStartedAt} bgMs=$bgMs " +
++                        "latencyMs=${appliedAt - dispatchedAt}"
++                }
++            }
++        }
++    }
++    
++    /**
++     * Takes the token's [PipelineSnapshot]. Call right after [selectActiveDictionary] returned [choice],
++     * so the active provider/store/token repair are the ones for that choice.
++     */
++    private fun pipelineSnapshot(choice: DictChoice): PipelineSnapshot {
++        return PipelineSnapshot(
++            tokenLanguage = choice.language,
++            activeLanguage = activeLanguage,
++            contextSuppressesAutocorrect = choice.suppressAutocorrect,
++            provider = provider,
++            store = dictionaryStore,
++            tokenRepair = tokenRepair,
++            providers = providers,
++            stores = stores,
++            previousWord = previousWord,
++            previousPreviousWord = previousPreviousWord,
++            autocorrectEnabled = settings.autocorrectEnabled,
++            autoSplitMode = settings.autoSplitMode,
++            autoCapitalisation = settings.autoCapitalisation,
++            spaceAmbiguousIndices = spaceAmbiguousIndices()
++        )
++    }
++    
++    /**
++     * Starts computing the commit decision for [input] on [commitPlanExecutor], unless one for the same
++     * key is already held; a request for a different key cancels the older one. [finalizeAndCommit] uses
++     * it when its own key and the store generation still match.
++     */
++    private fun requestCommitPlan(input: String, snapshot: PipelineSnapshot, barrier: Future<*>?) {
++        if (composingCaseLocked || '_' in input || !snapshot.stores.values.all { it.isThreadSafe }) {
++            return
++        }
++        val key = snapshot.planKey(input, revertConfirmed = false)
++        // A finished plan a commit would reject (a store write landed since, or it is too old) is redone.
++        if (commitPlanSlot.holds(key) { isPlanUsable(it, snapshot) }) {
++            return
++        }
++        val task = commitPlanSlot.request(key) { isCancelled ->
++            awaitQuietly(barrier)
++            CommitPlanner.plan(snapshot, input, SystemClock::uptimeMillis, isCancelled)
++        }
++        commitPlanExecutor.execute(task)
++    }
++    
++    /**
++     * @return whether [plan] still decides exactly as the synchronous chain would now: it read the store
++     *         generation [snapshot] sees and is recent enough for the learned-word recency boosts
++     */
++    private fun isPlanUsable(plan: CommitPlan, snapshot: PipelineSnapshot): Boolean {
++        return plan.generation == snapshot.storeGeneration() &&
++            SystemClock.uptimeMillis() - plan.computedAt <= COMMIT_PLAN_MAX_AGE_MS
++    }
++    
++    /** Waits for [future] on a background thread; its outcome is irrelevant, only its completion. */
++    private fun awaitQuietly(future: Future<*>?) {
++        future?.let { runCatching { it.get() } }
++    }
++    
+     /**
+      * D-211/D-215: the actual deferred-pass search, dispatched only once [expensiveSuggestionRunnable]
+      * fires (i.e. [input] has been stable for [EXPENSIVE_SUGGESTION_DELAY_MS]) - runs entirely on
+@@ -7760,9 +8002,8 @@ class AdaptKeyService : InputMethodService() {
+      * D-218: also runs [pendingCorrectionCandidate] here now, alongside `suggestionsFor` - the same
+      * background executor, the same staleness guard, and the same single `refreshSuggestions` call applies
+      * both results together, rather than a second independent dispatch that would recompute `activeLanguage`
+-     * a second time for no reason. `language` is read once here, on the main thread, before the executor
+-     * lambda even starts, exactly like [input]/[previous] themselves - see [knownInOtherLanguage]'s own KDoc
+-     * for why a background read of the live field would not be safe.
++     * a second time for no reason. The whole pipeline (provider, stores, active language) is read once
++     * here, on the main thread, as a [PipelineSnapshot] - the live fields are reassigned on every key.
+      * 
+      * @param input the composing token this search is for
+      * @param previous the preceding word for n-gram context, or null at a fresh start
+@@ -7772,15 +8013,32 @@ class AdaptKeyService : InputMethodService() {
+      */
+     private fun dispatchExpensiveSuggestionSearch(input: String, previous: String?, previousPrevious: String?) {
+         val seq = expensiveSuggestionSeq.get()
+-        val language = activeLanguage
++        // Reused only while the live pipeline is still the one it captured (no installStores, language or
++        // A-03 routing change since the hot dispatch).
++        val snapshot = lastPipelineSnapshot?.takeIf {
++            lastPipelineInput == input && it.previousWord == previous && it.previousPreviousWord == previousPrevious &&
++                it.provider === provider && it.store === dictionaryStore && it.tokenRepair === tokenRepair &&
++                it.providers === providers && it.stores === stores && it.activeLanguage == activeLanguage
++        } ?: pipelineSnapshot(selectActiveDictionary("$tokenContextBefore$input"))
++        val barrier = dictionaryWriter.barrier()
++        // Usually already held from the hot pass; covers a token no hot pass ran for.
++        requestCommitPlan(input, snapshot, barrier)
+         expensiveSuggestionExecutor.execute {
+             if (seq != expensiveSuggestionSeq.get()) {
+                 return@execute
+             }
++            awaitQuietly(barrier)
++            val provider = snapshot.provider
+             val expanded = provider.suggestionsFor(input, previous, previousPrevious, includeExpensiveFallbacks = true) {
+                 seq != expensiveSuggestionSeq.get()
+             }
+-            val pendingCandidate = pendingCorrectionCandidate(input, previous, language)
++            // The bootstrap store is not thread-safe: its chips are built on the main thread, as before.
++            val ambiguousCasing = if (snapshot.store.isThreadSafe) {
++                ambiguousCasingChips(input, expanded, snapshot.store)
++            } else {
++                null
++            }
++            val pendingCandidate = pendingCorrectionCandidate(input, previous, snapshot)
+             // D-452-followup: computed here, on this same background executor, rather than left for
+             // refreshSuggestions()'s own extras block to call synchronously on the main thread (twice, per
+             // its own prior form) - see [precomputedHasObviousCandidate]'s own KDoc for the device-confirmed
+@@ -7794,6 +8052,7 @@ class AdaptKeyService : InputMethodService() {
+                     refreshSuggestions(
+                         includeExpensiveFallbacks = true,
+                         precomputedExpensiveCandidates = expanded,
++                        precomputedAmbiguousCasing = ambiguousCasing,
+                         precomputedPendingCandidate = pendingCandidate,
+                         precomputedHasObviousCandidate = hasObviousCandidate
+                     )
+@@ -7813,24 +8072,28 @@ class AdaptKeyService : InputMethodService() {
+      * 
+      * @param input the composing token to search a replacement for
+      * @param previousWord the preceding word for n-gram tie-breaking, or null at a fresh start
+-     * @param language the language to treat as active for this search (snapshotted by the caller - see
+-     *        [knownInOtherLanguage]'s own KDoc)
++     * @param snapshot the token's pipeline, taken on the main thread (providers, store, active language)
+      * @return the replacement word in its own canonical case, or null when none applies
+      */
+-    private fun pendingCorrectionCandidate(input: String, previousWord: String?, language: Language): String? {
++    private fun pendingCorrectionCandidate(input: String, previousWord: String?, snapshot: PipelineSnapshot): String? {
++        val language = snapshot.activeLanguage
+         // D-204: mirrors finalizeAndCommit()'s own diacriticWord-first precedence - diacriticRestoration has
+         // no confidence gate at all (D-114), while autocorrectFor()/bestCorrection() always applies one
+         // (D-353), so a rare-but-exact diacritic match (e.g. "Gr+++ƒe", frequency 18) must be consulted
+         // separately rather than assumed to already be covered by the cost-0 case below.
+         val diacriticCandidate = if (language == Language.GERMAN) {
+-            providers.getValue(Language.GERMAN).diacriticRestoration(input, previousWord)
++            snapshot.providers.getValue(Language.GERMAN).diacriticRestoration(input, previousWord)
+         } else {
+             null
+         }
+         // D-106 stage 2: never pend a silent replacement for a word already known in another consulted
+         // language (mandatory English + every G-01-cycle language) - the active language's own completions
+         // are still shown as usual, only the impending-autocorrect chip is suppressed.
+-        return diacriticCandidate ?: if (knownInOtherLanguage(input, language)) null else provider.autocorrectFor(input, previousWord)
++        if (diacriticCandidate != null) {
++            return diacriticCandidate
++        }
++        val knownElsewhere = CommitPlanner.knownElsewhere(input, snapshot.store, snapshot.providers, language)
++        return if (knownElsewhere) null else snapshot.provider.autocorrectFor(input, previousWord)
+     }
+     
+     /**
+@@ -8274,7 +8537,11 @@ class AdaptKeyService : InputMethodService() {
+      * @return the dual-casing chips to offer - one per genuinely ambiguous candidate word once [input]
+      *         matches it exactly, two while [input] is still only a prefix of it
+      */
+-    private fun ambiguousCasingChips(input: String, candidates: List<Suggestion>): List<SuggestionController.DisplayItem> {
++    private fun ambiguousCasingChips(
++        input: String,
++        candidates: List<Suggestion>,
++        store: DictionaryStore
++    ): List<SuggestionController.DisplayItem> {
+         if (input.isEmpty()) {
+             return emptyList()
+         }
+@@ -8291,7 +8558,7 @@ class AdaptKeyService : InputMethodService() {
+             // candidate - both its casings belong exactly there, lower first.
+             val word = candidate.word
+             val key = word.lowercase()
+-            if (!seen.add(key) || !CapitalisationEngine.isAmbiguousCasing(dictionaryStore.partsOfSpeech(word))) {
++            if (!seen.add(key) || !CapitalisationEngine.isAmbiguousCasing(store.partsOfSpeech(word))) {
+                 continue
+             }
+             val lower = word.replaceFirstChar { it.lowercaseChar() }
+@@ -8663,6 +8930,22 @@ class AdaptKeyService : InputMethodService() {
+             word.any { it.isLetter() }
+     }
+     
++    /**
++     * Queues [write] against the store active right now (captured here, on the main thread).
++     *
++     * @param word the word whose rows [write] changes, so dependent decisions can wait for it
++     */
++    private fun queueDictionaryWrite(word: String, write: (DictionaryStore) -> Unit) {
++        val store = dictionaryStore
++        if (!store.isThreadSafe) {
++            // The in-memory bootstrap store: written on the main thread, as its readers are.
++            dictionaryWriter.awaitIdle()
++            write(store)
++            return
++        }
++        dictionaryWriter.submit(listOf(word)) { store.inWriteTransaction { write(store) } }
++    }
++    
+     private fun learnWord(word: String?): LearnRecord {
+         // Adaptive learning: only learn pure word-character tokens of at least MIN_LEARN_LENGTH (D-247;
+         // D-544 widened the character set from letters-only to letters + the apostrophe key's own
+@@ -8672,6 +8955,10 @@ class AdaptKeyService : InputMethodService() {
+         if (word.isNullOrEmpty() || !isLearnableWord(word)) {
+             return LearnRecord(word ?: "", previousWord, previousPreviousWord, LearnOutcome.SKIPPED)
+         }
++        // The decision below reads rows earlier commits' queued writes change (learned casing, compound
++        // fragments), so it waits for them; at typing speed they finished long ago. This commit's own
++        // write is queued below and never waited for here.
++        dictionaryWriter.awaitIdle()
+         // D-37: an already-*learned* word is reinforced immediately; a genuinely new word is only counted
+         // up and promoted once it has been committed learnThresholdFor(word) times (D-202: higher for a
+         // suspected unsplit compound), so a one-off typo is not eagerly learned as a real word.
+@@ -8708,7 +8995,7 @@ class AdaptKeyService : InputMethodService() {
+             // records only the bigram/trigram, not the unigram, so the Learned Words editor stays clean; a
+             // blacklisted word's context is never recorded, mirroring learn()'s own caller-side guard.
+             if (!dictionaryStore.isBlacklisted(word)) {
+-                dictionaryStore.learnContext(word, context, contextContext)
++                queueDictionaryWrite(word) { it.learnContext(word, context, contextContext) }
+             }
+             LearnOutcome.SKIPPED
+         } else if (bundledCasing == null && knownInOtherLanguage(word) && shieldedByOtherLanguageCasing(word)) {
+@@ -8745,7 +9032,7 @@ class AdaptKeyService : InputMethodService() {
+             // and German orthography agrees with the new learnings - a substantivised anglicism ("der
+             // Download", "das Meeting") is capitalised. One retype of the pair after the update seeds the
+             // entry: the casing of past typings was never stored anywhere (bigrams carry fold keys only).
+-            dictionaryStore.learnContext(word, context, contextContext)
++            queueDictionaryWrite(word) { it.learnContext(word, context, contextContext) }
+             LearnOutcome.SKIPPED
+         } else if (dictionaryStore.isCasingBlacklisted(word)) {
+             // D-606: this exact surface was rejected via the "Gro+ƒ gelernt: X" chip's drag-down - the
+@@ -8764,7 +9051,7 @@ class AdaptKeyService : InputMethodService() {
+             // all), or an already-established differently-cased override of a bundled one - reinforce it
+             // directly; learn() itself keeps that entry's own already-established casing fixed regardless
+             // of this exact call's casing (see its own KDoc).
+-            dictionaryStore.learn(word, context, contextContext, categoryHint = categoryHint)
++            queueDictionaryWrite(word) { it.learn(word, context, contextContext, categoryHint = categoryHint) }
+             LearnOutcome.LEARNED
+         } else if (isPendingBlacklistRecurrence(word)) {
+             // D-177 / D-488: this exact word was provisionally forgotten (G-04 drag-to-trash, or the
+@@ -8819,7 +9106,9 @@ class AdaptKeyService : InputMethodService() {
+     ): LearnOutcome {
+         val pendingCount = PendingLearnStore.increment(this, word)
+         if (pendingCount >= learnThresholdFor(word)) {
+-            dictionaryStore.learn(word, context, contextContext, seedFrequency = pendingCount.toLong(), categoryHint = categoryHint)
++            queueDictionaryWrite(word) {
++                it.learn(word, context, contextContext, seedFrequency = pendingCount.toLong(), categoryHint = categoryHint)
++            }
+             PendingLearnStore.clear(this, word)
+             // D-606: a promotion whose surface is the -º6-shaped capitalization of a bundled word the
+             // dictionary knows only as a NON-noun is exactly the "Gro+ƒ gelernt" class whose wrongly
+@@ -8882,6 +9171,8 @@ class AdaptKeyService : InputMethodService() {
+         if (!differsOnlyInFirstChar(word, bundledCasing)) {
+             return false
+         }
++        // Read after the promotion's own queued learn, as before the writes moved off the main thread.
++        dictionaryWriter.awaitWritesTouching(word)
+         val tags = dictionaryStore.partsOfSpeech(word)
+         if (tags.isEmpty()) {
+             return false
+@@ -8922,7 +9213,17 @@ class AdaptKeyService : InputMethodService() {
+         val store = dictionaryStore
+         tier3Executor.execute {
+             val result = runCatching { provider.predictFamily(Tier3FamilyRequest(word)) }.getOrNull() ?: return@execute
+-            Tier3FamilyApplier.apply(store, result)
++            if (!store.isThreadSafe) {
++                // The bootstrap store: applied right here, exactly as before the writer existed.
++                Tier3FamilyApplier.apply(store, result)
++                return@execute
++            }
++            // On the writer, so it lands after the learn that triggered it - as a background write: the
++            // main thread never waited for a family apply, so commits do not wait for it now either. Keyed
++            // by every form it writes, so a decision about one of them still waits for it.
++            dictionaryWriter.submit(listOf(word) + result.family, background = true) {
++                store.inWriteTransaction { Tier3FamilyApplier.apply(store, result) }
++            }
+         }
+     }
+     
+@@ -8999,6 +9300,7 @@ class AdaptKeyService : InputMethodService() {
+      * @return the outcome, for the caller's own promotion-chip/undo-arming decision
+      */
+     private fun learnHyphenCompound(compound: String): LearnRecord {
++        dictionaryWriter.awaitWritesTouching(compound)
+         if (dictionaryStore.isBlacklisted(compound)) {
+             return LearnRecord(compound, null, null, LearnOutcome.SKIPPED)
+         }
+@@ -9009,13 +9311,13 @@ class AdaptKeyService : InputMethodService() {
+             armBlacklistConfirmDuringCommit(compound)
+         }
+         val outcome = if (dictionaryStore.learnedCasingOf(compound) != null) {
+-            dictionaryStore.learn(compound, null, null)
++            queueDictionaryWrite(compound) { it.learn(compound, null, null) }
+             LearnOutcome.LEARNED
+         } else {
+             val pendingCount = PendingLearnStore.increment(this, compound)
+             if (pendingCount >= HYPHEN_COMPOUND_LEARN_THRESHOLD) {
+                 // D-388: see learnWord()'s own identical reasoning.
+-                dictionaryStore.learn(compound, null, null, seedFrequency = pendingCount.toLong())
++                queueDictionaryWrite(compound) { it.learn(compound, null, null, seedFrequency = pendingCount.toLong()) }
+                 PendingLearnStore.clear(this, compound)
+                 LearnOutcome.PROMOTED
+             } else {
+@@ -9058,7 +9360,7 @@ class AdaptKeyService : InputMethodService() {
+             // D-606: PROMOTED_CAPS_CONFIRM reverses identically - the entry behind it was written the
+             // same way; only the chip over it differed.
+             LearnOutcome.LEARNED, LearnOutcome.PROMOTED, LearnOutcome.PROMOTED_CAPS_CONFIRM ->
+-                dictionaryStore.unlearn(record.word, record.previousWord, record.previousPreviousWord)
++                queueDictionaryWrite(record.word) { it.unlearn(record.word, record.previousWord, record.previousPreviousWord) }
+             LearnOutcome.PENDING -> PendingLearnStore.decrement(this, record.word)
+         }
+     }
+@@ -9132,6 +9434,7 @@ class AdaptKeyService : InputMethodService() {
+      *         the pop assumes the record `rememberForBackspaceUnlearn` just added actually exists.
+      */
+     private fun learnWordStrong(word: String?): Boolean {
++        word?.let { dictionaryWriter.awaitWritesTouching(it) }
+         if (word.isNullOrEmpty() || !isLearnableWord(word) ||
+             dictionaryStore.isBlacklisted(word) || dictionaryStore.isCasingBlacklisted(word)
+         ) {
+@@ -9158,7 +9461,7 @@ class AdaptKeyService : InputMethodService() {
+         val contextContext = previousPreviousWord
+         // D-404: see learnWord()'s own identical categoryHint reasoning.
+         val categoryHint = if (word.first().isUpperCase() && !tokenSentenceStart) PartOfSpeech.NOUN else null
+-        dictionaryStore.learn(word, context, contextContext, categoryHint = categoryHint)
++        queueDictionaryWrite(word) { it.learn(word, context, contextContext, categoryHint = categoryHint) }
+         PendingLearnStore.clear(this, word)
+         dispatchFamilyLearning(word, LearnOutcome.LEARNED)
+         previousPreviousWord = previousWord
+@@ -9197,11 +9500,20 @@ class AdaptKeyService : InputMethodService() {
+             knownInOtherLanguage(signal)
+         }
+         if (knownElsewhere) return
+-        dictionaryStore.learn(signal, contextWord)
++        queueDictionaryWrite(signal) { it.learn(signal, contextWord) }
+     }
+     
+     private fun onSuggestionClicked(item: SuggestionController.DisplayItem) {
+         val ic = currentInputConnection ?: return
++        // The bar has not caught up with the composing text yet (its hot pass is still running), so a word
++        // chip on it belongs to an earlier text - e.g. a next-word prediction after the next word's first
++        // letter. The synchronous pipeline never showed such a chip; ignore the tap rather than replace the
++        // typed text with it. The current chips land within milliseconds.
++        if (hotPassPendingInput != null && hotPassPendingInput == composing.toString() &&
++            item.kind in STALE_BAR_WORD_KINDS
++        ) {
++            return
++        }
+         clearUndo()
+         pendingMergeChar = null
+         // D-617: a chip tap never flows through finalizeAndCommit, so an open hyphen-compound chain
+@@ -9783,16 +10095,9 @@ class AdaptKeyService : InputMethodService() {
+     private var knownElsewhereVerdict = false
+     
+     private fun knownInOtherLanguage(token: String, activeLang: Language = activeLanguage): Boolean {
+-        val known = if (dictionaryStore.isBlacklisted(token)) {
+-            false
+-        } else {
+-            // D-587: the frequency half of the verdict - see the KDoc below and
+-            // CorrectionConfidence.VETO_FOREIGN_FREQUENCY for the calibration and its reasoning.
+-            providers.any { (language, otherProvider) ->
+-                language != activeLang && otherProvider.isKnownWord(token) &&
+-                    otherProvider.frequencyOf(token) >= CorrectionConfidence.VETO_FOREIGN_FREQUENCY
+-            }
+-        }
++        // Main thread only (it writes the verdict cache); background work calls CommitPlanner.knownElsewhere
++        // with a PipelineSnapshot instead.
++        val known = CommitPlanner.knownElsewhere(token, dictionaryStore, providers, activeLang)
+         knownElsewhereVerdictToken = token
+         knownElsewhereVerdict = known
+         return known
+@@ -10269,6 +10574,23 @@ class AdaptKeyService : InputMethodService() {
+         // enough that the bar/preview still fills at any natural pause. A starting value, easy to retune.
+         private const val EXPENSIVE_SUGGESTION_DELAY_MS = 200L
+         
++        // How long a commit waits for its background plan once that plan is running (a plan still queued
++        // is never waited for, see LatestTaskSlot.take). A running plan does the same work the synchronous
++        // chain would, and has already done part of it, so finishing it is always the cheaper option; this
++        // bound only guards against a plan that hangs, and is not expected to be reached.
++        private const val COMMIT_PLAN_MAX_WAIT_MS = 1_000L
++        
++        // A plan older than this is redone/ignored: the learned-word boosts read the wall clock.
++        private const val COMMIT_PLAN_MAX_AGE_MS = 60_000L
++        
++        // Chips that act on the composing text, ignored while the bar is behind it (see onSuggestionClicked).
++        private val STALE_BAR_WORD_KINDS = setOf(
++            SuggestionController.Kind.NORMAL,
++            SuggestionController.Kind.VERBATIM,
++            SuggestionController.Kind.COMPOUND,
++            SuggestionController.Kind.AMBIGUOUS_CASE
++        )
++        
+         // D-401-followup: the text-window size lineBoundsFor()/adjacentLineStart() request
+         // via getTextBeforeCursor()/getTextAfterCursor() to find line-boundary newlines - generous enough
+         // for any realistic single line/paragraph on a mobile field without requesting the whole document.

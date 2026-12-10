@@ -1,0 +1,302 @@
+diff --git a/app/src/main/kotlin/de/froehlichmedia/adaptkey/CommitPlanner.kt b/app/src/main/kotlin/de/froehlichmedia/adaptkey/CommitPlanner.kt
+new file mode 100644
+index 00000000..42a56eda
+--- /dev/null
++++ b/app/src/main/kotlin/de/froehlichmedia/adaptkey/CommitPlanner.kt
+@@ -0,0 +1,296 @@
++// SPDX-License-Identifier: GPL-3.0-or-later
++// Copyright (C) 2026 Froehlich Media
++
++package de.froehlichmedia.adaptkey
++
++import de.froehlichmedia.adaptkey.dictionary.AutoSplitMode
++import de.froehlichmedia.adaptkey.dictionary.CorrectionConfidence
++import de.froehlichmedia.adaptkey.dictionary.DictionaryStore
++import de.froehlichmedia.adaptkey.dictionary.SplitResult
++import de.froehlichmedia.adaptkey.dictionary.TokenRepair
++import de.froehlichmedia.adaptkey.language.Language
++import de.froehlichmedia.adaptkey.suggestion.Correction
++import de.froehlichmedia.adaptkey.suggestion.SuggestionProvider
++
++/**
++ * An immutable view of the dictionary pipeline for one composing token, taken on the main thread so
++ * background work never reads the service fields `selectActiveDictionary` reassigns on every key.
++ *
++ * @property tokenLanguage the language the token was routed to (A-03)
++ * @property activeLanguage the user's active language when the snapshot was taken
++ * @property contextSuppressesAutocorrect A-03's foreign-context verdict for the token
++ * @property provider the token language's provider
++ * @property store the token language's store
++ * @property tokenRepair the token language's TokenRepair
++ * @property providers every installed language's provider
++ * @property stores every installed language's store
++ * @property previousWord the word before the token
++ * @property previousPreviousWord the word before that
++ * @property autocorrectEnabled the autocorrect toggle
++ * @property autoSplitMode the A-05 split mode
++ * @property autoCapitalisation the C-28 capitalisation toggle
++ * @property spaceAmbiguousIndices the token's T-05 space-ambiguous tap positions
++ */
++internal class PipelineSnapshot(
++    val tokenLanguage: Language,
++    val activeLanguage: Language,
++    val contextSuppressesAutocorrect: Boolean,
++    val provider: SuggestionProvider,
++    val store: DictionaryStore,
++    val tokenRepair: TokenRepair,
++    val providers: Map<Language, SuggestionProvider>,
++    val stores: Map<Language, DictionaryStore>,
++    val previousWord: String?,
++    val previousPreviousWord: String?,
++    val autocorrectEnabled: Boolean,
++    val autoSplitMode: AutoSplitMode,
++    val autoCapitalisation: Boolean,
++    val spaceAmbiguousIndices: Set<Int>
++) {
++
++    /**
++     * @param typed the token the plan is for
++     * @param revertConfirmed whether the commit is an A-07 revert retry
++     * @return the key a commit plan for [typed] under this snapshot is stored and looked up by
++     */
++    fun planKey(typed: String, revertConfirmed: Boolean): CommitPlanKey {
++        return CommitPlanKey(
++            typed, previousWord, previousPreviousWord, tokenLanguage, activeLanguage, contextSuppressesAutocorrect,
++            autocorrectEnabled, autoSplitMode, autoCapitalisation, revertConfirmed, spaceAmbiguousIndices,
++            PipelineIdentity(provider, store, tokenRepair, providers, stores)
++        )
++    }
++
++    /** @return the summed write generation of every store, or null when one does not track writes */
++    fun storeGeneration(): Long? = CommitPlanner.storeGeneration(stores.values)
++}
++
++/**
++ * Everything a commit's correction decision depends on besides the dictionary contents (which
++ * [CommitPlan.generation] covers). Equal keys mean the synchronous chain would decide the same.
++ * The touch-model-dependent raw-coordinate correction is not part of the plan (see [CommitPlan]).
++ */
++internal data class CommitPlanKey(
++    val typed: String,
++    val previousWord: String?,
++    val previousPreviousWord: String?,
++    val tokenLanguage: Language,
++    val activeLanguage: Language,
++    val contextSuppressesAutocorrect: Boolean,
++    val autocorrectEnabled: Boolean,
++    val autoSplitMode: AutoSplitMode,
++    val autoCapitalisation: Boolean,
++    val revertConfirmed: Boolean,
++    val spaceAmbiguousIndices: Set<Int>,
++    val pipeline: PipelineIdentity
++)
++
++/**
++ * Compares the pipeline objects by identity: a rebuilt provider (e.g. a changed aggressiveness level)
++ * or a reinstalled store makes an older key unequal even if it would compare equal structurally.
++ */
++internal class PipelineIdentity(private vararg val parts: Any) {
++
++    override fun equals(other: Any?): Boolean {
++        if (other !is PipelineIdentity || other.parts.size != parts.size) {
++            return false
++        }
++        return parts.indices.all { parts[it] === other.parts[it] }
++    }
++
++    override fun hashCode(): Int = parts.fold(17) { hash, part -> hash * 31 + System.identityHashCode(part) }
++}
++
++/**
++ * The commit decision for one token, computed off the main thread while typing.
++ *
++ * Covers the dictionary-only steps of `finalizeAndCommit`: the cross-language veto, diacritic
++ * restoration, the edit-distance correction, the A-05 split (only when nothing else corrected), and the
++ * capitalisation inputs for the word the chain is expected to commit. The raw-coordinate fallback stays
++ * on the main thread: it reads the touch model, which every tap (including the commit's own) mutates.
++ * When it finds a correction at commit, the split is dropped and the capitalisation inputs are
++ * recomputed for its word.
++ *
++ * @property generation the summed store write generation the plan was computed against
++ * @property split the confidence-cleared split, computed only when [splitComputed]
++ * @property expectedCorrected the word the chain commits unless the raw-coordinate fallback fires
++ * @property tier1KnewExpected whether the provider knew [expectedCorrected] before this commit
++ * @property competitorForExpected the -º6 rule-3 lowercase competitor for [expectedCorrected]
++ * @property competitorComputed whether [competitorForExpected] was computed (C-28 on, not a revert)
++ * @property computedAt the planner clock when the plan started; the learned-word boosts read the wall
++ *        clock (recency steps), so a caller should not use a plan computed long before the commit
++ */
++internal class CommitPlan(
++    val key: CommitPlanKey,
++    val generation: Long,
++    val knownElsewhere: Boolean,
++    val diacriticWord: String?,
++    val bestCorrection: Correction?,
++    val splitComputed: Boolean,
++    val split: SplitResult?,
++    val expectedCorrected: String,
++    val tier1KnewExpected: Boolean,
++    val competitorComputed: Boolean,
++    val competitorForExpected: String?,
++    val bestCorrectionMs: Long,
++    val totalMs: Long,
++    val computedAt: Long
++)
++
++/**
++ * The individual steps of the commit correction chain, shared by the synchronous path in
++ * `finalizeAndCommit` and the background [plan], so both decide identically.
++ */
++internal object CommitPlanner {
++
++    /**
++     * D-106 stage 2 / D-587: whether [token] is an established word of a language other than
++     * [activeLanguage]. A token blacklisted in the token language's own store waives the shield.
++     */
++    fun knownElsewhere(
++        token: String,
++        tokenStore: DictionaryStore,
++        providers: Map<Language, SuggestionProvider>,
++        activeLanguage: Language
++    ): Boolean {
++        if (tokenStore.isBlacklisted(token)) {
++            return false
++        }
++        return providers.any { (language, otherProvider) ->
++            language != activeLanguage && otherProvider.isKnownWord(token) &&
++                otherProvider.frequencyOf(token) >= CorrectionConfidence.VETO_FOREIGN_FREQUENCY
++        }
++    }
++
++    /** The combined autocorrect suppression `finalizeAndCommit` gates every silent rewrite on. */
++    fun suppressAutocorrect(
++        contextSuppresses: Boolean,
++        knownElsewhere: Boolean,
++        autocorrectEnabled: Boolean,
++        revertConfirmed: Boolean
++    ): Boolean = contextSuppresses || knownElsewhere || !autocorrectEnabled || revertConfirmed
++
++    /** D-154/D-155: the German diacritic restoration, independent of the suppression flag. */
++    fun diacriticWord(
++        typed: String,
++        previousWord: String?,
++        activeLanguage: Language,
++        autocorrectEnabled: Boolean,
++        revertConfirmed: Boolean,
++        providers: Map<Language, SuggestionProvider>
++    ): String? {
++        return if (!revertConfirmed && activeLanguage == Language.GERMAN && autocorrectEnabled) {
++            providers.getValue(Language.GERMAN).diacriticRestoration(typed, previousWord)
++        } else {
++            null
++        }
++    }
++
++    /** D-207: the edit-distance correction, skipped when a diacritic word won or autocorrect is held back. */
++    fun bestCorrection(
++        typed: String,
++        previousWord: String?,
++        provider: SuggestionProvider,
++        diacriticWord: String?,
++        suppress: Boolean,
++        isCancelled: () -> Boolean = { false }
++    ): Correction? {
++        return if (diacriticWord != null || suppress) null else provider.bestCorrectionFor(typed, previousWord, isCancelled)
++    }
++
++    /** D-404/D-473/D-352: a split is only tried once every safer correction found nothing. */
++    fun splitAllowed(
++        diacriticWord: String?,
++        autocorrected: String?,
++        rawCorrected: String?,
++        suppress: Boolean,
++        autoSplitMode: AutoSplitMode
++    ): Boolean {
++        return diacriticWord == null && autocorrected == null && rawCorrected == null && !suppress &&
++            autoSplitMode == AutoSplitMode.AUTOMATIC
++    }
++
++    /** D-473/D-504: the split, applied only above its own confidence bar. */
++    fun split(
++        typed: String,
++        spaceAmbiguousIndices: Set<Int>,
++        previousWord: String?,
++        tokenRepair: TokenRepair,
++        isCancelled: () -> Boolean = { false }
++    ): SplitResult? {
++        return tokenRepair.trySplit(typed, spaceAmbiguousIndices, previousWord, isCancelled)
++            ?.takeIf { it.confidence >= CorrectionConfidence.SPLIT_AUTO_APPLY_CONFIDENCE }
++    }
++
++    /** @return the summed write generation of [stores], or null when one does not track writes */
++    fun storeGeneration(stores: Collection<DictionaryStore>): Long? {
++        var sum = 0L
++        for (store in stores) {
++            val generation = store.writeGeneration()
++            if (generation == DictionaryStore.UNTRACKED_GENERATION) {
++                return null
++            }
++            sum += generation
++        }
++        return sum
++    }
++
++    /**
++     * Computes the whole plan for [typed] under [snapshot]. Blocking; meant for a background thread.
++     *
++     * @param clock a millisecond clock for the timings
++     * @param isCancelled polled between steps; true abandons the plan
++     * @return the plan, or null when cancelled or when a store does not track writes
++     */
++    fun plan(
++        snapshot: PipelineSnapshot,
++        typed: String,
++        clock: () -> Long,
++        isCancelled: () -> Boolean = { false }
++    ): CommitPlan? {
++        val generation = snapshot.storeGeneration() ?: return null
++        val startedAt = clock()
++        val previous = snapshot.previousWord
++        val knownElsewhere = knownElsewhere(typed, snapshot.store, snapshot.providers, snapshot.activeLanguage)
++        val suppress = suppressAutocorrect(
++            snapshot.contextSuppressesAutocorrect, knownElsewhere, snapshot.autocorrectEnabled, revertConfirmed = false
++        )
++        if (isCancelled()) {
++            return null
++        }
++        val diacriticWord = diacriticWord(
++            typed, previous, snapshot.activeLanguage, snapshot.autocorrectEnabled, revertConfirmed = false,
++            providers = snapshot.providers
++        )
++        if (isCancelled()) {
++            return null
++        }
++        val bestStartedAt = clock()
++        val bestCorrection = bestCorrection(typed, previous, snapshot.provider, diacriticWord, suppress, isCancelled)
++        val bestCorrectionMs = clock() - bestStartedAt
++        if (isCancelled()) {
++            return null
++        }
++        val splitComputed = splitAllowed(diacriticWord, bestCorrection?.word, null, suppress, snapshot.autoSplitMode)
++        val split = if (splitComputed) {
++            split(typed, snapshot.spaceAmbiguousIndices, previous, snapshot.tokenRepair, isCancelled)
++        } else {
++            null
++        }
++        if (isCancelled()) {
++            return null
++        }
++        val expected = diacriticWord ?: bestCorrection?.word ?: typed
++        val tier1Knew = snapshot.provider.isKnownWord(expected)
++        val competitorComputed = snapshot.autoCapitalisation
++        val competitor = if (competitorComputed) snapshot.provider.competingLowercaseWord(expected) else null
++        if (isCancelled()) {
++            return null
++        }
++        return CommitPlan(
++            snapshot.planKey(typed, revertConfirmed = false), generation, knownElsewhere, diacriticWord, bestCorrection,
++            splitComputed, split, expected, tier1Knew, competitorComputed, competitor,
++            bestCorrectionMs, clock() - startedAt, startedAt
++        )
++    }
++}

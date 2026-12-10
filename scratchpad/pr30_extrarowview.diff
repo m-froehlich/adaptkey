@@ -1,0 +1,37 @@
+diff --git a/app/src/main/kotlin/de/froehlichmedia/adaptkey/keyboard/ExtraRowView.kt b/app/src/main/kotlin/de/froehlichmedia/adaptkey/keyboard/ExtraRowView.kt
+index 6ef60cf9..5e285879 100644
+--- a/app/src/main/kotlin/de/froehlichmedia/adaptkey/keyboard/ExtraRowView.kt
++++ b/app/src/main/kotlin/de/froehlichmedia/adaptkey/keyboard/ExtraRowView.kt
+@@ -470,6 +470,11 @@ class ExtraRowView @JvmOverloads constructor(
+      * the row was showing).
+      */
+     fun closeImmediately() {
++        // Already fully closed: nothing to reset (avoids a requestLayout on every keyboard show).
++        if (!isOpen && heightAnimator == null && visibility == View.GONE && (layoutParams?.height ?: 0) == 0) {
++            swipeDownIntercepting = false
++            return
++        }
+         heightAnimator?.cancel()
+         heightAnimator = null
+         isOpen = false
+@@ -479,6 +484,20 @@ class ExtraRowView @JvmOverloads constructor(
+         requestLayout()
+     }
+     
++    /**
++     * How much taller (positive) or shorter (negative) the row's reserved height will be once a running
++     * open/close animation ends - 0 when idle. Lets the service report the final keyboard top to the host
++     * app once instead of on every animation frame.
++     */
++    val pendingHeightDeltaPx: Int
++        get() {
++            if (heightAnimator == null) {
++                return 0
++            }
++            val target = if (isOpen) dp(ROW_HEIGHT_DP) else 0
++            return target - (layoutParams?.height ?: 0)
++        }
++    
+     /**
+      * D-132: animates [layoutParams]' `height` itself from [from] to [to] px, so the row's reserved space
+      * in its parent [android.widget.LinearLayout] grows/shrinks smoothly (the standard `ValueAnimator.ofInt`

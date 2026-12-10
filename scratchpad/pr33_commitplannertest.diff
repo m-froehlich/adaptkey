@@ -1,0 +1,193 @@
+diff --git a/app/src/test/kotlin/de/froehlichmedia/adaptkey/CommitPlannerTest.kt b/app/src/test/kotlin/de/froehlichmedia/adaptkey/CommitPlannerTest.kt
+new file mode 100644
+index 00000000..c495071b
+--- /dev/null
++++ b/app/src/test/kotlin/de/froehlichmedia/adaptkey/CommitPlannerTest.kt
+@@ -0,0 +1,187 @@
++// SPDX-License-Identifier: GPL-3.0-or-later
++// Copyright (C) 2026 Froehlich Media
++
++package de.froehlichmedia.adaptkey
++
++import de.froehlichmedia.adaptkey.dictionary.AutoSplitMode
++import de.froehlichmedia.adaptkey.dictionary.BlacklistCategory
++import de.froehlichmedia.adaptkey.dictionary.DictionaryStore
++import de.froehlichmedia.adaptkey.dictionary.DictionarySuggestionProvider
++import de.froehlichmedia.adaptkey.dictionary.InMemoryDictionaryStore
++import de.froehlichmedia.adaptkey.dictionary.TokenRepair
++import de.froehlichmedia.adaptkey.dictionary.WordEntry
++import de.froehlichmedia.adaptkey.language.Language
++import de.froehlichmedia.adaptkey.suggestion.Umlaut
++import org.junit.jupiter.api.Assertions.assertEquals
++import org.junit.jupiter.api.Assertions.assertFalse
++import org.junit.jupiter.api.Assertions.assertNotEquals
++import org.junit.jupiter.api.Assertions.assertNotNull
++import org.junit.jupiter.api.Assertions.assertNull
++import org.junit.jupiter.api.Assertions.assertTrue
++import org.junit.jupiter.api.Test
++
++/**
++ * The background commit plan must decide exactly what the synchronous chain in `finalizeAndCommit`
++ * decides for the same inputs, and its key must tell apart every input that can change that decision.
++ */
++class CommitPlannerTest {
++    
++    private val german = InMemoryDictionaryStore()
++    private val english = InMemoryDictionaryStore()
++    private val germanProvider = DictionarySuggestionProvider(german, diacriticFolding = Umlaut)
++    private val englishProvider = DictionarySuggestionProvider(english)
++    private val providers = mapOf(Language.GERMAN to germanProvider, Language.ENGLISH to englishProvider)
++    private val stores = mapOf<Language, DictionaryStore>(Language.GERMAN to german, Language.ENGLISH to english)
++    private val repair = TokenRepair(german, diacriticFolding = Umlaut)
++    private var now = 0L
++    private val clock = { now }
++    
++    private fun snapshot(
++        previousWord: String? = null,
++        autocorrectEnabled: Boolean = true,
++        autoSplitMode: AutoSplitMode = AutoSplitMode.AUTOMATIC,
++        ambiguous: Set<Int> = emptySet(),
++        contextSuppresses: Boolean = false,
++        provider: DictionarySuggestionProvider = germanProvider,
++        stores: Map<Language, DictionaryStore> = this.stores
++    ) = PipelineSnapshot(
++        Language.GERMAN, Language.GERMAN, contextSuppresses, provider, german, repair, providers, stores,
++        previousWord, null, autocorrectEnabled, autoSplitMode, autoCapitalisation = true, spaceAmbiguousIndices = ambiguous
++    )
++    
++    /** The synchronous chain's steps, in finalizeAndCommit's order, without the raw-coordinate fallback. */
++    private fun synchronousChain(snapshot: PipelineSnapshot, typed: String): List<Any?> {
++        val known = CommitPlanner.knownElsewhere(typed, snapshot.store, snapshot.providers, snapshot.activeLanguage)
++        val suppress = CommitPlanner.suppressAutocorrect(
++            snapshot.contextSuppressesAutocorrect, known, snapshot.autocorrectEnabled, revertConfirmed = false
++        )
++        val diacritic = CommitPlanner.diacriticWord(
++            typed, snapshot.previousWord, snapshot.activeLanguage, snapshot.autocorrectEnabled, false, snapshot.providers
++        )
++        val best = CommitPlanner.bestCorrection(typed, snapshot.previousWord, snapshot.provider, diacritic, suppress)
++        val split = if (CommitPlanner.splitAllowed(diacritic, best?.word, null, suppress, snapshot.autoSplitMode)) {
++            CommitPlanner.split(typed, snapshot.spaceAmbiguousIndices, snapshot.previousWord, snapshot.tokenRepair)
++        } else {
++            null
++        }
++        val corrected = diacritic ?: best?.word ?: typed
++        return listOf(
++            known, diacritic, best, split, corrected, snapshot.provider.isKnownWord(corrected),
++            snapshot.provider.competingLowercaseWord(corrected)
++        )
++    }
++    
++    private fun planFields(plan: CommitPlan): List<Any?> = listOf(
++        plan.knownElsewhere, plan.diacriticWord, plan.bestCorrection, plan.split, plan.expectedCorrected,
++        plan.tier1KnewExpected, plan.competitorForExpected
++    )
++    
++    @Test
++    fun `an edit-distance correction is planned exactly as the synchronous chain decides`() {
++        german.putWord(WordEntry("das", 1000L))
++        german.putWord(WordEntry("dass", 50L))
++        val snapshot = snapshot()
++        val plan = CommitPlanner.plan(snapshot, "dasy", clock)
++        assertNotNull(plan)
++        assertEquals("dass", plan!!.bestCorrection?.word)
++        assertFalse(plan.splitComputed)
++        assertEquals(synchronousChain(snapshot, "dasy"), planFields(plan))
++    }
++    
++    @Test
++    fun `a diacritic restoration wins and skips the correction search`() {
++        german.putWord(WordEntry("f++r", 158_762L))
++        val snapshot = snapshot()
++        val plan = CommitPlanner.plan(snapshot, "fur", clock)!!
++        assertEquals("f++r", plan.diacriticWord)
++        assertNull(plan.bestCorrection)
++        assertEquals("f++r", plan.expectedCorrected)
++        assertEquals(synchronousChain(snapshot, "fur"), planFields(plan))
++    }
++    
++    @Test
++    fun `an established word of another language vetoes the correction`() {
++        german.putWord(WordEntry("wird", 5000L))
++        english.putWord(WordEntry("word", 5000L))
++        val snapshot = snapshot()
++        val plan = CommitPlanner.plan(snapshot, "word", clock)!!
++        assertTrue(plan.knownElsewhere)
++        assertNull(plan.bestCorrection)
++        assertFalse(plan.splitComputed)
++        assertEquals(synchronousChain(snapshot, "word"), planFields(plan))
++        // Blacklisted in the token language's own store: the shield is waived (D-164).
++        german.blacklist("word", BlacklistCategory.BUNDLED)
++        assertFalse(CommitPlanner.plan(snapshot, "word", clock)!!.knownElsewhere)
++    }
++    
++    @Test
++    fun `the split is computed only when nothing safer corrected and the mode is automatic`() {
++        listOf("und", "das").forEach { german.putWord(WordEntry(it, 100_000L)) }
++        val ambiguous = setOf(3)
++        val automatic = snapshot(ambiguous = ambiguous)
++        val plan = CommitPlanner.plan(automatic, "undxdas", clock)!!
++        assertTrue(plan.splitComputed)
++        assertEquals(synchronousChain(automatic, "undxdas"), planFields(plan))
++        assertFalse(CommitPlanner.plan(snapshot(ambiguous = ambiguous, autoSplitMode = AutoSplitMode.CHIP_ONLY), "undxdas", clock)!!.splitComputed)
++        assertFalse(CommitPlanner.plan(snapshot(ambiguous = ambiguous, autocorrectEnabled = false), "undxdas", clock)!!.splitComputed)
++        assertFalse(CommitPlanner.plan(snapshot(ambiguous = ambiguous, contextSuppresses = true), "undxdas", clock)!!.splitComputed)
++    }
++    
++    @Test
++    fun `a raw-coordinate correction would block the split`() {
++        assertFalse(CommitPlanner.splitAllowed(null, null, "Haus", false, AutoSplitMode.AUTOMATIC))
++        assertTrue(CommitPlanner.splitAllowed(null, null, null, false, AutoSplitMode.AUTOMATIC))
++    }
++    
++    @Test
++    fun `the plan records the store generation it read and reports the background time`() {
++        german.putWord(WordEntry("das", 1000L))
++        val snapshot = snapshot()
++        var ticks = 0L
++        val plan = CommitPlanner.plan(snapshot, "dasy", { ticks++ * 5 })!!
++        assertEquals(snapshot.storeGeneration(), plan.generation)
++        assertTrue(plan.totalMs > 0)
++        german.learn("dasy", null)
++        assertNotEquals(snapshot.storeGeneration(), plan.generation)
++    }
++    
++    @Test
++    fun `a store that does not track writes never gets a plan`() {
++        val untracked = object : DictionaryStore by InMemoryDictionaryStore() {
++            override fun writeGeneration(): Long = DictionaryStore.UNTRACKED_GENERATION
++        }
++        val snapshot = snapshot(stores = stores + (Language.ENGLISH to untracked))
++        assertNull(snapshot.storeGeneration())
++        assertNull(CommitPlanner.plan(snapshot, "dasy", clock))
++    }
++    
++    @Test
++    fun `a cancelled plan is abandoned`() {
++        german.putWord(WordEntry("das", 1000L))
++        assertNull(CommitPlanner.plan(snapshot(), "dasy", clock) { true })
++    }
++    
++    @Test
++    fun `equal inputs give equal keys`() {
++        assertEquals(snapshot(previousWord = "ich").planKey("hab", false), snapshot(previousWord = "ich").planKey("hab", false))
++        assertEquals(
++            snapshot(previousWord = "ich").planKey("hab", false).hashCode(),
++            snapshot(previousWord = "ich").planKey("hab", false).hashCode()
++        )
++    }
++    
++    @Test
++    fun `every decision input separates the keys`() {
++        val base = snapshot(previousWord = "ich").planKey("hab", false)
++        assertNotEquals(base, snapshot(previousWord = "ich").planKey("habe", false))
++        assertNotEquals(base, snapshot(previousWord = "du").planKey("hab", false))
++        assertNotEquals(base, snapshot(previousWord = "ich").planKey("hab", revertConfirmed = true))
++        assertNotEquals(base, snapshot(previousWord = "ich", autocorrectEnabled = false).planKey("hab", false))
++        assertNotEquals(base, snapshot(previousWord = "ich", autoSplitMode = AutoSplitMode.OFF).planKey("hab", false))
++        assertNotEquals(base, snapshot(previousWord = "ich", ambiguous = setOf(1)).planKey("hab", false))
++        assertNotEquals(base, snapshot(previousWord = "ich", contextSuppresses = true).planKey("hab", false))
++        // A rebuilt provider (e.g. another aggressiveness level) is a different pipeline even if equal in content.
++        val rebuilt = DictionarySuggestionProvider(german, diacriticFolding = Umlaut)
++        assertNotEquals(base, snapshot(previousWord = "ich", provider = rebuilt).planKey("hab", false))
++    }
++}

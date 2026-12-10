@@ -1,0 +1,50 @@
+diff --git a/app/src/main/kotlin/de/froehlichmedia/adaptkey/dictionary/DictionarySuggestionProvider.kt b/app/src/main/kotlin/de/froehlichmedia/adaptkey/dictionary/DictionarySuggestionProvider.kt
+index aeb7ef6c..83f49e06 100644
+--- a/app/src/main/kotlin/de/froehlichmedia/adaptkey/dictionary/DictionarySuggestionProvider.kt
++++ b/app/src/main/kotlin/de/froehlichmedia/adaptkey/dictionary/DictionarySuggestionProvider.kt
+@@ -940,8 +940,8 @@ class DictionarySuggestionProvider(
+      * independent `store.correctionCandidates()` searches [de.froehlichmedia.adaptkey.AdaptKeyService]'s
+      * `finalizeAndCommit()` previously ran on every commit for this reason alone.
+      */
+-    override fun bestCorrectionFor(input: String, previousWord: String?): Correction? {
+-        val best = bestCorrection(input, previousWord, MAX_CORRECTION_COST) ?: return null
++    override fun bestCorrectionFor(input: String, previousWord: String?, isCancelled: () -> Boolean): Correction? {
++        val best = bestCorrection(input, previousWord, MAX_CORRECTION_COST, isCancelled) ?: return null
+         return Correction(best.candidate, best.cost <= ADJACENT_SUB_COST)
+     }
+     
+@@ -986,9 +986,15 @@ class DictionarySuggestionProvider(
+      * @param input the current composing token
+      * @param previousWord the most recently committed word for n-gram context, or null at a fresh start
+      * @param maxCost the inclusive edit-cost ceiling a candidate must stay within
++     * @param isCancelled polled per candidate; once true the scan stops and null is returned
+      * @return the best-ranked candidate within [maxCost] and its own cost, or null when none qualifies
+      */
+-    private fun bestCorrection(input: String, previousWord: String?, maxCost: Int): CandidateCost? {
++    private fun bestCorrection(
++        input: String,
++        previousWord: String?,
++        maxCost: Int,
++        isCancelled: () -> Boolean = { false }
++    ): CandidateCost? {
+         val token = input.lowercase()
+         if (token.length < MIN_AUTOCORRECT_LENGTH) {
+             return null
+@@ -1012,6 +1018,7 @@ class DictionarySuggestionProvider(
+         val scanCost = if (tokenIsKnown) minOf(maxCost, ADJACENT_SUB_COST) else maxCost
+         val best = store.correctionCandidates(token, candidateFirstChars(token))
+             .asSequence()
++            .takeWhile { !isCancelled() }
+             .filter { it.lowercase() != token }
+             .mapNotNull { candidate ->
+                 val cost = correctionCost(folded, candidate.lowercase(), scanCost)
+@@ -1037,6 +1044,9 @@ class DictionarySuggestionProvider(
+             }
+             .minWithOrNull(compareBy({ it.cost }, { it.literalCost }, { -it.score }))
+             ?: return null
++        if (isCancelled()) {
++            return null
++        }
+         // A-01: a valid word is never overwritten - except (-º44/D-113) when the candidate is both a
+         // single adjacent-key-level edit away (cost <= ADJACENT_SUB_COST, not the full two-edit
+         // autocorrect budget) AND dramatically more frequent (shouldOverrideKnownWord()). D-113:
