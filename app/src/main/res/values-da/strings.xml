@@ -102,8 +102,6 @@
     <string name="cat_layout">Layout</string>
     <string name="cat_dictionary">Ordbog</string>
     <string name="cat_capitalisation">Korrektion og forslag</string>
-    <string name="c01_space_title">Mellemrumstastens bredde</string>
-    <string name="c01_space_summary">Smallere reducerer utilsigtede mellemrum i stedet for kommaer (L-02).</string>
     <string name="c01_comma_title">Kommaets bredde</string>
     <string name="c01_period_title">Punktummets bredde</string>
     <string name="c01_backspace_title">Ekstra bredde til Tilbage</string>

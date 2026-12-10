@@ -102,8 +102,6 @@
     <string name="cat_layout">Tata letak</string>
     <string name="cat_dictionary">Kamus</string>
     <string name="cat_capitalisation">Koreksi &amp; Saran</string>
-    <string name="c01_space_title">Lebar bilah spasi</string>
-    <string name="c01_space_summary">Lebih sempit mengurangi spasi tidak sengaja sebagai ganti koma (L-02).</string>
     <string name="c01_comma_title">Lebar koma</string>
     <string name="c01_period_title">Lebar titik</string>
     <string name="c01_backspace_title">Lebar ekstra Backspace</string>

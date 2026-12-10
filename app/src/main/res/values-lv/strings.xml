@@ -102,8 +102,6 @@
     <string name="cat_layout">Izkārtojums</string>
     <string name="cat_dictionary">Vārdnīca</string>
     <string name="cat_capitalisation">Labošana un ieteikumi</string>
-    <string name="c01_space_title">Atstarpes taustiņa platums</string>
-    <string name="c01_space_summary">Šaurāks samazina nejaušas atstarpes komata vietā (L-02).</string>
     <string name="c01_comma_title">Komata platums</string>
     <string name="c01_period_title">Punkta platums</string>
     <string name="c01_backspace_title">Atpakaļdzēses papildu platums</string>

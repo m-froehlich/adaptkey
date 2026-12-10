@@ -102,8 +102,6 @@
     <string name="cat_layout">Disposizione</string>
     <string name="cat_dictionary">Dizionario</string>
     <string name="cat_capitalisation">Correzione e suggerimenti</string>
-    <string name="c01_space_title">Larghezza della barra spaziatrice</string>
-    <string name="c01_space_summary">Più stretta riduce gli spazi accidentali al posto delle virgole (L-02).</string>
     <string name="c01_comma_title">Larghezza della virgola</string>
     <string name="c01_period_title">Larghezza del punto</string>
     <string name="c01_backspace_title">Larghezza extra di Backspace</string>

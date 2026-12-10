@@ -102,8 +102,6 @@
     <string name="cat_layout">Распоред</string>
     <string name="cat_dictionary">Речник</string>
     <string name="cat_capitalisation">Исправка и предлози</string>
-    <string name="c01_space_title">Ширина размакнице</string>
-    <string name="c01_space_summary">Ужа смањује случајне размаке уместо зареза (L-02).</string>
     <string name="c01_comma_title">Ширина зареза</string>
     <string name="c01_period_title">Ширина тачке</string>
     <string name="c01_backspace_title">Додатна ширина тастера Backspace</string>

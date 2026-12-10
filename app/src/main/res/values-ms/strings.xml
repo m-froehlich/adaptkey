@@ -102,8 +102,6 @@
     <string name="cat_layout">Susun atur</string>
     <string name="cat_dictionary">Kamus</string>
     <string name="cat_capitalisation">Pembetulan &amp; Cadangan</string>
-    <string name="c01_space_title">Lebar bar ruang</string>
-    <string name="c01_space_summary">Lebih sempit mengurangkan ruang tidak sengaja menggantikan koma (L-02).</string>
     <string name="c01_comma_title">Lebar koma</string>
     <string name="c01_period_title">Lebar noktah</string>
     <string name="c01_backspace_title">Lebar tambahan Backspace</string>

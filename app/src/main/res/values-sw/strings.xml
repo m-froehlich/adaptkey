@@ -102,8 +102,6 @@
     <string name="cat_layout">Mpangilio</string>
     <string name="cat_dictionary">Kamusi</string>
     <string name="cat_capitalisation">Usahihishaji na Mapendekezo</string>
-    <string name="c01_space_title">Upana wa upau wa nafasi</string>
-    <string name="c01_space_summary">Mwembamba hupunguza nafasi zisizokusudiwa badala ya koma (L-02).</string>
     <string name="c01_comma_title">Upana wa koma</string>
     <string name="c01_period_title">Upana wa nukta</string>
     <string name="c01_backspace_title">Upana wa ziada wa Backspace</string>

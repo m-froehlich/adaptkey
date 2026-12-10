@@ -102,8 +102,6 @@
     <string name="cat_layout">Düzen</string>
     <string name="cat_dictionary">Sözlük</string>
     <string name="cat_capitalisation">Düzeltme ve öneriler</string>
-    <string name="c01_space_title">Boşluk çubuğu genişliği</string>
-    <string name="c01_space_summary">Daha dar olması, virgül yerine kazara boşlukları azaltır (L-02).</string>
     <string name="c01_comma_title">Virgül genişliği</string>
     <string name="c01_period_title">Nokta genişliği</string>
     <string name="c01_backspace_title">Ek Geri Sil genişliği</string>

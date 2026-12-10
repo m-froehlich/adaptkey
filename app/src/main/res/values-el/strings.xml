@@ -112,8 +112,6 @@
     <string name="cat_dictionary">Λεξικό</string>
     <string name="cat_capitalisation">Διόρθωση &amp; Προτάσεις</string>
 
-    <string name="c01_space_title">Πλάτος πλήκτρου διαστήματος</string>
-    <string name="c01_space_summary">Στενότερο μειώνει τα κατά λάθος διαστήματα αντί για κόμμα (L-02).</string>
     <string name="c01_comma_title">Πλάτος κόμματος</string>
     <string name="c01_period_title">Πλάτος τελείας</string>
     <string name="c01_backspace_title">Πρόσθετο πλάτος backspace</string>

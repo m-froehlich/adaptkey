@@ -102,8 +102,6 @@
     <string name="cat_layout">Disposition</string>
     <string name="cat_dictionary">Dictionnaire</string>
     <string name="cat_capitalisation">Correction et suggestions</string>
-    <string name="c01_space_title">Largeur de la barre d\'espace</string>
-    <string name="c01_space_summary">Plus étroite, elle réduit les espaces accidentels à la place des virgules (L-02).</string>
     <string name="c01_comma_title">Largeur de la virgule</string>
     <string name="c01_period_title">Largeur du point</string>
     <string name="c01_backspace_title">Largeur supplémentaire de Retour arrière</string>

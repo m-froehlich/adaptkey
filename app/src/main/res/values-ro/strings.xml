@@ -102,8 +102,6 @@
     <string name="cat_layout">Aspect</string>
     <string name="cat_dictionary">Dicționar</string>
     <string name="cat_capitalisation">Corectare și sugestii</string>
-    <string name="c01_space_title">Lățimea barei de spațiu</string>
-    <string name="c01_space_summary">Mai îngustă reduce spațiile accidentale în loc de virgule (L-02).</string>
     <string name="c01_comma_title">Lățimea virgulei</string>
     <string name="c01_period_title">Lățimea punctului</string>
     <string name="c01_backspace_title">Lățime suplimentară pentru Backspace</string>

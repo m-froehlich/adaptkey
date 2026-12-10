@@ -41,7 +41,7 @@ class SettingsHierarchyRoboTest {
         "d508_space_swipe_scale", "d508_field_swipe_scale", "c09_number_row", "d515_apostrophe_key_mode",
         "d507_combined_key_mode", "d555_bottom_row_emoji_key", "d636_alt_hints_visible",
         "d55_space_below_number_row",
-        "d55_space_above_space_row", "c01_space_weight", "c01_comma_weight", "c01_period_weight",
+        "d55_space_above_space_row", "c01_comma_weight", "c01_period_weight",
         "c01_backspace_extra", "c01_shift_extra", "d486_bottom_inset_mode", "d05_key_sound",
         "d06_key_haptics", "caps_lock_haptics_enabled", "d278_backup", "d_diag_enabled", "d_diag_log",
         "d191_contact_names_enabled", "d508_backspace_repeat_speed_percent", "d644_keyboard_skin"
@@ -70,7 +70,7 @@ class SettingsHierarchyRoboTest {
         "c09_number_row" to "true", "d515_apostrophe_key_mode" to "english_only", "d507_combined_key_mode" to "symbol",
         "d555_bottom_row_emoji_key" to "true", "d636_alt_hints_visible" to "true",
         "d55_space_below_number_row" to "7",
-        "d55_space_above_space_row" to "7", "c01_space_weight" to "320", "c01_comma_weight" to "140",
+        "d55_space_above_space_row" to "7", "c01_comma_weight" to "140",
         "c01_period_weight" to "140", "c01_backspace_extra" to "10", "c01_shift_extra" to "0",
         "d486_bottom_inset_mode" to "auto", "d05_key_sound" to "false", "d06_key_haptics" to "false",
         "caps_lock_haptics_enabled" to "true", "d_diag_enabled" to "false",

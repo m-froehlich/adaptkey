@@ -102,8 +102,6 @@
     <string name="cat_layout">Rozloženie</string>
     <string name="cat_dictionary">Slovník</string>
     <string name="cat_capitalisation">Opravy a návrhy</string>
-    <string name="c01_space_title">Šírka medzerníka</string>
-    <string name="c01_space_summary">Užší znižuje náhodné medzery namiesto čiarok (L-02).</string>
     <string name="c01_comma_title">Šírka čiarky</string>
     <string name="c01_period_title">Šírka bodky</string>
     <string name="c01_backspace_title">Extra šírka Backspace</string>

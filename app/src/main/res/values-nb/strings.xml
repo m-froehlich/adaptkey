@@ -102,8 +102,6 @@
     <string name="cat_layout">Utforming</string>
     <string name="cat_dictionary">Ordliste</string>
     <string name="cat_capitalisation">Korrigering og forslag</string>
-    <string name="c01_space_title">Bredden på mellomromstasten</string>
-    <string name="c01_space_summary">Smalere reduserer utilsiktede mellomrom i stedet for komma (L-02).</string>
     <string name="c01_comma_title">Bredden på komma</string>
     <string name="c01_period_title">Bredden på punktum</string>
     <string name="c01_backspace_title">Ekstra bredde for Tilbake</string>

@@ -102,8 +102,6 @@
     <string name="cat_layout">Kiosztás</string>
     <string name="cat_dictionary">Szótár</string>
     <string name="cat_capitalisation">Javítás és javaslatok</string>
-    <string name="c01_space_title">A szóköz szélessége</string>
-    <string name="c01_space_summary">A keskenyebb csökkenti a véletlen szóközöket a vesszők helyett (L-02).</string>
     <string name="c01_comma_title">A vessző szélessége</string>
     <string name="c01_period_title">A pont szélessége</string>
     <string name="c01_backspace_title">A Backspace extra szélessége</string>

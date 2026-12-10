@@ -102,8 +102,6 @@
     <string name="cat_layout">Asettelu</string>
     <string name="cat_dictionary">Sanakirja</string>
     <string name="cat_capitalisation">Korjaus ja ehdotukset</string>
-    <string name="c01_space_title">Välilyöntinäppäimen leveys</string>
-    <string name="c01_space_summary">Kapeampi vähentää vahingossa syntyviä välilyöntejä pilkkujen sijaan (L-02).</string>
     <string name="c01_comma_title">Pilkun leveys</string>
     <string name="c01_period_title">Pisteen leveys</string>
     <string name="c01_backspace_title">Askelpalauttimen lisäleveys</string>

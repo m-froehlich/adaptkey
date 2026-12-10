@@ -102,8 +102,6 @@
     <string name="cat_layout">Išdėstymas</string>
     <string name="cat_dictionary">Žodynas</string>
     <string name="cat_capitalisation">Taisymas ir pasiūlymai</string>
-    <string name="c01_space_title">Tarpo klavišo plotis</string>
-    <string name="c01_space_summary">Siauresnis sumažina atsitiktinius tarpus vietoj kablelių (L-02).</string>
     <string name="c01_comma_title">Kablelio plotis</string>
     <string name="c01_period_title">Taško plotis</string>
     <string name="c01_backspace_title">Papildomas Backspace plotis</string>

@@ -102,8 +102,6 @@
     <string name="cat_layout">Diseño</string>
     <string name="cat_dictionary">Diccionario</string>
     <string name="cat_capitalisation">Corrección y sugerencias</string>
-    <string name="c01_space_title">Ancho de la barra espaciadora</string>
-    <string name="c01_space_summary">Más estrecha reduce los espacios accidentales en lugar de comas (L-02).</string>
     <string name="c01_comma_title">Ancho de la coma</string>
     <string name="c01_period_title">Ancho del punto</string>
     <string name="c01_backspace_title">Ancho extra de Retroceso</string>

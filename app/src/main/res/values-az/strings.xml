@@ -102,8 +102,6 @@
     <string name="cat_layout">Düzülüş</string>
     <string name="cat_dictionary">Lüğət</string>
     <string name="cat_capitalisation">Düzəliş və Təkliflər</string>
-    <string name="c01_space_title">Boşluq düyməsinin eni</string>
-    <string name="c01_space_summary">Daha dar boşluq düyməsi vergül əvəzinə təsadüfi boşluqları azaldır (L-02).</string>
     <string name="c01_comma_title">Vergülün eni</string>
     <string name="c01_period_title">Nöqtənin eni</string>
     <string name="c01_backspace_title">Backspace-in əlavə eni</string>

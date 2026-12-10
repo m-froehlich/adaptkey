@@ -102,8 +102,6 @@
     <string name="cat_layout">Розкладка</string>
     <string name="cat_dictionary">Словник</string>
     <string name="cat_capitalisation">Виправлення та підказки</string>
-    <string name="c01_space_title">Ширина пробілу</string>
-    <string name="c01_space_summary">Вужчий пробіл зменшує випадкові пробіли замість коми (L-02).</string>
     <string name="c01_comma_title">Ширина коми</string>
     <string name="c01_period_title">Ширина крапки</string>
     <string name="c01_backspace_title">Додаткова ширина Backspace</string>

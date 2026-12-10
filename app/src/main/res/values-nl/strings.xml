@@ -102,8 +102,6 @@
     <string name="cat_layout">Indeling</string>
     <string name="cat_dictionary">Woordenboek</string>
     <string name="cat_capitalisation">Correctie en suggesties</string>
-    <string name="c01_space_title">Breedte van de spatiebalk</string>
-    <string name="c01_space_summary">Smaller vermindert per ongeluk ingevoegde spaties in plaats van komma\'s (L-02).</string>
     <string name="c01_comma_title">Breedte van de komma</string>
     <string name="c01_period_title">Breedte van de punt</string>
     <string name="c01_backspace_title">Extra breedte van Backspace</string>

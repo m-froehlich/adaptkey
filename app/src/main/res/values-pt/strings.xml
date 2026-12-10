@@ -102,8 +102,6 @@
     <string name="cat_layout">Layout</string>
     <string name="cat_dictionary">Dicionário</string>
     <string name="cat_capitalisation">Correção e sugestões</string>
-    <string name="c01_space_title">Largura da barra de espaço</string>
-    <string name="c01_space_summary">Mais estreita, reduz espaços acidentais no lugar de vírgulas (L-02).</string>
     <string name="c01_comma_title">Largura da vírgula</string>
     <string name="c01_period_title">Largura do ponto final</string>
     <string name="c01_backspace_title">Largura extra do Backspace</string>

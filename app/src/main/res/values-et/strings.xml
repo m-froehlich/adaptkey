@@ -102,8 +102,6 @@
     <string name="cat_layout">Paigutus</string>
     <string name="cat_dictionary">Sõnastik</string>
     <string name="cat_capitalisation">Parandus ja soovitused</string>
-    <string name="c01_space_title">Tühikuklahvi laius</string>
-    <string name="c01_space_summary">Kitsam vähendab juhuslikke tühikuid koma asemel (L-02).</string>
     <string name="c01_comma_title">Koma laius</string>
     <string name="c01_period_title">Punkti laius</string>
     <string name="c01_backspace_title">Tagasilükkeklahvi lisalaius</string>

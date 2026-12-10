@@ -102,8 +102,6 @@
     <string name="cat_layout">Раскладка</string>
     <string name="cat_dictionary">Словарь</string>
     <string name="cat_capitalisation">Коррекция и подсказки</string>
-    <string name="c01_space_title">Ширина пробела</string>
-    <string name="c01_space_summary">Более узкий пробел уменьшает случайные пробелы вместо запятой (L-02).</string>
     <string name="c01_comma_title">Ширина запятой</string>
     <string name="c01_period_title">Ширина точки</string>
     <string name="c01_backspace_title">Дополнительная ширина Backspace</string>

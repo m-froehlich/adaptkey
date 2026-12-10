@@ -85,16 +85,6 @@
         app:showSeekBarValue="true" />
 
     <SeekBarPreference
-        android:key="c01_space_weight"
-        android:title="@string/c01_space_title"
-        android:summary="@string/c01_space_summary"
-        android:defaultValue="320"
-        android:max="600"
-        app:min="100"
-        app:seekBarIncrement="10"
-        app:showSeekBarValue="true" />
-
-    <SeekBarPreference
         android:key="c01_comma_weight"
         android:title="@string/c01_comma_title"
         android:defaultValue="140"

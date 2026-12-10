@@ -102,8 +102,6 @@
     <string name="cat_layout">Layout</string>
     <string name="cat_dictionary">Ordlista</string>
     <string name="cat_capitalisation">Korrigering och förslag</string>
-    <string name="c01_space_title">Mellanslagstangentens bredd</string>
-    <string name="c01_space_summary">Smalare minskar oavsiktliga mellanslag i stället för kommatecken (L-02).</string>
     <string name="c01_comma_title">Kommatecknets bredd</string>
     <string name="c01_period_title">Punktens bredd</string>
     <string name="c01_backspace_title">Extra bredd för Backsteg</string>

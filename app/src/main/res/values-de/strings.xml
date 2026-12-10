@@ -112,8 +112,6 @@
     <string name="cat_dictionary">Wörterbuch</string>
     <string name="cat_capitalisation">Korrektur &amp; Vorschläge</string>
 
-    <string name="c01_space_title">Breite der Leertaste</string>
-    <string name="c01_space_summary">Schmaler reduziert versehentliche Leerzeichen statt Komma (L-02).</string>
     <string name="c01_comma_title">Breite des Kommas</string>
     <string name="c01_period_title">Breite des Punkts</string>
     <string name="c01_backspace_title">Zusatzbreite der Rücktaste</string>

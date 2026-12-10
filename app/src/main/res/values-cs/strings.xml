@@ -102,8 +102,6 @@
     <string name="cat_layout">Rozvržení</string>
     <string name="cat_dictionary">Slovník</string>
     <string name="cat_capitalisation">Opravy a návrhy</string>
-    <string name="c01_space_title">Šířka mezerníku</string>
-    <string name="c01_space_summary">Užší snižuje náhodné mezery místo čárek (L-02).</string>
     <string name="c01_comma_title">Šířka čárky</string>
     <string name="c01_period_title">Šířka tečky</string>
     <string name="c01_backspace_title">Extra šířka Backspace</string>

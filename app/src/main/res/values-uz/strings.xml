@@ -102,8 +102,6 @@
     <string name="cat_layout">Joylashuv</string>
     <string name="cat_dictionary">Lug‘at</string>
     <string name="cat_capitalisation">Tuzatish va takliflar</string>
-    <string name="c01_space_title">Probel tugmasi kengligi</string>
-    <string name="c01_space_summary">Torroq probel tugmasi vergul o‘rniga tasodifiy probellarni kamaytiradi (L-02).</string>
     <string name="c01_comma_title">Vergul kengligi</string>
     <string name="c01_period_title">Nuqta kengligi</string>
     <string name="c01_backspace_title">Backspace qo‘shimcha kengligi</string>

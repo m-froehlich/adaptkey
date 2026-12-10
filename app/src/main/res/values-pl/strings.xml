@@ -102,8 +102,6 @@
     <string name="cat_layout">Układ</string>
     <string name="cat_dictionary">Słownik</string>
     <string name="cat_capitalisation">Korekta i sugestie</string>
-    <string name="c01_space_title">Szerokość spacji</string>
-    <string name="c01_space_summary">Węższa zmniejsza przypadkowe spacje zamiast przecinków (L-02).</string>
     <string name="c01_comma_title">Szerokość przecinka</string>
     <string name="c01_period_title">Szerokość kropki</string>
     <string name="c01_backspace_title">Dodatkowa szerokość Backspace</string>

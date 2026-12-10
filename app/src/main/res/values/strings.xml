@@ -125,8 +125,6 @@
     <string name="cat_dictionary">Dictionary</string>
     <string name="cat_capitalisation">Correction &amp; Suggestions</string>
 
-    <string name="c01_space_title">Space bar width</string>
-    <string name="c01_space_summary">Narrower reduces accidental spaces instead of commas (L-02).</string>
     <string name="c01_comma_title">Comma width</string>
     <string name="c01_period_title">Full-stop width</string>
     <string name="c01_backspace_title">Extra backspace width</string>

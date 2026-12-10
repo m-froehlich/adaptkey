@@ -102,8 +102,6 @@
     <string name="cat_layout">Layout</string>
     <string name="cat_dictionary">Diksyunaryo</string>
     <string name="cat_capitalisation">Pagwawasto at Mga Mungkahi</string>
-    <string name="c01_space_title">Lapad ng space bar</string>
-    <string name="c01_space_summary">Ang mas makitid ay nakababawas ng mga hindi sinasadyang espasyo sa halip na kuwit (L-02).</string>
     <string name="c01_comma_title">Lapad ng kuwit</string>
     <string name="c01_period_title">Lapad ng tuldok</string>
     <string name="c01_backspace_title">Dagdag na lapad ng Backspace</string>
