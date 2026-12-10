@@ -110,9 +110,11 @@ interface SuggestionProvider {
      *
      * @param input the current composing token
      * @param previousWord the most recently committed word for n-gram context, or null at a fresh start
+     * @param isCancelled polled during the candidate scan; once true the caller discards the result, so
+     *        the search may stop early and return anything (it must not be relied on)
      * @return the correction and whether it is high-confidence, or null when [autocorrectFor] is null
      */
-    fun bestCorrectionFor(input: String, previousWord: String?): Correction? {
+    fun bestCorrectionFor(input: String, previousWord: String?, isCancelled: () -> Boolean = { false }): Correction? {
         val word = autocorrectFor(input, previousWord) ?: return null
         return Correction(word, highConfidenceCorrection(input, previousWord) == word)
     }

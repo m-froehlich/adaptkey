@@ -564,6 +564,23 @@ interface DictionaryStore {
      */
     fun warmCaches() {}
     
+    /**
+     * Runs [block] (a group of writes, possibly with the reads they depend on) as one transaction where
+     * the store supports it, so a learn's several row writes commit once. Call it from the single
+     * dictionary writer thread only.
+     *
+     * @param block the writes to group
+     * @return [block]'s result
+     */
+    fun <T> inWriteTransaction(block: () -> T): T = block()
+    
+    /**
+     * Whether reads may run on background threads while another thread writes. Callers keep work on a
+     * store that is not (the in-memory bootstrap store) on the main thread.
+     */
+    val isThreadSafe: Boolean
+        get() = false
+    
     companion object {
         /** [writeGeneration]'s value for a store that does not track its writes. */
         const val UNTRACKED_GENERATION = -1L
