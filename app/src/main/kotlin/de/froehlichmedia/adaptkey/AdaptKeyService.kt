@@ -70,6 +70,7 @@ import de.froehlichmedia.adaptkey.credential.LoginFieldKind
 import de.froehlichmedia.adaptkey.dictionary.AutoMergeAggressiveness
 import de.froehlichmedia.adaptkey.dictionary.AutoSplitMode
 import de.froehlichmedia.adaptkey.dictionary.AutocorrectAggressiveness
+import de.froehlichmedia.adaptkey.dictionary.CaseLearningMigration
 import de.froehlichmedia.adaptkey.dictionary.BlacklistCategory
 import de.froehlichmedia.adaptkey.dictionary.BlacklistOrigin
 import de.froehlichmedia.adaptkey.dictionary.ContactNameDictionaryStore
@@ -10879,9 +10880,19 @@ class AdaptKeyService : InputMethodService() {
             reclaimWordAtCaret()
         }
         if (composing.isNotEmpty() && ic != null) {
+            // D-646: the pre-flip token is the migration's source evidence - captured before the flip
+            // rewrites composing, because nothing downstream ever sees the old casing again.
+            val preFlip = composing.toString()
             flipFirstInComposing()
             composingCaseLocked = true
             updateComposing(ic)
+            if (composing.toString() != preFlip) {
+                // D-646: a genuine flip - migrate the store evidence with the text (learned entry recased,
+                // bundled word's new casing learned as an explicit override, the reverse move deleting the
+                // override; a no-op when the store has no evidence for the word at all). Runs after the
+                // text rewrite, per the plan's call-site decision.
+                migrateLearnedCasing(preFlip, composing.toString())
+            }
         }
         view.shifted = false
     }
@@ -10893,6 +10904,32 @@ class AdaptKeyService : InputMethodService() {
         val flipped = WordEndShift.flipFirst(composing.toString())
         composing.setLength(0)
         composing.append(flipped)
+    }
+    
+    /**
+     * D-646: queues the learning migration behind one completed double-shift case flip - the store
+     * actions (recase of a learned entry, direct-learn of a bundled word's deliberate new casing,
+     * the reverse move deleting an override) live in [CaseLearningMigration]; this wrapper only
+     * fits them into the established write order.
+     *
+     * Writer-Ordnung (PR 33): the decision reads exactly [oldWord]'s rows, which earlier commits'
+     * queued writes may still be rewriting, so it waits under [DictionaryWriter.awaitWritesTouching]
+     * - the same await convention [learnWord]'s own decision read and the D-606 promotion read run
+     * under. The migration itself is then submitted as ONE write task (one non-exclusive write
+     * transaction), ordered with every other dictionary write; this commit's own `learnWord`
+     * reinforcement waits behind it via its own `awaitIdle`.
+     *
+     * The in-memory bootstrap store ([queueDictionaryWrite]'s non-threadsafe branch) is skipped: it
+     * lives milliseconds at startup before the real stores load, carries no learned evidence yet,
+     * and the migration object is Sqlite-typed like [LearnedStockPurge]'s sweep parameter.
+     */
+    private fun migrateLearnedCasing(oldWord: String, newWord: String) {
+        val store = dictionaryStore as? SqliteDictionaryStore ?: return
+        dictionaryWriter.awaitWritesTouching(oldWord)
+        dictionaryWriter.submit(listOf(oldWord)) {
+            store.inWriteTransaction { CaseLearningMigration.migrate(store, oldWord, newWord) }
+        }
+        diag("AdaptKeyDict", "case-learning-migration queued: \"$oldWord\" -> \"$newWord\"")
     }
     
     private fun resetWordEndShift() {
