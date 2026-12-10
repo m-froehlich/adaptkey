@@ -1,7 +1,9 @@
 # AdaptKey — Plan: Space-Breiten-Setting (c01_space_weight) — Zweck klären, Setting entfernen?
 
-**Status: OFFEN — Umsetzung (2026-12-10, Reihenfolge-Chip 7 von 11); Nutzer-Call entschieden:
-Space-Gewicht wird auf 3.2 festgezurrt (Empfehlung übernommen, heutiges Standard-Gefühl).**
+**Status: IMPLEMENTIERT (2026-12-10, Reihenfolge-Chip 7 von 11) — Geräte-Abnahme ausstehend
+(Unterreihe mit Default-Gefühl 3.2 vs. Komma/Punkt je 1.4; Layout-Unterseite ohne die Zeile;
+alter Backup-Import ohne Fehler). Nutzer-Call entschieden: 3.2 (Plans-Empfehlung).
+Nach der Nutzer-Bestätigung git mv nach done/ mit ABGESCHLOSSEN-Header.**
 
 Origin: Nutzer-Anfrage (2026-12-07): "Es gibt ein Setting für die Breite der Space-Taste. Wofür ist das? Die
 Space-Taste sollte einfach immer den Rest-Platz einnehmen, der sich aus der Gesamtbreite minus die
