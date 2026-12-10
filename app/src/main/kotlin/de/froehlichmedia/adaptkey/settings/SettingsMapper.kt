@@ -27,7 +27,6 @@ import de.froehlichmedia.adaptkey.theme.KeyboardSkin
  * value holder.
  */
 data class RawSettings(
-    val spaceWeight: Float = KeyProportions.DEFAULT.spaceWeight,
     val commaWeight: Float = KeyProportions.DEFAULT.commaWeight,
     val periodWeight: Float = KeyProportions.DEFAULT.periodWeight,
     val backspaceExtra: Float = KeyProportions.DEFAULT.backspaceExtra,
@@ -194,12 +193,6 @@ object SettingsMapper {
     /** D-398 maximum sustained-foreign-language-switch threshold. */
     const val MAX_SUSTAINED_LANGUAGE_SWITCH_THRESHOLD = 8
     
-    /** C-01 lower bound for the space-bar weight (must stay a usable, positive width). */
-    const val MIN_SPACE_WEIGHT = 1.0f
-    
-    /** C-01 upper bound for the space-bar weight. */
-    const val MAX_SPACE_WEIGHT = 6.0f
-    
     /** C-01 lower bound for the comma / full-stop weights. */
     const val MIN_PUNCT_WEIGHT = 0.5f
     
@@ -213,16 +206,16 @@ object SettingsMapper {
     const val MAX_BACKSPACE_EXTRA = 0.5f
     
     /**
-     * Maps the C-01 weights, clamping each into its keyboard-sane range. Only the four spec-listed
-     * weights (space, comma, full stop, backspace surcharge) are configurable; the remaining
-     * [KeyProportions] weights keep their defaults.
-     * 
+     * Maps the C-01 weights, clamping each into its keyboard-sane range. Only the three spec-listed
+     * configurable weights (comma, full stop, backspace surcharge) plus D-16's shift surcharge are
+     * mapped; the space bar's weight is no longer among them - D-638 removed its slider and
+     * [KeyProportions] pins it to its default, so nothing here feeds it.
+     *
      * @param raw the raw stored values
      * @return a valid [KeyProportions]
      */
     fun toKeyProportions(raw: RawSettings): KeyProportions {
         return KeyProportions(
-            spaceWeight = raw.spaceWeight.coerceIn(MIN_SPACE_WEIGHT, MAX_SPACE_WEIGHT),
             commaWeight = raw.commaWeight.coerceIn(MIN_PUNCT_WEIGHT, MAX_PUNCT_WEIGHT),
             periodWeight = raw.periodWeight.coerceIn(MIN_PUNCT_WEIGHT, MAX_PUNCT_WEIGHT),
             backspaceExtra = raw.backspaceExtra.coerceIn(MIN_BACKSPACE_EXTRA, MAX_BACKSPACE_EXTRA),

@@ -519,25 +519,25 @@ class SettingsMapperTest {
     @Test
     fun `out-of-range weights are clamped and never violate the KeyProportions contract`() {
         val raw = RawSettings(
-            spaceWeight = 99f,
             commaWeight = -3f,
             periodWeight = 0f,
             backspaceExtra = 9f
         )
         val proportions = assertDoesNotThrow { SettingsMapper.toKeyProportions(raw) }
         
-        assertEquals(SettingsMapper.MAX_SPACE_WEIGHT, proportions.spaceWeight)
         assertEquals(SettingsMapper.MIN_PUNCT_WEIGHT, proportions.commaWeight)
         assertEquals(SettingsMapper.MIN_PUNCT_WEIGHT, proportions.periodWeight)
         assertEquals(SettingsMapper.MAX_BACKSPACE_EXTRA, proportions.backspaceExtra)
+        // D-638: the space weight is no longer a stored value - the mapper never feeds it, so every
+        // mapping carries the pinned default (the L-02 feel, 3.2).
+        assertEquals(KeyProportions.DEFAULT.spaceWeight, proportions.spaceWeight)
     }
     
     @Test
     fun `in-range weights pass through unchanged`() {
-        val raw = RawSettings(spaceWeight = 2.5f, commaWeight = 1.2f, periodWeight = 1.6f, backspaceExtra = 0.2f)
+        val raw = RawSettings(commaWeight = 1.2f, periodWeight = 1.6f, backspaceExtra = 0.2f)
         val proportions = SettingsMapper.toKeyProportions(raw)
         
-        assertEquals(2.5f, proportions.spaceWeight)
         assertEquals(1.2f, proportions.commaWeight)
         assertEquals(1.6f, proportions.periodWeight)
         assertEquals(0.2f, proportions.backspaceExtra)

@@ -37,7 +37,6 @@ import de.froehlichmedia.adaptkey.touch.TypingPattern
 object SettingsStore {
     
     // Preference keys; must match the settings screens' XML (res/xml/settings_*.xml, see SettingsScreens).
-    const val KEY_SPACE_WEIGHT = "c01_space_weight"
     const val KEY_COMMA_WEIGHT = "c01_comma_weight"
     const val KEY_PERIOD_WEIGHT = "c01_period_weight"
     const val KEY_BACKSPACE_EXTRA = "c01_backspace_extra"
@@ -161,10 +160,9 @@ object SettingsStore {
     const val KEY_CALIBRATION_OFFERED = "k01_calibration_offered"
     
     // C-01 weights are stored as hundredths of the float weight (e.g. 3.20 -> 320) so they fit a SeekBar.
+    // D-638: the space bar's weight no longer has a slider - KeyProportions pins it to its default,
+    // so there is no KEY/DEF pair for it here anymore.
     const val WEIGHT_SCALE = 100f
-    
-    /** Default stored integer for the space-bar weight slider (3.20). */
-    const val DEF_SPACE_WEIGHT = 320
     
     /** Default stored integer for the comma weight slider (1.40). */
     const val DEF_COMMA_WEIGHT = 140
@@ -287,7 +285,6 @@ object SettingsStore {
         // Same for the apostrophe key's legacy boolean ([loadApostropheKeyMode]).
         val legacyApostropheKey = p.getBoolean(KEY_LEGACY_APOSTROPHE_KEY, DEF_LEGACY_APOSTROPHE_KEY)
         val raw = RawSettings(
-            spaceWeight = p.getInt(KEY_SPACE_WEIGHT, DEF_SPACE_WEIGHT) / WEIGHT_SCALE,
             commaWeight = p.getInt(KEY_COMMA_WEIGHT, DEF_COMMA_WEIGHT) / WEIGHT_SCALE,
             periodWeight = p.getInt(KEY_PERIOD_WEIGHT, DEF_PERIOD_WEIGHT) / WEIGHT_SCALE,
             backspaceExtra = p.getInt(KEY_BACKSPACE_EXTRA, DEF_BACKSPACE_EXTRA) / WEIGHT_SCALE,
@@ -660,7 +657,6 @@ object SettingsStore {
         KEY_ALT_HINTS_VISIBLE,
         KEY_SPACE_BELOW_NUMBER_ROW,
         KEY_SPACE_ABOVE_SPACE_ROW,
-        KEY_SPACE_WEIGHT,
         KEY_COMMA_WEIGHT,
         KEY_PERIOD_WEIGHT,
         KEY_BACKSPACE_EXTRA,
