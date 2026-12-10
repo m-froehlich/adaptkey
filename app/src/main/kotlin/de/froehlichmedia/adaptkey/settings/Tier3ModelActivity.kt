@@ -9,7 +9,6 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
-import android.provider.DocumentsContract
 import android.view.View
 import android.widget.Button
 import android.widget.TextView
@@ -35,7 +34,8 @@ import de.froehlichmedia.adaptkey.prediction.onnx.Tier3ModelStorage
  * D-413: "import" opens a plain `ACTION_OPEN_DOCUMENT` single-file picker again - see
  * [de.froehlichmedia.adaptkey.settings.LanguagePacksActivity]'s own identical KDoc for the full reasoning
  * (D-386's folder-grant automation turned out to be unusable on a real device; [DownloadFileSupport]'s
- * post-import cleanup is still shared by both screens).
+ * post-import cleanup is still shared by both screens). D-640: no extras on the picker intent - the
+ * former Downloads hint is gone there too, the picker starts on its own Recent root (newest first).
  */
 class Tier3ModelActivity : SettingsScreenActivity() {
     
@@ -111,7 +111,8 @@ class Tier3ModelActivity : SettingsScreenActivity() {
             type = "*/*"
             // D-413: write access is needed for DownloadFileSupport's own post-import cleanup below.
             flags = Intent.FLAG_GRANT_WRITE_URI_PERMISSION
-            putExtra(DocumentsContract.EXTRA_INITIAL_URI, DownloadFileSupport.downloadsInitialUriHint())
+            // D-640: no EXTRA_INITIAL_URI hint - see LanguagePacksActivity.startImport for the full
+            // reasoning; the picker starts on its own Recent root (newest first), no extras pinned.
         }
         openDocument.launch(intent)
     }

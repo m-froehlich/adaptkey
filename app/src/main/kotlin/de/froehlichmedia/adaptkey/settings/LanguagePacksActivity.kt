@@ -8,7 +8,6 @@ import android.content.Intent
 import android.graphics.Typeface
 import android.net.Uri
 import android.os.Bundle
-import android.provider.DocumentsContract
 import android.text.Spannable
 import android.text.SpannableStringBuilder
 import android.text.style.ForegroundColorSpan
@@ -57,6 +56,12 @@ import java.util.Locale
  * way the app worked before D-386; [DownloadFileSupport.deleteIfRecentlyCreated] still cleans up the picked
  * file afterward when it is no older than [DownloadFileSupport.DELETE_MAX_AGE_MILLIS], and the D-386-followup
  * staleness/language checks in [LanguagePackInstaller] remain in place as a safety net.
+ *
+ * D-640: the picker launches WITHOUT the former Downloads navigation hint (`EXTRA_INITIAL_URI`) - on the
+ * device, a hint-driven Downloads entry showed the list alphabetically (the folder's own remembered
+ * "newest first" sort does not apply on that entry), burying the just-downloaded archive. Without any
+ * hint the picker starts on its own "Recent" root - newest first by construction, the fresh file on top -
+ * and Downloads stays reachable through the picker's own side menu. See [startImport].
  */
 class LanguagePacksActivity : SettingsScreenActivity() {
     
@@ -358,9 +363,14 @@ class LanguagePacksActivity : SettingsScreenActivity() {
             type = "*/*"
             // D-413: write access is needed for DownloadFileSupport's own post-import cleanup below.
             flags = Intent.FLAG_GRANT_WRITE_URI_PERMISSION
-            // Best-effort hint to open directly in Downloads - silently ignored by providers that don't
-            // recognise this exact document ID shape (e.g. some OEM pickers), never an error.
-            putExtra(DocumentsContract.EXTRA_INITIAL_URI, DownloadFileSupport.downloadsInitialUriHint())
+            // D-640: deliberately NO extras at all - no navigation hint, no sort hint (the SDK has none
+            // public, verified to API 35). The former EXTRA_INITIAL_URI Downloads hint landed the picker
+            // in Downloads, whose hint-driven entry ignored the folder's own remembered date sort and
+            // showed the list alphabetically, burying the just-downloaded archive (the user's own device
+            // finding: Downloads navigated by hand shows newest first, the AdaptKey-launched entry did
+            // not). Without the hint the picker starts on its own "Recent" root, newest first - the
+            // fresh file sits on top - and Downloads stays reachable through the picker's own side menu.
+            // Pinned bare by ImportPickerIntentRoboTest.
         }
         openDocument.launch(intent)
     }
