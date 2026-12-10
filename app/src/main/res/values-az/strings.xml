@@ -160,7 +160,7 @@
     <string name="c09_title">Rəqəm cərgəsi</string>
     <string name="c09_summary">Hərflərin üstündə daimi rəqəm cərgəsi (L-06).</string>
     <string name="d32_title">Uzun basma gecikməsi</string>
-    <string name="d32_summary">Variantları görünməzdən əvvəl düymənin nə qədər saxlanacağı, ms ilə (D-32).</string>
+    <string name="d32_summary">Variantları görünməzdən əvvəl düymənin nə qədər saxlanacağı, ms ilə (80-600 ms, D-32).</string>
     <string name="d614_alt_popup_hysteresis_title">Alt-popup histerezisi</string>
     <string name="d614_alt_popup_hysteresis_summary">Seçilmiş simvolun kənarından nə qədər sürüşməlidir ki, qonşu element seçilsin, dp ilə; geri qayıtmaq yarısını tələb edir (D-614).</string>
     <string name="double_tap_delay_title">İkiqat toxunuş gecikməsi</string>

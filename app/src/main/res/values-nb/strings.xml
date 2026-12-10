@@ -160,7 +160,7 @@
     <string name="c09_title">Tallrad</string>
     <string name="c09_summary">Fast tallrad over bokstavene (L-06).</string>
     <string name="d32_title">Forsinkelse for langt trykk</string>
-    <string name="d32_summary">Hvor lenge en tast holdes inne før alternativene dukker opp, i ms (D-32).</string>
+    <string name="d32_summary">Hvor lenge en tast holdes inne før alternativene dukker opp, i ms (80-600 ms, D-32).</string>
     <string name="d614_alt_popup_hysteresis_title">Alt-popup-hystarese</string>
     <string name="d614_alt_popup_hysteresis_summary">Hvor langt fingeren må glidde forbi kanten av det valgte alternativet før naboen velges, i dp; tilbake krever bare halvparten (D-614).</string>
     <string name="double_tap_delay_title">Dobbelttrykkforsinkelse</string>

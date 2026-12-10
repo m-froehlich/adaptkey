@@ -160,7 +160,7 @@
     <string name="c09_title">Fila de números</string>
     <string name="c09_summary">Fila de dígitos permanente sobre las letras (L-06).</string>
     <string name="d32_title">Retardo de pulsación larga</string>
-    <string name="d32_summary">Cuánto hay que mantener una tecla antes de que aparezcan sus alternativas, en ms (D-32).</string>
+    <string name="d32_summary">Cuánto hay que mantener una tecla antes de que aparezcan sus alternativas, en ms (80-600 ms, D-32).</string>
     <string name="d614_alt_popup_hysteresis_title">Histéresis del popup alternativo</string>
     <string name="d614_alt_popup_hysteresis_summary">Cuánto debe deslizar el dedo más allá del borde de la alternativa seleccionada antes de elegir la vecina, en dp; volver solo necesita la mitad (D-614).</string>
     <string name="double_tap_delay_title">Retardo de doble toque</string>

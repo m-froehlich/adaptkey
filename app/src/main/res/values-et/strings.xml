@@ -160,7 +160,7 @@
     <string name="c09_title">Numbririda</string>
     <string name="c09_summary">Püsiv numbririda tähtede kohal (L-06).</string>
     <string name="d32_title">Pika vajutuse viivitus</string>
-    <string name="d32_summary">Kui kaua klahvi all hoida, enne kui selle alternatiivid ilmuvad, ms (D-32).</string>
+    <string name="d32_summary">Kui kaua klahvi all hoida, enne kui selle alternatiivid ilmuvad, ms (80-600 ms, D-32).</string>
     <string name="d614_alt_popup_hysteresis_title">Alt-popupi histerees</string>
     <string name="d614_alt_popup_hysteresis_summary">Kui kaugele peab sõrm valitud elemendi servast libisema, et valida naaberelement, dp-des; tagasitee vajab ainult pooli (D-614).</string>
     <string name="double_tap_delay_title">Topeltpuudutuse viivitus</string>

@@ -11,13 +11,15 @@
         android:title="@string/d508_profile_title"
         android:summary="@string/d508_profile_summary" />
 
+    <!-- D-637: the floor reaches 80 ms for extreme fast typists - the swipe's protection is the
+         smear-tolerance chain (slop, key bounds, the 44 dp per-key class), not the delay. -->
     <SeekBarPreference
         android:key="d32_longpress_delay_ms"
         android:title="@string/d32_title"
         android:summary="@string/d32_summary"
         android:defaultValue="320"
         android:max="600"
-        app:min="150"
+        app:min="80"
         app:seekBarIncrement="10"
         app:showSeekBarValue="true" />
 

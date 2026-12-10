@@ -160,7 +160,7 @@
     <string name="c09_title">Ряд цифр</string>
     <string name="c09_summary">Постійний ряд цифр над літерами (L-06).</string>
     <string name="d32_title">Затримка довгого натискання</string>
-    <string name="d32_summary">Як довго утримувати клавішу, перш ніж з’являться її варіанти, у мс (D-32).</string>
+    <string name="d32_summary">Як довго утримувати клавішу, перш ніж з’являться її варіанти, у мс (80-600 ms, D-32).</string>
     <string name="d614_alt_popup_hysteresis_title">Гістерезис спливних альтернатив</string>
     <string name="d614_alt_popup_hysteresis_summary">Наскільки палець має зсунутися за край вибраного елемента, щоб обрався сусідній, у dp; для повернення вистачає половини (D-614).</string>
     <string name="double_tap_delay_title">Затримка подвійного натискання</string>

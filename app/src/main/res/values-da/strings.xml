@@ -160,7 +160,7 @@
     <string name="c09_title">Talrække</string>
     <string name="c09_summary">Fast cifferrække over bogstaverne (L-06).</string>
     <string name="d32_title">Forsinkelse for langt tryk</string>
-    <string name="d32_summary">Hvor længe en tast holdes nede, før dens alternativer dukker op, i ms (D-32).</string>
+    <string name="d32_summary">Hvor længe en tast holdes nede, før dens alternativer dukker op, i ms (80-600 ms, D-32).</string>
     <string name="d614_alt_popup_hysteresis_title">Alt-popup-hysterese</string>
     <string name="d614_alt_popup_hysteresis_summary">Hvor langt fingeren skal glide forbi det valgte alternativs kant, før nabopunktet vælges, i dp; tilbage kræver kun halvdelen (D-614).</string>
     <string name="double_tap_delay_title">Dobbelttryksforsinkelse</string>

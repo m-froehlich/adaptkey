@@ -160,7 +160,7 @@
     <string name="c09_title">Hanay ng numero</string>
     <string name="c09_summary">Permanenteng hanay ng digit sa itaas ng mga letra (L-06).</string>
     <string name="d32_title">Delay ng mahabang pindot</string>
-    <string name="d32_summary">Gaano katagal hawakan ang isang key bago lumitaw ang mga alternatibo nito, sa ms (D-32).</string>
+    <string name="d32_summary">Gaano katagal hawakan ang isang key bago lumitaw ang mga alternatibo nito, sa ms (80-600 ms, D-32).</string>
     <string name="d614_alt_popup_hysteresis_title">Hysteresis ng alt-popup</string>
     <string name="d614_alt_popup_hysteresis_summary">Kung gaano kalayo ang dapat dumausdos ng daliri lampas sa gilid ng piniling alternatibo bago mapili ang kalapit na entry, sa dp; ang pagbalik ay kalahati lang (D-614).</string>
     <string name="double_tap_delay_title">Delay ng double-tap</string>

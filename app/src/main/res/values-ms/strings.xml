@@ -160,7 +160,7 @@
     <string name="c09_title">Baris nombor</string>
     <string name="c09_summary">Baris digit kekal di atas huruf (L-06).</string>
     <string name="d32_title">Kelewatan tekan lama</string>
-    <string name="d32_summary">Berapa lama menahan kekunci sebelum alternatifnya muncul, dalam ms (D-32).</string>
+    <string name="d32_summary">Berapa lama menahan kekunci sebelum alternatifnya muncul, dalam ms (80-600 ms, D-32).</string>
     <string name="d614_alt_popup_hysteresis_title">Histeresis popup alt</string>
     <string name="d614_alt_popup_hysteresis_summary">Sejauh mana jari perlu meluncur melebihi tepi entri terpilih sebelum entri bersebelahan dipilih, dalam dp; berbalik hanya perlu separuh (D-614).</string>
     <string name="double_tap_delay_title">Kelewatan ketik dua kali</string>

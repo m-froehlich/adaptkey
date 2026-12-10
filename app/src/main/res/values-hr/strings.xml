@@ -160,7 +160,7 @@
     <string name="c09_title">Redak brojeva</string>
     <string name="c09_summary">Trajni redak znamenki iznad slova (L-06).</string>
     <string name="d32_title">Kašnjenje dugog pritiska</string>
-    <string name="d32_summary">Koliko dugo držati tipku dok se ne pojave njezine alternative, u ms (D-32).</string>
+    <string name="d32_summary">Koliko dugo držati tipku dok se ne pojave njezine alternative, u ms (80-600 ms, D-32).</string>
     <string name="d614_alt_popup_hysteresis_title">Histereza alt-popupa</string>
     <string name="d614_alt_popup_hysteresis_summary">Koliko prst mora kliznuti preko ruba odabrane stavke da bi se odabrala susjedna, u dp; povratak traži samo polovicu (D-614).</string>
     <string name="double_tap_delay_title">Kašnjenje dvostrukog dodira</string>

@@ -160,7 +160,7 @@
     <string name="c09_title">Rad číslic</string>
     <string name="c09_summary">Trvalý rad číslic nad písmenami (L-06).</string>
     <string name="d32_title">Oneskorenie dlhého stlačenia</string>
-    <string name="d32_summary">Ako dlho držať klávesu, kým sa objavia jej alternatívy, v ms (D-32).</string>
+    <string name="d32_summary">Ako dlho držať klávesu, kým sa objavia jej alternatívy, v ms (80-600 ms, D-32).</string>
     <string name="d614_alt_popup_hysteresis_title">Hystereza alternatívneho popupu</string>
     <string name="d614_alt_popup_hysteresis_summary">Ako ďaleko sa musí prst posunúť za hranicu vybranej položky, kým sa vyberie susedná, v dp; na návrat stačí polovica (D-614).</string>
     <string name="double_tap_delay_title">Oneskorenie dvojitého klepnutia</string>

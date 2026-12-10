@@ -160,7 +160,7 @@
     <string name="c09_title">Sifferrad</string>
     <string name="c09_summary">Fast sifferrad ovanför bokstäverna (L-06).</string>
     <string name="d32_title">Fördröjning för långt tryck</string>
-    <string name="d32_summary">Hur länge en tangent hålls ned innan dess alternativ visas, i ms (D-32).</string>
+    <string name="d32_summary">Hur länge en tangent hålls ned innan dess alternativ visas, i ms (80-600 ms, D-32).</string>
     <string name="d614_alt_popup_hysteresis_title">Alt-popup-hysteres</string>
     <string name="d614_alt_popup_hysteresis_summary">Hur långt fingret måste glida förbi den valda postens kant innan grannen väljs, i dp; tillbaka kräver bara hälften (D-614).</string>
     <string name="double_tap_delay_title">Dubbeltrycksfördröjning</string>

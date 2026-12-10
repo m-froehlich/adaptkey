@@ -160,7 +160,7 @@
     <string name="c09_title">Numerorivi</string>
     <string name="c09_summary">Kiinteä numerorivi kirjainten yläpuolella (L-06).</string>
     <string name="d32_title">Pitkän painalluksen viive</string>
-    <string name="d32_summary">Kuinka kauan näppäintä pidetään painettuna ennen kuin sen vaihtoehdot avautuvat, ms (D-32).</string>
+    <string name="d32_summary">Kuinka kauan näppäintä pidetään painettuna ennen kuin sen vaihtoehdot avautuvat, ms (80-600 ms, D-32).</string>
     <string name="d614_alt_popup_hysteresis_title">Alt-popupin hystereesi</string>
     <string name="d614_alt_popup_hysteresis_summary">Kuinka pitkälle sormen on liukuttava valitun vaihtoehdon reunan yli ennen viereisen valintaa, dp:nä; paluu vaatii vain puolet (D-614).</string>
     <string name="double_tap_delay_title">Kaksoisnapautuksen viive</string>

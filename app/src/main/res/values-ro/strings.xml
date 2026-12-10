@@ -160,7 +160,7 @@
     <string name="c09_title">Rând de cifre</string>
     <string name="c09_summary">Rând permanent de cifre deasupra literelor (L-06).</string>
     <string name="d32_title">Întârziere la apăsare lungă</string>
-    <string name="d32_summary">Cât timp să ții apăsată o tastă până apar alternativele ei, în ms (D-32).</string>
+    <string name="d32_summary">Cât timp să ții apăsată o tastă până apar alternativele ei, în ms (80-600 ms, D-32).</string>
     <string name="d614_alt_popup_hysteresis_title">Histerezis popup alternativ</string>
     <string name="d614_alt_popup_hysteresis_summary">Cât de departe trebuie să alunece degetul peste marginea intrării selectate pentru a fi selectată vecina, în dp; întoarcerea cere doar jumătate (D-614).</string>
     <string name="double_tap_delay_title">Întârziere la dublă atingere</string>

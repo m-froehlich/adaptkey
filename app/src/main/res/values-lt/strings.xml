@@ -160,7 +160,7 @@
     <string name="c09_title">Skaičių eilutė</string>
     <string name="c09_summary">Nuolatinė skaitmenų eilutė virš raidžių (L-06).</string>
     <string name="d32_title">Ilgo paspaudimo delsa</string>
-    <string name="d32_summary">Kiek laiko laikyti klavišą, kol pasirodys jo alternatyvos, ms (D-32).</string>
+    <string name="d32_summary">Kiek laiko laikyti klavišą, kol pasirodys jo alternatyvos, ms (80-600 ms, D-32).</string>
     <string name="d614_alt_popup_hysteresis_title">Alt-iškylančiojo lango histerezė</string>
     <string name="d614_alt_popup_hysteresis_summary">Kiek pirštas turi nuslysti už pasirinkto įrašo krašto, kad būtų pasirinktas kaimyninis įrašas, dp; grįžti reikia tik pusės (D-614).</string>
     <string name="double_tap_delay_title">Dvigubo palietimo delsa</string>

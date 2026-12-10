@@ -160,7 +160,7 @@
     <string name="c09_title">Rakam satırı</string>
     <string name="c09_summary">Harflerin üstünde kalıcı rakam satırı (L-06).</string>
     <string name="d32_title">Uzun basma gecikmesi</string>
-    <string name="d32_summary">Bir tuşun seçenekleri açılmadan önce ne kadar basılı tutulacağı, ms cinsinden (D-32).</string>
+    <string name="d32_summary">Bir tuşun seçenekleri açılmadan önce ne kadar basılı tutulacağı, ms cinsinden (80-600 ms, D-32).</string>
     <string name="d614_alt_popup_hysteresis_title">Alt-popup histerezisi</string>
     <string name="d614_alt_popup_hysteresis_summary">Komşu öğe seçilmeden önce parmağın seçili öğenin kenarının ne kadar ötesine kayması gerektiği, dp cinsinden; geri dönmek yalnızca yarısını gerektirir (D-614).</string>
     <string name="double_tap_delay_title">Çift dokunma gecikmesi</string>

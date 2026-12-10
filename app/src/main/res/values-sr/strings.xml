@@ -160,7 +160,7 @@
     <string name="c09_title">Ред бројева</string>
     <string name="c09_summary">Стални ред цифара изнад слова (L-06).</string>
     <string name="d32_title">Кашњење дугог притиска</string>
-    <string name="d32_summary">Колико дуго држати тастер док се не појаве његове алтернативе, у ms (D-32).</string>
+    <string name="d32_summary">Колико дуго држати тастер док се не појаве његове алтернативе, у ms (80-600 ms, D-32).</string>
     <string name="d614_alt_popup_hysteresis_title">Хистеза алт-попапа</string>
     <string name="d614_alt_popup_hysteresis_summary">Колико прст мора клизнути преко ивице изабране ставке да би се изабрала суседна, у dp; повратак тражи само половину (D-614).</string>
     <string name="double_tap_delay_title">Кашњење двоструког додира</string>

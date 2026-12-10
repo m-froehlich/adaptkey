@@ -160,7 +160,7 @@
     <string name="c09_title">Fileira de números</string>
     <string name="c09_summary">Fileira de dígitos permanente acima das letras (L-06).</string>
     <string name="d32_title">Atraso do toque longo</string>
-    <string name="d32_summary">Quanto tempo segurar uma tecla até as alternativas aparecerem, em ms (D-32).</string>
+    <string name="d32_summary">Quanto tempo segurar uma tecla até as alternativas aparecerem, em ms (80-600 ms, D-32).</string>
     <string name="d614_alt_popup_hysteresis_title">Histirese do pop-up alternativo</string>
     <string name="d614_alt_popup_hysteresis_summary">Quanto o dedo deve deslizar para além do limite da alternativa selecionada antes de a vizinha ser escolhida, em dp; o regresso exige apenas metade (D-614).</string>
     <string name="double_tap_delay_title">Atraso do toque duplo</string>

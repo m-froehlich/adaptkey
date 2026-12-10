@@ -146,8 +146,8 @@ object SettingsMapper {
     /** C-07 maximum shift grace window in ms (§10). */
     const val MAX_SHIFT_GRACE_MS = 500L
     
-    /** D-32 minimum long-press delay in ms. */
-    const val MIN_LONGPRESS_DELAY_MS = 150L
+    /** D-32/D-637 minimum long-press delay in ms (80: the swipe's protection is the smear-tolerance chain, not the delay). */
+    const val MIN_LONGPRESS_DELAY_MS = 80L
     
     /** D-32 maximum long-press delay in ms. */
     const val MAX_LONGPRESS_DELAY_MS = 600L
