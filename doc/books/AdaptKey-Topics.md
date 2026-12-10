@@ -742,4 +742,6 @@ Konventionen:
 
 | D-644 | Keyboard Skins | the keyboard's look becomes a setting: classic (today's look) plus Gboard-style palettes (system-following/light/dark), one skin applied across keyboard, suggestion bar, extra row and emoji panel; arrived by merging external GitHub PR 26 (nielstron), stored key aligned to the schema-conform d644_keyboard_skin | ← External PR 26 (merged 2026-12-08) |
 
-**Nächste freie Nummer: D-645.** (Höchste vergebene: D-644.)
+| D-645 | Email-Mode Comma Key | the email bottom row's dash key becomes the comma key - multi-recipient To-fields are comma-separated and the row had no comma at all: tap types `,`, its reduced popup `[- _]` keeps dash (straight long-press, same direct commit as today on `@`) and underscore (one slide) at the same key position, the `@` popup stays `[- _ +]`; all six letter geometries share `emailBottomRow` | ← User request (2026-12-10), plan `email-mode-comma.md` |
+
+**Nächste freie Nummer: D-646.** (Höchste vergebene: D-645.)
