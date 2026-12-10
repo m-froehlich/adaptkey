@@ -1,12 +1,12 @@
 # AdaptKey — Plan: Long-Press-Verzögerung nach unten erweitern (Konfliktcheck Wisch)
 
-**Status: IMPLEMENTIERT (2026-12-10, Reihenfolge-Chip 6 von 11); Geräte-Abnahme ausstehend. Der Plan bleibt
-in `doc/plan/`, bis der Nutzer die Abnahme bestätigt — dann `git mv` nach `done/` mit ABGESCHLOSSEN-Header.
-Umsetzung: Analyse-Kern §1a gepinnt (der Movement-Cancel existiert, keine echte Konkurrenz), Code + Strings +
-Tests grün (Vollsuite je Variante 2.383, 0 Fehler), Abschluss-Bump 1.4.39 → 1.4.40 (675 → 676) als eigener
-Commit vor dem Device-Glance-Build. Geräteläufe: Slider-Untergrenze 80 sichtbar; schnelles Tippen mit Wisch
-löst weiterhin keine Versehen-Popups aus; Umlaut-Popups kommen spürbar früher; Punkt/Komma-Halte-Popups
-verhalten sich konsistent.**
+**Status: ABGESCHLOSSEN (2026-12-10, device-confirmed auf 1.4.40/676: "Passt alles. Bitte abschließen.").
+Umsetzung als Reihenfolge-Chip 6 von 11: Analyse-Kern §1a gepinnt — der Movement-Cancel des anstehenden
+Long-Press-Timers existiert (fünf Regel-Klassen mit je eigener Distanz, `AdaptKeyboardView.kt:2059-2116`),
+der Schutz des Wischs ist die Toleranz-Kette (Slop, Tasten-Grenzen, 44-dp-Klasse), nicht das Delay; keine
+echte Konkurrenz. Untergrenze 150 → 80 ms (Konstante + Slider in `settings_keys.xml` + d32-Summary mit
+Bereichsangabe in allen 32 Locales), Kalibrier-Profile unverändert, Vollsuite je Variante grün (2.383,
+0 Fehler), Abschluss-Bump als eigener Commit vor dem Device-Glance-Build.**
 
 Origin: Nutzer-Anfrage (2026-12-07): "Die Long-Press-Verzögerung kann man heute schon einstellen. Aber der
 Minimalwert ist für extreme Schnell-Tipper immernoch nicht kurz genug. Ich will hier gerne den Wertebereich
