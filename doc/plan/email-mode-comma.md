@@ -23,9 +23,11 @@ mach mir einen Vorschlag, wo es am besten unterzubringen ist."
   Braucht man dauernd. Das Komma eher selten.") und bekommt das Komma als **linke Ecke**; das `+`
   (plus-addressing) wird die **linke Ecke der `@`-Taste** („Dann sind alle Zeichen sichtbar" —
   jede Popup-Zelle hat ihren Ecken-Glyphen).
-- Endform der Reihe: `!?#` · `@` (Ecken `+` | `,`) · `-` (Ecken `,` | `_`) · Space · `.` · ↵ —
-  Gewichte und Finanzierungs-Arithmetik unangetastet. Alle vier Zeichen sichtbar: `+ , - _` als
-  Eck-Glyphen, das Komma außerdem als Geradeaus-Release auf `@`.
+- Endform der Reihe (nach der Ent-Redundanz-Korrektur, Call 4): `!?#` · `@` (Ecke `,`) · `-`
+  (Ecken `+` | `_`) · Space · `.` · ↵ — Gewichte und Finanzierungs-Arithmetik unangetastet. Alle
+  vier Zeichen sichtbar und je genau einmal: `+` links auf der Minus-Taste, `,` rechts auf `@`
+  (Einzel-Ecke — der Geradeaus-Langdruck-Release committet direkt, kein Popup), `-` als Tap,
+  `_` als Release-Default.
 - Kein neuer String, kein Tip, kein Setting — die Ecken-Symbole erklären die Wege sichtbar selbst
   (D-636-Setting gate't die Glyphen, die Wege selbst bleiben immer aktiv).
 - Ursprüngliche Empfehlung des Plans (Komma übernimmt den Bindestrich-Platz) ist **überholt** — der
@@ -100,37 +102,46 @@ geschärft:
    Und: „Das Plus haben wir jetzt nicht berücksichtigt. Das kommt hinter `_` als drittes Alt auf
    die Minus-Taste."
 3. „Nein, anders. Das Plus kommt als linkes Eck-Symbol auf At. Dann sind alle Zeichen sichtbar."
-   — Finalstand: `@` trägt `+` links und `,` rechts, die Minus-Taste `,` links und `_` rechts;
+   — Zwischenstand: `@` trägt `+` links und `,` rechts, die Minus-Taste `,` links und `_` rechts;
    jede der vier Popup-Zellen ist ein sichtbarer Ecken-Glyph.
+4. „Da ist jetzt etwas schief gelaufen. Das Komma ist jetzt redundant auf At und Minus. Ist irgend
+   ein Zeichen entfallen, was hier vorher erreichbar war? So wie es jetzt ist, würde ich das Plus
+   in die linke Ecke der Minus-Taste stecken und das Komma dafür in die rechte Ecke des At."
+   — Ent-Redundanz-Korrektur: das Komma nur noch rechts auf `@`, das `+` als linke Ecke auf die
+   Minus-Taste. Die Analyse-Antwort vorab: **kein Zeichen war entfallen** (alle vier vor der Runde
+   erreichbaren Zeichen blieben erreichbar — `+` war sogar schneller geworden: ein Slide links
+   statt zwei Slides rechts im alten `@`-Popup); die Redundanz war real, der Vorschlag hebt sie.
 
-**Bewertung (Agent, 2026-12-10): zustimmend.** Die Aufteilung ist mechanisch sauber
-(§1 „Mechanik verifiziert") und semantisch sauber: jede Taste hat genau einen Job, und jede der
-vier Popup-Zellen trägt ihren sichtbaren Ecken-Glyph — `@` mit dem Empfänger-Trenner als rechter
-Ecke (Geradeaus-Langdruck-Release committet das Komma, die Vor-Auswahl der Eckreihe) und dem
-Plus als linker Ecke (Slide links), Minus-Taste mit dem Komma als linker Ecke (Slide links) und
-dem Unterstrich als rechter Ecke (Geradeaus-Release, exakt wie vor D-645). Der D-499-Teil-Call
-(`,` im `@`-Popup sei Unsinn) wird für das *Feld* bewusst supersediert; `:` `;` bleiben überall
-aus der Reihe draußen. Keine offenen Restfragen.
+**Bewertung (Agent, 2026-12-10): zustimmend, zu allen vier Stufen.** Die Aufteilung ist mechanisch
+sauber (§1 „Mechanik verifiziert") und semantisch sauber: die Minus-Taste besitzt die Adress-
+Interpunktion (`-` Tap, `+`/`_` Ecken), die `@`-Taste die Adresse und ihren Trenner. Die Korrektur
+(Stufe 4) hebt die einzige echte Schwäche der ersten Form — das Komma auf zwei Tasten — und macht
+den verbleibenden Weg zum schnellstmöglichen: die `@`-Taste wird zur Einzel-Ecken-Taste der
+D-634-`!`-Form, der Geradeaus-Langdruck-Release committet das Komma direkt ohne Popup. Konsequenz,
+bewusst akzeptiert: das Komma hat nur noch diesen einen Weg (der eigene Satz „Das Komma eher
+selten" trägt das). Der D-499-Teil-Call (`,` im `@`-Popup sei Unsinn) wird für das *Feld* bewusst
+supersediert; `:` `;` bleiben überall aus der Reihe draußen. Keine offenen Restfragen.
 
 ## 4. Umsetzung
 
 - `KeyboardLayout.kt`:
-  - `EMAIL_AT_ALTERNATIVES` bekommt die neue Eckreihe-Form: `val EMAIL_AT_ALTERNATIVES =
-    listOf(EMAIL_PLUS_ALT, EMAIL_COMMA_ALT)` (D-526-Straddle: linke Ecke, rechte Ecke), dazu
-    `const val EMAIL_COMMA_ALT = ","` und `const val EMAIL_PLUS_ALT = "+"` sowie
-    `val EMAIL_DASH_ALTERNATIVES = listOf(EMAIL_COMMA_ALT, "_")`.
-  - `emailBottomRow()`: `charKey('@', hint = EMAIL_COMMA_ALT, leftHint = EMAIL_PLUS_ALT,
-    alternatives = EMAIL_AT_ALTERNATIVES, …)` (Dual-Ecke, Vor-Auswahl rechte Ecke — der
-    Geradeaus-Langdruck-Release committet das Komma) und `charKey('-', hint = "_",
-    leftHint = EMAIL_COMMA_ALT, alternatives = EMAIL_DASH_ALTERNATIVES, …)`.
-  - KDocs nachziehen: COMMA_ALTERNATIVES-Block (Verweis auf die neue `EMAIL_AT_ALTERNATIVES`-Form),
-    emailBottomRow, neuer Datenblock für die drei Konstanten mit der D-499→D-645-Archäologie.
-- Tests (`KeyboardLayoutTest`): D-499-`@`-Test → D-645 (`@`-Ecken `+`|`,`, Alternativen
-  `["+", ","]`, `isDualCornerStraddle == true`, Release-Default `,`); Bindestrich-Test → D-645
-  (Ecken `,`|`_`, Alternativen `[", "_"]`, `isDualCornerStraddle == true`, Release-Default `_`);
-  Reihenform-/TLD-/URL-Prioritäts-Pins bleiben. Die fünf Geometrie-Sonden bleiben unverändert
-  grün. Kein Gesten-Code, keine Strings, kein Setting, kein Tip — KeyGesture-/SwipeThreshold-Pins
-  unberührt; RebuildGuard unberührt (keine Proportions-Änderung).
+  - `EMAIL_AT_ALTERNATIVES` ist mit der Korrektur ganz entfallen (die Erstform `["+", ","]` kam nie
+    über den 1.4.42-Glance hinaus); übrig bleiben `const val EMAIL_COMMA_ALT = ","`,
+    `const val EMAIL_PLUS_ALT = "+"` und
+    `val EMAIL_DASH_ALTERNATIVES = listOf(EMAIL_PLUS_ALT, "_")` (D-526-Straddle: linke Ecke,
+    rechte Ecke).
+  - `emailBottomRow()`: `charKey('@', hint = EMAIL_COMMA_ALT, …)` (Einzel-Ecke, Direkt-Commit —
+    die D-634-`!`-Form) und `charKey('-', hint = "_", leftHint = EMAIL_PLUS_ALT, alternatives =
+    EMAIL_DASH_ALTERNATIVES, …)`.
+  - KDocs nachziehen: COMMA_ALTERNATIVES-Block (Verweis statt auf die entsorgte Liste auf die
+    Ecken-Daten), emailBottomRow, neuer Datenblock für die drei Konstanten mit der
+    D-499→D-645-Archäologie inkl. Ent-Redundanz-Korrektur.
+- Tests (`KeyboardLayoutTest`): D-499-`@`-Test → D-645 (`@`-Einzel-Ecke `,`, keine Alternativen,
+  `longPressSymbol == ","`); Bindestrich-Test → D-645 (Ecken `+`|`_`, Alternativen `["+", "_"]`,
+  `isDualCornerStraddle == true`); Reihenform-/TLD-/URL-Prioritäts-Pins bleiben. Die fünf
+  Geometrie-Sonden bleiben unverändert grün. Kein Gesten-Code, keine Strings, kein Setting,
+  kein Tip — KeyGesture-/SwipeThreshold-Pins unberührt; RebuildGuard unberührt (keine
+  Proportions-Änderung).
 - `rules/version-bump.md`: ein Abschluss-Bump als eigener Commit nach grüner Vollsuite je Variante,
   vor dem Geräte-Schnell-Build.
 
@@ -142,15 +153,14 @@ aus der Reihe draußen. Keine offenen Restfragen.
 
 ## 6. Geräte-Checkliste
 
-- E-Mail-Feld fokussieren → Reihe `!?#` · `@` · `-` · Space · `.` · ↵; `@` zeigt `+` links und
-  `,` rechts, die Minus-Taste zeigt `,` links und `_` rechts (alle vier Zeichen sichtbar).
-- Langdruck auf `@` → Eckreihe `+ ,`, Geradeaus-Release tippt `,` (der Empfänger-Trenner);
-  Slide links tippt `+`; Tap tippt weiter `@`.
-- Langdruck auf der Minus-Taste → Eckreihe `, _`, Geradeaus-Release tippt `_` (wie vor D-645);
-  Slide links tippt `,`; Tap tippt weiter `-`.
+- E-Mail-Feld fokussieren → Reihe `!?#` · `@` · `-` · Space · `.` · ↵; `@` zeigt `,` rechts,
+  die Minus-Taste zeigt `+` links und `_` rechts (alle vier Zeichen sichtbar, je genau einmal).
+- Langdruck auf `@` → Komma direkt, kein Popup (Einzel-Ecken-Form); Tap tippt weiter `@`.
+- Langdruck auf der Minus-Taste → Eckreihe `+ _`, Geradeaus-Release tippt `_` (wie vor D-645);
+  Slide links tippt `+`; Tap tippt weiter `-`.
 - Mehrere Empfänger tippen: `a@b.de` → Langdruck `@` (Geradeaus-Release Komma) → nächsten
-  Vorschlag/Adresse; alternativ Komma über Slide links auf der Minus-Taste.
-- Plus-Adresse `user+tag@x.de`: `+` über Slide links auf `@`.
+  Vorschlag/Adresse.
+- Plus-Adresse `user+tag@x.de`: `+` über Slide links auf der Minus-Taste.
 - Punkt-Popup unverändert (TLD-Liste + `.net`); `!?#` → Zahl-Ebene unverändert.
 - Buchstabenreihe, URL-Reihe und Symbolseiten unangetastet; Wisch-Verhalten im E-Mail-Modus
   unverändert (Seitenwechsel auf Space, kein D-632-Instant-Wisch).
