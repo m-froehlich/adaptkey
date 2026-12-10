@@ -463,5 +463,6 @@
     <string name="d644_keyboard_skin_summary">Внешний вид клавиш, панели подсказок и панелей. Original AdaptKey — классическое оформление; стиль Gboard использует более мягкие цвета, скруглённые клавиши и выделенную клавишу Enter.</string>
     <string name="d644_keyboard_skin_original">Original AdaptKey</string>
     <string name="d644_keyboard_skin_gboard">Стиль Gboard</string>
+    <string name="d642_tip_space_update_chip">✨ Доступно обновление словаря: долгое нажатие на пробел сразу открывает управление языками.</string>
 </resources>
 

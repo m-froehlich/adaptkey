@@ -463,5 +463,6 @@
     <string name="d644_keyboard_skin_summary">Klavišų, pasiūlymų juostos ir skydelių išvaizda. Original AdaptKey – klasikinė išvaizda; Gboard stilius naudoja švelnesnes spalvas, apvalesnius klavišus ir paryškintą Enter klavišą.</string>
     <string name="d644_keyboard_skin_original">Original AdaptKey</string>
     <string name="d644_keyboard_skin_gboard">Gboard stilius</string>
+    <string name="d642_tip_space_update_chip">✨ Laukia žodyno atnaujinimas: palaikykite tarpo klavišą, kad iškart atsivertų kalbų valdymas.</string>
 </resources>
 

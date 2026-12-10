@@ -463,5 +463,6 @@
     <string name="d644_keyboard_skin_summary">Tugmalar, takliflar paneli va panellarning ko‘rinishi. Original AdaptKey – klassik ko‘rinish; Gboard uslubi yumshoqroq ranglar, dumaloqroq tugmalar va ajratilgan Enter tugmasidan foydalanadi.</string>
     <string name="d644_keyboard_skin_original">Original AdaptKey</string>
     <string name="d644_keyboard_skin_gboard">Gboard uslubi</string>
+    <string name="d642_tip_space_update_chip">✨ Lug‘at yangilanishi kutilmoqda: til boshqaruviga to‘g‘ridan-to‘g‘ri o‘tish uchun probel tugmasini bosib turing.</string>
 </resources>
 

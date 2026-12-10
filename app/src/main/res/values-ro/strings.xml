@@ -463,5 +463,6 @@
     <string name="d644_keyboard_skin_summary">Aspectul tastelor, al barei de sugestii și al panourilor. Original AdaptKey este aspectul clasic; stilul Gboard folosește culori mai blânde, taste mai rotunjite și o tastă Enter evidențiată.</string>
     <string name="d644_keyboard_skin_original">Original AdaptKey</string>
     <string name="d644_keyboard_skin_gboard">Stil Gboard</string>
+    <string name="d642_tip_space_update_chip">✨ Te așteaptă o actualizare a dicționarului: ține apăsată bara de spațiu pentru a deschide direct administrarea limbilor.</string>
 </resources>
 

@@ -463,5 +463,6 @@
     <string name="d644_keyboard_skin_summary">Taustiņu, ieteikumu joslas un paneļu izskats. Original AdaptKey ir klasiskais izskats; Gboard stils izmanto maigākas krāsas, apaļākus taustiņus un izceltu taustiņu Enter.</string>
     <string name="d644_keyboard_skin_original">Original AdaptKey</string>
     <string name="d644_keyboard_skin_gboard">Gboard stils</string>
+    <string name="d642_tip_space_update_chip">✨ Gaida vārdnīcas atjauninājumu: turiet atstarpi, lai tieši atvērtu valodu pārvaldību.</string>
 </resources>
 

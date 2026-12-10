@@ -463,5 +463,6 @@
     <string name="d644_keyboard_skin_summary">Izgled tipki, trake s prijedlozima i panela. Original AdaptKey je klasični izgled; Gboard stil koristi mekše boje, zaobljenije tipke i istaknutu tipku Enter.</string>
     <string name="d644_keyboard_skin_original">Original AdaptKey</string>
     <string name="d644_keyboard_skin_gboard">Gboard stil</string>
+    <string name="d642_tip_space_update_chip">✨ Čeka ažuriranje rječnika: držite razmak da se odmah otvori upravljanje jezicima.</string>
 </resources>
 

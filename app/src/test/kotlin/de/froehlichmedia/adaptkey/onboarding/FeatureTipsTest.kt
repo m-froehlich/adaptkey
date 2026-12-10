@@ -129,6 +129,27 @@ class FeatureTipsTest {
     }
     
     @Test
+    fun `the D-642 space-update tip arms exactly once like every event tip`() {
+        val tips = tips()
+        
+        assertTrue(tips.arm(FeatureTipId.SPACE_UPDATE_SHORTCUT, "✨ update waiting"))
+        assertEquals(FeatureTipId.SPACE_UPDATE_SHORTCUT, tips.active?.id)
+        // The one-active rule is the flag-write contract's other half: a rejected arm (another tip
+        // was active at the marker's switch-on) returns false - and the service writes the store
+        // flag only after a successful arm, so nothing is marked shown and the next marker-visible
+        // refresh tries again (the D-642 self-healing).
+        assertFalse(tips.arm(FeatureTipId.AUTOCORRECT, "the active tip wins"))
+        assertEquals("✨ update waiting", tips.active?.chipText)
+        
+        // And after the budget ends it, the trigger may arm it again (the store keeps it silent on
+        // device; the machine's own contract is untouched).
+        tips.onWordCommitted()
+        tips.onWordCommitted()
+        assertNull(tips.active)
+        assertTrue(tips.arm(FeatureTipId.SPACE_UPDATE_SHORTCUT, "again"))
+    }
+    
+    @Test
     fun `every feature tip id - the D-632 one included - derives a unique store key`() {
         // The persistence contract behind "resetAll() deckt ihn": FeatureTipStore.resetAll() and the
         // backup exclusion both iterate FeatureTipId.entries and match by the KEY_PREFIX, so a new
@@ -137,6 +158,7 @@ class FeatureTipsTest {
         val keys = FeatureTipId.entries.map { FeatureTipStore.keyFor(it) }
         assertEquals(FeatureTipId.entries.size, keys.toSet().size)
         assertTrue(keys.contains("feature_tip_shown_alt_swipe"))
+        assertTrue(keys.contains("feature_tip_shown_space_update_shortcut"))
         assertTrue(keys.all { it.startsWith(FeatureTipStore.KEY_PREFIX) })
     }
 }

@@ -463,5 +463,6 @@
     <string name="d644_keyboard_skin_summary">Wygląd klawiszy, paska podpowiedzi i paneli. Original AdaptKey to klasyczny wygląd; styl Gboard używa łagodniejszych kolorów, bardziej zaokrąglonych klawiszy i wyróżnionego klawisza Enter.</string>
     <string name="d644_keyboard_skin_original">Original AdaptKey</string>
     <string name="d644_keyboard_skin_gboard">Styl Gboard</string>
+    <string name="d642_tip_space_update_chip">✨ Czeka aktualizacja słownika: przytrzymaj spację, aby od razu otworzyć zarządzanie językami.</string>
 </resources>
 

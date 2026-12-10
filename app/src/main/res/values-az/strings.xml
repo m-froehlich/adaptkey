@@ -463,5 +463,6 @@
     <string name="d644_keyboard_skin_summary">Düymələrin, təklif zolağının və panellərin görünüşü. Original AdaptKey – AdaptKey-in klassik görünüşüdür; Gboard üslubu daha yumşaq rənglər, daha yumru düymələr və vurğulanmış Enter düyməsi istifadə edir.</string>
     <string name="d644_keyboard_skin_original">Original AdaptKey</string>
     <string name="d644_keyboard_skin_gboard">Gboard üslubu</string>
+    <string name="d642_tip_space_update_chip">✨ Lüğət yeniləməsi gözləyir: birbaşa dil idarəetməsinə keçmək üçün boşluq düyməsini basıb saxlayın.</string>
 </resources>
 

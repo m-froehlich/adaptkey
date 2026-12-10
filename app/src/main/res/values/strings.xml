@@ -197,6 +197,9 @@
     <!-- D-632: the instant period/comma alt-popup tip, armed at the first swipe-opened popup.
          Keep every locale's chip format short; the bar is one narrow line. -->
     <string name="d632_tip_alt_swipe_chip">✨ A quick swipe on . or , opens its symbols instantly - slide onto one and lift to type it.</string>
+    <!-- D-642: the space-update-shortcut tip, armed at the update marker's first visible switch-on.
+         Keep every locale's chip format short; the bar is one narrow line. -->
+    <string name="d642_tip_space_update_chip">✨ A dictionary update is waiting: press and hold the space bar to go straight to the language packs.</string>
     <string name="d353_autocorrect_aggressiveness_off">Off</string>
     <string name="d353_autocorrect_aggressiveness_cautious">Cautious</string>
     <string name="d353_autocorrect_aggressiveness_medium">Medium</string>

@@ -71,6 +71,17 @@ enum class FeatureTipId {
     ALT_SWIPE,
     
     /**
+     * D-642: the space-bar update marker's first VISIBLE switch-on (D-593/D-594) - the visible
+     * marker event, never the catalog's mere knowledge of a pending update: armed at the label
+     * refresh whose push actually turns the marker on (the letters surface's labelled space key;
+     * the D-334-suppressed case never arms, the predicate is false there by construction). The chip
+     * teaches the D-595 shortcut - long-press on space opens the language packs screen, highlighted.
+     * Existing installs arm at their next pending-update display; a discarded arming (another tip
+     * active) leaves the flag unwritten, so the next marker-visible refresh tries again.
+     */
+    SPACE_UPDATE_SHORTCUT,
+    
+    /**
      * D-626: the five gesture tips, served sequentially from [GestureTipQueue] for existing
      * installs - gestures have no natural "first use" event (whoever performs one already knows
      * it), so they are SCHEDULED instead: one per keyboard session, in the fixed

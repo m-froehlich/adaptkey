@@ -124,6 +124,7 @@ import de.froehlichmedia.adaptkey.keyboard.PanelNavigation
 import de.froehlichmedia.adaptkey.keyboard.ExtraRowView
 import de.froehlichmedia.adaptkey.keyboard.HapticTier
 import de.froehlichmedia.adaptkey.keyboard.SignFlip
+import de.froehlichmedia.adaptkey.keyboard.SpaceUpdateMarker
 import de.froehlichmedia.adaptkey.keyboard.SymbolLayout
 import de.froehlichmedia.adaptkey.keyboard.VisualCaretServo
 import de.froehlichmedia.adaptkey.language.ActiveLanguageStore
@@ -5438,16 +5439,29 @@ class AdaptKeyService : InputMethodService() {
      * ([LanguagePackCatalog.updateAvailableFor], the exact `LanguagePacksActivity.buildRow()` predicate
      * incl. D-334 suppression, for the active language) - every existing refresh point (language change,
      * first frame, each fresh field) re-reads the stores here, so the marker cannot outlive a completed
-     * install even when the pack page's import flow never notifies the service directly.
+     * install even when the pack page's import flow never notifies the service directly. D-642: right
+     * after that push, the same refresh arms the space-update-shortcut tip behind the marker's own
+     * visibility policy - the trigger is the visible marker event, not the catalog's mere knowledge.
      */
     private fun updateSpaceLabel() {
-        keyboardView?.spaceLabel = languageLabel(activeLanguage)
+        val label = languageLabel(activeLanguage)
+        keyboardView?.spaceLabel = label
         keyboardView?.languageSwipeAvailable = LanguageCycle.alternativeExists(InstalledLanguagesStore.load(this))
-        keyboardView?.spaceUpdateAvailable = LanguagePackCatalog.updateAvailableFor(
+        val spaceUpdateAvailable = LanguagePackCatalog.updateAvailableFor(
             language = activeLanguage,
             isInstalled = activeLanguage in InstalledLanguagesStore.load(this),
             installedVersion = InstalledLanguagesStore.installedVersion(this, activeLanguage),
             suppressedCatalogVersion = InstalledLanguagesStore.suppressedCatalogVersion(this, activeLanguage)
+        )
+        keyboardView?.spaceUpdateAvailable = spaceUpdateAvailable
+        maybeArmSpaceUpdateTip(
+            SpaceUpdateMarker.visible(
+                surface,
+                urlMode,
+                emailMode,
+                languageLabelShown = label.isNotEmpty(),
+                updateAvailable = spaceUpdateAvailable
+            )
         )
     }
     
@@ -8709,6 +8723,27 @@ class AdaptKeyService : InputMethodService() {
      */
     private fun maybeArmAltSwipeTip() {
         maybeArmFeatureTip(FeatureTipId.ALT_SWIPE, getString(R.string.d632_tip_alt_swipe_chip))
+    }
+    
+    /**
+     * D-642: the space-update-shortcut tip, armed at the space-bar update marker's first VISIBLE
+     * switch-on - the trigger is the visible marker event (the frame the user actually sees the
+     * amber fill), never the catalog's mere knowledge of a pending update. [updateSpaceLabel] calls
+     * this right after its marker push, in the same refresh, gated behind [SpaceUpdateMarker.visible]
+     * fed with the very values just pushed: exactly the condition the view's draw evaluates, so the
+     * arming moment is the genuine visible transition. It hangs on the value recomputation, never on
+     * a rebuild side effect - PR 30's equality guards can skip redundant rebuilds and invalidations,
+     * never this fresh check. The D-334-suppressed case never reaches here (the predicate is false
+     * there by construction, so no arming in the suppressed branch). Existing installs arm at their
+     * NEXT pending-update display - documented intent, no retroactive arming; a discarded arming
+     * (another tip active) leaves the store flag unwritten, and the next marker-visible refresh
+     * tries again (self-healing from the arming semantics, D-561's write-at-arming-time).
+     */
+    private fun maybeArmSpaceUpdateTip(markerVisible: Boolean) {
+        if (!markerVisible) {
+            return
+        }
+        maybeArmFeatureTip(FeatureTipId.SPACE_UPDATE_SHORTCUT, getString(R.string.d642_tip_space_update_chip))
     }
     
     /**

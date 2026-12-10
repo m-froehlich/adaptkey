@@ -463,5 +463,6 @@
     <string name="d644_keyboard_skin_summary">El aspecto de las teclas, la barra de sugerencias y los paneles. Original AdaptKey es el aspecto clásico; el estilo Gboard usa colores más suaves, teclas más redondeadas y una tecla Intro destacada.</string>
     <string name="d644_keyboard_skin_original">Original AdaptKey</string>
     <string name="d644_keyboard_skin_gboard">Estilo Gboard</string>
+    <string name="d642_tip_space_update_chip">✨ Hay una actualización de diccionario esperando: mantén pulsada la barra espaciadora para ir directo a la gestión de idiomas.</string>
 </resources>
 

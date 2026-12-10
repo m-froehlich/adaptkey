@@ -463,5 +463,6 @@
     <string name="d644_keyboard_skin_summary">Tuşların, öneri çubuğunun ve panellerin görünümü. Original AdaptKey, klasik görünümdür; Gboard stili daha yumuşak renkler, daha yuvarlak tuşlar ve vurgulu bir Enter tuşu kullanır.</string>
     <string name="d644_keyboard_skin_original">Original AdaptKey</string>
     <string name="d644_keyboard_skin_gboard">Gboard stili</string>
+    <string name="d642_tip_space_update_chip">✨ Bir sözlük güncellemesi bekliyor: dil yönetimine doğrudan gitmek için boşluk çubuğuna uzun basın.</string>
 </resources>
 

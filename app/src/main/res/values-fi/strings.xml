@@ -463,5 +463,6 @@
     <string name="d644_keyboard_skin_summary">Näppäinten, ehdotuspalkin ja paneelien ulkoasu. Original AdaptKey on klassinen ulkoasu; Gboard-tyyli käyttää pehmeämpiä värejä, pyöreämpiä näppäimiä ja korostettua Enter-näppäintä.</string>
     <string name="d644_keyboard_skin_original">Original AdaptKey</string>
     <string name="d644_keyboard_skin_gboard">Gboard-tyyli</string>
+    <string name="d642_tip_space_update_chip">✨ Sanakirjapäivitys odottaa: paina välilyöntiä pohjassa, niin kielenhallinta avautuu suoraan.</string>
 </resources>
 

@@ -522,5 +522,6 @@
     <string name="d644_keyboard_skin_summary">Η εμφάνιση των πλήκτρων, της γραμμής προτάσεων και των πάνελ. Το Original AdaptKey είναι η κλασική εμφάνιση· το στυλ Gboard χρησιμοποιεί πιο απαλά χρώματα, πιο στρογγυλά πλήκτρα και τονισμένο πλήκτρο Enter.</string>
     <string name="d644_keyboard_skin_original">Original AdaptKey</string>
     <string name="d644_keyboard_skin_gboard">Στυλ Gboard</string>
+    <string name="d642_tip_space_update_chip">✨ Μια ενημέρωση λεξικού περιμένει: κρατήστε πατημένο το πλήκτρο διαστήματος για να ανοίξει απευθείας η διαχείριση γλωσσών.</string>
 </resources>
 

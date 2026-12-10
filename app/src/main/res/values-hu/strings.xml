@@ -463,5 +463,6 @@
     <string name="d644_keyboard_skin_summary">A billentyűk, a javaslatsáv és a panelek megjelenése. Az Original AdaptKey a klasszikus megjelenés; a Gboard stílus lágyabb színeket, kerekebb billentyűket és kiemelt Enter billentyűt használ.</string>
     <string name="d644_keyboard_skin_original">Original AdaptKey</string>
     <string name="d644_keyboard_skin_gboard">Gboard stílus</string>
+    <string name="d642_tip_space_update_chip">✨ Szótár-frissítés vár: tartsd lenyomva a szóközt, és rögtön megnyílik a nyelvkezelés.</string>
 </resources>
 

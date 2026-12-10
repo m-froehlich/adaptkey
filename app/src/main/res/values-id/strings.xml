@@ -463,5 +463,6 @@
     <string name="d644_keyboard_skin_summary">Tampilan tombol, bilah saran, dan panel. Original AdaptKey adalah tampilan klasik; gaya Gboard memakai warna lebih lembut, tombol lebih bulat, dan tombol Enter yang disorot.</string>
     <string name="d644_keyboard_skin_original">Original AdaptKey</string>
     <string name="d644_keyboard_skin_gboard">Gaya Gboard</string>
+    <string name="d642_tip_space_update_chip">✨ Ada pembaruan kamus menunggu: tahan bilah spasi untuk langsung membuka pengelolaan bahasa.</string>
 </resources>
 

@@ -463,5 +463,6 @@
     <string name="d644_keyboard_skin_summary">Klahvide, soovituste riba ja paneelide välimus. Original AdaptKey on klassikaline välimus; Gboardi stiil kasutab pehmemaid värve, ümaramaid klahve ja esiletõstetud sisestusklahvi.</string>
     <string name="d644_keyboard_skin_original">Original AdaptKey</string>
     <string name="d644_keyboard_skin_gboard">Gboardi stiil</string>
+    <string name="d642_tip_space_update_chip">✨ Sõnaraamatu värskendus ootab: hoidke tühikuklahvi all, siis avaneb keelhaldus kohe.</string>
 </resources>
 

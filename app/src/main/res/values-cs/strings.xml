@@ -463,5 +463,6 @@
     <string name="d644_keyboard_skin_summary">Vzhled kláves, lišty návrhů a panelů. Original AdaptKey je klasický vzhled; styl Gboard používá jemnější barvy, kulatější klávesy a zvýrazněnou klávesu Enter.</string>
     <string name="d644_keyboard_skin_original">Original AdaptKey</string>
     <string name="d644_keyboard_skin_gboard">Styl Gboard</string>
+    <string name="d642_tip_space_update_chip">✨ Čeká aktualizace slovníku: podržte mezerník a rovnou se otevře správa jazyků.</string>
 </resources>
 
