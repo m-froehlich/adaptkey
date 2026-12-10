@@ -14,6 +14,7 @@ import de.froehlichmedia.adaptkey.dictionary.PendingBlacklistEntry
 import de.froehlichmedia.adaptkey.dictionary.SqliteDictionaryStore
 import de.froehlichmedia.adaptkey.language.InstalledLanguagesStore
 import de.froehlichmedia.adaptkey.language.Language
+import de.froehlichmedia.adaptkey.keyboard.KeyProportions
 import de.froehlichmedia.adaptkey.settings.SettingsStore
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -259,6 +260,30 @@ class BackupExporterImporterRoboTest {
         assertEquals("off", prefs.getString(SettingsStore.KEY_COMBINED_KEY_MODE, null))
         assertFalse(prefs.contains(SettingsStore.KEY_LEGACY_APOSTROPHE_KEY))
         assertFalse(prefs.contains(SettingsStore.KEY_SYMBOL_KEY))
+    }
+    
+    @Test
+    fun importingAnOldBackupStillCarryingTheRemovedSpaceWeightKeyImportsWithoutError() {
+        val context = RuntimeEnvironment.getApplication()
+        val bundle = BackupBundle(
+            formatVersion = BackupBundle.CURRENT_FORMAT_VERSION,
+            appVersionName = "1.4.40",
+            exportedAtEpochMillis = 0L,
+            // D-638: a pre-D-638 export can still carry the removed slider's key. The documented
+            // unknown-key fallthrough applies - no migration construct, by decision: the import
+            // writes the integer verbatim into the prefs (where exportableSettings' own
+            // any-other-key fallback carries it along on later exports), and nothing reads it
+            // anymore - the keyboard's space weight stays the pinned SPACE_WEIGHT (3.2) constant.
+            // The key is a literal on purpose: nothing in main code may reference it.
+            settings = mapOf<String, Any>("c01_space_weight" to 250),
+            credentials = emptyList(),
+            languages = emptyMap()
+        )
+        
+        BackupImporter.import(context, bundle)
+        
+        assertEquals(250, SettingsStore.prefs(context).getInt("c01_space_weight", -1))
+        assertEquals(KeyProportions.DEFAULT, SettingsStore.load(context).keyProportions)
     }
     
     @Test
