@@ -958,6 +958,84 @@ gelöst.** Device-Runde: größtenteils bestätigt (Chips, Kontraktionen, stille
   (ABGESCHLOSSEN-Header, ein-Datei-git-mv), History §642 + Abschluss-Absatz. Thema geschlossen.
 
 
+- **D-646 [Doppel-Shift-Case-Migration: die nachträgliche Case-Änderung migriert die Lern-Evidenz - gelernter Eintrag recaset atomar (Freq/Tags/Lemma erhalten, D-639-`user_edited`-Stamp als Stock-Purge-Schutz), gebündeltes Wort lernt den neuen Case direkt als bewusster Override (Nutzer-Call, kein D-606-Chip), Rückweg löscht den Override ohne Blacklist-Eintrag, weder-noch schreibt nichts; Bigramme/Trigramme bleiben (Fold-Keys, `canonicalWordFor` resolviert die neue Surface), Pending-Zähler unberührt] - IMPLEMENTIERT, Geräte-Abnahme ausstehend (2026-12-10, Reihenfolge-Chip 12 der erweiterten Runde; Chip 10/D-641 bleibt bewusst für den Schlussakt geparkt; Plan `double-shift-case-round.md` bleibt bis zur Geräte-Bestätigung in doc/plan/).**
+  Nutzer-Anfrage (2026-12-10): "Wenn ich ein Wort nachträglich mit doppel Shift im Case anpasse, müssen die
+  Learnings und Bigramme angepasst werden. Heißt: Unlearn auf dem vorherigen Case und Learn auf dem neuen."
+  („Leanings" des Nutzers = Learnings gedeutet; Touch-Zonen sind per-Key und case-fremd - bewusst nicht Teil
+  dieser Migration.) Befund re-lokalisiert gegen 1.4.46/682, vor dem Anfassen: der Doppel-Tapp-Pfad
+  (handleShift -> toggleWordStartImmediate -> flipFirstInComposing, `WordEndShift.flipFirst`) änderte nur
+  den Text - der case-locked Commit läuft verbatim über `commitVerbatim` -> `learnWord`, dessen
+  LEARNED-Zweig die gelernte Zeile mit ihrer festgeschriebenen Schreibweise verstärkt: ein gelerntes "msci"
+  blieb "msci", egal wie oft der Nutzer den Text zu "MSCI" kippte - die gemeldete Lücke. Override-Territorium
+  (D-264/D-439), D-606 (Bestätigungs-Chip + case-sensible Blacklist), D-639-Purge (verschont
+  `user_edited`-Zeilen), fold-keyed PendingLearnStore und Bigramm-/Trigramm-Tabellen mit
+  `canonicalWordFor` verifiziert; `reclaimWordAtCaret` als gemeinsamer Trichter von Manuellem
+  Reclaim-Chip, Reaktiv-Reclaim und Backspace-Reclaims bestätigt.
+  Nutzer-Call (2026-12-10, gebündelt vor dem Bau der betroffenen Teile): der Override auf gebündelten
+  Wörtern lernt DIREKT (Empfehlung des Plans übernommen - Doppel-Shift ist stärkere, explizitere Intent
+  als das stille Tippen, für das D-606 die Bestätigung erfand); die Tip-Texte sind freigegeben mit
+  "groß/klein" statt "den Case".
+  Umsetzung (5ca12b69): `CaseLearningMigration` (Dictionary-Paket, Sqlite-getypt wie
+  `LearnedStockPurge`s Sweep-Parameter) mit vier dokumentierten Ausgängen - Zweig 1 recaset den gelernten
+  Eintrag atomar (`recaseLearnedWord` + `markLearnedUserEdited`, das Editor-Save-Paar; Freq/Tags/Lemma
+  erhalten, `last_touched` refreshed), der Stamp ist der D-639-Purge-Schutz, wenn ein künftiges
+  Pack-Update genau die neue Schreibweise liefert (die recaste Surface weicht dem heutigen Bundle
+  konstruktiv - eine mit der gebündelten identische Surface ist Zweig 3); Zweig 2 lernt den neuen Case
+  eines gebündelten Worts als expliziten D-264/D-439-Override in einem `learn()`-Write (Seed-Freq 1,
+  kein eigener N-Gramm-Kontext, gleicher Stamp; auch über ein D-606-Casing-Veto hinaus - das Veto regelt
+  stille Promotions, der Hand-Flip ist die spätere stärkere Entscheidung - aber nie über die
+  Wort-Blacklist: ein endgültig abgelehntes Wort bleibt abgelehnt); Zweig 3 ist der Rückweg - Override
+  vorhanden und der Flip zurück auf den gebündelten Case löscht den Eintrag via `forget()`, bewusst OHNE
+  Blacklist-Eintrag (eine bewusste Rücknahme ist keine Ablehnung); Zweig 4 (weder gebündelt noch gelernt,
+  oder die Zeile trägt den neuen Case bereits) schreibt nichts und ist dokumentiert. Service:
+  `toggleWordStartImmediate` fängt das Pre-Flip-Token und hängt nach dem echten Flip
+  `migrateLearnedCasing` an - die Entscheidungslektüre wartet unter `dictionaryWriter.
+  awaitWritesTouching` (die learnWord/D-606-Await-Konvention, PR 33s geordneter Writer), die Migration
+  läuft als EIN Write-Task in einer non-exklusiven `inWriteTransaction`, geordnet mit jedem anderen
+  Dictionary-Write, sodass die Verstärkung des eigenen Commits dahinter durchläuft (deren `awaitIdle`);
+  der millisekunden-kurzlebige In-Memory-Bootstrap-Store wird übersprungen und dokumentiert.
+  Tests: `CaseLearningMigrationRoboTest` +6 (Recase mit Freq-Erhalt + Bigramm-/Trigramm-Resolution der
+  neuen Surface + Purge-Überleben, Direkt-Lern-Override mit Purge-Überleben, Rückweg mit N-Gramm-Fallback
+  und ohne Blacklist-Zeile, Ohne-Evidenz-No-Op, Bereits-gespeicherten-Case-No-Op, Blacklist-Veto).
+  Gezielte Suiten grün (CaseLearningMigrationRoboTest, SqliteDictionaryStoreRoboTest). Kein Bump in
+  diesem Commit.
+
+
+- **D-647 [Doppel-Shift-Case-Tips: zwei einmalige Tips auf dem generischen FeatureTips-Kanal - Tip A (CASE_CHANGE) armiert nach dem ersten abgeschlossenen nachträglichen Case-Wechsel und erklärt den Trick in voller Breite (Weiterkippen, Lern-Daten wandern mit), Tip B (RECLAIM_CASE) armiert beim ersten erfolgreichen nachträglichen Reclaim und lehrt genau diesen Trick; Unterdrückungsregel: ist der Case-Wechsel direkt demonstriert (Tip A gefeuert), armiert Tip B nie - die Demonstration ersetzt die Lehre] - IMPLEMENTIERT, Geräte-Abnahme ausstehend (2026-12-10, Reihenfolge-Chip 12 der erweiterten Runde).**
+  Nutzer-Anfrage (2026-12-10): "Wenn ich nachträglich mit Doppel-Shift den Case ändere, soll ein
+  entsprechender Tip of the Day angezeigt werden. Ein weiterer Tip of the Day soll genau darauf
+  aufmerksam machen: Wenn ich ein Wort nachträglich reclaime, soll der Tip sagen, dass man mit
+  Doppel-Shift den Case ändern kann. Macht man das direkt, wird der Tip über die Aktion unterdrückt."
+  Umsetzung (67f9b15a): zwei `FeatureTipId`-Einträge in der D-619/D-632/D-642-Arming-Form - CASE_CHANGE
+  armiert in `toggleWordStartImmediate` nach dem Migrations-Aufruf des echten Flips (Text-Rewrite und
+  Migration haben beide gelaufen, der Takeover landet beim nächsten ordentlichen Refresh, nie über dem
+  Aktionsmoment selbst); RECLAIM_CASE armiert beim ersten erfolgreichen nachträglichen Reclaim - der
+  Success-Tail von `reclaimWordAtCaret`, nach dessen eigenem `refreshSuggestions`, ganz gleich welcher
+  Pfad den Reclaim ausführte (Manueller Reclaim-Chip, Reaktiv-Reclaim am Caret, Backspace-Reclaims -
+  alle laufen durch die eine Funktion). Die Unterdrückungsregel als reine `DoubleShiftTipPolicy` über
+  die frische `FeatureTipStore.isShown(CASE_CHANGE)`-Lektüre an der Arming-Stelle (nie gecacht, der
+  Reset im Feature-Katalog wirkt ohne Neustart), und der interne Reclaim des Doppel-Shifts reicht
+  `fromDoubleShift` durch, damit der Mid-Action-Reclaim Tip B nie für genau den Flip armieren kann, den
+  der Nutzer gerade ausführt. Strings: `d647_tip_case_change_chip` + `d647_tip_reclaim_case_chip` in
+  allen 32 Locale-strings.xml (EN + DE-Wortlaut nach dem Nutzer-Call - "groß/klein" statt "den Case" -,
+  die 31 Übersetzungen via scratchpad/d647_strings.py, bytewise CRLF-erhaltend vor dem schließenden
+  resources-Tag, je genau +2 Zeilen, CRLF-Zahlen je Datei verifiziert, Terminologie je Locale von den
+  f34-Strings desselben Features gespiegelt; Entwürfe nach der D-478-Regel). Tests: `FeatureTipsTest` +2
+  (beide Tips armieren genau einmal wie jeder Ereignis-Tip - Ein-Aktiv-Verweigerung, Budget, Re-Arm -
+  plus Unterdrückungs-Pin: Tip B armiert nur, solange der Case-Wechsel NICHT demonstriert ist) und der
+  strukturelle Store-Key-Pin erweitert (`feature_tip_shown_case_change` +
+  `feature_tip_shown_reclaim_case`); `UiLocaleConsistencyTest` grün (32 Locale-Ordner, gleiche Namen +
+  Platzhalter). Kein Service-Harness für die Trigger-Stellen (D-619/D-632/D-642-Präzedenz). Vollsuite
+  je Variante grün (2.402, 0 Fehler, +8 gegen den Vorrundenstand 2.394). Abschluss-Bump 1.4.46 -> 1.4.47
+  (682 -> 683) als eigener Commit nach der grünen Suite, vor dem Device-Glance-Build (Release-Variante
+  für den Glance - das Zertifikat muss zur installierten App passen; rules/version-bump.md).
+  Geräteläufe: Wort tippen/committen -> Doppel-Shift -> die Folge-Wort-Chips respektieren den neuen
+  Case; Gelernt-Editor zeigt die neue Schreibweise (mit Flag-Schutz gegen den Stock-Purge); Pack-Update
+  frisst die recaste Zeile nicht; gebündeltes Wort -> Doppel-Shift erzeugt den Override direkt
+  (Nutzer-Call); Rückweg (Override -> Stock-Case) löscht den Override; Tips je Regel einmalig;
+  Reclaim-Tip armiert nie nach einer demonstrierten Case-Änderung. Push fährt der Nutzer selbst.
+
+
 - **D-645 [E-Mail-Komma: `@` trägt das Komma als einzelne rechte Ecke (Geradeaus-Langdruck-Release tippt den Empfänger-Trenner, kein Popup — die D-634-Form), die Minus-Taste bleibt die Voll-Taste (Tap `-`, Langdruck-Release `_`) und zeigt das Plus als linke Ecke; alle vier Zeichen sichtbar, je genau einmal] - RESOLVED, device-confirmed (2026-12-10, Gerätezyklus auf 1.4.43/679: "Gut, so gefällt mir das. Bitte abschließen."): die E-Mail-Unterreihe hatte nie ein Komma (die Komma-Taste der Buchstabenreihe ist dort das `@`), To-Felder mit mehreren Adressen waren nicht tippbar.**
   Nutzer-Anfrage (2026-12-10): "Auf der E-Mail-Tastatur fehlt die Möglichkeit ein Komma zu tippen. Wenn ich mehrere Adressen in ein Feld eingeben will, werden sie per Komma getrennt. Bitte mach mir einen Vorschlag, wo es am besten unterzubringen ist." Plan `email-mode-comma.md` (Topics-Zeile im Einführungs-Commit dcce3e9e, nächste freie D-646); Befund: `emailBottomRow` (eine geteilte Reihe aller sechs Geometrien, Summe 8.6), D-499-`@`-Popup `[- _ +]` mit `-` als Langdruck-Default, D-632-Sofortwisch im E-Mail-Modus bewusst aus, Popups nur per Langdruck.
   Calls im Dialog (vier Schärfungen, alle 2026-12-10): (1) Nutzer-Umtaufe statt Plan-Empfehlung — `@` nur noch das Komma als Ecke, `-`/`_` als redundant auf der Nachbartaste verworfen, Minus-Taste bleibt wie sie ist und bekommt das Komma als linke Ecke; (2) "Das Minus ist einfach zu wichtig für so viele Adressen. Braucht man dauernd. Das Komma eher selten." — der Bindestrich bleibt Voll-Taste, kein Tap für das Komma; dazu `+` zunächst hinter `_` als drittes Alt auf die Minus-Taste; (3) "Nein, anders. Das Plus kommt als linkes Eck-Symbol auf At. Dann sind alle Zeichen sichtbar." — Finalstand: `@` mit `+` | `,`, Minus mit `,` | `_`, jede der vier Popup-Zellen ein sichtbarer Ecken-Glyph. (4) „Da ist jetzt etwas schief gelaufen. Das Komma ist jetzt redundant auf At und Minus. Ist irgend ein Zeichen entfallen, was hier vorher erreichbar war?“ — Ent-Redundanz: das `+` wandert als linke Ecke auf die Minus-Taste, das Komma bleibt nur rechts auf `@`. Analyse-Antwort vorab: KEIN Zeichen war entfallen (alle vier vor der Runde erreichbaren Zeichen blieben erreichbar, `+` sogar schneller geworden — ein Slide links statt zwei Slides rechts im alten Popup); die Redundanz war real. Bewertung (Agent): zustimmend zu allen vier Stufen, mechanisch vor dem Bau verifiziert (`isDualCornerStraddle` erkennt die Straddle-Form über leftHint/hint, die D-526-Eckreihe wählt die rechte Ecke als Release-Default vor); D-499s Komma-Ausschluss gilt für EINE Adresse, das Feld trägt mehrere — bewusst supersediert, `:` `;` bleiben überall draußen.

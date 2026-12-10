@@ -1,7 +1,19 @@
 # AdaptKey — Plan: Doppel-Shift-Case-Runde (Learning-Migration + zwei Tips)
 
-**Status: OFFEN — Planung (2026-12-10); Reihenfolge-Chip 12 der erweiterten Runde (Chip 10/D-641 bleibt
-bewusst für den Schlussakt geparkt), Umsetzung noch nicht begonnen.**
+**Status: IMPLEMENTIERT (2026-12-10, Reihenfolge-Chip 12 der erweiterten Runde; Chip 10/D-641 bleibt
+bewusst für den Schlussakt geparkt): M1-Migration als `CaseLearningMigration` (Recase atomar +
+D-639-`user_edited`-Stamp, Override direkt gelernt per Nutzer-Call, Rückweg löscht ohne
+Blacklist-Eintrag, weder-noch dokumentiert nicht-lernend, Writer-Ordnung über `awaitWritesTouching`
++ eine Write-Task), M2-Tips als `CASE_CHANGE`/`RECLAIM_CASE` mit der `DoubleShiftTipPolicy`-Unterdrückung,
+Strings in allen 32 Locale-Ordnern (bytewise CRLF-erhaltend), Tests +8 (`CaseLearningMigrationRoboTest`
++6, `FeatureTipsTest` +2 + erweiterter Store-Key-Pin), Vollsuite je Variante grün (2.402, 0 Fehler).
+Abschluss-Bump 1.4.47/683 als eigener Commit nach der grünen Suite, vor dem Device-Glance-Build
+(Release-Variante - das Zertifikat muss zur installierten App passen). Geräte-Abnahme ausstehend: Wort
+tippen/committen -> Doppel-Shift -> Folge-Wort-Chips respektieren den neuen Case; Gelernt-Editor zeigt
+die neue Schreibweise (Flag-Schutz); Pack-Update frisst die recaste Zeile nicht; gebündeltes Wort ->
+Doppel-Shift erzeugt den Override; Rückweg (Override -> Stock-Case) löscht den Override; Tips je Regel
+einmalig; Reclaim-Tip nur ohne vorherige Case-Demonstration. Der Plan bleibt bis zur Nutzer-Bestätigung
+in `doc/plan/` (dann git mv nach `done/` mit ABGESCHLOSSEN-Header).**
 
 Origin: Nutzer-Anfrage (2026-12-10), zwei Teile über dieselbe Funktion (die nachträgliche Case-Änderung per
 Doppel-Shift):

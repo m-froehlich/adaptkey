@@ -30125,3 +30125,90 @@ the feature catalog re-arms at the next marker display (existing installs arm at
 pending-update display - documented intent). Plan `space-update-shortcut-tip.md` moved to done/ with
 the ABGESCHLOSSEN header (folder and header in sync per the plan README's rule 9 - the one-file git
 mv, nothing else changes); the topic is closed. Push rides the user's explicit instruction.
+
+## §643 - the retroactive double-shift case change migrates the learnings, plus its two tips (implementation round, device acceptance pending)
+
+The round (order chip 12 of the extended batch; chip 10 = D-641 stays deliberately parked for the
+finale) implements plan `double-shift-case-round.md`: two halves over the same gesture, the
+after-the-fact case change via double-tap on Shift.
+
+Origin request (2026-12-10), the user's own words: "Wenn ich ein Wort nachträglich mit doppel Shift
+im Case anpasse, müssen die Learnings und Bigramme angepasst werden. Heißt: Unlearn auf dem
+vorherigen Case und Learn auf dem neuen." - and for the tips: a tip of the day when the case is
+changed retroactively, plus one armed at the first retroactive reclaim teaching exactly that trick,
+suppressed when the case change is performed directly. The books' addendum: the request's
+"Leanings" read as "Learnings"; touch zones are per-key and case-foreign - deliberately not part of
+this migration.
+
+Befund re-localized against 1.4.46/682 (the chip re-verified before touching anything): the
+double-tap path lives in handleShift -> toggleWordStartImmediate -> flipFirstInComposing
+(WordEndShift.flipFirst) and changed ONLY the text - the case-locked token commits verbatim
+(commitVerbatim -> learnWord), and learnWord's LEARNED branch reinforces the entry with its own
+already-established casing fixed, so a learned "msci" stayed "msci" no matter how often the user
+flipped the text to "MSCI": the reported gap. The override territory (D-264/D-439's deliberate
+different-cased learnings, D-606's "Groß gelernt" chip + case-sensitive blacklist_casing), the
+D-639 stock purge (user_edited rows survive), the fold-keyed PendingLearnStore (verified
+word.lowercase() - pending counts are case-blind) and the fold-keyed bigram/trigram tables with
+canonicalWordFor (learned ?: bundled) resolving the surface were all confirmed in place; the tip
+channel (FeatureTipId/FeatureTips/FeatureTipStore) covers everything generic, and
+reclaimWordAtCaret is the single funnel behind the manual Reclaim chip, the reactive caret-move
+reclaim and the backspace reclaims.
+
+User calls (2026-12-10, bundled, before the affected parts were built): (1) the bundled-word flip
+learns the new casing DIRECTLY (the plan's recommendation accepted - the double-shift is stronger,
+more explicit intent than the silent typing D-606's confirmation was invented for; no chip over the
+flip-created override); (2) the tip texts approved with the German wording adjusted - "groß/klein"
+instead of "den Case", Tip A in the short shape, Tip B in the alternative shape.
+
+Implementation - D-646 (5ca12b69): new CaseLearningMigration (dictionary package, Sqlite-typed like
+LearnedStockPurge's sweep parameter) with four documented outcomes: branch 1 recases an existing
+learned entry atomically (recaseLearnedWord + markLearnedUserEdited - the editor-Save pair;
+frequency, tags, lemma carried, last_touched refreshed) and the user_edited stamp is the D-639
+purge's protection when a FUTURE pack ships the new spelling exactly (the recast surface differs
+from today's bundle by construction - a surface equal to the bundled one is branch 3 instead);
+branch 2 learns a bundled word's deliberate new casing as an explicit D-264/D-439 override in one
+learn() write (seed frequency 1, no n-gram context of its own, the same stamp; still learned over a
+D-606 casing veto - the veto scopes to silent promotions, the hand flip is the later stronger
+decision - but never over the word-level blacklist: a permanently rejected word stays rejected);
+branch 3 is the reverse move - an override present and the flip returning to the bundled casing
+deletes the entry via forget(), deliberately with NO blacklist entry (a take-back is not a
+rejection); branch 4 (neither bundled nor learned, or the row already carrying the new casing)
+writes nothing and is documented. Bigram/trigram rows stay put in every branch (fold keys;
+canonicalWordFor resolves the new surface, branch 3 falls back to the bundled surface),
+PendingLearnStore untouched. Service: toggleWordStartImmediate captures the pre-flip token and
+queues migrateLearnedCasing after the genuine flip - the decision read waits under
+dictionaryWriter.awaitWritesTouching (the learnWord/D-606 await convention), the migration runs as
+ONE write task in one non-exclusive inWriteTransaction, ordered with every other dictionary write
+(PR 33's writer) so the commit's own learnWord reinforcement lands behind it via its own awaitIdle;
+the milliseconds-lived in-memory bootstrap store is skipped and documented.
+
+Implementation - D-647 (67f9b15a): two FeatureTipId entries on the generic channel with the
+D-619/D-632/D-642 arming shape. CASE_CHANGE arms in toggleWordStartImmediate after the migration
+call of the genuine flip; RECLAIM_CASE arms at the first successful retroactive reclaim -
+reclaimWordAtCaret's success tail after its own refreshSuggestions, whatever path performed the
+reclaim (the manual Reclaim chip, the reactive caret-move reclaim, the backspace reclaims all funnel
+through the one function). The Nutzer-Vorgabe suppression: once the case change has been
+demonstrated directly (the CASE_CHANGE tip has fired), the reclaim tip never arms - the
+demonstration replaces the lesson - implemented as the pure DoubleShiftTipPolicy over the fresh
+FeatureTipStore.isShown(CASE_CHANGE) read (never cached, the feature-overview reset works without a
+restart), and the double-shift's own internal reclaim passes fromDoubleShift so the mid-action
+reclaim can never arm Tip B for the very flip the user is performing right now.
+
+Strings and tests: d647_tip_case_change_chip + d647_tip_reclaim_case_chip in all 32 locale
+strings.xml (EN + DE wording per the Nutzer-Call, the 31 translations via scratchpad/d647_strings.py
+- byte-level CRLF-preserving insertion before the closing resources tag, exactly +2 lines per
+locale, CRLF counts verified per file, terminology mirrored from the same feature's own D-89 f34
+strings per locale; drafts per the standing D-478 rule). CaseLearningMigrationRoboTest +6 (recase
+carrying frequency and the bigram/trigram resolution of the new surface + purge survival, the
+direct-learn override with purge survival, the reverse move with the ngram fallback and no blacklist
+row, the no-evidence no-op, the already-stored-casing no-op, the blacklist veto); FeatureTipsTest +2
+(the two tips arm exactly once like every event tip - one-active refusal, budget, re-arm - plus the
+suppression policy pin) and the structural store-key pin extended (feature_tip_shown_case_change +
+feature_tip_shown_reclaim_case); UiLocaleConsistencyTest green (32 locale folders, same names +
+placeholders). No service harness for the trigger sites (D-619/D-632/D-642 precedent). Full suite
+green per variant (2,402 each, 0 failures, +8 over the pre-round 2,394). The concluding bump 1.4.46
+-> 1.4.47 (682 -> 683) rides its own commit after the green suite, before the device-glance build
+(rules/version-bump.md; the RELEASE variant for the glance - the certificate must match the
+installed app). The plan's header flips to IMPLEMENTIERT with the device acceptance pending; the
+plan stays in doc/plan/ until the user confirms - then the git mv to done/ with the ABGESCHLOSSEN
+header. Push rides the user's explicit instruction.
