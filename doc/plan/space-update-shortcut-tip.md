@@ -1,8 +1,18 @@
 # AdaptKey — Plan: Tip „Space-Update-Shortcut" (Langdruck auf Space bei anstehendem Update)
 
-**Status: OFFEN — Planung (2026-12-07); Reihenfolge-Chip 11 von 11 (auf Nutzer-Wunsch angehängt: „nachschieben",
-nur geplant, nicht direkt umgesetzt); winzig und unabhängig, kann auf Nutzer-Call vorgezogen werden.
-Umsetzung noch nicht begonnen.**
+**Status: IMPLEMENTIERT (2026-12-10, Reihenfolge-Chip 11 von 11; Chip 10 = D-641 ist bewusst für den
+Schlussakt zurückgestellt, nicht Teil dieses Themas); Geräte-Abnahme ausstehend. Der Plan bleibt in
+`doc/plan/`, bis der Nutzer die Abnahme bestätigt — dann `git mv` nach `done/` mit ABGESCHLOSSEN-Header.
+Umsetzung: Befund re-lokalisiert (das D-593-Prädikat hat genau einen Schreiber, `updateSpaceLabel()`;
+der Marker zeichnet nur auf der Buchstabenseite, D-594), Arming am sichtbaren Übergang - der Aufruf
+steht nach dem Marker-Push im selben Refresh, hinter `SpaceUpdateMarker.visible()` mit den frisch
+geschobenen Werten, resistent gegen die PR-30-Guards (Wert-Neuberechnung, kein Rebuild-Nebeneffekt);
+der D-334-unterdrückte Zweig armiert nie. Code + Strings + Tests grün (Vollsuite je Variante 2.394,
+0 Fehler), Abschluss-Bump 1.4.45 -> 1.4.46 (681 -> 682) als eigener Commit vor dem Device-Glance-Build.
+Geräteläufe: gehostetes neueres Sprachpaket (D-580-Ablauf) -> die Ambra-Anzeige erscheint zum ersten
+Mal -> der Tip steht einmal in der Leiste; Langdruck auf Space öffnet die Sprachpakete hervorgehoben;
+nach zwei Wort-Commits ist der Tip weg; Reset im Feature-Katalog armiert bei der nächsten
+Marker-Anzeige neu.**
 
 Origin: Nutzer-Anfrage (2026-12-07): „Wenn das erste Mal die Meldung auf der Space-Taste kommt, dass ein
 Update des Wörterbuches bereitsteht, sollte es einen Tip-of-the-day geben, dass man via Long-Press auf Space

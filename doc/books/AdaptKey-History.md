@@ -30062,3 +30062,56 @@ Implementation (82956c2e): the `EXTRA_INITIAL_URI` putExtra removed at both call
 Tests: `ImportPickerIntentRoboTest` +2 - both intents pinned literally bare (`ACTION_OPEN_DOCUMENT`, `CATEGORY_OPENABLE`, the catch-all openable type, the write grant, and `extras == null`: no `EXTRA_INITIAL_URI`, no sort hint - a `putExtra` sneaking back onto either intent breaks the pin on purpose). Full suite green per variant (2,393 each, 0 failures, +2 over the pre-round 2,391). The concluding bump 1.4.44 -> 1.4.45 (680 -> 681) rides its own commit before the device-glance build (rules/version-bump.md); the plan's header flips to IMPLEMENTIERT with the device acceptance pending and the plan stays in doc/plan/ until the user confirms - then the git mv to done/ with the ABGESCHLOSSEN header. Push rides the user's explicit instruction.
 
 **Device round (2026-12-10, user on-device, 1.4.45/681, the release-glance APK sha256 05adbe20…, aapt2-verified 681/1.4.45) - the round closes: "Das sieht gut aus. Nehme ich. Bitte abschließen."** The device checks confirmed: on both import flows (language pack and mini-LLM) the picker opens on its own Recent root with the freshly downloaded file lying on top without any scrolling; Downloads stays reachable through the picker's own side menu, showing the folder's configured newest-first sort when navigated by hand; the import and the 60 s post-import cleanup behave exactly as before. Plan `file-picker-date-sort.md` moved to done/ with the ABGESCHLOSSEN header (folder and header in sync per the plan README's rule 9 - the one-file git mv, nothing else changes); the topic is closed. Push rides the user's explicit instruction.
+
+## §642 - the space-update shortcut gets its tip: armed at the marker's first visible
+switch-on, teaching the space long-press into the language packs
+
+Chip 11 of 11 of the eleven-task batch - the deliberately tiny one appended on the user's wish
+("nachschieben"; chip 10 = the LLM casus, plan `llm-casus-next-word.md`, is held back for the finale
+and is NOT this topic; plan `space-update-shortcut-tip.md`, origin request 2026-12-07: "Wenn das
+erste Mal die Meldung auf der Space-Taste kommt, dass ein Update des Wörterbuches bereitsteht,
+sollte es einen Tip-of-the-day geben, dass man via Long-Press auf Space zur Sprachverwaltung
+springen kann."). One feature tip in the existing generic channel (`feature-tips.md`,
+`feature-tips-rollout.md`): id + arming site + chip text are the whole round, no mechanism code.
+
+Re-localization before touching anything (2026-12-10, against 1.4.45/681 with the perf PRs
+integrated): the D-593 marker predicate lives in exactly one writer - `updateSpaceLabel()`'s
+`LanguagePackCatalog.updateAvailableFor()` push (installed + catalog newer + D-334 suppression,
+the exact `LanguagePacksActivity.buildRow()` predicate), re-evaluated at every label refresh point
+(`onCreateInputView`, each fresh field's `onStartInputView`, both language changes, the
+language-store reload), and the marker draws only on the letters surface's labelled space key
+(`SpaceUpdateMarker.visible`, D-594). The PR 30 caution shaped the seam: arming hangs on the value
+recomputation, never on a rebuild side effect - PR 30's equality guards on the row-affecting view
+setters can skip redundant rebuilds and invalidations, never a fresh check of the just-pushed
+values.
+
+Implementation (fb89ea7f): the `SPACE_UPDATE_SHORTCUT` entry (the trigger is the first visible
+marker event, not the catalog's mere knowledge of a pending update), and `updateSpaceLabel()`
+calling the new `maybeArmSpaceUpdateTip()` right after its `spaceUpdateAvailable` push in the same
+refresh, gated behind `SpaceUpdateMarker.visible()` fed with the very values just pushed - exactly
+the condition the view's draw evaluates, so the arming moment is the genuine visible transition
+(the first frame the user actually sees the amber fill), never a refresh whose view state hides
+the marker (symbol pages, URL/email mode); the D-334-suppressed branch never arms (the predicate
+is false there by construction). Existing installs arm at their NEXT pending-update display -
+documented intent, no retroactive arming; a discarded arming (another tip active) leaves the store
+flag unwritten and the next marker-visible refresh tries again (self-healing from the arming
+semantics, D-561's write-at-arming time). The generic channel covers the rest automatically - the
+store flag `feature_tip_shown_space_update_shortcut`, the backup exclusion, `resetAll()`, the
+commit budget of 2, the takeover injection; no new diagnostic lines (the seam's gated "featureTip
+armed" line already exists, release-logcat silence per the PR 28 convention).
+
+Strings and tests: `d642_tip_space_update_chip`, the DE text verbatim from the plan - the user's
+own wording ("Ein Wörterbuch-Update wartet: Lange auf die Leertaste drücken öffnet direkt die
+Sprachverwaltung."), base EN by hand in `values/`, the 31 translations via
+`scratchpad/d642_strings.py` (byte-level CRLF-preserving insertion before the closing resources
+tag, the D-559/D-619/D-632 precedent; drafts per the standing D-478 rule; 32 files, exactly +1
+line per locale, CRLF counts unchanged). `FeatureTipsTest` +1 (the tip arms exactly once like
+every event tip; the rejected arm while another tip is active returns false and never marks shown
+- the self-healing contract; the budget's two commits end it, the trigger re-arms) and the
+structural store-key pin extended; `UiLocaleConsistencyTest` green (32 locale folders); no service
+harness for the trigger site (D-619/D-632 precedent). Full suite green per variant (2,394 each,
+0 failures, +1 over the pre-round 2,393). The concluding bump 1.4.45 -> 1.4.46 (681 -> 682) rides
+its own commit before the device-glance build (rules/version-bump.md); the plan's header flips to
+IMPLEMENTIERT with the device acceptance pending and the plan stays in doc/plan/ until the user
+confirms - then the git mv to done/ with the ABGESCHLOSSEN header. Push rides the user's explicit
+instruction.

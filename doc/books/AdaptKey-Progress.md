@@ -900,6 +900,57 @@ gelöst.** Device-Runde: größtenteils bestätigt (Chips, Kontraktionen, stille
   Abschluss (2026-12-10, 1.4.45/681): "Das sieht gut aus. Nehme ich. Bitte abschließen." - die Geräteläufe bestätigt (Sprachpaket- und Mini-LLM-Import: der Picker startet auf "Letzte", die frisch geladene Datei liegt ohne Scrollen oben; Downloads über das Picker-Seitenmenü erreichbar, dort neueste zuerst wie eingerichtet; Import und 60-s-Aufräumaktion unverändert). Release-Glance-APK sha256 05adbe20… (aapt2-verifiziert 681/1.4.45). Plan `file-picker-date-sort.md` nach done/ verschoben (ABGESCHLOSSEN-Header, ein-Datei-git-mv), History §641 + Abschluss-Absatz. Thema geschlossen.
 
 
+- **D-642 [Space-Update-Shortcut-Tip: beim ersten sichtbaren Einschalten des Space-Update-Markers (D-593/D-594) armiert, lehrt den D-595-Kürzel - Langdruck auf Space öffnet bei anstehendem Update direkt die Sprachpakete mit hervorgehobener aktiver Sprache; Bestandsinstallationen armieren bei der nächsten anstehenden-Update-Anzeige, verworfene Armierung heilt beim nächsten Marker-Refresh] - IMPLEMENTIERT (2026-12-10, Reihenfolge-Chip 11 von 11; Chip 10 = D-641 ist bewusst für den Schlussakt zurückgestellt, nicht Teil dieses Themas); Geräte-Abnahme ausstehend, Plan `space-update-shortcut-tip.md` bleibt in doc/plan/.**
+  Nutzer-Anfrage (2026-12-07): "Wenn das erste Mal die Meldung auf der Space-Taste kommt, dass ein
+  Update des Wörterbuches bereitsteht, sollte es einen Tip-of-the-day geben, dass man via
+  Long-Press auf Space zur Sprachverwaltung springen kann." Ein Feature-Tip im bestehenden
+  generischen Kanal (`feature-tips.md`, `feature-tips-rollout.md`) - FeatureTipId + Arming-Stelle
+  + Text sind die ganze Runde, kein Mechanismus-Code.
+  Re-Lokalisierung vor dem Anfassen (2026-12-10, gegen 1.4.45/681 mit den integrierten
+  Perf-PRs): das D-593-Prädikat hat genau einen Schreiber - den
+  `LanguagePackCatalog.updateAvailableFor()`-Push in `updateSpaceLabel()` (installiert + Katalog
+  neuer + D-334-Unterdrückung, das exakte `LanguagePacksActivity.buildRow()`-Prädikat), neu
+  bewertet an jedem Label-Refresh-Punkt (erster Frame, jedes frische Feld, beide Sprachwechsel,
+  Store-Reload); gezeichnet wird der Marker nur auf der Buchstabenseite der beschrifteten
+  Leertaste (`SpaceUpdateMarker.visible`, D-594). Die PR-30-Aufpassung prägte die Naht: die
+  Armierung hängt an der Wert-Neuberechnung, nie an einem Rebuild-Nebeneffekt - PR 30s
+  Gleichheits-Guards an den zeilenwirkenden View-Settern können redundante Rebuilds und
+  Invalidierungen überspringen, nie diese frische Prüfung der gerade geschobenen Werte.
+  Umsetzung (fb89ea7f): der `FeatureTipId`-Eintrag `SPACE_UPDATE_SHORTCUT` (Trigger ist das erste
+  sichtbare Marker-Ereignis, nicht die bloße Katalog-Kenntnis) und `updateSpaceLabel()` ruft den
+  neuen Helfer `maybeArmSpaceUpdateTip()` direkt nach seinem `spaceUpdateAvailable`-Push im
+  selben Refresh auf, hinter `SpaceUpdateMarker.visible()` mit genau den soeben geschobenen
+  Werten - exakt die Bedingung, die die Zeichenroutine der View auswertet, der Arming-Moment ist
+  also der echte sichtbare Übergang (der erste Frame, in dem der Nutzer die Ambra-Füllung
+  tatsächlich sieht), nie ein Refresh, dessen View-Zustand den Marker verdeckt (Symbolseiten,
+  URL-/E-Mail-Mode); der D-334-unterdrückte Zweig armiert nie (das Prädikat ist dort per
+  Konstruktion false). Bestandsinstallationen armieren bei ihrer NÄCHSTEN
+  anstehenden-Update-Anzeige - dokumentierte Absicht, keine rückwirkende Armierung; eine
+  verworfene Armierung (anderer Tip aktiv) lässt das Store-Flag ungeschrieben, der nächste
+  Marker-sichtbare Refresh versucht es wieder (Selbstheilung aus der Arming-Semantik, D-561s
+  Schreibzeitpunkt beim Arming). Der Kanal deckt den Rest automatisch: Store-Flag
+  `feature_tip_shown_space_update_shortcut`, Backup-Ausschluss, `resetAll()`, Commit-Budget 2,
+  Takeover-Injektion; keine neuen Diagnose-Zeilen (die gehastete "featureTip armed"-Zeile des
+  Seams existiert bereits, Release-logcat-Stille nach der PR-28-Konvention).
+  Strings + Tests: `d642_tip_space_update_chip`, DE-Wortlaut wörtlich aus dem Plan (der
+  Nutzer-Kern: "Ein Wörterbuch-Update wartet: Lange auf die Leertaste drücken öffnet direkt die
+  Sprachverwaltung."), Base-EN von Hand in `values/`, die 31 Übersetzungen via
+  scratchpad/d642_strings.py (bytewise CRLF-erhaltend vor dem schließenden resources-Tag,
+  D-559/D-619/D-632-Präzedenz; Entwürfe nach der D-478-Regel; 32 Dateien, je genau +1 Zeile,
+  CRLF-Zahlen unverändert). `FeatureTipsTest` +1 (armiert genau einmal wie jeder Ereignis-Tip;
+  die verwerfende Armierung bei aktivem anderen Tip liefert false und markiert nie als gezeigt -
+  der Selbstheilungs-Vertrag; die zwei Budget-Commits beenden, der Trigger armiert wieder) und
+  der strukturelle Store-Key-Pin erweitert; `UiLocaleConsistencyTest` grün (32 Locale-Ordner);
+  kein Service-Harness für die Trigger-Stelle (D-619/D-632-Präzedenz). Vollsuite je Variante
+  grün (2.394, 0 Fehler, +1 gegen den Vorrundenstand 2.393). Abschluss-Bump 1.4.45 -> 1.4.46
+  (681 -> 682) als eigener Commit nach der grünen Suite, vor dem Device-Glance-Build
+  (rules/version-bump.md). Geräteläufe: gehostetes neueres Sprachpaket (D-580-Ablauf) -> die
+  Ambra-Anzeige erscheint zum ersten Mal -> der Tip steht einmal in der Leiste; Langdruck auf
+  Space öffnet die Sprachpakete mit hervorgehobener aktiver Sprache; nach zwei Wort-Commits ist
+  der Tip weg; Reset im Feature-Katalog armiert bei der nächsten Marker-Anzeige neu. Push fährt
+  der Nutzer selbst.
+
+
 - **D-645 [E-Mail-Komma: `@` trägt das Komma als einzelne rechte Ecke (Geradeaus-Langdruck-Release tippt den Empfänger-Trenner, kein Popup — die D-634-Form), die Minus-Taste bleibt die Voll-Taste (Tap `-`, Langdruck-Release `_`) und zeigt das Plus als linke Ecke; alle vier Zeichen sichtbar, je genau einmal] - RESOLVED, device-confirmed (2026-12-10, Gerätezyklus auf 1.4.43/679: "Gut, so gefällt mir das. Bitte abschließen."): die E-Mail-Unterreihe hatte nie ein Komma (die Komma-Taste der Buchstabenreihe ist dort das `@`), To-Felder mit mehreren Adressen waren nicht tippbar.**
   Nutzer-Anfrage (2026-12-10): "Auf der E-Mail-Tastatur fehlt die Möglichkeit ein Komma zu tippen. Wenn ich mehrere Adressen in ein Feld eingeben will, werden sie per Komma getrennt. Bitte mach mir einen Vorschlag, wo es am besten unterzubringen ist." Plan `email-mode-comma.md` (Topics-Zeile im Einführungs-Commit dcce3e9e, nächste freie D-646); Befund: `emailBottomRow` (eine geteilte Reihe aller sechs Geometrien, Summe 8.6), D-499-`@`-Popup `[- _ +]` mit `-` als Langdruck-Default, D-632-Sofortwisch im E-Mail-Modus bewusst aus, Popups nur per Langdruck.
   Calls im Dialog (vier Schärfungen, alle 2026-12-10): (1) Nutzer-Umtaufe statt Plan-Empfehlung — `@` nur noch das Komma als Ecke, `-`/`_` als redundant auf der Nachbartaste verworfen, Minus-Taste bleibt wie sie ist und bekommt das Komma als linke Ecke; (2) "Das Minus ist einfach zu wichtig für so viele Adressen. Braucht man dauernd. Das Komma eher selten." — der Bindestrich bleibt Voll-Taste, kein Tap für das Komma; dazu `+` zunächst hinter `_` als drittes Alt auf die Minus-Taste; (3) "Nein, anders. Das Plus kommt als linkes Eck-Symbol auf At. Dann sind alle Zeichen sichtbar." — Finalstand: `@` mit `+` | `,`, Minus mit `,` | `_`, jede der vier Popup-Zellen ein sichtbarer Ecken-Glyph. (4) „Da ist jetzt etwas schief gelaufen. Das Komma ist jetzt redundant auf At und Minus. Ist irgend ein Zeichen entfallen, was hier vorher erreichbar war?“ — Ent-Redundanz: das `+` wandert als linke Ecke auf die Minus-Taste, das Komma bleibt nur rechts auf `@`. Analyse-Antwort vorab: KEIN Zeichen war entfallen (alle vier vor der Runde erreichbaren Zeichen blieben erreichbar, `+` sogar schneller geworden — ein Slide links statt zwei Slides rechts im alten Popup); die Redundanz war real. Bewertung (Agent): zustimmend zu allen vier Stufen, mechanisch vor dem Bau verifiziert (`isDualCornerStraddle` erkennt die Straddle-Form über leftHint/hint, die D-526-Eckreihe wählt die rechte Ecke als Release-Default vor); D-499s Komma-Ausschluss gilt für EINE Adresse, das Feld trägt mehrere — bewusst supersediert, `:` `;` bleiben überall draußen.
