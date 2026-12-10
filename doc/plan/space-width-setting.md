@@ -1,6 +1,7 @@
 # AdaptKey — Plan: Space-Breiten-Setting (c01_space_weight) — Zweck klären, Setting entfernen?
 
-**Status: OFFEN — Planung (2026-12-07); Reihenfolge-Chip 7 von 10; kurzer Nutzer-Call vor der Umsetzung.**
+**Status: OFFEN — Umsetzung (2026-12-10, Reihenfolge-Chip 7 von 11); Nutzer-Call entschieden:
+Space-Gewicht wird auf 3.2 festgezurrt (Empfehlung übernommen, heutiges Standard-Gefühl).**
 
 Origin: Nutzer-Anfrage (2026-12-07): "Es gibt ein Setting für die Breite der Space-Taste. Wofür ist das? Die
 Space-Taste sollte einfach immer den Rest-Platz einnehmen, der sich aus der Gesamtbreite minus die
@@ -21,28 +22,50 @@ Zweck, den ich gerade nicht auf dem Schirm habe?"
 - Ablauf: kurzer Call an den Nutzer (Festzurren auf 3.2 ok — oder gewünscht er eine andere feste Aufteilung?),
   dann Entfernen End-to-End (UI, Store, Mapper, Export, Strings) — Präzedenz für radikales Entfernen: D-301.
 
-## 1. Befund (Analyse 2026-12-07)
+## 1. Befund (Analyse 2026-12-07, Re-lokalisiert 2026-12-10)
 
-- Key `c01_space_weight` (`settings/SettingsStore.kt:38`), gespeichert in Hundertsteln (`WEIGHT_SCALE = 100`,
-  `:147`), Default 320 → 3.2f (`:150`), Read `:261`; Clamp [1.0, 6.0] (`settings/SettingsMapper.kt:181-184`,
-  `:208`) → `AdaptSettings.keyProportions`; View bekommt `view.proportions = s.keyProportions`
-  (`AdaptKeyService.kt:1661`).
+- Key `c01_space_weight` (`settings/SettingsStore.kt:40`), gespeichert in Hundertsteln (`WEIGHT_SCALE = 100`,
+  `:164`), Default 320 → 3.2f (`DEF_SPACE_WEIGHT`, `:167`), Read `:290`; Clamp [1.0, 6.0]
+  (`settings/SettingsMapper.kt:197-201`, `:225`) → `AdaptSettings.keyProportions`; View bekommt
+  `view.proportions = s.keyProportions` (`AdaptKeyService.kt:1900`).
 - Verbrauch: `KeyProportions.spaceWeight` (`keyboard/KeyProportions.kt:37`, Default 3.2f) in
-  `lettersBottomRow` (`keyboard/KeyboardLayout.kt:363`) und `urlBottomRow` (`:405`); E-Mail fest
-  `EMAIL_SPACE_WEIGHT = 1.8f` (`:124`, `:429`); Breiten berechnen sich aus den Gewichts-Summen in
-  `layoutKeys` (`keyboard/AdaptKeyboardView.kt:1296`).
+  `lettersBottomRow` (`keyboard/KeyboardLayout.kt:361`, Space-Key `:374`) und `urlBottomRow` (`:412`,
+  Space-Key `:417`) sowie der Symbol-Seiten-Unterreihe (`keyboard/SymbolLayout.kt:276`); E-Mail fest
+  `EMAIL_SPACE_WEIGHT = 1.8f` (`:135`, `:441`); Breiten berechnen sich aus den Gewichts-Summen in
+  `layoutKeys` (`keyboard/AdaptKeyboardView.kt:1463`).
+- UI heute: der Slider lebt nach der Settings-Aufteilung in `res/xml/settings_layout.xml:87-95`
+  (das flache settings_preferences.xml existiert nicht mehr); Strings heißen heute
+  `c01_space_title`/`c01_space_summary` (nicht mehr `..._weight_title/summary`) in allen 32 Locale-Ordnern;
+  dazu Such-Keywords-Einträge `c01_space_weight|…` in `values/settings_search_keywords.xml` und
+  `values-de/settings_search_keywords.xml` (müssen mit raus - der SettingsSearchIndex-Robo-Pin verlangt,
+  dass jeder Keyword-Key indiziert ist).
+- PR-30-Verträglichkeit: der `proportions`-Setter der View (`AdaptKeyboardView.kt:475-482`) trägt PR-30s
+  equality guard (gleiche KeyProportions → kein `rebuildRows`). Das ist mit der Festzurrung verträglich:
+  sinkt die Feld-varianz (Space konstant), können zwei Loads, die sich nur um nicht existierende
+  Space-Werte unterscheiden, gar nicht mehr auseinanderfallen; jede echte Änderung (Komma, Punkt, ...)
+  bleibt ungleich und löst das Rebuild wie heute aus.
+- Tests, die den Key pinen: `SettingsHierarchyRoboTest` (`:44` Key-Set, `:73` Defaults),
+  `SettingsMapperTest` (`:519-544` Clamp-Pins), `KeyProportionsTest` (`:66-76` L-02-Pin,
+  Non-Positive-Reject), sechs Layout-Tests mit `KeyProportions(spaceWeight = 2f)`-Sonde
+  (KeyboardLayout/Jcuken/Greek/Azerty/Azerbaijani/Serbian) plus `SymbolLayoutTest:332`.
 - Randbefunde: D-57 (Seitenwechsel-Breiten-Retune) und D-222 (URL-Space wieder voll) sind eingearbeitet
   und bleiben unberührt. Ein gespeicherter Nutzer-Wert ≠ Default auf Bestandsgeräten fällt beim Entfernen
-  still an den Default (bekannter unknown-key-Fallthrough); alter Backup-Export mit dem Key lädt ohne
-  Fehler — prüfen, dokumentieren.
+  still an den Default (bekannter unknown-key-Fallthrough; der Importer schreibt den Key wörtlich in die
+  Prefs - `backup/BackupImporter.kt:105-125` - der neue Build liest ihn nicht mehr, und
+  `exportableSettings`' dokumentierter "jeder andere gespeicherte Key"-Fallthrough
+  (`settings/SettingsStore.kt:705-708`) schleift ihn als harmlosen Stray-Key im Export weiter); alter
+  Backup-Export mit dem Key lädt ohne Fehler - prüfen, dokumentieren. Bewusst KEIN
+  Scrub-Konstrukt nach D-556-Muster: der Wert ist wirkungslos, nicht schädlich.
 
 ## 2. Umsetzung (nach dem Call)
 
-1. `res/xml/settings_preferences.xml`: Slider-Zeile entfernen; Strings `c01_space_weight_title/summary` aus
-   allen 32 Locale-Ordnern entfernen (`UiLocaleConsistencyTest` deckt die Parität).
+1. `res/xml/settings_layout.xml`: Slider-Zeile entfernen; Strings `c01_space_title/summary` aus
+   allen 32 Locale-Ordnern entfernen (`UiLocaleConsistencyTest` deckt die Parität) und die
+   `c01_space_weight`-Keyword-Einträge aus beiden `settings_search_keywords.xml`.
 2. `SettingsStore`: Key/DEF/Read-Zeile entfernen, `EXPORT_SETTINGS_KEY_ORDER`-Eintrag entfernen;
-   `SettingsMapper`: Feld/Clamp entfernen; `KeyProportions.spaceWeight` wird Konstante (3.2f) — das Feld
-   kann entfallen, wenn keine zweite Quelle mehr existiert (Layout-Tests verifizieren).
+   `SettingsMapper`: Feld/Clamp entfernen; `KeyProportions.spaceWeight` wird Konstante (3.2f) - das Feld
+   entfällt (nach Store/Mapper-Entfernung existiert keine zweite Quelle mehr; Layout-Tests verifizieren),
+   die Layout-Aufrufstellen lesen die Konstante.
 3. Bewusst NICHT: ein Migrations-Konstrukt für gespeicherte Fremd-Werte (Fallthrough reicht, dokumentieren).
 4. Tests anpassen (Mapper/KeyProportions-Pins); Vollsuite je Variante.
 
