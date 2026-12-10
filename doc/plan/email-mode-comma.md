@@ -1,7 +1,7 @@
 # AdaptKey — Plan: Komma auf der E-Mail-Tastatur
 
-**Status: OFFEN — Vorschlag steht (2026-12-10); Nutzer-Call zur Platzierung ausstehend (§3).
-Umsetzung noch nicht begonnen.**
+**Status: OFFEN — Umsetzung (2026-12-10); Calls beantwortet (§3), Aufteilung laut Nutzer-Call,
+Code noch nicht gebaut.**
 
 Origin: Nutzer-Anfrage (2026-12-10): „Auf der E-Mail-Tastatur fehlt die Möglichkeit ein Komma zu
 tippen. Wenn ich mehrere Adressen in ein Feld eingeben will, werden sie per Komma getrennt. Bitte
@@ -15,17 +15,21 @@ mach mir einen Vorschlag, wo es am besten unterzubringen ist."
   L-02-Komma-Taste der Buchstabenreihe ist dort durch `@` ersetzt, daneben liegt die Bindestrich-
   Taste (`-`, Langdruck `_`). Mehrere Empfänger in einem To-Feld (Gmail & Co trennen per Komma)
   sind damit nicht tippbar.
-- Empfehlung: **das Komma übernimmt den Platz der Bindestrich-Taste** und trägt das reduzierte
-  Popup `[- _]` — Tap tippt `,`, Langdruck committet `-` direkt (genau wie heute auf der Nachbar-
-  Taste `@`), ein Slide rechts gibt `_`. Bindestrich und Unterstrich verlieren damit **nichts**
-  (gleiche Taste, gleiche Gesten wie heute), das Komma wird zur Voll-Taste.
-- Die Alternative als nacktes Komma (ohne Popup) ist die Schlicht-Variante desselben Platzes —
-  `_` verläuft dann einen Slide (im `@`-Popup). Der D-633-Muster-Platz (linke Ecke der `@`-Taste,
-  wie das URL-`?`) ist nur Zweitwahl: dort kostet das Komma je Empfänger einen Langdruck+Slide.
-- Kein neuer String, kein Tip, kein Setting — die Taste erklärt sich sichtbar selbst (Vorbild
-  D-633/D-634: „keine neuen Tips" für sichtbare Änderungen).
-- **Ein Nutzer-Call** (§3): Empfehlung (a) mit Popup, oder (a2) nacktes Komma, oder (b) Ecke der
-  `@`-Taste — dann bauen.
+- **Entschieden per Nutzer-Call (2026-12-10), drei Schärfungen im Dialog:** das Komma kommt als
+  Ecke auf die beiden E-Mail-spezifischen Tasten — die `@`-Taste trägt das Komma als **rechte
+  Ecke** (Geradeaus-Langdruck-Release committet es, die Vor-Auswahl der D-526-Eckreihe), die
+  Minus-Taste **bleibt die Voll-Taste** („Das Minus ist einfach zu wichtig für so viele Adressen.
+  Braucht man dauernd. Das Komma eher selten.") und bekommt das Komma als **linke Ecke**; das `+`
+  (plus-addressing) wird die **linke Ecke der `@`-Taste** („Dann sind alle Zeichen sichtbar" —
+  jede Popup-Zelle hat ihren Ecken-Glyphen).
+- Endform der Reihe: `!?#` · `@` (Ecken `+` | `,`) · `-` (Ecken `,` | `_`) · Space · `.` · ↵ —
+  Gewichte und Finanzierungs-Arithmetik unangetastet. Alle vier Zeichen sichtbar: `+ , - _` als
+  Eck-Glyphen, das Komma außerdem als Geradeaus-Release auf `@`.
+- Kein neuer String, kein Tip, kein Setting — die Ecken-Symbole erklären die Wege sichtbar selbst
+  (D-636-Setting gate't die Glyphen, die Wege selbst bleiben immer aktiv).
+- Ursprüngliche Empfehlung des Plans (Komma übernimmt den Bindestrich-Platz) ist **überholt** — der
+  Nutzer-Call hat eine bessere Aufteilung entschieden: nichts verliert seinen Tap, und das Komma
+  bekommt mit dem Langdruck auf `@` den schnellstmöglichen Weg (kein Popup, kein Slide).
 
 ## 1. Befund (Analyse 2026-12-10)
 
@@ -37,89 +41,117 @@ mach mir einen Vorschlag, wo es am besten unterzubringen ist."
   finanziert (3.2 → 1.8, `EMAIL_SPACE_WEIGHT`/`EMAIL_DASH_KEY_WEIGHT`, `KeyboardLayout.kt:131-135`).
 - **Alle sechs Buchstaben-Geometrien teilen diese eine Reihe** (KeyboardLayout, Azerty, Greek,
   Jcuken, Serbian, Azerbaijani — jeweils `emailBottomRow`-Aufruf): eine Änderung deckt alle ab.
-- Das `@`-Popup ist seit D-499 die eigenständige Adress-Liste `EMAIL_AT_ALTERNATIVES = ["-", "_", "+"]`
-  (`KeyboardLayout.kt:129`): das `@` selbst fehlt, D-44 fällt auf Index 0 zurück — **Langdruck auf `@`
-  committet heute bereits `-` direkt**, `_` ist der erste Slide, `+` der zweite. Der D-499-Nutzer-Satz
-  („`,` `:` `;` sind in einer E-Mail-Adresse schlicht Unsinn") zielte auf die *Adresse* — die Spannung
-  dieses Plans ist das *Feld*: ein To-Feld trägt viele Adressen, das Komma ist der Standard-Trenner
-  dazwischen (im Autocomplete-Feld beendet es den aktuellen Empfänger).
+- Das `@`-Popup war seit D-499 die eigenständige Adress-Liste `EMAIL_AT_ALTERNATIVES = ["-", "_", "+"]`
+  (`KeyboardLayout.kt:129`): das `@` selbst fehlte, D-44 fiel auf Index 0 zurück — Langdruck auf `@`
+  committete bereits `-` direkt. Der D-499-Nutzer-Satz („`,` `:` `;` sind in einer E-Mail-Adresse
+  schlicht Unsinn") zielte auf die *Adresse* — die Spannung dieses Plans ist das *Feld*: ein To-Feld
+  trägt viele Adressen, das Komma ist der Standard-Trenner dazwischen (im Autocomplete-Feld beendet
+  es den aktuellen Empfänger). Der Nutzer-Call supersediert den D-499-Teil bewusst.
 - Gesten in diesem Modus: der D-632-Instant-Popup-Wisch ist für E-Mail **bewusst abgeschaltet**
   (`isAltPopupSwipeKey`, `app/src/main/kotlin/de/froehlichmedia/adaptkey/gesture/KeyGesture.kt:46-55` —
   `!urlMode && !emailMode`), Popups öffnen nur per Langdruck; der Space-Wisch ist der gewöhnliche
   D-19-Seitenwechsel (G-01-Sprachwechsel abgeschaltet, `KeyGesture.kt:115`).
+- **Mechanik verifiziert:** `isDualCornerStraddle` (`keyboard/HorizontalLongPressPopup.kt:283-290`)
+  erkennt `[leftCorner, extras…, rightCorner]` an `leftHint`/`hint` + Erst-/Letzt-Zelle; die
+  D-526-Eckreihe (`:340-430`) zentriert das Eck-Paar über der Taste und reiht Extras **rechts-first**
+  außen ein (ein Extra → rechts des rechten Ecks), die **Vor-Auswahl bleibt immer die rechte Ecke**
+  (`AdaptKeyboardView.openPopup`, `keyboard/AdaptKeyboardView.kt:3013-3032`: „The pre-selection always
+  stays the right-corner cell (the release default)"). Geradeaus-Langdruck auf der Minus-Taste
+  committet also weiterhin `_`, Slide links `,`, Slide rechts `+`.
+- Die Einzel-Ecken-Form für `@` ist etabliert: Post-D-634-Ausrufezeichen-Taste und Apostroph-Taste
+  (`apostropheKey`, `KeyboardLayout.kt:575-580`) — einzelne Ecke, Langdruck committet direkt ohne
+  Popup; `hasLongPressAction` (`:470-475`) feuert über `defaultCornerHint != null`.
 - Tests, die die Reihe pinnen: `app/src/test/kotlin/de/froehlichmedia/adaptkey/keyboard/KeyboardLayoutTest.kt:665-735`
-  (Reihenform, `@`-Popup ohne `,`/`:`/`;`, Bindestrich-Einzelform, TLD-Popup, URL-Priorität) plus je
-  eine Gleichheits-Sonde in AzertyLayoutTest:229, GreekLayoutTest:136, JcukenLayoutTest:112,
-  SerbianLayoutTest:132, AzerbaijaniLayoutTest:102 — die Sonden vergleichen gegen
-  `KeyboardLayout.rows(emailMode = true)` und bleiben bei einer Änderung des Shared Builders grün.
-- Präzedenzen für die Platzierung: D-633 (URL-`?`: Optionen + Nutzer-Call, entschieden als linke
-  Ecke der `/`-Taste mit vorderster Popup-Zelle), D-634-Nachbesserung („Und es kostet Zeit, wenn
-  man an das Fragezeichen ran will" — der Nutzer bewertet Zeit-zum-Zeichen höher als
-  Platzersparnis), D-499 (Nutzer holte das `/` bewusst als Redundanz zurück).
+  (Reihenform, D-499-`@`-Popup **mit der `assertFalse(alternatives.contains(","))`-Nadel**, Bindestrich-
+  Einzelform, TLD-Popup, URL-Priorität) plus je eine Gleichheits-Sonde in AzertyLayoutTest:229,
+  GreekLayoutTest:136, JcukenLayoutTest:112, SerbianLayoutTest:132, AzerbaijaniLayoutTest:102 — die
+  Sonden vergleichen gegen `KeyboardLayout.rows(emailMode = true)` und bleiben bei einer Änderung des
+  Shared Builders grün. Die D-499-Nadel dreht sich bewusst um (§3 Call 1).
+- Präzedenzen: D-633/D-634 (Platzierungs-Calls mit Optionen + Nutzer-Entscheid, Einzel-Ecke mit
+  Direkt-Commit als die vom Nutzer bevorzugte Schnell-Form), D-499 (Nutzer holte Redundanz bewusst
+  zurück / entkoppelte Listen bewusst), D-614/D-637 (Popup-Auswahl-Feedback und Verzögerung betreffen
+  die neue Eckreihe automatisch mit).
 
-## 2. Varianten mit Bewertung
+## 2. Varianten (Bewertung vor dem Call — zur Dokumentation, überholt)
 
-- **(a) Empfehlung: Komma übernimmt den Bindestrich-Platz, mit reduziertem Popup `[- _]`.**
-  Die Taste bleibt geometrisch exakt die heutige (Gewicht 1.4, gleiche Finanzierungs-Arithmetik,
-  Reihen-Summe unverändert): Tap `,`; Langdruck committet `-` direkt (Popup ohne `,`-Zelle, D-44
-  fällt auf Index 0 — dasselbe Verhalten wie heute auf `@`, direkt daneben); Slide rechts `_`.
-  Das `@`-Popup bleibt unverändert `[- _ +]`. **Nichts wird schlimmer, das Komma wird zur
-  Voll-Taste** — und der Bindestrich behält seinen Langdruck am selben Ort wie heute (die Taste
-  ist dieselbe Position), der Unterstrich seinen ersten Slide. Die Taste zeigt das D-98-Dreieck
-  (freie Ecke, Sichtbarkeit des Popups — Mechanik existiert mit der hint-losen `www.`-Taste).
-- (a2) Derselbe Platz, **nacktes Komma** (keine Alternativen): minimalste Änderung, aber `_`
-  verliert seinen Direkt-Langdruck und liegt nur noch als Slide im `@`-Popup; der Bindestrich
-  wandert als Langdruck auf `@`. Zweitwahl, falls der Nutzer keine zweite Popup-Taste in der
-  Reihe will.
-- (b) D-633-Muster: **Komma als linke Ecke der `@`-Taste** + erste Popup-Zelle (Reihenfolge
-  `[", ", "-", "_", "+"]`, vor-selektiert bleibt `-` zentriert). Nichts verschiebt sich, der
-  Bindestrich bleibt Voll-Taste — aber das Komma kostet je Empfänger Langdruck + Slide, und
-  die Zelle „verbraucht" die linke Popup-Geometrie, die der Nutzer bei URL-`?` bewusst gewählt
-  hat (dort ist `?` seltener als hier das Komma). Drittewahl.
-- (c) Komma ins Punkt-/TLD-Popup: semantischer Mix (TLDs vs. Trennzeichen), das locale-gewachsene
-  Popup wächst weiter — abgelehnt.
-- (d) Space weiter verengen (1.8 → 1.2) und ein 0.6-Mini-Komma einschieben: Fehlschlag-Falle im
-  wichtigsten Tastenfeld der Reihe, invertiert L-02 (Komma soll breit sein, damit *nicht* das
-  Space versehentlich tippt) — abgelehnt.
-- (e) Space-Wisch = Komma im E-Mail-Modus: versteckt (kein Glyph), kollidiert mit dem
-  D-19-Seitenwechsel-Gewohnheits-Wisch auf der Space-Taste — abgelehnt.
-- (f) Zukunftsidee, **bewusst nicht Teil dieser Runde**: nach Akzeptieren eines Kontakt-/Chip-
-  Vorschlags im E-Mail-Feld automatisch `", "` anhängen — Apps verwalten ihre Trenner selbst
-  (Chips), das Verhalten wäre app-abhängig riskant; nur als Notiz.
+- (a) ursprüngliche Empfehlung: Komma übernimmt den Bindestrich-Platz mit reduziertem Popup
+  `[- _]` — **vom Call überholt** (der Bindestrich hätte seinen Tap verloren; genau das wertet der
+  Nutzer jetzt explizit: das Minus ist zu wichtig für den Tausch).
+- (a2) nacktes Komma auf dem Bindestrich-Platz — überholt wie (a).
+- (b) D-633-Muster: Komma als linke Ecke der `@`-Taste + erste Popup-Zelle — als alleiniger Weg
+  überholt (Langdruck + Slide je Empfänger); die Idee lebt im Endstand weiter: das Komma hängt
+  jetzt an BEIDEN E-Mail-Tasten als sichtbare Ecke.
+- (c) Komma ins Punkt-/TLD-Popup — abgelehnt (semantischer Mix).
+- (d) Space weiter verengen + 0.6-Mini-Komma — abgelehnt (L-02-Inversion).
+- (e) Space-Wisch = Komma — abgelehnt (kollidiert mit D-19-Gewohnheit, kein Glyph).
+- (f) Auto-`, ` nach Chip-Annahme — bewusst kein Teil der Runde (app-abhängig riskant), Notiz.
 
-## 3. Call an den Nutzer
+## 3. Calls — beantwortet (2026-12-10)
 
-**Call: Variante (a) — Komma auf dem Bindestrich-Platz mit Popup `[- _]`?** Empfehlung: ja.
-Alternativen: (a2) nacktes Komma ohne Popup, (b) linke Ecke der `@`-Taste (D-633-Muster), oder
-eine eigene Idee. Die Reihenfolge im neuen Popup ist Teil des Calls (Empfehlung `-` vorne, weil
-Langdruck dann `-` direkt committet — der häufigere der beiden Zeichen in Adressen).
+**Call (Platzierung):** Der Nutzer hat die Aufteilung selbst vorgegeben und in drei Schritten
+geschärft:
 
-## 4. Umsetzungsskizze (nach dem Call)
+1. „At-Taste bekommt nur noch ein Alt, nämlich das Komma. Das Eck-Symbol zeigt das Komma an.
+   `-` und `_` sind bereits redundant auf der Taste daneben. Die Minus-Taste bleibt wie sie ist
+   und bekommt das Komma als linkes Eck-Symbol."
+2. „Das Minus ist einfach zu wichtig für so viele Adressen. Braucht man dauernd. Das Komma eher
+   selten." — Bestätigung: der Bindestrich bleibt Voll-Taste, das Komma bekommt keinen Tap.
+   Und: „Das Plus haben wir jetzt nicht berücksichtigt. Das kommt hinter `_` als drittes Alt auf
+   die Minus-Taste."
+3. „Nein, anders. Das Plus kommt als linkes Eck-Symbol auf At. Dann sind alle Zeichen sichtbar."
+   — Finalstand: `@` trägt `+` links und `,` rechts, die Minus-Taste `,` links und `_` rechts;
+   jede der vier Popup-Zellen ist ein sichtbarer Ecken-Glyph.
 
-- `KeyboardLayout.emailBottomRow()`: `charKey('-', hint = "_", …)` → `charKey(',', alternatives = EMAIL_COMMA_ALTERNATIVES, weight = EMAIL_DASH_KEY_WEIGHT)`
-  (Konstante umbenennen oder Kommentar anpassen — die Finanzierungs-Arithmetik 1.4 + 1.8 = 3.2
-  bleibt exakt); KDoc der Reihe, von `EMAIL_AT_ALTERNATIVES` und des D-158-Dash-Funding-Blocks
-  nachziehen; ggf. `EMAIL_COMMA_ALTERNATIVES = listOf("-", "_")` als eigene, dokumentierte Liste
-  (bewusst nicht `COMMA_ALTERNATIVES` — die D-499-Entkopplung nicht rückgängig machen).
-- Tests: die drei D-158-Pins in `KeyboardLayoutTest` umschreiben (Reihenform erwartet `,` an
-  Position 2; neuer Pin: Popup `[- _]` ohne `,`-Zelle und ohne `@`; Bindestrich-Pin wandert in
-  die `@`-Popup-Prüfung); die fünf Geometrie-Sonden bleiben unverändert grün; KeyGesture-/
-  SwipeThreshold-Pins sind unberührt (kein Gestenwechsel).
-- Kein Service-Code, keine Strings, kein Setting, kein Tip; `rules/version-bump.md` lesen und
-  befolgen — ein implementierender Abschluss-Bump als eigener Commit nach grüner Vollsuite.
+**Bewertung (Agent, 2026-12-10): zustimmend.** Die Aufteilung ist mechanisch sauber
+(§1 „Mechanik verifiziert") und semantisch sauber: jede Taste hat genau einen Job, und jede der
+vier Popup-Zellen trägt ihren sichtbaren Ecken-Glyph — `@` mit dem Empfänger-Trenner als rechter
+Ecke (Geradeaus-Langdruck-Release committet das Komma, die Vor-Auswahl der Eckreihe) und dem
+Plus als linker Ecke (Slide links), Minus-Taste mit dem Komma als linker Ecke (Slide links) und
+dem Unterstrich als rechter Ecke (Geradeaus-Release, exakt wie vor D-645). Der D-499-Teil-Call
+(`,` im `@`-Popup sei Unsinn) wird für das *Feld* bewusst supersediert; `:` `;` bleiben überall
+aus der Reihe draußen. Keine offenen Restfragen.
+
+## 4. Umsetzung
+
+- `KeyboardLayout.kt`:
+  - `EMAIL_AT_ALTERNATIVES` bekommt die neue Eckreihe-Form: `val EMAIL_AT_ALTERNATIVES =
+    listOf(EMAIL_PLUS_ALT, EMAIL_COMMA_ALT)` (D-526-Straddle: linke Ecke, rechte Ecke), dazu
+    `const val EMAIL_COMMA_ALT = ","` und `const val EMAIL_PLUS_ALT = "+"` sowie
+    `val EMAIL_DASH_ALTERNATIVES = listOf(EMAIL_COMMA_ALT, "_")`.
+  - `emailBottomRow()`: `charKey('@', hint = EMAIL_COMMA_ALT, leftHint = EMAIL_PLUS_ALT,
+    alternatives = EMAIL_AT_ALTERNATIVES, …)` (Dual-Ecke, Vor-Auswahl rechte Ecke — der
+    Geradeaus-Langdruck-Release committet das Komma) und `charKey('-', hint = "_",
+    leftHint = EMAIL_COMMA_ALT, alternatives = EMAIL_DASH_ALTERNATIVES, …)`.
+  - KDocs nachziehen: COMMA_ALTERNATIVES-Block (Verweis auf die neue `EMAIL_AT_ALTERNATIVES`-Form),
+    emailBottomRow, neuer Datenblock für die drei Konstanten mit der D-499→D-645-Archäologie.
+- Tests (`KeyboardLayoutTest`): D-499-`@`-Test → D-645 (`@`-Ecken `+`|`,`, Alternativen
+  `["+", ","]`, `isDualCornerStraddle == true`, Release-Default `,`); Bindestrich-Test → D-645
+  (Ecken `,`|`_`, Alternativen `[", "_"]`, `isDualCornerStraddle == true`, Release-Default `_`);
+  Reihenform-/TLD-/URL-Prioritäts-Pins bleiben. Die fünf Geometrie-Sonden bleiben unverändert
+  grün. Kein Gesten-Code, keine Strings, kein Setting, kein Tip — KeyGesture-/SwipeThreshold-Pins
+  unberührt; RebuildGuard unberührt (keine Proportions-Änderung).
+- `rules/version-bump.md`: ein Abschluss-Bump als eigener Commit nach grüner Vollsuite je Variante,
+  vor dem Geräte-Schnell-Build.
 
 ## 5. Docs, Nummern, Commits
 
-- Topics-Zeile D-645 ist im Einführungs-Commit (dieser Plan) gebucht, nächste freie Nummer D-646.
-- History-§ + Progress-Eintrag am Rundenende; Plan nach Abschluss per `git mv` nach `done/`,
-  Status-Header anpassen.
+- Topics-Zeile D-645 ist im Einführungs-Commit (dcce3e9e) gebucht, nächste freie Nummer D-646.
+- History-§ + Progress-Eintrag am Rundenende; Plan nach der Geräte-Abnahme per `git mv` nach
+  `done/`, Status-Header anpassen.
 
-## 6. Geräte-Checkliste (nach Umsetzung)
+## 6. Geräte-Checkliste
 
-- E-Mail-Feld fokussieren → Reihe `!?#` · `@` · `,` · Space · `.` · ↵; Komma ist Voll-Taste.
-- Komma-Langdruck → `-` direkt (ohne Popup-Weg); Slide rechts → `_`.
-- `@`-Langdruck unverändert: `-` direkt, Slide `_`, `+`.
+- E-Mail-Feld fokussieren → Reihe `!?#` · `@` · `-` · Space · `.` · ↵; `@` zeigt `+` links und
+  `,` rechts, die Minus-Taste zeigt `,` links und `_` rechts (alle vier Zeichen sichtbar).
+- Langdruck auf `@` → Eckreihe `+ ,`, Geradeaus-Release tippt `,` (der Empfänger-Trenner);
+  Slide links tippt `+`; Tap tippt weiter `@`.
+- Langdruck auf der Minus-Taste → Eckreihe `, _`, Geradeaus-Release tippt `_` (wie vor D-645);
+  Slide links tippt `,`; Tap tippt weiter `-`.
+- Mehrere Empfänger tippen: `a@b.de` → Langdruck `@` (Geradeaus-Release Komma) → nächsten
+  Vorschlag/Adresse; alternativ Komma über Slide links auf der Minus-Taste.
+- Plus-Adresse `user+tag@x.de`: `+` über Slide links auf `@`.
 - Punkt-Popup unverändert (TLD-Liste + `.net`); `!?#` → Zahl-Ebene unverändert.
-- Buchstabenreihe, URL-Reihe und Symbolseiten unangetastet; Sprachwechsel-/Wisch-Verhalten im
-  E-Mail-Modus unverändert.
+- Buchstabenreihe, URL-Reihe und Symbolseiten unangetastet; Wisch-Verhalten im E-Mail-Modus
+  unverändert (Seitenwechsel auf Space, kein D-632-Instant-Wisch).
+- D-636-Schalter: Ecken-Glyphen aus → Wege funktionieren unverändert weiter.
 - Stichprobe auf einer Nicht-Latein-Geometrie (griechisch): dieselbe E-Mail-Reihe.
