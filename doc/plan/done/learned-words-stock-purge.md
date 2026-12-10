@@ -1,7 +1,11 @@
 # AdaptKey — Plan: Gelernte Wörter beim Wörterbuch-Install/Update bereinigen
 
-**Status: OFFEN — Umsetzung abgeschlossen (2026-12-10, Chip 8 von 11, Tests grün 2.391 je Variante,
-1.4.44/680); Geräteabnahme offen.**
+**Status: ABGESCHLOSSEN (2026-12-10, device-confirmed auf 1.4.44/680: "Klappt. Bitte abschließen.").
+Umsetzung als Reihenfolge-Chip 8 von 11: exakte Stock-Deckung nach jedem Reseed gelöscht (beide
+Reseed-Branches in loadStores, Pending-Reset direct, X-01 hinter dem DiagnosticLog-Gate), Editor-Korrekturen
+per user_edited-Provenienz-Flag verschont, Gelernt-Editor mit `!`-Marker + Popup-Notiz samt Stock-Kategorien
+und dem vorhandenen Vergessen-Weg; 7 neue Robo-Pins, Vollsuite je Variante grün (2.391, 0 Fehler),
+Abschluss-Bump als eigener Commit vor dem Release-Glance-Build (sha256 3f872fa8…).**
 
 Origin: Nutzer-Anfrage (2026-12-07): "Die Gelernten Wörter sollten mit einem neuen Wörterbuch automatisch
 bereinigt werden. Wenn ein Wort gelernt wurde und es mit einem Wörterbuch Update genau so auch im Stock
