@@ -10,10 +10,8 @@ object SkinResolver {
 
     fun resolve(skin: KeyboardSkin, context: Context): Skin {
         return when (skin) {
-            KeyboardSkin.CLASSIC -> classic(context)
+            KeyboardSkin.ORIGINAL -> original(context)
             KeyboardSkin.GBOARD -> gboard(context, isNight(context))
-            KeyboardSkin.GBOARD_LIGHT -> gboard(context, false)
-            KeyboardSkin.GBOARD_DARK -> gboard(context, true)
         }
     }
 
@@ -24,7 +22,7 @@ object SkinResolver {
 
     private fun gboard(context: Context, dark: Boolean): Skin {
         val base = if (isNight(context) == dark) context else withNightMode(context, dark)
-        return Skin.gboard(classic(base), dark)
+        return Skin.gboard(original(base), dark)
     }
 
     private fun withNightMode(context: Context, night: Boolean): Context {
@@ -34,8 +32,8 @@ object SkinResolver {
         return context.createConfigurationContext(config)
     }
 
-    /** Today's look, read straight from the colour resources (values-night included). */
-    fun classic(context: Context): Skin {
+    /** The original AdaptKey look, read straight from the colour resources (values-night included). */
+    fun original(context: Context): Skin {
         fun c(id: Int) = ContextCompat.getColor(context, id)
         val special = c(R.color.key_background_special)
         val text = c(R.color.key_text)

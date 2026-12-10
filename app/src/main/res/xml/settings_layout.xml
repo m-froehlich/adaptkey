@@ -11,12 +11,21 @@
         android:summary="@string/d644_keyboard_skin_summary"
         android:entries="@array/d644_keyboard_skin_labels"
         android:entryValues="@array/d644_keyboard_skin_values"
-        android:defaultValue="classic" />
+        android:defaultValue="original" />
 
     <SwitchPreferenceCompat
         android:key="c09_number_row"
         android:title="@string/c09_title"
         android:summary="@string/c09_summary"
+        android:defaultValue="true" />
+
+    <!-- D-636: the keys' corner alt-hint glyphs (right/left long-press hints, the +- sign-flip glyph,
+         the D-98 more-alternatives triangle) - default ON, today's behaviour. Draw-only: switching it
+         off never touches the popups, the long-press commits or the D-614 hysteresis. -->
+    <SwitchPreferenceCompat
+        android:key="d636_alt_hints_visible"
+        android:title="@string/d636_alt_hints_title"
+        android:summary="@string/d636_alt_hints_summary"
         android:defaultValue="true" />
 
     <!-- Where the dedicated apostrophe key (D-512) shows: never / English layouts only (default) /
@@ -53,14 +62,7 @@
         android:summary="@string/d555_emoji_key_summary"
         android:defaultValue="true" />
 
-    <!-- D-636: the keys' corner alt-hint glyphs (right/left long-press hints, the +- sign-flip glyph,
-         the D-98 more-alternatives triangle) - default ON, today's behaviour. Draw-only: switching it
-         off never touches the popups, the long-press commits or the D-614 hysteresis. -->
-    <SwitchPreferenceCompat
-        android:key="d636_alt_hints_visible"
-        android:title="@string/d636_alt_hints_title"
-        android:summary="@string/d636_alt_hints_summary"
-        android:defaultValue="true" />
+
 
     <SeekBarPreference
         android:key="d55_space_below_number_row"

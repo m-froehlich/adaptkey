@@ -28,13 +28,13 @@ class SkinTest {
     )
     
     @Test
-    fun `classic styling keeps the letter versus special split`() {
+    fun `original styling keeps the letter versus special split`() {
         assertEquals(KeyStyle.LETTER, base.styleFor(KeyCode.CHAR, 'a', true))
         assertEquals(KeyStyle.LETTER, base.styleFor(KeyCode.CHAR, ',', true))
         assertEquals(KeyStyle.LETTER, base.styleFor(KeyCode.TEXT, null, false))
         assertEquals(KeyStyle.MODIFIER, base.styleFor(KeyCode.SPACE, null, true))
         assertEquals(KeyStyle.MODIFIER, base.styleFor(KeyCode.SHIFT, null, true))
-        // Enter and the switch keys get their own roles, but classic paints them with the special colour.
+        // Enter and the switch keys get their own roles, but the original skin paints them with the special colour.
         assertEquals(KeyStyle.ACCENT, base.styleFor(KeyCode.ENTER, null, true))
         assertEquals(KeyStyle.SWITCH, base.styleFor(KeyCode.SYMBOL, null, true))
         assertEquals(base.modifierKeyBackground, base.accentKeyBackground)
@@ -70,10 +70,13 @@ class SkinTest {
     }
     
     @Test
-    fun `fromKey maps stored values and falls back to classic`() {
+    fun `fromKey maps stored values and falls back to original`() {
         assertEquals(KeyboardSkin.GBOARD, KeyboardSkin.fromKey("gboard"))
-        assertEquals(KeyboardSkin.GBOARD_LIGHT, KeyboardSkin.fromKey(" GBOARD_LIGHT "))
-        assertEquals(KeyboardSkin.CLASSIC, KeyboardSkin.fromKey(null))
-        assertEquals(KeyboardSkin.CLASSIC, KeyboardSkin.fromKey("neon"))
+        assertEquals(KeyboardSkin.ORIGINAL, KeyboardSkin.fromKey("original"))
+        assertEquals(KeyboardSkin.ORIGINAL, KeyboardSkin.fromKey(null))
+        // Pre-rename or removed values fall back to the default.
+        assertEquals(KeyboardSkin.ORIGINAL, KeyboardSkin.fromKey("neon"))
+        assertEquals(KeyboardSkin.ORIGINAL, KeyboardSkin.fromKey(" GBOARD_LIGHT "))
+        assertEquals(KeyboardSkin.ORIGINAL, KeyboardSkin.fromKey("classic"))
     }
 }

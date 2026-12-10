@@ -75,7 +75,7 @@ class SettingsHierarchyRoboTest {
         "d486_bottom_inset_mode" to "auto", "d05_key_sound" to "false", "d06_key_haptics" to "false",
         "caps_lock_haptics_enabled" to "true", "d_diag_enabled" to "false",
         "d191_contact_names_enabled" to "false", "d508_backspace_repeat_speed_percent" to "100",
-        "d644_keyboard_skin" to "classic"
+        "d644_keyboard_skin" to "original"
     )
     
     private val context get() = RuntimeEnvironment.getApplication()

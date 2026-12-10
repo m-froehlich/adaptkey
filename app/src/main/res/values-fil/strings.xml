@@ -460,9 +460,7 @@
     <string name="keyboard_setup_switch_summary">Piliin ang AdaptKey bilang iyong keyboard</string>
     <string name="d644_keyboard_skin_title">Itsura ng keyboard</string>
     <string name="d644_keyboard_skin_summary">Ang itsura ng mga key, suggestion bar at mga panel. Ang Original AdaptKey ang klasikong itsura; ang Gboard style ay gumagamit ng mas malambot na kulay, mas bilugang key at naka-highlight na Enter key.</string>
-    <string name="d644_keyboard_skin_classic">Original AdaptKey</string>
-    <string name="d644_keyboard_skin_gboard">Gboard style (sumusunod sa system)</string>
-    <string name="d644_keyboard_skin_gboard_light">Gboard style, maliwanag</string>
-    <string name="d644_keyboard_skin_gboard_dark">Gboard style, madilim</string>
+    <string name="d644_keyboard_skin_original">Original AdaptKey</string>
+    <string name="d644_keyboard_skin_gboard">Gboard style</string>
 </resources>
 

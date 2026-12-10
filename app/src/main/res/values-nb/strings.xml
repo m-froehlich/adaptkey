@@ -460,9 +460,7 @@
     <string name="keyboard_setup_switch_summary">Velg AdaptKey som tastatur</string>
     <string name="d644_keyboard_skin_title">Tastaturutseende</string>
     <string name="d644_keyboard_skin_summary">Utseendet på tastene, forslagslinjen og panelene. Original AdaptKey er det klassiske utseendet; Gboard-stil bruker mykere farger, rundere taster og en fremhevet Enter-tast.</string>
-    <string name="d644_keyboard_skin_classic">Original AdaptKey</string>
-    <string name="d644_keyboard_skin_gboard">Gboard-stil (følger systemet)</string>
-    <string name="d644_keyboard_skin_gboard_light">Gboard-stil, lys</string>
-    <string name="d644_keyboard_skin_gboard_dark">Gboard-stil, mørk</string>
+    <string name="d644_keyboard_skin_original">Original AdaptKey</string>
+    <string name="d644_keyboard_skin_gboard">Gboard-stil</string>
 </resources>
 

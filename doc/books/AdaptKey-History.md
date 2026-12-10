@@ -29819,9 +29819,30 @@ keying ENGLISH_ONLY on the typing language as well (English typing shows the key
 the QWERTY-arrangement invariant stays; NEVER/ALL unchanged; the view rebuilds only when the resolution
 actually flips). (2) "'Klassisch' klingt so minderwertig und veraltet. Nennen wir es einfach 'Original
 AdaptKey'." - the D-644 classic skin's label renamed to the brand in all 32 locales, summaries'
-second sentences rewritten per locale, the stored value "classic" untouched. The user confirmed
+second sentences rewritten per locale, the stored value initially left at "classic" (see the
+addendum below). The user confirmed
 everything else: "Den Rest bestätige ich hiermit als 'funktioniert'. Schließe alles diesbezüglich ab."
 Follow-up bump 1.4.36 -> 1.4.37 (672 -> 673), device-glance APK sha256 055c2317…, cert match; suite
 green per variant. The four perf PRs (28/29/30/33) stay deliberately open for a dedicated review round -
 the user wants them examined closely because they reach deep into the typing path ("ich muss bis
 Donnerstag auf mein Nutzungslimit achten").
+
+## §634 addendum - the device closure and the D-644 follow-up (2026-12-10)
+
+The apostrophe fix is confirmed on the device: "Der Apostroph ist hiermit auch bestätigt. Funktioniert.
+Bitte abschließen." - the external-PR rounds close device-confirmed. Two further D-644 calls and one
+placement call ride code-only (the user's explicit instruction: no new bump and no APK - the changes
+wait for the next regular build):
+
+- The stored value is brutally renamed "classic" -> "original" (the enum member ORIGINAL and the
+  resource names along). No migration path: no release or bump state ever carried the skin feature, so
+  there is nothing to preserve; fromKey falls back to the default for any pre-rename or removed value
+  ("classic", "gboard_dark"), pinned by tests.
+- The forced Gboard light/dark variants are removed - only the system-following gboard style remains,
+  stored as "gboard", labelled with the plain "Gboard style"/"Gboard-Stil" in all 32 locales (the
+  user's reasoning: "Jemand, der ein helles System hat, will sicher keine dunkle Tastatur und
+  umgekehrt."). The picker shrinks to two entries; SkinResolver loses its forced-night contexts.
+- The D-636 long-press-symbols switch moves to position 3 on the layout sub-screen, directly below the
+  number row (the user's placement call).
+
+Full suite green per variant on this state. Push rides the user's own git push.

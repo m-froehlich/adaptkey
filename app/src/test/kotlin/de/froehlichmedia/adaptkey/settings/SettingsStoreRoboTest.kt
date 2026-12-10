@@ -46,14 +46,19 @@ class SettingsStoreRoboTest {
     }
     
     @Test
-    fun keyboardSkinDefaultsToClassicAndReadsStoredValue() {
+    fun keyboardSkinDefaultsToOriginalAndReadsStoredValue() {
         val context = RuntimeEnvironment.getApplication()
-        assertEquals(KeyboardSkin.CLASSIC, SettingsStore.load(context).keyboardSkin)
-        assertEquals(KeyboardSkin.CLASSIC.key, SettingsStore.DEF_KEYBOARD_SKIN)
+        assertEquals(KeyboardSkin.ORIGINAL, SettingsStore.load(context).keyboardSkin)
+        assertEquals(KeyboardSkin.ORIGINAL.key, SettingsStore.DEF_KEYBOARD_SKIN)
+        PreferenceManager.getDefaultSharedPreferences(context).edit()
+            .putString(SettingsStore.KEY_KEYBOARD_SKIN, "gboard")
+            .commit()
+        assertEquals(KeyboardSkin.GBOARD, SettingsStore.load(context).keyboardSkin)
+        // A pre-rename stored value (the removed light/dark variants) falls back to the default.
         PreferenceManager.getDefaultSharedPreferences(context).edit()
             .putString(SettingsStore.KEY_KEYBOARD_SKIN, "gboard_dark")
             .commit()
-        assertEquals(KeyboardSkin.GBOARD_DARK, SettingsStore.load(context).keyboardSkin)
+        assertEquals(KeyboardSkin.ORIGINAL, SettingsStore.load(context).keyboardSkin)
     }
     
     @Test

@@ -1112,7 +1112,7 @@ class AdaptKeyboardView @JvmOverloads constructor(
     private var keyRadiusPx = dp(6f)
     
     // The resolved skin (colours, key shapes); [applySkin] pushes it into the Paints below.
-    private var skin: Skin = SkinResolver.classic(context)
+    private var skin: Skin = SkinResolver.original(context)
     private var keyInsetXPx = 0f
     private var keyInsetYPx = 0f
     private var keyShadowPx = 0f

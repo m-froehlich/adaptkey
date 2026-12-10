@@ -62,7 +62,7 @@ class EmojiPanelView @JvmOverloads constructor(
     
     private var recentEmojis: List<String> = emptyList()
     
-    private var skin: Skin = SkinResolver.classic(context)
+    private var skin: Skin = SkinResolver.original(context)
     
     // null selects the "recent" tab.
     private var selectedCategory: EmojiCategory? = null

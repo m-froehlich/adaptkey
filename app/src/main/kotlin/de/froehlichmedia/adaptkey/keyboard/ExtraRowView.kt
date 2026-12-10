@@ -129,7 +129,7 @@ class ExtraRowView @JvmOverloads constructor(
     var isOpen: Boolean = false
         private set
     
-    private var skin: Skin = SkinResolver.classic(context)
+    private var skin: Skin = SkinResolver.original(context)
     
     /**
      * D-142: reflects whether credential mode is currently active for the focused field, so the button's

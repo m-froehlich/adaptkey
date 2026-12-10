@@ -99,17 +99,13 @@
 
     <!-- Keyboard skin (label / stored value); the values are KeyboardSkin's own keys. -->
     <string-array name="d644_keyboard_skin_labels">
-        <item>@string/d644_keyboard_skin_classic</item>
+        <item>@string/d644_keyboard_skin_original</item>
         <item>@string/d644_keyboard_skin_gboard</item>
-        <item>@string/d644_keyboard_skin_gboard_light</item>
-        <item>@string/d644_keyboard_skin_gboard_dark</item>
     </string-array>
 
     <string-array name="d644_keyboard_skin_values">
-        <item>classic</item>
+        <item>original</item>
         <item>gboard</item>
-        <item>gboard_light</item>
-        <item>gboard_dark</item>
     </string-array>
 
     <!-- D-507 what the bottom-row combined key's slot carries (label / stored value), "off" first per the

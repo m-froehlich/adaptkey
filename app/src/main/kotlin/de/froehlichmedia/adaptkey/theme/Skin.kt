@@ -5,19 +5,15 @@ import de.froehlichmedia.adaptkey.keyboard.KeyCode
 /** The user-selectable keyboard skin (pref `d644_keyboard_skin`). */
 enum class KeyboardSkin(val key: String) {
 
-    /** Today's look; follows the system night mode through the values-night colour resources. */
-    CLASSIC("classic"),
+    /** The original AdaptKey look; follows the system night mode through the values-night colour resources. */
+    ORIGINAL("original"),
 
     /** Gboard-style colours and shapes, following the system night mode. */
-    GBOARD("gboard"),
-
-    GBOARD_LIGHT("gboard_light"),
-
-    GBOARD_DARK("gboard_dark");
+    GBOARD("gboard");
 
     companion object {
 
-        val DEFAULT = CLASSIC
+        val DEFAULT = ORIGINAL
 
         fun fromKey(key: String?): KeyboardSkin {
             if (key.isNullOrBlank()) {
@@ -141,7 +137,7 @@ data class Skin(
         }
 
         /**
-         * The Gboard-style look on top of [base] (the classic skin resolved for the same light/dark
+         * The Gboard-style look on top of [base] (the original skin resolved for the same light/dark
          * mode, which keeps the semantic colours: suggestion kinds, touch model, update marker).
          * Colours sampled from reference screenshots; no assets are reused.
          */

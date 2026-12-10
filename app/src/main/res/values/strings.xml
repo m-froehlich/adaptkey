@@ -563,9 +563,7 @@
     <string name="keyboard_setup_switch_summary">Choose AdaptKey as your keyboard</string>
     <string name="d644_keyboard_skin_title">Keyboard skin</string>
     <string name="d644_keyboard_skin_summary">The look of the keys, suggestion bar and panels. Original AdaptKey is the classic look; Gboard style uses softer colours, rounder keys and an accent-coloured Enter key.</string>
-    <string name="d644_keyboard_skin_classic">Original AdaptKey</string>
-    <string name="d644_keyboard_skin_gboard">Gboard style (follows system)</string>
-    <string name="d644_keyboard_skin_gboard_light">Gboard style light</string>
-    <string name="d644_keyboard_skin_gboard_dark">Gboard style dark</string>
+    <string name="d644_keyboard_skin_original">Original AdaptKey</string>
+    <string name="d644_keyboard_skin_gboard">Gboard style</string>
 </resources>
 

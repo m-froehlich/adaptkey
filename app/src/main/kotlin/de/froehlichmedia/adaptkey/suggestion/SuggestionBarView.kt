@@ -179,7 +179,7 @@ class SuggestionBarView @JvmOverloads constructor(
     // it; whether it actually arms (drop zone shown / release commits) still needs the zone's own threshold.
     private val interceptThresholdPx = ViewConfiguration.get(context).scaledTouchSlop.toFloat()
     
-    private var skin: Skin = SkinResolver.classic(context)
+    private var skin: Skin = SkinResolver.original(context)
     
     private val trashPaint = Paint(Paint.ANTI_ALIAS_FLAG)
     

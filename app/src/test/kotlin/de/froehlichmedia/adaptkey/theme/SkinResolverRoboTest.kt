@@ -23,8 +23,8 @@ class SkinResolverRoboTest {
     
     private fun color(context: Context, id: Int) = ContextCompat.getColor(context, id)
     
-    private fun assertClassicMatchesResources(context: Context) {
-        val skin = SkinResolver.resolve(KeyboardSkin.CLASSIC, context)
+    private fun assertOriginalMatchesResources(context: Context) {
+        val skin = SkinResolver.resolve(KeyboardSkin.ORIGINAL, context)
         assertEquals(color(context, R.color.keyboard_background), skin.keyboardBackground)
         assertEquals(color(context, R.color.key_background), skin.keyBackground)
         assertEquals(color(context, R.color.key_background_special), skin.modifierKeyBackground)
@@ -84,28 +84,29 @@ class SkinResolverRoboTest {
     }
     
     @Test
-    fun classicEqualsTheDayResources() {
+    fun originalEqualsTheDayResources() {
         val context = RuntimeEnvironment.getApplication()
         assertFalse(SkinResolver.isNight(context))
-        assertClassicMatchesResources(context)
-        assertEquals(0xFFD2D5DA.toInt(), SkinResolver.classic(context).keyboardBackground)
+        assertOriginalMatchesResources(context)
+        assertEquals(0xFFD2D5DA.toInt(), SkinResolver.original(context).keyboardBackground)
     }
     
     @Test
     @Config(qualifiers = "night")
-    fun classicEqualsTheNightResources() {
+    fun originalEqualsTheNightResources() {
         val context = RuntimeEnvironment.getApplication()
         assertTrue(SkinResolver.isNight(context))
-        assertClassicMatchesResources(context)
-        assertEquals(0xFF202124.toInt(), SkinResolver.classic(context).keyboardBackground)
+        assertOriginalMatchesResources(context)
+        assertEquals(0xFF202124.toInt(), SkinResolver.original(context).keyboardBackground)
     }
     
     @Test
     fun gboardFollowsSystemInDayMode() {
         val context = RuntimeEnvironment.getApplication()
         val skin = SkinResolver.resolve(KeyboardSkin.GBOARD, context)
-        assertEquals(SkinResolver.resolve(KeyboardSkin.GBOARD_LIGHT, context), skin)
         assertTrue(skin.isLight)
+        // The Gboard palette differs from the original skin's day resources.
+        assertNotEquals(SkinResolver.resolve(KeyboardSkin.ORIGINAL, context), skin)
     }
     
     @Test
@@ -113,17 +114,8 @@ class SkinResolverRoboTest {
     fun gboardFollowsSystemInNightMode() {
         val context = RuntimeEnvironment.getApplication()
         val skin = SkinResolver.resolve(KeyboardSkin.GBOARD, context)
-        assertEquals(SkinResolver.resolve(KeyboardSkin.GBOARD_DARK, context), skin)
         assertFalse(skin.isLight)
-    }
-    
-    @Test
-    fun fixedGboardVariantsIgnoreTheSystemMode() {
-        val context = RuntimeEnvironment.getApplication()
-        val dark = SkinResolver.resolve(KeyboardSkin.GBOARD_DARK, context)
-        assertFalse(dark.isLight)
-        // The semantic colours come from the night palette even while the system is in day mode.
-        assertEquals(0xFF8AB4F8.toInt(), dark.barVerbatimText)
-        assertNotEquals(SkinResolver.resolve(KeyboardSkin.GBOARD_LIGHT, context), dark)
+        // The semantic colours come from the night palette.
+        assertEquals(0xFF8AB4F8.toInt(), skin.barVerbatimText)
     }
 }

@@ -201,7 +201,7 @@ import de.froehlichmedia.adaptkey.theme.KeyboardSkin
  *           or off - the original D-400 rationale stays true exactly for the case it was made for. The
  *           non-Latin override (Greek, Cyrillic) is unaffected either way: it is a physical necessity,
  *           not a preference.
- * @property keyboardSkin the keyboard's look (default [KeyboardSkin.CLASSIC], today's colours and shapes).
+ * @property keyboardSkin the keyboard's look (default [KeyboardSkin.ORIGINAL], today's colours and shapes).
  */
 data class AdaptSettings(
     val keyProportions: KeyProportions = KeyProportions.DEFAULT,

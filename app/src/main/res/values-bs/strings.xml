@@ -460,9 +460,7 @@
     <string name="keyboard_setup_switch_summary">Odaberite AdaptKey kao svoju tastaturu</string>
     <string name="d644_keyboard_skin_title">Izgled tastature</string>
     <string name="d644_keyboard_skin_summary">Izgled tipki, trake s prijedlozima i panela. Original AdaptKey je klasični izgled; Gboard stil koristi mekše boje, zaobljenije tipke i istaknutu tipku Enter.</string>
-    <string name="d644_keyboard_skin_classic">Original AdaptKey</string>
-    <string name="d644_keyboard_skin_gboard">Gboard stil (prati sistem)</string>
-    <string name="d644_keyboard_skin_gboard_light">Gboard stil, svijetli</string>
-    <string name="d644_keyboard_skin_gboard_dark">Gboard stil, tamni</string>
+    <string name="d644_keyboard_skin_original">Original AdaptKey</string>
+    <string name="d644_keyboard_skin_gboard">Gboard stil</string>
 </resources>
 

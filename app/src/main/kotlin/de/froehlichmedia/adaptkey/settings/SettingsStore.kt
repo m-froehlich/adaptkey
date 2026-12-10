@@ -140,7 +140,7 @@ object SettingsStore {
     // D-636: whether the keys' corner long-press glyphs are drawn. Draw-only - the popup is unaffected.
     const val KEY_ALT_HINTS_VISIBLE = "d636_alt_hints_visible"
     
-    // The keyboard skin (classic / gboard / gboard_light / gboard_dark), see KeyboardSkin.
+    // The keyboard skin (original / gboard - gboard follows the system night mode), see KeyboardSkin.
     const val KEY_KEYBOARD_SKIN = "d644_keyboard_skin"
     
     /**
@@ -260,7 +260,7 @@ object SettingsStore {
     /** Default for [KEY_ALT_HINTS_VISIBLE] (on - today's behaviour, D-636). */
     const val DEF_ALT_HINTS_VISIBLE = true
     
-    /** Default keyboard skin: classic, today's look. */
+    /** Default keyboard skin: original, today's look. */
     val DEF_KEYBOARD_SKIN = KeyboardSkin.DEFAULT.key
     
     /**

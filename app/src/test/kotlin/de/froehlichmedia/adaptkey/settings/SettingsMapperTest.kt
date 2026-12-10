@@ -268,13 +268,13 @@ class SettingsMapperTest {
     }
     
     @Test
-    fun `keyboardSkin resolves the stored key, defaulting to classic`() {
-        assertEquals(KeyboardSkin.CLASSIC, SettingsMapper.toAdaptSettings(RawSettings()).keyboardSkin)
-        assertEquals(KeyboardSkin.CLASSIC, AdaptSettings().keyboardSkin)
+    fun `keyboardSkin resolves the stored key, defaulting to original`() {
+        assertEquals(KeyboardSkin.ORIGINAL, SettingsMapper.toAdaptSettings(RawSettings()).keyboardSkin)
+        assertEquals(KeyboardSkin.ORIGINAL, AdaptSettings().keyboardSkin)
         for (skin in KeyboardSkin.entries) {
             assertEquals(skin, SettingsMapper.toAdaptSettings(RawSettings(keyboardSkinKey = skin.key)).keyboardSkin)
         }
-        assertEquals(KeyboardSkin.CLASSIC, SettingsMapper.toAdaptSettings(RawSettings(keyboardSkinKey = "garbage")).keyboardSkin)
+        assertEquals(KeyboardSkin.ORIGINAL, SettingsMapper.toAdaptSettings(RawSettings(keyboardSkinKey = "garbage")).keyboardSkin)
     }
     
     @Test

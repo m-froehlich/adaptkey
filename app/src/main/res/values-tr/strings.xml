@@ -460,9 +460,7 @@
     <string name="keyboard_setup_switch_summary">AdaptKey\'i klavyeniz olarak seçin</string>
     <string name="d644_keyboard_skin_title">Klavye görünümü</string>
     <string name="d644_keyboard_skin_summary">Tuşların, öneri çubuğunun ve panellerin görünümü. Original AdaptKey, klasik görünümdür; Gboard stili daha yumuşak renkler, daha yuvarlak tuşlar ve vurgulu bir Enter tuşu kullanır.</string>
-    <string name="d644_keyboard_skin_classic">Original AdaptKey</string>
-    <string name="d644_keyboard_skin_gboard">Gboard stili (sistemi izler)</string>
-    <string name="d644_keyboard_skin_gboard_light">Gboard stili, açık</string>
-    <string name="d644_keyboard_skin_gboard_dark">Gboard stili, koyu</string>
+    <string name="d644_keyboard_skin_original">Original AdaptKey</string>
+    <string name="d644_keyboard_skin_gboard">Gboard stili</string>
 </resources>
 

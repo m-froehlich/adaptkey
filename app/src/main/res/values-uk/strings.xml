@@ -460,9 +460,7 @@
     <string name="keyboard_setup_switch_summary">Виберіть AdaptKey як свою клавіатуру</string>
     <string name="d644_keyboard_skin_title">Оформлення клавіатури</string>
     <string name="d644_keyboard_skin_summary">Вигляд клавіш, панелі підказок і панелей. Original AdaptKey — класичне оформлення; стиль Gboard використовує м\'якші кольори, заокруглені клавіші та виділену клавішу Enter.</string>
-    <string name="d644_keyboard_skin_classic">Original AdaptKey</string>
-    <string name="d644_keyboard_skin_gboard">Стиль Gboard (як у системі)</string>
-    <string name="d644_keyboard_skin_gboard_light">Стиль Gboard, світлий</string>
-    <string name="d644_keyboard_skin_gboard_dark">Стиль Gboard, темний</string>
+    <string name="d644_keyboard_skin_original">Original AdaptKey</string>
+    <string name="d644_keyboard_skin_gboard">Стиль Gboard</string>
 </resources>
 

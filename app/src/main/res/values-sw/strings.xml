@@ -460,9 +460,7 @@
     <string name="keyboard_setup_switch_summary">Chagua AdaptKey kama kibodi yako</string>
     <string name="d644_keyboard_skin_title">Mwonekano wa kibodi</string>
     <string name="d644_keyboard_skin_summary">Mwonekano wa vitufe, upau wa mapendekezo na paneli. Original AdaptKey ni mwonekano wa kawaida; mtindo wa Gboard hutumia rangi laini zaidi, vitufe vya mviringo zaidi na kitufe cha Enter kilichoangaziwa.</string>
-    <string name="d644_keyboard_skin_classic">Original AdaptKey</string>
-    <string name="d644_keyboard_skin_gboard">Mtindo wa Gboard (hufuata mfumo)</string>
-    <string name="d644_keyboard_skin_gboard_light">Mtindo wa Gboard, mwangavu</string>
-    <string name="d644_keyboard_skin_gboard_dark">Mtindo wa Gboard, mweusi</string>
+    <string name="d644_keyboard_skin_original">Original AdaptKey</string>
+    <string name="d644_keyboard_skin_gboard">Mtindo wa Gboard</string>
 </resources>
 

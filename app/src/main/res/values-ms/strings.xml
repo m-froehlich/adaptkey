@@ -460,9 +460,7 @@
     <string name="keyboard_setup_switch_summary">Pilih AdaptKey sebagai papan kekunci anda</string>
     <string name="d644_keyboard_skin_title">Rupa papan kekunci</string>
     <string name="d644_keyboard_skin_summary">Rupa kekunci, bar cadangan dan panel. Original AdaptKey ialah rupa klasik; gaya Gboard menggunakan warna lebih lembut, kekunci lebih bulat dan kekunci Enter yang diserlahkan.</string>
-    <string name="d644_keyboard_skin_classic">Original AdaptKey</string>
-    <string name="d644_keyboard_skin_gboard">Gaya Gboard (ikut sistem)</string>
-    <string name="d644_keyboard_skin_gboard_light">Gaya Gboard cerah</string>
-    <string name="d644_keyboard_skin_gboard_dark">Gaya Gboard gelap</string>
+    <string name="d644_keyboard_skin_original">Original AdaptKey</string>
+    <string name="d644_keyboard_skin_gboard">Gaya Gboard</string>
 </resources>
 
