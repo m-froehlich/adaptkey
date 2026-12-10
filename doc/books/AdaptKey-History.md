@@ -30212,3 +30212,95 @@ green per variant (2,402 each, 0 failures, +8 over the pre-round 2,394). The con
 installed app). The plan's header flips to IMPLEMENTIERT with the device acceptance pending; the
 plan stays in doc/plan/ until the user confirms - then the git mv to done/ with the ABGESCHLOSSEN
 header. Push rides the user's explicit instruction.
+
+## §644 - the touch-zone learning converges instead of fraying: the analysis-first round, then the seed anchor, the return spring and the everywhere caps (implementation round, device acceptance pending)
+
+The round (order chip 14 of the extended batch; chip 10 = D-641 stays deliberately parked for the
+finale) implements plan `touch-zone-learning-rethink.md` - and it is the extended round's explicit
+ANALYSE-ERST chip: phase 1 built no code at all, naming the ist-behavior exactly and putting the
+decision templates in front of the user before anything was touched.
+
+Origin request (2026-12-10), the user's own words: "Das Lernverhalten der Tippzonen müssen wir
+generell überdenken. Derzeit führt das Lernen dazu, dass die Tippzonen immer weiter ausfransen und
+manch Buchstaben unbedienbar werden. Entweder müssen wir das Lernen generell sehr stark begrenzen
+wie das schon auf manchen Tasten der Fall ist, oder wir müssen sehr klar auch das genauere Treffen
+einer Taste honorieren. Wenn ich also drei Mal neben die Taste treffe, lernt die Taste, dass ich
+gerne weiter draußen tippe. Tippe ich aber zukünftig zentraler, geht die Zone auch wieder zurück.
+Kalibriert man diese Triebfedern richtig aus, sollte sich daraus eine realistische Tippzone
+ergeben."
+
+Phase 1 (the addendum in the plan, §5, as two docs-only commits with no bump and no code): the
+ist-behavior named exactly against the 1.4.47/683 code. The update rule in one picture: a hit moves
+the hit key's learned centre by w/W of its deviation toward the strike point - and nothing but
+further, currently-lighter hits ever moves it back. Three mechanisms make the return practically
+dead even though it exists mathematically: weightSum grows monotonically (per-tap steps ~1/W after
+weeks of typing), the Huber kernel punishes exactly the corrective central tap (a frayed zone
+tightens its learned spread around the fringe cluster, flooring the corrective tap at 0.1 while
+fringe hits get ~1 - the 10:1 asymmetry), and the resolve feedback feeds the fringe; the very first
+tap of a key set the mean EXACTLY to its own deviation (the W=0 first-sample-wins flash). The
+variance had a floor but no ceiling and no pull-back, so wide ellipses claimed extra territory in
+the likelihood competition. Neighbours are never trained directly - they fray second-hand, their
+taps stolen by the frayed zone's resolve competition and trained into the fraying key while they
+starve. The cap inventory (D-109 0.5 isotropic everywhere; D-133 0.25 down for c v b n m x +
+Backspace; D-231 Enter up / Backspace down; D-233 m right / Backspace left; D-397 0.3 vertical
+generic via RowGeometry) is entirely reactive - each row one device report, which is why only those
+exist and horizontal stays 0.5 except m/Backspace. The seed (D-68/D-71/D-235) is trusted immediately
+(count 25 > warmup 20) and style-change/reset REPLACE the model wholesale, while OffsetModel.merge
+sits unused in the production flow. The diagnostic read-only fallback (a T-06 zone dump) stayed
+unused: the ist-behavior was fully nameable from code. Decision templates A "caps only" / B "return
+spring only" / C "caps + spring combined" compared on healing power, bias protection and complexity,
+with C recommended.
+
+User call (2026-12-10, after the templates): "Variante C - Go" - exactly the plan's own suspected
+shape, covering both directions the user named ("generell sehr stark begrenzen" + "genaueres
+Treffen honorieren").
+
+Phase 2 (implementation): three mechanisms compose with the untouched weighted Welford channel.
+(1) The seed anchor: every mean step's denominator carries SEED_ANCHOR_MASS 25 of virtual seed mass
+(= SEED_COUNT), permanently diluting new evidence - the first-sample-wins flash is dead (three
+off-centre taps shift the mean by ~3/26 of their deviation instead of landing it exactly), a
+sustained habit still converges asymptotically (n/(n+25) -> 1), and nothing learned is ever erased:
+the anchor dilutes, it never pulls. (2) The return spring: a tap landing within CENTER_GATE_FRACTION
+0.25 of the key half-size of its SEED strike point (centre + the seed's own D-71 undershoot bias -
+the calibrated position is the neutral one, not the geometric centre) pulls the learned mean with
+SEED_SPRING_GAIN 0.08 x linear centrality toward the seed and any variance excess with
+SEED_SPREAD_SPRING_GAIN 0.05 toward the seed spread (excess only - a tighter-than-seed zone is
+never widened). The spring is the correction channel the Huber floor cannot provide: a frayed zone's
+tightened spread floors exactly the corrective central tap inside the ordinary fold, while the
+spring bypasses it - a seed-near tap is no geometric outlier. A genuine habit striking outside the
+gate never fires the spring - real bias is untouchable. unrecord (D-140) is anchor-aware now
+(mirroring w/(weightSum0 + A)); the spring's own step stays as the documented at-most-one-pull
+residue. (3) The caps generalize: the horizontal mirror of D-397 - GENERIC_HORIZONTAL_OFFSET_FACTOR
+0.3 for any letters-surface char key with a genuine key directly beside it, derived from the live
+keyRects (same-row vertical overlap + gap-bounded adjacency, the D-361 derivation), the six
+device-confirmed 0.25 pairs keeping precedence. The seed anchors are re-derived per layout via
+PatternSeed (deterministic from pattern + geometry, never persisted; UNKNOWN = the neutral prior of
+geometric centre + fallback spread; empty geometry a deliberate no-op; the persistence format
+untouched, old blobs load as before), installed by the view whenever the model, the typing pattern
+(a new property the service and the calibration screen push alongside every model they attach) or
+the layout changes - so the spring always works against the live geometry (key-enlargement sliders
+and page switches included). T-06 makes the Feder visible: drawTouchModel draws the seed strike
+point as a hollow ring (the skin's own touchModelDot colour, no new resource) and a tension line
+from the learned dot while it sits beyond the gate - a frayed zone's healing is watchable live. The
+five tuning constants are hard-wired and named, deliberately no settings (the user's
+not-overcomplex principle; retune if the device round disagrees). Healing math for frayed existing
+installs: each seed-near tap closes ~8% of the gap (0.92^n) - 43/19/7% left after 10/20/30, common
+keys heal within a day, rare ones in 1-2 weeks; no forced reset - the existing D-237 double-confirmed
+reset stays the instant measure for extreme cases.
+
+Tests: OffsetModelTest re-based to the new semantics (first-sample dilution, the identical-run
+landing now asymptotic, the sustained-run bound, restore-built exactness for the cappedMeanOffset/
+spreadFor/merge/cap-resolve states whose old setups relied on the first-sample flash, gate-outside
+taps for the exact unrecord restore) plus five new D-649 pins (the seed-near pull with the gate as
+the boundary, the seed's own bias winning over the neutral centre, the spread spring shrinking an
+excess and never widening, the documented unrecord residue, the installSeeds round-trip with
+UNKNOWN clearing and the empty-geometry no-op); AmbiguityBandsTest's two model-shifted inference
+tests moved to restore-built states; new HorizontalCapRoboTest pins the generic 0.3 clamp, the D-233
+precedence and the row-end isotropic side through glideKeyGeometry's public seam. Full suite green
+per variant (2,410 each, 0 failures, +8 over the pre-round 2,402). Docs ride this commit; the
+concluding bump 1.4.47 -> 1.5.0 (683 -> 684) - the minor raised again per the user's 2026-12-10
+version call, recorded in rules/version-bump.md - rides its own commit after the green suite, before
+the device-glance build (rules/version-bump.md; the RELEASE variant for the glance - the certificate
+must match the installed app). The plan's header flips to IMPLEMENTIERT with the device acceptance
+pending; the plan stays in doc/plan/ until the user confirms - then the git mv to done/ with the
+ABGESCHLOSSEN header. Push rides the user's explicit instruction.

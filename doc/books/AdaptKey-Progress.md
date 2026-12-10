@@ -958,6 +958,73 @@ gelöst.** Device-Runde: größtenteils bestätigt (Chips, Kontraktionen, stille
   (ABGESCHLOSSEN-Header, ein-Datei-git-mv), History §642 + Abschluss-Absatz. Thema geschlossen.
 
 
+- **D-649 [Tippzonen-Lernen konvergent statt fransend: Seed-Anker (Virtuellmasse 25 im Update-Nenner - verdünnt Neuevidenz dauerhaft, löscht nie, der Erstsatz-Blitz ist tot), Rückfeder (Taps nahe dem Seed-Strikepoint ziehen Mitte und Varianz-Überschuss distanz-proportional Richtung Seed, Gate 0.25 des Halbmaßes, Gains 0.08/0.05 - echter Bias außerhalb des Gates unberührt), horizontaler Deckel überall (0.3 wie D-397 vertikal, aus der live-Geometrie abgeleitet, die sechs 0.25-Paare bleiben), T-06 zeigt Seed-Ring + Spannungslinie; ANALYSE-ERST-Chip: Phase 1 als Plan-Addendum ohne Code, Umsetzung erst nach Nutzer-Freigabe (Variante C - Go)] - IMPLEMENTIERT, Geräte-Abnahme ausstehend (2026-12-10, Reihenfolge-Chip 14 der erweiterten Runde; Chip 10/D-641 bleibt bewusst für den Schlussakt geparkt; Plan `touch-zone-learning-rethink.md` bleibt bis zur Geräte-Bestätigung in doc/plan/).**
+  Nutzer-Anfrage (2026-12-10): "Das Lernverhalten der Tippzonen müssen wir generell überdenken. Derzeit führt das
+  Lernen dazu, dass die Tippzonen immer weiter ausfransen und manch Buchstaben unbedienbar werden. Entweder
+  müssen wir das Lernen generell sehr stark begrenzen wie das schon auf manchen Tasten der Fall ist, oder wir
+  müssen sehr klar auch das genauere Treffen einer Taste honorieren. Wenn ich also drei Mal neben die Taste
+  treffe, lernt die Taste, dass ich gerne weiter draußen tippe. Tippe ich aber zukünftig zentraler, geht die
+  Zone auch wieder zurück. Kalibriert man diese Triebfedern richtig aus, sollte sich daraus eine realistische
+  Tippzone ergeben."
+  Phase 1 (ANALYSE-ERST, explizite Nutzer-Vorgabe - kein Code, kein Bump; Plan-Addendum §5 als Docs-Commits
+  a2304168/82250677): Ist-Verhalten exakt gegen den Code von 1.4.47/683 benannt - ein Treffer verschiebt die
+  gelernte Mitte der getroffenen Taste um w/W seiner Abweichung, und nichts bewegt sie je zurück außer
+  weiteren, gerade leichteren Treffern: weightSum wächst monoton (~1/W-Schritte nach Wochen), der Huber-Kernel
+  bestraft genau die korrigierende zentrale Runde (die Frans-Cluster-Streuung floort sie auf 0.1, Frans-Treffer
+  bekommen ~1 - 10:1), das Resolve-Feedback liefert Nachschub, und der ERSTE Tap einer Taste setzte die Mitte
+  EXAKT auf seine Abweichung (W=0-Erstsatz-Blitz). Streuung: Floor ja, Deckel/Rückweg nein. Nachbarn fransen
+  zweithändig (ihre Taps werden gestohlen und in die fransende Taste trainiert, der Nachbar verhungert).
+  Kappen-Inventar komplett reaktiv (D-109/D-133/D-231/D-233/D-397 - je ein Gerätebericht, deshalb nur diese;
+  horizontal 0.5 außer m/Backspace); Seed vertraut ab sofort (25 > Warmup 20), Stilwechsel/Reset ersetzen
+  komplett, OffsetModel.merge unbenutzt. Diagnose-Fallback (T-06-Zonen-Dump) nicht benötigt - vollständig aus
+  dem Code benennbar. Entscheidungsvorlagen A (nur Deckel - heilt nichts) / B (nur Rückfeder - horizontale
+  0.5-Lücke bleibt) / C (kombiniert) mit Empfehlung C.
+  Nutzer-Call (2026-12-10, nach den Vorlagen): "Variante C - Go" (Deckel + Rückfeder kombiniert).
+  Umsetzung (9430e167): OffsetModel - der Welford-Kanal bleibt der Rausch-gedämpfte Lernkanal, aber der
+  Mean-Schritt trägt SEED_ANCHOR_MASS 25 (= SEED_COUNT) im Nenner (dilution-only, nie löschend; asymptotisch
+  n/(n+25) -> 1; drei Frans-Taps verschieben die Mitte nur noch um ~3/26 ihrer Abweichung statt sie exakt zu
+  landen); applySeedSpring feuert bei Taps innerhalb CENTER_GATE_FRACTION 0.25 des Halbmaßes vom
+  SEED-Strikepoint (Zentrum + Seed-Bias, D-71 - die kalibrierte Position ist die neutrale, nicht der
+  geometrische Mittelpunkt) und zieht die Mitte mit SEED_SPRING_GAIN 0.08 × linearer Zentrality Richtung Seed
+  plus Varianz-Überschuss mit SEED_SPREAD_SPRING_GAIN 0.05 Richtung Seed-Streuung (nur Überschuss - eine
+  straffere Zone wird nie geweitet); die Feder ist der Korrekturkanal, den der Huber-Floor nicht liefern kann
+  (der korrigierende zentrale Tap floort im Welford-Fold der gefransten Zone, die Feder umgeht ihn - ein
+  seed-naher Tap ist geometrisch kein Ausreißer); echter Bias außerhalb des Gates feuert sie nie. unrecord
+  (D-140) anker-exakt (w/(weightSum0 + A) gespiegelt), der Feder-Schritt bleibt als dokumentierter Rest
+  (≤ 1 Pull pro Tap). Seed-Anker je Taste via installSeeds (PatternSeed deterministisch aus Stil + Geometrie,
+  nie persistiert; UNKNOWN = neutraler Prior aus Zentrum + geometrischer Fallback-Streuung; leere Geometrie
+  bewusster No-Op; Persistenzformat unberührt, alte Blobs laden weiter). AdaptKeyboardView -
+  offsetModel-Setter-Hook + neues typingPattern (Service und Kalibrierung schieben es bei jeder
+  Modell-Übergabe mit: onCreateInputView, reloadOffsetModel, showActualModel, previewAndConfirm,
+  persistPattern), layoutKeys leitet die Anker neu ab (Key-Enlargement-Slider/Seitenwechsel inklusive); der
+  horizontale D-397-Spiegel - GENERIC_HORIZONTAL_OFFSET_FACTOR 0.3 für jede CHAR-Taste der Letters-Fläche mit
+  echtem Nachbar, abgeleitet aus den live keyRects (Reihen-Überlappung + gap-begrenzte Adjazenz, die
+  D-361-Ableitung), die sechs bestätigten 0.25-Paare mit Vorrang; drawTouchModel zeichnet den Seed-Strikepoint
+  als hohlen Ring (touchModelDot-Farbe des Skins, keine neue Ressource) und die Spannungslinie vom gelernten
+  Punkt, solange er jenseits des Gates sitzt - die Feder sichtbar, die Heilung live beobachtbar. Fünf benannte
+  Konstanten, bewusst keine Settings (Nutzer-Grundsatz "nicht überkomplex"; Retune falls die Geräterunde
+  widerspricht).
+  Tests: OffsetModelTest auf die neue Semantik umgestellt (Erstsatz-Verdünnung, identische Runs landen
+  asymptotisch, Sustained-Run-Grenze, restore-gebaute Exaktheit für cappedMeanOffset/spreadFor/Merge/
+  Kappen-Resolve-Zustände, Gate-außerhalb-Taps für den exakten unrecord-Restore) + fünf neue D-649-Pins
+  (Seed-naher Pull mit dem Gate als Grenze, der Seed-Bias gewinnt gegen den neutralen Mittelpunkt, die
+  Spread-Feder schrumpft Überschuss und weitet nie, der dokumentierte unrecord-Rest, installSeeds-Roundtrip +
+  UNKNOWN räumt + leere Geometrie als No-Op); AmbiguityBandsTests zwei modellverschobene Inferenz-Tests auf
+  restore-gebaute Zustände; neues HorizontalCapRoboTest pinnt den generischen 0.3-Clamp, den D-233-Vorrang und
+  die reihenend-isotrope Seite über glideKeyGeometrys öffentliche Naht. Vollsuite je Variante grün (2.410 je
+  Variante, 0 Fehler, +8 gegenüber dem Rundenstand 2.402). Docs in diesem Commit; Abschluss-Bump 1.4.47 ->
+  1.5.0 (683 -> 684 - der Minor erneut erhöht laut Nutzer-Call 2026-12-10, verankert in
+  rules/version-bump.md) als eigener Commit nach der grünen Suite, vor dem Device-Glance-Build
+  (rules/version-bump.md; die RELEASE-Variante für den Glance - das Zertifikat muss zur installierten App
+  passen). Geräteläufe (Plan §3 + Addendum §5.6): gefransete Taste bewusst zentral/seed-nah tippen -> die
+  Zone zieht sichtbar zurück, T-06 zeigt Seed-Ring + schließende Ellipse (Spannungslinie schrumpft); echter
+  Bias-Schreiber behält seine Zone; andere Tasten unberührt; horizontaler Drift einer Reihenrand-Taste stoppt
+  bei 0.3; Bestands-Fransen heilen selbst (häufige Tasten binnen eines Tages, seltene in 1-2 Wochen), kein
+  Reset nötig - der D-237-Reset bleibt Sofortmaßnahme für Extremfälle. Plan-Header IMPLEMENTIERT mit
+  Geräte-Abnahme ausstehend; nach der Nutzer-Bestätigung git mv nach done/ (ABGESCHLOSSEN-Header). Push
+  führt der Nutzer selbst.
+
+
 - **D-646 [Doppel-Shift-Case-Migration: die nachträgliche Case-Änderung migriert die Lern-Evidenz - gelernter Eintrag recaset atomar (Freq/Tags/Lemma erhalten, D-639-`user_edited`-Stamp als Stock-Purge-Schutz), gebündeltes Wort lernt den neuen Case direkt als bewusster Override (Nutzer-Call, kein D-606-Chip), Rückweg löscht den Override ohne Blacklist-Eintrag, weder-noch schreibt nichts; Bigramme/Trigramme bleiben (Fold-Keys, `canonicalWordFor` resolviert die neue Surface), Pending-Zähler unberührt] - IMPLEMENTIERT, Geräte-Abnahme ausstehend (2026-12-10, Reihenfolge-Chip 12 der erweiterten Runde; Chip 10/D-641 bleibt bewusst für den Schlussakt geparkt; Plan `double-shift-case-round.md` bleibt bis zur Geräte-Bestätigung in doc/plan/).**
   Nutzer-Anfrage (2026-12-10): "Wenn ich ein Wort nachträglich mit doppel Shift im Case anpasse, müssen die
   Learnings und Bigramme angepasst werden. Heißt: Unlearn auf dem vorherigen Case und Learn auf dem neuen."
