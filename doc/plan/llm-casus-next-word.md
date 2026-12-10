@@ -1,7 +1,9 @@
-# AdaptKey — Plan: Mini-LLM für Next-Word-Chips (Casus) — Design-Diskussion + Ausbau
+# AdaptKey — Plan: Mini-LLM für Next-Word-Chips (Casus) + Amber-Herkunft — Design-Diskussion + Ausbau
 
-**Status: OFFEN — Planung (2026-12-07); Reihenfolge-Chip 10 von 10 (die größte Runde, bewusst zuletzt).
-Diskussionsplan: die Fragen in §2 zuerst mit dem Nutzer klären, dann M1/M2/M3 bauen.**
+**Status: OFFEN — Planung (2026-12-07, Amber-Nachtrag 2026-12-10); der geparkte Schlussakt der erweiterten
+Runde — Nutzer-Entscheid 2026-12-10: D-648 (Amber) ist aus dem separaten Plan hier hinein vereinigt
+(`llm-chip-amber.md` eingestellt), denn beide Hälften arbeiten an derselben Tier-3-Naht. Diskussionsplan:
+die Fragen in §2 zuerst mit dem Nutzer klären, dann M0–M3 bauen.**
 
 Origin: Nutzer-Anfrage (2026-12-07), Kernzitate: "Bei den next word Chips sollte der Casus mit berücksichtigt
 werden. Das ist eindeutig das Terrain des Mini-LLM. Derzeit wird das LLM gefühlt noch gar nicht verwendet.
@@ -18,6 +20,10 @@ gut gefüllten Bigrammen. Den Casus kann die App nicht ohne LLM erraten. Die Wor
 Wörterbuch bereits gut bestückt. Diese sollten on the fly weiter gefüllt werden. Evtl. ist es hier sinnvoll,
 dass diese Familien sogar exportierfähig sind, so dass ich sie ins Stock-Wörterbuch aufnehmen kann."
 
+Origin-Nachtrag (2026-12-10): „Jeder Chip, der vom LLM kommt, soll Amber gefärbt werden, damit ich erkennen
+kann, dass er nicht aus dem dict oder den learnt words kommt." — mit der Nutzer-Entscheidung, diese Hälfte
+in diesen Schlussakt zu vereinigen statt sie als eigene Runde zu fahren.
+
 ---
 
 ## 0. Kurzfassung
@@ -26,12 +32,15 @@ dass diese Familien sogar exportierfähig sind, so dass ich sie ins Stock-Wörte
   ausschließlich für Composing-Refine (Completion-Vorschläge + §6-Kapitalisierungs-Proposal +
   Wortfamilien). **An den Next-Word-Chips beteiligt es sich NICHT**: der stärkste Hebel (leeres Composing =
   der Next-Word-Moment) ist LLM-frei. Die Wahrnehmung ist also fast korrekt — nur eben "fast".
-- Diese Runde ist bewusst **Design-erst**: §2 klären, dann die Meilensteine bauen (realistisch 3–5 Sessions,
-  je eigener Bump).
+- Diese Runde ist bewusst **Design-erst**: §2 klären, dann die Meilensteine bauen (mit M0-Amber
+  realistisch 4–6 Sessions, je eigener Bump).
 - Akkuschutz: neues Setting "LLM-Wortvorschläge" (Name im Call) + Batteriesparmodus-Pause; philosophischer
   Konflikt (LLM bleibt dauerhaft wichtig) wird bewusst angenommen und dokumentiert — der Nutzer hat den
   Trade-off selbst benannt.
 - **Feature-Tip: ja (M1)** — armiert bei der ersten Annahme eines LLM-getriebenen Next-Word-Chips.
+- **Amber-Herkunft (D-648, M0):** jeder LLM-stämmige Chip trägt eine Amber-Färbung — als visuelle
+  Kennzeichnung gegen die dict-/learned-Chips, als eigenständiger Meilenstein vor M1 (er funktioniert schon
+  mit den heutigen Refine-Chips) und als visuelles Fundament der M1-Chips.
 
 ## 1. Befund (Analyse 2026-12-07)
 
@@ -54,6 +63,16 @@ dass diese Familien sogar exportierfähig sind, so dass ich sie ins Stock-Wörte
   `backup/*.kt`). Familien sind heute weder backup-fähig noch stock-exportierbar.
 - Kontextangebot: der Service liest beim Wortende ohnehin Lookback-Kontext (D-530-Muster der
   Zeit-/Tempo-Trigger) — ein Next-Word-Prompt hat mehr als nur das letzte Wort zur Verfügung.
+- Amber-Befund (2026-12-10): die D-624-Entscheidung „Suggestion stays origin-free" steht der Färbung im
+  Weg — die schmalste Form ist ein Nebenkanal am Merge/Render-Naht (der Merger/Orchestrator liefert die
+  tier-3-stämmigen Surfaces als flankierende Info bis zur Leiste), `Suggestion` selbst bleibt rein und die
+  origin-free Pins bleiben grün. Rendering läuft seit PR 30 über In-Place-Chip-Reuse + Skin-Palette
+  (D-644-Skins, `chipTextColor`-Weg) — Amber muss als neues Farb-Semantik-Paar je Skin (hell/dunkel) durch
+  denselben Fluss, nach dem D-564-Präzedenz (Feature-Tip-Violett), nicht als Farb-Literal in `bindChip`.
+  Farbkollisions-Check Pflicht: die Leiste kennt Blau (Verbatim), Grün (Gelernt/Confirm), Orange
+  („läuft"-Klasse), Rot (Entscheidung), Violett (Feature-Tip) — Amber muss sich vom bestehenden Orange
+  deutlich distanzieren; der Chip stellt die konkreten Werte gegenüber und dokumentiert die neue Semantik
+  in den Büchern.
 
 ## 2. Design-Fragen an den Nutzer (vor M1)
 
@@ -75,10 +94,15 @@ dass diese Familien sogar exportierfähig sind, so dass ich sie ins Stock-Wörte
 
 ## 3. Meilensteine (nach den Calls)
 
+- **M0 — Herkunfts-Kanal + Amber (D-648):** der Nebenkanal am Tier-3-Merge/Render-Naht (tier-3-stämmige
+  Surfaces bis zur Leisten-Injektion kenntlich, `Suggestion` bleibt origin-free), Amber als Skin-Palette-
+  Farb-Semantik-Paar durch den PR-30-In-Place-Fluss, Abstands-Dokumentation gegen die Orange-Semantik;
+  funktioniert schon mit den heutigen Refine-Chips und ist das Fundament der M1-Färbung. Eigener Bump.
 - **M1 — Next-Word-Verdrahtung:** Anfrage am Wortende (leeres Composing, Kontext über den bestehenden
   Lookback), async; Outcome durch denselben `applyTier3Outcome`-Kanal mit Next-Word-Suggestions; Merge +
   Lern-Signal (angenommene Chips lernen Bigramme — genau der Selbstverstärkungs-Effekt, den der Nutzer
-  will); FeatureTipId neu + 32-Locale-String via Scratchpad-Skript (D-559-Präzedenz).
+  will); die M0-Markierung färbt die neuen Chips amber; FeatureTipId neu + 32-Locale-String via
+  Scratchpad-Skript (D-559-Präzedenz).
 - **M2 — Setting + Akku:** neuer Switch End-to-End (D-618-Präzedenz: SuggestionConfig/SettingsStore/
   SettingsMapper/XML/32-Locale-Strings/Export), Batteriesparmodus-Pause, Diagnose-Zeilen (Anfragen/
   Antworten/Latenz) im bestehenden Diagnose-Kanal.
@@ -89,14 +113,20 @@ dass diese Familien sogar exportierfähig sind, so dass ich sie ins Stock-Wörte
 ## 4. Tests
 
 - Orchestrator-/Merger-Tests (reine JVM): Next-Word-Outcome mergt korrekt, Gates (Setting AUS / Noop /
-  DISABLED / Batteriespar) erzeugen null Anfragen; Backup-Codec-Tests für Lemma-Feld; Strings-Parität
-  (`UiLocaleConsistencyTest`). Vollsuite je Variante als Runden-Gate je Meilenstein.
+  DISABLED / Batteriespar) erzeugen null Anfragen; Amber-Pins: tier-3-stämmige Surfaces sind markiert und
+  Nie-tier-3 nie, Farbrolle je Skin und über Skin-Wechsel stabil, die origin-free Pins bleiben unverändert
+  grün; Backup-Codec-Tests für Lemma-Feld; Strings-Parität (`UiLocaleConsistencyTest`). Vollsuite je
+  Variante als Runden-Gate je Meilenstein.
 
 ## 5. Docs, Nummern, Commits, Version
 
-- Topics-Zeile D-641 im Einführungs-Commit gebucht; je Meilenstein History § + Progress.
+- Topics-Zeilen D-641 + D-648 im Einführungs-Commit gebucht (D-648 zeigt nach diesem Plan); je Meilenstein
+  History § + Progress; die Amber-Farb-Semantik (Amber = LLM-Herkunft) im Spec/Feature-Katalog-Addendum
+  festhalten.
 - **`rules/version-bump.md` lesen und befolgen:** je Meilenstein ein eigener Abschluss-Bump als eigener
   Commit nach grünem Build (Zahlen aus `app/build.gradle.kts` ablesen).
 - Plan nach Abschluss aller Meilensteine per `git mv` nach `done/`, Status-Header anpassen.
-- Gerät: "Ich habe den" → Chip mit akkusativisch-maskuliner Fortsetzung; Annahme lernt das Bigramm; Tip
-  erscheint einmal; im Batteriesparmodus keine LLM-Anfragen (Diagnose belegt es).
+- Gerät (M0): installiertes Modell + aktives C-06 → Wort tippen, das Refines auslöst → LLM-Chips stehen
+  amber, dict-/learned-Chips unverändert, Skin-Wechsel hält die Rolle, dunkles Theme liest sich sauber.
+- Gerät (M1-M3): "Ich habe den" → amber Chip mit akkusativisch-maskuliner Fortsetzung; Annahme lernt das
+  Bigramm; Tip erscheint einmal; im Batteriesparmodus keine LLM-Anfragen (Diagnose belegt es).
