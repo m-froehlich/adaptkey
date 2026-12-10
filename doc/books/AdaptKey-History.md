@@ -29847,6 +29847,11 @@ wait for the next regular build):
 
 Full suite green per variant on this state. Push rides the user's own git push.
 
+Closure (2026-12-10): "Sehr gut. Das hat alles geklappt. Bitte abschließen." - the follow-up changes
+are device-confirmed (the user builds and installs on their own; this session carried no bump and no
+APK by their explicit instruction). D-644 closes completely. The four perf PRs (28/29/30/33) remain
+deliberately open for their dedicated review round.
+
 
 ## §635 - the perf review round opens: PR 28 (dictionary queries) reviewed deep and merged merge-first
 
