@@ -900,7 +900,7 @@ gelöst.** Device-Runde: größtenteils bestätigt (Chips, Kontraktionen, stille
   Abschluss (2026-12-10, 1.4.45/681): "Das sieht gut aus. Nehme ich. Bitte abschließen." - die Geräteläufe bestätigt (Sprachpaket- und Mini-LLM-Import: der Picker startet auf "Letzte", die frisch geladene Datei liegt ohne Scrollen oben; Downloads über das Picker-Seitenmenü erreichbar, dort neueste zuerst wie eingerichtet; Import und 60-s-Aufräumaktion unverändert). Release-Glance-APK sha256 05adbe20… (aapt2-verifiziert 681/1.4.45). Plan `file-picker-date-sort.md` nach done/ verschoben (ABGESCHLOSSEN-Header, ein-Datei-git-mv), History §641 + Abschluss-Absatz. Thema geschlossen.
 
 
-- **D-642 [Space-Update-Shortcut-Tip: beim ersten sichtbaren Einschalten des Space-Update-Markers (D-593/D-594) armiert, lehrt den D-595-Kürzel - Langdruck auf Space öffnet bei anstehendem Update direkt die Sprachpakete mit hervorgehobener aktiver Sprache; Bestandsinstallationen armieren bei der nächsten anstehenden-Update-Anzeige, verworfene Armierung heilt beim nächsten Marker-Refresh] - IMPLEMENTIERT (2026-12-10, Reihenfolge-Chip 11 von 11; Chip 10 = D-641 ist bewusst für den Schlussakt zurückgestellt, nicht Teil dieses Themas); Geräte-Abnahme ausstehend, Plan `space-update-shortcut-tip.md` bleibt in doc/plan/.**
+- **D-642 [Space-Update-Shortcut-Tip: beim ersten sichtbaren Einschalten des Space-Update-Markers (D-593/D-594) armiert, lehrt den D-595-Kürzel - Langdruck auf Space öffnet bei anstehendem Update direkt die Sprachpakete mit hervorgehobener aktiver Sprache; Bestandsinstallationen armieren bei der nächsten anstehenden-Update-Anzeige, verworfene Armierung heilt beim nächsten Marker-Refresh] - RESOLVED, device-confirmed (2026-12-10, Gerätezyklus auf 1.4.46/682: "Passt, bitte abschließen." - gehostetes neueres Sprachpaket (D-580-Ablauf): die Ambra-Anzeige erscheint zum ersten Mal und der Tip steht einmal in der Leiste; Langdruck auf Space öffnet die Sprachpakete hervorgehoben; nach zwei Wort-Commits ist der Tip weg; Reset im Feature-Katalog armiert bei der nächsten Marker-Anzeige neu): Reihenfolge-Chip 11 von 11 des Elf-Task-Batch (Chip 10 = D-641 ist bewusst für den Schlussakt zurückgestellt, nicht Teil dieses Themas), Plan `space-update-shortcut-tip.md` nach done/ verschoben (ABGESCHLOSSEN-Header).**
   Nutzer-Anfrage (2026-12-07): "Wenn das erste Mal die Meldung auf der Space-Taste kommt, dass ein
   Update des Wörterbuches bereitsteht, sollte es einen Tip-of-the-day geben, dass man via
   Long-Press auf Space zur Sprachverwaltung springen kann." Ein Feature-Tip im bestehenden
@@ -949,6 +949,13 @@ gelöst.** Device-Runde: größtenteils bestätigt (Chips, Kontraktionen, stille
   Space öffnet die Sprachpakete mit hervorgehobener aktiver Sprache; nach zwei Wort-Commits ist
   der Tip weg; Reset im Feature-Katalog armiert bei der nächsten Marker-Anzeige neu. Push fährt
   der Nutzer selbst.
+  Abschluss (2026-12-10, 1.4.46/682): "Passt, bitte abschließen." - die vier Geräteläufe bestätigt
+  (Ambra-Marker zum ersten Mal sichtbar mit dem Tip einmal in der Leiste; Space-Langdruck öffnet die
+  Sprachpakete mit hervorgehobener aktiver Sprache; nach zwei Wort-Commits ist der Tip weg; Reset im
+  Feature-Katalog armiert bei der nächsten Marker-Anzeige neu - Bestandsinstallationen armieren
+  dokumentiert bei der nächsten anstehenden-Update-Anzeige). Device-Glance-APK sha256 af8f802c…
+  (aapt2-verifiziert 682/1.4.46). Plan `space-update-shortcut-tip.md` nach done/ verschoben
+  (ABGESCHLOSSEN-Header, ein-Datei-git-mv), History §642 + Abschluss-Absatz. Thema geschlossen.
 
 
 - **D-645 [E-Mail-Komma: `@` trägt das Komma als einzelne rechte Ecke (Geradeaus-Langdruck-Release tippt den Empfänger-Trenner, kein Popup — die D-634-Form), die Minus-Taste bleibt die Voll-Taste (Tap `-`, Langdruck-Release `_`) und zeigt das Plus als linke Ecke; alle vier Zeichen sichtbar, je genau einmal] - RESOLVED, device-confirmed (2026-12-10, Gerätezyklus auf 1.4.43/679: "Gut, so gefällt mir das. Bitte abschließen."): die E-Mail-Unterreihe hatte nie ein Komma (die Komma-Taste der Buchstabenreihe ist dort das `@`), To-Felder mit mehreren Adressen waren nicht tippbar.**

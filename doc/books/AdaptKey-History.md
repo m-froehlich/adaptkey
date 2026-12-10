@@ -30115,3 +30115,13 @@ its own commit before the device-glance build (rules/version-bump.md); the plan'
 IMPLEMENTIERT with the device acceptance pending and the plan stays in doc/plan/ until the user
 confirms - then the git mv to done/ with the ABGESCHLOSSEN header. Push rides the user's explicit
 instruction.
+
+**Device round (2026-12-10, user on-device, 1.4.46/682, the device-glance APK sha256 af8f802c…,
+aapt2-verified 682/1.4.46) - the round closes: "Passt, bitte abschließen."** The device checks
+confirmed: the hosted newer language pack (the D-580 flow) makes the amber update marker appear for
+the first time and the tip stands once in the bar; a long-press on space opens the language packs
+screen with the active language highlighted; after two word commits the tip is gone; the reset in
+the feature catalog re-arms at the next marker display (existing installs arm at their next
+pending-update display - documented intent). Plan `space-update-shortcut-tip.md` moved to done/ with
+the ABGESCHLOSSEN header (folder and header in sync per the plan README's rule 9 - the one-file git
+mv, nothing else changes); the topic is closed. Push rides the user's explicit instruction.
