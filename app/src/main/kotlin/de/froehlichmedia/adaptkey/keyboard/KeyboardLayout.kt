@@ -71,8 +71,10 @@ object KeyboardLayout {
      * 
      * D-499: `/` is back, leftmost - re-introducing the redundancy §39 deliberately removed when the
      * slash moved to the `7` key's hint (D-96), per the user's explicit request. Deliberate shared state:
-     * [EMAIL_AT_ALTERNATIVES] was decoupled from this list in the same round. [URL_SLASH_ALTERNATIVES]
-     * kept aliasing it until D-633 - see its own KDoc for why the alias was harmless and why it ended.
+     * the email-mode `@` key's popup was decoupled from this list in the same round (it carried its own
+     * address-shaped set; since D-645 that key holds the single [EMAIL_COMMA_ALT] corner and the dash
+     * key the [EMAIL_DASH_ALTERNATIVES] straddle). [URL_SLASH_ALTERNATIVES] kept aliasing this list
+     * until D-633 - see its own KDoc for why the alias was harmless and why it ended.
      */
     val COMMA_ALTERNATIVES = listOf("/", "-", ",", ":", ";", "_")
     
@@ -118,10 +120,11 @@ object KeyboardLayout {
     
     /**
      * D-645: the comma corner - the recipient separator between several addresses in one To-field,
-     * the one character the email row never had. The RIGHT corner of the `@` key
-     * ([EMAIL_AT_ALTERNATIVES]'s release default - a straight long-press release commits it, the
-     * popup merely visualises the choice) and the LEFT corner of the dash key
-     * ([EMAIL_DASH_ALTERNATIVES]'s slide).
+     * the one character the email row never had. The single RIGHT corner of the `@` key: a straight
+     * long-press release commits it directly, no popup (the D-634 `!`-key form - the fastest
+     * gesture the grammar offers). Deliberately on ONE key only: the round's first shape put it on
+     * both email keys and the user pulled the redundancy back ("Das Komma ist jetzt redundant auf
+     * At und Minus") - the dash key's left corner went to the plus instead.
      *
      * This supersedes D-499's own call within the @ popup: `,` (with `:` `;`) left that popup as
      * "outright nonsense in an email address" - true inside ONE address, wrong for the field that
@@ -129,31 +132,23 @@ object KeyboardLayout {
      */
     const val EMAIL_COMMA_ALT = ","
     
-    /** D-645: the @ key's LEFT-corner glyph - the plus sign of plus-addressing
-     *  (`user+tag@provider.com`, D-158's own rationale for the popup entry it now replaces). */
+    /**
+     * D-645: the dash key's LEFT-corner glyph - the plus sign of plus-addressing
+     * (`user+tag@provider.com`, D-158's own rationale for the popup entry it replaces). The
+     * semantics the user settled on: the minus key owns the address punctuation (`-` tap,
+     * `+`/`_` as its corners), the `@` key the address and its separator.
+     */
     const val EMAIL_PLUS_ALT = "+"
     
     /**
-     * D-645 (supersedes the D-499 list shape): the email-mode `@` key's long-press popup - the
-     * D-526 straddle `[leftCorner, rightCorner]`, every cell a visible corner glyph on the key
-     * (the user's call: "alle Zeichen sichtbar"). The list's arc: D-158 assembled it as the
-     * address-shaped set, D-499 decoupled it from [COMMA_ALTERNATIVES] (`-`/`_` local-part
-     * workhorses, `+` plus-addressing, the key's own `@` always out per D-44's index-0 fallback)
-     * - D-645 emptied it into the corner pair: `-`/`_` were already redundant on the dash key
-     * next door, the `+` becomes the left corner, the comma the right one.
-     */
-    val EMAIL_AT_ALTERNATIVES = listOf(EMAIL_PLUS_ALT, EMAIL_COMMA_ALT)
-    
-    /**
      * D-645: the email-mode dash key's long-press popup - the D-526 straddle
-     * `[leftCorner, rightCorner]`: the comma as the LEFT corner (one slide left from the key the
-     * user calls the address workhorse - "Das Minus ist einfach zu wichtig für so viele Adressen.
-     * Braucht man dauernd. Das Komma eher selten.", so the key's tap stays the minus) and the
-     * underscore as the RIGHT corner - the release default, so a straight long-press release
-     * still commits `_` exactly as before this round. Both cells are visible corner glyphs on
-     * the key (`,` left, `_` right).
+     * `[leftCorner, rightCorner]`, every cell a visible corner glyph on the key (the user's call:
+     * "alle Zeichen sichtbar"): the plus as the LEFT corner (one slide left, replacing the comma
+     * that first lived here and moved to the @ key alone) and the underscore as the RIGHT corner -
+     * the release default, so a straight long-press release still commits `_` exactly as before
+     * this round. The key's tap stays the minus.
      */
-    val EMAIL_DASH_ALTERNATIVES = listOf(EMAIL_COMMA_ALT, "_")
+    val EMAIL_DASH_ALTERNATIVES = listOf(EMAIL_PLUS_ALT, "_")
     
     // D-158: the new dash key is funded from the space key's own width, unlike D-143's protocol/www keys
     // (which grew the row overall) - the row's total weight matches the ordinary bottom row's exactly
@@ -451,12 +446,13 @@ object KeyboardLayout {
      * D-158: the email-mode bottom row, shared by [KeyboardLayout] and [GreekLayout] (email entry doesn't
      * depend on the active typing alphabet, mirroring [urlBottomRow]'s own reasoning). Replaces the
      * ordinary comma/space/period trio: `@` takes over the comma key's own primary position - since
-     * D-645 as a dual-corner key ([EMAIL_AT_ALTERNATIVES]: the recipient separator `,` as the right
-     * corner, its straight long-press release commits it, the plus-addressing `+` the left slide);
-     * the dash key (`-`, tap and underscore release default unchanged) carries since D-645 the comma
-     * as its left corner ([EMAIL_DASH_ALTERNATIVES]), funded by narrowing the now less-needed space
-     * key; the full-stop key's alt popup is the locale-resolved TLD list [urlBottomRow] uses, plus an
-     * email-only `.net` entry ([UrlLocale.emailPeriodAlternatives] - explicitly not shared with URL mode).
+     * D-645 as the single-corner comma key ([EMAIL_COMMA_ALT]: a straight long-press release commits
+     * the recipient separator directly, no popup, the D-634 `!`-key form); the dash key (`-`, tap and
+     * underscore release default unchanged) carries the address punctuation as its D-526 corner pair
+     * ([EMAIL_DASH_ALTERNATIVES]: the plus-addressing `+` left, the `_` right), funded by narrowing
+     * the now less-needed space key; the full-stop key's alt popup is the locale-resolved TLD list
+     * [urlBottomRow] uses, plus an email-only `.net` entry ([UrlLocale.emailPeriodAlternatives] -
+     * explicitly not shared with URL mode).
      * 
      * @param proportions the key-proportion configuration (C-01)
      * @param locale the system locale the period key's TLD popup is resolved from ([UrlLocale])
@@ -465,8 +461,8 @@ object KeyboardLayout {
     fun emailBottomRow(proportions: KeyProportions, locale: Locale): List<Key> {
         return listOf(
             Key(label = SYMBOL_KEY_LABEL, code = KeyCode.SYMBOL, hint = SYMBOL_KEY_HINT, weight = proportions.symbolWeight),
-            charKey('@', hint = EMAIL_COMMA_ALT, leftHint = EMAIL_PLUS_ALT, alternatives = EMAIL_AT_ALTERNATIVES, weight = proportions.commaWeight),
-            charKey('-', hint = "_", leftHint = EMAIL_COMMA_ALT, alternatives = EMAIL_DASH_ALTERNATIVES, weight = EMAIL_DASH_KEY_WEIGHT),
+            charKey('@', hint = EMAIL_COMMA_ALT, weight = proportions.commaWeight),
+            charKey('-', hint = "_", leftHint = EMAIL_PLUS_ALT, alternatives = EMAIL_DASH_ALTERNATIVES, weight = EMAIL_DASH_KEY_WEIGHT),
             Key(label = "space", code = KeyCode.SPACE, char = ' ', weight = EMAIL_SPACE_WEIGHT),
             charKey('.', alternatives = UrlLocale.emailPeriodAlternatives(locale), weight = proportions.periodWeight),
             Key(label = "↵", code = KeyCode.ENTER, weight = proportions.enterWeight)
