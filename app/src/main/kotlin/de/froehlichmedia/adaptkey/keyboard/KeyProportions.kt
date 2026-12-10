@@ -10,8 +10,10 @@ package de.froehlichmedia.adaptkey.keyboard
  * AdaptKey intent: L-02 (a narrower space bar with wider comma and full-stop keys, so an
  * accidental space instead of a comma becomes structurally less likely) and L-04 (a backspace
  * roughly 10 % wider than the Gboard default, with the extra width taken evenly from its
- * third-row letter neighbours so the row's total width is preserved). Every value is intended
- * to be user-adjustable from the settings screen.
+ * third-row letter neighbours so the row's total width is preserved). Every value is
+ * user-adjustable from the settings screen except one: the space bar's weight lost its slider
+ * (D-638 - the setting only ever traded space width against the comma/period targets, and the
+ * "rest of the row" behaviour is exactly the pinned state) and now pins to [SPACE_WEIGHT].
  *
  * @property letterWeight base weight of an ordinary letter key
  * @property shiftBaseWeight the Gboard-like shift weight before the D-16 surcharge
@@ -22,7 +24,6 @@ package de.froehlichmedia.adaptkey.keyboard
  * @property enterWeight weight of the enter key
  * @property commaWeight weight of the comma key (L-02, wider than a letter)
  * @property periodWeight weight of the full-stop key (L-02, wider than a letter)
- * @property spaceWeight weight of the space bar (L-02, narrower than the Gboard default)
  */
 data class KeyProportions(
     val letterWeight: Float = 1.0f,
@@ -33,8 +34,7 @@ data class KeyProportions(
     val symbolWeight: Float = 1.3f,
     val enterWeight: Float = 1.3f,
     val commaWeight: Float = 1.4f,
-    val periodWeight: Float = 1.4f,
-    val spaceWeight: Float = 3.2f
+    val periodWeight: Float = 1.4f
 ) {
     
     init {
@@ -47,7 +47,6 @@ data class KeyProportions(
         require(enterWeight > 0f) { "enterWeight must be > 0" }
         require(commaWeight > 0f) { "commaWeight must be > 0" }
         require(periodWeight > 0f) { "periodWeight must be > 0" }
-        require(spaceWeight > 0f) { "spaceWeight must be > 0" }
     }
     
     /**
@@ -118,6 +117,18 @@ data class KeyProportions(
         
         /** The default, AdaptKey-tuned proportions. */
         val DEFAULT = KeyProportions()
+        
+        /**
+         * D-638: the space bar's weight, pinned to the default the removed c01_space_weight slider
+         * carried (3.2 - the L-02 feel: still the row's widest single key, well below a Gboard-style
+         * ~5 unit bar, against comma/full stop at 1.4 each). The setting never widened the space in
+         * isolation - it only traded its width against the comma/period hit targets, and the user's
+         * "space takes the rest of the row" wish is exactly this pinned state - so the slider lost
+         * its purpose and the weight became this build-time constant: never stored, never exported,
+         * never clamped. The URL row and the symbol pages read the same constant; the email row
+         * keeps its own narrower fixed 1.8 (the dash key's funding), untouched.
+         */
+        const val SPACE_WEIGHT = 3.2f
         
         /**
          * D-555: the dedicated bottom-row emoji key's weight, funded from the L-02 widening of

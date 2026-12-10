@@ -113,7 +113,7 @@ object KeyboardLayout {
     // freeing the width for a full-size space key again instead of D-143's own drastic shrink, addressing
     // the actually far more common case (typing a search query, not a URL) directly. Mirrors D-158's own
     // "conserve the row's total weight, don't grow it" pattern: the merged key plus space add up to exactly
-    // what the old protocol + www + space keys did (2.5 + 1.5 + 1 = 5 = 1.8 + proportions.spaceWeight).
+    // what the old protocol + www + space keys did (2.5 + 1.5 + 1 = 5 = 1.8 + KeyProportions.SPACE_WEIGHT).
     private const val URL_WWW_KEY_WEIGHT = 1.8f
     
     /**
@@ -130,7 +130,7 @@ object KeyboardLayout {
     
     // D-158: the new dash key is funded from the space key's own width, unlike D-143's protocol/www keys
     // (which grew the row overall) - the row's total weight matches the ordinary bottom row's exactly
-    // (1.4 + 1.8 = 3.2 = the ordinary spaceWeight), just redistributed between the two keys.
+    // (1.4 + 1.8 = 3.2 = KeyProportions.SPACE_WEIGHT, the pinned space weight), just redistributed between the two keys.
     private const val EMAIL_DASH_KEY_WEIGHT = 1.4f
     private const val EMAIL_SPACE_WEIGHT = 1.8f
     
@@ -368,10 +368,10 @@ object KeyboardLayout {
             if (funded != null) {
                 add(emojiKey(funded.emojiWeight))
             }
-            // L-02: comma & full stop widened, space narrowed.
+            // L-02: comma & full stop widened, space narrowed (the weight the D-638 pin fixes).
             // D-22/D-44/D-499: the comma key carries `/ - , : ; _` as its long-press popup.
             add(charKey(',', alternatives = COMMA_ALTERNATIVES, weight = funded?.commaWeight ?: proportions.commaWeight))
-            add(Key(label = "space", code = KeyCode.SPACE, char = ' ', weight = proportions.spaceWeight))
+            add(Key(label = "space", code = KeyCode.SPACE, char = ' ', weight = KeyProportions.SPACE_WEIGHT))
             // D-02 / D-22: the full-stop key carries the sentence terminators (. ! ?).
             add(charKey('.', alternatives = PERIOD_ALTERNATIVES, weight = funded?.periodWeight ?: proportions.periodWeight))
             add(Key(label = "↵", code = KeyCode.ENTER, weight = proportions.enterWeight))
@@ -414,7 +414,7 @@ object KeyboardLayout {
             Key(label = SYMBOL_KEY_LABEL, code = KeyCode.SYMBOL, hint = SYMBOL_KEY_HINT, weight = proportions.symbolWeight),
             textKey("www.", alternatives = URL_PROTOCOL_ALTERNATIVES, weight = URL_WWW_KEY_WEIGHT),
             charKey('/', leftHint = URL_QUESTION_MARK_ALT, alternatives = URL_SLASH_ALTERNATIVES, weight = proportions.commaWeight),
-            Key(label = "space", code = KeyCode.SPACE, char = ' ', weight = proportions.spaceWeight),
+            Key(label = "space", code = KeyCode.SPACE, char = ' ', weight = KeyProportions.SPACE_WEIGHT),
             charKey('.', alternatives = UrlLocale.periodAlternatives(locale), weight = proportions.periodWeight),
             Key(label = "↵", code = KeyCode.ENTER, weight = proportions.enterWeight)
         )

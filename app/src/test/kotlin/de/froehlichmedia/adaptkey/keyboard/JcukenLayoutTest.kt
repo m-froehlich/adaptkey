@@ -77,9 +77,12 @@ class JcukenLayoutTest {
     }
     
     @Test
-    fun `custom proportions flow into both variants`() {
-        assertEquals(2f, JcukenLayout.rows(KeyProportions(spaceWeight = 2f)).last()[2].weight, 1e-4f)
-        assertEquals(2f, JcukenLayout.rows(KeyProportions(spaceWeight = 2f), ukrainian = true).last()[2].weight, 1e-4f)
+    fun `custom proportions flow into both variants, the space weight stays pinned`() {
+        assertEquals(2f, JcukenLayout.rows(KeyProportions(commaWeight = 2f)).last().byChar(',').weight, 1e-4f)
+        assertEquals(2f, JcukenLayout.rows(KeyProportions(commaWeight = 2f), ukrainian = true).last().byChar(',').weight, 1e-4f)
+        // D-638: the space key reads the pinned constant in both variants.
+        assertEquals(KeyProportions.SPACE_WEIGHT, JcukenLayout.rows().last()[2].weight, 1e-4f)
+        assertEquals(KeyProportions.SPACE_WEIGHT, JcukenLayout.rows(ukrainian = true).last()[2].weight, 1e-4f)
     }
     
     @Test

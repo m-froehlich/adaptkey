@@ -273,7 +273,7 @@ object SymbolLayout {
         result.add(
             listOf(
                 Key(label = "ABC", code = KeyCode.LETTERS, weight = proportions.symbolWeight),
-                Key(label = "space", code = KeyCode.SPACE, char = ' ', weight = proportions.spaceWeight),
+                Key(label = "space", code = KeyCode.SPACE, char = ' ', weight = KeyProportions.SPACE_WEIGHT),
                 Key(label = "↵", code = KeyCode.ENTER, weight = proportions.enterWeight)
             )
         )

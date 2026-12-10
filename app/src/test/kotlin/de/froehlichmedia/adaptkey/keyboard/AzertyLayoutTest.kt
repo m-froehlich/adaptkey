@@ -203,10 +203,12 @@ class AzertyLayoutTest {
     }
     
     @Test
-    fun `custom proportions flow into the AZERTY layout`() {
-        val bottomRow = AzertyLayout.rows(KeyProportions(spaceWeight = 2f)).last()
+    fun `custom proportions flow into the AZERTY layout, the space weight stays pinned`() {
+        val bottomRow = AzertyLayout.rows(KeyProportions(commaWeight = 2f)).last()
         
-        assertEquals(2f, bottomRow[2].weight, 1e-4f)
+        assertEquals(2f, bottomRow.byChar(',').weight, 1e-4f)
+        // D-638: the space key reads the pinned constant.
+        assertEquals(KeyProportions.SPACE_WEIGHT, bottomRow[2].weight, 1e-4f)
     }
     
     @Test

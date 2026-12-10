@@ -468,13 +468,15 @@ class KeyboardLayoutTest {
         assertEquals(KeyCode.ENTER, bottomRow[4].code)
         assertEquals(proportions.commaWeight, bottomRow.byChar(',').weight, 1e-4f)
         assertEquals(proportions.periodWeight, bottomRow.byChar('.').weight, 1e-4f)
-        assertEquals(proportions.spaceWeight, bottomRow[2].weight, 1e-4f)
+        assertEquals(KeyProportions.SPACE_WEIGHT, bottomRow[2].weight, 1e-4f)
     }
     
     @Test
-    fun `custom proportions flow into the layout`() {
-        val bottomRow = KeyboardLayout.rows(KeyProportions(spaceWeight = 2f)).last()
-        assertEquals(2f, bottomRow[2].weight, 1e-4f)
+    fun `custom proportions flow into the layout, the space weight stays pinned`() {
+        val bottomRow = KeyboardLayout.rows(KeyProportions(commaWeight = 2f)).last()
+        assertEquals(2f, bottomRow.byChar(',').weight, 1e-4f)
+        // D-638: no KeyProportions value can move the space key off the pinned constant.
+        assertEquals(KeyProportions.SPACE_WEIGHT, bottomRow[2].weight, 1e-4f)
     }
     
     @Test

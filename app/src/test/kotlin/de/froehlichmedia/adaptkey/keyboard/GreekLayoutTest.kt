@@ -88,10 +88,12 @@ class GreekLayoutTest {
     }
     
     @Test
-    fun `custom proportions flow into the Greek layout`() {
-        val bottomRow = GreekLayout.rows(KeyProportions(spaceWeight = 2f)).last()
+    fun `custom proportions flow into the Greek layout, the space weight stays pinned`() {
+        val bottomRow = GreekLayout.rows(KeyProportions(commaWeight = 2f)).last()
         
-        assertEquals(2f, bottomRow[2].weight, 1e-4f)
+        assertEquals(2f, bottomRow.byChar(',').weight, 1e-4f)
+        // D-638: the space key reads the pinned constant.
+        assertEquals(KeyProportions.SPACE_WEIGHT, bottomRow[2].weight, 1e-4f)
     }
     
     @Test

@@ -328,11 +328,16 @@ class SymbolLayoutTest {
     }
     
     @Test
-    fun `proportions flow into both pages`() {
-        val proportions = KeyProportions(spaceWeight = 2f, enterWeight = 4f)
+    fun `proportions flow into both pages, the space weight stays pinned`() {
+        val proportions = KeyProportions(symbolWeight = 2f, enterWeight = 4f, backspaceExtra = 0.5f)
         
-        assertEquals(2f, SymbolLayout.rows(2, proportions).last().byChar(' ').weight, 1e-4f)
+        // Page 1 (calculator): only the backspace reads the proportions - the column is fixed weight.
+        assertEquals(1.5f * 1.5f, SymbolLayout.rows(1, proportions).first().last().weight, 1e-4f)
+        // Page 2 (catch-all): the back key and enter read the proportions.
+        assertEquals(2f, SymbolLayout.rows(2, proportions).last().first().weight, 1e-4f)
         assertEquals(4f, SymbolLayout.rows(2, proportions).last().first { it.code == KeyCode.ENTER }.weight, 1e-4f)
+        // D-638: the space key reads the pinned constant.
+        assertEquals(KeyProportions.SPACE_WEIGHT, SymbolLayout.rows(2, proportions).last().byChar(' ').weight, 1e-4f)
     }
     
     @Test

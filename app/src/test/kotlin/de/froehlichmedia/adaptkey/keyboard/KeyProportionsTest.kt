@@ -66,13 +66,15 @@ class KeyProportionsTest {
     fun `L02 narrows the space bar relative to the Gboard baseline`() {
         val proportions = KeyProportions()
         // Still the widest single key in its row, but well below a Gboard-style ~5 unit space bar.
-        assertTrue(proportions.spaceWeight > proportions.commaWeight)
-        assertTrue(proportions.spaceWeight < 4.0f)
+        assertTrue(KeyProportions.SPACE_WEIGHT > proportions.commaWeight)
+        assertTrue(KeyProportions.SPACE_WEIGHT < 4.0f)
     }
     
     @Test
-    fun `constructor rejects a non-positive space weight`() {
-        assertThrows<IllegalArgumentException> { KeyProportions(spaceWeight = 0f) }
+    fun `D-638 the space weight pins to the removed slider's default`() {
+        // The c01_space_weight slider is gone (store, mapper and UI included); the L-02 feel is this
+        // build-time constant now - never stored, never clamped, never configurable.
+        assertEquals(3.2f, KeyProportions.SPACE_WEIGHT)
     }
     
     @Test

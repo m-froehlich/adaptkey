@@ -528,9 +528,8 @@ class SettingsMapperTest {
         assertEquals(SettingsMapper.MIN_PUNCT_WEIGHT, proportions.commaWeight)
         assertEquals(SettingsMapper.MIN_PUNCT_WEIGHT, proportions.periodWeight)
         assertEquals(SettingsMapper.MAX_BACKSPACE_EXTRA, proportions.backspaceExtra)
-        // D-638: the space weight is no longer a stored value - the mapper never feeds it, so every
-        // mapping carries the pinned default (the L-02 feel, 3.2).
-        assertEquals(KeyProportions.DEFAULT.spaceWeight, proportions.spaceWeight)
+        // D-638: there is no space weight to pin here anymore - RawSettings has no such field, so
+        // this very construction is the compile-time proof that the mapper never feeds one.
     }
     
     @Test
