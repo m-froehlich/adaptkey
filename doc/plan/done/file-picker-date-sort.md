@@ -1,8 +1,12 @@
 # AdaptKey — Plan: Import-Dialog — die frische Datei oben sehen
 
-**Status: IMPLEMENTIERT (2026-12-10), Geräte-Abnahme ausstehend — Calls beantwortet (§4); Code
-+ Tests grün (Vollsuite je Variante 2.393, 0 Fehler), der Abschluss-Bump 1.4.45/681 folgt als
-eigener Commit vor dem Geräte-Schnell-Build.**
+**Status: ABGESCHLOSSEN (2026-12-10, device-confirmed auf 1.4.45/681: "Das sieht gut aus. Nehme ich. Bitte
+abschließen."). Umsetzung als Reihenfolge-Chip 9 des Elf-Task-Batch: der Downloads-Navigations-Hint
+(EXTRA_INITIAL_URI) ist an beiden Picker-Stellen entfernt (Sprachpaket + Mini-LLM), der Picker startet auf
+seinem eigenen Recent-Einstieg "Letzte" — neueste zuerst, die frisch geladene Datei oben —, der damit toten
+Helfer downloadsInitialUriHint() mit entfernt (deleteIfRecentlyCreated und die Import-Flows sonst
+unverändert); 2 neue Robo-Pins (beide Intents kahl gepinnt, extras == null), Vollsuite je Variante grün
+(2.393, 0 Fehler), Abschluss-Bump als eigener Commit vor dem Release-Glance-Build (sha256 05adbe20…).**
 
 Origin: Nutzer-Anfrage (2026-12-07): "Wenn ich ein Wörterbuch importiere (install oder update) oder das
 Mini-LLM installiere, geschieht das über eine Anfrage an den Standard-Browser. Und die dort präsentierte
