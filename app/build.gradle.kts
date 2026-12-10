@@ -196,14 +196,20 @@ android {
         // a fresh pack database crashed with 'table already exists' / SQLITE_BUSY). The skin's
         // page-switch style drops the retired KeyCode.NUMERIC (D-635). Full suite green on the bumped
         // state; the device-glance build follows this commit; push rides the user's own git push.
-        // The device round's follow-up bump (2026-12-08): the user's two findings on 1.4.36/672 - the
-        // apostrophe key's ENGLISH_ONLY mode keys on the typing language as well as the arrangement (the
-        // D-400 layout pin kept a German-system device on QWERTZ for every language, so the key vanished
-        // everywhere; now English typing shows it on any arrangement, D-515-followup) and the D-644
-        // classic skin renamed to "Original AdaptKey" across all 32 locales. Full suite green on the
-        // bumped state; the device-glance build follows this commit; push rides the user's own git push.
-        versionCode = 673
-        versionName = "1.4.37"
+        // The perf-review round's first concluding bump (2026-12-10): PR 28 (nielstron, "Perf: cut
+        // dictionary queries on the typing path") merged merge-first as c122351f with the full review
+        // verdict in the merge commit - the SQLite store's blacklist key set + word-row LRU with
+        // per-database-file shared write counters, the blacklist-after-cost-check reorder, the
+        // adjacent-tier scan for known tokens, the continuation memo with generation + recency-range
+        // invalidation, the once-per-language diacritic folding and TokenRepair reuse, the diagnostics
+        // gating (release logcat silent without the recording toggle - the one intentional behaviour
+        // change), the single bar render at 0 ms re-sort and the 80-char tokenContextBefore cap; all
+        // three merge conflicts (the PR branched before PR 27) resolved keeping the contact-name
+        // awareness on the TokenRepair reuse. Full suite green on the bumped state (2,294 per variant,
+        // 0 failures); the device-glance build follows this commit; push rides the user's explicit
+        // instruction ("commit + push").
+        versionCode = 674
+        versionName = "1.4.38"
         // The ONNX Runtime native libs (tier-3 mini-LLM) ship per ABI; keep only the ones real phones
         // use (arm64 + 32-bit arm), dropping the emulator-only x86/x86_64 libs (~43 MB). Device testing
         // of tier 3 therefore needs an arm device, not an x86_64 emulator.
