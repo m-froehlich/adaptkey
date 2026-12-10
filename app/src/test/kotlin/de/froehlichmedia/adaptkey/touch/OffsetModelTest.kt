@@ -18,59 +18,62 @@ class OffsetModelTest {
     }
     
     @Test
-    fun `D-159 the first sample always sets the mean exactly, before any weighting can apply`() {
-        // weight/weightSum == 1 for a key's very first sample regardless of the computed weight value
-        // (nothing to compare it against yet) - this is what keeps every single-sample test elsewhere in
-        // this file (cappedMeanOffset, merge, etc.) exact even after D-159.
+    fun `D-649 the first sample no longer sets the mean exactly - the seed anchor dilutes it`() {
+        // The old W=0 flash (weight/weightSum == 1 for a key's very first sample) is gone: D-649's
+        // anchor mass inflates every step's denominator, so even the first tap moves the mean by only
+        // w/(w + SEED_ANCHOR_MASS) of its deviation. Single-sample EXACTNESS elsewhere in this file is
+        // now built via restore() (cappedMeanOffset, spreadFor, the cap-resolve tests) instead of record().
         val model = OffsetModel()
         model.record("c:k", centerX = 10f, centerY = 10f, x = 12f, y = 14f)
-        
+
         val stat = model.statFor("c:k")
         assertEquals(1L, stat?.count)
-        assertEquals(2.0, stat?.meanDx ?: Double.NaN, 1e-9)
-        assertEquals(4.0, stat?.meanDy ?: Double.NaN, 1e-9)
+        val meanDx = stat?.meanDx ?: Double.NaN
+        val meanDy = stat?.meanDy ?: Double.NaN
+        // Diluted hard toward the neutral (unseeded) prior - the deviation (2, 4) survives only as a
+        // small fraction of itself, and the seed-near tap's own return spring pulls it further toward 0.
+        assertTrue(meanDx > 0.0 && meanDx < 0.2, "the first sample must be diluted, not landed: $meanDx")
+        assertTrue(meanDy > 0.0 && meanDy < 0.4, "the first sample must be diluted, not landed: $meanDy")
     }
     
     @Test
     fun `D-159 a wildly off second sample is downweighted - the mean moves less than a naive average would`() {
         val model = OffsetModel()
-        model.record("c:k", centerX = 10f, centerY = 10f, x = 12f, y = 14f) // dx=2 -> mean exactly 2.0
+        model.record("c:k", centerX = 10f, centerY = 10f, x = 12f, y = 14f) // dx=2, anchor-diluted
         model.record("c:k", centerX = 10f, centerY = 10f, x = 500f, y = 10f) // dx=490, a wild outlier
-        
+
         val meanDx = model.statFor("c:k")?.meanDx ?: Double.NaN
         val naiveAverage = (2.0 + 490.0) / 2.0
         assertTrue(meanDx < naiveAverage, "the outlier must be discounted, not averaged in at full weight: $meanDx")
-        assertTrue(meanDx > 2.0, "the mean must still move somewhat towards the new sample, just less: $meanDx")
+        // D-649: the anchor keeps the whole learning channel slow - the mean still moves somewhat
+        // towards the new sample, just a fraction of what the unanchored model moved.
+        assertTrue(meanDx > 1.0, "the mean must still move somewhat towards the new sample, just less: $meanDx")
     }
     
     @Test
-    fun `D-159 repeated identical deviations are never downweighted against themselves`() {
-        // Only the very first sample can be discounted at all (compared against the fresh, still-zero
-        // mean) - every sample after it exactly matches the already-established mean (r=0), so weight
-        // stays exactly 1.0 for the rest, and the mean itself is unaffected regardless of the first
-        // sample's own weight (see "the first sample always sets the mean exactly" above). Used
-        // deliberately by several other tests in this file (resolve/rankedCandidates) to stay exact
-        // under D-159.
+    fun `D-649 a sustained identical run still lands the mean at the deviation - the anchor only dilutes`() {
+        // D-159's own property is untouched: every sample after the first matches the already-
+        // established direction (never floored against itself), so the run converges. D-649's anchor
+        // makes it an ASYMPTOTE now (n/(n+SEED_ANCHOR_MASS) -> 1) instead of a landing: a long enough
+        // run still gets arbitrarily close to the deviation it repeats.
         val model = OffsetModel()
-        repeat(10) { model.record("c:k", centerX = 0f, centerY = 0f, x = 30f, y = 0f) }
-        
-        assertEquals(30.0, model.statFor("c:k")?.meanDx ?: Double.NaN, 1e-9)
-        // 9 of the 10 samples are guaranteed weight 1.0 each (see above); only the very first can be
-        // below that, so the sum must exceed 9.0 - loosely bounded rather than an exact literal, since
-        // the first sample's own weight depends on MIN_SAMPLE_WEIGHT/DEFAULT_SIGMA_FACTOR's exact values.
-        assertTrue((model.statFor("c:k")?.weightSum ?: 0.0) > 9.0)
+        repeat(400) { model.record("c:k", centerX = 0f, centerY = 0f, x = 30f, y = 0f) }
+
+        val meanDx = model.statFor("c:k")?.meanDx ?: Double.NaN
+        assertTrue(meanDx > 25.0, "a long enough identical run must still land near the deviation: $meanDx")
     }
     
     @Test
     fun `D-159 a sustained run of similarly off-centre samples still pulls the mean there over time`() {
         val model = OffsetModel()
         model.record("c:k", centerX = 0f, centerY = 0f, x = 5f, y = 0f) // establishes a small initial mean
-        repeat(200) { model.record("c:k", centerX = 0f, centerY = 0f, x = 200f, y = 0f) }
-        
-        // Even heavily discounted (the MIN_SAMPLE_WEIGHT floor), 200 consistent samples must eventually
-        // dominate a single earlier one - persistent drift is still learnable, just more gradually.
+        repeat(600) { model.record("c:k", centerX = 0f, centerY = 0f, x = 200f, y = 0f) }
+
+        // Even heavily discounted (the MIN_SAMPLE_WEIGHT floor) and anchor-diluted (D-649), a long
+        // enough consistent run must still dominate a single earlier one - persistent drift is still
+        // learnable, just more gradually than before the anchor existed.
         val meanDx = model.statFor("c:k")?.meanDx ?: Double.NaN
-        assertTrue(meanDx > 150.0, "a long enough consistent run must still move the mean close to it: $meanDx")
+        assertTrue(meanDx > 100.0, "a long enough consistent run must still move the mean close to it: $meanDx")
     }
     
     @Test
@@ -108,20 +111,45 @@ class OffsetModelTest {
     @Test
     fun `unrecord restores the exact prior mean and variance among several samples`() {
         val model = OffsetModel()
-        model.record("c:k", 10f, 10f, 12f, 14f)
-        model.record("c:k", 10f, 10f, 16f, 18f)
+        // All three deviations sit well outside D-649's seed gate (0.25 x the 50px default half-size,
+        // i.e. more than 12.5px from the neutral seed point), so no spring step fires during any
+        // record() and the anchor-aware Welford inverse stays exactly invertible.
+        model.record("c:k", 10f, 10f, 40f, 50f)
+        model.record("c:k", 10f, 10f, 70f, 90f)
         val before = model.statFor("c:k")!!
-        
-        val weight3 = model.record("c:k", 10f, 10f, 9f, 20f)
-        model.unrecord("c:k", 10f, 10f, 9f, 20f, weight = weight3)
+
+        val weight3 = model.record("c:k", 10f, 10f, -5f, 110f)
+        model.unrecord("c:k", 10f, 10f, -5f, 110f, weight = weight3)
         val after = model.statFor("c:k")!!
-        
+
         assertEquals(before.count, after.count)
         assertEquals(before.weightSum, after.weightSum, 1e-9)
         assertEquals(before.meanDx, after.meanDx, 1e-9)
         assertEquals(before.meanDy, after.meanDy, 1e-9)
         assertEquals(before.m2Dx, after.m2Dx, 1e-9)
         assertEquals(before.m2Dy, after.m2Dy, 1e-9)
+    }
+
+    @Test
+    fun `D-649 unrecord of a seed-near tap leaves the documented spring residue`() {
+        // The spring step a record() applies after its Welford fold is path-dependent and deliberately
+        // NOT reversed by unrecord (see applySeedSpring's doc): the statistics come back NEAR the prior
+        // state - the Welford half is inverted exactly against the anchor-aware denominator - but the
+        // single spring pull toward the seed stays in. Pinned so the residue is a known, bounded
+        // contract rather than an accident.
+        val model = OffsetModel()
+        model.record("c:k", 10f, 10f, 40f, 50f) // outside the gate: no spring, pure anchor-diluted fold
+        val before = model.statFor("c:k")!!
+
+        val weight2 = model.record("c:k", 10f, 10f, 11f, 11f) // dead centre: full-centrality spring pull
+        model.unrecord("c:k", 10f, 10f, 11f, 11f, weight = weight2)
+        val after = model.statFor("c:k")!!
+
+        assertEquals(before.count, after.count)
+        assertEquals(before.weightSum, after.weightSum, 1e-9)
+        val residue = kotlin.math.abs(after.meanDx - before.meanDx)
+        assertTrue(residue > 1e-9, "the spring residue must be present, not silently undone: $residue")
+        assertTrue(residue < 1.0, "the residue must stay within one spring step's size: $residue")
     }
     
     @Test
@@ -202,12 +230,11 @@ class OffsetModelTest {
     
     @Test
     fun `spreadFor reports the mean offset and standard deviation for repeated identical taps (D-24)`() {
+        // Built via restore() since D-649: a recorded mean is asymptotic under the seed anchor, so the
+        // precise hand-computable state is injected directly - spreadFor reads whatever is stored.
         val model = OffsetModel()
-        // Every tap after the first exactly matches the already-established mean (weight stays 1.0
-        // throughout, see the "D-159 repeated identical deviations" test above) - keeps this a precise,
-        // hand-computable check even after D-159's weighting.
-        repeat(3) { model.record("c:k", 10f, 10f, 12f, 14f) }
-        
+        model.restore(mapOf("c:k" to OffsetModel.Stat(count = 3L, weightSum = 3.0, meanDx = 2.0, meanDy = 4.0)))
+
         val spread = model.spreadFor("c:k")
         assertEquals(2.0, spread?.meanDx ?: Double.NaN, 1e-9)
         assertEquals(4.0, spread?.meanDy ?: Double.NaN, 1e-9)
@@ -238,9 +265,11 @@ class OffsetModelTest {
     
     @Test
     fun `cappedMeanOffset clamps to the given bounds`() {
+        // D-649: built via restore - a recorded mean is asymptotic under the seed anchor, so the
+        // over-cap mean is injected directly (these tests are about the clamp, not the learning).
         val model = OffsetModel()
-        model.record("c:k", 0f, 0f, 1000f, -1000f)
-        
+        model.restore(mapOf("c:k" to OffsetModel.Stat(count = 10L, weightSum = 10.0, meanDx = 1000.0, meanDy = -1000.0)))
+
         val (dx, dy) = model.cappedMeanOffset("c:k", maxAbsX = 30.0, maxAbsY = 20.0)
         assertEquals(30.0, dx, 1e-9)
         assertEquals(-20.0, dy, 1e-9)
@@ -256,43 +285,43 @@ class OffsetModelTest {
     @Test
     fun `D-133 cappedMeanOffset applies a tighter downward bound when given one`() {
         val model = OffsetModel()
-        model.record("c:k", 0f, 0f, 0f, 1000f)
-        
+        model.restore(mapOf("c:k" to OffsetModel.Stat(count = 10L, weightSum = 10.0, meanDy = 1000.0)))
+
         val (_, dyDefault) = model.cappedMeanOffset("c:k", maxAbsX = 10.0, maxAbsY = 20.0)
         assertEquals(20.0, dyDefault, 1e-9)
-        
+
         val (_, dyDown) = model.cappedMeanOffset("c:k", maxAbsX = 10.0, maxAbsY = 20.0, maxAbsYDown = 5.0)
         assertEquals(5.0, dyDown, 1e-9)
     }
-    
+
     @Test
     fun `D-133 cappedMeanOffset's downward-only bound does not affect an upward deviation`() {
         val model = OffsetModel()
-        model.record("c:k", 0f, 0f, 0f, -1000f)
-        
+        model.restore(mapOf("c:k" to OffsetModel.Stat(count = 10L, weightSum = 10.0, meanDy = -1000.0)))
+
         val (_, dy) = model.cappedMeanOffset("c:k", maxAbsX = 10.0, maxAbsY = 20.0, maxAbsYDown = 5.0)
         assertEquals(-20.0, dy, 1e-9)
     }
-    
+
     @Test
     fun `D-233 cappedMeanOffset applies a tighter rightward bound when given one`() {
         // Mirrors the D-133 downward-bound test above, rotated to the horizontal axis - e.g. `m`'s own
         // learned zone drifting right toward Backspace.
         val model = OffsetModel()
-        model.record("c:m", 0f, 0f, 1000f, 0f)
-        
+        model.restore(mapOf("c:m" to OffsetModel.Stat(count = 10L, weightSum = 10.0, meanDx = 1000.0)))
+
         val (dxDefault, _) = model.cappedMeanOffset("c:m", maxAbsX = 20.0, maxAbsY = 10.0)
         assertEquals(20.0, dxDefault, 1e-9)
-        
+
         val (dxRight, _) = model.cappedMeanOffset("c:m", maxAbsX = 20.0, maxAbsY = 10.0, maxAbsXRight = 5.0)
         assertEquals(5.0, dxRight, 1e-9)
     }
-    
+
     @Test
     fun `D-233 cappedMeanOffset's rightward-only bound does not affect a leftward deviation`() {
         val model = OffsetModel()
-        model.record("c:m", 0f, 0f, -1000f, 0f)
-        
+        model.restore(mapOf("c:m" to OffsetModel.Stat(count = 10L, weightSum = 10.0, meanDx = -1000.0)))
+
         val (dx, _) = model.cappedMeanOffset("c:m", maxAbsX = 20.0, maxAbsY = 10.0, maxAbsXRight = 5.0)
         assertEquals(-20.0, dx, 1e-9)
     }
@@ -322,11 +351,14 @@ class OffsetModelTest {
     fun `resolve compensates a systematic offset after warmup`() {
         val model = OffsetModel()
         val candidates = listOf(candidate("A", 50f, 50f), candidate("B", 150f, 50f))
-        
-        // The user systematically taps ~30px to the right of the intended key centre.
-        repeat(10) { model.record("A", 50f, 50f, 80f, 50f) }
-        repeat(10) { model.record("B", 150f, 50f, 180f, 50f) }
-        
+
+        // The user systematically taps ~30px to the right of the intended key centre. D-649: the seed
+        // anchor makes the mean asymptotic, so the run runs longer than it used to (30 taps reach ~45%
+        // of the deviation) - the tap below sits between the two predicted points with a comfortable
+        // margin, and the compensation direction is what is being tested.
+        repeat(30) { model.record("A", 50f, 50f, 80f, 50f) }
+        repeat(30) { model.record("B", 150f, 50f, 180f, 50f) }
+
         // A tap at x=105 lands geometrically inside B, but the learned offset points back to A.
         val chosen = model.resolve(candidates, x = 105f, y = 50f)
         assertEquals("A", chosen?.id)
@@ -336,9 +368,11 @@ class OffsetModelTest {
     @Test
     fun `D-133 a candidate's own maxDownwardOffsetFactor tightens its downward cap independently of maxOffsetFactor`() {
         val model = OffsetModel()
-        // A trains a large, consistent systematic downward drift (mean dy = 100) - well past either cap
-        // considered below, so both scenarios clamp; only how much differs.
-        repeat(30) { model.record("A", centerX = 0f, centerY = 0f, x = 0f, y = 100f) }
+        // A carries a large, consistent systematic downward drift (mean dy = 100) - well past either cap
+        // considered below, so both scenarios clamp; only how much differs. D-649: built via restore so
+        // the end-state (mean at the drift, floor-tight spread) is exact regardless of the anchor's
+        // asymptotics - these tests are about the resolve-time caps, not the learning curve.
+        model.restore(mapOf("A" to OffsetModel.Stat(count = 30L, weightSum = 30.0, meanDy = 100.0)))
         val bareA = OffsetModel.Candidate("A", 0f, 0f, halfWidth = 20f, halfHeight = 20f)
         val cappedA = OffsetModel.Candidate("A", 0f, 0f, halfWidth = 20f, halfHeight = 20f, maxDownwardOffsetFactor = 0.05)
         val b = OffsetModel.Candidate("B", 0f, 200f, halfWidth = 20f, halfHeight = 20f)
@@ -354,9 +388,9 @@ class OffsetModelTest {
     @Test
     fun `D-231 a candidate's own maxUpwardOffsetFactor tightens its upward cap independently of maxOffsetFactor`() {
         // Mirrors the D-133 downward-cap test above, direction reversed - e.g. Enter's own learned zone
-        // drifting up toward Backspace, the row directly above it.
+        // drifting up toward Backspace, the row directly above it. D-649: built via restore (see above).
         val model = OffsetModel()
-        repeat(30) { model.record("A", centerX = 0f, centerY = 0f, x = 0f, y = -100f) }
+        model.restore(mapOf("A" to OffsetModel.Stat(count = 30L, weightSum = 30.0, meanDy = -100.0)))
         val bareA = OffsetModel.Candidate("A", 0f, 0f, halfWidth = 20f, halfHeight = 20f)
         val cappedA = OffsetModel.Candidate("A", 0f, 0f, halfWidth = 20f, halfHeight = 20f, maxUpwardOffsetFactor = 0.05)
         val b = OffsetModel.Candidate("B", 0f, -200f, halfWidth = 20f, halfHeight = 20f)
@@ -374,7 +408,7 @@ class OffsetModelTest {
         // Mirrors the D-231/D-133 tests above, rotated to the horizontal axis - e.g. `m`'s own learned zone
         // drifting right toward Backspace, the key directly beside it.
         val model = OffsetModel()
-        repeat(30) { model.record("A", centerX = 0f, centerY = 0f, x = 100f, y = 0f) }
+        model.restore(mapOf("A" to OffsetModel.Stat(count = 30L, weightSum = 30.0, meanDx = 100.0)))
         val bareA = OffsetModel.Candidate("A", 0f, 0f, halfWidth = 20f, halfHeight = 20f)
         val cappedA = OffsetModel.Candidate("A", 0f, 0f, halfWidth = 20f, halfHeight = 20f, maxRightwardOffsetFactor = 0.05)
         val b = OffsetModel.Candidate("B", 200f, 0f, halfWidth = 20f, halfHeight = 20f)
@@ -402,9 +436,9 @@ class OffsetModelTest {
         val model = OffsetModel()
         val candidates = listOf(candidate("A", 50f, 50f), candidate("B", 150f, 50f))
         // The user systematically taps ~30px to the right of the intended key centre (same setup as the
-        // "resolve compensates a systematic offset" test above).
-        repeat(10) { model.record("A", 50f, 50f, 80f, 50f) }
-        repeat(10) { model.record("B", 150f, 50f, 180f, 50f) }
+        // "resolve compensates a systematic offset" test above - D-649's anchor means a longer run).
+        repeat(30) { model.record("A", 50f, 50f, 80f, 50f) }
+        repeat(30) { model.record("B", 150f, 50f, 180f, 50f) }
         
         // A tap at x=105 lands geometrically inside B, but the runner-up under the learned model is still A.
         val ranked = model.rankedCandidates(candidates, x = 105f, y = 50f)
@@ -453,10 +487,12 @@ class OffsetModelTest {
         val target = OffsetModel()
         target.record("c:a", 0f, 0f, 2f, 3f)
         val source = OffsetModel()
-        source.record("c:b", 0f, 0f, 4f, 5f)
-        
+        // D-649: built via restore - the asserted mean must be exact, and a recorded mean is
+        // asymptotic under the seed anchor.
+        source.restore(mapOf("c:b" to OffsetModel.Stat(count = 1L, weightSum = 1.0, meanDx = 4.0, meanDy = 5.0)))
+
         target.merge(source)
-        
+
         assertEquals(1L, target.statFor("c:a")?.count)
         assertEquals(4.0, target.statFor("c:b")?.meanDx ?: Double.NaN, 1e-9)
         assertEquals(5.0, target.statFor("c:b")?.meanDy ?: Double.NaN, 1e-9)
@@ -516,11 +552,112 @@ class OffsetModelTest {
         val target = OffsetModel()
         target.record("c:k", 0f, 0f, 2f, 2f)
         val source = OffsetModel()
-        source.record("c:k", 0f, 0f, 4f, 4f)
-        
+        // D-649: built via restore so the asserted mean is exact regardless of the anchor.
+        source.restore(mapOf("c:k" to OffsetModel.Stat(count = 1L, weightSum = 1.0, meanDx = 4.0, meanDy = 4.0)))
+
         target.merge(source)
-        
+
         assertEquals(1L, source.statFor("c:k")?.count)
         assertEquals(4.0, source.statFor("c:k")?.meanDx ?: Double.NaN, 1e-9)
+    }
+
+    @Test
+    fun `D-649 a seed-near tap pulls the learned offset back toward the seed - the gate is the boundary`() {
+        // A frayed zone (mean parked at +30, floor-tight spread - exactly the frans end-state) heals
+        // through the spring when the user strikes the key at its neutral position, while a tap just
+        // outside the gate gets the ordinary fold only. Same starting state both sides; the fold's own
+        // contribution differs only through each tap's Huber weight, never enough to explain the gap.
+        val fransed = mapOf("c:k" to OffsetModel.Stat(count = 200L, weightSum = 200.0, meanDx = 30.0))
+
+        val healed = OffsetModel()
+        healed.restore(fransed)
+        healed.record("c:k", centerX = 0f, centerY = 0f, x = 0f, y = 0f) // nd = 0: full-centrality spring
+        val healedMean = healed.statFor("c:k")?.meanDx ?: Double.NaN
+
+        val outside = OffsetModel()
+        outside.restore(fransed)
+        outside.record("c:k", centerX = 0f, centerY = 0f, x = 13f, y = 0f) // nd = 0.26: beyond the gate
+        val outsideMean = outside.statFor("c:k")?.meanDx ?: Double.NaN
+
+        assertTrue(healedMean < 28.5, "the seed-near tap must pull the frayed mean back: $healedMean")
+        assertTrue(outsideMean > 29.5, "the beyond-gate tap must leave the frayed mean alone: $outsideMean")
+    }
+
+    @Test
+    fun `D-649 the spring pulls toward the seed's own bias, not the raw centre`() {
+        // A one-sided pattern's seeded strike point sits OFF the geometric centre (D-71's undershoot) -
+        // that point is the neutral position the spring restores, so a calibrated thumb bias is never
+        // wiped toward 0 by central-looking taps.
+        val fransed = mapOf("c:k" to OffsetModel.Stat(count = 200L, weightSum = 200.0, meanDx = -30.0))
+
+        val seeded = OffsetModel()
+        seeded.restore(fransed)
+        seeded.installSeeds(mapOf("c:k" to OffsetModel.Seed(meanDx = 10.0, meanDy = 0.0, stdDevX = 5.0, stdDevY = 5.0)))
+        seeded.record("c:k", centerX = 0f, centerY = 0f, x = 10f, y = 0f) // dead on the seed strike point
+        val seededMean = seeded.statFor("c:k")?.meanDx ?: Double.NaN
+
+        val unseeded = OffsetModel()
+        unseeded.restore(fransed)
+        unseeded.record("c:k", centerX = 0f, centerY = 0f, x = 10f, y = 0f) // same tap, neutral prior = 0
+        val unseededMean = unseeded.statFor("c:k")?.meanDx ?: Double.NaN
+
+        assertTrue(seededMean > -28.0, "the seeded spring must pull up toward its own bias (+10): $seededMean")
+        // The unseeded tap sits only 0.2 half-sizes from the neutral seed point, so its gate centrality
+        // is just 0.2 - a slight pull down toward the centre, versus the seeded model's full-strength
+        // pull UP toward its own bias. The direction contrast is the pin.
+        assertTrue(unseededMean < -29.0, "the unseeded spring must pull down toward the centre: $unseededMean")
+        assertTrue(seededMean > unseededMean, "the seeded prior must win over the neutral centre: $seededMean vs $unseededMean")
+    }
+
+    @Test
+    fun `D-649 the spread spring shrinks a variance excess toward the seed spread - and never widens`() {
+        val targetVar = 25.0 // the seed's own spread (stdDev 5)
+        // Excess case: a frayed zone's inflated ellipse (variance 5000) tightens back alongside its centre.
+        val excess = OffsetModel()
+        excess.restore(mapOf("c:k" to OffsetModel.Stat(count = 200L, weightSum = 200.0, meanDx = 30.0, m2Dx = 5000.0 * 199, m2Dy = 0.0)))
+        excess.installSeeds(mapOf("c:k" to OffsetModel.Seed(meanDx = 0.0, meanDy = 0.0, stdDevX = 5.0, stdDevY = 5.0)))
+        val varBefore = 5000.0
+        excess.record("c:k", centerX = 0f, centerY = 0f, x = 0f, y = 0f)
+        val varAfter = (excess.statFor("c:k")?.m2Dx ?: Double.NaN) / ((excess.statFor("c:k")?.weightSum ?: 1.0) - 1.0)
+        assertTrue(varAfter < varBefore * 0.97, "a variance excess must shrink toward the seed spread: $varAfter")
+        assertTrue(varAfter > targetVar * 0.9, "one tap closes a fraction of the gap, not all of it: $varAfter")
+
+        // Below-target case: a zone struck tighter than the seed expects is never widened back out.
+        val tight = OffsetModel()
+        tight.restore(mapOf("c:k" to OffsetModel.Stat(count = 200L, weightSum = 200.0, meanDx = 30.0, m2Dx = 20.0 * 199, m2Dy = 0.0)))
+        tight.installSeeds(mapOf("c:k" to OffsetModel.Seed(meanDx = 0.0, meanDy = 0.0, stdDevX = 5.0, stdDevY = 5.0)))
+        tight.record("c:k", centerX = 0f, centerY = 0f, x = 0f, y = 0f)
+        val tightVar = (tight.statFor("c:k")?.m2Dx ?: Double.NaN) / ((tight.statFor("c:k")?.weightSum ?: 1.0) - 1.0)
+        assertTrue(tightVar < targetVar, "a tighter-than-seed zone must not be widened: $tightVar")
+    }
+
+    @Test
+    fun `D-649 installSeeds derives the anchors from the pattern and clears them for UNKNOWN`() {
+        val model = OffsetModel()
+        val geometry = listOf(
+            OffsetModel.Candidate("k1", centerX = 100f, centerY = 50f, halfWidth = 20f, halfHeight = 10f),
+            OffsetModel.Candidate("k2", centerX = 300f, centerY = 50f, halfWidth = 20f, halfHeight = 10f),
+            OffsetModel.Candidate("k3", centerX = 500f, centerY = 50f, halfWidth = 20f, halfHeight = 10f)
+        )
+
+        model.installSeeds(TypingPattern.TWO_THUMBS, geometry)
+        val seed = model.seedFor("k1")
+        // Two-thumbs: no positional skew, flat spread against the median reference half-width (D-235's
+        // shape: 0.65 x 20 horizontal, 0.55 x each key's own half-height vertical).
+        assertEquals(0.0, seed?.meanDx ?: Double.NaN, 1e-9)
+        assertEquals(0.0, seed?.meanDy ?: Double.NaN, 1e-9)
+        assertEquals(0.65 * 20.0, seed?.stdDevX ?: Double.NaN, 1e-9)
+        assertEquals(0.55 * 10.0, seed?.stdDevY ?: Double.NaN, 1e-9)
+
+        // UNKNOWN seeds nothing: the anchors clear wholesale - the neutral prior (centre + geometric
+        // fallback spread) then applies without an installed entry.
+        model.installSeeds(TypingPattern.UNKNOWN, geometry)
+        assertNull(model.seedFor("k1"))
+        assertNull(model.seedFor("k3"))
+
+        // An empty geometry (view not laid out yet) is a no-op, never a wipe.
+        model.installSeeds(TypingPattern.TWO_THUMBS, geometry)
+        model.installSeeds(TypingPattern.TWO_THUMBS, emptyList())
+        assertEquals(0.65 * 20.0, model.seedFor("k1")?.stdDevX ?: Double.NaN, 1e-9)
     }
 }

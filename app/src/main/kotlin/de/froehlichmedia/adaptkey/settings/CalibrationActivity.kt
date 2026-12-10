@@ -133,6 +133,9 @@ class CalibrationActivity : SettingsScreenActivity() {
     /** Loads the real persisted model onto the live keyboard and highlights the actually-selected style. */
     private fun showActualModel() {
         val model = OffsetStore.load(this)
+        // D-649: the pattern rides along so the view installs the model's seed anchors (return spring
+        // + T-06 seed marker) against its live geometry.
+        keyboard.typingPattern = OffsetStore.loadDetectedPattern(this)
         keyboard.offsetModel = model
         emptyText.visibility = if (model.totalSamples == 0L) View.VISIBLE else View.GONE
         highlightButtonFor(OffsetStore.loadDetectedPattern(this))
@@ -166,6 +169,9 @@ class CalibrationActivity : SettingsScreenActivity() {
     private fun previewAndConfirm(pattern: TypingPattern) {
         val preview = OffsetModel()
         preview.restore(PatternSeed.seed(pattern, keyboard.charKeyGeometry()))
+        // D-649: the previewed pattern rides along - the fresh seed's own strike points become the
+        // seed markers, so the preview shows exactly what the calibration is about to install.
+        keyboard.typingPattern = pattern
         keyboard.offsetModel = preview
         emptyText.visibility = View.GONE
         highlightButtonFor(pattern)
@@ -196,6 +202,8 @@ class CalibrationActivity : SettingsScreenActivity() {
         // D-16: preset the default key enlargement from the chosen hand (backspace for a left typist, shift
         // for a right typist); the user can still adjust it in the settings.
         SettingsStore.applyPatternEnlargement(this, pattern)
+        // D-649: the pattern rides along so the view installs the fresh model's seed anchors.
+        keyboard.typingPattern = pattern
         keyboard.offsetModel = model
         highlightButtonFor(pattern)
         updateExitButtons()

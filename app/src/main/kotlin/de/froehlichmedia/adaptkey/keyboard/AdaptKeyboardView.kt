@@ -52,6 +52,7 @@ import de.froehlichmedia.adaptkey.touch.AmbiguityResult
 import de.froehlichmedia.adaptkey.touch.KeyBox
 import de.froehlichmedia.adaptkey.touch.OffsetModel
 import de.froehlichmedia.adaptkey.touch.TapAmbiguity
+import de.froehlichmedia.adaptkey.touch.TypingPattern
 
 /**
  * D-396: the three levels the OS's own "Haptic feedback" intensity slider offers (Settings > Sound &
@@ -416,8 +417,39 @@ class AdaptKeyboardView @JvmOverloads constructor(
         canvas.drawText(spaceUpdateMarkerText, cx, twoLine.subBaseline, spaceUpdateTextPaint)
     }
     
-    /** Personal offset model (T-03); when null the view resolves taps purely geometrically. */
+    /**
+     * Personal offset model (T-03); when null the view resolves taps purely geometrically.
+     *
+     * D-649: setting it (re-)installs the model's seed anchors from [typingPattern] and the live
+     * geometry - the anchor dilution and the return spring read them from the model itself.
+     */
     var offsetModel: OffsetModel? = null
+        set(value) {
+            field = value
+            installSeedAnchors()
+        }
+
+    /**
+     * D-649: the typing pattern the attached [offsetModel]'s seed anchors are derived from - pushed
+     * by the service (and the calibration screen) alongside the model, since [PatternSeed] is
+     * deterministic from the pattern plus the live key geometry. Changing it (re-)installs the
+     * anchors; the default leaves the spring working against the geometric centre.
+     */
+    var typingPattern: TypingPattern = TypingPattern.UNKNOWN
+        set(value) {
+            field = value
+            installSeedAnchors()
+        }
+
+    /**
+     * D-649: re-derives [offsetModel]'s per-key seed anchors via [OffsetModel.installSeeds]. An empty
+     * geometry (the view is not laid out yet) is a no-op inside the model, so a model attached before
+     * the first layout simply keeps its state until [layoutKeys] re-runs this after building the rects.
+     */
+    private fun installSeedAnchors() {
+        val model = offsetModel ?: return
+        model.installSeeds(typingPattern, charKeyGeometry())
+    }
     
     var shifted: Boolean = false
         set(value) {
@@ -1333,6 +1365,15 @@ class AdaptKeyboardView @JvmOverloads constructor(
     private val touchModelDotPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.FILL
     }
+
+    // D-649: the seed marker - a small hollow ring at the seed strike point, plus the tension line
+    // drawn from the learned strike point to it while the learned centre sits beyond the spring gate.
+    // Deliberately the touch-model dot's own colour: the marker is part of the T-06 overlay's existing
+    // palette, no new skin resource needed.
+    private val touchModelSeedPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        style = Paint.Style.STROKE
+        strokeWidth = dp(1f)
+    }
     
     init {
         applySkin(skin)
@@ -1368,6 +1409,7 @@ class AdaptKeyboardView @JvmOverloads constructor(
         touchModelFillPaint.color = newSkin.touchModelFill
         touchModelStrokePaint.color = newSkin.touchModelStroke
         touchModelDotPaint.color = newSkin.touchModelDot
+        touchModelSeedPaint.color = newSkin.touchModelDot
         val typeface = if (newSkin.labelWeight == 400 || Build.VERSION.SDK_INT < Build.VERSION_CODES.P) {
             null
         } else {
@@ -1494,6 +1536,10 @@ class AdaptKeyboardView @JvmOverloads constructor(
                 top += dp(extraSpaceBelowNumberRowDp.toFloat())
             }
         }
+        // D-649: the geometry just changed - re-derive the seed anchors so the return spring and the
+        // T-06 seed marker always work against the current live layout (key-enlargement sliders and
+        // page switches included).
+        installSeedAnchors()
     }
     
     /** D-55: total extra vertical spacing added by the number-row / space-row gaps, in pixels. */
@@ -1730,6 +1776,11 @@ class AdaptKeyboardView @JvmOverloads constructor(
      * like any other key, which made D-231's/D-233's own Enter/Backspace/`m` drift impossible to actually
      * see. Removed entirely - [OffsetModel.spreadFor] already returns null for a genuinely untrained (or
      * unreachable/hidden) key, so no separate filter is needed.
+     *
+     * D-649: where a seed anchor is installed (a pattern was calibrated), a hollow ring marks the seed
+     * strike point, and a tension line connects it to the learned dot while the learned centre sits
+     * beyond [OffsetModel.CENTER_GATE_FRACTION] of the half-size away - the return spring's "Feder",
+     * visible as it pulls a frayed dot back onto its ring.
      */
     private fun drawTouchModel(canvas: Canvas) {
         val model = offsetModel ?: return
@@ -1750,6 +1801,24 @@ class AdaptKeyboardView @JvmOverloads constructor(
             canvas.drawOval(oval, touchModelFillPaint)
             canvas.drawOval(oval, touchModelStrokePaint)
             canvas.drawCircle(cx, cy, dp2_5Px, touchModelDotPaint)
+            // D-649: the seed marker - a hollow ring at the seed strike point (centre + the seed's own
+            // mean), drawn only where a seed is actually installed (a pattern was calibrated; an
+            // UNKNOWN pattern has no prior to compare against). While the learned centre sits beyond
+            // the spring gate away from the seed, a tension line connects the dot to the ring - the
+            // Feder drawn literally - so the device round can watch a frayed zone's dot travel back
+            // onto its ring as the return spring heals it.
+            val seed = model.seedFor(key.id)
+            if (seed != null) {
+                val sx = rect.centerX() + seed.meanDx.toFloat()
+                val sy = rect.centerY() + seed.meanDy.toFloat()
+                val tensionX = (cappedDx - seed.meanDx) / (rect.width() / 2f).toDouble()
+                val tensionY = (cappedDy - seed.meanDy) / (rect.height() / 2f).toDouble()
+                val tension = kotlin.math.sqrt(tensionX * tensionX + tensionY * tensionY)
+                if (tension > OffsetModel.CENTER_GATE_FRACTION) {
+                    canvas.drawLine(cx, cy, sx, sy, touchModelSeedPaint)
+                }
+                canvas.drawCircle(sx, sy, dp(4f), touchModelSeedPaint)
+            }
         }
     }
     
@@ -3891,22 +3960,100 @@ class AdaptKeyboardView @JvmOverloads constructor(
      * Backspace sits directly beside it at the row's right edge and was reported bleeding into it far
      * enough to make Backspace hard to hit, the same class of problem as D-109/D-133/D-231, just on the
      * horizontal axis this time.
-     * 
-     * @return the tighter rightward factor for `m`, or null (meaning "use the model's own
+     *
+     * D-649: failing that, D-397's generic cap is applied to the horizontal axis as well - a char key
+     * (on the letters surface) with a genuine key sitting directly beside it gets
+     * [GENERIC_HORIZONTAL_OFFSET_FACTOR], mirroring [genericVerticalOffsetFactorFor]'s row logic on the
+     * x-axis, so no key's learned zone can drift sideways into a neighbour as far as the old 0.5
+     * isotropic cap allowed (the gap D-233's own report left open for every key except `m`).
+     *
+     * @return the tighter rightward factor for `m`; failing that, D-649's generic horizontal factor
+     *         when a genuine right-hand neighbour exists; or null (meaning "use the model's own
      *         [OffsetModel.maxOffsetFactor]") otherwise
      */
     private fun rightwardOffsetFactorFor(key: Key): Double? {
-        return if (key.code == KeyCode.CHAR && key.char == 'm') M_BACKSPACE_OFFSET_FACTOR else null
+        if (key.code == KeyCode.CHAR && key.char == 'm') {
+            return M_BACKSPACE_OFFSET_FACTOR
+        }
+        return genericHorizontalOffsetFactorFor(key, rightward = true)
     }
-    
+
     /**
      * D-233: Backspace gets the mirrored bound on its own learned *leftward* drift, toward `m`.
-     * 
-     * @return the tighter leftward factor for Backspace, or null (meaning "use the model's own
+     *
+     * D-649: failing that, the same generic horizontal cap as [rightwardOffsetFactorFor] (char keys
+     * only - Backspace itself keeps the model's isotropic bound for its leftward direction beyond the
+     * D-233 special case, as before).
+     *
+     * @return the tighter leftward factor for Backspace; failing that, D-649's generic horizontal
+     *         factor when a genuine left-hand neighbour exists; or null (meaning "use the model's own
      *         [OffsetModel.maxOffsetFactor]") otherwise
      */
     private fun leftwardOffsetFactorFor(key: Key): Double? {
-        return if (key.code == KeyCode.DELETE) M_BACKSPACE_OFFSET_FACTOR else null
+        if (key.code == KeyCode.DELETE) {
+            return M_BACKSPACE_OFFSET_FACTOR
+        }
+        return genericHorizontalOffsetFactorFor(key, rightward = false)
+    }
+
+    /**
+     * D-649: the shared generic-cap check [rightwardOffsetFactorFor]/[leftwardOffsetFactorFor] fall
+     * through to once their own tighter, hand-confirmed special cases don't match - the horizontal
+     * mirror of D-397's [genericVerticalOffsetFactorFor]: a char key (letter or digit) on the letters
+     * surface with a genuine key sitting directly beside it in the queried direction gets
+     * [GENERIC_HORIZONTAL_OFFSET_FACTOR] instead of the model's full isotropic
+     * [OffsetModel.maxOffsetFactor], so a key's learned zone reaches less far into whichever key
+     * happens to sit next to it - on every layout this app builds, with no per-key/per-language list
+     * to maintain. The neighbour is derived from the live [keyRects] geometry (meaningful same-row
+     * vertical overlap + a gap-bounded horizontal distance), the same live-geometry derivation
+     * D-361's sticky zone uses.
+     *
+     * @param key the candidate key
+     * @param rightward which side to check for the neighbour
+     * @return [GENERIC_HORIZONTAL_OFFSET_FACTOR] when applicable, otherwise null
+     */
+    private fun genericHorizontalOffsetFactorFor(key: Key, rightward: Boolean): Double? {
+        val char = key.char
+        if (surface != InputSurface.LETTERS || key.code != KeyCode.CHAR || char == null) {
+            return null
+        }
+        return if (hasHorizontalNeighbor(key, rightward)) GENERIC_HORIZONTAL_OFFSET_FACTOR else null
+    }
+
+    /**
+     * D-649: whether a genuine key sits directly beside [key] in the queried direction - same-row
+     * (at least half the key's own height of vertical overlap, so keys of a different row never
+     * qualify even under rounding) and horizontally adjacent within [gapPx]'s own spacing plus slack
+     * for rounding. Deliberately derived from the live, currently-rendered [keyRects] rather than a
+     * hardcoded per-layout neighbour list - holds for whichever key genuinely sits next to the
+     * queried one on the active layout/surface.
+     *
+     * @param key the key to check around
+     * @param rightward true checks the right side, false the left
+     * @return true when a genuine horizontal neighbour exists on that side
+     */
+    private fun hasHorizontalNeighbor(key: Key, rightward: Boolean): Boolean {
+        val entry = keyRects.firstOrNull { it.first === key } ?: return false
+        val rect = entry.second
+        val tolerance = gapPx * 2f
+        for ((other, otherRect) in keyRects) {
+            if (other === key) {
+                continue
+            }
+            val verticalOverlap = minOf(rect.bottom, otherRect.bottom) - maxOf(rect.top, otherRect.top)
+            if (verticalOverlap <= rect.height() / 2f) {
+                continue
+            }
+            val adjacent = if (rightward) {
+                otherRect.left >= rect.right - tolerance && otherRect.left - rect.right <= tolerance
+            } else {
+                otherRect.right <= rect.left + tolerance && rect.left - otherRect.right <= tolerance
+            }
+            if (adjacent) {
+                return true
+            }
+        }
+        return false
     }
     
     /**
@@ -4150,6 +4297,15 @@ class AdaptKeyboardView @JvmOverloads constructor(
         // 0.5 isotropic cap. A considered starting point, not yet device-tuned, easy to retune later - same
         // precedent as every other threshold constant in this file.
         private const val GENERIC_VERTICAL_OFFSET_FACTOR = 0.3
+
+        // D-649: the generic cap for any char key (letters surface) with a genuine key directly beside
+        // it - the horizontal mirror of GENERIC_VERTICAL_OFFSET_FACTOR (D-397), closing the sideways gap
+        // the D-233 pair left open for every key except `m`/Backspace: a row's interior letter can now
+        // only drift 0.3 of its half-width toward a neighbour instead of 0.5. Same value as its vertical
+        // twin, deliberately looser than the three device-confirmed 0.25 overrides, tighter than D-109's
+        // general 0.5 isotropic cap. A considered starting point, not yet device-tuned, easy to retune
+        // later - same precedent as every other threshold constant in this file.
+        private const val GENERIC_HORIZONTAL_OFFSET_FACTOR = 0.3
         
         // D-361: how far isWithinBackspaceStickyZone() reaches into an adjacent key's own near side while
         // the sticky window is active. D-361-followup (v5): widened from 0.35 - real device feedback ("klebt

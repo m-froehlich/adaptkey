@@ -1475,6 +1475,9 @@ class AdaptKeyService : InputMethodService() {
         container.clipToPadding = false
         
         val view = AdaptKeyboardView(this)
+        // D-649: the pattern rides along, so the view can install the model's seed anchors (return
+        // spring + T-06 seed marker) against its live geometry.
+        view.typingPattern = offsetModelPattern
         view.offsetModel = offsetModel
         keyboardView = view
         wireLetterKeyListeners()
@@ -3900,6 +3903,8 @@ class AdaptKeyService : InputMethodService() {
         val model = OffsetStore.load(this)
         offsetModel = model
         offsetModelPattern = OffsetStore.loadDetectedPattern(this)
+        // D-649: the pattern rides along so the view installs the fresh model's seed anchors.
+        keyboardView?.typingPattern = offsetModelPattern
         keyboardView?.offsetModel = model
     }
     

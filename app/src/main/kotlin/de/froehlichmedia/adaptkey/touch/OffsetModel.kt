@@ -31,7 +31,25 @@ import kotlin.math.sqrt
  * While fewer than [warmupSamples] taps have been seen, [resolve] falls back to plain geometry
  * so early typing behaves predictably. The learned mean offset is capped to a fraction of the
  * key size ([maxOffsetFactor]) so the resolution cannot run away from the physical key.
- * 
+ *
+ * D-649 (convergent learning): the model is no longer a one-way ratchet. Three mechanisms compose
+ * with the weighted Welford update above, which itself stays untouched as the noise-damped
+ * learning channel:
+ * - **Seed anchor** - every mean step's denominator carries [SEED_ANCHOR_MASS] of virtual seed
+ *   mass, permanently diluting new evidence against the calibration prior. No single tap (least
+ *   of all a key's very first, which used to set the mean EXACTLY to its own deviation) can flash
+ *   the zone anywhere; a sustained habit still converges to it (asymptotically n/(n+A) -> 1), and
+ *   nothing learned is ever erased - the anchor dilutes, it never pulls.
+ * - **Return spring** - a tap landing near the key's SEED strike point (centre + the seed's own
+ *   mean, D-71's undershoot bias included) pulls the learned mean and any variance excess back
+ *   toward the seed, proportionally to how seed-central the tap is (full strength at the seed
+ *   point, zero at [CENTER_GATE_FRACTION] of the half-size away). A genuine habit striking
+ *   outside the gate never fires the spring - real bias is untouchable - while a frayed zone
+ *   heals itself as soon as the user strikes the key where the calibration says it should land.
+ * - The existing per-direction caps (D-109/D-133/D-231/D-233, applied at resolve time) stay the
+ *   hard outer boundary; the seed for every mechanism is re-derived from the chosen typing
+ *   pattern + live geometry via [installSeeds] and is never persisted (it is reproducible).
+ *
  * The class is intentionally free of Android dependencies so it can be unit-tested on the JVM;
  * persistence is delegated to {@link OffsetStore}.
  * 
@@ -66,6 +84,20 @@ class OffsetModel(
         var m2Dy: Double = 0.0,
         var sizeCount: Long = 0L,
         var meanSize: Double = 0.0
+    )
+
+    /**
+     * D-649: one key's seed anchor - the calibration prior the anchor dilutes against and the
+     * return spring pulls toward. [meanDx]/[meanDy] are the seeded strike offset from the key
+     * centre (D-71's pattern undershoot bias included - for a one-sided pattern the seeded point
+     * is the neutral strike position, NOT the geometric centre), [stdDevX]/[stdDevY] the seeded
+     * spread the variance spring shrinks an excess toward.
+     */
+    data class Seed(
+        val meanDx: Double,
+        val meanDy: Double,
+        val stdDevX: Double,
+        val stdDevY: Double
     )
     
     /**
@@ -102,7 +134,10 @@ class OffsetModel(
     )
     
     private val stats = HashMap<String, Stat>()
-    
+
+    /** D-649: the per-key seed anchors (see [installSeeds]); never persisted, always re-derived. */
+    private val seeds = HashMap<String, Seed>()
+
     /** Total number of taps recorded across all keys. */
     val totalSamples: Long
         get() = stats.values.sumOf { it.count }
@@ -158,13 +193,21 @@ class OffsetModel(
         val dy = (y - centerY).toDouble()
         val weight = weightFor(stat, dx, dy, halfWidth, halfHeight)
         stat.count += 1L
+        // D-649: the seed anchor - the step's denominator carries SEED_ANCHOR_MASS of virtual seed
+        // mass, so new evidence is permanently diluted against the calibration prior. The very first
+        // sample no longer sets the mean exactly to its own deviation (the old W=0 flash); a sustained
+        // habit still converges to it (asymptotically n/(n+A) -> 1), and nothing learned is ever
+        // erased - the anchor dilutes, it never pulls. The m2 folds below keep the standard Chan form
+        // against the actually-applied step, so unrecord's inverse stays exact for the Welford half.
+        val dilutedMass = stat.weightSum + SEED_ANCHOR_MASS
         stat.weightSum += weight
         val deltaX = dx - stat.meanDx
-        stat.meanDx += (weight / stat.weightSum) * deltaX
+        stat.meanDx += (weight / dilutedMass) * deltaX
         stat.m2Dx += weight * deltaX * (dx - stat.meanDx)
         val deltaY = dy - stat.meanDy
-        stat.meanDy += (weight / stat.weightSum) * deltaY
+        stat.meanDy += (weight / dilutedMass) * deltaY
         stat.m2Dy += weight * deltaY * (dy - stat.meanDy)
+        applySeedSpring(stat, id, centerX, centerY, x, y, halfWidth, halfHeight)
         if (size > 0f) {
             stat.sizeCount += 1L
             stat.meanSize += (size.toDouble() - stat.meanSize) / stat.sizeCount
@@ -186,6 +229,58 @@ class OffsetModel(
         val ry = dy - stat.meanDy
         val r2 = (rx * rx) / varX + (ry * ry) / varY
         return max(MIN_SAMPLE_WEIGHT, exp(-0.5 * r2))
+    }
+
+    /**
+     * D-649: the convergent return spring - a tap landing near the key's SEED strike point pulls the
+     * learned mean (and any learned variance excess) back toward the seed, in proportion to how
+     * seed-central the tap is: full strength at the seed point itself, linearly falling to zero at
+     * [CENTER_GATE_FRACTION] of the key half-size away. This is the correction channel the Huber
+     * downweighting cannot provide - a frayed zone tightens its learned spread around the fringe
+     * cluster, which floors exactly the corrective seed-near tap at [MIN_SAMPLE_WEIGHT] inside the
+     * ordinary Welford fold (the frans mechanism), while the spring bypasses that floor: a seed-near
+     * tap is by definition no geometric outlier, so it fires at full centrality regardless of how
+     * surprised the current (frayed) model is.
+     *
+     * A genuine habit striking OUTSIDE the gate never fires the spring - real bias is untouchable,
+     * owned by the ordinary fold alone. For a key with no installed seed the prior is the geometric
+     * centre with the geometric fallback spread (the same neutral prior an UNKNOWN pattern implies).
+     *
+     * The spring acts on the mean AFTER the fold above and does not touch [Stat.count]/[Stat.weightSum]
+     * - it is a regularisation force on the learned state, not a recorded sample - so it is deliberately
+     * NOT reversed by [unrecord] (path-dependent, at most one [SEED_SPRING_GAIN]-sized pull per tap:
+     * the documented D-649 residue). The variance pull only ever SHRINKS an excess toward the seed's
+     * spread - a zone the user strikes tighter than the seed expects is never widened - and only once
+     * the learned variance is trusted at all (the same gate [variance] uses).
+     */
+    private fun applySeedSpring(stat: Stat, id: String, centerX: Float, centerY: Float, x: Float, y: Float, halfWidth: Float, halfHeight: Float) {
+        val installed = seeds[id]
+        val seed = installed ?: Seed(0.0, 0.0, 0.0, 0.0)
+        val seedShiftX = x - (centerX + seed.meanDx)
+        val seedShiftY = y - (centerY + seed.meanDy)
+        val normX = seedShiftX / max(halfWidth.toDouble(), 1.0)
+        val normY = seedShiftY / max(halfHeight.toDouble(), 1.0)
+        val seedDistance = sqrt(normX * normX + normY * normY)
+        if (seedDistance >= CENTER_GATE_FRACTION) {
+            return
+        }
+        val centrality = 1.0 - seedDistance / CENTER_GATE_FRACTION
+        val meanGain = SEED_SPRING_GAIN * centrality
+        stat.meanDx += meanGain * (seed.meanDx - stat.meanDx)
+        stat.meanDy += meanGain * (seed.meanDy - stat.meanDy)
+        if (stat.count >= MIN_VARIANCE_SAMPLES && stat.weightSum > 1.0) {
+            val targetVarX = if (installed != null) seed.stdDevX * seed.stdDevX else defaultVariance(halfWidth)
+            val targetVarY = if (installed != null) seed.stdDevY * seed.stdDevY else defaultVariance(halfHeight)
+            val varX = stat.m2Dx / (stat.weightSum - 1.0)
+            val varY = stat.m2Dy / (stat.weightSum - 1.0)
+            val spreadGain = SEED_SPREAD_SPRING_GAIN * centrality
+            if (varX > targetVarX) {
+                stat.m2Dx *= 1.0 - spreadGain * (1.0 - targetVarX / varX)
+            }
+            if (varY > targetVarY) {
+                stat.m2Dy *= 1.0 - spreadGain * (1.0 - targetVarY / varY)
+            }
+        }
     }
     
     /**
@@ -228,12 +323,18 @@ class OffsetModel(
         }
         val weightSum1 = stat.weightSum
         val weightSum0 = weightSum1 - weight
+        // D-649: record()'s mean step carried the anchor mass in its denominator (w/(weightSum0 +
+        // SEED_ANCHOR_MASS)), so the exact inverse mirrors that inflated mass rather than the plain
+        // unweighted Welford algebra (reduces to the old form when the anchor mass is 0). The spring's
+        // own step that the same record() applied afterwards is deliberately NOT reversed - see
+        // applySeedSpring's documented residue.
+        val dilutedMass0 = weightSum0 + SEED_ANCHOR_MASS
         val mean1X = stat.meanDx
-        val mean0X = (mean1X * weightSum1 - weight * dx) / weightSum0
+        val mean0X = (mean1X * dilutedMass0 - weight * dx) / (dilutedMass0 - weight)
         stat.m2Dx -= weight * (dx - mean0X) * (dx - mean1X)
         stat.meanDx = mean0X
         val mean1Y = stat.meanDy
-        val mean0Y = (mean1Y * weightSum1 - weight * dy) / weightSum0
+        val mean0Y = (mean1Y * dilutedMass0 - weight * dy) / (dilutedMass0 - weight)
         stat.m2Dy -= weight * (dy - mean0Y) * (dy - mean1Y)
         stat.meanDy = mean0Y
         stat.count = n0
@@ -392,6 +493,56 @@ class OffsetModel(
         stats.clear()
         data.forEach { (id, stat) -> stats[id] = stat.copy() }
     }
+
+    /**
+     * D-649: (re-)derives the per-key seed anchors from [pattern] and [geometry] - [PatternSeed] is
+     * deterministic from the chosen typing pattern plus the live key geometry, so the anchors are
+     * reproducible at any time and never persisted. Called by the keyboard view whenever the model,
+     * the pattern, or the layout changes; the anchors feed the seed anchor dilution, the return
+     * spring, and the T-06 seed marker.
+     *
+     * An empty [geometry] (the view is not laid out yet) is a no-op, so a model set before the first
+     * layout keeps whatever anchors it had until the layout arrives. A real pattern that seeds
+     * nothing ([TypingPattern.UNKNOWN]) clears the anchors wholesale - its neutral prior is the
+     * geometric centre with the geometric fallback spread, which the spring applies without needing
+     * an installed entry (see [applySeedSpring]).
+     *
+     * @param pattern the user's explicitly chosen typing pattern
+     * @param geometry every char key's geometry (centre and half-size)
+     */
+    fun installSeeds(pattern: TypingPattern, geometry: List<Candidate>) {
+        if (geometry.isEmpty()) {
+            return
+        }
+        installSeeds(PatternSeed.seed(pattern, geometry).mapValues { (_, stat) ->
+            Seed(
+                meanDx = stat.meanDx,
+                meanDy = stat.meanDy,
+                stdDevX = if (stat.count > 1L) sqrt(stat.m2Dx / (stat.count - 1.0)) else 0.0,
+                stdDevY = if (stat.count > 1L) sqrt(stat.m2Dy / (stat.count - 1.0)) else 0.0
+            )
+        })
+    }
+
+    /**
+     * D-649: replaces the seed anchors wholesale with [newSeeds] (the direct form [installSeeds]
+     * derives from a pattern; also the tests' deterministic injection path).
+     *
+     * @param newSeeds per-key seed anchors to install; copied defensively
+     */
+    fun installSeeds(newSeeds: Map<String, Seed>) {
+        seeds.clear()
+        newSeeds.forEach { (id, seed) -> seeds[id] = seed.copy() }
+    }
+
+    /**
+     * @param id the key id
+     * @return the installed seed anchor for [id], or null when none is installed (the spring then
+     *         works against the geometric centre with the geometric fallback spread)
+     */
+    fun seedFor(id: String): Seed? {
+        return seeds[id]?.copy()
+    }
     
     /**
      * Folds another model's statistics into this one (K-01 calibration seeding).
@@ -511,6 +662,38 @@ class OffsetModel(
         // model would), rather than being discounted forever. Not yet device-tuned, easy to retune later
         // (same precedent as DEFAULT_MAX_OFFSET_FACTOR above).
         private const val MIN_SAMPLE_WEIGHT = 0.1
+
+        // D-649: the seed anchor mass - virtual seed taps permanently present in every mean step's
+        // denominator (w/(weightSum + SEED_ANCHOR_MASS)), diluting new evidence against the calibration
+        // prior. Chosen to equal the seed's own SEED_COUNT (25), so a freshly seeded key behaves as if
+        // the calibration spoke with one more voice than a single stray tap ever can: three off-centre
+        // taps shift the mean by ~3/26 of their deviation (~11%) instead of the old first-sample-wins
+        // flash, while a genuine sustained habit still converges (n/(n+25) -> 1: ~89% after 200 taps,
+        // ~95% after 500). Dilution only - it never erases anything learned. Strong enough to keep three
+        // stray taps from burning in, sluggish enough to hold a real bias; a named constant, not a setting
+        // (the user's not-overcomplex principle), easy to retune later.
+        const val SEED_ANCHOR_MASS = 25.0
+
+        // D-649: the return spring's gate - a tap counts as seed-central when it lands within this
+        // fraction of the key half-size of the seed strike point; centrality falls linearly from 1 at
+        // the seed point to 0 at the gate edge. Tight enough that ordinary fringe noise outside the
+        // seed's expected position never fires the spring (a genuine habit's strikes sit where they
+        // sit), wide enough to cover the seed's own expected precision (seeded spreads run 0.35-0.65
+        // of the half-size). Not yet device-tuned, easy to retune later.
+        const val CENTER_GATE_FRACTION = 0.25
+
+        // D-649: the mean return spring's strength - the fraction of the remaining gap to the seed
+        // that ONE seed-central tap closes (times its centrality). 0.08: a frayed zone is back within
+        // ~7% of its seed after ~30 deliberately central taps (0.92^n decay), while a whole session of
+        // fringe-typing bias moves the zone by at most a comparable amount against the spring's fixed
+        // target - no oscillation, the pull always points the same way. Not yet device-tuned.
+        const val SEED_SPRING_GAIN = 0.08
+
+        // D-649: the spread spring's strength (the same decay shape as SEED_SPRING_GAIN, gentler) -
+        // the fraction of a learned variance EXCESS over the seed's spread that one seed-central tap
+        // closes, so a frayed key's inflated ellipse tightens back alongside its centre. Excess-only:
+        // a zone struck tighter than the seed expects is never widened. Not yet device-tuned.
+        const val SEED_SPREAD_SPRING_GAIN = 0.05
         
         // D-159: the geometric fallback half-size record() uses when a caller does not pass the key's
         // real halfWidth/halfHeight (every real AdaptKeyboardView call site does) - matches this test
