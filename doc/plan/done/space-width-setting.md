@@ -1,9 +1,14 @@
 # AdaptKey — Plan: Space-Breiten-Setting (c01_space_weight) — Zweck klären, Setting entfernen?
 
-**Status: IMPLEMENTIERT (2026-12-10, Reihenfolge-Chip 7 von 11) — Geräte-Abnahme ausstehend
-(Unterreihe mit Default-Gefühl 3.2 vs. Komma/Punkt je 1.4; Layout-Unterseite ohne die Zeile;
-alter Backup-Import ohne Fehler). Nutzer-Call entschieden: 3.2 (Plans-Empfehlung).
-Nach der Nutzer-Bestätigung git mv nach done/ mit ABGESCHLOSSEN-Header.**
+**Status: ABGESCHLOSSEN (2026-12-10, device-confirmed auf 1.4.41/677: "Funktioniert wunderbar.
+Bitte abschließen."). Umsetzung als Reihenfolge-Chip 7 von 11: Befund gepinnt — der Slider steuerte
+nie die Space-Breite in Isolation, sondern das Gewichtsverhältnis Space ↔ Komma/Punkt (L-02), das
+"Rest-Platz"-Verhalten ist genau der festgezurrte Zustand; Nutzer-Call: 3.2 (Plans-Empfehlung).
+Entfernung End-to-End (Slider-Zeile, 32-Locale-Strings, Such-Keywords, Store Key/DEF/Read/
+Export-Order, Mapper Feld/Clamp), `KeyProportions.SPACE_WEIGHT = 3.2f` als Konstante — PR-30-
+Guard-Verträglichkeit gepinnt, E-Mail fest 1.8 und URL-Reihe unberührt; kein Migrations-Konstrukt
+(dokumentierter unknown-key-Fallthrough, Backup-Import-Pin), Vollsuite je Variante grün (2.384,
+0 Fehler), Abschluss-Bump als eigener Commit vor dem Release-Glance-Build.**
 
 Origin: Nutzer-Anfrage (2026-12-07): "Es gibt ein Setting für die Breite der Space-Taste. Wofür ist das? Die
 Space-Taste sollte einfach immer den Rest-Platz einnehmen, der sich aus der Gesamtbreite minus die
