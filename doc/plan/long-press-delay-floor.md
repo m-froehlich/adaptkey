@@ -1,9 +1,12 @@
 # AdaptKey — Plan: Long-Press-Verzögerung nach unten erweitern (Konfliktcheck Wisch)
 
-**Status: OFFEN — Planung (2026-12-07); Reihenfolge-Chip 6 von 10, Umsetzung noch nicht begonnen. Läuft nach
-`period-comma-alt-swipe.md` — mit dessen Sofort-Popup auf Punkt/Komma verliert der dringendste Popup-Weg die
-Delay-Abhängigkeit ganz, was die Frage hier entschärft (aber nicht überflüssig macht: Buchstaben-Popups wie
-Umlaute bleiben Delay-gebunden).**
+**Status: IMPLEMENTIERT (2026-12-10, Reihenfolge-Chip 6 von 11); Geräte-Abnahme ausstehend. Der Plan bleibt
+in `doc/plan/`, bis der Nutzer die Abnahme bestätigt — dann `git mv` nach `done/` mit ABGESCHLOSSEN-Header.
+Umsetzung: Analyse-Kern §1a gepinnt (der Movement-Cancel existiert, keine echte Konkurrenz), Code + Strings +
+Tests grün (Vollsuite je Variante 2.383, 0 Fehler), Abschluss-Bump 1.4.39 → 1.4.40 (675 → 676) als eigener
+Commit vor dem Device-Glance-Build. Geräteläufe: Slider-Untergrenze 80 sichtbar; schnelles Tippen mit Wisch
+löst weiterhin keine Versehen-Popups aus; Umlaut-Popups kommen spürbar früher; Punkt/Komma-Halte-Popups
+verhalten sich konsistent.**
 
 Origin: Nutzer-Anfrage (2026-12-07): "Die Long-Press-Verzögerung kann man heute schon einstellen. Aber der
 Minimalwert ist für extreme Schnell-Tipper immernoch nicht kurz genug. Ich will hier gerne den Wertebereich
