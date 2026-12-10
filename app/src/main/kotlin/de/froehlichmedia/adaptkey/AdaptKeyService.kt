@@ -9,6 +9,7 @@ import android.content.ClipDescription
 import android.content.ClipboardManager
 import android.content.Intent
 import android.content.SharedPreferences
+import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
 import android.content.res.Configuration
 import android.provider.ContactsContract
@@ -162,6 +163,7 @@ import de.froehlichmedia.adaptkey.suggestion.BlacklistConfirmation
 import de.froehlichmedia.adaptkey.suggestion.BlacklistConfirmationOutcome
 import de.froehlichmedia.adaptkey.suggestion.BlacklistConfirmationRequest
 import de.froehlichmedia.adaptkey.suggestion.BlacklistConfirmationResult
+import de.froehlichmedia.adaptkey.suggestion.DiacriticFolding
 import de.froehlichmedia.adaptkey.suggestion.LearnedCasingConfirmation
 import de.froehlichmedia.adaptkey.suggestion.LearnedCasingConfirmationOutcome
 import de.froehlichmedia.adaptkey.suggestion.LearnedCasingConfirmationRequest
@@ -310,6 +312,10 @@ class AdaptKeyService : InputMethodService() {
     private lateinit var provider: SuggestionProvider
     private lateinit var capitalisation: CapitalisationEngine
     private lateinit var tokenRepair: TokenRepair
+    // Per-language diacritic folding, resolved once per installStores (the loader reads an asset or pack
+    // file), and the (language, layout) tokenRepair was last built for, so a token does not rebuild it.
+    private var diacriticFoldings: Map<Language, DiacriticFolding> = emptyMap()
+    private var tokenRepairKey: Pair<Language, LayoutKind>? = null
     // Real per-language lexicons (A-03): German default, English auto-detected, Greek via the G-01 mode.
     private lateinit var stores: Map<Language, DictionaryStore>
     private lateinit var providers: Map<Language, DictionarySuggestionProvider>
@@ -645,7 +651,11 @@ class AdaptKeyService : InputMethodService() {
     
     // A-03: the text before the cursor captured at token start, so the language of the recent context
     // (this text plus the token being typed) can be judged without re-reading the field per keystroke.
+    // Capped like captureTokenContext's own read, also for the reclaim path's whole-text extract.
     private var tokenContextBefore = ""
+        set(value) {
+            field = if (value.length > MAX_CONTEXT_LOOKBACK) value.takeLast(MAX_CONTEXT_LOOKBACK) else value
+        }
     
     // T-05 / A-06: the letter inferred for the most recently committed letter-ambiguous space; armed for
     // the immediately following token, which may be merged back onto it (e.g. "aber  ald" -> "aber bald").
@@ -1030,6 +1040,7 @@ class AdaptKeyService : InputMethodService() {
     
     override fun onCreate() {
         super.onCreate()
+        DiagnosticLog.debugBuild = (applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE) != 0
         settings = SettingsStore.load(this)
         config = settings.suggestionConfig
         controller = SuggestionController(config)
@@ -1153,11 +1164,12 @@ class AdaptKeyService : InputMethodService() {
     private fun installStores(newStores: Map<Language, DictionaryStore>) {
         stores = newStores
         contactNameStores = newStores.mapValues { (_, store) -> ContactNameDictionaryStore(store, contactNameLexicon) }
+        diacriticFoldings = newStores.mapValues { (language, _) -> SettingsStore.loadDiacriticFolding(this, language) }
         autocorrectAggressiveness = settings.autocorrectAggressiveness
         providers = contactNameStores.mapValues { (language, store) ->
             DictionarySuggestionProvider(
                 store, config.maxSuggestions * 2, autocorrectAggressiveness,
-                LanguageRulesRegistry.rulesFor(language), SettingsStore.loadDiacriticFolding(this, language),
+                LanguageRulesRegistry.rulesFor(language), diacriticFoldingFor(language),
                 keyboardProximity = KeyboardProximityRegistry.forLayoutKind(LayoutRegistry.kindFor(language))
             )
         }
@@ -1196,9 +1208,10 @@ class AdaptKeyService : InputMethodService() {
         capitalisation = engines.getValue(Language.ENGLISH)
         // The name-aware store, so a contact name counts as recognised and is never split.
         tokenRepair = TokenRepair(
-            contactNameStores.getValue(Language.ENGLISH), LanguageRulesRegistry.rulesFor(Language.ENGLISH), SettingsStore.loadDiacriticFolding(this, Language.ENGLISH),
+            contactNameStores.getValue(Language.ENGLISH), LanguageRulesRegistry.rulesFor(Language.ENGLISH), diacriticFoldingFor(Language.ENGLISH),
             activeLayoutKind()
         )
+        tokenRepairKey = null
         newStores.forEach { (language, store) -> seedBundledBlacklist(language, store) }
     }
     
@@ -1666,7 +1679,7 @@ class AdaptKeyService : InputMethodService() {
                 providers = contactNameStores.mapValues { (language, store) ->
                     DictionarySuggestionProvider(
                         store, config.maxSuggestions * 2, autocorrectAggressiveness,
-                        LanguageRulesRegistry.rulesFor(language), SettingsStore.loadDiacriticFolding(this, language),
+                        LanguageRulesRegistry.rulesFor(language), diacriticFoldingFor(language),
                         // D-545: the keyboardProximity argument installStores() passes was missed here -
                         // the D-353-era rebuild predates the parameter. Without it every provider silently
                         // fell back to the QWERTZ default after any suggestion/autocorrect settings change,
@@ -2120,11 +2133,18 @@ class AdaptKeyService : InputMethodService() {
      *        smoking gun for the D-139 cascade if it ever actually fires)
      */
     private fun diag(tag: String, message: String, warn: Boolean = false) {
-        if (loginFieldKind == LoginFieldKind.PASSWORD) {
+        if (!DiagnosticLog.active || loginFieldKind == LoginFieldKind.PASSWORD) {
             return
         }
         if (warn) Log.w(tag, message) else Log.d(tag, message)
         DiagnosticLog.record("[$tag] $message")
+    }
+    
+    /** [diag] for the per-key call sites: [message] is only built when a line is actually written. */
+    private inline fun diag(tag: String, warn: Boolean = false, message: () -> String) {
+        if (DiagnosticLog.active && loginFieldKind != LoginFieldKind.PASSWORD) {
+            diag(tag, message(), warn)
+        }
     }
     
     override fun onStartInput(info: EditorInfo?, restarting: Boolean) {
@@ -2680,6 +2700,11 @@ class AdaptKeyService : InputMethodService() {
         // Pick up any changes made in the settings screen since the keyboard was last shown.
         settings = SettingsStore.load(this)
         applySettings()
+        // Refresh caches made stale by the settings editors (e.g. the blacklist) before typing starts.
+        if (::stores.isInitialized) {
+            val warm = stores.values.toList()
+            expensiveSuggestionExecutor.execute { warm.forEach { runCatching { it.warmCaches() } } }
+        }
         // Reflect the active alphabet (G-01) on the freshly (re)created keyboard view.
         applyActiveLanguageToView()
         // D-143: same defensive re-push, in case the view was (re)created after onStartInput already
@@ -3863,11 +3888,10 @@ class AdaptKeyService : InputMethodService() {
                 KeyCode.TEXT -> finalizeAndCommit(ic, key.label)
             }
         } finally {
-            diag(
-                "AdaptKeyHaptics",
+            diag("AdaptKeyHaptics") {
                 "handleKey: key=${key.code}${key.char?.let { " '$it'" } ?: ""} t=$handledAt processed in " +
                     "${SystemClock.uptimeMillis() - handledAt}ms"
-            )
+            }
         }
     }
     
@@ -4217,7 +4241,7 @@ class AdaptKeyService : InputMethodService() {
         val trace = GlideTrace.resample(points) ?: return
         val generation = ++glideGeneration
         val store = dictionaryStore
-        val folding = SettingsStore.loadDiacriticFolding(this, activeLanguage)
+        val folding = diacriticFoldingFor(activeLanguage)
         val previous = previousWord
         val previousPrevious = previousPreviousWord
         diag(
@@ -4322,7 +4346,7 @@ class AdaptKeyService : InputMethodService() {
             if (layout != null && trace != null) {
                 retriedSync = true
                 results = GlideRecognizer(
-                    dictionaryStore, layout, SettingsStore.loadDiacriticFolding(this, activeLanguage)
+                    dictionaryStore, layout, diacriticFoldingFor(activeLanguage)
                 ).candidates(trace, previousWord, previousPreviousWord)
             }
         }
@@ -6021,11 +6045,10 @@ class AdaptKeyService : InputMethodService() {
         // (isForeign()'s own minWords=2 gate re-verified by hand against the current source and should not
         // have fired) - logging the raw context string is the only way to actually see why.
         val knownElsewhere = knownInOtherLanguage(typed)
-        diag(
-            "AdaptKeyJitter",
+        diag("AdaptKeyJitter") {
             "finalizeAndCommit: tokenContextBefore=\"$tokenContextBefore\" dictChoice.suppressAutocorrect=" +
                 "${dictChoice.suppressAutocorrect} knownInOtherLanguage=$knownElsewhere"
-        )
+        }
         // D-234: the user-facing autocorrect toggle folds into the exact same suppression flag D-106
         // stage 2 already uses - bestCorrection/rawCoordinateCorrection/trySplit (below) all already gate on
         // this one variable, so disabling autocorrect entirely reuses that existing architecture instead of
@@ -6070,14 +6093,13 @@ class AdaptKeyService : InputMethodService() {
             val level = settings.autoMergeAggressiveness
             val rejection = fusion?.let { level.rejection(it) }
             if (fusion != null) {
-                diag(
-                    "AdaptKeyJitter",
+                diag("AdaptKeyJitter") {
                     "finalizeAndCommit: fusion candidate previous=\"$previousWordForFusion\" typed=\"$typed\" " +
                         "fused=\"${fusion.fused}\" frequency=${fusion.frequency} fragments=${fusion.fragments} " +
                         "oneLetter=${fusion.oneLetterFragment} level=$level " +
                         (rejection?.let { "rejected: $it" } ?: "accepted") +
                         " a03Foreign=${dictChoice.suppressAutocorrect}"
-                )
+                }
             }
             if (fusion != null && rejection == null) {
                 val committedLength = applyFusion(ic, previousWordForFusion, typed, fusion.fused, delimiter)
@@ -6202,11 +6224,10 @@ class AdaptKeyService : InputMethodService() {
         if (split != null) {
             // D-220: the split path returns before the dict=/suppressAutocorrect=/... diag further below is
             // ever reached, so it gets its own timing line here instead.
-            diag(
-                "AdaptKeyHaptics",
+            diag("AdaptKeyHaptics") {
                 "finalizeAndCommit: timing diacriticMs=$diacriticMs bestCorrectionMs=$bestCorrectionMs " +
                     "rawCorrectedMs=$rawCorrectedMs splitMs=$splitMs (split found)"
-            )
+            }
             val committedLength = applySplit(ic, split, delimiter, typed)
             armShiftForNextWordUnlessOpener(ic, delimiter)
             // D-559: the ordinary path's silent A-05 split - arm after applySplit returned (the
@@ -6223,18 +6244,16 @@ class AdaptKeyService : InputMethodService() {
         // (cost, frequency, blacklist, foreign-language classification) looking like it should fire. The
         // one variable this log did not previously show is which dictionary actually ran the check -
         // logged here so the next repro settles it instead of guessing further.
-        diag(
-            "AdaptKeyJitter",
+        diag("AdaptKeyJitter") {
             "finalizeAndCommit: dict=${dictChoice.language} suppressAutocorrect=$suppressAutocorrect " +
                 "diacriticWord=$diacriticWord autocorrected=$autocorrected rawCorrected=$rawCorrected"
-        )
+        }
         // D-220: see the split path's own timing line above for context - this is the same breakdown for
         // the non-split path, the one D-217's own handleKey timing log actually pointed at.
-        diag(
-            "AdaptKeyHaptics",
+        diag("AdaptKeyHaptics") {
             "finalizeAndCommit: timing diacriticMs=$diacriticMs bestCorrectionMs=$bestCorrectionMs " +
                 "splitMs=$splitMs rawCorrectedMs=$rawCorrectedMs"
-        )
+        }
         // D-140: when the D-39 raw-coordinate fallback (not an ordinary dictionary/diacritic correction)
         // produced this correction, capture the single tap it actually changed - before clearComposing()
         // below wipes composingTaps - so a rejected correction can precisely un-train just that one
@@ -6287,7 +6306,7 @@ class AdaptKeyService : InputMethodService() {
         // D-139 (temporary diagnostic): the actual permanent write to the field - typed vs. what got
         // committed, so a scramble that only shows up in the final text (not just while composing) is
         // still caught here.
-        diag("AdaptKeyJitter", "finalizeAndCommit: typed=\"$typed\" -> finalWord=\"$finalWord\" delimiter=\"$delimiter\"")
+        diag("AdaptKeyJitter") { "finalizeAndCommit: typed=\"$typed\" -> finalWord=\"$finalWord\" delimiter=\"$delimiter\"" }
         
         ic.setComposingText(finalWord, 1)
         ic.finishComposingText()
@@ -7048,7 +7067,7 @@ class AdaptKeyService : InputMethodService() {
         val text = composing.toString()
         // D-139 (temporary diagnostic): the exact string pushed to the field as composing text, on every
         // call - a scrambled/reordered result should show up directly in this sequence of log lines.
-        diag("AdaptKeyJitter", "updateComposing: text=\"$text\" anchor=$composingAnchor cursor=$composingCursor")
+        diag("AdaptKeyJitter") { "updateComposing: text=\"$text\" anchor=$composingAnchor cursor=$composingCursor" }
         // D-62: setComposingText always leaves the real cursor at the end of the composed text; while
         // editing mid-word (a reclaimed "after" fragment still follows composingCursor) a follow-up
         // setSelection() must pull it back to the logical edit point. Both calls are batched so the app
@@ -7563,7 +7582,7 @@ class AdaptKeyService : InputMethodService() {
             else -> provider.suggestionsFor(input, previousWord, previousPreviousWord, includeExpensiveFallbacks)
         }
         val candidatesMs = SystemClock.uptimeMillis() - candidatesStartedAt
-        diag("AdaptKeySuggest", "refreshSuggestions: candidates=${candidates.size} tookMs=$candidatesMs for input=\"$input\" duringRepeat=$duringRepeat includeExpensiveFallbacks=$includeExpensiveFallbacks")
+        diag("AdaptKeySuggest") { "refreshSuggestions: candidates=${candidates.size} tookMs=$candidatesMs for input=\"$input\" duringRepeat=$duringRepeat includeExpensiveFallbacks=$includeExpensiveFallbacks" }
         // D-404-followup: computed from this call's own candidates above (no separate dictionary query) -
         // see ambiguousCasingChips()'s own KDoc. showSuggestions() reads the stored result. D-546: the
         // matching word(s) are no longer excluded from the ordinary candidate list - the chips take their
@@ -7749,10 +7768,9 @@ class AdaptKeyService : InputMethodService() {
             }
         }
         val pendingMs = SystemClock.uptimeMillis() - pendingStartedAt
-        diag(
-            "AdaptKeySuggest",
+        diag("AdaptKeySuggest") {
             "refreshSuggestions: timing ambiguousCasingMs=$ambiguousCasingMs extrasMs=$extrasMs pendingMs=$pendingMs"
-        )
+        }
         val previous = previousWord
         val sentence = "$tokenContextBefore$input"
         // §9 / C-06: consult tier 3 when the tier-1 confidence is below the threshold (never with the
@@ -7765,15 +7783,14 @@ class AdaptKeyService : InputMethodService() {
             // rather than trusting the comment - see ambiguousCasingMs's own note.
             val tier3StartedAt = SystemClock.uptimeMillis()
             val outcome = tier3.predict(input, previous, sentence, candidates, settings.llmActivationThreshold, config.maxSuggestions)
-            diag("AdaptKeySuggest", "refreshSuggestions: timing tier3InlineMs=${SystemClock.uptimeMillis() - tier3StartedAt}")
+            diag("AdaptKeySuggest") { "refreshSuggestions: timing tier3InlineMs=${SystemClock.uptimeMillis() - tier3StartedAt}" }
             applyTier3Outcome(input, pending, outcome, extras)
             return
         }
         // A real backend runs the LLM: show the tier-1 suggestions immediately, then refine off-thread so
         // the IME never blocks. A stale result (the token changed meanwhile) is discarded via the sequence.
         controller.update(input, candidates + extras, pending)
-        showSuggestions()
-        scheduleResort()
+        showSuggestionsAndScheduleResort()
         val threshold = settings.llmActivationThreshold
         val limit = config.maxSuggestions
         // Capture the orchestrator on the main thread so the executor never reads the reassignable field.
@@ -7896,8 +7913,7 @@ class AdaptKeyService : InputMethodService() {
             maybeArmTier3Tip()
         }
         controller.update(input, outcome.suggestions + extras, pending)
-        showSuggestions()
-        scheduleResort()
+        showSuggestionsAndScheduleResort()
     }
     
     /**
@@ -7926,6 +7942,21 @@ class AdaptKeyService : InputMethodService() {
         val left = capitalisation.capitalise(split.resolvedLeft, contextFor(input))
         val right = capitalisation.capitalise(split.resolvedRight, followingPartContext())
         return Suggestion("$left $right", MAX_PRIORITY_SUGGESTION_SCORE)
+    }
+    
+    /**
+     * [showSuggestions] then [scheduleResort], rendering once instead of twice when the re-sort is
+     * immediate (S-04 at 0 ms): the first render would be replaced within the same frame.
+     */
+    private fun showSuggestionsAndScheduleResort() {
+        if (config.reSortDelayMs == 0L) {
+            handler.removeCallbacks(resortRunnable)
+            controller.resort()
+            showSuggestions()
+        } else {
+            showSuggestions()
+            scheduleResort()
+        }
     }
     
     private fun scheduleResort() {
@@ -8236,7 +8267,7 @@ class AdaptKeyService : InputMethodService() {
             withLoading
         }
         // D-457 (temporary diagnostic): see refreshSuggestions()'s own note.
-        diag("AdaptKeySuggest", "showSuggestions: items=${items.size} withAmbiguousCasing=${withAmbiguousCasing.size} withCompound=${withCompound.size} withLoading=${withLoading.size} withReclaim=${withReclaim.size} tookMs=${SystemClock.uptimeMillis() - showSuggestionsStartedAt} final=${withReclaim.map { it.text }}")
+        diag("AdaptKeySuggest") { "showSuggestions: items=${items.size} withAmbiguousCasing=${withAmbiguousCasing.size} withCompound=${withCompound.size} withLoading=${withLoading.size} withReclaim=${withReclaim.size} tookMs=${SystemClock.uptimeMillis() - showSuggestionsStartedAt} final=${withReclaim.map { it.text }}" }
         setSuggestionBarItems(withReclaim)
         // D-50: the bar stays visible even when empty, so its slot never collapses and the keyboard below
         // it never jumps.
@@ -8439,7 +8470,10 @@ class AdaptKeyService : InputMethodService() {
         // check and strictly more correct for its letter lookbehind (it can now see a disqualifying
         // preceding letter the old 8-character window could not).
         val beforeCursor = currentInputConnection?.getTextBeforeCursor(TIME_LOOKBACK, 0)
-        val predictions = (if (previous == null) emptyList() else provider.nextWordSuggestions(previous, previousPreviousWord)) +
+        val nextWordStartedAt = SystemClock.uptimeMillis()
+        val continuations = if (previous == null) emptyList() else provider.nextWordSuggestions(previous, previousPreviousWord)
+        diag("AdaptKeySuggest") { "showNextWordPredictions: nextWordMs=${SystemClock.uptimeMillis() - nextWordStartedAt} count=${continuations.size}" }
+        val predictions = continuations +
             listOfNotNull(beforeCursor?.let { timeSuggestion(it) }, beforeCursor?.let { speedUnitSuffixSuggestion(it) })
         controller.clear()
         controller.update("", predictions, null)
@@ -9749,11 +9783,20 @@ class AdaptKeyService : InputMethodService() {
         provider = providers.getValue(choice.language)
         capitalisation = engines.getValue(choice.language)
         dictionaryStore = stores.getValue(choice.language)
-        tokenRepair = TokenRepair(
-            contactNameStores.getValue(choice.language), LanguageRulesRegistry.rulesFor(choice.language), SettingsStore.loadDiacriticFolding(this, choice.language),
-            activeLayoutKind()
-        )
+        // TokenRepair is stateless, so the instance for an unchanged (language, layout) is reused.
+        val repairKey = choice.language to activeLayoutKind()
+        if (repairKey != tokenRepairKey) {
+            tokenRepair = TokenRepair(
+                contactNameStores.getValue(choice.language), LanguageRulesRegistry.rulesFor(choice.language), diacriticFoldingFor(choice.language),
+                repairKey.second
+            )
+            tokenRepairKey = repairKey
+        }
         return choice
+    }
+    
+    private fun diacriticFoldingFor(language: Language): DiacriticFolding {
+        return diacriticFoldings[language] ?: SettingsStore.loadDiacriticFolding(this, language)
     }
     
     /**

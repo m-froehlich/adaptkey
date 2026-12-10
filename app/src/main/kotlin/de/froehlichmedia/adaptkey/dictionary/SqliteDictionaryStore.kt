@@ -7,6 +7,9 @@ import android.content.ContentValues
 import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
+import android.database.sqlite.SQLiteStatement
+import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.atomic.AtomicLong
 
 /**
  * Persistent {@link DictionaryStore} backed by SQLite (A-04: survives app updates).
@@ -33,6 +36,34 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
     private val db: SQLiteDatabase
         get() = writableDatabase
     
+    // Read caches. Every instance opened on the same database file (the service's own store and the
+    // settings editors' instances) shares one pair of counters, so a write through any of them
+    // invalidates the caches of all. A cached value is tagged with the counter read BEFORE its query
+    // and the counter is bumped AFTER each committed write, so a racing read can never outlive a write.
+    private val counters: SharedCounters = SHARED_COUNTERS.computeIfAbsent(databaseName) { SharedCounters() }
+    
+    // The blacklist table is small and consulted per candidate on every correction scan, so it is held
+    // as an immutable key set, swapped atomically.
+    private class BlacklistSnapshot(val generation: Long, val keys: Set<String>)
+    
+    @Volatile
+    private var blacklistSnapshot: BlacklistSnapshot? = null
+    private val blacklistLock = Any()
+    
+    // Bundled + learned rows per lower-cased key, LRU, cleared once the write generation moves on.
+    private class WordRows(val bundled: WordEntry?, val learned: WordEntry?, val learnedLastTouched: Long) {
+        val merged: WordEntry? = mergeEntries(bundled, learned)
+    }
+    
+    private val rowCache = object : LinkedHashMap<String, WordRows>(ROW_CACHE_SIZE, 0.75f, true) {
+        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, WordRows>?): Boolean = size > ROW_CACHE_SIZE
+    }
+    private var rowCacheGeneration = -1L // guarded by rowCache
+    
+    // Compiled point lookups per table; a statement is not thread-safe, so each use holds the map's lock.
+    private val bigramStatements = HashMap<String, SQLiteStatement>()
+    private var statementDatabase: SQLiteDatabase? = null // guarded by bigramStatements
+    
     init {
         // D-177/D-178: additive and idempotent (CREATE TABLE IF NOT EXISTS), so it reaches an
         // already-installed device's existing database - whose onCreate() ran long before these tables
@@ -46,6 +77,8 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
         ensureBigramLastTouchedColumn(db)
         ensureTrigramLastTouchedColumn(db)
         ensureBlacklistProvenanceColumns(db)
+        // Loaded at open (the stores are opened off the main thread), so the first lookup never queries.
+        blacklistKeys()
     }
     
     /**
@@ -353,6 +386,7 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
         } finally {
             database.endTransaction()
         }
+        noteWrite()
     }
     
     /**
@@ -372,6 +406,7 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
         } finally {
             database.endTransaction()
         }
+        noteWrite()
     }
     
     /**
@@ -448,6 +483,7 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
         } finally {
             database.endTransaction()
         }
+        noteWrite()
     }
     
     /**
@@ -505,6 +541,7 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
         } finally {
             database.endTransaction()
         }
+        noteWrite()
     }
     
     /**
@@ -641,7 +678,7 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
      */
     private fun linkLemma(word: String): String? {
         val lower = word.lowercase()
-        return LearnedLemmaLinking.findLemma(lower) { candidate -> candidate != lower && learnedCasingOf(candidate) != null }
+        return LearnedLemmaLinking.findLemma(lower) { candidate -> candidate != lower && learnedEntryOf(candidate) != null }
     }
     
     /**
@@ -665,6 +702,7 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
     override fun setLearnedLemma(word: String, lemma: String?) {
         val values = ContentValues().apply { put("lemma", lemma) }
         db.update(TABLE_LEARNED, values, "wkey = ?", arrayOf(word.lowercase()))
+        noteWrite()
     }
     
     /**
@@ -679,6 +717,7 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
     fun setLearnedCategories(word: String, categories: Set<PartOfSpeech>) {
         val values = ContentValues().apply { put("pos", categories.joinToString(",") { it.name }) }
         db.update(TABLE_LEARNED, values, "wkey = ?", arrayOf(word.lowercase()))
+        noteWrite()
     }
     
     override fun learnContext(word: String, previousWord: String?, previousPreviousWord: String?) {
@@ -705,6 +744,7 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
             val frequency = existing.frequency - 1L
             if (frequency <= 0L) {
                 db.delete(TABLE_LEARNED, "wkey = ?", arrayOf(word.lowercase()))
+                noteWrite()
             } else {
                 putWordInternal(
                     TABLE_LEARNED, existing.word, frequency, existing.partsOfSpeech,
@@ -716,6 +756,7 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
             val count = learnedBigramFrequency(previousWord, word) - 1L
             if (count <= 0L) {
                 db.delete(TABLE_LEARNED_BIGRAMS, "prevkey = ? AND wkey = ?", arrayOf(previousWord.lowercase(), word.lowercase()))
+                noteWrite()
             } else {
                 putBigramInternal(TABLE_LEARNED_BIGRAMS, previousWord, word, count, lastTouched = System.currentTimeMillis())
             }
@@ -726,6 +767,7 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
                         TABLE_LEARNED_TRIGRAMS, "w1key = ? AND w2key = ? AND wkey = ?",
                         arrayOf(previousPreviousWord.lowercase(), previousWord.lowercase(), word.lowercase())
                     )
+                    noteWrite()
                 } else {
                     putTrigramInternal(
                         previousPreviousWord, previousWord, word, trigramCount,
@@ -738,30 +780,25 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
     
     override fun forget(word: String) {
         db.delete(TABLE_LEARNED, "wkey = ?", arrayOf(word.lowercase()))
+        noteWrite()
     }
     
     override fun isBundledWord(word: String): Boolean {
-        return bundledEntryOf(word) != null
+        return cachedRows(word).bundled != null
     }
     
     override fun bundledCasingOf(word: String): String? {
-        return bundledEntryOf(word)?.word
+        return cachedRows(word).bundled?.word
     }
     
     override fun learnedCasingOf(word: String): String? {
-        return learnedEntryOf(word)?.word
+        return cachedRows(word).learned?.word
     }
     
     override fun learnedFrequencyOf(word: String): LearnedFrequency? {
-        db.rawQuery(
-            "SELECT freq, last_touched FROM $TABLE_LEARNED WHERE wkey = ?",
-            arrayOf(word.lowercase())
-        ).use { cursor ->
-            if (!cursor.moveToFirst()) {
-                return null
-            }
-            return LearnedFrequency(cursor.getLong(0), cursor.getLong(1))
-        }
+        val rows = cachedRows(word)
+        val learned = rows.learned ?: return null
+        return LearnedFrequency(learned.frequency, rows.learnedLastTouched)
     }
     
     /**
@@ -1091,12 +1128,35 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
     }
     
     private fun bigramFrequencyIn(table: String, previousWord: String, word: String): Long {
-        db.rawQuery(
-            "SELECT count FROM $table WHERE prevkey = ? AND wkey = ?",
-            arrayOf(previousWord.lowercase(), word.lowercase())
-        ).use { cursor ->
-            return if (cursor.moveToFirst()) cursor.getLong(0) else 0L
+        // A compiled statement instead of rawQuery: no cursor/window per lookup. COALESCE keeps the
+        // "no row" case a plain 0 instead of a SQLiteDoneException.
+        val database = db
+        synchronized(bigramStatements) {
+            if (statementDatabase !== database) {
+                closeStatements()
+                statementDatabase = database
+            }
+            val statement = bigramStatements.getOrPut(table) {
+                database.compileStatement("SELECT COALESCE((SELECT count FROM $table WHERE prevkey = ? AND wkey = ?), 0)")
+            }
+            statement.bindString(1, previousWord.lowercase())
+            statement.bindString(2, word.lowercase())
+            return statement.simpleQueryForLong()
         }
+    }
+    
+    // Caller holds bigramStatements.
+    private fun closeStatements() {
+        bigramStatements.values.forEach { runCatching { it.close() } }
+        bigramStatements.clear()
+        statementDatabase = null
+    }
+    
+    override fun close() {
+        synchronized(bigramStatements) {
+            closeStatements()
+        }
+        super.close()
     }
     
     /** D-603-followup: the guaranteed bundled remainder in [nextWords]' learned-priority cut. */
@@ -1189,7 +1249,8 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
     }
     
     private fun canonicalWordFor(wkey: String): String {
-        return learnedEntryOf(wkey)?.word ?: bundledEntryOf(wkey)?.word ?: wkey
+        val rows = cachedRows(wkey)
+        return rows.learned?.word ?: rows.bundled?.word ?: wkey
     }
     
     override fun frequencyOf(word: String): Long {
@@ -1356,41 +1417,107 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
         // round can either route casing-sensitive rejections there or teach this table a surface
         // column, but that changes the semantics of every existing row and all folded lookups at once
         // and was explicitly out of D-606's scope.
-        if (blacklistCategory(key) != null) {
-            // D-488: an existing row keeps its original provenance - only the category updates (see the
-            // interface's own contract). The old INSERT OR REPLACE would have silently reset when/how the
-            // row came to be on every idempotent D-278 reseed and on every repeat gesture.
-            db.execSQL(
-                "UPDATE $TABLE_BLACKLIST SET category = ? WHERE wkey = ?",
-                arrayOf(category.name, key)
-            )
-            return
+        // The DB write and the in-memory update happen under one lock, so concurrent writes on this
+        // instance apply to the set in the same order as to the table.
+        synchronized(blacklistLock) {
+            if (blacklistEntryFromDb(key) != null) {
+                // D-488: an existing row keeps its original provenance - only the category updates (see the
+                // interface's own contract). The old INSERT OR REPLACE would have silently reset when/how the
+                // row came to be on every idempotent D-278 reseed and on every repeat gesture.
+                db.execSQL(
+                    "UPDATE $TABLE_BLACKLIST SET category = ? WHERE wkey = ?",
+                    arrayOf(category.name, key)
+                )
+            } else {
+                val values = ContentValues().apply {
+                    put("wkey", key)
+                    put("category", category.name)
+                    put("origin", origin.name)
+                    put("added_at", addedAtMillis)
+                }
+                db.insertWithOnConflict(TABLE_BLACKLIST, null, values, SQLiteDatabase.CONFLICT_REPLACE)
+            }
+            noteBlacklistWrite(key, present = true)
         }
-        val values = ContentValues().apply {
-            put("wkey", key)
-            put("category", category.name)
-            put("origin", origin.name)
-            put("added_at", addedAtMillis)
-        }
-        db.insertWithOnConflict(TABLE_BLACKLIST, null, values, SQLiteDatabase.CONFLICT_REPLACE)
     }
     
     override fun unblacklist(word: String) {
-        db.delete(TABLE_BLACKLIST, "wkey = ?", arrayOf(word.lowercase()))
+        val key = word.lowercase()
+        synchronized(blacklistLock) {
+            db.delete(TABLE_BLACKLIST, "wkey = ?", arrayOf(key))
+            noteBlacklistWrite(key, present = false)
+        }
     }
     
     override fun isBlacklisted(word: String): Boolean {
-        return blacklistCategory(word) != null
+        return blacklistKeys().contains(word.lowercase())
     }
+    
+    /**
+     * Reloads the blacklist set if another instance wrote the table since it was loaded. Call off the
+     * main thread (e.g. when the input view starts) so the per-key lookups find a fresh set.
+     */
+    override fun warmCaches() {
+        blacklistKeys()
+    }
+    
+    /** The blacklisted keys, reloaded only when some instance wrote the table since the last load. */
+    private fun blacklistKeys(): Set<String> {
+        val current = blacklistSnapshot
+        if (current != null && current.generation == counters.blacklist.get()) {
+            return current.keys
+        }
+        synchronized(blacklistLock) {
+            val generation = counters.blacklist.get()
+            blacklistSnapshot?.takeIf { it.generation == generation }?.let { return it.keys }
+            val keys = HashSet<String>()
+            db.rawQuery("SELECT wkey FROM $TABLE_BLACKLIST", null).use { cursor ->
+                while (cursor.moveToNext()) {
+                    keys.add(cursor.getString(0))
+                }
+            }
+            blacklistSnapshot = BlacklistSnapshot(generation, keys)
+            return keys
+        }
+    }
+    
+    /**
+     * Called under [blacklistLock] after a committed blacklist write: applies it to this instance's set
+     * in place when no other write slipped in since the set was loaded, otherwise leaves it to reload.
+     */
+    private fun noteBlacklistWrite(key: String, present: Boolean) {
+        noteWrite()
+        val before = blacklistSnapshot
+        val generation = counters.blacklist.incrementAndGet()
+        if (before != null && before.generation == generation - 1) {
+            val keys = HashSet(before.keys)
+            if (present) keys.add(key) else keys.remove(key)
+            blacklistSnapshot = BlacklistSnapshot(generation, keys)
+        }
+    }
+    
+    private fun noteWrite() {
+        counters.writes.incrementAndGet()
+    }
+    
+    override fun writeGeneration(): Long = counters.writes.get()
     
     override fun blacklistCategory(word: String): BlacklistCategory? {
         return blacklistEntry(word)?.category
     }
     
     override fun blacklistEntry(word: String): BlacklistEntry? {
+        val key = word.lowercase()
+        if (key !in blacklistKeys()) {
+            return null
+        }
+        return blacklistEntryFromDb(key)
+    }
+    
+    private fun blacklistEntryFromDb(key: String): BlacklistEntry? {
         db.rawQuery(
             "SELECT wkey, category, origin, added_at FROM $TABLE_BLACKLIST WHERE wkey = ?",
-            arrayOf(word.lowercase())
+            arrayOf(key)
         ).use { cursor ->
             if (!cursor.moveToFirst()) {
                 return null
@@ -1506,20 +1633,44 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
     }
     
     override fun entryOf(word: String): WordEntry? {
-        val bundled = bundledEntryOf(word)
-        val learned = learnedEntryOf(word)
-        return when {
-            bundled == null -> learned
-            learned == null -> bundled
-            // D-264: the learned entry's own casing wins when both exist for the same key. D-404: the
-            // learned entry's own lemma link (if any) wins too, falling back to the bundled one otherwise.
-            else -> WordEntry(
-                learned.word,
-                bundled.frequency + learned.frequency,
-                bundled.partsOfSpeech + learned.partsOfSpeech,
-                lemma = learned.lemma ?: bundled.lemma
-            )
+        return cachedRows(word).merged
+    }
+    
+    /**
+     * Both rows for [word]'s key, from the LRU when the write generation has not moved since they were
+     * read. Only the public read paths use this; the write paths read the tables directly.
+     */
+    private fun cachedRows(word: String): WordRows {
+        val key = word.lowercase()
+        val generation = counters.writes.get()
+        synchronized(rowCache) {
+            if (generation > rowCacheGeneration) {
+                rowCache.clear()
+                rowCacheGeneration = generation
+            }
+            if (generation == rowCacheGeneration) {
+                rowCache[key]?.let { return it }
+            }
         }
+        var learnedLastTouched = 0L
+        val learned = db.rawQuery(
+            "SELECT word, freq, pos, lemma, last_touched FROM $TABLE_LEARNED WHERE wkey = ?",
+            arrayOf(key)
+        ).use { cursor ->
+            if (cursor.moveToFirst()) {
+                learnedLastTouched = cursor.getLong(4)
+                WordEntry(cursor.getString(0), cursor.getLong(1), parsePos(cursor.getString(2)), cursor.getString(3))
+            } else {
+                null
+            }
+        }
+        val rows = WordRows(entryOfIn(TABLE_WORDS, key), learned, learnedLastTouched)
+        synchronized(rowCache) {
+            if (generation == rowCacheGeneration && generation == counters.writes.get()) {
+                rowCache[key] = rows
+            }
+        }
+        return rows
     }
     
     private fun bundledEntryOf(word: String): WordEntry? {
@@ -1583,6 +1734,7 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
             }
         }
         db.insertWithOnConflict(table, null, values, SQLiteDatabase.CONFLICT_REPLACE)
+        noteWrite()
     }
     
     private fun putBigramInternal(table: String, previousWord: String, word: String, count: Long, lastTouched: Long? = null) {
@@ -1597,6 +1749,7 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
             }
         }
         db.insertWithOnConflict(table, null, values, SQLiteDatabase.CONFLICT_REPLACE)
+        noteWrite()
     }
     
     private fun putTrigramInternal(
@@ -1616,6 +1769,7 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
             }
         }
         db.insertWithOnConflict(TABLE_LEARNED_TRIGRAMS, null, values, SQLiteDatabase.CONFLICT_REPLACE)
+        noteWrite()
     }
     
     private fun parsePos(raw: String): Set<PartOfSpeech> {
@@ -1627,7 +1781,33 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
             .toSet()
     }
     
+    /** Write counters shared by every instance on one database file (see [counters]). */
+    private class SharedCounters {
+        val writes = AtomicLong()
+        val blacklist = AtomicLong()
+    }
+    
     companion object {
+        
+        private val SHARED_COUNTERS = ConcurrentHashMap<String, SharedCounters>()
+        
+        private const val ROW_CACHE_SIZE = 512
+        
+        /**
+         * The merged bundled+learned view of one key. D-264: the learned entry's own casing wins when both
+         * exist for the same key. D-404: the learned entry's own lemma link (if any) wins too, falling back
+         * to the bundled one otherwise.
+         */
+        private fun mergeEntries(bundled: WordEntry?, learned: WordEntry?): WordEntry? = when {
+            bundled == null -> learned
+            learned == null -> bundled
+            else -> WordEntry(
+                learned.word,
+                bundled.frequency + learned.frequency,
+                bundled.partsOfSpeech + learned.partsOfSpeech,
+                lemma = learned.lemma ?: bundled.lemma
+            )
+        }
         
         private const val DATABASE_NAME = "adaptkey_dictionary.db"
         private const val DATABASE_VERSION = 1

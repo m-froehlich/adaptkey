@@ -409,7 +409,7 @@ class DictionarySuggestionProvider(
      */
     private fun candidateConfidence(token: String, candidate: String, candidateLower: String, cost: Int): Double {
         val entry = store.entryOf(candidate)
-        val frequency = entry?.frequency ?: store.frequencyOf(candidate)
+        val frequency = entry?.frequency ?: 0L
         val isNounLike = entry?.partsOfSpeech?.any {
             it == PartOfSpeech.NOUN || it == PartOfSpeech.PROPER_NOUN
         } ?: true
@@ -647,7 +647,7 @@ class DictionarySuggestionProvider(
             .asSequence()
             .filter { candidate ->
                 val lower = candidate.lowercase()
-                lower != token && !store.isBlacklisted(candidate) && diacriticFolding.foldVariants(lower).contains(folded)
+                lower != token && diacriticFolding.foldVariants(lower).contains(folded) && !store.isBlacklisted(candidate)
             }
             .maxByOrNull { score(it, store.frequencyOf(it), previousWord) }
     }
@@ -674,7 +674,7 @@ class DictionarySuggestionProvider(
         if (previousWord.isBlank()) {
             return emptyList()
         }
-        return orderedContinuations(previousWord, previousPreviousWord)
+        return cachedContinuations(previousWord, previousPreviousWord)
     }
     
     /**
@@ -722,7 +722,7 @@ class DictionarySuggestionProvider(
             return emptyList()
         }
         val foldedToken = diacriticFolding.fold(token)
-        return orderedContinuations(previousWord, previousPreviousWord)
+        return cachedContinuations(previousWord, previousPreviousWord)
             .filter { continuation ->
                 val lower = continuation.word.lowercase()
                 lower != token && // S-02, case-insensitively
@@ -744,6 +744,66 @@ class DictionarySuggestionProvider(
     }
     
     /**
+     * One cached [orderedContinuations] result. It depends only on the store and on "now" (the n-gram
+     * recency boost), so it stays valid while the store's write generation is unchanged and "now" lies
+     * in [validFrom]..[validTo], the range over which every recency flag it used keeps its value.
+     */
+    private class ContinuationMemo(
+        val previousWord: String,
+        val previousPreviousWord: String?,
+        val generation: Long,
+        val validFrom: Long,
+        val validTo: Long,
+        val continuations: List<Suggestion>
+    )
+    
+    // Most recent first; guarded by itself (the main thread and the background suggestion executors
+    // both read continuations).
+    private val continuationMemos = ArrayDeque<ContinuationMemo>()
+    
+    /**
+     * [orderedContinuations], cached per (previous word, word before that): the pinned continuations
+     * are needed on every keystroke of a token and the next-word bar right after the commit, all for the
+     * same context. Uncached when the store does not track its writes.
+     */
+    private fun cachedContinuations(previousWord: String, previousPreviousWord: String?): List<Suggestion> {
+        val generation = store.writeGeneration()
+        val at = now()
+        if (generation == DictionaryStore.UNTRACKED_GENERATION) {
+            return orderedContinuations(previousWord, previousPreviousWord, at, null)
+        }
+        synchronized(continuationMemos) {
+            continuationMemos.firstOrNull {
+                it.previousWord == previousWord && it.previousPreviousWord == previousPreviousWord &&
+                    it.generation == generation && at >= it.validFrom && at <= it.validTo
+            }?.let { return it.continuations }
+        }
+        val range = RecencyRange()
+        val result = orderedContinuations(previousWord, previousPreviousWord, at, range)
+        synchronized(continuationMemos) {
+            continuationMemos.removeAll { it.previousWord == previousWord && it.previousPreviousWord == previousPreviousWord }
+            continuationMemos.addFirst(ContinuationMemo(previousWord, previousPreviousWord, generation, range.from, range.to, result))
+            while (continuationMemos.size > CONTINUATION_MEMO_SIZE) {
+                continuationMemos.removeLast()
+            }
+        }
+        return result
+    }
+    
+    /** Intersection of the [LearnedBigramBoost.stableRange]s of every boost one computation used. */
+    private class RecencyRange {
+        var from = Long.MIN_VALUE
+        var to = Long.MAX_VALUE
+        
+        fun boost(count: Long, lastTouched: Long, now: Long): Double {
+            val stable = LearnedBigramBoost.stableRange(count, lastTouched, now)
+            from = maxOf(from, stable.first)
+            to = minOf(to, stable.last)
+            return LearnedBigramBoost.boost(count, lastTouched, now)
+        }
+    }
+    
+    /**
      * D-503: [nextWordSuggestions]'s continuation computation, factored out so [pinnedContinuations]
      * reuses the identical ordering (and the two can never drift apart): a candidate with a real
      * personal trigram match scores by its own (rescaled, recency-boosted) trigram count, every other
@@ -753,9 +813,11 @@ class DictionarySuggestionProvider(
      * 
      * @param previousWord the most recently committed word (non-blank)
      * @param previousPreviousWord the word committed two positions before, or null when unknown
+     * @param at "now" for every recency boost of this computation
+     * @param range collects the clock range the result stays valid for, or null when not cached
      * @return the predicted next words, most likely first, capped to [maxCandidates]
      */
-    private fun orderedContinuations(previousWord: String, previousPreviousWord: String?): List<Suggestion> {
+    private fun orderedContinuations(previousWord: String, previousPreviousWord: String?, at: Long, range: RecencyRange?): List<Suggestion> {
         val hasTrigramContext = !previousPreviousWord.isNullOrBlank()
         val scores = LinkedHashMap<String, Double>()
         if (hasTrigramContext) {
@@ -764,7 +826,9 @@ class DictionarySuggestionProvider(
                 .filter { !store.isBlacklisted(it) }
                 .forEach { word ->
                     val trigram = store.trigramWithTimestamp(previousPreviousWord, previousWord, word)
-                    scores[word] = LearnedBigramBoost.boost(trigram?.count ?: 0L, trigram?.lastTouched ?: 0L, now())
+                    val count = trigram?.count ?: 0L
+                    val lastTouched = trigram?.lastTouched ?: 0L
+                    scores[word] = range?.boost(count, lastTouched, at) ?: LearnedBigramBoost.boost(count, lastTouched, at)
                 }
         }
         // The store already returns the successors ordered by bigram count; drop blacklisted words (A-04).
@@ -780,7 +844,7 @@ class DictionarySuggestionProvider(
                 // D-365: the learned share is rescaled via LearnedBigramBoost - see rankingBigramFrequency's
                 // own KDoc - instead of counted as a flat +1-per-use raw count that a bundled bigram
                 // co-occurring for some other candidate could otherwise swamp outright.
-                val bigramScore = rankingBigramFrequency(previousWord, word)
+                val bigramScore = rankingBigramFrequency(previousWord, word, at, range)
                 scores[word] = if (hasTrigramContext) bigramScore * TRIGRAM_BACKOFF_WEIGHT else bigramScore
             }
         // D-603: dedup fold-variant duplicates to one slot before the window cut. The learned overlay and
@@ -942,11 +1006,15 @@ class DictionarySuggestionProvider(
             return null
         }
         val folded = diacriticFolding.fold(token)
+        // A-01 below only lets a known token be replaced by a candidate within ADJACENT_SUB_COST, and the
+        // scan's winner is the lowest-cost candidate, so a known token never needs the wider budget.
+        val tokenIsKnown = isKnownWord(token)
+        val scanCost = if (tokenIsKnown) minOf(maxCost, ADJACENT_SUB_COST) else maxCost
         val best = store.correctionCandidates(token, candidateFirstChars(token))
             .asSequence()
-            .filter { it.lowercase() != token && !store.isBlacklisted(it) }
+            .filter { it.lowercase() != token }
             .mapNotNull { candidate ->
-                val cost = correctionCost(folded, candidate.lowercase(), maxCost)
+                val cost = correctionCost(folded, candidate.lowercase(), scanCost)
                 // D-220: the cost check runs before frequencyOf() is ever called, not after - the token's
                 // own first-character bucket is uncapped (D-209), so a common initial letter (e.g. H/G) can
                 // hold hundreds of candidates most of which the cheap, pure-CPU cost check alone already
@@ -955,10 +1023,12 @@ class DictionarySuggestionProvider(
                 // finalizeAndCommit()'s own new D-220 timing log showed bestCorrectionMs at 200-400ms for an
                 // already-correct, common-initial-letter word (isKnownWord() alone does not short-circuit
                 // this search - see the A-01 override check below - so the search always ran regardless).
-                if (cost > maxCost) {
+                // The blacklist is a pure filter, so it runs after the cheap cost check (A-04).
+                if (cost > scanCost || store.isBlacklisted(candidate)) {
                     return@mapNotNull null
                 }
-                val frequency = store.entryOf(candidate)?.frequency ?: store.frequencyOf(candidate)
+                // Both stores answer frequencyOf() as entryOf()?.frequency ?: 0.
+                val frequency = store.entryOf(candidate)?.frequency ?: 0L
                 // D-356: only ever consulted as a tie-break (see compareBy below) - computed here, once per
                 // already cost-filtered candidate, rather than inside the comparator itself, which would
                 // otherwise re-run this DP on every pairwise comparison minWithOrNull makes.
@@ -975,7 +1045,7 @@ class DictionarySuggestionProvider(
         // unrelated words that merely happen to sit within the wider two-edit autocorrect budget
         // ("spreche" is a cost-2 edit from "Sprache" - e/a are not adjacent keys - so a common verb form
         // was losing to a far more frequent, but entirely different, noun).
-        if (isKnownWord(token)) {
+        if (tokenIsKnown) {
             if (!(best.cost <= ADJACENT_SUB_COST && shouldOverrideKnownWord(token, best.candidate))) {
                 return null
             }
@@ -1139,11 +1209,11 @@ class DictionarySuggestionProvider(
         var bestFrequency = 0L
         for (candidate in store.correctionCandidates(token, candidateFirstChars(token))) {
             val lower = candidate.lowercase()
-            if (lower == token || store.isBlacklisted(candidate)) {
-                continue // A-04
-            }
-            if (correctionCost(folded, lower, ADJACENT_SUB_COST) > ADJACENT_SUB_COST) {
+            if (lower == token || correctionCost(folded, lower, ADJACENT_SUB_COST) > ADJACENT_SUB_COST) {
                 continue
+            }
+            if (store.isBlacklisted(candidate)) {
+                continue // A-04
             }
             val entry = store.entryOf(candidate) ?: continue
             val candidatePos = entry.partsOfSpeech
@@ -1249,10 +1319,15 @@ class DictionarySuggestionProvider(
      * @return the bundled bigram count plus the learned count's scaled, ranking-only equivalent
      */
     private fun rankingBigramFrequency(previousWord: String, word: String): Double {
+        return rankingBigramFrequency(previousWord, word, now(), null)
+    }
+    
+    private fun rankingBigramFrequency(previousWord: String, word: String, at: Long, range: RecencyRange?): Double {
         val total = store.bigramFrequency(previousWord, word)
         val learned = store.learnedBigramWithTimestamp(previousWord, word) ?: LearnedNgram(0L, 0L)
         val bundledOnly = total - learned.count
-        return bundledOnly.toDouble() + LearnedBigramBoost.boost(learned.count, learned.lastTouched, now())
+        val boost = range?.boost(learned.count, learned.lastTouched, at) ?: LearnedBigramBoost.boost(learned.count, learned.lastTouched, at)
+        return bundledOnly.toDouble() + boost
     }
     
     /**
@@ -1463,6 +1538,8 @@ class DictionarySuggestionProvider(
         // is both plenty and more precise (D-11 / D-12).
         private const val MIN_FUZZY_LENGTH = 3
         private const val SCAN_FACTOR = 2
+        // Contexts kept by the continuation cache: the current token's and the few just before it.
+        private const val CONTINUATION_MEMO_SIZE = 4
         private const val BIGRAM_WEIGHT = 10.0
         
         // D-246: Stupid Backoff's own literature-established discount (Brants et al., "Large Language

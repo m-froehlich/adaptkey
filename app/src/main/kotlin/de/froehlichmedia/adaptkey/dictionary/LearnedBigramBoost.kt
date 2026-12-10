@@ -65,4 +65,21 @@ object LearnedBigramBoost {
         val recent = now - lastTouched in 0..RECENT_WINDOW_MILLIS
         return if (recent) scaled * RECENT_FACTOR else scaled
     }
+    
+    /**
+     * The range of "now" values over which [boost] for ([count], [lastTouched]) keeps the value it has at
+     * [now] - lets a caller cache a result built from several boosts until the clock leaves the
+     * intersection of their ranges.
+     */
+    fun stableRange(count: Long, lastTouched: Long, now: Long): LongRange {
+        if (count <= 0L) {
+            return Long.MIN_VALUE..Long.MAX_VALUE
+        }
+        val windowEnd = lastTouched + RECENT_WINDOW_MILLIS
+        return when {
+            now < lastTouched -> Long.MIN_VALUE..(lastTouched - 1)
+            now > windowEnd -> (windowEnd + 1)..Long.MAX_VALUE
+            else -> lastTouched..windowEnd
+        }
+    }
 }

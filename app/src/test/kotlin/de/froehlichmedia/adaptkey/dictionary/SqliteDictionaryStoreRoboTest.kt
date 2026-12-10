@@ -978,4 +978,97 @@ class SqliteDictionaryStoreRoboTest {
         assertTrue(store.isBlacklisted("unwort"))
         store.close()
     }
+    
+    @Test
+    fun blacklistSetFollowsWritesFromEveryInstanceOnTheSameFile() {
+        val service = store("bl-shared.db")
+        val editor = store("bl-shared.db")
+        assertFalse(service.isBlacklisted("Unwort"))
+        
+        editor.blacklist("Unwort", BlacklistCategory.USER)
+        assertTrue(service.isBlacklisted("unwort"))
+        assertEquals(BlacklistCategory.USER, service.blacklistCategory("UNWORT"))
+        
+        service.unblacklist("unwort")
+        assertFalse(service.isBlacklisted("unwort"))
+        assertFalse(editor.isBlacklisted("unwort"))
+        assertNull(editor.blacklistEntry("unwort"))
+        
+        service.blacklist("zwei", BlacklistCategory.BUNDLED)
+        service.blacklist("zwei", BlacklistCategory.USER)
+        assertEquals(BlacklistCategory.USER, editor.blacklistCategory("zwei"))
+        assertEquals(listOf("zwei"), service.blacklistedWords())
+        service.close()
+        editor.close()
+    }
+    
+    @Test
+    fun blacklistIsLoadedFromAnExistingDatabaseAtOpen() {
+        val first = store("bl-reopen.db")
+        first.blacklist("alt", BlacklistCategory.USER)
+        first.close()
+        
+        val second = store("bl-reopen.db")
+        assertTrue(second.isBlacklisted("alt"))
+        assertFalse(second.isBlacklisted("neu"))
+        second.close()
+    }
+    
+    @Test
+    fun cachedWordReadsFollowEveryWrite() {
+        val service = store("rows.db")
+        val editor = store("rows.db")
+        service.putWord(WordEntry("hund", 3L, setOf(PartOfSpeech.NOUN)))
+        assertEquals(3L, service.frequencyOf("Hund"))
+        assertNull(service.learnedFrequencyOf("hund"))
+        
+        service.learn("Hund", "der")
+        assertEquals(4L, service.frequencyOf("hund"))
+        assertEquals("Hund", service.entryOf("hund")?.word)
+        assertEquals(1L, service.learnedFrequencyOf("hund")?.frequency)
+        assertEquals("Hund", service.learnedCasingOf("hund"))
+        assertEquals("hund", service.bundledCasingOf("HUND"))
+        assertEquals(setOf(PartOfSpeech.NOUN), service.partsOfSpeech("hund"))
+        
+        editor.forget("hund")
+        assertEquals(3L, service.frequencyOf("hund"))
+        assertNull(service.learnedCasingOf("hund"))
+        
+        assertFalse(service.isKnownWord("katze"))
+        editor.learn("katze", null)
+        assertTrue(service.isKnownWord("katze"))
+        assertFalse(service.isBundledWord("katze"))
+        service.close()
+        editor.close()
+    }
+    
+    @Test
+    fun writeGenerationMovesOnWritesOnly() {
+        val store = store("generation.db")
+        val start = store.writeGeneration()
+        store.isKnownWord("x")
+        store.bigramFrequency("a", "b")
+        assertEquals(start, store.writeGeneration())
+        store.learn("x", "a")
+        val afterLearn = store.writeGeneration()
+        assertTrue(afterLearn > start)
+        store.blacklist("x", BlacklistCategory.USER)
+        assertTrue(store.writeGeneration() > afterLearn)
+        store.close()
+    }
+    
+    @Test
+    fun compiledBigramLookupsSurviveCloseAndMissingRows() {
+        val store = store("bigram-stmt.db")
+        store.putBigram("vielen", "Dank", 7L)
+        assertEquals(7L, store.bigramFrequency("Vielen", "dank"))
+        assertEquals(0L, store.bigramFrequency("vielen", "spass"))
+        store.close()
+        
+        assertEquals(7L, store.bundledBigramFrequency("vielen", "dank"))
+        store.learn("dank", "vielen")
+        assertEquals(1L, store.learnedBigramFrequency("vielen", "dank"))
+        assertEquals(8L, store.bigramFrequency("vielen", "dank"))
+        store.close()
+    }
 }
