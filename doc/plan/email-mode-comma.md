@@ -1,7 +1,8 @@
 # AdaptKey — Plan: Komma auf der E-Mail-Tastatur
 
-**Status: OFFEN — Umsetzung (2026-12-10); Calls beantwortet (§3), Aufteilung laut Nutzer-Call,
-Code noch nicht gebaut.**
+**Status: IMPLEMENTIERT (2026-12-10), Geräte-Abnahme ausstehend — Calls beantwortet (§3); Code
++ Tests grün (Vollsuite je Variante 2.384, 0 Fehler), der Abschluss-Bump 1.4.42/678 folgt als
+eigener Commit vor dem Geräte-Schnell-Build.**
 
 Origin: Nutzer-Anfrage (2026-12-10): „Auf der E-Mail-Tastatur fehlt die Möglichkeit ein Komma zu
 tippen. Wenn ich mehrere Adressen in ein Feld eingeben will, werden sie per Komma getrennt. Bitte
