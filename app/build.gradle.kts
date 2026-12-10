@@ -208,8 +208,8 @@ android {
         // awareness on the TokenRepair reuse. Full suite green on the bumped state (2,294 per variant,
         // 0 failures); the device-glance build follows this commit; push rides the user's explicit
         // instruction ("commit + push").
-        versionCode = 682
-        versionName = "1.4.46"
+        versionCode = 683
+        versionName = "1.4.47"
         // The ONNX Runtime native libs (tier-3 mini-LLM) ship per ABI; keep only the ones real phones
         // use (arm64 + 32-bit arm), dropping the emulator-only x86/x86_64 libs (~43 MB). Device testing
         // of tier 3 therefore needs an arm device, not an x86_64 emulator.
