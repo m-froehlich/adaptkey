@@ -6,6 +6,7 @@ package de.froehlichmedia.adaptkey.dictionary
 import de.froehlichmedia.adaptkey.suggestion.Umlaut
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -1098,6 +1099,130 @@ class SqliteDictionaryStoreRoboTest {
         }
         assertTrue(result.isFailure)
         assertFalse(store.isKnownWord("maus"))
+        store.close()
+    }
+    
+    // D-639: the learned-words stock purge - exact-surface rows die, casing overrides and editor-flagged
+    // rows survive, bigrams/blacklist/pending are untouched, the affected wkeys come back for the caller's
+    // pending reset.
+    
+    @Test
+    fun purgeLearnedCoveredByBundledDeletesOnlyTheExactSurface() {
+        val store = store("stock-purge-exact.db")
+        store.putWord(WordEntry("hund", 3L))
+        store.learn("hund", "der")
+        store.learn("flauschbeere", "die")
+        
+        val purged = store.purgeLearnedCoveredByBundled()
+        
+        assertEquals(listOf("hund"), purged)
+        assertFalse(store.learnedWords().any { it.word == "hund" })
+        assertTrue(store.learnedWords().any { it.word == "flauschbeere" })
+        // The stock entry itself is untouched - "hund" stays known via the bundled table.
+        assertTrue(store.isKnownWord("hund"))
+        // Idempotent: a second pass finds nothing.
+        assertTrue(store.purgeLearnedCoveredByBundled().isEmpty())
+        store.close()
+    }
+    
+    @Test
+    fun purgeLearnedCoveredByBundledKeepsACasingOverrideAndReadsStockTags() {
+        val store = store("stock-purge-casing.db")
+        store.putWord(WordEntry("hund", 3L, setOf(PartOfSpeech.NOUN)))
+        // D-264: the capitalised override is a different surface than the stock "hund" - never purged.
+        store.learn("Hund", "der")
+        
+        assertEquals(setOf(PartOfSpeech.NOUN), store.bundledPartsOfSpeechOf("hund"))
+        assertNull(store.bundledPartsOfSpeechOf("flauschbeere"))
+        
+        assertTrue(store.purgeLearnedCoveredByBundled().isEmpty())
+        assertEquals("Hund", store.learnedCasingOf("hund"))
+        store.close()
+    }
+    
+    @Test
+    fun purgeLearnedCoveredByBundledKeepsAUserEditedRow() {
+        val store = store("stock-purge-flag.db")
+        store.putWord(WordEntry("hund", 3L))
+        store.putWord(WordEntry("katze", 4L))
+        store.learn("hund", "der")
+        store.learn("katze", "die")
+        // Only "hund" was deliberately corrected in the editor (the flag's only writer).
+        store.markLearnedUserEdited("hund")
+        
+        val purged = store.purgeLearnedCoveredByBundled()
+        
+        assertEquals(listOf("katze"), purged)
+        assertTrue(store.learnedWords().any { it.word == "hund" })
+        assertFalse(store.learnedWords().any { it.word == "katze" })
+        store.close()
+    }
+    
+    @Test
+    fun purgeLearnedCoveredByBundledKeepsLearnedBigramsAndTheBlacklist() {
+        val store = store("stock-purge-keep.db")
+        store.putWord(WordEntry("hund", 3L))
+        store.learn("hund", "der")
+        store.blacklist("hund", BlacklistCategory.USER)
+        
+        store.purgeLearnedCoveredByBundled()
+        
+        // The unigram row died, but the personal context row and the rejection both stay.
+        assertFalse(store.learnedWords().any { it.word == "hund" })
+        assertEquals(1L, store.learnedBigramFrequency("der", "hund"))
+        assertNotNull(store.blacklistEntry("hund"))
+        store.close()
+    }
+    
+    @Test
+    fun userEditedFlagSurvivesReinforceUnlearnAndRecase() {
+        val store = store("stock-purge-flag-carry.db")
+        store.putWord(WordEntry("hund", 9L))
+        store.learn("Hund", "der")
+        store.markLearnedUserEdited("hund")
+        // Reinforcement and decrement both rewrite the whole row - the flag must ride along.
+        store.learn("Hund", "der")
+        store.unlearn("Hund", "der")
+        // Re-casing onto the exact stock surface turns the row into a purge target - the carried flag
+        // is the only thing keeping it alive now.
+        store.recaseLearnedWord("Hund", "hund")
+        
+        assertTrue(store.purgeLearnedCoveredByBundled().isEmpty())
+        assertEquals("hund", store.learnedCasingOf("hund"))
+        store.close()
+    }
+    
+    @Test
+    fun d547CasingOverrideSurvivesThePurgeWithItsBundledReadings() {
+        val store = store("stock-purge-d547.db")
+        store.putWord(WordEntry("jetzt", 5L, setOf(PartOfSpeech.OTHER)))
+        
+        store.learn("Jetzt", null, seedFrequency = 3L, categoryHint = PartOfSpeech.NOUN)
+        
+        // D-547: the fresh override entry carries the stock readings alongside the hint, and D-264 keeps
+        // it - D-639's exact-surface match never sees it ("Jetzt" != "jetzt").
+        store.purgeLearnedCoveredByBundled()
+        assertEquals("Jetzt", store.learnedCasingOf("jetzt"))
+        assertEquals(setOf(PartOfSpeech.NOUN, PartOfSpeech.OTHER), store.partsOfSpeech("jetzt"))
+        store.close()
+    }
+    
+    @Test
+    fun stockPurgeSweepResetsPendingCountsOfPurgedWords() {
+        val context = RuntimeEnvironment.getApplication()
+        val store = store("stock-purge-sweep.db")
+        store.putWord(WordEntry("hund", 3L))
+        store.learn("hund", "der")
+        PendingLearnStore.increment(context, "hund")
+        PendingLearnStore.increment(context, "hund")
+        assertEquals(2, PendingLearnStore.count(context, "hund"))
+        
+        val purged = LearnedStockPurge.sweep(context, store)
+        
+        assertEquals(listOf("hund"), purged)
+        assertFalse(store.learnedWords().any { it.word == "hund" })
+        // The now-bundled word needs no promotion any more - its accumulated count is gone.
+        assertEquals(0, PendingLearnStore.count(context, "hund"))
         store.close()
     }
 }

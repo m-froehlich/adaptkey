@@ -334,6 +334,9 @@
     <string name="learned_words_category_other">Muu</string>
     <string name="learned_words_frequency_label">Sagedus: %1$d</string>
     <string name="learned_words_last_used_label">Viimati kasutatud: %1$s</string>
+
+    <!-- D-639: see values/strings.xml. -->
+    <string name="learned_words_stock_note">Seda sõna on ka baassõnastikus (seal: %1$s) - seda hoitakse ainult seetõttu, et selle kategooriad erinevad siin omaest, seetõttu automatiline puhastus seda puutumata jätab. Allpool olev nupp Unusta eemaldab selle.</string>
     <string name="credentials_empty">Salvestatud kasutajanimesid ega e-posti aadresse pole veel.</string>
     <string name="credentials_removed">%1$s eemaldatud.</string>
     <string name="credentials_remove_confirm_title">Kas eemaldada «%1$s»?</string>

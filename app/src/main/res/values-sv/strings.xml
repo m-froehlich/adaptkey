@@ -334,6 +334,9 @@
     <string name="learned_words_category_other">Övrigt</string>
     <string name="learned_words_frequency_label">Frekvens: %1$d</string>
     <string name="learned_words_last_used_label">Senast använd: %1$s</string>
+
+    <!-- D-639: see values/strings.xml. -->
+    <string name="learned_words_stock_note">Detta ord finns också i ordboken (där: %1$s) - det behålls bara för att dess kategorier skiljer sig här, så den automatiska städningen lämnar det orört. Knappen Glöm nedan tar bort det.</string>
     <string name="credentials_empty">Inga sparade användarnamn eller e-postadresser än.</string>
     <string name="credentials_removed">%1$s borttaget.</string>
     <string name="credentials_remove_confirm_title">Ta bort «%1$s»?</string>

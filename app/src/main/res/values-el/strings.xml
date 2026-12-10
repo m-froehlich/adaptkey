@@ -383,6 +383,8 @@
     <string name="learned_words_frequency_label">Συχνότητα: %1$d</string>
     <string name="learned_words_last_used_label">Τελευταία χρήση: %1$s</string>
 
+    <!-- D-639: see values/strings.xml. -->
+    <string name="learned_words_stock_note">Αυτή η λέξη υπάρχει και στο λεξικό (εκεί: %1$s) - κρατείται μόνο επειδή οι κατηγορίες της εδώ διαφέρουν, ο αυτόματος καθαρισμός την αφήνει ανέπαφη. Το πλήκτρο Ξέχαστε παρακάτω την αφαιρεί.</string>
     <!-- Επεξεργασία αποθηκευμένων ονομάτων χρήστη/email (D-180). -->
     <string name="credentials_empty">Δεν υπάρχουν ακόμη αποθηκευμένα ονόματα χρήστη ή email.</string>
     <string name="credentials_removed">%1$s αφαιρέθηκε.</string>

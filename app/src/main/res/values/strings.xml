@@ -471,6 +471,11 @@
     <!-- D-404-followup: frequency/last-used info line in the edit dialog. -->
     <string name="learned_words_frequency_label">Frequency: %1$d</string>
     <string name="learned_words_last_used_label">Last used: %1$s</string>
+    <!-- D-639: note in the edit dialog for an entry whose exact surface is also in the stock dictionary
+         but whose categories differ - the automatic stock purge deliberately leaves it alone, so the note
+         explains the survivor and points at the Forget button. %1$s is the stock entry own category
+         list (the lemma "unknown" word when the stock row is untagged). -->
+    <string name="learned_words_stock_note">This word is also in the stock dictionary (there: %1$s) - it is only kept because its categories differ here, so the automatic stock purge leaves it alone. The Forget button below removes it.</string>
 
     <!-- Saved usernames/emails editor (D-180). -->
     <string name="credentials_empty">No saved usernames or emails yet.</string>

@@ -334,6 +334,9 @@
     <string name="learned_words_category_other">Ostalo</string>
     <string name="learned_words_frequency_label">Učestalost: %1$d</string>
     <string name="learned_words_last_used_label">Zadnje korištenje: %1$s</string>
+
+    <!-- D-639: see values/strings.xml. -->
+    <string name="learned_words_stock_note">Ova riječ je i u osnovnom rječniku (tamo: %1$s) - zadržana je samo jer su njezine kategorije ovdje drugačije, pa je automatsko čišćenje ne dira. Dugme Zaboravi ispod je uklanja.</string>
     <string name="credentials_empty">Još nema sačuvanih korisničkih imena ni e-adresa.</string>
     <string name="credentials_removed">%1$s uklonjeno.</string>
     <string name="credentials_remove_confirm_title">Ukloniti «%1$s»?</string>

@@ -334,6 +334,9 @@
     <string name="learned_words_category_other">Outro</string>
     <string name="learned_words_frequency_label">Frequência: %1$d</string>
     <string name="learned_words_last_used_label">Último uso: %1$s</string>
+
+    <!-- D-639: see values/strings.xml. -->
+    <string name="learned_words_stock_note">Esta palavra também está no dicionário base (lá: %1$s) - é mantida apenas porque as suas categorias diferem aqui, por isso a limpeza automática a deixa intacta. O botão Esquecer abaixo remove-a.</string>
     <string name="credentials_empty">Ainda não há nomes de usuário nem e-mails salvos.</string>
     <string name="credentials_removed">%1$s removido.</string>
     <string name="credentials_remove_confirm_title">Remover «%1$s»?</string>

@@ -334,6 +334,9 @@
     <string name="learned_words_category_other">Inne</string>
     <string name="learned_words_frequency_label">Częstość: %1$d</string>
     <string name="learned_words_last_used_label">Ostatnio użyto: %1$s</string>
+
+    <!-- D-639: see values/strings.xml. -->
+    <string name="learned_words_stock_note">To słowo jest także w słowniku podstawowym (tam: %1$s) - pozostaje tylko dlatego, że jego kategorie różnią się tutaj, więc automatyczne czyszczenie go nie rusza. Przycisk Zapomnij poniżej je usuwa.</string>
     <string name="credentials_empty">Nie ma jeszcze zapisanych nazw użytkownika ani e-maili.</string>
     <string name="credentials_removed">Usunięto %1$s.</string>
     <string name="credentials_remove_confirm_title">Usunąć «%1$s»?</string>

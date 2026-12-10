@@ -334,6 +334,9 @@
     <string name="learned_words_category_other">Overig</string>
     <string name="learned_words_frequency_label">Frequentie: %1$d</string>
     <string name="learned_words_last_used_label">Laatst gebruikt: %1$s</string>
+
+    <!-- D-639: see values/strings.xml. -->
+    <string name="learned_words_stock_note">Dit woord staat ook in het basiswoordenboek (daar: %1$s) - het wordt alleen bewaard omdat de categorieën hier afwijken, dus de automatische opschoning laat het met rust. De knop Vergeten hieronder verwijdert het.</string>
     <string name="credentials_empty">Nog geen opgeslagen gebruikersnamen of e-mailadressen.</string>
     <string name="credentials_removed">%1$s verwijderd.</string>
     <string name="credentials_remove_confirm_title">«%1$s» verwijderen?</string>

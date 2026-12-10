@@ -382,6 +382,11 @@
     <!-- D-404-followup: Häufigkeit/Zuletzt-verwendet-Zeile im Bearbeitungsdialog. -->
     <string name="learned_words_frequency_label">Häufigkeit: %1$d</string>
     <string name="learned_words_last_used_label">Zuletzt verwendet: %1$s</string>
+    <!-- D-639: Notiz im Bearbeitungsdialog für einen Eintrag, dessen Schreibweise auch im Stock-Wörterbuch
+         liegt, dessen Kategorien aber abweichen - die automatische Stock-Bereinigung lässt ihn bewusst
+         stehen; die Notiz erklärt den Überlebenden und zeigt auf den Vergessen-Button. %1$s ist die
+         Kategorienliste des Stock-Eintrags (das Grundform-"unbekannt", wenn der Stock-Eintrag ungetaggt ist). -->
+    <string name="learned_words_stock_note">Dieses Wort ist auch im Stock-Wörterbuch enthalten (dort: %1$s) - es bleibt nur wegen seiner hier abweichenden Kategorien vom automatischen Aufräumen verschont. Vergessen unten löscht es.</string>
 
     <!-- Editor für gespeicherte Benutzernamen/E-Mails (D-180). -->
     <string name="credentials_empty">Noch keine gespeicherten Benutzernamen oder E-Mails.</string>

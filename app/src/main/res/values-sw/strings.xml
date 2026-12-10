@@ -334,6 +334,9 @@
     <string name="learned_words_category_other">Nyingine</string>
     <string name="learned_words_frequency_label">Marudio: %1$d</string>
     <string name="learned_words_last_used_label">Ilitumika mwisho: %1$s</string>
+
+    <!-- D-639: see values/strings.xml. -->
+    <string name="learned_words_stock_note">Neno hili liko pia katika kamusi ya msingi (hapo: %1$s) - linabaki tu kwa sababu makundi yake yanatofautiana hapa, kwa hivyo usafishaji wa kiotomatiki haliachi lihisi. Kitufe cha Sahau chini kinakiondoa.</string>
     <string name="credentials_empty">Bado hakuna majina ya mtumiaji au barua pepe zilizohifadhiwa.</string>
     <string name="credentials_removed">%1$s imeondolewa.</string>
     <string name="credentials_remove_confirm_title">Ondoa «%1$s»?</string>

@@ -74,6 +74,7 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
         ensureLastTouchedColumn(db)
         ensureLemmaColumn(db)
         ensureLearnedLemmaColumn(db)
+        ensureLearnedUserEditedColumn(db)
         ensureBigramLastTouchedColumn(db)
         ensureTrigramLastTouchedColumn(db)
         ensureBlacklistProvenanceColumns(db)
@@ -122,8 +123,11 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
     }
     
     private fun ensureAdditiveSchema(database: SQLiteDatabase) {
+        // D-639: `user_edited` is the row's provenance flag for the learned-stock purge - set (to 1) only
+        // by the Learned Words editor's own Save, never by the learning pipeline, so [purgeLearnedCoveredByBundled]
+        // can tell a deliberate user correction apart from anything that arrived by ordinary typing.
         database.execSQL(
-            "CREATE TABLE IF NOT EXISTS $TABLE_LEARNED (wkey TEXT PRIMARY KEY, word TEXT NOT NULL, freq INTEGER NOT NULL, pos TEXT NOT NULL)"
+            "CREATE TABLE IF NOT EXISTS $TABLE_LEARNED (wkey TEXT PRIMARY KEY, word TEXT NOT NULL, freq INTEGER NOT NULL, pos TEXT NOT NULL, user_edited INTEGER NOT NULL DEFAULT 0)"
         )
         database.execSQL(
             "CREATE TABLE IF NOT EXISTS $TABLE_LEARNED_BIGRAMS (prevkey TEXT NOT NULL, wkey TEXT NOT NULL, count INTEGER NOT NULL, PRIMARY KEY (prevkey, wkey))"
@@ -268,6 +272,26 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
         } finally {
             database.endTransaction()
         }
+    }
+    
+    /**
+     * D-639: adds [TABLE_LEARNED]'s `user_edited` column when this database predates it - same
+     * guarded-`ALTER TABLE` pattern as [ensureLearnedLemmaColumn] (PRAGMA presence check, since ADD COLUMN
+     * fails outright on an existing column; the NOT NULL DEFAULT 0 shape is D-388's own last_touched
+     * precedent). No existing-row backfill is needed or wanted: every row learned before this column
+     * existed arrived by ordinary typing, never through the editor's Save, so 0 ("not user-edited") is
+     * simply correct for all of them - a user who wants an existing entry protected re-saves it once in
+     * the editor and the flag is set.
+     */
+    private fun ensureLearnedUserEditedColumn(database: SQLiteDatabase) {
+        val hasColumn = database.rawQuery("PRAGMA table_info($TABLE_LEARNED)", null).use { cursor ->
+            val nameIndex = cursor.getColumnIndex("name")
+            generateSequence { if (cursor.moveToNext()) cursor.getString(nameIndex) else null }.any { it == "user_edited" }
+        }
+        if (hasColumn) {
+            return
+        }
+        database.execSQL("ALTER TABLE $TABLE_LEARNED ADD COLUMN user_edited INTEGER NOT NULL DEFAULT 0")
     }
     
     /**
@@ -487,6 +511,47 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
     }
     
     /**
+     * D-639: removes every [TABLE_LEARNED] row whose surface is now EXACTLY the bundled dictionary's own -
+     * the recurring, version-less generalization of [purgeBundledDuplicatesFromLearned] (D-186), run at the
+     * dictionary-install occasions ([DictionaryLoader.loadStores]'s two reseed branches) instead of once
+     * behind a version gate. "Exactly" is the whole point: the match compares the bundled entry's stored
+     * `word` with the learned row's `word` (both carry their real casing, the wkey folds it away), so a
+     * deliberately differently-cased override survives untouched (D-264/D-439/D-606 protection) - only the
+     * "learned it before the stock dictionary knew it" class, whose spelling the update has caught up with,
+     * is cleaned out.
+     *
+     * Deliberately NOT touched: the bundled tables themselves (the stock entry is what the row duplicates),
+     * learned bigram/trigram rows pointing at the covered wkey (the personal context keeps its value;
+     * canonicalWordFor falls back to the bundled entry's surface), the blacklist and the pending-blacklist
+     * (rejections stay rejections), and any row flagged `user_edited` (the editor's own provenance mark,
+     * D-639's user call: what the user deliberately corrected in the Learned Words editor survives).
+     *
+     * @return the purged rows' wkeys (lower-cased), for the caller's pending-count reset
+     *         ([PendingLearnStore]) - empty when nothing matched (the common case; also why this is
+     *         safe to run idempotently on every reseed)
+     */
+    fun purgeLearnedCoveredByBundled(): List<String> {
+        // Non-exclusive + noteWrite: same shape as every other write that must invalidate the word-row LRU
+        // and the continuation memo across all instances of this database file.
+        return inWriteTransaction {
+            val coveredWhere =
+                "user_edited = 0 AND EXISTS (" +
+                    "SELECT 1 FROM $TABLE_WORDS WHERE $TABLE_WORDS.wkey = $TABLE_LEARNED.wkey " +
+                    "AND $TABLE_WORDS.word = $TABLE_LEARNED.word)"
+            val purged = ArrayList<String>()
+            db.rawQuery("SELECT wkey FROM $TABLE_LEARNED WHERE $coveredWhere", null).use { cursor ->
+                while (cursor.moveToNext()) {
+                    purged.add(cursor.getString(0))
+                }
+            }
+            if (purged.isNotEmpty()) {
+                db.delete(TABLE_LEARNED, coveredWhere, null)
+            }
+            purged
+        }
+    }
+    
+    /**
      * D-186: the learned-overlay cleanup version last applied to this store, or 0 if never recorded -
      * mirrors [bundledContentVersion]'s own versioning scheme, but for [purgeBundledDuplicatesFromLearned]
      * instead of a bundled reseed.
@@ -646,7 +711,12 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
             }
         }
         val lemma = existing?.lemma ?: linkLemma(canonical)
-        putWordInternal(TABLE_LEARNED, canonical, frequency, pos, lastTouched = System.currentTimeMillis(), lemma = lemma)
+        putWordInternal(
+            TABLE_LEARNED, canonical, frequency, pos, lastTouched = System.currentTimeMillis(), lemma = lemma,
+            // D-639: a reinforcement rewrites the row wholesale - carry an editor save's provenance flag
+            // across, or the next stock purge would strip the protection it stands for.
+            userEdited = existing != null && learnedUserEdited(word)
+        )
         if (existing?.lemma == null && lemma == null) {
             // D-404: word itself may be the base of an already-learned inflected form still missing its
             // own link - the reverse direction, needed for the opening example ("Hundes" already learned,
@@ -720,6 +790,25 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
         noteWrite()
     }
     
+    /**
+     * D-639: stamps [TABLE_LEARNED]'s `user_edited` provenance flag on [word]'s row. The ONLY writer of
+     * this flag is the Learned Words editor's own Save ([de.froehlichmedia.adaptkey.settings.
+     * LearnedWordsActivity], which deliberately writes categories and/or the base-form link in one
+     * explicit user action) - never the learning pipeline. The flag is what [purgeLearnedCoveredByBundled]
+     * keys its exemption on: a stock-covered row the user has deliberately corrected survives the stock
+     * purge, everything that merely arrived by typing does not. A plain column update on the existing row
+     * (no REPLACE, so nothing else about the entry changes); a no-op when [word] is not currently a
+     * learned entry. Never cleared except by the row's own removal ([forget]) - a flag marks "the user
+     * touched this once", not a transient state.
+     *
+     * @param word the learned word to flag (any case)
+     */
+    fun markLearnedUserEdited(word: String) {
+        val values = ContentValues().apply { put("user_edited", 1) }
+        db.update(TABLE_LEARNED, values, "wkey = ?", arrayOf(word.lowercase()))
+        noteWrite()
+    }
+    
     override fun learnContext(word: String, previousWord: String?, previousPreviousWord: String?) {
         // D-327: only the n-gram context, never the unigram - mirrors learn()'s own n-gram block exactly,
         // omitting only the putWordInternal(TABLE_LEARNED, ...) above. See the interface KDoc.
@@ -748,7 +837,9 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
             } else {
                 putWordInternal(
                     TABLE_LEARNED, existing.word, frequency, existing.partsOfSpeech,
-                    lastTouched = System.currentTimeMillis(), lemma = existing.lemma
+                    lastTouched = System.currentTimeMillis(), lemma = existing.lemma,
+                    // D-639: same wholesale-row rewrite as learn()'s reinforcement - carry the flag.
+                    userEdited = learnedUserEdited(word)
                 )
             }
         }
@@ -791,6 +882,20 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
         return cachedRows(word).bundled?.word
     }
     
+    /**
+     * D-639: the bundled dictionary's own category tags for [word]'s exact stock entry, or null when the
+     * word has no bundled entry at all. The Learned Words editor compares this against a row's own learned
+     * tags to decide its stock-override marker and note - the merged [partsOfSpeech] read cannot serve
+     * that, it folds both sources together. Cache-backed like [bundledCasingOf] (both ride the same
+     * cachedRows point lookup).
+     *
+     * @param word the word to look up (any case)
+     * @return the stock entry's own tags (possibly empty - a stock row with no tags), or null when not bundled
+     */
+    fun bundledPartsOfSpeechOf(word: String): Set<PartOfSpeech>? {
+        return cachedRows(word).bundled?.partsOfSpeech
+    }
+    
     override fun learnedCasingOf(word: String): String? {
         return cachedRows(word).learned?.word
     }
@@ -816,7 +921,9 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
         val existing = learnedEntryOf(word) ?: return
         putWordInternal(
             TABLE_LEARNED, newCasing, existing.frequency, existing.partsOfSpeech,
-            lastTouched = System.currentTimeMillis(), lemma = existing.lemma
+            lastTouched = System.currentTimeMillis(), lemma = existing.lemma,
+            // D-639: same wholesale-row rewrite as learn()'s reinforcement - carry the flag.
+            userEdited = learnedUserEdited(word)
         )
     }
     
@@ -1705,6 +1812,20 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
     }
     
     /**
+     * D-639: whether [word]'s learned row carries the editor's `user_edited` provenance flag - read
+     * directly, since [learnedEntryOf]'s [WordEntry] deliberately carries no such field (it is shared far
+     * too widely to grow a column only the stock purge and its carry-forward writers care about). The
+     * three row-rewriting writers ([learn]'s reinforcement, [unlearn]'s decrement, [recaseLearnedWord])
+     * read this right before their `INSERT OR REPLACE` so the flag survives the rewrite; every other
+     * learned write is either a plain column update (flag untouched) or the row's removal.
+     */
+    private fun learnedUserEdited(word: String): Boolean {
+        db.rawQuery("SELECT user_edited FROM $TABLE_LEARNED WHERE wkey = ?", arrayOf(word.lowercase())).use { cursor ->
+            return cursor.moveToFirst() && cursor.getInt(0) != 0
+        }
+    }
+    
+    /**
      * D-412/D-404: both [TABLE_WORDS] and [TABLE_LEARNED] carry their own `lemma` column - every other
      * table has none, so selecting it there would fail outright.
      */
@@ -1735,6 +1856,13 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
      *        writing to that table must always pass the entry's current lemma explicitly (its own newly
      *        resolved link, or the existing one carried forward unchanged), never omit it, or an
      *        already-established link would be silently wiped on the very next reinforcement.
+     * @param userEdited D-639: the value for [TABLE_LEARNED]'s own `user_edited` provenance column -
+     *        ignored for any other table, which has no such column. Like [lemma] and [lastTouched], every
+     *        [TABLE_LEARNED] write rewrites the whole row, so the existing flag MUST be carried forward
+     *        explicitly on a rewrite of an existing entry ([learn]'s reinforcement, [unlearn]'s decrement,
+     *        [recaseLearnedWord]) - a caller that omits it writes 0 and silently strips an editor save's
+     *        purge protection. Fresh rows (a brand-new promotion) pass nothing and start at 0, exactly
+     *        right: nothing typed by the ordinary pipeline has ever been through the editor.
      */
     private fun putWordInternal(
         table: String,
@@ -1742,7 +1870,8 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
         frequency: Long,
         pos: Set<PartOfSpeech>,
         lastTouched: Long? = null,
-        lemma: String? = null
+        lemma: String? = null,
+        userEdited: Boolean = false
     ) {
         val values = ContentValues().apply {
             put("wkey", word.lowercase())
@@ -1754,6 +1883,9 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
             }
             if (table == TABLE_WORDS || table == TABLE_LEARNED) {
                 put("lemma", lemma)
+            }
+            if (table == TABLE_LEARNED) {
+                put("user_edited", if (userEdited) 1 else 0)
             }
         }
         db.insertWithOnConflict(table, null, values, SQLiteDatabase.CONFLICT_REPLACE)

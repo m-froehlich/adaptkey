@@ -334,6 +334,9 @@
     <string name="learned_words_category_other">Cits</string>
     <string name="learned_words_frequency_label">Biežums: %1$d</string>
     <string name="learned_words_last_used_label">Pēdējoreiz izmantots: %1$s</string>
+
+    <!-- D-639: see values/strings.xml. -->
+    <string name="learned_words_stock_note">Šis vārds ir arī pamata vārdnīcā (tur: %1$s) - tas tiek saglabāts tikai tāpēc, ka tā kategorijas šeit atšķiras, tāpēc automātiskā tīrīšana to neaiztiek. Poga Aizmirst zemāk to noņem.</string>
     <string name="credentials_empty">Vēl nav saglabātu lietotājvārdu vai e-pasta adrešu.</string>
     <string name="credentials_removed">%1$s noņemts.</string>
     <string name="credentials_remove_confirm_title">Noņemt «%1$s»?</string>

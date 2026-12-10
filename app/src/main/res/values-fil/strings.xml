@@ -334,6 +334,9 @@
     <string name="learned_words_category_other">Iba pa</string>
     <string name="learned_words_frequency_label">Dalas: %1$d</string>
     <string name="learned_words_last_used_label">Huling ginamit: %1$s</string>
+
+    <!-- D-639: see values/strings.xml. -->
+    <string name="learned_words_stock_note">Ang salitang ito ay nasa basehang diksyonaryo rin (doon: %1$s) - pinapanatili lamang ito dahil magkaiba ang mga kategorya nito rito, kaya hindi ito binabago ng awtomatikong paglilinis. Ang pindutang Kalimutan sa ibaba ang nag-aalis nito.</string>
     <string name="credentials_empty">Wala pang naka-save na username o email.</string>
     <string name="credentials_removed">Naalis ang %1$s.</string>
     <string name="credentials_remove_confirm_title">Alisin ang «%1$s»?</string>

@@ -334,6 +334,9 @@
     <string name="learned_words_category_other">Iné</string>
     <string name="learned_words_frequency_label">Početnosť: %1$d</string>
     <string name="learned_words_last_used_label">Naposledy použité: %1$s</string>
+
+    <!-- D-639: see values/strings.xml. -->
+    <string name="learned_words_stock_note">Toto slovo je aj v základnom slovníku (tam: %1$s) - zostáva len preto, že jeho kategórie sa tu líšia, takže ho automatické čistenie necháva byť. Tlačidlo Zabudniť dole ho odstráni.</string>
     <string name="credentials_empty">Zatiaľ žiadne uložené používateľské mená ani e-maily.</string>
     <string name="credentials_removed">%1$s odstránené.</string>
     <string name="credentials_remove_confirm_title">Odstrániť «%1$s»?</string>

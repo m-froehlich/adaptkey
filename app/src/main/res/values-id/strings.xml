@@ -334,6 +334,9 @@
     <string name="learned_words_category_other">Lainnya</string>
     <string name="learned_words_frequency_label">Frekuensi: %1$d</string>
     <string name="learned_words_last_used_label">Terakhir digunakan: %1$s</string>
+
+    <!-- D-639: see values/strings.xml. -->
+    <string name="learned_words_stock_note">Kata ini juga ada di kamus bawaan (di sana: %1$s) - hanya dipertahankan karena kategorinya berbeda di sini, sehingga pembersihan otomatis membiarkannya. Tombol Lupakan di bawah menghapusnya.</string>
     <string name="credentials_empty">Belum ada nama pengguna atau email tersimpan.</string>
     <string name="credentials_removed">%1$s dihapus.</string>
     <string name="credentials_remove_confirm_title">Hapus «%1$s»?</string>

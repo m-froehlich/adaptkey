@@ -334,6 +334,9 @@
     <string name="learned_words_category_other">Altele</string>
     <string name="learned_words_frequency_label">Frecvență: %1$d</string>
     <string name="learned_words_last_used_label">Ultima utilizare: %1$s</string>
+
+    <!-- D-639: see values/strings.xml. -->
+    <string name="learned_words_stock_note">Acest cuvânt se află și în dicționarul de bază (acolo: %1$s) - este păstrat doar pentru că categoriile lui diferă aici, deci curățarea automată îl lasă neatins. Butonul Uită de mai jos îl elimină.</string>
     <string name="credentials_empty">Încă niciun nume de utilizator sau e-mail salvat.</string>
     <string name="credentials_removed">%1$s eliminat.</string>
     <string name="credentials_remove_confirm_title">Elimini «%1$s»?</string>

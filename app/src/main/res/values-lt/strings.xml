@@ -334,6 +334,9 @@
     <string name="learned_words_category_other">Kita</string>
     <string name="learned_words_frequency_label">Dažnis: %1$d</string>
     <string name="learned_words_last_used_label">Paskutinį kartą naudota: %1$s</string>
+
+    <!-- D-639: see values/strings.xml. -->
+    <string name="learned_words_stock_note">Šis žodis yra ir pagrindiniame žodyne (ten: %1$s) - išlaikomas tik todėl, kad jo kategorijos čia skiriasi, todėl automatinė valymo procedūra jo neliečia. Mygtukas Pamiršti žemiau jį pašalina.</string>
     <string name="credentials_empty">Dar nėra išsaugotų naudotojų vardų ar el. pašto adresų.</string>
     <string name="credentials_removed">%1$s pašalinta.</string>
     <string name="credentials_remove_confirm_title">Pašalinti «%1$s»?</string>

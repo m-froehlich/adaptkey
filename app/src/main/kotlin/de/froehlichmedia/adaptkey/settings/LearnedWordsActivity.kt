@@ -62,6 +62,13 @@ import java.util.Locale
  * "Hundes" once "Hund" is also known) no longer clutters the list on its own. An entry whose category is
  * still undetermined ("unbekannt") is marked with a trailing asterisk. The same tap-to-edit dialog now also
  * offers a category multi-select and a "Grundform" dropdown, so a power user can review or correct either.
+ *
+ * D-639: an entry whose word is ALSO in this language's stock dictionary under exactly this spelling, with
+ * categories differing from the stock entry's, is marked with a trailing exclamation mark and explained by
+ * a note in its edit dialog (including the stock entry's own categories) - that is the class the stock
+ * purge deliberately leaves alone because the user corrected it here, so the marker makes the survivor
+ * visible and the dialog's Forget button removes it on request. Every Save in this editor also stamps the
+ * row's `user_edited` provenance flag, which is what the purge's exemption keys on.
  */
 class LearnedWordsActivity : SettingsScreenActivity() {
     
@@ -226,6 +233,26 @@ class LearnedWordsActivity : SettingsScreenActivity() {
             text = getString(R.string.learned_words_edit_hint)
             setPadding(0, dp(4), 0, 0)
         }
+        // D-639: for the stock-override class (exact stock surface, differing categories - the same
+        // condition the list's exclamation mark uses), the dialog explains why this entry exists at all
+        // and why the automatic stock purge leaves it alone, including the stock entry's own categories
+        // for comparison - "damit man weiß, was los ist". The dialog's Forget button (below) removes it
+        // on request; for a stock-covered word that forget is clean (no pending mark, D-488) and typing
+        // the stock spelling never re-learns it (the service's D-186/D-327 skip branch).
+        val stockNote = if (isStockCoveredWithDifferingCategories(entry)) {
+            val stockPos = store.bundledPartsOfSpeechOf(entry.word).orEmpty()
+            val stockCategories = if (stockPos.isEmpty()) {
+                getString(R.string.learned_words_lemma_unknown)
+            } else {
+                stockPos.joinToString { getString(categoryLabelRes(it)) }
+            }
+            TextView(this).apply {
+                text = getString(R.string.learned_words_stock_note, stockCategories)
+                setPadding(0, dp(4), 0, 0)
+            }
+        } else {
+            null
+        }
         val categoryLabel = TextView(this).apply {
             text = getString(R.string.learned_words_category_label)
             setPadding(0, dp(12), 0, 0)
@@ -261,6 +288,7 @@ class LearnedWordsActivity : SettingsScreenActivity() {
             addView(fieldRow)
             addView(infoLine)
             addView(hint)
+            stockNote?.let { addView(it) }
             addView(categoryLabel)
             categoryRows.forEach { addView(it) }
             addView(lemmaLabel)
@@ -278,6 +306,11 @@ class LearnedWordsActivity : SettingsScreenActivity() {
                 store.setLearnedCategories(entry.word, selectedCategories)
                 val lemmaSelection = lemmaSpinner.selectedItemPosition
                 store.setLearnedLemma(entry.word, if (lemmaSelection <= 0) null else lemmaChoices[lemmaSelection])
+                // D-639: an explicit Save is exactly the "user deliberately corrected this entry" moment
+                // the stock purge's exemption keys on - stamp it after the writes above (recase runs a
+                // full-row REPLACE that would carry an old flag anyway, but a first-time Save needs this
+                // to set it at all).
+                store.markLearnedUserEdited(entry.word)
                 refresh()
             }
             .setNegativeButton(android.R.string.cancel, null)
@@ -401,9 +434,43 @@ class LearnedWordsActivity : SettingsScreenActivity() {
             }
         }
         adapter.clear()
-        adapter.addAll(words.map { entry -> if (entry.partsOfSpeech.isEmpty()) "${entry.word} *" else entry.word })
+        adapter.addAll(words.map { entry -> entry.word + displaySuffix(entry) })
         adapter.notifyDataSetChanged()
         emptyView.visibility = if (words.isEmpty()) TextView.VISIBLE else TextView.GONE
+    }
+    
+    /**
+     * D-639: the trailing glyphs after a word in the list. The D-404 asterisk marks an entry whose
+     * categories are still undetermined ("unbekannt"); the exclamation mark marks the stock-override
+     * class - the word is ALSO in this language's bundled dictionary under exactly this spelling, and
+     * only its categories differ from the stock entry's. That is the class the D-639 stock purge
+     * deliberately leaves alone (the user corrected it in this editor), so the marker makes the
+     * survivor visible and the edit dialog's note explains it; the dialog's own Forget button removes
+     * it on request. Fixed order `*` then `!` - both can apply to one entry.
+     */
+    private fun displaySuffix(entry: LearnedWordEntry): String {
+        var suffix = ""
+        if (entry.partsOfSpeech.isEmpty()) {
+            suffix += " *"
+        }
+        if (isStockCoveredWithDifferingCategories(entry)) {
+            suffix += " !"
+        }
+        return suffix
+    }
+    
+    /**
+     * D-639: whether [entry]'s word is also a bundled entry under EXACTLY this spelling (the bundled
+     * entry's own stored surface equals the learned row's - a differently-cased override of a bundled
+     * word is a different surface and never matches) and its categories differ from that stock entry's.
+     * Both reads ride the store's shared point-lookup cache.
+     */
+    private fun isStockCoveredWithDifferingCategories(entry: LearnedWordEntry): Boolean {
+        if (store.bundledCasingOf(entry.word) != entry.word) {
+            return false
+        }
+        val stockPos = store.bundledPartsOfSpeechOf(entry.word) ?: return false
+        return stockPos != entry.partsOfSpeech
     }
     
     override fun onDestroy() {

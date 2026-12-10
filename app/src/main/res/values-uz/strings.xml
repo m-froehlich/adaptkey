@@ -334,6 +334,9 @@
     <string name="learned_words_category_other">Boshqa</string>
     <string name="learned_words_frequency_label">Chastota: %1$d</string>
     <string name="learned_words_last_used_label">Oxirgi ishlatilgan: %1$s</string>
+
+    <!-- D-639: see values/strings.xml. -->
+    <string name="learned_words_stock_note">Bu soʻz lugʻatda ham bor (u yerda: %1$s) - faqat shu yerda turkumlari farq qilgani uchun saqlanadi, shuning uchun avtomatik tozalash unga tegmaydi. Pastdagi Unutish tugmasi uni oʻchiradi.</string>
     <string name="credentials_empty">Hali saqlangan foydalanuvchi nomlari yoki e-pochtalar yo‘q.</string>
     <string name="credentials_removed">%1$s olib tashlandi.</string>
     <string name="credentials_remove_confirm_title">«%1$s» olib tashlansinmi?</string>

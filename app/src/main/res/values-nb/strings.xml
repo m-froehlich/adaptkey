@@ -334,6 +334,9 @@
     <string name="learned_words_category_other">Annet</string>
     <string name="learned_words_frequency_label">Frekvens: %1$d</string>
     <string name="learned_words_last_used_label">Sist brukt: %1$s</string>
+
+    <!-- D-639: see values/strings.xml. -->
+    <string name="learned_words_stock_note">Dette ordet finnes også i ordboken (der: %1$s) - det beholdes bare fordi kategoriene avviker her, så den automatiske ryddingen lar det være. Knappen Glem nedenfor fjerner det.</string>
     <string name="credentials_empty">Ingen lagrede brukernavn eller e-postadresser ennå.</string>
     <string name="credentials_removed">%1$s fjernet.</string>
     <string name="credentials_remove_confirm_title">Fjerne «%1$s»?</string>

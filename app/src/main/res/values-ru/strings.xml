@@ -334,6 +334,9 @@
     <string name="learned_words_category_other">Другое</string>
     <string name="learned_words_frequency_label">Частота: %1$d</string>
     <string name="learned_words_last_used_label">Последнее использование: %1$s</string>
+
+    <!-- D-639: see values/strings.xml. -->
+    <string name="learned_words_stock_note">Это слово есть и в базовом словаре (там: %1$s) - оно сохраняется только потому, что его категории здесь отличаются, поэтому автоматическая очистка его не трогает. Кнопка Забыть ниже удаляет его.</string>
     <string name="credentials_empty">Пока нет сохранённых имён пользователей или адресов почты.</string>
     <string name="credentials_removed">%1$s удалено.</string>
     <string name="credentials_remove_confirm_title">Удалить «%1$s»?</string>

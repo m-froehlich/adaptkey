@@ -141,10 +141,13 @@ object DictionaryLoader {
      *         tables only, never the learned overlay) whenever [InstalledLanguagesStore.installedVersion]
      *         moves past the version the store last seeded from - the same resetBundledWords + reseed
      *         pattern the bundled path already used, replacing the old deleteDatabase wipe that destroyed
-     *         every learned word on every pack update.
+     *         every learned word on every pack update. D-639: either reseed is immediately followed by
+     *         [LearnedStockPurge.sweep], cleaning out learned rows the fresh bundle now covers exactly
+     *         (the original deleteDatabase's goal, without its collateral damage).
      */
     fun loadStores(context: Context): Map<Language, SqliteDictionaryStore> {
         return activeLanguages(context).associateWith { language ->
+            var reseeded = false
             val store = SqliteDictionaryStore(context, databaseName(language))
             if (store.isEmpty()) {
                 seed(context, language, store)
@@ -156,6 +159,7 @@ object DictionaryLoader {
                 store.resetBundledWords()
                 seed(context, language, store)
                 store.setBundledContentVersion(BUNDLED_DICTIONARY_VERSION)
+                reseeded = true
             } else if (language !in BUNDLED_LANGUAGES && store.installedPackVersion() < InstalledLanguagesStore.installedVersion(context, language)) {
                 // D-334: a newer pack was imported (LanguagePackInstaller wrote fresh TSVs and
                 // InstalledLanguagesStore recorded the new version). Reseed only the seeded tables - the
@@ -164,6 +168,16 @@ object DictionaryLoader {
                 store.resetBundledWords()
                 seed(context, language, store)
                 store.setInstalledPackVersion(InstalledLanguagesStore.installedVersion(context, language))
+                reseeded = true
+            }
+            // D-639: right after either reseed the fresh bundle may now cover learned rows it did not
+            // cover before ("gelernt, dann liefert das Stock-Update das Wort") - those are cleaned out
+            // immediately, their pending counts reset, with one X-01 line per sweep. Only the reseed
+            // occasions run it: the service's own bundled-casing branch never re-creates the
+            // exact-surface class by typing (D-186/D-327), so between reseeds the set only shrinks.
+            // A fresh first seed has no learned rows yet - nothing to purge.
+            if (reseeded) {
+                LearnedStockPurge.sweep(context, store)
             }
             if (store.learnedCleanupVersion() < LEARNED_CLEANUP_VERSION) {
                 store.purgeBundledDuplicatesFromLearned()

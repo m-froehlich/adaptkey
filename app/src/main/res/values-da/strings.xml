@@ -334,6 +334,9 @@
     <string name="learned_words_category_other">Andet</string>
     <string name="learned_words_frequency_label">Frekvens: %1$d</string>
     <string name="learned_words_last_used_label">Senest brugt: %1$s</string>
+
+    <!-- D-639: see values/strings.xml. -->
+    <string name="learned_words_stock_note">Dette ord findes også i ordbogen (der: %1$s) - det beholdes kun, fordi dets kategorier afviger her, så den automatiske oprydning lader det være. Knappen Glem nedenfor fjerner det.</string>
     <string name="credentials_empty">Ingen gemte brugernavne eller e-mailadresser endnu.</string>
     <string name="credentials_removed">%1$s fjernet.</string>
     <string name="credentials_remove_confirm_title">Fjerne «%1$s»?</string>

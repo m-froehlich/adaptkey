@@ -334,6 +334,9 @@
     <string name="learned_words_category_other">Інше</string>
     <string name="learned_words_frequency_label">Частота: %1$d</string>
     <string name="learned_words_last_used_label">Останнє використання: %1$s</string>
+
+    <!-- D-639: see values/strings.xml. -->
+    <string name="learned_words_stock_note">Це слово є і в базовому словнику (там: %1$s) - воно зберігається лише тому, що його категорії тут відрізняються, тому автоматичне очищення його не чіпає. Кнопка Забути нижче видаляє його.</string>
     <string name="credentials_empty">Поки немає збережених імен користувачів чи адрес пошти.</string>
     <string name="credentials_removed">%1$s видалено.</string>
     <string name="credentials_remove_confirm_title">Видалити «%1$s»?</string>
