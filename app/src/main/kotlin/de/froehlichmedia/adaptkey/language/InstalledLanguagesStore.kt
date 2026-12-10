@@ -5,6 +5,7 @@ package de.froehlichmedia.adaptkey.language
 
 import android.content.Context
 import android.content.SharedPreferences
+import de.froehlichmedia.adaptkey.settings.LanguageResourceCaches
 
 /**
  * D-280: which languages beyond the always-bundled [Language.ENGLISH] (see
@@ -66,6 +67,7 @@ object InstalledLanguagesStore {
     fun add(context: Context, language: Language, version: Int = DEFAULT_VERSION) {
         save(context, load(context) + language)
         prefs(context).edit().putInt(KEY_VERSION_PREFIX + language.name, version).apply()
+        LanguageResourceCaches.invalidateAll()
     }
     
     /**
@@ -121,6 +123,7 @@ object InstalledLanguagesStore {
             .remove(KEY_VERSION_PREFIX + language.name)
             .remove(KEY_SUPPRESSED_CATALOG_PREFIX + language.name)
             .apply()
+        LanguageResourceCaches.invalidateAll()
     }
     
     private fun save(context: Context, languages: Set<Language>) {

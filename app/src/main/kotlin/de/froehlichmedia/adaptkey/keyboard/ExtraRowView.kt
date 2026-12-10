@@ -472,6 +472,11 @@ class ExtraRowView @JvmOverloads constructor(
      * the row was showing).
      */
     fun closeImmediately() {
+        // Already fully closed: nothing to reset (avoids a requestLayout on every keyboard show).
+        if (!isOpen && heightAnimator == null && visibility == View.GONE && (layoutParams?.height ?: 0) == 0) {
+            swipeDownIntercepting = false
+            return
+        }
         heightAnimator?.cancel()
         heightAnimator = null
         isOpen = false
@@ -480,6 +485,20 @@ class ExtraRowView @JvmOverloads constructor(
         layoutParams = layoutParams?.apply { height = 0 }
         requestLayout()
     }
+    
+    /**
+     * How much taller (positive) or shorter (negative) the row's reserved height will be once a running
+     * open/close animation ends - 0 when idle. Lets the service report the final keyboard top to the host
+     * app once instead of on every animation frame.
+     */
+    val pendingHeightDeltaPx: Int
+        get() {
+            if (heightAnimator == null) {
+                return 0
+            }
+            val target = if (isOpen) dp(ROW_HEIGHT_DP) else 0
+            return target - (layoutParams?.height ?: 0)
+        }
     
     /**
      * D-132: animates [layoutParams]' `height` itself from [from] to [to] px, so the row's reserved space

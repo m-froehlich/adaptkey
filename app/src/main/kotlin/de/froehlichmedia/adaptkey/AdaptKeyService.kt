@@ -486,7 +486,8 @@ class AdaptKeyService : InputMethodService() {
     private lateinit var emojiDataset: EmojiDataset
     private var recentEmojis: List<String> = emptyList()
     // D-317: L-03's emoji search (CLDR-derived, DE+EN merged). Loaded once, alongside emojiDataset.
-    private lateinit var emojiKeywordIndex: EmojiKeywordIndex
+    // Loaded lazily (prewarmed off the main thread in onCreate) - only emoji search needs it.
+    private val emojiKeywordIndex: EmojiKeywordIndex by lazy { EmojiKeywordLoader.load(this) }
     // D-317: whether the keyboard is currently capturing keystrokes into emojiSearchQuery instead of the
     // real InputConnection - see enterEmojiSearch()/exitEmojiSearch() for the listener-swap mechanism.
     private var emojiSearchActive = false
@@ -497,11 +498,27 @@ class AdaptKeyService : InputMethodService() {
     // D-36-followup: keeps clipboardPeekAvailable current the moment the clipboard content actually changes,
     // without polling it - registered once for the service's lifetime in onCreate()/unregistered in
     // onDestroy(), mirroring prefsListener's own registration discipline below.
-    private val clipboardPrimaryClipListener = ClipboardManager.OnPrimaryClipChangedListener { updateClipboardPeekAvailability() }
+    private val clipboardPrimaryClipListener = ClipboardManager.OnPrimaryClipChangedListener { refreshClipboardSnapshotAsync() }
     
-    private val prefsListener = SharedPreferences.OnSharedPreferenceChangeListener { _, _ ->
-        settings = SettingsStore.load(this)
-        applySettings()
+    // Only real settings keys reload the configuration (not feature-tip/onboarding/sweep bookkeeping),
+    // and a burst of writes (backup import, migrations) is coalesced into one reload on the next loop.
+    private val prefsListener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
+        if (SettingsStore.affectsSettings(key) && !settingsReloadPending) {
+            settingsReloadPending = true
+            handler.post(settingsReloadRunnable)
+        }
+    }
+    private var settingsReloadPending = false
+    private val settingsReloadRunnable = Runnable {
+        settingsReloadPending = false
+        val start = SystemClock.uptimeMillis()
+        val reloaded = SettingsStore.load(this)
+        val changed = reloaded != settings
+        settings = reloaded
+        if (changed) {
+            applySettings()
+        }
+        diag("AdaptKey", "settingsReload: changed=$changed tookMs=${SystemClock.uptimeMillis() - start}")
     }
     
     /**
@@ -511,8 +528,12 @@ class AdaptKeyService : InputMethodService() {
      * see [reloadOffsetModel]'s own updated KDoc for why those alone were not reliably enough.
      */
     private val offsetModelPrefsListener = SharedPreferences.OnSharedPreferenceChangeListener { _, _ ->
-        reloadOffsetModel()
+        // Our own persistOffsetModel() write already matches the live model - no need to re-parse it.
+        if (!persistingOffsetModel) {
+            reloadOffsetModel()
+        }
     }
+    private var persistingOffsetModel = false
     
     /**
      * D-280: mirrors [offsetModelPrefsListener] - a language pack installed or removed from
@@ -837,8 +858,9 @@ class AdaptKeyService : InputMethodService() {
         currentInputConnection?.let { updatePendingSpaceIndicator(it) }
         // D-36-followup: also the natural re-check point for the peek button's own 5-minute staleness - the
         // caret settling on a new position happens often enough during real typing that a dedicated timer
-        // would add for no real benefit; see updateClipboardPeekAvailability()'s own KDoc.
-        updateClipboardPeekAvailability()
+        // would add for no real benefit; see updateClipboardPeekAvailability()'s own KDoc. Served from the
+        // cached clipboard snapshot here (no clipboard IPC on every caret settle).
+        updateClipboardPeekAvailability(useCache = true)
         showSuggestions()
     }
     
@@ -1038,9 +1060,7 @@ class AdaptKeyService : InputMethodService() {
         if (root != null && root.isAttachedToWindow) {
             val insets = ViewCompat.getRootWindowInsets(root)
             if (insets != null) {
-                val statusBars = insets.getInsets(WindowInsetsCompat.Type.statusBars())
-                val cutout = insets.getInsets(WindowInsetsCompat.Type.displayCutout())
-                val expectedTop = maxOf(statusBars.top, cutout.top)
+                val expectedTop = topInsetPaddingFor(insets)
                 // D-274: mirrors applyWindowInsetsPadding()'s own bottomInset computation exactly, including
                 // its D-260 space-touch-extension subtraction - see lastAppliedSpaceExtensionPx's own comment
                 // above for why comparing against the raw, un-subtracted inset here was wrong. D-486: the
@@ -1090,7 +1110,7 @@ class AdaptKeyService : InputMethodService() {
         installStores(DictionaryLoader.activeLanguages(this).associateWith { InMemoryDictionaryStore() })
         loadDictionariesAsync()
         emojiDataset = EmojiDatasetLoader.load(this)
-        emojiKeywordIndex = EmojiKeywordLoader.load(this)
+        Thread { emojiKeywordIndex }.start()
         recentEmojis = RecentEmojiStore.load(this)
         loadTier3ProviderAsync()
         SettingsStore.prefs(this).registerOnSharedPreferenceChangeListener(prefsListener)
@@ -1307,15 +1327,17 @@ class AdaptKeyService : InputMethodService() {
      * The letter hints below always follow the active language regardless - that half was never pinned.
      */
     private fun applyActiveLanguageToView() {
-        keyboardView?.layoutKind = LayoutRegistry.kindFor(
-            Locale.getDefault(),
-            activeLanguage,
-            explicit = activeLanguageExplicit && settings.layoutFollowsExplicitLanguageSwitch
-        )
-        // D-515-followup: the apostrophe key's ENGLISH_ONLY mode follows the typing language too - the
-        // layout pin above can keep QWERTZ while English is being typed, and the key must still show.
-        keyboardView?.apostropheTypingEnglish = activeLanguage == Language.ENGLISH
-        keyboardView?.letterHints = SettingsStore.loadLetterHints(this, activeLanguage)
+        keyboardView?.batchUpdate {
+            layoutKind = LayoutRegistry.kindFor(
+                Locale.getDefault(),
+                activeLanguage,
+                explicit = activeLanguageExplicit && settings.layoutFollowsExplicitLanguageSwitch
+            )
+            // D-515-followup: the apostrophe key's ENGLISH_ONLY mode follows the typing language too - the
+            // layout pin above can keep QWERTZ while English is being typed, and the key must still show.
+            apostropheTypingEnglish = activeLanguage == Language.ENGLISH
+            letterHints = SettingsStore.loadLetterHints(this@AdaptKeyService, activeLanguage)
+        }
         // D-434: also refresh settings' own abbreviations (§6 sentence-boundary detection) here -
         // toggleLanguage() never calls applySettings()/reloads settings wholesale on a plain G-01 swipe
         // (only the view needs an immediate visual update), so without this the previous language's
@@ -1372,6 +1394,8 @@ class AdaptKeyService : InputMethodService() {
      */
     private fun loadDictionariesAsync() {
         Thread {
+            // Warm the per-language hint/abbreviation/diacritic caches off the main thread.
+            SettingsStore.prewarmLanguageResources(this, DictionaryLoader.activeLanguages(this))
             synchronized(dictionaryLoadLock) {
                 val loaded = DictionaryLoader.loadStores(this)
                 maybeRunDailyExpirySweeps(loaded)
@@ -1574,7 +1598,14 @@ class AdaptKeyService : InputMethodService() {
         applySettings()
         // D-03: show the input language on the space bar from the first frame.
         updateSpaceLabel()
-        return root
+        // A transparent full-height wrapper (see applyStableWindowLayout); it clips like the old
+        // wrap-content window did, so nothing draws above the keyboard's own top edge.
+        val wrapper = FrameLayout(this)
+        wrapper.addView(root, FrameLayout.LayoutParams(
+            FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.WRAP_CONTENT, Gravity.BOTTOM
+        ))
+        inputWrapper = wrapper
+        return wrapper
     }
     
     /**
@@ -1595,8 +1626,102 @@ class AdaptKeyService : InputMethodService() {
         onboardingView?.visibility = if (show) View.VISIBLE else View.GONE
         inputRoot?.let { root ->
             root.minimumHeight = if (show) resources.displayMetrics.heightPixels else 0
+            // The top padding depends on whether onboarding is shown (topInsetPaddingFor).
+            if (stableWindowActive && root.isAttachedToWindow) {
+                ViewCompat.getRootWindowInsets(root)?.let { insets -> applyWindowInsetsPadding(root, insets) }
+            }
             root.requestLayout()
         }
+    }
+    
+    /**
+     * Whether the IME window is kept at full height ([applyStableWindowLayout]): true outside the
+     * fullscreen (extract) mode once the input view exists.
+     */
+    private var stableWindowActive = false
+    private var inputWrapper: FrameLayout? = null
+    private val insetsLocation = IntArray(2)
+    private var lastReportedContentTop = -1
+    
+    override fun setInputView(view: View?) {
+        super.setInputView(view)
+        applyStableWindowLayout()
+    }
+    
+    override fun updateFullscreenMode() {
+        super.updateFullscreenMode()
+        applyStableWindowLayout()
+    }
+    
+    /**
+     * Keeps the IME window at a constant full height with the keyboard bottom-aligned in a transparent
+     * wrapper, so page/tab/extra-row height changes only re-lay out our own views instead of resizing the
+     * window on every change (and every animation frame). [onComputeInsets] reports the visible keyboard
+     * top to the host and limits touches to it. The fullscreen extract mode keeps the platform layout.
+     */
+    private fun applyStableWindowLayout() {
+        val win = window?.window ?: return
+        val wrapper = inputWrapper ?: return
+        val stable = STABLE_WINDOW_HEIGHT && !isFullscreenMode
+        val height = if (stable) ViewGroup.LayoutParams.MATCH_PARENT else ViewGroup.LayoutParams.WRAP_CONTENT
+        if (stable && win.attributes.height != ViewGroup.LayoutParams.MATCH_PARENT) {
+            win.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
+        }
+        win.findViewById<View>(android.R.id.inputArea)?.let { area ->
+            area.layoutParams?.let { lp ->
+                if (lp.height != height) {
+                    lp.height = height
+                    area.layoutParams = lp
+                }
+            }
+        }
+        wrapper.layoutParams?.let { lp ->
+            if (lp.height != height) {
+                lp.height = height
+                wrapper.layoutParams = lp
+            }
+        }
+        if (stableWindowActive != stable) {
+            stableWindowActive = stable
+            inputRoot?.let { root ->
+                if (root.isAttachedToWindow) {
+                    ViewCompat.getRootWindowInsets(root)?.let { insets -> applyWindowInsetsPadding(root, insets) }
+                }
+            }
+        }
+    }
+    
+    override fun onComputeInsets(outInsets: InputMethodService.Insets) {
+        super.onComputeInsets(outInsets)
+        if (!stableWindowActive) {
+            return
+        }
+        val decor = window?.window?.decorView ?: return
+        val root = inputRoot
+        if (root == null || !root.isShown || root.height == 0) {
+            // Nothing laid out yet: super would report the full-height window's top (0) and swallow every
+            // touch on the app, so report no keyboard area at all.
+            outInsets.contentTopInsets = decor.height
+            outInsets.visibleTopInsets = decor.height
+            outInsets.touchableInsets = InputMethodService.Insets.TOUCHABLE_INSETS_REGION
+            outInsets.touchableRegion.setEmpty()
+            return
+        }
+        root.getLocationInWindow(insetsLocation)
+        val actualTop = insetsLocation[1]
+        // While the extra row animates, report where the keyboard top ends up, so the host app re-lays
+        // out once per open/close instead of on every frame.
+        val finalTop = (actualTop - (extraRow?.pendingHeightDeltaPx ?: 0)).coerceIn(0, decor.height)
+        outInsets.contentTopInsets = finalTop
+        outInsets.visibleTopInsets = finalTop
+        if (finalTop != lastReportedContentTop) {
+            // One line per host-visible keyboard-top change (the host app re-lays out on each).
+            diag("AdaptKey", "insets: contentTop $lastReportedContentTop -> $finalTop (window ${decor.height})")
+            lastReportedContentTop = finalTop
+        }
+        outInsets.touchableInsets = InputMethodService.Insets.TOUCHABLE_INSETS_REGION
+        // The union of the current and final keyboard area: constant while the row opens.
+        outInsets.touchableRegion.set(0, minOf(actualTop, finalTop).coerceAtLeast(0), decor.width, decor.height)
     }
     
     /**
@@ -1622,15 +1747,13 @@ class AdaptKeyService : InputMethodService() {
      * the real nav bar for no reason.
      */
     private fun applyWindowInsetsPadding(view: View, insets: WindowInsetsCompat) {
-        val statusBars = insets.getInsets(WindowInsetsCompat.Type.statusBars())
-        val cutout = insets.getInsets(WindowInsetsCompat.Type.displayCutout())
         val inset = resolveBottomInset(insets)
         val appliedExtensionPx = keyboardView?.setSpaceTouchExtension(inset.reclaimableGestureZonePx) ?: 0
         // D-274: recorded so windowInsetsRecheckRunnable's own "expected" computation can mirror this exact
         // subtraction instead of permanently disagreeing with it - see that field's own comment.
         lastAppliedSpaceExtensionPx = appliedExtensionPx
         val bottomInset = (inset.totalPx - appliedExtensionPx).coerceAtLeast(0)
-        view.setPadding(0, maxOf(statusBars.top, cutout.top), 0, bottomInset)
+        view.setPadding(0, topInsetPaddingFor(insets), 0, bottomInset)
         logBottomInsets(insets, inset, appliedExtensionPx, bottomInset)
     }
     
@@ -1640,6 +1763,20 @@ class AdaptKeyService : InputMethodService() {
      * computation of [applyWindowInsetsPadding] and [windowInsetsRecheckRunnable], so the two cannot drift
      * apart.
      */
+    /**
+     * The status-bar/cutout padding at the top of [inputRoot]. With the stable full-height window the
+     * window always overlaps the status bar, so the padding only applies while onboarding stretches the
+     * input view to the top - the only case in which the old wrap-content window reached it.
+     */
+    private fun topInsetPaddingFor(insets: WindowInsetsCompat): Int {
+        if (stableWindowActive && onboardingView?.visibility != View.VISIBLE) {
+            return 0
+        }
+        val statusBars = insets.getInsets(WindowInsetsCompat.Type.statusBars())
+        val cutout = insets.getInsets(WindowInsetsCompat.Type.displayCutout())
+        return maxOf(statusBars.top, cutout.top)
+    }
+    
     private fun resolveBottomInset(insets: WindowInsetsCompat): BottomInsetPolicy.Result {
         val bars = insets.getInsets(WindowInsetsCompat.Type.navigationBars())
         val gestures = insets.getInsets(WindowInsetsCompat.Type.systemGestures())
@@ -1692,6 +1829,18 @@ class AdaptKeyService : InputMethodService() {
      * mid-session is cheap and does not disturb an in-progress token.
      */
     private fun applySettings() {
+        val start = SystemClock.uptimeMillis()
+        // One row rebuild for all view setters below (and applyActiveLanguageToView at the end).
+        val view = keyboardView
+        if (view == null) {
+            applySettingsNow()
+        } else {
+            view.batchUpdate { applySettingsNow() }
+        }
+        diag("AdaptKey", "applySettings: tookMs=${SystemClock.uptimeMillis() - start}")
+    }
+    
+    private fun applySettingsNow() {
         val s = settings
         // D-353: also rebuilds when only autocorrectAggressiveness changed - a separate AdaptSettings field
         // from suggestionConfig, so the original suggestionConfig-only guard would silently never apply a
@@ -2817,14 +2966,13 @@ class AdaptKeyService : InputMethodService() {
         handler.postDelayed(windowInsetsRecheckRunnable, WINDOW_INSETS_RECHECK_DELAY_MS)
         // Pick up any changes made in the settings screen since the keyboard was last shown.
         settings = SettingsStore.load(this)
+        // applySettings() already ends with applyActiveLanguageToView().
         applySettings()
         // Refresh caches made stale by the settings editors (e.g. the blacklist) before typing starts.
         if (::stores.isInitialized) {
             val warm = stores.values.toList()
             expensiveSuggestionExecutor.execute { warm.forEach { runCatching { it.warmCaches() } } }
         }
-        // Reflect the active alphabet (G-01) on the freshly (re)created keyboard view.
-        applyActiveLanguageToView()
         // D-143: same defensive re-push, in case the view was (re)created after onStartInput already
         // computed this field's urlMode.
         keyboardView?.urlMode = urlMode
@@ -3054,13 +3202,54 @@ class AdaptKeyService : InputMethodService() {
      * @return the chips to show, or null when there is nothing fresh/readable to offer
      */
     private fun buildClipboardChips(): List<SuggestionController.DisplayItem>? {
-        val clip = clipboardManager?.takeIf { it.hasPrimaryClip() }?.primaryClip ?: return null
+        val snapshot = resolveClipboardSnapshot()
+        clipboardSnapshotGeneration++
+        clipboardSnapshot = snapshot
+        return snapshot.freshChips(System.currentTimeMillis())
+    }
+    
+    /**
+     * The resolved clipboard chips and the clip's timestamp, so the freshness re-check at caret settles
+     * needs no clipboard IPC. Refreshed synchronously wherever chips are about to be shown, and in the
+     * background whenever the clip changes.
+     */
+    private class ClipboardSnapshot(val timestamp: Long, val chips: List<SuggestionController.DisplayItem>?) {
+        fun freshChips(now: Long): List<SuggestionController.DisplayItem>? =
+            chips?.takeIf { ClipboardPreview.isFresh(timestamp, now) }
+    }
+    
+    private var clipboardSnapshot: ClipboardSnapshot? = null
+    private var clipboardSnapshotGeneration = 0
+    private val clipboardExecutor = Executors.newSingleThreadExecutor()
+    
+    private fun refreshClipboardSnapshotAsync() {
+        val generation = ++clipboardSnapshotGeneration
+        clipboardExecutor.execute {
+            val snapshot = runCatching { resolveClipboardSnapshot() }.getOrNull() ?: return@execute
+            handler.post {
+                if (generation == clipboardSnapshotGeneration) {
+                    clipboardSnapshot = snapshot
+                    clipboardPeekAvailable = snapshot.freshChips(System.currentTimeMillis()) != null
+                }
+            }
+        }
+    }
+    
+    /** Reads the primary clip (clipboard IPC, possibly a file read) - callable from any thread. */
+    private fun resolveClipboardSnapshot(): ClipboardSnapshot {
+        val clip = clipboardManager?.takeIf { it.hasPrimaryClip() }?.primaryClip ?: return ClipboardSnapshot(0L, null)
         if (clip.itemCount == 0) {
-            return null
+            return ClipboardSnapshot(0L, null)
         }
-        if (!ClipboardPreview.isFresh(clip.description.timestamp, System.currentTimeMillis())) {
-            return null
+        val timestamp = clip.description.timestamp
+        // A stale clip never becomes fresh again - skip reading it.
+        if (!ClipboardPreview.isFresh(timestamp, System.currentTimeMillis())) {
+            return ClipboardSnapshot(timestamp, null)
         }
+        return ClipboardSnapshot(timestamp, clipboardChipsFor(clip))
+    }
+    
+    private fun clipboardChipsFor(clip: ClipData): List<SuggestionController.DisplayItem>? {
         val text = resolveClipboardText(clip, clip.getItemAt(0)) ?: return null
         val sensitive = isSensitiveClip(clip)
         val label = ClipboardPreview.label(text, sensitive) ?: return null
@@ -3140,8 +3329,13 @@ class AdaptKeyService : InputMethodService() {
      * stale). Deliberately not called from [setSuggestionBarItems] itself - see [clipboardPeekAvailable]'s
      * own KDoc for why that hot path must stay IPC-free.
      */
-    private fun updateClipboardPeekAvailability() {
-        clipboardPeekAvailable = buildClipboardChips() != null
+    private fun updateClipboardPeekAvailability(useCache: Boolean = false) {
+        val cached = clipboardSnapshot
+        clipboardPeekAvailable = if (useCache && cached != null) {
+            cached.freshChips(System.currentTimeMillis()) != null
+        } else {
+            buildClipboardChips() != null
+        }
     }
     
     /**
@@ -3680,7 +3874,13 @@ class AdaptKeyService : InputMethodService() {
             reloadOffsetModel()
             return
         }
-        OffsetStore.save(this, model)
+        // apply() notifies listeners synchronously on the main thread, so the flag covers our own write.
+        persistingOffsetModel = true
+        try {
+            OffsetStore.save(this, model)
+        } finally {
+            persistingOffsetModel = false
+        }
     }
     
     override fun onFinishInput() {
@@ -3716,6 +3916,8 @@ class AdaptKeyService : InputMethodService() {
     override fun onDestroy() {
         handler.removeCallbacks(resortRunnable)
         SettingsStore.prefs(this).unregisterOnSharedPreferenceChangeListener(prefsListener)
+        handler.removeCallbacks(settingsReloadRunnable)
+        settingsReloadPending = false
         OffsetStore.prefs(this).unregisterOnSharedPreferenceChangeListener(offsetModelPrefsListener)
         InstalledLanguagesStore.prefs(this).unregisterOnSharedPreferenceChangeListener(installedLanguagesPrefsListener)
         clipboardManager?.removePrimaryClipChangedListener(clipboardPrimaryClipListener)
@@ -3725,6 +3927,7 @@ class AdaptKeyService : InputMethodService() {
         composingPreviewExecutor.shutdownNow()
         contactNamesSource.release()
         contactsExecutor.shutdownNow()
+        clipboardExecutor.shutdownNow()
         onnxProvider?.close()
         onnxProvider = null
         super.onDestroy()
@@ -5115,6 +5318,13 @@ class AdaptKeyService : InputMethodService() {
      *        [InputSurface.SYMBOLS]
      */
     private fun setSurface(next: InputSurface, forward: Boolean = next == InputSurface.SYMBOLS, targetSymbolPage: Int = symbolPage) {
+        val start = SystemClock.uptimeMillis()
+        val previous = surface
+        setSurfaceNow(next, forward, targetSymbolPage)
+        diag("AdaptKey", "setSurface: $previous -> $next page=$symbolPage tookMs=${SystemClock.uptimeMillis() - start}")
+    }
+    
+    private fun setSurfaceNow(next: InputSurface, forward: Boolean, targetSymbolPage: Int) {
         surface = next
         val page = if (next == InputSurface.SYMBOLS) targetSymbolPage else 1
         if (next != InputSurface.EMOJI) {
@@ -5151,6 +5361,12 @@ class AdaptKeyService : InputMethodService() {
      * @param forward true for a right swipe (advances through the cycle), false for a left swipe (goes back)
      */
     private fun toggleLanguage(ic: InputConnection, forward: Boolean) {
+        val start = SystemClock.uptimeMillis()
+        toggleLanguageNow(ic, forward)
+        diag("AdaptKey", "toggleLanguage: now=$activeLanguage tookMs=${SystemClock.uptimeMillis() - start}")
+    }
+    
+    private fun toggleLanguageNow(ic: InputConnection, forward: Boolean) {
         val installed = InstalledLanguagesStore.load(this)
         // D-502: with no language pack beyond the always-bundled English the cycle cannot reach a different
         // language at all - swallow the swipe silently (this function returning normally still counts the
@@ -10577,6 +10793,9 @@ class AdaptKeyService : InputMethodService() {
         // Retuned 1000->500ms per direct request - the user's own first keystroke usually lands before a
         // full second elapses, which would make the correction moot by the time it ran.
         private const val WINDOW_INSETS_RECHECK_DELAY_MS = 500L
+        
+        /** Kill switch for the constant-height IME window ([applyStableWindowLayout]). */
+        private const val STABLE_WINDOW_HEIGHT = true
         
         // D-250: a single one-shot check (§104) did not catch the race reliably enough - retuned to this
         // many repeat checks, WINDOW_INSETS_RECHECK_DELAY_MS apart, on the assumption that the repeated

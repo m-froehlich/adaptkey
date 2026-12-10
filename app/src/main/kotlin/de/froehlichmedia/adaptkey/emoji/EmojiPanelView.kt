@@ -5,15 +5,21 @@ package de.froehlichmedia.adaptkey.emoji
 
 import android.content.Context
 import android.graphics.drawable.GradientDrawable
+import android.os.SystemClock
 import android.util.AttributeSet
+import android.util.Log
 import android.util.TypedValue
 import android.view.Gravity
+import android.view.MotionEvent
 import android.view.View
+import android.widget.FrameLayout
 import android.widget.GridLayout
 import android.widget.HorizontalScrollView
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
+import androidx.annotation.VisibleForTesting
+import de.froehlichmedia.adaptkey.diagnostics.DiagnosticLog
 import de.froehlichmedia.adaptkey.theme.Skin
 import de.froehlichmedia.adaptkey.theme.SkinResolver
 
@@ -56,8 +62,12 @@ class EmojiPanelView @JvmOverloads constructor(
     /** The bundled dataset (L-03); defaults to empty until [EmojiDatasetLoader] hands one in. */
     var dataset: EmojiDataset = EmojiDataset.EMPTY
         set(value) {
+            if (field == value) {
+                return
+            }
             field = value
-            rebuildTabs()
+            dropCategoryGrids()
+            selectTab(selectedCategory)
         }
     
     private var recentEmojis: List<String> = emptyList()
@@ -71,8 +81,39 @@ class EmojiPanelView @JvmOverloads constructor(
         orientation = HORIZONTAL
     }
     
-    private val gridContainer = GridLayout(context).apply {
-        columnCount = GRID_COLUMNS
+    // Each tab's grid is built once and kept; a tab switch only swaps which grid is visible.
+    private val gridHost = FrameLayout(context)
+    private val recentGrid = newGrid()
+    private var recentGridStale = true
+    private val categoryGrids = HashMap<EmojiCategory, GridLayout>()
+    private var shownGrid: GridLayout? = null
+    
+    // Detached cells kept for reuse when a grid shrinks (the recent tab), so refills create no new views.
+    private val spareCells = ArrayList<TextView>()
+    
+    // True from ACTION_DOWN until the gesture ends; see fillGrid.
+    private var touchActive = false
+    
+    override fun dispatchTouchEvent(ev: MotionEvent): Boolean {
+        if (ev.actionMasked == MotionEvent.ACTION_DOWN) {
+            touchActive = true
+        }
+        try {
+            return super.dispatchTouchEvent(ev)
+        } finally {
+            if (ev.actionMasked == MotionEvent.ACTION_UP || ev.actionMasked == MotionEvent.ACTION_CANCEL) {
+                touchActive = false
+            }
+        }
+    }
+    
+    override fun onDetachedFromWindow() {
+        super.onDetachedFromWindow()
+        touchActive = false
+    }
+    
+    private val cellClickListener = View.OnClickListener { cell ->
+        (cell.tag as? String)?.let { onEmojiSelectedListener?.onEmojiSelected(it) }
     }
     
     init {
@@ -88,9 +129,10 @@ class EmojiPanelView @JvmOverloads constructor(
         
         val gridScroll = ScrollView(context).apply {
             layoutParams = LayoutParams(LayoutParams.MATCH_PARENT, dp(GRID_HEIGHT_DP))
-            addView(gridContainer)
+            addView(gridHost)
         }
         addView(gridScroll)
+        gridHost.addView(recentGrid)
         
         rebuildTabs()
     }
@@ -114,9 +156,13 @@ class EmojiPanelView @JvmOverloads constructor(
      * @param recents the current recent-emoji list, most recent first
      */
     fun setRecentEmojis(recents: List<String>) {
+        if (recents == recentEmojis) {
+            return
+        }
         recentEmojis = recents
+        recentGridStale = true
         if (selectedCategory == null) {
-            showGrid(recentEmojis)
+            selectTab(null)
         }
     }
     
@@ -134,21 +180,94 @@ class EmojiPanelView @JvmOverloads constructor(
     }
     
     private fun selectTab(category: EmojiCategory?) {
-        selectedCategory = category
-        val emoji = if (category == null) recentEmojis else dataset.byCategory[category] ?: emptyList()
-        showGrid(emoji)
-    }
-    
-    private fun showGrid(emoji: List<String>) {
-        gridContainer.removeAllViews()
-        for (item in emoji) {
-            gridContainer.addView(emojiCell(item))
+        val start = SystemClock.uptimeMillis()
+        val built = category != null && category !in categoryGrids
+        selectTabNow(category)
+        // Gated like every per-interaction diagnostic (merge adaptation): a raw Log.d here would hit
+        // release builds' logcat on every tab tap; DiagnosticLog.active keeps it behind the recording
+        // toggle, mirroring AdaptKeyboardView's own per-event logging.
+        if (DiagnosticLog.active) {
+            Log.d(TAG, "selectTab: ${category ?: "RECENT"} built=$built tookMs=${SystemClock.uptimeMillis() - start}")
         }
     }
     
-    private fun emojiCell(emoji: String): View {
+    private fun selectTabNow(category: EmojiCategory?) {
+        selectedCategory = category
+        val grid = if (category == null) {
+            if (recentGridStale) {
+                fillGrid(recentGrid, recentEmojis)
+                recentGridStale = false
+            }
+            recentGrid
+        } else {
+            categoryGrids.getOrPut(category) {
+                newGrid().also { grid ->
+                    fillGrid(grid, dataset.byCategory[category] ?: emptyList())
+                    gridHost.addView(grid)
+                }
+            }
+        }
+        if (grid !== shownGrid) {
+            shownGrid?.visibility = View.GONE
+            grid.visibility = View.VISIBLE
+            shownGrid = grid
+        }
+    }
+    
+    private fun dropCategoryGrids() {
+        for (grid in categoryGrids.values) {
+            gridHost.removeView(grid)
+            if (grid === shownGrid) {
+                shownGrid = null
+            }
+        }
+        categoryGrids.clear()
+    }
+    
+    private fun newGrid(): GridLayout {
+        return GridLayout(context).apply {
+            columnCount = GRID_COLUMNS
+            visibility = View.GONE
+        }
+    }
+    
+    /** Shows [emoji] in [grid], reusing its existing cells and only touching cells whose emoji changed. */
+    private fun fillGrid(grid: GridLayout, emoji: List<String>) {
+        while (grid.childCount > emoji.size) {
+            val cell = grid.getChildAt(grid.childCount - 1) as TextView
+            grid.removeViewAt(grid.childCount - 1)
+            spareCells.add(cell)
+        }
+        for ((index, item) in emoji.withIndex()) {
+            if (index < grid.childCount) {
+                val cell = grid.getChildAt(index) as TextView
+                if (cell.tag == item) {
+                    continue
+                }
+                if (touchActive) {
+                    // A finger may be on this cell: swap in another cell instead of relabelling it, so the
+                    // removal cancels that touch (as the old full rebuild did) and no other emoji is sent.
+                    grid.removeViewAt(index)
+                    val fresh = spareCells.removeLastOrNull() ?: emojiCell()
+                    spareCells.add(cell)
+                    fresh.text = item
+                    fresh.tag = item
+                    grid.addView(fresh, index)
+                } else {
+                    cell.text = item
+                    cell.tag = item
+                }
+            } else {
+                val cell = spareCells.removeLastOrNull() ?: emojiCell()
+                cell.text = item
+                cell.tag = item
+                grid.addView(cell)
+            }
+        }
+    }
+    
+    private fun emojiCell(): TextView {
         return TextView(context).apply {
-            text = emoji
             gravity = Gravity.CENTER
             setTextSize(TypedValue.COMPLEX_UNIT_SP, EMOJI_TEXT_SIZE_SP)
             layoutParams = GridLayout.LayoutParams().apply {
@@ -156,9 +275,24 @@ class EmojiPanelView @JvmOverloads constructor(
                 height = dp(CELL_SIZE_DP)
             }
             isClickable = true
-            setOnClickListener { onEmojiSelectedListener?.onEmojiSelected(emoji) }
+            setOnClickListener(cellClickListener)
         }
     }
+    
+    /** The emoji currently laid out in the visible grid, in order - for tests. */
+    @VisibleForTesting
+    internal fun visibleGridEmoji(): List<String> {
+        val grid = shownGrid ?: return emptyList()
+        return (0 until grid.childCount).map { grid.getChildAt(it).tag as String }
+    }
+    
+    /** Selects [category]'s tab (null = recent), as a tab tap would - for tests. */
+    @VisibleForTesting
+    internal fun selectTabForTest(category: EmojiCategory?) = selectTab(category)
+    
+    /** The number of grid cells currently attached across all tabs - for tests. */
+    @VisibleForTesting
+    internal fun attachedCellCount(): Int = recentGrid.childCount + categoryGrids.values.sumOf { it.childCount }
     
     /**
      * @param framed D-318: draws a rounded, bordered button frame around the glyph (back/search) instead of
@@ -200,6 +334,7 @@ class EmojiPanelView @JvmOverloads constructor(
     
     companion object {
         
+        private const val TAG = "AdaptKeyEmoji"
         private const val GRID_COLUMNS = 7
         private const val TAB_BAR_HEIGHT_DP = 44
         private const val GRID_HEIGHT_DP = 216

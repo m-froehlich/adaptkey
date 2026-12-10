@@ -19,6 +19,7 @@ import android.view.animation.DecelerateInterpolator
 import android.widget.HorizontalScrollView
 import android.widget.LinearLayout
 import android.widget.TextView
+import androidx.annotation.VisibleForTesting
 import de.froehlichmedia.adaptkey.R
 import de.froehlichmedia.adaptkey.gesture.DragToTrash
 import de.froehlichmedia.adaptkey.gesture.SwipeDirection
@@ -242,14 +243,53 @@ class SuggestionBarView @JvmOverloads constructor(
      * @param items the ordered entries from the controller (left to right)
      */
     fun setItems(items: List<SuggestionController.DisplayItem>) {
-        container.removeAllViews()
         scrollX = 0
         cancelDrag()
         this.items.clear()
         this.items.addAll(items)
-        for (item in items) {
-            container.addView(chipFor(item))
+        // Ordinary chips are restyled in place instead of being recreated; only the special chips
+        // (loading ticker, feature-tip pill) are built fresh, as before.
+        for ((index, item) in items.withIndex()) {
+            val existing = container.getChildAt(index)
+            // While a finger is down, a chip showing a different item is replaced, not relabelled: removing
+            // it cancels its touch, so the release can never commit a word the user did not see.
+            if (existing is ReusableChip && isReusableKind(item) && (!touchActive || existing.tag == item)) {
+                bindChip(existing, item)
+                continue
+            }
+            if (existing != null) {
+                container.removeViewAt(index)
+            }
+            container.addView(chipFor(item), index)
         }
+        while (container.childCount > items.size) {
+            container.removeViewAt(container.childCount - 1)
+        }
+    }
+    
+    private fun isReusableKind(item: SuggestionController.DisplayItem): Boolean {
+        return item.kind != SuggestionController.Kind.LOADING && item.kind != SuggestionController.Kind.FEATURE_TIP
+    }
+    
+    private val reusableChipClickListener = View.OnClickListener { chip ->
+        (chip.tag as? SuggestionController.DisplayItem)?.let { onItemClick?.onItemClick(it) }
+    }
+    
+    /** Restyles a reusable chip for [item] - the same result [chipFor] produces for these kinds.
+     * Merge adaptation: colours come from the skin palette like every chip on main - the PR branched
+     * before D-644's skins moved chip colours off the fixed colour resources. */
+    private fun bindChip(chip: ReusableChip, item: SuggestionController.DisplayItem) {
+        chip.tag = item
+        chip.text = item.text
+        chip.setTextColor(chipTextColor(item))
+        val style = when (item.kind) {
+            SuggestionController.Kind.VERBATIM,
+            SuggestionController.Kind.BLACKLIST_CONFIRM,
+            SuggestionController.Kind.LEARNED_CAPS_CONFIRM -> Typeface.BOLD
+            SuggestionController.Kind.EMOJI_SEARCH_QUERY -> Typeface.ITALIC
+            else -> Typeface.NORMAL
+        }
+        chip.setTypeface(chip.baseTypeface, style)
     }
     
     private fun chipTextColor(item: SuggestionController.DisplayItem): Int {
@@ -280,6 +320,31 @@ class SuggestionBarView @JvmOverloads constructor(
     }
     
     private fun chipFor(item: SuggestionController.DisplayItem): View {
+        if (isReusableKind(item)) {
+            val chip = ReusableChip(context).apply {
+                gravity = Gravity.CENTER
+                setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f)
+                setPadding(dp(16), 0, dp(16), 0)
+                layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.MATCH_PARENT)
+                isClickable = true
+                setOnClickListener(reusableChipClickListener)
+            }
+            bindChip(chip, item)
+            return chip
+        }
+        return specialChipFor(item)
+    }
+    
+    /** The chip the non-reusing builder produces for [item] - for tests comparing it with a reused chip. */
+    @VisibleForTesting
+    internal fun unpooledChipForTest(item: SuggestionController.DisplayItem): TextView = specialChipFor(item) as TextView
+    
+    /** An ordinary suggestion chip that [setItems] restyles in place. */
+    private class ReusableChip(context: Context) : TextView(context) {
+        val baseTypeface: Typeface? = typeface
+    }
+    
+    private fun specialChipFor(item: SuggestionController.DisplayItem): View {
         val verbatim = item.kind == SuggestionController.Kind.VERBATIM
         val query = item.kind == SuggestionController.Kind.EMOJI_SEARCH_QUERY
         val loading = item.kind == SuggestionController.Kind.LOADING
@@ -366,6 +431,22 @@ class SuggestionBarView @JvmOverloads constructor(
             layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.MATCH_PARENT)
             isClickable = true
             setOnClickListener { onItemClick?.onItemClick(item) }
+        }
+    }
+    
+    // True from ACTION_DOWN until the gesture ends; see setItems.
+    private var touchActive = false
+    
+    override fun dispatchTouchEvent(ev: MotionEvent): Boolean {
+        if (ev.actionMasked == MotionEvent.ACTION_DOWN) {
+            touchActive = true
+        }
+        try {
+            return super.dispatchTouchEvent(ev)
+        } finally {
+            if (ev.actionMasked == MotionEvent.ACTION_UP || ev.actionMasked == MotionEvent.ACTION_CANCEL) {
+                touchActive = false
+            }
         }
     }
     
@@ -835,6 +916,7 @@ class SuggestionBarView @JvmOverloads constructor(
         super.onDetachedFromWindow()
         // §56: an in-flight animation must not keep posting invalidate() against a detached view.
         flyAnimator?.cancel()
+        touchActive = false
     }
     
     companion object {

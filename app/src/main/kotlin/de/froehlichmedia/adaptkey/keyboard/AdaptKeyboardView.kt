@@ -24,10 +24,12 @@ import android.os.SystemClock
 import android.provider.Settings
 import android.util.AttributeSet
 import android.util.Log
+import android.util.SparseArray
 import android.view.HapticFeedbackConstants
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewConfiguration
+import androidx.annotation.VisibleForTesting
 import kotlin.math.abs
 import java.util.Locale
 import de.froehlichmedia.adaptkey.R
@@ -472,12 +474,18 @@ class AdaptKeyboardView @JvmOverloads constructor(
     
     var proportions: KeyProportions = KeyProportions.DEFAULT
         set(value) {
+            if (field == value) {
+                return
+            }
             field = value
             rebuildRows()
         }
     
     var showNumberRow: Boolean = true
         set(value) {
+            if (field == value) {
+                return
+            }
             field = value
             rebuildRows()
         }
@@ -495,6 +503,9 @@ class AdaptKeyboardView @JvmOverloads constructor(
      */
     var numberRowRevealed: Boolean = false
         set(value) {
+            if (field == value) {
+                return
+            }
             field = value
             rebuildRows()
         }
@@ -513,6 +524,9 @@ class AdaptKeyboardView @JvmOverloads constructor(
     /** Which layout is drawn (L-03): the letter view or the numeric/symbol layer. */
     var surface: InputSurface = InputSurface.LETTERS
         set(value) {
+            if (field == value) {
+                return
+            }
             field = value
             rebuildRows()
         }
@@ -520,6 +534,9 @@ class AdaptKeyboardView @JvmOverloads constructor(
     /** The active numeric/symbol layer page (L-03), 1 or 2; only relevant while [surface] is SYMBOLS. */
     var symbolPage: Int = 1
         set(value) {
+            if (field == value) {
+                return
+            }
             field = value
             rebuildRows()
         }
@@ -567,10 +584,15 @@ class AdaptKeyboardView @JvmOverloads constructor(
         // D-86: growing into more rows resizes right away, so the incoming page is never short on space;
         // shrinking into fewer still defers the resize until the slide ends (D-76's original fix, avoiding
         // a visible mid-slide jump).
-        val growing = rowsFor(newSurface, newSymbolPage).size > rows.size
+        val newRows = rowsFor(newSurface, newSymbolPage)
+        val growing = newRows.size > rows.size
         deferRequestLayout = true
+        batchDepth++
         surface = newSurface
         symbolPage = newSymbolPage
+        batchDepth--
+        rebuildPending = false
+        rebuildRows(newRows)
         deferRequestLayout = false
         if (growing) {
             requestLayout()
@@ -609,6 +631,9 @@ class AdaptKeyboardView @JvmOverloads constructor(
      */
     var layoutKind: LayoutKind = LayoutKind.LATIN_QWERTZ
         set(value) {
+            if (field == value) {
+                return
+            }
             field = value
             rebuildRows()
         }
@@ -621,6 +646,9 @@ class AdaptKeyboardView @JvmOverloads constructor(
      */
     var urlMode: Boolean = false
         set(value) {
+            if (field == value) {
+                return
+            }
             field = value
             rebuildRows()
         }
@@ -633,6 +661,9 @@ class AdaptKeyboardView @JvmOverloads constructor(
      */
     var emailMode: Boolean = false
         set(value) {
+            if (field == value) {
+                return
+            }
             field = value
             rebuildRows()
         }
@@ -645,6 +676,9 @@ class AdaptKeyboardView @JvmOverloads constructor(
      */
     var apostropheKeyMode: ApostropheKeyMode = ApostropheKeyMode.DEFAULT
         set(value) {
+            if (field == value) {
+                return
+            }
             field = value
             rebuildRows()
         }
@@ -672,6 +706,9 @@ class AdaptKeyboardView @JvmOverloads constructor(
     /** Per-letter secondary-symbol map drawn as corner hints (L-05 / C-08), always [language]'s own default. */
     var letterHints: Map<Char, String> = KeyboardLayout.DEFAULT_LETTER_HINTS
         set(value) {
+            if (field == value) {
+                return
+            }
             field = value
             rebuildRows()
         }
@@ -702,6 +739,9 @@ class AdaptKeyboardView @JvmOverloads constructor(
      */
     var combinedKeyMode: CombinedKeyMode = CombinedKeyMode.DEFAULT
         set(value) {
+            if (field == value) {
+                return
+            }
             field = value
             invalidate()
         }
@@ -715,6 +755,9 @@ class AdaptKeyboardView @JvmOverloads constructor(
      */
     var showEmojiKey: Boolean = false
         set(value) {
+            if (field == value) {
+                return
+            }
             field = value
             rebuildRows()
         }
@@ -726,13 +769,20 @@ class AdaptKeyboardView @JvmOverloads constructor(
      */
     var systemLocale: Locale = Locale.getDefault()
         set(value) {
+            if (field == value) {
+                return
+            }
             field = value
-            invalidate()
+            // The rows embed locale-dependent keys (calculator currency/separators).
+            rebuildRows()
         }
     
     /** D-55: extra vertical spacing (dp) below the number row. */
     var extraSpaceBelowNumberRowDp: Int = 7
         set(value) {
+            if (field == value) {
+                return
+            }
             field = value
             requestLayout()
             invalidate()
@@ -741,6 +791,9 @@ class AdaptKeyboardView @JvmOverloads constructor(
     /** D-55: extra vertical spacing (dp) above the space/enter row. */
     var extraSpaceAboveSpaceRowDp: Int = 7
         set(value) {
+            if (field == value) {
+                return
+            }
             field = value
             requestLayout()
             invalidate()
@@ -772,7 +825,9 @@ class AdaptKeyboardView @JvmOverloads constructor(
      */
     private var systemHapticLevel: Int = HapticTier.KEY_PRESS.minSystemLevel
     
-    private var rows = KeyboardLayout.rows(proportions, effectiveShowNumberRow, letterHints)
+    // Built exactly like rebuildRows() would, so the changed-value guards on the setters never leave
+    // a differently-built initial row set in place.
+    private var rows = rowsFor(surface, symbolPage)
     private val keyRects = ArrayList<Pair<Key, RectF>>()
     private var pressedKey: Key? = null
     // D-108: the pressed key's own bounds, so a small in-key smear does not cancel a pending long-press.
@@ -1326,8 +1381,38 @@ class AdaptKeyboardView @JvmOverloads constructor(
         invalidate()
     }
     
-    private fun rebuildRows() {
-        rows = rowsFor(surface, symbolPage)
+    /**
+     * Applies several row-affecting properties with at most one [rebuildRows] at the end, instead of one
+     * rebuild (rows + key rects + requestLayout) per property. Nestable.
+     */
+    fun batchUpdate(block: AdaptKeyboardView.() -> Unit) {
+        batchDepth++
+        try {
+            block()
+        } finally {
+            batchDepth--
+            if (batchDepth == 0 && rebuildPending) {
+                rebuildPending = false
+                rebuildRows()
+            }
+        }
+    }
+    
+    private var batchDepth = 0
+    private var rebuildPending = false
+    
+    /** Number of [rebuildRows] runs so far - for tests that pin the changed-value guards. */
+    @VisibleForTesting
+    internal var rebuildCount = 0
+        private set
+    
+    private fun rebuildRows(precomputed: List<List<Key>>? = null) {
+        if (batchDepth > 0) {
+            rebuildPending = true
+            return
+        }
+        rebuildCount++
+        rows = precomputed ?: rowsFor(surface, symbolPage)
         if (width > 0) {
             layoutKeys(width)
         }
@@ -1482,6 +1567,8 @@ class AdaptKeyboardView @JvmOverloads constructor(
     }
     
     private fun drawKeys(canvas: Canvas, rects: List<Pair<Key, RectF>>, lettersSurface: Boolean) {
+        // textPaint's size is fixed, so its vertical centring offset is the same for every key.
+        val textCenterOffset = (textPaint.descent() + textPaint.ascent()) / 2f
         for ((key, slotRect) in rects) {
             // D-59: the disabled combined key is drawn as empty space, keeping its slot (neighbours do not grow).
             if (isHiddenKey(key)) {
@@ -1551,12 +1638,12 @@ class AdaptKeyboardView @JvmOverloads constructor(
             // genuinely pending - the only on-screen confirmation left now that the space is no longer
             // inserted eagerly (see pendingSpaceIndicator's own KDoc).
             if (key.code == KeyCode.SPACE && pendingSpaceIndicator) {
-                canvas.drawCircle(rect.centerX(), rect.top + dp(8f), dp(2.5f), pendingSpaceIndicatorPaint)
+                canvas.drawCircle(rect.centerX(), rect.top + dp8Px, dp2_5Px, pendingSpaceIndicatorPaint)
             }
             
             val label = labelFor(key)
             val cx = rect.centerX()
-            val baseline = rect.centerY() - (textPaint.descent() + textPaint.ascent()) / 2f
+            val baseline = rect.centerY() - textCenterOffset
             // D-594: the marker's two-line block replaces the ordinary single-centred label when the
             // key is tall enough; below it, the existing single-line behaviour (including the D-130
             // fade) is untouched.
@@ -1593,7 +1680,7 @@ class AdaptKeyboardView @JvmOverloads constructor(
             val leftHint = key.leftHint
             if (KeyCornerHints.visible(key.code, showAltHints)) {
                 if (hint != null) {
-                    canvas.drawText(cornerHintDisplayTextFor(key, hint), rect.right - dp(6f), rect.top + dp(14f), hintPaint)
+                    canvas.drawText(cornerHintDisplayTextFor(key, hint), rect.right - dp6Px, rect.top + dp14Px, hintPaint)
                 } else if (isSignFlipKey(key)) {
                     // D-129 (second pass): the calculator minus key's own long-press sign-flip (§31) has
                     // neither a hint nor alternatives - §31 deliberately kept it that way, since giving it
@@ -1602,7 +1689,7 @@ class AdaptKeyboardView @JvmOverloads constructor(
                     // generic "a D-01 alternatives popup awaits" triangle) here, but that is actively
                     // misleading for this key - no popup ever appears. SIGN_FLIP_GLYPH ("±", the plus/minus
                     // ligature the user asked for) reads directly as "flips the sign" instead.
-                    canvas.drawText(SIGN_FLIP_GLYPH, rect.right - dp(6f), rect.top + dp(14f), hintPaint)
+                    canvas.drawText(SIGN_FLIP_GLYPH, rect.right - dp6Px, rect.top + dp14Px, hintPaint)
                 } else if (key.alternatives.size >= 2) {
                     // D-98: a key with no corner glyph but a multi-alternative popup (D-01) - comma,
                     // period, the calculator page's ×/÷/=/currency keys, etc. - still gets a corner
@@ -1614,13 +1701,13 @@ class AdaptKeyboardView @JvmOverloads constructor(
                     // keeps its triangle here, so the popup stays advertised on the triangle side the
                     // user asked to keep. Dual-corner keys never reach this branch - their own `hint`
                     // is drawn by the first branch above.
-                    canvas.drawText(MORE_ALTERNATIVES_GLYPH, rect.right - dp(6f), rect.top + dp(14f), hintPaint)
+                    canvas.drawText(MORE_ALTERNATIVES_GLYPH, rect.right - dp6Px, rect.top + dp14Px, hintPaint)
                 }
                 if (leftHint != null) {
                     // D-509: the left corner drawn independently of the right one - same baseline, same
                     // 6dp inset mirrored to the key's left edge. Never suppresses (or is suppressed by)
                     // the right corner, the sign-flip glyph, or the triangle above.
-                    canvas.drawText(cornerHintDisplayTextFor(key, leftHint), rect.left + dp(6f), rect.top + dp(14f), leftHintPaint)
+                    canvas.drawText(cornerHintDisplayTextFor(key, leftHint), rect.left + dp6Px, rect.top + dp14Px, leftHintPaint)
                 }
             }
         }
@@ -1658,10 +1745,11 @@ class AdaptKeyboardView @JvmOverloads constructor(
             val cy = rect.centerY() + cappedDy.toFloat()
             val rx = maxOf(spread.stdDevX.toFloat(), minRadius)
             val ry = maxOf(spread.stdDevY.toFloat(), minRadius)
-            val oval = RectF(cx - rx, cy - ry, cx + rx, cy + ry)
+            val oval = scratchRect
+            oval.set(cx - rx, cy - ry, cx + rx, cy + ry)
             canvas.drawOval(oval, touchModelFillPaint)
             canvas.drawOval(oval, touchModelStrokePaint)
-            canvas.drawCircle(cx, cy, dp(2.5f), touchModelDotPaint)
+            canvas.drawCircle(cx, cy, dp2_5Px, touchModelDotPaint)
         }
     }
     
@@ -1764,8 +1852,19 @@ class AdaptKeyboardView @JvmOverloads constructor(
         if (text == SHARP_S) {
             return if (paint.hasGlyph(CAPITAL_SHARP_S)) CAPITAL_SHARP_S else text
         }
-        return text.uppercase()
+        return upperGlyphs.getOrPut(text) { text.uppercase() }
     }
+    
+    // Per-frame label/hint case mapping is cached so drawing a shifted keyboard allocates nothing.
+    private val upperLabels = SparseArray<String>()
+    private val upperGlyphs = HashMap<String, String>()
+    
+    // Draw-time constants and scratch objects (no allocations in onDraw).
+    private val scratchRect = RectF()
+    private val dp6Px = dp(6f)
+    private val dp8Px = dp(8f)
+    private val dp14Px = dp(14f)
+    private val dp2_5Px = dp(2.5f)
     
     private fun drawPopupCell(canvas: Canvas, left: Float, top: Float, cellWidth: Float, text: String, selected: Boolean) {
         val cell = popupCellRect
@@ -3682,8 +3781,12 @@ class AdaptKeyboardView @JvmOverloads constructor(
             return
         }
         val now = SystemClock.uptimeMillis()
-        while (glideTrail.isNotEmpty() && now - glideTrail.first().atMs >= GLIDE_TRAIL_FADE_MS) {
-            glideTrail.removeAt(0)
+        var expired = 0
+        while (expired < glideTrail.size && now - glideTrail[expired].atMs >= GLIDE_TRAIL_FADE_MS) {
+            expired++
+        }
+        if (expired > 0) {
+            glideTrail.subList(0, expired).clear()
         }
         if (glideTrail.isEmpty()) {
             return
@@ -4000,7 +4103,7 @@ class AdaptKeyboardView @JvmOverloads constructor(
             // A char key only has case on the letters surface - a symbol/calculator-page character that
             // happens to be a Unicode letter with a case mapping (e.g. π) must not be shown uppercased.
             key.code == KeyCode.CHAR && surface == InputSurface.LETTERS && (shifted || capsLock) && ch != null && ch.isLetter() ->
-                ch.uppercaseChar().toString()
+                upperLabels.get(ch.code) ?: ch.uppercaseChar().toString().also { upperLabels.put(ch.code, it) }
             else -> key.label
         }
     }
