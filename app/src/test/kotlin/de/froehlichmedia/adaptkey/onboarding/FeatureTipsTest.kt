@@ -150,6 +150,47 @@ class FeatureTipsTest {
     }
     
     @Test
+    fun `the D-647 case-change tip arms exactly once like every event tip`() {
+        val tips = tips()
+        
+        assertTrue(tips.arm(FeatureTipId.CASE_CHANGE, "✨ flip"))
+        assertEquals(FeatureTipId.CASE_CHANGE, tips.active?.id)
+        // The one-active rule: a second trigger while the tip is up is refused and never marks the
+        // tip (the flag write rides the successful arm only).
+        assertFalse(tips.arm(FeatureTipId.RECLAIM_CASE, "the active tip wins"))
+        assertEquals("✨ flip", tips.active?.chipText)
+        
+        // And after the budget ends it, the trigger may arm it again (the store keeps it silent on
+        // device; the machine's own contract is untouched).
+        tips.onWordCommitted()
+        tips.onWordCommitted()
+        assertNull(tips.active)
+        assertTrue(tips.arm(FeatureTipId.CASE_CHANGE, "again"))
+    }
+    
+    @Test
+    fun `the D-647 reclaim-case tip arms exactly once and the suppression keeps it off after a demonstrated case change`() {
+        val tips = tips()
+        
+        assertTrue(tips.arm(FeatureTipId.RECLAIM_CASE, "✨ flip it again"))
+        assertEquals(FeatureTipId.RECLAIM_CASE, tips.active?.id)
+        assertFalse(tips.arm(FeatureTipId.AUTOCORRECT, "the active tip wins"))
+        assertEquals("✨ flip it again", tips.active?.chipText)
+        tips.onWordCommitted()
+        tips.onWordCommitted()
+        assertNull(tips.active)
+        assertTrue(tips.arm(FeatureTipId.RECLAIM_CASE, "again"))
+        
+        // The Nutzer-Vorgabe suppression (plan double-shift-case-round.md §3.3): the reclaim tip
+        // TEACHES the retroactive case trick, so once the case change has been demonstrated
+        // directly - the CASE_CHANGE tip has fired - the lesson is redundant and Tip B never arms.
+        // The service reads this fresh from the store at reclaimWordAtCaret's success tail; the
+        // rule itself is pinned here as the pure policy the service calls.
+        assertFalse(DoubleShiftTipPolicy.mayArmReclaimTip(caseChangeTipShown = true))
+        assertTrue(DoubleShiftTipPolicy.mayArmReclaimTip(caseChangeTipShown = false))
+    }
+    
+    @Test
     fun `every feature tip id - the D-632 one included - derives a unique store key`() {
         // The persistence contract behind "resetAll() deckt ihn": FeatureTipStore.resetAll() and the
         // backup exclusion both iterate FeatureTipId.entries and match by the KEY_PREFIX, so a new
@@ -159,6 +200,8 @@ class FeatureTipsTest {
         assertEquals(FeatureTipId.entries.size, keys.toSet().size)
         assertTrue(keys.contains("feature_tip_shown_alt_swipe"))
         assertTrue(keys.contains("feature_tip_shown_space_update_shortcut"))
+        assertTrue(keys.contains("feature_tip_shown_case_change"))
+        assertTrue(keys.contains("feature_tip_shown_reclaim_case"))
         assertTrue(keys.all { it.startsWith(FeatureTipStore.KEY_PREFIX) })
     }
 }

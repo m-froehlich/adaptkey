@@ -139,6 +139,7 @@ import de.froehlichmedia.adaptkey.language.LanguageRulesRegistry
 import de.froehlichmedia.adaptkey.language.SuggestedLanguages
 import de.froehlichmedia.adaptkey.language.SpaceInstallFlashStore
 import de.froehlichmedia.adaptkey.onboarding.ActiveTip
+import de.froehlichmedia.adaptkey.onboarding.DoubleShiftTipPolicy
 import de.froehlichmedia.adaptkey.onboarding.FeatureTipId
 import de.froehlichmedia.adaptkey.onboarding.FeatureTips
 import de.froehlichmedia.adaptkey.onboarding.FeatureTipStore
@@ -2923,7 +2924,7 @@ class AdaptKeyService : InputMethodService() {
         }
     }
     
-    private fun reclaimWordAtCaret() {
+    private fun reclaimWordAtCaret(fromDoubleShift: Boolean = false) {
         val ic = currentInputConnection ?: return
         // D-421: this position's own automatic reclaim (if one was scheduled at all - see
         // scheduleReclaimAndChipRefresh()) is no longer pending the moment this function actually runs,
@@ -2980,6 +2981,16 @@ class AdaptKeyService : InputMethodService() {
             ic.endBatchEdit()
         }
         refreshSuggestions()
+        // D-647: the reclaim-case tip arms at the first successful retroactive reclaim - a committed
+        // word is back in composing, whatever path did it (manual chip, reactive caret-move reclaim,
+        // backspace). Armed after the reclaim's own refresh, never over the action moment itself
+        // (the D-619 discipline). The double-shift's own internal reclaim passes fromDoubleShift and
+        // skips this: that action continues into the case change, whose tip owns the arming, and the
+        // Nutzer-Vorgabe suppression (demonstration replaces the lesson) lives in
+        // maybeArmReclaimCaseTip.
+        if (!fromDoubleShift) {
+            maybeArmReclaimCaseTip()
+        }
     }
     
     override fun onStartInputView(info: EditorInfo?, restarting: Boolean) {
@@ -8748,6 +8759,36 @@ class AdaptKeyService : InputMethodService() {
     }
     
     /**
+     * D-647: the case-change tip, armed after the first completed retroactive double-shift case
+     * change - the flip's text rewrite and its D-646 learning migration have both run when this
+     * fires, and the takeover lands on the next ordinary refresh, never over the action moment
+     * itself (the D-619 discipline). The chip explains the trick in full: repeated flips cycle the
+     * case, suggestions and learnings follow the text (Nutzer-Call 2026-12-10 on the wording).
+     */
+    private fun maybeArmCaseChangeTip() {
+        maybeArmFeatureTip(FeatureTipId.CASE_CHANGE, getString(R.string.d647_tip_case_change_chip))
+    }
+    
+    /**
+     * D-647: the reclaim-case tip, armed at the first successful retroactive reclaim - a committed
+     * word pulled back into composing, whatever path performed it (the manual Reclaim chip, the
+     * reactive caret-move reclaim, the backspace reclaims; every successful
+     * [reclaimWordAtCaret] call). Armed AFTER the reclaim's own [refreshSuggestions], so the tip
+     * never covers the reclaim's own fresh suggestions (the D-619 shape).
+     *
+     * The Nutzer-Vorgabe suppression runs first: once the case change has been demonstrated
+     * directly (the D-647 CASE_CHANGE tip fired), the demonstration replaces the lesson and this
+     * tip never arms ([DoubleShiftTipPolicy] over the fresh store-flag read - never cached, so the
+     * feature-overview reset keeps working without a restart).
+     */
+    private fun maybeArmReclaimCaseTip() {
+        if (!DoubleShiftTipPolicy.mayArmReclaimTip(FeatureTipStore.isShown(this, FeatureTipId.CASE_CHANGE))) {
+            return
+        }
+        maybeArmFeatureTip(FeatureTipId.RECLAIM_CASE, getString(R.string.d647_tip_reclaim_case_chip))
+    }
+    
+    /**
      * D-560/D-561: the shared arming seam behind every [maybeArm*Tip] helper - store check fresh
      * at the trigger moment (the overview page's reset works without a restart), one-active rule
      * via [FeatureTips.arm], and the persistence write exactly at arming (the first display,
@@ -10877,7 +10918,11 @@ class AdaptKeyService : InputMethodService() {
         // regardless of whether the word already happens to be composing. reclaimWordAtCaret() is a safe
         // no-op when there is nothing to reclaim at the caret.
         if (composing.isEmpty()) {
-            reclaimWordAtCaret()
+            // D-647: the double-shift's own internal reclaim - the action continues into the case
+            // change, whose D-647 tip owns the arming; the reclaim-teaching tip must never fire
+            // mid-action for exactly the flip the user is performing right now (and the
+            // Nutzer-Vorgabe suppression in maybeArmReclaimCaseTip covers the flag half).
+            reclaimWordAtCaret(fromDoubleShift = true)
         }
         if (composing.isNotEmpty() && ic != null) {
             // D-646: the pre-flip token is the migration's source evidence - captured before the flip
@@ -10890,8 +10935,10 @@ class AdaptKeyService : InputMethodService() {
                 // D-646: a genuine flip - migrate the store evidence with the text (learned entry recased,
                 // bundled word's new casing learned as an explicit override, the reverse move deleting the
                 // override; a no-op when the store has no evidence for the word at all). Runs after the
-                // text rewrite, per the plan's call-site decision.
+                // text rewrite, per the plan's call-site decision. The D-647 tip arms on this same
+                // completed action, after the migration call, never over the action moment itself.
                 migrateLearnedCasing(preFlip, composing.toString())
+                maybeArmCaseChangeTip()
             }
         }
         view.shifted = false

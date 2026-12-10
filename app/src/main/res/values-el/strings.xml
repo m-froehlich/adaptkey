@@ -523,5 +523,7 @@
     <string name="d644_keyboard_skin_original">Original AdaptKey</string>
     <string name="d644_keyboard_skin_gboard">Στυλ Gboard</string>
     <string name="d642_tip_space_update_chip">✨ Μια ενημέρωση λεξικού περιμένει: κρατήστε πατημένο το πλήκτρο διαστήματος για να ανοίξει απευθείας η διαχείριση γλωσσών.</string>
+    <string name="d647_tip_case_change_chip">✨ Διπλό άγγιγμα στο Shift αναποδογυρίζει τα κεφαλαία της πληκτρολογημένης λέξης - ξανά και ξανά; οι προτάσεις και τα μαθημένα ακολουθούν.</string>
+    <string name="d647_tip_reclaim_case_chip">✨ Θέλετε να διορθώσετε κάτι εκ των υστέρων; Επαναφέρετε τη λέξη και αγγίξτε δύο φορές το Shift - τα κεφαλαία αντιστρέφονται.</string>
 </resources>
 

@@ -464,5 +464,7 @@
     <string name="d644_keyboard_skin_original">Original AdaptKey</string>
     <string name="d644_keyboard_skin_gboard">Gboardi stiil</string>
     <string name="d642_tip_space_update_chip">✨ Sõnaraamatu värskendus ootab: hoidke tühikuklahvi all, siis avaneb keelhaldus kohe.</string>
+    <string name="d647_tip_case_change_chip">✨ Shifti topeltpuudutus pöörab kirjutatud sõna suur-/väiketähelisust - ikka ja jälle; soovitused ja õpitu järgivad.</string>
+    <string name="d647_tip_reclaim_case_chip">✨ Tahad midagi järelt parandada? Too sõna tagasi ja puuduta Shifti kaks korda - suur-/väiketähelisus pöördub.</string>
 </resources>
 

@@ -82,6 +82,27 @@ enum class FeatureTipId {
     SPACE_UPDATE_SHORTCUT,
     
     /**
+     * D-647: the first completed retroactive double-shift case change - G-05's flip actually
+     * changing the composing token (a no-op flip on a non-letter first character never arms). The
+     * D-646 learning migration has already been queued behind the flip when this fires; armed
+     * AFTER the action's text rewrite and migration call, never over the action moment itself (the
+     * D-619 discipline - the takeover lands on the next ordinary refresh). The chip explains the
+     * trick in full: repeated flips cycle the case, suggestions and learnings follow the text.
+     */
+    CASE_CHANGE,
+    
+    /**
+     * D-647: the first successful retroactive reclaim - a committed word pulled back into
+     * composing, whatever path performed it (the manual Reclaim chip, the reactive caret-move
+     * reclaim and the backspace reclaims all funnel through reclaimWordAtCaret). Armed after the
+     * reclaim's own refresh, teaching that a double-tap on Shift changes the reclaimed word's
+     * case. The Nutzer-Vorgabe suppression: once the case change has been demonstrated directly
+     * (the [CASE_CHANGE] tip has fired), this tip never arms - the demonstration replaces the
+     * lesson ([DoubleShiftTipPolicy], read fresh at the arming site).
+     */
+    RECLAIM_CASE,
+    
+    /**
      * D-626: the five gesture tips, served sequentially from [GestureTipQueue] for existing
      * installs - gestures have no natural "first use" event (whoever performs one already knows
      * it), so they are SCHEDULED instead: one per keyboard session, in the fixed

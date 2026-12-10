@@ -464,5 +464,7 @@
     <string name="d644_keyboard_skin_original">Original AdaptKey</string>
     <string name="d644_keyboard_skin_gboard">Gboard üslubu</string>
     <string name="d642_tip_space_update_chip">✨ Lüğət yeniləməsi gözləyir: birbaşa dil idarəetməsinə keçmək üçün boşluq düyməsini basıb saxlayın.</string>
+    <string name="d647_tip_case_change_chip">✨ Shift-ə iki dəfə toxunmaq yazılan sözün böyüklüyünü dəyişir - dəfələrlə; təkliflər və öyrənilənlər onu izləyir.</string>
+    <string name="d647_tip_reclaim_case_chip">✨ Sonradan nəsə düzəltmək istəyirsiniz? Sözü geri qaytarın və Shift-ə iki dəfə toxunun - böyüklük dəyişir.</string>
 </resources>
 

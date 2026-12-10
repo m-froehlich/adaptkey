@@ -464,5 +464,7 @@
     <string name="d644_keyboard_skin_original">Original AdaptKey</string>
     <string name="d644_keyboard_skin_gboard">Gaya Gboard</string>
     <string name="d642_tip_space_update_chip">✨ Ada pembaruan kamus menunggu: tahan bilah spasi untuk langsung membuka pengelolaan bahasa.</string>
+    <string name="d647_tip_case_change_chip">✨ Ketuk dua kali Shift membalik kapitalisasi kata yang diketik - berulang kali; saran dan yang dipelajari mengikutinya.</string>
+    <string name="d647_tip_reclaim_case_chip">✨ Ingin memperbaiki sesuatu setelahnya? Kembalikan kata dan ketuk dua kali Shift - kapitalisasi berbalik.</string>
 </resources>
 

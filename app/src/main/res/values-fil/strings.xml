@@ -464,5 +464,7 @@
     <string name="d644_keyboard_skin_original">Original AdaptKey</string>
     <string name="d644_keyboard_skin_gboard">Gboard style</string>
     <string name="d642_tip_space_update_chip">✨ May naghihintay na update ng diksyunaryo: pindutin nang matagal ang space bar para direktang buksan ang pamamahala ng mga wika.</string>
+    <string name="d647_tip_case_change_chip">✨ I-double-tap ang Shift para baligtarin ang laki ng letra ng na-type na salita - paulit-ulit; ang mga suhestiyon at natutunan ay sumusunod.</string>
+    <string name="d647_tip_reclaim_case_chip">✨ Gusto mo bang itama pagkatapos? Ibalik ang salita at i-double-tap ang Shift - babaliktarin ang laki ng letra.</string>
 </resources>
 

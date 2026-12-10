@@ -464,5 +464,7 @@
     <string name="d644_keyboard_skin_original">Original AdaptKey</string>
     <string name="d644_keyboard_skin_gboard">Estilo Gboard</string>
     <string name="d642_tip_space_update_chip">✨ Há uma atualização do dicionário à espera: mantenha premida a barra de espaço para ir direto à gestão de idiomas.</string>
+    <string name="d647_tip_case_change_chip">✨ Um toque duplo no Shift inverte a caixa da palavra escrita - repetidamente; sugestões e aprendizados acompanham.</string>
+    <string name="d647_tip_reclaim_case_chip">✨ Quer corrigir algo depois? Recupere a palavra e toque duas vezes no Shift - a caixa inverte.</string>
 </resources>
 

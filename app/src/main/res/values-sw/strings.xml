@@ -464,5 +464,7 @@
     <string name="d644_keyboard_skin_original">Original AdaptKey</string>
     <string name="d644_keyboard_skin_gboard">Mtindo wa Gboard</string>
     <string name="d642_tip_space_update_chip">✨ Kuna sasisho la kamusi linasubiri: bonyeza na ushikilite upau wa nafasi ili ufike moja kwa moja kwenye usimamizi wa lugha.</string>
+    <string name="d647_tip_case_change_chip">✨ Gusa Shift mara mbili kugeuza ukubwa wa herufi za neno uliloandika - mara kwa mara; mapendekezo na vilivyofunzwa vinafuata.</string>
+    <string name="d647_tip_reclaim_case_chip">✨ Unataka kurekebisha baadaye? Rudisha neno na gusa Shift mara mbili - ukubwa wa herufi hugeuka.</string>
 </resources>
 

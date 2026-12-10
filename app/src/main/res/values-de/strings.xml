@@ -526,5 +526,7 @@
     <string name="d644_keyboard_skin_original">Original AdaptKey</string>
     <string name="d644_keyboard_skin_gboard">Gboard-Stil</string>
     <string name="d642_tip_space_update_chip">✨ Ein Wörterbuch-Update wartet: Lange auf die Leertaste drücken öffnet direkt die Sprachverwaltung.</string>
+    <string name="d647_tip_case_change_chip">✨ Doppeltipp auf Umschalt kippt das getippte Wort groß/klein - auch mehrfach; Vorschläge und Gelerntes folgen.</string>
+    <string name="d647_tip_reclaim_case_chip">✨ Nachträglich etwas ändern? Hol das Wort zurück und tipp zweimal auf Umschalt - es kippt groß/klein.</string>
 </resources>
 

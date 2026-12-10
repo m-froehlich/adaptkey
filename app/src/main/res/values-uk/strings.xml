@@ -464,5 +464,7 @@
     <string name="d644_keyboard_skin_original">Original AdaptKey</string>
     <string name="d644_keyboard_skin_gboard">Стиль Gboard</string>
     <string name="d642_tip_space_update_chip">✨ Доступне оновлення словника: довге натискання на пробіл одразу відкриває керування мовами.</string>
+    <string name="d647_tip_case_change_chip">✨ Подвійне натискання Shift змінює регістр набраного слова - знову і знову; підказки та вивчене слідують за ним.</string>
+    <string name="d647_tip_reclaim_case_chip">✨ Хочете щось виправити після? Поверніть слово й двічі натисніть Shift - регістр зміниться.</string>
 </resources>
 

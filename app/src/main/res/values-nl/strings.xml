@@ -464,5 +464,7 @@
     <string name="d644_keyboard_skin_original">Original AdaptKey</string>
     <string name="d644_keyboard_skin_gboard">Gboard-stijl</string>
     <string name="d642_tip_space_update_chip">✨ Er staat een woordenboekupdate klaar: houd de spatiebalk ingedrukt om direct naar het taalbeheer te gaan.</string>
+    <string name="d647_tip_case_change_chip">✨ Een dubbeltik op Shift wisselt het hoofdlettergebruik van het getypte woord - telkens opnieuw; suggesties en geleerde woorden volgen.</string>
+    <string name="d647_tip_reclaim_case_chip">✨ Iets achteraf aanpassen? Haal het woord terug en tik twee keer op Shift - het hoofdlettergebruik wisselt.</string>
 </resources>
 

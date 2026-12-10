@@ -464,5 +464,7 @@
     <string name="d644_keyboard_skin_original">Original AdaptKey</string>
     <string name="d644_keyboard_skin_gboard">Stile Gboard</string>
     <string name="d642_tip_space_update_chip">✨ Un aggiornamento del dizionario è in attesa: tieni premuta la barra spaziatrice per aprire direttamente la gestione delle lingue.</string>
+    <string name="d647_tip_case_change_chip">✨ Un doppio tocco su Maiusc inverte la maiuscola della parola scritta - ancora e ancora; suggerimenti e apprendimenti la seguono.</string>
+    <string name="d647_tip_reclaim_case_chip">✨ Vuoi corregere qualcosa dopo? Recupera la parola e tocca due volte Maiusc - la maiuscola si inverte.</string>
 </resources>
 

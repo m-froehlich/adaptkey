@@ -200,6 +200,12 @@
     <!-- D-642: the space-update-shortcut tip, armed at the update marker's first visible switch-on.
          Keep every locale's chip format short; the bar is one narrow line. -->
     <string name="d642_tip_space_update_chip">✨ A dictionary update is waiting: press and hold the space bar to go straight to the language packs.</string>
+    <!-- D-647: the double-shift case tips. Tip A (d647_tip_case_change_chip) arms after the first
+         completed retroactive case change; Tip B (d647_tip_reclaim_case_chip) arms at the first
+         successful retroactive reclaim and never fires once Tip A has demonstrated the change.
+         Keep every locale's chip format short; the bar is one narrow line. -->
+    <string name="d647_tip_case_change_chip">✨ Double-tap Shift flips the typed word\'s case - again and again; suggestions and learnings follow.</string>
+    <string name="d647_tip_reclaim_case_chip">✨ Want to fix a committed word? Reclaim it and double-tap Shift - the case flips.</string>
     <string name="d353_autocorrect_aggressiveness_off">Off</string>
     <string name="d353_autocorrect_aggressiveness_cautious">Cautious</string>
     <string name="d353_autocorrect_aggressiveness_medium">Medium</string>

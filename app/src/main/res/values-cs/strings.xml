@@ -464,5 +464,7 @@
     <string name="d644_keyboard_skin_original">Original AdaptKey</string>
     <string name="d644_keyboard_skin_gboard">Styl Gboard</string>
     <string name="d642_tip_space_update_chip">✨ Čeká aktualizace slovníku: podržte mezerník a rovnou se otevře správa jazyků.</string>
+    <string name="d647_tip_case_change_chip">✨ Dvojité klepnutí na Shift otočí velikost písmen napsaného slova - znovu a znovu; návrhy i naučené slova se přizpůsobí.</string>
+    <string name="d647_tip_reclaim_case_chip">✨ Chcete něco opravit dodatečně? Vraťte slovo zpět a dvakrát klepněte na Shift - velikost písmen se otočí.</string>
 </resources>
 

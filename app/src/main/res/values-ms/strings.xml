@@ -464,5 +464,7 @@
     <string name="d644_keyboard_skin_original">Original AdaptKey</string>
     <string name="d644_keyboard_skin_gboard">Gaya Gboard</string>
     <string name="d642_tip_space_update_chip">✨ Ada kemasan kamus menunggu: tekan dan tahan bar ruang untuk terus ke pengurusan bahasa.</string>
+    <string name="d647_tip_case_change_chip">✨ Ketik dua kali Shift membalikkan huruf besar/kecil perkataan yang ditaip - berulang kali; cadangan dan yang dipelajari mengikutinya.</string>
+    <string name="d647_tip_reclaim_case_chip">✨ Nak pembetulan selepasnya? Kembalikan perkataan dan ketik dua kali Shift - huruf besar/kecil berbalik.</string>
 </resources>
 

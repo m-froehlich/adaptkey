@@ -464,5 +464,7 @@
     <string name="d644_keyboard_skin_original">Original AdaptKey</string>
     <string name="d644_keyboard_skin_gboard">Gboard стил</string>
     <string name="d642_tip_space_update_chip">✨ Доступно је ажурирање речника: дуго притисање на размак одмах отвара управљање језицима.</string>
+    <string name="d647_tip_case_change_chip">✨ Двоструки додир на Shift преокреће величину слова куцане речи - изнова и изнова; предлози и научено прате.</string>
+    <string name="d647_tip_reclaim_case_chip">✨ Желите ли нешто да исправите касније? Вратите реч и два пута додирните Shift - величина слова се преокреће.</string>
 </resources>
 

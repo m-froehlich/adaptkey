@@ -464,5 +464,7 @@
     <string name="d644_keyboard_skin_original">Original AdaptKey</string>
     <string name="d644_keyboard_skin_gboard">Gboard-stil</string>
     <string name="d642_tip_space_update_chip">✨ Det venter en ordboksoppdatering: hold mellomromstasten nede for å åpne språkstyringen direkte.</string>
+    <string name="d647_tip_case_change_chip">✨ Dobbelttrykk på Skift snur store/små bokstaver på det tastede ordet - igjen og igjen; forslag og innlæring følger med.</string>
+    <string name="d647_tip_reclaim_case_chip">✨ Vil du endre noe i ettertid? Hent ordet tilbake og trykk to ganger på Skift - store/små bokstaver snus.</string>
 </resources>
 
