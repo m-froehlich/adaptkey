@@ -679,26 +679,39 @@ class KeyboardLayoutTest {
     }
     
     @Test
-    fun `D-499 the at key's popup is its own address-shaped list, decoupled from the comma popup`() {
+    fun `D-645 the at key carries plus and comma as its visible corner pair, comma the release default`() {
         val bottomRow = KeyboardLayout.rows(emailMode = true).last()
+        val atKey = bottomRow.byChar('@')
         
-        assertEquals(KeyboardLayout.EMAIL_AT_ALTERNATIVES, bottomRow.byChar('@').alternatives)
-        assertEquals(listOf("-", "_", "+"), bottomRow.byChar('@').alternatives)
-        // D-499: the key's own @ never appears (D-44 falls back to pre-selecting "-"), and neither do the
-        // comma-popup characters that are outright nonsense inside an email address.
-        assertFalse(bottomRow.byChar('@').alternatives.contains("@"))
-        assertFalse(bottomRow.byChar('@').alternatives.contains(","))
-        assertFalse(bottomRow.byChar('@').alternatives.contains(":"))
-        assertFalse(bottomRow.byChar('@').alternatives.contains(";"))
+        assertEquals(KeyboardLayout.EMAIL_AT_ALTERNATIVES, atKey.alternatives)
+        assertEquals(listOf("+", ","), atKey.alternatives)
+        assertEquals("+", atKey.leftHint)
+        assertEquals(",", atKey.hint)
+        // D-526: the straddle's release default is the right corner - a straight long-press release
+        // commits the recipient separator directly; the plus is the left slide. The D-499 exclusions
+        // survive in their revised meaning: the key's own @ never appears, and neither do the other
+        // clause characters (: ;) - the comma re-enters only as a corner, for the FIELD's address
+        // separator (the user's call supersedes D-499's address-scoped one).
+        assertTrue(HorizontalLongPressPopup.isDualCornerStraddle(atKey, atKey.alternatives))
+        assertEquals(",", KeyboardLayout.longPressSymbol(atKey))
+        assertFalse(atKey.alternatives.contains("@"))
+        assertFalse(atKey.alternatives.contains(":"))
+        assertFalse(atKey.alternatives.contains(";"))
     }
     
     @Test
-    fun `D-158 the dash key has a single underscore secondary and no popup`() {
+    fun `D-645 the dash key keeps its minus tap and underscore release default and gains the comma left corner`() {
         val bottomRow = KeyboardLayout.rows(emailMode = true).last()
         val dashKey = bottomRow.byChar('-')
         
+        assertEquals('-', dashKey.char)
         assertEquals("_", dashKey.hint)
-        assertTrue(dashKey.alternatives.isEmpty())
+        assertEquals(",", dashKey.leftHint)
+        assertEquals(KeyboardLayout.EMAIL_DASH_ALTERNATIVES, dashKey.alternatives)
+        assertEquals(listOf(",", "_"), dashKey.alternatives)
+        // D-526: the straight long-press release keeps the right corner (the underscore, exactly the
+        // pre-D-645 behaviour); the comma is the left slide. The key's tap stays the minus.
+        assertTrue(HorizontalLongPressPopup.isDualCornerStraddle(dashKey, dashKey.alternatives))
     }
     
     @Test
