@@ -30671,3 +30671,54 @@ then decides the next move: re-import if the build failed, the prompt round (Cha
 answer discipline) if the generation is weak, or the reserved amber slot (a section-2-level
 adjustment, documented) if the merge cut is the culprit. The continued round rides a fresh task
 chip per the user's own suggestion; the plan header + books carry the full handoff state.
+
+## §648 - the sentence boundary cuts the n-gram chain: sentence terminators and line breaks stop teaching the next sentence's opener against the previous sentence's last word (implementation round, device acceptance pending)
+
+D-651, user request (2026-12-11), arrived as a suspicion and was confirmed by code reading before
+anything was touched: "Kann es sein, dass ein Punkt, Ausrufezeichen oder Fragezeichen Bigramme nicht
+trennt? Wenn ich einen Satz beende, ist das nächste Wort komplett random." The reported chip picture
+(after "grünen": und/Der/Tor/machen/Mit/die/in/Koalition) was exactly the finding class - sentence
+openers surfacing as next-word continuations.
+
+The finding, re-located before the fix: `previousWord = null` existed in the whole service at exactly
+three places - a field change, an external caret move, the G-02 whole-word delete (S-07's own reset
+list). A sentence terminator was not on it. The path: `handlePunctuationDelimiter` -> `finalizeAndCommit`
+-> `commitComposingToken` -> `learnWord(finalWord)` (the mark's own word learning its ordinary
+mid-sentence context, correct) -> the chain shifting unconditionally -> the next sentence's first word
+learning "Ende. Nächstes" as a bigram AND a trigram through `learnContext`. The irony worth recording:
+`learnWord` reads `tokenSentenceStart` at the same spot (D-404's category hint - "at a sentence start
+every word is capitalised regardless of its real category") - but nobody drew the n-gram consequence
+from the very same fact. The bundled bigram corpora were built offline WITH a sentence-boundary guard
+(contribution guide §3/M4); only the runtime learning path lacked it. The suspicion's second half -
+"the following word is stored capitalised" - was disproven: every learned bigram/trigram key is a fold
+key (`.lowercase()` in putBigram/putTrigramInternal; D-629b's "bigrams carry fold keys only"), so the
+contamination lands silently inside the counts of legitimate fold pairs. The capitalised chips
+(Der/Mit-class) in the reported picture are the documented D-583/D-629 learned-relic surfaces
+(canonicalWordFor resolving through personal casing-override entries), a separate phenomenon.
+
+The fix, two cut sites, both after the mark's own word learned and both asking the same live question
+the capitalisation arming already asks (`sentenceStartBefore` = SentenceBoundary with the D-416
+pending-terminator space, the D-434 abbreviation set and the C-10 comma-line exception) - the chain now
+cuts exactly where the auto-capital arms: (1) `handlePunctuationDelimiter`, deliberately BEFORE
+`armShiftForNextWord`, so its render pass already draws the bar with the cleared context (no stale
+random chips at the pending boundary); (2) the `handleEnter` newline branch with a `showSuggestions()`
+re-render (a deliberate line break also begins a sentence, §6 rule 2; the commit's own render ran with
+the old context). A comma never passes (A-02's punctuation-is-not-a-context-reset untouched, the
+derivation excludes it structurally), an abbreviation/enumerator period keeps the chain exactly like it
+never arms a capital. Verified, not assumed: `finalizePendingGlideCommit` runs at the top of
+`handleKey`, so a pending glide word learns with its real context BEFORE the mark's reset cuts the
+chain it hands forward; and the A-07 undo window closes on the punctuation keystroke itself, so the
+undo paths' chain-restore writes can never fire past the reset.
+
+Deliberate limit, stated plainly: already-learned cross-sentence rows are unidentifiable retroactively
+(no sentence-structure timestamp, fold keys) - the fix stops new pollution only; existing rows fade via
+forgetting (W-01/editor) or a future data-hygiene round. No new tests: both sites are service-side
+commit glue (the no-service-harness convention); the deciding pure piece, SentenceBoundary itself, is
+unchanged and already pinned. Full suite green (debug variant, 0 failures), `:app:assembleRelease`
+green. Topics D-651 row, spec S-07 D-651 addendum. Bump 1.5.6 -> 1.5.7 (690 -> 691) rides its own
+commit after the green suite, before the device-glance build - the 1.5.6/690 slot went to the
+D-641 device-glance bump (§647) that landed in parallel, so this round simply continues the count.
+Device round: "grünen. " -> the bar at the pending space shows no random
+continuations; typing "Ende. Nächstes" adds no ende->nächstes row (diagnostic/editor counter-probe);
+"usw. das" still learns usw->das (abbreviation); "Ende, nächstes" still learns ende->nächstes (comma,
+A-02); a line break cuts as well. Push rides the user's explicit instruction.

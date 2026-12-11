@@ -958,6 +958,54 @@ gelöst.** Device-Runde: größtenteils bestätigt (Chips, Kontraktionen, stille
   (ABGESCHLOSSEN-Header, ein-Datei-git-mv), History §642 + Abschluss-Absatz. Thema geschlossen.
 
 
+- **D-651 [Satzgrenze kappt die n-gram-Kette: ein committed Satz-Endzeichen (`.!?`) oder ein echter Zeilenumbruch
+  räumt previousWord/previousPreviousWord, das erste Wort des Folgesatzes lernt kein Bigramm/Trigramm gegen das
+  letzte Wort des Vorgängersatzes; die Schnitt-Frage ist wörtlich die der Auto-Caps-Bewaffnung (`sentenceStartBefore`
+  = SentenceBoundary mit D-416-Pending-Space, D-434-Abkürzungsset, C-10-Komma-Zeile), Komma ist nie ein Reset (A-02
+  unberührt), Abkürzungs-/Enumerator-Punkt behält die Kette wie er nie ein Kapital bewaffnet; zwei Stellen - `handlePunctuationDelimiter`
+  (vor `armShiftForNextWord`, damit die Leiste den geräumten Kontext schon zeichnet) und der Enter-Newline-Zweig
+  (`handleEnter`, mit Re-Render); bereits gelernte Zeilen bleiben] - IMPLEMENTIERT, Geräte-Abnahme ausstehend.**
+  Nutzer-Anfrage (2026-12-11, als Verdacht formuliert und im Chat vorab bestätigt): "Kann es sein, dass ein Punkt,
+  Ausrufezeichen oder Fragezeichen Bigramme nicht trennt? Wenn ich einen Satz beende, ist das nächste Wort komplett
+  random. Hier ein Bigramm zu speichern für das letzte Wort des vorherigen Satzes und das erste Wort des Folgesatzes,
+  ist sinnbefreit." Das gemeldete Chips-Bild (nach "grünen": und/Der/Tor/machen/Mit/die/in/Koalition) entsprach exakt
+  der Befundklasse: sentence-openers als Trigramm-/Bigramm-Folgewörter.
+  Befund (re-lokalisiert, vor dem Anfassen): `previousWord = null` existiert im ganzen Service nur an drei Stellen -
+  Feldwechsel, externe Cursor-Änderung, die G-02-Wortlösch-Geste (S-07s eigene Reset-Liste); ein Satz-Endzeichen
+  fehlt. Der Pfad: `handlePunctuationDelimiter` → `finalizeAndCommit` → `commitComposingToken` → `learnWord(finalWord)`
+  (mit echtem Mid-Sentence-Kontext, korrekt) → die Kette schiebt bedingungslos weiter (learnWord :9830-9831) → das
+  Folgewort lernt "Ende. Nächstes" als Bigramm UND Trigramm (`learnContext`, SqliteDictionaryStore). Die Ironie:
+  `learnWord` liest `tokenSentenceStart` an derselben Stelle (D-404 category hint, "am Satzanfang ist jedes Wort groß,
+  egal welche Wortart") - aber die Konsequenz für die N-Gramme zog niemand. Die gebündelten bigram.tsv-Korpora wurden
+  offline MIT Satzgrenzen-Wächter gebaut (Guide §3/M4); nur der Runtime-Lernpfad hatte den Wächter nicht. Die gespeicherten
+  Learned-Keys sind Fold-Keys (`.lowercase()` in putBigram/putTrigramInternal) - die zweite Hälfte des Verdachts
+  ("das Folgewort wird groß gespeichert") ist damit entkräftet; die Kontamination landet still im Count legitimer
+  Fold-Paare. Die Groß-Chips (Der/Mit-Klasse) im gemeldeten Bild sind D-583/D-629s dokumentierte learned-Relic-Surfaces
+  (canonicalWordFor über persönliche Case-Override-Einträge), nicht das Speicherformat.
+  Umsetzung: zwei Schnitt-Stellen, beide hinter dem Commit des eigenen Wortes (sein Mid-Sentence-Bigramm lernt es
+  korrekt), beide mit derselben Live-Ableitung, die die Kapitalisierung längst benutzt - "die Kette kappt genau dort,
+  wo das Auto-Caps bewaffnet": (1) `handlePunctuationDelimiter` nach `finalizeAndCommit`, bewusst VOR `armShiftForNextWord`,
+  damit dessen Render-Pass die Leiste schon ohne die Alt-Chips zeichnet; `raw != ','` als billiger Vor-Guard, die
+  `sentenceStartBefore`-Ableitung entscheidet (Komma fällt strukturell durch - kein Terminator, kein Line-Start);
+  (2) der `handleEnter`-Newline-Zweig nach `finalizeAndCommit(ic, "\n")` mit `showSuggestions()`-Re-Render (der
+  Commit-eigene Render lief mit altem Kontext; ein bewusster Zeilenumbruch ist ein Satzanfang nach §6 Regel 2, die
+  C-10-Anrede-Komma-Zeile behält die Kette). Reihenfolge-Nachweis, nicht angenommen: `finalizePendingGlideCommit`
+  läuft am Kopf von `handleKey` - ein Glide-Pending-Wort lernt mit seinem echten Kontext, BEVOR der Reset die
+  weitergereichte Kette kappt. Undo-Interplay geprüft: das A-07-Fenster schließt am Satzzeichen selbst (non-whitespace
+  Keystroke), die Chain-Restore-Pfade des Undo können nach dem Reset nicht mehr feuern.
+  Bewusste Grenze: bereits gelernte Cross-Sentence-Zeilen sind rückwirkend nicht identifizierbar (kein Timestamp der
+  Satzstruktur, Fold-Keys) - der Fix stoppt nur neues; die Bestands-Kontamination verblasst über Vergessen (W-01/Editor)
+  bzw. bleibt bis zu einer künftigen Datenhygiene-Runde. Tests: keine neuen - beide Stellen sind Service-Commit-Glue
+  (die No-Service-Harness-Konvention), das entscheidende reine Stück ist `SentenceBoundary` selbst, unverändert und
+  bereits gepinnt. Vollsuite grün (Debug-Variante, 0 Fehler), `:app:assembleRelease` grün. Topics D-651-Zeile,
+  History §648, Spec S-07-D-651-Addendum. Bump 1.5.6 -> 1.5.7 (690 -> 691) als eigener Commit nach der grünen Suite,
+  vor dem Device-Glance-Build (rules/version-bump.md) - das 1.5.6/690-Slot ging an den parallel gelandeten
+  D-641-Device-Glance-Bump (§647), diese Runde zählt einfach weiter. Geräteläufe: "grünen. " → die Leiste am Pending-Space zeigt
+  KEINE random Folgewörter mehr; "Ende. Nächstes" tippen → im Learned-Bestand entsteht kein ende→nächstes-Zein
+  (Diagnose/Editor-Gegenprobe); "usw. das" lernt weiterhin usw→das (Abkürzung); "Ende, nächstes" lernt weiterhin
+  ende→nächstes (Komma, A-02); ein Zeilenumbruch kappt ebenso. Push fährt der Nutzer selbst.
+
+
 - **D-648 [LLM-Chips Amber: der schmale Herkunfts-Kanal an der Tier-3-Merge/Render-Naht - `Suggestion` bleibt origin-free (D-624), ein render-only `fromLlm`-Flag auf `DisplayItem`, abgeleitet vom reinen `Tier3OriginMarking` (LLM-only = die Tier-3-Surfaces abzüglich des Tier-1-Fensters, case-insensitive, Agreement bleibt weiß), der Service hält die Menge pro Outcome und räumt sie an jeder `lastTier3Result`-Reset-Stelle, `showSuggestions` markiert vor der Casing-Re-Derivation, und die Amber-Farbe läuft als neue Skin-Semantik `barTier3Text` (#B8860B hell / #D4A017 dunkel, vom Gboard-Skin geerbt) durch den PR-30-In-Place-Fluss; M0 des Schlussakts, Fundament der M1-Färbung] - IMPLEMENTIERT, Geräte-Abnahme ausstehend (Chip M0 des Plans `llm-casus-next-word.md`).**
   Ursprung (2026-12-10): "Jeder Chip, der vom LLM kommt, soll Amber gefärbt werden, damit ich erkennen
   kann, dass er nicht aus dem dict oder den learnt words kommt." — mit der Nutzer-Entscheid, diese Hälfte

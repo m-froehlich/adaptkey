@@ -1408,7 +1408,14 @@ app's established soft-preference
 philosophy for a more-specific-but-sparse signal, see S-01/A-05). The trigram table starts empty and grows
 purely from the user's own typing (no bundled trigram data is shipped); a two-word context resets everywhere
 the existing one-word bigram context already does (field change, an external caret move, the G-02 whole-word
-delete).
+delete), and since D-651 also at every genuine sentence boundary: a committed `.`/`!`/`?` terminator or a
+deliberate line break clears previousWord/previousPreviousWord, so the next sentence's first word never
+learns a bigram/trigram against the previous sentence's last word. The cut asks exactly the question the
+capitalisation arming already asks (`SentenceBoundary` with the D-416 pending-terminator space, the D-434
+abbreviation set and the C-10 comma-line exception) - the chain now cuts precisely where the auto-capital
+arms: a comma is never a reset (A-02 unchanged), and an abbreviation/enumerator period (`usw.`, `1.`) keeps
+the chain like it never arms a capital. Already-learned pairings are untouched; the cut only stops new
+cross-sentence rows from forming.
 
 D-365: a self-learned bigram's own raw reinforcement count (+1 per use) is rescaled the same way D-411
 already rescales a learned unigram - log-scaled so a well-established personal pairing (50 uses, matching
