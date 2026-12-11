@@ -30814,3 +30814,42 @@ suite green (debug variant, 0 failures). Bump 1.5.8 -> 1.5.9 (692 -> 693) rides 
 installs 693 FRESH and checks both rounds at once: the provider-build line reads built=true, refines
 show amber chips, "Der Anstrich eines grünen " shows amber casus continuations, and the settings row
 says "Bereit" only when the provider truly stands. Push rides the user's explicit instruction.
+
+---
+
+## §651 - the regex flag the device refuses: the tokenizer's whitespace semantics go explicit (device round, finding 4)
+
+Finding 3's honest screen did its job on the first try: the user read `ExceptionInInitializerError:
+null` off the model screen, and the finding-2 line's new frames+cause tail named the full truth -
+`NoClassDefFoundError: BpeTokenizer frames=[Tier3TokenizerParser.parse <- Tier3TokenizerLoader.load <-
+OnnxTier3Provider$Companion.createIfAvailable <- ...] cause=ExceptionInInitializerError: null
+cause=IllegalArgumentException: UNICODE_CHARACTER_CLASS flag not supported`.
+
+The whole story collapses into one line. BpeTokenizer's static initialiser compiles the GPT-2
+pre-tokenisation regex with the UNICODE_CHARACTER_CLASS flag; the user's API 37 device refuses that
+flag outright; the class dies on first touch, ART marks it erroneous, and every later attempt saw only
+the NoClassDefFoundError shadow (finding 2) - which is why the rebuilt APKs' healthy dex entries never
+helped and why the whole LLM, refine and next-word alike, had never once run on this device. The
+origin perception of 2026-12-07 ("the LLM is not used at all") was exactly right from the start.
+
+The fix removes the platform dependence instead of working around it: the flag only widens \s and \S
+beyond ASCII (explicit \p{...} properties are always Unicode-aware), so the reference semantics are
+written out directly - Unicode White_Space (TAB-LF-VT-FF-CR, SPACE, NEL, NBSP, the line/paragraph
+separators, the Z-category spaces) plus Python's own 001C-001F separators, spelled as explicit ranges
+in one constant the pattern interpolates. One pattern everywhere: the parity tests (golden vectors
+from the reference tokenizer) and the device now compile the exact same regex - no flag, no divergence,
+no fallback cascade.
+
+The tricky part was finding a pin that can actually SEE the difference: the pattern's own optional
+leading space absorbs most divergence cases into identical pieces, and the honest distinguisher turned
+out to be an exotic whitespace directly followed by a punctuation run - NBSP before a comma splits as
+its own whitespace piece under the reference semantics and glues onto the punctuation run under
+ASCII-only \s. BpeTokenizerTest +1 pins exactly that (a hand-built vocab of all four pieces' byte-level
+forms; only the reference segmentation yields all four ids).
+
+Full suite green (debug variant, 0 failures). Bump 1.5.9 -> 1.5.10 (693 -> 694) rides its own commit -
+the 693 rounds (finding 2's keep rule + frames/cause line, finding 3's honest screens) ride along, so
+the device cycle installs 694 FRESH and reads: the provider line built=true (the ONNX session itself is
+then the first genuinely unverified station on the way), the row says "Bereit", refines show amber
+chips, "Der Anstrich eines grünen " shows amber casus continuations. Push rides the user's explicit
+instruction.

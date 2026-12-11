@@ -1198,6 +1198,19 @@ gelöst.** Device-Runde: größtenteils bestätigt (Chips, Kontraktionen, stille
   Gerät nimmt beide Runden auf einem 693-Frischinstall ab (built=true, Amber-Chips, „Der Anstrich
   eines grünen ", und der Button sagt „Bereit" nur, wenn der Provider wirklich steht). Push fährt
   der Nutzer.
+  Geräterunde Befund 4 (2026-12-11, 1.5.9/693): der neue Screen-Zustand leistete sich selbst — der
+  Nutzer las `ExceptionInInitializerError: null` vom Modell-Screen, die Log-Zeile benannte den vollen
+  Tatbestand (`... cause=IllegalArgumentException: UNICODE_CHARACTER_CLASS flag not supported`):
+  BpeTokenizer's statischer Initialisierer kompiliert den GPT-2-Pre-Tokenisierungs-Regex mit dem
+  UNICODE_CHARACTER_CLASS-Flag, die API-37-Runtime des Geräts lehnt das Flag ab, die Klasse starb beim
+  ersten Berühren und hinterließ den NoClassDefFoundError-Schatten aus Befund 2 — das LLM war auf dem
+  Gerät nie lauffähig, die Ursprungs-Wahrnehmung vom 7.12. vollständig bestätigt. Reparatur: das Flag
+  weg, seine Semantik explizit — \s/\S stehen jetzt als White_Space-Zeichenbereiche (inkl. Pythons
+  001C-001F) direkt im Pattern, referenzgetreu, plattformunabhängig, ein Pattern für Tests und Gerät.
+  Tests: BpeTokenizerTest +1 (der NBSP-vor-Satzzeichen-Pin — die Konstellation, die die Semantiken
+  sichtbar unterscheidet). Bump 1.5.9 -> 1.5.10 (693 -> 694) als eigener Commit; die 693er-Runden
+  fahren mit. Gerät: 694 frisch installieren — built=true, Button „Bereit", Amber-Chips; die
+  ONNX-Session ist danach die erste wirklich unbestätigte Station auf dem Weg. Push fährt der Nutzer.
 
 
 - **D-650 [Passwortfelder-Hygiene: ein gemeinsamer `isPasswordField`-Feldbegriff in `onStartInput` (neben urlMode/emailMode, aus dem rohen InputType über `LoginFieldDetector.isPasswordField` - alle drei Passwort-Variantenfamilien inkl. VISIBLE_PASSWORD und Number-PIN), die ganze Auto-Space-Linie D-262/D-416/D-320 dort unterdrückt (kein Arming - das war schon geguardet - und kein verzögertes Einfügen mehr: die drei Materialisierungsstellen hinter dem neuen `DeferredSpacePolicy`-Gate), ausstehende Arming-Zustände sterben explizit beim Feldwechsel, und das M2-Audit über die ganze Mechanismus-Liste - Doppelt-Shift + D-646-Migration im Passwortfeld no-op, der Rest bestätigt-geguardet; D-150-Log-Ausschluss unberührt] - RESOLVED, device-confirmed (2026-12-11, Gerätezyklus auf 1.5.1/685: "Perfekt. Geht alles. Bitte abschließen." - alle Geräteläufe bestätigt): Reihenfolge-Chip 15 der erweiterten Runde, Plan `password-field-hygiene.md` nach done/ verschoben (ABGESCHLOSSEN-Header).**

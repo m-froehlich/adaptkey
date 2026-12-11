@@ -242,6 +242,27 @@ Die §2-Fragen sind entschieden; M0–M3 bauen gegen genau diese Antworten:
   Commit — der 692er-Slot (Befund 2) ist am Gerät noch nicht abgenommen und fährt mit; das Gerät
   nimmt beide Runden auf einem 693-Frischinstall ab (built=true, Amber-Chips, „Der Anstrich eines
   grünen ", und der Button sagt „Bereit" nur, wenn der Provider wirklich steht).
+- **Geräterunde, Befund 4 (2026-12-11, 1.5.9/693) + Regex-Flag-Abschied:** die Screen-Ehrlichkeit
+  lieferte sofort die ursprüngliche Ursache: der Modell-Screen zeigte `ExceptionInInitializerError:
+  null`, die Log-Zeile mit frames+cause den vollen Tatbestand — `NoClassDefFoundError: BpeTokenizer
+  frames=[Tier3TokenizerParser.parse <- Tier3TokenizerLoader.load <- createIfAvailable <- ...]
+  cause=ExceptionInInitializerError: null cause=IllegalArgumentException: UNICODE_CHARACTER_CLASS flag
+  not supported`. Damit ist die ganze Kette seit dem allerersten Import erklärt: BpeTokenizer's
+  statischer Initialisierer kompiliert den GPT-2-Pre-Tokenisierungs-Regex mit dem
+  UNICODE_CHARACTER_CLASS-Flag, die Runtime des Geräts (API 37) lehnt das Flag ab, die Klasse stirbt
+  beim ersten Berühren, ART markiert sie fehlerhaft, jeder weitere Versuch sieht nur noch den
+  NoClassDefFoundError-Schatten (Befund 2) — das LLM ist auf diesem Gerät nie gelaufen, die
+  Ursprungs-Wahrnehmung vom 7.12. war exakt richtig. Die Reparatur nimmt dem Pattern die
+  Plattform-Abhängigkeit ganz: das Flag wirkt nur auf \s/\S, und genau deren Unicode-Semantik
+  (White_Space plus Pythons 001C-001F) steht jetzt als explizite Zeichenbereiche im Pattern —
+  referenzgetreu, auf jeder Plattform identisch, ohne jedes Flag, keine Fallback-Kaskade: ein Pattern,
+  überall dasselbe, und die Parity-Tests (golden vectors) laufen mit exakt dem, was das Gerät
+  kompiliert. Test: `BpeTokenizerTest` +1 (der scharfe Pin — NBSP spaltet vor der Satzeichen-Gruppe
+  wie die Referenz; der optionale Leading-Space des Musters schluckt die harmlosen Fälle, nur diese
+  Konstellation unterscheidet die Semantiken sichtbar). Bump 1.5.9 -> 1.5.10 (693 -> 694) als eigener
+  Commit — die 693er-Runden (Befund 2+3) fahren unverändert mit; das Gerät nimmt alles auf einem
+  694-Frischinstall ab: Provider-Zeile `built=true` (die ONNX-Session selbst ist danach die nächste
+  unbestätigte Station), Button „Bereit", Amber-Chips.
 - Gerät (M0): installiertes Modell + aktives C-06 → Wort tippen, das Refines auslöst → LLM-Chips stehen
   amber, dict-/learned-Chips unverändert, Skin-Wechsel hält die Rolle, dunkles Theme liest sich sauber.
 - Gerät (M1-M3): "Ich habe den" → amber Chip mit akkusativisch-maskuliner Fortsetzung; Annahme lernt das
