@@ -421,8 +421,29 @@ android {
         // raw= line reads the quality, and the value question ("weit entfernt von einem Mehrwert")
         // is decided on the device, not in code. No other change - the APK follows this commit.
         // Push rides the user's explicit instruction.
-        versionCode = 699
-        versionName = "1.5.15"
+        // D-641: the device-round finding-10 bump (2026-12-11) - raw continuation wins: the next-word
+        // path drops the instruction frame entirely. The device answer to the truth sentences
+        // (decision A): "keine Amber Chips" - the log named the reason (answer empty raw=Der
+        // Anstrich eines grünen Tors.: the model echoed the context instead of answering the comma
+        // list), the ChatML frame proved structurally intact (the assets vocab.json carries the
+        // specials with ids 0/1/2), and the 360M simply does not follow the list instruction at this
+        // size - while its raw continuations (Der Anstrich eines grünen -> Tors.) were grammatically
+        // perfect. The user's decision: raw continuation. The rebuild: the request without
+        // knownContinuations, the raw-window prompt, the letter-run answerShapeReached, the
+        // raw-continuation parser with first-words candidates and an early cap exit, the answer
+        // without known bookkeeping, the dispatch without the injection constant. Code + tests
+        // committed green in the preceding commits 42b35a99 (code) / d23392be (docs). One bump for
+        // the device glance as its own commit, after the green full suite (debug variant, 2,501
+        // tests, 0 failures) and a green :app:assembleRelease, per rules/version-bump.md. Patch step
+        // within the 1.5.x scheme (1.5.15 -> 1.5.16); versionCode simply keeps counting up
+        // (699 -> 700). The 699 round (ChatML + early stop) rides the 700 build unchanged (the
+        // fc9c31cc slot-collision precedent), so the device cycle installs 700 FRESH and drives the
+        // truth sentences again: "Der Anstrich eines grünen " shows the model's natural continuation
+        // as amber chips beside the white own bigrams, and the ms=/raw= lines measure latency and
+        // quality - the value question is decided on the device. No other change - the APK follows
+        // this commit. Push rides the user's explicit instruction.
+        versionCode = 700
+        versionName = "1.5.16"
         // The ONNX Runtime native libs (tier-3 mini-LLM) ship per ABI; keep only the ones real phones
         // use (arm64 + 32-bit arm), dropping the emulator-only x86/x86_64 libs (~43 MB). Device testing
         // of tier 3 therefore needs an arm device, not an x86_64 emulator.
