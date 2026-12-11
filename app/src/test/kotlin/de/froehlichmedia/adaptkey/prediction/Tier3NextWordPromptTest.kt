@@ -22,16 +22,21 @@ class Tier3NextWordPromptTest {
     ) = Tier3NextWordRequest(sentence, previousWord, known)
     
     @Test
-    fun `the prompt carries the context, the known continuations and the positional instruction`() {
+    fun `the prompt uses the model's native ChatML frame with the positional instruction inside`() {
         val prompt = Tier3NextWordPrompt.build(request(sentence = "Ich habe gestern den"))
         
+        // D-641 finding 9: SmolLM2-Instruct answers with far more discipline inside its native ChatML
+        // frame than to an instruction appended to raw text.
+        assertTrue(prompt.startsWith("<|im_start|>system\n"))
+        assertTrue(prompt.contains("kommagetrennten deutschen Wörtern"))
+        assertTrue(prompt.contains("<|im_start|>user\n"))
         assertTrue(prompt.contains("Satz: Ich habe gestern den"))
         assertTrue(prompt.contains("Bekannte Fortsetzungen: neuen, Hund"))
         assertTrue(prompt.contains("zuerst die bekannten Fortsetzungen"))
         assertTrue(prompt.contains("Kasus"))
         assertTrue(prompt.contains("${Tier3NextWordPrompt.EXTRA_WORDS_REQUESTED} weitere"))
         assertTrue(prompt.contains("mit Kommas getrennt"))
-        assertTrue(prompt.trimEnd().endsWith("Antwort:"))
+        assertTrue(prompt.trimEnd().endsWith("<|im_start|>assistant"))
     }
     
     @Test
@@ -84,5 +89,27 @@ class Tier3NextWordPromptTest {
         
         val contextLine = prompt.lineSequence().first { it.startsWith("Satz: ") }
         assertTrue(contextLine.length <= "Satz: ".length + 64 + 12)
+    }
+    
+    // D-641 finding 9 pins: the early-stop shape check - the decode ends once the answer holds the
+    // known continuations plus the model's own words, comma-separated; blank segments do not count.
+    
+    @Test
+    fun `the answer shape is reached at known plus extra words`() {
+        val text = "Landes, deutschen, Jahres, bekannt, Menschen, Parteien"
+        assertTrue(Tier3NextWordPrompt.answerShapeReached(text, knownCount = 3))
+    }
+    
+    @Test
+    fun `a shorter answer has not reached the shape yet`() {
+        assertFalse(Tier3NextWordPrompt.answerShapeReached("Landes, deutschen", knownCount = 3))
+    }
+    
+    @Test
+    fun `blank comma segments do not count as answer words`() {
+        val text = "Landes, , deutschen, , Jahres"
+        assertFalse(Tier3NextWordPrompt.answerShapeReached(text, knownCount = 3))
+        val padded = "Landes , deutschen , Jahres , bekannt , Menschen , Parteien"
+        assertTrue(Tier3NextWordPrompt.answerShapeReached(padded, knownCount = 3))
     }
 }

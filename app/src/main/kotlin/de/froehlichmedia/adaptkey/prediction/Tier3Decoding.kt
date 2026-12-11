@@ -39,6 +39,6 @@ data class Tier3Decoding(
          * continuations plus the model's own words (§2a: up to [Tier3NextWordPrompt.EXTRA_WORDS_REQUESTED]
          * extras), so it needs roughly twice the refine generation's tokens to say it.
          */
-        val NEXT_WORD = Tier3Decoding(maxNewTokens = 16, numCandidates = MAX_CANDIDATES)
+        val NEXT_WORD = Tier3Decoding(maxNewTokens = 12, numCandidates = MAX_CANDIDATES)
     }
 }

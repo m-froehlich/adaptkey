@@ -53,9 +53,17 @@ class OnnxCausalLmSession(modelPath: String) : AutoCloseable {
      * @param promptIds the prompt token ids
      * @param maxNewTokens the maximum number of tokens to generate
      * @param stopIds token ids that end generation (e.g. eos) when produced
+     * @param earlyStop optional shape check over the generated ids so far - called after every token;
+     *        returning true ends the run early (D-641 finding 9: the next-word answer shape is
+     *        satisfied long before the token budget drains, and draining it was the reported ~2 s)
      * @return the generated token ids (excluding the prompt)
      */
-    fun generate(promptIds: IntArray, maxNewTokens: Int, stopIds: Set<Int>): IntArray {
+    fun generate(
+        promptIds: IntArray,
+        maxNewTokens: Int,
+        stopIds: Set<Int>,
+        earlyStop: ((IntArray) -> Boolean)? = null
+    ): IntArray {
         val generated = ArrayList<Int>(maxNewTokens)
         var currentIds = LongArray(promptIds.size) { promptIds[it].toLong() }
         var pastLength = 0
@@ -110,6 +118,9 @@ class OnnxCausalLmSession(modelPath: String) : AutoCloseable {
                 
                 generated.add(nextToken)
                 if (nextToken in stopIds) {
+                    break
+                }
+                if (earlyStop != null && earlyStop(generated.toIntArray())) {
                     break
                 }
                 currentIds = longArrayOf(nextToken.toLong())

@@ -20,6 +20,16 @@ class Tier3DecodingTest {
     }
     
     @Test
+    fun `the next-word budget stays lean`() {
+        // D-641 finding 9: the next-word answer shape (known continuations + own words) is satisfied
+        // long before a large budget drains - the decode early-stops on the shape, and the budget is
+        // the worst-case cap. 12 keeps the reported ~2 s pop-in bounded.
+        val decoding = Tier3Decoding.NEXT_WORD
+        assertEquals(12, decoding.maxNewTokens)
+        assertEquals(Tier3Decoding.MAX_CANDIDATES, decoding.numCandidates)
+    }
+    
+    @Test
     fun `maxNewTokens must be within range`() {
         assertThrows(IllegalArgumentException::class.java) { Tier3Decoding(maxNewTokens = 0) }
         assertThrows(IllegalArgumentException::class.java) { Tier3Decoding(maxNewTokens = Tier3Decoding.MAX_NEW_TOKENS + 1) }

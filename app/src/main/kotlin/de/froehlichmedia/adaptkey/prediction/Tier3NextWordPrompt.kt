@@ -24,6 +24,11 @@ object Tier3NextWordPrompt {
     /** How many of the model's OWN words the prompt asks for, on top of the known continuations. */
     const val EXTRA_WORDS_REQUESTED = 3
     
+    /** D-641 finding 9: the ChatML system line - the answer discipline lives here, once. */
+    private const val SYSTEM_LINE =
+        "Du bist die Vorschlags-Engine einer deutschen Tastatur. Du antwortest ausschließlich " +
+            "mit kommagetrennten deutschen Wörtern - ohne Sätze, ohne Erklärungen."
+    
     /**
      * Builds the next-word prompt from a request.
      *
@@ -39,11 +44,33 @@ object Tier3NextWordPrompt {
         } else {
             "Bekannte Fortsetzungen: ${request.knownContinuations.joinToString(", ")}\n"
         }
-        return "Satz: $context\n" +
+        val task = "Satz: $context\n" +
             knownLine +
             "Setze den Text fort: zuerst die bekannten Fortsetzungen, an den Kasus des Textes " +
             "angepasst (unverändert, wenn bereits richtig), dann $EXTRA_WORDS_REQUESTED weitere " +
-            "passende Wörter. Alles mit Kommas getrennt, ohne weiteren Text:\nAntwort:"
+            "passende Wörter. Alles mit Kommas getrennt, ohne weiteren Text."
+        // D-641 finding 9 (device): the model is SmolLM2-INSTRUCT - it answers with far more answer
+        // discipline inside its native ChatML frame than to an instruction appended to raw text (the
+        // raw frame produced off-target words seconds late). The tokenizer encodes the special tokens
+        // verbatim, and the decode loop already stops on <|im_end|>.
+        return "<|im_start|>system\n" + SYSTEM_LINE + "<|im_end|>\n" +
+            "<|im_start|>user\n$task<|im_end|>\n" +
+            "<|im_start|>assistant\n"
+    }
+    
+    /**
+     * D-641 finding 9: true when the decoded answer already carries the full answer shape - at least
+     * the known continuations plus the model's own words, comma-separated. Pure; the decode loop's
+     * early-stop calls this per token, so the typical run ends after the answer words instead of
+     * draining the whole token budget (the reported ~2 s pop-in).
+     *
+     * @param decodedText the decoded generated tokens so far
+     * @param knownCount how many known continuations were injected
+     * @return true when the comma-separated answer holds the expected number of words
+     */
+    internal fun answerShapeReached(decodedText: String, knownCount: Int): Boolean {
+        val words = decodedText.split(',').count { it.isNotBlank() }
+        return words >= knownCount + EXTRA_WORDS_REQUESTED
     }
     
     /**
