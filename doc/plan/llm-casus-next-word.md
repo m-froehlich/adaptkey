@@ -377,6 +377,24 @@ Die §2-Fragen sind entschieden; M0–M3 bauen gegen genau diese Antworten:
   1.5.16 (699 -> 700) als eigener Commit — die 699er-Runde (ChatML/Early-Stop) fährt mit. Gerät:
   700 frisch installieren — die WAHRHEITSSÄTZE fahren wieder; die Mehrwert-Frage (Latenz via ms=,
   Qualität via raw=) entscheidet auf dem Gerät.
+- **Geräterunde, Befund 11 (1.5.16/700) + Modell-Austauschbarkeit:** die Wahrheitssätze stehen — Amber
+  kommt — und der Nutzer peilt das größere Modell an: „Zumindest sollten wir es einmal einbauen
+  parallel zum 360M. Ist es schnittstellenkompatibel?" Antwort verifiziert: Tokenizer (gleiches
+  Vokabular), Prompts, Parser, Gates, Guard, Merge — alles modellunabhängig ✓; die EINE Ausnahme war
+  die hart verdrahtete Architektur in OnnxCausalLmSession (32 Layer / 5 KV-Heads / Head-Dim 64 =
+  360M; der 1,7B hat andere Abmessungen). Fix: die Architektur wird aus den Session-Metadaten
+  ABGELEITET (Layer-Anzahl aus der past_key_values.N.key-Familie, KV-Heads/Head-Dim aus der
+  deklarierten Shape des ersten Key-Inputs, Legacy-Fallbacks 32/5/64) — die Session ist damit
+  modellagnostisch, und die Provider-Bau-Zeile trägt die abgeleitete Architektur (arch=…) zur
+  Geräteseit-Verifikation. Dazu der zweite Download-Button auf dem Modell-Screen:
+  SmolLM2-1.7B-Instruct q4f16 (~1,1 GB, gleiche Export-Pipeline, auf HF verifiziert) neben dem 360M —
+  gleiche Tokenizer-Assets, gleicher Import-Fluss, Austausch = Datei austauschen. Latenz-Erwartung
+  ehrlich: ~4× Parameter → spürbar trägere Decode; der Early-Stop dämpft. Tests:
+  OnnxCausalLmSessionTest +3 (Ableitung aus 1,7B-Metadaten 24/8/64, aus 360M-Metadaten 32/5/64,
+  Fallback bei unbekannten Dims). Bump 1.5.16 -> 1.5.17 (700 -> 701) als eigener Commit. Gerät:
+  701 installieren, den 1,7B herunterladen und importieren (360M bleibt als Datei im
+  Download-Verzeichnis zurückwechselbar), `built=true arch=layers=24 kvHeads=8 headDim=64` im Log
+  lesen und die Qualität gegen die ~1s-Messung des 360M stellen.
 - Gerät (M0): installiertes Modell + aktives C-06 → Wort tippen, das Refines auslöst → LLM-Chips stehen
   amber, dict-/learned-Chips unverändert, Skin-Wechsel hält die Rolle, dunkles Theme liest sich sauber.
 - Gerät (M1-M3): "Ich habe den" → amber Chip mit akkusativisch-maskuliner Fortsetzung; Annahme lernt das

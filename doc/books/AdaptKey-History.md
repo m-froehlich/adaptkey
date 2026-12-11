@@ -31048,3 +31048,35 @@ Full suite green (debug variant, 0 failures). Bump 1.5.15 -> 1.5.16 (699 -> 700)
 truth sentences again: "Der Anstrich eines grünen " should now show the model's natural continuation
 as amber chips beside the white own bigrams, and the `ms=`/`raw=` lines measure latency and quality -
 the value question is decided on the device. Push rides the user's explicit instruction.
+
+---
+
+## §658 - the session derives its own architecture: SmolLM2-1.7B becomes a file swap (device round, finding 11)
+
+The amber chips stood in the truth sentences, and the user aimed at the bigger model: "Zumindest
+sollten wir es einmal einbauen parallel zum 360M. Ist es schnittstellenkompatibel?" The verified
+answer: everything BUT one file is model-agnostic already - same SmolLM2 tokenizer assets (vocab,
+merges, specials), same prompts, parsers, gates, health guard, merge and amber marking; the one
+exception was the hardcoded architecture in OnnxCausalLmSession (LAYERS=32, KV_HEADS=5, HEAD_DIM=64 -
+the 360M's; the 1.7B has different dimensions and would have failed its first Run). The target model
+was verified on Hugging Face: SmolLM2-1.7B-Instruct ships model_q4f16.onnx (~1.1 GB) from the same
+export pipeline with the same input naming scheme.
+
+The fix derives the architecture from the session's own metadata instead of constants: the layer
+count from the `past_key_values.N.key` input family, the KV-head and head-dim dims from the declared
+shape of the first key input (concrete dims; the sequence dim stays symbolic), with the original
+360M values as fallbacks for unknown metadata. The session exposes the derived architecture, and the
+provider-build diagnostic line carries it (`arch=layers=... kvHeads=... headDim=...`) so the device
+cycle verifies the derivation on the first build after a swap. The model screen gains a second
+download button for the 1.7B variant (~1.1 GB - the honest cost, next to the ~4x-slower decode on
+the phone CPU that the early-stop can only soften), wired to the same browser-download + import flow;
+the import replaces the current model file (single model slot) and clearing the generation history
+grants the guard's fresh trial automatically.
+
+Tests: OnnxCausalLmSessionTest +3 - the derivation pinned for 1.7B-style metadata (24 layers, 8 KV
+heads, head-dim 64), for the 360M's own metadata (32/5/64), and the legacy fallback when the metadata
+carries unknown dims. Full suite green (debug variant, 0 failures). Bump 1.5.16 -> 1.5.17 (700 ->
+701) rides its own commit - the 700 round (raw continuation) rides along. The device cycle installs
+701 FRESH, downloads and imports the 1.7B (the 360M file stays in the Downloads directory as the
+fallback), reads `built=true arch=layers=24 kvHeads=8 headDim=64`, and judges quality against the
+~1 s the 360M measured. Push rides the user's explicit instruction.

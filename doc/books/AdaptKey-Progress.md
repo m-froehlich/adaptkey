@@ -1263,6 +1263,13 @@ gelöst.** Device-Runde: größtenteils bestätigt (Chips, Kontraktionen, stille
   (komplett umgeschrieben, u. a. „Tors."-Kasus-Pin) — unterwegs zwei eigene Testfehler korrigiert.
   Bump 1.5.15 -> 1.5.16 (699 -> 700) als eigener Commit. Gerät: 700 frisch installieren — die
   WAHRHEITSSÄTZE fahren; Mehrwert-Frage via ms=/raw=. Push fährt der Nutzer.
+  Geräterunde Befund 11 (1.5.16/700): die Wahrheitssätze stehen — Amber kommt — und der Nutzer peilt
+  das größere Modell an („Ist es schnittstellenkompatibel?"): verifiziert modellunabhängig außer der
+  hart verdrahteten Session-Architektur; Fix = Ableitung aus den Session-Metadaten (Legacy-Fallbacks
+  32/5/64), arch=… in der Bau-Zeile, zweiter Download-Button (SmolLM2-1.7B-Instruct q4f16, ~1,1 GB,
+  auf HF verifiziert). Tests: OnnxCausalLmSessionTest +3. Bump 1.5.16 -> 1.5.17 (700 -> 701) als
+  eigener Commit. Gerät: 701 installieren, 1,7B herunterladen/importieren, arch-Zeile lesen und die
+  Qualität gegen die ~1s des 360M stellen. Push fährt der Nutzer.
   Geräterunde Befund 7 (2026-12-11, 1.5.12/696): zwei Schritte weiter mit Namen — die position_ids-
   Reparatur greift (das Modell rechnet), und die nächste Schicht legt sich offen: `OrtException:
   ORT_INVALID_ARGUMENT ... embed_tokens/Gather ... idx=89320 must be within [-49152, 49151]`.
