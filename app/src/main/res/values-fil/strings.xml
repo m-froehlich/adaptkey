@@ -472,5 +472,8 @@
     <string name="learned_words_export_button">I-export bilang stock TSV</string>
     <string name="learned_words_export_done">Na-export: %1$d na entry.</string>
     <string name="learned_words_export_failed">Nabigo ang pag-export.</string>
+    <string name="c06_model_pref_installed">Naka-install</string>
+    <string name="c06_model_pref_runtime_failed">Nabigo ang pag-start</string>
+    <string name="c06_model_runtime_failed">Naka-install ang model, ngunit nabigo itong i-start.</string>
 </resources>
 

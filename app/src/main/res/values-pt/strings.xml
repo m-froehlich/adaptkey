@@ -472,5 +472,8 @@
     <string name="learned_words_export_button">Exportar como TSV base</string>
     <string name="learned_words_export_done">Exportadas: %1$d entradas.</string>
     <string name="learned_words_export_failed">Falha ao exportar.</string>
+    <string name="c06_model_pref_installed">Instalado</string>
+    <string name="c06_model_pref_runtime_failed">Falha ao iniciar</string>
+    <string name="c06_model_runtime_failed">Modelo instalado, mas falhou ao iniciar.</string>
 </resources>
 

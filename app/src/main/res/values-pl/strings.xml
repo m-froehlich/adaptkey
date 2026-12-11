@@ -472,5 +472,8 @@
     <string name="learned_words_export_button">Eksportuj jako stockowy TSV</string>
     <string name="learned_words_export_done">Wyeksportowano: %1$d wpisów.</string>
     <string name="learned_words_export_failed">Eksport nie powiódł się.</string>
+    <string name="c06_model_pref_installed">Zainstalowany</string>
+    <string name="c06_model_pref_runtime_failed">Uruchamianie nie powiodło się</string>
+    <string name="c06_model_runtime_failed">Model zainstalowany, ale jego uruchomienie nie powiodło się.</string>
 </resources>
 

@@ -472,5 +472,8 @@
     <string name="learned_words_export_button">Stok TSV olarak dışa aktar</string>
     <string name="learned_words_export_done">Dışa aktarıldı: %1$d kayıt.</string>
     <string name="learned_words_export_failed">Dışa aktarma başarısız oldu.</string>
+    <string name="c06_model_pref_installed">Yüklendi</string>
+    <string name="c06_model_pref_runtime_failed">Başlatma başarısız</string>
+    <string name="c06_model_runtime_failed">Model yüklendi, ancak başlatılamadı.</string>
 </resources>
 

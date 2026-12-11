@@ -534,5 +534,8 @@
     <string name="learned_words_export_button">Als Stock-TSV exportieren</string>
     <string name="learned_words_export_done">Exportiert: %1$d Einträge.</string>
     <string name="learned_words_export_failed">Export fehlgeschlagen.</string>
+    <string name="c06_model_pref_installed">Installiert</string>
+    <string name="c06_model_pref_runtime_failed">Start fehlgeschlagen</string>
+    <string name="c06_model_runtime_failed">Modell installiert, aber der Start ist fehlgeschlagen.</string>
 </resources>
 

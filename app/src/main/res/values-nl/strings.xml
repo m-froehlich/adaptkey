@@ -472,5 +472,8 @@
     <string name="learned_words_export_button">Exporteren als stock-TSV</string>
     <string name="learned_words_export_done">Geëxporteerd: %1$d items.</string>
     <string name="learned_words_export_failed">Exporteren mislukt.</string>
+    <string name="c06_model_pref_installed">Geïnstalleerd</string>
+    <string name="c06_model_pref_runtime_failed">Starten mislukt</string>
+    <string name="c06_model_runtime_failed">Model geïnstalleerd, maar het starten is mislukt.</string>
 </resources>
 

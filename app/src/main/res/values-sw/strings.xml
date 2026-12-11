@@ -472,5 +472,8 @@
     <string name="learned_words_export_button">Hamisha kama TSV ya msingi</string>
     <string name="learned_words_export_done">Kuhamishwa: %1$d vifungu.</string>
     <string name="learned_words_export_failed">Kuhamisha kumeshindikana.</string>
+    <string name="c06_model_pref_installed">Imesakinishwa</string>
+    <string name="c06_model_pref_runtime_failed">Imeshindikuanza</string>
+    <string name="c06_model_runtime_failed">Modeli imesakinishwa, ila kuanzisha kwake kumeshindikana.</string>
 </resources>
 

@@ -472,5 +472,8 @@
     <string name="learned_words_export_button">Експортувати як базовий TSV</string>
     <string name="learned_words_export_done">Експортовано: %1$d записів.</string>
     <string name="learned_words_export_failed">Не вдалося експортувати.</string>
+    <string name="c06_model_pref_installed">Встановлено</string>
+    <string name="c06_model_pref_runtime_failed">Не вдалося запустити</string>
+    <string name="c06_model_runtime_failed">Модель встановлено, але запустити її не вдалося.</string>
 </resources>
 

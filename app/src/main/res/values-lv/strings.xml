@@ -472,5 +472,8 @@
     <string name="learned_words_export_button">Eksportēt kā stock TSV</string>
     <string name="learned_words_export_done">Eksportēts: %1$d ierakstu.</string>
     <string name="learned_words_export_failed">Eksports neizdevās.</string>
+    <string name="c06_model_pref_installed">Instalēts</string>
+    <string name="c06_model_pref_runtime_failed">Startēšana neizdevās</string>
+    <string name="c06_model_runtime_failed">Modelis instalēts, taču to neizdevās startēt.</string>
 </resources>
 

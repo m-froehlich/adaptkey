@@ -472,5 +472,8 @@
     <string name="learned_words_export_button">Eksportuoti kaip stock TSV</string>
     <string name="learned_words_export_done">Eksportuota: %1$d įrašų.</string>
     <string name="learned_words_export_failed">Eksportas nepavyko.</string>
+    <string name="c06_model_pref_installed">Įdiegta</string>
+    <string name="c06_model_pref_runtime_failed">Nepavyko paleisti</string>
+    <string name="c06_model_runtime_failed">Modelis įdiegtas, tačiau jo paleisti nepavyko.</string>
 </resources>
 

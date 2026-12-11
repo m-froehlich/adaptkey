@@ -472,5 +472,8 @@
     <string name="learned_words_export_button">Eksporter som grunn-TSV</string>
     <string name="learned_words_export_done">Eksportert: %1$d oppføringer.</string>
     <string name="learned_words_export_failed">Eksporten mislyktes.</string>
+    <string name="c06_model_pref_installed">Installert</string>
+    <string name="c06_model_pref_runtime_failed">Starten mislyktes</string>
+    <string name="c06_model_runtime_failed">Modellen er installert, men startet ikke.</string>
 </resources>
 

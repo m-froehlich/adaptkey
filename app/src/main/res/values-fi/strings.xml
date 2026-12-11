@@ -472,5 +472,8 @@
     <string name="learned_words_export_button">Vie stock-TSV:nä</string>
     <string name="learned_words_export_done">Viety: %1$d riviä.</string>
     <string name="learned_words_export_failed">Vienti epäonnistui.</string>
+    <string name="c06_model_pref_installed">Asennettu</string>
+    <string name="c06_model_pref_runtime_failed">Käynnistys epäonnistui</string>
+    <string name="c06_model_runtime_failed">Malli on asennettu, mutta sen käynnistys epäonnistui.</string>
 </resources>
 

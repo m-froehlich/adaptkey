@@ -472,5 +472,8 @@
     <string name="learned_words_export_button">Eksporter som stock-TSV</string>
     <string name="learned_words_export_done">Eksporteret: %1$d poster.</string>
     <string name="learned_words_export_failed">Eksporten mislykkedes.</string>
+    <string name="c06_model_pref_installed">Installeret</string>
+    <string name="c06_model_pref_runtime_failed">Start mislykkedes</string>
+    <string name="c06_model_runtime_failed">Modellen er installeret, men den kunne ikke startes.</string>
 </resources>
 

@@ -472,5 +472,8 @@
     <string name="learned_words_export_button">Stock TSV sifatida eksport qilish</string>
     <string name="learned_words_export_done">Eksport qilindi: %1$d yozuv.</string>
     <string name="learned_words_export_failed">Eksport amalga oshmadi.</string>
+    <string name="c06_model_pref_installed">O‘rnatilgan</string>
+    <string name="c06_model_pref_runtime_failed">Ishga tushirish amalga oshmadi</string>
+    <string name="c06_model_runtime_failed">Model o‘rnatilgan, lekin ishga tushirish amalga oshmadi.</string>
 </resources>
 

@@ -472,5 +472,8 @@
     <string name="learned_words_export_button">Exportovať ako stock TSV</string>
     <string name="learned_words_export_done">Exportované: %1$d položiek.</string>
     <string name="learned_words_export_failed">Export sa nepodaril.</string>
+    <string name="c06_model_pref_installed">Nainštalované</string>
+    <string name="c06_model_pref_runtime_failed">Spustenie sa nepodarilo</string>
+    <string name="c06_model_runtime_failed">Model je nainštalovaný, ale jeho spustenie sa nepodarilo.</string>
 </resources>
 

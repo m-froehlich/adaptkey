@@ -163,6 +163,7 @@ import de.froehlichmedia.adaptkey.prediction.Tier3Result
 import de.froehlichmedia.adaptkey.prediction.Tier3Suggestion
 import de.froehlichmedia.adaptkey.prediction.onnx.OnnxTier3Provider
 import de.froehlichmedia.adaptkey.prediction.onnx.Tier3ModelStorage
+import de.froehlichmedia.adaptkey.prediction.onnx.Tier3RuntimeState
 import de.froehlichmedia.adaptkey.settings.AdaptSettings
 import de.froehlichmedia.adaptkey.settings.CalibrationActivity
 import de.froehlichmedia.adaptkey.settings.LanguagePacksActivity
@@ -1228,6 +1229,17 @@ class AdaptKeyService : InputMethodService() {
                 diag("AdaptKeySuggest") {
                     "tier3 provider: modelInstalled=$modelInstalled built=${built != null}" +
                         (buildError?.let { " error=$it" } ?: "")
+                }
+                // D-641 finding 3: the model screens read the FILE - this is the one place that knows the
+                // RUNTIME truth, so every attempt lands in the state store (a success clears a previous
+                // failure's stale record; the store carries the SHORT error, the log line keeps the frames).
+                // Without a model nothing is recorded - createIfAvailable returns null WITHOUT a failure
+                // then, and "built" would be a lie the screens would show over an unverified provider.
+                if (modelInstalled) {
+                    Tier3RuntimeState.recordBuild(
+                        this,
+                        result.exceptionOrNull()?.let { "${it.javaClass.simpleName}: ${it.message}" }
+                    )
                 }
                 if (built != null) {
                     onnxProvider?.close()
@@ -3957,6 +3969,8 @@ class AdaptKeyService : InputMethodService() {
             loadTier3ProviderAsync()
         } else if (!installed && onnxProvider != null) {
             diag("AdaptKeySuggest") { "tier3 provider: model removed - back to the inert backend" }
+            // D-641 finding 3: no stale failure may outlive its model.
+            Tier3RuntimeState.clear(this)
             tier3Executor.execute {
                 val stale = onnxProvider
                 handler.post {

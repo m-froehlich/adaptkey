@@ -21,6 +21,7 @@ import de.froehlichmedia.adaptkey.R
 import de.froehlichmedia.adaptkey.download.DownloadFileSupport
 import de.froehlichmedia.adaptkey.prediction.onnx.Tier3ModelInstaller
 import de.froehlichmedia.adaptkey.prediction.onnx.Tier3ModelStorage
+import de.froehlichmedia.adaptkey.prediction.onnx.Tier3RuntimeState
 
 /**
  * Model-import screen for the optional tier-3 mini-LLM (§9 / C-06).
@@ -157,7 +158,14 @@ class Tier3ModelActivity : SettingsScreenActivity() {
     
     private fun refresh() {
         val installed = Tier3ModelStorage.isModelInstalled(this)
-        statusView.text = getString(if (installed) R.string.c06_model_present else R.string.c06_model_absent)
+        // D-641 finding 3: the file alone is not the truth - a model whose runtime build failed reads as
+        // failed here (with the short error), never as a ready-looking "installed".
+        val failure = if (installed) Tier3RuntimeState.failure(this) else null
+        statusView.text = when {
+            !installed -> getString(R.string.c06_model_absent)
+            failure != null -> getString(R.string.c06_model_runtime_failed) + "\n" + failure
+            else -> getString(R.string.c06_model_present)
+        }
         removeButton.isEnabled = installed && !busy
     }
     

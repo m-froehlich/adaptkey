@@ -472,5 +472,8 @@
     <string name="learned_words_export_button">Exportă ca TSV de bază</string>
     <string name="learned_words_export_done">Exportate: %1$d intrări.</string>
     <string name="learned_words_export_failed">Exportul a eșuat.</string>
+    <string name="c06_model_pref_installed">Instalat</string>
+    <string name="c06_model_pref_runtime_failed">Pornirea a eșuat</string>
+    <string name="c06_model_runtime_failed">Modelul este instalat, dar pornirea a eșuat.</string>
 </resources>
 

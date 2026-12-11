@@ -472,5 +472,8 @@
     <string name="learned_words_export_button">Izvezi kao stock TSV</string>
     <string name="learned_words_export_done">Izvezeno: %1$d unosa.</string>
     <string name="learned_words_export_failed">Izvoz nije uspio.</string>
+    <string name="c06_model_pref_installed">Instalirano</string>
+    <string name="c06_model_pref_runtime_failed">Pokretanje nije uspjelo</string>
+    <string name="c06_model_runtime_failed">Model je instaliran, ali ga pokretanje nije uspjelo.</string>
 </resources>
 

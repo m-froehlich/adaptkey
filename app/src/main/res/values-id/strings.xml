@@ -472,5 +472,8 @@
     <string name="learned_words_export_button">Ekspor sebagai TSV stok</string>
     <string name="learned_words_export_done">Diekspor: %1$d entri.</string>
     <string name="learned_words_export_failed">Ekspor gagal.</string>
+    <string name="c06_model_pref_installed">Terpasang</string>
+    <string name="c06_model_pref_runtime_failed">Gagal memulai</string>
+    <string name="c06_model_runtime_failed">Model terpasang, tetapi gagal dimulai.</string>
 </resources>
 

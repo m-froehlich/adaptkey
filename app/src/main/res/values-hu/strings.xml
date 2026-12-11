@@ -472,5 +472,8 @@
     <string name="learned_words_export_button">Exportálás stock TSV-ként</string>
     <string name="learned_words_export_done">Exportálva: %1$d bejegyzés.</string>
     <string name="learned_words_export_failed">Az exportálás nem sikerült.</string>
+    <string name="c06_model_pref_installed">Telepítve</string>
+    <string name="c06_model_pref_runtime_failed">Indítás sikertelen</string>
+    <string name="c06_model_runtime_failed">A modell telepítve van, de az indítása nem sikerült.</string>
 </resources>
 

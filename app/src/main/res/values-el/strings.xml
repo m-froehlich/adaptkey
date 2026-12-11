@@ -531,5 +531,8 @@
     <string name="learned_words_export_button">Εξαγωγή ως stock TSV</string>
     <string name="learned_words_export_done">Εξήχθησαν: %1$d καταχωρήσεις.</string>
     <string name="learned_words_export_failed">Η εξαγωγή απέτυχε.</string>
+    <string name="c06_model_pref_installed">Εγκαταστάθηκε</string>
+    <string name="c06_model_pref_runtime_failed">Αποτυχία εκκίνησης</string>
+    <string name="c06_model_runtime_failed">Το μοντέλο εγκαταστάθηκε, αλλά η εκκίνηση απέτυχε.</string>
 </resources>
 

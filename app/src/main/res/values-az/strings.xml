@@ -472,5 +472,8 @@
     <string name="learned_words_export_button">Stock TSV kimi ixrac et</string>
     <string name="learned_words_export_done">İxrac edildi: %1$d giriş.</string>
     <string name="learned_words_export_failed">İxrac alınmadı.</string>
+    <string name="c06_model_pref_installed">Quraşdırılıb</string>
+    <string name="c06_model_pref_runtime_failed">İşə salma alınmadı</string>
+    <string name="c06_model_runtime_failed">Model quraşdırılıb, lakin işə salma alınmadı.</string>
 </resources>
 

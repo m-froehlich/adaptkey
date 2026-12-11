@@ -472,5 +472,8 @@
     <string name="learned_words_export_button">Ekspordi stock TSV-na</string>
     <string name="learned_words_export_done">Eksporditud: %1$d kirjet.</string>
     <string name="learned_words_export_failed">Eksport ebaõnnestus.</string>
+    <string name="c06_model_pref_installed">Paigaldatud</string>
+    <string name="c06_model_pref_runtime_failed">Käivitamine ebaõnnestus</string>
+    <string name="c06_model_runtime_failed">Mudel on paigaldatud, kuid selle käivitamine ebaõnnestus.</string>
 </resources>
 

@@ -472,5 +472,8 @@
     <string name="learned_words_export_button">Exportera som bas-TSV</string>
     <string name="learned_words_export_done">Exporterade: %1$d poster.</string>
     <string name="learned_words_export_failed">Exporten misslyckades.</string>
+    <string name="c06_model_pref_installed">Installerad</string>
+    <string name="c06_model_pref_runtime_failed">Starten misslyckades</string>
+    <string name="c06_model_runtime_failed">Modellen är installerad, men startningen misslyckades.</string>
 </resources>
 

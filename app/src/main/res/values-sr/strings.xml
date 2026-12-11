@@ -472,5 +472,8 @@
     <string name="learned_words_export_button">Извези као сток TSV</string>
     <string name="learned_words_export_done">Извезено: %1$d уноса.</string>
     <string name="learned_words_export_failed">Ивоз није успео.</string>
+    <string name="c06_model_pref_installed">Инсталиран</string>
+    <string name="c06_model_pref_runtime_failed">Покретање није успело</string>
+    <string name="c06_model_runtime_failed">Модел је инсталиран, али његово покретање није успело.</string>
 </resources>
 
