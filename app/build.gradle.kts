@@ -373,8 +373,27 @@ android {
         // shows amber completions on Anstri/Regenb - amber only for LLM-only words, agreement stays
         // white. No other change - the APK follows this commit. Push rides the user's explicit
         // instruction.
-        versionCode = 696
-        versionName = "1.5.12"
+        // D-641: the device-round finding-7 bump (2026-12-11) - the fp32 logits read as fp16 halves:
+        // the q4f16 export's logits output is FLOAT32, the argmax read them as fp16 halfwords,
+        // doubled the apparent vocabulary and picked out-of-range token ids (idx=89320 against
+        // [-49152, 49151] at embed_tokens/Gather), so the argmax goes dtype-aware - the session
+        // queries its own output info once, FLOAT16 keeps the fp16-shorts path, anything else reads
+        // plain floats, and the pure argmax helper is pinned in both dtype paths. Code + tests
+        // committed green in the preceding commits 1bc93f14 (code) / 08fdd0a9 (docs). One bump for
+        // the device glance as its own commit, after the green full suite (debug variant, 2,497
+        // tests, 0 failures, +2) and a green :app:assembleRelease, per rules/version-bump.md. Patch
+        // step within the 1.5.x scheme (1.5.12 -> 1.5.13); versionCode simply keeps counting up
+        // (696 -> 697). The 696 round (the missing position_ids) rides the 697 build unchanged (the
+        // fc9c31cc slot-collision precedent), so the device cycle installs 697 FRESH and finally
+        // drives the truth sentences: "Der Anstrich eines grünen " shows amber genitive chips beside
+        // the white own bigrams, "Ich habe den " shows amber accusative chips, "Wir treffen uns am "
+        // the Freitag/Bahnhof-class, refine shows amber completions on Anstri/Regenb - amber only
+        // for LLM-only words, agreement stays white; the log judges via answer raw=/ms=/amber=/
+        // amberInBar=, and valid-but-nonsense raws would be model quality with the prompt round
+        // (ChatML template + answer discipline) as the next station. No other change - the APK
+        // follows this commit. Push rides the user's explicit instruction.
+        versionCode = 697
+        versionName = "1.5.13"
         // The ONNX Runtime native libs (tier-3 mini-LLM) ship per ABI; keep only the ones real phones
         // use (arm64 + 32-bit arm), dropping the emulator-only x86/x86_64 libs (~43 MB). Device testing
         // of tier 3 therefore needs an arm device, not an x86_64 emulator.
