@@ -998,6 +998,49 @@ gelöst.** Device-Runde: größtenteils bestätigt (Chips, Kontraktionen, stille
   der Nutzer selbst.
 
 
+- **D-641 [LLM Casus Next-Word: das Mini-LLM steigt in die Next-Word-Produktion am Wortende ein (M1-Verdrahtung - der Fundament-Befund "Next-Word ist LLM-frei" geschlossen), Instruct-Prompt mit Bigramm-Injektion im Tier3FamilyPrompt-Muster (das importierte Modell ist bereits die Instruct-Variante), eigener 256-Zeichen-Wortende-Lookback mit satzaligniertem Schnitt, identitätsbasierter Positions-Auslesen-Ersatz (omissions- und umordnungssicher), eigener Single-Thread-Executor + eigene Sequenz nach der PR-33-Ordnung, A-04-Blacklist + D-617/D-629-Surface-Resolution über die mit dem Fenster geteilte Auflösung, Merge über den gewöhnlichen SuggestionMerger (Agreement = Oberflächen-Identität, Boost ohne Buchführung; Kasus-Varianten + eigene Wörter = LLM-only = Amber aus M0), Annahme lernt das Bigramm gratis über den gewöhnlichen Commit-Pfad, neuer Tip TIER3_NEXTWORD bei der ersten Amber-Chip-Annahme, 32-Locale-String] - IMPLEMENTIERT, Geräte-Abnahme ausstehend (Chip M1 des Plans `llm-casus-next-word.md`).**
+  Ursprung (2026-12-07): "Bei den next word Chips sollte der Casus mit berücksichtigt werden. Das ist
+  eindeutig das Terrain des Mini-LLM. ... Wenn ich ein Wort schreibe, das einen klaren Casus im nächsten
+  Wort verlangt, und das LLM stark genug ist, um genau das zu leisten, bekommen wir hier einen echten,
+  enormen Vorteil und ein Alleinstellungsmerkmal gegenüber anderen Apps. Denn das macht niemand."
+  §2a-Calls (2026-12-11, im Plan §2a): Ranking gemischt via Merger; Gates Modell + C-06 ≠ DISABLED +
+  kein Passwortfeld (narrow, D-650 — die M2-Gates Setting + Batteriesparmodus stoßen in M2 an
+  denselben Ausdruck an); Instruct + Bigramm-Injektion; das Auslesen wurde beim Bauen vom
+  Positionellen zum Identitätsbasierten verfeinert (Auslassungen/Umordnungen des Modells können die
+  Ausrichtung nicht brechen; als §5-Addendum im Plan dokumentiert); der 256-Zeichen-Lookback als
+  Antwort auf die Nutzer-Nachfrage (der echte Engpass waren die Service-Lese-Budgets 80/16).
+  Umsetzung (7214a3d8): der Fundament-Befund geschlossen - `showNextWordPredictions` dispatchiert
+  jetzt. Prompt: `Tier3NextWordRequest` (Kontext + Kontextwort + die Top-3-Fenster-Fortsetzungen als
+  bekannte Eingabe), `Tier3NextWordPrompt` (starres Format, satzalignierter Schnitt im Budget statt
+  blindem takeLast — der Kasus-Anker bleibt ganz), `Tier3NextWordResponseParser` (Identitäts-Claim je
+  bekannter Fortsetzung, Mehrwort-Items fallen ganz, D-544-Apostroph hält "geht's" zusammen,
+  Kontextwort nie zurückangebot). Ordnung: eigener Executor + eigene Sequenz (eine Familien-
+  Generierung bis 64 Token darf die Wortende-Leiste nie blockieren; ONNX-Session verträgt
+  paralleles Run), Gates vor jedem Request-Bau, A-04 + Surface-Resolution am Hintergrund-Thread auf
+  derselben Provider-Instanz wie das Fenster (`resolveContinuationSurface` extrahiert und über
+  `SuggestionProvider.resolveSurfaceForNextWord` geteilt — Drift ausgeschlossen), Apply nur am
+  Main-Thread mit Frische-Check. Merge: Agreement entsteht aus Oberflächen-Identität (die Store-
+  Auflösung normalisiert, der Merger kombiniert in den einen Slot — der persönliche Signal-Boost,
+  exakt der Selbstverstärkungs-Effekt des Ursprungs-Wunschs), Kasus-Varianten und eigene Wörter
+  bleiben LLM-only und stehen Amber (M0-Kanal); Fenster-Oberflächen werden nie ersetzt;
+  Zeit-/Tempo-Extras hängen nach dem Merge an; `lastTier3Result` bewusst unberührt (es speist die
+  Refine-Lern-Rückkopplung). Annahme lernt das Bigramm gratis (gewöhnlicher NORMAL-Tap-Pfad). Neuer
+  Tip `TIER3_NEXTWORD` bei der ersten Amber-Chip-Annahme, String `d641_tip_tier3_nextword_chip` in
+  32 Locales (scratchpad/d641_m1_strings.py, D-642-Präzedenz: exakt +1 Zeile je Datei,
+  CRLF-erhaltend). Eine Diagnose-Zeile (tier3NextWord: ms/candidates/merged) speist den
+  Latenz-Check der Geräterunde; Release-logcat bleibt stumm ohne den Aufzeichnungs-Schalter
+  (PR-28-Konvention).
+  Tests: `Tier3NextWordPromptTest` +6, `Tier3NextWordResponseParserTest` +11 (inkl. des
+  Omissions/Umordnungs-Robustheits-Pins, der den Parser-Umbau getrieben hat),
+  `DictionarySuggestionProviderTest` +2 (die geteilte D-617/D-629-Auflösung inkl. Drift-Pin gegen
+  die Fenster-Oberflächen), `FeatureTipsTest` +2. Vollsuite je Variante grün (2.463, 0 Fehler, +20
+  gegen M0s 2.443). Abschluss-Bump 1.5.2 -> 1.5.3 (686 -> 687) als eigener Commit nach der grünen
+  Suite, vor dem Device-Glance-Build (rules/version-bump.md). Geräteläufe (M1): "Ich habe den" (oder
+  ein Kontext ohne gelernte Fortsetzungen) — ein Amber-Chip mit kasus-passender Fortsetzung
+  erscheint innerhalb der Latenz-Ziels; Annahme lernt das Bigramm; der Tip steht genau einmal; ohne
+  installiertes Modell / bei C-06 DISABLED null Verhalten (wie heute). Push fährt der Nutzer selbst.
+
+
 - **D-650 [Passwortfelder-Hygiene: ein gemeinsamer `isPasswordField`-Feldbegriff in `onStartInput` (neben urlMode/emailMode, aus dem rohen InputType über `LoginFieldDetector.isPasswordField` - alle drei Passwort-Variantenfamilien inkl. VISIBLE_PASSWORD und Number-PIN), die ganze Auto-Space-Linie D-262/D-416/D-320 dort unterdrückt (kein Arming - das war schon geguardet - und kein verzögertes Einfügen mehr: die drei Materialisierungsstellen hinter dem neuen `DeferredSpacePolicy`-Gate), ausstehende Arming-Zustände sterben explizit beim Feldwechsel, und das M2-Audit über die ganze Mechanismus-Liste - Doppelt-Shift + D-646-Migration im Passwortfeld no-op, der Rest bestätigt-geguardet; D-150-Log-Ausschluss unberührt] - RESOLVED, device-confirmed (2026-12-11, Gerätezyklus auf 1.5.1/685: "Perfekt. Geht alles. Bitte abschließen." - alle Geräteläufe bestätigt): Reihenfolge-Chip 15 der erweiterten Runde, Plan `password-field-hygiene.md` nach done/ verschoben (ABGESCHLOSSEN-Header).**
   Nutzer-Anfrage (2026-12-11): "Derzeit gibt es offenbar kein spezielles Handling für Abschlusszeichen wie den
   Punkt oder das Komma in Passwortfeldern. Wenn man in einem Passwortfeld einen Punkt oder ein Komma eingibt,

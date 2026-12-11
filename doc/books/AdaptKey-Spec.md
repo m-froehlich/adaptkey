@@ -4416,6 +4416,41 @@ amber (LLM origin), ordinary text for everything the dictionaries own.
 
 ---
 
+## 53. The Mini-LLM Joins Next-Word Production (D-641) [Casus-Next-Word]
+
+At the word-end moment (composing empty, the previous word just committed) the tier-3 mini-LLM is
+consulted for continuations of the running text - the plan `llm-casus-next-word.md`'s headline: the
+casus of the next word is exactly the model's terrain, something the n-gram tables cannot infer.
+The request is an Instruct prompt in the `Tier3FamilyPrompt` rigid-format pattern: the known bigram
+continuations (the next-word window's top three surfaces) are injected as input, and the model is
+asked to answer with them first - adjusted to the sentence's casus - followed by up to three of its
+own words, comma-separated, no other text. The context window (256 characters of the text before
+the cursor) is cut at a sentence boundary inside the budget, so the prompt never begins mid-sentence.
+
+**Ranking and window rules.** The answer merges through the ordinary `SuggestionMerger`: agreement
+needs no bookkeeping - a model word the dictionary owns under a window surface resolves to that
+exact surface, the merge combines both scores into the one slot and the personal signal floats
+(the self-reinforcement effect: accepting such a chip strengthens the bigram). Every candidate
+whose resolved surface differs from its window twin is LLM-only and renders amber (section 52's
+origin tint). The model's raw output is never trusted for casing: each candidate passes the
+blacklist filter and the exact D-617/D-629 surface resolution the next-word window itself uses
+(the bundled spelling is the neutral form where the bundled corpus owns the word, a learned entry's
+deliberately typed surface wins where the personal tables carry it alone) - the window's surfaces
+are never replaced, the merge only adds and boosts. The D-603 fold discipline holds: a surface the
+store normalises into a window twin combines into that twin's slot instead of burning a second one.
+The time and speed-unit extras append after the merge, never fed into it.
+
+**Order and privacy.** The request runs off the IME main thread on its own single-thread executor
+(a family generation must never block the word-end bar), staleness is a latest-word-end-wins
+sequence (a stale result dies for free), and the apply lands on the main thread only behind
+freshness checks. Gates, checked before any request is built: a model installed, C-06 not DISABLED,
+(and from M2: the word-suggestion setting on, not in battery-saver mode) and never a password
+field (the D-650 principle: nothing from password fields is ever processed). Accepting any chip
+commits through the ordinary tap path, so its bigram learns exactly as a dictionary chip's does.
+A once-per-install tip explains the amber semantics at the first amber chip's acceptance.
+
+---
+
 ## Prerequisite
 
 Android Studio with a configured Android SDK.

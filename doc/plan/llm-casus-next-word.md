@@ -1,8 +1,8 @@
 # AdaptKey — Plan: Mini-LLM für Next-Word-Chips (Casus) + Amber-Herkunft — Design-Diskussion + Ausbau
 
 **Status: OFFEN — Umsetzung (2026-12-11); §2-Fragen mit dem Nutzer geklärt (Calls in §2a). Meilenstein-
-Stände: M0 IMPLEMENTIERT (Geräte-Abnahme ausstehend) · M1 offen · M2 offen · M3 offen — je Meilenstein
-hier aktualisiert. (2026-12-07 geplant,
+Stände: M0 IMPLEMENTIERT (Geräte-Abnahme ausstehend) · M1 IMPLEMENTIERT (Geräte-Abnahme ausstehend) ·
+M2 offen · M3 offen — je Meilenstein hier aktualisiert. (2026-12-07 geplant,
 Amber-Nachtrag 2026-12-10, Nutzer-Entscheid 2026-12-10: D-648 (Amber) ist aus dem separaten Plan hier
 hinein vereinigt (`llm-chip-amber.md` eingestellt), denn beide Hälften arbeiten an derselben Tier-3-Naht.
 Diskussionsplan: die Fragen in §2 zuerst mit dem Nutzer klären, dann M0–M3 bauen.)**
@@ -165,6 +165,19 @@ Die §2-Fragen sind entschieden; M0–M3 bauen gegen genau diese Antworten:
 - **`rules/version-bump.md` lesen und befolgen:** je Meilenstein ein eigener Abschluss-Bump als eigener
   Commit nach grünem Build (Zahlen aus `app/build.gradle.kts` ablesen).
 - Plan nach Abschluss aller Meilensteine per `git mv` nach `done/`, Status-Header anpassen.
+
+### §5-Addendum (Umsetzungsnnotes, 2026-12-11)
+
+- **M1, Auslesen identitätsbasiert statt rein positionell:** die §2a-Call-Formulierung
+  („positionsbasiert ausgelesen") wurde beim Bauen verfeinert, als der erste Testlauf die
+  Bruchstelle zeigte - lässt das Modell einen bekannten Eintrag aus, hätte jede spätere Antwort in
+  den falschen Slot gerutschen können, lautlos. Jetzt beansprucht jede Antwortzeile per
+  Identität (case-insensitiv) höchstens eine noch offene bekannte Fortsetzung; alles Übrige ist ein
+  eigenes Wort des Modells. Eine echt kasus-veränderte Form („Wald" → „Waldes") matcht nichts und
+  taucht als LLM-only-Kandidat auf — exakt die Behandlung, die das Design ihr gibt; eine vom Store
+  unter einer Fenster-Oberfläche geführte Form wird durch die geteilte D-617/D-629-Auflösung auf
+  genau diese Oberfläche normalisiert und kombiniert im Merge ohnehin in den Agreement-Slot.
+  Dieselbe Beobachtungsform, strikt robust gegen Auslassung und Umordnung.
 - Gerät (M0): installiertes Modell + aktives C-06 → Wort tippen, das Refines auslöst → LLM-Chips stehen
   amber, dict-/learned-Chips unverändert, Skin-Wechsel hält die Rolle, dunkles Theme liest sich sauber.
 - Gerät (M1-M3): "Ich habe den" → amber Chip mit akkusativisch-maskuliner Fortsetzung; Annahme lernt das

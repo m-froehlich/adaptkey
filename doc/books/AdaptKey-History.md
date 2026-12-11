@@ -30509,3 +30509,83 @@ unchanged, a skin switch keeps the role, the dark theme reads cleanly. The plan'
 the running milestone statuses; the plan stays in doc/plan/ until all milestones are accepted,
 then the git mv to done/ with the ABGESCHLOSSEN header. Push rides the user's explicit
 instruction.
+
+---
+
+## §647 - the mini-LLM joins next-word production: the word-end request, the bigram injection and the casus merge (implementation round, device acceptance pending)
+
+M1 of `llm-casus-next-word.md` (D-641), the plan's headline gap: the initial finding had shown the
+strongest lever (empty composing = the next-word moment) LLM-free, and this milestone wires it -
+against the §2a calls the user made on 2026-12-11 and inside the PR-33 async order the finale brief
+demands.
+
+The prompt is Instruct + bigram injection, in the `Tier3FamilyPrompt` rigid-format pattern (the
+model the app offers is already SmolLM2-360M-Instruct - MODEL_URL - so no new model and no model
+selection were needed; the user's Instruct preference met the wiring halfway). `Tier3NextWordRequest`
+carries the word-end context, the previous word and the window's top THREE continuation surfaces as
+the model's known continuations (capped - the full 12-slot window would grow every word-end prompt
+without adding signal the user could see); `Tier3NextWordPrompt` builds the instruction (known
+first, casus-adjusted, then 3 own words, comma-separated, no other text) and answers the user's own
+256-character budget question structurally: the context cuts at a SENTENCE BOUNDARY inside the
+budget instead of a blind takeLast, so the prompt never begins mid-sentence - the casus anchors
+(article/adjective/verb of the current clause) stay whole, and abbreviations inside a sentence cost
+a little context, never correctness. The real bottleneck the budget question exposed was never the
+prompt cap but the service's read budgets (tokenContextBefore capped at 80, the D-530 word-end
+lookback at 16): the shared D-530 read widens to NEXT_WORD_LOOKBACK 256, its end-anchored trigger
+consumers behaviour-identical on the longer string.
+
+The parser discipline: `Tier3NextWordResponseParser` reads the comma answer by IDENTITY against the
+injected known list - each answer item claims at most one unclaimed known continuation
+case-insensitively, everything unclaimed is a model-own word. Built first as a purely positional
+split (the §2a wording), reworked the same day when the first test run caught the omission case: a
+model skipping a known item would have shifted every later answer into the wrong slot silently.
+The identity split cannot misalign (a dropped item just leaves its slot unclaimed), and a genuinely
+casus-adjusted form ("Wald" -> "Waldes") matches nothing and surfaces as an LLM-only candidate -
+exactly the bar treatment the design gives it. The kept refinement is documented in the plan's
+section 5 addendum. Word-shape rules: a multi-word comma item fails whole, minimum two characters,
+letters plus the D-544 apostrophe ("geht's" stays one word); the context word itself is never
+offered back.
+
+The wiring composes into the PR-33 order exactly as the finale brief demands: the gates (model
+present, C-06 not DISABLED, never a password field - the narrow D-650 gate; the M2 setting and the
+battery-saver pause will join this exact expression) checked before any request is built; the
+request runs on its OWN single-thread executor - deliberately not the shared tier3Executor, because
+a family generation (the family task's hard 64-token budget) fires at exactly the same commit
+moment and would have blocked the word-end bar past the latency target; the ONNX session tolerates
+concurrent Run calls, so the two executors overlap safely; staleness is nextWordRequestSeq (the
+tier3RequestSeq latest-word-end-wins pattern - a stale result dies for free); the A-04 blacklist
+filter and the D-617/D-629 surface resolution run on the background thread against the same
+provider instance the window came from (the window's tail resolution extracted into the shared
+resolveContinuationSurface, surfaced through the new SuggestionProvider.resolveSurfaceForNextWord,
+so the window and the model candidates can never drift apart); the apply lands on the main thread
+only, behind freshness checks (sequence current, composing still empty, the same previous word).
+
+The merge is the §2a call made mechanical: agreement needs no bookkeeping at all - a model word the
+store owns under a window surface resolved to that exact surface in the dispatch, so
+SuggestionMerger combines both scores into the one slot and the personal signal floats (the
+self-reinforcement effect the origin request asked for: accepted LLM chips commit through the
+ordinary NORMAL tap, whose learnWord already records the previousWord->word bigram); every
+candidate whose resolved surface differs from its window twin is LLM-only and renders amber through
+the M0 channel - the next-word chips were the amber design's target from the start. The window's
+surfaces are never replaced (D-617/D-629/D-603 intact; the merge only adds and boosts); the
+time/speed-unit extras append after the merge, never fed in (their maximal score would squash the
+merge's normalisation); and lastTier3Result is deliberately untouched - it feeds
+reinforceFromTier3's refine-time adaptive learning, and a next-word answer has no refine semantics.
+
+One new feature tip: TIER3_NEXTWORD, armed at the first AMBER chip acceptance (a NORMAL tap with
+empty composing whose word is in the LLM-only set - without the model the chip would not have been
+in the bar), after the commit's own tick beside the D-621 tip; string d641_tip_tier3_nextword_chip
+in all 32 locales (scratchpad/d641_m1_strings.py, the D-642 precedent: exactly +1 line per file,
+CRLF-preserving). One diag timing line (tier3NextWord: ms/candidates/merged) feeds the device
+round's latency check; release logcat stays silent without the recording toggle (PR-28 convention).
+
+Tests: Tier3NextWordPromptTest +6, Tier3NextWordResponseParserTest +11 (incl. the omission/
+reordering robustness pin that drove the parser rework), DictionarySuggestionProviderTest +2 (the
+shared D-617/D-629 resolution incl. the drift pin against the window's own surfaces), FeatureTipsTest
++2. Full suite green per variant (2,463 each, 0 failures, +20 over M0's 2,443). Docs ride this
+commit; the concluding bump 1.5.2 -> 1.5.3 (686 -> 687) rides its own commit after the green suite,
+before the device-glance build (rules/version-bump.md). Device round (M1, from the plan): "Ich habe
+den" (or any context with no learned continuations) - an amber chip with a casus-appropriate
+continuation appears within the latency budget; accepting it learns the bigram; the tip appears
+exactly once; in battery-saver mode no LLM requests fire (M2's diagnostics will prove it). Push
+rides the user's explicit instruction.
