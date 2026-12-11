@@ -475,5 +475,6 @@
     <string name="c06_model_pref_installed">Установлено</string>
     <string name="c06_model_pref_runtime_failed">Не удалось запустить</string>
     <string name="c06_model_runtime_failed">Модель установлена, но её запуск не удался.</string>
+    <string name="c06_model_download_large">Скачать модель (1.7B · ~1,1 ГБ)</string>
 </resources>
 

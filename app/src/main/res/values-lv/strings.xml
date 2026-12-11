@@ -475,5 +475,6 @@
     <string name="c06_model_pref_installed">Instalēts</string>
     <string name="c06_model_pref_runtime_failed">Startēšana neizdevās</string>
     <string name="c06_model_runtime_failed">Modelis instalēts, taču to neizdevās startēt.</string>
+    <string name="c06_model_download_large">Lejupielādēt modeli (1.7B · ~1,1 GB)</string>
 </resources>
 

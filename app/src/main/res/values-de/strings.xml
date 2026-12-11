@@ -537,5 +537,6 @@
     <string name="c06_model_pref_installed">Installiert</string>
     <string name="c06_model_pref_runtime_failed">Start fehlgeschlagen</string>
     <string name="c06_model_runtime_failed">Modell installiert, aber der Start ist fehlgeschlagen.</string>
+    <string name="c06_model_download_large">Modell herunterladen (1,7 B · ~1,1 GB)</string>
 </resources>
 

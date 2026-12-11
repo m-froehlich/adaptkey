@@ -42,6 +42,7 @@ class Tier3ModelActivity : SettingsScreenActivity() {
     
     private lateinit var statusView: TextView
     private lateinit var downloadButton: Button
+    private lateinit var downloadLargeButton: Button
     private lateinit var importButton: Button
     private lateinit var removeButton: Button
     private var busy = false
@@ -79,18 +80,22 @@ class Tier3ModelActivity : SettingsScreenActivity() {
         
         statusView = findViewById(R.id.tier3_status)
         downloadButton = findViewById(R.id.tier3_download)
+        downloadLargeButton = findViewById(R.id.tier3_download_large)
         importButton = findViewById(R.id.tier3_import)
         removeButton = findViewById(R.id.tier3_remove)
         
-        downloadButton.setOnClickListener { openDownloadPage() }
+        downloadButton.setOnClickListener { openDownloadPage(MODEL_URL) }
+        // D-641 finding 11: the larger SmolLM2-1.7B-Instruct variant - same interface, sharper model,
+        // ~1.1 GB download and a slower decode; the import flow is shared unchanged.
+        downloadLargeButton.setOnClickListener { openDownloadPage(MODEL_URL_LARGE) }
         importButton.setOnClickListener { startImport() }
         removeButton.setOnClickListener { removeModel() }
         
         refresh()
     }
     
-    private fun openDownloadPage() {
-        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(MODEL_URL))
+    private fun openDownloadPage(url: String) {
+        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
         try {
             startActivity(intent)
         } catch (_: ActivityNotFoundException) {
@@ -155,6 +160,7 @@ class Tier3ModelActivity : SettingsScreenActivity() {
     private fun setBusy(value: Boolean) {
         busy = value
         downloadButton.isEnabled = !value
+        downloadLargeButton.isEnabled = !value
         importButton.isEnabled = !value
         removeButton.isEnabled = !value
     }
@@ -177,6 +183,15 @@ class Tier3ModelActivity : SettingsScreenActivity() {
         // Public, stable Hugging Face URL of the quantised SmolLM2-360M model graph (Apache-2.0).
         private const val MODEL_URL =
             "https://huggingface.co/HuggingFaceTB/SmolLM2-360M-Instruct/resolve/main/onnx/model_q4f16.onnx?download=true"
+        
+        /**
+         * D-641 finding 11: the larger sibling of the same export family (same tokenizer, same graph
+         * interface) - ~4x the parameters for sharper continuations, ~1.1 GB download and a slower
+         * decode. The session derives the architecture from the model itself, so the swap is just this
+         * file.
+         */
+        private const val MODEL_URL_LARGE =
+            "https://huggingface.co/HuggingFaceTB/SmolLM2-1.7B-Instruct/resolve/main/onnx/model_q4f16.onnx?download=true"
         
         /**
          * D-433-followup: the mini-LLM's full value-proposition explanation, shown as a plain dialog rather

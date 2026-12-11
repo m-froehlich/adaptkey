@@ -475,5 +475,6 @@
     <string name="c06_model_pref_installed">Telepítve</string>
     <string name="c06_model_pref_runtime_failed">Indítás sikertelen</string>
     <string name="c06_model_runtime_failed">A modell telepítve van, de az indítása nem sikerült.</string>
+    <string name="c06_model_download_large">Modell letöltése (1.7B · ~1,1 GB)</string>
 </resources>
 

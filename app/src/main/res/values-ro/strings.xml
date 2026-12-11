@@ -475,5 +475,6 @@
     <string name="c06_model_pref_installed">Instalat</string>
     <string name="c06_model_pref_runtime_failed">Pornirea a eșuat</string>
     <string name="c06_model_runtime_failed">Modelul este instalat, dar pornirea a eșuat.</string>
+    <string name="c06_model_download_large">Descarcă modelul (1.7B · ~1,1 GB)</string>
 </resources>
 

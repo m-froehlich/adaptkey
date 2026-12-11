@@ -30,6 +30,13 @@
             android:text="@string/c06_model_download" />
 
         <Button
+            android:id="@+id/tier3_download_large"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/c06_model_download_large" />
+
+        <Button
             android:id="@+id/tier3_import"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

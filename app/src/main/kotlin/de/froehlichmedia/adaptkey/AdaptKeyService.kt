@@ -1241,6 +1241,7 @@ class AdaptKeyService : InputMethodService() {
                 // (a corrupt/partial import, a native-lib problem). One line settles which half failed.
                 diag("AdaptKeySuggest") {
                     "tier3 provider: modelInstalled=$modelInstalled built=${built != null}" +
+                        (built?.architectureInfo?.let { " arch=$it" } ?: "") +
                         (buildError?.let { " error=$it" } ?: "")
                 }
                 // D-641 finding 3: the model screens read the FILE - this is the one place that knows the

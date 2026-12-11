@@ -475,5 +475,6 @@
     <string name="c06_model_pref_installed">Asennettu</string>
     <string name="c06_model_pref_runtime_failed">Käynnistys epäonnistui</string>
     <string name="c06_model_runtime_failed">Malli on asennettu, mutta sen käynnistys epäonnistui.</string>
+    <string name="c06_model_download_large">Lataa malli (1.7B · ~1,1 Gt)</string>
 </resources>
 

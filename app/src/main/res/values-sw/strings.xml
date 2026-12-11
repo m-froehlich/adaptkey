@@ -475,5 +475,6 @@
     <string name="c06_model_pref_installed">Imesakinishwa</string>
     <string name="c06_model_pref_runtime_failed">Imeshindikuanza</string>
     <string name="c06_model_runtime_failed">Modeli imesakinishwa, ila kuanzisha kwake kumeshindikana.</string>
+    <string name="c06_model_download_large">Pakua modeli (1.7B · ~1.1 GB)</string>
 </resources>
 

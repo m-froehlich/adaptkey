@@ -475,5 +475,6 @@
     <string name="c06_model_pref_installed">Paigaldatud</string>
     <string name="c06_model_pref_runtime_failed">Käivitamine ebaõnnestus</string>
     <string name="c06_model_runtime_failed">Mudel on paigaldatud, kuid selle käivitamine ebaõnnestus.</string>
+    <string name="c06_model_download_large">Laadi mudel alla (1.7B · ~1,1 GB)</string>
 </resources>
 

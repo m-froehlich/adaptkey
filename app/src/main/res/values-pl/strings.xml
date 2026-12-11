@@ -475,5 +475,6 @@
     <string name="c06_model_pref_installed">Zainstalowany</string>
     <string name="c06_model_pref_runtime_failed">Uruchamianie nie powiodło się</string>
     <string name="c06_model_runtime_failed">Model zainstalowany, ale jego uruchomienie nie powiodło się.</string>
+    <string name="c06_model_download_large">Pobierz model (1.7B · ~1,1 GB)</string>
 </resources>
 

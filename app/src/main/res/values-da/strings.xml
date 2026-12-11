@@ -475,5 +475,6 @@
     <string name="c06_model_pref_installed">Installeret</string>
     <string name="c06_model_pref_runtime_failed">Start mislykkedes</string>
     <string name="c06_model_runtime_failed">Modellen er installeret, men den kunne ikke startes.</string>
+    <string name="c06_model_download_large">Download model (1.7B · ~1,1 GB)</string>
 </resources>
 

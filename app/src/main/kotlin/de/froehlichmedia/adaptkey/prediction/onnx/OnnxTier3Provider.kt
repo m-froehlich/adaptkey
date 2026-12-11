@@ -39,6 +39,9 @@ class OnnxTier3Provider private constructor(
     private val decoding: Tier3Decoding
 ) : Tier3Provider, AutoCloseable {
     
+    /** D-641 finding 11: the derived architecture travels in the provider-build log (swap verification). */
+    val architectureInfo: String get() = session.architectureInfo
+    
     private val stopIds: Set<Int> = setOfNotNull(
         tokenizer.specialTokenId("<|endoftext|>"),
         tokenizer.specialTokenId("<|im_end|>")

@@ -475,5 +475,6 @@
     <string name="c06_model_pref_installed">Инсталиран</string>
     <string name="c06_model_pref_runtime_failed">Покретање није успело</string>
     <string name="c06_model_runtime_failed">Модел је инсталиран, али његово покретање није успело.</string>
+    <string name="c06_model_download_large">Преузми модел (1.7B · ~1,1 ГБ)</string>
 </resources>
 
