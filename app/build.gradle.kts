@@ -355,8 +355,26 @@ android {
         // the cause standing in the log when it is a Java failure, everything pointing at the native
         // Run() (the q4f16/INT4 kernels of the bundled ORT version) when it is not. No other change -
         // the APK follows this commit. Push rides the user's explicit instruction.
-        versionCode = 695
-        versionName = "1.5.11"
+        // D-641: the device-round finding-6 bump (2026-12-11) - the missing position_ids: the q4f16
+        // export requires an explicit position_ids input and its RotaryEmbedding node read it
+        // directly ("Missing Input: position_ids" in every generation - refine and next-word alike,
+        // caught cleanly by finding 5's wraps), so every generation failed before any tensor math;
+        // the session now builds position_ids per step as the absolute positions of the current
+        // tokens and attaches attention_mask/position_ids only when the graph declares them. Code +
+        // tests committed green in the preceding commits 7415d140 (code) / 573cec5d (docs). One bump
+        // for the device glance as its own commit, after the green full suite (debug variant, 2,495
+        // tests, 0 failures, +2) and a green :app:assembleRelease, per rules/version-bump.md. Patch
+        // step within the 1.5.x scheme (1.5.11 -> 1.5.12); versionCode simply keeps counting up
+        // (695 -> 696). The 695 round (the generation health guard + full execution logging) rides
+        // the 696 build unchanged (the fc9c31cc slot-collision precedent), so the device cycle
+        // installs 696 FRESH with the next-word setting ON and judges by the truth sentences: "Der
+        // Anstrich eines grünen " shows amber genitive chips beside the white own bigrams, "Ich habe
+        // den " shows amber accusative chips, "Wir treffen uns am " the Freitag/Bahnhof-class, refine
+        // shows amber completions on Anstri/Regenb - amber only for LLM-only words, agreement stays
+        // white. No other change - the APK follows this commit. Push rides the user's explicit
+        // instruction.
+        versionCode = 696
+        versionName = "1.5.12"
         // The ONNX Runtime native libs (tier-3 mini-LLM) ship per ABI; keep only the ones real phones
         // use (arm64 + 32-bit arm), dropping the emulator-only x86/x86_64 libs (~43 MB). Device testing
         // of tier 3 therefore needs an arm device, not an x86_64 emulator.
