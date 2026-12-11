@@ -180,6 +180,22 @@ Die §2-Fragen sind entschieden; M0–M3 bauen gegen genau diese Antworten:
   unter einer Fenster-Oberfläche geführte Form wird durch die geteilte D-617/D-629-Auflösung auf
   genau diese Oberfläche normalisiert und kombiniert im Merge ohnehin in den Agreement-Slot.
   Dieselbe Beobachtungsform, strikt robust gegen Auslassung und Umordnung.
+
+- **Geräterunde, Befund 1 (2026-12-11, 1.5.5/689) + Instrumentierung:** der Nutzer meldet „vom LLM
+  bemerke ich nichts" (Modell-Screen „Bereit", Schwelle Mittel, kein Amber sichtbar; die Leisten
+  identisch mit Setting AUS). Drei stille Löchen machten den Wortende-Pfad aus der App allein
+  undiagnosierbar und sind jetzt geschlossen: jedes Gate loggt seinen Skip (model=absent /
+  c06=disabled / setting=off / batterySaver=on), Generierungs-Fehler traveln zur Log (statt
+  verschluckt), und die Antwort trägt den ROHEN Modelltext (geglättet, 240-Zeichen-Cap) — plus
+  prepared-Zeile (gefilterte/aufgelöste Oberflächen + dropped) und Apply-Zeile mit amber= /
+  amberInBar= (der direkte Gegenbeweis zu „nichts vom LLM" gegen „vom vollen Bigramm-Fenster
+  verdrängt"). Auch der Provider-BAU loggt jetzt (modelInstalled/built/error): der Settings-Screen
+  liest die DATEI („Bereit"), während der Runtime-Bau trotzdem still scheitern kann — der
+  Primär-Verdächtige für das gemeldete Bild. Vollsuite je Variante grün (2.473, 0 Fehler, +1);
+  Folge-Bump 1.5.5 -> 1.5.6 (689 -> 690) für den Geräte-Glance. Die Diagnose-Lektüre entscheidet
+  dann zwischen Modell fehlt/beim Bau gescheitert, schwacher Generierung (Prompt-Runde:
+  ChatML-Vorlage + Antwortdisziplin) und Verdrängung am Slot-Limit (§2-Niveau-Anpassung:
+  reservierter Amber-Slot).
 - Gerät (M0): installiertes Modell + aktives C-06 → Wort tippen, das Refines auslöst → LLM-Chips stehen
   amber, dict-/learned-Chips unverändert, Skin-Wechsel hält die Rolle, dunkles Theme liest sich sauber.
 - Gerät (M1-M3): "Ich habe den" → amber Chip mit akkusativisch-maskuliner Fortsetzung; Annahme lernt das

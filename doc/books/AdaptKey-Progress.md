@@ -1095,6 +1095,16 @@ gelöst.** Device-Runde: größtenteils bestätigt (Chips, Kontraktionen, stille
   ein bestehender manueller Link überlebt einen Import mit anderem Link. Push fährt der Nutzer
   selbst. Mit diesem Meilenstein sind alle vier umgesetzt; der Plan wandert erst nach der
   Geräte-Bestätigung des Nutzers nach done/, gemäß der Runden-Vereinbarung.
+  Geräterunde Befund 1 (2026-12-11, 1.5.5/689): „Vom LLM bemerke ich nichts" (Modell-Screen
+  „Bereit", Schwelle Mittel, kein Amber; Leisten identisch mit Setting AUS). Drei stille Löcher
+  geschlossen (a6aa113b): Gate-Skips loggen jetzt je Grund, Generierungs-Fehler statt verschluckt,
+  die Antwort trägt den ROHEN Modelltext (240-Zeichen-Cap), prepared-Zeile mit aufgelösten
+  Oberflächen + dropped, Apply-Zeile mit amber=/amberInBar= (Verdrängung am Slot-Limit direkt
+  ablesbar), und der Provider-BAU loggt modelInstalled/built/error (der Screen liest die DATEI,
+  der Runtime-Bau kann trotzdem scheitern — Primär-Verdächtiger). Vollsuite je Variante grün
+  (2.473, 0 Fehler, +1). Folge-Bump 1.5.5 -> 1.5.6 (689 -> 690) für den Geräte-Glance; die
+  Diagnose-Lektüre entscheidet die nächste Runde (Neu-Import / Prompt-Runde ChatML /
+  reservierter Amber-Slot als §2-Anpassung).
 
 
 - **D-650 [Passwortfelder-Hygiene: ein gemeinsamer `isPasswordField`-Feldbegriff in `onStartInput` (neben urlMode/emailMode, aus dem rohen InputType über `LoginFieldDetector.isPasswordField` - alle drei Passwort-Variantenfamilien inkl. VISIBLE_PASSWORD und Number-PIN), die ganze Auto-Space-Linie D-262/D-416/D-320 dort unterdrückt (kein Arming - das war schon geguardet - und kein verzögertes Einfügen mehr: die drei Materialisierungsstellen hinter dem neuen `DeferredSpacePolicy`-Gate), ausstehende Arming-Zustände sterben explizit beim Feldwechsel, und das M2-Audit über die ganze Mechanismus-Liste - Doppelt-Shift + D-646-Migration im Passwortfeld no-op, der Rest bestätigt-geguardet; D-150-Log-Ausschluss unberührt] - RESOLVED, device-confirmed (2026-12-11, Gerätezyklus auf 1.5.1/685: "Perfekt. Geht alles. Bitte abschließen." - alle Geräteläufe bestätigt): Reihenfolge-Chip 15 der erweiterten Runde, Plan `password-field-hygiene.md` nach done/ verschoben (ABGESCHLOSSEN-Header).**

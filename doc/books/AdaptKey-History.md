@@ -30649,3 +30649,25 @@ restored with their links intact; an existing manual link survives an import tha
 different one. Push rides the user's explicit instruction. With this milestone all four are
 implemented; the plan moves to done/ only after the user's device confirmation, per the round's own
 agreement.
+
+Device round, finding 1 (2026-12-11, 1.5.5/689): the user reports "vom LLM bemerke ich nichts" -
+model screen "Bereit", threshold MEDIUM, no amber chips visible anywhere, and identical bars with
+the setting off. The reading matters as much as the fix: after "des ", "Landes"/"Tages" are the
+user's OWN learned bigrams (correct genitives, even) - white by the §2a amber boundary, and in a
+well-typed context the bar only changes when the model contributes NEW words. But the never-typed
+context ("Der Anstrich eines grünen ") should have shown amber chips and showed none, so the word
+end path contributed nothing at all. Three silent holes made it undiagnosable from the app alone,
+all closed (a6aa113b): every gate now logs its skip (model absent / C-06 disabled / setting off /
+battery saver - the dispatch used to return silently on all four), generation failures travel to
+the log instead of being swallowed, and the answer carries the RAW model text (newline-flattened,
+240-character cap) - plus a prepared line (the filtered/resolved surfaces + dropped count) and an
+apply line with amber=/amberInBar= (which pair answers "nothing from the LLM" vs "crowded out by a
+full bigram window" directly). The provider BUILD is logged too (modelInstalled/built/buildError):
+the settings screen reads the model FILE ("Bereit") while the runtime provider can still have
+failed to build - the prime suspect for the reported picture. Tests +1 (the raw travels flattened
+and capped; the empty answer carries its raw text). Full suite green per variant (2,473 each, 0
+failures, +1). Follow-up bump 1.5.5 -> 1.5.6 (689 -> 690) for the device glance. The log reading
+then decides the next move: re-import if the build failed, the prompt round (ChatML template +
+answer discipline) if the generation is weak, or the reserved amber slot (a section-2-level
+adjustment, documented) if the merge cut is the culprit. The continued round rides a fresh task
+chip per the user's own suggestion; the plan header + books carry the full handoff state.
