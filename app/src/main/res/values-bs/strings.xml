@@ -467,5 +467,7 @@
     <string name="d647_tip_case_change_chip">✨ Dvostruki dodir na Shift preokreće veličinu slova upisane riječi - iznova i iznova; prijedlozi i naučene riječi prate.</string>
     <string name="d647_tip_reclaim_case_chip">✨ Želite li nešto popraviti naknadno? Vratite riječ i dva puta dodirnite Shift - veličina slova se preokreće.</string>
     <string name="d641_tip_tier3_nextword_chip">✨ Amber čipovi dolaze iz mini jezičkog modela - jedan dodir čini ih vašima.</string>
+    <string name="d641_llm_nextword_suggestions_title">Prijedlozi riječi od LLM-a</string>
+    <string name="d641_llm_nextword_suggestions_summary">Nakon riječi, mini jezički model predlaže nastavke koji odgovaraju padežu (amber). Isključeno ostaju obične predikcije sljedeće riječi. U režimu štednje baterije model samostalno staje.</string>
 </resources>
 

@@ -212,6 +212,11 @@ data class AdaptSettings(
     val shiftGraceWindowMs: Long = DEFAULT_SHIFT_GRACE_WINDOW_MS,
     val commaLineNotSentenceStart: Boolean = true,
     val llmActivationThreshold: LlmActivationThreshold = LlmActivationThreshold.DEFAULT,
+    // D-641 M2: whether the word-end next-word requests to the mini-LLM fire at all (the plan's
+    // battery setting, §2a call: default ON - the battery protection rides the battery-saver pause
+    // and the small decode budgets, not a dark launch). Off means the next-word bar stays exactly
+    // the tier-1 window (the composing-refine path answers to C-06 alone, untouched by this switch).
+    val llmNextWordSuggestions: Boolean = true,
     val keySoundEnabled: Boolean = false,
     val keyHapticsEnabled: Boolean = false,
     val longPressDelayMs: Long = DEFAULT_LONGPRESS_DELAY_MS,

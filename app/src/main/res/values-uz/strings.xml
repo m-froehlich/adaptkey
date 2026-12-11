@@ -467,5 +467,7 @@
     <string name="d647_tip_case_change_chip">✨ Shift\'ni ikki marta bosish yozilgan so‘z registrini almashtiradi - yana va yana; takliflar va o‘rganilganlar ergashadi.</string>
     <string name="d647_tip_reclaim_case_chip">✨ Keyinroq tuzatmoqchimisiz? So‘zni qaytaring va Shift\'ni ikki marta bosing - registr almashadi.</string>
     <string name="d641_tip_tier3_nextword_chip">✨ Kehroba chiplar mini til modelidan keladi - bir bosish ularni o‘zinikiga aylantiradi.</string>
+    <string name="d641_llm_nextword_suggestions_title">LLM dan so‘z takliflari</string>
+    <string name="d641_llm_nextword_suggestions_summary">So‘zdan so‘ng mini til modeli kelisiga mos davomlarni taklif qiladi (kehroba). O‘chirilgan holatda oddiy keyingi so‘z bashoratlari qoladi. Batareya tejash rejimida model o‘zi to‘xtaydi.</string>
 </resources>
 

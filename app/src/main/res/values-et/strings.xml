@@ -467,5 +467,7 @@
     <string name="d647_tip_case_change_chip">✨ Shifti topeltpuudutus pöörab kirjutatud sõna suur-/väiketähelisust - ikka ja jälle; soovitused ja õpitu järgivad.</string>
     <string name="d647_tip_reclaim_case_chip">✨ Tahad midagi järelt parandada? Too sõna tagasi ja puuduta Shifti kaks korda - suur-/väiketähelisus pöördub.</string>
     <string name="d641_tip_tier3_nextword_chip">✨ Amber kiibid tulevad minikeelemudelist - üks puudutus muudab need sinu omadeks.</string>
+    <string name="d641_llm_nextword_suggestions_title">LLM-i sõnaettepanekud</string>
+    <string name="d641_llm_nextword_suggestions_summary">Pärast sõna pakub minikeelemudel käänele vastavaid jätkuvusi (amber). Välja lülitatuna jäävad tavalised järgmise sõna ennustused. Akku säästurežiimis peatub mudel iseseisvalt.</string>
 </resources>
 

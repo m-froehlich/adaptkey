@@ -467,5 +467,7 @@
     <string name="d647_tip_case_change_chip">✨ Un doppio tocco su Maiusc inverte la maiuscola della parola scritta - ancora e ancora; suggerimenti e apprendimenti la seguono.</string>
     <string name="d647_tip_reclaim_case_chip">✨ Vuoi corregere qualcosa dopo? Recupera la parola e tocca due volte Maiusc - la maiuscola si inverte.</string>
     <string name="d641_tip_tier3_nextword_chip">✨ I chip ambra arrivano dal mini modello linguistico - un tocco li rende tuoi.</string>
+    <string name="d641_llm_nextword_suggestions_title">Suggerimenti di parole dall’LLM</string>
+    <string name="d641_llm_nextword_suggestions_summary">Dopo una parola, il mini modello linguistico propone continuazioni adatte al caso (ambra). Disattivo restano le semplici previsioni della parola successiva. In risparmio energetico il modello si mette in pausa da solo.</string>
 </resources>
 

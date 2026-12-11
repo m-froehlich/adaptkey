@@ -467,5 +467,7 @@
     <string name="d647_tip_case_change_chip">✨ Dupla koppintás a Shiftre megfordítja a beírt szó kis-/nagybetűjét - újra és újra; a javaslatok és a tanultak követik.</string>
     <string name="d647_tip_reclaim_case_chip">✨ Utólagos javítás? Hozd vissza a szót, és koppints kétszer a Shiftre - a kis-/nagybetű megfordul.</string>
     <string name="d641_tip_tier3_nextword_chip">✨ A borostyán chipek a mini nyelvi modelltől jönnek - egy koppintás a sajátjává teszi őket.</string>
+    <string name="d641_llm_nextword_suggestions_title">Szójavaslatok az LLM-től</string>
+    <string name="d641_llm_nextword_suggestions_summary">Egy szó után a mini nyelvi modell esetmegfelelő folytatásokat javasol (borostyán). Kikapcsolva maradnak a sima következő szó előrejelzések. Akkumegtakarítás módban a modell magától szünetel.</string>
 </resources>
 

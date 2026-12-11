@@ -100,5 +100,16 @@
         android:entryValues="@array/c06_threshold_values"
         android:defaultValue="medium" />
 
+    <!-- D-641 M2: the word-end next-word LLM requests' own battery setting (default on, the §2a
+         call). Off keeps the next-word bar exactly the tier-1 window; the battery-saver pause is
+         separate and always active (the system's own switch pauses the requests, the setting
+         cannot). The composing-refine path answers to C-06 alone and stays untouched by this
+         switch. -->
+    <SwitchPreferenceCompat
+        android:key="d641_llm_nextword_suggestions"
+        android:title="@string/d641_llm_nextword_suggestions_title"
+        android:summary="@string/d641_llm_nextword_suggestions_summary"
+        android:defaultValue="true" />
+
 
 </PreferenceScreen>

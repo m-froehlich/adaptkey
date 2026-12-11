@@ -467,5 +467,7 @@
     <string name="d647_tip_case_change_chip">✨ Ketuk dua kali Shift membalik kapitalisasi kata yang diketik - berulang kali; saran dan yang dipelajari mengikutinya.</string>
     <string name="d647_tip_reclaim_case_chip">✨ Ingin memperbaiki sesuatu setelahnya? Kembalikan kata dan ketuk dua kali Shift - kapitalisasi berbalik.</string>
     <string name="d641_tip_tier3_nextword_chip">✨ Chip amber berasal dari model bahasa mini - satu ketukan menjadikannya milik Anda.</string>
+    <string name="d641_llm_nextword_suggestions_title">Saran kata dari LLM</string>
+    <string name="d641_llm_nextword_suggestions_summary">Setelah sebuah kata, model bahasa mini mengusulkan kelanjutan yang sesuai kasus (amber). Saat mati, prediksi kata berikutnya yang biasa tetap ada. Dalam mode penghematan baterai, model berhenti sendiri.</string>
 </resources>
 

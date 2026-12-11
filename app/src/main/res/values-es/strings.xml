@@ -467,5 +467,7 @@
     <string name="d647_tip_case_change_chip">✨ Un doble toque en Mayús invierte la mayúscula de la palabra escrita - una y otra vez; sugerencias y aprendizajes la siguen.</string>
     <string name="d647_tip_reclaim_case_chip">✨ ¿Quieres corregir algo después? Recupera la palabra y toca dos veces Mayús - la mayúscula se invierte.</string>
     <string name="d641_tip_tier3_nextword_chip">✨ Los chips ámbar vienen del mini modelo de lenguaje - un toque los vuelve tuyos.</string>
+    <string name="d641_llm_nextword_suggestions_title">Sugerencias de palabras del LLM</string>
+    <string name="d641_llm_nextword_suggestions_summary">Tras una palabra, el miniproceso de lenguaje propone continuaciones acordes al caso (ámbar). Desactivado quedan las predicciones simples de la siguiente palabra. En modo de ahorro de energía el modelo se pausa solo.</string>
 </resources>
 

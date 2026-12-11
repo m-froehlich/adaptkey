@@ -36,6 +36,9 @@ data class RawSettings(
     val highlightEnabled: Boolean = SuggestionConfig().highlightEnabled,
     val highlightColor: Int = SuggestionConfig.DEFAULT_HIGHLIGHT_COLOR,
     val showVerbatimChip: Boolean = SuggestionConfig().showVerbatimChip,
+    // D-641 M2: the next-word LLM requests' own setting (§2a: default ON - the battery protection
+    // rides the battery-saver pause, not a dark launch). Gates the word-end dispatch only.
+    val llmNextWordSuggestions: Boolean = true,
     val showNumberRow: Boolean = true,
     val letterHints: Map<Char, String> = KeyboardLayout.DEFAULT_LETTER_HINTS,
     val abbreviations: Set<String> = Abbreviations.GERMAN,
@@ -391,6 +394,7 @@ object SettingsMapper {
             shiftGraceWindowMs = shiftGraceWindowMs(raw),
             commaLineNotSentenceStart = raw.commaLineNotSentenceStart,
             llmActivationThreshold = toLlmActivationThreshold(raw),
+            llmNextWordSuggestions = raw.llmNextWordSuggestions,
             keySoundEnabled = raw.keySoundEnabled,
             keyHapticsEnabled = raw.keyHapticsEnabled,
             longPressDelayMs = raw.longPressDelayMs.coerceIn(MIN_LONGPRESS_DELAY_MS, MAX_LONGPRESS_DELAY_MS),

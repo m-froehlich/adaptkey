@@ -63,6 +63,11 @@ object SettingsStore {
     /** D-500/C-28: the §6 auto-capitalisation switch (default on; off = nothing auto-capitalised). */
     const val KEY_AUTO_CAPITALISATION = "d500_auto_capitalisation"
     const val KEY_LLM_THRESHOLD = "c06_llm_threshold"
+    // D-641 M2: whether the word-end next-word requests to the mini-LLM fire at all (the plan's
+    // battery setting, §2a: default ON - the battery protection rides the battery-saver pause, not
+    // a dark launch). Gates dispatchTier3NextWordRequest only; the composing-refine path answers to
+    // C-06 alone.
+    const val KEY_LLM_NEXTWORD_SUGGESTIONS = "d641_llm_nextword_suggestions"
     const val KEY_KEY_SOUND = "d05_key_sound"
     const val KEY_KEY_HAPTICS = "d06_key_haptics"
     const val KEY_LONGPRESS_DELAY = "d32_longpress_delay_ms"
@@ -248,6 +253,9 @@ object SettingsStore {
 
     /** Default stored boolean for the D-618 verbatim-chip toggle (on - S-06 stays the default affordance). */
     const val DEF_SHOW_VERBATIM_CHIP = true
+    
+    /** Default stored boolean for the D-641 next-word LLM switch (the §2a call: on). */
+    const val DEF_LLM_NEXTWORD_SUGGESTIONS = true
 
     /** Default of the legacy D-515 boolean (off = English layouts only). */
     const val DEF_LEGACY_APOSTROPHE_KEY = false
@@ -328,6 +336,7 @@ object SettingsStore {
                 KEY_LAYOUT_FOLLOWS_EXPLICIT_LANGUAGE_SWITCH, DEF_LAYOUT_FOLLOWS_EXPLICIT_LANGUAGE_SWITCH
             ),
             showVerbatimChip = p.getBoolean(KEY_SHOW_VERBATIM_CHIP, DEF_SHOW_VERBATIM_CHIP),
+            llmNextWordSuggestions = p.getBoolean(KEY_LLM_NEXTWORD_SUGGESTIONS, DEF_LLM_NEXTWORD_SUGGESTIONS),
             learnedWordExpiryWindowKey = p.getString(KEY_LEARNED_WORD_EXPIRY_WINDOW, null),
             cursorControlEnabled = p.getBoolean(KEY_CURSOR_CONTROL_ENABLED, DEF_CURSOR_CONTROL_ENABLED),
             surfaceSwipeEnabled = p.getBoolean(KEY_SURFACE_SWIPE_ENABLED, DEF_SURFACE_SWIPE_ENABLED),

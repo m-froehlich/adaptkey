@@ -467,5 +467,7 @@
     <string name="d647_tip_case_change_chip">✨ Dobbelttrykk på Skift snur store/små bokstaver på det tastede ordet - igjen og igjen; forslag og innlæring følger med.</string>
     <string name="d647_tip_reclaim_case_chip">✨ Vil du endre noe i ettertid? Hent ordet tilbake og trykk to ganger på Skift - store/små bokstaver snus.</string>
     <string name="d641_tip_tier3_nextword_chip">✨ Ravfargede chips kommer fra minispråkmodellen - ett trykk gjør dem til dine egne.</string>
+    <string name="d641_llm_nextword_suggestions_title">Ordforslag fra LLM</string>
+    <string name="d641_llm_nextword_suggestions_summary">Etter et ord foreslår minispråkmodellen kasus-tilpassede fortsettelser (ravfarget). Slått av forblir de vanlige neste-ord-forutseeningene. I batterisparmodus stopper modellen av seg selv.</string>
 </resources>
 

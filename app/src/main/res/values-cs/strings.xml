@@ -467,5 +467,7 @@
     <string name="d647_tip_case_change_chip">✨ Dvojité klepnutí na Shift otočí velikost písmen napsaného slova - znovu a znovu; návrhy i naučené slova se přizpůsobí.</string>
     <string name="d647_tip_reclaim_case_chip">✨ Chcete něco opravit dodatečně? Vraťte slovo zpět a dvakrát klepněte na Shift - velikost písmen se otočí.</string>
     <string name="d641_tip_tier3_nextword_chip">✨ Jantarové čipy pocházejí z mini jazykového modelu - jedno klepnutí z nich dělá vaše vlastní.</string>
+    <string name="d641_llm_nextword_suggestions_title">Návrhy slov od LLM</string>
+    <string name="d641_llm_nextword_suggestions_summary">Po slově navrhuje mini jazykový model pokračování odpovídající pádu (jantarová). Vypnuto zůstávají obyčejné předpovědi dalšího slova. V režimu úspory baterie se model sám zastaví.</string>
 </resources>
 

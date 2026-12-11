@@ -467,5 +467,7 @@
     <string name="d647_tip_case_change_chip">✨ Un double appui sur Maj inverse la casse du mot tapé - encore et encore ; suggestions et apprentissages suivent.</string>
     <string name="d647_tip_reclaim_case_chip">✨ Un mot déjà écrit à corriger ? Récupérez-le puis appuyez deux fois sur Maj - la casse bascule.</string>
     <string name="d641_tip_tier3_nextword_chip">✨ Les puces ambre viennent du mini modèle de langue - un geste suffit à les rendre vôtres.</string>
+    <string name="d641_llm_nextword_suggestions_title">Suggestions de mots par le LLM</string>
+    <string name="d641_llm_nextword_suggestions_summary">Après un mot, le mini modèle de langue propose des continuations adaptées au cas (ambre). Désactivé, les simples prédictions du mot suivant restent. En mode économie d’énergie, le modèle se met en pause de lui-même.</string>
 </resources>
 

@@ -467,5 +467,7 @@
     <string name="d647_tip_case_change_chip">✨ O dublă atingere pe Shift inversează majuscula cuvântului tastat - iar și iar; sugestiile și cuvintele învățate urmează.</string>
     <string name="d647_tip_reclaim_case_chip">✨ Vrei să corectezi ceva ulterior? Recuperează cuvântul și atinge Shift de două ori - majuscula se inversează.</string>
     <string name="d641_tip_tier3_nextword_chip">✨ Chipurile chihlimbarii vin de la mini-modelul de limbă - o atingere le face ale dumneavoastră.</string>
+    <string name="d641_llm_nextword_suggestions_title">Sugestii de cuvinte de la LLM</string>
+    <string name="d641_llm_nextword_suggestions_summary">După un cuvânt, mini-modelul de limbă propune continuări potrivite cazului (chihlimbar). Dezactivat rămân predicțiile simple ale cuvântului următor. În modul de economisire a bateriei modelul se oprește singur.</string>
 </resources>
 

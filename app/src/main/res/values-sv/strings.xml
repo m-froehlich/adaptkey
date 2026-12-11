@@ -467,5 +467,7 @@
     <string name="d647_tip_case_change_chip">✨ Dubbeltryck på Skift vänder skiftläget på det skrivna ordet - gång på gång; förslag och inlärt följer med.</string>
     <string name="d647_tip_reclaim_case_chip">✨ Vill du ändra något i efterhand? Hämta ordet tillbaka och tryck två gånger på Skift - skiftläget vänder.</string>
     <string name="d641_tip_tier3_nextword_chip">✨ Bärnstenfärgade chips kommer från minispråkmodellen - ett tryck gör dem till dina egna.</string>
+    <string name="d641_llm_nextword_suggestions_title">Ordförslag från LLM</string>
+    <string name="d641_llm_nextword_suggestions_summary">Efter ett ord föreslår minispråkmodellen kasusanpassade fortsättningar (bärnstenfärgade). Av kvarstår de vanliga nästa-ord-förutsägelserna. I batterisparläge pausar modellen av sig själv.</string>
 </resources>
 

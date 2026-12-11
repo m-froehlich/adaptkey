@@ -45,6 +45,7 @@
         <item>c07_shift_grace_ms|shift, capital, uppercase, timing, delay</item>
         <item>c06_model|ai, llm, language model, model, download, smart, context</item>
         <item>c06_llm_threshold|ai, llm, language model, threshold, smart</item>
+        <item>d641_llm_nextword_suggestions|ai, llm, language model, next word, prediction, battery, power</item>
 
         <!-- Key behaviour -->
         <item>d508_calibration_profile|profile, preset, speed, slow, fast, tempo, timing</item>

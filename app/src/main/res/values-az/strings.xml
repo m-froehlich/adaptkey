@@ -467,5 +467,7 @@
     <string name="d647_tip_case_change_chip">✨ Shift-ə iki dəfə toxunmaq yazılan sözün böyüklüyünü dəyişir - dəfələrlə; təkliflər və öyrənilənlər onu izləyir.</string>
     <string name="d647_tip_reclaim_case_chip">✨ Sonradan nəsə düzəltmək istəyirsiniz? Sözü geri qaytarın və Shift-ə iki dəfə toxunun - böyüklük dəyişir.</string>
     <string name="d641_tip_tier3_nextword_chip">✨ Kəhrəba çipləri mini dil modelindən gəlir - bir toxunuş onları sizə aid edir.</string>
+    <string name="d641_llm_nextword_suggestions_title">LLM söz təklifləri</string>
+    <string name="d641_llm_nextword_suggestions_summary">Sözdən sonra mini dil modeli hal uyğun davamları təklif edir (kəhrəba). Bağlı olanda sadə növbəti söz proqnozları qalır. Batareya qənaət rejimində model özü dayanır.</string>
 </resources>
 

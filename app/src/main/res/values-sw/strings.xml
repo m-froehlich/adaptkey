@@ -467,5 +467,7 @@
     <string name="d647_tip_case_change_chip">✨ Gusa Shift mara mbili kugeuza ukubwa wa herufi za neno uliloandika - mara kwa mara; mapendekezo na vilivyofunzwa vinafuata.</string>
     <string name="d647_tip_reclaim_case_chip">✨ Unataka kurekebisha baadaye? Rudisha neno na gusa Shift mara mbili - ukubwa wa herufi hugeuka.</string>
     <string name="d641_tip_tier3_nextword_chip">✨ Chips za amber zinatoka kwa modeli mdogo wa lugha - kugusa mara moja kunazifanya zako.</string>
+    <string name="d641_llm_nextword_suggestions_title">Mapendekezo ya maneno kutoka LLM</string>
+    <string name="d641_llm_nextword_suggestions_summary">Baada ya neno, modeli ndogo ya lugha inapendekeza viendelezi vinavyolingana na kisi (amber). Ikiwa imezimwa, ubashiri wa kawaida wa neno lijalo unabaki. Katika hali ya kuokoa betri, modeli husimama yenyewe.</string>
 </resources>
 

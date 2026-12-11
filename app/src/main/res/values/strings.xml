@@ -578,5 +578,7 @@
     <string name="d644_keyboard_skin_original">Original AdaptKey</string>
     <string name="d644_keyboard_skin_gboard">Gboard style</string>
     <string name="d641_tip_tier3_nextword_chip">✨ Amber chips come from the mini language model - tapping one turns it into your own.</string>
+    <string name="d641_llm_nextword_suggestions_title">Word suggestions by the LLM</string>
+    <string name="d641_llm_nextword_suggestions_summary">After a word, the mini language model proposes casus-fitting continuations (amber). Off keeps the plain next-word predictions. In battery-saver mode the model pauses on its own.</string>
 </resources>
 

@@ -7,6 +7,7 @@ import android.Manifest
 import android.content.ClipData
 import android.content.ClipDescription
 import android.content.ClipboardManager
+import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
 import android.content.pm.ApplicationInfo
@@ -19,6 +20,7 @@ import android.inputmethodservice.InputMethodService
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.os.PowerManager
 import android.os.SystemClock
 import android.text.InputType
 import android.text.SpannableString
@@ -9339,10 +9341,11 @@ class AdaptKeyService : InputMethodService() {
      *
      * Gates (§2a, each a zero-cost early return - no request is ever built when one fails): a real
      * backend ([onnxProvider] is null until a model is imported), C-06 active (DISABLED never
-     * requests), and never a password field (D-650: nothing from password fields is ever processed;
-     * USERNAME/EMAIL/urlMode fields keep their device-confirmed D-646 treatment - deliberately the
-     * narrow gate). The M2 setting and the battery-saver pause join this exact gate expression when
-     * M2 builds them.
+     * requests), the M2 battery setting on, no battery-saver mode (both read fresh per dispatch -
+     * the user can flip either at any moment, a cached answer would burn the battery they asked to
+     * save or freeze a feature they turned on), and never a password field (D-650: nothing from
+     * password fields is ever processed; USERNAME/EMAIL/urlMode fields keep their device-confirmed
+     * D-646 treatment - deliberately the narrow gate).
      *
      * PR-33 order (the finale brief): the request runs on its OWN single-thread executor (a family
      * generation - up to 64 tokens, dispatched at the same commit moment - must never block the
@@ -9371,12 +9374,23 @@ class AdaptKeyService : InputMethodService() {
         if (previous == null) {
             return
         }
+        // D-641 M2: the battery setting (§2a: default ON) and the battery-saver pause complete the
+        // gate set - both read fresh per dispatch, never cached (a stale cached answer would either
+        // burn the battery the user asked to save or freeze a feature they turned on).
+        if (!settings.llmNextWordSuggestions) {
+            return
+        }
+        val powerManager = getSystemService(Context.POWER_SERVICE) as? PowerManager
+        if (powerManager?.isPowerSaveMode == true) {
+            return
+        }
         val known = continuations.take(TIER3_NEXTWORD_KNOWN_INJECTION).map { it.word }
         val sentence = beforeCursor?.toString().orEmpty()
         val suggestionProvider = provider
         val store = dictionaryStore
         val seq = ++nextWordRequestSeq
         val dispatchedAt = SystemClock.uptimeMillis()
+        diag("AdaptKeySuggest") { "tier3NextWord: request known=${known.size} ctxChars=${sentence.length}" }
         nextWordExecutor.execute {
             if (seq != nextWordRequestSeq) {
                 return@execute
@@ -9387,6 +9401,7 @@ class AdaptKeyService : InputMethodService() {
             if (answer.candidates.isEmpty()) {
                 return@execute
             }
+            diag("AdaptKeySuggest") { "tier3NextWord: answer candidates=${answer.candidates.size} claimedKnown=${answer.knownCount}" }
             // The A-04 blacklist filter and the D-617/D-629 surface resolution run here, on the
             // background thread, against the same provider instance the window's continuations came
             // from - the model's raw output can never surface a casing the dictionaries disagree

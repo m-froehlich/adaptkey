@@ -467,5 +467,7 @@
     <string name="d647_tip_case_change_chip">✨ Dobbelttryk på Skift vender store/små bogstaver på det indtastede ord - igen og igen; forslag og indlæring følger med.</string>
     <string name="d647_tip_reclaim_case_chip">✨ Vil du ændre noget bagefter? Hent ordet tilbage og tryk to gange på Skift - store/små bogstaver vender.</string>
     <string name="d641_tip_tier3_nextword_chip">✨ Ravfarvede chips kommer fra minisprogmodellen - ét tryk gør dem til dine egne.</string>
+    <string name="d641_llm_nextword_suggestions_title">Ordforslag fra LLM</string>
+    <string name="d641_llm_nextword_suggestions_summary">Efter et ord foreslår minisprogmodellen kasus-tilpassede fortsættelser (ravfarvet). Slået fra beholdes de almindelige næste-ord-forudsigelser. I batterisparetilstand holder modellen selv op.</string>
 </resources>
 

@@ -152,6 +152,13 @@ class SettingsMapperTest {
     }
     
     @Test
+    fun `D-641 M2 llmNextWordSuggestions passes through unchanged and defaults to on`() {
+        assertTrue(SettingsMapper.toAdaptSettings(RawSettings(llmNextWordSuggestions = true)).llmNextWordSuggestions)
+        assertFalse(SettingsMapper.toAdaptSettings(RawSettings(llmNextWordSuggestions = false)).llmNextWordSuggestions)
+        assertTrue(SettingsMapper.toAdaptSettings(RawSettings()).llmNextWordSuggestions)
+    }
+    
+    @Test
     fun `D-55 extra row spacing is clamped into the 0-25 range`() {
         val low = SettingsMapper.toAdaptSettings(RawSettings(extraSpaceBelowNumberRowDp = -5, extraSpaceAboveSpaceRowDp = -1))
         assertEquals(SettingsMapper.MIN_EXTRA_SPACING_DP, low.extraSpaceBelowNumberRowDp)

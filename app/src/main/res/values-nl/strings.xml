@@ -467,5 +467,7 @@
     <string name="d647_tip_case_change_chip">✨ Een dubbeltik op Shift wisselt het hoofdlettergebruik van het getypte woord - telkens opnieuw; suggesties en geleerde woorden volgen.</string>
     <string name="d647_tip_reclaim_case_chip">✨ Iets achteraf aanpassen? Haal het woord terug en tik twee keer op Shift - het hoofdlettergebruik wisselt.</string>
     <string name="d641_tip_tier3_nextword_chip">✨ Amber-chips komen van het minitaalmodel - één tik maakt ze tot die van jou.</string>
+    <string name="d641_llm_nextword_suggestions_title">Woordsuggesties door de LLM</string>
+    <string name="d641_llm_nextword_suggestions_summary">Na een woord stelt het minitaalmodel casus-passende vervolgen voor (amber). Uit blijven de gewone volgende-woord-voorspellingen. In batterijbesparingsmodus pauzeert het model vanzelf.</string>
 </resources>
 
