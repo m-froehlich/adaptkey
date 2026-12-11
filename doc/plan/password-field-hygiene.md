@@ -1,0 +1,78 @@
+# AdaptKey — Plan: Passwortfelder-Hygiene (kein Auto-Space, keine Lern-/Anzeige-Nebenwirkungen)
+
+**Status: OFFEN — Planung (2026-12-11); Reihenfolge-Chip 15, Umsetzung startet mit dem Chip (Nutzer-Anweisung
+„starte auch gleich").**
+
+Origin: Nutzer-Anfrage (2026-12-11): „Derzeit gibt es offenbar kein spezielles Handling für Abschlusszeichen
+wie den Punkt oder das Komma in Passwortfeldern. Wenn man in einem Passwortfeld einen Punkt oder ein Komma
+eingibt, wird dahinter ein Leerzeichen erzeugt, zumindest bei Eingabe des Folgezeichens. Das ist natürlich
+sehr schlecht. Wenn die App merkt, dass das aktuell bearbeitete Feld ein Passwortfeld ist, muss dieses
+Verhalten unterdrückt werden. Evtl. trifft das auch noch auf andere Dinge zu."
+
+---
+
+## 0. Kurzfassung
+
+- **M1 (der gemeldete Bug):** das automatische Leerzeichen nach Satzzeichen (D-262-Linie: D-416 verzögerte
+  Auslösung, D-320 Komma-Parität — Punkt UND Komma armieren, exakt das gemeldete Symptom „bei Eingabe des
+  Folgezeichens") ist in Passwortfeldern **vollständig unterdrückt** — weder Arming noch verzögertes
+  Einfügen, auch nicht über Feldwechsel hinweg (ein armiertes Space aus einem normalen Feld darf im
+  Passwortfeld nicht nachladen; der Chip prüft die Feldwechsel-Sequenz).
+- **Feld-Erkennung:** ein eigener `isPasswordField`-Begriff im Service, berechnet in `onStartInput` neben
+  `urlMode`/`emailMode` — aus dem InputType: `TYPE_TEXT_VARIATION_PASSWORD`, `TYPE_TEXT_VARIATION_VISIBLE_PASSWORD`,
+  `TYPE_NUMBER_VARIATION_PASSWORD` sowie das Credentials-Umfeld (D-142-Präzedenz: die App erkennt
+  Passwortfelder bereits für Zugangsdaten und den D-150-Log-Ausschluss — der Chip re-lokalisiert die
+  bestehende Erkennung und hebt sie auf einen gemeinsamen Begriff, statt eine zweite zu erfinden).
+- **M2 („Evtl. trifft das auch noch auf andere Dinge zu") — das Audit:** jeder Text-Manipulations-/
+  Lern-/Anzeige-Mechanismus wird in Passwortfeldern geprüft und entweder als bereits geguardet bestätigt
+  oder geguardet. Privatsphäre-Grundsatz: **nichts, was in einem Passwortfeld getippt wird, lernt die App,
+  zeigt die Leiste außerhalb des Feldes an oder loggt sie** (D-150-Log-Ausschluss bleibt unberührt). Liste
+  im Chip abarbeiten: stille Autokorrektur/Korrektur-Preview (S-05), Chips-Inhalt (woher speist sich die
+  Leiste in Passwortfeldern heute — Vorschläge aus Feldinhalt? Clipboard-/Credential-Chips nach D-142
+  bleiben, soweit heute vorhanden), Reclaim (D-62/D-414: ein Reclaim holt Passwort-Zeichen ins Composing →
+  Chips würden Feldinhalt spiegeln), Lernpfade (learnWord/learnContext/reinforce/Pending — Passwort-Inhalte
+  dürfen nie ins Wörterbuch), §6-Kapitalisierung, Glide-Commits, Doppel-Shift-Case-Migration (D-646 — ein
+  Case-Flip in einem Passwortfeld darf nichts lernen).
+- **Nutzer-Calls (gebündelt vor dem Bau):** (i) `VISIBLE_PASSWORD`-Felder („Passwort anzeigen"-Häkchen) —
+  Empfehlung: wie Passwort behandeln (es bleibt ein Credential-Feld); (ii) Leisten-Verhalten im
+  Passwortfeld — Empfehlung: keine Wort-Vorschläge/-Chips aus Feld-Inhalten, Cookie-/Credential-Fluss nach
+  D-142 bleibt unverändert.
+- Kein Setting (Korrektheit, hard-wired). Eine Runde, ein gemeinsamer Abschluss-Bump.
+
+## 1. Befund (Analyse 2026-12-11; Chip re-lokalisiert vor dem Anfassen)
+
+- Der gemeldete Space stammt aus der D-262/D-416/D-320-Linie: Satzzeichen armieren ein
+  pendingSuggestionSpace-artiges Delayed-Insert („dahinter … zumindest bei Eingabe des Folgezeichens" ist
+  das verzögerte Einfügen, nicht die sofortige Art). Die Arming-/Insert-Stellen sitzen im
+  Commit-Pfad des Service; der Chip re-lokalisiert sie im heutigen Code.
+- Passwort-Erkennung existiert heute im Credentials-Umfeld (D-142 Erkennung, D-150 „Passwortfelder nie
+  geloggt — in Code und Settings-Text", D-169/D-190/D-224) — die Basis ist da, sie muss nur zum
+  gemeinsamen Feld-Begriff verallgemeinert werden.
+- Offene Verifikationsfragen an den Chip: was zeigt die Leiste heute in Passwortfeldern; lernen die
+  Lernpfade heute aus Passwortfeldern; gibt es Reclaim/Autokorrektur-Guards dort bereits; wie verhält sich
+  Glide.
+
+## 2. Umsetzung
+
+1. `isPasswordField` (oder Anschluss an die bestehende Credentials-Erkennung) in `onStartInput`, On-/Off-
+   Übergänge räumen arming/resten Zustand auf (D-29/D-123-Interplay: ausstehende Spaces aus dem Vorgänger-
+   Feld sterben beim Passwortfeld-Betreten).
+2. M1: alle Auto-Space-Arming-/Insert-Stellen (D-262/D-416/D-320-Pfade) hinter den Guard.
+3. M2: Audit-Tabelle je Mechanismus (Ist-Zustand → Maßnahme) als Plan-Addendum; fehlende Guards nach dem
+   M1-Muster; Lernpfade: Passwort-Inhalte verlernen-frei (auch Pending-Zähler), Chips ohne Feld-Inhalte.
+4. Tests: Service-nahe Robo/Gates für die Guard-Entscheidungen (Password-Feld → kein Arming, kein Insert,
+   kein Learn, keine Feld-Inhalts-Chips; normales Feld unverändert), Vollsuite je Variante.
+
+## 3. Docs, Nummern, Commits, Version
+
+- Topics-Zeile D-650 im Einführungs-Commit gebucht; History § + Progress D-650 am Rundenende (mit der
+  Audit-Tabelle als Befund).
+- **`rules/version-bump.md` lesen und befolgen:** ein gemeinsamer Abschluss-Bump als eigener Commit NACH
+  grüner Suite (beide Varianten), VOR dem Device-Glance-Build (Release-Variante, Zertifikat muss zur
+  installierten App passen; Zahlen aus `app/build.gradle.kts` ablesen; Planungsstand: 1.5.0/684).
+- Plan-Verschiebung nach dem etablierten Muster: Geräteabnahme ausstehend → IMPLEMENTIERT-Header, Plan
+  bleibt in `doc/plan/`; nach Nutzer-Bestätigung `git mv` nach `done/` mit ABGESCHLOSSEN-Header.
+- Gerät: Passwortfeld → Punkt/Komma tippen + Folgezeichen → **kein** Leerzeichen; normales Feld daneben
+  unverändert (Auto-Space arbeitet wie gehabt); Gelernt-Editor enthält nichts aus dem Passwortfeld; Leiste
+  spiegelt keine Passwort-Zeichen; Feldwechsel normales Feld → Passwortfeld lässt ausstehende Spaces
+  sterben.
