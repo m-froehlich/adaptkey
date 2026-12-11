@@ -352,6 +352,31 @@ Die §2-Fragen sind entschieden; M0–M3 bauen gegen genau diese Antworten:
   Bump 1.5.14 -> 1.5.15 (698 -> 699) als eigener Commit. Gerät: 699 frisch installieren — Latenz
   messen (die ms=-Zeile im Log ist der Richter) und Antwortqualität lesen (raw=-Zeile); die
   Mehrwert-Frage entscheidet sich auf dem Gerät, nicht im Code.
+- **Geräterunde, Befund 10 (2026-12-11, 1.5.15/699) + Roh-Fortsetzung statt Instruktionsrahmen:** die
+  Geräte-Antwort auf die Beispielsätze (Nutzer-Call A): „keine Amber-Chips" — und das Log zeigt den
+  Grund: `answer empty raw=Der Anstrich eines grünen Tors.` — das Modell ECHOt den Kontext statt der
+  Komma-Antwort. Der ChatML-Frame ist token-seitig intakt (die Assets-vocab trägt die Specials mit
+  ids 0/1/2 — der erste Grep war ein Fehlmuster), aber der 360M folgt der Listenanweisung schlicht
+  nicht und tut das Einzige, was ein Sprachmodell kann: den Text fortsetzen. Dabei ist genau diese
+  Roh-Fortsetzung seine Stärke — „Der Anstrich eines grünen " → „Tors." war grammatisch perfekt.
+  Nutzer-Entscheid (Frage A/B): **A — Roh-Fortsetzung**. Der Umbau: Tier3NextWordRequest verliert
+  knownContinuations (Request = sentence + previousWord); Tier3NextWordPrompt.build ist das reine
+  Roh-Fenster (kein ChatML, keine Anweisung, keine Bekannten-Zeile); answerShapeReached zählt
+  Buchstaben-Läufe statt Komma-Segmente (Early-Stop sobald die gewünschte Wortzahl existiert);
+  Tier3NextWordResponseParser wird Roh-Fortsetzungs-Parser (erste Wörter = Kandidaten, Mindestlänge
+  2, Apostroph-Wörter ganz, Kontextwort-Rauschen raus, Dedup, Cap mit frühem Abbruch);
+  Tier3NextWordAnswer verliert knownCount/knownForms/newWords; der Service-Dispatch ohne
+  Known-Injektion (TIER3_NEXTWORD_KNOWN_INJECTION entfällt), Diagnose-Zeilen ohne claimedKnown.
+  Agreement-Boost und Amber-Kennzeichnung funktionieren unverändert im Merge (Modell-Folgewörter =
+  LLM-only = amber; Fenster-Treffer = Agreement-Boost weiß). Rediscovering mit einem stärkeren Modell
+  bleibt möglich (die finding-9-Infrastruktur ist als dokumentierte Geschichte erhalten). Tests:
+  Tier3NextWordPromptTest (Roh-Fenster-Pins + Wortzahl-Pins) und Tier3NextWordResponseParserTest
+  (komplett auf Roh-Fortsetzung umgeschrieben, neue Pins u. a. Kasus-Fortsetzung „Tors.",
+  Apostroph-Wort, Cap) — unterwegs zwei eigene Testfehler korrigiert (Ein-Zeichen-Wörter gegen die
+  Mindestlänge; maxWords=0 muss nichts hinzufügen — der Cap-Check vor dem Add). Bump 1.5.15 ->
+  1.5.16 (699 -> 700) als eigener Commit — die 699er-Runde (ChatML/Early-Stop) fährt mit. Gerät:
+  700 frisch installieren — die WAHRHEITSSÄTZE fahren wieder; die Mehrwert-Frage (Latenz via ms=,
+  Qualität via raw=) entscheidet auf dem Gerät.
 - Gerät (M0): installiertes Modell + aktives C-06 → Wort tippen, das Refines auslöst → LLM-Chips stehen
   amber, dict-/learned-Chips unverändert, Skin-Wechsel hält die Rolle, dunkles Theme liest sich sauber.
 - Gerät (M1-M3): "Ich habe den" → amber Chip mit akkusativisch-maskuliner Fortsetzung; Annahme lernt das

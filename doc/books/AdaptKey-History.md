@@ -31010,3 +31010,41 @@ own commit - the 698 round (completion-only refinement) rides along. The device 
 FRESH: the `ms=` line measures the latency, the `raw=` line reads the quality - and the value
 question ("weit entfernt von einem Mehrwert") is decided on the device, not in code. Push rides the
 user's explicit instruction.
+
+---
+
+## §657 - raw continuation wins: the next-word path drops the instruction frame entirely (device round, finding 10)
+
+The user's device answer to the truth sentences (decision A, the recommended option): "keine Amber
+Chips" - and the log names the reason: `answer empty raw=Der Anstrich eines grünen Tors.` The model
+ECHOED the context instead of answering the comma list. The ChatML frame is structurally intact - the
+assets vocab.json carries the special tokens with ids 0/1/2 (an earlier grep pattern was wrong, the
+file header shows them) - but the 360M simply does not follow the list instruction at this size, and
+does the one thing a language model can do: continue the text. And that continuation is its STRENGTH:
+"Der Anstrich eines grünen " -> "Tors." was grammatically perfect, casus and all.
+
+The user's decision (question A/B): **raw continuation**. The rebuild: Tier3NextWordRequest loses
+`knownContinuations` (a request is the sentence plus the previous word); Tier3NextWordPrompt.build is
+the raw trailing window - no ChatML, no instruction, no known line; `answerShapeReached` counts
+letter runs instead of comma segments (the early stop fires once the wanted number of candidate
+words exists); Tier3NextWordResponseParser becomes a raw-continuation parser (the FIRST words of the
+model's continuation are the candidates, minimum length 2, apostrophe words whole, the context word
+itself dropped as noise, de-duplicated, capped with an early parse exit at the cap);
+Tier3NextWordAnswer loses knownCount/knownForms/newWords; the service dispatch loses the known
+injection (TIER3_NEXTWORD_KNOWN_INJECTION is gone) and the diagnostics lose claimedKnown. Agreement
+boosting and the amber marking work unchanged in the merge (model words = LLM-only = amber; window
+hits = agreement boost, white). Rediscovering the injection discipline with a stronger model remains
+possible - finding 9's infrastructure is preserved as documented history.
+
+Tests: Tier3NextWordPromptTest (raw-window pins including the trailing space, the budget cap now a
+length assertion, and word-count pins for the early stop) and Tier3NextWordResponseParserTest
+(rewritten for raw continuation - first words in order, casus-adjusted "Tors." continuation taken
+as-is, the context word dropped case-insensitively, contracted forms whole, noise/dedup/cap) - with
+two of the round's own test mistakes corrected along the way (single-character words against the
+minimum length; maxWords = 0 must not add anything - the cap check belongs before the add).
+
+Full suite green (debug variant, 0 failures). Bump 1.5.15 -> 1.5.16 (699 -> 700) rides its own commit
+- the 699 round (ChatML + early stop) rides along. The device cycle installs 700 FRESH and drives the
+truth sentences again: "Der Anstrich eines grünen " should now show the model's natural continuation
+as amber chips beside the white own bigrams, and the `ms=`/`raw=` lines measure latency and quality -
+the value question is decided on the device. Push rides the user's explicit instruction.

@@ -1249,6 +1249,20 @@ gelöst.** Device-Runde: größtenteils bestätigt (Chips, Kontraktionen, stille
   Tier3DecodingTest +1 (Budget 12). Bump 1.5.14 -> 1.5.15 (698 -> 699) als eigener Commit. Gerät:
   699 frisch installieren — die ms=-Zeile misst die Latenz, die raw=-Zeile liest die Qualität; die
   Mehrwert-Frage entscheidet sich auf dem Gerät. Push fährt der Nutzer.
+  Geräterunde Befund 10 (2026-12-11, 1.5.15/699): „keine Amber-Chips" — und das Log zeigt den Grund:
+  `answer empty raw=Der Anstrich eines grünen Tors.` — das Modell ECHOt den Kontext statt der
+  Komma-Antwort (der ChatML-Frame ist token-seitig intakt — die Assets-vocab trägt die Specials mit
+  ids 0/1/2; der 360M folgt der Listenanweisung schlicht nicht). Und: genau die Roh-Fortsetzung ist
+  seine Stärke — „Der Anstrich eines grünen " → „Tors." war grammatisch perfekt. Nutzer-Entscheid
+  (Frage A/B): **A — Roh-Fortsetzung**. Umbau: Request verliert knownContinuations; Prompt = reines
+  Roh-Fenster; answerShapeReached zählt Buchstaben-Läufe; Parser = Roh-Fortsetzungs-Parser (erste
+  Wörter = Kandidaten, Mindestlänge 2, Apostroph ganz, Kontextwort raus, Dedup, Cap mit frühem
+  Abbruch); Answer verliert knownCount/knownForms/newWords; Dispatch ohne Known-Injektion,
+  Diagnose ohne claimedKnown, TIER3_NEXTWORD_KNOWN_INJECTION entfällt. Agreement/Amber unverändert
+  im Merge. Tests: Tier3NextWordPromptTest (Roh-Fenster + Wortzahl-Pins), Tier3NextWordResponseParserTest
+  (komplett umgeschrieben, u. a. „Tors."-Kasus-Pin) — unterwegs zwei eigene Testfehler korrigiert.
+  Bump 1.5.15 -> 1.5.16 (699 -> 700) als eigener Commit. Gerät: 700 frisch installieren — die
+  WAHRHEITSSÄTZE fahren; Mehrwert-Frage via ms=/raw=. Push fährt der Nutzer.
   Geräterunde Befund 7 (2026-12-11, 1.5.12/696): zwei Schritte weiter mit Namen — die position_ids-
   Reparatur greift (das Modell rechnet), und die nächste Schicht legt sich offen: `OrtException:
   ORT_INVALID_ARGUMENT ... embed_tokens/Gather ... idx=89320 must be within [-49152, 49151]`.
