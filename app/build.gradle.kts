@@ -317,8 +317,26 @@ android {
         // grünen " shows amber casus continuations, the sentence-boundary cut (D-651) holds, and the
         // settings row says "Bereit" only when the provider truly stands. No other change - the APK
         // follows this commit. Push rides the user's explicit instruction.
-        versionCode = 693
-        versionName = "1.5.9"
+        // D-641: the device-round finding-4 bump (2026-12-11) - the device refuses UNICODE_CHARACTER_CLASS
+        // (IllegalArgumentException in BpeTokenizer's own static initialiser on the API 37 device: the
+        // class died on first touch, the NoClassDefFoundError shadow explained finding 2, and the whole
+        // LLM had never once run on the device), so the GPT-2 pre-tokenisation regex's \s/\S semantics
+        // are written out as explicit Unicode ranges - no flag, one pattern everywhere, the parity
+        // golden vectors judge exactly what the device compiles. Code + tests committed green in the
+        // preceding commit b02958ee (code) / 8bb6efc1 (docs). One bump for the device glance as its
+        // own commit, after the green full suite (debug variant, 2,487 tests, 0 failures, +1) and a
+        // green :app:assembleRelease, per rules/version-bump.md. Patch step within the 1.5.x scheme
+        // (1.5.9 -> 1.5.10); versionCode simply keeps counting up (693 -> 694). The 693 rounds
+        // (finding 2's keep treatment + frames/cause line, finding 3's honest model screens) are not
+        // accepted on the device yet and ride the 694 build unchanged (the fc9c31cc slot-collision
+        // precedent), so the device cycle installs 694 FRESH - a fresh install also rebuilds the
+        // device's optimized artifacts - and reads: the provider-build line built=true (the ONNX
+        // session itself is then the first genuinely unverified station), the settings row "Bereit"
+        // (now honestly earned), refines showing amber chips, "Der Anstrich eines grünen " showing
+        // amber casus continuations, and the sentence-boundary cut (D-651) holding. No other change -
+        // the APK follows this commit. Push rides the user's explicit instruction.
+        versionCode = 694
+        versionName = "1.5.10"
         // The ONNX Runtime native libs (tier-3 mini-LLM) ship per ABI; keep only the ones real phones
         // use (arm64 + 32-bit arm), dropping the emulator-only x86/x86_64 libs (~43 MB). Device testing
         // of tier 3 therefore needs an arm device, not an x86_64 emulator.
