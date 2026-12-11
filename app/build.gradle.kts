@@ -442,8 +442,26 @@ android {
         // as amber chips beside the white own bigrams, and the ms=/raw= lines measure latency and
         // quality - the value question is decided on the device. No other change - the APK follows
         // this commit. Push rides the user's explicit instruction.
-        versionCode = 700
-        versionName = "1.5.16"
+        // D-641: the device-round finding-11 bump (2026-12-11) - the session derives its own
+        // architecture from the session metadata (layers from the past_key_values.N.key input family,
+        // KV heads and head dim from the declared first-key shape with the 360M values as fallbacks),
+        // making the model a FILE swap: SmolLM2-1.7B-Instruct q4f16 (~1.1 GB, verified on Hugging
+        // Face) runs on the same tokenizer assets, prompts, parsers, gates, guard, merge and amber
+        // marking, with the derived architecture traveling in the provider-build diagnostic line
+        // (arch=layers=/kvHeads=/headDim=) for the device-side verification; the model screen gains
+        // the second download button for the larger variant. Code + tests committed green in the
+        // preceding commits 732c8c02 (code) / 466d184c (docs). One bump for the device glance as its
+        // own commit, after the green full suite (debug variant, 2,504 tests, 0 failures, +3) and a
+        // green :app:assembleRelease, per rules/version-bump.md. Patch step within the 1.5.x scheme
+        // (1.5.16 -> 1.5.17); versionCode simply keeps counting up (700 -> 701). The 700 round (raw
+        // continuation) rides the 701 build unchanged (the fc9c31cc slot-collision precedent), so
+        // the device cycle installs 701 FRESH, downloads and imports the 1.7B (the 360M file stays
+        // in the Downloads directory as the fallback), reads built=true
+        // arch=layers=24 kvHeads=8 headDim=64, and judges quality against the ~1 s the 360M
+        // measured. No other change - the APK follows this commit. Push rides the user's explicit
+        // instruction.
+        versionCode = 701
+        versionName = "1.5.17"
         // The ONNX Runtime native libs (tier-3 mini-LLM) ship per ABI; keep only the ones real phones
         // use (arm64 + 32-bit arm), dropping the emulator-only x86/x86_64 libs (~43 MB). Device testing
         // of tier 3 therefore needs an arm device, not an x86_64 emulator.
