@@ -1039,6 +1039,26 @@ gelöst.** Device-Runde: größtenteils bestätigt (Chips, Kontraktionen, stille
   ein Kontext ohne gelernte Fortsetzungen) — ein Amber-Chip mit kasus-passender Fortsetzung
   erscheint innerhalb der Latenz-Ziels; Annahme lernt das Bigramm; der Tip steht genau einmal; ohne
   installiertes Modell / bei C-06 DISABLED null Verhalten (wie heute). Push fährt der Nutzer selbst.
+  Umsetzung M2 (2ddc2891): das Gate-Set vervollständigt — der Schalter `d641_llm_nextword_suggestions`
+  ("Wortvorschläge durch das LLM", §2a: Default AN) auf dem Korrektur-Screen direkt neben der
+  C-06-Schwelle, in der D-618-End-to-End-Form (SettingsStore-Key + DEF true, RawSettings/AdaptSettings,
+  Mapper-Pass-Through, XML-Switch, Titel+Zusammenfassung in 32 Locales via Skript, EN+DE-Such-
+  Keywords nach der PR-32-Konvention, Backup-Export über die gewöhnliche Settings-Map). Aus bleibt
+  die Wortende-Leiste exakt das Tier-1-Fenster — der Refine-Pfad antwortet weiter allein an C-06
+  (absichtlich von diesem Schalter unberührt, als Kommentar am XML-Row dokumentiert). Die
+  Batteriespar-Pause liest PowerManager.isPowerSaveMode frisch je Dispatch, nie gecacht (der
+  Nutzer kann den Systemschalter jederzeit legen; eine veraltete Antwort würde entweder den Akku
+  verbrennen, den er zu sparen bat, oder ein eingeschaltetes Feature einfrieren). Beide Gates sitzen
+  in dem Ausdruck, den der M1-KDoc reserviert hatte. Diagnose-Zeilen (Anfragen/Antworten/Latenz) im
+  bestehenden AdaptKeySuggest-Kanal: Request-Zeile (Known-Anzahl + Kontextgröße), Antwort-Zeile
+  (Kandidaten + geclaimte Known), M1s Latenz-Zeile am Apply — alle stumm im Release ohne den
+  Aufzeichnungs-Schalter (PR-28-Konvention). Tests: `SettingsMapperTest` +1 (Pass-Through +
+  Default-AN, die D-618-Pinform), `SettingsHierarchyRoboTest`s exakte Key-/Default-Sets gewachsen.
+  Vollsuite je Variante grün (2.464, 0 Fehler, +1 gegen M1s 2.463). Abschluss-Bump 1.5.3 -> 1.5.4
+  (687 -> 688) als eigener Commit nach der grünen Suite, vor dem Device-Glance-Build.
+  Geräteläufe (M2): Schalter AUS -> null LLM-Anfragen (die Diagnose belegt es); AN -> Anfragen
+  ohne Neustart zurück; Batteriesparmodus -> die Anfragen pausieren (Diagnose); der Schalter
+  überlebt den Backup-Rundtrip. Push fährt der Nutzer selbst.
 
 
 - **D-650 [Passwortfelder-Hygiene: ein gemeinsamer `isPasswordField`-Feldbegriff in `onStartInput` (neben urlMode/emailMode, aus dem rohen InputType über `LoginFieldDetector.isPasswordField` - alle drei Passwort-Variantenfamilien inkl. VISIBLE_PASSWORD und Number-PIN), die ganze Auto-Space-Linie D-262/D-416/D-320 dort unterdrückt (kein Arming - das war schon geguardet - und kein verzögertes Einfügen mehr: die drei Materialisierungsstellen hinter dem neuen `DeferredSpacePolicy`-Gate), ausstehende Arming-Zustände sterben explizit beim Feldwechsel, und das M2-Audit über die ganze Mechanismus-Liste - Doppelt-Shift + D-646-Migration im Passwortfeld no-op, der Rest bestätigt-geguardet; D-150-Log-Ausschluss unberührt] - RESOLVED, device-confirmed (2026-12-11, Gerätezyklus auf 1.5.1/685: "Perfekt. Geht alles. Bitte abschließen." - alle Geräteläufe bestätigt): Reihenfolge-Chip 15 der erweiterten Runde, Plan `password-field-hygiene.md` nach done/ verschoben (ABGESCHLOSSEN-Header).**

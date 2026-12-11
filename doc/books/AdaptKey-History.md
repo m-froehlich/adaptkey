@@ -30589,3 +30589,27 @@ den" (or any context with no learned continuations) - an amber chip with a casus
 continuation appears within the latency budget; accepting it learns the bigram; the tip appears
 exactly once; in battery-saver mode no LLM requests fire (M2's diagnostics will prove it). Push
 rides the user's explicit instruction.
+
+M2 (2ddc2891): the gate set completes per the §2a calls. The battery setting arrives as
+d641_llm_nextword_suggestions ("Word suggestions by the LLM") on the correction screen directly
+beside the C-06 threshold - the D-618 end-to-end shape (SettingsStore key + DEF true, RawSettings/
+AdaptSettings llmNextWordSuggestions, the SettingsMapper pass-through, the XML switch, title+
+summary strings in all 32 locales via the D-559/D-618 scratchpad precedent, EN+DE search-keyword
+rows per the PR-32 convention, the backup export riding the ordinary settings map). Off keeps the
+next-word bar exactly the tier-1 window - the composing-refine path answers to C-06 alone,
+deliberately untouched by this switch (the setting documents that boundary on its own XML comment).
+The battery-saver pause reads PowerManager.isPowerSaveMode fresh per dispatch, never cached: the
+user can flip the system switch at any moment, and a stale cached answer would either burn the
+battery they asked to save or freeze a feature they turned on. Both gates sit in the exact
+expression the M1 KDoc had reserved for them. The diagnostics complete the plan's M2 list in the
+existing AdaptKeySuggest channel: the request line (known count + context size) at dispatch, the
+answer line (candidates + claimed known) at the background receipt, and M1's latency line at the
+apply - all release-silent without the recording toggle (PR-28 convention). Tests:
+SettingsMapperTest +1 (the pass-through + default-on pin, the D-618 shape) and
+SettingsHierarchyRoboTest's exact-equality key/default sets grown with the new key in screen order.
+Full suite green per variant (2,464 each, 0 failures, +1 over M1's 2,463). The concluding bump
+1.5.3 -> 1.5.4 (687 -> 688) rides its own commit after the green suite, before the device-glance
+build. Device round (M2, from the plan): the setting off -> zero LLM requests (the diagnostics
+channel proves it); the setting on -> requests fire again without a restart; battery-saver on ->
+the requests pause (diagnostics); the switch survives a backup round-trip. Push rides the user's
+explicit instruction.
