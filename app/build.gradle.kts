@@ -282,8 +282,25 @@ android {
         // accepts on 1.5.7/691: no random chips at a pending sentence boundary, no cross-sentence
         // learned rows from fresh typing, comma/abbreviation behaviour unchanged. Push rides the
         // user's explicit instruction.
-        versionCode = 691
-        versionName = "1.5.7"
+        // D-641: the device-round finding-2 bump (2026-12-11) - the tier-3 ONNX pipeline gets the
+        // ai.onnxruntime keep treatment (the provider build failed on the device with
+        // NoClassDefFoundError: BpeTokenizer while the settings screen read the model FILE "Bereit",
+        // so every word-end request died in the model=absent gate and the whole LLM stayed silent in
+        // release builds) and the provider-build error line travels with its first 6 frames plus the
+        // full cause chain. Code + docs committed green in the preceding commits 172bae5a (code) /
+        // 14ac6937 (docs). One bump for the device glance as its own commit, after the green full
+        // suite (debug variant, 2,473 tests, 0 failures) and a green :app:assembleRelease, per
+        // rules/version-bump.md. Patch step within the 1.5.x scheme (1.5.7 -> 1.5.8); versionCode
+        // simply keeps counting up (691 -> 692). The 691 slot's own D-651 device round (the
+        // sentence-boundary cut) is not accepted on the device yet and rides the 692 build unchanged
+        // (the fc9c31cc slot-collision precedent), so the device round installs 692 FRESH - a fresh
+        // install also rebuilds the device's optimized artifacts, which is part of the diagnosis:
+        // the provider-build line must read built=true, a word that triggers refines shows amber
+        // chips, "Der Anstrich eines grünen " shows amber casus continuations; if the NCDFE returns
+        // despite the keep rule, the new frames+cause line decides. No other change - the APK
+        // follows this commit. Push rides the user's explicit instruction.
+        versionCode = 692
+        versionName = "1.5.8"
         // The ONNX Runtime native libs (tier-3 mini-LLM) ship per ABI; keep only the ones real phones
         // use (arm64 + 32-bit arm), dropping the emulator-only x86/x86_64 libs (~43 MB). Device testing
         // of tier 3 therefore needs an arm device, not an x86_64 emulator.
