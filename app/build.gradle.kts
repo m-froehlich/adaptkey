@@ -299,8 +299,26 @@ android {
         // chips, "Der Anstrich eines grünen " shows amber casus continuations; if the NCDFE returns
         // despite the keep rule, the new frames+cause line decides. No other change - the APK
         // follows this commit. Push rides the user's explicit instruction.
-        versionCode = 692
-        versionName = "1.5.8"
+        // D-641: the device-round finding-3 bump (2026-12-11) - the model screens learn the runtime
+        // truth: the settings row's "Bereit" is claimed only over a provider that actually built, a
+        // failed runtime build reads as "Start fehlgeschlagen" with the short error on the model
+        // screen, an unverified file says "Installiert" (the Tier3RuntimeState store carries the
+        // state, written by the service on every provider build attempt and cleared on model
+        // removal). Code + tests committed green in the preceding commits 88e1e250 (code) /
+        // fe1f43f7 (docs). One bump for the device glance as its own commit, after the green full
+        // suite (debug variant, 2,486 tests, 0 failures, +13) and a green :app:assembleRelease, per
+        // rules/version-bump.md. Patch step within the 1.5.x scheme (1.5.8 -> 1.5.9); versionCode
+        // simply keeps counting up (692 -> 693). The 692 slot's own finding-2 round (the
+        // ai.onnxruntime keep treatment for the tier-3 pipeline + the frames/cause error line) is
+        // not accepted on the device yet and rides the 693 build unchanged (the fc9c31cc
+        // slot-collision precedent), so the device cycle installs 693 FRESH - a fresh install also
+        // rebuilds the device's optimized artifacts - and accepts both rounds at once: the
+        // provider-build line reads built=true, refines show amber chips, "Der Anstrich eines
+        // grünen " shows amber casus continuations, the sentence-boundary cut (D-651) holds, and the
+        // settings row says "Bereit" only when the provider truly stands. No other change - the APK
+        // follows this commit. Push rides the user's explicit instruction.
+        versionCode = 693
+        versionName = "1.5.9"
         // The ONNX Runtime native libs (tier-3 mini-LLM) ship per ABI; keep only the ones real phones
         // use (arm64 + 32-bit arm), dropping the emulator-only x86/x86_64 libs (~43 MB). Device testing
         // of tier 3 therefore needs an arm device, not an x86_64 emulator.
