@@ -392,8 +392,21 @@ android {
         // amberInBar=, and valid-but-nonsense raws would be model quality with the prompt round
         // (ChatML template + answer discipline) as the next station. No other change - the APK
         // follows this commit. Push rides the user's explicit instruction.
-        versionCode = 697
-        versionName = "1.5.13"
+        // D-641: the device-round finding-8 bump (2026-12-11) - the refinement stops moonlighting as
+        // a next-word source: with a composing token the parser yields ONLY the completion of the
+        // current token (input + letter-head, or nothing when the model itself skips the token
+        // boundary), the model's continuation words beyond the letter head no longer surface as
+        // chips mid-word, and the next-word production belongs to the dedicated next-word path (the
+        // user's report on the finally-amber build: "das LLM schlaegt bereits das naechste Wort
+        // vor"). Code + tests committed green in the preceding commits d3064f9b (code) / 72a35287
+        // (docs). One bump for the device glance as its own commit, after the green full suite
+        // (debug variant, 2,497 tests, 0 failures) and a green :app:assembleRelease, per
+        // rules/version-bump.md. Patch step within the 1.5.x scheme (1.5.13 -> 1.5.14); versionCode
+        // simply keeps counting up (697 -> 698). The 697 round (the dtype-aware argmax) rides the
+        // 698 build unchanged (the fc9c31cc slot-collision precedent). No other change - the APK
+        // follows this commit. Push rides the user's explicit instruction.
+        versionCode = 698
+        versionName = "1.5.14"
         // The ONNX Runtime native libs (tier-3 mini-LLM) ship per ABI; keep only the ones real phones
         // use (arm64 + 32-bit arm), dropping the emulator-only x86/x86_64 libs (~43 MB). Device testing
         // of tier 3 therefore needs an arm device, not an x86_64 emulator.
