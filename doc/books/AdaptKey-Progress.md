@@ -1211,6 +1211,21 @@ gelöst.** Device-Runde: größtenteils bestätigt (Chips, Kontraktionen, stille
   sichtbar unterscheidet). Bump 1.5.9 -> 1.5.10 (693 -> 694) als eigener Commit; die 693er-Runden
   fahren mit. Gerät: 694 frisch installieren — built=true, Button „Bereit", Amber-Chips; die
   ONNX-Session ist danach die erste wirklich unbestätigte Station auf dem Weg. Push fährt der Nutzer.
+  Geräterunde Befund 5 (2026-12-11, 1.5.10/694): „Bereit" mit Substanz (built=true) — und die Tastatur
+  stürzt bei jedem zweiten Zeichen ab (Prozesstod ohne Java-Spur; Restart-Schleife mit vier
+  Provider-Bauten pro Sekunde). Die erste Generierung auf dem Gerät ist tödlich; das App-Log kann
+  nativen Crash nicht sehen, und der Familien-Backfill startete ihn automatisch nach jedem
+  Provider-Bau (ungated, stumm). Guard + Sichtbarkeit: Tier3RuntimeState hält In-Flight-Marker +
+  persistente Crash-Serie; jede Generierung setzt den Marker vor dem Run(), jede überlebte (auch mit
+  behandelter Java-Fehler) räumt ihn; hängender Marker = Prozess starb in der Generierung → Serie++,
+  ab 2 parkt die Session die Generierung (crashGuard-Skips in Refine, Familien-Backfill,
+  Familien-Lernen, Next-Word) — Tastatur benutzbar, LLM parkt, Recovery über Modell-Re-Import (cleart
+  die Historie). Sichtbarkeit: First-Generation-Canary, je Pfad Failure-Zeilen mit Klasse+Meldung
+  (der Refine-Predikt lief vorher UNBEHANDELT auf dem Executor-Thread!), Reprocess-Start/Done-Zähler,
+  Build-In-Flight-Guard gegen die Vierfach-Bauten. Tests: Tier3RuntimeStateRoboTest +6. Bump 1.5.10 ->
+  1.5.11 (694 -> 695) als eigener Commit. Gerät: 695 frisch installieren — bis zu zwei Abstürze, dann
+  parkt der Guard (suspended=true im Log), Tastatur stabil; eine Java-Ursache stünde dann in der Log,
+  sonst zeigt alles auf natives Run() (q4f16/ORT-Version). Push fährt der Nutzer.
 
 
 - **D-650 [Passwortfelder-Hygiene: ein gemeinsamer `isPasswordField`-Feldbegriff in `onStartInput` (neben urlMode/emailMode, aus dem rohen InputType über `LoginFieldDetector.isPasswordField` - alle drei Passwort-Variantenfamilien inkl. VISIBLE_PASSWORD und Number-PIN), die ganze Auto-Space-Linie D-262/D-416/D-320 dort unterdrückt (kein Arming - das war schon geguardet - und kein verzögertes Einfügen mehr: die drei Materialisierungsstellen hinter dem neuen `DeferredSpacePolicy`-Gate), ausstehende Arming-Zustände sterben explizit beim Feldwechsel, und das M2-Audit über die ganze Mechanismus-Liste - Doppelt-Shift + D-646-Migration im Passwortfeld no-op, der Rest bestätigt-geguardet; D-150-Log-Ausschluss unberührt] - RESOLVED, device-confirmed (2026-12-11, Gerätezyklus auf 1.5.1/685: "Perfekt. Geht alles. Bitte abschließen." - alle Geräteläufe bestätigt): Reihenfolge-Chip 15 der erweiterten Runde, Plan `password-field-hygiene.md` nach done/ verschoben (ABGESCHLOSSEN-Header).**

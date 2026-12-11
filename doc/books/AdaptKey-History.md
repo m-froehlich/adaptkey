@@ -30853,3 +30853,40 @@ the device cycle installs 694 FRESH and reads: the provider line built=true (the
 then the first genuinely unverified station on the way), the row says "Bereit", refines show amber
 chips, "Der Anstrich eines grünen " shows amber casus continuations. Push rides the user's explicit
 instruction.
+
+---
+
+## §652 - when generation crashes the process: the generation health guard parks the LLM and every path logs its own failure (device round, finding 5)
+
+The tokenizer fix delivered: on 1.5.10/694 the provider builds (`built=true`), the settings row says
+"Bereit" and means it - and the keyboard now crashes at every second character. The user's log shows
+the shape without a Java trace: no `tier3NextWord: request` line before the death, four provider
+builds within a second (restart churn), typing dying mid-composing. Reading: the FIRST generation
+on the device is fatal; the app's own log channel cannot see a native crash, and the family reprocess
+- which fires automatically on every provider build, ungated and silent - started it before any word
+commit. Every restart rebuilt the provider, re-fired the backfill, and re-entered the crash: a loop.
+
+The fix is two layers. (1) The generation health guard: Tier3RuntimeState gains a persisted in-flight
+marker that EVERY generation sets immediately before its Run() call and every SURVIVED generation
+clears (a handled Java failure clears it too - the process survived, only a real answer resets the
+crash streak). A dangling marker is the sole witness of a process death inside generation: each such
+death advances a persisted streak, and at the limit (2) the session suspends generation entirely -
+crashGuard skips in all four paths (refine, family reprocess, family learning, next-word) - so the
+keyboard stays usable with the LLM parked. Recovery: a survived generation resets the streak, and
+re-importing the model clears the history (the fresh-trial path, wired in the model screen's import
+success). (2) Full visibility: a first-generation canary ("first generation starting (native run)" /
+"... survived") brackets the exact death window for the next log; every path now logs its own Java
+failures with class and message - the refine predict previously ran UNCAUGHT on the executor thread,
+so even a Java exception there was a process death - and the reprocess gained start/done/counts lines
+plus per-word failure causes instead of its silent getOrNull. A build-in-flight guard stops the
+reconcile churn that fanned one load into four concurrent session creations.
+
+Tests: Tier3RuntimeStateRoboTest +6 (fresh state, dangling marker advancing the streak and carrying
+it, two deaths parking, a success resetting streak and marker, a handled failure clearing the marker
+while keeping the streak, and the re-import fresh trial). Full suite green (debug variant, 0
+failures). Bump 1.5.10 -> 1.5.11 (694 -> 695) rides its own commit - the 694 round (the regex flag
+farewell) rides along, so the device cycle installs 695 FRESH and expects up to two crashes while the
+streak fills, then a stable keyboard with `generation crash streak=2 suspended=true` in the log. If
+the crash was a Java failure, its cause now stands in the log; if not, everything points at the
+native Run() (the q4f16/INT4 kernels of the bundled ORT version against this model) - the next
+station being the ORT version / model variant check. Push rides the user's explicit instruction.

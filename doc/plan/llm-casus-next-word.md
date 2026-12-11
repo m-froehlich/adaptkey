@@ -263,6 +263,29 @@ Die §2-Fragen sind entschieden; M0–M3 bauen gegen genau diese Antworten:
   Commit — die 693er-Runden (Befund 2+3) fahren unverändert mit; das Gerät nimmt alles auf einem
   694-Frischinstall ab: Provider-Zeile `built=true` (die ONNX-Session selbst ist danach die nächste
   unbestätigte Station), Button „Bereit", Amber-Chips.
+- **Geräterunde, Befund 5 (2026-12-11, 1.5.10/694) + Generierungs-Crash-Guard:** „Bereit" mit Substanz —
+  `built=true`, das LLM läuft erstmals wirklich an — und die Tastatur stürzt „bei jedem zweiten Zeichen"
+  ab (Prozesstod ohne Java-Spur, Restart-Schleife mit vier Provider-Bauten pro Sekunde). Der erste
+  Generierungs-Pfad, der eine native ONNX-Berechnung anstößt, ist auf dem Gerät tödlich; der App-eigene
+  Log-Kanal kann einen nativen Crash nicht sehen, und der Familien-Backfill — der automatisch nach
+  jedem Provider-Bau ohne Gate läuft — stieß ihn schon vor dem ersten Wort-Commit an. Antwort in zwei
+  Schichten. (1) **Generierungs-Crash-Guard:** Tier3RuntimeState hält einen persistenten In-Flight-
+  Marker, den JEDE Generierung vor dem Run() setzt und jede überlebte (auch eine mit behandelter
+  Java-Fehler) wieder räumt; ein hängen gebliebener Marker = der Prozess starb in der Generierung,
+  jeder solche Tod erhöht die persistente Serie, und ab zwei parkt die Session die Generierung
+  komplett (crashGuard-Skips in allen vier Pfaden: Refine, Familien-Backfill, Familien-Lernen,
+  Next-Word) — die Tastatur bleibt benutzbar, das LLM parkt; eine überlebte Generierung oder ein
+  Modell-Re-Import (der Recovery-Pfad, der die Historie cleart) geben eine frische Probe. (2) **volle
+  Sichtbarkeit:** First-Generation-Canary („first generation starting (native run)" / „… survived"),
+  je Pfad Failure-Zeilen mit Klasse+Meldung — der Refine-Predikt lief VORHER UNBEHANDELT auf dem
+  Executor-Thread (ein Java-Fehler dort war ebenfalls Prozesstod) —, Reprocess-Start/Done-Zähler
+  statt des stummen getOrNull-Schluckens, dazu der Build-In-Flight-Guard gegen die Vierfach-Bauten.
+  Tests: `Tier3RuntimeStateRoboTest` +6 (Marker/Serie/Limit/Reset/Recovery-Pfad). Bump 1.5.10 ->
+  1.5.11 (694 -> 695) als eigener Commit — die 694er-Runde (Regex-Flag-Abschied) fährt mit. Gerät:
+  695 frisch installieren — bis zu zwei Abstürze erwarten (die Serie muss sich erst füllen), dann
+  parkt der Guard: Tastatur stabil, Log sagt `suspended=true`; war der Absturz ein Java-Fehler, steht
+  jetzt seine Ursache in der Log — sonst zeigt alles auf natives Run() (q4f16/INT4-Kernel der
+  gebündelten ORT-Version gegen das Modell), dann ORT-Version/Modell-Variante prüfen.
 - Gerät (M0): installiertes Modell + aktives C-06 → Wort tippen, das Refines auslöst → LLM-Chips stehen
   amber, dict-/learned-Chips unverändert, Skin-Wechsel hält die Rolle, dunkles Theme liest sich sauber.
 - Gerät (M1-M3): "Ich habe den" → amber Chip mit akkusativisch-maskuliner Fortsetzung; Annahme lernt das
