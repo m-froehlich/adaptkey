@@ -38,6 +38,14 @@ class OnnxCausalLmSession(modelPath: String) : AutoCloseable {
     private val env: OrtEnvironment = OrtEnvironment.getEnvironment()
     private val session: OrtSession = env.createSession(modelPath, OrtSession.SessionOptions())
     private val inputNames: Set<String> = session.inputNames
+    // D-641 finding 7 (device): the q4f16 export's logits output is FLOAT32, not FLOAT16 - reading it
+    // as fp16 shorts doubled the apparent vocabulary and let the argmax pick an out-of-range index
+    // (idx=89320 within [-49152,49151] at embed_tokens/Gather). The dtype is read from the session's
+    // own output info; FLOAT16 keeps the original path, anything else reads plain floats.
+    private val logitsHalfPrecision: Boolean = run {
+        val info = session.getOutputInfo()["logits"]?.info as? ai.onnxruntime.TensorInfo
+        info?.type == OnnxJavaType.FLOAT16
+    }
     
     /**
      * Greedily generates continuation tokens for [promptIds].
@@ -83,7 +91,7 @@ class OnnxCausalLmSession(modelPath: String) : AutoCloseable {
                 }
                 
                 val result = session.run(inputs)
-                val nextToken = argmaxLastLogit(result.get("logits").get() as OnnxTensor, seqLen)
+                val nextToken = argmaxLastLogit(result.get("logits").get() as OnnxTensor, seqLen, logitsHalfPrecision)
                 
                 idsTensor.close()
                 maskTensor.close()
@@ -118,22 +126,13 @@ class OnnxCausalLmSession(modelPath: String) : AutoCloseable {
     }
     
     /**
-     * Argmax over the vocabulary of the last position of a `[1, seqLen, vocab]` fp16 logits tensor.
+     * Argmax over the vocabulary of the last position of a `[1, seqLen, vocab]` logits tensor,
+     * dtype-aware (finding 7: this export's logits are FLOAT32; older assumptions read fp16 shorts,
+     * which doubled the apparent vocabulary and produced out-of-range token ids). Pure in [argmax],
+     * so both dtype paths are testable without a runtime.
      */
-    private fun argmaxLastLogit(logits: OnnxTensor, seqLen: Int): Int {
-        val halves = logits.byteBuffer.order(ByteOrder.LITTLE_ENDIAN).asShortBuffer()
-        val vocab = halves.capacity() / seqLen
-        val base = (seqLen - 1) * vocab
-        var bestIndex = 0
-        var bestValue = Float.NEGATIVE_INFINITY
-        for (i in 0 until vocab) {
-            val value = Fp16.toFloat(halves.get(base + i))
-            if (value > bestValue) {
-                bestValue = value
-                bestIndex = i
-            }
-        }
-        return bestIndex
+    private fun argmaxLastLogit(logits: OnnxTensor, seqLen: Int, halfPrecision: Boolean): Int {
+        return argmax(logits.byteBuffer.order(ByteOrder.LITTLE_ENDIAN), seqLen, halfPrecision)
     }
     
     override fun close() {
@@ -155,5 +154,44 @@ class OnnxCausalLmSession(modelPath: String) : AutoCloseable {
          */
         internal fun positionIds(pastLength: Int, seqLen: Int): LongArray =
             LongArray(seqLen) { (pastLength + it).toLong() }
+        
+        /**
+         * D-641 finding 7: the dtype-aware argmax over the last position of a `[1, seqLen, vocab]`
+         * logits buffer. FLOAT16 reads fp16 shorts via [Fp16.toFloat]; FLOAT32 reads plain floats -
+         * the device's q4f16 export outputs FLOAT32, and reading those bits as fp16 shorts doubled
+         * the apparent vocabulary and produced out-of-range token ids. Pure for the pin.
+         */
+        internal fun argmax(buffer: java.nio.ByteBuffer, seqLen: Int, halfPrecision: Boolean): Int {
+            buffer.order(ByteOrder.LITTLE_ENDIAN)
+            return if (halfPrecision) {
+                val halves = buffer.asShortBuffer()
+                val vocab = halves.capacity() / seqLen
+                val base = (seqLen - 1) * vocab
+                var bestIndex = 0
+                var bestValue = Float.NEGATIVE_INFINITY
+                for (i in 0 until vocab) {
+                    val value = Fp16.toFloat(halves.get(base + i))
+                    if (value > bestValue) {
+                        bestValue = value
+                        bestIndex = i
+                    }
+                }
+                bestIndex
+            } else {
+                val floats = buffer.asFloatBuffer()
+                val vocab = floats.capacity() / seqLen
+                val base = (seqLen - 1) * vocab
+                var bestIndex = 0
+                var bestValue = Float.NEGATIVE_INFINITY
+                for (i in 0 until vocab) {
+                    val value = floats.get(base + i)
+                    if (value > bestValue) {
+                        bestValue = value
+                        bestIndex = i
+                    }
+                }
+                bestIndex
+            }
+        }
     }
 }
