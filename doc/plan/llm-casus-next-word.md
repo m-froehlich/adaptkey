@@ -1,9 +1,10 @@
 # AdaptKey — Plan: Mini-LLM für Next-Word-Chips (Casus) + Amber-Herkunft — Design-Diskussion + Ausbau
 
-**Status: OFFEN — Planung (2026-12-07, Amber-Nachtrag 2026-12-10); der geparkte Schlussakt der erweiterten
-Runde — Nutzer-Entscheid 2026-12-10: D-648 (Amber) ist aus dem separaten Plan hier hinein vereinigt
-(`llm-chip-amber.md` eingestellt), denn beide Hälften arbeiten an derselben Tier-3-Naht. Diskussionsplan:
-die Fragen in §2 zuerst mit dem Nutzer klären, dann M0–M3 bauen.**
+**Status: OFFEN — Umsetzung (2026-12-11); §2-Fragen mit dem Nutzer geklärt (Calls in §2a). Meilenstein-
+Stände: M0 offen · M1 offen · M2 offen · M3 offen — je Meilenstein hier aktualisiert. (2026-12-07 geplant,
+Amber-Nachtrag 2026-12-10, Nutzer-Entscheid 2026-12-10: D-648 (Amber) ist aus dem separaten Plan hier
+hinein vereinigt (`llm-chip-amber.md` eingestellt), denn beide Hälften arbeiten an derselben Tier-3-Naht.
+Diskussionsplan: die Fragen in §2 zuerst mit dem Nutzer klären, dann M0–M3 bauen.)**
 
 Origin: Nutzer-Anfrage (2026-12-07), Kernzitate: "Bei den next word Chips sollte der Casus mit berücksichtigt
 werden. Das ist eindeutig das Terrain des Mini-LLM. Derzeit wird das LLM gefühlt noch gar nicht verwendet.
@@ -91,6 +92,43 @@ in diesen Schlussakt zu vereinigen statt sie als eigene Runde zu fahren.
    klären.
 6. **Selbstabschaffungs-Spannung:** dokumentieren, nicht lösen — der Nutzer hat die Bewertung selbst
    gegeben; das Setting macht die Wahl explizit.
+
+## 2a. Geklärte Calls (Nutzer, 2026-12-11)
+
+Die §2-Fragen sind entschieden; M0–M3 bauen gegen genau diese Antworten:
+
+1. **Setting-Default: AN.** Akku-Schutz kommt über die Batteriesparmodus-Pause und die kleinen
+   Decode-Budgets; der Nutzer will das LLM an dieser Stelle sichtbar arbeiten sehen.
+2. **Ranking: gemischt via `SuggestionMerger`.** Übereinstimmung floatet nach oben; die Fensterregeln
+   (A-04-Blacklist, S-02, Formfilter, D-603-Fold-Dedup gegen das Tier-1-Fenster,
+   D-617/D-629-Surface-Resolution) gelten auch für LLM-Kandidaten.
+3. **Gates: Modell installiert + C-06 ≠ DISABLED + Setting AN + kein Batteriesparmodus + kein
+   Passwortfeld (narrow, D-650: nichts aus Passwortfeldern wird je verarbeitet).** USERNAME/EMAIL-
+   Felder behalten die gerätebestätigte D-646-Behandlung (kein eigenes Gate). PR-33-Ordnung: M1
+   komponiert mit eigenem Single-Thread-Executor + eigenem GenerationGate (eine Familien-Generierung
+   bis 64 Token darf die Wortende-Leiste nie blockieren), Apply nur am Main-Thread mit Frische-Check,
+   stale Ergebnisse fallen gratis weg.
+4. **Amber-Grenze: nur LLM-only.** Amber markiert genau die Chips, die ohne das LLM nicht in der
+   Leiste wären; Agreement-Wörter (parallel im Tier-1-Fenster) bleiben ungefärbt — dem Wortlaut des
+   Nutzers („erkennen, dass er nicht aus dem dict oder den learnt words kommt") folgend.
+5. **Casus-Prompt: Instruct + Bigramm-Injektion** im `Tier3FamilyPrompt`-Muster (rigides Format, der
+   Parser scheitert offensichtlich statt subtil; das importierte Modell ist bereits die Instruct-
+   Variante — MODEL_URL = SmolLM2-360M-Instruct). Bekannte Bigramm-Fortsetzungen gehen als Eingabe
+   hinein; die Antwort ist eine kommaseparierte Liste, positionsbasiert ausgelesen (die ersten K
+   Antworten = die bekannten Fortsetzungen, vom Modell in den Satz-Kasus gebracht; der Rest = bis
+   zu 3 eigene Wörter). Unveränderte Formen = Merge-Übereinstimmung (Boost), veränderte Kasus-Formen
+   = zusätzliche amber Chips — die Tier-1-Fenster-Oberflächen werden nie ersetzt. Kontext: ein
+   **eigenes 256-Zeichen-Lese-Budget am Wortende** (der bestehende tokenContextBefore-Cap ist 80,
+   der D-530-Wortende-Lookback 16 — zu kurz für Kasus-Kontext), satzalignierter Schnitt statt blindem
+   `takeLast`. Decode-Budget ~12–16 Tokens. Nutzer-Nachfrage zur 256-Kappe (2026-12-11) mit dieser
+   Antwort beantwortet: die Kappe selbst ist kein praktisches Problem (sie schneidet am Anfang weg,
+   der Kasus-Träger liegt fast immer in den letzten ~35–45 Wörtern), der echte Engpass waren die
+   Service-Lese-Budgets — genau die bekommt das eigene Budget.
+6. **Familien-Export: Backup mit optionalem lemma-Feld je gelerntem Wort** (D-606-Präzedenz, alte
+   Dateien laden weiter) **+ Stock-TSV aus dem Gelernt-Editor** im dict.tsv-Format
+   (`word\tfreq\tpos\tlemma`), alle gelernten Einträge, lemma leer wo kein Link.
+7. **Philosophie-Spannung:** dokumentiert, nicht gelöst (§0 bleibt maßgeblich; das Setting macht die
+   Wahl explizit).
 
 ## 3. Meilensteine (nach den Calls)
 
