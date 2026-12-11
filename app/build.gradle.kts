@@ -269,8 +269,21 @@ android {
         // 1.5.x scheme. No other change - the APK follows this commit. The device round reads the
         // diagnostic log on 1.5.6/690 and its decision tree decides the next move (re-import /
         // ChatML prompt round / reserved amber slot). Push rides the user's explicit instruction.
-        versionCode = 690
-        versionName = "1.5.6"
+        // D-651: the sentence-boundary cut for the n-gram chain (2026-12-11) - a committed sentence
+        // terminator (.!?) or a deliberate line break clears previousWord/previousPreviousWord, so the
+        // next sentence's first word never learns a bigram/trigram against the previous sentence's last
+        // word (the reported random next-word chips after every full stop). The cut asks the same live
+        // question the capitalisation arming already asks (sentenceStartBefore); comma never passes
+        // (A-02 untouched), abbreviation/enumerator periods keep the chain. Code committed green in the
+        // preceding commit 04eb85c6, docs in 1d999fae; full suite green (debug variant, 0 failures),
+        // assembleRelease green. One bump as its own concluding commit after the green suite, per
+        // rules/version-bump.md. Patch step within the 1.5.x scheme (1.5.6 -> 1.5.7); versionCode
+        // simply keeps counting up. No other change - the APK follows this commit. The device round
+        // accepts on 1.5.7/691: no random chips at a pending sentence boundary, no cross-sentence
+        // learned rows from fresh typing, comma/abbreviation behaviour unchanged. Push rides the
+        // user's explicit instruction.
+        versionCode = 691
+        versionName = "1.5.7"
         // The ONNX Runtime native libs (tier-3 mini-LLM) ship per ABI; keep only the ones real phones
         // use (arm64 + 32-bit arm), dropping the emulator-only x86/x86_64 libs (~43 MB). Device testing
         // of tier 3 therefore needs an arm device, not an x86_64 emulator.
