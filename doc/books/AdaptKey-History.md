@@ -30730,3 +30730,48 @@ cycle in the D-586/D-587/D-592 closure class: the proof is the code path itself 
 the very same live derivation the capitalisation arming uses, with the glide pending-commit order and
 the undo-window interplay verified by reading, not assumed) plus the green suite. The device-runs list
 above stays as the documented behavioural picture, not as an open checklist. Topic closed.
+
+---
+
+## §649 - the provider build fails on an unloadable class: the tier-3 pipeline gets the ai.onnxruntime keep treatment and the error line gets its frames (device round, finding 2)
+
+The D-641 diagnostic round's log, read on the fresh 1.5.6/690 instrumentation build, answered the
+finding-1 decision tree in an unexpected shape: the provider-build line (that round's own addition)
+fired `modelInstalled=true built=false error=NoClassDefFoundError: de.froehlichmedia.adaptkey.prediction.onnx.BpeTokenizer`
+at every attempt. The model FILE is fine - the settings screen's "Bereit" was honest - but the RUNTIME
+provider never builds, every word-end request dies in the model=absent gate, and so the whole LLM
+(refine completions and the new next-word path alike) has plausibly NEVER run in a release build on
+this device. That re-reads the origin perception ("the LLM is not used at all") as a release-only
+symptom, not a wiring gap - the four milestone builds' device acceptance was pending for exactly the
+mechanism that was silently dead.
+
+The reading, done before touching anything. No reflection anywhere - the chain
+`AdaptKeyService.loadTier3ProviderAsync -> OnnxTier3Provider.createIfAvailable -> Tier3TokenizerLoader.load
+-> Tier3TokenizerParser.parse -> new BpeTokenizer` is static, and R8 (shrink + optimise, D-482, at
+F-Droid's request) has keep rules only for the service, the settings activity and `ai.onnxruntime.**` -
+the app's own `prediction.onnx` package was never kept. Two release APKs were built from exact commits
+(the 690 bump state in a scratch worktree, the 691 glance) and their dex inspected with dexdump:
+BpeTokenizer is present and HEALTHY in both (a real class def, a `<clinit>` compiling the GPT-2
+pattern onto a static field after R8 cleanly elided the companion, zero dangling references) - while
+R8's merge freedom in that package is real and visible (`Tier3TokenizerLoader`, `Tier3ModelStorage`
+and `VocabJson` inlined into their callers and removed). So "R8 stripped the class" could not be
+proven as the device's cause - but the risk class was proven real: a package R8 freely merges and
+elides, whose only failure signal was a message-only log line. That line format is the second finding:
+with the stack frames and the cause chain discarded, "class missing from the APK" and "class present
+but unloadable on the device" are indistinguishable, and the decision had to be made blind.
+
+The fix, two halves. (1) The whole pipeline gets the ai.onnxruntime treatment:
+`-keep class de.froehlichmedia.adaptkey.prediction.onnx.** { *; }` - the pipeline is a self-contained
+leaf behind the C-06 threshold and the model import, its classes are tiny against a 37 MB APK, and
+R8's shrink/merge freedom there buys nothing where one unloadable class silences the entire LLM; the
+shipped classes are exactly the tested source classes from now on. (2) The provider-build error line
+travels with its first 6 frames and the full cause chain, so a renewed device failure names its own
+cause instead of a bare class name. No new tests: a keep rule is packaging (outside the JVM suite's
+reach) and the catch-site format has no pins. Full suite green (debug variant, 0 failures),
+`:app:assembleRelease` green. Bump 1.5.7 -> 1.5.8 (691 -> 692) rides its own commit - the 691 slot's
+own D-651 device round (§648) has not been accepted on the device yet and rides the 692 build
+unchanged, the fc9c31cc slot-collision precedent. Device round (the reinstall IS part of the
+diagnosis - a fresh install also rebuilds the device's optimized artifacts): install 692 fresh, the
+provider-build line must read `built=true`; a word that triggers refines shows amber chips; "Der
+Anstrich eines grünen " shows amber casus continuations. If the NCDFE returns despite the keep rule,
+the new frames+cause line decides. Push rides the user's explicit instruction.

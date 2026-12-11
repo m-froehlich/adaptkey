@@ -1161,6 +1161,27 @@ gelöst.** Device-Runde: größtenteils bestätigt (Chips, Kontraktionen, stille
   (2.473, 0 Fehler, +1). Folge-Bump 1.5.5 -> 1.5.6 (689 -> 690) für den Geräte-Glance; die
   Diagnose-Lektüre entscheidet die nächste Runde (Neu-Import / Prompt-Runde ChatML /
   reservierter Amber-Slot als §2-Anpassung).
+  Geräterunde Befund 2 (2026-12-11, 1.5.6/690): die Provider-Bau-Zeile (Befund 1s eigene Ergänzung)
+  liefert die Antwort in unerwarteter Form — `modelInstalled=true built=false error=NoClassDefFoundError:
+  ...onnx.BpeTokenizer` bei jedem Versuch: die Modell-DATEI ist in Ordnung („Bereit" war ehrlich), der
+  Runtime-Provider baut nie, jeder Wortende-Aufruf endet im model=absent-Gate — das LLM (Refines wie
+  Next-Word) ist im Release auf dem Gerät mutmaßlich NIE gelaufen, was auch die Ursprungs-Wahrnehmung
+  „das LLM wird nicht verwendet" als Release-Symptom neu liest, nicht als Verdrahtungs-Lücke.
+  Dex-Verifikation zweier APKs (690-Rebuild aus dem exakten Commit + 691-Glance) mit dexdump:
+  BpeTokenizer jeweils GESUND im Dex (class def, clinit, keine hängenden Referenzen), R8s Merge-Freiheit
+  im Paket aber real (Loader/Storage/VocabJson injiziert und entfernt, Companion elidiert) — „R8 hat die
+  Klasse entfernt" nicht beweisbar, die Risikoklasse schon. Fix: Keep-Regel für das gesamte
+  prediction.onnx-Paket (die ai.onnxruntime-Behandlung; das Paket ist ein in sich geschlossenes Blatt
+  hinter C-06 + Modell-Import, winzig gegen 37 MB — die ausgelieferten Klassen sind ab jetzt exakt die
+  getesteten Quellklassen), und die Fehler-Zeile reist künftig mit den ersten 6 Frames + voller
+  Cause-Kette (die Nachrichten-allein-Zeile konnte „fehlt im APK" gegen „vorhanden, aber auf dem Gerät
+  unladbar" nicht unterscheiden). Keine neuen Tests (Keep-Regel = Packaging, Catch-Format ohne Pins).
+  Bump 1.5.7 -> 1.5.8 (691 -> 692) als eigener Commit — der 691er-Slot (D-651, §648) ist am Gerät noch
+  nicht abgenommen und fährt unverändert auf 692 mit (Slot-Kollisions-Präzedenz fc9c31cc). Geräteläufe:
+  692 FRISCH installieren (die Neuinstallation baut auch die optimierten Artefakte des Geräts neu) —
+  Provider-Zeile muss `built=true` lesen; Refine-Wort → Amber-Chips; „Der Anstrich eines grünen " →
+  amber Kasus-Fortsetzungen. Kehrt der NCDFE trotz Keep-Regel zurück, entscheidet die neue
+  Frames+Cause-Zeile. Push fährt der Nutzer.
 
 
 - **D-650 [Passwortfelder-Hygiene: ein gemeinsamer `isPasswordField`-Feldbegriff in `onStartInput` (neben urlMode/emailMode, aus dem rohen InputType über `LoginFieldDetector.isPasswordField` - alle drei Passwort-Variantenfamilien inkl. VISIBLE_PASSWORD und Number-PIN), die ganze Auto-Space-Linie D-262/D-416/D-320 dort unterdrückt (kein Arming - das war schon geguardet - und kein verzögertes Einfügen mehr: die drei Materialisierungsstellen hinter dem neuen `DeferredSpacePolicy`-Gate), ausstehende Arming-Zustände sterben explizit beim Feldwechsel, und das M2-Audit über die ganze Mechanismus-Liste - Doppelt-Shift + D-646-Migration im Passwortfeld no-op, der Rest bestätigt-geguardet; D-150-Log-Ausschluss unberührt] - RESOLVED, device-confirmed (2026-12-11, Gerätezyklus auf 1.5.1/685: "Perfekt. Geht alles. Bitte abschließen." - alle Geräteläufe bestätigt): Reihenfolge-Chip 15 der erweiterten Runde, Plan `password-field-hygiene.md` nach done/ verschoben (ABGESCHLOSSEN-Header).**

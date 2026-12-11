@@ -196,6 +196,31 @@ Die §2-Fragen sind entschieden; M0–M3 bauen gegen genau diese Antworten:
   dann zwischen Modell fehlt/beim Bau gescheitert, schwacher Generierung (Prompt-Runde:
   ChatML-Vorlage + Antwortdisziplin) und Verdrängung am Slot-Limit (§2-Niveau-Anpassung:
   reservierter Amber-Slot).
+- **Geräterunde, Befund 2 (2026-12-11, 1.5.6/690) + Keep-Regel:** die Diagnose-Lektüre verzweigt den
+  Entscheidungsbaum unerwartet: die Provider-Bau-Zeile liest bei jedem Versuch `modelInstalled=true
+  built=false error=NoClassDefFoundError: de.froehlichmedia.adaptkey.prediction.onnx.BpeTokenizer` —
+  der Neu-Import-Zweig („Modell fehlt/beim Bau gescheitert") greift in seiner angenommenen Form nicht:
+  die Modell-DATEI ist in Ordnung („Bereit" war ehrlich), der Runtime-BAU scheitert an einer zur
+  Laufzeit unladbaren Klasse, jeder Wortende-Aufruf endet im `model=absent`-Gate — das LLM (Refines
+  wie Next-Word) ist im Release auf dem Gerät mutmaßlich NIE gelaufen, was auch die Ursprungs-
+  Wahrnehmung „wird gar nicht verwendet" als Release-Symptom neu liest, nicht als Verdrahtungs-Lücke.
+  Vor jedem Eingriff verifiziert: keine Reflection (die Kette ist statisch), R8 aktiv seit D-482 mit
+  Keep-Regeln nur für Service/Settings/ai.onnxruntime, und zwei Dex-Inspektionen (dexdump gegen den
+  690-Rebuild aus dem exakten Commit sowie den 691-Glance) zeigen BpeTokenizer jeweils GESUND
+  (class def + clinit, der Companion sauber elidiert, null hängende Referenzen), während R8s
+  Merge-Freiheit im Paket real ist (Tier3TokenizerLoader/Tier3ModelStorage/VocabJson injiziert und
+  entfernt). Der Einzel-Nachweis „R8 hat die Klasse entfernt" gelingt nicht — die Risikoklasse schon.
+  Antwort: die ganze `prediction.onnx`-Pipeline bekommt die `ai.onnxruntime`-Behandlung
+  (`-keep class ...prediction.onnx.** { *; }` — in sich geschlossenes Blatt hinter C-06 + Modell-Import,
+  winzig gegen 37 MB; die ausgelieferten Klassen sind ab jetzt exakt die getesteten Quellklassen), und
+  die Bau-Fehler-Zeile reist künftig mit den ersten 6 Frames + voller Cause-Kette (die Nachrichten-
+  allein-Form konnte „fehlt im APK" gegen „vorhanden, aber auf dem Gerät unladbar" nicht unterscheiden).
+  Keine neuen Tests (Keep-Regel = Packaging, Catch-Format ohne Pins). Bump 1.5.7 -> 1.5.8 (691 -> 692)
+  als eigener Commit — der 691er-Slot (D-651) ist am Gerät noch nicht abgenommen und fährt unverändert
+  auf 692 mit (Slot-Kollisions-Präzedenz fc9c31cc). Geräteläufe: 692 FRISCH installieren (die Neu-
+  installation baut auch die optimierten Artefakte des Geräts neu) → Provider-Zeile muss `built=true`
+  lesen; Refine-Wort → Amber-Chips; „Der Anstrich eines grünen " → amber Kasus-Fortsetzungen. Kehrt
+  der Fehler trotz Keep-Regel zurück, entscheidet die neue Frames+Cause-Zeile.
 - Gerät (M0): installiertes Modell + aktives C-06 → Wort tippen, das Refines auslöst → LLM-Chips stehen
   amber, dict-/learned-Chips unverändert, Skin-Wechsel hält die Rolle, dunkles Theme liest sich sauber.
 - Gerät (M1-M3): "Ich habe den" → amber Chip mit akkusativisch-maskuliner Fortsetzung; Annahme lernt das
