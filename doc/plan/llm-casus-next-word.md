@@ -2,7 +2,8 @@
 
 **Status: OFFEN — Umsetzung (2026-12-11); §2-Fragen mit dem Nutzer geklärt (Calls in §2a). Meilenstein-
 Stände: M0 IMPLEMENTIERT (Geräte-Abnahme ausstehend) · M1 IMPLEMENTIERT (Geräte-Abnahme ausstehend) ·
-M2 IMPLEMENTIERT (Geräte-Abnahme ausstehend) · M3 offen — je Meilenstein hier aktualisiert.
+M2 IMPLEMENTIERT (Geräte-Abnahme ausstehend) · M3 IMPLEMENTIERT (Geräte-Abnahme ausstehend) — alle
+vier gebaut; der Umzug nach done/ fährt erst nach der Nutzer-Bestätigung.
 (2026-12-07 geplant,
 Amber-Nachtrag 2026-12-10, Nutzer-Entscheid 2026-12-10: D-648 (Amber) ist aus dem separaten Plan hier
 hinein vereinigt (`llm-chip-amber.md` eingestellt), denn beide Hälften arbeiten an derselben Tier-3-Naht.

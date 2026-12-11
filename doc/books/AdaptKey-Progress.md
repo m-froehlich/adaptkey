@@ -1059,6 +1059,42 @@ gelöst.** Device-Runde: größtenteils bestätigt (Chips, Kontraktionen, stille
   Geräteläufe (M2): Schalter AUS -> null LLM-Anfragen (die Diagnose belegt es); AN -> Anfragen
   ohne Neustart zurück; Batteriesparmodus -> die Anfragen pausieren (Diagnose); der Schalter
   überlebt den Backup-Rundtrip. Push fährt der Nutzer selbst.
+  Umsetzung M3 (a57fe0b0): die Familien werden exportierfähig - die benannte Export-Lücke des Plans
+  geschlossen, geformt vom §2a-Call. Backup: der learnedWords()-Export-Lese wählt jetzt die
+  Lemma-Spalte, die seit D-412 existiert (die Familien waren Backup-blind: der Codec trug nur
+  word/frequency/pos); BackupJsonCodec reist das Feld als OPTIONALER Schlüssel (D-606-Präzedenz -
+  ein älterer Build, der diese Datei liest, sieht es nie; eine v1/v2/v3-Datei dekodiert lemma-frei
+  wie bisher), und der Importer reicht es an das gewachsene restoreLearnedWord durch, dessen Füllung
+  einseitig ist: ein lokal existierender Link wird NIE überschrieben (Tier3FamilyAppliers eigene
+  Vorsicht - der lokale Link kann die eigene Grundform-Entscheidung des Editors sein, der importierte
+  füllt nur die Lücke). Stock-TSV: das neue reine LearnedWordsTsv baut die exakte dict.tsv-
+  Wortzeilen-Grammatik, die DictionaryAssetParser liest (POS evtl. leer, die Lemma-Spalte OHNE Link
+  weggelassen - die dominante Form des Stock-Formats, die Datei nimmt wie jedes Stock-Fragment auf),
+  jeder gelernte Eintrag exportiert (§2a: der volle Bestand, lemma leer wo kein Link), Frequenzen im
+  Store-Maßstab; der Editor verdrahtet es über den SAF-Speicher-Fluss des Backup-Screens
+  (CreateDocument, text/tab-separated-values, adaptkey_learned_<lang>.tsv, Schreiben off dem
+  Main-Thread, Anzahl-Toast bei Erfolg, Fehler-Toasts sonst; drei Strings in 32 Locales via den
+  CRLF-erhaltenden Skript-Präzedenz). Familien on the fly verifiziert, dort ohne Code nötig: die
+  angenommenen Chips (M1s eigener Fluss) committen über den gewöhnlichen NORMAL-Tap, dessen
+  learnWord-Outcomes LEARNED/PROMOTED die bestehende predictFamily-Maschinerie dispatchieren
+  (dispatchFamilyLearning auf dem tier3Executor, form-keyed Background-Writes), und der Applier
+  überschreibt nie einen manuellen Link - das im Ursprung gewünschte on-the-fly-Füllen existiert
+  nachweislich und bedient jetzt auch den neuen Chip-Fluss; die M1-Kasus-Varianten bekannter
+  Fortsetzungen promoten über denselben Pfad und bekommen ihre eigene modellbestimmte Familie.
+  Tests: `LearnedWordsTsvTest` +6 (Format-Exaktheit, die weggelassene Lemma-Spalte, das leere
+  Kategorie-Feld, die LF-Form, der leere Bestand, der Stock-Grammatik-Rundtrip durch
+  `DictionaryAssetParser.parseWords` selbst), `BackupJsonCodecRoboTest` (der Lemma-Eintrag reitet
+  den Voll-Bundle-Rundtrip; die Lemma-lose alte Datei dekodiert lemma-frei),
+  `BackupExporterImporterRoboTest` (ein lokal gesetzter Lemma-Link überlebt den echten
+  Export/Import), `SqliteDictionaryStoreRoboTest` +1 (der Export-Lese trägt die Spalte; die Restore
+  füllt eine leere lokale Verknüpfung und überschreibt nie eine bestehende). Vollsuite je Variante
+  grün (2.472, 0 Fehler, +8 gegen M2s 2.464). Abschluss-Bump 1.5.4 -> 1.5.5 (688 -> 689) als eigener
+  Commit nach der grünen Suite, vor dem Device-Glance-Build. Geräteläufe (M3): einen TSV aus dem
+  Editor exportieren und ansehen (dict.tsv-Spalten, die Lemma-Spalte genau auf verlinkten Zeilen);
+  ein Backup in einen frischen Zustand importieren und die Familien mit intakten Links wiedersehen;
+  ein bestehender manueller Link überlebt einen Import mit anderem Link. Push fährt der Nutzer
+  selbst. Mit diesem Meilenstein sind alle vier umgesetzt; der Plan wandert erst nach der
+  Geräte-Bestätigung des Nutzers nach done/, gemäß der Runden-Vereinbarung.
 
 
 - **D-650 [Passwortfelder-Hygiene: ein gemeinsamer `isPasswordField`-Feldbegriff in `onStartInput` (neben urlMode/emailMode, aus dem rohen InputType über `LoginFieldDetector.isPasswordField` - alle drei Passwort-Variantenfamilien inkl. VISIBLE_PASSWORD und Number-PIN), die ganze Auto-Space-Linie D-262/D-416/D-320 dort unterdrückt (kein Arming - das war schon geguardet - und kein verzögertes Einfügen mehr: die drei Materialisierungsstellen hinter dem neuen `DeferredSpacePolicy`-Gate), ausstehende Arming-Zustände sterben explizit beim Feldwechsel, und das M2-Audit über die ganze Mechanismus-Liste - Doppelt-Shift + D-646-Migration im Passwortfeld no-op, der Rest bestätigt-geguardet; D-150-Log-Ausschluss unberührt] - RESOLVED, device-confirmed (2026-12-11, Gerätezyklus auf 1.5.1/685: "Perfekt. Geht alles. Bitte abschließen." - alle Geräteläufe bestätigt): Reihenfolge-Chip 15 der erweiterten Runde, Plan `password-field-hygiene.md` nach done/ verschoben (ABGESCHLOSSEN-Header).**

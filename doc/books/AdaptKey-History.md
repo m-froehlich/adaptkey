@@ -30613,3 +30613,39 @@ build. Device round (M2, from the plan): the setting off -> zero LLM requests (t
 channel proves it); the setting on -> requests fire again without a restart; battery-saver on ->
 the requests pause (diagnostics); the switch survives a backup round-trip. Push rides the user's
 explicit instruction.
+
+M3 (a57fe0b0): the families become exportable - the plan's named export gap closed, shaped exactly
+by the §2a call. Backup: the learnedWords() export read now selects the lemma column that has
+existed since D-412 (the families were backup-blind: the codec carried word/frequency/pos only);
+BackupJsonCodec travels the field as an OPTIONAL key (the D-606 precedent - an older build reading
+this file never sees it, a v1/v2/v3 file decodes lemma-free exactly as before), and the importer
+passes it into the grown restoreLearnedWord, whose fill is one-sided: a locally existing link is
+never overwritten (Tier3FamilyApplier's own caution - the local link may be the user's own
+"Grundform" editor decision, the imported one only fills the empty). Stock-TSV: the new pure
+LearnedWordsTsv builds the exact dict.tsv word-line grammar DictionaryAssetParser reads (POS
+possibly empty, the lemma column omitted when absent - the stock format's dominant shape, so the
+file ingests like any stock fragment), every learned entry exported (§2a: the full inventory,
+lemma empty where none), frequencies in the store's own scale; the editor wires it through the
+backup screen's own SAF save flow (CreateDocument, text/tab-separated-values,
+adaptkey_learned_<lang>.tsv, the write off the main thread, a count toast on success, a failure
+toast otherwise; three strings in all 32 locales via the CRLF-preserving scratchpad precedent).
+Families on the fly verified, no code needed there: the accepted chips (M1's own flow) commit
+through the ordinary NORMAL tap, whose learnWord outcomes LEARNED/PROMOTED dispatch the existing
+predictFamily machinery (dispatchFamilyLearning on the tier3Executor, form-keyed background
+writes), and the applier never overwrites a manual link - the on-the-fly filling the origin asked
+for demonstrably exists and now serves the new chip flow; the M1 casus-variants of known
+continuations promote through the same path and get their own model-determined family. Tests:
+LearnedWordsTsvTest +6 (format exactness, the omitted lemma column, the empty-category field, the
+LF shape, the empty inventory, the stock-grammar round-trip through DictionaryAssetParser.parseWords
+itself), BackupJsonCodecRoboTest (the lemma entry rides the full-bundle round-trip; the no-lemma-key
+old file decodes lemma-free), BackupExporterImporterRoboTest (a locally seeded lemma link survives
+the real export/import), SqliteDictionaryStoreRoboTest +1 (the export read carries the column; the
+restore fills an empty local link and never overwrites an existing one). Full suite green per
+variant (2,472 each, 0 failures, +8 over M2's 2,464). The concluding bump 1.5.4 -> 1.5.5
+(688 -> 689) rides its own commit after the green suite, before the device-glance build. Device
+round (M3, from the plan): export a TSV from the editor and inspect it (dict.tsv columns, lemma
+column present exactly on linked rows); import a backup into a fresh state and see the families
+restored with their links intact; an existing manual link survives an import that carries a
+different one. Push rides the user's explicit instruction. With this milestone all four are
+implemented; the plan moves to done/ only after the user's device confirmation, per the round's own
+agreement.

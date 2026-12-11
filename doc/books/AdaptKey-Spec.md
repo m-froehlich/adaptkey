@@ -4444,10 +4444,18 @@ The time and speed-unit extras append after the merge, never fed into it.
 (a family generation must never block the word-end bar), staleness is a latest-word-end-wins
 sequence (a stale result dies for free), and the apply lands on the main thread only behind
 freshness checks. Gates, checked before any request is built: a model installed, C-06 not DISABLED,
-(and from M2: the word-suggestion setting on, not in battery-saver mode) and never a password
-field (the D-650 principle: nothing from password fields is ever processed). Accepting any chip
-commits through the ordinary tap path, so its bigram learns exactly as a dictionary chip's does.
-A once-per-install tip explains the amber semantics at the first amber chip's acceptance.
+the word-suggestion setting on (default on; the switch never touches the composing-refine path,
+which answers to C-06 alone), not in battery-saver mode (read fresh per dispatch, never cached),
+and never a password field (the D-650 principle: nothing from password fields is ever processed).
+Accepting any chip commits through the ordinary tap path, so its bigram learns exactly as a
+dictionary chip's does and a promoted chip dispatches the existing family learning. A once-per-
+install tip explains the amber semantics at the first amber chip's acceptance.
+
+**Export.** The families leave the device in two shapes: the backup carries every learned word's
+lemma link as an optional field (older backups decode lemma-free; an import fills only EMPTY local
+links - a manual editor link is never overwritten), and the Learned Words editor exports the full
+inventory as a stock-dictionary TSV in the exact `dict.tsv` grammar (word/frequency/POS/lemma, the
+lemma column omitted where no link exists), ready for stock ingestion.
 
 ---
 
