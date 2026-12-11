@@ -15,15 +15,18 @@ class Tier3ResponseParserTest {
     
     @Test
     fun `a letter-initial continuation completes the current token`() {
+        // D-641 finding 8: ONLY the completion - "is" and "round" are next-word material and belong
+        // to the dedicated next-word path, not to the refinement.
         val result = Tier3ResponseParser.parse("wor", "ld is round", maxCandidates = 3)
-        assertEquals("world", result.first().word)
+        assertEquals(listOf("world"), result.map { it.word })
     }
     
     @Test
-    fun `a boundary-initial continuation treats the token as finished`() {
-        // The current token "wie" is complete; the model predicts the next words.
+    fun `a boundary-initial continuation while composing yields no next-word candidates`() {
+        // The current token "wie" is complete as far as the model is concerned - finding 8: the
+        // refinement stays completion-only, so this yields NOTHING rather than next words.
         val result = Tier3ResponseParser.parse("wie", " geht es", maxCandidates = 3)
-        assertEquals(listOf("geht", "es"), result.map { it.word })
+        assertTrue(result.isEmpty())
     }
     
     @Test
