@@ -91,11 +91,10 @@ class OnnxTier3Provider private constructor(
         if (promptIds.isEmpty()) {
             return Tier3NextWordAnswer.EMPTY
         }
-        // D-641 finding 9: the decode ends as soon as the answer SHAPE is complete (the known
-        // continuations plus the model's own words, comma-separated) - draining the whole token
-        // budget was the reported ~2 s pop-in latency.
+        // D-641 finding 9/10: the decode ends as soon as the wanted number of candidate words exists
+        // in the generated text - draining the whole token budget was the reported ~2 s pop-in.
         val generatedIds = session.generate(promptIds, decoding.maxNewTokens, stopIds) { ids ->
-            Tier3NextWordPrompt.answerShapeReached(tokenizer.decode(ids), request.knownContinuations.size)
+            Tier3NextWordPrompt.answerShapeReached(tokenizer.decode(ids), decoding.numCandidates)
         }
         val continuation = tokenizer.decode(generatedIds)
         return Tier3NextWordResponseParser.parse(request, continuation, decoding.numCandidates)

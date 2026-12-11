@@ -9505,11 +9505,11 @@ class AdaptKeyService : InputMethodService() {
     }
     
     /**
-     * D-641 M1: dispatches the word-end next-word request to the mini-LLM on [nextWordExecutor] -
-     * the plan's §2a shape: Instruct prompt with the previous word's own continuation surfaces
-     * injected ([Tier3NextWordRequest.knownContinuations], capped to
-     * [TIER3_NEXTWORD_KNOWN_INJECTION]), the answer parsed by identity against that known list and
-     * merged into the bar's next-word content through [applyTier3NextWordOutcome].
+     * D-641 M1: dispatches the word-end next-word request to the mini-LLM on [nextWordExecutor].
+     * **D-641 finding 10 (device):** the request is the RAW context (finding 9's instruction frame
+     * echoed the document; the model's own continuation words are the value) - the answer's first
+     * words are the candidates, merged into the bar's next-word content through
+     * [applyTier3NextWordOutcome] with agreement boosting and the amber LLM-only marking.
      *
      * Gates (§2a, each a zero-cost early return - no request is ever built when one fails): a real
      * backend ([onnxProvider] is null until a model is imported), C-06 active (DISABLED never
@@ -9574,20 +9574,19 @@ class AdaptKeyService : InputMethodService() {
             diag("AdaptKeySuggest") { "tier3NextWord: skip crashGuard" }
             return
         }
-        val known = continuations.take(TIER3_NEXTWORD_KNOWN_INJECTION).map { it.word }
         val sentence = beforeCursor?.toString().orEmpty()
         val suggestionProvider = provider
         val store = dictionaryStore
         val seq = ++nextWordRequestSeq
         val dispatchedAt = SystemClock.uptimeMillis()
-        diag("AdaptKeySuggest") { "tier3NextWord: request known=${known.size} ctxChars=${sentence.length}" }
+        diag("AdaptKeySuggest") { "tier3NextWord: request ctxChars=${sentence.length}" }
         nextWordExecutor.execute {
             if (seq != nextWordRequestSeq) {
                 return@execute
             }
             noteGenerationAttempt()
             val result = runCatching {
-                llm.predictNextWord(Tier3NextWordRequest(sentence, previous, known))
+                llm.predictNextWord(Tier3NextWordRequest(sentence, previous))
             }
             noteGenerationCompleted(success = result.isSuccess)
             val answer = result.getOrNull()
@@ -9604,7 +9603,7 @@ class AdaptKeyService : InputMethodService() {
                 return@execute
             }
             diag("AdaptKeySuggest") {
-                "tier3NextWord: answer candidates=${answer.candidates.size} claimedKnown=${answer.knownCount} raw=${answer.raw}"
+                "tier3NextWord: answer candidates=${answer.candidates.size} raw=${answer.raw}"
             }
             // The A-04 blacklist filter and the D-617/D-629 surface resolution run here, on the
             // background thread, against the same provider instance the window's continuations came
@@ -11813,14 +11812,6 @@ class AdaptKeyService : InputMethodService() {
          * behaviour-identical for them.
          */
         private const val NEXT_WORD_LOOKBACK = 256
-        
-        /**
-         * D-641 M1: how many of the tier-1 window's continuation surfaces are injected into the
-         * next-word prompt as the model's known continuations - the window's top entries carry the
-         * personal signal; injecting the whole 12-slot window would grow the prompt (latency +
-         * battery) without adding signal the user would see beyond the bar's own limit.
-         */
-        private const val TIER3_NEXTWORD_KNOWN_INJECTION = 3
         
         // D-142: how far back to read for a login field's own value - generous enough for a realistic
         // email address or username, short enough to stay a cheap read.
