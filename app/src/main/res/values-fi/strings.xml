@@ -466,5 +466,6 @@
     <string name="d642_tip_space_update_chip">✨ Sanakirjapäivitys odottaa: paina välilyöntiä pohjassa, niin kielenhallinta avautuu suoraan.</string>
     <string name="d647_tip_case_change_chip">✨ Shiftin kaksoisnapautus kääntää kirjoitetun sanan kirjainkoon - yhä uudelleen; ehdotukset ja opitut seuraavat mukaan.</string>
     <string name="d647_tip_reclaim_case_chip">✨ Haluatko korjata jotain jälkeenpäin? Palauta sana ja napauta Shiftiä kahdesti - kirjainkoko kääntyy.</string>
+    <string name="d641_tip_tier3_nextword_chip">✨ Meripihkraiset chipit tulevat minikielimallista - yksi napautus tekee niistä omiasi.</string>
 </resources>
 

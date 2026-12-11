@@ -466,5 +466,6 @@
     <string name="d642_tip_space_update_chip">✨ Há uma atualização do dicionário à espera: mantenha premida a barra de espaço para ir direto à gestão de idiomas.</string>
     <string name="d647_tip_case_change_chip">✨ Um toque duplo no Shift inverte a caixa da palavra escrita - repetidamente; sugestões e aprendizados acompanham.</string>
     <string name="d647_tip_reclaim_case_chip">✨ Quer corrigir algo depois? Recupere a palavra e toque duas vezes no Shift - a caixa inverte.</string>
+    <string name="d641_tip_tier3_nextword_chip">✨ Os chips âmbar vêm do minimodelo de linguagem - um toque os torna seus.</string>
 </resources>
 

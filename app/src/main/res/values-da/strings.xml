@@ -466,5 +466,6 @@
     <string name="d642_tip_space_update_chip">✨ Der venter en ordbogsopdatering: hold mellemrumstasten nede for at åbne sprogstyringen direkte.</string>
     <string name="d647_tip_case_change_chip">✨ Dobbelttryk på Skift vender store/små bogstaver på det indtastede ord - igen og igen; forslag og indlæring følger med.</string>
     <string name="d647_tip_reclaim_case_chip">✨ Vil du ændre noget bagefter? Hent ordet tilbage og tryk to gange på Skift - store/små bogstaver vender.</string>
+    <string name="d641_tip_tier3_nextword_chip">✨ Ravfarvede chips kommer fra minisprogmodellen - ét tryk gør dem til dine egne.</string>
 </resources>
 

@@ -466,5 +466,6 @@
     <string name="d642_tip_space_update_chip">✨ Sõnaraamatu värskendus ootab: hoidke tühikuklahvi all, siis avaneb keelhaldus kohe.</string>
     <string name="d647_tip_case_change_chip">✨ Shifti topeltpuudutus pöörab kirjutatud sõna suur-/väiketähelisust - ikka ja jälle; soovitused ja õpitu järgivad.</string>
     <string name="d647_tip_reclaim_case_chip">✨ Tahad midagi järelt parandada? Too sõna tagasi ja puuduta Shifti kaks korda - suur-/väiketähelisus pöördub.</string>
+    <string name="d641_tip_tier3_nextword_chip">✨ Amber kiibid tulevad minikeelemudelist - üks puudutus muudab need sinu omadeks.</string>
 </resources>
 

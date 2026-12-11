@@ -40,4 +40,22 @@ interface Tier3Provider {
      * @return the determined family, or [Tier3FamilyResult.EMPTY] when nothing usable was produced
      */
     fun predictFamily(request: Tier3FamilyRequest): Tier3FamilyResult = Tier3FamilyResult.EMPTY
+    
+    /**
+     * D-641 M1: the next-word task at the word-end moment (empty composing) - the Instruct prompt with
+     * the known bigram continuations injected ([Tier3NextWordRequest]), answered positionally
+     * ([Tier3NextWordAnswer]). Only ever called when [isAvailable] is true and the caller's gates all
+     * passed (model present, C-06 active, the M2 setting on, no battery-saver mode, no password field).
+     * The default returns [Tier3NextWordAnswer.EMPTY], so [NoopTier3Provider] and any other backend not
+     * yet implementing this task need no override of their own. Synchronous and heavy like [predict]:
+     * the caller must invoke it off the IME main thread.
+     *
+     * @param request the word-end context plus the injected known continuations
+     * @param decoding the next-word budget (defaults to [Tier3Decoding.NEXT_WORD])
+     * @return the positional answer, or [Tier3NextWordAnswer.EMPTY] when nothing usable was produced
+     */
+    fun predictNextWord(
+        request: Tier3NextWordRequest,
+        decoding: Tier3Decoding = Tier3Decoding.NEXT_WORD
+    ): Tier3NextWordAnswer = Tier3NextWordAnswer.EMPTY
 }

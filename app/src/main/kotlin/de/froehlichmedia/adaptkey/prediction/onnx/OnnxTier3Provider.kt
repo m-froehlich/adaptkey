@@ -10,6 +10,10 @@ import de.froehlichmedia.adaptkey.prediction.Tier3FamilyRequest
 import de.froehlichmedia.adaptkey.prediction.Tier3FamilyResponseParser
 import de.froehlichmedia.adaptkey.prediction.Tier3FamilyResult
 import de.froehlichmedia.adaptkey.prediction.Tier3ModelFiles
+import de.froehlichmedia.adaptkey.prediction.Tier3NextWordAnswer
+import de.froehlichmedia.adaptkey.prediction.Tier3NextWordPrompt
+import de.froehlichmedia.adaptkey.prediction.Tier3NextWordRequest
+import de.froehlichmedia.adaptkey.prediction.Tier3NextWordResponseParser
 import de.froehlichmedia.adaptkey.prediction.Tier3Prompt
 import de.froehlichmedia.adaptkey.prediction.Tier3Provider
 import de.froehlichmedia.adaptkey.prediction.Tier3Request
@@ -69,6 +73,27 @@ class OnnxTier3Provider private constructor(
         val generatedIds = session.generate(promptIds, Tier3Decoding.MAX_NEW_TOKENS, stopIds)
         val continuation = tokenizer.decode(generatedIds)
         return Tier3FamilyResponseParser.parse(continuation)
+    }
+    
+    /**
+     * D-641 M1: the next-word task (see [Tier3Provider.predictNextWord]'s own KDoc) - the Instruct
+     * prompt ([Tier3NextWordPrompt.build]) with the known continuations injected, answered positionally
+     * by [Tier3NextWordResponseParser]. Uses [decoding]'s own budget (the caller passes
+     * [Tier3Decoding.NEXT_WORD]; unlike the family task this runs per word end, so it keeps the
+     * caller-chosen budget rather than the hard maximum).
+     */
+    override fun predictNextWord(
+        request: Tier3NextWordRequest,
+        decoding: Tier3Decoding
+    ): Tier3NextWordAnswer {
+        val prompt = Tier3NextWordPrompt.build(request)
+        val promptIds = tokenizer.encode(prompt)
+        if (promptIds.isEmpty()) {
+            return Tier3NextWordAnswer.EMPTY
+        }
+        val generatedIds = session.generate(promptIds, decoding.maxNewTokens, stopIds)
+        val continuation = tokenizer.decode(generatedIds)
+        return Tier3NextWordResponseParser.parse(request, continuation, decoding.numCandidates)
     }
     
     override fun close() {

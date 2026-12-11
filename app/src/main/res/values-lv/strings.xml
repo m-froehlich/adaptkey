@@ -466,5 +466,6 @@
     <string name="d642_tip_space_update_chip">✨ Gaida vārdnīcas atjauninājumu: turiet atstarpi, lai tieši atvērtu valodu pārvaldību.</string>
     <string name="d647_tip_case_change_chip">✨ Dubultpieskāriens Shift apgriež ierakstītā vārda reģistru - atkal un atkal; ieteikumi un iemācītais seko līdzi.</string>
     <string name="d647_tip_reclaim_case_chip">✨ Vai vēlaties kaut ko labot vēlāk? Atgrieziet vārdu un divreiz pieskarieties Shift - reģistrs apgriežas.</string>
+    <string name="d641_tip_tier3_nextword_chip">✨ Dzeganta čipi nāk no mini valodas modeļa - viens piesitiens padara tos par jūsu pašiem.</string>
 </resources>
 

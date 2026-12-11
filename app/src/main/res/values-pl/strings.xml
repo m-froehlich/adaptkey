@@ -466,5 +466,6 @@
     <string name="d642_tip_space_update_chip">✨ Czeka aktualizacja słownika: przytrzymaj spację, aby od razu otworzyć zarządzanie językami.</string>
     <string name="d647_tip_case_change_chip">✨ Podwójne dotknięcie Shift odwraca wielkość liter wpisanego wyrazu - raz za razem; podpowiedzi i wyuczone słowa podążają.</string>
     <string name="d647_tip_reclaim_case_chip">✨ Chcesz poprawić już wpisane? Przywróć wyraz i dotknij Shift dwa razy - wielkość liter się odwraca.</string>
+    <string name="d641_tip_tier3_nextword_chip">✨ Bursztynowe chipy pochodzą z mini modelu językowego - jedno dotknięcie czyni je Twoimi.</string>
 </resources>
 

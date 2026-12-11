@@ -466,5 +466,6 @@
     <string name="d642_tip_space_update_chip">✨ Čaká aktualizácia slovníka: podržte medzerník a rovno sa otvorí správa jazykov.</string>
     <string name="d647_tip_case_change_chip">✨ Dvojité klepnutie na Shift otočí veľkosť písmen napísaného slova - znova a znova; návrhy aj naučené slová sa prispôsobia.</string>
     <string name="d647_tip_reclaim_case_chip">✨ Chcete niečo opraviť dodatočne? Vráťte slovo späť a dvakrát klepnite na Shift - veľkosť písmen sa otočí.</string>
+    <string name="d641_tip_tier3_nextword_chip">✨ Jantarové čipy pochádzajú z mini jazykového modelu - jedno klepnutie z nich robí vaše vlastné.</string>
 </resources>
 

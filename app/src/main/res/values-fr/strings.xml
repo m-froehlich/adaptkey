@@ -466,5 +466,6 @@
     <string name="d642_tip_space_update_chip">✨ Une mise à jour de dictionnaire attend : un appui long sur la barre d\'espace ouvre directement la gestion des langues.</string>
     <string name="d647_tip_case_change_chip">✨ Un double appui sur Maj inverse la casse du mot tapé - encore et encore ; suggestions et apprentissages suivent.</string>
     <string name="d647_tip_reclaim_case_chip">✨ Un mot déjà écrit à corriger ? Récupérez-le puis appuyez deux fois sur Maj - la casse bascule.</string>
+    <string name="d641_tip_tier3_nextword_chip">✨ Les puces ambre viennent du mini modèle de langue - un geste suffit à les rendre vôtres.</string>
 </resources>
 

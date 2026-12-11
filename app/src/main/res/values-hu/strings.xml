@@ -466,5 +466,6 @@
     <string name="d642_tip_space_update_chip">✨ Szótár-frissítés vár: tartsd lenyomva a szóközt, és rögtön megnyílik a nyelvkezelés.</string>
     <string name="d647_tip_case_change_chip">✨ Dupla koppintás a Shiftre megfordítja a beírt szó kis-/nagybetűjét - újra és újra; a javaslatok és a tanultak követik.</string>
     <string name="d647_tip_reclaim_case_chip">✨ Utólagos javítás? Hozd vissza a szót, és koppints kétszer a Shiftre - a kis-/nagybetű megfordul.</string>
+    <string name="d641_tip_tier3_nextword_chip">✨ A borostyán chipek a mini nyelvi modelltől jönnek - egy koppintás a sajátjává teszi őket.</string>
 </resources>
 

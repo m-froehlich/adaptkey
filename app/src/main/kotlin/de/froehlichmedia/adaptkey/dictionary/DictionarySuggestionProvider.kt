@@ -887,8 +887,6 @@ class DictionarySuggestionProvider(
                 // dedup above is unaffected (one slot per candidate either way). The extra store
                 // lookup fires only for a surfaced candidate whose learned casing differs from the
                 // bundled one - an indexed (prevkey, wkey) read on at most the window's candidates.
-                val wkey = word.lowercase()
-                val bundledSurface = store.bundledCasingOf(wkey)
                 // D-629: the learned casing lookup is now UNCONDITIONAL. The D-617 shape gated it on a
                 // bundled entry existing, so a continuation whose wkey the bundled dictionary does not
                 // know at all never even asked the learned overlay: de carries neither an msci bigram nor
@@ -898,16 +896,39 @@ class DictionarySuggestionProvider(
                 // lowercase wkey over the deliberately learned "World". With no bundled entry there is no
                 // corpus rival, so the learned surface is the only casing evidence there is - personal-only
                 // evidence in exactly D-617's own sense, one branch earlier.
-                val learnedSurface = store.learnedCasingOf(wkey)
-                val surface = when {
-                    bundledSurface == null && learnedSurface != null -> learnedSurface
-                    bundledSurface == null -> word
-                    learnedSurface == null || learnedSurface == bundledSurface -> bundledSurface
-                    store.bundledBigramFrequency(previousWord, wkey) > 0L -> bundledSurface
-                    else -> learnedSurface
-                }
-                Suggestion(surface, value)
+                Suggestion(resolveContinuationSurface(previousWord, word), value)
             }
+    }
+    
+    /**
+     * D-617/D-629 surface resolution, factored out of [orderedContinuations]' own tail so the window
+     * and the D-641 M1 tier-3 next-word candidates share the one answer and can never drift apart
+     * (the D-503 "the two can never drift apart" principle, one precedent later): the bundled
+     * spelling is the neutral form only where the bundled corpus owns the continuation; a learned
+     * entry's deliberately typed surface wins where the personal tables carry it alone (D-617), and
+     * with no bundled entry at all the learned surface is the only casing evidence there is (D-629).
+     * Serves the next-word window directly and the M1 model candidates through
+     * [resolveSurfaceForNextWord]'s override.
+     *
+     * @param previousWord the most recently committed word (the bundled-bigram evidence)
+     * @param word the raw candidate (its lowercase form is the lookup key)
+     * @return the resolved surface
+     */
+    private fun resolveContinuationSurface(previousWord: String, word: String): String {
+        val wkey = word.lowercase()
+        val bundledSurface = store.bundledCasingOf(wkey)
+        val learnedSurface = store.learnedCasingOf(wkey)
+        return when {
+            bundledSurface == null && learnedSurface != null -> learnedSurface
+            bundledSurface == null -> word
+            learnedSurface == null || learnedSurface == bundledSurface -> bundledSurface
+            store.bundledBigramFrequency(previousWord, wkey) > 0L -> bundledSurface
+            else -> learnedSurface
+        }
+    }
+    
+    override fun resolveSurfaceForNextWord(previousWord: String, word: String): String {
+        return resolveContinuationSurface(previousWord, word)
     }
     
     override fun isKnownWord(word: String): Boolean {

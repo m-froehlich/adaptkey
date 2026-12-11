@@ -466,5 +466,6 @@
     <string name="d642_tip_space_update_chip">✨ Te așteaptă o actualizare a dicționarului: ține apăsată bara de spațiu pentru a deschide direct administrarea limbilor.</string>
     <string name="d647_tip_case_change_chip">✨ O dublă atingere pe Shift inversează majuscula cuvântului tastat - iar și iar; sugestiile și cuvintele învățate urmează.</string>
     <string name="d647_tip_reclaim_case_chip">✨ Vrei să corectezi ceva ulterior? Recuperează cuvântul și atinge Shift de două ori - majuscula se inversează.</string>
+    <string name="d641_tip_tier3_nextword_chip">✨ Chipurile chihlimbarii vin de la mini-modelul de limbă - o atingere le face ale dumneavoastră.</string>
 </resources>
 

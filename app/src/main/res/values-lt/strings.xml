@@ -466,5 +466,6 @@
     <string name="d642_tip_space_update_chip">✨ Laukia žodyno atnaujinimas: palaikykite tarpo klavišą, kad iškart atsivertų kalbų valdymas.</string>
     <string name="d647_tip_case_change_chip">✨ Dukart palietus Shift apverčiamas įrašyto žodžio registras - vėl ir vėl; siūlymai ir išmokta seka paskui.</string>
     <string name="d647_tip_reclaim_case_chip">✨ Norite kažką pataisyti vėliau? Grąžinkite žodį ir du kartus palieskite Shift - registras apverčiamas.</string>
+    <string name="d641_tip_tier3_nextword_chip">✨ Gintariniai chipai kyla iš mini kalbos modelio - vienas bakstelėjimas juos padaro jūsų pačių.</string>
 </resources>
 

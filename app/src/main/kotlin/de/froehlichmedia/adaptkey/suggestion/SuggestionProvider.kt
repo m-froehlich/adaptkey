@@ -134,6 +134,21 @@ interface SuggestionProvider {
     fun nextWordSuggestions(previousWord: String, previousPreviousWord: String? = null): List<Suggestion> = emptyList()
     
     /**
+     * D-641 M1: resolves a tier-3 next-word candidate to the surface the active dictionary owns for it
+     * - the exact D-617/D-629 precedence the next-word window itself uses (the bundled spelling is the
+     * neutral form where the bundled corpus owns the word; a learned entry's deliberately typed surface
+     * wins where the personal tables carry it alone), so the model's raw output can never surface a
+     * casing the dictionaries disagree with and the merge can combine an agreement candidate into its
+     * window twin's slot. The default returns [word] unchanged, so a provider without the store-backed
+     * resolution simply surfaces the model's own form.
+     *
+     * @param previousWord the most recently committed word (the resolution's bigram evidence)
+     * @param word the raw model candidate
+     * @return the resolved surface
+     */
+    fun resolveSurfaceForNextWord(previousWord: String, word: String): String = word
+    
+    /**
      * §44: whether a known [word] should still be treated as correctable in favour of [candidate] - true
      * only when [candidate] is dramatically more frequent, e.g. [word] is a rare dictionary entry that
      * coincidentally matches a typo of a far more common word (`due` blocking a correction to `die` purely

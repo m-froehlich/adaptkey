@@ -31,7 +31,14 @@ data class Tier3Decoding(
         /** Hard upper bound on surfaced candidates. */
         const val MAX_CANDIDATES = 10
         
-        /** The default decoding parameters. */
+        /** The default decoding parameters (the composing-refine task). */
         val DEFAULT = Tier3Decoding()
+        
+        /**
+         * D-641 M1: the next-word task's own budget - the Instruct answer carries the known
+         * continuations plus the model's own words (§2a: up to [Tier3NextWordPrompt.EXTRA_WORDS_REQUESTED]
+         * extras), so it needs roughly twice the refine generation's tokens to say it.
+         */
+        val NEXT_WORD = Tier3Decoding(maxNewTokens = 16, numCandidates = MAX_CANDIDATES)
     }
 }

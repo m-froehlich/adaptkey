@@ -103,6 +103,16 @@ enum class FeatureTipId {
     RECLAIM_CASE,
     
     /**
+     * D-641 M1: the first accepted LLM-driven next-word chip - a [de.froehlichmedia.adaptkey.
+     * suggestion.SuggestionController.Kind.NORMAL] chip tapped with empty composing whose word is in
+     * the D-648 amber class (the LLM-only surfaces: without the model it would not have been in the
+     * bar). Armed AFTER the accepting commit's own tick (the D-621 shape), so the acceptance never
+     * counts toward the fresh tip. The amber tint itself is the M0 origin visibility; this tip
+     * explains what the colour means and that tapping it teaches the model's suggestion as a bigram.
+     */
+    TIER3_NEXTWORD,
+    
+    /**
      * D-626: the five gesture tips, served sequentially from [GestureTipQueue] for existing
      * installs - gestures have no natural "first use" event (whoever performs one already knows
      * it), so they are SCHEDULED instead: one per keyboard session, in the fixed

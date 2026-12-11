@@ -1654,4 +1654,31 @@ class DictionarySuggestionProviderTest {
         
         assertEquals("gehen", provider.suggestionsFor("gehen", null).first().word.lowercase())
     }
+    
+    @Test
+    fun `D-641 M1 resolveSurfaceForNextWord shares the window's D-617-D-629 precedence`() {
+        // A bundled-owned word: the bundled spelling is the neutral form, whatever casing arrives.
+        store.putWord(WordEntry("Grüße", 20L))
+        assertEquals("Grüße", provider.resolveSurfaceForNextWord("liebe", "grüße"))
+        // A learned-only word (no bundled entry): the deliberately typed learned surface wins (D-629).
+        store.learn("Fröhlich", null)
+        assertEquals("Fröhlich", provider.resolveSurfaceForNextWord("der", "fröhlich"))
+        // Unknown to both stores: the raw form stands.
+        assertEquals("Xyzwort", provider.resolveSurfaceForNextWord("der", "Xyzwort"))
+    }
+    
+    @Test
+    fun `D-641 M1 the shared resolution answers exactly what the next-word window surfaces`() {
+        // The drift pin for the factored-out tail: bundled word + bundled bigram + a learned
+        // lowercase override - the bundled bigram owns the continuation, so both the window and the
+        // M1 model-candidate resolution must land on the bundled surface (D-629's bundled-bigram
+        // branch), one answer, two call sites.
+        store.putWord(WordEntry("Grüße", 20L))
+        store.putBigram("liebe", "Grüße", 3L)
+        store.learn("grüße", null)
+        
+        val fromWindow = provider.nextWordSuggestions("liebe", null).single().word
+        assertEquals("Grüße", fromWindow)
+        assertEquals(fromWindow, provider.resolveSurfaceForNextWord("liebe", "grüße"))
+    }
 }
