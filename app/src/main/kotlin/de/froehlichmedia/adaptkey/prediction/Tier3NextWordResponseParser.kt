@@ -18,7 +18,8 @@ package de.froehlichmedia.adaptkey.prediction
  */
 data class Tier3NextWordAnswer(
     val candidates: List<Tier3Suggestion>,
-    val knownCount: Int
+    val knownCount: Int,
+    val raw: String = ""
 ) {
     
     /** The claimed known continuations (the model echoed them, casus-adjusted or unchanged). */
@@ -60,6 +61,10 @@ object Tier3NextWordResponseParser {
      */
     fun parse(request: Tier3NextWordRequest, generated: String, maxNewWords: Int): Tier3NextWordAnswer {
         require(maxNewWords >= 0) { "maxNewWords must not be negative: $maxNewWords" }
+        // D-641 device round: the raw generation travels with the answer, truncated and newline-flattened,
+        // so the diagnostic log can show WHAT the model actually said when the candidates come out empty
+        // or nonsensical - the single most valuable line for judging prompt/model quality on a device.
+        val raw = generated.take(RAW_LOG_MAX_CHARS).replace("\n", " ")
         val items = generated.split(',', '\n')
             .map { it.trim() }
             .filter { isUsableWord(it) }
@@ -93,7 +98,7 @@ object Tier3NextWordResponseParser {
         val ranked = combined.mapIndexed { index, suggestion ->
             suggestion.copy(confidence = rankConfidence(index, size))
         }
-        return Tier3NextWordAnswer(ranked, knownForms.size)
+        return Tier3NextWordAnswer(ranked, knownForms.size, raw)
     }
     
     /** One single word of at least two characters: letters plus the D-544 apostrophe, nothing else. */
@@ -112,4 +117,7 @@ object Tier3NextWordResponseParser {
     }
     
     private const val MIN_LENGTH = 2
+    
+    /** The raw generation is kept for the diagnostic log, this many characters at most. */
+    const val RAW_LOG_MAX_CHARS = 240
 }

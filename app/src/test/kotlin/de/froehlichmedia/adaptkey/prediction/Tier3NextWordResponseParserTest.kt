@@ -4,6 +4,7 @@
 package de.froehlichmedia.adaptkey.prediction
 
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 
@@ -87,8 +88,11 @@ class Tier3NextWordResponseParserTest {
     
     @Test
     fun `an empty or unusable generation answers empty`() {
-        assertEquals(Tier3NextWordAnswer.EMPTY, Tier3NextWordResponseParser.parse(request(), "", 3))
-        assertEquals(Tier3NextWordAnswer.EMPTY, Tier3NextWordResponseParser.parse(request(), ", , ,", 3))
+        assertTrue(Tier3NextWordResponseParser.parse(request(), "", 3).candidates.isEmpty())
+        // Unusable input still carries its raw text (the diagnostic log shows WHAT the model said).
+        val unusable = Tier3NextWordResponseParser.parse(request(), ", , ,", 3)
+        assertTrue(unusable.candidates.isEmpty())
+        assertEquals(", , ,", unusable.raw)
     }
     
     @Test
@@ -108,5 +112,22 @@ class Tier3NextWordResponseParserTest {
         
         assertEquals(listOf("Hund"), answer.knownForms.map { it.word })
         assertEquals(listOf("Wald"), answer.newWords.map { it.word })
+    }
+    
+    @Test
+    fun `the raw generation travels with the answer, flattened and capped`() {
+        // D-641 device round: the diagnostic log shows WHAT the model actually said - newlines
+        // flattened (one log line per answer), the text capped at the named budget.
+        val longGeneration = "Wald, spazieren, " + "x".repeat(600)
+        val answer = Tier3NextWordResponseParser.parse(request(), longGeneration, 3)
+        
+        assertTrue(answer.raw.contains("Wald"))
+        assertFalse(answer.raw.contains('\n'))
+        assertEquals(Tier3NextWordResponseParser.RAW_LOG_MAX_CHARS, answer.raw.length)
+        
+        // The empty answer carries the raw text too - that is exactly the line the log needs.
+        val empty = Tier3NextWordResponseParser.parse(request(), "Der Anstrich eines grünen Hauses glänzte.", 3)
+        assertEquals("Der Anstrich eines grünen Hauses glänzte.", empty.raw)
+        assertTrue(empty.candidates.isEmpty())
     }
 }

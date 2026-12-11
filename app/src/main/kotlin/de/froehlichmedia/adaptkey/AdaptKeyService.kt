@@ -1205,9 +1205,19 @@ class AdaptKeyService : InputMethodService() {
             return
         }
         Thread {
-            val built = runCatching { OnnxTier3Provider.createIfAvailable(this) }.getOrNull()
-            if (built != null) {
-                handler.post {
+            val result = runCatching { OnnxTier3Provider.createIfAvailable(this) }
+            val built = result.getOrNull()
+            val buildError = result.exceptionOrNull()?.let { "${it.javaClass.simpleName}: ${it.message}" }
+            val modelInstalled = Tier3ModelStorage.isModelInstalled(this)
+            handler.post {
+                // D-641 device round: this build used to fail silently - the settings screen reads the
+                // model FILE ("Bereit"), while the runtime provider can still have failed to build
+                // (a corrupt/partial import, a native-lib problem). One line settles which half failed.
+                diag("AdaptKeySuggest") {
+                    "tier3 provider: modelInstalled=$modelInstalled built=${built != null}" +
+                        (buildError?.let { " error=$it" } ?: "")
+                }
+                if (built != null) {
                     onnxProvider?.close()
                     onnxProvider = built
                     tier3 = Tier3Orchestrator(built)
@@ -3934,6 +3944,7 @@ class AdaptKeyService : InputMethodService() {
         if (installed && onnxProvider == null) {
             loadTier3ProviderAsync()
         } else if (!installed && onnxProvider != null) {
+            diag("AdaptKeySuggest") { "tier3 provider: model removed - back to the inert backend" }
             tier3Executor.execute {
                 val stale = onnxProvider
                 handler.post {
@@ -9367,8 +9378,19 @@ class AdaptKeyService : InputMethodService() {
         continuations: List<Suggestion>,
         extras: List<Suggestion>
     ) {
-        val llm = onnxProvider ?: return
-        if (settings.llmActivationThreshold == LlmActivationThreshold.DISABLED || isPasswordField) {
+        // D-641 device round: every gate logs its skip - the dispatch used to be silent on failure,
+        // so a blocked path was indistinguishable from a weak model (the reported "vom LLM bemerke ich
+        // nichts"). diag() itself stays password-silent, so the password gate needs no line of its own.
+        val llm = onnxProvider
+        if (llm == null) {
+            diag("AdaptKeySuggest") { "tier3NextWord: skip model=absent" }
+            return
+        }
+        if (settings.llmActivationThreshold == LlmActivationThreshold.DISABLED) {
+            diag("AdaptKeySuggest") { "tier3NextWord: skip c06=disabled" }
+            return
+        }
+        if (isPasswordField) {
             return
         }
         if (previous == null) {
@@ -9378,10 +9400,12 @@ class AdaptKeyService : InputMethodService() {
         // gate set - both read fresh per dispatch, never cached (a stale cached answer would either
         // burn the battery the user asked to save or freeze a feature they turned on).
         if (!settings.llmNextWordSuggestions) {
+            diag("AdaptKeySuggest") { "tier3NextWord: skip setting=off" }
             return
         }
         val powerManager = getSystemService(Context.POWER_SERVICE) as? PowerManager
         if (powerManager?.isPowerSaveMode == true) {
+            diag("AdaptKeySuggest") { "tier3NextWord: skip batterySaver=on" }
             return
         }
         val known = continuations.take(TIER3_NEXTWORD_KNOWN_INJECTION).map { it.word }
@@ -9395,13 +9419,25 @@ class AdaptKeyService : InputMethodService() {
             if (seq != nextWordRequestSeq) {
                 return@execute
             }
-            val answer = runCatching {
+            val result = runCatching {
                 llm.predictNextWord(Tier3NextWordRequest(sentence, previous, known))
-            }.getOrNull() ?: return@execute
-            if (answer.candidates.isEmpty()) {
+            }
+            val answer = result.getOrNull()
+            if (answer == null) {
+                // D-641 device round: the generation failure used to be swallowed silently.
+                diag("AdaptKeySuggest") {
+                    "tier3NextWord: generation failed " +
+                        (result.exceptionOrNull()?.let { it.javaClass.simpleName + ": " + it.message } ?: "unknown")
+                }
                 return@execute
             }
-            diag("AdaptKeySuggest") { "tier3NextWord: answer candidates=${answer.candidates.size} claimedKnown=${answer.knownCount}" }
+            if (answer.candidates.isEmpty()) {
+                diag("AdaptKeySuggest") { "tier3NextWord: answer empty raw=${answer.raw}" }
+                return@execute
+            }
+            diag("AdaptKeySuggest") {
+                "tier3NextWord: answer candidates=${answer.candidates.size} claimedKnown=${answer.knownCount} raw=${answer.raw}"
+            }
             // The A-04 blacklist filter and the D-617/D-629 surface resolution run here, on the
             // background thread, against the same provider instance the window's continuations came
             // from - the model's raw output can never surface a casing the dictionaries disagree
@@ -9414,6 +9450,11 @@ class AdaptKeyService : InputMethodService() {
                 } else {
                     Tier3Suggestion(suggestionProvider.resolveSurfaceForNextWord(previous, candidate.word), candidate.confidence)
                 }
+            }
+            // D-641 device round: the filtered/resolved surfaces travel to the log - they show whether
+            // the model's words survive the window rules (and which surface each one landed on).
+            diag("AdaptKeySuggest") {
+                "tier3NextWord: prepared=[${prepared.joinToString(",") { it.word }}] dropped=${answer.candidates.size - prepared.size}"
             }
             handler.post {
                 if (seq != nextWordRequestSeq || composing.isNotEmpty() || previousWord != previous) {
@@ -9452,7 +9493,11 @@ class AdaptKeyService : InputMethodService() {
         val merged = SuggestionMerger.merge(continuations, prepared, config.maxSuggestions)
         val content = merged + extras.filter { extra -> merged.none { it.word == extra.word } }
         diag("AdaptKeySuggest") {
-            "tier3NextWord: ms=${SystemClock.uptimeMillis() - dispatchedAt} candidates=${prepared.size} merged=${merged.size}"
+            // D-641 device round: amberInBar answers the "nothing from the LLM" report directly - the
+            // count of LLM-only surfaces that made the cut vs. how many the model contributed at all
+            // (a full bigram window can crowd them all out at the bar limit).
+            "tier3NextWord: ms=${SystemClock.uptimeMillis() - dispatchedAt} candidates=${prepared.size} " +
+                "merged=${merged.size} amber=${lastLlmOnlySurfaces.size} amberInBar=${content.count { it.word.lowercase() in lastLlmOnlySurfaces }}"
         }
         controller.update("", content, null)
         showSuggestionsAndScheduleResort()
