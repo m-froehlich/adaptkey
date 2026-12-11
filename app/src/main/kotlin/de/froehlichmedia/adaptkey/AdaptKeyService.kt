@@ -488,6 +488,21 @@ class AdaptKeyService : InputMethodService() {
     // suppression for an email field is already fully handled by the existing D-142 credential pipeline
     // (loginFieldKind != LoginFieldKind.NONE), so this flag has no role there at all.
     private var emailMode = false
+    
+    // D-650: whether the currently-focused field is a password field - the one common field notion,
+    // computed in onStartInput beside urlMode/emailMode from the raw InputType through
+    // LoginFieldDetector.isPasswordField (the D-142 credentials detection lifted to a single term:
+    // TYPE_TEXT_VARIATION_PASSWORD, VISIBLE_PASSWORD, and the 0xe0 variation shared by WEB_PASSWORD and
+    // NUMBER_VARIATION_PASSWORD - the user's 2026-12-11 call keeps a "show password" field a credential
+    // field). Consistent with `loginFieldKind == LoginFieldKind.PASSWORD` by construction - both funnel
+    // through LoginFieldDetector.classify - but held as its own property so the guards this round puts
+    // behind it (the deferred auto-space materialisation, the double-shift case flip) state their intent
+    // in field terms instead of re-deriving the classification at every site. Deliberately NARROWER than
+    // the file's usual `loginFieldKind != LoginFieldKind.NONE || urlMode || noSuggestionsField` bypass
+    // condition: the D-650 scope is password fields - a username/email field's verbatim commit and a
+    // URL field's own documented bypass behaviour are untouched (each site's own comment says which
+    // condition it uses and why).
+    private var isPasswordField = false
     private lateinit var emojiDataset: EmojiDataset
     private var recentEmojis: List<String> = emptyList()
     // D-317: L-03's emoji search (CLDR-derived, DE+EN merged). Loaded once, alongside emojiDataset.
@@ -2452,6 +2467,18 @@ class AdaptKeyService : InputMethodService() {
         resetWordEndShift()
         pendingMergeChar = null
         pendingSuggestionSpace = false
+        // D-650: the rest of the arming state dies with the field too - D-123's one-shot suppress flag is
+        // armed for exactly the one reclaim call that follows a suggestion tap in the OLD field; a field
+        // switch in between must not let it eat the NEW field's first reclaim's own reset (harmless today
+        // only because pendingSuggestionSpace above is already false here - the explicit clear keeps the
+        // flag's own contract true instead of relying on that accident). The space bar's deferred-space
+        // dot is document-derived and a new field's document cannot owe the old field's space, but the
+        // indicator itself is view state that would otherwise stay lit until the first
+        // armShiftForNextWord of the new field (the onStartInputView guard branch) got around to
+        // clearing it - clearing it here makes the D-29/D-123/D-416 cleanup one explicit, ordered block:
+        // no arming state of any kind crosses a field boundary.
+        suppressNextReclaimSpaceReset = false
+        keyboardView?.pendingSpaceIndicator = false
         previousWord = null
         previousPreviousWord = null
         hyphenChain.clear()
@@ -2512,6 +2539,12 @@ class AdaptKeyService : InputMethodService() {
         // field that is visibly labelled as one (confirmed on device) - both are only ever reached via the
         // extra row's manual toggle, optionally nudged by the weak weakSignalKind() below.
         loginFieldKind = LoginFieldDetector.classify((info?.inputType ?: 0) and InputType.TYPE_MASK_VARIATION)
+        // D-650: the one common password-field notion, beside urlMode/emailMode above - from the same
+        // raw InputType, through the detector's own isPasswordField (all three password variation
+        // families, VISIBLE_PASSWORD per the user's 2026-12-11 call included). Deliberately narrower
+        // than the D-142 login bypass: this guard's scope is password fields only (see the property's
+        // own KDoc).
+        isPasswordField = LoginFieldDetector.isPasswordField(info?.inputType ?: 0)
         // D-516/G-09: glide runs only on ordinary letters-surface text fields - every verbatim
         // surface (login/URL/email, the no-suggestions flag) and any login-relevant field forbids
         // it, mirroring the plan's §3 surface list. Also kills any stroke still live from the
@@ -11016,36 +11049,32 @@ class AdaptKeyService : InputMethodService() {
     /**
      * D-416-followup: whether a deferred A-12 space (see [SENTENCE_PUNCTUATION]) should actually be
      * materialised before the letter about to start composing, given [pendingMark] - the caller's own
-     * [pendingSentenceMark] resolution of the real document, read fresh at the caller. For a genuine
-     * sentence terminator ([SENTENCE_TERMINATORS]), [isUpperArmed] being false is treated as a deliberate
-     * "continue directly, no separator" override - suppressing the space along with the capital - **only**
-     * when this position genuinely would have auto-armed a capital in the first place ([sentenceStartBefore]
-     * re-derived fresh here, exactly like [armShiftForNextWord] itself already does). A comma is exempt
-     * outright - it never arms a capital in the first place, so Caps being off there carries no such signal
-     * and the space still materialises as always.
-     * 
-     * D-404-followup: the original version assumed [isUpperArmed] could only be false here because of that
-     * explicit user override - true for an ordinary sentence end, but wrong for a known abbreviation/
-     * enumerator ("bzgl.", "1.") deliberately excluded from sentence-start auto-arming in the first place
-     * (§6's own "No Sentence Start After Known Abbreviations and Enumerators" rule) - there, Caps is
-     * *correctly* off with nothing to override at all, and the missing [sentenceStartBefore] check silently
-     * suppressed the space too, even though two genuinely separate tokens are still being typed. Reported
-     * directly: the space-key's own pending dot stayed lit (a space genuinely was still pending), but no
-     * space actually materialised once the next letter arrived.
-     * 
+     * [pendingSentenceMark] resolution of the real document, read fresh at the caller. The pure decision
+     * (including the D-650 password-field gate that keeps all three of this function's call sites - the
+     * ordinary CHAR branch, `appendLongPressLetter`, `commitEmoji` - behind the one answer) lives in
+     * [DeferredSpacePolicy]; this wrapper only supplies the two live reads, both re-derived fresh from
+     * the real document/keyboard state under the D-416 "read fresh, never trust a stored flag"
+     * philosophy.
+     *
+     * D-650: the reported bug closed here. The deferred model reads the document fresh on every call, so
+     * a bare `.`/`,` right before the cursor armed a materialisation with no field awareness at all -
+     * in a password field ("abc," + next password character grew "abc, " under the mask, exactly the
+     * reported symptom), and equally from marks the field already contained before this round's arming
+     * site ever saw them. The arming site (`handlePunctuationDelimiter`) has always bypassed
+     * login/URL/no-suggestions fields; the materialisation was the unguarded half of the same mechanism.
+     *
      * @param pendingMark the mark a space is pending against, from [pendingSentenceMark], or `null` when
      *        none is pending
      * @param ic the current input connection, for the fresh [sentenceStartBefore] re-derivation
      * @return true when a real space should actually be committed before the next character
      */
     private fun shouldMaterializeSpace(pendingMark: Char?, ic: InputConnection): Boolean {
-        if (pendingMark == null) {
-            return false
-        }
-        if (pendingMark !in SENTENCE_TERMINATORS) {
-            return true
-        }
-        return isUpperArmed() || !sentenceStartBefore(ic)
+        return DeferredSpacePolicy.shouldMaterializeSpace(
+            isPasswordField = isPasswordField,
+            pendingMark = pendingMark,
+            upperArmed = isUpperArmed(),
+            sentenceStart = sentenceStartBefore(ic)
+        )
     }
     
     private fun consumeShift() {
@@ -11299,12 +11328,6 @@ class AdaptKeyService : InputMethodService() {
         // for the auto-space itself - armShiftForNextWord() re-derives capitalisation fresh from the real
         // document text (SentenceBoundary), so a comma never arms an auto-capital purely by being in this set.
         private const val SENTENCE_PUNCTUATION = ".!?,"
-        
-        // D-416-followup: the subset of SENTENCE_PUNCTUATION that ever arms a capital in the first place -
-        // used to decide whether an explicit lower-case override right there should also suppress the
-        // deferred space. A comma is deliberately excluded: it never arms a capital, so "caps is currently
-        // off" is simply its normal, expected state, not a signal of anything the user explicitly did.
-        private const val SENTENCE_TERMINATORS = ".!?"
         
         // D-378: characters that only ever open something (a quote, a bracket) - typing one, with nothing
         // composing, must not disturb whatever Shift state already correctly reflects the real position

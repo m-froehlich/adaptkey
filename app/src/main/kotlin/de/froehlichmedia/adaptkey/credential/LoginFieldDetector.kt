@@ -45,6 +45,10 @@ object LoginFieldDetector {
     private const val VARIATION_VISIBLE_PASSWORD = 0x00000090
     private const val VARIATION_WEB_PASSWORD = 0x000000e0
     
+    // `InputType.TYPE_MASK_VARIATION` (4080 = 0xff0) as a plain literal - keeps this class free of any
+    // android.* import (see the class KDoc), the same value the service's own classify call masks with.
+    private const val VARIATION_MASK = 0x00000ff0
+    
     /**
      * @param inputTypeVariation `EditorInfo.inputType and InputType.TYPE_MASK_VARIATION`
      * @return [LoginFieldKind.EMAIL] / [LoginFieldKind.PASSWORD] when reliably signalled by the variation,
@@ -56,6 +60,25 @@ object LoginFieldDetector {
             VARIATION_EMAIL_ADDRESS, VARIATION_WEB_EMAIL_ADDRESS -> LoginFieldKind.EMAIL
             else -> LoginFieldKind.NONE
         }
+    }
+    
+    /**
+     * D-650: the one common password-field notion, lifted from [classify]'s own PASSWORD families so every
+     * consumer asks the same question instead of re-deriving it from the raw `InputType`. Takes the *raw*
+     * `EditorInfo.inputType` (not the masked variation) and masks it itself, so a call site cannot forget
+     * the mask - the same masking the service's own `classify` call has always applied. Covers all three
+     * password variation families [classify] knows: `TYPE_TEXT_VARIATION_PASSWORD` (0x80),
+     * `TYPE_TEXT_VARIATION_VISIBLE_PASSWORD` (0x90 - the user's 2026-12-11 call: a "show password" field
+     * stays a credential field) and `TYPE_TEXT_VARIATION_WEB_PASSWORD` (0xe0 - whose bare variation value
+     * is deliberately shared with `TYPE_NUMBER_VARIATION_PASSWORD`, so a number-class PIN field is covered
+     * by the same answer). Exactly consistent with `classify(masked) == LoginFieldKind.PASSWORD` by
+     * construction - both funnel through [classify].
+     *
+     * @param rawInputType `EditorInfo.inputType` unmasked
+     * @return true when the field is a password field in the D-650 sense
+     */
+    fun isPasswordField(rawInputType: Int): Boolean {
+        return classify(rawInputType and VARIATION_MASK) == LoginFieldKind.PASSWORD
     }
     
     /**
