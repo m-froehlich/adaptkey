@@ -386,6 +386,16 @@ class AdaptKeyService : InputMethodService() {
      */
     private val nextWordExecutor = Executors.newSingleThreadExecutor()
     
+    // D-641 finding 5: a native crash inside the model's Run() cannot be caught - the process just
+    // dies. The persisted in-flight marker (Tier3RuntimeState) survives as the witness, and these
+    // three fields carry the session's verdict: once the crash streak reaches the limit, generation
+    // stays parked for this whole process (the crash loop is the thing being guarded), the marker is
+    // re-armed only by a model re-import, and the first-generation canary makes the next log show
+    // exactly where the death happened.
+    private var llmGenerationSuspended = false
+    private var firstGenerationLogged = false
+    private var tier3BuildInFlight = false
+    
     @Volatile
     private var tier3RequestSeq = 0
     
@@ -1202,9 +1212,12 @@ class AdaptKeyService : InputMethodService() {
      * session is heavy, so it never runs on the IME thread.
      */
     private fun loadTier3ProviderAsync() {
-        if (onnxProvider != null) {
+        if (onnxProvider != null || tier3BuildInFlight) {
+            // D-641 finding 5: a build already in flight must not fan out into four concurrent
+            // session creations when reconcile fires faster than the native load completes.
             return
         }
+        tier3BuildInFlight = true
         Thread {
             val result = runCatching { OnnxTier3Provider.createIfAvailable(this) }
             val built = result.getOrNull()
@@ -1241,6 +1254,20 @@ class AdaptKeyService : InputMethodService() {
                         result.exceptionOrNull()?.let { "${it.javaClass.simpleName}: ${it.message}" }
                     )
                 }
+                // D-641 finding 5: a marker left behind by a dead process means the previous generation
+                // never completed - each such death advances the persisted streak, and at the limit the
+                // whole session parks generation instead of re-entering the native crash in a loop.
+                val generationCrashStreak = Tier3RuntimeState.consumeDanglingGenerationMarker(this)
+                if (generationCrashStreak >= Tier3RuntimeState.GENERATION_CRASH_LIMIT) {
+                    llmGenerationSuspended = true
+                }
+                if (generationCrashStreak > 0) {
+                    diag("AdaptKeySuggest") {
+                        "tier3 provider: generation crash streak=$generationCrashStreak " +
+                            "suspended=$llmGenerationSuspended"
+                    }
+                }
+                tier3BuildInFlight = false
                 if (built != null) {
                     onnxProvider?.close()
                     onnxProvider = built
@@ -1250,6 +1277,31 @@ class AdaptKeyService : InputMethodService() {
                 }
             }
         }.start()
+    }
+    
+    /**
+     * D-641 finding 5: arms the persisted in-flight marker before a model Run() call and logs the
+     * process's FIRST generation as a canary - a native crash leaves no Java trace in the app's own
+     * log channel, so the marker (surviving the death) and this line are what the next log reads.
+     */
+    private fun noteGenerationAttempt() {
+        if (!firstGenerationLogged) {
+            diag("AdaptKeySuggest") { "tier3: first generation starting (native run)" }
+        }
+        Tier3RuntimeState.recordGenerationAttempt(this)
+    }
+    
+    /**
+     * D-641 finding 5: disarms the in-flight marker after a generation the process survived - a
+     * handled Java failure counts (the marker must not dangle), while only a real answer resets the
+     * persisted crash streak. The first one also completes the generation canary.
+     */
+    private fun noteGenerationCompleted(success: Boolean) {
+        Tier3RuntimeState.recordGenerationCompleted(this, success)
+        if (!firstGenerationLogged) {
+            firstGenerationLogged = true
+            diag("AdaptKeySuggest") { "tier3: first generation survived" }
+        }
     }
     
     /**
@@ -1272,22 +1324,52 @@ class AdaptKeyService : InputMethodService() {
      * needed the way [refreshSuggestions]'s own tier-3 dispatch has one.
      */
     private fun maybeReprocessFamiliesAsync() {
+        // D-641 finding 5: this is the one generation path that fires AUTOMATICALLY on every provider
+        // build - with a native crash inside the first Run() it turned every restart into another
+        // crash, the loop the guard exists for.
+        if (llmGenerationSuspended) {
+            diag("AdaptKeySuggest") { "tier3FamilyReprocess: skip crashGuard" }
+            return
+        }
         val provider = onnxProvider ?: return
         val sqliteStores = stores.values.filterIsInstance<SqliteDictionaryStore>()
         tier3Executor.execute {
-            for (store in sqliteStores) {
-                if (store.familyReprocessVersion() >= FAMILY_REPROCESS_VERSION) {
-                    continue
-                }
-                store.learnedWordsWithTimestamp()
-                    .filter { it.lemma == null || it.partsOfSpeech.isEmpty() }
-                    .forEach { entry ->
-                        val result = runCatching { provider.predictFamily(Tier3FamilyRequest(entry.word)) }.getOrNull()
-                        if (result != null) {
-                            Tier3FamilyApplier.apply(store, result)
+            runCatching {
+                for (store in sqliteStores) {
+                    if (store.familyReprocessVersion() >= FAMILY_REPROCESS_VERSION) {
+                        continue
+                    }
+                    val entries = store.learnedWordsWithTimestamp()
+                        .filter { it.lemma == null || it.partsOfSpeech.isEmpty() }
+                    diag("AdaptKeySuggest") { "tier3FamilyReprocess: ${entries.size} learned words" }
+                    var applied = 0
+                    for (entry in entries) {
+                        noteGenerationAttempt()
+                        val result = runCatching { provider.predictFamily(Tier3FamilyRequest(entry.word)) }
+                        if (result.isFailure) {
+                            // D-641 finding 5: this used to fail silently (getOrNull) - a Java failure
+                            // per word was invisible, a native one invisible AND fatal; now at least
+                            // the Java half is named in the log.
+                            noteGenerationCompleted(success = false)
+                            diag("AdaptKeySuggest") {
+                                "tier3FamilyReprocess: failed word=${entry.word} " +
+                                    (result.exceptionOrNull()?.let { it.javaClass.simpleName + ": " + it.message } ?: "unknown")
+                            }
+                        } else {
+                            noteGenerationCompleted(success = true)
+                            Tier3FamilyApplier.apply(store, result.getOrNull()!!)
+                            applied++
                         }
                     }
-                store.setFamilyReprocessVersion(FAMILY_REPROCESS_VERSION)
+                    store.setFamilyReprocessVersion(FAMILY_REPROCESS_VERSION)
+                    diag("AdaptKeySuggest") { "tier3FamilyReprocess: done applied=$applied" }
+                }
+            }.getOrElse {
+                noteGenerationCompleted(success = false)
+                diag("AdaptKeySuggest") {
+                    "tier3FamilyReprocess: failed " +
+                        (it.javaClass.simpleName + ": " + it.message)
+                }
             }
         }
     }
@@ -8451,12 +8533,34 @@ class AdaptKeyService : InputMethodService() {
         val limit = config.maxSuggestions
         // Capture the orchestrator on the main thread so the executor never reads the reassignable field.
         val orchestrator = tier3
+        // D-641 finding 5: when the crash streak parks generation, the tier-1 suggestions already stand
+        // - the refine simply does not fire.
+        if (llmGenerationSuspended) {
+            diag("AdaptKeySuggest") { "tier3Refine: skip crashGuard" }
+            return
+        }
         tier3Executor.execute {
             // Skip inference outright when the token already moved on while queued.
             if (seq != tier3RequestSeq) {
                 return@execute
             }
-            val outcome = orchestrator.predict(input, previous, sentence, candidates, threshold, limit)
+            // D-641 finding 5: this predict ran UNCAUGHT on the executor thread - a Java failure inside
+            // it was a process death, exactly like a native one. Attempt marker, wrap, and the survive
+            // bookkeeping make the failure a named log line instead.
+            noteGenerationAttempt()
+            val predictResult = runCatching {
+                orchestrator.predict(input, previous, sentence, candidates, threshold, limit)
+            }
+            val outcome = predictResult.getOrNull()
+            if (outcome == null) {
+                noteGenerationCompleted(success = false)
+                diag("AdaptKeySuggest") {
+                    "tier3Refine: generation failed " +
+                        (predictResult.exceptionOrNull()?.let { it.javaClass.simpleName + ": " + it.message } ?: "unknown")
+                }
+                return@execute
+            }
+            noteGenerationCompleted(success = true)
             handler.post {
                 if (seq == tier3RequestSeq && composing.toString() == input) {
                     applyTier3Outcome(input, pending, outcome, extras, candidates)
@@ -9465,6 +9569,11 @@ class AdaptKeyService : InputMethodService() {
             diag("AdaptKeySuggest") { "tier3NextWord: skip batterySaver=on" }
             return
         }
+        // D-641 finding 5: the crash guard parks generation after repeated process deaths during it.
+        if (llmGenerationSuspended) {
+            diag("AdaptKeySuggest") { "tier3NextWord: skip crashGuard" }
+            return
+        }
         val known = continuations.take(TIER3_NEXTWORD_KNOWN_INJECTION).map { it.word }
         val sentence = beforeCursor?.toString().orEmpty()
         val suggestionProvider = provider
@@ -9476,9 +9585,11 @@ class AdaptKeyService : InputMethodService() {
             if (seq != nextWordRequestSeq) {
                 return@execute
             }
+            noteGenerationAttempt()
             val result = runCatching {
                 llm.predictNextWord(Tier3NextWordRequest(sentence, previous, known))
             }
+            noteGenerationCompleted(success = result.isSuccess)
             val answer = result.getOrNull()
             if (answer == null) {
                 // D-641 device round: the generation failure used to be swallowed silently.
@@ -10060,18 +10171,34 @@ class AdaptKeyService : InputMethodService() {
         }
         val provider = onnxProvider ?: return
         val store = dictionaryStore
+        // D-641 finding 5: same crash guard as every other generation path.
+        if (llmGenerationSuspended) {
+            diag("AdaptKeySuggest") { "tier3FamilyLearning: skip crashGuard" }
+            return
+        }
         tier3Executor.execute {
-            val result = runCatching { provider.predictFamily(Tier3FamilyRequest(word)) }.getOrNull() ?: return@execute
+            noteGenerationAttempt()
+            val result = runCatching { provider.predictFamily(Tier3FamilyRequest(word)) }
+            if (result.isFailure) {
+                noteGenerationCompleted(success = false)
+                diag("AdaptKeySuggest") {
+                    "tier3FamilyLearning: generation failed " +
+                        (result.exceptionOrNull()?.let { it.javaClass.simpleName + ": " + it.message } ?: "unknown")
+                }
+                return@execute
+            }
+            noteGenerationCompleted(success = true)
+            val family = result.getOrNull()!!
             if (!store.isThreadSafe) {
                 // The bootstrap store: applied right here, exactly as before the writer existed.
-                Tier3FamilyApplier.apply(store, result)
+                Tier3FamilyApplier.apply(store, family)
                 return@execute
             }
             // On the writer, so it lands after the learn that triggered it - as a background write: the
             // main thread never waited for a family apply, so commits do not wait for it now either. Keyed
             // by every form it writes, so a decision about one of them still waits for it.
-            dictionaryWriter.submit(listOf(word) + result.family, background = true) {
-                store.inWriteTransaction { Tier3FamilyApplier.apply(store, result) }
+            dictionaryWriter.submit(listOf(word) + family.family, background = true) {
+                store.inWriteTransaction { Tier3FamilyApplier.apply(store, family) }
             }
         }
     }

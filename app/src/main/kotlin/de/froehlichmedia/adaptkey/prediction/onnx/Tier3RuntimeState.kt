@@ -26,6 +26,18 @@ object Tier3RuntimeState {
     private const val BUILT = "built"
     private const val FAILED_PREFIX = "failed:"
     
+    /** Keys of the generation-health record (finding 5): the in-flight marker and the crash streak. */
+    private const val KEY_GENERATION_ATTEMPT = "generation_attempt"
+    private const val KEY_GENERATION_CRASH_STREAK = "generation_crash_streak"
+    
+    /**
+     * How many consecutive process deaths DURING generation park the LLM for the session (finding 5):
+     * a native crash inside the model's Run() is uncatchable, so without this guard every provider
+     * build re-fired the generation and re-crashed the keyboard in a loop. Two deaths park it; any
+     * survived generation resets the streak, and re-importing the model clears the history.
+     */
+    const val GENERATION_CRASH_LIMIT = 2
+    
     /** Cap for the stored failure text - the screens show one status line, not a stack trace. */
     private const val FAILURE_MAX_CHARS = 160
     
@@ -46,13 +58,16 @@ object Tier3RuntimeState {
     }
     
     /**
-     * Clears the record - called when the model is removed, so no stale failure outlives its model.
+     * Clears the whole runtime record - called when the model is removed, so neither a stale failure
+     * nor a generation-health history outlives its model.
      *
      * @param context any valid context
      */
     fun clear(context: Context) {
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
             .remove(KEY_PROVIDER_BUILD)
+            .remove(KEY_GENERATION_ATTEMPT)
+            .remove(KEY_GENERATION_CRASH_STREAK)
             .apply()
     }
     
@@ -76,5 +91,80 @@ object Tier3RuntimeState {
         val value = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
             .getString(KEY_PROVIDER_BUILD, null) ?: return null
         return if (value.startsWith(FAILED_PREFIX)) value.removePrefix(FAILED_PREFIX) else null
+    }
+    
+    /**
+     * Marks a generation as in flight (finding 5) - called immediately before every model Run() call
+     * (refine, family learning, family reprocess, next-word). If the process dies inside the native
+     * Run(), the marker stays behind as the only witness: the app's own log channel cannot see a
+     * native crash.
+     *
+     * @param context any valid context
+     */
+    fun recordGenerationAttempt(context: Context) {
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
+            .putBoolean(KEY_GENERATION_ATTEMPT, true)
+            .apply()
+    }
+    
+    /**
+     * Marks a generation as completed - the process SURVIVED the native Run(), so the stale marker
+     * goes and the crash streak resets (a survived generation proves the model path works right now,
+     * whatever happened in earlier processes). Also called on a HANDLED Java failure: the process
+     * survived, so the marker must not dangle - but the streak stays, because a clean exception is
+     * not evidence the native path works.
+     *
+     * @param context any valid context
+     * @param success true when the generation produced an answer
+     */
+    fun recordGenerationCompleted(context: Context, success: Boolean) {
+        val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        prefs.edit().remove(KEY_GENERATION_ATTEMPT).apply()
+        if (success) {
+            prefs.edit().putInt(KEY_GENERATION_CRASH_STREAK, 0).apply()
+        }
+    }
+    
+    /**
+     * Reads and clears a dangling in-flight marker at provider load (finding 5): a marker here means
+     * the previous process died during generation. Each such death advances the crash streak; at
+     * [GENERATION_CRASH_LIMIT] the session suspends generation (the guard must not keep re-entering
+     * the native crash in a loop - the keyboard stays usable and the log names the state).
+     *
+     * @param context any valid context
+     * @return the current crash streak (0 when the previous session's generations all completed)
+     */
+    fun consumeDanglingGenerationMarker(context: Context): Int {
+        val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        val streak = prefs.getInt(KEY_GENERATION_CRASH_STREAK, 0)
+        if (!prefs.getBoolean(KEY_GENERATION_ATTEMPT, false)) {
+            return streak
+        }
+        val next = streak + 1
+        prefs.edit().remove(KEY_GENERATION_ATTEMPT).putInt(KEY_GENERATION_CRASH_STREAK, next).apply()
+        return next
+    }
+    
+    /**
+     * @param context any valid context
+     * @return true when the crash streak reached [GENERATION_CRASH_LIMIT] - generation stays parked
+     *         for this session; a survived generation or a model re-import resets it
+     */
+    fun isGenerationSuspended(context: Context): Boolean {
+        return context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            .getInt(KEY_GENERATION_CRASH_STREAK, 0) >= GENERATION_CRASH_LIMIT
+    }
+    
+    /**
+     * Clears the generation-health history - the recovery path: re-importing the model grants one
+     * fresh trial regardless of past crashes.
+     *
+     * @param context any valid context
+     */
+    fun clearGenerationHistory(context: Context) {
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
+            .remove(KEY_GENERATION_ATTEMPT)
+            .remove(KEY_GENERATION_CRASH_STREAK)
+            .apply()
     }
 }

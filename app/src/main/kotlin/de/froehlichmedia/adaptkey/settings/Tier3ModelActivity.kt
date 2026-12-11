@@ -134,6 +134,9 @@ class Tier3ModelActivity : SettingsScreenActivity() {
         }
         if (result.isSuccess) {
             DownloadFileSupport.deleteIfRecentlyCreated(this, uri, DownloadFileSupport.DELETE_MAX_AGE_MILLIS)
+            // D-641 finding 5: a freshly imported model is the crash guard's own recovery path - the
+            // generation history clears, granting one fresh trial regardless of past crashes.
+            Tier3RuntimeState.clearGenerationHistory(this)
         }
         runOnUiThread {
             setBusy(false)
