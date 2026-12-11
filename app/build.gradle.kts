@@ -258,8 +258,19 @@ android {
         // dict.tsv columns with the lemma column exactly on linked rows, a backup import restores
         // the families with their links, and an existing manual link survives an import carrying a
         // different one. Push rides the user's explicit instruction.
-        versionCode = 689
-        versionName = "1.5.5"
+        // D-641: the device-round follow-up bump (2026-12-11) - the LLM-usage diagnostics (the user's
+        // first device report made the word-end path undiagnosable from the app alone): gate-skip
+        // lines, generation-failure lines, the RAW model text on the answer (240-char cap), the
+        // prepared-surfaces line, the apply line with amber=/amberInBar=, and the provider-build
+        // line (the settings screen reads the FILE, the runtime build can still fail). Code + tests
+        // committed green in the preceding commits a6aa113b (code) / 6d153285 (docs). One bump for
+        // the device glance as its own commit, after the green full suite per variant (2,473 tests
+        // each, 0 failures, +1 over M3's 2,472), per rules/version-bump.md. Patch step within the
+        // 1.5.x scheme. No other change - the APK follows this commit. The device round reads the
+        // diagnostic log on 1.5.6/690 and its decision tree decides the next move (re-import /
+        // ChatML prompt round / reserved amber slot). Push rides the user's explicit instruction.
+        versionCode = 690
+        versionName = "1.5.6"
         // The ONNX Runtime native libs (tier-3 mini-LLM) ship per ABI; keep only the ones real phones
         // use (arm64 + 32-bit arm), dropping the emulator-only x86/x86_64 libs (~43 MB). Device testing
         // of tier 3 therefore needs an arm device, not an x86_64 emulator.
