@@ -469,5 +469,8 @@
     <string name="d641_tip_tier3_nextword_chip">✨ Gintariniai chipai kyla iš mini kalbos modelio - vienas bakstelėjimas juos padaro jūsų pačių.</string>
     <string name="d641_llm_nextword_suggestions_title">Žodžių siūlymai iš LLM</string>
     <string name="d641_llm_nextword_suggestions_summary">Po žodžio mini kalbos modelis siūlo linksniui atinkančius tęsinius (gintaro). Išjungus lieka paprastos kito žodžio prognozės. Akumuliatoriaus taupymo režime modelis pats sustoja.</string>
+    <string name="learned_words_export_button">Eksportuoti kaip stock TSV</string>
+    <string name="learned_words_export_done">Eksportuota: %1$d įrašų.</string>
+    <string name="learned_words_export_failed">Eksportas nepavyko.</string>
 </resources>
 

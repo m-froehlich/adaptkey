@@ -469,5 +469,8 @@
     <string name="d641_tip_tier3_nextword_chip">✨ Кехлибар чипови долазе из мини језичког модела - један додир их чини вашим.</string>
     <string name="d641_llm_nextword_suggestions_title">Предлози речи од LLM-а</string>
     <string name="d641_llm_nextword_suggestions_summary">Након речи, мини језички модел предлаже наставке који одговарају падежу (кехлибар). Искључено остају обичне предикције следеће речи. У режиму штедње батерије модел самостално стане.</string>
+    <string name="learned_words_export_button">Извези као сток TSV</string>
+    <string name="learned_words_export_done">Извезено: %1$d уноса.</string>
+    <string name="learned_words_export_failed">Ивоз није успео.</string>
 </resources>
 

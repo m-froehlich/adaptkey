@@ -469,5 +469,8 @@
     <string name="d641_tip_tier3_nextword_chip">✨ Amber-chips komen van het minitaalmodel - één tik maakt ze tot die van jou.</string>
     <string name="d641_llm_nextword_suggestions_title">Woordsuggesties door de LLM</string>
     <string name="d641_llm_nextword_suggestions_summary">Na een woord stelt het minitaalmodel casus-passende vervolgen voor (amber). Uit blijven de gewone volgende-woord-voorspellingen. In batterijbesparingsmodus pauzeert het model vanzelf.</string>
+    <string name="learned_words_export_button">Exporteren als stock-TSV</string>
+    <string name="learned_words_export_done">Geëxporteerd: %1$d items.</string>
+    <string name="learned_words_export_failed">Exporteren mislukt.</string>
 </resources>
 

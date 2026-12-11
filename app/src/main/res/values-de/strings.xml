@@ -531,5 +531,8 @@
     <string name="d641_tip_tier3_nextword_chip">✨ Amber-Chips schlägt das Mini-Sprachmodell vor - ein Tipp macht sie zu deinen eigenen.</string>
     <string name="d641_llm_nextword_suggestions_title">Wortvorschläge durch das LLM</string>
     <string name="d641_llm_nextword_suggestions_summary">Nach einem Wort schlägt das Mini-Sprachmodell kasuspassende Fortsetzungen vor (amber). Aus bleiben die schlichten Nächste-Wort-Vorhersagen. Im Akkusparmodus pausiert das Modell von selbst.</string>
+    <string name="learned_words_export_button">Als Stock-TSV exportieren</string>
+    <string name="learned_words_export_done">Exportiert: %1$d Einträge.</string>
+    <string name="learned_words_export_failed">Export fehlgeschlagen.</string>
 </resources>
 

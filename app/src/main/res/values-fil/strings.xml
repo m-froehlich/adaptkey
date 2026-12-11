@@ -469,5 +469,8 @@
     <string name="d641_tip_tier3_nextword_chip">✨ Galing sa mini language model ang mga amber chip - isang pindot at sa iyo na ang mga ito.</string>
     <string name="d641_llm_nextword_suggestions_title">Mga mungkahi ng salita mula sa LLM</string>
     <string name="d641_llm_nextword_suggestions_summary">Pagkatapos ng isang salita, nagmumungkahi ang mini language model ng mga continuasyon na angkop sa kasus (amber). Kapag naka-off, mananatili ang simpleng next-word na prediksyon. Sa battery-saver mode, humihinto ang modelo mag-isa.</string>
+    <string name="learned_words_export_button">I-export bilang stock TSV</string>
+    <string name="learned_words_export_done">Na-export: %1$d na entry.</string>
+    <string name="learned_words_export_failed">Nabigo ang pag-export.</string>
 </resources>
 

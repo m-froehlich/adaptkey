@@ -48,6 +48,7 @@ object BackupJsonCodec {
     
     private const val FIELD_WORD = "word"
     private const val FIELD_POS = "pos"
+    private const val FIELD_LEMMA = "lemma"
     private const val FIELD_PREVIOUS_WORD = "previousWord"
     private const val FIELD_PREVIOUS_PREVIOUS_WORD = "previousPreviousWord"
     private const val FIELD_COUNT = "count"
@@ -157,6 +158,10 @@ object BackupJsonCodec {
             wordObj.put(FIELD_WORD, entry.word)
             wordObj.put(FIELD_FREQUENCY, entry.frequency)
             wordObj.put(FIELD_POS, JSONArray(entry.partsOfSpeech.map { it.name }))
+            // D-641 M3: the lemma link travels with the row - the families become backup-fähig. The
+            // field is optional (the D-606 optional-key decode precedent), so an older build reading
+            // this file simply never sees it.
+            entry.lemma?.let { wordObj.put(FIELD_LEMMA, it) }
             words.put(wordObj)
         }
         obj.put(FIELD_LEARNED_WORDS, words)
@@ -220,7 +225,14 @@ object BackupJsonCodec {
             val pos = (0 until posArray.length())
                 .mapNotNull { runCatching { PartOfSpeech.valueOf(posArray.getString(it)) }.getOrNull() }
                 .toSet()
-            WordEntry(wordObj.getString(FIELD_WORD), wordObj.getLong(FIELD_FREQUENCY), pos)
+            // D-641 M3: the lemma link travels with the row - optional key (the D-606 precedent), so
+            // a v1/v2/v3 file (no such key) decodes lemma-free exactly as before.
+            WordEntry(
+                wordObj.getString(FIELD_WORD),
+                wordObj.getLong(FIELD_FREQUENCY),
+                pos,
+                wordObj.optString(FIELD_LEMMA, "").ifEmpty { null }
+            )
         }
         val bigrams = obj.getJSONArray(FIELD_LEARNED_BIGRAMS)
         val learnedBigrams = (0 until bigrams.length()).map { i ->

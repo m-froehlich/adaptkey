@@ -66,7 +66,8 @@ object BackupImporter {
     private fun importLanguageSection(context: Context, language: Language, section: LanguageSection) {
         val store = SqliteDictionaryStore(context, DictionaryLoader.databaseName(language))
         section.learnedWords.forEach { entry ->
-            store.restoreLearnedWord(entry.word, entry.frequency, entry.partsOfSpeech)
+            // D-641 M3: the lemma link travels with the row (see restoreLearnedWord's own note).
+            store.restoreLearnedWord(entry.word, entry.frequency, entry.partsOfSpeech, entry.lemma)
         }
         section.learnedBigrams.forEach { bigram ->
             store.restoreLearnedBigram(bigram.previousWord, bigram.word, bigram.count)

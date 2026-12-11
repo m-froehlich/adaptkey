@@ -528,5 +528,8 @@
     <string name="d641_tip_tier3_nextword_chip">✨ Τα κεχριμπαρένια chips προέρχονται από το μίνι γλωσσικό μοντέλο - ένα πάτημα τα κάνει δικά σας.</string>
     <string name="d641_llm_nextword_suggestions_title">Προτάσεις λέξεων από το LLM</string>
     <string name="d641_llm_nextword_suggestions_summary">Μετά από μια λέξη, το μίνι γλωσσικό μοντέλο προτείνει continuations κατάλληλα για την πτώση (κεχριμπαρένια). Ανενεργό, μένουν οι απλές προβλέψεις επόμενης λέξης. Στην εξοικονόμηση μπαταρίας το μοντέλο σταματά από μόνο του.</string>
+    <string name="learned_words_export_button">Εξαγωγή ως stock TSV</string>
+    <string name="learned_words_export_done">Εξήχθησαν: %1$d καταχωρήσεις.</string>
+    <string name="learned_words_export_failed">Η εξαγωγή απέτυχε.</string>
 </resources>
 

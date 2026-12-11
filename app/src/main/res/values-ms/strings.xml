@@ -469,5 +469,8 @@
     <string name="d641_tip_tier3_nextword_chip">✨ Cip ambar datang dari model bahasa mini - satu ketukan menjadikannya milik anda.</string>
     <string name="d641_llm_nextword_suggestions_title">Cadangan kata oleh LLM</string>
     <string name="d641_llm_nextword_suggestions_summary">Selepas satu perkataan, model bahasa mini mencadangkan sambungan yang sesuai kes (ambar). Dimatikan, ramalan perkataan seterusnya yang biasa kekal. Dalam mod penjimatan bateri, model berhenti sendiri.</string>
+    <string name="learned_words_export_button">Eksport sebagai TSV stok</string>
+    <string name="learned_words_export_done">Dieksport: %1$d entri.</string>
+    <string name="learned_words_export_failed">Eksport gagal.</string>
 </resources>
 

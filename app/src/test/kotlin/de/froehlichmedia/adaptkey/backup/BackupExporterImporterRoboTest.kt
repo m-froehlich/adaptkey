@@ -42,6 +42,10 @@ class BackupExporterImporterRoboTest {
         val germanStore = SqliteDictionaryStore(context, DictionaryLoader.databaseName(Language.GERMAN))
         germanStore.learn("Nachbar", "der")
         germanStore.learn("Nachbar", "der")
+        // D-641 M3: a family member with a lemma link, seeded locally so the round-trip proves the
+        // link SURVIVES the export/import (and that the importer's fill never overwrites it).
+        germanStore.learn("Nachbars", "der")
+        germanStore.setLearnedLemma("nachbars", "nachbar")
         germanStore.blacklist("unwort", BlacklistCategory.USER, BlacklistOrigin.GESTURE_G04, 777L)
         SettingsStore.prefs(context).edit().putInt(SettingsStore.KEY_MAX_SUGGESTIONS, 6).apply()
         CredentialStore.learn(context, "user@example.com", LoginFieldKind.EMAIL)
@@ -55,7 +59,9 @@ class BackupExporterImporterRoboTest {
         assertTrue(result.skippedLanguages.isEmpty())
         assertFalse(result.formatTooNew)
         // Additive: the re-import doubled the frequency the export itself had already captured.
-        assertEquals(4L, germanStore.learnedWords().single().frequency)
+        assertEquals(4L, germanStore.learnedWords().first { it.word == "Nachbar" }.frequency)
+        // D-641 M3: the lemma link travelled with the row and survived the round-trip.
+        assertEquals("nachbar", germanStore.learnedWords().first { it.word == "Nachbars" }.lemma)
         // Blacklisting/settings/credentials are idempotent upserts, so a re-import leaves them unchanged
         // rather than duplicating - still correct, not a regression of the additive-merge requirement.
         // D-488: the backup round-trip also preserves the entry's provenance (origin AND timestamp).

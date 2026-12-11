@@ -469,5 +469,8 @@
     <string name="d641_tip_tier3_nextword_chip">✨ Amber čipovi dolaze iz mini jezičkog modela - jedan dodir čini ih vašima.</string>
     <string name="d641_llm_nextword_suggestions_title">Prijedlozi riječi od LLM-a</string>
     <string name="d641_llm_nextword_suggestions_summary">Nakon riječi, mini jezički model predlaže nastavke koji odgovaraju padežu (amber). Isključeno ostaju obične predikcije sljedeće riječi. U režimu štednje baterije model samostalno staje.</string>
+    <string name="learned_words_export_button">Izvezi kao stock TSV</string>
+    <string name="learned_words_export_done">Izvezeno: %1$d unosa.</string>
+    <string name="learned_words_export_failed">Izvoz nije uspio.</string>
 </resources>
 

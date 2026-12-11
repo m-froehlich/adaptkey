@@ -469,5 +469,8 @@
     <string name="d641_tip_tier3_nextword_chip">✨ Los chips ámbar vienen del mini modelo de lenguaje - un toque los vuelve tuyos.</string>
     <string name="d641_llm_nextword_suggestions_title">Sugerencias de palabras del LLM</string>
     <string name="d641_llm_nextword_suggestions_summary">Tras una palabra, el miniproceso de lenguaje propone continuaciones acordes al caso (ámbar). Desactivado quedan las predicciones simples de la siguiente palabra. En modo de ahorro de energía el modelo se pausa solo.</string>
+    <string name="learned_words_export_button">Exportar como TSV base</string>
+    <string name="learned_words_export_done">Exportadas: %1$d entradas.</string>
+    <string name="learned_words_export_failed">Error al exportar.</string>
 </resources>
 

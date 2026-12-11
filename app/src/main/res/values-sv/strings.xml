@@ -469,5 +469,8 @@
     <string name="d641_tip_tier3_nextword_chip">✨ Bärnstenfärgade chips kommer från minispråkmodellen - ett tryck gör dem till dina egna.</string>
     <string name="d641_llm_nextword_suggestions_title">Ordförslag från LLM</string>
     <string name="d641_llm_nextword_suggestions_summary">Efter ett ord föreslår minispråkmodellen kasusanpassade fortsättningar (bärnstenfärgade). Av kvarstår de vanliga nästa-ord-förutsägelserna. I batterisparläge pausar modellen av sig själv.</string>
+    <string name="learned_words_export_button">Exportera som bas-TSV</string>
+    <string name="learned_words_export_done">Exporterade: %1$d poster.</string>
+    <string name="learned_words_export_failed">Exporten misslyckades.</string>
 </resources>
 

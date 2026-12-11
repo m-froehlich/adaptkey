@@ -469,5 +469,8 @@
     <string name="d641_tip_tier3_nextword_chip">✨ Os chips âmbar vêm do minimodelo de linguagem - um toque os torna seus.</string>
     <string name="d641_llm_nextword_suggestions_title">Sugestões de palavras pelo LLM</string>
     <string name="d641_llm_nextword_suggestions_summary">Depois de uma palavra, o minimodelo de linguagem propõe continuações adequadas ao caso (âmbar). Desligado ficam as previsões simples da palavra seguinte. Em modo de poupança de bateria o modelo pausa-se sozinho.</string>
+    <string name="learned_words_export_button">Exportar como TSV base</string>
+    <string name="learned_words_export_done">Exportadas: %1$d entradas.</string>
+    <string name="learned_words_export_failed">Falha ao exportar.</string>
 </resources>
 

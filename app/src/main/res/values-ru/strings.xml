@@ -469,5 +469,8 @@
     <string name="d641_tip_tier3_nextword_chip">✨ Янтарные чипы приходят от мини-языковой модели - одно касание делает их вашими.</string>
     <string name="d641_llm_nextword_suggestions_title">Подсказки слов от LLM</string>
     <string name="d641_llm_nextword_suggestions_summary">После слова мини-языковая модель предлагает подходящие по падежу продолжения (янтарные). Выключено - остаются простые предсказания следующего слова. В режиме энергосбережения модель останавливается сама.</string>
+    <string name="learned_words_export_button">Экспортировать как базовый TSV</string>
+    <string name="learned_words_export_done">Экспортировано: %1$d записей.</string>
+    <string name="learned_words_export_failed">Не удалось экспортировать.</string>
 </resources>
 

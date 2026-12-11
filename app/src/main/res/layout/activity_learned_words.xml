@@ -32,6 +32,17 @@
 
     </LinearLayout>
 
+    <!-- D-641 M3: the stock-dictionary TSV export over this language's learned entries - the
+         user's own request ("so dass ich sie ins Stock-Woerterbuch aufnehmen kann"). Writes the
+         dict.tsv word-line grammar (word/freq/POS/lemma, lemma omitted when absent) via the same
+         SAF save flow the backup screen uses. -->
+    <Button
+        android:id="@+id/learned_words_export_button"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="@string/learned_words_export_button" />
+
     <TextView
         android:id="@+id/learned_words_empty"
         android:layout_width="match_parent"

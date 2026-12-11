@@ -469,5 +469,8 @@
     <string name="d641_tip_tier3_nextword_chip">✨ Chip amber berasal dari model bahasa mini - satu ketukan menjadikannya milik Anda.</string>
     <string name="d641_llm_nextword_suggestions_title">Saran kata dari LLM</string>
     <string name="d641_llm_nextword_suggestions_summary">Setelah sebuah kata, model bahasa mini mengusulkan kelanjutan yang sesuai kasus (amber). Saat mati, prediksi kata berikutnya yang biasa tetap ada. Dalam mode penghematan baterai, model berhenti sendiri.</string>
+    <string name="learned_words_export_button">Ekspor sebagai TSV stok</string>
+    <string name="learned_words_export_done">Diekspor: %1$d entri.</string>
+    <string name="learned_words_export_failed">Ekspor gagal.</string>
 </resources>
 

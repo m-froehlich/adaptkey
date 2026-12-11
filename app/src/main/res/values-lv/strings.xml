@@ -469,5 +469,8 @@
     <string name="d641_tip_tier3_nextword_chip">✨ Dzeganta čipi nāk no mini valodas modeļa - viens piesitiens padara tos par jūsu pašiem.</string>
     <string name="d641_llm_nextword_suggestions_title">Vārdu ieteikumi no LLM</string>
     <string name="d641_llm_nextword_suggestions_summary">Pēc vārda mini valodas modelis piedāvā locījumam atbilstošus turpinājumus (dzeganta). Izslēgts - paliek vienkāršās nākamā vārda prognozes. Akumulatora taupīšanas režīmā modelis apstājas pats.</string>
+    <string name="learned_words_export_button">Eksportēt kā stock TSV</string>
+    <string name="learned_words_export_done">Eksportēts: %1$d ierakstu.</string>
+    <string name="learned_words_export_failed">Eksports neizdevās.</string>
 </resources>
 

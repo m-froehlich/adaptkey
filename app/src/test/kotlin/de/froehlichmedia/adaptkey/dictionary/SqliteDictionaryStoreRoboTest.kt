@@ -1225,4 +1225,28 @@ class SqliteDictionaryStoreRoboTest {
         assertEquals(0, PendingLearnStore.count(context, "hund"))
         store.close()
     }
+    
+    @Test
+    fun learnedWordsCarriesTheLemmaLinkAndRestoreFillsAnEmptyOne() {
+        val store = store("learned-lemma.db")
+        store.learn("Nachbar", "der")
+        store.setLearnedLemma("nachbar", "nachbar-base")
+        
+        // D-641 M3: the backup export's read now selects the lemma column, so the families leave the
+        // device with the row.
+        assertEquals("nachbar-base", store.learnedWords().single().lemma)
+        
+        // A restore into an entry WITHOUT a local link fills it from the imported row...
+        val fresh = store("learned-lemma-import.db")
+        fresh.restoreLearnedWord("Nachbar", 5L, setOf(PartOfSpeech.NOUN), "nachbar-base")
+        assertEquals("nachbar-base", fresh.learnedWords().single().lemma)
+        
+        // ...while an entry WITH a local link keeps it - the manual editor correction is never
+        // overwritten (Tier3FamilyApplier's own caution, one call site later).
+        fresh.restoreLearnedWord("Nachbar", 5L, setOf(PartOfSpeech.NOUN), "foreign-link")
+        assertEquals("nachbar-base", fresh.learnedWords().single().lemma)
+        assertEquals(10L, fresh.learnedWords().single().frequency)
+        store.close()
+        fresh.close()
+    }
 }

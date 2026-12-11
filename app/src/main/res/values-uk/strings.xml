@@ -469,5 +469,8 @@
     <string name="d641_tip_tier3_nextword_chip">✨ Бурштинові чипи надходять від мінімовної моделі - одне торкання робить їх вашими.</string>
     <string name="d641_llm_nextword_suggestions_title">Підказки слів від LLM</string>
     <string name="d641_llm_nextword_suggestions_summary">Після слова мінімовна модель пропонує відмінкові відповідні продовження (бурштинові). Вимкнено - залишаються прості передбачення наступного слова. У режимі економії батареї модель зупиняється сама.</string>
+    <string name="learned_words_export_button">Експортувати як базовий TSV</string>
+    <string name="learned_words_export_done">Експортовано: %1$d записів.</string>
+    <string name="learned_words_export_failed">Не вдалося експортувати.</string>
 </resources>
 

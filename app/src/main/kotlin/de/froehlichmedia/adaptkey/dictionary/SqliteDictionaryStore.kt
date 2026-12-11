@@ -929,9 +929,13 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
     
     override fun learnedWords(): List<WordEntry> {
         val result = ArrayList<WordEntry>()
-        db.rawQuery("SELECT word, freq, pos FROM $TABLE_LEARNED ORDER BY freq DESC, word ASC", null).use { cursor ->
+        // D-641 M3: the lemma link travels with the export - the families were backup-blind before
+        // (the codec's section carried word/frequency/pos only), which is exactly the export gap the
+        // finale's M3 closes. The column has existed since D-412; the optional-key decode (D-606
+        // precedent) keeps older backups' imports lemma-free as before.
+        db.rawQuery("SELECT word, freq, pos, lemma FROM $TABLE_LEARNED ORDER BY freq DESC, word ASC", null).use { cursor ->
             while (cursor.moveToNext()) {
-                result.add(WordEntry(cursor.getString(0), cursor.getLong(1), parsePos(cursor.getString(2))))
+                result.add(WordEntry(cursor.getString(0), cursor.getLong(1), parsePos(cursor.getString(2)), cursor.getString(3)))
             }
         }
         return result
@@ -1098,14 +1102,17 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
      * @param partsOfSpeech the exported tags, merged into whatever this store already has (D-404: possibly
      *        non-empty since [learn]'s own categoryHint can set one - kept for fidelity with the exported row)
      */
-    fun restoreLearnedWord(word: String, frequencyDelta: Long, partsOfSpeech: Set<PartOfSpeech>) {
+    fun restoreLearnedWord(word: String, frequencyDelta: Long, partsOfSpeech: Set<PartOfSpeech>, lemma: String? = null) {
         val existing = learnedEntryOf(word)
         val canonical = existing?.word ?: word
         val frequency = (existing?.frequency ?: 0L) + frequencyDelta
         val mergedPos = (existing?.partsOfSpeech ?: emptySet()) + partsOfSpeech
+        // D-641 M3: the lemma link travels with the row. A locally existing link is never overwritten -
+        // the same caution Tier3FamilyApplier applies to manual editor corrections: the local link may
+        // be the user's own "Grundform" dropdown decision, the imported one only fills the empty.
         putWordInternal(
             TABLE_LEARNED, canonical, frequency, mergedPos,
-            lastTouched = System.currentTimeMillis(), lemma = existing?.lemma
+            lastTouched = System.currentTimeMillis(), lemma = existing?.lemma ?: lemma
         )
     }
     

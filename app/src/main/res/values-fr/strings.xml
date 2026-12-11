@@ -469,5 +469,8 @@
     <string name="d641_tip_tier3_nextword_chip">✨ Les puces ambre viennent du mini modèle de langue - un geste suffit à les rendre vôtres.</string>
     <string name="d641_llm_nextword_suggestions_title">Suggestions de mots par le LLM</string>
     <string name="d641_llm_nextword_suggestions_summary">Après un mot, le mini modèle de langue propose des continuations adaptées au cas (ambre). Désactivé, les simples prédictions du mot suivant restent. En mode économie d’énergie, le modèle se met en pause de lui-même.</string>
+    <string name="learned_words_export_button">Exporter en TSV de base</string>
+    <string name="learned_words_export_done">Exporté : %1$d entrées.</string>
+    <string name="learned_words_export_failed">Échec de l’export.</string>
 </resources>
 

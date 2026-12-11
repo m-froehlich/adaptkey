@@ -6,6 +6,7 @@ package de.froehlichmedia.adaptkey.settings
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
+import android.net.Uri
 import android.os.Bundle
 import android.text.Editable
 import android.text.InputType
@@ -23,6 +24,7 @@ import android.widget.ListView
 import android.widget.Spinner
 import android.widget.TextView
 import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -30,6 +32,7 @@ import androidx.core.view.WindowInsetsCompat
 import de.froehlichmedia.adaptkey.R
 import de.froehlichmedia.adaptkey.dictionary.DictionaryLoader
 import de.froehlichmedia.adaptkey.dictionary.LearnedWordEntry
+import de.froehlichmedia.adaptkey.dictionary.LearnedWordsTsv
 import de.froehlichmedia.adaptkey.dictionary.PartOfSpeech
 import de.froehlichmedia.adaptkey.dictionary.SqliteDictionaryStore
 import de.froehlichmedia.adaptkey.language.ActiveLanguageStore
@@ -93,6 +96,15 @@ class LearnedWordsActivity : SettingsScreenActivity() {
     private var sortMode = SortMode.ALPHA
     
     private enum class SortMode { RECENT, ALPHA }
+    
+    // D-641 M3: the stock-TSV export rides the backup screen's own SAF save flow (CreateDocument),
+    // scoped to the currently selected language's entries at the moment the picker was launched.
+    private val createTsvDocument =
+        registerForActivityResult(ActivityResultContracts.CreateDocument("text/tab-separated-values")) { uri ->
+            if (uri != null) {
+                exportTsv(uri)
+            }
+        }
     
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -171,9 +183,46 @@ class LearnedWordsActivity : SettingsScreenActivity() {
             override fun onNothingSelected(parent: AdapterView<*>?) = Unit
         }
         
+        // D-641 M3: the stock-TSV export over this language's learned entries (the §2a call: every
+        // entry, lemma empty where none) - the launch snapshots the CURRENT list, the write happens
+        // off the main thread exactly like the backup screen's own export.
+        findViewById<Button>(R.id.learned_words_export_button).setOnClickListener {
+            createTsvDocument.launch("adaptkey_learned_${language.code}.tsv")
+        }
+        
         listView.setOnItemClickListener { _, _, position, _ -> showEntryDialog(words[position]) }
         
         refresh()
+    }
+    
+    /**
+     * D-641 M3: writes the stock-dictionary TSV ([LearnedWordsTsv.build] over a snapshot of
+     * [allWords]) to the user-picked location, then reports the count - the BackupActivity export
+     * flow's own off-main-thread shape, the store queries staying on this side of the picker.
+     */
+    private fun exportTsv(uri: Uri) {
+        val snapshot = allWords.toList()
+        Thread {
+            val result = runCatching {
+                val tsv = LearnedWordsTsv.build(snapshot)
+                contentResolver.openOutputStream(uri).use { output ->
+                    requireNotNull(output) { "cannot open $uri" }
+                    output.write(tsv.toByteArray(Charsets.UTF_8))
+                }
+                snapshot.size
+            }
+            runOnUiThread {
+                result.onSuccess { count ->
+                    Toast.makeText(
+                        this,
+                        getString(R.string.learned_words_export_done, count),
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }.onFailure {
+                    Toast.makeText(this, R.string.learned_words_export_failed, Toast.LENGTH_SHORT).show()
+                }
+            }
+        }.start()
     }
     
     /**

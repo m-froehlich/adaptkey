@@ -469,5 +469,8 @@
     <string name="d641_tip_tier3_nextword_chip">✨ Ravfargede chips kommer fra minispråkmodellen - ett trykk gjør dem til dine egne.</string>
     <string name="d641_llm_nextword_suggestions_title">Ordforslag fra LLM</string>
     <string name="d641_llm_nextword_suggestions_summary">Etter et ord foreslår minispråkmodellen kasus-tilpassede fortsettelser (ravfarget). Slått av forblir de vanlige neste-ord-forutseeningene. I batterisparmodus stopper modellen av seg selv.</string>
+    <string name="learned_words_export_button">Eksporter som grunn-TSV</string>
+    <string name="learned_words_export_done">Eksportert: %1$d oppføringer.</string>
+    <string name="learned_words_export_failed">Eksporten mislyktes.</string>
 </resources>
 

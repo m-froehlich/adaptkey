@@ -469,5 +469,8 @@
     <string name="d641_tip_tier3_nextword_chip">✨ Bursztynowe chipy pochodzą z mini modelu językowego - jedno dotknięcie czyni je Twoimi.</string>
     <string name="d641_llm_nextword_suggestions_title">Sugestie słów od LLM</string>
     <string name="d641_llm_nextword_suggestions_summary">Po słowie mini model językowy proponuje kontynuacje pasujące do przypadka (bursztynowe). Wyłączone pozostają zwykłe przewidywania następnego słowa. W trybie oszczędzania baterii model sam się zatrzymuje.</string>
+    <string name="learned_words_export_button">Eksportuj jako stockowy TSV</string>
+    <string name="learned_words_export_done">Wyeksportowano: %1$d wpisów.</string>
+    <string name="learned_words_export_failed">Eksport nie powiódł się.</string>
 </resources>
 

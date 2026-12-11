@@ -469,5 +469,8 @@
     <string name="d641_tip_tier3_nextword_chip">✨ Amber çipler mini dil modelinden geliyor - tek dokunuş onları kendinize ait kılıyor.</string>
     <string name="d641_llm_nextword_suggestions_title">LLM’den kelime önerileri</string>
     <string name="d641_llm_nextword_suggestions_summary">Bir kelimeden sonra mini dil modeli duruma uygun devam önerir (amber). Kapalıyken sıradan sonraki kelime tahminleri kalır. Pil tasarrufu modunda model kendi kendine durur.</string>
+    <string name="learned_words_export_button">Stok TSV olarak dışa aktar</string>
+    <string name="learned_words_export_done">Dışa aktarıldı: %1$d kayıt.</string>
+    <string name="learned_words_export_failed">Dışa aktarma başarısız oldu.</string>
 </resources>
 

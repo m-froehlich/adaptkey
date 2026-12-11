@@ -469,5 +469,8 @@
     <string name="d641_tip_tier3_nextword_chip">✨ A borostyán chipek a mini nyelvi modelltől jönnek - egy koppintás a sajátjává teszi őket.</string>
     <string name="d641_llm_nextword_suggestions_title">Szójavaslatok az LLM-től</string>
     <string name="d641_llm_nextword_suggestions_summary">Egy szó után a mini nyelvi modell esetmegfelelő folytatásokat javasol (borostyán). Kikapcsolva maradnak a sima következő szó előrejelzések. Akkumegtakarítás módban a modell magától szünetel.</string>
+    <string name="learned_words_export_button">Exportálás stock TSV-ként</string>
+    <string name="learned_words_export_done">Exportálva: %1$d bejegyzés.</string>
+    <string name="learned_words_export_failed">Az exportálás nem sikerült.</string>
 </resources>
 

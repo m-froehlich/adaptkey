@@ -469,5 +469,8 @@
     <string name="d641_tip_tier3_nextword_chip">✨ I chip ambra arrivano dal mini modello linguistico - un tocco li rende tuoi.</string>
     <string name="d641_llm_nextword_suggestions_title">Suggerimenti di parole dall’LLM</string>
     <string name="d641_llm_nextword_suggestions_summary">Dopo una parola, il mini modello linguistico propone continuazioni adatte al caso (ambra). Disattivo restano le semplici previsioni della parola successiva. In risparmio energetico il modello si mette in pausa da solo.</string>
+    <string name="learned_words_export_button">Esporta come TSV di base</string>
+    <string name="learned_words_export_done">Esportate: %1$d voci.</string>
+    <string name="learned_words_export_failed">Esportazione non riuscita.</string>
 </resources>
 

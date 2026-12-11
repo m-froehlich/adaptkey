@@ -469,5 +469,8 @@
     <string name="d641_tip_tier3_nextword_chip">✨ Kehroba chiplar mini til modelidan keladi - bir bosish ularni o‘zinikiga aylantiradi.</string>
     <string name="d641_llm_nextword_suggestions_title">LLM dan so‘z takliflari</string>
     <string name="d641_llm_nextword_suggestions_summary">So‘zdan so‘ng mini til modeli kelisiga mos davomlarni taklif qiladi (kehroba). O‘chirilgan holatda oddiy keyingi so‘z bashoratlari qoladi. Batareya tejash rejimida model o‘zi to‘xtaydi.</string>
+    <string name="learned_words_export_button">Stock TSV sifatida eksport qilish</string>
+    <string name="learned_words_export_done">Eksport qilindi: %1$d yozuv.</string>
+    <string name="learned_words_export_failed">Eksport amalga oshmadi.</string>
 </resources>
 

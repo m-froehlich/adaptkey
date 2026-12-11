@@ -469,5 +469,8 @@
     <string name="d641_tip_tier3_nextword_chip">✨ Amber kiibid tulevad minikeelemudelist - üks puudutus muudab need sinu omadeks.</string>
     <string name="d641_llm_nextword_suggestions_title">LLM-i sõnaettepanekud</string>
     <string name="d641_llm_nextword_suggestions_summary">Pärast sõna pakub minikeelemudel käänele vastavaid jätkuvusi (amber). Välja lülitatuna jäävad tavalised järgmise sõna ennustused. Akku säästurežiimis peatub mudel iseseisvalt.</string>
+    <string name="learned_words_export_button">Ekspordi stock TSV-na</string>
+    <string name="learned_words_export_done">Eksporditud: %1$d kirjet.</string>
+    <string name="learned_words_export_failed">Eksport ebaõnnestus.</string>
 </resources>
 

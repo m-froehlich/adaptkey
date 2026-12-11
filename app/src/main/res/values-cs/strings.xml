@@ -469,5 +469,8 @@
     <string name="d641_tip_tier3_nextword_chip">✨ Jantarové čipy pocházejí z mini jazykového modelu - jedno klepnutí z nich dělá vaše vlastní.</string>
     <string name="d641_llm_nextword_suggestions_title">Návrhy slov od LLM</string>
     <string name="d641_llm_nextword_suggestions_summary">Po slově navrhuje mini jazykový model pokračování odpovídající pádu (jantarová). Vypnuto zůstávají obyčejné předpovědi dalšího slova. V režimu úspory baterie se model sám zastaví.</string>
+    <string name="learned_words_export_button">Exportovat jako stock TSV</string>
+    <string name="learned_words_export_done">Exportováno: %1$d položek.</string>
+    <string name="learned_words_export_failed">Export se nezdařil.</string>
 </resources>
 

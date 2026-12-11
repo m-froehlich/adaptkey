@@ -53,7 +53,12 @@ class BackupJsonCodecRoboTest {
             credentials = listOf(CredentialEntry("user@example.com", LoginFieldKind.EMAIL, 3L)),
             languages = mapOf(
                 Language.GERMAN to LanguageSection(
-                    learnedWords = listOf(WordEntry("Nachbar", 5L, setOf(PartOfSpeech.NOUN))),
+                    learnedWords = listOf(
+                    WordEntry("Nachbar", 5L, setOf(PartOfSpeech.NOUN)),
+                    // D-641 M3: a lemma-carrying entry rides the round-trip - WordEntry's data
+                    // equality includes the link, so the full-bundle assertion below pins it.
+                    WordEntry("Hundes", 3L, setOf(PartOfSpeech.NOUN), "Hund")
+                ),
                     learnedBigrams = listOf(DictionaryAssetParser.Bigram("der", "nachbar", 5L)),
                     learnedTrigrams = listOf(TrigramEntry("ist", "der", "nachbar", 2L)),
                     blacklist = listOf(BlacklistEntry("unwort", BlacklistCategory.USER, BlacklistOrigin.GESTURE_G04, 999L)),
@@ -83,13 +88,43 @@ class BackupJsonCodecRoboTest {
     }
     
     @Test
+    fun decodeAcceptsAFileWithoutTheLemmaKeyAndReadsItLemmaFree() {
+        // D-641 M3: the lemma field is optional (the D-606 optional-key decode precedent) - a v1/v2/v3
+        // file (whose learned-word objects carry no lemma) decodes lemma-free exactly as before.
+        val json = """
+            {
+              "formatVersion": 1,
+              "appVersionName": "1.5.1",
+              "exportedAtEpochMillis": 0,
+              "settings": {},
+              "credentials": [],
+              "languages": {
+                "de": {
+                  "learnedWords": [{"word": "Nachbar", "frequency": 5, "pos": ["NOUN"]}],
+                  "learnedBigrams": [],
+                  "learnedTrigrams": [],
+                  "blacklist": [],
+                  "pendingBlacklist": []
+                }
+              }
+            }
+        """.trimIndent()
+        
+        val decoded = BackupJsonCodec.decode(json)
+        
+        assertEquals(
+            listOf(WordEntry("Nachbar", 5L, setOf(PartOfSpeech.NOUN))),
+            decoded?.languages?.getValue(Language.GERMAN)?.learnedWords
+        )
+    }
+    
+    @Test
     fun decodeReturnsNullWhenARequiredFieldIsMissing() {
         assertNull(BackupJsonCodec.decode("""{"formatVersion":1}"""))
     }
     
     @Test
-    fun decodeSkipsALanguageSectionWithAnUnknownLanguageCode() {
-        val json = """
+    fun decodeSkipsALanguageSectionWithAnUnknownLanguageCode() {        val json = """
             {
               "formatVersion": 1,
               "appVersionName": "0.9.2",

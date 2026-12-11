@@ -469,5 +469,8 @@
     <string name="d641_tip_tier3_nextword_chip">✨ Meripihkraiset chipit tulevat minikielimallista - yksi napautus tekee niistä omiasi.</string>
     <string name="d641_llm_nextword_suggestions_title">Sanat ehdotukset LLM:stä</string>
     <string name="d641_llm_nextword_suggestions_summary">Sanan jälkeen minikielimalli ehdottaa sijamuotoon sopivia jatkoja (meripihra). Pois käytöstä jäävät tavalliset seuraavan sanan ennusteet. Akunsäästötilassa malli pysähtyy itse.</string>
+    <string name="learned_words_export_button">Vie stock-TSV:nä</string>
+    <string name="learned_words_export_done">Viety: %1$d riviä.</string>
+    <string name="learned_words_export_failed">Vienti epäonnistui.</string>
 </resources>
 
