@@ -246,8 +246,20 @@ android {
         // LLM requests (the diagnostics prove it), on restores them without a restart, battery-saver
         // mode pauses them, and the switch survives a backup round-trip. Push rides the user's
         // explicit instruction.
-        versionCode = 688
-        versionName = "1.5.4"
+        // D-641: the finale's fourth and last concluding bump (2026-12-11) - the families become
+        // exportable (M3): the backup codec's learned-word rows carry the lemma field (optional key,
+        // the one-sided restore fill never overwriting a manual link) and the Learned Words editor
+        // exports the stock-TSV over the full inventory in the exact dict.tsv grammar.
+        // Code + tests committed green in the preceding commits a57fe0b0 (code) / cf718820 (docs).
+        // One bump per completed milestone as its own commit, after the green full suite per variant
+        // (2,472 tests each, 0 failures, +8 over M2's 2,464), before the device-glance build, per
+        // rules/version-bump.md. Patch step within the 1.5.x scheme. No other change - the APK
+        // follows this commit. The device round accepts on 1.5.5/689: an editor TSV export reads as
+        // dict.tsv columns with the lemma column exactly on linked rows, a backup import restores
+        // the families with their links, and an existing manual link survives an import carrying a
+        // different one. Push rides the user's explicit instruction.
+        versionCode = 689
+        versionName = "1.5.5"
         // The ONNX Runtime native libs (tier-3 mini-LLM) ship per ABI; keep only the ones real phones
         // use (arm64 + 32-bit arm), dropping the emulator-only x86/x86_64 libs (~43 MB). Device testing
         // of tier 3 therefore needs an arm device, not an x86_64 emulator.
