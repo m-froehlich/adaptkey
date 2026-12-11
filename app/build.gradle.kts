@@ -335,8 +335,28 @@ android {
         // (now honestly earned), refines showing amber chips, "Der Anstrich eines grünen " showing
         // amber casus continuations, and the sentence-boundary cut (D-651) holding. No other change -
         // the APK follows this commit. Push rides the user's explicit instruction.
-        versionCode = 694
-        versionName = "1.5.10"
+        // D-641: the device-round finding-5 bump (2026-12-11) - the generation health guard: a
+        // persisted in-flight marker every generation sets before its Run() and every survived
+        // generation clears, a crash streak that parks generation for the session after two process
+        // deaths during it (a native ONNX crash is uncatchable - without the guard every provider
+        // build re-fired the backfill and re-crashed the keyboard in a loop), crashGuard skips in all
+        // four LLM paths so the keyboard stays usable with the LLM parked, recovery through a survived
+        // generation or the model re-import's fresh-trial clear; plus the first-generation canary,
+        // per-path failure logging with class and message (the refine predict previously ran uncaught
+        // on the executor thread), and the build-in-flight guard against the reconcile churn. Code +
+        // tests committed green in the preceding commits 5457a98a (code) / ef077841 (docs). One bump
+        // for the device glance as its own commit, after the green full suite (debug variant, 2,493
+        // tests, 0 failures, +6) and a green :app:assembleRelease, per rules/version-bump.md. Patch
+        // step within the 1.5.x scheme (1.5.10 -> 1.5.11); versionCode simply keeps counting up
+        // (694 -> 695). The 694 round (the regex flag farewell) is not accepted on the device as a
+        // whole yet and rides the 695 build unchanged (the fc9c31cc slot-collision precedent), so the
+        // device cycle installs 695 FRESH and expects up to two crashes while the streak fills, then
+        // a stable keyboard with generation crash streak=2 suspended=true in the log - the LLM parked,
+        // the cause standing in the log when it is a Java failure, everything pointing at the native
+        // Run() (the q4f16/INT4 kernels of the bundled ORT version) when it is not. No other change -
+        // the APK follows this commit. Push rides the user's explicit instruction.
+        versionCode = 695
+        versionName = "1.5.11"
         // The ONNX Runtime native libs (tier-3 mini-LLM) ship per ABI; keep only the ones real phones
         // use (arm64 + 32-bit arm), dropping the emulator-only x86/x86_64 libs (~43 MB). Device testing
         // of tier 3 therefore needs an arm device, not an x86_64 emulator.
