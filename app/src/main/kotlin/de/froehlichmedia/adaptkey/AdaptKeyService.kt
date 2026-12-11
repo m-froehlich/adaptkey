@@ -10950,6 +10950,22 @@ class AdaptKeyService : InputMethodService() {
      */
     private fun toggleWordStartImmediate(view: AdaptKeyboardView) {
         val ic = currentInputConnection
+        // D-650: a password field's composing token is the masked password value itself (the
+        // typing-triggered D-62 reclaim inside the CHAR branch can own it even where the automatic
+        // caret-move reclaim is suppressed - reclaimSuppressedForFieldKind gates only the caret-move
+        // path, not the keyboard's own token). A double-shift here would silently rewrite what the
+        // user is typing - invisible under the mask, and a wrong password as the direct result - and
+        // the D-646 migration below would write password-derived text into the learned store (a
+        // bundled word's flipped surface as an override, an existing learned entry recased). The
+        // whole action therefore no-ops in a password field; the D-150 principle this round extends:
+        // nothing typed in a password field is ever learned, altered behind the mask included.
+        // Deliberately narrower than the file's login bypass: a username/email field's flip stays a
+        // plain, verbatim text edit the user deliberately performs (its migration note lives at the
+        // call site below).
+        if (isPasswordField) {
+            view.shifted = false
+            return
+        }
         // D-414-followup: an explicit double-tap is exactly the kind of deliberate user action that should
         // reclaim even where the reactive caret-move path is suppressed (Gemini) - mirrors the same reasoning
         // already applied to a plain Backspace and the manual Reclaim button itself, so the toggle works
@@ -10975,6 +10991,11 @@ class AdaptKeyService : InputMethodService() {
                 // override; a no-op when the store has no evidence for the word at all). Runs after the
                 // text rewrite, per the plan's call-site decision. The D-647 tip arms on this same
                 // completed action, after the migration call, never over the action moment itself.
+                // D-650: password fields never reach this point at all (the guard at this function's top
+                // returns before any flip). USERNAME/EMAIL/urlMode/noSuggestions fields deliberately keep
+                // today's behaviour - the flip there is a plain, verbatim text edit of the user's own
+                // identifier, and the D-646 feature's device-confirmed semantics are untouched outside
+                // this round's password-field scope.
                 migrateLearnedCasing(preFlip, composing.toString())
                 maybeArmCaseChangeTip()
             }
