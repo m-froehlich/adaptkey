@@ -14,12 +14,20 @@ import java.nio.ShortBuffer
 /**
  * Greedy autoregressive decoder for the tier-3 SmolLM2 ONNX graph (§9), on ONNX Runtime.
  *
- * The exported graph is a decoder-with-past: inputs `input_ids`, `attention_mask` and
+ * The exported graph is a decoder-with-past: inputs `input_ids`, `attention_mask`, `position_ids` and
  * `past_key_values.{0..L-1}.key/value`; outputs `logits` and `present.{0..L-1}.key/value` (Llama, 32
- * layers, GQA 5 KV-heads, head-dim 64, **fp16** KV-cache and logits; no `position_ids` input). Each step
- * feeds the previous step's `present.*` tensors straight back as `past_key_values.*`, so the fp16 KV
- * cache is only ever shuttled, never read/converted on the JVM — only the last-position logits are read
- * (fp16→float) to pick the greedy argmax.
+ * layers, GQA 5 KV-heads, head-dim 64, **fp16** KV-cache and logits). Each step feeds the previous
+ * step's `present.*` tensors straight back as `past_key_values.*`, so the fp16 KV cache is only ever
+ * shuttled, never read/converted on the JVM — only the last-position logits are read (fp16→float) to
+ * pick the greedy argmax.
+ *
+ * **D-641 finding 6 (device):** this q4f16 export REQUIRES an explicit `position_ids` input — its
+ * RotaryEmbedding node reads it directly (the device log: "Missing Input: position_ids"), unlike the
+ * export this class was first written against (whose KDoc claimed no such input). `position_ids` is
+ * therefore built per step as the absolute positions of the current tokens (`pastLength + i`,
+ * aligned with `input_ids`' own sequence length) and fed alongside them. `attention_mask` and
+ * `position_ids` are only attached when the graph actually declares them, so other export variants
+ * keep working unchanged.
  *
  * **Device-only / runtime-unverified:** this environment has no emulator and no ONNX runtime, so this is
  * only compile-checked here. Tensor lifecycle, the empty-past shape and the fp16 logits read must be
@@ -29,6 +37,7 @@ class OnnxCausalLmSession(modelPath: String) : AutoCloseable {
     
     private val env: OrtEnvironment = OrtEnvironment.getEnvironment()
     private val session: OrtSession = env.createSession(modelPath, OrtSession.SessionOptions())
+    private val inputNames: Set<String> = session.inputNames
     
     /**
      * Greedily generates continuation tokens for [promptIds].
@@ -51,8 +60,14 @@ class OnnxCausalLmSession(modelPath: String) : AutoCloseable {
                 val inputs = HashMap<String, OnnxTensor>()
                 val idsTensor = OnnxTensor.createTensor(env, LongBuffer.wrap(currentIds), longArrayOf(1, seqLen.toLong()))
                 val maskTensor = OnnxTensor.createTensor(env, LongBuffer.wrap(LongArray(totalLength) { 1L }), longArrayOf(1, totalLength.toLong()))
+                val positionTensor = OnnxTensor.createTensor(env, LongBuffer.wrap(positionIds(pastLength, seqLen)), longArrayOf(1, seqLen.toLong()))
                 inputs["input_ids"] = idsTensor
-                inputs["attention_mask"] = maskTensor
+                if ("attention_mask" in inputNames) {
+                    inputs["attention_mask"] = maskTensor
+                }
+                if ("position_ids" in inputNames) {
+                    inputs["position_ids"] = positionTensor
+                }
                 val freshEmptyPast = ArrayList<OnnxTensor>()
                 if (pastKv == null) {
                     for (layer in 0 until LAYERS) {
@@ -72,6 +87,7 @@ class OnnxCausalLmSession(modelPath: String) : AutoCloseable {
                 
                 idsTensor.close()
                 maskTensor.close()
+                positionTensor.close()
                 freshEmptyPast.forEach { it.close() }
                 pastResult?.close()
                 
@@ -130,5 +146,14 @@ class OnnxCausalLmSession(modelPath: String) : AutoCloseable {
         private const val LAYERS = 32
         private const val KV_HEADS = 5
         private const val HEAD_DIM = 64
+        
+        /**
+         * The `position_ids` values of the current step (finding 6): the ABSOLUTE positions of the
+         * current tokens inside the whole sequence - the first step is the full prompt (0..n-1), a
+         * decode step with the KV cache advanced is the single new token at `pastLength`. Pure for the
+         * pin; the device's RotaryEmbedding node reads exactly these.
+         */
+        internal fun positionIds(pastLength: Int, seqLen: Int): LongArray =
+            LongArray(seqLen) { (pastLength + it).toLong() }
     }
 }
