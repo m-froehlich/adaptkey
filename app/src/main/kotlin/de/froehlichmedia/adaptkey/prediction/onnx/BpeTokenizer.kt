@@ -227,10 +227,25 @@ class BpeTokenizer(
     
     companion object {
         
-        // The GPT-2 pre-tokenisation regex; UNICODE_CHARACTER_CLASS makes \s / \p{N} Unicode-aware.
+        // D-641 device round finding 4: the reference pattern's \s / \S shorthand depends on the
+        // UNICODE_CHARACTER_CLASS flag, and the user's API 37 device refuses it outright -
+        // IllegalArgumentException "UNICODE_CHARACTER_CLASS flag not supported" inside BpeTokenizer's
+        // own static initialiser killed the class on first use, every later attempt only saw the
+        // NoClassDefFoundError shadow, and the whole LLM stayed silently dead behind the healthy-looking
+        // model screen. The flag only widens \s / \S beyond ASCII, so the reference semantics are
+        // written out explicitly instead of relying on it: Unicode White_Space (TAB-LF-VT-FF-CR,
+        // SPACE, NEL, NBSP, the line/paragraph separators and the Z-category spaces) plus Python's own
+        // 001C-001F separators - exactly what the reference tokenizer's regex engine matches, on every
+        // platform, with no flag at all.
+        private const val WHITESPACE = "\\u0009-\\u000D\\u0020\\u001C-\\u001F\\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000"
+        
+        // The GPT-2 pre-tokenisation regex; \p{L} / \p{N} are plain Unicode properties that need no
+        // flag anywhere. The brackets around every $WHITESPACE interpolation are load-bearing: without
+        // them the ranges would concatenate into a literal sequence instead of a character class, and
+        // + would quantify only the last escape (finding 4's own first draft failed exactly that way -
+        // every lone whitespace silently dropped, the parity golden caught it).
         private val GPT2_PATTERN: Pattern = Pattern.compile(
-            "'s|'t|'re|'ve|'m|'ll|'d| ?\\p{L}+| ?\\p{N}+| ?[^\\s\\p{L}\\p{N}]+|\\s+(?!\\S)|\\s+",
-            Pattern.UNICODE_CHARACTER_CLASS
+            "'s|'t|'re|'ve|'m|'ll|'d| ?\\p{L}+| ?\\p{N}+| ?[^$WHITESPACE\\p{L}\\p{N}]+|[$WHITESPACE]+(?![^$WHITESPACE])|[$WHITESPACE]+"
         )
     }
 }

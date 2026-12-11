@@ -71,4 +71,27 @@ class BpeTokenizerTest {
         assertEquals(9, tokenizer.specialTokenId("<|x|>"))
         assertEquals(null, tokenizer.specialTokenId("<|y|>"))
     }
+    
+    // D-641 finding 4 pin: the pre-tokenisation's whitespace semantics are written out explicitly
+    // (Unicode White_Space plus Python's 001C-001F) instead of relying on UNICODE_CHARACTER_CLASS,
+    // which the user's API 37 device refuses with IllegalArgumentException. Under ASCII-only \s (the
+    // silent degradation a missing flag would cause) the NBSP below would glue onto the punctuation
+    // run ("x\u00A0," as ONE piece whose merge reaches across the boundary); under the reference
+    // semantics the NBSP is its own whitespace piece and the comma follows separately. The vocab gives
+    // the NBSP's two byte-level symbols a merge into their own token AND the merged form + comma a
+    // merged token, so only the reference segmentation yields four ids - the degraded one collapses
+    // the middle into the cross-boundary merged token (three ids).
+    
+    @Test
+    fun `unicode whitespace splits before a punctuation run like the reference pre-tokeniser`() {
+        val nbspBytes = ByteLevel.encode("\u00A0")
+        val first = nbspBytes.substring(0, 1)
+        val second = nbspBytes.substring(1)
+        val nbspComma = ByteLevel.encode("\u00A0,")
+        val tokenizer = BpeTokenizer(
+            tokenToId = mapOf("x" to 0, nbspBytes to 1, "," to 2, "b" to 3, nbspComma to 4),
+            merges = listOf(first to second, nbspBytes to ",")
+        )
+        assertArrayEquals(intArrayOf(0, 1, 2, 3), tokenizer.encode("x\u00A0,b"))
+    }
 }
