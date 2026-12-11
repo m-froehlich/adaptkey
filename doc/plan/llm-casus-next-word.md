@@ -221,6 +221,27 @@ Die §2-Fragen sind entschieden; M0–M3 bauen gegen genau diese Antworten:
   installation baut auch die optimierten Artefakte des Geräts neu) → Provider-Zeile muss `built=true`
   lesen; Refine-Wort → Amber-Chips; „Der Anstrich eines grünen " → amber Kasus-Fortsetzungen. Kehrt
   der Fehler trotz Keep-Regel zurück, entscheidet die neue Frames+Cause-Zeile.
+- **Geräterunde, Befund 3 (2026-12-11) + Screen-Ehrlichkeit:** der Nutzer liest den Befund-2-Bericht
+  und stellt die richtige Produkt-Frage: „Dann sollte der Status in den Settings nicht ‚Bereit' sein,
+  sondern dieser Zustand sauber dort gemeldet werden." Genau die FILE-vs-Runtime-Lücke, die Befund 1
+  diagnostizierbar machte und Befund 2 beißend bewies, wird damit aus der UI geschlossen: der neue
+  reine `Tier3RuntimeState`-Store (eigene Prefs-Datei nach dem OffsetStore-Präzedenz — bewusst NICHT
+  in SettingsStore: Runtime-Telemetrie, keine Nutzereinstellung, keine Hierarchy-Pins, kein Backup)
+  hält den letzten Provider-Bau-Versuch in drei Zuständen — UNKNOWN (nie versucht: die Screens fallen
+  auf die ehrliche Datei-Formulierung zurück), BUILT (der einzige Zustand, über dem „Bereit" stehen
+  darf) und FAILED (kurzer Fehler mit) —, der Service schreibt jeden Versuch in
+  `loadTier3ProviderAsync` (NUR bei installiertem Modell: ohne Modell liefert createIfAvailable null
+  OHNE Exception, „built" wäre dort exakt die Lüge dieser Runde) und räumt bei Modell-Entfernung im
+  Reconcile auf. Der Pref-Button sagt dreistufig wahr (die reine `setupLabelFor`-Entscheidung):
+  „Jetzt einrichten" / „Bereit" NUR über BUILT / „Start fehlgeschlagen" / „Installiert" (unverifizierte
+  Datei); der Modell-Screen zeigt im FAILED-Fall die Statuszeile plus den kurzen Fehler. Drei neue
+  Strings in 32 Locales (d641_f3_strings.py, CRLF-Präzedenz). Tests: `Tier3RuntimeStateRoboTest` +5
+  (drei Zustände, Erfolg löscht Fehler, clear, 160-Zeichen-Cap), `Tier3ModelPreferenceTest` +4 (die
+  reine Label-Entscheidung — „Bereit" nur über BUILT gepinnt), `Tier3ModelStatusRoboTest` +4 (die
+  Statuszeile je Zustand, FAILED mit Fehler-Text). Bump 1.5.8 -> 1.5.9 (692 -> 693) als eigener
+  Commit — der 692er-Slot (Befund 2) ist am Gerät noch nicht abgenommen und fährt mit; das Gerät
+  nimmt beide Runden auf einem 693-Frischinstall ab (built=true, Amber-Chips, „Der Anstrich eines
+  grünen ", und der Button sagt „Bereit" nur, wenn der Provider wirklich steht).
 - Gerät (M0): installiertes Modell + aktives C-06 → Wort tippen, das Refines auslöst → LLM-Chips stehen
   amber, dict-/learned-Chips unverändert, Skin-Wechsel hält die Rolle, dunkles Theme liest sich sauber.
 - Gerät (M1-M3): "Ich habe den" → amber Chip mit akkusativisch-maskuliner Fortsetzung; Annahme lernt das

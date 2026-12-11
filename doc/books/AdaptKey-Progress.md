@@ -1182,6 +1182,22 @@ gelöst.** Device-Runde: größtenteils bestätigt (Chips, Kontraktionen, stille
   Provider-Zeile muss `built=true` lesen; Refine-Wort → Amber-Chips; „Der Anstrich eines grünen " →
   amber Kasus-Fortsetzungen. Kehrt der NCDFE trotz Keep-Regel zurück, entscheidet die neue
   Frames+Cause-Zeile. Push fährt der Nutzer.
+  Geräterunde Befund 3 (2026-12-11): der Nutzer liest den Befund-2-Bericht und stellt die richtige
+  Produkt-Frage — „Dann sollte der Status in den Settings nicht ‚Bereit' sein, sondern dieser Zustand
+  sauber dort gemeldet werden." Die FILE-vs-Runtime-Lücke wird damit aus der UI geschlossen: der neue
+  reine `Tier3RuntimeState`-Store (eigene Prefs-Datei, OffsetStore-Präzedenz; bewusst nicht in
+  SettingsStore — Runtime-Telemetrie, keine Hierarchy-Pins, kein Backup) hält den letzten
+  Provider-Bau-Versuch dreistufig (UNKNOWN/BUILT/FAILED), der Service schreibt jeden Versuch (nur bei
+  installiertem Modell — ohne Modell liefert createIfAvailable null ohne Exception, „built" wäre eine
+  Lüge) und räumt bei Modell-Entfernung auf. Der Pref-Button: „Jetzt einrichten" / „Bereit" NUR über
+  BUILT / „Start fehlgeschlagen" / „Installiert" (unverifizierte Datei, die reine
+  `setupLabelFor`-Entscheidung); der Modell-Screen zeigt im FAILED-Fall die Statuszeile + den kurzen
+  Fehler. Drei neue Strings in 32 Locales (CRLF-Präzedenz). Tests: `Tier3RuntimeStateRoboTest` +5,
+  `Tier3ModelPreferenceTest` +4, `Tier3ModelStatusRoboTest` +4. Bump 1.5.8 -> 1.5.9 (692 -> 693) als
+  eigener Commit — der 692er-Slot (Befund 2) ist am Gerät noch nicht abgenommen und fährt mit; das
+  Gerät nimmt beide Runden auf einem 693-Frischinstall ab (built=true, Amber-Chips, „Der Anstrich
+  eines grünen ", und der Button sagt „Bereit" nur, wenn der Provider wirklich steht). Push fährt
+  der Nutzer.
 
 
 - **D-650 [Passwortfelder-Hygiene: ein gemeinsamer `isPasswordField`-Feldbegriff in `onStartInput` (neben urlMode/emailMode, aus dem rohen InputType über `LoginFieldDetector.isPasswordField` - alle drei Passwort-Variantenfamilien inkl. VISIBLE_PASSWORD und Number-PIN), die ganze Auto-Space-Linie D-262/D-416/D-320 dort unterdrückt (kein Arming - das war schon geguardet - und kein verzögertes Einfügen mehr: die drei Materialisierungsstellen hinter dem neuen `DeferredSpacePolicy`-Gate), ausstehende Arming-Zustände sterben explizit beim Feldwechsel, und das M2-Audit über die ganze Mechanismus-Liste - Doppelt-Shift + D-646-Migration im Passwortfeld no-op, der Rest bestätigt-geguardet; D-150-Log-Ausschluss unberührt] - RESOLVED, device-confirmed (2026-12-11, Gerätezyklus auf 1.5.1/685: "Perfekt. Geht alles. Bitte abschließen." - alle Geräteläufe bestätigt): Reihenfolge-Chip 15 der erweiterten Runde, Plan `password-field-hygiene.md` nach done/ verschoben (ABGESCHLOSSEN-Header).**

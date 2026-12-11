@@ -30775,3 +30775,42 @@ diagnosis - a fresh install also rebuilds the device's optimized artifacts): ins
 provider-build line must read `built=true`; a word that triggers refines shows amber chips; "Der
 Anstrich eines grünen " shows amber casus continuations. If the NCDFE returns despite the keep rule,
 the new frames+cause line decides. Push rides the user's explicit instruction.
+
+---
+
+## §650 - the model screens learn the runtime truth: "Bereit" is claimed only over a provider that built (device round, finding 3)
+
+The user read finding 2's report and asked the right product question: "Dann sollte der Status in den
+Settings nicht 'Bereit' sein, sondern dieser Zustand sauber dort gemeldet werden." Exactly - finding 1
+had made the FILE-vs-runtime gap diagnosable in the LOG, finding 2 had proven it bites ("Bereit" over
+a provider whose build had failed with a NoClassDefFoundError), and this round closes the gap in the
+UI itself.
+
+The new pure `prediction/onnx/Tier3RuntimeState` store holds the last provider build attempt in its
+own tiny prefs file (the OffsetStore precedent: the settings screens have no laid-out keyboard, so
+they read what the long-lived service wrote) - deliberately NOT in SettingsStore: this is runtime
+telemetry, not a user setting, so it stays out of the hierarchy pins, the search index and the backup
+export. Three states, the three things the screens are allowed to say: UNKNOWN (never attempted since
+the last model change - the screens fall back to the honest file-based wording instead of claiming a
+runtime state nobody verified), BUILT (the only state over which "Bereit" may stand) and FAILED
+(carrying the short "SimpleName: message" error - the frames stay in the log line). The service
+records every attempt in loadTier3ProviderAsync's post, ONLY when a model is actually installed:
+without one, createIfAvailable returns null WITHOUT a failure, and "built" would be exactly the lie
+this round removes. The reconcile's removal branch clears the record, so no stale failure outlives
+its model.
+
+The two screens. The settings row's setup button becomes three-way truthful via the pure
+`setupLabelFor` (extracted for the pin): "Jetzt einrichten" without a model, "Bereit" only over BUILT,
+"Start fehlgeschlagen" over FAILED, "Installiert" over an unverified file. The model screen's status
+line renders the FAILED state with the short error under it and keeps the plain installed wording for
+unknown and built (the row's button carries the readiness claim). Three new strings in all 32 locales
+via the CRLF-preserving scratchpad script (the D-559/D-641-M1 precedent).
+
+Tests: Tier3RuntimeStateRoboTest +5 (the three states, a success clearing a failure, clear, the
+160-character cap), Tier3ModelPreferenceTest +4 (the pure label decision - "Bereit" only over BUILT,
+pinned), Tier3ModelStatusRoboTest +4 (the status line per state, FAILED with the error text). Full
+suite green (debug variant, 0 failures). Bump 1.5.8 -> 1.5.9 (692 -> 693) rides its own commit - the
+692 slot's finding-2 device round has not been accepted yet and rides along, so the device cycle
+installs 693 FRESH and checks both rounds at once: the provider-build line reads built=true, refines
+show amber chips, "Der Anstrich eines grünen " shows amber casus continuations, and the settings row
+says "Bereit" only when the provider truly stands. Push rides the user's explicit instruction.
