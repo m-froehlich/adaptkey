@@ -233,8 +233,21 @@ android {
         // habe den" (or any context without learned continuations) shows an amber chip with a
         // casus-appropriate continuation within the latency budget, accepting it learns the bigram,
         // the tip stands exactly once. Push rides the user's explicit instruction.
-        versionCode = 687
-        versionName = "1.5.3"
+        // D-641: the finale's third concluding bump (2026-12-11) - the battery setting + the
+        // battery-saver pause + the diagnostics (M2): the d641_llm_nextword_suggestions switch
+        // (default ON per the section-2a call) beside the C-06 threshold in the D-618 end-to-end
+        // shape with 32-locale strings and search keywords, the fresh-per-dispatch
+        // PowerManager.isPowerSaveMode pause, and the request/answer/latency diagnostics lines.
+        // Code + tests committed green in the preceding commits 2ddc2891 (code) / f5173ddc (docs).
+        // One bump per completed milestone as its own commit, after the green full suite per variant
+        // (2,464 tests each, 0 failures, +1 over M1's 2,463), before the device-glance build, per
+        // rules/version-bump.md. Patch step within the 1.5.x scheme. No other change - the APK
+        // follows this commit. The device round accepts on 1.5.4/688: the setting off produces zero
+        // LLM requests (the diagnostics prove it), on restores them without a restart, battery-saver
+        // mode pauses them, and the switch survives a backup round-trip. Push rides the user's
+        // explicit instruction.
+        versionCode = 688
+        versionName = "1.5.4"
         // The ONNX Runtime native libs (tier-3 mini-LLM) ship per ABI; keep only the ones real phones
         // use (arm64 + 32-bit arm), dropping the emulator-only x86/x86_64 libs (~43 MB). Device testing
         // of tier 3 therefore needs an arm device, not an x86_64 emulator.
