@@ -4378,6 +4378,18 @@ class AdaptKeyService : InputMethodService() {
         // multi-line compose box) already sets that flag for exactly this purpose, so it is unaffected.
         if (multiLine && !hasRealAction) {
             finalizeAndCommit(ic, "\n")
+            // D-651: the same n-gram cut as a committed sentence terminator - a deliberate line break
+            // also begins a new sentence (§6 rule 2), so the next line's first word must not learn a
+            // bigram/trigram against the previous line's last word. [sentenceStartBefore] answers the
+            // question for the committed newline exactly the way the capitalisation arming inside the
+            // commit above already did: a comma-terminated line (the C-10 salutation, default on) keeps
+            // the chain. [finalizeAndCommit]'s own render pass ran with the old context; this refresh
+            // re-renders the empty-composing bar with it cleared.
+            if (sentenceStartBefore(ic)) {
+                previousWord = null
+                previousPreviousWord = null
+                showSuggestions()
+            }
             return
         }
         // Single-line field, or a multi-line one with a real action it did not opt out of: commit the
@@ -6344,6 +6356,25 @@ class AdaptKeyService : InputMethodService() {
             }
             val atTokenEnd = composingCursor == composing.length
             finalizeAndCommit(ic, raw.toString())
+            // D-651: a genuine sentence terminator also ends the n-gram chain. Until now, only a field
+            // change, an external caret move and the G-02 whole-word delete cleared
+            // previousWord/previousPreviousWord (S-07's own reset list) - a `.`, `!` or `?` committed the
+            // next sentence's first word with the previous sentence's last word still in context, so
+            // ordinary typing silently taught cross-sentence bigrams/trigrams ("Ende. Naechstes" learned
+            // "ende -> naechstes") whose second element is whatever word happened to open the next
+            // sentence - pure noise in the learned tables, surfaced verbatim by S-07's next-word chips at
+            // every sentence boundary. The cut asks the same live question the capitalisation arming below
+            // asks ([sentenceStartBefore]): bare `.`/`!`/`?` only - a comma is never a terminator, so it
+            // never passes and A-02's "punctuation is not a context reset" comma behaviour is untouched -
+            // with abbreviations/enumerators ("usw.", "1.") and the C-10 comma-line exception excluded by
+            // the very same derivation. The word the mark itself delimits learned its ordinary mid-sentence
+            // context inside [finalizeAndCommit] above; only the chain it hands forward dies here. Reset
+            // BEFORE [armShiftForNextWord], so the bar's own refresh already renders with the cleared
+            // context (no stale prediction chips at the pending boundary).
+            if (raw != ',' && sentenceStartBefore(ic)) {
+                previousWord = null
+                previousPreviousWord = null
+            }
             if (atTokenEnd && raw in SENTENCE_PUNCTUATION) {
                 armShiftForNextWord(ic)
             }
