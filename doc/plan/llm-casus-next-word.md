@@ -286,6 +286,20 @@ Die §2-Fragen sind entschieden; M0–M3 bauen gegen genau diese Antworten:
   parkt der Guard: Tastatur stabil, Log sagt `suspended=true`; war der Absturz ein Java-Fehler, steht
   jetzt seine Ursache in der Log — sonst zeigt alles auf natives Run() (q4f16/INT4-Kernel der
   gebündelten ORT-Version gegen das Modell), dann ORT-Version/Modell-Variante prüfen.
+- **Geräterunde, Befund 6 (2026-12-11, 1.5.11/695) + position_ids:** der Canary hielt, was er versprach
+  — der erste überlebte Lauf loggte die Ursache namentlich: `OrtException: ... RotaryEmbedding ...
+  Missing Input: position_ids`, identisch in Refine und Next-Word. Das q4f16-Export verlangt EXPLIZIT
+  ein position_ids-Input (die KDoc der Session-Klasse hatte „kein position_ids" angenommen — ein
+  anderes Export-Format war deren Grundlage). Fix: position_ids wird je Schritt als absolute
+  Positionen der aktuellen Tokens gebaut (pastLength + i, aligned mit input_ids' Sequenzlänge) und
+  gefüttert; attention_mask und position_ids werden nur angehängt, wenn der Graph sie deklariert
+  (andere Export-Varianten bleiben unverändert). Test: `OnnxCausalLmSessionTest` +2 (die
+  Positions-Semantik — erster Schritt = voller Prompt ab 0, Decode-Schritt = absolute Position des
+  neuen Tokens). Bump 1.5.11 -> 1.5.12 (695 -> 696) als eigener Commit. Gerät: 696 frisch
+  installieren, Setting „Wortvorschläge des LLM" AN — dann sind die Beispielsätze der Wahrheit:
+  „Der Anstrich eines grünen " (amber Genitiv-Chips neben den eigenen Bigrammen), „Ich habe den "
+  (amber Akkusativ-Chips), „Wir treffen uns am " (amber „Freitag"/„Bahnhof"-Klasse); Refine: „Anstri"
+  / „Regenb" tippen → amber Vervollständigungen. Amber nur für LLM-only-Wörter — Agreement bleibt weiß.
 - Gerät (M0): installiertes Modell + aktives C-06 → Wort tippen, das Refines auslöst → LLM-Chips stehen
   amber, dict-/learned-Chips unverändert, Skin-Wechsel hält die Rolle, dunkles Theme liest sich sauber.
 - Gerät (M1-M3): "Ich habe den" → amber Chip mit akkusativisch-maskuliner Fortsetzung; Annahme lernt das

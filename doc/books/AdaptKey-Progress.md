@@ -1211,6 +1211,17 @@ gelöst.** Device-Runde: größtenteils bestätigt (Chips, Kontraktionen, stille
   sichtbar unterscheidet). Bump 1.5.9 -> 1.5.10 (693 -> 694) als eigener Commit; die 693er-Runden
   fahren mit. Gerät: 694 frisch installieren — built=true, Button „Bereit", Amber-Chips; die
   ONNX-Session ist danach die erste wirklich unbestätigte Station auf dem Weg. Push fährt der Nutzer.
+  Geräterunde Befund 6 (2026-12-11, 1.5.11/695): der Canary hielt, was er versprach — der erste
+  überlebte Lauf loggte die Ursache namentlich (`OrtException: ... RotaryEmbedding ... Missing Input:
+  position_ids`, identisch in Refine und Next-Word). Das q4f16-Export verlangt EXPLIZIT ein
+  position_ids-Input (die Session-KDoc hatte „kein position_ids" angenommen — ein anderes
+  Export-Format war deren Grundlage). Fix: position_ids je Schritt als absolute Positionen der
+  aktuellen Tokens (pastLength + i, aligned mit input_ids' Sequenzlänge); attention_mask und
+  position_ids nur angehängt, wenn der Graph sie deklariert. Tests: OnnxCausalLmSessionTest +2
+  (Positions-Semantik). Bump 1.5.11 -> 1.5.12 (695 -> 696) als eigener Commit. Gerät: 696 frisch
+  installieren, Next-Word-Setting AN — Beispielsätze: „Der Anstrich eines grünen " / „Ich habe den "
+  / „Wir treffen uns am " (amber LLM-only-Chips neben den weißen Bigrammen); Refine „Anstri"/„Regenb"
+  → amber Vervollständigungen. Push fährt der Nutzer.
   Geräterunde Befund 5 (2026-12-11, 1.5.10/694): „Bereit" mit Substanz (built=true) — und die Tastatur
   stürzt bei jedem zweiten Zeichen ab (Prozesstod ohne Java-Spur; Restart-Schleife mit vier
   Provider-Bauten pro Sekunde). Die erste Generierung auf dem Gerät ist tödlich; das App-Log kann

@@ -30890,3 +30890,32 @@ streak fills, then a stable keyboard with `generation crash streak=2 suspended=t
 the crash was a Java failure, its cause now stands in the log; if not, everything points at the
 native Run() (the q4f16/INT4 kernels of the bundled ORT version against this model) - the next
 station being the ORT version / model variant check. Push rides the user's explicit instruction.
+
+---
+
+## §653 - the missing position_ids: the model graph names its own hunger, the session feeds it (device round, finding 6)
+
+Finding 5's canary kept its promise on the first survived run: the log now names the cause verbatim -
+`OrtException: ORT_RUNTIME_EXCEPTION ... RotaryEmbedding node. Name:'/model/layers.0/attn/k_rotary/RotaryEmbedding'
+... Missing Input: position_ids` - identical in refine and next-word, and caught cleanly (no process
+death: finding 5's wraps and the guard worked exactly as built; the user's report "es stürzt nicht
+mehr ab" is the guard's acceptance test passing).
+
+The cause: the q4f16 export on the device REQUIRES an explicit `position_ids` input - its
+RotaryEmbedding node reads it directly - while the session class had been written against an export
+whose KDoc claimed "no `position_ids` input". Every generation therefore failed before any tensor
+math could run, which is why the LLM, now provably alive, still showed no influence anywhere.
+
+The fix: `position_ids` is built per step as the ABSOLUTE positions of the current tokens
+(`pastLength + i`, aligned with `input_ids`' own sequence length - first step covers the full prompt
+from 0, a decode step names the single new token's absolute place) and fed alongside it;
+`attention_mask` and `position_ids` are only attached when the graph actually declares them, so other
+export variants keep working unchanged. The pure builder is pinned in OnnxCausalLmSessionTest +2.
+
+Full suite green (debug variant, 0 failures). Bump 1.5.11 -> 1.5.12 (695 -> 696) rides its own commit
+- the 695 round (the generation health guard + full execution logging) rides along. The device cycle
+installs 696 FRESH with the next-word setting ON and judges by the truth sentences: "Der Anstrich
+eines grünen " (amber genitive chips beside the white own bigrams), "Ich habe den " (amber accusative
+chips), "Wir treffen uns am " (amber "Freitag"/"Bahnhof"-class), and refine amber on "Anstri" /
+"Regenb". Amber only for LLM-only words - agreement stays white. Push rides the user's explicit
+instruction.
