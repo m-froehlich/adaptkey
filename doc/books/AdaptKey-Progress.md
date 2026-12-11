@@ -1236,6 +1236,19 @@ gelöst.** Device-Runde: größtenteils bestätigt (Chips, Kontraktionen, stille
   1.5.13 -> 1.5.14 (697 -> 698) als eigener Commit. Gerät: 698 frisch installieren — beim Tippen nur
   Vervollständigung-Chips (amber wenn LLM-only), keine Modell-Folgewörter mehr mitten im Wort;
   Wortende unverändert amber Next-Word-Chips. Push fährt der Nutzer.
+  Geräterunde Befund 9 (2026-12-11, 1.5.14/698): zwei Befunde auf einen Streich — die Next-Word-Chips
+  sind inhaltlich schwach („Dies ist die Nachricht des" → „bekannt") und poppen erst nach ~2 Sekunden
+  in die Leiste. Ursachen: das INSTRUCT-Modell wurde als Roh-Text-Fortsetzer gefüttert (kein
+  ChatML-Frame), und die Decode-Schleife drückte das volle 16-Token-Budget durch, egal wann die
+  Antwort-Form erfüllt war — dazu der 64-Token-Familien-Backfill als CPU-Konkurrenz. Fixes: der
+  Next-Word-Prompt steht im nativen ChatML-Frame (System-Disziplin + User-Auftrag + Assistant-Opener;
+  Specials encodiert der Tokenizer verbatim, der Decode stoppt seit jeher auf <|im_end|>); die
+  Decode-Schleife nimmt eine Form-Prüfung je Token an (answerShapeReached: ≥ bekannte + eigene,
+  kommagetrennt) und endet, sobald die Antwort-Form vollständig ist; das Next-Word-Budget sinkt
+  16 -> 12. Tests: Tier3NextWordPromptTest (ChatML-Pin ersetzt den Antwort:-Pin, answerShape-Pins +3),
+  Tier3DecodingTest +1 (Budget 12). Bump 1.5.14 -> 1.5.15 (698 -> 699) als eigener Commit. Gerät:
+  699 frisch installieren — die ms=-Zeile misst die Latenz, die raw=-Zeile liest die Qualität; die
+  Mehrwert-Frage entscheidet sich auf dem Gerät. Push fährt der Nutzer.
   Geräterunde Befund 7 (2026-12-11, 1.5.12/696): zwei Schritte weiter mit Namen — die position_ids-
   Reparatur greift (das Modell rechnet), und die nächste Schicht legt sich offen: `OrtException:
   ORT_INVALID_ARGUMENT ... embed_tokens/Gather ... idx=89320 must be within [-49152, 49151]`.

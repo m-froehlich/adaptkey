@@ -332,6 +332,26 @@ Die §2-Fragen sind entschieden; M0–M3 bauen gegen genau diese Antworten:
   steht. Bump 1.5.13 -> 1.5.14 (697 -> 698) als eigener Commit. Gerät: 698 frisch installieren —
   beim Tippen jetzt NUR Vervollständigung-Chips (amber wenn LLM-only), keine Modell-Folgewörter mehr
   mitten im Wort; Wortende unverändert amber Next-Word-Chips.
+- **Geräterunde, Befund 9 (2026-12-11, 1.5.14/698) + ChatML-Disziplin + Early-Stop:** zwei Befunde
+  auf einen Streich: die Next-Word-Chips sind inhalte schwach („Dies ist die Nachricht des" →
+  „bekannt" statt kasus-passender Wörter) und sie poppen erst nach ~2 Sekunden in die Leiste. Zwei
+  Ursachen, zwei Hebel. (1) **ChatML-Disziplin:** das Modell ist SmolLM2-INSTRUCT, wurde aber als
+  Roh-Text-Fortsetzer gefüttert — der Prompt steht jetzt in seinem nativen ChatML-Frame (System-Linie
+  mit der Antwort-Disziplin: ausschließlich kommagetrennte deutsche Wörter, ohne Sätze; User-Turn mit
+  Satz/Fortsetzungen/Auftrag; Assistant-Opener als Antwort-Seeding). Die Specials (<|im_start|>/
+  <|im_end|>) encodiert der Tokenizer ohnehin verbatim, und die Decode-Schleife stoppt seit jeher auf
+  <|im_end|> — ein disziplinierter Lauf endet damit natürlich früh. (2) **Early-Stop + Budget:** die
+  Decode-Schleife nimmt eine Form-Prüfung je Token entgegen (`answerShapeReached`: die dekodierte
+  Antwort enthält ≥ bekannte Fortsetzungen + eigene Wörter, kommagetrennt) — der Lauf endet, SOBALD
+  die Antwort-Form vollständig ist, statt das Budget zu verdrücken; das Next-Word-Budget sinkt 16 ->
+  12 (Worst-Case-Kappe). Reprocess-Konkurrenz als Latenz-Beitrag noted (der 64-Token-Backfill läuft
+  nach jedem Provider-Bau parallel; nach seinem ersten vollen Durchlauf verstummt er). Tests:
+  Tier3NextWordPromptTest — ChatML-Pin (Frame + Disziplin + Assistant-Opener) ersetzt den
+  „Antwort:"-Pin, Satz/Fenster-Pins stehen; answerShapeReached-Pins +3 (erreicht bei bekannt+eigenen,
+  kürzer nicht erreicht, blanke Segmente zählen nicht); Tier3DecodingTest +1 (Budget 12 gepinnt).
+  Bump 1.5.14 -> 1.5.15 (698 -> 699) als eigener Commit. Gerät: 699 frisch installieren — Latenz
+  messen (die ms=-Zeile im Log ist der Richter) und Antwortqualität lesen (raw=-Zeile); die
+  Mehrwert-Frage entscheidet sich auf dem Gerät, nicht im Code.
 - Gerät (M0): installiertes Modell + aktives C-06 → Wort tippen, das Refines auslöst → LLM-Chips stehen
   amber, dict-/learned-Chips unverändert, Skin-Wechsel hält die Rolle, dunkles Theme liest sich sauber.
 - Gerät (M1-M3): "Ich habe den" → amber Chip mit akkusativisch-maskuliner Fortsetzung; Annahme lernt das

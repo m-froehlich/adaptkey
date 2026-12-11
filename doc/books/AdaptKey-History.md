@@ -30975,3 +30975,38 @@ Full suite green (debug variant, 0 failures). Bump 1.5.13 -> 1.5.14 (697 -> 698)
 - the 697 round (the dtype-aware argmax) rides along. The device cycle installs 698 FRESH: typing now
 shows ONLY completion chips (amber when LLM-only) - no model next-words mid-word anymore - while the
 word end keeps its amber next-word chips unchanged. Push rides the user's explicit instruction.
+
+---
+
+## §656 - the model gets its native frame and the decode stops at the answer shape (device round, finding 9)
+
+The user tested the finally-working build and reported two findings at once: the next-word chips are
+weak ("Dies ist die Nachricht des " -> "bekannt", nothing case-appropriate) and they pop in roughly
+TWO SECONDS after the word end - first the normal chips, then a single unpassable word long after.
+Two causes, two levers.
+
+(1) The model is SmolLM2-INSTRUCT, but the next-word prompt had been feeding it as a raw text
+continuator - an instruction appended to bare text, no native frame. The prompt now stands in the
+model's own ChatML frame: a system line carrying the answer discipline (exclusively comma-separated
+German words, no sentences, no explanations), the user turn with the sentence/known-continuations/task,
+and the assistant opener as the answer seeding. The tokenizer encodes the special tokens verbatim
+(the specials came with tokenizer.json all along), and the decode loop has stopped on `<|im_end|>`
+from the start - so a disciplined run now ends naturally early instead of rambling to its budget.
+
+(2) The decode loop drained the whole NEXT_WORD budget (16 tokens) no matter when the answer shape
+was satisfied - the answer was parsed and applied only after the drain, which on a phone CPU is the
+reported ~2 seconds. The loop now takes a shape check per token: `answerShapeReached(decodedText,
+knownCount)` counts the comma-separated words and ends the run the moment the known continuations
+plus the model's own words are complete. The NEXT_WORD budget drops 16 -> 12 as the worst-case cap.
+Also noted: the family reprocess (64 tokens per learned word) runs concurrently after every provider
+build and competes for the CPU - after its first full pass it goes silent, so part of the latency
+observed this round was that contention.
+
+Tests: Tier3NextWordPromptTest - the ChatML pin replaces the "Antwort:"-pin (frame + discipline +
+assistant opener; the sentence/window pins stand) and answerShapeReached gains three pins (reached at
+known + own, shorter not reached, blank comma segments do not count); Tier3DecodingTest +1 pins the
+12 budget. Full suite green (debug variant, 0 failures). Bump 1.5.14 -> 1.5.15 (698 -> 699) rides its
+own commit - the 698 round (completion-only refinement) rides along. The device cycle installs 699
+FRESH: the `ms=` line measures the latency, the `raw=` line reads the quality - and the value
+question ("weit entfernt von einem Mehrwert") is decided on the device, not in code. Push rides the
+user's explicit instruction.
