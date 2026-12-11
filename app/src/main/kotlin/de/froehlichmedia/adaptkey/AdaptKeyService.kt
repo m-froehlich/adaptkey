@@ -1207,7 +1207,19 @@ class AdaptKeyService : InputMethodService() {
         Thread {
             val result = runCatching { OnnxTier3Provider.createIfAvailable(this) }
             val built = result.getOrNull()
-            val buildError = result.exceptionOrNull()?.let { "${it.javaClass.simpleName}: ${it.message}" }
+            // D-641 device round finding 2: the message-only line could not distinguish "class missing from
+            // the APK" from "class present but unloadable on the device" - the frames and the cause chain are
+            // exactly that difference, so they travel with the line (bounded: 6 frames, every cause named).
+            val buildError = result.exceptionOrNull()?.let { e ->
+                val frames = e.stackTrace.take(6).joinToString(" <- ") { "${it.className}.${it.methodName}" }
+                var cause = e.cause
+                var causes = ""
+                while (cause != null) {
+                    causes += " cause=${cause.javaClass.simpleName}: ${cause.message}"
+                    cause = cause.cause
+                }
+                "${e.javaClass.simpleName}: ${e.message} frames=[$frames]$causes"
+            }
             val modelInstalled = Tier3ModelStorage.isModelInstalled(this)
             handler.post {
                 // D-641 device round: this build used to fail silently - the settings screen reads the
