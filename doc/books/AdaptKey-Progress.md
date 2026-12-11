@@ -958,6 +958,81 @@ gelöst.** Device-Runde: größtenteils bestätigt (Chips, Kontraktionen, stille
   (ABGESCHLOSSEN-Header, ein-Datei-git-mv), History §642 + Abschluss-Absatz. Thema geschlossen.
 
 
+- **D-650 [Passwortfelder-Hygiene: ein gemeinsamer `isPasswordField`-Feldbegriff in `onStartInput` (neben urlMode/emailMode, aus dem rohen InputType über `LoginFieldDetector.isPasswordField` - alle drei Passwort-Variantenfamilien inkl. VISIBLE_PASSWORD und Number-PIN), die ganze Auto-Space-Linie D-262/D-416/D-320 dort unterdrückt (kein Arming - das war schon geguardet - und kein verzögertes Einfügen mehr: die drei Materialisierungsstellen hinter dem neuen `DeferredSpacePolicy`-Gate), ausstehende Arming-Zustände sterben explizit beim Feldwechsel, und das M2-Audit über die ganze Mechanismus-Liste - Doppelt-Shift + D-646-Migration im Passwortfeld no-op, der Rest bestätigt-geguardet; D-150-Log-Ausschluss unberührt] - IMPLEMENTIERT, Geräte-Abnahme ausstehend (2026-12-11, Reihenfolge-Chip 15 der erweiterten Runde; Plan `password-field-hygiene.md` bleibt bis zur Geräte-Bestätigung in doc/plan/).**
+  Nutzer-Anfrage (2026-12-11): "Derzeit gibt es offenbar kein spezielles Handling für Abschlusszeichen wie den
+  Punkt oder das Komma in Passwortfeldern. Wenn man in einem Passwortfeld einen Punkt oder ein Komma eingibt,
+  wird dahinter ein Leerzeichen erzeugt, zumindest bei Eingabe des Folgezeichens. Das ist natürlich sehr
+  schlecht. Wenn die App merkt, dass das aktuell bearbeitete Feld ein Passwortfeld ist, muss dieses Verhalten
+  unterdrückt werden. Evtl. trifft das auch noch auf andere Dinge zu."
+  Befund (re-lokalisiert gegen 1.5.0/684): die Arming-Stelle der Auto-Space-Linie
+  (`handlePunctuationDelimiter`) bypassed Login-/URL-/No-Suggestions-Felder schon immer - aber das verzögerte
+  Modell liest das Dokument erst beim nächsten Zeichen frisch, und alle drei Materialisierungsstellen
+  (CHAR-Zweig in `handleKey`, `appendLongPressLetter`, `commitEmoji`) hatten keinerlei Feldbewusstsein: ein
+  nackter `.`/`,` vorm Cursor armierte ein `commitText(" ")` ohne jeden Guard - das Komma bedingungslos (es
+  armiert nie einen Großbuchstaben, der Lowercase-Override greift also nie), der Punkt mit bewaffnetem Shift
+  oder an Nicht-Satzanfang-Position - exakt das gemeldete "zumindest bei Eingabe des Folgezeichens", und
+  gleichermaßen aus Zeichen, die das Feld schon vor dem Fokus enthielt. Die Credentials-Erkennung existierte
+  (D-142: 0x80/0x90/0xe0, die 0xe0 kraft Wertgleichheit auch für NUMBER_PASSWORD), aber kein gemeinsamer
+  Feldbegriff trug sie über die Credential-Pipeline hinaus. Das M2-Audit fand genau ein echtes
+  Store-seitiges Loch: der D-646-Doppelt-Shift - im Passwortfeld KANN das Composing den maskierten
+  Passwortwert tragen (der tipppfad-eigene D-62-Reclaim besitzt das Token, das die Tastatur selbst
+  gestartet hat; `reclaimSuppressedForFieldKind` gated nur den Caret-Move-Pfad), ein Doppelt-Shift hätte das
+  Passwort stumm hinter der Maske umgeschrieben und dann Passwort-Text in den gelernten Store migriert.
+  Alles andere bestätigt-geguardet durch Lesen (stille Autokorrektur/Preview: Verbatim-Short-Circuit +
+  leere Leiste; Chips aus Feld-Inhalten: `showCredentialSuggestions` → leere Liste bei PASSWORD, nur der
+  D-36-Clipboard-Chip beim Eintritt - Clipboard-Inhalt, nicht Feld-Inhalt; Reclaim: D-492-Zweitgate +
+  `reclaimPossible`; Lernpfade: alle hinter dem Commit-Pfad, den der Short-Circuit überspringt; §6:
+  Verbatim + D-288-Guard; Glide: `glideFieldAllowed` false + `resetGlideStroke`; D-142-Capture: PASSWORD
+  ausgeschlossen; D-150: `diag`-Choke-Point unberührt; D-639: store-seitig ohne Feldbezug) - die ganze
+  Tabelle als Plan-Addendum §4.
+  Nutzer-Calls (gebündelt, 2026-12-11, beide Empfehlungen bestätigt): (i) VISIBLE_PASSWORD bleibt
+  Credential-Feld (über die bestehende Klassifizierung mit abgedeckt); (ii) Leiste wie heute - keine
+  Wort-Vorschläge/-Chips aus Feld-Inhalten, Credential-Fluss nach D-142 unverändert, Clipboard-Chip bleibt.
+  Umsetzung M1 (1557c2a9): `LoginFieldDetector.isPasswordField(rawInputType)` - der Helper maskiert selbst
+  mit dem dokumentierten 0xff0-Literal und ist dem Bau nach konsistent mit `classify`; Service-Property
+  `isPasswordField` in `onStartInput` neben urlMode/emailMode. Die Materialisierungs-Entscheidung wortgetreu
+  extrahiert ins neue reine `DeferredSpacePolicy` (LoginFieldDetector-Präzedenz; der Service-Wrapper liefert
+  nur die beiden Live-Lese - `isUpperArmed`, `sentenceStartBefore` - weiterhin frisch nach der
+  D-416-Lese-Philosophie), mit dem Passwort-Gate IN der Entscheidung, sodass sich alle drei Stellen eine
+  Antwort teilen und die Normalfeld-Tabelle vor D-650 beweisbar unverändert bleibt (Komma materialisiert
+  weiter immer, D-416-followup-Override, D-404-followup-Abkürzung); `SENTENCE_TERMINATORS` wanderte mit (die
+  Policy ist sein einziger Konsument). Feldwechsel räumen explizit und geordnet in `onStartInput`:
+  `suppressNextReclaimSpaceReset` stirbt mit dem Feld (D-123s Flag gehört genau dem einen Reclaim-Echo des
+  ALTEN Felds; bisher nur zufällig harmlos), der Space-Dot wird hier direkt geräumt statt beim ersten
+  `armShiftForNextWord` des neuen Felds, und der D-416-Pending-Zustand selbst ist dokumentabgeleitet und kann
+  den Dokumentwechsel nicht überleben - kein Arming-Zustand jeglicher Art kreuzt eine Feldgrenze
+  (D-29/D-123-Interplay-Check des Plans).
+  Umsetzung M2 (0ed99041): der Doppelt-Shift no-op im Passwortfeld (die ganze Aktion, vor Reclaim und vor
+  jeder Migration) - das D-650-Prinzip erweitert D-150s "nie geloggt" und D-142s "nie gespeichert" um "nie
+  gelernt, auch nicht stumm hinter der Maske umgeschrieben". Bewusst schmaler als die Login-Bypass-Bedingung:
+  USERNAME/EMAIL/urlMode/noSuggestions behalten das gerätebestätigte D-646-Verhalten (der Flip dort ist eine
+  schlichte Verbatim-Text-Edit des eigenen Identifiers; die Grenze steht als Kommentar an der
+  Migrations-Aufrufstelle). Honest-Grenze (auch im Addendum): außerhalb des Passwort-Scope materialisiert ein
+  vor Feldfokus vorhandenes Dokument-Komma in einem URL-/Benutzername-Feld weiter seinen Space beim nächsten
+  Buchstaben - das M1-Gate ist absichtlich schmal; der Space-Dot leuchtet dort ohnehin nie; eigener
+  Mini-Topic, falls eine Geräterunde es je sieht.
+  Tests: `DeferredSpacePolicyTest` +11 (das Passwort-Gate materialisiert nie - Komma, Punkt mit Shift,
+  Punkt mid-word, Zeichen-unter-Quote, kein Zeichen; die Normalfeld-Zeilen unverändert gepinnt: kein Zeichen,
+  Komma-Parität, Terminator mit Shift, D-416-followup-Override, D-404-followup-Abkürzung, Terminatoren-Set
+  wortgleich) und `LoginFieldDetectorTest` +6 (`isPasswordField` über den rohen InputType für alle drei
+  Familien inkl. Number-PIN 0xe2 und dem VISIBLE_PASSWORD-Call, gewöhnliche Felder false inkl.
+  Caps/Autocorrect-Flags über der Maske, classify-Konsistenz über jede Variation×Klasse-Kombination). Kein
+  Service-Harness für die Toggle-/Trigger-Stellen (D-619/D-632/D-642/D-647-Präzedenz) - die
+  Feldwechsel-Sequenz und die Leisten-/Lern-Guards sind service-seitige Zustände, abgedeckt durch die
+  Ist-Zustands-Zeilen der Audit-Tabelle und die Geräteliste. Vollsuite je Variante grün (2.427 je Variante,
+  0 Fehler, +17 gegenüber dem Rundenstand 2.410). Docs in diesem Commit; Abschluss-Bump 1.5.0 -> 1.5.1
+  (684 -> 685) als eigener Commit nach der grünen Suite, vor dem Device-Glance-Build
+  (rules/version-bump.md; die RELEASE-Variante für den Glance - das Zertifikat muss zur installierten App
+  passen). Geräteläufe (Plan §3 + M2): Passwortfeld - Punkt tippen, dann Folgebuchstabe → kein Space; Komma
+  tippen, dann Folgebuchstabe → kein Space; direkt durchtippen ("a.b" und "a,b") → der Wert bleibt exakt;
+  normales Feld daneben unverändert (Auto-Space arbeitet wie gehabt); Gelernt-Editor enthält nichts aus dem
+  Passwortfeld; Leiste spiegelt keine Passwort-Zeichen (beim Tippen leer, Clipboard-Chip beim Eintritt wie
+  gehabt); Feldwechsel normales Feld → Passwortfeld lässt ausstehende Spaces sterben (der Space-Dot stirbt
+  mit); Doppelt-Shift im Passwortfeld → nichts passiert (kein stummer Case-Wechsel, kein Lernen); doppelt
+  gelerntes Wort daneben doppelt_shift-tauglich wie bisher. Plan-Header IMPLEMENTIERT mit Geräte-Abnahme
+  ausstehend; nach der Nutzer-Bestätigung git mv nach done/ (ABGESCHLOSSEN-Header). Push führt der Nutzer
+  selbst.
+
 - **D-649 [Tippzonen-Lernen konvergent statt fransend: Seed-Anker (Virtuellmasse 25 im Update-Nenner - verdünnt Neuevidenz dauerhaft, löscht nie, der Erstsatz-Blitz ist tot), Rückfeder (Taps nahe dem Seed-Strikepoint ziehen Mitte und Varianz-Überschuss distanz-proportional Richtung Seed, Gate 0.25 des Halbmaßes, Gains 0.08/0.05 - echter Bias außerhalb des Gates unberührt), horizontaler Deckel überall (0.3 wie D-397 vertikal, aus der live-Geometrie abgeleitet, die sechs 0.25-Paare bleiben), T-06 zeigt Seed-Ring + Spannungslinie; ANALYSE-ERST-Chip: Phase 1 als Plan-Addendum ohne Code, Umsetzung erst nach Nutzer-Freigabe (Variante C - Go)] - RESOLVED, device-confirmed (2026-12-11, Gerätezyklus auf 1.5.0/684: "Das Feature können wir erstmal abhaken. Das muss sich ohnehin langfristig bewähren. Es treten soweit keine Probleme auf." - Abnahme mit bewusstem Langzeit-Vorbehalt; Chip 10/D-641 bleibt bewusst für den Schlussakt geparkt).**
   Nutzer-Anfrage (2026-12-10): "Das Lernverhalten der Tippzonen müssen wir generell überdenken. Derzeit führt das
   Lernen dazu, dass die Tippzonen immer weiter ausfransen und manch Buchstaben unbedienbar werden. Entweder

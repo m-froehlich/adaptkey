@@ -30315,3 +30315,95 @@ the five named tuning constants are the designated single spots for a retune sho
 picture disagree. Plan `touch-zone-learning-rethink.md` moves to done/ as the one-file git mv with
 the ABGESCHLOSSEN header (folder and header in sync per the plan README's rule 9, nothing else
 changes). Theme closed.
+
+## §645 - password fields get hygiene: the deferred auto-space never fires there, the double-shift never touches them, and the audit confirms the rest already guarded (implementation round, device acceptance pending)
+
+Origin request (2026-12-11): "Derzeit gibt es offenbar kein spezielles Handling für Abschlusszeichen
+wie den Punkt oder das Komma in Passwortfeldern. Wenn man in einem Passwortfeld einen Punkt oder ein
+Komma eingibt, wird dahinter ein Leerzeichen erzeugt, zumindest bei Eingabe des Folgezeichens. Das
+ist natürlich sehr schlecht. Wenn die App merkt, dass das aktuell bearbeitete Feld ein Passwortfeld
+ist, muss dieses Verhalten unterdrückt werden. Evtl. trifft das auch noch auf andere Dinge zu."
+Plan `password-field-hygiene.md` (topics row D-650 booked in the intro commit a129b803, next free
+D-651).
+
+Re-localization against 1.5.0/684: the D-262/D-416/D-320 auto-space line's arming site
+(handlePunctuationDelimiter) has always bypassed login/URL/no-suggestions fields via its early
+return - but the deferred model materialises the space later by reading the document fresh, and all
+three materialisation sites (handleKey's CHAR branch, appendLongPressLetter, commitEmoji) had no
+field awareness at all: a bare period/comma right before the cursor armed a commitText(" ") with no
+guard - the comma unconditionally (it never arms a capital, so the lower-case override cannot apply),
+the period with Shift armed or at a non-sentence-start position - exactly the reported "at the
+latest when the following character lands", and equally from marks the field already contained
+before focus (pre-filled content, an external writer's edit). The credentials detection existed
+(D-142's LoginFieldDetector: 0x80 text / 0x90 visible / 0xe0 web, the last bare value deliberately
+shared with TYPE_NUMBER_VARIATION_PASSWORD, so number-class PIN fields were already classified
+PASSWORD), but no common field notion carried it beyond the credential pipeline. The D-646
+double-shift (toggleWordStartImmediate) was the audit's one real store-side hole: in a password
+field the composing token CAN hold the masked password value (the typing-triggered D-62 reclaim
+inside the CHAR branch owns the token the keyboard itself started - reclaimSuppressedForFieldKind
+gates only the automatic caret-move path, deliberately not the typing path), so a double-shift would
+have silently rewritten the password behind the mask and then migrated password-derived text into
+the learned store (a bundled word's flipped surface as an override, an existing learned entry
+recased, an override deleted). Everything else on the audit list was confirmed already-guarded by
+reading: silent autocorrect/correction preview (the login short-circuit commits verbatim, the bar
+stays empty), chips fed from field contents (showCredentialSuggestions returns an empty bar for
+PASSWORD; only the D-36 clipboard paste chip can appear on field entry - clipboard content, masked
+when sensitive, not field content), reclaim (D-492's second gate at the mutation site +
+reclaimPossible, the typing-path exception documented), every learning path (learnWord/learnContext/
+reinforceFromTier3/PendingLearnStore all sit behind the ordinary commit path the short-circuit
+skips; no chips, no glide, no autocorrect-undo re-learn), §6 capitalisation (verbatim commit +
+D-288's guarded auto-arm; manual Shift/Caps Lock stays the user's explicit choice), glide commits
+(glideFieldAllowed false + resetGlideStroke at field entry), the D-142 capture (PASSWORD excluded
+unconditionally), the D-150 log exclusion (the diag choke point, untouched), the D-639 purge
+(store-side, never sees field text). The full table lives in the plan's section 4 addendum.
+
+User calls (bundled before the build, 2026-12-11, both recommendations confirmed): (i)
+VISIBLE_PASSWORD stays a credential field - covered by the existing classification, no special case
+invented; (ii) the bar keeps today's behaviour - no word suggestions or chips from field contents,
+the D-142 credential flow unchanged, the clipboard paste chip stays.
+
+M1 (1557c2a9): the one common password-field notion - LoginFieldDetector.isPasswordField over the
+raw InputType (the helper masks with the documented 0xff0 literal itself so a call site cannot
+forget the mask; consistent with classify(masked) == PASSWORD by construction - both funnel through
+classify), held as the service's isPasswordField property beside urlMode/emailMode, computed in
+onStartInput. The materialisation decision extracted verbatim into the new pure DeferredSpacePolicy
+(the LoginFieldDetector JVM-testable precedent; the service wrapper only supplies the two live reads
+- isUpperArmed, sentenceStartBefore - both still re-derived fresh under the D-416 "read fresh, never
+trust a stored flag" philosophy), with the password gate inside the decision so all three sites
+share the one answer and the normal field's pre-D-650 table is provably unchanged (comma always
+materialises, the D-416-followup lower-case override, the D-404-followup abbreviation case); the
+service's own SENTENCE_TERMINATORS constant moved with it - the policy is its only consumer.
+Field transitions clean up explicitly and in order in onStartInput: suppressNextReclaimSpaceReset
+dies with the field (D-123's flag is armed for exactly the one reclaim echo following a suggestion
+tap in the OLD field; previously only accidentally harmless because pendingSuggestionSpace was
+already cleared first), the space-key's deferred-space dot is cleared here directly instead of
+waiting for the new field's first armShiftForNextWord, and the D-416 pending state itself is
+document-derived and cannot cross a document switch - no arming state of any kind crosses a field
+boundary (the plan's D-29/D-123 interplay check).
+
+M2 (0ed99041): the double-shift no-ops in password fields (the whole action, before the reclaim and
+before any migration call) - the D-650 principle extends D-150's "never logged" and D-142's "never
+captured" to "never learned, altered behind the mask included". Deliberately narrower than the
+file's login bypass condition: USERNAME/EMAIL/urlMode/noSuggestions fields keep the
+device-confirmed D-646 behaviour (the flip there is a plain verbatim text edit of the user's own
+identifier; the boundary is documented at the migration call site). The audit's honest boundary,
+also in the addendum: outside the password scope a pre-existing document comma in a URL/username
+field still materialises its space on the next letter - the M1 gate is deliberately narrow
+(isPasswordField, not the full login bypass condition; the space dot never lights there anyway), a
+potential own mini-topic should a device round ever surface it.
+
+Tests: DeferredSpacePolicyTest +11 (the password gate never materialises - comma, period with shift
+armed, period mid-word, quote-under mark, no mark; the normal-field rows pinned unchanged: null
+mark, comma parity, terminator with shift armed, the D-416-followup override, the D-404-followup
+abbreviation case, the terminator set verbatim) and LoginFieldDetectorTest +6 (isPasswordField over
+the raw input type for all three families incl. the number-PIN 0xe2 case and the visible-password
+call, ordinary fields false incl. caps/auto-correct flags above the mask, classify-consistency
+across every known variation x class combination). No service harness for the toggle/trigger sites
+(the D-619/D-632/D-642/D-647 precedent) - the field-switch sequence and the bar/learn guards are
+service-side state, covered by the audit table's ist-state rows and the device checklist. Full
+suite green per variant (2,427 each, 0 failures, +17 over the pre-round 2,410). Docs ride this
+commit; the concluding bump 1.5.0 -> 1.5.1 (684 -> 685) rides its own commit after the green suite,
+before the device-glance build (rules/version-bump.md; the RELEASE variant for the glance - the
+certificate must match the installed app). The plan's header flips to IMPLEMENTIERT with the device
+acceptance pending; the plan stays in doc/plan/ until the user confirms - then the git mv to done/
+with the ABGESCHLOSSEN header. Push rides the user's explicit instruction.

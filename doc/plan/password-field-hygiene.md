@@ -1,7 +1,8 @@
 # AdaptKey — Plan: Passwortfelder-Hygiene (kein Auto-Space, keine Lern-/Anzeige-Nebenwirkungen)
 
-**Status: OFFEN — Planung (2026-12-11); Reihenfolge-Chip 15, Umsetzung startet mit dem Chip (Nutzer-Anweisung
-„starte auch gleich").**
+**Status: IMPLEMENTIERT (2026-12-11, Reihenfolge-Chip 15 der erweiterten Runde) — Geräte-Abnahme
+ausstehend; der Plan bleibt bis zur Nutzer-Bestätigung in `doc/plan/` (dann `git mv` nach `done/` mit
+ABGESCHLOSSEN-Header). Geräteliste in §3, Audit-Addendum in §4.**
 
 Origin: Nutzer-Anfrage (2026-12-11): „Derzeit gibt es offenbar kein spezielles Handling für Abschlusszeichen
 wie den Punkt oder das Komma in Passwortfeldern. Wenn man in einem Passwortfeld einen Punkt oder ein Komma
