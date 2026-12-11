@@ -30672,7 +30672,7 @@ answer discipline) if the generation is weak, or the reserved amber slot (a sect
 adjustment, documented) if the merge cut is the culprit. The continued round rides a fresh task
 chip per the user's own suggestion; the plan header + books carry the full handoff state.
 
-## §648 - the sentence boundary cuts the n-gram chain: sentence terminators and line breaks stop teaching the next sentence's opener against the previous sentence's last word (implementation round, device acceptance pending)
+## §648 - the sentence boundary cuts the n-gram chain: sentence terminators and line breaks stop teaching the next sentence's opener against the previous sentence's last word (implementation round, closed without a device round - the user's call: no targeted single test exists)
 
 D-651, user request (2026-12-11), arrived as a suspicion and was confirmed by code reading before
 anything was touched: "Kann es sein, dass ein Punkt, Ausrufezeichen oder Fragezeichen Bigramme nicht
@@ -30722,3 +30722,11 @@ Device round: "grünen. " -> the bar at the pending space shows no random
 continuations; typing "Ende. Nächstes" adds no ende->nächstes row (diagnostic/editor counter-probe);
 "usw. das" still learns usw->das (abbreviation); "Ende, nächstes" still learns ende->nächstes (comma,
 A-02); a line break cuts as well. Push rides the user's explicit instruction.
+
+Closure (2026-12-11, user call): "Hier ist kein gezielter Einzeltest möglich." The effect is
+statistical by nature - rows that never come into existence, visible only across accumulated typing -
+so there is no single device check that could demonstrate it, and the round closes without a device
+cycle in the D-586/D-587/D-592 closure class: the proof is the code path itself (two cut sites behind
+the very same live derivation the capitalisation arming uses, with the glide pending-commit order and
+the undo-window interplay verified by reading, not assumed) plus the green suite. The device-runs list
+above stays as the documented behavioural picture, not as an open checklist. Topic closed.

@@ -964,7 +964,11 @@ gelöst.** Device-Runde: größtenteils bestätigt (Chips, Kontraktionen, stille
   = SentenceBoundary mit D-416-Pending-Space, D-434-Abkürzungsset, C-10-Komma-Zeile), Komma ist nie ein Reset (A-02
   unberührt), Abkürzungs-/Enumerator-Punkt behält die Kette wie er nie ein Kapital bewaffnet; zwei Stellen - `handlePunctuationDelimiter`
   (vor `armShiftForNextWord`, damit die Leiste den geräumten Kontext schon zeichnet) und der Enter-Newline-Zweig
-  (`handleEnter`, mit Re-Render); bereits gelernte Zeilen bleiben] - IMPLEMENTIERT, Geräte-Abnahme ausstehend.**
+  (`handleEnter`, mit Re-Render); bereits gelernte Zeilen bleiben] - RESOLVED (2026-12-11 geschlossen,
+  Nutzer-Call: "Hier ist kein gezielter Einzeltest möglich" - Closure-Klasse D-586/D-587/D-592: die Runde wirkt
+  im stillen Lernpfad, ihr Nachweis ist der Code-Pfad (zwei Schnitt-Stellen hinter derselben Live-Ableitung wie die
+  Auto-Caps) + die grüne Suite statt eines Device-Zyklus; die Geräteläufe-Liste unten bleibt als dokumentiertes
+  Verhaltensbild stehen, nicht als offene Checkliste).**
   Nutzer-Anfrage (2026-12-11, als Verdacht formuliert und im Chat vorab bestätigt): "Kann es sein, dass ein Punkt,
   Ausrufezeichen oder Fragezeichen Bigramme nicht trennt? Wenn ich einen Satz beende, ist das nächste Wort komplett
   random. Hier ein Bigramm zu speichern für das letzte Wort des vorherigen Satzes und das erste Wort des Folgesatzes,
@@ -1004,6 +1008,10 @@ gelöst.** Device-Runde: größtenteils bestätigt (Chips, Kontraktionen, stille
   KEINE random Folgewörter mehr; "Ende. Nächstes" tippen → im Learned-Bestand entsteht kein ende→nächstes-Zein
   (Diagnose/Editor-Gegenprobe); "usw. das" lernt weiterhin usw→das (Abkürzung); "Ende, nächstes" lernt weiterhin
   ende→nächstes (Komma, A-02); ein Zeilenumbruch kappt ebenso. Push fährt der Nutzer selbst.
+  Abschluss (2026-12-11, Nutzer-Call): kein gezielter Einzeltest möglich - die Wirkung ist statistisch (Zeilen, die
+  NIE entstehen) und nur über angesammeltes Tippen sichtbar, nicht über einen einzelnen Check. Die Runde schließt
+  damit ohne Gerätezyklus, Closure-Klasse D-586/D-587/D-592; die Geräteläufe-Liste oben ist das dokumentierte
+  Verhaltensbild, der Nachweis bleibt Code-Pfad + Suite. Thema geschlossen.
 
 
 - **D-648 [LLM-Chips Amber: der schmale Herkunfts-Kanal an der Tier-3-Merge/Render-Naht - `Suggestion` bleibt origin-free (D-624), ein render-only `fromLlm`-Flag auf `DisplayItem`, abgeleitet vom reinen `Tier3OriginMarking` (LLM-only = die Tier-3-Surfaces abzüglich des Tier-1-Fensters, case-insensitive, Agreement bleibt weiß), der Service hält die Menge pro Outcome und räumt sie an jeder `lastTier3Result`-Reset-Stelle, `showSuggestions` markiert vor der Casing-Re-Derivation, und die Amber-Farbe läuft als neue Skin-Semantik `barTier3Text` (#B8860B hell / #D4A017 dunkel, vom Gboard-Skin geerbt) durch den PR-30-In-Place-Fluss; M0 des Schlussakts, Fundament der M1-Färbung] - IMPLEMENTIERT, Geräte-Abnahme ausstehend (Chip M0 des Plans `llm-casus-next-word.md`).**
