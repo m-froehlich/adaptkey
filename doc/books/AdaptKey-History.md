@@ -30304,3 +30304,14 @@ the device-glance build (rules/version-bump.md; the RELEASE variant for the glan
 must match the installed app). The plan's header flips to IMPLEMENTIERT with the device acceptance
 pending; the plan stays in doc/plan/ until the user confirms - then the git mv to done/ with the
 ABGESCHLOSSEN header. Push rides the user's explicit instruction.
+
+Device round (2026-12-11, 1.5.0/684): the user confirms - "Das Feature können wir erstmal abhaken.
+Das muss sich ohnehin langfristig bewähren. Es treten soweit keine Probleme auf." - no problems on
+the glance build (RELEASE variant, the certificate matching the installed app; sha256
+5a198171982ba8490aa3420c55a56074374e5d0a079be25a96c189b6921cbe28, 37,467,993 bytes, aapt2-verified
+684/1.5.0), and the theme is marked done with the deliberate long-term proviso: the convergent
+dynamics are gradual by construction (common keys heal within a day, rare ones in 1-2 weeks), and
+the five named tuning constants are the designated single spots for a retune should the long-term
+picture disagree. Plan `touch-zone-learning-rethink.md` moves to done/ as the one-file git mv with
+the ABGESCHLOSSEN header (folder and header in sync per the plan README's rule 9, nothing else
+changes). Theme closed.

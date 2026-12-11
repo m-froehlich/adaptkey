@@ -1,13 +1,18 @@
 # AdaptKey — Plan: Tippzonen-Lernen überdenken (Konvergent statt Fransend)
 
-**Status: IMPLEMENTIERT (2026-12-10, Reihenfolge-Chip 14 der erweiterten Runde); Geräte-Abnahme ausstehend —
-der Plan bleibt bis zur Nutzer-Bestätigung in `doc/plan/`, dann git mv nach done/ mit ABGESCHLOSSEN-Header.
-Phase 1 (ANALYSE-ERST) ist als Addendum §5 abgeschlossen (Docs-only, kein Code, kein Bump); der Nutzer hat
-Variante C („Deckel + Rückfeder kombiniert") mit Go freigegeben, Phase 2 ist umgesetzt. Geräteläufe: gefransete
-Taste bewusst zentral/seed-nah tippen → die Zone zieht sichtbar zurück, T-06 zeigt Seed-Ring + schließende
-Ellipse (Spannungslinie schrumpft); echter Bias-Schreiber behält seine Zone; andere Tasten unberührt;
-horizontaler Drift einer Reihenrand-Taste stoppt bei 0.3. Abschluss-Bump 1.5.0/684 laut Nutzer-Call
-(2026-12-10, `rules/version-bump.md`), eigener Commit nach grüner Suite, vor dem Release-Glance-Build.**
+**Status: ABGESCHLOSSEN (2026-12-11, device-confirmed auf 1.5.0/684: "Das Feature können wir erstmal
+abhaken. Das muss sich ohnehin langfristig bewähren. Es treten soweit keine Probleme auf." - die
+Abnahme markiert das Thema als erledigt bei bewusstem Langzeit-Vorbehalt: die konvergente Dynamik
+(Anker + Rückfeder) ist von der Konstruktion her graduell, die fünf benannten Tuning-Konstanten
+sind gezielt einzelne Stellen für einen eventuellen Retune, falls das Langzeit-Bild widerspricht).
+Umsetzung als Reihenfolge-Chip 14 der erweiterten Runde in zwei Phasen streng nach Nutzer-Vorgabe:
+Phase 1 (ANALYSE-ERST, kein Code) benannte das Ist-Verhalten exakt und stellte die
+Entscheidungsvorlagen A/B/C; der Nutzer gab Variante C („Deckel + Rückfeder kombiniert") mit Go
+frei, Phase 2 setzte sie um. Geräteläufe auf dem Glance-Build (RELEASE-Variante, Zertifikat passend
+zur installierten App): gefransete Tasten ziehen bei seed-nahem Tippen sichtbar auf den T-06-Seed-Ring
+zurück, echter Bias bleibt unberührt, der Umgebungsbetrieb (Seiten-/Sprachwechsel, andere Tasten)
+unverändert, der horizontale Deckel hält bei 0.3, Bestands-Fransen heilen ohne Reset (der D-237-Reset
+bleibt Sofortmaßnahme für Extremfälle).
 
 Origin: Nutzer-Anfrage (2026-12-10): „Das Lernverhalten der Tippzonen müssen wir generell überdenken.
 Derzeit führt das Lernen dazu, dass die Tippzonen immer weiter ausfransen und manch Buchstaben unbedienbar

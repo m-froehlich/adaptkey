@@ -958,7 +958,7 @@ gelöst.** Device-Runde: größtenteils bestätigt (Chips, Kontraktionen, stille
   (ABGESCHLOSSEN-Header, ein-Datei-git-mv), History §642 + Abschluss-Absatz. Thema geschlossen.
 
 
-- **D-649 [Tippzonen-Lernen konvergent statt fransend: Seed-Anker (Virtuellmasse 25 im Update-Nenner - verdünnt Neuevidenz dauerhaft, löscht nie, der Erstsatz-Blitz ist tot), Rückfeder (Taps nahe dem Seed-Strikepoint ziehen Mitte und Varianz-Überschuss distanz-proportional Richtung Seed, Gate 0.25 des Halbmaßes, Gains 0.08/0.05 - echter Bias außerhalb des Gates unberührt), horizontaler Deckel überall (0.3 wie D-397 vertikal, aus der live-Geometrie abgeleitet, die sechs 0.25-Paare bleiben), T-06 zeigt Seed-Ring + Spannungslinie; ANALYSE-ERST-Chip: Phase 1 als Plan-Addendum ohne Code, Umsetzung erst nach Nutzer-Freigabe (Variante C - Go)] - IMPLEMENTIERT, Geräte-Abnahme ausstehend (2026-12-10, Reihenfolge-Chip 14 der erweiterten Runde; Chip 10/D-641 bleibt bewusst für den Schlussakt geparkt; Plan `touch-zone-learning-rethink.md` bleibt bis zur Geräte-Bestätigung in doc/plan/).**
+- **D-649 [Tippzonen-Lernen konvergent statt fransend: Seed-Anker (Virtuellmasse 25 im Update-Nenner - verdünnt Neuevidenz dauerhaft, löscht nie, der Erstsatz-Blitz ist tot), Rückfeder (Taps nahe dem Seed-Strikepoint ziehen Mitte und Varianz-Überschuss distanz-proportional Richtung Seed, Gate 0.25 des Halbmaßes, Gains 0.08/0.05 - echter Bias außerhalb des Gates unberührt), horizontaler Deckel überall (0.3 wie D-397 vertikal, aus der live-Geometrie abgeleitet, die sechs 0.25-Paare bleiben), T-06 zeigt Seed-Ring + Spannungslinie; ANALYSE-ERST-Chip: Phase 1 als Plan-Addendum ohne Code, Umsetzung erst nach Nutzer-Freigabe (Variante C - Go)] - RESOLVED, device-confirmed (2026-12-11, Gerätezyklus auf 1.5.0/684: "Das Feature können wir erstmal abhaken. Das muss sich ohnehin langfristig bewähren. Es treten soweit keine Probleme auf." - Abnahme mit bewusstem Langzeit-Vorbehalt; Chip 10/D-641 bleibt bewusst für den Schlussakt geparkt).**
   Nutzer-Anfrage (2026-12-10): "Das Lernverhalten der Tippzonen müssen wir generell überdenken. Derzeit führt das
   Lernen dazu, dass die Tippzonen immer weiter ausfransen und manch Buchstaben unbedienbar werden. Entweder
   müssen wir das Lernen generell sehr stark begrenzen wie das schon auf manchen Tasten der Fall ist, oder wir
@@ -1023,6 +1023,16 @@ gelöst.** Device-Runde: größtenteils bestätigt (Chips, Kontraktionen, stille
   Reset nötig - der D-237-Reset bleibt Sofortmaßnahme für Extremfälle. Plan-Header IMPLEMENTIERT mit
   Geräte-Abnahme ausstehend; nach der Nutzer-Bestätigung git mv nach done/ (ABGESCHLOSSEN-Header). Push
   führt der Nutzer selbst.
+  Abschluss (2026-12-11, 1.5.0/684): "Das Feature können wir erstmal abhaken. Das muss sich ohnehin
+  langfristig bewähren. Es treten soweit keine Probleme auf." - keine Probleme auf dem Glance-Build
+  (RELEASE-Variante, Zertifikat passend zur installierten App; sha256 5a198171982ba8490aa3420c55a56074374e5d0a079be25a96c189b6921cbe28,
+  37.467.993 Bytes, aapt2-verifiziert 684/1.5.0), das Thema ist abgehakt mit bewusstem Langzeit-Vorbehalt -
+  die konvergente Dynamik ist von der Konstruktion her graduell (häufige Tasten heilen binnen eines Tages,
+  seltene in 1-2 Wochen), und die fünf benannten Tuning-Konstanten (CENTER_GATE_FRACTION,
+  SEED_SPRING_GAIN, SEED_SPREAD_SPRING_GAIN, SEED_ANCHOR_MASS, GENERIC_HORIZONTAL_OFFSET_FACTOR) sind die
+  gezielt einzelnen Stellen für einen Retune, falls das Langzeit-Bild widerspricht. Plan
+  `touch-zone-learning-rethink.md` nach done/ verschoben (ABGESCHLOSSEN-Header, ein-Datei-git-mv),
+  History §644 + Abschluss-Absatz. Thema geschlossen.
 
 
 - **D-646 [Doppel-Shift-Case-Migration: die nachträgliche Case-Änderung migriert die Lern-Evidenz - gelernter Eintrag recaset atomar (Freq/Tags/Lemma erhalten, D-639-`user_edited`-Stamp als Stock-Purge-Schutz), gebündeltes Wort lernt den neuen Case direkt als bewusster Override (Nutzer-Call, kein D-606-Chip), Rückweg löscht den Override ohne Blacklist-Eintrag, weder-noch schreibt nichts; Bigramme/Trigramme bleiben (Fold-Keys, `canonicalWordFor` resolviert die neue Surface), Pending-Zähler unberührt] - IMPLEMENTIERT, Geräte-Abnahme ausstehend (2026-12-10, Reihenfolge-Chip 12 der erweiterten Runde; Chip 10/D-641 bleibt bewusst für den Schlussakt geparkt; Plan `double-shift-case-round.md` bleibt bis zur Geräte-Bestätigung in doc/plan/).**
