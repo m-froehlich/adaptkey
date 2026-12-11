@@ -220,8 +220,21 @@ android {
         // this commit. The device round accepts on 1.5.2/686: a word typed that triggers refines puts
         // the LLM-only chips in amber while dict/learned chips stay unchanged, a skin switch keeps the
         // role, the dark theme reads cleanly. Push rides the user's explicit instruction.
-        versionCode = 686
-        versionName = "1.5.2"
+        // D-641: the finale's second concluding bump (2026-12-11) - the next-word wiring (M1): the
+        // Instruct + bigram-injection prompt (sentence-aligned 256-character context, the known
+        // window surfaces injected), the identity-claiming parser, the own-executor PR-33 order with
+        // the narrow gates (model + C-06 + no password field), the shared D-617/D-629 surface
+        // resolution, the agreement-by-surface-identity merge and the TIER3_NEXTWORD tip with its
+        // 32-locale string. Code + tests committed green in the preceding commits 7214a3d8 (code) /
+        // b7179a49 (docs). One bump per completed milestone as its own commit, after the green full
+        // suite per variant (2,463 tests each, 0 failures, +20 over M0's 2,443), before the
+        // device-glance build, per rules/version-bump.md. Patch step within the 1.5.x scheme. No
+        // other change - the APK follows this commit. The device round accepts on 1.5.3/687: "Ich
+        // habe den" (or any context without learned continuations) shows an amber chip with a
+        // casus-appropriate continuation within the latency budget, accepting it learns the bigram,
+        // the tip stands exactly once. Push rides the user's explicit instruction.
+        versionCode = 687
+        versionName = "1.5.3"
         // The ONNX Runtime native libs (tier-3 mini-LLM) ship per ABI; keep only the ones real phones
         // use (arm64 + 32-bit arm), dropping the emulator-only x86/x86_64 libs (~43 MB). Device testing
         // of tier 3 therefore needs an arm device, not an x86_64 emulator.
