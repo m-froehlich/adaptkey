@@ -405,8 +405,24 @@ android {
         // simply keeps counting up (697 -> 698). The 697 round (the dtype-aware argmax) rides the
         // 698 build unchanged (the fc9c31cc slot-collision precedent). No other change - the APK
         // follows this commit. Push rides the user's explicit instruction.
-        versionCode = 698
-        versionName = "1.5.14"
+        // D-641: the device-round finding-9 bump (2026-12-11) - the model gets its native ChatML
+        // frame: SmolLM2-INSTRUCT answers with far more answer discipline inside it than to an
+        // instruction appended to raw text (the reported weak "bekannt"-class next-word chips), and
+        // the decode stops at the answer shape - a per-token shape check ends the run once the known
+        // continuations plus the model's own words are complete, instead of draining the whole
+        // 16-token budget, which on a phone CPU was the reported ~2 second pop-in; the NEXT_WORD
+        // budget drops to 12 as the worst-case cap. Code + tests committed green in the preceding
+        // commits 285ede4d (code) / 95493daa (docs). One bump for the device glance as its own
+        // commit, after the green full suite (debug variant, 2,501 tests, 0 failures, +4) and a
+        // green :app:assembleRelease, per rules/version-bump.md. Patch step within the 1.5.x scheme
+        // (1.5.14 -> 1.5.15); versionCode simply keeps counting up (698 -> 699). The 698 round (the
+        // completion-only refinement) rides the 699 build unchanged (the fc9c31cc slot-collision
+        // precedent), so the device cycle installs 699 FRESH: the ms= line measures the latency, the
+        // raw= line reads the quality, and the value question ("weit entfernt von einem Mehrwert")
+        // is decided on the device, not in code. No other change - the APK follows this commit.
+        // Push rides the user's explicit instruction.
+        versionCode = 699
+        versionName = "1.5.15"
         // The ONNX Runtime native libs (tier-3 mini-LLM) ship per ABI; keep only the ones real phones
         // use (arm64 + 32-bit arm), dropping the emulator-only x86/x86_64 libs (~43 MB). Device testing
         // of tier 3 therefore needs an arm device, not an x86_64 emulator.
