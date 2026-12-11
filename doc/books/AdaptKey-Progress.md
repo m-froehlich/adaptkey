@@ -1222,6 +1222,20 @@ gelöst.** Device-Runde: größtenteils bestätigt (Chips, Kontraktionen, stille
   installieren, Next-Word-Setting AN — Beispielsätze: „Der Anstrich eines grünen " / „Ich habe den "
   / „Wir treffen uns am " (amber LLM-only-Chips neben den weißen Bigrammen); Refine „Anstri"/„Regenb"
   → amber Vervollständigungen. Push fährt der Nutzer.
+  Geräterunde Befund 8 (2026-12-11, 1.5.13/697): Amber steht endlich — und der Nutzer meldet die
+  nächste präzise Beobachtung: beim Tippen eines UNVOLLSTÄNDIGEN Wortes schlägt das LLM „bereits das
+  nächste Wort" vor statt Vervollständigungen. Prüfungs-Befund: dokumentiertes Alt-Design — der
+  D-4xx-Refine-Parser produzierte aus der Modell-Fortsetzung die Vervollständigung PLUS alle
+  restlichen Wörter als Next-Word-Kandidaten (`"wor"` + `"ld is round"` → `["world", "is", "round"]`);
+  zu seiner Bauzeit hatte das LLM KEINEN eigenen Next-Word-Pfad, das Überspill war die einzige
+  Wortgrenzen-Quelle. Heute besitzt der M1-Pfad diese Produktion — das Überspill ist redundant und
+  genau der gemeldete Störfall. Fix: Refine ist Vervollständigung-only — mit Composing-Token liefert
+  der Parser nur `input + letter-head` (oder nichts, wenn das Modell die Token-Grenze selbst
+  überspringt); die Next-Word-Produktion gehört dem M1-Pfad; der Empty-Input-Contract bleibt
+  unverändert. Tests: Tier3ResponseParserTest — zwei Pins auf den neuen Vertrag umgeschrieben. Bump
+  1.5.13 -> 1.5.14 (697 -> 698) als eigener Commit. Gerät: 698 frisch installieren — beim Tippen nur
+  Vervollständigung-Chips (amber wenn LLM-only), keine Modell-Folgewörter mehr mitten im Wort;
+  Wortende unverändert amber Next-Word-Chips. Push fährt der Nutzer.
   Geräterunde Befund 7 (2026-12-11, 1.5.12/696): zwei Schritte weiter mit Namen — die position_ids-
   Reparatur greift (das Modell rechnet), und die nächste Schicht legt sich offen: `OrtException:
   ORT_INVALID_ARGUMENT ... embed_tokens/Gather ... idx=89320 must be within [-49152, 49151]`.

@@ -30947,3 +30947,31 @@ refine amber on "Anstri" / "Regenb". The judges in the log are now `tier3NextWor
 and `ms=... amber=... amberInBar=...` - if the raw texts were valid tokens but nonsense, that would be
 model quality, not infrastructure; the next station after that would be the prompt round (ChatML
 template + answer discipline). Push rides the user's explicit instruction.
+
+---
+
+## §655 - the refinement stops moonlighting as a next-word source: completion-only while composing (device round, finding 8)
+
+The user, finally seeing amber, reported the next precise observation: while typing an INCOMPLETE
+word, the LLM "already suggests the next word" instead of completing it. The check confirmed it - as
+documented old design: the D-4xx-era refine parser produced the completion PLUS all remaining words of
+the model's continuation as next-word candidates (`"wor"` + `"ld is round"` -> `["world", "is",
+"round"]`, pinned by its own test). At its build time that made sense - the LLM had NO dedicated
+next-word path, so the continuation's spill-over was the only word-boundary source it had. Today the
+M1 path owns next-word production, which makes the spill-over redundant and exactly the reported
+misbehaviour: model "next words" surfacing as amber chips in the middle of a word.
+
+The fix keeps the refinement completion-only: with a composing token the parser yields ONLY
+`input + letter-head` - or nothing at all when the model itself skips the token boundary (starting its
+continuation with a space or newline means "your token is finished to me", and the refinement then
+contributes nothing instead of masquerading next words). The next-word production belongs to the
+next-word path; the empty-input contract of the D-4xx era stays unchanged (the refine reality never
+passes an empty input - input IS the composing token). If completion QUALITY disappoints, the prompt
+discipline round remains the available next station.
+
+Tests: Tier3ResponseParserTest - two pins rewritten to the new contract (letter-initial yields ONLY
+the completion; boundary-initial while composing yields nothing) while the empty-input pins stand.
+Full suite green (debug variant, 0 failures). Bump 1.5.13 -> 1.5.14 (697 -> 698) rides its own commit
+- the 697 round (the dtype-aware argmax) rides along. The device cycle installs 698 FRESH: typing now
+shows ONLY completion chips (amber when LLM-only) - no model next-words mid-word anymore - while the
+word end keeps its amber next-word chips unchanged. Push rides the user's explicit instruction.

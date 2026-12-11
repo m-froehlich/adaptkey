@@ -315,6 +315,23 @@ Die §2-Fragen sind entschieden; M0–M3 bauen gegen genau diese Antworten:
   „Wir treffen uns am " (amber „Freitag"/„Bahnhof"-Klasse); Refine „Anstri"/„Regenb". Im Log sind
   jetzt `tier3NextWord: answer … raw=…` und `ms=… amber=… amberInBar=…` die Richter — wenn die raw
   Texte Unsinn wären (Valid-token, sinnfrei), wäre das Modellqualität statt Infrastruktur.
+- **Geräterunde, Befund 8 (2026-12-11, 1.5.13/697) + Refine ist Vervollständigung-only:** Amber steht
+  endlich — und der Nutzer meldet die nächste präzise Beobachtung: beim Tippen eines UNVOLLSTÄNDIGEN
+  Wortes schlägt das LLM „bereits das nächste Wort" vor statt Vervollständigungen. Prüfungs-Befund:
+  dokumentiertes Alt-Design — der D-4xx-Refine-Parser produzierte aus der Modell-Fortsetzung die
+  Vervollständigung PLUS alle restlichen Wörter als Next-Word-Kandidaten (`"wor"` + `"ld is round"` →
+  `["world", "is", "round"]`); zu seiner Bauzeit hatte das LLM KEINEN eigenen Next-Word-Pfad, das
+  Überspill war die einzige Wortgrenzen-Quelle. Heute besitzt der M1-Pfad diese Produktion — das
+  Überspill ist redundant und genau der gemeldete Störfall (Modell-Folgewörter als amber Chips
+  mitten im Wort). Fix: **Refine ist Vervollständigung-only** — mit Composing-Token liefert der
+  Parser nur `input + letter-head` (oder nichts, wenn das Modell die Token-Grenze selbst überspringt);
+  die Next-Word-Produktion gehört dem Next-Word-Pfad; der Empty-Input-Contract (D-4xx-Ära) bleibt
+  unverändert. Refine-Qualitäts-Nachjustierung (Prompt-Disziplin) bleibt verfügbar, falls die
+  Vervollständigungen enttäuschen. Tests: Tier3ResponseParserTest — zwei Pins auf den neuen Vertrag
+  umgeschrieben (completion-only; boundary-initial beim Composing = leer statt Next-Words), der Rest
+  steht. Bump 1.5.13 -> 1.5.14 (697 -> 698) als eigener Commit. Gerät: 698 frisch installieren —
+  beim Tippen jetzt NUR Vervollständigung-Chips (amber wenn LLM-only), keine Modell-Folgewörter mehr
+  mitten im Wort; Wortende unverändert amber Next-Word-Chips.
 - Gerät (M0): installiertes Modell + aktives C-06 → Wort tippen, das Refines auslöst → LLM-Chips stehen
   amber, dict-/learned-Chips unverändert, Skin-Wechsel hält die Rolle, dunkles Theme liest sich sauber.
 - Gerät (M1-M3): "Ich habe den" → amber Chip mit akkusativisch-maskuliner Fortsetzung; Annahme lernt das
