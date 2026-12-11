@@ -39,6 +39,15 @@
          colour rather than a reuse: verbatim's blue means "keep as typed", learned's green means "just
          learned", and white-on-trash-red would vanish against the drag overlays. -->
     <color name="suggestion_blacklist_confirm_text">#C62828</color>
+    <!-- D-648: the amber origin tint for tier-3-only suggestion chips (LLM-Herkunft - the chip is in the
+         bar only because the mini-LLM put it there, see prediction/Tier3OriginMarking). Deliberately its
+         own colour, NOT a reuse of suggestion_loading_text: that Material Amber 700 (#F57C00) is the
+         bar's "in progress" class, while this dark gold reads as "origin: model". The distance is
+         documented in the spec book's D-648 addendum - distinctly less red and more yellow than the
+         loading orange (hue ~45° vs ~30°, the red channel dropped 245 -> 184), and the two semantics
+         never share a bar moment (the loading ticker only ever fills an otherwise empty bar; amber
+         chips exist only once real content landed). -->
+    <color name="suggestion_tier3_text">#B8860B</color>
     <!-- D-385-followup: the background tint behind a device-locale-suggested language's own row in
          LanguagePacksActivity - a light tint of the app's own established accent blue (link_text/
          caps_lock_border's #1565C0), distinct enough to draw the eye toward the one row worth noticing

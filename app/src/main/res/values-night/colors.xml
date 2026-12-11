@@ -37,6 +37,10 @@
     <color name="suggestion_learned_text">#81C995</color>
     <color name="suggestion_loading_text">#FFB74D</color>
     <color name="suggestion_blacklist_confirm_text">#F28B82</color>
+    <!-- D-648: the amber origin tint, golder and darker than the loading chip's #FFB74D (the same
+         separation the light palette draws between #B8860B and #F57C00), so "origin: model" never
+         reads as "in progress"; still bright enough for the dark bar. -->
+    <color name="suggestion_tier3_text">#D4A017</color>
 
     <!-- D-385-followup: the suggested-language row tint - the dark-surface equivalent of the light
          #E3F2FD wash, a quiet blue tint that still reads as a highlight on the dark list. -->

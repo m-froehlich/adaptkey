@@ -158,12 +158,19 @@ class SuggestionController(private val config: SuggestionConfig) {
      *           `canonicalWordFor()`, and the typed prefix only *selected* the partner - it says nothing
      *           about its casing (exactly D-440's own "explicitFirstUpper is meaningless for a prediction"
      *           reasoning, extended from the empty-composing case to the pinned one).
+     * @property fromLlm D-648: true when this entry's word reached the bar ONLY through the tier-3
+     *           mini-LLM (the merge would not have offered it from the tier-1 window alone - see
+     *           `prediction/Tier3OriginMarking`). A render-only origin flag: [Suggestion] itself stays
+     *           origin-free (the D-624 design), this lives on the display item alone so the bar can tint
+     *           the chip amber (`SuggestionBarView`'s own `chipTextColor`). Purely visual - click, drag
+     *           and commit behaviour are exactly [Kind.NORMAL]'s; an amber chip is an ordinary chip.
      */
     data class DisplayItem(
         val text: String,
         val kind: Kind,
         val word: String,
-        val pinned: Boolean = false
+        val pinned: Boolean = false,
+        val fromLlm: Boolean = false
     )
     
     private var input: String = ""

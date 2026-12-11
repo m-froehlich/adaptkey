@@ -56,6 +56,7 @@ class SkinResolverRoboTest {
         assertEquals(color(context, R.color.suggestion_search_query_text), skin.barQueryText)
         assertEquals(color(context, R.color.suggestion_loading_text), skin.barLoadingText)
         assertEquals(color(context, R.color.suggestion_blacklist_confirm_text), skin.barConfirmText)
+        assertEquals(color(context, R.color.suggestion_tier3_text), skin.barTier3Text)
         assertEquals(color(context, R.color.suggestion_feature_tip_text), skin.featureTipText)
         assertEquals(color(context, R.color.suggestion_feature_tip_background), skin.featureTipBackground)
         assertEquals(color(context, R.color.suggestion_trash_background), skin.trashBackground)
@@ -117,5 +118,26 @@ class SkinResolverRoboTest {
         assertFalse(skin.isLight)
         // The semantic colours come from the night palette.
         assertEquals(0xFF8AB4F8.toInt(), skin.barVerbatimText)
+    }
+    
+    @Test
+    fun `the amber origin tint resolves in both modes and keeps its distance from the loading orange`() {
+        val day = RuntimeEnvironment.getApplication()
+        val daySkin = SkinResolver.resolve(KeyboardSkin.ORIGINAL, day)
+        assertEquals(0xFFB8860B.toInt(), daySkin.barTier3Text)
+        assertNotEquals(daySkin.barLoadingText, daySkin.barTier3Text)
+        
+        // The gboard skin inherits the semantic bar colours from the original base (Skin.gboard copies).
+        assertEquals(daySkin.barTier3Text, SkinResolver.resolve(KeyboardSkin.GBOARD, day).barTier3Text)
+        
+        // A night-configuration context reads the values-night resource.
+        val config = android.content.res.Configuration(day.resources.configuration)
+        config.uiMode = (config.uiMode and android.content.res.Configuration.UI_MODE_NIGHT_MASK.inv()) or
+            android.content.res.Configuration.UI_MODE_NIGHT_YES
+        val nightCtx = day.createConfigurationContext(config)
+        val nightSkin = SkinResolver.resolve(KeyboardSkin.ORIGINAL, nightCtx)
+        assertEquals(0xFFD4A017.toInt(), nightSkin.barTier3Text)
+        assertNotEquals(nightSkin.barLoadingText, nightSkin.barTier3Text)
+        assertEquals(nightSkin.barTier3Text, SkinResolver.resolve(KeyboardSkin.GBOARD, nightCtx).barTier3Text)
     }
 }

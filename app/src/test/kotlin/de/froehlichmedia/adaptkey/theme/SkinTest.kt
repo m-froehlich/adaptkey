@@ -21,7 +21,7 @@ class SkinTest {
         cursorAccent = 8, glideTrail = 5, spaceUpdateBackground = 9, spaceUpdateText = 10, spaceInstalledFlash = 11,
         touchModelFill = 12, touchModelStroke = 13, touchModelDot = 14, barBackground = 15, barText = 16,
         barVerbatimText = 17, barLearnedText = 18, barQueryText = 19, barLoadingText = 20, barConfirmText = 21,
-        featureTipText = 22, featureTipBackground = 23, trashBackground = 24, trashText = 25, forgetBackground = 26,
+        barTier3Text = 31, featureTipText = 22, featureTipBackground = 23, trashBackground = 24, trashText = 25, forgetBackground = 26,
         forgetText = 27, barButtonBackground = 2, extraRowBackground = 28, extraRowButton = 2, extraRowButtonActive = 3,
         extraRowButtonText = 4, buttonCornerRadiusDp = 8f, emojiPanelBackground = 28, emojiTabText = 4,
         emojiFramedTabFill = 2, emojiFramedTabStroke = 5
@@ -62,6 +62,8 @@ class SkinTest {
         val light = Skin.gboard(base, dark = false)
         val dark = Skin.gboard(base, dark = true)
         assertEquals(base.barVerbatimText, light.barVerbatimText)
+        // D-648: the amber origin tint is a semantic bar colour - the gboard skin inherits it too.
+        assertEquals(base.barTier3Text, light.barTier3Text)
         assertEquals(base.touchModelDot, dark.touchModelDot)
         assertEquals(0xFFF1F0F7.toInt(), light.keyboardBackground)
         assertEquals(0xFF1A1B20.toInt(), dark.keyboardBackground)

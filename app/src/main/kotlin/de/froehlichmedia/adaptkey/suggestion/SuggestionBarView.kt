@@ -293,6 +293,12 @@ class SuggestionBarView @JvmOverloads constructor(
     }
     
     private fun chipTextColor(item: SuggestionController.DisplayItem): Int {
+        // D-648: the amber origin tint outranks the kind-based palette - a fromLlm entry is always a
+        // Kind.NORMAL chip (see Tier3OriginMarking), so this branch can never re-colour a special kind,
+        // and the ordinary colour semantics below stay exactly as documented.
+        if (item.fromLlm && item.kind == SuggestionController.Kind.NORMAL) {
+            return skin.barTier3Text
+        }
         return when {
             item.kind == SuggestionController.Kind.VERBATIM -> skin.barVerbatimText
             // D-247: a fixed green, independent of the C-04/S-05 highlight colour - colours the text only.

@@ -89,6 +89,8 @@ data class Skin(
     val barQueryText: Int,
     val barLoadingText: Int,
     val barConfirmText: Int,
+    /** D-648: the amber origin tint for tier-3-only suggestion chips (LLM-Herkunft). */
+    val barTier3Text: Int,
     val featureTipText: Int,
     val featureTipBackground: Int,
     val trashBackground: Int,

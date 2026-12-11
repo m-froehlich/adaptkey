@@ -79,6 +79,7 @@ object SkinResolver {
             barQueryText = c(R.color.suggestion_search_query_text),
             barLoadingText = c(R.color.suggestion_loading_text),
             barConfirmText = c(R.color.suggestion_blacklist_confirm_text),
+            barTier3Text = c(R.color.suggestion_tier3_text),
             featureTipText = c(R.color.suggestion_feature_tip_text),
             featureTipBackground = c(R.color.suggestion_feature_tip_background),
             trashBackground = c(R.color.suggestion_trash_background),

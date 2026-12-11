@@ -151,6 +151,7 @@ import de.froehlichmedia.adaptkey.prediction.CapitalisationProposal
 import de.froehlichmedia.adaptkey.prediction.HighCertaintyCapitalisation
 import de.froehlichmedia.adaptkey.prediction.Tier3FamilyApplier
 import de.froehlichmedia.adaptkey.prediction.Tier3FamilyRequest
+import de.froehlichmedia.adaptkey.prediction.Tier3OriginMarking
 import de.froehlichmedia.adaptkey.prediction.Tier3Orchestrator
 import de.froehlichmedia.adaptkey.prediction.Tier3Outcome
 import de.froehlichmedia.adaptkey.prediction.Tier3Result
@@ -375,6 +376,12 @@ class AdaptKeyService : InputMethodService() {
     // rule-6 capitalisation proposal and the raw result feeding the adaptive-learning signal (§9).
     private var lastTier3Result = Tier3Result.EMPTY
     private var lastCapProposal: CapitalisationProposal? = null
+    // D-648: the lowercase surfaces the current tier-3 outcome contributed that the tier-1 window would
+    // NOT have offered (the amber "LLM-only" class, see Tier3OriginMarking). Recomputed per outcome in
+    // applyTier3Outcome() on the main thread, cleared wherever lastTier3Result resets below; rendered
+    // through showSuggestions()'s own marking step. Suggestion itself stays origin-free (the D-624
+    // design) - this set is the plan's narrow side channel, display state only.
+    private var lastLlmOnlySurfaces: Set<String> = emptySet()
     // D-404-followup: the §6-rule-5-ambiguous-noun dual-casing chips (see ambiguousCasingChips()) computed
     // for the current composing token by the most recent refreshSuggestions() call - showSuggestions() reads
     // this rather than recomputing it, since it is derived from that same call's own already-fetched
@@ -3442,6 +3449,7 @@ class AdaptKeyService : InputMethodService() {
         handler.removeCallbacks(resortRunnable)
         controller.clear()
         lastTier3Result = Tier3Result.EMPTY
+        lastLlmOnlySurfaces = emptySet()
         lastCapProposal = null
         if (loginFieldKind == LoginFieldKind.PASSWORD) {
             setSuggestionBarItems(emptyList())
@@ -8344,7 +8352,7 @@ class AdaptKeyService : InputMethodService() {
             val tier3StartedAt = SystemClock.uptimeMillis()
             val outcome = tier3.predict(input, previous, sentence, candidates, settings.llmActivationThreshold, config.maxSuggestions)
             diag("AdaptKeySuggest") { "refreshSuggestions: timing tier3InlineMs=${SystemClock.uptimeMillis() - tier3StartedAt}" }
-            applyTier3Outcome(input, pending, outcome, extras)
+            applyTier3Outcome(input, pending, outcome, extras, candidates)
             return
         }
         // A real backend runs the LLM: show the tier-1 suggestions immediately, then refine off-thread so
@@ -8363,7 +8371,7 @@ class AdaptKeyService : InputMethodService() {
             val outcome = orchestrator.predict(input, previous, sentence, candidates, threshold, limit)
             handler.post {
                 if (seq == tier3RequestSeq && composing.toString() == input) {
-                    applyTier3Outcome(input, pending, outcome, extras)
+                    applyTier3Outcome(input, pending, outcome, extras, candidates)
                 }
             }
         }
@@ -8608,10 +8616,16 @@ class AdaptKeyService : InputMethodService() {
      * @param extras D-122's mid-word connector-split candidate and/or D-131's live raw-coordinate
      *        suggestion, appended after the tier-1/tier-3 merge rather than fed into it - see
      *        [refreshSuggestions]
+     * @param tier1 the tier-1 candidates the merge merged - D-648 derives this outcome's amber class
+     *        (the LLM-only surfaces) from the tier-1/tier-3 pair, so the marking matches exactly what
+     *        the merge actually had in hand
      */
-    private fun applyTier3Outcome(input: String, pending: String?, outcome: Tier3Outcome, extras: List<Suggestion> = emptyList()) {
+    private fun applyTier3Outcome(input: String, pending: String?, outcome: Tier3Outcome, extras: List<Suggestion>, tier1: List<Suggestion>) {
         lastTier3Result = outcome.tier3
         lastCapProposal = outcome.capitalisation
+        // D-648: the outcome's own amber class - empty whenever tier 3 was not activated or contributed
+        // nothing, so the ordinary (inert-backend) flow never marks anything.
+        lastLlmOnlySurfaces = Tier3OriginMarking.llmOnlyWords(tier1, outcome.tier3.suggestions)
         // D-624: the first successful refine with a real backend - `activated` is false with the
         // inert NoopTier3Provider, so the tip can never fire without an installed model. Arming
         // before the refresh below means the takeover shows in the very beat the model first
@@ -8937,7 +8951,10 @@ class AdaptKeyService : InputMethodService() {
         // ambiguous-noun default, confirmed via real device diagnostic logging (D-440) that canonicalWordFor()
         // itself was already returning the correct casing before this step overwrote it.
         val context = contextFor(composing.toString())
-        val items = controller.displayed().map { item ->
+        // D-648: mark the LLM-only surfaces before the casing re-derivation - the copy below preserves
+        // the flag, so display text and origin tint ride the same item, and the set dies exactly where
+        // lastTier3Result dies (same clear sites), so a stale amber can never outlive its outcome.
+        val items = Tier3OriginMarking.marked(controller.displayed(), lastLlmOnlySurfaces).map { item ->
             // D-503 (v1.2.86): a PINNED continuation is exempt from the mid-word re-derivation - the typed
             // prefix only selected the partner, it says nothing about its casing (D-440's own
             // "explicitFirstUpper is meaningless for a prediction" reasoning, extended to the pinned case).
@@ -9202,6 +9219,7 @@ class AdaptKeyService : InputMethodService() {
         handler.removeCallbacks(resortRunnable)
         controller.clear()
         lastTier3Result = Tier3Result.EMPTY
+        lastLlmOnlySurfaces = emptySet()
         lastCapProposal = null
         pendingAmbiguousCasingChips = emptyList()
         setSuggestionBarItems(emptyList())
@@ -9225,6 +9243,7 @@ class AdaptKeyService : InputMethodService() {
     private fun showNextWordPredictions(justPromoted: String? = null) {
         handler.removeCallbacks(resortRunnable)
         lastTier3Result = Tier3Result.EMPTY
+        lastLlmOnlySurfaces = emptySet()
         lastCapProposal = null
         val previous = previousWord
         // D-530: one shared lookback read feeds both just-typed-shape triggers - both patterns are
@@ -9321,6 +9340,7 @@ class AdaptKeyService : InputMethodService() {
         }
         handler.removeCallbacks(resortRunnable)
         lastTier3Result = Tier3Result.EMPTY
+        lastLlmOnlySurfaces = emptySet()
         lastCapProposal = null
         controller.clear()
         controller.update("", listOf(Suggestion(word, MAX_PRIORITY_SUGGESTION_SCORE)), null)
@@ -9342,6 +9362,7 @@ class AdaptKeyService : InputMethodService() {
         val suffix = SpeedUnitCompletion.suffixAfterSlash(textBeforeCursor) ?: return false
         handler.removeCallbacks(resortRunnable)
         lastTier3Result = Tier3Result.EMPTY
+        lastLlmOnlySurfaces = emptySet()
         lastCapProposal = null
         controller.clear()
         controller.update("", listOf(Suggestion(suffix, MAX_PRIORITY_SUGGESTION_SCORE)), null)
