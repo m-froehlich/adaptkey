@@ -958,6 +958,46 @@ gelöst.** Device-Runde: größtenteils bestätigt (Chips, Kontraktionen, stille
   (ABGESCHLOSSEN-Header, ein-Datei-git-mv), History §642 + Abschluss-Absatz. Thema geschlossen.
 
 
+- **D-648 [LLM-Chips Amber: der schmale Herkunfts-Kanal an der Tier-3-Merge/Render-Naht - `Suggestion` bleibt origin-free (D-624), ein render-only `fromLlm`-Flag auf `DisplayItem`, abgeleitet vom reinen `Tier3OriginMarking` (LLM-only = die Tier-3-Surfaces abzüglich des Tier-1-Fensters, case-insensitive, Agreement bleibt weiß), der Service hält die Menge pro Outcome und räumt sie an jeder `lastTier3Result`-Reset-Stelle, `showSuggestions` markiert vor der Casing-Re-Derivation, und die Amber-Farbe läuft als neue Skin-Semantik `barTier3Text` (#B8860B hell / #D4A017 dunkel, vom Gboard-Skin geerbt) durch den PR-30-In-Place-Fluss; M0 des Schlussakts, Fundament der M1-Färbung] - IMPLEMENTIERT, Geräte-Abnahme ausstehend (Chip M0 des Plans `llm-casus-next-word.md`).**
+  Ursprung (2026-12-10): "Jeder Chip, der vom LLM kommt, soll Amber gefärbt werden, damit ich erkennen
+  kann, dass er nicht aus dem dict oder den learnt words kommt." — mit der Nutzer-Entscheid, diese Hälfte
+  in den D-641-Schlussakt zu vereinigen statt sie als eigene Runde zu fahren.
+  §2-Calls (gebündelt, 2026-12-11, im Plan §2a): Setting-Default AN; Ranking gemischt via Merger; Gates
+  Modell + C-06 ≠ DISABLED + Setting + kein Batteriesparmodus + kein Passwortfeld (narrow, D-650);
+  Amber-Grenze NUR LLM-only; Casus-Prompt Instruct + Bigramm-Injektion (das importierte Modell ist
+  bereits SmolLM2-360M-Instruct) mit eigenem 256-Zeichen-Wortende-Lookback (die echten Engpässe waren
+  die Service-Lese-Budgets: tokenContextBefore 80, D-530-Lookback 16); Familien-Export Backup-lemma-
+  Feld + Stock-TSV über alle gelernten Einträge; die Selbstabschaffungs-Spannung dokumentiert, nicht
+  gelöst. Re-lokalisierung gegen 1.5.1/685 bestätigt alle Plan-Befunde (applyTier3Outcome :8612,
+  showNextWordPredictions :9225 mit lastTier3Result = EMPTY — Next-Word bleibt LLM-frei; Backup-Codec
+  ohne Lemma-Feld; Familien-Maschinerie intakt; PR-33-Ordnung steht).
+  Umsetzung (4ddb8650): die Grenze von "vom LLM kommend" ist der Wortlaut des Nutzers — Amber antwortet
+  auf "kommt nicht aus dict oder learnt words", also färbt nur die LLM-only-Klasse; ein Agreement-Wort
+  (von beiden Tiers angeboten) bleibt ungefärbt, sein Boost ist Rang, nicht Farbe. `Suggestion` bleibt
+  origin-free: der Kanal ist das render-only `fromLlm` auf `DisplayItem`, die Policy
+  `Tier3OriginMarking.llmOnlyWords/marked` (Kind.NORMAL-exklusiv, instanzidentisch für Unmarkiertes),
+  der Service räumt `lastLlmOnlySurfaces` an allen fünf Reset-Stellen, `showSuggestions` markiert vor
+  der Casing-Re-Derivation (deren copy den Flag erhält; S-04-Resort stabil). Render über den PR-30-
+  Fluss: eine Amber-Branch in `chipTextColor` (auf Kind.NORMAL guarded — ein stray Flag auf einem
+  Sonder-Kind fällt auf dessen dokumentierte Farbe), `applySkin` färbt in-place um. Neue Skin-Semantik
+  `barTier3Text` (values #B8860B / values-night #D4A017), vom Gboard-Skin geerbt; bewusst KEINE
+  Wiederverwendung des Loading-Orange (Material Amber 700 #F57C00/#FFB74D — "läuft"-Klasse):
+  Rot-Kanal 245 -> 184 (Hue ~45° gegen ~30°), die Semantiken teilen nie einen Leisten-Moment (der
+  Loading-Ticker füllt nur die leere Leiste, Amber existiert erst mit Inhalt); der Abstand steht im
+  Spec §52 und ist getestet. Keine Strings, kein Tip (M1), kein Setting (M2).
+  Tests: `Tier3OriginMarkingTest` +10 (Ableitung inkl. Casing-Varianten-Agreement, leere Outcomes,
+  kein-Tier-1-Fall; Markierung inkl. Kind-Guard, Case-Insensitivität, pinned/text-erhaltende Kopie,
+  Instanz-Identität), `SuggestionBarAmberRoboTest` +5 (Farbe durch setItems, in-place Umfärbung über
+  beide Übergänge beim Chip-Reuse, Stray-Flag-Verteidigung, beide Skins + Nacht-Variante, Abstand-Pins
+  gegen Loading und Learned), `SkinResolverRoboTest` (Ressourcen-Kette + Gboard-Erbe + Tag/Nacht-Werte),
+  `SkinTest` (Gboard-Semantik-Pin erweitert). Vollsuite je Variante grün (2.443, 0 Fehler, +16 gegen
+  den Vorrundenstand 2.427). Abschluss-Bump 1.5.1 -> 1.5.2 (685 -> 686) als eigener Commit nach der
+  grünen Suite, vor dem Device-Glance-Build (rules/version-bump.md). Geräteläufe (M0): installiertes
+  Modell + aktives C-06 — Wort tippen, das Refines auslöst: die LLM-only-Chips stehen Amber, dict-/
+  learned-Chips unverändert, Skin-Wechsel hält die Rolle, dunkles Theme liest sich sauber. Push fährt
+  der Nutzer selbst.
+
+
 - **D-650 [Passwortfelder-Hygiene: ein gemeinsamer `isPasswordField`-Feldbegriff in `onStartInput` (neben urlMode/emailMode, aus dem rohen InputType über `LoginFieldDetector.isPasswordField` - alle drei Passwort-Variantenfamilien inkl. VISIBLE_PASSWORD und Number-PIN), die ganze Auto-Space-Linie D-262/D-416/D-320 dort unterdrückt (kein Arming - das war schon geguardet - und kein verzögertes Einfügen mehr: die drei Materialisierungsstellen hinter dem neuen `DeferredSpacePolicy`-Gate), ausstehende Arming-Zustände sterben explizit beim Feldwechsel, und das M2-Audit über die ganze Mechanismus-Liste - Doppelt-Shift + D-646-Migration im Passwortfeld no-op, der Rest bestätigt-geguardet; D-150-Log-Ausschluss unberührt] - RESOLVED, device-confirmed (2026-12-11, Gerätezyklus auf 1.5.1/685: "Perfekt. Geht alles. Bitte abschließen." - alle Geräteläufe bestätigt): Reihenfolge-Chip 15 der erweiterten Runde, Plan `password-field-hygiene.md` nach done/ verschoben (ABGESCHLOSSEN-Header).**
   Nutzer-Anfrage (2026-12-11): "Derzeit gibt es offenbar kein spezielles Handling für Abschlusszeichen wie den
   Punkt oder das Komma in Passwortfeldern. Wenn man in einem Passwortfeld einen Punkt oder ein Komma eingibt,

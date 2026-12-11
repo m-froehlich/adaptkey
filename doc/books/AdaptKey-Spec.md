@@ -4382,6 +4382,40 @@ through the recreated views.
 
 ---
 
+## 52. Amber Marks the LLM-Origin Chips (D-648) [Amber = LLM-Herkunft]
+
+Every suggestion chip that reached the bar ONLY because the tier-3 mini-LLM put it there renders in
+amber, so the user can tell at a glance which chips came from their own dictionaries and learnt
+words and which did not (the origin request verbatim: "damit ich erkennen kann, dass er nicht aus
+dem dict oder den learnt words kommt"). The boundary is exactly that wording: the amber class is
+the LLM-ONLY class - a word the tier-1 n-gram window offered anyway stays uncoloured even when the
+model agreed with it (the agreement lifts its rank in the merge, not its colour). Works with
+today's composing-refine chips already and is the visual foundation of the finale's next-word
+chips (the plan `llm-casus-next-word.md`'s M1).
+
+**Mechanics.** `Suggestion` itself stays origin-free (the D-624 design decision: no origin field,
+ever). The channel is display state only: a render-only `fromLlm` flag on
+`SuggestionController.DisplayItem`, derived by the pure `prediction/Tier3OriginMarking` policy -
+the service stores, per tier-3 outcome, the set of tier-3 surfaces the tier-1 window would not have
+offered (compared case-insensitively, so a casing variant of a window word counts as agreement)
+and clears it wherever the tier-3 result resets; the render seam marks the matching entries and
+`SuggestionBarView.chipTextColor` tints them. The flag is guarded on Kind.NORMAL, so the special
+chips (verbatim, clipboard, credential, confirmations, the feature tip) can never take the tint -
+an amber chip is behaviourally an ordinary chip: same tap-to-commit, same drag zones, same
+learning.
+
+**Colour.** A new semantic bar token `barTier3Text` (`suggestion_tier3_text`): #B8860B (dark gold)
+in light mode, #D4A017 in night mode, resolved by the original skin and inherited by the Gboard
+skin like every semantic bar colour. Deliberately NOT a reuse of the loading chip's Material Amber
+700 (#F57C00/#FFB74D), which is the bar's "in progress" class: the amber drops the red channel
+245 -> 184 (hue ~45° vs ~30°) and reads as gold rather than orange, and the two semantics never
+share a bar moment - the loading ticker only ever fills an otherwise empty bar, amber chips exist
+only once real content landed. The full bar colour inventory: blue (verbatim), green
+(learned/confirm-done), orange (loading), red (blacklist/caps confirmations), violet (feature tip),
+amber (LLM origin), ordinary text for everything the dictionaries own.
+
+---
+
 ## Prerequisite
 
 Android Studio with a configured Android SDK.

@@ -30418,3 +30418,94 @@ password field, the bar mirrors no password characters, a normal-field -> passwo
 lets pending spaces die with the space dot, and a double-shift in the password field does nothing.
 Plan `password-field-hygiene.md` moves to done/ as the one-file git mv with the ABGESCHLOSSEN
 header (folder and header in sync per the plan README's rule 9, nothing else changes). Theme closed.
+
+---
+
+## §646 - the finale opens: mini-LLM chips become amber where only the LLM put them into the bar (implementation round, device acceptance pending)
+
+The parked finale of the extended round opens with its first milestone: `llm-casus-next-word.md`
+(D-641 LLM Casus Next-Word + D-648 LLM Chips Amber, merged into one plan per the user's 2026-12-10
+decision because both halves work at the same tier-3 seam) - M0 is the D-648 half, the amber origin
+tint, built first because it already works with today's refine chips and is the visual foundation of
+M1's next-word chips.
+
+The design-discussion step ran first, per the plan's own order. The §2 questions went to the user
+bundled, with options and recommendations, and came back answered on 2026-12-11 (all recorded in the
+plan's new section 2a): the M2 setting ships default ON (battery protection rides the battery-saver
+pause and the small decode budgets, not a dark launch); the LLM next-word chips rank mixed through
+the existing `SuggestionMerger` with the next-word window's own rules extended to LLM candidates,
+not a separate back slot; the gate set is model installed + C-06 not DISABLED + setting on + no
+battery-saver mode + no password field (narrow, the D-650 sense: nothing typed in a password field
+is ever processed - USERNAME/EMAIL fields keep their device-confirmed D-646 treatment, no extra
+gate); amber marks exactly the LLM-only chips (see below); the M1 casus prompt is Instruct +
+bigram injection in the `Tier3FamilyPrompt` rigid-format pattern (the model the app offers is
+already SmolLM2-360M-Instruct - MODEL_URL - so no new model and no model selection are needed), the
+known bigram continuations go in as input, the comma-separated answer is parsed positionally (the
+first K words are the known ones, casus-adjusted by the model; the rest are up to 3 of its own), and
+the M3 family export is the backup's optional lemma field plus a stock TSV over all learned
+entries. The user's own follow-up on the 256-character context budget exposed the real bottleneck,
+which was never the prompt cap but the service's read budgets: `tokenContextBefore` is capped at 80
+characters (MAX_CONTEXT_LOOKBACK) and the D-530 word-end lookback at 16 (TIME_LOOKBACK) - M1 gets
+its own 256-character word-end read with a sentence-aligned cut instead of a blind takeLast, while
+the 16-character trigger read stays untouched.
+
+Re-localization against 1.5.1/685 confirmed every plan finding, all shifted: `applyTier3Outcome`
+now at AdaptKeyService.kt:8612 (was 7815), `showNextWordPredictions` at :9225 (was 8347) still
+setting `lastTier3Result = EMPTY` (:9227) - next-word production remains LLM-free, the finding
+holds. The backup codec still carries no lemma field (the M3 gap), the family learning machinery
+(`LearnedLemmaLinking` without the LLM, `Tier3FamilyApplier`/`dispatchFamilyLearning` with it) is
+intact, and PR 33's async order is in place exactly as the finale brief demands: the suggest
+executor under its GenerationGate, the CommitPlan LatestTaskSlot, the dictionaryWriter barrier
+awaits, and `tier3Executor` as the established LLM bed for both the refine predict (:8358) and the
+family generation (:9774). No dead end anywhere - every mechanism found as planned.
+
+M0's own design decision, taken inside the user's brief: the boundary of "vom LLM kommend" is the
+user's own purpose wording - amber answers "this chip did not come from my dictionaries or learnt
+words". So the amber class is the LLM-ONLY class: a word the tier-1 window offered anyway stays
+uncoloured even when the model agreed with it (agreement boosts its rank, not its colour), and only
+chips that exist in the bar because the LLM put them there tint. This also keeps the M0 device
+check honest in the refine moment, where tier 3 activates precisely when tier 1 is thin - the
+completions only the model supplied are exactly the ones that light up.
+
+Implementation (4ddb8650): [Suggestion] stays origin-free - the D-624 design is untouched, the
+class carries word/score/pinned and nothing else. The side channel is the plan's narrow shape: a
+render-only `fromLlm` flag on `SuggestionController.DisplayItem`, derived by the new pure
+`prediction/Tier3OriginMarking` - `llmOnlyWords(tier1, tier3)` lowercases both sides and subtracts
+the window surfaces from the tier-3 surfaces (so a casing variant of a window word is agreement,
+not amber), `marked()` flags exactly the Kind.NORMAL entries on those surfaces and returns unmarked
+items as the same instances. The service recomputes the set per outcome in `applyTier3Outcome`
+(which now receives the merge's tier1 list) into `lastLlmOnlySurfaces` - main thread only - and
+clears it at every site that resets `lastTier3Result` (showCredentialSuggestions,
+clearSuggestions, showNextWordPredictions, showTimeSuggestion, showSpeedUnitSuggestion), so a stale
+amber can never outlive its outcome. `showSuggestions` marks the controller's display list before
+the existing casing re-derivation, whose own copy preserves the flag - display text and origin
+tint ride the same item, and the S-04 resort re-derives from the same set and stays stable. The
+render half rides the PR-30 in-place flow untouched: `chipTextColor` gains one amber branch ahead
+of the kind palette, guarded on Kind.NORMAL so even a stray flag on a special kind falls to its own
+documented colour, and `applySkin`'s re-tint loop reads the same branch - a skin switch re-colours
+in place, no rebuild. The colour is a new semantic bar token: `barTier3Text`
+(`suggestion_tier3_text`), values #B8860B (dark gold) / values-night #D4A017, resolved in
+SkinResolver.original and inherited by the Gboard skin through Skin.gboard's copy like every
+semantic bar colour. Deliberately NOT a reuse of the loading orange (Material Amber 700
+#F57C00/#FFB74D, the bar's "in progress" class): the red channel drops 245 -> 184 (hue ~45deg vs
+~30deg), the semantics never share a bar moment (the loading ticker only ever fills an otherwise
+empty bar; amber exists only once content landed), and the distance is documented in the spec
+book's section 52 and pinned by tests. No user-facing strings, no feature tip yet (M1), no
+settings (M2).
+
+Tests: Tier3OriginMarkingTest +10 (LLM-only derivation incl. casing-variant agreement, empty
+outcomes, the no-tier1 case; marking incl. the kind guard, case-insensitivity, the pinned/text-
+preserving copy, instance identity) and SuggestionBarAmberRoboTest +5 (amber vs ordinary colour
+through setItems, in-place re-tint on both transitions across chip reuse, the stray-flag defense
+on a special kind, both skins plus the night variant, distance pins vs the loading and learned
+colours), SkinResolverRoboTest's resource chain + gboard-inheritance + day/night values pinned,
+SkinTest's gboard semantic-colour pin extended. Full suite green per variant (2,443 each, 0
+failures, +16 over the pre-round 2,427). Docs ride this commit; the concluding bump 1.5.1 -> 1.5.2
+(685 -> 686) rides its own commit after the green suite, before the device-glance build
+(rules/version-bump.md; the RELEASE variant for the glance - the certificate must match the
+installed app). Device round (M0, from the plan): installed model + active C-06 - type a word that
+triggers refines; the chips only the LLM supplied stand amber while dict/learned chips stay
+unchanged, a skin switch keeps the role, the dark theme reads cleanly. The plan's header carries
+the running milestone statuses; the plan stays in doc/plan/ until all milestones are accepted,
+then the git mv to done/ with the ABGESCHLOSSEN header. Push rides the user's explicit
+instruction.
