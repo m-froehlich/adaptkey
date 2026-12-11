@@ -958,7 +958,7 @@ gelöst.** Device-Runde: größtenteils bestätigt (Chips, Kontraktionen, stille
   (ABGESCHLOSSEN-Header, ein-Datei-git-mv), History §642 + Abschluss-Absatz. Thema geschlossen.
 
 
-- **D-650 [Passwortfelder-Hygiene: ein gemeinsamer `isPasswordField`-Feldbegriff in `onStartInput` (neben urlMode/emailMode, aus dem rohen InputType über `LoginFieldDetector.isPasswordField` - alle drei Passwort-Variantenfamilien inkl. VISIBLE_PASSWORD und Number-PIN), die ganze Auto-Space-Linie D-262/D-416/D-320 dort unterdrückt (kein Arming - das war schon geguardet - und kein verzögertes Einfügen mehr: die drei Materialisierungsstellen hinter dem neuen `DeferredSpacePolicy`-Gate), ausstehende Arming-Zustände sterben explizit beim Feldwechsel, und das M2-Audit über die ganze Mechanismus-Liste - Doppelt-Shift + D-646-Migration im Passwortfeld no-op, der Rest bestätigt-geguardet; D-150-Log-Ausschluss unberührt] - IMPLEMENTIERT, Geräte-Abnahme ausstehend (2026-12-11, Reihenfolge-Chip 15 der erweiterten Runde; Plan `password-field-hygiene.md` bleibt bis zur Geräte-Bestätigung in doc/plan/).**
+- **D-650 [Passwortfelder-Hygiene: ein gemeinsamer `isPasswordField`-Feldbegriff in `onStartInput` (neben urlMode/emailMode, aus dem rohen InputType über `LoginFieldDetector.isPasswordField` - alle drei Passwort-Variantenfamilien inkl. VISIBLE_PASSWORD und Number-PIN), die ganze Auto-Space-Linie D-262/D-416/D-320 dort unterdrückt (kein Arming - das war schon geguardet - und kein verzögertes Einfügen mehr: die drei Materialisierungsstellen hinter dem neuen `DeferredSpacePolicy`-Gate), ausstehende Arming-Zustände sterben explizit beim Feldwechsel, und das M2-Audit über die ganze Mechanismus-Liste - Doppelt-Shift + D-646-Migration im Passwortfeld no-op, der Rest bestätigt-geguardet; D-150-Log-Ausschluss unberührt] - RESOLVED, device-confirmed (2026-12-11, Gerätezyklus auf 1.5.1/685: "Perfekt. Geht alles. Bitte abschließen." - alle Geräteläufe bestätigt): Reihenfolge-Chip 15 der erweiterten Runde, Plan `password-field-hygiene.md` nach done/ verschoben (ABGESCHLOSSEN-Header).**
   Nutzer-Anfrage (2026-12-11): "Derzeit gibt es offenbar kein spezielles Handling für Abschlusszeichen wie den
   Punkt oder das Komma in Passwortfeldern. Wenn man in einem Passwortfeld einen Punkt oder ein Komma eingibt,
   wird dahinter ein Leerzeichen erzeugt, zumindest bei Eingabe des Folgezeichens. Das ist natürlich sehr
@@ -1032,6 +1032,14 @@ gelöst.** Device-Runde: größtenteils bestätigt (Chips, Kontraktionen, stille
   gelerntes Wort daneben doppelt_shift-tauglich wie bisher. Plan-Header IMPLEMENTIERT mit Geräte-Abnahme
   ausstehend; nach der Nutzer-Bestätigung git mv nach done/ (ABGESCHLOSSEN-Header). Push führt der Nutzer
   selbst.
+  Abschluss (2026-12-11, 1.5.1/685): "Perfekt. Geht alles. Bitte abschließen." - alle Geräteläufe bestätigt
+  (Punkt/Komma + Folgezeichen ohne Space im Passwortfeld; a.b/a,b durchgetippt bleibt exakt; das normale
+  Feld daneben unverändert; Gelernt-Editor ohne Passwort-Inhalte; Leiste ohne Passwort-Zeichen; Feldwechsel
+  lässt ausstehende Spaces sterben; Doppelt-Shift im Passwortfeld tut nichts). Keine Probleme auf dem
+  Glance-Build (RELEASE-Variante, Zertifikat passend zur installierten App; sha256
+  f80424eaf992efe9cf7a00e889648a55b156ed8eeea4fb5b35a328bda72fc0f7, 37.467.993 Bytes, aapt2-verifiziert
+  685/1.5.1). Plan `password-field-hygiene.md` nach done/ verschoben (ABGESCHLOSSEN-Header,
+  ein-Datei-git-mv), History §645 + Abschluss-Absatz. Thema geschlossen.
 
 - **D-649 [Tippzonen-Lernen konvergent statt fransend: Seed-Anker (Virtuellmasse 25 im Update-Nenner - verdünnt Neuevidenz dauerhaft, löscht nie, der Erstsatz-Blitz ist tot), Rückfeder (Taps nahe dem Seed-Strikepoint ziehen Mitte und Varianz-Überschuss distanz-proportional Richtung Seed, Gate 0.25 des Halbmaßes, Gains 0.08/0.05 - echter Bias außerhalb des Gates unberührt), horizontaler Deckel überall (0.3 wie D-397 vertikal, aus der live-Geometrie abgeleitet, die sechs 0.25-Paare bleiben), T-06 zeigt Seed-Ring + Spannungslinie; ANALYSE-ERST-Chip: Phase 1 als Plan-Addendum ohne Code, Umsetzung erst nach Nutzer-Freigabe (Variante C - Go)] - RESOLVED, device-confirmed (2026-12-11, Gerätezyklus auf 1.5.0/684: "Das Feature können wir erstmal abhaken. Das muss sich ohnehin langfristig bewähren. Es treten soweit keine Probleme auf." - Abnahme mit bewusstem Langzeit-Vorbehalt; Chip 10/D-641 bleibt bewusst für den Schlussakt geparkt).**
   Nutzer-Anfrage (2026-12-10): "Das Lernverhalten der Tippzonen müssen wir generell überdenken. Derzeit führt das

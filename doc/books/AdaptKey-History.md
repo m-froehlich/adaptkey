@@ -30407,3 +30407,14 @@ before the device-glance build (rules/version-bump.md; the RELEASE variant for t
 certificate must match the installed app). The plan's header flips to IMPLEMENTIERT with the device
 acceptance pending; the plan stays in doc/plan/ until the user confirms - then the git mv to done/
 with the ABGESCHLOSSEN header. Push rides the user's explicit instruction.
+
+Device round (2026-12-11, 1.5.1/685): the user confirms - "Perfekt. Geht alles. Bitte abschließen."
+- all the device checks green on the glance build (RELEASE variant, the certificate matching the
+installed app; sha256 f80424eaf992efe9cf7a00e889648a55b156ed8eeea4fb5b35a328bda72fc0f7,
+37,467,993 bytes, aapt2-verified 685/1.5.1): a password field typed through a period or comma grows
+no trailing space, typing straight through "a.b"/"a,b" leaves the value exact, the normal field
+beside it keeps the auto-space exactly as before, the Learned Words editor holds nothing from the
+password field, the bar mirrors no password characters, a normal-field -> password-field switch
+lets pending spaces die with the space dot, and a double-shift in the password field does nothing.
+Plan `password-field-hygiene.md` moves to done/ as the one-file git mv with the ABGESCHLOSSEN
+header (folder and header in sync per the plan README's rule 9, nothing else changes). Theme closed.

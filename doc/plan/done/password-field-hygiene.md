@@ -1,8 +1,11 @@
 # AdaptKey — Plan: Passwortfelder-Hygiene (kein Auto-Space, keine Lern-/Anzeige-Nebenwirkungen)
 
-**Status: IMPLEMENTIERT (2026-12-11, Reihenfolge-Chip 15 der erweiterten Runde) — Geräte-Abnahme
-ausstehend; der Plan bleibt bis zur Nutzer-Bestätigung in `doc/plan/` (dann `git mv` nach `done/` mit
-ABGESCHLOSSEN-Header). Geräteliste in §3, Audit-Addendum in §4.**
+**Status: ABGESCHLOSSEN (2026-12-11, device-confirmed auf 1.5.1/685: "Perfekt. Geht alles. Bitte
+abschließen." - alle Geräteläufe bestätigt: Punkt/Komma + Folgezeichen ohne Space im Passwortfeld,
+a.b/a,b durchgetippt bleibt exakt, das normale Feld daneben unverändert, der Gelernt-Editor ohne
+Passwort-Inhalte, die Leiste ohne Passwort-Zeichen, der Feldwechsel lässt ausstehende Spaces sterben,
+der Doppelt-Shift tut nichts im Passwortfeld). Umsetzung als Reihenfolge-Chip 15 der erweiterten
+Runde; Geräteliste in §3, Audit-Addendum in §4.**
 
 Origin: Nutzer-Anfrage (2026-12-11): „Derzeit gibt es offenbar kein spezielles Handling für Abschlusszeichen
 wie den Punkt oder das Komma in Passwortfeldern. Wenn man in einem Passwortfeld einen Punkt oder ein Komma
