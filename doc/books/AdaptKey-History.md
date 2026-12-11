@@ -30919,3 +30919,31 @@ eines grünen " (amber genitive chips beside the white own bigrams), "Ich habe d
 chips), "Wir treffen uns am " (amber "Freitag"/"Bahnhof"-class), and refine amber on "Anstri" /
 "Regenb". Amber only for LLM-only words - agreement stays white. Push rides the user's explicit
 instruction.
+
+---
+
+## §654 - the fp32 logits read as fp16 halves: the argmax goes dtype-aware (device round, finding 7)
+
+Two steps forward, both with names. The position_ids fix held - the model actually COMPUTES now - and
+the next layer opened with its own precise name: `OrtException: ORT_INVALID_ARGUMENT ... embed_tokens/Gather
+... indices element out of data bounds, idx=89320 must be within the inclusive range [-49152, 49151]`.
+The vocabulary is 49152; the index is almost exactly twice that. Reading: this q4f16 export's logits
+output is FLOAT32, not FLOAT16 - the argmax read them as fp16 halfwords, which doubled the apparent
+vocabulary (2 x 49152 = 98304, and 89320 sits inside that ghost range) and let it pick an index out of
+thin air, which embed_tokens then rejected. The bars the user saw during this round were therefore,
+correctly, pure bigram/learned-relic content - no LLM output anywhere, because every generation failed.
+
+The fix makes the argmax dtype-aware: the session queries its own output info once (`getOutputInfo`) -
+FLOAT16 keeps the original fp16-shorts path (Fp16.toFloat), anything else reads plain floats - and the
+pure `argmax(buffer, seqLen, halfPrecision)` helper is pinned in both dtype paths (a float32 buffer
+with the max at a known index in the last position; an fp16 buffer with literal half-bit patterns
+0x3C00/0x4200/0x4000). OnnxCausalLmSessionTest +2.
+
+Full suite green (debug variant, 0 failures). Bump 1.5.12 -> 1.5.13 (696 -> 697) rides its own commit
+- the 696 round (position_ids) rides along. The device cycle installs 697 FRESH and finally drives the
+truth sentences: "Der Anstrich eines grünen " (amber genitive chips beside the white own bigrams),
+"Ich habe den " (amber accusative chips), "Wir treffen uns am " (the Freitag/Bahnhof-class), and
+refine amber on "Anstri" / "Regenb". The judges in the log are now `tier3NextWord: answer ... raw=...`
+and `ms=... amber=... amberInBar=...` - if the raw texts were valid tokens but nonsense, that would be
+model quality, not infrastructure; the next station after that would be the prompt round (ChatML
+template + answer discipline). Push rides the user's explicit instruction.

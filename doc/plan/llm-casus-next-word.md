@@ -300,6 +300,21 @@ Die §2-Fragen sind entschieden; M0–M3 bauen gegen genau diese Antworten:
   „Der Anstrich eines grünen " (amber Genitiv-Chips neben den eigenen Bigrammen), „Ich habe den "
   (amber Akkusativ-Chips), „Wir treffen uns am " (amber „Freitag"/„Bahnhof"-Klasse); Refine: „Anstri"
   / „Regenb" tippen → amber Vervollständigungen. Amber nur für LLM-only-Wörter — Agreement bleibt weiß.
+- **Geräterunde, Befund 7 (2026-12-11, 1.5.12/696) + Logits-Dtype:** zwei Schritte weiter mit Namen:
+  die position_ids-Reparatur greift (das Modell RECHNET jetzt), und die nächste Schicht legt sich offen —
+  `OrtException: ORT_INVALID_ARGUMENT ... embed_tokens/Gather ... indices element out of data bounds,
+  idx=89320 must be within [-49152, 49151]`. Vokabular 49152, Index ~2×49152: die Logits-Ausgabe des
+  q4f16-Exports ist FLOAT32, nicht FLOAT16 — der Argmax las sie als fp16-Halbwords, verdoppelte das
+  scheinbare Vokabular und wählte 89320 aus dem Nichts, das embed_tokens zurückwies. (Die sichtbaren
+  Leisten waren folgerichtig reine Bigramm-/Relikt-Inhalte, kein LLM.) Fix: dtype-bewusster Argmax —
+  der Session wird der Ausgabetyp abgefragt (getOutputInfo), FLOAT16 geht den alten fp16-Pfad,
+  alles andere liest plain Floats; der pure `argmax`-Helfer ist gepinnt. Tests:
+  `OnnxCausalLmSessionTest` +2 (float32- und fp16-Pfad je ein Pin). Bump 1.5.12 -> 1.5.13 (696 -> 697)
+  als eigener Commit. Gerät: 697 frisch installieren — die WAHRHEITSSÄTZE fahren: „Der Anstrich eines
+  grünen " (amber Genitiv-Chips neben den weißen Bigrammen), „Ich habe den " (amber Akkusativ-Chips),
+  „Wir treffen uns am " (amber „Freitag"/„Bahnhof"-Klasse); Refine „Anstri"/„Regenb". Im Log sind
+  jetzt `tier3NextWord: answer … raw=…` und `ms=… amber=… amberInBar=…` die Richter — wenn die raw
+  Texte Unsinn wären (Valid-token, sinnfrei), wäre das Modellqualität statt Infrastruktur.
 - Gerät (M0): installiertes Modell + aktives C-06 → Wort tippen, das Refines auslöst → LLM-Chips stehen
   amber, dict-/learned-Chips unverändert, Skin-Wechsel hält die Rolle, dunkles Theme liest sich sauber.
 - Gerät (M1-M3): "Ich habe den" → amber Chip mit akkusativisch-maskuliner Fortsetzung; Annahme lernt das

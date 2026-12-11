@@ -1222,6 +1222,18 @@ gelöst.** Device-Runde: größtenteils bestätigt (Chips, Kontraktionen, stille
   installieren, Next-Word-Setting AN — Beispielsätze: „Der Anstrich eines grünen " / „Ich habe den "
   / „Wir treffen uns am " (amber LLM-only-Chips neben den weißen Bigrammen); Refine „Anstri"/„Regenb"
   → amber Vervollständigungen. Push fährt der Nutzer.
+  Geräterunde Befund 7 (2026-12-11, 1.5.12/696): zwei Schritte weiter mit Namen — die position_ids-
+  Reparatur greift (das Modell rechnet), und die nächste Schicht legt sich offen: `OrtException:
+  ORT_INVALID_ARGUMENT ... embed_tokens/Gather ... idx=89320 must be within [-49152, 49151]`.
+  Vokabular 49152, Index ~2×49152: die Logits des q4f16-Exports sind FLOAT32, nicht FLOAT16 — der
+  Argmax las fp16-Halbwords, verdoppelte das scheinbare Vokabular und wählte aus dem Nichts (die
+  sichtbaren Leisten waren reine Bigramm-/Relikt-Inhalte). Fix: dtype-bewusster Argmax — der Session
+  wird der Ausgabetyp abgefragt (getOutputInfo), FLOAT16 geht den alten Pfad, alles andere liest
+  plain Floats; der pure argmax-Helfer ist gepinnt. Tests: OnnxCausalLmSessionTest +2 (float32- und
+  fp16-Pfad). Bump 1.5.12 -> 1.5.13 (696 -> 697) als eigener Commit. Gerät: 697 frisch installieren —
+  die WAHRHEITSSÄTZE fahren („Der Anstrich eines grünen " / „Ich habe den " / „Wir treffen uns am "),
+  Refine „Anstri"/„Regenb"; die Log-Richter sind jetzt `answer … raw=…` und `ms=… amber=…
+  amberInBar=…`. Push fährt der Nutzer.
   Geräterunde Befund 5 (2026-12-11, 1.5.10/694): „Bereit" mit Substanz (built=true) — und die Tastatur
   stürzt bei jedem zweiten Zeichen ab (Prozesstod ohne Java-Spur; Restart-Schleife mit vier
   Provider-Bauten pro Sekunde). Die erste Generierung auf dem Gerät ist tödlich; das App-Log kann
