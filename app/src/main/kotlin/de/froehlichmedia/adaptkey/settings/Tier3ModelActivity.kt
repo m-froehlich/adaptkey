@@ -9,6 +9,8 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.provider.OpenableColumns
+import android.util.Log
 import android.view.View
 import android.widget.Button
 import android.widget.TextView
@@ -19,12 +21,15 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import de.froehlichmedia.adaptkey.R
 import de.froehlichmedia.adaptkey.download.DownloadFileSupport
+import de.froehlichmedia.adaptkey.prediction.Tier3ModelFiles
 import de.froehlichmedia.adaptkey.prediction.onnx.Tier3ModelInstaller
 import de.froehlichmedia.adaptkey.prediction.onnx.Tier3ModelStorage
 import de.froehlichmedia.adaptkey.prediction.onnx.Tier3RuntimeState
+import java.util.Locale
 
 /**
- * Model-import screen for the optional tier-3 mini-LLM (§9 / C-06).
+ * Model-import screen for the optional tier-3 mini-LLM (§9 / C-06; the qwen3-model-transfer plan,
+ * M4: the Qwen3-0.6B-Base Q4_K_M GGUF).
  *
  * The app has no internet permission, so the network step is delegated to the browser: "download" opens
  * the model URL, the user's browser fetches the file, and "import" then locates it and copies it into
@@ -37,12 +42,18 @@ import de.froehlichmedia.adaptkey.prediction.onnx.Tier3RuntimeState
  * (D-386's folder-grant automation turned out to be unusable on a real device; [DownloadFileSupport]'s
  * post-import cleanup is still shared by both screens). D-640: no extras on the picker intent - the
  * former Downloads hint is gone there too, the picker starts on its own Recent root (newest first).
+ *
+ * The plan's single download button (call 1): one model tier - the pinned Q4_K_M GGUF of the 0.6B;
+ * the quality-tier evaluation happens after the first Qwen3 F-Droid release. The import validates the
+ * picked file's GGUF magic and size floor BEFORE the long copy (one cheap extra stream open), and on
+ * success removes the legacy ONNX slot file automatically - the plan's user requirement: the old
+ * ~273 MB / ~1.1 GB file never lingers beside the new one; the freed bytes travel in the success toast
+ * and the log line.
  */
 class Tier3ModelActivity : SettingsScreenActivity() {
     
     private lateinit var statusView: TextView
     private lateinit var downloadButton: Button
-    private lateinit var downloadLargeButton: Button
     private lateinit var importButton: Button
     private lateinit var removeButton: Button
     private var busy = false
@@ -80,14 +91,10 @@ class Tier3ModelActivity : SettingsScreenActivity() {
         
         statusView = findViewById(R.id.tier3_status)
         downloadButton = findViewById(R.id.tier3_download)
-        downloadLargeButton = findViewById(R.id.tier3_download_large)
         importButton = findViewById(R.id.tier3_import)
         removeButton = findViewById(R.id.tier3_remove)
         
         downloadButton.setOnClickListener { openDownloadPage(MODEL_URL) }
-        // D-641 finding 11: the larger SmolLM2-1.7B-Instruct variant - same interface, sharper model,
-        // ~1.1 GB download and a slower decode; the import flow is shared unchanged.
-        downloadLargeButton.setOnClickListener { openDownloadPage(MODEL_URL_LARGE) }
         importButton.setOnClickListener { startImport() }
         removeButton.setOnClickListener { removeModel() }
         
@@ -124,13 +131,25 @@ class Tier3ModelActivity : SettingsScreenActivity() {
     }
     
     /**
-     * D-386/D-413: now called already on the picker callback's own background thread (never spawns its
-     * own), and deletes the picked model file afterward when it is recent enough ([DownloadFileSupport.
-     * deleteIfRecentlyCreated]).
+     * The M4 import flow: validate GGUF magic and size floor on one cheap stream pass BEFORE the long
+     * copy, install atomically, then remove the legacy ONNX slot file automatically and report the freed
+     * bytes (the plan's user requirement - the old file never lingers). D-386/D-413: called already on the
+     * picker callback's own background thread (never spawns its own), and deletes the picked model file
+     * afterward when it is recent enough ([DownloadFileSupport.deleteIfRecentlyCreated]).
      *
      * @param uri the picked model file to import
      */
     private fun importModel(uri: Uri) {
+        val validation = validatePickedFile(uri)
+        if (!validation.first) {
+            runOnUiThread {
+                setBusy(false)
+                Toast.makeText(this, R.string.c06_model_import_wrong_file, Toast.LENGTH_LONG).show()
+                refresh()
+            }
+            return
+        }
+        var freedLegacyBytes = 0L
         val result = runCatching {
             contentResolver.openInputStream(uri).use { input ->
                 requireNotNull(input) { "cannot open $uri" }
@@ -142,13 +161,73 @@ class Tier3ModelActivity : SettingsScreenActivity() {
             // D-641 finding 5: a freshly imported model is the crash guard's own recovery path - the
             // generation history clears, granting one fresh trial regardless of past crashes.
             Tier3RuntimeState.clearGenerationHistory(this)
+            // The plan's M4 cleanup: the legacy ONNX slot file leaves with the GGUF's arrival - the
+            // runtime cannot load it any more, and it must never linger unused.
+            freedLegacyBytes = Tier3ModelInstaller.clearLegacy(Tier3ModelStorage.modelDir(this))
+            Log.i(
+                "AdaptKeyLlm",
+                "tier3 import: gguf ok bytes=" + result.getOrDefault(0L) +
+                    " legacyFreedBytes=" + freedLegacyBytes
+            )
         }
         runOnUiThread {
             setBusy(false)
-            val message = if (result.isSuccess) R.string.c06_model_imported else R.string.c06_model_import_failed
-            Toast.makeText(this, message, Toast.LENGTH_LONG).show()
+            val message = when {
+                result.isFailure -> R.string.c06_model_import_failed
+                freedLegacyBytes > 0 -> R.string.c06_model_imported_freed
+                else -> R.string.c06_model_imported
+            }
+            if (result.isSuccess && freedLegacyBytes > 0) {
+                Toast.makeText(
+                    this,
+                    getString(message, formatMb(freedLegacyBytes)),
+                    Toast.LENGTH_LONG
+                ).show()
+            } else {
+                Toast.makeText(this, message, Toast.LENGTH_LONG).show()
+            }
             refresh()
         }
+    }
+    
+    /**
+     * Validates the picked file before the long copy: the GGUF magic on the first bytes, and the
+     * size sanity floor against the picker-reported size when the provider reports one (a missing
+     * size report never blocks - the floor's job is rejecting garbage, not policing providers).
+     *
+     * @return (valid, reportedSizeBytes) - the size is the picker's own report, or null when none
+     */
+    private fun validatePickedFile(uri: Uri): Pair<Boolean, Long?> {
+        return runCatching {
+            var magicOk = false
+            var reportedSize: Long? = null
+            contentResolver.openInputStream(uri)?.use { input ->
+                val header = ByteArray(Tier3ModelFiles.GGUF_MAGIC.length)
+                var read = 0
+                while (read < header.size) {
+                    val n = input.read(header, read, header.size - read)
+                    if (n < 0) {
+                        break
+                    }
+                    read += n
+                }
+                magicOk = Tier3ModelFiles.isGguf(header.copyOf(read))
+            } ?: return@runCatching false to null
+            contentResolver.query(uri, arrayOf(OpenableColumns.SIZE), null, null, null)?.use { cursor ->
+                if (cursor.moveToFirst()) {
+                    val index = cursor.getColumnIndex(OpenableColumns.SIZE)
+                    if (index >= 0 && !cursor.isNull(index)) {
+                        reportedSize = cursor.getLong(index)
+                    }
+                }
+            }
+            val sizeOk = reportedSize == null || Tier3ModelFiles.passesSizeSanity(reportedSize!!)
+            (magicOk && sizeOk) to reportedSize
+        }.getOrDefault(false to null)
+    }
+    
+    private fun formatMb(bytes: Long): String {
+        return String.format(Locale.getDefault(), "%.0f MB", bytes / (1024.0 * 1024.0))
     }
     
     private fun removeModel() {
@@ -160,7 +239,6 @@ class Tier3ModelActivity : SettingsScreenActivity() {
     private fun setBusy(value: Boolean) {
         busy = value
         downloadButton.isEnabled = !value
-        downloadLargeButton.isEnabled = !value
         importButton.isEnabled = !value
         removeButton.isEnabled = !value
     }
@@ -170,7 +248,9 @@ class Tier3ModelActivity : SettingsScreenActivity() {
         // D-641 finding 3: the file alone is not the truth - a model whose runtime build failed reads as
         // failed here (with the short error), never as a ready-looking "installed".
         val failure = if (installed) Tier3RuntimeState.failure(this) else null
+        val legacyPresent = Tier3ModelFiles.isLegacyModelPresent(Tier3ModelStorage.modelDir(this))
         statusView.text = when {
+            !installed && legacyPresent -> getString(R.string.c06_model_legacy_hint)
             !installed -> getString(R.string.c06_model_absent)
             failure != null -> getString(R.string.c06_model_runtime_failed) + "\n" + failure
             else -> getString(R.string.c06_model_present)
@@ -180,18 +260,13 @@ class Tier3ModelActivity : SettingsScreenActivity() {
     
     companion object {
         
-        // Public, stable Hugging Face URL of the quantised SmolLM2-360M model graph (Apache-2.0).
-        private const val MODEL_URL =
-            "https://huggingface.co/HuggingFaceTB/SmolLM2-360M-Instruct/resolve/main/onnx/model_q4f16.onnx?download=true"
-        
         /**
-         * D-641 finding 11: the larger sibling of the same export family (same tokenizer, same graph
-         * interface) - ~4x the parameters for sharper continuations, ~1.1 GB download and a slower
-         * decode. The session derives the architecture from the model itself, so the swap is just this
-         * file.
+         * Public, stable Hugging Face URL of the pinned Qwen3-0.6B-Base Q4_K_M GGUF (Apache-2.0; the
+         * mradermacher conversion, the plan's chosen one - exactly 396,704,960 bytes ~378 MB, sha256
+         * 1c728e4fe4abb28cde33b59cd66396e62b2ef755f53db44cdb54e9655b863782, verified on HF).
          */
-        private const val MODEL_URL_LARGE =
-            "https://huggingface.co/HuggingFaceTB/SmolLM2-1.7B-Instruct/resolve/main/onnx/model_q4f16.onnx?download=true"
+        private const val MODEL_URL =
+            "https://huggingface.co/mradermacher/Qwen3-0.6B-Base-GGUF/resolve/main/Qwen3-0.6B-Base.Q4_K_M.gguf?download=true"
         
         /**
          * D-433-followup: the mini-LLM's full value-proposition explanation, shown as a plain dialog rather

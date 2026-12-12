@@ -3,6 +3,7 @@
 
 package de.froehlichmedia.adaptkey.prediction.onnx
 
+import de.froehlichmedia.adaptkey.prediction.Tier3ModelFiles
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -34,7 +35,7 @@ class Tier3ModelStorageRoboTest {
         Tier3ModelInstaller.install(ByteArrayInputStream(data), dir)
         
         assertTrue(Tier3ModelStorage.isModelInstalled(context))
-        assertArrayEquals(data, File(dir, "model.onnx").readBytes())
+        assertArrayEquals(data, File(dir, Tier3ModelFiles.MODEL_FILE).readBytes())
         
         assertTrue(Tier3ModelInstaller.clear(dir))
         assertFalse(Tier3ModelStorage.isModelInstalled(context))

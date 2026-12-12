@@ -59,4 +59,28 @@ class Tier3ModelInstallerTest {
     fun `clear on an empty directory reports nothing removed`(@TempDir dir: File) {
         assertFalse(Tier3ModelInstaller.clear(dir))
     }
+    
+    @Test
+    fun `clearLegacy removes the legacy ONNX slot file and reports its bytes - qwen3-model-transfer M4`(@TempDir dir: File) {
+        val legacy = File(dir, Tier3ModelFiles.LEGACY_MODEL_FILE)
+        legacy.writeBytes(ByteArray(1024))
+        assertEquals(1024L, Tier3ModelInstaller.clearLegacy(dir))
+        assertFalse(legacy.exists())
+        assertEquals(0L, Tier3ModelInstaller.clearLegacy(dir))
+    }
+    
+    @Test
+    fun `clearLegacy leaves the GGUF slot untouched and sweeps the legacy part file`(@TempDir dir: File) {
+        val gguf = File(dir, Tier3ModelFiles.MODEL_FILE)
+        gguf.writeBytes(byteArrayOf(1, 2, 3))
+        File(dir, Tier3ModelFiles.LEGACY_MODEL_FILE + ".part").writeBytes(ByteArray(512))
+        assertEquals(512L, Tier3ModelInstaller.clearLegacy(dir))
+        assertTrue(gguf.exists())
+        assertFalse(File(dir, Tier3ModelFiles.LEGACY_MODEL_FILE + ".part").exists())
+    }
+    
+    @Test
+    fun `clearLegacy on an empty directory frees nothing`(@TempDir dir: File) {
+        assertEquals(0L, Tier3ModelInstaller.clearLegacy(dir))
+    }
 }

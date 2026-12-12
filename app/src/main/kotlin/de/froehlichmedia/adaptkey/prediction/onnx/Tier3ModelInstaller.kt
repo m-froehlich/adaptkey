@@ -54,4 +54,26 @@ object Tier3ModelInstaller {
         File(modelDir, Tier3ModelFiles.MODEL_FILE + TEMP_SUFFIX).delete()
         return File(modelDir, Tier3ModelFiles.MODEL_FILE).delete()
     }
+    
+    /**
+     * Removes the legacy ONNX slot file (and any leftover temporary file of its own) - the
+     * qwen3-model-transfer plan's M4 cleanup: the successful GGUF import calls this, so the old
+     * ~273 MB / ~1.1 GB file never lingers beside the new one (the user's explicit requirement).
+     *
+     * @param modelDir the private model directory
+     * @return the number of bytes freed (0 when nothing legacy was present)
+     */
+    fun clearLegacy(modelDir: File): Long {
+        var freed = 0L
+        for (name in arrayOf(Tier3ModelFiles.LEGACY_MODEL_FILE, Tier3ModelFiles.LEGACY_MODEL_FILE + TEMP_SUFFIX)) {
+            val file = File(modelDir, name)
+            if (file.isFile) {
+                val length = file.length()
+                if (file.delete()) {
+                    freed += length
+                }
+            }
+        }
+        return freed
+    }
 }
