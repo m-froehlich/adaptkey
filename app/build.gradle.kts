@@ -554,8 +554,22 @@ android {
         // (706 -> 707). The device cycle re-reads the ms=/raw= lines: the latency must drop into the
         // visibility range, and the answer quality gets its fair judgment only on the fast loop. No
         // other change - the APK follows this commit. Push rides the user's explicit instruction.
-        versionCode = 707
-        versionName = "1.5.23"
+        // Version bump 1.5.23 -> 1.5.24 (707 -> 708): the Qwen3 device-round-2 hotfix (the qwen3-model-
+        // transfer plan, D-652: the user's Gemini hint settled the quality mystery - the GPT-2-style BPE
+        // tokenizers carry their word-boundary distribution on the Ġ pieces; a context fed WITH its
+        // trailing space consumes the boundary and collapses the continuation into web text ("10x10
+        // Zoll Quadrats..." was the phone's exact output, desktop-reproduced via llama-server
+        // /completion), while the SAME file without the trailing space continues "eines grünen" with
+        // casus-perfect Genitiv German (" Reißverschlusses ist ein Zeichen für eine gute Qualität");
+        // the provider trims the trailing space off the aligned window before the sync, the M3 prime
+        // syncs the same trimmed shape, no JNI change). Code + tests committed green in the preceding
+        // commits (the trimmed-sync pins; full suite green, 2508 tests, 0 failures). One bump for the
+        // device glance as its own commit, per rules/version-bump.md. Patch step within the 1.5.x
+        // scheme (1.5.23 -> 1.5.24); versionCode simply keeps counting up (707 -> 708). The device
+        // cycle reads the casus continuations - the quality proof the D-641 round dreamed of. No
+        // other change - the APK follows this commit. Push rides the user's explicit instruction.
+        versionCode = 708
+        versionName = "1.5.24"
         // The qwen3-model-transfer round (M1/M5): the abiFilters now scope the app's OWN native library
         // (libadaptkey_llm.so, the llama.cpp runtime) - keep only the ABIs real phones use (arm64 +
         // 32-bit arm). Device testing of tier 3 therefore needs an arm device, not an x86_64 emulator.
