@@ -480,8 +480,22 @@ android {
         // rules/version-bump.md. Patch step within the 1.5.x scheme (1.5.17 -> 1.5.18); versionCode
         // simply keeps counting up (701 -> 702). The APK follows this commit. Push rides the user's
         // explicit instruction.
-        versionCode = 702
-        versionName = "1.5.18"
+        // Version bump 1.5.18 -> 1.5.19 (702 -> 703): the model-transfer M2 bump (the qwen3-model-
+        // transfer plan, D-652: LlamaTier3Provider at the unchanged Tier3Provider seam - the next-word
+        // and refine tasks run as raw continuations over the persistent KV cache, predictFamily stays
+        // EMPTY per the plan's section-3.8 call, and the service wiring swaps OnnxTier3Provider out at
+        // the same places: provider build, reconcile, destroy, both dispatches; orchestrator, merge,
+        // amber, parsers, gates and diagnose lines untouched - the Befund-11-Grundsatz holds into the
+        // new runtime). Code + tests committed green in the preceding commits (8 new provider pins over
+        // a real engine on the scripted fake native; full suite green, 2526 tests, 0 failures). One
+        // bump for the device glance as its own commit, per rules/version-bump.md. Patch step within
+        // the 1.5.x scheme (1.5.18 -> 1.5.19); versionCode simply keeps counting up (702 -> 703). The
+        // device cycle installs 703 FRESH, imports the Qwen3-0.6B-Base Q4_K_M GGUF (378 MB) into the
+        // single slot, and reads the load line plus the ms=/raw= lines - the latency lever's proof
+        // (the LCP append against the measured ~1 s ONNX prefill) and the value question. No other
+        // change - the APK follows this commit. Push rides the user's explicit instruction.
+        versionCode = 703
+        versionName = "1.5.19"
         // The ONNX Runtime native libs (tier-3 mini-LLM) ship per ABI; keep only the ones real phones
         // use (arm64 + 32-bit arm), dropping the emulator-only x86/x86_64 libs (~43 MB). Device testing
         // of tier 3 therefore needs an arm device, not an x86_64 emulator.
