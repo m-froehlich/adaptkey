@@ -1011,6 +1011,38 @@ gelöst.** Device-Runde: größtenteils bestätigt (Chips, Kontraktionen, stille
   assembleRelease grün (Native-Build beide ABIs). Der Geräte-Glance: 703 installieren, das
   Qwen3-Q4_K_M-GGUF (378 MB) in den Single-Slot importieren, Load-Zeile + ms=/raw=-Zeilen lesen.
 
+  Umsetzung M3 (2026-12-12): der debounced Caret-Prime hält den persistenten Cache am echten
+  Editor-Text - er reitet den EINEN Caret-Sammelpunkt des Service (`scheduleReclaimAndChipRefresh`:
+  der collapsed-caret-EXTERNAL-Zweig, der composing-leer-Reactive-Pfad, der Shift-only-Zweig der
+  reclaim-unterdrückten Felder und der Initial-Focus-Pfad landen dort alle), entkoppelt auf
+  EIGENEN 180 ms (§3.2-Zahl, bewusst nicht der 100-ms-Reclaim-Beat) und läuft exakt die Sync
+  eines Requests, vorgezogen in die Caret-Ruhe - der nächste Request zahlt nur Append-Kosten,
+  und ein Caret-Sprung, der Text hinter sich gelassen hat, kürzt bevor eine veraltete Fortsetzung
+  gefragt werden kann. Die Sync-Ziele entstehen mit DENSELBEN puren Buildern und Eingaben wie die
+  Dispatches (Parität per Konstruktion, §3.1): composing leer -> die Wortende-Form (die geteilte
+  Lookback-Lesung, satzaligniert exakt wie `Tier3NextWordPrompt.build`); Composing-Token live ->
+  die Refine-Form (`tokenContextBefore` + Token, byte-identisch zur Dispatch-Konstruktion -
+  `tokenContextBefore` wurde am Token-Start aus der echten InputConnection gelesen, und ein
+  stabiles Composing beweist den unveränderten Editor-Text davor; jede externe Änderung reißt
+  den Token ab in den leeren Fall). Der Prime IST Native-Inferenz (er kann decodieren) und
+  beantwortet daher das Request-Gate-Set frisch zur Schedule- UND Lauf-Zeit (`Tier3CacheSyncPolicy`:
+  Provider da, die D-650-Passwort-Absolute - ein Passwortfeld unterdrückt den Prime komplett,
+  nicht gebunden an die Reclaim-Feldart-Unterdrückung -, Crash-Guard, C-06 DISABLED,
+  Batteriesparmodus) und reitet den In-Flight-Marker des Guards wie jeder Native-Run; bewusst
+  NICHT am Next-Word-Schalter gekoppelt (der Refine antwortet mit ausgeschalteter Leiste weiter
+  allein an C-06). Die Cursor-Control-Geste und das Clipboard-Peek-Fenster überspringen den
+  Prime über die eigenen Early-Returns des Sammelpunkts (der D-401-Nutzer-Call). Ehrliche
+  Scope-Notiz: eigene Edits des Service (G-02-Ganzwort-Löschung, Autocorrect-Replace) laufen als
+  Own-Edit-Echos in die bestehenden Truth-Checks - ihre Cache-Invalidierung passiert in der
+  eigenen Sync des nächsten Requests (seit M2 korrekt); M3 dient den caret-getriebenen Fällen,
+  die der Request-Pfad nicht kommen sehen kann. Tests: 7 JVM-Pins (`Tier3CacheSyncPolicyTest` -
+  die Gate-Matrix, die 180 ms) + 3 neue Provider-Pins (primeSync delegiert verbatim, null bei
+  fehlgeschlagener Sync ohne Verdict-Änderung, null wenn unavailable ohne Native-Aufrufe); der
+  service-seitige Verdrahtungs-Hook selbst bleibt harness-frei nach der No-Service-Harness-
+  Konvention - die Plan-Robo-Tests lösten sich in die extrahierte pure Policy plus die
+  Delegation-Pins auf (SwipeThreshold/DeferredSpacePolicy-Präzedenz), die Geräterunde ist die
+  Abnahme. Volle Suite grün (Debug-Variante, 2536 Tests, 0 Fehler).
+
 - **D-651 [Satzgrenze kappt die n-gram-Kette: ein committed Satz-Endzeichen (`.!?`) oder ein echter Zeilenumbruch
   räumt previousWord/previousPreviousWord, das erste Wort des Folgesatzes lernt kein Bigramm/Trigramm gegen das
   letzte Wort des Vorgängersatzes; die Schnitt-Frage ist wörtlich die der Auto-Caps-Bewaffnung (`sentenceStartBefore`

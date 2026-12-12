@@ -1,12 +1,13 @@
 # AdaptKey — Plan: Modell übertragen — Qwen3-0.6B-Base (GGUF/llama.cpp) ersetzt SmolLM2 (ONNX/ORT)
 
-**Status: IN ARBEIT — M1 + M2 abgeschlossen (M1: llama.cpp v1.1.1 vendored + eigene dünne JNI-Schicht +
+**Status: IN ARBEIT — M1 + M2 + M3 abgeschlossen (M1: llama.cpp v1.1.1 vendored + eigene dünne JNI-Schicht +
 LlamaNwpEngine-Wrapper; M2: LlamaTier3Provider an der bestehenden Naht, Next-Word/Refine als Roh-
 Fortsetzung über den persistenten KV-Cache, Merge/Amber/Gates unberührt, predictFamily = EMPTY;
-Build + Suite grün, 2026-12-12). Nächster Schritt: M3 (Cursor-/Reclaim-Invalidierung).
-§6-Calls mit dem Nutzer geklärt (2026-12-12); Plan auf V1-only umgestellt, FIM in
-`qwen3-fim-infill.md` ausgegliedert (Nutzer-Entscheid: zwei Pläne).
-Lizenz-Verifikation abgeschlossen (§2, grün).**
+M3: der debounced Caret-Prime hält den Cache am echten Editor-Text, 180 ms am gemeinsamen Caret-
+Sammelpunkt, mit den Request-Gates; Build + Suite grün, 2026-12-12). Nächster Schritt: M4
+(Modell-Screen, Download, Migration, Strings ×32, CREDITS). §6-Calls mit dem Nutzer geklärt
+(2026-12-12); Plan auf V1-only umgestellt, FIM in `qwen3-fim-infill.md` ausgegliedert
+(Nutzer-Entscheid: zwei Pläne). Lizenz-Verifikation abgeschlossen (§2, grün).**
 
 Origin: Nutzer-Auftrag (2026-12-12, übergeben per `scratchpad/modell-uebertragen-handoff.md` aus dem
 Vorgänger-Chat der D-641-Geräterunde): „Man braucht nicht unbedingt ein stärkeres Modell. Man braucht
