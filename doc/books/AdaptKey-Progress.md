@@ -1171,6 +1171,38 @@ gelöst.** Device-Runde: größtenteils bestätigt (Chips, Kontraktionen, stille
   müssen auf den Aktivzeilen erscheinen — ihre semantische Qualität ist die Eingabe der
   Modell-Entscheidungsrunde (Qwen3 halten vs. EuroLLM-1.7B).
 
+  Geräterunde 6 (712 → 1.5.29, History §674): das Nutzerurteil benannte alle drei Schmerzen
+  („auf der Stelle“, „oft gar keine Amber Chips“, „die Chips eines ganzen Satzes eingestreut“,
+  „die Latenz grenzwertig“) — und das Log legte den DESIGN-Fehler unter den fünf Filterrunden
+  frei: der Next-Word-Parser nahm die ersten K Wörter EINER greedy-Fortsetzung — das sind die
+  SEQUENZIELLEN Satzwörter, keine unabhängigen Predictionen (die gemessenen Chips
+  „Jahrhunderts, der, sich, mit“ nach „Das ist das Werk des“ sind die Wortpositionen 1-4 eines
+  Satzes; „des sich“ als nächstes Wort ist Unsinn) — und die Fortsetzungslänge machte jede
+  Antwort zu einer ~750-ms-Antwort (7-8 frische Decodes × ~100 ms; die Zwei-Stelligen-Zusage
+  hält für den Cache-Append — der Prime macht den Dispatch-Sync zum No-op — die Rollout-Decodes
+  sind die Latenz; die Antwort-Floor ist der eine Seed-Decode). DAS ALTERNATIVEN-ROLLOUT (das
+  C++-Redesign): die besten BUCHSTABEN-INITIALEN Start-Token der Seed-Verteilung (Ziffern und
+  Zeichensetzung können nicht chippen) sind die Kandidaten, jeder zu seinem Wortende vollendet.
+  Decode-sparsam über den Wort-Erweiterungs-Index (einmal beim Load gebaut: jede
+  Vocab-Piece-BODY — das Piece ohne sein führendes Leerzeichen, denn die mitten-im-Wort-
+  Fortsetzungen tragen keines — sortiert; ein Body, den der Tokenizer nicht erweitern kann, ist
+  ein VOLLSTÄNDIGES Wort und chippt mit NULL weiteren Decodes — die Prüfung ist exakt: ohne
+  längeren Body im Vocab muss jedes folgende Token ein neues Wort beginnen), erweiterbare
+  kosten einen Start-Decode plus begrenzte Completions (WORD_COMPLETION_TOKEN_CAP=4, die Ġ-
+  Konvention entscheidet: ein mitten-im-Wort-Stück trägt kein führendes Leerzeichen), und ein
+  Wort, das innerhalb der Cap nicht ENDet, wird VERWORFEN — ein unfertiges Wort ist nie ein
+  Chip (die „Ges“-Fragmentklasse stirbt an der Quelle). Typisch 1-3 Decodes (~200-400 ms) statt
+  7-12 (~750-800 ms); der all-trie-vollständige Fall ist der Seed-Decode allein (~150-250 ms).
+  Die Wörter sind UNABHÄNGIG — das Echo kann sich als wiederholte Zeile nicht mehr manifestieren,
+  der Satz-Streukram stirbt an der Quelle, und das Refine (topK=1) reitet denselben Mechanismus
+  (das beste Start-Token IST die Completion). Daneben: die Refine-Diagnose trägt jetzt die
+  LLM-EIGENEN Wörter (outcome.tier3) — die Runde-5-Zeile druckte das Merge und machte damit den
+  LLM-Beitrag unsichtbar (die pasteten „answer words=[den,denn,denen,…]“ waren reines Tier-1).
+  Tests unverändert grün (2531, 0 Fehler — das Native-Interface ist unberührt); der Native-Build
+  neu. Bump 1.5.28 → 1.5.29 (712 → 713). Die Geräterunde liest: das raw= ist jetzt die
+  leerzeichen-verbundenen Alternativen, die ms= muss auf 200-400 ms landen, und das tier3Refine
+  llm=[...] zeigt endlich, was das Refine-Modell sagt (die „Druckers“-Frage zur Tippanlaufzeit).
+
   Umsetzung M4 (2026-12-12): der Modell-Screen ist auf Qwen3 umgestellt - die gepinnte
   mradermacher-Q4_K_M-URL (auf HF nachverifiziert: 200 mit exakt 396,704,960 Bytes), EIN
   Download-Button (Call 1: der Befund-11-Zweitbutton und MODEL_URL_LARGE sind weg, die

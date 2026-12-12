@@ -69,6 +69,33 @@ Notiz-Aktivzeile erscheinen, Loops sterben als loop=1.
   Geräterunde liest conf=/echoDropped=/loop=/raw= und die neue tier3Refine-Zeile: die Chips
   müssen auf den Aktivzeilen erscheinen — ihre semantische Qualität ist die Eingabe der
   Modell-Entscheidungsrunde (Qwen3 halten vs. EuroLLM-1.7B).
+
+  Geräterunde 6 (712 → 1.5.29, History §674): das Nutzerurteil benannte alle drei Schmerzen
+  („auf der Stelle“, „oft gar keine Amber Chips“, „die Chips eines ganzen Satzes eingestreut“,
+  „die Latenz grenzwertig — ein Schnelltipper wartet nie so lange“), und das Log legte den
+  DESIGN-Fehler unter den fünf Filterrunden frei: der Next-Word-Parser nahm die ersten K Wörter
+  EINER greedy-Fortsetzung — das sind die SEQUENZIELLEN Satzwörter, keine unabhängigen
+  Predictionen (die gemessenen Chips „Jahrhunderts, der, sich, mit“ nach „Das ist das Werk des“
+  sind die Wortpositionen 1-4 eines Satzes), und die Fortsetzungslänge machte jede Antwort zu
+  einer ~750-ms-Antwort (7-8 frische Decodes × ~100 ms; die Zwei-Stelligen-Zusage hält für den
+  Cache-Append — der Prime macht den Dispatch-Sync zum No-op — die Rollout-Decodes sind die
+  Latenz). DAS ALTERNATIVEN-ROLLOUT (das C++-Redesign): die besten BUCHSTABEN-INITIALEN
+  Start-Token der Seed-Verteilung (Ziffern/Zeichensetzung können nicht chippen) sind die
+  Kandidaten, jeder zu seinem Wortende vollendet. Decode-sparsam über den Wort-Erweiterungs-
+  Index (einmal beim Load gebaut: jede Vocab-Piece-BODY sortiert; ein Body, den der Tokenizer
+  nicht mitten im Wort erweitern kann, ist ein VOLLSTÄNDIGES Wort und chippt mit NULL weiteren
+  Decodes — die Prüfung ist exakt, nicht heuristisch), erweiterbare kosten einen Start-Decode
+  plus begrenzte Completions, und ein Wort, das innerhalb der Cap nicht ENDet, wird VERWORFEN
+  (die „Ges“-Fragmentklasse stirbt an der Quelle). Typisch 1-3 Decodes (~200-400 ms); die
+  Wörter sind UNABHÄNGIG (das Echo kann sich als wiederholte Zeile nicht mehr manifestieren),
+  der Satz-Streukram stirbt an der Quelle, und das Refine (topK=1) reitet denselben Mechanismus.
+  Daneben: die Refine-Diagnose trägt jetzt die LLM-EIGENEN Wörter (outcome.tier3) — die Runde-5-
+  Zeile druckte das Merge, was den LLM-Beitrag unsichtbar machte (die pasteten
+  „answer words=[den,denn,denen,…]“ waren reines Tier-1). Suite unverändert grün (2531, 0
+  Fehler — das Native-Interface ist unberührt); der Native-Build neu. Bump 1.5.28 → 1.5.29
+  (712 → 713). Die Geräterunde liest: das raw= ist jetzt die leerzeichen-verbundenen
+  Alternativen, die ms= muss auf 200-400 ms landen, und das tier3Refine llm=[...] zeigt endlich,
+  was das Refine-Modell sagt (die „Druckers“-Frage zur Tippanlaufzeit).
 Geräterunde 3 (709, History §671): die Hebel funktionieren MECHANISCH (Echo gefangen:
 echoDropped=3 bei conf=0.33; sechs von acht Antworten am Seed gestoppt, null Rollout-Decodes)
 — aber der Floor 0.10 fraß die gute Klasse: der desktop-verifizierte Kasus-Kontext liest

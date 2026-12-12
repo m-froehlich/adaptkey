@@ -31824,3 +31824,51 @@ changes. Version bump 1.5.27 -> 1.5.28 (711 -> 712) as its own concluding commit
 reads conf=/echoDropped=/loop=/raw= and the new tier3Refine line: the chips must surface on the
 current lines - their semantic quality is the model-decision round's input (Qwen3 held vs
 EuroLLM-1.7B). Push rides the user's own git push.
+
+---
+
+## §674 - Qwen3 device round 6 (712): the redesign beneath the filter rounds - the next-word chips were one sentence's sequential words; the alternatives rollout delivers independent predictions decode-frugally (1.5.29)
+
+The user's round-6 verdict named all three pains at once ("we're treading water; still often no
+amber chips; or the chips of a whole sentence are scattered in; and the latency is borderline -
+a fast typist never sees them"), and this log finally exposed the DESIGN flaw beneath the five
+filter rounds:
+- The next-word parser took the first K words of ONE greedy continuation - those are the
+  sentence's SEQUENTIAL words, not independent predictions. The measured chips
+  [Jahrhunderts, der, sich, mit] after "Das ist das Werk des" and [Kriegsmonarchen, wurde, von,
+  der] are one continuation's word positions 1-4; "des sich" as a next word is nonsense. The
+  D-641 finding-10 contract ("the continuation words ARE the predictions") held for SmolLM2's
+  short answers and broke the moment Qwen3 produced full sentences.
+- The refine's contribution drowned: the new tier3Refine line printed the MERGE (my round-5
+  diag design mistake) - the pasted "answer words=[den,denn,denen,...]" lists were pure tier-1,
+  the LLM's own words invisible. Fixed: the line carries outcome.tier3 (the LLM's words) AND
+  the merge.
+- The latency accounting (the user's two-digit-millisecond question): the promise holds for
+  the cache append (the M3 prime makes the dispatch sync a no-op), but the ROLLOUT cost
+  ~100 ms per fresh decode x 7-8 = the measured ~750 ms. A multi-word continuation can never
+  be two-digit; the answer's floor is the one seed decode (~100 ms measured per decode).
+
+THE ALTERNATIVES ROLLOUT (the C++ redesign, 1.5.29): the seed distribution's best LETTER-INITIAL
+start tokens (digits and punctuation cannot chip) are the next-word candidates, each completed
+to its word end:
+- The word-extension index (built once at load: every vocab piece BODY - the piece without its
+  leading space, for the mid-word continuation pieces carry none - sorted; a body the tokenizer
+  cannot extend mid-word is a COMPLETE word): such a token chips with ZERO further decodes
+  ("Landes", "Jahrhunderts" - the check is exact, not heuristic: with no longer body in the
+  vocab, any following token must start a new word).
+- An extendable token decodes its start token once and greedy-completes while the argmax piece
+  carries no leading space (the Ġ convention), bounded by WORD_COMPLETION_TOKEN_CAP=4 - and a
+  word that does not END within the cap is DISCARDED: an unfinished word is never a chip (the
+  "Ges" fragment class dies at the source).
+- Every decode counts against the shared ROLLOUT_TOKEN_BUDGET=12. The typical answer is 1-3
+  decodes (~200-400 ms) instead of 7-12 (~750-800 ms); the all-trie-complete case is the seed
+  decode alone (~150-250 ms).
+- The words are INDEPENDENT: the echo cannot manifest as a repeated line (there is no
+  continuation to repeat), the sentence-scatter dies at the source, and the refine (topK=1)
+  rides the same mechanism - the best start token IS the completion.
+
+Tests unchanged (2531, 0 failures - the Native interface is untouched, the parser reads the
+space-joined alternatives as before); the native build rebuilt. Version bump 1.5.28 -> 1.5.29
+(712 -> 713). The device cycle reads: the raw= is now the space-joined alternatives, the ms=
+values must land at 200-400 ms, and the tier3Refine llm=[...] field finally shows what the
+refine model says (the compose-time "Druckers" question). Push rides the user's own git push.
