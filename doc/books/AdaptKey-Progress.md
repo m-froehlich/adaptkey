@@ -1084,6 +1084,25 @@ gelöst.** Device-Runde: größtenteils bestätigt (Chips, Kontraktionen, stille
   Die Geräterunde liest conf=/echoDropped=/seedTop1=: Echo weg? Floor nachjustieren? Danach die
   Modell-Entscheidung (Qwen3 halten vs. EuroLLM-1.7B).
 
+  Geräterunde 3 (709 → Hotfix 1.5.26, History §671): die Hebel funktionieren mechanisch — der
+  Echo-Filter fing das Echo am Gerät (conf=0.33, echoDropped=3, „ Wir treffen uns am Wir treffen
+  uns am Wir“; „am“ als previousWord bewusst nicht als Echo gezählt), null Echo-Chips in der
+  Leiste; sechs von acht Antworten am Seed gestoppt (conf=0.03–0.10) mit NULL Rollout-Decodes.
+  Aber der Floor 0.10 fraß die gute Klasse — die Runden-Kernmessung: ctxChars=26 ist der
+  desktop-verifizierte Kasus-Kontext („Der Anstrich eines grünen“ → „ Reißverschlusses…“,
+  dieselbe Datei) und liest seedTop1=0.05; Wahrscheinlichkeit trennt gut-flach NICHT von
+  willkürlich-flach (die flache Verteilung ist, wo die korrekten seltenen Köpfe wohnen — die
+  §5-Einsicht des Handoffs, jetzt mit Zahl). Gemessene Klassen: gut-flach 0.03–0.10, Echo 0.33+
+  (Wiederholung ist HOCH konfident — der Filter über die Kontextzugehörigkeit ist der Hebel,
+  der wirklich diskriminiert), Whitespace-Run 0.65. Der Nutzerwitz („die erste Runde nach einem
+  größeren LLM-Update ist immer eine komplett ohne Amber Chips“) war die korrekte Diagnose.
+  Fix (nur C++, keine Kotlin-Änderung, die Pins fahren unverändert): Floor 0.10 → 0.03 +
+  NO_WORD_TOKEN_BUDGET=4 (kein Wortanfang in 4 Tokens → stopp; der konfidente Whitespace-Run
+  drainierte 12 Tokens ohne einen einzigen Wortanfang) + stall= in der nativen Zeile. Suite
+  grün (2522, 0 Fehler), Native-Build neu. Bump 1.5.25 → 1.5.26 (709 → 710). Die nächste
+  Runde liest conf=/echoDropped=/seedTop1=/stall=: die flach-guten Köpfe müssen als Amber-Chips
+  zurückkommen.
+
   Umsetzung M4 (2026-12-12): der Modell-Screen ist auf Qwen3 umgestellt - die gepinnte
   mradermacher-Q4_K_M-URL (auf HF nachverifiziert: 200 mit exakt 396,704,960 Bytes), EIN
   Download-Button (Call 1: der Befund-11-Zweitbutton und MODEL_URL_LARGE sind weg, die

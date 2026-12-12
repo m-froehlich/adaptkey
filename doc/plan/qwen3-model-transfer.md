@@ -20,6 +20,13 @@ Antwort) und das Konfidenz-Gate im JNI (Top-1-Softmax an Wortanfang-Entscheidung
 Schritt im Rollout → früher Abbruch; das Seed-Reading reist als conf= in die Diagnosezeilen,
 nativ loggt seedTop1=/gate= je Rollout). Der '\n'-Hart-Schnitt (nur die aktuelle Zeile
 füttern) ist als nächster Hebel dokumentiert, nur falls die 709er-Runde Rest-Echos zeigt.
+Geräterunde 3 (709, History §671): die Hebel funktionieren MECHANISCH (Echo gefangen:
+echoDropped=3 bei conf=0.33; sechs von acht Antworten am Seed gestoppt, null Rollout-Decodes)
+— aber der Floor 0.10 fraß die gute Klasse: der desktop-verifizierte Kasus-Kontext liest
+seedTop1=0.05, Wahrscheinlichkeit trennt gut-flach NICHT von willkürlich-flach. Fix
+(1.5.26/710): Floor 0.10 → 0.03 (unter dem gemessenen guten Kopf; das Echo bei 0.33+ gehört
+dem Filter) + der No-Word-Stall-Abbruch (kein Wortanfang in 4 Tokens = stopp; der konfidente
+Whitespace-Run bei conf=0.65 drainierte 12 Tokens).
 Modell-Evaluation daneben dokumentiert (Gemma
 licence:gemma + gated → Plan-Regel-FAIL; EuroLLM-1.7B Apache-2.0 mit dem besten faktischen Deutsch;
 Salamandra Apache-2.0 nur 2B/7B; die Flach-Kontext-Grenze gilt für alle kleinen Modelle).

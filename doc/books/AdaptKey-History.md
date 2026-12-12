@@ -31695,3 +31695,43 @@ Version bump 1.5.24 -> 1.5.25 (708 -> 709) as its own concluding commit. The dev
 conf=/echoDropped=/seedTop1=: the echo must be gone, the floor may need tuning against the logged
 seedTop1 values, and the model decision (Qwen3 held vs EuroLLM-1.7B) follows after the
 filter+gate round. Push rides the user's own git push.
+
+---
+
+## §671 - Qwen3 device round 3 (709): the levers work mechanically - the filter catches the echo on the device, the gate stops flat seeds instantly - but the floor ate the good class: the floor returns below the measured good head, the whitespace run gets its own stall abort (hotfix, 1.5.26)
+
+The 709 round read the new diagnostic fields and they told the whole story (the user's summary:
+"the first round after a bigger LLM update is always one completely without amber chips" - correct,
+and this time the log explains it instead of hiding it).
+
+**The mechanics are proven on the device.** The echo case (ctxChars=85) came back as
+"answer empty conf=0.33 echoDropped=3 raw= Wir treffen uns am Wir treffen uns am Wir" - the
+filter caught the parroted words (Wir/treffen/uns counted; "am" is the previousWord and
+deliberately not counted as an echo drop), zero echo chips reached the bar. Six of the eight
+answers stopped at the seed (conf=0.03-0.10) with ZERO rollout decodes - the latency lever
+delivered.
+
+**But the floor 0.10 ate the good class - the round's key measurement.** ctxChars=26 IS the
+desktop-verified context ("Der Anstrich eines grünen" -> " Reißverschlusses...", the SAME model
+file) and it read seedTop1=0.05 on the device: the gate killed exactly the class the Ġ-fix had
+unlocked. The lesson, now measured instead of assumed: probability does NOT separate good-flat
+from arbitrary-flat - the flat distribution is where the CORRECT rare heads live too (the handoff's
+own flat-context insight, §5, with a number attached). The measured classes: good-flat heads at
+0.03-0.10, the echo at 0.33+ (repetition is HIGH confidence - the filter's context membership is
+the lever that actually discriminates), the confident whitespace run at 0.65. The gate's quality
+premise (flat = garbage) is dead; its remaining jobs are latency (seed stops, mid-rollout aborts)
+and the sub-floor degenerate heads.
+
+**The whitespace run got its own abort.** The ctxChars=134 answer came back "conf=0.65 raw="
+empty - the model ends the document's line with a confident whitespace run, the gate cannot catch
+it (every step is confident), and 12 tokens drained (~500 ms) without a single word-start. New
+rule: NO_WORD_TOKEN_BUDGET=4 - four generated tokens without a word-start stop the rollout (no
+word is coming imminently).
+
+**The fix (C++ only, no Kotlin change):** CONFIDENCE_FLOOR 0.10 -> 0.03 (below the only measured
+good-flat head; the next round reads whether even that earns its place), the stall abort, and
+stall= in the native line. The pins ride unchanged; full suite green (2522 tests, 0 failures);
+the native build rebuilt. Version bump 1.5.25 -> 1.5.26 (709 -> 710) as its own concluding commit.
+The next device cycle reads conf=/echoDropped=/seedTop1=/stall= again: the flat-good heads must
+return as amber chips, the filter keeps the echo out, stall= counts the whitespace saves. Push
+rides the user's own git push.
