@@ -1,13 +1,18 @@
 # AdaptKey — Plan: Modell übertragen — Qwen3-0.6B-Base (GGUF/llama.cpp) ersetzt SmolLM2 (ONNX/ORT)
 
-**Status: IN ARBEIT — M1 + M2 + M3 abgeschlossen (M1: llama.cpp v1.1.1 vendored + eigene dünne JNI-Schicht +
+**Status: IN ARBEIT — M1–M4 abgeschlossen (M1: llama.cpp v1.1.1 vendored + eigene dünne JNI-Schicht +
 LlamaNwpEngine-Wrapper; M2: LlamaTier3Provider an der bestehenden Naht, Next-Word/Refine als Roh-
 Fortsetzung über den persistenten KV-Cache, Merge/Amber/Gates unberührt, predictFamily = EMPTY;
 M3: der debounced Caret-Prime hält den Cache am echten Editor-Text, 180 ms am gemeinsamen Caret-
-Sammelpunkt, mit den Request-Gates; Build + Suite grün, 2026-12-12). Nächster Schritt: M4
-(Modell-Screen, Download, Migration, Strings ×32, CREDITS). §6-Calls mit dem Nutzer geklärt
-(2026-12-12); Plan auf V1-only umgestellt, FIM in `qwen3-fim-infill.md` ausgegliedert
-(Nutzer-Entscheid: zwei Pläne). Lizenz-Verifikation abgeschlossen (§2, grün).**
+Sammelpunkt, mit den Request-Gates; M4: Modell-Screen auf die gepinnte Qwen3-Q4_K_M-GGUF-URL mit
+EINEM Download-Button umgestellt, GGUF-Magic-Import-Prüfung + Größen-Sanity, automatisches
+Alt-ONNX-Aufräumen beim Import mit Freigabe-Meldung, Migrations-Hinweis, Text-Ehrlichkeit ×32
+(~378 MB, Familien-Absatz ehrlich, RAM-Satz), CREDITS.md + Release-Channels-Lizenznotizen; Build +
+Suite grün, 2026-12-12). Nächster Schritt: M5 (SmolLM2/ONNX-Entfernung, gnadenlos nach der Geräte-
+Abnahme des Qwen3-Laufens) — Achtung: die Reihenfolge der Geräte-Abnahme steht im Plan (M5 erst,
+wenn Qwen3 am Gerät abgenommen ist). §6-Calls mit dem Nutzer geklärt (2026-12-12); Plan auf
+V1-only umgestellt, FIM in `qwen3-fim-infill.md` ausgegliedert (Nutzer-Entscheid: zwei Pläne).
+Lizenz-Verifikation abgeschlossen (§2, grün).**
 
 Origin: Nutzer-Auftrag (2026-12-12, übergeben per `scratchpad/modell-uebertragen-handoff.md` aus dem
 Vorgänger-Chat der D-641-Geräterunde): „Man braucht nicht unbedingt ein stärkeres Modell. Man braucht

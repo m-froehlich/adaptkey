@@ -1049,6 +1049,34 @@ gelöst.** Device-Runde: größtenteils bestätigt (Chips, Kontraktionen, stille
   Delegation-Pins auf (SwipeThreshold/DeferredSpacePolicy-Präzedenz), die Geräterunde ist die
   Abnahme. Volle Suite grün (Debug-Variante, 2536 Tests, 0 Fehler).
 
+  Umsetzung M4 (2026-12-12): der Modell-Screen ist auf Qwen3 umgestellt - die gepinnte
+  mradermacher-Q4_K_M-URL (auf HF nachverifiziert: 200 mit exakt 396,704,960 Bytes), EIN
+  Download-Button (Call 1: der Befund-11-Zweitbutton und MODEL_URL_LARGE sind weg, die
+  1.7B-Evaluation ist bewusst nach dem Release), die Import-Prüfung VOR der langen Kopie (GGUF-
+  Magic auf den ersten Bytes + die Picker-Größe gegen die bewusst LOCKERE Floor von 104,857,600
+  Bytes - sie verwirft nur Müll wie abgebrochene Downloads oder umbenannte Textdateien, nie einen
+  legitimen Sibling-Quant; ein fehlender Größenbericht blockiert nie; falsche Datei =>
+  der dedizierte Toast und nichts wird installiert), das automatische Alt-ONNX-Aufräumen beim
+  Import (die Nutzer-Anforderung als Code: die ~273 MB / ~1,1 GiB liegen nie beside dem GGUF herum;
+  die freigegebenen Bytes wandern in den dedizierten Erfolgs-Toast und die Log-Zeile), die
+  Datei-Ebene umbenannt (MODEL_FILE = "model.gguf"; der alte Graph heißt LEGACY_MODEL_FILE
+  "model.onnx" und ist streng entfernbare Reste), der Migrations-Hinweis auf der Status-Zeile,
+  solange eine Alt-Datei neben fehlendem GGUF liegt. Die Text-Ehrlichkeit ×32: c06_model_intro +
+  onboarding_model_body sagen ~378 MB und nennen das Qwen3-GGUF, der Intro trägt den
+  ~0,5-GB-RAM-Satz, der Familien-Absatz in c06_model_details schreibt die Stammform-/POS-/
+  Beugungs-Ableitung jetzt ehrlich der Listen-Heuristik zu (die Bedingung der Platzierungs-
+  Entscheidung); drei neue Strings (falsche-Datei-Toast, Freigabe-Toast mit %1$s,
+  Migrations-Hinweis), einer gelöscht (download_large), alle 32 Dateien byte-präzise per
+  Skript (idempotent, CRLF erhalten, nur Absatz 3 von 6 berührt), der UiLocaleConsistencyTest-
+  Vertrag grün. CREDITS.md: die Runtime-und-Modell-Sektion (llama.cpp v1.1.1 MIT als Quelle
+  vendored; das Qwen3-GGUF von mradermacher, Apache-2.0 über die base_model-Kette,
+  Nutzer-Download wie zuvor); Progress > Release Channels: derselbe Zusatz (die einzige
+  Rezept-Änderung bleibt M1s gepinnter NDK). Tests: Tier3ModelFilesTest +4, Tier3ModelInstallerTest
+  +3 (und der Storage-RoboTest auf die Konstante umgestellt). Volle Suite grün (Debug-Variante,
+  2543 Tests, 0 Fehler). Geräte-Glance: 705 installieren, Migrations-Hinweis lesen, das
+  378-MB-GGUF importieren, Freigabe-Toast sehen, beim nächsten Tastatur-Show den Llama-Provider
+  beobachten - die Qwen3-Qualität gegen die ~1 s der ONNX-Ära stellen (die ms=/raw=-Zeilen).
+
 - **D-651 [Satzgrenze kappt die n-gram-Kette: ein committed Satz-Endzeichen (`.!?`) oder ein echter Zeilenumbruch
   räumt previousWord/previousPreviousWord, das erste Wort des Folgesatzes lernt kein Bigramm/Trigramm gegen das
   letzte Wort des Vorgängersatzes; die Schnitt-Frage ist wörtlich die der Auto-Caps-Bewaffnung (`sentenceStartBefore`
