@@ -494,8 +494,21 @@ android {
         // single slot, and reads the load line plus the ms=/raw= lines - the latency lever's proof
         // (the LCP append against the measured ~1 s ONNX prefill) and the value question. No other
         // change - the APK follows this commit. Push rides the user's explicit instruction.
-        versionCode = 703
-        versionName = "1.5.19"
+        // Version bump 1.5.19 -> 1.5.20 (703 -> 704): the model-transfer M3 bump (the qwen3-model-
+        // transfer plan, D-652: the debounced caret prime - the persistent KV cache tracks the real
+        // editor text on caret moves without a commit of their own, riding the service's single
+        // caret-move choke point on its own 180 ms window, with the request dispatch's own gate set
+        // evaluated fresh at schedule AND run time, the crash guard's marker, and the sync targets
+        // built with the same pure builders the dispatches use - parity by construction). Code +
+        // tests committed green in the preceding commits (7 policy pins + 3 provider pins; full
+        // suite green, 2536 tests, 0 failures). One bump for the device glance as its own commit,
+        // per rules/version-bump.md. Patch step within the 1.5.x scheme (1.5.19 -> 1.5.20);
+        // versionCode simply keeps counting up (703 -> 704). The device cycle verifies the LCP
+        // truncation on a caret jump into old text (the next word-end bar must never resurrect a
+        // continuation from before the jump) and the warm append cost on the settled position. No
+        // other change - the APK follows this commit. Push rides the user's explicit instruction.
+        versionCode = 704
+        versionName = "1.5.20"
         // The ONNX Runtime native libs (tier-3 mini-LLM) ship per ABI; keep only the ones real phones
         // use (arm64 + 32-bit arm), dropping the emulator-only x86/x86_64 libs (~43 MB). Device testing
         // of tier 3 therefore needs an arm device, not an x86_64 emulator.
