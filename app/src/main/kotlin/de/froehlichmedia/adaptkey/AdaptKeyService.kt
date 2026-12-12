@@ -8724,12 +8724,13 @@ class AdaptKeyService : InputMethodService() {
                 return@execute
             }
             noteGenerationCompleted(success = true)
-            // Device round 5: the refine's answers were invisible (only skips/failures logged) -
-            // the user's "Druc" -> "Druckers" expectation cannot be verified from a paste
-            // without this line. The words travel as parsed; the amber merge happens in
-            // applyTier3Outcome on the main thread.
+            // Device round 6: this line carries the LLM's OWN words (outcome.tier3 - the merge
+            // in outcome.suggestions is the tier-1 list plus them, and printing the merge made
+            // the LLM's contribution invisible in the round-5 paste). The completion's surface
+            // decision happens in the merge; this is the raw truth of what the model said.
             diag("AdaptKeySuggest") {
-                "tier3Refine: answer words=[${outcome.suggestions.joinToString(",") { it.word }}]" +
+                "tier3Refine: llm=[" + outcome.tier3.suggestions.joinToString(",") { it.word } + "]" +
+                    " merged=[" + outcome.suggestions.joinToString(",") { it.word } + "]" +
                     (outcome.capitalisation?.let { " cap=${it.word}" } ?: "")
             }
             handler.post {
