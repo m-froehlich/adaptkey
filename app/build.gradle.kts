@@ -525,8 +525,23 @@ android {
         // the freed-bytes toast, and lands the llama provider on the next keyboard show - the Qwen3
         // quality judged against the ~1 s ONNX era (the ms=/raw= lines). No other change - the APK
         // follows this commit. Push rides the user's explicit instruction.
-        versionCode = 705
-        versionName = "1.5.21"
+        // Version bump 1.5.21 -> 1.5.22 (705 -> 706): the model-transfer M5 bump (the qwen3-model-
+        // transfer plan, D-652: the SmolLM2/ONNX stack flies completely on the user's immediate call -
+        // the 8 ONNX classes and their tests, the bundled tokenizer assets, the test-only golden
+        // resources and the ORT dependency itself are gone; the format-agnostic infrastructure
+        // (Installer/Storage/RuntimeState) stays; the startup reconcile sweeps the legacy slot per
+        // MAGIC - model.gguf and any GGUF-magic file stay, everything else dies with the freed bytes
+        // in the diagnostic line and a cleared runtime state, so the ~280 MiB / ~1.1 GiB legacy files
+        // never linger even for installs that never re-import; both R8 keep rules died with their
+        // subjects). Code + tests committed green in the preceding commits (full suite green,
+        // 2507 tests, 0 failures - the ONNX-era pins are gone with their classes). One bump for the
+        // device glance as its own commit, per rules/version-bump.md. Patch step within the 1.5.x
+        // scheme (1.5.21 -> 1.5.22); versionCode simply keeps counting up (705 -> 706). The APK is the
+        // first build with NO ONNX trace: smaller by the ORT native libs, and the first Qwen3
+        // F-Droid release ships clean. No other change - the APK follows this commit. Push rides the
+        // user's explicit instruction.
+        versionCode = 706
+        versionName = "1.5.22"
         // The qwen3-model-transfer round (M1/M5): the abiFilters now scope the app's OWN native library
         // (libadaptkey_llm.so, the llama.cpp runtime) - keep only the ABIs real phones use (arm64 +
         // 32-bit arm). Device testing of tier 3 therefore needs an arm device, not an x86_64 emulator.
