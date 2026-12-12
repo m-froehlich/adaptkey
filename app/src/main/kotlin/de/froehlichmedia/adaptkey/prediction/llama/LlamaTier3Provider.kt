@@ -70,7 +70,16 @@ class LlamaTier3Provider internal constructor(
         request: Tier3NextWordRequest,
         decoding: Tier3Decoding
     ): Tier3NextWordAnswer {
-        val context = Tier3NextWordPrompt.build(request)
+        // Device finding 2 of the Qwen3 round (the user's Gemini hint, desktop-verified): the
+        // GPT-2-style BPE tokenizers (Qwen3/EuroLLM/SmolLM2/Salamandra) carry their word-boundary
+        // distribution on the SPACE-PREFIXED (Ġ) pieces. A context fed WITH its trailing space
+        // consumes the space as its own token, and the distribution after it collapses into
+        // web-text continuations ("10x10 Zoll Quadrats...", "10-Euro-Scheins..."); the SAME model
+        // file fed WITHOUT the trailing space continues with a Ġ word piece and produces
+        // casus-perfect German ("eines grünen" -> " Reißverschlusses ist ein Zeichen für eine
+        // gute Qualität"). The trailing space is the merged word-boundary of the tier-1 world -
+        // the llama tokenizer's world puts it INTO the next token, so it must not be fed.
+        val context = Tier3NextWordPrompt.build(request).trimEnd()
         if (engine.syncContext(context) < 0) {
             return Tier3NextWordAnswer.EMPTY
         }

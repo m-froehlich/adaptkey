@@ -79,8 +79,10 @@ class LlamaTier3ProviderTest {
         provider(native).use { provider ->
             val request = Tier3NextWordRequest("Der Anstrich eines grünen ", "grünen")
             val answer = provider.predictNextWord(request, Tier3Decoding.NEXT_WORD)
-            // The context window travels verbatim (shorter than the 256-char budget).
-            assertEquals("syncContext:Der Anstrich eines grünen ", native.calls[1])
+            // The context window travels verbatim MINUS the trailing space (device finding 2:
+            // the llama tokenizer's word-boundary distribution lives on the Ġ pieces - a fed
+            // trailing space consumes the boundary and collapses the continuation into web text).
+            assertEquals("syncContext:Der Anstrich eines grünen", native.calls[1])
             // The rollout is a pure continuation: empty prefix, one word per wanted candidate.
             assertEquals("predictNextWords::10", native.calls[2])
             // The existing parser's contract: the raw words WITHOUT their punctuation, the
@@ -181,8 +183,8 @@ class LlamaTier3ProviderTest {
             provider.predictNextWord(request, Tier3Decoding.NEXT_WORD)
             val synced = native.calls[1].removePrefix("syncContext:")
             assertTrue(synced.length <= 256)
-            assertTrue(long.endsWith(synced))
-            assertTrue(synced.endsWith("Der Anstrich eines grünen "))
+            assertTrue(long.endsWith(synced + " "))
+            assertTrue(synced.endsWith("Der Anstrich eines grünen"))
         }
     }
     
@@ -211,5 +213,20 @@ class LlamaTier3ProviderTest {
         val provider = LlamaTier3Provider(engine, Tier3Decoding.DEFAULT)
         assertEquals(null, provider.primeSync("Der Anstrich "))
         assertEquals(0, native.calls.size)
+    }
+    
+    @Test
+    fun `the trailing space is trimmed - the llama tokenizer's word-boundary dynamics`() {
+        val native = FakeNative().apply { syncResult = 8; nextWordsResult = " Reißverschlusses ist ein Zeichen" }
+        provider(native).use { provider ->
+            // With the trailing space: trimmed before the sync (device finding 2).
+            val request = Tier3NextWordRequest("Der Anstrich eines grünen ", "grünen")
+            provider.predictNextWord(request, Tier3Decoding.NEXT_WORD)
+            assertEquals("syncContext:Der Anstrich eines grünen", native.calls[1])
+            // Already trimmed: idempotent, passes through unchanged.
+            val request2 = Tier3NextWordRequest("Der Anstrich eines grünen", "grünen")
+            provider.predictNextWord(request2, Tier3Decoding.NEXT_WORD)
+            assertEquals("syncContext:Der Anstrich eines grünen", native.calls[3])
+        }
     }
 }

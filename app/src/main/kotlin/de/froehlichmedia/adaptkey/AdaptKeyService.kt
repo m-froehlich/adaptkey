@@ -3168,8 +3168,10 @@ class AdaptKeyService : InputMethodService() {
         val ic = currentInputConnection ?: return
         val window = ic.getTextBeforeCursor(NEXT_WORD_LOOKBACK, 0)?.toString() ?: return
         // The word-end task's shape: the shared lookback read, sentence-aligned exactly as the
-        // dispatch's own build does (§3.1 parity by construction - the request then hits the cache).
-        val target = Tier3NextWordPrompt.build(Tier3NextWordRequest(window, null))
+        // dispatch's own build does (§3.1 parity by construction - the request then hits the cache),
+        // INCLUDING the provider's trailing-space trim (device finding 2: the llama tokenizer's
+        // word-boundary distribution lives on the Ġ pieces - the context must not end on a fed space).
+        val target = Tier3NextWordPrompt.build(Tier3NextWordRequest(window, null)).trimEnd()
         nextWordExecutor.execute {
             // The prime can decode (an LCP append or a post-truncation re-prefill), so it rides the
             // crash guard's in-flight marker exactly like every other native run.
