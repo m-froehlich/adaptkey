@@ -31517,3 +31517,22 @@ half-alive legacy state anywhere, and the first Qwen3 F-Droid release ships with
 
 Full suite green (debug variant, 0 failures); assembleRelease green. Push rides the user's own git
 push.
+
+Device-round addendum (the user's 708 test, same session): the finding-2 fix delivers - the chips
+arrive within a second and are PARTLY casus-perfect (the trailing-space trim works) - but partly
+the model ECHOES the user's sentence word-for-word as chips (device finding 3, open): the first
+diagnostic leads are the raw= lines of an echo case (model repetition vs pipeline double-feed), the
+cheap echo filter (context words are not predictions - the parser currently only drops
+previousWord), and the confidence gate (the JNI's logits give the top-1 softmax probability for
+free - flat distributions suppress the chips AND shorten the rollout). The round also carried the
+user's model-alternative evaluation (desktop-verified in the raw path): Gemma-3-270m-Base is
+licence:gemma + gated=manual (the plan's free-licence rule FAILS, the login-free download flow
+breaks) though the most fluent German at 270M; EuroLLM-1.7B-Base is Apache-2.0 + un-gated with the
+best factual German of all tested models but the same flat-context garbage; Salamandra is
+Apache-2.0 but only 2B/7B (the EuroLLM class, not tested); KenLM is architecturally TIER-1 (the
+n-gram layer), and the masked-encoder family (DeBERTa/EuroBERT/ELECTRA) is the architecturally
+right slot-prediction tool but needs a new runtime (llama.cpp generates no MLM heads) - the
+Tier3Provider seam absorbs it as a new provider implementation. The full matrix, the diagnostic
+scripts and the reproduction commands live in scratchpad/qwen3-fortsetzung-handoff.md, the anchor
+for the follow-up chat the user announced. Docs-only - no code, no bump; push rides the user's
+explicit instruction.

@@ -1049,6 +1049,8 @@ gelöst.** Device-Runde: größtenteils bestätigt (Chips, Kontraktionen, stille
   Delegation-Pins auf (SwipeThreshold/DeferredSpacePolicy-Präzedenz), die Geräterunde ist die
   Abnahme. Volle Suite grün (Debug-Variante, 2536 Tests, 0 Fehler).
 
+  Geräterunde 2 (708, History §669 + Addendum): der Befund-2-Fix wirkt — die Chips kommen < 1 s und sind TEILS kasus-perfekt; TEILS echot das Modell den Satz Wort für Wort (Gerätebefund 3, offen; Leads: die raw=-Zeilen, der Echo-Filter im Parser, das Konfidenz-Gate über die JNI-Logits). Daneben die Modell-Evaluation des Nutzers (desktop-verifiziert im Raw-Pfad): Gemma-3-270m Lizenz-FAIL (license:gemma + gated) bei fließendstem Deutsch; EuroLLM-1.7B Apache-2.0 mit dem besten faktischen Deutsch, aber ~2,7× langsamer; Salamandra Apache-2.0 nur 2B/7B; KenLM = Tier-1-Architektur; die maskierten Encoder (EuroBERT) als das richtigere Slot-Werkzeug mit Runtime-Kosten. Die Flach-Kontext-Grenze gilt für alle kleinen Modelle — der Hebel ist das Konfidenz-Gate (+ Echo-Filter), nicht der Modellwechsel. Anker für den Folge-Chat: scratchpad/qwen3-fortsetzung-handoff.md.
+
   Umsetzung M4 (2026-12-12): der Modell-Screen ist auf Qwen3 umgestellt - die gepinnte
   mradermacher-Q4_K_M-URL (auf HF nachverifiziert: 200 mit exakt 396,704,960 Bytes), EIN
   Download-Button (Call 1: der Befund-11-Zweitbutton und MODEL_URL_LARGE sind weg, die
