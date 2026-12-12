@@ -1051,6 +1051,39 @@ gelöst.** Device-Runde: größtenteils bestätigt (Chips, Kontraktionen, stille
 
   Geräterunde 2 (708, History §669 + Addendum): der Befund-2-Fix wirkt — die Chips kommen < 1 s und sind TEILS kasus-perfekt; TEILS echot das Modell den Satz Wort für Wort (Gerätebefund 3, offen; Leads: die raw=-Zeilen, der Echo-Filter im Parser, das Konfidenz-Gate über die JNI-Logits). Daneben die Modell-Evaluation des Nutzers (desktop-verifiziert im Raw-Pfad): Gemma-3-270m Lizenz-FAIL (license:gemma + gated) bei fließendstem Deutsch; EuroLLM-1.7B Apache-2.0 mit dem besten faktischen Deutsch, aber ~2,7× langsamer; Salamandra Apache-2.0 nur 2B/7B; KenLM = Tier-1-Architektur; die maskierten Encoder (EuroBERT) als das richtigere Slot-Werkzeug mit Runtime-Kosten. Die Flach-Kontext-Grenze gilt für alle kleinen Modelle — der Hebel ist das Konfidenz-Gate (+ Echo-Filter), nicht der Modellwechsel. Anker für den Folge-Chat: scratchpad/qwen3-fortsetzung-handoff.md.
 
+  Umsetzung Gerätebefund 3 (2026-12-12, 1.5.25, History §670): der Echo ist MODELL-WIEDERHOLUNG,
+  kein Pipeline-Doppel-Feed — die raw=-Zeilen zeigen Selbstwiederholung INNERHALB einzelner
+  Fortsetzungen („ Wir treffen uns am Wir treffen uns am Wir“, „ des Das ist das Werk des Das ist
+  das Werk des“), alle sechs Echo-Antworten ritten auf dem Mehrzeilen-Notiz-Kontext (ctxChars
+  111–134) während alle fünf guten Fortsetzungen auf Einzelsatz-Kontexten kamen (ctxChars 43–69),
+  und die Prime/Dispatch-Sync-Parität (dieselben Builder + Trim) macht eine Doppelfütterung per
+  LCP zur Konstruktions-No-op; die Rollout-Sequenz 1 ist Scratch (seq_cp) und wird immer verworfen.
+  Die Nutzer-Vermutung (Kontext bis zum letzten Satzabschluss? Zeilenumbruch als Grenze?) geprüft:
+  das Fenster läuft in die ANDERE Richtung — ab der ERSTEN Grenze im 256-Zeichen-Schwanz BIS zum
+  Caret ('\n' zählt in Char-Fenster und JNI-Token-Kappung ausdrücklich als Grenze), der aktuelle
+  Satz ist immer drin; ihr Kern ist trotzdem vom Log bestätigt (der geklebte Mehrzeilen-Kontext
+  ist der Echo-Träger — das Base-Modell setzt ein listenartiges „Dokument“ mit weiteren Zeilen
+  fort). Der '\n'-Hart-Schnitt (nur die aktuelle Zeile füttern) ist als NÄCHSTER Hebel
+  dokumentiert, nur falls die 709er-Runde Rest-Echos zeigt (er bräche den umgebrochenen
+  Fließtext — die Kasus-Anker sterben mitten im Satz). Gebaut: der Echo-Filter im Parser (die
+  Wortmenge des exakt gefütterten satzalignierten Fensters, case-insensitiv, die eigene
+  Wortregel; ein Kontextwort ist das Echo, nie die Prediction; previousWord bleibt die eigene
+  alte Regel und zählt bewusst NICHT als Echo; echoDropped reist mit der Antwort) und das
+  Konfidenz-Gate im JNI (Top-1-Softmax an WORTANFANG-Entscheidungen — ein Max-Pass + ein
+  Exp-Summen-Pass über die Logits, trivial neben einem ~100-ms-Decode; CONFIDENCE_FLOOR 0.10
+  bewusst konservativ; flacher Seed → keine Chips ohne einen einzigen Rollout-Decode (der
+  Latenz-Hebel), flacher Schritt im Rollout → früher Abbruch nach vollendeten Wörtern — die
+  „Lehr“/„gr“-Fragment-Chips der Budget-Abbrüche sterben mit; Mitten-im-Wort-Schritte werden
+  nie gegatet; ein Echo ist typisch HOCH konfident, das Gate kämpft den willkürlichen Kopf, der
+  Parser das Echo). Das Seed-Reading reist als modelConfidence in die Antwort und als conf= in
+  die Diagnosezeilen („n/a“ wenn unreportiert), echoDropped= daneben; nativ loggt ein
+  seedTop1=/gate=/gateTop1=-Line je Rollout — die Floor-Justage liest diese Werte. Das Refine
+  läuft durch dasselbe Gate (flacher Seed → leeres Ergebnis, das Fenster behält seine Chips).
+  Tests: Parser-/Provider-/Engine-Pins; volle Suite grün (Debug-Variante, 2522 Tests, 0 Fehler);
+  Native-Build mit dem C++-Gate beide ABIs. Bump 1.5.24 → 1.5.25 (708 → 709) als eigener Commit.
+  Die Geräterunde liest conf=/echoDropped=/seedTop1=: Echo weg? Floor nachjustieren? Danach die
+  Modell-Entscheidung (Qwen3 halten vs. EuroLLM-1.7B).
+
   Umsetzung M4 (2026-12-12): der Modell-Screen ist auf Qwen3 umgestellt - die gepinnte
   mradermacher-Q4_K_M-URL (auf HF nachverifiziert: 200 mit exakt 396,704,960 Bytes), EIN
   Download-Button (Call 1: der Befund-11-Zweitbutton und MODEL_URL_LARGE sind weg, die

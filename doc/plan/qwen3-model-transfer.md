@@ -8,10 +8,22 @@ Hinweis zu, desktop-verifiziert und universal bestätigt: die Ġ-Wortgrenzen-Dyn
 Tokenizer (der Kontext darf NICHT mit dem abschließenden Leerzeichen gefüttert werden — mit dem
 Space kollabiert die Fortsetzung in Web-Text, ohne sie kasus-perfektes Genitiv-Deutsch
 („eines grünen“ → „ Reißverschlusses…“)); der Provider trimmt die aligned window vor dem Sync,
-der Prime dieselbe Form, kein JNI-Eingriff. Modell-Evaluation daneben dokumentiert (Gemma
+der Prime dieselbe Form, kein JNI-Eingriff. Gerätebefund 3 (History §670): das Echo ist
+MODELL-WIEDERHOLUNG, kein Doppel-Feed (die raw=-Zeilen zeigen Selbstwiederholung INNERHALB
+einzelner Fortsetzungen; die Prime/Dispatch-Sync-Parität (dieselben Builder + Trim) und die
+LCP-Logik schließen die Doppelfütterung aus; alle Echo-Antworten ritten auf dem
+Mehrzeilen-Notiz-Kontext, alle guten auf
+Einzelsatz-Kontexten) — die beiden Hebel sind gebaut: der Echo-Filter im Parser (Wörter des
+exakt gefütterten Fensters sind das Echo, nie die Prediction; echoDropped reist mit der
+Antwort) und das Konfidenz-Gate im JNI (Top-1-Softmax an Wortanfang-Entscheidungen, Floor
+0.10 konservativ; flacher Seed → keine Chips ohne einen einzigen Rollout-Decode, flacher
+Schritt im Rollout → früher Abbruch; das Seed-Reading reist als conf= in die Diagnosezeilen,
+nativ loggt seedTop1=/gate= je Rollout). Der '\n'-Hart-Schnitt (nur die aktuelle Zeile
+füttern) ist als nächster Hebel dokumentiert, nur falls die 709er-Runde Rest-Echos zeigt.
+Modell-Evaluation daneben dokumentiert (Gemma
 licence:gemma + gated → Plan-Regel-FAIL; EuroLLM-1.7B Apache-2.0 mit dem besten faktischen Deutsch;
 Salamandra Apache-2.0 nur 2B/7B; die Flach-Kontext-Grenze gilt für alle kleinen Modelle).
-Build + Suite grün, 2026-12-12. Nach dem Release: die zurückgestellten Evaluierungen und der
+Build + Suite grün (2522 Tests, 0 Fehler), 2026-12-12, Stand 1.5.25/709. Nach dem Release: die zurückgestellten Evaluierungen und der
 Folgeplan `qwen3-fim-infill.md`. §6-Calls geklärt (2026-12-12); V1-only (Nutzer-Entscheid: zwei
 Pläne). Lizenz-Verifikation abgeschlossen (§2, grün).**
 

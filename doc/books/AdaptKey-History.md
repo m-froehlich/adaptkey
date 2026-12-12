@@ -31536,3 +31536,162 @@ Tier3Provider seam absorbs it as a new provider implementation. The full matrix,
 scripts and the reproduction commands live in scratchpad/qwen3-fortsetzung-handoff.md, the anchor
 for the follow-up chat the user announced. Docs-only - no code, no bump; push rides the user's
 explicit instruction.
+
+---
+
+## §668 - Qwen3 device round 1, finding 1: the runtime works but the answers land seconds late - the rollout budget returns to the finding-9 number, the prime stops syncing the discarded shape (hotfix)
+
+The user installed 706 and imported the Q4_K_M GGUF. The log proves the runtime itself works:
+`tier3NextWord: answer candidates=N raw=...` lines arrive (no crash, no provider rebuild, no
+crash-guard trip), the raw continuations are real base-model German ("Wir treffen uns am " ->
+"15.03.2019 um 19:00 Uhr", "Ich habe den " -> "1. Tag der Gesundheitskampagne") - but they land
+**7-19 seconds after the word-end moment**, when the bar has moved on and been re-rendered by the
+next keystrokes; the prepared candidates never became visible chips. The user's report: "Ich sehe
+aber nichts von seiner Arbeit."
+
+Three causes, all fixable in the runtime's own parameters and the M3 prime:
+
+1. **The rollout budget**: the JNI's 64-token budget let a word-end request run 15-30 fresh token
+   decodes (the 10-word early stop bound far later than the old ONNX path's 12-token budget). The
+   budget returns to 12 - the D-641 finding-9 number the plan's own device round calibrated for
+   exactly this reason ("draining the whole token budget was the reported ~2 s pop-in").
+2. **The M3 prime's shape mismatch**: while a composing token was live, the prime synced the refine
+   task's window shape - which the next word-end request then discarded wholesale (LCP=0 against
+   the refine-shaped cache), GUARANTEING a full context re-prefill at every word end. The prime
+   now runs only in the composing-empty (word-end) shape - the shape the next request actually
+   uses, so the request hits the cache; the refine requests' own syncs are cheap appends by
+   construction and need no prime of their own.
+3. **The pinned flash attention**: the plan's flash_attn=ENABLED could force the CPU backend onto a
+   slower path - the one backend where forced FA is not obviously a win. AUTO keeps the intent (FA
+   wherever the backend serves it well) and lets llama.cpp decide.
+
+Honest separation: the model's answer quality is a SEPARATE question from the latency - the log's
+raw continuations are grammatically plausible base-model text, but dull/hallucinated for the casus
+task (the D-641-era SmolLM2 "Tors." was sharper); the fast loop is the precondition for judging
+that fairly, and the next device round reads it off the same ms=/raw= lines.
+
+Hotfix: adaptkey-llm.cpp (budget 12, FA AUTO), AdaptKeyService.primeTier3Cache (the composing-active
+case deliberately does not prime; the unused Tier3Prompt/Tier3Request imports left with the shape
+branch). Push rides the user's own git push.
+
+---
+
+## §669 - Qwen3 device round 2: the user's Gemini hint settles the quality mystery - the trailing space was the bug (hotfix)
+
+The second device round (707) brought the chips into the visibility range (the user: they arrive
+within a second) but the QUALITY stayed a bitter disappointment ("100x10 Zoll Quadrats...", math
+exercises, dates - never casus German), and one second still felt slow against the plan's
+two-digit-millisecond promise. The user carried Gemini's hint into the round: **the trailing
+space**. A GPT-2-style BPE tokenizer (Qwen3/EuroLLM/SmolLM2/Salamandra) carries its word-boundary
+distribution on the SPACE-PREFIXED (Ġ) word pieces; a context fed WITH its trailing space consumes
+the space as its own token first, and the distribution after that consumed boundary collapses into
+web-text continuations.
+
+**Desktop verification before any code** (llama.cpp's own reference tools, the same GGUF files):
+- mradermacher Qwen3-0.6B-Base Q4_K_M (the phone's exact file), RAW completion (llama-server
+  /completion - the JNI's exact semantics, no template): WITH " " -> "10x10 Zoll Quadrats ist 10
+  Zoll hoch" (the phone's output, reproduced exactly); WITHOUT " " -> " Reißverschlusses ist ein
+  Zeichen für eine gute Qualität" - **"eines grünen Reißverschlusses": kasus-perfect Genitiv
+  German from the SAME file**.
+- EuroLLM-1.7B Q8_0: WITH -> "10-Euro-Scheins ist seit 2002"; WITHOUT -> " Teppichs ist ein
+  beliebtes Motiv in der Malerei" (Genitiv-s ✓).
+- Qwen3-0.6B-Base Q8_0: WITH -> "3D-Druckbogens ist ein Beispiel..."; WITHOUT -> " Pflanzensatzes
+  ist ein Beispiel für eine natürliche Verwendung" (Genitiv-s ✓).
+Universal across models and quants. The fix: the provider trims the trailing space off the aligned
+window before the sync (the first generated token carries the Ġ space itself; the existing parser's
+letter-run extraction absorbs it), and the M3 prime syncs the same trimmed shape so the request
+still hits the cache. No JNI change - the rollout already seeds from the cache's last token.
+
+The verification also caught and corrected the round's own test-harness trap: llama-cli and
+llama-completion in b12977 run CONVERSATION semantics (the GGUF's chat template over a base model
+that never learned it), which had produced the same garbage shape locally and briefly mis-pointed
+the diagnosis at the conversions. The clean instrument is llama-server's /completion endpoint -
+raw, template-free, exactly the JNI's path. With it, the mradermacher Q4_K_M phone file reproduced
+the phone's output exactly, and the reference comparison across runtimes (transformers on the
+official base safetensors: " Paris." and German continuations) confirmed the weights and the
+conversion numerically correct (F16 values byte-verified against the safetensors BF16; all norm
+weights exact).
+
+Tests: LlamaTier3ProviderTest pins the trimmed sync (with-space trimmed, already-trimmed
+idempotent) and the adjusted long-context cap pin; the full suite green. Push rides the user's own
+git push.
+
+---
+
+## §670 - Qwen3 device finding 3 diagnosed and both levers built: the echo is the model repeating itself, the parser drops its own context words, the JNI gates flat word choices (code round, 1.5.25)
+
+The follow-up chat the 708 round announced (the anchor:
+scratchpad/qwen3-fortsetzung-handoff.md) diagnosed the echo from the pasted device log's raw=
+lines and built the handoff's two levers.
+
+**The diagnosis: model repetition, not a pipeline double-feed.** The log carried SIX echo answers
+and they decided it. (1) Self-repetition INSIDE single continuations: " Wir treffen uns am Wir
+treffen uns am Wir" and " des Das ist das Werk des Das ist das Werk des" repeat the model's OWN
+output within one rollout - a double-fed PROMPT cannot produce self-repeating structure inside the
+continuation. (2) Content dependence: the identical pipeline produced casus-plausible continuations
+on every single-sentence context of the same session (" mit dem Studienkolleg", " nicht nur für die
+Schüler, sondern auch für die Lehr", " schwierig, wenn man nicht weiß, wie man es", " Ich habe mir
+einen neuen Computer gekauft...") - a structural double-feed would corrupt every request, not just
+the repetitive ones. (3) Code exclusion: the prime (primeTier3Cache) and the dispatch build the sync
+target with the SAME builder and the SAME trim (Tier3NextWordPrompt.build(...).trimEnd()), so a
+second sync of the same text finds common == cached == target and the LCP makes it a no-op by
+construction; the rollout never decodes context tokens into sequence 0 - it copies to scratch
+sequence 1 (seq_cp) and always discards it (seq_rm). (4) The known small-base-model signature: the
+echo continues past the context's end and breaks off mid-word exactly there ("...Der Anstrich eines
+gr"), the documented "1999 Der Anstrich des grünen 1999..." degeneration of the first device run.
+
+**The echo trigger is the multi-line note context (the user's coherence hypothesis, checked).** The
+user asked whether the context runs to the last sentence completion and whether a line break counts
+as one. The check: the context window runs the OTHER direction - from the FIRST boundary inside the
+256-character tail TO the caret ('\n' counts as a boundary explicitly, in both the Kotlin character
+window and the JNI token cap), so the current clause and the committed word are always fed; nothing
+is cut off at the caret side. But the hypothesis's core is confirmed by the log's perfect split:
+every echo answer rode a MULTI-LINE note context (the Keep note's glued fragment lines, ctxChars
+111-134), every good continuation rode a single-sentence context (ctxChars 43-69). A 0.6B base
+model continues a list-like "document" with more lines - the echo IS the document continuation. A
+line-break hard cut (feed only the current line) would have prevented exactly these cases (the
+single-line shape is the desktop-verified casus-perfect one), but it breaks flowing prose wrapped
+across lines (the casus anchors die mid-sentence), and note lines are indistinguishable from
+wrapped prose at the caret - so it stays the DOCUMENTED NEXT lever for the round after 709, and
+only if that round shows residual echoes (echoDropped=0 with echo-shaped raw=).
+
+**The echo filter (the parser, pure and testable).** Tier3NextWordResponseParser now builds the
+lowercase word set of the EXACT window the model saw (Tier3NextWordPrompt.build - the
+sentence-aligned prompt window; the model can only parrot what was in front of it) and drops every
+candidate standing in it, case-insensitively, with the parser's own word rule (letter run +
+apostrophe, >= 2 chars). The previousWord rule is kept as-is and deliberately NOT counted as an
+echo drop; duplicates of already-dropped words do not double-count. The answer carries
+echoDropped - the diagnostic count that separates "the model said nothing usable" from "the model
+echoed and the filter caught it".
+
+**The confidence gate (the JNI, the C-06 philosophy).** The rollout now computes the top-1 softmax
+probability at every WORD-START decision (the "which word comes next" distribution - one max pass
+plus one exp-sum pass over the logits, trivial next to a ~100 ms decode) and stops the rollout
+when it is flat: CONFIDENCE_FLOOR = 0.10, deliberately conservative so it fires only on the
+clearly arbitrary heads (a confident continuation runs 0.3-0.9; the flat-context garbage of the
+model matrix spreads over dozens of words at <= 0.1). The FIRST check is the seed - a flat head
+ends the request before a single rollout decode is spent (the latency lever: flat cases return
+immediately instead of draining the budget); a mid-rollout stop is the early abort, and it always
+lands after a completed word (the raw ends on a delimiter, so the parser sees complete words only
+- the "Lehr"/"gr" fragment chips of the budget-drain cuts die with it). Mid-word steps are never
+gated (near-determined continuations). An echo, in contrast, is typically HIGH confidence
+(repetition is deterministic) - the gate does not fight the echo (the parser's filter owns that);
+it fights the arbitrary head. The seed reading travels to Kotlin (getLastTop1Probability through
+the engine's serialized executor) and rides the answer as Tier3NextWordAnswer.modelConfidence; the
+service's diagnostic lines gained conf= (two decimals, "n/a" when unreported) and echoDropped=,
+and the native side logs one "predictNextWords: words=N tokens=N seedTop1=0.xxx gate=N
+gateTop1=0.xxx" line per rollout - the device round tunes the floor against these values. The
+refine task runs through the same gate: a flat seed yields the empty result (the window keeps its
+own chips).
+
+Tests: the parser pins (echo drop over the 708 note context, case-insensitivity, non-context
+survivors beside echo words with exact counting, the sentence-aligned cut bounding the echo set,
+previousWord not counted, duplicate non-double-counting, the empty-window and word-rule edges), the
+provider pins (the confidence rides the answer, the missing reading reads as not-reported, the
+echoed answer comes back empty with its count, a failed sync reports no confidence), the engine
+pins (the getter delegates while available and short-circuits unavailable/closed). Full suite green
+(debug variant, 2522 tests, 0 failures); the native build rebuilt with the C++ gate (both ABIs).
+Version bump 1.5.24 -> 1.5.25 (708 -> 709) as its own concluding commit. The device cycle reads
+conf=/echoDropped=/seedTop1=: the echo must be gone, the floor may need tuning against the logged
+seedTop1 values, and the model decision (Qwen3 held vs EuroLLM-1.7B) follows after the
+filter+gate round. Push rides the user's own git push.
