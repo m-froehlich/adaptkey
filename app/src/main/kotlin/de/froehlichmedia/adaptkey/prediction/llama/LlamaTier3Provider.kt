@@ -1,0 +1,112 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Froehlich Media
+
+package de.froehlichmedia.adaptkey.prediction.llama
+
+import android.content.Context
+import de.froehlichmedia.adaptkey.prediction.Tier3Decoding
+import de.froehlichmedia.adaptkey.prediction.Tier3NextWordAnswer
+import de.froehlichmedia.adaptkey.prediction.Tier3NextWordPrompt
+import de.froehlichmedia.adaptkey.prediction.Tier3NextWordRequest
+import de.froehlichmedia.adaptkey.prediction.Tier3NextWordResponseParser
+import de.froehlichmedia.adaptkey.prediction.Tier3Prompt
+import de.froehlichmedia.adaptkey.prediction.Tier3Provider
+import de.froehlichmedia.adaptkey.prediction.Tier3Request
+import de.froehlichmedia.adaptkey.prediction.Tier3ResponseParser
+import de.froehlichmedia.adaptkey.prediction.Tier3Result
+import de.froehlichmedia.adaptkey.prediction.Tier3ModelFiles
+import de.froehlichmedia.adaptkey.prediction.onnx.Tier3ModelStorage
+import java.io.File
+
+/**
+ * The llama.cpp (GGUF) tier-3 backend (the qwen3-model-transfer plan, M2): the Qwen3
+ * mini-LLM behind the UNCHANGED [Tier3Provider] seam, replacing the ONNX backend at the
+ * same place ([de.froehlichmedia.adaptkey.AdaptKeyService]'s provider build). Orchestrator,
+ * merge with the agreement boost, amber marking, parsers and gates all stay model-agnostic
+ * (the Befund-11-Grundsatz holds into the new runtime).
+ *
+ * Both production tasks run as RAW continuations over the persistent KV cache:
+ * - [predictNextWord] (the word-end moment): the sentence-aligned context window
+ *   ([Tier3NextWordPrompt.build]) syncs the cache (tokenize + the JNI-side 32-48-token cap +
+ *   LCP truncation - consecutive keystrokes append only their new tokens), and the
+ *   empty-prefix rollout continues from the context's end; the first raw continuation words
+ *   are the candidates ([Tier3NextWordResponseParser], the Befund-10 contract).
+ * - [predict] (the composing-refine): the context window including the composing token
+ *   ([Tier3Prompt.build]) syncs the cache, the rollout completes the token, and the
+ *   completion-only parser ([Tier3ResponseParser], Befund 8) takes the letter head. The
+ *   rollout asks for exactly ONE word - a completion is one word, and the parser never
+ *   wanted the continuation's rest (finding 8 removed that spillover).
+ * - [predictFamily] is deliberately NOT overridden: the interface default returns
+ *   [de.froehlichmedia.adaptkey.prediction.Tier3FamilyResult.EMPTY] - the plan's §3.8 call
+ *   parks family GENERATION under a BASE model (the finding-10 lesson: instruction prompts
+ *   cannot survive what even the Instruct model ignored), while family LEARNING from real
+ *   chips keeps harvesting. The family-reprocess channel runs inert with this backend.
+ *
+ * Synchronous and heavy like the seam demands: the caller invokes every task off the IME
+ * main thread (the service's own executors; the engine serializes the native side on its
+ * own executor on top).
+ */
+class LlamaTier3Provider internal constructor(
+    private val engine: LlamaNwpEngine,
+    private val decoding: Tier3Decoding
+) : Tier3Provider, AutoCloseable {
+    
+    /** The runtime pin travels in the provider-build diagnostic line (the swap verification). */
+    val architectureInfo: String get() = "llama.cpp/v$LLAMA_PIN n_ctx=${LlamaNwpEngine.DEFAULT_N_CTX}"
+    
+    override val isAvailable: Boolean
+        get() = engine.isAvailable
+    
+    override fun predict(request: Tier3Request): Tier3Result {
+        val context = Tier3Prompt.build(request)
+        if (engine.syncContext(context) < 0) {
+            return Tier3Result.EMPTY
+        }
+        val raw = engine.predictNextWords("", 1)
+        return Tier3Result(Tier3ResponseParser.parse(request.input, raw, decoding.numCandidates))
+    }
+    
+    override fun predictNextWord(
+        request: Tier3NextWordRequest,
+        decoding: Tier3Decoding
+    ): Tier3NextWordAnswer {
+        val context = Tier3NextWordPrompt.build(request)
+        if (engine.syncContext(context) < 0) {
+            return Tier3NextWordAnswer.EMPTY
+        }
+        val raw = engine.predictNextWords("", decoding.numCandidates)
+        return Tier3NextWordResponseParser.parse(request, raw, decoding.numCandidates)
+    }
+    
+    override fun close() {
+        engine.close()
+    }
+    
+    companion object {
+        
+        /** The vendored llama.cpp snapshot's release (the M1 pin, see app/src/main/cpp/llama.cpp/). */
+        const val LLAMA_PIN = "1.1.1"
+        
+        /**
+         * Builds the backend when a model is installed AND loads, else returns null (the
+         * keyboard stays on the inert no-op backend). The single-slot model file carries the
+         * GGUF bytes under its current [Tier3ModelFiles.MODEL_FILE] name until M4 renames it.
+         *
+         * @param context any valid context
+         * @param decoding the decoding parameters
+         * @return the backend, or null when no model is present or the load failed
+         */
+        fun createIfAvailable(context: Context, decoding: Tier3Decoding = Tier3Decoding.DEFAULT): LlamaTier3Provider? {
+            if (!Tier3ModelStorage.isModelInstalled(context)) {
+                return null
+            }
+            val modelPath = File(Tier3ModelStorage.modelDir(context), Tier3ModelFiles.MODEL_FILE).absolutePath
+            val engine = LlamaNwpEngine.create()
+            if (!engine.loadModel(modelPath)) {
+                engine.close()
+                return null
+            }
+            return LlamaTier3Provider(engine, decoding)
+        }
+    }
+}

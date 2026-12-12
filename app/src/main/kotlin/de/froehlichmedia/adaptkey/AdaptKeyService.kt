@@ -161,7 +161,7 @@ import de.froehlichmedia.adaptkey.prediction.Tier3Orchestrator
 import de.froehlichmedia.adaptkey.prediction.Tier3Outcome
 import de.froehlichmedia.adaptkey.prediction.Tier3Result
 import de.froehlichmedia.adaptkey.prediction.Tier3Suggestion
-import de.froehlichmedia.adaptkey.prediction.onnx.OnnxTier3Provider
+import de.froehlichmedia.adaptkey.prediction.llama.LlamaTier3Provider
 import de.froehlichmedia.adaptkey.prediction.onnx.Tier3ModelStorage
 import de.froehlichmedia.adaptkey.prediction.onnx.Tier3RuntimeState
 import de.froehlichmedia.adaptkey.settings.AdaptSettings
@@ -366,23 +366,25 @@ class AdaptKeyService : InputMethodService() {
     private var cyrillicClassifier = LanguageClassifier(emptyMap())
     
     // §9 / C-06: tier-3 mini-LLM orchestration. Defaults to the inert no-op backend; when the user has
-    // imported a model, onnxProvider is built off-thread and swapped in. When a real backend is active,
+    // imported a model, llamaProvider is built off-thread and swapped in. When a real backend is active,
     // the orchestrator (and thus the heavy inference) is run on a background thread (tier3Async) so the
     // IME thread never blocks; the tier-1 suggestions are shown immediately and refined when it returns.
     private var tier3 = Tier3Orchestrator()
-    private var onnxProvider: OnnxTier3Provider? = null
+    private var llamaProvider: LlamaTier3Provider? = null
     private var tier3Async = false
-    // A single-thread executor serialises access to the one OrtSession (its run() is not concurrent-safe)
-    // and coalesces bursts of typing. The volatile sequence lets a queued task skip work for a token that
-    // is already stale, and guards a late result from being applied after the token changed.
+    // A single-thread executor serialises access to the one tier-3 backend (the llama engine's own
+    // executor serialises the native side on top) and coalesces bursts of typing. The volatile
+    // sequence lets a queued task skip work for a token that is already stale, and guards a late
+    // result from being applied after the token changed.
     private val tier3Executor = Executors.newSingleThreadExecutor()
     
     /**
      * D-641 M1: the next-word task's own single-thread executor - deliberately NOT the shared
      * [tier3Executor]: a family generation (the family task's hard 64-token budget) fires exactly at
      * a commit, the same moment the next-word request dispatches, and on the shared queue it would
-     * block the word-end bar past the latency target. The ONNX session tolerates concurrent Run
-     * calls, so the two executors overlap safely; the gates bound how often either fires at all.
+     * block the word-end bar past the latency target. The llama engine tolerates concurrent callers
+     * (its own executor serialises the native decodes), so the two executors overlap safely; the
+     * gates bound how often either fires at all.
      */
     private val nextWordExecutor = Executors.newSingleThreadExecutor()
     
@@ -1212,14 +1214,14 @@ class AdaptKeyService : InputMethodService() {
      * session is heavy, so it never runs on the IME thread.
      */
     private fun loadTier3ProviderAsync() {
-        if (onnxProvider != null || tier3BuildInFlight) {
+        if (llamaProvider != null || tier3BuildInFlight) {
             // D-641 finding 5: a build already in flight must not fan out into four concurrent
             // session creations when reconcile fires faster than the native load completes.
             return
         }
         tier3BuildInFlight = true
         Thread {
-            val result = runCatching { OnnxTier3Provider.createIfAvailable(this) }
+            val result = runCatching { LlamaTier3Provider.createIfAvailable(this) }
             val built = result.getOrNull()
             // D-641 device round finding 2: the message-only line could not distinguish "class missing from
             // the APK" from "class present but unloadable on the device" - the frames and the cause chain are
@@ -1270,8 +1272,8 @@ class AdaptKeyService : InputMethodService() {
                 }
                 tier3BuildInFlight = false
                 if (built != null) {
-                    onnxProvider?.close()
-                    onnxProvider = built
+                    llamaProvider?.close()
+                    llamaProvider = built
                     tier3 = Tier3Orchestrator(built)
                     tier3Async = true
                     maybeReprocessFamiliesAsync()
@@ -1332,7 +1334,7 @@ class AdaptKeyService : InputMethodService() {
             diag("AdaptKeySuggest") { "tier3FamilyReprocess: skip crashGuard" }
             return
         }
-        val provider = onnxProvider ?: return
+        val provider = llamaProvider ?: return
         val sqliteStores = stores.values.filterIsInstance<SqliteDictionaryStore>()
         tier3Executor.execute {
             runCatching {
@@ -4048,16 +4050,16 @@ class AdaptKeyService : InputMethodService() {
      */
     private fun reconcileTier3Provider() {
         val installed = Tier3ModelStorage.isModelInstalled(this)
-        if (installed && onnxProvider == null) {
+        if (installed && llamaProvider == null) {
             loadTier3ProviderAsync()
-        } else if (!installed && onnxProvider != null) {
+        } else if (!installed && llamaProvider != null) {
             diag("AdaptKeySuggest") { "tier3 provider: model removed - back to the inert backend" }
             // D-641 finding 3: no stale failure may outlive its model.
             Tier3RuntimeState.clear(this)
             tier3Executor.execute {
-                val stale = onnxProvider
+                val stale = llamaProvider
                 handler.post {
-                    onnxProvider = null
+                    llamaProvider = null
                     tier3Async = false
                     tier3 = Tier3Orchestrator()
                     stale?.close()
@@ -4163,8 +4165,8 @@ class AdaptKeyService : InputMethodService() {
         contactNamesSource.release()
         contactsExecutor.shutdownNow()
         clipboardExecutor.shutdownNow()
-        onnxProvider?.close()
-        onnxProvider = null
+        llamaProvider?.close()
+        llamaProvider = null
         super.onDestroy()
     }
     
@@ -9513,7 +9515,7 @@ class AdaptKeyService : InputMethodService() {
      * [applyTier3NextWordOutcome] with agreement boosting and the amber LLM-only marking.
      *
      * Gates (§2a, each a zero-cost early return - no request is ever built when one fails): a real
-     * backend ([onnxProvider] is null until a model is imported), C-06 active (DISABLED never
+     * backend ([llamaProvider] is null until a model is imported), C-06 active (DISABLED never
      * requests), the M2 battery setting on, no battery-saver mode (both read fresh per dispatch -
      * the user can flip either at any moment, a cached answer would burn the battery they asked to
      * save or freeze a feature they turned on), and never a password field (D-650: nothing from
@@ -9543,7 +9545,7 @@ class AdaptKeyService : InputMethodService() {
         // D-641 device round: every gate logs its skip - the dispatch used to be silent on failure,
         // so a blocked path was indistinguishable from a weak model (the reported "vom LLM bemerke ich
         // nichts"). diag() itself stays password-silent, so the password gate needs no line of its own.
-        val llm = onnxProvider
+        val llm = llamaProvider
         if (llm == null) {
             diag("AdaptKeySuggest") { "tier3NextWord: skip model=absent" }
             return
@@ -10145,11 +10147,11 @@ class AdaptKeyService : InputMethodService() {
      * tier-3 backend is present and this call genuinely wrote something ([LearnOutcome.LEARNED]/
      * [LearnOutcome.PROMOTED]) - "with LLM, always learn the whole family" (as opposed to the non-LLM path's
      * purely conservative, lookup-only linking already applied via [DictionaryStore.learn]'s own
-     * `categoryHint`). A no-op with the inert [NoopTier3Provider] ([onnxProvider] is only non-null once a
+     * `categoryHint`). A no-op with the inert [NoopTier3Provider] ([llamaProvider] is only non-null once a
      * real backend has actually been built - see [loadTier3ProviderAsync]) or when [outcome] made no write
      * ([LearnOutcome.SKIPPED]/[LearnOutcome.PENDING] - nothing yet worth enriching).
      * 
-     * [dictionaryStore]/[onnxProvider] are captured here on the calling (main) thread before dispatching, so
+     * [dictionaryStore]/[llamaProvider] are captured here on the calling (main) thread before dispatching, so
      * the background task never reads either reassignable field directly once queued - mirrors
      * `refreshSuggestions()`'s own orchestrator-capture pattern (a later language switch or model
      * removal must not make an in-flight background task write into the wrong store or crash on a closed
@@ -10169,7 +10171,7 @@ class AdaptKeyService : InputMethodService() {
         ) {
             return
         }
-        val provider = onnxProvider ?: return
+        val provider = llamaProvider ?: return
         val store = dictionaryStore
         // D-641 finding 5: same crash guard as every other generation path.
         if (llmGenerationSuspended) {
