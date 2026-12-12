@@ -568,8 +568,28 @@ android {
         // scheme (1.5.23 -> 1.5.24); versionCode simply keeps counting up (707 -> 708). The device
         // cycle reads the casus continuations - the quality proof the D-641 round dreamed of. No
         // other change - the APK follows this commit. Push rides the user's explicit instruction.
-        versionCode = 708
-        versionName = "1.5.24"
+        // Version bump 1.5.24 -> 1.5.25 (708 -> 709): the Qwen3 device-round-3 follow-up (the
+        // qwen3-model-transfer plan, D-652: device finding 3 diagnosed - the echo is the model
+        // REPEATING itself, not a pipeline double-feed: the raw= lines show self-repetition
+        // inside single continuations ("Wir treffen uns am Wir treffen uns am Wir"), the echo
+        // only on repetitive contexts while the same pipeline produced casus-perfect
+        // continuations elsewhere, and the prime/dispatch sync parity plus the LCP no-op rule
+        // the double-feed out). Two levers built: the parser's ECHO FILTER (a word of the
+        // model's own sentence-aligned prompt window is the echo, never a prediction - the
+        // answer carries the echoDropped count) and the JNI CONFIDENCE GATE (the top-1 softmax
+        // probability at word-start decisions; a flat distribution stops the rollout - the seed
+        // gate means no chips and no spent decodes, a mid-rollout gate is the early abort; the
+        // seed reading travels as modelConfidence into the conf= diagnostic field). Code +
+        // tests committed green in the preceding commits (the echo-filter pins, the
+        // confidence-ride pins; full suite green, 0 failures; native build rebuilt with the
+        // C++ gate). One bump for the device glance as its own commit, per
+        // rules/version-bump.md. Patch step within the 1.5.x scheme (1.5.24 -> 1.5.25);
+        // versionCode simply keeps counting up (708 -> 709). The device cycle reads the
+        // conf=/echoDropped=/seedTop1= lines: the echo must be gone and the floor may need
+        // tuning against the logged seedTop1 values. No other change - the APK follows this
+        // commit. Push rides the user's explicit instruction.
+        versionCode = 709
+        versionName = "1.5.25"
         // The qwen3-model-transfer round (M1/M5): the abiFilters now scope the app's OWN native library
         // (libadaptkey_llm.so, the llama.cpp runtime) - keep only the ABIs real phones use (arm64 +
         // 32-bit arm). Device testing of tier 3 therefore needs an arm device, not an x86_64 emulator.
