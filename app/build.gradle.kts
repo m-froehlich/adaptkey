@@ -507,8 +507,26 @@ android {
         // truncation on a caret jump into old text (the next word-end bar must never resurrect a
         // continuation from before the jump) and the warm append cost on the settled position. No
         // other change - the APK follows this commit. Push rides the user's explicit instruction.
-        versionCode = 704
-        versionName = "1.5.20"
+        // Version bump 1.5.20 -> 1.5.21 (704 -> 705): the model-transfer M4 bump (the qwen3-model-
+        // transfer plan, D-652: the model screen goes Qwen3 - the pinned mradermacher Q4_K_M GGUF URL
+        // with the SINGLE download button (the second button gone, the 1.7B tier a deliberate
+        // post-release evaluation), the GGUF-magic + size-floor import validation BEFORE the long copy
+        // (the loose 104,857,600-byte floor rejects garbage only), the automatic legacy-ONNX cleanup
+        // with the freed-bytes toast and log line (the old ~273 MB / ~1.1 GB files never linger), the
+        // migration hint for existing installs, the file layer renamed to model.gguf with the old graph
+        // strictly removable leftovers, and the 32-locale text-honesty round (~378 MB everywhere, the
+        // family paragraph honestly the list heuristic's per the placement decision, the RAM honesty
+        // sentence; three new strings, one deleted; CREDITS.md's runtime-and-model section and the
+        // Release-Channels addendum). Code + tests committed green in the preceding commits (7 new
+        // pins; full suite green, 2543 tests, 0 failures). One bump for the device glance as its own
+        // commit, per rules/version-bump.md. Patch step within the 1.5.x scheme (1.5.20 -> 1.5.21);
+        // versionCode simply keeps counting up (704 -> 705). The device cycle installs 705, reads the
+        // migration hint on the model screen, imports the 378 MB GGUF, watches the old file leave with
+        // the freed-bytes toast, and lands the llama provider on the next keyboard show - the Qwen3
+        // quality judged against the ~1 s ONNX era (the ms=/raw= lines). No other change - the APK
+        // follows this commit. Push rides the user's explicit instruction.
+        versionCode = 705
+        versionName = "1.5.21"
         // The ONNX Runtime native libs (tier-3 mini-LLM) ship per ABI; keep only the ones real phones
         // use (arm64 + 32-bit arm), dropping the emulator-only x86/x86_64 libs (~43 MB). Device testing
         // of tier 3 therefore needs an arm device, not an x86_64 emulator.
