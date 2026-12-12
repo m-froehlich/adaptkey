@@ -608,8 +608,39 @@ android {
         // conf=/echoDropped=/seedTop1=/stall= lines again: the flat-good heads must return as
         // amber chips, the filter keeps the echo out. No other change - the APK follows this
         // commit. Push rides the user's explicit instruction.
-        versionCode = 710
-        versionName = "1.5.26"
+        // Version bump 1.5.26 -> 1.5.27 (710 -> 711): the Qwen3 device-round-4 follow-up (the
+        // qwen3-model-transfer plan, D-652: the 710 round returned the flat-good heads - the
+        // casus-perfect "Kreises" after "eines grünen" with amberInBar=3 - and the stall abort
+        // cut the markdown run to 4 tokens, but the model's remaining degeneration class
+        // repeated its OWN word-run (" Wir haben uns für Wir haben uns für Wir" - only
+        // partially context words, so the echo filter let "haben"/"für" through as casus-wrong
+        // chips) and the user's Drucker example pinned both halves: the next-word answer after
+        // "Das Kabel des" echoed the note (" Das ist das Werk des Das ist das Werk des") and
+        // the refine missed the "Druc" -> "Druckers" completion on the glued window. Desktop
+        // verification BEFORE any code (llama-server /completion, the phone's exact Q4_K_M
+        // file, greedy): single-line contexts continue grammatically casus-correct ("Das Kabel
+        // des" -> a genitive; "Das ist das Werk des" -> " 19. Jahrhunderts"), the multi-line
+        // note glue reproduces the device echo EXACTLY, and the flatten-to-spaces variant is
+        // REFUTED (the glued run-on degenerates into a word loop " Kabelkabelkabel..."). Two
+        // levers: (1) the trigram LOOP FILTER in the parser - a trigram occurring twice in the
+        // raw continuation kills the whole answer (loopDetected rides the answer, loop= rides
+        // the diagnostic line); a bigram was measured too sharp (the good "nicht nur für die
+        // Schüler, sondern auch für die Lehr" repeats "für die"); (2) the DOCUMENT-SHAPE GUARD
+        // (Tier3ContextShape, shared by the next-word prompt, the refine prompt and by
+        // construction the prime): a window with >= 2 line breaks collapses to its CURRENT LINE
+        // - the single-line shape the model answers with casus-correct grammar; one break (the
+        // prose wrap, which the next-word alignment already treats as a boundary) stays
+        // untouched; blank collapsed windows yield the empty answer WITHOUT a sync (the warm
+        // cache survives the fresh-line moment). Code + tests committed green in the preceding
+        // commits (2531 tests, 0 failures); native build unchanged (no C++ change). One bump
+        // for the device glance as its own commit, per rules/version-bump.md. Patch step within
+        // the 1.5.x scheme (1.5.26 -> 1.5.27); versionCode simply keeps counting up
+        // (710 -> 711). The device cycle reads conf=/echoDropped=/loop=/raw= again: the
+        // "Drucker"/"Druckers"-class chips must appear on the note's current line, loops die as
+        // loop=1. No other change - the APK follows this commit. Push rides the user's explicit
+        // instruction.
+        versionCode = 711
+        versionName = "1.5.27"
         // The qwen3-model-transfer round (M1/M5): the abiFilters now scope the app's OWN native library
         // (libadaptkey_llm.so, the llama.cpp runtime) - keep only the ABIs real phones use (arm64 +
         // 32-bit arm). Device testing of tier 3 therefore needs an arm device, not an x86_64 emulator.
