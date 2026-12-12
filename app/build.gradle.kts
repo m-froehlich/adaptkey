@@ -527,9 +527,9 @@ android {
         // follows this commit. Push rides the user's explicit instruction.
         versionCode = 705
         versionName = "1.5.21"
-        // The ONNX Runtime native libs (tier-3 mini-LLM) ship per ABI; keep only the ones real phones
-        // use (arm64 + 32-bit arm), dropping the emulator-only x86/x86_64 libs (~43 MB). Device testing
-        // of tier 3 therefore needs an arm device, not an x86_64 emulator.
+        // The qwen3-model-transfer round (M1/M5): the abiFilters now scope the app's OWN native library
+        // (libadaptkey_llm.so, the llama.cpp runtime) - keep only the ABIs real phones use (arm64 +
+        // 32-bit arm). Device testing of tier 3 therefore needs an arm device, not an x86_64 emulator.
         ndk {
             abiFilters += listOf("arm64-v8a", "armeabi-v7a")
         }
@@ -637,7 +637,8 @@ dependencies {
     implementation(libs.androidx.appcompat)
     implementation(libs.material)
     implementation(libs.androidx.preference.ktx)
-    implementation(libs.onnxruntime.android)
+    // The qwen3-model-transfer round (M5) removed the ONNX Runtime dependency entirely - the tier-3
+    // mini-LLM runs on the vendored llama.cpp native library instead (M1), no Java-side runtime left.
     // D-135: androidx.autofill provides the standard UiVersions/InlineSuggestionUi style-bundle helpers for
     // the platform Inline Suggestions API (API 30+); the library itself is a plain compat helper and does
     // not raise minSdk.

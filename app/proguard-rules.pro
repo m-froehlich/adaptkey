@@ -7,16 +7,9 @@
 # legible (this is a free-software app, nothing to hide).
 -dontobfuscate
 
-# ONNX Runtime's native library looks Java classes, fields and methods up by name (JNI) and its AAR ships no
-# consumer rules of its own, so shrinking must never touch it.
--keep class ai.onnxruntime.** { *; }
-
-# D-641 device round finding 2 (2026-12-11): the tier-3 ONNX pipeline proved shrink-fragile on the device -
-# the release build failed to LOAD de.froehlichmedia.adaptkey.prediction.onnx.BpeTokenizer (NoClassDefFoundError
-# at the provider build, while the settings screen read the model FILE and said "Bereit"), so every word-end
-# request died in the model=absent gate and the whole LLM stayed silent. The rebuild-from-commit APKs carry the
-# class with a healthy dex entry, so the device failure cannot be pinned to one stripped class - which is
-# exactly why the whole pipeline now gets the ai.onnxruntime treatment: it is a self-contained leaf behind the
-# C-06 threshold and the model import, its classes are tiny against a 37 MB APK, and R8's shrink/merge freedom
-# here buys nothing where one unloadable class silences the entire LLM. Keep every class and member verbatim.
--keep class de.froehlichmedia.adaptkey.prediction.onnx.** { *; }
+# The qwen3-model-transfer round (M5) removed the ONNX Runtime stack entirely: the tier-3 mini-LLM runs
+# on the vendored llama.cpp (a shared library behind the own thin JNI layer, with no Java-side reflection),
+# so neither the former ai.onnxruntime.** keep rule nor the finding-2 keep rule for the shrink-fragile
+# prediction.onnx pipeline has anything left to keep. The surviving prediction.onnx classes
+# (Tier3ModelInstaller/Storage/RuntimeState - the format-agnostic model infrastructure) are normally
+# reachable from the kept service and need no rule of their own.

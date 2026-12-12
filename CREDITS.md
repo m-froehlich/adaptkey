@@ -84,23 +84,14 @@ short names and full keyword-synonym lists - were extracted from the **Unicode C
   (`scratchpad/build_emoji_keywords.py`); only the emoji already bundled in `emoji_dataset.tsv` are
   covered.
 
-## Tier-3 mini-LLM tokenizer (`app/src/main/assets/tier3/vocab.json`, `merges.txt`)
-
-The byte-level BPE tokenizer vocabulary and merges bundled for the optional tier-3 mini-LLM (§9 / C-06)
-are the tokenizer files of **SmolLM2-360M-Instruct** by Hugging Face.
-
-- Source: https://huggingface.co/HuggingFaceTB/SmolLM2-360M-Instruct
-- Licence: **Apache License 2.0** — https://www.apache.org/licenses/LICENSE-2.0
-- Only the tokenizer files are bundled. The model weights (`model.onnx`) are **not** shipped with the
-  app; they are provided by the user into the app's private storage (the app has no internet
-  permission). The same model/tokenizer are also under Apache-2.0.
-
 ## Tier-3 mini-LLM runtime and model (`app/src/main/cpp/llama.cpp/`; the user-provided `model.gguf`)
 
 Since the Qwen3 model-transfer round (the qwen3-model-transfer plan), the tier-3 mini-LLM runs on
 **llama.cpp** (release v1.1.1), vendored as plain source under `app/src/main/cpp/llama.cpp/` and built
 from source by the app's own CMake/NDK build - no prebuilt binaries ship (the F-Droid scanner and the
-reproducible build both require source).
+reproducible build both require source). The runtime's GGUF format carries the tokenizer itself, so
+no separate tokenizer asset ships any more - the former ONNX stack's bundled SmolLM2 tokenizer files
+left with that stack's removal (M5).
 
 - Source: https://github.com/ggml-org/llama.cpp (release v1.1.1)
 - Licence: **MIT** — https://github.com/ggml-org/llama.cpp/blob/master/LICENSE

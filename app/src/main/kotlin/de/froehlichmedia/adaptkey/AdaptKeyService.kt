@@ -166,6 +166,7 @@ import de.froehlichmedia.adaptkey.prediction.Tier3Result
 import de.froehlichmedia.adaptkey.prediction.Tier3Suggestion
 import de.froehlichmedia.adaptkey.prediction.llama.LlamaTier3Provider
 import de.froehlichmedia.adaptkey.prediction.llama.Tier3CacheSyncPolicy
+import de.froehlichmedia.adaptkey.prediction.Tier3ModelFiles
 import de.froehlichmedia.adaptkey.prediction.onnx.Tier3ModelStorage
 import de.froehlichmedia.adaptkey.prediction.onnx.Tier3RuntimeState
 import de.froehlichmedia.adaptkey.settings.AdaptSettings
@@ -1214,6 +1215,10 @@ class AdaptKeyService : InputMethodService() {
         emojiDataset = EmojiDatasetLoader.load(this)
         Thread { emojiKeywordIndex }.start()
         recentEmojis = RecentEmojiStore.load(this)
+        // The qwen3-model-transfer plan (M5): the ONNX runtime is gone - any Alt-ONNX still sitting in
+        // the slot directory is dead weight no code can load, so the first start sweeps it before the
+        // provider build reads the (then honest) file state.
+        reconcileLegacyModelFiles()
         loadTier3ProviderAsync()
         SettingsStore.prefs(this).registerOnSharedPreferenceChangeListener(prefsListener)
         OffsetStore.prefs(this).registerOnSharedPreferenceChangeListener(offsetModelPrefsListener)
@@ -1225,10 +1230,10 @@ class AdaptKeyService : InputMethodService() {
     }
     
     /**
-     * Builds the real tier-3 ONNX backend (§9 / C-06) off the main thread when the user has imported a
-     * model, and swaps it into the orchestrator on the main thread. A no-op when no model is present or
-     * when construction fails (the keyboard then stays on the inert no-op backend). Loading the ONNX
-     * session is heavy, so it never runs on the IME thread.
+     * Builds the real tier-3 llama.cpp backend (§9 / C-06; the qwen3-model-transfer plan, M2) off the
+     * main thread when the user has imported a model, and swaps it into the orchestrator on the main
+     * thread. A no-op when no model is present or when construction fails (the keyboard then stays on
+     * the inert no-op backend). Loading the GGUF is heavy, so it never runs on the IME thread.
      */
     private fun loadTier3ProviderAsync() {
         if (llamaProvider != null || tier3BuildInFlight) {
@@ -1297,6 +1302,56 @@ class AdaptKeyService : InputMethodService() {
                 }
             }
         }.start()
+    }
+    
+    /**
+     * The qwen3-model-transfer plan (M5): the ONNX runtime is gone, so any Alt-ONNX still sitting in
+     * the slot directory is dead weight no code can load any more - the first start after this build
+     * sweeps it, honouring the plan's user requirement that the ~273 MB / ~1.1 GB legacy files never
+     * linger even for installs that never re-import. The check runs per MAGIC, not just the file
+     * name: [Tier3ModelFiles.MODEL_FILE] and any file carrying the GGUF signature stay (they are
+     * model bytes), everything else in the slot directory (the legacy ONNX graph, a stale `.part`
+     * leftover of its own) is deleted. The "installed" state rides the existing removal reconcile
+     * from here: with no GGUF present the provider build finds nothing and the model screen reads
+     * the honest "not set up" - no half-alive legacy state anywhere.
+     */
+    private fun reconcileLegacyModelFiles() {
+        val files = Tier3ModelStorage.modelDir(this).listFiles() ?: return
+        var freedBytes = 0L
+        var removed = 0
+        for (file in files) {
+            if (!file.isFile || file.name == Tier3ModelFiles.MODEL_FILE) {
+                continue
+            }
+            val header = file.inputStream().use { input ->
+                val buffer = ByteArray(Tier3ModelFiles.GGUF_MAGIC.length)
+                var read = 0
+                while (read < buffer.size) {
+                    val n = input.read(buffer, read, buffer.size - read)
+                    if (n < 0) {
+                        break
+                    }
+                    read += n
+                }
+                buffer.copyOf(read)
+            }
+            if (Tier3ModelFiles.isGguf(header)) {
+                continue  // model bytes with a stray name: conservative keep, never delete weights
+            }
+            val length = file.length()
+            if (file.delete()) {
+                freedBytes += length
+                removed++
+            }
+        }
+        if (removed > 0) {
+            // D-641 finding 3's store must not outlive its model: a stale built/failed record belongs
+            // to the removed legacy era, and the screens read the honest file state from here.
+            Tier3RuntimeState.clear(this)
+            diag("AdaptKeySuggest") {
+                "tier3 startup reconcile: legacy files removed=$removed freedBytes=$freedBytes"
+            }
+        }
     }
     
     /**

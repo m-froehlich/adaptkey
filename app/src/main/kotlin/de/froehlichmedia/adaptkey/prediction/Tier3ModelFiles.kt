@@ -7,15 +7,15 @@ import java.io.File
 
 /**
  * The on-device model layout the tier-3 llama.cpp (GGUF) backend expects, and detection of whether
- * it is present (the qwen3-model-transfer plan, M4).
+ * it is present (the qwen3-model-transfer plan, M4/M5).
  *
  * The mini-LLM **weights** ([MODEL_FILE], ~378 MB as the Qwen3-0.6B-Base Q4_K_M GGUF) are far too
  * large to ship in the APK, so they are provided by the user into the app's private storage (the
  * app has no internet permission; the import is browser-download + a system file picker). The
- * GGUF carries the tokenizer itself, so no separate tokenizer file is user-provided for it; the
- * legacy ONNX stack's bundled vocab/merges assets still serve the old backend until its removal
- * round (M5) and are intentionally untouched here. When the GGUF is absent the llama backend
- * reports itself unavailable and the keyboard runs tier-1-only.
+ * GGUF carries the tokenizer itself, so no separate model file is user-provided and no tokenizer
+ * asset ships any more - the former ONNX stack's bundled vocab/merges assets died with its
+ * removal (M5). When the GGUF is absent the llama backend reports itself unavailable and the
+ * keyboard runs tier-1-only.
  *
  * **The legacy slot file** ([LEGACY_MODEL_FILE], the pre-Qwen3 ONNX graph, ~273 MB for the 360M
  * and ~1.1 GB for the 1.7B) is kept named and removable: the plan's user requirement says those
@@ -31,19 +31,10 @@ object Tier3ModelFiles {
     const val MODEL_FILE = "model.gguf"
     
     /**
-     * The legacy ONNX slot file of the pre-Qwen3 stack: no longer loadable by anything once the
-     * runtime is removed, so every consumer treats it strictly as removable leftovers.
+     * The legacy ONNX slot file of the pre-Qwen3 stack: no longer loadable by anything (the runtime
+     * is removed), so every consumer treats it strictly as removable leftovers.
      */
     const val LEGACY_MODEL_FILE = "model.onnx"
-    
-    /** The bundled byte-level BPE vocabulary asset base name (under [ASSET_DIR]) - the ONNX stack's, until M5. */
-    const val VOCAB_FILE = "vocab.json"
-    
-    /** The bundled byte-level BPE merges asset base name (under [ASSET_DIR]) - the ONNX stack's, until M5. */
-    const val MERGES_FILE = "merges.txt"
-    
-    /** The assets sub-directory holding the bundled tokenizer files - the ONNX stack's, until M5. */
-    const val ASSET_DIR = "tier3"
     
     /** The GGUF format's own magic: every GGUF file starts with these four bytes ("GGUF"). */
     const val GGUF_MAGIC = "GGUF"
