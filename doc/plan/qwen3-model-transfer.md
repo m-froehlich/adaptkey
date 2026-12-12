@@ -17,6 +17,9 @@ Einzelsatz-Kontexten) — die beiden Hebel sind gebaut: der Echo-Filter im Parse
 exakt gefütterten Fensters sind das Echo, nie die Prediction; echoDropped reist mit der
 Antwort) und das Konfidenz-Gate im JNI (Top-1-Softmax an Wortanfang-Entscheidungen, Floor
 0.10 konservativ; flacher Seed → keine Chips ohne einen einzigen Rollout-Decode, flacher
+Schritt im Rollout → früher Abbruch; das Seed-Reading reist als conf= in die Diagnosezeilen).
+Die '\n'-Hart-Schnitt-Lead wurde in Runde 4 umgesetzt (siehe dort).
+
 Geräterunde 4 (710 → 1.5.27, History §672): die flach-guten Köpfe kamen zurück
 (conf=0.05 → „ Kreises ist 10 cm² groß…", amberInBar=3 — der desktop-argmax sagte
 „Reißverschlusses", das Gerät „Kreises", beides Genitiv), der Stall-Abbruch schnitt den
@@ -37,8 +40,35 @@ AKTUELLE Zeile — die Einzeiler-Form, die das Modell kasus-richtig beantwortet;
 (der Prosatumbruch, den die Next-Word-Alignment schon als Grenze behandelt) bleibt unangetastet;
 leere kollabierte Fenster liefern die leere Antwort OHNE Sync (der warme Cache überlebt den
 Frische-Zeilen-Moment). Suite grün (2531 Tests, 0 Fehler); kein C++-Change. Die Geräterunde
-liest conf=/echoDropped=/loop=/raw=: die „Drucker"/„Druckers"-Klasse muss auf der
+liest conf=/echoDropped=/loop=/raw=: die „Drucker“/„Druckers“-Klasse muss auf der
 Notiz-Aktivzeile erscheinen, Loops sterben als loop=1.
+
+  Geräterunde 5 (711 → Hotfix 1.5.28, History §673): das Nutzerurteil „kann nicht sagen, dass
+  es besser geworden ist“ — und das Log zeigt den Grund präzise: der Dokument-Guard WORKT (alle
+  gefütterten Kontexte waren die Aktivzeilen) und das Modell lieferte grammatische Kasus-
+  Antworten — und das Gate köpfte sie alle: „Das Kabel des“ (der Drucker-Fall) → Seed-Gate-Tod
+  bei conf=0.03 (desktop-verifiziert „ 1. Kriegsmonarchen…“ = ein GENITIV bei ~3% Masse);
+  „Das ist das Werk des“ → Seed knapp durch (0.0304), „ 19.“ decodiert, dann köpfte das
+  Mid-Rollout-Gate den Rest (desktop: „ 19. Jahrhunderts…“); „Wir treffen uns am“ (×2) →
+  conf=0.28, raw „ 15.“ — das Modell setzte ein DATUM fort („ 15.03.2019 um 18:00 Uhr…“, die
+  exakte Desktop-Form), das zweimal starb. Die Gate-Bilanz über alle Runden: NULL messbare
+  schlechte Chips gerettet (Echos sterben an Loop-/Echo-Filter, Whitespace/Markdown-Runs am
+  Stall-Abbruch), drei gute Köpfe allein diese Runde geköpft; der Floor wurde zweimal gesenkt
+  (0.10 → 0.03) und die guten Köpfe saßen jedes Mal knapp darunter. URTEIL: das Gate fliegt
+  komplett (Seed- und Mid-Rollout-Checks weg) — Wahrscheinlichkeit hat keine Trennschärfe
+  zwischen gut-flach und Müll-flach; die Degenerationsklassen bleiben beim Stall-Abbruch, dem
+  Loop-Filter und dem Echo-Filter. Das Seed-Top-1-Reading bleibt als conf=/seedTop1=-Diagnostik
+  (das Vergleichsinstrument der Modell-Entscheidungsrunde Qwen3 vs. EuroLLM). Zwei Begleiter:
+  (1) der native Rollout-Wortzähler zählt jetzt ZIFFERN als Wörter (isWordByte) — eine
+  Datum-Fortsetzung „ 15.03.2019 um 18:00 Uhr…“ überlebt den No-Word-Stall und der Parser chippt
+  ihre Buchstaben-Wörter („um/Uhr/in/der/Kantine…“); die Chip-Regel selbst bleibt
+  Buchstaben-only. (2) Das REFINE loggt endlich seine Antworten („tier3Refine: answer
+  words=[…]“) — sie waren unsichtbar (nur Skips/Failures wurden geloggt), damit war die
+  „Druc“→„Druckers“-Erwartung aus einer Paste unverifizierbar. Tests unverändert (2531, 0
+  Fehler — das Gate war native); der Native-Build neu. Bump 1.5.27 → 1.5.28 (711 → 712). Die
+  Geräterunde liest conf=/echoDropped=/loop=/raw= und die neue tier3Refine-Zeile: die Chips
+  müssen auf den Aktivzeilen erscheinen — ihre semantische Qualität ist die Eingabe der
+  Modell-Entscheidungsrunde (Qwen3 halten vs. EuroLLM-1.7B).
 Geräterunde 3 (709, History §671): die Hebel funktionieren MECHANISCH (Echo gefangen:
 echoDropped=3 bei conf=0.33; sechs von acht Antworten am Seed gestoppt, null Rollout-Decodes)
 — aber der Floor 0.10 fraß die gute Klasse: der desktop-verifizierte Kasus-Kontext liest

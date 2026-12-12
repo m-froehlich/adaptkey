@@ -31788,3 +31788,39 @@ sync). Full suite green (2531 tests, 0 failures); no C++ change (the native buil
 Version bump 1.5.26 -> 1.5.27 (710 -> 711) as its own concluding commit. The device cycle reads
 conf=/echoDropped=/loop=/raw= again: the "Drucker"/"Druckers"-class chips must appear on the
 note's current line, loops die as loop=1. Push rides the user's own git push.
+
+---
+
+## §673 - Qwen3 device round 5 (711): the document guard works and the model does the casus job - and the gate eats exactly those heads: the gate flies completely, digits keep the rollout alive, the refine finally logs (1.5.28)
+
+The 711 round's verdict (the user: "I can't say it got better"): every fed context was the current
+line (the document guard works) and the model's continuations were grammatical casus answers -
+and the gate killed them all:
+- "Das Kabel des" (the user's Drucker context) -> seed-gate death at conf=0.03; the
+  desktop-verified continuation is " 1. Kriegsmonarchen..." - a GENITIVE at ~3% mass.
+- "Das ist das Werk des" -> the seed passed at 0.0304, " 19." was decoded, and the mid-rollout
+  gate killed the rest; the desktop's continuation is " 19. Jahrhunderts...".
+- "Wir treffen uns am" (x2) -> conf=0.28, raw " 15." - the model continued a DATE
+  (" 15.03.2019 um 18:00 Uhr...", the desktop's exact shape), which died twice: the rollout
+  stopped early, and the parser's letters-only word rule cannot chip digits anyway.
+
+The gate's cross-round record: ZERO measurable bad chips saved (echoes die by the loop/echo
+filters, whitespace/markdown runs by the stall abort) and three good heads killed this round
+alone. The floor was moved twice (0.10 -> 0.03) and the good heads sat just under it every time.
+VERDICT: the gate flies completely (the seed and mid-rollout checks are gone); probability has no
+separative power between good-flat and garbage-flat heads. The degeneration classes stay owned by
+the stall abort, the loop filter and the echo filter. The seed's top-1 reading STAYS as the
+conf=/seedTop1= diagnostic - the model-decision round's comparison instrument (Qwen3 vs EuroLLM).
+
+Two companions: (1) the native rollout word counter now counts DIGITS as words (isWordByte) - a
+date continuation " 15.03.2019 um 18:00 Uhr..." survives the no-word stall and the parser chips
+its letter words ("um/Uhr/in/der/Kantine..."); the chip rule itself stays letters-only. (2) the
+REFINE finally logs its answers ("tier3Refine: answer words=[...]") - the answers were invisible
+before (only skips/failures were logged), so the user's "Druc" -> "Druckers" expectation was
+unverifiable from a paste.
+
+Tests unchanged (2531, 0 failures - the gate was native); the native build rebuilt with the C++
+changes. Version bump 1.5.27 -> 1.5.28 (711 -> 712) as its own concluding commit. The device cycle
+reads conf=/echoDropped=/loop=/raw= and the new tier3Refine line: the chips must surface on the
+current lines - their semantic quality is the model-decision round's input (Qwen3 held vs
+EuroLLM-1.7B). Push rides the user's own git push.
