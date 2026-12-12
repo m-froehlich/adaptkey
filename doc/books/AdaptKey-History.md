@@ -31735,3 +31735,56 @@ the native build rebuilt. Version bump 1.5.25 -> 1.5.26 (709 -> 710) as its own 
 The next device cycle reads conf=/echoDropped=/seedTop1=/stall= again: the flat-good heads must
 return as amber chips, the filter keeps the echo out, stall= counts the whitespace saves. Push
 rides the user's own git push.
+
+---
+
+## §672 - Qwen3 device round 4 (710): the flat-good heads return, the stall abort works - and the user's Drucker example pins the last degeneration class: the trigram loop filter and the desktop-verified document-shape guard (1.5.27)
+
+The 710 round delivered the first wins and the last leak. The user's summary: "better. a few chips.
+but it needs to get better" - and the follow-up example made the requirement concrete: after
+"Das Kabel des" the next-word answer echoed the note (" Das ist das Werk des Das ist das Werk des",
+caught by the filter, so the "Druckers"-class genitive chip never came), and while typing "Druc"
+the "Drucker" completion never surfaced - the refine rode the glued window too.
+
+**The wins (measured):** the flat-good class returned - ctxChars=26 ("Der Anstrich eines grünen")
+read conf=0.05, the gate passed it, and the raw " Kreises ist 10 cm² groß. Wie groß" produced the
+casus-perfect genitive chip "Kreises" (merged amberInBar=3; the desktop's argmax said
+"Reißverschlusses", the device's said "Kreises" - both genitive, the flat distribution's arbitrary-
+but-grammatical heads). The stall abort cut the markdown run (conf=0.06, raw " **") to 4 tokens
+instead of 12. The echo filter held (conf=0.33, echoDropped=3, zero echo chips).
+
+**The leak:** "answer candidates=2 conf=0.77 echoDropped=2 raw= Wir haben uns für Wir haben uns für
+Wir" - the model repeated its OWN word-run; only "Wir"/"uns" were context words ("haben" != "habe",
+"für" not in the window), so "haben"/"für" surfaced as casus-wrong chips after a genitive slot.
+
+**Lever 1 - the trigram loop filter (the parser, pure).** A trigram occurring twice in the raw
+continuation is the loop signature and kills the whole answer (loopDetected rides the answer,
+loop= the diagnostic line). A bigram was measured too sharp: the 708 GOOD continuation " nicht nur
+für die Schüler, sondern auch für die Lehr" repeats the bigram "für die". The rule composes with
+the echo filter (the trigram runs over the raw word sequence, echo-dropped and previous words
+included - the loop repeats the model's OUTPUT, not the candidate list).
+
+**Lever 2 - the document-shape guard, desktop-verified BEFORE any code** (the §669 discipline,
+llama-server /completion, the phone's exact Q4_K_M file, greedy): single-line contexts continue
+grammatically casus-correct ("Das Kabel des" -> " 1. Kriegsmonarchen..." - a genitive;
+"Das ist das Werk des" -> " 19. Jahrhunderts..."; "Wir treffen uns am" -> " 15.03.2019 um 18:00
+Uhr..."; the anchor "Der Anstrich eines grünen" -> " Reißverschlusses..."), the multi-line note
+glue reproduced the device echo EXACTLY ("...Werk des\nDas ist das Werk des\nDas ist das Werk
+des..."), and the FLATTEN-to-spaces variant was measured and REFUTED (the glued run-on degenerates
+into a word loop " Kabelkabelkabel..."). The guard (Tier3ContextShape, shared by the next-word
+prompt, the refine prompt and - by construction - the prime): a window carrying >= 2 line breaks
+collapses to its CURRENT LINE; one break stays untouched (the prose wrap - the next-word
+alignment already treats it as a boundary, and the refine's plain window keeps it, semantically a
+space). Blank collapsed windows (the fresh-line moment after a line-break commit on a multi-line
+note) yield the empty answer WITHOUT a sync - the warm cache survives (clearing it would only
+force a re-prefill; the next request's LCP handles the shape change).
+
+Tests: the parser pins (the loop kill on the 710 raw, the pure echo run reading as a loop with the
+device's echoDropped=3, the bigram false-positive guard, the casus single-line survivor), the
+prompt pins (the note window collapsing to "Das Kabel des ", the prose wrap staying a boundary in
+the next-word builder, the refine window collapsing too and keeping the one-break glue), the
+provider pins (the guard+loop composition, the blank fresh-line window answering empty without a
+sync). Full suite green (2531 tests, 0 failures); no C++ change (the native build unchanged).
+Version bump 1.5.26 -> 1.5.27 (710 -> 711) as its own concluding commit. The device cycle reads
+conf=/echoDropped=/loop=/raw= again: the "Drucker"/"Druckers"-class chips must appear on the
+note's current line, loops die as loop=1. Push rides the user's own git push.

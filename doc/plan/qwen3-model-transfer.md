@@ -17,9 +17,28 @@ Einzelsatz-Kontexten) — die beiden Hebel sind gebaut: der Echo-Filter im Parse
 exakt gefütterten Fensters sind das Echo, nie die Prediction; echoDropped reist mit der
 Antwort) und das Konfidenz-Gate im JNI (Top-1-Softmax an Wortanfang-Entscheidungen, Floor
 0.10 konservativ; flacher Seed → keine Chips ohne einen einzigen Rollout-Decode, flacher
-Schritt im Rollout → früher Abbruch; das Seed-Reading reist als conf= in die Diagnosezeilen,
-nativ loggt seedTop1=/gate= je Rollout). Der '\n'-Hart-Schnitt (nur die aktuelle Zeile
-füttern) ist als nächster Hebel dokumentiert, nur falls die 709er-Runde Rest-Echos zeigt.
+Geräterunde 4 (710 → 1.5.27, History §672): die flach-guten Köpfe kamen zurück
+(conf=0.05 → „ Kreises ist 10 cm² groß…", amberInBar=3 — der desktop-argmax sagte
+„Reißverschlusses", das Gerät „Kreises", beides Genitiv), der Stall-Abbruch schnitt den
+Markdown-Run auf 4 Tokens, aber die letzte Degenerationsklasse wiederholte ihren EIGENEN
+Wortlauf („ Wir haben uns für Wir haben uns für Wir" — nur teilweise Kontextwörter, das Echo-
+Filter ließ „haben"/„für" als kasus-falsche Chips durch), und das Nutzer-Drucker-Beispiel pinnte
+beide Hälften: das Next-Word-Echo nach „Das Kabel des" und der verpasste „Druc"→„Druckers"-
+Refine auf dem geklebten Fenster. Desktop-Verifikation VOR jedem Code (llama-server /completion,
+die exakte Telefon-Datei, greedy): Einzeiler-Kontexte fortsetzen grammatisch kasus-richtig
+(„Das Kabel des" → Genitiv; „Das ist das Werk des" → „ 19. Jahrhunderts"), der Mehrzeilen-Kleber
+reproduzierte das Geräte-Echo EXAKT, und die Glättungs-Variante wurde GEMESSEN und WIDERLEGT
+(„ Kabelkabelkabel…"). Zwei Hebel: (1) der Trigramm-LOOP-FILTER im Parser — ein im Raw
+zweimal vorkommendes Trigramm killt die ganze Antwort (loopDetected/loop= in der Diagnose);
+das Bigramm war zu scharf gemessen (die gute „…sondern auch für die Lehr"-Fortsetzung
+wiederholt „für die"); (2) der DOKUMENT-FORM-GUARD (Tier3ContextShape, gemeinsam für Next-Word,
+Refine und per Konstruktion den Prime): ein Fenster mit ≥2 Zeilenumbrüchen kollabiert auf seine
+AKTUELLE Zeile — die Einzeiler-Form, die das Modell kasus-richtig beantwortet; ein Umbruch
+(der Prosatumbruch, den die Next-Word-Alignment schon als Grenze behandelt) bleibt unangetastet;
+leere kollabierte Fenster liefern die leere Antwort OHNE Sync (der warme Cache überlebt den
+Frische-Zeilen-Moment). Suite grün (2531 Tests, 0 Fehler); kein C++-Change. Die Geräterunde
+liest conf=/echoDropped=/loop=/raw=: die „Drucker"/„Druckers"-Klasse muss auf der
+Notiz-Aktivzeile erscheinen, Loops sterben als loop=1.
 Geräterunde 3 (709, History §671): die Hebel funktionieren MECHANISCH (Echo gefangen:
 echoDropped=3 bei conf=0.33; sechs von acht Antworten am Seed gestoppt, null Rollout-Decodes)
 — aber der Floor 0.10 fraß die gute Klasse: der desktop-verifizierte Kasus-Kontext liest

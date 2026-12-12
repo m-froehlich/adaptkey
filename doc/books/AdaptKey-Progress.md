@@ -1103,6 +1103,47 @@ gelöst.** Device-Runde: größtenteils bestätigt (Chips, Kontraktionen, stille
   Runde liest conf=/echoDropped=/seedTop1=/stall=: die flach-guten Köpfe müssen als Amber-Chips
   zurückkommen.
 
+  Geräterunde 4 (710 → Hotfix 1.5.27, History §672): die flach-guten Köpfe kamen zurück —
+  ctxChars=26 („Der Anstrich eines grünen“) las conf=0.05, das Gate ließ durch, und das raw
+  „ Kreises ist 10 cm² groß. Wie groß“ lieferte den kasus-perfekten Genitiv-Chip „Kreises“
+  (amberInBar=3; der Desktop-Argmax sagte „Reißverschlusses“, das Gerät „Kreises“ — beides
+  Genitiv, die flach-willkürlichen, aber grammatischen Köpfe). Der Stall-Abbruch schnitt den
+  Markdown-Run (conf=0.06, raw „ **“) auf 4 Tokens statt 12. Aber die letzte
+  Degenerationsklasse wiederholte ihren EIGENEN Wortlauf: „answer candidates=2 conf=0.77
+  echoDropped=2 raw= Wir haben uns für Wir haben uns für Wir“ — nur „Wir“/„uns“ waren
+  Kontextwörter, „haben“≠„habe“ und „für“ nicht im Fenster, also kamen sie als kasus-falsche
+  Chips durch. Und das Nutzer-Drucker-Beispiel („Das Kabel des Druckers“) pinnte beide Hälften:
+  das Next-Word-Echo nach „Das Kabel des“ (gefiltert — der „Druckers“-Genitiv-Chip kam nie)
+  und der verpasste „Druc“→„Drucker“-Refine auf dem geklebten Fenster. Zwei Hebel:
+  (1) der Trigramm-LOOP-FILTER im Parser — ein im Raw zweimal vorkommendes Trigramm killt die
+  ganze Antwort (loopDetected reist mit der Antwort, loop= in die Diagnosezeile); das Bigramm
+  war zu scharf gemessen (die gute 708-Fortsetzung „…sondern auch für die Lehr“ wiederholt das
+  Bigramm „für die“); das Trigramm läuft über die Roh-Wortfolge inkl. Echo-/Previous-Wörtern
+  (der Loop wiederholt den MODELL-Output, nicht die Kandidatenliste). (2) der
+  DOKUMENT-FORM-GUARD (Tier3ContextShape, geteilt von Next-Word-Prompt, Refine-Prompt und per
+  Konstruktion dem Prime) — desktop-verifiziert VOR jedem Code (die §669-Disziplin:
+  llama-server /completion, die exakte Telefon-Datei, greedy): Einzeiler-Kontexte fortsetzen
+  grammatisch kasus-richtig („Das Kabel des“ → „ 1. Kriegsmonarchen…“ = Genitiv;
+  „Das ist das Werk des“ → „ 19. Jahrhunderts…“; „Wir treffen uns am“ →
+  „ 15.03.2019 um 18:00 Uhr…“; der Anker „Der Anstrich eines grünen“ →
+  „ Reißverschlusses…“), der Mehrzeilen-Kleber reproduzierte das Geräte-Echo EXAKT, und die
+  GLÄTTEN-auf-Leerzeichen-Variante wurde gemessen und WIDERLEGT (der verklebte Run-on
+  degenerierte in einen Wortloop „ Kabelkabelkabel…“). Der Guard: ein Fenster mit ≥2
+  Zeilenumbrüchen kollabiert auf seine AKTUELLE Zeile; ein Umbruch bleibt unangetastet (der
+  Prosatumbruch — die Next-Word-Alignment behandelt ihn schon als Grenze, das Refine-Fenster
+  behält ihn, semantisch ein Leerzeichen). Leere kollabierte Fenster (der Frische-Zeilen-Moment
+  nach einem Enter-Commit auf der Mehrzeilen-Notiz) liefern die leere Antwort OHNE Sync — der
+  warme Cache überlebt (das Leeren würde nur einen Re-Prefill erzwingen; der LCP des nächsten
+  Requests handhabt den Formwechsel). Tests: Parser-Pins (der Loop-Kill auf dem 710-Raw, der
+  reine Echo-Run als Loop mit der Geräte-echoDropped=3, der Bigramm-Falsch-Positiv-Schutz, der
+  Kasus-Einzeiler-Überlebende), Prompt-Pins (das Notizfenster kollabiert auf „Das Kabel des “,
+  der Prosatumbruch bleibt Grenze im Next-Word-Builder, das Refine-Fenster kollabiert ebenso
+  und behält den Ein-Umbruch-Kleber), Provider-Pins (Guard+Loop-Komposition, das leere
+  Frische-Zeilen-Fenster antwortet leer ohne Sync). Suite grün (2531 Tests, 0 Fehler); kein
+  C++-Change. Bump 1.5.26 → 1.5.27 (710 → 711). Die Geräterunde liest
+  conf=/echoDropped=/loop=/raw=: die „Drucker“/„Druckers“-Klasse muss auf der Notiz-Aktivzeile
+  erscheinen, Loops sterben als loop=1.
+
   Umsetzung M4 (2026-12-12): der Modell-Screen ist auf Qwen3 umgestellt - die gepinnte
   mradermacher-Q4_K_M-URL (auf HF nachverifiziert: 200 mit exakt 396,704,960 Bytes), EIN
   Download-Button (Call 1: der Befund-11-Zweitbutton und MODEL_URL_LARGE sind weg, die
