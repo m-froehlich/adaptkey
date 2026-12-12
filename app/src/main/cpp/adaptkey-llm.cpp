@@ -77,16 +77,23 @@ constexpr int TOKEN_CAP_MIN = 32;
 constexpr int ROLLOUT_TOKEN_BUDGET = 12;
 
 // The word-choice confidence floor (Qwen3 device finding 3, the confidence gate). The top-1
-// softmax probability at a WORD-START decision is the "which word comes next" distribution:
-// flat (top-1 <= ~0.1) means no word stands out and the continuation's words are arbitrary -
-// the chips would be noise (the flat-context garbage the model matrix documented), so the
-// rollout stops there instead of spending further ~100 ms decodes on drift. A confident
-// continuation runs 0.3-0.9; the floor deliberately fires only on the clearly arbitrary heads,
-// and mid-word steps are never gated (their continuations are near-determined). An echo, in
-// contrast, is typically HIGH confidence - repetition is deterministic - so the gate does not
-// fight the echo (the parser's context-window filter owns that); it fights the arbitrary head.
-// Tunable: the device round reads the logged seedTop1 values and moves this if it must.
-constexpr float CONFIDENCE_FLOOR = 0.10f;
+// softmax probability at a WORD-START decision is the "which word comes next" distribution.
+// Device round 3 (709) measured the classes and moved the floor: the ONLY measured good-flat
+// head sits at 0.05 - the desktop-verified casus context "Der Anstrich eines grünen" ->
+// " Reißverschlusses..." reads seedTop1=0.05 on the device (a flat head can be the CORRECT
+// rare word, so probability does NOT separate good-flat from arbitrary-flat), the echo heads
+// sit at 0.33+ where the parser's context filter owns them (repetition is HIGH confidence),
+// and the confident whitespace run sits at 0.65 where the no-word stall abort below owns it.
+// The floor therefore only stops the truly degenerate heads below 0.03 (zero rollout decodes
+// spent on them); the next device round reads whether even that earns its place.
+constexpr float CONFIDENCE_FLOOR = 0.03f;
+
+// The no-word stall budget (device round 3): a confident whitespace run (the model ending the
+// document's line) decodes space/newline tokens at high confidence - the gate cannot catch it
+// (every step is confident) and the token budget drains on tokens that never start a word
+// (the measured conf=0.65 raw=" " case). When the rollout has generated this many tokens
+// WITHOUT a single word-start, stop: no word is coming imminently.
+constexpr int NO_WORD_TOKEN_BUDGET = 4;
 
 // The last rollout's seed word-choice confidence (the top-1 softmax probability of the FIRST
 // word-start decision), or -1.0 when that rollout produced no reading (reset at every call's
@@ -411,6 +418,7 @@ Java_de_froehlichmedia_adaptkey_prediction_llama_LlamaJni_predictNextWords(
     float seedTop1 = -1.0f;
     float gateTop1 = -1.0f;
     bool gateStopped = false;
+    bool stallStopped = false;
     // Sequence 1 is scratch: whatever happens below, it is discarded at the end.
     llama_memory_seq_cp(mem, 0, 1, -1, -1);
     do {
@@ -506,6 +514,14 @@ Java_de_froehlichmedia_adaptkey_prediction_llama_LlamaJni_predictNextWords(
             if (words >= topK) {
                 break;
             }
+            // The no-word stall abort (device round 3): tokens without a single word-start
+            // mean the model is running whitespace/punctuation (ending the document's line,
+            // the measured conf=0.65 case) - no word is coming imminently, so stop instead
+            // of draining the whole budget on never-surfacing decodes.
+            if (words == 0 && generated >= NO_WORD_TOKEN_BUDGET) {
+                stallStopped = true;
+                break;
+            }
             if (rolloutPos + 1 >= g_engine.n_ctx) {
                 break;
             }
@@ -522,8 +538,8 @@ Java_de_froehlichmedia_adaptkey_prediction_llama_LlamaJni_predictNextWords(
             }
         }
     } while (false);
-    ALOGI("predictNextWords: words=%d tokens=%d seedTop1=%.3f gate=%d gateTop1=%.3f",
-        words, generated, seedTop1, (int) gateStopped, gateTop1);
+    ALOGI("predictNextWords: words=%d tokens=%d seedTop1=%.3f gate=%d gateTop1=%.3f stall=%d",
+        words, generated, seedTop1, (int) gateStopped, gateTop1, (int) stallStopped);
     llama_memory_seq_rm(mem, 1, -1, -1);
     if (!ok) {
         return env->NewStringUTF("");
