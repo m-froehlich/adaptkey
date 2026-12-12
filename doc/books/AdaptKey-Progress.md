@@ -60,9 +60,15 @@ in every prompt.
 - **Prerequisites already satisfied:** GPL-3.0-or-later with SPDX headers, public GitHub repo
   (`github.com/m-froehlich/adaptkey`), no `INTERNET` permission at all (so no tracking/ads/Play-Services
   anti-feature applies), every runtime dependency Apache-2.0/MIT, every bundled data asset under a free
-  licence (see `CREDITS.md`) - including the optional tier-3 SmolLM2-360M model itself, not just its
-  bundled tokenizer, confirmed Apache-2.0 on its Hugging Face model card, so no `NonFreeAssets`
-  anti-feature is needed either.
+  licence (see `CREDITS.md`) - including the optional tier-3 model itself, not just its bundled
+  tokenizer, confirmed Apache-2.0 on its Hugging Face model card, so no `NonFreeAssets` anti-feature is
+  needed either. **Qwen3 model-transfer addendum (the qwen3-model-transfer plan, M4): the tier-3
+  runtime is llama.cpp (MIT), vendored as source under `app/src/main/cpp/llama.cpp/` and built from
+  source by the app's own CMake/NDK build - no prebuilt binaries (the scanner and the reproducible
+  build both require source); the tier-3 model is the Qwen3-0.6B-Base GGUF by mradermacher
+  (Apache-2.0 through the documented `base_model` chain), still user-downloaded via browser + SAF
+  import, so the only F-Droid-recipe change is the NDK build entering the Gradle build (M1's pinned
+  ndkVersion).**
 - **Done so far:**
   - `fastlane/metadata/android/{en-US,de-DE,el-GR}/` scaffold added (`title.txt`,
     `short_description.txt`, `full_description.txt`, `changelogs/<versionCode>.txt`) - both F-Droid and

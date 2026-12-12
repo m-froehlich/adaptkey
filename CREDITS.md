@@ -94,3 +94,22 @@ are the tokenizer files of **SmolLM2-360M-Instruct** by Hugging Face.
 - Only the tokenizer files are bundled. The model weights (`model.onnx`) are **not** shipped with the
   app; they are provided by the user into the app's private storage (the app has no internet
   permission). The same model/tokenizer are also under Apache-2.0.
+
+## Tier-3 mini-LLM runtime and model (`app/src/main/cpp/llama.cpp/`; the user-provided `model.gguf`)
+
+Since the Qwen3 model-transfer round (the qwen3-model-transfer plan), the tier-3 mini-LLM runs on
+**llama.cpp** (release v1.1.1), vendored as plain source under `app/src/main/cpp/llama.cpp/` and built
+from source by the app's own CMake/NDK build - no prebuilt binaries ship (the F-Droid scanner and the
+reproducible build both require source).
+
+- Source: https://github.com/ggml-org/llama.cpp (release v1.1.1)
+- Licence: **MIT** — https://github.com/ggml-org/llama.cpp/blob/master/LICENSE
+
+The model itself is the **Qwen3-0.6B-Base** GGUF conversion by mradermacher. Like the ONNX weights
+before it, it is **not** shipped with the app; the user downloads it via the browser (the app has no
+internet permission) and imports it into the app's private storage. The Apache-2.0 licence carries
+through the conversion's documented `base_model` chain.
+
+- Base model: https://huggingface.co/Qwen/Qwen3-0.6B-Base
+- GGUF conversion: https://huggingface.co/mradermacher/Qwen3-0.6B-Base-GGUF
+- Licence: **Apache License 2.0** — https://www.apache.org/licenses/LICENSE-2.0
