@@ -991,6 +991,26 @@ gelöst.** Device-Runde: größtenteils bestätigt (Chips, Kontraktionen, stille
   landet mit M2s Provider-Verdrahtung. assembleRelease grün (Native-Build beide ABIs), volle
   Suite grün (Debug-Variante, 2518 Tests, 0 Fehler).
 
+  Umsetzung M2 (2026-12-12): `LlamaTier3Provider` sitzt an der UNVERÄNDERTEN Naht - Next-Word und
+  Refine laufen als Roh-Fortsetzungen über den persistenten KV-Cache (das Next-Word-Fenster synct,
+  der Empty-Prefix-Rollout setzt am Kontextende fort - ein Wort pro gewünschter Kandidat; das
+  Refine-Fenster enthält den Composing-Token, der Rollout verlangt genau EIN Wort, der
+  completion-only-Parser nimmt den Buchstabenkopf); `predictFamily` bewusst NICHT überschrieben -
+  der Interface-Default liefert EMPTY (§3.8-Call: Familien-Generierung parkt, Familien-Lernen aus
+  echten Chips erntet weiter, der Reprocess-Kanal verläuft inert). Service-Verdrahtung:
+  `onnxProvider` -> `llamaProvider`, derselbe Bau-/Reconcile-/Destroy-Pfad, beide Dispatches
+  unverändert; Orchestrator, Merge, Amber, Parser, Gates, Diagnosezeilen unberührt (Befund 11
+  hält in die neue Runtime). Der Latenz-Hebel: aufeinanderfolgende Tastenanschläge APPENDen in
+  den Cache (JNI: tokenisieren + 32-48-Token-Kappung + LCP + Tail-Decode) statt neu zu preüllen -
+  der Gerätebeweis folgt mit den ms=/raw=-Zeilen. Der arch-Wert der Bau-Zeile ist jetzt der
+  Runtime-Pin (llama.cpp/v1.1.1 n_ctx=512). Tests: 8 JVM-Pins (`LlamaTier3ProviderTest`) über
+  eine echte Engine auf dem Fake-Native (Fenster wandert verbatim in syncContext; Roh-Fortsetzung
+  durch die bestehenden Parser - Kandidaten ohne Punktzeichen, Refine vervollständigt; fehlgeschlagener
+  Sync liefert EMPTY ohne Rollout; Familien-Kanal inert; Langkontext pinnt die satzalignierte
+  256-Zeichen-Kappung als Sync-Eingabe). Volle Suite grün (Debug-Variante, 2526 Tests, 0 Fehler),
+  assembleRelease grün (Native-Build beide ABIs). Der Geräte-Glance: 703 installieren, das
+  Qwen3-Q4_K_M-GGUF (378 MB) in den Single-Slot importieren, Load-Zeile + ms=/raw=-Zeilen lesen.
+
 - **D-651 [Satzgrenze kappt die n-gram-Kette: ein committed Satz-Endzeichen (`.!?`) oder ein echter Zeilenumbruch
   räumt previousWord/previousPreviousWord, das erste Wort des Folgesatzes lernt kein Bigramm/Trigramm gegen das
   letzte Wort des Vorgängersatzes; die Schnitt-Frage ist wörtlich die der Auto-Caps-Bewaffnung (`sentenceStartBefore`

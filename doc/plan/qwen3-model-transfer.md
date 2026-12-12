@@ -1,8 +1,9 @@
 # AdaptKey — Plan: Modell übertragen — Qwen3-0.6B-Base (GGUF/llama.cpp) ersetzt SmolLM2 (ONNX/ORT)
 
-**Status: IN ARBEIT — M1 abgeschlossen (llama.cpp v1.1.1 vendored + eigene dünne JNI-Schicht +
-LlamaNwpEngine-Wrapper; Build + Suite grün, 2026-12-12; kein Tastaturverhalten verdrahtet — die
-Runtime reist schlafend im APK). Nächster Schritt: M2 (LlamaTier3Provider an der Naht).
+**Status: IN ARBEIT — M1 + M2 abgeschlossen (M1: llama.cpp v1.1.1 vendored + eigene dünne JNI-Schicht +
+LlamaNwpEngine-Wrapper; M2: LlamaTier3Provider an der bestehenden Naht, Next-Word/Refine als Roh-
+Fortsetzung über den persistenten KV-Cache, Merge/Amber/Gates unberührt, predictFamily = EMPTY;
+Build + Suite grün, 2026-12-12). Nächster Schritt: M3 (Cursor-/Reclaim-Invalidierung).
 §6-Calls mit dem Nutzer geklärt (2026-12-12); Plan auf V1-only umgestellt, FIM in
 `qwen3-fim-infill.md` ausgegliedert (Nutzer-Entscheid: zwei Pläne).
 Lizenz-Verifikation abgeschlossen (§2, grün).**
