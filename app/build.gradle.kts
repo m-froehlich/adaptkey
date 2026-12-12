@@ -696,8 +696,34 @@ android {
         // the tier3Refine llm=[...] field, and the ms= values: the semantics AND the latency
         // must both land. No other change - the APK follows this commit. Push rides the
         // user's explicit instruction.
-        versionCode = 713
-        versionName = "1.5.29"
+        // Version bump 1.5.29 -> 1.5.30 (713 -> 714): the Qwen3 device-round-7 call (the user's
+        // verdict: the alternatives chips are MUCH better and slightly faster - and the new
+        // weakness is the refine merge: the LLM completions after "Das Kabel des" were
+        // casus-marked ("türkischen", "dritten", "kaufmännischen" - declined forms, the model's
+        // casus knowledge working) while the dictionary chips were base forms (Tod/Teil/Tag -
+        // wrong in the genitive slot), and the merge ranked the casus form behind them. THE
+        // CASUS DISPLACEMENT (the user's call): the refinement merge weights the completion
+        // above the dictionary's normalised maximum (tier3Weight 1.25) - the completion is
+        // CONTEXT-CONDITIONED (the model saw the sentence), the dictionary completions are
+        // context-free base forms; the C-06 gate makes the displacement safe (the model only
+        // speaks when the dictionary was unsure). Dictionary quality decides only whether the
+        // completion AGREES with a dict entry (merged, non-amber) or stands alone (amber) - the
+        // displacement holds in both cases, language-independent (the user's caveat: a
+        // sparsely-catalogued language gains the most). Beside it, the latency knob the user
+        // doubted ("fast enough for a fast typist? I doubt it"): NEXT_WORD.numCandidates 10 -> 4
+        // - the alternatives count IS the rollout's variable decode count (one start decode per
+        // alternative; 10 candidates measured 643-883 ms), 4 lands the chips in the ~400-550 ms
+        // band (the two-digit floor stays the seed decode; the tier-1 window fills the rest of
+        // the bar). Code + tests committed green in the preceding commits (2531 tests, 0
+        // failures - the pins carry the casus-displacement and the candidate-count trade); the
+        // native build unchanged (no C++ change). One bump for the device glance as its own
+        // commit, per rules/version-bump.md. Patch step within the 1.5.x scheme (1.5.29 ->
+        // 1.5.30); versionCode simply keeps counting up (713 -> 714). The device cycle reads
+        // the tier3Refine llm=[...]/merged=[...] lines (the casus chip must lead) and the ms=
+        // values. No other change - the APK follows this commit. Push rides the user's explicit
+        // instruction.
+        versionCode = 714
+        versionName = "1.5.30"
         // The qwen3-model-transfer round (M1/M5): the abiFilters now scope the app's OWN native library
         // (libadaptkey_llm.so, the llama.cpp runtime) - keep only the ABIs real phones use (arm64 +
         // 32-bit arm). Device testing of tier 3 therefore needs an arm device, not an x86_64 emulator.
