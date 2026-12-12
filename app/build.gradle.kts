@@ -19,6 +19,11 @@ val keystoreProperties = Properties().apply {
 android {
     namespace = "de.froehlichmedia.adaptkey"
     compileSdk = 35
+    // The qwen3-model-transfer plan (M1): the llama.cpp native build's toolchain is
+    // pinned so the F-Droid recipe reproduces the exact build (r28c; 16-KB-page
+    // alignment is its default behaviour for arm64, the linker flag below is the
+    // explicit guarantee).
+    ndkVersion = "28.2.13676358"
     
     defaultConfig {
         applicationId = "de.froehlichmedia.adaptkey"
@@ -468,6 +473,15 @@ android {
         ndk {
             abiFilters += listOf("arm64-v8a", "armeabi-v7a")
         }
+        // The qwen3-model-transfer plan (M1): the own thin llama.cpp JNI layer builds
+        // from source. STL decision (the plan's chip): c++_static - `adaptkey_llm` is
+        // the app's single native library, so the static STL keeps libc++_shared.so
+        // out of the APK entirely and cannot clash with any other .so.
+        externalNativeBuild {
+            cmake {
+                arguments += listOf("-DANDROID_STL=c++_static")
+            }
+        }
     }
     
     signingConfigs {
@@ -483,6 +497,16 @@ android {
                 keyAlias = keystoreProperties.getProperty("keyAlias")
                 keyPassword = keystoreProperties.getProperty("keyPassword")
             }
+        }
+    }
+    
+    // The qwen3-model-transfer plan (M1): the vendored llama.cpp snapshot (app/src/main/cpp/llama.cpp,
+    // the pinned v1.1.1 release, MIT) builds from source via CMake/NDK - no git submodule (F-Droid
+    // clones the repo alone), no binary (the scanner and the reproducible build both require source).
+    externalNativeBuild {
+        cmake {
+            path = file("src/main/cpp/CMakeLists.txt")
+            version = "3.22.1"
         }
     }
     

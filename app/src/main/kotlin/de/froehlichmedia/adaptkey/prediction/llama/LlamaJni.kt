@@ -1,0 +1,47 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Froehlichmedia
+
+package de.froehlichmedia.adaptkey.prediction.llama
+
+/**
+ * The real JNI bridge to the `adaptkey_llm` native library (the qwen3-model-transfer
+ * plan, M1): the five plan primitives over the vendored llama.cpp snapshot, declared
+ * in `app/src/main/cpp/adaptkey-llm.cpp`.
+ *
+ * Exists only so [RealNative] can hold it; nothing else touches this class. The
+ * shared library loads on the first construction (the companion init) - JVM unit
+ * tests never construct it, they drive [LlamaNwpEngine] through a fake
+ * [LlamaNwpEngine.Native] instead, so the whole wrapper contract stays testable
+ * without a native runtime.
+ *
+ * All calls are synchronous and heavy; the caller must invoke them off the IME main
+ * thread (the wrapper's own executor owns that discipline).
+ */
+internal class LlamaJni {
+    
+    companion object {
+        init {
+            System.loadLibrary("adaptkey_llm")
+        }
+    }
+    
+    /** Loads the GGUF at [path] with the fixed context parameters (n_batch=128,
+     *  n_seq_max=2, flash attention on, CPU-only). Returns false on any failure. */
+    external fun loadModel(path: String, nCtx: Int, nThreads: Int): Boolean
+    
+    /** Tokenizes [text], applies the 32-48-token window cap, LCP-truncates the
+     *  persistent cache and decodes only the appended tail. Returns the new resident
+     *  token count, or -1 on failure. */
+    external fun syncContext(text: String): Int
+    
+    /** Rolls the synced context out into up to [topK] next words on the scratch
+     *  sequence and returns the RAW continuation text (no prefix echo). */
+    external fun predictNextWords(prefix: String, topK: Int): String
+    
+    /** Debug hook: the first vocabulary pieces of the GGUF-carried tokenizer. */
+    external fun getVocabDebug(): Array<String>
+    
+    /** Frees the loaded model and context. After this, every call fails cleanly
+     *  until [loadModel] succeeds again. */
+    external fun close()
+}

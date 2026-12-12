@@ -1,0 +1,488 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Froehlich Media
+//
+// AdaptKey's own thin llama.cpp JNI layer (the qwen3-model-transfer plan, M1).
+//
+// Exactly the five plan primitives, no generic Llama API: loadModel, close,
+// syncContext, predictNextWords, getVocabDebug - declared as natives on
+// de.froehlichmedia.adaptkey.prediction.llama.LlamaJni. The heavy llama.cpp
+// machinery stays out of Kotlin entirely; the Kotlin side (LlamaNwpEngine) sees
+// only plain values and the raw continuation string, which feeds the existing,
+// model-agnostic parsers unchanged (Befund-11-Grundsatz).
+//
+// Threading: every call is serialized by the Kotlin wrapper's single-thread
+// executor, so this file needs no locking of its own.
+//
+// Encoding note: JNI strings cross as modified UTF-8 (GetStringUTFChars). That is
+// byte-identical to standard UTF-8 for everything BMP (all the languages AdaptKey
+// serves); only supplementary characters (emoji) arrive as surrogate pairs. The
+// tokenizer treats those as ordinary unknown text - they are word boundaries
+// either way, never casus anchors, so the prediction quality is unaffected.
+
+#include <jni.h>
+#include <android/log.h>
+
+#include <algorithm>
+#include <cstring>
+#include <string>
+#include <vector>
+
+#include "llama.h"
+
+#define LOG_TAG "AdaptKeyLlm"
+#define ALOGI(...) __android_log_print(ANDROID_LOG_INFO, LOG_TAG, __VA_ARGS__)
+#define ALOGE(...) __android_log_print(ANDROID_LOG_ERROR, LOG_TAG, __VA_ARGS__)
+
+namespace {
+
+// The one engine per process. The Kotlin wrapper (LlamaNwpEngine) serializes every
+// call onto its own single-thread executor, so no locking is needed here.
+struct Engine {
+    llama_model * model = nullptr;
+    llama_context * ctx = nullptr;
+    const llama_vocab * vocab = nullptr;
+
+    // Sequence 0's resident tokens: the synced context. The LCP comparison reads
+    // this against the freshly tokenized request; only the differing tail is
+    // removed (llama_memory_seq_rm) and decoded (the persistent-cache lever).
+    std::vector<llama_token> cached;
+
+    int n_ctx = 0;
+};
+Engine g_engine;
+bool g_backend_init = false;
+
+// Plan M1 context parameters (§5): n_ctx=512 comes in from Kotlin, the rest are
+// fixed here - n_batch=128, flash_attn on, n_seq_max=2 (the rollout sequence),
+// embeddings off.
+constexpr uint32_t N_BATCH = 128;
+constexpr uint32_t N_SEQ_MAX = 2;
+
+// Plan §3.1: the concept's 32-48-token cap moves into the JNI layer, applied AFTER
+// tokenizing: never more than 48 tokens, and when the window would start mid-
+// sentence while a whole sentence fits, the window starts after the last sentence-
+// boundary token instead. Conservative like the Kotlin character window: only
+// unambiguous sentence enders cut (a comma never does, D-651's mechanics).
+constexpr int TOKEN_CAP_MAX = 48;
+constexpr int TOKEN_CAP_MIN = 32;
+
+// The rollout's hard token budget (the word-count early stop normally ends it far
+// sooner; the budget only bounds a model that never produces enough words).
+constexpr int ROLLOUT_TOKEN_BUDGET = 64;
+
+// Debug vocab sample size for getVocabDebug().
+constexpr int VOCAB_DEBUG_COUNT = 64;
+
+std::string jstringToStd(JNIEnv * env, jstring value) {
+    if (value == nullptr) {
+        return std::string();
+    }
+    const char * chars = env->GetStringUTFChars(value, nullptr);
+    if (chars == nullptr) {
+        return std::string();
+    }
+    std::string out(chars);
+    env->ReleaseStringUTFChars(value, chars);
+    return out;
+}
+
+// True when the token's piece is an unambiguous sentence boundary: a lone sentence
+// ender (".", "!", "?", "…"), or anything carrying a line break. Word pieces that
+// merely END with a period (a tokenized "Tors.") are deliberately not boundaries -
+// keeping their context never harms the casus anchors, cutting after a lone "."
+// matches the Kotlin character window's own conservative cut.
+bool isSentenceBoundaryPiece(const std::string & piece) {
+    if (piece.find('\n') != std::string::npos) {
+        return true;
+    }
+    size_t start = 0;
+    while (start < piece.size() && (piece[start] == ' ' || piece[start] == '\t')) {
+        start++;
+    }
+    std::string trimmed = piece.substr(start);
+    return trimmed == "." || trimmed == "!" || trimmed == "?" ||
+        trimmed == "\xE2\x80\xA6";  // the ellipsis character
+}
+
+// Tokenizes text into out (two-pass: the first call sizes the buffer). Never
+// throws; on any failure out is left empty.
+void tokenizeInto(const std::string & text, std::vector<llama_token> & out) {
+    out.clear();
+    const llama_vocab * vocab = g_engine.vocab;
+    if (vocab == nullptr || text.empty()) {
+        return;
+    }
+    std::vector<llama_token> buffer(g_engine.n_ctx > 0 ? g_engine.n_ctx : 512);
+    int32_t n = llama_tokenize(vocab, text.data(), (int32_t) text.size(),
+        buffer.data(), (int32_t) buffer.size(), false, false);
+    if (n < 0) {
+        // Negative: the number of tokens that WOULD have been returned.
+        buffer.resize((size_t) (-n));
+        n = llama_tokenize(vocab, text.data(), (int32_t) text.size(),
+            buffer.data(), (int32_t) buffer.size(), false, false);
+    }
+    if (n > 0) {
+        out.assign(buffer.begin(), buffer.begin() + n);
+    }
+}
+
+// Plan §3.1: never more than TOKEN_CAP_MAX tokens; when the capped window would
+// begin mid-sentence and a whole sentence still fits (>= TOKEN_CAP_MIN tokens),
+// the window starts after the FIRST sentence-boundary token inside it.
+void applyTokenCap(std::vector<llama_token> & toks) {
+    if ((int) toks.size() <= TOKEN_CAP_MAX) {
+        return;
+    }
+    size_t start = toks.size() - (size_t) TOKEN_CAP_MAX;
+    for (size_t i = start; i < toks.size(); i++) {
+        if (isSentenceBoundaryPiece(std::string(llama_vocab_get_text(g_engine.vocab, toks[i])))) {
+            if ((int) (toks.size() - (i + 1)) >= TOKEN_CAP_MIN) {
+                start = i + 1;
+            }
+            break;
+        }
+    }
+    toks.erase(toks.begin(), toks.begin() + (long) start);
+}
+
+// Decodes tokens[begin..end) into sequence seq starting at position startPos,
+// optionally requesting output logits for the final token. Chunks at n_batch.
+bool decodeAppend(const std::vector<llama_token> & toks, size_t begin, size_t end,
+    llama_seq_id seq, llama_pos startPos, bool outputOnLast) {
+    if (g_engine.ctx == nullptr || begin >= end) {
+        return begin >= end;
+    }
+    llama_batch_ext * batch = llama_batch_ext_init(g_engine.ctx);
+    if (batch == nullptr) {
+        return false;
+    }
+    bool ok = true;
+    size_t i = begin;
+    while (ok && i < end) {
+        llama_batch_ext_clear(batch);
+        size_t chunkEnd = std::min(end, i + (size_t) N_BATCH);
+        for (; i < chunkEnd && ok; i++) {
+            llama_pos pos = (llama_pos) (startPos + (llama_pos) (i - begin));
+            int32_t idx = llama_batch_ext_add_token(batch, seq, toks[i]);
+            if (idx < 0) {
+                ALOGE("decodeAppend: add_token failed idx=%d", idx);
+                ok = false;
+                break;
+            }
+            if (!llama_batch_ext_set_pos(batch, idx, &pos)) {
+                ALOGE("decodeAppend: set_pos failed");
+                ok = false;
+                break;
+            }
+            if (outputOnLast && i == end - 1 && !llama_batch_ext_set_output_logits(batch, idx, true)) {
+                ALOGE("decodeAppend: set_output_logits failed");
+                ok = false;
+                break;
+            }
+        }
+        if (ok) {
+            int32_t rc = llama_process(g_engine.ctx, LLAMA_PROCESS_TYPE_DECODE, batch);
+            if (rc != 0) {
+                ALOGE("decodeAppend: llama_process rc=%d seq=%d pos=%d..%d", rc,
+                    (int) seq, (int) startPos, (int) (startPos + (llama_pos) (i - begin)));
+                ok = false;
+            }
+        }
+    }
+    llama_batch_ext_free(batch);
+    return ok;
+}
+
+llama_token argmaxToken(const float * logits, int32_t n_vocab) {
+    if (logits == nullptr || n_vocab <= 0) {
+        return LLAMA_TOKEN_NULL;
+    }
+    int32_t best = 0;
+    float bestValue = logits[0];
+    for (int32_t i = 1; i < n_vocab; i++) {
+        if (logits[i] > bestValue) {
+            bestValue = logits[i];
+            best = i;
+        }
+    }
+    return (llama_token) best;
+}
+
+// Letter-ish for the rollout's word counter: ASCII letters, the apostrophe (a
+// contracted form stays one word, the D-544 word character), and every non-ASCII
+// byte (the UTF-8 lead/continuation bytes of any multibyte letter).
+bool isLetterByte(char c) {
+    unsigned char b = (unsigned char) c;
+    return (b >= 'a' && b <= 'z') || (b >= 'A' && b <= 'Z') ||
+        b == '\'' || b >= 0x80;
+}
+
+void closeEngine() {
+    if (g_engine.ctx != nullptr) {
+        llama_free(g_engine.ctx);
+        g_engine.ctx = nullptr;
+    }
+    if (g_engine.model != nullptr) {
+        llama_model_free(g_engine.model);
+        g_engine.model = nullptr;
+    }
+    g_engine.vocab = nullptr;
+    g_engine.cached.clear();
+    g_engine.n_ctx = 0;
+}
+
+}  // namespace
+
+extern "C" {
+
+JNIEXPORT jboolean JNICALL
+Java_de_froehlichmedia_adaptkey_prediction_llama_LlamaJni_loadModel(
+    JNIEnv * env, jobject, jstring pathJ, jint nCtx, jint nThreads) {
+    const std::string path = jstringToStd(env, pathJ);
+    if (path.empty() || nCtx <= 0 || nThreads <= 0) {
+        ALOGE("loadModel: bad args path-empty=%d nCtx=%d nThreads=%d",
+            (int) path.empty(), (int) nCtx, (int) nThreads);
+        return JNI_FALSE;
+    }
+    if (!g_backend_init) {
+        llama_backend_init();
+        g_backend_init = true;
+    }
+    closeEngine();
+    llama_model_params mparams = llama_model_default_params();
+    mparams.n_gpu_layers = 0;  // CPU-only: the phones have no offload path compiled in
+    llama_model * model = llama_model_load_from_file(path.c_str(), mparams);
+    if (model == nullptr) {
+        ALOGE("loadModel: load failed: %s", path.c_str());
+        return JNI_FALSE;
+    }
+    llama_context_params cparams = llama_context_default_params();
+    cparams.n_ctx = (uint32_t) nCtx;
+    cparams.n_batch = N_BATCH;
+    cparams.n_ubatch = N_BATCH;
+    cparams.n_seq_max = N_SEQ_MAX;
+    cparams.n_threads = (int32_t) nThreads;
+    cparams.n_threads_batch = (int32_t) nThreads;
+    cparams.flash_attn_type = LLAMA_FLASH_ATTN_TYPE_ENABLED;
+    cparams.embeddings = false;
+    llama_context * ctx = llama_init_from_model(model, cparams);
+    if (ctx == nullptr) {
+        ALOGE("loadModel: context init failed: %s", path.c_str());
+        llama_model_free(model);
+        return JNI_FALSE;
+    }
+    g_engine.model = model;
+    g_engine.ctx = ctx;
+    g_engine.vocab = llama_model_get_vocab(model);
+    g_engine.cached.clear();
+    g_engine.n_ctx = (int) llama_n_ctx(ctx);
+    ALOGI("loadModel: ok ctx=%u batch=%u seq_max=%u vocab=%d threads=%d",
+        llama_n_ctx(ctx), llama_n_batch(ctx), llama_n_seq_max(ctx),
+        (int) llama_vocab_n_tokens(g_engine.vocab), (int) nThreads);
+    return JNI_TRUE;
+}
+
+JNIEXPORT void JNICALL
+Java_de_froehlichmedia_adaptkey_prediction_llama_LlamaJni_close(
+    JNIEnv *, jobject) {
+    closeEngine();
+}
+
+// Syncs the persistent context of sequence 0 to [text]: tokenize, apply the 32-48
+// token window cap, LCP-truncate the resident cache (llama_memory_seq_rm from the
+// first differing position) and decode-decode only the appended tail. Returns the
+// new resident token count, or -1 on any failure (the cache then holds the intact
+// common prefix; the next sync re-appends cleanly).
+JNIEXPORT jint JNICALL
+Java_de_froehlichmedia_adaptkey_prediction_llama_LlamaJni_syncContext(
+    JNIEnv * env, jobject, jstring textJ) {
+    if (g_engine.ctx == nullptr) {
+        return -1;
+    }
+    const std::string text = jstringToStd(env, textJ);
+    std::vector<llama_token> toks;
+    if (text.empty()) {
+        // No context at all: the honest state is an empty sequence.
+        llama_memory_seq_rm(llama_get_memory(g_engine.ctx), 0, -1, -1);
+        g_engine.cached.clear();
+        return 0;
+    }
+    tokenizeInto(text, toks);
+    applyTokenCap(toks);
+    if (toks.empty()) {
+        return -1;
+    }
+    llama_memory_t mem = llama_get_memory(g_engine.ctx);
+    size_t common = 0;
+    while (common < g_engine.cached.size() && common < toks.size() &&
+        g_engine.cached[common] == toks[common]) {
+        common++;
+    }
+    if (g_engine.cached.size() > common) {
+        if (!llama_memory_seq_rm(mem, 0, (llama_pos) common, -1)) {
+            ALOGE("syncContext: seq_rm failed common=%zu", common);
+            return -1;
+        }
+    }
+    if (toks.size() > common) {
+        if (!decodeAppend(toks, common, toks.size(), 0, (llama_pos) common, false)) {
+            // The cache keeps only the intact common prefix; a later sync with the
+            // same text re-appends the tail from scratch.
+            llama_memory_seq_rm(mem, 0, (llama_pos) common, -1);
+            g_engine.cached.resize(common);
+            return -1;
+        }
+    }
+    g_engine.cached = toks;
+    return (jint) g_engine.cached.size();
+}
+
+// Rolls the synced context out into up to topK next words and returns the RAW
+// continuation text (no prefix echo, no framing) - the existing model-agnostic
+// parser owns the word extraction. The rollout runs on sequence 1, a full copy of
+// sequence 0's cache (llama_memory_seq_cp), and is always discarded afterwards;
+// sequence 0's state is never disturbed.
+JNIEXPORT jstring JNICALL
+Java_de_froehlichmedia_adaptkey_prediction_llama_LlamaJni_predictNextWords(
+    JNIEnv * env, jobject, jstring prefixJ, jint topK) {
+    if (g_engine.ctx == nullptr || g_engine.vocab == nullptr || topK <= 0) {
+        return env->NewStringUTF("");
+    }
+    const std::string prefix = jstringToStd(env, prefixJ);
+    llama_memory_t mem = llama_get_memory(g_engine.ctx);
+    std::string out;
+    // The seed decode's logits: the distribution for the token at rolloutPos.
+    const float * logits = nullptr;
+    llama_pos rolloutPos = 0;
+    bool ok = true;
+    // Sequence 1 is scratch: whatever happens below, it is discarded at the end.
+    llama_memory_seq_cp(mem, 0, 1, -1, -1);
+    do {
+        const size_t n = g_engine.cached.size();
+        std::vector<llama_token> prefixToks;
+        if (!prefix.empty()) {
+            tokenizeInto(prefix, prefixToks);
+        }
+        if (prefixToks.empty()) {
+            // Empty prefix: re-run the last cached token on sequence 1 alone. Its
+            // KV entry was copied; removing it first keeps the re-decode from
+            // duplicating it (llama.cpp cannot serve next-token logits for a
+            // position without decoding a token there).
+            if (n == 0) {
+                ok = false;
+                break;
+            }
+            llama_pos lastPos = (llama_pos) (n - 1);
+            llama_memory_seq_rm(mem, 1, lastPos, -1);
+            std::vector<llama_token> lastTok = {g_engine.cached.back()};
+            if (!decodeAppend(lastTok, 0, 1, 1, lastPos, true)) {
+                ok = false;
+                break;
+            }
+            rolloutPos = (llama_pos) n;
+        } else {
+            if (n + prefixToks.size() + 1 > (size_t) g_engine.n_ctx) {
+                ok = false;
+                break;
+            }
+            if (!decodeAppend(prefixToks, 0, prefixToks.size(), 1,
+                (llama_pos) n, true)) {
+                ok = false;
+                break;
+            }
+            rolloutPos = (llama_pos) (n + (llama_pos) prefixToks.size());
+        }
+        logits = llama_get_logits_ith(g_engine.ctx, 0);
+        if (logits == nullptr) {
+            ALOGE("predictNextWords: no logits after seed decode");
+            ok = false;
+            break;
+        }
+        const int32_t n_vocab = llama_vocab_n_tokens(g_engine.vocab);
+        std::vector<char> pieceBuf(256);
+        bool inWord = false;
+        int words = 0;
+        int generated = 0;
+        while (words < topK && generated < ROLLOUT_TOKEN_BUDGET &&
+            rolloutPos < g_engine.n_ctx) {
+            llama_token tok = argmaxToken(logits, n_vocab);
+            if (tok == LLAMA_TOKEN_NULL || llama_vocab_is_eog(g_engine.vocab, tok)) {
+                break;
+            }
+            int32_t nPiece = llama_token_to_piece(g_engine.vocab, tok,
+                pieceBuf.data(), (int32_t) pieceBuf.size(), 0, false);
+            if (nPiece < 0) {
+                pieceBuf.resize((size_t) (-nPiece));
+                nPiece = llama_token_to_piece(g_engine.vocab, tok,
+                    pieceBuf.data(), (int32_t) pieceBuf.size(), 0, false);
+            }
+            if (nPiece > 0) {
+                std::string piece(pieceBuf.data(), (size_t) nPiece);
+                out += piece;
+                for (char c : piece) {
+                    if (isLetterByte(c)) {
+                        if (!inWord) {
+                            inWord = true;
+                            words++;
+                        }
+                    } else {
+                        inWord = false;
+                    }
+                }
+            }
+            generated++;
+            if (words >= topK) {
+                break;
+            }
+            if (rolloutPos + 1 >= g_engine.n_ctx) {
+                break;
+            }
+            std::vector<llama_token> one = {tok};
+            if (!decodeAppend(one, 0, 1, 1, rolloutPos, true)) {
+                ALOGE("predictNextWords: rollout decode failed pos=%d",
+                    (int) rolloutPos);
+                break;
+            }
+            rolloutPos++;
+            logits = llama_get_logits_ith(g_engine.ctx, 0);
+            if (logits == nullptr) {
+                break;
+            }
+        }
+    } while (false);
+    llama_memory_seq_rm(mem, 1, -1, -1);
+    if (!ok) {
+        return env->NewStringUTF("");
+    }
+    return env->NewStringUTF(out.c_str());
+}
+
+// Debug hook: the first VOCAB_DEBUG_COUNT vocabulary pieces, so a device log can
+// inspect the GGUF-carried tokenizer (the Ġ word-start marker, the specials)
+// without any extra tooling.
+JNIEXPORT jobjectArray JNICALL
+Java_de_froehlichmedia_adaptkey_prediction_llama_LlamaJni_getVocabDebug(
+    JNIEnv * env, jobject) {
+    jclass stringClass = env->FindClass("java/lang/String");
+    if (stringClass == nullptr || g_engine.vocab == nullptr) {
+        return env->NewObjectArray(0, stringClass, nullptr);
+    }
+    const int32_t n = llama_vocab_n_tokens(g_engine.vocab);
+    const int32_t count = std::min(n, (int32_t) VOCAB_DEBUG_COUNT);
+    jobjectArray arr = env->NewObjectArray(count, stringClass, nullptr);
+    std::vector<char> buf(256);
+    for (int32_t i = 0; i < count; i++) {
+        int32_t nPiece = llama_token_to_piece(g_engine.vocab, (llama_token) i,
+            buf.data(), (int32_t) buf.size(), 0, true);
+        if (nPiece < 0) {
+            buf.resize((size_t) (-nPiece));
+            nPiece = llama_token_to_piece(g_engine.vocab, (llama_token) i,
+                buf.data(), (int32_t) buf.size(), 0, true);
+        }
+        std::string piece = nPiece > 0 ? std::string(buf.data(), (size_t) nPiece) : std::string();
+        env->SetObjectArrayElement(arr, i, env->NewStringUTF(piece.c_str()));
+    }
+    return arr;
+}
+
+}  // extern "C"
