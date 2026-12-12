@@ -76,29 +76,21 @@ constexpr int TOKEN_CAP_MIN = 32;
 // pop-in now.
 constexpr int ROLLOUT_TOKEN_BUDGET = 12;
 
-// The word-choice confidence floor (Qwen3 device finding 3, the confidence gate). The top-1
-// softmax probability at a WORD-START decision is the "which word comes next" distribution.
-// Device round 3 (709) measured the classes and moved the floor: the ONLY measured good-flat
-// head sits at 0.05 - the desktop-verified casus context "Der Anstrich eines grünen" ->
-// " Reißverschlusses..." reads seedTop1=0.05 on the device (a flat head can be the CORRECT
-// rare word, so probability does NOT separate good-flat from arbitrary-flat), the echo heads
-// sit at 0.33+ where the parser's context filter owns them (repetition is HIGH confidence),
-// and the confident whitespace run sits at 0.65 where the no-word stall abort below owns it.
-// The floor therefore only stops the truly degenerate heads below 0.03 (zero rollout decodes
-// spent on them); the next device round reads whether even that earns its place.
-constexpr float CONFIDENCE_FLOOR = 0.03f;
-
-// The no-word stall budget (device round 3): a confident whitespace run (the model ending the
-// document's line) decodes space/newline tokens at high confidence - the gate cannot catch it
-// (every step is confident) and the token budget drains on tokens that never start a word
-// (the measured conf=0.65 raw=" " case). When the rollout has generated this many tokens
-// WITHOUT a single word-start, stop: no word is coming imminently.
+// The no-word stall budget (device round 3): a confident whitespace/markdown run (the model
+// ending the document's line, or emitting bold markers) decodes non-word tokens at high
+// confidence and the token budget would drain on tokens that never start a word (the measured
+// conf=0.65 raw=" " case). When the rollout has generated this many tokens WITHOUT a single
+// word-start, stop: no word is coming imminently. Digit runs count as words (see isWordByte):
+// a date continuation " 15.03.2019 um 18:00 Uhr" is legitimate and must survive the stall.
 constexpr int NO_WORD_TOKEN_BUDGET = 4;
 
 // The last rollout's seed word-choice confidence (the top-1 softmax probability of the FIRST
 // word-start decision), or -1.0 when that rollout produced no reading (reset at every call's
-// entry, set at its first word-start check). Read from Kotlin through getLastTop1Probability;
-// the wrapper's single-thread executor discipline makes it race-free.
+// entry, set at its first word-start check). DIAGNOSTIC-ONLY since device round 5: the gate
+// is gone (probability has no separative power between good-flat and garbage-flat heads - the
+// measured record lives in History §670-§672), but the reading feeds the conf= diagnostic
+// field and the model-decision comparison (Qwen3 vs EuroLLM). Read from Kotlin through
+// getLastTop1Probability; the wrapper's single-thread executor discipline makes it race-free.
 float g_last_top1 = -1.0f;
 
 // Top-1 softmax probability of a logits row: exp(max) / sum(exp(l_i)), computed stably as
@@ -258,13 +250,15 @@ llama_token argmaxToken(const float * logits, int32_t n_vocab) {
     return (llama_token) best;
 }
 
-// Letter-ish for the rollout's word counter: ASCII letters, the apostrophe (a
-// contracted form stays one word, the D-544 word character), and every non-ASCII
+// Word-ish for the rollout's counters: ASCII letters, the apostrophe (a contracted form
+// stays one word, the D-544 word character), ASCII DIGITS (a date continuation
+// " 15.03.2019 um 18:00 Uhr" is a legitimate rollout - the digits keep it alive past the
+// no-word stall, even though the chip parser stays letters-only), and every non-ASCII
 // byte (the UTF-8 lead/continuation bytes of any multibyte letter).
-bool isLetterByte(char c) {
+bool isWordByte(char c) {
     unsigned char b = (unsigned char) c;
     return (b >= 'a' && b <= 'z') || (b >= 'A' && b <= 'Z') ||
-        b == '\'' || b >= 0x80;
+        b == '\'' || (b >= '0' && b <= '9') || b >= 0x80;
 }
 
 void closeEngine() {
@@ -411,13 +405,11 @@ Java_de_froehlichmedia_adaptkey_prediction_llama_LlamaJni_predictNextWords(
     const float * logits = nullptr;
     llama_pos rolloutPos = 0;
     bool ok = true;
-    // The rollout counters and the confidence-gate readings (device finding 3): they live here
+    // The rollout counters and the seed confidence reading (diagnostic-only): they live here
     // so the one diagnostic line after the rollout can always fire, failure paths included.
     int words = 0;
     int generated = 0;
     float seedTop1 = -1.0f;
-    float gateTop1 = -1.0f;
-    bool gateStopped = false;
     bool stallStopped = false;
     // Sequence 1 is scratch: whatever happens below, it is discarded at the end.
     llama_memory_seq_cp(mem, 0, 1, -1, -1);
@@ -467,23 +459,16 @@ Java_de_froehlichmedia_adaptkey_prediction_llama_LlamaJni_predictNextWords(
         bool inWord = false;
         while (words < topK && generated < ROLLOUT_TOKEN_BUDGET &&
             rolloutPos < g_engine.n_ctx) {
-            // The confidence gate (device finding 3): a word-start decision is the "which word
-            // comes next" distribution. Flat -> the words are arbitrary; stop the rollout and
-            // keep the words already collected (the raw then ends on a delimiter, so the parser
-            // sees complete words only). The FIRST check is the seed - a flat head means no
-            // chips at all, and not a single rollout decode was spent on them (the latency
-            // lever: the flat cases end after the seed instead of draining the budget).
-            if (!inWord) {
-                const float p = top1SoftmaxProb(logits, n_vocab);
-                if (seedTop1 < 0.0f) {
-                    seedTop1 = p;
-                    g_last_top1 = p;
-                }
-                if (p < CONFIDENCE_FLOOR) {
-                    gateTop1 = p;
-                    gateStopped = true;
-                    break;
-                }
+            // The seed's word-choice confidence, read ONCE for the diagnostic line (conf= /
+            // seedTop1=). DIAGNOSTIC-ONLY: the gate is gone - device rounds 3-5 measured the
+            // good casus heads at 0.03-0.65 with NO gap between good-flat and garbage-flat, so
+            // every floor killed good heads (0.10 ate the flat-good class, 0.03 ate exactly the
+            // heads the document guard had unlocked: " 19. Jahrhunderts", the "Das Kabel des"
+            // genitive). The degeneration classes are owned by the stall abort below, the
+            // parser's loop filter and its echo filter.
+            if (!inWord && seedTop1 < 0.0f) {
+                seedTop1 = top1SoftmaxProb(logits, n_vocab);
+                g_last_top1 = seedTop1;
             }
             llama_token tok = argmaxToken(logits, n_vocab);
             if (tok == LLAMA_TOKEN_NULL || llama_vocab_is_eog(g_engine.vocab, tok)) {
@@ -500,7 +485,7 @@ Java_de_froehlichmedia_adaptkey_prediction_llama_LlamaJni_predictNextWords(
                 std::string piece(pieceBuf.data(), (size_t) nPiece);
                 out += piece;
                 for (char c : piece) {
-                    if (isLetterByte(c)) {
+                    if (isWordByte(c)) {
                         if (!inWord) {
                             inWord = true;
                             words++;
@@ -538,8 +523,8 @@ Java_de_froehlichmedia_adaptkey_prediction_llama_LlamaJni_predictNextWords(
             }
         }
     } while (false);
-    ALOGI("predictNextWords: words=%d tokens=%d seedTop1=%.3f gate=%d gateTop1=%.3f stall=%d",
-        words, generated, seedTop1, (int) gateStopped, gateTop1, (int) stallStopped);
+    ALOGI("predictNextWords: words=%d tokens=%d seedTop1=%.3f stall=%d",
+        words, generated, seedTop1, (int) stallStopped);
     llama_memory_seq_rm(mem, 1, -1, -1);
     if (!ok) {
         return env->NewStringUTF("");

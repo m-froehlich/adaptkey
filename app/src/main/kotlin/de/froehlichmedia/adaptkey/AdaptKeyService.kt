@@ -8724,6 +8724,14 @@ class AdaptKeyService : InputMethodService() {
                 return@execute
             }
             noteGenerationCompleted(success = true)
+            // Device round 5: the refine's answers were invisible (only skips/failures logged) -
+            // the user's "Druc" -> "Druckers" expectation cannot be verified from a paste
+            // without this line. The words travel as parsed; the amber merge happens in
+            // applyTier3Outcome on the main thread.
+            diag("AdaptKeySuggest") {
+                "tier3Refine: answer words=[${outcome.suggestions.joinToString(",") { it.word }}]" +
+                    (outcome.capitalisation?.let { " cap=${it.word}" } ?: "")
+            }
             handler.post {
                 if (seq == tier3RequestSeq && composing.toString() == input) {
                     applyTier3Outcome(input, pending, outcome, extras, candidates)
