@@ -667,8 +667,37 @@ android {
         // semantic quality is the model-decision round's input (Qwen3 held vs EuroLLM-1.7B).
         // No other change - the APK follows this commit. Push rides the user's explicit
         // instruction.
-        versionCode = 712
-        versionName = "1.5.28"
+        // Version bump 1.5.28 -> 1.5.29 (712 -> 713): the Qwen3 device-round-6 redesign - the
+        // user's verdict "wir treten auf der Stelle" (still often no amber chips, the chips of
+        // a whole sentence scattered into the bar, ~1 s latency) pinned the DESIGN flaw beneath
+        // five filter rounds: the next-word parser took the first K words of ONE greedy
+        // continuation - those are the sentence's SEQUENTIAL words, not independent predictions
+        // (the measured chips "Jahrhunderts, der, sich, mit" after "Das ist das Werk des"), and
+        // the continuation length made every answer a ~750 ms one (7-8 fresh decodes x ~100 ms;
+        // the two-digit promise holds for the cache append - the prime makes the dispatch sync
+        // a no-op - the rollout decodes are the latency). THE ALTERNATIVES ROLLOUT: the seed
+        // distribution's best letter-initial start tokens are the next-word candidates, each
+        // completed to its word end. Decode-frugal by the word-extension index (built once at
+        // load: every vocab piece body sorted; a body the tokenizer cannot extend mid-word is
+        // a COMPLETE word and chips with ZERO further decodes - "Landes", "Jahrhunderts"),
+        // extendable ones cost one start decode plus bounded completions, and a word that does
+        // not END within the cap is DISCARDED (the "Ges" fragment class dies). The typical
+        // answer is 1-3 decodes (~200-400 ms), the words are INDEPENDENT (the echo cannot
+        // manifest as a repeated line), and the sentence-scatter dies at the source. The
+        // refine (topK=1) rides the same mechanism (the best start token = the completion).
+        // Beside it: the refine diagnostic now carries the LLM's OWN words (outcome.tier3) -
+        // the round-5 line printed the merge, which made the LLM's contribution invisible
+        // (the pasted "answer words=[den,denn,denen,...]" were pure tier-1). Code committed
+        // green in the preceding commits; the native build rebuilt with the C++ redesign;
+        // full suite green (2531 tests, 0 failures). One bump for the device glance as its
+        // own commit, per rules/version-bump.md. Patch step within the 1.5.x scheme
+        // (1.5.28 -> 1.5.29); versionCode simply keeps counting up (712 -> 713). The device
+        // cycle reads the conf=/raw= lines (the raw is now the space-joined alternatives),
+        // the tier3Refine llm=[...] field, and the ms= values: the semantics AND the latency
+        // must both land. No other change - the APK follows this commit. Push rides the
+        // user's explicit instruction.
+        versionCode = 713
+        versionName = "1.5.29"
         // The qwen3-model-transfer round (M1/M5): the abiFilters now scope the app's OWN native library
         // (libadaptkey_llm.so, the llama.cpp runtime) - keep only the ABIs real phones use (arm64 +
         // 32-bit arm). Device testing of tier 3 therefore needs an arm device, not an x86_64 emulator.
