@@ -155,13 +155,17 @@ import de.froehlichmedia.adaptkey.prediction.LlmActivationThreshold
 import de.froehlichmedia.adaptkey.prediction.SuggestionMerger
 import de.froehlichmedia.adaptkey.prediction.Tier3FamilyApplier
 import de.froehlichmedia.adaptkey.prediction.Tier3FamilyRequest
+import de.froehlichmedia.adaptkey.prediction.Tier3NextWordPrompt
 import de.froehlichmedia.adaptkey.prediction.Tier3NextWordRequest
 import de.froehlichmedia.adaptkey.prediction.Tier3OriginMarking
 import de.froehlichmedia.adaptkey.prediction.Tier3Orchestrator
 import de.froehlichmedia.adaptkey.prediction.Tier3Outcome
+import de.froehlichmedia.adaptkey.prediction.Tier3Prompt
+import de.froehlichmedia.adaptkey.prediction.Tier3Request
 import de.froehlichmedia.adaptkey.prediction.Tier3Result
 import de.froehlichmedia.adaptkey.prediction.Tier3Suggestion
 import de.froehlichmedia.adaptkey.prediction.llama.LlamaTier3Provider
+import de.froehlichmedia.adaptkey.prediction.llama.Tier3CacheSyncPolicy
 import de.froehlichmedia.adaptkey.prediction.onnx.Tier3ModelStorage
 import de.froehlichmedia.adaptkey.prediction.onnx.Tier3RuntimeState
 import de.froehlichmedia.adaptkey.settings.AdaptSettings
@@ -931,6 +935,19 @@ class AdaptKeyService : InputMethodService() {
     // reclaim. See rearmShiftForCaretMoveWhenReclaimSuppressed()'s own KDoc. Cancelled in clearComposing()
     // for the identical reason reclaimWordAtCaretRunnable is.
     private val rearmShiftForCaretMoveRunnable = Runnable { rearmShiftForCaretMoveWhenReclaimSuppressed() }
+    
+    // The qwen3-model-transfer plan (M3): a fourth debounced runnable alongside the three above,
+    // scheduled from the SAME single caret-move choke point - the persistent llama KV cache must
+    // track the real editor text whenever the caret reaches a new position without a commit of its
+    // own, so the next request pays append cost only and a caret jump that left text behind
+    // truncates the cache before any stale continuation can be asked for. The prime IS native
+    // inference (a sync can decode), so its run re-evaluates the same gates a dispatch answers to
+    // (Tier3CacheSyncPolicy - including the D-650 absolute: nothing from a password field is ever
+    // processed) and rides the crash guard's marker like every other native run. Cancelled nowhere
+    // by hand: like the reclaim runnables above it, its own run-time gates make it safe in whatever
+    // field is current when the debounce elapses, and the sync targets are built from the live
+    // state at run time.
+    private val tier3CacheSyncRunnable = Runnable { primeTier3Cache() }
     
     // D-211: the actual search now runs on this dedicated background thread (mirroring the existing
     // tier3Executor precedent below), so it never blocks the main thread (or the key-press flash render)
@@ -3031,6 +3048,85 @@ class AdaptKeyService : InputMethodService() {
         // chip's visibility must not share the reclaim runnable's own suppression gate above.
         handler.removeCallbacks(reclaimEnabledRunnable)
         handler.postDelayed(reclaimEnabledRunnable, RECLAIM_DEBOUNCE_MS)
+        // The qwen3-model-transfer plan (M3): the llama cache prime rides the same caret-move beat,
+        // debounced on its own (heavier per-fire) 180 ms window. Its own gate set is evaluated inside
+        // scheduleTier3CacheSync() - including the D-650 password absolute, which is NOT bound to the
+        // reclaim's own field-kind suppression (a password field suppresses the prime outright, while
+        // a merely reclaim-suppressed field like Gemini still primes).
+        scheduleTier3CacheSync()
+    }
+    
+    /**
+     * The qwen3-model-transfer plan (M3): arms the debounced llama cache prime for a caret move
+     * that reached its position without a commit of its own. The gate set is the request dispatch's
+     * own (the prime IS native inference - it can decode), evaluated fresh here at schedule time
+     * and again inside [primeTier3Cache] at run time, since the debounce window can change the
+     * field, the battery state or the threshold. Deliberately NOT gated on the next-word switch:
+     * with the word-end bar off, the composing-refine task still answers to C-06, and the prime
+     * serves that task's sync just the same.
+     */
+    private fun scheduleTier3CacheSync() {
+        if (!Tier3CacheSyncPolicy.shouldSchedule(
+                hasProvider = llamaProvider != null,
+                isPasswordField = isPasswordField,
+                generationSuspended = llmGenerationSuspended,
+                llmDisabled = settings.llmActivationThreshold == LlmActivationThreshold.DISABLED,
+                powerSaveMode = (getSystemService(Context.POWER_SERVICE) as? PowerManager)?.isPowerSaveMode == true
+            )
+        ) {
+            return
+        }
+        handler.removeCallbacks(tier3CacheSyncRunnable)
+        handler.postDelayed(tier3CacheSyncRunnable, Tier3CacheSyncPolicy.DEBOUNCE_MS)
+    }
+    
+    /**
+     * The qwen3-model-transfer plan (M3): runs the cache prime once the debounce has settled - the
+     * sync a request would run, moved early into the caret's own rest beat. The sync target is
+     * built with the SAME pure builders and the SAME inputs the dispatches use, so the parity is
+     * guaranteed by construction (the plan's §3.1 rule: one context source, no second read shape):
+     * with composing empty, the word-end task's shape - the shared lookback read, sentence-aligned
+     * exactly as [Tier3NextWordPrompt.build] aligns it; with a composing token live, the refine
+     * task's shape - [tokenContextBefore] plus the token, byte-identical to the dispatch
+     * construction (tokenContextBefore was captured from the real InputConnection at token start,
+     * and a stable composing token proves the editor text before it unchanged - any external change
+     * tears the token down into the empty case, which is the real-editor-read path).
+     */
+    private fun primeTier3Cache() {
+        val provider = llamaProvider ?: return
+        // Re-gate with live state: the 180 ms debounce window can change the field (a password
+        // field must never prime - D-650), park generation (the crash guard), disable the LLM or
+        // trip the battery saver.
+        if (isPasswordField || llmGenerationSuspended) {
+            return
+        }
+        if (settings.llmActivationThreshold == LlmActivationThreshold.DISABLED) {
+            return
+        }
+        val powerManager = getSystemService(Context.POWER_SERVICE) as? PowerManager
+        if (powerManager?.isPowerSaveMode == true) {
+            return
+        }
+        val ic = currentInputConnection ?: return
+        val target = if (composing.isEmpty()) {
+            val window = ic.getTextBeforeCursor(NEXT_WORD_LOOKBACK, 0)?.toString() ?: return
+            Tier3NextWordPrompt.build(Tier3NextWordRequest(window, null))
+        } else {
+            Tier3Prompt.build(Tier3Request(composing.toString(), previousWord, tokenContextBefore + composing.toString()))
+        }
+        nextWordExecutor.execute {
+            // The prime can decode (an LCP append or a post-truncation re-prefill), so it rides the
+            // crash guard's in-flight marker exactly like every other native run.
+            noteGenerationAttempt()
+            val result = runCatching { provider.primeSync(target) }
+            noteGenerationCompleted(success = result.isSuccess && result.getOrNull() != null)
+            if (result.isFailure) {
+                diag("AdaptKeySuggest") {
+                    "tier3CacheSync: prime failed " +
+                        (result.exceptionOrNull()?.let { it.javaClass.simpleName + ": " + it.message } ?: "unknown")
+                }
+            }
+        }
     }
     
     /**

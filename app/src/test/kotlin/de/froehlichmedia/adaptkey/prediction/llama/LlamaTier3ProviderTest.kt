@@ -185,4 +185,31 @@ class LlamaTier3ProviderTest {
             assertTrue(synced.endsWith("Der Anstrich eines grünen "))
         }
     }
+    
+    @Test
+    fun `primeSync delegates the built target verbatim and reports the resident count`() {
+        val native = FakeNative().apply { syncResult = 42 }
+        provider(native).use { provider ->
+            assertEquals(42, provider.primeSync("Der Anstrich eines grünen "))
+            assertEquals("syncContext:Der Anstrich eines grünen ", native.calls[1])
+        }
+    }
+    
+    @Test
+    fun `primeSync reports null on a failed sync without a verdict change`() {
+        val native = FakeNative().apply { syncResult = -1 }
+        provider(native).use { provider ->
+            assertEquals(null, provider.primeSync("whatever"))
+            assertTrue(provider.isAvailable)
+        }
+    }
+    
+    @Test
+    fun `primeSync reports null while the engine is unavailable`() {
+        val native = FakeNative()
+        val engine = engine(native)
+        val provider = LlamaTier3Provider(engine, Tier3Decoding.DEFAULT)
+        assertEquals(null, provider.primeSync("Der Anstrich "))
+        assertEquals(0, native.calls.size)
+    }
 }

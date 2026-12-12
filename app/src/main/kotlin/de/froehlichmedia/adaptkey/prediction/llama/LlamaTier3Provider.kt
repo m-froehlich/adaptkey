@@ -78,6 +78,25 @@ class LlamaTier3Provider internal constructor(
         return Tier3NextWordResponseParser.parse(request, raw, decoding.numCandidates)
     }
     
+    /**
+     * Primes the persistent cache to [target] (the qwen3-model-transfer plan, M3): the same
+     * sync a request would run, moved early into the caret's own debounce window. The caller
+     * builds [target] with the SAME pure builders and the SAME inputs the dispatch uses
+     * (the word-end task's sentence-aligned window, or the refine task's context-plus-token
+     * construction), so the parity is guaranteed by construction and the next request's sync
+     * finds the cache already in shape - append cost only, and a caret jump that left text
+     * behind truncates before any stale continuation can be asked for.
+     *
+     * @return the resident token count after the sync, or null when the engine is unavailable
+     *         or the sync failed (the caller logs the distinction)
+     */
+    fun primeSync(target: String): Int? {
+        if (!engine.isAvailable) {
+            return null
+        }
+        return engine.syncContext(target).takeIf { it >= 0 }
+    }
+    
     override fun close() {
         engine.close()
     }
