@@ -22,7 +22,13 @@ erfordern (aktuell: GitLab-Kommentare an fdroiddata / Pipeline-Re-Runs dort).
    auschecken, `keystore.properties`, `release.keystore` und `local.properties` hineinkopieren,
    `JAVA_HOME` auf das Android-Studio-JBR setzen, dann
    `gradlew :app:assembleRelease --no-build-cache --no-configuration-cache`. Danach die drei
-   kopierten Dateien aus dem Clone löschen.
+   kopierten Dateien aus dem Clone löschen. **Seit der Qwen3-Runde (qwen3-model-transfer, M1/M6)
+   baut `assembleRelease` auch den Native-Teil mit (CMake/NDK): die Build-Umgebung braucht das im
+   Repo gepinnte NDK (`ndkVersion` in `app/build.gradle.kts`, aktuell 28.2.13676358/r28c) und
+   CMake 3.22.1 - AGP installiert beides selbst nach, wenn es fehlt und die SDK-Lizenzen akzeptiert
+   sind (lokal via Junction auf C:, siehe die M1-Doku). Der F-Droid-Bot-Build zieht den Native-Build
+   automatisch mit dem Gradle-Build - kein fdroiddata-Handeingriff nötig; im Build-Log des Bots
+   erscheinen die CMake-/Ninja-Stufen.**
 5. **Verifizieren:** `aapt2 dump badging` (versionCode/versionName korrekt), `apksigner verify
    --print-certs` (Cert `3201509b...ee3666e`), Zip-Einträge zählen und auf vcs-/dependency-Blöcke
    prüfen (keine erlaubt, D-481), sha256 notieren. APK sichern unter
