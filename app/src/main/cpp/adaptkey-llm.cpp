@@ -67,8 +67,14 @@ constexpr int TOKEN_CAP_MAX = 48;
 constexpr int TOKEN_CAP_MIN = 32;
 
 // The rollout's hard token budget (the word-count early stop normally ends it far
-// sooner; the budget only bounds a model that never produces enough words).
-constexpr int ROLLOUT_TOKEN_BUDGET = 64;
+// sooner; the budget only bounds a model that never produces enough words). Device
+// finding 1 of the Qwen3 round: the former 64 let the rollout run 16-30 fresh token
+// decodes per request at the word-end moment - the measured 7-19 s per answer (the
+// chips landed seconds late and were never seen). The budget returns to the
+// D-641 finding-9 number the plan's own device round calibrated for exactly this
+// reason: draining the token budget was the reported pop-in then, and it is the
+// pop-in now.
+constexpr int ROLLOUT_TOKEN_BUDGET = 12;
 
 // Debug vocab sample size for getVocabDebug().
 constexpr int VOCAB_DEBUG_COUNT = 64;
@@ -263,7 +269,11 @@ Java_de_froehlichmedia_adaptkey_prediction_llama_LlamaJni_loadModel(
     cparams.n_seq_max = N_SEQ_MAX;
     cparams.n_threads = (int32_t) nThreads;
     cparams.n_threads_batch = (int32_t) nThreads;
-    cparams.flash_attn_type = LLAMA_FLASH_ATTN_TYPE_ENABLED;
+    // The plan pinned flash attention ON; the Qwen3 device round 1 measured seconds-long
+    // rollouts, and the CPU backend is exactly the case where a forced FA path can be the
+    // slower one - AUTO keeps the intent (FA wherever the backend serves it well) and lets
+    // llama.cpp decide per backend instead of pinning the CPU onto a possibly slower path.
+    cparams.flash_attn_type = LLAMA_FLASH_ATTN_TYPE_AUTO;
     cparams.embeddings = false;
     llama_context * ctx = llama_init_from_model(model, cparams);
     if (ctx == nullptr) {

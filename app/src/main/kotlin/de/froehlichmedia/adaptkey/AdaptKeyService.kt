@@ -160,8 +160,6 @@ import de.froehlichmedia.adaptkey.prediction.Tier3NextWordRequest
 import de.froehlichmedia.adaptkey.prediction.Tier3OriginMarking
 import de.froehlichmedia.adaptkey.prediction.Tier3Orchestrator
 import de.froehlichmedia.adaptkey.prediction.Tier3Outcome
-import de.froehlichmedia.adaptkey.prediction.Tier3Prompt
-import de.froehlichmedia.adaptkey.prediction.Tier3Request
 import de.froehlichmedia.adaptkey.prediction.Tier3Result
 import de.froehlichmedia.adaptkey.prediction.Tier3Suggestion
 import de.froehlichmedia.adaptkey.prediction.llama.LlamaTier3Provider
@@ -3137,15 +3135,14 @@ class AdaptKeyService : InputMethodService() {
     
     /**
      * The qwen3-model-transfer plan (M3): runs the cache prime once the debounce has settled - the
-     * sync a request would run, moved early into the caret's own rest beat. The sync target is
-     * built with the SAME pure builders and the SAME inputs the dispatches use, so the parity is
-     * guaranteed by construction (the plan's §3.1 rule: one context source, no second read shape):
-     * with composing empty, the word-end task's shape - the shared lookback read, sentence-aligned
-     * exactly as [Tier3NextWordPrompt.build] aligns it; with a composing token live, the refine
-     * task's shape - [tokenContextBefore] plus the token, byte-identical to the dispatch
-     * construction (tokenContextBefore was captured from the real InputConnection at token start,
-     * and a stable composing token proves the editor text before it unchanged - any external change
-     * tears the token down into the empty case, which is the real-editor-read path).
+     * sync a request would run, moved early into the caret's own rest beat. Qwen3 device finding 1:
+     * ONLY the composing-empty (word-end) shape primes - the composing-active prime synced the
+     * refine task's window shape, which the next word-end request then discarded wholesale (LCP=0
+     * against the refine-shaped cache), GUARANTEEING a full context re-prefill at every word end -
+     * the measured seconds-long answers rode on exactly that. The refine requests' own syncs are
+     * cheap appends by construction (the window grows by the keystroke), so priming for them buys
+     * nothing and costs the re-prefill; the word-end shape, in contrast, is the shape the next
+     * request will actually use, and the prime makes that request hit the cache.
      */
     private fun primeTier3Cache() {
         val provider = llamaProvider ?: return
@@ -3162,13 +3159,17 @@ class AdaptKeyService : InputMethodService() {
         if (powerManager?.isPowerSaveMode == true) {
             return
         }
-        val ic = currentInputConnection ?: return
-        val target = if (composing.isEmpty()) {
-            val window = ic.getTextBeforeCursor(NEXT_WORD_LOOKBACK, 0)?.toString() ?: return
-            Tier3NextWordPrompt.build(Tier3NextWordRequest(window, null))
-        } else {
-            Tier3Prompt.build(Tier3Request(composing.toString(), previousWord, tokenContextBefore + composing.toString()))
+        // The composing-active case deliberately does NOT prime (see the KDoc): its refine shape
+        // would be discarded by the word-end request's own sync, and the refine requests' own
+        // syncs are cheap appends that need no prime of their own.
+        if (composing.isNotEmpty()) {
+            return
         }
+        val ic = currentInputConnection ?: return
+        val window = ic.getTextBeforeCursor(NEXT_WORD_LOOKBACK, 0)?.toString() ?: return
+        // The word-end task's shape: the shared lookback read, sentence-aligned exactly as the
+        // dispatch's own build does (§3.1 parity by construction - the request then hits the cache).
+        val target = Tier3NextWordPrompt.build(Tier3NextWordRequest(window, null))
         nextWordExecutor.execute {
             // The prime can decode (an LCP append or a post-truncation re-prefill), so it rides the
             // crash guard's in-flight marker exactly like every other native run.
