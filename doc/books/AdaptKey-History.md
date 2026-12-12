@@ -31080,3 +31080,91 @@ carries unknown dims. Full suite green (debug variant, 0 failures). Bump 1.5.16 
 701 FRESH, downloads and imports the 1.7B (the 360M file stays in the Downloads directory as the
 fallback), reads `built=true arch=layers=24 kvHeads=8 headDim=64`, and judges quality against the
 ~1 s the 360M measured. Push rides the user's explicit instruction.
+
+---
+
+## §659 - the mini-LLM migrates to Qwen3: the model-transfer round verifies the licence, corrects the FIM assumption and lays the integration plan before the user (plan creation, no code)
+
+Origin (2026-12-12, handed over from the D-641 device round via the task chip "Modell übertragen"):
+the user reported Gemini research pointing a new direction - a FOUNDATION model instead of an
+instruct model (SmolLM is English-heavy, unfit for the German-first user and the app's multilingual
+stance; Qwen 3 is the candidate), plus the KV cache kept in memory across keystrokes with
+incremental maintenance - and handed over the Gemini concept (scratchpad/qwen3-gemini-konzept.md,
+V1 core + V2 FIM add-on) with the explicit mandate: verify the licence, adjust the concept against
+AdaptKey (Gemini knows nothing about AdaptKey), and lay a concrete integration plan before the user
+for DISCUSSION - implementation only after approval. The two SmolLM models are to be struck once
+Qwen3 runs.
+
+Licence verification (the round's first deliverable, the predecessor chat's searches had aborted
+twice): Qwen/Qwen3-0.6B-Base is Apache-2.0 (model card, verified on Hugging Face), pre-trained on
+36T tokens across 119 languages (the multilingual thesis confirmed - German markedly stronger than
+SmolLM2's English-heavy training), 28 layers, 8 KV heads, head-dim 128, vocab 151,936, tied
+embeddings, 32k context (capped to n_ctx=512 for the app). No OFFICIAL base GGUF exists (Qwen ships
+GGUF only for the instruct variants), so the conversion is third-party: mradermacher/
+Qwen3-0.6B-Base-GGUF is Apache-2.0 with the base_model chain documented - Q4_K_M measured exactly
+396,704,960 bytes (~378 MB, sha256 1c728e4f... pinned in the plan; the concept's 430-470 MB
+estimate was too high because of the tied embeddings), Q4_K_S ~365 MB and IQ4_XS ~352 MB beside
+it, no Q4_0 in that repo; mradermacher/Qwen3-1.7B-Base-GGUF (the quality tier) exists, likewise
+Apache-2.0. llama.cpp is MIT, release v1.1.1 (2026-12-04), with the official examples/llama.android
+as the JNI template. Same licence class as today's SmolLM2, model stays user-downloaded (browser +
+SAF import, the app's no-INTERNET-permission stance untouched) - F-Droid's only change is the NDK
+build entering the recipe.
+
+The round's headline CORRECTION: the handoff's premise "Qwen3-Base has NO FIM tokens" is wrong -
+tokenizer_config.json of the official base repo carries <|fim_prefix|> 151659, <|fim_middle|>
+151660, <|fim_suffix|> 151661 and <|fim_pad|> 151662 (added tokens, special:false). What remains
+undocumented is the FIM TRAINING of the base checkpoint (Qwen documents FIM for the Coder lineage
+only). Consequence in the plan: V2 is neither built blindly nor struck reflexively - it becomes an
+M5 device-evidence gate (one debug prompt against the loaded model, the log line decides a V2
+addendum or the documented strike).
+
+The concept was adjusted against AdaptKey's real seams (inventory verified in code): syncContext
+receives AdaptKey's own sentence field (Tier3NextWordRequest + Tier3NextWordPrompt's
+sentenceAlignedWindow, 256-char budget, D-651 committed-delimiter mechanics) instead of a raw
+getTextBeforeCursor(300); the concept's 180 ms debounce lands in onUpdateSelection with LCP
+invalidation ALWAYS against the real InputConnection text (never the internal mirror - reclaim,
+delete swipes, external caret jumps); the KV-cache-across-keystrokes mechanism is adopted as the
+round's latency lever (today EVERY request re-prefills the whole prompt - the measured ~1 s class);
+LlamaTier3Provider implements the existing Tier3Provider interface so orchestrator, merger with
+agreement boost, amber marking (D-648), the raw-continuation parsers (findings 8+10), C-06,
+setting, battery-saver, password-field and crash-guard gates all stay model-agnostic. Two design
+gaps the concept could not see: family generation (predictFamily) sits on an instruction prompt -
+the finding-10 lesson (even the INSTRUCT model echoes instead of following lists) means a BASE
+model will be worse, so the recommendation parks LLM family generation; and refine continues as
+raw continuation (completion-only) with the concept's logit-mask prefix completion as an optional
+later stage. Battery note: the persistent cache REMOVES the per-request full prefills, so net
+compute per request drops despite the larger model.
+
+The plan (doc/plan/qwen3-model-transfer.md, Status OFFEN, D-652) lays out M1 llama.cpp vendored
+source + own thin JNI (CMake/NDK into Gradle - no externalNativeBuild exists today; 16 KB page
+flags; n_ctx=512, n_seq_max=2 for the seq_id=1 rollout), M2 LlamaTier3Provider at the existing
+seam with LCP sync + seq_cp rollouts, M3 cursor/reclaim invalidation, M4 model screen (GGUF URLs +
+sha256 pins, GGUF-magic import check, 32-locale migration hint, CREDITS.md addendum), M5 the FIM
+gate, M6 the SmolLM2/ONNX removal (8 onnx classes + tokenizer assets + the ORT dependency, gated
+on device acceptance; Tier3ModelInstaller/Storage/RuntimeState deliberately survive as
+format-agnostic infrastructure) and M7 the F-Droid recipe's NDK note - with eight discussion
+questions (one vs two model tiers, Q4_K_M vs smaller quants, own JNI vs wrapper library, refine
+form, family fate, FIM gate, download size acceptance, migration text). RAM honesty pinned: 0.6B
+~450-500 MB resident peak, 1.7B ~1.2 GB.
+
+Also caught during the round: the working tree carries UNCOMMITTED remnants of the D-641 rounds -
+settings/Tier3ModelPreferenceTest.kt and settings/Tier3ModelStatusRoboTest.kt (described in the
+finding-3 docs as committed) are untracked, and OnnxCausalLmSessionTest.kt has 42 uncommitted
+lines; the user instructed the pre-commit, so the three files ride their OWN tests-only catch-up
+commit (1bde06d8, the three classes verified green immediately before it; no bump - the features
+themselves were bumped in their own rounds 693 and 701) ahead of this docs commit. The scratchpad/
+working area stays deliberately untracked, as are the __pycache__ byproducts.
+
+The user's same-day second requirement closed the migration's blind spot: the plan must clean up the
+already-installed legacy models - the exact worry that 280 MiB (the 360M q4f16) plus 1.1 GiB (the
+1.7B q4f16) would linger after they stop being usable. Baked into the plan as a requirement pair:
+the successful GGUF import deletes the old ONNX file in the slot directory immediately (reusing the
+existing removal reconcile, reporting the freed space in the import diagnostic line), and the first
+start after the ONNX-runtime removal runs a startup reconcile that deletes any leftover legacy file
+(magic-checked, not just filename) and honestly resets the screen state - so the old files never
+linger even for users who never re-import. The boundary: AdaptKey's own storage only - copies in
+the user's Downloads directory (the finding-11 fallback) are the user's own files and stay
+untouched.
+
+D-652 booked in the Topics book (next free D-653). Docs-only - no code, no bump (rules/
+version-bump.md); push rides the user's explicit instruction.
