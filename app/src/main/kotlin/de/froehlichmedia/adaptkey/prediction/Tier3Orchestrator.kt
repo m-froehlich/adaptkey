@@ -39,6 +39,20 @@ data class Tier3Outcome(
 class Tier3Orchestrator(private val provider: Tier3Provider = NoopTier3Provider) {
     
     /**
+     * The refinement merge's tier-3 weight (the Qwen3 device round 7 call): the completion is
+     * CONTEXT-CONDITIONED - the model saw the whole sentence, so its form carries the casus the
+     * dictionary completions cannot know ("Das Kabel des" + "t" -> "türkischen", a declined
+     * form, while the dictionary offers the base forms Tod/Teil/Tag). Weighted above the
+     * dictionary's normalised maximum (1.0), the completion displaces the base-form chips to
+     * the trailing slots whenever the C-06 gate fired - the gate is what makes the displacement
+     * safe: the model only speaks when the dictionary was unsure. Dictionary quality decides
+     * only whether the completion AGREES with a dict entry (merged, non-amber) or stands alone
+     * (amber) - the displacement holds in both cases, which keeps it language-independent
+     * (a sparsely-catalogued language gains the most: every context-aware form is amber).
+     */
+    private val refinementTier3Weight = 1.25
+    
+    /**
      * Runs the pipeline for one token.
      *
      * @param input the current composing token
@@ -62,7 +76,10 @@ class Tier3Orchestrator(private val provider: Tier3Provider = NoopTier3Provider)
             return Tier3Outcome(tier1, null, activated = false, tier1Confidence = confidence, tier3 = Tier3Result.EMPTY)
         }
         val result = provider.predict(Tier3Request(input, previousWord, sentence))
-        val merged = SuggestionMerger.merge(tier1, result.suggestions, limit)
+        // The refinement weight (the device round 7 call): the completion is context-conditioned
+        // (the casus the dictionary cannot know) and displaces the context-free base forms -
+        // see [refinementTier3Weight].
+        val merged = SuggestionMerger.merge(tier1, result.suggestions, limit, refinementTier3Weight)
         return Tier3Outcome(merged, result.capitalisation, activated = true, tier1Confidence = confidence, tier3 = result)
     }
 }

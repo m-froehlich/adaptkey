@@ -21,12 +21,17 @@ class Tier3DecodingTest {
     
     @Test
     fun `the next-word budget stays lean`() {
-        // D-641 finding 9: the next-word answer shape (known continuations + own words) is satisfied
-        // long before a large budget drains - the decode early-stops on the shape, and the budget is
-        // the worst-case cap. 12 keeps the reported ~2 s pop-in bounded.
+        // D-641 finding 9: the next-word answer shape is satisfied long before a large budget
+        // drains - the decode early-stops on the shape, and the budget is the worst-case cap.
+        // 12 keeps the reported ~2 s pop-in bounded.
         val decoding = Tier3Decoding.NEXT_WORD
         assertEquals(12, decoding.maxNewTokens)
-        assertEquals(Tier3Decoding.MAX_CANDIDATES, decoding.numCandidates)
+        // The alternatives rollout (the Qwen3 device round 7 latency call): the candidate count
+        // IS the rollout's variable decode count (one start decode per alternative) - 10
+        // candidates measured 643-883 ms per answer; 4 lands the chips in the ~400-550 ms band
+        // (the fast-typist visibility trade; the two-digit floor stays the seed decode, and the
+        // tier-1 window fills the rest of the bar).
+        assertEquals(4, decoding.numCandidates)
     }
     
     @Test

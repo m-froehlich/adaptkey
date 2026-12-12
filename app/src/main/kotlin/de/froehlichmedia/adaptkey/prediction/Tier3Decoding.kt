@@ -35,10 +35,14 @@ data class Tier3Decoding(
         val DEFAULT = Tier3Decoding()
         
         /**
-         * D-641 M1: the next-word task's own budget - the Instruct answer carries the known
-         * continuations plus the model's own words (§2a: up to [Tier3NextWordPrompt.EXTRA_WORDS_REQUESTED]
-         * extras), so it needs roughly twice the refine generation's tokens to say it.
+         * D-641 M1: the next-word task's own budget - the ROLLOUT decode budget (the worst-case
+         * cap) and the ALTERNATIVES count (the Qwen3 device round 7 latency call): the
+         * alternatives rollout spends one start decode per candidate, so the count IS the
+         * variable latency - 10 candidates measured 643-883 ms per answer; 4 lands the chips in
+         * the ~400-550 ms band (the fast-typist visibility trade the user settled after the
+         * round-6 verdict "I doubt it is fast enough"; the two-digit floor stays the seed
+         * decode, and the tier-1 window fills the rest of the bar).
          */
-        val NEXT_WORD = Tier3Decoding(maxNewTokens = 12, numCandidates = MAX_CANDIDATES)
+        val NEXT_WORD = Tier3Decoding(maxNewTokens = 12, numCandidates = 4)
     }
 }

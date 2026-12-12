@@ -71,4 +71,24 @@ class Tier3OrchestratorTest {
         assertEquals("die", outcome.suggestions.first().word)
         assertEquals(Tier3Request("d", "und", "und d"), provider.lastRequest)
     }
+    
+    @Test
+    fun `the refinement completion displaces the dictionary base forms`() {
+        // The Qwen3 device round 7 call: the completion is CONTEXT-CONDITIONED (the model saw
+        // the sentence - its form carries the casus: "türkischen" after "des", a declined
+        // form), the dictionary completions are context-free base forms (Tod/Teil/Tag - the
+        // genitive slot makes them wrong). Weighted above the dictionary's normalised maximum,
+        // the completion leads whenever the C-06 gate fired; the dictionary quality only
+        // decides whether the form merges with a dict entry or stands alone (amber).
+        val provider = FakeTier3Provider(Tier3Result(listOf(Tier3Suggestion("türkischen", 1.0))))
+        val orchestrator = Tier3Orchestrator(provider)
+        // Three candidates -> confidence ~0.42, below the HIGH threshold (0.75).
+        val tier1 = listOf(Suggestion("Tod", 10.0), Suggestion("Teil", 8.0), Suggestion("Tag", 6.0))
+        val outcome = orchestrator.predict("t", "des", "Das Kabel des t", tier1, LlmActivationThreshold.HIGH, limit = 8)
+        
+        assertTrue(outcome.activated)
+        assertEquals("türkischen", outcome.suggestions.first().word)
+        // The base forms follow, their relative dictionary order intact.
+        assertEquals(listOf("Tod", "Teil", "Tag"), outcome.suggestions.drop(1).take(3).map { it.word })
+    }
 }

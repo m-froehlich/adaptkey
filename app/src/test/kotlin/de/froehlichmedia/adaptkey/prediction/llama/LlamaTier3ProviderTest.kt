@@ -91,8 +91,9 @@ class LlamaTier3ProviderTest {
             // the llama tokenizer's word-boundary distribution lives on the Ġ pieces - a fed
             // trailing space consumes the boundary and collapses the continuation into web text).
             assertEquals("syncContext:Der Anstrich eines grünen", native.calls[1])
-            // The rollout is a pure continuation: empty prefix, one word per wanted candidate.
-            assertEquals("predictNextWords::10", native.calls[2])
+            // The rollout is a pure continuation: empty prefix, one alternative per wanted
+            // candidate (the round-7 count: 4 - the latency/diversity trade).
+            assertEquals("predictNextWords::4", native.calls[2])
             // The existing parser's contract: the raw words WITHOUT their punctuation, the
             // context word excluded ("Tors." arrives as the word "Tors").
             assertEquals("Tors", answer.candidates[0].word)

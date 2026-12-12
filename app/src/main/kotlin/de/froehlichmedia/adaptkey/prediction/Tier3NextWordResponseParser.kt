@@ -120,6 +120,7 @@ object Tier3NextWordResponseParser {
             return false
         }
         
+        var capReached = false
         var word = StringBuilder()
         for (ch in generated) {
             if (ch.isLetter() || ch == '\'' || ch == '\u2019') {
@@ -129,8 +130,11 @@ object Tier3NextWordResponseParser {
                 if (completesLoop(w)) {
                     return Tier3NextWordAnswer(emptyList(), raw, echoDropped, loopDetected = true)
                 }
-                if (offer(w)) {
-                    return finish(candidates, raw, echoDropped)
+                // The cap caps the CANDIDATES, not the loop detection: the scan continues so
+                // the trigram check sees the whole generation (the echo's repeat can lie
+                // beyond the capped candidates - caught by the round-7 count change).
+                if (!capReached && offer(w)) {
+                    capReached = true
                 }
                 word = StringBuilder()
             }
@@ -140,7 +144,9 @@ object Tier3NextWordResponseParser {
             if (completesLoop(w)) {
                 return Tier3NextWordAnswer(emptyList(), raw, echoDropped, loopDetected = true)
             }
-            offer(w)
+            if (!capReached) {
+                offer(w)
+            }
         }
         return finish(candidates, raw, echoDropped)
     }
