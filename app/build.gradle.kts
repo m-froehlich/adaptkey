@@ -639,8 +639,36 @@ android {
         // "Drucker"/"Druckers"-class chips must appear on the note's current line, loops die as
         // loop=1. No other change - the APK follows this commit. Push rides the user's explicit
         // instruction.
-        versionCode = 711
-        versionName = "1.5.27"
+        // Version bump 1.5.27 -> 1.5.28 (711 -> 712): the Qwen3 device-round-5 verdict (the
+        // qwen3-model-transfer plan, D-652: the document guard WORKS - the fed contexts are the
+        // current lines and the model does the casus job - but every head the guard unlocked
+        // sat at conf~0.03 and the gate killed them: "Das Kabel des" -> seed-gate death (the
+        // desktop-verified " 1. Kriegsmonarchen..." genitive), "Das ist das Werk des" ->
+        // mid-rollout gate death after " 19." (the desktop's " 19. Jahrhunderts"), and the
+        // date continuation " 15.03.2019..." died twice (the gate + the parser's letters-only
+        // word rule cannot chip digits). The gate's cross-round record: zero measurable bad
+        // chips saved (echoes die by the loop/echo filters, whitespace/markdown runs by the
+        // stall abort), three good heads killed this round alone - the floor was moved twice
+        // (0.10 -> 0.03) and the good heads sat just under it every time. VERDICT: the gate
+        // flies completely - probability has no separative power here; the degeneration classes
+        // stay owned by the stall abort, the loop filter and the echo filter. The seed's top-1
+        // reading STAYS as the conf=/seedTop1= diagnostic (the model-decision comparison's
+        // instrument). Two companions: the native word counter now counts DIGITS as words (a
+        // date continuation " 15.03.2019 um 18:00 Uhr..." survives the no-word stall and the
+        // parser chips its letter words - "um/Uhr/in/der/Kantine"; the chip rule itself stays
+        // letters-only), and the REFINE finally logs its answers ("tier3Refine: answer
+        // words=[...]" - the answers were invisible before, so the user's "Druc" ->
+        // "Druckers" expectation was unverifiable from a paste). Code committed green in the
+        // preceding commits; the native build rebuilt with the C++ changes; full suite green.
+        // One bump for the device glance as its own commit, per rules/version-bump.md. Patch
+        // step within the 1.5.x scheme (1.5.27 -> 1.5.28); versionCode simply keeps counting
+        // up (711 -> 712). The device cycle reads conf=/echoDropped=/loop=/raw= and the new
+        // tier3Refine line: the chips must now surface on the note's current lines - their
+        // semantic quality is the model-decision round's input (Qwen3 held vs EuroLLM-1.7B).
+        // No other change - the APK follows this commit. Push rides the user's explicit
+        // instruction.
+        versionCode = 712
+        versionName = "1.5.28"
         // The qwen3-model-transfer round (M1/M5): the abiFilters now scope the app's OWN native library
         // (libadaptkey_llm.so, the llama.cpp runtime) - keep only the ABIs real phones use (arm64 +
         // 32-bit arm). Device testing of tier 3 therefore needs an arm device, not an x86_64 emulator.
