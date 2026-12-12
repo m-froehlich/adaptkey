@@ -588,8 +588,28 @@ android {
         // conf=/echoDropped=/seedTop1= lines: the echo must be gone and the floor may need
         // tuning against the logged seedTop1 values. No other change - the APK follows this
         // commit. Push rides the user's explicit instruction.
-        versionCode = 709
-        versionName = "1.5.25"
+        // Version bump 1.5.25 -> 1.5.26 (709 -> 710): the Qwen3 device-round-3 result (the
+        // qwen3-model-transfer plan, D-652: the levers work MECHANICALLY - the echo filter
+        // caught the echo on the device (echoDropped=3 at conf=0.33, zero echo chips in the
+        // bar) and the gate stopped flat seeds with zero rollout decodes (conf=0.03-0.10) -
+        // but the floor 0.10 ate the good class: the desktop-verified casus context ("Der
+        // Anstrich eines grünen" -> " Reißverschlusses...") reads seedTop1=0.05 on the device,
+        // so probability does NOT separate good-flat from arbitrary-flat, and the round ended
+        // with zero amber chips (the user's Deja-vu: the first round after a bigger LLM update
+        // is always one without amber chips). Two data-based fixes: the floor returns below
+        // the measured good head (0.10 -> 0.03; the echo at 0.33+ belongs to the filter, the
+        // confident whitespace run at 0.65 - raw empty with 12 drained tokens - belongs to the
+        // new no-word stall abort: no word-start within 4 tokens = stop instead of draining
+        // the budget). Code committed green in the preceding commits (the C++ constants only
+        // - no Kotlin change, the pins ride unchanged); native build rebuilt with the C++
+        // changes; full suite green. One bump for the device glance as its own commit, per
+        // rules/version-bump.md. Patch step within the 1.5.x scheme (1.5.25 -> 1.5.26);
+        // versionCode simply keeps counting up (709 -> 710). The device cycle reads the
+        // conf=/echoDropped=/seedTop1=/stall= lines again: the flat-good heads must return as
+        // amber chips, the filter keeps the echo out. No other change - the APK follows this
+        // commit. Push rides the user's explicit instruction.
+        versionCode = 710
+        versionName = "1.5.26"
         // The qwen3-model-transfer round (M1/M5): the abiFilters now scope the app's OWN native library
         // (libadaptkey_llm.so, the llama.cpp runtime) - keep only the ABIs real phones use (arm64 +
         // 32-bit arm). Device testing of tier 3 therefore needs an arm device, not an x86_64 emulator.
