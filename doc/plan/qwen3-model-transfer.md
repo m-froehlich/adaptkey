@@ -95,7 +95,34 @@ Notiz-Aktivzeile erscheinen, Loops sterben als loop=1.
   Fehler — das Native-Interface ist unberührt); der Native-Build neu. Bump 1.5.28 → 1.5.29
   (712 → 713). Die Geräterunde liest: das raw= ist jetzt die leerzeichen-verbundenen
   Alternativen, die ms= muss auf 200-400 ms landen, und das tier3Refine llm=[...] zeigt endlich,
-  was das Refine-Modell sagt (die „Druckers“-Frage zur Tippanlaufzeit).
+  was das Refine-Modell sagt (die "Druckers"-Frage zur Tippanlaufzeit).
+
+  Geräterunde 7 (713 → 1.5.30, History §675): das Nutzerurteil zum Alternativen-Rollout „viel
+  besser — die Next-Word-Chips sind viel besser geworden, und ich glaube, sie ist sogar etwas
+  schneller da“ (der Schnelltipper-Zweifel bleibt), und die neue Schwäche war präzise: die
+  Refine-Completions nach „Das Kabel des“ waren KASUS-MARKIERT („türkischen“, „dritten“,
+  „kaufmännischen“ — deklinierte Formen, die Kasus-Kompetenz des Modells arbeitet), während die
+  Wörterbuch-Chips Grundformen waren (Tod/Teil/Tag — im Genitiv-Slot falsch), und das Merge
+  reihte die Kasus-Form hinter sie. DIE KASUS-VERDRÄNGUNG (der Nutzer-Call): das Refine-Merge
+  gewichtet die Completion über das normalisierte Wörterbuch-Maximum (tier3Weight 1.25) — die
+  Completion ist KONTEXT-KONDITIONIERT (das Modell sah den ganzen Satz), die
+  Wörterbuch-Completions sind kontextfreie Grundformen; das C-06-Gate macht die Verdrängung
+  sicher (das Modell spricht nur, wenn das Wörterbuch unsicher war). Die Nutzer-Einschätzung
+  („das Wörterbuch muss die Kasus sauber katalogisieren“) ist in der Konstruktion beantwortet:
+  die Wörterbuch-Qualität entscheidet nur, ob die Completion mit einem Dict-Eintrag
+  ÜBEREINSTIMMT (gemerged, nicht-amber) oder allein steht (amber) — die Verdrängung hält in
+  beiden Fällen, sprachunabhängig (eine spärlich katalogisierte Sprache gewinnt am meisten).
+  Der Latenz-Knauf (der Schnelltipper-Zweifel): NEXT_WORD.numCandidates 10 → 4 — die
+  Alternativen-Anzahl IST die variable Decode-Anzahl des Rollouts (ein Start-Decode je
+  Kandidat; 10 Kandidaten maßen 643-883 ms), 4 landet die Chips im ~400-550-ms-Band (die
+  Zwei-Stelligen-Floor bleibt der Seed-Decode; das Tier-1-Fenster füllt den Rest der Leiste).
+  Ein Runde-7-Test-Fix en route: die Kandidatenzahl-Änderung enthüllte eine Parser-Blindheit —
+  das Cap stoppte den Scan, BEVOR das Echo-Trigramm (Wort 5-7) vollendet war; das Cap cappt
+  jetzt nur die KANDIDATEN, die Trigramm-Scan läuft über die ganze Generierung. Tests: der
+  Kasus-Verdrängungs-Pin (die Completion führt, die Grundformen folgen in Dict-Reihenfolge),
+  der Kandidatenzahl-Pin, der Cap-Blindheits-Pin. Suite grün (2532 Tests, 0 Fehler); kein
+  C++-Change. Bump 1.5.29 → 1.5.30 (713 → 714). Die Geräterunde liest die tier3Refine
+  llm=[...]/merged=[...]-Zeilen (der Kasus-Chip muss führen) und die ms=-Werte.
 Geräterunde 3 (709, History §671): die Hebel funktionieren MECHANISCH (Echo gefangen:
 echoDropped=3 bei conf=0.33; sechs von acht Antworten am Seed gestoppt, null Rollout-Decodes)
 — aber der Floor 0.10 fraß die gute Klasse: der desktop-verifizierte Kasus-Kontext liest
