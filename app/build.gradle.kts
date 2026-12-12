@@ -540,8 +540,22 @@ android {
         // first build with NO ONNX trace: smaller by the ORT native libs, and the first Qwen3
         // F-Droid release ships clean. No other change - the APK follows this commit. Push rides the
         // user's explicit instruction.
-        versionCode = 706
-        versionName = "1.5.22"
+        // Version bump 1.5.22 -> 1.5.23 (706 -> 707): the Qwen3 device-round-1 hotfix (D-652: the
+        // runtime works - the log's answers prove it - but they landed 7-19 s after the word end,
+        // never visible; three causes fixed: the JNI rollout budget returns to the D-641 finding-9
+        // number 12 (the 10-word early stop bound far too late at 64), the M3 prime stops syncing the
+        // composing-active refine shape that the word-end request discarded wholesale (LCP=0 => a
+        // guaranteed full re-prefill at every word end - only the word-end shape primes now, so the
+        // request hits the cache), and the pinned flash_attn=ENABLED becomes AUTO (the CPU backend
+        // decides - forced FA can be the slower CPU path). Code + tests committed green in the
+        // preceding commits (native build rebuilt with the C++ changes; full suite green, 2507 tests,
+        // 0 failures). One bump for the device glance as its own commit, per rules/version-bump.md.
+        // Patch step within the 1.5.x scheme (1.5.22 -> 1.5.23); versionCode simply keeps counting up
+        // (706 -> 707). The device cycle re-reads the ms=/raw= lines: the latency must drop into the
+        // visibility range, and the answer quality gets its fair judgment only on the fast loop. No
+        // other change - the APK follows this commit. Push rides the user's explicit instruction.
+        versionCode = 707
+        versionName = "1.5.23"
         // The qwen3-model-transfer round (M1/M5): the abiFilters now scope the app's OWN native library
         // (libadaptkey_llm.so, the llama.cpp runtime) - keep only the ABIs real phones use (arm64 +
         // 32-bit arm). Device testing of tier 3 therefore needs an arm device, not an x86_64 emulator.
