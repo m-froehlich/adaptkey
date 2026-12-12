@@ -76,6 +76,43 @@ constexpr int TOKEN_CAP_MIN = 32;
 // pop-in now.
 constexpr int ROLLOUT_TOKEN_BUDGET = 12;
 
+// The word-choice confidence floor (Qwen3 device finding 3, the confidence gate). The top-1
+// softmax probability at a WORD-START decision is the "which word comes next" distribution:
+// flat (top-1 <= ~0.1) means no word stands out and the continuation's words are arbitrary -
+// the chips would be noise (the flat-context garbage the model matrix documented), so the
+// rollout stops there instead of spending further ~100 ms decodes on drift. A confident
+// continuation runs 0.3-0.9; the floor deliberately fires only on the clearly arbitrary heads,
+// and mid-word steps are never gated (their continuations are near-determined). An echo, in
+// contrast, is typically HIGH confidence - repetition is deterministic - so the gate does not
+// fight the echo (the parser's context-window filter owns that); it fights the arbitrary head.
+// Tunable: the device round reads the logged seedTop1 values and moves this if it must.
+constexpr float CONFIDENCE_FLOOR = 0.10f;
+
+// The last rollout's seed word-choice confidence (the top-1 softmax probability of the FIRST
+// word-start decision), or -1.0 when that rollout produced no reading (reset at every call's
+// entry, set at its first word-start check). Read from Kotlin through getLastTop1Probability;
+// the wrapper's single-thread executor discipline makes it race-free.
+float g_last_top1 = -1.0f;
+
+// Top-1 softmax probability of a logits row: exp(max) / sum(exp(l_i)), computed stably as
+// 1 / sum(exp(l_i - max)) - one pass for the max, one for the sum, trivial next to a decode.
+float top1SoftmaxProb(const float * logits, int32_t n_vocab) {
+    if (logits == nullptr || n_vocab <= 0) {
+        return 0.0f;
+    }
+    float max = logits[0];
+    for (int32_t i = 1; i < n_vocab; i++) {
+        if (logits[i] > max) {
+            max = logits[i];
+        }
+    }
+    double sum = 0.0;
+    for (int32_t i = 0; i < n_vocab; i++) {
+        sum += (double) expf(logits[i] - max);
+    }
+    return sum > 0.0 ? (float) (1.0 / sum) : 0.0f;
+}
+
 // Debug vocab sample size for getVocabDebug().
 constexpr int VOCAB_DEBUG_COUNT = 64;
 
@@ -235,6 +272,7 @@ void closeEngine() {
     g_engine.vocab = nullptr;
     g_engine.cached.clear();
     g_engine.n_ctx = 0;
+    g_last_top1 = -1.0f;
 }
 
 }  // namespace
@@ -359,12 +397,20 @@ Java_de_froehlichmedia_adaptkey_prediction_llama_LlamaJni_predictNextWords(
         return env->NewStringUTF("");
     }
     const std::string prefix = jstringToStd(env, prefixJ);
+    g_last_top1 = -1.0f;
     llama_memory_t mem = llama_get_memory(g_engine.ctx);
     std::string out;
     // The seed decode's logits: the distribution for the token at rolloutPos.
     const float * logits = nullptr;
     llama_pos rolloutPos = 0;
     bool ok = true;
+    // The rollout counters and the confidence-gate readings (device finding 3): they live here
+    // so the one diagnostic line after the rollout can always fire, failure paths included.
+    int words = 0;
+    int generated = 0;
+    float seedTop1 = -1.0f;
+    float gateTop1 = -1.0f;
+    bool gateStopped = false;
     // Sequence 1 is scratch: whatever happens below, it is discarded at the end.
     llama_memory_seq_cp(mem, 0, 1, -1, -1);
     do {
@@ -411,10 +457,26 @@ Java_de_froehlichmedia_adaptkey_prediction_llama_LlamaJni_predictNextWords(
         const int32_t n_vocab = llama_vocab_n_tokens(g_engine.vocab);
         std::vector<char> pieceBuf(256);
         bool inWord = false;
-        int words = 0;
-        int generated = 0;
         while (words < topK && generated < ROLLOUT_TOKEN_BUDGET &&
             rolloutPos < g_engine.n_ctx) {
+            // The confidence gate (device finding 3): a word-start decision is the "which word
+            // comes next" distribution. Flat -> the words are arbitrary; stop the rollout and
+            // keep the words already collected (the raw then ends on a delimiter, so the parser
+            // sees complete words only). The FIRST check is the seed - a flat head means no
+            // chips at all, and not a single rollout decode was spent on them (the latency
+            // lever: the flat cases end after the seed instead of draining the budget).
+            if (!inWord) {
+                const float p = top1SoftmaxProb(logits, n_vocab);
+                if (seedTop1 < 0.0f) {
+                    seedTop1 = p;
+                    g_last_top1 = p;
+                }
+                if (p < CONFIDENCE_FLOOR) {
+                    gateTop1 = p;
+                    gateStopped = true;
+                    break;
+                }
+            }
             llama_token tok = argmaxToken(logits, n_vocab);
             if (tok == LLAMA_TOKEN_NULL || llama_vocab_is_eog(g_engine.vocab, tok)) {
                 break;
@@ -460,11 +522,24 @@ Java_de_froehlichmedia_adaptkey_prediction_llama_LlamaJni_predictNextWords(
             }
         }
     } while (false);
+    ALOGI("predictNextWords: words=%d tokens=%d seedTop1=%.3f gate=%d gateTop1=%.3f",
+        words, generated, seedTop1, (int) gateStopped, gateTop1);
     llama_memory_seq_rm(mem, 1, -1, -1);
     if (!ok) {
         return env->NewStringUTF("");
     }
     return env->NewStringUTF(out.c_str());
+}
+
+// The last rollout's seed word-choice confidence (the top-1 softmax probability of the first
+// word-start decision, 0..1), or -1.0 when that rollout produced no reading (the engine closed,
+// the seed decode failed). The provider attaches it to the next-word answer; the service's
+// diagnostic line carries it to the device log (the conf= field) - the device round tunes
+// CONFIDENCE_FLOOR against it.
+JNIEXPORT jfloat JNICALL
+Java_de_froehlichmedia_adaptkey_prediction_llama_LlamaJni_getLastTop1Probability(
+    JNIEnv *, jobject) {
+    return g_last_top1;
 }
 
 // Debug hook: the first VOCAB_DEBUG_COUNT vocabulary pieces, so a device log can

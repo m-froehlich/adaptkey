@@ -30,12 +30,18 @@ import java.io.File
  *   ([Tier3NextWordPrompt.build]) syncs the cache (tokenize + the JNI-side 32-48-token cap +
  *   LCP truncation - consecutive keystrokes append only their new tokens), and the
  *   empty-prefix rollout continues from the context's end; the first raw continuation words
- *   are the candidates ([Tier3NextWordResponseParser], the Befund-10 contract).
+ *   are the candidates ([Tier3NextWordResponseParser], the Befund-10 contract). Device finding
+ *   3 of the Qwen3 round armed the parser with the ECHO FILTER (a word of the model's own
+ *   prompt window is the echo, never the prediction) and the rollout with the native
+ *   CONFIDENCE GATE (a flat word-start distribution stops the rollout - no chips beat
+ *   arbitrary chips); the seed's word-choice confidence travels with the answer as
+ *   [Tier3NextWordAnswer.modelConfidence], the echo drops as its echoDropped count.
  * - [predict] (the composing-refine): the context window including the composing token
  *   ([Tier3Prompt.build]) syncs the cache, the rollout completes the token, and the
  *   completion-only parser ([Tier3ResponseParser], Befund 8) takes the letter head. The
  *   rollout asks for exactly ONE word - a completion is one word, and the parser never
- *   wanted the continuation's rest (finding 8 removed that spillover).
+ *   wanted the continuation's rest (finding 8 removed that spillover). The confidence gate
+ *   applies here too: a flat seed yields the empty result (the window keeps its own chips).
  * - [predictFamily] is deliberately NOT overridden: the interface default returns
  *   [de.froehlichmedia.adaptkey.prediction.Tier3FamilyResult.EMPTY] - the plan's §3.8 call
  *   parks family GENERATION under a BASE model (the finding-10 lesson: instruction prompts
@@ -84,7 +90,13 @@ class LlamaTier3Provider internal constructor(
             return Tier3NextWordAnswer.EMPTY
         }
         val raw = engine.predictNextWords("", decoding.numCandidates)
+        // Device finding 3 of the Qwen3 round: the rollout's seed word-choice confidence rides
+        // the answer (the echo filter's count comes back with the parse itself) - the conf=
+        // field of the service's diagnostic line is the device round's tuning instrument for
+        // the native gate's floor, and the echoDropped count is its echo verification.
+        val modelConfidence = engine.getLastTop1Probability()
         return Tier3NextWordResponseParser.parse(request, raw, decoding.numCandidates)
+            .copy(modelConfidence = modelConfidence.toDouble())
     }
     
     /**

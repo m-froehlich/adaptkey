@@ -51,6 +51,11 @@ class LlamaNwpEngine(
         /** Returns the raw continuation text, empty when nothing usable was produced. */
         fun predictNextWords(prefix: String, topK: Int): String
         
+        /** Returns the last rollout's seed word-choice confidence (the top-1 softmax
+         *  probability of the first word-start decision, 0..1), or -1.0 when that rollout
+         *  produced no reading. Implementers must tolerate being called repeatedly. */
+        fun getLastTop1Probability(): Float
+        
         /** Returns the debug vocab sample (possibly empty). */
         fun getVocabDebug(): Array<String>
         
@@ -112,6 +117,21 @@ class LlamaNwpEngine(
         }
         return executor.submit(Callable {
             runCatching { native.predictNextWords(prefix, topK) }.getOrDefault("")
+        }).get()
+    }
+    
+    /**
+     * Returns the last rollout's seed word-choice confidence (the top-1 softmax probability
+     * of the first word-start decision, 0..1), or -1.0 when that rollout produced no reading
+     * or while unavailable. Read it right after [predictNextWords] - the value belongs to
+     * that call.
+     */
+    fun getLastTop1Probability(): Float {
+        if (closed || !available) {
+            return -1f
+        }
+        return executor.submit(Callable {
+            runCatching { native.getLastTop1Probability() }.getOrDefault(-1f)
         }).get()
     }
     
@@ -190,6 +210,10 @@ private object RealNative : LlamaNwpEngine.Native {
     
     override fun predictNextWords(prefix: String, topK: Int): String {
         return jni.predictNextWords(prefix, topK)
+    }
+    
+    override fun getLastTop1Probability(): Float {
+        return jni.getLastTop1Probability()
     }
     
     override fun getVocabDebug(): Array<String> {

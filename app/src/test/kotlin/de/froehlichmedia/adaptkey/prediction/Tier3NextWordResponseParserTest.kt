@@ -14,6 +14,10 @@ import org.junit.jupiter.api.Test
  * mode - the model continues the context text and its FIRST words are the predictions; no answer
  * protocol, no known-form claiming (the 360M Instruct model ignored the comma-list instruction and
  * echoed the context document, while its raw continuations were exactly the value).
+ *
+ * **The Qwen3 echo finding (device round 3):** on a repetitive context the 0.6B base model parrots
+ * its own prompt window word for word ("Wir treffen uns am Wir treffen uns am Wir") - those tests
+ * pin the echo filter: a word of the model's own context window is the echo, never the prediction.
  */
 class Tier3NextWordResponseParserTest {
     
@@ -99,5 +103,109 @@ class Tier3NextWordResponseParserTest {
         val answer = Tier3NextWordResponseParser.parse(request(), "", maxWords = 3)
         assertTrue(answer.candidates.isEmpty())
         assertEquals("", answer.raw)
+    }
+    
+    // ---- The Qwen3 echo finding (device round 3): the echo filter -------------------------
+    
+    @Test
+    fun `echo candidates that stand in the model's own context window are dropped`() {
+        // The 708 device run: the note context (repetitive lines) made the model parrot it
+        // (" Wir treffen uns am Der Anstrich eines gr") - every one of those words was already
+        // the user's own text, never a prediction.
+        val sentence = "Ich habe den\nWir treffen uns am\nDer Anstrich eines grünen\n.\nDas ist das Werk des "
+        val answer = Tier3NextWordResponseParser.parse(
+            request(sentence = sentence, previous = "des"),
+            " Wir treffen uns am Das ist das Werk",
+            maxWords = 8
+        )
+        assertTrue(answer.candidates.isEmpty())
+        assertEquals(7, answer.echoDropped)
+    }
+    
+    @Test
+    fun `the echo drop is case-insensitive`() {
+        val answer = Tier3NextWordResponseParser.parse(
+            request(sentence = "Der Anstrich eines grünen ", previous = "grünen"),
+            " der Anstrich Tors",
+            maxWords = 3
+        )
+        assertEquals(listOf("Tors"), answer.candidates.map { it.word })
+        assertEquals(2, answer.echoDropped)
+    }
+    
+    @Test
+    fun `non-context words survive beside echo words and only the echo drops are counted`() {
+        val answer = Tier3NextWordResponseParser.parse(
+            request(sentence = "Das ist das Werk des ", previous = "des"),
+            " Werk des Reißverschlusses gut",
+            maxWords = 5
+        )
+        assertEquals(listOf("Reißverschlusses", "gut"), answer.candidates.map { it.word })
+        // "Werk" is the echo (a context word); "des" is the previous word - dropped by the
+        // older rule, deliberately NOT counted as an echo drop.
+        assertEquals(1, answer.echoDropped)
+    }
+    
+    @Test
+    fun `words outside the model's window survive - the sentence-aligned cut bounds the echo set`() {
+        // The window starts after the first sentence boundary: "Kaffee" was never fed to the
+        // model, so echoing it is impossible and offering it is legal.
+        val answer = Tier3NextWordResponseParser.parse(
+            request(sentence = "Vorher stand hier Kaffee. Der Anstrich eines grünen ", previous = "grünen"),
+            "Kaffee Tors",
+            maxWords = 3
+        )
+        assertEquals(listOf("Kaffee", "Tors"), answer.candidates.map { it.word })
+        assertEquals(0, answer.echoDropped)
+    }
+    
+    @Test
+    fun `the previous-word drop is not counted as an echo drop`() {
+        val answer = Tier3NextWordResponseParser.parse(
+            request(sentence = "Dies ist die Nachricht des ", previous = "des"),
+            "des sagte er",
+            maxWords = 3
+        )
+        assertEquals(listOf("sagte", "er"), answer.candidates.map { it.word })
+        assertEquals(0, answer.echoDropped)
+    }
+    
+    @Test
+    fun `a duplicate of an already echo-dropped word is not counted twice`() {
+        val answer = Tier3NextWordResponseParser.parse(
+            request(sentence = "Das ist das Werk des ", previous = "des"),
+            " Das ist das Werk des Das ist das Werk des",
+            maxWords = 8
+        )
+        assertTrue(answer.candidates.isEmpty())
+        // "Das", "ist", "Werk" echo-dropped once each; the repeats are seen-set duplicates
+        // and "des" is the previous word - neither counts again.
+        assertEquals(3, answer.echoDropped)
+    }
+    
+    @Test
+    fun `an empty context window filters nothing`() {
+        // Defensive: no request is ever dispatched without a context word, but the filter must
+        // not crash on (or invent filtering for) an empty window.
+        val answer = Tier3NextWordResponseParser.parse(
+            Tier3NextWordRequest("", null),
+            "Wasser fließt",
+            maxWords = 3
+        )
+        assertEquals(listOf("Wasser", "fließt"), answer.candidates.map { it.word })
+        assertEquals(0, answer.echoDropped)
+    }
+    
+    @Test
+    fun `the context word set follows the parser's own word rule`() {
+        // The window's word rule is the parser's own: a 1-char neighbour ("x") never makes it
+        // into the set, a contracted form ("geht's") filters as the one word it is.
+        val answer = Tier3NextWordResponseParser.parse(
+            request(sentence = "x geht's weiter ", previous = "weiter"),
+            "geht's Worte",
+            maxWords = 3
+        )
+        assertEquals(listOf("Worte"), answer.candidates.map { it.word })
+        assertEquals(1, answer.echoDropped)
     }
 }

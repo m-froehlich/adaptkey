@@ -38,6 +38,12 @@ internal class LlamaJni {
      *  sequence and returns the RAW continuation text (no prefix echo). */
     external fun predictNextWords(prefix: String, topK: Int): String
     
+    /** The last rollout's seed word-choice confidence (the top-1 softmax probability of the
+     *  first word-start decision, 0..1), or -1.0 when that rollout produced no reading. The
+     *  confidence gate's Kotlin-facing reading (the Qwen3 echo finding): the device round
+     *  tunes the native floor against the values the diagnostic lines carry. */
+    external fun getLastTop1Probability(): Float
+    
     /** Debug hook: the first vocabulary pieces of the GGUF-carried tokenizer. */
     external fun getVocabDebug(): Array<String>
     

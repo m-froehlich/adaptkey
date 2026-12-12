@@ -20,8 +20,10 @@ import java.util.concurrent.Executors
  * exact seam behaviour - the context window lands verbatim in `syncContext`, the RAW
  * continuation flows through the existing model-agnostic parsers (word candidates carry no
  * punctuation, the refine completes the token), a failed sync yields the empty answers without
- * ever touching the rollout, and the family task stays inert (the plan's §3.8 V1 call). No
- * shared library is loaded here.
+ * ever touching the rollout, and the family task stays inert (the plan's §3.8 V1 call). The
+ * Qwen3 finding-3 pins ride alongside: the seed word-choice confidence lands on the answer
+ * (the conf= diagnostic field's source), and the echo filter empties the parroted answer
+ * while carrying its echoDropped count. No shared library is loaded here.
  */
 class LlamaTier3ProviderTest {
     
@@ -32,6 +34,7 @@ class LlamaTier3ProviderTest {
         var loadResult = true
         var syncResult = 0
         var nextWordsResult = ""
+        var top1Result = -1f
         
         override fun loadModel(path: String, nCtx: Int, nThreads: Int): Boolean {
             calls.add("loadModel:$path:$nCtx:$nThreads")
@@ -46,6 +49,11 @@ class LlamaTier3ProviderTest {
         override fun predictNextWords(prefix: String, topK: Int): String {
             calls.add("predictNextWords:$prefix:$topK")
             return nextWordsResult
+        }
+        
+        override fun getLastTop1Probability(): Float {
+            calls.add("getLastTop1Probability")
+            return top1Result
         }
         
         override fun getVocabDebug(): Array<String> {
@@ -223,10 +231,81 @@ class LlamaTier3ProviderTest {
             val request = Tier3NextWordRequest("Der Anstrich eines grünen ", "grünen")
             provider.predictNextWord(request, Tier3Decoding.NEXT_WORD)
             assertEquals("syncContext:Der Anstrich eines grünen", native.calls[1])
-            // Already trimmed: idempotent, passes through unchanged.
+            // Already trimmed: idempotent, passes through unchanged. (Index 4: the confidence
+            // read of the first call rides between the two request cycles.)
             val request2 = Tier3NextWordRequest("Der Anstrich eines grünen", "grünen")
             provider.predictNextWord(request2, Tier3Decoding.NEXT_WORD)
-            assertEquals("syncContext:Der Anstrich eines grünen", native.calls[3])
+            assertEquals("syncContext:Der Anstrich eines grünen", native.calls[4])
+        }
+    }
+    
+    @Test
+    fun `the backend's word-choice confidence rides the next-word answer`() {
+        // Device finding 3 of the Qwen3 round: the native gate's seed reading travels with the
+        // answer so the diagnostic line's conf= field can tune the floor on the device.
+        val native = FakeNative().apply {
+            syncResult = 9
+            nextWordsResult = "Tors. Das Haus"
+            top1Result = 0.42f
+        }
+        provider(native).use { provider ->
+            val answer = provider.predictNextWord(
+                Tier3NextWordRequest("Der Anstrich eines grünen ", "grünen"),
+                Tier3Decoding.NEXT_WORD
+            )
+            assertEquals(0.42, answer.modelConfidence, 1e-6)
+            // The read happened right after the rollout, on the same serialized executor.
+            assertEquals("getLastTop1Probability", native.calls[3])
+        }
+    }
+    
+    @Test
+    fun `a missing confidence reading reads as not-reported`() {
+        // The -1.0 default: a backend that reports no word-choice confidence (or a rollout
+        // that produced no reading) answers with the model-agnostic "n/a" semantics.
+        val native = FakeNative().apply {
+            syncResult = 9
+            nextWordsResult = "Tors"
+            top1Result = -1f
+        }
+        provider(native).use { provider ->
+            val answer = provider.predictNextWord(
+                Tier3NextWordRequest("Der Anstrich eines grünen ", "grünen"),
+                Tier3Decoding.NEXT_WORD
+            )
+            assertEquals(-1.0, answer.modelConfidence, 1e-6)
+        }
+    }
+    
+    @Test
+    fun `the echo filter drops the model's own context words from the answer`() {
+        // The 708 device run, reproduced: the repetitive note context made the model parrot
+        // it word for word - the answer comes back empty WITH the echoDropped count, and the
+        // confidence still carries the native reading.
+        val native = FakeNative().apply {
+            syncResult = 12
+            nextWordsResult = " Wir treffen uns am Wir treffen uns am Wir"
+            top1Result = 0.71f
+        }
+        provider(native).use { provider ->
+            val request = Tier3NextWordRequest(
+                "Ich habe den\nWir treffen uns am\nDer Anstrich eines grünen\n.\nDas ",
+                "Das"
+            )
+            val answer = provider.predictNextWord(request, Tier3Decoding.NEXT_WORD)
+            assertTrue(answer.candidates.isEmpty())
+            assertEquals(4, answer.echoDropped)
+            assertEquals(0.71, answer.modelConfidence, 1e-6)
+        }
+    }
+    
+    @Test
+    fun `a failed next-word sync reports no confidence - the rollout never fired`() {
+        val native = FakeNative().apply { syncResult = -1; top1Result = 0.5f }
+        provider(native).use { provider ->
+            val request = Tier3NextWordRequest("Der Anstrich eines grünen ", "grünen")
+            assertEquals(Tier3NextWordAnswer.EMPTY, provider.predictNextWord(request, Tier3Decoding.NEXT_WORD))
+            assertEquals(2, native.calls.size)
         }
     }
 }

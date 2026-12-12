@@ -26,6 +26,7 @@ class LlamaNwpEngineTest {
         var loadResult = true
         var syncResult = 0
         var nextWordsResult = "Worte"
+        var top1Result = -1f
         var vocab: Array<String> = arrayOf()
         var throwOnLoad = false
         var closeCount = 0
@@ -52,6 +53,11 @@ class LlamaNwpEngineTest {
         override fun predictNextWords(prefix: String, topK: Int): String {
             record("predictNextWords:$prefix:$topK")
             return nextWordsResult
+        }
+        
+        override fun getLastTop1Probability(): Float {
+            record("getLastTop1Probability")
+            return top1Result
         }
         
         override fun getVocabDebug(): Array<String> {
@@ -99,6 +105,7 @@ class LlamaNwpEngineTest {
             // The short-circuit never touches the native side again.
             assertEquals(-1, engine.syncContext("Der Anstrich "))
             assertEquals("", engine.predictNextWords("", 3))
+            assertEquals(-1f, engine.getLastTop1Probability())
             assertEquals(0, engine.getVocabDebug().size)
             assertEquals(1, native.calls.size)
         }
@@ -155,6 +162,30 @@ class LlamaNwpEngineTest {
     }
     
     @Test
+    fun `getLastTop1Probability delegates while available and short-circuits before a load`() {
+        val native = FakeNative().apply { top1Result = 0.42f }
+        engine(native).use { engine ->
+            // Before a load: unavailable, the native side is never touched.
+            assertEquals(-1f, engine.getLastTop1Probability())
+            engine.loadModel("/data/model.gguf")
+            assertEquals(0.42f, engine.getLastTop1Probability())
+            assertEquals("getLastTop1Probability", native.calls[1])
+        }
+    }
+    
+    @Test
+    fun `getLastTop1Probability rides predictNextWords - the confidence belongs to that call`() {
+        // The real bridge writes the value during the rollout; the wrapper reads it right
+        // after, on the same serialized executor. The fake just scripts the pairing.
+        val native = FakeNative().apply { nextWordsResult = "Tors. Das"; top1Result = 0.63f }
+        engine(native).use { engine ->
+            engine.loadModel("/data/model.gguf")
+            assertEquals("Tors. Das", engine.predictNextWords("", 3))
+            assertEquals(0.63f, engine.getLastTop1Probability())
+        }
+    }
+    
+    @Test
     fun `getVocabDebug delegates while available`() {
         val native = FakeNative().apply { vocab = arrayOf("<|endoftext|>", "Ġder") }
         engine(native).use { engine ->
@@ -186,6 +217,7 @@ class LlamaNwpEngineTest {
         val afterClose = native.calls.size
         assertEquals(-1, engine.syncContext("text"))
         assertEquals("", engine.predictNextWords("", 3))
+        assertEquals(-1f, engine.getLastTop1Probability())
         assertEquals(0, engine.getVocabDebug().size)
         assertEquals(false, engine.loadModel("/data/model.gguf"))
         assertEquals(afterClose, native.calls.size)

@@ -9662,6 +9662,15 @@ class AdaptKeyService : InputMethodService() {
     }
     
     /**
+     * Device finding 3 of the Qwen3 round: the backend's word-choice confidence for the
+     * diagnostic line - two decimals, or "n/a" when the backend reported none (-1, the
+     * model-agnostic default). Locale-independent formatting: a log field must not switch
+     * its decimal separator with the device locale.
+     */
+    private fun formatModelConfidence(value: Double): String =
+        if (value >= 0.0) String.format(java.util.Locale.ROOT, "%.2f", value) else "n/a"
+    
+    /**
      * D-641 M1: dispatches the word-end next-word request to the mini-LLM on [nextWordExecutor].
      * **D-641 finding 10 (device):** the request is the RAW context (finding 9's instruction frame
      * echoed the document; the model's own continuation words are the value) - the answer's first
@@ -9756,11 +9765,21 @@ class AdaptKeyService : InputMethodService() {
                 return@execute
             }
             if (answer.candidates.isEmpty()) {
-                diag("AdaptKeySuggest") { "tier3NextWord: answer empty raw=${answer.raw}" }
+                // Device finding 3 of the Qwen3 round: conf= is the backend's word-choice
+                // confidence (a value below the native floor means the GATE stopped the rollout
+                // before any chip - not a model failure), echoDropped= the echo filter's catch
+                // (a positive count with a full raw= is the echo, caught). raw= stays the model's
+                // own text either way.
+                diag("AdaptKeySuggest") {
+                    "tier3NextWord: answer empty conf=${formatModelConfidence(answer.modelConfidence)} " +
+                        "echoDropped=${answer.echoDropped} raw=${answer.raw}"
+                }
                 return@execute
             }
             diag("AdaptKeySuggest") {
-                "tier3NextWord: answer candidates=${answer.candidates.size} raw=${answer.raw}"
+                "tier3NextWord: answer candidates=${answer.candidates.size} " +
+                    "conf=${formatModelConfidence(answer.modelConfidence)} " +
+                    "echoDropped=${answer.echoDropped} raw=${answer.raw}"
             }
             // The A-04 blacklist filter and the D-617/D-629 surface resolution run here, on the
             // background thread, against the same provider instance the window's continuations came
