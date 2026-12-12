@@ -1,7 +1,8 @@
 # AdaptKey — Plan: Modell übertragen — Qwen3-0.6B-Base (GGUF/llama.cpp) ersetzt SmolLM2 (ONNX/ORT)
 
-**Status: OFFEN — Plan zur Diskussion vorgelegt (2026-12-12); Implementierung erst nach Freigabe
-durch den Nutzer. Kein Code gebaut. Lizenz-Verifikation abgeschlossen (§2, grün).**
+**Status: OFFEN — §6-Calls mit dem Nutzer geklärt (2026-12-12); Plan auf V1-only umgestellt, FIM in
+`qwen3-fim-infill.md` ausgegliedert (Nutzer-Entscheid: zwei Pläne). Warten auf das Go des Nutzers —
+Implementierung danach. Kein Code gebaut. Lizenz-Verifikation abgeschlossen (§2, grün).**
 
 Origin: Nutzer-Auftrag (2026-12-12, übergeben per `scratchpad/modell-uebertragen-handoff.md` aus dem
 Vorgänger-Chat der D-641-Geräterunde): „Man braucht nicht unbedingt ein stärkeres Modell. Man braucht
@@ -21,11 +22,12 @@ Gemini-Konzepts an AdaptKey — das Konzept selbst bleibt unangetastetes Quellen
   GGUF-Konversion von mradermacher ist Apache-2.0 und führt die base_model-Kette sauber durch.
   Gleiche Lizenzklasse wie das heutige SmolLM2; llama.cpp ist MIT. Für F-Droid ändert sich nichts
   Grundsätzliches — das Modell bleibt nutzer-heruntergeladen (Browser + SAF-Import, kein
-  INTERNET-Permission-Touch), neu ist nur der NDK-Build im Rezept (§5.7).
+  INTERNET-Permission-Touch), neu ist nur der NDK-Build im Rezept (M6).
 - **FIM-Korrektur der Übergabe:** Qwen3-Base hat DOCH FIM-Tokens im Vokabular
   (`<|fim_prefix|>` 151659, `<|fim_middle|>` 151660, `<|fim_suffix|>` 151661, `<|fim_pad|>` 151662).
   Was undokumentiert ist, ist das FIM-TRAINING des Base-Checkpoints. V2 ist damit ein günstiges
-  Experiment mit Geräte-Gate (M5), weder ein blindes Bauen noch ein vorschnelles Streichen.
+  Experiment mit Geräte-Gate (der Folgeplan `qwen3-fim-infill.md`, Call 6), weder ein blindes
+  Bauen noch ein vorschnelles Streichen.
 - **Der Runtime-Wechsel ONNX/ORT → llama.cpp/GGUF ist begründet, nicht kosmetisch:** der Kernwert des
   Konzepts (inkrementeller KV-Cache über Tastenanschläge, LCP-Kürzung via `llama_kv_cache_seq_rm`,
   Parallel-Rollout via `llama_kv_cache_seq_cp`, Logit-Maskierung) sind llama.cpp-Primitive; ONNX
@@ -45,16 +47,35 @@ Gemini-Konzepts an AdaptKey — das Konzept selbst bleibt unangetastetes Quellen
   die Konzept-Logit-Maske (echte Präfix-Vervollständigung) ist eine optionale spätere Stufe.
 - **Größenkorrektur:** Q4_K_M ist real **~378 MB** (396.704.960 Bytes, gebündelte Embeddings:
   `tie_word_embeddings=true`), nicht 430–470 MB wie im Konzept geschätzt.
-- **SmolLM2-Entfernung erst NACHdem Qwen3 am Gerät läuft und abgenommen ist** (§5.6) — und sie
+- **SmolLM2-Entfernung erst NACHdem Qwen3 am Gerät läuft und abgenommen ist** (§5, M5) — und sie
   schließt das Aufräumen der bereits installierten Alt-Modelle ein (Nutzer-Anforderung, 2026-12-12:
   „Es wäre schlecht, wenn 280 MiB + 1,1 GiB still liegen bleiben würden, nachdem sie nicht mehr
   gebraucht werden"): die Alt-ONNX-Dateien (360M q4f16 ≈ 280 MiB, 1.7B q4f16 ≈ 1,1 GiB) werden
   automatisch entfernt — beim GGUF-Import (M4) und als Startup-Reconcile nach der Runtime-
-  Umschaltung (M6). Grenze: nur AdaptKeys eigener Speicher (`filesDir/tier3-model`); Kopien im
+  Umschaltung (M5). Grenze: nur AdaptKeys eigener Speicher (`filesDir/tier3-model`); Kopien im
   Download-Verzeichnis des Nutzers (der finding-11-Fallback) sind dessen eigene Dateien und bleiben
   unangetastet.
+- **Released-Fakt (Nutzer, 2026-12-12):** das LLM hat in KEINEM releasten Stand je funktioniert
+  (die Compile-Error-Kette der D-641-Befunde 1–8 lebte nur auf unveröffentlichten Geräteste-Ständen;
+  die ganze Runde 1.5.5–1.5.17 ist unveröffentlicht). Folge: es gibt kein Brücken-Verhalten, keine
+  Parallel-Lauf-Phase, keine Deprecation — das ONNX-Stack fliegt gnadenlos komplett, sobald Qwen3
+  am Gerät läuft (M5). Und: das erste F-Droid-Release nach dieser Runde ist das ERSTE überhaupt
+  mit einem funktionierenden Mini-LLM.
+- **V1-only Scope (Calls, §6):** nur der 0.6B (ein Download-Button), Q4_K_M, eigene dünne JNI;
+  Refine bleibt Roh-Fortsetzung; Familien-Generierung parkt (§3.8 — die Cloze-Idee des Nutzers ist
+  geprüft und realistisch, Umsetzung als eigene Runde nach dem Release); FIM ausgegliedert nach
+  `qwen3-fim-infill.md`; die 1.7B-/Quantisierungs-/Masken-Evaluationen laufen bewusst NACH dem
+  F-Droid-Release.
 
 ## 1. Verifizierte Fakten (Stand 2026-12-12)
+
+- **Was GGUF ist** (Nutzer-Frage vom 2026-12-12, hier für die Bücher beantwortet): das Single-File-
+  Modellformat von llama.cpp — EINE binäre Datei, die alles trägt, was die Runtime braucht: die
+  quantisierten Gewichte (z. B. 4-Bit statt 16-Bit — deshalb 378 MB statt ~1,2 GB), den Tokenizer
+  (Vocab + Merges) und die Metadaten (Architektur, Kontextlänge, Quant-Typ). Der Name ist die
+  Nachfolge-Form von GPT-Generated Unified Format. Konsequenz für AdaptKey: die neue Runtime lädt
+  nur die eine `.gguf`-Datei, und die getrennten Tokenizer-Assets (`vocab.json`/`merges.txt`)
+  sterben mit dem ONNX-Stack (M5).
 
 - **Modell (offiziell):** `Qwen/Qwen3-0.6B-Base` — License **apache-2.0** (Modellkarte), Pre-Training
   36T Tokens über 119 Sprachen (dreifache Sprachabdeckung gegenüber Qwen2.5; Multilingual-These des
@@ -74,12 +95,12 @@ Gemini-Konzepts an AdaptKey — das Konzept selbst bleibt unangetastetes Quellen
   (Q4_K_M-Erwartung ~1,1 GB; exakte Dateiliste wird in M4 verifiziert).
 - **Tokenizer:** Qwen2Tokenizer (byte-level BPE, Ġ-Wortanfangs-Marker) — die Ġ-Annahmen des Konzepts
   halten. Das GGUF trägt den Tokenizer selbst (deshalb sterben `vocab.json`/`merges.txt` aus den
-  Assets mit, §5.6).
+  Assets mit, M5).
 - **FIM-Tokens im Base-Vokabular (Korrektur der Übergabe):** `<|fim_prefix|>` 151659,
   `<|fim_middle|>` 151660, `<|fim_suffix|>` 151661, `<|fim_pad|>` 151662 — in
   `tokenizer_config.json` des offiziellen Base-Repos (added_tokens, `special:false`). Dokumentiertes
-  FIM-Training des Base-Checkpoints: NICHT (Qwen dokumentiert FIM für die Coder-Linie). Folge: M5
-  Geräte-Gate, siehe §4.6.
+  FIM-Training des Base-Checkpoints: NICHT (Qwen dokumentiert FIM für die Coder-Linie). Folge: das
+  Geräte-Gate öffnet den Folgeplan `qwen3-fim-infill.md` (siehe §3.6).
 - **GGUF-Metadaten-Note:** die mradermacher-Konversion trägt `eos_token = <|im_end|>` (Konversions-
   Artefakt des Chat-Templates; der Base-eos ist `<|endoftext|>`). Die Engine behandelt beide als
   EOG und stoppt ohnehin über ihre eigenen Kriterien (Wortgrenze, Budget, Early-Stop) — Details
@@ -88,14 +109,14 @@ Gemini-Konzepts an AdaptKey — das Konzept selbst bleibt unangetastetes Quellen
   `examples/llama.android` (Kotlin + JNI, gepflegt) dient als Template, nicht als Abhängigkeit.
 - **RAM-Ehrlichkeit:** 0.6B Q4_K_M ≈ 378 MB Datei (mmap) + KV-Cache @512 f16 ≈ 56 MB
   (28×2×8×128×2×512 Bytes) + Compute-Buffer → **~450–500 MB resident (Peak)**. Der 1.7B landet bei
-  ~1,2 GB resident — auf 4-GB-Geräten eng; der Modell-Screen trägt den Hinweis (§5.4).
+  ~1,2 GB resident — auf 4-GB-Geräten eng; der Modell-Screen trägt den Hinweis (M4).
 
 ## 2. Lizenz-Fazit
 
 Apache-2.0 durchschlagen Modell → Konversion → App-Nutzung lückenlos; gleiche Klasse wie das
 heutige SmolLM2 (ebenfalls Apache-2.0, siehe AdaptKey-Progress.md > Release Channels, dort auch der
 F-Droid-Grundsatz „jede Runtime-Abhängigkeit Apache-2.0/MIT, jedes gebündelte Asset freie Lizenz").
-llama.cpp (MIT) wird als QUELLE gebaut (gepinnter Stand, §5.1) — keine vorkompilierte .so/AAR, also
+llama.cpp (MIT) wird als QUELLE gebaut (gepinnter Stand, M1) — keine vorkompilierte .so/AAR, also
 kein F-Droid-Reproduzierbarkeits-Problem. Das Modell selbst wird nicht gebündelt (nutzer-herunter-
 geladen wie heute), `CREDITS.md` bekommt sein Addendum in M4. **Kein `NonFreeAssets`-Anlass, keine
 Lizenz-Offene-Frage mehr.**
@@ -126,14 +147,15 @@ InputConnection, 256-Zeichen-Fenster), nie gegen AdaptKeys internen Spiegel: Rec
 und externe Caret-Sprünge kürzen den Cache damit korrekt. Das Composing ist nicht Teil des
 LLM-Kontexts — die Wortgrenzen-Disziplin des Konzepts passt exakt zur bestehenden Trennung.
 
-### 3.3 Prefix-Completion vs. Tier-1-Refine — DESIGNFRAGE, Empfehlung: erstmal roh
+### 3.3 Prefix-Completion vs. Tier-1-Refine — Call 4: V1 bleibt roh, die Maske nach dem Release
 
 Das Konzept vervollständigt angefangene Wörter per Logit-Maske über einen Vokabular-Trie
 (151.936 Einträge). AdaptKey hat eine vollständige, bewährte Tier-1-Completion-Engine, und der
 Befund-8-Vertrag („Refine ist Vervollständigung-only") ist frisch gerätebestätigt. Übergangsform:
 der Refine läuft über die Roh-Fortsetzung weiter (gleiche Parser, gleiche Chips, amber wenn
 LLM-only) — die Logit-Maske ist eine optionale spätere Stufe (Kandidaten: JNI-seitiger Trie beim
-Modell-Load). Diese Frage ist bewusst an den Nutzer zurückgestellt (§6, Frage 4).
+Modell-Load). Nutzer-Call (Nr. 4, 2026-12-12): V1 fährt mit der Roh-Fortsetzung, die Maske rückt
+bewusst hinter das F-Droid-Release — keine Doppelarbeit; sie steht in der Nach-Release-Liste (§5).
 
 ### 3.4 KV-Cache über Wortenden hinaus — der große Hebel, jetzt konkret
 
@@ -162,7 +184,8 @@ Diagnose-Zeilen (`ms=`/`raw=`) bleiben unberührt. Die Roh-Fortsetzungs-Parser
 Die Übergabe-Prämisse „Qwen3-Base hat KEINE FIM-Tokens" ist falsch (§1: die Tokens existieren).
 Offen ist allein, ob der Base-Checkpoint FIM-nützlich fortsetzt. V2 bleibt strikt hinter V1
 (gleiche Trigger-Disziplin wie im Konzept: Suffix existiert, Cursor-Pause ≥250 ms, separater
-Cache-Modus), wird aber als M5-Geräteprobe entschieden: ein Debug-Prompt
+Cache-Modus), wird aber als Geräteprobe des Folgeplans `qwen3-fim-infill.md` entschieden: ein
+Debug-Prompt
 (`<|fim_prefix|>…<|fim_suffix|>…<|fim_middle|>`) gegen das geladene Modell — brauchbare
 Einfügungen → V2-Plan-Addendum; Unsinn → V2 ad acta mit dokumentiertem Befund. Kosten der Probe:
 ein Log-Ausdruck, null Produktionscode.
@@ -171,17 +194,43 @@ ein Log-Ausdruck, null Produktionscode.
 
 `n_threads=4`, keine Wake-Locks, Worker-Threads parken zwischen Anfragen; mmap statt Voll-Lesen.
 Die bestehenden Gates bleiben: Batteriesparmodus-Pause, Passwortfeld-D-650, C-06, Crash-Guard
-(`Tier3RuntimeState` — bewusst zu erhalten, §5.6). Netto-Bilanz vs. heute: der persistente Cache
+(`Tier3RuntimeState` — bewusst zu erhalten, M5). Netto-Bilanz vs. heute: der persistente Cache
 ENTFÄLLT die Per-Anfrage-Voll-Prefills — trotz größeren Modells weniger Rechenarbeit je Anfrage.
 
-### 3.8 Neu gegenüber dem Konzept: Wortfamilien unter einem BASE-Modell
+### 3.8 Wortfamilien unter einem BASE-Modell — die Cloze-Idee des Nutzers (geprüft: realistisch, mit Randbedingungen)
 
 `predictFamily` sitzt heute auf dem Instruktions-Prompt-Muster (`Tier3FamilyPrompt`). Befund 10
 bewies am 360M-INSTRUCT, dass Listenanweisungen ignoriert und der Kontext ECHOt wird — ein
-BASE-Modell wird dort nicht besser. Empfehlung: LLM-Familien-Generierung zurückstellen; der
-Familien-Store, das Bigramm-Lernen aus angenommenen Chips (M1/M3 von `llm-casus-next-word.md`) und
-`LearnedLemmaLinking` bleiben, nur die LLM-Quelle verschwindet. Alternative (Roh-Fortsetzungs-
-Historie) liest §6, Frage 5.
+BASE-Modell folgt ihnen schon gar nicht. Der Nutzer (2026-12-12) brachte den richtigen
+Alternativansatz ein: keine Anweisung („Gib mir die Wortfamilie zu foo"), sondern PRO
+Familienmitglied ein Satzgerüst zum Vervollständigen, das das Wort im entsprechenden Casus
+unmissverständlich erzeugt — klassische Cloze-Elicitation mit einem Roh-Fortsetzer, exakt die
+Aufgabe, die ein BASE-Modell nativ kann (Befund 10s „Tors." war kasus-perfekt).
+
+**Prüfung: realistisch, mit drei Randbedingungen.**
+
+1. **POS-spezifische Gerüste.** Adjektive sind der stärkste Fall: die Endung ist reine
+   Next-Token-Grammatik über die Determiner-Maschine („ein __ Hund" → großer, „der __ Hund" →
+   große, „einen __ Hund" → großen, „mit einem __ Hund" → großen, „die __ Hunde" → großen).
+   Nomen brauchen Gerüste nur für die tatsächlich DISTINKTEN Formen (Genitiv -s/-es über das
+   Besitz-Gerüst nach „des"; Dativ-Plural -n nach „den/die … ___"; Nominativ/Akkusativ Singular
+   sind formgleich mit dem Stem — dort ist das Gerüst der Stem selbst, kein Decode nötig).
+   Verben sind der schwächste Fall (der Stamm muss in den Kontext: „Ich laufe. Wir ___" →
+   Verbformen); Verb-Paradigmen bewusst klein halten oder zunächst auslassen.
+2. **Stem-Validierung mit Verwerfen.** Jede Antwort muss mit dem erwarteten Stamm beginnen
+   (fuzzy, case-aware), sonst wird die Form verworfen — sparse Familien sind akzeptabel, falsche
+   nicht. Seltenen Wörtern/Pluralformen kann das Modell einfach keine plausible Form entlocken:
+   dann bleibt die Familie eben klein.
+3. **Kosten.** N Mini-Decodes je 1–3 Tokens, je Form ein kurzer Prefill (~10–20 Tokens) mit
+   eigenem Kontext — warm im zweistelligen ms-Bereich je Form; der LCP-Cache hilft hier kaum
+   (verschiedene Gerüste), muss aber auch nicht.
+
+**V1-Entscheid (Calls 5+6):** die Cloze-Umsetzung läuft als eigene Runde NACH dem F-Droid-Release
+(sie braucht die V1-Infrastruktur, vergrößert V1 aber nicht). Bis dahin gilt in V1:
+`predictFamily` → EMPTY (der Family-Reprocess-Kanal verläuft inert), während das Familien-LERNEN
+aus angenommenen Chips und echten Fortsetzungen — Ernten statt Anweisen, kein Instruktions-Pfad —
+und `LearnedLemmaLinking` unverändert weiterarbeiten. Frame-Templates je POS/Genus, Validierung
+und Caching sind Inhalte der eigenen Nachfolge-Runde.
 
 ## 4. Runtime-Wechsel — warum er sich lohnt (und kostet)
 
@@ -191,7 +240,7 @@ Historie) liest §6, Frage 5.
   Befund 10); Q4_K_M bei 378 MB ist handhabbar; Kaltstart (Modell-Load) ~1–3 s, danach dauerhaft
   warm im Prozess.
 - **Kostet:** neuer Native-Build (CMake/NDK) in Gradle — kein `externalNativeBuild` existiert heute;
-  llama.cpp-Stand muss gepinnt und vom F-Droid-Rezept reproduzierbar gebaut werden (§5.7); die
+  llama.cpp-Stand muss gepinnt und vom F-Droid-Rezept reproduzierbar gebaut werden (M6); die
   GGUF-Konversion ist Drittleistung (mradermacher) mit eigener Risikobetrachtung (Repo-Verschieben/
   Löschen → URL-Wechsel wie heute bei SmolLM2 auch); plus/minus 16-KB-Page-Alignment für
   Android-15+-Geräte (Linker-Flag, Standard ab NDK r27).
@@ -239,9 +288,11 @@ Historie) liest §6, Frage 5.
 
 ### M4 — Modell-Screen, Download, Migration
 
-- `MODEL_URL`/`MODEL_URL_LARGE` (`settings/Tier3ModelActivity.kt:184-194`) → mradermacher-Q4_K_M-
-  URLs (0.6B 378 MB; 1.7B ~1,1 GB, Dateiliste+sha256 davor verifiziert und hier gepinnt);
-  Browser-Download + SAF-Import bleiben (kein INTERNET-Permission-Touch).
+- `MODEL_URL` (`settings/Tier3ModelActivity.kt:184-185`) → die mradermacher-Q4_K_M-URL des 0.6B
+  (378 MB, sha256 gepinnt); **nur EIN Download-Button** (Call 1: die 1.7B-Stufe wird erst nach dem
+  F-Droid-Release evaluiert — der zweite Button aus der Befund-11-Runde entfällt wieder, und
+  `MODEL_URL_LARGE` :193-194 stirbt spätestens in M5); Browser-Download + SAF-Import bleiben
+  (kein INTERNET-Permission-Touch).
 - `prediction/Tier3ModelFiles.kt`: `MODEL_FILE = "model.gguf"`, Import-Prüfung auf GGUF-Magic
   (statt ONNX-Kennung), Größen-Sanity gegen die gepinnte Erwartung; RAM-Hinweis (0.6B ~0,5 GB,
   1.7B ~1,2 GB resident) auf dem Modell-Screen.
@@ -257,14 +308,17 @@ Historie) liest §6, Frage 5.
   existiert).
 - `CREDITS.md` + AdaptKey-Progress.md > Release Channels: Qwen3/llama.cpp-Lizenznotizen.
 
-### M5 — FIM-Geräteprobe (V2-Gate, nicht V2-Bau)
+Die FIM-Geräteprobe ist mit den Calls (Nr. 6) aus dieser V1-Runde ausgegliedert — sie lebt als
+Eröffnungs-Gate des Folgeplans `qwen3-fim-infill.md` und wird erst nach dem ersten Qwen3-F-Droid-
+Release angefasst. V1 endet hier bewusst ohne FIM.
 
-- Debug-only Probe: FIM-Prompt je §3.6 gegen das geladene Modell, Ausgabe in die Diagnose-Log-Zeile;
-  Ergebnis dokumentiert (Plan-Addendum) → entweder V2-Addendum als eigener Design-Nachtrag oder
-  V2 ad acta.
+### M5 — SmolLM2/ONNX-Entfernung (gnadenlos, sobald Qwen3 am Gerät abgenommen ist)
 
-### M6 — SmolLM2/ONNX-Entfernung (ERST nach Geräte-Abnahme von Qwen3)
-
+- **Warum gnadenlos möglich ist (Nutzer-Fakt, 2026-12-12):** das LLM hat in KEINEM releasten Stand
+  je funktioniert — die Befund-Kette 1–8 der D-641-Runde lebte ausschließlich auf unveröffent-
+  lichen Geräteste-Ständen, und die ganze Runde (1.5.5–1.5.17) ist unveröffentlicht. Es gibt also
+  kein Brücken-Verhalten zu wahren: keine Parallel-Lauf-Phase, keine Deprecation, keine Fallbacks —
+  ALT fliegt komplett, sobald NEU am Gerät läuft. Die Befund-2-Keep-Regel stirbt mit der Pipeline.
 - Löschen: `prediction/onnx/OnnxCausalLmSession.kt`, `OnnxTier3Provider.kt`, `BpeTokenizer.kt`,
   `Tier3TokenizerLoader.kt`, `Tier3TokenizerParser.kt`, `VocabJson.kt`, `ByteLevel.kt`,
   `Fp16.kt` + deren Tests (`OnnxCausalLmSessionTest`, `BpeTokenizerTest`, `BpeTokenizerParityTest`,
@@ -285,7 +339,7 @@ Historie) liest §6, Frage 5.
 - Effekt: APK schlanker (ORT-~20 MB-Klasse), ein Manifest less risk (Befund-2-Keep-Regel-Klasse
   entfällt mit der Pipeline).
 
-### M7 — F-Droid-Rezept-Anpassung (Begleiter von M1/M6)
+### M6 — F-Droid-Rezept-Anpassung (Begleiter von M1/M5)
 
 - fdroiddata-Metadaten: NDK-Vermerk (der Bot-Build zieht den Native-Build automatisch mit dem
   Gradle-Build); RECIPE-Ablauf (`doc/recipes/fdroid-release.md`) bleibt unverändert (frischer Clone,
@@ -293,34 +347,51 @@ Historie) liest §6, Frage 5.
 - Kontroll-Verifikation je Release: Zip-Einträge ohne vcs-/dependency-Blöcke (D-481) — gilt für die
   native .so genauso.
 
-## 6. Diskussionsfragen an den Nutzer (vor M1)
+### Bewusst NACH dem ersten Qwen3-F-Droid-Release zurückgestellt (keine Meilensteine hier)
 
-1. **Modellstufen:** zwei Buttons wie heute (0.6B-Base Q4_K_M 378 MB + 1.7B-Base Q4_K_M ~1,1 GB,
-   Empfehlung) oder nur eine?
-2. **Quantisierung:** Q4_K_M (378 MB, Empfehlung) vs. Q4_K_S (365 MB) vs. IQ4_XS (352 MB, imatrix)?
-   (Q4_0 existiert im gewählten Repo nicht.)
-3. **llama.cpp-Anbindung:** eigene dünne JNI-Schicht über gepinntem Quellenstand (Empfehlung —
-   F-Droid-reproduzierbar, Wartung = Pin-Bump) vs. bestehende Wrapper-Library (Abhängigkeit +
-   Reproduzierbarkeits-Risiko)?
-4. **Refine-Form:** Roh-Fortsetzung wie heute (Empfehlung, Parser bleibt) oder die Konzept-Logit-
-   Maske (echte Präfix-Vervollständigung inkl. Endung, größere Native-Mechanik) — letztere erst
-   später?
-5. **Wortfamilien unter Base:** Generierung zurückstellen (Empfehlung, §3.8) oder
-   Roh-Fortsetzungs-Historie als Familienquelle versuchen?
-6. **FIM:** M5-Geräteprobe (Empfehlung) oder V2 sofort streichen?
-7. **Download-Akzeptanz:** ~378 MB (0.6B) ok? Die Konzept-Schätzung (430–470 MB) war zu hoch — die
-   Real-Größe ist kleiner.
-8. **Migrationstext:** Bestands-360M/1.7B-Nutzer laden das GGUF neu — das Aufräumen selbst ist
-   beschlossen (Alt-ONNX wird beim Import und spätestens beim ersten Start nach der Umschaltung
-   automatisch entfernt, §5.4/§5.6); zu formulieren bleibt nur der Hinweistext auf dem Modell-Screen
-   (32 Locales).
+- **1.7B-Qualitätsstufe** (Call 1): zweite Download-Stufe evaluieren, dann entscheiden.
+- **Quantisierungs-Evaluation** (Call 2): Q4_K_M vs. Q4_K_S/IQ4_XS am Gerät vergleichen.
+- **Logit-Masken-Refine** (Call 4): die Konzept-Mechanik für echte Präfix-Vervollständigung
+  (Vokabular-Trie JNI-seitig beim Modell-Load) — nur wenn die Roh-Fortsetzung sichtbar Lücken
+  lässt.
+- **Wortfamilien-Cloze-Runde** (Call 5 + §3.8): POS-Gerüste, Stem-Validierung, Caching als eigene
+  Runde.
+- **FIM**: eigener Plan `qwen3-fim-infill.md` (Eröffnungs-Gate: die Geräteprobe).
+
+## 6. Entschiedene Calls (Nutzer, 2026-12-12)
+
+1. **Modellstufen: nur der 0.6B** — ein Download-Button; die 1.7B-Qualitätsstufe wird nach dem
+   F-Droid-Release evaluiert.
+2. **Quantisierung: Q4_K_M** (Empfehlung übernommen); die Evaluation anderer Quants ebenfalls nach
+   dem Release.
+3. **JNI-Anbindung: in meiner Hand** („das, was für dich einfacher ist, es sei denn, das hat harte
+   Nachteile") — Entscheidung: die EIGENE dünne JNI-Schicht über dem gepinnten Quellenstand (M1).
+   Eine Wrapper-Library brächte Abhängigkeits- und F-Droid-Reproduzierbarkeits-Risiken ohne echte
+   Erleichterung — keine harten Nachteile auf der eigenen-Schicht-Seite, also ist das hiermit
+   entschieden.
+4. **Refine-Form: Roh-Fortsetzung für V1**; die Konzept-Logit-Maske (echte Präfix-Vervoll-
+   ständigung inkl. Endung) nach dem F-Droid-Release — keine Doppelarbeit.
+5. **Wortfamilien: die Cloze-Idee geprüft, für realistisch befunden** (§3.8, mit den drei
+   Randbedingungen); die eigene Umsetzungs-Runde läuft nach dem F-Droid-Release; V1 fährt mit
+   `predictFamily` = EMPTY und weiterlernenden Familien aus echten Chips.
+6. **Zwei Pläne (Nutzer-Entscheid):** dieser Plan = V1 sauber zu Ende, dann das F-Droid-Release
+   (bewusst ohne FIM); danach „entspannt" FIM im Folgeplan `qwen3-fim-infill.md`.
+7. **Modellgröße: ok** („Das Modell ist so groß wie es eben ist").
+8. **Migrationstext: ok.**
+
+Dazu zwei Nutzer-Fakten, die den Plan schärfen: das LLM hat in KEINEM releasten Stand je
+funktioniert (Compile-Error-Kette der Befunde 1–8; die ganze D-641-Runde ist unveröffentlicht) —
+folglich gnadenloses Aufräumen ohne Brücken-Bedarf (M5), und das erste Release nach V1 ist das
+erste mit funktionierendem Mini-LLM. Und das F-Droid-Release selbst soll „bald" nach V1 kommen.
 
 ## 7. Docs, Nummern, Commits, Version
 
-- **D-652** (Topics-Zeile gebucht in diesem Docs-Commit); History §659 dokumentiert diese Runde
-  (Lizenz-Verifikation, FIM-Korrektur, Konzept-Adjustierung, Plan vorgelegt).
+- **D-652** (Topics-Zeile gebucht) + **D-653** (der ausgegliederte FIM-Folgeplan) — History §659
+  (Verifikations-/Diskussionsrunde) und §660 (Calls-/Umstellungsround) dokumentieren die Runde.
 - Je Meilenstein: eigener Abschluss-Bump (nächste Zahl nach 1.5.17/701) als eigener Commit nach
   grünem Build (rules/version-bump.md), History § + Progress-Addendum.
+- Nach V1-Abschluss fährt der Nutzer das F-Droid-Release (Rezept `doc/recipes/fdroid-release.md`,
+  Pushen/Taggen dort ausdrücklich Teil des Prozesses).
 - Der Plan wandert per `git mv` nach done/, sobald die Runde abgenommen ist (README-Lifecycle,
   Status-Header anpasst).
 - Push fährt immer der Nutzer selbst.

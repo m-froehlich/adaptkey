@@ -31168,3 +31168,59 @@ untouched.
 
 D-652 booked in the Topics book (next free D-653). Docs-only - no code, no bump (rules/
 version-bump.md); push rides the user's explicit instruction.
+
+---
+
+## §660 - the model-transfer calls: V1-only scope, the two-plan split, the families cloze idea assessed, and the licence to clean up mercilessly (design-calls round, no code)
+
+The user answered the eight discussion questions of `qwen3-model-transfer.md` (D-652), sharpened it
+with two facts, and asked one question back; the plan was restructured accordingly and now waits
+for the user's Go (no code, no bump).
+
+The calls (2026-12-12): (1) ONE model tier for now - only the 0.6B Q4_K_M gets a download button;
+the 1.7B quality tier is evaluated after the first Qwen3 F-Droid release (the finding-11 second
+button recedes, MODEL_URL_LARGE dies no later than the removal round). (2) The recommended Q4_K_M
+quantization is taken as-is; evaluating other quants is likewise post-release. (3) The JNI
+decision was delegated to the assistant (nothing easier unless it has hard disadvantages) -
+decided: the OWN thin JNI layer over the pinned vendored llama.cpp source; a wrapper library would
+add dependency and F-Droid reproducibility risks without real relief. (4) Refine stays raw
+continuation for V1; the concept's logit-mask prefix completion moves post-release (no double
+work). (5) The user pushed back on parking the word families and supplied the right alternative
+mechanism: not an instruction ("give me the family of foo") but PER family member a sentence frame
+to complete that unambiguously forces the word in the matching casus - cloze elicitation, exactly
+what a BASE model does natively. The round's assessment: realistic WITH three conditions -
+POS-specific frames (adjectives are the strongest case, pure next-token grammar via the
+determiner paradigm machine; nouns need frames only for the actually DISTINCT forms: genitive
+-s/-es, dative plural -n - nominative/accusative singular equal the stem and need no decode;
+verbs are the weakest, stem-in-context, keep paradigms small), stem validation with discard
+(fuzzy, case-aware - sparse families are acceptable, wrong ones are not), and cost (N mini-decodes
+of 1-3 tokens, a short prefill per form, warm in the two-digit milliseconds; the LCP cache barely
+helps here but is not needed). Implementation runs as its own post-release round; until then V1
+keeps predictFamily EMPTY (the family-reprocess channel runs inert) while family LEARNING from
+real accepted chips and continuations - harvesting instead of instructing - keeps working
+untouched, as does LearnedLemmaLinking. (6) TWO PLANS: this plan is V1-only to a clean finish,
+then the F-Droid release (deliberately without FIM), then FIM relaxed - the follow-up plan
+`qwen3-fim-infill.md` (D-653) was created with the FIM device-evidence gate as its opener (the
+tokens exist in the vocab; the base checkpoint's FIM training is the undocumented part). (7)
+Model size accepted ("Das Modell ist so groß wie es eben ist"). (8) Migration text ok (the
+cleanup itself is decided; only the 32-locale wording remains).
+
+The two sharpening facts: the mini-LLM NEVER worked in any released build (the user's own
+account - the finding 1-8 compile-error chain lived entirely on unreleased device-glance builds;
+the whole 1.5.5-1.5.17 line is unpublished), so the ONNX removal needs NO bridging behaviour, no
+parallel-run phase, no deprecation - the cleanup is merciless once Qwen3 runs on the device, and
+the first F-Droid release after V1 will be the FIRST ever with a working mini-LLM. And the user
+asked "Was ist GGUF?" - answered in the plan's facts section for the books: llama.cpp's single-
+file model format, one binary carrying quantized weights (4-bit, hence 378 MB vs ~1.2 GB), the
+tokenizer (vocab + merges) and the metadata (architecture, context length) - which is why the
+separate tokenizer assets die with the ONNX stack.
+
+Plan restructuring: M5 (FIM probe) left this plan for the follow-up plan's opener; the removal
+became M5 (merciless, after device acceptance, with the import-time delete plus the magic-checked
+startup reconcile so the ~280 MiB / ~1.1 GiB legacy files never linger), the F-Droid recipe note
+became M6, a dedicated "deliberately postponed until after the first Qwen3 F-Droid release"
+section lists the 1.7B tier, the quantization evaluation, the logit-mask refine and the families
+cloze round, and the former discussion-question section became the resolved-calls section.
+Topics row D-652 updated for the V1-only scope, D-653 booked for the follow-up plan (next free
+D-654). Waiting on the user's Go before any implementation. Docs-only - no code, no bump
+(rules/version-bump.md); push rides the user's explicit instruction.
