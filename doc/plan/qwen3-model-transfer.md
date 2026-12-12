@@ -1,16 +1,19 @@
 # AdaptKey — Plan: Modell übertragen — Qwen3-0.6B-Base (GGUF/llama.cpp) ersetzt SmolLM2 (ONNX/ORT)
 
-**Status: V1-CODE KOMPLETT (M1–M6) + Gerätebefund 1 (Hotfix) — wartet auf den F-Droid-Release des
-Nutzers (Rezept `doc/recipes/fdroid-release.md`; dort ist Pushen/Taggen Teil des Prozesses). M1–M6
-wie unten; der erste Gerätelauf von 706 bewies: die Runtime arbeitet (Antwort-Zeilen im Log, kein
-Crash), aber die Antworten landeten 7–19 s nach dem Wortende — nie sichtbar. Gerätebefund 1
-(History §668) fixt drei Ursachen: das JNI-Rollout-Budget zurück auf die D-641-Befund-9-Zahl 12,
-der Prime synct nur noch die Wortende-Form (die Composing-Form wurde vom Wortende-Request
-verworfen und zwang ein Voll-Preüll), flash_attn AUTO statt gepinnt ENABLED (die CPU-Entscheidung).
-Qualität ist eine eigene Frage nach der Latenz. Build + Suite grün, 2026-12-12. Nach dem Release:
-die bewusst zurückgestellten Evaluierungen (1.7B, Quants, Logit-Maske, Familien-Cloze-Runde) und
-der Folgeplan `qwen3-fim-infill.md`. §6-Calls mit dem Nutzer geklärt (2026-12-12); Plan auf
-V1-only umgestellt (Nutzer-Entscheid: zwei Pläne). Lizenz-Verifikation abgeschlossen (§2, grün).**
+**Status: V1-CODE KOMPLETT (M1–M6) + Gerätebefunde 1–2 (Hotfixes) — wartet auf den F-Droid-Release
+des Nutzers (Rezept `doc/recipes/fdroid-release.md`; dort ist Pushen/Taggen Teil des Prozesses).
+M1–M6 wie unten; Gerätebefund 1 (History §668): die Latenz — Rollout-Budget 12, Prime nur die
+Wortende-Form, FA AUTO. Gerätebefund 2 (History §669): die QUALITÄT — der Nutzer trug Gemini's
+Hinweis zu, desktop-verifiziert und universal bestätigt: die Ġ-Wortgrenzen-Dynamik der GPT-2-BPE-
+Tokenizer (der Kontext darf NICHT mit dem abschließenden Leerzeichen gefüttert werden — mit dem
+Space kollabiert die Fortsetzung in Web-Text, ohne sie kasus-perfektes Genitiv-Deutsch
+(„eines grünen“ → „ Reißverschlusses…“)); der Provider trimmt die aligned window vor dem Sync,
+der Prime dieselbe Form, kein JNI-Eingriff. Modell-Evaluation daneben dokumentiert (Gemma
+licence:gemma + gated → Plan-Regel-FAIL; EuroLLM-1.7B Apache-2.0 mit dem besten faktischen Deutsch;
+Salamandra Apache-2.0 nur 2B/7B; die Flach-Kontext-Grenze gilt für alle kleinen Modelle).
+Build + Suite grün, 2026-12-12. Nach dem Release: die zurückgestellten Evaluierungen und der
+Folgeplan `qwen3-fim-infill.md`. §6-Calls geklärt (2026-12-12); V1-only (Nutzer-Entscheid: zwei
+Pläne). Lizenz-Verifikation abgeschlossen (§2, grün).**
 
 Origin: Nutzer-Auftrag (2026-12-12, übergeben per `scratchpad/modell-uebertragen-handoff.md` aus dem
 Vorgänger-Chat der D-641-Geräterunde): „Man braucht nicht unbedingt ein stärkeres Modell. Man braucht
