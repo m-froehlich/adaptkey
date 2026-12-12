@@ -31224,3 +31224,32 @@ cloze round, and the former discussion-question section became the resolved-call
 Topics row D-652 updated for the V1-only scope, D-653 booked for the follow-up plan (next free
 D-654). Waiting on the user's Go before any implementation. Docs-only - no code, no bump
 (rules/version-bump.md); push rides the user's explicit instruction.
+
+---
+
+## §661 - the families placement closes with the recognisability criterion: V2 phase confirmed, two text-honesty duties added to V1 (design closure, no code)
+
+The user's final placement rule for the word-family cloze round: it only belongs in V1 if its
+absence would NOT be cleanly recognisable as missing after a release; otherwise the post-release
+(V2-phase) round is fine, since the word families are not productively used yet anyway.
+
+The round's verification against the user-facing surfaces: the FeatureCatalog (d89_fXX entries)
+promises nothing about LLM families or the mini-LLM at all (no d89 title/description matches
+LLM/KI/model/family) - so the only textual claim is the c06_model_details settings text ("Mini-LLM
+in detail"), which today credits the mini-LLM with deriving a learned word's base form, part of
+speech and its most important inflected forms. With V1's predictFamily = EMPTY that sentence would
+become false (only the list-based heuristic would do it) - the text must be honestly reworded in
+V1 (32 locales). With that adjustment, the cloze round's absence is cleanly missing (invisible
+background learning, no UI promise anywhere), the criterion is met, and the round is confirmed for
+the post-release phase.
+
+Two text-honesty duties were consequently added to the V1 plan's M4 strings round: the
+c06_model_details family sentence rewording (the condition above), and the model-size hints -
+c06_model_intro and onboarding_model_body still say "~273 MB" while the Qwen3 Q4_K_M GGUF is ~378
+MB (both 32 locales). The plan (qwen3-model-transfer.md, D-652) carries the placement decision in
+§3.8, §6 call 5 and the post-release list.
+
+The user announced the implementation GO for a fresh chat (clean context); the books and the plan
+are the anchor: doc/plan/qwen3-model-transfer.md (Status OFFEN, calls resolved) starts at M1
+(llama.cpp vendored + own thin JNI). Docs-only - no code, no bump (rules/version-bump.md); push
+rides the user's explicit instruction.

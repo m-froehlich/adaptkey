@@ -225,12 +225,21 @@ Aufgabe, die ein BASE-Modell nativ kann (Befund 10s „Tors." war kasus-perfekt)
    eigenem Kontext — warm im zweistelligen ms-Bereich je Form; der LCP-Cache hilft hier kaum
    (verschiedene Gerüste), muss aber auch nicht.
 
-**V1-Entscheid (Calls 5+6):** die Cloze-Umsetzung läuft als eigene Runde NACH dem F-Droid-Release
-(sie braucht die V1-Infrastruktur, vergrößert V1 aber nicht). Bis dahin gilt in V1:
-`predictFamily` → EMPTY (der Family-Reprocess-Kanal verläuft inert), während das Familien-LERNEN
-aus angenommenen Chips und echten Fortsetzungen — Ernten statt Anweisen, kein Instruktions-Pfad —
-und `LearnedLemmaLinking` unverändert weiterarbeiten. Frame-Templates je POS/Genus, Validierung
-und Caching sind Inhalte der eigenen Nachfolge-Runde.
+**V1-Entscheid (Calls 5+6, finalisiert 2026-12-12):** die Cloze-Umsetzung läuft als eigene Runde
+nach dem F-Droid-Release. Der Nutzer hat die Platzierung an ein Kriterium gebunden: sie gehört
+nur dann in V1, wenn ihr Fehlen nach einem Release nicht mehr sauber als fehlend erkennbar wäre.
+Prüfung: sauber fehlend, denn die Familien-Generierung ist reines Hintergrund-Lernen ohne eigene
+sichtbare Oberfläche — das Feature-Katalog-Einträge keine LLM-Familien versprechen (geprüft: kein
+d89-Eintrag zu LLM/KI/Familien) — und der einzige textliche Verweis (`c06_model_details`,
+„Mini-LLM im Detail") in V1 angepasst wird: er schreibt heute dem LLM die Stammform-/POS-/-
+Beugungs-Ableitung zu; mit `predictFamily` = EMPTY tut das nur noch die Listen-Heuristik, und der
+Satz muss das in V1 ehrlich sagen (32 Locales, M4). Damit ist das Fehlen unsichtbar-sauber, und
+die Nutzer-Einschätzung trägt („die Wortfamilien werden derzeit ohnehin noch gar nicht produktiv
+genutzt"). Bis dahin gilt in V1: `predictFamily` → EMPTY (der Family-Reprocess-Kanal verläuft
+inert), während das Familien-LERNEN aus angenommenen Chips und echten Fortsetzungen — Ernten
+statt Anweisen, kein Instruktions-Pfad — und `LearnedLemmaLinking` unverändert weiterarbeiten
+(inkl. Backup-Export der gelernten Lemma-Links). Frame-Templates je POS/Genus, Validierung und
+Caching sind Inhalte der eigenen Nachfolge-Runde.
 
 ## 4. Runtime-Wechsel — warum er sich lohnt (und kostet)
 
@@ -306,6 +315,13 @@ und Caching sind Inhalte der eigenen Nachfolge-Runde.
   Modell wird beim Import automatisch entfernt und der Speicher freigegeben“; der Import ersetzt
   weiterhin im Single-Slot, Re-Import cleart die Generierungs-Historie (Crash-Guard-Recycle-Pfad,
   existiert).
+- **Text-Ehrlichkeit (32 Locales, in derselben Strings-Runde):** (a) die Größen-Hinweise
+  `c06_model_intro` und `onboarding_model_body` sagen heute „~273 MB“ — V1 lädt das Q4_K_M-GGUF
+  mit ~378 MB, die Zahl muss nachziehen; (b) `c06_model_details` schreibt dem Mini-LLM die
+  Stammform-/POS-/Beugungs-Ableitung gelernter Wörter zu — mit `predictFamily` = EMPTY (§3.8)
+  leistet das in V1 nur die Listen-Heuristik, der Satz wird entsprechend ehrlich formuliert (das
+  ist die Bedingung dafür, dass das Fehlen der Familien-Cloze-Runde nach dem Release sauber
+  fehlend bleibt).
 - `CREDITS.md` + AdaptKey-Progress.md > Release Channels: Qwen3/llama.cpp-Lizenznotizen.
 
 Die FIM-Geräteprobe ist mit den Calls (Nr. 6) aus dieser V1-Runde ausgegliedert — sie lebt als
@@ -355,7 +371,9 @@ Release angefasst. V1 endet hier bewusst ohne FIM.
   (Vokabular-Trie JNI-seitig beim Modell-Load) — nur wenn die Roh-Fortsetzung sichtbar Lücken
   lässt.
 - **Wortfamilien-Cloze-Runde** (Call 5 + §3.8): POS-Gerüste, Stem-Validierung, Caching als eigene
-  Runde.
+  Runde — vom Nutzer bestätigt (2026-12-12): sauber fehlend/unsichtbar nach dem Release (nur der
+  `c06_model_details`-Text wird in V1 M4 ehrlich umformuliert), die Familien sind derzeit nicht
+  produktiv im Nutzungsfeld.
 - **FIM**: eigener Plan `qwen3-fim-infill.md` (Eröffnungs-Gate: die Geräteprobe).
 
 ## 6. Entschiedene Calls (Nutzer, 2026-12-12)
@@ -373,7 +391,12 @@ Release angefasst. V1 endet hier bewusst ohne FIM.
    ständigung inkl. Endung) nach dem F-Droid-Release — keine Doppelarbeit.
 5. **Wortfamilien: die Cloze-Idee geprüft, für realistisch befunden** (§3.8, mit den drei
    Randbedingungen); die eigene Umsetzungs-Runde läuft nach dem F-Droid-Release; V1 fährt mit
-   `predictFamily` = EMPTY und weiterlernenden Familien aus echten Chips.
+   `predictFamily` = EMPTY und weiterlernenden Familien aus echten Chips. Finalisierung (2026-12-12,
+   zweite Nutzer-Rückmeldung): die Platzierung nach dem Release ist mit dem Nutzer-Kriterium
+   abgeglichen — das Fehlen ist sauber fehlend (reines Hintergrund-Lernen, kein UI-Versprechen;
+   die eine textliche Ausnahme `c06_model_details` wird in V1 M4 ehrlich umformuliert), die
+   Wortfamilien sind derzeit ohnehin nicht produktiv im Nutzungsfeld, also V2-Phase ohne
+   V1-Pflicht.
 6. **Zwei Pläne (Nutzer-Entscheid):** dieser Plan = V1 sauber zu Ende, dann das F-Droid-Release
    (bewusst ohne FIM); danach „entspannt" FIM im Folgeplan `qwen3-fim-infill.md`.
 7. **Modellgröße: ok** („Das Modell ist so groß wie es eben ist").
