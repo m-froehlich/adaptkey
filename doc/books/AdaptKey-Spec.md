@@ -1,4 +1,4 @@
-# AdaptKey - Requirements Specification
+﻿# AdaptKey - Requirements Specification
 
 **Platform:** Android (Kotlin, InputMethodService)
 **Base:** AOSP LatinIME (conceptual)
@@ -2568,7 +2568,7 @@ segment-by-segment treatment, and closer in spirit to how an email/URL/login fra
 |---|---|---|---|
 | 1 - N-gram | Personal dictionary (SQLite) | <5 ms | Always active |
 | 2 - Language detection | Character-trigram classifier (on-device) | <10 ms | After punctuation, on suspected language switch |
-| 3 - Mini-LLM | ONNX Runtime | variable | When N-gram confidence falls below threshold, and only if enabled and installed |
+| 3 - Mini-LLM | llama.cpp (GGUF; the vendored native runtime, the qwen3-model-transfer round) | variable | When N-gram confidence falls below threshold, and only if enabled and installed |
 
 The tier-3 model is not bundled with the app: it is installed by the user via a browser download plus a
 system file picker (no `INTERNET` permission is used by the app itself), and can be independently enabled

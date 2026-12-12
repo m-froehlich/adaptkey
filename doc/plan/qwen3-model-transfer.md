@@ -1,19 +1,21 @@
 # AdaptKey — Plan: Modell übertragen — Qwen3-0.6B-Base (GGUF/llama.cpp) ersetzt SmolLM2 (ONNX/ORT)
 
-**Status: IN ARBEIT — M1–M4 + M6 abgeschlossen (M1: llama.cpp v1.1.1 vendored + eigene dünne JNI-Schicht +
-LlamaNwpEngine-Wrapper; M2: LlamaTier3Provider an der bestehenden Naht, Next-Word/Refine als Roh-
-Fortsetzung über den persistenten KV-Cache, Merge/Amber/Gates unberührt, predictFamily = EMPTY;
-M3: der debounced Caret-Prime hält den Cache am echten Editor-Text, 180 ms am gemeinsamen Caret-
-Sammelpunkt, mit den Request-Gates; M4: Modell-Screen auf die gepinnte Qwen3-Q4_K_M-GGUF-URL mit
-EINEM Download-Button umgestellt, GGUF-Magic-Import-Prüfung + Größen-Sanity, automatisches
-Alt-ONNX-Aufräumen beim Import mit Freigabe-Meldung, Migrations-Hinweis, Text-Ehrlichkeit ×32
-(~378 MB, Familien-Absatz ehrlich, RAM-Satz), CREDITS.md + Release-Channels-Lizenznotizen;
-M6: F-Droid-Rezept-Vermerk zum Native-Build, docs-only). Build + Suite grün, 2026-12-12.
-VERBLEIBEND: M5 (SmolLM2/ONNX-Entfernung) — bewusst GATED auf die Geräte-Abnahme des Qwen3-
-Laufens (der Nutzer installiert 705, importiert das GGUF, stellt Qualität/Latenz an den
-ms=/raw=-Zeilen fest); M5 fliegt erst danach, gnadenlos. §6-Calls mit dem Nutzer geklärt
-(2026-12-12); Plan auf V1-only umgestellt, FIM in `qwen3-fim-infill.md` ausgegliedert
-(Nutzer-Entscheid: zwei Pläne). Lizenz-Verifikation abgeschlossen (§2, grün).**
+**Status: V1-CODE KOMPLETT (M1–M6) — wartet auf den F-Droid-Release des Nutzers (Rezept
+`doc/recipes/fdroid-release.md`; dort ist Pushen/Taggen Teil des Prozesses). M1: llama.cpp v1.1.1
+vendored + eigene dünne JNI-Schicht + LlamaNwpEngine-Wrapper; M2: LlamaTier3Provider an der
+bestehenden Naht, Next-Word/Refine als Roh-Fortsetzung über den persistenten KV-Cache,
+Merge/Amber/Gates unberührt, predictFamily = EMPTY; M3: der debounced Caret-Prime hält den Cache
+am echten Editor-Text, 180 ms am gemeinsamen Caret-Sammelpunkt, mit den Request-Gates; M4:
+Modell-Screen auf die gepinnte Qwen3-Q4_K_M-GGUF-URL mit EINEM Download-Button, GGUF-Magic-
+Import-Prüfung + Größen-Sanity, automatisches Alt-ONNX-Aufräumen beim Import, Migrations-Hinweis,
+Text-Ehrlichkeit ×32, CREDITS/Release-Channels; M5: die SmolLM2/ONNX-Entfernung SOFORT auf den
+ausdrücklichen Nutzer-Call („Es funktionierte so schlecht, das ist nicht erhaltenswert") statt
+nach der Geräte-Abnahme — 8 Klassen + Tests + Assets + ORT-Abhängigkeit weg, Startup-Reconcile
+fegt den Alt-Slot per Magic, beide R8-Keep-Regeln tot, die formatagnostische Infrastruktur bleibt;
+M6: F-Droid-Rezept-Vermerk (docs-only). Build + Suite grün, 2026-12-12. Nach dem Release: die
+bewusst zurückgestellten Evaluierungen (1.7B, Quants, Logit-Maske, Familien-Cloze-Runde) und der
+Folgeplan `qwen3-fim-infill.md`. §6-Calls mit dem Nutzer geklärt (2026-12-12); Plan auf V1-only
+umgestellt (Nutzer-Entscheid: zwei Pläne). Lizenz-Verifikation abgeschlossen (§2, grün).**
 
 Origin: Nutzer-Auftrag (2026-12-12, übergeben per `scratchpad/modell-uebertragen-handoff.md` aus dem
 Vorgänger-Chat der D-641-Geräterunde): „Man braucht nicht unbedingt ein stärkeres Modell. Man braucht

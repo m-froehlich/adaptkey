@@ -1077,6 +1077,30 @@ gelöst.** Device-Runde: größtenteils bestätigt (Chips, Kontraktionen, stille
   378-MB-GGUF importieren, Freigabe-Toast sehen, beim nächsten Tastatur-Show den Llama-Provider
   beobachten - die Qwen3-Qualität gegen die ~1 s der ONNX-Ära stellen (die ms=/raw=-Zeilen).
 
+  Umsetzung M5 (2026-12-12, auf den ausdrücklichen Nutzer-Call vorgezogen: „Entferne
+  SmolLM2/ONNX komplett schon jetzt. Es funktionierte so schlecht, das ist nicht erhaltenswert" -
+  die Gnadenlos-Lizenz des Plans wird sofort real): GELÖSCHT nach Import-Grep-Verifikation (ORT
+  war alleiniger Nutzer der Tier-3; der M2-Provider-Tausch hatte jede externe Referenz schon
+  geschnitten): OnnxCausalLmSession, OnnxTier3Provider, BpeTokenizer, Tier3TokenizerLoader,
+  Tier3TokenizerParser, VocabJson, ByteLevel, Fp16 - ihre Tests (inkl. der Byte-Level/Fp16/Vocab-
+  Pins derselben sterbenden Klassen), die Test-Only-Tokenizer-Golden-Ressourcen, die gebündelten
+  Assets tier3/vocab.json + merges.txt (das GGUF trägt den Tokenizer) und die ORT-Abhängigkeit
+  selbst samt Katalogeintrag (~20-MB-Klasse nativer Libs aus dem APK). ERHALTEN bewusst unangetastet
+  (die formatagnostische Infrastruktur): Tier3ModelInstaller, Tier3ModelStorage, Tier3RuntimeState
+  + ihre Tests, weiterhin im prediction/onnx-Paket (die optionale kosmetische Umbenennung bewusst
+  übersprungen). R8: beide Keep-Regeln starben mit ihren Subjekten (ai.onnxruntime.** und die
+  Befund-2-Regel für die shrink-fragile Pipeline - die Zerbrechlichkeit starb mit der Pipeline; die
+  Überlebenden sind normal erreichbar und brauchen keine eigene Regel). Tier3ModelFiles verlor die
+  ONNX-Asset-Konstanten. DER STARTUP-RECONCILE als Abschluss des Aufräumens: der erste Start des
+  Service fegt das Slot-Verzeichnis per MAGIC - model.gguf und jede Datei mit GGUF-Signatur bleiben
+  (nie Gewichte löschen), alles andere (der Alt-ONNX-Graph, ein verbliebenes .part) stirbt mit den
+  freigegebenen Bytes in der Diagnose-Zeile, und ein veralteter Tier3RuntimeState-Eintrag wird
+  geräumt - für die Installation, die NIE neu importiert hat, sterben die ~280 MiB / ~1,1 GiB beim
+  ersten Start dieses Builds, der Provider-Bau findet nichts, und der Modell-Screen liest ehrlich
+  „nicht eingerichtet" - kein halblebiger Alt-Zustand irgendwo. CREDITS.md: die SmolLM2-Tokenizer-
+  Sektion (beschrieb die gelöschten Assets) flog mit derselben Hand. Volle Suite grün
+  (Debug-Variante). Der erste Qwen3-F-Droid-Release fährt ohne jede ONNX-Spur.
+
 - **D-651 [Satzgrenze kappt die n-gram-Kette: ein committed Satz-Endzeichen (`.!?`) oder ein echter Zeilenumbruch
   räumt previousWord/previousPreviousWord, das erste Wort des Folgesatzes lernt kein Bigramm/Trigramm gegen das
   letzte Wort des Vorgängersatzes; die Schnitt-Frage ist wörtlich die der Auto-Caps-Bewaffnung (`sentenceStartBefore`
