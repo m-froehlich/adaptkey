@@ -50,4 +50,46 @@ class OnnxCausalLmSessionTest {
         buffer.flip()
         assertEquals(1, OnnxCausalLmSession.argmax(buffer, seqLen = 1, halfPrecision = true))
     }
+    
+    // D-641 finding 11 pins: the architecture derivation makes the session model-agnostic - the
+    // layer count comes from the past_key_values.N.key input family, the KV-head/head-dim dims from
+    // the declared shape of the first key input (concrete dims; the sequence dim is symbolic).
+    
+    @Test
+    fun `the architecture derives from the 1_7b-style session metadata`() {
+        val names = mutableSetOf("input_ids", "attention_mask", "position_ids")
+        for (layer in 0..23) {
+            names.add("past_key_values.$layer.key")
+            names.add("past_key_values.$layer.value")
+        }
+        val arch = OnnxCausalLmSession.deriveArchitecture(names) { name ->
+            if (name == "past_key_values.0.key") longArrayOf(1, 8, -1, 64) else null
+        }
+        assertEquals(24, arch.layers)
+        assertEquals(8, arch.kvHeads)
+        assertEquals(64, arch.headDim)
+    }
+    
+    @Test
+    fun `the 360m architecture derives from its own metadata`() {
+        val names = mutableSetOf("input_ids", "attention_mask", "position_ids")
+        for (layer in 0..31) {
+            names.add("past_key_values.$layer.key")
+            names.add("past_key_values.$layer.value")
+        }
+        val arch = OnnxCausalLmSession.deriveArchitecture(names) { name ->
+            if (name == "past_key_values.0.key") longArrayOf(1, 5, -1, 64) else null
+        }
+        assertEquals(32, arch.layers)
+        assertEquals(5, arch.kvHeads)
+        assertEquals(64, arch.headDim)
+    }
+    
+    @Test
+    fun `unknown dims fall back to the 360m legacy values`() {
+        val arch = OnnxCausalLmSession.deriveArchitecture(emptySet()) { null }
+        assertEquals(32, arch.layers)
+        assertEquals(5, arch.kvHeads)
+        assertEquals(64, arch.headDim)
+    }
 }

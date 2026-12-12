@@ -1,0 +1,84 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Froehlich Media
+
+package de.froehlichmedia.adaptkey.settings
+
+import android.widget.TextView
+import de.froehlichmedia.adaptkey.R
+import de.froehlichmedia.adaptkey.prediction.Tier3ModelFiles
+import de.froehlichmedia.adaptkey.prediction.onnx.Tier3ModelStorage
+import de.froehlichmedia.adaptkey.prediction.onnx.Tier3RuntimeState
+import org.junit.Assert.assertEquals
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.Robolectric
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
+import java.io.File
+
+/**
+ * Robolectric pins on the tier-3 model screen's honest status line (D-641 finding 3): the file state
+ * alone is no longer the whole truth - a model whose runtime provider build FAILED reads as failed
+ * (with the short error under the status line), an unverified file keeps the plain installed wording,
+ * a BUILT provider keeps it too (the row's own button carries the "Bereit" claim), and no file reads
+ * absent. The exact gap finding 2 proved on the device - "Bereit" over a silently dead provider -
+ * can never render again.
+ */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34])
+class Tier3ModelStatusRoboTest {
+
+    private fun statusOf(): String {
+        val activity = Robolectric.buildActivity(Tier3ModelActivity::class.java).setup().get()
+        return activity.findViewById<TextView>(R.id.tier3_status).text.toString()
+    }
+
+    private fun installFakeModel() {
+        val dir = Tier3ModelStorage.modelDir(RuntimeEnvironment.getApplication())
+        dir.mkdirs()
+        File(dir, Tier3ModelFiles.MODEL_FILE).writeText("placeholder")
+    }
+
+    @Test
+    fun noModelReadsAbsent() {
+        assertEquals(
+            RuntimeEnvironment.getApplication().getString(R.string.c06_model_absent),
+            statusOf()
+        )
+    }
+
+    @Test
+    fun unverifiedFileKeepsTheInstalledWording() {
+        installFakeModel()
+        assertEquals(
+            RuntimeEnvironment.getApplication().getString(R.string.c06_model_present),
+            statusOf()
+        )
+    }
+
+    @Test
+    fun failedBuildReadsFailedWithTheShortError() {
+        installFakeModel()
+        Tier3RuntimeState.recordBuild(
+            RuntimeEnvironment.getApplication(),
+            "NoClassDefFoundError: de.froehlichmedia.adaptkey.prediction.onnx.BpeTokenizer"
+        )
+        val app = RuntimeEnvironment.getApplication()
+        assertEquals(
+            app.getString(R.string.c06_model_runtime_failed) +
+                "\nNoClassDefFoundError: de.froehlichmedia.adaptkey.prediction.onnx.BpeTokenizer",
+            statusOf()
+        )
+    }
+
+    @Test
+    fun builtProviderKeepsTheInstalledWording() {
+        installFakeModel()
+        Tier3RuntimeState.recordBuild(RuntimeEnvironment.getApplication(), null)
+        assertEquals(
+            RuntimeEnvironment.getApplication().getString(R.string.c06_model_present),
+            statusOf()
+        )
+    }
+}
