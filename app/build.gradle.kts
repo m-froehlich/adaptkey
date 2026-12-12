@@ -465,8 +465,23 @@ android {
         // arch=layers=24 kvHeads=8 headDim=64, and judges quality against the ~1 s the 360M
         // measured. No other change - the APK follows this commit. Push rides the user's explicit
         // instruction.
-        versionCode = 701
-        versionName = "1.5.17"
+        // Version bump 1.5.17 -> 1.5.18 (701 -> 702): the model-transfer M1 bump (the qwen3-model-
+        // transfer plan, D-652: llama.cpp v1.1.1 vendored as source under app/src/main/cpp/llama.cpp/,
+        // the own thin JNI layer app/src/main/cpp/adaptkey-llm.cpp - loadModel/close/syncContext/
+        // predictNextWords/getVocabDebug with the LCP-based persistent cache and the §3.1 32-48-token
+        // window cap - and the LlamaNwpEngine wrapper on its own daemon-thread executor; the native
+        // build rides externalNativeBuild CMake 3.22.1 with ndkVersion pinned r28c, 16-KB-page flags,
+        // abiFilters unchanged and the STL chip decided c++_static). The APK ships the dormant
+        // libadaptkey_llm.so (arm64-v8a + armeabi-v7a, c++_static) - no keyboard behaviour wired yet
+        // (M1's own scope); the device glance proper (model load + the load diagnostic line) lands
+        // with M2's provider wiring. Code + tests committed green in the preceding commits (14 new
+        // fake-native JVM pins; full suite green, 2518 tests, 0 failures; green :app:assembleRelease
+        // with the native build for both ABIs). One bump for the device glance as its own commit, per
+        // rules/version-bump.md. Patch step within the 1.5.x scheme (1.5.17 -> 1.5.18); versionCode
+        // simply keeps counting up (701 -> 702). The APK follows this commit. Push rides the user's
+        // explicit instruction.
+        versionCode = 702
+        versionName = "1.5.18"
         // The ONNX Runtime native libs (tier-3 mini-LLM) ship per ABI; keep only the ones real phones
         // use (arm64 + 32-bit arm), dropping the emulator-only x86/x86_64 libs (~43 MB). Device testing
         // of tier 3 therefore needs an arm device, not an x86_64 emulator.
