@@ -278,12 +278,12 @@ class LlamaTier3ProviderTest {
     }
     
     @Test
-    fun `the echo filter drops the model's own context words from the answer`() {
-        // The 708 device run, reproduced: the repetitive note context made the model parrot
-        // it word for word - the answer comes back empty WITH the echoDropped count, and the
-        // confidence still carries the native reading.
+    fun `the document guard collapses the note window and the loop filter catches the echo`() {
+        // The 710 device run, composed through the new pipeline: the glued note window collapses
+        // to its current line ("Das"), the model's echo raw repeats its own trigram, and the loop
+        // filter empties the answer - with the native confidence still riding it.
         val native = FakeNative().apply {
-            syncResult = 12
+            syncResult = 4
             nextWordsResult = " Wir treffen uns am Wir treffen uns am Wir"
             top1Result = 0.71f
         }
@@ -293,9 +293,28 @@ class LlamaTier3ProviderTest {
                 "Das"
             )
             val answer = provider.predictNextWord(request, Tier3Decoding.NEXT_WORD)
+            // The document guard's shape: the fed context is the current line only.
+            assertEquals("syncContext:Das", native.calls[1])
             assertTrue(answer.candidates.isEmpty())
-            assertEquals(4, answer.echoDropped)
+            assertTrue(answer.loopDetected)
             assertEquals(0.71, answer.modelConfidence, 1e-6)
+        }
+    }
+    
+    @Test
+    fun `a fresh-line window collapsed to empty yields the empty answer without a sync`() {
+        // The fresh-line moment after a line-break commit on a multi-line note: the guard
+        // collapses the window to an empty current line - no context exists, the answer is
+        // empty and the warm cache is NOT cleared (no sync fires at all).
+        val native = FakeNative().apply { top1Result = 0.5f }
+        provider(native).use { provider ->
+            val request = Tier3NextWordRequest(
+                "Der Anstrich eines grünen\nIch habe den\nDas ist das Werk des\n",
+                "des"
+            )
+            assertEquals(Tier3NextWordAnswer.EMPTY, provider.predictNextWord(request, Tier3Decoding.NEXT_WORD))
+            // Only the load rode the native side - the sync never fired.
+            assertEquals(1, native.calls.size)
         }
     }
     

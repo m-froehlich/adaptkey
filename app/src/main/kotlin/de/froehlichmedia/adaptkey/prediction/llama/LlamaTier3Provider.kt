@@ -86,6 +86,13 @@ class LlamaTier3Provider internal constructor(
         // gute Qualität"). The trailing space is the merged word-boundary of the tier-1 world -
         // the llama tokenizer's world puts it INTO the next token, so it must not be fed.
         val context = Tier3NextWordPrompt.build(request).trimEnd()
+        if (context.isEmpty()) {
+            // The document guard collapsed the window to an empty current line (the fresh-line
+            // moment after a line-break commit on a multi-line note): no context exists to feed -
+            // the empty answer WITHOUT touching the warm cache (the next request's LCP handles
+            // the shape change; clearing here would only force a re-prefill).
+            return Tier3NextWordAnswer.EMPTY
+        }
         if (engine.syncContext(context) < 0) {
             return Tier3NextWordAnswer.EMPTY
         }

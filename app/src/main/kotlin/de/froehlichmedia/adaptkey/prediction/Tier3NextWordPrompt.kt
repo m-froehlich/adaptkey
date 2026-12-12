@@ -34,7 +34,13 @@ object Tier3NextWordPrompt {
      */
     fun build(request: Tier3NextWordRequest, maxContextChars: Int = DEFAULT_MAX_CONTEXT_CHARS): String {
         require(maxContextChars > 0) { "maxContextChars must be positive: $maxContextChars" }
-        return sentenceAlignedWindow(request.sentence, maxContextChars)
+        // The document-shape guard (the Qwen3 device rounds 3-4): a window that still spans
+        // multiple line breaks is a glued note - the base model echoes/loops it (measured on
+        // the device AND reproduced on the desktop) - so it collapses to the current line, the
+        // shape the model answers with casus-correct grammar. One break (the prose wrap) stays.
+        return Tier3ContextShape.currentLineWhenDocument(
+            sentenceAlignedWindow(request.sentence, maxContextChars)
+        )
     }
     
     /**

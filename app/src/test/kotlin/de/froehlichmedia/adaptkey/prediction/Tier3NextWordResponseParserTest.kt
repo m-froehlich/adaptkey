@@ -109,17 +109,17 @@ class Tier3NextWordResponseParserTest {
     
     @Test
     fun `echo candidates that stand in the model's own context window are dropped`() {
-        // The 708 device run: the note context (repetitive lines) made the model parrot it
-        // (" Wir treffen uns am Der Anstrich eines gr") - every one of those words was already
-        // the user's own text, never a prediction.
-        val sentence = "Ich habe den\nWir treffen uns am\nDer Anstrich eines grünen\n.\nDas ist das Werk des "
+        // The echo mechanism pinned on the single-line shape (the shape the document guard now
+        // feeds: the 708 multi-line echo rode the glued window, which the guard collapses - the
+        // filter itself works on whatever window the model actually saw).
         val answer = Tier3NextWordResponseParser.parse(
-            request(sentence = sentence, previous = "des"),
+            request(sentence = "Wir treffen uns am Das ist das Werk des ", previous = "des"),
             " Wir treffen uns am Das ist das Werk",
             maxWords = 8
         )
         assertTrue(answer.candidates.isEmpty())
         assertEquals(7, answer.echoDropped)
+        assertFalse(answer.loopDetected)
     }
     
     @Test
@@ -207,5 +207,71 @@ class Tier3NextWordResponseParserTest {
         )
         assertEquals(listOf("Worte"), answer.candidates.map { it.word })
         assertEquals(1, answer.echoDropped)
+    }
+    
+    // ---- The Qwen3 loop finding (device round 4): the trigram loop filter -----------------
+    
+    @Test
+    fun `a repeated trigram in the continuation kills the whole answer as a loop`() {
+        // The 710 device run: the model repeated its OWN run "Wir haben uns für" - with the
+        // document guard feeding the collapsed single-line window, those words are NOT context
+        // words (the echo filter cannot own them) - the trigram is the filter that does.
+        val answer = Tier3NextWordResponseParser.parse(
+            request(
+                sentence = "Ich habe den\nDies ist die Nachricht des\nWir treffen uns am\nDas ist das Werk des ",
+                previous = "des"
+            ),
+            " Wir haben uns für Wir haben uns für Wir",
+            maxWords = 8
+        )
+        assertTrue(answer.candidates.isEmpty())
+        assertTrue(answer.loopDetected)
+        assertEquals(0, answer.echoDropped)
+    }
+    
+    @Test
+    fun `the pure echo run with a repeated trigram reads as a loop`() {
+        // The 708/710 echo: " Wir treffen uns am Wir treffen uns am Wir" - both filters see it;
+        // the echo count matches the device's (previousWord "am" deliberately not counted).
+        val answer = Tier3NextWordResponseParser.parse(
+            request(
+                sentence = "Ich habe den\nDies ist die Nachricht des\nWir treffen uns am ",
+                previous = "am"
+            ),
+            " Wir treffen uns am Wir treffen uns am Wir",
+            maxWords = 8
+        )
+        assertTrue(answer.candidates.isEmpty())
+        assertTrue(answer.loopDetected)
+        assertEquals(3, answer.echoDropped)
+    }
+    
+    @Test
+    fun `a repeated bigram alone is not a loop - the good fur-die continuation survives`() {
+        // The 708 GOOD answer repeats the bigram "für die" ("...sondern auch für die Lehr") -
+        // a bigram rule would have killed a genuinely good continuation; the trigram does not.
+        val answer = Tier3NextWordResponseParser.parse(
+            request(sentence = "Lernen wird extrem schlecht ", previous = "schlecht"),
+            " nicht nur für die Schüler, sondern auch für die Lehr",
+            maxWords = 8
+        )
+        assertEquals(
+            listOf("nicht", "nur", "für", "die", "Schüler", "sondern", "auch", "Lehr"),
+            answer.candidates.map { it.word }
+        )
+        assertFalse(answer.loopDetected)
+    }
+    
+    @Test
+    fun `the casus-perfect single-line answer survives the loop filter`() {
+        // The 710 round's win: "Der Anstrich eines grünen " -> " Kreises ist 10 cm² groß..." -
+        // "groß" repeats, no trigram does.
+        val answer = Tier3NextWordResponseParser.parse(
+            request(sentence = "Der Anstrich eines grünen ", previous = "grünen"),
+            " Kreises ist 10 cm² groß. Wie groß",
+            maxWords = 5
+        )
+        assertEquals(listOf("Kreises", "ist", "cm", "groß", "Wie"), answer.candidates.map { it.word })
+        assertFalse(answer.loopDetected)
     }
 }

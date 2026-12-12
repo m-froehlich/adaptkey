@@ -27,6 +27,11 @@ object Tier3Prompt {
     fun build(request: Tier3Request, maxContextChars: Int = DEFAULT_MAX_CONTEXT_CHARS): String {
         require(maxContextChars > 0) { "maxContextChars must be positive: $maxContextChars" }
         val sentence = request.sentence
-        return if (sentence.length <= maxContextChars) sentence else sentence.takeLast(maxContextChars)
+        val window = if (sentence.length <= maxContextChars) sentence else sentence.takeLast(maxContextChars)
+        // The document-shape guard (the Qwen3 device rounds 3-4): the refine task rides the same
+        // rule as the next-word task - a multi-line glued note makes the model echo/loop its
+        // lines instead of completing the token (the missed "Druc" -> "Druckers" completion of
+        // the device round 4); a window with >= 2 breaks collapses to the current line.
+        return Tier3ContextShape.currentLineWhenDocument(window)
     }
 }

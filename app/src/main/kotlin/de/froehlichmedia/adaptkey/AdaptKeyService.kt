@@ -3172,6 +3172,12 @@ class AdaptKeyService : InputMethodService() {
         // INCLUDING the provider's trailing-space trim (device finding 2: the llama tokenizer's
         // word-boundary distribution lives on the Ġ pieces - the context must not end on a fed space).
         val target = Tier3NextWordPrompt.build(Tier3NextWordRequest(window, null)).trimEnd()
+        if (target.isEmpty()) {
+            // The document guard collapsed the fresh-line window (the caret on an empty new line
+            // of a multi-line note): nothing to prime, and the warm cache stays (the next
+            // request's LCP handles the shape change; clearing here would only force a re-prefill).
+            return
+        }
         nextWordExecutor.execute {
             // The prime can decode (an LCP append or a post-truncation re-prefill), so it rides the
             // crash guard's in-flight marker exactly like every other native run.
@@ -9772,7 +9778,7 @@ class AdaptKeyService : InputMethodService() {
                 // own text either way.
                 diag("AdaptKeySuggest") {
                     "tier3NextWord: answer empty conf=${formatModelConfidence(answer.modelConfidence)} " +
-                        "echoDropped=${answer.echoDropped} raw=${answer.raw}"
+                        "echoDropped=${answer.echoDropped} loop=${if (answer.loopDetected) 1 else 0} raw=${answer.raw}"
                 }
                 return@execute
             }

@@ -39,4 +39,26 @@ class Tier3PromptTest {
     fun `a non-positive window is rejected`() {
         assertThrows(IllegalArgumentException::class.java) { Tier3Prompt.build(request("hi"), maxContextChars = 0) }
     }
+    
+    // ---- The Qwen3 document-shape guard (device rounds 3-4, desktop-verified) -------------
+    
+    @Test
+    fun `a glued multi-line note window collapses to the current line - the refine task too`() {
+        // The device round 4 miss: composing "Druc" after "Das Kabel des" on a multi-line note
+        // never produced the "Druckers" completion because the refine rode the glued document
+        // context and the model echoed. The guard gives the refine the same current-line shape
+        // the next-word task got.
+        val prompt = Tier3Prompt.build(
+            request("Der Anstrich eines grünen\nIch habe den\nDas Kabel des Druc")
+        )
+        
+        assertEquals("Das Kabel des Druc", prompt)
+    }
+    
+    @Test
+    fun `a single prose wrap stays whole in the refine window`() {
+        val prompt = Tier3Prompt.build(request("Ich habe den Brief gelesen,\nund habe ih"))
+        
+        assertEquals("Ich habe den Brief gelesen,\nund habe ih", prompt)
+    }
 }

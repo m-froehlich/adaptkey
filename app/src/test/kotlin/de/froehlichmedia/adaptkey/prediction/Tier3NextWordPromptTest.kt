@@ -99,4 +99,29 @@ class Tier3NextWordPromptTest {
         assertTrue(Tier3NextWordPrompt.answerShapeReached(text, wantedWords = 4))
         assertFalse(Tier3NextWordPrompt.answerShapeReached(text, wantedWords = 5))
     }
+    
+    // ---- The Qwen3 document-shape guard (device rounds 3-4, desktop-verified) -------------
+    
+    @Test
+    fun `a glued multi-line note window collapses to the current line`() {
+        // The measured echo trigger: the model continues a multi-line DOCUMENT by repeating its
+        // lines; the same model answers a single-line context with casus-correct grammar
+        // ("Das Kabel des" -> a genitive, desktop-verified). >= 2 breaks => current line only.
+        val prompt = Tier3NextWordPrompt.build(
+            request(sentence = "Der Anstrich eines grünen\nIch habe den\nDies ist die Nachricht des\nDas Kabel des ")
+        )
+        
+        assertEquals("Das Kabel des ", prompt)
+    }
+    
+    @Test
+    fun `a single prose wrap stays a boundary - the aligned cut feeds the wrapped line`() {
+        val prompt = Tier3NextWordPrompt.build(
+            request(sentence = "Ich habe den Brief gelesen,\nund habe ihn ")
+        )
+        
+        // The sentence-aligned rule counts the wrap as a boundary (pre-existing): the fed
+        // context is the post-wrap line, and the document guard has nothing to add for one break.
+        assertEquals("und habe ihn ", prompt)
+    }
 }

@@ -16,6 +16,10 @@ data class Tier3NextWordAnswer(
     /** How many candidates the echo filter dropped (the Qwen3 echo finding): the count that
      *  separates "the model said nothing usable" from "the model echoed and the filter caught it". */
     val echoDropped: Int = 0,
+    /** True when the loop filter killed the answer: the continuation repeats its OWN word-run
+     *  (a trigram occurring twice - the device round 4 signature "Wir haben uns für Wir haben
+     *  uns für Wir", only partially context words, so the echo filter cannot own it). */
+    val loopDetected: Boolean = false,
     /** The backend's word-choice confidence for the continuation's head (the top-1 softmax
      *  probability over the first word-start distribution, 0..1), or -1.0 when the backend
      *  reports none. The parser never sets it - a backend may (the model-agnostic default). */
@@ -41,7 +45,12 @@ data class Tier3NextWordAnswer(
  * round 3)** - so is every word that already stands in the model's own context window (the
  * sentence-aligned prompt window): a 0.6B base model on a repetitive context sometimes parrots
  * its context word for word ("Wir treffen uns am Wir treffen uns am Wir"), and a word the model
- * just had in front of it is the echo, never the prediction. Duplicates de-duplicated, everything
+ * just had in front of it is the echo, never the prediction. **The loop filter (device round 4):**
+ * the model's remaining degeneration class repeats its OWN word-run ("Wir haben uns für Wir
+ * haben uns für Wir" - only partially context words, so the echo filter cannot own it); a
+ * TRIGRAM occurring twice in the continuation is the loop signature and kills the whole answer
+ * (a bigram would be too sharp - the good "nicht nur für die Schüler, sondern auch für die
+ * Lehr" repeats the bigram "für die"). Duplicates de-duplicated, everything
  * capped to [parse]'s maxWords and given rank-descending confidences. Kept Android-free and
  * deterministic.
  */
@@ -73,6 +82,13 @@ object Tier3NextWordResponseParser {
         val seen = HashSet<String>()
         var echoDropped = 0
         
+        // The loop filter's rolling state (device round 4): the trigram over the RAW word
+        // sequence - echo-dropped and previous words included, since the loop repeats the
+        // model's own OUTPUT, not the candidate list.
+        val seenTrigrams = HashSet<String>()
+        var prev2: String? = null
+        var prev1: String? = null
+        
         fun offer(word: String): Boolean {
             if (candidates.size >= maxWords) {
                 return false
@@ -92,19 +108,39 @@ object Tier3NextWordResponseParser {
             return candidates.size >= maxWords
         }
         
+        fun completesLoop(word: String): Boolean {
+            val lower = word.lowercase()
+            val p2 = prev2
+            val p1 = prev1
+            if (p2 != null && p1 != null && !seenTrigrams.add("$p2 $p1 $lower")) {
+                return true
+            }
+            prev2 = prev1
+            prev1 = lower
+            return false
+        }
+        
         var word = StringBuilder()
         for (ch in generated) {
             if (ch.isLetter() || ch == '\'' || ch == '\u2019') {
                 word.append(ch)
             } else if (word.isNotEmpty()) {
-                if (offer(word.toString())) {
+                val w = word.toString()
+                if (completesLoop(w)) {
+                    return Tier3NextWordAnswer(emptyList(), raw, echoDropped, loopDetected = true)
+                }
+                if (offer(w)) {
                     return finish(candidates, raw, echoDropped)
                 }
                 word = StringBuilder()
             }
         }
         if (word.isNotEmpty()) {
-            offer(word.toString())
+            val w = word.toString()
+            if (completesLoop(w)) {
+                return Tier3NextWordAnswer(emptyList(), raw, echoDropped, loopDetected = true)
+            }
+            offer(w)
         }
         return finish(candidates, raw, echoDropped)
     }
