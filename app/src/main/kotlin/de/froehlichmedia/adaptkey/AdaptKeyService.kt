@@ -424,6 +424,13 @@ class AdaptKeyService : InputMethodService() {
     // through showSuggestions()'s own marking step. Suggestion itself stays origin-free (the D-624
     // design) - this set is the plan's narrow side channel, display state only.
     private var lastLlmOnlySurfaces: Set<String> = emptySet()
+    // D-654 M4: the casus inflection's corrections (the corrected surface, lowercase, -> the original
+    // window surface the chip stood on), accumulated per fired correction by
+    // applyTier3InflectionOutcome() on the main thread and cleared wherever lastLlmOnlySurfaces
+    // resets below; the marking step reads it to compute each corrected chip's amber diff span (the
+    // "LLM-changed portion" class - the dict-sourced prefix keeps the ordinary colour). Display
+    // state only, exactly the D-648 channel's shape.
+    private var lastLlmCorrections: Map<String, String> = emptyMap()
     // D-404-followup: the §6-rule-5-ambiguous-noun dual-casing chips (see ambiguousCasingChips()) computed
     // for the current composing token by the most recent refreshSuggestions() call - showSuggestions() reads
     // this rather than recomputing it, since it is derived from that same call's own already-fetched
@@ -3762,6 +3769,7 @@ class AdaptKeyService : InputMethodService() {
         controller.clear()
         lastTier3Result = Tier3Result.EMPTY
         lastLlmOnlySurfaces = emptySet()
+        lastLlmCorrections = emptyMap()
         lastCapProposal = null
         if (loginFieldKind == LoginFieldKind.PASSWORD) {
             setSuggestionBarItems(emptyList())
@@ -9004,6 +9012,9 @@ class AdaptKeyService : InputMethodService() {
         // D-648: the outcome's own amber class - empty whenever tier 3 was not activated or contributed
         // nothing, so the ordinary (inert-backend) flow never marks anything.
         lastLlmOnlySurfaces = Tier3OriginMarking.llmOnlyWords(tier1, outcome.tier3.suggestions)
+        // The refine outcome carries no casus corrections (the D-654 M4 map rides the
+        // inflection path alone) - the set is replaced, the map dies with it.
+        lastLlmCorrections = emptyMap()
         // D-624: the first successful refine with a real backend - `activated` is false with the
         // inert NoopTier3Provider, so the tip can never fire without an installed model. Arming
         // before the refresh below means the takeover shows in the very beat the model first
@@ -9332,7 +9343,7 @@ class AdaptKeyService : InputMethodService() {
         // D-648: mark the LLM-only surfaces before the casing re-derivation - the copy below preserves
         // the flag, so display text and origin tint ride the same item, and the set dies exactly where
         // lastTier3Result dies (same clear sites), so a stale amber can never outlive its outcome.
-        val items = Tier3OriginMarking.marked(controller.displayed(), lastLlmOnlySurfaces).map { item ->
+        val items = Tier3OriginMarking.marked(controller.displayed(), lastLlmOnlySurfaces, lastLlmCorrections).map { item ->
             // D-503 (v1.2.86): a PINNED continuation is exempt from the mid-word re-derivation - the typed
             // prefix only selected the partner, it says nothing about its casing (D-440's own
             // "explicitFirstUpper is meaningless for a prediction" reasoning, extended to the pinned case).
@@ -9598,6 +9609,7 @@ class AdaptKeyService : InputMethodService() {
         controller.clear()
         lastTier3Result = Tier3Result.EMPTY
         lastLlmOnlySurfaces = emptySet()
+        lastLlmCorrections = emptyMap()
         lastCapProposal = null
         pendingAmbiguousCasingChips = emptyList()
         setSuggestionBarItems(emptyList())
@@ -9622,6 +9634,7 @@ class AdaptKeyService : InputMethodService() {
         handler.removeCallbacks(resortRunnable)
         lastTier3Result = Tier3Result.EMPTY
         lastLlmOnlySurfaces = emptySet()
+        lastLlmCorrections = emptyMap()
         lastCapProposal = null
         val previous = previousWord
         // D-530: one shared lookback read feeds both just-typed-shape triggers - both patterns are
@@ -9857,7 +9870,10 @@ class AdaptKeyService : InputMethodService() {
             // the dispatcher's freshness checks and this apply) - nothing to replace.
             return
         }
+        // The corrected surface joins the amber set, and the correction pair feeds the M4
+        // diff-span marking (the corrected surface -> the original it replaced).
         lastLlmOnlySurfaces = lastLlmOnlySurfaces + correction.corrected.lowercase()
+        lastLlmCorrections = lastLlmCorrections + (correction.corrected.lowercase() to correction.original)
         controller.update("", content, null)
         showSuggestionsAndScheduleResort()
     }
@@ -9911,6 +9927,7 @@ class AdaptKeyService : InputMethodService() {
         handler.removeCallbacks(resortRunnable)
         lastTier3Result = Tier3Result.EMPTY
         lastLlmOnlySurfaces = emptySet()
+        lastLlmCorrections = emptyMap()
         lastCapProposal = null
         controller.clear()
         controller.update("", listOf(Suggestion(word, MAX_PRIORITY_SUGGESTION_SCORE)), null)
@@ -9933,6 +9950,7 @@ class AdaptKeyService : InputMethodService() {
         handler.removeCallbacks(resortRunnable)
         lastTier3Result = Tier3Result.EMPTY
         lastLlmOnlySurfaces = emptySet()
+        lastLlmCorrections = emptyMap()
         lastCapProposal = null
         controller.clear()
         controller.update("", listOf(Suggestion(suffix, MAX_PRIORITY_SUGGESTION_SCORE)), null)

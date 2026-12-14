@@ -9,6 +9,7 @@ import de.froehlichmedia.adaptkey.theme.KeyboardSkin
 import de.froehlichmedia.adaptkey.theme.SkinResolver
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -28,13 +29,13 @@ class SuggestionBarAmberRoboTest {
     
     private fun newBar() = SuggestionBarView(context)
     
+    private fun item(word: String, fromLlm: Boolean = false, kind: Kind = Kind.NORMAL, diffStart: Int = -1) =
+        DisplayItem(word, kind, word, fromLlm = fromLlm, llmDiffStart = diffStart)
+    
     private fun chips(bar: SuggestionBarView): List<android.widget.TextView> {
         val container = bar.getChildAt(0) as android.view.ViewGroup
         return (0 until container.childCount).map { container.getChildAt(it) as android.widget.TextView }
     }
-    
-    private fun item(word: String, fromLlm: Boolean = false, kind: Kind = Kind.NORMAL) =
-        DisplayItem(word, kind, word, fromLlm = fromLlm)
     
     @Test
     fun `an LLM-only chip renders the amber skin colour, an unmarked one the ordinary text colour`() {
@@ -93,5 +94,75 @@ class SuggestionBarAmberRoboTest {
         bar.setItems(listOf(item("Wald", fromLlm = true)))
         assertEquals(skin.barTier3Text, chips(bar)[0].currentTextColor)
         assertNotEquals(skin.barLoadingText, skin.barTier3Text)
+    }
+    
+    // ---- D-654 M4: the amber diff span - the "LLM-changed portion" class -------------------
+    
+    private fun foregroundSpans(textView: android.widget.TextView): List<Pair<IntRange, Int>> {
+        val text = textView.text as? android.text.Spanned ?: return emptyList()
+        return text.getSpans(0, text.length, android.text.style.ForegroundColorSpan::class.java)
+            .map { span ->
+                (text.getSpanStart(span) until text.getSpanEnd(span)) to span.foregroundColor
+            }
+    }
+    
+    @Test
+    fun `a corrected chip renders exactly the difference portion amber`() {
+        val skin = SkinResolver.resolve(KeyboardSkin.ORIGINAL, context)
+        val bar = newBar()
+        // "Teufel" -> "Teufels": the dict-sourced prefix "Teufel" keeps the ordinary colour, the
+        // corrected tail "s" renders amber (the D-648 whole-chip tint narrowed to the diff).
+        bar.setItems(listOf(item("Teufels", fromLlm = true, diffStart = 6), item("Jahres")))
+        val teufelSpans = foregroundSpans(chips(bar)[0])
+        assertEquals(2, teufelSpans.size)
+        assertEquals(0 until 6 to skin.barText, teufelSpans.first { it.second == skin.barText }.let { it.first to it.second })
+        assertEquals(6 until 7 to skin.barTier3Text, teufelSpans.first { it.second == skin.barTier3Text }.let { it.first to it.second })
+        // The unmarked neighbour carries no spans at all.
+        assertTrue(foregroundSpans(chips(bar)[1]).isEmpty())
+    }
+    
+    @Test
+    fun `reused chips rebind the diff span in place - plain to corrected and back`() {
+        val skin = SkinResolver.resolve(KeyboardSkin.ORIGINAL, context)
+        val bar = newBar()
+        bar.setItems(listOf(item("Teufel")))
+        val chip = chips(bar)[0]
+        assertEquals(skin.barText, chip.currentTextColor)
+        assertTrue(foregroundSpans(chip).isEmpty())
+        
+        // The correction lands: the same in-place chip now spans the diff.
+        bar.setItems(listOf(item("Teufels", fromLlm = true, diffStart = 6)))
+        assertEquals(chip, chips(bar)[0])
+        assertEquals(2, foregroundSpans(chip).size)
+        assertEquals(6 until 7 to skin.barTier3Text, foregroundSpans(chip).first { it.second == skin.barTier3Text }.let { it.first to it.second })
+        
+        // The bar refreshes without the correction: the span is gone, the whole ordinary colour back.
+        bar.setItems(listOf(item("Teufel")))
+        assertEquals(chip, chips(bar)[0])
+        assertTrue(foregroundSpans(chip).isEmpty())
+        assertEquals(skin.barText, chip.currentTextColor)
+    }
+    
+    @Test
+    fun `a whole-amber chip carries no partial span`() {
+        // The refine path's LLM-only words: amber whole (the D-648 semantics unchanged), no span.
+        val skin = SkinResolver.resolve(KeyboardSkin.ORIGINAL, context)
+        val bar = newBar()
+        bar.setItems(listOf(item("spazieren", fromLlm = true)))
+        assertEquals(skin.barTier3Text, chips(bar)[0].currentTextColor)
+        assertTrue(foregroundSpans(chips(bar)[0]).isEmpty())
+    }
+    
+    @Test
+    fun `the diff span rebuilds with the new skin on an applySkin switch`() {
+        val bar = newBar()
+        bar.applySkin(SkinResolver.resolve(KeyboardSkin.ORIGINAL, context))
+        bar.setItems(listOf(item("Teufels", fromLlm = true, diffStart = 6)))
+        val otherSkin = SkinResolver.resolve(KeyboardSkin.GBOARD, context)
+        bar.applySkin(otherSkin)
+        val spans = foregroundSpans(chips(bar)[0])
+        assertEquals(2, spans.size)
+        assertEquals(0 until 6 to otherSkin.barText, spans.first { it.second == otherSkin.barText }.let { it.first to it.second })
+        assertEquals(6 until 7 to otherSkin.barTier3Text, spans.first { it.second == otherSkin.barTier3Text }.let { it.first to it.second })
     }
 }

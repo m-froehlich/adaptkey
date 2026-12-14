@@ -93,4 +93,60 @@ class Tier3OriginMarkingTest {
         val marked = Tier3OriginMarking.marked(listOf(plain, normal("Wald")), setOf("wald"))
         assertSame(plain, marked[0])
     }
+    
+    // D-654 M4: the amber diff span - the "LLM-changed portion" class
+    
+    @Test
+    fun `the diff start is the common prefix length`() {
+        assertEquals(6, Tier3OriginMarking.diffStart("Teufel", "Teufels"))
+        assertEquals(4, Tier3OriginMarking.diffStart("Haus", "Hauses"))
+        // "Kabels": the whole base word matches, the diff span starts at the trailing "s".
+        assertEquals(5, Tier3OriginMarking.diffStart("Kabel", "Kabels"))
+    }
+    
+    @Test
+    fun `no common prefix is no partial span - a full replacement renders all amber`() {
+        assertEquals(-1, Tier3OriginMarking.diffStart("Haus", "Garten"))
+        assertEquals(-1, Tier3OriginMarking.diffStart("wald", "Wälder"))
+    }
+    
+    @Test
+    fun `an identical string is no partial span`() {
+        assertEquals(-1, Tier3OriginMarking.diffStart("Teufel", "Teufel"))
+    }
+    
+    @Test
+    fun `a corrected chip carries its diff start beside the amber flag`() {
+        val items = listOf(normal("Teufels"), normal("Wald"))
+        val marked = Tier3OriginMarking.marked(
+            items,
+            setOf("teufels"),
+            corrections = mapOf("teufels" to "Teufel")
+        )
+        assertTrue(marked[0].fromLlm)
+        assertEquals(6, marked[0].llmDiffStart)
+        assertFalse(marked[1].fromLlm)
+        assertEquals(-1, marked[1].llmDiffStart)
+    }
+    
+    @Test
+    fun `a marked entry without a correction stays whole-chip amber`() {
+        // The refine path's LLM-only words: amber whole, no diff span (the D-648 semantics).
+        val marked = Tier3OriginMarking.marked(listOf(normal("spazieren")), setOf("spazieren"))
+        assertTrue(marked[0].fromLlm)
+        assertEquals(-1, marked[0].llmDiffStart)
+    }
+    
+    @Test
+    fun `a correction whose prefix is gone renders no partial span`() {
+        // The corrections map carries the pair, but the surfaces share no common prefix - the
+        // full-replacement class, whole amber.
+        val marked = Tier3OriginMarking.marked(
+            listOf(normal("Garten")),
+            setOf("garten"),
+            corrections = mapOf("garten" to "Haus")
+        )
+        assertTrue(marked[0].fromLlm)
+        assertEquals(-1, marked[0].llmDiffStart)
+    }
 }

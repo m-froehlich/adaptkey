@@ -157,20 +157,25 @@ class SuggestionController(private val config: SuggestionConfig) {
      *           [DisplayItem.word] already carries the continuation's canonical casing from
      *           `canonicalWordFor()`, and the typed prefix only *selected* the partner - it says nothing
      *           about its casing (exactly D-440's own "explicitFirstUpper is meaningless for a prediction"
-     *           reasoning, extended from the empty-composing case to the pinned one).
-     * @property fromLlm D-648: true when this entry's word reached the bar ONLY through the tier-3
-     *           mini-LLM (the merge would not have offered it from the tier-1 window alone - see
-     *           `prediction/Tier3OriginMarking`). A render-only origin flag: [Suggestion] itself stays
-     *           origin-free (the D-624 design), this lives on the display item alone so the bar can tint
-     *           the chip amber (`SuggestionBarView`'s own `chipTextColor`). Purely visual - click, drag
-     *           and commit behaviour are exactly [Kind.NORMAL]'s; an amber chip is an ordinary chip.
+     *           reasoning, extended from the empty-composing case to the pinned one). Purely visual -
+     *           click, drag and commit behaviour are exactly [Kind.NORMAL]'s; an amber chip is an
+     *           ordinary chip.
+     * @property llmDiffStart D-654 M4: the amber diff span's start index in [text]/[word] for the
+     *           casus inflection's corrected chips - the common-prefix length of the original window
+     *           surface and the LLM-corrected form ("Teufel" -> "Teufels": 6, so the "s" renders
+     *           amber while the dict-sourced prefix keeps the ordinary colour), or -1 when no partial
+     *           span applies (the refine path's LLM-only words, and a correction with no common
+     *           prefix - a full replacement renders all amber, the D-648 whole-chip semantics). A
+     *           render-only index beside [fromLlm] - the same D-624 design: [Suggestion] itself stays
+     *           origin-free.
      */
     data class DisplayItem(
         val text: String,
         val kind: Kind,
         val word: String,
         val pinned: Boolean = false,
-        val fromLlm: Boolean = false
+        val fromLlm: Boolean = false,
+        val llmDiffStart: Int = -1
     )
     
     private var input: String = ""

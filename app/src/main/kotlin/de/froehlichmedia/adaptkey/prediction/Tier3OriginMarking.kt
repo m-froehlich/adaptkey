@@ -48,23 +48,61 @@ object Tier3OriginMarking {
      * a matching word text alone must never tint one amber. Unmarked items are returned as the same
      * instances, so an all-white bar's render stays object-identical.
      *
+     * D-654 M4: [corrections] carries the casus inflection's corrections (the corrected surface,
+     * lowercase, -> the original window surface the chip stood on). A marked entry with a correction
+     * is the new "LLM-changed portion" class - the dict-sourced chip with an LLM-corrected tail: its
+     * [SuggestionController.DisplayItem.llmDiffStart] carries the common-prefix length of the
+     * original and the corrected surface, so the render draws exactly the difference portion amber
+     * ("Teufel" -> "Teufels": the "s") instead of the whole chip. The user's compromise: they want
+     * to SEE the correction, and the marking is honest about what the LLM actually changed. A
+     * marked entry WITHOUT a correction (the refine path's LLM-only words, or an inflection
+     * correction with no common prefix - a full replacement) stays whole-chip amber
+     * ([SuggestionController.DisplayItem.llmDiffStart] = -1, the D-648 semantics unchanged).
+     *
      * @param items the bar's entries (the controller's display list plus any service-pinned chips)
      * @param llmOnlySurfaces the lowercase LLM-only surfaces (see [llmOnlyWords])
+     * @param corrections the inflection's corrected->original surface pairs, or empty (the refine
+     *        path's own call sites never carry one)
      * @return the same list with the LLM-only entries carrying [SuggestionController.DisplayItem.fromLlm]
+     *         and, where a correction applies, the diff span start
      */
     fun marked(
         items: List<SuggestionController.DisplayItem>,
-        llmOnlySurfaces: Set<String>
+        llmOnlySurfaces: Set<String>,
+        corrections: Map<String, String> = emptyMap()
     ): List<SuggestionController.DisplayItem> {
         if (llmOnlySurfaces.isEmpty()) {
             return items
         }
         return items.map { item ->
             if (item.kind == SuggestionController.Kind.NORMAL && item.word.lowercase() in llmOnlySurfaces) {
-                item.copy(fromLlm = true)
+                val markedItem = item.copy(fromLlm = true)
+                val original = corrections[item.word.lowercase()]
+                if (original != null) {
+                    markedItem.copy(llmDiffStart = diffStart(original, markedItem.word))
+                } else {
+                    markedItem
+                }
             } else {
                 item
             }
         }
+    }
+    
+    /**
+     * The amber diff span's start index for one correction: the common prefix's length of
+     * [original] (the delivered window surface) and [corrected] (the model-corrected form), or -1
+     * when no partial span applies - no common prefix (a full replacement renders all amber, the
+     * D-648 whole-chip semantics) or an identical string (no diff renders nothing, though the
+     * inflection policy never produces one - a fired correction always appends a head). Pure and
+     * deterministic; the render seam owns nothing but drawing the span.
+     */
+    fun diffStart(original: String, corrected: String): Int {
+        var common = 0
+        val limit = minOf(original.length, corrected.length)
+        while (common < limit && original[common] == corrected[common]) {
+            common++
+        }
+        return if (common in 1 until corrected.length) common else -1
     }
 }

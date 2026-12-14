@@ -9,6 +9,9 @@ import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
+import android.text.Spannable
+import android.text.SpannableString
+import android.text.style.ForegroundColorSpan
 import android.util.AttributeSet
 import android.util.TypedValue
 import android.view.Gravity
@@ -231,7 +234,14 @@ class SuggestionBarView @JvmOverloads constructor(
         forgetTextPaint.color = newSkin.forgetText
         if (items.size == container.childCount) {
             for (i in items.indices) {
-                (container.getChildAt(i) as? TextView)?.setTextColor(chipTextColor(items[i]))
+                // D-654 M4: the re-tint goes through the full bind - a displayed amber-diff chip
+                // must rebuild its span with the NEW skin's colours, not only swap the text colour.
+                val child = container.getChildAt(i)
+                if (child is ReusableChip) {
+                    bindChip(child, items[i])
+                } else if (child is TextView) {
+                    child.setTextColor(chipTextColor(items[i]))
+                }
             }
         }
         invalidate()
@@ -280,8 +290,36 @@ class SuggestionBarView @JvmOverloads constructor(
      * before D-644's skins moved chip colours off the fixed colour resources. */
     private fun bindChip(chip: ReusableChip, item: SuggestionController.DisplayItem) {
         chip.tag = item
-        chip.text = item.text
-        chip.setTextColor(chipTextColor(item))
+        val whole = chipTextColor(item)
+        // D-654 M4: the amber diff span - a casus-corrected chip renders exactly the DIFFERENCE
+        // PORTION amber ("Teufel" -> "Teufels": the "s"), the dict-sourced prefix keeps the
+        // ordinary colour. The D-648 semantics extend from "LLM-only word" to "LLM-changed
+        // portion" - the marking (Tier3OriginMarking.marked) carries the span start; a whole-chip
+        // amber entry (fromLlm without a diff start) and every unmarked chip render as before.
+        if (item.llmDiffStart > 0 && item.llmDiffStart < item.text.length) {
+            // The prefix is the dictionary's own word (the ordinary kind palette - deliberately
+            // NOT [chipTextColor], whose fromLlm branch would amber the whole chip); the corrected
+            // tail is the LLM's difference and renders the D-648 amber.
+            val prefixColour = kindTextColor(item)
+            val spannable = SpannableString(item.text)
+            spannable.setSpan(
+                ForegroundColorSpan(prefixColour),
+                0,
+                item.llmDiffStart,
+                Spannable.SPAN_EXCLUSIVE_EXCLUSIVE
+            )
+            spannable.setSpan(
+                ForegroundColorSpan(skin.barTier3Text),
+                item.llmDiffStart,
+                item.text.length,
+                Spannable.SPAN_EXCLUSIVE_EXCLUSIVE
+            )
+            chip.text = spannable
+            chip.setTextColor(prefixColour)
+        } else {
+            chip.text = item.text
+            chip.setTextColor(whole)
+        }
         val style = when (item.kind) {
             SuggestionController.Kind.VERBATIM,
             SuggestionController.Kind.BLACKLIST_CONFIRM,
@@ -299,6 +337,17 @@ class SuggestionBarView @JvmOverloads constructor(
         if (item.fromLlm && item.kind == SuggestionController.Kind.NORMAL) {
             return skin.barTier3Text
         }
+        return kindTextColor(item)
+    }
+    
+    /**
+     * The kind-based palette WITHOUT the D-648 origin override - the colour a chip's dict-sourced
+     * portion renders in. D-654 M4: the amber diff span reads this for the corrected chip's common
+     * prefix (the prefix is the dictionary's own word - it keeps the ordinary colour; only the
+     * LLM-corrected tail renders amber, so a diff chip must not route its prefix through
+     * [chipTextColor], whose fromLlm branch would amber the whole chip).
+     */
+    private fun kindTextColor(item: SuggestionController.DisplayItem): Int {
         return when {
             item.kind == SuggestionController.Kind.VERBATIM -> skin.barVerbatimText
             // D-247: a fixed green, independent of the C-04/S-05 highlight colour - colours the text only.
