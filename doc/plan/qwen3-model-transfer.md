@@ -123,6 +123,25 @@ Notiz-Aktivzeile erscheinen, Loops sterben als loop=1.
   der Kandidatenzahl-Pin, der Cap-Blindheits-Pin. Suite grün (2532 Tests, 0 Fehler); kein
   C++-Change. Bump 1.5.29 → 1.5.30 (713 → 714). Die Geräterunde liest die tier3Refine
   llm=[...]/merged=[...]-Zeilen (der Kasus-Chip muss führen) und die ms=-Werte.
+
+  Geräterunde 8 (714 → 1.5.31, History §676): der GARBAGE ECHO — das Nutzer-Log (Fragmente
+  „dmm“, „di'''“, „ft'l'“, „amgrf“ als Test-Eingaben) zeigte die Completion-Amplifikation: das
+  Modell setzt JEDES Fragment mit einem plausiblen Buchstaben fort („dmm“ → „dmmk“), der
+  Completion-Parser präpendet blind das Input, und das Refinement-Gewicht beförderte das Echo
+  auf den ERSTEN Leisten-Slot (das gemessene merged=[dmmk] — ein Müll-Chip füllte die ganze
+  Leiste). DER COMPLETION GATE: der Orchestrator nimmt ein completionKnown-Prädikat (der Service
+  verdrahtet den Dictionary-Store: isKnownWord + den Lowercase-Fallback für die unkapitalisierten
+  Modell-Formen) und droppt jede Completion, die das Wörterbuch nicht besitzt, VOR dem Merge —
+  eine unbekannte Completion ist das Modell, das Rauschen verstärkt, kein Wort vervollständigt.
+  Die bekannten Kasus-Formen (türkischen/dritten/steckt/sinnlos) überleben und führen; der Müll
+  stirbt (der dmm-Fall zeigt ohnehin die leere Tier-1-Liste — sauber leere Leiste statt Müll).
+  Sprachunabhängig: das Gate fragt das Wörterbuch, keine Kasus-Tabelle. Die Nutzungs-Ecke
+  ehrlich: Kolloquial-Apostroph-Formen („di'ne“) sind selten Dict-Wörter und fallen mit — sie
+  werden manuell getippt, wenn gewollt. Tests: die Gate-Pins (die unbekannte Completion droppt
+  vor dem Führungs-Slot, die bekannte führt und überlebt im tier3-Feld). Suite grün (2534
+  Tests, 0 Fehler); kein C++-Change. Bump 1.5.30 → 1.5.31 (714 → 715). Die Geräterunde liest
+  die tier3Refine llm=[...]-Zeilen: die Müll-Echos müssen weg, die Dict-bekannten Kasus-Formen
+  führen.
 Geräterunde 3 (709, History §671): die Hebel funktionieren MECHANISCH (Echo gefangen:
 echoDropped=3 bei conf=0.33; sechs von acht Antworten am Seed gestoppt, null Rollout-Decodes)
 — aber der Floor 0.10 fraß die gute Klasse: der desktop-verifizierte Kasus-Kontext liest

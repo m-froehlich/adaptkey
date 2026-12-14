@@ -1201,7 +1201,24 @@ gelöst.** Device-Runde: größtenteils bestätigt (Chips, Kontraktionen, stille
   Tests unverändert grün (2531, 0 Fehler — das Native-Interface ist unberührt); der Native-Build
   neu. Bump 1.5.28 → 1.5.29 (712 → 713). Die Geräterunde liest: das raw= ist jetzt die
   leerzeichen-verbundenen Alternativen, die ms= muss auf 200-400 ms landen, und das tier3Refine
-  llm=[...] zeigt endlich, was das Refine-Modell sagt (die „Druckers“-Frage zur Tippanlaufzeit).
+  llm=[...] zeigt endlich, was das Refine-Modell sagt (die "Druckers"-Frage zur Tippanlaufzeit).
+
+  Geräterunde 8 (714 → 1.5.31, History §676): der GARBAGE ECHO — das Nutzer-Log zeigte die
+  Completion-Amplifikation: beim Tippen von Fragmenten ("dmm", "di'''", "ft'l'", "amgrf")
+  vervollständigte das Modell den Müll treuherzig ("dmmk", "di'''nä", "ft'l'ft", "amgrössen") —
+  der Completion-Parser präpendet blind das Input — und das Refinement-Gewicht beförderte das
+  Echo auf den ERSTEN Leisten-Slot (das gemessene merged=[dmmk]: ein Müll-Chip füllte die ganze
+  Leiste). DER COMPLETION GATE: der Orchestrator nimmt ein completionKnown-Prädikat (der Service
+  verdrahtet den Dictionary-Store: isKnownWord + den Lowercase-Fallback für die
+  unkapitalisierten Modell-Formen) und droppt jede Completion, die das Wörterbuch nicht besitzt,
+  VOR dem Merge — eine unbekannte Completion ist das Modell, das Rauschen verstärkt, kein Wort
+  vervollständigt. Die bekannten Kasus-Formen (türkischen/dritten/steckt/sinnlos) überleben und
+  führen; der Müll stirbt (der dmm-Fall zeigt ohnehin die leere Tier-1-Liste — sauber leere
+  Leiste statt Müll). Sprachunabhängig: das Gate fragt das Wörterbuch, keine Kasus-Tabelle.
+  Ehrliche Nutzungs-Ecke: Kolloquial-Apostroph-Formen ("di'ne") sind selten Dict-Wörter und
+  fallen mit. Tests: die Gate-Pins. Suite grün (2534 Tests, 0 Fehler); kein C++-Change. Bump
+  1.5.30 → 1.5.31 (714 → 715). Die Geräterunde liest die tier3Refine llm=[...]-Zeilen: die
+  Müll-Echos müssen weg, die Dict-bekannten Kasus-Formen führen.
 
   Geräterunde 7 (713 → 1.5.30, History §675): das Nutzerurteil zum Alternativen-Rollout „viel
   besser — die Next-Word-Chips sind viel besser geworden, und ich glaube, sie ist sogar etwas
