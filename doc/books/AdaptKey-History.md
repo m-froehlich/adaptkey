@@ -32214,3 +32214,80 @@ engine feature, one bump per the plan. The device cycle reads the tier3Inflectio
 (request/inflect/noop/cap/skip): the corrections must land progressively behind the standing base
 chips, the amber must show exactly the corrected tail, the sentence start must never inflect, and
 the battery-saver pause must gate the loop. Push rides the user's explicit instruction.
+
+---
+
+## §682 - the casus engine's device round 2: the migrating junk was the apply wiping its predecessors and the garbage heads were the native rollout stripping the G space - both pipeline bugs fixed; the casus displacement lands (the casus-correct forms lead, the dict gate on the corrected word); M5 built; llm-casus-next-word.md removed (code + docs round, D-654)
+
+The user's 1.5.33/717 log carried two findings, and both traced to pipeline bugs the M1 desktop
+protocol could not show - plus the displacement proposal, built verbatim.
+
+**The migrating junk (the user: "komische Mue ll-Woerter als Suffix an Chips angehaengt. Die
+wandern sogar innerhalb eines kleinen Fensters von Chip zu Chip") - the APPLY bug.** The log's
+evidence: inflect=[Ende->Endedes] lands at rank 1; the NEXT verdict's apply renders [Ende, Main,
+bestenin, Anfang, ...] - "Endedes" REVERTED; then "besten" reverted the same way when
+"Anfangder" landed. Each apply rebuilt the bar from the PRISTINE captured continuations,
+replacing only the current correction's word - the previous corrections were wiped by their
+successors, so the garbage appeared to migrate chip to chip while every correction actually
+appeared and was then erased. THE FIX: the walk accumulates its state on its own thread (the
+promoted set, the fired corrections, the dropped base words) and every apply posts an IMMUTABLE
+SNAPSHOT rendering the FULL accumulated state - no correction can ever be wiped by a later one.
+
+**The garbage heads ("Endedes", "bestenin", "Anfangder", "Jahresund", "Landesist") - the G-SPACE
+bug in the native rollout.** Every head is a real sentence word the model started, minus its
+leading space: "Wir treffen uns am Ende" -> the model continues " des..." - and predictNextWords
+STRIPPED the leading space of each alternative's start piece (the alternatives rollout's
+bare-word contract for the next-word parser, a parser the M2 drop already deleted). Stripped,
+the completion parser glued the model's next sentence word onto the candidate as a HEAD. The M1
+desktop measurement never saw this class because llama-server KEEPS the space - its empty-head
+no-op semantics were 24/24 clean (History §679) - and the phone diverged exactly there. THE FIX:
+the engine keeps the leading space in the returned word (the word-extension index still reads
+the stripped body); the head rule now sees the continuation's true shape on the device - a
+leading space = the model started a new word = the no-op (the chip stays), a bare letter head =
+the word continues = the correction. The compound class ("Mainzplatz", "Landesministeriums",
+"deutschenKuenstlers") was already dying at the 3-letter head cap and keeps dying. THE NATIVE
+BUILD REBUILDS.
+
+**The dict gate (the user's call, reversing the M1 round's no-gate resolution):** the corrected
+word must be a dictionary word (isKnownWord + the lowercase fallback - the round-8
+completionKnown shape); the model's casus knowledge supplies the FORM, the dictionary decides
+what is a word; a junk head the cap cannot catch dies when the dictionary does not own the
+result. The diag line garbage=[original->corrected] shows what died.
+
+**The casus displacement (the user's proposal, verbatim: "wir sortieren die laut LLM
+kasus-korrekten Formen nach vorne, egal, ob LLM-vervollstaendigt oder bereits
+tier1-beigesteuert"):** the walk covers the DISPLAYED candidate set (the CANDIDATE_CAP 4 is
+gone - the displacement needs the back ranks evaluated; the decode budget grows to the accepted
+battery trade), and BOTH verdict classes promote their form: a fired correction whose corrected
+word the dictionary owns, AND a no-op-confirmed candidate. The promoted forms render with the
+casus displacement score (windowMax * 1.25 - walkIndex * windowMax * 0.01 - the compose path's
+tier3Weight 1.25 precedent, descending per walk order); the controller's score sort floats them
+ahead of the unconfirmed chips (the cap deaths and the garbage stay unconfirmed and sink); the
+extras' maximal score still outranks the displacement (S-08 intact). The fired base words leave
+the bar; the promoted forms dedupe case-insensitively - the corrected form that equals an
+already-delivered flexion chip leads ONCE. The amber rides the FIRES only: a corrected surface
+the tier-1 window did not offer is the D-648 LLM-only class (the M4 diff portion); a corrected
+form the window already carried stays uncoloured - the user's reading ("Amber nie etwas... das
+dict ist ja schon auf hohem Niveau" - plausible, the dict is good).
+
+**M5 built (the user: "Dann bitte bauen"):** the completion gate's PREFIX clause - a completion
+survives when the completed word is dict-known OR the typed fragment is itself a dictionary
+prefix (unigramsByPrefix(fragment.lowercase(), 1) non-empty); "Kuenstl" -> "Kuenstlerin"
+re-opens, the pure-noise fragments stay dead. The clause is input-dependent, one store query per
+request. The orchestrator's fragmentIsDictPrefix predicate (default false keeps the known-only
+gate); the service wires the store beside the completionKnown predicate.
+
+**llm-casus-next-word.md REMOVED** (the user: "kann ersatzlos entfallen. Wir haben ja erarbeitet,
+dass das zwecklos ist und keinen Mehrwert bringt") - the supersession notes ride the Spec §52/§53
+(§53 carries the SUPERSEDED banner; the settled-behavior spec section rides the round's device
+acceptance) and the Topics D-648 row (extended to the diff-portion tint).
+
+Tests: the orchestrator's M5 pins (the real-word-prefix fragment's unknown completion survives
+and leads; the pure-noise fragment keeps the known-only gate; the clause is input-dependent);
+the inflection test loses the CANDIDATE_CAP pin (the cap is the service's maxSuggestions bound
+now). Full suite green (debug variant, 2522 tests, 0 failures). Bumps: M5 1.5.34/718, the device
+round 2 1.5.35/719, each its own concluding commit. The device cycle reads the tier3Inflection
+lines: the garbage heads must be GONE (the no-ops now read where the junk glued), the promoted
+forms must lead the bar in walk order, the corrections must persist (no more reverting), and the
+displacement must float the casus-correct forms ahead of the unconfirmed. Push rides the user's
+explicit instruction.

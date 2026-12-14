@@ -4397,8 +4397,9 @@ words and which did not (the origin request verbatim: "damit ich erkennen kann, 
 dem dict oder den learnt words kommt"). The boundary is exactly that wording: the amber class is
 the LLM-ONLY class - a word the tier-1 n-gram window offered anyway stays uncoloured even when the
 model agreed with it (the agreement lifts its rank in the merge, not its colour). Works with
-today's composing-refine chips already and is the visual foundation of the finale's next-word
-chips (the plan `llm-casus-next-word.md`'s M1).
+today's composing-refine chips already and is the visual foundation of the casus engine's
+corrected chips (D-654, plan `llm-casus-engine.md`; the predecessor plan `llm-casus-next-word.md`
+was removed 2026-12-14 - the free next-word chips it described are dropped).
 
 **Mechanics.** `Suggestion` itself stays origin-free (the D-624 design decision: no origin field,
 ever). The channel is display state only: a render-only `fromLlm` flag on
@@ -4424,6 +4425,14 @@ amber (LLM origin), ordinary text for everything the dictionaries own.
 ---
 
 ## 53. The Mini-LLM Joins Next-Word Production (D-641) [Casus-Next-Word]
+
+**SUPERSEDED (2026-12-14, D-654):** this section documents the free next-word production as planned
+under `llm-casus-next-word.md` (removed) - the design went through the raw-continuation device
+rounds (§670-§676's record) and was then DROPPED entirely by the casus engine pivot (the user's
+verdict: the free next-word chips never produced a usable word). The word-end moment's settled
+behavior is the CASUS INFLECTION of the delivered chips (the plan `llm-casus-engine.md`; the
+settled-behavior spec section rides the round's device acceptance) - the amber semantics below and
+in section 52 carry over, extended to the diff portion.
 
 At the word-end moment (composing empty, the previous word just committed) the tier-3 mini-LLM is
 consulted for continuations of the running text - the plan `llm-casus-next-word.md`'s headline: the

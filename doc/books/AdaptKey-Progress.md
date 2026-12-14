@@ -1419,7 +1419,62 @@ gelöst.** Device-Runde: größtenteils bestätigt (Chips, Kontraktionen, stille
   (request/inflect/noop/cap/skip): die Korrekturen müssen progressiv hinter den stehenden
   Basis-Chips landen, das Amber muss exakt den korrigierten Schwanz zeigen, der Satzanfang
   darf nie inflektieren, und die Batteriespar-Pause muss die Schleile gate-en. Push fährt der
-  Nutzer.**
+  Nutzer.** **GERÄTERUNDE 2 (1.5.33/717, das Nutzer-Log - beides PIPELINE-BUGS, die das M1-Desktop-
+  Protokoll nicht zeigen konnte) + die VERDRÄNGUNG + M5 + die Vorgängerplan-Streichung (2026-12-14,
+  History §682): DER WANDERNDE MÜLL war der APPLY-BUG - jeder Apply baute die Leiste aus der
+  unveränderten Original-Liste neu und wischte die Vorgänger-Korrekturen weg (das Log: inflect=
+  [Ende->Endedes] landet auf Rang 1, der NÄCHSTE Apply zeigt [Ende, Main, bestenin, ...] -
+  "Endedes" revertiert; dann "besten" ebenso) - der Müll schien von Chip zu Chip zu wandern, dabei
+  erschien jede Korrektur und wurde vom Nachfolger gelöscht. FIX: der Walk akkumuliert seinen
+  Zustand auf seinem Thread (die promoted-Formen, die gefeuerten Korrekturen, die gefallenen
+  Basiswörter) und jeder Apply postet einen UNVERÄNDERLICHEN SNAPSHOT, der den vollen akkumulierten
+  Zustand rendert. DER GARBAGE-KOPF war der Ġ-SPACE-BUG im nativen Rollout: predictNextWords
+  STRIPTE das führende Leerzeichen des Startstücks (der Bare-Word-Vertrag des Next-Word-Parsers -
+  tot seit M2) - am Wortgrenzen-Rand kommt das neue Satzwort Ġ-präfixiert (" des"), gestrippt
+  klebte der Completion-Parser es als Kopf an: "Wir treffen uns am Ende" -> "Endedes", "besten" ->
+  "bestenin", "Anfang" -> "Anfangder", "Jahres" -> "Jahresund", "Landes" -> "Landesist" (jeder Kopf
+  ein echtes Satzwort des Modells, minus Leerzeichen). Die M1-Messung sah die Klasse nie, weil
+  llama-server das Leerzeichen HÄLT (24/24 saubere No-ops) - das Telefon wich genau dort ab. FIX:
+  die Engine hält das führende Leerzeichen im Rückgabewort (der Wort-Erweiterungs-Index liest
+  weiter den gestrippten Body) - die Kopfregel sieht am Gerät die wahre Fortsetzungsform: führendes
+  Leerzeichen = neues Wort = der No-op (der Chip bleibt), nackter Buchstabenkopf = das Wort
+  läuft weiter = die Korrektur. Die Kompositum-Klasse starb schon an der 3-Buchstaben-Kappe.
+  DER DICT-GATE (der Nutzer-Call, die M1-No-Gate-Entscheidung revidierend): das korrigierte Wort
+  muss ein Wörterbuchwort sein (isKnownWord + der Lowercase-Fallback - die Runde-8-Form); das
+  Kasuswissen des Modells liefert die FORM, das Wörterbuch entscheidet, was ein Wort ist; ein
+  Müll-Kopf, den die Kappe nicht fängt, stirbt, wenn das Wörterbuch das Ergebnis nicht besitzt
+  (die Diagnose garbage=[original->corrected]). DIE KASUS-VERDRÄNGUNG (der Nutzer-Vorschlag,
+  wörtlich: "wir sortieren die laut LLM kasus-korrekten Formen nach vorne, egal, ob
+  LLM-vervollständigt oder bereits tier1-beigesteuert"): der Walk deckt die ANGEZEIGTE
+  Kandidatenmenge ab (die CANDIDATE_CAP 4 entfällt - die Verdrängung braucht die hinteren Ränge;
+  das Decode-Budget wächst auf den akzeptierten Akku-Trade), und BEIDE Verdict-Klassen fördern
+  ihre Form: die gefeuerte Korrektur mit dict-bekanntem korrigiertem Wort UND der No-op-bestätigte
+  Kandidat. Die promoted-Formen rendern mit dem Verdrängungs-Score (windowMax * 1.25 - walkIndex *
+  windowMax * 0.01 - das Compose-tier3Weight-1.25-Präzedenz, fallend je Walk-Ordnung); der
+  Score-Sort des Controllers floatet sie vor die Unbestätigten (die Cap-Toten und der Müll bleiben
+  unbestätigt und sinken); die Extras' Maximal-Score übertrifft die Verdrängung weiter (S-08
+  intakt). Die gefeuerten Basiswörter verlassen die Leiste; die promoted-Formen dedupe
+  case-insensitiv - die korrigierte Form, die einer schon gelieferten Flexion entspricht ("bereits
+  tier1-beigesteuert"), führt EINMAL. Das Amber reitet nur die FIRES: eine korrigierte Fläche, die
+  das tier-1-Fenster nicht bot, ist die D-648-LLM-only-Klasse (der M4-Diff-Anteil); eine korrigierte
+  Form, die das Fenster schon trug, bleibt ungefärbt - die Nutzer-Lesung ("Amber nie etwas... das
+  dict ist ja schon auf hohem Niveau" - plausibel). M5 GEBAUT (der Nutzer: "Dann bitte bauen"): die
+  Präfix-Klausel des Completion-Gates - eine Completion überlebt, wenn das fertige Wort dict-bekannt
+  ODER das getippte Fragment selbst ein Wörterbuch-Präfix ist (unigramsByPrefix(lowercase, 1)
+  nicht-leer); "Künstl" -> "Künstlerin" öffnet wieder, die Pure-Noise-Fragmente bleiben tot; die
+  Klausel ist input-abhängig, eine Store-Abfrage je Request; das fragmentIsDictPrefix-Prädikat
+  (Default false hält das Known-only-Gate). llm-casus-next-word.md ENTFÄLLT ERSATZLOS (der Nutzer:
+  "Wir haben ja erarbeitet, dass das zwecklos ist") - die Supersession-Notizen reiten Spec §52/§53
+  (§53 trägt das SUPERSEDED-Banner; die Settled-Behavior-Spec-Sektion reitet die Geräte-Abnahme)
+  und die Topics-D-648-Zeile. Tests: die M5-Pins (die Real-Word-Präfix-Fragment-Completion
+  überlebt und führt; das Pure-Noise-Fragment hält das Known-only-Gate; die Klausel ist
+  input-abhängig); der Inflektionstest verliert den CANDIDATE_CAP-Pin. Volle Suite grün
+  (2522 Tests, 0 Fehler). DER NATIVE BUILD BAUT NEU (der C++-Ġ-Fix). Bumps: M5 1.5.34/718, die
+  Geräterunde 2 1.5.35/719, jeder eigener Abschluss-Commit. Die Geräterunde liest die
+  tier3Inflection-Zeilen: die Müll-Köpfe müssen WEG (die No-ops lesen jetzt, wo der Junk klebte),
+  die promoted-Formen müssen in Walk-Ordnung führen, die Korrekturen müssen bleiben (kein Revert
+  mehr), und die Verdrängung muss die kasus-korrekten Formen vor die Unbestätigten floaten. Push
+  fährt der Nutzer.**
 
 - **D-651 [Satzgrenze kappt die n-gram-Kette: ein committed Satz-Endzeichen (`.!?`) oder ein echter Zeilenumbruch
   räumt previousWord/previousPreviousWord, das erste Wort des Folgesatzes lernt kein Bigramm/Trigramm gegen das

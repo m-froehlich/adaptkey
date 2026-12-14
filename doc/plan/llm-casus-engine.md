@@ -5,11 +5,12 @@ the mechanic parameters decided: the head rule, the 3-letter head cap). The user
 arrived on the reach data ("Ja, M3 bauen"). M2 (the next-word drop + the sentence-start output
 suppression) and M3+M4 (the inflection engine + the amber diff) IMPLEMENTED the same day
 (History §680/§681; 2519 tests, 0 failures) — M2 pending its device cycle on 1.5.32/716, M3+M4
-pending theirs on 1.5.33/717. M5 (the gate refinement with the prefix clause) rides whichever
-round ships next. Current shipped state: 1.5.31/715 → the M2 bump 1.5.32/716 → the casus-engine
-bump 1.5.33/717. The reading list for the fresh chat: History §670-§681, the anchor
-`scratchpad/qwen3-fortsetzung-handoff.md`, this plan, and `llm-casus-next-word.md` (the superseded
-predecessor).**
+pending theirs on 1.5.33/717. M5 (the gate refinement with the prefix clause) is also IMPLEMENTED
+(the user's call to build it now). The predecessor plan `llm-casus-next-word.md` is REMOVED
+(ersatzlos, the user's call - the pivot made it pointless). Current shipped state: 1.5.31/715 →
+the M2 bump 1.5.32/716 → the casus-engine bump 1.5.33/717 → the round-2 fixes + M5 ride the next
+bumps. The reading list for the fresh chat: History §670-§682, the anchor
+`scratchpad/qwen3-fortsetzung-handoff.md`, and this plan.**
 
 Origin: the user's round-8 evaluation ("Wir treten auf der Stelle") and the clarified design (2026-12-14).
 Five device rounds of data (History §670-§676) established: the free next-word alternatives were
@@ -256,8 +257,9 @@ round ships next. Per `rules/version-bump.md`: one bump per completed feature, b
    (the prompt builder = the prime's window shape, the executor = the prime + the inflection loop, the
    confidence getter = the inflection diagnostic, the d641 setting = the inflection's own gate).
 5. **`llm-casus-next-word.md`'s fate**: the pivot supersedes its next-word semantics — move to done/ or
-   note-and-keep (the user's call; this plan references it as the superseded predecessor). — STILL OPEN
-   (the user's call; the superseded note rides its status header).
+   note-and-keep (the user's call; this plan references it as the superseded predecessor). — RESOLVED
+   (2026-12-14, the user: "kann ersatzlos entfallen"): the file is REMOVED; the supersession notes
+   ride the Spec §52/§53, the Topics D-648 row, and this plan's §7.
 6. **The corrected word's gate** (the M1 verdict's rider): does candidate+head pass the completion gate
    (completionKnown)? — RESOLVED FOR THE ROUND (M3): NO dictionary gate on the corrected word — the
    dictionary's base form being wrong in the slot is the mechanic's whole point; the head cap + the
@@ -270,8 +272,10 @@ round ships next. Per `rules/version-bump.md`: one bump per completed feature, b
 - **D-654 (Qwen3 Casus Engine)** is assigned to this plan (the Topics row rides the plan-creation
   docs commit). D-652 (Qwen3 Model Transfer) stays the runtime/runtime-transfer topic; this plan
   supersedes D-652's next-word task scope and D-652's §3.8 after-release parking of the casus feature.
-- **`llm-casus-next-word.md`** is the superseded predecessor (the casus next-word chips as free
-  generations) — this plan replaces its approach with the closed-world inflection.
+- **`llm-casus-next-word.md`** was the superseded predecessor (the casus next-word chips as free
+  generations) — this plan replaced its approach with the closed-world inflection. REMOVED
+  ersatzlos (the user's call, 2026-12-14: the pivot made it pointless); the supersession notes
+  ride the Spec §52/§53 and the Topics D-648 row.
 - **D-651** stays the sentence-boundary learning cut; this plan adds the OUTPUT suppression.
 - **D-648** stays the amber topic; this plan extends the amber semantics to the diff portion.
 - The History record: §670-§678 (the device rounds + this plan's creation round).
