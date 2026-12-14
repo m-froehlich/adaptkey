@@ -158,6 +158,7 @@ import de.froehlichmedia.adaptkey.prediction.Tier3FamilyRequest
 import de.froehlichmedia.adaptkey.prediction.Tier3Inflection
 import de.froehlichmedia.adaptkey.prediction.Tier3NextWordPrompt
 import de.froehlichmedia.adaptkey.prediction.Tier3NextWordRequest
+import de.froehlichmedia.adaptkey.prediction.GenitivePromotion
 import de.froehlichmedia.adaptkey.prediction.Tier1Confidence
 import de.froehlichmedia.adaptkey.prediction.Tier3OriginMarking
 import de.froehlichmedia.adaptkey.prediction.Tier3Orchestrator
@@ -8523,14 +8524,31 @@ class AdaptKeyService : InputMethodService() {
         // count alone) is the fastest way to confirm or rule it out against a real reported stall. Remove
         // once D-452 is closed.
         val candidatesStartedAt = SystemClock.uptimeMillis()
-        val candidates = when {
+        val baseCandidates = when {
             duringRepeat -> emptyList()
             precomputedHot != null -> precomputedHot.candidates
             precomputedExpensiveCandidates != null -> precomputedExpensiveCandidates
             else -> provider.suggestionsFor(input, previousWord, previousPreviousWord, includeExpensiveFallbacks)
         }
         val candidatesMs = SystemClock.uptimeMillis() - candidatesStartedAt
-        diag("AdaptKeySuggest") { "refreshSuggestions: candidates=${candidates.size} tookMs=$candidatesMs for input=\"$input\" duringRepeat=$duringRepeat includeExpensiveFallbacks=$includeExpensiveFallbacks" }
+        diag("AdaptKeySuggest") { "refreshSuggestions: candidates=${baseCandidates.size} tookMs=$candidatesMs for input=\"$input\" duringRepeat=$duringRepeat includeExpensiveFallbacks=$includeExpensiveFallbacks" }
+        // D-654 round 9: the DETERMINISTIC genitive promotion - the casus engine's tier-1
+        // answer for the case six device rounds proved the mini-LLM cannot judge (its own
+        // completion of "des kanz" was the ADJECTIVE "kanzlerlichen" - History §687). The
+        // determiner before the composing fragment ("des", "eines") demands the genitive;
+        // the dict delivers both forms (the genitive entry with its lemma link back to the
+        // base) - the pair collapses to the genitive form at the base's own slot and score,
+        // the base leaving the bar ("die Grundform nicht mal mehr enthalten"). Pure tier-1:
+        // instant, no decode, no LLM.
+        val candidates = if (
+            composing.isNotEmpty() && GenitivePromotion.determinerIsGenitive(
+                tokenContextBefore.trimEnd().substringAfterLast(' ', "")
+            )
+        ) {
+            GenitivePromotion.collapse(baseCandidates) { word -> dictionaryStore.entryOf(word)?.lemma }
+        } else {
+            baseCandidates
+        }
         // D-404-followup: computed from this call's own candidates above (no separate dictionary query) -
         // see ambiguousCasingChips()'s own KDoc. showSuggestions() reads the stored result. D-546: the
         // matching word(s) are no longer excluded from the ordinary candidate list - the chips take their
@@ -9716,12 +9734,22 @@ class AdaptKeyService : InputMethodService() {
         } else {
             provider.nextWordSuggestions(previous, previousPreviousWord, atSentenceStart)
         }
-        diag("AdaptKeySuggest") { "showNextWordPredictions: nextWordMs=${SystemClock.uptimeMillis() - nextWordStartedAt} count=${continuations.size}" }
+        // D-654 round 9: the deterministic genitive promotion on the word-end bar too - the
+        // committed word itself ("des", "eines") is the determiner; a delivered (base,
+        // genitive) pair collapses to the genitive at the base's own slot and score.
+        val collapsedContinuations = if (
+            previous != null && GenitivePromotion.determinerIsGenitive(previous)
+        ) {
+            GenitivePromotion.collapse(continuations) { word -> dictionaryStore.entryOf(word)?.lemma }
+        } else {
+            continuations
+        }
+        diag("AdaptKeySuggest") { "showNextWordPredictions: nextWordMs=${SystemClock.uptimeMillis() - nextWordStartedAt} count=${collapsedContinuations.size}" }
         val extraSuggestions = listOfNotNull(
             beforeCursor?.let { timeSuggestion(it) },
             beforeCursor?.let { speedUnitSuffixSuggestion(it) }
         )
-        val predictions = continuations + extraSuggestions
+        val predictions = collapsedContinuations + extraSuggestions
         controller.clear()
         controller.update("", predictions, null)
         // D-654 M3: the CASUS INFLECTION - the LLM's new word-end job after the M2 drop of the free
@@ -9732,7 +9760,7 @@ class AdaptKeyService : InputMethodService() {
         // regardless: the corrections are the pauser's reward, and a fast typist sees only the
         // instant tier-1 bar. The gates ride inside; the sentence start never inflects (the casus
         // of a sentence's first word is undeterminable - the M2 suppression's own flag).
-        dispatchTier3Inflection(previous, beforeCursor, continuations, extraSuggestions, atSentenceStart)
+        dispatchTier3Inflection(previous, beforeCursor, collapsedContinuations, extraSuggestions, atSentenceStart)
         // D-562: the tip takeover outranks this function's own content - both the fresh D-247 "Gelernt:
         // X" chip and the predictions. The takeover is momentary (tap / two-commit budget / field
         // change), and the controller state built above stays intact: the tip's tap branch restores the
