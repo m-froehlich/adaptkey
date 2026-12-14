@@ -911,8 +911,36 @@ android {
         // blocks must show on the lemma path with the base frequency, the Kabels-class promotions
         // must lead again, and the Kuckuck-class stays out. No other change - the APK follows
         // this commit. Push rides the user's explicit instruction.
-        versionCode = 722
-        versionName = "1.5.38"
+        //
+        // D-654 device round 4 (the llm-casus-engine plan, History §686; the user's third log on
+        // 1.5.38/722 + "Von den nach vorne sortierten Flexionsformen merke ich leider mal wieder
+        // gar nichts. Aber immerhin sind die Wandersuffixes weg"): the log showed the mechanic
+        // WORKING once (typing "kr" + a pause: inflect=[Krieg->Kriegs] promoted and the bar
+        // rendered [Kriegs, kraeft, ...] - the promoted form LED) and then two gaps hiding it:
+        // (1) the promotion was EPHEMERAL - the next keystroke's refresh rebuilt the bar and the
+        // promoted form vanished ~1 s after it landed; (2) the C-06 confidence gate suppressed
+        // the walk 17 TIMES at every other pause including the casus-critical "des" moments
+        // (tier-1 is CONFIDENT on the completions but the casus of the next word is exactly what
+        // tier-1 cannot answer - the plan's open call 1 prediction, now device-validated). THE
+        // FIXES: the compose walk drops the C-06 confidence gate (it fires whenever the sentence
+        // determines a casus; the C-06 DISABLED master switch, the setting, the battery-saver
+        // pause, the password field and the crash guard bound it), and the compose promotion
+        // PERSISTS (the walk's accumulated promoted forms cached with the walked fragment, every
+        // composing refresh re-riding them while they prefix-match the growing token in BOTH
+        // directions - "Teu"->"Teuf" keeps "Teufels" alive, "kre" drops "Kriegs" correctly -
+        // riding the refresh's own candidate list with the casus displacement scores so the bar
+        // AND the refine's merge carry them; the cache clears at the word-end beat and dies on
+        // any broken prefix). Code + tests committed green in the preceding commits (2523 tests,
+        // 0 failures). One bump for the device glance as its own commit, per
+        // rules/version-bump.md. Patch step within the 1.5.x scheme (1.5.38 -> 1.5.39);
+        // versionCode simply keeps counting up (722 -> 723). The device cycle reads
+        // tier3ComposeWalk: the walk must fire at the "des"-class pauses now (no more skip
+        // c06-confidence), the fired corrections must lead the typing bar AND STAY LEADING while
+        // the user keeps typing the same word (the persistence), and the promotion must die
+        // cleanly when the prefix breaks or the word commits. No other change - the APK follows
+        // this commit. Push rides the user's explicit instruction.
+        versionCode = 723
+        versionName = "1.5.39"
         // The qwen3-model-transfer round (M1/M5): the abiFilters now scope the app's OWN native library
         // (libadaptkey_llm.so, the llama.cpp runtime) - keep only the ABIs real phones use (arm64 +
         // 32-bit arm). Device testing of tier 3 therefore needs an arm device, not an x86_64 emulator.
