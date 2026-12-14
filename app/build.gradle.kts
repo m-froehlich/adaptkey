@@ -969,8 +969,40 @@ android {
         // casus completions must still lead when they land, and the raw= shows WHY the
         // "teu"-class fragments come back empty (the next round's instrument). No other change -
         // the APK follows this commit. Push rides the user's explicit instruction.
-        versionCode = 724
-        versionName = "1.5.40"
+        //
+        // D-654 device round 6 (the llm-casus-engine plan, History §688; the user's fifth log on
+        // 1.5.40/724 + "liefer mal Ergebnisse für dein Geld") - the log finally carried the PROOF:
+        // the refine's casus completion WORKS and LEADS (at "Kanz": tier3Refine llm=[Kanzlers]
+        // raw=[lers] - the model completed the fragment IN CONTEXT with the genitive - and the bar
+        // rendered [Kanzlers, Kanzel, Kanzler, ...]) - and the DEFERRED refine pass (its own
+        // richer candidate set, with the frequent "Kant") reshuffled the bar and the promoted
+        // form SANK (final=[Kant, Kanzlers, ...]): two refresh passes and two refine applies per
+        // keystroke; the second pass's candidate rebuild buried the first pass's promotion. THE
+        // FIX: the round-6 persistence mechanism RETARGETED to the signal that works - the
+        // refine's own casus completion is CACHED (lastRefinePromotions/lastRefineWalkToken,
+        // written in applyTier3Outcome when the outcome carries a non-empty tier-3 result) and
+        // every composing refresh RE-RIDES it while it prefix-matches the growing token in BOTH
+        // directions ("Kanz" -> "Kanzl" -> "Kanzle" -> "Kanzlers" keeps Kanzlers leading through
+        // every pass and every keystroke; "kre" drops "Kriegs" correctly on the prefix break);
+        // the persisted forms ride the refresh's own candidate list with the casus displacement
+        // scores, so the bar AND the refine's merge AND the deferred pass's merge all carry them
+        // (no pass can wipe the promotion any more); the cache clears at the word-end beat and
+        // dies on any broken prefix. THE SECOND FINDING (the raw= now in place): the refine's
+        // completions are UNRELIABLE - "teu" came back raw=[] twice while "Kanz" came back
+        // raw=[lers] - the user's Teufels test fails because the REFINE produced nothing; the
+        // open question for the next round is WHY the rollout returns empty at "teu"-class
+        // fragments (the native AdaptKeyLlm logcat lines are the instrument). Code + tests
+        // committed green in the preceding commits (2521 tests, 0 failures). One bump for the
+        // device glance as its own commit, per rules/version-bump.md. Patch step within the
+        // 1.5.x scheme (1.5.40 -> 1.5.41); versionCode simply keeps counting up (724 -> 725 ->
+        // 726 rides with the push-set; this bump is 726). The device cycle reads: the
+        // Kanzlers-class leads must SURVIVE the deferred pass and the following keystrokes (the
+        // persistence), the floor=[...]/no-lemma lines continue, and for the "teu"-class empty
+        // refines the native AdaptKeyLlm logcat lines (words=/tokens=/seedTop1=) are requested
+        // (the paste filter needs the tag added). No other change - the APK follows this commit.
+        // Push rides the user's explicit instruction.
+        versionCode = 726
+        versionName = "1.5.41"
         // The qwen3-model-transfer round (M1/M5): the abiFilters now scope the app's OWN native library
         // (libadaptkey_llm.so, the llama.cpp runtime) - keep only the ABIs real phones use (arm64 +
         // 32-bit arm). Device testing of tier 3 therefore needs an arm device, not an x86_64 emulator.
