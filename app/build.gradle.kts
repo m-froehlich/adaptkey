@@ -722,8 +722,29 @@ android {
         // the tier3Refine llm=[...]/merged=[...] lines (the casus chip must lead) and the ms=
         // values. No other change - the APK follows this commit. Push rides the user's explicit
         // instruction.
-        versionCode = 714
-        versionName = "1.5.30"
+        // Version bump 1.5.30 -> 1.5.31 (714 -> 715): the Qwen3 device-round-8 fix - the
+        // GARBAGE ECHO (the user's log: composing fragments like "dmm", "di'''", "ft'l'",
+        // "amgrf" produced completions "dmmk", "di'''nae", "ft'l'ft", "amgroessen" - the model
+        // continues ANY fragment with a plausible letter, the completion parser blindly
+        // prepends the input, and the refinement weight promoted the echo to the bar's FIRST
+        // slot (the measured merged=[dmmk] bar - one garbage chip filling the whole bar).
+        // THE COMPLETION GATE: the orchestrator takes a completionKnown predicate (the service
+        // wires the dictionary store: isKnownWord + the lowercase fallback for the model's
+        // uncapitalised forms) and drops every completion the dictionary does not own before
+        // the merge - an unknown completion is the model amplifying noise, not completing a
+        // word. The known casus-aware completions (tuerkischen/dritten/steckt/sinnlos) survive
+        // and lead; the garbage dies (the dmm case shows the tier-1 list anyway, which was
+        // empty for the fragment). Language-independent: the gate asks the dictionary, not a
+        // casus table. Code + tests committed green in the preceding commits (2535 tests, 0
+        // failures - the gate pins: the unknown completion dropped before it can lead, the
+        // known one passes and leads); the native build unchanged (no C++ change). One bump
+        // for the device glance as its own commit, per rules/version-bump.md. Patch step
+        // within the 1.5.x scheme (1.5.30 -> 1.5.31); versionCode simply keeps counting up
+        // (714 -> 715). The device cycle reads the tier3Refine llm=[...] lines: the garbage
+        // echoes must be gone, the dict-known casus forms must lead. No other change - the
+        // APK follows this commit. Push rides the user's explicit instruction.
+        versionCode = 715
+        versionName = "1.5.31"
         // The qwen3-model-transfer round (M1/M5): the abiFilters now scope the app's OWN native library
         // (libadaptkey_llm.so, the llama.cpp runtime) - keep only the ABIs real phones use (arm64 +
         // 32-bit arm). Device testing of tier 3 therefore needs an arm device, not an x86_64 emulator.
