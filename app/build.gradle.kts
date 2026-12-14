@@ -743,8 +743,31 @@ android {
         // (714 -> 715). The device cycle reads the tier3Refine llm=[...] lines: the garbage
         // echoes must be gone, the dict-known casus forms must lead. No other change - the
         // APK follows this commit. Push rides the user's explicit instruction.
-        versionCode = 715
-        versionName = "1.5.31"
+        //
+        // D-654 M2 (the llm-casus-engine plan, History §680): the word-end drop + the
+        // sentence-start output suppression. The free next-word LLM chips are DROPPED
+        // completely (the user's verdict on five device rounds of data) - the word-end
+        // moment is pure tier-1 (the learned bigrams/trigrams + dictionary stand instantly,
+        // zero LLM decodes, nothing async fires), and the inert machinery was removed per
+        // the code's actual shape (the dispatch/apply pair, the next-word parser + the
+        // echo/loop filters + their tests, the provider seam's predictNextWord task,
+        // Tier3Decoding.NEXT_WORD, the request sequence, the D-641 amber next-word tip -
+        // the word-end bar carrying zero LLM words is now STRUCTURAL). The sentence-start
+        // OUTPUT suppression: nextWordSuggestions' atSentenceStart flag answers an empty
+        // list before any store query, derived from the same SentenceBoundary derivation
+        // the D-651 cut asks - the D-651 legacy cross-sentence rows never surface at a
+        // sentence start. Code + tests committed green in the preceding commits (2499
+        // tests, 0 failures - the count drops with the removed dead pins); no C++ change.
+        // One bump for the device glance as its own commit, per rules/version-bump.md.
+        // Patch step within the 1.5.x scheme (1.5.31 -> 1.5.32); versionCode simply keeps
+        // counting up (715 -> 716). The device cycle reads the tier3NextWord dropped= line
+        // at every word end (no request lines, no ms=/raw=), the
+        // sentenceStartSuppressed line where a non-null previous word meets a boundary,
+        // the word-end bar pure tier-1 (instant) and the sentence start carrying zero
+        // bigram rows. No other change - the APK follows this commit. Push rides the
+        // user's explicit instruction.
+        versionCode = 716
+        versionName = "1.5.32"
         // The qwen3-model-transfer round (M1/M5): the abiFilters now scope the app's OWN native library
         // (libadaptkey_llm.so, the llama.cpp runtime) - keep only the ABIs real phones use (arm64 +
         // 32-bit arm). Device testing of tier 3 therefore needs an arm device, not an x86_64 emulator.
