@@ -939,8 +939,38 @@ android {
         // the user keeps typing the same word (the persistence), and the promotion must die
         // cleanly when the prefix breaks or the word commits. No other change - the APK follows
         // this commit. Push rides the user's explicit instruction.
-        versionCode = 723
-        versionName = "1.5.39"
+        //
+        // D-654 device round 5 (the llm-casus-engine plan, History §687; the user's fourth log
+        // on 1.5.39/723 + "Sieht für mich ehrlich gesagt unverändert aus. Bei keinem Test wird
+        // eine Genitivform vor die Grundform geschoben") - the structural diagnosis and three
+        // corrections: (1) THE M5 PREFIX CLAUSE REVERTED - with the clause active for every
+        // prefix fragment, the model's amplifications survived the completion gate and rode the
+        // tier3Weight to the FRONT of the typing bar (tier3Refine llm=[buchbaus] LEADING at
+        // "bu", llm=[Dzplatz] LEADING at "Di", llm=[bundeskannischen] LEADING, llm=[kariösen],
+        // llm=[kauflosen]) - the round-8 garbage echo class back at the top; the gate back to
+        // known-only (the OOV question stays parked with data - the device data now CONFIRMS the
+        // plan's original parking: the OOV completion class IS the noise class). (2) THE
+        // COMPOSE WALK REMOVED - the fire signal is the wrong instrument: EVERY logged fire was
+        // a WRONG correction (teure->teurem, the DATIVE after "des"; Wien->Wiener, irrelevant at
+        // rank 2; Krieg->Kriegs after "am"), while the model NOOPPED the correct forms (Teufels,
+        // Krieges, Kreises) - the fire cannot rank the already-correct forms; the compose-mode
+        // casus sorting returns to the REFINE's own displacement (the round-7 mechanism, the
+        // only signal that ever worked: the model's argmax completion of the fragment IN
+        // CONTEXT - Tages/dritten/Dienstag all LED). (3) THE REFINE GAINS ITS RAW DIAGNOSTIC
+        // (Tier3Result.raw + the tier3Refine line raw=[...]): the llm=[] answers were
+        // undiagnosable without it - the refine's completion reliability is THE open question
+        // for the compose-mode casus sorting. The word-end walk stays (verified again: noops/
+        // caps change nothing, "Landes" kept its rank, the floor wired). Code + tests committed
+        // green in the preceding commits (2521 tests, 0 failures). One bump for the device
+        // glance as its own commit, per rules/version-bump.md. Patch step within the 1.5.x
+        // scheme (1.5.39 -> 1.5.40); versionCode simply keeps counting up (723 -> 724). The
+        // device cycle reads tier3Refine WITH raw=[...]: the buchbaus/Dzplatz-class garbage must
+        // be GONE from the leading slots (the gate back to known-only), the Tages/dritten-class
+        // casus completions must still lead when they land, and the raw= shows WHY the
+        // "teu"-class fragments come back empty (the next round's instrument). No other change -
+        // the APK follows this commit. Push rides the user's explicit instruction.
+        versionCode = 724
+        versionName = "1.5.40"
         // The qwen3-model-transfer round (M1/M5): the abiFilters now scope the app's OWN native library
         // (libadaptkey_llm.so, the llama.cpp runtime) - keep only the ABIs real phones use (arm64 +
         // 32-bit arm). Device testing of tier 3 therefore needs an arm device, not an x86_64 emulator.
