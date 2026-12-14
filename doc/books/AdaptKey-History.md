@@ -32378,3 +32378,44 @@ green (debug variant, 2523 tests, 0 failures); no C++ change. Bump 1.5.37/721 ri
 concluding commit. The device cycle reads the floor=[...] lines: the Torsos-class blocks must show
 with their frequencies (the tuning instrument), and the Teufels/Professors-class promotions must
 still lead. Push rides the user's explicit instruction.
+
+---
+
+## §685 - the promotion frequency resolves through the LEMMA LINKS (their first production use): the LLM finds the flexion form, the lemma link finds the base form, and the BASE form carries the robust frequency - the surface floor's systematic bias against declined forms is gone, and the gate widens where it should while the failure class stays blocked (code round, D-654)
+
+The user's refinement of the frequency floor (the follow-up to §684's rescue anchor): "Wir haben
+doch wunderbare Lemma-Links, die wir bisher noch fuer nichts nutzen. Heute ist der Tag, an dem wir
+das tun. Das LLM findet die Flexionsform. Ueber die Lemma-Links finden wir die Grundform. Und von
+der Grundform nehmen wir uns eine belastbare Frequenz. Existiert kein Lemma-Link, nehmen wir halt
+die Flexionsform. Anschliessend wenden wir das Frequenz-Gate an, allerdings abhaengig davon, ob
+wir eine Flexion haben und die Grundform."
+
+THE ASSESSMENT (why it helps): the surface floor carried a systematic bias - declined forms are
+rarer than their base (Zipf), so the floor blocked legitimate corrections ("Kabels" 22, whose
+lemma "Kabel" sits at 270) while the base form's frequency is the word's true relevance. The
+lemma resolution fixes exactly that: the gate widens where it should (Kabels->Kabel 270 now
+promotes) and stays closed where it must (Torsos->Torso 33 still blocked - the dict LINKS the
+form, and the base is genuinely rare; Kuckuck 19 ditto).
+
+THE MECHANIC (both walks, the word end and the compose pause): the promotion branch resolves
+store.entryOf(corrected)?.lemma (the D-412 build-time bundled links + the D-404 learned links -
+their first production use; the family generation's parking left them idle) -> the gated frequency
+is frequencyOf(lemma) with the gate's own lowercase fallback; NO link -> frequencyOf(flexion) (the
+conservative path). The same 50 floor applies to whichever source; the FLOOR diag line carries the
+PATH (floor=[original->corrected lemma=X freq=N] vs floor=[... no-lemma freq=N]) - the device
+round's per-path tuning instrument if the data demands separate thresholds.
+
+THE CALIBRATION (the real German dict's own data, measured 2026-12-14, the lemma path): the
+failure class sits below the floor - Torsos->Torso 33, Kuckuck 19; the legitimate casus
+corrections sit above it - Kabels->Kabel 270, Teufels->Teufel 344, Professors->Professor 873,
+Mondes->Mond 961, Kindes->Kind 1540, Tages->Tag 4879, Wortes->Wort 4084, Landes->Land 9335. The
+gap under the lemma scheme is WIDE (33 -> 270) - the surface floor's gap was razor-thin (33 ->
+51).
+
+Tests: the Tier3InflectionTest floor pin updated (the boundaries under the lemma scheme: above 33
+- Torso, the failure class's max; at or below 270 - Kabel, the good class's lemma min). Full suite
+green (debug variant, 2523 tests, 0 failures); no C++ change. Bump 1.5.38/722 rides its own
+concluding commit. The device cycle reads the floor=[... lemma=... / no-lemma ...] lines: the
+Torsos-class blocks must show on the lemma path with the base frequency, the Kabels-class
+promotions must lead again, and the Kuckuck-class stays out. Push rides the user's explicit
+instruction.

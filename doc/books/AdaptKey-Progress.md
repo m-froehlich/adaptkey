@@ -1537,7 +1537,34 @@ gelöst.** Device-Runde: größtenteils bestätigt (Chips, Kontraktionen, stille
   Suite grün (2523 Tests, 0 Fehler); keine C++-Änderung. Bump 1.5.37/721 reitet seinen eigenen
   Abschluss-Commit. Die Geräterunde liest die floor=[...]-Zeilen: die Torsos-Klasse-Blöcke müssen
   mit ihren Frequenzen zeigen (das Abstimm-Instrument), und die Teufels/Professors-Klasse muss
-  weiterhin führen. Push fährt der Nutzer.**
+  weiterhin führen. Push fährt der Nutzer.** **DIE LEMMA-VERFEINERUNG (der Nutzer-Call auf den
+  Floor, History §685: "Wir haben doch wunderbare Lemma-Links, die wir bisher noch für nichts
+  nutzen. Heute ist der Tag, an dem wir das tun. Das LLM findet die Flexionsform. Über die
+  Lemma-Links finden wir die Grundform. Und von der Grundform nehmen wir uns eine belastbare
+  Frequenz. Existiert kein Lemma-Link, nehmen wir halt die Flexionsform. Anschließend wenden wir
+  das Frequenz-Gate an, allerdings abhängig davon, ob wir eine Flexion haben und die
+  Grundform."): die Floor-Frequenz löst jetzt über die LEMMA-LINKS auf - ihre ERSTE produktive
+  Nutzung (die D-412-Build-Links des gebündelten Dicts + die D-404-Learned-Links; die
+  Familien-Generierung lag geparkt, die Links saßen brach). DIE BEGRÜNDUNG (warum es hilft): die
+  Surface-Floor trug eine systematische Bias - Beugungsformen sind seltener als ihr Grundwort
+  (Zipf), also blockierte sie legitime Korrekturen ("Kabels" 22, dessen Lemma "Kabel" bei 270
+  sitzt); die Grundform-Frequenz ist die wahre Relevanz des Worts. DIE MECHANIK (beide Walks):
+  die Promotion-Zweige lösen store.entryOf(corrected)?.lemma -> die gate-te Frequenz ist
+  frequencyOf(lemma) mit dem Lowercase-Fallback des Gates; OHNE Link -> frequencyOf(Flexion) (der
+  konservative Pfad); derselbe Floor 50 auf beiden Pfaden; die FLOOR-Diagnosezeile trägt den PFAD
+  (floor=[original->corrected lemma=X freq=N] vs floor=[... no-lemma freq=N]) - das
+  Abstimm-Instrument der Geräterunde für separate Schwellen, falls die Daten sie verlangen. DIE
+  KALIBRIERUNG (die echte deutsche dict.tsv, 2026-12-14, der Lemma-Pfad): die Fail-Klasse unter
+  der Schwelle - Torsos->Torso 33, Kuckuck 19; die legitimen Kasus-Korrekturen darüber -
+  Kabels->Kabel 270, Teufels->Teufel 344, Professors->Professor 873, Mondes->Mond 961,
+  Kindes->Kind 1540, Tages->Tag 4879, Wortes->Wort 4084, Landes->Land 9335. Die Lücke unter dem
+  Lemma-Schema ist BREIT (33 -> 270) - die Surface-Lücke war haarschmalzig (33 -> 51). Tests: der
+  Floor-Pin aktualisiert (die Grenzen unter dem Lemma-Schema: über 33 - Torso; at/below 270 -
+  Kabel, die Gut-Klassen-Unterkante). Volle Suite grün (2523 Tests, 0 Fehler); keine C++-Änderung.
+  Bump 1.5.38/722 reitet seinen eigenen Abschluss-Commit. Die Geräterunde liest die
+  floor=[... lemma=... / no-lemma ...]-Zeilen: die Torsos-Klasse muss auf dem Lemma-Pfad mit der
+  Grundform-Frequenz blocken, die Kabels-Klasse muss wieder führen, und die Kuckuck-Klasse bleibt
+  draußen. Push fährt der Nutzer.**
 
 - **D-651 [Satzgrenze kappt die n-gram-Kette: ein committed Satz-Endzeichen (`.!?`) oder ein echter Zeilenumbruch
   räumt previousWord/previousPreviousWord, das erste Wort des Folgesatzes lernt kein Bigramm/Trigramm gegen das
