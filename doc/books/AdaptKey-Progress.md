@@ -1297,6 +1297,42 @@ gelöst.** Device-Runde: größtenteils bestätigt (Chips, Kontraktionen, stille
   Sektion (beschrieb die gelöschten Assets) flog mit derselben Hand. Volle Suite grün
   (Debug-Variante). Der erste Qwen3-F-Droid-Release fährt ohne jede ONNX-Spur.
 
+- **D-654 [Qwen3 Casus Engine - das Wortende geht LLM-frei (tier-1 besitzt die Leiste sofort), das LLM
+  wird der KASUS-MOTOR: es bekommt exakt die gelieferten Kandidaten (geschlossene Welt, erfindet
+  nichts) und liefert sie im Satz-Kasus progressiv zurück ("Das ist das Werk des Teufel" ->
+  "Teufels"; der leere Kopf = der No-op), das Amber markiert den DIFF-ANTEIL des korrigierten Chips,
+  die Compose-Completion bleibt wie shipped (Gate + Kasus-Verdrängung), der Satzanfang gibt nie
+  Bigramm-Zeilen aus (die D-651-Legacy-Zeilen werden Output-seitig unterdrückt); die freien
+  Next-Word-Chips sind GESTRICHEN] - M1 GEMESSEN (2026-12-14, History §679, der §669-Diskurs: kein
+  Code vor der Messung): llama-server /completion, greedy, die exakte Telefon-Datei Q4_K_M, 4
+  Threads, 56 Frames über vier Pässe (das Mess-Skript `scratchpad/casus_m1_verify.py`, die TSVs in
+  `scratchpad/casus_m1_qwen3*.tsv`), der Frame = Aktivezeile + " " + Kandidat, der Kopf = der
+  führende Buchstabenlauf der greedy-Fortsetzung (leer = No-op). DIE TABELLE: die NO-OP-KLASSE
+  24/24 SAUBER (jede korrekte Form liest als leerer Kopf - Teufels/Hauses/Geldes/Buches/den Teufel/
+  dem Mann/mit den Kindern/am Dienstag... - NULL Fehlfeuer, die Sicherheitseigenschaft); die
+  KORREKTUR-KLASSE 8/31 echte Kasus (26%): Kind/Tod/Kabel/Geld/Buch/Land/Wort/Mond -> -es/-s, die
+  einsilbige Genitiv-Klasse feuert zuverlässig (exakt die Runde-7-Falschklasse Tod/Teil/Tag); die
+  KOMPOSITUM-KLASSE 10/31 (32%) - das Modell vollendet statt zu beugen (Reißverschluss->"brett",
+  Tag->"esschirms", Vater->"lands", Staat->"ssystems"...) mit Köpfen ab 4 Buchstaben ->
+  **MECHANIK-PARAMETER: die Kopf-Kappe liegt bei 3 Buchstaben** (alle deutschen Kasusendungen
+  -s/-es/-n/-en/-e/-er/-ern passen, die Komposita starten bei 4 - die Kappe tötet 10/10 Komposita
+  und hält 8/8 echte Korrekturen); die NO-FIRE-KLASSE 13/31 (42%) - das Modell AKZEPTIERT den
+  Kandidaten (die Null-s-Genitive "des Teufel/Haus/Auto/Klavier/Drucker", der Dativ-Plural "mit den
+  Kinder" ohne -n) - **das KOPFBEISPIEL DES PLANS ("des Teufel" -> "Teufels") FEUERT NICHT** (der
+  Null-s-Genitiv ist belegtes Deutsch; greedy wählt die Satz-Fortsetzung ", der sich in der Nacht
+  ..."); die PROBEN: der überflektierte Kandidat ("dem Mannes") erzeugt ein Kompositum
+  ("Manneshaus", stirbt an der Kappe - die Kopfergel ist append-only, dokumentierte Grenze), die
+  D-651-Satzanfangs-Formen produzieren Beliebiges ("! Ich hatte...", ein ENGLISCHES "'s disease is
+  caused by...") - das §3.3-Inflektions-Verbot am Satzanfang ist bestätigt nötig. Timing ~140-170 ms
+  je Frame (Prefill + 1-2 Decode-Tokens; die Telefon-Projektion bleibt die Plan-Schätzung 200-300 ms
+  je Kandidat). DER URTEIL: QUALIFIZIERTES GO für M3 - sicher (24/24 No-ops sauber, kein Chip bricht,
+  die Komposita sterben an der Kappe) und eine echte Klasse korrigierend; die Reichweite ist ehrlich
+  (~26% der Falsch-Form-Frames feuern, die Kopfklasse nicht) - der Nutzer entscheidet über diese
+  Reichweite vor dem M3-Code; M2 (das Next-Word-Drop + die Satzanfangs-Unterdrückung, eigener Bump
+  1.5.32/716) ist entschieden und fährt unabhängig. Das Gate der korrigierten Form (completionKnown
+  über candidate+head?) reitet die M3-Offenen-Calls. Docs-only - kein Code, kein Bump; Push fährt der
+  Nutzer.**
+
 - **D-651 [Satzgrenze kappt die n-gram-Kette: ein committed Satz-Endzeichen (`.!?`) oder ein echter Zeilenumbruch
   räumt previousWord/previousPreviousWord, das erste Wort des Folgesatzes lernt kein Bigramm/Trigramm gegen das
   letzte Wort des Vorgängersatzes; die Schnitt-Frage ist wörtlich die der Auto-Caps-Bewaffnung (`sentenceStartBefore`

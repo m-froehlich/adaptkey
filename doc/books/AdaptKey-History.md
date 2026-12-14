@@ -32036,3 +32036,63 @@ new plan); `qwen3-model-transfer.md`'s status header was rebuilt cleanly (the ac
 paragraphs re-ordered chronologically, the pivot note leading) and carries the pivot note.
 
 Docs-only - no code, no bump; push rides the user's explicit instruction.
+---
+
+## §679 - the casus engine's M1 measured on the desktop: the no-op class is perfect (24/24, zero false fires), the -s/-es genitive class fires (8/31), the compound completions die by a 3-letter head cap, the headline zero-s masculines do NOT fire - the mechanic is safe, its reach honest (docs round, D-654)
+
+The llm-casus-engine plan's M1 (the desktop inflection verification, the section-669 discipline: no
+code before it) ran against the phone's exact Q4_K_M file over llama-server /completion (greedy,
+4 threads, n_ctx 512, no trailing space - the G rule), 56 frames over four passes, the harness
+scratchpad/casus_m1_verify.py with the per-frame TSVs in scratchpad/casus_m1_qwen3*.tsv. The frame
+is the plan's closed-world splice: the current line + " " + the delivered candidate; the greedy
+continuation's leading letter run is the head; an empty head (the continuation starts with a space
+or punctuation) is the no-op.
+
+**The no-op class: 24/24 CLEAN - the mechanic's safety property.** Every already-correct form read
+as the empty head: "des Jahres/Kabels/Professors/Teufels/Hauses/Geldes/Buches/Autos/Klavieres/
+Staats/Wortes", "der Kunst/der Leute/der Sonne/der Kuehe", "den Teufel", "dem Teufel", "dem Mann",
+"mit den Kindern", "am Dienstag", "das Buch". ZERO false fires in 56 frames: a correct chip is
+never touched.
+
+**The correction class: 8/31 real casus (26%).** The fired heads are exactly the plan's shape -
+Kind->es, Tod->es, Kabel->s, Geld->es, Buch->es, Land->es, Wort->es, Mond->es: the monosyllabic
+-es/-s genitive class fires reliably (the exact class the round-7 device log reported as wrong:
+Tod/Teil/Tag as base forms in genitive slots), each with its control no-op twin reading clean.
+
+**The compound-completion class: 10/31 (32%).** Given a bare noun after "des", the model often
+completes a COMPOUND instead of appending the casus ending: Reissverschluss->"brett",
+Tag->"esschirms", Vater->"lands", Staat->"ssystems", Erfolg->"swerts", Garten->"baus",
+Kaffee->"bieres", Buerger->"lichen", Wein->"bieres", Lehrer->"lehrers". Every such head is >= 4
+letters, every real correction's head is 1-2 letters - the table decided the MECHANIC PARAMETER:
+**the head cap is 3 letters** (all German casus endings fit: -s, -es, -n, -en, -e, -er, -ern;
+the compound class starts at 4), killing 10/10 compounds while keeping 8/8 real corrections. The
+completion cap stays WORD_COMPLETION_TOKEN_CAP=4 (every fired head arrived within 1-2 tokens).
+
+**The no-fire class: 13/31 (42%) - the honest reach.** The model ACCEPTS the candidate: the
+zero-s-genitive masculines ("des Teufel" across three carriers, "des Haus" x2, "des Auto",
+"des Klavier", "des Drucker", "des Nachbar", "des Junge"), the dative plural ("mit den Kinder" -
+no "n" fires), "des Leben", "des Wissen". The plan's HEADLINE example ("Das ist das Werk des
+Teufel" -> "Teufels") belongs to this class: the model continues with a relative clause (",
+der sich in der Nacht...") instead of the -s - the zero-s genitive is attested German it has read
+often enough, and greedy decoding picks the sentence continuation over the correction. The chip
+stays as delivered: honest no-change, never a break.
+
+**The probes:** the over-inflected candidate ("dem Mannes") made the model go compound
+("Manneshaus") - dies by the head cap, the chip stays; the head rule is append-only, a wrongly-
+overinflected candidate is not correctable in v1 (documented limitation). The D-651 sentence-start
+shapes produced arbitrary continuations ("Teufel" -> "! Ich hatte so viel zu tun...", the bare
+"Teufel" -> an ENGLISH "'s disease is caused by a mutation...") - the plan's 3.3 no-inflection
+gate at sentence starts is confirmed necessary. The Qwen2.5-0.5B candidate was deliberately NOT
+re-measured (History §677's casus-parity verdict covers the model-class question; the phone file
+is the decision basis).
+
+**The verdict (the table decides, per the plan): QUALIFIED GO for M3.** Safe (24/24 no-ops clean,
+zero broken chips, the compound class dies by the cap) and correcting a real class (the -s/-es
+genitive). The reach is honest: ~26% of wrong-form frames fire; the headline class does not. The
+user decides on this reach before the M3 code lands; M2 (the next-word drop + the sentence-start
+output suppression) is decided and proceeds regardless. The corrected word's own gate (whether
+candidate+head must pass the completion gate - the dict owns some declined forms, the section-675
+tuerkischen/kaufmännischen precedent, but the Teufels/Todes class may not be dict-known) rides the
+M3 round's open calls.
+
+Docs-only - no code, no bump; push rides the user's explicit instruction.

@@ -1,11 +1,13 @@
 # AdaptKey — Plan: the LLM Casus Engine — the next-word drop, the casus inflection of the delivered chips, the amber diff
 
-**Status: OPEN — plan created 2026-12-14 (D-654). The design decisions are MADE (the user, 2026-12-14, in the
-round-8 evaluation — see §1); the implementation starts in a fresh chat with M1 (the desktop inflection
-verification — no code before M1). Current shipped state: 1.5.31/715. Next version: 1.5.32/716. The reading
-list for the fresh chat: History §670-§678 (the whole Qwen3 device-round record), the anchor
-`scratchpad/qwen3-fortsetzung-handoff.md`, this plan, and `llm-casus-next-word.md` (the superseded
-predecessor).**
+**Status: OPEN — plan created 2026-12-14 (D-654). M1 (the desktop inflection verification) MEASURED
+the same day — the reliability table and its verdict live in §4/M1 below; the mechanic parameters are
+decided (the head rule, the 3-letter head cap), the M3 go is QUALIFIED and rides the user's call on
+the honest reach (the -s/-es class fires, the zero-s-genitive masculines do not). M2 is the next
+step (its own bump 1.5.32/716). Current shipped state: 1.5.31/715. Next version: 1.5.32/716. The
+reading list for the fresh chat: History §670-§679 (the whole Qwen3 device-round record + the M1
+measurement), the anchor `scratchpad/qwen3-fortsetzung-handoff.md`, this plan, and
+`llm-casus-next-word.md` (the superseded predecessor).**
 
 Origin: the user's round-8 evaluation ("Wir treten auf der Stelle") and the clarified design (2026-12-14).
 Five device rounds of data (History §670-§676) established: the free next-word alternatives were
@@ -120,6 +122,61 @@ Q4_K_M file, 4 threads), the frame splices against the current note context:
 The reliability table (per frame: the correction, the no-op, the miss) decides the M3 go and the
 mechanic's parameters (the completion cap, the head rule). The Qwen2.5-0.5B candidate (History §677)
 can ride the same table if wanted.
+
+**MEASURED (2026-12-14, the §669 discipline honoured — the harness: `scratchpad/casus_m1_verify.py`,
+the TSVs `scratchpad/casus_m1_qwen3*.tsv`; llama-server /completion, greedy, the phone's exact
+Q4_K_M file, 4 threads, n_ctx 512, no trailing space (the Ġ rule); 56 frames over four passes).**
+The frame: the current line + " " + the candidate, the greedy continuation's leading letter run is
+the head (empty head = the no-op).
+
+**The reliability table (the verdict rows):**
+- **The no-op class: 24/24 CLEAN.** Every already-correct form read as the empty head — "des
+  Jahres/Kabels/Professors/Teufels/Hauses/Geldes/Buches/Autos/Klavieres/Staats/Wortes/Kabels",
+  "der Kunst/der Leute/der Sonne/der Kühe", "den Teufel", "dem Teufel", "dem Mann", "mit den
+  Kindern", "am Dienstag", "das Buch". ZERO false fires: the mechanic never touches a correct
+  chip. This is the mechanic's safety property.
+- **The correction class: 8/31 real casus (26%).** The fired heads are exactly the plan's shape —
+  Kind->es, Tod->es, Kabel->s, Geld->es, Buch->es, Land->es, Wort->es, Mond->es: the monosyllabic
+  -es/-s genitive class fires reliably, each with its control no-op twin reading clean.
+- **The compound-completion class: 10/31 (32%).** Given a bare noun after "des", the model often
+  completes a COMPOUND instead of appending the casus ending: Reißverschluss->"brett",
+  Tag->"esschirms", Vater->"lands", Staat->"ssystems", Erfolg->"swerts", Garten->"baus",
+  Kaffee->"bieres", Bürger->"lichen", Wein->"bieres", Lehrer->"lehrers". Every such head is >= 4
+  letters.
+- **The no-fire class: 13/31 (42%).** The model ACCEPTS the candidate: the zero-s-genitive
+  masculines ("des Teufel" x3 carriers, "des Haus" x2, "des Auto", "des Klavier", "des Drucker",
+  "des Nachbar", "des Junge"), the dative plural ("mit den Kinder" — no "n"), "des Leben",
+  "des Wissen". The user's HEADLINE example ("des Teufel" -> "Teufels") belongs to this class:
+  the model continues with a relative clause (", der sich in der Nacht...") instead of the -s.
+  The chip stays as delivered — honest no-change, never a break.
+- **The over-inflected probe** ("dem Mannes"): the model went compound ("Manneshaus") — dies by
+  the head cap -> the chip stays. The head rule is append-only: a wrongly-overinflected candidate
+  is not correctable in v1. Documented limitation.
+- **The D-651 sentence-start shapes**: arbitrary continuations ("Teufel" -> "! Ich hatte so viel
+  zu tun..." / the bare "Teufel" -> an ENGLISH "'s disease is caused by...") — the model does
+  something arbitrary at a sentence start. The §3.3 no-inflection gate is confirmed necessary.
+- **Timing**: ~140-170 ms per frame on the desktop (prefill + 1-2 decode tokens); the phone
+  projection stays the plan's ~200-300 ms per candidate (1 decode + the head).
+
+**The mechanic parameters DECIDED by the table:**
+1. **The head rule stands**: the continuation's leading letter run; an EMPTY head (space/
+   punctuation) = the no-op, the chip stays.
+2. **The head cap: 3 letters.** All German casus endings fit (-s, -es, -n, -en, -e, -er, -ern);
+   every compound-completion head starts at 4 ("baus" is the shortest) — the cap kills the whole
+   compound class (10/10) and keeps every real correction (8/8 heads are 1-2 letters).
+3. **The completion cap**: 1-2 tokens in every fired frame — WORD_COMPLETION_TOKEN_CAP=4 applies
+   unchanged.
+4. **The corrected word's gate** rides the M3 round's open calls: whether candidate+head must pass
+   the completion gate (the dict does own some declined forms — the §675 türkischen/kaufmännischen
+   precedent — but the Teufels/Todes class may not be dict-known; a too-strict gate starves the
+   mechanic).
+
+**The M3 go verdict: QUALIFIED GO.** The mechanic is SAFE (24/24 no-ops clean, zero broken chips,
+the compound class dies by the cap) and it corrects a real class (the -s/-es genitive, the exact
+class the round-7 device log reported: Tod/Teil/Tag as base forms in genitive slots). The honest
+reach: ~26% of wrong-form frames fire; the headline "Teufel->Teufels" class does NOT (the model
+accepts the zero-s genitive it has read often enough). The user decides on this reach before the
+M3 code lands; M2 (the drop + the suppression) is decided and proceeds regardless.
 
 ### M2 — the next-word drop + the sentence-start suppression
 - `dispatchTier3NextWordRequest` short-circuits (the gates/log lines document the drop — the word-end
