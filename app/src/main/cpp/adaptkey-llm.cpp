@@ -585,6 +585,16 @@ Java_de_froehlichmedia_adaptkey_prediction_llama_LlamaJni_predictNextWords(
             }
             std::string word(pieceBuf.data() + start, (size_t) nPiece - start);
             bool complete = !bodyCanContinue(word);
+            // D-654 round 2 (the device log): the returned word KEEPS its leading space when the
+            // start piece carried one (the Ġ convention - a NEW word at a word boundary). The
+            // alternatives rollout stripped it for the next-word parser's bare-word contract; that
+            // parser is gone (the M2 drop), and the refine/inflection reader NEEDS the space: the
+            // inflection's head rule reads "the continuation starts with a space/punctuation = the
+            // no-op" (the model started a NEW word - the M1 desktop semantics, 24/24 clean). The
+            // stripped space glued the model's next sentence word onto the candidate as a garbage
+            // head ("Wir treffen uns am Ende" -> "Endedes", "besten" -> "bestenin" - the device
+            // round's migrating junk). The body-index check below still reads the stripped body.
+            bool spaceLed = start > 0;
             int completions = 0;
             if (!complete) {
                 // The word can continue mid-word (the tokenizer owns a longer body): decode
@@ -643,6 +653,9 @@ Java_de_froehlichmedia_adaptkey_prediction_llama_LlamaJni_predictNextWords(
                 continue;
             }
             if (!out.empty()) {
+                out += ' ';
+            }
+            if (spaceLed) {
                 out += ' ';
             }
             out += word;

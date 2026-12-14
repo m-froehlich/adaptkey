@@ -21,11 +21,13 @@ package de.froehlichmedia.adaptkey.prediction
  *   all carried heads >= 4 letters - so the HEAD CAP of 3 letters kills 10/10 of them while
  *   keeping 8/8 of the real corrections (every German casus ending fits: -s, -es, -n, -en, -e,
  *   -er, -ern; the shortest compound head measured was 4).
- * The corrected word deliberately passes NO dictionary gate: the whole point is that the
- * dictionary's base form is wrong in the slot - the model's casus knowledge is the value, the
- * amber diff (M4) makes the correction visible, and the tap-commit is deliberate (the M1 open
- * call resolved for the round: a completionKnown gate would starve the mechanic, since the
- * declined forms - Teufels/Todes class - are largely not dict entries).
+ * The corrected word passes the DICTIONARY GATE (the device round 2 call, reversing the M1
+ * round's no-gate resolution): the model's casus knowledge supplies the FORM, the dictionary
+ * decides what is a word - a junk head the cap cannot catch dies when the dictionary does not
+ * own the result. The gate lives on the service (it wires the store); this policy stays pure.
+ * The walk covers the DELIVERED candidates (the displayed bar set - the service's
+ * maxSuggestions bound): the casus displacement needs the back ranks evaluated too (the user's
+ * call, History §682).
  */
 object Tier3Inflection {
     
@@ -34,16 +36,6 @@ object Tier3Inflection {
      * KDoc): all German casus endings fit, every measured compound-completion head starts at 4.
      */
     const val HEAD_CAP = 3
-    
-    /**
-     * The loop's candidate cap (the plan's open-call-2 resolution for the round): the inflection
-     * walks the delivered candidates in RANKING order and stops after this many - 4 candidates at
-     * ~2-3 decodes each land inside the plan's ~12-decode word-end budget while keeping the
-     * latency band of the round-7 candidate-count call (~200-300 ms per candidate on the phone,
-     * the first correction ~300 ms after the word end). The base chips stand regardless - the
-     * corrections are the pauser's reward, and a fast typist sees only the instant tier-1 bar.
-     */
-    const val CANDIDATE_CAP = 4
     
     /**
      * A fired correction: the delivered chip [original] and its casus-corrected form [corrected]

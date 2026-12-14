@@ -100,7 +100,6 @@ class Tier3InflectionTest {
     @Test
     fun `the mechanic parameters carry the M1-decided values`() {
         assertEquals(3, Tier3Inflection.HEAD_CAP)
-        assertEquals(4, Tier3Inflection.CANDIDATE_CAP)
     }
     
     private fun assertFalseEndsWithSpace(value: String) {
