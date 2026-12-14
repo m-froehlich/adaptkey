@@ -807,8 +807,44 @@ android {
         // scheme (1.5.33 -> 1.5.34); versionCode simply keeps counting up (717 -> 718).
         // No other change - the APK follows this commit. Push rides the user's explicit
         // instruction.
-        versionCode = 718
-        versionName = "1.5.34"
+        //
+        // D-654 device round 2 (the llm-casus-engine plan, History §682; the user's log on
+        // 1.5.33/717): the inflection's GARBAGE HEADS and the MIGRATING-JUNK bug were both
+        // pipeline bugs. (1) The migrating junk: each apply rebuilt the bar from the pristine
+        // captured continuations and wiped its predecessors (the log: inflect=[Ende->Endedes]
+        // lands at rank 1, the NEXT apply renders [Ende, Main, bestenin, ...] - "Endedes"
+        // reverted, then "besten" the same way); the fix accumulates the walk's state (the
+        // promoted set, the fired corrections, the dropped base words) and every apply posts an
+        // immutable snapshot rendering the FULL accumulated state. (2) The garbage heads: the
+        // native rollout stripped the leading space of each alternative's start piece (the dead
+        // next-word parser's bare-word contract) - at a word boundary the model's new sentence
+        // word arrives G-prefixed (" des"), stripped the completion parser glued it as a head
+        // ("Wir treffen uns am Ende" -> "Endedes", "bestenin", "Anfangder", "Jahresund",
+        // "Landesist"); the M1 desktop measurement never saw the class because llama-server
+        // keeps the space (24/24 clean no-ops) - the phone diverged exactly there; the engine
+        // now keeps the leading space in the returned word (the word-extension index still
+        // reads the stripped body) - the head rule sees the true continuation shape: leading
+        // space = the no-op, bare letter head = the correction. THE NATIVE BUILD REBUILDS. With
+        // the fixes the user's proposals land: THE DICT GATE (the corrected word must be
+        // dict-known - the model supplies the form, the dictionary decides what is a word; the
+        // M1 no-gate resolution reversed on the device evidence) and THE CASUS DISPLACEMENT
+        // (the user's verbatim call: "sortiere die laut LLM kasus-korrekten Formen nach vorne,
+        // egal ob LLM-vervollständigt oder bereits tier1-beigesteuert" - the walk covers the
+        // DISPLAYED candidate set, both verdict classes promote their form, the displacement
+        // score windowMax*1.25 descending per walk order floats them ahead of the unconfirmed,
+        // the fired base words leave, the promoted forms dedupe case-insensitively, the amber
+        // rides the fires only and a corrected form the window already carried stays
+        // uncoloured). Code + tests committed green in the preceding commits (2522 tests, 0
+        // failures). One bump for the device glance as its own commit, per
+        // rules/version-bump.md. Patch step within the 1.5.x scheme (1.5.34 -> 1.5.35);
+        // versionCode simply keeps counting up (718 -> 719). The device cycle reads the
+        // tier3Inflection lines: the garbage heads must be GONE (the no-ops now read where the
+        // junk glued), the promoted forms must lead the bar in walk order, the corrections must
+        // persist (no more reverting), and the displacement must float the casus-correct forms
+        // ahead of the unconfirmed. No other change - the APK follows this commit. Push rides
+        // the user's explicit instruction.
+        versionCode = 719
+        versionName = "1.5.35"
         // The qwen3-model-transfer round (M1/M5): the abiFilters now scope the app's OWN native library
         // (libadaptkey_llm.so, the llama.cpp runtime) - keep only the ABIs real phones use (arm64 +
         // 32-bit arm). Device testing of tier 3 therefore needs an arm device, not an x86_64 emulator.
