@@ -7,9 +7,13 @@ suppression) and M3+M4 (the inflection engine + the amber diff) IMPLEMENTED the 
 (History §680/§681; 2519 tests, 0 failures) — M2 pending its device cycle on 1.5.32/716, M3+M4
 pending theirs on 1.5.33/717. M5 (the gate refinement with the prefix clause) is also IMPLEMENTED
 (the user's call to build it now). The predecessor plan `llm-casus-next-word.md` is REMOVED
-(ersatzlos, the user's call - the pivot made it pointless). Current shipped state: 1.5.31/715 →
-the M2 bump 1.5.32/716 → the casus-engine bump 1.5.33/717 → the round-2 fixes + M5 ride the next
-bumps. The reading list for the fresh chat: History §670-§682, the anchor
+(ersatzlos, the user's call - the pivot made it pointless). The DEVICE ROUNDS 2+3 refuted the
+round-2 displacement shape (the no-op head carries no casus verdict - the round-3 History §683):
+the word end reverts to fires-only promotion through the merge, and the COMPOSE-MODE casus walk
+lands (the plan §3.2 pulled in - the user's open call 3, their "des Teu" report: the casus-correct
+completions must lead the TYPING bar). Current shipped state: 1.5.31/715 → 1.5.32/716 (M2) →
+1.5.33/717 (M3+M4) → 1.5.34/718 (M5) → 1.5.35/719 (the device round 2) → 1.5.36/720 (the device
+round 3). The reading list for the fresh chat: History §670-§683, the anchor
 `scratchpad/qwen3-fortsetzung-handoff.md`, and this plan.**
 
 Origin: the user's round-8 evaluation ("Wir treten auf der Stelle") and the clarified design (2026-12-14).
@@ -249,8 +253,11 @@ round ships next. Per `rules/version-bump.md`: one bump per completed feature, b
    (the latency band halves)? — RESOLVED FOR THE ROUND (M3): the top 4 in ranking order
    (Tier3Inflection.CANDIDATE_CAP) — 4 candidates at ~2-3 decodes each stay inside the plan's
    ~12-decode word-end budget while keeping the round-7 latency band; the user can re-call.
-3. **The compose-mode inflection**: out of scope v1 (§3.2) — confirm or pull in. — STAYS OUT OF SCOPE
-   V1 (the plan's own wording stood; the M3 implementation touches only the word-end bar).
+3. **The compose-mode inflection**: out of scope v1 (§3.2) — confirm or pull in. — RESOLVED
+   (2026-12-14, the device round 3, the user's "des Teu" report): PULLED IN - the compose-mode
+   casus walk fires on a mid-word pause (the 300 ms debounce, the refine's own C-06 gate) and the
+   fired, dictionary-owned corrections promote their forms into the leading slots of the TYPING
+   bar through the refine's own merge/apply path.
 4. **The inert machinery**: remove the dead next-word code or keep it parked (the round decides per the
    actual shape; the unreleased status makes removal cheap — the M5 "gnadenlos" precedent). — RESOLVED
    (M2): REMOVE per the code's actual shape (History §680); the kept pieces each carry their reason

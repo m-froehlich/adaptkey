@@ -32291,3 +32291,59 @@ lines: the garbage heads must be GONE (the no-ops now read where the junk glued)
 forms must lead the bar in walk order, the corrections must persist (no more reverting), and the
 displacement must float the casus-correct forms ahead of the unconfirmed. Push rides the user's
 explicit instruction.
+
+---
+
+## §683 - the casus engine's device round 3: the no-op head carries NO casus verdict (the round-2 displacement demoted a correct genitive via the cap death and was otherwise invisible) - the word end reverts to fires-only promotion, and the compose-mode casus walk lands: the fired corrections lead the TYPING bar (code round, D-654)
+
+The user's second log on 1.5.35/719 (plus their written verdict "Das ueberzeugt mich noch nicht")
+refuted the round-2 displacement shape in all three observed cases:
+
+1. "Das ist das Werk des " - the walk confirmed seven no-ops in walk order (invisible: the walk
+   order IS the ranking order) and the only visible effect was HARMFUL: "Landes" (rank 1, a
+   perfectly correct genitive) SANK to the last rank because the model answered with a compound
+   ("Landesministeriums"). A cap death is the model reading the chip as a compound START - not a
+   casus objection - and the round-2 shape demoted it as "unconfirmed". Wrong.
+2. "Das ist das Werk des Teu" - the casus-correct completion ("Teufels", rank 5 of the
+   frequency-ordered dict completions) did not sort forward: the inflection only runs at the word
+   end, never while typing. The compose-mode case the plan's §3.2 had parked (open call 3) is the
+   user's actual target - PULLED IN.
+3. "Ich kaufe einen " - all no-ops, nothing moved. The chips are grammatically fine; their
+   unhelpfulness is the model's semantic limitation (the same class as the user's "Torsos"
+   question: casus-correct, semantically arbitrary - the 0.6B model's known reach).
+
+THE DESIGN CORRECTION: the no-op head carries NO casus verdict - the model accepts wrong forms
+too (the M1 miss class, §679's no-fire measurements). The ONE verdict that carries information is
+the FIRE (the model actively objecting to a delivered form). THE WORD-END WALK REVERTS to
+fires-only promotion through the MERGE: a fired, dictionary-owned correction promotes its
+corrected form into the leading slots via SuggestionMerger.merge (the compose path's tier3Weight
+1.25 precedent; the promoted confidences descend per walk order so every promoted form lands
+above the window's normalised maximum); the unconfirmed chips KEEP their delivered ranks -
+"Landes" stays at rank 1. The corrections accumulate and every apply re-merges the PRISTINE list
+with the accumulated promoted forms (the migrating-junk fix stays dead). The fired base forms
+stay behind their corrected forms (valid alternative chips, no slot churn). The amber rides the
+fires only (a corrected form the window already carried stays uncoloured).
+
+THE COMPOSE-MODE CASUS WALK (the plan §3.2 pulled in - the user's open call 3, their "des Teu"
+report): while the user PAUSES mid-word (a 300 ms debounce, cancelled by the next keystroke - a
+fast typist never sees it, the pauser's reward), the displayed completions walk the model, each
+spliced into the current line IN PLACE OF THE COMPOSING FRAGMENT (Tier3Inflection.frame on the
+pre-fragment token context - the same builder the word-end walk uses; the sentence-start and
+fresh-line deaths ride it automatically), through the EXISTING refine seam. The promotion signal
+is the fire only: "Das ist das Werk des Teu" + [TEU, Teuer, ..., Teufel, Teufels, ...] - the
+model fires on "Teufel" ("s"), "Teufels" (dict-owned - the dict delivered it as a completion)
+leads the typing bar. The apply rides the refine's OWN beat (applyTier3Outcome: the tier3Weight
+displacement, the D-648 amber derivation, the render invariants, the §6 capitalisation proposal
+preserved); the refine's own tier-3 contribution for the token re-rides the merge beside the
+walk's promoted forms (neither source can wipe the other - the merge combines per word). The C-06
+activation is the refine's own gate (the walk speaks only when the refine would); the
+battery-saver, password-field and crash-guard gates complete the set. A keystroke during the walk
+kills it for free (the compose-walk sequence and the composing-token check).
+
+Tests: full suite green (debug variant, 2522 tests, 0 failures); the compose walk is service
+glue (the no-service-harness convention) - the pure pieces it rides (Tier3Inflection,
+SuggestionMerger, Tier3OriginMarking) stay pinned. The native build unchanged. Bump 1.5.36/720
+rides its own concluding commit. The device cycle reads tier3Inflection (the word end: fires
+promote, no-ops/caps change nothing, "Landes"-class chips keep their rank) and the new
+tier3ComposeWalk lines (the pause walk: the fired corrections must lead the typing bar - the
+"des Teu" case must show Teufels first). Push rides the user's explicit instruction.

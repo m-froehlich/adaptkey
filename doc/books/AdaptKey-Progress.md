@@ -1474,7 +1474,53 @@ gelöst.** Device-Runde: größtenteils bestätigt (Chips, Kontraktionen, stille
   tier3Inflection-Zeilen: die Müll-Köpfe müssen WEG (die No-ops lesen jetzt, wo der Junk klebte),
   die promoted-Formen müssen in Walk-Ordnung führen, die Korrekturen müssen bleiben (kein Revert
   mehr), und die Verdrängung muss die kasus-korrekten Formen vor die Unbestätigten floaten. Push
-  fährt der Nutzer.**
+  fährt der Nutzer.** **GERÄTERUNDE 3 (1.5.35/719, das zweite Nutzer-Log + "Das überzeugt mich noch
+  nicht", History §683): die Runde-2-Verdrängung war in allen drei beobachteten Fällen
+  widerlegt - (1) am Wortende förderte der Walk sieben No-ops in Walk-Ordnung (unsichtbar: die
+  Walk-Ordnung IST die Rang-Ordnung) und der einzige sichtbare Effekt war SCHÄDLICH: "Landes"
+  (Rang 1, ein völlig korrekter Genitiv) SANK auf den letzten Rang, weil das Modell mit einem
+  Kompositum antwortete ("Landesministeriums") - ein Cap-Tod ist das Modell, das den Chip als
+  Kompositum-ANFANG liest, keine Kasus-Einwendung, und die Runde-2-Form stufte ihn als
+  "unbestätigt" herab. (2) "Das ist das Werk des Teu" - die kasus-korrekte Completion ("Teufels",
+  Rang 5 der frequenz-geordneten Dict-Completions) sortierte nicht nach vorn: die Inflektion läuft
+  nur am Wortende, nie beim Tippen - der Compose-Mode-Fall, den Plan-§3.2 geparkt hatte (Offener
+  Call 3), ist das eigentliche Ziel - HINEINGEZOGEN. (3) "Ich kaufe einen " - alles No-ops, nichts
+  bewegte sich; die Chips sind grammatisch fein, ihre Unhilflichkeit ist die Semantik-Grenze des
+  Modells (die Klasse des "Torsos"-Falls: kasus-richtig, semantisch willkürlich). DIE
+  DESIGN-KORREKTUR: der No-op-Kopf trägt KEINE Kasus-Aussage - das Modell akzeptiert auch falsche
+  Formen (die M1-Miss-Klasse); die EINE aussagekräftige Verdict ist das FEUER (das Modell
+  beanstandet die gelieferte Form aktiv). DER WORTENDE-WALK REVERTIERT zu Feuer-fürderung durch
+  den MERGE: eine gefeuerte, dict-bekannte Korrektur fördert ihre korrigierte Form in die
+  führenden Slots via SuggestionMerger.merge (die Compose-tier3Weight-1.25-Präzedenz; die
+  promoted-Confidenzen fallen je Walk-Ordnung, sodass jede geförderte Form über das normalisierte
+  Fenster-Maximum landet); die Unbestätigten BEHALTEN ihre gelieferten Ränge - "Landes" bleibt
+  Rang 1. Die Korrekturen akkumulieren und jeder Apply re-merged die UNVERÄNDERTE Liste mit den
+  akkumulierten promoted-Formen (der Migrating-Junk-Fix bleibt tot). Die gefeuerten Basiswörter
+  bleiben hinter ihren korrigierten Formen (gültige Alternativ-Chips, kein Slot-Churn). Das Amber
+  reitet nur die Feuer (eine korrigierte Form, die das Fenster schon trug, bleibt ungefärbt). DER
+  COMPOSE-MODE-CASUS-WALK (Plan-§3.2 hineingezogen - der Offene Call 3, der "des Teu"-Bericht):
+  während der Nutzer mid-word PAUSIERT (ein 300-ms-Debounce, vom nächsten Tastenschlag gekillt -
+  ein Schnelltipper sieht ihn nie, die Pausierer-Prämie), wandern die angezeigten Completions
+  durchs Modell, je in die Aktivezeile AN STELLE DES COMPOSING-FRAGMENTS gespleißt
+  (Tier3Inflection.frame auf dem Vor-Fragment-Kontext - derselbe Builder wie am Wortende; die
+  Satzanfangs- und Fresh-line-Tode reiten ihn automatisch), durch die BESTEHENDE Refine-Naht. Das
+  Förder-Signal ist nur das Feuer: "Das ist das Werk des Teu" + [TEU, Teuer, ..., Teufel, Teufels,
+  ...] - das Modell feuert auf "Teufel" ("s"), "Teufels" (dict-besessen - das Dict lieferte sie
+  als Completion) führt die Tipp-Leiste an. Der Apply reitet den EIGENEN Beat des Refines
+  (applyTier3Outcome: die tier3Weight-Verdrängung, die D-648-Amber-Ableitung, die
+  Render-Invarianten, der §6-Kapitalisierungs-Vorschlag erhalten); der eigene Tier-3-Beitrag des
+  Refines für den Token reitet den Merge neben den Walk-promoted-Formen (keine Quelle kann die
+  andere wischen - der Merge kombiniert je Wort). Die C-06-Aktivierung ist das eigene Gate des
+  Refines (der Walk spricht nur, wenn der Refine spräche); Batteriespar, Passwortfeld und
+  Crash-Guard vollenden den Satz. Ein Tastenschlag während des Walks killt ihn gratis (die
+  Compose-Walk-Sequenz und die Composing-Token-Prüfung). Tests: volle Suite grün (2522 Tests, 0
+  Fehler); der Compose-Walk ist Service-Glue (die No-Service-Harness-Konvention) - die puren
+  Teile (Tier3Inflection, SuggestionMerger, Tier3OriginMarking) bleiben gepinnt. Der native Build
+  unverändert. Bump 1.5.36/720 reitet seinen eigenen Abschluss-Commit. Die Geräterunde liest
+  tier3Inflection (das Wortende: Feuer fördern, No-ops/Caps ändern nichts,
+  "Landes"-Klasse-Chips behalten ihren Rang) und die neuen tier3ComposeWalk-Zeilen (der
+  Pausen-Walk: die gefeuerten Korrekturen müssen die Tipp-Leiste anführen - der "des Teu"-Fall
+  muss Teufels zuerst zeigen). Push fährt der Nutzer.**
 
 - **D-651 [Satzgrenze kappt die n-gram-Kette: ein committed Satz-Endzeichen (`.!?`) oder ein echter Zeilenumbruch
   räumt previousWord/previousPreviousWord, das erste Wort des Folgesatzes lernt kein Bigramm/Trigramm gegen das
