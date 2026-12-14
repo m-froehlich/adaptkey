@@ -13,7 +13,7 @@ the word end reverts to fires-only promotion through the merge, and the COMPOSE-
 lands (the plan §3.2 pulled in - the user's open call 3, their "des Teu" report: the casus-correct
 completions must lead the TYPING bar). Current shipped state: 1.5.31/715 → 1.5.32/716 (M2) →
 1.5.33/717 (M3+M4) → 1.5.34/718 (M5) → 1.5.35/719 (the device round 2) → 1.5.36/720 (the device
-round 3). The reading list for the fresh chat: History §670-§686, the anchor
+round 3). The reading list for the fresh chat: History §670-§687, the anchor
 `scratchpad/qwen3-fortsetzung-handoff.md`, and this plan.**
 
 Origin: the user's round-8 evaluation ("Wir treten auf der Stelle") and the clarified design (2026-12-14).

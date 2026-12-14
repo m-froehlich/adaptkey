@@ -32466,3 +32466,52 @@ fire at the "des"-class pauses now (no more skip c06-confidence), the fired corr
 the typing bar AND STAY LEADING while the user keeps typing the same word (the persistence), and
 the promotion must die cleanly when the prefix breaks or the word commits. Push rides the user's
 explicit instruction.
+
+---
+
+## §687 - the honest verdict on the compose-mode casus sorting: the FIRE signal is the wrong instrument (every logged fire was a wrong correction - teurem dative after "des", Wiener, Kriegs after "am"), the compose walk is REMOVED, the M5 prefix clause is REVERTED (the device data refutes it - buchbaus/Dzplatz/bundeskannischen LED the typing bar), and the refine gains its raw diagnostic (code round, D-654)
+
+The user's fourth log on 1.5.39/723 ("Sieht fuer mich ehrlich gesagt unveraendert aus. Bei keinem
+Test wird eine Genitivform vor die Grundform geschoben.") - and the log finally forces the
+structural diagnosis the previous rounds circled:
+
+**1. The M5 prefix clause re-opened the garbage door - and the garbage LED the typing bar.** With
+the clause active for every prefix fragment, the model's amplifications survived the completion
+gate and rode the tier3Weight to the front: tier3Refine llm=[buchbaus] merged=[buchbaus, Buch,
+Burg, ...] (LEADING at "bu"), llm=[Dzplatz] (LEADING at "Di"), llm=[bundeskannischen] (LEADING at
+"bundesk"), llm=[karioesen] (LEADING at "kari"), llm=[kauflosen]. The round-8 garbage echo class
+is back at the TOP of the bar. THE M5 REVERT: the gate back to known-only (the orchestrator's
+fragmentIsDictPrefix predicate and the service wiring removed; the OOV question stays parked with
+data - the device data now CONFIRMS the plan's original parking: the OOV completion class IS the
+noise class).
+
+**2. The compose walk's fires are the wrong instrument - every logged fire was a WRONG
+correction:** teure->teurem (the DATIVE after "des" - the model chose the wrong casus and the
+promotion led until the next keystroke), Wien->Wiener (an irrelevant word promoted to rank 2 at
+the "Dien" pause - the user's exact complaint class), and from the round-5 log Krieg->Kriegs after
+"am" (wrong - "am Kriegs"). Meanwhile the model NOOPPED the correct forms (Teufels, Krieges,
+Kreises) - the fire cannot rank the already-correct forms the user wants. THE COMPOSE WALK IS
+REMOVED: the dispatch, the schedule, the post-apply, the persistence fields/helper (the
+round-6 persistence machinery dies with it - the promotion ephemeraly problem it solved belonged
+to a mechanic that cannot deliver the goal), the compose-walk constants and the refresh
+persistence block. The compose-mode casus sorting returns to the REFINE's own displacement (the
+round-7 mechanism, the only signal that ever worked: the model's argmax completion of the
+fragment IN CONTEXT - Tages/dritten/Dienstag all LED in the logs).
+
+**3. The word-end walk verified itself again**: noops/caps change nothing, the "Landes"-class chip
+kept its rank, the migrating junk stayed dead, the floor gate is wired in. It stays (the
+M1-validated correction class, cheap at the word end, no device contradiction).
+
+**4. The refine gains its raw diagnostic** (D-654 round 7): Tier3Result carries the backend's raw
+continuation (truncated) and the tier3Refine diag line logs raw=[...] - the round's llm=[] answers
+were undiagnosable without it, and the refine's completion reliability is THE open question for
+the compose-mode casus sorting (the refine IS the instrument that worked - its failures need
+visibility before the next fix).
+
+Tests: the orchestrator's M5-revert pin (an unknown completion dies even for a real-word prefix
+fragment). Full suite green (debug variant, 2521 tests, 0 failures); no C++ change. Bump
+1.5.40/725 rides its own concluding commit. The device cycle reads tier3Refine WITH raw=[...]:
+the buchbaus/Dzplatz-class garbage must be GONE from the leading slots (the gate back to
+known-only), the Tages/dritten-class casus completions must still lead when they land, and the
+raw= shows WHY the "teu"-class fragments come back empty (the next round's instrument). Push
+rides the user's explicit instruction.

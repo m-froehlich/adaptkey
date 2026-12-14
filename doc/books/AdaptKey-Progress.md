@@ -1564,7 +1564,34 @@ gelöst.** Device-Runde: größtenteils bestätigt (Chips, Kontraktionen, stille
   Bump 1.5.38/722 reitet seinen eigenen Abschluss-Commit. Die Geräterunde liest die
   floor=[... lemma=... / no-lemma ...]-Zeilen: die Torsos-Klasse muss auf dem Lemma-Pfad mit der
   Grundform-Frequenz blocken, die Kabels-Klasse muss wieder führen, und die Kuckuck-Klasse bleibt
-  draußen. Push fährt der Nutzer.** **GERÄTERUNDE 4 (1.5.38/722, das dritte Nutzer-Log - "Von den
+  draußen. Push fährt der Nutzer.** **GERÄTERUNDE 5 (1.5.39/723, das vierte Nutzer-Log - "Sieht für
+  mich ehrlich gesagt unverändert aus. Bei keinem Test wird eine Genitivform vor die Grundform
+  geschoben", History §687) - die strukturelle Diagnose und drei Korrekturen: (1) M5 REVERTIERT -
+  die Präfix-Klausel öffnete das Müll-Tor für JEDES Fragment (jedes ist Präfix von irgendetwas) und
+  die Modell-Amplifikationen ritten den tier3Weight auf Platz 1: tier3Refine llm=[buchbaus]
+  merged=[buchbaus, Buch, ...] (FÜHREND bei "bu"), llm=[Dzplatz] (FÜHREND bei "Di"),
+  llm=[bundeskannischen] (FÜHREND), llm=[kariösen], llm=[kauflosen] - die Runde-8-Garbage-Klasse
+  zurück an der Spitze; das Gate zurück auf known-only (der Orchestrator-Prädikat + die Verdrahtung
+  + die M5-Pins raus; die OOV-Frage bleibt mit Daten geparkt - die Gerätedaten BESTÄTIGEN das
+  ursprüngliche Plan-Parking). (2) DER COMPOSE-WALK ENTFERNT - die Feuer sind das falsche
+  Instrument: JEDES geloggte Feuer war eine FALSCHE Korrektur (teure->teurem - der DATIV nach
+  "des"!, Wien->Wiener - irrelevant auf Rang 2, und aus Runde 5 Krieg->Kriegs nach "am"), während
+  das Modell die RICHTIGEN Formen nooped (Teufels, Krieges, Kreises) - das Feuer kann die
+  bereits-korrekten Formen, die der Nutzer will, nie befördern; der Walk + die Persistenz-Maschinerie
+  + die Konstanten raus; die Compose-Mode-Kasus-Sortierung zurück auf den REFINE-eigenen
+  Displacement (die Runde-7-Mechanik, das einzige Signal das je funktionierte: die Modell-Argmax-
+  Completion des Fragments im Kontext - Tages/dritten/Dienstag führten alle in den Logs). (3) DER
+  REFINE-RAW (Tier3Result.raw + die tier3Refine-Zeile raw=[...]): die llm=[]-Antworten waren ohne
+  den Rohtextundiagnosierbar - und die Refine-Completion-Verlässlichkeit ist DIE offene Frage für
+  die Compose-Mode-Kasus-Sortierung (der Refine IST das funktionierende Instrument - seine
+  Ausfälle brauchen Sichtbarkeit vor dem nächsten Fix). Der Wortende-Walk walidierte sich wieder
+  (No-ops/Caps ändern nichts, "Landes" behielt Rang 1, der Floor verdrahtet) und bleibt. Tests:
+  der M5-Revert-Pin. Volle Suite grün (2521 Tests, 0 Fehler); keine C++-Änderung. Bump 1.5.40/725
+  reitet seinen eigenen Abschluss-Commit. Die Geräterunde liest tier3Refine MIT raw=[...]: der
+  buchbaus/Dzplatz-Klasse-Müll muss von den führenden Slots WEG (das Gate zurück auf known-only),
+  die Tages/dritten-Klasse-Kasus-Completions müssen weiterhin führen wenn sie landen, und das raw=
+  zeigt, WARUM die "teu"-Klasse-Fragmente leer zurückkommen (das Instrument der nächsten Runde).
+  Push fährt der Nutzer.** **GERÄTERUNDE 4 (1.5.38/722, das dritte Nutzer-Log - "Von den
   nach vorne sortierten Flexionsformen merke ich leider mal wieder gar nichts. Aber immerhin sind
   die Wandersuffixes weg.", History §686): das Log zeigt die Mechanik EINMAL funktionierend und
   dann zwei Lücken, die sie verbergen. (1) Das eine Feuer funktionierte Ende zu Ende: "kr" + Pause
