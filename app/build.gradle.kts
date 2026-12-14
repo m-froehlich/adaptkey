@@ -766,8 +766,36 @@ android {
         // the word-end bar pure tier-1 (instant) and the sentence start carrying zero
         // bigram rows. No other change - the APK follows this commit. Push rides the
         // user's explicit instruction.
-        versionCode = 716
-        versionName = "1.5.32"
+        //
+        // D-654 M3+M4 (the llm-casus-engine plan, History §681): the CASUS INFLECTION ENGINE +
+        // the AMBER DIFF. The delivered tier-1 candidates walk the model one at a time (the
+        // closed world), each spliced into the current line, and a corrected form replaces the
+        // standing chip progressively - one correction per round trip, the ranking order
+        // (the candidate cap 4 as the open-call-2 resolution), each with its own latency
+        // (~200-300 ms on the phone); the base chips stand regardless. The pure policy
+        // Tier3Inflection carries the M1 table's numbers (the head rule, the 3-letter head
+        // cap - 10/10 measured compounds die, 8/8 real corrections keep); the corrected word
+        // deliberately passes no dictionary gate (the open call resolved: the dictionary's
+        // base form being wrong in the slot is the mechanic's whole point). The seam is the
+        // EXISTING refine path (no new provider method); the loop rides the next-word
+        // executor behind the latest-word-end-wins sequence, the stale death and the
+        // fresh-line no-sync included; the gates: C-06 active, the d641 setting, no
+        // battery-saver, never a password field, no sentence start. The corrected chip
+        // renders exactly the DIFFERENCE PORTION amber (the D-648 semantics extended from
+        // "LLM-only word" to "LLM-changed portion"): the render-only llmDiffStart on the
+        // display item, the pure diffStart over the corrections map, the dict-sourced prefix
+        // in the ordinary kind palette, the corrected tail in the D-648 amber. Code + tests
+        // committed green in the preceding commits (2519 tests, 0 failures); no C++ change.
+        // One bump for the device glance as its own commit, per rules/version-bump.md.
+        // Patch step within the 1.5.x scheme (1.5.32 -> 1.5.33); versionCode simply keeps
+        // counting up (716 -> 717). The device cycle reads the tier3Inflection lines
+        // (request/inflect/noop/cap/skip): the corrections must land progressively behind
+        // the standing base chips, the amber must show exactly the corrected tail, the
+        // sentence start must never inflect, and the battery-saver pause must gate the
+        // loop. No other change - the APK follows this commit. Push rides the user's
+        // explicit instruction.
+        versionCode = 717
+        versionName = "1.5.33"
         // The qwen3-model-transfer round (M1/M5): the abiFilters now scope the app's OWN native library
         // (libadaptkey_llm.so, the llama.cpp runtime) - keep only the ABIs real phones use (arm64 +
         // 32-bit arm). Device testing of tier 3 therefore needs an arm device, not an x86_64 emulator.
