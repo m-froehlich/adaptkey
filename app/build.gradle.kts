@@ -868,8 +868,28 @@ android {
         // pause walk: the fired corrections must lead the typing bar - the "des Teu" case must
         // show Teufels first). No other change - the APK follows this commit. Push rides the
         // user's explicit instruction.
-        versionCode = 720
-        versionName = "1.5.36"
+        //
+        // D-654 device round 3's rescue anchor (the llm-casus-engine plan, History §684; the
+        // user's call): THE PROMOTION FREQUENCY FLOOR - the nach-vorne-Sortierung only fires for
+        // dictionary-relevant forms, calibrated on the real German dict's own data (measured
+        // 2026-12-14): the failure class the floor must block (Torsos 12, Kabels 22, Torso 33)
+        // sits below the floor; the legitimate casus corrections (Professors 51, Teufels 78,
+        // Gartens 106, Mondes 298, Kindes 351, Tages 516, Wortes 619, Landes 5729) sit above it -
+        // THE FLOOR IS 50 (Tier3Inflection.PROMOTION_FREQUENCY_FLOOR), read on the PROMOTED
+        // surface's own frequency with the gate's own lowercase fallback. Both walks' promotion
+        // branches (the word end and the compose pause) require correctedKnown AND
+        // casusFormFrequency >= the floor; a dictionary-known form below the floor is the new
+        // FLOOR verdict - the chip stays as delivered, the diag line
+        // floor=[original->corrected freq=N] shows what was blocked, and the device round tunes
+        // the value against the logged frequencies. Code + tests committed green in the preceding
+        // commits (2523 tests, 0 failures). One bump for the device glance as its own commit, per
+        // rules/version-bump.md. Patch step within the 1.5.x scheme (1.5.36 -> 1.5.37);
+        // versionCode simply keeps counting up (720 -> 721). The device cycle reads the floor=[]
+        // lines: the Torsos-class blocks must show with their frequencies (the tuning instrument),
+        // and the Teufels/Professors-class promotions must still lead. No other change - the APK
+        // follows this commit. Push rides the user's explicit instruction.
+        versionCode = 721
+        versionName = "1.5.37"
         // The qwen3-model-transfer round (M1/M5): the abiFilters now scope the app's OWN native library
         // (libadaptkey_llm.so, the llama.cpp runtime) - keep only the ABIs real phones use (arm64 +
         // 32-bit arm). Device testing of tier 3 therefore needs an arm device, not an x86_64 emulator.
