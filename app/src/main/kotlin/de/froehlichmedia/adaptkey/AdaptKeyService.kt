@@ -1294,7 +1294,14 @@ class AdaptKeyService : InputMethodService() {
                 if (built != null) {
                     llamaProvider?.close()
                     llamaProvider = built
-                    tier3 = Tier3Orchestrator(built)
+                    tier3 = Tier3Orchestrator(built, completionKnown = { word ->
+                        // The completion gate (the device round 8 call): the model continues
+                        // any fragment - the dictionary decides what is a word. The lowercase
+                        // fallback covers the model's uncapitalised forms of capitalised
+                        // dict entries.
+                        val store = dictionaryStore
+                        store.isKnownWord(word) || store.isKnownWord(word.lowercase())
+                    })
                     tier3Async = true
                     maybeReprocessFamiliesAsync()
                 }

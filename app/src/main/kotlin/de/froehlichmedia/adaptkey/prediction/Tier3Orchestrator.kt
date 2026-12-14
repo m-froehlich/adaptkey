@@ -35,8 +35,18 @@ data class Tier3Outcome(
  * installed.
  *
  * @property provider the tier-3 backend (defaults to the inert [NoopTier3Provider])
+ * @property completionKnown the completion gate (the Qwen3 device round 8 call): the model
+ *           continues ANY fragment - a typo's letter run gets a plausible letter appended
+ *           ("dmm" -> "dmmk") and the refinement weight would promote that echo to the bar's
+ *           first slot. A completion the gate does not know is the model amplifying noise, not
+ *           completing a word, and is dropped; a known completion (the casus-aware form the
+ *           dictionary catalogues) survives and rides the refinement weight. The service wires
+ *           the dictionary store here; the default lets everything through (the tests).
  */
-class Tier3Orchestrator(private val provider: Tier3Provider = NoopTier3Provider) {
+class Tier3Orchestrator(
+    private val provider: Tier3Provider = NoopTier3Provider,
+    private val completionKnown: (String) -> Boolean = { true }
+) {
     
     /**
      * The refinement merge's tier-3 weight (the Qwen3 device round 7 call): the completion is
@@ -76,10 +86,14 @@ class Tier3Orchestrator(private val provider: Tier3Provider = NoopTier3Provider)
             return Tier3Outcome(tier1, null, activated = false, tier1Confidence = confidence, tier3 = Tier3Result.EMPTY)
         }
         val result = provider.predict(Tier3Request(input, previousWord, sentence))
-        // The refinement weight (the device round 7 call): the completion is context-conditioned
-        // (the casus the dictionary cannot know) and displaces the context-free base forms -
-        // see [refinementTier3Weight].
-        val merged = SuggestionMerger.merge(tier1, result.suggestions, limit, refinementTier3Weight)
-        return Tier3Outcome(merged, result.capitalisation, activated = true, tier1Confidence = confidence, tier3 = result)
+        // The completion gate (the device round 8 call): the model continues ANY fragment, so
+        // an unknown completion is the model amplifying the user's noise - dropped before the
+        // merge can promote it (the refinement weight would put the echo in the first slot).
+        val gated = result.copy(suggestions = result.suggestions.filter { completionKnown(it.word) })
+        // The refinement weight (the device round 7 call): the surviving completion is context-
+        // conditioned (the casus the dictionary cannot know) and displaces the context-free base
+        // forms - see [refinementTier3Weight].
+        val merged = SuggestionMerger.merge(tier1, gated.suggestions, limit, refinementTier3Weight)
+        return Tier3Outcome(merged, gated.capitalisation, activated = true, tier1Confidence = confidence, tier3 = gated)
     }
 }

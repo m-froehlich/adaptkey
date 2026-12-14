@@ -91,4 +91,33 @@ class Tier3OrchestratorTest {
         // The base forms follow, their relative dictionary order intact.
         assertEquals(listOf("Tod", "Teil", "Tag"), outcome.suggestions.drop(1).take(3).map { it.word })
     }
+    
+    @Test
+    fun `a completion the gate does not know is dropped before it can lead`() {
+        // The Qwen3 device round 8 call: the model continues ANY fragment - a typo's letter run
+        // gets a plausible letter appended ("dmm" -> "dmmk") and the refinement weight would
+        // promote that echo to the bar's first slot (the measured merged=[dmmk] bar). A
+        // completion the gate does not know is the model amplifying noise; the base forms stay.
+        val provider = FakeTier3Provider(Tier3Result(listOf(Tier3Suggestion("dmmk", 1.0))))
+        val orchestrator = Tier3Orchestrator(provider, completionKnown = { it == "türkischen" })
+        val tier1 = listOf(Suggestion("Tod", 10.0), Suggestion("Teil", 8.0))
+        val outcome = orchestrator.predict("dmm", "des", "Das Kabel des dmm", tier1, LlmActivationThreshold.HIGH, limit = 8)
+        
+        assertTrue(outcome.activated)
+        assertTrue(outcome.suggestions.none { it.word == "dmmk" })
+        assertEquals("Tod", outcome.suggestions.first().word)
+        // The gate lives in the raw result too - the diagnostics show what SURVIVED.
+        assertTrue(outcome.tier3.suggestions.isEmpty())
+    }
+    
+    @Test
+    fun `a known completion passes the gate and leads`() {
+        val provider = FakeTier3Provider(Tier3Result(listOf(Tier3Suggestion("türkischen", 1.0))))
+        val orchestrator = Tier3Orchestrator(provider, completionKnown = { it == "türkischen" })
+        val tier1 = listOf(Suggestion("Tod", 10.0), Suggestion("Teil", 8.0))
+        val outcome = orchestrator.predict("t", "des", "Das Kabel des t", tier1, LlmActivationThreshold.HIGH, limit = 8)
+        
+        assertEquals("türkischen", outcome.suggestions.first().word)
+        assertEquals("türkischen", outcome.tier3.suggestions.single().word)
+    }
 }
