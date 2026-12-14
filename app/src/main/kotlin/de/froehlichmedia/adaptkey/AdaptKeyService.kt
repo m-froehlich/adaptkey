@@ -432,6 +432,15 @@ class AdaptKeyService : InputMethodService() {
     // "LLM-changed portion" class - the dict-sourced prefix keeps the ordinary colour). Display
     // state only, exactly the D-648 channel's shape.
     private var lastLlmCorrections: Map<String, String> = emptyMap()
+    // D-654 round 8 (the user's call - "deliver results"): the REFINE's own casus completion,
+    // persisted across the next keystrokes' refreshes while the growing composing token still
+    // prefix-matches it (both directions). The device logs prove this signal works - "Kanz" ->
+    // Kanzlers LED the bar (History §686/§687) - and that the deferred refine pass' richer
+    // candidate set kills the lead (Kant jumped ahead); the persistence re-rides the form
+    // through every refresh so the lead survives. Cleared at the word-end beat (a committed
+    // word starts a new context). Display state only, the D-648 channel's shape.
+    private var lastRefinePromotions: List<Tier3Suggestion> = emptyList()
+    private var lastRefineWalkToken: String? = null
     // D-404-followup: the §6-rule-5-ambiguous-noun dual-casing chips (see ambiguousCasingChips()) computed
     // for the current composing token by the most recent refreshSuggestions() call - showSuggestions() reads
     // this rather than recomputing it, since it is derived from that same call's own already-fetched
@@ -8384,6 +8393,25 @@ class AdaptKeyService : InputMethodService() {
      *        this null, in which case the one synchronous call below is unavoidable (there is no background
      *        result to reuse) but still runs at most once, not twice.
      */
+    /**
+     * D-654 round 8: the refine's persisted casus completion that still prefix-matches the
+     * growing composing token (both directions: the token evolved from the refined fragment,
+     * and each persisted form still starts with the grown token) - empty when the cache is
+     * stale (a new word, a broken prefix).
+     */
+    private fun refinePromotionsFor(input: String): List<Tier3Suggestion> {
+        val promotions = lastRefinePromotions
+        val walkedToken = lastRefineWalkToken ?: return emptyList()
+        if (promotions.isEmpty() || input.isEmpty() || walkedToken.isEmpty()) {
+            return emptyList()
+        }
+        val lower = input.lowercase()
+        if (!lower.startsWith(walkedToken.lowercase())) {
+            return emptyList()
+        }
+        return promotions.filter { it.word.lowercase().startsWith(lower) }
+    }
+    
     private fun refreshSuggestions(
         duringRepeat: Boolean = false,
         includeExpensiveFallbacks: Boolean = false,
@@ -8697,6 +8725,18 @@ class AdaptKeyService : InputMethodService() {
         }
         val previous = previousWord
         val sentence = "$tokenContextBefore$input"
+        // D-654 round 8: the refine's persisted casus completion re-rides the refresh while
+        // it prefix-matches the growing token (both directions) - the "Kanzlers" lead
+        // survives the deferred pass and the next keystrokes (History §686/§687).
+        val persistedPromotions = refinePromotionsFor(input)
+        val effectiveCandidates = if (persistedPromotions.isEmpty()) {
+            candidates
+        } else {
+            val windowMax = candidates.maxOf { it.score }.coerceAtLeast(1.0)
+            candidates + persistedPromotions.mapIndexed { index, form ->
+                Suggestion(form.word, windowMax * 1.25 - index * windowMax * 0.01)
+            }
+        }
         // §9 / C-06: consult tier 3 when the tier-1 confidence is below the threshold (never with the
         // no-op backend, where the outcome is the tier-1 list unchanged and no capitalisation proposal).
         // A-02: the mini-LLM sees the whole running context, not a punctuation-truncated fragment.
@@ -8706,14 +8746,14 @@ class AdaptKeyService : InputMethodService() {
             // D-452 (temporary diagnostic): confirms or rules out the "instant" assumption above directly,
             // rather than trusting the comment - see ambiguousCasingMs's own note.
             val tier3StartedAt = SystemClock.uptimeMillis()
-            val outcome = tier3.predict(input, previous, sentence, candidates, settings.llmActivationThreshold, config.maxSuggestions)
+            val outcome = tier3.predict(input, previous, sentence, effectiveCandidates, settings.llmActivationThreshold, config.maxSuggestions)
             diag("AdaptKeySuggest") { "refreshSuggestions: timing tier3InlineMs=${SystemClock.uptimeMillis() - tier3StartedAt}" }
             applyTier3Outcome(input, pending, outcome, extras, candidates)
             return
         }
         // A real backend runs the LLM: show the tier-1 suggestions immediately, then refine off-thread so
         // the IME never blocks. A stale result (the token changed meanwhile) is discarded via the sequence.
-        controller.update(input, candidates + extras, pending)
+        controller.update(input, effectiveCandidates + extras, pending)
         showSuggestionsAndScheduleResort()
         val threshold = settings.llmActivationThreshold
         val limit = config.maxSuggestions
@@ -8735,7 +8775,7 @@ class AdaptKeyService : InputMethodService() {
             // bookkeeping make the failure a named log line instead.
             noteGenerationAttempt()
             val predictResult = runCatching {
-                orchestrator.predict(input, previous, sentence, candidates, threshold, limit)
+                orchestrator.predict(input, previous, sentence, effectiveCandidates, threshold, limit)
             }
             val outcome = predictResult.getOrNull()
             if (outcome == null) {
@@ -9026,6 +9066,15 @@ class AdaptKeyService : InputMethodService() {
         }
         controller.update(input, outcome.suggestions + extras, pending)
         showSuggestionsAndScheduleResort()
+        // D-654 round 8: the refine's own casus completion persists across the next
+        // keystrokes' refreshes while the growing token prefix-matches (the deferred refine
+        // pass' richer candidate set killed the "Kanzlers" lead in the device log - Kant
+        // jumped ahead). The persistence re-rides the form through every refresh so the lead
+        // survives; the word-end beat clears it.
+        if (outcome.activated && outcome.tier3.suggestions.isNotEmpty()) {
+            lastRefinePromotions = outcome.tier3.suggestions
+            lastRefineWalkToken = input
+        }
     }
     
     /**
@@ -9636,6 +9685,10 @@ class AdaptKeyService : InputMethodService() {
         handler.removeCallbacks(resortRunnable)
         lastTier3Result = Tier3Result.EMPTY
         lastLlmOnlySurfaces = emptySet()
+        // D-654 round 8: a committed word starts a new context - the refine's persisted
+        // completion was judged for the previous token's casus and must not leak into it.
+        lastRefinePromotions = emptyList()
+        lastRefineWalkToken = null
         lastLlmCorrections = emptyMap()
         lastCapProposal = null
         val previous = previousWord
