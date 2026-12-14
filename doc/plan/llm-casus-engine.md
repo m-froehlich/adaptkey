@@ -13,7 +13,7 @@ the word end reverts to fires-only promotion through the merge, and the COMPOSE-
 lands (the plan §3.2 pulled in - the user's open call 3, their "des Teu" report: the casus-correct
 completions must lead the TYPING bar). Current shipped state: 1.5.31/715 → 1.5.32/716 (M2) →
 1.5.33/717 (M3+M4) → 1.5.34/718 (M5) → 1.5.35/719 (the device round 2) → 1.5.36/720 (the device
-round 3). The reading list for the fresh chat: History §670-§685, the anchor
+round 3). The reading list for the fresh chat: History §670-§686, the anchor
 `scratchpad/qwen3-fortsetzung-handoff.md`, and this plan.**
 
 Origin: the user's round-8 evaluation ("Wir treten auf der Stelle") and the clarified design (2026-12-14).
@@ -245,10 +245,13 @@ round ships next. Per `rules/version-bump.md`: one bump per completed feature, b
 
 1. **The inflection activation**: fires whenever the sentence determines a casus (my recommendation —
    the dict-confident case needs the correction the most), or gated behind the C-06 threshold? The
-   battery-saver pause gates it in both cases. — RESOLVED FOR THE ROUND (M3): the loop fires at every
-   non-sentence-start word end when the LLM is enabled (the model decides the casus implicitly — no
-   casus machine); the C-06 DISABLED setting and the battery-saver pause gate it, the threshold VALUE
-   does not (the recommendation stood).
+   battery-saver pause gates it in both cases. — RESOLVED (2026-12-14, the device rounds 3+4): the
+   recommendation STOOD and is now fully implemented - the word-end walk fires at every
+   non-sentence-start word end, and the COMPOSE walk dropped its C-06 confidence gate after the
+   round-5 log showed the confidence check suppressing exactly the casus-critical "des" pauses
+   (17x skip; tier-1 is confident on the completions but the casus of the next word is what tier-1
+   cannot answer). The C-06 DISABLED master switch, the setting, the battery-saver pause and the
+   field gates bound both walks.
 2. **The candidate cap**: all 8 bar candidates progressive (the full correction set), or the top 3-4
    (the latency band halves)? — RESOLVED FOR THE ROUND (M3): the top 4 in ranking order
    (Tier3Inflection.CANDIDATE_CAP) — 4 candidates at ~2-3 decodes each stay inside the plan's

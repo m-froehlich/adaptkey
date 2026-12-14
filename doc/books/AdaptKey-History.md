@@ -32419,3 +32419,50 @@ concluding commit. The device cycle reads the floor=[... lemma=... / no-lemma ..
 Torsos-class blocks must show on the lemma path with the base frequency, the Kabels-class
 promotions must lead again, and the Kuckuck-class stays out. Push rides the user's explicit
 instruction.
+
+---
+
+## §686 - the compose walk fires on EVERY qualifying pause (the C-06 confidence gate suppressed exactly the casus-critical "des" pauses - the plan's open call 1 prediction, now device-validated) and the compose promotion PERSISTS across keystrokes while the growing token prefix-matches (code round, D-654)
+
+The user's third log on 1.5.38/722 ("Von den nach vorne sortierten Flexionsformen merke ich leider
+mal wieder gar nichts. Aber immerhin sind die Wandersuffixes weg.") - and the log shows the
+mechanic WORKING once, then two gaps hiding it:
+
+1. **The one fire worked end to end**: typing "kr" + a pause - tier3ComposeWalk fired,
+   inflect=[Krieg->Kriegs], promoted=[Kriegs], merged=[Kriegs, kraeft, Krieg, ...] (the refine's
+   own contribution "kraeft" re-rode the merge beside the walk's promoted form - neither source
+   wiped the other), and the bar rendered [Kriegs, kraeft, krieg, ...] - the promoted form LED.
+2. **The promotion was EPHEMERAL**: the user typed "e" 1.8 s later ("kre") - the refresh rebuilt
+   the bar and "Kriegs" vanished. Correct semantically (for "kre" it is no candidate - it does not
+   even prefix-match), but the user never got to USE the promotion: it lived ~1 s.
+3. **The C-06 confidence gate suppressed the walk 17 TIMES** - at every other pause, including
+   the casus-critical "des" moments: tier-1 is CONFIDENT on the completions ("dessen, der, das"),
+   but the casus of the next word is exactly what tier-1 cannot answer. The plan's open call 1
+   predicted this precisely ("a threshold gate would suppress exactly the wanted corrections" -
+   the dict-confident case needs the correction the most); the round-3 implementation wired the
+   walk to the refine's own gate anyway, and the prediction came true.
+
+THE FIXES:
+- **The compose walk drops the C-06 confidence gate** - it fires whenever the sentence determines
+  a casus (the plan's open call 1 recommendation, now device-validated). The remaining gates: the
+  C-06 DISABLED master switch, the word-end LLM setting, the battery-saver pause, the password
+  field (D-650), the crash guard, the composing freshness. The battery cost of pause walks is the
+  user's accepted trade.
+- **The compose promotion PERSISTS**: the walk's accumulated promoted forms are cached with the
+  walked fragment (lastComposePromotions/lastComposeWalkToken) and every composing refresh
+  re-rides them while they prefix-match the growing token in BOTH directions (the token evolved
+  from the walked fragment AND each promoted form still starts with the grown token - "Teu" ->
+  "Teuf" keeps "Teufels" alive; "kre" drops "Kriegs" correctly). The persisted forms ride the
+  refresh's own candidate list with the casus displacement scores, so the bar AND the refine's
+  merge carry them (no source can wipe the other). The cache clears at the word-end beat (a
+  committed word starts a new context) and dies on any broken prefix.
+- The word-end walk verified itself in the same log: noops/caps change nothing, the
+  "Landes"-class chip KEPT its rank (the round-3 revert working), the migrating junk stayed dead.
+
+Tests: full suite green (debug variant, 2523 tests, 0 failures); the persistence is service glue
+(the no-service-harness convention) - the pure pieces it rides stay pinned. No C++ change. Bump
+1.5.39/723 rides its own concluding commit. The device cycle reads tier3ComposeWalk: the walk must
+fire at the "des"-class pauses now (no more skip c06-confidence), the fired corrections must lead
+the typing bar AND STAY LEADING while the user keeps typing the same word (the persistence), and
+the promotion must die cleanly when the prefix breaks or the word commits. Push rides the user's
+explicit instruction.

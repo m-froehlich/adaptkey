@@ -1564,7 +1564,44 @@ gelöst.** Device-Runde: größtenteils bestätigt (Chips, Kontraktionen, stille
   Bump 1.5.38/722 reitet seinen eigenen Abschluss-Commit. Die Geräterunde liest die
   floor=[... lemma=... / no-lemma ...]-Zeilen: die Torsos-Klasse muss auf dem Lemma-Pfad mit der
   Grundform-Frequenz blocken, die Kabels-Klasse muss wieder führen, und die Kuckuck-Klasse bleibt
-  draußen. Push fährt der Nutzer.**
+  draußen. Push fährt der Nutzer.** **GERÄTERUNDE 4 (1.5.38/722, das dritte Nutzer-Log - "Von den
+  nach vorne sortierten Flexionsformen merke ich leider mal wieder gar nichts. Aber immerhin sind
+  die Wandersuffixes weg.", History §686): das Log zeigt die Mechanik EINMAL funktionierend und
+  dann zwei Lücken, die sie verbergen. (1) Das eine Feuer funktionierte Ende zu Ende: "kr" + Pause
+  - tier3ComposeWalk feuerte, inflect=[Krieg->Kriegs], promoted=[Kriegs], merged=[Kriegs, kräft,
+  Krieg, ...] (der eigene Refine-Beitrag "kräft" re-ritt den Merge neben der Walk-Form - keine
+  Quelle wischte die andere), und die Leiste renderte [Kriegs, kräft, ...] - die promoted-Form
+  FÜHRTE. (2) Die Promotion war EPHEMERAL: der Nutzer tippte 1,8 s später "e" ("kre") - der
+  Refresh baute die Leiste neu und "Kriegs" verschwand. Semantisch korrekt (für "kre" ist es kein
+  Kandidat - es prefix-matcht nicht einmal), aber der Nutzer konnte die Promotion nie nutzen: sie
+  lebte ~1 s. (3) Der C-06-Confidence-Gate unterdrückte den Walk 17 MAL - an jeder anderen Pause,
+  inklusive der kasus-kritischen "des"-Momente: Tier-1 ist SICHER bei den Completions ("dessen,
+  der, das"), aber der Kasus des nächsten Worts ist genau das, was Tier-1 nicht beantworten kann.
+  Der Plan-Offene-Call-1 sagte das exakt voraus ("ein Schwellen-Gate unterdrückt genau die
+  wanted Corrections" - der dict-confidente Fall braucht die Korrektur am meisten); die
+  Runde-3-Implementierung verdrahtete den Walk trotzdem mit dem Refine-Gate, und die Vorhersage
+  trat ein. DIE FIXES: der Compose-Walk lässt den C-06-Confidence-Gate FALLEN - er feuert, wann
+  immer der Satz einen Kasus bestimmt (die Offene-Call-1-Empfehlung, jetzt gerätewalidet); die
+  restlichen Gates: der C-06-DISABLED-Hauptschalter, das Wortende-LLM-Setting, die
+  Batteriespar-Pause, das Passwortfeld (D-650), der Crash-Guard, die Composing-Frische. Die
+  Akku-Kosten der Pausen-Walks sind der akzeptierte Trade. DIE COMPOSE-PROMOTION PERSISTIERT: die
+  akkumulierten promoted-Formen des Walks werden mit dem gegangenen Fragment gecacht
+  (lastComposePromotions/lastComposeWalkToken) und jeder Composing-Refresh reitet sie erneut,
+  solange sie in BEIDEN Richtungen auf den wachsenden Token prefix-matchen (der Token evolved aus
+  dem gegangenen Fragment UND jede promoted-Form beginnt noch mit dem gewachsenen Token - "Teu" ->
+  "Teuf" hält "Teufels" am Leben; "kre" droppt "Kriegs" korrekt). Die persistierten Formen reiten
+  die Candidate-Liste des Refreshs mit den Casus-Verdrängungs-Scores, sodass die Leiste UND der
+  Refine-Merge sie tragen (keine Quelle wischt die andere). Der Cache räumt am Wortende-Beat auf
+  (ein committetes Wort beginnt einen neuen Kontext) und stirbt an jedem gebrochenen Präfix. Der
+  Wortende-Walk walidierte sich im selben Log selbst: No-ops/Caps ändern nichts, der
+  "Landes"-Chip BEHIELT seinen Rang (der Runde-3-Revert working), der wandernde Müll blieb tot.
+  Tests: volle Suite grün (2523 Tests, 0 Fehler); die Persistenz ist Service-Glue (die
+  No-Service-Harness-Konvention) - die puren Teile bleiben gepinnt. Keine C++-Änderung. Bump
+  1.5.39/723 reitet seinen eigenen Abschluss-Commit. Die Geräterunde liest tier3ComposeWalk: der
+  Walk muss an den "des"-Klasse-Pausen jetzt feuern (kein skip c06-confidence mehr), die gefeuerten
+  Korrekturen müssen die Tipp-Leiste anführen UND VORNE BLEIBEN, während der Nutzer dasselbe Wort
+  weitertippt (die Persistenz), und die Promotion muss sauber sterben, wenn das Präfix bricht oder
+  das Wort committet. Push fährt der Nutzer.**
 
 - **D-651 [Satzgrenze kappt die n-gram-Kette: ein committed Satz-Endzeichen (`.!?`) oder ein echter Zeilenumbruch
   räumt previousWord/previousPreviousWord, das erste Wort des Folgesatzes lernt kein Bigramm/Trigramm gegen das
