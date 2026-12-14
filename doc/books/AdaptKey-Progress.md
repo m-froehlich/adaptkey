@@ -1520,7 +1520,24 @@ gelöst.** Device-Runde: größtenteils bestätigt (Chips, Kontraktionen, stille
   tier3Inflection (das Wortende: Feuer fördern, No-ops/Caps ändern nichts,
   "Landes"-Klasse-Chips behalten ihren Rang) und die neuen tier3ComposeWalk-Zeilen (der
   Pausen-Walk: die gefeuerten Korrekturen müssen die Tipp-Leiste anführen - der "des Teu"-Fall
-  muss Teufels zuerst zeigen). Push fährt der Nutzer.**
+  muss Teufels zuerst zeigen). Push fährt der Nutzer.** **DER PROMOTION-FREQUENZ-FLOOR (der
+  "Torsos-Rettungsanker", der Nutzer-Call, History §684): die Nach-vorne-Sortierung greift nur für
+  dictionary-relevante Formen - die kalibrierte Schwelle misst die echte deutsche dict.tsv
+  (2026-12-14): die Fail-Klasse (Torsos 12, Kabels 22, Torso 33) liegt unter der Schwelle, die
+  legitimen Kasus-Korrekturen (Professors 51, Teufels 78, Gartens 106, Mondes 298, Kindes 351,
+  Tages 516, Wortes 619, Landes 5729) über ihr - **DER FLOOR IST 50** (über dem Fail-Klassen-Max
+  33, unter dem Gut-Klassen-Min 51), gelesen auf der PROMOTIERTEN Fläche selbst (das, was die
+  Leiste anführen würde - ihre eigene Relevanz ist genau, was die Schwelle misst), mit dem
+  Lowercase-Fallback des Gates. Beide Walks (Wortende + Compose-Pause) verlangen correctedKnown
+  UND casusFormFrequency >= Tier3Inflection.PROMOTION_FREQUENCY_FLOOR; eine dict-bekannte Form
+  unter der Schwelle ist der neue FLOOR-Verdict - der Chip bleibt wie geliefert, die Diagnosezeile
+  floor=[original->corrected freq=N] zeigt was blockiert wurde, und die Geräterunde stimmt den
+  Wert gegen die geloggten Frequenzen ab. Die Schwelle ist eine Tier3Inflection-Policy-Konstante
+  (pure, gepinnt mit den Kalibrier-Grenzen: über 33, at/below 51). Tests: der Floor-Pin. Volle
+  Suite grün (2523 Tests, 0 Fehler); keine C++-Änderung. Bump 1.5.37/721 reitet seinen eigenen
+  Abschluss-Commit. Die Geräterunde liest die floor=[...]-Zeilen: die Torsos-Klasse-Blöcke müssen
+  mit ihren Frequenzen zeigen (das Abstimm-Instrument), und die Teufels/Professors-Klasse muss
+  weiterhin führen. Push fährt der Nutzer.**
 
 - **D-651 [Satzgrenze kappt die n-gram-Kette: ein committed Satz-Endzeichen (`.!?`) oder ein echter Zeilenumbruch
   räumt previousWord/previousPreviousWord, das erste Wort des Folgesatzes lernt kein Bigramm/Trigramm gegen das

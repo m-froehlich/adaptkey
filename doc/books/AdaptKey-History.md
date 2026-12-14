@@ -32347,3 +32347,34 @@ rides its own concluding commit. The device cycle reads tier3Inflection (the wor
 promote, no-ops/caps change nothing, "Landes"-class chips keep their rank) and the new
 tier3ComposeWalk lines (the pause walk: the fired corrections must lead the typing bar - the
 "des Teu" case must show Teufels first). Push rides the user's explicit instruction.
+
+---
+
+## §684 - the promotion frequency floor (the "Torsos rescue anchor"): the nach-vorne-Sortierung only fires for dictionary-relevant forms, calibrated on the real dict's own data - the failure class (Torsos 12, Kabels 22, Torso 33) sits below the floor, the legitimate casus corrections (Professors 51, Teufels 78, ... Landes 5729) above it (code round, D-654)
+
+The user's rescue-anchor proposal for the Torsos case: the model's findings are not trustworthy
+enough to flush rare words forward - below a certain dictionary frequency the nach-vorne-Sortierung
+should not apply. The strategy HELPS, and the calibration is measured, not assumed: the real German
+dict's own frequencies draw a clean line between the failure class and the legitimate corrections.
+
+THE DATA (dictionaries/de/dict.tsv, measured 2026-12-14): the failure class the floor must block -
+Torsos 12, Kabels 22, Torso 33 - sits at or below 33; the legitimate casus corrections - Professors
+51, Teufels 78, Gartens 106, Autos 332, Mondes 298, Wissens 295, Kindes 351, Buches 477, Tages 516,
+Wortes 619, Hauses 691, Volkes 748, Jahres 3177, Landes 5729 - sit at or above 51. THE FLOOR IS 50:
+above the failure class's maximum (33), below the good class's minimum (51). The floor reads the
+PROMOTED surface's own frequency (the thing that would lead the bar - its relevance is exactly what
+the floor measures), with the gate's own lowercase fallback (a capitalised entry's declined form can
+sit under its fold key).
+
+The mechanic: both walks' promotion branches (the word end and the compose pause) require
+correctedKnown(form) AND casusFormFrequency(form) >= Tier3Inflection.PROMOTION_FREQUENCY_FLOOR; a
+dictionary-known form below the floor is the new FLOOR verdict - the chip stays as delivered, the
+diag line floor=[original->corrected freq=N] shows what was blocked, and the device round tunes the
+value against the logged frequencies. The floor is a Tier3Inflection policy constant (pure, pinned
+with the calibration boundaries: above 33, at or below 51).
+
+Tests: the Tier3InflectionTest floor pin (the value + the measured class boundaries). Full suite
+green (debug variant, 2523 tests, 0 failures); no C++ change. Bump 1.5.37/721 rides its own
+concluding commit. The device cycle reads the floor=[...] lines: the Torsos-class blocks must show
+with their frequencies (the tuning instrument), and the Teufels/Professors-class promotions must
+still lead. Push rides the user's explicit instruction.
