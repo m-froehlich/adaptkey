@@ -888,8 +888,31 @@ android {
         // lines: the Torsos-class blocks must show with their frequencies (the tuning instrument),
         // and the Teufels/Professors-class promotions must still lead. No other change - the APK
         // follows this commit. Push rides the user's explicit instruction.
-        versionCode = 721
-        versionName = "1.5.37"
+        //
+        // D-654 device round 4 (the llm-casus-engine plan, History §685; the user's refinement
+        // of the frequency floor): the promotion frequency resolves through the LEMMA LINKS
+        // (their first production use - the D-412 build-time bundled links plus the D-404
+        // learned links; the family generation's parking left them idle): the LLM finds the
+        // flexion form, the lemma link finds the base form, and the BASE form carries the robust
+        // frequency (declined forms are systematically rarer than their base - the surface floor
+        // blocked legitimate corrections like "Kabels" 22 whose lemma "Kabel" sits at 270); no
+        // link -> the flexion form's own frequency (the conservative path). The same 50 floor on
+        // both paths; the FLOOR diag line carries the PATH (lemma=X freq=N vs no-lemma freq=N)
+        // as the device round's per-path tuning instrument. THE CALIBRATION (the real German
+        // dict's own data, the lemma path): the failure class below the floor (Torsos->Torso 33,
+        // Kuckuck 19), the legitimate casus corrections above it (Kabels->Kabel 270,
+        // Teufels->Teufel 344, Professors->Professor 873, Mondes->Mond 961, Kindes->Kind 1540,
+        // Tages->Tag 4879, Wortes->Wort 4084, Landes->Land 9335) - the gap under the lemma
+        // scheme is WIDE (33 -> 270) where the surface floor's was razor-thin (33 -> 51). Code +
+        // tests committed green in the preceding commits (2523 tests, 0 failures). One bump for
+        // the device glance as its own commit, per rules/version-bump.md. Patch step within the
+        // 1.5.x scheme (1.5.37 -> 1.5.38); versionCode simply keeps counting up (721 -> 722).
+        // The device cycle reads the floor=[... lemma=... / no-lemma ...] lines: the Torsos-class
+        // blocks must show on the lemma path with the base frequency, the Kabels-class promotions
+        // must lead again, and the Kuckuck-class stays out. No other change - the APK follows
+        // this commit. Push rides the user's explicit instruction.
+        versionCode = 722
+        versionName = "1.5.38"
         // The qwen3-model-transfer round (M1/M5): the abiFilters now scope the app's OWN native library
         // (libadaptkey_llm.so, the llama.cpp runtime) - keep only the ABIs real phones use (arm64 +
         // 32-bit arm). Device testing of tier 3 therefore needs an arm device, not an x86_64 emulator.
