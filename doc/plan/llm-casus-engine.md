@@ -1,14 +1,15 @@
 # AdaptKey — Plan: the LLM Casus Engine — the next-word drop, the casus inflection of the delivered chips, the amber diff
 
-**Status: OPEN — plan created 2026-12-14 (D-654). M1 (the desktop inflection verification) MEASURED
-the same day — the reliability table and its verdict live in §4/M1 below; the mechanic parameters are
-decided (the head rule, the 3-letter head cap). The user's go for M3 arrived on the reach data
-("Ja, M3 bauen"). M2 (the next-word drop + the sentence-start output suppression) IMPLEMENTED the
-same day (History §680; 2499 tests, 0 failures) — pending the device cycle. M3 (the inflection
-engine) is next. Current shipped state: 1.5.31/715. Next version: 1.5.32/716 (M2's bump). The
-reading list for the fresh chat: History §670-§680 (the whole Qwen3 device-round record + the M1
-measurement + the M2 drop), the anchor `scratchpad/qwen3-fortsetzung-handoff.md`, this plan, and
-`llm-casus-next-word.md` (the superseded predecessor).**
+**Status: OPEN — plan created 2026-12-14 (D-654). M1 MEASURED (the reliability table lives in §4/M1;
+the mechanic parameters decided: the head rule, the 3-letter head cap). The user's go for M3
+arrived on the reach data ("Ja, M3 bauen"). M2 (the next-word drop + the sentence-start output
+suppression) and M3+M4 (the inflection engine + the amber diff) IMPLEMENTED the same day
+(History §680/§681; 2519 tests, 0 failures) — M2 pending its device cycle on 1.5.32/716, M3+M4
+pending theirs on 1.5.33/717. M5 (the gate refinement with the prefix clause) rides whichever
+round ships next. Current shipped state: 1.5.31/715 → the M2 bump 1.5.32/716 → the casus-engine
+bump 1.5.33/717. The reading list for the fresh chat: History §670-§681, the anchor
+`scratchpad/qwen3-fortsetzung-handoff.md`, this plan, and `llm-casus-next-word.md` (the superseded
+predecessor).**
 
 Origin: the user's round-8 evaluation ("Wir treten auf der Stelle") and the clarified design (2026-12-14).
 Five device rounds of data (History §670-§676) established: the free next-word alternatives were
@@ -239,14 +240,30 @@ round ships next. Per `rules/version-bump.md`: one bump per completed feature, b
 
 1. **The inflection activation**: fires whenever the sentence determines a casus (my recommendation —
    the dict-confident case needs the correction the most), or gated behind the C-06 threshold? The
-   battery-saver pause gates it in both cases.
+   battery-saver pause gates it in both cases. — RESOLVED FOR THE ROUND (M3): the loop fires at every
+   non-sentence-start word end when the LLM is enabled (the model decides the casus implicitly — no
+   casus machine); the C-06 DISABLED setting and the battery-saver pause gate it, the threshold VALUE
+   does not (the recommendation stood).
 2. **The candidate cap**: all 8 bar candidates progressive (the full correction set), or the top 3-4
-   (the latency band halves)?
-3. **The compose-mode inflection**: out of scope v1 (§3.2) — confirm or pull in.
+   (the latency band halves)? — RESOLVED FOR THE ROUND (M3): the top 4 in ranking order
+   (Tier3Inflection.CANDIDATE_CAP) — 4 candidates at ~2-3 decodes each stay inside the plan's
+   ~12-decode word-end budget while keeping the round-7 latency band; the user can re-call.
+3. **The compose-mode inflection**: out of scope v1 (§3.2) — confirm or pull in. — STAYS OUT OF SCOPE
+   V1 (the plan's own wording stood; the M3 implementation touches only the word-end bar).
 4. **The inert machinery**: remove the dead next-word code or keep it parked (the round decides per the
-   actual shape; the unreleased status makes removal cheap — the M5 "gnadenlos" precedent).
+   actual shape; the unreleased status makes removal cheap — the M5 "gnadenlos" precedent). — RESOLVED
+   (M2): REMOVE per the code's actual shape (History §680); the kept pieces each carry their reason
+   (the prompt builder = the prime's window shape, the executor = the prime + the inflection loop, the
+   confidence getter = the inflection diagnostic, the d641 setting = the inflection's own gate).
 5. **`llm-casus-next-word.md`'s fate**: the pivot supersedes its next-word semantics — move to done/ or
-   note-and-keep (the user's call; this plan references it as the superseded predecessor).
+   note-and-keep (the user's call; this plan references it as the superseded predecessor). — STILL OPEN
+   (the user's call; the superseded note rides its status header).
+6. **The corrected word's gate** (the M1 verdict's rider): does candidate+head pass the completion gate
+   (completionKnown)? — RESOLVED FOR THE ROUND (M3): NO dictionary gate on the corrected word — the
+   dictionary's base form being wrong in the slot is the mechanic's whole point; the head cap + the
+   head rule are the guards, the amber diff makes every correction visible, and the tap-commit is
+   deliberate (a completionKnown gate would starve the mechanic: the declined Teufels/Todes class is
+   largely not dict entries). The user can re-call on the device data.
 
 ## 7. The supersessions and conventions
 

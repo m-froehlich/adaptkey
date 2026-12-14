@@ -1363,6 +1363,62 @@ gelöst.** Device-Runde: größtenteils bestätigt (Chips, Kontraktionen, stille
   Zeile an jedem Wortende (keine request-Zeilen, kein ms=/raw=), die
   sentenceStartSuppressed-Zeile, wo ein nicht-null previousWord auf eine Grenze trifft, die
   Wortende-Leiste pure tier-1 (sofort) und der Satzanfang ohne jede Bigramm-Zeile. Push fährt der
+  Nutzer.** **M3+M4 IMPLEMENTIERT (2026-12-14, History §681; der Nutzer-Go kam auf die M1-Reach:
+  "Ja, M3 bauen"): DIE INFLEKTIONS-ENGINE reitet die BESTEHENDE Refine-Naht (kein neuer
+  Provider-Task - predict(Tier3Request(input=Kandidat, sentence=Frame)), der Completion-Parser
+  assembliert Kandidat+Kopf): die gelieferten tier-1-Kandidaten wandern der Reihe nach durchs
+  Modell (die geschlossene Welt), jeder in die Aktivezeile gespleißt (das Frame = satzaligniertes
+  + guard-kollabiertes Fenster + Kandidat, OHNE abschließendes Leerzeichen - die Ġ-Regel), und
+  die korrigierte Form ersetzt den stehenden Chip progressiv - eine Korrektur je Round-Trip, die
+  Rangordnung, je eigene Latenz (~200-300 ms auf dem Telefon). Die Basis-Chips stehen
+  unabhängig davon - die Korrekturen sind der Pausierer-Prämie; der Schnelltipper sieht nur die
+  sofortige tier-1-Leiste. DIE PURE POLICY (Tier3Inflection) trägt die M1-Zahlen als Konstanten:
+  die Kopfregel (der führende Buchstabenlauf = die Korrektur, der leere Kopf = der No-op), die
+  KOPF-KAPPE 3 (alle deutschen Kasusendungen passen, jede gemessene Kompositum-Fehlzündung
+  startet bei 4 - die Kappe tötet 10/10 Komposita, hält 8/8 echte Korrekturen), die
+  KANDIDATEN-KAPPE 4 in der Rangordnung (der Offen-Call-2-Beschluss: 4 Kandidaten à ~2-3 Decodes
+  bleiben im ~12-Decode-Budget des Wortendes bei der Runde-7-Latenzband). Das korrigierte Wort
+  fährt bewusst OHNE Wörterbuch-Gate (der Open-Call-Beschluss: der Witz ist, dass die
+  Wörterbuch-Grundform im Slot falsch ist - das Kasuswissen des Modells ist der Wert, das Amber
+  macht die Korrektur sichtbar, der Tap-Commit ist bewusst; ein completionKnown-Gate würde die
+  Mechanik aushungern, die gebeugte Teufels/Todes-Klasse ist weitgehend kein Dict-Eintrag).
+  Die Schleife reitet den Next-Word-Executor (mit dem Prime serialisiert) hinter der
+  "latest word end wins"-Sequenz (inflectionRequestSeq, geprüft vor JEDEM Decode UND Apply -
+  ein neueres Wortende oder ein Caret-Sprung tötet den Lauf gratis), jede gefeuerte Korrektur
+  landet hinter dem vollen Frische-Set auf dem Haupt-Thread (Sequenz aktuell, Composing leer,
+  dasselbe previousWord - der Stale-Tod), und der Fresh-Line-Moment stirbt ohne Sync. DIE
+  GATES: echtes Backend, C-06 aktiv, das Wortende-LLM-Setting an (der d641-Key - die Inflektion
+  verdrahtet sich hinter das durch den M2-Bump bewusst inerte Setting), kein
+  Batteriesparmodus (frisch je Dispatch), nie ein Passwortfeld (D-650), der Crash-Guard,
+  nicht-null previousWord, KEIN Satzanfang (der Kasus des Satz-Erstworts ist unbestimmbar -
+  Plan-§3.3; die M1-Tabelle maß Beliebiges dort). DIE DIAGNOSEZEILEN:
+  inflect=[original->corrected] / noop=[Wort] / cap=[Wort->Completion] je Kandidat - das
+  Verifikationsinstrument der Geräterunde. DIE AMBER-DIFF (M4): der korrigierte Chip rendert
+  exakt den DIFFERENZ-ANTEIL amber (der Nutzer-Kompromiss: die Korrektur soll SICHTBAR sein,
+  die Markierung ehrlich darüber, was das LLM wirklich änderte) - die D-648-Semantik erweitert
+  sich von "LLM-only Wort" zu "LLM-geänderter Anteil" (die Dict-Chip-mit-LLM-Korrektur-Schwanz
+  ist die neue Klasse). Der Kanal: DisplayItem trägt den nur-render-
+  llmDiffStart neben fromLlm (Suggestion bleibt origin-frei, D-624); das Marking gewann die
+  Corrections-Map (korrigierte Fläche -> die ursprüngliche Fenster-Fläche), das pure diffStart
+  rechnet die gemeinsame Präfix-Länge ("Teufel"->"Teufels" = 6, "Kabel"->"Kabels" = 5); ein
+  markierter Eintrag OHNE Korrektur (die Refine-LLM-only-Wörter) oder ohne gemeinsamen Präfix
+  (eine Voll-Ersetzung) bleibt ganz-Chip-Amber. Das Rendering: bindChip baut einen
+  SpannableString - der Dict-Präfix rendert die ordentliche Kind-Palette (bewusst NICHT
+  chipTextColor, deren fromLlm-Zweig den ganzen Chip ambern würde - der Präfix ist das
+  Wörterbuch-Wort), der korrigierte Schwanz das D-648-Amber; der applySkin-Re-Tint geht durchs
+  volle Bind, sodass ein angezeigter Diff-Chip seinen Span mit den Farben des neuen Skins
+  neu baut. Der Service hält die Corrections-Map neben dem Amber-Set, geräumt an jeder
+  Reset-Stelle. Tests: die Tier3InflectionTest-Pins + die Tier3OriginMarkingTest-/
+  SuggestionBarAmberRoboTest-Pins (die Diff-Berechnung, die Voll-Ersetzungs-Klasse, der
+  korrigierte Chip mit seinem Diff-Start neben dem Amber-Flag, das Rendern: exakt der
+  Differenz-Anteil amber mit dem span-freien unmarkierten Nachbarn, das In-Place-Rebinding
+  plain -> korrigiert -> plain, der ganze-Amber-Chip ohne Teil-Span, der Skin-Wechsel-Rebuild).
+  Volle Suite grün (Debug-Variante, 2519 Tests, 0 Fehler); keine C++-Änderung. Der Bump
+  1.5.32 -> 1.5.33 (716 -> 717) reitet seinen eigenen Abschluss-Commit - M3+M4 sind die
+  Casus-Engine-Features, ein Bump je Plan. Die Geräterunde liest die tier3Inflection-Zeilen
+  (request/inflect/noop/cap/skip): die Korrekturen müssen progressiv hinter den stehenden
+  Basis-Chips landen, das Amber muss exakt den korrigierten Schwanz zeigen, der Satzanfang
+  darf nie inflektieren, und die Batteriespar-Pause muss die Schleile gate-en. Push fährt der
   Nutzer.**
 
 - **D-651 [Satzgrenze kappt die n-gram-Kette: ein committed Satz-Endzeichen (`.!?`) oder ein echter Zeilenumbruch

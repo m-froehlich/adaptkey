@@ -32149,3 +32149,68 @@ cycle reads: the tier3NextWord dropped= line at every word end (no request lines
 the sentenceStartSuppressed line where a non-null previous word meets a boundary, the word-end bar
 pure tier-1 (instant), and the sentence start carrying zero bigram rows. Push rides the user's
 explicit instruction.
+
+---
+
+## §681 - the casus engine's M3+M4: the inflection engine on the existing refine seam and the amber diff - the delivered chips get casus-corrected progressively, the difference portion renders amber (code round, D-654)
+
+The user's go arrived on the M1 reach data ("Ja, M3 bauen") and the plan's remaining two milestones
+landed as one feature.
+
+**M3 - the inflection engine.** The delivered tier-1 candidates walk the model one at a time (the
+closed world: it invents nothing), each spliced into the current line, and a corrected form replaces
+the standing chip progressively - one correction per round trip, the ranking order, each with its
+own latency (~200-300 ms on the phone). The base chips stand regardless: the corrections are the
+pauser's reward, and a fast typist sees only the instant tier-1 bar. The pure policy (Tier3Inflection)
+carries the M1 table's numbers as constants: the head rule (the continuation's leading letter run is
+the correction, the empty head the no-op), the HEAD CAP of 3 letters (every German casus ending fits,
+every measured compound-completion head starts at 4 - the cap kills 10/10 compounds and keeps 8/8
+real corrections), the CANDIDATE_CAP of 4 in ranking order (the open-call-2 resolution: 4 candidates
+at ~2-3 decodes each stay inside the plan's ~12-decode word-end budget while keeping the round-7
+latency band). The corrected word deliberately passes NO dictionary gate (the open call resolved for
+the round: the whole point is that the dictionary's base form is wrong in the slot - the model's
+casus knowledge is the value, the amber makes the correction visible, the tap-commit is deliberate;
+a completionKnown gate would starve the mechanic, the declined Teufels/Todes class is largely not
+dict entries). The seam is the EXISTING refine path (no new provider method): predict(Tier3Request(
+input = candidate, sentence = frame)), the completion parser assembles candidate + head. The loop
+rides the next-word executor (serialized with the prime) behind the "latest word end wins" sequence
+(inflectionRequestSeq, re-checked before every decode AND every apply), each fired correction lands
+on the main thread behind the full freshness set (sequence current, composing still empty, the same
+previous word - the stale death), and the fresh-line moment dies without a sync. The gates: a real
+backend, C-06 active, the word-end LLM setting on (the d641 key - the inflection wires itself behind
+the setting that sat deliberately inert through the M2 bump), no battery-saver (fresh per dispatch),
+never a password field (D-650), the crash guard, a non-null previous word, NOT a sentence start
+(the plan's 3.3; the M1 table measured the model doing something arbitrary there). The diag lines:
+inflect=[original->corrected] / noop=[word] / cap=[word->completion] per candidate - the device
+round's verification instrument.
+
+**M4 - the amber diff rendering.** The corrected chip renders exactly the DIFFERENCE PORTION amber
+(the user's compromise: they want to SEE the correction, and the marking is honest about what the
+LLM actually changed). The D-648 semantics extend from "LLM-only word" to "LLM-changed portion" -
+the dict-sourced chip with an LLM-corrected tail is the new class. The channel: DisplayItem carries
+the render-only llmDiffStart beside fromLlm (Suggestion itself stays origin-free, the D-624 design);
+the marking gained the corrections map (corrected surface -> the original window surface), the pure
+diffStart computes the common-prefix length ("Teufel"->"Teufels" = 6, "Kabel"->"Kabels" = 5); a
+marked entry WITHOUT a correction (the refine path's LLM-only words) or with no common prefix (a
+full replacement) stays whole-chip amber. The render: bindChip builds a SpannableString - the
+dict-sourced prefix renders the ordinary kind palette (deliberately NOT chipTextColor, whose fromLlm
+branch would amber the whole chip - the prefix is the dictionary's own word), the corrected tail
+renders the D-648 amber; the applySkin re-tint goes through the full bind so a displayed diff chip
+rebuilds its span with the new skin's colours. The service stores the corrections map beside the
+amber set, cleared at every reset site.
+
+Tests: the Tier3InflectionTest pins (the frame splice without a trailing space, the
+document-guard-collapsed window, the fresh-line empty frame, the fired correction, the es head, the
+no-op, the not-candidate-plus-head guard, the compound class dying at the cap with the measured
+misfires, the cap keeping every real casus ending, the M1-decided parameter values) and the
+Tier3OriginMarkingTest + SuggestionBarAmberRoboTest pins (the diff-start computation, the
+full-replacement class, the corrected chip carrying its diff start beside the amber flag, the
+refine-path whole-amber without a correction, the render: exactly the difference portion amber with
+the unmarked neighbour span-free, the reused-chip in-place rebinding plain -> corrected -> plain,
+the whole-amber chip carrying no partial span, the diff span rebuilding with the new skin). Full
+suite green (debug variant, 2519 tests, 0 failures); no C++ change (the native build unchanged).
+Version bump 1.5.32 -> 1.5.33 (716 -> 717) rides its own concluding commit - M3+M4 are the casus
+engine feature, one bump per the plan. The device cycle reads the tier3Inflection lines
+(request/inflect/noop/cap/skip): the corrections must land progressively behind the standing base
+chips, the amber must show exactly the corrected tail, the sentence start must never inflect, and
+the battery-saver pause must gate the loop. Push rides the user's explicit instruction.
