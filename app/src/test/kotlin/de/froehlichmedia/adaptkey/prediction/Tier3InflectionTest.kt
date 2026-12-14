@@ -105,14 +105,16 @@ class Tier3InflectionTest {
     @Test
     fun `the promotion frequency floor sits between the measured failure and good classes`() {
         // The "Torsos rescue anchor" (the device round 3 call), calibrated on the real German
-        // dict's own data (measured 2026-12-14): the failure class the floor must block - Torsos
-        // 12, Kabels 22, Torso 33 - sits BELOW the floor; the legitimate casus corrections -
-        // Professors 51, Teufels 78, Gartens 106, Mondes 298, Kindes 351, Tages 516, Wortes 619,
-        // Landes 5729 - sit ABOVE it. The device round tunes the value against the logged
-        // floor=[...] frequencies.
+        // dict's own data (measured 2026-12-14). Since the round-4 lemma refinement the gated
+        // frequency is the BASE form's (the lemma links' first production use): the failure class
+        // the floor must block - Torsos->Torso 33, Kuckuck 19 - sits BELOW the floor; the
+        // legitimate casus corrections sit ABOVE it - Kabels->Kabel 270, Teufels->Teufel 344,
+        // Professors->Professor 873, Mondes->Mond 961, Kindes->Kind 1540, Tages->Tag 4879,
+        // Wortes->Wort 4084, Landes->Land 9335. The device round tunes the value against the
+        // logged floor=[...] frequencies.
         assertEquals(50L, Tier3Inflection.PROMOTION_FREQUENCY_FLOOR)
-        assertTrue(Tier3Inflection.PROMOTION_FREQUENCY_FLOOR > 33L)  // above Torso, the failure class's max
-        assertTrue(Tier3Inflection.PROMOTION_FREQUENCY_FLOOR <= 51L) // below Professors, the good class's min
+        assertTrue(Tier3Inflection.PROMOTION_FREQUENCY_FLOOR > 33L)   // above Torso, the failure class's max
+        assertTrue(Tier3Inflection.PROMOTION_FREQUENCY_FLOOR <= 270L) // below Kabel, the good class's lemma min
     }
     
     private fun assertFalseEndsWithSpace(value: String) {

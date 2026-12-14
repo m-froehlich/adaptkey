@@ -48,14 +48,20 @@ object Tier3Inflection {
     /**
      * The promotion frequency floor (the device round 3 call - the user's "Torsos rescue
      * anchor"): a fired, dictionary-owned correction promotes its form into the leading slots
-     * only when the dictionary carries the form at this frequency or above. The calibration is
-     * the real German dict's own data (measured 2026-12-14): the failure class the floor must
-     * block sits below it - Torsos 12, Kabels 22, Torso 33 - while the legitimate casus
-     * corrections sit above it - Professors 51, Teufels 78, Gartens 106, Mondes 298, Kindes 351,
-     * Tages 516, Wortes 619, Landes 5729. Below the floor, the LLM's finding is not trusted
-     * enough to flush a rare word forward over more relevant completions; the service's
-     * floor=[original->corrected freq=N] diagnostic shows what was blocked, and the device round
-     * tunes the value against the logged frequencies.
+     * only when the frequency gate passes. Since the device round 4 call the gated frequency is
+     * resolved through the LEMMA LINKS (their first production use): the LLM finds the flexion
+     * form, the lemma link finds the base form, and the BASE form carries the robust frequency -
+     * declined forms are systematically rarer than their base, and the surface floor blocked
+     * legitimate corrections ("Kabels" 22 whose lemma "Kabel" sits at 270). The calibration on
+     * the real German dict's own data (measured 2026-12-14, the lemma path): the failure class
+     * the floor must block sits below it - Torsos->Torso 33, Kuckuck 19 - while the legitimate
+     * casus corrections sit above it - Kabels->Kabel 270, Teufels->Teufel 344, Professors->
+     * Professor 873, Mondes->Mond 961, Kindes->Kind 1540, Tages->Tag 4879, Wortes->Wort 4084,
+     * Landes->Land 9335. Below the floor, the LLM's finding is not trusted enough to flush a
+     * rare word forward over more relevant completions; the service's
+     * floor=[original->corrected lemma=X freq=N] diagnostic shows what was blocked on which path
+     * (the lemma path vs the no-lemma conservative path), and the device round tunes the value
+     * against the logged frequencies.
      */
     const val PROMOTION_FREQUENCY_FLOOR = 50L
     

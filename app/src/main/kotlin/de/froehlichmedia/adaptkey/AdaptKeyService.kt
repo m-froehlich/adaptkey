@@ -9862,26 +9862,27 @@ class AdaptKeyService : InputMethodService() {
                 val ms = SystemClock.uptimeMillis() - startedAt
                 val correction = Tier3Inflection.correct(candidate.word, completion)
                 when {
-                    correction != null && correctedKnown(correction.corrected) &&
-                        casusFormFrequency(correction.corrected) >= Tier3Inflection.PROMOTION_FREQUENCY_FLOOR -> {
-                        val form = correction.corrected
-                        if (form.lowercase() !in promotedKeys) {
-                            promoted.add(Tier3Suggestion(form, casusPromotionConfidence(promoted.size)))
-                            promotedKeys.add(form.lowercase())
-                        }
-                        firedCorrections.add(correction)
-                        diag("AdaptKeySuggest") {
-                            "tier3ComposeWalk: inflect=[${correction.original}->${correction.corrected}] ms=$ms"
-                        }
-                        postComposeWalkApply(seq, input, pending, promoted.toList(), firedCorrections.toList(), candidates, extras)
-                    }
                     correction != null && correctedKnown(correction.corrected) -> {
-                        // The promotion frequency floor (the "Torsos rescue anchor"): the
-                        // dictionary owns the form, but too rarely for the LLM's finding to
-                        // flush it forward over more relevant completions.
-                        diag("AdaptKeySuggest") {
-                            "tier3ComposeWalk: floor=[${correction.original}->${correction.corrected} " +
-                                "freq=${casusFormFrequency(correction.corrected)}] ms=$ms"
+                        val form = correction.corrected
+                        // The lemma-aware promotion frequency (the round 4 call - see the
+                        // word-end walk's own branch for the full rationale).
+                        val (freq, lemma) = casusPromotionFrequency(form)
+                        if (freq >= Tier3Inflection.PROMOTION_FREQUENCY_FLOOR) {
+                            if (form.lowercase() !in promotedKeys) {
+                                promoted.add(Tier3Suggestion(form, casusPromotionConfidence(promoted.size)))
+                                promotedKeys.add(form.lowercase())
+                            }
+                            firedCorrections.add(correction)
+                            diag("AdaptKeySuggest") {
+                                "tier3ComposeWalk: inflect=[${correction.original}->${correction.corrected}] ms=$ms"
+                            }
+                            postComposeWalkApply(seq, input, pending, promoted.toList(), firedCorrections.toList(), candidates, extras)
+                        } else {
+                            diag("AdaptKeySuggest") {
+                                "tier3ComposeWalk: floor=[${correction.original}->${correction.corrected} " +
+                                    (lemma?.let { "lemma=$it " } ?: "no-lemma ") +
+                                    "freq=$freq] ms=$ms"
+                            }
                         }
                     }
                     correction != null -> {
@@ -10059,28 +10060,32 @@ class AdaptKeyService : InputMethodService() {
                 val ms = SystemClock.uptimeMillis() - startedAt
                 val correction = Tier3Inflection.correct(candidate.word, completion)
                 when {
-                    correction != null && correctedKnown(correction.corrected) &&
-                        casusFormFrequency(correction.corrected) >= Tier3Inflection.PROMOTION_FREQUENCY_FLOOR -> {
-                        val form = correction.corrected
-                        if (form.lowercase() !in promotedKeys) {
-                            promoted.add(Tier3Suggestion(form, casusPromotionConfidence(promoted.size)))
-                            promotedKeys.add(form.lowercase())
-                        }
-                        firedCorrections.add(correction)
-                        diag("AdaptKeySuggest") {
-                            "tier3Inflection: inflect=[${correction.original}->${correction.corrected}] ms=$ms"
-                        }
-                        postInflectionApply(seq, previous, promoted.toList(), firedCorrections.toList(), continuations, extras)
-                    }
                     correction != null && correctedKnown(correction.corrected) -> {
-                        // The promotion frequency floor (the device round 3 call - the
-                        // "Torsos rescue anchor"): the dictionary owns the form, but too
-                        // rarely for the LLM's finding to flush it forward over more relevant
-                        // completions. The chip stays as delivered; the logged frequency tunes
-                        // the floor.
-                        diag("AdaptKeySuggest") {
-                            "tier3Inflection: floor=[${correction.original}->${correction.corrected} " +
-                                "freq=${casusFormFrequency(correction.corrected)}] ms=$ms"
+                        val form = correction.corrected
+                        // D-654 round 4 (the user's call): the promotion frequency resolves
+                        // through the LEMMA LINKS' first production use - the LLM finds the
+                        // flexion form, the lemma link finds the base form, and the BASE form
+                        // carries the robust frequency (declined forms are systematically
+                        // rarer than their base - the surface floor blocked legitimate
+                        // corrections like "Kabels" 22 whose lemma "Kabel" sits at 270). No
+                        // link -> the flexion form's own frequency (the conservative path).
+                        val (freq, lemma) = casusPromotionFrequency(form)
+                        if (freq >= Tier3Inflection.PROMOTION_FREQUENCY_FLOOR) {
+                            if (form.lowercase() !in promotedKeys) {
+                                promoted.add(Tier3Suggestion(form, casusPromotionConfidence(promoted.size)))
+                                promotedKeys.add(form.lowercase())
+                            }
+                            firedCorrections.add(correction)
+                            diag("AdaptKeySuggest") {
+                                "tier3Inflection: inflect=[${correction.original}->${correction.corrected}] ms=$ms"
+                            }
+                            postInflectionApply(seq, previous, promoted.toList(), firedCorrections.toList(), continuations, extras)
+                        } else {
+                            diag("AdaptKeySuggest") {
+                                "tier3Inflection: floor=[${correction.original}->${correction.corrected} " +
+                                    (lemma?.let { "lemma=$it " } ?: "no-lemma ") +
+                                    "freq=$freq] ms=$ms"
+                            }
                         }
                     }
                     correction != null -> {
@@ -10116,13 +10121,27 @@ class AdaptKeyService : InputMethodService() {
     }
     
     /**
-     * The corrected form's dictionary frequency, read with the gate's own lowercase fallback
-     * (a capitalised entry's declined form can sit under its fold key). The promotion
-     * frequency floor ([Tier3Inflection.PROMOTION_FREQUENCY_FLOOR]) compares against this.
+     * D-654 round 4 (the user's call): the promotion gate's frequency, resolved through the
+     * LEMMA LINKS' first production use - the LLM finds the flexion form, the lemma link
+     * finds the base form, and the BASE form carries the robust frequency (declined forms are
+     * systematically rarer than their base - the surface floor blocked legitimate corrections
+     * like "Kabels" 22 whose lemma "Kabel" sits at 270; the failure class stays blocked -
+     * "Torsos" resolves to "Torso" at 33). No link -> the flexion form's own frequency (the
+     * conservative path). The reads ride the gate's own lowercase fallback (a capitalised
+     * entry's declined form can sit under its fold key).
+     *
+     * @return the frequency to gate on and the resolved lemma (null = the no-lemma path -
+     *         the diag's path instrument)
      */
-    private fun casusFormFrequency(word: String): Long {
+    private fun casusPromotionFrequency(word: String): Pair<Long, String?> {
         val store = dictionaryStore
-        return maxOf(store.frequencyOf(word), store.frequencyOf(word.lowercase()))
+        val entry = store.entryOf(word) ?: store.entryOf(word.lowercase())
+        val lemma = entry?.lemma
+        return if (lemma != null) {
+            maxOf(store.frequencyOf(lemma), store.frequencyOf(lemma.lowercase())) to lemma
+        } else {
+            maxOf(store.frequencyOf(word), store.frequencyOf(word.lowercase())) to null
+        }
     }
     
     /**
