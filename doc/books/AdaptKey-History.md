@@ -32515,3 +32515,47 @@ the buchbaus/Dzplatz-class garbage must be GONE from the leading slots (the gate
 known-only), the Tages/dritten-class casus completions must still lead when they land, and the
 raw= shows WHY the "teu"-class fragments come back empty (the next round's instrument). Push
 rides the user's explicit instruction.
+
+---
+
+## §688 - the refine-completion PERSISTENCE (the round-6 mechanism retargeted to the signal that works): the refine\'s casus completion leads and STAYS while the token grows - "Kanz" -> Kanzlers now survives the deferred pass and every following keystroke (code round, D-654)
+
+The user\'s fifth log on 1.5.40/724 ("Ich glaube, das ist jetzt die dritte Runde, in der du mir
+irgendwelche Erkenntnisse berichtest und etwas aenderst und NICHTS passiert ist. Kein einziger
+Genitiv wird vor seine Grundform sortiert... nimm dir bitte Zeit, mach es ordentlich und liefere mal
+Ergebnisse fuer dein Geld") - and this log FINALLY carries the proof the previous rounds needed:
+
+**THE SMOKING GUN: the refine\'s casus completion WORKS and LEADS - once per lead.** At "Kanz":
+tier3Refine llm=[Kanzlers] merged=[Kanzlers, ...] raw=[lers] - the model completed the fragment
+IN CONTEXT with the genitive - and the bar rendered [Kanzlers, Kanzel, Kanzler, ...] - THE
+GENITIVE LED. The same at "t" (tuerkischen), "d" (dritten), "Dien" (Dienstag), "Kanz\'" (raw=[ers]).
+**THE KILLER: the DEFERRED refine pass (includeExpensiveFallbacks - its own richer candidate set,
+with the frequent "Kant") reshuffled the bar and the promoted form SANK** - final=[Kant,
+Kanzlers, Kanzel, ...]: the lead died within one pass. Two refresh passes and two refine applies
+per keystroke; the second pass\'s candidate rebuild buried the first pass\'s promotion.
+
+THE FIX (the round-6 persistence mechanism, retargeted to the signal that works): the refine\'s own
+casus completion is CACHED (lastRefinePromotions/lastRefineWalkToken, written in applyTier3Outcome
+when the outcome carries a non-empty tier-3 result) and every composing refresh RE-RIDES it while
+it prefix-matches the growing token in BOTH directions (the token evolved from the refined
+fragment AND each persisted form still starts with the grown token): "Kanz" -> "Kanzl" -> "Kanzle"
+-> "Kanzlers" keeps Kanzlers leading through every pass and every keystroke; "kre" drops "Kriegs"
+correctly (the prefix break). The persisted forms ride the refresh\'s own candidate list with the
+casus displacement scores, so the bar AND the refine\'s merge AND the deferred pass\' merge all
+carry them (no pass can wipe the promotion any more). The cache clears at the word-end beat (a
+committed word starts a new context) and dies on any broken prefix.
+
+THE SECOND FINDING (the raw= now in place): the refine\'s completions are UNRELIABLE - "teu" came
+back raw=[] twice (no continuation at all), while "Kanz" came back raw=[lers]. The "teu" case (the
+user\'s Teufels test) fails because the REFINE produced nothing, not because the promotion failed.
+THE OPEN QUESTION for the next round: WHY the rollout returns empty at "teu"-class fragments (the
+native AdaptKeyLlm logcat lines - words=/tokens=/seedTop1= - are the instrument; the user\'s paste
+filter does not carry them yet). The floor/lemma gate verified itself (floor=[teurer->teureren
+no-lemma freq=31] wired ?).
+
+Tests: full suite green (debug variant, 2521 tests, 0 failures); the persistence is service glue
+(the no-service-harness convention) - the pure pieces it rides stay pinned. No C++ change. Bump
+1.5.41/726 rides its own concluding commit. The device cycle reads: the Kanzlers-class leads must
+SURVIVE the deferred pass and the following keystrokes (the persistence), the floor=[...]/no-lemma
+lines continue, and for the "teu"-class empty refines the native AdaptKeyLlm logcat lines
+(words=/tokens=/seedTop1=) are requested (the paste filter needs the tag added).

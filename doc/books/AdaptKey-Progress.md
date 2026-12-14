@@ -1564,7 +1564,35 @@ gelöst.** Device-Runde: größtenteils bestätigt (Chips, Kontraktionen, stille
   Bump 1.5.38/722 reitet seinen eigenen Abschluss-Commit. Die Geräterunde liest die
   floor=[... lemma=... / no-lemma ...]-Zeilen: die Torsos-Klasse muss auf dem Lemma-Pfad mit der
   Grundform-Frequenz blocken, die Kabels-Klasse muss wieder führen, und die Kuckuck-Klasse bleibt
-  draußen. Push fährt der Nutzer.** **GERÄTERUNDE 5 (1.5.39/723, das vierte Nutzer-Log - "Sieht für
+  draußen. Push fährt der Nutzer.** **DIE REFINE-COMPLETION-PERSISTENZ (die Runde-6-Mechanik aufs
+  funktionierende Signal umgezogen, der Nutzer: "liefer mal Ergebnisse für dein Geld", History §688):
+  das fünfte Log trug endlich den BEWEIS - bei "Kanz" kam tier3Refine llm=[Kanzlers] raw=[lers] (das
+  Modell vollendete das Fragment im Kontext mit dem GENITIV) und die Leiste renderte [Kanzlers,
+  Kanzel, Kanzler, ...] - DER GENITIV FÜHRTE. Der Killer: der DEFERRED Refine-Pass
+  (includeExpensiveFallbacks - sein eigener teurerer Kandidatensatz mit dem frequenten "Kant")
+  würfelte die Leiste um und die promoted-Form SANK (final=[Kant, Kanzlers, ...]) - zwei Refresh-
+  Pässe und zwei Refine-Applies je Keystroke; der zweite Pass begrub die Promotion des ersten.
+  DER FIX: die eigene Kasus-Completion des Refines wird GECACHT (lastRefinePromotions/
+  lastRefineWalkToken, geschrieben in applyTier3Outcome bei nicht-leerem Tier-3-Ergebnis) und jeder
+  Composing-Refresh reitet sie erneut, solange sie in BEIDEN Richtungen auf den wachsenden Token
+  prefix-matcht: "Kanz" -> "Kanzl" -> "Kanzle" -> "Kanzlers" hält Kanzlers durch jeden Pass und
+  jeden Keystroke; "kre" droppt "Kriegs" korrekt (der Präfix-Bruch). Die persistierten Formen
+  reiten die Candidate-Liste des Refreshs mit den Casus-Verdrängungs-Scores, sodass die Leiste UND
+  der Refine-Merge UND der Deferred-Pass-Merge sie alle tragen (kein Pass kann die Promotion mehr
+  wischen). Der Cache räumt am Wortende-Beat auf und stirbt an jedem gebrochenen Präfix. DER
+  ZWEITE BEFUND (das raw= jetzt in Stelle): die Refine-Completions sind UNZUVERLÄSSIG - "teu" kam
+  zweimal mit raw=[] zurück (gar keine Fortsetzung), während "Kanz" raw=[lers] lieferte. Der
+  "Teufels"-Fall des Nutzers scheitert, weil der REFINE nichts produzierte - nicht weil die
+  Promotion scheiterte. DIE OFFENE FRAGE der nächsten Runde: WARUM der Rollout bei "teu"-Klasse-
+  Fragmenten leer zurückkommt (die nativen AdaptKeyLlm-Logcat-Zeilen - words=/tokens=/seedTop1= -
+  sind das Instrument; der Paste-Filter trägt den Tag noch nicht). Der Floor/Lemma-Gate
+  walidierte sich (floor=[teurer->teureren no-lemma freq=31] verdrahtet ✓). Tests: volle Suite grün
+  (2521 Tests, 0 Fehler); die Persistenz ist Service-Glue (die No-Service-Harness-Konvention).
+  Keine C++-Änderung. Bump 1.5.41/726 reitet seinen eigenen Abschluss-Commit. Die Geräterunde
+  liest: die Kanzlers-Klasse-Führung muss den Deferred-Pass und die folgenden Keystrokes
+  ÜBERLEBEN (die Persistenz), die floor=[...]/no-lemma-Zeilen laufen weiter, und für die
+  "teu"-Klasse-leeren Refines werden die nativen AdaptKeyLlm-Logcat-Zeilen (words=/tokens=/
+  seedTop1=) angefordert (der Paste-Filter braucht den Tag). Push fährt der Nutzer.** **GERÄTERUNDE 5 (1.5.39/723, das vierte Nutzer-Log - "Sieht für
   mich ehrlich gesagt unverändert aus. Bei keinem Test wird eine Genitivform vor die Grundform
   geschoben", History §687) - die strukturelle Diagnose und drei Korrekturen: (1) M5 REVERTIERT -
   die Präfix-Klausel öffnete das Müll-Tor für JEDES Fragment (jedes ist Präfix von irgendetwas) und
