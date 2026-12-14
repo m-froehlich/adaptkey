@@ -794,8 +794,21 @@ android {
         // sentence start must never inflect, and the battery-saver pause must gate the
         // loop. No other change - the APK follows this commit. Push rides the user's
         // explicit instruction.
-        versionCode = 717
-        versionName = "1.5.33"
+        //
+        // D-654 M5 (the llm-casus-engine plan, built on the user's call): the completion gate's
+        // PREFIX clause - a completion survives when the completed word is dict-known OR the
+        // typed fragment is itself a dictionary prefix (unigramsByPrefix(lowercase, 1)
+        // non-empty); "Künstl" -> "Künstlerin" re-opens, the pure-noise fragments stay dead.
+        // The orchestrator's fragmentIsDictPrefix predicate (default false keeps the
+        // known-only gate), the service wires the store beside the completionKnown predicate;
+        // the clause is input-dependent, one store query per request. Code + tests committed
+        // green in the preceding commits (2522 tests, 0 failures). One bump for the device
+        // glance as its own commit, per rules/version-bump.md. Patch step within the 1.5.x
+        // scheme (1.5.33 -> 1.5.34); versionCode simply keeps counting up (717 -> 718).
+        // No other change - the APK follows this commit. Push rides the user's explicit
+        // instruction.
+        versionCode = 718
+        versionName = "1.5.34"
         // The qwen3-model-transfer round (M1/M5): the abiFilters now scope the app's OWN native library
         // (libadaptkey_llm.so, the llama.cpp runtime) - keep only the ABIs real phones use (arm64 +
         // 32-bit arm). Device testing of tier 3 therefore needs an arm device, not an x86_64 emulator.
