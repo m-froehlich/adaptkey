@@ -62,7 +62,13 @@ class LlamaTier3Provider internal constructor(
             return Tier3Result.EMPTY
         }
         val raw = engine.predictNextWords("", 1)
-        return Tier3Result(Tier3ResponseParser.parse(request.input, raw, decoding.numCandidates))
+        // D-654 round 7: the raw continuation rides the result - the refine's llm=[] answers
+        // were undiagnosable on the device without it (the rollout's start-token selection and
+        // the completion-cap discards are invisible otherwise).
+        return Tier3Result(
+            Tier3ResponseParser.parse(request.input, raw, decoding.numCandidates),
+            raw = raw.take(120)
+        )
     }
     
     /**

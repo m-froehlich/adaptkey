@@ -1316,12 +1316,6 @@ class AdaptKeyService : InputMethodService() {
                         // dict entries.
                         val store = dictionaryStore
                         store.isKnownWord(word) || store.isKnownWord(word.lowercase())
-                    }, fragmentIsDictPrefix = { fragment ->
-                        // M5 (the plan's gate refinement, the user's call to build): the PREFIX
-                        // clause - the completions of real-word prefixes re-open ("Künstl" ->
-                        // "Künstlerin"), the pure-noise fragments (a prefix of nothing) stay
-                        // dead. One store query per request (the clause is input-dependent).
-                        dictionaryStore.unigramsByPrefix(fragment.lowercase(), 1).isNotEmpty()
                     })
                     tier3Async = true
                     maybeReprocessFamiliesAsync()
@@ -8703,19 +8697,6 @@ class AdaptKeyService : InputMethodService() {
         }
         val previous = previousWord
         val sentence = "$tokenContextBefore$input"
-        // D-654 round 6: the compose walk's promoted forms persist while they prefix-match
-        // the growing token (both directions) - they ride the refresh's own candidate list
-        // with the casus displacement scores, so the bar AND the refine's merge carry them
-        // (the round-5 log's promotion died at the very next keystroke's rebuild).
-        val persistedPromotions = composePromotionsFor(input)
-        val effectiveCandidates = if (persistedPromotions.isEmpty()) {
-            candidates
-        } else {
-            val windowMax = candidates.maxOf { it.score }.coerceAtLeast(1.0)
-            candidates + persistedPromotions.mapIndexed { index, form ->
-                Suggestion(form.word, windowMax * 1.25 - index * windowMax * 0.01)
-            }
-        }
         // §9 / C-06: consult tier 3 when the tier-1 confidence is below the threshold (never with the
         // no-op backend, where the outcome is the tier-1 list unchanged and no capitalisation proposal).
         // A-02: the mini-LLM sees the whole running context, not a punctuation-truncated fragment.
@@ -8725,21 +8706,15 @@ class AdaptKeyService : InputMethodService() {
             // D-452 (temporary diagnostic): confirms or rules out the "instant" assumption above directly,
             // rather than trusting the comment - see ambiguousCasingMs's own note.
             val tier3StartedAt = SystemClock.uptimeMillis()
-            val outcome = tier3.predict(input, previous, sentence, effectiveCandidates, settings.llmActivationThreshold, config.maxSuggestions)
+            val outcome = tier3.predict(input, previous, sentence, candidates, settings.llmActivationThreshold, config.maxSuggestions)
             diag("AdaptKeySuggest") { "refreshSuggestions: timing tier3InlineMs=${SystemClock.uptimeMillis() - tier3StartedAt}" }
             applyTier3Outcome(input, pending, outcome, extras, candidates)
             return
         }
         // A real backend runs the LLM: show the tier-1 suggestions immediately, then refine off-thread so
         // the IME never blocks. A stale result (the token changed meanwhile) is discarded via the sequence.
-        controller.update(input, effectiveCandidates + extras, pending)
+        controller.update(input, candidates + extras, pending)
         showSuggestionsAndScheduleResort()
-        // D-654 round 3: the compose-mode casus walk (the plan §3.2 pulled in - the user's
-        // "des Teu" report): while the user PAUSES mid-word, the displayed completions walk the
-        // model and a fired, dictionary-owned correction promotes its corrected form to the
-        // leading slots of the typing bar. The debounce dies on the next keystroke - a fast
-        // typist never sees it, the pauser's reward.
-        scheduleTier3ComposeWalk(input, previous, tokenContextBefore, candidates, extras, pending)
         val threshold = settings.llmActivationThreshold
         val limit = config.maxSuggestions
         // Capture the orchestrator on the main thread so the executor never reads the reassignable field.
@@ -8760,7 +8735,7 @@ class AdaptKeyService : InputMethodService() {
             // bookkeeping make the failure a named log line instead.
             noteGenerationAttempt()
             val predictResult = runCatching {
-                orchestrator.predict(input, previous, sentence, effectiveCandidates, threshold, limit)
+                orchestrator.predict(input, previous, sentence, candidates, threshold, limit)
             }
             val outcome = predictResult.getOrNull()
             if (outcome == null) {
@@ -8779,6 +8754,7 @@ class AdaptKeyService : InputMethodService() {
             diag("AdaptKeySuggest") {
                 "tier3Refine: llm=[" + outcome.tier3.suggestions.joinToString(",") { it.word } + "]" +
                     " merged=[" + outcome.suggestions.joinToString(",") { it.word } + "]" +
+                    " raw=[" + outcome.tier3.raw + "]" +
                     (outcome.capitalisation?.let { " cap=${it.word}" } ?: "")
             }
             handler.post {
@@ -9660,10 +9636,6 @@ class AdaptKeyService : InputMethodService() {
         handler.removeCallbacks(resortRunnable)
         lastTier3Result = Tier3Result.EMPTY
         lastLlmOnlySurfaces = emptySet()
-        // D-654 round 6: a committed word starts a new context - the compose walk's persisted
-        // promotions were judged for the previous token's casus and must not leak into it.
-        lastComposePromotions = emptyList()
-        lastComposeWalkToken = null
         lastLlmCorrections = emptyMap()
         lastCapProposal = null
         val previous = previousWord
@@ -9742,260 +9714,7 @@ class AdaptKeyService : InputMethodService() {
         showSuggestions()
     }
     
-    // D-654 round 3: the compose-mode casus walk (the plan §3.2 pulled in - the user's open
-    // call 3, their "des Teu" report: the casus-correct completions must lead the TYPING bar,
-    // not only the word-end one).
     /**
-     * D-654 round 3: the compose-mode casus walk's own "latest token wins" sequence - a newer
-     * schedule (a keystroke) invalidates the older walk's applies.
-     */
-    @Volatile
-    private var composeWalkSeq = 0
-    
-    /**
-     * D-654 round 6: the compose walk's accumulated promoted forms, persisted across the next
-     * keystrokes' refreshes while the growing composing token still prefix-matches them (both
-     * directions: the token evolved from the walked fragment, and each promoted form still
-     * starts with the grown token). The round-5 log's promotion died ~1 s after it landed -
-     * the next keystroke's refresh rebuilt the bar and the user never saw it. Cleared at the
-     * word-end beat (a committed word starts a new context - the promotions were judged for
-     * the previous token's casus).
-     */
-    private var lastComposePromotions: List<Tier3Suggestion> = emptyList()
-    private var lastComposeWalkToken: String? = null
-    
-    /** The armed compose-walk callback (cancelled and re-armed on every keystroke's refresh). */
-    private var composeWalkRunnable: Runnable? = null
-    
-    /**
-     * Arms the debounced compose-mode casus walk for the current composing token. The fire
-     * re-gates everything (the model, C-06, the battery, the fields) and re-checks the
-     * freshness (the composing token must still be [input]); the next keystroke's own refresh
-     * re-arms and thereby cancels this one.
-     */
-    /**
-     * D-654 round 6: the compose walk's promoted forms that still prefix-match the growing
-     * composing token (both directions: the token evolved from the walked fragment, and each
-     * promoted form still starts with the grown token) - empty when the cache is stale (a new
-     * word, a broken prefix).
-     */
-    private fun composePromotionsFor(input: String): List<Tier3Suggestion> {
-        val promotions = lastComposePromotions
-        val walkedToken = lastComposeWalkToken ?: return emptyList()
-        if (promotions.isEmpty() || input.isEmpty() || walkedToken.isEmpty()) {
-            return emptyList()
-        }
-        val lower = input.lowercase()
-        if (!lower.startsWith(walkedToken.lowercase())) {
-            return emptyList()
-        }
-        return promotions.filter { it.word.lowercase().startsWith(lower) }
-    }
-    
-    private fun scheduleTier3ComposeWalk(
-        input: String,
-        previous: String?,
-        tokenContextBefore: String,
-        candidates: List<Suggestion>,
-        extras: List<Suggestion>,
-        pending: String?
-    ) {
-        val seq = ++composeWalkSeq
-        composeWalkRunnable?.let { handler.removeCallbacks(it) }
-        val runnable = Runnable {
-            dispatchTier3ComposeWalk(seq, input, previous, tokenContextBefore, candidates, extras, pending)
-        }
-        composeWalkRunnable = runnable
-        handler.postDelayed(runnable, COMPOSE_WALK_DELAY_MS)
-    }
-    
-    /**
-     * D-654 round 3: the compose-mode casus walk fires on a mid-word pause. The displayed
-     * completions walk the model, each spliced into the current line IN PLACE OF THE COMPOSING
-     * FRAGMENT ([Tier3Inflection.frame] on the pre-fragment context - the same builder the
-     * word-end walk uses), through the EXISTING refine seam. The promotion signal is the FIRE
-     * only (the no-op head carries no casus verdict - the model accepts wrong forms too): a
-     * correction whose corrected word the dictionary owns promotes its form into the leading
-     * slots of the typing bar through the refine's own merge and apply path
-     * ([applyTier3Outcome] - the tier3Weight displacement, the amber derivation, the render
-     * invariants all ride the existing beat).
-     *
-     * The C-06 activation rides the refine's own gate (the walk speaks only when the refine
-     * would), and the battery-saver, password-field and crash-guard gates complete the set. A
-     * keystroke during the walk kills it for free (the sequence and the composing check).
-     */
-    private fun dispatchTier3ComposeWalk(
-        seq: Int,
-        input: String,
-        previous: String?,
-        tokenContextBefore: String,
-        candidates: List<Suggestion>,
-        extras: List<Suggestion>,
-        pending: String?
-    ) {
-        if (seq != composeWalkSeq) {
-            return
-        }
-        if (composing.toString() != input) {
-            return
-        }
-        val llm = llamaProvider
-        if (llm == null) {
-            diag("AdaptKeySuggest") { "tier3ComposeWalk: skip model=absent" }
-            return
-        }
-        if (settings.llmActivationThreshold == LlmActivationThreshold.DISABLED) {
-            diag("AdaptKeySuggest") { "tier3ComposeWalk: skip c06=disabled" }
-            return
-        }
-        if (isPasswordField) {
-            diag("AdaptKeySuggest") { "tier3ComposeWalk: skip passwordField" }
-            return
-        }
-        if (llmGenerationSuspended) {
-            diag("AdaptKeySuggest") { "tier3ComposeWalk: skip crashGuard" }
-            return
-        }
-        val powerManager = getSystemService(Context.POWER_SERVICE) as? PowerManager
-        if (powerManager?.isPowerSaveMode == true) {
-            diag("AdaptKeySuggest") { "tier3ComposeWalk: skip batterySaver=on" }
-            return
-        }
-        // The displayed set: corrections promote chips the user actually sees.
-        val displayed = candidates.take(config.maxSuggestions)
-        if (displayed.isEmpty()) {
-            return
-        }
-        // D-654 round 6: NO C-06 confidence gate here - the device round 5's log showed the
-        // confidence check suppressing exactly the casus-critical pauses (17x skip at the
-        // "des" moments: tier-1 is CONFIDENT on the completions, but the casus of the next
-        // word is exactly what tier-1 cannot answer - the plan's open call 1 recommendation,
-        // now validated). The walk speaks whenever the sentence determines a casus; the
-        // C-06 DISABLED master switch, the setting, the battery-saver and the field gates
-        // above bound it.
-        // The dictionary gate's own predicate shape (the device round 8's completionKnown).
-        val store = dictionaryStore
-        val correctedKnown: (String) -> Boolean = { word ->
-            store.isKnownWord(word) || store.isKnownWord(word.lowercase())
-        }
-        diag("AdaptKeySuggest") {
-            "tier3ComposeWalk: request candidates=${displayed.size} input=$input ctxChars=${tokenContextBefore.length}"
-        }
-        nextWordExecutor.execute {
-            val promoted = ArrayList<Tier3Suggestion>()
-            val promotedKeys = HashSet<String>()
-            val firedCorrections = ArrayList<Tier3Inflection.Outcome>()
-            for (candidate in displayed) {
-                // A keystroke during the walk kills it for free (a newer schedule or a changed
-                // composing token invalidates the sequence).
-                if (seq != composeWalkSeq) {
-                    return@execute
-                }
-                val frame = Tier3Inflection.frame(tokenContextBefore, candidate.word)
-                if (frame.isEmpty()) {
-                    // No casus context (the text start, the fresh-line moment): the walk dies.
-                    return@execute
-                }
-                val startedAt = SystemClock.uptimeMillis()
-                val result = runCatching {
-                    llm.predict(Tier3Request(candidate.word, previous, frame))
-                }
-                noteGenerationAttempt()
-                noteGenerationCompleted(success = result.isSuccess)
-                if (seq != composeWalkSeq) {
-                    return@execute
-                }
-                val completion = result.getOrNull()?.suggestions?.firstOrNull()?.word
-                val ms = SystemClock.uptimeMillis() - startedAt
-                val correction = Tier3Inflection.correct(candidate.word, completion)
-                when {
-                    correction != null && correctedKnown(correction.corrected) -> {
-                        val form = correction.corrected
-                        // The lemma-aware promotion frequency (the round 4 call - see the
-                        // word-end walk's own branch for the full rationale).
-                        val (freq, lemma) = casusPromotionFrequency(form)
-                        if (freq >= Tier3Inflection.PROMOTION_FREQUENCY_FLOOR) {
-                            if (form.lowercase() !in promotedKeys) {
-                                promoted.add(Tier3Suggestion(form, casusPromotionConfidence(promoted.size)))
-                                promotedKeys.add(form.lowercase())
-                            }
-                            firedCorrections.add(correction)
-                            diag("AdaptKeySuggest") {
-                                "tier3ComposeWalk: inflect=[${correction.original}->${correction.corrected}] ms=$ms"
-                            }
-                            postComposeWalkApply(seq, input, pending, promoted.toList(), firedCorrections.toList(), candidates, extras)
-                        } else {
-                            diag("AdaptKeySuggest") {
-                                "tier3ComposeWalk: floor=[${correction.original}->${correction.corrected} " +
-                                    (lemma?.let { "lemma=$it " } ?: "no-lemma ") +
-                                    "freq=$freq] ms=$ms"
-                            }
-                        }
-                    }
-                    correction != null -> {
-                        diag("AdaptKeySuggest") {
-                            "tier3ComposeWalk: garbage=[${correction.original}->${correction.corrected}] ms=$ms"
-                        }
-                    }
-                    completion.isNullOrEmpty() -> {
-                        diag("AdaptKeySuggest") { "tier3ComposeWalk: noop=[${candidate.word}] ms=$ms" }
-                    }
-                    else -> {
-                        diag("AdaptKeySuggest") { "tier3ComposeWalk: cap=[${candidate.word}->$completion] ms=$ms" }
-                    }
-                }
-            }
-        }
-    }
-    
-    /**
-     * Posts one compose-walk apply: an immutable snapshot of the walk's accumulated promoted
-     * forms, to the main thread, behind the full freshness set (the sequence current, the
-     * composing token still exactly [input]). The merge rides the refine's own displacement
-     * weight; the refine's own tier-3 contribution (its completion for this token, if any) is
-     * re-merged beside the walk's promoted forms so neither source can wipe the other.
-     */
-    private fun postComposeWalkApply(
-        seq: Int,
-        input: String,
-        pending: String?,
-        promoted: List<Tier3Suggestion>,
-        firedCorrections: List<Tier3Inflection.Outcome>,
-        candidates: List<Suggestion>,
-        extras: List<Suggestion>
-    ) {
-        handler.post {
-            if (seq != composeWalkSeq || composing.toString() != input) {
-                return@post
-            }
-            // The refine's own contribution for THIS token re-rides the merge beside the walk's
-            // promoted forms (the merge combines per word - a word both sources produced leads
-            // even harder, no slot is burned twice).
-            val tier3Side = promoted + lastTier3Result.suggestions
-            val merged = SuggestionMerger.merge(candidates, tier3Side, config.maxSuggestions, CASUS_DISPLACEMENT_WEIGHT)
-            val outcome = Tier3Outcome(
-                merged,
-                lastCapProposal,
-                activated = true,
-                tier1Confidence = Tier1Confidence.confidence(candidates),
-                tier3 = Tier3Result(promoted)
-            )
-            diag("AdaptKeySuggest") {
-                "tier3ComposeWalk: promoted=[" + promoted.joinToString(",") { it.word } + "]" +
-                    " merged=[" + merged.joinToString(",") { it.word } + "]"
-            }
-            applyTier3Outcome(input, pending, outcome, extras, candidates)
-            for (correction in firedCorrections) {
-                lastLlmCorrections = lastLlmCorrections + (correction.corrected.lowercase() to correction.original)
-            }
-            // D-654 round 6: the promotion persists across the next keystrokes' refreshes
-            // while the growing token prefix-matches (the round-5 log's promotion died ~1 s
-            // after it landed - the user never saw it).
-            lastComposePromotions = promoted
-            lastComposeWalkToken = input
-        }
-    }
-        /**
      * D-654 round 3 (History §683; the device round 2 log refuted the round-2 displacement
      * shape): dispatches the CASUS INFLECTION walk at the word end. The delivered candidates
      * walk the model in ranking order, each spliced into the current line
@@ -12373,12 +12092,7 @@ class AdaptKeyService : InputMethodService() {
         // any future score arithmetic.
         private const val MAX_PRIORITY_SUGGESTION_SCORE = 1_000_000_000.0
         
-        /** D-654 round 3: the compose-mode casus walk's pause debounce (the caret prime's
-        * 180 ms pattern with a deliberately longer pause - the walk decodes, it must not fire
-        * mid-burst; the next keystroke cancels it). */
-        private const val COMPOSE_WALK_DELAY_MS = 300L
-        
-        /** D-654 round 3: the casus displacement weight (the compose path's tier3Weight 1.25
+        /** D-654 round 4: the casus displacement weight (the compose path's tier3Weight 1.25
         * precedent, the device round 7): the fired corrections' promoted forms ride above the
         * ordinary window's normalised maximum in [SuggestionMerger.merge]. */
         private const val CASUS_DISPLACEMENT_WEIGHT = 1.25

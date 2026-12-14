@@ -41,18 +41,16 @@ data class Tier3Outcome(
  *           first slot. A completion the gate does not know is the model amplifying noise, not
  *           completing a word, and is dropped; a known completion (the casus-aware form the
  *           dictionary catalogues) survives and rides the refinement weight. The service wires
- *           the dictionary store here; the default lets everything through (the tests).
- * @property fragmentIsDictPrefix the gate's PREFIX clause (the plan's M5, the user's call to
- *           build): a completion survives when the completed word is dict-known OR the typed
- *           fragment is itself a dictionary prefix - re-opening the completions of real-word
- *           prefixes ("Künstl" -> "Künstlerin") while the pure-noise fragments ("dmm" - a prefix
- *           of nothing) stay dead. The service wires the store's prefix query here; the default
- *           (false) keeps the known-only gate (the tests).
+ *           the dictionary store here; the default lets everything through (the tests). The M5
+ *           PREFIX clause (a completion surviving when the fragment is a dictionary prefix) was
+ *           REVERTED with the device round 7 evidence (2026-12-14): with the clause active the
+ *           model's amplifications of prefix fragments ("bu" -> "buchbaus", "Di" -> "Dzplatz")
+ *           survived the gate and LED the typing bar via the refinement weight - the round-8
+ *           garbage class back at the top. The OOV question stays parked with data.
  */
 class Tier3Orchestrator(
     private val provider: Tier3Provider = NoopTier3Provider,
-    private val completionKnown: (String) -> Boolean = { true },
-    private val fragmentIsDictPrefix: (String) -> Boolean = { false }
+    private val completionKnown: (String) -> Boolean = { true }
 ) {
     
     /**
@@ -96,12 +94,11 @@ class Tier3Orchestrator(
         // The completion gate (the device round 8 call): the model continues ANY fragment, so
         // an unknown completion is the model amplifying the user's noise - dropped before the
         // merge can promote it (the refinement weight would put the echo in the first slot).
-        // M5's PREFIX clause: the gate opens when the typed fragment is itself a dictionary
-        // prefix - the completions of real-word prefixes survive even when the completed word
-        // is unknown to the dictionary, while the pure-noise fragments (a prefix of nothing)
-        // stay dead. The clause is input-dependent, evaluated once per request.
-        val prefixSurvives = fragmentIsDictPrefix(input)
-        val gated = result.copy(suggestions = result.suggestions.filter { prefixSurvives || completionKnown(it.word) })
+        // (The M5 PREFIX clause was REVERTED with the device round 7 evidence: with the clause
+        // active for every prefix fragment, the model's amplifications ("bu" -> "buchbaus",
+        // "Di" -> "Dzplatz") survived and LED the bar via the refinement weight - the round-8
+        // garbage class back at the top. The OOV question stays parked with data.)
+        val gated = result.copy(suggestions = result.suggestions.filter { completionKnown(it.word) })
         // The refinement weight (the device round 7 call): the surviving completion is context-
         // conditioned (the casus the dictionary cannot know) and displaces the context-free base
         // forms - see [refinementTier3Weight].

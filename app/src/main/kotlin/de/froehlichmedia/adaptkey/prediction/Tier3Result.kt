@@ -36,10 +36,14 @@ data class CapitalisationProposal(
  * @property suggestions the candidate words, most confident first
  * @property capitalisation an optional §6 rule-6 capitalisation proposal for the requested token, or
  *           null when the backend makes none
+ * @property raw the backend's raw continuation text (D-654 round 7: the refine's diagnostic — the
+ *           device round's llm=[] answers were undiagnosable without it; truncated like the
+ *           next-word answer's raw)
  */
 data class Tier3Result(
     val suggestions: List<Tier3Suggestion>,
-    val capitalisation: CapitalisationProposal? = null
+    val capitalisation: CapitalisationProposal? = null,
+    val raw: String = ""
 ) {
     
     companion object {
