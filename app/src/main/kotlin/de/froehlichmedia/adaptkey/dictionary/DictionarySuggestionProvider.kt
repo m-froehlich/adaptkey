@@ -668,10 +668,17 @@ class DictionarySuggestionProvider(
      * @param previousWord the most recently committed word
      * @param previousPreviousWord the word committed two positions before, or null when unknown - falls
      *        back to the plain bigram ranking, exactly as before D-246
-     * @return predicted next words, most likely first
+     * @param atSentenceStart the D-654 M2 output suppression: true answers an empty list outright,
+     *        before any store query runs - the D-651 legacy cross-sentence rows never surface at a
+     *        sentence start (see [SuggestionProvider.nextWordSuggestions]'s own KDoc)
+     * @return predicted next words, most likely first; never any at a sentence start
      */
-    override fun nextWordSuggestions(previousWord: String, previousPreviousWord: String?): List<Suggestion> {
-        if (previousWord.isBlank()) {
+    override fun nextWordSuggestions(
+        previousWord: String,
+        previousPreviousWord: String?,
+        atSentenceStart: Boolean
+    ): List<Suggestion> {
+        if (previousWord.isBlank() || atSentenceStart) {
             return emptyList()
         }
         return cachedContinuations(previousWord, previousPreviousWord)

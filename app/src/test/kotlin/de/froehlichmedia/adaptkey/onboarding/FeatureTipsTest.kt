@@ -191,19 +191,6 @@ class FeatureTipsTest {
     }
     
     @Test
-    fun `D-641 M1 the LLM next-word tip arms like every event tip`() {
-        val tips = tips()
-        
-        assertTrue(tips.arm(FeatureTipId.TIER3_NEXTWORD, "amber"))
-        assertEquals(FeatureTipId.TIER3_NEXTWORD, tips.active?.id)
-        // Exactly once: a second arming while it is up is refused.
-        assertFalse(tips.arm(FeatureTipId.TIER3_NEXTWORD, "again"))
-        // After the tap the trigger arms again (the store flag then gates it in production).
-        tips.onTap()
-        assertTrue(tips.arm(FeatureTipId.TIER3_NEXTWORD, "again"))
-    }
-    
-    @Test
     fun `every feature tip id - the D-632 one included - derives a unique store key`() {
         // The persistence contract behind "resetAll() deckt ihn": FeatureTipStore.resetAll() and the
         // backup exclusion both iterate FeatureTipId.entries and match by the KEY_PREFIX, so a new
@@ -215,7 +202,9 @@ class FeatureTipsTest {
         assertTrue(keys.contains("feature_tip_shown_space_update_shortcut"))
         assertTrue(keys.contains("feature_tip_shown_case_change"))
         assertTrue(keys.contains("feature_tip_shown_reclaim_case"))
-        assertTrue(keys.contains("feature_tip_shown_tier3_nextword"))
+        // The D-654 M2 word-end drop removed the TIER3_NEXTWORD tip id (its arming site died with
+        // the next-word task); the store flag of an install that already saw it simply orphans.
+        assertTrue(keys.none { it == "feature_tip_shown_tier3_nextword" })
         assertTrue(keys.all { it.startsWith(FeatureTipStore.KEY_PREFIX) })
     }
 }

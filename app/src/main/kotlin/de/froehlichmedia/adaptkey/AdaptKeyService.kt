@@ -382,12 +382,11 @@ class AdaptKeyService : InputMethodService() {
     private val tier3Executor = Executors.newSingleThreadExecutor()
     
     /**
-     * D-641 M1: the next-word task's own single-thread executor - deliberately NOT the shared
-     * [tier3Executor]: a family generation (the family task's hard 64-token budget) fires exactly at
-     * a commit, the same moment the next-word request dispatches, and on the shared queue it would
-     * block the word-end bar past the latency target. The llama engine tolerates concurrent callers
-     * (its own executor serialises the native decodes), so the two executors overlap safely; the
-     * gates bound how often either fires at all.
+     * The D-641 next-word executor, kept under its name as the word-end moment's own queue: since
+     * the D-654 M2 drop the word-end LLM request no longer fires, and the queue's remaining rider
+     * is the cache prime ([primeTier3Cache]) - a native decode that must never block the shared
+     * [tier3Executor]'s composing-refine traffic. M3's casus inflection (the plan's frame loop)
+     * rides the same seam and will reuse this queue for its progressive round trips.
      */
     private val nextWordExecutor = Executors.newSingleThreadExecutor()
     
@@ -404,9 +403,6 @@ class AdaptKeyService : InputMethodService() {
     @Volatile
     private var tier3RequestSeq = 0
     
-    /** D-641 M1: the next-word request's own "latest word end wins" sequence (the tier3RequestSeq pattern). */
-    @Volatile
-    private var nextWordRequestSeq = 0
     // The tier-3 output for the token currently being composed, consulted when it is finalised: the §6
     // rule-6 capitalisation proposal and the raw result feeding the adaptive-learning signal (§9).
     private var lastTier3Result = Tier3Result.EMPTY
@@ -9149,18 +9145,6 @@ class AdaptKeyService : InputMethodService() {
     }
     
     /**
-     * D-641 M1: the LLM next-word tip, armed at the first acceptance of an AMBER next-word chip
-     * (a [SuggestionController.Kind.NORMAL] tap with empty composing whose word is in
-     * [lastLlmOnlySurfaces] - without the model the chip would not have been in the bar). Armed
-     * AFTER the accepting commit's own tick, beside [maybeArmNextWordTip] (the D-621 shape), so the
-     * acceptance never counts toward the fresh tip; the takeover lands on the next refresh in the
-     * same beat. The chip explains the M0 amber semantics the acceptance just used.
-     */
-    private fun maybeArmTier3NextWordTip() {
-        maybeArmFeatureTip(FeatureTipId.TIER3_NEXTWORD, getString(R.string.d641_tip_tier3_nextword_chip))
-    }
-    
-    /**
      * D-632: the instant alt-popup tip, armed at the first swipe-opened period/comma popup - both of
      * the view's swipe-open sites report through [de.froehlichmedia.adaptkey.keyboard.
      * AdaptKeyboardView.OnAltSwipeListener] (the mid-stroke open and the fast-flick release commit are
@@ -9631,12 +9615,28 @@ class AdaptKeyService : InputMethodService() {
         val previous = previousWord
         // D-530: one shared lookback read feeds both just-typed-shape triggers - both patterns are
         // end-anchored, so a longer window is behaviour-identical for the speed-unit check and
-        // strictly more correct for its letter lookbehind. D-641 M1 widens the shared read to the
-        // next-word LLM's own casus budget: the model needs the running clause, not the 16-character
-        // trigger tail (the trigger checks themselves stay end-anchored and read the same string).
+        // strictly more correct for its letter lookbehind. (The read also served the D-641 next-word
+        // LLM's casus budget until the D-654 M2 drop; it now serves the triggers and the prime.)
         val beforeCursor = currentInputConnection?.getTextBeforeCursor(NEXT_WORD_LOOKBACK, 0)
         val nextWordStartedAt = SystemClock.uptimeMillis()
-        val continuations = if (previous == null) emptyList() else provider.nextWordSuggestions(previous, previousPreviousWord)
+        // D-654 M2: the sentence-start OUTPUT suppression - the first word of a sentence is
+        // practically never suggestible (no casus context), and the D-651 legacy cross-sentence
+        // bigram rows (already learned before the learning cut, unidentifiable retroactively) must
+        // never be OUTPUT. The flag asks the same live SentenceBoundary derivation the D-651
+        // learning cut and the auto-capital arming ask; the provider answers an empty list outright
+        // when it fires. D-651's chain clear already makes [previousWord] null at every boundary
+        // the derivation recognises - the flag is the structural guarantee behind that bookkeeping,
+        // computed only when a non-null previous word could still carry rows.
+        val atSentenceStart = previous != null &&
+            (currentInputConnection?.let { sentenceStartBefore(it) } ?: false)
+        if (atSentenceStart) {
+            diag("AdaptKeySuggest") { "showNextWordPredictions: sentenceStartSuppressed" }
+        }
+        val continuations = if (previous == null) {
+            emptyList()
+        } else {
+            provider.nextWordSuggestions(previous, previousPreviousWord, atSentenceStart)
+        }
         diag("AdaptKeySuggest") { "showNextWordPredictions: nextWordMs=${SystemClock.uptimeMillis() - nextWordStartedAt} count=${continuations.size}" }
         val extraSuggestions = listOfNotNull(
             beforeCursor?.let { timeSuggestion(it) },
@@ -9645,10 +9645,14 @@ class AdaptKeyService : InputMethodService() {
         val predictions = continuations + extraSuggestions
         controller.clear()
         controller.update("", predictions, null)
-        // D-641 M1: the word-end LLM request rides this same beat - gates checked inside, async on
-        // the next-word executor, the merged result lands through applyTier3NextWordOutcome. The
-        // extras are appended after the merge there, never fed into it (the D-122 extras rule).
-        dispatchTier3NextWordRequest(previous, beforeCursor, continuations, extraSuggestions)
+        // D-654 M2: the word-end LLM request is DROPPED - the free next-word chips are gone (the
+        // user's verdict across five device rounds: grammatically correct but semantically random,
+        // "fast nie ist es genau das Wort, das man schreiben wollte"), and the word-end bar is pure
+        // tier-1 (the learned bigrams/trigrams + dictionary, instant, zero LLM decodes). Nothing
+        // async fires at the word end any more; the LLM's new word-end job is the CASUS INFLECTION
+        // of the delivered chips (the plan's M3, on the compose refine's provider seam). The
+        // sentence-start bigram suppression above is this moment's other half.
+        diag("AdaptKeySuggest") { "tier3NextWord: dropped (the D-654 M2 word-end drop - the bar is pure tier-1)" }
         // D-562: the tip takeover outranks this function's own content - both the fresh D-247 "Gelernt:
         // X" chip and the predictions. The takeover is momentary (tap / two-commit budget / field
         // change), and the controller state built above stays intact: the tip's tap branch restores the
@@ -9681,191 +9685,6 @@ class AdaptKeyService : InputMethodService() {
             return
         }
         showSuggestions()
-    }
-    
-    /**
-     * Device finding 3 of the Qwen3 round: the backend's word-choice confidence for the
-     * diagnostic line - two decimals, or "n/a" when the backend reported none (-1, the
-     * model-agnostic default). Locale-independent formatting: a log field must not switch
-     * its decimal separator with the device locale.
-     */
-    private fun formatModelConfidence(value: Double): String =
-        if (value >= 0.0) String.format(java.util.Locale.ROOT, "%.2f", value) else "n/a"
-    
-    /**
-     * D-641 M1: dispatches the word-end next-word request to the mini-LLM on [nextWordExecutor].
-     * **D-641 finding 10 (device):** the request is the RAW context (finding 9's instruction frame
-     * echoed the document; the model's own continuation words are the value) - the answer's first
-     * words are the candidates, merged into the bar's next-word content through
-     * [applyTier3NextWordOutcome] with agreement boosting and the amber LLM-only marking.
-     *
-     * Gates (§2a, each a zero-cost early return - no request is ever built when one fails): a real
-     * backend ([llamaProvider] is null until a model is imported), C-06 active (DISABLED never
-     * requests), the M2 battery setting on, no battery-saver mode (both read fresh per dispatch -
-     * the user can flip either at any moment, a cached answer would burn the battery they asked to
-     * save or freeze a feature they turned on), and never a password field (D-650: nothing from
-     * password fields is ever processed; USERNAME/EMAIL/urlMode fields keep their device-confirmed
-     * D-646 treatment - deliberately the narrow gate).
-     *
-     * PR-33 order (the finale brief): the request runs on its OWN single-thread executor (a family
-     * generation - up to 64 tokens, dispatched at the same commit moment - must never block the
-     * word-end bar on the shared tier-3 queue), staleness is a sequence check against
-     * [nextWordRequestSeq] ("latest word end wins", the tier3RequestSeq pattern - a stale result
-     * dies for free), the A-04 blacklist filter and the D-617/D-629 surface resolution run on the
-     * background thread against the same provider instance the window's continuations came from,
-     * and the apply happens on the main thread only, behind the freshness checks (sequence current,
-     * composing still empty, the same previous word).
-     *
-     * @param previous the committed word the predictions follow (null: no dispatch, no continuations)
-     * @param beforeCursor the shared word-end lookback read (D-530, widened to the M1 casus budget)
-     * @param continuations the tier-1 window the bar already shows (the merge's tier-1 side)
-     * @param extras the time/speed-unit suggestions - appended after the merge, never fed into it
-     */
-    private fun dispatchTier3NextWordRequest(
-        previous: String?,
-        beforeCursor: CharSequence?,
-        continuations: List<Suggestion>,
-        extras: List<Suggestion>
-    ) {
-        // D-641 device round: every gate logs its skip - the dispatch used to be silent on failure,
-        // so a blocked path was indistinguishable from a weak model (the reported "vom LLM bemerke ich
-        // nichts"). diag() itself stays password-silent, so the password gate needs no line of its own.
-        val llm = llamaProvider
-        if (llm == null) {
-            diag("AdaptKeySuggest") { "tier3NextWord: skip model=absent" }
-            return
-        }
-        if (settings.llmActivationThreshold == LlmActivationThreshold.DISABLED) {
-            diag("AdaptKeySuggest") { "tier3NextWord: skip c06=disabled" }
-            return
-        }
-        if (isPasswordField) {
-            return
-        }
-        if (previous == null) {
-            return
-        }
-        // D-641 M2: the battery setting (§2a: default ON) and the battery-saver pause complete the
-        // gate set - both read fresh per dispatch, never cached (a stale cached answer would either
-        // burn the battery the user asked to save or freeze a feature they turned on).
-        if (!settings.llmNextWordSuggestions) {
-            diag("AdaptKeySuggest") { "tier3NextWord: skip setting=off" }
-            return
-        }
-        val powerManager = getSystemService(Context.POWER_SERVICE) as? PowerManager
-        if (powerManager?.isPowerSaveMode == true) {
-            diag("AdaptKeySuggest") { "tier3NextWord: skip batterySaver=on" }
-            return
-        }
-        // D-641 finding 5: the crash guard parks generation after repeated process deaths during it.
-        if (llmGenerationSuspended) {
-            diag("AdaptKeySuggest") { "tier3NextWord: skip crashGuard" }
-            return
-        }
-        val sentence = beforeCursor?.toString().orEmpty()
-        val suggestionProvider = provider
-        val store = dictionaryStore
-        val seq = ++nextWordRequestSeq
-        val dispatchedAt = SystemClock.uptimeMillis()
-        diag("AdaptKeySuggest") { "tier3NextWord: request ctxChars=${sentence.length}" }
-        nextWordExecutor.execute {
-            if (seq != nextWordRequestSeq) {
-                return@execute
-            }
-            noteGenerationAttempt()
-            val result = runCatching {
-                llm.predictNextWord(Tier3NextWordRequest(sentence, previous))
-            }
-            noteGenerationCompleted(success = result.isSuccess)
-            val answer = result.getOrNull()
-            if (answer == null) {
-                // D-641 device round: the generation failure used to be swallowed silently.
-                diag("AdaptKeySuggest") {
-                    "tier3NextWord: generation failed " +
-                        (result.exceptionOrNull()?.let { it.javaClass.simpleName + ": " + it.message } ?: "unknown")
-                }
-                return@execute
-            }
-            if (answer.candidates.isEmpty()) {
-                // Device finding 3 of the Qwen3 round: conf= is the backend's word-choice
-                // confidence (a value below the native floor means the GATE stopped the rollout
-                // before any chip - not a model failure), echoDropped= the echo filter's catch
-                // (a positive count with a full raw= is the echo, caught). raw= stays the model's
-                // own text either way.
-                diag("AdaptKeySuggest") {
-                    "tier3NextWord: answer empty conf=${formatModelConfidence(answer.modelConfidence)} " +
-                        "echoDropped=${answer.echoDropped} loop=${if (answer.loopDetected) 1 else 0} raw=${answer.raw}"
-                }
-                return@execute
-            }
-            diag("AdaptKeySuggest") {
-                "tier3NextWord: answer candidates=${answer.candidates.size} " +
-                    "conf=${formatModelConfidence(answer.modelConfidence)} " +
-                    "echoDropped=${answer.echoDropped} raw=${answer.raw}"
-            }
-            // The A-04 blacklist filter and the D-617/D-629 surface resolution run here, on the
-            // background thread, against the same provider instance the window's continuations came
-            // from - the model's raw output can never surface a casing the dictionaries disagree
-            // with. The resolution also normalises agreement: a model form the store owns under the
-            // window's surface resolves to that exact surface, and the merge combines the scores
-            // into the one slot without any further bookkeeping.
-            val prepared = answer.candidates.mapNotNull { candidate ->
-                if (store.isBlacklisted(candidate.word)) {
-                    null
-                } else {
-                    Tier3Suggestion(suggestionProvider.resolveSurfaceForNextWord(previous, candidate.word), candidate.confidence)
-                }
-            }
-            // D-641 device round: the filtered/resolved surfaces travel to the log - they show whether
-            // the model's words survive the window rules (and which surface each one landed on).
-            diag("AdaptKeySuggest") {
-                "tier3NextWord: prepared=[${prepared.joinToString(",") { it.word }}] dropped=${answer.candidates.size - prepared.size}"
-            }
-            handler.post {
-                if (seq != nextWordRequestSeq || composing.isNotEmpty() || previousWord != previous) {
-                    return@post
-                }
-                applyTier3NextWordOutcome(continuations, prepared, extras, dispatchedAt)
-            }
-        }
-    }
-    
-    /**
-     * D-641 M1: applies a prepared next-word answer to the bar - the §2a merge shape. Agreement
-     * needs no bookkeeping here: a model word the store owns under a window surface resolved to that
-     * exact surface in the dispatch, so [SuggestionMerger] combines both scores into the one slot
-     * and the personal signal floats (the self-reinforcement effect - amber stays off, the
-     * dictionary owns that word); every candidate whose resolved surface differs from its window
-     * twin is LLM-only and amber via the D-648 derivation below. The window's surfaces are never
-     * replaced - the D-617/D-629/D-603 rules stay intact; the merge only adds and boosts.
-     * [lastTier3Result] is deliberately NOT touched: it feeds [reinforceFromTier3]'s refine-time
-     * adaptive learning, and a next-word answer has no refine semantics - the next word end resets
-     * it to EMPTY exactly as before this feature. The extras (time/speed-unit) are appended after
-     * the merge, never fed into it (the D-122 extras rule - feeding their maximal score in would
-     * squash the merge's own normalisation).
-     */
-    private fun applyTier3NextWordOutcome(
-        continuations: List<Suggestion>,
-        prepared: List<Tier3Suggestion>,
-        extras: List<Suggestion>,
-        dispatchedAt: Long
-    ) {
-        if (prepared.isEmpty()) {
-            return
-        }
-        // D-648: the amber class of THIS bar content, exactly like the refine path derives it.
-        lastLlmOnlySurfaces = Tier3OriginMarking.llmOnlyWords(continuations, prepared)
-        val merged = SuggestionMerger.merge(continuations, prepared, config.maxSuggestions)
-        val content = merged + extras.filter { extra -> merged.none { it.word == extra.word } }
-        diag("AdaptKeySuggest") {
-            // D-641 device round: amberInBar answers the "nothing from the LLM" report directly - the
-            // count of LLM-only surfaces that made the cut vs. how many the model contributed at all
-            // (a full bigram window can crowd them all out at the bar limit).
-            "tier3NextWord: ms=${SystemClock.uptimeMillis() - dispatchedAt} candidates=${prepared.size} " +
-                "merged=${merged.size} amber=${lastLlmOnlySurfaces.size} amberInBar=${content.count { it.word.lowercase() in lastLlmOnlySurfaces }}"
-        }
-        controller.update("", content, null)
-        showSuggestionsAndScheduleResort()
     }
     
     /**
@@ -10824,11 +10643,6 @@ class AdaptKeyService : InputMethodService() {
                 // the fresh tip; showNextWordPredictions below renders the takeover in the same beat.
                 if (nextWordAcceptance) {
                     maybeArmNextWordTip()
-                    // D-641 M1: an amber chip's acceptance is the LLM next-word feature's own
-                    // first-use moment - armed AFTER the commit's tick above, never counting it.
-                    if (item.word.lowercase() in lastLlmOnlySurfaces) {
-                        maybeArmTier3NextWordTip()
-                    }
                 }
                 // D-43: after accepting a bar word, predict the next one so the flow continues.
                 // D-617: a fresh compound promotion from the chain close outranks the word's own,

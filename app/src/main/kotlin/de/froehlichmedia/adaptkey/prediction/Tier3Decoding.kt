@@ -33,16 +33,5 @@ data class Tier3Decoding(
         
         /** The default decoding parameters (the composing-refine task). */
         val DEFAULT = Tier3Decoding()
-        
-        /**
-         * D-641 M1: the next-word task's own budget - the ROLLOUT decode budget (the worst-case
-         * cap) and the ALTERNATIVES count (the Qwen3 device round 7 latency call): the
-         * alternatives rollout spends one start decode per candidate, so the count IS the
-         * variable latency - 10 candidates measured 643-883 ms per answer; 4 lands the chips in
-         * the ~400-550 ms band (the fast-typist visibility trade the user settled after the
-         * round-6 verdict "I doubt it is fast enough"; the two-digit floor stays the seed
-         * decode, and the tier-1 window fills the rest of the bar).
-         */
-        val NEXT_WORD = Tier3Decoding(maxNewTokens = 12, numCandidates = 4)
     }
 }

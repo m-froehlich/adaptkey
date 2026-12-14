@@ -126,12 +126,29 @@ interface SuggestionProvider {
      * specific two-word-context signal (D-246, S-07). The default returns none, so a non-predicting
      * provider simply leaves the bar empty.
      *
+     * D-654 M2 (the casus engine's word-end redesign): the sentence-start OUTPUT suppression - the
+     * first word of a sentence is practically never suggestible (no casus context), and the D-651
+     * legacy cross-sentence bigram rows (already learned before the learning cut, unidentifiable
+     * retroactively) must never be OUTPUT there. The caller passes [atSentenceStart] from the same
+     * live `SentenceBoundary` derivation the D-651 learning cut and the auto-capital arming ask; a
+     * true value answers an empty list outright, before any store query runs. D-651's chain clear
+     * already makes [previousWord] null at every boundary the derivation recognises - the flag is
+     * the structural guarantee that no path that ever restores a non-null previous word can surface
+     * rows at a sentence start.
+     *
      * @param previousWord the most recently committed word
      * @param previousPreviousWord the word committed two positions before, or null when unknown/at a
      *        fresh start - ignored by a provider with no trigram data source
-     * @return predicted next words as ranked suggestions, most likely first
+     * @param atSentenceStart true when the caret sits at the start of a new sentence (the D-654 M2
+     *        output suppression; false by default, so existing call sites keep their behaviour)
+     * @return predicted next words as ranked suggestions, most likely first - never any at a sentence
+     *         start
      */
-    fun nextWordSuggestions(previousWord: String, previousPreviousWord: String? = null): List<Suggestion> = emptyList()
+    fun nextWordSuggestions(
+        previousWord: String,
+        previousPreviousWord: String? = null,
+        atSentenceStart: Boolean = false
+    ): List<Suggestion> = emptyList()
     
     /**
      * D-641 M1: resolves a tier-3 next-word candidate to the surface the active dictionary owns for it

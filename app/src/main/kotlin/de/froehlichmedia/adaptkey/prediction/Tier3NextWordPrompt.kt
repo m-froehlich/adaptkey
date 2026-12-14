@@ -4,7 +4,9 @@
 package de.froehlichmedia.adaptkey.prediction
 
 /**
- * Pure builder for the next-word prompt (D-641 M1).
+ * Pure builder for the word-end prompt window (D-641 M1; since the D-654 M2 drop the window
+ * builder's only production rider is the cache prime - the service builds the prime's target
+ * with this builder, so the shape parity with the refine's own appends is constructional).
  *
  * **D-641 finding 10 (device):** the prompt is the RAW trailing context and nothing else - no ChatML
  * frame, no instruction, no known-continuation injection. The device evidence: the 360M Instruct
@@ -41,35 +43,6 @@ object Tier3NextWordPrompt {
         return Tier3ContextShape.currentLineWhenDocument(
             sentenceAlignedWindow(request.sentence, maxContextChars)
         )
-    }
-    
-    /**
-     * D-641 finding 9/10: true when the decoded generation already carries the wanted number of
-     * words (letter runs) - the decode loop's early-stop calls this per token, so a raw continuation
-     * ends as soon as the candidate words exist instead of draining the whole token budget (the
-     * reported ~2 s pop-in).
-     *
-     * @param decodedText the decoded generated tokens so far
-     * @param wantedWords how many candidate words the answer needs
-     * @return true when the generated text holds at least that many words
-     */
-    internal fun answerShapeReached(decodedText: String, wantedWords: Int): Boolean {
-        var words = 0
-        var inWord = false
-        for (ch in decodedText) {
-            if (ch.isLetter()) {
-                if (!inWord) {
-                    inWord = true
-                    words++
-                    if (words >= wantedWords) {
-                        return true
-                    }
-                }
-            } else {
-                inWord = false
-            }
-        }
-        return false
     }
     
     /**

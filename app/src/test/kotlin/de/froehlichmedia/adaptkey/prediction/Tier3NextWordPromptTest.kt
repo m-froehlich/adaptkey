@@ -78,26 +78,20 @@ class Tier3NextWordPromptTest {
         assertEquals(64, prompt.length)
     }
     
-    // D-641 finding 9/10 pins: the early-stop shape check - the decode ends once the wanted number
-    // of candidate words exists in the generated text; whitespace and punctuation between words do
-    // not fool the count.
+    // ---- The D-654 M2 word-end drop riders -----------------------------------------------
+    // The next-word LLM request died with the D-654 M2 drop; this builder's only production
+    // rider is the cache prime (the service builds the prime's target here). The window
+    // contract stays pinned at the pure level - including the DEFAULT budget, which the old
+    // provider-level integration pin covered.
     
     @Test
-    fun `the answer shape is reached at the wanted word count`() {
-        val text = "Tors, Gebäude und(Fassaden"
-        assertTrue(Tier3NextWordPrompt.answerShapeReached(text, wantedWords = 3))
-    }
-    
-    @Test
-    fun `a shorter answer has not reached the shape yet`() {
-        assertFalse(Tier3NextWordPrompt.answerShapeReached("Tors, Gebäude", wantedWords = 3))
-    }
-    
-    @Test
-    fun `a word is a letter run - punctuation between letters starts a new count`() {
-        val text = "Tos.-Gebäude und(Fassaden"
-        assertTrue(Tier3NextWordPrompt.answerShapeReached(text, wantedWords = 4))
-        assertFalse(Tier3NextWordPrompt.answerShapeReached(text, wantedWords = 5))
+    fun `the default budget caps the window at 256 characters`() {
+        val sentence = "y".repeat(400) + "Ich habe gestern den "
+        
+        val prompt = Tier3NextWordPrompt.build(request(sentence = sentence))
+        
+        assertTrue(prompt.length <= Tier3NextWordPrompt.DEFAULT_MAX_CONTEXT_CHARS)
+        assertTrue(prompt.endsWith("Ich habe gestern den "))
     }
     
     // ---- The Qwen3 document-shape guard (device rounds 3-4, desktop-verified) -------------
@@ -123,5 +117,18 @@ class Tier3NextWordPromptTest {
         // The sentence-aligned rule counts the wrap as a boundary (pre-existing): the fed
         // context is the post-wrap line, and the document guard has nothing to add for one break.
         assertEquals("und habe ihn ", prompt)
+    }
+    
+    @Test
+    fun `the fresh line of a glued note collapses to the empty window`() {
+        // The fresh-line moment after a line-break commit on a multi-line note: the aligned
+        // window still spans two breaks (the wrap's and the caret's own), the guard collapses to
+        // the current line - which is EMPTY. The caller answers empty without any sync (the warm
+        // cache survives; the next request's LCP handles the shape change).
+        val prompt = Tier3NextWordPrompt.build(
+            request(sentence = "Der Anstrich eines grünen\nIch habe den\nDas ist das Werk des\n")
+        )
+        
+        assertEquals("", prompt)
     }
 }

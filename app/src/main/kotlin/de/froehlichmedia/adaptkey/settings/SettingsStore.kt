@@ -63,10 +63,12 @@ object SettingsStore {
     /** D-500/C-28: the §6 auto-capitalisation switch (default on; off = nothing auto-capitalised). */
     const val KEY_AUTO_CAPITALISATION = "d500_auto_capitalisation"
     const val KEY_LLM_THRESHOLD = "c06_llm_threshold"
-    // D-641 M2: whether the word-end next-word requests to the mini-LLM fire at all (the plan's
-    // battery setting, §2a: default ON - the battery protection rides the battery-saver pause, not
-    // a dark launch). Gates dispatchTier3NextWordRequest only; the composing-refine path answers to
-    // C-06 alone.
+    // D-641 M2 -> D-654 M2: written as the word-end next-word requests' battery setting (default
+    // ON - the battery protection rides the battery-saver pause, not a dark launch). The D-654 M2
+    // word-end drop REMOVED those requests (the word-end bar is pure tier-1), so the setting is
+    // deliberately inert between the M2 and M3 bumps: the casus inflection (the plan's M3, the
+    // word-end LLM job this setting was written for) wires itself behind this same key. The
+    // composing-refine path answers to C-06 alone.
     const val KEY_LLM_NEXTWORD_SUGGESTIONS = "d641_llm_nextword_suggestions"
     const val KEY_KEY_SOUND = "d05_key_sound"
     const val KEY_KEY_HAPTICS = "d06_key_haptics"

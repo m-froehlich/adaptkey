@@ -269,6 +269,18 @@ class DictionarySuggestionProviderTest {
     }
     
     @Test
+    fun `D-654 M2 the sentence-start output suppression answers empty before any query`() {
+        // The D-651 legacy cross-sentence rows (already learned before the learning cut,
+        // unidentifiable retroactively) must never be OUTPUT at a sentence start: the query
+        // answers an empty list outright when the caller's SentenceBoundary derivation says
+        // sentence start - the same live question the D-651 cut and the auto-capital arming ask.
+        store.putWord(WordEntry("Hund", 10L))
+        store.putBigram("der", "Hund", 40L)
+        assertTrue(provider.nextWordSuggestions("der").isNotEmpty())
+        assertTrue(provider.nextWordSuggestions("der", null, atSentenceStart = true).isEmpty())
+    }
+    
+    @Test
     fun `D-246,D-429 nextWordSuggestions ranks a trigram match by its rescaled, recency-boosted count`() {
         store.putWord(WordEntry("Nachbar", 3L))
         store.putWord(WordEntry("Auto", 3L))
