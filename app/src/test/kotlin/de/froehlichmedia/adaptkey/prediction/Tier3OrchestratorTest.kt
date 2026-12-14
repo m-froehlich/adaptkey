@@ -120,4 +120,59 @@ class Tier3OrchestratorTest {
         assertEquals("türkischen", outcome.suggestions.first().word)
         assertEquals("türkischen", outcome.tier3.suggestions.single().word)
     }
+    
+    // ---- M5: the gate's PREFIX clause (the plan's gate refinement, the user's call to build) ----
+    
+    @Test
+    fun `a completion of a real-word prefix survives the gate even when the word is unknown`() {
+        // "Künstl" -> "Künstlerin": the fragment is itself a dictionary prefix, so the
+        // completions of real-word prefixes re-open - the OOV completion is the model completing
+        // a word the dictionary's own prefix scan would have continued, not amplified noise.
+        val provider = FakeTier3Provider(Tier3Result(listOf(Tier3Suggestion("Künstlerin", 1.0))))
+        val orchestrator = Tier3Orchestrator(
+            provider,
+            completionKnown = { false },
+            fragmentIsDictPrefix = { it.lowercase() == "künstl" }
+        )
+        val tier1 = listOf(Suggestion("Tod", 10.0), Suggestion("Teil", 8.0))
+        val outcome = orchestrator.predict("Künstl", "des", "Das Atelier des Künstl", tier1, LlmActivationThreshold.HIGH, limit = 8)
+        
+        assertTrue(outcome.activated)
+        assertEquals("Künstlerin", outcome.suggestions.first().word)
+        assertEquals("Künstlerin", outcome.tier3.suggestions.single().word)
+    }
+    
+    @Test
+    fun `a pure-noise fragment keeps the known-only gate - a prefix of nothing stays dead`() {
+        // "dmm" is a prefix of nothing: the prefix clause never opens, the unknown completion
+        // dies exactly as before M5 (the round-8 garbage echo class).
+        val provider = FakeTier3Provider(Tier3Result(listOf(Tier3Suggestion("dmmk", 1.0))))
+        val orchestrator = Tier3Orchestrator(
+            provider,
+            completionKnown = { false },
+            fragmentIsDictPrefix = { false }
+        )
+        val tier1 = listOf(Suggestion("Tod", 10.0), Suggestion("Teil", 8.0))
+        val outcome = orchestrator.predict("dmm", "des", "Das Kabel des dmm", tier1, LlmActivationThreshold.HIGH, limit = 8)
+        
+        assertTrue(outcome.suggestions.none { it.word == "dmmk" })
+        assertEquals("Tod", outcome.suggestions.first().word)
+    }
+    
+    @Test
+    fun `the prefix clause cannot rescue an unknown completion of a noise fragment`() {
+        // The clause is input-dependent: a real-word-prefix fragment opens the gate for ITS OWN
+        // request only - a noise fragment with the same gate wiring stays closed even though a
+        // prefix-bearing fragment would have opened it.
+        val provider = FakeTier3Provider(Tier3Result(listOf(Tier3Suggestion("dmmk", 1.0))))
+        val orchestrator = Tier3Orchestrator(
+            provider,
+            completionKnown = { false },
+            fragmentIsDictPrefix = { it.lowercase() == "künstl" }
+        )
+        val tier1 = listOf(Suggestion("Tod", 10.0), Suggestion("Teil", 8.0))
+        val outcome = orchestrator.predict("dmm", "des", "Das Kabel des dmm", tier1, LlmActivationThreshold.HIGH, limit = 8)
+        
+        assertTrue(outcome.suggestions.none { it.word == "dmmk" })
+    }
 }
