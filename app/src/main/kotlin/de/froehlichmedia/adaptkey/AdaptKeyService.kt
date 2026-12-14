@@ -155,11 +155,13 @@ import de.froehlichmedia.adaptkey.prediction.LlmActivationThreshold
 import de.froehlichmedia.adaptkey.prediction.SuggestionMerger
 import de.froehlichmedia.adaptkey.prediction.Tier3FamilyApplier
 import de.froehlichmedia.adaptkey.prediction.Tier3FamilyRequest
+import de.froehlichmedia.adaptkey.prediction.Tier3Inflection
 import de.froehlichmedia.adaptkey.prediction.Tier3NextWordPrompt
 import de.froehlichmedia.adaptkey.prediction.Tier3NextWordRequest
 import de.froehlichmedia.adaptkey.prediction.Tier3OriginMarking
 import de.froehlichmedia.adaptkey.prediction.Tier3Orchestrator
 import de.froehlichmedia.adaptkey.prediction.Tier3Outcome
+import de.froehlichmedia.adaptkey.prediction.Tier3Request
 import de.froehlichmedia.adaptkey.prediction.Tier3Result
 import de.froehlichmedia.adaptkey.prediction.Tier3Suggestion
 import de.froehlichmedia.adaptkey.prediction.llama.LlamaTier3Provider
@@ -402,6 +404,15 @@ class AdaptKeyService : InputMethodService() {
     
     @Volatile
     private var tier3RequestSeq = 0
+    
+    /**
+     * D-654 M3: the casus inflection loop's own "latest word end wins" sequence (the
+     * tier3RequestSeq pattern) - re-checked before every candidate's decode and before every
+     * apply, so a newer word end (or a caret move that cleared the chain) kills the walk and its
+     * corrections die for free.
+     */
+    @Volatile
+    private var inflectionRequestSeq = 0
     
     // The tier-3 output for the token currently being composed, consulted when it is finalised: the §6
     // rule-6 capitalisation proposal and the raw result feeding the adaptive-learning signal (§9).
@@ -9645,14 +9656,15 @@ class AdaptKeyService : InputMethodService() {
         val predictions = continuations + extraSuggestions
         controller.clear()
         controller.update("", predictions, null)
-        // D-654 M2: the word-end LLM request is DROPPED - the free next-word chips are gone (the
-        // user's verdict across five device rounds: grammatically correct but semantically random,
-        // "fast nie ist es genau das Wort, das man schreiben wollte"), and the word-end bar is pure
-        // tier-1 (the learned bigrams/trigrams + dictionary, instant, zero LLM decodes). Nothing
-        // async fires at the word end any more; the LLM's new word-end job is the CASUS INFLECTION
-        // of the delivered chips (the plan's M3, on the compose refine's provider seam). The
-        // sentence-start bigram suppression above is this moment's other half.
-        diag("AdaptKeySuggest") { "tier3NextWord: dropped (the D-654 M2 word-end drop - the bar is pure tier-1)" }
+        // D-654 M3: the CASUS INFLECTION - the LLM's new word-end job after the M2 drop of the free
+        // next-word chips. The delivered tier-1 candidates walk the model one at a time (the closed
+        // world: it invents nothing), each spliced into the current line, and a corrected form
+        // replaces the standing chip progressively - one correction per round trip, the ranking
+        // order, each with its own latency (~200-300 ms on the phone). The base chips stand
+        // regardless: the corrections are the pauser's reward, and a fast typist sees only the
+        // instant tier-1 bar. The gates ride inside; the sentence start never inflects (the casus
+        // of a sentence's first word is undeterminable - the M2 suppression's own flag).
+        dispatchTier3Inflection(previous, beforeCursor, continuations, extraSuggestions, atSentenceStart)
         // D-562: the tip takeover outranks this function's own content - both the fresh D-247 "Gelernt:
         // X" chip and the predictions. The takeover is momentary (tap / two-commit budget / field
         // change), and the controller state built above stays intact: the tip's tap branch restores the
@@ -9685,6 +9697,169 @@ class AdaptKeyService : InputMethodService() {
             return
         }
         showSuggestions()
+    }
+    
+    /**
+     * D-654 M3: dispatches the CASUS INFLECTION loop to the mini-LLM on [nextWordExecutor] - the
+     * word-end LLM job after the M2 drop of the free next-word chips. The loop walks the delivered
+     * tier-1 candidates in RANKING order up to [Tier3Inflection.CANDIDATE_CAP] (the open-call-2
+     * resolution: 4 candidates at ~2-3 decodes each stay inside the plan's ~12-decode word-end
+     * budget), builds each one's splice frame ([Tier3Inflection.frame]: the current line with the
+     * candidate in, no trailing space - the Ġ rule), and runs it through the EXISTING refine seam
+     * ([Tier3Provider.predict]: the frame rides as the request's sentence, the candidate as its
+     * input, the completion parser assembles candidate + head). A fired correction lands through
+     * [applyTier3InflectionOutcome] on the main thread; a no-op head leaves the chip unchanged; a
+     * head beyond [Tier3Inflection.HEAD_CAP] is the measured compound-completion class and dies
+     * (the M1 table: 10/10 compounds, 0/8 real corrections).
+     *
+     * Gates (each a zero-cost early return - the loop never starts when one fails): a real backend
+     * ([llamaProvider] is null until a model is imported), C-06 active (DISABLED never requests),
+     * the word-end LLM setting on (the d641 key - deliberately inert through the M2 bump, the
+     * inflection wires itself behind it), no battery-saver mode (read fresh per dispatch), never a
+     * password field (D-650), the crash guard, a non-null previous word, and NOT a sentence start
+     * (the casus of a sentence's first word is undeterminable - the plan's §3.3; the M1 table
+     * measured the model doing something arbitrary there).
+     *
+     * Staleness is a sequence check against [inflectionRequestSeq] ("latest word end wins", the
+     * tier3RequestSeq pattern) re-checked before every candidate AND before every apply; the apply
+     * lands on the main thread only behind the full freshness set (sequence current, composing
+     * still empty, the same previous word - a caret move cleared it, the correction dies). The
+     * predictions carry zero decode cost when the model is absent or gated: the base chips stand
+     * instantly regardless - the corrections are the pauser's reward.
+     *
+     * @param previous the committed word the predictions follow (null: no dispatch)
+     * @param beforeCursor the shared word-end lookback read (D-530) - the inflection frame's window
+     * @param continuations the tier-1 candidates the bar already shows (the inflection's closed world)
+     * @param extras the time/speed-unit suggestions - re-appended untouched by every apply (D-122)
+     * @param atSentenceStart the M2 suppression's own flag - a sentence start never inflects
+     */
+    private fun dispatchTier3Inflection(
+        previous: String?,
+        beforeCursor: CharSequence?,
+        continuations: List<Suggestion>,
+        extras: List<Suggestion>,
+        atSentenceStart: Boolean
+    ) {
+        val llm = llamaProvider
+        if (llm == null) {
+            diag("AdaptKeySuggest") { "tier3Inflection: skip model=absent" }
+            return
+        }
+        if (settings.llmActivationThreshold == LlmActivationThreshold.DISABLED) {
+            diag("AdaptKeySuggest") { "tier3Inflection: skip c06=disabled" }
+            return
+        }
+        if (isPasswordField) {
+            return
+        }
+        if (previous == null) {
+            return
+        }
+        if (!settings.llmNextWordSuggestions) {
+            diag("AdaptKeySuggest") { "tier3Inflection: skip setting=off" }
+            return
+        }
+        val powerManager = getSystemService(Context.POWER_SERVICE) as? PowerManager
+        if (powerManager?.isPowerSaveMode == true) {
+            diag("AdaptKeySuggest") { "tier3Inflection: skip batterySaver=on" }
+            return
+        }
+        if (llmGenerationSuspended) {
+            diag("AdaptKeySuggest") { "tier3Inflection: skip crashGuard" }
+            return
+        }
+        if (atSentenceStart) {
+            diag("AdaptKeySuggest") { "tier3Inflection: skip sentenceStart" }
+            return
+        }
+        val candidates = continuations.take(Tier3Inflection.CANDIDATE_CAP)
+        if (candidates.isEmpty()) {
+            return
+        }
+        val window = beforeCursor?.toString().orEmpty()
+        val seq = ++inflectionRequestSeq
+        diag("AdaptKeySuggest") {
+            "tier3Inflection: request candidates=${candidates.size} ctxChars=${window.length}"
+        }
+        nextWordExecutor.execute {
+            for (candidate in candidates) {
+                // Latest word end wins: a newer dispatch (or a stale-loop kill) stops the walk
+                // before its next decode.
+                if (seq != inflectionRequestSeq) {
+                    return@execute
+                }
+                val frame = Tier3Inflection.frame(window, candidate.word)
+                if (frame.isEmpty()) {
+                    // The fresh-line moment (the guard collapsed the window to an empty current
+                    // line): no context exists to splice into - the loop dies without a sync (the
+                    // warm cache is untouched, the guard's own no-sync contract).
+                    return@execute
+                }
+                val startedAt = SystemClock.uptimeMillis()
+                val result = runCatching {
+                    llm.predict(Tier3Request(candidate.word, previous, frame))
+                }
+                noteGenerationAttempt()
+                noteGenerationCompleted(success = result.isSuccess)
+                if (seq != inflectionRequestSeq) {
+                    return@execute
+                }
+                val completion = result.getOrNull()?.suggestions?.firstOrNull()?.word
+                val ms = SystemClock.uptimeMillis() - startedAt
+                val correction = Tier3Inflection.correct(candidate.word, completion)
+                if (correction != null) {
+                    diag("AdaptKeySuggest") {
+                        "tier3Inflection: inflect=[${correction.original}->${correction.corrected}] ms=$ms"
+                    }
+                    handler.post {
+                        if (seq != inflectionRequestSeq || composing.isNotEmpty() || previousWord != previous) {
+                            return@post
+                        }
+                        applyTier3InflectionOutcome(correction, continuations, extras)
+                    }
+                } else if (completion.isNullOrEmpty()) {
+                    // The no-op head: the candidate is already in the correct form - the chip
+                    // stays exactly as delivered (the M1 safety property: 24/24 clean).
+                    diag("AdaptKeySuggest") { "tier3Inflection: noop=[${candidate.word}] ms=$ms" }
+                } else {
+                    // The compound-completion class: the head exceeded the cap (the M1 table's
+                    // 10/10 misfires) - the chip stays, the log shows what died.
+                    diag("AdaptKeySuggest") { "tier3Inflection: cap=[${candidate.word}->$completion] ms=$ms" }
+                }
+            }
+        }
+    }
+    
+    /**
+     * D-654 M3: applies one fired casus correction to the word-end bar - the corrected word
+     * replaces the standing chip in its own rank (the same score keeps the position semantics;
+     * the bar was rendered with composing empty and the freshness checks ran in
+     * [dispatchTier3Inflection]). The corrected surface joins [lastLlmOnlySurfaces]: without the
+     * model it would not be in the bar at all - the D-648 amber class (the original was tier-1's;
+     * its corrected form is tier-3's alone). The M4 milestone extends the tint to the diff
+     * portion; until it lands the corrected chip renders amber whole. The extras are re-appended
+     * untouched (the D-122 rule - never fed into the content they append to).
+     */
+    private fun applyTier3InflectionOutcome(
+        correction: Tier3Inflection.Outcome,
+        continuations: List<Suggestion>,
+        extras: List<Suggestion>
+    ) {
+        val content = (continuations + extras).map { suggestion ->
+            if (suggestion.word == correction.original) {
+                suggestion.copy(word = correction.corrected)
+            } else {
+                suggestion
+            }
+        }
+        if (content.none { it.word == correction.corrected }) {
+            // The original chip is no longer on the bar (a refresh replaced the content between
+            // the dispatcher's freshness checks and this apply) - nothing to replace.
+            return
+        }
+        lastLlmOnlySurfaces = lastLlmOnlySurfaces + correction.corrected.lowercase()
+        controller.update("", content, null)
+        showSuggestionsAndScheduleResort()
     }
     
     /**
