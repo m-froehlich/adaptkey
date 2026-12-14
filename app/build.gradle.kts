@@ -843,8 +843,33 @@ android {
         // persist (no more reverting), and the displacement must float the casus-correct forms
         // ahead of the unconfirmed. No other change - the APK follows this commit. Push rides
         // the user's explicit instruction.
-        versionCode = 719
-        versionName = "1.5.35"
+        //
+        // D-654 device round 3 (the llm-casus-engine plan, History §683; the user's second log
+        // on 1.5.35/719 + "Das überzeugt mich noch nicht"): the round-2 displacement shape was
+        // refuted in all three observed cases - the word end reverts to FIRES-ONLY promotion
+        // through the merge (the no-op head carries NO casus verdict - the model accepts wrong
+        // forms too, the M1 miss class; the round-2 shape's only visible effect was harmful:
+        // "Landes", rank 1, a perfectly correct genitive, sank to the last rank because the
+        // model answered with a compound - a cap death is not a casus objection; the unconfirmed
+        // chips now KEEP their delivered ranks), and the COMPOSE-MODE CASUS WALK lands (the plan
+        // §3.2 pulled in, the open call 3 - the user's "des Teu" report: the casus-correct
+        // completion "Teufels" sat at rank 5 of the frequency-ordered dict completions because
+        // the inflection only ran at the word end): the 300 ms mid-word pause walks the displayed
+        // completions, each spliced into the current line in place of the composing fragment,
+        // through the existing refine seam; the promotion signal is the fire only; the apply
+        // rides the refine's own beat (applyTier3Outcome) with the refine's own tier-3
+        // contribution re-riding the merge beside the walk's promoted forms; the C-06 activation
+        // is the refine's own gate; a keystroke during the walk kills it for free. Code + tests
+        // committed green in the preceding commits (2522 tests, 0 failures). One bump for the
+        // device glance as its own commit, per rules/version-bump.md. Patch step within the 1.5.x
+        // scheme (1.5.35 -> 1.5.36); versionCode simply keeps counting up (719 -> 720). The
+        // device cycle reads tier3Inflection (the word end: fires promote, no-ops/caps change
+        // nothing, "Landes"-class chips keep their rank) and the new tier3ComposeWalk lines (the
+        // pause walk: the fired corrections must lead the typing bar - the "des Teu" case must
+        // show Teufels first). No other change - the APK follows this commit. Push rides the
+        // user's explicit instruction.
+        versionCode = 720
+        versionName = "1.5.36"
         // The qwen3-model-transfer round (M1/M5): the abiFilters now scope the app's OWN native library
         // (libadaptkey_llm.so, the llama.cpp runtime) - keep only the ABIs real phones use (arm64 +
         // 32-bit arm). Device testing of tier 3 therefore needs an arm device, not an x86_64 emulator.
