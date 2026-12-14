@@ -28,6 +28,14 @@ package de.froehlichmedia.adaptkey.prediction
  * The walk covers the DELIVERED candidates (the displayed bar set - the service's
  * maxSuggestions bound): the casus displacement needs the back ranks evaluated too (the user's
  * call, History §682).
+ *
+ * The PROMOTION FREQUENCY FLOOR (the device round 3 call - the user's "Torsos rescue anchor"):
+ * a fired, dictionary-owned correction promotes its form into the leading slots only when the
+ * dictionary carries the form at [PROMOTION_FREQUENCY_FLOOR] or above - below it, the LLM's
+ * finding is not trusted enough to flush a rare word forward over more relevant completions
+ * ("das LLM ist nachweislich nicht so klug, dass man sich auf die Findings verlassen kann").
+ * The floor is calibrated on the real German dict's own data (measured 2026-12-14, see the
+ * constant's KDoc).
  */
 object Tier3Inflection {
     
@@ -36,6 +44,20 @@ object Tier3Inflection {
      * KDoc): all German casus endings fit, every measured compound-completion head starts at 4.
      */
     const val HEAD_CAP = 3
+    
+    /**
+     * The promotion frequency floor (the device round 3 call - the user's "Torsos rescue
+     * anchor"): a fired, dictionary-owned correction promotes its form into the leading slots
+     * only when the dictionary carries the form at this frequency or above. The calibration is
+     * the real German dict's own data (measured 2026-12-14): the failure class the floor must
+     * block sits below it - Torsos 12, Kabels 22, Torso 33 - while the legitimate casus
+     * corrections sit above it - Professors 51, Teufels 78, Gartens 106, Mondes 298, Kindes 351,
+     * Tages 516, Wortes 619, Landes 5729. Below the floor, the LLM's finding is not trusted
+     * enough to flush a rare word forward over more relevant completions; the service's
+     * floor=[original->corrected freq=N] diagnostic shows what was blocked, and the device round
+     * tunes the value against the logged frequencies.
+     */
+    const val PROMOTION_FREQUENCY_FLOOR = 50L
     
     /**
      * A fired correction: the delivered chip [original] and its casus-corrected form [corrected]

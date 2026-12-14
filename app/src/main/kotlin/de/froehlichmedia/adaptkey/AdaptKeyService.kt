@@ -9862,7 +9862,8 @@ class AdaptKeyService : InputMethodService() {
                 val ms = SystemClock.uptimeMillis() - startedAt
                 val correction = Tier3Inflection.correct(candidate.word, completion)
                 when {
-                    correction != null && correctedKnown(correction.corrected) -> {
+                    correction != null && correctedKnown(correction.corrected) &&
+                        casusFormFrequency(correction.corrected) >= Tier3Inflection.PROMOTION_FREQUENCY_FLOOR -> {
                         val form = correction.corrected
                         if (form.lowercase() !in promotedKeys) {
                             promoted.add(Tier3Suggestion(form, casusPromotionConfidence(promoted.size)))
@@ -9873,6 +9874,15 @@ class AdaptKeyService : InputMethodService() {
                             "tier3ComposeWalk: inflect=[${correction.original}->${correction.corrected}] ms=$ms"
                         }
                         postComposeWalkApply(seq, input, pending, promoted.toList(), firedCorrections.toList(), candidates, extras)
+                    }
+                    correction != null && correctedKnown(correction.corrected) -> {
+                        // The promotion frequency floor (the "Torsos rescue anchor"): the
+                        // dictionary owns the form, but too rarely for the LLM's finding to
+                        // flush it forward over more relevant completions.
+                        diag("AdaptKeySuggest") {
+                            "tier3ComposeWalk: floor=[${correction.original}->${correction.corrected} " +
+                                "freq=${casusFormFrequency(correction.corrected)}] ms=$ms"
+                        }
                     }
                     correction != null -> {
                         diag("AdaptKeySuggest") {
@@ -10049,7 +10059,8 @@ class AdaptKeyService : InputMethodService() {
                 val ms = SystemClock.uptimeMillis() - startedAt
                 val correction = Tier3Inflection.correct(candidate.word, completion)
                 when {
-                    correction != null && correctedKnown(correction.corrected) -> {
+                    correction != null && correctedKnown(correction.corrected) &&
+                        casusFormFrequency(correction.corrected) >= Tier3Inflection.PROMOTION_FREQUENCY_FLOOR -> {
                         val form = correction.corrected
                         if (form.lowercase() !in promotedKeys) {
                             promoted.add(Tier3Suggestion(form, casusPromotionConfidence(promoted.size)))
@@ -10060,6 +10071,17 @@ class AdaptKeyService : InputMethodService() {
                             "tier3Inflection: inflect=[${correction.original}->${correction.corrected}] ms=$ms"
                         }
                         postInflectionApply(seq, previous, promoted.toList(), firedCorrections.toList(), continuations, extras)
+                    }
+                    correction != null && correctedKnown(correction.corrected) -> {
+                        // The promotion frequency floor (the device round 3 call - the
+                        // "Torsos rescue anchor"): the dictionary owns the form, but too
+                        // rarely for the LLM's finding to flush it forward over more relevant
+                        // completions. The chip stays as delivered; the logged frequency tunes
+                        // the floor.
+                        diag("AdaptKeySuggest") {
+                            "tier3Inflection: floor=[${correction.original}->${correction.corrected} " +
+                                "freq=${casusFormFrequency(correction.corrected)}] ms=$ms"
+                        }
                     }
                     correction != null -> {
                         // The dictionary gate: the model's casus knowledge supplies the FORM,
@@ -10091,6 +10113,16 @@ class AdaptKeyService : InputMethodService() {
      */
     private fun casusPromotionConfidence(promotedIndex: Int): Double {
         return 1.0 - promotedIndex * 0.025
+    }
+    
+    /**
+     * The corrected form's dictionary frequency, read with the gate's own lowercase fallback
+     * (a capitalised entry's declined form can sit under its fold key). The promotion
+     * frequency floor ([Tier3Inflection.PROMOTION_FREQUENCY_FLOOR]) compares against this.
+     */
+    private fun casusFormFrequency(word: String): Long {
+        val store = dictionaryStore
+        return maxOf(store.frequencyOf(word), store.frequencyOf(word.lowercase()))
     }
     
     /**
