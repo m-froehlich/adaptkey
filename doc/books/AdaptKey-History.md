@@ -31993,3 +31993,46 @@ when the fragment is a dictionary prefix - unigramsByPrefix - even when the comp
 unknown), which re-opens real-word-prefix completions while the pure-noise fragments stay dead.
 
 Docs-only - no code, no bump; push rides the user's explicit instruction.
+
+---
+
+## §678 - the role pivot decided and planned: the free next-word chips are dropped, the LLM becomes the casus engine - the delivered chips get inflected, the compose completion stays, the amber goes per-diff (plan creation round, D-654)
+
+The user's clarified design dissolved the ambiguity of the round-8 evaluation discussion and made the
+pivot official:
+- **The free next-word LLM chips are DROPPED completely** ("sie bisher noch nie ein brauchbares Wort
+  generiert haben... Füllmaterial, eine Sekunde zu spät, Akku belasten - die Sache nicht wert"). The
+  word-end moment belongs to the learned bigrams/trigrams + dictionary (instant), and the first word
+  of a sentence is never suggested (no casus context).
+- **The LLM's new word-end job: the CASUS INFLECTION of the delivered chips.** The LLM receives exactly
+  the delivered candidates (closed world — it invents nothing) and returns them in the sentence's
+  casus: "Das ist das Werk des " + [Teufel, Jahres] -> [Teufel**s**, Jahres(no-op)]. The chips adjust
+  progressively AFTERWARDS — the base chips stand instantly, "hält man kurz inne, sieht man die
+  korrigierten Chips".
+- **The compose moment stays as shipped** (the completion + the gate + the displacement).
+- **The amber diff: decided** — the DIFFERENCE PORTION of the corrected chip renders amber
+  ("Teufel"->"Teufels": the "s"; no diff -> nothing; a full replacement -> all) — the D-648 semantics
+  extend from "LLM-only word" to "LLM-changed portion".
+- **The §3.8 after-release parking of the casus feature is officially DISSOLVED**: "Das ist absoluter
+  Kernbestandteil dieses Releases und muss mit rein."
+- **The dictionary caveat answered**: the displacement/gate construction asks the dictionary, not a
+  casus table — dictionary quality decides only agreement (non-amber) vs. alone (amber); a
+  sparsely-catalogued language gains the most.
+
+The battery was honestly priced by the user themselves ("den Akkuverbrauch sehe ich hierbei nicht
+sinken, weil das LLM doch immer im Einsatz wäre"): the inflection spends ~16-24 decodes per word end
+(8 candidates x 2-3) vs the old free next-words' 7-12 — deliberately spent on corrections of real
+candidates. The progressive delivery makes the #1 correction land ~300 ms after the word end.
+
+THE PLAN: `doc/plan/llm-casus-engine.md` (D-654 — the Topics row rides this commit) — self-contained
+for a fresh chat: the decision record, the target behavior, the milestones (M1 the desktop inflection
+verification — no code before it, the §669 discipline; M2 the next-word drop + the sentence-start
+bigram output suppression; M3 the inflection engine on the existing provider seam with progressive
+application; M4 the amber diff rendering; M5 the gate refinement with the prefix clause), the
+latency/battery honesty, the open calls (the activation gating, the candidate cap, the compose-mode
+scope, the inert-machinery removal, `llm-casus-next-word.md`'s fate). The predecessor
+`llm-casus-next-word.md` carries the superseded note in its status header (the move decision rides the
+new plan); `qwen3-model-transfer.md`'s status header was rebuilt cleanly (the accumulated round
+paragraphs re-ordered chronologically, the pivot note leading) and carries the pivot note.
+
+Docs-only - no code, no bump; push rides the user's explicit instruction.

@@ -1,160 +1,50 @@
 # AdaptKey — Plan: Modell übertragen — Qwen3-0.6B-Base (GGUF/llama.cpp) ersetzt SmolLM2 (ONNX/ORT)
 
-**Status: V1-CODE KOMPLETT (M1–M6) + Gerätebefunde 1–2 (Hotfixes) — wartet auf den F-Droid-Release
-des Nutzers (Rezept `doc/recipes/fdroid-release.md`; dort ist Pushen/Taggen Teil des Prozesses).
-M1–M6 wie unten; Gerätebefund 1 (History §668): die Latenz — Rollout-Budget 12, Prime nur die
-Wortende-Form, FA AUTO. Gerätebefund 2 (History §669): die QUALITÄT — der Nutzer trug Gemini's
-Hinweis zu, desktop-verifiziert und universal bestätigt: die Ġ-Wortgrenzen-Dynamik der GPT-2-BPE-
-Tokenizer (der Kontext darf NICHT mit dem abschließenden Leerzeichen gefüttert werden — mit dem
-Space kollabiert die Fortsetzung in Web-Text, ohne sie kasus-perfektes Genitiv-Deutsch
-(„eines grünen“ → „ Reißverschlusses…“)); der Provider trimmt die aligned window vor dem Sync,
-der Prime dieselbe Form, kein JNI-Eingriff. Gerätebefund 3 (History §670): das Echo ist
-MODELL-WIEDERHOLUNG, kein Doppel-Feed (die raw=-Zeilen zeigen Selbstwiederholung INNERHALB
-einzelner Fortsetzungen; die Prime/Dispatch-Sync-Parität (dieselben Builder + Trim) und die
-LCP-Logik schließen die Doppelfütterung aus; alle Echo-Antworten ritten auf dem
-Mehrzeilen-Notiz-Kontext, alle guten auf
-Einzelsatz-Kontexten) — die beiden Hebel sind gebaut: der Echo-Filter im Parser (Wörter des
-exakt gefütterten Fensters sind das Echo, nie die Prediction; echoDropped reist mit der
-Antwort) und das Konfidenz-Gate im JNI (Top-1-Softmax an Wortanfang-Entscheidungen, Floor
-0.10 konservativ; flacher Seed → keine Chips ohne einen einzigen Rollout-Decode, flacher
-Schritt im Rollout → früher Abbruch; das Seed-Reading reist als conf= in die Diagnosezeilen).
-Die '\n'-Hart-Schnitt-Lead wurde in Runde 4 umgesetzt (siehe dort).
+**Status: SUPERSEDED IN TEILEN (2026-12-14, D-654, plan `llm-casus-engine.md`) + die Geräte-Runden
+1-8 dokumentiert — der Modell-Transfer selbst ist abgeschlossen und Gerät-verifiziert bis
+1.5.31/715; die Rolle des LLMs wurde gepivotet: die freien Next-Word-Chips sind GESTRICHEN und
+die Casus-Inflektion der gelieferten Chips ist KERNBESTANDTEIL des nächsten Releases (§3.8s
+Nach-Release-Parking offiziell aufgelöst). Die Umsetzung läuft im Nachfolgeplan
+`llm-casus-engine.md`; die unten dokumentierten Meilensteine M1-M6 und §0-§6 bleiben die
+Runtime-Wahrheit, aber der Next-Word-Task dieses Plans ist inert ab der Pivot-Runde.
 
-Geräterunde 4 (710 → 1.5.27, History §672): die flach-guten Köpfe kamen zurück
-(conf=0.05 → „ Kreises ist 10 cm² groß…", amberInBar=3 — der desktop-argmax sagte
-„Reißverschlusses", das Gerät „Kreises", beides Genitiv), der Stall-Abbruch schnitt den
-Markdown-Run auf 4 Tokens, aber die letzte Degenerationsklasse wiederholte ihren EIGENEN
-Wortlauf („ Wir haben uns für Wir haben uns für Wir" — nur teilweise Kontextwörter, das Echo-
-Filter ließ „haben"/„für" als kasus-falsche Chips durch), und das Nutzer-Drucker-Beispiel pinnte
-beide Hälften: das Next-Word-Echo nach „Das Kabel des" und der verpasste „Druc"→„Druckers"-
-Refine auf dem geklebten Fenster. Desktop-Verifikation VOR jedem Code (llama-server /completion,
-die exakte Telefon-Datei, greedy): Einzeiler-Kontexte fortsetzen grammatisch kasus-richtig
-(„Das Kabel des" → Genitiv; „Das ist das Werk des" → „ 19. Jahrhunderts"), der Mehrzeilen-Kleber
-reproduzierte das Geräte-Echo EXAKT, und die Glättungs-Variante wurde GEMESSEN und WIDERLEGT
-(„ Kabelkabelkabel…"). Zwei Hebel: (1) der Trigramm-LOOP-FILTER im Parser — ein im Raw
-zweimal vorkommendes Trigramm killt die ganze Antwort (loopDetected/loop= in der Diagnose);
-das Bigramm war zu scharf gemessen (die gute „…sondern auch für die Lehr"-Fortsetzung
-wiederholt „für die"); (2) der DOKUMENT-FORM-GUARD (Tier3ContextShape, gemeinsam für Next-Word,
-Refine und per Konstruktion den Prime): ein Fenster mit ≥2 Zeilenumbrüchen kollabiert auf seine
-AKTUELLE Zeile — die Einzeiler-Form, die das Modell kasus-richtig beantwortet; ein Umbruch
-(der Prosatumbruch, den die Next-Word-Alignment schon als Grenze behandelt) bleibt unangetastet;
-leere kollabierte Fenster liefern die leere Antwort OHNE Sync (der warme Cache überlebt den
-Frische-Zeilen-Moment). Suite grün (2531 Tests, 0 Fehler); kein C++-Change. Die Geräterunde
-liest conf=/echoDropped=/loop=/raw=: die „Drucker“/„Druckers“-Klasse muss auf der
-Notiz-Aktivzeile erscheinen, Loops sterben als loop=1.
+Die Geräte-Runden (alle im Nutzer-Log von Google Keep verifiziert; M1-M6 wie unten, §5):
+- **Gerätebefund 1+2 (History §668/§669, Fix 1.5.24-25/708-709):** die Latenz (7-19 s → das
+  Rollout-Budget 12, der Prime nur die Wortende-Form, FA AUTO) und die Qualität (die
+  Ġ-Wortgrenzen-Dynamik: der Kontext darf NICHT mit dem abschließenden Leerzeichen gefüttert
+  werden — "eines grünen" → " Reißverschlusses…", desktop-verifiziert; der Provider trimmt die
+  aligned window vor dem Sync, der Prime dieselbe Form).
+- **Gerätebefund 3 (History §670, Fix 1.5.25/709):** das Echo ist MODELL-WIEDERHOLUNG, kein
+  Doppel-Feed — die Hebel: der Echo-Filter im Parser + das Konfidenz-Gate im JNI.
+- **Runde 710 (History §671, Fix 1.5.26/710):** der Floor 0.10 fraß die gute Klasse
+  (seedTop1=0.05 war der kasus-richtige Kopf) → Floor 0.03 + der No-Word-Stall-Abbruch.
+- **Runde 711 (History §672, Fix 1.5.27/711):** der Drucker-Fall pinnte den Satz-Streukram
+  (die Chips [Jahrhunderts, der, sich, mit] sind die Wortpositionen 1-4 EINES Satzes) → der
+  Trigramm-Loop-Filter + der Dokument-Form-Guard (desktop-verifiziert: Einzeiler =
+  kasus-richtig, der Mehrzeilen-Kleber = das Echo, die Glättung WIDERLEGT).
+- **Runde 712 (History §673, Fix 1.5.28/712):** das Gate fraß genau die vom Dokument-Guard
+  befreiten Köpfe (conf~0.03) → das Gate FLIEGT KOMPLETT (Wahrscheinlichkeit hat keine
+  Trennschärfe), Ziffern zählen als Wörter, das Refine loggt seine Antworten.
+- **Runde 713 (History §674, Fix 1.5.29/713):** "auf der Stelle" pinnte den DESIGN-Fehler:
+  die Chips waren EINER Fortsetzung sequenzielle Wörter → das ALTERNATIVEN-ROLLOUT (die
+  besten Buchstaben-initialen Start-Token, der Wort-Erweiterungs-Index für die
+  Zero-Decode-Completions, das Fragment-Verwerfen; die ms fielen auf 211).
+- **Runde 714 (History §675, Fix 1.5.30/714):** "viel besser" — und die Kasus-Markierung der
+  Refine-Completions (türkischen/dritten/kaufmännischen) gegen die Dict-Grundformen → die
+  KASUS-VERDRÄNGUNG (tier3Weight 1.25) + der Kandidaten-Knauf (numCandidates 10 → 4, die ms
+  fielen auf 211).
+- **Runde 715 (History §676, Fix 1.5.31/715):** der GARBAGE ECHO (die Fragmente "dmm",
+  "di'''", "ft'l'" wurden treuherzig vervollständigt und das Gewicht beförderte sie auf
+  Platz 1) → das COMPLETION GATE (completionKnown über den Dictionary-Store: isKnownWord +
+  der Lowercase-Fallback — unbekannte Completions fallen vor dem Merge).
+- **Die Qwen2.5-0.5B-Messung (History §677, docs-only):** Kasus-Parität, KEIN
+  Geschwindigkeitsvorteil (11.3 vs 10.8 ms/Token auf dem Desktop — gewichtsgebunden, beide
+  Dateien ~378 MB) → der Modell-Wechsel nicht gerechtfertigt; die Datei bleibt im Inventar.
 
-  Geräterunde 5 (711 → Hotfix 1.5.28, History §673): das Nutzerurteil „kann nicht sagen, dass
-  es besser geworden ist“ — und das Log zeigt den Grund präzise: der Dokument-Guard WORKT (alle
-  gefütterten Kontexte waren die Aktivzeilen) und das Modell lieferte grammatische Kasus-
-  Antworten — und das Gate köpfte sie alle: „Das Kabel des“ (der Drucker-Fall) → Seed-Gate-Tod
-  bei conf=0.03 (desktop-verifiziert „ 1. Kriegsmonarchen…“ = ein GENITIV bei ~3% Masse);
-  „Das ist das Werk des“ → Seed knapp durch (0.0304), „ 19.“ decodiert, dann köpfte das
-  Mid-Rollout-Gate den Rest (desktop: „ 19. Jahrhunderts…“); „Wir treffen uns am“ (×2) →
-  conf=0.28, raw „ 15.“ — das Modell setzte ein DATUM fort („ 15.03.2019 um 18:00 Uhr…“, die
-  exakte Desktop-Form), das zweimal starb. Die Gate-Bilanz über alle Runden: NULL messbare
-  schlechte Chips gerettet (Echos sterben an Loop-/Echo-Filter, Whitespace/Markdown-Runs am
-  Stall-Abbruch), drei gute Köpfe allein diese Runde geköpft; der Floor wurde zweimal gesenkt
-  (0.10 → 0.03) und die guten Köpfe saßen jedes Mal knapp darunter. URTEIL: das Gate fliegt
-  komplett (Seed- und Mid-Rollout-Checks weg) — Wahrscheinlichkeit hat keine Trennschärfe
-  zwischen gut-flach und Müll-flach; die Degenerationsklassen bleiben beim Stall-Abbruch, dem
-  Loop-Filter und dem Echo-Filter. Das Seed-Top-1-Reading bleibt als conf=/seedTop1=-Diagnostik
-  (das Vergleichsinstrument der Modell-Entscheidungsrunde Qwen3 vs. EuroLLM). Zwei Begleiter:
-  (1) der native Rollout-Wortzähler zählt jetzt ZIFFERN als Wörter (isWordByte) — eine
-  Datum-Fortsetzung „ 15.03.2019 um 18:00 Uhr…“ überlebt den No-Word-Stall und der Parser chippt
-  ihre Buchstaben-Wörter („um/Uhr/in/der/Kantine…“); die Chip-Regel selbst bleibt
-  Buchstaben-only. (2) Das REFINE loggt endlich seine Antworten („tier3Refine: answer
-  words=[…]“) — sie waren unsichtbar (nur Skips/Failures wurden geloggt), damit war die
-  „Druc“→„Druckers“-Erwartung aus einer Paste unverifizierbar. Tests unverändert (2531, 0
-  Fehler — das Gate war native); der Native-Build neu. Bump 1.5.27 → 1.5.28 (711 → 712). Die
-  Geräterunde liest conf=/echoDropped=/loop=/raw= und die neue tier3Refine-Zeile: die Chips
-  müssen auf den Aktivzeilen erscheinen — ihre semantische Qualität ist die Eingabe der
-  Modell-Entscheidungsrunde (Qwen3 halten vs. EuroLLM-1.7B).
-
-  Geräterunde 6 (712 → 1.5.29, History §674): das Nutzerurteil benannte alle drei Schmerzen
-  („auf der Stelle“, „oft gar keine Amber Chips“, „die Chips eines ganzen Satzes eingestreut“,
-  „die Latenz grenzwertig — ein Schnelltipper wartet nie so lange“), und das Log legte den
-  DESIGN-Fehler unter den fünf Filterrunden frei: der Next-Word-Parser nahm die ersten K Wörter
-  EINER greedy-Fortsetzung — das sind die SEQUENZIELLEN Satzwörter, keine unabhängigen
-  Predictionen (die gemessenen Chips „Jahrhunderts, der, sich, mit“ nach „Das ist das Werk des“
-  sind die Wortpositionen 1-4 eines Satzes), und die Fortsetzungslänge machte jede Antwort zu
-  einer ~750-ms-Antwort (7-8 frische Decodes × ~100 ms; die Zwei-Stelligen-Zusage hält für den
-  Cache-Append — der Prime macht den Dispatch-Sync zum No-op — die Rollout-Decodes sind die
-  Latenz). DAS ALTERNATIVEN-ROLLOUT (das C++-Redesign): die besten BUCHSTABEN-INITIALEN
-  Start-Token der Seed-Verteilung (Ziffern/Zeichensetzung können nicht chippen) sind die
-  Kandidaten, jeder zu seinem Wortende vollendet. Decode-sparsam über den Wort-Erweiterungs-
-  Index (einmal beim Load gebaut: jede Vocab-Piece-BODY sortiert; ein Body, den der Tokenizer
-  nicht mitten im Wort erweitern kann, ist ein VOLLSTÄNDIGES Wort und chippt mit NULL weiteren
-  Decodes — die Prüfung ist exakt, nicht heuristisch), erweiterbare kosten einen Start-Decode
-  plus begrenzte Completions, und ein Wort, das innerhalb der Cap nicht ENDet, wird VERWORFEN
-  (die „Ges“-Fragmentklasse stirbt an der Quelle). Typisch 1-3 Decodes (~200-400 ms); die
-  Wörter sind UNABHÄNGIG (das Echo kann sich als wiederholte Zeile nicht mehr manifestieren),
-  der Satz-Streukram stirbt an der Quelle, und das Refine (topK=1) reitet denselben Mechanismus.
-  Daneben: die Refine-Diagnose trägt jetzt die LLM-EIGENEN Wörter (outcome.tier3) — die Runde-5-
-  Zeile druckte das Merge, was den LLM-Beitrag unsichtbar machte (die pasteten
-  „answer words=[den,denn,denen,…]“ waren reines Tier-1). Suite unverändert grün (2531, 0
-  Fehler — das Native-Interface ist unberührt); der Native-Build neu. Bump 1.5.28 → 1.5.29
-  (712 → 713). Die Geräterunde liest: das raw= ist jetzt die leerzeichen-verbundenen
-  Alternativen, die ms= muss auf 200-400 ms landen, und das tier3Refine llm=[...] zeigt endlich,
-  was das Refine-Modell sagt (die "Druckers"-Frage zur Tippanlaufzeit).
-
-  Geräterunde 7 (713 → 1.5.30, History §675): das Nutzerurteil zum Alternativen-Rollout „viel
-  besser — die Next-Word-Chips sind viel besser geworden, und ich glaube, sie ist sogar etwas
-  schneller da“ (der Schnelltipper-Zweifel bleibt), und die neue Schwäche war präzise: die
-  Refine-Completions nach „Das Kabel des“ waren KASUS-MARKIERT („türkischen“, „dritten“,
-  „kaufmännischen“ — deklinierte Formen, die Kasus-Kompetenz des Modells arbeitet), während die
-  Wörterbuch-Chips Grundformen waren (Tod/Teil/Tag — im Genitiv-Slot falsch), und das Merge
-  reihte die Kasus-Form hinter sie. DIE KASUS-VERDRÄNGUNG (der Nutzer-Call): das Refine-Merge
-  gewichtet die Completion über das normalisierte Wörterbuch-Maximum (tier3Weight 1.25) — die
-  Completion ist KONTEXT-KONDITIONIERT (das Modell sah den ganzen Satz), die
-  Wörterbuch-Completions sind kontextfreie Grundformen; das C-06-Gate macht die Verdrängung
-  sicher (das Modell spricht nur, wenn das Wörterbuch unsicher war). Die Nutzer-Einschätzung
-  („das Wörterbuch muss die Kasus sauber katalogisieren“) ist in der Konstruktion beantwortet:
-  die Wörterbuch-Qualität entscheidet nur, ob die Completion mit einem Dict-Eintrag
-  ÜBEREINSTIMMT (gemerged, nicht-amber) oder allein steht (amber) — die Verdrängung hält in
-  beiden Fällen, sprachunabhängig (eine spärlich katalogisierte Sprache gewinnt am meisten).
-  Der Latenz-Knauf (der Schnelltipper-Zweifel): NEXT_WORD.numCandidates 10 → 4 — die
-  Alternativen-Anzahl IST die variable Decode-Anzahl des Rollouts (ein Start-Decode je
-  Kandidat; 10 Kandidaten maßen 643-883 ms), 4 landet die Chips im ~400-550-ms-Band (die
-  Zwei-Stelligen-Floor bleibt der Seed-Decode; das Tier-1-Fenster füllt den Rest der Leiste).
-  Ein Runde-7-Test-Fix en route: die Kandidatenzahl-Änderung enthüllte eine Parser-Blindheit —
-  das Cap stoppte den Scan, BEVOR das Echo-Trigramm (Wort 5-7) vollendet war; das Cap cappt
-  jetzt nur die KANDIDATEN, die Trigramm-Scan läuft über die ganze Generierung. Tests: der
-  Kasus-Verdrängungs-Pin (die Completion führt, die Grundformen folgen in Dict-Reihenfolge),
-  der Kandidatenzahl-Pin, der Cap-Blindheits-Pin. Suite grün (2532 Tests, 0 Fehler); kein
-  C++-Change. Bump 1.5.29 → 1.5.30 (713 → 714). Die Geräterunde liest die tier3Refine
-  llm=[...]/merged=[...]-Zeilen (der Kasus-Chip muss führen) und die ms=-Werte.
-
-  Geräterunde 8 (714 → 1.5.31, History §676): der GARBAGE ECHO — das Nutzer-Log (Fragmente
-  „dmm“, „di'''“, „ft'l'“, „amgrf“ als Test-Eingaben) zeigte die Completion-Amplifikation: das
-  Modell setzt JEDES Fragment mit einem plausiblen Buchstaben fort („dmm“ → „dmmk“), der
-  Completion-Parser präpendet blind das Input, und das Refinement-Gewicht beförderte das Echo
-  auf den ERSTEN Leisten-Slot (das gemessene merged=[dmmk] — ein Müll-Chip füllte die ganze
-  Leiste). DER COMPLETION GATE: der Orchestrator nimmt ein completionKnown-Prädikat (der Service
-  verdrahtet den Dictionary-Store: isKnownWord + den Lowercase-Fallback für die unkapitalisierten
-  Modell-Formen) und droppt jede Completion, die das Wörterbuch nicht besitzt, VOR dem Merge —
-  eine unbekannte Completion ist das Modell, das Rauschen verstärkt, kein Wort vervollständigt.
-  Die bekannten Kasus-Formen (türkischen/dritten/steckt/sinnlos) überleben und führen; der Müll
-  stirbt (der dmm-Fall zeigt ohnehin die leere Tier-1-Liste — sauber leere Leiste statt Müll).
-  Sprachunabhängig: das Gate fragt das Wörterbuch, keine Kasus-Tabelle. Die Nutzungs-Ecke
-  ehrlich: Kolloquial-Apostroph-Formen („di'ne“) sind selten Dict-Wörter und fallen mit — sie
-  werden manuell getippt, wenn gewollt. Tests: die Gate-Pins (die unbekannte Completion droppt
-  vor dem Führungs-Slot, die bekannte führt und überlebt im tier3-Feld). Suite grün (2534
-  Tests, 0 Fehler); kein C++-Change. Bump 1.5.30 → 1.5.31 (714 → 715). Die Geräterunde liest
-  die tier3Refine llm=[...]-Zeilen: die Müll-Echos müssen weg, die Dict-bekannten Kasus-Formen
-  führen.
-Geräterunde 3 (709, History §671): die Hebel funktionieren MECHANISCH (Echo gefangen:
-echoDropped=3 bei conf=0.33; sechs von acht Antworten am Seed gestoppt, null Rollout-Decodes)
-— aber der Floor 0.10 fraß die gute Klasse: der desktop-verifizierte Kasus-Kontext liest
-seedTop1=0.05, Wahrscheinlichkeit trennt gut-flach NICHT von willkürlich-flach. Fix
-(1.5.26/710): Floor 0.10 → 0.03 (unter dem gemessenen guten Kopf; das Echo bei 0.33+ gehört
-dem Filter) + der No-Word-Stall-Abbruch (kein Wortanfang in 4 Tokens = stopp; der konfidente
-Whitespace-Run bei conf=0.65 drainierte 12 Tokens).
-Modell-Evaluation daneben dokumentiert (Gemma
-licence:gemma + gated → Plan-Regel-FAIL; EuroLLM-1.7B Apache-2.0 mit dem besten faktischen Deutsch;
-Salamandra Apache-2.0 nur 2B/7B; die Flach-Kontext-Grenze gilt für alle kleinen Modelle).
-Build + Suite grün (2522 Tests, 0 Fehler), 2026-12-12, Stand 1.5.25/709. Nach dem Release: die zurückgestellten Evaluierungen und der
-Folgeplan `qwen3-fim-infill.md`. §6-Calls geklärt (2026-12-12); V1-only (Nutzer-Entscheid: zwei
-Pläne). Lizenz-Verifikation abgeschlossen (§2, grün).**
+Die Modell-Evaluation daneben (Gemma licence:gemma + gated → Plan-Regel-FAIL; EuroLLM-1.7B
+Apache-2.0 mit dem besten faktischen Deutsch, aber langsamer; Salamandra Apache-2.0 nur 2B/7B;
+die Flach-Kontext-Grenze gilt für alle kleinen Modelle — der Kasus-Hebel ist die Inflektion,
+nicht der Modellwechsel).**
 
 Origin: Nutzer-Auftrag (2026-12-12, übergeben per `scratchpad/modell-uebertragen-handoff.md` aus dem
 Vorgänger-Chat der D-641-Geräterunde): „Man braucht nicht unbedingt ein stärkeres Modell. Man braucht

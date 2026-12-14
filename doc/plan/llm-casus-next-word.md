@@ -7,7 +7,12 @@ vier gebaut; der Umzug nach done/ fährt erst nach der Nutzer-Bestätigung.
 (2026-12-07 geplant,
 Amber-Nachtrag 2026-12-10, Nutzer-Entscheid 2026-12-10: D-648 (Amber) ist aus dem separaten Plan hier
 hinein vereinigt (`llm-chip-amber.md` eingestellt), denn beide Hälften arbeiten an derselben Tier-3-Naht.
-Diskussionsplan: die Fragen in §2 zuerst mit dem Nutzer klären, dann M0–M3 bauen.)**
+Diskussionsplan: die Fragen in §2 zuerst mit dem Nutzer klären, dann M0–M3 bauen.)
+SUPERSEDED in weiten Teilen (2026-12-14, Nutzer-Entscheid in der Qwen3-Runde-8-Auswertung): die freien
+Next-Word-Chips (dieses Plans Kernmechanik) sind GESTRICHEN — das LLM wird Casus-Engine (die
+Kasus-Korrektur der gelieferten Chips + die kasusbewusste Vervollständigung des getippten Fragments).
+Der Nachfolgeplan ist `llm-casus-engine.md` (D-654); die Umzugs-Entscheidung (done/ vs. notieren) trifft
+der Nutzer dort.**
 
 Origin: Nutzer-Anfrage (2026-12-07), Kernzitate: "Bei den next word Chips sollte der Casus mit berücksichtigt
 werden. Das ist eindeutig das Terrain des Mini-LLM. Derzeit wird das LLM gefühlt noch gar nicht verwendet.
