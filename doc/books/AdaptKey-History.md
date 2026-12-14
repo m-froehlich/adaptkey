@@ -31872,3 +31872,124 @@ space-joined alternatives as before); the native build rebuilt. Version bump 1.5
 (712 -> 713). The device cycle reads: the raw= is now the space-joined alternatives, the ms=
 values must land at 200-400 ms, and the tier3Refine llm=[...] field finally shows what the
 refine model says (the compose-time "Druckers" question). Push rides the user's own git push.
+
+---
+
+## §675 - Qwen3 device round 7 (713): the alternatives verdict is in (much better chips, slightly faster) - the casus displacement and the candidate-count latency trade (1.5.30)
+
+The user's verdict on the alternatives rollout: "much better - the next-word chips are much
+better, and I think it is even a bit faster" (the fast-typist doubt stays open), and the new
+weakness was precise: the REFINE completions after "Das Kabel des" were casus-marked
+("türkischen", "dritten", "kaufmännischen" - declined forms, the model's casus knowledge
+working) while the dictionary chips were base forms (Tod/Teil/Tag - wrong in the genitive
+slot), and the merge ranked the casus form behind them.
+
+THE CASUS DISPLACEMENT (the user's call, "the correct-casus chip must always be preferred over
+the base form"): the refinement merge weights the completion above the dictionary's normalised
+maximum (tier3Weight 1.25 in the orchestrator's merge - the next-word merge keeps the default
+1.0). The rationale: the completion is CONTEXT-CONDITIONED (the model saw the whole sentence;
+its form carries the casus), the dictionary completions are context-free base forms. The C-06
+gate makes the displacement safe: the model only speaks when the dictionary was unsure. The
+user's caveat is answered in the design: dictionary quality decides only whether the completion
+AGREES with a dict entry (merged, non-amber) or stands alone (amber) - the displacement holds
+in both cases, language-independent (a sparsely-catalogued language gains the most: every
+context-aware form is amber).
+
+THE LATENCY KNOB (the user's fast-typist doubt): NEXT_WORD.numCandidates 10 -> 4 - the
+alternatives count IS the rollout's variable decode count (one start decode per alternative; 10
+candidates measured 643-883 ms), 4 lands the chips in the ~400-550 ms band. The two-digit floor
+stays the seed decode; the tier-1 window fills the rest of the bar.
+
+A round-7 test fix en route: the candidate-count change exposed a parser blindness - the cap
+stopped the scan BEFORE the echo's repeated trigram (words 5-7) could complete; the cap now caps
+the CANDIDATES only, the trigram scan runs over the whole generation.
+
+Tests: the casus-displacement pin (the completion leads, the base forms follow in dict order),
+the candidate-count pin update, the parser cap-blindness pin. Full suite green (2532 tests, 0
+failures); no C++ change. Version bump 1.5.29 -> 1.5.30 (713 -> 714). The device cycle reads the
+tier3Refine llm=[...]/merged=[...] lines (the casus chip must lead) and the ms= values. Push
+rides the user's own git push.
+
+---
+
+## §676 - Qwen3 device round 8 (714): the garbage echo exposed - the completion gate drops what the dictionary does not own (1.5.31)
+
+The user's log (test-typed fragments "dmm", "di'''", "ft'l'", "amgrf") exposed the GARBAGE ECHO:
+the model continues ANY fragment with a plausible letter ("dmm" -> "dmmk", "di'''" ->
+"di'''nä", "ft'l'" -> "ft'l'ft", "amgrf" -> "amgrössen"), the completion parser blindly
+prepends the input, and the refinement weight promoted the echo to the bar's FIRST slot (the
+measured merged=[dmmk] - one garbage chip filling the whole bar).
+
+THE COMPLETION GATE: the orchestrator takes a completionKnown predicate (the service wires the
+dictionary store: isKnownWord plus the lowercase fallback for the model's uncapitalised forms of
+capitalised dict entries) and drops every completion the dictionary does not own BEFORE the
+merge - an unknown completion is the model amplifying noise, not completing a word. The known
+casus-aware completions (türkischen/dritten/steckt/sinnlos) survive and lead via the refinement
+weight; the garbage dies (the dmm case shows the tier-1 list anyway - empty for the fragment -
+so the honest outcome is a clean empty bar instead of a garbage chip). Language-independent:
+the gate asks the dictionary, not a casus table. The honest usage corner: colloquial apostrophe
+forms ("di'ne") are rarely dict words and fall with the gate - they are typed manually when
+wanted. The gate lives on the orchestrator as a constructor predicate (the pure seam holds - the
+service wires the store; the default lets everything through for the tests), and outcome.tier3
+carries the GATED words so the diagnostics show what survived.
+
+Tests: the gate pins (an unknown completion dropped before it can lead, with the base forms
+staying; a known completion passing the gate and leading, visible in outcome.tier3). Full suite
+green (2534 tests, 0 failures); no C++ change. Version bump 1.5.30 -> 1.5.31 (714 -> 715). The
+device cycle reads the tier3Refine llm=[...] lines: the garbage echoes must be gone, the
+dict-known casus forms must lead. Push rides the user's own git push.
+
+---
+
+## §677 - the Qwen2.5-0.5B candidate measured on the desktop: casus parity, NO speed advantage - the switch is not justified by this evidence (docs round, decision data)
+
+The user proposed **Qwen2.5-0.5B** as a switch candidate (their research: noticeably faster,
+training focused much more on languages instead of reasoning and math), motivated by the
+completion-gate trade-off (the gate reduced the refine to casus forms of dict words) and the
+latency doubts. The facts verified from the model card (Qwen/Qwen2.5-0.5B): **Apache-2.0** (the
+free-licence rule holds), **German explicitly in the 29+ languages**, the BASE model (pretraining
+stage - the raw-continuation use case), architecture 0.49B params (0.36B non-embedding), 24
+layers, GQA 14 Q / 2 KV heads, tied embeddings - vs Qwen3-0.6B: 28 layers, 8 KV heads. The KV
+cache per token is ~21% of Qwen3's, and the official-name GGUF repo does not exist (401); the
+measured file came from mradermacher (the trusted converter, Apache-2.0 chain):
+mradermacher/Qwen2.5-0.5B-GGUF, Qwen2.5-0.5B.Q4_K_M.gguf, 379.4 MB (nearly identical to
+Qwen3-0.6B's 378 MB - the larger vocab share compensates the smaller parameters).
+
+**The desktop measurement** (llama-server /completion, greedy, n_ctx 512, 4 threads, the SAME
+machine for both, the timings' predicted_per_token_ms):
+- Speed: Qwen2.5-0.5B **11.3 ms/token** vs Qwen3-0.6B **10.7-10.9 ms/token** - Qwen3 is
+  marginally FASTER. The decode is weight-bound (both files ~378 MB read per token; the KV
+  difference at our 40-token positions is a few MB) - the "noticeably faster" expectation is
+  REFUTED at the per-token level, and with it the phone projection (~100 ms/token stays ~100).
+- German quality (the casus slots): BOTH models answer casus-correct - "Das Kabel des" ->
+  " Krieges" (Qwen2.5) / " 1. Kriegsmonarchen" (Qwen3), both genitives; "Das ist das Werk des" ->
+  " Professors Dr. Michael K. K. K." vs " 19. Jahrhunderts" - both genitives; "Wir treffen uns
+  am" -> dates from both; "Der Anstrich eines grünen" -> " Körpers" (with a following line
+  repeat) vs " Reißverschlusses ist ein Zeichen für eine gute..." (the round-6 anchor,
+  reproduced). The most fluent sample of the batch: Qwen2.5's "Dies ist die Nachricht des" ->
+  " neuen Konsultanten, der sich in der letzten Zeit" (genitive + flowing continuation).
+  Qwen2.5-0.5B: casus PARITY, arguably a touch more fluent in one sample.
+- The multiline echo shape: BOTH models echo the glued lines (the document guard stays
+  necessary for any model of this class - the behavior is model-class, not model-instance).
+- The garbage-fragment behavior: NOT re-measured per model - the completion gate is
+  model-independent (it asks the dictionary) and covers both.
+
+**The verdict: the switch is not justified by this evidence.** No measurable latency win (the
+per-token time is the same class; the phone projection stays ~100 ms/token), no measured quality
+gain (casus parity; one fluent sample each way). The residual wins are the KV/RAM footprint
+(~21% KV, a smaller resident cache) - a battery/thermals nuance, not a latency or quality
+lever - and the switch costs the round churn (URL, sha256, CREDITS, docs). The Qwen2.5-0.5B
+file stays in the model inventory (C:\Users\mfroehlich\AppData\Local\Temp\opencode\) for a
+re-test with more sample contexts if wanted; the cheap A/B remains a MODEL_URL swap (the
+pipeline is model-agnostic) if the felt comparison on the device should decide.
+
+The completion-gate trade (the user's "the LLM is reduced to casus determination" concern) got
+its honest accounting in the same round: across ALL pasted device rounds, every USEFUL
+completion was dict-known (türkischen/dritten/steckt/sinnlos/dienstlichen/kaufmännischen/
+auseinander/Doppel) and every dropped one was the fragment echo (dmmk/di'''nä/ft'l'ft/
+amgrössen) - the theoretical OOV value has not produced a single useful chip in the observed
+data. The gate refinement parked for the next round: the PREFIX clause (a completion survives
+when the fragment is a dictionary prefix - unigramsByPrefix - even when the completed word is
+unknown), which re-opens real-word-prefix completions while the pure-noise fragments stay dead.
+
+Docs-only - no code, no bump; push rides the user's explicit instruction.
