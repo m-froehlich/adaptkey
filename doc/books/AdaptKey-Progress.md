@@ -1331,6 +1331,38 @@ gelöst.** Device-Runde: größtenteils bestätigt (Chips, Kontraktionen, stille
   Reichweite vor dem M3-Code; M2 (das Next-Word-Drop + die Satzanfangs-Unterdrückung, eigener Bump
   1.5.32/716) ist entschieden und fährt unabhängig. Das Gate der korrigierten Form (completionKnown
   über candidate+head?) reitet die M3-Offenen-Calls. Docs-only - kein Code, kein Bump; Push fährt der
+  Nutzer. **M2 IMPLEMENTIERT (2026-12-14, History §680): das Next-Word-Drop + die Satzanfangs-Output-
+  Unterdrückung - das Wortende ist ab jetzt PURE TIER-1 (die gelernten Bigramme/Trigramme +
+  Wörterbuch stehen sofort, NULL LLM-Decodes, nichts asynchrones feuert). Der INERT-MASCHINEN-
+  CALL ist per Codeform entschieden = ENTFERNEN (der unreleased-Status-Präzedenz der
+  qwen3-model-transfer-M5-Räumung): dispatchTier3NextWordRequest/applyTier3NextWordOutcome weg
+  (die Wortende-Stelle trägt die dokumentierte drop-Diagnosezeile), der Parser + Echo/Loop-Filter +
+  deren Tests + der Tier3NextWordAnswer-Träger gelöscht, die Provider-Naht verlor predictNextWord,
+  Tier3Decoding.NEXT_WORD weg, die Sequence-Variable und der D-641-Amber-Next-Word-Tip (Id +
+  Arming-Stelle + Test) tot mit dem Pfad - **die Wortende-Leiste mit null LLM-Wörtern ist jetzt
+  STRUKTURELL** (kein Codepfad kann sie beisteuern). Bewusst GEHALTEN, je mit Grund: der
+  Prompt-Builder (der Prime baut die Wortende-Fensterform durch ihn - die Konstruktions-Parität
+  mit den Refine-Appends), der Next-Word-Executor (der Prime reitet ihn, M3s progressive
+  Inflektions-Schleife wird), der Confidence-Getter (M3s Diagnostik), das
+  d641_llm_nextword_suggestions-Setting (bewusst inert zwischen den M2- und M3-Bumps - die
+  Inflektion verdrahtet sich hinter denselben Key), die Strings unangetastet. DIE
+  SATZANFANGS-UNTERDRÜCKUNG: nextWordSuggestions trägt das atSentenceStart-Flag
+  (der Interface-Default hält jede Call-Stelle kompilierend) - der Provider antwortet eine
+  leere Liste VOR jeder Store-Abfrage, die D-651-Legacy-Zeilen können an einem Satzanfang nie
+  mehr aufsurfen; der Service leitet das Flag aus derselben live-SentenceBoundary-Ableitung, die
+  der D-651-Schnitt und das Auto-Cap-Armen stellen (sentenceStartBefore, nur gerechnet, wenn ein
+  nicht-null previousWord noch Zeilen tragen könnte - die strukturelle Garantie hinter der
+  D-651-Buchhaltung), mit der sentenceStartSuppressed-Diagnosezeile. Tests: der Parser-Test mit
+  seinem Subjekt gelöscht; der Provider-Test verlor die zehn Next-Word-Pins (die
+  Fenster-/Guard-Verträge bleiben rein gepinnt - Tier3NextWordPromptTest gewann den
+  Default-256-Cap-Pin und den Fresh-line-collapses-to-empty-Pin); der FeatureTipsTest-Store-Key-Pin
+  behauptet die entfernte Id ist weg (Enum-Schrumpf + Test-Pins im selben Commit, die D-619-
+  Lektion); der Satzanfangs-Pin auf dem Provider. Volle Suite grün (Debug-Variante, 2499 Tests,
+  0 Fehler - die Zahl sinkt mit den toten Pins). Keine C++-Änderung. Der Bump reitet seinen
+  eigenen Abschluss-Commit (1.5.32/716). Die Geräterunde liest: die tier3NextWord dropped=-
+  Zeile an jedem Wortende (keine request-Zeilen, kein ms=/raw=), die
+  sentenceStartSuppressed-Zeile, wo ein nicht-null previousWord auf eine Grenze trifft, die
+  Wortende-Leiste pure tier-1 (sofort) und der Satzanfang ohne jede Bigramm-Zeile. Push fährt der
   Nutzer.**
 
 - **D-651 [Satzgrenze kappt die n-gram-Kette: ein committed Satz-Endzeichen (`.!?`) oder ein echter Zeilenumbruch

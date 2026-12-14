@@ -2,11 +2,12 @@
 
 **Status: OPEN — plan created 2026-12-14 (D-654). M1 (the desktop inflection verification) MEASURED
 the same day — the reliability table and its verdict live in §4/M1 below; the mechanic parameters are
-decided (the head rule, the 3-letter head cap), the M3 go is QUALIFIED and rides the user's call on
-the honest reach (the -s/-es class fires, the zero-s-genitive masculines do not). M2 is the next
-step (its own bump 1.5.32/716). Current shipped state: 1.5.31/715. Next version: 1.5.32/716. The
-reading list for the fresh chat: History §670-§679 (the whole Qwen3 device-round record + the M1
-measurement), the anchor `scratchpad/qwen3-fortsetzung-handoff.md`, this plan, and
+decided (the head rule, the 3-letter head cap). The user's go for M3 arrived on the reach data
+("Ja, M3 bauen"). M2 (the next-word drop + the sentence-start output suppression) IMPLEMENTED the
+same day (History §680; 2499 tests, 0 failures) — pending the device cycle. M3 (the inflection
+engine) is next. Current shipped state: 1.5.31/715. Next version: 1.5.32/716 (M2's bump). The
+reading list for the fresh chat: History §670-§680 (the whole Qwen3 device-round record + the M1
+measurement + the M2 drop), the anchor `scratchpad/qwen3-fortsetzung-handoff.md`, this plan, and
 `llm-casus-next-word.md` (the superseded predecessor).**
 
 Origin: the user's round-8 evaluation ("Wir treten auf der Stelle") and the clarified design (2026-12-14).

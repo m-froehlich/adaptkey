@@ -32096,3 +32096,56 @@ tuerkischen/kaufmännischen precedent, but the Teufels/Todes class may not be dic
 M3 round's open calls.
 
 Docs-only - no code, no bump; push rides the user's explicit instruction.
+
+---
+
+## §680 - the casus engine's M2: the free next-word LLM chips are DROPPED and the sentence start never outputs bigram rows - the word-end moment is pure tier-1, the inert machinery removed per the code's actual shape (code round, D-654)
+
+The plan's M2 implemented the pivot's first half (the second is the M3 casus inflection, the user's
+go given on the M1 reach data, History §679). The word-end moment (composing empty) is pure tier-1
+from now on: the learned bigrams/trigrams + dictionary stand instantly with zero LLM decodes,
+nothing async fires. The decision is the user's own, made in the plan-creation round on five device
+rounds of data (§670-§676): the free next-word alternatives were grammatically correct but
+semantically random ("fast nie ist es genau das Wort, das man schreiben wollte") - filler a second
+too late that burdened the battery.
+
+**The drop, per the code's actual shape (the round's open call, resolved as REMOVE - the
+unreleased-status precedent of the qwen3-model-transfer M5):** dispatchTier3NextWordRequest and
+applyTier3NextWordOutcome are gone from the service (the word-end call site carries the documented
+drop diag line - the device round's verification instrument); Tier3NextWordResponseParser with the
+echo/trigram loop filters and their test file, and the Tier3NextWordAnswer carrier, are deleted;
+the Tier3Provider seam lost its predictNextWord task (the LlamaTier3Provider override with it);
+Tier3Decoding.NEXT_WORD is gone; the next-word request sequence field and the D-641 amber
+next-word tip (the FeatureTipId entry, its arming site, its test) died with the path. The word-end
+bar carrying zero LLM words is now STRUCTURAL: no code path can add them.
+
+**Kept deliberately, each with its reason:** Tier3NextWordPrompt (+ its request) - the cache prime
+builds the word-end window shape through it (constructional parity with the refine's appends; the
+prime still front-loads the token shapes the refine appends onto); the next-word executor - the
+prime rides it and M3's progressive inflection loop will; the engine's confidence getter - M3's
+diagnostic; the d641_llm_nextword_suggestions setting - deliberately inert between the M2 and M3
+bumps (the casus inflection wires itself behind the same key); the strings untouched.
+
+**The sentence-start OUTPUT suppression:** nextWordSuggestions gained the atSentenceStart flag
+(the interface default keeps every call site compiling) - DictionarySuggestionProvider answers an
+empty list outright before any store query, so the D-651 legacy cross-sentence rows (already
+learned before the learning cut, unidentifiable retroactively) can never surface at a sentence
+start. The service derives the flag from the SAME live SentenceBoundary derivation the D-651
+learning cut and the auto-capital arming ask (sentenceStartBefore), computed only when a non-null
+previous word could still carry rows (D-651's chain clear already nulls previousWord at every
+recognised boundary - the flag is the structural guarantee behind that bookkeeping), with the
+sentenceStartSuppressed diag line. The learning side was already cut (D-651) - both sides verified
+on the device next.
+
+Tests: the parser test deleted with its subject; the provider test lost the ten next-word pins
+(the window/guard contracts they carried stay pinned at the pure level - Tier3NextWordPromptTest
+gained the default-256-cap pin and the fresh-line-collapses-to-empty pin, both formerly
+provider-integration-only); the FeatureTipsTest store-key pin asserts the removed tip id is gone
+(enum shrink + test pins in the same commit, the D-619 lesson); the Tier3DecodingTest next-word
+budget pin removed; the sentence-start suppression pinned at the provider. Full suite green (debug
+variant, 2499 tests, 0 failures; the count drops with the removed dead pins). No C++ change (the
+native build unchanged). Version bump rides its own concluding commit (1.5.32/716). The device
+cycle reads: the tier3NextWord dropped= line at every word end (no request lines, no ms=/raw=),
+the sentenceStartSuppressed line where a non-null previous word meets a boundary, the word-end bar
+pure tier-1 (instant), and the sentence start carrying zero bigram rows. Push rides the user's
+explicit instruction.
