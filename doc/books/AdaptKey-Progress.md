@@ -1297,6 +1297,38 @@ gelöst.** Device-Runde: größtenteils bestätigt (Chips, Kontraktionen, stille
   Sektion (beschrieb die gelöschten Assets) flog mit derselben Hand. Volle Suite grün
   (Debug-Variante). Der erste Qwen3-F-Droid-Release fährt ohne jede ONNX-Spur.
 
+- **D-656 [Touch-Zone Seed Gaps - der Tippzonen-Seed deckt jede Taste des Likelihood-Wettbewerbs: die
+  Buchstabenseiten-Funktionstasten (⇧, ⌫, !?#, Emoji, ↵) ziehen in die seedbare Geometrie (die Leertaste
+  bleibt draußen - sie resolved geometrisch zuerst, D-27), die Referenzstatistik bleibt über der CHAR-
+  Untermenge gerechnet (jeder bestehende Seed byte-identisch), der Kalibrierungs-Screen schiebt denselben
+  Apostroph-Modus/dieselbe Tipp-Sprache wie die Live-Tastatur, fehlende Seed-Stats werden live nachgefüllt
+  (Bestandsinstallationen heilen ohne Reset), und die gelernte Varianz bekommt einen harten oberen Deckel
+  bei 2x der eigenen Prior] - IMPLEMENTIERT (History §692), GERÄTE-RUNDE OFFEN: der 2026-12-17-Report (die
+  D-649-Folge): Backspace anfangs kaum auslösbar ("Ich hacke dann dauernd dort hin und nichts passiert"),
+  fake-Tippfehler, die Nachbartasten bluten. Der Codebefund trägt den Nutzer-Verdacht exakt - das extreme
+  Ausbluten beginnt im Initialzustand, nicht in der D-649-Konvergenz: drei Tasten standen strukturell
+  ohne Seed da (die Apostroph-Taste, weil der Kalibrierungs-Screen nie Apostroph-Modus/Tipp-Sprache
+  empfing; Backspace/Enter, weil charKeyGeometry() pauschal auf CHAR filtert), ein seedloser Kandidat
+  tritt dem Wettbewerb mit enger Default-Gauß-Glocke gegen pattern-weite Nachbar-Glocken an und verliert
+  die Entscheidungslinie innerhalb der eigenen Tastenbreite ab dem ersten Tap; jeder verfehlte Tap
+  trainiert den GEWINNER (die Opfer-Taste bekommt nie Taps - die Rückfeder feuert nur im eigenen
+  record()), und die Absorber-Taste inflatierte ihre gelernte Varianz ohne Obergrenze - der Verstärker.
+  M1 seedGeometry() (char keys + SHIFT/DELETE/SYMBOL/EMOJI/ENTER; Referenzstatistik CHAR-subset, der Seed
+  jeder bestehenden Taste byte-identisch), M2 die Kalibrierungs-Geometrie = Live-Geometrie
+  (Apostroph-Modus + Tipp-Sprache + D-615-Layout-Follow), M3 fillMissingSeedStats (Nur-Lücken-Füllung on
+  demand; gelernte Tasten nie angetastet; UNKNOWN füllt nichts), M4 VARIANCE_CEILING_FACTOR = 2.0 (die
+  gelernte Varianz clampt an 2x Seed-Prior/geometrischen Default; die T-06-Ellipse liest über
+  effectiveVariances dieselbe Clamp-Logik wie resolve). Der Nutzer-Nachfragen-Addendum Punkt/Komma: beide
+  seit D-68 immer geseedet, aber D-235-knappe Seeds gegen ungeseedete breite Default-Nachbarn (!?# links
+  am Komma, ↵ rechts am Punkt) - dieselbe Regel deckt beide. Der bewertete und verworfene
+  Record-Gate-Entwurf (Taps tief im Rect eines anderen Keys nicht trainieren) hungert echtes Schreib-Bias
+  aus. Tests: PatternSeedTest +3, OffsetModelTest +6 (Deckel, Floor, Nachfüllung, Resolve-Kontrast).
+  Volle Suite grün (Debug-Variante, 2551 Tests, 0 Fehler). Keine Settings, keine Strings, kein C++.
+  Bump 1.5.44/729 fährt im eigenen Abschluss-Commit. Geräte-Runde des Nutzers steht aus (Plan
+  `touch-zone-seed-gaps.md` §5: Seed frisch/Reset - T-06 zeigt Ellipse + Ring für ⌫/↵/Apostroph, das
+  Gehacke auf Backspace löst ab dem ersten Tap aus, m/Apostroph bleiben normal bedienbar, Bestands-
+  installation ohne Reset: die Blutung wächst nicht weiter, die Heilung läuft). Push fährt der Nutzer.
+
 - **D-655 [Chip Tap Smear Rescue - die Vorschlagsleiste bekommt die Smear-Philosophie des Tastenkörpers:
   jede Bar-Claim (G-04/D-247 Papierkorb-Zug, D-488/D-606 Reject, D-144 Dismiss) und der native
   Horizontal-Scroll gaten jetzt an der 44-dp-Richtungsgrenze (die Welt des per-key-Floors, D-631/D-632)
