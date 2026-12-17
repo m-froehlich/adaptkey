@@ -25,6 +25,11 @@ import de.froehlichmedia.adaptkey.suggestion.Suggestion
  * a genitive determiner (its genitive is "der Kanzeln"). "Monate" (lemma "Monat") fails the same
  * way. Pure, Android-free, deterministic - the ranking mechanic runs at tier-1 speed (no LLM, no
  * decode), with the case keys as per-language data at the LanguageRules seam.
+ *
+ * MARKED FOR REMOVAL (the release decision, 2026-12-17): the user judges this whole mechanic
+ * absurd ("absurde Code, der hardcodiert auf deutsche Schlüsselkonstrukte wie 'des' geht") and
+ * keeps it in the 1.5.42/727 release ONLY because it is already built - it is scheduled to be
+ * excised with the overall rework of the feature. Nothing here may grow.
  */
 object GenitivePromotion {
     

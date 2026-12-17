@@ -8552,6 +8552,7 @@ class AdaptKeyService : InputMethodService() {
         // the base leaving the bar ("die Grundform nicht mal mehr enthalten"). Pure tier-1:
         // instant, no decode, no LLM.
         val candidates = if (
+            // MARKED FOR REMOVAL with the feature rework - see GenitivePromotion's KDoc.
             composing.isNotEmpty() && GenitivePromotion.determinerIsGenitive(
                 tokenContextBefore.trimEnd().substringAfterLast(' ', ""),
                 // D-654 round 9: the ACTIVE language's genitive case keys (the LanguageRules
@@ -9754,6 +9755,7 @@ class AdaptKeyService : InputMethodService() {
         // are the ACTIVE language's (the LanguageRules seam - per-language data, never
         // hardcoded), read live per bar build.
         val collapsedContinuations = if (
+            // MARKED FOR REMOVAL with the feature rework - see GenitivePromotion's KDoc.
             previous != null && GenitivePromotion.determinerIsGenitive(
                 previous,
                 LanguageRulesRegistry.rulesFor(activeLanguage).genitiveCaseKeys()
