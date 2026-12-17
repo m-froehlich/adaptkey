@@ -32866,3 +32866,19 @@ Ziffer/Punkt endet - künftige Repros sind damit beweisbar. Volle Suite grün (Deb
 Tests, 0 Fehler). Kein neuer Bump: die Nachbesserung fährt im selben unveröffentlichten 1.5.45-Slot
 (der untagged-intermediate-Präzedenz), das Glance-APK wird aus dem Fix-Commit gebaut. Push fährt der
 Nutzer.
+
+DIE ZWEITE GERÄTE-RUNDE-NACHBESSERUNG (2026-12-17, dieselbe Runde): "1536" + einmal Backspace ließ
+den Chip "15:36 Uhr" über dem inzwischen nur noch dreistelligen "153" stehen - die Backspace-Wege
+werten den Lookback nicht neu aus, und die von ihnen gefeuerten Renders behaupteten die Chips blind
+wieder. Die Takeover-Neubehauptung ist deshalb jetzt VALIDIERT, nicht blind: jeder Render leitet den
+Match frisch aus dem Live-Dokument ab (denselben reinen Aufruf wie das Gate) und nur ein identischer
+Chip-Satz überlebt - alles andere (Run unter die Gültigkeit verkürzt, Caret weg bewegt, Feldwachen
+greifen jetzt) wirft den Zustand und fällt in die ordentliche Pipeline durch, die die Leiste der
+neuen Position rendert. Damit abgedeckt sind auch der Caret-weg-Fall (die Chips folgen oder
+verschwinden mit dem Lookback der Position) und die G-02 Wortlösch-Wische. Der gehaltene
+Backspace-Repeat - dessen Ticks selbst nichts rendern, solange Composing leer bleibt - bekommt einen
+validierten Render je Tick, solange der Zustand lebt; und der A-07-Undo-Revert eines angenommenen
+Chips feuert den Trigger erneut: der wiederhergestellte Run zeigt seine Chips genau wie frisch
+getippt (kein No-op für echte Bindestrich-Komposita - deren restauriertes Präfix ist nie ein
+Ziffern-Run). Volle Suite grün (Debug-Variante, 2570 Tests, 0 Fehler). Derselbe unveröffentlichte
+1.5.45-Slot; das Glance-APK fährt aus dem Fix-Commit. Push fährt der Nutzer.

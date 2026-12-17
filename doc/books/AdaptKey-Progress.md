@@ -1308,6 +1308,14 @@ gelöst.** Device-Runde: größtenteils bestätigt (Chips, Kontraktionen, stille
   (Login/URL/noSuggestions/Passwort, D-650) und eine diag-Zeile (timeCompletion: tail/fired/chips) kommen
   dazu. Kein neuer Bump - derselbe unveröffentlichte 1.5.45-Slot; das Glance-APK fährt aus dem Fix-Commit.**
 
+  **D-657-Nachbesserung 2 (2026-12-17, dieselbe Geräte-Fund-Runde): "1536" + Backspace ließ "15:36 Uhr"
+  über dem dreistelligen "153" stehen - die Backspace-Wege werten den Lookback nicht neu aus, und ihre
+  Renders behaupteten die Chips blind wieder. Die Takeover-Neubehauptung validiert jetzt jeden Render
+  frisch gegen das Live-Dokument (nur ein identischer Chip-Satz überlebt, alles andere fällt in die
+  ordentliche Pipeline durch - auch Caret-weg und G-02 abgedeckt); der Repeat-Hold bekommt einen
+  validierten Render je Tick, und der Undo-Revert feuert den Trigger bei wiederhergestelltem Run erneut.
+  Derselbe unveröffentlichte 1.5.45-Slot.**
+
 - **D-656 [Touch-Zone Seed Gaps - der Tippzonen-Seed deckt jede Taste des Likelihood-Wettbewerbs: die
   Buchstabenseiten-Funktionstasten (⇧, ⌫, !?#, Emoji, ↵) ziehen in die seedbare Geometrie (die Leertaste
   bleibt draußen - sie resolved geometrisch zuerst, D-27), die Referenzstatistik bleibt über der CHAR-
