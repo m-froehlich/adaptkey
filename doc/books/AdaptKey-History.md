@@ -32846,3 +32846,23 @@ Grenze, Punkt-Formen 1-/2-stellig, Bereichsgrenzen 0000/2359 vs. 2400/3516/0875,
 Komma-/Buchstaben-Nachbarn, nachlaufendes Trennzeichen, 2/5 Ziffern, Doppel-Punkt, Feld-Anfang).
 Volle Suite grün (Debug-Variante, 2570 Tests, 0 Fehler). Keine Settings, keine Strings, kein C++.
 Bump 1.5.45/730 fährt im eigenen Abschluss-Commit. Push fährt der Nutzer.
+
+DIE ERSTE GERÄTE-RUNDE (2026-12-17, vor der Abnahme): "Bei guten Zahlen kommen leider keine Chips" -
+das Feld-Log beweist die Ursache sofort: nach JEDEM Ziffern-Commit baut die Echo-Runde die Leiste neu
+auf (die D-123 Reclaim/Shift-Arm-Renders an des Commits eigenem onUpdateSelection, plus der entprellte
+Reclaim-Render ~100 ms später - im Log die zwei final=[]-Zeilen nach jedem handleKey), und dieser
+Rebuild läuft über den Controller-Zustand, in dem die Chips bewusst NICHT leben (ihre Kind-Typen sind
+durch update()/displayed() nicht darstellbar) - der bloße setSuggestionBarItems-Direkt-Push überlebte
+weniger als einen Schlag. Der D-137-Chip überlebt dieselben Renders, weil er IM Controller-Zustand
+steht. Die Nachbesserung verlagert den Zustand: die Chips liegen im neuen Feld timeCompletionItems,
+und showSuggestions() bekommt einen eigenen Takeover-Zweig (die Feature-Tip-Form, hinter dessen
+Präzedenz gereiht), der sie bei jedem ordentlichen Render neu behauptet - die Echo-Renders sind damit
+unschädlich; der Tap bleibt durch seine frische Lookback-Ableitung geschützt. Geräumt wird das Feld in
+clearSuggestions(), am refreshSuggestions-Eingang (ordentliches Tippen gewinnt immer) und im Tap-Zweig
+nach der Annahme; die Trigger-Funktion bekommt die hyphenCompoundSuggestion-Feldwachen plus
+Passwortfeld (D-650-Hygiene; URL-Modus hält seinen "Leiste bleibt leer"-Vertrag) und eine diag-Zeile
+(timeCompletion: tail=... fired=... chips=...), die nur feuert, wenn der Lookback tatsächlich auf
+Ziffer/Punkt endet - künftige Repros sind damit beweisbar. Volle Suite grün (Debug-Variante, 2570
+Tests, 0 Fehler). Kein neuer Bump: die Nachbesserung fährt im selben unveröffentlichten 1.5.45-Slot
+(der untagged-intermediate-Präzedenz), das Glance-APK wird aus dem Fix-Commit gebaut. Push fährt der
+Nutzer.
