@@ -1592,7 +1592,37 @@ gelöst.** Device-Runde: größtenteils bestätigt (Chips, Kontraktionen, stille
   liest: die Kanzlers-Klasse-Führung muss den Deferred-Pass und die folgenden Keystrokes
   ÜBERLEBEN (die Persistenz), die floor=[...]/no-lemma-Zeilen laufen weiter, und für die
   "teu"-Klasse-leeren Refines werden die nativen AdaptKeyLlm-Logcat-Zeilen (words=/tokens=/
-  seedTop1=) angefordert (der Paste-Filter braucht den Tag). Push fährt der Nutzer.** **GERÄTERUNDE 5 (1.5.39/723, das vierte Nutzer-Log - "Sieht für
+  seedTop1=) angefordert (der Paste-Filter braucht den Tag). Push fährt der Nutzer.** **DIE
+  DETERMINISTISCHE GENITIV-VERDRÄNGUNG (die Runde-9-Antwort auf die Nutzerfrage "woher soll denn
+  Tier1 ohne LLM wissen, dass ein Genitiv verlangt wird?", History §689): Tier-1 muss es nicht
+  WISSEN - der Determiner "des" steht im getippten Text, der Nutzer hat den Genitiv durch das
+  Tippen selbst festgelegt; das ist Orthografie, keine Vorhersage. Das Dict trägt den Rest: die
+  Completions enthalten BEIDE Formen (die Basis "Kanzler" + die Dict-eigene Genitiv-Entry
+  "Kanzlers" mit dem Lemma-Link zur Basis). DIE REGEL: nach "des"/"eines" kollabiert ein
+  Completion-Paar (Basis, Basis+s/es), dessen Flexions-Lemma-Link die Basis bestätigt, auf die
+  Genitiv-Form an der Basis-eigenen Position und mit dem Basis-eigenen Gewicht - die Basis fliegt
+  aus der Leiste ("die Grundform nicht mal mehr enthalten"). DIE SUFFIX+LEMMA-DOPPELPRÜFUNG hält
+  die Plurale draußen: "Kanzel"+"s" ist "Kanzels", nicht die gelieferte Plural-Form "Kanzeln"
+  (deren Genitiv "der Kanzeln" heißt); "Monate" (lemma "Monat") fällt genauso durch. Das
+  Determiner-Set ("des", "eines") deckt den maskulinen/neutren Genitiv-Singular ab; das Femininum
+  beugt den DETERMINER ("der Kunst") und der Plural-Genitiv heißt "der" - per Konstruktion außer
+ halb des Scopes. Die reine Policy (GenitivePromotion, das Prediction-Package) pinnt die Mechanik:
+  das Determiner-Set, das Paar-Collapse mit der Gewichtserbschaft (die Genitiv-Form trägt das
+  Basis-Gewicht - das Gewicht treibt den Resort, also führt die Genitiv-Form, wo die Basis führte),
+  den Plural-Ausschluss, den Unlinked-Flexion-Ausschluss (ein +s-Wort ohne den Dict-eigenen
+  Lemma-Link wird nie geraten - die Runde-8-Lektion). Der Service verdrahtet es in BEIDE Leisten:
+  die Compose-Completions (der Determiner = der Token vor dem Composing-Fragment, aus dem
+  Token-Kontext) und die Wortende-Predictions (der Determiner = das committete previousWord
+  selbst). Die LLM-Rolle schrumpft auf das, was die Logs belegen: die Refine-Completion (die §688-
+  Persistenz reitet sie) und die Wortende-Walk-Feuer der Kindes-Klasse. Die Kanzler/Kanzlers-Frage
+  - der eigentliche Testfall des Nutzers - ist jetzt auf Tier-1-Geschwindigkeit beantwortet,
+  deterministisch, vor jedem Decode. Tests: die GenitivePromotionTest-Pins (der Collapse mit der
+  Gewichtserbschaft, der Plural-Ausschluss mit den echten Dict-Daten, der Unlinked-Ausschluss, der
+  Multi-Paar-Collapse, das Determiner-Set). Volle Suite grün (2528 Tests, 0 Fehler); keine
+  C++-Änderung. Bump 1.5.42/727 reitet seinen eigenen Abschluss-Commit. Die Geräterunde liest:
+  das Tippen von "kanz" nach "des " muss [Kanzel, Kanzlers, Kanzlei, ...] zeigen - Kanzlers vor
+  Kanzler an der Basis-Position, die Grundform WEG; dasselbe bei den Land/Jahres-Klasse-Paaren;
+  und kein Collapse ohne den Determiner. Push fährt der Nutzer.** **GERÄTERUNDE 5 (1.5.39/723, das vierte Nutzer-Log - "Sieht für
   mich ehrlich gesagt unverändert aus. Bei keinem Test wird eine Genitivform vor die Grundform
   geschoben", History §687) - die strukturelle Diagnose und drei Korrekturen: (1) M5 REVERTIERT -
   die Präfix-Klausel öffnete das Müll-Tor für JEDES Fragment (jedes ist Präfix von irgendetwas) und
@@ -1656,7 +1686,21 @@ gelöst.** Device-Runde: größtenteils bestätigt (Chips, Kontraktionen, stille
   Walk muss an den "des"-Klasse-Pausen jetzt feuern (kein skip c06-confidence mehr), die gefeuerten
   Korrekturen müssen die Tipp-Leiste anführen UND VORNE BLEIBEN, während der Nutzer dasselbe Wort
   weitertippt (die Persistenz), und die Promotion muss sauber sterben, wenn das Präfix bricht oder
-  das Wort committet. Push fährt der Nutzer.**
+  das Wort committet. Push fährt der Nutzer.** **RELEASE-ENTSCHEIDUNG (2026-12-17, History §690):
+  das Thema wird ZURÜCKGESTELLT an eine potentere KI - das kommende Release fährt die
+  LLM-BENUTZUNG VOLLSTÄNDIG HARD-AUS: eine Konstante im Service (LLM_USAGE_HARD_OFF) vor dem
+  Provider-Bau - der Provider baut nie, llamaProvider bleibt null, jeder Consumer (Refine, Walk,
+  Next-Word) läuft inert auf seinem existierenden Null-Gate; das Release verhält sich exakt wie
+  der lang-getestete Kein-Modell-Zustand. Der Code bleibt (keine releaste Version trägt das Qwen
+  - nichts zu migrieren), die SmolLM-Räumung bleibt AKTIV, und die drei LLM-Settings im
+  Korrektur-Screen (das Modell-Slot c06_model, der C-06-Threshold, der d641-Next-Word-Switch)
+  werden ausgegraut (isEnabled = false) mit unberührten Stored Values - kein Migrationscoding,
+  keine String-Änderungen. Die Runde-9-Korrektur (die Kasus-Schlüssel als LanguageRules-DATEN,
+  s. o.) geht dem Gate voraus. OFFEN für den Nutzer: die deterministische Genitiv-Verdrängung
+  ist TIER-1 (kein LLM) und bleibt verdrahtet - sie lässt sich mit demselben Ein-Zeilen-Muster
+  abschalten, falls sie für das Release auch ruhen soll. Volle Suite grün (2529 Tests, 0
+  Fehler). Bump 1.5.42/727 reitet seinen eigenen Abschluss-Commit (die Runden 7-10 sind alle
+  unreleased - ein Slot deckt sie). Push fährt der Nutzer.**
 
 - **D-651 [Satzgrenze kappt die n-gram-Kette: ein committed Satz-Endzeichen (`.!?`) oder ein echter Zeilenumbruch
   räumt previousWord/previousPreviousWord, das erste Wort des Folgesatzes lernt kein Bigramm/Trigramm gegen das

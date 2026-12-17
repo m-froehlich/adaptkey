@@ -32559,3 +32559,93 @@ Tests: full suite green (debug variant, 2521 tests, 0 failures); the persistence
 SURVIVE the deferred pass and the following keystrokes (the persistence), the floor=[...]/no-lemma
 lines continue, and for the "teu"-class empty refines the native AdaptKeyLlm logcat lines
 (words=/tokens=/seedTop1=) are requested (the paste filter needs the tag added).
+
+---
+
+## �689 - the casus engine goes DETERMINISTIC at tier-1: the genitive-pair collapse - after "des"/"eines" a delivered (base, genitive) pair collapses to the genitive form at the base's own slot and score, the base LEAVING the bar (the user's "die Grundform nicht mal mehr enthalten"); no LLM, no decode, instant (code round, D-654)
+
+The user's question on the round-6 state ("woher soll denn Tier1 ohne LLM wissen, dass ein Genitiv
+verlangt wird? Das ist unmoeglich.") - and the answer reshaped the mechanic: Tier-1 does not need to
+KNOW anything. The requirement is already LEGIBLE in the typed text: the determiner "des" is a
+genitive determiner by German grammar - the user committed to the genitive by typing it. What the
+LLM was supposed to INFER (the casus) is a grammatical CONSTRAINT the typed text already carries.
+
+**The dictionary carries the rest.** The completions already contain BOTH forms of a noun - the
+base ("Kanzler") and the dict's own genitive entry ("Kanzlers") with its lemma link back to the
+base. The rule: after "des"/"eines", a completion pair (base, base+s/es) whose flexion's lemma link
+confirms the base collapses to the genitive form at the base's own slot and score - the base leaves
+the bar. THE SUFFIX+LEMMA DOUBLE CHECK is what keeps the plural forms out: "Kanzel"+"s" is
+"Kanzels", not the delivered plural "Kanzeln" (the plural's genitive is "der Kanzeln" anyway);
+"Monate" (lemma "Monat") fails the same way. The determiner set ("des", "eines") covers the
+masculine/neuter genitive singular; the feminine inflects the DETERMINER ("der Kunst") and the
+plural genitive is "der" - both out of scope by construction.
+
+The pure policy (GenitivePromotion, the prediction package) pins the mechanic: the determiner set,
+the pair collapse with the score inheritance (the genitive carries the base's weight - the weight
+drives the resort, so the genitive leads where the base led), the plural exclusion, the unlinked
+flexion exclusion (a +s word without the dict's own lemma link is never guessed - the round-8
+lesson). The service wires it into BOTH bars: the compose completions (the determiner = the token
+before the composing fragment, read from the token context) and the word-end predictions (the
+determiner = the committed previous word itself).
+
+The LLM's role shrinks to what the logs proved it can do: the refine's casus completion
+(the �688 persistence rides it) and the word-end walk's Kindes-class fires. The Kanzler/Kanzlers
+question - the user's actual test case - is now answered at tier-1 speed, deterministically,
+before any decode.
+
+Tests: the GenitivePromotionTest pins (the collapse with the score inheritance, the plural
+exclusion with the real dict's data - Kanzeln lemma=Kanzel fails Kanzel+s - the unlinked-flexion
+exclusion, the multi-pair collapse, the determiner set). Full suite green (debug variant, 2528
+tests, 0 failures); no C++ change. Bump 1.5.42/727 rides its own concluding commit. The device
+cycle reads: typing "kanz" after "des " must show [Kanzel, Kanzlers, Kanzlei, ...] - Kanzlers
+leading Kanzler at the base's slot, the base form GONE; the same at "Land"/"Jahres"-class pairs;
+and no collapse without the determiner. Push rides the user's explicit instruction.
+
+---
+
+## �690 - the release decision: the LLM usage goes HARD-OFF (the topic is postponed to a more powerful AI), the code stays, the settings go gray - and the round-9 correction: the case keys move to the LanguageRules seam as per-language data (code round, D-654)
+
+The user's verdict ("Die aktuelle Integration und die Erfolge des LLMs sind wirklich sehr
+ernüchternd und wir drehen uns stark im Kreis.") and his decision: the topic is POSTPONED to a
+more powerful AI later, and the coming release ships with the LLM usage completely OFF - "damit
+ich damit eine neue Version guten Gewissens herausgeben kann". The shape, verbatim from his
+instruction: the code is NOT removed (no released version carries the Qwen yet - there is nothing
+to migrate away from), only the USAGE is disabled, HARDCODED, deliberately not a setting; the
+legacy SmolLM removal code stays active; and every LLM setting is disabled (grayed out) so nobody
+uses them in the release and forces migration coding later.
+
+THE GATE: one constant in the service (LLM_USAGE_HARD_OFF = true, companion-scoped), checked at
+the top of loadTier3ProviderAsync() - the provider never builds, llamaProvider stays null, and
+every consumer (the composing refine, the word-end walk, the next-word path) runs inert on its
+existing null gate: the release behaves exactly like the long-tested no-model state. One diag
+line documents the state. The later round that re-enables the LLM flips the one constant.
+
+THE SETTINGS: the three LLM preferences in the correction screen - the model slot (c06_model),
+the C-06 threshold (c06_llm_threshold), the d641 next-word switch - are disabled
+(isEnabled = false) with their stored values untouched: no string changes, no migration coding.
+The model slot grays with the rest because importing would be a no-op under the gate.
+
+THE ROUND-9 CORRECTION lands in the same round: the user's objection to the round-7 policy
+("Willst du mir erzählen, dass du in den Code hart eingebaut hast, Dinge wie 'des' zu erkennen?
+Und was ist mit anderen Sprachen? ... Das KANN MAN OHNE LLM NICHT WISSEN.") killed the hardcoded
+determiner set - the case keys are now LanguageRules DATA: GermanRules carries the German
+inventory (the determiner/possessive family des/eines/meines/deines/seines/ihres/eures/unseres/
+dessen/deren plus the genitive prepositions wegen/trotz/während/aufgrund/infolge/anstatt/
+anlässlich/bezüglich/hinsichtlich/ungeachtet/außerhalb/innerhalb/oberhalb/unterhalb/inmitten/
+jenseits/diesseits/unweit), the interface default is EMPTY (English's genitive is the
+preceding-word clitic - an empty set is the honest answer), and GenitivePromotion takes the
+ACTIVE language's keys as a parameter (read live per bar build via
+LanguageRulesRegistry.rulesFor(activeLanguage)). A language can no longer be the only one BY
+CONSTRUCTION. The round-9b splice's broken field (its insertion had split tokenContextBefore
+from its own setter - the first suite run caught the compile error) is repaired by dropping the
+field: the keys are read live, no cache to go stale.
+
+OPEN ITEM FLAGGED FOR THE USER: the deterministic genitive-pair collapse (�689) is TIER-1, not
+LLM - it stays wired under the hard-off gate. It can be gated with the same one-line pattern if
+it should also rest for the release.
+
+Tests: the GenitivePromotionTest determiner pin rides the registry (German keys present, the
+ambiguous der/den/dem/die absent, a no-inventory language never fires); the LanguageRulesTest
+pin carries the German inventory itself. Full suite green (debug variant, 2529 tests, 0
+failures). No C++ change. Bump 1.5.42/727 rides its own concluding commit (rounds 7-10 are all
+unreleased - one slot covers them). Push rides the user's explicit instruction.

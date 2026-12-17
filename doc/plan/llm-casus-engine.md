@@ -13,7 +13,15 @@ the word end reverts to fires-only promotion through the merge, and the COMPOSE-
 lands (the plan §3.2 pulled in - the user's open call 3, their "des Teu" report: the casus-correct
 completions must lead the TYPING bar). Current shipped state: 1.5.31/715 → 1.5.32/716 (M2) →
 1.5.33/717 (M3+M4) → 1.5.34/718 (M5) → 1.5.35/719 (the device round 2) → 1.5.36/720 (the device
-round 3). The reading list for the fresh chat: History §670-§688, the anchor
+round 3). THE RELEASE DECISION (2026-12-17, History §690): the topic is POSTPONED to a more
+powerful AI - the coming release ships the LLM usage HARD-OFF (the one-constant gate
+LLM_USAGE_HARD_OFF in the service: the provider never builds, every consumer inert on its null
+gate; the Qwen code, the model screens and the SmolLM sweep stay) with every LLM setting grayed
+out (stored values untouched, no migration coding). The deterministic tier-1 genitive-pair
+collapse (§689) stays wired; its case keys are per-language LanguageRules data since round 9
+(the user's objection answered - no language is the only one by construction). Nothing of
+rounds 7-10 is released: 1.5.42/727 is the concluding slot. The reading list for the fresh chat:
+History §670-§690, the anchor
 `scratchpad/qwen3-fortsetzung-handoff.md`, and this plan.**
 
 Origin: the user's round-8 evaluation ("Wir treten auf der Stelle") and the clarified design (2026-12-14).
