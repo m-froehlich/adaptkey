@@ -4,8 +4,8 @@ Living status of the AdaptKey IME implementation, kept next to
 [`AdaptKey-Spec.md`](AdaptKey-Spec.md) (the current, crystallised feature set) and
 [`AdaptKey-History.md`](AdaptKey-History.md) (the append-only device-feedback/design-decision journal).
 Requirement IDs (`L-`/`T-`/`G-`/`S-`/`A-`/`B-`/`C-`/`K-`, plus the newer `E-`/`U-`/`P-`/`W-`/`R-`/`V-`/`N-`/`X-`
-domains) refer to the spec. Every `D-xxx` topic also carries a Kurzbezeichner (short German label) - the
-decoder table is [`AdaptKey-Topics.md`](AdaptKey-Topics.md); a topic is cited as `D-xxx (Kurzbezeichner)`.
+domains) refer to the spec. Every `D-xxx` topic also carries a short label - the
+decoder table is [`AdaptKey-Topics.md`](AdaptKey-Topics.md); a topic is cited as `D-xxx (Short Label)`.
 Update this file whenever a component lands so it does not have to be restated
 in every prompt.
 
@@ -37,7 +37,7 @@ in every prompt.
   ```
 - A post-write hook normalises blank lines / CRLF and may reformat files after edits
   (do not fight it).
-- **D-223 [assembleRelease als Standard]: `:app:assembleRelease` is now the default build target** (was `:app:assembleDebug` through D-222) -
+- **D-223 [assembleRelease as the Default]: `:app:assembleRelease` is now the default build target** (was `:app:assembleDebug` through D-222) -
   signed, `debuggable=false`, `isMinifyEnabled=false` (deliberately no code shrinking/obfuscation). Needs
   `keystore.properties` at the project root (gitignored, not checked in - holds
   `storeFile`/`storePassword`/`keyAlias`/`keyPassword` for the equally gitignored `release.keystore`, also at
@@ -514,20 +514,20 @@ Confirmed real, deliberately not fixed yet - flagged here so a future session do
 them, and does not fix them silently without the user's own go-ahead first (this project's own rule for
 non-trivial changes).
 
-- **D-567 [EN-Veto-Blocker entfernt] - IMPLEMENTED (§567, data-only, de pack 52 -> 53, no app bump) - device-confirmed via the D-580 cycle (2026-11-22).** Full record in History §567.
-- **D-568 [EN-Funktionswort-Flexionen gefegt] - IMPLEMENTED (§568, data-only, no bump) - NOT yet device-confirmed.** Full record in History §568.
-- **D-569 [DE↔EN-Überschneidungs-Sweep] - IMPLEMENTED (§569, data-only, no bump) - NOT yet device-confirmed.** Full record in History §569.
-- **D-570 [EN-Namen-Sweep] - IMPLEMENTED (§570, data-only, no bump) - NOT yet device-confirmed.** Full record in History §570.
-- **D-571 [EN-Kontraktionen] - IMPLEMENTED (§571, data-only, no bump) - NOT yet device-confirmed.** Full record in History §571.
-- **D-572 [EN-Pinning-Stoppwörter] - IMPLEMENTED (§572, v1.3.29/629) - NOT yet device-confirmed.** Full record in History §572.
-- **D-573 [EN-Konfusables geheilt] - IMPLEMENTED (§573, data-only, no bump) - NOT yet device-confirmed.** Full record in History §573.
-- **D-574 [EN-Großschreibung: Re-Tagging] - IMPLEMENTED (§574, data-only, no bump) - NOT yet device-confirmed.** Full record in History §574.
+- **D-567 [EN Veto Blocker Data Fix] - IMPLEMENTED (§567, data-only, de pack 52 -> 53, no app bump) - device-confirmed via the D-580 cycle (2026-11-22).** Full record in History §567.
+- **D-568 [EN Function-Word Flexion Sweep] - IMPLEMENTED (§568, data-only, no bump) - NOT yet device-confirmed.** Full record in History §568.
+- **D-569 [DE↔EN Overlap Sweep] - IMPLEMENTED (§569, data-only, no bump) - NOT yet device-confirmed.** Full record in History §569.
+- **D-570 [EN Proper-Name Sweep] - IMPLEMENTED (§570, data-only, no bump) - NOT yet device-confirmed.** Full record in History §570.
+- **D-571 [EN Contractions] - IMPLEMENTED (§571, data-only, no bump) - NOT yet device-confirmed.** Full record in History §571.
+- **D-572 [EN Pinning Stopwords] - IMPLEMENTED (§572, v1.3.29/629) - NOT yet device-confirmed.** Full record in History §572.
+- **D-573 [EN Confusables Healed] - IMPLEMENTED (§573, data-only, no bump) - NOT yet device-confirmed.** Full record in History §573.
+- **D-574 [EN Capitalisation: Re-Tagging] - IMPLEMENTED (§574, data-only, no bump) - NOT yet device-confirmed.** Full record in History §574.
 - **D-575 [EN-Pipeline + Regression] - IMPLEMENTED (§575, test/script/docs-only, no bump): the closing round.** Full record in History §575.
-- **D-576 [EN-Reste: Leakage + Turkey] - IMPLEMENTED (§576, data-only, no bump).** Full record in History §576.
-- **D-577 [DE: verwaiste Lemma-Links] - IMPLEMENTED (§577, data-only, de pack 53 -> 54): all 479 orphaned lemma links cleared.** Full record in History §577.
-- **D-578 [EN-Reseed erzwungen] - IMPLEMENTED (§578, one-constant code round, no app version bump - the data rides 1.3.29/629): BUNDLED_DICTIONARY_VERSION 2 -> 3.** Full record in History §578.
-- **D-579 [Catalog-Versäumnis: Dur-Fix unterwegs] - IMPLEMENTED (§579, one-line code round, no app version bump): the compiled-in LanguagePackCatalog German entry 52 -> 54.** Full record in History §579.
-- **D-580 [dur->dir am Gerät: OFFEN] - RESOLVED, device-confirmed (2026-11-22, §580).** Full record in History §580.
+- **D-576 [EN Residue: Leakage + Turkey] - IMPLEMENTED (§576, data-only, no bump).** Full record in History §576.
+- **D-577 [DE: Orphaned Lemma Links] - IMPLEMENTED (§577, data-only, de pack 53 -> 54): all 479 orphaned lemma links cleared.** Full record in History §577.
+- **D-578 [EN Reseed Forced] - IMPLEMENTED (§578, one-constant code round, no app version bump - the data rides 1.3.29/629): BUNDLED_DICTIONARY_VERSION 2 -> 3.** Full record in History §578.
+- **D-579 [Catalog Miss: Dur Fix] - IMPLEMENTED (§579, one-line code round, no app version bump): the compiled-in LanguagePackCatalog German entry 52 -> 54.** Full record in History §579.
+- **D-580 [dur->dir on device: OPEN] - RESOLVED, device-confirmed (2026-11-22, §580).** Full record in History §580.
 - **D-581 [Markup Artefact Sweep DE+EN] - IMPLEMENTED (§581, data + gate round, de pack 54 -> 55 pushed with the round, bundled-EN reseed 3 -> 4, no app version bump): the markup/entity artefact class removed and gated on both dictionaries.** Full record in History §581.
 - **D-582 [Golden-Set Harness] - IMPLEMENTED (§582, test-only round, no data change, no pack, no bump): the German chat golden set (203 curated cases) as the Vorher/Nachher instrument.** Full record in History §582.
 - **D-583 [German Messaging Register + Contractions] - RESOLVED, device-confirmed (2026-11-28/29, §592/§593/§598; implemented §592, de pack 57/58, 1.3.36/636 device build + 1.3.40/640).** Full record in History §592/§593/§598.
@@ -692,11 +692,11 @@ non-trivial changes).
   Runde 2 Stand (2026-12-03, §619, docs-only): Intake-Format (`scratchpad/d616_r2_usage_log.md`, Schema getippt/bekommen/erwartet + Kontext) und Wegwerf-Diagnose-Harness (`scratchpad/d616_r2_diagnose.py`, nur lesend; CorrectionConfidence-Live-Mathematik nachgebaut — ratioFactor ln(ratio)/ln(500), frequencyFactor ln/ln(25|2000), Caps 0.55/0.72, Schwellen 0.90/0.75/0.70; Smoke sue→due 62,3x → 0.665 = bestätigt-schlecht-Band, nie silent) stehen — Funde noch keine, Q07/en bucht nicht (Guide-Regel: nur mit echten Fixes), en bleibt 31, Basis-Hinweis {Q07}. Nutzer-Freigabe: Runde 3 (Q03/en) schließt an den Stand-Commit an; Konto-Abweichung dokumentiert — Q03-Buchung dann 31 → 35 statt 32 → 36, `BUNDLED_ENGLISH_QUALITY` 35, `BUNDLED_ENGLISH_CORE_MISSING` hält {Q07}, bis die Nutzungsphase Q07 nachzieht (dann 35 → 36, Hinweis erlischt).
   Runde 3 - IMPLEMENTED (§620, 2026-12-03, kein Bump/APK, Commit ohne Push): die Q03/en Lemma-Link-Reparatur ist gefahren. Census (Hausregel, `scratchpad/d616_r3_census.py`): Mischformat dokumentiert - 45.307 × 3 / 43.437 × 4, 0 dangling/0 Selbst/0 Zyklen/0 Chains - und die M12-Audit-Notiz „en hat kein Lemma-FORMAT (3 Spalten)" als ungenau korrigiert; Format-Entscheidung: **unlinkiert = eigenes Lemma** (de-Präzedenz), NICHT umformatiert. Alle 560 Mismatch-Zeilen einzeln gegen die kommittierten Wiktionary-Rohdaten gerichtet (Merge linkt die Form auf den Entry, der sie beansprucht - Junk-Entries `de`/`got`/`ha`/`hi`/`fee` und Regularisierungs-Lemmata `grew`/`spoke`/`lit`/`sang`/`felt`/`teeth` sind der Ursprung der Kaputt-Klasse). Bilanz (`scratchpad/d616_r3_decisions.tsv`, Validierung PASS): **15 R** (did→do, has→have, had→have, his→he plan-benannt/roh-still-dokumentiert, came/comes/coming/comings→come, yeses/yessed/yessing→yes, fed/feds→feed, feltings→felting, teethings→teething), **42 U** (6 Kopfzeilen mit Fremd-Pointer: feed→fee, come→cum, yes→ye, felting→feel, teething→tooth, dubious→automatic + 36 Nicht-Wort-Mints aus echten Familien entgiftet, **0 Drops**, word/freq/POS byte-identisch), **504 K** (371 roh-bestätigte Irregularia/Akronyme + 133 root-konsistente Intermediate-vs-Root; Grenzfälle dokumentiert: Junk-intern de-Familie, able→can-Quirk, cc:d→cc). Collision Rule per Konstruktion (nur Spalte 4 von 57 Zeilen geschrieben/entfernt), Shapes clean (0 Whitespace/Slash; cc:d + WiFi-ing dokumentiert), POS-Veto-Zensus 558 report-only. Apply assert-geprüft (88.744 Zeilen konstant, 0 dangling/Selbst/Chains, sha256 ac8d18e1...). Bewusste Grenze: 2.343 Prefix-OK-Links nicht roh-bestätigt (94,5 % sind es) als benanntes Residual für Runde 4 (Q06)/Mint-Sweep. Gates grün (quality_gate, Confusables 0 stille, Veto-Zensus 43/70, build_en_dict VERIFY). Ledger FIRST im Commit: Q03/en x, en **31 → 35** (§619-Konto-Abweichung; Basis-Hinweis bleibt {Q07} bis zur Q07-Buchung, dann 36), `BUNDLED_ENGLISH_QUALITY` 35, `BUNDLED_ENGLISH_CORE_MISSING` hält {Q07}; version.txt/Reseed weiter geparkt auf 6. Suite grün (2.113 je Variante, 4.226 gesamt, 0 Fehler). Plan-Chips Runde 3 gestempelt; Runde 2 offen auf der Nutzungsphase, Runden 4 (Q06, braucht diese Runde) und 5 als eigene Sessions.
   Runde 2 geschlossen (§621, 2026-12-03, Nutzer-Entscheidung): EN wird nur selten genutzt - die Nutzungsphase kann die individuellen Funde der Klasse (fehlende Wörter, Frequenz-Kollisionen, confirmed-noise) nie liefern; Q07/en wird als **dokumentierte `n`-Entscheidung** gebucht statt `x` (regelkonform: das Ledger erlaubt `-` → `n`; Präzedenz Q17/en = `n`; ein `x` ohne echte Funde kam nie in Frage, Guide Q07). Dokumentation in der Klassen-Sektion selbst (Guide Q07): Material existiert nur wo echte Nutzung existiert; Intake-Log bleibt liegen, `n` → `x` bleibt unter den Append-only-Regeln offen. **Basis-Hinweis erlischt** (`BUNDLED_ENGLISH_CORE_MISSING` {Q07} → leer, Pin-Kopien), en bleibt **35** (ein `n` bucht nichts), Konto-Folge akzeptiert: Plan-Deckel bis auf Weiteres **42:44** statt 43:44 (späteres n→x: 43:44). version.txt/Reseed weiter geparkt auf 6. Suite grün (2.113 je Variante, 4.226 gesamt, 0 Fehler). Commit ohne Push; Runden 4 (Q06) und 5 (Q04) unabhängig von dieser Entscheidung.
-  Runde 4 - IMPLEMENTED (§622, 2026-12-03, kein Bump/APK, Commit ohne Push): die Q06/en Lemma-Spalten-Reparatur ist als **verifizierter No-Op** gebucht. Census vor dem (Nicht-)Apply (Hausregel, Review-Liste `scratchpad/d616_r4_review_list.md`, Nutzer-Go 2026-12-03 auf die korrigierte Arithmetik): `lemma_check.py` über die gesamte Spalte - 88.744 Zeilen / **43.395 Links** (43.437 minus Runde 3s 42 Unlinks), **0 Selbst-Links / 0 Zyklen / 0 Chains, PASS**; `lemma_repair.py` Dry-Run 0 Änderungen. Herleitung des flachen Zustands: D-468 (Lemma-Reparatur: 31 Pakete, §484) hatte en 2026-09-17 bereits geflattet („2.496 rows changed, 0 cycles — chains only"), kein neuer Link wurde seit D-468 geschrieben (Runde 1: Lemma-Spalte bewusst kein Schild; Runde 3: nur Spalte 4 von 57 Zeilen), und der Vor-R3-Bestand misst ebenfalls 0/0/0 - Runde 3s Link-Edits landeten auf flachen Roots. Buchung nach Guide-7c-Regel 4 (das Verfahren zählt, nicht die Ernte): **Q06/en x, en 35 → 37** (Korrektur gegen den vor Runde 2 geschriebenen Plan-Chip „36 → 38" - Q07/en wurde als `n` gebucht, ein `n` bucht nichts; dem Nutzer über das Question-Tool gesurfacet und bestätigt), `BUNDLED_ENGLISH_QUALITY` **37** im selben Commit (Pin-Kopie, Kommentar dokumentiert den No-Op), `BUNDLED_ENGLISH_CORE_MISSING` bleibt leer (Q06 non-core, Ableitung seit §621 leer). word/freq/POS byte-identisch durch Nicht-Schreiben: sha256 ac8d18e1... (Runde-3-Record) exakt reproduziert, git diff am Asset leer, Evaluation Vorher = Nachher trivial. Suspects-Subscan: 10 Treffer, alle morphologisch echte Paradigmen mit Frequenz-Asymmetrie (according←accord, data←datum, ground←grind ...) - dokumentierte Keeps, Band außerhalb Q06-Scopes per D-468s eigener Begründung (Frequenz-Tie-Break würde den suppletiven Paradigm-Judgement-Call unter anderem Namen still wiedereinführen). Runde-3-Residual adressiert und **offen benannt** gehalten: die 2.343 nicht roh-bestätigten Prefix-OK-Links sind kein struktureller Defekt (lemma_check läuft über genau sie mit PASS) - Link-Qualitäts-Material (Q03-Klasse: Intermediate-vs-Root, Mints, Junk-Claims; volle Liste in `scratchpad/d616_r3_census.tsv`) für eine spätere Mint-Runde, nicht gebucht, nicht vergessen. Gates identisch zur Vorher-Messung: quality_gate --lang en PASS, Confusables 7 AUTO-APPLY-Paare (ij/iz/ae/iy/ne-Junk-Zeilen) alle in `EnglishRules.bundledConfusablesBlacklist()` - 0 stille Paare außerhalb, build_en_dict BUILD VERIFY PASS, quality_score --check grün. Ledger FIRST im Commit. version.txt/Reseed weiter geparkt auf 6. Suite grün (2.113 je Variante, 4.226 gesamt, 0 Fehler). Plan-Chips Runde 4 gestempelt; Runde 5 (Q04/en, Paradigma-Vervollständigung) bleibt als letzte Runde.
+  Runde 4 - IMPLEMENTED (§622, 2026-12-03, kein Bump/APK, Commit ohne Push): die Q06/en Lemma-Spalten-Reparatur ist als **verifizierter No-Op** gebucht. Census vor dem (Nicht-)Apply (Hausregel, Review-Liste `scratchpad/d616_r4_review_list.md`, Nutzer-Go 2026-12-03 auf die korrigierte Arithmetik): `lemma_check.py` über die gesamte Spalte - 88.744 Zeilen / **43.395 Links** (43.437 minus Runde 3s 42 Unlinks), **0 Selbst-Links / 0 Zyklen / 0 Chains, PASS**; `lemma_repair.py` Dry-Run 0 Änderungen. Herleitung des flachen Zustands: D-468 (Lemma Repair: 31 Packs, §484) hatte en 2026-09-17 bereits geflattet („2.496 rows changed, 0 cycles — chains only"), kein neuer Link wurde seit D-468 geschrieben (Runde 1: Lemma-Spalte bewusst kein Schild; Runde 3: nur Spalte 4 von 57 Zeilen), und der Vor-R3-Bestand misst ebenfalls 0/0/0 - Runde 3s Link-Edits landeten auf flachen Roots. Buchung nach Guide-7c-Regel 4 (das Verfahren zählt, nicht die Ernte): **Q06/en x, en 35 → 37** (Korrektur gegen den vor Runde 2 geschriebenen Plan-Chip „36 → 38" - Q07/en wurde als `n` gebucht, ein `n` bucht nichts; dem Nutzer über das Question-Tool gesurfacet und bestätigt), `BUNDLED_ENGLISH_QUALITY` **37** im selben Commit (Pin-Kopie, Kommentar dokumentiert den No-Op), `BUNDLED_ENGLISH_CORE_MISSING` bleibt leer (Q06 non-core, Ableitung seit §621 leer). word/freq/POS byte-identisch durch Nicht-Schreiben: sha256 ac8d18e1... (Runde-3-Record) exakt reproduziert, git diff am Asset leer, Evaluation Vorher = Nachher trivial. Suspects-Subscan: 10 Treffer, alle morphologisch echte Paradigmen mit Frequenz-Asymmetrie (according←accord, data←datum, ground←grind ...) - dokumentierte Keeps, Band außerhalb Q06-Scopes per D-468s eigener Begründung (Frequenz-Tie-Break würde den suppletiven Paradigm-Judgement-Call unter anderem Namen still wiedereinführen). Runde-3-Residual adressiert und **offen benannt** gehalten: die 2.343 nicht roh-bestätigten Prefix-OK-Links sind kein struktureller Defekt (lemma_check läuft über genau sie mit PASS) - Link-Qualitäts-Material (Q03-Klasse: Intermediate-vs-Root, Mints, Junk-Claims; volle Liste in `scratchpad/d616_r3_census.tsv`) für eine spätere Mint-Runde, nicht gebucht, nicht vergessen. Gates identisch zur Vorher-Messung: quality_gate --lang en PASS, Confusables 7 AUTO-APPLY-Paare (ij/iz/ae/iy/ne-Junk-Zeilen) alle in `EnglishRules.bundledConfusablesBlacklist()` - 0 stille Paare außerhalb, build_en_dict BUILD VERIFY PASS, quality_score --check grün. Ledger FIRST im Commit. version.txt/Reseed weiter geparkt auf 6. Suite grün (2.113 je Variante, 4.226 gesamt, 0 Fehler). Plan-Chips Runde 4 gestempelt; Runde 5 (Q04/en, Paradigma-Vervollständigung) bleibt als letzte Runde.
   Runde 5 - IMPLEMENTED (§623, 2026-12-03, Commit ohne Push): die Q04/en Paradigma-Vervollständigung ist gefahren. Scope zuerst gesurfacet und bestätigt (complete-existing-lemmas-only, §322/D-322-Präzedenz; dazu die korrigierte Arithmetik **37 → 42** - der Plan-Chip „38 → 43" stammt von vor Runde 2s `n`-Entscheidung, ein `n` bucht nichts). Census (Hausregel, `scratchpad/d616_r5_census.py`, Merge-Logik zeilengenau wiederspielt): Ratio-Sanity je Guide Q03/Q04 **bestanden** - die drei Median-Ratios reproduzieren D-422s §368-Records exakt (0,4071 n=26.403 / 0,4841 n=27.050 / 0,0667 n=1.799; de-Familie 0,355/0,417), kein Bug; Mint-Abdeckung gemessen (Lemmata 28.579/6.930/931, deren Formen als 26.403/27.050/1.799 Paare vorhanden), die 3-Spalten-Hälfte: 30.149 case-exakt in den Quellen, 15.200 außerhalb (source-limited, Guide-7c-Regel 4). Scope-Anwendung: von 1.436 Mint-Kandidaten sind **333 in-scope** (3-Spalten-Lemmata; die 1.103 Form-an-Form-Kandidaten scheiden per bestätigter Definition aus und würden Runde 4s verifiziert flache Lemma-Spalte re-verketten). Review-Liste `scratchpad/d616_r5_review_list.md`, Nutzer-Go 2026-12-03: **76 MINT / 247 SKIP** in 11 dokumentierten Klassen (`scratchpad/d616_r5_decisions.tsv`, UNCLASSIFIED-Assert = 0) - MINT: 59 NOUN,OTHER (inkl. echte Latein/Griechisch-Plurale modi/tali/folles/gentes/familiae/megara/œuvres und 17 Akronym-Plurale nach D-570s keep class 2), 9 VERB (smithed, vanning/vanned, leafs, pottering/pottered, miced, keeling, hemming), 8 ADJECTIVE (kinder, messier, wilder, iller, hipper, pinker, balder, tangier); SKIP-Klassen u. a.: 105 Non-Wörter (bornt, wifes ≠ wives!, previouses), 59 D-568-Funktionswort-Re-Mints (die Census-Spitze ist §568s Entfernungsklasse - ands@292.626 rank 5; PINNED_TOP_25 blockt ohnehin), 10 Confusables-Konflikte (13 neue stille Paare ≥ 0,70 mit der echten Scanner-Formel, Ernstfall mane(22) → mans(3.200) = D-330-dein/sein-Gestalt; **Drop statt Waiver** - "a missed completion is the far safer failure", D-CASE-GUARD-Philosophie), 4 Veto-Victims (Hanses/Maus/rotes/starker), 2 Casing-Fallen (PROMs/OOPs - proms/oops existieren kleingeschrieben nicht), united/commons als D-570-Rücknahme dokumentiert (+ Q07-Notiz, n → x bleibt offen), 22 Namens-Flexionen (Mussolinier-Präzedenz), 13 Non-Standard-Komparative. Apply assert-geprüft (`scratchpad/d616_r5_apply.py`): 88.744 → **88.820** (+76, append-only byte-prefix, 0 Case-Dupes/0 dangling/0 Selbst-Links/0 Chains, Floors aus den reproduzierten Ratios); ehrliche Prozessnotiz: der erste Apply-Durchlauf mintete bare-NOUN ({NOUN}) - das D-444-Gate fing es vor allem anderen, Asset restored, Re-Apply mit der NOUN,OTHER-Konvention (VERB/ADJECTIVE-Einzeltag-Präzedenz gegen AAing/darker bestätigt). Gates grün: quality_gate --lang en PASS, Confusables unverändert (7 AUTO-Paare in der Blacklist, 0 neue stille), build_en_dict BUILD VERIFY PASS sha256 6ec7e333..., Veto-Zensus 43/70, quality_score --check grün. Ledger FIRST im Commit: **Q04/en x, en 37 → 42**; `BUNDLED_ENGLISH_QUALITY` **42** (Kommentar dokumentiert die Runde), `BUNDLED_ENGLISH_CORE_MISSING` bleibt leer (Q04 non-core). **Abschluss-Reseed durch Nutzer-Entscheidung 2026-12-03 vom Park geholt**: version.txt/BUNDLED_DICTIONARY_VERSION **6 → 7** (DeploymentPinsTest pinnt die Gleichheit) + App 1.4.21 → 1.4.22 (657 → 658) als eigener Bump-Commit nach diesem Commit (D-610-Präzedenz 52324456), Release-APK + sha256-Record dort - die D-578-Lektion: dieser Schritt trägt die vier EN-Datenrunden zu Bestandsinstallationen. Suite grün (fokussiert + voll). **Endstand: en 42 : de 44** - die strukturelle Restdifferenz ist Q17/en = `n` (nie buchbar), kompensiert durch en's Q05 (2), das de per Konstruktion nie bucht; näher am Deutschen geht es für en strukturell nicht. Plan am dokumentierten Ende (Chips Runde 5 gestempelt, korrigierte Arithmetik); beide Commits ohne Push, Push fährt der Nutzer selbst.
 
 
-- **D-619 [Feature-Tips Rollout: sechs weitere Tips + Gesten-Prominenz] - RESOLVED, device-confirmed (2026-12-05, §627: der Nutzer-Zyklus auf 1.4.26/662 bestätigt die Runde - "Das scheint alles super zu funktionieren. Bitte abhaken.", kein Irritant): sechs Ereignis-Tips am eigenen Hilfs-Moment (Clipboard-Chips beim ersten Zeigen, Emoji-Suche beim ersten Ergebnis, Nächstes-Wort bei der ersten Annahme, D-130-Sprachpromotion neben dem Toast mit Sprachnamen im Text, Glide bei der ersten Auflösung, Tier-3 beim ersten echten Refine), der Onboarding-Schritt "Gesten" (fünf Alltags-Gesten als Bullets) und die Gesture-Tip-Queue für Bestandsinstallationen (ein Gesten-Tip pro Session, feste Reihenfolge Seitenwechsel -> Wort löschen -> Cursor -> Sprache -> Ausblenden, 10-Commit-Gnadenfrist, fälliger Slot wird verbraucht oder verfällt, Ereignis-Tips immer vorrangig).**
+- **D-619 [Feature-tips rollout: six more tips + gesture prominence] - RESOLVED, device-confirmed (2026-12-05, §627: der Nutzer-Zyklus auf 1.4.26/662 bestätigt die Runde - "Das scheint alles super zu funktionieren. Bitte abhaken.", kein Irritant): sechs Ereignis-Tips am eigenen Hilfs-Moment (Clipboard-Chips beim ersten Zeigen, Emoji-Suche beim ersten Ergebnis, Nächstes-Wort bei der ersten Annahme, D-130-Sprachpromotion neben dem Toast mit Sprachnamen im Text, Glide bei der ersten Auflösung, Tier-3 beim ersten echten Refine), der Onboarding-Schritt "Gesten" (fünf Alltags-Gesten als Bullets) und die Gesture-Tip-Queue für Bestandsinstallationen (ein Gesten-Tip pro Session, feste Reihenfolge Seitenwechsel -> Wort löschen -> Cursor -> Sprache -> Ausblenden, 10-Commit-Gnadenfrist, fälliger Slot wird verbraucht oder verfällt, Ereignis-Tips immer vorrangig).**
   Nutzer-Antwort (2026-12-04, nach D-559s Geräteabnahme): alle sechs vorgeschlagenen Tips freigegeben plus "Außerdem müssen die Gesten wirklich sehr prominent beworben werden. Viele wissen sonst gar nicht, dass sie zur Verfügung stehen und wie einfach und intuitiv sie die Bedienung machen. Wenn das Onboarding das leistet, gerne." Alle sieben offenen Calls (§4 des Plans) wie empfohlen entschieden.
   Umsetzung: Mechanismus unangetastet - nur `maybeArmFeatureTip(id, text)` als verallgemeinerter Arming-Seam (Store frisch im Trigger-Moment, ein-aktiv-Regel, Persistenz genau beim Arming) hinter sechs neuen Helpers. Trigger-Stellen: `showClipboardChipIfAvailable` (zeigen, nicht tippen; die Chips pushen direkt an der Injektion vorbei, der Takeover kommt erst mit dem nächsten ordentlichen Refresh - erst sehen, dann erklärt bekommen), `EMOJI_SEARCH_RESULT`-Zweig nach commit/exit, `NORMAL`-Zweig mit am Kopf erfasstem `nextWordAcceptance`-Diskriminator (vor clearComposing; Arming nach dem learnWord-Tick), `trackSustainedLanguageUsage` (kein Commit dort, kein Tick-Interplay), `finishGlideSession` bei gesetztem `glidePendingCommit` (nur mit Opt-in erreichbar), `applyTier3Outcome` bei `outcome.activated` mit nicht-leeren Suggestions (Suggestion bleibt herkunftsfrei - Existenz-Teaching, kein Schema-Zug).
   Gesten (M2): `OnboardingStep.GESTURES` zwischen Sprachauswahl und Modell-Import (Multi-Line-Body nach dem welcome-Body-Präzedenz: f08/f10/f36/f09/f11 als Bullets + dezenter Verweis auf die Übersichtsseite; Replay über den bestehenden Settings-Eintrag) und die reine Planer-Klasse `onboarding/GestureTipQueue` (SESSION_ORDER, SESSION_GRACE_COMMITS = 10, ein Serve pro Session, fälliger Slot served oder lapses - D-627; Rest-Queue aus `FeatureTipStore.shownIds()` abgeleitet, keine eigene Queue-Persistenz; die fünf GESTURE_*-Ids machen die Flags reset- und backup-fähig wie bei den Ereignis-Tips). Serviert im Commit-Tail `noteWordCommitted` strikt nach dem Tick.
@@ -705,7 +705,7 @@ non-trivial changes).
   Abschluss (2026-12-05): Bump 1.4.25 -> 1.4.26 (661 -> 662, b35e2607), Device-Glance-APK (sha256 31885c33…, aapt2-verified, Cert-Match) vom Nutzer bestätigt - "Das scheint alles super zu funktionieren. Bitte abhaken."; Plan `feature-tips-rollout.md` nach done/ verschoben, History §627. Der Kanal bleibt konstruiert offen: der Reset-Button deckt jeden künftigen Tip ab, ein neuer Tip bleibt ein Id + Trigger-Ort + String-Satz.
 
 
-- **D-633/D-634/D-635 [URL-Fragezeichen als linke Ecke der Slash-Taste, Sonderzeichen-? als Primär-Alt auf der !-Taste, Math-Seite nur noch automatisch] - RESOLVED, device-confirmed (2026-12-08, §632 + Gerätezyklen auf 1.4.32/668 "Fast perfekt" und auf 1.4.33/669 "Alles perfekt. Bitte schließe den Punkt ab."): "Das braucht man da nicht. Und es kostet Zeit, wenn man an das Fragezeichen ran will." war dabei der eine Korrektur-Punkt - das `?` committet am `!` jetzt direkt per Long-Press, kein Popup.**
+- **D-633/D-634/D-635 [URL question mark as the slash key's left corner, special-page ? as the primary alt on the ! key, math page auto-only] - RESOLVED, device-confirmed (2026-12-08, §632 + Gerätezyklen auf 1.4.32/668 "Fast perfekt" und auf 1.4.33/669 "Alles perfekt. Bitte schließe den Punkt ab."): "Das braucht man da nicht. Und es kostet Zeit, wenn man an das Fragezeichen ran will." war dabei der eine Korrektur-Punkt - das `?` committet am `!` jetzt direkt per Long-Press, kein Popup.**
   Nutzer-Anfrage (2026-12-07, Reihenfolge-Chip 4 des Elf-Task-Batch, Diskussionsplan `question-mark-and-page-navigation.md`, drei Teile): URL-Tastatur ohne "?" (D-633), Sonderzeichenseite ohne "?" (D-634), Math-Seite aus der manuellen Navigation (D-635). Befund vor dem Anfassen re-lokalisiert - alle Zeilenangaben bestätigt, die D-632-Chip-3-Verschiebungen eingerechnet (KeyGesture Up-Wisch jetzt :121 statt :81, Service-Handler :5088-5094 statt :5083-5089, initialSurfaceFor :10139 statt :10077; Semantik unverändert).
   D-634 direkt gebaut (Plan: konkret und unstrittig, kein Call nötig): die Sonderzeichen-Seite bekommt ihr erstes "?" - die !-Taste der Shift-Symbol-Reihe trägt ? als Primär-Alt, das D-509-rechte Ecksymbol zeigt das ? selbst, das Popup hält die zwei Zellen ["!", "?"] mit der eigenen ! wertbasiert vor-selektiert (Straight-Release tippt weiter !, Slide committet ?), die Nachbar-( )-Popup-Mechanik; das künftige D-636-Setting gated die neue Ecke automatisch (7827e418; D-102-Zeile-3-Schlichtheits-Pin um die neue ! erweitert).
   Die drei Calls BÜNDELT in der Session gestellt und beantwortet (2026-12-08), zwei Abweichungen von den Empfehlungen: (1) D-633 - Nutzer: ? als LINKES Ecksymbol der /-Taste, rechts bleibt das Multi-Dreieck, ? hängt links ans Popup ("Passt das?" - ja, mechanisch verifiziert: das Popup zentriert die wertbasiert vor-selektierte / über dem Finger und wächst nach rechts, die führende ?-Zelle liegt genau links). Umsetzung: URL_SLASH_ALTERNATIVES nach drei Runden Absichts-Bündelung entkoppelt (D-144s Kein-/-Regel fallen gelassen 2026-10-26, D-499s /-Zelle absorbiert, jetzt D-633s führende ?), die charKey-Hilfsmethode bekommt leftHint, und die D-98-Dreiecks-Regel füllt jede FREIE rechte Ecke (war: nur bei Tasten ohne jede linke Ecke) - keine bestehende Taste schaltet um, die URL-/-Taste ist die erste left-only-Popup-Taste (665c3edb; Griechisch reitet die geteilte urlBottomRow unverändert). (2) D-635 - Nutzer: Long-Press auf !?# BLEIBT ("kann mal praktisch sein" - jetzt der eine manuelle Weg auf die Math-Seite), Wisch nach oben STREICHEN, und der ?123-Button der Sonderzeichen-Seite wird durch ABC ERSETZT statt ersatzlos zu entfallen (direkter Rückweg zur Hauptseite); kein Setting (Empfehlung gefolgt). Umsetzung: D-19-Zyklus zweiteilig (Buchstaben ↔ Sonderzeichen-Seite, exakt die Origin-Formulierung), die Math-Seite liegt außerhalb des Zyklus (ihr Rückwärts-Wisch folgt der eigenen ABC-Logik zurück zu Buchstaben, der Vorwärts-Wisch läuft zur Sonderzeichen-Seite), OPEN_SYMBOL_LAYER samt Enum-Wert und Service-Zweig entfernt (Aufwisch auf !?# endet in NONE in jedem Modus, die §48-Ausnahme bleibt - D-507s "der Tap ist die ganze Funktion" jetzt in allen Modi), KeyCode.NUMERIC verlässt das Enum mit seinem letzten Emittenten, die reserved-but-inert-Slot-Behandlung deckt die Seiten-ABC über die bestehende LETTERS-Regel identisch ab (f73098c7).
@@ -715,7 +715,7 @@ non-trivial changes).
   Abschluss (2026-12-08, 1.4.33/669, §632): "Alles perfekt. Bitte schließe den Punkt ab." - der Nachfolge-Build trägt die D-634-Korrektur, den Merge der GitHub-PRs #23 (Settings-Hierarchie: Root-Seite mit Unterseiten) und #32 (Settings-Suche: BM25F, Stichwörter in allen Locales) samt Test-Worker-Heap-Bump (der erste Merge-Stand lief in einen Suite-OOM, 85004d71) und den Follow-up-Bump 1.4.32 -> 1.4.33 (668 -> 669); Suite grün je Variante (2.196, 0 Fehler). Alle Checks der Plan-§6-Liste auf dem Gerät bestätigt. Plan `question-mark-and-page-navigation.md` nach done/ verschoben (ABGESCHLOSSEN-Header), History §632 + Bestätigungs-Absatz. Thema geschlossen.
 
 
-- **D-636 [Alt-Hinweise versteckbar (Ecksymbole): Draw-Gate über beide Ecken (rechte/linke Hint-Glyphen, ±-Zeichenwechsel-Glyph, D-98-Mehralternativen-Dreieck), Default AN, Popup-/Long-Press-/D-614-/Wisch-Funktion unberührt] - RESOLVED, device-confirmed (2026-12-08, §633 + Gerätezyklen auf 1.4.34/670 "Das hat perfekt funktioniert. Nur die Beschriftung... wird abgeschnitten." mit dem Titel-Kürzungs-Follow-up und auf dem Nachfolge-Build "Perfekt. Bitte abschließen."; MERGE-FIRST über den Nutzer-PR 25, GitHub-markiert als gemergt mit unserem Merge-Commit e76d90c2).**
+- **D-636 [Alt hints hideable (corner symbols): draw gate over both corners (right/left hint glyphs, the ± case-change glyph, the D-98 more-alternatives triangle), default ON, popup/long-press/D-614/swipe function untouched] - RESOLVED, device-confirmed (2026-12-08, §633 + Gerätezyklen auf 1.4.34/670 "Das hat perfekt funktioniert. Nur die Beschriftung... wird abgeschnitten." mit dem Titel-Kürzungs-Follow-up und auf dem Nachfolge-Build "Perfekt. Bitte abschließen."; MERGE-FIRST über den Nutzer-PR 25, GitHub-markiert als gemergt mit unserem Merge-Commit e76d90c2).**
   Nutzer-Anfrage (2026-12-07, Reihenfolge-Chip 5 des Elf-Task-Batch, Plan `alt-hints-visibility.md`): "Es soll ein neues Setting geben, um die eingeblendeten Alt-Belegungen (rechtes und linkes Ecksymbol) zu verstecken. Selbstverständlich ist die Funktion davon unbeeinflusst. Default: anzeigen."
   MERGE-FIRST-Sonderlage: der Nutzer hatte das Setting eigenständig als offenen GitHub-PR 25 umgesetzt (3 Commits auf Basis 2a003c92/D-632-Stand, vor D-633/634/635 und vor den Settings-PRs #23/#32). Rezension vor dem Merge - Substanz korrekt: beide Ecken hinter einem Gate (neues Policy-Objekt `KeyCornerHints.visible`, der SYMBOL-Suppress als `keyCode != SYMBOL` in die Policy eingezogen), Default AN an allen vier Stellen, rein Anzeige-Gate (hint/leftHint/alternatives unberührt, D-614/Popups/Long-Press/Wisch unberührt), Key in EXPORT_SETTINGS_KEY_ORDER, Strings in allen 32 Locale-Ordnern, Test-Quartett (Policy-Unit, Robolectric-Draw-Pin über Buchstaben + beide Symbolseiten, Mapper-Passthrough, Store-Load). Merge in den weitergelaufenen main (e76d90c2, Rezensionsvermerk im Merge-Commit): der Auto-Merge von AdaptKeyboardView.kt traf die richtige Semantik (PR-Gate ersetzt suppressHint, main-D-633-Dreiecksregel samt Kommentar überlebt im Gate-Block); einziger echter Konflikt modify/delete an der seit PR #23 gelöschten flachen settings_preferences.xml (gelöst: Unterseiten-Split bleibt). Volle Suite grün auf dem Merge-Stand (2.204 je Variante, 0 Fehler; +8 gegenüber dem Vormerge-Stand 2.196).
   Lücken-Schließung (42e6695c): Key auf Schema-Namen `d636_alt_hints_visible` umbenannt (PR-Name `show_key_hints` verletzt das dNNN_<snake>-Schema; keine Migration nötig - kein Release-/Bump-Stand enthielt den PR, die Gerätezyklen 1.4.32/668 und 1.4.33/669 kamen aus dem main, Worst Case Sideload = einmaliger Reset auf AN), Kotlin-Familie nachgezogen (view/config/policy `showAltHints` gemäß Plan §2.1, Strings `d636_alt_hints_title/summary` nach dem dNNN_-Muster; PR-Wortlaut und alle 31 Übersetzungen unverändert übernommen, nur die Ressourcen-Namen umbenannt), Schalter in `settings_layout.xml` direkt hinter dem D-555-Emoji-Schalter (PR-eigene Relative-Position, jetzt auf der Layout-Unterseite), Settings-Suche-Stichwort-Zeilen (EN + DE) ergänzt (#32 indiziert Screen-XMLs automatisch, der Schalter ist ohne Registrierung auffindbar), Tests auf die neuen Namen umgestellt. Die erste Vollsuite auf dem Lücken-Stand fing den veralteten `SettingsHierarchyRoboTest`-Pin (#23): der Test pinnt die EXAKTE Key-Menge aller Unterseiten samt Defaults - der neue Schalter tritt seinen Fixtures bei (formerKeys + formerDefaults, Screen-Order hinter dem D-555-Schlüssel, KDoc auf die Post-Split-Fortschreibung erweitert; die D-619-Lektion: Wachstum wandert im selben Commit mit den Pins).
@@ -729,7 +729,7 @@ non-trivial changes).
 
 - **Externe-PR-Merge-Runden (GitHub PRs 24/27/31/34 und 26/36 von nielstron) - RESOLVED, device-confirmed (2026-12-08, §634; der Nutzer bestätigt beide Runden: "Den Rest bestätige ich hiermit als 'funktioniert'. Schließe alles diesbezüglich ab."; MERGE-FIRST wie beim Nutzer-PR 25, GitHub markiert alle sechs PRs als gemergt mit unseren Merge-Commits).**
   Runde 1 (1.4.35/671; Merge-Commits b3f6adb3/9255dd60/6157223b/359858fa, je Review-Verdict im Merge-Commit): PR 24 (D-515-Nachfolge: die Apostroph-Taste wird dreistufig - nie / nur englische Layouts / alle Layouts - nach dem D-507-Migrationsmuster für die Legacy-Boolean, Key auf Schema-Namen d515_apostrophe_key_mode, ListPreference auf der Layout-Unterseite), PR 27 (Kontakte-Namen als in-memory bekannte Wörter hinter einem Opt-in-Schalter mit dem D-191-Berechtigungsflow - nie persistiert, nie gelernt als Wort oder als n-gram-Kontext, Blacklist filtert weiter, Key d191_contact_names_enabled, Dictionary-Unterseite), PR 31 (Enable/Switch-to-AdaptKey-Zeile oben auf der Settings-Root - reine System-Abfragen, nie persistiert, nie in Backup/Pins, Re-Check bei Resume und Window-Focus), PR 34 (Backspace-Wiederholgeschwindigkeit 50-300 % in sechs Stufen über jeden Tick-Delay mit 15-ms-Floor, 100 % = bit-identisch zum heutigen Timing, Key d508_backspace_repeat_speed_percent, Keys-Unterseite). Alle vier auf die Unterbildschirme portiert + Stichwortzeilen (EN/DE) + gewachsene Pins; Suite 2.265 je Variante grün.
-  Runde 2 (1.4.36/672; Merge-Commits f5aafeb2/fb2d0efa): PR 26 als neues D-644 (Keyboard-Skins: Classic + Gboard-Stil system/light/dark, ein Skin über Tastatur/Vorschlagsleiste/Extra-Zeile/Emoji-Panel, Key d644_keyboard_skin, Themenlisten-Zeile gebucht) mit der Merge-Anpassung (der Skin-Seitenwechsel-Stil lässt das im D-635 entfernte KeyCode.NUMERIC fallen) und PR 36 (Dictionary-Reload-Race-Fix: dictionaryLoadLock serialisiert die je Prefs-Schrieb getriggerten loadStores - zwei überlappende Loads derselben frischen Pack-Datenbank krasheden mit "table already exists"/SQLITE_BUSY). Suite grün je Variante.
+  Runde 2 (1.4.36/672; Merge-Commits f5aafeb2/fb2d0efa): PR 26 als neues D-644 (Keyboard skins: classic + Gboard-style system/light/dark, one skin across keyboard/suggestion bar/extra row/emoji panel, key d644_keyboard_skin, topics-list row booked) mit der Merge-Anpassung (der Skin-Seitenwechsel-Stil lässt das im D-635 entfernte KeyCode.NUMERIC fallen) und PR 36 (Dictionary-Reload-Race-Fix: dictionaryLoadLock serialisiert die je Prefs-Schrieb getriggerten loadStores - zwei überlappende Loads derselben frischen Pack-Datenbank krasheden mit "table already exists"/SQLITE_BUSY). Suite grün je Variante.
   Gerätezyklus und Abschluss (1.4.37/673): zwei Funds auf 1.4.36/672. (1) D-515-followup: "Die Apostrophtaste verschwindet bei 'nur englisch' bei allen Layouts." Befund: der D-400-Layout-Pin hält ein deutsches Gerät auf QWERTZ für JEDE Sprache (nur ein expliziter D-615-Switch nimmt Englisch nach QWERTY), die PR-24-Prüfung (layoutKind == LATIN_QWERTY) versteckte die Taste also praktisch überall. Fix: ENGLISH_ONLY keyed auf der Tipp-Sprache UND der Geometrie - Englisch tippen zeigt die Taste auf jedem Arrangement, das QWERTY-Arrangement für jede Sprache (die D-515-Invariante bleibt), Nie/Alle unverändert; die View rebuilt nur beim tatsächlichen Sichtbarkeits-Flip, gewöhnliche Sprach-Promotions rebuilden nie; Tests +2 (JVM-Tabelle + Robo-Gerätefluss). (2) D-644-Rename: "Klassisch" → "Original AdaptKey" in allen 32 Locales (Nutzer: "'Klassisch' klingt so minderwertig und veraltet"), gespeicherter Wert zunächst noch "classic" (siehe das Nachfassen), Summary-Klauseln je Sprache umgeschrieben (scratchpad/d644_rename_classic.py). Der Rest beider Runden vom Nutzer als "funktioniert" bestätigt und damit abgeschlossen. Abschluss-Bump 1.4.36 -> 1.4.37 (672 -> 673), Device-Glance-APK sha256 055c2317…, aapt2-verified, Cert-Match; Suite grün je Variante; History §634. Push fährt der Nutzer selbst.
   Nachfassen (2026-12-10, zwei Calls über die Nutzungslimit-Sperre hinweg bestätigt und eingebaut; der Nutzer bestätigt den Apostroph-Fix: "Der Apostroph ist hiermit auch bestätigt. Funktioniert. Bitte abschließen." - die Runde ist damit komplett device-confirmed): (a) der Stored Value brutal mit umbenannt - "classic" → "original", Enum-Mitglied ORIGINAL und Ressourcen-Namen d644_keyboard_skin_original ebenfalls, KEIN Migrationspfad, weil kein Release-/Bump-Stand das Skin-Feature je getragen hat (fromKey fällt für Alt-Werte wie "classic" oder "gboard_dark" auf den Default zurück - gepinnt). (b) Die erzwungenen Gboard-Varianten light/dark ENTFERNT: es bleibt der systemfolgende Gboard-Stil mit Stored Value "gboard" und schlichter Beschriftung "Gboard-Stil"/"Gboard style" (Nutzer: "Jemand, der ein helles System hat, will sicher keine dunkle Tastatur und umgekehrt."); die Listen-Einträge shrinken auf zwei, die fromKey-Fallbacks für Alt-Werte sind gepinnt. (c) Der D-636-Langdruck-Zeichen-Schalter wandert auf Position 3 der Layout-Unterseite, direkt unter die Nummernreihe (Nutzer-Anordnung). Kein Bump und kein APK per Nutzer-Vorgabe - die Änderungen fahren mit dem nächsten regulären Build; Suite grün je Variante; History §634-Addendum. Push fährt der Nutzer selbst.
   Abschluss (2026-12-10, Nutzer: "Sehr gut. Das hat alles geklappt. Bitte abschließen."): die Nachfolge-Änderungen (Stored Value "original", nur der systemfolgende Gboard-Stil, der D-636-Schalter auf Position 3) sind damit vom Gerät bestätigt - der Nutzer baut und installiert selbst, diese Session trug keinen Bump und kein APK (Vorgabe). D-644 ist damit vollständig abgeschlossen; die vier Perf-PRs (28/29/30/33) bleiben bewusst offen für die eigene Review-Runde (Übergabe: scratchpad/perf_pr_review_handoff.md).
@@ -744,15 +744,15 @@ non-trivial changes).
   Gerätezyklus (2026-12-10, 1.4.39/675, §636; Checklisten scratchpad/perf_round_device_checklist.md, Blöcke A/B/C): "Sieht alles gut aus. Können wir abhaken." - A (PR 29): Reclaim bei schnellem Tippen und Mid-Word, A-07-Undo, schnelle Cursor-Griff-Züge ohne Jitter, Tippen auf die eigene Cursor-Position (die akzeptierte Rennkante des Ledger) ruhig; B (PR 30): Fensterwechsel in mehreren Apps ohne Flackern und ohne Leerraum, die Extra-Zeile mit dem einmaligen Host-Sprung auf die Endposition als passend empfunden (der bewusste Stable-Window-Trade-off), Seitenwechsel und Emoji-Panel inkl. Schnell-Tipp-Winkelchen ohne falsches Emoji, der Skin-Durchgang mit korrekten Chip-Farben je Skin und passendem Navigationsleisten-Kontrast, Clipboard-Chips; C (PR 33): Autokorrektur-Präzision über schnelle Absätze, A-07, Kontakt-Namen nie gelernt, das Trogata-Team-Komposit, die Blacklist-Eskalation, das Chip-Tap-Gefühl während der Aufholfrist akzeptiert, Backspace-Halt und D-631-Wisch unverändert. Der Zyklus deckt damit auch PR 28s aus §635 geschuldete Geräte-Bestätigung (sein Wörterbuch-/Korrektur-Pfad fährt in 1.4.39 mit). Runde geschlossen; Push per Nutzer-Anweisung - GitHub markiert PRs 29/30/33 mit unseren Merge-Commits (c6cb8bdb, 5534616e, b187c51f) automatisch als gemergt.
 
 
-- **D-637 [Long-Press-Verzögerung nach unten erweitern (Konfliktcheck Wisch): Untergrenze 150 -> 80 ms, Slider-Schritte 10 ms unverändert, Clamp folgt der Konstante, Kalibrier-Profile unverändert] - RESOLVED, device-confirmed (2026-12-10, Gerätezyklus auf 1.4.40/676: "Passt alles. Bitte abschließen." - Slider-Untergrenze 80 sichtbar, schnelles Tippen mit Wisch weiter ohne Versehen-Popups, Umlaut-Popups spürbar früher, Punkt/Komma-Halte-Popups konsistent): Reihenfolge-Chip 6 des Elf-Task-Batch, Plan `long-press-delay-floor.md` nach done/ verschoben (ABGESCHLOSSEN-Header).**
+- **D-637 [Long-press delay extended downward (swipe-conflict check): floor 150 -> 80 ms, slider steps 10 ms unchanged, clamp follows the constant, calibration profiles unchanged] - RESOLVED, device-confirmed (2026-12-10, Gerätezyklus auf 1.4.40/676: "Passt alles. Bitte abschließen." - Slider-Untergrenze 80 sichtbar, schnelles Tippen mit Wisch weiter ohne Versehen-Popups, Umlaut-Popups spürbar früher, Punkt/Komma-Halte-Popups konsistent): Reihenfolge-Chip 6 des Elf-Task-Batch, Plan `long-press-delay-floor.md` nach done/ verschoben (ABGESCHLOSSEN-Header).**
   Analyse-Kern zuerst (Plan §1a, Re-Lokalisierung vor dem Anfassen — die §1-Anker vom 2026-12-07 waren durch die Perf-PRs, D-631 und die D-632-Gerätekorrektur verschoben): der Movement-Cancel des anstehenden Long-Press-Timers existiert im heutigen Code — der Cancel ist NICHT der erste Fix. Der ACTION_MOVE-Zweig (AdaptKeyboardView.kt:2059-2116) bewertet den Arm je Event über fünf Regel-Klassen mit je eigener Distanz: Glide-Claim (D-516/G-09, :2006; Claim frühestens 120 ms, aber der echte Anlauf verlässt die Ursprungstaste in ~20-40 ms und trifft Klasse 4 zuerst), D-632-Sofort-Popup auf Punkt/Komma ab der D-631-44-dp-Klasse × D-508-Feld-Prozent ohne Tasten-Verlassen-Bedingung (:2069-2076), Space auf Bewegung allein jenseits des System-Slops (D-508, :2100-2101, nur der D-401-Arm), Glide-AN-Buchstabentasten schon beim Verlassen der Tasten-Grenzen (:2102-2108), alle übrigen Tasten nach der exakten D-380-Regel außerhalb der Taste UND der Geste eigener Required-Distance (:2109-2112, die reine SwipeThreshold-Klasse). Konsequenz: der Schutz des Wischs ist die Toleranz-Kette (Slop → Tasten-Grenzen → 44-dp-Klasse), nicht das Delay — ein echter Wisch-Anlauf überschreitet 44 dp in ~22-63 ms und cancelt vor jedem plausiblen Delay ≥ 80 ms, die Grenze liegt bei ~550 dp/s; ein trotz Bewegung feuernder Timer öffnet das Popup und verschlingt den Stroke (Release committet die erreichte Zelle) — der dokumentierte akzeptierte Trade-off. Urteil: keine echte Konkurrenz → §2.2 wie beschlossen, kein X-01-Log-Beweis nötig.
-  Querkontext D-632 (Aufgabe 3 des Chips): die Punkt/Komma-Halte-Popups teilen dieselbe Konstante — die D-632-Gerätekorrektur (2026-12-08) restaurierte die D-380-Smear-Hold-Protection mit Timeout ab ACTION_DOWN (:2086-2099), der Sofort-Pfad ist delay-unabhängig — die gesenkte Untergrenze wirkt auf sie identisch wie auf die Buchstaben-Popups: ein konsistentes Verhalten aus einer Quelle, nichts separates.
+  Querkontext D-632 (Task 3 of the chip): die Punkt/Komma-Halte-Popups teilen dieselbe Konstante — die D-632-Gerätekorrektur (2026-12-08) restaurierte die D-380-Smear-Hold-Protection mit Timeout ab ACTION_DOWN (:2086-2099), der Sofort-Pfad ist delay-unabhängig — die gesenkte Untergrenze wirkt auf sie identisch wie auf die Buchstaben-Popups: ein konsistentes Verhalten aus einer Quelle, nichts separates.
   Umsetzung: SettingsMapper.MIN_LONGPRESS_DELAY_MS 150 -> 80 (:150, Clamp :403 folgt der Konstante), SeekBarPreference app:min 150 -> 80 in der Key-behaviour-Unterseite res/xml/settings_keys.xml (Schritt 10, Default 320, Max 600 unverändert — der Plan-§2.2-Pfad settings_preferences.xml war durch den Settings-Split PR #23 überholt, §2 korrigiert), d32_summary mit Bereichsangabe "(80-600 ms, D-32)" nach dem c02-(0-600 ms)-Muster in allen 32 Locale-Ordnern (scratchpad/d637_strings.py, byte-erhaltend, je genau eine Zeile, CRLF-Zahlen unverändert). Kalibrier-Profile 320/500/220 unverändert im neuen Band (CalibrationProfileTest-Pin läuft).
   Tests: SettingsMapperTest +1 (Default 320, Clamp 10->80 / 900->600, neuer Floor 80 durchgereicht, alter gespeicherter 150-Wert lädt unverändert); gezielte Suiten grün (Mapper, CalibrationProfile, SettingsHierarchy, SettingsStore, UiLocaleConsistency), Vollsuite je Variante grün (2.383, 0 Fehler, +1 gegen den Vorrundenstand 2.382). Abschluss-Bump 1.4.39 -> 1.4.40 (675 -> 676) als eigener Commit nach der grünen Suite, vor dem Device-Glance-Build (rules/version-bump.md); Plan-Header IMPLEMENTIERT mit Geräte-Abnahme ausstehend, der Plan bleibt in doc/plan/ bis zur Nutzer-Bestätigung (dann git mv nach done/ mit ABGESCHLOSSEN-Header). Geräteläufe: Slider-Untergrenze 80 sichtbar; schnelles Tippen mit Wisch löst weiterhin keine Versehen-Popups aus; Umlaut-Popups kommen spürbar früher; Punkt/Komma-Halte-Popups konsistent früher. Push führt der Nutzer selbst.
   Abschluss (2026-12-10, 1.4.40/676): "Passt alles. Bitte abschließen." - alle vier Geräteläufe bestätigt (Slider-Untergrenze 80 sichtbar inkl. Bereichsangabe in der Summary; schnelles Tippen mit Wisch löst weiterhin keine Versehen-Popups aus - die Toleranz-Kette schützt genau wie in §1a gepinnt; Umlaut-Popups kommen spürbar früher; Punkt/Komma-Halte-Popups verhalten sich konsistent wie die Umlaut-Popups - eine Konstante, ein Verhalten). Plan `long-press-delay-floor.md` nach done/ verschoben (ABGESCHLOSSEN-Header), History §637 + Bestätigungs-Absatz. Thema geschlossen.
 
 
-- **D-638 [Space-Weight-Setting-Schicksal: Zweck entschlüsselt (Gewichtsverhältnis Space ↔ Komma/Punkt, L-02), Setting End-to-End entfernt, Space-Gewicht als Konstante 3.2 (heutiges Standard-Gefühl), E-Mail fest 1.8, URL-Reihe folgt der Konstante] - RESOLVED, device-confirmed (2026-12-10, Gerätezyklus auf 1.4.41/677: "Funktioniert wunderbar. Bitte abschließen." - Unterreihe wie das alte Default, Settings ohne die Zeile, alter Backup-Import ohne Fehler): Reihenfolge-Chip 7 des Elf-Task-Batch, Plan `space-width-setting.md` nach done/ verschoben (ABGESCHLOSSEN-Header).**
+- **D-638 [Space-weight setting fate: purpose decoded (the space ↔ comma/period weight ratio, L-02), setting removed end to end, space weight pinned as the constant 3.2 (today's default feel), email fixed at 1.8, the URL row follows the constant] - RESOLVED, device-confirmed (2026-12-10, Gerätezyklus auf 1.4.41/677: "Funktioniert wunderbar. Bitte abschließen." - Unterreihe wie das alte Default, Settings ohne die Zeile, alter Backup-Import ohne Fehler): Reihenfolge-Chip 7 des Elf-Task-Batch, Plan `space-width-setting.md` nach done/ verschoben (ABGESCHLOSSEN-Header).**
   Nutzer-Anfrage (2026-12-07): "Es gibt ein Setting für die Breite der Space-Taste. Wofür ist das? Die Space-Taste sollte einfach immer den Rest-Platz einnehmen, der sich aus der Gesamtbreite minus die eingestellten Buttons links und rechts davon ergibt. Können wir das Setting entfernen? Oder hat es einen Zweck, den ich gerade nicht auf dem Schirm habe?" - Befund (die "Wofür?"-Frage ist damit im Buch beantwortet): der Slider steuerte nie die Space-Breite in Isolation, sondern das Gewichtsverhältnis Space ↔ Komma/Punkt in der Unterreihe (Komma/Punkt je 1.4, L-02): kleinerer Space-Wert = größere Komma-/Punkt-Trefferziele. Das beschriebene "Rest-Platz"-Verhalten ist genau der festgezurrte Zustand - bei konfigurierten Nachbarn ist der Space-Anteil das Rest-Verhältnis, und die Default-Konfiguration (3.2) drückt die Absicht bereits aus. Der E-Mail-Space bleibt fest 1.8 (finanziert die Strichtaste, D-158), die URL-Reihe liest denselben Wert wie die gewöhnliche Reihe (D-222), beides unberührt.
   Re-Lokalisierung vor dem Anfassen (1.4.40/676): der Slider lebt im Settings-Split in res/xml/settings_layout.xml:87-95 (das flache settings_preferences.xml des Plans existiert nicht mehr), die Strings heißen heute c01_space_title/summary (nicht ..._weight_title/summary) in allen 32 Locales, dazu die zwei Such-Keywords-Einträge (values + values-de), die der Plan nicht kannte (der SettingsSearchIndexRoboTest-Pin verlangt jeden Keyword-Key indiziert - sie mussten mit der Zeile raus). Store Key/DEF/Read in SettingsStore.kt:40/:167/:290 (WEIGHT_SCALE bleibt für Komma/Punkt/Backspace/Shift), Export-Order :663, Clamp SettingsMapper.kt:197-201/:225, Service-Verkabelung AdaptKeyService.kt:1900, layoutKeys AdaptKeyboardView.kt:1463; Verbrauch auch die Symbol-Seiten-Unterreihe (SymbolLayout.kt:276) neben lettersBottomRow/urlBottomRow. PR-30-Verträglichkeit gepinnt: der proportions-Setter der View (:475-482) trägt den Gleichheits-Guard und bleibt unter der Festzurrung korrekt - ohne Space-Feld können zwei Loads sich gar nicht mehr um einen Space-Wert unterscheiden, jede echte Änderung bleibt ungleich und rebuilt wie heute.
   Nutzer-Call (Plan §0, in der Session gestellt, vor dem Bauen beantwortet): Festzurren auf 3.2 (Plans-Empfehlung, heutiges Standard-Gefühl) - übernommen; Komma/Punkt bleiben je 1.4.
@@ -761,7 +761,7 @@ non-trivial changes).
   Abschluss (2026-12-10, 1.4.41/677): "Funktioniert wunderbar. Bitte abschließen." - alle vier Geräteläufe bestätigt (Unterreihe mit dem Default-Gefühl Space 3.2 vs. Komma/Punkt je 1.4; E-Mail fest 1.8 und URL-Reihe unverändert; Layout-Unterseite ohne die Zeile, die Suche findet nichts mehr dazu; alter Backup-Import ohne Fehler - der Stray-Wert bleibt wirkungslos, das 3.2-Gefühl intakt). Ein erster Glance-Build war aus der falschen Variante gelaufen (debug-signiert, Nutzers Hinweis "Das Jar liegt sonst immer unter app\build\outputs\apk\release\AdaptKey.apk") und wurde noch am selben Tag durch den richtigen Release-Glance-Build ersetzt (`:app:assembleRelease`, sha256 daffee0b…, aapt2-verifiziert 677/1.4.41, Cert-Match gegen die älteren Glance-Archive) - die Geräterunde lief auf dem Release-Build. Plan `space-width-setting.md` nach done/ verschoben (ABGESCHLOSSEN-Header), History §638 + Bestätigungs-Absatz. Thema geschlossen.
 
 
-- **D-639 [Gelernte Wörter beim Wörterbuch-Install/Update bereinigen: exakte Stock-Deckung wird gelöscht, Editor-Korrekturen per user_edited-Flag verschont (`!`-Marker + Popup-Notiz im Gelernt-Editor), Pending-Reset direct, Bigramme/Blacklist unberührt] - RESOLVED, device-confirmed (2026-12-10, Gerätezyklus auf 1.4.44/680: "Klappt. Bitte abschließen." - vor einem Pack-Update gelernte Wörter in exakter Stock-Schreibweise verschwinden nach dem Install, Editor-korrigierte Stock-Wörter überleben mit Ausrufezeichen und Notiz): Reihenfolge-Chip 8 des Elf-Task-Batch, Plan `learned-words-stock-purge.md` nach done/ verschoben (ABGESCHLOSSEN-Header).**
+- **D-639 [Learned words purged on dictionary install/update: exact stock coverage is deleted, editor corrections spared via the user_edited flag (`!` marker + popup note in the learned editor), pending reset direct, bigrams/blacklist untouched] - RESOLVED, device-confirmed (2026-12-10, Gerätezyklus auf 1.4.44/680: "Klappt. Bitte abschließen." - vor einem Pack-Update gelernte Wörter in exakter Stock-Schreibweise verschwinden nach dem Install, Editor-korrigierte Stock-Wörter überleben mit Ausrufezeichen und Notiz): Reihenfolge-Chip 8 des Elf-Task-Batch, Plan `learned-words-stock-purge.md` nach done/ verschoben (ABGESCHLOSSEN-Header).**
   Nutzer-Anfrage (2026-12-07): "Die Gelernten Wörter sollten mit einem neuen Wörterbuch automatisch bereinigt werden. Wenn ein Wort gelernt wurde und es mit einem Wörterbuch Update genau so auch im Stock existiert, sollte das gelernte Wort sofort entfernt werden oder der Teil, der durch Stock abgedeckt wird." Diskussions-Chip: die Verifikation gegen den weitergezogenen Main VOR dem Bauen verschob die Plan-Anker - importPack berührt die DB nicht mehr (LanguagePackInstaller schreibt TSVs und schreibt die Version; der Reseed lebt ausschließlich in DictionaryLoader.loadStores, sofort getriggert über den installedLanguagesPrefsListener), der Purge hängt an beiden Reseed-Branches statt an der Activity; der PR-33-DictionaryWriter lebt im Service, der Purge läuft korrekt zur Ladezeit außerhalb (D-389-Muster), die PR-28-Caches invalidieren gratis über inWriteTransactions Write-Generation (Wort-LRU + ContinuationMemo, Blacklist-Snapshot unberührt); D-547 präzisiert (seine Zeilen sind per Konstruktion Casing-Overrides - ein gebündeltes Wort in exakter Stock-Schreibweise wird geskippt, D-186/D-327 - und überleben den exakten Match; die Zielmenge ist genau die vor der Bündelung gelernte Klasse); Pack-Entfernung gegenstandslos (removePack löscht die ganze DB); X-01 hinter dem PR-28-Gate (Debug-Build ohne Toggle, Release nur mit d_diag_enabled).
   Calls im Dialog (2026-12-10): (1) "Kategorie-Edits verschonen" statt Plan-Default (alles exakt Passende löschen), umgesetzt als Variante A - user_edited-Provenienz-Spalte, einzige Schreibstelle der Editor-Save (die pos-Gleichheits-Heuristik als wirkungslos verworfen: reale Zielzeilen tragen D-404-Hint oder eine Alte-Union und matchen fast nie); (2) die UI-Anforderung: Ausrufezeichen am Wort für "exakt im Stock, nur Kategorien anders", Popup-Notiz mit den Stock-Kategorien, Löschen über den vorhandenen Vergessen-Button (für Stock-Wörter sauber: kein Pending-Mark D-488, Tippen lernt nie wieder an - der Skip-Branch); (3) das Go nach der Open-Points-Tabelle (exakt statt Fold - Fold hätte die D-264/D-439/D-606-Overrides mitgelöscht; kein Entfernungs-Sweep; Pending-Reset direct; stiller Sweep + Diagnosezeile).
   Umsetzung (33264858): TABLE_LEARNED bekommt `user_edited INTEGER NOT NULL DEFAULT 0` (guarded ALTER, D-388-Form; CREATE TABLE erweitert); die drei Whole-Row-Rewrites (learn-Reinforcement, unlearn-Dekrement, recaseLearnedWord) tragen das Flag durch ihr INSERT OR REPLACE; purgeLearnedCoveredByBundled() löscht in inWriteTransaction (non-exclusive + noteWrite - Wort-LRU und ContinuationMemo invalidieren über die Shared-Generation) nur Zeilen mit word == Bundled-Word UND user_edited = 0 und liefert die wkeys zurück; LearnedStockPurge.sweep(context, store) resettet deren PendingLearnStore-Zähler direct (Prefs, das etablierte clear()-Muster - der Writer ordnet SQLite-Writes, keine Prefs) und schreibt eine AdaptKeyDict-X-01-Zeile je Sweep (Anzahl + bis 20 Wörter, Gate DiagnosticLog.active); LearnedWordsActivity markiert die Überlebenden-Klasse in der Liste (nachgestelltes `!` nach dem D-404-`*`, feste Reihenfolge) und erklärt sie im Dialog über den neuen Read bundledPartsOfSpeechOf; learned_words_stock_note in EN + DE + allen 30 Locales (der D-478-Konsistenztest erzwingt volle Abdeckung). Ein nachlaufender Writer-Learn gegen die Pre-Swap-Store-Instanz kann höchstens eine Zeile bis zum nächsten Reseed wiederbeleben - dokumentiert, selbstheilend.
@@ -769,7 +769,7 @@ non-trivial changes).
   Abschluss (2026-12-10, 1.4.44/680): "Klappt. Bitte abschließen." - die vier Geräteläufe bestätigt (Aufräum-Effekt nach dem Pack-Install; Überlebender mit `!` und Notiz samt Stock-Kategorien und dem Vergessen-Weg; Casing-Override unverändert; Stille ohne Toggle, Debug-Zeile mit der Anzahl). Release-Glance-APK sha256 3f872fa8… (aapt2-verifiziert 680/1.4.44). Plan `learned-words-stock-purge.md` nach done/ verschoben (ABGESCHLOSSEN-Header, ein-Datei-git-mv), History §640 + Abschluss-Absatz. Thema geschlossen.
 
 
-- **D-640 [Import-Picker mit der frischen Datei oben: der Downloads-Navigations-Hint (`EXTRA_INITIAL_URI`) an beiden Picker-Stellen entfernt - der Picker startet auf seinem eigenen Recent-Einstieg "Letzte", neueste zuerst; ein Sort-Extra existiert im SDK nicht (bis API 35 verifiziert), `deleteIfRecentlyCreated` unberührt] - RESOLVED, device-confirmed (2026-12-10, Gerätezyklus auf 1.4.45/681: "Das sieht gut aus. Nehme ich. Bitte abschließen." - beide Import-Picker starten auf "Letzte" mit der frisch geladenen Datei ohne Scrollen oben, Downloads bleibt über das Picker-Seitenmenü erreichbar): Reihenfolge-Chip 9 des Elf-Task-Batch, Plan `file-picker-date-sort.md` nach done/ verschoben (ABGESCHLOSSEN-Header).**
+- **D-640 [Import picker with the fresh file on top: the Downloads navigation hint (`EXTRA_INITIAL_URI`) removed at both picker sites - the picker opens on its own Recent entry ("Letzte"), newest first; a sort extra does not exist in the SDK (verified up to API 35), `deleteIfRecentlyCreated` untouched] - RESOLVED, device-confirmed (2026-12-10, Gerätezyklus auf 1.4.45/681: "Das sieht gut aus. Nehme ich. Bitte abschließen." - beide Import-Picker starten auf "Letzte" mit der frisch geladenen Datei ohne Scrollen oben, Downloads bleibt über das Picker-Seitenmenü erreichbar): Reihenfolge-Chip 9 des Elf-Task-Batch, Plan `file-picker-date-sort.md` nach done/ verschoben (ABGESCHLOSSEN-Header).**
   Nutzer-Anfrage (2026-12-07): "Wenn ich ein Wörterbuch importiere (install oder update) oder das Mini-LLM installiere, geschieht das über eine Anfrage an den Standard-Browser. Und die dort präsentierte Liste ist offenbar immer nach Name sortiert. Das ist schlecht, weil eine nicht oben stehende Datei dann extrem schwer zu finden sein kann. ... Wenn wir bei dieser Anfrage noch den Vorschlag mitgeben können, dass nach Datum, neueste zuerst sortiert wird, wäre das ein enormer Vorteil." Erstbefund (byte-level im android-35-SDK): es gibt KEIN öffentliches Intent-Extra, das dem Dokumenten-Picker eine Sortierung vorschreiben kann - die "anderen Apps" zeigen sehr wahrscheinlich deshalb datumsortiert, weil sie den Picker OHNE `EXTRA_INITIAL_URI` öffnen (Start auf "Letzte"/Recent, neueste zuerst, die frisch geladene Datei oben).
   Re-Verifikation vor dem Anfassen (2026-12-10, gegen 1.4.44/680 mit den integrierten Perf-PRs): beide Picker-Stellen re-lokalisiert - `LanguagePacksActivity.startImport` (putExtra :363) und die parallele `Tier3ModelActivity.startImport` (:114), sonst nirgends `EXTRA_INITIAL_URI`, kein Sort-Extra/QUERY_ARG im Quellcode; `downloadsInitialUriHint` (:86-88) und `deleteIfRecentlyCreated` (:46-58, 60-s-Grenze :74) von den Perf-PRs unberührt.
   Calls im Dialog (2026-12-10, beide in der Session vor dem Bauen): (1) Plan §0 mit Empfehlung (a) gestellt - beantwortet nicht mit einer Wahl, sondern mit dem Gerätebefund, der die Diagnose schärfte: "Ich glaube, dass deine Analyse nicht korrekt ist. Auf den Downloads IST bereits die Sortierung neueste zuerst eingerichtet. Aber wenn der Aufruf aus AdaptKey kommt, startet die Liste alphabetisch." - die je-Ordner gemerkte Sortierung des Pickers gilt auf dem hint-getriebenen Einstieg nicht, der Hinweis ist der Täter; der Options-Vergleich (c) damit gegenstandslos; (2) die Rückfrage "Was meinst du mit dem Entfernen des Hinweises?" bekam den exakten Mechanismus: nicht global die zuletzt verwendete Sortierung, sondern der Recent-Einstieg ist per Konstruktion datumsabsteigend - Downloads bleibt über das Picker-Seitenmenü erreichbar (dort gilt die eingerichtete Sortierung); (3) das Go: "Ja, Hinweis entfernen (Empfohlen)".
@@ -778,7 +778,7 @@ non-trivial changes).
   Abschluss (2026-12-10, 1.4.45/681): "Das sieht gut aus. Nehme ich. Bitte abschließen." - die Geräteläufe bestätigt (Sprachpaket- und Mini-LLM-Import: der Picker startet auf "Letzte", die frisch geladene Datei liegt ohne Scrollen oben; Downloads über das Picker-Seitenmenü erreichbar, dort neueste zuerst wie eingerichtet; Import und 60-s-Aufräumaktion unverändert). Release-Glance-APK sha256 05adbe20… (aapt2-verifiziert 681/1.4.45). Plan `file-picker-date-sort.md` nach done/ verschoben (ABGESCHLOSSEN-Header, ein-Datei-git-mv), History §641 + Abschluss-Absatz. Thema geschlossen.
 
 
-- **D-642 [Space-Update-Shortcut-Tip: beim ersten sichtbaren Einschalten des Space-Update-Markers (D-593/D-594) armiert, lehrt den D-595-Kürzel - Langdruck auf Space öffnet bei anstehendem Update direkt die Sprachpakete mit hervorgehobener aktiver Sprache; Bestandsinstallationen armieren bei der nächsten anstehenden-Update-Anzeige, verworfene Armierung heilt beim nächsten Marker-Refresh] - RESOLVED, device-confirmed (2026-12-10, Gerätezyklus auf 1.4.46/682: "Passt, bitte abschließen." - gehostetes neueres Sprachpaket (D-580-Ablauf): die Ambra-Anzeige erscheint zum ersten Mal und der Tip steht einmal in der Leiste; Langdruck auf Space öffnet die Sprachpakete hervorgehoben; nach zwei Wort-Commits ist der Tip weg; Reset im Feature-Katalog armiert bei der nächsten Marker-Anzeige neu): Reihenfolge-Chip 11 von 11 des Elf-Task-Batch (Chip 10 = D-641 ist bewusst für den Schlussakt zurückgestellt, nicht Teil dieses Themas), Plan `space-update-shortcut-tip.md` nach done/ verschoben (ABGESCHLOSSEN-Header).**
+- **D-642 [Space-update shortcut tip: armed at the first visible switch-on of the space update marker (D-593/D-594), teaches the D-595 shortcut - a long-press on space opens the language packs directly on a pending update with the active language highlighted; existing installs arm at the next pending-update display, a discarded arming heals at the next marker refresh] - RESOLVED, device-confirmed (2026-12-10, Gerätezyklus auf 1.4.46/682: "Passt, bitte abschließen." - gehostetes neueres Sprachpaket (D-580-Ablauf): die Ambra-Anzeige erscheint zum ersten Mal und der Tip steht einmal in der Leiste; Langdruck auf Space öffnet die Sprachpakete hervorgehoben; nach zwei Wort-Commits ist der Tip weg; Reset im Feature-Katalog armiert bei der nächsten Marker-Anzeige neu): Reihenfolge-Chip 11 von 11 des Elf-Task-Batch (Chip 10 = D-641 ist bewusst für den Schlussakt zurückgestellt, nicht Teil dieses Themas), Plan `space-update-shortcut-tip.md` nach done/ verschoben (ABGESCHLOSSEN-Header).**
   Nutzer-Anfrage (2026-12-07): "Wenn das erste Mal die Meldung auf der Space-Taste kommt, dass ein
   Update des Wörterbuches bereitsteht, sollte es einen Tip-of-the-day geben, dass man via
   Long-Press auf Space zur Sprachverwaltung springen kann." Ein Feature-Tip im bestehenden
@@ -1169,9 +1169,9 @@ non-trivial changes).
   Sektion (beschrieb die gelöschten Assets) flog mit derselben Hand. Volle Suite grün
   (Debug-Variante). Der erste Qwen3-F-Droid-Release fährt ohne jede ONNX-Spur.
 
-- **D-658 [Feature Overview Refresh - die Übersichtsseite "Was AdaptKey alles kann" zieht nach: neun neue Einträge (Tastatur-Designs D-644, Feature-Hinweise D-559..D-566/619..D-628, Space-Update-Marker D-593..D-596, Paket-Versionen/-Qualität D-597..D-602, Emoji-Taste der untersten Reihe D-555, Sofort-Alt-Wisch Punkt/Komma D-632, Passwortfelder-Hygiene D-650, Uhrzeit-Chips D-657, Kasus-Motor der Mini-KI D-648/D-654) + fünf berichtigte Beschreibungen (f09 Layout-Follow D-615, f16 Qwen3 + Abschalt-Vermerk, f26 Glide-Knopf/Ziffern-Rückholung D-532/D-554, f32 Math-Seite auto-only D-635, f34 Gelerntes zieht mit D-646); der komplette Mini-LLM-Stand ist bewusst drin, obwohl der LLM-Verbrauch per §690 HARD-OFF fährt - f16 nennt die Abschaltung, der Kasus-Eintrag formuliert bedingt, die Reaktivierung braucht so keine zweite Katalogrunde] - IMPLEMENTIERT (2026-12-17, History §694): FeatureCatalog.kt (Kasus-Eintrag direkt neben f16, f40 bis f47 hinter f39), values/strings.xml per Hand, alle 31 Übersetzungsordner über das byte-level-Skript scratchpad/d658_strings.py (23 Änderungen je Datei); der erste Lauf steckte die Zugaben wegen des vor der Ersetzung berechneten Offsets mitten in fremde Zeilen - git-restore, zweiter Lauf in Text-Koordinaten, XML-/CRLF-Check über scratchpad/d658_verify_strings.py + UiLocaleConsistencyTest grün. Volle Suite grün (Debug-Variante, 2570 Tests, 0 Failures), assembleRelease grün; Gerätecheck folgt im nächsten Blick-APK.**
+- **D-658 [Feature Overview Refresh - the "Was AdaptKey alles kann" overview page catches up: nine new entries (keyboard skins D-644, feature tips D-559..D-566/619..D-628, the space update marker D-593..D-596, pack versions/quality D-597..D-602, the bottom-row emoji key D-555, the instant period/comma alt swipe D-632, password field hygiene D-650, the time completion chips D-657, the mini-AI casus engine D-648/D-654) + five corrected descriptions (f09 layout-follow D-615, f16 Qwen3 + the deactivation note, f26 glide button/digits reveal D-532/D-554, f32 math page auto-only D-635, f34 learned evidence migrates D-646); the full mini-LLM state is deliberately in, although LLM usage runs HARD-OFF per §690 - f16 names the deactivation, the casus entry is phrased conditionally, so re-enabling needs no second catalog round] - IMPLEMENTIERT (2026-12-17, History §694): FeatureCatalog.kt (Kasus-Eintrag direkt neben f16, f40 bis f47 hinter f39), values/strings.xml per Hand, alle 31 Übersetzungsordner über das byte-level-Skript scratchpad/d658_strings.py (23 Änderungen je Datei); der erste Lauf steckte die Zugaben wegen des vor der Ersetzung berechneten Offsets mitten in fremde Zeilen - git-restore, zweiter Lauf in Text-Koordinaten, XML-/CRLF-Check über scratchpad/d658_verify_strings.py + UiLocaleConsistencyTest grün. Volle Suite grün (Debug-Variante, 2570 Tests, 0 Failures), assembleRelease grün; Gerätecheck folgt im nächsten Blick-APK.**
 
-- **D-657 [Time Completion Chips - Uhrzeit-Chips aus bloßen Ziffernfolgen: tippt man eine drei-/vierstellige Zahl im Wertebereich (oder die Punkt-Schreibweise "08.25"), erscheint im Moment des letzten Tastenschlags - vor JEDEM Trennzeichen - ein tap-only-Chip, der den Run zu einer Uhrzeit umformatiert ("0825" -> "08:25 Uhr" + nacktes "08:25", "825" -> die volle 4-Chip-Matrix "8:25 Uhr"/"08:25 Uhr"/"8:25"/"08:25", strikte Bereichs-Prüfung 0-23/0-59 - "3516" bleibt chiplos); der nackte Chip ist universell in jeder Sprache (er spart nur den Doppelpunkt), der Suffix-Chip kommt nur hinzu, wo timeSuggestionWord eine Konvention belegt (V1: Deutsch, D-410 - der zweite Nutzer-Call 2026-12-17 übersteuert bewusst den ersten "generisch ohne Suffix"-Beschluss); nie Auto-Korrektur: nur angeboten, der Run committet exakt wie getippt, nichts wird gelernt] - RESOLVED, GERÄTE-BESTÄTIGT (2026-12-17, History §693): Befund - Ziffern bilden nie einen Composing-Span (führende Ziffer = Trennzeichen, D-40), sie committen einzeln unsichtbar an dem Gate, an dem bereits D-137/D-376 über die D-530 geteilte Lookback-Lesung hängen; der Trigger ist die dritte Schwester dort (synchron zum Tastenschlag, ein Regex, keine Store-Abfragen); die Composing-Span-Alternative wurde bewertet und abgelehnt (tiefer Eingriff ins Eingabe-Herzstück für null sichtbaren Unterschied - der Nutzerruf: "einfach halten, keine bestehenden Mechaniken anfassen"). Umsetzung: suggestion/TimeCompletion.kt (rein, mit Maximalitäts-Lookbehind gegen Ziffern/Punkt/Komma/Buchstaben-Nachbarn - "10825", "1.0825", "12,5021" lecken nichts), showTimeCompletionSuggestion als dritte Gate-Bedingung (Direkt-Push über setSuggestionBarItems, S-04-Resort-Runnable gekündigt; ein verspäteter Hintergrund-Pass kann nicht wischen - sein Abschluss ist an composing == input gebunden), die Kind-Typen TIME_COMPLETION/TIME_COMPLETION_BARE (nackt gedimmt ins Abfrage-Grau über die vorhandene kindTextColor-Mechanik; Amber bleibt LLM-vorbehalten, D-648), und der Tap-Zweig (deleteSurroundingText + commitText, die SignFlip-Form; A-07-Undo in der COMPOUND-Form - der Run wird beim Revert nie als Wort re-gelernt; der Tap leitet den Match frisch aus dem Lookback ab, die Arten sind bewusst nicht in STALE_BAR_WORD_KINDS). Feststellung zum Plan-Offenpunkt: die Ziffern der Nummern-/Taschenrechner-Seite sind KeyCode.CHAR und laufen über denselben Leading-Digit-Commit-Pfad - das Feature lebt auf beiden Oberflächen (Zahlen-Felder inklusive, offer-only). Tests: TimeCompletionTest +19. Volle Suite grün (Debug-Variante, 2570 Tests, 0 Fehler). Keine Settings, keine Strings, kein C++. Bump 1.5.45/730 fährt im eigenen Abschluss-Commit. Geräte-Runde des Nutzers steht aus (Plan `time-completion-chips.md`). Push fährt der Nutzer.
+- **D-657 [Time Completion Chips - clock-time chips from bare digit runs: typing a three-/four-digit number in range (or the dot spelling "08.25") surfaces, at the moment of the last keystroke - before ANY delimiter - a tap-only chip that reformats the run into a clock time ("0825" -> "08:25 Uhr" + bare "08:25", "825" -> the full 4-chip matrix "8:25 Uhr"/"08:25 Uhr"/"8:25"/"08:25", strict range check 0-23/0-59 - "3516" stays chipless); the bare chip is universal in every language (it only saves the colon), the suffix chip joins only where timeSuggestionWord occupies a convention (V1: German, D-410 - the second user call 2026-12-17 deliberately overrules the first "generic, no suffix" decision); never autocorrect: offered only, the run commits exactly as typed, nothing is learned] - RESOLVED, GERÄTE-BESTÄTIGT (2026-12-17, History §693): Befund - Ziffern bilden nie einen Composing-Span (führende Ziffer = Trennzeichen, D-40), sie committen einzeln unsichtbar an dem Gate, an dem bereits D-137/D-376 über die D-530 geteilte Lookback-Lesung hängen; der Trigger ist die dritte Schwester dort (synchron zum Tastenschlag, ein Regex, keine Store-Abfragen); die Composing-Span-Alternative wurde bewertet und abgelehnt (tiefer Eingriff ins Eingabe-Herzstück für null sichtbaren Unterschied - der Nutzerruf: "einfach halten, keine bestehenden Mechaniken anfassen"). Umsetzung: suggestion/TimeCompletion.kt (rein, mit Maximalitäts-Lookbehind gegen Ziffern/Punkt/Komma/Buchstaben-Nachbarn - "10825", "1.0825", "12,5021" lecken nichts), showTimeCompletionSuggestion als dritte Gate-Bedingung (Direkt-Push über setSuggestionBarItems, S-04-Resort-Runnable gekündigt; ein verspäteter Hintergrund-Pass kann nicht wischen - sein Abschluss ist an composing == input gebunden), die Kind-Typen TIME_COMPLETION/TIME_COMPLETION_BARE (nackt gedimmt ins Abfrage-Grau über die vorhandene kindTextColor-Mechanik; Amber bleibt LLM-vorbehalten, D-648), und der Tap-Zweig (deleteSurroundingText + commitText, die SignFlip-Form; A-07-Undo in der COMPOUND-Form - der Run wird beim Revert nie als Wort re-gelernt; der Tap leitet den Match frisch aus dem Lookback ab, die Arten sind bewusst nicht in STALE_BAR_WORD_KINDS). Feststellung zum Plan-Offenpunkt: die Ziffern der Nummern-/Taschenrechner-Seite sind KeyCode.CHAR und laufen über denselben Leading-Digit-Commit-Pfad - das Feature lebt auf beiden Oberflächen (Zahlen-Felder inklusive, offer-only). Tests: TimeCompletionTest +19. Volle Suite grün (Debug-Variante, 2570 Tests, 0 Fehler). Keine Settings, keine Strings, kein C++. Bump 1.5.45/730 fährt im eigenen Abschluss-Commit. Geräte-Runde des Nutzers steht aus (Plan `time-completion-chips.md`). Push fährt der Nutzer.
 
   **D-657-Nachbesserung (2026-12-17, erster Geräte-Fund vor der Abnahme): der bloße Direkt-Push wurde von
   den Commit-Echo-Renders (D-123 Reclaim/Shift-Arm-Renders + entprellter Reclaim-Render) aus dem leeren
@@ -1202,13 +1202,13 @@ non-trivial changes).
   Übernahme des verkürzten Runs). Plan `time-completion-chips.md` nach done/ mit dem GESCHLOSSEN-Header
   (die chip-tap-rescue-Präzedenz). Docs-only - kein Bump; Push fährt der Nutzer.
 
-- **D-656 [Touch-Zone Seed Gaps - der Tippzonen-Seed deckt jede Taste des Likelihood-Wettbewerbs: die
-  Buchstabenseiten-Funktionstasten (⇧, ⌫, !?#, Emoji, ↵) ziehen in die seedbare Geometrie (die Leertaste
-  bleibt draußen - sie resolved geometrisch zuerst, D-27), die Referenzstatistik bleibt über der CHAR-
-  Untermenge gerechnet (jeder bestehende Seed byte-identisch), der Kalibrierungs-Screen schiebt denselben
-  Apostroph-Modus/dieselbe Tipp-Sprache wie die Live-Tastatur, fehlende Seed-Stats werden live nachgefüllt
-  (Bestandsinstallationen heilen ohne Reset), und die gelernte Varianz bekommt einen harten oberen Deckel
-  bei 2x der eigenen Prior] - RESOLVED, GERÄTE-BESTÄTIGT (2026-12-17, History §692): der 2026-12-17-Report (die
+- **D-656 [Touch-Zone Seed Gaps - the touch-zone seed covers every key of the likelihood contest: the
+  letters-surface function keys (⇧, ⌫, !?#, emoji, ↵) join the seedable geometry (the space bar
+  stays out - it resolves geometrically first, D-27), the reference statistics stay computed over
+  the CHAR subset (every existing seed byte-identical), the calibration screen pushes the same
+  apostrophe mode/typing language as the live keyboard, missing seed stats are retro-filled live
+  (existing installs heal without a reset), and the learned variance gets a hard upper ceiling
+  at 2x its own prior] - RESOLVED, GERÄTE-BESTÄTIGT (2026-12-17, History §692): der 2026-12-17-Report (die
   D-649-Folge): Backspace anfangs kaum auslösbar ("Ich hacke dann dauernd dort hin und nichts passiert"),
   fake-Tippfehler, die Nachbartasten bluten. Der Codebefund trägt den Nutzer-Verdacht exakt - das extreme
   Ausbluten beginnt im Initialzustand, nicht in der D-649-Konvergenz: drei Tasten standen strukturell
@@ -1239,14 +1239,14 @@ die Runde ab, die §5-Checkliste des Plans ist damit all-clear; der Plan `touch-
 wandert nach done/ mit dem GESCHLOSSEN-Header (History §692 trägt das datierte Addendum).
 Docs-only - kein Code, kein Bump; Push fährt der Nutzer.
 
-- **D-655 [Chip Tap Smear Rescue - die Vorschlagsleiste bekommt die Smear-Philosophie des Tastenkörpers:
-  jede Bar-Claim (G-04/D-247 Papierkorb-Zug, D-488/D-606 Reject, D-144 Dismiss) und der native
-  Horizontal-Scroll gaten jetzt an der 44-dp-Richtungsgrenze (die Welt des per-key-Floors, D-631/D-632)
-  statt am System-Touch-Slop (~8 dp), und ein Release unter dem Floor, das auf einem Chip anfing,
-  synthetisiert die Annahme - die ReleaseTap-Spiegelung der Leiste; die bewussten Gesten behalten ihre
-  exakten Arm/Confirm-Schwellen (48/96/110 dp), der dokumentierte D-488-Tap-Fallback unter der
-  Reject-Arm-Schwelle wird repariert, barDown/barClaim/barTap-Zeilen (D-631-Stil, Tag AdaptKeyTouch)
-  machen verpasste Chip-Taps beweisbar] - RESOLVED, GERÄTE-BESTÄTIGT (2026-12-17, History §691): der 2026-12-14-Log
+- **D-655 [Chip Tap Smear Rescue - the suggestion bar adopts the keyboard body's smear philosophy:
+  every bar claim (G-04/D-247 trash drag, D-488/D-606 reject, D-144 dismiss) and the native
+  horizontal scroll now gate at the 44-dp direction floor (the per-key floor's world, D-631/D-632)
+  instead of the system touch slop (~8 dp), and a release below that floor that started on a chip
+  synthesizes the acceptance - the bar's releaseTap mirror; the deliberate gestures keep their
+  exact arm/confirm thresholds (48/96/110 dp), the documented D-488 tap fallback below the
+  reject-arm threshold is repaired, barDown/barClaim/barTap lines (D-631 style, tag AdaptKeyTouch)
+  make missed chip taps provable] - RESOLVED, GERÄTE-BESTÄTIGT (2026-12-17, History §691): der 2026-12-14-Log
   (die Chip-Annahme "Irgeny" -> "Irgend" hinterließ NULL Touch-Spuren - die Leiste war ein Blinder
   Fleck) trug den Klassenbeweis: derselbe 44/43-px-Diagonal-Smear, den der Tastenkörper still als Tap
   rettete, tötete auf einem Chip die Annahme lautlos. Der Codebefund schärfte die Mechanik: JEDE
@@ -1279,13 +1279,13 @@ Docs-only - kein Code, kein Bump; Push fährt der Nutzer.
 
 
 
-- **D-654 [Qwen3 Casus Engine - das Wortende geht LLM-frei (tier-1 besitzt die Leiste sofort), das LLM
-  wird der KASUS-MOTOR: es bekommt exakt die gelieferten Kandidaten (geschlossene Welt, erfindet
-  nichts) und liefert sie im Satz-Kasus progressiv zurück ("Das ist das Werk des Teufel" ->
-  "Teufels"; der leere Kopf = der No-op), das Amber markiert den DIFF-ANTEIL des korrigierten Chips,
-  die Compose-Completion bleibt wie shipped (Gate + Kasus-Verdrängung), der Satzanfang gibt nie
-  Bigramm-Zeilen aus (die D-651-Legacy-Zeilen werden Output-seitig unterdrückt); die freien
-  Next-Word-Chips sind GESTRICHEN] - M1 GEMESSEN (2026-12-14, History §679, der §669-Diskurs: kein
+- **D-654 [Qwen3 Casus Engine - the word-end moment goes LLM-free (tier-1 owns the bar instantly), the LLM
+  becomes the CASUS ENGINE: it receives exactly the delivered candidates (closed world, invents
+  nothing) and returns them in the sentence's casus progressively ("Das ist das Werk des Teufel" ->
+  "Teufels"; the empty head = the no-op), the amber marks the DIFF PORTION of the corrected chip,
+  the compose completion stays as shipped (gate + casus displacement), the sentence start never
+  outputs bigram rows (the D-651 legacy rows are suppressed output-side); the free next-word
+  chips are DROPPED] - M1 GEMESSEN (2026-12-14, History §679, der §669-Diskurs: kein
   Code vor der Messung): llama-server /completion, greedy, die exakte Telefon-Datei Q4_K_M, 4
   Threads, 56 Frames über vier Pässe (das Mess-Skript `scratchpad/casus_m1_verify.py`, die TSVs in
   `scratchpad/casus_m1_qwen3*.tsv`), der Frame = Aktivezeile + " " + Kandidat, der Kopf = der
@@ -1684,13 +1684,14 @@ Docs-only - kein Code, kein Bump; Push fährt der Nutzer.
   Fehler). Bump 1.5.42/727 reitet seinen eigenen Abschluss-Commit (die Runden 7-10 sind alle
   unreleased - ein Slot deckt sie). Push fährt der Nutzer.**
 
-- **D-651 [Satzgrenze kappt die n-gram-Kette: ein committed Satz-Endzeichen (`.!?`) oder ein echter Zeilenumbruch
-  räumt previousWord/previousPreviousWord, das erste Wort des Folgesatzes lernt kein Bigramm/Trigramm gegen das
-  letzte Wort des Vorgängersatzes; die Schnitt-Frage ist wörtlich die der Auto-Caps-Bewaffnung (`sentenceStartBefore`
-  = SentenceBoundary mit D-416-Pending-Space, D-434-Abkürzungsset, C-10-Komma-Zeile), Komma ist nie ein Reset (A-02
-  unberührt), Abkürzungs-/Enumerator-Punkt behält die Kette wie er nie ein Kapital bewaffnet; zwei Stellen - `handlePunctuationDelimiter`
-  (vor `armShiftForNextWord`, damit die Leiste den geräumten Kontext schon zeichnet) und der Enter-Newline-Zweig
-  (`handleEnter`, mit Re-Render); bereits gelernte Zeilen bleiben] - RESOLVED (2026-12-11 geschlossen,
+- **D-651 [Sentence boundary cuts the n-gram chain: a committed sentence terminator (`.!?`) or a deliberate
+  line break clears previousWord/previousPreviousWord, the next sentence's first word never learns
+  a bigram/trigram against the previous sentence's last word; the cut question is literally the
+  auto-caps arming's own (`sentenceStartBefore` = SentenceBoundary with the D-416 pending space,
+  the D-434 abbreviation set, the C-10 comma line), a comma is never a reset (A-02 untouched), an
+  abbreviation/enumerator period keeps the chain just as it never arms a capital; two sites -
+  `handlePunctuationDelimiter` (before `armShiftForNextWord`, so the bar already draws the cleared
+  context) and the Enter-newline branch (`handleEnter`, with a re-render); already-learned rows stay] - RESOLVED (2026-12-11 geschlossen,
   Nutzer-Call: "Hier ist kein gezielter Einzeltest möglich" - Closure-Klasse D-586/D-587/D-592: die Runde wirkt
   im stillen Lernpfad, ihr Nachweis ist der Code-Pfad (zwei Schnitt-Stellen hinter derselben Live-Ableitung wie die
   Auto-Caps) + die grüne Suite statt eines Device-Zyklus; die Geräteläufe-Liste unten bleibt als dokumentiertes
@@ -1740,7 +1741,7 @@ Docs-only - kein Code, kein Bump; Push fährt der Nutzer.
   Verhaltensbild, der Nachweis bleibt Code-Pfad + Suite. Thema geschlossen.
 
 
-- **D-648 [LLM-Chips Amber: der schmale Herkunfts-Kanal an der Tier-3-Merge/Render-Naht - `Suggestion` bleibt origin-free (D-624), ein render-only `fromLlm`-Flag auf `DisplayItem`, abgeleitet vom reinen `Tier3OriginMarking` (LLM-only = die Tier-3-Surfaces abzüglich des Tier-1-Fensters, case-insensitive, Agreement bleibt weiß), der Service hält die Menge pro Outcome und räumt sie an jeder `lastTier3Result`-Reset-Stelle, `showSuggestions` markiert vor der Casing-Re-Derivation, und die Amber-Farbe läuft als neue Skin-Semantik `barTier3Text` (#B8860B hell / #D4A017 dunkel, vom Gboard-Skin geerbt) durch den PR-30-In-Place-Fluss; M0 des Schlussakts, Fundament der M1-Färbung] - IMPLEMENTIERT, Geräte-Abnahme ausstehend (Chip M0 des Plans `llm-casus-next-word.md`).**
+- **D-648 [LLM chips amber: the narrow origin channel at the tier-3 merge/render seam - `Suggestion` stays origin-free (D-624), a render-only `fromLlm` flag on `DisplayItem`, derived from the pure `Tier3OriginMarking` (LLM-only = the tier-3 surfaces minus the tier-1 window, case-insensitive, agreement stays white), the service holds the set per outcome and clears it at every `lastTier3Result` reset site, `showSuggestions` marks before the casing re-derivation, and the amber colour runs as a new skin semantic `barTier3Text` (#B8860B light / #D4A017 dark, inherited from the Gboard skin) through the PR-30 in-place flow; M0 of the finale, the foundation of the M1 tinting] - IMPLEMENTIERT, Geräte-Abnahme ausstehend (Chip M0 des Plans `llm-casus-next-word.md`).**
   Ursprung (2026-12-10): "Jeder Chip, der vom LLM kommt, soll Amber gefärbt werden, damit ich erkennen
   kann, dass er nicht aus dem dict oder den learnt words kommt." — mit der Nutzer-Entscheid, diese Hälfte
   in den D-641-Schlussakt zu vereinigen statt sie als eigene Runde zu fahren.
@@ -1780,7 +1781,7 @@ Docs-only - kein Code, kein Bump; Push fährt der Nutzer.
   der Nutzer selbst.
 
 
-- **D-641 [LLM Casus Next-Word: das Mini-LLM steigt in die Next-Word-Produktion am Wortende ein (M1-Verdrahtung - der Fundament-Befund "Next-Word ist LLM-frei" geschlossen), Instruct-Prompt mit Bigramm-Injektion im Tier3FamilyPrompt-Muster (das importierte Modell ist bereits die Instruct-Variante), eigener 256-Zeichen-Wortende-Lookback mit satzaligniertem Schnitt, identitätsbasierter Positions-Auslesen-Ersatz (omissions- und umordnungssicher), eigener Single-Thread-Executor + eigene Sequenz nach der PR-33-Ordnung, A-04-Blacklist + D-617/D-629-Surface-Resolution über die mit dem Fenster geteilte Auflösung, Merge über den gewöhnlichen SuggestionMerger (Agreement = Oberflächen-Identität, Boost ohne Buchführung; Kasus-Varianten + eigene Wörter = LLM-only = Amber aus M0), Annahme lernt das Bigramm gratis über den gewöhnlichen Commit-Pfad, neuer Tip TIER3_NEXTWORD bei der ersten Amber-Chip-Annahme, 32-Locale-String] - IMPLEMENTIERT, Geräte-Abnahme ausstehend (Chip M1 des Plans `llm-casus-next-word.md`).**
+- **D-641 [LLM casus next-word: the mini-LLM joins next-word production at the word-end moment (M1 wiring - the "next-word is LLM-free" foundation finding closed), an instruct prompt with bigram injection in the Tier3FamilyPrompt pattern (the imported model is already the instruct variant), its own 256-character word-end lookback with a sentence-aligned cut, an identity-based replacement for the position read-out (safe against omissions and reordering), its own single-thread executor + its own sequence in the PR-33 order, A-04 blacklist + D-617/D-629 surface resolution via the window-shared resolution, merge through the ordinary SuggestionMerger (agreement = surface identity, boost without bookkeeping; casus variants + own words = LLM-only = amber from M0), acceptance learns the bigram for free over the ordinary commit path, a new TIER3_NEXTWORD tip at the first amber-chip acceptance, a 32-locale string] - IMPLEMENTIERT, Geräte-Abnahme ausstehend (Chip M1 des Plans `llm-casus-next-word.md`).**
   Ursprung (2026-12-07): "Bei den next word Chips sollte der Casus mit berücksichtigt werden. Das ist
   eindeutig das Terrain des Mini-LLM. ... Wenn ich ein Wort schreibe, das einen klaren Casus im nächsten
   Wort verlangt, und das LLM stark genug ist, um genau das zu leisten, bekommen wir hier einen echten,
@@ -2025,7 +2026,7 @@ Docs-only - kein Code, kein Bump; Push fährt der Nutzer.
   sonst zeigt alles auf natives Run() (q4f16/ORT-Version). Push fährt der Nutzer.
 
 
-- **D-650 [Passwortfelder-Hygiene: ein gemeinsamer `isPasswordField`-Feldbegriff in `onStartInput` (neben urlMode/emailMode, aus dem rohen InputType über `LoginFieldDetector.isPasswordField` - alle drei Passwort-Variantenfamilien inkl. VISIBLE_PASSWORD und Number-PIN), die ganze Auto-Space-Linie D-262/D-416/D-320 dort unterdrückt (kein Arming - das war schon geguardet - und kein verzögertes Einfügen mehr: die drei Materialisierungsstellen hinter dem neuen `DeferredSpacePolicy`-Gate), ausstehende Arming-Zustände sterben explizit beim Feldwechsel, und das M2-Audit über die ganze Mechanismus-Liste - Doppelt-Shift + D-646-Migration im Passwortfeld no-op, der Rest bestätigt-geguardet; D-150-Log-Ausschluss unberührt] - RESOLVED, device-confirmed (2026-12-11, Gerätezyklus auf 1.5.1/685: "Perfekt. Geht alles. Bitte abschließen." - alle Geräteläufe bestätigt): Reihenfolge-Chip 15 der erweiterten Runde, Plan `password-field-hygiene.md` nach done/ verschoben (ABGESCHLOSSEN-Header).**
+- **D-650 [Password field hygiene: a common `isPasswordField` field concept in `onStartInput` (beside urlMode/emailMode, from the raw input type via `LoginFieldDetector.isPasswordField` - all three password variant families incl. VISIBLE_PASSWORD and number PIN), the whole auto-space line D-262/D-416/D-320 suppressed there (no arming - that was already guarded - and no delayed insertion any more: the three materialisation sites behind the new `DeferredSpacePolicy` gate), pending arming states die explicitly on field change, and the M2 audit over the whole mechanism list - double-shift + the D-646 migration no-op in a password field, the rest confirmed-guarded; the D-150 log exclusion untouched] - RESOLVED, device-confirmed (2026-12-11, Gerätezyklus auf 1.5.1/685: "Perfekt. Geht alles. Bitte abschließen." - alle Geräteläufe bestätigt): Reihenfolge-Chip 15 der erweiterten Runde, Plan `password-field-hygiene.md` nach done/ verschoben (ABGESCHLOSSEN-Header).**
   Nutzer-Anfrage (2026-12-11): "Derzeit gibt es offenbar kein spezielles Handling für Abschlusszeichen wie den
   Punkt oder das Komma in Passwortfeldern. Wenn man in einem Passwortfeld einen Punkt oder ein Komma eingibt,
   wird dahinter ein Leerzeichen erzeugt, zumindest bei Eingabe des Folgezeichens. Das ist natürlich sehr
@@ -2108,7 +2109,7 @@ Docs-only - kein Code, kein Bump; Push fährt der Nutzer.
   685/1.5.1). Plan `password-field-hygiene.md` nach done/ verschoben (ABGESCHLOSSEN-Header,
   ein-Datei-git-mv), History §645 + Abschluss-Absatz. Thema geschlossen.
 
-- **D-649 [Tippzonen-Lernen konvergent statt fransend: Seed-Anker (Virtuellmasse 25 im Update-Nenner - verdünnt Neuevidenz dauerhaft, löscht nie, der Erstsatz-Blitz ist tot), Rückfeder (Taps nahe dem Seed-Strikepoint ziehen Mitte und Varianz-Überschuss distanz-proportional Richtung Seed, Gate 0.25 des Halbmaßes, Gains 0.08/0.05 - echter Bias außerhalb des Gates unberührt), horizontaler Deckel überall (0.3 wie D-397 vertikal, aus der live-Geometrie abgeleitet, die sechs 0.25-Paare bleiben), T-06 zeigt Seed-Ring + Spannungslinie; ANALYSE-ERST-Chip: Phase 1 als Plan-Addendum ohne Code, Umsetzung erst nach Nutzer-Freigabe (Variante C - Go)] - RESOLVED, device-confirmed (2026-12-11, Gerätezyklus auf 1.5.0/684: "Das Feature können wir erstmal abhaken. Das muss sich ohnehin langfristig bewähren. Es treten soweit keine Probleme auf." - Abnahme mit bewusstem Langzeit-Vorbehalt; Chip 10/D-641 bleibt bewusst für den Schlussakt geparkt).**
+- **D-649 [Touch-zone learning convergent instead of fraying: a seed anchor (virtual mass 25 in the update denominator - thins new evidence permanently, deletes never, the initial-set flash is dead), a pull-back force (taps near the seed strike point pull centre and variance excess distance-proportionally toward the seed, gate 0.25 of the half-width, gains 0.08/0.05 - genuine bias outside the gate untouched), a horizontal ceiling everywhere (0.3 like D-397 vertical, derived from the live geometry, the six 0.25 pairs stay), T-06 shows the seed ring + tension line; ANALYSIS-FIRST chip: phase 1 as a plan addendum without code, implementation only after the user's go-ahead (variant C - go)] - RESOLVED, device-confirmed (2026-12-11, Gerätezyklus auf 1.5.0/684: "Das Feature können wir erstmal abhaken. Das muss sich ohnehin langfristig bewähren. Es treten soweit keine Probleme auf." - Abnahme mit bewusstem Langzeit-Vorbehalt; Chip 10/D-641 bleibt bewusst für den Schlussakt geparkt).**
   Nutzer-Anfrage (2026-12-10): "Das Lernverhalten der Tippzonen müssen wir generell überdenken. Derzeit führt das
   Lernen dazu, dass die Tippzonen immer weiter ausfransen und manch Buchstaben unbedienbar werden. Entweder
   müssen wir das Lernen generell sehr stark begrenzen wie das schon auf manchen Tasten der Fall ist, oder wir
@@ -2185,7 +2186,7 @@ Docs-only - kein Code, kein Bump; Push fährt der Nutzer.
   History §644 + Abschluss-Absatz. Thema geschlossen.
 
 
-- **D-646 [Doppel-Shift-Case-Migration: die nachträgliche Case-Änderung migriert die Lern-Evidenz - gelernter Eintrag recaset atomar (Freq/Tags/Lemma erhalten, D-639-`user_edited`-Stamp als Stock-Purge-Schutz), gebündeltes Wort lernt den neuen Case direkt als bewusster Override (Nutzer-Call, kein D-606-Chip), Rückweg löscht den Override ohne Blacklist-Eintrag, weder-noch schreibt nichts; Bigramme/Trigramme bleiben (Fold-Keys, `canonicalWordFor` resolviert die neue Surface), Pending-Zähler unberührt] - IMPLEMENTIERT, Geräte-Abnahme ausstehend (2026-12-10, Reihenfolge-Chip 12 der erweiterten Runde; Chip 10/D-641 bleibt bewusst für den Schlussakt geparkt; Plan `double-shift-case-round.md` bleibt bis zur Geräte-Bestätigung in doc/plan/).**
+- **D-646 [Double-shift case migration: the retroactive case change migrates the learning evidence - a learned entry recases atomically (freq/tags/lemma preserved, the D-639 `user_edited` stamp as stock-purge protection), a bundled word learns the new case directly as a deliberate override (user call, no D-606 chip), the reverse way deletes the override without a blacklist entry, neither writes anything; bigrams/trigrams stay (fold keys, `canonicalWordFor` resolves the new surface), pending counts untouched] - IMPLEMENTIERT, Geräte-Abnahme ausstehend (2026-12-10, Reihenfolge-Chip 12 der erweiterten Runde; Chip 10/D-641 bleibt bewusst für den Schlussakt geparkt; Plan `double-shift-case-round.md` bleibt bis zur Geräte-Bestätigung in doc/plan/).**
   Nutzer-Anfrage (2026-12-10): "Wenn ich ein Wort nachträglich mit doppel Shift im Case anpasse, müssen die
   Learnings und Bigramme angepasst werden. Heißt: Unlearn auf dem vorherigen Case und Learn auf dem neuen."
   („Leanings" des Nutzers = Learnings gedeutet; Touch-Zonen sind per-Key und case-fremd - bewusst nicht Teil
@@ -2194,7 +2195,7 @@ Docs-only - kein Code, kein Bump; Push fährt der Nutzer.
   den Text - der case-locked Commit läuft verbatim über `commitVerbatim` -> `learnWord`, dessen
   LEARNED-Zweig die gelernte Zeile mit ihrer festgeschriebenen Schreibweise verstärkt: ein gelerntes "msci"
   blieb "msci", egal wie oft der Nutzer den Text zu "MSCI" kippte - die gemeldete Lücke. Override-Territorium
-  (D-264/D-439), D-606 (Bestätigungs-Chip + case-sensible Blacklist), D-639-Purge (verschont
+  (D-264/D-439), D-606 (Confirmation chip + case-sensible blacklist), D-639-Purge (verschont
   `user_edited`-Zeilen), fold-keyed PendingLearnStore und Bigramm-/Trigramm-Tabellen mit
   `canonicalWordFor` verifiziert; `reclaimWordAtCaret` als gemeinsamer Trichter von Manuellem
   Reclaim-Chip, Reaktiv-Reclaim und Backspace-Reclaims bestätigt.
@@ -2228,7 +2229,7 @@ Docs-only - kein Code, kein Bump; Push fährt der Nutzer.
   diesem Commit.
 
 
-- **D-647 [Doppel-Shift-Case-Tips: zwei einmalige Tips auf dem generischen FeatureTips-Kanal - Tip A (CASE_CHANGE) armiert nach dem ersten abgeschlossenen nachträglichen Case-Wechsel und erklärt den Trick in voller Breite (Weiterkippen, Lern-Daten wandern mit), Tip B (RECLAIM_CASE) armiert beim ersten erfolgreichen nachträglichen Reclaim und lehrt genau diesen Trick; Unterdrückungsregel: ist der Case-Wechsel direkt demonstriert (Tip A gefeuert), armiert Tip B nie - die Demonstration ersetzt die Lehre] - IMPLEMENTIERT, Geräte-Abnahme ausstehend (2026-12-10, Reihenfolge-Chip 12 der erweiterten Runde).**
+- **D-647 [Double-shift case tips: two once-per-feature tips on the generic FeatureTips channel - tip A (CASE_CHANGE) arms after the first completed retroactive case change and explains the trick in full (the tilt-over, the learning data moving along), tip B (RECLAIM_CASE) arms at the first successful retroactive reclaim and teaches exactly that trick; suppression rule: if the case change was demonstrated directly (tip A fired), tip B never arms - the demonstration replaces the lesson] - IMPLEMENTIERT, Geräte-Abnahme ausstehend (2026-12-10, Reihenfolge-Chip 12 der erweiterten Runde).**
   Nutzer-Anfrage (2026-12-10): "Wenn ich nachträglich mit Doppel-Shift den Case ändere, soll ein
   entsprechender Tip of the Day angezeigt werden. Ein weiterer Tip of the Day soll genau darauf
   aufmerksam machen: Wenn ich ein Wort nachträglich reclaime, soll der Tip sagen, dass man mit
@@ -2263,7 +2264,7 @@ Docs-only - kein Code, kein Bump; Push fährt der Nutzer.
   Reclaim-Tip armiert nie nach einer demonstrierten Case-Änderung. Push fährt der Nutzer selbst.
 
 
-- **D-645 [E-Mail-Komma: `@` trägt das Komma als einzelne rechte Ecke (Geradeaus-Langdruck-Release tippt den Empfänger-Trenner, kein Popup — die D-634-Form), die Minus-Taste bleibt die Voll-Taste (Tap `-`, Langdruck-Release `_`) und zeigt das Plus als linke Ecke; alle vier Zeichen sichtbar, je genau einmal] - RESOLVED, device-confirmed (2026-12-10, Gerätezyklus auf 1.4.43/679: "Gut, so gefällt mir das. Bitte abschließen."): die E-Mail-Unterreihe hatte nie ein Komma (die Komma-Taste der Buchstabenreihe ist dort das `@`), To-Felder mit mehreren Adressen waren nicht tippbar.**
+- **D-645 [Email comma: `@` carries the comma as a single right corner (a straight long-press release types the recipient separator, no popup — the D-634 form), the dash key stays the full key (tap `-`, long-press release `_`) and shows the plus as its left corner; all four characters visible, each exactly once] - RESOLVED, device-confirmed (2026-12-10, Gerätezyklus auf 1.4.43/679: "Gut, so gefällt mir das. Bitte abschließen."): die E-Mail-Unterreihe hatte nie ein Komma (die Komma-Taste der Buchstabenreihe ist dort das `@`), To-Felder mit mehreren Adressen waren nicht tippbar.**
   Nutzer-Anfrage (2026-12-10): "Auf der E-Mail-Tastatur fehlt die Möglichkeit ein Komma zu tippen. Wenn ich mehrere Adressen in ein Feld eingeben will, werden sie per Komma getrennt. Bitte mach mir einen Vorschlag, wo es am besten unterzubringen ist." Plan `email-mode-comma.md` (Topics-Zeile im Einführungs-Commit dcce3e9e, nächste freie D-646); Befund: `emailBottomRow` (eine geteilte Reihe aller sechs Geometrien, Summe 8.6), D-499-`@`-Popup `[- _ +]` mit `-` als Langdruck-Default, D-632-Sofortwisch im E-Mail-Modus bewusst aus, Popups nur per Langdruck.
   Calls im Dialog (vier Schärfungen, alle 2026-12-10): (1) Nutzer-Umtaufe statt Plan-Empfehlung — `@` nur noch das Komma als Ecke, `-`/`_` als redundant auf der Nachbartaste verworfen, Minus-Taste bleibt wie sie ist und bekommt das Komma als linke Ecke; (2) "Das Minus ist einfach zu wichtig für so viele Adressen. Braucht man dauernd. Das Komma eher selten." — der Bindestrich bleibt Voll-Taste, kein Tap für das Komma; dazu `+` zunächst hinter `_` als drittes Alt auf die Minus-Taste; (3) "Nein, anders. Das Plus kommt als linkes Eck-Symbol auf At. Dann sind alle Zeichen sichtbar." — Finalstand: `@` mit `+` | `,`, Minus mit `,` | `_`, jede der vier Popup-Zellen ein sichtbarer Ecken-Glyph. (4) „Da ist jetzt etwas schief gelaufen. Das Komma ist jetzt redundant auf At und Minus. Ist irgend ein Zeichen entfallen, was hier vorher erreichbar war?“ — Ent-Redundanz: das `+` wandert als linke Ecke auf die Minus-Taste, das Komma bleibt nur rechts auf `@`. Analyse-Antwort vorab: KEIN Zeichen war entfallen (alle vier vor der Runde erreichbaren Zeichen blieben erreichbar, `+` sogar schneller geworden — ein Slide links statt zwei Slides rechts im alten Popup); die Redundanz war real. Bewertung (Agent): zustimmend zu allen vier Stufen, mechanisch vor dem Bau verifiziert (`isDualCornerStraddle` erkennt die Straddle-Form über leftHint/hint, die D-526-Eckreihe wählt die rechte Ecke als Release-Default vor); D-499s Komma-Ausschluss gilt für EINE Adresse, das Feld trägt mehrere — bewusst supersediert, `:` `;` bleiben überall draußen.
   Umsetzung (05dbc32c, Korrektur 62447c73): `KeyboardLayout` — `EMAIL_COMMA_ALT`/`EMAIL_PLUS_ALT` als benannte Ecken, `EMAIL_AT_ALTERNATIVES` mit der Korrektur ganz entfallen (die Erstform `["+", ","]` kam nie über den 1.4.42-Glance hinaus, die KDoc-Archäologie wanderte in die Konstanten), `EMAIL_DASH_ALTERNATIVES = ["+", "_"]`, `emailBottomRow` baut `@` als Einzel-Ecken-Taste (Langdruck committet das Komma direkt ohne Popup) und die Minus-Taste als Dual-Corner-charKey; Gewichte und Strich-Finanzierung (1.4 + 1.8 = 3.2) unberührt, kein Gesten-/String-/Setting-/Tip-Code, D-632 weiter aus im E-Mail-Modus.
@@ -2271,7 +2272,7 @@ Docs-only - kein Code, kein Bump; Push fährt der Nutzer.
   Abschluss (2026-12-10, 1.4.43/679): "Gut, so gefällt mir das. Bitte abschließen." - die korrigierte Form ist damit bestätigt (@ mit dem Komma als einzelner rechter Ecke und Direkt-Commit auf den Geradeaus-Release ohne Popup; Minus-Taste mit `-` Tap, `+`/`_` Ecken und unverändertem Release-Default; alle vier Zeichen je genau einmal sichtbar). Plan `email-mode-comma.md` nach done/ verschoben (ABGESCHLOSSEN-Header, ein-Datei-git-mv), History §639 + Abschluss-Absatz. Thema geschlossen.
 
 
-- **D-632 [Punkt/Komma Sofort-Alt-Popup per Wisch: eigene KeyGesture-Aktion OPEN_ALT_POPUP für die beiden CHAR-Tasten, per-key Schwelle in der verallgemeinerten 44-dp-Klasse, Popup über den Long-Press-Pfad inkl. D-614, ALT_SWIPE-Tip] - RESOLVED, device-confirmed (2026-12-07, §631 + Gerätezyklus auf 1.4.30/666: "Super gut. Funktioniert genau so wie es soll." - Popup öffnet sofort mitten im Wisch, Auswahl ohne Wartezeit, Seitenwechsel/Sprachwechsel/Ausblenden unverändert, D-614-Totzone spürbar, Tip einmalig).**
+- **D-632 [Period/comma instant alt popup via swipe: a dedicated OPEN_ALT_POPUP KeyGesture action for the two CHAR keys, a per-key threshold in the generalised 44-dp class, popup via the long-press path incl. D-614, an ALT_SWIPE tip] - RESOLVED, device-confirmed (2026-12-07, §631 + Gerätezyklus auf 1.4.30/666: "Super gut. Funktioniert genau so wie es soll." - Popup öffnet sofort mitten im Wisch, Auswahl ohne Wartezeit, Seitenwechsel/Sprachwechsel/Ausblenden unverändert, D-614-Totzone spürbar, Tip einmalig).**
   Nutzer-Anfrage (2026-12-07, Reihenfolge-Chip 3 des Elf-Task-Batch, Plan `period-comma-alt-swipe.md`): "Auf dem Punkt und dem Komma auf der Hauptseite wäre es gut, wenn es ein Swipe ohne weitere Verzögerung das Alt-Popup aufrufen würde, also unter Umgehung/Ignorierung der Swipe-Geste für den Page Wechsel." - Punkt (`! . ?`, D-51-Ordnung) und Komma (`/ - , : ; _`, D-499) sind heute reine Long-Press-Popups, ihre Horizontal-Wische fallen durch die D-19-Flächenregel in der Feld-Klasse; beides kontert den Sofort-Popup-Wunsch. Befund vor dem Anfassen re-lokalisiert, alle Zeilenangaben bestätigt.
   Umsetzung, zwei Code-Commits: (1) 90e96f95 Geste + Schwelle - KeyGesture.resolve bekommt den char-Parameter (die Kategorie CHAR allein kann Punkt/Komma nicht von anderen CHAR-Tasten unterscheiden) und die OPEN_ALT_POPUP-Regel, eingerankt HINTER der G-03-DOWN-Prüfung (der Abwärts-Ausblendung bleibt der globale Escape Hatch; die Plan-Rang-Sätze nennen nur die UP- und die D-19-Regel) und VOR der §48-UP-Regel (Aufwisch auf `.` schlägt die Settings-Reihe, Plan §3-Pin) und der D-19-Regel; URL/E-Mail-Mode und jede Nicht-Letters-Fläche bleiben unberührt über das gemeinsame Prädikat `KeyGesture.isAltPopupSwipeKey` (deren Punkt-Tasten tragen die TLD-Popups mit eigener Mechanik, die D-143/D-158-Form), NONE trägt nichts. Die View konsumiert den OPEN_ALT_POPUP-Befund selbst (das Popup ist View-Mechanik; der Service-Zweig ist eine dokumentierte defensive `false` für die erschöpfende when-Form): ein Stroke, der die per-key-Distanz mitten im Zug räumt, öffnet das Popup DORT (Long-Press-Arm stirbt, Öffnung über den exakten Long-Press-Pfad - openPopup, D-44-Zentrierung, D-451-Open-Haptic - der laufende Touch wird zur Popup-Auswahl-Ziehung mit D-614-Hysterese, der Release committet die erreichte Zelle), und der Schnipp-Fall (kein MOVE räumte die Linie mitten im Zug) wird am Release vervollständigt (öffnen, Zelle am Release-Punkt wählen, committen - was derselbe Wisch eine Spur langsamer live getrieben hätte). Die D-380-Smear-Frage (§2.3) wie empfohlen entschieden - wie Space: die Wische sind bewusst, Bewegung allein (Taste verlassen oder über den Slop) cancelt den Long-Press-Arm; ruhiges Halten öffnet weiter den gewöhnlichen Long-Press-Weg. Die D-631-44-dp-Klasse zur gemeinsamen per-key-Klasse verallgemeinert (`wordDeleteSwipeThresholdPx` -> `perKeySwipeThresholdPx`, die Chip-2-Klasse wiederverwendet statt eines zweiten parallelen 44-dp-Konstanten) und `SwipeThreshold.requiredTravelPx` bekommt char/surface/urlMode/emailMode, sodass Policy und Schwelle über dasselbe Prädikat nie auseinanderlaufen. (2) d2bf1881 Tip - die neue FeatureTipId `ALT_SWIPE`, armiert beim ersten Wisch-Öffnen (die View-Seam `OnAltSwipeListener` feuert von beiden Öffnungsstellen, Arming beim ÖFFNEN nie beim Commit - die D-619-Form; in der Emoji-Suche gecaptured), Kanal deckt Store-Flag/Backup-Ausschluss/resetAll/Budget automatisch, ein Chip-String in allen 32 Locale-Dateien via scratchpad/d632_strings.py (byteweise CRLF-erhaltend).
   §2.4, der eine Nutzer-Call, in der Session gestellt und beantwortet: keine Ausweitung auf alle Buchstaben-Tasten bei ausgeschaltetem Seitenwechsel-Wisch - **nur Punkt/Komma** (Plan-Empfehlung gefolgt, bewusst nicht gebaut).
@@ -2281,7 +2282,7 @@ Docs-only - kein Code, kein Bump; Push fährt der Nutzer.
   Gerätezyklus des Nachfassens (2026-12-08, 1.4.31/667, §631): "Funktioniert perfekt. Gerne abschließen." - der Repro behoben (das Popup kommt ab dem Aufsetzen, mitten im langsamen Smieren), Sofort-Wisch, Stillhalt-Long-Press und die Umgebung (Seitenwechsel, Sprachwechsel, Ausblenden) unverändert. Thema geschlossen.
 
 
-- **D-631 [Backspace-Wortlösch-Wisch (G-02) wirkt nicht: eigene Schwellen-Klasse für DELETE, Hold-Suppression aus der v1.0.93-Regression restauriert, gerichteter Stroke beendet den Repeat] - RESOLVED, device-confirmed (2026-12-07, §630 + Gerätezyklus auf 1.4.29/665: "Das funktioniert ganz wunderbar. Das können wir abschließen." - langsamer Zug und schneller Wisch löschen das letzte Wort inkl. Zwischenraum, das Halten bleibt beschleunigend und release ohne Extra-Zeichen, Slide-off löscht weiter, rechts bleibt tot): der GESTURE_WORD_DELETE-Tip (D-626-Queue, f10) beschreibt ab jetzt ein funktionierendes Feature.**
+- **D-631 [Backspace word-delete swipe (G-02) does not fire: a dedicated threshold class for DELETE, hold suppression restored from the v1.0.93 regression, a directional stroke ends the repeat] - RESOLVED, device-confirmed (2026-12-07, §630 + Gerätezyklus auf 1.4.29/665: "Das funktioniert ganz wunderbar. Das können wir abschließen." - langsamer Zug und schneller Wisch löschen das letzte Wort inkl. Zwischenraum, das Halten bleibt beschleunigend und release ohne Extra-Zeichen, Slide-off löscht weiter, rechts bleibt tot): der GESTURE_WORD_DELETE-Tip (D-626-Queue, f10) beschreibt ab jetzt ein funktionierendes Feature.**
   Nutzer-Anfrage (2026-12-07, Reihenfolge-Chip 2 des Zehn-Task-Batch, Plan `backspace-word-delete-swipe.md`): "Es gibt bereits eine Funktion, dass Swipe left auf Backspace das ganze letzte Wort löschen soll. Das funktioniert nicht. Wir müssen das analysieren und beheben." - G-02, beworben als f10 (D-625/D-626); der GESTURE_WORD_DELETE-Tip aus der D-626-Queue existiert bereits, kein neuer Tip - die Runde macht das Versprechen ehrlich.
   Befund re-verifiziert, bevor etwas angefasst wurde (Plan-Analyse ist kein Grundtruth): Policy-Kette intakt (KeyGesture DELETE+LEFT -> DELETE_WORD, Service handleSwipe -> deleteWord mit WordBoundary). Killer 1 die Feld-Schwelle: der Wortlösch-Wisch reiste in der Feld-Klasse - max(110dp, 3 Tastenbreiten) × 0,85 (D-57-Seiten-Trim) × D-508-Nutzer-Scale = 93,5px auf 360px Tastaturbreite, gut ein Drittel der Tastatur, für eine Taste am äußersten Rand; G-01 cleared bei 50,6px. Killer 2 der D-07-Repeat - wobei die Nachverfolgung den Plan selbst überholte: die Release-Suppression via `backspaceRepeated` ist seit v1.0.93 STRUKTURELL TOT, weil `cancelBackspaceRepeat()` (D-414-followup, 6deca473) das Flag am Anfang jedes ACTION_UP resettet, bevor das Gate es liest. Zwei lebende Folgen: jedes Hold-Release feuerte ein Extra-Einzellöschen obendrauf (das D-07-Versprechen monatelang still gebrochen), und §2.3s Prämisse ("der Repeat unterdrückt die Klassifikation") hatte nichts mehr zum Freigeben. Re-lokalisiert: Policy im Paket `gesture` (nicht `keyboard`), Repeat-Arm nach BackspaceRepeat.INITIAL_DELAY_MS = 400ms (nutzerkonfigurierbar 200-800ms), nicht nach der Long-Press-Verzögerung.
   Umsetzung je Plan §2, vier Code-Commits: (1) X-01-Diagnose am Release-Entscheid (7725432a, kein Verhalten): releaseSwipe/releaseTap/holdRelease/dropSwipe mit Pre-Cancel-Repeat-Capture (das Flag AM Gate liest immer false - der Log zeigt die Wahrheit), swipeGate (Richtung, Weg, effektive Schwelle, Urteil) an beiden Exits von swipeDirectionIfFarEnough - verbose nur im Release-Dispatch, das ACTION_MOVE-Long-Press-Gate bleibt per-move stumm. (2) §2.2 (161a96df): Required-Distance-Selektion wörtlich extrahiert ins pure `gesture/SwipeThreshold` (das SwipeGesture/TouchSequenceTracker-Muster), Wortlösch-Wisch in die eigene 44dp-Welt neben der Space-Basis - breitenunabhängig, D-508-skaliert, SwipeThresholdTest +6 Pins; D-380-Smear und Touch-Slop unberührt (Sub-Distance-Drift klassifiziert als nichts, der 44px-Richtungs-Floor des Classify-Schritts hält die Untergrenze), rechts bleibt NONE, D-248 unberührt, URL/E-Mail-Mode erlaubt (Plan §2.4, bewusst). (3) D-07-Restaurierung (c3437e91): `backspaceHoldFired` (Set am ersten Tick, Reset nur in beginPress - das D-30-Präzedenz -, überlebt den Cancel-Reset bewusst) bewacht den Tap-Fallback statt des toten Flag-Reads; das Release-Gate verliert den toten Term auf der Swipe-Eligibility-Seite (ein gehaltener Backspace mit echter Bewegung klassifiziert wie jedes andere Release, das Continuity-Gate entscheidet weiter); der D-539-Stranded-Press-Drop läuft über dasselbe Flag. D-340 unberührt. (4) §2.3 (631e4cac): das ACTION_MOVE-Cancel teilt nach Intent - vor dem ersten Tick cancelt Bewegung den ausstehenden Repeat wie bisher (D-340); nach Ticks nur noch eine Bewegung, die die Taste verlässt UND die Wisch-Distanz bereits räumt (exakt die D-380-Leiste für "deliberate gesture, not smear"), beendet den Repeat und gibt die Release-Klassifikation frei. Stillhalten bleibt beschleunigtes Löschen (D-07), Sub-Distance-Slide-off löscht bis zum Lift (D-340 wörtlich), gerichteter Stroke löscht das Wort - beides koexistiert auf einer Taste.
@@ -2291,17 +2292,17 @@ Docs-only - kein Code, kein Bump; Push fährt der Nutzer.
   Gerätezyklus (2026-12-07, 1.4.29/665, §630): "Das funktioniert ganz wunderbar. Das können wir abschließen." - Wortlösch-Wisch in beiden Geschwindigkeiten bestätigt (langsamer Zug ≥ ~1,2 Tastenbreiten, schneller Wisch <400ms), das beschleunigende Halten intakt und das Loslassen ohne Extra-Zeichen (die restaurierte D-07-Suppression auf dem Gerät gespürt), Slide-off-Löschen und die tote Rechtsrichtung unverändert. Plan `backspace-word-delete-swipe.md` nach done/ verschoben (ABGESCHLOSSEN-Header), History §630 + Bestätigungs-Absatz. Push fährt der Nutzer selbst.
 
 
-- **D-629/D-630/D-643 [Chip-Casing-Fixes: bündellose Zweiglücke, Akronym-Restore mit Plural-s, Stock-Reparatur "Dank"] - RESOLVED, device-confirmed (2026-12-07, §629 + 2. Gerätezyklus auf 1.4.28/664: "Jetzt passt alles. Das Thema können wir abhaken." - alle vier Checks grün nach Seeding-Tippung): "MSCI " zeigt wieder das gelernte "World" (bündelloser Zweig fragt jetzt die gelernte Surface), "etfs" zeigt und committet "ETFs" (Restore erkennt die deutsche +s-Form), nach "etf" rangt "ETF" vor "ETFs" (rangschonender Score-Boost), und der de-Stock schlägt nach "vielen" das korrekte "Dank" für jeden Nutzer ohne persönliche Evidenz vor (de pack 65).**
+- **D-629/D-630/D-643 [Chip-casing fixes: the bundle-less branch gap, the acronym restore with plural s, the stock "Dank" repair] - RESOLVED, device-confirmed (2026-12-07, §629 + 2. Gerätezyklus auf 1.4.28/664: "Jetzt passt alles. Das Thema können wir abhaken." - alle vier Checks grün nach Seeding-Tippung): "MSCI " zeigt wieder das gelernte "World" (bündelloser Zweig fragt jetzt die gelernte Surface), "etfs" zeigt und committet "ETFs" (Restore erkennt die deutsche +s-Form), nach "etf" rangt "ETF" vor "ETFs" (rangschonender Score-Boost), und der de-Stock schlägt nach "vielen" das korrekte "Dank" für jeden Nutzer ohne persönliche Evidenz vor (de pack 65).**
   Nutzer-Anfrage (2026-12-07, Reihenfolge-Chip 1 des Zehn-Task-Batch, Plan `chip-casing-fixes.md`): zwei Casing-Funde (MSCI-Regression, ETFs) plus die während der Planung nachgeschärfte Stock-Forderung - "Das Bigramm sollte keinesfalls die falsche Schreibweise vorschlagen"; Klärungrunde: "MSCI World" und "Vielen Dank" sind persönlich gelernt, ohne Stock-Bezug.
   D-629: die D-617-Form koppelte den learnedCasingOf-Lookup an einen gebündelten Eintrag (Provider :789) - ein Kandidat ohne jeden Bündel-Eintrag ("world" existiert im de-Stock gar nicht, ein Store pro Sprache, daher erreicht die nl-msci-Zeile de nie: der Erst-Befund der Planung war mechanistisch falsch und korrigiert) fiel auf den rohen Klein-Wkey zurück. Fix: Lookup bedingungslos, bündelloser Zweig hält die gelernte Surface (kein Bündel-Rivale, die persönliche Evidenz ist die einzige Casing-Evidenz). Die geplante persönliche Oberstufe (gelerntes Bigramm schlägt Bündel-Bigramm) bewusst VERWORFEN und im Plan begründet: ordinäres Bündelwort-Tippen schreibt gelernte Bigramme (learnContext, Service :8643-8655), das Gerät trägt also gelernte Der/Das/In-Overrides samt hoher gelernter Bigramm-Zählungen (§593-Flut), und vielen->dank ist datenseitig identisch mit wie->der - keine Regel trennt die deliberate "Dank" vom Zufalls-"Der"; die Dank-Klasse gehört an den Stock (D-643). D-617/§597-Pin bleibt grün.
   D-630: `isAcronym("ETFs")` ist false (kleines s) - der D-457/D-612-Restore verfehlte genau den gemeldeten Plural-Fall, "etfs"/"Etfs" zeigte und committete das §6-Nomen-"Etfs". Neuer Wächter `Acronym.isAcronymish` (All-Caps-Stamm + ein klein angehängtes s; eng gezogen - "Autos"/"aus"/Mixed-Case passieren nie). Chip-Preview und Commit teilen dieselbe capitalise() (D-196), ein Wächter deckt beide. Plus die stabile In-Gruppe-Neuordnung unter akronymförmigen Prefix-Geschwistern: der exakte Längen-Match führt die Gruppe ("ETF" vor "ETFs" nach "etf"), außerhalb der Gruppe kein Rang-Change (D-367-"natu" unberührt).
-  D-643 (Nutzer-Entscheid nach Census): der Sweep (scratchpad/d643_stock_casing_census.py, read-only) prüfte jede de-Bigramm-Fortsetzung gegen ihren Fold-Key-Eintrag - Bigramm-Zeilen tragen keine Schreibweise, die falsche Surface kommt aus dem Wörterbuch. Genau EIN echter Kandidat im ganzen Korpus: "dank" (945, OTHER, Konposition besetzt den Fold-Slot, das Substantiv fehlte komplett; vielen->dank 600 ist der gemeldete Fall). Klasse A (kleine NOUN-only-Surfaces) und C (Fortsetzungen ohne Eintrag) leer, die 2.030 Klasse-B-Zeilen sind korrekt kleine Adjektiv-/Ordinal-/Numerale-/Partikel-Inflektionen. Reparatur: "Dank" (945, NOUN,OTHER) - NOUN,OTHER hält §6-Regel 4s Mehrdeutigkeit (die Konposition "dank dem Zufall" wird nie zwangsgroß), der Stock-only-Window-Test pinnt "Vielen " -> "Dank" ohne persönliche Evidenz. 183.195 Zeilen in/out, LF-only erhalten; de version.txt 64 -> 65, Pack neu gebaut und byte-verifiziert (zip sha256 a55c998c…), Catalog de 65 (quality bleibt 44, D-617-Datenteil-Präzedenz). Bestehende gelernte "Dank"-Overrides werden nach dem Pack-Update stockgleich und von D-639 (Chip 8) aufgeräumt - geplante Kollision, gewollt.
+  D-643 (User decision after the census): der Sweep (scratchpad/d643_stock_casing_census.py, read-only) prüfte jede de-Bigramm-Fortsetzung gegen ihren Fold-Key-Eintrag - Bigramm-Zeilen tragen keine Schreibweise, die falsche Surface kommt aus dem Wörterbuch. Genau EIN echter Kandidat im ganzen Korpus: "dank" (945, OTHER, Konposition besetzt den Fold-Slot, das Substantiv fehlte komplett; vielen->dank 600 ist der gemeldete Fall). Klasse A (kleine NOUN-only-Surfaces) und C (Fortsetzungen ohne Eintrag) leer, die 2.030 Klasse-B-Zeilen sind korrekt kleine Adjektiv-/Ordinal-/Numerale-/Partikel-Inflektionen. Reparatur: "Dank" (945, NOUN,OTHER) - NOUN,OTHER hält §6-Regel 4s Mehrdeutigkeit (die Konposition "dank dem Zufall" wird nie zwangsgroß), der Stock-only-Window-Test pinnt "Vielen " -> "Dank" ohne persönliche Evidenz. 183.195 Zeilen in/out, LF-only erhalten; de version.txt 64 -> 65, Pack neu gebaut und byte-verifiziert (zip sha256 a55c998c…), Catalog de 65 (quality bleibt 44, D-617-Datenteil-Präzedenz). Bestehende gelernte "Dank"-Overrides werden nach dem Pack-Update stockgleich und von D-639 (Chip 8) aufgeräumt - geplante Kollision, gewollt.
   Tests: AcronymTest +3, CapitalisationEngineTest +3, NextwordWindowDedupTest +2 (MSCI bündellos; Stock-only "Vielen "->"Dank"), DictionarySuggestionProviderTest +1 (exakter Geschwister-Match führt). Volle Suite grün auf beiden Varianten (2.142 je Variante, 0 Fehler; +9 gegenüber dem D-559-Stand); DeploymentPinsTest grün auf dem Datenstand (Katalog == version.txt == Archiv, alle drei 65). Topics D-643-Zeile im Plan-Commit (freie Nummer gegen die Liste geprüft - "next free D-642" des Batch-Commits war durch `space-update-shortcut-tip.md` schon veraltet, D-644 ist jetzt frei). Commits: d541f688 Plan-Amendment, 8c5eb32f Code+Tests, f4cd79f9 Daten, Abschluss-Docs, dann der Runden-Bump 1.4.26 -> 1.4.27 (662 -> 663). Gerät (Nutzer-Zyklus): "MSCI " -> Chip "World"; "Vielen " -> "Dank"; "etfs" -> "ETFs" (Commit "ETFs"); nach "etf" -> "ETF" vor "ETFs"; nach dem Pack-65-Update auch ohne persönliche Evidenz "Vielen " -> "Dank".
   1. Gerätezyklus (2026-12-07, 1.4.27/663 + pack 65, §629): halb bestätigt - "Vielen " -> "Dank" ✓ (Stock-Reparatur wirkt), "etfs" -> "ETFs" ✓ (isAcronymish-Restore wirkt); "MSCI " -> "world" ✗ und "etf" -> "ETFs ETF" ✗ (die beiden Provider-Seiten kamen nicht an). Diagnose + Nachsteuerung: der D-494-Schild machte das gelernte "World" strukturell unmöglich ("world" ist gebündeltes Englisch, learnContext-only, nie ein Wort-Eintrag) - Fix = Schild-Verengung auf die Flutklasse (Nutzer-Go: abweichende Mid-Sentence-Schreibweisen lernen normal, Eigen-Schreibweise bleibt geschützt, substantivische Anglizismen lernen ihre Großschreibung); die ETF-Rangfolge wanderte vom Listen-Reorder in den rangschonenden Score-Boost (S-03/S-04 resorieren strikt nach Score, ein Reorder verfällt beim ersten Resort). Suite grün auf dem gebumpten Stand (2.142 je Variante, 0 Fehler). Commits: b9c87d2a Plan + Score-Boost, a7bee561 Schild-Verengung, Abschluss-Docs, Bump 1.4.27 -> 1.4.28 (663 -> 664). Gerät 2. Zyklus: EINMAL "MSCI World" neu tippen (seeding - die alte Tippeung ist unverepochsbar verloren), dann "MSCI " -> "World"; nach "etf" kurz Pause (S-04) -> "ETF" vor "ETFs"; Dank/ETFs bleiben bestätigt.
   2. Gerätezyklus (2026-12-07, 1.4.28/664, Seeding-Tippung "MSCI World" erfolgt): "Jetzt passt alles. Das Thema können wir abhaken." - alle vier Checks grün ("MSCI " -> "World", "Vielen " -> "Dank", "etfs" -> "ETFs", nach "etf" "ETF" vor "ETFs"). Plan `chip-casing-fixes.md` nach done/ verschoben, History §629 + Bestätigungs-Absatz. Push fährt der Nutzer selbst.
 
 
-- **D-559 [Feature-Tips: Erstnutzungs-Hinweise in der Chip-Leiste] - RESOLVED, device-confirmed (2026-12-04, §626: der Nutzer-Zyklus auf 1.4.25/661 bestätigt die Runde - "Funktioniert perfekt. Können wir abhaken.", kein Irritant): der erste, noch nicht gemeldete stille Korrektur-Eingriff einer Installation blendet einmalig einen ✨-Hinweis-Chip als Takeover in die Vorschlagsleiste ein - Tap = sofort weg, nach dem zweiten Folgewort weg, Feldwechsel weg; dezenten Reset-Link auf der "Was AdaptKey alles Kann"-Seite.**
+- **D-559 [Feature tips: first-use hints in the suggestion bar] - RESOLVED, device-confirmed (2026-12-04, §626: der Nutzer-Zyklus auf 1.4.25/661 bestätigt die Runde - "Funktioniert perfekt. Können wir abhaken.", kein Irritant): der erste, noch nicht gemeldete stille Korrektur-Eingriff einer Installation blendet einmalig einen ✨-Hinweis-Chip als Takeover in die Vorschlagsleiste ein - Tap = sofort weg, nach dem zweiten Folgewort weg, Feldwechsel weg; dezenten Reset-Link auf der "Was AdaptKey alles Kann"-Seite.**
   Nutzer-Anfrage (2026-11-18): neuen Benutzern die automatisch wirkenden Features zeigen, angefangen bei der Auto-Korrektur - prominent, aber der Tipp-Fluss darf nie unterbrochen werden („sonst schlachtet man mich"); die erste, die noch nicht gemeldet wurde, nicht die erste der App; Reset verfügbar, aber nicht im Hauptmenü.
   Mechanismus (D-560/D-561): reine Zustandsmaschine `onboarding/FeatureTips` (höchstens ein aktiver Tip: arm/onTap/onWordCommitted/onFieldFinished, BlacklistConfirmation-Muster, JVM-getestet) + `onboarding/FeatureTipStore` (Boolean je Feature-Id im Default-Prefs, Key-Präfix `feature_tip_shown_`, geschrieben beim Arming = erste Anzeige, nie beim Verschwinden; namentlich per Präfix vom Backup-Export ausgeschlossen - ein frisch eingerichtetes Gerät zeigt die Tips neu, D-304/D-389-Begründung).
   Trigger (D-559, alle vier Pfad-Klassen je Nutzer-Call): die Ersetzungs-Kette in `finalizeAndCommit` (`corrected != typed` - Wörterbuch/Umlaut/Rohkoordinaten), beide A-05-Split-Stellen (normal + Case-Lock), A-06-Merge, D-391-Fusion; Chip-Taps und reine §6-Kapitalisierung triggern nie. Alle Arming-Stellen laufen NACH dem Commit, deshalb braucht der Budget-Tick kein Skip-Flag - das arming commit kann nie zählen. Der Commit-Tail `noteCommitForBlacklistConfirm()` heißt seit dieser Runde `noteWordCommitted()` und tickt die D-488-, D-606- und D-563-Maschinen in einem Tail (ein Aufrufort, in learnWord).
@@ -2326,7 +2327,7 @@ Docs-only - kein Code, kein Bump; Push fährt der Nutzer.
   3. Trogata-bitte (2x)/Trogata-Elena (Nutzer-Report: "nur ausgedachte Komposita, die ich nie getippt habe"): keine Wörterbuch-Regression, sondern ein Chip-Tap-Leak in B-03/D-289s Lernpfad - onSuggestionClicked' word-committende Branches (NORMAL/VERBATIM/AMBIGUOUS_CASE/GLIDE_CANDIDATE) laufen nie durch finalizeAndCommit, updateHyphenChain feuerte für sie nie; die beim Tippen von "Trogata-" offene Kette blieb über den gewohnten "Team"-Chip-Tap hinweg offen, und das NÄCHSTE kommittierte Wort schloss sie als Kompositum ("Trogata-bitte" - promoted bei HYPHEN_COMPOUND_LEARN_THRESHOLD = 2, daher doppelt gesehen -, "Trogata-Elena"), während das beabsichtigte "Trogata-Team" nie lernte, weil gerade der Tap die Vollendung war. Die Dublette ("zwei mal") war die zweite Hälfte: der gepinnte COMPOUND-Chip wurde bedingungslos vorangestellt - der Müll-Kandidat erschien als Pin UND als eigener normaler Prefix-Kandidat. Fix: (1) onSuggestionClicked erfasst und leert die Kette im Kopf (auch die Early-Return-Branches D-122-Split/D-238-Merge können sie nicht offen lassen); (2) die vier word-committenden Branches rufen closeHyphenChainOnTap(word, openChain) - Segmente re-armen, updateHyphenChain(word, " ") unverändert, ein Tap landet Wort + Space exakt wie der manuelle Plain-Commit ("Trogata-" + Chip "Team" lernt endlich "Trogata-Team"; frische Promotion outrankt das Wort-eigene wie in finalizeAndCommit); (3) showSuggestions pinnt den COMPOUND-Chip nur, wenn die normale Liste das Wort nicht schon zeigt. Die schon promoted Müll-Zeilen auf dem Gerät bleiben bis zum Vergessen (W-03-Drag-down / Learned-Words-Editor - lokale Daten, nicht gebündelt); der Fix stoppt nur neue.
   Tests: volle Suite grün im Endzustand (2.114 je Variante, 0 Fehler; +1 gegenüber dem D-616-Stand für den neuen Pin), fokussierter Datenrunden-Satz grün (21 Tests). Topics D-617-Zeile (nächste freie D-618), History §624. Commits: Daten-Teil (3e3c512a), Code-Teil 1 (ffb954f8), Code-Teil 2 (9edbb306), Docs, dann der Abschluss-Bump 1.4.22 -> 1.4.23 (658 -> 659) - die Code-Teile sind die Runden-Feature; de pack 64 fährt als gehostetes Archiv (D-580-Lektion). Push fährt der Nutzer selbst; Geräte-Glance ausstehend.
   Geräte-Bestätigung (2026-12-03, 1.4.23/659 + pack 64): Bosch-Verhalten exakt wie entworfen bestätigt - getipptes "Bosch" committet unverändert (kein Chip für das exakt getippte Wort, S-02; "Boschs"/"Böschung(en)" als normale Vervollständigungen, die Böschung-Klasse über D-144s Umlaut-Unfold wie grun->grün), "Bosc" zeigt Bosch als ersten Chip (400 über 11/14/12). Fröhlich-Chip nach Marvin sauber (Code-Teil 1 live). Compound-Doppelung weg; der Restbestand Trogata-bitte/Trogata-Elena war gerätelokale Lernung (Nutzer kann einmaliges Tippen nicht ausschließen) und wurde per Drag-to-trash (W-03) entfernt - keine Wiederanlauf-Möglichkeit bei geschlossenem Leck; Trogata-Team lernt über den gewohnten "Trogata-" + Chip-"Team"-Flow selbst (zwei Schließungen bis zur Promotion, D-607-Fenster deckt den Abstand).
-- **D-554 [Wisch-Hoch: Zahlenreihe + Extra-Reihe] - IMPLEMENTED (§562, v1.3.24/624) - NOT yet device-confirmed: the C-09-off letters surface gets
+- **D-554 [Swipe Up: Number Row + Extra Row] - IMPLEMENTED (§562, v1.3.24/624) - NOT yet device-confirmed: the C-09-off letters surface gets
   its digits back by gesture - the §48 swipe-up reveals the number row together with the extra row.**
   User request (2026-11-19); the digits-as-Alt-Belegung alternative was rejected by the user themselves
   (it would overload the reform's D-511/L-05 top-row anatomy and costs long-press + slide instead of one
@@ -2341,7 +2342,7 @@ Docs-only - kein Code, kein Bump; Push fährt der Nutzer.
   (field-change close = strict coupling; reveal letters-surface-only; swipe-up on an already-open row
   still reveals; emoji round-trip preserves it); v1 without animation, `c09_summary` extended in values/
   + values-de only. `NumberRowRevealRoboTest` +5; 1,970 tests green.
-- **D-558 [Konkurrenz-Kleinbuchstaben-Gate] - IMPLEMENTED (§566, v1.3.28/628) - NOT yet device-confirmed: §6 rule 3 gains a competing-
+- **D-558 [Competing Lowercase Gate] - IMPLEMENTED (§566, v1.3.28/628) - NOT yet device-confirmed: §6 rule 3 gains a competing-
   lowercase gate - "dur" no longer force-capitalises to "Dur" over the 25x more frequent "dir", and the
   S-06 verbatim/pending pair disappears for exactly those tokens.** The user's two reports decoded as one
   mechanism: "mut" ranked "Mut" above the far more frequent "mit" and grew a verbatim chip the user
@@ -2364,7 +2365,7 @@ Docs-only - kein Code, kein Bump; Push fährt der Nutzer.
   deferred pass lands). `DictionarySuggestionProviderTest` +6 (local stores for exact ratios),
   `CapitalisationEngineTest` +4, `PendingPreviewTest` +3; tests green; version bump 1.3.27 -> 1.3.28
   (versionCode 627 -> 628); docs: History section 566, spec section 6 D-558 addendum.
-- **D-557 [A-03: Chips bleiben] - IMPLEMENTED (§565, v1.3.27/627) - DEVICE-CONFIRMED (2026-11-21: "Der Fix
+- **D-557 [A-03: Chips Stay] - IMPLEMENTED (§565, v1.3.27/627) - DEVICE-CONFIRMED (2026-11-21: "Der Fix
   ist hiermit bestätigt."): an A-03 foreign verdict no
   longer empties the suggestion bar - chips stay, only autocorrect stays held back.** The user's report
   ("Manchmal bekomme ich gar keine Chips mehr", reproduced in Google Keep: "Brot m" -> nothing, "Teile m" ->
@@ -2381,7 +2382,7 @@ Docs-only - kein Code, kein Bump; Push fährt der Nutzer.
   randomly held back on such short contexts (the user explicitly accepted this); narrowing the classifier
   pool to installed languages (37% -> 6% measured) remains a possible follow-up. `PendingPreviewTest` +5;
   1,994 tests green; `:app:assembleRelease` green.
-- **D-555 [Bottom-Row-Emoji-Taste] - IMPLEMENTED (§563, v1.3.25/625) - DEVICE-CONFIRMED (2026-11-19: "Perfekt. So läuft
+- **D-555 [Bottom-Row Emoji Key] - IMPLEMENTED (§563, v1.3.25/625) - DEVICE-CONFIRMED (2026-11-19: "Perfekt. So läuft
   das. Verhält sich genau richtig." - the plan's §7 checklist passed): the dedicated bottom-row
   emoji key right of the `!?#` key (setting `d555_bottom_row_emoji_key`, default ON, hidden at
   runtime while C-27 puts the emoji mode in the combined key's own slot; width funded by the
@@ -2390,7 +2391,7 @@ Docs-only - kein Code, kein Bump; Push fährt der Nutzer.
   taps through the one setSurface(EMOJI) choke point; all six letter geometries share the new
   lettersBottomRow builder (url/email/symbol pages never carry the key). Round closed; plan
   `bottom-row-emoji-key.md` in done/. 1,986 tests green.
-- **D-556 [Re-Sort-Delay 0 (Key-Rename)] - IMPLEMENTED (§564, v1.3.26/626) - DEVICE-CONFIRMED (2026-11-19: "Ja, so passt das."): the C-02
+- **D-556 [Re-Sort Delay 0 (Key Rename)] - IMPLEMENTED (§564, v1.3.26/626) - DEVICE-CONFIRMED (2026-11-19: "Ja, so passt das."): the C-02
   re-sort delay defaults to
   0 ms - the setting key renamed `c02_resort_delay_ms` -> `d556_resort_delay_ms`, deliberately resetting
   existing installations instead of migrating stored values.** The user's request (2026-11-19): the 300 ms
@@ -2400,7 +2401,7 @@ Docs-only - kein Code, kein Bump; Push fährt der Nutzer.
   backup imports leave no dead integer for the export fallback; the visible `c02_*` strings stay untouched
   (range 0-600 ms unchanged, no default mentioned in the summary). `SettingsStoreRoboTest` +3; 1,989 tests
   green. Round closed - no plan document existed for this single-default change, nothing to move to done/.
-- **D-548 [Gepinnt am Leading-Slot] - IMPLEMENTED (§561, v1.3.23/623) - DEVICE-CONFIRMED (2026-11-19: "Ole! Das ist behoben.
+- **D-548 [Pinned at the Leading Slot] - IMPLEMENTED (§561, v1.3.23/623) - DEVICE-CONFIRMED (2026-11-19: "Ole! Das ist behoben.
   Jetzt ist es wie gewünscht." - the confirmation rides on 1.3.23 and thereby covers the whole
   D-545..D-548 "jetzt" stack as installed): pinned ambiguous continuations
   expand into their casing pair at their own leading slot.** The follow-up report ("Jetzt" an Position 2
@@ -2412,7 +2413,7 @@ Docs-only - kein Code, kein Bump; Push fährt der Nutzer.
   `insertInPlace()` drops its pinned-item guard — the pair takes the pinned slot (the bar's front, D-503
   preserved), lower first, twins collapse into one pair. `AmbiguousCasingPlacementTest` rewritten +1 net
   (pinned expansion + the reported collapse shape). 1,965 tests green.
-- **D-547 [Gelerntes mit gebündelter Lesart] - IMPLEMENTED (§560, v1.3.22/622) - NOT yet device-confirmed: a freshly learned entry for an
+- **D-547 [Learned Entry With a Bundled Reading] - IMPLEMENTED (§560, v1.3.22/622) - NOT yet device-confirmed: a freshly learned entry for an
   already-bundled word is born with the bundled reading(s) plus its hint - the user's own design.** The
   "Jetzt" question ("wieso wird das überhaupt so gelernt?"): the device entry is a pre-D-271 relic
   (sentence-start commits were once learned with their committed casing; today sentence-start never
@@ -2424,7 +2425,7 @@ Docs-only - kein Code, kein Bump; Push fährt der Nutzer.
   the S-06 verbatim/replacement chips consume the ranked ambiguous candidate, so the casing pair must take
   the replacement's slot (else the slot budget cuts it — the reported "komplett verdrängt" shape).
   1,964 tests green.
-- **D-546 [jetzt-Chips: eigener Ranked-Slot] - IMPLEMENTED (§559, v1.3.21/621) - NOT yet device-confirmed: the S-11 dual-casing chips take
+- **D-546 [jetzt Chips: Own Ranked Slot] - IMPLEMENTED (§559, v1.3.21/621) - NOT yet device-confirmed: the S-11 dual-casing chips take
   their candidate's own ranked slot while typing (in place, D-463's prediction shape), and the
   ranked-list exclusion is gone.** Root cause of the follow-up report ("Tatsächlich war 'Jetzt' (groß)
   gelernt. Wieso verdrängt das 'jetzt' (klein) komplett aus den Chips"): the learned override's NOUN
@@ -2435,7 +2436,7 @@ Docs-only - kein Code, kein Bump; Push fährt der Nutzer.
   call sites (the candidate stays ranked and is replaced wholesale at display time); chip computation,
   commit semantics, D-264/D-439 and the pinned exemption untouched; S-02-removed exact-match alternates
   keep the back-append shape. `AmbiguousCasingPlacementTest` +8. 1,957 tests green.
-- **D-545 [jetzt-Frequenz + Provider-Nähe] - IMPLEMENTED (§558, v1.3.20/620) - NOT yet device-confirmed: the German "jetzt" frequency
+- **D-545 [jetzt Frequency + Provider Proximity] - IMPLEMENTED (§558, v1.3.20/620) - NOT yet device-confirmed: the German "jetzt" frequency
   recalibrated for the conversational register (1,499 -> 15,000, de pack 51 -> 52) after the user's
   "jet"/"jetz" report.** Traced first, not guessed: with the bundled data the provider already ranked
   `jetzt` FIRST for both prefixes (diagnostic over the real dict.tsv + bigram.tsv; the word has been
@@ -2449,7 +2450,7 @@ Docs-only - kein Code, kein Bump; Push fährt der Nutzer.
   `KeyboardProximity` again (the D-353-era call site predated the parameter and silently used QWERTZ
   for every layout after a settings change). `JetztRankingEvaluationTest` +3 pins the requirement
   ("Spätestens bei 'jetz' MUSS 'jetzt' da stehen") against the real data. 1,949 tests green.
-- **D-540 [Wurzel: beginPress-Return] - IMPLEMENTED (§553, v1.3.14/614), DEVICE-CONFIRMED (2026-11-13: "Es geht endlich
+- **D-540 [Root Cause: beginPress Return] - IMPLEMENTED (§553, v1.3.14/614), DEVICE-CONFIRMED (2026-11-13: "Es geht endlich
   wieder" - every touch delivered, Space included; the broken round is closed).** THE root cause:
   the 1.3.6-diag experiment proved the same OS delivers UPs to the same view when the DOWN returns
   true - and §546's beginPress extraction had dropped the ACTION_DOWN branch's explicit
@@ -2457,7 +2458,7 @@ Docs-only - kein Code, kein Bump; Push fährt der Nutzer.
   logs, stranded presses, the Dauer-Backspace wipe). Fixed with the one-line explicit return;
   D-535/D-537/D-538/D-539 stay as inert safety nets. Version note: the diag build used 613, the
   real train skipped to 614 (versionCode keeps counting). Spec §4's D-540 addendum.
-- **D-544 [Apostroph = Wortzeichen] - IMPLEMENTED (§557, v1.3.19/619) - DEVICE-CONFIRMED (2026-11-18: "Gerätebestätigt.
+- **D-544 [Apostrophe = Word Character] - IMPLEMENTED (§557, v1.3.19/619) - DEVICE-CONFIRMED (2026-11-18: "Gerätebestätigt.
   Das hat geklappt."): the
   dedicated apostrophe key's character is an ordinary word character.** Never a commit character
   (composes into the token, a leading one too), participates in autocorrection/suggestions like any
@@ -2467,14 +2468,14 @@ Docs-only - kein Code, kein Bump; Push fährt der Nutzer.
   WordExtent.reclaim, deleteComposingChar and isEditingMidWord, so the five can never drift apart.
   Long-press/symbol-page apostrophes stay delimiters (the genuine quote use). Spec §2's D-544
   addendum.
-- **D-543 [Einstellungen: Live-Sync] - IMPLEMENTED (§556, v1.3.18/618) - DEVICE-CONFIRMED (2026-11-13: "das können wir jetzt
+- **D-543 [Settings: Live Sync] - IMPLEMENTED (§556, v1.3.18/618) - DEVICE-CONFIRMED (2026-11-13: "das können wir jetzt
   so abschließen. Das hat funktioniert"): the settings screen live-syncs with the keyboard-side
   toggles (SharedPreferences listener in the settings fragment, onResume/onPause), and the stroke
   log lines carry the view's glide state (`glideOn=`/`fieldAllowed=`) for any future "greift mal
   nicht" repro - the paired extraRowToggle + begin/notClaimed lines name the failing hop. Spec §4's
   D-543 addendum.
 
-- **D-542 [Glide: persönliche Geometrie] - IMPLEMENTED (§555, v1.3.17/617) - DEVICE-CONFIRMED (2026-11-13, same session as D-543's
+- **D-542 [Glide: Personal Geometry] - IMPLEMENTED (§555, v1.3.17/617) - DEVICE-CONFIRMED (2026-11-13, same session as D-543's
   confirmation): the R3 calibration
   finding - the glide geometry is now PERSONAL.** The extended toggle test proved D-541a works
   (pref/settings/view all flip correctly) and exposed the real glide gate: a genuine 415 px stroke
@@ -2485,7 +2486,7 @@ Docs-only - kein Code, kein Bump; Push fährt der Nutzer.
   `GlideKeyGeometry` constructor override, `GlideKeyGeometryTest` +3), `begin:` logs
   centers/minPitch. This IS the plan's R3 device calibration. Spec G-09's D-542 addendum.
 
-- **D-541 [Glide-Knopf gehärtet + Haptik] - IMPLEMENTED (§554, v1.3.15/615) - DEVICE-CONFIRMED via the extended test log (2026-11-13):
+- **D-541 [Glide Button Hardened + Haptics] - IMPLEMENTED (§554, v1.3.15/615) - DEVICE-CONFIRMED via the extended test log (2026-11-13):
   the extraRowToggle line shows pref/readback/settings/view all flipping correctly in both
   directions, and `playToggleSnapHaptic` fired - the toggle and the snap-in vibration work; the
   reported "Setting nicht gesetzt" was the second toggle's own off-state plus/or a stale settings
@@ -2497,7 +2498,7 @@ Docs-only - kein Code, kein Bump; Push fährt der Nutzer.
   (`playToggleSnapHaptic`, MODE_SWITCH tier, `capsLockHapticsEnabled` gate); off-snap silent. Spec
   §4's D-539/D-540/D-541 addenda.
 
-- **D-539 [Degraded-Space-Sicherung] - IMPLEMENTED (§552, v1.3.13/613) - SAFETY NET, inert under healthy delivery (the
+- **D-539 [Degraded-Space Safety Net] - IMPLEMENTED (§552, v1.3.13/613) - SAFETY NET, inert under healthy delivery (the
   D-540/D-543 round confirmed healthy delivery on the affected device): the degraded-mode space
   fix.**
   Per-field `touchUpLossDetected` (set by any recovery, reset per field): while set, the D-401
@@ -2507,14 +2508,14 @@ Docs-only - kein Code, kein Bump; Push fährt der Nutzer.
   addendum. Plus: glide-logging hypothesis ruled out with evidence (inert when off; zero
   [AdaptKeyGlide] lines in all three broken-state logs).
 
-- **D-538 [Ungepuffertes Dispatch] - IMPLEMENTED (§551, v1.3.12/612) - SAFETY NET, inert under healthy delivery: unbuffered
+- **D-538 [Unbuffered Dispatch] - IMPLEMENTED (§551, v1.3.12/612) - SAFETY NET, inert under healthy delivery: unbuffered
   touch dispatch + recovery before cursor routing.** The 1.3.11 log named the pattern: UPs arrive late, paired with the
   next DOWN; a SPACE tap's orphaned press arms D-401 cursor control and the machine eats the next taps
   (Space untypeable). Now: `requestUnbufferedDispatch` per stream (deliver-as-arrived), and
   `recoverStrandedPressIfAny` runs before every routing decision - the next tap commits an orphaned
   space and kills its long-press arm before the ~400-500 ms arm fires. Spec §4's D-538 addendum.
 
-- **D-537 [UPs bergen + loggen] - IMPLEMENTED (§550, v1.3.11/611) - SAFETY NET + OBSERVABILITY (inert under the healthy
+- **D-537 [UPs Recovered + Logged] - IMPLEMENTED (§550, v1.3.11/611) - SAFETY NET + OBSERVABILITY (inert under the healthy
   delivery the D-540 fix restored; the instrumentation is what cracked the broken round): the
   lost-touch-UP recovery and
   the touch-delivery instrumentation.** The broken build's logs showed DOWNs processed but no
@@ -2526,7 +2527,7 @@ Docs-only - kein Code, kein Bump; Push fährt der Nutzer.
   (`touchCancelled:`), recoveries log their facts (`touchRecovered:`). The next repro's log names the
   real delivery pattern. Spec §4's D-537 addendum.
 
-- **D-535/D-536 [Multi-Touch-Trennung + Glide-Commit] - IMPLEMENTED (§549, v1.3.10/610) - D-535 IS THE PROVEN MULTI-TOUCH FIX (code-proven,
+- **D-535/D-536 [Multi-touch separation + glide commit] - IMPLEMENTED (§549, v1.3.10/610) - D-535 IS THE PROVEN MULTI-TOUCH FIX (code-proven,
   device-side overlap repro pending), D-536 DEVICE-CONFIRMED (2026-11-13): the strand-the-active-press
   data-loss fix and the corrected glide commit model.**
   - **D-535:** D-528's rescue stranded the ACTIVE press when its own finger lifted first via
@@ -2543,7 +2544,7 @@ Docs-only - kein Code, kein Bump; Push fährt der Nutzer.
     (which used to be a no-op). Backspace edits and drops the pending. Spec G-09's rewritten D-536
     addendum.
 
-- **D-531/D-532/D-533/D-534 [Seitennavigation + Glide-Runde] - IMPLEMENTED (§547+§548, v1.3.8/608 + v1.3.9/609) - D-531
+- **D-531/D-532/D-533/D-534 [Page navigation + the glide round] - IMPLEMENTED (§547+§548, v1.3.8/608 + v1.3.9/609) - D-531
   DEVICE-CONFIRMED (2026-11-13: "die neuen Page-Swap-Buttons funktionieren wie gewünscht mit genau
   den Cycle", plus die korrekte Färbung der Währungstaste auf der Special-Keys-Page).** The
   page-navigation reform and the glide round:
@@ -2568,7 +2569,7 @@ Docs-only - kein Code, kein Bump; Push fährt der Nutzer.
     recognition pass with its candidates, the commit decision; the community repro round (D-518/R3,
     still open) reads these logs. See §548, spec G-09's D-534 addendum.
 
-- **D-519..D-527 [Layout-Runden (Tilde/Währung/Und/Caret)] - RESOLVED, device-confirmed (§543+§544+§545, v1.3.6; closed 2026-11-12: "Perfekt, so
+- **D-519..D-527 [Layout rounds (tilde/currency/ampersand/caret)] - RESOLVED, device-confirmed (§543+§544+§545, v1.3.6; closed 2026-11-12: "Perfekt, so
   können wir das Thema abhaken"): the layout round - the tilde and the currency key on the
   special-characters page (region-resolved symbol, alternating top-10 popup, normal key paint), & on k
   and ^ under the 6, the apostrophe key's double-quote corner, and the confirmed popup placement (corner
@@ -2590,7 +2591,7 @@ Docs-only - kein Code, kein Bump; Push fährt der Nutzer.
   post-release rounds. R1 (D-516) is §540, R2 (D-517) is §541. Plan: `doc/plan/swipe-typing.md`;
   spec G-09.
 
-- **D-515 [Apostroph Opt-in] - IMPLEMENTED (§539, v1.2.105), NOT yet device-confirmed: the apostrophe key's opt-in for the
+- **D-515 [Apostrophe Opt-In] - IMPLEMENTED (§539, v1.2.105), NOT yet device-confirmed: the apostrophe key's opt-in for the
   non-English layouts (default off).** The D-512 apostrophe key right of `l`/`m` would meet resistance in
   the German community on the German QWERTZ (the changed home row is the sore point). New Layout-category
   switch (`d515_apostrophe_key`, default off): the English-style QWERTY arrangement always shows the key;
@@ -2638,7 +2639,7 @@ Docs-only - kein Code, kein Bump; Push fährt der Nutzer.
   and pushed it; the next F-Droid release carries v1.2.104/versionCode 600 per the RELEASE RECIPE when
   asked for.
 
-- **D-508 [Gesten-Kalibrierung langsam] - RESOLVED (§534, v1.2.94), device-confirmed 2026-10-31: the gesture/long-press calibration for
+- **D-508 [Slow-User Gesture Calibration] - RESOLVED (§534, v1.2.94), device-confirmed 2026-10-31: the gesture/long-press calibration for
   slow users - the community report's whole solution.** The D-401 space long-press cancels on motion alone,
   an armed-but-never-moved slow tap commits its space ("empty arm" rescue), the swipe travel is
   user-scalable (`d508_space_swipe_scale` / `d508_field_swipe_scale`, 80-160 %), the backspace repeat
@@ -2648,7 +2649,7 @@ Docs-only - kein Code, kein Bump; Push fährt der Nutzer.
   `AdaptKey-Plan-Gesture-Calibration.md` is CLOSED. See §534 and spec
   G-01/G-02/G-03/G-08/K-01's D-508 addenda.
 
-- **D-505 [Import-Streaming] - RESOLVED, end-to-end verified (§528, v1.2.91; implemented 2026-10-28, NOT yet device-confirmed):
+- **D-505 [Import Streaming] - RESOLVED, end-to-end verified (§528, v1.2.91; implemented 2026-10-28, NOT yet device-confirmed):
   the whole language-pack import/seeding pipeline streams.** Community report: importing the Russian pack
   threw `OutOfMemoryError` in `LanguagePackInstaller.parse()` (214 MB unpacked entries held as `ByteArray`s
   against the 256 MiB heap; Serbian's 44.7 MB fit, hence "Serbian works"). Import now stages the picked
@@ -2662,7 +2663,7 @@ Docs-only - kein Code, kein Bump; Push fährt der Nutzer.
   explicitly declined; shrinking the ru bigram table itself remains a separate content decision. Device
   confirmation (one real ru import + the D-502 reload surviving) closes the round.
 
-- **D-507 [Combined-Slot dreistufig] - RESOLVED (§531-§532, v1.2.93), device-confirmed 2026-10-29: the bottom-row combined key's slot
+- **D-507 [Combined Slot Three-State] - RESOLVED (§531-§532, v1.2.93), device-confirmed 2026-10-29: the bottom-row combined key's slot
   becomes one three-value setting (`CombinedKeyMode`: ?123 / Emoji / Off, default ?123; plain ListPreference,
   D-59's boolean migrated on load) - the emoji mode is the deliberate, redundant second emoji-panel entry
   point beside the extra-row button, and the panel always carries the extra row's return button. User
@@ -2670,8 +2671,8 @@ Docs-only - kein Code, kein Bump; Push fährt der Nutzer.
   emoji shows the glyph and opens the panel (after §532's isHiddenKey fix, whose first attempt wrongly hid
   the key in the emoji mode too).**
   See §531-§532, spec L-03 and C-27.
-- **D-506 [Basis-Paket-Hinweis] - IMPLEMENTED (2026-10-29, rides the 1.2.92/588 release; a static text, so "device confirmation" is a glance): the "packs are a base" notice on the language-packs screen.** Full record in History §530.
-- **D-504 [Auto-Split entschärft] - RESOLVED (§529, v1.2.92), device-confirmed 2026-10-29: auto-split tuning - the A-05 split no
+- **D-506 [Base Pack Hint] - IMPLEMENTED (2026-10-29, rides the 1.2.92/588 release; a static text, so "device confirmation" is a glance): the "packs are a base" notice on the language-packs screen.** Full record in History §530.
+- **D-504 [Auto-Split Softened] - RESOLVED (§529, v1.2.92), device-confirmed 2026-10-29: auto-split tuning - the A-05 split no
   longer scales with the autocorrect aggressiveness (own 0.90 bar + a 300 half floor make silent
   junk-half splits impossible) and the German dictionary lost its junk (4,033 rows dropped: uncommon
   proper nouns via the Wiktionary-noun + compound shields, fragments like "sch" itself, English
@@ -2680,7 +2681,7 @@ Docs-only - kein Code, kein Bump; Push fährt der Nutzer.
   See §529, spec A-05's D-504 addendum and `AdaptKey-Plan-Auto-Split-Tuning.md`.
 - **D-503 [n-gram-Pinning] - RESOLVED, device-confirmed (§523-§526, v1.2.83-v1.2.86; fully confirmed 2026-10-27).** Full record in History §523-§526.
 - **D-503 follow-up [n-gram-Pinning] - RESOLVED, device-confirmed (§524, v1.2.84; confirmed 2026-10-27).** Full record in History §524.
-- **D-502 [Sprachwechsel sichtbar] - RESOLVED, device-confirmed (§521+§522, v1.2.81/v1.2.82; confirmed 2026-10-26): the G-01
+- **D-502 [Language Switch Visible] - RESOLVED, device-confirmed (§521+§522, v1.2.81/v1.2.82; confirmed 2026-10-26): the G-01
   language switch is now discoverable.** Part 1 (§521, v1.2.81): a genuinely fresh language-pack install
   (never an update) selects that language in the keyboard immediately - `LanguagePacksActivity.importPack()`
   persists the switch via `ActiveLanguageStore`, and the resident `AdaptKeyService` adopts it in
@@ -2690,8 +2691,8 @@ Docs-only - kein Code, kein Bump; Push fährt der Nutzer.
   symbol/URL/email-mode space keys), and a space swipe with a one-language cycle is swallowed silently
   instead of toasting the already-active language.
 
-- **D-501 [Dark Theme folgt System] - RESOLVED as simplified (§527, v1.2.90; closed 2026-10-28 - on-device confirmation deliberately waived by the user): the keyboard is dark exactly when the system is dark, via values-night/ only.** Full record in History §527.
-- **D-500 [C-28 Auto-Caps-Schalter] - RESOLVED (§537, v1.2.97), device-confirmed 2026-10-31 ("funktioniert wunderbar"): the C-28
+- **D-501 [Dark Theme Follows the System] - RESOLVED as simplified (§527, v1.2.90; closed 2026-10-28 - on-device confirmation deliberately waived by the user): the keyboard is dark exactly when the system is dark, via values-night/ only.** Full record in History §527.
+- **D-500 [C-28 Auto-Caps Toggle] - RESOLVED (§537, v1.2.97), device-confirmed 2026-10-31 ("funktioniert wunderbar"): the C-28
   "Auto-capitalisation" switch (default on) directly above C-10 - the coarse, dumb gate mirroring the big
   keyboards' own toggles (Gboard/iOS/Samsung); off = no live Shift-arming anywhere and no linguistic
   force-capitalisation at the ordinary commit ("tisch"/"llm" commit as typed), with editor mandates,
@@ -2699,30 +2700,30 @@ Docs-only - kein Code, kein Bump; Push fährt der Nutzer.
   `AdaptKey-Plan-D500.md` (CLOSED, device check done); spec's Auto-Capitalisation Switch section; full
   round in History §537.
 
-- **D-19/G-03 [Gesten-Schalter (externer PR #11)] gesture toggles (external PR #11) - RESOLVED (§520, v1.2.79/v1.2.80, adopted 2026-10-26).** Full record in History §520.
-- **D-499 [Slash ins Komma-Popup] - RESOLVED (§516, v1.2.75).** `/` re-added leftmost into the comma key's popup
+- **D-19/G-03 [Gesture Toggles (External PR #11)] gesture toggles (external PR #11) - RESOLVED (§520, v1.2.79/v1.2.80, adopted 2026-10-26).** Full record in History §520.
+- **D-499 [Slash Into the Comma Popup] - RESOLVED (§516, v1.2.75).** `/` re-added leftmost into the comma key's popup
   (`/ - , : ; _`, comma still pre-selected by value); `URL_SLASH_ALTERNATIVES` deliberately stays
   aliasing the comma list (user decision 2026-10-26 - the D-144 no-duplicate rule is consciously dropped,
   D-44's value pre-selection keeps the straight-up release typing `/`); `EMAIL_AT_ALTERNATIVES` decoupled
   to `- _ +` (user: `,` `:` `;` are outright nonsense in an email address). See §516.
 
-- **D-498 [Backslash neben Slash] - RESOLVED (§517, v1.2.76).** Backslash (`\`) added next to the slash on every Latin surface:
+- **D-498 [Backslash Beside the Slash] - RESOLVED (§517, v1.2.76).** Backslash (`\`) added next to the slash on every Latin surface:
   `7`-key popup `/ \ ⁷` on all six layouts (one shared number-row builder now), page 1's `÷` popup
   `/ \ ÷ :`, page 2's primary `/` gains `\` as its single direct-commit hint. `v`'s AltGr hint stays
   `/` (user decision). See §517.
 
-- **D-497-followup [Varianten im Pack-Hint] - RESOLVED (§519, v1.2.78; confirmed by the user 2026-10-26: "Was ich selbst beurteilen kann, bestätige ich hiermit").** The confirmed proposal table was rolled out to all 15 packs (cs sk hr bs pl et hu ro da nb sv fi pt it fr) plus lt in §518 - pure data changes, every pack `version.txt` +1, zip rebuilt, Catalog Entry +1. The French scatter-workaround hints (t/w/y/z/k) stay as deliberate duplication; freeing them is an unmade UX decision. See §519.
-- **D-497 [Varianten im Pack-Hint] - RESOLVED (§518, v1.2.77).** Lithuanian `ė`/`ū` reachable: the L-05 pack-hint mechanism now
+- **D-497-followup [Variants in the Pack Hint] - RESOLVED (§519, v1.2.78; confirmed by the user 2026-10-26: "Was ich selbst beurteilen kann, bestätige ich hiermit").** The confirmed proposal table was rolled out to all 15 packs (cs sk hr bs pl et hu ro da nb sv fi pt it fr) plus lt in §518 - pure data changes, every pack `version.txt` +1, zip rebuilt, Catalog Entry +1. The French scatter-workaround hints (t/w/y/z/k) stay as deliberate duplication; freeing them is an unmade UX decision. See §519.
+- **D-497 [Variants in the Pack Hint] - RESOLVED (§518, v1.2.77).** Lithuanian `ė`/`ū` reachable: the L-05 pack-hint mechanism now
   accepts comma-separated multi-variant values (`e=ę,ė` → real popup, first variant pre-selected); lt
   `hints.tsv` carries `e=ę,ė` / `u=ų,ū`, pack v3 rebuilt, Catalog Entry 2 → 3. Mechanism general - the
   other diacritic-rich packs' data changes await the user's per-language variant review. See §518.
 
-- **D-494 [Fremdwörter nicht lernen] - RESOLVED, device-confirmed (§513, v1.2.73; confirmed 2026-10-26): foreign-dictionary words (English**
+- **D-494 [Foreign Words Not Learned] - RESOLVED, device-confirmed (§513, v1.2.73; confirmed 2026-10-26): foreign-dictionary words (English**
   **above all) no longer enter the active language's learned store - `learnWord()`/`learnWordStrong()`/**
   **`reinforceFromTier3()` now gate on the existing `knownInOtherLanguage()` shield (previously correction-side**
   **only); the unigram is skipped, the n-gram context still learned (D-327 split). Existing polluted entries:**
   **forget once via the editor, they are no longer reinforced. See §513 and spec W-02's D-494 addendum.**
-- **D-493 [schmeißen-Meldung] - RESOLVED (§529, v1.2.92), closed 2026-10-31 without its own code round: the reported
+- **D-493 [schmeißen Report] - RESOLVED (§529, v1.2.92), closed 2026-10-31 without its own code round: the reported
   "schmeißen" -> "sch Meißen" split at Medium was D-504's exact measured shape ("sch" 84 x "Meißen" 352
   = 0.77 >= Medium's old 0.75), now pinned at exactly 0.0 silent confidence by the new split bar (either
   half below frequency 300 -> no silent split; `SplitEvaluationTest`), and device-confirmed by the user
@@ -2730,7 +2731,7 @@ Docs-only - kein Code, kein Bump; Push fährt der Nutzer.
   no split). The data half resolved alongside: `Meißen` (and `sch`) left `dict.tsv` in §529's cleanup as
   agreed; the schmeißen family itself stays absent - the word is an unknown token (escalation cost
   accepted, no everyday-word data round opened for it). See §529, spec A-05's D-504 addendum.
-- **D-492 [Paste-Form (Span-Liveness)] - OPEN, reported 2026-10-23, root-caused by code reading (2026-10-23, refined same day with the**
+- **D-492 [Paste Form (Span Liveness)] - OPEN, reported 2026-10-23, root-caused by code reading (2026-10-23, refined same day with the**
   **user's observation that it "meistens" fires on system credential-manager fills) - two defect classes; the**
   **primary one is a stale-composing hole in onUpdateSelection's own-edit detection.**
   All `AdaptKeyService.kt` line numbers below are as of v1.2.71 (versionCode 567) - re-locate before trusting.
@@ -2884,32 +2885,32 @@ Docs-only - kein Code, kein Bump; Push fährt der Nutzer.
    code fixes ride with the app update, nothing pack-related here. (5) **On closure, TRIM THIS ENTRY** to the
    standard one-line RESOLVED stub pointing at the round's §-entry - the full analysis moves to
    `AdaptKey-History.md` with that round per the usual pruning convention, so this section does not flood.
-- **D-491 [Shift-Arm schützt manuellen Press] - RESOLVED (§513, v1.2.73), device-confirmed 2026-10-26: a manual Shift press (arm or deliberate**
+- **D-491 [Shift Arm Protects the Manual Press] - RESOLVED (§513, v1.2.73), device-confirmed 2026-10-26: a manual Shift press (arm or deliberate**
   **disarm) is no longer wiped by the debounced caret re-derivation scheduled by the previous commit's echo -**
   **a Shift tapped inside the ~100 ms post-commit window now capitalises the next letter.** See §513 and spec
   G-05's D-491 addendum.
-- **D-490 [Doppel-Backspace-Default] - RESOLVED (§536, v1.2.96), device-confirmed 2026-10-31 ("sieht gut aus"): the D-348
+- **D-490 [Double-Backspace Default] - RESOLVED (§536, v1.2.96), device-confirmed 2026-10-31 ("sieht gut aus"): the D-348
   double-tap-Backspace revert is the fresh-install default (on).** User request: "Double Tab Revert sollte
   der Standard sein." Pure default flip at the four default sites (`AdaptSettings`/`RawSettings`/
   `SettingsStore` DEF + the preference XML's `android:defaultValue`) - an explicitly stored Off keeps
   working, backups carry only stored values, so a never-toggled install follows the new default with no
   migration. See §536.
-- **D-489 [Doppel-Shift-Brecher] - RESOLVED (§512, v1.2.72): an intervening keystroke on another key (letter/space/delimiter/backspace/**
+- **D-489 [Double-Shift Breaker] - RESOLVED (§512, v1.2.72): an intervening keystroke on another key (letter/space/delimiter/backspace/**
   **layer switch, a long-press, a popup selection) now breaks G-05's double-tap pair - fast letter-Shift-letter-Shift**
   **typing no longer toggles the word's case; the second Shift acts as the ordinary toggle instead.** See §512 and
   spec G-05's D-489 addendum.
-- **D-487 [Dropdown-Prototyp verworfen] - WITHDRAWN and closed (2026-09-28, §510; user confirmed the c06 look as final).** Full record in History §510.
-- **D-486 [Raum unter der Tastatur] - RESOLVED and fully closed (§508 - §510, v1.2.70): the keyboard sat a gesture-bar-height too
+- **D-487 [Dropdown Prototype Dropped] - WITHDRAWN and closed (2026-09-28, §510; user confirmed the c06 look as final).** Full record in History §510.
+- **D-486 [Space Below the Keyboard] - RESOLVED and fully closed (§508 - §510, v1.2.70): the keyboard sat a gesture-bar-height too
   high on a Chinese phone without gesture navigation - a three-position "room below the keyboard" slider
   (None / Navigation bar / Automatic) as the last Layout entry, an automatic three-button detection, and
   an inset line in the diagnostic log.** The list look was device-confirmed 2026-09-28; the user closed
   the round 2026-10-31 ("bisher keine Klagen") - the phone's inset behaviour is fine in practice, closing
   the only-the-device-can-answer question about Automatic. See §508/§510 and spec §50.
 
-- **D-483 [Launcher-Label] - RESOLVED (§507, v1.2.67; reported 2026-09-28, device-confirmed 2026-09-28).** Full record in History §507.
-- **D-484 [Zurück-Pfeil (Einstellungen)] - RESOLVED (§507, v1.2.67; reported 2026-09-28, device-confirmed 2026-09-28).** Full record in History §507.
-- **D-485 [Kalibrierung: OK-Knopf] - RESOLVED (§507, v1.2.67; reported 2026-09-28, device-confirmed 2026-09-28).** Full record in History §507.
-- **D-475 [Sauberer Lern-Fix (offen)] - OPEN, not started (2026-09-20): the "clean fix" for the touch-zone learning signal - needs its**
+- **D-483 [Launcher Label] - RESOLVED (§507, v1.2.67; reported 2026-09-28, device-confirmed 2026-09-28).** Full record in History §507.
+- **D-484 [Back Arrow (Settings)] - RESOLVED (§507, v1.2.67; reported 2026-09-28, device-confirmed 2026-09-28).** Full record in History §507.
+- **D-485 [Calibration: OK Button] - RESOLVED (§507, v1.2.67; reported 2026-09-28, device-confirmed 2026-09-28).** Full record in History §507.
+- **D-475 [Clean Learning Fix (Open)] - OPEN, not started (2026-09-20): the "clean fix" for the touch-zone learning signal - needs its**
   **own design discussion before any code.** Background: D-474 (§497) adds a switch that freezes touch-zone
   learning, because the user found that drifting zones eventually *cause* the mistaps they were meant to
   absorb. Reading the code for that discussion showed why this is plausible (a code-reading hypothesis, not yet
@@ -2934,9 +2935,9 @@ Docs-only - kein Code, kein Bump; Push fährt der Nutzer.
   raw-tap recording or the D-243 `rawTap` diagnostic lines. Until then D-474's switch is the on-device A/B
   tool (Reset calibration, then switch learning off).
 
-- **D-476 [Drum-zu-drum-Tag] - FIXED and device-confirmed (§500, v1.2.60; confirmed 2026-09-24).** Full record in History §500.
-- **D-477 [Fusions-Metrik: Wortmodell] - FIXED and device-tested by the user (§498 v1.2.58 + §499 v1.2.59; confirmed 2026-09-20).** Full record in History §498/§499.
-- **D-479 [Spurious-Space-Position nutzen (Idee)] - OPEN, idea only, deliberately not started (2026-09-20): use the spurious space's own tap position**
+- **D-476 [Drum-to-drum Tag] - FIXED and device-confirmed (§500, v1.2.60; confirmed 2026-09-24).** Full record in History §500.
+- **D-477 [Fusion Metric: Word Model] - FIXED and device-tested by the user (§498 v1.2.58 + §499 v1.2.59; confirmed 2026-09-20).** Full record in History §498/§499.
+- **D-479 [Use the Spurious-Space Position (Idea)] - OPEN, idea only, deliberately not started (2026-09-20): use the spurious space's own tap position**
   **as soft evidence for the fusion.** In the user's logs the space tap sits at x = 434-436 while the `c` key's
   centre is ~427 (key pitch ~106 px), i.e. within a tenth of a key - a physical signal for *which* connector
   was meant that the lexical model does not use. It would need new state (the tap's x stored with the
@@ -2946,13 +2947,13 @@ Docs-only - kein Code, kein Bump; Push fährt der Nutzer.
   unnecessary if the class model (§499) works well - revisit only if device use shows the lexical evidence
   is not enough, e.g. ambiguous connectors.
 
-- **D-478 [UI-Übersetzungen (32 Sprachen)] - RESOLVED (§501-§503, 2026-09-20; the recommendation below on (1) was overruled by the user).** Full record in History §501-§503.
-- **D-402/D-306-followup/D-345/D-330-followup/D-367 [Wörterbuch-Cleanup-Paket] - ALL COMPLETE (§301 v1.0.54 + §302 v1.0.55 + §303 v1.0.56 + §304 v1.0.57); the entire originally-agreed combined bundle is now closed.** Full record in History §301-§304.
+- **D-478 [UI Translations (32 Languages)] - RESOLVED (§501-§503, 2026-09-20; the recommendation below on (1) was overruled by the user).** Full record in History §501-§503.
+- **D-402/D-306-followup/D-345/D-330-followup/D-367 [Dictionary Cleanup Package] - ALL COMPLETE (§301 v1.0.54 + §302 v1.0.55 + §303 v1.0.56 + §304 v1.0.57); the entire originally-agreed combined bundle is now closed.** Full record in History §301-§304.
 - **D-368 (case-neutral homograph tagging) - COMPLETE, eight rounds done (§294-§300, v1.0.47-1.0.53): 210 words retagged NOUN,VERB total.** Full record in History §294-§300.
-- **D-306's [Wörterbuch-Tagging-Fix] dictionary cleanup only removed *untagged* entries (missing part-of-speech) - RESOLVED for German by §301's broader sweep (v1.0.54).** Full record in History §301.
-- **D-441 [Französisch-Pack] - RESOLVED (§413 + §415, v1.1.54): the first real dictionaries/fr/ pack.** Full record in History §413/§415.
-- **D-443 [Spanisch-Pack] - RESOLVED (§416, v1.1.55): the first Spanish dictionaries/es/ pack, built fully autonomously.** Full record in History §416.
-- **D-442's [Konfusables-Scan Englisch] own English confusables-scan side-effects - BOTH RESOLVED (§457, v1.2.17).** The
+- **D-306's [Dictionary Tagging Fix] dictionary cleanup only removed *untagged* entries (missing part-of-speech) - RESOLVED for German by §301's broader sweep (v1.0.54).** Full record in History §301.
+- **D-441 [French Pack] - RESOLVED (§413 + §415, v1.1.54): the first real dictionaries/fr/ pack.** Full record in History §413/§415.
+- **D-443 [Spanish Pack] - RESOLVED (§416, v1.1.55): the first Spanish dictionaries/es/ pack, built fully autonomously.** Full record in History §416.
+- **D-442's [English Confusables Scan] own English confusables-scan side-effects - BOTH RESOLVED (§457, v1.2.17).** The
   frequency-correction backlog (121 real auto-apply-risk pairs, fixed) and the `en/dict.tsv` noise audit (140
   bogus generator-artifact entries removed, 1 retagged) were both closed in one round - see §457 in Current
   State for the full method, the root-caused generator bug behind the noise, and the real numbers. The
@@ -2960,7 +2961,7 @@ Docs-only - kein Code, kein Bump; Push fährt der Nutzer.
   frequency-bump sizes needed to clear it fully turned out grossly disproportionate to these words' actual
   corpus rarity.
 
-- **D-280/D-281 [Spracharchitektur] follow-up - RESOLVED, all four languages now have real, hosted packs (SPANISH via D-443/§416, PORTUGUESE via D-445/§418, ITALIAN via D-446/§419, DUTCH via D-447/§420).** Full record in History §416-§420. Separately, the Python script that originally built `language_profiles.tsv` (A-03's
+- **D-280/D-281 [Language architecture] follow-up - RESOLVED, all four languages now have real, hosted packs (SPANISH via D-443/§416, PORTUGUESE via D-445/§418, ITALIAN via D-446/§419, DUTCH via D-447/§420).** Full record in History §416-§420. Separately, the Python script that originally built `language_profiles.tsv` (A-03's
   trigram classifier data) is not in this repository - reconstructing it is only needed if a future language
   falls outside the eight already covered there.
 
@@ -2989,7 +2990,7 @@ Docs-only - kein Code, kein Bump; Push fährt der Nutzer.
   Modell". Possible optimisation once latency is measured: ABI splits/app bundle so each device only pulls its
   own native lib (~18 MB arm64).
 
-- **D-330-followup [deine-Registerkorrektur] - RESOLVED by §304 (v1.0.57).** Full record in History §304.
+- **D-330-followup [deine Register Correction] - RESOLVED by §304 (v1.0.57).** Full record in History §304.
   - **D-352 - RESOLVED (§280 v1.0.37, §285 v1.0.41).** Auto-split needed its own setting (auto/chip-only/
     off) since A-05 "funktioniert zu oft falsch und zu oft nicht" - shipped as `AutoSplitMode` (C-21).
   - **D-353 - RESOLVED (§281 v1.0.38, §284 v1.0.40, part of §280 v1.0.37).** Autocorrect fired without
@@ -3217,13 +3218,13 @@ Docs-only - kein Code, kein Bump; Push fährt der Nutzer.
     the design decisions made along the way (Gboard-inspired calibration, DPAD-based line movement,
     composing state deliberately left untouched, its own opt-in Settings toggle, default off).
 - **D-403 - RESOLVED (§280 v1.0.37, §289 v1.0.44, §325 v1.0.78): four distinct acronym sub-reports, all closed.** Full record in History §280/§289/§325.
-- **D-344 [Download-Ordner-Steuerung] (download directory control, spec §30) - RESOLVED, mechanism changed by D-413 (see below).** The
+- **D-344 [Download Directory Control] (download directory control, spec §30) - RESOLVED, mechanism changed by D-413 (see below).** The
   SAF folder-grant approach from §327 (v1.0.79) was reverted; the app is back to a plain `ACTION_OPEN_
   DOCUMENT` single-file picker, the same family of fix D-344 originally chose between (HTTP header control
   and raw-repo-path remain declined for the reasons given in spec §30) - see spec §30 for the current
   mechanism and D-413 for why the folder-grant attempt did not survive real-device testing.
 
-- **D-345 [Wörterbuch-Rausch-Scan] (dictionary noise scan, spec §31) - RESOLVED by §301 (v1.0.54); the "Bri" loose end struck**
+- **D-345 [Dictionary Noise Scan] (dictionary noise scan, spec §31) - RESOLVED by §301 (v1.0.54); the "Bri" loose end struck**
   **(2026-08-31, user's own call, no further action).** The broader scan for Wikipedia-extraction-noise
   entries (fragments, obscure acronyms, markup tokens) that §345 called for is exactly what §301's probe did
   (see the D-402/D-306-followup/D-345 bullet above for the full method and results). `"Bri"` itself, the
@@ -3231,8 +3232,8 @@ Docs-only - kein Code, kein Bump; Push fährt der Nutzer.
   found** (case-insensitive) - either already removed in some earlier untracked change, or the original
   report used different casing/context that doesn't match a literal `"Bri"` row. Nothing left to track here.
 
-- **D-404 [Gelernt-Flut: Drei-Tier-Plan] - RESOLVED, fully closed, all three tiers (tier 2 §388; tier 1 §322/§360; tier 3 §323/§324 + §361, the user's never-wipe constraint honoured by the additive migration) - together with the embedded D-412 lemma-schema record (§305-§315, §320-§322, §360, D-422/D-424 for EN/EL).** Full record in History §305-§324, §360-§370, §388.
-- **D-351-followup [Nicht reproduzierbar] - CLOSED AGAIN (2026-09-03, no code change - not reproducible).** Had been reopened
+- **D-404 [Learned Flooding: Three-Tier Plan] - RESOLVED, fully closed, all three tiers (tier 2 §388; tier 1 §322/§360; tier 3 §323/§324 + §361, the user's never-wipe constraint honoured by the additive migration) - together with the embedded D-412 lemma-schema record (§305-§315, §320-§322, §360, D-422/D-424 for EN/EL).** Full record in History §305-§324, §360-§370, §388.
+- **D-351-followup [Not reproducible] - CLOSED AGAIN (2026-09-03, no code change - not reproducible).** Had been reopened
   2026-09-01 on a report that Total Commander's "Datei umbenennen" (rename) date field showed the same
   field/editor incompatibility D-351 originally found and worked around for Gemini's search field
   (`reclaimOnCaretMoveSuppressed`, scoped by package name in `AdaptKeyService.onStartInput()` - see
@@ -3243,10 +3244,10 @@ Docs-only - kein Code, kein Bump; Push fährt der Nutzer.
     since this is exactly the class of bug spec §1's guiding principle warns must be re-derived from real
     logs, not guessed.
 
-- **D-414 [Manueller Reclaim-Knopf] - RESOLVED (§337, v1.0.89) for the Reclaim half; the Cycle half explicitly shelved by the user (revisit only on a genuinely new concept, not tracked as backlog).** Full record in History §337.
-- **D-415 [Fokus-Aufgeben (abgelehnt)] - WON'T FIX (device-confirmed, 2026-09-01): KEYCODE_BACK does nothing, IME_ACTION_DONE only hides the keyboard - focus itself is retained either way.** Full record in History §335/§336.
-- **D-416 [Auto-Space verzögert] - RESOLVED (§333): A-12's eager auto-space replaced with the deferred model ("hat sich extrem bewährt und wird bleiben" - no return path kept; the plan + rollback docs deleted once superseded).** Full record in History §333.
-- **D-418 [Visueller Hinweis (offen)] - OPEN, low priority, not started (2026-09-01).** A genuine in-text visual cue for D-416's deferred
+- **D-414 [Manual Reclaim Button] - RESOLVED (§337, v1.0.89) for the Reclaim half; the Cycle half explicitly shelved by the user (revisit only on a genuinely new concept, not tracked as backlog).** Full record in History §337.
+- **D-415 [Focus Surrender (Declined)] - WON'T FIX (device-confirmed, 2026-09-01): KEYCODE_BACK does nothing, IME_ACTION_DONE only hides the keyboard - focus itself is retained either way.** Full record in History §335/§336.
+- **D-416 [Auto-Space Delayed] - RESOLVED (§333): A-12's eager auto-space replaced with the deferred model ("hat sich extrem bewährt und wird bleiben" - no return path kept; the plan + rollback docs deleted once superseded).** Full record in History §333.
+- **D-418 [Visual Hint (Open)] - OPEN, low priority, not started (2026-09-01).** A genuine in-text visual cue for D-416's deferred
   space/caps state (as opposed to the space-key dot that shipped) - user's own explicit call: "nicht so
   furchtbar wichtig", worth revisiting later, not now. Two realistic approaches identified, neither a small
   add-on - see the conversation for the full discussion:
@@ -3262,26 +3263,26 @@ Docs-only - kein Code, kein Bump; Push fährt der Nutzer.
      would be this app's first use of a floating IME overlay at all.
   Revisit only when/if the user explicitly wants to pursue one of these as its own dedicated round.
 
-- **D-451 [AltGr-Popup-Haptik] - RESOLVED (§448, v1.2.8).** The L-05 AltGr/long-press popup opening now fires its own haptic
+- **D-451 [AltGr Popup Haptics] - RESOLVED (§448, v1.2.8).** The L-05 AltGr/long-press popup opening now fires its own haptic
   confirmation again, reversing D-396-followup (v3)'s earlier removal - see §448 in Current State for the
   mechanism.
 
-- **D-452 [Gemini-Dauer-Performance-Problem] - RESOLVED, device-confirmed by the user on 2026-09-08 (§477, v1.2.37).** Full record in History §477.
-- **D-453 [Doppel-Konsonant-Entfaltung] - RESOLVED (§448, v1.2.8).** Double-consonant "unfold" for autocorrect/chip suggestion
+- **D-452 [Gemini Persistent Performance Problem] - RESOLVED, device-confirmed by the user on 2026-09-08 (§477, v1.2.37).** Full record in History §477.
+- **D-453 [Double-Consonant Unfold] - RESOLVED (§448, v1.2.8).** Double-consonant "unfold" for autocorrect/chip suggestion
   (`"bite"` → `"bitte"`, `"tipen"` → `"tippen"`), implemented exactly as agreed - an extension of S-09's
   existing neighbour-prefix escalation (D-328), not a new fold/unfold table - see §448 in Current State for
   the mechanism.
 
-- **D-454 [Sprachpaket-Bildschirm umgebaut] - RESOLVED (§447, v1.2.7).** Restructured the Language Packs settings screen
+- **D-454 [Language-Pack Screen Reworked] - RESOLVED (§447, v1.2.7).** Restructured the Language Packs settings screen
   (`LanguagePacksActivity`/`activity_language_packs`, D-280) per the user's own six-point list - see §447 in
   Current State for the full implementation.
 
-- **D-455 [Reclaim-Sperre (Gemini-Felder)] - RESOLVED, device-confirmed (§450, v1.2.10).** In a `reclaimOnCaretMoveSuppressed` field (Gemini,
+- **D-455 [Reclaim Block (Gemini Fields)] - RESOLVED, device-confirmed (§450, v1.2.10).** In a `reclaimOnCaretMoveSuppressed` field (Gemini,
   D-351), moving the caret between existing words now correctly re-derives Shift/Caps fresh, independent of
   the composing-region reclaim itself staying suppressed there - see §450 in Current State for the mechanism.
 
-- **D-456 [Verlernen deckt Fall ab] - CLOSED, device-confirmed working (2026-09-08, no code change): the D-248/D-140 mechanism covers the case after all.** Full record in History (D-456 area).
-- **D-457 [Akronym: Kanon-Restore] - RESOLVED, device-confirmed (§450 + §452 followup, v1.2.10/v1.2.12).** A learned all-caps acronym
+- **D-456 [Unlearn Covers the Casing] - CLOSED, device-confirmed working (2026-09-08, no code change): the D-248/D-140 mechanism covers the case after all.** Full record in History (D-456 area).
+- **D-457 [Acronym: Canonical Restore] - RESOLVED, device-confirmed (§450 + §452 followup, v1.2.10/v1.2.12).** A learned all-caps acronym
   (`"LLM"`) with no noun/proper-noun tag of its own used to come back a mangled `"lLM"` - not literally "no
   chip", but close enough to read as one (§450). §450's own fix only covered *`word` already spelled as the
   acronym itself* (e.g. the ordinary suggestion-list candidate, already correctly cased by
@@ -3290,14 +3291,14 @@ Docs-only - kein Code, kein Bump; Push fährt der Nutzer.
   ever touch a word's own first character, never reconstruct a multi-capital canonical form from scratch. See
   §452 in Current State for that follow-up fix (`store.entryOf()`'s own case-insensitive canonical lookup).
 
-- **D-458 [Ab Wort 2 ohne Chips] - RESOLVED, device-confirmed (§451, v1.2.11).** "Ab dem zweiten Wort" no suggestion chips appeared at all any more -
+- **D-458 [From Word 2 Without Chips] - RESOLVED, device-confirmed (§451, v1.2.11).** "Ab dem zweiten Wort" no suggestion chips appeared at all any more -
   root-caused directly from a real device log the user captured (typing "Test llm"), not guessed: a spurious
   double space in the A-03 language-classification context string (`selectActiveDictionary("Test  l")`,
   visible verbatim in the log) confused the classifier into reading the context as foreign, suppressing every
   suggestion from the second word onward. See §451 in Current State for the exact mechanism and fix. Turned
   out unrelated to D-455/D-357 - both real suspects given the timing, neither actually involved.
 
-- **D-459 [Backspace-Davor-Löschung (beobachtet)] - WON'T FIX for now, deliberately deferred (2026-09-07, no code change).** While chasing an
+- **D-459 [Backspace Pre-Caret Deletion (Observed)] - WON'T FIX for now, deliberately deferred (2026-09-07, no code change).** While chasing an
   unrelated, still-unreproduced bug (a Backspace positioned right after a letter mid-word deleting the
   letter *before* it too - not caught in this session's own log), the user found and reported a second,
   real effect in the same log: typing `"Wie Abt ist der da?"`, repeatedly editing the word at the "Abt"
@@ -3320,12 +3321,12 @@ Docs-only - kein Code, kein Bump; Push fährt der Nutzer.
   Channels section). Deferred, not abandoned - "vielleicht nutzt es uns später noch einmal" - revisit only
   if the user raises it again, ideally with its own dedicated repro.
 
-- **D-460 [Chip-Verschwinden (Race, erledigt)] - CLOSED, device-confirmed (2026-09-08); no dedicated fix was ever written - most plausibly §477's own fix removed the race window (recorded as inference).** Full record in History §477.
-- **D-473 [Acht-Symptome-Runde (dich/dir)] - CLOSED IN FULL, all eight reported symptoms device-confirmed fixed (2026-09-17): §488 (v1.2.48) the ek/Wert/naja-family, §489 (v1.2.49) dich/dir, §490 (v1.2.50) both design questions.** Full record in History §488-§490.
-- **D-473-followup [Acht-Symptome-Runde (dich/dir)] - RESOLVED, device-confirmed (2026-09-17): the root cause was a deployment gap - the live on-device pack still held the pre-fix frequency, the fixes having been kept deliberately unpushed.** Full record in History §491/§492.
-- **D-461 [Auto-Caps nur eindeutig] - RESOLVED, device-confirmed (§478, v1.2.38; confirmed 2026-09-09).** Full record in History §478.
-- **D-462 [Lemma-Reparatur (konservativ)] - RESOLVED for the conservative scope (§483, v1.2.43), device-confirmed (2026-09-24).** Full record in History §483.
-- **D-464 [quality_gate: Nomen-Marker] - RESOLVED (§479, v1.2.39).** `quality_gate.py` gained `--capitalises-nouns`; the Language
+- **D-460 [Chip Disappearance (Race, Closed)] - CLOSED, device-confirmed (2026-09-08); no dedicated fix was ever written - most plausibly §477's own fix removed the race window (recorded as inference).** Full record in History §477.
+- **D-473 [Eight-Symptom Round (dich/dir)] - CLOSED IN FULL, all eight reported symptoms device-confirmed fixed (2026-09-17): §488 (v1.2.48) the ek/Wert/naja-family, §489 (v1.2.49) dich/dir, §490 (v1.2.50) both design questions.** Full record in History §488-§490.
+- **D-473-followup [Eight-Symptom Round (dich/dir)] - RESOLVED, device-confirmed (2026-09-17): the root cause was a deployment gap - the live on-device pack still held the pre-fix frequency, the fixes having been kept deliberately unpushed.** Full record in History §491/§492.
+- **D-461 [Auto-Caps Only When Unambiguous] - RESOLVED, device-confirmed (§478, v1.2.38; confirmed 2026-09-09).** Full record in History §478.
+- **D-462 [Lemma Repair (Conservative)] - RESOLVED for the conservative scope (§483, v1.2.43), device-confirmed (2026-09-24).** Full record in History §483.
+- **D-464 [quality_gate: Noun Marker] - RESOLVED (§479, v1.2.39).** `quality_gate.py` gained `--capitalises-nouns`; the Language
   Contribution Guide's own now-false `isProper` claim was corrected in the same pass. Original entry: Its "0 bare-NOUN rows" check encodes D-441's convention for languages that
   do *not* capitalise common nouns (English tags them `NOUN,OTHER`). German's bare `NOUN` is exactly what
   drives its own auto-capitalisation, so running the gate the Language Contribution Guide documents against
@@ -3333,12 +3334,12 @@ Docs-only - kein Code, kein Bump; Push fährt der Nutzer.
   correct. The other three checks pass. Needs a per-language flag ("this language capitalises common
   nouns") rather than dropping the check - it is genuinely right for every other language.
 
-- **D-467 [Lemma-Fehler Deutsch] - RESOLVED, device-confirmed (§482, v1.2.42; confirmed 2026-09-17).** German's `lemma` column had two wrong
+- **D-467 [German Lemma Errors] - RESOLVED, device-confirmed (§482, v1.2.42; confirmed 2026-09-17).** German's `lemma` column had two wrong
   links plus 223 cyclic and 605 chained rows; all repaired mechanically, the cycle directions decided from
   `wiktionary_verben.tsv` rather than guessed. New `dictionaries/lemma_check.py` guards the three structural
   classes going forward. Data-only, no code touched.
 
-- **D-468 [Lemma-Reparatur: 31 Pakete] - RESOLVED, device-confirmed (§484, v1.2.44; confirmed 2026-09-17).** The same structural repair as D-467
+- **D-468 [Lemma Repair: 31 Packs] - RESOLVED, device-confirmed (§484, v1.2.44; confirmed 2026-09-17).** The same structural repair as D-467
   (chain flattening + attested-direction cycle resolution), generalised to all 31 remaining dictionaries
   (30 packs + bundled English) via new `dictionaries/lemma_repair.py`. Doing so found a real limit of the
   method itself that the original scoping got wrong: unlike German, the other packs' own Wiktionary
@@ -3563,13 +3564,13 @@ since the project has no convention of retroactively clearing it once a round is
 - **Only §15 item left: D-39** (raw-coordinate per-character correction) — a larger architectural piece.
 
 ### §15 D-36 direct paste + D-40 digit-in-word (v0.7.19)
-- **D-36 [Paste-Chip (direktes Einfügen)] direct paste:** when a field opens and the clipboard holds text, a 📋 chip appears in the suggestion
+- **D-36 [Paste Chip (Direct Insert)] direct paste:** when a field opens and the clipboard holds text, a 📋 chip appears in the suggestion
   bar (`SuggestionController.Kind.CLIPBOARD`); tapping it runs the **exact system paste**
   (`ic.performContextMenuAction(android.R.id.paste)`), then **clears the clipboard** (esp. passwords). Sensitive
   content is masked (`ClipDescription.EXTRA_IS_SENSITIVE`, API 33+) — shown as bullets, never revealed. Pure
   `suggestion/ClipboardPreview` (mask/truncate/collapse, unit-tested); typing replaces the chip with normal
   suggestions.
-- **D-40 [Ziffer im Wort behalten] digit-in-word:** a digit typed between letters (composing non-empty) now stays in the token instead
+- **D-40 [Digit in Word Is Kept] digit-in-word:** a digit typed between letters (composing non-empty) now stays in the token instead
   of delimiting, so existing correction fixes it — `W8rt` → `Wort` (the digit is one substitution from the
   neighbouring letter). A leading/standalone digit keeps its normal behaviour.
 - **Rescoped from D-38 note:** the user pushed back — `W8rt` IS handled now (D-40), and `Stabdsrx` (multi-typo)
@@ -3589,22 +3590,22 @@ since the project has no convention of retroactively clearing it once a round is
   issue) remain beyond the current budget/scope — noted.
 
 ### §15 round-4 bugs: D-30…D-35 (v0.7.17)
-- **D-30 [Einfrieren nach Backspace-Halten] (critical bug) keyboard freeze after held backspace:** `backspaceRepeated` was only reset on a
+- **D-30 [Freeze After Held Backspace] (critical bug) keyboard freeze after held backspace:** `backspaceRepeated` was only reset on a
   DELETE press, so after a hold it stayed true and the ACTION_UP tap-guard (`!backspaceRepeated`) swallowed
   **every** subsequent tap (incl. backspace). Fixed by resetting it on every ACTION_DOWN. (This was the real
   cause of the earlier "last word of the line" report — the whole keyboard was frozen.)
-- **D-31 [Backspace-Halt-Tempo] backspace-hold speed:** `BackspaceRepeat` reworked — char-wise now starts at 190 ms and accelerates
+- **D-31 [Backspace-Hold Tempo] backspace-hold speed:** `BackspaceRepeat` reworked — char-wise now starts at 190 ms and accelerates
   only **moderately** (factor 0.90) to a 65 ms floor; word-wise runs at a clearly **slower** fixed 330 ms.
   The service drives the cadence: `onBackspaceRepeat(step)` now returns the next delay, computed from the
   running deletion count, so the char→word transition is a visible slow-down.
-- **D-32 [Langdruck-Verzögerung + Einstellung] long-press delay + setting:** the view's `longPressDelayMs` is settable (default 80 % of the system
+- **D-32 [Long-Press Delay + Setting] long-press delay + setting:** the view's `longPressDelayMs` is settable (default 80 % of the system
   timeout = ~20 % shorter). New `d32_longpress_delay_ms` slider (150–600, default 320) through the settings
   pipeline + strings ×3.
-- **D-33 [Popup-Grundtaste unten ausgerichtet] popup primary bottom-aligned:** the offset primary cell now sits level with the bottom of the
+- **D-33 [Popup Primary Bottom-Aligned] popup primary bottom-aligned:** the offset primary cell now sits level with the bottom of the
   secondary column (near the finger) instead of top-left.
-- **D-34 [Vibrationsdauer] vibration:** the haptic pulse was 18 ms (imperceptible) → 40 ms; VIBRATE is a normal auto-granted
+- **D-34 [Vibration Duration] vibration:** the haptic pulse was 18 ms (imperceptible) → 40 ms; VIBRATE is a normal auto-granted
   permission (no runtime step). Now actually felt.
-- **D-35 [Wisch-Schwellenwerte] swipe thresholds:** raised markedly — field gestures (dismiss-down / page swipe / word-delete)
+- **D-35 [Swipe Thresholds] swipe thresholds:** raised markedly — field gestures (dismiss-down / page swipe / word-delete)
   64→**110 dp**, space-bar language swipe 28→**44 dp**, so a faint motion no longer triggers them.
 
 ### Nice-to-haves: persist language / Greek diaeresis / language-aware blacklist (v0.7.16)
@@ -3620,18 +3621,18 @@ since the project has no convention of retroactively clearing it once a round is
   blacklist is edited in the store the keyboard reads.
 
 ### §13 finish: D-13 / D-18 / D-17 / D-16 (v0.7.15)
-- **D-13 [Nutzer-Worttraining] user word training:** undoing a wrong A-05 split (the A-07 backspace) now **learns** the rejoined
+- **D-13 [User Word Training] user word training:** undoing a wrong A-05 split (the A-07 backspace) now **learns** the rejoined
   word (`undoWasSplit` flag → `learnWord` in `performAutocorrectUndo`), so a real word the splitter mangled
   (e.g. "Backspace" → "Back Space") is trained and never split/autocorrected again (A-01). Discoverable via
   the existing backspace-undo flow; typing + one undo teaches the word.
-- **D-18 [Emoji-Panel-Schalter] emoji panel toggle:** setting `d18_emoji_panel` (default on) through the settings pipeline + a
+- **D-18 [Emoji Panel Toggle] emoji panel toggle:** setting `d18_emoji_panel` (default on) through the settings pipeline + a
   Layout-category switch. When off, `PanelNavigation.onCombinedKeyTap(current, emojiEnabled=false)` makes the
   combined key a pure ?123 toggle (letters ↔ symbols), no emoji panel.
-- **D-17 [Onboarding-USP-Text] onboarding USP text:** expanded the welcome body (all 3 locales) with the strongest USPs — provably
+- **D-17 [Onboarding USP Text] onboarding USP text:** expanded the welcome body (all 3 locales) with the strongest USPs — provably
   offline / no-internet-permission, per-finger adaptation + calibration, smart neighbour-key/umlaut correction
   (komplezz→komplett) + space repair, learns-as-you-go, DE/EN/EL dictionaries, optional on-device mini-AI,
   GPLv3 no-ads-no-accounts.
-- **D-16 [Musterbasierte Tastenvergrößerung] pattern-driven key enlargement:** `KeyProportions` gained `shiftBaseWeight` + `shiftExtra` (computed
+- **D-16 [Pattern-Driven Key Enlargement] pattern-driven key enlargement:** `KeyProportions` gained `shiftBaseWeight` + `shiftExtra` (computed
   `shiftWeight`, mirroring backspace); `thirdRowLetterWeight` now takes both surcharges from the letters so
   the row width is preserved. New `c01_shift_extra` slider (settings pipeline + pref + strings ×3). After a
   calibration, `SettingsStore.applyPatternEnlargement` presets the enlargement from the detected hand:
@@ -3654,17 +3655,17 @@ since the project has no convention of retroactively clearing it once a round is
   only by `CalibrationActivity.detectPattern`; live info-only detection stays conservative. Also lengthened
   `CalibrationSentences` 3→5 (more taps → stabler bias). Result is stated plainly via the existing
   pattern-specific feedback strings.
-- **D-24 [Touch-Modell-Visualisierung] touch-model visualisation:** pure `OffsetModel.spreadFor(id)` (mean offset + per-axis std dev);
+- **D-24 [Touch-Model Visualisation] touch-model visualisation:** pure `OffsetModel.spreadFor(id)` (mean offset + per-axis std dev);
   `AdaptKeyboardView.showTouchModel` overlay draws a translucent spread ellipse + a strike-point dot over
   each trained char key. New `TouchModelActivity` (+ layout, manifest, strings) hosts a keyboard with the
   overlay over the persisted model; reachable from a new settings entry (Kalibrierung category) and as the
   calibration result (the feedback dialog's neutral button → visualisation, or → D-09 export when recording).
 
 ### Round-3 popup rework: D-22 punctuation split + D-23 vertical popup (v0.7.11)
-- **D-22 [Komma-Popup: Satzzeichen-Satz]:** the full-stop key now carries only the sentence terminators (`KeyboardLayout.PERIOD_ALTERNATIVES`
+- **D-22 [Comma Popup: Punctuation Set]:** the full-stop key now carries only the sentence terminators (`KeyboardLayout.PERIOD_ALTERNATIVES`
   = `. ! ?`); the comma key carries the clause punctuation (`COMMA_ALTERNATIVES` = `, ; : - _ /`). Index 0 of
   each is the key's own char (the primary). Both Latin and Greek layouts.
-- **D-23 [Vertikales Popup] vertical popup:** replaced the horizontal `LongPressPopup` with pure `VerticalLongPressPopup`
+- **D-23 [Vertical Popup] vertical popup:** replaced the horizontal `LongPressPopup` with pure `VerticalLongPressPopup`
   (y→index). The popup now draws the primary (index 0) as a cell offset at the top-left (pre-selected) and
   the secondaries stacked in a column directly above the finger, bottom-to-top (so on the period key `!` is
   directly above the finger and `?` above it; on the comma key `,` is the top-left default and `; : - _ /`
@@ -3672,21 +3673,21 @@ since the project has no convention of retroactively clearing it once a round is
   single-alternative key (umlaut/AltGr) shows one preview cell above the key. Cells are clamped into the view.
 
 ### Round-3 bugs + quality: D-27 / D-05-06 / D-25-26 / D-29 / D-28 (v0.7.10)
-- **D-27 [Leertasten-Oberkante (Bug)] space-bar top edge (bug):** `resolveKey` now short-circuits to SPACE when the raw point is inside
+- **D-27 [Space-Bar Top Edge (Bug)] space-bar top edge (bug):** `resolveKey` now short-circuits to SPACE when the raw point is inside
   the space-bar rect, so the offset model can't pull a clear space tap up to c/v. T-05 flagging unchanged.
-- **D-05/D-06 [Tastenton + Haptik] sound + haptics (bug):** the toggles were silenced by the system touch-sound/vibration
+- **D-05/D-06 [Key sound + haptics] sound + haptics (bug):** the toggles were silenced by the system touch-sound/vibration
   settings. Now authoritative: sound via a short `ToneGenerator` click, haptic via the `Vibrator` directly
   (added the `VIBRATE` permission — normal, non-privacy; the no-INTERNET/no-storage guarantee is unchanged).
   ToneGenerator released in `onDetachedFromWindow`.
-- **D-25 [Textfarben-Bug] text colour / D-26 mid-word bug:** the recognised-word highlight is now a `ForegroundColorSpan`
+- **D-25 [Text Colour Bug] text colour / D-26 mid-word bug:** the recognised-word highlight is now a `ForegroundColorSpan`
   (colours the text, not the background); default colour reverted to a readable medium green `#2E7D32`.
   `shouldHighlightComposing` skips the colour when a letter follows the cursor (mid-word edit), so the two
   correction characters are no longer coloured.
-- **D-29 [Satzzeichen frisst Vorschlags-Leerzeichen] punctuation eats accepted-suggestion space:** accepting a suggestion arms `pendingSuggestionSpace`;
+- **D-29 [Punctuation Eats the Suggestion Space] punctuation eats accepted-suggestion space:** accepting a suggestion arms `pendingSuggestionSpace`;
   the immediately following sentence/clause punctuation (`SPACE_EATING_PUNCTUATION` = `.,!?;:)`) deletes the
   auto-added trailing space. One-shot — cleared as soon as a letter is typed or on a new field; spaces
   before typed punctuation are never stripped in general.
-- **D-28 [Nachbar-+Distanz-2-Korrektur] proximity + distance-2 correction:** new pure `suggestion/KeyboardProximity` (QWERTZ adjacency map)
+- **D-28 [Neighbour + Distance-2 Correction] proximity + distance-2 correction:** new pure `suggestion/KeyboardProximity` (QWERTZ adjacency map)
   + `EditDistance.weightedDistance` (weighted Levenshtein). The provider's fuzzy/autocorrect matching now
   accepts a candidate up to a total cost of 2, where a neighbouring-key substitution costs 1 and any other
   sub / indel costs 2 — so `komplezz`→`komplett` (two adjacent z→t slips) is caught, while two unrelated
@@ -3694,9 +3695,9 @@ since the project has no convention of retroactively clearing it once a round is
   question: tier-3 adds context prediction on top, but typo correction must and does work offline).
 
 ### Round-2 slice 2: D-04 / D-14 / C-04 / D-21 / D-07 / A-07 (v0.7.9)
-- **D-04 [Tasten-Press-Feedback (Aufblitzen)] flash (shortened again):** `flashDurationMs` 80→45→**28 ms** (Gboard-like; §14 D-28 still flagged
+- **D-04 [Key Press Feedback (Flash)] flash (shortened again):** `flashDurationMs` 80→45→**28 ms** (Gboard-like; §14 D-28 still flagged
   it as too slow after 45, so this round goes to 28 — device-tune further if needed).
-- **D-14 [In-Tastatur-Langdruck-Feedback] in-keyboard long-press feedback:** the long-press popup now shows for **single-alternative** keys
+- **D-14 [In-Keyboard Long-Press Feedback] in-keyboard long-press feedback:** the long-press popup now shows for **single-alternative** keys
   too (umlauts, ß, AltGr, Greek tonos) — a one-cell preview bubble that confirms the press and commits on
   release, Gboard-style. `AdaptKeyboardView.popupAlternativesFor(key)` = `key.alternatives` else the single
   `key.hint`; `openPopup(key, alternatives)`; only a key with no secondary (the ?123 key) falls back to the
@@ -3705,8 +3706,8 @@ since the project has no convention of retroactively clearing it once a round is
   `c04_highlight_enabled` true), default colour a lighter green `#FF81C784` (`SuggestionConfig.DEFAULT_
   HIGHLIGHT_COLOR`, arrays green preset, pref default). NB §14 D-25 supersedes this to colour the *text*
   not the background — next round.
-- **D-21 [Tasten-Zellenabstand] key cell padding:** `gapPx` 3→**5 dp** between keys.
-- **D-07 [Beschleunigendes Backspace-Halten] faster backspace hold:** `BackspaceRepeat` tuned — INITIAL 400→260, START 200→120, MIN 45→28,
+- **D-21 [Key Cell Padding] key cell padding:** `gapPx` 3→**5 dp** between keys.
+- **D-07 [Accelerating Backspace Hold] faster backspace hold:** `BackspaceRepeat` tuned — INITIAL 400→260, START 200→120, MIN 45→28,
   ACCEL 0.82→0.78. (The word-mode "stops before the line's last word" report still needs device repro.)
 - **A-07 split-undo:** a backspace immediately after an A-05 retroactive split now rejoins the two words
   into the originally typed token — `applySplit` takes the typed token and arms the existing
@@ -3718,18 +3719,18 @@ since the project has no convention of retroactively clearing it once a round is
   navigation/gesture inset to its root (`ViewCompat.setOnApplyWindowInsetsListener`, bottom only — the
   AppCompat ActionBar handles the top), so the embedded keyboard sits above the gesture pill and
   calibration is usable. Layout root got an id (`calibration_root`).
-- **D-11/D-12 [Frühere + Fuzzy-Vorschläge] earlier + fuzzy suggestions:** `DictionarySuggestionProvider.suggestionsFor` now merges
+- **D-11/D-12 [Earlier + Fuzzy Suggestions] earlier + fuzzy suggestions:** `DictionarySuggestionProvider.suggestionsFor` now merges
   prefix completions (shown from the 1st letter) with **fuzzy neighbours** (from the 3rd letter): single
   edit / umlaut-folded matches via the new pure `suggestion/Umlaut.fold` (ä→a, ö→o, ü→u, ß→ss) + the
   existing bounded `correctionCandidates`. So a valid-but-wrong "mut" still offers "mit", "grun"→"grün",
   "defaukt"→"Default". `autocorrectFor` is likewise umlaut-aware now. (Note: a junk-in-dict word being
   highlighted as "known" — the "Defaukt was green" report — is a data issue tied to C-04, not fixed here;
   the constructive part, offering "Default", is.)
-- **D-15 [Feststell-Taste (Caps Lock)] Caps Lock:** double-tap Shift (within `DOUBLE_TAP_SHIFT_MS`=300) engages a persistent
+- **D-15 [Caps Lock] Caps Lock:** double-tap Shift (within `DOUBLE_TAP_SHIFT_MS`=300) engages a persistent
   `AdaptKeyboardView.capsLock`; a further Shift press releases it. The Shift key shows "⇪" while locked,
   letters render/commit uppercase (`isUpperArmed()` = shifted || capsLock), `consumeShift` leaves capsLock
   intact, and a new field resets it.
-- **D-19/D-20 [Seitenwechsel-Wisch] swipes:** a full-field horizontal swipe now cycles the surface/page
+- **D-19/D-20 [Page-Swipe Gesture] swipes:** a full-field horizontal swipe now cycles the surface/page
   (letters → symbols-1 → symbols-2, wrapping) via new `GestureAction.SWITCH_SURFACE_NEXT/PREV`,
   `KeyGesture.surfaceSwipe`, pure `PanelNavigation.swipePage`, and service `applySwipePage` — separate from
   the space-bar language swipe (G-01) and the backspace word-delete (G-02). D-20: the view now uses
@@ -3738,7 +3739,7 @@ since the project has no convention of retroactively clearing it once a round is
   a faint down-swipe no longer hides the keyboard.
 
 ### Device-feedback batch D-01 / D-02 / D-05 / D-06 / D-09 (v0.7.7)
-- **D-01/D-02 [Langdruck-Popup mit Alternativen] multi-alternative long-press popup:** `Key` gained `alternatives: List<String>`; a key with
+- **D-01/D-02 [Long-Press Popup with Alternatives] multi-alternative long-press popup:** `Key` gained `alternatives: List<String>`; a key with
   **≥2** alternatives opens a Gboard-style popup on long-press (finger slides to select, release commits),
   while ≤1 keeps the immediate-apply behaviour (umlauts, ß, Greek tonos). The full-stop key carries
   `KeyboardLayout.PERIOD_ALTERNATIVES` = `. ! ? , ; : - _ /` (D-02, full stop pre-selected = index 0),
@@ -3750,14 +3751,14 @@ since the project has no convention of retroactively clearing it once a round is
   `handleLongPressAlternative` → shared `commitLongPressSymbol` (letter → append into word, else
   finalise+commit like a delimiter) — the old single-secondary `handleLongPress` CHAR path was refactored
   to reuse it.
-- **D-05/D-06 [Tastenton + Haptik] optional key sound + haptics (default off):** two settings (`d05_key_sound`, `d06_key_haptics`)
+- **D-05/D-06 [Key sound + haptics] optional key sound + haptics (default off):** two settings (`d05_key_sound`, `d06_key_haptics`)
   through `RawSettings`/`AdaptSettings`/`SettingsMapper`/`SettingsStore` + a new "Tasten-Rückmeldung"
   preference category (two switches). The view holds `soundEnabled`/`hapticsEnabled` (pushed in
   `applySettings`) and fires on ACTION_DOWN: `AudioManager.playSoundEffect(FX_KEYPRESS_STANDARD)` (lazy
   AudioManager) and `performHapticFeedback(KEYBOARD_TAP)`. **No VIBRATE permission** — `performHapticFeedback`
   routes through the window system, preserving the minimal-permission stance (dropped the deprecated
   `FLAG_IGNORE_GLOBAL_SETTING` to stay warning-free).
-- **D-09 [Roh-Tipp-Aufzeichnung (Diagnose)] raw-tap recording (opt-in diagnostic):** setting `d09_record_raw_taps` (default off, in the
+- **D-09 [Raw-Tap Recording (Diagnostic)] raw-tap recording (opt-in diagnostic):** setting `d09_record_raw_taps` (default off, in the
   Kalibrierung category). Pure `touch/RawTapRecorder` + `RawTap` (unit-tested): collects
   expected-char/resolved-key/key-centre/contact-point per tap, exposes per-axis deviation, serialises to a
   TSV table (locale-independent 2-decimal coords). New view `OnRawTapListener` fires at ACTION_DOWN with the
@@ -3770,20 +3771,20 @@ since the project has no convention of retroactively clearing it once a round is
   `RawTapRecorder`, the settings mapping) are JVM-unit-tested; the view/activity glue is Android-only.
 
 ### Device-feedback batch D-03 / D-04 / D-07 / D-10 (v0.7.6)
-- **D-03 [Leertaste zeigt die Sprache] space bar shows the language:** `AdaptKeyboardView.spaceLabel` (a view property, drawn for
+- **D-03 [Space Bar Shows the Language] space bar shows the language:** `AdaptKeyboardView.spaceLabel` (a view property, drawn for
   `KeyCode.SPACE` in `labelFor`, so it survives layout rebuilds); the service pushes the current input
   language's label via `updateSpaceLabel()` → `languageLabel(activeLanguage)` ("Deutsch" / "Ελληνικά";
   "English" mapped for completeness but never the active alphabet — English is only auto-detected for
   autocorrect). Called from `onCreateInputView`, `onStartInputView` and `toggleLanguage` (G-01), so the
   label tracks the space-swipe switch. The G-01 toast now reuses `languageLabel`.
-- **D-04 [Tasten-Press-Feedback (Aufblitzen)] space bar (and every special key) flashes on press:** root cause was `pressedKeyPaint` using
+- **D-04 [Key Press Feedback (Flash)] space bar (and every special key) flashes on press:** root cause was `pressedKeyPaint` using
   `key_background_special` — the *same* colour the special keys already draw at rest, so space/shift/enter
   showed no change when pressed. Added a distinct `key_background_pressed` (#A6C8FF) colour for the pressed
   paint. Plus a **post-release flash** (`flash(key)` / `flashKey` held for `flashDurationMs` = 80 ms via
   the existing handler) so even a sub-frame quick tap is visibly acknowledged; `onDraw` highlights
   `pressedKey || flashKey`; `cancelFlash()` on the next ACTION_DOWN. Flash fires on the tap-emit path only
   (not on swipe/long-press).
-- **D-07 [Beschleunigendes Backspace-Halten] accelerating backspace-on-hold:** pure `keyboard/BackspaceRepeat` (unit-tested, 6 tests):
+- **D-07 [Accelerating Backspace Hold] accelerating backspace-on-hold:** pure `keyboard/BackspaceRepeat` (unit-tested, 6 tests):
   `INITIAL_DELAY_MS` = 400 before the first repeat, `nextDelayMs(step)` geometric decay from
   `START_DELAY_MS` 200 → floor `MIN_DELAY_MS` 45 (factor 0.82), and `deletesWord(charsDeleted)` switches to
   word-wise once `WORD_MODE_AFTER_CHARS` = 18 chars (~3 words) have gone. The view owns the timer
@@ -3793,7 +3794,7 @@ since the project has no convention of retroactively clearing it once a round is
   The service's `handleBackspaceRepeat(step)` resets on step 0, deletes composing chars first, then
   committed text char-wise (via the shared `deleteOneBefore`) and word-wise (via `WordBoundary`) past the
   threshold; `backspaceHeldChars` tracks the count.
-- **D-10 [Backspace am Eintragsanfang] backspace at start of entry:** the single-char delete path is now `deleteOneBefore(ic)` — when
+- **D-10 [Backspace at the Entry Start] backspace at start of entry:** the single-char delete path is now `deleteOneBefore(ic)` — when
   `getTextBeforeCursor(1)` is empty (cursor at the very start of the editable) it sends a real DEL key
   event (`sendDownUpKeyEvents(KeyEvent.KEYCODE_DEL)`) so the editor can join with the previous line/entry
   (Google-Keep-style), instead of the old no-op `deleteSurroundingText(1,0)`. Used by both the normal

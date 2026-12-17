@@ -9,8 +9,8 @@ root causes, rejected alternatives, and the reasoning behind each choice.
   are shared between both documents.
 - The **running build/version/test-count status** lives in
   [`AdaptKey-Progress.md`](AdaptKey-Progress.md).
-- Every `D-xxx` topic's Kurzbezeichner (short German label) lives in
-  [`AdaptKey-Topics.md`](AdaptKey-Topics.md); a topic is cited as `D-xxx (Kurzbezeichner)`.
+- Every `D-xxx` topic's short label lives in
+  [`AdaptKey-Topics.md`](AdaptKey-Topics.md); a topic is cited as `D-xxx (Short Label)`.
 - This file is deliberately never rewritten or condensed — a later entry may supersede an earlier one's
   conclusion, but the earlier entry stays as-written. Append new `## §N - ...` sections here; never edit or
   fold an existing one.
