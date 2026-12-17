@@ -135,6 +135,24 @@ class SuggestionController(private val config: SuggestionConfig) {
          * the released word's alternates are ordinary [NORMAL] chips. */
         GLIDE_CANDIDATE,
         
+        /** D-657: a just-typed digit run (or its dot spelling, "08.25") sitting directly before the
+         * caret with no delimiter typed, reformatted into a clock time ("0825" -> "08:25 Uhr"). The
+         * suffix variant, shown in the ordinary chip colour - [TIME_COMPLETION_BARE]'s twin. Built and
+         * pushed directly to the suggestion bar at the digit-commit gate (the showCursorControlHint
+         * shape - the chips are not representable through [update]/[displayed], which only ever render
+         * NORMAL/VERBATIM entries), deliberately NOT in the host's stale-bar set: the chips act on
+         * committed text, not composing, and the tap re-derives the match before ever touching the
+         * document. Tapping it deletes the typed run and commits [DisplayItem.word] verbatim - never
+         * re-capitalised (digits have no case), never learned (a time format is not a word). Offer-only
+         * by construction: nothing auto-applies, the typed run commits exactly as typed. */
+        TIME_COMPLETION,
+        
+        /** D-657: the suffix-free twin of [TIME_COMPLETION] ("0825" -> bare "08:25") - universal in
+         * every language (it only spares the colon), rendered dimmed via the host's kind palette so
+         * the two families read as separate groups (the suffix chip first, the bare chip second).
+         * Identical tap semantics. */
+        TIME_COMPLETION_BARE,
+        
         /** D-559/D-562: the feature-tip takeover chip - the suggestion bar's once-per-feature "look
          * what the app can do" announcement (first entry: the D-559 autocorrect tip), shown after the
          * install's first still-unannounced silent correction. Built by the service from the tip's

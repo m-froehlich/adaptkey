@@ -399,6 +399,13 @@ class SuggestionBarView @JvmOverloads constructor(
             // hint), deliberately not a reuse of any belegte colour (blue=verbatim, green=learned/
             // confirm, orange=loading, red=decide/blacklist).
             item.kind == SuggestionController.Kind.FEATURE_TIP -> skin.featureTipText
+            // D-657: the bare (suffix-free) time-completion chip - the quiet secondary variant of
+            // TIME_COMPLETION, in the muted query grey ("informational/quiet", the emoji-search-query
+            // chip's own semantics; the two can never share a bar). Deliberately NOT a new skin colour:
+            // the two families must read as "full form vs. bare form", not as a third colour semantic,
+            // and amber/loading orange stay reserved (D-648/D-362). The suffix variant itself keeps the
+            // ordinary chip colour (the else branch below).
+            item.kind == SuggestionController.Kind.TIME_COMPLETION_BARE -> skin.barQueryText
             else -> skin.barText
         }
     }

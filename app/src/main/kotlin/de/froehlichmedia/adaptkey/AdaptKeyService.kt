@@ -200,6 +200,7 @@ import de.froehlichmedia.adaptkey.suggestion.Suggestion
 import de.froehlichmedia.adaptkey.suggestion.SuggestionController
 import de.froehlichmedia.adaptkey.suggestion.SuggestionProvider
 import de.froehlichmedia.adaptkey.suggestion.SpeedUnitCompletion
+import de.froehlichmedia.adaptkey.suggestion.TimeCompletion
 import de.froehlichmedia.adaptkey.suggestion.TimePattern
 import de.froehlichmedia.adaptkey.theme.KeyboardSkin
 import de.froehlichmedia.adaptkey.theme.SkinResolver
@@ -6801,10 +6802,15 @@ class AdaptKeyService : InputMethodService() {
             // why the original wiring inside showNextWordPredictions() alone never fired for the reported
             // case; checked here too, where digit/punctuation commits actually land. D-376: showSpeedUnitSuggestion()
             // rides along here for the identical structural reason - see its own KDoc.
-            // D-530: one shared lookback read for both triggers - a null read behaves exactly like both
+            // D-530: one shared lookback read for all triggers - a null read behaves exactly like the
             // functions' own null reads used to (neither fires, the bar clears).
+            // D-657: showTimeCompletionSuggestion() rides along as the third sibling - a bare digit run
+            // (or its dot spelling) just before the caret offers the clock-time completion chips. The
+            // shapes are disjoint by construction: D-137 needs the typed colon plus a following
+            // whitespace, D-376 needs the trailing "km/", D-657 needs the run itself at the very end -
+            // so at most one of the three can ever fire for one lookback.
             val beforeCursor = ic.getTextBeforeCursor(TIME_LOOKBACK, 0)
-            if (beforeCursor == null || (!showTimeSuggestion(beforeCursor) && !showSpeedUnitSuggestion(beforeCursor))) {
+            if (beforeCursor == null || (!showTimeSuggestion(beforeCursor) && !showSpeedUnitSuggestion(beforeCursor) && !showTimeCompletionSuggestion(beforeCursor))) {
                 clearSuggestions()
             }            // A standalone letter-ambiguous space is a spurious space the next token may merge back onto.
             pendingMergeChar = spaceInferred
@@ -10150,6 +10156,50 @@ class AdaptKeyService : InputMethodService() {
         return true
     }
     
+    /**
+     * D-657: the digit-commit gate's third sibling - a bare digit run (or its dot spelling, "08.25")
+     * sitting directly before the caret with no delimiter typed offers the clock-time completion
+     * chips (suffix variant per [TimeCompletion], bare variant always; the suffix word comes from
+     * [de.froehlichmedia.adaptkey.language.LanguageRulesRegistry]-resolved [de.froehlichmedia.adaptkey.language.LanguageRules.timeSuggestionWord],
+     * null for a language without the convention - bare chips only). Offer-only, never autocorrect:
+     * the run itself commits exactly as typed; only a tap applies a chip, replacing the run.
+     *
+     * Pushed directly via [setSuggestionBarItems] (the [showCursorControlHint] shape - the chips'
+     * kinds are not representable through [SuggestionController.update]/displayed, which only ever
+     * render NORMAL/VERBATIM entries), with the S-04 resort runnable cancelled first (the
+     * [showTimeSuggestion] pattern - a pending re-sort rebuilds from controller state and would wipe
+     * the direct push). A stale deferred expensive pass cannot do the same: its completion is gated
+     * on `composing.toString() == input`, and composing is empty here by construction.
+     *
+     * @param beforeCursor the shared lookback read (D-530) - the text immediately before the cursor
+     * @return true when a valid in-range run was found and the bar now shows the completion chips
+     */
+    private fun showTimeCompletionSuggestion(beforeCursor: CharSequence): Boolean {
+        val suffixWord = LanguageRulesRegistry.rulesFor(activeLanguage).timeSuggestionWord()
+        val result = TimeCompletion.completionFor(beforeCursor, suffixWord) ?: return false
+        handler.removeCallbacks(resortRunnable)
+        lastTier3Result = Tier3Result.EMPTY
+        lastLlmOnlySurfaces = emptySet()
+        lastLlmCorrections = emptyMap()
+        lastCapProposal = null
+        controller.clear()
+        setSuggestionBarItems(
+            result.chips.map { chip ->
+                SuggestionController.DisplayItem(
+                    text = chip.text,
+                    kind = if (chip.bare) {
+                        SuggestionController.Kind.TIME_COMPLETION_BARE
+                    } else {
+                        SuggestionController.Kind.TIME_COMPLETION
+                    },
+                    word = chip.text
+                )
+            }
+        )
+        suggestionBar?.visibility = View.VISIBLE
+        return true
+    }
+    
     
     /**
      * D-140: what [learnWord] actually did for one word, so a later A-07 undo can reverse exactly that
@@ -11246,6 +11296,48 @@ class AdaptKeyService : InputMethodService() {
                     )
                     showNextWordPredictions()
                     armShiftForNextWord(ic)
+                }
+            }
+            
+            // D-657: a time completion chip replaces the just-typed digit run (or its dot spelling)
+            // before the caret with the formatted clock time. The match is re-derived fresh from the
+            // lookback at tap time - the merge branch's own trust pattern - and the branch only fires
+            // when the tapped text is one of the chips the CURRENT lookback still produces, so a stale
+            // tap can never rewrite unrelated text (the chips are deliberately not in
+            // STALE_BAR_WORD_KINDS: they act on committed text, not composing, and this re-derivation
+            // is their own staleness guard). Nothing is learned: the digits were never a word and the
+            // chip must not teach the dictionary a time format. The A-07 undo window arms in the
+            // COMPOUND shape - undoTyped is the digit run, which must never be re-learned as a word on
+            // revert, exactly like a compound's partial prefix; previousWord/previousPreviousWord never
+            // advanced for a standalone digit run in the first place, so the compound branch's context
+            // restore is the exact right shape. The open hyphen chain deliberately stays dropped (the
+            // head already cleared it): a time chip closing a hyphen ("Trogata-0825") is not a compound
+            // worth learning. Both chip families commit identically - only the text differs - so one
+            // branch serves TIME_COMPLETION and TIME_COMPLETION_BARE.
+            SuggestionController.Kind.TIME_COMPLETION, SuggestionController.Kind.TIME_COMPLETION_BARE -> {
+                val beforeCursor = ic.getTextBeforeCursor(TIME_LOOKBACK, 0)
+                if (beforeCursor != null) {
+                    val suffixWord = LanguageRulesRegistry.rulesFor(activeLanguage).timeSuggestionWord()
+                    val result = TimeCompletion.completionFor(beforeCursor, suffixWord)
+                    if (result != null && result.chips.any { it.text == item.word }) {
+                        val trailingSpace = suggestionTrailingSpace(ic)
+                        val typedRun = beforeCursor.takeLast(result.replaceLength).toString()
+                        ic.deleteSurroundingText(result.replaceLength, 0)
+                        ic.commitText(item.word + trailingSpace, 1)
+                        undoTyped = typedRun
+                        undoCommitted = item.word
+                        undoDelimiter = trailingSpace
+                        undoWasSplit = false
+                        undoWasCompound = true
+                        undoWasFusion = false
+                        undoLearnRecords = emptyList()
+                        undoRawCorrection = null
+                        notifySuggestionAccepted(item.word)
+                        pendingSuggestionSpace = trailingSpace.isNotEmpty()
+                        suppressNextReclaimSpaceReset = true
+                        showNextWordPredictions()
+                        armShiftForNextWord(ic)
+                    }
                 }
             }
         }
