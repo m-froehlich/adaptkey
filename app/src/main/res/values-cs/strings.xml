@@ -39,7 +39,7 @@
     <string name="d89_f08_title">Přejíždění mezi písmeny a symboly</string>
     <string name="d89_f08_desc">Přejetí doleva nebo doprava kdekoli na klávesách prochází stránku s písmeny a stránku symbolů — není třeba hledat malou klávesu «!?#».</string>
     <string name="d89_f09_title">Přepínání jazyka mezerníkem</string>
-    <string name="d89_f09_desc">Přejetím doleva nebo doprava po mezerníku změníte jazyk, ve kterém píšete.</string>
+    <string name="d89_f09_desc">Přejetím doleva nebo doprava po mezerníku změníte jazyk, ve kterém píšete — výslovná změna převezme vlastní rozvržení nového jazyka (např. QWERTZ se stane QWERTY), automatické změny rozvržení nechávají beze změny.</string>
     <string name="d89_f10_title">Přejetí pro smazání celého slova</string>
     <string name="d89_f10_desc">Přejetím doleva po klávese Backspace smažete celé předchozí slovo jedním tahem.</string>
     <string name="d89_f11_title">Přejetí dolů pro skrytí</string>
@@ -53,7 +53,7 @@
     <string name="d89_f15_title">Předvídání dalšího slova</string>
     <string name="d89_f15_desc">Lišta návrhů předpoví pravděpodobné další slovo dřív, než napíšete třeba jen jediné jeho písmeno.</string>
     <string name="d89_f16_title">Volitelná mini-AI v zařízení</string>
-    <string name="d89_f16_desc">Malý jazykový model lze jednou stáhnout a importovat, aby návrhy ještě zpřesnil — běží celý v zařízení, takže záruka offline provozu se nikdy nemění.</string>
+    <string name="d89_f16_desc">Malý jazykový model (Qwen3, ~378 MB) lze jednou stáhnout a importovat — čte celou větu a z tohoto kontextu doplňuje nebo upravuje slova. Běží celý v zařízení, takže záruka offline provozu se nikdy nemění. V současnosti je vypnutý (jeho nastavení zůstávají zašedlá) a vrátí se v budoucí aktualizaci.</string>
     <string name="d89_f17_title">Více jazyků, rozpoznávaných automaticky</string>
     <string name="d89_f17_desc">Každý nainstalovaný jazyk má vlastní slovník; napsání pěti slov po sobě v jiném jazyce automaticky přepne aktivní jazyk, navíc k ručnímu přejetí po mezerníku.</string>
     <string name="d89_f18_title">Prokazatelně offline</string>
@@ -73,7 +73,7 @@
     <string name="d89_f25_title">Navrhne chybějící mezeru ve slepených slovech</string>
     <string name="d89_f25_desc">Dvě slova napsaná bez mezery se nabídnou zpět odděleně jako běžné klepnutí na liště návrhů.</string>
     <string name="d89_f26_title">Přejetí nahoru pro další řadu</string>
-    <string name="d89_f26_desc">Přejetí nahoru po klávesnici odkryje řadu dalších akcí — panel emoji, zkratku do nastavení, živý pohled na váš osobní model zón dotyku a ruční přepínače režimu přihlašovacích údajů a URL/e-mailu, když jsou relevantní.</string>
+    <string name="d89_f26_desc">Přejetí nahoru po klávesnici odkryje řadu dalších akcí — panel emoji, zkratku do nastavení, tlačítko zapnuto/vypnuto tažení prstem, živý pohled na váš osobní model zón dotyku a ruční přepínače režimu přihlašovacích údajů a URL/e-mailu, když jsou relevantní — a při vypnuté řadě číslic přinese stejné přejetí i číslice zpět.</string>
     <string name="d89_f27_title">Záloha a obnovení nastavení</string>
     <string name="d89_f27_desc">Exportujte nastavení, uložená uživatelská jména/e-maily a vše, co se klávesnice naučila, do jediného souboru a znovu ho importujte na jiném zařízení — hesla nejsou nikdy zahrnuta, protože se nikdy neukládají.</string>
     <string name="d89_f28_title">Instalace dalších jazyků</string>
@@ -85,11 +85,11 @@
     <string name="d89_f31_title">Vložit jen první řádek nebo první kód</string>
     <string name="d89_f31_desc">Vedle vložení celé schránky mohou dva další čipy nabídnout jen její první řádek nebo první URL či kódu podobný token, kdykoli se skutečně liší od celého textu.</string>
     <string name="d89_f32_title">Vestavěná vrstva kalkulačky</string>
-    <string name="d89_f32_desc">Vlastní klávesnice kalkulačky — číslice, operátory a sin/cos/tan/log — je jedno přejetí od stránky symbolů, přičemž měna a desetinné oddělovače odpovídají místním nastavením zařízení.</string>
+    <string name="d89_f32_desc">Vlastní klávesnice kalkulačky — číslice, operátory a sin/cos/tan/log, s oddělovači měny a desetinnými podle regionálních nastavení zařízení. Otevírá se automaticky pro pole telefonu, čísla a data/času; dlouhé podržení kombinované klávesy !?# je jediná ruční cesta tam.</string>
     <string name="d89_f33_title">Dlouhý stisk Shiftu pro Caps Lock</string>
     <string name="d89_f33_desc">Podržte Shift o chvilku déle než při klepnutí a zamknete ho, místo abyste ho drželi celou větu nebo klepali před každým písmenem.</string>
     <string name="d89_f34_title">Dvojité klepnutí na Shift otočí velikost písmen slova</string>
-    <string name="d89_f34_desc">Dvakrát klepněte na Shift hned po dopsání slova a otočíte velikost jeho prvního písmene oběma směry — z velkého na malé nebo zpět — bez přepisování.</string>
+    <string name="d89_f34_desc">Dvojitým klepnutím na Shift hned po dopsaném slově překlopíte velikost jeho prvního písmene na druhou stranu — z velkého na malé nebo naopak — bez přepisování; vše, co klávesnice o slově naučila, se stěhuje spolu se změnou.</string>
     <string name="d89_f35_title">Hledání v panelu emoji psaním</string>
     <string name="d89_f35_desc">Vlastní karta hledání v panelu emoji najde odpovídající emoji, jakmile napíšete slovo, anglicky nebo německy — už žádné procházení mřížek kategorií.</string>
     <string name="d89_f36_title">Přesné ovládání kurzoru a výběru</string>
@@ -478,5 +478,23 @@
     <string name="c06_model_import_wrong_file">Tento soubor není model Qwen3 GGUF. Vyberte prosím stažený soubor modelu (začíná podpisem formátu GGUF).</string>
     <string name="c06_model_imported_freed">Model importován. Starý soubor modelu byl automaticky odstraněn (uvolněno %1$s).</string>
     <string name="c06_model_legacy_hint">Starý soubor modelu je nainstalován, ale nová běhová vrstva vyžaduje Qwen3 GGUF. Stáhněte si jej (~378 MB) a importujte - starý soubor se odstraní automaticky a jeho úložiště se uvolní.</string>
+    <string name="d89_f40_title">Vzhledy klávesnice</string>
+    <string name="d89_f40_desc">Vzhled klávesnice se stává nastavením: klasický styl AdaptKey nebo pohled v duchu Gboard s měkčími barvami, kulatějšími klávesami a akcentním Enterem — uplatněn na klávesy, řádek návrhů, extra řadu a panel emoji; pohled Gboard sleduje tmavý režim systému.</string>
+    <string name="d89_f41_title">Tipy na funkce, po jedné</string>
+    <string name="d89_f41_desc">Jakmile automatická funkce poprvé zasáhne, krátce ji ve řádku návrhů vysvětlí fialový ✨ chip — dotknutá nebo po dvou slovech sama zmizelá, nikdy vás nepřeruší; tipy na gesta následují v klidném pořadí a odkaz dole na této stránce umožní každému tipu se objevit znovu.</string>
+    <string name="d89_f42_title">Mezerník oznamuje aktualizace jazykových balíčků</string>
+    <string name="d89_f42_desc">Dokud čeká aktualizace aktivního jazyka, zbarví se mezerník do jantarova a po svém řekne „Je dostupná aktualizace“; dlouhé podržení přeskočí přímo na obrazovku jazykových balíčků a krátký zelený záblesk potvrdí úspěšnou instalaci.</string>
+    <string name="d89_f43_title">Verze a kvalita jazykových balíčků na jeden pohled</string>
+    <string name="d89_f43_desc">Každý řádek obrazovky jazykových balíčků ukazuje nainstalovanou verzi, dostupnou aktualizaci a skóre kvality rostoucí s každým slovníkovým kolem — a čerstvě nainstalovaný balíček, v němž ještě není každé zlepšení korekce, upřímně říká, že ho nemá.</string>
+    <string name="d89_f44_title">Klávesa emoji v dolní řadě</string>
+    <string name="d89_f44_desc">Hned vedle klávesy !?# nese dolní řada stránky písmen vlastní tlačítko emoji — výchozí zapnuté, přepnutelné v nastaveních.</string>
+    <string name="d89_f45_title">Okamžité symboly na tečce a čárce</string>
+    <string name="d89_f45_desc">Rychlé přejetí po klávese tečky nebo čárky hned otevře její dlouhé podržení — dosuňte na symbol a zvedněte prst, ať se napíše, bez toho, aby se do toho pletlo překlápění stránek.</string>
+    <string name="d89_f46_title">Pole hesel se nic neučí</string>
+    <string name="d89_f46_desc">V poli hesla se nikdy nic neučí, nepredvídá ani nenabízí v řádku návrhů — žádná automatická mezera po interpunkci, žádné korekce, žádné cipky z obsahu pole. Co píšete do hesla, zůstává mezi vámi a polem.</string>
+    <string name="d89_f47_title">Čipy času z holých řetězců číslic</string>
+    <string name="d89_f47_desc">Napište „0825“ — a řádek nabídne čipy, které se dají jen klepnout a přetvoří zápis na čas — holé „08:25“ a tam, kde jazyk má zavedené slovo pro čas, formu s ním; tři číslice nabízejí i matici s úvodní nulou. Přísná kontrola, nabídka jen dokud číslice stojí před kurzorem, nikdy sama od sebe, nic se neučí.</string>
+    <string name="d89_f48_title">Gramaticky přizpůsobené návrhy (mini-AI)</string>
+    <string name="d89_f48_desc">Se zapnutou mini-AI stojí okamžité slovníkové chipy ve čele, zatímco je model přizpůsobuje pádu věty („des Teufel“ → „Teufels“) a doplňuje právě psané slovo v kontextu — každá část čipu, která od modelu pochází nebo jím byla změněna, září jantarově.</string>
 </resources>
 

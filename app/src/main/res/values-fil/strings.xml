@@ -39,7 +39,7 @@
     <string name="d89_f08_title">Mag-swipe sa pagitan ng mga letra at simbolo</string>
     <string name="d89_f08_desc">Ang pag-swipe pakaliwa o pakanan kahit saan sa mga key ay dumadaan sa pahina ng letra at sa pahina ng simbolo — hindi mo na kailangang hanapin ang maliit na «!?#» key.</string>
     <string name="d89_f09_title">Pagpapalit ng wika gamit ang space bar</string>
-    <string name="d89_f09_desc">Mag-swipe pakaliwa o pakanan sa space bar para palitan ang wikang tina-type mo.</string>
+    <string name="d89_f09_desc">Mag-swipe pakaliwa o pakanan sa space bar para palitan ang wikang tina-type mo — ang sadyang pagpalit ay kumukuha ng sariling layout ng bagong wika (hal. ang QWERTZ ay nagiging QWERTY), ang mga automatic na pagpalit ay hindi humihiwalay sa layout.</string>
     <string name="d89_f10_title">Mag-swipe para burahin ang buong salita</string>
     <string name="d89_f10_desc">Mag-swipe pakaliwa sa Backspace key para burahin ang buong naunang salita sa isang galaw.</string>
     <string name="d89_f11_title">Mag-swipe pababa para itago</string>
@@ -53,7 +53,7 @@
     <string name="d89_f15_title">Hula sa susunod na salita</string>
     <string name="d89_f15_desc">Hinuhulaan ng suggestion bar ang malamang na susunod na salita bago ka pa makapag-type ng kahit isang letra nito.</string>
     <string name="d89_f16_title">Opsyonal na mini-AI sa device</string>
-    <string name="d89_f16_desc">Maaaring i-download nang isang beses ang maliit na language model at i-import para lalong pahusayin ang mga mungkahi — tumatakbo ito nang buo sa device, kaya hindi kailanman nagbabago ang garantiya ng offline.</string>
+    <string name="d89_f16_desc">Maaaring i-download nang isang beses ang maliit na language model (Qwen3, ~378 MB) at i-import — binabasa nito ang buong pangungusap at kinukumpleto o iniaangkop ang mga salita mula sa kontekstong iyon. Tumatakbo ito nang buo sa device, kaya hindi kailanman nagbabago ang garantiya ng offline. Sa ngayon naka-off ito (naka-gray ang mga setting nito) at babalik sa isang paparating na update.</string>
     <string name="d89_f17_title">Maraming wika, awtomatikong natutukoy</string>
     <string name="d89_f17_desc">Bawat naka-install na wika ay may sariling diksyunaryo; ang pagta-type ng limang magkakasunod na salita sa ibang wika ay awtomatikong nagpapalit ng aktibong wika, bukod pa sa manwal na pag-swipe sa space bar.</string>
     <string name="d89_f18_title">Napatunayang offline</string>
@@ -73,7 +73,7 @@
     <string name="d89_f25_title">Nagmumungkahi ng nawawalang espasyo sa magkakadikit na salita</string>
     <string name="d89_f25_desc">Ang dalawang salitang na-type nang walang espasyo sa pagitan ay iniaalok muli nang magkahiwalay, bilang karaniwang tap sa suggestion bar.</string>
     <string name="d89_f26_title">Mag-swipe pataas para sa dagdag na hanay</string>
-    <string name="d89_f26_desc">Ang pag-swipe pataas sa keyboard ay naglalabas ng hanay ng mga karagdagang aksyon — ang emoji panel, isang shortcut sa mga setting, isang live na tanaw ng personal mong touch-zone model, at mga manwal na toggle para sa credential at URL/email mode kapag kaugnay.</string>
+    <string name="d89_f26_desc">Ang pag-swipe pataas sa keyboard ay naglalabas ng hanay ng mga karagdagang aksyon — ang emoji panel, isang shortcut sa mga setting, isang on/off na button para sa pag-slide sa pag-type, isang live na tanaw ng personal mong touch-zone model, at mga manwal na toggle para sa credential at URL/email mode kapag kaugnay — at kapag naka-off ang number row, ibinabalik din ng parehong swipe ang mga numero.</string>
     <string name="d89_f27_title">I-back up at ibalik ang mga setting mo</string>
     <string name="d89_f27_desc">I-export ang mga setting mo, mga naka-save na username/email, at lahat ng natutunan ng keyboard sa isang file, at i-import ito muli sa ibang device — hindi kailanman isinasama ang mga password, dahil hindi kailanman iniimbak ang mga ito.</string>
     <string name="d89_f28_title">Mag-install ng karagdagang wika</string>
@@ -85,11 +85,11 @@
     <string name="d89_f31_title">I-paste lang ang unang linya o unang code</string>
     <string name="d89_f31_desc">Bukod sa pag-paste ng buong clipboard, dalawang dagdag na chip ang maaaring mag-alok ng unang linya lang nito o ng unang URL/code-like na piraso rito, tuwing talagang iba ang mga ito sa buong teksto.</string>
     <string name="d89_f32_title">Built-in na layer ng calculator</string>
-    <string name="d89_f32_desc">Isang nakalaang calculator keyboard — mga digit, operator, at sin/cos/tan/log — ay isang swipe lang mula sa pahina ng simbolo, at ang pera at decimal separator ay ayon sa locale ng device mo.</string>
+    <string name="d89_f32_desc">Isang nakalaang calculator keyboard — mga numero, operator at sin/cos/tan/log, na may currency at decimal separator ayon sa region ng device mo. Awtomatiko itong bumubukas para sa phone, number at date/time field; ang matagalang pagpindot sa pinagsamang !?# key ang tanging manwal na daan papunta roon.</string>
     <string name="d89_f33_title">Mahabang pindot sa Shift para sa Caps Lock</string>
     <string name="d89_f33_desc">Hawakan ang Shift nang bahagyang mas matagal kaysa sa tap para i-lock ito, sa halip na hawakan ito sa buong pangungusap o i-tap bago ang bawat letra.</string>
     <string name="d89_f34_title">Double-tap sa Shift para baligtarin ang laki ng letra ng salita</string>
-    <string name="d89_f34_desc">I-double-tap ang Shift kaagad pagkatapos tapusin ang salita para baligtarin ang laki ng unang letra nito sa alinmang direksyon — malaki tungo sa maliit o pabalik — nang hindi nagta-type muli ng anuman.</string>
+    <string name="d89_f34_desc">Pindutin nang dalawang beses ang Shift pagkatapos ng tapos na salita para baliktarin ang capital ng unang titik nito sa kabilang panig — mula malaki-pa-maliit o kabaliktaran — nang hindi muling nagta-type; lahat ng natutunan ng keyboard tungkol sa salita ay sumasama sa pagbaliktad.</string>
     <string name="d89_f35_title">Maghanap sa emoji panel sa pamamagitan ng pagta-type</string>
     <string name="d89_f35_desc">Ang nakalaang search tab sa emoji panel ay naghahanap ng mga tumutugmang emoji habang nagta-type ka ng salita, sa Ingles o Aleman — hindi mo na kailangang maghalungkat sa mga grid ng kategorya.</string>
     <string name="d89_f36_title">Tumpak na kontrol sa cursor at pagpili</string>
@@ -478,5 +478,23 @@
     <string name="c06_model_import_wrong_file">Ang file na iyan ay hindi Qwen3 GGUF model. Pakipiliin ang na-download na model file (nagsisimula ito sa GGUF format signature).</string>
     <string name="c06_model_imported_freed">Na-import ang model. Ang lumang model file ay awtomatikong tinanggal (%1$s ang naiwalang-baya).</string>
     <string name="c06_model_legacy_hint">May naka-install na lumang model file, ngunit kailangan ng bagong runtime ang Qwen3 GGUF. I-download ito (~378 MB) at i-import - awtomatikong aalis ang lumang file at magbabakante ang espasyo nito.</string>
+    <string name="d89_f40_title">Mga itsura ng keyboard</string>
+    <string name="d89_f40_desc">Ang itsura ng keyboard ay nagiging setting: ang klasikong AdaptKey style o isang Gboard-style na look na may mas malalambot na kulay, mas bilog na mga key, at Enter na may accent color — inilalapat sa mga key, sa suggestion bar, sa extra row, at sa emoji panel; sinusundan ng Gboard look ang dark mode ng sistema mo.</string>
+    <string name="d89_f41_title">Mga feature tip, isa-isa</string>
+    <string name="d89_f41_desc">Sa unang pagkakataong kumilos ang isang automatic na feature, maikli itong ipapaliwanag ng violetang ✨ chip sa suggestion bar — tinap o kusang nawala pagkatapos ng dalawang salita, hindi kailanman nakakagambala sa iyo; ang mga gesture tip ay susunod sa kalmadong pagkakasunod-sunod, at ang link sa dulo ng page na ito ay nagpapabalik na lumitaw muli ang bawat tip.</string>
+    <string name="d89_f42_title">Ipinaaalam ng space bar ang mga update ng language pack</string>
+    <string name="d89_f42_desc">Habang naghihintay ang update ng aktibong wika, nagiging amber ang space bar at sinasabi sa sarili nitong paraan ang "May available na update"; ang mahabang pagpindot ay tumatalon diretso sa language pack screen, at maikling berdeng kislap ang nagpapatunay ng matagumpay na pag-install.</string>
+    <string name="d89_f43_title">Mga bersyon at kalidad ng language pack sa isang sulyap</string>
+    <string name="d89_f43_desc">Bawat hanay sa language pack screen ay nagpapakita ng naka-instal na bersyon, available na update, at quality score na lumalago sa bawat dictionary round — at ang bagong naka-instal na pack na hindi pa dala ang bawat pagpapabuti sa correction ay tapat na sinasabi iyon.</string>
+    <string name="d89_f44_title">Isang emoji key sa pinakailalim na hanay</string>
+    <string name="d89_f44_desc">Sa tabi mismo ng !?# key, ang pinakailalim na hanay ng letters page ay may nakalaang emoji button — naka-on bilang default, naisasara sa settings.</string>
+    <string name="d89_f45_title">Agad-agad na simbolo sa period at comma</string>
+    <string name="d89_f45_desc">Mabilis na swipe sa period o comma key ay agad bumubukas sa long-press popup nito — dumulusong sa isang simbolo at itaas ang daliri para ma-type, nang hindi umiingit ang page swipe.</string>
+    <string name="d89_f46_title">Ang mga password field ay hindi natututo ng ano man</string>
+    <string name="d89_f46_desc">Sa isang password field, walang natututuhan, winalang-preview o inaalok sa suggestion bar — walang automatic na space pagkatapos ng bantas, walang mga correction, walang mga chip mula sa nilalaman ng field. Ang itina-type mo sa password ay nananatili sa pagitan mo at ng field.</string>
+    <string name="d89_f47_title">Mga oras-chip mula sa hubad na hanay ng mga numero</string>
+    <string name="d89_f47_desc">I-type ang "0825" at mag-aalok ang bar ng mga chip na puwedeng i-tap lang at nagreformat ng input bilang oras — ang hubad na "08:25" at, kung may conventional na oras-salita ang wika, anyo nito; tatlong numero ay nag-aalok din ng matrix na may zero sa unahan. Mahigpit na pagpapatunay, inaalok lang habang nasa harap ng cursor ang mga numero, hindi kailanman ginagawa mag-isa, walang natututuhan.</string>
+    <string name="d89_f48_title">Mga mungkahing iniaayos nang grammatical (mini-AI)</string>
+    <string name="d89_f48_desc">Kapag naka-on ang mini-AI, ang mga instant dictionary chip ay nasa unahan habang iniaangkop ng modelo ang mga ito sa grammatical case ng pangungusap ("des Teufel" → "Teufels") at kinukumpleto ang salitang itina-type sa konteksto nito — bawat bahagi ng chip na nagmula sa modelo o binago nito ay lumilitaw na amber.</string>
 </resources>
 

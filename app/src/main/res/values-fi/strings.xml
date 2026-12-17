@@ -39,7 +39,7 @@
     <string name="d89_f08_title">Pyyhkäisy kirjainten ja symbolien välillä</string>
     <string name="d89_f08_desc">Vasemmalle tai oikealle pyyhkäisy mistä tahansa näppäinten kohdasta selaa kirjainsivun ja symbolisivun — pientä «!?#»-näppäintä ei tarvitse etsiä.</string>
     <string name="d89_f09_title">Kielen vaihto välilyöntinäppäimellä</string>
-    <string name="d89_f09_desc">Pyyhkäise välilyöntinäppäimellä vasemmalle tai oikealle vaihtaaksesi kirjoituskieltä.</string>
+    <string name="d89_f09_desc">Pyyhkäise välilyöntinäppäimellä vasemmalle tai oikealle vaihtaaksesi kirjoituskieltä — tahallinen vaihto ottaa uuden kielen oman näppäinasettelun (esim. QWERTZ muuttuu QWERTYksi), automaattiset vaihdot jättävät asettelun ennalleen.</string>
     <string name="d89_f10_title">Pyyhkäisy koko sanan poistamiseksi</string>
     <string name="d89_f10_desc">Pyyhkäise Askelpalautin-näppäimellä vasemmalle poistaaksesi koko edellisen sanan yhdellä liikkeellä.</string>
     <string name="d89_f11_title">Alaspäin pyyhkäisy piilottamiseen</string>
@@ -53,7 +53,7 @@
     <string name="d89_f15_title">Seuraavan sanan ennustus</string>
     <string name="d89_f15_desc">Ehdotuspalkki ennustaa todennäköisen seuraavan sanan ennen kuin olet kirjoittanut siitä yhtään kirjainta.</string>
     <string name="d89_f16_title">Valinnainen laitteella toimiva minitekoäly</string>
-    <string name="d89_f16_desc">Pienen kielimallin voi ladata kerran ja tuoda ehdotusten terävöittämiseksi — se toimii kokonaan laitteella, joten offline-takuu ei koskaan muutu.</string>
+    <string name="d89_f16_desc">Pienen kielimallin (Qwen3, ~378 Mt) voi ladata kerran ja tuoda — se lukee koko virkkeen ja täydentää tai sovittaa sanoja sen kontekstista. Se toimii kokonaan laitteella, joten offline-takuu ei koskaan muutu. Tällä hetkellä se on pois päältä (sen asetukset pysyvät haraamina) ja palaa tulevassa päivityksessä.</string>
     <string name="d89_f17_title">Useita kieliä, tunnistetaan automaattisesti</string>
     <string name="d89_f17_desc">Jokaisella asennetulla kielellä on oma sanakirjansa; viiden peräkkäisen sanan kirjoittaminen toisella kielellä vaihtaa aktiivisen kielen automaattisesti, käsin tehtävän välilyöntinäppäimen pyyhkäisyn lisäksi.</string>
     <string name="d89_f18_title">Todistettavasti offline</string>
@@ -73,7 +73,7 @@
     <string name="d89_f25_title">Ehdottaa puuttuvan välilyönnin yhteenkirjoitetuissa sanoissa</string>
     <string name="d89_f25_desc">Kaksi ilman välilyöntiä kirjoitettua sanaa tarjotaan takaisin erillään, tavallisena ehdotuspalkin napautuksena.</string>
     <string name="d89_f26_title">Ylöspäin pyyhkäisy lisärivin esiin</string>
-    <string name="d89_f26_desc">Ylöspäin pyyhkäisy näppäimistöllä paljastaa lisätoimintojen rivin — emojipaneelin, asetuspikakuvakkeen, reaaliaikaisen näkymän henkilökohtaiseen kosketusvyöhykemalliisi sekä käsikäyttöiset kytkimet tunnistautumistietojen ja URL/sähköposti-tilan käyttöön, kun ne ovat olennaisia.</string>
+    <string name="d89_f26_desc">Ylöspäin pyyhkäisy näppäimistöllä paljastaa lisätoimintojen rivin — emojipaneelin, asetuspikakuvakkeen, liukukirjoituksen päälle/pois-painikkeen, reaaliaikaisen näkymän henkilökohtaiseen kosketusvyöhykemalliisi sekä käsikäyttöiset kytkimet tunnistautumistietojen ja URL/sähköposti-tilan käyttöön, kun ne ovat olennaisia — ja numerorivin ollessa pois päältä sama pyyhkäisy tuo myös numerot takaisin.</string>
     <string name="d89_f27_title">Asetusten varmuuskopiointi ja palautus</string>
     <string name="d89_f27_desc">Vie asetuksesi, tallennetut käyttäjätunnukset/sähköpostiosoitteet ja kaikki, mitä näppäimistö on oppinut, yhteen tiedostoon ja tuo se uudelleen toisella laitteella — salasanoja ei koskaan sisällytetä, koska niitä ei koskaan tallenneta.</string>
     <string name="d89_f28_title">Lisäkielien asentaminen</string>
@@ -85,11 +85,11 @@
     <string name="d89_f31_title">Liitä vain ensimmäinen rivi tai ensimmäinen koodi</string>
     <string name="d89_f31_desc">Koko leikepöydän liittämisen lisäksi kaksi lisäsirua voi tarjota vain sen ensimmäisen rivin tai siinä olevan ensimmäisen URL:n/koodimaisen palan, aina kun ne todella eroavat koko tekstistä.</string>
     <string name="d89_f32_title">Sisäänrakennettu laskintaso</string>
-    <string name="d89_f32_desc">Oma laskinnäppäimistö — numerot, operaattorit ja sin/cos/tan/log — on yhden pyyhkäisyn päässä symbolisivulta, ja valuutta ja desimaalierottimet noudattavat laitteesi omia aluekieliasetuksia.</string>
+    <string name="d89_f32_desc">Erillinen laskinnäppäimistö — numerot, operaattorit ja sin/cos/tan/log, laitteen alueasetusten mukaisilla valuta- ja desimaalierottimilla. Se avautuu automaattisesti puhelin-, numero- ja päivä/aika-kentille; pitkä painallus yhdistetyllä !?#-näppäimellä on ainoa käsin tie sinne.</string>
     <string name="d89_f33_title">Shiftin pitkä painallus Caps Lockille</string>
     <string name="d89_f33_desc">Pidä Shiftiä hetki napautusta pidempään lukitaksesi sen sen sijaan, että pitäisit sitä painettuna koko lauseen ajan tai napauttaisit sitä ennen jokaista kirjainta.</string>
     <string name="d89_f34_title">Shiftin kaksoisnapautus kääntää sanan kirjainkoon</string>
-    <string name="d89_f34_desc">Napauta Shiftiä kahdesti heti sanan valmistuttua kääntääksesi sen ensimmäisen kirjaimen kirjainkoon molempiin suuntiin — isosta pieneen tai takaisin — kirjoittamatta mitään uudelleen.</string>
+    <string name="d89_f34_desc">Napauta kahdesti Shiftiä heti valmiin sanan jälkeen kääntääksesi sen ensimmäisen kirjaimen suuraamuksen toiselle puolelle — suuraimesta pienaimeen tai päinvastoin — kirjoittamatta uudelleen; kaikki mitä näppäimistö on sanasta oppinut, muuttaa mukana käänteessä.</string>
     <string name="d89_f35_title">Emojipaneelin haku kirjoittamalla</string>
     <string name="d89_f35_desc">Emojipaneelin oma hakuvälilehti löytää sopivat emojit, kun kirjoitat niille sanan, englanniksi tai saksaksi — ei enää kategoriaruudukoiden selailua.</string>
     <string name="d89_f36_title">Tarkka kohdistimen ja valinnan hallinta</string>
@@ -478,5 +478,23 @@
     <string name="c06_model_import_wrong_file">Tuo tiedosto ei ole Qwen3 GGUF -malli. Valitse lataamasi mallitiedosto (se alkaa GGUF-muodon tunnisteella).</string>
     <string name="c06_model_imported_freed">Malli tuotu. Vanha mallitiedosto poistettiin automaattisesti (%1$s vapautui).</string>
     <string name="c06_model_legacy_hint">Vanha mallitiedosto on asennettu, mutta uusi ajomoottori tarvitsee Qwen3 GGUF -mallin. Lataa se (~378 MB) ja tuo se - vanha tiedosto poistetaan automaattisesti ja sen tila vapautuu.</string>
+    <string name="d89_f40_title">Näppäimistön ulkoasut</string>
+    <string name="d89_f40_desc">Näppäimistön ulkonäkö muuttuu asetukseksi: klassinen AdaptKey-tyyli tai Gboard-tyylinen ilme pehmeämmillä väreillä, pyöreämmillä näppäimillä ja aksentinvärisellä Enterillä — sovellettuna näppäimiin, ehdotusriviin, lisäriviin ja emojipaneeliin; Gboard-ilme seuraa järjestelmän tummaa tilaa.</string>
+    <string name="d89_f41_title">Ominaisuusvihjeet, yksi kerrallaan</string>
+    <string name="d89_f41_desc">Heti kun automaattinen ominaisuus iskee ensimmäistä kertaa, violetti ✨-siru selittää sen lyhyesti ehdotusrivillä — napautettu tai itsestään kadonnut kahden sanan jälkeen, koskaan keskeyttämättä sinua; ele-vihjeet seuraavat rauhallisessa järjestyksessä, ja tämän sivun alalaidan linkki antaa jokaisen vihjeen ilmestyä uudelleen.</string>
+    <string name="d89_f42_title">Välilyönti ilmoittaa kielipakettien päivityksistä</string>
+    <string name="d89_f42_desc">Kun aktiivisen kielen päivitys odottaa, välilyönti muuttuu meripihkankeltaiseksi ja sanoo omalla tavallaan "Päivitys saatavilla"; pitkä painallus hyppää suoraan kielipakettinäkymään, ja lyhyt vihreä välähdys vahvistaa onnistuneen asennuksen.</string>
+    <string name="d89_f43_title">Kielipakettien versiot ja laatu yhdellä silmäyksellä</string>
+    <string name="d89_f43_desc">Jokainen rivi kielipakettinäkymässä näyttää asennetun version, saatavan päivityksen ja laatupisteen, joka kasvaa jokaisella sanakirjakierroksella — ja tuore asennettu paketti, jossa ei vielä ole jokaista korjausparannusta, sanoo sen rehellisesti.</string>
+    <string name="d89_f44_title">Emoji-näppäin alimmalla rivillä</string>
+    <string name="d89_f44_desc">Juuri !?#-näppäimen vieressä alin rivi kirjainsivulla kantaa erillisen emoji-painikkeen — oletuksena päällä, vaihdettavissa asetuksissa.</string>
+    <string name="d89_f45_title">Välittömät symbolit pisteellä ja pilkulla</string>
+    <string name="d89_f45_desc">Nopea pyyhkäisy piste- tai pilkkunäppäimellä avaa heti sen pitkän painalluksen valikon — liu\'u symboliin ja nosta sormi kirjoittaaksesi sen, ilman että sivunpyyhkäisy sekaantuu.</string>
+    <string name="d89_f46_title">Salasanakentät eivät opi mitään</string>
+    <string name="d89_f46_desc">Salasanakentässä ei koskaan opita mitään, näytetä esikatselua tai tarjota ehdotusrivillä — ei automaattista välilyöntiä välimerkkien jälkeen, ei korjauksia, ei siruja kentän sisällöstä. Mitä kirjoitat salasanaan, jää sinun ja kentän välille.</string>
+    <string name="d89_f47_title">Aika-sirut pelkistä numerosarjoista</string>
+    <string name="d89_f47_desc">Kirjoita "0825" ja rivi tarjoaa vain napautettavia siruja, jotka muotoilevat sen ajaksi — paljan "08:25" ja, missä kielellä on tavanomainen aika-sana, muoto sen kanssa; kolme numeroa tarjoavat myös matriisin johtavalla nollalla. Tiukka tarkistus, tarjotaan vain kun numerot ovat kohdistimen edessä, ei koskaan itsestään, mitään ei opita.</string>
+    <string name="d89_f48_title">Kieliopillisesti sovitetut ehdotukset (mini-AI)</string>
+    <string name="d89_f48_desc">Mini-AI:n päällä ollessa välittömät sanakirjasirut ovat ensin, kun malli sovittaa niitä virkkeen sijamuotoon ("des Teufel" → "Teufels") ja täydentää kirjoitettavaa sanaa kontekstissa — jokainen sirun osa, joka tulee mallista tai on sen muuttama, näkyy meripihkanvärisenä.</string>
 </resources>
 

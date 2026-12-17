@@ -58,7 +58,7 @@
     <string name="d89_f08_title">Swipe between letters and symbols</string>
     <string name="d89_f08_desc">A left/right swipe anywhere on the keys cycles through the letter page and the special-characters page — no need to reach for the small "!?#" key.</string>
     <string name="d89_f09_title">Space-bar language switch</string>
-    <string name="d89_f09_desc">Swipe left or right on the space bar to switch which language you\'re typing in.</string>
+    <string name="d89_f09_desc">Swipe left or right on the space bar to switch which language you\'re typing in — an explicit switch brings the new language\'s own keyboard layout along (QWERTZ to QWERTY, for example), while automatic switches keep the layout unchanged.</string>
     <string name="d89_f10_title">Swipe to delete a whole word</string>
     <string name="d89_f10_desc">Swipe left on the backspace key to delete the entire previous word in one motion.</string>
     <string name="d89_f11_title">Swipe down to dismiss</string>
@@ -72,7 +72,7 @@
     <string name="d89_f15_title">Next-word prediction</string>
     <string name="d89_f15_desc">The suggestion bar predicts a likely next word before you\'ve typed a single letter of it.</string>
     <string name="d89_f16_title">Optional on-device mini-AI</string>
-    <string name="d89_f16_desc">A small language model can be downloaded once and imported to sharpen suggestions further — it runs entirely on the device, so the offline guarantee never changes.</string>
+    <string name="d89_f16_desc">A small language model (Qwen3, ~378 MB) can be downloaded once and imported — it reads the whole sentence and completes or adjusts words from that context. It runs entirely on the device, so the offline guarantee never changes. It is currently switched off (its settings stay grayed out) and will return in a future update.</string>
     <string name="d89_f17_title">Multiple languages, detected automatically</string>
     <string name="d89_f17_desc">Every installed language has its own dictionary; typing five consecutive words in a different one switches the active language automatically, on top of the manual space-bar swipe.</string>
     <string name="d89_f18_title">Provably offline</string>
@@ -93,7 +93,7 @@
     <string name="d89_f25_title">Suggests the missing space in run-together words</string>
     <string name="d89_f25_desc">Two words typed without a space in between are offered back apart, as a normal suggestion-bar tap.</string>
     <string name="d89_f26_title">Swipe up for the extra row</string>
-    <string name="d89_f26_desc">An upward swipe on the keyboard reveals a row of extra actions — the emoji panel, a settings shortcut, a live view of your personal touch-zone model, and manual toggles for credential and URL/email mode when they\'re relevant.</string>
+    <string name="d89_f26_desc">An upward swipe on the keyboard reveals a row of extra actions — the emoji panel, a settings shortcut, a glide-typing on/off button, a live view of your personal touch-zone model, and manual toggles for credential and URL/email mode when they\'re relevant — and, with the number row switched off, it brings the digits row back as well.</string>
     <string name="d89_f27_title">Back up and restore your settings</string>
     <string name="d89_f27_desc">Export your settings, saved usernames/emails, and everything the keyboard has learned to a single file, and import it again on another device — passwords are never included, since they\'re never stored in the first place.</string>
     <string name="d89_f28_title">Install additional languages</string>
@@ -105,11 +105,11 @@
     <string name="d89_f31_title">Paste just the first line or the first code</string>
     <string name="d89_f31_desc">Alongside pasting the whole clipboard, two extra chips can offer just its first line or the first URL/code-like token found in it, whenever those actually differ from the full text.</string>
     <string name="d89_f32_title">Built-in calculator layer</string>
-    <string name="d89_f32_desc">A dedicated calculator keyboard — digits, operators, and sin/cos/tan/log — is one swipe away from the symbol page, currency and decimal separators matching your device\'s own locale.</string>
+    <string name="d89_f32_desc">A dedicated calculator keyboard — digits, operators, and sin/cos/tan/log, with currency and decimal separators matching your device\'s own locale. It opens automatically for phone, number and date/time fields; a long-press on the combined !?# key is the one manual way in.</string>
     <string name="d89_f33_title">Long-press Shift for Caps Lock</string>
     <string name="d89_f33_desc">Hold Shift a moment longer than a tap to lock it on, instead of holding it through a whole sentence or tapping it before every letter.</string>
     <string name="d89_f34_title">Double-tap Shift to flip a word\'s capitalisation</string>
-    <string name="d89_f34_desc">Double-tap Shift right after finishing a word to flip its first letter\'s case either way — upper to lower or back again — without retyping anything.</string>
+    <string name="d89_f34_desc">Double-tap Shift right after finishing a word to flip its first letter\'s case either way — upper to lower or back again — without retyping anything; everything the keyboard has learned about the word moves along with the flip.</string>
     <string name="d89_f35_title">Search the emoji panel by typing</string>
     <string name="d89_f35_desc">A dedicated search tab in the emoji panel finds matching emoji as you type a word for it, in English or German — no more hunting through category grids.</string>
     <string name="d89_f36_title">Precise cursor and selection control</string>
@@ -557,6 +557,25 @@
     <string name="d89_f39_title">Glide typing</string>
     <string name="d89_f39_desc">Optional: draw a word in one continuous stroke across the letters, and the best match is typed for you - with dictionary, diacritic folding and personal context. Off by default.</string>
     <string name="d89_footer_note">Note: since the alternative key-assignment reform, the letters page makes practically all relevant characters directly available - dual-corner keys, the digits row with its own symbols, and the long-press popups included - so everyday typing never needs a trip to the special-character pages.</string>
+    <!-- D-658: the catalog's next refresh - everything user-facing added since the D-516 glide entry through D-657. -->
+    <string name="d89_f40_title">Keyboard skins</string>
+    <string name="d89_f40_desc">The keyboard\'s look is a setting: the classic AdaptKey style or a Gboard-style look with softer colours, rounder keys and an accent-coloured Enter key — applied across the keys, suggestion bar, extra row and emoji panel, the Gboard look following your system\'s dark mode.</string>
+    <string name="d89_f41_title">Feature tips, one at a time</string>
+    <string name="d89_f41_desc">Whenever an automatic feature fires for the first time, a violet ✨ chip briefly explains it in the suggestion bar — tapped away or gone on its own after two words, never interrupting you; gesture tips follow in a calm sequence, and the link at the bottom of this page lets every tip appear again.</string>
+    <string name="d89_f42_title">The space bar announces language-pack updates</string>
+    <string name="d89_f42_desc">While an update for the active language is waiting, the space bar turns amber and says "Update available" in its own words; a long-press jumps straight into the language-packs screen, and a brief green flash confirms a successful install.</string>
+    <string name="d89_f43_title">Language-pack versions and quality at a glance</string>
+    <string name="d89_f43_desc">Every row in the language-packs screen shows its installed version, the available update and a quality score that grows with each dictionary round — and a freshly installed pack that does not yet carry every correction improvement says so honestly.</string>
+    <string name="d89_f44_title">An emoji key on the bottom row</string>
+    <string name="d89_f44_desc">Right beside the !?# key, the letters page\'s bottom row carries a dedicated emoji button — on by default, switchable in settings.</string>
+    <string name="d89_f45_title">Instant symbols on period and comma</string>
+    <string name="d89_f45_desc">A quick swipe on the period or comma key opens its long-press popup at once — slide onto a symbol and lift to type it, without the page-swipe getting in the way.</string>
+    <string name="d89_f46_title">Password fields learn nothing</string>
+    <string name="d89_f46_desc">In a password field, nothing is ever learned, previewed or offered in the suggestion bar — no automatic space after punctuation, no corrections, no chips from the field\'s contents. What you type into a password stays between you and the field.</string>
+    <string name="d89_f47_title">Clock-time chips for bare digit runs</string>
+    <string name="d89_f47_desc">Type "0825" and the bar offers tap-only chips that reformat it into a clock time — the bare "08:25", plus, where the language has a convention, forms like "08:25 Uhr"; three digits offer the zero-padded matrix as well. Strictly validated, offered only while the digits sit before the caret, never applied on its own, nothing learned.</string>
+    <string name="d89_f48_title">Grammatically adjusted suggestions (mini-AI)</string>
+    <string name="d89_f48_desc">With the mini-AI enabled, the instant dictionary chips stand first while the model adjusts them to the sentence\'s grammatical case ("des Teufel" → "Teufels") and completes the word being typed in context — every part of a chip that comes from, or was changed by, the model renders amber.</string>
     <!-- Settings hierarchy: root entries (titles reuse cat_*) and their content summaries. -->
     <string name="settings_screen_backup_diagnostics_title">Backup &amp; diagnostics</string>
     <string name="settings_screen_calibration_summary">Typing style calibration, touch learning</string>

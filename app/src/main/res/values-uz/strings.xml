@@ -39,7 +39,7 @@
     <string name="d89_f08_title">Harflar va belgilar orasida surish</string>
     <string name="d89_f08_desc">Tugmalarning istalgan joyida chapga yoki o‘ngga surish harflar sahifasi va belgilar sahifasi orasida almashtiradi — kichik «!?#» tugmasini qidirish shart emas.</string>
     <string name="d89_f09_title">Probel tugmasi bilan til almashtirish</string>
-    <string name="d89_f09_desc">Yozish tilini almashtirish uchun probel tugmasida chapga yoki o‘ngga suring.</string>
+    <string name="d89_f09_desc">Yozish tilini almashtirish uchun probel tugmasida chapga yoki o‘ngga suring — atayliq almashish yangi tilning o‘z klaviatura tartibini oladi (mas. QWERTZ, QWERTY bo‘ladi), avtomatik almashishlar tartibga tegilmaydi.</string>
     <string name="d89_f10_title">Butun so‘zni o‘chirish uchun surish</string>
     <string name="d89_f10_desc">Oldingi butun so‘zni bir harakatda o‘chirish uchun Backspace tugmasida chapga suring.</string>
     <string name="d89_f11_title">Yashirish uchun pastga surish</string>
@@ -53,7 +53,7 @@
     <string name="d89_f15_title">Keyingi so‘zni bashorat qilish</string>
     <string name="d89_f15_desc">Takliflar paneli siz hali bitta harf ham yozmasdan keyingi ehtimoliy so‘zni bashorat qiladi.</string>
     <string name="d89_f16_title">Qurilmadagi ixtiyoriy mini-AI</string>
-    <string name="d89_f16_desc">Kichik til modelini bir marta yuklab olib import qilish mumkin, shunda takliflar yanada aniqroq bo‘ladi — u butunlay qurilmada ishlaydi, shuning uchun oflayn kafolat hech qachon o‘zgarmaydi.</string>
+    <string name="d89_f16_desc">Kichik til modelini (Qwen3, ~378 MB) bir marta yuklab olib import qilish mumkin — u butun gapni o‘qiydi va shu kontekstdan so‘zlarni to‘ldiradi yoki moslashtiradi. U butunlay qurilmada ishlaydi, shuning uchun oflayn kafolat hech qachon o‘zgarmaydi. Hozircha o‘chirilgan (sozlamalari kulrang qoladi) va kelgusi yangilanishda qaytadi.</string>
     <string name="d89_f17_title">Ko‘p til, avtomatik aniqlanadi</string>
     <string name="d89_f17_desc">Har bir o‘rnatilgan tilning o‘z lug‘ati bor; boshqa tilda ketma-ket beshta so‘z yozish probel tugmasida qo‘lda surishga qo‘shimcha ravishda faol tilni avtomatik almashtiradi.</string>
     <string name="d89_f18_title">Tasdiqlangan oflayn ishlash</string>
@@ -73,7 +73,7 @@
     <string name="d89_f25_title">Yopishib qolgan so‘zlarda yetishmayotgan probelni taklif qiladi</string>
     <string name="d89_f25_desc">Orasida probel yo‘q holda yozilgan ikki so‘z takliflar panelidagi oddiy bosish sifatida qayta alohida taklif qilinadi.</string>
     <string name="d89_f26_title">Qo‘shimcha qator uchun yuqoriga surish</string>
-    <string name="d89_f26_desc">Klaviaturada yuqoriga surish qo‘shimcha amallar qatorini ochadi — emoji paneli, sozlamalarga tezkor yo‘l, shaxsiy bosish zonalari modelingizning jonli ko‘rinishi va tegishli bo‘lganda hisob ma’lumotlari hamda URL/e-pochta rejimlari uchun qo‘lda almashtirgichlar.</string>
+    <string name="d89_f26_desc">Klaviaturada yuqoriga surish qo‘shimcha amallar qatorini ochadi — emoji paneli, sozlamalarga tezkor yo‘l, sirtmaslab yozishni yoqish/o‘chirish tugmasi, shaxsiy bosish zonalari modelingizning jonli ko‘rinishi va tegishli bo‘lganda hisob ma’lumotlari hamda URL/e-pochta rejimlari uchun qo‘lda almashtirgichlar — va raqamlar qatori o‘chirilgan bo‘lsa, xuddi shu surish raqamlarni ham qaytaradi.</string>
     <string name="d89_f27_title">Sozlamalaringizni zaxiralash va tiklash</string>
     <string name="d89_f27_desc">Sozlamalaringizni, saqlangan foydalanuvchi nomlari/e-pochtalarni va klaviatura o‘rgangan hamma narsani bitta faylga eksport qiling va boshqa qurilmaga import qiling — parollar hech qachon kiritilmaydi, chunki hech qachon saqlanmaydi.</string>
     <string name="d89_f28_title">Qo‘shimcha tillarni o‘rnatish</string>
@@ -85,11 +85,11 @@
     <string name="d89_f31_title">Faqat birinchi qator yoki birinchi kodni qo‘yish</string>
     <string name="d89_f31_desc">Butun almashish buferini qo‘yishdan tashqari, ikkita qo‘shimcha chip uning faqat birinchi qatorini yoki undagi birinchi URL/kodga o‘xshash qismni taklif qilishi mumkin — har safar ular to‘liq matndan haqiqatan farq qilganda.</string>
     <string name="d89_f32_title">O‘rnatilgan kalkulyator qatlami</string>
-    <string name="d89_f32_desc">Maxsus kalkulyator klaviaturasi — raqamlar, operatorlar va sin/cos/tan/log — belgilar sahifasidan bir surish masofasida, valyuta va o‘nli ajratgich esa qurilmangiz mintaqaviy sozlamalariga mos.</string>
+    <string name="d89_f32_desc">Maxsus kalkulyator klaviaturasi — raqamlar, operatorlar va sin/cos/tan/log, qurilmangiz mintaqa sozlamalariga mos valyuta va o‘nlik ajratgichlari bilan. Telefon, raqam va sana/vaqt maydonlari uchun avtomatik ochiladi; birlashtirilgan !?# tugmasini uzoq bosish u yerga boradigan yagona qo‘l yo‘li.</string>
     <string name="d89_f33_title">Caps Lock uchun Shift’ni uzoq bosish</string>
     <string name="d89_f33_desc">Shift’ni butun gap davomida ushlab turish yoki har bir harfdan oldin bosish o‘rniga, uni qulflash uchun oddiy bosishdan sal uzoqroq ushlab turing.</string>
     <string name="d89_f34_title">So‘z registrini almashtirish uchun Shift’ni ikki marta bosing</string>
-    <string name="d89_f34_desc">So‘zni tugatgandan so‘ng darhol Shift’ni ikki marta bosib, uning birinchi harfi registrini har ikki yo‘nalishda almashtiring — bosh harfdan kichigiga yoki aksincha — hech narsani qayta yozmasdan.</string>
+    <string name="d89_f34_desc">Yozib bo‘lingan so‘zdan keyin darhol Shift\'ga ikki marta bosish uning birinchi harfining bosh harfini ikkinchi tomonga buradi — boshdan kichikka yoki aksincha — qayta yozmasdan; klaviatura so‘z haqida o‘rgangan hamma narsa o‘zgarish bilan birga ko‘chadi.</string>
     <string name="d89_f35_title">Emoji panelida yozib qidirish</string>
     <string name="d89_f35_desc">Emoji panelidagi maxsus qidiruv yorlig‘i ingliz yoki nemis tilida so‘z yozganingizda mos emojilarni topadi — endi kategoriya to‘rlarini titkilash shart emas.</string>
     <string name="d89_f36_title">Aniq kursor va tanlash boshqaruvi</string>
@@ -478,5 +478,23 @@
     <string name="c06_model_import_wrong_file">Bu fayl Qwen3 GGUF modeli emas. Iltimos, yuklab olingan model faylini tanlang (u GGUF format imzosi bilan boshlanadi).</string>
     <string name="c06_model_imported_freed">Model import qilindi. Eski model fayli avtomatik olib tashlandi (%1$s bolshatildi).</string>
     <string name="c06_model_legacy_hint">Eski model fayli ornatilgan, ammo yangi bajarish yadrosi Qwen3 GGUF talab qiladi. Uni (~378 MB) yuklab olib, import qiling - eski fayl avtomatik olib tashlanadi va joyi bolshatiladi.</string>
+    <string name="d89_f40_title">Klaviatura ko‘rinishlari</string>
+    <string name="d89_f40_desc">Klaviaturaning ko‘rinishi sozlamaga aylanadi: klassik AdaptKey uslubi yoki yumshoqroq ranglar, yumaloqroq tugmalar va urg‘u rangli Enter bilan Gboard uslubidagi ko‘rinish — tugmalarga, takliflar satriga, qo‘shimcha qatorga va emoji paneliga qo‘llanadi; Gboard ko‘rinishi tizimingiz qora rejimini ergashtiradi.</string>
+    <string name="d89_f41_title">Funksiya maslahatlari, birma-bir</string>
+    <string name="d89_f41_desc">Avtomatik funksiya birinchi marta ishga tushganida, binafsha ✨ chip uni takliflar satrida qisqacha tushuntiradi — bosilgan yoki ikki so‘zdan keyin o‘zi yo‘qolgan, sizni hech qachon uzluqsiz; imo-ishora maslahatlari tinch tartibda keladi va bu sahifa pastidagi havola har maslahat yana paydo bo‘lishiga imkon beradi.</string>
+    <string name="d89_f42_title">Probel tugmasi til paketi yangilanishlarini xabar qiladi</string>
+    <string name="d89_f42_desc">Faqt tilning yangilanishi kutayotganida probel tugmasi kahraboiy rangga aylanadi va o‘z tilida "Yangilanish mavjud" deydi; uzoq bosish to‘g‘ridan-to‘g‘ri til paketlari ekraniga o‘tadi, qisqa yashil porlash muvaffaqiyatli o‘rnatilishni tasdiqlaydi.</string>
+    <string name="d89_f43_title">Til paketi versiyalari va sifati bir nigohda</string>
+    <string name="d89_f43_desc">Til paketlari ekranning har qatori o‘rnatilgan versiyani, mavjud yangilanishni va har lug‘at raundi bilan o‘sadigan sifat bahosini ko‘rsatadi — va hali har tuzatish yaxshilanishini olib yurmaydigan yangi o‘rnatilgan paket buni rostlab aytadi.</string>
+    <string name="d89_f44_title">Pastki qatordagi emoji tugmasi</string>
+    <string name="d89_f44_desc">Aynan !?# tugmasi yonida harflar sahifasining pastki qatori alohida emoji tugmasini olib yuradi — standart bo‘yicha yoqilgan, sozlamalardan almashtiriladi.</string>
+    <string name="d89_f45_title">Nuqta va vergulda zudlik bilan belgilar</string>
+    <string name="d89_f45_desc">Nuqta yoki vergul tugmasida tez surish uning uzoq bosish oynasini zud bilan ochadi — belgigacha suring va yozishi uchun barmog‘ingizni ko‘taring; sahifa surishi aralashmasin.</string>
+    <string name="d89_f46_title">Parol maydonlari hech narsani o‘rganmaydi</string>
+    <string name="d89_f46_desc">Parol maydonida hech narsa hech qachon o‘rganilmaydi, oldindan ko‘rsatilmaydi va takliflar satrida taklif qilinmaydi — tinish belgilaridan keyin avtomatik probel yo‘q, tuzatishlar yo‘q, maydon mazmunidan chip yo‘q. Parolga yozgan narsangiz siz bilan maydon oralig‘ida qoladi.</string>
+    <string name="d89_f47_title">Yalang‘och raqam qatorlaridan soat chipi</string>
+    <string name="d89_f47_desc">"0825" yozing; satri faqat bosiladigan va kiritishni soat shakliga aylantiruvchi chipni taklif qiladi — yalang‘och "08:25" va tilda soat so‘zi odati bo‘lsa uning shakli; uch raqam boshidagi nolli matritsani ham taklif qiladi. Qat’iy tekshiruv, raqamlar kursordan oldin turganda taklif, hech qachon o‘z-o‘zidan qo‘llanilmaydi, hech narsa o‘rganilmaydi.</string>
+    <string name="d89_f48_title">Grammatik jihatdan moslashtirilgan takliflar (mini-AI)</string>
+    <string name="d89_f48_desc">Mini-AI yoqilganda zudlik bilan lug‘at chiplari oldinda turadi; model ularni gapning grammatik holiga moslashtiradi ("des Teufel" → "Teufels") va yozilayotgan so‘zni kontekstda to‘ldiradi — modeldan kelgan yoki uning tomonidan o‘zgartirilgan har chip qismi kahraboiy rangda ko‘rinadi.</string>
 </resources>
 

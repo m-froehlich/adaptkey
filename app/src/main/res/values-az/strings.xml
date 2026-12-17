@@ -39,7 +39,7 @@
     <string name="d89_f08_title">Hərflər və simvollar arasında sürüşdürmə</string>
     <string name="d89_f08_desc">Düymələrin istənilən yerində sola və ya sağa sürüşdürmək hərf səhifəsi və simvol səhifəsi arasında keçid edir — kiçik «!?#» düyməsini axtarmağa ehtiyac yoxdur.</string>
     <string name="d89_f09_title">Boşluq düyməsi ilə dil dəyişmə</string>
-    <string name="d89_f09_desc">Yazı dilini dəyişmək üçün boşluq düyməsində sola və ya sağa sürüşdürün.</string>
+    <string name="d89_f09_desc">Yazı dilini dəyişmək üçün boşluq düyməsində sola və ya sağa sürüşdürün — qəsdən keçid yeni dilin öz klaviatura düzülüşünü götürür (məs. QWERTZ, QWERTY olur), avtomatik keçidlər düzülüşə toxunmur.</string>
     <string name="d89_f10_title">Bütöv sözü silmək üçün sürüşdürmə</string>
     <string name="d89_f10_desc">Əvvəlki bütün sözü bir hərəkətlə silmək üçün Backspace düyməsində sola sürüşdürün.</string>
     <string name="d89_f11_title">Gizlətmək üçün aşağı sürüşdürmə</string>
@@ -53,7 +53,7 @@
     <string name="d89_f15_title">Növbəti sözün proqnozu</string>
     <string name="d89_f15_desc">Təklif çubuğu siz hələ bir hərf belə yazmamış növbəti ehtimal olunan sözü proqnozlaşdırır.</string>
     <string name="d89_f16_title">Cihazda könüllü mini-AI</string>
-    <string name="d89_f16_desc">Kiçik dil modelini bir dəfə yükləyib idxal etmək olar ki, təkliflər daha da dəqiq olsun — tamamilə cihazda işləyir, ona görə oflayn zəmanəti heç vaxt dəyişmir.</string>
+    <string name="d89_f16_desc">Kiçik dil modelini (Qwen3, ~378 MB) bir dəfə yükləyib idxal etmək olar — bütün cümləni oxuyur və bu kontekstdən sözləri tamamlayır və ya uyğunlaşdırır. Tamamilə cihazda işləyir, ona görə oflayn zəmanəti heç vaxt dəyişmir. Hazırda bağlıdır (tənzimləmələri boz qalır) və gələcək yeniləmədə qayıdacaq.</string>
     <string name="d89_f17_title">Çoxlu dil, avtomatik tanınır</string>
     <string name="d89_f17_desc">Hər quraşdırılmış dilin öz lüğəti var; başqa dildə ardıcıl beş söz yazmaq boşluq düyməsində əllə sürüşdürməyə əlavə olaraq aktiv dili avtomatik dəyişir.</string>
     <string name="d89_f18_title">Yoxlanılmış oflayn işləmə</string>
@@ -73,7 +73,7 @@
     <string name="d89_f25_title">Birləşmiş sözlərdə çatışmayan boşluğu təklif edir</string>
     <string name="d89_f25_desc">Arasında boşluq olmadan yazılmış iki söz, təklif çubuğunda adi toxunuş kimi yenidən ayrı-ayrılıqda təklif olunur.</string>
     <string name="d89_f26_title">Əlavə cərgə üçün yuxarı sürüşdürmə</string>
-    <string name="d89_f26_desc">Klaviaturada yuxarı sürüşdürmək əlavə əməliyyatlar cərgəsini açır — emoji paneli, parametrlərə qısa yol, şəxsi toxunuş zonası modelinizin canlı görünüşü və aidiyyəti olduqda etibarnamə və URL/e-poçt rejimləri üçün əl açarları.</string>
+    <string name="d89_f26_desc">Klaviaturada yuxarı sürüşdürmək əlavə əməliyyatlar cərgəsini açır — emoji paneli, parametrlərə qısa yol, sürüşərək yazmanın aç/bağla düyməsi, şəxsi toxunuş zonası modelinizin canlı görünüşü və aidiyyəti olduqda etibarnamə və URL/e-poçt rejimləri üçün əl açarları — və rəqəm cərgəsi bağlı ikən eyni sürüşdürmə rəqəmləri də geri qaytarır.</string>
     <string name="d89_f27_title">Parametrlərinizi ehtiyat nüsxəyə alın və bərpa edin</string>
     <string name="d89_f27_desc">Parametrlərinizi, saxlanmış istifadəçi adlarını/e-poçtları və klaviaturanın öyrəndiyi hər şeyi bir fayla ixrac edin və başqa cihaza idxal edin — parollar heç vaxt daxil edilmir, çünki heç vaxt saxlanmır.</string>
     <string name="d89_f28_title">Əlavə dillər quraşdırın</string>
@@ -85,11 +85,11 @@
     <string name="d89_f31_title">Yalnız ilk sətri və ya ilk kodu yapışdır</string>
     <string name="d89_f31_desc">Bütün mübadilə buferini yapışdırmaqla yanaşı, iki əlavə çip yalnız onun ilk sətrini və ya içindəki ilk URL/koda bənzər hissəni təklif edə bilər — hər dəfə onlar tam mətndən həqiqətən fərqli olduqda.</string>
     <string name="d89_f32_title">Daxili kalkulyator qatı</string>
-    <string name="d89_f32_desc">Xüsusi kalkulyator klaviaturası — rəqəmlər, operatorlar və sin/cos/tan/log — simvol səhifəsindən bir sürüşdürmə məsafəsindədir, valyuta və onluq ayırıcı isə cihazınızın yerli parametrlərinə uyğundur.</string>
+    <string name="d89_f32_desc">Xüsusi kalkulyator klaviaturası — rəqəmlər, operatorlar və sin/cos/tan/log, cihazınızın regional tənzimləmələrinə görə valyuta və onluq ayırıcıları ilə. Telefon, rəqəm və tarix/vaxt sahələri üçün avtomatik açılır; birləşdirilmiş !?# düyməsinə uzun basmaq orada yeganə əl yoluüdür.</string>
     <string name="d89_f33_title">Caps Lock üçün Shift-i uzun bas</string>
     <string name="d89_f33_desc">Shift-i bütün cümlə boyu saxlamaq və ya hər hərfdən əvvəl toxunmaq əvəzinə, onu kilidləmək üçün toxunuşdan bir az uzun saxlayın.</string>
     <string name="d89_f34_title">Sözün böyüklüyünü dəyişmək üçün Shift-ə iki dəfə toxun</string>
-    <string name="d89_f34_desc">Sözü bitirdikdən dərhal sonra Shift-ə iki dəfə toxunaraq onun ilk hərfinin böyüklüyünü hər iki istiqamətdə dəyişin — böyükdən kiçiyə və ya əksinə — heç nəyi yenidən yazmadan.</string>
+    <string name="d89_f34_desc">Yazılmış sözün ardından dərhal Shift-ə iki dəfə toxunmaq onun ilk hərfinin böyük hərfini əks tərəfə çevirir — böyükdən kiçiyə və ya əksinə — yenidən yazmadan; klaviaturanın söz haqqında öyrəndiyi hər şey dəyişikliklə birlikdə daşınır.</string>
     <string name="d89_f35_title">Emoji panelində yazaraq axtarış</string>
     <string name="d89_f35_desc">Emoji panelindəki xüsusi axtarış tabı ingilis və ya alman dilində söz yazdıqca uyğun emojiləri tapır — artıq kateqoriya şəbəkələrində axtarmağa ehtiyac yoxdur.</string>
     <string name="d89_f36_title">Dəqiq kursor və seçim idarəsi</string>
@@ -478,5 +478,23 @@
     <string name="c06_model_import_wrong_file">Bu fayl Qwen3 GGUF modeli deyil. Zəhmət olmasa, yüklədiyiniz model faylını seçin (o, GGUF format imzası ilə başlayır).</string>
     <string name="c06_model_imported_freed">Model idxal edildi. Köhnə model faylı avtomatik silindi (%1$s yer açıldı).</string>
     <string name="c06_model_legacy_hint">Köhnə model faylı quraşdırılıb, lakin yeni icra mühərriki Qwen3 GGUF tələb edir. Onu (~378 MB) yükləyib idxal edin - köhnə fayl avtomatik silinir və yeri boşalır.</string>
+    <string name="d89_f40_title">Klaviatura görünümləri</string>
+    <string name="d89_f40_desc">Klaviaturanın görünüşü tənzimləməyə çevrilir: klassik AdaptKey üslubu və ya daha yumşaq rənglər, dairəvi düymələr və vurğu rəngli Enter ilə Gboard üslubunda görünüş — düymələrə, təkliflər sırasına, əlavə cərgəyə və emoji panelinə tətbiq olunur; Gboard görünüşü sisteminizin qaranlıq rejimini izləyir.</string>
+    <string name="d89_f41_title">Funksiya məsləhətləri, bir-birinin ardınca</string>
+    <string name="d89_f41_desc">Avtomatik funksiya ilk dəfə işə düşəndə, bənövşəyi ✨ çipi onu təkliflər sırasında qısaca izah edir — toxunulmuş və ya iki sözdən sonra özü yox olmuş, sizi heç vaxt kəsmədən; jest məsləhətləri sakit ardıcıllıqla gəlir, və bu səhifənin altındakı keçid hər məsləhətin yenidən görünməsinə imkan verir.</string>
+    <string name="d89_f42_title">Boşluq düyməsi dil paketi yeniləmələrini xəbər verir</string>
+    <string name="d89_f42_desc">Aktiv dilin yeniləməsi gözləyərkən boşluq düyməsi kəhrəba rənginə dönür və öz dilində "Yeniləmə mövcuddur" deyir; uzun basma birbaşa dil paketləri ekranına keçir, qısa yaşıl parıltı uğurlu quraşdırmanı təsdiqləyir.</string>
+    <string name="d89_f43_title">Dil paketi versiyaları və keyfiyyəti bir baxışda</string>
+    <string name="d89_f43_desc">Dil paketləri ekranının hər sətiri quraşdırılmış versiyasını, mövcud yeniləməni və hər lüğət turu ilə böyüyən keyfiyyət balını göstərir — və hələ hər düzəliş təkmilləşməsini daşımayan təzə quraşdırılmış paket bunu dürüstlüklə deyir.</string>
+    <string name="d89_f44_title">Altda sıradakı emoji düyməsi</string>
+    <string name="d89_f44_desc">Tam !?# düyməsinin yanında hərflər səhifəsinin alt sırası xüsusi emoji düyməsi daşıyır — standart olaraq açıq, tənzimləmələrdə dəyişdirilə bilər.</string>
+    <string name="d89_f45_title">Nöqtə və vergüldə dərhal simvollar</string>
+    <string name="d89_f45_desc">Nöqtə və ya vergül düyməsində sürətli sürüşdürmə onun uzun basma pəncərəsini dərhal açır — simvola doğru sürüşdürün və yazması üçün barmağınızı qaldırın; səhifə sürüşdürməsi araya girməsin.</string>
+    <string name="d89_f46_title">Şifrə sahələri heç nə öyrənmir</string>
+    <string name="d89_f46_desc">Şifrə sahəsində heç nə heç vaxt öyrənilmir, önündə göstərilmir və təkliflər sırasında təklif olunmur — durğu işarələrindən sonra avtomatik boşluq yox, düzəlişlər yox, sahə məzmunundan çiplər yox. Şifrəyə yazdığınız şey sizinlə sahə arasında qalır.</string>
+    <string name="d89_f47_title">Çılpaq rəqəm sıralarından saat çipləri</string>
+    <string name="d89_f47_desc">"0825" yazın; sıra yalnız toxunulan və girişi saat formuna döndərən çiplər təklif edir — çılpaq "08:25" və dilin saat sözü adəti varsa, onunla qurulan biçim; üç rəqəm başdakı sıfırlı matrisi də təklif edir. Ciddi yoxlama, rəqəmlər kursorun önündə olarkən təklif, heç vaxt öz-özünə tətbiq, heç nə öyrənilmir.</string>
+    <string name="d89_f48_title">Qrammatik cəhətdən düzəldilmiş təkliflər (mini-Aİ)</string>
+    <string name="d89_f48_desc">Mini-Aİ açıq olduqda anlıq lüğət çipləri öndə durur; model onları cümlənin qrammatik halına uyğunlaşdırır ("des Teufel" → "Teufels") və yazılan sözü kontekstdə tamamlayır — modeldən gələn və ya onunla dəyişdirilən hər çip parçası kəhrəba rəngində görünür.</string>
 </resources>
 

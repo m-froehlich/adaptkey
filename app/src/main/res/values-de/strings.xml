@@ -45,7 +45,7 @@
     <string name="d89_f08_title">Wischen zwischen Buchstaben und Sonderzeichen</string>
     <string name="d89_f08_desc">Ein Wisch nach links oder rechts an beliebiger Stelle auf den Tasten wechselt zwischen der Buchstabenseite und der Sonderzeichen-Seite – ohne Umweg über die kleine „!?#"-Taste.</string>
     <string name="d89_f09_title">Sprachwechsel über die Leertaste</string>
-    <string name="d89_f09_desc">Wische auf der Leertaste nach links oder rechts, um die Eingabesprache zu wechseln.</string>
+    <string name="d89_f09_desc">Wische auf der Leertaste nach links oder rechts, um die Eingabesprache zu wechseln - ein ausdrücklicher Wechsel übernimmt das eigene Tastatur-Layout der neuen Sprache (z. B. QWERTZ zu QWERTY), automatische Wechsel lassen das Layout unverändert.</string>
     <string name="d89_f10_title">Ganzes Wort per Wisch löschen</string>
     <string name="d89_f10_desc">Wische auf der Löschtaste nach links, um das gesamte vorherige Wort auf einmal zu löschen.</string>
     <string name="d89_f11_title">Wisch nach unten zum Ausblenden</string>
@@ -59,7 +59,7 @@
     <string name="d89_f15_title">Vorhersage des nächsten Worts</string>
     <string name="d89_f15_desc">Die Vorschlagsleiste sagt ein wahrscheinliches nächstes Wort voraus, noch bevor du auch nur einen Buchstaben davon getippt hast.</string>
     <string name="d89_f16_title">Optionale KI auf dem Gerät</string>
-    <string name="d89_f16_desc">Ein kleines Sprachmodell lässt sich einmalig herunterladen und einbinden, um Vorschläge weiter zu verbessern – es läuft vollständig auf dem Gerät, an der Offline-Garantie ändert sich nichts.</string>
+    <string name="d89_f16_desc">Ein kleines Sprachmodell (Qwen3, ~378 MB) lässt sich einmalig herunterladen und einbinden - es liest den ganzen Satz und vervollständigt oder passt Wörter aus diesem Kontext. Es läuft vollständig auf dem Gerät, an der Offline-Garantie ändert sich nichts. Derzeit ist es abgeschaltet (die Einstellungen bleiben ausgegraut) und kehrt in einem künftigen Update zurück.</string>
     <string name="d89_f17_title">Mehrere Sprachen, automatisch erkannt</string>
     <string name="d89_f17_desc">Jede installierte Sprache hat ihr eigenes Wörterbuch; fünf aufeinanderfolgende Wörter in einer anderen Sprache schalten die aktive Sprache automatisch um, zusätzlich zum manuellen Wisch auf der Leertaste.</string>
     <string name="d89_f18_title">Nachweisbar offline</string>
@@ -80,7 +80,7 @@
     <string name="d89_f25_title">Schlägt das fehlende Leerzeichen vor</string>
     <string name="d89_f25_desc">Zwei ohne Leerzeichen zusammengetippte Wörter werden als normaler Vorschlag wieder getrennt angeboten.</string>
     <string name="d89_f26_title">Nach oben wischen für die Extra-Zeile</string>
-    <string name="d89_f26_desc">Ein Wisch nach oben auf der Tastatur öffnet eine Zeile mit zusätzlichen Aktionen - Emoji-Auswahl, ein Einstellungen-Kurzbefehl, eine Live-Ansicht deines persönlichen Tipp-Zonen-Modells und manuelle Umschalter für Anmelde- und URL/E-Mail-Modus, wenn diese relevant sind.</string>
+    <string name="d89_f26_desc">Ein Wisch nach oben auf der Tastatur öffnet eine Zeile mit zusätzlichen Aktionen - Emoji-Auswahl, ein Einstellungen-Kurzbefehl, ein Glide-Typing-An/Aus-Knopf, eine Live-Ansicht deines persönlichen Tipp-Zonen-Modells und manuelle Umschalter für Anmelde- und URL/E-Mail-Modus, wenn diese relevant sind - und bei ausgeschalteter Zahlenreihe holt derselbe Wisch auch die Ziffern zurück.</string>
     <string name="d89_f27_title">Einstellungen sichern und wiederherstellen</string>
     <string name="d89_f27_desc">Exportiere deine Einstellungen, gespeicherten Benutzernamen/E-Mails und alles, was die Tastatur gelernt hat, in eine einzige Datei, und importiere sie auf einem anderen Gerät wieder - Passwörter sind nie enthalten, da sie ohnehin nie gespeichert werden.</string>
     <string name="d89_f28_title">Weitere Sprachen installieren</string>
@@ -92,11 +92,11 @@
     <string name="d89_f31_title">Nur die erste Zeile oder den ersten Code einfügen</string>
     <string name="d89_f31_desc">Neben dem Einfügen der gesamten Zwischenablage können zwei weitere Chips nur deren erste Zeile oder den ersten gefundenen URL-/Code-artigen Abschnitt anbieten, wann immer sich diese tatsächlich vom vollständigen Text unterscheiden.</string>
     <string name="d89_f32_title">Eingebauter Taschenrechner</string>
-    <string name="d89_f32_desc">Ein eigenes Taschenrechner-Layout - Ziffern, Operatoren sowie sin/cos/tan/log - ist einen Wisch von der Symbolseite entfernt, Währungs- und Dezimaltrennzeichen richten sich nach der Ländereinstellung des Geräts.</string>
+    <string name="d89_f32_desc">Eine eigene Rechen-Tastatur - Ziffern, Rechenzeichen und sin/cos/tan/log, mit Währungs- und Dezimaltrennzeichen nach der Spracheinstellung deines Geräts. Sie öffnet sich automatisch für Telefon-, Zahlen- und Datum/Zeit-Felder; ein Long-Press auf der kombinierten !?#-Taste ist der eine manuelle Weg dorthin.</string>
     <string name="d89_f33_title">Umschalt gedrückt halten für Feststelltaste</string>
     <string name="d89_f33_desc">Umschalt etwas länger als ein Antippen gedrückt halten aktiviert die Feststelltaste, statt sie durch einen ganzen Satz gedrückt zu halten oder vor jedem Buchstaben anzutippen.</string>
     <string name="d89_f34_title">Doppeltipp auf Umschalt kippt die Groß-/Kleinschreibung eines Worts</string>
-    <string name="d89_f34_desc">Direkt nach einem fertig getippten Wort zweimal auf Umschalt tippen kippt dessen ersten Buchstaben in die jeweils andere Richtung - groß zu klein oder umgekehrt -, ohne das Wort neu zu tippen.</string>
+    <string name="d89_f34_desc">Direkt nach einem fertig getippten Wort zweimal auf Umschalt tippen kippt dessen ersten Buchstaben in die jeweils andere Richtung - groß zu klein oder umgekehrt -, ohne das Wort neu zu tippen; alles, was die Tastatur über das Wort gelernt hat, zieht beim Kippen mit.</string>
     <string name="d89_f35_title">Emoji-Panel durchsuchen</string>
     <string name="d89_f35_desc">Ein eigener Such-Tab im Emoji-Panel findet passende Emoji, sobald du ein Wort dafür eintippst - auf Deutsch oder Englisch -, ohne die Kategorien durchsuchen zu müssen.</string>
     <string name="d89_f36_title">Präzise Cursor- und Auswahl-Steuerung</string>
@@ -540,5 +540,23 @@
     <string name="c06_model_import_wrong_file">Diese Datei ist kein Qwen3-GGUF-Modell. Bitte wähle die heruntergeladene Modelldatei aus (sie beginnt mit der GGUF-Formatsignatur).</string>
     <string name="c06_model_imported_freed">Modell importiert. Die alte Modelldatei wurde automatisch entfernt (%1$s freigegeben).</string>
     <string name="c06_model_legacy_hint">Eine alte Modelldatei ist installiert, doch die neue Laufzeit benötigt das Qwen3-GGUF. Lade es (~378 MB) herunter und importiere es - die alte Datei wird automatisch entfernt und der Speicher freigegeben.</string>
+    <string name="d89_f40_title">Tastatur-Designs</string>
+    <string name="d89_f40_desc">Der Look der Tastatur wird zur Einstellung: der klassische AdaptKey-Stil oder ein Gboard-artiger Look mit weicheren Farben, runderen Tasten und akzentfarbiger Enter-Taste - auf Tasten, Leiste, Extra-Reihe und Emoji-Panel angewandt; der Gboard-Look folgt dem Dunkelmodus deines Systems.</string>
+    <string name="d89_f41_title">Feature-Hinweise, einer nach dem anderen</string>
+    <string name="d89_f41_desc">Sobald ein automatisches Feature zum ersten Mal greift, erklärt ein violetter ✨-Chip es kurz in der Leiste - weggetippt oder nach zwei Wörtern von selbst verschwunden, ohne dich je zu unterbrechen; Gesten-Hinweise folgen in ruhiger Reihenfolge, und der Link am Ende dieser Seite lässt jeden Hinweis wieder erscheinen.</string>
+    <string name="d89_f42_title">Die Leertaste meldet Sprachpaket-Updates</string>
+    <string name="d89_f42_desc">Solange ein Update für die aktive Sprache wartet, färbt sich die Leertaste bernsteinfarben und sagt in ihren eigenen Worten „Update verfügbar“; ein Long-Press springt direkt in die Sprachpakete-Seite, und ein kurzer grüner Blitz bestätigt die gelungene Installation.</string>
+    <string name="d89_f43_title">Sprachpaket-Versionen und -Qualität auf einen Blick</string>
+    <string name="d89_f43_desc">Jede Zeile der Sprachpakete-Seite zeigt installierte Version, verfügbares Update und einen Qualitäts-Score, der mit jeder Wörterbuch-Runde wächst - und ein frisch installiertes Paket, das noch nicht jede Korrektur-Verbesserung trägt, sagt das ehrlich dazu.</string>
+    <string name="d89_f44_title">Eine Emoji-Taste in der untersten Reihe</string>
+    <string name="d89_f44_desc">Direkt neben der !?#-Taste trägt die unterste Reihe der Buchstabenseite einen eigenen Emoji-Knopf - standardmäßig an, in den Einstellungen schaltbar.</string>
+    <string name="d89_f45_title">Sofort-Symbole auf Punkt und Komma</string>
+    <string name="d89_f45_desc">Ein kurzer Wisch auf der Punkt- oder Komma-Taste öffnet sofort ihr Long-Press-Popup - auf ein Symbol ziehen und loslassen schreibt es, ohne dass der Seiten-Wisch dazwischenkommt.</string>
+    <string name="d89_f46_title">Passwortfelder lernen nichts</string>
+    <string name="d89_f46_desc">In einem Passwortfeld wird nichts gelernt, angeschaut oder in der Leiste angeboten - kein automatisches Leerzeichen nach Satzzeichen, keine Korrekturen, keine Chips aus dem Feldinhalt. Was du in ein Passwort tippst, bleibt zwischen dir und dem Feld.</string>
+    <string name="d89_f47_title">Uhrzeit-Chips aus nackten Ziffernfolgen</string>
+    <string name="d89_f47_desc">Tippe „0825“ und die Leiste bietet nur antippbare Chips an, die daraus eine Uhrzeit formen - das nackte „08:25“ und, wo die Sprache eine Konvention hat, Formen wie „08:25 Uhr“; bei drei Ziffern kommt die null-aufgefüllte Matrix dazu. Streng geprüft, nur angeboten, solange die Ziffern vor der Einfügemarke stehen, nie von selbst angewandt, nichts gelernt.</string>
+    <string name="d89_f48_title">Grammatisch angepasste Vorschläge (Mini-KI)</string>
+    <string name="d89_f48_desc">Mit eingeschalteter Mini-KI stehen die sofortigen Wörterbuch-Chips zuerst, während das Modell sie in den Kasus des Satzes bringt („des Teufel“ → „Teufels“) und das getippte Wort im Kontext vervollständigt - jeder Chip-Anteil, der vom Modell stammt oder von ihm geändert wurde, erscheint bernsteinfarben.</string>
 </resources>
 

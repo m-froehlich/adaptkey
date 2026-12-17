@@ -39,7 +39,7 @@
     <string name="d89_f08_title">Deslizar entre letras e símbolos</string>
     <string name="d89_f08_desc">Um deslize para a esquerda ou a direita em qualquer lugar das teclas percorre a página de letras e a página de símbolos — sem precisar procurar a pequena tecla «!?#».</string>
     <string name="d89_f09_title">Troca de idioma pela barra de espaço</string>
-    <string name="d89_f09_desc">Deslize para a esquerda ou a direita na barra de espaço para trocar o idioma em que você digita.</string>
+    <string name="d89_f09_desc">Deslize para a esquerda ou a direita na barra de espaço para trocar o idioma em que você digita — uma troca explícita adota a distribuição própria do novo idioma (de QWERTZ para QWERTY, por exemplo), enquanto as trocas automáticas mantêm a distribuição.</string>
     <string name="d89_f10_title">Deslizar para apagar uma palavra inteira</string>
     <string name="d89_f10_desc">Deslize para a esquerda na tecla Backspace para apagar de uma vez toda a palavra anterior.</string>
     <string name="d89_f11_title">Deslizar para baixo para ocultar</string>
@@ -53,7 +53,7 @@
     <string name="d89_f15_title">Previsão da próxima palavra</string>
     <string name="d89_f15_desc">A barra de sugestões prevê uma palavra provável antes mesmo de você digitar uma única letra dela.</string>
     <string name="d89_f16_title">Mini-IA opcional no dispositivo</string>
-    <string name="d89_f16_desc">Um pequeno modelo de linguagem pode ser baixado uma vez e importado para refinar ainda mais as sugestões — ele roda inteiramente no dispositivo, então a garantia de uso off-line nunca muda.</string>
+    <string name="d89_f16_desc">Um pequeno modelo de linguagem (Qwen3, ~378 MB) pode ser baixado uma vez e importado — lê a frase inteira e completa ou ajusta palavras a partir desse contexto. Ele roda inteiramente no dispositivo, então a garantia de uso off-line nunca muda. No momento está desativado (suas configurações permanecem esmaecidas) e voltará numa atualização futura.</string>
     <string name="d89_f17_title">Vários idiomas, detectados automaticamente</string>
     <string name="d89_f17_desc">Cada idioma instalado tem o seu próprio dicionário; digitar cinco palavras seguidas em outro idioma troca automaticamente o idioma ativo, além do deslize manual na barra de espaço.</string>
     <string name="d89_f18_title">Comprovadamente off-line</string>
@@ -73,7 +73,7 @@
     <string name="d89_f25_title">Sugere o espaço que falta em palavras coladas</string>
     <string name="d89_f25_desc">Duas palavras digitadas sem espaço entre elas são oferecidas separadas, como um toque normal na barra de sugestões.</string>
     <string name="d89_f26_title">Deslizar para cima para a fileira extra</string>
-    <string name="d89_f26_desc">Um deslize para cima no teclado revela uma fileira de ações extras — o painel de emojis, um atalho para as configurações, uma visão ao vivo do seu modelo pessoal de zonas de toque e alternadores manuais para o modo de credenciais e de URL/e-mail quando forem relevantes.</string>
+    <string name="d89_f26_desc">Um deslize para cima no teclado revela uma fileira de ações extras — o painel de emojis, um atalho para as configurações, um botão liga/desliga da escrita por gestos, uma visão ao vivo do seu modelo pessoal de zonas de toque e alternadores manuais para o modo de credenciais e de URL/e-mail quando forem relevantes — e, com a fileira de números desativada, o mesmo deslize traz também os dígitos de volta.</string>
     <string name="d89_f27_title">Backup e restauração das configurações</string>
     <string name="d89_f27_desc">Exporte suas configurações, os nomes de usuário/e-mails salvos e tudo o que o teclado aprendeu para um único arquivo, e importe-o de novo em outro dispositivo — as senhas nunca são incluídas, já que nunca são armazenadas.</string>
     <string name="d89_f28_title">Instalar idiomas adicionais</string>
@@ -85,11 +85,11 @@
     <string name="d89_f31_title">Colar só a primeira linha ou o primeiro código</string>
     <string name="d89_f31_desc">Além de colar toda a área de transferência, dois chips extras podem oferecer só a primeira linha ou a primeira URL/trecho parecido com código que ela contém, sempre que realmente diferirem do texto completo.</string>
     <string name="d89_f32_title">Camada de calculadora integrada</string>
-    <string name="d89_f32_desc">Um teclado de calculadora dedicado — dígitos, operadores e sin/cos/tan/log — está a um deslize da página de símbolos, com moeda e separadores decimais de acordo com a região do seu dispositivo.</string>
+    <string name="d89_f32_desc">Um teclado de calculadora dedicado — dígitos, operadores e sin/cos/tan/log, com separadores monetário e decimal conforme a região do seu dispositivo. Abre-se automaticamente para os campos de telefone, número e data/hora; uma pressão longa na tecla combinada !?# é o único acesso manual.</string>
     <string name="d89_f33_title">Toque longo no Shift para Caps Lock</string>
     <string name="d89_f33_desc">Segure o Shift um instante a mais que um toque para travá-lo, em vez de segurá-lo por uma frase inteira ou tocá-lo antes de cada letra.</string>
     <string name="d89_f34_title">Toque duplo no Shift para inverter a caixa de uma palavra</string>
-    <string name="d89_f34_desc">Toque duas vezes no Shift logo depois de terminar uma palavra para inverter a caixa da primeira letra nos dois sentidos — de maiúscula para minúscula ou o contrário — sem redigitar nada.</string>
+    <string name="d89_f34_desc">Toque duas vezes em Shift logo depois de terminar uma palavra para virar a maiúscula da sua primeira letra para o outro lado — maiúscula para minúscula ou ao contrário — sem redigitar nada; tudo o que o teclado aprendeu sobre a palavra acompanha a virada.</string>
     <string name="d89_f35_title">Pesquisar emojis digitando</string>
     <string name="d89_f35_desc">Uma aba de pesquisa dedicada no painel de emojis encontra os emojis correspondentes enquanto você digita uma palavra, em inglês ou alemão — chega de vasculhar grades de categorias.</string>
     <string name="d89_f36_title">Controle preciso do cursor e da seleção</string>
@@ -478,5 +478,23 @@
     <string name="c06_model_import_wrong_file">Esse ficheiro não é um modelo GGUF Qwen3. Escolhe o ficheiro do modelo que descarregaste (começa com a assinatura do formato GGUF).</string>
     <string name="c06_model_imported_freed">Modelo importado. O ficheiro do modelo antigo foi removido automaticamente (%1$s libertados).</string>
     <string name="c06_model_legacy_hint">Está instalado um ficheiro de modelo antigo, mas o novo motor precisa do GGUF Qwen3. Descarrega-o (~378 MB) e importa-o - o ficheiro antigo é removido automaticamente e o seu espaço fica livre.</string>
+    <string name="d89_f40_title">Aparências do teclado</string>
+    <string name="d89_f40_desc">O visual do teclado torna-se uma configuração: o estilo clássico do AdaptKey ou um visual estilo Gboard com cores mais suaves, teclas mais redondas e um Enter de cor de destaque — aplicado a teclas, barra de sugestões, fileira extra e painel de emojis; o visual Gboard segue o modo escuro do sistema.</string>
+    <string name="d89_f41_title">Dicas de recursos, uma de cada vez</string>
+    <string name="d89_f41_desc">Sempre que um recurso automático dispara pela primeira vez, uma pastilha ✨ violeta o explica brevemente na barra de sugestões — tocada ou desaparecida sozinha após duas palavras, sem nunca interromper você; as dicas de gestos seguem numa sequência tranquila, e o link no fim desta página faz cada dica reaparecer.</string>
+    <string name="d89_f42_title">A barra de espaço anuncia atualizações de pacotes de idioma</string>
+    <string name="d89_f42_desc">Enquanto uma atualização do idioma ativo espera, a barra de espaço fica âmbar e diz "Atualização disponível" à sua maneira; uma pressão longa pula direto para a tela de pacotes de idioma, e um breve clarão verde confirma a instalação bem-sucedida.</string>
+    <string name="d89_f43_title">Versões e qualidade dos pacotes de idioma num relance</string>
+    <string name="d89_f43_desc">Cada linha da tela de pacotes de idioma mostra a versão instalada, a atualização disponível e uma pontuação de qualidade que cresce a cada rodada do dicionário — e um pacote recém-instalado que ainda não carrega cada melhoria de correção o diz honestamente.</string>
+    <string name="d89_f44_title">Uma tecla de emojis na fileira de baixo</string>
+    <string name="d89_f44_desc">Bem ao lado da tecla !?# a fileira de baixo da página de letras carrega um botão de emojis dedicado — ligado por predefinição, alternável nas configurações.</string>
+    <string name="d89_f45_title">Símbolos instantâneos no ponto e na vírgula</string>
+    <string name="d89_f45_desc">Um deslize rápido na tecla do ponto ou da vírgula abre seu balão de pressão longa na hora — deslize até um símbolo e levante o dedo para digitá-lo, sem que o deslize de página atravesse o caminho.</string>
+    <string name="d89_f46_title">Campos de senha não aprendem nada</string>
+    <string name="d89_f46_desc">Num campo de senha nada é jamais aprendido, pré-visualizado ou oferecido na barra de sugestões — sem espaço automático após a pontuação, sem correções, sem pastilhas do conteúdo do campo. O que você digita numa senha fica entre você e o campo.</string>
+    <string name="d89_f47_title">Pastilhas de hora para sequências nuas de dígitos</string>
+    <string name="d89_f47_desc">Digite "0825" e a barra oferece pastilhas só-de-toque que o reformatam como hora — a "08:25" nua e, onde o idioma tem convenção, uma forma com sua palavra de hora; três dígitos oferecem também a matriz com zero à esquerda. Validado estritamente, oferecido só enquanto os dígitos estão diante do cursor, nunca aplicado por si só, nada aprendido.</string>
+    <string name="d89_f48_title">Sugestões ajustadas gramaticalmente (mini-IA)</string>
+    <string name="d89_f48_desc">Com a mini-IA ativada, as pastilhas instantâneas do dicionário ficam na frente enquanto o modelo as ajusta ao caso gramatical da frase ("des Teufel" → "Teufels") e completa a palavra em digitação dentro do contexto — cada parte de uma pastilha que venha do modelo, ou por ele alterada, aparece em âmbar.</string>
 </resources>
 

@@ -39,7 +39,7 @@
     <string name="d89_f08_title">Braukimas tarp raidžių ir simbolių</string>
     <string name="d89_f08_desc">Braukimas kairėn ar dešinėn bet kur ant klavišų perjungia raidžių puslapį ir simbolių puslapį — nereikia ieškoti mažo «!?#» klavišo.</string>
     <string name="d89_f09_title">Kalbos keitimas tarpo klavišu</string>
-    <string name="d89_f09_desc">Braukite kairėn ar dešinėn per tarpo klavišą, kad pakeistumėte kalbą, kuria rašote.</string>
+    <string name="d89_f09_desc">Braukite kairėn ar dešinėn per tarpo klavišą, kad pakeistumėte kalbą, kuria rašote — sąmoningas pakeitimas perima naujos kalbos pačius klaviatūros išdėstymą (pvz., QWERTZ tampa QWERTY), automatiniai pakeitimai išdėstymo nekeičia.</string>
     <string name="d89_f10_title">Braukimas viso žodžio ištrynimui</string>
     <string name="d89_f10_desc">Braukite kairėn per Backspace klavišą, kad vienu judesiu ištrintumėte visą ankstesnį žodį.</string>
     <string name="d89_f11_title">Braukimas žemyn paslėpti</string>
@@ -53,7 +53,7 @@
     <string name="d89_f15_title">Kito žodžio numatymas</string>
     <string name="d89_f15_desc">Pasiūlymų juosta numato tikėtiną kitą žodį dar prieš jums įvedant net vieną jo raidę.</string>
     <string name="d89_f16_title">Neprivalomas įrenginyje veikiantis mini DI</string>
-    <string name="d89_f16_desc">Nedidelį kalbos modelį galima vieną kartą atsisiųsti ir importuoti, kad pasiūlymai taptų dar tikslesni — jis veikia visiškai įrenginyje, todėl veikimo be interneto garantija niekada nesikeičia.</string>
+    <string name="d89_f16_desc">Nedidelį kalbos modelį (Qwen3, ~378 MB) galima vieną kartą atsisiųsti ir importuoti — jis skaito visą sakymą ir iš šio konteksto užbaigia ar koreguoja žodžius. Jis veikia visiškai įrenginyje, todėl veikimo be interneto garantija niekada nesikeičia. Šiuo metu jis išjungtas (jo nustatymai lieka pilki) ir grįš būsimame atnaujinime.</string>
     <string name="d89_f17_title">Kelios kalbos, atpažįstamos automatiškai</string>
     <string name="d89_f17_desc">Kiekviena įdiegta kalba turi savo žodyną; penkių iš eilės žodžių įvedimas kita kalba automatiškai perjungia aktyvią kalbą, be rankinio braukimo per tarpo klavišą.</string>
     <string name="d89_f18_title">Įrodomai neprisijungus prie interneto</string>
@@ -73,7 +73,7 @@
     <string name="d89_f25_title">Siūlo trūkstamą tarpą sulipusiuose žodžiuose</string>
     <string name="d89_f25_desc">Du be tarpo įvesti žodžiai siūlomi atgal atskirai, kaip įprastas palietimas pasiūlymų juostoje.</string>
     <string name="d89_f26_title">Braukimas aukštyn papildomai eilutei</string>
-    <string name="d89_f26_desc">Braukimas aukštyn per klaviatūrą atskleidžia papildomų veiksmų eilutę — jaustukų skydelį, nuorodą į nustatymus, jūsų asmeninio prisilietimo zonų modelio tiesioginį vaizdą ir rankinius jungiklius prisijungimo duomenų bei URL/el. pašto režimui, kai jie aktualūs.</string>
+    <string name="d89_f26_desc">Braukimas aukštyn per klaviatūrą atskleidžia papildomų veiksmų eilutę — jaustukų skydelį, nuorodą į nustatymus, slankiojo rašymo įjungimo/išjungimo mygtuką, jūsų asmeninio prisilietimo zonų modelio tiesioginį vaizdą ir rankinius jungiklius prisijungimo duomenų bei URL/el. pašto režimui, kai jie aktualūs — o skaitmenų eilutei išjungai ta pati braukimas grąžina ir skaitmenis.</string>
     <string name="d89_f27_title">Nustatymų atsarginė kopija ir atkūrimas</string>
     <string name="d89_f27_desc">Eksportuokite nustatymus, išsaugotus naudotojų vardus/el. pašto adresus ir viską, ką klaviatūra išmoko, į vieną failą ir vėl importuokite jį kitame įrenginyje — slaptažodžiai niekada neįtraukiami, nes jie niekada nesaugomi.</string>
     <string name="d89_f28_title">Papildomų kalbų diegimas</string>
@@ -85,11 +85,11 @@
     <string name="d89_f31_title">Įklijuoti tik pirmąją eilutę ar pirmąjį kodą</string>
     <string name="d89_f31_desc">Greta visos iškarpinės įklijavimo du papildomi lustai gali pasiūlyti tik jos pirmąją eilutę arba pirmąjį URL/į kodą panašų elementą, kai jie iš tikrųjų skiriasi nuo viso teksto.</string>
     <string name="d89_f32_title">Integruotas skaičiuotuvo sluoksnis</string>
-    <string name="d89_f32_desc">Speciali skaičiuotuvo klaviatūra — skaitmenys, veiksmai ir sin/cos/tan/log — yra vieno braukimo atstumu nuo simbolių puslapio, o valiuta ir dešimtainiai skirtukai atitinka įrenginio regiono nustatymus.</string>
+    <string name="d89_f32_desc">Atskira skaičiuoklės klaviatūra — skaitmenys, operatoriai ir sin/cos/tan/log, su valiutos ir dešimtainiais skirtukais pagal įrenginio regiono nustatymus. Ji atsiveria automatiškai telefono, skaičiaus ir datos/laiko laukams; ilgas paspaudimas ant sujungto !?# klavišo — vienintelis rankinis kelias ten.</string>
     <string name="d89_f33_title">Ilgas Shift paspaudimas Caps Lock įjungimui</string>
     <string name="d89_f33_desc">Palaikykite Shift kiek ilgiau nei palietimą, kad jį užrakintumėte, užuot laikę jį per visą sakinį ar liesdami prieš kiekvieną raidę.</string>
     <string name="d89_f34_title">Dukart palietus Shift apverčiamas žodžio registras</string>
-    <string name="d89_f34_desc">Dukart palieskite Shift iškart pabaigę žodį, kad apverstumėte pirmosios raidės registrą abiem kryptimis — iš didžiosios į mažąją ar atgal — nieko iš naujo nerašydami.</string>
+    <string name="d89_f34_desc">Du kartus palieskite Shift iškart po parašyto žodžio, kad apverstumėte jo pirmosios raidės didžiąją raidę į kitą pusę — iš didžiosios į mažąją arba atvirkščiai — neperrašydami; viskas, ką klaviatūra sužinojo apie žodį, keliauja kartu su pakeitimu.</string>
     <string name="d89_f35_title">Paieška jaustukų skydelyje rašant</string>
     <string name="d89_f35_desc">Speciali paieškos kortelė jaustukų skydelyje randa tinkamus jaustukus, kai rašote žodį, angliškai ar vokiškai — nebereikia narpliotis po kategorijų tinklelius.</string>
     <string name="d89_f36_title">Tikslus žymeklio ir pasirinkimo valdymas</string>
@@ -478,5 +478,23 @@
     <string name="c06_model_import_wrong_file">Šis failas nėra Qwen3 GGUF modelis. Pasirinkite atsisiųstą modelio failą (jis prasideda GGUF formato parašu).</string>
     <string name="c06_model_imported_freed">Modelis importuotas. Senas modelio failas automatiškai pašalintas (%1$s atlaisvinta).</string>
     <string name="c06_model_legacy_hint">Senas modelio failas įdiegtas, tačiau naujajai veikimui skirtai posistemei reikia Qwen3 GGUF. Atsisiųskite jį (~378 MB) ir importuokite - senas failas pašalinamas automatiškai, jo vieta atlaisvinama.</string>
+    <string name="d89_f40_title">Klaviatūros išvaizdos</string>
+    <string name="d89_f40_desc">Klaviatūros išvaizda tampa nustatymu: klasikinis AdaptKey stilius arba Gboard stiliaus išvaizda švelnesnėmis spalvomis, apvalesniais klavišais ir akcento spalvos Enter — taikomas klavišams, pasiūlymų eilutei, papildomai eilei ir jaustukų skydeliui; Gboard išvaizda seka sistemos tamsųjį režimą.</string>
+    <string name="d89_f41_title">Funkcijų patarimai, po vieną</string>
+    <string name="d89_f41_desc">Kai tik automatinė funkcija suveikia pirmąkart, violetinė ✨ žymė trumpai ją paaiškina pasiūlymų eilutėje — paliesta arba po dviejų žodžių pati dingusi, jūsų niekada nepertraukdama; gestų patarimai seka ramioje tvarkoje, o šio puslapio apačioje esanti nuoroda leidžia kiekvienam patarimui pasirodyti vėl.</string>
+    <string name="d89_f42_title">Tarpo klavišas praneša apie kalbų paketų naujinimus</string>
+    <string name="d89_f42_desc">Kol laukia aktyvios kalbos naujinimas, tarpo klavišas tampa gintaro spalvos ir savaip sako "Yra naujinys"; ilgas paspaudimas peršoka tiesiai į kalbų paketų ekraną, o trumpas žalias blykstas patvirtina sėkmingą įdiegimą.</string>
+    <string name="d89_f43_title">Kalbų paketų versijos ir kokybė vienu žvilgsniu</string>
+    <string name="d89_f43_desc">Kiekviena kalbų paketų ekrano eilutė rodo įdiegtą versiją, prieinamą naujinimą ir kokybės vertinimą, augantį su kiekvienu žodyno ratu — o šviežiai įdiegtas paketas, kuriame dar nėra kiekvieno taisymo patobulinimo, tai sąžiningai pasako.</string>
+    <string name="d89_f44_title">Jaustukų klavišas apatinėje eilėje</string>
+    <string name="d89_f44_desc">Iškart šalia !?# klavišo apatinė raidžių puslapio eilė neša atskirą jaustukų mygtuką — pagal nutylėjimą įjungtas, perjungiamas nustatymuose.</string>
+    <string name="d89_f45_title">Akimirkiniai simboliai ant taško ir kablelio</string>
+    <string name="d89_f45_desc">Greitas brūkšnas per taško ar kablelio klavišą iškart atveria jo ilgo paspaudimo meniu — pribrukite iki simbolio ir pakelkite pirštą, kad jis įrašytų, be puslapių brūkšnų kišimosi.</string>
+    <string name="d89_f46_title">Slaptažodžių laukai nieko nesimoko</string>
+    <string name="d89_f46_desc">Slaptažodžio lauke niekada niekas nesimokoma, neperžiūrima ir nesisiūlo pasiūlymų eilutėje — nei automatinio tarpo po skyrybos, nei taisymų, nei žiečių iš lauko turinio. Ką rašote į slaptažodį, lieka tarp jūsų ir lauko.</string>
+    <string name="d89_f47_title">Laiko žymės iš plikų skaitmenų eilių</string>
+    <string name="d89_f47_desc">Parašykite "0825" — ir eilutė siūlo tik paspaudžiamas žymes, kurios perrašo įrašą į laiką — pliką "08:25" ir, kur kalba turi įprastą laiko žodį, formą su juo; trys skaitmenys siūlo ir matricą su priekiniu nuliu. Griežta patikra, siūloma tik kol skaitmenys stovi prieš žymeklį, niekada patys iš savęs, niekas nesimokoma.</string>
+    <string name="d89_f48_title">Gramatiškai pritaikyti pasiūlymai (mini-AI)</string>
+    <string name="d89_f48_desc">Įjungus mini-AI akimirkiniai žodyno žymės stovi priekyje, kol modelis jas pritaiko sakinio linksniui ("des Teufel" → "Teufels") ir užbaigia rašomą žodį kontekste — kiekviena žymės dalis, ateinanti iš modelio arba jo pakeista, atsirodo gintaro spalvos.</string>
 </resources>
 

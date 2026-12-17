@@ -39,7 +39,7 @@
     <string name="d89_f08_title">Glisare între litere și simboluri</string>
     <string name="d89_f08_desc">O glisare la stânga sau la dreapta oriunde pe taste parcurge pagina cu litere și pagina de simboluri — nu mai trebuie să cauți mica tastă «!?#».</string>
     <string name="d89_f09_title">Schimbarea limbii cu bara de spațiu</string>
-    <string name="d89_f09_desc">Glisează la stânga sau la dreapta pe bara de spațiu ca să schimbi limba în care scrii.</string>
+    <string name="d89_f09_desc">Glisează la stânga sau la dreapta pe bara de spațiu ca să schimbi limba în care scrii — o schimbare explicită preia aranjamentul propriu al limbii noi (de exemplu QWERTZ devine QWERTY), cele automate lasă aranjamentul neatins.</string>
     <string name="d89_f10_title">Glisare pentru a șterge un cuvânt întreg</string>
     <string name="d89_f10_desc">Glisează la stânga pe tasta Backspace ca să ștergi dintr-o mișcare întregul cuvânt anterior.</string>
     <string name="d89_f11_title">Glisare în jos pentru a ascunde</string>
@@ -53,7 +53,7 @@
     <string name="d89_f15_title">Predicția următorului cuvânt</string>
     <string name="d89_f15_desc">Bara de sugestii prezice un cuvânt probabil următor înainte ca tu să fi scris măcar o literă din el.</string>
     <string name="d89_f16_title">Mini-IA opțională pe dispozitiv</string>
-    <string name="d89_f16_desc">Un mic model de limbă poate fi descărcat o dată și importat pentru a ascuți și mai mult sugestiile — rulează în întregime pe dispozitiv, deci garanția de funcționare offline nu se schimbă niciodată.</string>
+    <string name="d89_f16_desc">Un mic model de limbă (Qwen3, ~378 MB) poate fi descărcat o dată și importat — citește propoziția întreagă și completează sau ajustează cuvinte din acest context. Rulează în întregime pe dispozitiv, deci garanția de funcționare offline nu se schimbă niciodată. Deocamdată este dezactivat (setările lui rămân gri) și se va întoarce într-o actualizare viitoare.</string>
     <string name="d89_f17_title">Mai multe limbi, detectate automat</string>
     <string name="d89_f17_desc">Fiecare limbă instalată are propriul dicționar; scrierea a cinci cuvinte consecutive într-o altă limbă schimbă automat limba activă, pe lângă glisarea manuală pe bara de spațiu.</string>
     <string name="d89_f18_title">Dovedit offline</string>
@@ -73,7 +73,7 @@
     <string name="d89_f25_title">Sugerează spațiul lipsă în cuvintele lipite</string>
     <string name="d89_f25_desc">Două cuvinte scrise fără spațiu între ele sunt oferite înapoi separate, ca o atingere obișnuită pe bara de sugestii.</string>
     <string name="d89_f26_title">Glisare în sus pentru rândul suplimentar</string>
-    <string name="d89_f26_desc">O glisare în sus pe tastatură dezvăluie un rând de acțiuni suplimentare — panoul de emoji, o scurtătură spre setări, o vedere în direct a modelului tău personal al zonelor de atingere și comutatoare manuale pentru modul de credențiale și URL/e-mail când sunt relevante.</string>
+    <string name="d89_f26_desc">O glisare în sus pe tastatură dezvăluie un rând de acțiuni suplimentare — panoul de emoji, o scurtătură spre setări, un butonor pornit/oprit pentru tastarea prin glisare, o vedere în direct a modelului tău personal al zonelor de atingere și comutatoare manuale pentru modul de credențiale și URL/e-mail când sunt relevante — și, cu rândul de cifre oprit, aceeași glisare aduce și cifrele înapoi.</string>
     <string name="d89_f27_title">Copie de rezervă și restaurare a setărilor</string>
     <string name="d89_f27_desc">Exportă setările, numele de utilizator/e-mailurile salvate și tot ce a învățat tastatura într-un singur fișier și importă-l din nou pe alt dispozitiv — parolele nu sunt niciodată incluse, fiindcă nu sunt stocate niciodată.</string>
     <string name="d89_f28_title">Instalarea de limbi suplimentare</string>
@@ -85,11 +85,11 @@
     <string name="d89_f31_title">Lipește doar prima linie sau primul cod</string>
     <string name="d89_f31_desc">Pe lângă lipirea întregului clipboard, două chipuri suplimentare pot oferi doar prima linie sau primul URL/element asemănător unui cod din el, ori de câte ori acestea diferă cu adevărat de textul întreg.</string>
     <string name="d89_f32_title">Strat de calculator încorporat</string>
-    <string name="d89_f32_desc">O tastatură de calculator dedicată — cifre, operatori și sin/cos/tan/log — este la o glisare distanță de pagina de simboluri, cu moneda și separatorii zecimali potriviți setărilor regionale ale dispozitivului.</string>
+    <string name="d89_f32_desc">O tastatură de calculator dedicată — cifre, operatori și sin/cos/tan/log, cu separatori de monedă și zecimali după setările regionale ale dispozitivului. Se deschide automat pentru câmpurile de telefon, număr și dată/oră; apăsarea lungă pe tasta combinată !?# e singura cale manuală acolo.</string>
     <string name="d89_f33_title">Apăsare lungă pe Shift pentru Caps Lock</string>
     <string name="d89_f33_desc">Ține Shift puțin mai mult decât o atingere ca să-l blochezi, în loc să-l ții apăsat toată o propoziție sau să-l atingi înaintea fiecărei litere.</string>
     <string name="d89_f34_title">Dublă atingere pe Shift pentru a inversa majuscula unui cuvânt</string>
-    <string name="d89_f34_desc">Atinge de două ori Shift imediat după ce ai terminat un cuvânt ca să inversezi în ambele sensuri majuscula primei litere — din majusculă în minusculă sau înapoi — fără să rescrii nimic.</string>
+    <string name="d89_f34_desc">Atinge de două ori Shift imediat după un cuvânt terminat ca să întorci capitala primei lui litere spre cealaltă parte — din majusculă în minusculă sau invers — fără a rescrie; tot ce a învățat tastatura despre cuvânt se mută odată cu întoarcerea.</string>
     <string name="d89_f35_title">Căutare în panoul de emoji prin scriere</string>
     <string name="d89_f35_desc">O filă de căutare dedicată în panoul de emoji găsește emoji potrivite pe măsură ce scrii un cuvânt, în engleză sau germană — gata cu căutatul prin grilele de categorii.</string>
     <string name="d89_f36_title">Control precis al cursorului și al selecției</string>
@@ -478,5 +478,23 @@
     <string name="c06_model_import_wrong_file">Fișierul acela nu este un model Qwen3 GGUF. Te rog alege fișierul modelului descărcat (începe cu semnătura formatului GGUF).</string>
     <string name="c06_model_imported_freed">Model importat. Vechiul fișier al modelului a fost eliminat automat (%1$s eliberați).</string>
     <string name="c06_model_legacy_hint">Un fișier vechi de model este instalat, dar noul motor de rulare cere Qwen3 GGUF. Descarcă-l (~378 MB) și importă-l - fișierul vechi se elimină automat, iar spațiul său se eliberează.</string>
+    <string name="d89_f40_title">Aspecte ale tastaturii</string>
+    <string name="d89_f40_desc">Aspectul tastaturii devine o setare: stilul clasic AdaptKey sau un aspect în stil Gboard, cu culori mai blânde, taste mai rotunde și un Enter de culoare accent — aplicat tastelor, barei de sugestii, rândului suplimentar și panoului de emoji; aspectul Gboard urmărește modul întunecat al sistemului.</string>
+    <string name="d89_f41_title">Sfaturi despre funcții, câte unul pe rând</string>
+    <string name="d89_f41_desc">De îndată ce o funcție automată se declanșează pentru prima dată, o pastilă ✨ violetă îl explică pe scurt în bara de sugestii — atinsă sau dispărută singură după două cuvinte, fără să te întrerupă vreodată; sfaturile despre gesturi urmează într-o succesiune liniștită, iar linkul din josul acestei pagini face ca fiecare sfat să apară din nou.</string>
+    <string name="d89_f42_title">Bara de spațiu anunță actualizările pachetelor de limbă</string>
+    <string name="d89_f42_desc">Cât timp așteaptă o actualizare a limbii active, bara de spațiu devine chihlimbarie și spune, în felul ei, „Actualizare disponibilă“; o apăsare lungă sare direct în ecranul pachetelor de limbă, iar o scurtă lumină verde confirmă instalarea reușită.</string>
+    <string name="d89_f43_title">Versiuni și calitate ale pachetelor de limbă dintr-o privire</string>
+    <string name="d89_f43_desc">Fiecare rând al ecranului pachetelor de limbă arată versiunea instalată, actualizarea disponibilă și un scor de calitate care crește cu fiecare rundă de dicționar — iar un pachet proaspăt instalat care nu poartă încă fiecare îmbunătățire de corectare spune asta cu onestitate.</string>
+    <string name="d89_f44_title">O tastă emoji pe rândul de jos</string>
+    <string name="d89_f44_desc">Chiar lângă tasta !?# rândul de jos al paginii de litere poartă un buton emoji dedicat — activ în mod implicit, comutabil în setări.</string>
+    <string name="d89_f45_title">Simboluri instant pe punct și virgulă</string>
+    <string name="d89_f45_desc">O glisare rapidă pe tasta punctului sau a virgulei îi deschide imediat meniul de apăsare lungă — alunecă până la un simbol și ridică degetul ca să-l scrie, fără ca glisarea de pagină să se amestece.</string>
+    <string name="d89_f46_title">Câmpurile de parolă nu învață nimic</string>
+    <string name="d89_f46_desc">Într-un câmp de parolă nimic nu se învață vreodată, nu se previzualizează și nu se oferă în bara de sugestii — nici spațiu automat după punctuație, nici corectări, nici pastile din conținutul câmpului. Ce scrii într-o parolă rămâne între tine și câmp.</string>
+    <string name="d89_f47_title">Pastile de oră din șiruri goale de cifre</string>
+    <string name="d89_f47_desc">Scrie „0825“ — și bara oferă pastile care acționează doar la atingere și reformatează scrierea ca oră — „08:25“ gol și, unde limba are un cuvânt de oră consacrat, o formă cu el; trei cifre oferă și matricea cu zero în față. Validare strictă, oferit doar cât timp cifrele stau în fața cursorului, niciodată aplicat singur, nimic învățat.</string>
+    <string name="d89_f48_title">Sugestii ajustate gramatical (mini-IA)</string>
+    <string name="d89_f48_desc">Cu mini-IA activată, pastilele instant ale dicționarului stau în față, pe când modelul le adaptează cazului gramatical al propoziției („des Teufel“ → „Teufels“) și completează cuvântul în scriere în context — fiecare parte a pastilei care vine de la model sau a fost schimbată de el apare în chihlimbar.</string>
 </resources>
 

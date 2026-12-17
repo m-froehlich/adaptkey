@@ -39,7 +39,7 @@
     <string name="d89_f08_title">Przesuwanie między literami a symbolami</string>
     <string name="d89_f08_desc">Przesunięcie w lewo lub w prawo w dowolnym miejscu klawiszy przełącza stronę liter i stronę symboli — bez szukania małego klawisza «!?#».</string>
     <string name="d89_f09_title">Zmiana języka spacją</string>
-    <string name="d89_f09_desc">Przesuń palcem w lewo lub w prawo po spacji, aby zmienić język pisania.</string>
+    <string name="d89_f09_desc">Przesuń palcem w lewo lub w prawo po spacji, aby zmienić język pisania — wyraźna zmiana przejmuje własny układ klawiatury nowego języka (np. QWERTZ staje się QWERTY), automatyczne zmiany zostawiają układ bez zmian.</string>
     <string name="d89_f10_title">Przesunięcie, by usunąć cały wyraz</string>
     <string name="d89_f10_desc">Przesuń w lewo po klawiszu Backspace, aby jednym ruchem usunąć cały poprzedni wyraz.</string>
     <string name="d89_f11_title">Przesunięcie w dół, by ukryć</string>
@@ -53,7 +53,7 @@
     <string name="d89_f15_title">Przewidywanie następnego wyrazu</string>
     <string name="d89_f15_desc">Pasek sugestii przewiduje prawdopodobny następny wyraz, zanim wpiszesz choćby jedną jego literę.</string>
     <string name="d89_f16_title">Opcjonalna mini-AI na urządzeniu</string>
-    <string name="d89_f16_desc">Mały model językowy można raz pobrać i zaimportować, aby jeszcze poprawić sugestie — działa w całości na urządzeniu, więc gwarancja pracy offline nigdy się nie zmienia.</string>
+    <string name="d89_f16_desc">Mały model językowy (Qwen3, ~378 MB) można raz pobrać i zaimportować — czyta całe zdanie i uzupełnia lub poprawia słowa na podstawie tego kontekstu. Działa w całości na urządzeniu, więc gwarancja pracy offline nigdy się nie zmienia. Obecnie jest wyłączony (jego ustawienia pozostają wyszarzone) i wróci w przyszłej aktualizacji.</string>
     <string name="d89_f17_title">Wiele języków, wykrywanych automatycznie</string>
     <string name="d89_f17_desc">Każdy zainstalowany język ma własny słownik; wpisanie pięciu kolejnych wyrazów w innym języku automatycznie przełącza język aktywny, oprócz ręcznego przesunięcia po spacji.</string>
     <string name="d89_f18_title">Udowodnialnie offline</string>
@@ -73,7 +73,7 @@
     <string name="d89_f25_title">Podpowiada brakującą spację w sklejonych wyrazach</string>
     <string name="d89_f25_desc">Dwa wyrazy wpisane bez spacji są proponowane z powrotem osobno, jako zwykłe dotknięcie na pasku sugestii.</string>
     <string name="d89_f26_title">Przesunięcie w górę dla dodatkowego rzędu</string>
-    <string name="d89_f26_desc">Przesunięcie w górę po klawiaturze odsłania rząd dodatkowych akcji — panel emoji, skrót do ustawień, podgląd na żywo Twojego osobistego modelu stref dotyku oraz ręczne przełączniki trybu danych logowania i URL/e-mail, gdy są potrzebne.</string>
+    <string name="d89_f26_desc">Przesunięcie w górę po klawiaturze odsłania rząd dodatkowych akcji — panel emoji, skrót do ustawień, przycisk włącz/wyłącz pisania gestami, podgląd na żywo Twojego osobistego modelu stref dotyku oraz ręczne przełączniki trybu danych logowania i URL/e-mail, gdy są potrzebne — a przy wyłączonej klawiaturze numerycznej to samo przesunięcie przywraca też cyfry.</string>
     <string name="d89_f27_title">Kopia zapasowa i przywracanie ustawień</string>
     <string name="d89_f27_desc">Wyeksportuj ustawienia, zapisane nazwy użytkownika/e-maile i wszystko, czego nauczyła się klawiatura, do jednego pliku i zaimportuj go ponownie na innym urządzeniu — haseł nigdy w nim nie ma, bo nigdy nie są zapisywane.</string>
     <string name="d89_f28_title">Instalowanie dodatkowych języków</string>
@@ -85,11 +85,11 @@
     <string name="d89_f31_title">Wklejanie tylko pierwszej linii lub pierwszego kodu</string>
     <string name="d89_f31_desc">Obok wklejania całego schowka dwa dodatkowe chipy mogą zaproponować tylko jego pierwszą linię albo pierwszy URL lub token podobny do kodu, o ile faktycznie różnią się od pełnego tekstu.</string>
     <string name="d89_f32_title">Wbudowana warstwa kalkulatora</string>
-    <string name="d89_f32_desc">Osobna klawiatura kalkulatora — cyfry, operatory i sin/cos/tan/log — jest o jedno przesunięcie od strony symboli, a waluta i separatory dziesiętne zgodne z ustawieniami regionalnymi urządzenia.</string>
+    <string name="d89_f32_desc">Osobna klawiatura kalkulatora — cyfry, operatory i sin/cos/tan/log, z separatorami waluty i dziesiętnymi według ustawień regionalnych urządzenia. Otwiera się automatycznie dla pól telefonu, liczby i daty/godziny; przytrzymanie łączonego klawisza !?# to jedyna ręczna droga tam.</string>
     <string name="d89_f33_title">Długie naciśnięcie Shift dla Caps Lock</string>
     <string name="d89_f33_desc">Przytrzymaj Shift chwilę dłużej niż dotknięcie, aby go zablokować, zamiast trzymać go przez całe zdanie albo dotykać przed każdą literą.</string>
     <string name="d89_f34_title">Podwójne dotknięcie Shift odwraca wielkość liter wyrazu</string>
-    <string name="d89_f34_desc">Dotknij Shift dwa razy tuż po dokończeniu wyrazu, aby odwrócić wielkość jego pierwszej litery w obie strony — z wielkiej na małą lub z powrotem — bez ponownego pisania.</string>
+    <string name="d89_f34_desc">Dotknij dwukrotnie Shift zaraz po skończonym słowie, aby przerzucić wielkość jego pierwszej litery na drugą stronę — z wielkiej na małą albo odwrotnie — bez przepisywania; wszystko, co klawiatura nauczyła się o słowie, przenosi się razem ze zmianą.</string>
     <string name="d89_f35_title">Wyszukiwanie w panelu emoji przez pisanie</string>
     <string name="d89_f35_desc">Osobna karta wyszukiwania w panelu emoji znajduje pasujące emoji, gdy wpisujesz słowo, po angielsku lub niemiecku — koniec z przeszukiwaniem siatek kategorii.</string>
     <string name="d89_f36_title">Precyzyjne sterowanie kursorem i zaznaczaniem</string>
@@ -478,5 +478,23 @@
     <string name="c06_model_import_wrong_file">Ten plik nie jest modelem Qwen3 GGUF. Wybierz pobrany plik modelu (zaczyna się od sygnatury formatu GGUF).</string>
     <string name="c06_model_imported_freed">Model zaimportowany. Stary plik modelu został automatycznie usunięty (zwolniono %1$s).</string>
     <string name="c06_model_legacy_hint">Zainstalowany jest stary plik modelu, ale nowy silnik uruchamiania wymaga Qwen3 GGUF. Pobierz go (~378 MB) i zaimportuj - stary plik usuwa się automatycznie, a jego miejsce zwalnia.</string>
+    <string name="d89_f40_title">Wyglądy klawiatury</string>
+    <string name="d89_f40_desc">Wygląd klawiatury staje się ustawieniem: klasyczny styl AdaptKey albo wygląd w duchu Gboard z łagodniejszymi kolorami, bardziej okrągłymi klawiszami i akcentowym Enterem — stosowany do klawiszy, paska sugestii, dodatkowego rzędu i panelu emoji; wygląd Gboard podąża za ciemnym motywem systemu.</string>
+    <string name="d89_f41_title">Wskazówki o funkcjach, po jednej na raz</string>
+    <string name="d89_f41_desc">Gdy tylko automatyczna funkcja zadziała po raz pierwszy, fioletowa pastylka-podpowiedź ✨ krótko ją wyjaśnia na pasku sugestii — dotknięta albo znika sama po dwóch słowach, nigdy nie przerywając; wskazówki o gestach idą w spokojnej kolejności, a link na dole tej strony pozwala każdej wskazówce pojawić się znowu.</string>
+    <string name="d89_f42_title">Spacja zawiadamia o aktualizacjach pakietów językowych</string>
+    <string name="d89_f42_desc">Dopóki czeka aktualizacja aktywnego języka, spacja staje się bursztynowa i po swojemu mówi „Dostępna aktualizacja“; długie przytrzymanie przenosi prosto na ekran pakietów językowych, a krótki zielony rozbłysk potwierdza udaną instalację.</string>
+    <string name="d89_f43_title">Wersje i jakość pakietów językowych w jednym spojrzeniu</string>
+    <string name="d89_f43_desc">Każdy wiersz ekranu pakietów językowych pokazuje zainstalowaną wersję, dostępną aktualizację i ocenę jakości rosnącą z każdą rundą słownikową — a świeżo zainstalowany pakiet, w którym jeszcze nie ma każdej poprawki korekcji, szczerze o tym mówi.</string>
+    <string name="d89_f44_title">Klawisz emoji w dolnym rzędzie</string>
+    <string name="d89_f44_desc">Tuż obok klawisza !?# dolny rząd ekranu liter niesie osobny przycisk emoji — domyślnie włączony, przełączany w ustawieniach.</string>
+    <string name="d89_f45_title">Natychmiastowe symbole na kropce i przecinku</string>
+    <string name="d89_f45_desc">Szybkie przesunięcie po klawiszu kropki lub przecinka od razu otwiera jego menu długiego przytrzymania — dosuń do symbolu i puść, aby go wpisać, bez wtrącania się przesuwania stron.</string>
+    <string name="d89_f46_title">Pola haseł niczego się nie uczą</string>
+    <string name="d89_f46_desc">W polu hasła nic nigdy nie jest uczone, podglądane ani proponowane na pasku sugestii — ani automatycznej spacji po interpunkcji, ani korekt, ani pastylek z zawartości pola. Co wpisujesz w hasło, zostaje między tobą a polem.</string>
+    <string name="d89_f47_title">Pastylki czasu z gołych ciągów cyfr</string>
+    <string name="d89_f47_desc">Wpisz „0825“ — a pasek zaproponuje pastylki, które można tylko dotknąć, a które przeformatowują zapis na godzinę — gołe „08:25“ i, tam gdzie język ma umowne słowo godziny, formę z nim; trzy cyfry oferują też macierz z wiodącym zerem. Surowa weryfikacja, propozycja tylko póki cyfry stoją przed kursorem, nigdy sama z siebie, nic się nie uczy.</string>
+    <string name="d89_f48_title">Gramatycznie dopasowane sugestie (mini-SI)</string>
+    <string name="d89_f48_desc">Z włączoną mini-SI natychmiastowe słownikowe pastylki stoją na czele, podczas gdy model dopasowuje je do przypadka zdania („des Teufel“ → „Teufels“) i uzupełnia wpisywane słowo w kontekście — każda część pastylki, która pochodzi od modelu lub została nim zmieniona, świeci się na bursztynowo.</string>
 </resources>
 

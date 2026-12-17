@@ -39,7 +39,7 @@
     <string name="d89_f08_title">Telezesha kati ya herufi na alama</string>
     <string name="d89_f08_desc">Kutelezesha kushoto au kulia mahali popote kwenye vitufe hupitia ukurasa wa herufi na ukurasa wa alama — hakuna haja ya kutafuta kitufe kidogo cha «!?#».</string>
     <string name="d89_f09_title">Kubadilisha lugha kwa upau wa nafasi</string>
-    <string name="d89_f09_desc">Telezesha kushoto au kulia kwenye upau wa nafasi ili kubadilisha lugha unayoandika.</string>
+    <string name="d89_f09_desc">Telezesha kushoto au kulia kwenye upau wa nafasi ili kubadilisha lugha unayoandika — kubadilisha kwa makusudi hutumia mpangilio wa kibodi wa lugha mpya yenyewe (mf. QWERTZ inakuwa QWERTY), mabadiliko ya kiotomatiki hayagusi mpangilio.</string>
     <string name="d89_f10_title">Telezesha kufuta neno zima</string>
     <string name="d89_f10_desc">Telezesha kushoto kwenye kitufe cha Backspace ili kufuta neno lote la awali kwa mwendo mmoja.</string>
     <string name="d89_f11_title">Telezesha chini ili kuficha</string>
@@ -53,7 +53,7 @@
     <string name="d89_f15_title">Utabiri wa neno linalofuata</string>
     <string name="d89_f15_desc">Upau wa mapendekezo hutabiri neno linalowezekana kufuata kabla hujaandika hata herufi moja yake.</string>
     <string name="d89_f16_title">Mini-AI ya hiari kwenye kifaa</string>
-    <string name="d89_f16_desc">Modeli ndogo ya lugha inaweza kupakuliwa mara moja na kuingizwa ili kunoa mapendekezo zaidi — huendeshwa kabisa kwenye kifaa, kwa hivyo hakikisho la kutotumia mtandao halibadiliki kamwe.</string>
+    <string name="d89_f16_desc">Modeli ndogo ya lugha (Qwen3, ~378 MB) inaweza kupakuliwa mara moja na kuingizwa — inasoma sentensi nzima na kukamilisha au kurekebisha maneno kutoka kwa muktadha huo. Huendeshwa kabisa kwenye kifaa, kwa hivyo hakikisho la kutotumia mtandao halibadiliki kamwe. Kwa sasa imezimwa (mipangilio yake inabaki kijivu) na itarudi katika sasisho lijalo.</string>
     <string name="d89_f17_title">Lugha nyingi, zinatambuliwa kiotomatiki</string>
     <string name="d89_f17_desc">Kila lugha iliyosakinishwa ina kamusi yake; kuandika maneno matano mfululizo katika lugha nyingine hubadilisha lugha inayotumika kiotomatiki, pamoja na kutelezesha kwa mkono kwenye upau wa nafasi.</string>
     <string name="d89_f18_title">Imethibitika kutotumia mtandao</string>
@@ -73,7 +73,7 @@
     <string name="d89_f25_title">Hupendekeza nafasi inayokosekana katika maneno yaliyoungana</string>
     <string name="d89_f25_desc">Maneno mawili yaliyoandikwa bila nafasi kati yake hutolewa tena yakiwa yametenganishwa, kama mguso wa kawaida kwenye upau wa mapendekezo.</string>
     <string name="d89_f26_title">Telezesha juu kwa safu ya ziada</string>
-    <string name="d89_f26_desc">Kutelezesha juu kwenye kibodi hufichua safu ya vitendo vya ziada — paneli ya emoji, njia ya mkato ya mipangilio, mwonekano wa moja kwa moja wa modeli yako binafsi ya maeneo ya mguso, na swichi za mkono kwa hali ya vitambulisho na URL/barua pepe inapohusika.</string>
+    <string name="d89_f26_desc">Kutelezesha juu kwenye kibodi hufichua safu ya vitendo vya ziada — paneli ya emoji, njia ya mkato ya mipangilio, kitufe cha kuwasha/kuzima kuchapisha kwa kusogeza, mwonekano wa moja kwa moja wa modeli yako binafsi ya maeneo ya mguso, na swichi za mkono kwa hali ya vitambulisho na URL/barua pepe inapohusika — na safu ya nambari ikiwa imezimwa, kusogeza huko kunarejesha pia nambari.</string>
     <string name="d89_f27_title">Hifadhi nakala na urejeshe mipangilio yako</string>
     <string name="d89_f27_desc">Hamisha mipangilio yako, majina ya mtumiaji/barua pepe zilizohifadhiwa, na kila kitu ambacho kibodi imejifunza kwenye faili moja, kisha liingize tena kwenye kifaa kingine — manenosiri hayajumuishwi kamwe, kwa sababu hayahifadhiwi kamwe.</string>
     <string name="d89_f28_title">Sakinisha lugha za ziada</string>
@@ -85,11 +85,11 @@
     <string name="d89_f31_title">Bandika mstari wa kwanza au msimbo wa kwanza tu</string>
     <string name="d89_f31_desc">Pamoja na kubandika ubao mzima wa kunakili, chipu mbili za ziada zinaweza kutoa mstari wake wa kwanza tu au URL/kipande kinachofanana na msimbo cha kwanza ndani yake, kila zinapotofautiana kweli na maandishi kamili.</string>
     <string name="d89_f32_title">Safu ya kikokotoo iliyojengewa ndani</string>
-    <string name="d89_f32_desc">Kibodi maalum ya kikokotoo — tarakimu, viendeshaji, na sin/cos/tan/log — iko umbali wa kutelezesha mara moja kutoka ukurasa wa alama, sarafu na vitenganishi vya desimali vikilingana na mipangilio ya eneo ya kifaa chako.</string>
+    <string name="d89_f32_desc">Kibodi maalum ya kikokotoo — nambari, viendeshaji na sin/cos/tan/log, na vitenganishi vya sarafu na desimali kulingana na mipangilio ya kanda ya kifaa chako. Huufunguka kiotomatiki kwa sehemu za simu, nambari na tarehe/muda; kubonyeza kwa muda ndefu kitufe cha pamoja cha !?# ni njia pekee ya mkono huko.</string>
     <string name="d89_f33_title">Bonyeza Shift kwa muda mrefu kwa Caps Lock</string>
     <string name="d89_f33_desc">Shikilia Shift kwa muda mrefu zaidi kidogo kuliko mguso ili kuifunga, badala ya kuishikilia kwa sentensi nzima au kuigusa kabla ya kila herufi.</string>
     <string name="d89_f34_title">Gusa Shift mara mbili kugeuza ukubwa wa herufi za neno</string>
-    <string name="d89_f34_desc">Gusa Shift mara mbili mara tu baada ya kumaliza neno ili kugeuza ukubwa wa herufi yake ya kwanza pande zote mbili — kubwa kwenda ndogo au kinyume — bila kuandika upya chochote.</string>
+    <string name="d89_f34_desc">Gusa mara mbili Shift mara moja baada ya neno kukamilika ili kugeuza herufi kubwa ya herufi yake ya kwanza upande mwingine — kutoka kubwa hadi ndogo au kinyume — bila kuandika tena; kila kitu kibodi kilichojifunza kuhusu neno kinahamia pamoja na mgeuzo.</string>
     <string name="d89_f35_title">Tafuta kwenye paneli ya emoji kwa kuandika</string>
     <string name="d89_f35_desc">Kichupo maalum cha utafutaji kwenye paneli ya emoji hupata emoji zinazolingana unapoandika neno, kwa Kiingereza au Kijerumani — hakuna tena kutafuta katika gridi za kategoria.</string>
     <string name="d89_f36_title">Udhibiti sahihi wa kielekezi na uteuzi</string>
@@ -478,5 +478,23 @@
     <string name="c06_model_import_wrong_file">Faili hiyo si modeli ya Qwen3 GGUF. Tafadhali chagua faili ya modeli uliyopakua (inaanza na sahii ya muundo wa GGUF).</string>
     <string name="c06_model_imported_freed">Modeli imeingizwa. Faili ya zamani ya modeli imeondolewa kiotomatiki (%1$s zimeachishwa).</string>
     <string name="c06_model_legacy_hint">Faili ya zamani ya modeli imesakinishwa, lakini injini mpya ya utekelezaji inahitaji Qwen3 GGUF. Ipakue (~378 MB) kisha iingize - faili ya zamani huondolewa kiotomatiki na nafasi yake huachishwa.</string>
+    <string name="d89_f40_title">Muonekano wa kibodi</string>
+    <string name="d89_f40_desc">Muonekano wa kibodi unakuwa mpangilio: mtindo wa klasiki wa AdaptKey au mwonekano wa mtindo wa Gboard wenye rangi laini zaidi, vitufe vya mviringo zaidi na Enter ya rangi ya kipekee — uliowekwa kwenye vitufe, upau wa mapendekezo, safu ya ziada na paneli ya emoji; mwonekano wa Gboard unafuata hali ya giza ya mfumo wako.</string>
+    <string name="d89_f41_title">Vidokezo vya vipengele, kimoja baada ya kingine</string>
+    <string name="d89_f41_desc">Kila kipengele cha kiotomatiki kinapofanya kazi mara ya kwanza, chip ✨ ya zambarau inakieleza kwa ufupi katika upau wa mapendekezo — kuguswa au kupotea yenyewe baada ya maneno mawili, bila kukukatiza kamwe; vidokezo vya ishara vinafuata katika mpangilio wa utulivu, na kiungo chini ya ukurasa huu kinaruhusu kila dokezo kuonekana tena.</string>
+    <string name="d89_f42_title">Kitufe cha nafasi kinatangaza sasisho za vifurushi vya lugha</string>
+    <string name="d89_f42_desc">Kwa muda sasisho la lugha hai linasubiri, kitufe cha nafasi hubadilika kuwa rangi ya amber na kusema kwa njia yake mwenyewe "Sasisho linapatikana"; kubonyeza kwa muda ndefu kunaruka moja kwa moja kwenye ukurasa wa vifurushi vya lugha, na mwelekeo mdogo wa kijani unathibitisha usakinishaji uliofaulu.</string>
+    <string name="d89_f43_title">Matoleo na ubora wa vifurushi vya lugha kwa mtazamo mmoja</string>
+    <string name="d89_f43_desc">Safu kila moja ya ukurasa wa vifurushi vya lugha inaonyesha toleo lililosakinishwa, sasisho lipatikanalo na alama ya ubora inayokua na kila mzunguko wa kamusi — na kifurushi kipya kilichosakinishwa ambacho bado hakibeba kila uboreshaji wa usahihishi kinasema hivyo kwa uaminifu.</string>
+    <string name="d89_f44_title">Kitufe cha emoji kwenye safu ya chini</string>
+    <string name="d89_f44_desc">Karibu na kitufe cha !?# safu ya chini ya ukurasa wa herufi inabeba kitufe maalum cha emoji — kimewashwa kwa chaguo-msingi, kinabadilishwa katika mipangilio.</string>
+    <string name="d89_f45_title">Alama za papara kwenye nukta na koma</string>
+    <string name="d89_f45_desc">Kusogeza haraka kwenye kitufe cha nukta au koma kinafungua mara moja menyu yake ya kubonyeza kwa muda — sogeza hadi alama na kuinua kidole ili iandikwe, bila kusogeza kwa ukurasa kujishughulisha.</string>
+    <string name="d89_f46_title">Sehemu za nywila hazijifunzi chochote</string>
+    <string name="d89_f46_desc">Katika sehemu ya nywila hakuna kinachojifunza, kutanguliwa au kutolewa katika upau wa mapendekezo — hakuna nafasi ya kiotomatiki baada ya alama za uchambuzi, hakuna marekebisho, hakuna chips kutoka kwa maudhui ya sehemu. Unachokiandika kwenye nywila kunabaki kati yako na sehemu.</string>
+    <string name="d89_f47_title">Chips za saa kutoka kwa mfululizo wa nambari tupu</string>
+    <string name="d89_f47_desc">Andika "0825" na upau unatoa chips zinazoguswa tu na zinazobadilisha uandishi kuwa saa — "08:25" tupu na, pale lugha inapokuwa na neno la saa la kawaida, umbo nalo; nambari tatu zinatoa pia matriksi yenye sifuri ya mwanzo. Uchunguzi mkali, kutolewa tu wakati nambari ziko mbele ya kielelezi, kamwe si kivyake, hakuna kinachojifunza.</string>
+    <string name="d89_f48_title">Mapendekezo yaliyorekebishwa kisarufi (mini-AI)</string>
+    <string name="d89_f48_desc">Mini-AI ikiwa imewashwa, chips za kamusi za papara zinaongoza mbele huku modeli ikizirekebisha kulingana na kisarufi cha sentensi ("des Teufel" → "Teufels") na kukamilisha neno linaloandikwa katika muktadha wake — kila sehemu ya chip inayotoka kwa modeli au kubadilishwa nacho inaonekana kwa rangi ya amber.</string>
 </resources>
 

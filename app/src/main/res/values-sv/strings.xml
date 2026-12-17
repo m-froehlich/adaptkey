@@ -39,7 +39,7 @@
     <string name="d89_f08_title">Svep mellan bokstäver och symboler</string>
     <string name="d89_f08_desc">Ett svep åt vänster eller höger var som helst på tangenterna bläddrar genom bokstavssidan och symbolsidan — du behöver inte leta efter den lilla «!?#»-tangenten.</string>
     <string name="d89_f09_title">Språkbyte med mellanslagstangenten</string>
-    <string name="d89_f09_desc">Svep åt vänster eller höger på mellanslagstangenten för att byta vilket språk du skriver på.</string>
+    <string name="d89_f09_desc">Svep åt vänster eller höger på mellanslagstangenten för att byta vilket språk du skriver på — ett medvetet byte tar med det nya språkets egen tangentbordslayout (t.ex. QWERTZ blir QWERTY), automatiska bytar rör inte layouten.</string>
     <string name="d89_f10_title">Svep för att radera ett helt ord</string>
     <string name="d89_f10_desc">Svep åt vänster på Backsteg-tangenten för att radera hela föregående ord i en enda rörelse.</string>
     <string name="d89_f11_title">Svep nedåt för att dölja</string>
@@ -53,7 +53,7 @@
     <string name="d89_f15_title">Förutsägelse av nästa ord</string>
     <string name="d89_f15_desc">Förslagsfältet förutsäger ett sannolikt nästa ord innan du ens skrivit en enda bokstav av det.</string>
     <string name="d89_f16_title">Valfri AI på enheten</string>
-    <string name="d89_f16_desc">En liten språkmodell kan laddas ner en gång och importeras för att skärpa förslagen ytterligare — den körs helt på enheten, så garantin för offlineanvändning ändras aldrig.</string>
+    <string name="d89_f16_desc">En liten språkmodell (Qwen3, ~378 MB) kan laddas ner en gång och importeras — den läser hela meningen och fullbordar eller anpassar ord ut från den kontexten. Den körs helt på enheten, så garantin för offlineanvändning ändras aldrig. Just nu är den avstängd (dess inställningar förblir gråa) och återkommer i en framtida uppdatering.</string>
     <string name="d89_f17_title">Flera språk, identifieras automatiskt</string>
     <string name="d89_f17_desc">Varje installerat språk har sin egen ordlista; att skriva fem ord i följd på ett annat språk byter aktivt språk automatiskt, utöver det manuella svepet på mellanslagstangenten.</string>
     <string name="d89_f18_title">Bevisligen offline</string>
@@ -73,7 +73,7 @@
     <string name="d89_f25_title">Föreslår det saknade mellanslaget i ihopskrivna ord</string>
     <string name="d89_f25_desc">Två ord som skrivits utan mellanslag erbjuds tillbaka isär, som ett vanligt tryck i förslagsfältet.</string>
     <string name="d89_f26_title">Svep uppåt för extraraden</string>
-    <string name="d89_f26_desc">Ett svep uppåt på tangentbordet visar en rad med extra åtgärder — emojipanelen, en genväg till inställningarna, en live-vy av din personliga modell för beröringszoner och manuella växlare för inloggnings- och URL/e-postläge när de är relevanta.</string>
+    <string name="d89_f26_desc">Ett svep uppåt på tangentbordet visar en rad med extra åtgärder — emojipanelen, en genväg till inställningarna, en på/av-knapp för glide-typing, en live-vy av din personliga modell för beröringszoner och manuella växlare för inloggnings- och URL/e-postläge när de är relevanta — och med siffer-raden avstängd hämtar samma svep också siffrorna tillbaka.</string>
     <string name="d89_f27_title">Säkerhetskopiera och återställ inställningar</string>
     <string name="d89_f27_desc">Exportera dina inställningar, sparade användarnamn/e-postadresser och allt tangentbordet lärt sig till en enda fil och importera den igen på en annan enhet — lösenord ingår aldrig, eftersom de aldrig sparas.</string>
     <string name="d89_f28_title">Installera ytterligare språk</string>
@@ -85,11 +85,11 @@
     <string name="d89_f31_title">Klistra bara in första raden eller första koden</string>
     <string name="d89_f31_desc">Vid sidan av att klistra in hela urklippet kan två extra chips erbjuda bara dess första rad eller den första URL:en/kodliknande biten i det, så snart de faktiskt skiljer sig från hela texten.</string>
     <string name="d89_f32_title">Inbyggt kalkylatorlager</string>
-    <string name="d89_f32_desc">Ett eget kalkylatortangentbord — siffror, operatorer och sin/cos/tan/log — ligger ett svep från symbolsidan, med valuta och decimaltecken enligt enhetens egen regioninställning.</string>
+    <string name="d89_f32_desc">Ett eget kalkylator-tangentbord — siffror, operatorer och sin/cos/tan/log, med valuta- och decimaltecken efter enhetens regioninställningar. Det öppnas automatiskt för telefon-, tal- och datum/tid-fält; ett långt tryck på den kombinerade !?#-tangenten är den enda manuella vägen dit.</string>
     <string name="d89_f33_title">Långt tryck på Skift för Caps Lock</string>
     <string name="d89_f33_desc">Håll Skift en stund längre än ett tryck för att låsa det, i stället för att hålla det genom en hel mening eller trycka på det före varje bokstav.</string>
     <string name="d89_f34_title">Dubbeltryck på Skift för att vända ett ords skiftläge</string>
-    <string name="d89_f34_desc">Dubbeltryck på Skift direkt efter att du skrivit klart ett ord för att vända skiftläget på dess första bokstav åt båda håll — versal till gemen eller tvärtom — utan att skriva om något.</string>
+    <string name="d89_f34_desc">Tryck två gånger på Shift precis efter ett färdigskrivet ord för att vända dess första bokstavs versal till andra sidan — från versal till gemen eller tvärtom — utan att skriva om; allt tangentbordet lärt sig om ordet flyttar med i vändningen.</string>
     <string name="d89_f35_title">Sök i emojipanelen genom att skriva</string>
     <string name="d89_f35_desc">En särskild sökflik i emojipanelen hittar matchande emojis medan du skriver ett ord, på engelska eller tyska — slut på letandet i kategorirutnät.</string>
     <string name="d89_f36_title">Exakt styrning av markör och markering</string>
@@ -478,5 +478,23 @@
     <string name="c06_model_import_wrong_file">Den filen är inte en Qwen3 GGUF-modell. Välj den nerladdade modellfilen (den börjar med GGUF-formatsignaturen).</string>
     <string name="c06_model_imported_freed">Modellen importerad. Den gamla modellfilen togs bort automatiskt (%1$s frigjordes).</string>
     <string name="c06_model_legacy_hint">En gammal modellfil är installerad, men den nya körmotorn kräver Qwen3 GGUF. Ladda ner den (~378 MB) och importera den - den gamla filen tas bort automatiskt och dess utrymme frigörs.</string>
+    <string name="d89_f40_title">Tangentbordsutseenden</string>
+    <string name="d89_f40_desc">Tangentbordets utseende blir en inställning: den klassiska AdaptKey-stilen eller ett Gboard-liknande uttryck med mjukare färger, rundare tangenter och en accentfärgad Enter — tillämpat på tangenter, förslagsfältet, extra-raden och emojipanelen; Gboard-uttrycket följer systemets mörka läge.</string>
+    <string name="d89_f41_title">Funktionstips, ett i taget</string>
+    <string name="d89_f41_desc">Så snart en automatisk funktion slår till för första gången förklarar en lila ✨-bricka den kort i förslagsfältet — tryckts bort eller försvunnit av sig själv efter två ord, utan att någonsin avbryta dig; gestustips följer i lugn takt, och länken i botten av sidan låter varje tips dyka upp igen.</string>
+    <string name="d89_f42_title">Mellanslagstangenten meddelar språkpaketsuppdateringar</string>
+    <string name="d89_f42_desc">Medan en uppdatering av det aktiva språket väntar blir mellanslagstangenten bärnstenfärgad och säger på sitt eget sätt "Uppdatering tillgänglig"; ett långt tryck hoppar direkt till språkpaket-skärmen, och en kort grön blixt bekräftar en lyckad installation.</string>
+    <string name="d89_f43_title">Språkpaketversioner och -kvalitet i en blinkning</string>
+    <string name="d89_f43_desc">Varje rad i språkpaket-skärmen visar sin installerade version, den tillgängliga uppdateringen och en kvalitetspoäng som växer med varje ordboksomgång — och ett nyligen installerat paket som ännu inte bär varje förbättring av korrigering säger det ärligt.</string>
+    <string name="d89_f44_title">En emojitangent på nedersta raden</string>
+    <string name="d89_f44_desc">Rätt bredvid !?#-tangenten bär nedersta raden på bokstavssidan en dedikerad emojiknapp — på som standard, växlingsbar i inställningarna.</string>
+    <string name="d89_f45_title">Omedelbara symboler på punkt och komma</string>
+    <string name="d89_f45_desc">Ett snabbt svep på punkt- eller kommatangenten öppnar omedelbart dess långtrycksmeny — svep fram till en symbol och lyft fingret för att skriva den, utan att sidsvapet lägger sig i.</string>
+    <string name="d89_f46_title">Lösenordsfält lär sig ingenting</string>
+    <string name="d89_f46_desc">I ett lösenordsfält lärs det aldrig något, förhandsvisas eller erbjuds i förslagsfältet — inget automatiskt mellanslag efter skiljetecken, inga korrigeringar, inga brickor från fältets innehåll. Vad du skriver i ett lösenord blir mellan dig och fältet.</string>
+    <string name="d89_f47_title">Klockslag-brickor från nakna sifferkedjor</string>
+    <string name="d89_f47_desc">Skriv "0825" och fältet erbjuder brickor som bara kan tryckas och som omformar det till ett klockslag — den nakna "08:25" och, där språket har ett konventionellt tidsord, en form med det; tre siffror erbjuder också matrisen med inledande nolla. Strikt validering, erbjuds bara medan siffrorna står före markören, aldrig tillämpat av sig själv, inget lärt.</string>
+    <string name="d89_f48_title">Grammatiskt anpassade förslag (mini-AI)</string>
+    <string name="d89_f48_desc">Med mini-AI på står de omedelbara ordboksbrickorna först, medan modellen anpassar dem till meningens kasus ("des Teufel" → "Teufels") och fullbordar ordet som skrivs, i kontext — varje del av en bricka som kommer från modellen eller ändrats av den visas i bärnsten.</string>
 </resources>
 

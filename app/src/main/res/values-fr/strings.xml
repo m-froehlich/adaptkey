@@ -39,7 +39,7 @@
     <string name="d89_f08_title">Glisser entre lettres et symboles</string>
     <string name="d89_f08_desc">Un balayage vers la gauche ou la droite n\'importe où sur les touches fait défiler la page des lettres et la page de symboles — inutile de chercher la petite touche « !?# ».</string>
     <string name="d89_f09_title">Changement de langue par la barre d\'espace</string>
-    <string name="d89_f09_desc">Balayez vers la gauche ou la droite sur la barre d\'espace pour changer la langue de saisie.</string>
+    <string name="d89_f09_desc">Balayez vers la gauche ou la droite sur la barre d\'espace pour changer la langue de saisie — un changement explicite adopte la disposition propre à la nouvelle langue (QWERTZ vers QWERTY, par exemple), les changements automatiques gardant la disposition inchangée.</string>
     <string name="d89_f10_title">Balayer pour supprimer un mot entier</string>
     <string name="d89_f10_desc">Balayez vers la gauche sur la touche Retour arrière pour supprimer d\'un coup tout le mot précédent.</string>
     <string name="d89_f11_title">Balayer vers le bas pour masquer</string>
@@ -53,7 +53,7 @@
     <string name="d89_f15_title">Prédiction du mot suivant</string>
     <string name="d89_f15_desc">La barre de suggestions prédit un mot probable avant même que vous en ayez tapé la première lettre.</string>
     <string name="d89_f16_title">Mini-IA facultative sur l\'appareil</string>
-    <string name="d89_f16_desc">Un petit modèle de langage peut être téléchargé une fois puis importé pour affiner encore les suggestions — il fonctionne entièrement sur l\'appareil, la garantie hors ligne ne change donc jamais.</string>
+    <string name="d89_f16_desc">Un petit modèle de langage (Qwen3, ~378 Mo) peut être téléchargé une fois puis importé — il lit la phrase entière et complète ou ajuste les mots à partir de ce contexte. Il fonctionne entièrement sur l\'appareil, la garantie hors ligne ne change donc jamais. Il est actuellement désactivé (ses réglages restent grisés) et reviendra dans une future mise à jour.</string>
     <string name="d89_f17_title">Plusieurs langues, détectées automatiquement</string>
     <string name="d89_f17_desc">Chaque langue installée a son propre dictionnaire ; saisir cinq mots de suite dans une autre langue fait basculer automatiquement la langue active, en plus du balayage manuel sur la barre d\'espace.</string>
     <string name="d89_f18_title">Hors ligne, preuve à l\'appui</string>
@@ -73,7 +73,7 @@
     <string name="d89_f25_title">Suggère l\'espace manquant dans les mots collés</string>
     <string name="d89_f25_desc">Deux mots saisis sans espace entre eux sont proposés séparés, comme une suggestion normale de la barre à toucher.</string>
     <string name="d89_f26_title">Balayer vers le haut pour la rangée supplémentaire</string>
-    <string name="d89_f26_desc">Un balayage vers le haut sur le clavier révèle une rangée d\'actions supplémentaires — le panneau d\'émojis, un raccourci vers les paramètres, une vue en direct de votre modèle personnel de zones de frappe, et des bascules manuelles pour les modes identifiants et URL/e-mail lorsqu\'ils sont pertinents.</string>
+    <string name="d89_f26_desc">Un balayage vers le haut sur le clavier révèle une rangée d\'actions supplémentaires — le panneau d\'émojis, un raccourci vers les paramètres, un bouton marche/arrêt de la saisie gestuelle, une vue en direct de votre modèle personnel de zones de frappe, et des bascules manuelles pour les modes identifiants et URL/e-mail lorsqu\'ils sont pertinents — et, la rangée de chiffres désactivée, le même balayage ramène aussi les chiffres.</string>
     <string name="d89_f27_title">Sauvegarder et restaurer vos paramètres</string>
     <string name="d89_f27_desc">Exportez vos paramètres, vos identifiants et e-mails enregistrés et tout ce que le clavier a appris dans un seul fichier, puis importez-le sur un autre appareil — les mots de passe n\'y figurent jamais, puisqu\'ils ne sont jamais enregistrés.</string>
     <string name="d89_f28_title">Installer des langues supplémentaires</string>
@@ -85,11 +85,11 @@
     <string name="d89_f31_title">Coller seulement la première ligne ou le premier code</string>
     <string name="d89_f31_desc">En plus du collage de tout le presse-papiers, deux pastilles supplémentaires peuvent proposer seulement sa première ligne ou la première URL ou le premier code qu\'il contient, lorsque ceux-ci diffèrent réellement du texte complet.</string>
     <string name="d89_f32_title">Calculatrice intégrée</string>
-    <string name="d89_f32_desc">Un clavier de calculatrice dédié — chiffres, opérateurs et sin/cos/tan/log — est à un balayage de la page des symboles, avec la devise et les séparateurs décimaux correspondant aux paramètres régionaux de votre appareil.</string>
+    <string name="d89_f32_desc">Un clavier calculatrice dédié — chiffres, opérateurs et sin/cos/tan/log, avec séparateurs monétaire et décimal suivant les paramètres régionaux de votre appareil. Il s\'ouvre automatiquement pour les champs téléphone, nombre et date/heure ; un appui long sur la touche combinée !?# est le seul accès manuel.</string>
     <string name="d89_f33_title">Appui long sur Maj pour le verrouillage majuscules</string>
     <string name="d89_f33_desc">Maintenez Maj un instant de plus qu\'un simple appui pour le verrouiller, au lieu de le tenir pendant toute une phrase ou de le toucher avant chaque lettre.</string>
     <string name="d89_f34_title">Double appui sur Maj pour inverser la casse d\'un mot</string>
-    <string name="d89_f34_desc">Touchez deux fois Maj juste après avoir terminé un mot pour inverser la casse de sa première lettre dans un sens ou dans l\'autre — majuscule vers minuscule ou l\'inverse — sans rien retaper.</string>
+    <string name="d89_f34_desc">Double-tapez Maj juste après avoir fini un mot pour basculer la casse de sa première lettre dans l\'autre sens — majuscule vers minuscule ou inversement — sans rien retaper ; tout ce que le clavier a appris du mot suit le basculement.</string>
     <string name="d89_f35_title">Rechercher dans le panneau d\'émojis en tapant</string>
     <string name="d89_f35_desc">Un onglet de recherche dédié dans le panneau d\'émojis trouve les émojis correspondants pendant que vous tapez un mot, en anglais ou en allemand — plus besoin de fouiller dans les grilles de catégories.</string>
     <string name="d89_f36_title">Contrôle précis du curseur et de la sélection</string>
@@ -478,5 +478,23 @@
     <string name="c06_model_import_wrong_file">Ce fichier n\'est pas un modèle GGUF Qwen3. Choisis le fichier de modèle que tu as téléchargé (il commence par la signature du format GGUF).</string>
     <string name="c06_model_imported_freed">Modèle importé. L\'ancien fichier de modèle a été supprimé automatiquement (%1$s libérés).</string>
     <string name="c06_model_legacy_hint">Un ancien fichier de modèle est installé, mais le nouveau moteur d\'exécution exige le GGUF Qwen3. Télécharge-le (~378 MB) et importe-le : l\'ancien fichier est supprimé automatiquement et son espace est libéré.</string>
+    <string name="d89_f40_title">Habillages du clavier</string>
+    <string name="d89_f40_desc">L\'apparence du clavier devient un réglage : le style AdaptKey classique ou un look façon Gboard aux couleurs plus douces, touches plus rondes et touche Entrée colorée — appliqué aux touches, à la barre de suggestions, à la rangée extra et au panneau d\'émojis, le look Gboard suivant le mode sombre de votre système.</string>
+    <string name="d89_f41_title">Astuces, une à la fois</string>
+    <string name="d89_f41_desc">Dès qu\'une fonction automatique se déclenche pour la première fois, une puce ✨ violette l\'explique brièvement dans la barre de suggestions — tapée ou disparue d\'elle-même après deux mots, sans jamais vous interrompre ; les astuces gestes suivent dans un rythme calme, et le lien au bas de cette page permet à chaque astuce de réapparaître.</string>
+    <string name="d89_f42_title">La barre d\'espace annonce les mises à jour des packs de langue</string>
+    <string name="d89_f42_desc">Tant qu\'une mise à jour de la langue active attend, la barre d\'espace devient ambrée et dit « Mise à jour disponible » à sa manière ; un appui long saute directement dans l\'écran des packs de langue, et un bref flash vert confirme une installation réussie.</string>
+    <string name="d89_f43_title">Versions et qualité des packs de langue d\'un coup d\'œil</string>
+    <string name="d89_f43_desc">Chaque ligne de l\'écran des packs de langue affiche sa version installée, la mise à jour disponible et un score de qualité qui grandit à chaque passe du dictionnaire — et un pack fraîchement installé qui ne porte pas encore chaque amélioration de correction le dit honnêtement.</string>
+    <string name="d89_f44_title">Une touche émoji sur la rangée du bas</string>
+    <string name="d89_f44_desc">Juste à côté de la touche !?# la rangée du bas de la page lettres porte un bouton émoji dédié — activé par défaut, modifiable dans les paramètres.</string>
+    <string name="d89_f45_title">Symboles instantanés sur point et virgule</string>
+    <string name="d89_f45_desc">Un balayage rapide sur la touche point ou virgule ouvre aussitôt son pop-up d\'appui long — glissez sur un symbole et levez le doigt pour le taper, sans que le balayage de page ne s\'en mêle.</string>
+    <string name="d89_f46_title">Les champs de mot de passe n\'apprennent rien</string>
+    <string name="d89_f46_desc">Dans un champ de mot de passe, rien n\'est jamais appris, prévisualisé ni proposé dans la barre de suggestions — pas d\'espace automatique après la ponctuation, pas de corrections, pas de puces issues du contenu du champ. Ce que vous tapez dans un mot de passe reste entre vous et le champ.</string>
+    <string name="d89_f47_title">Puces d\'horaire pour les suites de chiffres nues</string>
+    <string name="d89_f47_desc">Tapez « 0825 » et la barre propose des puces tapables uniquement qui le reformattent en heure — le « 08:25 » nu et, là où la langue a une convention, une forme avec son mot d\'heure ; trois chiffres offrent aussi la matrice à zéros complétés. Strictement validé, proposé seulement tant que les chiffres précèdent le curseur, jamais appliqué de lui-même, rien n\'est appris.</string>
+    <string name="d89_f48_title">Suggestions ajustées grammaticalement (mini-IA)</string>
+    <string name="d89_f48_desc">Avec la mini-IA activée, les puces instantanées du dictionnaire restent en tête pendant que le modèle les ajuste au cas grammatical de la phrase (« des Teufel » → « Teufels ») et complète le mot en cours de saisie dans son contexte — chaque partie de puce venant du modèle, ou modifiée par lui, s\'affiche en ambre.</string>
 </resources>
 

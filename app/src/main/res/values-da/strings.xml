@@ -39,7 +39,7 @@
     <string name="d89_f08_title">Stryg mellem bogstaver og symboler</string>
     <string name="d89_f08_desc">Et stryg til venstre eller højre et vilkårligt sted på tasterne blader gennem bogstavsiden og symbolsiden — du behøver ikke lede efter den lille «!?#»-tast.</string>
     <string name="d89_f09_title">Sprogskift med mellemrumstasten</string>
-    <string name="d89_f09_desc">Stryg til venstre eller højre på mellemrumstasten for at skifte det sprog, du skriver på.</string>
+    <string name="d89_f09_desc">Stryg til venstre eller højre på mellemrumstasten for at skifte det sprog, du skriver på — et bevidst skift overtager det nye sprogs eget tastaturlayout (f.eks. QWERTZ bliver til QWERTY), automatiske skift rører ikke layoutet.</string>
     <string name="d89_f10_title">Stryg for at slette et helt ord</string>
     <string name="d89_f10_desc">Stryg til venstre på Tilbage-tasten for at slette hele det foregående ord i én bevægelse.</string>
     <string name="d89_f11_title">Stryg nedad for at skjule</string>
@@ -53,7 +53,7 @@
     <string name="d89_f15_title">Forudsigelse af næste ord</string>
     <string name="d89_f15_desc">Forslagslinjen forudsiger et sandsynligt næste ord, før du overhovedet har skrevet et bogstav af det.</string>
     <string name="d89_f16_title">Valgfri AI på enheden</string>
-    <string name="d89_f16_desc">En lille sprogmodel kan hentes én gang og importeres for at skærpe forslagene yderligere — den kører helt på enheden, så garantien for offlinebrug ændrer sig aldrig.</string>
+    <string name="d89_f16_desc">En lille sprogmodel (Qwen3, ~378 MB) kan hentes én gang og importeres — den læser hele sætningen og fuldender eller tilpasser ord ud fra den kontekst. Den kører helt på enheden, så garantien for offlinebrug ændrer sig aldrig. Lige nu er den slået fra (dens indstillinger forbliver grå) og vender tilbage i en fremtidig opdatering.</string>
     <string name="d89_f17_title">Flere sprog, registreret automatisk</string>
     <string name="d89_f17_desc">Hvert installeret sprog har sin egen ordbog; at skrive fem ord i træk på et andet sprog skifter automatisk det aktive sprog, oven i det manuelle stryg på mellemrumstasten.</string>
     <string name="d89_f18_title">Bevisligt offline</string>
@@ -73,7 +73,7 @@
     <string name="d89_f25_title">Foreslår det manglende mellemrum i sammenskrevne ord</string>
     <string name="d89_f25_desc">To ord skrevet uden mellemrum tilbydes tilbage adskilt, som et almindeligt tryk i forslagslinjen.</string>
     <string name="d89_f26_title">Stryg opad for ekstrarækken</string>
-    <string name="d89_f26_desc">Et stryg opad på tastaturet viser en række ekstra handlinger — emojipanelet, en genvej til indstillingerne, en live-visning af din personlige model for berøringszoner og manuelle skiftere til loginoplysnings- og URL/e-mail-tilstand, når de er relevante.</string>
+    <string name="d89_f26_desc">Et stryg opad på tastaturet viser en række ekstra handlinger — emojipanelet, en genvej til indstillingerne, en til/fra-knap for glide-indtastning, en live-visning af din personlige model for berøringszoner og manuelle skiftere til loginoplysnings- og URL/e-mail-tilstand, når de er relevante — og med talrækken slået fra henter det samme stryg også cifrene tilbage.</string>
     <string name="d89_f27_title">Sikkerhedskopiér og gendan indstillinger</string>
     <string name="d89_f27_desc">Eksportér dine indstillinger, gemte brugernavne/e-mailadresser og alt, hvad tastaturet har lært, til én enkelt fil, og importér den igen på en anden enhed — adgangskoder er aldrig med, da de aldrig gemmes.</string>
     <string name="d89_f28_title">Installér flere sprog</string>
@@ -85,11 +85,11 @@
     <string name="d89_f31_title">Indsæt kun første linje eller første kode</string>
     <string name="d89_f31_desc">Ud over at indsætte hele udklipsholderen kan to ekstra chips tilbyde kun dens første linje eller den første URL/kodelignende del i den, når de faktisk adskiller sig fra hele teksten.</string>
     <string name="d89_f32_title">Indbygget lommeregnerlag</string>
-    <string name="d89_f32_desc">Et eget lommeregnertastatur — cifre, operatorer og sin/cos/tan/log — er ét stryg fra symbolsiden, med valuta og decimaltegn efter enhedens egne regionsindstillinger.</string>
+    <string name="d89_f32_desc">En dedikeret lommeregner-tastatur — cifre, operatorer og sin/cos/tan/log, med valuta- og decimaltegn efter enhedens regionindstillinger. Den åbner automatisk for telefon-, tal- og dato/tid-felter; et langt tryk på den kombinerede !?#-tast er den ene manuelle vej derhen.</string>
     <string name="d89_f33_title">Langt tryk på Skift for Caps Lock</string>
     <string name="d89_f33_desc">Hold Skift lidt længere end et tryk for at låse det, i stedet for at holde det nede gennem en hel sætning eller trykke på det før hvert bogstav.</string>
     <string name="d89_f34_title">Dobbelttryk på Skift for at vende et ords store/små bogstaver</string>
-    <string name="d89_f34_desc">Dobbelttryk på Skift lige efter, at du har skrevet et ord færdigt, for at vende store/små bogstaver på det første bogstav begge veje — stort til lille eller tilbage — uden at skrive noget om.</string>
+    <string name="d89_f34_desc">Tryk to gange på Shift lige efter et færdigskrevet ord for at vende dets første bogstavs versal til den anden side — fra versal til minuskel eller omvendt — uden at skrive igen; alt hvad tastaturet har lært om ordet flytter med i vendingen.</string>
     <string name="d89_f35_title">Søg i emojipanelet ved at skrive</string>
     <string name="d89_f35_desc">Et eget søgefaneblad i emojipanelet finder passende emojis, mens du skriver et ord, på engelsk eller tysk — ikke mere ledning i kategorigitre.</string>
     <string name="d89_f36_title">Præcis styring af markør og markering</string>
@@ -478,5 +478,23 @@
     <string name="c06_model_import_wrong_file">Den fil er ikke en Qwen3 GGUF-model. Vælg venligst den hentede modelfil (den starter med GGUF-formatsignaturen).</string>
     <string name="c06_model_imported_freed">Model importeret. Den gamle modelfil blev fjernet automatisk (%1$s frigjort).</string>
     <string name="c06_model_legacy_hint">En ældre modelfil er installeret, men den nye kørselsmotor kræver Qwen3 GGUF. Hent den (~378 MB) og importér den - den gamle fil fjernes automatisk, og dens lager frigøres.</string>
+    <string name="d89_f40_title">Tastaturudseender</string>
+    <string name="d89_f40_desc">Tastaturets udseende bliver en indstilling: den klassiske AdaptKey-stil eller et Gboard-agtigt look med blødere farver, rundere taster og en accentfarvet Enter — anvendt på taster, forslagslinjen, ekstra-rækken og emojipanelet; Gboard-looket følger systemets mørke tilstand.</string>
+    <string name="d89_f41_title">Funktionstips, ét ad gangen</string>
+    <string name="d89_f41_desc">Så snart en automatisk funktion rammer for første gang, forklarer en violet ✨-chip den kort i forslagslinjen — tappet væk eller forsvundet af sig selv efter to ord, uden nogensinde at afbryde dig; gesturstips følger i rolig rækkefølge, og linket i bunden af denne side lader hvert tip dukke op igen.</string>
+    <string name="d89_f42_title">Mellemrumstasten melder sprogpakke-opdateringer</string>
+    <string name="d89_f42_desc">Mens der venter en opdatering af det aktive sprog, bliver mellemrumstasten ravfarvet og siger på sin egen måde "Opdatering tilgængelig"; et langt tryk springer direkte til sprogpakke-skærmen, og et kort grønt blink bekræfter en vellykket installation.</string>
+    <string name="d89_f43_title">Sprogpakke-versioner og -kvalitet med ét blik</string>
+    <string name="d89_f43_desc">Hver række i sprogpakke-skærmen viser sin installerede version, den tilgængelige opdatering og en kvalitetsscore, der vokser med hver ordbogsrunde — og en nyinstalleret pakke, der endnu ikke bærer hver eneste forbedring af korrektion, siger det ærligt.</string>
+    <string name="d89_f44_title">En emojitast i nederste række</string>
+    <string name="d89_f44_desc">Lige ved siden af !?#-tasten bærer nederste række af bogstavsiden en dedikeret emojiknap — slået til som standard, kan slås fra i indstillingerne.</string>
+    <string name="d89_f45_title">Øjeblikkelige symboler på punkt og komma</string>
+    <string name="d89_f45_desc">Et hurtigt stryg på punkt- eller kommatasten åbner straks dets lange-tryk-popup — stryg hen på et symbol og løft fingeren for at skrive det, uden at sidestryget blander sig.</string>
+    <string name="d89_f46_title">Adgangskodefelter lærer ingenting</string>
+    <string name="d89_f46_desc">I et adgangskodefelt bliver der aldrig lært noget, forhåndsvist eller tilbudt i forslagslinjen — ingen automatisk mellemrum efter tegnsætning, ingen korrektioner, ingen chips fra feltets indhold. Hvad du skriver i en adgangskode, bliver mellem dig og feltet.</string>
+    <string name="d89_f47_title">Klokkeslæts-chips fra nøgne talkæder</string>
+    <string name="d89_f47_desc">Skriv "0825" og linjen tilbyder chips, der kun kan trykkes, der omformaterer det til et klokkeslæt — den nøgne "08:25" og, hvor sproget har et konventionelt tidsord, en form med den; tre cifre tilbyder også matricen med foranstillet nul. Strenge validering, tilbud kun mens cifrene står foran markøren, aldrig anvendt af sig selv, intet lært.</string>
+    <string name="d89_f48_title">Grammatisk tilpassede forslag (mini-AI)</string>
+    <string name="d89_f48_desc">Med mini-AI slået til står de øjeblikkelige ordbogs-chips først, mens modellen tilpasser dem til sætningens kasus ("des Teufel" → "Teufels") og fuldender det ord, der skrives, i konteksten — hver del af en chip, der kommer fra modellen eller er ændret af den, vises i rav.</string>
 </resources>
 

@@ -39,7 +39,7 @@
     <string name="d89_f08_title">Vilkšana starp burtiem un simboliem</string>
     <string name="d89_f08_desc">Vilkšana pa kreisi vai pa labi jebkur uz taustiņiem pārlapo burtu lapu un simbolu lapu — nav jāmeklē mazais «!?#» taustiņš.</string>
     <string name="d89_f09_title">Valodas maiņa ar atstarpes taustiņu</string>
-    <string name="d89_f09_desc">Velciet pa kreisi vai pa labi pa atstarpes taustiņu, lai mainītu valodu, kurā rakstāt.</string>
+    <string name="d89_f09_desc">Velciet pa kreisi vai pa labi pa atstarpes taustiņu, lai mainītu valodu, kurā rakstāt — apzināta maiņa pārņem jaunās valodas pašu tastatūras izkārtojumu (piem., QWERTZ kļūst par QWERTY), automātiskās maiņas izkārtojumu nemaina.</string>
     <string name="d89_f10_title">Vilkšana, lai dzēstu veselu vārdu</string>
     <string name="d89_f10_desc">Velciet pa kreisi pa Atpakaļdzēses taustiņu, lai vienā kustībā izdzēstu visu iepriekšējo vārdu.</string>
     <string name="d89_f11_title">Vilkšana uz leju, lai paslēptu</string>
@@ -53,7 +53,7 @@
     <string name="d89_f15_title">Nākamā vārda prognozēšana</string>
     <string name="d89_f15_desc">Ieteikumu josla prognozē iespējamo nākamo vārdu, pirms esat uzrakstījis pat vienu tā burtu.</string>
     <string name="d89_f16_title">Neobligāts mazais MI ierīcē</string>
-    <string name="d89_f16_desc">Nelielu valodas modeli var vienreiz lejupielādēt un importēt, lai vēl vairāk uzlabotu ieteikumus — tas darbojas pilnībā ierīcē, tāpēc bezsaistes garantija nekad nemainās.</string>
+    <string name="d89_f16_desc">Nelielu valodas modeli (Qwen3, ~378 MB) var vienreiz lejupielādēt un importēt — tas lasa veselu teikumu un no šī konteksta papildina vai pielāgo vārdus. Tas darbojas pilnībā ierīcē, tāpēc bezsaistes garantija nekad nemainās. Pašlaik tas ir izslēgts (tā iestatījumi paliek pelēki) un atgriezīsies nākamā atjauninājumā.</string>
     <string name="d89_f17_title">Vairākas valodas, atpazītas automātiski</string>
     <string name="d89_f17_desc">Katrai instalētajai valodai ir sava vārdnīca; piecu secīgu vārdu rakstīšana citā valodā automātiski pārslēdz aktīvo valodu, papildus manuālai vilkšanai pa atstarpes taustiņu.</string>
     <string name="d89_f18_title">Pierādāmi bezsaistē</string>
@@ -73,7 +73,7 @@
     <string name="d89_f25_title">Iesaka trūkstošo atstarpi salipušos vārdos</string>
     <string name="d89_f25_desc">Divi bez atstarpes uzrakstīti vārdi tiek piedāvāti atpakaļ atsevišķi, kā parasts pieskāriens ieteikumu joslā.</string>
     <string name="d89_f26_title">Vilkšana uz augšu papildu rindai</string>
-    <string name="d89_f26_desc">Vilkšana uz augšu pa tastatūru atklāj papildu darbību rindu — emocijzīmju paneli, saīsni uz iestatījumiem, jūsu personiskā pieskāriena zonu modeļa tiešraides skatu un manuālus slēdžus akreditācijas datu un URL/e-pasta režīmam, kad tie ir aktuāli.</string>
+    <string name="d89_f26_desc">Vilkšana uz augšu pa tastatūru atklāj papildu darbību rindu — emocijzīmju paneli, saīsni uz iestatījumiem, slīdrakstes ieslēgšanas/izslēgšanas pogu, jūsu personiskā pieskāriena zonu modeļa tiešraides skatu un manuālus slēdžus akreditācijas datu un URL/e-pasta režīmam, kad tie ir aktuāli — un, ciparu rindai izslēgtai, tā pati vilkšana atgriež arī ciparus.</string>
     <string name="d89_f27_title">Iestatījumu dublēšana un atjaunošana</string>
     <string name="d89_f27_desc">Eksportējiet savus iestatījumus, saglabātos lietotājvārdus/e-pasta adreses un visu, ko tastatūra ir apguvusi, vienā failā un vēlreiz importējiet to citā ierīcē — paroles nekad netiek iekļautas, jo tās nekad netiek glabātas.</string>
     <string name="d89_f28_title">Papildu valodu instalēšana</string>
@@ -85,11 +85,11 @@
     <string name="d89_f31_title">Ielīmēt tikai pirmo rindu vai pirmo kodu</string>
     <string name="d89_f31_desc">Līdzās visas starpliktuves ielīmēšanai divi papildu čipi var piedāvāt tikai tās pirmo rindu vai pirmo URL/kodam līdzīgo elementu, ikreiz, kad tie patiešām atšķiras no pilnā teksta.</string>
     <string name="d89_f32_title">Iebūvēts kalkulatora slānis</string>
-    <string name="d89_f32_desc">Īpaša kalkulatora tastatūra — cipari, darbības un sin/cos/tan/log — ir vienas vilkšanas attālumā no simbolu lapas, un valūta un decimālatdalītāji atbilst ierīces reģionālajiem iestatījumiem.</string>
+    <string name="d89_f32_desc">Atsevišķa kalkulatora tastatūra — cipari, operatori un sin/cos/tan/log, ar valūtas un decimālo atdalītājiem pēc ierīces reģionālajiem iestatījumiem. Tā atveras automātiski telefona, skaitļa un datuma/laika laukiem; ilga nospiešana uz apvienoto !?# taustiņu ir vienīgais manuālais ceļs turp.</string>
     <string name="d89_f33_title">Ilga Shift nospiešana Caps Lock ieslēgšanai</string>
     <string name="d89_f33_desc">Turiet Shift mazliet ilgāk par pieskārienu, lai to bloķētu, tā vietā lai turētu visu teikumu vai pieskartos pirms katra burta.</string>
     <string name="d89_f34_title">Dubultpieskāriens Shift, lai apgrieztu vārda reģistru</string>
-    <string name="d89_f34_desc">Divreiz pieskarieties Shift uzreiz pēc vārda pabeigšanas, lai apgrieztu tā pirmā burta reģistru abos virzienos — no lielā uz mazo vai atpakaļ — neko no jauna nerakstot.</string>
+    <string name="d89_f34_desc">Uzklikšķiniet divas reizes uz Shift tūlīt pēc uzrakstīta vārda, lai apgrieztu tā pirmā burta lielo burtu uz otru pusi — no lielā uz mazo vai pretēji — nepārrakstot; viss, ko tastatūra iemācījās par vārdu, pārceļas kopā ar maiņu.</string>
     <string name="d89_f35_title">Meklēšana emocijzīmju panelī rakstot</string>
     <string name="d89_f35_desc">Īpaša meklēšanas cilne emocijzīmju panelī atrod atbilstošas emocijzīmes, kamēr rakstāt vārdu, angļu vai vācu valodā — vairs nav jāpārmeklē kategoriju režģi.</string>
     <string name="d89_f36_title">Precīza kursora un atlases vadība</string>
@@ -478,5 +478,23 @@
     <string name="c06_model_import_wrong_file">Šis fails nav Qwen3 GGUF modelis. Lūdzu, izvēlieties lejupielādēto modeļa failu (tas sākas ar GGUF formāta parakstu).</string>
     <string name="c06_model_imported_freed">Modelis importēts. Vecais modeļa fails tika automātiski noņemts (%1$s atbrīvoti).</string>
     <string name="c06_model_legacy_hint">Ir uzstādīts vecs modeļa fails, bet jaunajai izpildes pamatnei vajag Qwen3 GGUF. Lejupielādējiet to (~378 MB) un importējiet - vecais fails tiek noņemts automātiski, un tā vieta tiek atbrīvota.</string>
+    <string name="d89_f40_title">Tastatūras izskati</string>
+    <string name="d89_f40_desc">Tastatūras izskats kļūst par iestatījumu: klasiskais AdaptKey stils vai Gboard stilā līdzīgs izskats ar maigākām krāsām, apaļākiem taustiņiem un akcenta krāsas Enter — pielietots taustiņiem, ieteikumu rindai, papildu rindai un emocijzīmju panelim; Gboard izskats seko sistēmas tumšajam režīmam.</string>
+    <string name="d89_f41_title">Funkciju padomi, pa vienam</string>
+    <string name="d89_f41_desc">Tiklīdz automātiska funkcija pirmoreiz iedarbojas, violets ✨ padoms īsi to izskaidro ieteikumu rindā — aiztasts vai pēc diviem vārdiem pats pazudis, jūs nekad nepārtraucot; žestu padomi seko mierīgā secībā, un saite šīs lapas apakšā ļauj katram padomam parādīties vēlreiz.</string>
+    <string name="d89_f42_title">Atstarpes taustiņš paziņo par valodu pakotņu atjauninājumiem</string>
+    <string name="d89_f42_desc">Kamēr gaida aktīvās valodas atjauninājums, atstarpes taustiņš kļūst dzintarains un sava veidā saka "Pieejams atjauninājums"; ilgs spiediens lec tieši uz valodu pakotņu ekrānu, un īss zaļš uzplaiksnījums apstiprina veiksmīgu instalāciju.</string>
+    <string name="d89_f43_title">Valodu pakotņu versijas un kvalitāte vienā skatā</string>
+    <string name="d89_f43_desc">Katra valodu pakotņu ekrāna rinda rāda instalēto versiju, pieejamo atjauninājumu un kvalitātes vērtējumu, kas aug ar katru vārdnīcas kārtu — un svaigi instalēta pakotne, kurā vēl nav katra labojuma uzlabojuma, to godīgi saka.</string>
+    <string name="d89_f44_title">Emocijzīmju taustiņš apakšējā rindā</string>
+    <string name="d89_f44_desc">Tieši blakus !?# taustiņam apakšējā burtu lapas rinda nes atsevišķu emocijzīmju pogu — pēc noklusējuma ieslēgta, pārslēdzama iestatījumos.</string>
+    <string name="d89_f45_title">Tūlītēji simboli uz punkta un komata</string>
+    <string name="d89_f45_desc">Ātra vilkšana pa punkta vai komata taustiņu uzreiz atver tā ilgspiešanas izvēlni — virzieties līdz simbolam un paceliet pirkstu, lai tas uzrakstās, bez lappušu vilkšanas iejaukšanās.</string>
+    <string name="d89_f46_title">Paroles lauki neko nemācās</string>
+    <string name="d89_f46_desc">Paroles laukā nekas nekad netiek iemācīts, priekšskatīts vai piedāvāts ieteikumu rindā — ne automātiskās atstarpes pēc punktuācijas, ne labojumi, ne šipi no lauka satura. Ko jūs rakstāt parolē, paliek starp jums un lauku.</string>
+    <string name="d89_f47_title">Laika šipi no kailām ciparu virknēm</string>
+    <string name="d89_f47_desc">Uzrakstiet "0825" — un rinda piedāvā tikai uzspiežamus šipus, kas pārveido ierakstu laikā — kailo "08:25" un, kur valodai ir pieņemtais laika vārds, formu ar to; trīs cipari piedāvā arī matricu ar vadošo nulli. Stingra pārbaude, piedāvāts tikai kamēr cipari stāv priekšā kursoram, nekad pats no sevis, nekas nav iemācīts.</string>
+    <string name="d89_f48_title">Gramatiski pielāgoti ieteikumi (mini-AI)</string>
+    <string name="d89_f48_desc">Ieslēgtā mini-AI gadījumā acumirklīgās vārdnīcas šipi stāv priekšgalā, kamēr modelis tos pielāgo teikuma locījumam ("des Teufel" → "Teufels") un papildina rakstāmo vārdu kontekstā — katra šipa daļa, kas nāk no modeļa vai ir aiz mainīta, parādās dzintarā.</string>
 </resources>
 

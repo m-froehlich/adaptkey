@@ -39,7 +39,7 @@
     <string name="d89_f08_title">Leret antara huruf dan simbol</string>
     <string name="d89_f08_desc">Leretan ke kiri atau kanan di mana-mana pada kekunci beralih antara halaman huruf dan halaman simbol — tidak perlu mencari kekunci kecil «!?#».</string>
     <string name="d89_f09_title">Pertukaran bahasa dengan bar ruang</string>
-    <string name="d89_f09_desc">Leret ke kiri atau kanan pada bar ruang untuk menukar bahasa yang anda taip.</string>
+    <string name="d89_f09_desc">Leret ke kiri atau kanan pada bar ruang untuk menukar bahasa yang anda taip — penukaran yang sengaja mengambil susun atur khas bahasa baharu (cth. QWERTZ menjadi QWERTY), penukaran automatik tidak mengusik susun atur.</string>
     <string name="d89_f10_title">Leret untuk memadam satu perkataan penuh</string>
     <string name="d89_f10_desc">Leret ke kiri pada kekunci Backspace untuk memadam keseluruhan perkataan sebelumnya dalam satu gerakan.</string>
     <string name="d89_f11_title">Leret ke bawah untuk menyembunyikan</string>
@@ -53,7 +53,7 @@
     <string name="d89_f15_title">Ramalan perkataan seterusnya</string>
     <string name="d89_f15_desc">Bar cadangan meramalkan perkataan seterusnya yang mungkin sebelum anda menaip walau satu huruf pun daripadanya.</string>
     <string name="d89_f16_title">Mini-AI pilihan pada peranti</string>
-    <string name="d89_f16_desc">Model bahasa kecil boleh dimuat turun sekali dan diimport untuk mempertajamkan cadangan lagi — ia berjalan sepenuhnya pada peranti, jadi jaminan luar talian tidak pernah berubah.</string>
+    <string name="d89_f16_desc">Model bahasa kecil (Qwen3, ~378 MB) boleh dimuat turun sekali dan diimport — ia membaca ayat penuh dan melengkapkan atau menyesuaikan perkataan daripada konteks itu. Ia berjalan sepenuhnya pada peranti, jadi jaminan luar talian tidak pernah berubah. Buat masa ini dimatikan (tetapannya kekal kelabu) dan akan kembali dalam kemas kini akan datang.</string>
     <string name="d89_f17_title">Berbilang bahasa, dikesan secara automatik</string>
     <string name="d89_f17_desc">Setiap bahasa yang dipasang mempunyai kamusnya sendiri; menaip lima perkataan berturut-turut dalam bahasa lain menukar bahasa aktif secara automatik, di samping leretan manual pada bar ruang.</string>
     <string name="d89_f18_title">Terbukti luar talian</string>
@@ -73,7 +73,7 @@
     <string name="d89_f25_title">Mencadangkan ruang yang hilang dalam perkataan yang bercantum</string>
     <string name="d89_f25_desc">Dua perkataan yang ditaip tanpa ruang di antaranya ditawarkan kembali secara berasingan, sebagai ketikan biasa pada bar cadangan.</string>
     <string name="d89_f26_title">Leret ke atas untuk baris tambahan</string>
-    <string name="d89_f26_desc">Leretan ke atas pada papan kekunci mendedahkan baris tindakan tambahan — panel emoji, pintasan tetapan, paparan langsung model zon sentuh peribadi anda, dan suis manual untuk mod bukti kelayakan serta URL/e-mel apabila berkaitan.</string>
+    <string name="d89_f26_desc">Leretan ke atas pada papan kekunci mendedahkan baris tindakan tambahan — panel emoji, pintasan tetapan, butang hidup/mati taipan luncur, paparan langsung model zon sentuh peribadi anda, dan suis manual untuk mod bukti kelayakan serta URL/e-mel apabila berkaitan — dan dengan baris angka dimatikan, leretan yang sama turut mengembalikan angka.</string>
     <string name="d89_f27_title">Sandaran dan pulihkan tetapan anda</string>
     <string name="d89_f27_desc">Eksport tetapan anda, nama pengguna/e-mel yang disimpan, dan segala yang telah dipelajari papan kekunci ke satu fail, kemudian import semula pada peranti lain — kata laluan tidak pernah disertakan, kerana ia tidak pernah disimpan.</string>
     <string name="d89_f28_title">Pasang bahasa tambahan</string>
@@ -85,11 +85,11 @@
     <string name="d89_f31_title">Tampal hanya baris pertama atau kod pertama</string>
     <string name="d89_f31_desc">Di samping menampal seluruh papan keratan, dua cip tambahan boleh menawarkan hanya baris pertamanya atau URL/token seakan kod yang pertama di dalamnya, apabila ia benar-benar berbeza daripada teks penuh.</string>
     <string name="d89_f32_title">Lapisan kalkulator terbina dalam</string>
-    <string name="d89_f32_desc">Papan kekunci kalkulator khusus — digit, operator dan sin/cos/tan/log — hanya satu leretan dari halaman simbol, dengan mata wang dan pemisah perpuluhan mengikut tetapan wilayah peranti anda.</string>
+    <string name="d89_f32_desc">Papan kekunci kalkulator khusus — angka, pengendali dan sin/cos/tan/log, dengan pemisah mata wang dan perpuluhan mengikut wilayah peranti anda. Ia terbuka automatik untuk medan telefon, nombor dan tarikh/masa; tekan lama pada kekunci gabungan !?# ialah satu-satunya laluan manual ke sana.</string>
     <string name="d89_f33_title">Tekan lama Shift untuk Caps Lock</string>
     <string name="d89_f33_desc">Tahan Shift sedikit lebih lama daripada ketikan untuk menguncinya, dan bukannya menahannya sepanjang ayat atau mengetiknya sebelum setiap huruf.</string>
     <string name="d89_f34_title">Ketik dua kali Shift untuk membalikkan huruf besar/kecil perkataan</string>
-    <string name="d89_f34_desc">Ketik dua kali Shift sebaik sahaja selesai menaip perkataan untuk membalikkan huruf besar/kecil huruf pertamanya ke kedua-dua arah — huruf besar ke kecil atau sebaliknya — tanpa menaip semula apa-apa.</string>
+    <string name="d89_f34_desc">Sentuh dua kali Shift sejurus selepas perkataan siap untuk membalikkan huruf besar huruf pertamanya ke sebelah lain — daripada besar ke kecil atau sebaliknya — tanpa menaip semula; semua yang papan kekunci pelajari tentang perkataan itu berpindah bersama pembalikan.</string>
     <string name="d89_f35_title">Cari dalam panel emoji dengan menaip</string>
     <string name="d89_f35_desc">Tab carian khusus dalam panel emoji menemui emoji yang sepadan semasa anda menaip perkataan, dalam bahasa Inggeris atau Jerman — tidak perlu lagi meneroka grid kategori.</string>
     <string name="d89_f36_title">Kawalan kursor dan pilihan yang tepat</string>
@@ -478,5 +478,23 @@
     <string name="c06_model_import_wrong_file">Fail itu bukan model Qwen3 GGUF. Sila pilih fail model yang anda muat turun (ia bermula dengan tandatangan format GGUF).</string>
     <string name="c06_model_imported_freed">Model diimport. Fail model lama dibuang secara automatik (%1$s dibebaskan).</string>
     <string name="c06_model_legacy_hint">Fail model lama dipasang, tetapi enjin jalan baharu memerlukan Qwen3 GGUF. Muat turunnya (~378 MB) dan import - fail lama dibuang secara automatik dan ruangnya dibebaskan.</string>
+    <string name="d89_f40_title">Rupa papan kekunci</string>
+    <string name="d89_f40_desc">Rupa papan kekunci menjadi tetapan: gaya klasik AdaptKey atau rupa gaya Gboard dengan warna lebih lembut, kekunci lebih bulat dan Enter berwarna aksen — digunakan pada kekunci, bar cadangan, baris tambahan dan panel emoji; rupa Gboard mengikut mod gelap sistem anda.</string>
+    <string name="d89_f41_title">Tip ciri, satu demi satu</string>
+    <string name="d89_f41_desc">Sebaik sahaja ciri automatik bertindak buat kali pertama, cip ✨ ungu menjelaskannya sekejap di bar cadangan — disentuh atau hilang sendiri selepas dua perkataan, tanpa pernah mengganggu anda; tip gestur mengikut dalam urutan tenang, dan pautan di dasar halaman ini membolehkan setiap tip muncul semula.</string>
+    <string name="d89_f42_title">Bar ruang mengumumkan kemas kini pek bahasa</string>
+    <string name="d89_f42_desc">Selagi kemas kini bahasa aktif menunggu, bar ruang menjadi warna ambar dan berkata dengan caranya sendiri "Kemas kini tersedia"; tekan lama melompat terus ke skrin pek bahasa, dan denyar hijau singkat mengesahkan pemasangan berjaya.</string>
+    <string name="d89_f43_title">Versi dan kualiti pek bahasa dalam sekilas pandang</string>
+    <string name="d89_f43_desc">Setiap baris skrin pek bahasa menunjukkan versi terpasang, kemas kini tersedia dan skor kualiti yang tumbuh dengan setiap pusingan kamus — dan pek yang baru dipasang yang belum membawa setiap penambahbaikan pembetulan mengatakannya dengan jujur.</string>
+    <string name="d89_f44_title">Kekunci emoji di baris paling bawah</string>
+    <string name="d89_f44_desc">Tepat di sebelah kekunci !?# baris paling bawah halaman huruf membawa butang emoji khusus — hidup secara lalai, boleh ditukar dalam tetapan.</string>
+    <string name="d89_f45_title">Simbol segera pada titik dan koma</string>
+    <string name="d89_f45_desc">Leretan pantas pada kekunci titik atau koma membuka popup tekan-lamanya serta-merta — leret ke satu simbol dan angkat jari untuk menaipnya, tanpa leretan halaman ikut campur.</string>
+    <string name="d89_f46_title">Medan kata laluan tidak mempelajari apa-apa</string>
+    <string name="d89_f46_desc">Dalam medan kata laluan tiada apa-apa pernah dipelajari, dipratonton atau ditawarkan di bar cadangan — tiada ruang automatik selepas tanda baca, tiada pembetulan, tiada cip daripada kandungan medan. Apa yang anda taip ke kata laluan kekal antara anda dan medan itu.</string>
+    <string name="d89_f47_title">Cip masa daripada rentetan angka telanjang</string>
+    <string name="d89_f47_desc">Taip "0825" dan bar menawarkan cip hanya-sentuh yang memformat semula input sebagai masa — "08:25" telanjang dan, jika bahasa ada kata masa konvensional, bentuk dengannya; tiga angka turut menawarkan matriks berawalan sifar. Pengesahan ketat, ditawarkan hanya selagi angka berada sebelum kursor, tidak pernah digunakan sendiri, tiada apa-apa dipelajari.</string>
+    <string name="d89_f48_title">Cadangan disesuaikan secara tatabahasa (mini-AI)</string>
+    <string name="d89_f48_desc">Dengan mini-AI dihidupkan, cip kamus segera berada di hadapan sementara model menyesuaikannya kepada kes tatabahasa ayat ("des Teufel" → "Teufels") dan melengkapkan perkataan yang sedang ditaip dalam konteksnya — setiap bahagian cip yang datang daripada model atau diubahnya muncul dalam warna ambar.</string>
 </resources>
 

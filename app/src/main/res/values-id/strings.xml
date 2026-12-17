@@ -39,7 +39,7 @@
     <string name="d89_f08_title">Geser antara huruf dan simbol</string>
     <string name="d89_f08_desc">Geseran ke kiri atau kanan di mana saja pada tombol berpindah antara halaman huruf dan halaman simbol — tidak perlu mencari tombol kecil «!?#».</string>
     <string name="d89_f09_title">Pergantian bahasa dengan bilah spasi</string>
-    <string name="d89_f09_desc">Geser ke kiri atau kanan pada bilah spasi untuk mengganti bahasa yang Anda ketik.</string>
+    <string name="d89_f09_desc">Geser ke kiri atau kanan pada bilah spasi untuk mengganti bahasa yang Anda ketik — pergantian yang disengaja mengambil tata letak khusus bahasa baru (mis. QWERTZ menjadi QWERTY), pergantian otomatis tidak menyentuh tata letak.</string>
     <string name="d89_f10_title">Geser untuk menghapus satu kata utuh</string>
     <string name="d89_f10_desc">Geser ke kiri pada tombol Backspace untuk menghapus seluruh kata sebelumnya dalam satu gerakan.</string>
     <string name="d89_f11_title">Geser ke bawah untuk menutup</string>
@@ -53,7 +53,7 @@
     <string name="d89_f15_title">Prediksi kata berikutnya</string>
     <string name="d89_f15_desc">Bilah saran memprediksi kata berikutnya yang mungkin sebelum Anda mengetik satu huruf pun darinya.</string>
     <string name="d89_f16_title">Mini-AI opsional di perangkat</string>
-    <string name="d89_f16_desc">Model bahasa kecil dapat diunduh sekali dan diimpor untuk mempertajam saran lebih jauh — berjalan sepenuhnya di perangkat, sehingga jaminan luring tidak pernah berubah.</string>
+    <string name="d89_f16_desc">Model bahasa kecil (Qwen3, ~378 MB) dapat diunduh sekali dan diimpor — ia membaca seluruh kalimat dan melengkapi atau menyesuaikan kata dari konteks itu. Berjalan sepenuhnya di perangkat, sehingga jaminan luring tidak pernah berubah. Saat ini dinonaktifkan (pengaturannya tetap kelabu) dan akan kembali pada pembaruan mendatang.</string>
     <string name="d89_f17_title">Banyak bahasa, terdeteksi otomatis</string>
     <string name="d89_f17_desc">Setiap bahasa yang terpasang memiliki kamusnya sendiri; mengetik lima kata berturut-turut dalam bahasa lain otomatis mengganti bahasa aktif, selain geseran manual pada bilah spasi.</string>
     <string name="d89_f18_title">Terbukti luring</string>
@@ -73,7 +73,7 @@
     <string name="d89_f25_title">Menyarankan spasi yang hilang pada kata yang menyatu</string>
     <string name="d89_f25_desc">Dua kata yang diketik tanpa spasi ditawarkan kembali terpisah, sebagai ketukan biasa di bilah saran.</string>
     <string name="d89_f26_title">Geser ke atas untuk baris tambahan</string>
-    <string name="d89_f26_desc">Geseran ke atas pada papan ketik memperlihatkan baris tindakan tambahan — panel emoji, pintasan pengaturan, tampilan langsung model zona sentuh pribadi Anda, dan sakelar manual untuk mode kredensial serta URL/email bila relevan.</string>
+    <string name="d89_f26_desc">Geseran ke atas pada papan ketik memperlihatkan baris tindakan tambahan — panel emoji, pintasan pengaturan, tombol aktif/nonaktif mengetik geser, tampilan langsung model zona sentuh pribadi Anda, dan sakelar manual untuk mode kredensial serta URL/email bila relevan — dan dengan baris angina mati, geseran yang sama juga mengembalikan angka.</string>
     <string name="d89_f27_title">Cadangkan dan pulihkan pengaturan Anda</string>
     <string name="d89_f27_desc">Ekspor pengaturan, nama pengguna/email tersimpan, dan semua yang telah dipelajari papan ketik ke satu berkas, lalu impor lagi di perangkat lain — kata sandi tidak pernah disertakan, karena tidak pernah disimpan.</string>
     <string name="d89_f28_title">Pasang bahasa tambahan</string>
@@ -85,11 +85,11 @@
     <string name="d89_f31_title">Tempel hanya baris pertama atau kode pertama</string>
     <string name="d89_f31_desc">Selain menempel seluruh papan klip, dua chip tambahan dapat menawarkan hanya baris pertamanya atau URL/token mirip kode pertama di dalamnya, setiap kali memang berbeda dari teks lengkap.</string>
     <string name="d89_f32_title">Lapisan kalkulator bawaan</string>
-    <string name="d89_f32_desc">Papan ketik kalkulator khusus — angka, operator, dan sin/cos/tan/log — hanya satu geseran dari halaman simbol, dengan mata uang dan pemisah desimal mengikuti pengaturan regional perangkat Anda.</string>
+    <string name="d89_f32_desc">Papan ketik kalkulator khusus — angka, operator, dan sin/cos/tan/log, dengan pemisah mata uang dan desimal sesuai wilayah perangkat Anda. Terbuka otomatis untuk kolom telepon, angka, dan tanggal/waktu; tekan lama pada tombol gabungan !?# adalah satu-satunya jalur manual ke sana.</string>
     <string name="d89_f33_title">Tekan lama Shift untuk Caps Lock</string>
     <string name="d89_f33_desc">Tahan Shift sedikit lebih lama dari ketukan untuk menguncinya, alih-alih menahannya sepanjang kalimat atau mengetuknya sebelum setiap huruf.</string>
     <string name="d89_f34_title">Ketuk dua kali Shift untuk membalik kapitalisasi kata</string>
-    <string name="d89_f34_desc">Ketuk dua kali Shift tepat setelah menyelesaikan kata untuk membalik kapitalisasi huruf pertamanya ke kedua arah — huruf besar ke kecil atau sebaliknya — tanpa mengetik ulang apa pun.</string>
+    <string name="d89_f34_desc">Ketuk dua kali Shift tepat setelah kata selesai untuk membalik kapital huruf pertamanya ke sisi lain — dari kapital ke kecil atau sebaliknya — tanpa menulis ulang; semua yang papan ketik pelajari tentang kata itu ikut berpindah bersama pembalikan.</string>
     <string name="d89_f35_title">Cari di panel emoji dengan mengetik</string>
     <string name="d89_f35_desc">Tab pencarian khusus di panel emoji menemukan emoji yang cocok saat Anda mengetik sebuah kata, dalam bahasa Inggris atau Jerman — tidak perlu lagi menjelajahi kisi kategori.</string>
     <string name="d89_f36_title">Kontrol kursor dan pilihan yang presisi</string>
@@ -478,5 +478,23 @@
     <string name="c06_model_import_wrong_file">File itu bukan model Qwen3 GGUF. Silakan pilih file model yang kamu unduh (diawali tanda tangan format GGUF).</string>
     <string name="c06_model_imported_freed">Model diimpor. File model lama dihapus otomatis (%1$s dibebaskan).</string>
     <string name="c06_model_legacy_hint">File model lama terpasang, tetapi mesin jalan baru membutuhkan Qwen3 GGUF. Unduh (~378 MB) lalu impor - file lama dihapus otomatis dan tempatnya dibebaskan.</string>
+    <string name="d89_f40_title">Tampilan papan ketik</string>
+    <string name="d89_f40_desc">Tampilan papan ketik menjadi pengaturan: gaya klasik AdaptKey atau tampilan gaya Gboard dengan warna lebih lembut, tombol lebih bulat, dan Enter berwarna aksen — diterapkan ke tombol, bilah saran, baris ekstra, dan panel emoji; tampilan Gboard mengikuti mode gelap sistem Anda.</string>
+    <string name="d89_f41_title">Tips fitur, satu demi satu</string>
+    <string name="d89_f41_desc">Begitu fitur otomatis bekerja untuk pertama kali, sebuah chip ✨ ungu menjelaskannya singkat di bilah saran — disentuh atau hilang sendiri setelah dua kata, tanpa pernah mengganggu Anda; tips gestur mengikuti dalam urutan tenang, dan tautan di dasar halaman ini memungkinkan setiap tips muncul lagi.</string>
+    <string name="d89_f42_title">Bilah spasi mengumumkan pembaruan paket bahasa</string>
+    <string name="d89_f42_desc">Selagi menunggu pembaruan bahasa aktif, bilah spasi menjadi warna amber dan mengatakan dengan caranya sendiri "Pembaruan tersedia"; tekan lama melompat langsung ke layar paket bahasa, dan kilatan hijau singkat mengonfirmasi instalasi berhasil.</string>
+    <string name="d89_f43_title">Versi dan kualitas paket bahasa dalam sekali pandang</string>
+    <string name="d89_f43_desc">Setiap baris di layar paket bahasa menampilkan versi terpasang, pembaruan yang tersedia, dan skor kualitas yang tumbuh dengan setiap putaran kamus — dan paket yang baru dipasang yang belum membawa setiap perbaikan koreksi mengatakannya dengan jujur.</string>
+    <string name="d89_f44_title">Tombol emoji di baris paling bawah</string>
+    <string name="d89_f44_desc">Tepat di samping tombol !?# baris paling bawah halaman huruf memuat tombol emoji khusus — aktif secara bawaan, dapat diubah di pengaturan.</string>
+    <string name="d89_f45_title">Simbol instan pada titik dan koma</string>
+    <string name="d89_f45_desc">Geseran cepat pada tombol titik atau koma langsung membuka popup tekan-lamanya — geser ke simbol dan angkat jari untuk mengetiknya, tanpa geseran halaman ikut campur.</string>
+    <string name="d89_f46_title">Kolom kata sandi tidak mempelajari apa pun</string>
+    <string name="d89_f46_desc">Di kolom kata sandi tidak ada yang pernah dipelajari, dipratinjau, atau ditawarkan di bilah saran — tanpa spasi otomatis setelah tanda baca, tanpa koreksi, tanpa chip dari isi kolom. Apa yang Anda ketik ke kata sandi tetap antara Anda dan kolom itu.</string>
+    <string name="d89_f47_title">Chip jam dari rangkaian angka polos</string>
+    <string name="d89_f47_desc">Ketik "0825" dan bilah menawarkan chip yang hanya bisa diketuk dan memformatnya sebagai jam — "08:25" polos dan, bila bahasa punya kata jam konvensional, bentuk dengannya; tiga angka juga menawarkan matriks berawalan nol. Validasi ketat, ditawarkan hanya selama angka ada sebelum kursor, tak pernah diterapkan sendiri, tak ada yang dipelajari.</string>
+    <string name="d89_f48_title">Saran yang disesuaikan secara gramatikal (mini-AI)</string>
+    <string name="d89_f48_desc">Dengan mini-AI aktif, chip kamus instan tampil di depan sementara model menyesuaikannya ke kasus gramatikal kalimat ("des Teufel" → "Teufels") dan melengkapi kata yang sedang diketik dalam konteksnya — setiap bagian chip yang datang dari model atau diubah olehnya tampil berwarna amber.</string>
 </resources>
 

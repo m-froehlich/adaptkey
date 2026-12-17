@@ -39,7 +39,7 @@
     <string name="d89_f08_title">Vegen tussen letters en symbolen</string>
     <string name="d89_f08_desc">Een veeg naar links of rechts ergens op de toetsen bladert door de letterpagina en de symboolpagina — je hoeft niet naar de kleine «!?#»-toets te zoeken.</string>
     <string name="d89_f09_title">Taal wisselen met de spatiebalk</string>
-    <string name="d89_f09_desc">Veeg naar links of rechts over de spatiebalk om te wisselen in welke taal je typt.</string>
+    <string name="d89_f09_desc">Veeg naar links of rechts over de spatiebalk om te wisselen in welke taal je typt — een expliciete wissel neemt de eigen toetsenindeling van de nieuwe taal mee (QWERTZ naar QWERTY bijvoorbeeld), automatische wissels laten de indeling onaangetast.</string>
     <string name="d89_f10_title">Vegen om een heel woord te wissen</string>
     <string name="d89_f10_desc">Veeg naar links over de Backspace-toets om in één keer het hele vorige woord te wissen.</string>
     <string name="d89_f11_title">Naar beneden vegen om te verbergen</string>
@@ -53,7 +53,7 @@
     <string name="d89_f15_title">Voorspelling van het volgende woord</string>
     <string name="d89_f15_desc">De suggestiebalk voorspelt een waarschijnlijk volgend woord nog voordat je er één letter van hebt getypt.</string>
     <string name="d89_f16_title">Optionele mini-AI op het apparaat</string>
-    <string name="d89_f16_desc">Een klein taalmodel kan eenmalig worden gedownload en geïmporteerd om suggesties verder te verscherpen — het draait volledig op het apparaat, dus de offlinegarantie verandert nooit.</string>
+    <string name="d89_f16_desc">Een klein taalmodel (Qwen3, ~378 MB) kan eenmalig worden gedownload en geïmporteerd — het leest de hele zin en maakt woorden uit die context af of past ze aan. Het draait volledig op het apparaat, dus de offlinegarantie verandert nooit. Op dit moment staat het uit (de instellingen blijven grijs) en keert het terug in een toekomstige update.</string>
     <string name="d89_f17_title">Meerdere talen, automatisch herkend</string>
     <string name="d89_f17_desc">Elke geïnstalleerde taal heeft zijn eigen woordenboek; vijf opeenvolgende woorden in een andere taal typen schakelt automatisch de actieve taal om, naast het handmatig vegen over de spatiebalk.</string>
     <string name="d89_f18_title">Aantoonbaar offline</string>
@@ -73,7 +73,7 @@
     <string name="d89_f25_title">Stelt de ontbrekende spatie voor in aaneengeschreven woorden</string>
     <string name="d89_f25_desc">Twee woorden die zonder spatie zijn getypt worden weer los aangeboden, als een gewone tik in de suggestiebalk.</string>
     <string name="d89_f26_title">Omhoog vegen voor de extra rij</string>
-    <string name="d89_f26_desc">Een veeg omhoog op het toetsenbord toont een rij extra acties — het emojipaneel, een snelkoppeling naar de instellingen, een live weergave van je persoonlijke aanraakzonemodel en handmatige schakelaars voor de modus voor inloggegevens en URL/e-mail wanneer die relevant zijn.</string>
+    <string name="d89_f26_desc">Een veeg omhoog op het toetsenbord toont een rij extra acties — het emojipaneel, een snelkoppeling naar de instellingen, een aan/uit-knop voor glide-typen, een live weergave van je persoonlijke aanraakzonemodel en handmatige schakelaars voor de modus voor inloggegevens en URL/e-mail wanneer die relevant zijn — en, met de cijferrij uit, haalt dezelfde veeg ook de cijfers terug.</string>
     <string name="d89_f27_title">Instellingen back-uppen en herstellen</string>
     <string name="d89_f27_desc">Exporteer je instellingen, opgeslagen gebruikersnamen/e-mailadressen en alles wat het toetsenbord heeft geleerd naar één bestand en importeer het op een ander apparaat weer — wachtwoorden zitten er nooit bij, omdat ze nooit worden opgeslagen.</string>
     <string name="d89_f28_title">Extra talen installeren</string>
@@ -85,11 +85,11 @@
     <string name="d89_f31_title">Alleen de eerste regel of de eerste code plakken</string>
     <string name="d89_f31_desc">Naast het plakken van het hele klembord kunnen twee extra chips alleen de eerste regel of de eerste URL/codeachtige token daarin aanbieden, wanneer die echt van de volledige tekst verschillen.</string>
     <string name="d89_f32_title">Ingebouwde rekenmachinelaag</string>
-    <string name="d89_f32_desc">Een eigen rekenmachinetoetsenbord — cijfers, operatoren en sin/cos/tan/log — is één veeg verwijderd van de symboolpagina, met valuta en decimale scheidingstekens volgens de regio-instellingen van je apparaat.</string>
+    <string name="d89_f32_desc">Een eigen rekenmachinetoetsenbord — cijfers, operatoren en sin/cos/tan/log, met valutatische en decimale scheidingstekens volgens de regio van je apparaat. Het opent automatisch voor telefoon-, nummer- en datum/tijd-velden; lang indrukken van de gecombineerde !?#-toets is de enige handmatige route.</string>
     <string name="d89_f33_title">Lang op Shift drukken voor Caps Lock</string>
     <string name="d89_f33_desc">Houd Shift iets langer vast dan een tik om hem vast te zetten, in plaats van hem een hele zin ingedrukt te houden of voor elke letter aan te tikken.</string>
     <string name="d89_f34_title">Dubbeltik op Shift om de hoofdletter van een woord om te draaien</string>
-    <string name="d89_f34_desc">Tik twee keer op Shift direct nadat je een woord hebt afgemaakt om de hoofdletter van de eerste letter te wisselen, in beide richtingen — van hoofdletter naar kleine letter of terug — zonder iets opnieuw te typen.</string>
+    <string name="d89_f34_desc">Tik twee keer op Shift vlak na het afmaken van een woord om de hoofdletter van zijn eerste letter om te draaien naar de andere kant — hoofdletter naar kleine of omgekeerd — zonder iets opnieuw te typen; alles wat het toetsenbord over het woord heeft geleerd gaat met de draai mee.</string>
     <string name="d89_f35_title">Het emojipaneel doorzoeken door te typen</string>
     <string name="d89_f35_desc">Een eigen zoektabblad in het emojipaneel vindt passende emoji terwijl je een woord typt, in het Engels of Duits — geen gezoek meer door categoriegrids.</string>
     <string name="d89_f36_title">Nauwkeurige besturing van cursor en selectie</string>
@@ -478,5 +478,23 @@
     <string name="c06_model_import_wrong_file">Dat bestand is geen Qwen3 GGUF-model. Kies het gedownloade modelbestand (het begint met de GGUF-formaathandtekening).</string>
     <string name="c06_model_imported_freed">Model geïmporteerd. Het oude modelbestand is automatisch verwijderd (%1$s vrijgemaakt).</string>
     <string name="c06_model_legacy_hint">Er is een oud modelbestand geïnstalleerd, maar de nieuwe runtime vraagt om het Qwen3 GGUF. Download het (~378 MB) en importeer het - het oude bestand wordt automatisch verwijderd en de ruimte komt vrij.</string>
+    <string name="d89_f40_title">Toetsenbordstijlen</string>
+    <string name="d89_f40_desc">De uitstraling van het toetsenbord wordt een instelling: de klassieke AdaptKey-stijl of een Gboard-achtige look met zachtere kleuren, rondere toetsen en een Enter in accentkleur — toegepast op toetsen, suggestiebalk, extra rij en emojipaneel; de Gboard-look volgt de donkere modus van je systeem.</string>
+    <string name="d89_f41_title">Functietips, één tegelijk</string>
+    <string name="d89_f41_desc">Zodra een automatische functie voor het eerst aanslaat, legt een violette ✨-chip het kort uit in de suggestiebalk — weggetikt of vanzelf verdwenen na twee woorden, zonder je ooit te onderbreken; gebarentips volgen in een rustig tempo, en de link onderaan deze pagina laat elke tip opnieuw verschijnen.</string>
+    <string name="d89_f42_title">De spatiebalk meldt taalpakket-updates</string>
+    <string name="d89_f42_desc">Zolang er een update voor de actieve taal wacht, kleurt de spatiebalk amber en zegt op zijn eigen wijze "Update beschikbaar"; een lange druk springt meteen naar het taalpakket-scherm, en een korte groene flits bevestigt een geslaagde installatie.</string>
+    <string name="d89_f43_title">Taalpakket-versies en -kwaliteit in één oogopslag</string>
+    <string name="d89_f43_desc">Elke rij in het taalpakket-scherm toont de geïnstalleerde versie, de beschikbare update en een kwaliteitsscore die met elke woordenboekronde groeit — en een vers geïnstalleerd pakket dat nog niet elke correctieverbetering draagt, zegt dat eerlijk.</string>
+    <string name="d89_f44_title">Een emoji-toets op de onderste rij</string>
+    <string name="d89_f44_desc">Direct naast de !?#-toets draagt de onderste rij van de letterspagina een eigen emoji-knop — standaard aan, omschakelbaar in de instellingen.</string>
+    <string name="d89_f45_title">Directe symbolen op punt en komma</string>
+    <string name="d89_f45_desc">Een korte veeg op de punt- of komma-toets opent meteen zijn langdruk-popup — veeg naar een symbool en til je vinger op om het te typen, zonder dat de paginaveeg ervoor staat.</string>
+    <string name="d89_f46_title">Wachtwoordvelden leren niets</string>
+    <string name="d89_f46_desc">In een wachtwoordveld wordt er nooit iets geleerd, gepreviewd of aangeboden in de suggestiebalk — geen automatische spatie na interpunctie, geen correcties, geen chips uit de veldinhoud. Wat je in een wachtwoord typt, blijft tussen jou en het veld.</string>
+    <string name="d89_f47_title">Tijdstip-chips voor kale cijferreeksen</string>
+    <string name="d89_f47_desc">Type "0825" en de balk biedt alleen-aantikbare chips die het omvormen tot een tijdstip — de kale "08:25" en, waar de taal een conventioneel tijdwoord kent, een vorm met dat woord; drie cijfers bieden ook de matrix met voorloopnul. Streng gevalideerd, alleen aangeboden zolang de cijfers vóór de cursor staan, nooit uit zichzelf toegepast, niets geleerd.</string>
+    <string name="d89_f48_title">Grammaticaal aangepaste suggesties (mini-AI)</string>
+    <string name="d89_f48_desc">Met de mini-AI aan staan de directe woordenboekchips vooraan terwijl het model ze naar het grammaticale geval van de zin bijstelt ("des Teufel" → "Teufels") en het woord onderweg in context afmaakt — elk deel van een chip dat van het model komt, of door hem is gewijzigd, verschijnt in amber.</string>
 </resources>
 

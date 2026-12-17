@@ -39,7 +39,7 @@
     <string name="d89_f08_title">Prevlačenje između slova i simbola</string>
     <string name="d89_f08_desc">Prevlačenje ulijevo ili udesno bilo gdje na tipkama prolazi kroz stranicu sa slovima i stranicu simbola — ne treba tražiti malu tipku «!?#».</string>
     <string name="d89_f09_title">Promjena jezika razmaknicom</string>
-    <string name="d89_f09_desc">Prevucite ulijevo ili udesno po razmaknici da biste promijenili jezik na kojem kucate.</string>
+    <string name="d89_f09_desc">Prevucite ulijevo ili udesno po razmaknici da biste promijenili jezik na kojem kucate — izričita promjena preuzima vlastiti raspored novoga jezika (npr. QWERTZ postaje QWERTY), automatske promjene raspored ne mijenjaju.</string>
     <string name="d89_f10_title">Prevlačenje za brisanje cijele riječi</string>
     <string name="d89_f10_desc">Prevucite ulijevo po tipki Backspace da biste jednim pokretom izbrisali cijelu prethodnu riječ.</string>
     <string name="d89_f11_title">Prevlačenje prema dolje za skrivanje</string>
@@ -53,7 +53,7 @@
     <string name="d89_f15_title">Predviđanje sljedeće riječi</string>
     <string name="d89_f15_desc">Traka prijedloga predviđa vjerovatnu sljedeću riječ prije nego što ste ukucali i jedno njeno slovo.</string>
     <string name="d89_f16_title">Neobavezna mini-VI na uređaju</string>
-    <string name="d89_f16_desc">Mali jezički model može se jednom preuzeti i uvesti da bi dodatno izoštrio prijedloge — radi u potpunosti na uređaju, pa se garancija rada bez interneta nikad ne mijenja.</string>
+    <string name="d89_f16_desc">Mali jezički model (Qwen3, ~378 MB) može se jednom preuzeti i uvesti — čita celu rečenicu i iz tog konteksta dopunjuje ili prilagođava riječi. Radi u potpunosti na uređaju, pa se garancija rada bez interneta nikad ne mijenja. Trenutno je isključen (jegove postavke ostaju zasivljene) i vratiće se u budućem ažuriranju.</string>
     <string name="d89_f17_title">Više jezika, prepoznatih automatski</string>
     <string name="d89_f17_desc">Svaki instalirani jezik ima vlastiti rječnik; kucanje pet uzastopnih riječi na drugom jeziku automatski mijenja aktivni jezik, povrh ručnog prevlačenja po razmaknici.</string>
     <string name="d89_f18_title">Dokazivo van mreže</string>
@@ -73,7 +73,7 @@
     <string name="d89_f25_title">Predlaže razmak koji nedostaje u slijepljenim riječima</string>
     <string name="d89_f25_desc">Dvije riječi ukucane bez razmaka nude se nazad odvojeno, kao običan dodir na traci prijedloga.</string>
     <string name="d89_f26_title">Prevlačenje prema gore za dodatni red</string>
-    <string name="d89_f26_desc">Prevlačenje prema gore po tastaturi otkriva red dodatnih radnji — ploču s emotikonima, prečicu do postavki, prikaz uživo vašeg ličnog modela zona dodira i ručne prekidače za način unosa vjerodajnica te URL-a/e-pošte kad su važni.</string>
+    <string name="d89_f26_desc">Prevlačenje prema gore po tastaturi otkriva red dodatnih radnji — ploču s emotikonima, prečicu do postavki, dugme za uključivanje/isključivanje kliznog kucanja, prikaz uživo vašeg ličnog modela zona dodira i ručne prekidače za način unosa vjerodajnica te URL-a/e-pošte kad su važni — a kad je red brojeva isključen, isti potez vraća i brojke.</string>
     <string name="d89_f27_title">Sigurnosna kopija i vraćanje postavki</string>
     <string name="d89_f27_desc">Izvezite postavke, sačuvana korisnička imena/e-adrese i sve što je tastatura naučila u jednu datoteku i ponovo je uvezite na drugom uređaju — lozinke nikad nisu uključene jer se nikad ne pohranjuju.</string>
     <string name="d89_f28_title">Instaliranje dodatnih jezika</string>
@@ -85,11 +85,11 @@
     <string name="d89_f31_title">Zalijepi samo prvi red ili prvi kôd</string>
     <string name="d89_f31_desc">Uz lijepljenje cijelog međuspremnika dva dodatna čipa mogu ponuditi samo njegov prvi red ili prvi URL/element nalik kodu u njemu, kad god se zaista razlikuju od cijelog teksta.</string>
     <string name="d89_f32_title">Ugrađeni sloj kalkulatora</string>
-    <string name="d89_f32_desc">Posebna tastatura kalkulatora — cifre, operatori i sin/cos/tan/log — udaljena je jedno prevlačenje od stranice simbola, a valuta i decimalni razdjelnici odgovaraju regionalnim postavkama uređaja.</string>
+    <string name="d89_f32_desc">Posvećena tastatura-kalkulator — cifre, operatori i sin/cos/tan/log, sa znakom valute i decimalnim razdjelnikom prema regionalnim postavkama uređaja. Otvara se automatski za polja telefona, broja i datuma/vremena; dugo pritiskanje objedinjene tipke !?# jedini je ručni put tamo.</string>
     <string name="d89_f33_title">Dugi pritisak na Shift za Caps Lock</string>
     <string name="d89_f33_desc">Držite Shift trenutak duže od dodira da biste ga zaključali, umjesto da ga držite tokom cijele rečenice ili dodirujete prije svakog slova.</string>
     <string name="d89_f34_title">Dvostruki dodir na Shift preokreće veličinu slova riječi</string>
-    <string name="d89_f34_desc">Dvaput dodirnite Shift odmah nakon što završite riječ da biste preokrenuli veličinu njenog prvog slova u oba smjera — iz velikog u malo ili nazad — bez ponovnog kucanja.</string>
+    <string name="d89_f34_desc">Dvaput dodirnite Shift odmah nakon ukucane riječi da biste prebaciti prvo slovo riječi u suprotni slučaj na drugu stranu — s velikog na malo ili obrnuto — bez ponovnog kucanja; sve što je tastatura naučila o riječi seli se zajedno s promjenom.</string>
     <string name="d89_f35_title">Pretraživanje ploče s emotikonima kucanjem</string>
     <string name="d89_f35_desc">Posebna kartica za pretraživanje na ploči s emotikonima pronalazi odgovarajuće emotikone dok ukucavate riječ, na engleskom ili njemačkom — nema više traženja po mrežama kategorija.</string>
     <string name="d89_f36_title">Precizno upravljanje pokazivačem i odabirom</string>
@@ -478,5 +478,23 @@
     <string name="c06_model_import_wrong_file">Ta datoteka nije Qwen3 GGUF model. Izaberite preuzetu datoteku modela (počinje potpisom formata GGUF).</string>
     <string name="c06_model_imported_freed">Model uvezen. Stara datoteka modela je automatski uklonjena (%1$s oslobođeno).</string>
     <string name="c06_model_legacy_hint">Stara datoteka modela je instalirana, ali nova izvršna podloga traži Qwen3 GGUF. Preuzmite ga (~378 MB) i uvezite - stara datoteka se automatski uklanja i njen prostor se oslobađa.</string>
+    <string name="d89_f40_title">Izgledi tastature</string>
+    <string name="d89_f40_desc">Izgled tastature postaje podešavanje: klasični AdaptKey stil ili izgled u duhu Gboard-a s mekšim bojama, zaobljenijim tipkama i akcentnim Enterom — primijenjen na tipke, red prijedloga, dodatni red i ploču s emotikonima; Gboard izgled prati tamnu tema sistema.</string>
+    <string name="d89_f41_title">Savjeti o funkcijama, jedan po jedan</string>
+    <string name="d89_f41_desc">Čim automatska funkcija prvi put nastupi, ljubičasti ✨ čip-savjet kratko ga objašnjava u redu prijedloga — dotaknut ili nestao sam nakon dvije riječi, nikad vas ne prekida; savjeti o gestovima idu u smirenom redoslijedu, a link na dnu ove stranice dozvoljava da se svaki savjet ponovo pojavi.</string>
+    <string name="d89_f42_title">Razmaknica najavljuje ažuriranja jezičkih paketa</string>
+    <string name="d89_f42_desc">Dok čeka ažuriranje aktivnog jezika, razmaknica postane ćilibarna i na svoj način kaže „Dostupno je ažuriranje“; dugo pritisanje prenosi direktno na ekran jezičkih paketa, a kratki zeleni treptaj potvrđuje uspješnu instalaciju.</string>
+    <string name="d89_f43_title">Verzije i kvalitet jezičkih paketa na jedan pogled</string>
+    <string name="d89_f43_desc">Svaki red ekrana jezičkih paketa pokazuje instaliranu verziju, dostupno ažuriranje i ocjenu kvaliteta koja raste sa svakim rječničkim krugom — a svježeinstaliran paket u kojem još nema svakog poboljšanja ispravke to pošteno kaže.</string>
+    <string name="d89_f44_title">Tipka emotikona u donjem redu</string>
+    <string name="d89_f44_desc">Odmah uz tipku !?# donji red stranice slova nosi posebno dugme emotikona — podrazumijevano uključeno, promjenjivo u postavkama.</string>
+    <string name="d89_f45_title">Trenutni simboli na tački i zarezu</string>
+    <string name="d89_f45_desc">Brz potez po tipci tačke ili zareza odmah otvara njen meni dugog pritiska — dovedite do simbola i pustite da se ukuca, bez miješanja poteza stranica.</string>
+    <string name="d89_f46_title">Polja lozinki ništa ne uče</string>
+    <string name="d89_f46_desc">U polju lozinke ništa se nikad ne uči, ne prikazuje u pregledu i ne nudi u redu prijedloga — ni automatskog razmaka poslije interpunkcije, ni ispravki, ni čipova iz sadržaja polja. Što kucate u lozinku ostaje između vas i polja.</string>
+    <string name="d89_f47_title">Čipovi vremena iz golih nizova cifara</string>
+    <string name="d89_f47_desc">Ukucajte «0825» — i red prijedloga nudi čipove koji se samo pritiskaju i preformatiraju unos u vrijeme — gole «08:25» i, gdje jezik ima uvjetnu riječ vremena, oblik s njom; tri cifre nude i matricu s vodećom nulom. Stroga provjera, ponuda samo dok cifre stoje pred kursorom, nikad same od sebe, ništa se ne uči.</string>
+    <string name="d89_f48_title">Gramatički dotjerani prijedlozi (mini-AI)</string>
+    <string name="d89_f48_desc">S uključenom mini-AI trenutni rječnički čipovi stoje prvi, dok ih model prilagođava padežu rečenice («des Teufel» → «Teufels») i dopunjuje riječ koja se kuca u kontekstu — svaki dio čipa što dolazi od modela ili je njime izmijenjen svjetluca ćilibarno.</string>
 </resources>
 

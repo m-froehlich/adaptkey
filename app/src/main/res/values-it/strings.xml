@@ -39,7 +39,7 @@
     <string name="d89_f08_title">Scorrere tra lettere e simboli</string>
     <string name="d89_f08_desc">Uno scorrimento a sinistra o a destra in un punto qualsiasi dei tasti passa dalla pagina delle lettere alla pagina dei simboli — senza cercare il piccolo tasto «!?#».</string>
     <string name="d89_f09_title">Cambio lingua con la barra spaziatrice</string>
-    <string name="d89_f09_desc">Scorri a sinistra o a destra sulla barra spaziatrice per cambiare la lingua in cui scrivi.</string>
+    <string name="d89_f09_desc">Scorri a sinistra o a destra sulla barra spaziatrice per cambiare la lingua in cui scrivi — un cambio esplicito adotta il layout proprio della nuova lingua (da QWERTZ a QWERTY, per esempio), mentre i cambi automatici lasciano il layout invariato.</string>
     <string name="d89_f10_title">Scorrere per cancellare un\'intera parola</string>
     <string name="d89_f10_desc">Scorri a sinistra sul tasto Backspace per cancellare in un colpo tutta la parola precedente.</string>
     <string name="d89_f11_title">Scorrere in basso per nascondere</string>
@@ -53,7 +53,7 @@
     <string name="d89_f15_title">Previsione della parola successiva</string>
     <string name="d89_f15_desc">La barra dei suggerimenti prevede una parola probabile prima ancora che tu ne abbia scritto una sola lettera.</string>
     <string name="d89_f16_title">Mini-IA facoltativa sul dispositivo</string>
-    <string name="d89_f16_desc">Un piccolo modello linguistico può essere scaricato una volta e importato per affinare ancora i suggerimenti — funziona interamente sul dispositivo, quindi la garanzia di funzionamento offline non cambia mai.</string>
+    <string name="d89_f16_desc">Un piccolo modello linguistico (Qwen3, ~378 MB) può essere scaricato una volta e importato — legge l\'intera frase e completa o adatta le parole a partire da quel contesto. Funziona interamente sul dispositivo, quindi la garanzia di funzionamento offline non cambia mai. Al momento è disattivato (le sue impostazioni restano in grigio) e tornerà in un aggiornamento futuro.</string>
     <string name="d89_f17_title">Più lingue, rilevate automaticamente</string>
     <string name="d89_f17_desc">Ogni lingua installata ha il suo dizionario; scrivere cinque parole di fila in un\'altra lingua cambia automaticamente la lingua attiva, oltre allo scorrimento manuale sulla barra spaziatrice.</string>
     <string name="d89_f18_title">Offline dimostrabile</string>
@@ -73,7 +73,7 @@
     <string name="d89_f25_title">Suggerisce lo spazio mancante nelle parole attaccate</string>
     <string name="d89_f25_desc">Due parole scritte senza spazio in mezzo vengono riproposte separate, come un normale tocco sulla barra dei suggerimenti.</string>
     <string name="d89_f26_title">Scorrere in alto per la riga extra</string>
-    <string name="d89_f26_desc">Uno scorrimento verso l\'alto sulla tastiera mostra una riga di azioni extra — il pannello delle emoji, una scorciatoia alle impostazioni, una vista in tempo reale del tuo modello personale delle zone di tocco e interruttori manuali per la modalità credenziali e URL/e-mail quando servono.</string>
+    <string name="d89_f26_desc">Uno scorrimento verso l\'alto sulla tastiera mostra una riga di azioni extra — il pannello delle emoji, una scorciatoia alle impostazioni, un pulsante on/off della scrittura gestuale, una vista in tempo reale del tuo modello personale delle zone di tocco e interruttori manuali per la modalità credenziali e URL/e-mail quando servono — e, con la riga dei numeri disattivata, lo stesso scorrimento riporta anche le cifre.</string>
     <string name="d89_f27_title">Backup e ripristino delle impostazioni</string>
     <string name="d89_f27_desc">Esporta le impostazioni, i nomi utente/e-mail salvati e tutto ciò che la tastiera ha imparato in un unico file e importalo di nuovo su un altro dispositivo — le password non sono mai incluse, perché non vengono mai salvate.</string>
     <string name="d89_f28_title">Installare lingue aggiuntive</string>
@@ -85,11 +85,11 @@
     <string name="d89_f31_title">Incollare solo la prima riga o il primo codice</string>
     <string name="d89_f31_desc">Oltre a incollare tutti gli appunti, due chip extra possono proporre solo la prima riga o il primo URL/token simile a un codice che contengono, ogni volta che differiscono davvero dal testo completo.</string>
     <string name="d89_f32_title">Livello calcolatrice integrato</string>
-    <string name="d89_f32_desc">Una tastiera calcolatrice dedicata — cifre, operatori e sin/cos/tan/log — è a uno scorrimento dalla pagina dei simboli, con valuta e separatori decimali in base alle impostazioni regionali del dispositivo.</string>
+    <string name="d89_f32_desc">Una tastiera calcolatrice dedicata — cifre, operatori e sin/cos/tan/log, con separatori di valuta e decimali secondo le impostazioni regionali del tuo dispositivo. Si apre automaticamente per i campi telefono, numero e data/ora; una pressione prolungata sul tasto combinato !?# è l\'unico accesso manuale.</string>
     <string name="d89_f33_title">Pressione lunga su Maiusc per il blocco maiuscole</string>
     <string name="d89_f33_desc">Tieni premuto Maiusc un attimo più a lungo di un tocco per bloccarlo, invece di tenerlo per un\'intera frase o toccarlo prima di ogni lettera.</string>
     <string name="d89_f34_title">Doppio tocco su Maiusc per invertire la maiuscola di una parola</string>
-    <string name="d89_f34_desc">Tocca due volte Maiusc subito dopo aver finito una parola per invertire in un senso o nell\'altro la maiuscola della sua prima lettera — da maiuscola a minuscola o viceversa — senza riscrivere nulla.</string>
+    <string name="d89_f34_desc">Tocca due volte Maiusc subito dopo aver finito una parola per capovolgere la maiuscola della sua prima lettera nell\'altra direzione — da maiuscola a minuscola o viceversa — senza riscrivere nulla; tutto ciò che la tastiera ha imparato sulla parola accompagna il capovolgimento.</string>
     <string name="d89_f35_title">Cercare emoji scrivendo</string>
     <string name="d89_f35_desc">Una scheda di ricerca dedicata nel pannello delle emoji trova le emoji corrispondenti mentre scrivi una parola, in inglese o tedesco — basta cercare tra le griglie di categorie.</string>
     <string name="d89_f36_title">Controllo preciso di cursore e selezione</string>
@@ -478,5 +478,23 @@
     <string name="c06_model_import_wrong_file">Quel file non è un modello GGUF Qwen3. Scegli il file del modello che hai scaricato (inizia con la firma del formato GGUF).</string>
     <string name="c06_model_imported_freed">Modello importato. Il vecchio file del modello è stato rimosso automaticamente (%1$s liberati).</string>
     <string name="c06_model_legacy_hint">Un vecchio file del modello è installato, ma il nuovo motore di esecuzione richiede il GGUF Qwen3. Scaricalo (~378 MB) e importalo: il vecchio file viene rimosso automaticamente e il suo spazio liberato.</string>
+    <string name="d89_f40_title">Skin della tastiera</string>
+    <string name="d89_f40_desc">L\'aspetto della tastiera diventa un\'impostazione: lo stile AdaptKey classico o un look in stile Gboard con colori più morbidi, tasti più tonde e un Invio color accento — applicato a tasti, barra dei suggerimenti, riga extra e pannello delle emoji; il look Gboard segue la modalità scura del sistema.</string>
+    <string name="d89_f41_title">Suggerimenti sulle funzioni, uno alla volta</string>
+    <string name="d89_f41_desc">Quando una funzione automatica scatta per la prima volta, una pastiglia ✨ viola la spiega brevemente nella barra dei suggerimenti — toccata o sparita da sola dopo due parole, senza mai interromperti; i suggerimenti sui gesti seguono in una sequenza tranquilla, e il link in fondo a questa pagina fa riapparire ogni suggerimento.</string>
+    <string name="d89_f42_title">La barra spaziatrice annuncia gli aggiornamenti dei pacchetti lingua</string>
+    <string name="d89_f42_desc">Finché è in attesa un aggiornamento della lingua attiva, la barra spaziatrice diventa ambra e dice "Aggiornamento disponibile" a modo suo; una pressione lunga salta dritto nella schermata dei pacchetti lingua, e un breve lampo verde conferma l\'installazione riuscita.</string>
+    <string name="d89_f43_title">Versioni e qualità dei pacchetti lingua a colpo d\'occhio</string>
+    <string name="d89_f43_desc">Ogni riga della schermata dei pacchetti lingua mostra la versione installata, l\'aggiornamento disponibile e un punteggio di qualità che cresce a ogni giro del dizionario — e un pacchetto appena installato che non porta ancora ogni miglioramento di correzione lo dice onestamente.</string>
+    <string name="d89_f44_title">Un tasto emoji sulla riga in basso</string>
+    <string name="d89_f44_desc">Proprio accanto al tasto !?# la riga in basso della pagina delle lettere porta un pulsante emoji dedicato — attivo per impostazione predefinita, disattivabile nelle impostazioni.</string>
+    <string name="d89_f45_title">Simboli istantanei su punto e virgola</string>
+    <string name="d89_f45_desc">Uno scorrimento rapido sul tasto del punto o della virgola apre all\'istante il suo popup a pressione lunga — scorri fino a un simbolo e solleva il dito per scriverlo, senza che lo scorrimento di pagina si metta di mezzo.</string>
+    <string name="d89_f46_title">I campi password non imparano nulla</string>
+    <string name="d89_f46_desc">In un campo password non viene mai imparato, mostrato in anteprima o offerto nulla nella barra dei suggerimenti — niente spazio automatico dopo la punteggiatura, niente correzioni, niente pastiglie dal contenuto del campo. Ciò che scrivi in una password resta tra te e il campo.</string>
+    <string name="d89_f47_title">Pastiglie orario per sequenze di cifre nude</string>
+    <string name="d89_f47_desc">Scrivi "0825" e la barra offre pastiglie solo-toccare che lo riformattano come orario — la "08:25" nuda e, dove la lingua ha una convenzione, una forma con la sua parola dell\'ora; tre cifre offrono anche la matrice con lo zero davanti. Validata rigorosamente, offerta solo mentre le cifre stanno davanti al cursore, mai applicata da sola, nulla imparato.</string>
+    <string name="d89_f48_title">Suggerimenti aggiustati grammaticalmente (mini-IA)</string>
+    <string name="d89_f48_desc">Con la mini-IA attiva, le pastiglie istantanee del dizionario stanno in testa mentre il modello le adegua al caso grammaticale della frase ("des Teufel" → "Teufels") e completa la parola in corso di scrittura nel suo contesto — ogni parte di una pastiglia che viene dal modello, o da lui cambiata, appare in ambra.</string>
 </resources>
 

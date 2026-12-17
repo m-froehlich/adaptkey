@@ -39,7 +39,7 @@
     <string name="d89_f08_title">Pühkimine tähtede ja sümbolite vahel</string>
     <string name="d89_f08_desc">Vasakule või paremale pühkimine klahvide mis tahes kohas käib läbi tähelehe ja sümbolilehe — väikest «!?#» klahvi pole vaja otsida.</string>
     <string name="d89_f09_title">Keelevahetus tühikuklahviga</string>
-    <string name="d89_f09_desc">Pühi tühikuklahvil vasakule või paremale, et vahetada kirjutamiskeelt.</string>
+    <string name="d89_f09_desc">Pühi tühikuklahvil vasakule või paremale, et vahetada kirjutamiskeelt — teadlik vahetus võtab uue keele oma klaviatuuripaigutuse (nt QWERTZ saab QWERTYks), automaatseid vahetused paigutust ei muuda.</string>
     <string name="d89_f10_title">Pühkimine terve sõna kustutamiseks</string>
     <string name="d89_f10_desc">Pühi Tagasilükkeklahvil vasakule, et kustutada kogu eelmine sõna ühe liigutusega.</string>
     <string name="d89_f11_title">Allapühkimine peitmiseks</string>
@@ -53,7 +53,7 @@
     <string name="d89_f15_title">Järgmise sõna ennustamine</string>
     <string name="d89_f15_desc">Soovitusriba ennustab tõenäolise järgmise sõna enne, kui oled sellest ühtegi tähte kirjutanud.</string>
     <string name="d89_f16_title">Valikuline seadmesisene mini-tehisaru</string>
-    <string name="d89_f16_desc">Väikese keelemudeli saab ühe korra alla laadida ja importida soovituste veelgi teravamaks muutmiseks — see töötab täielikult seadmes, seega võrguühenduseta töö garantii ei muutu kunagi.</string>
+    <string name="d89_f16_desc">Väikese keelemudeli (Qwen3, ~378 MB) saab ühe korra alla laadida ja importida — see loeb terviklause ja sellest kontekstist sõnu lõpetab või kohandab. See töötab täielikult seadmes, seega võrguühenduseta töö garantii ei muutu kunagi. Praegu on see välja lülitatud (selle seaded jäävad halliks) ja tuleb tagasi tulevases värskenduses.</string>
     <string name="d89_f17_title">Mitu keelt, tuvastatakse automaatselt</string>
     <string name="d89_f17_desc">Igal installitud keelel on oma sõnastik; viie järjestikuse sõna kirjutamine mõnes teises keeles vahetab aktiivset keelt automaatselt, lisaks käsitsi pühkimisele tühikuklahvil.</string>
     <string name="d89_f18_title">Tõendatavalt võrguühenduseta</string>
@@ -73,7 +73,7 @@
     <string name="d89_f25_title">Soovitab puuduvat tühikut kokkukirjutatud sõnades</string>
     <string name="d89_f25_desc">Kaks ilma tühikuta kirjutatud sõna pakutakse tagasi lahus, tavalise soovitusriba puudutusena.</string>
     <string name="d89_f26_title">Ülespühkimine lisarea jaoks</string>
-    <string name="d89_f26_desc">Klaviatuuril ülespoole pühkimine toob nähtavale lisatoimingute rea — emojipaneeli, seadete otsetee, sinu isikliku puutetsoonimudeli reaalajavaate ning mandaatide ja URL-i/e-posti režiimi käsitsilülitid, kui need on asjakohased.</string>
+    <string name="d89_f26_desc">Klaviatuuril ülespoole pühkimine toob nähtavale lisatoimingute rea — emojipaneeli, seadete otsetee, libiseva kirjutamise sisse/välja nupu, sinu isikliku puutetsoonimudeli reaalajavaate ning mandaatide ja URL-i/e-posti režiimi käsitsilülitid, kui need on asjakohased — ja numbrirea välja olles toob sama pühkimine ka numbrid tagasi.</string>
     <string name="d89_f27_title">Seadete varundamine ja taastamine</string>
     <string name="d89_f27_desc">Ekspordi oma seaded, salvestatud kasutajanimed/e-posti aadressid ja kõik, mida klaviatuur on õppinud, ühte faili ning impordi see uuesti teises seadmes — paroole ei lisata kunagi, sest neid ei salvestata kunagi.</string>
     <string name="d89_f28_title">Lisakeelte installimine</string>
@@ -85,11 +85,11 @@
     <string name="d89_f31_title">Kleebi ainult esimene rida või esimene kood</string>
     <string name="d89_f31_desc">Kogu lõikelaua kleepimise kõrval võivad kaks lisakiipi pakkuda ainult selle esimest rida või esimest URL-i/koodilaadset osa, kui need tõesti erinevad täistekstist.</string>
     <string name="d89_f32_title">Sisseehitatud kalkulaatori kiht</string>
-    <string name="d89_f32_desc">Eraldi kalkulaatoriklaviatuur — numbrid, tehtemärgid ja sin/cos/tan/log — on ühe pühkimise kaugusel sümbolilehest, valuuta ja kümnenderaldajad järgivad seadme enda piirkonnaseadeid.</string>
+    <string name="d89_f32_desc">Eraldi kalkulaatoriklaviatuur — numbrid, operaatorid ja sin/cos/tan/log, seadme reeglistiku järgi valuuta- ja kümnendieralditega. See avaneb automaatselt telefoni, numbri ning kuupäeva/kaja väljadele; kombineeritud !?#-klahvi pikk vajutus on ainus käsitsi tee sinna.</string>
     <string name="d89_f33_title">Shifti pikk vajutus Caps Lockiks</string>
     <string name="d89_f33_desc">Hoia Shifti veidi kauem kui puudutus, et see lukustada, selle asemel et hoida seda terve lause vältel või puudutada enne iga tähte.</string>
     <string name="d89_f34_title">Shifti topeltpuudutus sõna suur-/väiketähelisuse pööramiseks</string>
-    <string name="d89_f34_desc">Puuduta Shifti kaks korda kohe pärast sõna lõpetamist, et pöörata selle esimese tähe suur-/väiketähelisus kummagi suunas — suurest väikeseks või tagasi — midagi uuesti kirjutamata.</string>
+    <string name="d89_f34_desc">Puuduta kaks korda Shifti kohe pärast valmissaanud sõna, et pöörata selle esimese tähe suurtäht teisele poolele — suurtähest väiketäheks või vastupidi — uuesti kirjutamata; kõik, mida klaviatuur sõna kohta õppis, kolib muudatusega kaasa.</string>
     <string name="d89_f35_title">Otsing emojipaneelis kirjutades</string>
     <string name="d89_f35_desc">Emojipaneeli oma otsinguvaheleht leiab sobivad emojid, kui kirjutad neile sõna, inglise või saksa keeles — enam pole vaja kategooriaruudustikke sirvida.</string>
     <string name="d89_f36_title">Täpne kursori ja valiku juhtimine</string>
@@ -478,5 +478,23 @@
     <string name="c06_model_import_wrong_file">See fail ei ole Qwen3 GGUF mudel. Palun vali allalaaditud mudelifail (see algab GGUF-vormingu allkirjaga).</string>
     <string name="c06_model_imported_freed">Mudel imporditud. Vana mudelifail eemaldati automaatselt (%1$s vabastati).</string>
     <string name="c06_model_legacy_hint">Vana mudelifail on paigaldatud, kuid uus töötmootor vajab Qwen3 GGUF-i. Lae see (~378 MB) alla ja impordi - vana fail eemaldatakse automaatselt ja selle ruum vabastatakse.</string>
+    <string name="d89_f40_title">Klaviatuuri välimused</string>
+    <string name="d89_f40_desc">Klaviatuuri välimus muutub seadeks: klassikaline AdaptKey stiil või Gboardi laadne ilme pehmete värvidega, ümaramate klahvidega ja aktsentvärise Enteriga — rakendatud klahvidele, soovituste reale, lisareale ja emojipaneelile; Gboardi ilme järgib süsteemi tumedat režiimi.</string>
+    <string name="d89_f41_title">Funktsioonivihjed, üks korraga</string>
+    <string name="d89_f41_desc">Niipea kui automaatne funktsioon esimest korda käivitub, selgitab lilla ✨-kiip seda lühidalt soovituste real — puudutatud või kahe sõna pärast iseenesest kadunud, sind kunagi katkestamata; viiped järgivad rahulikus järjekorras ja selle lehe alumise otsa link laseb igal viibil uuesti ilmuda.</string>
+    <string name="d89_f42_title">Tühikuklahv teatab keelepakkide värskendustest</string>
+    <string name="d89_f42_desc">Kuni aktiivse keele värskendus ootab, muutub tühikuklahv merevaigukollaseks ja ütleb omal moel "Värskendus saadaval"; pikk vajutus hüppab otse keelepakkide ekraanile ja lühike roheline välgatus kinnitab edukat paigaldust.</string>
+    <string name="d89_f43_title">Keelepakkide versioonid ja kvaliteet ühe pilguga</string>
+    <string name="d89_f43_desc">Iga rida keelepakkide ekraanil näitab paigaldatud versiooni, saadaval värskendust ja kvaliteedi hinnet, mis kasvab iga sõnaraamatu ringiga — ja värske paigaldatud pakk, kus veel ei ole iga parandusparandust, ütleb seda ausalt.</string>
+    <string name="d89_f44_title">Emoji-klahv alumisel real</string>
+    <string name="d89_f44_desc">Otse !?#-klahvi kõrval kannab tähtede lehe alumine rida eraldiseisvat emoji-nuppu — vaikimisi sisse, lülitatav seadetes.</string>
+    <string name="d89_f45_title">Kohesed sümbolid punktil ja komal</string>
+    <string name="d89_f45_desc">Kiire pühkimine punkti- või komaklahvil avab koheselt selle pikkvajutuse menüü — libista sümbolini ja tõsta sõrm, et see kirjutataks, ilma et lehepuhkimine segaks.</string>
+    <string name="d89_f46_title">Salasõnaväljad ei õpi midagi</string>
+    <string name="d89_f46_desc">Salasõnaväljal ei õpita kunagi midagi, ei näidata eelvaadet ega pakuta soovituste real — ei automaatset tühikut kirjavahemärkide järel, ei parandusi ega kiipe välja sisust. Mis sa salasõna kirjutad, jääb sinu ja välja vahele.</string>
+    <string name="d89_f47_title">Aja-kiibid paljast numbriridadest</string>
+    <string name="d89_f47_desc">Kirjuta "0825" ja rida pakub ainult puudutatavaid kiipe, mis vormindavad selle ajaks — paljas "08:25" ja kus keelel on tavapärane ajasõna, vorm sellega; kolm numbrit pakuvad ka eesnulliga maatriksit. ranges kontroll, pakutakse ainult kuni numbrid seisavad kursori ees, mitte kunagi iseenesest, midagi ei õpita.</string>
+    <string name="d89_f48_title">Grammatiliselt kohandatud soovitused (mini-AI)</string>
+    <string name="d89_f48_desc">Mini-AI sisselülitatult seisavad kohesed sõnaraamatu-kiibid esimeses reas, kui mudel kohandab neid lause käände järgi ("des Teufel" → "Teufels") ja täiendab kirjutatavat sõna kontekstis — iga kiibi osa, mis tuleb mudelist või on selle poolt muudetud, näib merevaigulisena.</string>
 </resources>
 

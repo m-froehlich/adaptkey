@@ -39,7 +39,7 @@
     <string name="d89_f08_title">Söprés betűk és szimbólumok között</string>
     <string name="d89_f08_desc">Balra vagy jobbra söprés a billentyűk bármely pontján végigléptet a betűoldalon és a szimbólumoldalon — nem kell a kis «!?#» billentyűt keresned.</string>
     <string name="d89_f09_title">Nyelvváltás a szóköz billentyűvel</string>
-    <string name="d89_f09_desc">Söpörj balra vagy jobbra a szóköz billentyűn, hogy átválts, melyik nyelven gépelsz.</string>
+    <string name="d89_f09_desc">Söpörj balra vagy jobbra a szóköz billentyűn, hogy átválts, melyik nyelven gépelsz — egy kimondott váltás átveszi az új nyelv saját billentyűzet-elrendezését (pl. a QWERTZ-ből QWERTY lesz), az automatikus váltások nem bántják az elrendezést.</string>
     <string name="d89_f10_title">Söprés egy egész szó törléséhez</string>
     <string name="d89_f10_desc">Söpörj balra a Backspace billentyűn, hogy egyetlen mozdulattal töröld a teljes előző szót.</string>
     <string name="d89_f11_title">Lefelé söprés az elrejtéshez</string>
@@ -53,7 +53,7 @@
     <string name="d89_f15_title">Következő szó előrejelzése</string>
     <string name="d89_f15_desc">A javaslatsáv előre jelez egy valószínű következő szót, mielőtt akár egyetlen betűjét is beírtad volna.</string>
     <string name="d89_f16_title">Opcionális, eszközön futó mini-MI</string>
-    <string name="d89_f16_desc">Egy kis nyelvi modell egyszer letölthető és importálható a javaslatok további élesítéséhez — teljesen az eszközön fut, így az offline garancia soha nem változik.</string>
+    <string name="d89_f16_desc">Egy kis nyelvi modell (Qwen3, ~378 MB) egyszer letölthető és importálható — egész mondatokat olvas, és ebből a kontextusból egészít ki vagy igazít szavakat. Teljesen az eszközön fut, így az offline garancia soha nem változik. Jelenleg ki van kapcsolva (a beállításai szürkén maradnak), és egy jövőbeli frissítésben tér vissza.</string>
     <string name="d89_f17_title">Több nyelv, automatikusan felismerve</string>
     <string name="d89_f17_desc">Minden telepített nyelvnek saját szótára van; öt egymást követő szó begépelése másik nyelven automatikusan átváltja az aktív nyelvet, a szóközön végzett kézi söprés mellett.</string>
     <string name="d89_f18_title">Bizonyíthatóan offline</string>
@@ -73,7 +73,7 @@
     <string name="d89_f25_title">Javasolja a hiányzó szóközt az összeragadt szavakban</string>
     <string name="d89_f25_desc">A szóköz nélkül begépelt két szót újra szétválasztva kínálja fel, egy hagyományos javaslatsáv-érintésként.</string>
     <string name="d89_f26_title">Felfelé söprés a kiegészítő sorért</string>
-    <string name="d89_f26_desc">A billentyűzeten felfelé söprés további műveletek sorát tárja fel — az emojipanelt, egy beállítási gyorsparancsot, személyes érintési zónamodelled élő nézetét, valamint a hitelesítési adatok és az URL/e-mail mód kézi kapcsolóit, ha aktuálisak.</string>
+    <string name="d89_f26_desc">A billentyűzeten felfelé söprés további műveletek sorát tárja fel — az emojipanelt, egy beállítási gyorsparancsot, a csúszó gépelés be/ki gombját, személyes érintési zónamodelled élő nézetét, valamint a hitelesítési adatok és az URL/e-mail mód kézi kapcsolóit, ha aktuálisak — és, ha a számsor ki van kapcsolva, ugyanaz a söprés a számjegyeket is visszahozza.</string>
     <string name="d89_f27_title">Beállítások mentése és visszaállítása</string>
     <string name="d89_f27_desc">Exportáld a beállításaidat, a mentett felhasználóneveket/e-mail-címeket és mindent, amit a billentyűzet megtanult, egyetlen fájlba, és importáld újra egy másik eszközön — jelszavak soha nem kerülnek bele, mert soha nem tárolódnak.</string>
     <string name="d89_f28_title">További nyelvek telepítése</string>
@@ -85,11 +85,11 @@
     <string name="d89_f31_title">Csak az első sor vagy az első kód beillesztése</string>
     <string name="d89_f31_desc">A teljes vágólap beillesztése mellett két további chip felkínálhatja csak az első sorát vagy az első URL-t/kódszerű elemet, valahányszor az valóban eltér a teljes szövegtől.</string>
     <string name="d89_f32_title">Beépített számológép-réteg</string>
-    <string name="d89_f32_desc">Külön számológép-billentyűzet — számjegyek, műveletek és sin/cos/tan/log — egyetlen söpréssel elérhető a szimbólumoldalról, a pénznem és a tizedeselválasztók pedig az eszköz saját területi beállításait követik.</string>
+    <string name="d89_f32_desc">Dedikált számológép-billentyűzet — számjegyek, operátorok és sin/cos/tan/log, az eszközöd területi beállításai szerinti pénznem- és tizedeselválasztókkal. Telefon-, szám- és dátum/idő-mezőkhöz automatikusan nyílik meg; az egyesített !?# gomb hosszú nyomása az egyetlen kézi út odáig.</string>
     <string name="d89_f33_title">Hosszú Shift-nyomás Caps Lockhoz</string>
     <string name="d89_f33_desc">Tartsd a Shiftet kicsit tovább egy érintésnél, hogy rögzítsd, ahelyett hogy egy egész mondaton át nyomva tartanád, vagy minden betű előtt megérintenéd.</string>
     <string name="d89_f34_title">Dupla Shift-érintés a szó kis-/nagybetűs voltának megfordításához</string>
-    <string name="d89_f34_desc">Érintsd meg kétszer a Shiftet közvetlenül egy szó befejezése után, hogy mindkét irányban megfordítsd az első betű kis-/nagybetűs voltát — nagyból kicsi vagy vissza — bármit újra begépelése nélkül.</string>
+    <string name="d89_f34_desc">Egy beírt szó után koppints kétszer a Shift-re, hogy az első betűje nagybetűjét a másik irányba fordítsd — nagybetűből kicsire vagy fordítva —, újraírás nélkül; minden, amit a billentyűzet a szóról megtanult, együtt költözik a fordítással.</string>
     <string name="d89_f35_title">Keresés az emojipanelben gépeléssel</string>
     <string name="d89_f35_desc">Az emojipanel külön keresőfüle megtalálja a megfelelő emojikat, miközben beírsz egy szót, angolul vagy németül — nincs több keresgélés a kategóriarácsokban.</string>
     <string name="d89_f36_title">Pontos kurzor- és kijelölésvezérlés</string>
@@ -478,5 +478,23 @@
     <string name="c06_model_import_wrong_file">Ez a fájl nem Qwen3 GGUF modell. Kérlek, válaszd ki a letöltött modellfájlt (a GGUF formátumjelzéssel kezdődik).</string>
     <string name="c06_model_imported_freed">A modell importálva. A régi modellfájl automatikusan eltávolításra került (%1$s felszabadítva).</string>
     <string name="c06_model_legacy_hint">Egy régi modellfájl telepítve van, de az új futtatómag a Qwen3 GGUF-ot igényli. Töltsd le (~378 MB), és importáld - a régi fájl automatikusan eltávolításra kerül, és a helye felszabadul.</string>
+    <string name="d89_f40_title">Billentyűzet-kinézetek</string>
+    <string name="d89_f40_desc">A billentyűzet külseje beállítássá válik: a klasszikus AdaptKey stílus vagy egy Gboard-stílusú kinézet puhább színekkel, kerekebb gombokkal és kiemelt színű Enterrel — alkalmazva a gombokra, a javaslati sávra, az extra sorra és az emojipanelre; a Gboard kinézet követi a rendszer sötét módját.</string>
+    <string name="d89_f41_title">Funkciótipp, egyszerre egy</string>
+    <string name="d89_f41_desc">Amint egy automatikus funkció először lép működésbe, egy lila ✨ chip röviden elmagyarázza a javaslati sávban — megérintve vagy két szó után magától eltűnve, sosem szakít félbe; a gesztustippek nyugodt sorrendben következnek, és az oldal alján lévő hivatkozás minden tippet újból megjeleníthetővé tesz.</string>
+    <string name="d89_f42_title">A szóköz jelzi a nyelvi csomag frissítéseit</string>
+    <string name="d89_f42_desc">Amíg az aktív nyelv frissítése várakozik, a szóköz borostyánszínűvé válik, és a maga módján azt mondja: „Frissítés érhető el“; a hosszú nyomás egyenesen a nyelvi csomagok képernyőjére ugrik, és egy rövid zöld villanás megerősíti a sikeres telepítést.</string>
+    <string name="d89_f43_title">Nyelvi csomagok verziói és minősége egy ránézésre</string>
+    <string name="d89_f43_desc">A nyelvi csomagok képernyőjének minden sora mutatja a telepített verziót, az elérhető frissítést és minőségi pontszámát, amely szótári körrel nő — és a frissen telepített csomag, amelyben még nincs meg minden javítási fejlesztés, ezt őszintén elmondja.</string>
+    <string name="d89_f44_title">Emoji-gomb az alsó sorban</string>
+    <string name="d89_f44_desc">Közvetlenül a !?# gomb mellett az alsó sor egy dedikált emoji-gombot visel — alapból bekapcsolva, a beállításokban kapcsolható.</string>
+    <string name="d89_f45_title">Azonnali szimbólumok a pontra és vesszőre</string>
+    <string name="d89_f45_desc">Egy gyors söprés a pont vagy vessző gombján azonnal megnyitja annak hosszú nyomásos menüjét — csússzon egy szimbólumig, és emelje fel az ujját, hogy beíródjon, anélkül, hogy az oldalváltó söprés közbejárna.</string>
+    <string name="d89_f46_title">A jelszómezők semmit sem tanulnak</string>
+    <string name="d89_f46_desc">A jelszómezőben semmi nem tanul meg, nem jelenik meg előnézetben és nem kerül fel a javaslati sávba — se automatikus szóköz a központozás után, se javítások, se a mező tartalmából származó chippek. Amit jelszóba gépel, az Ön és a mező között marad.</string>
+    <string name="d89_f47_title">Idő-chipek csupasz számjegysorokból</string>
+    <string name="d89_f47_desc">Írja be az „0825“-öt — és a sáv olyan chipeket kínál, amelyek csak megérinthetők és időponttá alakítják a beírtakat — a csupasz „08:25“-öt és, ahol a nyelvnek időszava van, azzal közlött formát; három számjegynél a bevezető nullás mátrix is jön. Szigorú ellenőrzés, kínálás csak amíg a számjegyek a kurzor előtt állnak, sosem magától, semmi nem tanul.</string>
+    <string name="d89_f48_title">Nyelvtanilag igazított javaslatok (mini-AI)</string>
+    <string name="d89_f48_desc">Bekapcsolt mini-AI-val az azonnali szótári chipek állnak elöl, miközben a modell őket a mondat esetéhez igazítja („des Teufel“ → „Teufels“) és a gépelt szót kontextusban egészíti ki — minden chip-rész, amely a modelltől jön vagy általa változott, borostyánszínben jelenik meg.</string>
 </resources>
 

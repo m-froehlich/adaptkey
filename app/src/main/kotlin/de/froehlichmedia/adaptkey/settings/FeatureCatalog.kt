@@ -38,6 +38,9 @@ object FeatureCatalog {
         Entry(R.string.d89_f14_title, R.string.d89_f14_desc),
         Entry(R.string.d89_f15_title, R.string.d89_f15_desc),
         Entry(R.string.d89_f16_title, R.string.d89_f16_desc),
+        // D-648/D-654: the mini-AI's casus engine gets its own entry, right beside the mini-AI entry itself -
+        // the amber-diffed form corrections and the in-context completions are the LLM's current job description.
+        Entry(R.string.d89_f48_title, R.string.d89_f48_desc),
         Entry(R.string.d89_f17_title, R.string.d89_f17_desc),
         Entry(R.string.d89_f18_title, R.string.d89_f18_desc),
         // D-192: catalog refreshed - these cover everything user-facing added since the catalog was first
@@ -70,6 +73,20 @@ object FeatureCatalog {
         Entry(R.string.d89_f37_title, R.string.d89_f37_desc),
         Entry(R.string.d89_f38_title, R.string.d89_f38_desc),
         // D-516/G-09: glide typing joins the catalog with its own entry.
-        Entry(R.string.d89_f39_title, R.string.d89_f39_desc)
+        Entry(R.string.d89_f39_title, R.string.d89_f39_desc),
+        // D-658: catalog refreshed again - these cover everything user-facing added since the D-516 glide
+        // entry (v1.3.x) through D-657 (v1.5.45), none of which had ever been added here. Five existing
+        // descriptions were also updated in place: f09 (the layout follows an explicit language switch,
+        // D-615), f16 (the Qwen3 runtime and its current deactivation, D-652/History §690), f26 (the glide
+        // button on the extra row, D-532, plus the swipe-up digits reveal, D-554), f32 (the math page's
+        // auto-only navigation, D-635) and f34 (the case flip carries the learned evidence along, D-646).
+        Entry(R.string.d89_f40_title, R.string.d89_f40_desc),
+        Entry(R.string.d89_f41_title, R.string.d89_f41_desc),
+        Entry(R.string.d89_f42_title, R.string.d89_f42_desc),
+        Entry(R.string.d89_f43_title, R.string.d89_f43_desc),
+        Entry(R.string.d89_f44_title, R.string.d89_f44_desc),
+        Entry(R.string.d89_f45_title, R.string.d89_f45_desc),
+        Entry(R.string.d89_f46_title, R.string.d89_f46_desc),
+        Entry(R.string.d89_f47_title, R.string.d89_f47_desc)
     )
 }

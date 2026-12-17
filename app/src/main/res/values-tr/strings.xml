@@ -39,7 +39,7 @@
     <string name="d89_f08_title">Harfler ve simgeler arasında kaydırma</string>
     <string name="d89_f08_desc">Tuşların herhangi bir yerinde sola veya sağa kaydırmak harf sayfasında ve simge sayfasında gezdirir — küçük «!?#» tuşunu aramana gerek kalmaz.</string>
     <string name="d89_f09_title">Boşluk çubuğuyla dil değiştirme</string>
-    <string name="d89_f09_desc">Yazdığın dili değiştirmek için boşluk çubuğunda sola veya sağa kaydır.</string>
+    <string name="d89_f09_desc">Yazdığın dili değiştirmek için boşluk çubuğunda sola veya sağa kaydır — kasıtlı bir geçiş yeni dilin kendi klavye düzenini devralır (örn. QWERTZ, QWERTY olur), otomatik geçişler düzene dokunmaz.</string>
     <string name="d89_f10_title">Bütün bir sözcüğü silmek için kaydırma</string>
     <string name="d89_f10_desc">Önceki sözcüğün tamamını tek harekette silmek için Geri Sil tuşunda sola kaydır.</string>
     <string name="d89_f11_title">Gizlemek için aşağı kaydırma</string>
@@ -53,7 +53,7 @@
     <string name="d89_f15_title">Sonraki sözcük tahmini</string>
     <string name="d89_f15_desc">Öneri çubuğu, daha bir harfini bile yazmadan olası bir sonraki sözcüğü tahmin eder.</string>
     <string name="d89_f16_title">İsteğe bağlı cihaz içi mini yapay zeka</string>
-    <string name="d89_f16_desc">Küçük bir dil modeli bir kez indirilip içe aktarılarak önerileri daha da keskinleştirebilir — tamamen cihazda çalışır, bu yüzden çevrimdışı garantisi hiç değişmez.</string>
+    <string name="d89_f16_desc">Küçük bir dil modeli (Qwen3, ~378 MB) bir kez indirilip içe aktarılabilir — tüm cümleyi okur ve bu bağlamdan sözcükleri tamamlar ya da uyarlar. Tamamen cihazda çalışır, bu yüzden çevrimdışı garantisi hiç değişmez. Şu anda kapalıdır (ayarları gri kalır) ve gelecekteki bir güncellemede geri gelecektir.</string>
     <string name="d89_f17_title">Birden çok dil, otomatik algılanır</string>
     <string name="d89_f17_desc">Yüklü her dilin kendi sözlüğü vardır; başka bir dilde art arda beş sözcük yazmak, boşluk çubuğundaki elle kaydırmanın yanı sıra etkin dili otomatik değiştirir.</string>
     <string name="d89_f18_title">Kanıtlanabilir biçimde çevrimdışı</string>
@@ -73,7 +73,7 @@
     <string name="d89_f25_title">Bitişik yazılmış sözcüklerdeki eksik boşluğu önerir</string>
     <string name="d89_f25_desc">Aralarında boşluk olmadan yazılmış iki sözcük, normal bir öneri çubuğu dokunuşu olarak yeniden ayrı sunulur.</string>
     <string name="d89_f26_title">Ek satır için yukarı kaydırma</string>
-    <string name="d89_f26_desc">Klavyede yukarı kaydırmak bir ek eylemler satırı açar — emoji paneli, ayarlara bir kısayol, kişisel dokunma bölgesi modelinin canlı görünümü ve ilgili olduklarında kimlik bilgisi ile URL/e-posta modu için elle açma düğmeleri.</string>
+    <string name="d89_f26_desc">Klavyede yukarı kaydırmak bir ek eylemler satırı açar — emoji paneli, ayarlara bir kısayol, kaydırarak yazma aç/kapa düğmesi, kişisel dokunma bölgesi modelinin canlı görünümü ve ilgili olduklarında kimlik bilgisi ile URL/e-posta modu için elle açma düğmeleri — ve sayı satırı kapalıyken aynı kaydırma rakamları da geri getirir.</string>
     <string name="d89_f27_title">Ayarları yedekleme ve geri yükleme</string>
     <string name="d89_f27_desc">Ayarlarını, kayıtlı kullanıcı adlarını/e-postalarını ve klavyenin öğrendiği her şeyi tek bir dosyaya aktar ve başka bir cihazda yeniden içe aktar — parolalar asla dahil edilmez, çünkü hiçbir zaman saklanmaz.</string>
     <string name="d89_f28_title">Ek diller yükleme</string>
@@ -85,11 +85,11 @@
     <string name="d89_f31_title">Yalnızca ilk satırı veya ilk kodu yapıştırma</string>
     <string name="d89_f31_desc">Panonun tamamını yapıştırmanın yanı sıra iki ek çip, tam metinden gerçekten farklı olduklarında yalnızca ilk satırı ya da içindeki ilk URL/kod benzeri parçayı sunabilir.</string>
     <string name="d89_f32_title">Yerleşik hesap makinesi katmanı</string>
-    <string name="d89_f32_desc">Özel bir hesap makinesi klavyesi — rakamlar, işlemler ve sin/cos/tan/log — simge sayfasından bir kaydırma uzaklıktadır; para birimi ve ondalık ayırıcılar cihazının bölgesel ayarlarına uyar.</string>
+    <string name="d89_f32_desc">Adanmış bir hesap makinesi klavyesi — rakamlar, işleçler ve sin/cos/tan/log, cihazının bölge ayarlarına göre para birimi ve ondalık ayırıcılarıyla. Telefon, sayı ve tarih/saat alanları için otomatik açılır; birleşik !?# tuşuna uzun basmak oraya giden tek elle yoludur.</string>
     <string name="d89_f33_title">Caps Lock için Shift\'e uzun basma</string>
     <string name="d89_f33_desc">Kilitlemek için Shift\'i bir dokunuştan biraz daha uzun tut; bütün bir cümle boyunca basılı tutmak ya da her harften önce dokunmak yerine.</string>
     <string name="d89_f34_title">Bir sözcüğün büyük/küçük harfini çevirmek için Shift\'e çift dokunma</string>
-    <string name="d89_f34_desc">Bir sözcüğü bitirdikten hemen sonra Shift\'e iki kez dokun; ilk harfin büyüklüğü iki yönde de çevrilir — büyükten küçüğe ya da geri — hiçbir şeyi yeniden yazmadan.</string>
+    <string name="d89_f34_desc">Yazılmış bir sözcüğün hemen ardından Shift\'e iki kez dokunmak, ilk harfinin büyük harfini öbür yöne çevirir — büyükten küçüğe ya da tersine — yeniden yazmadan; klavyenin sözcük hakkında öğrendiği her şey değişimle birlikte taşınır.</string>
     <string name="d89_f35_title">Emoji panelinde yazarak arama</string>
     <string name="d89_f35_desc">Emoji panelindeki özel bir arama sekmesi, bir sözcük yazarken eşleşen emojileri İngilizce ya da Almanca bulur — kategori ızgaralarında aramak bitti.</string>
     <string name="d89_f36_title">Hassas imleç ve seçim kontrolü</string>
@@ -478,5 +478,23 @@
     <string name="c06_model_import_wrong_file">Bu dosya bir Qwen3 GGUF modeli değil. Lütfen indirdiğiniz model dosyasını seçin (GGUF biçim imzasıyla başlar).</string>
     <string name="c06_model_imported_freed">Model içe aktarıldı. Eski model dosyası otomatik olarak kaldırıldı (%1$s boşaltıldı).</string>
     <string name="c06_model_legacy_hint">Eski bir model dosyası kurulu, ancak yeni çalışma motoru Qwen3 GGUF istiyor. İndirin (~378 MB) ve içe aktarın - eski dosya otomatik olarak kaldırılır ve yeri boşaltılır.</string>
+    <string name="d89_f40_title">Klavye görünümleri</string>
+    <string name="d89_f40_desc">Klavyenin görünümü bir ayar olur: klasik AdaptKey stili veya daha yumuşak renkler, daha yuvarlak tuşlar ve vurgu renkli Enter ile Gboard tarzı bir görünüm — tuşlara, öneri çubuğuna, ekstra satıra ve emoji paneline uygulanır; Gboard görünümü sisteminizin koyu modunu izler.</string>
+    <string name="d89_f41_title">Özellik ipuçları, birer birer</string>
+    <string name="d89_f41_desc">Otomatik bir özellik ilk kez devreye girdiğinde, mor bir ✨ çipi onu öneri çubuğunda kısaca açıklar — dokunulmuş ya da iki kelime sonra kendiliğinden kaybolmuş, sizi asla kesmeden; hareket ipuçları sakin bir sırayla gelir, ve bu sayfanın altındaki bağlantı her ipucunun yeniden görünmesine izin verir.</string>
+    <string name="d89_f42_title">Boşluk çubuğu dil paketi güncellemelerini bildirir</string>
+    <string name="d89_f42_desc">Etkin dilin güncellemesi beklerken boşluk çubuğu kehribar rengine döner ve kendi dilinde "Güncelleme var" der; uzun basış doğrudan dil paketleri ekranına atlar, kısa yeşil bir parıltı başarılı kurulumu onaylar.</string>
+    <string name="d89_f43_title">Dil paketi sürümleri ve kalitesi bir bakışta</string>
+    <string name="d89_f43_desc">Dil paketleri ekranındaki her satır kurulu sürümünü, mevcut güncellemeyi ve her sözlük turuyla büyüyen kalite puanını gösterir — ve henüz her düzeltme iyileştirmesini taşımayan yeni kurulmuş bir paket bunu dürüstçe söyler.</string>
+    <string name="d89_f44_title">Alt satırda bir emoji tuşu</string>
+    <string name="d89_f44_desc">Tam !?# tuşunun yanında harfler sayfasının alt satırı adanmış bir emoji düğmesi taşır — varsayılan olarak açık, ayarlardan kapatılabilir.</string>
+    <string name="d89_f45_title">Nokta ve virgülde anında semboller</string>
+    <string name="d89_f45_desc">Nokta ya da virgül tuşunda hızlı bir kaydırma, onun uzun basış penceresini anında açar — sembol üzerine kaydırın ve yazması için parmağınızı kaldırın; sayfa kaydırması araya girmesin.</string>
+    <string name="d89_f46_title">Parola alanları hiçbir şey öğrenmez</string>
+    <string name="d89_f46_desc">Bir parola alanında hiçbir şey asla öğrenilmez, önizlenmez ya da öneri çubuğunda sunulmaz — noktalama sonrası otomatik boşluk yok, düzeltme yok, alan içeriğinden çipler yok. Bir parolaya yazdığınız şey sizinle alan arasında kalır.</string>
+    <string name="d89_f47_title">Çıplak rakam dizilerinden saat çipleri</string>
+    <string name="d89_f47_desc">"0825" yazın; çubuk yalnızca dokunulan ve girdiyi saate dönüştüren çipler sunar — çıplak "08:25" ve dilin saat sözü geleneği varsa onunla biçim; üç rakam baştaki sıfırlı matrisi de sunar. Sıkı doğrulama, rakamlar imlecin önündeyken öneri, asla kendi kendine uygulama, hiçbir şey öğrenilmez.</string>
+    <string name="d89_f48_title">Dil bilgisel olarak ayarlanmış öneriler (mini-YZ)</string>
+    <string name="d89_f48_desc">Mini-YZ açıkken anlık sözlük çipleri önde durur; model onları cümlenin dil bilgisel durumuna uyarlar ("des Teufel" → "Teufels") ve yazılmakta olan sözcüğü bağlamda tamamlar — modelden gelen ya da onunca değiştirilen her çip parçası kehribar renginde görünür.</string>
 </resources>
 
