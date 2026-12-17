@@ -1042,8 +1042,18 @@ android {
         // the default is empty); the deterministic tier-1 collapse stays wired. Nothing of
         // rounds 7-10 is released - this one slot covers them all. No other change - the APK
         // follows this commit. Push rides the user's explicit instruction.
-        versionCode = 727
-        versionName = "1.5.42"
+        // D-655 chip tap smear rescue (2026-12-17, History §691): the suggestion bar gets the
+        // keyboard body's smear philosophy - every bar claim (trash drag, D-488/D-606 reject,
+        // D-144 swipe-down dismiss) and the native horizontal scroll gate at the 44 dp direction
+        // floor instead of the system touch slop, and a sub-floor release that started on a chip
+        // is rescued into the acceptance (the bar's releaseTap mirror). The reported
+        // "vermeintlich einen Chip angenommen" class dies; the deliberate gestures keep their
+        // exact arm/confirm thresholds, the D-488 sub-arm tap fallback is repaired, and the
+        // barDown/barClaim/barTap field lines make missed chip taps provable. One version bump
+        // for the whole round; the APK follows this commit. Push rides the user's explicit
+        // instruction.
+        versionCode = 728
+        versionName = "1.5.43"
         // The qwen3-model-transfer round (M1/M5): the abiFilters now scope the app's OWN native library
         // (libadaptkey_llm.so, the llama.cpp runtime) - keep only the ABIs real phones use (arm64 +
         // 32-bit arm). Device testing of tier 3 therefore needs an arm device, not an x86_64 emulator.
