@@ -16,10 +16,14 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import de.froehlichmedia.adaptkey.R
 import de.froehlichmedia.adaptkey.keyboard.AdaptKeyboardView
+import de.froehlichmedia.adaptkey.keyboard.LayoutRegistry
+import de.froehlichmedia.adaptkey.language.ActiveLanguageStore
+import de.froehlichmedia.adaptkey.language.Language
 import de.froehlichmedia.adaptkey.touch.OffsetModel
 import de.froehlichmedia.adaptkey.touch.OffsetStore
 import de.froehlichmedia.adaptkey.touch.PatternSeed
 import de.froehlichmedia.adaptkey.touch.TypingPattern
+import java.util.Locale
 
 /**
  * Typing-pattern picker (K-01, skippable) and touch-zone visualisation (D-24), merged into one screen
@@ -77,6 +81,22 @@ class CalibrationActivity : SettingsScreenActivity() {
         
         keyboard = findViewById(R.id.calibration_keyboard)
         emptyText = findViewById(R.id.calibration_empty)
+        // D-656 (M2): the letters geometry shown here must be the live keyboard's own, or the seed
+        // snapshot built below silently misses keys - the whole D-656 apostrophe finding: this screen
+        // never received the apostrophe-key mode/typing language, so a German-pinned device (D-400)
+        // calibrated without the apostrophe key and the persisted model carried no `c:'` stats at
+        // all. Same resolution order as the service's applyActiveLanguageToView/applySettings:
+        // layout kind (D-615 explicit-switch follow included), then the apostrophe mode and the
+        // typing language the mode's ENGLISH_ONLY half keys on.
+        val settings = SettingsStore.load(this)
+        val activeLanguage = ActiveLanguageStore.load(this)
+        keyboard.layoutKind = LayoutRegistry.kindFor(
+            Locale.getDefault(),
+            activeLanguage,
+            explicit = ActiveLanguageStore.loadExplicit(this) && settings.layoutFollowsExplicitLanguageSwitch
+        )
+        keyboard.apostropheKeyMode = settings.apostropheKeyMode
+        keyboard.apostropheTypingEnglish = activeLanguage == Language.ENGLISH
         // D-72: the number row must be present here too, or its keys are simply missing from
         // charKeyGeometry() below and PatternSeed never seeds them at all - the live keyboard shows the
         // number row by default (C-09), so most users would otherwise get zero digit-row calibration.
@@ -168,7 +188,9 @@ class CalibrationActivity : SettingsScreenActivity() {
      */
     private fun previewAndConfirm(pattern: TypingPattern) {
         val preview = OffsetModel()
-        preview.restore(PatternSeed.seed(pattern, keyboard.charKeyGeometry()))
+        // D-656 (M1): the seed now covers the extended geometry (char keys + Backspace + Enter) with
+        // the reference statistics kept at the CHAR subset.
+        preview.restore(PatternSeed.seed(pattern, keyboard.seedGeometry(), keyboard.charKeyGeometry()))
         // D-649: the previewed pattern rides along - the fresh seed's own strike points become the
         // seed markers, so the preview shows exactly what the calibration is about to install.
         keyboard.typingPattern = pattern
@@ -194,9 +216,11 @@ class CalibrationActivity : SettingsScreenActivity() {
      * geometry, so old data would only fight the new one. Also presets the D-16 key-enlargement default.
      */
     private fun persistPattern(pattern: TypingPattern) {
-        val geometry = keyboard.charKeyGeometry()
+        // D-656 (M1): the whole-model seed snapshot now includes Backspace and Enter (with the CHAR
+        // subset as the reference statistics), so a fresh calibration no longer leaves the two action
+        // keys seedless.
         val model = OffsetModel()
-        model.restore(PatternSeed.seed(pattern, geometry))
+        model.restore(PatternSeed.seed(pattern, keyboard.seedGeometry(), keyboard.charKeyGeometry()))
         OffsetStore.save(this, model)
         OffsetStore.saveDetectedPattern(this, pattern)
         // D-16: preset the default key enlargement from the chosen hand (backspace for a left typist, shift
@@ -232,8 +256,9 @@ class CalibrationActivity : SettingsScreenActivity() {
             .setMessage(R.string.reset_learning_confirm2_message)
             .setPositiveButton(android.R.string.ok) { _, _ ->
                 val pattern = OffsetStore.loadDetectedPattern(this)
+                // D-656 (M1): the reset rebuilds over the extended seed geometry, same as persistPattern.
                 val model = OffsetModel()
-                model.restore(PatternSeed.seed(pattern, keyboard.charKeyGeometry()))
+                model.restore(PatternSeed.seed(pattern, keyboard.seedGeometry(), keyboard.charKeyGeometry()))
                 OffsetStore.save(this, model)
                 Toast.makeText(this, R.string.reset_learning_done, Toast.LENGTH_SHORT).show()
                 showActualModel()

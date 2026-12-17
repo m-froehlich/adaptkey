@@ -191,7 +191,7 @@ class OffsetModel(
         val stat = stats.getOrPut(id) { Stat() }
         val dx = (x - centerX).toDouble()
         val dy = (y - centerY).toDouble()
-        val weight = weightFor(stat, dx, dy, halfWidth, halfHeight)
+        val weight = weightFor(stat, id, dx, dy, halfWidth, halfHeight)
         stat.count += 1L
         // D-649: the seed anchor - the step's denominator carries SEED_ANCHOR_MASS of virtual seed
         // mass, so new evidence is permanently diluted against the calibration prior. The very first
@@ -222,9 +222,9 @@ class OffsetModel(
      * given what we already believe about this key". Floored at [MIN_SAMPLE_WEIGHT] so a persistent run
      * of similarly-placed taps still moves the mean there over time rather than being discounted forever.
      */
-    private fun weightFor(stat: Stat, dx: Double, dy: Double, halfWidth: Float, halfHeight: Float): Double {
-        val varX = variance(stat.m2Dx, stat.count, stat.weightSum, defaultVariance(halfWidth))
-        val varY = variance(stat.m2Dy, stat.count, stat.weightSum, defaultVariance(halfHeight))
+    private fun weightFor(stat: Stat, id: String, dx: Double, dy: Double, halfWidth: Float, halfHeight: Float): Double {
+        val varX = variance(stat.m2Dx, stat.count, stat.weightSum, defaultVariance(halfWidth), priorVarianceX(id, defaultVariance(halfWidth)))
+        val varY = variance(stat.m2Dy, stat.count, stat.weightSum, defaultVariance(halfHeight), priorVarianceY(id, defaultVariance(halfHeight)))
         val rx = dx - stat.meanDx
         val ry = dy - stat.meanDy
         val r2 = (rx * rx) / varX + (ry * ry) / varY
@@ -495,6 +495,24 @@ class OffsetModel(
     }
 
     /**
+     * D-656: the per-axis variances exactly as [logLikelihood] and the Huber kernel use them for [id] -
+     * the learned spread with the D-159 floor and the D-656 ceiling applied (the prior being the
+     * installed seed's own spread, or the geometric fallback without one). The T-06 visualisation
+     * reads this so the drawn ellipse is the spread resolve actually scores with, not the raw m2
+     * state - the D-236 precedent that the visualisation must show what resolve does. An untrained
+     * key (no stats) simply gets the geometric fallback pair, same as resolve scores it.
+     *
+     * @return (varianceX, varianceY) in view pixels squared
+     */
+    fun effectiveVariances(id: String, halfWidth: Float, halfHeight: Float): Pair<Double, Double> {
+        val stat = stats[id]
+        val defX = defaultVariance(halfWidth)
+        val defY = defaultVariance(halfHeight)
+        return variance(stat?.m2Dx, stat?.count, stat?.weightSum, defX, priorVarianceX(id, defX)) to
+            variance(stat?.m2Dy, stat?.count, stat?.weightSum, defY, priorVarianceY(id, defY))
+    }
+
+    /**
      * D-649: (re-)derives the per-key seed anchors from [pattern] and [geometry] - [PatternSeed] is
      * deterministic from the chosen typing pattern plus the live key geometry, so the anchors are
      * reproducible at any time and never persisted. Called by the keyboard view whenever the model,
@@ -508,13 +526,16 @@ class OffsetModel(
      * an installed entry (see [applySeedSpring]).
      *
      * @param pattern the user's explicitly chosen typing pattern
-     * @param geometry every char key's geometry (centre and half-size)
+     * @param geometry every seedable key's geometry (centre and half-size) - the CHAR keys plus, since
+     *   D-656, Backspace and Enter on the letters surface
+     * @param referenceGeometry the CHAR-subset geometry the reference statistics derive from (D-656);
+     *   defaults to [geometry] itself for every pre-D-656 caller
      */
-    fun installSeeds(pattern: TypingPattern, geometry: List<Candidate>) {
-        if (geometry.isEmpty()) {
+    fun installSeeds(pattern: TypingPattern, geometry: List<Candidate>, referenceGeometry: List<Candidate> = geometry) {
+        if (geometry.isEmpty() || referenceGeometry.isEmpty()) {
             return
         }
-        installSeeds(PatternSeed.seed(pattern, geometry).mapValues { (_, stat) ->
+        installSeeds(PatternSeed.seed(pattern, geometry, referenceGeometry).mapValues { (_, stat) ->
             Seed(
                 meanDx = stat.meanDx,
                 meanDy = stat.meanDy,
@@ -522,6 +543,36 @@ class OffsetModel(
                 stdDevY = if (stat.count > 1L) sqrt(stat.m2Dy / (stat.count - 1.0)) else 0.0
             )
         })
+    }
+
+    /**
+     * D-656: retro-fills ("nachreichen") the seed statistics for every key of [geometry] this model
+     * has **no** stats for, keeping them never persisted otherwise - the seed snapshot a pre-D-656
+     * install carries (or one taken while a key was hidden, e.g. the apostrophe outside English
+     * typing) simply does not contain every key the live likelihood contest runs over, and a key
+     * without stats starts from the bare default Gaussian (narrow, no bias) and can never win a tap
+     * back. The fill runs on the live geometry at every anchor install, so an install picks up its
+     * missing seeds on its next keyboard start without a reset, and a key that only appears in some
+     * layouts (the apostrophe) gets seeded the moment it first shows.
+     *
+     * Deliberately a gap-filler only: a key that already has stats - learned or previously seeded,
+     * frayed or not - is never touched (the D-649 mechanisms own those). [TypingPattern.UNKNOWN]
+     * fills nothing, consistent with [PatternSeed]'s contract.
+     *
+     * @param pattern the user's explicitly chosen typing pattern
+     * @param geometry every seedable key's geometry (the CHAR keys plus Backspace and Enter)
+     * @param referenceGeometry the CHAR-subset geometry the reference statistics derive from; defaults
+     *   to [geometry] itself
+     */
+    fun fillMissingSeedStats(pattern: TypingPattern, geometry: List<Candidate>, referenceGeometry: List<Candidate> = geometry) {
+        if (pattern == TypingPattern.UNKNOWN || geometry.isEmpty() || referenceGeometry.isEmpty()) {
+            return
+        }
+        for ((id, seedStat) in PatternSeed.seed(pattern, geometry, referenceGeometry)) {
+            if (!stats.containsKey(id)) {
+                stats[id] = seedStat.copy()
+            }
+        }
     }
 
     /**
@@ -609,8 +660,13 @@ class OffsetModel(
         val offsetY = (stat?.meanDy ?: 0.0).coerceIn(-capYUp, capYDown)
         val predictedX = candidate.centerX + offsetX
         val predictedY = candidate.centerY + offsetY
-        val varX = variance(stat?.m2Dx, stat?.count, stat?.weightSum, defaultVariance(candidate.halfWidth))
-        val varY = variance(stat?.m2Dy, stat?.count, stat?.weightSum, defaultVariance(candidate.halfHeight))
+        // D-656: the variance now carries the ceiling (prior = the seed's own spread where installed) -
+        // an unseeded key's bare default Gaussian versus a frayed neighbour's uncapped one was the
+        // fresh-install asymmetry this closes on the scoring side too.
+        val defX = defaultVariance(candidate.halfWidth)
+        val defY = defaultVariance(candidate.halfHeight)
+        val varX = variance(stat?.m2Dx, stat?.count, stat?.weightSum, defX, priorVarianceX(candidate.id, defX))
+        val varY = variance(stat?.m2Dy, stat?.count, stat?.weightSum, defY, priorVarianceY(candidate.id, defY))
         val ddx = x - predictedX
         val ddy = y - predictedY
         return -0.5 * (ddx * ddx / varX + ddy * ddy / varY) - 0.5 * (ln(varX) + ln(varY))
@@ -621,13 +677,39 @@ class OffsetModel(
      *        against - the correct normalising denominator once trusted, distinct from [count] (which
      *        still gates *whether* to trust a computed variance at all, since that is a question of "have
      *        we observed enough real taps", not "how much effective weight do they carry").
+     * @param default the geometric fallback variance - the untrusted branch's return value AND the
+     *        floor's base, exactly as before D-656
+     * @param prior D-656: the key's own prior variance - the seed's spread when one is installed for
+     *        the key, [default] otherwise - that the hard upper ceiling clamps against
      */
-    private fun variance(m2: Double?, count: Long?, weightSum: Double?, default: Double): Double {
+    private fun variance(m2: Double?, count: Long?, weightSum: Double?, default: Double, prior: Double): Double {
         if (m2 != null && count != null && count >= MIN_VARIANCE_SAMPLES && weightSum != null && weightSum > 1.0) {
             val sampleVariance = m2 / (weightSum - 1.0)
-            return max(sampleVariance, default * VARIANCE_FLOOR_FRACTION)
+            // D-656: the hard upper ceiling - the learned spread may never exceed
+            // [VARIANCE_CEILING_FACTOR] x the key's own prior. This was the one channel D-649 left
+            // uncapped, and the amplifier of the reported neighbour bleeding: a key absorbing
+            // mis-resolved fringe taps (Huber floor 0.1, anchor-diluted but relentless) inflated its
+            // learned variance without bound, and each unit of variance bought it more territory in
+            // the likelihood contest - including the territory of the unseeded keys whose taps it
+            // was absorbing in the first place. The max() guard keeps the clamp well-defined for a
+            // seed whose own spread sits below the floor (the floor, unchanged, wins there - same
+            // as the pre-D-656 behaviour).
+            val floor = default * VARIANCE_FLOOR_FRACTION
+            val ceiling = max(prior * VARIANCE_CEILING_FACTOR, floor)
+            return sampleVariance.coerceIn(floor, ceiling)
         }
         return default
+    }
+
+    /** D-656: the ceiling's prior variance on the x axis - the installed seed's own spread where one
+     *  exists (the calibration's belief about this key), the geometric fallback otherwise. */
+    private fun priorVarianceX(id: String, default: Double): Double {
+        return seeds[id]?.let { it.stdDevX * it.stdDevX } ?: default
+    }
+
+    /** D-656: the ceiling's prior variance on the y axis - see [priorVarianceX]. */
+    private fun priorVarianceY(id: String, default: Double): Double {
+        return seeds[id]?.let { it.stdDevY * it.stdDevY } ?: default
     }
     
     private fun defaultVariance(half: Float): Double {
@@ -694,6 +776,18 @@ class OffsetModel(
         // closes, so a frayed key's inflated ellipse tightens back alongside its centre. Excess-only:
         // a zone struck tighter than the seed expects is never widened. Not yet device-tuned.
         const val SEED_SPREAD_SPRING_GAIN = 0.05
+
+        // D-656: the hard upper ceiling on the learned variance, as a fraction of the key's own prior
+        // (the installed seed's spread, or the geometric fallback without one). The one channel D-649
+        // left uncapped, and the amplifier of the reported neighbour bleeding: a key absorbing
+        // mis-resolved fringe taps inflated its learned variance without bound, and every unit of
+        // variance bought it more territory in the likelihood contest - including the territory of
+        // the unseeded keys whose taps it was absorbing in the first place. 2x is generous head-room
+        // for a genuine wide-strike habit (the far-reach seed spread already runs up to ~1.65x the
+        // reference half-width) while making runaway fraying constructively impossible; together with
+        // the D-649 caps (mean) and spring (healing), a zone can now only grow to a bounded, seed-
+        // anchored size. Named constant, not a setting (the user's not-overcomplex principle).
+        const val VARIANCE_CEILING_FACTOR = 2.0
         
         // D-159: the geometric fallback half-size record() uses when a caller does not pass the key's
         // real halfWidth/halfHeight (every real AdaptKeyboardView call site does) - matches this test

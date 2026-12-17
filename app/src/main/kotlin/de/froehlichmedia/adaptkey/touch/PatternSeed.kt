@@ -31,6 +31,16 @@ import kotlin.math.abs
  * free, exactly cancelling the reason it was widened in the first place, while a narrower key (e.g. a
  * shrunk symbol-page key) would get an undeservedly tight one. Vertical spread still uses each key's own
  * half-height - no comparable deliberate height-widening exists in this app to correct for.
+ *
+ * D-656: the seed can cover more than the char keys - the letters surface's Backspace and Enter join the
+ * seeded set ([geometry]), because they contest every tap in the likelihood model and must not start from
+ * a bare default there. The *reference* statistics (keyboard width, row span, median half-width) are
+ * derived from [referenceGeometry] instead - kept at the CHAR subset by every caller - so extending the
+ * seeded set with the two action keys cannot move any existing key's seed by a pixel: the reach model's
+ * home fraction, row fractions and spread scale all stay exactly what they always were, and the action
+ * keys simply receive the same reach-shaped treatment any other row-end key gets. (Backspace/Enter share
+ * their rows with char keys - the bottom row's comma/period and the third row's letters - so the row span
+ * is unaffected by them in practice; the reference-subset rule makes that a guarantee, not an accident.)
  */
 object PatternSeed {
     
@@ -40,20 +50,29 @@ object PatternSeed {
      * "not chosen" state leaves any existing model untouched.
      *
      * @param pattern the user's explicitly chosen typing pattern
-     * @param geometry every char key's geometry (centre and half-size)
+     * @param geometry every seedable key's geometry (centre and half-size) - the CHAR keys plus, since
+     *   D-656, Backspace and Enter on the letters surface
+     * @param referenceGeometry the geometry the reference statistics (keyboard width, row span, median
+     *   half-width, D-235) derive from - the CHAR subset, so the D-656 action keys cannot skew them;
+     *   defaults to [geometry] itself, the pre-D-656 behaviour every existing caller and test keeps
      * @return per-key seed statistics, ready for [OffsetModel.restore]; empty for [TypingPattern.UNKNOWN]
      *   or empty [geometry]
      */
-    fun seed(pattern: TypingPattern, geometry: List<OffsetModel.Candidate>): Map<String, OffsetModel.Stat> {
-        if (pattern == TypingPattern.UNKNOWN || geometry.isEmpty()) {
+    fun seed(
+        pattern: TypingPattern,
+        geometry: List<OffsetModel.Candidate>,
+        referenceGeometry: List<OffsetModel.Candidate> = geometry
+    ): Map<String, OffsetModel.Stat> {
+        if (pattern == TypingPattern.UNKNOWN || geometry.isEmpty() || referenceGeometry.isEmpty()) {
             return emptyMap()
         }
-        val keyboardWidth = (geometry.maxOf { it.centerX + it.halfWidth } - geometry.minOf { it.centerX - it.halfWidth }).toDouble()
-        val minY = geometry.minOf { it.centerY }
-        val maxY = geometry.maxOf { it.centerY }
         // D-235: the median is robust against the handful of deliberately widened/narrowed outliers
-        // (period/comma, ...) that would otherwise skew a plain mean.
-        val referenceHalfWidth = geometry.map { it.halfWidth }.sorted().let { it[it.size / 2] }.toDouble()
+        // (period/comma, ...) that would otherwise skew a plain mean. D-656: computed over
+        // [referenceGeometry], the CHAR subset, so the seeded action keys cannot move the reference.
+        val keyboardWidth = (referenceGeometry.maxOf { it.centerX + it.halfWidth } - referenceGeometry.minOf { it.centerX - it.halfWidth }).toDouble()
+        val minY = referenceGeometry.minOf { it.centerY }
+        val maxY = referenceGeometry.maxOf { it.centerY }
+        val referenceHalfWidth = referenceGeometry.map { it.halfWidth }.sorted().let { it[it.size / 2] }.toDouble()
         val result = HashMap<String, OffsetModel.Stat>()
         for (c in geometry) {
             val rowFraction = if (maxY > minY) ((c.centerY - minY) / (maxY - minY)).toDouble() else 0.0

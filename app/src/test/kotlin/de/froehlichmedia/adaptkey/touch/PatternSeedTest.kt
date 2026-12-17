@@ -178,4 +178,61 @@ class PatternSeedTest {
         
         assertTrue(seed.values.first().count > OffsetModel.DEFAULT_WARMUP_SAMPLES)
     }
+
+    // D-656: the letters surface's Backspace and Enter join the seeded set; the reference statistics
+    // (keyboard width, row span, median half-width) stay computed over the CHAR subset, so the
+    // extension is provably inert for every existing key.
+    private fun charRowPlusActionKeys(): Pair<List<OffsetModel.Candidate>, List<OffsetModel.Candidate>> {
+        val shift = OffsetModel.Candidate("SHIFT", centerX = 0f, centerY = 0f, halfWidth = 22f, halfHeight = 20f)
+        val delete = OffsetModel.Candidate("DELETE", centerX = 100f, centerY = 0f, halfWidth = 30f, halfHeight = 20f)
+        val symbol = OffsetModel.Candidate("SYMBOL", centerX = 0f, centerY = 100f, halfWidth = 26f, halfHeight = 20f)
+        val emoji = OffsetModel.Candidate("EMOJI", centerX = 30f, centerY = 100f, halfWidth = 20f, halfHeight = 20f)
+        val enter = OffsetModel.Candidate("ENTER", centerX = 100f, centerY = 100f, halfWidth = 26f, halfHeight = 20f)
+        val extended = row() + listOf(shift, delete, symbol, emoji, enter)
+        return extended to row()
+    }
+
+    @Test
+    fun `D-656 extending the seeded set with the action keys keeps every char key's seed byte-identical`() {
+        val (extended, reference) = charRowPlusActionKeys()
+
+        val charSeed = PatternSeed.seed(TypingPattern.RIGHT_THUMB, reference)
+        val extendedSeed = PatternSeed.seed(TypingPattern.RIGHT_THUMB, extended, reference)
+
+        for ((id, stat) in charSeed) {
+            assertEquals(stat, extendedSeed[id], "the seed of \"$id\" must not move when the action keys join")
+        }
+    }
+
+    @Test
+    fun `D-656 the function keys are seeded like any other key of their row`() {
+        val (extended, reference) = charRowPlusActionKeys()
+
+        val seed = PatternSeed.seed(TypingPattern.LEFT_INDEX_FINGER, extended, reference)
+
+        // Present and seed-sized (SEED_COUNT 25, clearing the warmup threshold on their own).
+        for (id in listOf("SHIFT", "DELETE", "SYMBOL", "EMOJI", "ENTER")) {
+            assertEquals(25L, seed[id]?.count, "the function key \"$id\" must carry a seed")
+        }
+        // The row-end action keys are far-reach keys for a left-hand pattern: the reach model widens
+        // them exactly like the far letter key and biases their strike point back towards home.
+        assertTrue(
+            stdDevX(seed["DELETE"]) > stdDevX(seed["c:l"]),
+            "the far action key (${stdDevX(seed["DELETE"])}) must widen with reach like the far letter (${stdDevX(seed["c:l"])})"
+        )
+        assertTrue(seed["DELETE"]!!.meanDx < 0.0, "the far action key's strike point must undershoot towards home")
+        assertTrue(seed["ENTER"]!!.meanDx < 0.0, "Enter's far strike point must undershoot towards home too")
+        // Two thumbs stays flat and unbiased on the function keys, same as on the letters.
+        val thumbs = PatternSeed.seed(TypingPattern.TWO_THUMBS, extended, reference)
+        assertEquals(0.0, thumbs["DELETE"]!!.meanDx, 1e-9)
+        assertEquals(0.0, thumbs["ENTER"]!!.meanDy, 1e-9)
+        assertEquals(0.0, thumbs["SYMBOL"]!!.meanDx, 1e-9)
+    }
+
+    @Test
+    fun `D-656 an empty reference geometry seeds nothing even with a non-empty extended geometry`() {
+        val (extended, _) = charRowPlusActionKeys()
+
+        assertTrue(PatternSeed.seed(TypingPattern.TWO_THUMBS, extended, emptyList()).isEmpty())
+    }
 }

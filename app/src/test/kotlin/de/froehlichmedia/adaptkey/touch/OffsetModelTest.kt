@@ -660,4 +660,114 @@ class OffsetModelTest {
         model.installSeeds(TypingPattern.TWO_THUMBS, emptyList())
         assertEquals(0.65 * 20.0, model.seedFor("k1")?.stdDevX ?: Double.NaN, 1e-9)
     }
+
+    @Test
+    fun `D-656 the learned variance is ceiling-clamped against the installed seed's own spread`() {
+        // A frayed zone's inflated ellipse (variance 100000, the "absorbing neighbour" end state) can
+        // no longer buy territory: the variance logLikelihood scores with (and T-06 draws, via
+        // effectiveVariances) is clamped to VARIANCE_CEILING_FACTOR x the seed's prior.
+        val model = OffsetModel()
+        model.restore(mapOf("c:k" to OffsetModel.Stat(count = 200L, weightSum = 200.0, m2Dx = 100000.0 * 199, m2Dy = 0.0)))
+        model.installSeeds(mapOf("c:k" to OffsetModel.Seed(meanDx = 0.0, meanDy = 0.0, stdDevX = 20.0, stdDevY = 20.0)))
+
+        val (varX, varY) = model.effectiveVariances("c:k", halfWidth = 50f, halfHeight = 50f)
+
+        // Seed prior 400 (= 20^2), ceiling 2x. (The geometric floor base would be 0.1 x 900 = 90 -
+        // comfortably below the ceiling here, so the clamp is the seed's, not the floor's.)
+        assertEquals(2.0 * 400.0, varX, 1e-9)
+        // An m2 of exactly 0 stays at the floor - the floor semantics are untouched.
+        assertEquals(0.1 * 900.0, varY, 1e-9)
+    }
+
+    @Test
+    fun `D-656 the unseeded ceiling uses the geometric fallback as its prior`() {
+        val model = OffsetModel()
+        model.restore(mapOf("c:k" to OffsetModel.Stat(count = 200L, weightSum = 200.0, m2Dx = 100000.0 * 199, m2Dy = 100000.0 * 199)))
+
+        val (varX, _) = model.effectiveVariances("c:k", halfWidth = 50f, halfHeight = 50f)
+
+        // No seed installed: the prior is the geometric default (0.6 x 50)^2 = 900, ceiling 2x.
+        assertEquals(2.0 * 900.0, varX, 1e-9)
+    }
+
+    @Test
+    fun `D-656 the variance floor is unchanged`() {
+        val model = OffsetModel()
+        // A zone struck far tighter than anything plausible (sample variance 10) still reads at the
+        // pre-D-656 floor (0.1 x the geometric default), never lower.
+        model.restore(mapOf("c:k" to OffsetModel.Stat(count = 200L, weightSum = 200.0, m2Dx = 10.0 * 199, m2Dy = 10.0 * 199)))
+
+        val (varX, varY) = model.effectiveVariances("c:k", halfWidth = 50f, halfHeight = 50f)
+
+        assertEquals(0.1 * 900.0, varX, 1e-9)
+        assertEquals(0.1 * 900.0, varY, 1e-9)
+    }
+
+    @Test
+    fun `D-656 fillMissingSeedStats seeds only the keys the model does not know`() {
+        val model = OffsetModel()
+        // A frayed, learned Backspace - exactly the pre-D-656 end state the fill must never overwrite.
+        val learned = OffsetModel.Stat(count = 200L, weightSum = 200.0, meanDx = 30.0)
+        model.restore(mapOf("DELETE" to learned))
+        val geometry = listOf(candidate("DELETE", 0f, 0f), candidate("ENTER", 100f, 0f))
+
+        model.fillMissingSeedStats(TypingPattern.TWO_THUMBS, geometry)
+
+        assertEquals(learned, model.statFor("DELETE"))
+        assertEquals(25L, model.statFor("ENTER")?.count)
+    }
+
+    @Test
+    fun `D-656 fillMissingSeedStats is idempotent and a no-op for UNKNOWN`() {
+        val model = OffsetModel()
+        val geometry = listOf(candidate("DELETE", 0f, 0f), candidate("ENTER", 100f, 0f))
+        model.fillMissingSeedStats(TypingPattern.TWO_THUMBS, geometry)
+        val seeded = model.statFor("ENTER")!!
+
+        // A second run over the same geometry changes nothing (and does not grow the counts).
+        model.fillMissingSeedStats(TypingPattern.TWO_THUMBS, geometry)
+        assertEquals(seeded, model.statFor("ENTER"))
+
+        // UNKNOWN fills nothing - an uncalibrated install keeps the purely geometric behaviour.
+        val unknown = OffsetModel()
+        unknown.fillMissingSeedStats(TypingPattern.UNKNOWN, geometry)
+        assertNull(unknown.statFor("DELETE"))
+        assertNull(unknown.statFor("ENTER"))
+    }
+
+    @Test
+    fun `D-656 a seeded action key wins the edge taps its unseeded self lost to the wide neighbour`() {
+        // The reported fresh-install asymmetry, pinned at resolve level - modelled as it actually
+        // occurs: the neighbour m carries its full-reach pattern seed (sigma 50 = 1.67 half-widths,
+        // the far-edge shape a one-sided pattern gets), while DELETE - pre-D-656 - has no stats at
+        // all and scores with the bare default Gaussian (sigma 18 = 0.6 x its half-width, no bias).
+        // In the inter-key region the wide seeded neighbour wins those taps; with DELETE's own seed
+        // installed (the exact M3 fill product: stats + anchor, same pattern spread) the same taps
+        // resolve to the key they were aimed at.
+        val m = OffsetModel.Candidate("c:m", centerX = 50f, centerY = 0f, halfWidth = 30f, halfHeight = 20f)
+        val delete = OffsetModel.Candidate("DELETE", centerX = 120f, centerY = 0f, halfWidth = 30f, halfHeight = 20f)
+        val farReach = mapOf(
+            "c:m" to OffsetModel.Stat(count = 200L, weightSum = 200.0, meanDx = -10.0, m2Dx = 2500.0 * 199, m2Dy = 100.0 * 199)
+        )
+
+        // Pre-D-656 fresh install: m seeded, DELETE unseeded. The mid-gap tap (x=85) goes to m -
+        // the narrow default Gaussian of the action key cannot contest the wide seeded neighbour.
+        val unseeded = OffsetModel()
+        unseeded.restore(farReach)
+        unseeded.installSeeds(mapOf("c:m" to OffsetModel.Seed(meanDx = -10.0, meanDy = 0.0, stdDevX = 50.0, stdDevY = 10.0)))
+        assertEquals("c:m", unseeded.resolve(listOf(m, delete), x = 85f, y = 0f)?.id)
+
+        // Post-D-656: DELETE carries the M3 fill's own product (seed stats + anchor, same pattern
+        // spread as its neighbour) and reclaims the gap region plus its own keycap edge.
+        val seeded = OffsetModel()
+        seeded.restore(farReach + mapOf(
+            "DELETE" to OffsetModel.Stat(count = 25L, weightSum = 25.0, m2Dx = 2500.0 * 24, m2Dy = 100.0 * 24)
+        ))
+        seeded.installSeeds(mapOf(
+            "c:m" to OffsetModel.Seed(meanDx = -10.0, meanDy = 0.0, stdDevX = 50.0, stdDevY = 10.0),
+            "DELETE" to OffsetModel.Seed(meanDx = 0.0, meanDy = 0.0, stdDevX = 50.0, stdDevY = 10.0)
+        ))
+        assertEquals("DELETE", seeded.resolve(listOf(m, delete), x = 85f, y = 0f)?.id)
+        assertEquals("DELETE", seeded.resolve(listOf(m, delete), x = 90f, y = 0f)?.id)
+    }
 }

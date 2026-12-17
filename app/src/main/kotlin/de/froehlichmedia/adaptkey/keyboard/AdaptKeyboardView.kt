@@ -448,7 +448,23 @@ class AdaptKeyboardView @JvmOverloads constructor(
      */
     private fun installSeedAnchors() {
         val model = offsetModel ?: return
-        model.installSeeds(typingPattern, charKeyGeometry())
+        if (surface == InputSurface.LETTERS) {
+            // D-656: on the letters surface (incl. URL/email modes) the seed covers the extended
+            // geometry - every char key plus Backspace and Enter, the keys the likelihood contest
+            // actually runs over that a user deliberately aims for. The reference statistics stay
+            // computed over the CHAR subset, so every existing key's seed is unchanged (M1).
+            model.installSeeds(typingPattern, seedGeometry(), charKeyGeometry())
+            // D-656 M3: a key the persisted model has no stats for (Backspace/Enter on pre-D-656
+            // installs, the apostrophe whose calibration snapshot missed it) gets its pattern seed
+            // retro-filled here - learned keys are never touched, and the fill is what persists
+            // through the service's own save points.
+            model.fillMissingSeedStats(typingPattern, seedGeometry(), charKeyGeometry())
+        } else {
+            // Every other surface keeps the pre-D-656 behaviour exactly: char-key anchors only, no
+            // seed stats - an all-unseeded page contests fairly on equal terms, and nobody has
+            // reported it otherwise.
+            model.installSeeds(typingPattern, charKeyGeometry())
+        }
     }
     
     var shifted: Boolean = false
@@ -1786,7 +1802,10 @@ class AdaptKeyboardView @JvmOverloads constructor(
         val model = offsetModel ?: return
         val minRadius = dp(3f)
         for ((key, rect) in keyRects) {
-            val spread = model.spreadFor(key.id) ?: continue
+            // The untrained guard stays exactly as it was: a key with no stats at all draws nothing.
+            // D-656: seeded keys (now including Backspace/Enter) carry seed stats, so their ellipses
+            // and seed rings appear from the first paint.
+            if (model.spreadFor(key.id) == null) continue
             val capXLeft = (rect.width() / 2f).toDouble() * (leftwardOffsetFactorFor(key) ?: model.maxOffsetFactor)
             val capYUp = (rect.height() / 2f).toDouble() * (upwardOffsetFactorFor(key) ?: model.maxOffsetFactor)
             val capYDown = (rect.height() / 2f).toDouble() * (downwardOffsetFactorFor(key) ?: model.maxOffsetFactor)
@@ -1794,8 +1813,12 @@ class AdaptKeyboardView @JvmOverloads constructor(
             val (cappedDx, cappedDy) = model.cappedMeanOffset(key.id, capXLeft, capYUp, capYDown, capXRight)
             val cx = rect.centerX() + cappedDx.toFloat()
             val cy = rect.centerY() + cappedDy.toFloat()
-            val rx = maxOf(spread.stdDevX.toFloat(), minRadius)
-            val ry = maxOf(spread.stdDevY.toFloat(), minRadius)
+            // D-656: the ellipse draws the variance the likelihood actually scores with - floor and
+            // ceiling applied ([OffsetModel.effectiveVariances]) - not the raw m2 state, which an
+            // absorbing neighbour could inflate far beyond anything resolve ever uses.
+            val (varX, varY) = model.effectiveVariances(key.id, rect.width() / 2f, rect.height() / 2f)
+            val rx = maxOf(kotlin.math.sqrt(varX).toFloat(), minRadius)
+            val ry = maxOf(kotlin.math.sqrt(varY).toFloat(), minRadius)
             val oval = scratchRect
             oval.set(cx - rx, cy - ry, cx + rx, cy + ry)
             canvas.drawOval(oval, touchModelFillPaint)
@@ -3876,7 +3899,36 @@ class AdaptKeyboardView @JvmOverloads constructor(
      * always at most one). Null until the view is laid out, same as [charKeyGeometry] returning empty.
      */
     fun deleteKeyGeometry(): OffsetModel.Candidate? {
-        val (key, rect) = keyRects.firstOrNull { (key, _) -> key.code == KeyCode.DELETE } ?: return null
+        return keyGeometryFor(KeyCode.DELETE)
+    }
+
+    /**
+     * D-656: the geometry the touch-zone SEED covers on the letters surface - every char key plus the
+     * function keys [SEEDED_FUNCTION_KEYS], i.e. every key the tap resolution's likelihood contest
+     * runs over that a user can deliberately aim for. The space bar is deliberately absent: it
+     * resolves geometrically before the model ever runs (D-27) and needs no model zone. Without this
+     * extension the action keys started from the bare default Gaussian - narrow, unbiased, but
+     * *wide* wherever their key is wide - while their seeded neighbours contested with pattern-shape
+     * Gaussians: Backspace/Enter lost the edges of their own keycaps from the very first tap ("Backspace
+     * ist so klein im Seed"), and comma/period - themselves seeded since D-68, but deliberately
+     * D-235-tight against their widened keycaps - lost their outward edges to the unseeded wide
+     * defaults beside them (`!?#` left of the comma, `↵` right of the period).
+     *
+     * The companion reference statistics stay [charKeyGeometry]'s CHAR subset (see [PatternSeed]'s
+     * D-656 note), so extending the seeded set cannot move any existing key's seed.
+     */
+    fun seedGeometry(): List<OffsetModel.Candidate> {
+        return buildList {
+            addAll(charKeyGeometry())
+            for (code in SEEDED_FUNCTION_KEYS) {
+                keyGeometryFor(code)?.let { add(it) }
+            }
+        }
+    }
+
+    /** D-656: the one laid-out key's geometry for [code], or null when the current layout has none. */
+    private fun keyGeometryFor(code: KeyCode): OffsetModel.Candidate? {
+        val (key, rect) = keyRects.firstOrNull { (key, _) -> key.code == code } ?: return null
         return OffsetModel.Candidate(key.id, rect.centerX(), rect.centerY(), rect.width() / 2f, rect.height() / 2f)
     }
     
@@ -4306,7 +4358,15 @@ class AdaptKeyboardView @JvmOverloads constructor(
         // general 0.5 isotropic cap. A considered starting point, not yet device-tuned, easy to retune
         // later - same precedent as every other threshold constant in this file.
         private const val GENERIC_HORIZONTAL_OFFSET_FACTOR = 0.3
-        
+
+        // D-656: the letters surface's non-char keys that join the seed set ([seedGeometry]) - every
+        // deliberately aimable key except the space bar, which resolves geometrically first (D-27) and
+        // needs no model zone. Backspace/Enter were the reported seedless keys; shift, `!?#` and the
+        // emoji key join for the same reason plus their own neighbour role: comma/period were seeded
+        // all along (CHAR keys), but their D-235-tight seeds lost their outward edges to these
+        // neighbours' bare wide-default Gaussians.
+        private val SEEDED_FUNCTION_KEYS = listOf(KeyCode.SHIFT, KeyCode.DELETE, KeyCode.SYMBOL, KeyCode.EMOJI, KeyCode.ENTER)
+
         // D-361: how far isWithinBackspaceStickyZone() reaches into an adjacent key's own near side while
         // the sticky window is active. D-361-followup (v5): widened from 0.35 - real device feedback ("klebt
         // mir noch nicht weit genug") once the (separate, more serious) vertical-tolerance bug right above
