@@ -1068,8 +1068,16 @@ android {
         // universal in every language, the suffix chip only where a convention exists (V1: German),
         // never autocorrect (offer-only, nothing learned). One version bump for the whole round;
         // the APK follows this commit. Push rides the user's explicit instruction.
-        versionCode = 730
-        versionName = "1.5.45"
+        // D-658 feature overview refresh (2026-12-17, History §694): nine new catalog entries
+        // (skins, feature tips, the space update marker, pack versions/quality, the bottom-row
+        // emoji key, the instant period/comma alt swipe, password field hygiene, the time
+        // completion chips, the mini-AI casus engine) + five updated descriptions (f09/f16/f26/
+        // f32/f34) across all 32 locales - the whole mini-LLM story deliberately on the page
+        // despite the §690 HARD-OFF, so re-enabling needs no second catalog round. One version
+        // bump for the whole round; the APK follows this commit. Push rides the user's explicit
+        // instruction.
+        versionCode = 731
+        versionName = "1.5.46"
         // The qwen3-model-transfer round (M1/M5): the abiFilters now scope the app's OWN native library
         // (libadaptkey_llm.so, the llama.cpp runtime) - keep only the ABIs real phones use (arm64 +
         // 32-bit arm). Device testing of tier 3 therefore needs an arm device, not an x86_64 emulator.
