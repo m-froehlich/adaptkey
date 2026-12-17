@@ -112,9 +112,9 @@ class SettingsMapperTest {
     }
 
     @Test
-    fun `D-637 longPressDelayMs defaults to 320 and clamps into the 80-600 ms range`() {
+    fun `D-637 longPressDelayMs defaults to 200 and clamps into the 80-600 ms range`() {
         assertEquals(AdaptSettings.DEFAULT_LONGPRESS_DELAY_MS, SettingsMapper.toAdaptSettings(RawSettings()).longPressDelayMs)
-        assertEquals(320L, AdaptSettings().longPressDelayMs)
+        assertEquals(200L, AdaptSettings().longPressDelayMs)
         assertEquals(SettingsMapper.MIN_LONGPRESS_DELAY_MS, SettingsMapper.toAdaptSettings(RawSettings(longPressDelayMs = 10L)).longPressDelayMs)
         assertEquals(SettingsMapper.MAX_LONGPRESS_DELAY_MS, SettingsMapper.toAdaptSettings(RawSettings(longPressDelayMs = 900L)).longPressDelayMs)
         // the new floor itself passes through, and so does every value stored before the floor moved

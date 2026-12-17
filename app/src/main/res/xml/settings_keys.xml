@@ -17,7 +17,7 @@
         android:key="d32_longpress_delay_ms"
         android:title="@string/d32_title"
         android:summary="@string/d32_summary"
-        android:defaultValue="320"
+        android:defaultValue="200"
         android:max="600"
         app:min="80"
         app:seekBarIncrement="10"

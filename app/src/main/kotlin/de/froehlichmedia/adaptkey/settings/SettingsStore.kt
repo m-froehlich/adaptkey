@@ -192,8 +192,8 @@ object SettingsStore {
     /** Default stored integer for the shift grace window slider (C-07, 300 ms). */
     const val DEF_SHIFT_GRACE = 300
     
-    /** Default stored integer for the long-press delay slider (D-32, 320 ms). */
-    const val DEF_LONGPRESS_DELAY = 320
+    /** Default stored integer for the long-press delay slider (D-32, 200 ms). */
+    const val DEF_LONGPRESS_DELAY = 200
     
     /** Default stored integer for the D-614 alt-popup hysteresis slider (12 dp). */
     const val DEF_ALT_POPUP_HYSTERESIS_DP = AdaptSettings.DEFAULT_ALT_POPUP_HYSTERESIS_DP

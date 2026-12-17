@@ -272,8 +272,8 @@ data class AdaptSettings(
         /** Default shift grace window (C-07, 300 ms per §10). */
         const val DEFAULT_SHIFT_GRACE_WINDOW_MS = 300L
         
-        /** Default long-press delay (D-32, ~20 % below the typical system timeout). */
-        const val DEFAULT_LONGPRESS_DELAY_MS = 320L
+        /** Default long-press delay (D-32, half the typical system timeout). */
+        const val DEFAULT_LONGPRESS_DELAY_MS = 200L
         
         /**
          * Default double-tap delay (originally G-05's own hardcoded 400 ms) - the generic "how fast counts

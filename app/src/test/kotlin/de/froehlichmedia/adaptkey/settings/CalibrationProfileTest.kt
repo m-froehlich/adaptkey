@@ -18,7 +18,7 @@ class CalibrationProfileTest {
     fun `STANDARD writes today's defaults for all five keys`() {
         val values = CalibrationProfile.settingsFor(CalibrationProfile.STANDARD)
         assertEquals(5, values.size)
-        assertEquals(320, values[SettingsStore.KEY_LONGPRESS_DELAY])
+        assertEquals(200, values[SettingsStore.KEY_LONGPRESS_DELAY])
         assertEquals(400, values[SettingsStore.KEY_DOUBLE_TAP_DELAY])
         assertEquals(100, values[SettingsStore.KEY_SPACE_SWIPE_SCALE])
         assertEquals(100, values[SettingsStore.KEY_FIELD_SWIPE_SCALE])
