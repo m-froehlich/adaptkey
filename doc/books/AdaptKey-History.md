@@ -32882,3 +32882,16 @@ Chips feuert den Trigger erneut: der wiederhergestellte Run zeigt seine Chips ge
 getippt (kein No-op für echte Bindestrich-Komposita - deren restauriertes Präfix ist nie ein
 Ziffern-Run). Volle Suite grün (Debug-Variante, 2570 Tests, 0 Fehler). Derselbe unveröffentlichte
 1.5.45-Slot; das Glance-APK fährt aus dem Fix-Commit. Push fährt der Nutzer.
+
+DIE DRITTE GERÄTE-RUNDE-NACHBESSERUNG (2026-12-17, dieselbe Runde): der Stale-Chip war weg, aber "1536"
+-> Backspace -> "153" blieb ohne jeden Chip - die Takeover-Validierung des zweiten Fixes VERWARF einen
+abweichenden Zustand nur, sie übernahm ihn nie, und der Backspace ist eine Mutation, die das Gate (das
+nur auf Ziffern-Commits feuert) nie sieht: das gültige dreistellige "153" (-> "1:53 Uhr") bekam seine
+Chips also erst beim nächsten Ziffernschlag wieder. Die Takeover-Neubehauptung ist damit ein voller
+ABGLEICH statt blindem Replay oder drop-only: jeder Render leitet den Match frisch aus dem Dokument ab
+- identischer Chip-Satz neu behauptet, anderes gültiges Run ÜBERNOMMEN ("1536" -> Backspace zeigt
+sofort die "1:53 Uhr"-Familie), kein Run verworfen und die ordentliche Pipeline rendert. Damit
+gekonnt gedeckt sind auch der Caret-weg-Fall und die G-02-Wische aus dem zweiten Fix; der
+Repeat-Hold-Tick-Hook profitiert ebenfalls (ein Hold durch "12345" zeigt bei "1234" live die
+"12:34"-Familie). Volle Suite grün (Debug-Variante, 2570 Tests, 0 Fehler). Derselbe unveröffentlichte
+1.5.45-Slot; das Glance-APK fährt aus dem Fix-Commit. Push fährt der Nutzer.

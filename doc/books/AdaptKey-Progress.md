@@ -1316,6 +1316,13 @@ gelöst.** Device-Runde: größtenteils bestätigt (Chips, Kontraktionen, stille
   validierten Render je Tick, und der Undo-Revert feuert den Trigger bei wiederhergestelltem Run erneut.
   Derselbe unveröffentlichte 1.5.45-Slot.**
 
+  **D-657-Nachbesserung 3 (2026-12-17, dieselbe Geräte-Fund-Runde): der zweite Fix VERWARF einen
+  abweichenden Zustand nur - "1536" -> Backspace -> "153" blieb chiplos, weil der Backspace das Gate
+  (nur Ziffern-Commits) nie sieht. Die Takeover-Neubehauptung ist jetzt ein voller Abgleich: identischer
+  Chip-Satz neu behauptet, anderes gültiges Run übernommen ("153" zeigt sofort die "1:53 Uhr"-Familie),
+  kein Run verworfen. Repeat-Hold-Ticks profitieren mit (live Chips beim Durchlöschen). Derselbe
+  unveröffentlichte 1.5.45-Slot.**
+
 - **D-656 [Touch-Zone Seed Gaps - der Tippzonen-Seed deckt jede Taste des Likelihood-Wettbewerbs: die
   Buchstabenseiten-Funktionstasten (⇧, ⌫, !?#, Emoji, ↵) ziehen in die seedbare Geometrie (die Leertaste
   bleibt draußen - sie resolved geometrisch zuerst, D-27), die Referenzstatistik bleibt über der CHAR-
