@@ -1001,8 +1001,49 @@ android {
         // refines the native AdaptKeyLlm logcat lines (words=/tokens=/seedTop1=) are requested
         // (the paste filter needs the tag added). No other change - the APK follows this commit.
         // Push rides the user's explicit instruction.
-        versionCode = 726
-        versionName = "1.5.41"
+        //
+        // D-654 device round 7 (the llm-casus-engine plan, History §689; the user's question
+        // "woher soll denn Tier1 ohne LLM wissen, dass ein Genitiv verlangt wird? Das ist
+        // unmöglich" reshaped the mechanic): the casus engine goes DETERMINISTIC at tier-1 - the
+        // genitive-pair collapse. Tier-1 does not need to KNOW anything: the requirement is
+        // already LEGIBLE in the typed text (the determiner "des" is a genitive determiner by
+        // German grammar; the user committed to the genitive by typing it - what the LLM was
+        // supposed to INFER is a grammatical CONSTRAINT the typed text already carries; its own
+        // completion of "des kanz" was the ADJECTIVE "kanzlerlichen"). THE DICTIONARY CARRIES
+        // THE REST: the completions already contain BOTH forms - the base ("Kanzler") and the
+        // dict's own genitive entry ("Kanzlers") with its lemma link back. THE RULE: after
+        // "des"/"eines", a pair (base, base+s/es) whose flexion's lemma link confirms the base
+        // collapses to the genitive form at the base's own slot and score - the base LEAVES the
+        // bar ("die Grundform nicht mal mehr enthalten"). THE SUFFIX+LEMMA DOUBLE CHECK keeps
+        // the plurals out ("Kanzel"+"s" is "Kanzels", not "Kanzeln"; "Monate" lemma "Monat"
+        // fails the same way); the determiner set ("des", "eines") covers the masc/neut genitive
+        // singular. THE PURE POLICY (GenitivePromotion): the determiner set, the pair collapse
+        // with the score inheritance, the plural exclusion, the unlinked-flexion exclusion. THE
+        // WIRING: both bars (the compose completions via the token context's determiner; the
+        // word-end predictions via the committed previousWord itself); the collapse feeds the
+        // candidate list BEFORE the round-8 refine-persistence ride (both compose). The LLM's
+        // role shrinks to what the logs proved: the refine's casus completion (the §688
+        // persistence) and the word-end walk's Kindes-class fires. Tests: the
+        // GenitivePromotionTest pins. Code + tests committed green in the preceding commits
+        // (2528 tests, 0 failures). One bump for the device glance as its own commit, per
+        // rules/version-bump.md. Patch step within the 1.5.x scheme (1.5.41 -> 1.5.42);
+        // versionCode simply keeps counting up (726 -> 727). The device cycle reads: typing
+        // "kanz" after "des " must show [Kanzel, Kanzlers, Kanzlei, ...] - Kanzlers leading
+        // Kanzler at the base's slot, the base form GONE; the same at the Land/Jahres-class
+        // pairs; and no collapse without the determiner.
+        //
+        // D-654 rounds 9+10 (the release decision, 2026-12-17, History §690): the topic is
+        // POSTPONED to a more powerful AI - this release ships the LLM usage HARD-OFF
+        // (LLM_USAGE_HARD_OFF in the service: the provider never builds, every consumer inert
+        // on its existing null gate; the Qwen code and the model screens stay, the SmolLM
+        // sweep stays active) with the three LLM settings grayed out (stored values
+        // untouched, no migration coding). Round 9 moved the genitive case keys to the
+        // LanguageRules seam (per-language data - GermanRules carries the German inventory,
+        // the default is empty); the deterministic tier-1 collapse stays wired. Nothing of
+        // rounds 7-10 is released - this one slot covers them all. No other change - the APK
+        // follows this commit. Push rides the user's explicit instruction.
+        versionCode = 727
+        versionName = "1.5.42"
         // The qwen3-model-transfer round (M1/M5): the abiFilters now scope the app's OWN native library
         // (libadaptkey_llm.so, the llama.cpp runtime) - keep only the ABIs real phones use (arm64 +
         // 32-bit arm). Device testing of tier 3 therefore needs an arm device, not an x86_64 emulator.
