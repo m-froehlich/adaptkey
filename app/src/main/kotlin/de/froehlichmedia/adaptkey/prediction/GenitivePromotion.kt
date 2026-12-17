@@ -22,24 +22,25 @@ import de.froehlichmedia.adaptkey.suggestion.Suggestion
  *
  * The suffix+lemma double check is what keeps the plural forms out: "Kanzel"+"s" is "Kanzels",
  * not the delivered "Kanzeln" (the plural, lemma "Kanzel") - the plural never collapses after
- * "des" (its genitive is "der Kanzeln"). "Monate" (lemma "Monat") fails the same way. Pure,
- * Android-free, deterministic - the ranking mechanic runs at tier-1 speed (no LLM, no decode).
+ * a genitive determiner (its genitive is "der Kanzeln"). "Monate" (lemma "Monat") fails the same
+ * way. Pure, Android-free, deterministic - the ranking mechanic runs at tier-1 speed (no LLM, no
+ * decode), with the case keys as per-language data at the LanguageRules seam.
  */
 object GenitivePromotion {
-    
-    /**
-     * The masculine/neuter genitive determiners whose following noun slot unambiguously takes the
-     * genitive-singular form. The feminine genitive ("der Kunst") inflects the DETERMINER, not the
-     * noun, and the plural genitive ("der Monate") is introduced by "der" - neither is in scope.
-     */
-    val GENITIVE_DETERMINERS = setOf("des", "eines")
     
     /** The masculine/neuter genitive-singular suffixes (des Kindes, des Kanzlers). */
     private val GENITIVE_SUFFIXES = listOf("s", "es")
     
-    /** True when [determiner] (the token before the slot, case-insensitive) demands the genitive. */
-    fun determinerIsGenitive(determiner: String): Boolean {
-        return determiner.lowercase() in GENITIVE_DETERMINERS
+    /**
+     * True when [determiner] (the token before the slot, case-insensitive) is one of the ACTIVE
+     * language's genitive case keys ([keys] - the LanguageRules seam's per-language inventory; the
+     * caller reads [de.froehlichmedia.adaptkey.language.LanguageRules.genitiveCaseKeys]). The keys
+     * are DATA, never hardcoded - the user's round-9 objection: the constructions committing a
+     * case are per-language and open-ended (determiners, possessives, genitive prepositions), and
+     * the inventory grows as language-pack data.
+     */
+    fun determinerIsGenitive(determiner: String, keys: Set<String>): Boolean {
+        return determiner.lowercase() in keys
     }
     
     /**

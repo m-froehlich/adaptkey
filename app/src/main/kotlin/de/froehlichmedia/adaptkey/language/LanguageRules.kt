@@ -123,6 +123,18 @@ interface LanguageRules {
      *         D-503's pinning applies unconditionally (the pre-followup behaviour)
      */
     fun pinnedContinuationStopwords(): Set<String> = emptySet()
+    
+    /**
+     * D-654 round 9: the language's genitive CASE KEYS - the determiners, possessives and
+     * prepositions whose presence before the slot commits the following noun to the genitive
+     * (the casus engine's deterministic machine reads this set; see
+     * [de.froehlichmedia.adaptkey.prediction.GenitivePromotion]). Per-language data, never
+     * hardcoded: every language carries its own case-key inventory - German's is the
+     * determiner/preposition family above; a language whose nouns do not inflect for the
+     * following-noun genitive (English: the genitive is the preceding-word clitic "'s") keeps
+     * the empty default, the honest answer.
+     */
+    fun genitiveCaseKeys(): Set<String> = emptySet()
 }
 
 /** D-410: the default - no language-specific grammar/orthography rule applies. */

@@ -498,6 +498,20 @@ class SettingsActivity : SettingsScreenActivity(), PreferenceFragmentCompat.OnPr
                 true
             }
             
+            // D-654 round 10, the release decision: the LLM usage is hard-disabled for this release
+            // (the service's LLM_USAGE_HARD_OFF gate - the provider never builds), so these
+            // preferences would be dead switches. Every LLM setting in this screen is disabled
+            // (grayed) for the release - the model slot included, since importing would be a no-op -
+            // with the stored values untouched: no migration coding, nothing removed. The later
+            // round that re-enables the LLM deletes this block.
+            for (key in listOf(
+                "c06_model",
+                SettingsStore.KEY_LLM_THRESHOLD,
+                SettingsStore.KEY_LLM_NEXTWORD_SUGGESTIONS
+            )) {
+                findPreference<Preference>(key)?.isEnabled = false
+            }
+            
             // D-419: every plain ListPreference must show its own currently selected entry in the main
             // list, not only once its dialog is opened - explicit user request. c04_highlight_color above
             // already shows its current value (its own bespoke coloured-summary mechanism); every other

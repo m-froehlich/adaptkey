@@ -3,6 +3,8 @@
 
 package de.froehlichmedia.adaptkey.prediction
 
+import de.froehlichmedia.adaptkey.language.Language
+import de.froehlichmedia.adaptkey.language.LanguageRulesRegistry
 import de.froehlichmedia.adaptkey.suggestion.Suggestion
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
@@ -11,7 +13,10 @@ import org.junit.jupiter.api.Test
 
 /**
  * Pins the D-654 deterministic genitive promotion (the device round 6 call - the "Kanzlers vor
- * Kanzler" want): the dict delivers both forms of a noun with the lemma link confirming the
+ * Kanzler" want). Round 9 moved the case keys out of the policy into the LanguageRules seam - the
+ * active language's inventory travels as per-language data (the user's round-9 objection: the
+ * constructions committing a case are per-language and open-ended, never hardcoded), the policy
+ * takes it as a parameter. The dict delivers both forms of a noun with the lemma link confirming the
  * relationship, and after a genitive determiner the pair collapses to the genitive form at the
  * base's own slot and score, the base leaving the bar. The suffix+lemma double check keeps the
  * plural forms out ("Kanzel"+"s" is "Kanzels", not the delivered plural "Kanzeln"). The real
@@ -27,15 +32,23 @@ class GenitivePromotionTest {
     }
     
     @Test
-    fun `the genitive determiners are des and eines`() {
-        assertTrue(GenitivePromotion.determinerIsGenitive("des"))
-        assertTrue(GenitivePromotion.determinerIsGenitive("Des"))
-        assertTrue(GenitivePromotion.determinerIsGenitive("eines"))
-        assertFalse(GenitivePromotion.determinerIsGenitive("der"))
-        assertFalse(GenitivePromotion.determinerIsGenitive("die"))
-        assertFalse(GenitivePromotion.determinerIsGenitive("dem"))
-        assertFalse(GenitivePromotion.determinerIsGenitive("den"))
-        assertFalse(GenitivePromotion.determinerIsGenitive(""))
+    fun `the case keys are the active language's data - German carries des and eines`() {
+        // D-654 round 9: the keys come from the LanguageRules seam (per-language data - the
+        // user's objection to the hardcoded German-only inventory), the policy only matches.
+        // The pin goes through the registry, so the seam is covered end to end.
+        val german = LanguageRulesRegistry.rulesFor(Language.GERMAN).genitiveCaseKeys()
+        assertTrue(GenitivePromotion.determinerIsGenitive("des", german))
+        assertTrue(GenitivePromotion.determinerIsGenitive("Des", german))
+        assertTrue(GenitivePromotion.determinerIsGenitive("eines", german))
+        assertTrue(GenitivePromotion.determinerIsGenitive("wegen", german))
+        assertFalse(GenitivePromotion.determinerIsGenitive("der", german))
+        assertFalse(GenitivePromotion.determinerIsGenitive("die", german))
+        assertFalse(GenitivePromotion.determinerIsGenitive("dem", german))
+        assertFalse(GenitivePromotion.determinerIsGenitive("den", german))
+        assertFalse(GenitivePromotion.determinerIsGenitive("", german))
+        // A language without a genitive-key inventory never fires the collapse (the empty default).
+        val greek = LanguageRulesRegistry.rulesFor(Language.GREEK).genitiveCaseKeys()
+        assertFalse(GenitivePromotion.determinerIsGenitive("des", greek))
     }
     
     @Test

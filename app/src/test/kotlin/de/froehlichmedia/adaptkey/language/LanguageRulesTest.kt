@@ -1073,4 +1073,32 @@ class LanguageRulesTest {
         assertFalse(UzbekRules.isPlausibleAdjectiveComparative("yaxshiroq") { true })
         assertNull(UzbekRules.splitCompound("kalit_soʻz", { true }) { it })
     }
+    
+    @Test
+    fun `German carries the genitive case keys - the D-654 casus machine's per-language data`() {
+        // D-654 round 9: the genitive case keys are LanguageRules data, never hardcoded code -
+        // the deterministic casus machine (GenitivePromotion) reads the ACTIVE language's set.
+        val keys = LanguageRulesRegistry.rulesFor(Language.GERMAN).genitiveCaseKeys()
+        // The determiner/possessive family, masculine/neuter genitive.
+        assertTrue("des" in keys)
+        assertTrue("eines" in keys)
+        assertTrue("meines" in keys)
+        assertTrue("dessen" in keys)
+        // The genitive prepositions - the open-ended constructions are enumerable data.
+        assertTrue("wegen" in keys)
+        assertTrue("trotz" in keys)
+        assertTrue("während" in keys)
+        assertTrue("aufgrund" in keys)
+        assertTrue("infolge" in keys)
+        assertTrue("außerhalb" in keys)
+        // Deliberately absent: the ambiguous determiners (der/den/dem/die - the feminine/plural
+        // genitive and the acc-vs-dat readings need the noun's own morphology to resolve).
+        assertTrue("der" !in keys)
+        assertTrue("den" !in keys)
+        assertTrue("dem" !in keys)
+        assertTrue("die" !in keys)
+        // The default stays empty for languages without an inventory (English's genitive is the
+        // preceding-word clitic; Greek ships none yet).
+        assertTrue(LanguageRulesRegistry.rulesFor(Language.GREEK).genitiveCaseKeys().isEmpty())
+    }
 }

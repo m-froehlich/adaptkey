@@ -77,6 +77,40 @@ object GermanRules : LanguageRules {
     override fun pinnedContinuationStopwords(): Set<String> = PINNING_STOPWORDS
     
     /**
+     * D-654 round 9: the German genitive CASE KEYS - the determiners, possessives and prepositions
+     * whose presence before the slot commits the following noun to the genitive. The casus
+     * engine's deterministic machine reads this set (the collapse mechanic: a delivered (base,
+     * genitive) pair collapses to the genitive form at the base's own slot - the base leaves the
+     * bar). Per-language data, NOT hardcoded code: every language carries its own case-key
+     * inventory (English's genitive is the preceding-word clitic "'s" - no following-noun
+     * inflection, so an empty set is the honest answer there); the machine grows row by row as
+     * language-pack data. Stored lower-cased; the caller matches case-insensitively.
+     *
+     * The inventory: the masculine/neuter genitive determiners ("des", "eines" - the article
+     * family), the possessive determiners in their masculine/neuter genitive form ("meines
+     * Vaters"), the demonstrative/relative genitive ("dessen"), and the genitive prepositions
+     * ("wegen des Wetters", "trotz des Regens" - each unambiguously genitive). Deliberately NOT
+     * in the set: "der" (feminine genitive and plural - the following noun does not inflect, and
+     * the ambiguous readings would need the noun's own gender to resolve), "den" (accusative
+     * masculine singular vs dative plural - ambiguous, the dative-plural row needs its own
+     * disambiguation), and "dem" (dative).
+     */
+    override fun genitiveCaseKeys(): Set<String> = GENITIVE_CASE_KEYS
+    
+    private val GENITIVE_CASE_KEYS = setOf(
+        // The definite article, masculine/neuter genitive.
+        "des",
+        // The indefinite article and possessive determiners, masculine/neuter genitive.
+        "eines", "meines", "deines", "seines", "ihres", "eures", "unseres",
+        // The demonstrative/relative genitive.
+        "dessen", "deren",
+        // The genitive prepositions - each unambiguously genitive.
+        "wegen", "trotz", "während", "aufgrund", "infolge", "anstatt", "anlässlich",
+        "bezüglich", "hinsichtlich", "ungeachtet", "außerhalb", "innerhalb", "oberhalb",
+        "unterhalb", "inmitten", "jenseits", "diesseits", "unweit"
+    )
+    
+    /**
      * D-503-followup: see [pinnedContinuationStopwords]. Stored lower-cased; the caller matches
      * umlaut-folded, so the "ü" in "für"/"über" is folded away the same way the typed text is.
      */

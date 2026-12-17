@@ -786,6 +786,7 @@ class AdaptKeyService : InputMethodService() {
     // (this text plus the token being typed) can be judged without re-reading the field per keystroke.
     // Capped like captureTokenContext's own read, also for the reclaim path's whole-text extract.
     private var tokenContextBefore = ""
+
         set(value) {
             field = if (value.length > MAX_CONTEXT_LOOKBACK) value.takeLast(MAX_CONTEXT_LOOKBACK) else value
         }
@@ -1257,8 +1258,18 @@ class AdaptKeyService : InputMethodService() {
      * main thread when the user has imported a model, and swaps it into the orchestrator on the main
      * thread. A no-op when no model is present or when construction fails (the keyboard then stays on
      * the inert no-op backend). Loading the GGUF is heavy, so it never runs on the IME thread.
+     * D-654 round 10: [LLM_USAGE_HARD_OFF] makes it a total no-op - the release ships the usage off.
      */
     private fun loadTier3ProviderAsync() {
+        if (LLM_USAGE_HARD_OFF) {
+            // D-654 round 10 release decision: the usage stays off for this release - the native
+            // build never even starts, so no model load, no session, no decode can happen anywhere.
+            diag("AdaptKeySuggest") {
+                "tier3 provider: LLM_USAGE_HARD_OFF - the LLM usage is disabled for this release " +
+                    "(D-654 postponed to a more powerful AI), the provider never builds"
+            }
+            return
+        }
         if (llamaProvider != null || tier3BuildInFlight) {
             // D-641 finding 5: a build already in flight must not fan out into four concurrent
             // session creations when reconcile fires faster than the native load completes.
@@ -8542,7 +8553,10 @@ class AdaptKeyService : InputMethodService() {
         // instant, no decode, no LLM.
         val candidates = if (
             composing.isNotEmpty() && GenitivePromotion.determinerIsGenitive(
-                tokenContextBefore.trimEnd().substringAfterLast(' ', "")
+                tokenContextBefore.trimEnd().substringAfterLast(' ', ""),
+                // D-654 round 9: the ACTIVE language's genitive case keys (the LanguageRules
+                // seam - per-language data, never hardcoded), read live per bar build.
+                LanguageRulesRegistry.rulesFor(activeLanguage).genitiveCaseKeys()
             )
         ) {
             GenitivePromotion.collapse(baseCandidates) { word -> dictionaryStore.entryOf(word)?.lemma }
@@ -9736,9 +9750,14 @@ class AdaptKeyService : InputMethodService() {
         }
         // D-654 round 9: the deterministic genitive promotion on the word-end bar too - the
         // committed word itself ("des", "eines") is the determiner; a delivered (base,
-        // genitive) pair collapses to the genitive at the base's own slot and score.
+        // genitive) pair collapses to the genitive at the base's own slot and score. The keys
+        // are the ACTIVE language's (the LanguageRules seam - per-language data, never
+        // hardcoded), read live per bar build.
         val collapsedContinuations = if (
-            previous != null && GenitivePromotion.determinerIsGenitive(previous)
+            previous != null && GenitivePromotion.determinerIsGenitive(
+                previous,
+                LanguageRulesRegistry.rulesFor(activeLanguage).genitiveCaseKeys()
+            )
         ) {
             GenitivePromotion.collapse(continuations) { word -> dictionaryStore.entryOf(word)?.lemma }
         } else {
@@ -11982,6 +12001,18 @@ class AdaptKeyService : InputMethodService() {
     }
     
     companion object {
+        
+        // D-654 round 10, the release decision (2026-12-17): the LLM-casus topic is postponed to a
+        // more powerful AI later. The whole LLM usage is HARD-OFF for the coming release -
+        // hardcoded, deliberately NOT a setting: the provider never builds (the gate at the top of
+        // [loadTier3ProviderAsync]), llamaProvider stays null, and every consumer (the composing
+        // refine, the word-end walk, the next-word path) runs inert on its existing null gate - the
+        // release behaves exactly like the long-tested no-model state. The Qwen/llama code, the JNI
+        // engine and the model screens all stay in the tree untouched (no removal, no migration
+        // coding); the legacy SmolLM sweep (reconcileLegacyModelFiles) stays ACTIVE - it deletes
+        // dead SmolLM files regardless of this gate. The later round that re-enables the LLM flips
+        // this one constant.
+        private const val LLM_USAGE_HARD_OFF = true
         
         private const val MAX_CONTEXT_LOOKBACK = 80
         // Bounded reclaim read (API 31+): before leaves well over MAX_CONTEXT_LOOKBACK of context beside a
