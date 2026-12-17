@@ -13,23 +13,25 @@ import android.text.Spannable
 import android.text.SpannableString
 import android.text.style.ForegroundColorSpan
 import android.util.AttributeSet
+import android.util.Log
 import android.util.TypedValue
 import android.view.Gravity
 import android.view.MotionEvent
 import android.view.View
-import android.view.ViewConfiguration
 import android.view.animation.DecelerateInterpolator
 import android.widget.HorizontalScrollView
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.annotation.VisibleForTesting
 import de.froehlichmedia.adaptkey.R
+import de.froehlichmedia.adaptkey.diagnostics.DiagnosticLog
 import de.froehlichmedia.adaptkey.gesture.DragToTrash
 import de.froehlichmedia.adaptkey.gesture.SwipeDirection
 import de.froehlichmedia.adaptkey.gesture.SwipeGesture
 import de.froehlichmedia.adaptkey.gesture.TouchSequenceTracker
 import de.froehlichmedia.adaptkey.theme.Skin
 import de.froehlichmedia.adaptkey.theme.SkinResolver
+import kotlin.math.abs
 
 /**
  * Horizontally scrollable suggestion strip (S-01).
@@ -57,6 +59,19 @@ import de.froehlichmedia.adaptkey.theme.SkinResolver
  * D-144: a downward swipe anywhere on the bar (any chip, the verbatim chip, or an empty gap) notifies
  * [onSwipeDown] - mirroring [de.froehlichmedia.adaptkey.keyboard.AdaptKeyboardView]'s own G-03
  * swipe-down-to-dismiss, which previously only reacted on the keyboard's own key field, not this row.
+ *
+ * D-655: the bar's smear deadzone - the keyboard body's own philosophy applied to the strip. Until
+ * D-655 every claim (trash drag, reject, swipe-down) and the native horizontal scroll gated at the
+ * system touch slop (~8 dp), so a chip tap whose release smeared more than slop but less than the
+ * claim's real arm threshold died silently: the click was cancelled and no gesture committed - the
+ * user's "vermeintlich einen Chip angenommen" while the word kept composing. Now everything gates
+ * at [tapRescueFloorPx], the same 44 dp world as the keyboard body's per-key direction floor
+ * (`swipeGate`'s `below_direction_floor`): below the floor nothing claims and the strip does not
+ * scroll, and a release that started on a chip is rescued into the acceptance when the chip's own
+ * click died from the drift (the bar's `releaseTap` mirror). The deliberate gestures keep their
+ * exact arm/confirm thresholds - only their earliest possible start moves to the floor, which also
+ * repairs the D-488 contract's documented "release before it falls back to a tap" (the slop claim
+ * had silently broken it for the confirm chips).
  */
 class SuggestionBarView @JvmOverloads constructor(
     context: Context,
@@ -176,12 +191,15 @@ class SuggestionBarView @JvmOverloads constructor(
     // D-144: the confirm distance for the downward dismiss swipe - matches AdaptKeyboardView's own
     // fieldSwipeThresholdPx, so the gesture feels consistent whether it starts on the keyboard body or here.
     private val swipeDownThresholdPx = dp(110).toFloat()
-    // D-64: the gesture must be claimed away from the HorizontalScrollView's own horizontal-scroll
-    // interception (which reacts at the much smaller system touch slop) as soon as the drag already
-    // looks vertical-dominant - otherwise the scroll view wins the race well before dragThresholdPx is
-    // ever reached and the upward drag can never arm. Claiming the gesture early only decides who owns
-    // it; whether it actually arms (drop zone shown / release commits) still needs the zone's own threshold.
-    private val interceptThresholdPx = ViewConfiguration.get(context).scaledTouchSlop.toFloat()
+    // D-655: the bar's smear deadzone - the same 44 dp world as the keyboard body's per-key direction
+    // floor (perKeySwipeThresholdPx's base, D-631/D-632; the D-380 smear philosophy), resolved with this
+    // view's own dp() exactly like the thresholds above. Every claim (trash drag, reject, swipe-down)
+    // and the native horizontal scroll gate here instead of at the system touch slop: below the floor
+    // nothing claims and the strip does not scroll - the release decides (the chip's own click, or the
+    // D-655 tap rescue), never a mid-gesture claim that silently kills the chip click. Deliberately not
+    // user-configurable this round (the body's floor is not either); a D-508-style scale can follow if
+    // the device round wants one.
+    private val tapRescueFloorPx = dp(44).toFloat()
     
     private var skin: Skin = SkinResolver.original(context)
     
@@ -282,7 +300,18 @@ class SuggestionBarView @JvmOverloads constructor(
     }
     
     private val reusableChipClickListener = View.OnClickListener { chip ->
-        (chip.tag as? SuggestionController.DisplayItem)?.let { onItemClick?.onItemClick(it) }
+        (chip.tag as? SuggestionController.DisplayItem)?.let { chipClickedByTap(it) }
+    }
+    
+    /**
+     * D-655: the single acceptance path of BOTH chip click listeners (the reusable chips' and the
+     * special chips' inline one). Marks the gesture clicked so [evaluateTapRescue] stands down - the
+     * chip's own click has already accepted, and exactly one acceptance may fire per tap.
+     */
+    private fun chipClickedByTap(item: SuggestionController.DisplayItem) {
+        tapRescueClicked = true
+        logTouch("barTap: item=${item.word} verdict=clicked")
+        onItemClick?.onItemClick(item)
     }
     
     /** Restyles a reusable chip for [item] - the same result [chipFor] produces for these kinds.
@@ -484,25 +513,134 @@ class SuggestionBarView @JvmOverloads constructor(
             }
             setPadding(dp(16), 0, dp(16), 0)
             layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.MATCH_PARENT)
+            // D-655: special chips carry their item in the tag too (the reusable chips always did) - the
+            // tap rescue's integrity check reads it, so a verbatim/confirm/query chip's sub-floor smear
+            // can be rescued exactly like an ordinary chip's.
+            tag = item
             isClickable = true
-            setOnClickListener { onItemClick?.onItemClick(item) }
+            setOnClickListener { chipClickedByTap(item) }
         }
     }
     
     // True from ACTION_DOWN until the gesture ends; see setItems.
     private var touchActive = false
     
+    // D-655: the tap-rescue state, recorded at ACTION_DOWN in dispatchTouchEvent - the one level that
+    // sees every event regardless of who ends up owning the stream. The chip under the touch is the
+    // rescue candidate; a release that drifted below [tapRescueFloorPx] without any claim taking the
+    // stream is synthesized into its acceptance even when the chip's own click died from the finger
+    // leaving its bounds (the interception-free fourth kill path). [tapRescueClicked] is set by the
+    // chip's own click listener during the UP dispatch, so the rescue stands down and exactly one
+    // acceptance fires per tap.
+    private var tapRescueItem: SuggestionController.DisplayItem? = null
+    private var tapRescueChip: View? = null
+    private var tapRescueClicked = false
+    // D-655: set the moment ANY claim takes the stream (the three vertical claims, the background
+    // fallback's swipe-down, the HSV scroll's own interception). The per-claim flags are consumed by
+    // their UP handlers (cancelDrag) before dispatch's finally evaluates the rescue, so the rescue
+    // must not read them - this flag survives the whole gesture until the next DOWN clears it.
+    private var tapRescueClaimed = false
+    // D-655: the gesture generation token. The rescue decision is POSTED (see evaluateTapRescue) and
+    // must never act on a gesture that is no longer the current one - a fast next DOWN (before the
+    // queued decision runs) invalidates it by moving the generation forward.
+    private var tapRescueGeneration = 0L
+    
     override fun dispatchTouchEvent(ev: MotionEvent): Boolean {
         if (ev.actionMasked == MotionEvent.ACTION_DOWN) {
             touchActive = true
+            // D-655: record the candidate while the bar is still in its DOWN-time geometry - setItems
+            // can rebuild the strip mid-gesture, and the release's tag check then decides whether the
+            // chip the user touched still shows the item they saw at DOWN.
+            tapRescueGeneration++
+            tapRescueItem = itemAt(ev.x)
+            tapRescueChip = childAt(ev.x)
+            tapRescueClicked = false
+            tapRescueClaimed = false
+            logTouch("barDown: item=${tapRescueItem?.word ?: "-"} x=${ev.x.toInt()} y=${ev.y.toInt()}")
         }
         try {
             return super.dispatchTouchEvent(ev)
         } finally {
-            if (ev.actionMasked == MotionEvent.ACTION_UP || ev.actionMasked == MotionEvent.ACTION_CANCEL) {
-                touchActive = false
+            when (ev.actionMasked) {
+                MotionEvent.ACTION_UP -> {
+                    evaluateTapRescue(ev)
+                    touchActive = false
+                }
+                
+                MotionEvent.ACTION_CANCEL -> {
+                    clearTapRescue()
+                    touchActive = false
+                }
             }
         }
+    }
+    
+    /**
+     * D-655: the release-time evaluation behind the tap rescue. The facts are captured HERE,
+     * synchronously, while the UP event is still alive (the caller recycles it); the DECISION is then
+     * posted with [post]. The ordering reason: a surviving chip's own click is View's POSTED
+     * `mPerformClick`, not synchronous code - a decision run before it would read `tapRescueClicked`
+     * too early and rescue a tap the chip already accepted (double acceptance on every plain tap).
+     * Posting into the same queue behind it makes the two verdicts partition cleanly: the click fired
+     * (`clicked`), a claim owned the gesture (`claim_owned`), the pointer identity is lost to D-495
+     * (`pointer_lost`), the release drifted past the floor (`over_floor`), the DOWN chip no longer
+     * shows the DOWN item (`item_changed`), or the acceptance is synthesized (`rescued` - the bar's
+     * `releaseTap` mirror). Gap/empty-bar starts (no candidate) stay silent.
+     */
+    private fun evaluateTapRescue(ev: MotionEvent) {
+        val item = tapRescueItem ?: return
+        val chip = tapRescueChip ?: return
+        val generation = tapRescueGeneration
+        val pointerIndex = ev.findPointerIndex(touchTracker.trackedPointerId)
+        val ownsRelease = touchTracker.hasSequence &&
+            pointerIndex >= 0 &&
+            touchTracker.ownsRelease(ev.getPointerId(ev.actionIndex))
+        val dx = if (pointerIndex >= 0) ev.getX(pointerIndex) - dragDownX else 0f
+        val dy = if (pointerIndex >= 0) ev.getY(pointerIndex) - dragDownY else 0f
+        val tail = "item=${item.word} dx=${dx.toInt()} dy=${dy.toInt()} floor=${tapRescueFloorPx.toInt()}"
+        post {
+            // A newer gesture owns the state - this decision is stale (the fast-double-tap case) and
+            // must not touch anything the new DOWN has already reset.
+            if (generation != tapRescueGeneration) {
+                return@post
+            }
+            when {
+                tapRescueClicked -> logTouch("barTap: $tail verdict=clicked")
+                tapRescueClaimed -> logTouch("barTap: $tail verdict=declined reason=claim_owned")
+                !ownsRelease -> logTouch("barTap: $tail verdict=declined reason=pointer_lost")
+                maxOf(abs(dx), abs(dy)) >= tapRescueFloorPx ->
+                    logTouch("barTap: $tail verdict=declined reason=over_floor")
+                chip.tag != item || chip.parent !== container ->
+                    logTouch("barTap: $tail verdict=declined reason=item_changed")
+                else -> {
+                    logTouch("barTap: $tail verdict=rescued")
+                    onItemClick?.onItemClick(item)
+                }
+            }
+            clearTapRescue()
+        }
+    }
+    
+    private fun clearTapRescue() {
+        tapRescueItem = null
+        tapRescueChip = null
+        tapRescueClicked = false
+        tapRescueClaimed = false
+    }
+    
+    /**
+     * D-655: the dual-output touch diagnostic for the bar (D-631 style) - logcat tag `AdaptKeyTouch`
+     * plus the in-app rolling log, so the field log stays ONE touch stream across keyboard body and
+     * suggestion bar. No password-field guard needed, same rationale as the view's own logTouch: a
+     * raw coordinate and the chip label under it are surface facts, never typed content, and the chip
+     * words are already logged openly by [SuggestionController]'s `final=[...]` lines.
+     */
+    private fun logTouch(message: String) {
+        if (!DiagnosticLog.active) {
+            return
+        }
+        Log.d("AdaptKeyTouch", message)
+        DiagnosticLog.record("[AdaptKeyTouch] $message")
     }
     
     override fun onInterceptTouchEvent(ev: MotionEvent): Boolean {
@@ -545,29 +683,41 @@ class SuggestionBarView @JvmOverloads constructor(
                 if (!touchTracker.hasSequence || pointerIndex < 0) {
                     return super.onInterceptTouchEvent(ev)
                 }
-                // D-64: claim the gesture at the small interceptThresholdPx, not the larger dragThresholdPx -
-                // otherwise HorizontalScrollView's own scroll interception (system touch slop) wins the race
-                // first and the drag can never take over. Once claimed, whether it is actually armed (drop
-                // zone shown / release commits) is still gated by zoneFor()'s own, larger thresholds.
+                // D-655: the deadzone gate. Below the floor nothing claims and the HorizontalScrollView
+                // is NOT offered the stream (no native micro-scroll either) - returning false without
+                // super keeps the chip's own stream alive so its click, or the release-time rescue, can
+                // decide. D-64's original race still holds at/above the floor: these vertical-dominant
+                // claims run before the super fallthrough, so a real upward drag claims ahead of the
+                // scroll view exactly as before - the claim level moved from touch slop to the floor,
+                // the arm thresholds (zoneFor etc.) are untouched.
                 val dx = ev.getX(pointerIndex) - dragDownX
                 val dy = ev.getY(pointerIndex) - dragDownY
-                if (dragWord != null && DragToTrash.isArmed(dx, dy, interceptThresholdPx)) {
+                if (maxOf(abs(dx), abs(dy)) < tapRescueFloorPx) {
+                    return false
+                }
+                if (dragWord != null && DragToTrash.isArmed(dx, dy, tapRescueFloorPx)) {
                     dragIntercepting = true
+                    tapRescueClaimed = true
                     setDragZone(zoneFor(dx, dy))
+                    logTouch("barClaim: gesture=trash dx=${dx.toInt()} dy=${dy.toInt()}")
                     return true
                 }
                 // D-488: claimed AHEAD of the swipe-down check below - a downward drag starting on the
                 // confirmation chip is its reject, never D-144's dismiss (the standing collision
                 // contract). The reject's own arm threshold is dragThresholdPx, checked in onTouchEvent.
-                if (rejectWord != null && SwipeGesture.classify(dx, dy, interceptThresholdPx) == SwipeDirection.DOWN) {
+                if (rejectWord != null && SwipeGesture.classify(dx, dy, tapRescueFloorPx) == SwipeDirection.DOWN) {
                     rejectIntercepting = true
+                    tapRescueClaimed = true
+                    logTouch("barClaim: gesture=reject dx=${dx.toInt()} dy=${dy.toInt()}")
                     return true
                 }
                 // D-144: the same early-claim reasoning as G-04 above, mirrored for the opposite (downward)
                 // direction - regardless of dragWord, so this also fires over the verbatim chip or a gap.
                 // D-488: except over the confirmation chip - that case was claimed as the reject above.
-                if (rejectWord == null && SwipeGesture.classify(dx, dy, interceptThresholdPx) == SwipeDirection.DOWN) {
+                if (rejectWord == null && SwipeGesture.classify(dx, dy, tapRescueFloorPx) == SwipeDirection.DOWN) {
                     swipeDownIntercepting = true
+                    tapRescueClaimed = true
+                    logTouch("barClaim: gesture=dismiss dx=${dx.toInt()} dy=${dy.toInt()}")
                     return true
                 }
             }
@@ -581,7 +731,14 @@ class SuggestionBarView @JvmOverloads constructor(
                 return true
             }
         }
-        return super.onInterceptTouchEvent(ev)
+        // D-655: an HSV scroll interception owns the stream like any claim does - the release's
+        // rescue must know it was never a tap. (Below the floor the MOVE gate above never reaches
+        // this fallthrough, so the scroll view cannot claim a sub-floor smear at all.)
+        val intercepted = super.onInterceptTouchEvent(ev)
+        if (intercepted) {
+            tapRescueClaimed = true
+        }
+        return intercepted
     }
     
     /**
@@ -779,20 +936,24 @@ class SuggestionBarView @JvmOverloads constructor(
             }
             
             MotionEvent.ACTION_MOVE -> {
-                val scrolled = super.onTouchEvent(ev)
                 // D-495: the fallback swipe-down claim arms only for a live, still-single-pointer
                 // sequence, measured against the tracked pointer's own coordinates.
                 val pointerIndex = ev.findPointerIndex(touchTracker.trackedPointerId)
                 if (!touchTracker.hasSequence || pointerIndex < 0) {
-                    return scrolled
+                    return super.onTouchEvent(ev)
                 }
-                if (SwipeGesture.classify(
-                        ev.getX(pointerIndex) - dragDownX,
-                        ev.getY(pointerIndex) - dragDownY,
-                        interceptThresholdPx
-                    ) == SwipeDirection.DOWN
-                ) {
+                // D-655: the same deadzone as the intercept path - below the floor the scroll view is
+                // not fed (no micro-scroll from a gap smear) and the swipe-down check does not run;
+                // crossing the floor hands the stream over in one piece.
+                val dx = ev.getX(pointerIndex) - dragDownX
+                val dy = ev.getY(pointerIndex) - dragDownY
+                if (maxOf(abs(dx), abs(dy)) < tapRescueFloorPx) {
+                    return true
+                }
+                val scrolled = super.onTouchEvent(ev)
+                if (SwipeGesture.classify(dx, dy, tapRescueFloorPx) == SwipeDirection.DOWN) {
                     swipeDownIntercepting = true
+                    tapRescueClaimed = true
                     return true
                 }
                 return scrolled
@@ -914,11 +1075,21 @@ class SuggestionBarView @JvmOverloads constructor(
      * @return the entry at that position, or null for a gap or an empty bar
      */
     private fun itemAt(viewX: Float): SuggestionController.DisplayItem? {
+        val child = childAt(viewX) ?: return null
+        return items.getOrNull(container.indexOfChild(child))
+    }
+    
+    /**
+     * D-655: the chip View at a touch x (in this view's coordinates) - [itemAt] maps it back to its
+     * entry; the tap rescue needs the View itself so the release can check the tag still shows the
+     * item the user saw at DOWN.
+     */
+    private fun childAt(viewX: Float): View? {
         val contentX = viewX + scrollX
         for (index in 0 until container.childCount) {
             val child = container.getChildAt(index)
             if (contentX >= child.left && contentX <= child.right) {
-                return items.getOrNull(index)
+                return child
             }
         }
         return null
