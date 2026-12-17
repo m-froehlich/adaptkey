@@ -32768,3 +32768,81 @@ Zonen sehen sehr gut aus." Die §5-Checkliste des Plans ist damit all-clear; der 
 `touch-zone-seed-gaps.md` wandert nach done/ mit dem GESCHLOSSEN-Header (der chip-tap-rescue-
 Präzedenz folgend), Progress D-656 kippt auf RESOLVED geräte-bestätigt. Docs-only - kein Code,
 kein Bump; Push fährt der Nutzer.
+
+## §693 - Uhrzeit-Chips aus bloßen Ziffernfolgen: der Chip erscheint beim letzten Tastenschlag, vor jedem Trennzeichen - der nackte Chip universell, der Suffix-Chip nur in Konventionssprachen (code round, D-657)
+
+Der Wunsch (2026-12-17, Nutzer-Anfrage mit zwei Nachklärungen im selben Gespräch): tippt man eine
+drei- oder vierstellige Zahl im Wertebereich, soll VOR jedem Trennzeichen ein Chip entstehen, der
+daraus eine Uhrzeit macht ("0825" -> "08:25 Uhr", "1603" -> "16:03", "3516" -> kein Chip); dreistellig
+mit beiden Null-Varianten; die Punkt-Schreibweise ("08.25") identisch bedient; und daraus darf NIE
+eine Auto-Korrektur werden. Die erste Klärung betraf mein Wort "Commit": gemeint ist der nutzer-
+sichtbare Moment - der Chip erscheint genau dann, wenn der Cursor hinter der letzten Ziffer steht,
+nie nach einem Trennzeichen; nur das bereits getippte "08:25" + Space bekommt weiterhin den D-137-
+"Uhr"-Chip. Die zweite Klärung war der zweite Vorschlag: neben dem Suffix-Chip immer auch ein
+nackter Chip ("08:25") für Leute, die das Suffix nicht verwenden - sauber unterscheidbar in der
+Leiste. Nutzer-Entscheidungen: nur Punkt als Trenner (Komma = deutsches Dezimalzeichen = Preis-
+Rauschen, "12,50"), volle Matrix bei dreistellig (4 Chips), einfach halten, keine bestehenden
+Mechanismen anfassen.
+
+BEFUND. Ziffern bilden nie einen Composing-Span: die führende Ziffer ist Trennzeichen (D-40), jede
+Ziffer committet einzeln und unsichtbar - nutzersichtbar gibt es also gar keinen "Commit-Moment",
+die Zahl liegt nach dem letzten Schlag hart im Feld. Genau an dieser Commit-Stelle sitzt die D-530
+geteilte Lookback-Lesung mit D-137 (timeSuggestion) und D-376 (speedUnitSuffixSuggestion); der neue
+Trigger wurde die dritte Schwester am selben Gate, synchron zum Tastenschlag, nur ein Regex auf
+einem kurzen String, keine Store-Abfragen. Die Alternative - echte Composing-Spans für Ziffern-
+Züge - wurde bewertet und abgelehnt: tiefer Eingriff ins Eingabe-Herzstück für null sichtbaren
+Unterschied (der Nutzerruf "einfach halten, keine bestehenden Mechaniken anfassen"). "Nie Auto-
+Korrektur" ist strukturell erfüllt: Chips sind display-only, der neue Chip ist rein Angebots-Extra
+(D-238-Präzedenz), kein S-06-Pending-Preview, kein Eingriff in finalizeAndCommit; gelernt wird
+nichts (learnWord nähme ohnehin nur Buchstabenwörter). Kein Konflikt mit D-137: deren Muster
+verlangt getippten Doppelpunkt plus nachlaufendes Whitespace, das neue Muster den Run direkt vor
+dem Cursor - disjunkte Zustände; und die D-141-Falle ("Uhr" zu früh, ohne trennendes Leerzeichen
+anwendbar) existiert hier strukturell nicht, der Chip ersetzt den Run komplett. Verwandte Abgrenzung:
+D-363s abgelehnter Doppelpunkt-Auto-Space blieb unberührt, genau wie D-371s Digit-Suffix-Kappe.
+
+VERHALTEN. Wertebereich strikt (h 0-23, m 0-59) - anders als D-137s bewusste form-only-Stance
+schreibt dieser Chip aktiv Text um, die Prüfung ist Pflicht (2400/0875 chiplos, >=5 Ziffern nie).
+4-stellig = getippte Form ("0825" -> "08:25..."), 3-stellig = beide Null-Varianten; der Punkt-Spot
+mit derselben 3/4-Regel ("08.25" -> "08:25...", "8.25" -> volle Matrix). Zwei Chip-Familien: der
+nackte Chip universell in jeder Sprache (er spart nur den Doppelpunkt) - die inhaltliche Errettung
+der ersten Runde "generisch ohne Suffix"; der Suffix-Chip nur, wo timeSuggestionWord (D-410) eine
+Konvention belegt (V1: Deutsch), null-Sprachen bekommen ausschließlich nackte Chips. Volle Matrix
+bei dreistellig, familienweise gruppiert: alle Suffix-Chips (normale Farbe) vor allen nackten
+(dimmt über die vorhandene kindTextColor-Mechanik ins gedämpfte Abfrage-Grau; Amber bleibt den
+LLM-Chips vorbehalten, D-648 - kein neues Farb-/Skin-System, kein drittes Farb-Semantik-Bein).
+Transientes Aufblinken bei längeren Ziffernfolgen (PLZ "10115", Jahr "2026" -> "20:26" wird
+angeboten) ist akzeptiert: nur angeboten, mit dem nächsten Schlag wieder weg, die Leiste ist bei
+reinen Ziffern sonst leer. Maximalität: das Zeichen vor dem Run darf keine Ziffer, kein Punkt,
+kein Komma, kein Buchstabe sein - längere Ziffernfolgen lecken keinen Schwanz ("10825"), Dezimal-/
+Datennachbarn nicht ("1.0825", "1.08.25", "12,5021"), an Wörter geleimte Runs erreichen das Gate
+strukturell gar nicht (D-40).
+
+UMSETZUNG. Neu: suggestion/TimeCompletion.kt - reines Objekt, Schwester von SpeedUnitCompletion
+(Lookback-Schwanz parsen -> Chips + zu ersetzende Run-Länge; \z-Anker, einstellige negative
+Lookbehind). Gate: showTimeCompletionSuggestion als dritte Bedingung an der bestehenden Kette; sie
+pusht direkt über setSuggestionBarItems (die showCursorControlHint-Form - die Chips sind durch
+update()/displayed() nicht darstellbar, die nur NORMAL/VERBATIM rendern), kündigt zuvor den
+S-04-Resort-Runnable (die showTimeSuggestion-Form - ein pending Re-Sort baut aus Controller-Zustand
+und würde den Direkt-Push wischen); ein verspäteter teurer Hintergrund-Pass kann dasselbe nicht -
+dessen Abschluss ist an composing == input gebunden, und composing ist hier leer. Zwei neue Kind-Typen
+TIME_COMPLETION/TIME_COMPLETION_BARE, bewusst NICHT in STALE_BAR_WORD_KINDS: die Chips wirken auf
+committeden Text, nicht aufs Composing, und der Tap leitet den Match frisch aus dem Lookback ab
+(das Merge-Zweig-Vertrauensmuster) - nur wenn der getippte Text einer der aktuellen Chips ist, wird
+angefasst; ein veralteter Tap kann nie fremden Text umschreiben. Tap: deleteSurroundingText der
+Run-Länge + commitText(Chip + suggestionTrailingSpace) (die SignFlip-Form des Ersetzens committeden
+Texts); nichts lernen; A-07-Undo-Fenster in der COMPOUND-Form bewaffnet (undoTyped = der Ziffern-Run,
+der beim Revert nie als Wort re-gelernt wird - genau wie ein Compound-Präfix; previousWord ist für
+einen standalone-Ziffern-Commit nie gerückt, die Context-Wiederherstellung des Compound-Zweigs ist
+damit exakt richtig); die offene Bindestrich-Kette bleibt bewusst fallen (der Kopf räumt sie ab):
+ein Uhrzeit-Chip schließt keinen Lern-Compound. Beide Familien committen identisch - ein Zweig für
+beide. Oberflächen-Feststellung (der Plan-Offenpunkt): die Ziffern der Nummern-/Taschenrechner-
+Seite sind KeyCode.CHAR-Ziffern und landen über denselben Leading-Digit-Commit im selben Gate wie
+die Long-Press-Ziffern der Buchstabenseite - das Feature lebt auf beiden Seiten; Zahlen-FELDER
+öffnen direkt auf die Rechner-Seite (initialSurfaceFor) und bekommen die Chips damit auch - offer-
+only, harmlos; die Geräte-Runde bestätigt es.
+
+Tests: TimeCompletionTest +19 (4-stellig mit/beide ohne Suffix, 3-stellige volle Matrix und 025-
+Grenze, Punkt-Formen 1-/2-stellig, Bereichsgrenzen 0000/2359 vs. 2400/3516/0875, Ziffern-/Punkt-/
+Komma-/Buchstaben-Nachbarn, nachlaufendes Trennzeichen, 2/5 Ziffern, Doppel-Punkt, Feld-Anfang).
+Volle Suite grün (Debug-Variante, 2570 Tests, 0 Fehler). Keine Settings, keine Strings, kein C++.
+Bump 1.5.45/730 fährt im eigenen Abschluss-Commit. Push fährt der Nutzer.

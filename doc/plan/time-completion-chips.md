@@ -1,7 +1,7 @@
 # AdaptKey — Plan: Time Completion Chips (Ziffernfolgen → Uhrzeit-Chips, D-657)
 
-**Status: OFFEN — plan-only (2026-12-17): nur dieser Plan und die Themenzeile D-657 existieren,
-nichts implementiert. Die Umsetzung startet auf explizites Go des Nutzers.**
+**Status: IMPLEMENTIERT (2026-12-17, History §693) — die Runde wartet auf die Geräte-Runde des
+Nutzers; der Plan bleibt bis zum Abschluss in doc/plan/ (der chip-tap-rescue-Präzedenz).**
 
 Origin: Nutzer-Anfrage (2026-12-17) — Komfort-Feature für die Vorschlags-Chips: beim Tippen
 einer drei- oder vierstelligen Zahl im Wertebereich soll **vor** jedem Trennzeichen ein Chip
