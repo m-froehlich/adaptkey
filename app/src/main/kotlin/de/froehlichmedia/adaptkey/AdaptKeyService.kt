@@ -1055,7 +1055,10 @@ class AdaptKeyService : InputMethodService() {
     // branch, because a digit commit's echo renders (the D-123 reclaim/shift-arm renders firing on the
     // commit's own onUpdateSelection) rebuild the bar from controller state and would otherwise wipe a
     // bare setSuggestionBarItems push within the same beat (the first device round's finding: "Bei guten
-    // Zahlen kommen leider keine Chips" - the chips never survived past the echo). Cleared by
+    // Zahlen kommen leider keine Chips" - the chips never survived past the echo). The takeover SYNCs
+    // against the live document on every render: identical chips re-assert, a different valid run is
+    // adopted (a Backspace shortening "1536" to the equally valid "153" is a mutation the gate never
+    // sees - the second/third device-round findings), no run drops the state. Cleared by
     // clearSuggestions(), by refreshSuggestions()'s entry (ordinary typing always wins), and by the tap
     // branch once a chip is accepted; re-set on every digit-commit gate re-evaluation.
     private var timeCompletionItems: List<SuggestionController.DisplayItem>? = null
@@ -9443,13 +9446,15 @@ class AdaptKeyService : InputMethodService() {
         // choke point as usual. A tap is still guarded by its own fresh lookback re-derivation, so a
         // stale render can never commit a chip the current document no longer matches.
         //
-        // The re-assertion is VALIDATED, not blind (the second device round's finding: "1536" + one
-        // Backspace left the "15:36 Uhr" chip standing over "153" - the backspace paths do not
-        // re-evaluate the lookback, and the renders they fire would otherwise re-assert stale chips
-        // forever). Every render re-derives the match from the live document - the exact same pure call
-        // the gate ran - and only an identical chip set survives; anything else (run shortened below
-        // validity, caret moved away, field guards now applying) drops the state and falls through to
-        // the ordinary pipeline, which renders the bar the new position actually deserves.
+        // The re-assertion is a full SYNC against the live document, not a blind or drop-only replay
+        // (the second and third device-round findings): every render re-derives the match from the
+        // document - the exact same pure call the gate ran. An identical chip set re-asserts as is; a
+        // DIFFERENT valid run adopts the fresh chips - the gate only re-fires on digit commits, so a
+        // Backspace shortening "1536" to the equally valid "153" (-> "1:53 Uhr") would otherwise leave
+        // the bar empty until the next digit keystroke (the third finding: stale chip gone, but no new
+        // chip); no run at all drops the state and falls through to the ordinary pipeline, which renders
+        // the bar the position actually deserves. This also covers the caret-moved-elsewhere staleness
+        // (the chips follow or leave with the caret's own lookback) and the G-02 word-delete swipe.
         timeCompletionItems?.let { items ->
             val ic = currentInputConnection
             val fresh = if (ic == null || loginFieldKind != LoginFieldKind.NONE || urlMode || noSuggestionsField || isPasswordField) {
@@ -9459,12 +9464,29 @@ class AdaptKeyService : InputMethodService() {
                     TimeCompletion.completionFor(it, LanguageRulesRegistry.rulesFor(activeLanguage).timeSuggestionWord())
                 }
             }
-            if (fresh != null && fresh.chips.map { it.text } == items.map { it.word }) {
-                setSuggestionBarItems(items)
+            if (fresh == null) {
+                timeCompletionItems = null
+            } else {
+                var rendered = items
+                if (fresh.chips.map { it.text } != items.map { it.word }) {
+                    val adopted = fresh.chips.map { chip ->
+                        SuggestionController.DisplayItem(
+                            text = chip.text,
+                            kind = if (chip.bare) {
+                                SuggestionController.Kind.TIME_COMPLETION_BARE
+                            } else {
+                                SuggestionController.Kind.TIME_COMPLETION
+                            },
+                            word = chip.text
+                        )
+                    }
+                    timeCompletionItems = adopted
+                    rendered = adopted
+                }
+                setSuggestionBarItems(rendered)
                 suggestionBar?.visibility = View.VISIBLE
                 return
             }
-            timeCompletionItems = null
         }
         // D-452 (temporary diagnostic): total wall time for this function - see refreshSuggestions()'s own
         // timing note right above it. Remove once D-452 is closed.
