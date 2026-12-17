@@ -1303,7 +1303,7 @@ gelöst.** Device-Runde: größtenteils bestätigt (Chips, Kontraktionen, stille
   Untermenge gerechnet (jeder bestehende Seed byte-identisch), der Kalibrierungs-Screen schiebt denselben
   Apostroph-Modus/dieselbe Tipp-Sprache wie die Live-Tastatur, fehlende Seed-Stats werden live nachgefüllt
   (Bestandsinstallationen heilen ohne Reset), und die gelernte Varianz bekommt einen harten oberen Deckel
-  bei 2x der eigenen Prior] - IMPLEMENTIERT (History §692), GERÄTE-RUNDE OFFEN: der 2026-12-17-Report (die
+  bei 2x der eigenen Prior] - RESOLVED, GERÄTE-BESTÄTIGT (2026-12-17, History §692): der 2026-12-17-Report (die
   D-649-Folge): Backspace anfangs kaum auslösbar ("Ich hacke dann dauernd dort hin und nichts passiert"),
   fake-Tippfehler, die Nachbartasten bluten. Der Codebefund trägt den Nutzer-Verdacht exakt - das extreme
   Ausbluten beginnt im Initialzustand, nicht in der D-649-Konvergenz: drei Tasten standen strukturell
@@ -1328,6 +1328,11 @@ gelöst.** Device-Runde: größtenteils bestätigt (Chips, Kontraktionen, stille
   `touch-zone-seed-gaps.md` §5: Seed frisch/Reset - T-06 zeigt Ellipse + Ring für ⌫/↵/Apostroph, das
   Gehacke auf Backspace löst ab dem ersten Tap aus, m/Apostroph bleiben normal bedienbar, Bestands-
   installation ohne Reset: die Blutung wächst nicht weiter, die Heilung läuft). Push fährt der Nutzer.
+
+GERÄTE-RUNDE (2026-12-17, 1.5.44/729): „Die neuen Zonen sehen sehr gut aus.“ - der Nutzer schließt
+die Runde ab, die §5-Checkliste des Plans ist damit all-clear; der Plan `touch-zone-seed-gaps.md`
+wandert nach done/ mit dem GESCHLOSSEN-Header (History §692 trägt das datierte Addendum).
+Docs-only - kein Code, kein Bump; Push fährt der Nutzer.
 
 - **D-655 [Chip Tap Smear Rescue - die Vorschlagsleiste bekommt die Smear-Philosophie des Tastenkörpers:
   jede Bar-Claim (G-04/D-247 Papierkorb-Zug, D-488/D-606 Reject, D-144 Dismiss) und der native

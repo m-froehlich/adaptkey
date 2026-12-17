@@ -1,9 +1,10 @@
 # AdaptKey — Plan: Tippzonen-Seeds nachreichen (Apostroph, Backspace, Enter) + Lernverhalten-Analyse
 
-**Status: IMPLEMENTIERT (2026-12-17: M1–M4 im Code, Volle Suite grün — 2551 Tests, 0 Fehler;
-History §692, Progress D-656; der Abschluss-Bump fährt als eigener Commit) — Geräteabnahme (§5)
-OFFEN; der Plan bleibt bis zur Nutzer-Bestätigung in `doc/plan/` (der chip-tap-rescue-Präzedenz
-folgend).**
+**Status: GESCHLOSSEN (2026-12-17). Implementiert in History §692 (v1.5.44/versionCode 729,
+2026-12-17) — Code + Tests committed, volle Suite grün (Debug-Variante, 2551 Tests, 0 Fehler), ein
+Abschluss-Bump für die Runde. Geräte-bestätigt vom Nutzer 2026-12-17 („Die neuen Zonen sehen sehr
+gut aus.“) gemäß der §5-Geräteabnahme-Checkliste. Die Runde ist geschlossen; Release nach RELEASE
+RECIPE mit der nächsten Release-Runde.**
 
 Origin: Nutzer-Anfrage (2026-12-17): „Wir müssen nochmal die Lernfunktion der Tippzonen überarbeiten.
 … zunächst müssen wir für alle Layouts und Profile einen Seed für die neue Apostroph-Taste vorsehen.
