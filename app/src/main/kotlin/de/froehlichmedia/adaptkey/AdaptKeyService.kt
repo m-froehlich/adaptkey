@@ -6522,6 +6522,12 @@ class AdaptKeyService : InputMethodService() {
         } else if (deleteOneBefore(ic)) {
             backspaceHeldChars++
         }
+        // D-657: a hold deleting through a digit run must not strand stale chips between ticks - the
+        // ticks themselves render nothing while composing stays empty, so one validated render per tick
+        // while the state is live (showSuggestions' own takeover validation drops or keeps it).
+        if (timeCompletionItems != null) {
+            showSuggestions()
+        }
         // D-31: the next-tick delay follows the char/word-wise phase from the running deletion count,
         // scaled by the user's repeat speed setting.
         return BackspaceRepeat.nextDelayMs(backspaceHeldChars, speedFactor)
@@ -7926,6 +7932,12 @@ class AdaptKeyService : InputMethodService() {
             previousWord = previousWordBeforeUndo
             previousPreviousWord = previousPreviousWordBeforeUndo
             clearSuggestions()
+            // D-657: a reverted time chip restored the bare digit run right before the caret - re-run
+            // the trigger so the chips come back, exactly the state a fresh typing of the same run would
+            // have (a no-op for a reverted hyphen compound: its restored prefix is never a digit run).
+            currentInputConnection?.getTextBeforeCursor(TIME_LOOKBACK, 0)?.let {
+                showTimeCompletionSuggestion(it)
+            }
             return true
         }
         previousWord = typed
@@ -9430,10 +9442,29 @@ class AdaptKeyService : InputMethodService() {
         // the blacklist/caps-confirm takeovers replace the whole push at setSuggestionBarItems' own
         // choke point as usual. A tap is still guarded by its own fresh lookback re-derivation, so a
         // stale render can never commit a chip the current document no longer matches.
+        //
+        // The re-assertion is VALIDATED, not blind (the second device round's finding: "1536" + one
+        // Backspace left the "15:36 Uhr" chip standing over "153" - the backspace paths do not
+        // re-evaluate the lookback, and the renders they fire would otherwise re-assert stale chips
+        // forever). Every render re-derives the match from the live document - the exact same pure call
+        // the gate ran - and only an identical chip set survives; anything else (run shortened below
+        // validity, caret moved away, field guards now applying) drops the state and falls through to
+        // the ordinary pipeline, which renders the bar the new position actually deserves.
         timeCompletionItems?.let { items ->
-            setSuggestionBarItems(items)
-            suggestionBar?.visibility = View.VISIBLE
-            return
+            val ic = currentInputConnection
+            val fresh = if (ic == null || loginFieldKind != LoginFieldKind.NONE || urlMode || noSuggestionsField || isPasswordField) {
+                null
+            } else {
+                ic.getTextBeforeCursor(TIME_LOOKBACK, 0)?.let {
+                    TimeCompletion.completionFor(it, LanguageRulesRegistry.rulesFor(activeLanguage).timeSuggestionWord())
+                }
+            }
+            if (fresh != null && fresh.chips.map { it.text } == items.map { it.word }) {
+                setSuggestionBarItems(items)
+                suggestionBar?.visibility = View.VISIBLE
+                return
+            }
+            timeCompletionItems = null
         }
         // D-452 (temporary diagnostic): total wall time for this function - see refreshSuggestions()'s own
         // timing note right above it. Remove once D-452 is closed.
