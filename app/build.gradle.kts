@@ -1061,8 +1061,15 @@ android {
         // prior - the unbounded upward variance was the amplifier of the reported neighbour bleeding.
         // One version bump for the whole round; the APK follows this commit. Push rides the user's
         // explicit instruction.
-        versionCode = 729
-        versionName = "1.5.44"
+        // D-657 time completion chips (2026-12-17, History §693): a bare digit run (or its dot
+        // spelling, "08.25") sitting directly before the caret with no delimiter typed offers
+        // tap-only chips that reformat it into a clock time ("0825" -> "08:25 Uhr" + bare "08:25",
+        // "825" -> the full 4-chip padding matrix) - strict 0-23/0-59 range check, the bare chip
+        // universal in every language, the suffix chip only where a convention exists (V1: German),
+        // never autocorrect (offer-only, nothing learned). One version bump for the whole round;
+        // the APK follows this commit. Push rides the user's explicit instruction.
+        versionCode = 730
+        versionName = "1.5.45"
         // The qwen3-model-transfer round (M1/M5): the abiFilters now scope the app's OWN native library
         // (libadaptkey_llm.so, the llama.cpp runtime) - keep only the ABIs real phones use (arm64 +
         // 32-bit arm). Device testing of tier 3 therefore needs an arm device, not an x86_64 emulator.
