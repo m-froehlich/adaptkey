@@ -1052,8 +1052,17 @@ android {
         // barDown/barClaim/barTap field lines make missed chip taps provable. One version bump
         // for the whole round; the APK follows this commit. Push rides the user's explicit
         // instruction.
-        versionCode = 728
-        versionName = "1.5.43"
+        // D-656 touch-zone seed gaps (2026-12-17, History §692): the seed covers every key the
+        // likelihood contest actually runs over - the letters-surface function keys (shift, backspace,
+        // !?#, emoji, enter) join the seedable geometry (the space bar stays out, it resolves
+        // geometrically first per D-27), the calibration screen sees the live layout (apostrophe mode
+        // + typing language), missing seed stats are retro-filled on the live view (existing installs
+        // heal without a reset), and the learned variance gets a hard upper ceiling at 2x its own
+        // prior - the unbounded upward variance was the amplifier of the reported neighbour bleeding.
+        // One version bump for the whole round; the APK follows this commit. Push rides the user's
+        // explicit instruction.
+        versionCode = 729
+        versionName = "1.5.44"
         // The qwen3-model-transfer round (M1/M5): the abiFilters now scope the app's OWN native library
         // (libadaptkey_llm.so, the llama.cpp runtime) - keep only the ABIs real phones use (arm64 +
         // 32-bit arm). Device testing of tier 3 therefore needs an arm device, not an x86_64 emulator.
