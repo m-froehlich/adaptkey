@@ -32895,3 +32895,9 @@ gekonnt gedeckt sind auch der Caret-weg-Fall und die G-02-Wische aus dem zweiten
 Repeat-Hold-Tick-Hook profitiert ebenfalls (ein Hold durch "12345" zeigt bei "1234" live die
 "12:34"-Familie). Volle Suite grün (Debug-Variante, 2570 Tests, 0 Fehler). Derselbe unveröffentlichte
 1.5.45-Slot; das Glance-APK fährt aus dem Fix-Commit. Push fährt der Nutzer.
+
+GERÄTE-BESTÄTIGT (2026-12-17): die Nutzerrunde auf 1.5.45/730 schließt die Runde ab - "Perfetto!"
+(drei Geräte-Funde derselben Sitzung, alle drei noch am selben Tag durch die Nachbesserungen oben
+geschlossen). Der Plan `time-completion-chips.md` wandert nach done/ mit dem GESCHLOSSEN-Header (die
+chip-tap-rescue-Präzedenz), Progress D-657 kippt auf RESOLVED geräte-bestätigt. Docs-only - kein
+Code, kein Bump; Push fährt der Nutzer.

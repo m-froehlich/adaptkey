@@ -1,7 +1,11 @@
 # AdaptKey — Plan: Time Completion Chips (Ziffernfolgen → Uhrzeit-Chips, D-657)
 
-**Status: IMPLEMENTIERT (2026-12-17, History §693) — die Runde wartet auf die Geräte-Runde des
-Nutzers; der Plan bleibt bis zum Abschluss in doc/plan/ (der chip-tap-rescue-Präzedenz).**
+**Status: GESCHLOSSEN (2026-12-17). Implementiert in History §693 (v1.5.45/versionCode 730,
+2026-12-17) — Code + Tests committed, volle Suite grün (Debug-Variante, 2570 Tests, 0 Fehler), ein
+Abschluss-Bump für die Runde. Drei Geräte-Fund-Nachbesserungen derselben Sitzung (Echo-Render-Wisch,
+Stale-Chip bei Backspace, fehlende Übernahme des verkürzten Runs — §7) fuhren im selben
+unveröffentlichten 1.5.45-Slot. Geräte-bestätigt vom Nutzer 2026-12-17 („Perfetto!"). Die Runde ist
+geschlossen; Release nach RELEASE RECIPE mit der nächsten Release-Runde.**
 
 Origin: Nutzer-Anfrage (2026-12-17) — Komfort-Feature für die Vorschlags-Chips: beim Tippen
 einer drei- oder vierstelligen Zahl im Wertebereich soll **vor** jedem Trennzeichen ein Chip
@@ -192,3 +196,26 @@ Suffix nicht verwenden wollen, aber den Doppelpunkt-Sparer schätzen; in der Lei
 unterscheidbar zu machen. Er ist in §2 (Verhalten), §3 (Umsetzung) und §5 (Entscheidungen)
 eingearbeitet und mit dem Nutzer ausdiskutiert — das Aussetzen ist damit aufgehoben; die
 Umsetzung startet auf explizites Go des Nutzers.
+
+---
+
+## 7. Geräte-Runde (2026-12-17, 1.5.45/730)
+
+Die Nutzerrunde auf 1.5.45/730 (Google Keep) bestätigt das Feature abschließend mit „Perfetto!".
+Drei Geräte-Funde derselben Sitzung, alle drei noch am selben Tag durch Nachbesserungen geschlossen
+(alle in History §693 dokumentiert, alle im selben unveröffentlichten 1.5.45-Slot):
+
+1. **Keine Chips sichtbar** — der bloße `setSuggestionBarItems`-Direkt-Push wurde von den
+   Commit-Echo-Renders (D-123 Reclaim/Shift-Arm-Renders + entprellter Reclaim-Render) aus dem
+   leeren Controller-Zustand sofort wieder überbaut. Fix: die Chips liegen im Feld
+   `timeCompletionItems`, und `showSuggestions()` behauptet sie über einen eigenen Takeover-Zweig.
+2. **Stale-Chip bei Backspace** — „1536" + Backspace ließ „15:36 Uhr" über dem dreistelligen
+   „153" stehen (die Backspace-Wege werten den Lookback nicht neu aus). Fix: die Takeover-
+   Neubehauptung validiert jeden Render frisch gegen das Live-Dokument.
+3. **Kein neuer Chip nach dem Backspace** — die Validierung des zweiten Fixes verwarf einen
+   abweichenden Zustand nur. Fix: voller Abgleich — identischer Chip-Satz neu behauptet, anderes
+   gültiges Run übernommen („153" zeigt sofort die „1:53 Uhr"-Familie), kein Run verworfen.
+
+Die Offen-Punkte des Plans sind damit alle beantwortet: die Nummern-/Taschenrechner-Oberfläche
+läuft über denselben Gate-Pfad (die Feature lebt auf beiden Oberflächen), und die drei
+Nutzer-Entscheidungen aus §5 sind implementiert wie beschlossen. Die Runde ist geschlossen.
