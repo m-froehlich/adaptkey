@@ -1,8 +1,9 @@
 # AdaptKey — Plan: Chip Tap Smear Rescue (D-655)
 
-**Status:** IMPLEMENTIERT (2026-12-17). Code + tests landed this round (2 commits + the version
-bump, full suite green, 2542 tests, 0 failures); the plan stays in `doc/plan/` until the user's
-own device round confirms it (the chip-casing/backspace precedent) - see §6 for the checklist.
+**Status:** CLOSED (2026-12-17). Implemented in History §691 (v1.5.43/versionCode 728, 2026-12-17)
+- code + tests committed, full suite green (debug variant, 2542 tests, 0 failures), one version
+bump for the whole round. Device-confirmed by the user 2026-12-17 ("Einwandfrei!") per the §6
+checklist - see §7. The round is closed; release per RELEASE RECIPE with the next release round.
 
 Origin: the user's request of 2026-12-14 (field log + smear hypothesis), parked as the backlog idea
 "chip tap swallowed by smear" in `doc/plan/backlog.md` during the running LLM round, picked up
@@ -132,3 +133,10 @@ travels clearly on either side. Pins:
    deadzone, not a bug;
 5. Settings → Diagnostics: `barDown`/`barClaim`/`barTap` lines now accompany every bar gesture -
    a repro of a still-missed acceptance ships with those lines and decides.
+
+## 7. Device cycle
+
+**Confirmed (2026-12-17, v1.5.43/728):** the user's round returns "Einwandfrei!" - the all-clear
+covers the §6 checklist, no rest-repro `barTap` lines shipped back. The round closes; the plan
+moves to `done/` (History §691 carries the dated addendum, Progress D-655 flips to RESOLVED
+device-confirmed).

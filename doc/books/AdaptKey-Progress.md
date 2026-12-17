@@ -1304,7 +1304,7 @@ gelöst.** Device-Runde: größtenteils bestätigt (Chips, Kontraktionen, stille
   synthetisiert die Annahme - die ReleaseTap-Spiegelung der Leiste; die bewussten Gesten behalten ihre
   exakten Arm/Confirm-Schwellen (48/96/110 dp), der dokumentierte D-488-Tap-Fallback unter der
   Reject-Arm-Schwelle wird repariert, barDown/barClaim/barTap-Zeilen (D-631-Stil, Tag AdaptKeyTouch)
-  machen verpasste Chip-Taps beweisbar] - IMPLEMENTIERT (2026-12-17, History §691): der 2026-12-14-Log
+  machen verpasste Chip-Taps beweisbar] - RESOLVED, GERÄTE-BESTÄTIGT (2026-12-17, History §691): der 2026-12-14-Log
   (die Chip-Annahme "Irgeny" -> "Irgend" hinterließ NULL Touch-Spuren - die Leiste war ein Blinder
   Fleck) trug den Klassenbeweis: derselbe 44/43-px-Diagonal-Smear, den der Tastenkörper still als Tap
   rettete, tötete auf einem Chip die Annahme lautlos. Der Codebefund schärfte die Mechanik: JEDE
@@ -1329,6 +1329,13 @@ gelöst.** Device-Runde: größtenteils bestätigt (Chips, Kontraktionen, stille
   normale Taps wie gehabt, das gemeldete Smear-Repro hält jetzt, die bewussten Gesten unverändert,
   der horizontale Scroll startet erst nach ~44 dp - gewollte Deadzone, die barDown/barClaim/barTap-
   Zeilen begleiten einen etwaigen Rest-Repro). Push fährt der Nutzer.
+
+GERÄTE-RUNDE (2026-12-17, 1.5.43/728): 'Einwandfrei!' - der Nutzer schließt die Runde ab, die
+§6-Checkliste des Plans ist damit all-clear und keine Rest-Repro-barTap-Zeilen kommen zurück;
+der Plan `chip-tap-rescue.md` wandert nach done/ (History §691 trägt das datierte Addendum).
+Docs-only - kein Code, kein Bump; Push fährt der Nutzer.
+
+
 
 - **D-654 [Qwen3 Casus Engine - das Wortende geht LLM-frei (tier-1 besitzt die Leiste sofort), das LLM
   wird der KASUS-MOTOR: es bekommt exakt die gelieferten Kandidaten (geschlossene Welt, erfindet

@@ -32706,3 +32706,9 @@ tap, the over-floor flick, trash/dismiss unchanged, the repaired D-488 fallback,
 both mid-gesture refresh cases, the verbatim chip). Full suite green (debug variant, 2540 tests,
 0 failures). No settings, no strings, no C++ change. Bump 1.5.43/728 rides its own concluding
 commit. Push rides the user's explicit instruction.
+
+DEVICE CONFIRMED (2026-12-17): the user's cycle on 1.5.43/728 closes the round - "Einwandfrei!",
+the §6 checklist answered by the all-clear and no rest-repro barTap lines shipped back. Plan
+`chip-tap-rescue.md` moves to done/ with the CLOSED header (the D-632 close precedent); Progress
+D-655 flips to RESOLVED device-confirmed. Docs-only - no code, no bump; push rides the user's
+explicit instruction.
