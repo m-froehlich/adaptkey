@@ -449,6 +449,21 @@ in every prompt.
   `v1.4.24` live with the asset exactly `AdaptKey.apk` (re-downloaded and sha256-verified byte-identical
   to the local build). F-Droid's bot is expected to pick the tag up automatically
   (`AutoUpdateMode: Version`).
+- **2026-12-17: v1.5.46 (`versionCode` 731) released by RELEASE RECIPE** - the entire arc since v1.4.20
+  in one step (§626-§694: the feature tips, the chip-casing and keyboard rounds, the six nielstron PRs
+  plus the perf-review merges, the mini-LLM's full Qwen3/llama.cpp migration with the ONNX era's end,
+  the casus-engine role pivot, the time-completion chips and the D-658 feature-overview refresh;
+  versions 1.4.25-1.5.45 ride along untagged, untagged-intermediate precedent). Tag `v1.5.46` (annotated,
+  "AdaptKey 1.5.46") on `d7a4bb5a`, the books' English-short-label docs commit after the round's bump.
+  Fresh origin clone at the tag (`build/release-v1.5.46/`, keystore copied in and removed afterwards),
+  `--no-build-cache --no-configuration-cache`; APK sha256 ad27ea30...bee4a, 16,898,433 bytes - 20 MB
+  slimmer than v1.4.24 by design: the ONNX runtime libs and the tier-3 tokenizer assets are gone,
+  replaced by the vendored llama.cpp JNI layer (`libadaptkey_llm.so`, M1) + 11 new resource files;
+  versionCode 731/versionName 1.5.46 (aapt2-verified), cert `3201509b...ee3666e` unchanged
+  (apksigner-verified), 915 zip entries (entry diff reviewed: exactly the LLM swap + new res tables), no
+  vcs/dependency-metadata block, v2-only signing block. GitHub release `v1.5.46` live with the asset
+  exactly `AdaptKey.apk` (re-downloaded and sha256-verified byte-identical to the local build). F-Droid's
+  bot is expected to pick the tag up automatically (`AutoUpdateMode: Version`).
 - **Still open:**
   - The next release: tag it and follow the RELEASE RECIPE above - F-Droid picks up new tags automatically
     (`AutoUpdateMode: Version`, `UpdateCheckMode: Tags`), no new MR needed.
