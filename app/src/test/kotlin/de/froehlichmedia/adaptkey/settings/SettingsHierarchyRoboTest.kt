@@ -63,7 +63,7 @@ class SettingsHierarchyRoboTest {
         "d391_auto_merge_aggressiveness" to "off", "d348_double_tap_backspace_undo" to "true",
         "c04_highlight_color" to "#FF43A047", "d556_resort_delay_ms" to "0", "c03_max_suggestions" to "8",
         "d500_auto_capitalisation" to "true", "c10_comma_line_not_sentence_start" to "true",
-        "c07_shift_grace_ms" to "300", "c06_llm_threshold" to "medium", "d32_longpress_delay_ms" to "320",
+        "c07_shift_grace_ms" to "300", "c06_llm_threshold" to "medium", "d32_longpress_delay_ms" to "200",
         "d614_alt_popup_hysteresis_dp" to "12", "double_tap_delay_ms" to "400",
         "d508_backspace_repeat_initial_delay_ms" to "400", "d361_backspace_sticky" to "true",
         "d401_cursor_control" to "true", "d19_surface_swipe" to "true", "g03_swipe_down_dismiss" to "true",
