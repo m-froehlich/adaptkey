@@ -1049,6 +1049,16 @@ class AdaptKeyService : InputMethodService() {
     // The composing text whose hot pass is dispatched but not yet rendered: while it equals composing, the
     // bar still shows chips built for an earlier text (see onSuggestionClicked).
     private var hotPassPendingInput: String? = null
+    // D-657: the current time-completion chips, while a bare digit run sits directly before the caret.
+    // The chips do NOT live in SuggestionController state (their kinds are not representable through
+    // update()/displayed) - they are stored here and re-asserted by showSuggestions()'s own takeover
+    // branch, because a digit commit's echo renders (the D-123 reclaim/shift-arm renders firing on the
+    // commit's own onUpdateSelection) rebuild the bar from controller state and would otherwise wipe a
+    // bare setSuggestionBarItems push within the same beat (the first device round's finding: "Bei guten
+    // Zahlen kommen leider keine Chips" - the chips never survived past the echo). Cleared by
+    // clearSuggestions(), by refreshSuggestions()'s entry (ordinary typing always wins), and by the tap
+    // branch once a chip is accepted; re-set on every digit-commit gate re-evaluation.
+    private var timeCompletionItems: List<SuggestionController.DisplayItem>? = null
     // The token's pipeline as of the latest hot dispatch, reused by the deferred pass for the same input.
     private var lastPipelineSnapshot: PipelineSnapshot? = null
     private var lastPipelineInput: String? = null
@@ -8454,6 +8464,12 @@ class AdaptKeyService : InputMethodService() {
         }
         // Set again below if this call dispatches a new hot pass.
         hotPassPendingInput = null
+        // D-657: ordinary typing supersedes the digit-run state - the time-completion chips belong to
+        // the "bare digit run directly before the caret" moment only, and a fresh composing token (a
+        // letter typed after the run, a reclaim into a word) always renders its own bar. Cleared here
+        // rather than left to the render, so no later re-entrant path of this very refresh can
+        // re-assert stale chips.
+        timeCompletionItems = null
         // D-401-followup: the cursor/selection-control gesture's own explicit request - no suggestion
         // computation at all (dictionary lookups, chip refresh) while it is active, not merely a hidden
         // bar - this is the single choke point every trigger (reclaim, the deferred/expensive background
@@ -9404,6 +9420,21 @@ class AdaptKeyService : InputMethodService() {
             suggestionBar?.visibility = View.VISIBLE
             return
         }
+        // D-657: the digit-run state's own takeover - while time-completion chips are live, they ARE
+        // the bar's content, re-asserted on every ordinary render. This is the whole point of the
+        // field: a digit commit's own echo renders (the D-123 reclaim/shift-arm renders on the commit's
+        // onUpdateSelection, and the debounced reclaim render ~100 ms later) rebuild the bar from
+        // controller state, which the chips deliberately do not live in - without this re-assertion a
+        // bare setSuggestionBarItems push survives less than a beat (the first device round's finding).
+        // Precedence: the cursor-control/glide gates above and the feature-tip takeover keep theirs;
+        // the blacklist/caps-confirm takeovers replace the whole push at setSuggestionBarItems' own
+        // choke point as usual. A tap is still guarded by its own fresh lookback re-derivation, so a
+        // stale render can never commit a chip the current document no longer matches.
+        timeCompletionItems?.let { items ->
+            setSuggestionBarItems(items)
+            suggestionBar?.visibility = View.VISIBLE
+            return
+        }
         // D-452 (temporary diagnostic): total wall time for this function - see refreshSuggestions()'s own
         // timing note right above it. Remove once D-452 is closed.
         val showSuggestionsStartedAt = SystemClock.uptimeMillis()
@@ -9702,6 +9733,7 @@ class AdaptKeyService : InputMethodService() {
         lastLlmCorrections = emptyMap()
         lastCapProposal = null
         pendingAmbiguousCasingChips = emptyList()
+        timeCompletionItems = null
         setSuggestionBarItems(emptyList())
         // D-50: keep the (now empty) bar visible rather than hiding it.
         suggestionBar?.visibility = View.VISIBLE
@@ -10164,39 +10196,50 @@ class AdaptKeyService : InputMethodService() {
      * null for a language without the convention - bare chips only). Offer-only, never autocorrect:
      * the run itself commits exactly as typed; only a tap applies a chip, replacing the run.
      *
-     * Pushed directly via [setSuggestionBarItems] (the [showCursorControlHint] shape - the chips'
-     * kinds are not representable through [SuggestionController.update]/displayed, which only ever
-     * render NORMAL/VERBATIM entries), with the S-04 resort runnable cancelled first (the
-     * [showTimeSuggestion] pattern - a pending re-sort rebuilds from controller state and would wipe
-     * the direct push). A stale deferred expensive pass cannot do the same: its completion is gated
-     * on `composing.toString() == input`, and composing is empty here by construction.
+     * The chips are stored in [timeCompletionItems] and rendered via [showSuggestions]'s own
+     * takeover branch - never pushed bare past the ordinary render pipeline, because a digit commit's
+     * own echo renders (the D-123 reclaim/shift-arm renders on the commit's onUpdateSelection, and the
+     * debounced reclaim render ~100 ms later) rebuild the bar from controller state and would wipe a
+     * bare setSuggestionBarItems push within the same beat (the first device round's finding: "Bei
+     * guten Zahlen kommen leider keine Chips" - the chips never survived past the echo). The takeover
+     * keeps them alive across those renders; the tap is still guarded by its own fresh lookback
+     * re-derivation.
+     *
+     * Field guards mirror [hyphenCompoundSuggestion]'s own set plus the password field (D-650's
+     * hygiene; URL mode keeps its "bar stays empty" contract, login/password fields never show
+     * content-derived chips). The diag line fires only when the lookback actually ends in a digit or
+     * point, so ordinary delimiter commits stay quiet; never in a password field (D-150).
      *
      * @param beforeCursor the shared lookback read (D-530) - the text immediately before the cursor
      * @return true when a valid in-range run was found and the bar now shows the completion chips
      */
     private fun showTimeCompletionSuggestion(beforeCursor: CharSequence): Boolean {
+        if (loginFieldKind != LoginFieldKind.NONE || urlMode || noSuggestionsField || isPasswordField) {
+            return false
+        }
         val suffixWord = LanguageRulesRegistry.rulesFor(activeLanguage).timeSuggestionWord()
-        val result = TimeCompletion.completionFor(beforeCursor, suffixWord) ?: return false
-        handler.removeCallbacks(resortRunnable)
-        lastTier3Result = Tier3Result.EMPTY
-        lastLlmOnlySurfaces = emptySet()
-        lastLlmCorrections = emptyMap()
-        lastCapProposal = null
-        controller.clear()
-        setSuggestionBarItems(
-            result.chips.map { chip ->
-                SuggestionController.DisplayItem(
-                    text = chip.text,
-                    kind = if (chip.bare) {
-                        SuggestionController.Kind.TIME_COMPLETION_BARE
-                    } else {
-                        SuggestionController.Kind.TIME_COMPLETION
-                    },
-                    word = chip.text
-                )
+        val result = TimeCompletion.completionFor(beforeCursor, suffixWord)
+        val tail = beforeCursor.takeLast(12).toString()
+        if (tail.isNotEmpty() && (tail.last().isDigit() || tail.last() == '.')) {
+            diag("AdaptKeySuggest") {
+                "timeCompletion: tail=\"$tail\" fired=${result != null} chips=${result?.chips?.joinToString(prefix = "[", postfix = "]") { it.text }}"
             }
-        )
-        suggestionBar?.visibility = View.VISIBLE
+        }
+        if (result == null) {
+            return false
+        }
+        timeCompletionItems = result.chips.map { chip ->
+            SuggestionController.DisplayItem(
+                text = chip.text,
+                kind = if (chip.bare) {
+                    SuggestionController.Kind.TIME_COMPLETION_BARE
+                } else {
+                    SuggestionController.Kind.TIME_COMPLETION
+                },
+                word = chip.text
+            )
+        }
+        showSuggestions()
         return true
     }
     
@@ -11333,6 +11376,10 @@ class AdaptKeyService : InputMethodService() {
                         undoLearnRecords = emptyList()
                         undoRawCorrection = null
                         notifySuggestionAccepted(item.word)
+                        // D-657: the digit-run state ends with the acceptance - the takeover field must
+                        // not re-assert the consumed chips on the next render (showNextWordPredictions
+                        // below renders the ordinary bar).
+                        timeCompletionItems = null
                         pendingSuggestionSpace = trailingSpace.isNotEmpty()
                         suppressNextReclaimSpaceReset = true
                         showNextWordPredictions()
