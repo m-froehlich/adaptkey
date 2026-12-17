@@ -514,96 +514,44 @@ Confirmed real, deliberately not fixed yet - flagged here so a future session do
 them, and does not fix them silently without the user's own go-ahead first (this project's own rule for
 non-trivial changes).
 
-- **D-567 [EN-Veto-Blocker entfernt] - IMPLEMENTED (§567, data-only, de pack 52 -> 53, no app bump) - NOT yet device-confirmed: the
-  D-106 foreign-language veto no longer blocks the silent corrections "mut"->"mit" and "dur"->"dir" - the D-558 device test's missing
-  half.** Root cause: the ENGLISH bundled dictionary knew the Rausch artefacts `mut` (4) and `Dur` (11), so German-mode typing of
-  either token was `knownInOtherLanguage` -> `suppressAutocorrect` (AdaptKeyService) before any correction search. Data fix only:
-  `mut`/`Dur` removed from `app/src/main/assets/en/dict.tsv` plus the generated flexion `muts` (2, orphaned by the removal - caught by
-  `dictionaries/quality_gate.py`'s orphan check), 116,248 -> 116,245 rows; de `Dur` 501 -> 100 (below the 300 floor), de pack
-  `version.txt` 52 -> 53, `adaptkey-lang-de.zip` rebuilt and byte-verified. Effect at MEDIUM: "mut"->"mit" 1,304x -> 1.0 silent,
-  "dur"->"dir" 127x -> 0.78 >= 0.75 silent, and the D-558 gate keeps withholding a capital (0.78 >= 0.30 chip bar) exactly as the
-  device test calibrated it. Gates PASS on both cuts, EN confusables blacklist anchors neither token (checked), 2,007 tests green.
-  Plan `english-dictionary-quality.md`, round M1; the plan's pruning core (M2/M3/M11) follows.
-- **D-568 [EN-Funktionswort-Flexionen gefegt] - IMPLEMENTED (§568, data-only, no bump) - NOT yet device-confirmed: `ands` (292,861, rank 6) and 52 sibling
-  artefacts removed from `app/src/main/assets/en/dict.tsv` - the EN top-25 is a clean function-word list now.** The plan's M2. merge_wiktionary.py's
-  Median-ratio mint had given the closed class fake paradigms, ranked at the very top (`thats` 27, `withs` 28, `atting`/`atted` 39, `thises` 61,
-  `weres` 56, minted verb families of while/about/up/off/can/...). Review-list method: broad generator (lemma-of-function-word + shape rules) -> 164
-  candidates -> 53 removed (116,245 -> 116,192), every genuine word kept (bees/beings/toes/mining/near-verb-family/acronyms; `ins` goes - it deadens
-  the D-106 veto for a top German contraction; `ups`/`outs`/`pasts`/`haves`/`overs` stay as real secondary readings). No survivor lemma-links into
-  the set, bigram.tsv mentions none of them, quality gate PASS, data-test subset green.
-- **D-569 [DE↔EN-Überschneidungs-Sweep] - IMPLEMENTED (§569, data-only, no bump) - NOT yet device-confirmed: 346 German-corpus rows leave
-  `app/src/main/assets/en/dict.tsv` (116,192 -> 115,846) and the D-106 veto's victim census drops from 380 to the reviewed 57-word whitelist.** The plan's M3
-  with the decided thresholds (EN freq <= 20, de freq >= 300): removed all German function/common words with no English reading (`eine`, `ist`, `Sich`,
-  `nach`, `dir`, `Stadt`, `sein`, ... incl. 34 mojibake rows of the same leakage), German-only proper spellings and admin compounds; kept 57 reviewed
-  genuine English words/inflections/acronyms and English-verbatim place names (`spiel`, `mutter` the English verb, `bier`, `krone`, `Praxis`, `Grad`,
-  `Lieder`, `Koran`, `Zug`, `Minden`, ... - for these the veto's suppression is its correct behaviour for English loans inside German text). A
-  dangling-lemma guard removed 23 generated dependents transitively (`ists`, `seins`, `dirs`, ...). Above-threshold leakage (`und` 217, `Das` 151,
-  `Dar` 127, `der` 778) is the named accepted residual per the decided EN<=20 threshold. Census file `scratchpad/d569_m3_candidates.txt`; gate PASS,
-  data-test subset green.
-- **D-570 [EN-Namen-Sweep] - IMPLEMENTED (§570, data-only, no bump) - NOT yet device-confirmed: 26,897 rows leave `app/src/main/assets/en/dict.tsv`
-  (115,846 -> 88,958) - the Mueller/Schuster lesson lands in English.** All 29,180 PROPER_NOUN-only rows classed: keeps (months, 1,881 all-caps
-  acronyms, demonyms, countries/regions/major cities, the reviewed >200 band keeps - US states, mythology, universities, brands/tech, religions,
-  geologic periods, languages, the city-name collisions Madison/Charlotte/Victoria/Austin/Jackson/Hamilton), removals (the <=200 biography/place
-  tail 25,966, all reviewed >200 persons, splitters Los/Angeles/San/Francisco/York, mojibake, terror orgs, franchise/corporate fragments, and the
-  force-cap-only class - `United` 18,662! `Gulf`, `Bureau`, `Testament`, ... whose genuine English reading is lowercase with no lowercase row). The
-  NOUN,PROPER_NOUN class keeps its real generic readings (demonyms -> M7) and loses 40 reviewed top persons + 35 minted surname plurals (John 10,247
-  out - "a john" is slang; Christian/Jack/Frank/Ford/Kaiser stay). Class 3: the occupation twins enter lowercase with the surname's corpus frequency
-  (smith 2068, cook? no - OTHER-tagged trade rows stay; smith/miller/cooper/wright/baker/potter/mason/chandler/fletcher in, Masons/Chandlers
-  retargeted to lowercase plurals). Gate PASS, data-test subset green.
-- **D-571 [EN-Kontraktionen] - IMPLEMENTED (§571, data-only, no bump) - NOT yet device-confirmed: 43 apostrophe rows enter `app/src/main/assets/en/dict.tsv` - don't 62,000, it's 55,000, I'm 46,000 ... ma'am 1,000.** The dictionary had ZERO apostrophe entries (verified) - D-544 built the word-character mechanics and the corpus tokenisation meant contractions never existed to count. Fixed documented rank list per §4-3 (no corpus calibration pattern exists), scaled to this dictionary's range so don't sits between not/have. Unlocks: "dont" -> "don't" cost-1 at saturation confidence, "don" prefix completion, sentence-start "Don't"; veto untouched (exact-token match). Gate PASS, data-test subset green; M9 pins the D-544 path end to end.
-- **D-572 [EN-Pinning-Stoppwörter] - IMPLEMENTED (§572, v1.3.29/629) - NOT yet device-confirmed: `EnglishRules.pinnedContinuationStopwords()` populated - after the/of/and no Wiktionary-noun pins any more.** The plan's M6, the plan's only app-code round (bump 1.3.28 -> 1.3.29/629). Same Variant B left-side gate as German's D-503-followup, with English's own curated list: articles, conjunctions, the closed preposition set, demonstratives, and - deliberately broader than German - pronouns/possessives and the auxiliary/copula/negation family (EN corpus continuations after pronouns are equally generic, unlike German's personal "ich -> bin/habe"). Modals deliberately pinnable (personal-signal rationale). Continuation data untouched - only the pinning is suppressed. `LanguageRulesTest` +1; 2,008 tests green; `:app:assembleRelease` green; spec S-07 D-572 addendum.
-- **D-573 [EN-Konfusables geheilt] - IMPLEMENTED (§573, data-only, no bump) - NOT yet device-confirmed: zero silent-autocorrect confusable pairs remain outside the (minimal) blacklist.** The plan's M5, the open EnglishRules TODO: 1,026 pairs at/above AGGRESSIVE's auto bar (0.70; 813 at MEDIUM's 0.75) reviewed word by word - 780 genuine-English rare sides raised to ceil(safeFreq/75) (ratio <= 75 -> override score <= 0.695, below every level: CAUTIOUS 0.90/MEDIUM 0.75/AGGRESSIVE 0.70, read from AutocorrectAggressiveness; bump capped at ~2.1% of the rival's presence, no ranking distortion), 134 reviewed junk rare sides removed (fragments/foreign rows/minted junk/name rows/systemd brand; raising junk would have put it in the top ranks), 14 dangling-lemma dependents dropped transitively. Blacklist stays minimal (5 entries unchanged - its words are already cured). The 0.70 chip tier below the bar remains the documented §457-accepted residual (ignorable suggestions). Re-scan: 0 non-blacklisted pairs at/above any auto bar; gate PASS, data-test subset green. M9 pins the headline pairs.
-- **D-574 [EN-Großschreibung: Re-Tagging] - IMPLEMENTED (§574, data-only, no bump) - NOT yet device-confirmed: 4,286 NOUN,PROPER_NOUN rows re-tagged to NOUN,OTHER (D-441 convention) - typed "china vase"/"ottoman"/"sir" stay small, the 214 always-capital exceptions keep their force-cap.** The plan's M7, policy (a) with the audited-class scope: the demonyms/language/religious adjectives and their plurals (American 15,027, Christians, Nazis, Bible/Quran/Yahweh, ...) stay untouched (rule 4, correct English behaviour); everything else of the 4,500-row class falls to rule 5 (typed lowercase stays, typed capital preserved by rule 1, NOUN signal for A-05 survives). Named residuals: French/Greek carry VERB/ADJECTIVE (already rule-5 ambiguous), the PROPER_NOUN-only polysemes (Turkey the bird, hamlet/general-class) are a future round. Calibration cases verified; gate PASS, data-test subset green.
-- **D-575 [EN-Pipeline + Regression] - IMPLEMENTED (§575, test/script/docs-only, no bump): the closing round.** M9's `EnglishDictionaryQualityEvaluationTest` +7 pins over the real data (veto blockers gone AND mut->mit/dur->dir fire on the German side; top-25 pinned exactly; veto census inside the whitelist; dont chips to don't; fir/for+tic/tis+wad/was ratios <= 75; china/ottoman/sir lowercase, american/germans force-cap). Two on-the-spot fixes: fir 2495 -> 2577 (a §457-era raise with zero margin vs the documented D-573 floor), and the M4 correction - dont->don't is CHIP-ONLY (the cost-2 INDEL keeps the silent bar closed by the cost model; D-544's suggestion promise works, first chip + prefix completion). M8: `dictionaries/en/build_en_dict.py` verify (gates + confusables invariant + contraction coverage + veto census vs the new `veto_victims_whitelist.txt` single source + version stamp `dictionaries/en/version.txt` 1/en + sha256 record; canonical chain in its header), `quality_gate.py --lang en` (known-artefact denylist + apostrophe floor), EN bigram source documented in guide §7b. 2,015 tests green; BUILD VERIFY: PASS.
-- **D-576 [EN-Reste: Leakage + Turkey] - IMPLEMENTED (§576, data-only, no bump): the above-threshold German leakage swept (108 rows - der 778, und 217, des 1,111, Das 151, party acronyms, person names the M11 tag-shape cut missed) while the shared-Germanic English vocabulary (hat/fast/gut/bald/rat/...) and the real-reading rows stay; Tower/Golden/Bay-class force-cap worry DISPROVEN (all already OTHER-tagged); the class narrows to `Turkey` 1,258 - re-tagged PROPER_NOUN -> NOUN,OTHER (the bird reading; typed Turkey preserved by rule 1). French/Greek stay documented. Gate PASS, BUILD VERIFY PASS, suite green.
-- **D-577 [DE: verwaiste Lemma-Links] - IMPLEMENTED (§577, data-only, de pack 53 -> 54): all 479 orphaned lemma links cleared (dead targets from the D-504 purge; the family veto can never fire across a missing target) - rows kept, links emptied. The DE quality gate passes CLEAN for the first time since D-504; lemma_check PASS; zip rebuilt byte-verified. Full suite green.
-- **D-578 [EN-Reseed erzwungen] - IMPLEMENTED (§578, one-constant code round, no app version bump - the data rides 1.3.29/629): `DictionaryLoader.BUNDLED_DICTIONARY_VERSION` 2 -> 3.** Deployment-gap catch before the device test: the plan's EN data rounds are pure asset changes, and without this bump no existing install would ever reseed the bundled EN tables (D-178 mechanism; the D-473-followup lesson in its bundled-data shape - yesterday's 1.3.29 build carried only the data as of D-572 AND would not have reseeded even fresh). Reseed wipes only the bundled tables (learned/blacklist untouched). 2,015 tests green.
-- **D-579 [Catalog-Versäumnis: Dur-Fix unterwegs] - IMPLEMENTED (§579, one-line code round, no app version bump): the compiled-in `LanguagePackCatalog` German entry 52 -> 54** - the deployment gap the device repro caught: M1's Dur 501->100 (D-567, pack 53) and D-577's cleanup (pack 54) rebuilt version.txt+zip but left the catalog at 52 (D-497's "version.txt/zip/catalog +1" executed two-thirds - my miss), so every install saw "Installiert" with no update hint and kept typing against Dur=501: dur->dir = 25.4x -> confidence 0.52 < 0.75, chip-only - exactly the device log (autocorrected=null, suppressAutocorrect=false). After the update install: "Update verfügbar" for German -> import pack 54 -> dur->dir fires silently at Mittel (0.78). Bar still offers dir as the tap-able chip meanwhile (D-558's slot). Suite green; fresh APK hash-recorded.
-- **D-580 [dur->dir am Gerät: OFFEN] - RESOLVED, device-confirmed (2026-11-22, §580): the root cause was exactly the pending push - the hosted pack was still version 52 (Dur=501); after the push and the pack-54 import dur->dir fires silently on the device (user-confirmed).** Repro log + re-test protocol in History §580; the EN side (mut->mit, D-578 reseed) had already been confirmed live. The english-dictionary-quality plan's device test is complete.
-- **D-581 [Markup Artefact Sweep DE+EN] - IMPLEMENTED (§581, data + gate round, de pack 54 -> 55 PUSHED WITH THE ROUND (D-580 lesson applied in-round), bundled-EN reseed 3 -> 4, no app version bump): both dictionaries' markup/entity artefact class removed and gated.** The dictionary-quality-next-level plan's M1, the first round. DE 189,781 -> 189,430: nbsp 134,624 (rank 21) + 12 entity fragments (thinsp/lt/reg/amp/para/copy/dagger/deg/Trade/Bull/Bulls/Divide - Bulls via the lemma-dependency probe), the 333 non-typable rows (embedded space/paren), the archaic rest aßt/buk/wob/gor (removal + gate denylist - the D-206 blacklist mechanism itself was superseded by the D-473-followup), til 26 (EN leakage); text 5,076 -> Text + teleskopmasten -> Teleskopmasten casing renames; keep-lowered per the approved §4 decision (de 13,799 -> 200, jpg 14,825 -> 200, www 153, http/https lowercased + OTHER; Euro/Cent/Yen/Times stay, Pound 65 named as accepted English-leakage residual). EN 88,745 -> 88,732: nbsp 23,034 + nbsps 9,384, GT/Lt/Reg/ndash/mdash/thinsp/deg(s)/middot(s)/apos; the real-word collisions (times/trade/copy/divide/bull/pound/sect/dagger/para/shy/yen) stay; amp/amping/amped STAY per chip decision Option A (real verb family, plan-letter deviation documented); jpg/de/HTTP/HTTPS lowered to <= 200. Bigrams: de -544, en -161 rows. The gate grows TYPEABILITY + the neutral MARKUP-ARTEFACT denylist (base, every language) plus the lowercase-bare-NOUN check + the German artefact denylist under --capitalises-nouns (D-464 flag-keying); both mandated invocations PASS. One understood interaction pinned: AGGRESSIVE's D-477 random-pairs pin now needs the keep-lowered fragment class (de/jpg/www/http/https) excluded from FusionEvaluationTest's `common` - with de at 200 the both-parts-known safeguard accepts so+de->sonde-class fusions of fragment+word pairs (4 pairs, exact replication in scratchpad/d581_fusion_probe2.py; 0 accepted before the sweep, so no level-safety regression). build_en_dict BUILD VERIFY PASS (sha256 341a53f0...); full suite 2,015 green.
-
-- **D-582 [Golden-Set Harness] - IMPLEMENTED (§582, test-only round, no data change, no pack, no bump): the German chat golden set lands - 203 curated cases over the real DE dict+bigram+EN-bundled stores, the three device paths measured (chips via the deferred suggestionsFor pass, silent correction as the AdaptKeyService commit sequence verbatim: diacriticRestoration -> D-106 veto -> autocorrectFor at DEFAULT/MEDIUM, next word via nextWordSuggestions).** The dictionary-quality-next-level plan's M2. Baseline (Vorher for every round after this): chips greeting @3=86% / particle @3=93% / compound @12=100% / chip_pin 100%; silent chat-typo recall 0.44 precision 0.89 (the dakne-class quantified: low-frequency chat targets lose under MEDIUM's 0.75 bar), typo_common 0.70/0.78, umlaut 10/10, silent_pinned 2/2, veto_en + safe_known clean; nextword_chat @12=39% vs common controls 100% (dead contexts measured per case: danke -> empty list, gute -> "Beziehungen und"); gap_lexicon 0/7 and contraction 0/6 (M3's Vorher). Findings: wär (24) silently -> war (81,209) at folded cost 0 - recorded as a real false positive of the current confidence path, candidate material for M5/M7; nich->noch, eurch->durch, mehrr->mehre stay in the stock as measured FPs. Floors committed as rot-guards (greeting @3>=75%, particle @3>=80%, compound @12>=85%, chip_pin @3>=90%, silent recall>=0.30/precision>=0.60, silent_pinned>=0.99, umlaut>=0.85/0.95, nextword_common @3>=70%, nextword_chat @12>=25%, no_silent exact-zero); gap categories print-only and asserted stocked. Ranking constants untouched (the harness is their calibration instrument for a later tuning round with device Gegenprobe). Gates PASS both cuts; full suite 2,020 green (2,015+5).
-
-- **D-583 [German Messaging Register + Contractions] - RESOLVED, device-confirmed (2026-11-28/29, §592/§593/§598; implemented §592, de pack 57/58, 1.3.36/636 device build + 1.3.40/640): der sichtbare Kern des Wörterbuch-Plans - 213 kuratierte Register-Aktionen über dict.tsv (189,592 -> 189,698: +106 neue Chat-Oberflächen tschüss/okay/haha/lg-class + die 12 Apostroph-Kontraktionen geht's..tut's, +107 Anhebungen danke 49->15,000, ich ->15,000, Mal ->8,000, gestern 49->4,000, Grüße/Gruß, mach/GiB-Imperativ-Lesarten), alles im ein-Eintrag-je-wkey-Modell (Case-Kollisionen als Anhebung +OTHER-Tag, nie zweite Oberfläche); golden set 203 -> 211 (+4 Kontraktionen, +2 §6/D-196-Satzanfangs-Cases): gap_lexicon 0% -> 100%, particle 100% @1, greeting 96% @1, contraction 0% -> 20/70/90 (@3-Floor 60 mit der dokumentierten Frequenzgeometrie: ist/war/hat-Nachbarn + Warschau-Präfix-Dominanz auf "wars"), silent typo_chat recall 0.44 -> 0.68, precision 0.89 -> 1.00 (nich->noch-FP weg, die dakne-Klasse feuert); M4-Nachlese wie->geht's 800 im Pack; Q08+Q12 im Ledger gebucht de 26->34 (Q12 damit aktiv-core - en zeigt Q12 fehlend bis D-591, gewollt), version.txt 57, Pack byte-verifiziert, Catalog de 57/Q34; Gates PASS beide Cuts; Lemma-Befund kriegte->Krieg dokumentiert für M10; D-569-Whitelist-Rückrichtung
-(och/KP/Wow/ADE/Poste/LOL/Nix/adieu/Maile/Ciao, 70 Zeilen) + D-600-coreMissing-Kaskade
-(DEFAULT 8 Klassen, el-Satz re-deriviert, BUNDLED_ENGLISH_CORE_MISSING Q07+Q12) in der Runde
-gelöst.** Device-Runde: größtenteils bestätigt (Chips, Kontraktionen, stille Reparaturen, Screen-Labels); gefunden und gefixt im Pack 58: wie→geht's lag auf 800 (Rang 19 von 132 wie-Continuations — das dichteste Bigramm-Fenster) und fiel aus dem 12er-Fenster → auf 2400 angehoben (Rang 3), Golden-Set-Fall ergänzt (212 Fälle, @12 100 %). Pack-58-Import am Gerät verifiziert (Installiert: 58; „v57 · Q34" ist die Catalog-Kopie der 636-App); der „Wie "-Rest ist Personal-Override — das Fenster ist learned-dominiert (Der/In/Das-Klasse) und brennt 3 Slots auf wkey-Duplikate (die/Der, in/In, das/Das); Sofort-Weg: „wie geht's" ein paar Mal tippen (lernt die Oberfläche); nächster kleiner Befund: nextword-Fenster wkey-Dedup (Chip-Entscheidung offen).**
-
-- **D-603 [Nextword Window wkey Dedup] - RESOLVED, device-confirmed (2026-11-28/29, §594-§598; v1.3.37/637 + followups 1.3.38/638 + 1.3.39/639 + close-out 1.3.40/640): der Nutzer-Call auf die Device-Lesung — die beide-Schreibweisen-Regel gilt im Next-Word-Fenster nicht mehr: sobald ein N-Gramm für eine Oberfläche existiert, wird nur diese angeboten. Fix in `orderedContinuations`: Dedup nach folded lowercase vor dem Fenster-Schnitt (die höhere Bewertung gewinnt Slot + Oberfläche), die freien Slots rücken nach; der Chip-Pfad beim Tippen bleibt unangetastet (S-02/D-196), `pinnedContinuations` erbt die deduplizierten Reihenfolge. Test: `NextwordWindowDedupTest` (das Fold-Varianten-Paar Gäste/Gaste als deterministischer Stellvertreter der Device-Case-Duplikate, gleicher Code-Pfad); Suite 2,042 + 2 grün; Bump 1.3.37/637, Catalog de 58/Q34 unverändert (keine Datenänderung). Followup nach Re-Test (§595): der sichtbare Doppel-Chip-Teil kam NICHT aus dem Fenster, sondern aus der Display-Schicht — `expandAmbiguousCasingInPlace` (D-463/S-11 „always offer both") verdoppelte jede §6-mehrdeutige Prediction auf ihren zwei Slots (Cap 8 verdrängte geht's); der empty-composing-Zweig expandiert nicht mehr (Commit-Outcome identisch über §6-capitalise, D-440-followup), der Tippen-Pfad behält beide Oberflächen; Bump 1.3.38/638. Followup 2 nach Re-Test (§596): die Doppel gelöst ✓, aber „Wie “ bot weiterhin kein geht’s — Ursache: die D-438-learned-priority im Store-Cut ohne Deckel (≥12 gelernte wie-Continuations → bundled remainder 0 → die kuratierten Rows strukturell nie im Fenster); Fix: garantiertes bundled-Restkontingent MIN_BUNDLED_NEXTWORD_SLOTS=4 in beiden Stores (D-438-Intention bleibt: persönliche Top-Kandidaten halten ihre Slots, nur der lange learned-Schwanz weicht; der Provider-Score sortiert fair in einem vergleichbaren Raum); Test „a mature learned set cannot starve…“ (15 gelernte wie-Rows vs. bundled wie→geht’s: ohne Fix verhungert, mit Fix Rang 1); Bump 1.3.39/639, Catalog de 58/Q34 unverändert. Close-out (§597, 1.3.40/640): die restlichen Groß-Surfaces waren kein Bigramm-Feature, sondern D-264s Learned-Casing durch `canonicalWordFor` — das Fenster löst Oberflächen jetzt über `bundledCasingOf` (gebündelte Schreibweise = neutral, §6 kapitalisiert beim Commit; gelernte All-Caps ohne gebündelte Lesung bleiben). Device-confirmed 2026-11-29 (§598): "Jetzt sieht es wirklich gut aus."**
-
-- **D-584 [Bigram Revision + EN Refresh] - RESOLVED, device-confirmed (2026-11-28, §591; implemented §590, de pack 56 + the 1.3.35/635 device build): die Bigramm-Revision über beide Wörterbücher - DE bigram 79,393 -> 78,260 (1,230 Junk-Rows raus: 1,213 verwaiste/EN-Leakage/non-alpha-Orphan-Rows + 17 km²-Klasse-Rows dict-bekannter Wörter unter der geschärften letters-or-apostrophes-Regel; 415 Rows durch die ADDs unverwaist; Orphans=0), 162 Geographie-dict-Lücken gefüllt (NOUN,PROPER_NOUN, freq=max(Bigramm-Masse,200); Länder/Regionen/Reise-Inseln/Major-Cities - Madrigal-Klasse Madrid/Istanbul/Kopenhagen/Kiew, `daß` zusätzlich in der Gate-Denylist), die fenster-kalibrierte 113-Paar-Chat-Context-Leiter (maxCandidates=12-Lektion: flache Tiers verdrängen echte Continuations wie ich->mich - Guide §7c Q11 Regel 6; danke->dir 800, gute->nacht 800, Pronomen-Verb-Grids ich 24/du 38/hab 8/wir 5/jetzt 6), EN bigram 79,839 -> 76,719 (3,135 Orphan-Rows raus inkl. non-alpha + gt-Reste; `Greece` als einziger chat-realistischer D-570-Casualty zurück, PROPER_NOUN 1,722; die D-575-Denylist-Köpfe United/Gulf/Bureau/Testament bleiben raus), golden set: nextword_chat @12 39% -> 100% (Floor 25 -> 75 mit Headroom), Silent-Pfad unberührt (M3-Vorher bleibt), chip_pin wieder 100%; Gate +3 Bigramm-Checks (Orphans/non-alpha/Leakage de<->en, sibling-bigram-Trigger) beide Cuts PASS, Q11 im Ledger gebucht de 23->26/en 18->21, Catalog de 56/Q26 + coreMissing-Kaskade +Q11, BUNDLED_ENGLISH_QUALITY 21; Verfahren in Guide §7c Q11 (9 Regeln) + §8; Plan-Abweichung per Nutzer-Call: M4 vor M3 (Pack-Nummern +1 verschoben, Kontraktions-Paare wie "wie geht's" nach M3 verschoben), suite 2,042 grün.**
-
-- **D-585 [Register Calibration Procedure] - IMPLEMENTED (§599, reine Prozessrunde - kein Daten-/Pack-/Ledger-Zell-/Catalog-Wechsel, bewusst ungebuchte wie M2 nach Ledger-Regel 7; Bump 1.3.41/641 + Release-APK sha256 15d9afa2... auf ausdrücklichen Nutzer-Ruf, Doku-Runden bumpen normal nicht - Abweichung dokumentiert): die Register-Kalibrierung als reproduzierbares Verfahren - Guide §7d mit 9 Regeln: (1) Register-Zensus vor jedem Eingriff (~20-40 Chat-Kernwörter gegen enzyklopädische Nachbarn messen; de-Beispiel danke 49/Rang 39.989 hinter jedoch 27.743/Rang 74, bitte nur als Bitte 472, tschüss/okay/haha/super/kriegen/nix fehlen ganz); (2) Floors-Leiter je Klasse als dokumentierte Rangliste (D-571-Muster) mit de-Ankerbändern (15.000 chip-first danke/ich/geht's, 4.000-8.000 Alltag Mal/gestern, 1.000-4.000 Chat, Kontraktionen 15.000...1.500 gestaffelt über/unter den Verbform-Nachbarn) - ausdrücklich de's Form, keine Universalkonstanten; (3) Pflicht-Nachbar-Check gegen die CorrectionConfidence-Ratio-Mathematik (de's war's/wars-Geometrie: war 81.209 + wäre/warst + Warschau-Präfix - Staffelung so, dass die Kontraktion ihre Chip-Slots gewinnt, ohne dass eine getippte war-Form still geflippt wird, chip-first §575, 20/70/90 mit @3-Floor 60); (4) ein-Eintrag-je-wkey (Kollidierende Heben in-place mit getaggteter Lesart, Satzanfang über §6/D-196-Auto-Caps, nie zweite Oberfläche); (5) Review-Liste vor jedem dict.tsv-Schrieb (D-583 fuhr sie als Chip-freigegebene Welle 2); (6) Golden-Set vor/nach, Floors als Rot-Guards mit Headroom statt Ziele (de nachher: greeting 96 % @1, particle 100 % @1, gap_lexicon 0 -> 100 %, still recall 0.44 -> 0.68 bei precision 1.00; Gate-Anker heute: EN-Kontraktions-Köpfe D-575-gegatet, Register-Floors auf den Golden-Set-Rot-Guards, je-Sprache-Gate-Floors als natürliche M11/D-591-Erweiterung benannt); (7) Ledger-/Push-Disziplin (Q12 + Q08 ZUERST, dann version.txt, dann Catalog version+quality+coreMissing, dann gehosteter Push - §7c-Regel 6 wörtlich; das Verfahren selbst bucht nichts); (8) die dokumentierte Blend-Option (OpenSubtitles-Klasse/wordfreq als Build-Zeit-Blend-Input für Packs ohne Floors-Manpower, nie Runtime - die App bleibt offline, Lizenz+Attribution zuerst in CREDITS.md, Blend-Output durch dieselbe Review-Liste, Erst-Bau-Blend bucht nicht, Nachschärfungs-Blend bucht Q12 wie Floors; bewusst nicht verdrahtet, §4-3); (9) die Wurzelheilung (Chip-Ranking und CorrectionConfidence sind log-Frequenz-getrieben, D-227s NOUN_REFERENCE_FREQUENCY-Sättigung referenziert 2000 - nach ehrlichen Chat-Frequenzen trifft die Sättigung seltene Nomen statt enzyklopädisch aufgeblasener Alltagswörter; der D-545-jetzt-Handbump wird zum Verfahrens-Normalfall).** Q12s Klassen-Sektion verweist auf §7d, die §7c-Verweis-Stelle ("D-585's register procedure") hat ihre Heimat. Verifikation: GermanChatEvaluationTest über die unberührten Daten unverändert (greeting 96 % @1, particle 100 % @1, Kontraktion 20/70/90, still recall 0,68/precision 1,00, nextword_chat @12 100 % - der D-583/D-603-Stand gemessen, exakt die Erwartung für eine Doku-Runde); Gates PASS beide Cuts; Suite 2.046 grün. Nächste Runde per §5: M6 (D-586, DE-Konfusables-Audit).
-
-- **D-586 [German Confusables Audit] - RESOLVED (2026-11-29 geschlossen, Nutzer-Call: keine konkret testbare Geräte-Oberfläche - die Runde wirkt in der stillen Korrektur, ihr Nachweis ist Gate-Invariante + Golden-Set-Sicherheitsklasse + Suite statt eines Device-Zyklus; §600, de pack 59; bump 1.3.42/642 + APK, Push = eigener git-Push, der zugleich das gehostete Archiv auf 59 setzt - D-580-Disziplin in-round): der Konfusables-Audit nach dem EN-D-573-Präzedenz - QWERTZ-Scan über das reale de dict: 3.930 Paare über der Chip-Bar, davon 658 stille Paare (>= AGGRESSIVEs 0.70-Known-Override-Bar, aus `AutocorrectAggressiveness` gelesen, nicht geraten) mit 630 verschiedenen seltenen Seiten - wort-für-Wort reviewt (Review-Liste scratchpad/d586_review_list.md, chip-freigegeben): 521 seltene Seiten auf `ceil(sichereFreq/75)` gehoben (Ratio <= 75, Score <= 0.695 unter ALLEN Stufen; Bump <= 1,33 % des Rivalen) - die Chat-Verlierer `werfen` 236->1252 (vs. werden!), `uns` 6000->9282 (vs. und), `hab` 107->167 (vs. gab), `fass`->826 (vs. dass), `küssen`->61, `heben`->196, `liebt`->166, `wen`/`wem`/`wessen`/`wich`/`sehe` + die echten Freq-1-Verbformen (gebt/lädst/denkst/triff/wirf/rann/schrien...) + die D-583-Register-Floors ey/eig/eins/wa/et geschützt statt geopfert; Namen als gehaltene DE-Klasse mechanisch angehoben (Anna/Karl/Berlin-Präzedenz, anders als ENs M11-Purge). 112 Zeilen raus: Fragmente (ck/dx/ln/ij/con...), EN-Strays (`on` 1085! und `do` 437 im DEUTSCHEN dict, his/well/feet/Kitchen...), archaische Schreibungen (saz/dah/Rauh/Sunne/Ehr), unattestierte Zeilen, gemintete FALSCHE Verbformen (gehr/gort/begannt/befundet/verlauft/grifft...), nit (Dialekt - Cure wäre Ranking-Verzerrung), 2 transitive Lemma-Drops; Encodierungs-Drei-Fehler (def/det/res als Raises statt Removes - hätte Junk auf Rang ~top-40 gehoben, exakt D-573s Junk-Raise-Problem) vom Apply-Loop-Verify selbst gefangen und als Removes nachgeholt, Kaskaden-Opfer (dev/ref/ges/tes/ugs) zurückgesetzt bzw. entfernt; 7 Junk-Bigramm-Rows mitentfernt (D-584-Hygiene bleibt 0). Ergebnis: Re-Scan **0 stille Paare >= 0.70 außerhalb der kuratierten Blacklist** (`GermanRules.bundledConfusablesBlacklist()` = {due, sue, ddr, aks} unverändert minimal; due einziges dict-row-Mitglied, Paar durch BUNDLED-Seeding geheilt; Chip-only-Band 0.30-0.70 = akzeptierter Rest, 3.753 Paare, EN-D-573-Politik). Gate +D-586-Invariante (de-Cut: Konfusables-Scan unter --capitalises-nouns, Schwelle 0.70, Python-Spiegel der 4-Wort-Blacklist; LanguageRulesTest pinnt EXAKTE Mengen-Gleichheit, kein Drift möglich). Golden-Set +28 Fälle (210->238): aks gemessen NICHT still korrigiert beim Spec-Default (Unknown-Pfad-Confidence unter MEDIUMs Bar - anders als dur->dir; FP-frei gepinnt mit benanntem M7-Zeiger), kannen weder umlaut-restauriert (Known-Word-Early-Return) noch override (beides no_silent), konnen->können bereits gepinnt; 26 Kopfpaar-Pins, safe_known 19->47 exakt sauber; alle bestehenden Floors Vorher=Nachher unverändert (Risiko-Runde bewegt kein Ranking). Nebenbefunde dokumentiert: siebst/siebtest als gemintete Falschformen auf 1520 (Junk-Zeilen ohne stilles Risiko, künftige Cleanup-Runde); lemma_check-Ketten (genervt->nerven->nerv, 3) FAILen schon auf HEAD - Vor-Bestand, nicht diese Runde; waer->war bleibt M5/M7-Material (Deletion, nicht Substitution). Ledger Q10 de gebucht (34->37; Core-Referenz weitet: DEFAULT_CORE_MISSING +Q10, el +Q10, en unverändert - Q10 hat en seit D-573), Catalog de 59/Q37, version.txt 58->59, Pack byte-verifiziert (dict/bigram/hints/version 59, zip sha256 0da83048...2ab17), quality_score --check OK, Gates PASS beide Cuts, Golden-Set grün, Suite grün.**
-
-- **D-587 [Veto Residual: Frequency Threshold] - RESOLVED (2026-11-29 geschlossen, Nutzer-Call: keine konkret testbare Geräte-Oberfläche - die Runde wirkt im stillen Korrekturpfad und misst Golden-Set Vorher=Nachher auf allen Floors; ihr Nachweis ist die Kalibrierung selbst (veto_en released/kept-Pins + blacklist_waiver 2/2 + die VETO_FOREIGN_FREQUENCY-Zahlen) + Gates + Suite statt eines Device-Zyklus; §601, reine Code-Runde - keine Daten-, Pack-, Reseed- oder Catalog-Änderung, keine Ledger-Buchung nach Guide §7c Regel 7 [dort namentlich genannt]; Bump 1.3.43/643 + Release-APK): der D-106-Veto wird frequenzskaliert - `knownInOtherLanguage` vetoiert nur noch, wenn der Fremd-Eintrag etabliert ist (`CorrectionConfidence.VETO_FOREIGN_FREQUENCY` = 50, je konsultierte Fremdsprache über das neue `SuggestionProvider.frequencyOf`, die Store-Eintrags-Sicht bewusst OHNE Blacklist-Filter); alle fünf Aufrufstellen erben (Autocorrect-/Fusion-Unterdrückung, Pending-Chip, die drei D-494-Lern-Gates - letztere bewusst: ein seltenes Fremdwort lernt jetzt wie jedes unbekannte Wort ein). Kalibrierung über die Golden-Set-Gegenfälle (§4-1): 50 liegt 2,5× über der ganzen §1.8-Opferklasse (alle EN-Frequenzen ≤ 20: gab 7, mutter 6, spiel 11, grad 15, praxis 15, casanova 10, bares 4, barer 13) und unter der D-164-Klasse (sue 189/due 11.775 - Veto bleibt über dem Blacklist-Waiver bewaffnet); die freigegebenen Flächen hält A-01 + die 500×-Override-Ratio (der nächste cost-1-Nachbar mutter→Butter ist mit 216 vs 3.226 sogar SELTENER, Ratio 0,07 < 1,0 → Override 0,0). Empirie: der §1.8-Zensus war EN-only - andere installierte Sprachen vetohen ihr eigenes etabliertes Wort weiter (grad hr 18.595, ort sv 11.298, sue it 25.756 ...), gewollte je-Sprache-Semantik; das Default-Gerät (de+en) gibt die Klasse frei. Golden-Set: alle Floors Vorher=Nachher (die Freigabe bewegt nichts), veto_en 8/8 sauber (+ week en 2003 als Keep-side-Pin), safe_known 46/46, silent typo_chat 0,68/1,00. Nebenfund gelöst: der D-586-aks-Pin ("unknown-path confidence unter MEDIUM-Bar") war falsch attribuiert - die Haltekraft war der EN-Veto (AKS 18) im Harness; das Gerät feuert aks→als seit D-172 über den Blacklist-Waiver. Harness jetzt voll-treu (seedet GermanRules.bundledConfusablesBlacklist() wie installStores.seedBundledBlacklist, silent() spiegelt den Waiver-Zweig vor dem Veto): aks→als + sue→sie als neue blacklist_waiver-Klasse gemessen-gepinnt (Floor 0,99), Geräteverhalten durch diese Runde unverändert. Gates PASS beide Cuts; Suite 2.047 grün.**
-
-- **D-588 [Deployment Pins + Visibility] - RESOLVED (2026-11-29, §602; implemented 2026-11-29, v1.3.44/644; keine eigene Geräte-Oberfläche - die Pins wirken zur Build-Zeit, ihr Nachweis ist die Suite; der Protokoll-Teil ist die Übergabe an die nächste Geräterunde): die Deployment-Invarianten aus der D-578/D-579-Lektion sind jetzt Tests - `DeploymentPinsTest` (3 JVM-Fälle, PackQualityLedgerTest-assumeTrue-Form): (a) je Catalog-Entry version == `dictionaries/<code>/version.txt` Zeile 1 (D-579-Regression; optionale D-3177-Zweizeile = deklarierter Code geprüft), (b) je gehostetem Archiv (= der downloadUrl-Dateiname unter language-packs/, raw-URL-Hosting) == Catalog-Version im inneren version.txt (D-580-Regression) - Catalog, Repo-Quelle und Archiv ziehen nur noch gemeinsam (Guide §6 mechanisiert), (c) `BUNDLED_DICTIONARY_VERSION` == en-Stamp `dictionaries/en/version.txt` + "en"-Deklaration (D-578-Regression).** Bestandsaufnahme bei Ankunft: alle 31 Entries == repo version.txt == zip (null Drift - D-584s Push-Disziplin hielt), ABER der en-Stamp stand seit seiner D-575-Schöpfung auf 1 gegen den Zähler 5 - hier geheilt (1 -> 5, reiner Quell-Stempel, keine Dictionary-Bytes bewegt); `build_en_dict.py` check_version spiegelt den Vergleich, Guide §7b hält die Stamp=Counter-Gleichheit fest, Guide §7 bekommt die M8-Sichtbarkeitspflicht (je Runde EINE changelog-fähige Nutzerzeile als History-Eröffnungssatz - Release-Zwilling zum feature-tips-Kanal). Golden-Set Vorher=Nachher auf allen Floors (greeting 96 @1, particle 100, gap_lexicon 100, compound 75/91/100, contraction 20/70/90, chip_pin 100, silent typo_chat 0,68/1,00, typo_common 0,78/0,70, silent_pinned 2/2, safe_known 46/46, veto_en 8/8, blacklist_waiver 2/2, umlaut 10/10, nextword_chat @12 100); Gates PASS beide Cuts; Suite 2.050 grün (+3); keine Daten-, Pack-, Reseed- oder Catalog-Änderung; keine Ledger-Buchung (Guide §7c Regel 7 nennt D-588 namentlich); Bump 1.3.44/644 + Release-APK (sha256 4586ab3790672b000e58399ff4850b69499743b09615f501edd333c4ee663d9e). **Protokoll-Übergabe an die nächste Geräterunde (M8-Pflicht): die formal offenen EN-Datenrunden D-568-D-576 dort als Checkliste abhaken - der Inhalt fuhr mit Reseed 5 auf das Gerät (§591), aber die Einzelnachweise fehlen: dont→don't chip-first, die D-569-Opferflächen (gab/ort/mutter/spiel/grad-Klasse, jetzt durch D-587 freigegeben) tippen sauber, nbsp/GT/Lt/ndash tauchen in keinem Chip mehr auf, china/ottoman/sir bleiben klein (D-574), mut→mit und dur→dir halten; dazu je künftiger Datenrunde der Bestandsgerät-Nachweis per Pack-Import (D-580-Muster); der 1.3.18-Tester bekommt 1.3.44 + Pack 59 als nächsten Update-Pfad - sein Feedback danach ist die echte Baseline des „minderwertige Chips"-Berichts.**
-
-- **D-589 [Verb Tail Decision] - RESOLVED, device-confirmed (2026-11-29, §603 + device addendum; de pack 60; bump 1.3.45/645 + Release-APK sha256 616339699937f64005aa8dfad58646290039948c925836fd14a65fd304991bdf; die Geräte-Oberfläche am Chip-Langende im Nutzer-Zyklus bestätigt: Import-Nachweis „Installed: 60"/„v60 · Q40" GELIEFERT, Junk-Chips weg, du-Leiter live; der gemeldete dakne-Irritant als Sondenfehler aufgeklärt - „dakne" gehört nie zur Feuerklasse (k→n nicht QWERTZ-nachbarlich, über der stillen Bar), der Throwaway-Diagnostik reproduziert das Gerät auf Pack-60-Daten UND auf dem Vor-D-589-HEAD-Dict byte-identisch [silent null, Chips Daunen/Dämme/Raine/Däne/Damme], die Feuerklasse der Danke-Typos ist dankw/hallp/wirklih/jezt-adjazenz, „danne" selbst bleibt gemessener Miss unverändert; Beobachtung ohne Buchung: der Chip-Fallback für kompositionslose Gibberish-Tokens zeigt seltene Nomen [Daunen 19/Däne 19/Damme 15] - bereits vor der Runde vorhanden, unverändert, M10-Pass-Material): der Verb-Schwanz-Purge - 5.372 freq≤1-Zeilen gemessen, 100 % VERB (D-462-Minting-Rest; das Planmaß 5.591 schrumpfte ehrlich durch D-586s Vorarbeit), 5.363 gefallen (Klassen-Entscheidung §4-2: Purge + M10-Erbe statt zeilenweiser Sprach-Review), dict 189.586 -> 184.223 Zeilen, bigram.tsv unberührt 78.254; die 9 du→X-Chat-Leiter-Formen (arbeitest/bleibst/gehst/kennst/lernst/rufst/trinkst/wartest/zahlst) bleiben und heben auf max(Bigramm-Masse, 200) (kennst 260) - die einzige inhaltliche Abweichung zur Plan-Formulierung, chip-freigegeben in der Review-Liste (scratchpad/d589_review_list.md): Purge hätte die kuratierten D-584-Bigramme verwaisten lassen und D-584s Next-Word-Arbeit zurückgerollt; Konsistenz vor dem Apply: 0 externe Lemma-Links in den Tail, 0 Golden-Set-Berührung (239 Fälle, Schnitt leer); Ledger-Klasse Q17 neu (verb-tail purge, Gewicht 3, core y - Regel-2-Folgearbeit als neue Zeile: de x 37→40; en n mit Messzahl dokumentiert - 654 freq≤1-Reste, 649 ADJECTIVE, die D-568..D-576-geprunte Klasse, kein Minting-Schwanz; übrige 30 Sprachen -), Kernreferenz +Q17 geweitet (DEFAULT_CORE_MISSING + el explizit; en bleibt {Q07,Q12}), Guide §7c mit Q17-Verfahrens-Sektion (Band messen, Review-Liste mit Daten-Ausnahme-Klasse, Konsistenz-Checks, D-590-Paarungs-Regel, Vorher=Nachher-Erwartung); Regel-6-Reihenfolge wörtlich: Ledger -> version.txt 59→60 -> Catalog 60/Q40 -> Pack gebaut, dict.tsv im Zip byte-verifiziert (sha256 eabc001d7c8afdc694527816740266b95ddba0cdb07ec9719c30d1e31ee67c0c), gehosteter Push = eigener git-Push (DeploymentPinsTest (b)); Golden-Set Vorher=Nachher auf allen Floors (erwartet - der Tail lebt am langen Ende außerhalb des Harness, Guide-Q17-Regel 5), Gates PASS beide Cuts (de --capitalises-nouns mit Orphans 0 + D-586-Invariante 0, en --lang en), Suite 4.100 grün (2.050 je Variante); Nebenfund bestätigt (bereits D-586 notiert), bewusst nicht in-round gefixt: lemma_check-Kette nerven→nerv (genervt/nervst/nervt, 3 Rows) - Q06-Klasse mit Sprach-Entscheidung (Self-Base droppen vs. auf nerv flachen), bleibt kleiner Nachzügler-Kandidat; nächster Schritt: M10/D-590 (Lemma-Familien-Erbe) - die von der §4-2-Entscheidung geforderte Purge-Paarung.**
-
-- **D-590 [Lemma-Family Ranking] - RESOLVED, device-confirmed (2026-11-29, §604 + device addendum: der Nutzer-Zyklus auf 1.3.46/646 bestätigt die Runde - „Klappt alles“, die Erbe-Chips (Universitäts/Oktobers/Endes/Rahmens/Standes-Klasse) und die Kontraktions-Gegenproben (mach's/sieh's/geht's-Klasse, dur→dir, mut→mit) lesen sich sauber, kein Irritant, nichts wieder geöffnet; bump 1.3.46/646 + Release-APK sha256 ee8a1c4da2c2ca3b6aad4541bed1135d980c5a1990b0d9f6cd9a8162ccc77dc2): das chip-only Lemma-Familien-Erbe - die §4-2-Paarung zu D-589s Purge. Mechanik: eine chipScore-Completion-Wurzel neben der score-Schar im DictionarySuggestionProvider (max(own, β·F(lemma)), β 0,1, Cap 5.000 - unter jedem kuratierten Floor; die D-583-Kontraktions-Floors sitzen bei 6.000), erbt NUR in den Completion-Pfaden (Literal-Präfix, D-328/D-453-Eskalationen, D-116-Compound); NICHT im Fuzzy-Pool (D-12/D-117 bleiben scoreWithCost), NICHT auf Fold-gleichen Exakt-Flächen (extraLength 0 = der D-558-Slot bleibt own-basiert), NICHT in den stillen Pfaden (bestCorrection/diacriticRestoration auf plain score, Plan-Pflicht "stille Korrektur bleibt own-frequenz-basiert"), CorrectionConfidence unberührt - die komplette no_silent/silent_off-Klasse ist per Konstruktion unverändert und exakt re-verifiziert. Guardrails: kein Erbe über PROPER_NOUN-Familien, kein Selbst-Link-Erbe; β/Cap als "considered starting point" in der not-yet-device-tuned-Klasse von FUZZY_COST_DECAY/PREFIX_LENGTH_DECAY dokumentiert (M2-Harness allein retunabel). Kalibrierungs-Geschichte (zwei gemessene Kreuzungen, beide strukturell gefixt, nie per Schwelle weggedrückt): Cut 1 (Cap 10.000, Erbe in allen Chip-Pfaden) ließ das Alltagsnomen Macht (4.839, Lemma machen) mit ~9.386 Erbe das kuratierte Kontraktions-Chip mach's (6.000) aus den @3-Slots drängen -> Cap 5.000; Cut 2 bewegte trotz- dem noch zwei Kontraktionsfälle über die Link-Junk-Klasse: die Fold-gleiche Exakt-Variante Machs (own 20, Lemma Mach 3.000) sprang über mach's, der Fuzzy-Nachbar Siebs (18, Lemma sieben 3.644) über sieh's -> die Completion-only-Eingrenzung fixt beide strukturell; final ist JEDER bestehende Floor Vorher=Nachher byte-exakt (greeting 96 @1, particle 100, gap_lexicon 100, compound 75/91/100, Kontraktion 20/70/90, contraction_case @3 100, chip_pin 100 @1, silent typo_chat 0,68/1,00, typo_common 0,78/0,70, silent_pinned 2/2, silent_off 2/2, safe_known 46/46, veto_en 8/8, blacklist_waiver 2/2, umlaut 10/10, nextword_chat @12 100). Ehrlichkeits-Befund: der Plan-Beispiel-Fall kämen (52) trägt seit D-586/D-589 KEINEN Lemma-Link mehr - das Erbe liest die D-412-Spalte, wie die Daten sie liefern (kein Minting, D-568-Lektion), kämen misst Vorher=Nachher (kamen 4.198 fold-equal Cost 0 bleibt vorn); der Nachzieh-Hebel ist eine kleine Link-Vervollständigungs-Datenrunde (Pack-61-Fenster, Review-Listen-Pflicht), die die kämen-Klasse ohne Code-Änderung aktiviert (Erbe 482 > 42) - und dieselbe Link-Junk-Klasse (kriegen→Krieg, lebst→Leben, Siebs→sieben) ist ihr zweiter Arbeitsposten: vererbbare Links verdienen eine Hygiene-Passage, bevor ein künftiges β höher geht. Gemessen: Probe über alle 38 gelinkten Low-Own-Kandidaten (Lemma ≥ 5.000, own ≤ 200, getippt = Wort ohne die letzten zwei Zeichen): 15 Ränge hoch, 0 runter (Universitäts 5→2, Endes 5→2, Rahmens 3→2, Entwicklungs 3→2, Oktobers 5→3, Novembers 4→3, Bereichs 4→3, Standes 9→5, Hallos 7→4, gehöre 9→6, lebtet/lebtest 5→4); Golden-Set 241 → 252 (lemma_family 11 Chip-Fälle, Vorher 18 % @3 → Nachher 63 % @3, @12 27 % → 100 %, Floor 45 % @3), 7 neue D-590-Guardrail-Unit-Tests (Lift, PROPER_NOUN-Guard, Cap, Fold-Exakt-Guard, Fuzzy-Guard, Unlinked-/Self-Link-No-Op); Gates PASS beide Cuts, Suite grün (beide Varianten); reine Code-Runde: keine Daten, kein Pack, kein Reseed, keine Catalog-Änderung (M8-Pin n/a), KEINE Ledger-Buchung (Guide §7c Regel 7 - das Erbe fährt sprachneutral in jedem Build, die Familien-Massen bleiben je Pack eigene künftige Q-Arbeit); D-589-Followup-Beobachtung (dakne-Gibberish-Fallback zeigt seltene Nomen) gemessen unverändert - danke (15.000, unlinked, ≥ Cap) kommt nie ins Erbe-Pool und bleibt hinter demselben chipOfferThreshold wie zuvor, die Lücke bleibt M2-Konstanten-Tuning-Material (chipOfferThreshold), nicht M10. Geräte-Oberfläche benannt: seltene Flexionsformen beim Tippen ihres Präfixes - "Universitä" (Universitäts), "Oktobe" (Oktobers), "Rahme" (Rahmens), "Stand" (Standes), "Ende" (Endes); Gegenprobe der Regressionssicherheit: die Kontraktions-Chips (mach's, sieh's, geht's-Klasse) tippen wie zuvor, dur→dir, mut→mit, dont→don't, aks→als unverändert.
-
-- **D-591 [English Colloquial Register] - RESOLVED, device-confirmed (2026-11-29, §605 + device addendum: der Nutzer-Zyklus auf 1.3.47/647 bestätigt die Runde — „Alles bestätigt": die Rang-1-Completions (fyi/omg/btw/asap/tbh-Klasse, vorher Junk-Chips), die realy→really-Stillheilung, thx vor the, yall→y'all auf der Leiste, die „v6 · Q26"-Zeile und die Regressionssonden (dont→don't, de-Kontraktionsklasse) lesen sich sauber, kein Irritant, nichts wieder geöffnet — der dokumentierte yall/Hall-Rest bleibt gebucht wie dokumentiert; bump 1.3.46 -> 1.3.47 (646 -> 647) + Release-APK sha256 fb8cca959c24368fcceca8766f8b00048d493bbd1da56af6f1e18b7e47ebf394; Q12s EN-Buchung, die M11-Runde): die EN-Umgangssprache-Floors - 14 Anhebungen auf bestehender Zeile + 11 Adds (chip-freigegebene Review-Liste scratchpad/d591_review_list.md; EN-Ankerbänder well 18.471/now 10.526/very 9.077/just 5.846/always 3.552, harmonisiert mit de D-583 bei okay 10.000/OK 4.000; ein Eintrag je wkey, Junk-Tags -> OTHER, Lemma-Links fold-gültig). Gemessen (Probe 28 Fälle, Vorher/Nachher): die zehn fehlenden Abkürzungsflächen btw/idk/fyi/tbh/omg/haha/nope/dunno/c'mon/asap Rang 0 (Junk-Chips [FBI Fi chi]-Klasse) -> Rang 1; thx 2 -> 1 (vor dem Fuzzy-Riesen the); realy: Chip 6 -> 2 UND die stille Korrektur geheilt von real (falsch) auf really; nope verliert das falsche stille hope (bekannt); gonna/wanna/ok/okay/really-Klasse Rang-1-Rot-Guards mit Headroom (Vorher = Nachher); yall -> y'all ab Rang 5 sichtbar (zuvor fehlend), dokumentierter Rest: die Cost-1-Substitutionsklasse (Hall/tall/-all-Reimfamilie, Hall-Silent Vorher = Nachher) bleibt vor der INDEL-Apostroph-Fläche - Kalibrier-Iteration 12.000 maß identisch, zurück auf 6.000; DE-Golden-Set Vorher = Nachher (Suite beider Varianten grün), Veto-Zensus 44 -> 43 (THX verlässt die ≤-20-Bande, Whitelist intakt). Gate +D-591-COLLOQUIAL_FLOORS (25 Flächen, fold-insensitiv, en-Cut), build_en_dict.py spiegelt (Stage 10), Evaluation-Rot-Guards (Floors, Rang-1-Klasse, realy/nope-Heilungen, y'all); Ledger Q12 en x zuerst (21 -> 26), version.txt 5 -> 6, BUNDLED_DICTIONARY_VERSION 6, Catalog v6 · Q26 + coreMissing {Q07} (nur Q07 offen für en); Gates PASS beide Cuts, Verify PASS (dict sha256 ff5d38ad0061ad2b6f74d4cba78978dcf7b00b7c50b412fc05f86731d820e6ab, 88.744 Rows), Suite 2.062 je Variante; kein Pack (EN gebündelt), Reseed fährt mit dem App-Update (M8-Pin). Geräte-Oberfläche: fyi/omg/btw/asap (Rang-1-Completions statt Junk), realy (still really), yall (y'all auf der Leiste), thx (Rang 1 vor the), Pack-Zeile „v6 · Q26".
-
-- **D-592 [Blueprint Rollout] - RESOLVED (2026-11-29, §606; user call - the booking audit has no device surface, closure class D-585/D-586/D-587: its proof is the ledger checks, the pin tests, both gate cuts and the golden set): der Blaupausen-Rollout schließt als Ledger-Buchungs-Audit + Doku - M1–M11 sämtlich verifiziert gebucht (Q09 de+en retro, Q08+Q12 de, Q11 de+en, Q10 de, Q17 de mit en als dokumentiertem n, Q12 en) bzw. dokumentiert unbelegt (M2/M5/M7/M10, §7c Regel 7); Score-Gegenproben de 40 / en 26 gehalten, eine echte Buchungslücke gefunden und im Commit geheilt: Q13 en retroaktiv x (D-513 Phase E hatte die Union-Merge-Removals aufs gebündelte hints-Asset angewandt - die D-597-Archäologie über Catalog-Entry-Kommentare verpasste das kommentarlose gebündelte EN), BUNDLED_ENGLISH_QUALITY 26 -> 27 im selben Commit (PackQualityLedgerTest-Pin), built-in-Zeile liest ab dem nächsten Build v6 · Q27, kein Pack/Reseed/App-Bump (Anzeige-/Pin-Konstante); Doku-Korrekturen (Ledger-Kopf-n-Beispiel → Q17/en, Guide-Q05-de-Satz, Q10 in die Core-KDoc-Aufzählung), Beobachtungen ohne Änderung verzeichnet (en Q03/Q04/Q06/Q07 bewusst offen - kein Lemma-Format; Q13 ro/uz in deren Runden prüfen); der eigentliche Rollout läuft ledger-getrieben als eigene Datenrunden je Sprache weiter (Spaltenlese, §7c/§7d-Prozedur, Regel-6-Buchungsordnung), der Plan ist DONE (done-Ordner); Review-Umbrella offen. Audit-Artefakte scratchpad/d592_audit_report.md + d592_apply_audit.py (untracked per Praxis).**
-
-- **D-593 [Space Update Marker Signal] - RESOLVED, device-confirmed (2026-11-28, §584; implemented §583, v1.3.30/630): das Signal des Leertasten-Update-Markers - `LanguagePackCatalog.entryFor`/`updateAvailableFor`, das exakte `LanguagePacksActivity.buildRow()`-Prädikat (installiert + Catalog strikt neuer + D-334-Suppression) als pure, JVM-testbare Funktion, gepusht vom Service in `updateSpaceLabel()` (dem Space-Affordance-Choke-Punkt), sodass jeder bestehende Refresh-Punkt (Sprachwechsel, erste Frame, jeder Feldfokus) neu rechnet und der Marker eine fertige Installation nie überlebt.** English (gebündelt, nie im Catalog) und Sprachen ohne Catalog-Entry markieren nie. +5 JVM-Tests in `LanguagePackCatalogTest`.
-- **D-594 [Amber Space Marker Visual] - RESOLVED, device-confirmed (2026-11-28, §584; implemented §583, v1.3.30/630): Amber-Vollfläche (#FFB300 hell / #FFA000 dunkel, eine Stufe tiefer gegen Glare auf #202124) + zweizeiliges, vertikal zentriertes Label (Endonym angehoben, kurzes `d594_space_update_label` in 12dp darunter, dunkle `space_update_text`-Tinte #1A1C1E - die Nacht-`key_text` wäre auf Amber weg), nur auf dem Letters-Surface-Space-Key (D-097-konsistent; nie URL-/E-Mail-Modus, nie Emoji-Capture).** Policy + Geometrie pure in `keyboard/SpaceUpdateMarker` (SpaceSwipeHints-Muster; fits-Grenze 0.82 - ein kurzer Key fällt auf Fläche + Endonym zurück, nie abgeschnittene Zeile); D-130-Fade weiter auf der erhöhten Baseline; D-416-Punkt und D-502-Chevrons unverändert. Umsetzungs-Abweichung dokumentiert: eigener kurzer String in allen 32 gepflegten Sprachen statt `d280_status_update_available` (dessen "Installiert - "-Vorspann + Punkt nicht auf die Taste gehören; Wortwahl je Sprache aus dem eigenen D-280-Hinweis). +8 JVM-Tests in `SpaceUpdateMarkerTest`. Gerät-Bestätigung: der komplette Zyklus lief am Gerät gegen ein echtes, pending Paket-Update (Marker sichtbar, Long-Press-Navigation mit Highlight, Installation, Grün-Blitz, Normalzustand, D-401 zurück) - "optimal funktioniert".
-- **D-595 [Space Long-Press Update Shortcut] - RESOLVED, device-confirmed (2026-11-28, §584; implemented §583): bei Update-Pending feuert der Space-Long-Press den System-Long-Press-Haptic und navigiert direkt in `LanguagePacksActivity` (`EXTRA_HIGHLIGHT_LANGUAGE_CODE` der aktiven Sprache, der Onboarding-Pfad) - D-401 pausiert bis zur Installation, unabhängig vom Setting (Nutzer-Call 2026-11-28, gewollter Druck).** Bewegungs-Abbruch unverändert (bewusstes Halten bleibt Pflicht); die Emoji-Capture nullt den neuen Listener (dort wird gar kein Space-Long-Press scheduliert); nach der Installation kehrt D-401 zurück.
-- **D-596 [Post-Install Green Flash] - RESOLVED, device-confirmed (2026-11-28, §584; implemented §583): der INSTALL-Zweig der Paket-Seite setzt `SpaceInstallFlashStore` (eigenes Prefs-File, überlebt Prozess-Tod zwischen Import und nächstem Keyboard-Auftritt, bewusst nicht im Backup-Export); der Service konsumiert beim nächsten Feldfokus und flasht die Taste 600 ms in `space_installed_flash` (#43A047, das D-247-Gelernt-Grün - Grün als kurzer "done", nie Dauerzustand).** Nur auf sichtbarer Letters-Ebene, sonst verzögert, nie verloren. Gerät-Bestätigung: Marker, Navigation, Installation und Blitz in einem echten Update-Durchlauf (2026-11-28).
-
-- **D-597 [Pack Quality Ledger] - RESOLVED, device-confirmed (2026-11-28, §585–§587; implemented §585, v1.3.31/631): das Qualitäts-Ledger - `dictionaries/quality_ledger.tsv` (16 Maßnahmeklassen Q01–Q16 mit fixen Gewichten × 32 Sprachspalten inkl. gebündeltem `en`; append-only: Zeilen und "x"-Marken kommen nur hinzu, Gewichte werden nie umgewertet, Akkumulation = neue Stufen-Zeile; Erst-Bau-Inhalte buchen nicht, das Verfahren zählt statt der Ertragsmenge), `dictionaries/quality_score.py` (Spaltensummen + --check), Guide §7c mit der Verfahrens-Doku je Klasse (der M12-Rest-Aufwand, hier erledigt; M12/D-592 neu gefasst auf Buchungs-Audit - M1 retroaktiv als Q09 gebucht, M2 bewusst Prozess-ohne-Buchung), Catalog `Entry.quality`-Startwerte für alle 31 Packs aus der Archäologie der Entry-Kommentare (de 23, el 16, pt 13 via Q15/Q16, 26× 12, az/ru/sr/uk 11; en 18 nur im Ledger), gepinnt durch `PackQualityLedgerTest` (Ledger-Spalte == Catalog-Feld).**
-- **D-598 [Language Pack Row Display] - RESOLVED, device-confirmed (2026-11-28, §586/§587; implemented §586, v1.3.32/632 + §587, v1.3.33/633): die Paketzeilen zeigen Endonym + lokalisierten Namen (CLDR offline; Klammer weg bei eigener UI-Sprache oder "so ähnlich, dass sie nichts mehr sagt" - normalisiert, Präfix ≥ 5 oder Damerau ≥ 0.7, Grenzfälle zeigen lieber; 190-Paar-Snapshot gepinnt), zweispaltige Statuszeile (links der Installationsstand mit Version bzw. Update-Pfeil per Nutzer-Call, rechts sprachneutral `v<verfügbar> · Q<Qualität>`), Englisch-Zeile mit bleibendem ausgegrautem Button + "Eingebaut"-Zeile und - per Geräte-Call - ebenfalls `v4 · Q18` (`BUNDLED_DICTIONARY_VERSION` public + `BUNDLED_ENGLISH_QUALITY` = die en-Spalten-Summe, gegen das Ledger gepinnt).** `settings/LanguagePackRowLabels` als pure, unit-testbare Textformate; Device-Feedback 1.3.32: "fast perfekt" → built-in-Call umgesetzt (1.3.33) → "Ja, perfekt".
-- **D-599 [Pack Row Status Strings (32 Locales)] - RESOLVED, device-confirmed (2026-11-28, §586; implemented §586, v1.3.32/632): die Status-Strings mit Versions-Platzhaltern in allen 32 Locale-Dateien - `d280_status_installed` = "<installiert>: %1$d", `d280_status_update_available` = "<update>: %1$d → %2$d" je Sprache aus dem eigenen bisherigen Wortlaut (der "Installiert -"-Präfix fällt); `d280_status_not_installed`/`d280_builtin` unverändert.** Der `UiLocaleConsistencyTest` (Platzhalter-Parität mit English) hat die Nur-values/-Zwischenlösung verweigert und zog D-599 in dieselbe Runde; device-confirmed mit D-598.
-
-- **D-600 [Core Measure Calibration (Basis Notice)] - RESOLVED, device-confirmed (2026-11-28, §588+§589; implemented §588, v1.3.34/634): die dynamische Basis-Hinweis-Kalibrierung - KEIN harter Score-Schwellwert (der erste Plan-Entwurf), sondern eine de-referenzierte Kern-Verfahren-Ableitung aus dem Ledger. Das Ledger bekommt die `core`-Spalte (y/-: Q01/Q02/Q07/Q08/Q09/Q10/Q11/Q12/Q14 sind Verhaltens-Klassen, Q03/Q04/Q05/Q06/Q13/Q15/Q16 Struktur) und das dritte Zellzeichen `n` ("strukturell abgebildet ohne Buchung", je Klasse im Guide dokumentiert; x wird nie herabgestuft). Basis-Hinweis ⇔ einer Sprache fehlt eine core-Klasse, die die deutsche Referenz gebucht hat; Deutsch kann nie gemeldet werden (die Ableitung vergleicht de mit sich selbst), und de-ungebuchte core-Klassen sind dormant (Q10/Q11/Q12 erwachen mit D-586/D-584/D-583 automatisch). `quality_score.py` parst die 6-Meta-Spalten-Form, prüft x/-/n + core, leitet die fehlenden Mengen ab (heute: de -, en {Q07}, el {Q02,Q07,Q09,Q14}, die übrigen 28 die volle Referenz {Q01,Q02,Q07,Q09,Q14} - 30 von 31 Packs, exakt die Nutzer-Erwartung "locker 28 bis 30"). Catalog `Entry.coreMissing` als kompilierte Kopie - `DEFAULT_CORE_MISSING` (die volle Referenz) für die 28 Alles-fehlt-Packs, de `emptySet()`, el explizit partial, `BUNDLED_ENGLISH_CORE_MISSING` = {Q07}; Declaration VOR `ENTRIES` (Companion-Init-Reihenfolge: die Listen-Konstruktion liest den Default), gepinnt je Entry durch den neuen `PackQualityLedgerTest`-Fall gegen die TSV-Ableitung.** Guide §7c auf 7 Regeln umnummeriert (n-Zelle, core-Kalibrierung, erweiterte Bump-Disziplin: version, quality UND coreMissing).
-- **D-601 [Fresh-Install Base-Quality Notice] - RESOLVED, device-confirmed (2026-11-28, §588+§589; implemented §588, v1.3.34/634): der Frischinstallations-Hinweis - im INSTALL-Zweig von `importPack` bekommt eine echte Frischinstallation (`!alreadyInstalled`, D-502) mit nicht-leerem `coreMissing` den neuen Toast `d601_imported_base_notice` statt `d280_imported`; Updates benachrichtigen nie (das Update, das eine Kern-Lücke schließt, obsoletisiert die Meldung selbst), Englisch installiert nie. Und der dezente Zeilen-Hinweis (dritter Nutzer-Loop): das kurze lokalisierte Label (`d602_pack_base_label`) steht als **farbiger Suffix in der Verfügbarkeitsansicht** - `v3 · Q12 (Basis)`, mit dem Q-Wert gruppiert, gedämpftes Bronze-Amber (`pack_base_label` #B26B00 light / #E8B45A night) per ForegroundColorSpan auf nur das eingeklammerte Wort (bewusst NUR Textfarbe, keine Vollfläche: die Amber-Vollfläche bleibt D-594s "Update pending"-Signal); §589: die ursprüngliche Platzierung zwischen den Spalten las "Basis v3 · Q12" lesen, der Call gruppiert die Einstufung mit dem Q-Wert. Sichtbar genau bei nicht-leerem coreMissing, inklusive built-in-Englisch-Zeile, nie für Deutsch.** Keine dritte `version.txt`-Zeile (der Zustand ist eine Beziehung zum de-Stand, keine pack-eigene Eigenschaft - der Catalog-Vektor ist die einzige richtige Quelle).
-- **D-602 [Base-Notice Strings (32 Locales)] - RESOLVED, device-confirmed (2026-11-28, §588+§589; implemented §588, v1.3.34/634): `d601_imported_base_notice` + `d602_pack_base_label` neu und `d506_pack_base_notice` umformuliert in allen 32 Locale-Dateien (Filipino lebt als `values-fil`; `values-night` hat kein strings.xml) - der veraltete "nur das deutsche Paket ist handkuratiert"-Satz fällt überall, ersetzt durch die Runden/Kern-Verfahren-Formulierung.** Der `UiLocaleConsistencyTest` ist satisfied (Suite 2,042 grün, +1 der neue coreMissing-Pin).
-
-- **D-605 [Alt Assignment Operator Relocation] - RESOLVED, device-confirmed (2026-11-30, §608 + device addendum: der Nutzer-Zyklus auf 1.4.13/649 bestätigt die Runde - „Passt perfekt auf dem Gerät", kein Irritant, nichts wieder geöffnet; bump 1.4.12 -> 1.4.13 (648 -> 649) + Release-APK sha256 d43c586ff61366eb4ed1a46f434d52e36c9d6024f38651065cf6acec706b6be9; Nutzer-Request vom 2026-11-29, Ecken-Call für `+` in derselben Sitzung geklärt: LINKE Ecke auf c): die Operatoren-Verlagerungsrunde der Alt-Belegung - `*` wird Rechts-Ecke (Release-Default) des f, das ƒ (Spezial-f) wandert als Kompensation auf f's LINKE Ecke (Dual-Corner-Straddle `[ƒ | *]`), die linke `*`-Ecke des s fällt mit derselben Runde weg (s committet ß wieder direkt); der §2.8-`+`-Slot (erste dritte-Reihe-Taste y/z/w) ist retired - das `+` liegt jetzt als per-letter LINKE Ecke auf dem c (dritte Reihe, dritter Key, in allen drei lateinischen Geometrien screen-stabil): ohne Pack-Buchstaben (de/en) ist die lone left corner der Release-Default und committet `+` direkt, ein Pack-Buchstabe (fr ç, cs č, tr ç, pl ć ...) behält seine rechte Ecke mit dem `+` als erster Popup-Zelle; `-` auf g und `/` auf v als RECHTE Ecken, beide redundant zum Komma-Popup (bleibt) und zur Zahlreihe (bleibt); b bleibt frei. Pack-Ripple nach D-513-§7.5-Präzedenz: die veraltete Basiskopie `f=ƒ` flog aus ALLEN 24 Overlay-Packs (Union-Merge hätte sonst die ƒ als Release-Default behalten - die Reform hätte diese Sprachen nie erreicht), de zurück auf exakte Basemap-Parität (`f=*`, `g=-`/`v=/` neu, c bewusst außen - dessen + ist code-seitig), 25 Packs gebumpt (de 60→61, Rest +1), Zips neu gebaut und aus dem Archiv verifiziert; lv's eigenes `f=„` (low-quote-Typografie, Lettisch liest low...high) ist nie Basiskopie und behält seine Ecke (Base-Stern hängt ans Popup). Rot-Guard-Test pinnt `merged f == *` für jedes Overlay-Pack + die lv-Ausnahme; Nicht-Latein (Griechisch, Kyrillisch, az) unberührt (§2.12).** Code: `DEFAULT_LETTER_HINTS` (f/g/v), `BASE_LEFT_CORNERS` (ƒ auf f, + auf c, s-Resteintrag weg), plusSlot-Maschinie entfernt (`letterKey`/`rows`/`AzertyLayout`), Tests (KeyboardLayoutTest, AzertyLayoutTest, LanguageLetterHintsDataTest: tr g Append `ğ,-`, v-Basis-Pin, D-605-Rot-Guard).
-
+- **D-567 [EN-Veto-Blocker entfernt] - IMPLEMENTED (§567, data-only, de pack 52 -> 53, no app bump) - device-confirmed via the D-580 cycle (2026-11-22).** Full record in History §567.
+- **D-568 [EN-Funktionswort-Flexionen gefegt] - IMPLEMENTED (§568, data-only, no bump) - NOT yet device-confirmed.** Full record in History §568.
+- **D-569 [DE↔EN-Überschneidungs-Sweep] - IMPLEMENTED (§569, data-only, no bump) - NOT yet device-confirmed.** Full record in History §569.
+- **D-570 [EN-Namen-Sweep] - IMPLEMENTED (§570, data-only, no bump) - NOT yet device-confirmed.** Full record in History §570.
+- **D-571 [EN-Kontraktionen] - IMPLEMENTED (§571, data-only, no bump) - NOT yet device-confirmed.** Full record in History §571.
+- **D-572 [EN-Pinning-Stoppwörter] - IMPLEMENTED (§572, v1.3.29/629) - NOT yet device-confirmed.** Full record in History §572.
+- **D-573 [EN-Konfusables geheilt] - IMPLEMENTED (§573, data-only, no bump) - NOT yet device-confirmed.** Full record in History §573.
+- **D-574 [EN-Großschreibung: Re-Tagging] - IMPLEMENTED (§574, data-only, no bump) - NOT yet device-confirmed.** Full record in History §574.
+- **D-575 [EN-Pipeline + Regression] - IMPLEMENTED (§575, test/script/docs-only, no bump): the closing round.** Full record in History §575.
+- **D-576 [EN-Reste: Leakage + Turkey] - IMPLEMENTED (§576, data-only, no bump).** Full record in History §576.
+- **D-577 [DE: verwaiste Lemma-Links] - IMPLEMENTED (§577, data-only, de pack 53 -> 54): all 479 orphaned lemma links cleared.** Full record in History §577.
+- **D-578 [EN-Reseed erzwungen] - IMPLEMENTED (§578, one-constant code round, no app version bump - the data rides 1.3.29/629): BUNDLED_DICTIONARY_VERSION 2 -> 3.** Full record in History §578.
+- **D-579 [Catalog-Versäumnis: Dur-Fix unterwegs] - IMPLEMENTED (§579, one-line code round, no app version bump): the compiled-in LanguagePackCatalog German entry 52 -> 54.** Full record in History §579.
+- **D-580 [dur->dir am Gerät: OFFEN] - RESOLVED, device-confirmed (2026-11-22, §580).** Full record in History §580.
+- **D-581 [Markup Artefact Sweep DE+EN] - IMPLEMENTED (§581, data + gate round, de pack 54 -> 55 pushed with the round, bundled-EN reseed 3 -> 4, no app version bump): the markup/entity artefact class removed and gated on both dictionaries.** Full record in History §581.
+- **D-582 [Golden-Set Harness] - IMPLEMENTED (§582, test-only round, no data change, no pack, no bump): the German chat golden set (203 curated cases) as the Vorher/Nachher instrument.** Full record in History §582.
+- **D-583 [German Messaging Register + Contractions] - RESOLVED, device-confirmed (2026-11-28/29, §592/§593/§598; implemented §592, de pack 57/58, 1.3.36/636 device build + 1.3.40/640).** Full record in History §592/§593/§598.
+- **D-603 [Nextword Window wkey Dedup] - RESOLVED, device-confirmed (2026-11-28/29, §594-§598; v1.3.37/637 + followups 1.3.38/638 + 1.3.39/639 + close-out 1.3.40/640).** Full record in History §594-§598.
+- **D-584 [Bigram Revision + EN Refresh] - RESOLVED, device-confirmed (2026-11-28, §591; implemented §590, de pack 56 + the 1.3.35/635 device build).** Full record in History §590/§591.
+- **D-585 [Register Calibration Procedure] - IMPLEMENTED (§599, reine Prozessrunde): the register-calibration procedure as Guide §7d with its 9 rules.** Full record in History §599.
+- **D-586 [German Confusables Audit] - RESOLVED (2026-11-29 geschlossen, Nutzer-Call: keine konkret testbare Geräte-Oberfläche; §600, de pack 59).** Full record in History §600.
+- **D-587 [Veto Residual: Frequency Threshold] - RESOLVED (2026-11-29 geschlossen, Nutzer-Call: keine konkret testbare Geräte-Oberfläche; §601, de pack 59).** Full record in History §601.
+- **D-588 [Deployment Pins + Visibility] - RESOLVED (2026-11-29, §602; implemented 2026-11-29, v1.3.44/644; keine eigene Geräte-Oberfläche - die Pins wirken zur Build-Zeit).** Full record in History §602.
+- **D-589 [Verb Tail Decision] - RESOLVED, device-confirmed (2026-11-29, §603 + device addendum; de pack 60; bump 1.3.45/645).** Full record in History §603.
+- **D-590 [Lemma-Family Ranking] - RESOLVED, device-confirmed (2026-11-29, §604 + device addendum; bump 1.3.46/646).** Full record in History §604.
+- **D-591 [English Colloquial Register] - RESOLVED, device-confirmed (2026-11-29, §605 + device addendum; bump 1.3.46 -> 1.3.47).** Full record in History §605.
+- **D-592 [Blueprint Rollout] - RESOLVED (2026-11-29, §606; user call - the booking audit has no device surface, closure class D-585/D-586/D-587).** Full record in History §606.
+- **D-593 [Space Update Marker Signal] - RESOLVED, device-confirmed (2026-11-28, §584; implemented §583, v1.3.30/630).** Full record in History §583/§584.
+- **D-594 [Amber Space Marker Visual] - RESOLVED, device-confirmed (2026-11-28, §584; implemented §583, v1.3.30/630).** Full record in History §583/§584.
+- **D-595 [Space Long-Press Update Shortcut] - RESOLVED, device-confirmed (2026-11-28, §584; implemented §583).** Full record in History §583/§584.
+- **D-596 [Post-Install Green Flash] - RESOLVED, device-confirmed (2026-11-28, §584; implemented §583).** Full record in History §583/§584.
+- **D-597 [Pack Quality Ledger] - RESOLVED, device-confirmed (2026-11-28, §585-§587; implemented §585, v1.3.31/631).** Full record in History §585-§587.
+- **D-598 [Language Pack Row Display] - RESOLVED, device-confirmed (2026-11-28, §586/§587; implemented §586, v1.3.32/632 + §587, v1.3.33/633).** Full record in History §586/§587.
+- **D-599 [Pack Row Status Strings (32 Locales)] - RESOLVED, device-confirmed (2026-11-28, §586; implemented §586, v1.3.32/632).** Full record in History §586.
+- **D-600 [Core Measure Calibration (Basis Notice)] - RESOLVED, device-confirmed (2026-11-28, §588+§589; implemented §588, v1.3.34/634).** Full record in History §588/§589.
+- **D-601 [Fresh-Install Base-Quality Notice] - RESOLVED, device-confirmed (2026-11-28, §588+§589; implemented §588, v1.3.34/634).** Full record in History §588/§589.
+- **D-602 [Base-Notice Strings (32 Locales)] - RESOLVED, device-confirmed (2026-11-28, §588+§589; implemented §588, v1.3.34/634).** Full record in History §588/§589.
+- **D-605 [Alt Assignment Operator Relocation] - RESOLVED, device-confirmed (2026-11-30, §608 + device addendum, 1.4.12 -> 1.4.13).** Full record in History §608.
 - **D-606 [Learned-Caps Confirmation Chip] - IMPLEMENTED (§609) - NOT yet device-confirmed: ein als nicht-Nomen bekanntes
   Wort, das Groß gelernt wurde, bekommt seine eigene Bestätigung; die Ablehnung landet auf der Blacklist - nur in der
   großen Schreibweise, nie das kleine Stock-Wort.**
@@ -688,45 +636,7 @@ gelöst.** Device-Runde: größtenteils bestätigt (Chips, Kontraktionen, stille
   mid-count, Clear nimmt beide, Sweep räumt nur den Verjährten zwischen frisch/verjährt/legacy, leerer Sweep).
   Spec W-02/W-05-Addenda, Topics D-607-Zeile (Fußzeile geheilt: nächste freie D-608), History §610.
 
-- **D-608 [Installed-Language A-03 Routing] - RESOLVED, device-confirmed (2026-11-30, §611 + device addendum: der Nutzer-Zyklus auf 1.4.16/652 bestätigt die Runde - "Funktioniert perfekt", kein Irritant, nichts wieder geöffnet): die A-03-Klassifikatoren urteilen nur noch über
-  installierte Sprachen, und der minWords-Guard steigt 2 -> 3 - ein Zwei-Wort-Kontext im Listenpunkt („Test rin") routed nicht mehr nach
-  Englisch („run") und wird nicht mehr von einer nie installierten Sprache („Raum rin" als ROMANISCH) blockiert.**
-  Nutzer-Request (2026-11-30, nach der rin/run-Analyse-Sitzung): Geräte-Repro Google Notizen, Listenpunkt, Deutsch aktiv, der Editor exponiert
-  nur die eigene Zeile - „Test rin" committete „run", „Rin" am Zeilenanfang korrekt „Ein", „Raum rin" blieb unverbatim stehen, obwohl die Leiste
-  „ein" als ersten Chip zeigte. Die Vermutung des Nutzers („die letzten 5 Wörter kollabieren hier auf genau eines") traf es fast: der Kontext ist
-  `"$tokenContextBefore$typed"` - das noch unkorrigierte Token ist selbst das zweite Wort, und die Zeile hält nichts davor. Der zweite Call pinnte
-  das Design: eine nicht installierte Sprache darf den Foreign-Check nie gewinnen und die Autokorrektur nie blockieren („Ich habe Rumänisch nicht
-  als Sprachpaket installiert ... die Auto-Korrektur sollte nicht blockiert werden von einer Sprache, die ich nicht installiert habe"); Option A
-  (minWords 2 -> 3) ausdrücklich gebilligt. Das Setting sustainedLanguageSwitchThreshold=0 stellte sich als unrelated heraus (D-398: 0 schaltet
-  die Promotion komplett ab; der Classifier-Guard ist eine separate Konstante ohne Setting).
-  Messung (echte Profile, Harness-Form des GermanChatEvaluationTest, temporäre Diagnostik inzwischen entfernt): der Full-Asset-Klassifikator
-  (25 Sprachen, die meisten von niemandem installiert) wählte ENGLISH für „Test rin" bei 0,04 Konfidenz (EN-Store - dessen Dikt kennt „run" mit
-  4.295 - exakt das gemeldete „run"; das deutsche Dikt hat kein kleines „run", nur das Duden-Nomen „Run" mit 100, und der deutsche Pfad
-  korrigierte „rin" -> „ein" in jeder Verdrahtung mit hoher Konfidenz, auch mit gelerntem „run" ×33), ROMANIAN für „Raum rin" bei 0,02
-  (suppressAutocorrect=true - der Verbatim-Commit; die Chips kamen weiter vom deutsch gebliebenen Provider, deshalb Chip „ein" ohne Korrektur),
-  DUTCH für „gerade Test rin", NORWEGIAN für „let us go rin" - Gewinner springen bei nahe null Konfidenz durchs Alphabet, die Signatur einer
-  relativen Margin auf winzigen absoluten Distanzen über zu weitem Feld. Das D-106-Veto konsultiert dagegen längst nur installierte Sprachen -
-  der Classifier vor resolveDict() war die inkonsistente Hälfte.
-  Zwei Änderungen, beide exakt die Nutzer-Calls: (1) minWords 2 -> 3 (LanguageClassifier-Default, D-608-KDoc) - ein zweites Wort genügt nicht
-  mehr, denn es ist das zu korrigierende Token; der LanguageClassifierTest-Pin „ein zweites Wort hebt den Guard" wird zur D-608-Umkehrung
-  (zwei Wörter bleiben UNKNOWN/nicht-foreign, ein drittes hebt - „the quick over"). (2) rebuildLanguageClassifiers() im AdaptKeyService, gerufen
-  aus installStores: beide Klassifikatoren bauen aus `languageProfiles.filterKeys { it in providers.keys }` - die installierten Packs, dieselbe
-  Grenze wie das D-106-Veto. installStores ist der eine Punkt, an dem jede Installations-Änderung durchläuft (Bootstrap UND der D-280-Listener
-  bei Pack-Installation/-Entfernung im laufenden Betrieb), der Classifier re-scoped also im selben Moment wie die Stores; onCreate lädt das
-  (winzige) Profil-Asset vor dem ersten installStores und baut die Klassifikatoren nicht mehr selbst. Die kyrillische Sibling-Instanz behält
-  ihren CYRILLIC_LANGUAGES-Scope über dem Installiert-Filter - resolveDict()'s eigener providers.containsKey-Guard machte das Routing dort
-  längst installiert-bewusst, das Verhalten ist unverändert.
-  Verifikation am Repro (installiertes Feld {Deutsch, Englisch}): „Test rin", „Raum rin" (und „Rin") bleiben deutsch -> „ein"; echter
-  englischer Kontext („hey are you coming rin") routet weiter nach Englisch; „gerade Test rin"/„kleiner Raum rin" bleiben deutsch; mit dem
-  Installiert-Feld kann eine nicht installierte Sprache strukturell nie mehr gewinnen - die alte Suppress-Klasse ist unmöglich, nicht nur
-  unwahrscheinlich. Akzeptierter Trade-off, dokumentiert: ein dünner 3-Wort-Englisch-Kontext („let us go rin"), den das Vollfeld via
-  NORWEGISCH-Sieg + Suppression „löste", bleibt jetzt deutsch-konservativ (isForeign false bei nur zwei Profilen, Margin unter 0,15) - dieselbe
-  konservative Richtung wie §43 beim einzelnen Wort; längere echte Englisch-Kontexte (4+ Wörter) feuern weiter.
-  Tests: `InstalledLanguageRoutingTest` (neu, echte Profile, das Default-de+en-Installationsset: die drei Repro-Kontexte bleiben deutsch,
-  echtes Englisch routet weiter, das Installiert-Feld kann nie eine nicht installierte Sprache wählen), `LanguageClassifierTest` umgeschriebener
-  Pin (zwei Wörter blockiert, drittes hebt, D-608-Kommentar), german_chat_golden_set.tsv +3 silent_pinned-Treffer (rin allein / nach „Test" /
-  nach „Raum" -> „ein"). Topics D-608-Zeile (nächste freie D-609), History §611, Bump 1.4.15 -> 1.4.16 (651 -> 652).
-
+- **D-608 [Installed-Language A-03 Routing] - RESOLVED, device-confirmed (2026-11-30, §611 + device addendum, 1.4.16/652).** Full record in History §611.
 - **D-609 [First-Key Neighbour Confidence] - IMPLEMENTED (§612) - NOT yet device-confirmed: Ersttasten-Nachbar-Slips in ein gängiges
   Nomen werden ab Mittel still korrigiert („Ofeffer“ -> „Pfeffer“, spiegelbildlich q/w) - eine Kosten-1-Ersetzung, deren einzige Abweichung
   am ersten Zeichen liegt, bekommt +0,10 Vertrauen; der D-114-Fall „Virhin“ -> „Virgin“ (mid-word) bleibt strukturell ausgeschlossen, und der
@@ -762,52 +672,14 @@ gelöst.** Device-Runde: größtenteils bestätigt (Chips, Kontraktionen, stille
   `first-key-neighbour-confidence.md` (Umsetzung fertig, Geräteabnahme §7 offen), Topics D-609-Zeile (nächste freie D-610), History §612,
   Spec §36-D-609-Addendum, Bump 1.4.16 -> 1.4.17 (652 -> 653).
 
-- **D-612 [Acronym Canonical Restore: Any Casing] - RESOLVED, device-confirmed (2026-11-30, §613 + device addendum: der Nutzer-Zyklus auf 1.4.18/654 bestätigt die Runde - "Funktioniert", kein Irritant, nichts wieder geöffnet): der D-457-Akronym-Kanon-Restore greift bei
-  jeder getippten Schreibweise eines bekannten All-Caps-Eintrags - „Etf“/„Ter“/„Msci“ committen als „ETF“/„TER“/„MSCI“ statt halbgroß.**
-  Nutzer-Request (2026-11-30): klein getippt wird bereits still restored („etf“ -> „ETF“, D-457-followup), erst-groß getippt zeigte nur den
-  Chip und blieb halbgroß - und am Satzanfang traf es ohnehin jeden: der vorbewaffnete Shift (D-405/D-406) landet als Großbuchstabe im
-  Composing, `contextFor()` leitet daraus explicitFirstUpper=true, und der alte Gate (`!context.explicitFirstUpper`) übersprang den Restore -
-  die Unterscheidung „explizit vs. vorbewaffnet“ war im einen Boolean gar nicht darstellbar, der Restore wirkte faktisch nur mitten im Satz.
-  Die Autokorrektur-Pipeline war nie beteiligt: bestCorrections Kandidatenpool schließt fall-gleiche Kandidaten bewusst aus (ein reiner
-  Case-Rewrite ist keine Edit-Distanz-Korrektur), der Chip las die Kanon-Schreibweise direkt aus dem Store, der S-06-Pending-Preview
-  resolve-te still zu null (`capitalise(candidate) == input`), und der Commit fiel durch Regel 1 in uppercaseFirst - das nur das erste
-  Zeichen anfasst und niemals eine Mehrfach-Großschreibung rekonstruieren kann.
-  Die Abwägung machte der Nutzer selbst: der Revert (A-07/D-348) nimmt eine falsch angewandte Korrektur mit einer Geste zurück - die
-  Verpass-Klasse bei jeder Tippweise (seine „99 Fälle“) wiegt schwerer als die seltene bewusste Erst-groß-Schreibweise eines
-  akronymförmigen Eintrags (sein „1 Fall“: „Nato“ neben gelerntem „NATO“ wird jetzt ebenfalls restored). Die kanonische Schreibweise eines
-  All-Caps-Eintrags ist Wörterbuch-Daten, keine Casing-Entscheidung: Regel 1 regiert weiter jede Casing-Entscheidung darunter
-  (explicitFirstUpper -> upper im `when` unangetastet - ein expliziter Großbuchstabe wird nie kleingeschrieben), der bereits all-caps
-  getippte Token behält seinen D-404-Sinn (isAcronym(word) überspringt den Restore; der lowercaseFirst-Fallback mangelt weiter nie
-  „LLM“ -> „lLM“), und C-28-aus überspringt den Restore komplett (D-500) - mit ausgeschalteter Auto-Caps committet „llm“/„Etf“ als
-  getippt. Chip-Anzeige unverändert (der Kandidat ist schon all-caps); der S-06-Pending-Preview gewinnt gratis Parität - dieselbe
-  capitalise kündigt „Etf -> ETF“ jetzt VOR dem Commit an, der exakt das anwendet (vorher resolve-te er still zu nichts). Ein
-  revert-bestätigter Retry bypassed capitalise komplett (D-403/D-359-followup), der Revert hält.
-  Tests: `CapitalisationEngineTest` - der alte D-457-followup-Pin („Llm“ blieb „Llm“ bei expliziter Eingabe) by design invertiert zu
-  `D-612 the first-char-capitalised spelling of a learned acronym resolves to its real casing` („Llm“ -> „LLM“, explicit), plus
-  Mixed-Case-Nadel („LlM“ -> „LLM“); der D-500-Skip-Test bekommt die expliziten Hälften („Llm“ -> „LLM“ bei C-28 an, „Llm“ als getippt
-  bei C-28 aus). Kein anderes Pin betraf die geänderten Pfade - D-457-Hybrid-Pins, D-558/D-461-Regel-1-Pins, PendingPreviewTest
-  (injizierte capitalise-Lambdas) und die D-404/D-457-Pins des Providers grün. Suite grün (2.100 je Variante, 0 Fehler; die bekannte
-  Kotlin-Daemon-Stale-Handle-Klasse „Zugriff verweigert“, D-608/D-609-dokumentiert, traf die Release-Variant-Kompilate und wurde vom
-  daemon-losen Fallback beantwortet). Topics D-612-Zeile (nächste freie D-613), History §613, Spec §6-D-612-Addendum,
-  Bump 1.4.17 -> 1.4.18 (653 -> 654).
-
+- **D-612 [Acronym Canonical Restore: Any Casing] - RESOLVED, device-confirmed (2026-11-30, §613 + device addendum, 1.4.18/654).** Full record in History §613.
 - **D-613 [German Name Pair Marcin/Marvin] - IMPLEMENTED (§614) - data-only, NOT yet device-confirmed: "Marcin" (15, bare NOUN) fliegt raus, "Marvin" (400, NOUN,PROPER_NOUN) kommt rein - der v/c-Vertipper blockiert die Autokorrektur nicht mehr und korrigiert jetzt still zum gebündelten Namen.**
   Nutzer-Request (2026-11-30): beim Tippen von "Marvin" rutscht öfter das QWERTZ-nachbarliche c rein -> "Marcin", und nichts korrigiert; der Nutzer selbst verwarf die Abstuf-Alternative ("gewonnen wäre damit auch nichts") und ordnete Prüfung + Entfernung an. Datencheck vor der Änderung: "Marcin" war gebündelt (A-01 schützt das getippte Wort verbatim), "Marvin" dagegen GAR NICHT - damit war die D-473-Abstufe strukturell wirkungslos (die §44-Override-Quote von 500x erreicht ein gelernter Name mit Verstärkungszählung ab 1 nie), Entfernung war der einzige Hebel; das polnische Pack behält sein "marcin" (1076, PROPER_NOUN) - die wenigen polnischen Nutzer der deutschen Tastatur lernen den Namen lokal (Nutzer-Anruf).
   Die Ergänzung schließt die zweite Hälfte: getipptes "Marcin" ist jetzt unbekannt, und der Fuzzy-Suche fehlte sonst das Ziel - "Marvin" kommt bei 400 rein (ln(400)/ln(2000) ~ 0,788 >= Mittel 0,75 mit Puffer über dem exakten Floor 300, D-473-Präzedenz; Vergleichsband der 90er-Namen im Korpus: Mike 162, Dennis 89, Marvel 85). Kollisionsgeprüft VOR der Wertwahl: einzige Lev-1-Nachbarn "Martin" (2062; Ratio 5,2 -> 0,265) und "Marin" (63; Ratio 6,3 -> 0,297), beide weit unter jeder Silent-Bar (Aggressiv 0,70); QWERTZ-Konfusabel-Scan bleibt bei exakt null Silent-Paaren (403 chip-only, unverändert), D-586-Invariante unberührt.
   Data-only (D-567/D-577-Präzedenz, kein App-Bump): dict.tsv 184.223 -> 184.223 Zeilen (eins raus, eins rein, sortiert hinter "Base 400"), version.txt 61 -> 62, Pack neu gebaut und byte-identisch nach dem Entpacken verifiziert (Version 62 im Archiv), LanguagePackCatalog 61 -> 62 samt Kommentarblock. Tests: DeploymentPinsTest (D-588-Pins), PackQualityLedgerTest, LanguagePackCatalogTest, GermanChatEvaluationTest (Golden-Set über die echten Daten) - 21 Tests, 0 Fehler; quality_score --check grün.
 
-- **D-614 [Alt-Popup Selection Hysteresis] - RESOLVED, device-confirmed (2026-11-30, §615 + device addendum: der Nutzer-Zyklus auf 1.4.19/655 bestätigt die Runde - "Das hat funktioniert. Und der Default ist gut.", kein Irritant, nichts wieder geöffnet): die Selektion im Multi-Entry-Alt-Popup wird hysteretisch - ein leichtes Verschmieren über die Zellkante verschiebt die Selektion nicht mehr, erst jenseits der einstellbaren Schwelle (Slider 4-24 dp, Default 12) selektiert der Nachbar, und der Rückweg zur eben verlassenen Zelle braucht immer die Hälfte (fest 2:1, nie eine zweite Einstellung).**
-  Nutzer-Request (2026-11-30): "bei leichtem Verschmieren des Fingers soll erstmal nichts passieren; erst bei Überschreiten einer Schwelle darf der Nachbareintrag selektiert werden" - Default groß genug für unbeabsichtigtes Verwischen, klein genug für eine kleine gewollte Bewegung zum Nachbareintrag. Gemini schlug 12 dp Hinweg / 6 dp Rückweg vor, der Nutzer selbst die Eineinstellungs-Vereinfachung ("Damit es nicht zwei Einstellungen werden" - Rückweg immer die Hälfte); das Grenzen-Modell (Eindringtiefe relativ zur gemeinsamen Zellgrenze, nicht Gesamtweg ab DOWN) wurde in der Bewertung empfohlen und vom Nutzer vor der Umsetzung freigegeben.
-  Ist-Zustand: D-380 (Smear hält den Long-Press am Leben) und das D-198-Slop-Gate (~8 dp ab DOWN) filterten das Zittern, aber DANACH folgte die Selektion dem rohen Finger-x 1:1 (reine Enthaltensprüfung) - die ersten ~9 dp über die Zellgrenze flippten die Vorselektion stumm weg.
-  Umsetzung: `HorizontalLongPressPopup.resolveIndexWithHysteresis` (rein, getestet; `PopupSelection(index, cameFromIndex)`, `NO_CELL_SELECTED` geteilt mit dem D-520-Sentinel), View-Felder `popupCameFromIndex`/`popupAnchorIndex` (in openPopups drei Platzierungs-Zweigen gesetzt), updatePopupSelection reicht enterPx = dp(Einstellung), returnPx = enterPx/2; schnelle Mehrzellen-Slides laufen Zelle für Zelle mit je eigener Grenzen-Schwelle - die Selektion landet auf der tiefsten wirklich erreichten Zelle statt zu teleportieren; der D-520-Sentinel bleibt bis zur schwellenüberschreitenden Eindringtiefe ab der Ankerzelle (Gerade-Release committet weiter die Corner-Default). Pipeline wie das D-32-Muster: SettingsStore-Key `d614_alt_popup_hysteresis_dp` (inkl. Export-Order), RawSettings, Mapper-Clamp 4-24, Service-Verdrahtung `altPopupHysteresisDp`, SeekBarPreference (4-24, Schritt 1, Default 12) neben dem D-32-Delay, Titel/Summary in allen 32 Locales. 12 dp ~1,5x über dem System-Slop, ~15-30% einer Minimalzelle (40 dp), deutlich unter einer gewollten Nachbar-Bewegung (~32 dp ab Key-Zentrum).
-  Tests: `HorizontalLongPressPopupTest` +7, `SettingsMapperTest` +1; Suite grün (2.108 je Variante, 4.216 gesamt, 0 Fehler). Topics D-614-Zeile (nächste freie D-615), History §615, Spec L-05-D-614-Addendum, Bump 1.4.18 -> 1.4.19 (654 -> 655).
-
-- **D-615 [Explicit-Switch Layout Follow] - RESOLVED, device-confirmed (2026-11-30, §616 + device addendum: der Nutzer-Zyklus auf 1.4.20/656 bestätigt die Runde - "Funktioniert wieder", kein Irritant, nichts wieder geöffnet): der explizite Sprachwechsel nimmt sein Layout wieder mit - Space-Swipe DE->EN landet auf QWERTY, automatisch gewechselte Sprachen behalten das D-400-Pinning; Boolean-Setting, Default AN.**
-  Community-Finding (2026-11-30, Nutzer-Analyse im Chat vorab bestätigt): der D-400-Pin hatte auch den Layoutwechsel verschluckt, den der manuelle G-01-Space-Swipe vor D-400 immer vollzogen hat (QWERTZ -> QWERTY beim Wechsel Deutsch -> Englisch) - Kollateralschaden derselben Reparatur, nicht diskutierter Bestandteil: der D-400-Anlass war ausschließlich die Automatik (5 englische Wörter -> stilles QWERTY-Flip), und beide Wechselpfade liefen durch dieselbe `applyActiveLanguageToView()`. Nutzer-Entscheidung vor der Umsetzung (beide offenen Fragen mit Ja beantwortet): D-502 (frisch installiertes Sprachpaket wird aktiv) zählt als explizit, und der nicht-lateinische Override (Griechisch/Kyrillisch) bleibt vom Setting unberührt - physikalische Notwendigkeit, keine Präferenz.
-  Umsetzung: dritter Parameter `LayoutRegistry.kindFor(systemLocale, activeLanguage, explicit)` - `explicit = true` lässt im Latin-to-Latin-Fall das Layout der aktiven Sprache gewinnen (DE->EN = QWERTY, DE->FR = AZERTY, DE->DE unverändert QWERTZ), der Default `false` erhält das komplette D-400-Verhalten für jeden bestehenden Zwei-Argument-Call. Wie der Wechsel erreicht wurde, wandert als Bit neben die Sprache selbst (`ActiveLanguageStore.save(context, language, explicit)`/`loadExplicit`, Key `active_language_explicit`) - genau das hält die Semantik über Service-Restarts konsistent: explizit gewähltes Englisch bleibt nach Reboot QWERTY, auto-promotetes Englisch bleibt auf deutschem Gerät QWERTZ. Pre-D-615-Installationen lesen das fehlende Bit als false (konservative Richtung: exakter D-400-Pin, bis der nächste explizite Swipe es schreibt). Alle Schreibseiten setzen Feld+Store zusammen: `toggleLanguage()` explicit=true, D-502-Adoption in `LanguagePacksActivity` explicit=true (Nutzer-Entscheid 1), D-130-Promotion und Sprach-Entferner-Fallback explicit=false; `installStores()` übernimmt das Bit zusammen mit der Sprache. `applyActiveLanguageToView()` leitet ab aus `activeLanguageExplicit && settings.layoutFollowsExplicitLanguageSwitch`; ein neuer `applySettings()`-Hook leitet sofort beim Umschalten neu ab (Konvention der anderen Toggles). Der nicht-lateinische Override gewinnt mit oder ohne `explicit` - ein expliziter Wechsel nach Griechisch/Kyrillisch verhält sich exakt wie vor D-615.
-  Setting-Pipeline wie gehabt: Key `d615_layout_follows_explicit_language_switch` (inkl. Export-Order, thematisch neben D-398), RawSettings-Feld, Mapper-Pass-through, SwitchPreferenceCompat direkt unter dem D-398-Regler (Sprachbereich der Dictionary-Kategorie), Titel/Summary in allen 32 Locales.
-  Tests: `LayoutRegistryTest` +2 (explizit überschreibt den Pin in allen Latin-Kombinationen inkl. System-Englisch -> QWERTZ; Non-Latin-Override + Default=false-Pin), `SettingsMapperTest` +1, `SettingsStoreRoboTest` +1. Suite grün (2.112 je Variante, 4.224 gesamt, 0 Fehler). Topics D-615-Zeile (nächste freie D-616), History §616, Spec D-400/D-615-Addendum, Bump 1.4.19 -> 1.4.20 (655 -> 656).
-
+- **D-614 [Alt-Popup Selection Hysteresis] - RESOLVED, device-confirmed (2026-11-30, §615 + device addendum, 1.4.19/655).** Full record in History §615.
+- **D-615 [Explicit-Switch Layout Follow] - RESOLVED, device-confirmed (2026-11-30, §616 + device addendum, 1.4.20/656).** Full record in History §616.
 - **D-610 [Plain-Noun Noise Purge (de)] - IMPLEMENTED (§617) - Datenrunde, Pack 63, noch nicht gerätebestätigt: die D-504-Restklasse endlich gesweept - 116.389 plain-NOUN-Zeilen, 93.308 per Schild belegt, 20.637 Retags zu PROPER_NOUN, 968 belegte Drops.**
   Nutzer-Freigabe (2026-12-01) auf der Review-Liste scratchpad/d610_review_list.md; Zensus vor dem Sweep (Hausregel), Klassifikator v3 mit fünf Schilden (Wiktionary-Nomen 70.500, Komposita mit Fugen-Regel 12.006, Nominalisierungs-Suffixe 2.802, Lemma-Links 5.801, Genitive 499). Standard-Schicksal Unbelegtes: PROPER_NOUN-Retag, nie der Drop (Entscheidung 1 des Plans, bestätigt). Kleinbuchstaben-Band separat: 1.355 Tag-Fixes (waren->VERB, europäischen->ADJECTIVE - die Junk-Zeilen blockierten die echten Verb-Lemmas), 112 Schild-Renames (deutsche->Deutsche, meister->Meister, schütze->Schütze). Drops nur mit Einzelbeleg: EN-Rauschen >= 50 (479, inkl. The/New/University), römische Zahlen (28), Truncations (52), EN-Plural/Gerundium-Artefakte (75), Fragmente (25+). Kurat-Keeps gegen Schild-Lücken: KI, Risiken, Betracht, die -ung-Klasse, Demonyme (Warschauer-Klasse), Sojus, deutsche/en-Homographe (Hi/Hey/OK/eh/ah/rot/pi).
   Nachlauf-Klasse des Sweeps selbst (alle vom Gate auf dem ersten Lauf gefangen): 59 Waisen-Lemma-Links in gedroppte EN-Köpfe mitgedroppt, 508 Bigram-Zeilen nach D-584-Hygiene (78.254 -> 77.746), 3 legitime stille Paare aus den Renames (alge->Alte, maa->Max, beete->Beste) in die kuratierte D-586-Blacklist verschoben (runtime-inert: bekannte Wörter korrigiert nie). Verhalten heute neutral (nounLike gleich für beide Tags) - Golden Set Vorher = Nachher gepinnt; der Payoff ist der Kurven-Split D-611 hinter dem Phasen-Gate.
@@ -2798,21 +2670,7 @@ Docs-only - kein Code, kein Bump; Push fährt der Nutzer.
   emoji shows the glyph and opens the panel (after §532's isHiddenKey fix, whose first attempt wrongly hid
   the key in the emoji mode too).**
   See §531-§532, spec L-03 and C-27.
-- **D-506 [Basis-Paket-Hinweis] - IMPLEMENTED (2026-10-29, same session as D-504's data half; rides the same 1.2.92/588
-  release; a static text, so "device confirmation" is a glance): a "packs are a base" notice on the
-  language-packs screen, and the cleanup method moved into the contribution guide.** User request:
-  users must understand that missing words, unwanted corrections and glitches usually come from the
-  uncurated pack data, not from the app - true for every language today except German, bundled
-  English explicitly included - plus a call to improve one's own pack when able. Implementation is
-  deliberately tiny: one localized notice TextView under `d280_intro` in `activity_language_packs.xml`
-  (string `d506_pack_base_notice` - static text naming German as the only curated pack; if a second
-  language ever becomes curated, the string changes with it, no catalog plumbing for a one-bit fact),
-  present in all 32 string files (base English + 31 locales, AI drafts per the D-478 precedent), and
-  a new "Dictionary cleanup for pack maintainers (D-504)" section in
-  `AdaptKey-Language-Contribution-Guide.md` §3 documenting `dictionaries/clean_dict.py`'s workflow
-  for native speakers (noun-lemma shield, homograph-checked strays, hand-reviewed band,
-  report -> apply -> pack rebuild). No Kotlin code; locale consistency enforced by the existing test.
-  History §530.
+- **D-506 [Basis-Paket-Hinweis] - IMPLEMENTED (2026-10-29, rides the 1.2.92/588 release; a static text, so "device confirmation" is a glance): the "packs are a base" notice on the language-packs screen.** Full record in History §530.
 - **D-504 [Auto-Split entschärft] - RESOLVED (§529, v1.2.92), device-confirmed 2026-10-29: auto-split tuning - the A-05 split no
   longer scales with the autocorrect aggressiveness (own 0.90 bar + a 300 half floor make silent
   junk-half splits impossible) and the German dictionary lost its junk (4,033 rows dropped: uncommon
@@ -2820,35 +2678,8 @@ Docs-only - kein Code, kein Bump; Push fährt der Nutzer.
   strays; pack version 49). User device check: removed the learned "schmeißen", retyped it - stays
   whole, no split; the user closed the round on that basis, waiving the remaining §7 checklist items.**
   See §529, spec A-05's D-504 addendum and `AdaptKey-Plan-Auto-Split-Tuning.md`.
-- **D-503 [n-gram-Pinning] - RESOLVED, device-confirmed (§523-§526, v1.2.83-v1.2.86; fully confirmed 2026-10-27): an n-gram
-  continuation (bigram/trigram partner) that survives into continued typing keeps the first chip slots.**
-  Root cause: D-366's bonus re-weights only candidates already in the pool, and the mid-word pool is a
-  frequency-truncated prefix scan a mid-frequency partner never survives. Now pinned (strictly, case- and
-  umlaut-folded prefix matching, all matching partners) ahead of the ordinary ranking via
-  `orderedContinuations()`/`pinnedContinuations()` in `DictionarySuggestionProvider`, a `pinned` flag held
-  through `SuggestionController.update()/resort()` and `SuggestionMerger.merge()`. Two device re-reports
-  from the same evening, both fixed: (1, §525, v1.2.85) "Viele Grüße" - `ambiguousCasingChips()` treated
-  the pinned "Grüße" (`NOUN,VERB`, casing-ambiguous) like any ordinary candidate,
-  `excludeAmbiguousCasingWords()` stripped it and the dual-casing chips fell past the 8-slot cut; pinned
-  candidates are now exempt from the pull-out. (2, §526, v1.2.86) "Liebe gr" showed lower-case "grüße" -
-  the mid-word `capitalise()` re-derivation keyed on the typed prefix; `DisplayItem.pinned` now rides
-  through and both re-derivation gates (render + commit) skip pinned entries, so the canonical casing
-  from the bigram/learned entry is what shows and commits. Both device-confirmed 2026-10-27 ("Perfekt! So
-  lassen wir das"); the temporary AdaptKeySuggest diagnostic removed in v1.2.87. See §523-§526 and spec
-  S-07's D-503 addenda.
-
-- **D-503 follow-up [n-gram-Pinning] - RESOLVED, device-confirmed (§524, v1.2.84; confirmed 2026-10-27): after a function word there is no**
-  **pinning at all (Variant B, the left-side gate).** The user's own escalation of the original concern: not
-  only the bundled corpus bigrams flood the pinned slots - the *learned* tables accumulate article/function-
-  word bigrams without bound during ordinary use (n-grams never decay), so the flood grows with use. The
-  gate therefore asks only about the PREVIOUS word (`GermanRules.PINNING_STOPWORDS`: articles, demonstrative
-  determiners, prepositions incl. the fused contractions, conjunctions; pronouns and possessives deliberately
-  pinnable) via `LanguageRules.pinnedContinuationStopwords()` (default empty - other languages keep the
-  unconditional pinning). Bundled/learned continuation data untouched; ordinary ranking + D-366 bonus and
-  the blank slate unchanged. The originally sketched right-side-only filter (Variant A) was dropped - it
-  would have left the corpus-generic content words ("Stadt", "Zeit") pinned after articles and needed
-  per-source reasoning for the learned share. See §524 and spec S-07's D-503-followup addendum.
-
+- **D-503 [n-gram-Pinning] - RESOLVED, device-confirmed (§523-§526, v1.2.83-v1.2.86; fully confirmed 2026-10-27).** Full record in History §523-§526.
+- **D-503 follow-up [n-gram-Pinning] - RESOLVED, device-confirmed (§524, v1.2.84; confirmed 2026-10-27).** Full record in History §524.
 - **D-502 [Sprachwechsel sichtbar] - RESOLVED, device-confirmed (§521+§522, v1.2.81/v1.2.82; confirmed 2026-10-26): the G-01
   language switch is now discoverable.** Part 1 (§521, v1.2.81): a genuinely fresh language-pack install
   (never an update) selects that language in the keyboard immediately - `LanguagePacksActivity.importPack()`
@@ -2859,8 +2690,7 @@ Docs-only - kein Code, kein Bump; Push fährt der Nutzer.
   symbol/URL/email-mode space keys), and a space swipe with a one-language cycle is swallowed silently
   instead of toasting the already-active language.
 
-- **D-501 [Dark Theme folgt System] - RESOLVED as simplified (§527, v1.2.90; closed 2026-10-28 - on-device confirmation deliberately waived by the user): a Dark Theme that simply follows the system - no switch at all.** Originally requested 2026-10-26 as a three-way switch (System Default / Light / Dark); the user simplified before any code - nobody wants dark keys on a light system or vice versa, so the keyboard is dark exactly when the system is dark and there is deliberately no setting. The mode carrier is the plain `values-night/` resource qualifier (no preference key, no strings, no backup mapping): `values-night/colors.xml` overrides the differing tokens, identical-in-both-modes tokens stay absent (the pale-blue press flash, the trash pair, D-247's forget pair, the launcher brand colour). The D-24 overlay's three literals became resources first (`touch_model_fill`/`stroke`/`dot`); D-136's `isAppearanceLightNavigationBars` now derives from the creating configuration's uiMode instead of unconditional `true`; the live flip rides on the framework's input-view recreation on the configuration change, no preemptive machinery. Settings screens were already dark-capable via `Theme.Material3.DayNight`. Plan + palette table + device checklist: `AdaptKey-Plan-Dark-Theme.md`. One version bump for the whole feature (1.2.89 → 1.2.90/versionCode 586). The user waived the on-device check the same day (he did not want to put his system through the day/night flip exercise); the palette is declarative resource data and the only logic change is D-136's one flag line, so the feature is closed as implemented.
-
+- **D-501 [Dark Theme folgt System] - RESOLVED as simplified (§527, v1.2.90; closed 2026-10-28 - on-device confirmation deliberately waived by the user): the keyboard is dark exactly when the system is dark, via values-night/ only.** Full record in History §527.
 - **D-500 [C-28 Auto-Caps-Schalter] - RESOLVED (§537, v1.2.97), device-confirmed 2026-10-31 ("funktioniert wunderbar"): the C-28
   "Auto-capitalisation" switch (default on) directly above C-10 - the coarse, dumb gate mirroring the big
   keyboards' own toggles (Gboard/iOS/Samsung); off = no live Shift-arming anywhere and no linguistic
@@ -2869,18 +2699,7 @@ Docs-only - kein Code, kein Bump; Push fährt der Nutzer.
   `AdaptKey-Plan-D500.md` (CLOSED, device check done); spec's Auto-Capitalisation Switch section; full
   round in History §537.
 
-- **D-19/G-03 [Gesten-Schalter (externer PR #11)] gesture toggles (external PR #11) - RESOLVED (§520, v1.2.79/v1.2.80, adopted 2026-10-26).**
-  BISCLab's PR imported (cherry-picked, authorship preserved, each commit bumped per convention):
-  "Wischen zum Seitenwechsel" (`d19_surface_swipe`) turns the horizontal full-field page swipe off
-  (?123/ABC remains the only switch), "Nach unten wischen schließt die Tastatur"
-  (`g03_swipe_down_dismiss`) turns the dismiss off (an open extra row still closes; the system back button
-  remains). Both default on, both in the gesture category after the D-401 row, backup export/import
-  included, English + all 31 UI locales translated (`UiLocaleConsistencyTest` green). Gating sits at the
-  `GestureAction` dispatch (tap fallback) + `dismissKeyboardOrCloseExtraRow()`; G-01/G-02 and the D-488
-  chip reject-drag are unaffected. Spec addenda in G-01 (D-19 passage) and G-03; mapper/Robolectric tests
-  added; the D-89 feature catalog deliberately lists neither switch (see §520). Device-confirmed
-  2026-10-31 including the off states (on-state is behaviour-identical by construction).
-
+- **D-19/G-03 [Gesten-Schalter (externer PR #11)] gesture toggles (external PR #11) - RESOLVED (§520, v1.2.79/v1.2.80, adopted 2026-10-26).** Full record in History §520.
 - **D-499 [Slash ins Komma-Popup] - RESOLVED (§516, v1.2.75).** `/` re-added leftmost into the comma key's popup
   (`/ - , : ; _`, comma still pre-selected by value); `URL_SLASH_ALTERNATIVES` deliberately stays
   aliasing the comma list (user decision 2026-10-26 - the D-144 no-duplicate rule is consciously dropped,
@@ -3079,18 +2898,7 @@ Docs-only - kein Code, kein Bump; Push fährt der Nutzer.
   **layer switch, a long-press, a popup selection) now breaks G-05's double-tap pair - fast letter-Shift-letter-Shift**
   **typing no longer toggles the word's case; the second Shift acts as the ordinary toggle instead.** See §512 and
   spec G-05's D-489 addendum.
-- **D-487 [Dropdown-Prototyp verworfen] - WITHDRAWN and closed (2026-09-28, §510; user confirmed the c06 look as final): the inline `DropDownPreference` prototype was rejected on the**
-  **device; the existing `ListPreference` look (c06) stays the standard, so no other setting is converted.**
-  Original entry, kept for the record: convert other pick-one settings to inline dropdowns - the user was still to
-  choose which. Background: D-486 is the app's first `DropDownPreference` (a spinner in the row,
-  no dialog), a prototype (§509) the user wants to judge on the device before deciding. Today's other choices:
-  three `ListPreference` dialogs - `d389_learned_word_expiry_window` (forget unused words), `c04_highlight_color`
-  (its dialog is a bespoke coloured list, D-302, so a plain dropdown would lose the colour rendering and needs its
-  own thought) and `c06_llm_threshold` (mini-LLM) - and three `LabeledSeekBarPreference` sliders for ordered
-  intensity scales (`d353_autocorrect_aggressiveness`, `d352_auto_split_mode`, `d391_auto_merge_aggressiveness`),
-  which the user has not asked to change. Standing rules (memory): "none/off/never" always first; a dropdown for
-  unordered pick-one, a slider for ordered scales. Nothing to do until the user names the settings.
-
+- **D-487 [Dropdown-Prototyp verworfen] - WITHDRAWN and closed (2026-09-28, §510; user confirmed the c06 look as final).** Full record in History §510.
 - **D-486 [Raum unter der Tastatur] - RESOLVED and fully closed (§508 - §510, v1.2.70): the keyboard sat a gesture-bar-height too
   high on a Chinese phone without gesture navigation - a three-position "room below the keyboard" slider
   (None / Navigation bar / Automatic) as the last Layout entry, an automatic three-button detection, and
@@ -3098,44 +2906,9 @@ Docs-only - kein Code, kein Bump; Push fährt der Nutzer.
   the round 2026-10-31 ("bisher keine Klagen") - the phone's inset behaviour is fine in practice, closing
   the only-the-device-can-answer question about Automatic. See §508/§510 and spec §50.
 
-- **D-483 [Launcher-Label] - RESOLVED (§507, v1.2.67; reported 2026-09-28, device-confirmed 2026-09-28): the launcher label "AdaptKey Settings" is truncated and confusable**
-  **with the system Settings, reported by the Ukrainian MR tester - check every language, not just Ukrainian.**
-  Report: in Ukrainian the label becomes "Налаштування AdaptKey" and is cut to "Налаштуван…" in the app drawer,
-  so it looks like the system Settings app; suggestion: just "AdaptKey". Cause (checked in the code): the
-  launcher entry is `SettingsActivity` (`AndroidManifest.xml`, `MAIN`/`LAUNCHER`) and carries
-  `android:label="@string/settings_title"`, so the launcher label is the settings screen's own title, translated
-  into all 31 `values-xx` (the tester's Ukrainian one is `Налаштування AdaptKey`; German/Greek follow the same
-  pattern `Ρυθμίσεις AdaptKey`). `app_name` is already plain `AdaptKey` everywhere. Direction: set the
-  `SettingsActivity` label to `@string/app_name` for the launcher; if the in-screen title should stay
-  "AdaptKey Settings", set it in code (the theme is `NoActionBar`, so check where the title is actually drawn
-  first) or leave it as the plain name. Also decide what happens to the other 31 `settings_title` translations
-  (drop, or keep for the in-screen title only). Small, but touches the manifest and every locale file, so it
-  needs the user's go before starting.
-
-- **D-484 [Zurück-Pfeil (Einstellungen)] - RESOLVED (§507, v1.2.67; reported 2026-09-28, device-confirmed 2026-09-28): Settings sub-screens have no visible Back button.** Reported as
-  generally perceived as odd. There are 9 `AppCompatActivity` sub-screens (`BackupActivity`,
-  `BlacklistActivity`, `CalibrationActivity`, `CredentialsActivity`, `DiagnosticLogActivity`,
-  `FeatureOverviewActivity`, `LanguagePacksActivity`, `LearnedWordsActivity`, `Tier3ModelActivity`) below
-  `SettingsActivity` as the root, all under `Theme.AdaptKey`, which is `Material3.DayNight.NoActionBar` - no
-  action bar, so no up-arrow exists anywhere and only the system back gesture/button leaves a screen (a grep
-  found no `HomeAsUp`/`supportActionBar`/`NavigateUp` code at all). Direction: one shared mechanism, not ten
-  copies - e.g. a small helper/toolbar layout (`MaterialToolbar` with a navigation icon calling `finish()`, plus
-  the screen's title), applied to every sub-screen and taking the edge-to-edge inset handling the D-188 fix
-  already added per Activity into account; the app-wide `NoActionBar` theme keeps working. New accessibility
-  string for the arrow's content description in every `values-xx` (project rule, see memory). Note that
-  D-483's title question overlaps: whatever draws the screen title becomes the toolbar.
-
-- **D-485 [Kalibrierung: OK-Knopf] - RESOLVED (§507, v1.2.67; reported 2026-09-28, device-confirmed 2026-09-28): the calibration screen has no OK/Done button.** Seen in the
-  onboarding path (`OnboardingStep.CALIBRATION` opens `CalibrationActivity`), but it is the same screen as in
-  Settings. Nothing is actually missing functionally - choosing a style already persists immediately
-  (`previewAndConfirm` -> `persistPattern`) - it is only reassurance. Today the only way out is "Skip"
-  (`calibration_skip`, D-73: it silently applies TWO_THUMBS, so it is not a neutral "leave"), or the system
-  back. The risk to design around: an OK/Done that only calls `finish()` must not be confusable with "Skip"
-  (which overwrites the current style), so the label and behaviour need a decision - e.g. "Done" that just
-  closes and keeps whatever is selected, shown once a style has been chosen, and "Skip" only while nothing has
-  been chosen yet. Probably folds into D-484's Back button for the Settings path, but the onboarding path
-  still wants an explicit forward action. New string in every `values-xx`.
-
+- **D-483 [Launcher-Label] - RESOLVED (§507, v1.2.67; reported 2026-09-28, device-confirmed 2026-09-28).** Full record in History §507.
+- **D-484 [Zurück-Pfeil (Einstellungen)] - RESOLVED (§507, v1.2.67; reported 2026-09-28, device-confirmed 2026-09-28).** Full record in History §507.
+- **D-485 [Kalibrierung: OK-Knopf] - RESOLVED (§507, v1.2.67; reported 2026-09-28, device-confirmed 2026-09-28).** Full record in History §507.
 - **D-475 [Sauberer Lern-Fix (offen)] - OPEN, not started (2026-09-20): the "clean fix" for the touch-zone learning signal - needs its**
   **own design discussion before any code.** Background: D-474 (§497) adds a switch that freezes touch-zone
   learning, because the user found that drifting zones eventually *cause* the mistaps they were meant to
@@ -3161,82 +2934,8 @@ Docs-only - kein Code, kein Bump; Push fährt der Nutzer.
   raw-tap recording or the D-243 `rawTap` diagnostic lines. Until then D-474's switch is the on-device A/B
   tool (Reset calibration, then switch learning off).
 
-- **D-476 [Drum-zu-drum-Tag] - FIXED and device-confirmed (§500, v1.2.60; confirmed 2026-09-24): `Drum` was tagged bare `NOUN` in**
-  **the German dictionary and therefore auto-capitalised.** `dictionaries/de/dict.tsv` held `Drum 33 NOUN` and
-  `Drums 27 NOUN,OTHER` (lemma `Drum`) - both the English word (band/drum kit) from the Wikipedia corpus - and
-  no lower-case `drum` row, although German has a real lower-case adverb `drum` (= "darum": "sei's drum",
-  "Drum und Dran", "drum herum"). Fixed as recommended and agreed: `Drum` replaced by a lower-case `drum 33
-  OTHER` (the shape of `drin`/`drauf`/`drüber`), and `Drums` **removed entirely** (the user's call: it is only
-  the English plural of the word whose capitalised singular went). Checked before applying: no other row had
-  `Drum` as its lemma, no bigram mentions either form, and `drum` stays protected from autocorrect - its only
-  strong edit-distance-1 neighbour is `darum` (1023), 31x more frequent, well below A-01's ~106x override ratio
-  (the `dich`/`dir` check D-473 did). See §500.
-
-- **D-477 [Fusions-Metrik: Wortmodell] - FIXED and device-tested by the user (§498 v1.2.58 + §499 v1.2.59; confirmed 2026-09-20): the A-06/D-391**
-  **merge did not turn `"Na hbarn"` back into `"Nachbarn"` - four independent obstacles.** User
-  report: intending `Nachbarn`, the `c` tap landed as a space, giving `"Na hbarn"` (first reported as `"Nah
-  hbarn"`; the logs show `Na` + space + `hbarn`). The user enabled the merge (C-25 defaults to Off) and saw
-  identical behaviour on all three levels. Traced from two Diagnostics logs plus throwaway JVM probes against
-  the real bundled `language_profiles.tsv` and the real `dictionaries/de/dict.tsv` (probes deleted afterwards):
-  1. **A-03's foreign-language guard switched the fusion off - FIXED §498.** Log 1: `dictChoice
-     .suppressAutocorrect=true` for `typed="hbarn"`, `tokenContextBefore="Na "`. `LanguageClassifier
-     .isForeign("Na hbarn")` is true on the real profiles (Tagalog, confidence 0.15) - two words is barely above
-     `minWords = 2` and the typo itself tips it; the fusion was gated on `!suppressAutocorrect`. With a longer
-     context (`"Das sind meine Na hbarn"`) it is not flagged, so this bites mostly on the first two words of a
-     note. The fusion is now gated on `knownElsewhere`, the autocorrect toggle and the revert guard only.
-  2. **`hbarn` was a learned word - user-side, resolved.** `tryFuseAcrossSpace` returns null when the right token
-     is already recognised; log 1 showed `hbarn` as a next-word prediction (learned bigram) from earlier test
-     repetitions. The user forgot it (log 2 no longer offers it). Lesson for repeat tests: use a fresh typo.
-  3. **`applyFusion()`'s document check could never match - FIXED §498, found from log 2.** Log 2 (long context,
-     `suppressAutocorrect=false`, `hbarn` unknown) still did not merge. `applyFusion` compared
-     `getTextBeforeCursor(previousWord.length + 1)` with `"$previousWord "` while `hbarn` was still composing,
-     i.e. it compared the *tail of the composing token* (`"arn"`) with `"Na "` and silently abandoned every fusion
-     ever attempted. D-391's glue was never device-run or unit-tested (this project's Android-glue convention),
-     which is how it survived; my first probe covered `TokenRepair` only and wrongly implied the rest worked.
-     Now verifies `TokenRepair.fusionSpan(previous, typed)` = `"Na hbarn"`; new diagnostics report the candidate,
-     confidence, threshold and any abandonment.
-  4. **The confidence metric itself was far too strict - FIXED §499 by replacing it with the user's class model.**
-     `MergeConfidence` is pure absolute frequency (`ln(freq)/ln(300)`, nouns `/ln(8000)`), ignoring which of the
-     two tokens is unrecognised. `nachbarn` (freq 418, noun) scores 0.672 - only Aggressive (0.55) passes - and
-     D-391's own example `"Ar eitstag"` scores 0.322, clearing no level. **Correction of an earlier claim:** the
-     first measurement (61,186 spurious-space cases, "4.8 / 10.2 / 26.1 % pass") counted each dictionary word
-     once; weighted by how often words are typed (a real error hits a word in proportion to its usage) the
-     current metric lets through **53 / 67 / 83 %** at Cautious / Medium / Aggressive. The misses are mid- and
-     low-frequency words like `Nachbarn`, not the whole population. A first recommendation built on the
-     right fragment's length (C1-C3) was withdrawn on the user's objection - the dropped connector can sit
-     anywhere in a word, and it would have scored `au h` -> `auch` worst.
-     **The user's model, which the data supports:** classify the last two tokens by which of them is not a word.
-     Usage-weighted error mass (connectors `c v b n m`): both unknown **34 %**, left known / right unknown
-     **30 %**, left unknown / right known **23 %**, both known **14 %**; one-letter fragments (`au h`) are 32 % of
-     the mass. Coincidental-fusion rates per candidate pair: both unknown **0.000003 %** (2 of 6.25 M),
-     exactly one unknown **~0.001 %** (41 of 4.5 M, 18 of 1.2 M), both known **0.11-0.19 %** raw (real phrases such
-     as `der er`, `den er`, `war es`, `sei er`->`seiner`), but only **0.0026 %** (1 of 38,388 attested phrases,
-     1 of 90,000 random common pairs) once a both-known fusion additionally requires *fused frequency >=
-     min(part frequencies)*; that keeps 40 % of the both-known true errors by type, and 99.4 % of them are
-     unattested bigrams (an attested-pair veto costs nothing). One-letter fragments coincide ~1 % of the time
-     (`der e`, `in a`) and frequency alone does not separate them by type - the usage-weighted view (where
-     `auch` dominates) does. The connector set does not matter much: the whole bottom row `y x c v b n m` (what
-     the code uses) vs `c v b n m` (what T-05 names) differs by ~3 % of positives and 0-3 coincidences; `c v b`
-     alone would drop 60 % of the positives (`n`/`m` are common letters).
-     **Implemented (§499):** `MergeConfidence` and the numeric thresholds are gone. `tryFuseAcrossSpace()` returns
-     the raw evidence (`FusionCandidate`: fused word and frequency, `FusionClass` BOTH_UNKNOWN / ONE_UNKNOWN /
-     BOTH_KNOWN, one-letter flag, the parts' frequencies, attested-pair flag) and accepts an unrecognised
-     *left* token too; `AutoMergeAggressiveness.rejection()` decides per level - **Cautious** both unknown,
-     fused freq >= 30 (1,000 for a one-letter token); **Medium** at least one unknown, same floors; **Aggressive**
-     also both known, floors 10 / 300, and then only if the fused word is >= the rarer part's frequency and the
-     pair is not an attested bigram. Frequency is a degressive per-level floor (a junk-row guard), no longer
-     a score. The floors were tuned from the measurements above, adding one more set (unknown token x single
-     letter) to bound Cautious. Measured by the new `FusionEvaluationTest` (real dictionary; recall weighted by
-     usage): **recall Cautious 18.3 % / Medium 64.5 % / Aggressive 86.3 %**; **no level fused any of 38,388 real
-     attested phrases or 90,000 random common pairs**; coincidences over 582,000 unknown-token pairs: Cautious
-     0, Medium 5, Aggressive 8; over 46,400 single-letter pairs: 1 / 19 / 46. `Na hbarn` -> `Nachbarn` (one
-     unknown fragment) is accepted at Medium and Aggressive, refused at Cautious by design; `au h` -> `auch` at
-     Medium. **Known, accepted looseness (user's call, 2026-09-20):** Cautious misses `au h` -> `auch` because
-     `au` (357) is a real word; the fused word is ~380x more frequent than that part. A possible later
-     refinement - Cautious also allowing one known part when the fused word is >= ~100x its frequency - was
-     not measured or built; the user judged the gap too rarely noticeable to matter. Not adopted: a length-of-fragment bonus (arbitrary - the dropped connector can sit anywhere) and
-     the spurious space's tap position (see D-479).
-
+- **D-476 [Drum-zu-drum-Tag] - FIXED and device-confirmed (§500, v1.2.60; confirmed 2026-09-24).** Full record in History §500.
+- **D-477 [Fusions-Metrik: Wortmodell] - FIXED and device-tested by the user (§498 v1.2.58 + §499 v1.2.59; confirmed 2026-09-20).** Full record in History §498/§499.
 - **D-479 [Spurious-Space-Position nutzen (Idee)] - OPEN, idea only, deliberately not started (2026-09-20): use the spurious space's own tap position**
   **as soft evidence for the fusion.** In the user's logs the space tap sits at x = 434-436 while the `c` key's
   centre is ~427 (key pitch ~106 px), i.e. within a tenth of a key - a physical signal for *which* connector
@@ -3247,244 +2946,12 @@ Docs-only - kein Code, kein Bump; Push fährt der Nutzer.
   unnecessary if the class model (§499) works well - revisit only if device use shows the lexical evidence
   is not enough, e.g. ambiguous connectors.
 
-- **D-478 [UI-Übersetzungen (32 Sprachen)] - RESOLVED (§501-§503, 2026-09-20; the recommendation below on (1) was overruled by the user):**
-  **UI-string localisation was still written as "DE/EN/EL" although ~31 languages exist.** Source of the habit: spec N-01 ("localised into English and Greek in
-  addition to German") and every §-entry since (`values`/`values-de`/`values-el`, ~334 strings each) - it
-  predates D-280's language packs and was never revisited. Two questions: (1) should the UI be translated into
-  the other ~28 languages, and (2) should those strings live in the language packs. Recommendation: (1) only
-  via community translation, not by the maintainer/assistant writing unreviewed machine translations for ~28
-  languages - the same native-review problem as the D-280 language-pack backlog item, but on user-facing
-  chrome; Android already falls back to English per missing string. (2) No: the UI language follows the
-  *system* locale, and the language-pack download screen is itself UI, so packs cannot carry the strings
-  needed to fetch them; XML `@string` references in preference screens/layouts are also resolved by the
-  framework from APK resources, so pack-hosted strings would need a custom resource layer behind every
-  `getString`/XML reference. Shipping `values-xx` in the APK (Weblate-style, as F-Droid apps usually do) is
-  the workable route. Cleanup to do on go: rewrite N-01 to state the real policy (English default; German and
-  Greek maintained by the maintainer; any other locale community-contributed as `values-xx`, never a
-  language-pack concern) and replace the implicit "always write all three" habit with that explicit, narrower
-  rule. **Outcome:** (2) stood - UI strings stay in the APK, never in the packs. (1) went the other way: the
-  user judged AI-written drafts good enough and a grown community the right review mechanism, so every
-  language the app supports now gets a `values-xx` translation (drafts by Claude, no review by his wife or
-  anyone else asked for), N-01 was rewritten accordingly, the standing rule lives under "Notes / gotchas"
-  and in the assistant's memory, and `UiLocaleConsistencyTest` enforces it (§502/§503). Follow-up still open:
-  the F-Droid store listing (`fastlane/metadata/android/<locale>/`) only exists for en-US/de-DE/el-GR - to be
-  translated from the same drafts in its own round.
-
-- **Three long-standing gaps named only in narrative history entries, never previously tracked here -**
-  **ALL THREE NOW RESOLVED (same session, 2026-09-06).** Recorded here specifically so this section (whose
-  whole purpose is "a future session does not have to rediscover them") does not itself become the thing
-  that causes rediscovery:
-  1. **Turkish's dotted/dotless İ/I capitalisation** ("a real, still-open design question for
-     `CapitalisationEngine`", named at the end of D-449) - resolved by D-449-followup's `CasingRules` seam
-     + `TurkishCasingRules`. See §438 (v1.1.77).
-  2. **`language_profiles.tsv` (A-03 trigram detection) never built for any of the 17 D-450-round**
-     **languages** ("an accepted, named gap" repeated in every one of their own §422-§437 entries) -
-     resolved: `dictionaries/build_language_profiles.py` (a real, committed builder this time, not a
-     throwaway script) built profiles for all 17 from their own real `dict.tsv` corpora. See §439 (v1.1.78).
-  3. **Serbian's missing Cyrillic keyboard layout** ("the one explicitly deferred exception" from the
-     18-language D-450 round) - resolved: `keyboard/SerbianLayout.kt`, researched against the real Microsoft
-     `KBDYCC` standard, plus the first real Serbian language pack. See §440 (v1.2.0).
-
-- **Cyrillic-vs-Cyrillic auto-detection - RESOLVED (§446, v1.2.6).** Originally added §441 (v1.2.1) as a
-  deliberate, named gap; prerequisite (1) tracked as partially satisfied through §442-§445 (v1.2.2-v1.2.5).
-  Closed for real once the user explicitly asked for it with Serbian's own profile built specifically to
-  unblock it (the one remaining missing piece). See §446's own "Current State" entry for the full
-  implementation; recorded here only so this section's own history of the gap ends with its resolution,
-  not with a since-superseded "still not started."
-
-- **`seedBundledBlacklist`'s cross-language-confusables set (A-04, `due`/`sue`/`ddr`/`aks`) - CLOSED BY**
-  **DESIGN (2026-09-04, no code change - user's own explicit call).** Found while auditing every place that
-  does *not* route through the active-language pipeline (history §210's own D-287 fix) - deliberately scoped
-  to German today (that is the only curated list that exists), not a bug in the D-287 sense. Previously
-  framed as "revisit once a second language's own confusables are curated," implying this same German set
-  would eventually generalise across languages - the user corrected that framing directly: it must stay
-  German-only permanently, and any other language's confusables are that language's own separate curation
-  effort, not an extension of this one. Re-verified directly in code before closing, not assumed:
-  `seedBundledBlacklist()` is only ever called with `newStores[Language.GERMAN]`
-  ([AdaptKeyService.kt:946](app/src/main/kotlin/de/froehlichmedia/adaptkey/AdaptKeyService.kt:946)), reading
-  `LanguageRulesRegistry.rulesFor(Language.GERMAN).bundledConfusablesBlacklist()`; every other language
-  resolves to `NoOpLanguageRules`, whose `bundledConfusablesBlacklist()` returns `emptySet()`
-  ([LanguageRules.kt:114](app/src/main/kotlin/de/froehlichmedia/adaptkey/language/LanguageRules.kt:114)) - no
-  cross-language leak exists structurally, since the call site is hardcoded to German and carries no
-  `Language` parameter at all. The Language Contribution Guide's own §5 item 7 (confusables/keyboard-adjacency
-  risk scan) already describes the right shape for a future language's own independent scan - not touched by
-  this closure, since it was never about extending the German list either. Nothing left to track here.
-
-- **D-402/D-306-followup/D-345/D-330-followup/D-367 [Wörterbuch-Cleanup-Paket] - ALL COMPLETE (§301 v1.0.54 + §302 v1.0.55 + §303**
-  **v1.0.56 + §304 v1.0.57); the entire originally-agreed combined bundle is now closed.** Originally agreed
-  to bundle D-402/D-306-followup/D-345/D-330-followup/D-367/D-368 into one combined cleanup round since they
-  all touch the same `dict_de.tsv` rebuild/version-bump/pack-republish cycle - D-368 (homograph tagging) was
-  finished separately across its own eight rounds (see its own bullet below). §301 handled the noise-removal
-  side ("Mülltrennung", fully automatic per explicit user request): `Mur`/`BDI`/`Dee` and the four genuine
-  corpus-tokeniser split-artefacts removed outright, plus 344 more via a systematic probe (see §301/history).
-  §302 handled the rest of D-402's missing-word list plus D-367's `natürlich`-family frequency fix (see
-  §302/history). §303 closed three more items: `"Stk."` recognition (a **code** fix -
-  `Abbreviations.kt`'s `GERMAN` set, not `dict.tsv` - plus the bare word `"Stk"` was separately missing from
-  the dictionary too, added alongside); confirmed `Robotische`/`Scheiße`/`Traditionell`/`Beugungen`'s bad
-  splits are now structurally impossible as a side effect of §301's noise removal (no action needed); and
-  `"Wegerecht"`->`"we"`+`"gerecht"` fixed directly by adding `"Wegerecht"` itself rather than chasing the
-  original report's stale "`we` only exists via the English dictionary" explanation (no English pack ships
-  in this project at all - `"We"` 203 sits directly in the German dict with unclear-but-not-confirmed-noise
-  status, left alone). §304 finished D-330-followup itself: computed every real keyboard-adjacent
-  single-substitution collision across all six possessive determiners' full declension paradigms (36 forms)
-  using the app's own real `KeyboardProximity.kt` grid and `CorrectionConfidence`'s live formula - found only
-  one genuine risk (bare `dein` vs `sein`, the originally-flagged case), fixed it, confirmed nothing else in
-  the family needs touching. D-306-followup and D-345's own probes are superseded by §301's broader one - not
-  provably exhaustive for every noise pattern, but the best done so far; treat any future noise report the
-  same way rather than assuming it's exhaustive.
-  - **D-368 (case-neutral homograph tagging) - COMPLETE, eight rounds done** (§294-§300, v1.0.47-1.0.53):
-    **210** words retagged `NOUN,VERB` total - the three originally-confirmed cases (`stelle`/`sage`/`weg`),
-    26 further weak-verb-1st-person-singular-vs-noun candidates (singular and plural), the nominalised
-    infinitive `lachen`/`Lachen` (added on the user's own redirection from a dead-end `lache`), and - rounds
-    3-8 - **180 more found via a real, systematic scan of the whole dictionary** rather than a recalled list
-    (see below). The systematic scan itself is now finished end to end (see below) - nothing further remains
-    open for this specific homograph pattern.
-    `dank` gained a `NOUN` tag alongside its existing `OTHER` (the reverse direction - the noun reading was
-    untagged, not the verb one). Pack rebuilt/republished each round, confirmed zero code change needed.
-
-    **Method, worth recording precisely since it changes how any future continuation should work**: every
-    `NOUN`-tagged entry checked against a hypothesised weak-verb infinitive (`+"n"`/`+"en"`) - 87,985 entries
-    checked, 10,013 mechanical hits, but the overwhelming majority were false positives explained by a noun's
-    own regular dative-plural form (formally identical in spelling to a weak-verb infinitive - not
-    mechanically distinguishable from spelling alone; a later attempt to build an automated "own-plural"
-    filter for this was tried and **failed** - `Krieg`/`kriegen` is a confirmed-real verb collision, but
-    `Krieg`'s own regular plural `Kriege` also exists, so the filter would have wrongly discarded it too - the
-    two facts are independent and cannot be told apart from spelling alone without a real morphological
-    analyser this project does not have). Reviewed in frequency bands, each against `CorrectionConfidence`'s
-    own live `NOUN_REFERENCE_FREQUENCY` (2000.0) as the starting anchor - not the removed, historical
-    `MIN_AUTOCORRECT_CANDIDATE_FREQUENCY`/300 this session had cited from memory early on and confirmed no
-    longer exists in the code: ≥2000 (204 candidates, 30 confirmed, ~15% hit rate), 500-1999 (717 candidates,
-    16 confirmed, ~2.2%), 300-499 (524 candidates, 10 confirmed, ~1.9%), 200-299 (501 candidates, 11
-    confirmed, ~2.2%), 50-199 (2,803 candidates, 39 confirmed, ~1.4%), 20-49 (2,743 candidates, 38 confirmed,
-    ~1.4%), 10-19 (2,017 candidates, 23 confirmed, ~1.1%), 5-9 (504 candidates, 13 confirmed, ~2.6%) - and
-    nothing at all below frequency 5. The hit rate fell sharply once below the ≥2000 tier but held **flat**
-    (roughly 1.1-2.6%) across every band all the way down to the bottom, confirming - now conclusively, not
-    just hypothesised - that the own-plural artefact is a grammar property, not a frequency one. **The
-    mechanical scan is complete**: every band down to where it stops finding candidates at all has been
-    reviewed. The candidate lists themselves are not persisted anywhere in the repo (regenerated ad hoc each
-    round, discarded after use); if the dictionary content changes materially in the future, re-running the
-    same scan from scratch would be the way to check for new candidates, not resuming from a saved list.
-
-    **The nominalised-infinitive follow-up - RESOLVED, mostly before anyone got round to it (§478).** The
-    user's own deferred ask ("später können wir dann die anderen Beugungsformen davon und von anderen
-    Wörtern hinzufügen") named `lachen`/`Lachen` as the single worked example, with `essen`/`Essen`,
-    `leben`/`Leben` and others left open. Checked directly rather than assumed: `Lachen`, `Essen`, `Leben`
-    and `Denken` all already carry `NOUN,VERB` today. §478 then closed the general case the ask was really
-    about - every remaining pure-noun row colliding with an attested verb form was found and retagged, and
-    the candidate scan now runs out at 0. Nothing specific to nominalised infinitives is left.
-
-    Still not an exhaustive sweep of the whole ~210k-row combined dictionary for every possible homograph
-    *type* (only the weak-verb-infinitive-vs-noun pattern has been systematically scanned at all) - that
-    remains its own, much larger future project (same "needs better tooling" shape as D-306-followup).
-
-  - **German `VERB` tagging - REWRITTEN 2026-09-08 (§478/D-461); the previous text here was materially**
-    **wrong and had been since §322.** It claimed the dictionary "carried zero `VERB` tags anywhere" and
-    that `gehen`/`kommen`/`haben`/`können`/`machen`/`sprechen` were tagged `OTHER`. That described the state
-    *before* the §306-§315 verb-retagging sweep and §322's Wortfamilien project, and was never revisited
-    afterwards; a reader acting on it would have drawn the wrong conclusion about the whole dictionary.
-    Measured directly (2026-09-08, after §478): **10,712 VERB-bearing rows, 1,372 of them `NOUN,VERB`**, and
-    every one of those six verbs is `VERB`-tagged. Never quote this paragraph's numbers from memory either -
-    re-derive them with `awk -F'\t' '$3 ~ /(^|,)VERB(,|$)/' dictionaries/de/dict.tsv | wc -l`.
-
-    What *is* still true, and is the useful part to carry forward: **no code path anywhere reads `VERB` to
-    make a decision.** Every consumer asks only `contains(NOUN)` / `contains(PROPER_NOUN)` / "are all tags
-    noun-ish" - `CapitalisationEngine` (§6), A-05's own not-both-nouns split gate, and
-    `CorrectionConfidence`'s `isNounLike`. So `NOUN,VERB` and `NOUN,OTHER` are behaviourally identical
-    today; D-368's retags were never "tagging verbs", they were flipping `isPureNoun` to false. A future
-    feature that genuinely wants to read `VERB` should first check coverage rather than assume it: of
-    14,373 single-word infinitives in `wiktionary_verben.tsv` only 2,250 have their infinitive in
-    `dict.tsv` at all, and 114,162 conjugated forms are absent entirely - see the separate B1/B2 bullet
-    below for the measured cost of closing that.
-
-  D-402's own original convention (list every candidate for explicit user confirmation before touching the
-  file) was the default until §301, where the user explicitly asked for the noise-removal pass specifically
-  to run fully automatically instead, with a summary only at the end - not a standing change to the
-  convention, just this one round's explicit instruction. Default back to per-candidate confirmation for any
-  future round unless told otherwise again.
-
-- **D-306's [Wörterbuch-Tagging-Fix] dictionary cleanup only removed *untagged* entries (missing part-of-speech) - RESOLVED for**
-  **German by §301's broader sweep (v1.0.54).** D-306 itself did not attempt a broader sweep of entries that
-  carry a valid tag but are still dubious (foreign proper nouns, obscure fragments) the way "til" itself was
-  before its manual fix - a narrow probe at the time (short, low-frequency, `OTHER`-tagged German entries)
-  turned up ~490 further candidates, never individually reviewed. §301 regenerated that same style of probe
-  (1,061 candidates, same short/low-frequency/pure-`OTHER` shape) and reviewed every one individually,
-  removing 348 confirmed noise entries including `"fir"` (12, `NOUN,OTHER`) itself, which was confirmed back
-  in 2026-07-28 (history §242) to block `"fir"` -> `"dir"` autocorrect the same way `"til"` once did. Not
-  claimed to be a provably exhaustive sweep of the whole ~210k-row combined dictionary for every possible
-  noise pattern - only English's original D-306 pass and German's §301 probe have been done; if this class of
-  false-positive split is reported again (for German or any other bundled language), treat it the same way
-  rather than assuming §301 caught everything.
-
-- **D-441 [Französisch-Pack] - RESOLVED (§413 + §415, v1.1.54): D-314's AZERTY geometry now has a real `dictionaries/fr/`**
-  **pack behind it - the full one-shot pipeline from the Language Contribution Guide's own §8, run end to**
-  **end on explicit user request to see how well it works, fully autonomously.** §413's first pass (12,000
-  words from a small OpenSubtitles-derived list) was explicitly rejected by the user as too thin and not
-  a real run of the guide's own pipeline - §415 redid it properly against a real French Wikipedia dump
-  (80,000 articles, 136.8M real tokens, capped for this machine's real memory headroom - see §415 for the
-  two real bugs, a memory leak and a performance bug, found and fixed along the way) merged with real POS
-  data from kaikki.org's French Wiktionary extract (402,395 entries). See §413/§415 in Current State for
-  the complete build method, real numbers, and every deliberate scope cut. Final: `dict.tsv` (208,204
-  words, real corpus frequencies + real POS, not heuristic-guessed), `bigram.tsv` (984,792 rows, the same
-  real dump corpus), `hints.tsv`/`diacritics.tsv`/`abbreviations.tsv` (French's own, not a German reuse),
-  `FrenchRules` (`LanguageRulesRegistry`), one `LanguagePackCatalog` entry. **A genuinely new, structural
-  finding surfaced along the way, not specific to French**: §6 rules 3/4 (automatic noun capitalisation)
-  are not gated by `Language` anywhere in `CapitalisationEngine` - see the D-441 addendum to spec §6.
-  D-442 (§414) made `KeyboardProximity` layout-aware, unblocking a real AZERTY confusables scan (994
-  candidates found) - left un-curated (`bundledConfusablesBlacklist()` stays empty for French) since
-  several are genuine French abbreviations this round's own non-native judgement could not confidently
-  separate from noise; see `FrenchRules`'s own KDoc. **Not yet done, flagged honestly per the guide's own
-  step 11**: no native French speaker has sanity-checked the output yet - real corpus scale now, but still
-  a "pretty good" pipeline pack, not native-reviewed quality, and should not be treated as ready to
-  publish without that review. **D-444 (§417, v1.1.56): the POS-tagging source above (kaikki.org's French**
-  **Wiktionary extract, 402,395 entries) turned out to be the wrong, thinner one** - the *English*
-  Wiktionary's own coverage of French, not French Wiktionnaire's own native edition (714.6MB vs. 56.5MB, a
-  12x gap) - found when directly asked "why is the French one so small?". Rebuilt from the correct source
-  with real Wortfamilien lemma-linking added (previously entirely absent) - see §417/`AdaptKey-History.md`'s
-  own D-444 entry for the full account, including two more real bugs found and fixed along the way. `dict.tsv`
-  208,204 -> 373,700 rows. Still not native-speaker reviewed - this fix is a real quality improvement, not a
-  substitute for step 11.
-
-- **D-443 [Spanisch-Pack] - RESOLVED (§416, v1.1.55): first Spanish `dictionaries/es/` pack, built fully autonomously and**
-  **directly to the real-corpus/real-lexicon method D-441-followup ended up on - no intermediate/heuristic**
-  **pass this time, per explicit user instruction.** Spanish needed neither a new keyboard geometry (already
-  QWERTY) nor a new trigram profile (already in `language_profiles.tsv` since D-280), so this round is
-  dictionary/hints/diacritics/abbreviations/rules content only, same shape as D-441's own second half. See
-  §416 in Current State for the complete build method, real numbers, and every deliberate scope cut. Final:
-  `dict.tsv` (233,636 words, real Wikipedia-dump frequencies + real kaikki.org Wiktionary POS),
-  `bigram.tsv` (732,856 rows, same real dump corpus), `hints.tsv`/`diacritics.tsv`/`abbreviations.tsv`
-  (Spanish's own, not reused from German/French), `SpanishRules` (`LanguageRulesRegistry`), one
-  `LanguagePackCatalog` entry. D-441's own structural finding (§6 rules 3/4 not `Language`-gated) was
-  actively re-checked against Spanish's own real name/common-noun collisions (`sol`/`paz`/`victoria`/`luz`
-  and more, per explicit user instruction to search for this pattern specifically rather than only trust the
-  mechanical rule) and confirmed working correctly. `dictionaries/confusables_scan.py` ran directly (Spanish
-  already had `KeyboardProximityQwerty`, no D-442-style prerequisite needed) - 625 candidates found, reviewed
-  by hand, left un-curated (`bundledConfusablesBlacklist()` stays empty) for the same "cannot confidently
-  separate a genuine short Spanish word/abbreviation from corpus noise without native fluency" reason
-  French's own AZERTY scan gave; see `SpanishRules`'s own KDoc. **Not yet done, flagged honestly per the
-  guide's own step 11**: no native Spanish speaker has sanity-checked the output yet - real corpus scale and
-  a real lexicon from the very first pass this time (unlike French's own two-round history), but still a
-  "pretty good" pipeline pack, not native-reviewed quality, and should not be treated as ready to publish
-  without that review. **D-444 (§417, v1.1.56): the POS-tagging source above (kaikki.org's Spanish**
-  **Wiktionary extract, 809,603 entries) turned out to be the wrong one too** - `kaikki.org/dictionary/
-  Spanish/` (91MB) is the English Wiktionary's own coverage of Spanish, not `kaikki.org/dictionary/
-  downloads/es/es-extract.jsonl.gz` (99.3MB), Spanish Wiktionary's own native edition - a smaller gap than
-  French's own 12x one, but the same wrong file regardless, found the same session French's was. Rebuilt
-  from the correct source with real Wortfamilien lemma-linking added (previously entirely absent, contrary
-  to this bullet's own original "likely already covered incidentally" guess above - checked directly this
-  time, it was not) - see §417/`AdaptKey-History.md`'s own D-444 entry for the full account, including two
-  more real bugs found and fixed along the way (one shared with French's own round, one French-specific).
-  `dict.tsv` 233,636 -> 419,571 rows. Still not native-speaker reviewed - this fix is a real quality
-  improvement, not a substitute for step 11.
-
-- **`KeyboardProximity` hardcoded to QWERTZ - RESOLVED by D-442 (§414, v1.1.53).** Found while building**
-  **French's D-441 language pack; fixed properly and generally the same session, on explicit user**
-  **instruction, not merely patched for AZERTY alone.** Now a real interface
-  (`KeyboardProximityQwertz`/`Qwerty`/`Azerty`/`Greek`, one object per `LayoutKind`) with a
-  `KeyboardProximityRegistry` resolving the right one per active layout, threaded through
-  `DictionarySuggestionProvider` the same way `LanguageRules`/`DiacriticFolding` already are. Every
-  neighbour-typo correction signal (D-28/D-38/S-09) now genuinely scores against the layout actually being
-  typed on. See §414 for the full mechanism.
-
+- **D-478 [UI-Übersetzungen (32 Sprachen)] - RESOLVED (§501-§503, 2026-09-20; the recommendation below on (1) was overruled by the user).** Full record in History §501-§503.
+- **D-402/D-306-followup/D-345/D-330-followup/D-367 [Wörterbuch-Cleanup-Paket] - ALL COMPLETE (§301 v1.0.54 + §302 v1.0.55 + §303 v1.0.56 + §304 v1.0.57); the entire originally-agreed combined bundle is now closed.** Full record in History §301-§304.
+- **D-368 (case-neutral homograph tagging) - COMPLETE, eight rounds done (§294-§300, v1.0.47-1.0.53): 210 words retagged NOUN,VERB total.** Full record in History §294-§300.
+- **D-306's [Wörterbuch-Tagging-Fix] dictionary cleanup only removed *untagged* entries (missing part-of-speech) - RESOLVED for German by §301's broader sweep (v1.0.54).** Full record in History §301.
+- **D-441 [Französisch-Pack] - RESOLVED (§413 + §415, v1.1.54): the first real dictionaries/fr/ pack.** Full record in History §413/§415.
+- **D-443 [Spanisch-Pack] - RESOLVED (§416, v1.1.55): the first Spanish dictionaries/es/ pack, built fully autonomously.** Full record in History §416.
 - **D-442's [Konfusables-Scan Englisch] own English confusables-scan side-effects - BOTH RESOLVED (§457, v1.2.17).** The
   frequency-correction backlog (121 real auto-apply-risk pairs, fixed) and the `en/dict.tsv` noise audit (140
   bogus generator-artifact entries removed, 1 retagged) were both closed in one round - see §457 in Current
@@ -3493,10 +2960,7 @@ Docs-only - kein Code, kein Bump; Push fährt der Nutzer.
   frequency-bump sizes needed to clear it fully turned out grossly disproportionate to these words' actual
   corpus rarity.
 
-- **D-280/D-281 [Spracharchitektur] follow-up - RESOLVED, all four languages now have real, hosted packs.** `SPANISH` moved out
-  via D-443 (§416); `PORTUGUESE` via D-445 (§418); `ITALIAN` via D-446 (§419); `DUTCH` via D-447 (§420) - see
-  those rounds for the real packs now built and hosted, all eight `Language` enum entries other than
-  `UNKNOWN` now covered. Separately, the Python script that originally built `language_profiles.tsv` (A-03's
+- **D-280/D-281 [Spracharchitektur] follow-up - RESOLVED, all four languages now have real, hosted packs (SPANISH via D-443/§416, PORTUGUESE via D-445/§418, ITALIAN via D-446/§419, DUTCH via D-447/§420).** Full record in History §416-§420. Separately, the Python script that originally built `language_profiles.tsv` (A-03's
   trigram classifier data) is not in this repository - reconstructing it is only needed if a future language
   falls outside the eight already covered there.
 
@@ -3525,24 +2989,7 @@ Docs-only - kein Code, kein Bump; Push fährt der Nutzer.
   Modell". Possible optimisation once latency is measured: ABI splits/app bundle so each device only pulls its
   own native lib (~18 MB arm64).
 
-- **D-330-followup [deine-Registerkorrektur] - RESOLVED by §304 (v1.0.57).** D-330 itself fixed `deine`/`deiner`/`deinen`/`deinem`/
-  `deines` against their `seinX` counterparts; the bare, uninflected `dein` was found showing the identical
-  register-skew ratio too late to fold into that round, and was left open pending a full audit. §304 did that
-  audit properly: not just `dein`/`sein`, but every declined form of all six German possessive determiners
-  (36 forms total) checked against every other via the app's own real keyboard-adjacency grid and its current
-  (D-353, log-scaled - the flat "100x `KNOWN_WORD_OVERRIDE_RATIO` bar" this bullet used to describe is stale)
-  confidence formula. Result: `dein` (139 -> 550) was indeed the only real risk in the current data; every
-  other pairing, including the already-fixed suffixed `dein`-forms, sits safely below every
-  `AutocorrectAggressiveness` threshold. See §304/history for the full method and numbers.
-
-- **The 2026-07-xx vacation-usage batch (§276, history) - split into individually-addressable items below**
-  **(2026-08-31), per explicit request: "das sind ja sehr viele Punkte, die nicht als ein Paragraph geführt**
-  **werden können."** §276 itself (see "Current State" below) stays exactly as written - the historical
-  record of *when and how* the batch was captured - this split only concerns the *actionable backlog* index.
-  Full original wording/reasoning for every item lives in `AdaptKey-History.md` §276; each bullet below is a
-  condensed, individually-tracked pointer, not a replacement transcription. D-368/D-402/D-367/D-345/D-330-
-  followup already had their own bullets before this split (see above) and are not repeated here.
-
+- **D-330-followup [deine-Registerkorrektur] - RESOLVED by §304 (v1.0.57).** Full record in History §304.
   - **D-352 - RESOLVED (§280 v1.0.37, §285 v1.0.41).** Auto-split needed its own setting (auto/chip-only/
     off) since A-05 "funktioniert zu oft falsch und zu oft nicht" - shipped as `AutoSplitMode` (C-21).
   - **D-353 - RESOLVED (§281 v1.0.38, §284 v1.0.40, part of §280 v1.0.37).** Autocorrect fired without
@@ -3583,21 +3030,7 @@ Docs-only - kein Code, kein Bump; Push fährt der Nutzer.
     The user's own account: this concern likely predates D-416 (the eager-to-deferred auto-space redesign,
     see above) and has been implicitly resolved as a side effect of that broader simplification anyway.
     Declined rather than implemented.
-  - **D-361 - RESOLVED and device-confirmed (§391-§399, v1.1.30-v1.1.38); the retroactive-reinterpretation**
-    **half deliberately shelved, not implemented.** Fast Backspace typing was letting neighbour keys (including
-    Enter) react instead of Backspace. Design discussed first (touches key hit-testing): two ideas were on the
-    table - (A) temporarily growing Backspace's own touch zone while typing fast, (B) retroactively
-    reinterpreting a wrong neighbour-tap as Backspace after the fact. User's own call: pursue A only for now -
-    B is riskier than when originally floated, since D-393 (same round) made a wrongly-landed Enter tap
-    genuinely submit real actions (search, send, login) in more fields, which cannot be undone after the fact.
-    A itself took six real-device-log-driven rounds to actually nail down (§391 shipped it; §392 was an
-    unrelated settings-screen detour; §393-§396 built out the settings-icon side quest; §397 fixed the
-    vertical/Enter direction (a missing D-55 extra-spacing allowance); §398 added temporary diagnostics once
-    re-reading the geometry alone stopped finding the cause; §399 found and fixed the real remaining gap - a
-    raw tap landing in the inter-row gap itself matched no key's rect at all and fell through to the personal
-    offset model instead of the sticky check) - 2026-09-04: device-confirmed working end to end.
-    Revisit B only if A alone turns out insufficient. See spec's L-04 addendum and Current State for A's
-    mechanism.
+- **D-361 - RESOLVED and device-confirmed (§391-§399, v1.1.30-v1.1.38).** Full record in History §391-§399.
   - **D-362 - RESOLVED (§338, v1.0.90).** The loading-indicator chip (D-346) is now bold, 20sp (vs. the
     ordinary 16sp), a dedicated amber (`#F57C00`, its own colour, not reused from another chip's meaning),
     and ticks through `.`/`..`/`...` every 400 ms instead of sitting static.
@@ -3700,47 +3133,16 @@ Docs-only - kein Code, kein Bump; Push fährt der Nutzer.
     composing-state is this project's own most fragile area (spec §1's guiding principle; D-373/D-378/D-421 all
     needed multiple real-device-log rounds to fully nail down), not worth the added surface area for a
     convenience this small. User's own call, not implemented.
-  - **D-385 - RESOLVED (2026-08-31 decision + §458/v1.2.18 implementation).** "German should go back to being
-    a bundled language, not an installable pack" - discussed for/against directly with the user; decided
-    **against** bundling (would permanently privilege the maintainer's own language for every future
-    non-German install, and the current architecture has no "installed but deactivated" state at all - not
-    even English can be turned off, so bundling German today would not even satisfy the user's own "must be
-    at least deactivatable" requirement without first building that capability separately). Instead: a
-    locale-aware first-run prompt was agreed as the better-targeted fix - **the follow-up (D-385-followup,
-    §458) generalised this to every installable pack, not German alone**, per the user's own explicit
-    instruction when finally picking this up. D-385's own "nothing may be lost" constraint is moot given the
-    no-bundling outcome (no migration ever happens).
+- **D-385 - RESOLVED (2026-08-31 decision + §458/v1.2.18 implementation): German stays an installable pack (bundling declined); a locale-aware first-run prompt was agreed as the better-targeted follow-up.** Full record in History §458.
   - **D-386 - SUPERSEDED BY D-413 (2026-08-31, no version bump - a decision, not new code).** The
     `(1)`-suffixed-duplicate folder resolution (§327 v1.0.79) is gone again - see D-413 below: the
     `ACTION_OPEN_DOCUMENT_TREE` folder grant it depended on turned out to be refused outright for the
     Downloads folder itself on a real device. The post-import 60-second-old cleanup half of D-386 survives
     unchanged (now against a directly-picked file) - see spec §30.
-  - **D-387 - RESOLVED (§401 architecture + §402 data mechanism, v1.1.40 + v1.1.41).** While discussing this
-    item, found and fixed a genuine bug it was resting on first (D-435, §401): the umlaut/diacritic mechanism
-    (D-144/D-204) was called unconditionally regardless of active language, not merely "missing" for other
-    languages. §402 then built the actual per-language content mechanism D-387 asked for: an optional
-    `diacritics.tsv` per language pack (base letter -> known variants, D-436), loaded exactly like `hints.tsv`/
-    `abbreviations.tsv`, resolved into a new `DataDiacriticFolding` generalising `Umlaut` beyond German's own
-    1:1 vowel map (including a base letter with several real variants, e.g. French's `e` -> `é è ê ë`) - see
-    §402 for the full mechanism and the two follow-up design points (direction-only unfold; the L-05 host-key
-    concept as the universal single-substitution rule) it closes out. No language beyond German has real
-    `diacritics.tsv` content yet - that is now exactly the same, expected, individually-picked-up-later state
-    every other optional per-language file (`hints.tsv`/`abbreviations.tsv`) is already in for every language
-    but German/English, not a remaining gap specific to D-387 any more.
+- **D-387 - RESOLVED (§401 architecture + §402 data mechanism, v1.1.40 + v1.1.41): the optional per-language diacritics.tsv mechanism (DataDiacriticFolding).** Full record in History §401/§402.
   - **D-388 - RESOLVED (§291 v1.0.45).** Learned Words/Blacklist editors needed sortable views - shipped as
     the `last_touched` column + Recent/A-Z sort picker + locale-aware `Collator` sorting.
-  - **D-389 - RESOLVED (§344 v1.0.96 + §345 v1.0.97 + §347 v1.0.99 + §348 v1.0.100 + §349 v1.0.101).**
-    Learned words now expire after a configurable period of disuse - see spec W-05/C-24. C-24's *displayed*
-    labels are 1 month / 4 months / 1 year / **Never** (default, §345's own opt-in-not-opt-out fix; §347's
-    own follow-up switched from abstract früh/mittel/spät labels to these concrete durations), but the
-    *stored* value stays the abstract `early`/`medium`/`late`/`never` level (§349's own correction, reverting
-    part of §347 - the stored value and its current duration meaning are deliberately decoupled, so a future
-    retuning of what a level means takes effect immediately for anyone with it already saved, no migration
-    needed). A once-a-day sweep across every installed language's own learned-word store, un-learning
-    (`DictionaryStore.forget`) whatever has gone untouched (`last_touched`, D-388) past the configured window
-    - except that (§348) a D-404 word family only ever expires as a whole, once every one of its own members
-    has individually gone stale; a single frequently-used member holds the rest of the family alive
-    indefinitely.
+- **D-389 - RESOLVED (§344 v1.0.96 + §345 v1.0.97 + §347 v1.0.99 + §348 v1.0.100 + §349 v1.0.101): learned words expire after a configurable period of disuse (spec W-05/C-24).** Full record in History §344-§349.
   - **D-419 - RESOLVED (§346 v1.0.98 + §349 v1.0.101).** Every plain `ListPreference` in the settings screen
     (C-06, C-24) shows its own currently selected entry directly in the main list, as a fully **bold**
     "Currently: X" line (§349's own follow-up) - previously only C-04 (D-302) and the
@@ -3809,34 +3211,12 @@ Docs-only - kein Code, kein Bump; Push fährt der Nutzer.
     hardcoded 5) is now C-23, a 0-8 slider under the Dictionary category's language section, default 5;
     0 disables the automatic switch entirely (manual G-01 swipe unaffected).
   - **D-399 - RESOLVED (§330, v1.0.82).** C-03's maximum-suggestions range widened from a 6 floor to 3.
-  - **D-400 - RESOLVED (§331, v1.0.83).** Discussed and implemented: the keyboard layout is now pinned to
-    the device's system language, independent of whichever language is active for dictionary/suggestion
-    purposes - neither D-130's automatic switch nor an ordinary manual G-01 swipe between two Latin-script
-    languages changes it any more ("niemand will plötzlich von QWERTZ auf QWERTY wechseln"). Two exceptions,
-    both the user's own explicit refinements during discussion: switching into a non-Latin-script language
-    (Greek) always uses its own layout (otherwise physically untypeable); and when the system language
-    itself has no sensible Latin layout to offer (system language is Greek, or unrecognised) and the user
-    explicitly switches to a genuine Latin language, the layout follows *that* language's own convention
-    directly rather than a blind QWERTY default - "hier wird ohnehin klar umgeschaltet, dann kann man auch
-    direkt das passende Layout nehmen." See spec's G-01 addendum and `LayoutRegistry.kindFor()`'s own KDoc
-    for the full resolution order.
+- **D-400 - RESOLVED (§331, v1.0.83): the keyboard layout is pinned to the device's system language (Greek and no-sensible-Latin-layout exceptions).** Full record in History §331.
   - **D-401 - RESOLVED, implemented (§460, v1.2.20).** The four-stage space-bar cursor/selection mode from
     history §276's own verbatim capture - see spec G-08 and §460 in Current State for the full mechanism and
     the design decisions made along the way (Gboard-inspired calibration, DPAD-based line movement,
     composing state deliberately left untouched, its own opt-in Settings toggle, default off).
-  - **D-403 - RESOLVED (§280 v1.0.37, §289 v1.0.44, §325 v1.0.78).** Uppercase acronyms were apparently never
-    learnable and poorly supported generally - four distinct sub-reports, all now closed: (1) the
-    `learnedCasingOf` ratio exemption (§280) protects an *already-learned* word from ever being overridden
-    again; (2) "a silently-corrected word's revert must count as a learning signal, and the next commit must
-    never re-fire the same wrong correction" (§289's D-359 work: one unimpeded retry); (3) the concrete
-    `"kWp"`-never-learnable repro - an acronym silently corrected away *before* it could ever accumulate a
-    W-02 pending count at all - is exactly what §325's `Acronym.isAcronym()` veto closes (reproduced and
-    confirmed fixed against the real dictionary with `"etf"`/`"ETF"` before shipping); (4) "typing `"etf"`
-    lower-case should surface the learned `"ETF"` pinned at the front, same as typing it upper-case" -
-    already true via D-264's own casing-merge (`unigramsByPrefix`/`entryOf` prefer the learned entry's own
-    casing, confirmed via the existing `"MSCI"`-vs-`"Msci"` regression test), reconfirmed directly with the
-    user this round.
-
+- **D-403 - RESOLVED (§280 v1.0.37, §289 v1.0.44, §325 v1.0.78): four distinct acronym sub-reports, all closed.** Full record in History §280/§289/§325.
 - **D-344 [Download-Ordner-Steuerung] (download directory control, spec §30) - RESOLVED, mechanism changed by D-413 (see below).** The
   SAF folder-grant approach from §327 (v1.0.79) was reverted; the app is back to a plain `ACTION_OPEN_
   DOCUMENT` single-file picker, the same family of fix D-344 originally chose between (HTTP header control
@@ -3851,70 +3231,7 @@ Docs-only - kein Code, kein Bump; Push fährt der Nutzer.
   found** (case-insensitive) - either already removed in some earlier untracked change, or the original
   report used different casing/context that doesn't match a literal `"Bri"` row. Nothing left to track here.
 
-- **D-404 [Gelernt-Flut: Drei-Tier-Plan] (inflected forms flooding the Learned Words list, and more broadly the bundled dictionaries too -**
-  **e.g. "Kugel"/"Kugeln" both present, risking the plural's frequency silently outranking and replacing**
-  **the singular) - evaluated and deliberately split into three tiers of very different size, not one task:**
-  1. **Full generative morphology** - reduce the dictionary to only irregular forms, generate regular
-     plurals/inflections algorithmically at runtime. A real NLP-engineering project of uncertain feasibility
-     (the user's own stated doubt) - German noun pluralisation has several major classes plus umlaut
-     mutation and gender-dependent variation, far messier than `RegularVerbInflection`/`AdjectiveInflection`'s
-     own already-narrow "regular case only" scope (D-115/D-125/D-252, which only ever *protect*, never
-     generate, and explicitly exclude strong/ablaut forms). Deliberately **not** folded into the D-402
-     cleanup round above - needs its own dedicated design discussion later, comparable in weight to
-     D-353/D-410. **That design discussion happened (2026-08-30): a full phased plan for generating -**
-     **not merely linking - every verb's and noun's complete paradigm now lives in its own file,**
-     [`AdaptKey-Plan-Wortfamilien.md`](AdaptKey-Plan-Wortfamilien.md) - deliberately deferred, not started,
-     at the user's own explicit request to prioritise other work first. Confirmed there: no gender field
-     exists anywhere in the schema today (`WordEntry`/`PartOfSpeech` checked directly), a real blocker for
-     noun declension specifically; methodology is rule-based generation + curated exception tables +
-     sampling, not the individual-review-of-every-candidate approach the two prerequisite sweeps below used
-     (confirmed infeasible at this project's estimated 300,000+ candidate-form scale). Read that file before
-     picking this up, don't re-derive the plan from scratch. **RESOLVED — see §322 in Current State: the
-     "Wortfamilien" project generated and added the missing paradigms end to end; `AdaptKey-Plan-Wortfamilien.md`
-     was deleted once superseded.** **Adjectives followed the same way — see §360: full declension x degree
-     for every already-bundled adjective lemma, `AdaptKey-Plan-Adjektive.md` deleted once superseded. Tier 1
-     is now complete for nouns, verbs, and adjectives alike.**
-  2. **A lighter cross-reference/lemma-link approach - RESOLVED (§388, v1.1.27).** `shouldOverrideKnownWord`
-     now vetoes the A-01 ratio override outright when the typed word and the candidate share a D-412 `lemma`
-     family, before any ratio is computed - see spec A-01's own D-404 Tier 2 addendum and §388 below for the
-     full mechanism and reasoning.
-  3. **The minimum bar, scoped to the Learned Words list specifically**: link inflected forms of an
-     already-learned word at learn time so they collapse in the editor's own display (D-388's sortable
-     view), instead of flooding it with near-duplicate entries for what is conceptually one word. Pure code,
-     touches no dictionary data at all - would naturally extend the `LanguageRules` mechanism (D-410) the
-     same way `RegularVerbInflection`/`AdjectiveInflection` already live there, reused for "is this an
-     inflected form of an already-learned word" rather than only "protect from autocorrect". Independent of
-     the D-402 cleanup round - no sequencing dependency either direction, can be picked up separately
-     whenever convenient.
-
-     **Explicit constraint for whenever tier 3 is implemented, from the user directly**: it must **never**
-     reset or wipe the existing Learned Words list - real entries have already accumulated there that the
-     user does not want to lose. Needs a genuine migration path that consolidates already-accumulated
-     entries under their shared base form (mirroring D-388's own `last_touched` column migration as the
-     precedent for "add new structure to an existing table without discarding what's already there"), not a
-     fresh start. **RESOLVED — see §323/§324 in Current State and spec §39: the migration honours this**
-     **constraint exactly (additive `ALTER TABLE`, no wipe), and the with-LLM extension (whole-family**
-     **learning on every learn event, a unified "LLM installed is a state" reprocessing pass) is also now**
-     **implemented (§324).** **D-404-followup (§361, v1.1.0): the with-LLM path turned out to already cover**
-     **adjectives (the prompt/parser/applier were POS-agnostic from the start, `ADJECTIVE` already one of the**
-     **prompt's own category options) - checked directly in the code, not assumed, before reporting back. Only**
-     **the *non-LLM* path (`LearnedLemmaLinking`, this tier) was actually missing adjective endings, now added.**
-     **D-404 is now fully closed, all three tiers (§388 closed tier 2, the last one open).**
-
-  **D-412 - RESOLVED, fully closed (§305 schema, §306-§315 verb-tagging sweep, §320-§322 lemma**
-  **population/Wortfamilien, plus D-422/D-424 extending the same parity to English/Greek).** The bundled-only
-  `lemma` link column on `TABLE_WORDS` (§305) was populated in full for German: the nine-round verb-`OTHER`->
-  `VERB` retagging sweep (§306-§315) individually reviewed all 10,925 candidates across every frequency band;
-  the noun-inflection-linking project (§320-§321) then individually reviewed and linked ~20,024 further
-  mechanical candidates. The originally-planned "mechanical weak-verb-inflection derivation pass" and
-  "strong-verb principal-parts reference table" were superseded entirely by §322's Wiktionary-backed
-  Wortfamilien project, which generated full noun/verb paradigms directly and lemma-links every new row as a
-  byproduct (adjectives followed via §360). **D-422 (§368, v1.1.7) and D-424 (§370, v1.1.9) then extended the
-  identical Wiktionary-parity/lemma-linking treatment to English (`app/src/main/assets/en/dict.tsv`) and Greek
-  (`dictionaries/el/dict.tsv`) respectively** - `lemma` is populated for all three bundled/installable
-  languages today, not German alone. This is the schema/data groundwork D-404 Tier 1 consumed (see above,
-  RESOLVED) and that §388 (below) is the first real consumer of on the ranking/override side (D-404 Tier 2).
-
+- **D-404 [Gelernt-Flut: Drei-Tier-Plan] - RESOLVED, fully closed, all three tiers (tier 2 §388; tier 1 §322/§360; tier 3 §323/§324 + §361, the user's never-wipe constraint honoured by the additive migration) - together with the embedded D-412 lemma-schema record (§305-§315, §320-§322, §360, D-422/D-424 for EN/EL).** Full record in History §305-§324, §360-§370, §388.
 - **D-351-followup [Nicht reproduzierbar] - CLOSED AGAIN (2026-09-03, no code change - not reproducible).** Had been reopened
   2026-09-01 on a report that Total Commander's "Datei umbenennen" (rename) date field showed the same
   field/editor incompatibility D-351 originally found and worked around for Gemini's search field
@@ -3926,44 +3243,9 @@ Docs-only - kein Code, kein Bump; Push fährt der Nutzer.
     since this is exactly the class of bug spec §1's guiding principle warns must be re-derived from real
     logs, not guessed.
 
-- **D-414 [Manueller Reclaim-Knopf] - RESOLVED (§337, v1.0.89) for the Reclaim half; the Cycle half explicitly shelved, not merely**
-  **deferred.** A manual Reclaim button ("🧲") now lives in the extra row (§14, R-01), left side - motivated
-  directly by D-351/D-351-followup (Gemini, Total Commander): tapping it fires D-62's reclaim immediately,
-  unconditionally ignoring `reclaimOnCaretMoveSuppressed`, enabled only while a reclaim is genuinely possible
-  right now. The originally-floated Cycle half (tapping again on an already-reclaimed word to cycle through
-  suggestion candidates) was discussed and dropped after the user traced through it themselves and found real
-  problems (a cycled candidate would need its own frozen list snapshot, plus open Backspace-during-cycle and
-  casing questions) with no clean resolution yet: "dieses Cycle-Feature war mehr eine fixe Idee, die bei
-  sauberem Durchdenken mehr Probleme aufmacht als sie löst... zurückstellen bzw. vergessen bis ich vielleicht
-  mit einem sauberen Konzept nochmal auf dich zukomme." Not tracked as its own open backlog item any more -
-  revisit only if the user brings a genuinely new concept for it.
-
-- **D-415 [Fokus-Aufgeben (abgelehnt)] - WON'T FIX (device-confirmed, 2026-09-01).** A "give up focus as if it had never been set"
-  button in the extra row, motivated by Google Keep: once a list-item field has been tapped into, focus
-  never leaves it, so the keyboard keeps popping back up and the old caret position is hard to relocate
-  after dismissing/reopening. §335 (v1.0.87) wired both candidate levers to temporary test buttons
-  ("🔙"/"🏁") and the user tried them directly against Keep on a real device: **`KEYCODE_BACK` does nothing
-  at all; `performEditorAction(IME_ACTION_DONE)` only hides the keyboard - focus itself is retained either
-  way.** Confirms the original technical concern outright: `InputMethodService` genuinely has no way to make
-  a host app release focus it does not want to give up - a real Android platform limitation, not a gap in
-  this app's own implementation. §336 (v1.0.88) removed both temporary test buttons again, as promised when
-  they were added. Nothing left to build here unless some future, fundamentally different mechanism
-  (e.g. an accessibility service, well outside an IME's own scope and permission model) is ever considered
-  worth the added complexity - not currently planned.
-
-- **D-416 [Auto-Space verzögert] - RESOLVED (§333, see History.md for the full account).** A-12's eager auto-space-after-punctuation
-  replaced with the deferred model (space is set only once the next letter is actually typed, not eagerly the
-  instant the punctuation mark commits) - planned in `AdaptKey-Plan-D416-Deferred-Space.md`, deleted once
-  superseded (2026-09-04, explicit user call: the deferred model "hat sich extrem bewährt und wird bleiben" -
-  no return path is kept any more; its own `AdaptKey-Rollback-D416-Deferred-Space.md` companion deleted
-  alongside it for the same reason). Correction to the original framing above: D-373 turned out **not** to be
-  related (a hyphen never got its own A-12 auto-space to begin with, so there was nothing for it to collapse
-  into - it remains its own, independent, still-open item, see below). D-384 genuinely is eased by the new
-  model, but was **not** bundled into this round - still its own separate, not-yet-implemented item. D-363
-  (colon/semicolon vs. emoticon) also stays a deliberately separate, not-yet-decided follow-up. No settings
-  toggle was ever built, per the user's own explicit call at the time (would not scale across every touch
-  point).
-
+- **D-414 [Manueller Reclaim-Knopf] - RESOLVED (§337, v1.0.89) for the Reclaim half; the Cycle half explicitly shelved by the user (revisit only on a genuinely new concept, not tracked as backlog).** Full record in History §337.
+- **D-415 [Fokus-Aufgeben (abgelehnt)] - WON'T FIX (device-confirmed, 2026-09-01): KEYCODE_BACK does nothing, IME_ACTION_DONE only hides the keyboard - focus itself is retained either way.** Full record in History §335/§336.
+- **D-416 [Auto-Space verzögert] - RESOLVED (§333): A-12's eager auto-space replaced with the deferred model ("hat sich extrem bewährt und wird bleiben" - no return path kept; the plan + rollback docs deleted once superseded).** Full record in History §333.
 - **D-418 [Visueller Hinweis (offen)] - OPEN, low priority, not started (2026-09-01).** A genuine in-text visual cue for D-416's deferred
   space/caps state (as opposed to the space-key dot that shipped) - user's own explicit call: "nicht so
   furchtbar wichtig", worth revisiting later, not now. Two realistic approaches identified, neither a small
@@ -3984,62 +3266,7 @@ Docs-only - kein Code, kein Bump; Push fährt der Nutzer.
   confirmation again, reversing D-396-followup (v3)'s earlier removal - see §448 in Current State for the
   mechanism.
 
-- **D-452 [Gemini-Dauer-Performance-Problem] - RESOLVED, device-confirmed by the user on 2026-09-08 (§477, v1.2.37) - including the long-token**
-  **`"hqllervoorden"` case §477 itself had flagged as not yet verified.** Originally closed WON'T FIX as not reproducible; the
-  user later sent a real device log describing it as "das immer wiederkehrende Performance-Problem" (the
-  recurring performance problem), captured incidentally while typing in Gemini. That specific log showed no
-  smoking gun - `showSuggestions()` fired redundantly 2-4x in a row for an identical, already-empty result
-  around a field restart, but that call does no dictionary work and cannot plausibly cost anything perceptible;
-  the multi-second gaps between logged events show no activity at all during them, consistent with either a
-  genuine user pause or a real, still-unlogged stall - not distinguishable from the log alone. Per this
-  project's own diagnosis convention, nothing was guessed at or changed based on that log alone. §451: real
-  wall-clock timing (`tookMs=`) was added to `refreshSuggestions()`'s own dictionary-lookup call and to
-  `showSuggestions()`'s total duration - the next captured log, ideally taken at the exact moment something
-  feels slow, should show directly whether either is the real cost or whether the stall (if real) lies
-  somewhere else entirely.
-
-  **§459 (v1.2.19): that next log arrived - a real ~1.3s gap while long-pressing the full-stop key's own**
-  **`!`/`.`/`?` popup, right as the deferred/expensive-fallback suggestion search (D-160/D-208/D-211) for an**
-  **unknown word ("Habeck") returned.** Both of §451's own timers (`candidates=`/`tookMs=` and
-  `showSuggestions()`'s own total) came back fast in this log too - confirming, this time with a concrete
-  case, that the stall genuinely sits somewhere else inside `refreshSuggestions()`, between those two already-
-  measured points. Traced (not guessed) to the strongest remaining suspect in that gap:
-  `ambiguousCasingChips()` calls `dictionaryStore.partsOfSpeech()` once per candidate, and each such call runs
-  two full, uncached SQLite queries (`SqliteDictionaryStore.entryOf()`'s own bundled+learned lookup) - up to
-  24 synchronous main-thread round-trips for the 12 candidates this specific case had, right at the exact
-  moment the background executor's own heaviest search (compound-split/wide-fuzzy/raw-coordinate) hands its
-  result back. The same class of cost ("redundant per-candidate queries") the D-207-D-221 investigation
-  already named once for a different call site, apparently never covered here since `ambiguousCasingChips()`
-  itself was added later (D-404-followup). Not yet device-confirmed as the actual cause - the evidence is a
-  traced code path, not a live measurement, so three new temporary timers (`ambiguousCasingMs`,
-  `extrasMs`, `pendingMs`, plus `tier3InlineMs` for the `!tier3Async` inline path) were added right where the
-  gap was narrowed to, mirroring §451's own diagnostic style exactly. Waiting on the user's next captured log
-  from a real repro to confirm or rule this out with an actual number, per this project's own convention -
-  nothing changed behaviourally, diagnostic-only.
-
-  **§477 (v1.2.37): that confirming log arrived - a second "Habeck" repro, this time with the §459 timers**
-  **actually populated - and it DISPROVED §459's own suspect.** `ambiguousCasingMs=1` (not the culprit);
-  `extrasMs=1335` instead, pinpointing `refreshSuggestions()`'s own extras block (split/raw-coordinate/
-  autocorrect-chip/speed-unit/missed-backspace). Root cause, found by reading the code at that exact point:
-  `provider.hasObviousCandidate()` was called twice there - once for `rawCoordinateSuggestion`'s own gate,
-  once more for `missedBackspaceSuggestion`'s - and each call independently re-ran the *entire* expensive
-  candidate search (prefix completion + D-328 neighbour-prefix escalation ×24 variants + D-453 doubled-
-  consonant escalation ×24 variants + D-12 fuzzy neighbours + D-116 compound-split) from scratch,
-  synchronously, on the main thread. For a genuinely unknown word ("Habeck", a surname) every one of those
-  escalation stages runs to completion since nothing short-circuits it early - and it ran twice. Worse:
-  `dispatchExpensiveSuggestionSearch()` (D-211) already computes this identical value once, on the
-  background executor, specifically to keep expensive work off the main thread - the extras block's own two
-  calls quietly defeated that by recomputing it synchronously anyway. Fixed by threading the background
-  result through as a new `precomputedHasObviousCandidate` parameter (the same shape as the three existing
-  `precomputed*` parameters `refreshSuggestions()` already had for exactly this reason), removing both
-  synchronous main-thread calls entirely for the deferred-pass case; the one remaining caller-supplied-null
-  fallback path now also computes it at most once, not twice, sharing a single local between both gates.
-  [AdaptKeyService.kt](app/src/main/kotlin/de/froehlichmedia/adaptkey/AdaptKeyService.kt). The §459 comment
-  naming `ambiguousCasingChips()`/`partsOfSpeech()` as the suspect was corrected in place rather than left
-  stale, since the new log actively disproves it (`ambiguousCasingMs=1`) rather than merely superseding it.
-  Diagnostic timers kept in place (cheap, `SystemClock.uptimeMillis()` only) to confirm the fix on the next
-  real device log, per this project's own standing convention - build green, 1640 tests green.
-
+- **D-452 [Gemini-Dauer-Performance-Problem] - RESOLVED, device-confirmed by the user on 2026-09-08 (§477, v1.2.37).** Full record in History §477.
 - **D-453 [Doppel-Konsonant-Entfaltung] - RESOLVED (§448, v1.2.8).** Double-consonant "unfold" for autocorrect/chip suggestion
   (`"bite"` → `"bitte"`, `"tipen"` → `"tippen"`), implemented exactly as agreed - an extension of S-09's
   existing neighbour-prefix escalation (D-328), not a new fold/unfold table - see §448 in Current State for
@@ -4053,33 +3280,7 @@ Docs-only - kein Code, kein Bump; Push fährt der Nutzer.
   D-351), moving the caret between existing words now correctly re-derives Shift/Caps fresh, independent of
   the composing-region reclaim itself staying suppressed there - see §450 in Current State for the mechanism.
 
-- **D-456 [Verlernen deckt Fall ab] - CLOSED, device-confirmed working (2026-09-08, no code change).** The user confirmed on device
-  that the behaviour is already correct, so the existing D-248/D-140 mechanism
-  (`rememberForBackspaceUnlearn`/`recentLearnRecords`/`maybeUnlearnOnBackspaceReturn`) does cover this
-  case after all - the analysis below had already concluded it probably did, and the two open questions it
-  raised (does the punctuation-committed case land the caret in time; is `RECENT_LEARN_HISTORY_SIZE = 5`
-  ever exhausted in practice) are answered by that confirmation rather than by a test. Kept for the
-  reasoning, which stays the right starting point if it is ever reported again.
-  Original ask: with D-348 (double-tap-Backspace-undo) enabled, when a word
-  committed *without* any autocorrect firing (so it was only ever plain-learned/counted-up, never protected by
-  the A-07 undo window), backspacing back into it and changing it should un-learn the original word - "sonst
-  wird ein Tippfehler dauerhaft mitgelernt, nur weil kein Autocorrect dagegen lief." An existing, closely
-  related mechanism already does most of this: D-248/D-140
-  (`rememberForBackspaceUnlearn`/`recentLearnRecords`/`maybeUnlearnOnBackspaceReturn`,
-  [AdaptKeyService.kt:6109-6148](app/src/main/kotlin/de/froehlichmedia/adaptkey/AdaptKeyService.kt:6109))
-  already un-learns immediately once a plain Backspace (composing empty) lands with the caret back at the end
-  of one of the last `RECENT_LEARN_HISTORY_SIZE` (5) learned words - and D-348's own armed-tail no-op branch
-  only ever engages while `undoTyped != null` (i.e. only right after a genuine autocorrect), so for a plain,
-  uncorrected commit this D-248 path should already be reached directly, seemingly regardless of whether
-  D-348 is enabled. Two concrete open questions before treating this as closed, matching the user's own
-  worry ("manche Dinge sind längst vergessen"): (1) does the punctuation-committed case (the user's own named
-  example - deleting the trailing punctuation mark first) actually land the caret back at the word's end in
-  time for the very same backspace's own check, or does it need a second Backspace as the user expected; (2)
-  is `RECENT_LEARN_HISTORY_SIZE = 5` ever exhausted in a realistic "typed a few more words, then went back"
-  scenario, silently letting the target record fall out of `recentLearnRecords` before the user gets back to
-  it. Needs an actual device repro (or a targeted unit test walking both scenarios against the real
-  `AdaptKeyService`/`SqliteDictionaryStore` pair) before deciding whether anything needs to change at all.
-
+- **D-456 [Verlernen deckt Fall ab] - CLOSED, device-confirmed working (2026-09-08, no code change): the D-248/D-140 mechanism covers the case after all.** Full record in History (D-456 area).
 - **D-457 [Akronym: Kanon-Restore] - RESOLVED, device-confirmed (§450 + §452 followup, v1.2.10/v1.2.12).** A learned all-caps acronym
   (`"LLM"`) with no noun/proper-noun tag of its own used to come back a mangled `"lLM"` - not literally "no
   chip", but close enough to read as one (§450). §450's own fix only covered *`word` already spelled as the
@@ -4119,196 +3320,11 @@ Docs-only - kein Code, kein Bump; Push fährt der Nutzer.
   Channels section). Deferred, not abandoned - "vielleicht nutzt es uns später noch einmal" - revisit only
   if the user raises it again, ideally with its own dedicated repro.
 
-- **D-460 [Chip-Verschwinden (Race, erledigt)] - CLOSED, device-confirmed (2026-09-08); no dedicated fix was ever written, so the mechanism**
-  **below is inferred rather than proven.** The user confirmed the symptom is gone. Nothing ever targeted
-  it directly, so the most plausible explanation is §477's own fix: the chips vanishing was a
-  reclaim/render race against a 350 ms guard window, and §477 removed a multi-second main-thread block
-  (two full `hasObviousCandidate()` searches per keystroke) that would have made exactly that race fire
-  reliably. Recorded as inference, not fact - if it ever returns, treat the analysis below as still
-  current and capture a real log rather than assuming this closure explained it. Original report: tapping the D-36
-  clipboard-peek button while the caret touches an existing word shows the clipboard chips only briefly
-  before the word gets reclaimed and the chips disappear again - reported as reproducing independently of the
-  D-401 cursor-control gesture (§463), and confirmed here not to trace to anything that session touched.
-  `openClipboardPeek()`'s own KDoc already documents a `reclaimChipRefreshSuppressedUntil` window
-  (`RECLAIM_DEBOUNCE_MS` + `CLIPBOARD_PEEK_ECHO_GUARD_MARGIN_MS`, 350 ms total) built specifically for "the
-  chips flashed and immediately vanished again" - the identical symptom now reported again, either a
-  regression of that existing fix or a related race it does not fully cover. Needs a real device log to
-  root-cause properly, per this project's own convention - not attempted blind.
-
-- **D-473 [Acht-Symptome-Runde (dich/dir)] - CLOSED IN FULL, all eight reported symptoms device-confirmed fixed (2026-09-17).** Six
-  real-device false-positive-autocorrect reports from the user in one batch, each individually root-caused
-  from real code/data before touching anything. Three closed as pure dictionary content - see §488 (v1.2.48)
-  for `ek`/`Wert`/`naja`-family and §489 (v1.2.49) for `dich`/`dir` (both, including `dich` itself - see the
-  D-473-followup bullet above for why it briefly looked unfixed: a deployment gap, not a data/code issue).
-  Both design questions proposed, discussed, and implemented on explicit go-ahead - see §490 (v1.2.50), both
-  device-confirmed:
-  1. **A-05 split confidence - RESOLVED, §490.** Root-caused from `"trotzde"` -> `"trotz de"`,
-     `"allerding"` -> `"aller Ding"`, `"direk"` -> `"dir ek"` and `"Schwimmtasche"` -> `"Schwimmt Asche"`: the
-     split-veto condition only checked `bestCorrection?.highConfidence` (`best.cost <= ADJACENT_SUB_COST`, a
-     pure single-substitution typo), not the candidate's actual `CorrectionConfidence` score - all three word
-     cases had a real, confidence-cleared whole-word candidate (0.85) discarded purely for having edit cost 2
-     (a missing letter) instead of 1. `TokenRepair.trySplit()` itself had no aggregate confidence of its own
-     at all. Fixed both halves: the veto widened to any confidence-cleared correction (`autocorrected !=
-     null`), and a new `CorrectionConfidence.forSplit` gives the split its own multiplicative, noun-aware
-     confidence, carried on a new `SplitResult.confidence` field and checked only at the silent-apply call
-     sites (chip/preview untouched). See §490 for the full mechanism, the historical `"der"`+`"Kinderarzt"`
-     regression check, and the disclosed `"Schwimmtasche"` residual (reduced to AGGRESSIVE-only, not
-     eliminated - no competing correction exists there to veto against).
-  2. **T-02 raw-coordinate correction now weighs real touch evidence - RESOLVED, §490.** Original report:
-     `"anspringen"` (absent from the dictionary) silently corrected to `"abspringen"` - traced to
-     `AdaptKeyService.rawCoordinateCorrection()` applying its first known-word respelling unconditionally for
-     an unknown typed token, bypassing `CorrectionConfidence.prefixShiftsAway` entirely (the ordinary
-     edit-distance search already declines this exact pair, confidence 0.55). Fixed per the user's own
-     explicit direction to give touch evidence more weight, not less: `RawCoordinateCorrection.respellings()`
-     already computed a real per-candidate ambiguity score (the touch model's own gap between the resolved
-     key and its runner-up) and threw it away after using it only to rank candidates - now threaded out via a
-     new `Respelling(word, gap)` type. A non-negative gap (the touch model's own top pick already disagreed
-     with what was resolved) is trusted outright, past both the prefix cap and A-01's ratio requirement alike;
-     an ordinary negative gap keeps the previous protections, now including the missing prefix cap for an
-      unknown typed word. **The reverse-direction report (`"abspringen"` typed, replaced by `"anspringen"`)**
-      **- CONFIRMED CLOSED by the user 2026-10-31**: a fresh test no longer reproduces it; no code or
-      data change had been identified for it (see §490's tail in History). D-473 is closed in full
-      including the reverse direction.
-
-- **D-473-followup [Acht-Symptome-Runde (dich/dir)] - RESOLVED, device-confirmed (2026-09-17). Root cause was never the code or the data -**
-  **it was a deployment gap this session's own deliberate caution created.** The real, final answer, found from
-  a second device log captured on the actual v1.2.51 build: `typedFreq=291` - the live on-device dictionary
-  still held `dich`'s original, pre-fix frequency, unchanged. The German language pack is a separate,
-  independently-hosted download (D-280) fetched from `raw.githubusercontent.com/.../main/language-packs/
-  adaptkey-lang-de.zip` - and every fix in this whole D-473 session had been kept deliberately unpushed, per
-  the user's own opening instruction not to disturb the F-Droid tag/MR. Since the hosted archive is served
-  directly from `origin/main`, "not pushed" meant the real, already-correct `dich 2275` row in this repo was
-  never actually reachable by the device's own update-check/download/import flow - no matter how many times
-  the app itself was updated, the *pack* content underneath it never changed. `"dir"` appearing to already
-  work was very likely never independently re-tested on its own (an easy, understandable gap in a busy
-  multi-item confirmation round) - every code-only fix in this session (the A-05 split confidence, the T-02
-  touch-evidence weighting) worked immediately regardless of pack state, which is what made the picture look
-  more inconsistent than it actually was. **Clarified for next time, since it resolves the tension the user's**
-  **original caution was reacting to**: an ordinary `git push` to `origin/main` never moves or creates a tag,
-  and F-Droid's own `UpdateCheckMode: Tags` only reacts to new tags - pushing plain commits was never actually
-  a risk to the F-Droid MR/tag, and withholding them only self-inflicted this exact confusion. User confirmed
-  after pushing and re-importing the updated pack: `"dich"` -> `"sich"` no longer fires. The temporary
-  diagnostic from §491 removed (its job is done); see §492 for the removal round. D-473 is now closed in
-  full, all eight originally-reported items device-confirmed.
-
-  **Superseded investigation, kept for the record of the method (real bugs ruled out one at a time, not**
-  **guessed away) rather than deleted:**
-  on v1.2.50: `"dich"` still autocorrects to `"sich"`, while `"dir"` -> `"die"` (the exact same mechanism,
-  fixed in the same commit/pack version) is confirmed working. Re-verified the repo data directly rather than
-  assuming staleness: `dictionaries/de/dict.tsv` genuinely has `dich 2275` (single row, no duplicate) and
-  `sich 159213` - identical ~70x protection ratio to `dir`/`die`'s own (889897/12713 = 70.0 vs. 159213/2275 =
-  70.0), same edit cost (1, `d`/`s` and `e`/`r` are both real QWERTZ neighbours), same code path
-  (`shouldOverrideKnownWord`/`forKnownWordOverride`). Since the formula and the data are mathematically
-  identical in shape for both words, and `dir` demonstrably works on the very same device/pack version, the
-  fault cannot be the ratio calibration or a stale pack - something else must differ specifically for `dich`.
-  **Leading hypothesis, not yet confirmed**: `dich` may be blacklisted on this device (C-05, `BlacklistCategory
-  .USER`) from an earlier G-04 drag-to-trash - a bundled word is blacklisted immediately, no grace period, and
-  a blacklisted word's `isKnownWord()` returns `false` regardless of what its own dictionary frequency is
-  (`store.isKnownWord(word) && !store.isBlacklisted(word)`), which would route it entirely around
-  `shouldOverrideKnownWord`/A-01 into the *unknown-token* path (`forUnknownToken`) instead - there, only the
-  *candidate*'s frequency (`sich`, 159213, saturates to confidence 1.0 regardless of cost) matters, and
-  `dich`'s own frequency is never consulted at all. This would exactly explain why raising `dich`'s frequency
-  had zero effect while the mathematically identical fix for `dir` worked. D-334 also independently supports
-  why a pack update could never have fixed this even if it were the cause: the blacklist table is explicitly
-  untouched by a pack reseed. Not yet verified against the user's own device state - asked the user to check
-  Settings -> Blacklist (C-05, defaults to showing user-added entries) for a `dich` entry before any further
-  code change; a stray blacklist entry needs removing by hand, not a dictionary/code fix, and guessing at a
-  code fix here without that confirmation would risk fixing nothing again exactly like this bullet's own
-  finding warns against.
-
-  **Blacklist hypothesis DISPROVEN (2026-09-17) - user checked Settings -> Blacklist, no `"dich"` entry**
-  **there.** Since the data/formula are confirmed mathematically identical to the working `dir`/`die` pair and
-  the one plausible state-divergence explanation is now ruled out, this needs a real device log rather than a
-  further guess - see §491 (v1.2.51) for the temporary diagnostic added to get one. Ruled out along the way,
-  not by device data but by re-reading the code: `TABLE_LEARNED`'s own frequency merge
-  (`SqliteDictionaryStore.entryOf()`) *adds* a learned count on top of the bundled one, so even a learned
-  `"dich"` could only raise its effective frequency, never lower it - and `MIN_AUTOCORRECT_LENGTH` (2) is
-  nowhere close to excluding a 4-letter word the way it might have for a much shorter one. Nothing else found
-  by code reading alone explains an identical formula producing two different live outcomes; the remaining
-  candidates (a caching layer holding a pre-update value, the pack import genuinely not completing for this
-  one row, something the code review cannot see) all need the log to distinguish between.
-
-- **D-461 [Auto-Caps nur eindeutig] - RESOLVED, device-confirmed (§478, v1.2.38; confirmed 2026-09-09).** Automatic capitalisation now fires only
-  for a word with no reading beyond noun/proper noun - §6's rules 3 and 4 collapsed into one `isNounOnly`
-  predicate, closing a live bug where a `PROPER_NOUN` tag silently overrode a correctly-detected ambiguity
-  and re-broke D-368's own retags (`Weg`, `waren`, `Arbeit`, `Rolle`, `Recht`, `Alter` - 159 German rows).
-  User's own framing, worth keeping because it is the standing principle for this whole area rather than one
-  decision: automatic capitalisation is only for cases with genuinely no doubt, since a wrongly forced
-  capital on a deliberately lower-cased word is what makes people switch autocorrect off entirely - one chip
-  tap is the cheaper failure. See spec §46 and §478 in Current State. The one class this deliberately does
-  **not** fix: a surname that is also an ordinary word (`Ehrlich`, `Jung`, `Kluge`) stays ambiguous by
-  design, with W-04 learning the user's own casing from real use.
-
-- **D-462 [Lemma-Reparatur (konservativ)] - RESOLVED for the conservative scope (§483, v1.2.43), device-confirmed (2026-09-24); the wider**
-  **import stays open.** 5,591 forms of 1,976 attested verbs added at floor frequency 1 after a real user
-  review that turned 70 hand-rejections into a mechanical rule - see §483. What remains open is the ~100,000
-  forms of verbs the corpus never attested, including ordinary everyday ones the user named as legitimate
-  (`entarten`, `einbürgern`, `aufhellen`, `befeuchten`, `entkernen`, ...) that are simply absent from
-  `dict.tsv`. Original analysis: German's verb coverage is
-  far thinner than every comparable language's, and this is a **deliberate §322 decision that the later
-  language packs silently abandoned**, not an oversight. §322 explicitly rejected importing vocabulary the
-  Wikipedia corpus never attested ("the project stayed scoped to completing existing lemmas' paradigms, not
-  growing the vocabulary itself") because such rows carry no real frequency signal. Every pack built from
-  D-441 onwards ignored that rule. The result, measured: Spanish 269,508 VERB rows (64.2% of its
-  dictionary, 77.6% of them at frequency <= 3 - i.e. generated, not attested), French 51.8%, Portuguese
-  43.7%, against **German 5.5%** with a mean VERB-row frequency of 166.5. 114,162 German conjugated forms
-  documented in `wiktionary_verben.tsv` are absent from `dict.tsv` entirely.
-
-  The regression cost of closing that was measured against `CorrectionConfidence.forKnownWordOverride`'s
-  own formula (a new word blocks an existing correction when `freq_target / freq_new < 500^0.75 ~ 105.7`),
-  and the result **inverts the obvious intuition**:
-  - **B1** (complete the paradigms of the 2,250 verbs already in the dictionary, using §322's own
-    lemma-derived frequency): 9,079 new forms, 354 regressions, **38 of them against a target with
-    frequency >= 500** - real losses like `befundet`->`befindet`(7567), `begingt`->`beginnt`(2011),
-    `lieft`->`liegt`(12420).
-  - **B2** (additionally import the 12,123 verbs missing entirely, at a floor frequency of 2): 110,549 new
-    forms, 3,667 regressions, **0 against a target with frequency >= 500** - every one is against a word
-    below frequency 212, which nobody types.
-
-  So the risk is driven by the *assigned frequency*, not the word count: a floor frequency keeps A-01's
-  ratio override firing, a lemma-derived one blocks it. The safe shape of a broad import is therefore the
-  one Spanish/French already use, and §322's own frequency rule is the part to drop - the opposite of what
-  the conservative framing suggests. **Not started, and not a data-only change:** the dictionary would go
-  188,244 -> ~308,000 rows, so given §477's stall history this needed a real runtime measurement (prefix
-  scan, D-328/D-453 escalation cost) before shipping, not just a quality-gate pass.
-
-  **That measurement happened (§480) and largely dissolved this objection - but only because it found
-  something else first.** The prefix query was doing a full table scan on every keystroke (D-465), so
-  growth would indeed have cost proportionally. With the query now index-backed, cost tracks the
-  prefix's own match count rather than the dictionary's size: at 307,826 rows the same lookups measure
-  roughly **three times faster than today's 188,244 rows did before the fix**. Verb forms do cluster on
-  ge-/be-/ver-/ent-/sch- prefixes (2-3x more matches there, against 1.64x overall), so those specific
-  lookups do get dearer - from a far lower base. D-465 is now device-confirmed (several days of smooth
-  real-device use, 2026-09-10). Remaining before a decision: the import's own *benefit* is still
-  unquantified (a floor-frequency form never ranks into the top 8, so the gain is that genuinely-typed verb
-  forms stop being unknown tokens that trigger the whole escalation cascade - plausible, but not measured).
-
-  **2026-09-10: scope settled with the user and the review list handed over.** The chosen shape is the
-  conservative one - complete the paradigms of the 2,250 verbs the corpus already attests (19,129 missing
-  forms, dictionary +10.2%), and leave the ~100,000 forms of verbs the corpus never saw alone, where §322's
-  own no-frequency-signal reasoning still holds and where the junk sits (`abbaken`, `abbahren`). **Floor
-  frequency 1, not 2**: the A-01 override keeps firing while `freq_target / freq_new >= 105.7`, so a lower
-  floor protects *more* - 893 affected corrections instead of 1,035, and the strongest affected target drops
-  from 211 to 105. The remaining 893 cases were written to a banded review list for the user (`denkst`,
-  `glühte`, `rauchten`, `hackt` and the like - real words whose correction only ever fired because the word
-  was missing). Awaiting that review before applying. A methodological correction worth keeping: the first
-  version of that list had 1,057 entries because it measured the strongest *blocked* competitor; the right
-  question is whether the strongest competitor overall still wins, since that is the correction that
-  actually existed before the import.
-
-- **S-11 dual-casing chips - RESOLVED, device-confirmed (§479, v1.2.39; confirmed 2026-09-09).** Both open halves
-  closed: next-word predictions now offer both casings (expanded in place, keeping the prediction's own
-  rank), and the exact-match carve-out stays as it was on the user's own explicit reasoning. A stale-chip
-  lifecycle bug was found and fixed alongside it. Original entry:
-  **(2026-09-08).** Explicit user instruction given mid-round and parked. Today `ambiguousCasingChips()`
-  returns `emptyList()` outright for an empty `input`, so a next-word prediction never offers both casings -
-  D-440 closed with exactly this as its named open design question ("dual chips before anything is even
-  typed, vs. a single best-guess reading"), and the user has now answered it: always offer both. One point
-  still to settle before implementing: whether "immer" also drops the existing S-02 carve-out (once the
-  token exactly matches, only the *other* casing is offered today), or only extends the mechanism to the
-  `composing.isEmpty()` case. This became more valuable with §478 - far more words are now genuinely
-  ambiguous, so the chips are the primary way their casing gets chosen at all.
-
+- **D-460 [Chip-Verschwinden (Race, erledigt)] - CLOSED, device-confirmed (2026-09-08); no dedicated fix was ever written - most plausibly §477's own fix removed the race window (recorded as inference).** Full record in History §477.
+- **D-473 [Acht-Symptome-Runde (dich/dir)] - CLOSED IN FULL, all eight reported symptoms device-confirmed fixed (2026-09-17): §488 (v1.2.48) the ek/Wert/naja-family, §489 (v1.2.49) dich/dir, §490 (v1.2.50) both design questions.** Full record in History §488-§490.
+- **D-473-followup [Acht-Symptome-Runde (dich/dir)] - RESOLVED, device-confirmed (2026-09-17): the root cause was a deployment gap - the live on-device pack still held the pre-fix frequency, the fixes having been kept deliberately unpushed.** Full record in History §491/§492.
+- **D-461 [Auto-Caps nur eindeutig] - RESOLVED, device-confirmed (§478, v1.2.38; confirmed 2026-09-09).** Full record in History §478.
+- **D-462 [Lemma-Reparatur (konservativ)] - RESOLVED for the conservative scope (§483, v1.2.43), device-confirmed (2026-09-24).** Full record in History §483.
 - **D-464 [quality_gate: Nomen-Marker] - RESOLVED (§479, v1.2.39).** `quality_gate.py` gained `--capitalises-nouns`; the Language
   Contribution Guide's own now-false `isProper` claim was corrected in the same pass. Original entry: Its "0 bare-NOUN rows" check encodes D-441's convention for languages that
   do *not* capitalise common nouns (English tags them `NOUN,OTHER`). German's bare `NOUN` is exactly what
@@ -4333,6 +3349,8 @@ Docs-only - kein Code, kein Bump; Push fährt der Nutzer.
   across the 31 packs; every pack passes `lemma_check.py` and `quality_gate.py`.
 
 ## Older Rounds (§1-§519, v0.7.6 through v1.2.78) - Pruned From This File
+
+D-658 session (2026-12-17): the 25-rule applied to the topic ledger itself - the first pass against ledger entries instead of round sections, since the file has been topic-only since §520. The ledger had re-accumulated long-form round records; 77 closed topics older than the ~25-entry recent window (D-619 and newer stay in full) are trimmed to the standard stub shape - the verbatim head (label, status, §/version/device date) plus a "Full record in History §N" pointer. Nothing was summarised into the stubs; every detail stays in History.md at the referenced sections. Kept in full despite age, per the rule's own carve-outs: every OPEN or not-yet-device-confirmed topic (D-492, D-475, D-479, D-418, D-459, D-505, D-515, D-516, D-545, D-546, D-547, D-554, D-558, D-606, D-607, D-609, D-610, D-613, D-616), and the D-280/D-281 block's open tail (the native-review umbrella note and the tier-3 real-device-validation tracker - only their resolved head paragraph was stubbed). Not pruned for lack of a History § pointer (Progress-only records, backfill or verify first): D-360, D-384, D-351-followup, D-456. The ancient "## Done" section (v0.7.x/v1.0.x round records and the old requirement ledgers) is deliberately untouched this pass: it predates the backfill discipline and spot-checks found content there that History.md does not carry verbatim (History's earliest sections are narrative summaries, not backfills) - pruning it needs its own verified backfill pass first.
 
 D-497-followup (§519): forty-third pruning pass - §495-§519 removed (twenty-five rounds, the whole remaining working set), cutoff moved from §495 to §520. Backfilled into History.md first, verbatim, reformatted from this file's own bullet shape into History.md's heading+paragraph style, verified by comparing each round's whitespace-token multiset (formatting markers and the §number/version tags aside) between its old Progress.md block and its new History.md section - all twenty-five came back identical, so nothing was summarised or dropped; §513's two Progress bullets (D-494 and D-491) were merged into History's single §513 section and verified as one block. This pass settles the remaining §495-§519 half of §520's noted History-gap debt (the §480-§494 half was settled by the forty-second pass) and it empties this file's round working set by design: since §520 every round is recorded directly in History.md and this file carries only the topic ledger, so the ~25-round working set has no further entries to prune - the rule is honoured by the file staying round-free from here on. History's newest section (§566) had been appended cp1252-encoded; its encoding was repaired to the file's UTF-8 standard in the same pass.
 
@@ -4528,7 +3546,7 @@ were themselves still tagged that way (from months-old rounds nobody went back t
 and the very first pruning pass already cut off §259 and older despite the same tag being just as common
 there. Treat the tag as load-bearing only within the current ~20-25-round working set, not as a standing
 retention guarantee for anything older - honouring it literally would have blocked pruning almost entirely,
-since the project has no convention of retroactively clearing it once a round is effectively superseded.
+since the project has no convention of retroactively clearing it once a round is effectively superseded. Since the 2026-12-17 pass the same rule governs the topic ledger above: the newest ~25 topics (D-619 and newer) plus every OPEN or not-yet-device-confirmed topic stay in full form; older CLOSED topics live as one-line stubs pointing at their History sections.
 
 ## Done
 
