@@ -1076,10 +1076,10 @@ android {
         // despite the §690 HARD-OFF, so re-enabling needs no second catalog round. One version
         // bump for the whole round; the APK follows this commit. Push rides the user's explicit
         // instruction.
-        // D-659 (the reproducible native build, issue #39): the round's concluding bump, edited
+        // D-660 (reproducible native build round 2, issue #39): the round's concluding bump, edited
         // before the build. Push rides the user's explicit instruction.
-        versionCode = 732
-        versionName = "1.5.47"
+        versionCode = 733
+        versionName = "1.5.48"
         // The qwen3-model-transfer round (M1/M5): the abiFilters now scope the app's OWN native library
         // (libadaptkey_llm.so, the llama.cpp runtime) - keep only the ABIs real phones use (arm64 +
         // 32-bit arm). Device testing of tier 3 therefore needs an arm device, not an x86_64 emulator.
