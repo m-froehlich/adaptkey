@@ -35,7 +35,11 @@ erfordern (aktuell: GitLab-Kommentare an fdroiddata / Pipeline-Re-Runs dort).
    #39): die `libadaptkey_llm.so` auf eingebettete absolute Pfade prüfen - kein `D:/`, kein
    `/home/vagrant` darf drinstehen; der `-ffile-prefix-map`-Fix plus die neutralisierten Git-Probes in
    `app/src/main/cpp/CMakeLists.txt` müssen stehen bleiben, sonst scheitert F-Droids
-   Reproducible-Build-Vergleich wieder.** APK sichern unter
+   Reproducible-Build-Vergleich wieder. Und seit D-660: mit llvm-readelf gegenpruefen, dass nur noch
+   .note.android.ident als Note drinsteckt - kein .comment (der Windows-Clang schreibt einen
+   Host-Banner, den der Linux-Clang nicht hat) und keine .note.gnu.build-id (der Digest wird ueber
+   die Linkzeit-Ausgabe gerechnet, die noch das differing .comment enthielt); -Wl,--build-id=none
+   und der POST_BUILD-objcopy muessen stehen bleiben.** APK sichern unter
    `build/release-v<versionName>/AdaptKey.apk`.
 6. **GitHub-Release:** Neu: `gh release create v<versionName> build/release-v<versionName>/AdaptKey.apk
    --title "AdaptKey <versionName>" --verify-tag` (Notes: Kurzsummary der Runde). Existiert das
