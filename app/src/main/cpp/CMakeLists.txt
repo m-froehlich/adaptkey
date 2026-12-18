@@ -19,6 +19,32 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
+# Reproducibility across machines (the F-Droid buildserver must produce a
+# byte-identical libadaptkey_llm.so; without this the two builds disagree and
+# the reproducible-check rejects the release - issue #39):
+#
+# (1) Absolute paths are rewritten to relative ones. CMake/ Ninja hand Clang
+#     absolute source paths, and llama.cpp embeds __FILE__-style source
+#     locations (".../src/models/mamba-base.cpp:372:29", thousands of them) -
+#     each carrying the local clone's absolute path, which differs between the
+#     RECIPE clone and F-Droid's /home/vagrant build tree. -ffile-prefix-map
+#     applies to every embedded path, debug info included.
+#
+# (2) The vendored trees' git probes are neutralised. The snapshot sits inside
+#     a real git repo, so llama.cpp's build-info.cmake and ggml's own probe
+#     would embed AdaptKey's own commit hash and build count - while F-Droid
+#     builds from a source tarball with no .git and falls back to "unknown"/0.
+#     Forcing the cache vars makes find_program/find_package(Git) skip the
+#     search on BOTH sides, so both take the same no-git path.
+set(GIT_EXECUTABLE "" CACHE STRING "Neutralised for reproducible native builds" FORCE)
+set(GIT_EXE "" CACHE STRING "Neutralised for reproducible native builds" FORCE)
+set(LLAMA_BUILD_NUMBER 0)
+set(LLAMA_BUILD_COMMIT "unknown")
+add_compile_options(
+    "-ffile-prefix-map=${CMAKE_SOURCE_DIR}=."
+    "-ffile-prefix-map=${CMAKE_BINARY_DIR}=."
+)
+
 set(LLAMA_DIR ${CMAKE_CURRENT_SOURCE_DIR}/llama.cpp)
 
 # llama.cpp options: build the libraries only, statically, CPU-only.

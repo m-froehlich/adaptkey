@@ -31,7 +31,11 @@ erfordern (aktuell: GitLab-Kommentare an fdroiddata / Pipeline-Re-Runs dort).
    erscheinen die CMake-/Ninja-Stufen.**
 5. **Verifizieren:** `aapt2 dump badging` (versionCode/versionName korrekt), `apksigner verify
    --print-certs` (Cert `3201509b...ee3666e`), Zip-Einträge zählen und auf vcs-/dependency-Blöcke
-   prüfen (keine erlaubt, D-481), sha256 notieren. APK sichern unter
+   prüfen (keine erlaubt, D-481), sha256 notieren. **Seit der Native-Epoche zusätzlich (D-659, issue
+   #39): die `libadaptkey_llm.so` auf eingebettete absolute Pfade prüfen - kein `D:/`, kein
+   `/home/vagrant` darf drinstehen; der `-ffile-prefix-map`-Fix plus die neutralisierten Git-Probes in
+   `app/src/main/cpp/CMakeLists.txt` müssen stehen bleiben, sonst scheitert F-Droids
+   Reproducible-Build-Vergleich wieder.** APK sichern unter
    `build/release-v<versionName>/AdaptKey.apk`.
 6. **GitHub-Release:** Neu: `gh release create v<versionName> build/release-v<versionName>/AdaptKey.apk
    --title "AdaptKey <versionName>" --verify-tag` (Notes: Kurzsummary der Runde). Existiert das
