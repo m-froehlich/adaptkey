@@ -45,6 +45,24 @@ add_compile_options(
     "-ffile-prefix-map=${CMAKE_BINARY_DIR}=."
 )
 
+# Round 2 (D-660, after F-Droid's real buildserver build of 732 still differed):
+# two more host-specific metadata blocks ride in every ELF.
+#
+# (1) The `.comment` section carries the clang driver banner, and the Windows
+#     NDK's driver writes a different banner than the Linux one ("Android
+#     (13624864, based on r530567e) clang version 19.0.1..." - 160 bytes that
+#     exist only on Windows builds). The compiled code itself is byte-identical
+#     across hosts; only this producer metadata differs.
+# (2) The `.note.gnu.build-id` is a 20-byte digest lld computes over the linked
+#     output at link time - and at link time the .comment still differs, so the
+#     digest differs too. Dropping the note wholesale beats chasing a
+#     content-hash of already-identical bytes.
+#
+# Both are host noise, not product: the build-id is dropped at link time
+# (--build-id=none) and .comment is removed right after the link with the NDK's
+# own llvm-objcopy, so the packaged library is byte-identical no matter which
+# machine built it (verified against F-Droid's real 732 buildserver output:
+# with both sections gone, their .so and ours hash identical).
 set(LLAMA_DIR ${CMAKE_CURRENT_SOURCE_DIR}/llama.cpp)
 
 # llama.cpp options: build the libraries only, statically, CPU-only.
@@ -79,5 +97,25 @@ target_link_libraries(adaptkey_llm
 )
 
 # 16-KB page alignment (Android 15+ devices; standard with NDK r27+, explicit here
-# so the F-Droid build is correct regardless of the toolchain's default).
-target_link_options(adaptkey_llm PRIVATE "-Wl,-z,max-page-size=16384")
+# so the F-Droid build is correct regardless of the toolchain's default) and the
+# D-660 build-id drop (the digest is computed over link-time output whose .comment
+# still differs per host, so it can never match across machines).
+target_link_options(adaptkey_llm PRIVATE "-Wl,-z,max-page-size=16384" "-Wl,--build-id=none")
+
+# D-660: strip the host-specific clang driver banner out of the finished library
+# with the NDK's own llvm-objcopy (same binary family as the compiler, resolved
+# next to it, so the step behaves identically on every machine).
+get_filename_component(_adaptkey_toolchain_bin "${CMAKE_C_COMPILER}" DIRECTORY)
+find_program(_adaptkey_llvm_objcopy
+    NAMES llvm-objcopy
+    HINTS "${_adaptkey_toolchain_bin}"
+    NO_DEFAULT_PATH
+)
+if(NOT _adaptkey_llvm_objcopy)
+    message(FATAL_ERROR "llvm-objcopy not found next to ${CMAKE_C_COMPILER} - needed for the reproducible native build (D-660)")
+endif()
+add_custom_command(TARGET adaptkey_llm POST_BUILD
+    COMMAND "${_adaptkey_llvm_objcopy}" -R .comment "$<TARGET_FILE:adaptkey_llm>"
+    COMMENT "Removing .comment from libadaptkey_llm.so (reproducible native build, D-660)"
+    VERBATIM
+)
