@@ -21,17 +21,19 @@ import org.robolectric.annotation.Config
 class FeatureOverviewActivityRoboTest {
     
     @Test
-    fun `renders a title and description view for every catalog entry`() {
+    fun `renders a header per category and a title and description view for every catalog entry`() {
         val activity = Robolectric.buildActivity(FeatureOverviewActivity::class.java).setup().get()
         
         val list = activity.findViewById<LinearLayout>(R.id.feature_overview_list)
-        // D-518: the catalog entries plus the one trailing italic note (d89_footer_note) after them.
-        // D-565: plus the feature tips' reset link as the very last child.
-        assertEquals(FeatureCatalog.ENTRIES.size + 2, list.childCount)
-        val firstEntry = list.getChildAt(0) as LinearLayout
+        // D-661: one header view per section plus the entries themselves, sections in display order.
+        // D-565: the feature tips' reset link remains the very last child.
+        assertEquals(FeatureCatalog.ENTRIES.size + FeatureCatalog.SECTIONS.size + 1, list.childCount)
+        val firstHeader = list.getChildAt(0) as android.widget.TextView
+        assertEquals(activity.getString(R.string.d89_cat_01_title), firstHeader.text.toString())
+        val firstEntry = list.getChildAt(1) as LinearLayout
         assertEquals(2, firstEntry.childCount)
-        val note = list.getChildAt(list.childCount - 2) as android.widget.TextView
-        assertEquals(activity.getString(R.string.d89_footer_note), note.text.toString())
+        val lastEntry = list.getChildAt(list.childCount - 2) as LinearLayout
+        assertEquals(2, lastEntry.childCount)
         val resetLink = list.getChildAt(list.childCount - 1) as android.widget.TextView
         assertEquals(activity.getString(R.string.d559_reset_link), resetLink.text.toString())
     }

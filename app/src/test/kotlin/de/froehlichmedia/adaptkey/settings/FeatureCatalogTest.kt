@@ -30,4 +30,19 @@ class FeatureCatalogTest {
         assertEquals(titleIds.size, titleIds.toSet().size)
         assertEquals(descriptionIds.size, descriptionIds.toSet().size)
     }
+    
+    @Test
+    fun `the sections carry the entries without overlap or gaps`() {
+        // D-661: the page renders category by category, so the flattened view the rest of the app
+        // and the tests see must be exactly the sections' concatenation.
+        assertEquals(FeatureCatalog.ENTRIES, FeatureCatalog.SECTIONS.flatMap { it.entries })
+        
+        assertTrue(FeatureCatalog.SECTIONS.isNotEmpty())
+        val sectionTitles = FeatureCatalog.SECTIONS.map { it.titleResId }
+        assertEquals(sectionTitles.size, sectionTitles.toSet().size)
+        FeatureCatalog.SECTIONS.forEach { section ->
+            assertTrue(section.titleResId != 0)
+            assertTrue(section.entries.isNotEmpty())
+        }
+    }
 }

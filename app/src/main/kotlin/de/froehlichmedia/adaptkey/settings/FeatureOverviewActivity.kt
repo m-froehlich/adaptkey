@@ -50,21 +50,13 @@ class FeatureOverviewActivity : SettingsScreenActivity() {
         
         val list = findViewById<LinearLayout>(R.id.feature_overview_list)
         val topMarginPx = (ENTRY_SPACING_DP * resources.displayMetrics.density).toInt()
-        FeatureCatalog.ENTRIES.forEach { entry -> list.addView(buildEntryView(entry, topMarginPx)) }
-        // D-518: the trailing note (a deliberate afterword, not a numbered feature entry) - since the
-        // Alt-Belegungs-Reform the letters page itself carries practically every relevant character,
-        // so everyday typing never needs the special-character pages. Italic, extra spacing: reads as
-        // an editorial note, clearly apart from the numbered entries above.
-        val note = TextView(this)
-        note.setText(R.string.d89_footer_note)
-        note.setTypeface(note.typeface, Typeface.ITALIC)
-        val noteParams = LinearLayout.LayoutParams(
-            ViewGroup.LayoutParams.MATCH_PARENT,
-            ViewGroup.LayoutParams.WRAP_CONTENT
-        ).apply { topMargin = (NOTE_SPACING_DP * resources.displayMetrics.density).toInt() }
-        note.layoutParams = noteParams
-        list.addView(note)
-        // D-565: the feature tips' dezent reset - a plain link-styled afterword to the afterword, not a
+        // D-661: the page renders six category sections - a bold header line, then the entries
+        // below it - with the catalog's own order standing for importance.
+        FeatureCatalog.SECTIONS.forEach { section ->
+            list.addView(buildSectionHeaderView(section.titleResId, topMarginPx))
+            section.entries.forEach { entry -> list.addView(buildEntryView(entry, topMarginPx)) }
+        }
+        // D-565: the feature tips' dezent reset - a plain link-styled afterword, not a
         // numbered entry and not a main-menu item (the user's own placement request). Tap = confirm
         // dialog (what resetting means), then FeatureTipStore.resetAll + a toast; the running keyboard
         // service reads the flags freshly at its trigger sites, so the next correction announces again
@@ -99,6 +91,22 @@ class FeatureOverviewActivity : SettingsScreenActivity() {
             .show()
     }
     
+    /**
+     * D-661: a category's header line - bold and slightly larger than an entry's title, so a
+     * section start reads at a glance.
+     */
+    private fun buildSectionHeaderView(titleResId: Int, topMarginPx: Int): TextView {
+        val header = TextView(this)
+        header.setText(titleResId)
+        header.setTypeface(header.typeface, Typeface.BOLD)
+        header.setTextSize(TypedValue.COMPLEX_UNIT_SP, SECTION_HEADER_SP)
+        header.layoutParams = LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT,
+            ViewGroup.LayoutParams.WRAP_CONTENT
+        ).apply { topMargin = topMarginPx }
+        return header
+    }
+    
     private fun buildEntryView(entry: FeatureCatalog.Entry, topMarginPx: Int): LinearLayout {
         val container = LinearLayout(this)
         container.orientation = LinearLayout.VERTICAL
@@ -123,12 +131,12 @@ class FeatureOverviewActivity : SettingsScreenActivity() {
         
         private const val ENTRY_SPACING_DP = 16f
         
-        // D-518: the trailing note's extra separation from the last numbered entry.
-        private const val NOTE_SPACING_DP = 24f
+        // D-661: the section headers' text size, a step above the entries' bold titles.
+        private const val SECTION_HEADER_SP = 18f
         
         // D-565: the reset link - deliberately smaller than the entries' text and a full spacing step
-        // below the note: dezent, but coloured (link_text) so it still reads as klickbar (the D-192
-        // "Learn more" precedent's own trick).
+        // below the last section: dezent, but coloured (link_text) so it still reads as klickbar (the
+        // D-192 "Learn more" precedent's own trick).
         private const val RESET_LINK_SP = 14f
         private const val RESET_SPACING_DP = 24f
     }
