@@ -17,6 +17,18 @@ import de.froehlichmedia.adaptkey.R
  * f43 (D-597..D-602) into f28, while f05/f06 (standard long-press behaviour, discoverable in seconds and
  * taught by the feature tips) and f41/f42 (app behaviour, not features) left the catalog: 48 entries
  * became 42.
+ *
+ * The D-661 editorial bar, binding for every future refresh - including a plain "complete the catalog"
+ * request: this page is a curated pitch ordered by user value, not an exhaustive inventory of everything
+ * user-facing. An entry earns its place only when it says something a user of a good third-party keyboard
+ * would not already expect - a genuine AdaptKey differentiator or an everyday capability with real daily
+ * value. Standard-keyboard behaviour (what Gboard & co. do the same way) is never an entry of its own,
+ * however newly added it is; at most it lives on as a half-sentence inside a broader entry, the way the
+ * long-press popups live inside f49's "one page for everything". App behaviour (in-app announcements,
+ * hint chips, status displays) is not a feature. One capability is one entry: gestures, variants and
+ * toggles of the same capability fold into that entry instead of earning their own. Entries that left
+ * stay out and merged entries stay merged - a refresh adds only what passes this bar and otherwise
+ * updates wording in place.
  */
 object FeatureCatalog {
     
