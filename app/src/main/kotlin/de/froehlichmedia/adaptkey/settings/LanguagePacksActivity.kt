@@ -112,6 +112,18 @@ class LanguagePacksActivity : SettingsScreenActivity() {
         }
         
         highlightLanguage = intent.getStringExtra(EXTRA_HIGHLIGHT_LANGUAGE_CODE)?.let { Language.fromCode(it) }
+        // D-663: restore the language the Import button was tapped for across the recreation that a
+        // process death (or the system tearing this activity down, e.g. "Don't keep activities") inflicts
+        // while the SAF picker sits in the foreground. The old code lost it: the recreated instance's
+        // picker callback fired with pendingImportEntry == null and the RESULT_OK guard silently dropped
+        // the freshly-picked archive - the reported "picker closes without anything happening" (GitHub
+        // issue #40, Motorola E14's aggressive cached-process killing made it reproducible there). The
+        // restore is guaranteed to precede the callback: the framework delivers an activity result only
+        // between onStart and onResume, and the lifecycle-aware registration defers anything that arrives
+        // earlier into the next ON_START - both strictly after this onCreate body has run.
+        pendingImportEntry = savedInstanceState?.getString(STATE_PENDING_IMPORT_LANGUAGE)
+            ?.let { Language.fromCode(it) }
+            ?.let { LanguagePackCatalog.entryFor(it) }
         container = findViewById(R.id.language_packs_container)
         rebuild()
         // D-385-followup: scroll straight to the suggested row once it has been laid out - only on this
@@ -500,6 +512,17 @@ class LanguagePacksActivity : SettingsScreenActivity() {
     }
     
     /**
+     * D-663: the pending import language survives the recreation that happens while the SAF picker is in
+     * the foreground (process death, "Don't keep activities", a config change under the picker) - see the
+     * onCreate restore for the failure shape this closes. Saved as the [Language] code and resolved back
+     * through [LanguagePackCatalog.entryFor], so the archived Entry itself never rides the Bundle.
+     */
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putString(STATE_PENDING_IMPORT_LANGUAGE, pendingImportEntry?.language?.code)
+    }
+
+    /**
      * D-454: a simple confirmation before [removePack] actually runs - mirrors [BlacklistActivity]'s own
      * [AlertDialog] pattern for the identical "the button itself is the only warning otherwise" concern.
      */
@@ -534,6 +557,13 @@ class LanguagePacksActivity : SettingsScreenActivity() {
          * [highlightLanguage].
          */
         const val EXTRA_HIGHLIGHT_LANGUAGE_CODE = "highlight_language_code"
+        
+        /**
+         * D-663: the saved-instance-state key carrying [pendingImportEntry]'s [Language] code across the
+         * recreation that happens while the import picker is in the foreground - see onCreate's own
+         * restore for the whole mechanism.
+         */
+        private const val STATE_PENDING_IMPORT_LANGUAGE = "pending_import_language"
         
         /**
          * D-505: the fixed cache-file name the picked archive is staged into before [importPack]'s
