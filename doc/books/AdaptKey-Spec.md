@@ -3284,9 +3284,10 @@ The app has no internet permission, so downloading the language pack / tier-3 mo
 own browser; "Import" then needs to get at that downloaded file. Current, crystallised mechanism: a plain
 `ACTION_OPEN_DOCUMENT` single-file picker, launched fresh on every "Import" tap - the user picks the exact
 file each time, the same system-picker consent flow used throughout, needing no manifest-declared
-`<uses-permission>` (the app's own "no internet, no storage permission" story is unaffected). `Intent.
-EXTRA_INITIAL_URI` best-effort-hints the picker to open directly in Downloads (silently ignored by a picker
-that does not recognise the hint's exact document-ID shape - never an error); the intent requests
+`<uses-permission>` (the app's own "no internet, no storage permission" story is unaffected). Deliberately no
+extras at all since D-640: the former `EXTRA_INITIAL_URI` Downloads hint landed the hint-driven Downloads
+entry alphabetically sorted, burying the just-downloaded archive - without it the picker starts on its own
+Recent root, newest first, the fresh file on top. The intent requests
 `FLAG_GRANT_WRITE_URI_PERMISSION` so the post-import cleanup below can actually delete the picked document.
 
 **D-344/D-386, tried and reverted (D-413).** An intermediate design used `ACTION_OPEN_DOCUMENT_TREE` (a
@@ -3335,6 +3336,19 @@ control every possible hosting surface a future community-contributed language p
 motivating case was GitHub raw content URLs). A raw-repository-path/Release-Asset approach was similarly
 declined - the actual problem was never *where* the file is hosted, only *getting at* it again after the
 browser saves it, which any picker-based approach already solves regardless of hosting.
+
+**D-663 (the import survives the picker's process death).** The language a pack row's Import button was
+tapped for (`LanguagePacksActivity.pendingImportEntry`) rides the saved instance state and is restored in
+`onCreate`, so a freshly-picked archive is still imported when the system kills and recreates the activity
+while the picker is in the foreground - the reported issue-#40 shape on a low-RAM Android-Go device, where
+the old code's picker callback fired with a null entry and silently dropped the RESULT_OK result (no
+import, no toast). The restore is guaranteed to precede the callback by construction: the framework
+delivers an activity result only between `onStart` and `onResume`, and the lifecycle-aware registration
+defers anything that arrives earlier into the next ON_START - both strictly after `onCreate` has run.
+Deliberately unchanged: the silent no-op for a result that arrives with nothing to attribute it to (a
+cancel is a cancel; a recreated-without-state instance has no row to import for), and the tier-3 model
+screen needs no counterpart - its picker carries no pending per-row state at all. Pinned by
+`ImportStateRestorationRoboTest`.
 
 ---
 
