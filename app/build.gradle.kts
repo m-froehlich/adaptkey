@@ -1084,8 +1084,10 @@ android {
         // the f34->f13 / f31->f14 / f43->f28 merges, f05/f06 and f41/f42 out (48 entries become
         // 42), all 32 locales updated. One version bump for the whole round; the APK follows this
         // commit. Push rides the user's explicit instruction.
-        versionCode = 734
-        versionName = "1.5.49"
+        // D-663 (import survives picker process death, GitHub issue #40): the round's concluding bump,
+        // edited before the build. Push rides the user's explicit instruction.
+        versionCode = 735
+        versionName = "1.5.50"
         // The qwen3-model-transfer round (M1/M5): the abiFilters now scope the app's OWN native library
         // (libadaptkey_llm.so, the llama.cpp runtime) - keep only the ABIs real phones use (arm64 +
         // 32-bit arm). Device testing of tier 3 therefore needs an arm device, not an x86_64 emulator.
