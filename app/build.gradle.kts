@@ -1086,8 +1086,13 @@ android {
         // commit. Push rides the user's explicit instruction.
         // D-663 (import survives picker process death, GitHub issue #40): the round's concluding bump,
         // edited before the build. Push rides the user's explicit instruction.
-        versionCode = 737
-        versionName = "1.5.52"
+        // D-666 emoji panel reorg (2026-12-20, History §701): favorites V2 (usage-count + decay +
+        // floor 6 + the six-emoji seed), the panel opens on favorites with per-tab selection frames,
+        // the PEOPLE_BODY tone switcher over the 402-cell dedup grid, the delete-confirmation chip,
+        // and the recents removed end to end. One version bump for the whole round; the APK follows
+        // this commit. Push rides the user's explicit instruction.
+        versionCode = 738
+        versionName = "1.5.53"
         // The qwen3-model-transfer round (M1/M5): the abiFilters now scope the app's OWN native library
         // (libadaptkey_llm.so, the llama.cpp runtime) - keep only the ABIs real phones use (arm64 +
         // 32-bit arm). Device testing of tier 3 therefore needs an arm device, not an x86_64 emulator.
