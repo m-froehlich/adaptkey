@@ -1,9 +1,16 @@
 # AdaptKey — Plan: Emoji Panel Reorg (D-666)
 
-**Status: PLAN ENTWURF (2026-12-20) — die §0-Calls sind in der Session gestellt, die Umsetzung
-startet erst nach ihrer Beantwortung. Origin: das Geräte-Feedback des Nutzers zu D-664/D-665
-(2026-12-20), wörtlich die Idealvorstellung in der Planungssitzung; er bat um Bewertung und Plan
-vor dem Bauen ("Lass uns das erst nochmal planen, um nicht blind loszulegen").**
+**Status: PLAN FINAL (2026-12-20) — die §0-Calls sind beantwortet (gleicher Tag): Seed = 6
+Emojis, Zahlen 2/14/60, alte Favoriten verworfen + frischer Seed. Umsetzung in einer frischen
+Session (Kontext-Umzug); der Plan ist das Handover.**
+
+Origin: das Geräte-Feedback des Nutzers zu D-664/D-665 (2026-12-20), wörtlich die Idealvorstellung
+in der Planungssitzung; er bat um Bewertung und Plan vor dem Bauen ("Lass uns das erst nochmal
+planen, um nicht blind loszulegen"). Der Seed-Schutz wurde in der Nachfrage-Runde auf den
+Nutzer-Gegenvorschlag umgestellt: eine **Floor-Regel** (Mindestbestand n) statt verfall-immuner
+Seed-Einträge — "die Favoriten einfach nie auf weniger als genau n zusammenschrumpfen (außer ich
+lösche sie explizit)". Agenten-Bewertung: angenommen — einfacher (kein Flag, keine Immun-Branches)
+und besser (der Schutz folgt dynamisch den aktuellen Top-n statt der starren Seed-Liste).
 
 Fakten, vor dem Planen an der gebauten Datei verifiziert (`scratchpad/d666_facts.py`/
 `d666_facts2.py`): das People-Grid beginnt korrekt mit 👋 (die "Smiley mit Haaren"-Beobachtung war
@@ -13,13 +20,13 @@ Icon wechselt auf 👋); alle Hauttöne des Sets liegen in genau einer Kategorie
 vollem Basis+5-Satz, 17 mit FE0F-Besonderheit (🖐/✌/☝/✍-Klasse: die RGI-Ton-Formen tragen kein
 FE0F), 75 ohne Töne.
 
-## 0. Offene Calls (in der Session gestellt, vor dem Bauen zu beantworten)
+## 0. Calls — BEANTWORTET (2026-12-20, Question-Tool)
 
-1. **Die Favoriten-Zahlen** (§3.2): Eintritt ab 2 Einsätzen, Ranking-Halbwertszeit 14 Tage,
-   Entfernen nach 60 Tagen unberührt, Seed-Einträge verfall-immun aber löschbar. Empfehlung: so
-   bauen (alle drei Werte sind einzelne benannte Konstanten, am Gerät justierbar).
-2. **Bestehende D-665-Favoriten**: als Zähler-1-Einträge migrieren (Empfehlung — nichts
-   verliert sich) oder verwerfen und frisch mit Seed starten.
+1. **Favoriten-Zahlen**: **2 / 14 / 60** (Empfehlung gefolgt).
+2. **Seed-Zusammensetzung**: alle drei Kandidaten gewählt — Seed = **👍 😉 😀 😂 ❤️ 🙏**
+   (die drei Basis-Emojis des Nutzers + die Unicode-Statistik-Anker 😂/❤️/🙏), **n = 6**.
+3. **Bestehende D-665-Favoriten**: **verworfen**, frischer Seed (der D-665-Zwischenstand ist ein
+   unreleased Teststand auf dem eigenen Gerät; die Seed-Vorbelegung deckt den Start ab).
 
 ## 1. Motivation und Befunde
 
@@ -51,8 +58,9 @@ Unicode-Reihenfolge (kein Umsortieren — die Beobachtung heilt über das Icon �
    Zustands-Erinnern über Öffnungen hinweg).
 3. **PEOPLE_BODY-Tab-Icon 👋** (war 🧑 — die Nutzer-Beobachtung "Smiley mit Haaren als
    Repräsentant" war genau dieses Icon bzw. der All-Chip der Chip-Zeile).
-4. **Favoriten V2** (§3.2/§3.3): nutzungszähler-basiert mit Verfall, nicht MRU; Seed 👍 😉 😀
-   (gelbe Varianten) bei leerem/neuem Store.
+4. **Favoriten V2** (§3.2/§3.3): nutzungszähler-basiert mit Verfall, nicht MRU; **Floor-Regel**
+   statt Seed-Flag (§3.2): die Liste schrumpft durch Verfall nie unter n = 6; Vorbelegung mit
+   **👍 😉 😀 😂 ❤️ 🙏** (gelbe/normale Varianten) beim allerersten leeren Stand.
 5. **Ton-Zeile ersetzt die Chip-Zeile**, nur im PEOPLE_BODY-Tab; sechs Chips ✋ + die fünf
    Ton-Hand-Glyphen (selbsterklärend, null neue Farben/Strings); der gewählte Ton wird gemerkt
    (gerätelokal, Emoji-Prefs) und tauscht sichtbare Zelltexte, nie die Liste — Scrollposition
@@ -79,32 +87,40 @@ unverändert). Beim Panel-Öffnen ruft der Service die neue `showFavoritesTab()`
 ### 3.2 Favoriten-Datenmodell (pure `FavoriteEmojis` V2)
 
 ```kotlin
-data class FavoriteEntry(val emoji: String, val count: Int, val lastUsedDay: Long, val seed: Boolean)
+data class FavoriteEntry(val emoji: String, val count: Int, val lastUsedDay: Long)
 ```
 
-- `recordUse(entries, emoji, day)`: Entry vorhanden -> count+1, Tag刷新; fehlend -> count 1
-  (unsichtbar). Berechnet die gespeicherte Liste: nach gealtertem Score sortiert, Kappe 64.
-- `visible(entries)`: nur count >= 2 (oder seed), in Ranking-Reihenfolge — genau die
-  W-02-Präzedenz (Eintrittsschwelle 2, ein Einmal-Exot kommt nicht nach vorn).
+Kein Seed-Flag — der Schutz ist die Floor-Regel (die Nutzer-Gegenvorschlag, minimalste Form):
+
+- `recordUse(entries, emoji, day)`: Entry vorhanden -> count+1, Tag aktualisiert; fehlend ->
+  count 1 (unsichtbar). Ergebnis: nach gealtertem Score sortiert, Kappe 64.
+- `visible(entries)`: nur count >= 2 (oder Floor-bestand), in Ranking-Reihenfolge — genau die
+  W-02-Präzedenz (Eintrittsschwelle 2; ein Einmal-Exot kommt nie nach vorn).
 - `rankingScore(count, idleDays) = count * 0.5^(idleDays / 14)` — Halbwertszeit als Konstante
   `HALF_LIFE_DAYS = 14` (die D-411/D-429-Familie; Ranking-only, der gespeicherte Zähler bleibt
   roh — das D-411-Muster "rescaling is ranking-only, the raw count is what the gates read").
-- `sweep(entries, today)`: Non-Seed-Einträge mit idleDays > `EXPIRY_DAYS = 60` fliegen
-  (D-389/D-607-Familie; ausgeführt beim Laden und in der Tages-Sweep-Rhythmik des Service —
-  einfach beim Laden reicht pragmatisch, der Tag-Wert macht es idempotent).
-- `seedEntries()`: 👍 😉 😀 (gelb), seed=true, count-Seed so, dass sie oben ranken, bis echte
-  Nutzung sie überholt (konstanter Start-Zähler 8).
+- **Floor (`FLOOR_SIZE = 6`)**: `sweep(entries, today)` entfernt verfallene Einträge
+  (idleDays > `EXPIRY_DAYS = 60`, die D-389/D-607-Familie) **aufsteigend nach gealtertem Score
+  und stoppt, sobald nur noch n übrig wären** — d.h. die aktuellen Top-n verfallen nie. Das ist
+  der ganze Seed-Schutz: dynamisch die stärksten n, kein Flag, keine Immun-Branches. Ausgeführt
+  beim Laden (der Tages-Wert macht es idempotent).
+- Explizites Löschen (§3.4) darf die Liste unter n bringen — eine Liste unter n wird von dannan
+  nur noch durch Nutzung gefüllt (der Sweep entfernt ohnehin nichts mehr, wenn len <= n).
+- Kappe 64 bleibt (64 > n, kein Konflikt mit der Floor-Regel).
+- `seedEntries()`: 👍 😉 😀 😂 ❤️ 🙏, count 8, lastUsed = heute, als GANZ NORMALE Entries beim
+  allerersten leeren Stand geschrieben (der Start-Zähler hält sie sichtbar und oben, bis echte
+  Nutzung überholt; danach gelten sie wie jeder andere Entry — inklusive Verfall abseits der
+  Top-n und Löschung).
 - Sortierung: Score absteigend, Gleichstand nach letzter Nutzung (Stabilität).
 - Zwei Töne desselben Emojis sind zwei Einträge (eigenständige Sequenzen) — per Konstruktion.
 
-### 3.3 Persistenz, Migration, Service
+### 3.3 Persistenz, Service
 
-`FavoriteEmojiStore` V2: JSON-Array von Objekten `{e, c, t, s}`; das alte String-Array-Format
-wird beim Laden erkannt (Call 2: Empfehlung — als count-1/today/non-seed importiert) und in der
-neuen Form zurückgeschrieben. Der gewählte Hautton: eigener Key `"tone"` (0..5) in derselben
-Prefs-Datei, gerätelokal, kein Backup (wie Favoriten). Service: `commitEmoji` ersetzt den
-Recents-Dreiklang durch `FavoriteEmojis.recordUse` -> Store-Save -> View-Push; `setSurface(EMOJI)`
-ruft `showFavoritesTab()`.
+`FavoriteEmojiStore` V2: JSON-Array von Objekten `{e, c, t}`; der alte D-665-String-Array-Stand
+wird verworfen (Call 3) — beim Laden einer leeren Liste greift `seedEntries()`; der gewählte
+Hautton: eigener Key `"tone"` (0..5) in derselben Prefs-Datei, gerätelokal, kein Backup (wie
+Favoriten). Service: `commitEmoji` ersetzt den Recents-Dreiklang durch `FavoriteEmojis.recordUse`
+-> Store-Save -> View-Push; `setSurface(EMOJI)` ruft `showFavoritesTab()`.
 
 ### 3.4 Das Entfernen über den Bestätigungs-Chip (das eine Long-Press)
 
@@ -152,10 +168,11 @@ verkleinern will, ist das ein eigenes Kriterium — bewusst nicht getan).
 
 1. `FavoriteEmojisTest` V2: recordUse (Zähler, Eintritt unsichtbar@1, Kappe 64), visible
    (Schwelle 2, Ranking-Reihenfolge, Halbwertszeit-Rangierung: der neu oft Benutzte überholt),
-   sweep (60-Tage-Grenze, Seed-Immunität), seedEntries (Reihenfolge/Inhalt), Migration
-   (Alt-Format -> Entries).
-2. `FavoriteEmojiStoreRoboTest` V2: neues Format round-trip, Alt-Format-Import, Ton-Key,
-   korrupt -> leer.
+   sweep mit Floor (60-Tage-Grenze; stoppt bei n verbleibenden — die Top-n verfallen nie,
+   auch wenn alle n selbst verfallen sind), seedEntries (6 Emojis, Zähler, Reihenfolge), leere
+   Liste -> Seed beim Laden (Store-seitig gepinnt).
+2. `FavoriteEmojiStoreRoboTest` V2: neues Format round-trip, Ton-Key, korrupt -> leer, leer ->
+   Seed.
 3. `EmojiPanelViewRoboTest`: Favoriten-Tab beim showFavoritesTab selektiert; ausgewählter Tab
    geframt, vorheriger ent-gerahmt; People-Tab zeigt 419 Basen (Fixtur-Dataset), Ton-Tap tauscht
    Zelltexte bei konstanter Länge/Reihenfolge; Ton-Zeile nur im People-Tab; Long-Press im
@@ -185,12 +202,15 @@ verkleinern will, ist das ein eigenes Kriterium — bewusst nicht getan).
 
 ## 7. Device checklist (user)
 
-1. Panel öffnet auf Favoriten mit den drei Vorbelegungen; Tab klar gerahmt.
+1. Panel öffnet auf Favoriten mit den sechs Vorbelegungen (👍 😉 😀 😂 ❤️ 🙏); Tab klar gerahmt.
 2. Favoriten: nach Benutzung sortiert; ein Einmal-Exot erscheint nicht auf Platz 1; nach zwei
    Einsätzen ist er drin und rückt mit weiterer Nutzung auf.
-3. Long-Press im Favoriten-Grid: Leisten-Chip "Löschen bestätigen" (mit dem Emoji), Tap entfernt,
-   sonstige Bedienung verwirft den Chip. Kein Long-Press-Effekt in den Kategorien.
-4. People-Tab: 419 Einträge, jedes Emoji einmal; Ton-Zeile klar als Umschalter (Hands-Glyphen),
+3. Verfall: nach 60 Tagen Nichtnutzung fliegen Einträge raus — aber nie die aktuellen Top-6
+   (die Floor-Regel hält die Liste bei mindestens 6, außer du löschst selbst).
+4. Long-Press im Favoriten-Grid: Leisten-Chip "Löschen bestätigen" (mit dem Emoji), Tap entfernt
+   (auch unter die 6 hinein — dein eigenes Löschen), sonstige Bedienung verwirft den Chip. Kein
+   Long-Press-Effekt in den Kategorien.
+5. People-Tab: 419 Einträge, jedes Emoji einmal; Ton-Zeile klar als Umschalter (Hands-Glyphen),
    Wechsel färbt die Zellen um OHNE Scroll-Sprung; der Ton überlebt Tab-Wechsel und Neustart;
    Commit schickt die angezeigte Farbe.
-5. Suche wie bisher (alle Varianten); keine Uhr mehr; 🌟 ist die eine Liste.
+6. Suche wie bisher (alle Varianten); keine Uhr mehr; 🌟 ist die eine Liste.
