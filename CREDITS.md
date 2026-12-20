@@ -69,20 +69,38 @@ on when each language was added:
 
 ## Emoji dataset (`app/src/main/assets/emoji_dataset.tsv`)
 
-A curated list of Unicode emoji code points grouped by category. Emoji are Unicode characters; the
-curated grouping is part of AdaptKey.
+The emoji panel's dataset (L-03). **Code points only - no emoji artwork is bundled.** The panel
+delivers raw Unicode code points via `commitText`; the receiving app/font does all rendering, so
+no emoji image/font licence (e.g. Noto's OFL/Apache) applies to this app at all. Since D-664 the
+dataset is not hand-curated any more: it is generated from Unicode's official RGI list
+(`emoji-test.txt`, build 2026-04-30, 3,963 fully-qualified entries - which excludes the Component
+group and every non-RGI form by construction) and carries the full set incl. all skin-tone,
+keycap, ZWJ and flag sequences, grouped by AdaptKey's own nine categories with the file's ASCII
+subgroup labels as a third column. The grouping is AdaptKey's own work.
+
+- Source: Unicode `emoji-test.txt` — https://www.unicode.org/Public/emoji/latest/emoji-test.txt
+  (build date 2026-04-30, 22:40:18 GMT; the "latest" path is the only stable URL since Emoji 16.0,
+  the versioned directories 404)
+- Licence of the source and of this derived file: **Unicode License v3** —
+  https://www.unicode.org/license.txt
+- Builder: `scratchpad/build_emoji_dataset.py` (kept in-repo; the raw emoji-test.txt is not
+  committed - script + derived output are, reproducible from the repository)
 
 ## Emoji search keywords (`app/src/main/assets/emoji_keywords.tsv`)
 
-The per-emoji search terms used by the emoji-search feature (L-03, D-317) - both the German and English
-short names and full keyword-synonym lists - were extracted from the **Unicode CLDR** annotation data
-(`common/annotations/de.xml`, `common/annotations/en.xml`).
+The per-emoji search terms used by the emoji-search feature (L-03, D-317, D-664) - both the German
+and English short names and full keyword-synonym lists - were extracted from the **Unicode CLDR**
+annotation data: the hand-curated `common/annotations/{de,en}.xml` **plus**
+`common/annotationsDerived/{de,en}.xml`, which since D-664's full-RGI dataset carries the bulk of
+the sequence annotations (hand-curated entries take precedence per emoji; the VS16-stripped join
+reconciles emoji-test.txt's fully-qualified sequences with CLDR's normalised `cp` values). The
+derived file covers every bundled emoji (3,963/3,963, no CLDR hole as of this build).
 
 - Source: Unicode CLDR — https://github.com/unicode-org/cldr
 - Licence: **Unicode License v3** — https://www.unicode.org/license.txt
-- The extraction was performed by the throwaway builder script kept with the project notes
-  (`scratchpad/build_emoji_keywords.py`); only the emoji already bundled in `emoji_dataset.tsv` are
-  covered.
+- The extraction is performed by the builder script kept with the project notes
+  (`scratchpad/build_emoji_keywords.py`; raw CLDR XML cached under `scratchpad/cldr/`, not
+  committed); only the emoji already bundled in `emoji_dataset.tsv` are covered.
 
 ## Tier-3 mini-LLM runtime and model (`app/src/main/cpp/llama.cpp/`; the user-provided `model.gguf`)
 

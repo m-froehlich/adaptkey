@@ -1,7 +1,8 @@
 # AdaptKey — Plan: RGI Emoji Dataset (D-664)
 
-**Status: OPEN — planned 2026-12-19 (scope and licence basis agreed with the user in the planning
-chat), implementation not started.**
+**Status: IMPLEMENTIERT (2026-12-20, History §699, v1.5.51) — device acceptance pending (the §7
+checklist); the plan stays here until the user confirms, then moves to done with the
+ABGESCHLOSSEN header.**
 
 Origin: GitHub issue #38 (2026-12-16, besenstue) — "could you please add more emojis. For example
 the saluting face emoji and other colours than the yellow ones"; the follow-up names Melting Face,

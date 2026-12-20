@@ -169,6 +169,22 @@ weight), as a pure build-time overlay - the C-01 slider values themselves are ne
 switching the key off rebuilds the row byte-identically. The key rides every letter geometry
 (universal like the number row, C-09); URL mode, email mode and the symbol pages never carry it.
 
+**D-664 addendum - the full RGI dataset and the nine-category panel.** The panel's dataset is the
+complete official Unicode RGI set (generated from `emoji-test.txt`, 3,963 fully-qualified entries:
+all skin-tone variants, keycaps 1️⃣-🔟, ZWJ sequences, and flag sequences - code points only, no
+bundled artwork, so only the CLDR/Unicode data attribution applies). The categories mirror
+Unicode's own emoji groups: `SMILEYS` (ex `SMILEYS_PEOPLE`, now Smileys & Emotion only) +
+`PEOPLE_BODY` as its own tab, a dedicated `FLAGS` tab, the other six groups name-identical - nine
+category tabs in all, `SYMBOLS`' tab icon ⭐ (❤ moved to `SMILEYS` with its upstream group). Each
+category tab carries a chip row of its subgroup blocks - the "all" chip (the category's own icon)
+plus one emoji-glyph chip per block (the block's first emoji) - refilling the tab's grid with the
+block's contiguous slice; chips are momentary view state (never persisted; re-selecting the tab
+resets to "all") and the row hides for single-block categories and the recent tab. Search keywords
+cover the whole set (CLDR `annotations` + `annotationsDerived`, merged, no hole). Emoji newer than
+the device's font (Emoji 14.0 needs Android 13+) render as boxes in the panel on older devices -
+deliberately shipped unfiltered: they commit correctly into apps with their own emoji fonts, and
+no per-SDK dataset filtering exists.
+
 A single key in the bottom row switches pages. What the key's slot carries is one three-valued setting
 (D-507's `CombinedKeyMode` - `!?#` / Emoji / Off, default `!?#`; a plain ListPreference per C-27, with
 D-59's former boolean migrated on load). In the Off mode the key is drawn blank and inert while its slot
