@@ -581,6 +581,10 @@ class AdaptKeyService : InputMethodService() {
     // tab shows [FavoriteEmojis.visible] of these. The seed-on-empty and the decay sweep both live
     // in [FavoriteEmojiStore.load].
     private var favoriteEntries: List<FavoriteEntry> = emptyList()
+    
+    // D-666: the emoji panel's remembered skin tone (0 = base forms, 1..5 = the tone variants),
+    // persisted device-locally in the same prefs file as the favorites.
+    private var emojiTone: Int = 0
     // D-317: L-03's emoji search (CLDR-derived, DE+EN merged). Loaded once, alongside emojiDataset.
     // Loaded lazily (prewarmed off the main thread in onCreate) - only emoji search needs it.
     private val emojiKeywordIndex: EmojiKeywordIndex by lazy { EmojiKeywordLoader.load(this) }
@@ -1262,6 +1266,7 @@ class AdaptKeyService : InputMethodService() {
         Thread { emojiKeywordIndex }.start()
         recentEmojis = RecentEmojiStore.load(this)
         favoriteEntries = FavoriteEmojiStore.load(this)
+        emojiTone = FavoriteEmojiStore.loadTone(this)
         // The qwen3-model-transfer plan (M5): the ONNX runtime is gone - any Alt-ONNX still sitting in
         // the slot directory is dead weight no code can load, so the first start sweeps it before the
         // provider build reads the (then honest) file state.
@@ -1780,11 +1785,12 @@ class AdaptKeyService : InputMethodService() {
         
         val panel = EmojiPanelView(this)
         panel.dataset = emojiDataset
-        panel.setRecentEmojis(recentEmojis)
         panel.favorites = FavoriteEmojis.visible(favoriteEntries)
+        panel.tone = emojiTone
         panel.onEmojiSelectedListener = EmojiPanelView.OnEmojiSelectedListener { emoji -> commitEmoji(emoji) }
         panel.onSearchListener = EmojiPanelView.OnSearchListener { enterEmojiSearch() }
-        panel.onFavoriteToggleListener = EmojiPanelView.OnFavoriteToggleListener { emoji -> toggleFavorite(emoji) }
+        panel.onFavoriteDeleteListener = EmojiPanelView.OnFavoriteDeleteListener { emoji -> removeFavorite(emoji) }
+        panel.onToneSelectedListener = EmojiPanelView.OnToneSelectedListener { tone -> setEmojiTone(tone) }
         panel.visibility = View.GONE
         emojiPanel = panel
         
@@ -5650,21 +5656,31 @@ class AdaptKeyService : InputMethodService() {
         emojiPanel?.favorites = FavoriteEmojis.visible(favoriteEntries)
         recentEmojis = RecentEmojis.recordUse(recentEmojis, emoji)
         RecentEmojiStore.save(this, recentEmojis)
-        emojiPanel?.setRecentEmojis(recentEmojis)
     }
     
     /**
-     * D-665/D-666: a favorites-grid long-press asked for [emoji]'s removal. Interim shape until the
-     * D-666 delete-confirmation chip lands: the removal happens directly. The CORRECTION-tier haptic
-     * here is the deliberate-selection cue (the same one accepting a suggestion chip or an L-05
-     * long-press alternative plays), riding the keyboard view's own gated helper - the panel itself
-     * carries no haptics.
+     * D-666: a favorites-grid long-press asked to delete [emoji] from the favorites. Interim shape
+     * until the delete-confirmation chip lands: the removal happens directly. The CORRECTION-tier
+     * haptic here is the deliberate-selection cue (the same one accepting a suggestion chip or an
+     * L-05 long-press alternative plays), riding the keyboard view's own gated helper - the panel
+     * itself carries no haptics.
      */
-    private fun toggleFavorite(emoji: String) {
+    private fun removeFavorite(emoji: String) {
         favoriteEntries = FavoriteEmojis.remove(favoriteEntries, emoji)
         FavoriteEmojiStore.save(this, favoriteEntries)
         emojiPanel?.favorites = FavoriteEmojis.visible(favoriteEntries)
         keyboardView?.fireCorrectionHaptic()
+    }
+    
+    /**
+     * D-666: the tone switcher's persistence - the panel applies its own tap immediately (its
+     * [EmojiPanelView.tone] setter re-tones the grid in place); this only remembers the index
+     * device-locally and mirrors it back (a no-op through the setter's equality guard).
+     */
+    private fun setEmojiTone(tone: Int) {
+        emojiTone = tone
+        FavoriteEmojiStore.saveTone(this, tone)
+        emojiPanel?.tone = tone
     }
     
     /**
@@ -5831,7 +5847,9 @@ class AdaptKeyService : InputMethodService() {
         emojiPanel?.visibility = if (next == InputSurface.EMOJI) View.VISIBLE else View.GONE
         if (next == InputSurface.EMOJI) {
             emojiPanel?.favorites = FavoriteEmojis.visible(favoriteEntries)
-            emojiPanel?.setRecentEmojis(recentEmojis)
+            // D-666: the panel opens on the favorites tab, every time - no state is remembered
+            // across openings.
+            emojiPanel?.showFavoritesTab()
             // D-507: the panel can now be opened while the extra row is closed (the combined key's emoji
             // slot). While it shows, the keyboard view is GONE, so the row's own swipe-up can never bring
             // it back - and with the row closed, D-472's return button would be unreachable, stranding the
