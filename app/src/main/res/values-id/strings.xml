@@ -489,5 +489,6 @@
     <string name="d89_f48_desc">Dengan mini-AI aktif, chip kamus instan tampil di depan sementara model menyesuaikannya ke kasus gramatikal kalimat ("des Teufel" → "Teufels") dan melengkapi kata yang sedang diketik dalam konteksnya — setiap bagian chip yang datang dari model atau diubah olehnya tampil berwarna amber.</string>
     <string name="d89_f49_title">Satu halaman untuk semuanya</string>
     <string name="d89_f49_desc">Halaman huruf menawarkan hampir semua karakter yang relevan secara langsung — tombol sudut ganda, baris angka dengan simbolnya sendiri, dan popup tekan lama termasuk — dalam penggunaan sehari-hari tidak perlu mampir ke halaman karakter khusus.</string>
+    <string name="d666_favorite_confirm_delete">Konfirmasi hapus</string>
 </resources>
 

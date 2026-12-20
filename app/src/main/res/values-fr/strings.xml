@@ -489,5 +489,6 @@
     <string name="d89_f48_desc">Avec la mini-IA activée, les puces instantanées du dictionnaire restent en tête pendant que le modèle les ajuste au cas grammatical de la phrase (« des Teufel » → « Teufels ») et complète le mot en cours de saisie dans son contexte — chaque partie de puce venant du modèle, ou modifiée par lui, s\'affiche en ambre.</string>
     <string name="d89_f49_title">Une page pour tout</string>
     <string name="d89_f49_desc">La page des lettres propose directement pratiquement tous les caractères utiles — touches à double coin, rangée de chiffres avec ses propres symboles et popups d\'appui long compris — au quotidien, aucun détour par les pages de caractères spéciaux n\'est nécessaire.</string>
+    <string name="d666_favorite_confirm_delete">Confirmer la suppression</string>
 </resources>
 

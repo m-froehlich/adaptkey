@@ -99,8 +99,6 @@ import de.froehlichmedia.adaptkey.emoji.EmojiPanelView
 import de.froehlichmedia.adaptkey.emoji.FavoriteEmojiStore
 import de.froehlichmedia.adaptkey.emoji.FavoriteEmojis
 import de.froehlichmedia.adaptkey.emoji.FavoriteEntry
-import de.froehlichmedia.adaptkey.emoji.RecentEmojiStore
-import de.froehlichmedia.adaptkey.emoji.RecentEmojis
 import de.froehlichmedia.adaptkey.gesture.GestureAction
 import de.froehlichmedia.adaptkey.gesture.KeyGesture
 import de.froehlichmedia.adaptkey.gesture.SwipeDirection
@@ -575,7 +573,6 @@ class AdaptKeyService : InputMethodService() {
     // condition it uses and why).
     private var isPasswordField = false
     private lateinit var emojiDataset: EmojiDataset
-    private var recentEmojis: List<String> = emptyList()
     
     // D-666: the persisted favorites entries (usage counts + last-use days); the panel's favorites
     // tab shows [FavoriteEmojis.visible] of these. The seed-on-empty and the decay sweep both live
@@ -585,6 +582,11 @@ class AdaptKeyService : InputMethodService() {
     // D-666: the emoji panel's remembered skin tone (0 = base forms, 1..5 = the tone variants),
     // persisted device-locally in the same prefs file as the favorites.
     private var emojiTone: Int = 0
+    
+    // D-666: the favorites entry whose removal the confirmation chip is waiting on - armed by a
+    // favorites-grid long-press, resolved by the chip's tap, discarded untouched by every panel
+    // tab switch, the panel closing, and every field change. One entry, never a list.
+    private var pendingFavoriteDelete: String? = null
     // D-317: L-03's emoji search (CLDR-derived, DE+EN merged). Loaded once, alongside emojiDataset.
     // Loaded lazily (prewarmed off the main thread in onCreate) - only emoji search needs it.
     private val emojiKeywordIndex: EmojiKeywordIndex by lazy { EmojiKeywordLoader.load(this) }
@@ -1264,7 +1266,6 @@ class AdaptKeyService : InputMethodService() {
         loadDictionariesAsync()
         emojiDataset = EmojiDatasetLoader.load(this)
         Thread { emojiKeywordIndex }.start()
-        recentEmojis = RecentEmojiStore.load(this)
         favoriteEntries = FavoriteEmojiStore.load(this)
         emojiTone = FavoriteEmojiStore.loadTone(this)
         // The qwen3-model-transfer plan (M5): the ONNX runtime is gone - any Alt-ONNX still sitting in
@@ -1789,8 +1790,11 @@ class AdaptKeyService : InputMethodService() {
         panel.tone = emojiTone
         panel.onEmojiSelectedListener = EmojiPanelView.OnEmojiSelectedListener { emoji -> commitEmoji(emoji) }
         panel.onSearchListener = EmojiPanelView.OnSearchListener { enterEmojiSearch() }
-        panel.onFavoriteDeleteListener = EmojiPanelView.OnFavoriteDeleteListener { emoji -> removeFavorite(emoji) }
+        panel.onFavoriteDeleteListener = EmojiPanelView.OnFavoriteDeleteListener { emoji -> requestFavoriteDelete(emoji) }
         panel.onToneSelectedListener = EmojiPanelView.OnToneSelectedListener { tone -> setEmojiTone(tone) }
+        // D-666: every genuine panel tab switch discards an armed favorites-delete confirmation
+        // (the search tab included - it leaves the panel entirely).
+        panel.onTabSwitchListener = EmojiPanelView.OnTabSwitchListener { discardFavoriteDelete() }
         panel.visibility = View.GONE
         emojiPanel = panel
         
@@ -4374,6 +4378,8 @@ class AdaptKeyService : InputMethodService() {
         // D-563: same rule - the feature tip dies with the field, never resumes in the next one (the
         // shown flag is already persisted, so nothing is ever re-shown because of this).
         featureTips.onFieldFinished()
+        // D-666: so does an armed favorites-delete confirmation - the next field never inherits it.
+        discardFavoriteDelete()
         clearSuggestions()
         // D-68: the typing pattern (T-04) is no longer re-derived here - it is now an explicit user choice
         // (see CalibrationActivity), not something inferred from live typing.
@@ -5650,26 +5656,62 @@ class AdaptKeyService : InputMethodService() {
         keyboardView?.pendingSpaceIndicator = false
         ic.commitText(emoji, 1)
         // D-666: the use feeds the favorites V2 counter (a first use enters invisible at count 1,
-        // the second makes the entry visible) - the MRU recents beside this line are (c)'s removal.
+        // the second makes the entry visible) - the one list the panel keeps; the MRU recents and
+        // their store are gone with this round.
         favoriteEntries = FavoriteEmojis.recordUse(favoriteEntries, emoji)
         FavoriteEmojiStore.save(this, favoriteEntries)
         emojiPanel?.favorites = FavoriteEmojis.visible(favoriteEntries)
-        recentEmojis = RecentEmojis.recordUse(recentEmojis, emoji)
-        RecentEmojiStore.save(this, recentEmojis)
     }
     
     /**
-     * D-666: a favorites-grid long-press asked to delete [emoji] from the favorites. Interim shape
-     * until the delete-confirmation chip lands: the removal happens directly. The CORRECTION-tier
-     * haptic here is the deliberate-selection cue (the same one accepting a suggestion chip or an
-     * L-05 long-press alternative plays), riding the keyboard view's own gated helper - the panel
-     * itself carries no haptics.
+     * D-666: a favorites-grid long-press armed [emoji]'s removal - the bar's takeover chip
+     * ("<emoji> · Löschen bestätigen") is the confirmation; nothing is removed until its tap.
+     * One pending entry, never a list (a second long-press re-arms over it). The CORRECTION-tier
+     * haptic here is the deliberate-selection cue of the arming gesture itself, riding the
+     * keyboard view's own gated helper - the panel carries no haptics.
      */
-    private fun removeFavorite(emoji: String) {
+    private fun requestFavoriteDelete(emoji: String) {
+        pendingFavoriteDelete = emoji
+        keyboardView?.fireCorrectionHaptic()
+        setSuggestionBarItems(listOf(favoriteDeleteChip(emoji)))
+        suggestionBar?.visibility = View.VISIBLE
+    }
+    
+    /**
+     * D-666: the confirmation chip's tap - the one write. The entry leaves the favorites outright
+     * (below the floor, if the user says so - a deleted seed returns later as an ordinary count
+     * entry when use earns it back), the chip dies, and the ordinary bar content returns.
+     */
+    private fun confirmFavoriteDelete() {
+        val emoji = pendingFavoriteDelete ?: return
+        pendingFavoriteDelete = null
         favoriteEntries = FavoriteEmojis.remove(favoriteEntries, emoji)
         FavoriteEmojiStore.save(this, favoriteEntries)
         emojiPanel?.favorites = FavoriteEmojis.visible(favoriteEntries)
         keyboardView?.fireCorrectionHaptic()
+        showSuggestions()
+    }
+    
+    /**
+     * D-666: discards an armed favorites-delete confirmation untouched - every panel tab switch
+     * (the panel's own callback), the panel closing ([setSurfaceNow] away from EMOJI), and every
+     * field change ([onFinishInput]) discard; so does any other use of the bar, which simply
+     * renders over the takeover the moment the pending state is gone. No-op when nothing is armed.
+     */
+    private fun discardFavoriteDelete() {
+        if (pendingFavoriteDelete == null) {
+            return
+        }
+        pendingFavoriteDelete = null
+        showSuggestions()
+    }
+    
+    private fun favoriteDeleteChip(emoji: String): SuggestionController.DisplayItem {
+        return SuggestionController.DisplayItem(
+            text = "$emoji · " + getString(R.string.d666_favorite_confirm_delete),
+            kind = SuggestionController.Kind.FAVORITE_DELETE,
+            word = emoji
+        )
     }
     
     /**
@@ -5842,6 +5884,8 @@ class AdaptKeyService : InputMethodService() {
         val page = if (next == InputSurface.SYMBOLS) targetSymbolPage else 1
         if (next != InputSurface.EMOJI) {
             keyboardView?.switchPage(next, page, forward)
+            // D-666: the panel closing takes an armed favorites-delete confirmation with it.
+            discardFavoriteDelete()
         }
         keyboardView?.visibility = if (next == InputSurface.EMOJI) View.GONE else View.VISIBLE
         emojiPanel?.visibility = if (next == InputSurface.EMOJI) View.VISIBLE else View.GONE
@@ -9484,6 +9528,17 @@ class AdaptKeyService : InputMethodService() {
             suggestionBar?.visibility = View.VISIBLE
             return
         }
+        // D-666: the favorites-delete confirmation's own takeover - while armed, it IS the bar's
+        // content, re-asserted on every ordinary render (the same echo-render protection the
+        // time-completion chips needed: a bare push survives less than a beat). The discards live
+        // elsewhere (the panel's tab switches, the panel closing, a field change), so this branch
+        // is only ever reachable while the panel shows; the tap resolves it in
+        // onSuggestionClicked's own branch.
+        pendingFavoriteDelete?.let { emoji ->
+            setSuggestionBarItems(listOf(favoriteDeleteChip(emoji)))
+            suggestionBar?.visibility = View.VISIBLE
+            return
+        }
         // D-657: the digit-run state's own takeover - while time-completion chips are live, they ARE
         // the bar's content, re-asserted on every ordinary render. This is the whole point of the
         // field: a digit commit's own echo renders (the D-123 reclaim/shift-arm renders on the commit's
@@ -11364,6 +11419,11 @@ class AdaptKeyService : InputMethodService() {
             // the entry was already written, so this tap only confirms the status quo (the mirror of
             // "the tap is the only write" is "the drag-down is the only unlearn").
             SuggestionController.Kind.LEARNED_CAPS_CONFIRM -> keepCapsLearnConfirmation()
+            
+            // D-666: the favorites-delete confirmation - the one write the armed chip waits for.
+            // item.word is the armed emoji (the chip's text is built around it), so a stale render
+            // tapping a chip for an already-discarded arming finds no pending entry and does nothing.
+            SuggestionController.Kind.FAVORITE_DELETE -> confirmFavoriteDelete()
             
             // D-247: purely informational + a drag target (see SuggestionBarView's own two-zone handling) -
             // a plain tap commits nothing; it just dismisses the confirmation back to ordinary predictions,

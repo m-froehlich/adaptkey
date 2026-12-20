@@ -605,5 +605,6 @@
     <string name="c06_model_import_wrong_file">That file is not a Qwen3 GGUF model. Please pick the model file you downloaded (it starts with the GGUF format signature).</string>
     <string name="c06_model_imported_freed">Model imported. The old model file was removed automatically (%1$s freed).</string>
     <string name="c06_model_legacy_hint">A legacy model file is installed, but the new runtime needs the Qwen3 GGUF. Download it (~378 MB) and import it - the old file is removed automatically and its storage freed.</string>
+    <string name="d666_favorite_confirm_delete">Confirm delete</string>
 </resources>
 

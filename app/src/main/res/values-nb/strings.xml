@@ -489,5 +489,6 @@
     <string name="d89_f48_desc">Med mini-AI slått på står de umiddelbare ordbok-brikkene først, mens modellen tilpasser dem til setningens kasus ("des Teufel" → "Teufels") og fullfører ordet som skrives, i kontekst — hver del av en brikk som kommer fra modellen eller er endret av den, vises i rav.</string>
     <string name="d89_f49_title">Én side for alt</string>
     <string name="d89_f49_desc">Bokstavsiden tilbyr direkte praktisk talt alle relevante tegn — dobbelthjørnetaster, tallraden med egne symboler og langttrykk-popups inkludert — i hverdagen er det ikke nødvendig å ta turen til spesialtegn-sidene.</string>
+    <string name="d666_favorite_confirm_delete">Bekreft sletting</string>
 </resources>
 

@@ -489,5 +489,6 @@
     <string name="d89_f48_desc">Mini-YZ açıkken anlık sözlük çipleri önde durur; model onları cümlenin dil bilgisel durumuna uyarlar ("des Teufel" → "Teufels") ve yazılmakta olan sözcüğü bağlamda tamamlar — modelden gelen ya da onunca değiştirilen her çip parçası kehribar renginde görünür.</string>
     <string name="d89_f49_title">Her şey için tek sayfa</string>
     <string name="d89_f49_desc">Harf sayfası neredeyse tüm ilgili karakterleri doğrudan sunuyor — çift köşe tuşları, kendi sembolleriyle rakam satırı ve uzun basma pencereleri dahil — günlük yazışmada özel karakter sayfalarına uğramak gerekmiyor.</string>
+    <string name="d666_favorite_confirm_delete">Silmeyi onayla</string>
 </resources>
 

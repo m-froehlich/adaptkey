@@ -489,5 +489,6 @@
     <string name="d89_f48_desc">Cu mini-IA activată, pastilele instant ale dicționarului stau în față, pe când modelul le adaptează cazului gramatical al propoziției („des Teufel“ → „Teufels“) și completează cuvântul în scriere în context — fiecare parte a pastilei care vine de la model sau a fost schimbată de el apare în chihlimbar.</string>
     <string name="d89_f49_title">O singură pagină pentru tot</string>
     <string name="d89_f49_desc">Pagina literelor oferă direct practic toate caracterele relevante — taste cu colț dublu, rândul de cifre cu simbolurile lui proprii și ferestrele pop-up ale apăsării lungi incluse — în tastarea de zi cu zi nu e nevoie de o vizită la paginile de caractere speciale.</string>
+    <string name="d666_favorite_confirm_delete">Confirmați ștergerea</string>
 </resources>
 

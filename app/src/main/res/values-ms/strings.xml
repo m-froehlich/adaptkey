@@ -489,5 +489,6 @@
     <string name="d89_f48_desc">Dengan mini-AI dihidupkan, cip kamus segera berada di hadapan sementara model menyesuaikannya kepada kes tatabahasa ayat ("des Teufel" → "Teufels") dan melengkapkan perkataan yang sedang ditaip dalam konteksnya — setiap bahagian cip yang datang daripada model atau diubahnya muncul dalam warna ambar.</string>
     <string name="d89_f49_title">Satu halaman untuk segalanya</string>
     <string name="d89_f49_desc">Halaman huruf menawarkan hampir semua aksara berkaitan secara terus — kekunci sudut berganda, baris digit dengan simbolnya sendiri dan popup tekan lama termasuk — dalam kegunaan harian tidak perlu ke halaman aksara khas.</string>
+    <string name="d666_favorite_confirm_delete">Sahkan padaman</string>
 </resources>
 

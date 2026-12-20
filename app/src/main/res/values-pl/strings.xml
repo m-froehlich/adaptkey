@@ -489,5 +489,6 @@
     <string name="d89_f48_desc">Z włączoną mini-SI natychmiastowe słownikowe pastylki stoją na czele, podczas gdy model dopasowuje je do przypadka zdania („des Teufel“ → „Teufels“) i uzupełnia wpisywane słowo w kontekście — każda część pastylki, która pochodzi od modelu lub została nim zmieniona, świeci się na bursztynowo.</string>
     <string name="d89_f49_title">Jedna strona dla wszystkiego</string>
     <string name="d89_f49_desc">Strona liter oferuje bezpośrednio praktycznie wszystkie istotne znaki — podwójne klawisze narożne, rząd cyfr z własnymi symbolami i wyskakujące okna długiego przytrzymania włącznie — na co dzień nie trzeba zaglądać na strony znaków specjalnych.</string>
+    <string name="d666_favorite_confirm_delete">Potwierdź usunięcie</string>
 </resources>
 

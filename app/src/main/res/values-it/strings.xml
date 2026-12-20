@@ -489,5 +489,6 @@
     <string name="d89_f48_desc">Con la mini-IA attiva, le pastiglie istantanee del dizionario stanno in testa mentre il modello le adegua al caso grammaticale della frase ("des Teufel" → "Teufels") e completa la parola in corso di scrittura nel suo contesto — ogni parte di una pastiglia che viene dal modello, o da lui cambiata, appare in ambra.</string>
     <string name="d89_f49_title">Una pagina per tutto</string>
     <string name="d89_f49_desc">La pagina delle lettere offre direttamente praticamente tutti i caratteri rilevanti — tasti a doppio angolo, fila delle cifre con i suoi simboli e popup della pressione lunga compresi — nella vita quotidiana non serve passare per le pagine dei caratteri speciali.</string>
+    <string name="d666_favorite_confirm_delete">Conferma eliminazione</string>
 </resources>
 

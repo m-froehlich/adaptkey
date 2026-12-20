@@ -489,5 +489,6 @@
     <string name="d89_f48_desc">Mini-AI:n päällä ollessa välittömät sanakirjasirut ovat ensin, kun malli sovittaa niitä virkkeen sijamuotoon ("des Teufel" → "Teufels") ja täydentää kirjoitettavaa sanaa kontekstissa — jokainen sirun osa, joka tulee mallista tai on sen muuttama, näkyy meripihkanvärisenä.</string>
     <string name="d89_f49_title">Yksi sivu kaikkea varten</string>
     <string name="d89_f49_desc">Kirjainsivu tarjoaa suoraan lähes kaikki olennaiset merkit — kaksikulmaiset näppäimet, numerorivin omine symboleineen ja pitkän painalluksen ponnahdukset mukaan lukien — arjen kirjoittamisessa ei tarvita poikkeamaa erikoismerkkien sivuille.</string>
+    <string name="d666_favorite_confirm_delete">Vahvista poisto</string>
 </resources>
 

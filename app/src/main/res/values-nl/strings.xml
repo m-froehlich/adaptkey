@@ -489,5 +489,6 @@
     <string name="d89_f48_desc">Met de mini-AI aan staan de directe woordenboekchips vooraan terwijl het model ze naar het grammaticale geval van de zin bijstelt ("des Teufel" → "Teufels") en het woord onderweg in context afmaakt — elk deel van een chip dat van het model komt, of door hem is gewijzigd, verschijnt in amber.</string>
     <string name="d89_f49_title">Eén pagina voor alles</string>
     <string name="d89_f49_desc">De letterpagina biedt vrijwel elk relevant teken direct aan — dubbele hoektoetsen, de cijferrij met eigen symbolen en de langetik-popups inbegrepen — in het dagelijkse gebruik is een omweg naar de leestekenpagina\'s niet nodig.</string>
+    <string name="d666_favorite_confirm_delete">Verwijderen bevestigen</string>
 </resources>
 

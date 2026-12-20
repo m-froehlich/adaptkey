@@ -489,5 +489,6 @@
     <string name="d89_f48_desc">Se zapnutou mini-AI stojí okamžité slovníkové chipy ve čele, zatímco je model přizpůsobuje pádu věty („des Teufel“ → „Teufels“) a doplňuje právě psané slovo v kontextu — každá část čipu, která od modelu pochází nebo jím byla změněna, září jantarově.</string>
     <string name="d89_f49_title">Jedna stránka pro všechno</string>
     <string name="d89_f49_desc">Stránka písmen nabízí přímo prakticky všechny relevantní znaky — dvojité rohové klávesy, řadu číslic s vlastními symboly i vyskakovací nabídky dlouhého podržení včetně — v každodenním psaní není nutná odbočka na stránky speciálních znaků.</string>
+    <string name="d666_favorite_confirm_delete">Potvrdit smazání</string>
 </resources>
 

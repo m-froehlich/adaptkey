@@ -489,5 +489,6 @@
     <string name="d89_f48_desc">Con la mini-IA activada, las pastillas instantáneas del diccionario van primero mientras el modelo las ajusta al caso gramatical de la frase ("des Teufel" → "Teufels") y completa la palabra en curso dentro de su contexto — cada parte de una pastilla que venga del modelo, o que él haya cambiado, se muestra en ámbar.</string>
     <string name="d89_f49_title">Una página para todo</string>
     <string name="d89_f49_desc">La página de letras ofrece directamente prácticamente todos los caracteres relevantes — teclas de doble esquina, la fila de dígitos con sus propios símbolos y las ventanas emergentes de pulsación larga incluidas — para el día a día no hace falta pasar por las páginas de caracteres especiales.</string>
+    <string name="d666_favorite_confirm_delete">Confirmar eliminación</string>
 </resources>
 

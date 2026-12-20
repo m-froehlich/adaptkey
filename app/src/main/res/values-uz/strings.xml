@@ -489,5 +489,6 @@
     <string name="d89_f48_desc">Mini-AI yoqilganda zudlik bilan lug‘at chiplari oldinda turadi; model ularni gapning grammatik holiga moslashtiradi ("des Teufel" → "Teufels") va yozilayotgan so‘zni kontekstda to‘ldiradi — modeldan kelgan yoki uning tomonidan o‘zgartirilgan har chip qismi kahraboiy rangda ko‘rinadi.</string>
     <string name="d89_f49_title">Hammasi uchun bitta sahifa</string>
     <string name="d89_f49_desc">Harflar sahifasi deyarli barcha kerakli belgilarni to\'g\'ridan-to\'g\'ri taklif qiladi — juft burchakli tugmalar, o\'z belgilari bilan raqamlar qatori va uzoq bosish oynalari ham — kundalik yozishda maxsus belgilar sahifalariga borish kerak emas.</string>
+    <string name="d666_favorite_confirm_delete">O\'chirishni tasdiqlash</string>
 </resources>
 

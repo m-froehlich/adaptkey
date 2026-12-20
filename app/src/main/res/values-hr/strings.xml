@@ -489,5 +489,6 @@
     <string name="d89_f48_desc">S uključenom mini-AI trenutačni rječnički čipovi stoje prvi, dok ih model prilagođava padežu rečenice («des Teufel» → «Teufels») i dopunjuje riječ koja se tipka u kontekstu — svaki dio čipa što dolazi od modela ili je njime izmijenjen svjetluca ćilibarno.</string>
     <string name="d89_f49_title">Jedna stranica za sve</string>
     <string name="d89_f49_desc">Stranica slova nudi izravno praktički sve relevantne znakove — dvostruke kutne tipke, red brojki sa svojim simbolima i skočni meniji dugog pritiska uključeni — u svakodnevnom tipkanju nije potrebno odlaziti na stranice posebnih znakova.</string>
+    <string name="d666_favorite_confirm_delete">Potvrdi brisanje</string>
 </resources>
 

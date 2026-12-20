@@ -153,6 +153,17 @@ class SuggestionController(private val config: SuggestionConfig) {
          * Identical tap semantics. */
         TIME_COMPLETION_BARE,
         
+        /** D-666: the favorites-delete confirmation chip ("<emoji> · Löschen bestätigen") - the bar's
+         * takeover while a favorites-grid long-press has armed one entry's removal (the D-488
+         * confirmation shape, wordgetreu the user's own label; one pending entry, never a list).
+         * Tapping it removes the entry from the favorites outright - even a seed entry, which
+         * returns later as an ordinary count entry if use earns it back. Everything else discards
+         * it untouched: every panel tab switch, the panel closing, a field change, any other use
+         * of the bar. Built and pushed directly to the suggestion bar by the service, bypassing
+         * this class's own [update]/[displayed] like every pinned special chip. Deliberately NOT
+         * in the host's stale-bar set: it acts on the favorites store, not on composing text. */
+        FAVORITE_DELETE,
+        
         /** D-559/D-562: the feature-tip takeover chip - the suggestion bar's once-per-feature "look
          * what the app can do" announcement (first entry: the D-559 autocorrect tip), shown after the
          * install's first still-unannounced silent correction. Built by the service from the tip's

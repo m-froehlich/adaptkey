@@ -551,5 +551,6 @@
     <string name="d89_f48_desc">Mit eingeschalteter Mini-KI stehen die sofortigen Wörterbuch-Chips zuerst, während das Modell sie in den Kasus des Satzes bringt („des Teufel“ → „Teufels“) und das getippte Wort im Kontext vervollständigt - jeder Chip-Anteil, der vom Modell stammt oder von ihm geändert wurde, erscheint bernsteinfarben.</string>
     <string name="d89_f49_title">Eine Seite für alles</string>
     <string name="d89_f49_desc">Die Buchstabenseite bietet praktisch jedes relevante Zeichen direkt an - Doppel-Ecken-Tasten, die Ziffernleiste samt ihrer Symbole und die Langdruck-Popups eingeschlossen - so dass der Alltag keinen Wechsel auf die Sonderzeichen-Seiten braucht.</string>
+    <string name="d666_favorite_confirm_delete">Löschen bestätigen</string>
 </resources>
 

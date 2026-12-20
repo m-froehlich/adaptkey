@@ -10,7 +10,7 @@ import org.json.JSONObject
 /**
  * D-142: persists learned login-field values (usernames/email addresses) as a compact JSON array in its
  * own private [android.content.SharedPreferences] file, mirroring the existing store pattern (e.g.
- * [de.froehlichmedia.adaptkey.emoji.RecentEmojiStore]) - deliberately its own file, entirely separate
+ * [de.froehlichmedia.adaptkey.emoji.FavoriteEmojiStore]) - deliberately its own file, entirely separate
  * from the ordinary word dictionary and every other store, since this one holds real identifying data
  * the user should be able to reason about (and clear) on its own.
  */
