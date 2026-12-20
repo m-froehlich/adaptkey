@@ -88,8 +88,8 @@
     <string name="d89_f32_desc">Um teclado de calculadora dedicado — dígitos, operadores e sin/cos/tan/log, com separadores monetário e decimal conforme a região do seu dispositivo. Abre-se automaticamente para os campos de telefone, número e data/hora; uma pressão longa na tecla combinada !?# é o único acesso manual.</string>
     <string name="d89_f33_title">Toque longo no Shift para Caps Lock</string>
     <string name="d89_f33_desc">Segure o Shift um instante a mais que um toque para travá-lo, em vez de segurá-lo por uma frase inteira ou tocá-lo antes de cada letra.</string>
-    <string name="d89_f35_title">Pesquisar emojis digitando</string>
-    <string name="d89_f35_desc">Uma aba de pesquisa dedicada no painel de emojis encontra os emojis correspondentes enquanto você digita uma palavra, em inglês ou alemão — chega de vasculhar grades de categorias.</string>
+    <string name="d89_f35_title">Quase 4.000 emoji com pesquisa</string>
+    <string name="d89_f35_desc">O conjunto oficial completo de emoji (3.963 emoji) em nove categorias - com pesquisa em alemão e inglês, basta digitar uma palavra no painel. Os favoritos se constroem pelo uso: emoji usados com frequência avançam, os raros recuam, seus seis primeiros nunca expiram e um toque longo remove uma entrada após confirmação. Na aba 👋 um seletor colore a grade inteira com seu tom de pele escolhido - e a escolha é lembrada.</string>
     <string name="d89_f36_title">Controle preciso do cursor e da seleção</string>
     <string name="d89_f36_desc">Mantenha pressionada a barra de espaço para arrastar o cursor exatamente para onde quiser; segure um instante a mais para começar a selecionar texto — tudo sem sair do teclado.</string>
     <string name="d89_f37_title">Intensidade da correção automática ajustável</string>

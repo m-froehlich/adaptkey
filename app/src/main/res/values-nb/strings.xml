@@ -88,8 +88,8 @@
     <string name="d89_f32_desc">Et eget kalkulatortastatur — sifre, operatorer og sin/cos/tan/log, med valuta- og desimaltegn etter enhetens regioninnstillinger. Det åpnes automatisk for telefon-, tall- og dato/tid-felt; et langt trykk på den kombinerte !?#-tasten er den eneste manuelle veien dit.</string>
     <string name="d89_f33_title">Langt trykk på Skift for Caps Lock</string>
     <string name="d89_f33_desc">Hold Skift litt lenger enn et trykk for å låse det, i stedet for å holde det gjennom en hel setning eller trykke på det før hver bokstav.</string>
-    <string name="d89_f35_title">Søk i emojipanelet ved å skrive</string>
-    <string name="d89_f35_desc">En egen søkefane i emojipanelet finner passende emojier mens du skriver et ord, på engelsk eller tysk — slutt på leting i kategorirutenett.</string>
+    <string name="d89_f35_title">Nesten 4 000 søkbare emoji</string>
+    <string name="d89_f35_desc">Det komplette offisielle emoji-settet (3 963 emoji) i ni kategorier - søkbart på tysk og engelsk ved å bare skrive et ord i panelet. Favorittene bygger seg selv fra bruk: ofte brukte emoji rykker frem, sjelden brukte faller tilbake, topp seks går aldri ut, og et langt trykk fjerner et punkt etter bekreftelse. I 👋-fanen farger en veksler hele rutenettet i din valgte hudfarge - og valget huskes.</string>
     <string name="d89_f36_title">Presis styring av markør og markering</string>
     <string name="d89_f36_desc">Trykk lenge på mellomromstasten for å dra markøren akkurat dit du vil; hold litt lenger for å begynne å markere tekst — alt uten å forlate tastaturet.</string>
     <string name="d89_f37_title">Justerbar autokorrigeringsstyrke</string>

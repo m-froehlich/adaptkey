@@ -88,8 +88,8 @@
     <string name="d89_f32_desc">O tastatură de calculator dedicată — cifre, operatori și sin/cos/tan/log, cu separatori de monedă și zecimali după setările regionale ale dispozitivului. Se deschide automat pentru câmpurile de telefon, număr și dată/oră; apăsarea lungă pe tasta combinată !?# e singura cale manuală acolo.</string>
     <string name="d89_f33_title">Apăsare lungă pe Shift pentru Caps Lock</string>
     <string name="d89_f33_desc">Ține Shift puțin mai mult decât o atingere ca să-l blochezi, în loc să-l ții apăsat toată o propoziție sau să-l atingi înaintea fiecărei litere.</string>
-    <string name="d89_f35_title">Căutare în panoul de emoji prin scriere</string>
-    <string name="d89_f35_desc">O filă de căutare dedicată în panoul de emoji găsește emoji potrivite pe măsură ce scrii un cuvânt, în engleză sau germană — gata cu căutatul prin grilele de categorii.</string>
+    <string name="d89_f35_title">Aproape 4.000 de emoji cu căutare</string>
+    <string name="d89_f35_desc">Setul oficial complet de emoji (3.963 de emoji) în nouă categorii - căutare în germană și engleză, este suficient să introduci un cuvânt în panou. Favoritele se construiesc din utilizare: emoji-urile folosite des avansează, cele rare rămân în urmă, primele șase nu expiră niciodată, iar o apăsare lungă șterge o intrare după confirmare. În fila 👋 un comutator colorează întreaga grilă în nuanța de piele aleasă - și alegerea rămâne reținută.</string>
     <string name="d89_f36_title">Control precis al cursorului și al selecției</string>
     <string name="d89_f36_desc">Apasă lung bara de spațiu ca să tragi cursorul exact unde vrei; ține puțin mai mult ca să începi să selectezi text — totul fără să părăsești tastatura.</string>
     <string name="d89_f37_title">Putere reglabilă a autocorectării</string>

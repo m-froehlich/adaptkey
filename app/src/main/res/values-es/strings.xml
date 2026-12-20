@@ -88,8 +88,8 @@
     <string name="d89_f32_desc">Un teclado de calculadora dedicado — dígitos, operadores y sin/cos/tan/log, con separadores monetario y decimal según la configuración regional de tu dispositivo. Se abre automáticamente para los campos de teléfono, número y fecha/hora; una pulsación larga en la tecla combinada !?# es el único acceso manual.</string>
     <string name="d89_f33_title">Pulsación larga en Mayús para bloquear mayúsculas</string>
     <string name="d89_f33_desc">Mantén Mayús un momento más que un toque para bloquearlo, en lugar de sujetarlo durante toda una frase o tocarlo antes de cada letra.</string>
-    <string name="d89_f35_title">Buscar emojis escribiendo</string>
-    <string name="d89_f35_desc">Una pestaña de búsqueda propia en el panel de emojis encuentra los emojis que coinciden mientras escribes una palabra, en inglés o alemán — se acabó buscar en las cuadrículas de categorías.</string>
+    <string name="d89_f35_title">Casi 4.000 emoji con búsqueda</string>
+    <string name="d89_f35_desc">El conjunto oficial completo de emoji (3.963 emoji) en nueve categorías - con búsqueda en alemán e inglés con solo escribir una palabra en el panel. Los favoritos se construyen con el uso: los emoji usados a menudo suben al frente, los poco usados retroceden, tus seis principales nunca caducan y una pulsación larga elimina una entrada tras una confirmación. En la pestaña 👋 un conmutador colorea toda la cuadrícula con tu tono de piel elegido - y ese ajuste se recuerda.</string>
     <string name="d89_f36_title">Control preciso del cursor y de la selección</string>
     <string name="d89_f36_desc">Mantén pulsada la barra espaciadora para arrastrar el cursor exactamente adonde quieras; mantén un momento más para empezar a seleccionar texto — todo sin salir del teclado.</string>
     <string name="d89_f37_title">Intensidad de autocorrección ajustable</string>

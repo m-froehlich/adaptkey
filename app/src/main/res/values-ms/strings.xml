@@ -88,8 +88,8 @@
     <string name="d89_f32_desc">Papan kekunci kalkulator khusus — angka, pengendali dan sin/cos/tan/log, dengan pemisah mata wang dan perpuluhan mengikut wilayah peranti anda. Ia terbuka automatik untuk medan telefon, nombor dan tarikh/masa; tekan lama pada kekunci gabungan !?# ialah satu-satunya laluan manual ke sana.</string>
     <string name="d89_f33_title">Tekan lama Shift untuk Caps Lock</string>
     <string name="d89_f33_desc">Tahan Shift sedikit lebih lama daripada ketikan untuk menguncinya, dan bukannya menahannya sepanjang ayat atau mengetiknya sebelum setiap huruf.</string>
-    <string name="d89_f35_title">Cari dalam panel emoji dengan menaip</string>
-    <string name="d89_f35_desc">Tab carian khusus dalam panel emoji menemui emoji yang sepadan semasa anda menaip perkataan, dalam bahasa Inggeris atau Jerman — tidak perlu lagi meneroka grid kategori.</string>
+    <string name="d89_f35_title">Hampir 4,000 emoji yang boleh dicari</string>
+    <string name="d89_f35_desc">Set emoji rasmi yang lengkap (3,963 emoji) dalam sembilan kategori - boleh dicari dalam bahasa Jerman dan Inggeris hanya dengan menaip satu kata dalam panel. Kegemaran terbentuk daripada penggunaan: emoji yang kerap digunakan naik ke hadapan, yang jarang jatuh ke belakang, enam teratas anda tidak pernah luput, dan tekanan lama membuang entri selepas pengesahan. Dalam tab 👋 satu suis mewarnai keseluruhan grid dengan warna kulit pilihan anda - dan pilihan itu diingati.</string>
     <string name="d89_f36_title">Kawalan kursor dan pilihan yang tepat</string>
     <string name="d89_f36_desc">Tekan lama bar ruang untuk menyeret kursor tepat ke tempat yang anda mahu; tahan sedikit lebih lama untuk mula memilih teks — semuanya tanpa meninggalkan papan kekunci.</string>
     <string name="d89_f37_title">Kekuatan pembetulan automatik yang boleh dilaraskan</string>

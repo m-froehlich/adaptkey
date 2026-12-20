@@ -88,8 +88,8 @@
     <string name="d89_f32_desc">Isang nakalaang calculator keyboard — mga numero, operator at sin/cos/tan/log, na may currency at decimal separator ayon sa region ng device mo. Awtomatiko itong bumubukas para sa phone, number at date/time field; ang matagalang pagpindot sa pinagsamang !?# key ang tanging manwal na daan papunta roon.</string>
     <string name="d89_f33_title">Mahabang pindot sa Shift para sa Caps Lock</string>
     <string name="d89_f33_desc">Hawakan ang Shift nang bahagyang mas matagal kaysa sa tap para i-lock ito, sa halip na hawakan ito sa buong pangungusap o i-tap bago ang bawat letra.</string>
-    <string name="d89_f35_title">Maghanap sa emoji panel sa pamamagitan ng pagta-type</string>
-    <string name="d89_f35_desc">Ang nakalaang search tab sa emoji panel ay naghahanap ng mga tumutugmang emoji habang nagta-type ka ng salita, sa Ingles o Aleman — hindi mo na kailangang maghalungkat sa mga grid ng kategorya.</string>
+    <string name="d89_f35_title">Halos 4,000 emoji na madaling hanapin</string>
+    <string name="d89_f35_desc">Ang kumpletong opisyal na emoji set (3,963 emoji) sa siyam na kategorya - mahanap sa Aleman at Ingles sa pamamagitan ng pag-type lang ng isang salita sa panel. Ang mga paborito ay nabubuo mula sa paggamit: ang madalas gamitin ay umaakyat sa unahan, ang madalang ay bumabalik, ang iyong top six ay hindi nag-e-expire, at ang mahabang pagpindut ay nag-aalis ng entry pagkatapos ng kumpirmasyon. Sa 👋 tab, isang switch ang nagkokulay sa buong grid sa iyong napiling kulay ng balat - at naaalala ang pinili.</string>
     <string name="d89_f36_title">Tumpak na kontrol sa cursor at pagpili</string>
     <string name="d89_f36_desc">Pindutin nang matagal ang space bar para i-drag ang cursor nang eksakto kung saan mo gusto; hawakan nang bahagyang mas matagal para simulang pumili ng teksto — lahat nang hindi umaalis sa keyboard.</string>
     <string name="d89_f37_title">Naaayos na lakas ng autocorrect</string>

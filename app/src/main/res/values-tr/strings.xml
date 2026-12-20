@@ -88,8 +88,8 @@
     <string name="d89_f32_desc">Adanmış bir hesap makinesi klavyesi — rakamlar, işleçler ve sin/cos/tan/log, cihazının bölge ayarlarına göre para birimi ve ondalık ayırıcılarıyla. Telefon, sayı ve tarih/saat alanları için otomatik açılır; birleşik !?# tuşuna uzun basmak oraya giden tek elle yoludur.</string>
     <string name="d89_f33_title">Caps Lock için Shift\'e uzun basma</string>
     <string name="d89_f33_desc">Kilitlemek için Shift\'i bir dokunuştan biraz daha uzun tut; bütün bir cümle boyunca basılı tutmak ya da her harften önce dokunmak yerine.</string>
-    <string name="d89_f35_title">Emoji panelinde yazarak arama</string>
-    <string name="d89_f35_desc">Emoji panelindeki özel bir arama sekmesi, bir sözcük yazarken eşleşen emojileri İngilizce ya da Almanca bulur — kategori ızgaralarında aramak bitti.</string>
+    <string name="d89_f35_title">Yaklaşık 4.000 aranabilir emoji</string>
+    <string name="d89_f35_desc">Resmi emoji setinin tamamı (3.963 emoji) dokuz kategoride - panele bir kelime yazarak Almanca ve İngilizce olarak aranır. Favoriler kullanımdan kendini kurar: sık kullanılan emojiler öne çıkar, az kullanılanlar geride kalır, ilk altınız asla sona ermez ve uzun bir basma onaydan sonra bir girişi siler. 👋 sekmesinde bir anahtar tüm ızgarayı seçtiğiniz ten rengine boyar - ve seçim hatırlanır.</string>
     <string name="d89_f36_title">Hassas imleç ve seçim kontrolü</string>
     <string name="d89_f36_desc">İmleci tam istediğin yere sürüklemek için boşluk çubuğuna uzun bas; metin seçmeye başlamak için biraz daha basılı tut — hepsi klavyeden ayrılmadan.</string>
     <string name="d89_f37_title">Ayarlanabilir otomatik düzeltme gücü</string>

@@ -88,8 +88,8 @@
     <string name="d89_f32_desc">Maxsus kalkulyator klaviaturasi — raqamlar, operatorlar va sin/cos/tan/log, qurilmangiz mintaqa sozlamalariga mos valyuta va o‘nlik ajratgichlari bilan. Telefon, raqam va sana/vaqt maydonlari uchun avtomatik ochiladi; birlashtirilgan !?# tugmasini uzoq bosish u yerga boradigan yagona qo‘l yo‘li.</string>
     <string name="d89_f33_title">Caps Lock uchun Shift’ni uzoq bosish</string>
     <string name="d89_f33_desc">Shift’ni butun gap davomida ushlab turish yoki har bir harfdan oldin bosish o‘rniga, uni qulflash uchun oddiy bosishdan sal uzoqroq ushlab turing.</string>
-    <string name="d89_f35_title">Emoji panelida yozib qidirish</string>
-    <string name="d89_f35_desc">Emoji panelidagi maxsus qidiruv yorlig‘i ingliz yoki nemis tilida so‘z yozganingizda mos emojilarni topadi — endi kategoriya to‘rlarini titkilash shart emas.</string>
+    <string name="d89_f35_title">Taxminan 4.000 qidiriladigan emoji</string>
+    <string name="d89_f35_desc">Rasmiy emoji to‘plami (3.963 emoji) to‘qqiz kategoriyada - panelga bitta so‘z yozish orqali nemcha va inglizcha qidiriladi. Sevimlilar foydalanishdan shakllanadi: ko‘p ishlatiladiganlar oldinga suriladi, kam ishlatiladiganlar orqaga qaytadi, yetakchi oltaligingiz hech qachon tugamaydi va uzun bosish tasdiqdan keyin yozuvni o‘chiradi. 👋 bo‘limida almashtirgich butun to‘rni tanlangan teri rangiga bo‘yaydi - va tanlov eslab qolinadi.</string>
     <string name="d89_f36_title">Aniq kursor va tanlash boshqaruvi</string>
     <string name="d89_f36_desc">Kursorni aynan kerakli joyga sudrash uchun probel tugmasini uzoq bosing; matn tanlashni boshlash uchun sal uzoqroq ushlab turing — hammasi klaviaturani tark etmasdan.</string>
     <string name="d89_f37_title">Sozlanadigan avtotuzatish kuchi</string>

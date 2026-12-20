@@ -88,8 +88,8 @@
     <string name="d89_f32_desc">En dedikeret lommeregner-tastatur — cifre, operatorer og sin/cos/tan/log, med valuta- og decimaltegn efter enhedens regionindstillinger. Den åbner automatisk for telefon-, tal- og dato/tid-felter; et langt tryk på den kombinerede !?#-tast er den ene manuelle vej derhen.</string>
     <string name="d89_f33_title">Langt tryk på Skift for Caps Lock</string>
     <string name="d89_f33_desc">Hold Skift lidt længere end et tryk for at låse det, i stedet for at holde det nede gennem en hel sætning eller trykke på det før hvert bogstav.</string>
-    <string name="d89_f35_title">Søg i emojipanelet ved at skrive</string>
-    <string name="d89_f35_desc">Et eget søgefaneblad i emojipanelet finder passende emojis, mens du skriver et ord, på engelsk eller tysk — ikke mere ledning i kategorigitre.</string>
+    <string name="d89_f35_title">Næsten 4.000 søgbare emoji</string>
+    <string name="d89_f35_desc">Det komplette officielle emoji-sæt (3.963 emoji) i ni kategorier - søgbart på tysk og engelsk ved blot at skrive et ord i panelet. Favoritlisten bygger sig selv ud fra brugen: ofte brugte emoji rykker frem, sjældent brugte falder tilbage, din top seks udløber aldrig, og et langt tryk fjerner efter bekræftelse et punkt. I 👋-fanebladet farver en skifter hele gitteret i din valgte hudtone - og den huskes.</string>
     <string name="d89_f36_title">Præcis styring af markør og markering</string>
     <string name="d89_f36_desc">Tryk længe på mellemrumstasten for at trække markøren præcis derhen, hvor du vil; hold lidt længere for at begynde at markere tekst — alt sammen uden at forlade tastaturet.</string>
     <string name="d89_f37_title">Justerbar autokorrektionsstyrke</string>

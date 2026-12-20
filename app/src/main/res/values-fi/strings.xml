@@ -88,8 +88,8 @@
     <string name="d89_f32_desc">Erillinen laskinnäppäimistö — numerot, operaattorit ja sin/cos/tan/log, laitteen alueasetusten mukaisilla valuta- ja desimaalierottimilla. Se avautuu automaattisesti puhelin-, numero- ja päivä/aika-kentille; pitkä painallus yhdistetyllä !?#-näppäimellä on ainoa käsin tie sinne.</string>
     <string name="d89_f33_title">Shiftin pitkä painallus Caps Lockille</string>
     <string name="d89_f33_desc">Pidä Shiftiä hetki napautusta pidempään lukitaksesi sen sen sijaan, että pitäisit sitä painettuna koko lauseen ajan tai napauttaisit sitä ennen jokaista kirjainta.</string>
-    <string name="d89_f35_title">Emojipaneelin haku kirjoittamalla</string>
-    <string name="d89_f35_desc">Emojipaneelin oma hakuvälilehti löytää sopivat emojit, kun kirjoitat niille sanan, englanniksi tai saksaksi — ei enää kategoriaruudukoiden selailua.</string>
+    <string name="d89_f35_title">Lähes 4 000 haettavaa emojia</string>
+    <string name="d89_f35_desc">Koko virallinen emoji-valikoima (3 963 emojia) yhdeksässä kategoriassa - haettavissa saksaksi ja englanniksi kirjoittamalla sana paneliin. Suosikit rakentuvat käytöstä: usein käytetyt emojit nousevat etualalle, harvoin käytetyt putoavat taakse, kuusi kärkeäsi ei vanhene koskaan ja pitkä painallus poistaa kohdan vahvistuksen jälkeen. 👋-välilehdessä vaihtaja värjää koko ruudukon valitsemallasi ihoansalla - ja valinta muistetaan.</string>
     <string name="d89_f36_title">Tarkka kohdistimen ja valinnan hallinta</string>
     <string name="d89_f36_desc">Paina välilyöntinäppäintä pitkään vetääksesi kohdistimen täsmälleen minne haluat; pidä hetki pidempään aloittaaksesi tekstin valitsemisen — kaikki poistumatta näppäimistöltä.</string>
     <string name="d89_f37_title">Säädettävä automaattisen korjauksen voimakkuus</string>

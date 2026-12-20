@@ -88,8 +88,8 @@
     <string name="d89_f32_desc">Vlastná klávesnica kalkulačky — číslice, operátory a sin/cos/tan/log, s oddeľovačmi meny a desatinnými podľa regionálnych nastavení zariadenia. Otvára sa automaticky pre polia telefónu, čísla a dátumu/času; dlhé podržanie kombinovanej klávesy !?# je jediná ručná cesta tam.</string>
     <string name="d89_f33_title">Dlhé stlačenie Shiftu pre Caps Lock</string>
     <string name="d89_f33_desc">Podržte Shift o chvíľu dlhšie ako pri klepnutí a zamknete ho, namiesto toho, aby ste ho držali celú vetu alebo klepali pred každým písmenom.</string>
-    <string name="d89_f35_title">Hľadanie v paneli emoji písaním</string>
-    <string name="d89_f35_desc">Vlastná karta hľadania v paneli emoji nájde zodpovedajúce emoji, hneď ako napíšete slovo, po anglicky alebo nemecky — už žiadne prehľadávanie mriežok kategórií.</string>
+    <string name="d89_f35_title">Takmer 4 000 prehľadávateľných emoji</string>
+    <string name="d89_f35_desc">Kompletný oficiálny súbor emoji (3 963 emoji) v deviatich kategóriách - vyhľadávanie po nemecky a anglicky, stačí do panelu napísať slovo. Obľúbené sa budujú z používania: často používané emoji sa posúvajú dopredu, zriedka používané dozadu, vaša šestka najlepších nikdy nevyprší a dlhé stlačenie po potvrdení zmaže položku. Na karte 👋 prepínač ofarbí celú mriežku vaším zvoleným odtieňom pleti - a voľba zostane zapamätaná.</string>
     <string name="d89_f36_title">Presné ovládanie kurzora a výberu</string>
     <string name="d89_f36_desc">Dlho stlačte medzerník a presuňte kurzor presne tam, kam chcete; podržte o chvíľu dlhšie a začnete vyberať text — všetko bez opustenia klávesnice.</string>
     <string name="d89_f37_title">Nastaviteľná sila automatických opráv</string>

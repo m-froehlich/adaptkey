@@ -88,8 +88,8 @@
     <string name="d89_f32_desc">Posvećena tipkovnica-kalkulator — znamenke, operatori i sin/cos/tan/log, s znakom valute i decimalnim razjelom prema regionalnim postavkama uređaja. Otvara se automatski za polja telefona, broja i datuma/vremena; dugo pritiskanje objedinjene tipke !?# jedini je ručni put tamo.</string>
     <string name="d89_f33_title">Dugi pritisak na Shift za Caps Lock</string>
     <string name="d89_f33_desc">Držite Shift trenutak dulje od dodira da biste ga zaključali, umjesto da ga držite tijekom cijele rečenice ili dodirujete prije svakog slova.</string>
-    <string name="d89_f35_title">Pretraživanje ploče s emotikonima tipkanjem</string>
-    <string name="d89_f35_desc">Posebna kartica za pretraživanje na ploči s emotikonima pronalazi odgovarajuće emotikone dok utipkavate riječ, na engleskom ili njemačkom — nema više traženja po mrežama kategorija.</string>
+    <string name="d89_f35_title">Skoro 4.000 pretraživih emojija</string>
+    <string name="d89_f35_desc">Kompletan službeni skup emojija (3.963 emojija) u devet kategorija - pretražuje se na njemačkom i engleskom tako da jednostavno ukucaš riječ u panel. Favoriti se grade od korištenja: često korišteni emojiji idu naprijed, rijetko korišteni natrag, tvojih prvih šest nikad ne istječe, a dugi pritisak briše unos nakon potvrde. U 👋 kartici prekidač boja cijelu mrežu u tvoj odabrani ton kože - i izbor ostaje zapamćen.</string>
     <string name="d89_f36_title">Precizno upravljanje pokazivačem i odabirom</string>
     <string name="d89_f36_desc">Dugo pritisnite razmaknicu da biste povukli pokazivač točno gdje želite; držite trenutak dulje da biste počeli birati tekst — sve bez napuštanja tipkovnice.</string>
     <string name="d89_f37_title">Podesiva jačina automatskog ispravka</string>

@@ -88,8 +88,8 @@
     <string name="d89_f32_desc">Eraldi kalkulaatoriklaviatuur — numbrid, operaatorid ja sin/cos/tan/log, seadme reeglistiku järgi valuuta- ja kümnendieralditega. See avaneb automaatselt telefoni, numbri ning kuupäeva/kaja väljadele; kombineeritud !?#-klahvi pikk vajutus on ainus käsitsi tee sinna.</string>
     <string name="d89_f33_title">Shifti pikk vajutus Caps Lockiks</string>
     <string name="d89_f33_desc">Hoia Shifti veidi kauem kui puudutus, et see lukustada, selle asemel et hoida seda terve lause vältel või puudutada enne iga tähte.</string>
-    <string name="d89_f35_title">Otsing emojipaneelis kirjutades</string>
-    <string name="d89_f35_desc">Emojipaneeli oma otsinguvaheleht leiab sobivad emojid, kui kirjutad neile sõna, inglise või saksa keeles — enam pole vaja kategooriaruudustikke sirvida.</string>
+    <string name="d89_f35_title">Ligikaudu 4 000 otsitavat emoji</string>
+    <string name="d89_f35_desc">Kogu ametlik emoji-kogu (3 963 emoji) üheksas kategoorias - otsitav saksa ja inglise keeles, kui kirjutad paneelile lihtsalt sõna. Lemmikud kasvavad kasutamisest: sagedasti kasutatud emojid tõusevad esiritta, harva kasutatud jäävad maha, sinu kuus parimat ei aegu kunagi ja pikk vajutus eemaldab kinnituse järel kirje. 👋-kaardil värvi ühe lülitiga kogu ruudustik sinu valitud nahatooniga - ja valik jääb meelde.</string>
     <string name="d89_f36_title">Täpne kursori ja valiku juhtimine</string>
     <string name="d89_f36_desc">Vajuta pikalt tühikuklahvi, et lohistada kursor täpselt sinna, kuhu tahad; hoia veidi kauem, et hakata teksti valima — kõik klaviatuurilt lahkumata.</string>
     <string name="d89_f37_title">Reguleeritav automaatparanduse tugevus</string>

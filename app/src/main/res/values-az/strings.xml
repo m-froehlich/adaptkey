@@ -88,8 +88,8 @@
     <string name="d89_f32_desc">Xüsusi kalkulyator klaviaturası — rəqəmlər, operatorlar və sin/cos/tan/log, cihazınızın regional tənzimləmələrinə görə valyuta və onluq ayırıcıları ilə. Telefon, rəqəm və tarix/vaxt sahələri üçün avtomatik açılır; birləşdirilmiş !?# düyməsinə uzun basmaq orada yeganə əl yoluüdür.</string>
     <string name="d89_f33_title">Caps Lock üçün Shift-i uzun bas</string>
     <string name="d89_f33_desc">Shift-i bütün cümlə boyu saxlamaq və ya hər hərfdən əvvəl toxunmaq əvəzinə, onu kilidləmək üçün toxunuşdan bir az uzun saxlayın.</string>
-    <string name="d89_f35_title">Emoji panelində yazaraq axtarış</string>
-    <string name="d89_f35_desc">Emoji panelindəki xüsusi axtarış tabı ingilis və ya alman dilində söz yazdıqca uyğun emojiləri tapır — artıq kateqoriya şəbəkələrində axtarmağa ehtiyac yoxdur.</string>
+    <string name="d89_f35_title">Təxminən 4.000 axtarılabilən emoji</string>
+    <string name="d89_f35_desc">Rəsmi emoji dəstinin tamamı (3.963 emoji) doqquz kateqoriyada - panelə sadəcə bir söz yazaraq alman və ingilis dillərində axtarılır. Sevimlilər istifadədən yaranır: tez-tez işlədilən emojilər öndə, nadir işlədilənlər geridə qalır, ilk altınız heç vaxt gözdən düşmür, uzun basma isə təsdiqdən sonra bir yazını silir. 👋 bölməsində bir keçid bütün şəbəkəni seçdiyin dəri tonuna uyğun boyayır - seçim yaddaşda qalır.</string>
     <string name="d89_f36_title">Dəqiq kursor və seçim idarəsi</string>
     <string name="d89_f36_desc">Kursoru tam istədiyiniz yerə sürükləmək üçün boşluq düyməsini uzun basın; mətn seçməyə başlamaq üçün bir az daha uzun saxlayın — hamısı klaviaturanı tərk etmədən.</string>
     <string name="d89_f37_title">Tənzimlənən avtomatik düzəliş gücü</string>

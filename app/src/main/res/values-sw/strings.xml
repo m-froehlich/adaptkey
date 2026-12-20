@@ -88,8 +88,8 @@
     <string name="d89_f32_desc">Kibodi maalum ya kikokotoo — nambari, viendeshaji na sin/cos/tan/log, na vitenganishi vya sarafu na desimali kulingana na mipangilio ya kanda ya kifaa chako. Huufunguka kiotomatiki kwa sehemu za simu, nambari na tarehe/muda; kubonyeza kwa muda ndefu kitufe cha pamoja cha !?# ni njia pekee ya mkono huko.</string>
     <string name="d89_f33_title">Bonyeza Shift kwa muda mrefu kwa Caps Lock</string>
     <string name="d89_f33_desc">Shikilia Shift kwa muda mrefu zaidi kidogo kuliko mguso ili kuifunga, badala ya kuishikilia kwa sentensi nzima au kuigusa kabla ya kila herufi.</string>
-    <string name="d89_f35_title">Tafuta kwenye paneli ya emoji kwa kuandika</string>
-    <string name="d89_f35_desc">Kichupo maalum cha utafutaji kwenye paneli ya emoji hupata emoji zinazolingana unapoandika neno, kwa Kiingereza au Kijerumani — hakuna tena kutafuta katika gridi za kategoria.</string>
+    <string name="d89_f35_title">Takriban emoji 4,000 zinazotafutika</string>
+    <string name="d89_f35_desc">Seti kamili rasmi ya emoji (emoji 3,963) katika makundi tisa - inatafutwa kwa Kijerumani na Kiingereza kwa kuandika neno moja tu kwenye paneli. Vipendwa hujengwa kutoka kwa matumizi: emoji zinazotumika mara kwa mara huenda mbele, zinazotumika mara chache huarudi, sita zako bora hazitaisha kamwe, na kubofya kwa muda mrefu kunaondoa kipengee baada ya uthibitisho. Katika kichupo 👋 kibadilishaji kinapa rangi gridu nzima kwa rangi ya ngozi uliyochagua - na chaguo linakumbukwa.</string>
     <string name="d89_f36_title">Udhibiti sahihi wa kielekezi na uteuzi</string>
     <string name="d89_f36_desc">Bonyeza kwa muda mrefu upau wa nafasi ili kuburuta kielekezi hasa unapotaka; shikilia muda mrefu zaidi kidogo ili kuanza kuteua maandishi — yote bila kuacha kibodi.</string>
     <string name="d89_f37_title">Nguvu ya usahihishaji otomatiki inayoweza kurekebishwa</string>

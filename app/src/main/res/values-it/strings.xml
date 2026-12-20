@@ -88,8 +88,8 @@
     <string name="d89_f32_desc">Una tastiera calcolatrice dedicata — cifre, operatori e sin/cos/tan/log, con separatori di valuta e decimali secondo le impostazioni regionali del tuo dispositivo. Si apre automaticamente per i campi telefono, numero e data/ora; una pressione prolungata sul tasto combinato !?# è l\'unico accesso manuale.</string>
     <string name="d89_f33_title">Pressione lunga su Maiusc per il blocco maiuscole</string>
     <string name="d89_f33_desc">Tieni premuto Maiusc un attimo più a lungo di un tocco per bloccarlo, invece di tenerlo per un\'intera frase o toccarlo prima di ogni lettera.</string>
-    <string name="d89_f35_title">Cercare emoji scrivendo</string>
-    <string name="d89_f35_desc">Una scheda di ricerca dedicata nel pannello delle emoji trova le emoji corrispondenti mentre scrivi una parola, in inglese o tedesco — basta cercare tra le griglie di categorie.</string>
+    <string name="d89_f35_title">Quasi 4.000 emoji con ricerca</string>
+    <string name="d89_f35_desc">Il set ufficiale completo di emoji (3.963 emoji) in nove categorie - con ricerca in tedesco e inglese, basta digitare una parola nel pannello. I preferiti si costruiscono con l\'uso: le emoji usate spesso avanzano, quelle rare arretrano, i tuoi primi sei non scadono mai e una pressione lunga rimuove una voce dopo la conferma. Nella scheda 👋 un commutatore colora l\'intera griglia con il tuo tono di pelle scelto - e la scelta viene ricordata.</string>
     <string name="d89_f36_title">Controllo preciso di cursore e selezione</string>
     <string name="d89_f36_desc">Tieni premuta la barra spaziatrice per trascinare il cursore esattamente dove vuoi; tieni un attimo di più per iniziare a selezionare il testo — il tutto senza lasciare la tastiera.</string>
     <string name="d89_f37_title">Forza della correzione automatica regolabile</string>

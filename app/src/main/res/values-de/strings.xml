@@ -95,8 +95,8 @@
     <string name="d89_f32_desc">Eine eigene Rechen-Tastatur - Ziffern, Rechenzeichen und sin/cos/tan/log, mit Währungs- und Dezimaltrennzeichen nach der Spracheinstellung deines Geräts. Sie öffnet sich automatisch für Telefon-, Zahlen- und Datum/Zeit-Felder; ein Long-Press auf der kombinierten !?#-Taste ist der eine manuelle Weg dorthin.</string>
     <string name="d89_f33_title">Umschalt gedrückt halten für Feststelltaste</string>
     <string name="d89_f33_desc">Umschalt etwas länger als ein Antippen gedrückt halten aktiviert die Feststelltaste, statt sie durch einen ganzen Satz gedrückt zu halten oder vor jedem Buchstaben anzutippen.</string>
-    <string name="d89_f35_title">Emoji-Panel durchsuchen</string>
-    <string name="d89_f35_desc">Ein eigener Such-Tab im Emoji-Panel findet passende Emoji, sobald du ein Wort dafür eintippst - auf Deutsch oder Englisch -, ohne die Kategorien durchsuchen zu müssen.</string>
+    <string name="d89_f35_title">Fast 4.000 durchsuchbare Emojis</string>
+    <string name="d89_f35_desc">Das komplette offizielle Emoji-Set (3.963 Emojis) in neun Kategorien - durchsuchbar auf Deutsch und Englisch, indem du im Panel einfach ein Wort eintippst. Favoriten bauen sich aus der Benutzung: oft genutzte Emojis rücken nach vorne, selten genutzte fallen zurück, deine Top 6 verfallen nie - und ein langer Tippdruck entfernt einen Eintrag nach Bestätigung. Im 👋-Tab färbt ein Umschalter das gesamte Raster in deinen gewählten Hautton - und der wird gemerkt.</string>
     <string name="d89_f36_title">Präzise Cursor- und Auswahl-Steuerung</string>
     <string name="d89_f36_desc">Die Leertaste lang drücken, um den Cursor gezielt an die gewünschte Stelle zu ziehen; noch etwas länger halten startet die Textauswahl - alles ohne die Tastatur zu verlassen.</string>
     <string name="d89_f37_title">Einstellbare Autokorrektur-Stärke</string>

@@ -88,8 +88,8 @@
     <string name="d89_f32_desc">Atsevišķa kalkulatora tastatūra — cipari, operatori un sin/cos/tan/log, ar valūtas un decimālo atdalītājiem pēc ierīces reģionālajiem iestatījumiem. Tā atveras automātiski telefona, skaitļa un datuma/laika laukiem; ilga nospiešana uz apvienoto !?# taustiņu ir vienīgais manuālais ceļs turp.</string>
     <string name="d89_f33_title">Ilga Shift nospiešana Caps Lock ieslēgšanai</string>
     <string name="d89_f33_desc">Turiet Shift mazliet ilgāk par pieskārienu, lai to bloķētu, tā vietā lai turētu visu teikumu vai pieskartos pirms katra burta.</string>
-    <string name="d89_f35_title">Meklēšana emocijzīmju panelī rakstot</string>
-    <string name="d89_f35_desc">Īpaša meklēšanas cilne emocijzīmju panelī atrod atbilstošas emocijzīmes, kamēr rakstāt vārdu, angļu vai vācu valodā — vairs nav jāpārmeklē kategoriju režģi.</string>
+    <string name="d89_f35_title">Gandrīz 4 000 meklējamo emocijzīmju</string>
+    <string name="d89_f35_desc">Pilns oficiālais emocijzīmju komplekts (3 963 emocijzīmes) deviņās kategorijās - meklējams vāciski un angliski, vienkārši ierakstot panelī vārdu. Favorīti veidojas no lietošanas: bieži lietotās emocijzīmes virzās uz priekšu, retās atpakaļ, sešas jūsu vadošās nekad neizbeidzas, un garš piespiešana pēc apstiprinājuma dzēš ierakstu. 👋 cilnē pārslēgšanas slēdzis nokrāso visu režģi jūsu izvēlētajā ādas tonī - un izvēle paliek atmiņā.</string>
     <string name="d89_f36_title">Precīza kursora un atlases vadība</string>
     <string name="d89_f36_desc">Ilgi turiet atstarpes taustiņu, lai novilktu kursoru tieši, kur vēlaties; turiet mazliet ilgāk, lai sāktu atlasīt tekstu — viss, neatstājot tastatūru.</string>
     <string name="d89_f37_title">Regulējams automātiskās labošanas stiprums</string>

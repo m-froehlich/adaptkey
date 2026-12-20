@@ -109,8 +109,8 @@
     <string name="d89_f32_desc">A dedicated calculator keyboard — digits, operators, and sin/cos/tan/log, with currency and decimal separators matching your device\'s own locale. It opens automatically for phone, number and date/time fields; a long-press on the combined !?# key is the one manual way in.</string>
     <string name="d89_f33_title">Long-press Shift for Caps Lock</string>
     <string name="d89_f33_desc">Hold Shift a moment longer than a tap to lock it on, instead of holding it through a whole sentence or tapping it before every letter.</string>
-    <string name="d89_f35_title">Search the emoji panel by typing</string>
-    <string name="d89_f35_desc">A dedicated search tab in the emoji panel finds matching emoji as you type a word for it, in English or German — no more hunting through category grids.</string>
+    <string name="d89_f35_title">Nearly 4,000 searchable emoji</string>
+    <string name="d89_f35_desc">The complete official emoji set (3,963 emoji) in nine categories - searchable in German and English by simply typing a word into the panel. Favorites build themselves from use: often-used emoji rise to the front, rarely used ones fall behind, your top six never expire, and a long-press removes an entry after a confirmation. In the 👋 tab, a switcher colours the whole grid in your chosen skin tone - and that choice is remembered.</string>
     <string name="d89_f36_title">Precise cursor and selection control</string>
     <string name="d89_f36_desc">Long-press the space bar to drag the cursor exactly where you want it; hold a moment longer to start selecting text — all without leaving the keyboard.</string>
     <string name="d89_f37_title">Adjustable autocorrect strength</string>

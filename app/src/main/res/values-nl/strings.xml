@@ -88,8 +88,8 @@
     <string name="d89_f32_desc">Een eigen rekenmachinetoetsenbord — cijfers, operatoren en sin/cos/tan/log, met valutatische en decimale scheidingstekens volgens de regio van je apparaat. Het opent automatisch voor telefoon-, nummer- en datum/tijd-velden; lang indrukken van de gecombineerde !?#-toets is de enige handmatige route.</string>
     <string name="d89_f33_title">Lang op Shift drukken voor Caps Lock</string>
     <string name="d89_f33_desc">Houd Shift iets langer vast dan een tik om hem vast te zetten, in plaats van hem een hele zin ingedrukt te houden of voor elke letter aan te tikken.</string>
-    <string name="d89_f35_title">Het emojipaneel doorzoeken door te typen</string>
-    <string name="d89_f35_desc">Een eigen zoektabblad in het emojipaneel vindt passende emoji terwijl je een woord typt, in het Engels of Duits — geen gezoek meer door categoriegrids.</string>
+    <string name="d89_f35_title">Bijna 4.000 doorzoekbare emoji</string>
+    <string name="d89_f35_desc">De complete officiële emoji-set (3.963 emoji) in negen categorieën - doorzoekbaar in het Duits en Engels door simpelweg een woord in het paneel te typen. Favorieten bouwen zichzelf op vanuit gebruik: vaak gebruikte emoji schuiven naar voren, zelden gebruikte naar achteren, jouw top zes verloopt nooit en een lange druk verwijdert een invoer na bevestiging. In het 👋-tabblad kleurt een schakelaar het hele raster in jouw gekozen huidskleur - en die keuze wordt onthouden.</string>
     <string name="d89_f36_title">Nauwkeurige besturing van cursor en selectie</string>
     <string name="d89_f36_desc">Druk lang op de spatiebalk om de cursor precies te slepen waar je wilt; houd iets langer vast om tekst te gaan selecteren — allemaal zonder het toetsenbord te verlaten.</string>
     <string name="d89_f37_title">Instelbare autocorrectiesterkte</string>

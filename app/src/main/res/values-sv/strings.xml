@@ -88,8 +88,8 @@
     <string name="d89_f32_desc">Ett eget kalkylator-tangentbord — siffror, operatorer och sin/cos/tan/log, med valuta- och decimaltecken efter enhetens regioninställningar. Det öppnas automatiskt för telefon-, tal- och datum/tid-fält; ett långt tryck på den kombinerade !?#-tangenten är den enda manuella vägen dit.</string>
     <string name="d89_f33_title">Långt tryck på Skift för Caps Lock</string>
     <string name="d89_f33_desc">Håll Skift en stund längre än ett tryck för att låsa det, i stället för att hålla det genom en hel mening eller trycka på det före varje bokstav.</string>
-    <string name="d89_f35_title">Sök i emojipanelen genom att skriva</string>
-    <string name="d89_f35_desc">En särskild sökflik i emojipanelen hittar matchande emojis medan du skriver ett ord, på engelska eller tyska — slut på letandet i kategorirutnät.</string>
+    <string name="d89_f35_title">Nästan 4 000 sökbara emoji</string>
+    <string name="d89_f35_desc">Det kompletta officiella emoji-setet (3 963 emoji) i nio kategorier - sökbart på tyska och engelska genom att helt enkelt skriva ett ord i panelen. Favoriter byggs från användning: ofta använda emoji flyttas fram, sällan använda bakåt, din topp sex går aldrig ut och ett långt tryck tar bort en post efter bekräftelse. I 👋-fliken färgar en växlare hela rutnätet i din valda hudton - och valet kommer ihåg.</string>
     <string name="d89_f36_title">Exakt styrning av markör och markering</string>
     <string name="d89_f36_desc">Tryck länge på mellanslagstangenten för att dra markören precis dit du vill; håll en stund till för att börja markera text — allt utan att lämna tangentbordet.</string>
     <string name="d89_f37_title">Justerbar autokorrigeringsstyrka</string>

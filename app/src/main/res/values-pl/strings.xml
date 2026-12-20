@@ -88,8 +88,8 @@
     <string name="d89_f32_desc">Osobna klawiatura kalkulatora — cyfry, operatory i sin/cos/tan/log, z separatorami waluty i dziesiętnymi według ustawień regionalnych urządzenia. Otwiera się automatycznie dla pól telefonu, liczby i daty/godziny; przytrzymanie łączonego klawisza !?# to jedyna ręczna droga tam.</string>
     <string name="d89_f33_title">Długie naciśnięcie Shift dla Caps Lock</string>
     <string name="d89_f33_desc">Przytrzymaj Shift chwilę dłużej niż dotknięcie, aby go zablokować, zamiast trzymać go przez całe zdanie albo dotykać przed każdą literą.</string>
-    <string name="d89_f35_title">Wyszukiwanie w panelu emoji przez pisanie</string>
-    <string name="d89_f35_desc">Osobna karta wyszukiwania w panelu emoji znajduje pasujące emoji, gdy wpisujesz słowo, po angielsku lub niemiecku — koniec z przeszukiwaniem siatek kategorii.</string>
+    <string name="d89_f35_title">Prawie 4 000 przeszukiwalnych emoji</string>
+    <string name="d89_f35_desc">Kompletny oficjalny zestaw emoji (3 963 emoji) w dziewięciu kategoriach - wyszukiwanie po niemiecku i angielsku, wystarczy wpisać słowo w panelu. Ulubione budują się z użytkowania: często używane emoji wysuwają się na przód, rzadko używane cofają się, twoja czołowa szóstka nigdy nie wygasa, a długie przytrzymanie usuwa wpis po potwierdzeniu. W karcie 👋 przełącznik barwi całą siatkę na twój wybrany odcień skóry - i wybór zostaje zapamiętany.</string>
     <string name="d89_f36_title">Precyzyjne sterowanie kursorem i zaznaczaniem</string>
     <string name="d89_f36_desc">Przytrzymaj spację, aby przeciągnąć kursor dokładnie tam, gdzie chcesz; przytrzymaj chwilę dłużej, aby zacząć zaznaczać tekst — wszystko bez opuszczania klawiatury.</string>
     <string name="d89_f37_title">Regulowana siła autokorekty</string>

@@ -88,8 +88,8 @@
     <string name="d89_f32_desc">Un clavier calculatrice dédié — chiffres, opérateurs et sin/cos/tan/log, avec séparateurs monétaire et décimal suivant les paramètres régionaux de votre appareil. Il s\'ouvre automatiquement pour les champs téléphone, nombre et date/heure ; un appui long sur la touche combinée !?# est le seul accès manuel.</string>
     <string name="d89_f33_title">Appui long sur Maj pour le verrouillage majuscules</string>
     <string name="d89_f33_desc">Maintenez Maj un instant de plus qu\'un simple appui pour le verrouiller, au lieu de le tenir pendant toute une phrase ou de le toucher avant chaque lettre.</string>
-    <string name="d89_f35_title">Rechercher dans le panneau d\'émojis en tapant</string>
-    <string name="d89_f35_desc">Un onglet de recherche dédié dans le panneau d\'émojis trouve les émojis correspondants pendant que vous tapez un mot, en anglais ou en allemand — plus besoin de fouiller dans les grilles de catégories.</string>
+    <string name="d89_f35_title">Près de 4 000 emoji avec recherche</string>
+    <string name="d89_f35_desc">Le jeu officiel complet (3 963 emoji) en neuf catégories - recherche en allemand et en anglais, il suffit de taper un mot dans le panneau. Les favoris se construisent par l\'utilisation : les emoji souvent utilisés montent devant, les rares reculent, tes six premiers n\'expirent jamais, et un appui long supprime une entrée après confirmation. Dans l\'onglet 👋 un commutateur colore toute la grille dans ton teint choisi - et ce choix est mémorisé.</string>
     <string name="d89_f36_title">Contrôle précis du curseur et de la sélection</string>
     <string name="d89_f36_desc">Un appui long sur la barre d\'espace permet de faire glisser le curseur exactement où vous le voulez ; maintenez un instant de plus pour commencer à sélectionner du texte — le tout sans quitter le clavier.</string>
     <string name="d89_f37_title">Force de la correction automatique réglable</string>

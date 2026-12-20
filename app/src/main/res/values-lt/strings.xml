@@ -88,8 +88,8 @@
     <string name="d89_f32_desc">Atskira skaičiuoklės klaviatūra — skaitmenys, operatoriai ir sin/cos/tan/log, su valiutos ir dešimtainiais skirtukais pagal įrenginio regiono nustatymus. Ji atsiveria automatiškai telefono, skaičiaus ir datos/laiko laukams; ilgas paspaudimas ant sujungto !?# klavišo — vienintelis rankinis kelias ten.</string>
     <string name="d89_f33_title">Ilgas Shift paspaudimas Caps Lock įjungimui</string>
     <string name="d89_f33_desc">Palaikykite Shift kiek ilgiau nei palietimą, kad jį užrakintumėte, užuot laikę jį per visą sakinį ar liesdami prieš kiekvieną raidę.</string>
-    <string name="d89_f35_title">Paieška jaustukų skydelyje rašant</string>
-    <string name="d89_f35_desc">Speciali paieškos kortelė jaustukų skydelyje randa tinkamus jaustukus, kai rašote žodį, angliškai ar vokiškai — nebereikia narpliotis po kategorijų tinklelius.</string>
+    <string name="d89_f35_title">Beveik 4 000 ieškomų emoji</string>
+    <string name="d89_f35_desc">Visas oficialus emoji rinkinys (3 963 emoji) devyniose kategorijose - ieškoma vokiškai ir angliškai, tereikia į panelį įrašyti žodį. Mėgstamiausi formuojasi iš naudojimo: dažnai naudojami emoji keliauja į priekį, retai naudojami atgal, šeši jūsų geriausieji niekada nesibaigia, o ilgas paspaudimas po patvirtinimo pašalina įrašą. 👋 skirtuke perjungėjas nudažo visą tinklelį jūsų pasirinktu odos atspalviu - ir pasirinkimas išlieka.</string>
     <string name="d89_f36_title">Tikslus žymeklio ir pasirinkimo valdymas</string>
     <string name="d89_f36_desc">Ilgai paspauskite tarpo klavišą, kad nutemptumėte žymeklį tiksliai ten, kur norite; palaikykite kiek ilgiau, kad pradėtumėte žymėti tekstą — viskas nepaliekant klaviatūros.</string>
     <string name="d89_f37_title">Reguliuojamas automatinio taisymo stiprumas</string>

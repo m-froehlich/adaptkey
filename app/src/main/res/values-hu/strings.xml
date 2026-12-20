@@ -88,8 +88,8 @@
     <string name="d89_f32_desc">Dedikált számológép-billentyűzet — számjegyek, operátorok és sin/cos/tan/log, az eszközöd területi beállításai szerinti pénznem- és tizedeselválasztókkal. Telefon-, szám- és dátum/idő-mezőkhöz automatikusan nyílik meg; az egyesített !?# gomb hosszú nyomása az egyetlen kézi út odáig.</string>
     <string name="d89_f33_title">Hosszú Shift-nyomás Caps Lockhoz</string>
     <string name="d89_f33_desc">Tartsd a Shiftet kicsit tovább egy érintésnél, hogy rögzítsd, ahelyett hogy egy egész mondaton át nyomva tartanád, vagy minden betű előtt megérintenéd.</string>
-    <string name="d89_f35_title">Keresés az emojipanelben gépeléssel</string>
-    <string name="d89_f35_desc">Az emojipanel külön keresőfüle megtalálja a megfelelő emojikat, miközben beírsz egy szót, angolul vagy németül — nincs több keresgélés a kategóriarácsokban.</string>
+    <string name="d89_f35_title">Körülbelül 4 000 kereshető emodzsi</string>
+    <string name="d89_f35_desc">A teljes hivatalos emodzsi-készlet (3 963 emodzsi) kilenc kategóriában - németül és angolul kereshető, elég egy szót beírni a panelbe. A kedvencek a használatból épülnek: a gyakran használtak előre kerülnek, a ritkán használtak hátrébb sorolódnak, az első hatoduk soha nem jár le, a hosszú nyomás pedig megerősítés után töröl egy bejegyzést. A 👋 fülön egy váltó a választott bőrszínre színezi az egész rácsot - és a választás megmarad.</string>
     <string name="d89_f36_title">Pontos kurzor- és kijelölésvezérlés</string>
     <string name="d89_f36_desc">Nyomd hosszan a szóközt, hogy pontosan oda húzd a kurzort, ahová akarod; tartsd kicsit tovább, hogy elkezdd kijelölni a szöveget — mindezt a billentyűzet elhagyása nélkül.</string>
     <string name="d89_f37_title">Állítható automatikus javítási erő</string>

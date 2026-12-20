@@ -88,8 +88,8 @@
     <string name="d89_f32_desc">Posvećena tastatura-kalkulator — cifre, operatori i sin/cos/tan/log, sa znakom valute i decimalnim razdjelnikom prema regionalnim postavkama uređaja. Otvara se automatski za polja telefona, broja i datuma/vremena; dugo pritiskanje objedinjene tipke !?# jedini je ručni put tamo.</string>
     <string name="d89_f33_title">Dugi pritisak na Shift za Caps Lock</string>
     <string name="d89_f33_desc">Držite Shift trenutak duže od dodira da biste ga zaključali, umjesto da ga držite tokom cijele rečenice ili dodirujete prije svakog slova.</string>
-    <string name="d89_f35_title">Pretraživanje ploče s emotikonima kucanjem</string>
-    <string name="d89_f35_desc">Posebna kartica za pretraživanje na ploči s emotikonima pronalazi odgovarajuće emotikone dok ukucavate riječ, na engleskom ili njemačkom — nema više traženja po mrežama kategorija.</string>
+    <string name="d89_f35_title">Skoro 4.000 pretraživih emodžija</string>
+    <string name="d89_f35_desc">Kompletan zvanični set emodžija (3.963 emodžija) u devet kategorija - pretražuje se na njemačkom i engleskom tako što jednostavno ukucaš riječ u panel. Favoriti se grade od korištenja: često korišteni emodžiji idu naprijed, rijetko korišteni nazad, tvojih prvih šest nikad ne istječe, a dugi pritisak briše unos nakon potvrde. U 👋 tabu prekidač boji cijelu mrežu u tvoj izabrani ton kože - i izbor ostaje zapamćen.</string>
     <string name="d89_f36_title">Precizno upravljanje pokazivačem i odabirom</string>
     <string name="d89_f36_desc">Dugo pritisnite razmaknicu da biste povukli pokazivač tačno gdje želite; držite trenutak duže da biste počeli birati tekst — sve bez napuštanja tastature.</string>
     <string name="d89_f37_title">Podesiva jačina automatske ispravke</string>
