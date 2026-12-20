@@ -63,9 +63,19 @@ class EmojiPanelView @JvmOverloads constructor(
         fun onSearchRequested()
     }
     
+    /** D-665: a cell long-press asked to toggle [emoji]'s favorite mark - the host owns the pure
+     * [FavoriteEmojis] toggle policy and the [FavoriteEmojiStore] and pushes the updated list back
+     * via [favorites], mirroring how recents are owned. A long-press never commits the emoji. */
+    fun interface OnFavoriteToggleListener {
+        
+        fun onFavoriteToggleRequested(emoji: String)
+    }
+    
     var onEmojiSelectedListener: OnEmojiSelectedListener? = null
     
     var onSearchListener: OnSearchListener? = null
+    
+    var onFavoriteToggleListener: OnFavoriteToggleListener? = null
     
     /** The bundled dataset (L-03); defaults to empty until [EmojiDatasetLoader] hands one in. */
     var dataset: EmojiDataset = EmojiDataset.EMPTY
@@ -80,10 +90,37 @@ class EmojiPanelView @JvmOverloads constructor(
     
     private var recentEmojis: List<String> = emptyList()
     
+    /** D-665: the persisted favorites, most recently favorited first; empty hides the favorites tab. */
+    var favorites: List<String> = emptyList()
+        set(value) {
+            if (field == value) {
+                return
+            }
+            field = value
+            favoriteSet = value.toHashSet()
+            favoritesGridStale = true
+            favoritesTab?.visibility = if (value.isEmpty()) View.GONE else View.VISIBLE
+            if (favoritesSelected) {
+                if (value.isEmpty()) {
+                    // The last favorite was just removed from the favorites tab itself: fall back to
+                    // the recent tab (the tab disappears, so something must show).
+                    selectTab(null)
+                } else {
+                    fillGrid(favoritesGrid, value)
+                    favoritesGridStale = false
+                }
+            }
+            retintAttachedCells()
+        }
+    
+    private var favoriteSet: Set<String> = emptySet()
+    
     private var skin: Skin = SkinResolver.original(context)
     
-    // null selects the "recent" tab.
+    // null selects the "recent" tab; [favoritesSelected] selects the favorites tab (D-665).
     private var selectedCategory: EmojiCategory? = null
+    
+    private var favoritesSelected = false
     
     // D-664: the subgroup block currently filtered into the shown category grid; null = the flat
     // list ("all"). Momentary view state, reset on every tab selection and dataset swap.
@@ -92,6 +129,9 @@ class EmojiPanelView @JvmOverloads constructor(
     private val tabBar = LinearLayout(context).apply {
         orientation = HORIZONTAL
     }
+    
+    // D-665: the favorites tab's view, kept to toggle its visibility as favorites come and go.
+    private var favoritesTab: View? = null
     
     // D-664: the per-category subgroup filter chips; hidden unless the shown category has more
     // than one subgroup block. The scroll host is the field added to the panel (height in init).
@@ -108,6 +148,8 @@ class EmojiPanelView @JvmOverloads constructor(
     private val gridHost = FrameLayout(context)
     private val recentGrid = newGrid()
     private var recentGridStale = true
+    private val favoritesGrid = newGrid()
+    private var favoritesGridStale = true
     private val categoryGrids = HashMap<EmojiCategory, GridLayout>()
     
     // What each cached category grid currently displays - the guard that lets tab switches and chip
@@ -164,6 +206,7 @@ class EmojiPanelView @JvmOverloads constructor(
         }
         addView(gridScroll)
         gridHost.addView(recentGrid)
+        gridHost.addView(favoritesGrid)
         
         rebuildTabs()
     }
@@ -184,6 +227,8 @@ class EmojiPanelView @JvmOverloads constructor(
             chip.setTextColor(newSkin.emojiTabText)
             chip.background = if (chip.tag == (selectedSubgroup ?: ALL_CHIP_TAG)) framedTabBackground() else null
         }
+        // D-665: favorited cells' tint carries the skin palette - rebuild every attached tint.
+        retintAttachedCells()
     }
     
     /**
@@ -209,6 +254,12 @@ class EmojiPanelView @JvmOverloads constructor(
         // back button that used to sit ahead of it here (also framed) moved into the extra row instead.
         tabBar.addView(tabButton(SEARCH_ICON, framed = true) { onSearchListener?.onSearchRequested() })
         tabBar.addView(tabButton(RECENT_ICON) { selectTab(null) })
+        // D-665: the favorites tab sits beside "recent" and exists only while favorites do (the
+        // zero-strings rule - an empty favorites tab would need an empty-state string).
+        val favoritesTabButton = tabButton(FAVORITES_ICON) { selectFavoritesTab() }
+        favoritesTab = favoritesTabButton
+        favoritesTabButton.visibility = if (favorites.isEmpty()) View.GONE else View.VISIBLE
+        tabBar.addView(favoritesTabButton)
         for (category in EmojiCategory.entries) {
             tabBar.addView(tabButton(category.icon) { selectTab(category) })
         }
@@ -229,6 +280,7 @@ class EmojiPanelView @JvmOverloads constructor(
     
     private fun selectTabNow(category: EmojiCategory?) {
         selectedCategory = category
+        favoritesSelected = false
         // D-664: a category tab tap is always a reset to the flat list - chip selection is momentary
         // view state (never persisted, D-301), and re-selecting the tab is the documented way back.
         selectedSubgroup = null
@@ -248,6 +300,26 @@ class EmojiPanelView @JvmOverloads constructor(
             shownGrid?.visibility = View.GONE
             grid.visibility = View.VISIBLE
             shownGrid = grid
+        }
+    }
+    
+    /** D-665: the favorites tab was tapped - shows the favorites grid (newest first). Never reached
+     * with an empty list: the tab is hidden while favorites are empty, and the setter falls back to
+     * the recent tab when the last favorite is removed mid-view. */
+    private fun selectFavoritesTab() {
+        selectedCategory = null
+        favoritesSelected = true
+        selectedSubgroup = null
+        chipBar.removeAllViews()
+        chipScroll.visibility = GONE
+        if (favoritesGridStale) {
+            fillGrid(favoritesGrid, favorites)
+            favoritesGridStale = false
+        }
+        if (favoritesGrid !== shownGrid) {
+            shownGrid?.visibility = View.GONE
+            favoritesGrid.visibility = View.VISIBLE
+            shownGrid = favoritesGrid
         }
     }
     
@@ -365,17 +437,43 @@ class EmojiPanelView @JvmOverloads constructor(
                     spareCells.add(cell)
                     fresh.text = item
                     fresh.tag = item
+                    applyFavoriteTint(fresh)
                     grid.addView(fresh, index)
                 } else {
                     cell.text = item
                     cell.tag = item
+                    applyFavoriteTint(cell)
                 }
             } else {
                 val cell = spareCells.removeLastOrNull() ?: emojiCell()
                 cell.text = item
                 cell.tag = item
+                applyFavoriteTint(cell)
                 grid.addView(cell)
             }
+        }
+    }
+    
+    /** D-665: the favourited/unfavourited look is a subtle fill from the skin palette - the tint is
+     * the whole badge (no overlay, no second view per cell). The tint depends only on the tag, so
+     * fillGrid applies it exactly where a cell's emoji changed; the skip path keeps its background. */
+    private fun applyFavoriteTint(cell: TextView) {
+        cell.background = if (cell.tag in favoriteSet) favoriteCellBackground() else null
+    }
+    
+    private fun retintAttachedCells() {
+        for (grid in listOf(recentGrid, favoritesGrid) + categoryGrids.values) {
+            for (i in 0 until grid.childCount) {
+                val cell = grid.getChildAt(i) as? TextView ?: continue
+                applyFavoriteTint(cell)
+            }
+        }
+    }
+    
+    private fun favoriteCellBackground(): GradientDrawable {
+        return GradientDrawable().apply {
+            setColor(skin.emojiFramedTabFill)
+            cornerRadius = dp(skin.buttonCornerRadiusDp.toInt()).toFloat()
         }
     }
     
@@ -389,6 +487,13 @@ class EmojiPanelView @JvmOverloads constructor(
             }
             isClickable = true
             setOnClickListener(cellClickListener)
+            // D-665: long-press toggles the favorite mark and consumes the gesture - the commit
+            // click can never follow it. The haptic is the host's deliberate-selection cue (the
+            // service fires its CORRECTION-tier vibration in the toggle handler), not the view's.
+            setOnLongClickListener { cell ->
+                (cell.tag as? String)?.let { onFavoriteToggleListener?.onFavoriteToggleRequested(it) }
+                true
+            }
         }
     }
     
@@ -402,6 +507,14 @@ class EmojiPanelView @JvmOverloads constructor(
     /** Selects [category]'s tab (null = recent), as a tab tap would - for tests. */
     @VisibleForTesting
     internal fun selectTabForTest(category: EmojiCategory?) = selectTab(category)
+    
+    /** Selects the favorites tab, as a tab tap would - for tests. */
+    @VisibleForTesting
+    internal fun selectFavoritesTabForTest() = selectFavoritesTab()
+    
+    /** The favorites tab's visibility - for tests. */
+    @VisibleForTesting
+    internal fun favoritesTabVisibleForTest(): Boolean = favoritesTab?.visibility == View.VISIBLE
     
     /** Selects [subgroupId]'s chip on the shown category tab (null = "all"), as a chip tap would - for tests. */
     @VisibleForTesting
@@ -477,6 +590,9 @@ class EmojiPanelView @JvmOverloads constructor(
         private const val CHIP_TEXT_SIZE_SP = 17f
         private const val SEARCH_ICON = "🔍"
         private const val RECENT_ICON = "🕐"
+        // D-665: 🌟, not the plan's ⭐ - that glyph became the SYMBOLS tab icon in D-664, and two
+        // tabs with the same glyph would read as one tab too many.
+        private const val FAVORITES_ICON = "🌟"
         
         /** The "all" chip's tag (shows the category's flat list) - never a real subgroup id. */
         private const val ALL_CHIP_TAG = ""

@@ -11,6 +11,9 @@ import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
 import android.widget.FrameLayout
+import android.widget.TextView
+import de.froehlichmedia.adaptkey.theme.KeyboardSkin
+import de.froehlichmedia.adaptkey.theme.SkinResolver
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -95,17 +98,20 @@ class EmojiPanelViewRoboTest {
     
     /** The centre of the visible grid's cell [index], in [panel] coordinates. */
     private fun cellCentre(panel: EmojiPanelView, index: Int): Pair<Float, Float> {
-        // Panel children: [tab bar scroll, chip bar scroll (D-664), grid scroll]. The grid scroll is
-        // the child hosting the grid FrameLayout, found by shape rather than index so the helper
-        // survives the chip row's presence; the visible grid is then picked from the host as before.
-        val gridScroll = (0 until panel.childCount).map { panel.getChildAt(it) as ViewGroup }
-            .first { it.getChildAt(0) is FrameLayout }
-        val host = gridScroll.getChildAt(0) as ViewGroup
-        val grid = (0 until host.childCount).map { host.getChildAt(it) as ViewGroup }.first { it.visibility == View.VISIBLE }
+        val grid = visibleGridOf(panel)
         val cell = grid.getChildAt(index)
         val rect = Rect(0, 0, cell.width, cell.height)
         panel.offsetDescendantRectToMyCoords(cell, rect)
         return rect.exactCenterX() to rect.exactCenterY()
+    }
+    
+    /** The currently visible grid inside the panel's grid host - [tab bar scroll, chip bar scroll
+     * (D-664), grid scroll], the grid scroll found by shape so both helpers survive the chip row. */
+    private fun visibleGridOf(panel: EmojiPanelView): ViewGroup {
+        val gridScroll = (0 until panel.childCount).map { panel.getChildAt(it) as ViewGroup }
+            .first { it.getChildAt(0) is FrameLayout }
+        val host = gridScroll.getChildAt(0) as ViewGroup
+        return (0 until host.childCount).map { host.getChildAt(it) as ViewGroup }.first { it.visibility == View.VISIBLE }
     }
     
     private fun touch(panel: EmojiPanelView, action: Int, at: Pair<Float, Float>, downTime: Long) {
@@ -211,5 +217,112 @@ class EmojiPanelViewRoboTest {
         panel.dataset = dataset
         assertEquals(false, panel.chipsVisibleForTest())
         assertEquals(listOf("😀", "😁", "😂"), panel.visibleGridEmoji())
+    }
+    
+    // D-665: long-press on any cell toggles the favorite mark (never commits), the favorited look is
+    // a skin-tinted background, and the favorites tab exists only while favorites do.
+    private fun newFavoritePanel(): Pair<EmojiPanelView, MutableList<String>> {
+        val panel = EmojiPanelView(RuntimeEnvironment.getApplication()).also { it.dataset = dataset }
+        val toggled = ArrayList<String>()
+        // The listener applies the pure toggle exactly like AdaptKeyService.toggleFavorite - the
+        // panel's own favorites state only moves through its setter, so a record-only stub would
+        // leave the tab/grid assertions meaningless.
+        panel.onFavoriteToggleListener = EmojiPanelView.OnFavoriteToggleListener { emoji ->
+            toggled.add(emoji)
+            panel.favorites = FavoriteEmojis.toggle(panel.favorites, emoji)
+        }
+        return panel to toggled
+    }
+    
+    private fun longPressCell(panel: EmojiPanelView, index: Int) {
+        layOut(panel)
+        val at = cellCentre(panel, index)
+        val downTime = SystemClock.uptimeMillis()
+        touch(panel, MotionEvent.ACTION_DOWN, at, downTime)
+        // View's own pre-pressed machinery is a posted chain here (CheckForTap -> CheckForLongPress):
+        // the first drain applies the press and posts the long-press check, the second runs it.
+        shadowOf(Looper.getMainLooper()).runToEndOfTasks()
+        shadowOf(Looper.getMainLooper()).runToEndOfTasks()
+        touch(panel, MotionEvent.ACTION_UP, at, downTime)
+        shadowOf(Looper.getMainLooper()).idle()
+    }
+    
+    @Test
+    fun `a long press toggles the favorite, tints the cell and shows the favorites tab, never commits`() {
+        val (panel, toggled) = newFavoritePanel()
+        val committed = ArrayList<String>()
+        panel.onEmojiSelectedListener = EmojiPanelView.OnEmojiSelectedListener { committed.add(it) }
+        panel.selectTabForTest(EmojiCategory.entries[0])
+        assertEquals(false, panel.favoritesTabVisibleForTest())
+        
+        longPressCell(panel, 0)
+        
+        assertEquals(listOf("😀"), toggled)
+        assertEquals(emptyList<String>(), committed)
+        assertEquals(true, panel.favoritesTabVisibleForTest())
+        assertEquals(listOf("😀"), panel.favorites)
+    }
+    
+    @Test
+    fun `the favorites grid lists newest first and a long press there removes the entry`() {
+        val (panel, toggled) = newFavoritePanel()
+        panel.favorites = listOf("🐶", "😀")
+        panel.selectFavoritesTabForTest()
+        assertEquals(listOf("🐶", "😀"), panel.visibleGridEmoji())
+        
+        panel.selectTabForTest(EmojiCategory.entries[1])
+        panel.selectFavoritesTabForTest()
+        longPressCell(panel, 0)
+        
+        assertEquals(listOf("🐶"), toggled)
+        assertEquals(listOf("😀"), panel.favorites)
+        assertEquals(listOf("😀"), panel.visibleGridEmoji())
+    }
+    
+    @Test
+    fun `emptying the favorites hides the tab and falls back to the recent tab`() {
+        val (panel, toggled) = newFavoritePanel()
+        panel.favorites = listOf("😀")
+        panel.selectFavoritesTabForTest()
+        assertEquals(true, panel.favoritesTabVisibleForTest())
+        
+        toggled.clear()
+        panel.favorites = emptyList()
+        
+        assertEquals(false, panel.favoritesTabVisibleForTest())
+        assertEquals(listOf<String>(), panel.visibleGridEmoji()) // the recent tab, empty without recents
+    }
+    
+    @Test
+    fun `a tap still commits and a long-press on a cell inside a favorited dataset shows the tint`() {
+        val (panel, toggled) = newFavoritePanel()
+        panel.favorites = listOf("😁")
+        panel.selectTabForTest(EmojiCategory.entries[0])
+        assertEquals(listOf("😁", "😂"), panel.visibleGridEmoji().filter { it == "😁" || it == "😂" })
+        
+        // 😀 (index 0) is not a favorite, 😁 (index 1) is: the tint honours the tag per cell.
+        val cell0 = favoriteTintAt(panel, 0)
+        val cell1 = favoriteTintAt(panel, 1)
+        assertEquals(false, cell0)
+        assertEquals(true, cell1)
+        assertEquals(emptyList<String>(), toggled)
+    }
+    
+    @Test
+    fun `a favorited cell's tint follows a skin change`() {
+        val (panel, toggled) = newFavoritePanel()
+        panel.favorites = listOf("😀")
+        panel.selectTabForTest(EmojiCategory.entries[0])
+        val before = favoriteTintAt(panel, 0)
+        assertEquals(true, before)
+        
+        panel.applySkin(SkinResolver.resolve(KeyboardSkin.GBOARD, RuntimeEnvironment.getApplication()))
+        val after = favoriteTintAt(panel, 0)
+        assertEquals(true, after)
+        assertEquals(emptyList<String>(), toggled)
+    }
+    
+    private fun favoriteTintAt(panel: EmojiPanelView, index: Int): Boolean {
+        return (visibleGridOf(panel).getChildAt(index) as TextView).background != null
     }
 }

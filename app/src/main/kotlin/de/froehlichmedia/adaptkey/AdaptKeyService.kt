@@ -96,6 +96,8 @@ import de.froehlichmedia.adaptkey.emoji.EmojiDatasetLoader
 import de.froehlichmedia.adaptkey.emoji.EmojiKeywordIndex
 import de.froehlichmedia.adaptkey.emoji.EmojiKeywordLoader
 import de.froehlichmedia.adaptkey.emoji.EmojiPanelView
+import de.froehlichmedia.adaptkey.emoji.FavoriteEmojiStore
+import de.froehlichmedia.adaptkey.emoji.FavoriteEmojis
 import de.froehlichmedia.adaptkey.emoji.RecentEmojiStore
 import de.froehlichmedia.adaptkey.emoji.RecentEmojis
 import de.froehlichmedia.adaptkey.gesture.GestureAction
@@ -573,6 +575,9 @@ class AdaptKeyService : InputMethodService() {
     private var isPasswordField = false
     private lateinit var emojiDataset: EmojiDataset
     private var recentEmojis: List<String> = emptyList()
+    // D-665: the favorites list, most recently favorited first (owned here exactly like the
+    // recents above - pure toggle policy, the store, and the view push all mirror that trio).
+    private var favoriteEmojis: List<String> = emptyList()
     // D-317: L-03's emoji search (CLDR-derived, DE+EN merged). Loaded once, alongside emojiDataset.
     // Loaded lazily (prewarmed off the main thread in onCreate) - only emoji search needs it.
     private val emojiKeywordIndex: EmojiKeywordIndex by lazy { EmojiKeywordLoader.load(this) }
@@ -1253,6 +1258,7 @@ class AdaptKeyService : InputMethodService() {
         emojiDataset = EmojiDatasetLoader.load(this)
         Thread { emojiKeywordIndex }.start()
         recentEmojis = RecentEmojiStore.load(this)
+        favoriteEmojis = FavoriteEmojiStore.load(this)
         // The qwen3-model-transfer plan (M5): the ONNX runtime is gone - any Alt-ONNX still sitting in
         // the slot directory is dead weight no code can load, so the first start sweeps it before the
         // provider build reads the (then honest) file state.
@@ -1772,8 +1778,10 @@ class AdaptKeyService : InputMethodService() {
         val panel = EmojiPanelView(this)
         panel.dataset = emojiDataset
         panel.setRecentEmojis(recentEmojis)
+        panel.favorites = favoriteEmojis
         panel.onEmojiSelectedListener = EmojiPanelView.OnEmojiSelectedListener { emoji -> commitEmoji(emoji) }
         panel.onSearchListener = EmojiPanelView.OnSearchListener { enterEmojiSearch() }
+        panel.onFavoriteToggleListener = EmojiPanelView.OnFavoriteToggleListener { emoji -> toggleFavorite(emoji) }
         panel.visibility = View.GONE
         emojiPanel = panel
         
@@ -5638,6 +5646,20 @@ class AdaptKeyService : InputMethodService() {
     }
     
     /**
+     * D-665: a panel cell long-press asked to toggle [emoji]'s favorite mark - the pure [FavoriteEmojis]
+     * toggle, the [FavoriteEmojiStore] write, and the view push, mirroring the recents trio above.
+     * The long-press never commits the emoji. The CORRECTION-tier haptic here is the deliberate-
+     * selection cue (the same one accepting a suggestion chip or an L-05 long-press alternative
+     * plays), riding the keyboard view's own gated helper - the panel itself carries no haptics.
+     */
+    private fun toggleFavorite(emoji: String) {
+        favoriteEmojis = FavoriteEmojis.toggle(favoriteEmojis, emoji)
+        FavoriteEmojiStore.save(this, favoriteEmojis)
+        emojiPanel?.favorites = favoriteEmojis
+        keyboardView?.fireCorrectionHaptic()
+    }
+    
+    /**
      * Wires [keyboardView]'s ordinary listeners to their handlers - the ones that read the real
      * [currentInputConnection] and touch composing state. Factored out of [onCreateInputView] so
      * [exitEmojiSearch] can restore exactly the same wiring [enterEmojiSearch] replaced, without
@@ -5801,6 +5823,7 @@ class AdaptKeyService : InputMethodService() {
         emojiPanel?.visibility = if (next == InputSurface.EMOJI) View.VISIBLE else View.GONE
         if (next == InputSurface.EMOJI) {
             emojiPanel?.setRecentEmojis(recentEmojis)
+            emojiPanel?.favorites = favoriteEmojis
             // D-507: the panel can now be opened while the extra row is closed (the combined key's emoji
             // slot). While it shows, the keyboard view is GONE, so the row's own swipe-up can never bring
             // it back - and with the row closed, D-472's return button would be unreachable, stranding the
