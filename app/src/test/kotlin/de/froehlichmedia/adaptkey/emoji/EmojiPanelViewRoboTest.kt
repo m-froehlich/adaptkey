@@ -91,6 +91,7 @@ class EmojiPanelViewRoboTest {
             panel.tabGlyphsForTest()
         )
         assertEquals("👋", EmojiCategory.PEOPLE_BODY.icon)
+        assertEquals("✅", EmojiCategory.SYMBOLS.icon)
     }
     
     @Test
@@ -103,17 +104,18 @@ class EmojiPanelViewRoboTest {
         panel.showFavoritesTab()
         
         assertEquals(listOf("😂", "🐶"), panel.visibleGridEmoji())
-        assertEquals(listOf("search", "favorites"), panel.framedTabKeysForTest())
+        // The search tab is a plain tab since §8 - the selection frame is the bar's only emphasis.
+        assertEquals(listOf("favorites"), panel.framedTabKeysForTest())
     }
     
     @Test
     fun `the selected tab is framed and the previously selected one is cleared`() {
         val panel = newPanel()
         panel.selectTabForTest(EmojiCategory.SMILEYS)
-        assertEquals(listOf("search", EmojiCategory.SMILEYS.name), panel.framedTabKeysForTest())
+        assertEquals(listOf(EmojiCategory.SMILEYS.name), panel.framedTabKeysForTest())
         
         panel.selectTabForTest(EmojiCategory.ANIMALS_NATURE)
-        assertEquals(listOf("search", EmojiCategory.ANIMALS_NATURE.name), panel.framedTabKeysForTest())
+        assertEquals(listOf(EmojiCategory.ANIMALS_NATURE.name), panel.framedTabKeysForTest())
     }
     
     @Test
@@ -122,7 +124,7 @@ class EmojiPanelViewRoboTest {
         panel.selectTabForTest(EmojiCategory.SMILEYS)
         panel.applySkin(SkinResolver.resolve(KeyboardSkin.GBOARD, RuntimeEnvironment.getApplication()))
         
-        assertEquals(listOf("search", EmojiCategory.SMILEYS.name), panel.framedTabKeysForTest())
+        assertEquals(listOf(EmojiCategory.SMILEYS.name), panel.framedTabKeysForTest())
     }
     
     @Test
@@ -191,6 +193,33 @@ class EmojiPanelViewRoboTest {
         panel.selectTabForTest(EmojiCategory.SMILEYS)
         // A single-block (here: block-less) category hides the row like before D-666.
         assertFalse(panel.chipsVisibleForTest())
+    }
+    
+    @Test
+    fun `the tone row reads as a control strip - solid skin field, dimmed inactive glyphs`() {
+        val panel = newPanel(peopleDataset)
+        val skin = SkinResolver.original(RuntimeEnvironment.getApplication())
+        panel.selectTabForTest(EmojiCategory.PEOPLE_BODY)
+        
+        // Variant A: the row carries its own solid field, and "bright = active, dark = switchable".
+        assertEquals(skin.modifierKeyBackground, panel.toneRowBackgroundForTest())
+        assertEquals(skin.emojiTabText, panel.chipTextColorForTest("tone:0"))
+        assertEquals(skin.keyHint, panel.chipTextColorForTest("tone:3"))
+        
+        panel.tone = 3
+        assertEquals(skin.emojiTabText, panel.chipTextColorForTest("tone:3"))
+        assertEquals(skin.keyHint, panel.chipTextColorForTest("tone:0"))
+    }
+    
+    @Test
+    fun `the tone row's control-strip colours follow a skin change`() {
+        val panel = newPanel(peopleDataset)
+        panel.selectTabForTest(EmojiCategory.PEOPLE_BODY)
+        panel.applySkin(SkinResolver.resolve(KeyboardSkin.GBOARD, RuntimeEnvironment.getApplication()))
+        val skin = SkinResolver.resolve(KeyboardSkin.GBOARD, RuntimeEnvironment.getApplication())
+        
+        assertEquals(skin.modifierKeyBackground, panel.toneRowBackgroundForTest())
+        assertEquals(skin.keyHint, panel.chipTextColorForTest("tone:1"))
     }
     
     @Test
@@ -271,8 +300,10 @@ class EmojiPanelViewRoboTest {
         assertEquals(emptyList<String>(), tapAcrossFavoritesUpdate(listOf("🐱", "😂", "🐶")))
     }
     
-    // D-664: a category whose dataset carries more than one subgroup block gets a chip row; the
-    // blocks are contiguous slices of the flat list, and chip selection is momentary view state.
+    // D-666 §8: the D-664 subgroup chips are gone completely - every category tab shows exactly
+    // its full dataset list, even one whose dataset carries multiple blocks (the model keeps its
+    // blocks; the panel no longer consumes them). The only second row anywhere is the people
+    // tone switcher, which switches the DISPLAY COLOUR, never the list.
     private val blockedDataset = EmojiDataset(
         byCategory = mapOf(
             EmojiCategory.SMILEYS to listOf("😀", "😁", "😂", "🤣"),
@@ -289,53 +320,29 @@ class EmojiPanelViewRoboTest {
     private fun newBlockedPanel() = EmojiPanelView(RuntimeEnvironment.getApplication()).also { it.dataset = blockedDataset }
     
     @Test
-    fun `a multi-block category shows the all chip first plus one chip per block`() {
+    fun `a multi-block category shows no subgroup row - exactly the full list`() {
         val panel = newBlockedPanel()
         panel.selectTabForTest(EmojiCategory.SMILEYS)
-        assertEquals(true, panel.chipsVisibleForTest())
-        assertEquals(listOf("", "face-smiling", "face-hat"), panel.chipTagsForTest())
+        assertEquals(false, panel.chipsVisibleForTest())
         assertEquals(listOf("😀", "😁", "😂", "🤣"), panel.visibleGridEmoji())
     }
     
     @Test
-    fun `a chip tap refills the grid with the block slice and all restores the flat list`() {
-        val panel = newBlockedPanel()
-        panel.selectTabForTest(EmojiCategory.SMILEYS)
-        panel.selectSubgroupForTest("face-smiling")
-        assertEquals(listOf("😀", "😁"), panel.visibleGridEmoji())
-        panel.selectSubgroupForTest("face-hat")
-        assertEquals(listOf("😂", "🤣"), panel.visibleGridEmoji())
-        panel.selectSubgroupForTest(null)
-        assertEquals(listOf("😀", "😁", "😂", "🤣"), panel.visibleGridEmoji())
-    }
-    
-    @Test
-    fun `re-selecting the category tab resets the chip selection to the flat list`() {
-        val panel = newBlockedPanel()
-        panel.selectTabForTest(EmojiCategory.SMILEYS)
-        panel.selectSubgroupForTest("face-smiling")
-        assertEquals(listOf("😀", "😁"), panel.visibleGridEmoji())
-        panel.selectTabForTest(EmojiCategory.SMILEYS)
-        assertEquals(listOf("😀", "😁", "😂", "🤣"), panel.visibleGridEmoji())
-    }
-    
-    @Test
-    fun `a single-block category hides the chip row, and so does the favorites tab`() {
+    fun `no tab except people shows a second row`() {
         val panel = newBlockedPanel()
         panel.selectTabForTest(EmojiCategory.ANIMALS_NATURE)
         assertEquals(false, panel.chipsVisibleForTest())
         panel.selectTabForTest(EmojiCategory.SMILEYS)
-        assertEquals(true, panel.chipsVisibleForTest())
+        assertEquals(false, panel.chipsVisibleForTest())
         panel.selectTabForTest(null)
         assertEquals(false, panel.chipsVisibleForTest())
     }
     
     @Test
-    fun `chip selection does not survive a dataset swap`() {
+    fun `a dataset swap shows the swapped category's full list`() {
         val panel = newBlockedPanel()
         panel.selectTabForTest(EmojiCategory.SMILEYS)
-        panel.selectSubgroupForTest("face-smiling")
-        assertEquals(listOf("😀", "😁"), panel.visibleGridEmoji())
+        assertEquals(listOf("😀", "😁", "😂", "🤣"), panel.visibleGridEmoji())
         panel.dataset = dataset
         assertEquals(false, panel.chipsVisibleForTest())
         assertEquals(listOf("😀", "😁", "😂"), panel.visibleGridEmoji())
@@ -394,10 +401,12 @@ class EmojiPanelViewRoboTest {
         assertEquals(listOf("😀"), committed)
     }
     
-    // D-665: the favorited look is a skin-tinted background on every favorited cell.
+    // D-665/§8: the favorited look is a skin-tinted background - the "is favorited" signal in the
+    // CATEGORY grids only; the favorites page itself (where every cell is a favorite by
+    // definition) carries no tints.
     
     @Test
-    fun `a tap still commits and the tint honours the favorites set per cell`() {
+    fun `a tap still commits and the tint honours the favorites set per cell in a category grid`() {
         val panel = newPanel()
         panel.favorites = listOf("😁")
         panel.selectTabForTest(EmojiCategory.SMILEYS)
@@ -408,6 +417,17 @@ class EmojiPanelViewRoboTest {
         val cell1 = favoriteTintAt(panel, 1)
         assertEquals(false, cell0)
         assertEquals(true, cell1)
+    }
+    
+    @Test
+    fun `the favorites grid itself carries no tints`() {
+        val panel = newPanel()
+        panel.favorites = listOf("😀", "🐶")
+        panel.selectTabForTest(null)
+        assertEquals(listOf("😀", "🐶"), panel.visibleGridEmoji())
+        
+        assertEquals(false, favoriteTintAt(panel, 0))
+        assertEquals(false, favoriteTintAt(panel, 1))
     }
     
     @Test

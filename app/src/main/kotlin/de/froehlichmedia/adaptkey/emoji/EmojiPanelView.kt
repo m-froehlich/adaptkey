@@ -39,17 +39,20 @@ import de.froehlichmedia.adaptkey.theme.SkinResolver
  * `setSurface()`. This view itself no longer offers a way back on its own.
  *
  * D-664: the dataset is the full RGI set (~3,963 emoji, incl. all skin-tone/keycap/ZWJ/flag
- * sequences), so every multi-block category except PEOPLE_BODY carries a chip row of its subgroup
- * blocks - an emoji-glyph chip per block (the block's first emoji) plus the "all" chip (the
- * category's own icon), refilling the tab's grid with the block's contiguous slice. Chips are
- * momentary view state, never persisted; selecting the category tab again resets to "all".
+ * sequences). Its subgroup blocks were D-664's per-category chip row; the device feedback to the
+ * reorg round removed that mechanism completely (§8 of the reorg round): every category tab shows
+ * exactly its full list - the model's [EmojiDataset.subgroupBlocks] stays (builder validation
+ * output), only every panel consumption is gone.
  *
- * D-666: PEOPLE_BODY's chip row is replaced by the skin-tone switcher - six chips (the plain hand
+ * D-666: the one second row left is PEOPLE_BODY's skin-tone switcher - six chips (the plain hand
  * plus the five tone-hand glyphs), and the tab's grid shows the category's deduplicated base
- * emoji (2,430 -> 419, every emoji exactly once, dataset order preserved). A tone selection only
- * ever swaps the visible cell texts (`fillGrid`'s in-place relabel - cell count and order stay,
- * so the scroll position is stable by construction); the committed emoji is the shown variant.
- * The chosen tone persists device-locally via [FavoriteEmojiStore]'s tone key (host-side).
+ * emoji (2,430 -> 402 on the real dataset, every emoji exactly once, dataset order preserved). A
+ * tone selection only ever swaps the visible cell texts (`fillGrid`'s in-place relabel - cell
+ * count and order stay, so the scroll position is stable by construction); the committed emoji is
+ * the shown variant. The chosen tone persists device-locally via [FavoriteEmojiStore]'s tone key
+ * (host-side). The row reads as a control strip (§8 variant A): a solid `modifierKeyBackground`
+ * field behind it and the inactive glyphs dimmed to the `keyHint` colour - bright = active, dark
+ * = switchable; the selected tone keeps its frame.
  *
  * Thin Android glue over the pure [EmojiDataset] / [FavoriteEmojis]; left to instrumented tests.
  */
@@ -163,17 +166,13 @@ class EmojiPanelView @JvmOverloads constructor(
     // null selects the favorites tab (D-666); a category selects its own tab.
     private var selectedCategory: EmojiCategory? = null
     
-    // D-664: the subgroup block currently filtered into the shown category grid; null = the flat
-    // list ("all"). Momentary view state, reset on every tab selection and dataset swap. Never
-    // set on the PEOPLE_BODY tab (its chip row is the tone switcher) or the favorites tab.
-    private var selectedSubgroup: String? = null
-    
     private val tabBar = LinearLayout(context).apply {
         orientation = HORIZONTAL
     }
     
-    // D-664: the per-category subgroup filter chips / D-666: the PEOPLE_BODY tone switcher; the
-    // shared row between tab bar and grid (height in init), hidden where a tab carries none.
+    // D-666: the PEOPLE_BODY tone switcher - the only second row the panel has (§8 removed the
+    // D-664 subgroup chips everywhere). The scroll host is the field added to the panel (height
+    // in init), its solid skin field rides applySkin.
     private val chipBar = LinearLayout(context).apply {
         orientation = HORIZONTAL
     }
@@ -252,6 +251,9 @@ class EmojiPanelView @JvmOverloads constructor(
         addView(tabScroll)
         
         chipScroll.layoutParams = LayoutParams(LayoutParams.MATCH_PARENT, dp(CHIP_BAR_HEIGHT_DP))
+        // D-666 §8 variant A: the tone row reads as a control strip - its own solid field from the
+        // skin, kept in step by applySkin.
+        chipScroll.setBackgroundColor(skin.modifierKeyBackground)
         addView(chipScroll)
         
         val gridScroll = ScrollView(context).apply {
@@ -269,11 +271,10 @@ class EmojiPanelView @JvmOverloads constructor(
         skin = newSkin
         setBackgroundColor(newSkin.emojiPanelBackground)
         refreshTabFrames()
-        for (i in 0 until chipBar.childCount) {
-            val chip = chipBar.getChildAt(i) as? TextView ?: continue
-            chip.setTextColor(newSkin.emojiTabText)
-            chip.background = if (chip.tag == selectedChipTag()) framedTabBackground() else null
-        }
+        // D-666 §8 variant A: the tone row's own solid field (the control-strip semantics) rides
+        // the skin like every colour, and the chips' dimmed/selected split re-derives with it.
+        chipScroll.setBackgroundColor(newSkin.modifierKeyBackground)
+        refreshChipSelection()
         // D-665: favorited cells' tint carries the skin palette - rebuild every attached tint.
         retintAttachedCells()
     }
@@ -288,10 +289,10 @@ class EmojiPanelView @JvmOverloads constructor(
     
     private fun rebuildTabs() {
         tabBar.removeAllViews()
-        // D-318: search is an action, not a category tab like everything else in this bar - framed with a
-        // visible button border so it reads as "tap to search", not as one more grid to select, and never
-        // selected. D-472: the back button that used to sit ahead of it here (also framed) moved into the
-        // extra row instead.
+        // D-666 §8: the search tab is a plain tab again - its D-318 permanent frame deliberately
+        // reversed, because the selected frame is now the bar's one emphasis signal and a second,
+        // always-on frame right beside it read as "another selected category". D-472: the back
+        // button that used to sit ahead of it (also framed, back then) moved into the extra row.
         tabBar.addView(tabButton(SEARCH_ICON, SEARCH_TAB_KEY) { onSearchListener?.onSearchRequested() })
         // D-666: the favorites tab is a permanent member of the bar (the seed covers the empty state).
         tabBar.addView(tabButton(FAVORITES_ICON, FAVORITES_TAB_KEY) { selectTab(null) })
@@ -304,18 +305,14 @@ class EmojiPanelView @JvmOverloads constructor(
     
     /**
      * D-666: the selected tab wears the framed-tab fill (frame + fill, the D-644 pair) - the
-     * one place a "which tab am I on" answer is drawn. The search tab keeps its permanent frame
-     * (it never becomes the selection).
+     * one place a "which tab am I on" answer is drawn, and the bar's ONLY emphasis signal since
+     * the D-318 search frame's deliberate reversal (§8).
      */
     private fun refreshTabFrames() {
         val selected = selectedCategory?.name ?: FAVORITES_TAB_KEY
         for (i in 0 until tabBar.childCount) {
             val tab = tabBar.getChildAt(i) as? TextView ?: continue
-            tab.background = when (tab.tag as? String) {
-                SEARCH_TAB_KEY -> framedTabBackground()
-                selected -> framedTabBackground()
-                else -> null
-            }
+            tab.background = if (tab.tag as? String == selected) framedTabBackground() else null
         }
     }
     
@@ -333,10 +330,7 @@ class EmojiPanelView @JvmOverloads constructor(
     
     private fun selectTabNow(category: EmojiCategory?) {
         selectedCategory = category
-        selectedSubgroup = null
         refreshTabFrames()
-        // D-664: a category tab tap is always a reset to the flat list - chip selection is momentary
-        // view state (never persisted, D-301), and re-selecting the tab is the documented way back.
         val grid = if (category == null) {
             chipBar.removeAllViews()
             chipScroll.visibility = GONE
@@ -356,28 +350,18 @@ class EmojiPanelView @JvmOverloads constructor(
         }
     }
     
-    /** Builds the chip row for [category]: on PEOPLE_BODY the tone switcher (six hand-glyph chips,
-     * D-666 - the subgroup blocks of the old D-664 row never showed there again), elsewhere the
-     * "all" chip plus one emoji-glyph chip per subgroup block. Hidden unless there is more than
-     * one thing to switch between. */
+    /** Builds the chip row for [category]: the tone switcher on PEOPLE_BODY - and nothing
+     * anywhere else (D-666 §8: the D-664 subgroup chips are gone completely, "es reicht
+     * vollkommen die eine Seite pro Kategorie"; the model keeps its blocks, the panel no longer
+     * consumes them). A second row that switches the DISPLAY COLOUR is not a list slice. */
     private fun rebuildChips(category: EmojiCategory) {
         chipBar.removeAllViews()
-        if (category == EmojiCategory.PEOPLE_BODY) {
-            TONE_CHIP_GLYPHS.forEachIndexed { index, glyph ->
-                chipBar.addView(chipButton(glyph, TONE_CHIP_TAG_PREFIX + index) { selectTone(index) })
-            }
-            refreshChipSelection()
-            chipScroll.visibility = VISIBLE
-            return
-        }
-        val blocks = dataset.subgroupBlocks[category] ?: emptyList()
-        if (blocks.size < 2) {
+        if (category != EmojiCategory.PEOPLE_BODY) {
             chipScroll.visibility = GONE
             return
         }
-        chipBar.addView(chipButton(category.icon, ALL_CHIP_TAG) { selectSubgroup(null) })
-        for (block in blocks) {
-            chipBar.addView(chipButton(block.representative, block.subgroupId) { selectSubgroup(block.subgroupId) })
+        TONE_CHIP_GLYPHS.forEachIndexed { index, glyph ->
+            chipBar.addView(chipButton(glyph, TONE_CHIP_TAG_PREFIX + index) { selectTone(index) })
         }
         refreshChipSelection()
         chipScroll.visibility = VISIBLE
@@ -390,17 +374,8 @@ class EmojiPanelView @JvmOverloads constructor(
         onToneSelectedListener?.onToneSelected(value)
     }
     
-    /** D-664: refills the shown category's grid with [subgroupId]'s block slice, or the flat list
-     * for null ("all"). Chips only exist while a category tab is shown, so the grid is cached. */
-    private fun selectSubgroup(subgroupId: String?) {
-        val category = selectedCategory ?: return
-        selectedSubgroup = subgroupId
-        refreshChipSelection()
-        showInGrid(category)
-    }
-    
     /** The category's cached grid, refilled only when its current content differs from what the
-     * chip/tab/tone state now asks for. */
+     * tab/tone state now asks for. */
     private fun showInGrid(category: EmojiCategory): GridLayout {
         val grid = categoryGrids.getOrPut(category) {
             newGrid().also { gridHost.addView(it) }
@@ -421,14 +396,8 @@ class EmojiPanelView @JvmOverloads constructor(
             }
             return bases
         }
-        val flat = dataset.byCategory[category] ?: emptyList()
-        if (selectedSubgroup == null) {
-            return flat
-        }
-        return dataset.subgroupBlocks[category]
-            ?.firstOrNull { it.subgroupId == selectedSubgroup }
-            ?.emoji
-            ?: flat
+        // §8: no subgroup slices - every category tab shows exactly its full dataset list.
+        return dataset.byCategory[category] ?: emptyList()
     }
     
     /**
@@ -477,18 +446,18 @@ class EmojiPanelView @JvmOverloads constructor(
         val selected = selectedChipTag()
         for (i in 0 until chipBar.childCount) {
             val chip = chipBar.getChildAt(i) as? TextView ?: continue
-            chip.background = if (chip.tag == selected) framedTabBackground() else null
+            val isSelected = chip.tag == selected
+            chip.background = if (isSelected) framedTabBackground() else null
+            // D-666 §8 variant A: "hell = aktiv, dunkel = umschaltbar" - the inactive tone glyphs
+            // sit dimmed in the hint colour, the selected one stays bright behind its frame.
+            chip.setTextColor(if (isSelected) skin.emojiTabText else skin.keyHint)
         }
     }
     
     /** The chip tag the shown tab currently considers selected - the tone index on PEOPLE_BODY,
-     * the subgroup id (or the "all" tag) elsewhere, nothing on the favorites tab. */
+     * nothing anywhere else (no subgroup chips remain, §8). */
     private fun selectedChipTag(): String? {
-        return when (selectedCategory) {
-            EmojiCategory.PEOPLE_BODY -> TONE_CHIP_TAG_PREFIX + tone
-            null -> null
-            else -> selectedSubgroup ?: ALL_CHIP_TAG
-        }
+        return if (selectedCategory == EmojiCategory.PEOPLE_BODY) TONE_CHIP_TAG_PREFIX + tone else null
     }
     
     private fun chipButton(glyph: String, chipTag: String, onClick: () -> Unit): TextView {
@@ -527,7 +496,7 @@ class EmojiPanelView @JvmOverloads constructor(
     
     /** Shows [emoji] in [grid], reusing its existing cells and only touching cells whose emoji changed. */
     private fun fillGrid(grid: GridLayout, emoji: List<String>) {
-        val deletable = grid === favoritesGrid
+        val inFavoritesGrid = grid === favoritesGrid
         while (grid.childCount > emoji.size) {
             val cell = grid.getChildAt(grid.childCount - 1) as TextView
             grid.removeViewAt(grid.childCount - 1)
@@ -545,41 +514,48 @@ class EmojiPanelView @JvmOverloads constructor(
                     grid.removeViewAt(index)
                     val fresh = spareCells.removeLastOrNull() ?: emojiCell()
                     spareCells.add(cell)
-                    bindCell(fresh, item, deletable)
+                    bindCell(fresh, item, inFavoritesGrid)
                     grid.addView(fresh, index)
                 } else {
-                    bindCell(cell, item, deletable)
+                    bindCell(cell, item, inFavoritesGrid)
                 }
             } else {
                 val cell = spareCells.removeLastOrNull() ?: emojiCell()
-                bindCell(cell, item, deletable)
+                bindCell(cell, item, inFavoritesGrid)
                 grid.addView(cell)
             }
         }
     }
     
-    /** Labels [cell] with [emoji] and arms it with the right gesture for [deletable] (the favorites
-     * grid's delete long-press vs. a plain tap cell) - the shared spare-cell pool makes this a
+    /** Labels [cell] with [emoji] and arms it with the right gesture for [inFavoritesGrid] (the
+     * delete long-press) - the shared spare-cell pool makes both the gesture and the tint a
      * per-assignment decision, never a per-view one. */
-    private fun bindCell(cell: TextView, emoji: String, deletable: Boolean) {
+    private fun bindCell(cell: TextView, emoji: String, inFavoritesGrid: Boolean) {
         cell.text = emoji
         cell.tag = emoji
-        cell.setOnLongClickListener(if (deletable) favoriteDeleteListener else null)
-        applyFavoriteTint(cell)
+        cell.setOnLongClickListener(if (inFavoritesGrid) favoriteDeleteListener else null)
+        applyFavoriteTint(cell, inFavoritesGrid)
     }
     
-    /** D-665: the favourited/unfavourited look is a subtle fill from the skin palette - the tint is
-     * the whole badge (no overlay, no second view per cell). The tint depends only on the tag, so
-     * fillGrid applies it exactly where a cell's emoji changed; the skip path keeps its background. */
-    private fun applyFavoriteTint(cell: TextView) {
-        cell.background = if (cell.tag in favoriteSet) favoriteCellBackground() else null
+    /**
+     * D-665: the favourited look is a subtle fill from the skin palette - the tint is the whole
+     * badge (no overlay, no second view per cell), the "is favorited" signal in the CATEGORY grids.
+     * D-666 §8: the favorites grid itself carries no tints any more - every cell there is a
+     * favorite by definition, so the mark is pure information noise on that page (and with the
+     * old toggle gone, a never-tinted favorites grid also matches the store's one-way flow).
+     * The tint depends only on the tag and the grid, so fillGrid applies it exactly where a
+     * cell's emoji changed; the skip path keeps its background.
+     */
+    private fun applyFavoriteTint(cell: TextView, inFavoritesGrid: Boolean) {
+        cell.background = if (!inFavoritesGrid && cell.tag in favoriteSet) favoriteCellBackground() else null
     }
     
     private fun retintAttachedCells() {
-        for (grid in listOf(favoritesGrid) + categoryGrids.values) {
+        // The favorites grid passes true: its cells never tint (see applyFavoriteTint).
+        for ((grid, inFavorites) in (listOf(favoritesGrid to true) + categoryGrids.values.map { it to false })) {
             for (i in 0 until grid.childCount) {
                 val cell = grid.getChildAt(i) as? TextView ?: continue
-                applyFavoriteTint(cell)
+                applyFavoriteTint(cell, inFavorites)
             }
         }
     }
@@ -630,18 +606,32 @@ class EmojiPanelView @JvmOverloads constructor(
             .mapNotNull { it.tag as? String }
     }
     
-    /** Selects [subgroupId]'s chip on the shown category tab (null = "all"), as a chip tap would - for tests. */
-    @VisibleForTesting
-    internal fun selectSubgroupForTest(subgroupId: String?) = selectSubgroup(subgroupId)
-    
     /** The chip row's visibility, for tests. */
     @VisibleForTesting
     internal fun chipsVisibleForTest(): Boolean = chipScroll.visibility == VISIBLE
     
-    /** The chip row's glyph tags in order ("" is the "all" chip, "tone:N" a tone chip), for tests. */
+    /** The tone row's own solid background colour - for tests (§8 variant A's control-strip field). */
+    @VisibleForTesting
+    internal fun toneRowBackgroundForTest(): Int? {
+        if (!chipsVisibleForTest()) {
+            return null
+        }
+        return (chipScroll.background as? android.graphics.drawable.ColorDrawable)?.color
+    }
+    
+    /** The chip row's glyph tags in order (all "tone:N" - no other chips remain), for tests. */
     @VisibleForTesting
     internal fun chipTagsForTest(): List<String> {
         return (0 until chipBar.childCount).mapNotNull { chipBar.getChildAt(it) as? TextView }.map { it.tag as String }
+    }
+    
+    /** A tone chip's current text colour by tag - for tests (the §8 dimmed/selected split). */
+    @VisibleForTesting
+    internal fun chipTextColorForTest(tag: String): Int? {
+        return (0 until chipBar.childCount)
+            .mapNotNull { chipBar.getChildAt(it) as? TextView }
+            .firstOrNull { it.tag == tag }
+            ?.currentTextColor
     }
     
     /** The chip tag the shown tab currently considers selected - for tests. */
@@ -652,12 +642,9 @@ class EmojiPanelView @JvmOverloads constructor(
     @VisibleForTesting
     internal fun attachedCellCount(): Int = favoritesGrid.childCount + categoryGrids.values.sumOf { it.childCount }
     
-    /**
-     * @param framed D-318: draws a rounded, bordered button frame around the glyph (search) instead of
-     *        the plain unadorned label every ordinary tab keeps - and since D-666 the selection frame
-     *        lands on whichever tab is active (see [refreshTabFrames]); the flag only marks the
-     *        permanently framed search action.
-     */
+    /** The plain tab button - every glyph identical, no per-tab formatting at all (D-318's frame
+     * deliberately reversed in the reorg round's §8: the selection frame is the bar's only
+     * emphasis signal). */
     private fun tabButton(icon: String, key: String, onClick: () -> Unit): View {
         return TextView(context).apply {
             text = icon
@@ -669,9 +656,9 @@ class EmojiPanelView @JvmOverloads constructor(
             layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.MATCH_PARENT)
             isClickable = true
             setOnClickListener {
-                if (key != SEARCH_TAB_KEY) {
-                    onTabSwitchListener?.onTabSwitched()
-                }
+                // Every tab tap (search included - it leaves the panel entirely) discards an
+                // armed takeover; idempotent when none is armed.
+                onTabSwitchListener?.onTabSwitched()
                 onClick()
             }
         }
@@ -709,13 +696,10 @@ class EmojiPanelView @JvmOverloads constructor(
         // tabs with the same glyph would read as one tab too many.
         private const val FAVORITES_ICON = "🌟"
         
-        /** The "all" chip's tag (shows the category's flat list) - never a real subgroup id. */
-        private const val ALL_CHIP_TAG = ""
-        
         private const val SEARCH_TAB_KEY = "search"
         private const val FAVORITES_TAB_KEY = "favorites"
         
-        /** D-666: the tone chip tag prefix ("tone:0".."tone:5") - a namespace the real subgroup ids never enter. */
+        /** D-666: the tone chip tag prefix ("tone:0".."tone:5"). */
         private const val TONE_CHIP_TAG_PREFIX = "tone:"
         
         private const val MIN_TONE = 0
