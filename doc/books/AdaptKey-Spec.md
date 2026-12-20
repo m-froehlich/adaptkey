@@ -185,6 +185,15 @@ the device's font (Emoji 14.0 needs Android 13+) render as boxes in the panel on
 deliberately shipped unfiltered: they commit correctly into apps with their own emoji fonts, and
 no per-SDK dataset filtering exists.
 
+**D-665 addendum - favorites.** A long-press on any panel grid cell toggles the emoji's favorite
+mark (never commits; the gesture is consumed), and a 🌟 tab beside "recent" lists them, most
+recently favorited first, capped at 64. Favorites persist across sessions in the recents' own
+prefs file (own key, same resilience), are device-local like the recents (never in the settings
+backup), and store exact emoji strings so dataset rebuilds cannot corrupt them. The favorited
+look is a subtle fill from the skin palette on the cell; the tab exists only while favorites do
+(emptying the last one hides it and falls back to the recent tab). The toggle plays the
+CORRECTION-tier haptic - the deliberate-selection cue a suggestion-chip acceptance already uses.
+
 A single key in the bottom row switches pages. What the key's slot carries is one three-valued setting
 (D-507's `CombinedKeyMode` - `!?#` / Emoji / Off, default `!?#`; a plain ListPreference per C-27, with
 D-59's former boolean migrated on load). In the Off mode the key is drawn blank and inert while its slot

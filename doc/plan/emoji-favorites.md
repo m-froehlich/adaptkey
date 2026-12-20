@@ -1,7 +1,8 @@
 # AdaptKey — Plan: Emoji Favorites (D-665)
 
-**Status: OPEN — planned 2026-12-19 (scope agreed with the user in the planning chat),
-implementation not started.**
+**Status: IMPLEMENTIERT (2026-12-20, History §700, v1.5.52) — device acceptance pending (the §7
+checklist); the plan stays here until the user confirms, then moves to done with the
+ABGESCHLOSSEN header.**
 
 Origin: the same planning chat as `emoji-rgi-dataset.md` (GitHub issue #38's organization
 follow-up). The user's requirement, quoted: "Das muss übersichtlich angeboten werden mit guten
