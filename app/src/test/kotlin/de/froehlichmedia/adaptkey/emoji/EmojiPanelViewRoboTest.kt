@@ -10,6 +10,7 @@ import android.os.SystemClock
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
+import android.widget.FrameLayout
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -94,7 +95,12 @@ class EmojiPanelViewRoboTest {
     
     /** The centre of the visible grid's cell [index], in [panel] coordinates. */
     private fun cellCentre(panel: EmojiPanelView, index: Int): Pair<Float, Float> {
-        val host = (panel.getChildAt(1) as ViewGroup).getChildAt(0) as ViewGroup
+        // Panel children: [tab bar scroll, chip bar scroll (D-664), grid scroll]. The grid scroll is
+        // the child hosting the grid FrameLayout, found by shape rather than index so the helper
+        // survives the chip row's presence; the visible grid is then picked from the host as before.
+        val gridScroll = (0 until panel.childCount).map { panel.getChildAt(it) as ViewGroup }
+            .first { it.getChildAt(0) is FrameLayout }
+        val host = gridScroll.getChildAt(0) as ViewGroup
         val grid = (0 until host.childCount).map { host.getChildAt(it) as ViewGroup }.first { it.visibility == View.VISIBLE }
         val cell = grid.getChildAt(index)
         val rect = Rect(0, 0, cell.width, cell.height)
@@ -135,5 +141,75 @@ class EmojiPanelViewRoboTest {
     @Test
     fun `a tap spanning a recent reorder never sends the emoji that moved under the finger`() {
         assertEquals(emptyList<String>(), tapAcrossRecentUpdate(listOf("🐱", "😂", "🐶")))
+    }
+    
+    // D-664: a category whose dataset carries more than one subgroup block gets a chip row; the
+    // blocks are contiguous slices of the flat list, and chip selection is momentary view state.
+    private val blockedDataset = EmojiDataset(
+        byCategory = mapOf(
+            EmojiCategory.entries[0] to listOf("😀", "😁", "😂", "🤣"),
+            EmojiCategory.entries[1] to listOf("🐶", "🐱")
+        ),
+        subgroupBlocks = mapOf(
+            EmojiCategory.entries[0] to listOf(
+                SubgroupBlock("face-smiling", listOf("😀", "😁")),
+                SubgroupBlock("face-hat", listOf("😂", "🤣"))
+            )
+        )
+    )
+    
+    private fun newBlockedPanel() = EmojiPanelView(RuntimeEnvironment.getApplication()).also { it.dataset = blockedDataset }
+    
+    @Test
+    fun `a multi-block category shows the all chip first plus one chip per block`() {
+        val panel = newBlockedPanel()
+        panel.selectTabForTest(EmojiCategory.entries[0])
+        assertEquals(true, panel.chipsVisibleForTest())
+        assertEquals(listOf("", "face-smiling", "face-hat"), panel.chipTagsForTest())
+        assertEquals(listOf("😀", "😁", "😂", "🤣"), panel.visibleGridEmoji())
+    }
+    
+    @Test
+    fun `a chip tap refills the grid with the block slice and all restores the flat list`() {
+        val panel = newBlockedPanel()
+        panel.selectTabForTest(EmojiCategory.entries[0])
+        panel.selectSubgroupForTest("face-smiling")
+        assertEquals(listOf("😀", "😁"), panel.visibleGridEmoji())
+        panel.selectSubgroupForTest("face-hat")
+        assertEquals(listOf("😂", "🤣"), panel.visibleGridEmoji())
+        panel.selectSubgroupForTest(null)
+        assertEquals(listOf("😀", "😁", "😂", "🤣"), panel.visibleGridEmoji())
+    }
+    
+    @Test
+    fun `re-selecting the category tab resets the chip selection to the flat list`() {
+        val panel = newBlockedPanel()
+        panel.selectTabForTest(EmojiCategory.entries[0])
+        panel.selectSubgroupForTest("face-smiling")
+        assertEquals(listOf("😀", "😁"), panel.visibleGridEmoji())
+        panel.selectTabForTest(EmojiCategory.entries[0])
+        assertEquals(listOf("😀", "😁", "😂", "🤣"), panel.visibleGridEmoji())
+    }
+    
+    @Test
+    fun `a single-block category hides the chip row`() {
+        val panel = newBlockedPanel()
+        panel.selectTabForTest(EmojiCategory.entries[1])
+        assertEquals(false, panel.chipsVisibleForTest())
+        panel.selectTabForTest(EmojiCategory.entries[0])
+        assertEquals(true, panel.chipsVisibleForTest())
+        panel.selectTabForTest(null)
+        assertEquals(false, panel.chipsVisibleForTest())
+    }
+    
+    @Test
+    fun `chip selection does not survive a dataset swap`() {
+        val panel = newBlockedPanel()
+        panel.selectTabForTest(EmojiCategory.entries[0])
+        panel.selectSubgroupForTest("face-smiling")
+        assertEquals(listOf("😀", "😁"), panel.visibleGridEmoji())
+        panel.dataset = dataset
+        assertEquals(false, panel.chipsVisibleForTest())
+        assertEquals(listOf("😀", "😁", "😂"), panel.visibleGridEmoji())
     }
 }

@@ -5,14 +5,18 @@ package de.froehlichmedia.adaptkey.emoji
 
 /**
  * The emoji panel's fixed category set (L-03). [icon] is the representative glyph shown on the
- * category's tab.
+ * category's tab. Since D-664 the categories mirror Unicode's own emoji groups one-to-one
+ * (Smileys & Emotion -> [SMILEYS], People & Body -> [PEOPLE_BODY], Flags -> [FLAGS], the rest
+ * name-identical); the enum order is the tab-bar order and nothing persists category names.
  */
 enum class EmojiCategory(val icon: String) {
-    SMILEYS_PEOPLE("😀"),
+    SMILEYS("😀"),
+    PEOPLE_BODY("🧑"),
     ANIMALS_NATURE("🐻"),
     FOOD_DRINK("🍔"),
     ACTIVITIES("⚽"),
-    TRAVEL_PLACES("✈"),
+    TRAVEL_PLACES("✈️"),
     OBJECTS("💡"),
-    SYMBOLS("❤")
+    SYMBOLS("⭐"),
+    FLAGS("🏁")
 }

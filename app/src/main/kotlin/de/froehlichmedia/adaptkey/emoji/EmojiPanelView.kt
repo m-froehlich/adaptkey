@@ -27,14 +27,22 @@ import de.froehlichmedia.adaptkey.theme.SkinResolver
  * Emoji panel (L-03): a category tab bar over a scrollable emoji grid, replacing the letter
  * keyboard in the same screen area while shown. Emoji are delivered as raw Unicode codepoints via
  * [OnEmojiSelectedListener] - the caller is responsible for committing them via `commitText` (no
- * app-side support needed) and for finalising any in-progress composing token first, exactly like a
- * delimiter. A dedicated "recent" tab shows the most recently used emoji (MRU, see [RecentEmojis]).
- * 
+ * app-side support needed) and for finalising any in-progress composing token first, exactly like
+ * a delimiter. A dedicated "recent" tab shows the most recently used emoji (MRU, see [RecentEmojis]).
+ *
  * D-472: the panel's own former "return to keyboard" tab moved into the extra row
  * ([de.froehlichmedia.adaptkey.keyboard.ExtraRowView]), which doubles the emoji button's own slot
  * into that return button while this panel is showing - see [de.froehlichmedia.adaptkey.AdaptKeyService]'s
  * `setSurface()`. This view itself no longer offers a way back on its own.
- * 
+ *
+ * D-664: the dataset is the full RGI set (~3,963 emoji, incl. all skin-tone/keycap/ZWJ/flag
+ * sequences), so a category tab carries a chip row of its subgroup blocks - an emoji-glyph chip
+ * per block (the block's first emoji) plus the "all" chip (the category's own icon), refilling the
+ * tab's grid with the block's contiguous slice. Chips are momentary view state, never persisted;
+ * selecting the category tab again resets to "all". The chip row only appears for categories with
+ * more than one subgroup block (with one block there is nothing to filter), and the panel's total
+ * height stays what it was (tab bar + chip row + grid = the old tab bar + grid).
+ *
  * Thin Android glue over the pure [EmojiDataset] / [RecentEmojis]; left to instrumented tests.
  */
 class EmojiPanelView @JvmOverloads constructor(
@@ -77,8 +85,23 @@ class EmojiPanelView @JvmOverloads constructor(
     // null selects the "recent" tab.
     private var selectedCategory: EmojiCategory? = null
     
+    // D-664: the subgroup block currently filtered into the shown category grid; null = the flat
+    // list ("all"). Momentary view state, reset on every tab selection and dataset swap.
+    private var selectedSubgroup: String? = null
+    
     private val tabBar = LinearLayout(context).apply {
         orientation = HORIZONTAL
+    }
+    
+    // D-664: the per-category subgroup filter chips; hidden unless the shown category has more
+    // than one subgroup block. The scroll host is the field added to the panel (height in init).
+    private val chipBar = LinearLayout(context).apply {
+        orientation = HORIZONTAL
+    }
+    private val chipScroll = HorizontalScrollView(context).apply {
+        isHorizontalScrollBarEnabled = false
+        visibility = GONE
+        addView(chipBar)
     }
     
     // Each tab's grid is built once and kept; a tab switch only swaps which grid is visible.
@@ -86,6 +109,11 @@ class EmojiPanelView @JvmOverloads constructor(
     private val recentGrid = newGrid()
     private var recentGridStale = true
     private val categoryGrids = HashMap<EmojiCategory, GridLayout>()
+    
+    // What each cached category grid currently displays - the guard that lets tab switches and chip
+    // taps skip fillGrid when the desired list is already on screen (cell reuse otherwise keeps a
+    // refill cheap, but the skip keeps re-selection free of any work at all, the PR-30 shape).
+    private val categoryGridContents = HashMap<EmojiCategory, List<String>>()
     private var shownGrid: GridLayout? = null
     
     // Detached cells kept for reuse when a grid shrinks (the recent tab), so refills create no new views.
@@ -127,6 +155,9 @@ class EmojiPanelView @JvmOverloads constructor(
         }
         addView(tabScroll)
         
+        chipScroll.layoutParams = LayoutParams(LayoutParams.MATCH_PARENT, dp(CHIP_BAR_HEIGHT_DP))
+        addView(chipScroll)
+        
         val gridScroll = ScrollView(context).apply {
             layoutParams = LayoutParams(LayoutParams.MATCH_PARENT, dp(GRID_HEIGHT_DP))
             addView(gridHost)
@@ -137,7 +168,7 @@ class EmojiPanelView @JvmOverloads constructor(
         rebuildTabs()
     }
     
-    /** Re-colours the panel and its tabs from [newSkin] (the emoji grid itself has no colours). */
+    /** Re-colours the panel, its tabs and its chips from [newSkin] (the emoji grid itself has no colours). */
     fun applySkin(newSkin: Skin) {
         skin = newSkin
         setBackgroundColor(newSkin.emojiPanelBackground)
@@ -147,6 +178,11 @@ class EmojiPanelView @JvmOverloads constructor(
             if (tab.background != null) {
                 tab.background = framedTabBackground()
             }
+        }
+        for (i in 0 until chipBar.childCount) {
+            val chip = chipBar.getChildAt(i) as? TextView ?: continue
+            chip.setTextColor(newSkin.emojiTabText)
+            chip.background = if (chip.tag == (selectedSubgroup ?: ALL_CHIP_TAG)) framedTabBackground() else null
         }
     }
     
@@ -193,24 +229,100 @@ class EmojiPanelView @JvmOverloads constructor(
     
     private fun selectTabNow(category: EmojiCategory?) {
         selectedCategory = category
+        // D-664: a category tab tap is always a reset to the flat list - chip selection is momentary
+        // view state (never persisted, D-301), and re-selecting the tab is the documented way back.
+        selectedSubgroup = null
         val grid = if (category == null) {
+            chipBar.removeAllViews()
+            chipScroll.visibility = GONE
             if (recentGridStale) {
                 fillGrid(recentGrid, recentEmojis)
                 recentGridStale = false
             }
             recentGrid
         } else {
-            categoryGrids.getOrPut(category) {
-                newGrid().also { grid ->
-                    fillGrid(grid, dataset.byCategory[category] ?: emptyList())
-                    gridHost.addView(grid)
-                }
-            }
+            rebuildChips(category)
+            showInGrid(category)
         }
         if (grid !== shownGrid) {
             shownGrid?.visibility = View.GONE
             grid.visibility = View.VISIBLE
             shownGrid = grid
+        }
+    }
+    
+    /** Builds the chip row for [category]: the "all" chip (the category's own icon) plus one
+     * emoji-glyph chip per subgroup block. Hidden unless there is more than one block. */
+    private fun rebuildChips(category: EmojiCategory) {
+        chipBar.removeAllViews()
+        val blocks = dataset.subgroupBlocks[category] ?: emptyList()
+        if (blocks.size < 2) {
+            chipScroll.visibility = GONE
+            return
+        }
+        chipBar.addView(chipButton(category.icon, ALL_CHIP_TAG) { selectSubgroup(null) })
+        for (block in blocks) {
+            chipBar.addView(chipButton(block.representative, block.subgroupId) { selectSubgroup(block.subgroupId) })
+        }
+        refreshChipSelection()
+        chipScroll.visibility = VISIBLE
+    }
+    
+    /** D-664: refills the shown category's grid with [subgroupId]'s block slice, or the flat list
+     * for null ("all"). Chips only exist while a category tab is shown, so the grid is cached. */
+    private fun selectSubgroup(subgroupId: String?) {
+        val category = selectedCategory ?: return
+        selectedSubgroup = subgroupId
+        refreshChipSelection()
+        showInGrid(category)
+    }
+    
+    /** The category's cached grid, refilled only when its current content differs from what the
+     * chip/tab state now asks for. */
+    private fun showInGrid(category: EmojiCategory): GridLayout {
+        val grid = categoryGrids.getOrPut(category) {
+            newGrid().also { gridHost.addView(it) }
+        }
+        val desired = desiredContent(category)
+        if (categoryGridContents[category] != desired) {
+            fillGrid(grid, desired)
+            categoryGridContents[category] = desired
+        }
+        return grid
+    }
+    
+    private fun desiredContent(category: EmojiCategory): List<String> {
+        val flat = dataset.byCategory[category] ?: emptyList()
+        if (selectedSubgroup == null) {
+            return flat
+        }
+        return dataset.subgroupBlocks[category]
+            ?.firstOrNull { it.subgroupId == selectedSubgroup }
+            ?.emoji
+            ?: flat
+    }
+    
+    private fun refreshChipSelection() {
+        val selected = selectedSubgroup ?: ALL_CHIP_TAG
+        for (i in 0 until chipBar.childCount) {
+            val chip = chipBar.getChildAt(i) as? TextView ?: continue
+            chip.background = if (chip.tag == selected) framedTabBackground() else null
+        }
+    }
+    
+    private fun chipButton(glyph: String, chipTag: String, onClick: () -> Unit): TextView {
+        return TextView(context).apply {
+            text = glyph
+            tag = chipTag
+            gravity = Gravity.CENTER
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, CHIP_TEXT_SIZE_SP)
+            setTextColor(skin.emojiTabText)
+            setPadding(dp(CHIP_PADDING_DP), 0, dp(CHIP_PADDING_DP), 0)
+            layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.MATCH_PARENT).apply {
+                setMargins(dp(CHIP_MARGIN_DP), 0, dp(CHIP_MARGIN_DP), 0)
+            }
+            isClickable = true
+            setOnClickListener { onClick() }
         }
     }
     
@@ -222,6 +334,7 @@ class EmojiPanelView @JvmOverloads constructor(
             }
         }
         categoryGrids.clear()
+        categoryGridContents.clear()
     }
     
     private fun newGrid(): GridLayout {
@@ -290,6 +403,20 @@ class EmojiPanelView @JvmOverloads constructor(
     @VisibleForTesting
     internal fun selectTabForTest(category: EmojiCategory?) = selectTab(category)
     
+    /** Selects [subgroupId]'s chip on the shown category tab (null = "all"), as a chip tap would - for tests. */
+    @VisibleForTesting
+    internal fun selectSubgroupForTest(subgroupId: String?) = selectSubgroup(subgroupId)
+    
+    /** The chip row's visibility, for tests. */
+    @VisibleForTesting
+    internal fun chipsVisibleForTest(): Boolean = chipScroll.visibility == VISIBLE
+    
+    /** The chip row's glyph tags in order ("" is the "all" chip), for tests. */
+    @VisibleForTesting
+    internal fun chipTagsForTest(): List<String> {
+        return (0 until chipBar.childCount).mapNotNull { chipBar.getChildAt(it) as? TextView }.map { it.tag as String }
+    }
+    
     /** The number of grid cells currently attached across all tabs - for tests. */
     @VisibleForTesting
     internal fun attachedCellCount(): Int = recentGrid.childCount + categoryGrids.values.sumOf { it.childCount }
@@ -337,14 +464,21 @@ class EmojiPanelView @JvmOverloads constructor(
         private const val TAG = "AdaptKeyEmoji"
         private const val GRID_COLUMNS = 7
         private const val TAB_BAR_HEIGHT_DP = 44
-        private const val GRID_HEIGHT_DP = 216
+        private const val CHIP_BAR_HEIGHT_DP = 30
+        private const val GRID_HEIGHT_DP = 186
         private const val CELL_SIZE_DP = 40
         private const val TAB_PADDING_DP = 10
+        private const val CHIP_PADDING_DP = 8
+        private const val CHIP_MARGIN_DP = 2
         private const val FRAMED_TAB_MARGIN_DP = 5
         private const val FRAMED_TAB_STROKE_DP = 1
         private const val EMOJI_TEXT_SIZE_SP = 22f
         private const val TAB_TEXT_SIZE_SP = 18f
+        private const val CHIP_TEXT_SIZE_SP = 17f
         private const val SEARCH_ICON = "🔍"
         private const val RECENT_ICON = "🕐"
+        
+        /** The "all" chip's tag (shows the category's flat list) - never a real subgroup id. */
+        private const val ALL_CHIP_TAG = ""
     }
 }
