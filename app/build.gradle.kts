@@ -1086,8 +1086,8 @@ android {
         // commit. Push rides the user's explicit instruction.
         // D-663 (import survives picker process death, GitHub issue #40): the round's concluding bump,
         // edited before the build. Push rides the user's explicit instruction.
-        versionCode = 735
-        versionName = "1.5.50"
+        versionCode = 736
+        versionName = "1.5.51"
         // The qwen3-model-transfer round (M1/M5): the abiFilters now scope the app's OWN native library
         // (libadaptkey_llm.so, the llama.cpp runtime) - keep only the ABIs real phones use (arm64 +
         // 32-bit arm). Device testing of tier 3 therefore needs an arm device, not an x86_64 emulator.
