@@ -98,6 +98,7 @@ import de.froehlichmedia.adaptkey.emoji.EmojiKeywordLoader
 import de.froehlichmedia.adaptkey.emoji.EmojiPanelView
 import de.froehlichmedia.adaptkey.emoji.FavoriteEmojiStore
 import de.froehlichmedia.adaptkey.emoji.FavoriteEmojis
+import de.froehlichmedia.adaptkey.emoji.FavoriteEntry
 import de.froehlichmedia.adaptkey.emoji.RecentEmojiStore
 import de.froehlichmedia.adaptkey.emoji.RecentEmojis
 import de.froehlichmedia.adaptkey.gesture.GestureAction
@@ -575,9 +576,11 @@ class AdaptKeyService : InputMethodService() {
     private var isPasswordField = false
     private lateinit var emojiDataset: EmojiDataset
     private var recentEmojis: List<String> = emptyList()
-    // D-665: the favorites list, most recently favorited first (owned here exactly like the
-    // recents above - pure toggle policy, the store, and the view push all mirror that trio).
-    private var favoriteEmojis: List<String> = emptyList()
+    
+    // D-666: the persisted favorites entries (usage counts + last-use days); the panel's favorites
+    // tab shows [FavoriteEmojis.visible] of these. The seed-on-empty and the decay sweep both live
+    // in [FavoriteEmojiStore.load].
+    private var favoriteEntries: List<FavoriteEntry> = emptyList()
     // D-317: L-03's emoji search (CLDR-derived, DE+EN merged). Loaded once, alongside emojiDataset.
     // Loaded lazily (prewarmed off the main thread in onCreate) - only emoji search needs it.
     private val emojiKeywordIndex: EmojiKeywordIndex by lazy { EmojiKeywordLoader.load(this) }
@@ -1258,7 +1261,7 @@ class AdaptKeyService : InputMethodService() {
         emojiDataset = EmojiDatasetLoader.load(this)
         Thread { emojiKeywordIndex }.start()
         recentEmojis = RecentEmojiStore.load(this)
-        favoriteEmojis = FavoriteEmojiStore.load(this)
+        favoriteEntries = FavoriteEmojiStore.load(this)
         // The qwen3-model-transfer plan (M5): the ONNX runtime is gone - any Alt-ONNX still sitting in
         // the slot directory is dead weight no code can load, so the first start sweeps it before the
         // provider build reads the (then honest) file state.
@@ -1778,7 +1781,7 @@ class AdaptKeyService : InputMethodService() {
         val panel = EmojiPanelView(this)
         panel.dataset = emojiDataset
         panel.setRecentEmojis(recentEmojis)
-        panel.favorites = favoriteEmojis
+        panel.favorites = FavoriteEmojis.visible(favoriteEntries)
         panel.onEmojiSelectedListener = EmojiPanelView.OnEmojiSelectedListener { emoji -> commitEmoji(emoji) }
         panel.onSearchListener = EmojiPanelView.OnSearchListener { enterEmojiSearch() }
         panel.onFavoriteToggleListener = EmojiPanelView.OnFavoriteToggleListener { emoji -> toggleFavorite(emoji) }
@@ -5640,22 +5643,27 @@ class AdaptKeyService : InputMethodService() {
         }
         keyboardView?.pendingSpaceIndicator = false
         ic.commitText(emoji, 1)
+        // D-666: the use feeds the favorites V2 counter (a first use enters invisible at count 1,
+        // the second makes the entry visible) - the MRU recents beside this line are (c)'s removal.
+        favoriteEntries = FavoriteEmojis.recordUse(favoriteEntries, emoji)
+        FavoriteEmojiStore.save(this, favoriteEntries)
+        emojiPanel?.favorites = FavoriteEmojis.visible(favoriteEntries)
         recentEmojis = RecentEmojis.recordUse(recentEmojis, emoji)
         RecentEmojiStore.save(this, recentEmojis)
         emojiPanel?.setRecentEmojis(recentEmojis)
     }
     
     /**
-     * D-665: a panel cell long-press asked to toggle [emoji]'s favorite mark - the pure [FavoriteEmojis]
-     * toggle, the [FavoriteEmojiStore] write, and the view push, mirroring the recents trio above.
-     * The long-press never commits the emoji. The CORRECTION-tier haptic here is the deliberate-
-     * selection cue (the same one accepting a suggestion chip or an L-05 long-press alternative
-     * plays), riding the keyboard view's own gated helper - the panel itself carries no haptics.
+     * D-665/D-666: a favorites-grid long-press asked for [emoji]'s removal. Interim shape until the
+     * D-666 delete-confirmation chip lands: the removal happens directly. The CORRECTION-tier haptic
+     * here is the deliberate-selection cue (the same one accepting a suggestion chip or an L-05
+     * long-press alternative plays), riding the keyboard view's own gated helper - the panel itself
+     * carries no haptics.
      */
     private fun toggleFavorite(emoji: String) {
-        favoriteEmojis = FavoriteEmojis.toggle(favoriteEmojis, emoji)
-        FavoriteEmojiStore.save(this, favoriteEmojis)
-        emojiPanel?.favorites = favoriteEmojis
+        favoriteEntries = FavoriteEmojis.remove(favoriteEntries, emoji)
+        FavoriteEmojiStore.save(this, favoriteEntries)
+        emojiPanel?.favorites = FavoriteEmojis.visible(favoriteEntries)
         keyboardView?.fireCorrectionHaptic()
     }
     
@@ -5822,8 +5830,8 @@ class AdaptKeyService : InputMethodService() {
         keyboardView?.visibility = if (next == InputSurface.EMOJI) View.GONE else View.VISIBLE
         emojiPanel?.visibility = if (next == InputSurface.EMOJI) View.VISIBLE else View.GONE
         if (next == InputSurface.EMOJI) {
+            emojiPanel?.favorites = FavoriteEmojis.visible(favoriteEntries)
             emojiPanel?.setRecentEmojis(recentEmojis)
-            emojiPanel?.favorites = favoriteEmojis
             // D-507: the panel can now be opened while the extra row is closed (the combined key's emoji
             // slot). While it shows, the keyboard view is GONE, so the row's own swipe-up can never bring
             // it back - and with the row closed, D-472's return button would be unreachable, stranding the

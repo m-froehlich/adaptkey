@@ -224,12 +224,13 @@ class EmojiPanelViewRoboTest {
     private fun newFavoritePanel(): Pair<EmojiPanelView, MutableList<String>> {
         val panel = EmojiPanelView(RuntimeEnvironment.getApplication()).also { it.dataset = dataset }
         val toggled = ArrayList<String>()
-        // The listener applies the pure toggle exactly like AdaptKeyService.toggleFavorite - the
+        // The listener applies the removal exactly like AdaptKeyService.toggleFavorite - the
         // panel's own favorites state only moves through its setter, so a record-only stub would
-        // leave the tab/grid assertions meaningless.
+        // leave the tab/grid assertions meaningless. (D-666 interim: the V2 store only ever
+        // removes here - favorites grow by use, the full delete-confirmation chip lands later.)
         panel.onFavoriteToggleListener = EmojiPanelView.OnFavoriteToggleListener { emoji ->
             toggled.add(emoji)
-            panel.favorites = FavoriteEmojis.toggle(panel.favorites, emoji)
+            panel.favorites = panel.favorites.filterNot { it == emoji }
         }
         return panel to toggled
     }
@@ -248,19 +249,18 @@ class EmojiPanelViewRoboTest {
     }
     
     @Test
-    fun `a long press toggles the favorite, tints the cell and shows the favorites tab, never commits`() {
+    fun `a long press on a held favorite removes it and never commits`() {
         val (panel, toggled) = newFavoritePanel()
         val committed = ArrayList<String>()
         panel.onEmojiSelectedListener = EmojiPanelView.OnEmojiSelectedListener { committed.add(it) }
+        panel.favorites = listOf("😀")
         panel.selectTabForTest(EmojiCategory.entries[0])
-        assertEquals(false, panel.favoritesTabVisibleForTest())
         
         longPressCell(panel, 0)
         
         assertEquals(listOf("😀"), toggled)
         assertEquals(emptyList<String>(), committed)
-        assertEquals(true, panel.favoritesTabVisibleForTest())
-        assertEquals(listOf("😀"), panel.favorites)
+        assertEquals(emptyList<String>(), panel.favorites)
     }
     
     @Test
