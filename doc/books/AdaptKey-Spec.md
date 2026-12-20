@@ -175,26 +175,30 @@ all skin-tone variants, keycaps 1️⃣-🔟, ZWJ sequences, and flag sequences 
 bundled artwork, so only the CLDR/Unicode data attribution applies). The categories mirror
 Unicode's own emoji groups: `SMILEYS` (ex `SMILEYS_PEOPLE`, now Smileys & Emotion only) +
 `PEOPLE_BODY` as its own tab, a dedicated `FLAGS` tab, the other six groups name-identical - nine
-category tabs in all, `SYMBOLS`' tab icon ⭐ (❤ moved to `SMILEYS` with its upstream group), and
-since D-666 `PEOPLE_BODY`'s tab icon is 👋 (the device feedback behind that round had read the
-former 🧑 icon as "a smiley with hair" standing in for the category). Each multi-block category
-except `PEOPLE_BODY` carries a chip row of its subgroup blocks - the "all" chip (the category's
-own icon) plus one emoji-glyph chip per block (the block's first emoji) - refilling the tab's
-grid with the block's contiguous slice; chips are momentary view state (never persisted;
-re-selecting the tab resets to "all") and the row hides for single-block categories. `PEOPLE_BODY`'s
-own chip row is D-666's skin-tone switcher, and its grid is the tone-family dedup (see the D-666
-addendum). Search keywords cover the whole set (CLDR `annotations` + `annotationsDerived`, merged,
-no hole). Emoji newer than the device's font (Emoji 14.0 needs Android 13+) render as boxes in the
-panel on older devices - deliberately shipped unfiltered: they commit correctly into apps with
-their own emoji fonts, and no per-SDK dataset filtering exists.
+category tabs in all; since D-666 `PEOPLE_BODY`'s tab icon is 👋 (the device feedback behind that
+round had read the former 🧑 icon as "a smiley with hair" standing in for the category) and, per
+the reorg round's §8 rework, `SYMBOLS`' tab icon is ✅ (the former ⭐ collided almost identically
+with the favorites tab's 🌟 - which even sits in Unicode's Smileys group, so the star never
+appeared in SYMBOLS' own grid; the check mark is a Symbol-group emoji findable in that tab and
+nothing else carries it). The D-664 subgroup chip rows are gone completely since that same §8
+rework ("es reicht vollkommen die eine Seite pro Kategorie"): every category tab shows exactly
+its full dataset list - the dataset model keeps its subgroup blocks (builder validation output),
+only every panel consumption ended. `PEOPLE_BODY`'s own second row is D-666's skin-tone switcher,
+and its grid is the tone-family dedup (see the D-666 addendum). Search keywords cover the whole
+set (CLDR `annotations` + `annotationsDerived`, merged, no hole). Emoji newer than the device's
+font (Emoji 14.0 needs Android 13+) render as boxes in the panel on older devices - deliberately
+shipped unfiltered: they commit correctly into apps with their own emoji fonts, and no per-SDK
+dataset filtering exists.
 
 **D-666 addendum - the panel reorg: one personal list, favorites first, the tone switcher.** The
 device feedback to D-664/D-665 reorganized the panel around the messenger shape the user actually
 wanted. The recents tab (🕐, the v0.7-era MRU) is gone entirely - `RecentEmojis`/`RecentEmojiStore`
-deleted, one personal list remains: the favorites. The bar is 🔍 search (permanently framed, D-318,
-never a selection) | 🌟 favorites | the nine categories, and the one selected tab wears the framed
-fill (`framedTabBackground`, the D-644 pair) - the panel opens on the favorites tab every time
-(`setSurface(EMOJI)` calls `showFavoritesTab()`; no state is remembered across openings).
+deleted, one personal list remains: the favorites. The bar is 🔍 search | 🌟 favorites | the nine
+categories - every tab a plain glyph since the §8 rework took the search tab's D-318 frame away
+(see the D-317/D-318 addendum below), and the one selected tab wears the framed fill
+(`framedTabBackground`, the D-644 pair) as the bar's only emphasis signal - the panel opens on the
+favorites tab every time (`setSurface(EMOJI)` calls `showFavoritesTab()`; no state is remembered
+across openings).
 
 Favorites V2 replaces the D-665 toggle list with a usage-count model: `FavoriteEntry(emoji, count,
 lastUsedDay)`, grown only by use (`recordUse` - a first use enters invisible at count 1, the second
@@ -222,11 +226,16 @@ key (402 on the real dataset, every emoji exactly once at any tone; the raw dist
 double-counts the 17 FE0F-quirk bases, whose FE0F-loose tone forms 🖐🏻-class must join their
 base's 🖐️ cell rather than become cells of their own). Its D-664 chip row is replaced by the
 skin-tone switcher: six chips (✋ + the five tone-hand glyphs), selected chip framed, visible only
-in the PEOPLE_BODY tab. A tone selection swaps the grid's visible cell texts in place (cell count
-and order unchanged, scroll position stable by construction), is remembered device-locally (the
-store's `"tone"` key, 0..5), and commits send the shown variant - a toned commit counts into the
-favorites as its own exact-string entry. The search stays the documented exception (D-317/D-318:
-it still shows every variant including the tones).
+in the PEOPLE_BODY tab - and, per the §8 rework, the row reads as a control strip: a solid
+`modifierKeyBackground` field behind it, the inactive glyphs dimmed to the `keyHint` colour, the
+selected tone bright behind its frame ("hell = aktiv, dunkel = umschaltbar"), the field riding the
+skin like every colour. It is the only second row the panel has anywhere. A tone selection swaps
+the grid's visible cell texts in place (cell count and order unchanged, scroll position stable by
+construction), is remembered device-locally (the store's `"tone"` key, 0..5), and commits send the
+shown variant - a toned commit counts into the favorites as its own exact-string entry. The favorited
+fill is the "is favorited" signal in the CATEGORY grids only; the favorites grid itself carries no
+tints (every cell there is a favorite by definition). The search stays the documented exception
+(D-317/D-318: it still shows every variant including the tones).
 
 A single key in the bottom row switches pages. What the key's slot carries is one three-valued setting
 (D-507's `CombinedKeyMode` - `!?#` / Emoji / Off, default `!?#`; a plain ListPreference per C-27, with
@@ -253,9 +262,12 @@ document; only Space, Backspace and letters/digits/punctuation are active (no lo
 gestures, no symbol layer) while search is active. Tapping a result commits it exactly like an ordinary
 emoji-panel tap and leaves search mode; a dedicated cancel button next to the suggestion bar, and Enter, are
 the two other ways back to ordinary typing - search mode is also defensively cleared whenever the field
-itself is left, so it can never carry over into the next field. D-318: the search tab is drawn with a
-visible rounded button frame (unlike the plain favorites/category tabs), so it reads as a button rather than
-one more tab to select; the query typed so far is always shown as its own pinned, italicised, non-tappable
+itself is left, so it can never carry over into the next field. The search tab itself is a plain glyph
+since the D-666 reorg's §8 rework: D-318's original visible button frame was deliberately reversed
+(the D-451 precedent of a legitimate later reversal) once the selected frame became the tab bar's
+only emphasis signal - a second, always-on frame beside the one selected tab read as "another
+selected category". D-318's other half is untouched: the query typed so far is
+always shown as its own pinned, italicised, non-tappable
 chip at the left of the result list (even while still empty, right when search mode is entered), so search
 never runs with no visible feedback of what has been typed.
 

@@ -1,11 +1,11 @@
 # AdaptKey — Plan: Emoji Panel Reorg (D-666)
 
-**Status: IMPLEMENTIERT (2026-12-20, Commits (a)-(c) + Docs + Bump) — NACHBESSERUNG OFFEN
-(§8, 2026-12-20, Geräte-Feedback zur Umsetzung; die zwei Design-Wahlen sind im Question-Tool
-beantwortet: Ton-Zeile Variante A, SYMBOLS-Icon ✅). Derselbe unveröffentlichte 1.5.53-Slot,
-kein neuer Bump. Die §7-Geräteläufe der Nachbesserung stehen aus. Umsetzungsnote zur §3.6-Zellzahl:
-das Grid zeigt 402 Ton-Familien-Zellen auf dem echten Datensatz (die Facts-419 doppelt-zählen die
-17 FE0F-Quirk-Basen; Begründung in History §701 und Spec L-03).**
+**Status: IMPLEMENTIERT inkl. §8-NACHBESSERUNG (2026-12-20, Code-Commit + Docs-Commit) —
+Geräte-Abnahme ausstehend (§7 inkl. der §8-Punkte); der Plan bleibt bis zur Nutzer-Bestätigung
+in doc/plan/ (dann git mv nach done/ mit ABGESCHLOSSEN-Header). Derselbe unveröffentlichte
+1.5.53-Slot, kein neuer Bump. Umsetzungsnote zur §3.6-Zellzahl: das Grid zeigt 402
+Ton-Familien-Zellen auf dem echten Datensatz (die Facts-419 doppelt-zählen die 17 FE0F-Quirk-
+Basen; Begründung in History §701 und Spec L-03).**
 
 Origin: das Geräte-Feedback des Nutzers zu D-664/D-665 (2026-12-20), wörtlich die Idealvorstellung
 in der Planungssitzung; er bat um Bewertung und Plan vor dem Bauen ("Lass uns das erst nochmal
