@@ -1,10 +1,11 @@
 # AdaptKey — Plan: Emoji Panel Reorg (D-666)
 
-**Status: IMPLEMENTIERT (2026-12-20, Commits (a)-(c) + Docs + Bump) — Geräte-Abnahme
-ausstehend (§7); der Plan bleibt bis zur Nutzer-Bestätigung in doc/plan/ (dann git mv
-nach done/ mit ABGESCHLOSSEN-Header). Umsetzungsnote zur §3.6-Zellzahl: das Grid zeigt
-402 Ton-Familien-Zellen auf dem echten Datensatz (die Facts-419 doppelt-zählen die 17
-FE0F-Quirk-Basen; Begründung in History §701 und Spec L-03).**
+**Status: IMPLEMENTIERT (2026-12-20, Commits (a)-(c) + Docs + Bump) — NACHBESSERUNG OFFEN
+(§8, 2026-12-20, Geräte-Feedback zur Umsetzung; die zwei Design-Wahlen sind im Question-Tool
+beantwortet: Ton-Zeile Variante A, SYMBOLS-Icon ✅). Derselbe unveröffentlichte 1.5.53-Slot,
+kein neuer Bump. Die §7-Geräteläufe der Nachbesserung stehen aus. Umsetzungsnote zur §3.6-Zellzahl:
+das Grid zeigt 402 Ton-Familien-Zellen auf dem echten Datensatz (die Facts-419 doppelt-zählen die
+17 FE0F-Quirk-Basen; Begründung in History §701 und Spec L-03).**
 
 Origin: das Geräte-Feedback des Nutzers zu D-664/D-665 (2026-12-20), wörtlich die Idealvorstellung
 in der Planungssitzung; er bat um Bewertung und Plan vor dem Bauen ("Lass uns das erst nochmal
@@ -216,3 +217,52 @@ verkleinern will, ist das ein eigenes Kriterium — bewusst nicht getan).
    Wechsel färbt die Zellen um OHNE Scroll-Sprung; der Ton überlebt Tab-Wechsel und Neustart;
    Commit schickt die angezeigte Farbe.
 6. Suche wie bisher (alle Varianten); keine Uhr mehr; 🌟 ist die eine Liste.
+
+## 8. Nachbesserungs-Runde (2026-12-20, Geräte-Feedback zur Umsetzung)
+
+Der Nutzer hat die Umsetzung am Gerät geprüft — "es ist schon viel Gutes gelandet" — und fünf
+Punkte benachbart. Derselbe unveröffentlichte 1.5.53-Slot (D-618/D-657-Präzedenz), kein neuer
+Bump; die §7-Geräteläufe umfassen danach die Punkte unten.
+
+1. **Die Unterkategorien-Schalter fliegen komplett** (Nutzer: "Es reicht vollkommen die eine
+   Seite pro Kategorie"). Der Umstand, dass jede Kategorie eine "Hauptseite" plus
+   Untermengen-Umschaltung zeigt, ist der D-664-Subgroup-Chips-Mechanismus, den §3.5 des
+   Reorg-Plans eigentlich ersetzen sollte — er ist in der Umsetzung als Kategorie-Gruppierung
+   erhalten geblieben. Fix: die Block-Chips aus ALLEN Tabs entfernen; jede Kategorie zeigt
+   ausschließlich ihre volle Liste. Die einzige zweite Zeile, die bleibt, ist die
+   PEOPLE_BODY-Ton-Zeile (sie schaltet die ANZEIGEFARBE, nicht die Liste — kein Listen-Slice
+   mehr).
+2. **Ton-Zeile optisch abgrenzen (Variante A, im Question-Tool gewählt)**: die Zeile bekommt
+   einen durchgehenden Eigen-Hintergrund aus der Skin (`modifierKeyBackground` — die Farbe der
+   Tastatur-Schaltflächen-Tasten, semantisch "Steuerleiste"), und die inaktiven Ton-Glyphen
+   werden gedimmt (`keyHint`-Textfarbe statt `emojiTabText`); der gewählte Ton bleibt geframt
+   (`framedTabBackground`, unverändert). Hell = aktiv, dunkel = umschaltbar, der
+   Hintergrund-Kontrast grenzt die Zeile vom Grid ab — keine Deko-Linie nötig. `applySkin`
+   aktualisiert beides (bestehender Update-Pfad).
+3. **Favoriten-Tint nur außerhalb der Favoriten-Seite**: das Favoriten-Grid zeigt keine
+   Zell-Tints mehr (alles dort ist Favorit — die Markierung ist dort Informations-Rauschen);
+   der Tint bleibt das "ist favorisiert"-Signal in den Kategorie-Grids. Fill-Stelle: der
+   Tint-Zweig bindet je Grid-Kontext.
+4. **Die Suche wird ein schlichter Tab** (Nutzer: "Hier brauchen wir keine extra Formatierung
+   des Suchen-Buttons. Das verwirrt nur, weil daneben die ausgewählte Kategorie genau so
+   aussieht."): der dauerhafte D-318-Rahmen des Such-Buttons fliegt; der Ausgewählt-Rahmen ist
+   das einzige Auszeichnungssignal in der Tab-Leiste. Das kehrt D-318 Teil 1 bewusst um (die
+   damalige Begründung — "liest als Button statt als Tab" — ist von der neuen
+   Selected-Frame-Welt aufgefressen worden; die D-451-Präzedenz der legitimen Umkehrung, im
+   History-Nachtrag dokumentieren). Die Suche selbst (D-317/D-318's Flow) bleibt unverändert.
+5. **SYMBOLS-Tab-Icon ⭐ -> ✅** (im Question-Tool gewählt; Alternativen ♻️/⚠️ verworfen): 🌟
+   (Favoriten-Tab) und ⭐ kollidieren optisch fast identisch, und 🌟 liegt laut Unicode sogar in
+   der Smileys-Gruppe — der Stern taucht im SYMBOLS-Tab real nie auf. ✅ ist ein
+   Symbol-Gruppen-Emoji (im Tab auffindbar) und nichts sonst trägt es. Nur der Icon-Wert in
+   `EmojiCategory` ändert sich; die Bücher erzählen die Icon-Geschichte im §8-Nachtrag.
+
+Tests: die Chip-Robo-Pins wandern auf "keine Unterkategorien-Zeile außer People-Ton" (je Tab
+genau die volle Liste; People zeigt Ton-Zeile mit den sechs Hands-Glyphen und dem gedimmten
+inaktiven Zustand), Tint-Pins auf "nicht im Favoriten-Grid, wohl in Kategorien", Tab-Leiste ohne
+Such-Frame, ICON-Pin ✅. `EmojiCategoryTest`-Icon-Pin aktualisiert; keine Strings, keine
+Einstellungen, keine Daten.
+
+Commits: (a) Code + Tests, (b) Docs (dieser Abschnitt reitet den Plan; History-Anhang §701-+
+Spec-Revisionszeile im selben Docs-Commit). Geräteläufe: die fünf Punkte oben am Gerät (Tabs
+ohne zweite Zeile, Ton-Zeile als Steuerleiste lesbar, Favoriten-Seite ohne Tints, Suche
+schlicht, SYMBOLS-Tab ✅).
