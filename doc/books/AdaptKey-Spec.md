@@ -175,24 +175,58 @@ all skin-tone variants, keycaps 1️⃣-🔟, ZWJ sequences, and flag sequences 
 bundled artwork, so only the CLDR/Unicode data attribution applies). The categories mirror
 Unicode's own emoji groups: `SMILEYS` (ex `SMILEYS_PEOPLE`, now Smileys & Emotion only) +
 `PEOPLE_BODY` as its own tab, a dedicated `FLAGS` tab, the other six groups name-identical - nine
-category tabs in all, `SYMBOLS`' tab icon ⭐ (❤ moved to `SMILEYS` with its upstream group). Each
-category tab carries a chip row of its subgroup blocks - the "all" chip (the category's own icon)
-plus one emoji-glyph chip per block (the block's first emoji) - refilling the tab's grid with the
-block's contiguous slice; chips are momentary view state (never persisted; re-selecting the tab
-resets to "all") and the row hides for single-block categories and the recent tab. Search keywords
-cover the whole set (CLDR `annotations` + `annotationsDerived`, merged, no hole). Emoji newer than
-the device's font (Emoji 14.0 needs Android 13+) render as boxes in the panel on older devices -
-deliberately shipped unfiltered: they commit correctly into apps with their own emoji fonts, and
-no per-SDK dataset filtering exists.
+category tabs in all, `SYMBOLS`' tab icon ⭐ (❤ moved to `SMILEYS` with its upstream group), and
+since D-666 `PEOPLE_BODY`'s tab icon is 👋 (the device feedback behind that round had read the
+former 🧑 icon as "a smiley with hair" standing in for the category). Each multi-block category
+except `PEOPLE_BODY` carries a chip row of its subgroup blocks - the "all" chip (the category's
+own icon) plus one emoji-glyph chip per block (the block's first emoji) - refilling the tab's
+grid with the block's contiguous slice; chips are momentary view state (never persisted;
+re-selecting the tab resets to "all") and the row hides for single-block categories. `PEOPLE_BODY`'s
+own chip row is D-666's skin-tone switcher, and its grid is the tone-family dedup (see the D-666
+addendum). Search keywords cover the whole set (CLDR `annotations` + `annotationsDerived`, merged,
+no hole). Emoji newer than the device's font (Emoji 14.0 needs Android 13+) render as boxes in the
+panel on older devices - deliberately shipped unfiltered: they commit correctly into apps with
+their own emoji fonts, and no per-SDK dataset filtering exists.
 
-**D-665 addendum - favorites.** A long-press on any panel grid cell toggles the emoji's favorite
-mark (never commits; the gesture is consumed), and a 🌟 tab beside "recent" lists them, most
-recently favorited first, capped at 64. Favorites persist across sessions in the recents' own
-prefs file (own key, same resilience), are device-local like the recents (never in the settings
-backup), and store exact emoji strings so dataset rebuilds cannot corrupt them. The favorited
-look is a subtle fill from the skin palette on the cell; the tab exists only while favorites do
-(emptying the last one hides it and falls back to the recent tab). The toggle plays the
-CORRECTION-tier haptic - the deliberate-selection cue a suggestion-chip acceptance already uses.
+**D-666 addendum - the panel reorg: one personal list, favorites first, the tone switcher.** The
+device feedback to D-664/D-665 reorganized the panel around the messenger shape the user actually
+wanted. The recents tab (🕐, the v0.7-era MRU) is gone entirely - `RecentEmojis`/`RecentEmojiStore`
+deleted, one personal list remains: the favorites. The bar is 🔍 search (permanently framed, D-318,
+never a selection) | 🌟 favorites | the nine categories, and the one selected tab wears the framed
+fill (`framedTabBackground`, the D-644 pair) - the panel opens on the favorites tab every time
+(`setSurface(EMOJI)` calls `showFavoritesTab()`; no state is remembered across openings).
+
+Favorites V2 replaces the D-665 toggle list with a usage-count model: `FavoriteEntry(emoji, count,
+lastUsedDay)`, grown only by use (`recordUse` - a first use enters invisible at count 1, the second
+makes the entry visible, the W-02 precedence: a one-off exot never reaches the front), ranked by a
+half-life decay over idle days (`count * 0.5^(idleDays/14)`, `HALF_LIFE_DAYS = 14` - the D-411
+family; ranking-only, the stored counter stays raw), expiring after 60 idle days (`EXPIRY_DAYS`)
+except that the sweep never shrinks the list below **n = 6** (`FLOOR_SIZE` - the user's own floor
+rule: the current top-n simply never expire, no flag, no immune seeds; explicit deletion may go
+below, and from there only use refills the list), capped at 64. Two tone variants of one emoji are
+two entries (independent sequences). The fresh-install seed is 👍 😉 😀 😂 ❤️ 🙏 at count 8,
+written as ordinary entries on the first empty state (the discarded D-665 intermediate state never
+seeds anything). Persistence: a JSON array of `{e, c, t}` objects in the `adaptkey_emoji` prefs
+file's `"favorites"` key - corrupt/legacy values seed instead of crashing; device-local, never in
+the settings backup.
+
+The long-press lives only in the favorites grid now, and only as the removal path: it arms the
+bar's takeover chip (`<emoji> · "Löschen bestätigen"`, the user's own label, `FAVORITE_DELETE` -
+the D-488 confirmation shape with one pending entry, never a list). The tap is the one write (the
+entry leaves outright, even a seed - which returns later as an ordinary count entry when use earns
+it back); every panel tab switch, the panel closing, a field change and any other use of the bar
+discard it untouched. Category cells are plain tap targets again.
+
+`PEOPLE_BODY` is de-massed: its grid shows the tone-family dedup - one cell per tone+FE0F-stripped
+key (402 on the real dataset, every emoji exactly once at any tone; the raw distinct-key count 419
+double-counts the 17 FE0F-quirk bases, whose FE0F-loose tone forms 🖐🏻-class must join their
+base's 🖐️ cell rather than become cells of their own). Its D-664 chip row is replaced by the
+skin-tone switcher: six chips (✋ + the five tone-hand glyphs), selected chip framed, visible only
+in the PEOPLE_BODY tab. A tone selection swaps the grid's visible cell texts in place (cell count
+and order unchanged, scroll position stable by construction), is remembered device-locally (the
+store's `"tone"` key, 0..5), and commits send the shown variant - a toned commit counts into the
+favorites as its own exact-string entry. The search stays the documented exception (D-317/D-318:
+it still shows every variant including the tones).
 
 A single key in the bottom row switches pages. What the key's slot carries is one three-valued setting
 (D-507's `CombinedKeyMode` - `!?#` / Emoji / Off, default `!?#`; a plain ListPreference per C-27, with
@@ -208,8 +242,8 @@ opened while the extra row is closed - and a closed row cannot be re-opened whil
 hidden - opening the panel always brings the extra row with it, and the row cannot be closed while the
 panel shows, so D-472's return button stays reachable for exactly as long as the panel is showing.
 
-**Emoji search (D-317):** a dedicated magnifying-glass tab in the emoji panel's own tab bar (alongside the
-category tabs and the recent-emoji tab) starts a live text search over every bundled emoji's own search
+**Emoji search (D-317):** a dedicated magnifying-glass tab in the emoji panel's own tab bar (alongside
+the favorites tab and the category tabs) starts a live text search over every bundled emoji's own search
 terms - both German and English, derived from Unicode CLDR - so a colloquial term (e.g. English "poop") and
 a formal one (e.g. German "Kothaufen") both find the same entry. Tapping it leaves the emoji panel's own
 grid and switches back to the ordinary letter keyboard for typing, with the live matches shown where the
@@ -220,7 +254,7 @@ gestures, no symbol layer) while search is active. Tapping a result commits it e
 emoji-panel tap and leaves search mode; a dedicated cancel button next to the suggestion bar, and Enter, are
 the two other ways back to ordinary typing - search mode is also defensively cleared whenever the field
 itself is left, so it can never carry over into the next field. D-318: the search tab is drawn with a
-visible rounded button frame (unlike the plain category/recent tabs), so it reads as a button rather than
+visible rounded button frame (unlike the plain favorites/category tabs), so it reads as a button rather than
 one more tab to select; the query typed so far is always shown as its own pinned, italicised, non-tappable
 chip at the left of the result list (even while still empty, right when search mode is entered), so search
 never runs with no visible feedback of what has been typed.

@@ -1,8 +1,10 @@
 # AdaptKey — Plan: Emoji Panel Reorg (D-666)
 
-**Status: PLAN FINAL (2026-12-20) — die §0-Calls sind beantwortet (gleicher Tag): Seed = 6
-Emojis, Zahlen 2/14/60, alte Favoriten verworfen + frischer Seed. Umsetzung in einer frischen
-Session (Kontext-Umzug); der Plan ist das Handover.**
+**Status: IMPLEMENTIERT (2026-12-20, Commits (a)-(c) + Docs + Bump) — Geräte-Abnahme
+ausstehend (§7); der Plan bleibt bis zur Nutzer-Bestätigung in doc/plan/ (dann git mv
+nach done/ mit ABGESCHLOSSEN-Header). Umsetzungsnote zur §3.6-Zellzahl: das Grid zeigt
+402 Ton-Familien-Zellen auf dem echten Datensatz (die Facts-419 doppelt-zählen die 17
+FE0F-Quirk-Basen; Begründung in History §701 und Spec L-03).**
 
 Origin: das Geräte-Feedback des Nutzers zu D-664/D-665 (2026-12-20), wörtlich die Idealvorstellung
 in der Planungssitzung; er bat um Bewertung und Plan vor dem Bauen ("Lass uns das erst nochmal
