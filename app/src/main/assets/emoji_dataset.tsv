@@ -1,508 +1,3963 @@
-SMILEYS_PEOPLE	😀
-SMILEYS_PEOPLE	😃
-SMILEYS_PEOPLE	😄
-SMILEYS_PEOPLE	😁
-SMILEYS_PEOPLE	😆
-SMILEYS_PEOPLE	😅
-SMILEYS_PEOPLE	🤣
-SMILEYS_PEOPLE	😂
-SMILEYS_PEOPLE	🙂
-SMILEYS_PEOPLE	😉
-SMILEYS_PEOPLE	😊
-SMILEYS_PEOPLE	😇
-SMILEYS_PEOPLE	🥰
-SMILEYS_PEOPLE	😍
-SMILEYS_PEOPLE	😘
-SMILEYS_PEOPLE	😋
-SMILEYS_PEOPLE	😜
-SMILEYS_PEOPLE	🤪
-SMILEYS_PEOPLE	😎
-SMILEYS_PEOPLE	🥳
-SMILEYS_PEOPLE	😏
-SMILEYS_PEOPLE	😒
-SMILEYS_PEOPLE	😢
-SMILEYS_PEOPLE	😭
-SMILEYS_PEOPLE	😤
-SMILEYS_PEOPLE	😡
-SMILEYS_PEOPLE	🥺
-SMILEYS_PEOPLE	😱
-SMILEYS_PEOPLE	😴
-SMILEYS_PEOPLE	🤔
-SMILEYS_PEOPLE	🤗
-SMILEYS_PEOPLE	🤭
-SMILEYS_PEOPLE	🤫
-SMILEYS_PEOPLE	🤐
-SMILEYS_PEOPLE	😷
-SMILEYS_PEOPLE	🤒
-SMILEYS_PEOPLE	🥵
-SMILEYS_PEOPLE	🥶
-SMILEYS_PEOPLE	😳
-SMILEYS_PEOPLE	🤯
-SMILEYS_PEOPLE	🙄
-SMILEYS_PEOPLE	💩
-SMILEYS_PEOPLE	👋
-SMILEYS_PEOPLE	👍
-SMILEYS_PEOPLE	👎
-SMILEYS_PEOPLE	👌
-SMILEYS_PEOPLE	✌
-SMILEYS_PEOPLE	🤞
-SMILEYS_PEOPLE	🤘
-SMILEYS_PEOPLE	👊
-SMILEYS_PEOPLE	✊
-SMILEYS_PEOPLE	👏
-SMILEYS_PEOPLE	🙌
-SMILEYS_PEOPLE	🙏
-SMILEYS_PEOPLE	💪
-SMILEYS_PEOPLE	👀
-SMILEYS_PEOPLE	👶
-ANIMALS_NATURE	🐶
-ANIMALS_NATURE	🐱
-ANIMALS_NATURE	🐭
-ANIMALS_NATURE	🐹
-ANIMALS_NATURE	🐰
-ANIMALS_NATURE	🦊
-ANIMALS_NATURE	🐻
-ANIMALS_NATURE	🐼
-ANIMALS_NATURE	🐨
-ANIMALS_NATURE	🐯
-ANIMALS_NATURE	🦁
-ANIMALS_NATURE	🐮
-ANIMALS_NATURE	🐷
-ANIMALS_NATURE	🐸
-ANIMALS_NATURE	🐵
-ANIMALS_NATURE	🙈
-ANIMALS_NATURE	🙉
-ANIMALS_NATURE	🙊
-ANIMALS_NATURE	🐔
-ANIMALS_NATURE	🐧
-ANIMALS_NATURE	🐦
-ANIMALS_NATURE	🦆
-ANIMALS_NATURE	🦅
-ANIMALS_NATURE	🦉
-ANIMALS_NATURE	🦇
-ANIMALS_NATURE	🐺
-ANIMALS_NATURE	🐗
-ANIMALS_NATURE	🐴
-ANIMALS_NATURE	🦄
-ANIMALS_NATURE	🐝
-ANIMALS_NATURE	🐛
-ANIMALS_NATURE	🦋
-ANIMALS_NATURE	🐌
-ANIMALS_NATURE	🐞
-ANIMALS_NATURE	🐢
-ANIMALS_NATURE	🐍
-ANIMALS_NATURE	🦎
-ANIMALS_NATURE	🐙
-ANIMALS_NATURE	🦑
-ANIMALS_NATURE	🦀
-ANIMALS_NATURE	🐠
-ANIMALS_NATURE	🐟
-ANIMALS_NATURE	🐬
-ANIMALS_NATURE	🐳
-ANIMALS_NATURE	🐋
-ANIMALS_NATURE	🦈
-ANIMALS_NATURE	🐊
-ANIMALS_NATURE	🦒
-ANIMALS_NATURE	🐘
-ANIMALS_NATURE	🌵
-ANIMALS_NATURE	🌲
-ANIMALS_NATURE	🌳
-ANIMALS_NATURE	🌴
-ANIMALS_NATURE	🌱
-ANIMALS_NATURE	🌿
-ANIMALS_NATURE	🍀
-ANIMALS_NATURE	🌷
-ANIMALS_NATURE	🌹
-ANIMALS_NATURE	🌺
-ANIMALS_NATURE	🌸
-ANIMALS_NATURE	🌼
-ANIMALS_NATURE	🌻
-ANIMALS_NATURE	🌞
-ANIMALS_NATURE	🌙
-ANIMALS_NATURE	⭐
-ANIMALS_NATURE	✨
-ANIMALS_NATURE	⚡
-ANIMALS_NATURE	🔥
-ANIMALS_NATURE	🌈
-ANIMALS_NATURE	☀
-ANIMALS_NATURE	☁
-ANIMALS_NATURE	❄
-ANIMALS_NATURE	☃
-ANIMALS_NATURE	🌊
-FOOD_DRINK	🍏
-FOOD_DRINK	🍎
-FOOD_DRINK	🍐
-FOOD_DRINK	🍊
-FOOD_DRINK	🍋
-FOOD_DRINK	🍌
-FOOD_DRINK	🍉
-FOOD_DRINK	🍇
-FOOD_DRINK	🍓
-FOOD_DRINK	🍈
-FOOD_DRINK	🍒
-FOOD_DRINK	🍑
-FOOD_DRINK	🥭
-FOOD_DRINK	🍍
-FOOD_DRINK	🥥
-FOOD_DRINK	🥝
-FOOD_DRINK	🍅
-FOOD_DRINK	🍆
-FOOD_DRINK	🥑
-FOOD_DRINK	🥦
-FOOD_DRINK	🥬
-FOOD_DRINK	🥒
-FOOD_DRINK	🌶
-FOOD_DRINK	🌽
-FOOD_DRINK	🥕
-FOOD_DRINK	🧄
-FOOD_DRINK	🧅
-FOOD_DRINK	🥔
-FOOD_DRINK	🍠
-FOOD_DRINK	🥐
-FOOD_DRINK	🍞
-FOOD_DRINK	🥖
-FOOD_DRINK	🥨
-FOOD_DRINK	🧀
-FOOD_DRINK	🥚
-FOOD_DRINK	🍳
-FOOD_DRINK	🥞
-FOOD_DRINK	🥓
-FOOD_DRINK	🥩
-FOOD_DRINK	🍗
-FOOD_DRINK	🍖
-FOOD_DRINK	🌭
-FOOD_DRINK	🍔
-FOOD_DRINK	🍟
-FOOD_DRINK	🍕
-FOOD_DRINK	🥪
-FOOD_DRINK	🌮
-FOOD_DRINK	🌯
-FOOD_DRINK	🥗
-FOOD_DRINK	🍝
-FOOD_DRINK	🍜
-FOOD_DRINK	🍲
-FOOD_DRINK	🍣
-FOOD_DRINK	🍱
-FOOD_DRINK	🍤
-FOOD_DRINK	🍙
-FOOD_DRINK	🍚
-FOOD_DRINK	🍘
-FOOD_DRINK	🍢
-FOOD_DRINK	🍡
-FOOD_DRINK	🍧
-FOOD_DRINK	🍨
-FOOD_DRINK	🍦
-FOOD_DRINK	🍰
-FOOD_DRINK	🎂
-FOOD_DRINK	🍮
-FOOD_DRINK	🍭
-FOOD_DRINK	🍬
-FOOD_DRINK	🍫
-FOOD_DRINK	🍿
-FOOD_DRINK	🧂
-FOOD_DRINK	🥜
-FOOD_DRINK	🍯
-FOOD_DRINK	🥛
-FOOD_DRINK	☕
-FOOD_DRINK	🍵
-FOOD_DRINK	🥤
-FOOD_DRINK	🍶
-FOOD_DRINK	🍺
-FOOD_DRINK	🍻
-FOOD_DRINK	🥂
-FOOD_DRINK	🍷
-FOOD_DRINK	🥃
-FOOD_DRINK	🍸
-FOOD_DRINK	🍹
-ACTIVITIES	🏀
-ACTIVITIES	🏈
-ACTIVITIES	🎾
-ACTIVITIES	🏐
-ACTIVITIES	🏉
-ACTIVITIES	🎱
-ACTIVITIES	🏓
-ACTIVITIES	🏸
-ACTIVITIES	🏒
-ACTIVITIES	🏑
-ACTIVITIES	🏏
-ACTIVITIES	⛳
-ACTIVITIES	🏹
-ACTIVITIES	🎣
-ACTIVITIES	🥊
-ACTIVITIES	🥋
-ACTIVITIES	🎽
-ACTIVITIES	🛷
-ACTIVITIES	⛸
-ACTIVITIES	🎿
-ACTIVITIES	🏂
-ACTIVITIES	🏇
-ACTIVITIES	🏄
-ACTIVITIES	🏊
-ACTIVITIES	🚣
-ACTIVITIES	🚴
-ACTIVITIES	🚵
-ACTIVITIES	🎪
-ACTIVITIES	🎭
-ACTIVITIES	🎨
-ACTIVITIES	🎬
-ACTIVITIES	🎤
-ACTIVITIES	🎧
-ACTIVITIES	🎼
-ACTIVITIES	🎹
-ACTIVITIES	🥁
-ACTIVITIES	🎷
-ACTIVITIES	🎺
-ACTIVITIES	🎸
-ACTIVITIES	🎻
-ACTIVITIES	🎲
-ACTIVITIES	🎯
-ACTIVITIES	🎳
-ACTIVITIES	🎮
-ACTIVITIES	🎰
-ACTIVITIES	🧩
-TRAVEL_PLACES	🚗
-TRAVEL_PLACES	🚕
-TRAVEL_PLACES	🚙
-TRAVEL_PLACES	🚌
-TRAVEL_PLACES	🚎
-TRAVEL_PLACES	🏎
-TRAVEL_PLACES	🚓
-TRAVEL_PLACES	🚑
-TRAVEL_PLACES	🚒
-TRAVEL_PLACES	🚐
-TRAVEL_PLACES	🚚
-TRAVEL_PLACES	🚛
-TRAVEL_PLACES	🚜
-TRAVEL_PLACES	🏍
-TRAVEL_PLACES	🚲
-TRAVEL_PLACES	🛴
-TRAVEL_PLACES	🚨
-TRAVEL_PLACES	🚔
-TRAVEL_PLACES	🚍
-TRAVEL_PLACES	🚘
-TRAVEL_PLACES	🚖
-TRAVEL_PLACES	🚡
-TRAVEL_PLACES	🚠
-TRAVEL_PLACES	🚟
-TRAVEL_PLACES	🚃
-TRAVEL_PLACES	🚋
-TRAVEL_PLACES	🚞
-TRAVEL_PLACES	🚝
-TRAVEL_PLACES	🚄
-TRAVEL_PLACES	🚅
-TRAVEL_PLACES	🚈
-TRAVEL_PLACES	🚂
-TRAVEL_PLACES	🚆
-TRAVEL_PLACES	🚇
-TRAVEL_PLACES	🚊
-TRAVEL_PLACES	🚉
-TRAVEL_PLACES	✈
-TRAVEL_PLACES	🛫
-TRAVEL_PLACES	🛬
-TRAVEL_PLACES	💺
-TRAVEL_PLACES	🚀
-TRAVEL_PLACES	🚁
-TRAVEL_PLACES	⛵
-TRAVEL_PLACES	🚤
-TRAVEL_PLACES	🚢
-TRAVEL_PLACES	⚓
-TRAVEL_PLACES	🚧
-TRAVEL_PLACES	🚦
-TRAVEL_PLACES	🚥
-TRAVEL_PLACES	🗺
-TRAVEL_PLACES	🗽
-TRAVEL_PLACES	🗼
-TRAVEL_PLACES	🏰
-TRAVEL_PLACES	🏯
-TRAVEL_PLACES	🏟
-TRAVEL_PLACES	🎡
-TRAVEL_PLACES	🎢
-TRAVEL_PLACES	🎠
-TRAVEL_PLACES	⛲
-TRAVEL_PLACES	🏖
-TRAVEL_PLACES	🏝
-TRAVEL_PLACES	🏜
-TRAVEL_PLACES	🌋
-TRAVEL_PLACES	⛰
-TRAVEL_PLACES	🏔
-TRAVEL_PLACES	🏕
-TRAVEL_PLACES	🏠
-TRAVEL_PLACES	🏡
-TRAVEL_PLACES	🏢
-TRAVEL_PLACES	🏬
-TRAVEL_PLACES	🏥
-TRAVEL_PLACES	🏦
-TRAVEL_PLACES	🏨
-TRAVEL_PLACES	🏫
-TRAVEL_PLACES	⛪
-TRAVEL_PLACES	🕌
-TRAVEL_PLACES	🕍
-OBJECTS	⌚
-OBJECTS	📱
-OBJECTS	💻
-OBJECTS	⌨
-OBJECTS	🖥
-OBJECTS	🖨
-OBJECTS	🖱
-OBJECTS	💽
-OBJECTS	💾
-OBJECTS	💿
-OBJECTS	📷
-OBJECTS	📸
-OBJECTS	📹
-OBJECTS	🎥
-OBJECTS	📽
-OBJECTS	🎞
-OBJECTS	📞
-OBJECTS	☎
-OBJECTS	📟
-OBJECTS	📠
-OBJECTS	📺
-OBJECTS	📻
-OBJECTS	🔋
-OBJECTS	🔌
-OBJECTS	💡
-OBJECTS	🔦
-OBJECTS	🕯
-OBJECTS	💸
-OBJECTS	💵
-OBJECTS	💴
-OBJECTS	💶
-OBJECTS	💷
-OBJECTS	💰
-OBJECTS	💳
-OBJECTS	💎
-OBJECTS	⚖
-OBJECTS	🔧
-OBJECTS	🔨
-OBJECTS	⚒
-OBJECTS	⛏
-OBJECTS	🔩
-OBJECTS	⚙
-OBJECTS	🔫
-OBJECTS	💣
-OBJECTS	🔪
-OBJECTS	🗡
-OBJECTS	⚔
-OBJECTS	🛡
-OBJECTS	🚬
-OBJECTS	⚰
-OBJECTS	🏺
-OBJECTS	🔮
-OBJECTS	📿
-OBJECTS	💈
-OBJECTS	🔭
-OBJECTS	🔬
-OBJECTS	💊
-OBJECTS	💉
-OBJECTS	🩸
-OBJECTS	🌡
-OBJECTS	🌐
-OBJECTS	📈
-OBJECTS	📉
-OBJECTS	📊
-OBJECTS	📚
-OBJECTS	📖
-OBJECTS	📕
-OBJECTS	📗
-OBJECTS	📘
-OBJECTS	📙
-OBJECTS	📓
-OBJECTS	📔
-OBJECTS	📒
-OBJECTS	📃
-OBJECTS	📜
-OBJECTS	📄
-OBJECTS	📰
-OBJECTS	🗞
-OBJECTS	📑
-OBJECTS	🔖
-OBJECTS	🏷
-OBJECTS	💼
-OBJECTS	📁
-OBJECTS	📂
-OBJECTS	🗂
-OBJECTS	📅
-OBJECTS	📆
-OBJECTS	🗒
-OBJECTS	🗓
-OBJECTS	📇
-SYMBOLS	❤
-SYMBOLS	🧡
-SYMBOLS	💛
-SYMBOLS	💚
-SYMBOLS	💙
-SYMBOLS	💜
-SYMBOLS	🖤
-SYMBOLS	🤍
-SYMBOLS	🤎
-SYMBOLS	💔
-SYMBOLS	❣
-SYMBOLS	💕
-SYMBOLS	💞
-SYMBOLS	💓
-SYMBOLS	💗
-SYMBOLS	💖
-SYMBOLS	💘
-SYMBOLS	💝
-SYMBOLS	💟
-SYMBOLS	☮
-SYMBOLS	✝
-SYMBOLS	☪
-SYMBOLS	🕉
-SYMBOLS	☸
-SYMBOLS	✡
-SYMBOLS	🔯
-SYMBOLS	☯
-SYMBOLS	⛎
-SYMBOLS	♈
-SYMBOLS	♉
-SYMBOLS	♊
-SYMBOLS	♋
-SYMBOLS	♌
-SYMBOLS	♍
-SYMBOLS	♎
-SYMBOLS	♏
-SYMBOLS	♐
-SYMBOLS	♑
-SYMBOLS	♒
-SYMBOLS	♓
-SYMBOLS	⚛
-SYMBOLS	☢
-SYMBOLS	☣
-SYMBOLS	✴
-SYMBOLS	ℹ
-SYMBOLS	✔
-SYMBOLS	✖
-SYMBOLS	‼
-SYMBOLS	⁉
-SYMBOLS	❓
-SYMBOLS	❔
-SYMBOLS	❕
-SYMBOLS	❗
-SYMBOLS	💲
-SYMBOLS	♻
-SYMBOLS	🔱
-SYMBOLS	⭕
-SYMBOLS	✅
-SYMBOLS	☑
-SYMBOLS	❌
-SYMBOLS	❎
-SYMBOLS	🔴
-SYMBOLS	🟠
-SYMBOLS	🟡
-SYMBOLS	🟢
-SYMBOLS	🔵
-SYMBOLS	🟣
-SYMBOLS	⚪
-SYMBOLS	⚫
-SYMBOLS	🔺
-SYMBOLS	🔻
-SYMBOLS	🔶
-SYMBOLS	🔷
-SYMBOLS	🔸
-SYMBOLS	🔹
-SYMBOLS	💯
-SYMBOLS	🔞
-SYMBOLS	📵
-SYMBOLS	🚭
+SMILEYS	😀	face-smiling
+SMILEYS	😃	face-smiling
+SMILEYS	😄	face-smiling
+SMILEYS	😁	face-smiling
+SMILEYS	😆	face-smiling
+SMILEYS	😅	face-smiling
+SMILEYS	🤣	face-smiling
+SMILEYS	😂	face-smiling
+SMILEYS	🙂	face-smiling
+SMILEYS	🙃	face-smiling
+SMILEYS	🫠	face-smiling
+SMILEYS	🫫	face-smiling
+SMILEYS	😉	face-smiling
+SMILEYS	😊	face-smiling
+SMILEYS	😇	face-smiling
+SMILEYS	🥰	face-affection
+SMILEYS	😍	face-affection
+SMILEYS	🤩	face-affection
+SMILEYS	😘	face-affection
+SMILEYS	😗	face-affection
+SMILEYS	☺️	face-affection
+SMILEYS	😚	face-affection
+SMILEYS	😙	face-affection
+SMILEYS	🥲	face-affection
+SMILEYS	😋	face-tongue
+SMILEYS	😛	face-tongue
+SMILEYS	😜	face-tongue
+SMILEYS	🤪	face-tongue
+SMILEYS	😝	face-tongue
+SMILEYS	🤑	face-tongue
+SMILEYS	🤗	face-hand
+SMILEYS	🤭	face-hand
+SMILEYS	🫢	face-hand
+SMILEYS	🫣	face-hand
+SMILEYS	🤫	face-hand
+SMILEYS	🤔	face-hand
+SMILEYS	🫡	face-hand
+SMILEYS	🤐	face-neutral-skeptical
+SMILEYS	🤨	face-neutral-skeptical
+SMILEYS	😐	face-neutral-skeptical
+SMILEYS	😑	face-neutral-skeptical
+SMILEYS	😶	face-neutral-skeptical
+SMILEYS	🫥	face-neutral-skeptical
+SMILEYS	😶‍🌫️	face-neutral-skeptical
+SMILEYS	😏	face-neutral-skeptical
+SMILEYS	😒	face-neutral-skeptical
+SMILEYS	🙄	face-neutral-skeptical
+SMILEYS	😬	face-neutral-skeptical
+SMILEYS	😮‍💨	face-neutral-skeptical
+SMILEYS	🤥	face-neutral-skeptical
+SMILEYS	🫨	face-neutral-skeptical
+SMILEYS	🙂‍↔️	face-neutral-skeptical
+SMILEYS	🙂‍↕️	face-neutral-skeptical
+SMILEYS	😌	face-sleepy
+SMILEYS	😔	face-sleepy
+SMILEYS	😪	face-sleepy
+SMILEYS	🤤	face-sleepy
+SMILEYS	😴	face-sleepy
+SMILEYS	🫩	face-sleepy
+SMILEYS	😷	face-unwell
+SMILEYS	🤒	face-unwell
+SMILEYS	🤕	face-unwell
+SMILEYS	🤢	face-unwell
+SMILEYS	🤮	face-unwell
+SMILEYS	🤧	face-unwell
+SMILEYS	🥵	face-unwell
+SMILEYS	🥶	face-unwell
+SMILEYS	🥴	face-unwell
+SMILEYS	😵	face-unwell
+SMILEYS	😵‍💫	face-unwell
+SMILEYS	🤯	face-unwell
+SMILEYS	🤠	face-hat
+SMILEYS	🥳	face-hat
+SMILEYS	🥸	face-hat
+SMILEYS	😎	face-glasses
+SMILEYS	🤓	face-glasses
+SMILEYS	🧐	face-glasses
+SMILEYS	😕	face-concerned
+SMILEYS	🫤	face-concerned
+SMILEYS	😟	face-concerned
+SMILEYS	🙁	face-concerned
+SMILEYS	☹️	face-concerned
+SMILEYS	😮	face-concerned
+SMILEYS	😯	face-concerned
+SMILEYS	😲	face-concerned
+SMILEYS	😳	face-concerned
+SMILEYS	🫪	face-concerned
+SMILEYS	🥺	face-concerned
+SMILEYS	🥹	face-concerned
+SMILEYS	😦	face-concerned
+SMILEYS	😧	face-concerned
+SMILEYS	😨	face-concerned
+SMILEYS	😰	face-concerned
+SMILEYS	😥	face-concerned
+SMILEYS	😢	face-concerned
+SMILEYS	😭	face-concerned
+SMILEYS	😱	face-concerned
+SMILEYS	😖	face-concerned
+SMILEYS	😣	face-concerned
+SMILEYS	😞	face-concerned
+SMILEYS	😓	face-concerned
+SMILEYS	😩	face-concerned
+SMILEYS	😫	face-concerned
+SMILEYS	🥱	face-concerned
+SMILEYS	😤	face-negative
+SMILEYS	😡	face-negative
+SMILEYS	😠	face-negative
+SMILEYS	🤬	face-negative
+SMILEYS	😈	face-negative
+SMILEYS	👿	face-negative
+SMILEYS	💀	face-negative
+SMILEYS	☠️	face-negative
+SMILEYS	💩	face-costume
+SMILEYS	🤡	face-costume
+SMILEYS	👹	face-costume
+SMILEYS	👺	face-costume
+SMILEYS	👻	face-costume
+SMILEYS	👽	face-costume
+SMILEYS	👾	face-costume
+SMILEYS	🤖	face-costume
+SMILEYS	😺	cat-face
+SMILEYS	😸	cat-face
+SMILEYS	😹	cat-face
+SMILEYS	😻	cat-face
+SMILEYS	😼	cat-face
+SMILEYS	😽	cat-face
+SMILEYS	🙀	cat-face
+SMILEYS	😿	cat-face
+SMILEYS	😾	cat-face
+SMILEYS	🙈	monkey-face
+SMILEYS	🙉	monkey-face
+SMILEYS	🙊	monkey-face
+SMILEYS	💌	heart
+SMILEYS	💘	heart
+SMILEYS	💝	heart
+SMILEYS	💖	heart
+SMILEYS	💗	heart
+SMILEYS	💓	heart
+SMILEYS	💞	heart
+SMILEYS	💕	heart
+SMILEYS	💟	heart
+SMILEYS	❣️	heart
+SMILEYS	💔	heart
+SMILEYS	❤️‍🔥	heart
+SMILEYS	❤️‍🩹	heart
+SMILEYS	❤️	heart
+SMILEYS	🩷	heart
+SMILEYS	🧡	heart
+SMILEYS	💛	heart
+SMILEYS	💚	heart
+SMILEYS	💙	heart
+SMILEYS	🩵	heart
+SMILEYS	💜	heart
+SMILEYS	🤎	heart
+SMILEYS	🖤	heart
+SMILEYS	🩶	heart
+SMILEYS	🤍	heart
+SMILEYS	💋	emotion
+SMILEYS	💯	emotion
+SMILEYS	💢	emotion
+SMILEYS	🫯	emotion
+SMILEYS	💥	emotion
+SMILEYS	💫	emotion
+SMILEYS	💦	emotion
+SMILEYS	💨	emotion
+SMILEYS	🕳️	emotion
+SMILEYS	💬	emotion
+SMILEYS	👁️‍🗨️	emotion
+SMILEYS	🗨️	emotion
+SMILEYS	🗯️	emotion
+SMILEYS	💭	emotion
+SMILEYS	💤	emotion
+PEOPLE_BODY	👋	hand-fingers-open
+PEOPLE_BODY	👋🏻	hand-fingers-open
+PEOPLE_BODY	👋🏼	hand-fingers-open
+PEOPLE_BODY	👋🏽	hand-fingers-open
+PEOPLE_BODY	👋🏾	hand-fingers-open
+PEOPLE_BODY	👋🏿	hand-fingers-open
+PEOPLE_BODY	🤚	hand-fingers-open
+PEOPLE_BODY	🤚🏻	hand-fingers-open
+PEOPLE_BODY	🤚🏼	hand-fingers-open
+PEOPLE_BODY	🤚🏽	hand-fingers-open
+PEOPLE_BODY	🤚🏾	hand-fingers-open
+PEOPLE_BODY	🤚🏿	hand-fingers-open
+PEOPLE_BODY	🖐️	hand-fingers-open
+PEOPLE_BODY	🖐🏻	hand-fingers-open
+PEOPLE_BODY	🖐🏼	hand-fingers-open
+PEOPLE_BODY	🖐🏽	hand-fingers-open
+PEOPLE_BODY	🖐🏾	hand-fingers-open
+PEOPLE_BODY	🖐🏿	hand-fingers-open
+PEOPLE_BODY	✋	hand-fingers-open
+PEOPLE_BODY	✋🏻	hand-fingers-open
+PEOPLE_BODY	✋🏼	hand-fingers-open
+PEOPLE_BODY	✋🏽	hand-fingers-open
+PEOPLE_BODY	✋🏾	hand-fingers-open
+PEOPLE_BODY	✋🏿	hand-fingers-open
+PEOPLE_BODY	🖖	hand-fingers-open
+PEOPLE_BODY	🖖🏻	hand-fingers-open
+PEOPLE_BODY	🖖🏼	hand-fingers-open
+PEOPLE_BODY	🖖🏽	hand-fingers-open
+PEOPLE_BODY	🖖🏾	hand-fingers-open
+PEOPLE_BODY	🖖🏿	hand-fingers-open
+PEOPLE_BODY	🫱	hand-fingers-open
+PEOPLE_BODY	🫱🏻	hand-fingers-open
+PEOPLE_BODY	🫱🏼	hand-fingers-open
+PEOPLE_BODY	🫱🏽	hand-fingers-open
+PEOPLE_BODY	🫱🏾	hand-fingers-open
+PEOPLE_BODY	🫱🏿	hand-fingers-open
+PEOPLE_BODY	🫲	hand-fingers-open
+PEOPLE_BODY	🫲🏻	hand-fingers-open
+PEOPLE_BODY	🫲🏼	hand-fingers-open
+PEOPLE_BODY	🫲🏽	hand-fingers-open
+PEOPLE_BODY	🫲🏾	hand-fingers-open
+PEOPLE_BODY	🫲🏿	hand-fingers-open
+PEOPLE_BODY	🫳	hand-fingers-open
+PEOPLE_BODY	🫳🏻	hand-fingers-open
+PEOPLE_BODY	🫳🏼	hand-fingers-open
+PEOPLE_BODY	🫳🏽	hand-fingers-open
+PEOPLE_BODY	🫳🏾	hand-fingers-open
+PEOPLE_BODY	🫳🏿	hand-fingers-open
+PEOPLE_BODY	🫴	hand-fingers-open
+PEOPLE_BODY	🫴🏻	hand-fingers-open
+PEOPLE_BODY	🫴🏼	hand-fingers-open
+PEOPLE_BODY	🫴🏽	hand-fingers-open
+PEOPLE_BODY	🫴🏾	hand-fingers-open
+PEOPLE_BODY	🫴🏿	hand-fingers-open
+PEOPLE_BODY	🫷	hand-fingers-open
+PEOPLE_BODY	🫷🏻	hand-fingers-open
+PEOPLE_BODY	🫷🏼	hand-fingers-open
+PEOPLE_BODY	🫷🏽	hand-fingers-open
+PEOPLE_BODY	🫷🏾	hand-fingers-open
+PEOPLE_BODY	🫷🏿	hand-fingers-open
+PEOPLE_BODY	🫸	hand-fingers-open
+PEOPLE_BODY	🫸🏻	hand-fingers-open
+PEOPLE_BODY	🫸🏼	hand-fingers-open
+PEOPLE_BODY	🫸🏽	hand-fingers-open
+PEOPLE_BODY	🫸🏾	hand-fingers-open
+PEOPLE_BODY	🫸🏿	hand-fingers-open
+PEOPLE_BODY	👌	hand-fingers-partial
+PEOPLE_BODY	👌🏻	hand-fingers-partial
+PEOPLE_BODY	👌🏼	hand-fingers-partial
+PEOPLE_BODY	👌🏽	hand-fingers-partial
+PEOPLE_BODY	👌🏾	hand-fingers-partial
+PEOPLE_BODY	👌🏿	hand-fingers-partial
+PEOPLE_BODY	🤌	hand-fingers-partial
+PEOPLE_BODY	🤌🏻	hand-fingers-partial
+PEOPLE_BODY	🤌🏼	hand-fingers-partial
+PEOPLE_BODY	🤌🏽	hand-fingers-partial
+PEOPLE_BODY	🤌🏾	hand-fingers-partial
+PEOPLE_BODY	🤌🏿	hand-fingers-partial
+PEOPLE_BODY	🤏	hand-fingers-partial
+PEOPLE_BODY	🤏🏻	hand-fingers-partial
+PEOPLE_BODY	🤏🏼	hand-fingers-partial
+PEOPLE_BODY	🤏🏽	hand-fingers-partial
+PEOPLE_BODY	🤏🏾	hand-fingers-partial
+PEOPLE_BODY	🤏🏿	hand-fingers-partial
+PEOPLE_BODY	✌️	hand-fingers-partial
+PEOPLE_BODY	✌🏻	hand-fingers-partial
+PEOPLE_BODY	✌🏼	hand-fingers-partial
+PEOPLE_BODY	✌🏽	hand-fingers-partial
+PEOPLE_BODY	✌🏾	hand-fingers-partial
+PEOPLE_BODY	✌🏿	hand-fingers-partial
+PEOPLE_BODY	🤞	hand-fingers-partial
+PEOPLE_BODY	🤞🏻	hand-fingers-partial
+PEOPLE_BODY	🤞🏼	hand-fingers-partial
+PEOPLE_BODY	🤞🏽	hand-fingers-partial
+PEOPLE_BODY	🤞🏾	hand-fingers-partial
+PEOPLE_BODY	🤞🏿	hand-fingers-partial
+PEOPLE_BODY	🫰	hand-fingers-partial
+PEOPLE_BODY	🫰🏻	hand-fingers-partial
+PEOPLE_BODY	🫰🏼	hand-fingers-partial
+PEOPLE_BODY	🫰🏽	hand-fingers-partial
+PEOPLE_BODY	🫰🏾	hand-fingers-partial
+PEOPLE_BODY	🫰🏿	hand-fingers-partial
+PEOPLE_BODY	🤟	hand-fingers-partial
+PEOPLE_BODY	🤟🏻	hand-fingers-partial
+PEOPLE_BODY	🤟🏼	hand-fingers-partial
+PEOPLE_BODY	🤟🏽	hand-fingers-partial
+PEOPLE_BODY	🤟🏾	hand-fingers-partial
+PEOPLE_BODY	🤟🏿	hand-fingers-partial
+PEOPLE_BODY	🤘	hand-fingers-partial
+PEOPLE_BODY	🤘🏻	hand-fingers-partial
+PEOPLE_BODY	🤘🏼	hand-fingers-partial
+PEOPLE_BODY	🤘🏽	hand-fingers-partial
+PEOPLE_BODY	🤘🏾	hand-fingers-partial
+PEOPLE_BODY	🤘🏿	hand-fingers-partial
+PEOPLE_BODY	🤙	hand-fingers-partial
+PEOPLE_BODY	🤙🏻	hand-fingers-partial
+PEOPLE_BODY	🤙🏼	hand-fingers-partial
+PEOPLE_BODY	🤙🏽	hand-fingers-partial
+PEOPLE_BODY	🤙🏾	hand-fingers-partial
+PEOPLE_BODY	🤙🏿	hand-fingers-partial
+PEOPLE_BODY	👈	hand-single-finger
+PEOPLE_BODY	👈🏻	hand-single-finger
+PEOPLE_BODY	👈🏼	hand-single-finger
+PEOPLE_BODY	👈🏽	hand-single-finger
+PEOPLE_BODY	👈🏾	hand-single-finger
+PEOPLE_BODY	👈🏿	hand-single-finger
+PEOPLE_BODY	👉	hand-single-finger
+PEOPLE_BODY	👉🏻	hand-single-finger
+PEOPLE_BODY	👉🏼	hand-single-finger
+PEOPLE_BODY	👉🏽	hand-single-finger
+PEOPLE_BODY	👉🏾	hand-single-finger
+PEOPLE_BODY	👉🏿	hand-single-finger
+PEOPLE_BODY	👆	hand-single-finger
+PEOPLE_BODY	👆🏻	hand-single-finger
+PEOPLE_BODY	👆🏼	hand-single-finger
+PEOPLE_BODY	👆🏽	hand-single-finger
+PEOPLE_BODY	👆🏾	hand-single-finger
+PEOPLE_BODY	👆🏿	hand-single-finger
+PEOPLE_BODY	🖕	hand-single-finger
+PEOPLE_BODY	🖕🏻	hand-single-finger
+PEOPLE_BODY	🖕🏼	hand-single-finger
+PEOPLE_BODY	🖕🏽	hand-single-finger
+PEOPLE_BODY	🖕🏾	hand-single-finger
+PEOPLE_BODY	🖕🏿	hand-single-finger
+PEOPLE_BODY	👇	hand-single-finger
+PEOPLE_BODY	👇🏻	hand-single-finger
+PEOPLE_BODY	👇🏼	hand-single-finger
+PEOPLE_BODY	👇🏽	hand-single-finger
+PEOPLE_BODY	👇🏾	hand-single-finger
+PEOPLE_BODY	👇🏿	hand-single-finger
+PEOPLE_BODY	☝️	hand-single-finger
+PEOPLE_BODY	☝🏻	hand-single-finger
+PEOPLE_BODY	☝🏼	hand-single-finger
+PEOPLE_BODY	☝🏽	hand-single-finger
+PEOPLE_BODY	☝🏾	hand-single-finger
+PEOPLE_BODY	☝🏿	hand-single-finger
+PEOPLE_BODY	🫵	hand-single-finger
+PEOPLE_BODY	🫵🏻	hand-single-finger
+PEOPLE_BODY	🫵🏼	hand-single-finger
+PEOPLE_BODY	🫵🏽	hand-single-finger
+PEOPLE_BODY	🫵🏾	hand-single-finger
+PEOPLE_BODY	🫵🏿	hand-single-finger
+PEOPLE_BODY	👍	hand-fingers-closed
+PEOPLE_BODY	👍🏻	hand-fingers-closed
+PEOPLE_BODY	👍🏼	hand-fingers-closed
+PEOPLE_BODY	👍🏽	hand-fingers-closed
+PEOPLE_BODY	👍🏾	hand-fingers-closed
+PEOPLE_BODY	👍🏿	hand-fingers-closed
+PEOPLE_BODY	👎	hand-fingers-closed
+PEOPLE_BODY	👎🏻	hand-fingers-closed
+PEOPLE_BODY	👎🏼	hand-fingers-closed
+PEOPLE_BODY	👎🏽	hand-fingers-closed
+PEOPLE_BODY	👎🏾	hand-fingers-closed
+PEOPLE_BODY	👎🏿	hand-fingers-closed
+PEOPLE_BODY	🫹	hand-fingers-closed
+PEOPLE_BODY	🫹🏻	hand-fingers-closed
+PEOPLE_BODY	🫹🏼	hand-fingers-closed
+PEOPLE_BODY	🫹🏽	hand-fingers-closed
+PEOPLE_BODY	🫹🏾	hand-fingers-closed
+PEOPLE_BODY	🫹🏿	hand-fingers-closed
+PEOPLE_BODY	🫺	hand-fingers-closed
+PEOPLE_BODY	🫺🏻	hand-fingers-closed
+PEOPLE_BODY	🫺🏼	hand-fingers-closed
+PEOPLE_BODY	🫺🏽	hand-fingers-closed
+PEOPLE_BODY	🫺🏾	hand-fingers-closed
+PEOPLE_BODY	🫺🏿	hand-fingers-closed
+PEOPLE_BODY	✊	hand-fingers-closed
+PEOPLE_BODY	✊🏻	hand-fingers-closed
+PEOPLE_BODY	✊🏼	hand-fingers-closed
+PEOPLE_BODY	✊🏽	hand-fingers-closed
+PEOPLE_BODY	✊🏾	hand-fingers-closed
+PEOPLE_BODY	✊🏿	hand-fingers-closed
+PEOPLE_BODY	👊	hand-fingers-closed
+PEOPLE_BODY	👊🏻	hand-fingers-closed
+PEOPLE_BODY	👊🏼	hand-fingers-closed
+PEOPLE_BODY	👊🏽	hand-fingers-closed
+PEOPLE_BODY	👊🏾	hand-fingers-closed
+PEOPLE_BODY	👊🏿	hand-fingers-closed
+PEOPLE_BODY	🤛	hand-fingers-closed
+PEOPLE_BODY	🤛🏻	hand-fingers-closed
+PEOPLE_BODY	🤛🏼	hand-fingers-closed
+PEOPLE_BODY	🤛🏽	hand-fingers-closed
+PEOPLE_BODY	🤛🏾	hand-fingers-closed
+PEOPLE_BODY	🤛🏿	hand-fingers-closed
+PEOPLE_BODY	🤜	hand-fingers-closed
+PEOPLE_BODY	🤜🏻	hand-fingers-closed
+PEOPLE_BODY	🤜🏼	hand-fingers-closed
+PEOPLE_BODY	🤜🏽	hand-fingers-closed
+PEOPLE_BODY	🤜🏾	hand-fingers-closed
+PEOPLE_BODY	🤜🏿	hand-fingers-closed
+PEOPLE_BODY	👏	hands
+PEOPLE_BODY	👏🏻	hands
+PEOPLE_BODY	👏🏼	hands
+PEOPLE_BODY	👏🏽	hands
+PEOPLE_BODY	👏🏾	hands
+PEOPLE_BODY	👏🏿	hands
+PEOPLE_BODY	🙌	hands
+PEOPLE_BODY	🙌🏻	hands
+PEOPLE_BODY	🙌🏼	hands
+PEOPLE_BODY	🙌🏽	hands
+PEOPLE_BODY	🙌🏾	hands
+PEOPLE_BODY	🙌🏿	hands
+PEOPLE_BODY	🫶	hands
+PEOPLE_BODY	🫶🏻	hands
+PEOPLE_BODY	🫶🏼	hands
+PEOPLE_BODY	🫶🏽	hands
+PEOPLE_BODY	🫶🏾	hands
+PEOPLE_BODY	🫶🏿	hands
+PEOPLE_BODY	👐	hands
+PEOPLE_BODY	👐🏻	hands
+PEOPLE_BODY	👐🏼	hands
+PEOPLE_BODY	👐🏽	hands
+PEOPLE_BODY	👐🏾	hands
+PEOPLE_BODY	👐🏿	hands
+PEOPLE_BODY	🤲	hands
+PEOPLE_BODY	🤲🏻	hands
+PEOPLE_BODY	🤲🏼	hands
+PEOPLE_BODY	🤲🏽	hands
+PEOPLE_BODY	🤲🏾	hands
+PEOPLE_BODY	🤲🏿	hands
+PEOPLE_BODY	🤝	hands
+PEOPLE_BODY	🤝🏻	hands
+PEOPLE_BODY	🤝🏼	hands
+PEOPLE_BODY	🤝🏽	hands
+PEOPLE_BODY	🤝🏾	hands
+PEOPLE_BODY	🤝🏿	hands
+PEOPLE_BODY	🫱🏻‍🫲🏼	hands
+PEOPLE_BODY	🫱🏻‍🫲🏽	hands
+PEOPLE_BODY	🫱🏻‍🫲🏾	hands
+PEOPLE_BODY	🫱🏻‍🫲🏿	hands
+PEOPLE_BODY	🫱🏼‍🫲🏻	hands
+PEOPLE_BODY	🫱🏼‍🫲🏽	hands
+PEOPLE_BODY	🫱🏼‍🫲🏾	hands
+PEOPLE_BODY	🫱🏼‍🫲🏿	hands
+PEOPLE_BODY	🫱🏽‍🫲🏻	hands
+PEOPLE_BODY	🫱🏽‍🫲🏼	hands
+PEOPLE_BODY	🫱🏽‍🫲🏾	hands
+PEOPLE_BODY	🫱🏽‍🫲🏿	hands
+PEOPLE_BODY	🫱🏾‍🫲🏻	hands
+PEOPLE_BODY	🫱🏾‍🫲🏼	hands
+PEOPLE_BODY	🫱🏾‍🫲🏽	hands
+PEOPLE_BODY	🫱🏾‍🫲🏿	hands
+PEOPLE_BODY	🫱🏿‍🫲🏻	hands
+PEOPLE_BODY	🫱🏿‍🫲🏼	hands
+PEOPLE_BODY	🫱🏿‍🫲🏽	hands
+PEOPLE_BODY	🫱🏿‍🫲🏾	hands
+PEOPLE_BODY	🙏	hands
+PEOPLE_BODY	🙏🏻	hands
+PEOPLE_BODY	🙏🏼	hands
+PEOPLE_BODY	🙏🏽	hands
+PEOPLE_BODY	🙏🏾	hands
+PEOPLE_BODY	🙏🏿	hands
+PEOPLE_BODY	✍️	hand-prop
+PEOPLE_BODY	✍🏻	hand-prop
+PEOPLE_BODY	✍🏼	hand-prop
+PEOPLE_BODY	✍🏽	hand-prop
+PEOPLE_BODY	✍🏾	hand-prop
+PEOPLE_BODY	✍🏿	hand-prop
+PEOPLE_BODY	💅	hand-prop
+PEOPLE_BODY	💅🏻	hand-prop
+PEOPLE_BODY	💅🏼	hand-prop
+PEOPLE_BODY	💅🏽	hand-prop
+PEOPLE_BODY	💅🏾	hand-prop
+PEOPLE_BODY	💅🏿	hand-prop
+PEOPLE_BODY	🤳	hand-prop
+PEOPLE_BODY	🤳🏻	hand-prop
+PEOPLE_BODY	🤳🏼	hand-prop
+PEOPLE_BODY	🤳🏽	hand-prop
+PEOPLE_BODY	🤳🏾	hand-prop
+PEOPLE_BODY	🤳🏿	hand-prop
+PEOPLE_BODY	💪	body-parts
+PEOPLE_BODY	💪🏻	body-parts
+PEOPLE_BODY	💪🏼	body-parts
+PEOPLE_BODY	💪🏽	body-parts
+PEOPLE_BODY	💪🏾	body-parts
+PEOPLE_BODY	💪🏿	body-parts
+PEOPLE_BODY	🦾	body-parts
+PEOPLE_BODY	🦿	body-parts
+PEOPLE_BODY	🦵	body-parts
+PEOPLE_BODY	🦵🏻	body-parts
+PEOPLE_BODY	🦵🏼	body-parts
+PEOPLE_BODY	🦵🏽	body-parts
+PEOPLE_BODY	🦵🏾	body-parts
+PEOPLE_BODY	🦵🏿	body-parts
+PEOPLE_BODY	🦶	body-parts
+PEOPLE_BODY	🦶🏻	body-parts
+PEOPLE_BODY	🦶🏼	body-parts
+PEOPLE_BODY	🦶🏽	body-parts
+PEOPLE_BODY	🦶🏾	body-parts
+PEOPLE_BODY	🦶🏿	body-parts
+PEOPLE_BODY	👂	body-parts
+PEOPLE_BODY	👂🏻	body-parts
+PEOPLE_BODY	👂🏼	body-parts
+PEOPLE_BODY	👂🏽	body-parts
+PEOPLE_BODY	👂🏾	body-parts
+PEOPLE_BODY	👂🏿	body-parts
+PEOPLE_BODY	🦻	body-parts
+PEOPLE_BODY	🦻🏻	body-parts
+PEOPLE_BODY	🦻🏼	body-parts
+PEOPLE_BODY	🦻🏽	body-parts
+PEOPLE_BODY	🦻🏾	body-parts
+PEOPLE_BODY	🦻🏿	body-parts
+PEOPLE_BODY	👃	body-parts
+PEOPLE_BODY	👃🏻	body-parts
+PEOPLE_BODY	👃🏼	body-parts
+PEOPLE_BODY	👃🏽	body-parts
+PEOPLE_BODY	👃🏾	body-parts
+PEOPLE_BODY	👃🏿	body-parts
+PEOPLE_BODY	🧠	body-parts
+PEOPLE_BODY	🫀	body-parts
+PEOPLE_BODY	🫁	body-parts
+PEOPLE_BODY	🦷	body-parts
+PEOPLE_BODY	🦴	body-parts
+PEOPLE_BODY	👀	body-parts
+PEOPLE_BODY	👁️	body-parts
+PEOPLE_BODY	👅	body-parts
+PEOPLE_BODY	👄	body-parts
+PEOPLE_BODY	🫦	body-parts
+PEOPLE_BODY	👶	person
+PEOPLE_BODY	👶🏻	person
+PEOPLE_BODY	👶🏼	person
+PEOPLE_BODY	👶🏽	person
+PEOPLE_BODY	👶🏾	person
+PEOPLE_BODY	👶🏿	person
+PEOPLE_BODY	🧒	person
+PEOPLE_BODY	🧒🏻	person
+PEOPLE_BODY	🧒🏼	person
+PEOPLE_BODY	🧒🏽	person
+PEOPLE_BODY	🧒🏾	person
+PEOPLE_BODY	🧒🏿	person
+PEOPLE_BODY	👦	person
+PEOPLE_BODY	👦🏻	person
+PEOPLE_BODY	👦🏼	person
+PEOPLE_BODY	👦🏽	person
+PEOPLE_BODY	👦🏾	person
+PEOPLE_BODY	👦🏿	person
+PEOPLE_BODY	👧	person
+PEOPLE_BODY	👧🏻	person
+PEOPLE_BODY	👧🏼	person
+PEOPLE_BODY	👧🏽	person
+PEOPLE_BODY	👧🏾	person
+PEOPLE_BODY	👧🏿	person
+PEOPLE_BODY	🧑	person
+PEOPLE_BODY	🧑🏻	person
+PEOPLE_BODY	🧑🏼	person
+PEOPLE_BODY	🧑🏽	person
+PEOPLE_BODY	🧑🏾	person
+PEOPLE_BODY	🧑🏿	person
+PEOPLE_BODY	👱	person
+PEOPLE_BODY	👱🏻	person
+PEOPLE_BODY	👱🏼	person
+PEOPLE_BODY	👱🏽	person
+PEOPLE_BODY	👱🏾	person
+PEOPLE_BODY	👱🏿	person
+PEOPLE_BODY	👨	person
+PEOPLE_BODY	👨🏻	person
+PEOPLE_BODY	👨🏼	person
+PEOPLE_BODY	👨🏽	person
+PEOPLE_BODY	👨🏾	person
+PEOPLE_BODY	👨🏿	person
+PEOPLE_BODY	🧔	person
+PEOPLE_BODY	🧔🏻	person
+PEOPLE_BODY	🧔🏼	person
+PEOPLE_BODY	🧔🏽	person
+PEOPLE_BODY	🧔🏾	person
+PEOPLE_BODY	🧔🏿	person
+PEOPLE_BODY	🧔‍♂️	person
+PEOPLE_BODY	🧔🏻‍♂️	person
+PEOPLE_BODY	🧔🏼‍♂️	person
+PEOPLE_BODY	🧔🏽‍♂️	person
+PEOPLE_BODY	🧔🏾‍♂️	person
+PEOPLE_BODY	🧔🏿‍♂️	person
+PEOPLE_BODY	🧔‍♀️	person
+PEOPLE_BODY	🧔🏻‍♀️	person
+PEOPLE_BODY	🧔🏼‍♀️	person
+PEOPLE_BODY	🧔🏽‍♀️	person
+PEOPLE_BODY	🧔🏾‍♀️	person
+PEOPLE_BODY	🧔🏿‍♀️	person
+PEOPLE_BODY	👨‍🦰	person
+PEOPLE_BODY	👨🏻‍🦰	person
+PEOPLE_BODY	👨🏼‍🦰	person
+PEOPLE_BODY	👨🏽‍🦰	person
+PEOPLE_BODY	👨🏾‍🦰	person
+PEOPLE_BODY	👨🏿‍🦰	person
+PEOPLE_BODY	👨‍🦱	person
+PEOPLE_BODY	👨🏻‍🦱	person
+PEOPLE_BODY	👨🏼‍🦱	person
+PEOPLE_BODY	👨🏽‍🦱	person
+PEOPLE_BODY	👨🏾‍🦱	person
+PEOPLE_BODY	👨🏿‍🦱	person
+PEOPLE_BODY	👨‍🦳	person
+PEOPLE_BODY	👨🏻‍🦳	person
+PEOPLE_BODY	👨🏼‍🦳	person
+PEOPLE_BODY	👨🏽‍🦳	person
+PEOPLE_BODY	👨🏾‍🦳	person
+PEOPLE_BODY	👨🏿‍🦳	person
+PEOPLE_BODY	👨‍🦲	person
+PEOPLE_BODY	👨🏻‍🦲	person
+PEOPLE_BODY	👨🏼‍🦲	person
+PEOPLE_BODY	👨🏽‍🦲	person
+PEOPLE_BODY	👨🏾‍🦲	person
+PEOPLE_BODY	👨🏿‍🦲	person
+PEOPLE_BODY	👩	person
+PEOPLE_BODY	👩🏻	person
+PEOPLE_BODY	👩🏼	person
+PEOPLE_BODY	👩🏽	person
+PEOPLE_BODY	👩🏾	person
+PEOPLE_BODY	👩🏿	person
+PEOPLE_BODY	👩‍🦰	person
+PEOPLE_BODY	👩🏻‍🦰	person
+PEOPLE_BODY	👩🏼‍🦰	person
+PEOPLE_BODY	👩🏽‍🦰	person
+PEOPLE_BODY	👩🏾‍🦰	person
+PEOPLE_BODY	👩🏿‍🦰	person
+PEOPLE_BODY	🧑‍🦰	person
+PEOPLE_BODY	🧑🏻‍🦰	person
+PEOPLE_BODY	🧑🏼‍🦰	person
+PEOPLE_BODY	🧑🏽‍🦰	person
+PEOPLE_BODY	🧑🏾‍🦰	person
+PEOPLE_BODY	🧑🏿‍🦰	person
+PEOPLE_BODY	👩‍🦱	person
+PEOPLE_BODY	👩🏻‍🦱	person
+PEOPLE_BODY	👩🏼‍🦱	person
+PEOPLE_BODY	👩🏽‍🦱	person
+PEOPLE_BODY	👩🏾‍🦱	person
+PEOPLE_BODY	👩🏿‍🦱	person
+PEOPLE_BODY	🧑‍🦱	person
+PEOPLE_BODY	🧑🏻‍🦱	person
+PEOPLE_BODY	🧑🏼‍🦱	person
+PEOPLE_BODY	🧑🏽‍🦱	person
+PEOPLE_BODY	🧑🏾‍🦱	person
+PEOPLE_BODY	🧑🏿‍🦱	person
+PEOPLE_BODY	👩‍🦳	person
+PEOPLE_BODY	👩🏻‍🦳	person
+PEOPLE_BODY	👩🏼‍🦳	person
+PEOPLE_BODY	👩🏽‍🦳	person
+PEOPLE_BODY	👩🏾‍🦳	person
+PEOPLE_BODY	👩🏿‍🦳	person
+PEOPLE_BODY	🧑‍🦳	person
+PEOPLE_BODY	🧑🏻‍🦳	person
+PEOPLE_BODY	🧑🏼‍🦳	person
+PEOPLE_BODY	🧑🏽‍🦳	person
+PEOPLE_BODY	🧑🏾‍🦳	person
+PEOPLE_BODY	🧑🏿‍🦳	person
+PEOPLE_BODY	👩‍🦲	person
+PEOPLE_BODY	👩🏻‍🦲	person
+PEOPLE_BODY	👩🏼‍🦲	person
+PEOPLE_BODY	👩🏽‍🦲	person
+PEOPLE_BODY	👩🏾‍🦲	person
+PEOPLE_BODY	👩🏿‍🦲	person
+PEOPLE_BODY	🧑‍🦲	person
+PEOPLE_BODY	🧑🏻‍🦲	person
+PEOPLE_BODY	🧑🏼‍🦲	person
+PEOPLE_BODY	🧑🏽‍🦲	person
+PEOPLE_BODY	🧑🏾‍🦲	person
+PEOPLE_BODY	🧑🏿‍🦲	person
+PEOPLE_BODY	👱‍♀️	person
+PEOPLE_BODY	👱🏻‍♀️	person
+PEOPLE_BODY	👱🏼‍♀️	person
+PEOPLE_BODY	👱🏽‍♀️	person
+PEOPLE_BODY	👱🏾‍♀️	person
+PEOPLE_BODY	👱🏿‍♀️	person
+PEOPLE_BODY	👱‍♂️	person
+PEOPLE_BODY	👱🏻‍♂️	person
+PEOPLE_BODY	👱🏼‍♂️	person
+PEOPLE_BODY	👱🏽‍♂️	person
+PEOPLE_BODY	👱🏾‍♂️	person
+PEOPLE_BODY	👱🏿‍♂️	person
+PEOPLE_BODY	🧓	person
+PEOPLE_BODY	🧓🏻	person
+PEOPLE_BODY	🧓🏼	person
+PEOPLE_BODY	🧓🏽	person
+PEOPLE_BODY	🧓🏾	person
+PEOPLE_BODY	🧓🏿	person
+PEOPLE_BODY	👴	person
+PEOPLE_BODY	👴🏻	person
+PEOPLE_BODY	👴🏼	person
+PEOPLE_BODY	👴🏽	person
+PEOPLE_BODY	👴🏾	person
+PEOPLE_BODY	👴🏿	person
+PEOPLE_BODY	👵	person
+PEOPLE_BODY	👵🏻	person
+PEOPLE_BODY	👵🏼	person
+PEOPLE_BODY	👵🏽	person
+PEOPLE_BODY	👵🏾	person
+PEOPLE_BODY	👵🏿	person
+PEOPLE_BODY	🙍	person-gesture
+PEOPLE_BODY	🙍🏻	person-gesture
+PEOPLE_BODY	🙍🏼	person-gesture
+PEOPLE_BODY	🙍🏽	person-gesture
+PEOPLE_BODY	🙍🏾	person-gesture
+PEOPLE_BODY	🙍🏿	person-gesture
+PEOPLE_BODY	🙍‍♂️	person-gesture
+PEOPLE_BODY	🙍🏻‍♂️	person-gesture
+PEOPLE_BODY	🙍🏼‍♂️	person-gesture
+PEOPLE_BODY	🙍🏽‍♂️	person-gesture
+PEOPLE_BODY	🙍🏾‍♂️	person-gesture
+PEOPLE_BODY	🙍🏿‍♂️	person-gesture
+PEOPLE_BODY	🙍‍♀️	person-gesture
+PEOPLE_BODY	🙍🏻‍♀️	person-gesture
+PEOPLE_BODY	🙍🏼‍♀️	person-gesture
+PEOPLE_BODY	🙍🏽‍♀️	person-gesture
+PEOPLE_BODY	🙍🏾‍♀️	person-gesture
+PEOPLE_BODY	🙍🏿‍♀️	person-gesture
+PEOPLE_BODY	🙎	person-gesture
+PEOPLE_BODY	🙎🏻	person-gesture
+PEOPLE_BODY	🙎🏼	person-gesture
+PEOPLE_BODY	🙎🏽	person-gesture
+PEOPLE_BODY	🙎🏾	person-gesture
+PEOPLE_BODY	🙎🏿	person-gesture
+PEOPLE_BODY	🙎‍♂️	person-gesture
+PEOPLE_BODY	🙎🏻‍♂️	person-gesture
+PEOPLE_BODY	🙎🏼‍♂️	person-gesture
+PEOPLE_BODY	🙎🏽‍♂️	person-gesture
+PEOPLE_BODY	🙎🏾‍♂️	person-gesture
+PEOPLE_BODY	🙎🏿‍♂️	person-gesture
+PEOPLE_BODY	🙎‍♀️	person-gesture
+PEOPLE_BODY	🙎🏻‍♀️	person-gesture
+PEOPLE_BODY	🙎🏼‍♀️	person-gesture
+PEOPLE_BODY	🙎🏽‍♀️	person-gesture
+PEOPLE_BODY	🙎🏾‍♀️	person-gesture
+PEOPLE_BODY	🙎🏿‍♀️	person-gesture
+PEOPLE_BODY	🙅	person-gesture
+PEOPLE_BODY	🙅🏻	person-gesture
+PEOPLE_BODY	🙅🏼	person-gesture
+PEOPLE_BODY	🙅🏽	person-gesture
+PEOPLE_BODY	🙅🏾	person-gesture
+PEOPLE_BODY	🙅🏿	person-gesture
+PEOPLE_BODY	🙅‍♂️	person-gesture
+PEOPLE_BODY	🙅🏻‍♂️	person-gesture
+PEOPLE_BODY	🙅🏼‍♂️	person-gesture
+PEOPLE_BODY	🙅🏽‍♂️	person-gesture
+PEOPLE_BODY	🙅🏾‍♂️	person-gesture
+PEOPLE_BODY	🙅🏿‍♂️	person-gesture
+PEOPLE_BODY	🙅‍♀️	person-gesture
+PEOPLE_BODY	🙅🏻‍♀️	person-gesture
+PEOPLE_BODY	🙅🏼‍♀️	person-gesture
+PEOPLE_BODY	🙅🏽‍♀️	person-gesture
+PEOPLE_BODY	🙅🏾‍♀️	person-gesture
+PEOPLE_BODY	🙅🏿‍♀️	person-gesture
+PEOPLE_BODY	🙆	person-gesture
+PEOPLE_BODY	🙆🏻	person-gesture
+PEOPLE_BODY	🙆🏼	person-gesture
+PEOPLE_BODY	🙆🏽	person-gesture
+PEOPLE_BODY	🙆🏾	person-gesture
+PEOPLE_BODY	🙆🏿	person-gesture
+PEOPLE_BODY	🙆‍♂️	person-gesture
+PEOPLE_BODY	🙆🏻‍♂️	person-gesture
+PEOPLE_BODY	🙆🏼‍♂️	person-gesture
+PEOPLE_BODY	🙆🏽‍♂️	person-gesture
+PEOPLE_BODY	🙆🏾‍♂️	person-gesture
+PEOPLE_BODY	🙆🏿‍♂️	person-gesture
+PEOPLE_BODY	🙆‍♀️	person-gesture
+PEOPLE_BODY	🙆🏻‍♀️	person-gesture
+PEOPLE_BODY	🙆🏼‍♀️	person-gesture
+PEOPLE_BODY	🙆🏽‍♀️	person-gesture
+PEOPLE_BODY	🙆🏾‍♀️	person-gesture
+PEOPLE_BODY	🙆🏿‍♀️	person-gesture
+PEOPLE_BODY	💁	person-gesture
+PEOPLE_BODY	💁🏻	person-gesture
+PEOPLE_BODY	💁🏼	person-gesture
+PEOPLE_BODY	💁🏽	person-gesture
+PEOPLE_BODY	💁🏾	person-gesture
+PEOPLE_BODY	💁🏿	person-gesture
+PEOPLE_BODY	💁‍♂️	person-gesture
+PEOPLE_BODY	💁🏻‍♂️	person-gesture
+PEOPLE_BODY	💁🏼‍♂️	person-gesture
+PEOPLE_BODY	💁🏽‍♂️	person-gesture
+PEOPLE_BODY	💁🏾‍♂️	person-gesture
+PEOPLE_BODY	💁🏿‍♂️	person-gesture
+PEOPLE_BODY	💁‍♀️	person-gesture
+PEOPLE_BODY	💁🏻‍♀️	person-gesture
+PEOPLE_BODY	💁🏼‍♀️	person-gesture
+PEOPLE_BODY	💁🏽‍♀️	person-gesture
+PEOPLE_BODY	💁🏾‍♀️	person-gesture
+PEOPLE_BODY	💁🏿‍♀️	person-gesture
+PEOPLE_BODY	🙋	person-gesture
+PEOPLE_BODY	🙋🏻	person-gesture
+PEOPLE_BODY	🙋🏼	person-gesture
+PEOPLE_BODY	🙋🏽	person-gesture
+PEOPLE_BODY	🙋🏾	person-gesture
+PEOPLE_BODY	🙋🏿	person-gesture
+PEOPLE_BODY	🙋‍♂️	person-gesture
+PEOPLE_BODY	🙋🏻‍♂️	person-gesture
+PEOPLE_BODY	🙋🏼‍♂️	person-gesture
+PEOPLE_BODY	🙋🏽‍♂️	person-gesture
+PEOPLE_BODY	🙋🏾‍♂️	person-gesture
+PEOPLE_BODY	🙋🏿‍♂️	person-gesture
+PEOPLE_BODY	🙋‍♀️	person-gesture
+PEOPLE_BODY	🙋🏻‍♀️	person-gesture
+PEOPLE_BODY	🙋🏼‍♀️	person-gesture
+PEOPLE_BODY	🙋🏽‍♀️	person-gesture
+PEOPLE_BODY	🙋🏾‍♀️	person-gesture
+PEOPLE_BODY	🙋🏿‍♀️	person-gesture
+PEOPLE_BODY	🧏	person-gesture
+PEOPLE_BODY	🧏🏻	person-gesture
+PEOPLE_BODY	🧏🏼	person-gesture
+PEOPLE_BODY	🧏🏽	person-gesture
+PEOPLE_BODY	🧏🏾	person-gesture
+PEOPLE_BODY	🧏🏿	person-gesture
+PEOPLE_BODY	🧏‍♂️	person-gesture
+PEOPLE_BODY	🧏🏻‍♂️	person-gesture
+PEOPLE_BODY	🧏🏼‍♂️	person-gesture
+PEOPLE_BODY	🧏🏽‍♂️	person-gesture
+PEOPLE_BODY	🧏🏾‍♂️	person-gesture
+PEOPLE_BODY	🧏🏿‍♂️	person-gesture
+PEOPLE_BODY	🧏‍♀️	person-gesture
+PEOPLE_BODY	🧏🏻‍♀️	person-gesture
+PEOPLE_BODY	🧏🏼‍♀️	person-gesture
+PEOPLE_BODY	🧏🏽‍♀️	person-gesture
+PEOPLE_BODY	🧏🏾‍♀️	person-gesture
+PEOPLE_BODY	🧏🏿‍♀️	person-gesture
+PEOPLE_BODY	🙇	person-gesture
+PEOPLE_BODY	🙇🏻	person-gesture
+PEOPLE_BODY	🙇🏼	person-gesture
+PEOPLE_BODY	🙇🏽	person-gesture
+PEOPLE_BODY	🙇🏾	person-gesture
+PEOPLE_BODY	🙇🏿	person-gesture
+PEOPLE_BODY	🙇‍♂️	person-gesture
+PEOPLE_BODY	🙇🏻‍♂️	person-gesture
+PEOPLE_BODY	🙇🏼‍♂️	person-gesture
+PEOPLE_BODY	🙇🏽‍♂️	person-gesture
+PEOPLE_BODY	🙇🏾‍♂️	person-gesture
+PEOPLE_BODY	🙇🏿‍♂️	person-gesture
+PEOPLE_BODY	🙇‍♀️	person-gesture
+PEOPLE_BODY	🙇🏻‍♀️	person-gesture
+PEOPLE_BODY	🙇🏼‍♀️	person-gesture
+PEOPLE_BODY	🙇🏽‍♀️	person-gesture
+PEOPLE_BODY	🙇🏾‍♀️	person-gesture
+PEOPLE_BODY	🙇🏿‍♀️	person-gesture
+PEOPLE_BODY	🤦	person-gesture
+PEOPLE_BODY	🤦🏻	person-gesture
+PEOPLE_BODY	🤦🏼	person-gesture
+PEOPLE_BODY	🤦🏽	person-gesture
+PEOPLE_BODY	🤦🏾	person-gesture
+PEOPLE_BODY	🤦🏿	person-gesture
+PEOPLE_BODY	🤦‍♂️	person-gesture
+PEOPLE_BODY	🤦🏻‍♂️	person-gesture
+PEOPLE_BODY	🤦🏼‍♂️	person-gesture
+PEOPLE_BODY	🤦🏽‍♂️	person-gesture
+PEOPLE_BODY	🤦🏾‍♂️	person-gesture
+PEOPLE_BODY	🤦🏿‍♂️	person-gesture
+PEOPLE_BODY	🤦‍♀️	person-gesture
+PEOPLE_BODY	🤦🏻‍♀️	person-gesture
+PEOPLE_BODY	🤦🏼‍♀️	person-gesture
+PEOPLE_BODY	🤦🏽‍♀️	person-gesture
+PEOPLE_BODY	🤦🏾‍♀️	person-gesture
+PEOPLE_BODY	🤦🏿‍♀️	person-gesture
+PEOPLE_BODY	🤷	person-gesture
+PEOPLE_BODY	🤷🏻	person-gesture
+PEOPLE_BODY	🤷🏼	person-gesture
+PEOPLE_BODY	🤷🏽	person-gesture
+PEOPLE_BODY	🤷🏾	person-gesture
+PEOPLE_BODY	🤷🏿	person-gesture
+PEOPLE_BODY	🤷‍♂️	person-gesture
+PEOPLE_BODY	🤷🏻‍♂️	person-gesture
+PEOPLE_BODY	🤷🏼‍♂️	person-gesture
+PEOPLE_BODY	🤷🏽‍♂️	person-gesture
+PEOPLE_BODY	🤷🏾‍♂️	person-gesture
+PEOPLE_BODY	🤷🏿‍♂️	person-gesture
+PEOPLE_BODY	🤷‍♀️	person-gesture
+PEOPLE_BODY	🤷🏻‍♀️	person-gesture
+PEOPLE_BODY	🤷🏼‍♀️	person-gesture
+PEOPLE_BODY	🤷🏽‍♀️	person-gesture
+PEOPLE_BODY	🤷🏾‍♀️	person-gesture
+PEOPLE_BODY	🤷🏿‍♀️	person-gesture
+PEOPLE_BODY	🧑‍⚕️	person-role
+PEOPLE_BODY	🧑🏻‍⚕️	person-role
+PEOPLE_BODY	🧑🏼‍⚕️	person-role
+PEOPLE_BODY	🧑🏽‍⚕️	person-role
+PEOPLE_BODY	🧑🏾‍⚕️	person-role
+PEOPLE_BODY	🧑🏿‍⚕️	person-role
+PEOPLE_BODY	👨‍⚕️	person-role
+PEOPLE_BODY	👨🏻‍⚕️	person-role
+PEOPLE_BODY	👨🏼‍⚕️	person-role
+PEOPLE_BODY	👨🏽‍⚕️	person-role
+PEOPLE_BODY	👨🏾‍⚕️	person-role
+PEOPLE_BODY	👨🏿‍⚕️	person-role
+PEOPLE_BODY	👩‍⚕️	person-role
+PEOPLE_BODY	👩🏻‍⚕️	person-role
+PEOPLE_BODY	👩🏼‍⚕️	person-role
+PEOPLE_BODY	👩🏽‍⚕️	person-role
+PEOPLE_BODY	👩🏾‍⚕️	person-role
+PEOPLE_BODY	👩🏿‍⚕️	person-role
+PEOPLE_BODY	🧑‍🎓	person-role
+PEOPLE_BODY	🧑🏻‍🎓	person-role
+PEOPLE_BODY	🧑🏼‍🎓	person-role
+PEOPLE_BODY	🧑🏽‍🎓	person-role
+PEOPLE_BODY	🧑🏾‍🎓	person-role
+PEOPLE_BODY	🧑🏿‍🎓	person-role
+PEOPLE_BODY	👨‍🎓	person-role
+PEOPLE_BODY	👨🏻‍🎓	person-role
+PEOPLE_BODY	👨🏼‍🎓	person-role
+PEOPLE_BODY	👨🏽‍🎓	person-role
+PEOPLE_BODY	👨🏾‍🎓	person-role
+PEOPLE_BODY	👨🏿‍🎓	person-role
+PEOPLE_BODY	👩‍🎓	person-role
+PEOPLE_BODY	👩🏻‍🎓	person-role
+PEOPLE_BODY	👩🏼‍🎓	person-role
+PEOPLE_BODY	👩🏽‍🎓	person-role
+PEOPLE_BODY	👩🏾‍🎓	person-role
+PEOPLE_BODY	👩🏿‍🎓	person-role
+PEOPLE_BODY	🧑‍🏫	person-role
+PEOPLE_BODY	🧑🏻‍🏫	person-role
+PEOPLE_BODY	🧑🏼‍🏫	person-role
+PEOPLE_BODY	🧑🏽‍🏫	person-role
+PEOPLE_BODY	🧑🏾‍🏫	person-role
+PEOPLE_BODY	🧑🏿‍🏫	person-role
+PEOPLE_BODY	👨‍🏫	person-role
+PEOPLE_BODY	👨🏻‍🏫	person-role
+PEOPLE_BODY	👨🏼‍🏫	person-role
+PEOPLE_BODY	👨🏽‍🏫	person-role
+PEOPLE_BODY	👨🏾‍🏫	person-role
+PEOPLE_BODY	👨🏿‍🏫	person-role
+PEOPLE_BODY	👩‍🏫	person-role
+PEOPLE_BODY	👩🏻‍🏫	person-role
+PEOPLE_BODY	👩🏼‍🏫	person-role
+PEOPLE_BODY	👩🏽‍🏫	person-role
+PEOPLE_BODY	👩🏾‍🏫	person-role
+PEOPLE_BODY	👩🏿‍🏫	person-role
+PEOPLE_BODY	🧑‍⚖️	person-role
+PEOPLE_BODY	🧑🏻‍⚖️	person-role
+PEOPLE_BODY	🧑🏼‍⚖️	person-role
+PEOPLE_BODY	🧑🏽‍⚖️	person-role
+PEOPLE_BODY	🧑🏾‍⚖️	person-role
+PEOPLE_BODY	🧑🏿‍⚖️	person-role
+PEOPLE_BODY	👨‍⚖️	person-role
+PEOPLE_BODY	👨🏻‍⚖️	person-role
+PEOPLE_BODY	👨🏼‍⚖️	person-role
+PEOPLE_BODY	👨🏽‍⚖️	person-role
+PEOPLE_BODY	👨🏾‍⚖️	person-role
+PEOPLE_BODY	👨🏿‍⚖️	person-role
+PEOPLE_BODY	👩‍⚖️	person-role
+PEOPLE_BODY	👩🏻‍⚖️	person-role
+PEOPLE_BODY	👩🏼‍⚖️	person-role
+PEOPLE_BODY	👩🏽‍⚖️	person-role
+PEOPLE_BODY	👩🏾‍⚖️	person-role
+PEOPLE_BODY	👩🏿‍⚖️	person-role
+PEOPLE_BODY	🧑‍🌾	person-role
+PEOPLE_BODY	🧑🏻‍🌾	person-role
+PEOPLE_BODY	🧑🏼‍🌾	person-role
+PEOPLE_BODY	🧑🏽‍🌾	person-role
+PEOPLE_BODY	🧑🏾‍🌾	person-role
+PEOPLE_BODY	🧑🏿‍🌾	person-role
+PEOPLE_BODY	👨‍🌾	person-role
+PEOPLE_BODY	👨🏻‍🌾	person-role
+PEOPLE_BODY	👨🏼‍🌾	person-role
+PEOPLE_BODY	👨🏽‍🌾	person-role
+PEOPLE_BODY	👨🏾‍🌾	person-role
+PEOPLE_BODY	👨🏿‍🌾	person-role
+PEOPLE_BODY	👩‍🌾	person-role
+PEOPLE_BODY	👩🏻‍🌾	person-role
+PEOPLE_BODY	👩🏼‍🌾	person-role
+PEOPLE_BODY	👩🏽‍🌾	person-role
+PEOPLE_BODY	👩🏾‍🌾	person-role
+PEOPLE_BODY	👩🏿‍🌾	person-role
+PEOPLE_BODY	🧑‍🍳	person-role
+PEOPLE_BODY	🧑🏻‍🍳	person-role
+PEOPLE_BODY	🧑🏼‍🍳	person-role
+PEOPLE_BODY	🧑🏽‍🍳	person-role
+PEOPLE_BODY	🧑🏾‍🍳	person-role
+PEOPLE_BODY	🧑🏿‍🍳	person-role
+PEOPLE_BODY	👨‍🍳	person-role
+PEOPLE_BODY	👨🏻‍🍳	person-role
+PEOPLE_BODY	👨🏼‍🍳	person-role
+PEOPLE_BODY	👨🏽‍🍳	person-role
+PEOPLE_BODY	👨🏾‍🍳	person-role
+PEOPLE_BODY	👨🏿‍🍳	person-role
+PEOPLE_BODY	👩‍🍳	person-role
+PEOPLE_BODY	👩🏻‍🍳	person-role
+PEOPLE_BODY	👩🏼‍🍳	person-role
+PEOPLE_BODY	👩🏽‍🍳	person-role
+PEOPLE_BODY	👩🏾‍🍳	person-role
+PEOPLE_BODY	👩🏿‍🍳	person-role
+PEOPLE_BODY	🧑‍🔧	person-role
+PEOPLE_BODY	🧑🏻‍🔧	person-role
+PEOPLE_BODY	🧑🏼‍🔧	person-role
+PEOPLE_BODY	🧑🏽‍🔧	person-role
+PEOPLE_BODY	🧑🏾‍🔧	person-role
+PEOPLE_BODY	🧑🏿‍🔧	person-role
+PEOPLE_BODY	👨‍🔧	person-role
+PEOPLE_BODY	👨🏻‍🔧	person-role
+PEOPLE_BODY	👨🏼‍🔧	person-role
+PEOPLE_BODY	👨🏽‍🔧	person-role
+PEOPLE_BODY	👨🏾‍🔧	person-role
+PEOPLE_BODY	👨🏿‍🔧	person-role
+PEOPLE_BODY	👩‍🔧	person-role
+PEOPLE_BODY	👩🏻‍🔧	person-role
+PEOPLE_BODY	👩🏼‍🔧	person-role
+PEOPLE_BODY	👩🏽‍🔧	person-role
+PEOPLE_BODY	👩🏾‍🔧	person-role
+PEOPLE_BODY	👩🏿‍🔧	person-role
+PEOPLE_BODY	🧑‍🏭	person-role
+PEOPLE_BODY	🧑🏻‍🏭	person-role
+PEOPLE_BODY	🧑🏼‍🏭	person-role
+PEOPLE_BODY	🧑🏽‍🏭	person-role
+PEOPLE_BODY	🧑🏾‍🏭	person-role
+PEOPLE_BODY	🧑🏿‍🏭	person-role
+PEOPLE_BODY	👨‍🏭	person-role
+PEOPLE_BODY	👨🏻‍🏭	person-role
+PEOPLE_BODY	👨🏼‍🏭	person-role
+PEOPLE_BODY	👨🏽‍🏭	person-role
+PEOPLE_BODY	👨🏾‍🏭	person-role
+PEOPLE_BODY	👨🏿‍🏭	person-role
+PEOPLE_BODY	👩‍🏭	person-role
+PEOPLE_BODY	👩🏻‍🏭	person-role
+PEOPLE_BODY	👩🏼‍🏭	person-role
+PEOPLE_BODY	👩🏽‍🏭	person-role
+PEOPLE_BODY	👩🏾‍🏭	person-role
+PEOPLE_BODY	👩🏿‍🏭	person-role
+PEOPLE_BODY	🧑‍💼	person-role
+PEOPLE_BODY	🧑🏻‍💼	person-role
+PEOPLE_BODY	🧑🏼‍💼	person-role
+PEOPLE_BODY	🧑🏽‍💼	person-role
+PEOPLE_BODY	🧑🏾‍💼	person-role
+PEOPLE_BODY	🧑🏿‍💼	person-role
+PEOPLE_BODY	👨‍💼	person-role
+PEOPLE_BODY	👨🏻‍💼	person-role
+PEOPLE_BODY	👨🏼‍💼	person-role
+PEOPLE_BODY	👨🏽‍💼	person-role
+PEOPLE_BODY	👨🏾‍💼	person-role
+PEOPLE_BODY	👨🏿‍💼	person-role
+PEOPLE_BODY	👩‍💼	person-role
+PEOPLE_BODY	👩🏻‍💼	person-role
+PEOPLE_BODY	👩🏼‍💼	person-role
+PEOPLE_BODY	👩🏽‍💼	person-role
+PEOPLE_BODY	👩🏾‍💼	person-role
+PEOPLE_BODY	👩🏿‍💼	person-role
+PEOPLE_BODY	🧑‍🔬	person-role
+PEOPLE_BODY	🧑🏻‍🔬	person-role
+PEOPLE_BODY	🧑🏼‍🔬	person-role
+PEOPLE_BODY	🧑🏽‍🔬	person-role
+PEOPLE_BODY	🧑🏾‍🔬	person-role
+PEOPLE_BODY	🧑🏿‍🔬	person-role
+PEOPLE_BODY	👨‍🔬	person-role
+PEOPLE_BODY	👨🏻‍🔬	person-role
+PEOPLE_BODY	👨🏼‍🔬	person-role
+PEOPLE_BODY	👨🏽‍🔬	person-role
+PEOPLE_BODY	👨🏾‍🔬	person-role
+PEOPLE_BODY	👨🏿‍🔬	person-role
+PEOPLE_BODY	👩‍🔬	person-role
+PEOPLE_BODY	👩🏻‍🔬	person-role
+PEOPLE_BODY	👩🏼‍🔬	person-role
+PEOPLE_BODY	👩🏽‍🔬	person-role
+PEOPLE_BODY	👩🏾‍🔬	person-role
+PEOPLE_BODY	👩🏿‍🔬	person-role
+PEOPLE_BODY	🧑‍💻	person-role
+PEOPLE_BODY	🧑🏻‍💻	person-role
+PEOPLE_BODY	🧑🏼‍💻	person-role
+PEOPLE_BODY	🧑🏽‍💻	person-role
+PEOPLE_BODY	🧑🏾‍💻	person-role
+PEOPLE_BODY	🧑🏿‍💻	person-role
+PEOPLE_BODY	👨‍💻	person-role
+PEOPLE_BODY	👨🏻‍💻	person-role
+PEOPLE_BODY	👨🏼‍💻	person-role
+PEOPLE_BODY	👨🏽‍💻	person-role
+PEOPLE_BODY	👨🏾‍💻	person-role
+PEOPLE_BODY	👨🏿‍💻	person-role
+PEOPLE_BODY	👩‍💻	person-role
+PEOPLE_BODY	👩🏻‍💻	person-role
+PEOPLE_BODY	👩🏼‍💻	person-role
+PEOPLE_BODY	👩🏽‍💻	person-role
+PEOPLE_BODY	👩🏾‍💻	person-role
+PEOPLE_BODY	👩🏿‍💻	person-role
+PEOPLE_BODY	🧑‍🎤	person-role
+PEOPLE_BODY	🧑🏻‍🎤	person-role
+PEOPLE_BODY	🧑🏼‍🎤	person-role
+PEOPLE_BODY	🧑🏽‍🎤	person-role
+PEOPLE_BODY	🧑🏾‍🎤	person-role
+PEOPLE_BODY	🧑🏿‍🎤	person-role
+PEOPLE_BODY	👨‍🎤	person-role
+PEOPLE_BODY	👨🏻‍🎤	person-role
+PEOPLE_BODY	👨🏼‍🎤	person-role
+PEOPLE_BODY	👨🏽‍🎤	person-role
+PEOPLE_BODY	👨🏾‍🎤	person-role
+PEOPLE_BODY	👨🏿‍🎤	person-role
+PEOPLE_BODY	👩‍🎤	person-role
+PEOPLE_BODY	👩🏻‍🎤	person-role
+PEOPLE_BODY	👩🏼‍🎤	person-role
+PEOPLE_BODY	👩🏽‍🎤	person-role
+PEOPLE_BODY	👩🏾‍🎤	person-role
+PEOPLE_BODY	👩🏿‍🎤	person-role
+PEOPLE_BODY	🧑‍🎨	person-role
+PEOPLE_BODY	🧑🏻‍🎨	person-role
+PEOPLE_BODY	🧑🏼‍🎨	person-role
+PEOPLE_BODY	🧑🏽‍🎨	person-role
+PEOPLE_BODY	🧑🏾‍🎨	person-role
+PEOPLE_BODY	🧑🏿‍🎨	person-role
+PEOPLE_BODY	👨‍🎨	person-role
+PEOPLE_BODY	👨🏻‍🎨	person-role
+PEOPLE_BODY	👨🏼‍🎨	person-role
+PEOPLE_BODY	👨🏽‍🎨	person-role
+PEOPLE_BODY	👨🏾‍🎨	person-role
+PEOPLE_BODY	👨🏿‍🎨	person-role
+PEOPLE_BODY	👩‍🎨	person-role
+PEOPLE_BODY	👩🏻‍🎨	person-role
+PEOPLE_BODY	👩🏼‍🎨	person-role
+PEOPLE_BODY	👩🏽‍🎨	person-role
+PEOPLE_BODY	👩🏾‍🎨	person-role
+PEOPLE_BODY	👩🏿‍🎨	person-role
+PEOPLE_BODY	🧑‍✈️	person-role
+PEOPLE_BODY	🧑🏻‍✈️	person-role
+PEOPLE_BODY	🧑🏼‍✈️	person-role
+PEOPLE_BODY	🧑🏽‍✈️	person-role
+PEOPLE_BODY	🧑🏾‍✈️	person-role
+PEOPLE_BODY	🧑🏿‍✈️	person-role
+PEOPLE_BODY	👨‍✈️	person-role
+PEOPLE_BODY	👨🏻‍✈️	person-role
+PEOPLE_BODY	👨🏼‍✈️	person-role
+PEOPLE_BODY	👨🏽‍✈️	person-role
+PEOPLE_BODY	👨🏾‍✈️	person-role
+PEOPLE_BODY	👨🏿‍✈️	person-role
+PEOPLE_BODY	👩‍✈️	person-role
+PEOPLE_BODY	👩🏻‍✈️	person-role
+PEOPLE_BODY	👩🏼‍✈️	person-role
+PEOPLE_BODY	👩🏽‍✈️	person-role
+PEOPLE_BODY	👩🏾‍✈️	person-role
+PEOPLE_BODY	👩🏿‍✈️	person-role
+PEOPLE_BODY	🧑‍🚀	person-role
+PEOPLE_BODY	🧑🏻‍🚀	person-role
+PEOPLE_BODY	🧑🏼‍🚀	person-role
+PEOPLE_BODY	🧑🏽‍🚀	person-role
+PEOPLE_BODY	🧑🏾‍🚀	person-role
+PEOPLE_BODY	🧑🏿‍🚀	person-role
+PEOPLE_BODY	👨‍🚀	person-role
+PEOPLE_BODY	👨🏻‍🚀	person-role
+PEOPLE_BODY	👨🏼‍🚀	person-role
+PEOPLE_BODY	👨🏽‍🚀	person-role
+PEOPLE_BODY	👨🏾‍🚀	person-role
+PEOPLE_BODY	👨🏿‍🚀	person-role
+PEOPLE_BODY	👩‍🚀	person-role
+PEOPLE_BODY	👩🏻‍🚀	person-role
+PEOPLE_BODY	👩🏼‍🚀	person-role
+PEOPLE_BODY	👩🏽‍🚀	person-role
+PEOPLE_BODY	👩🏾‍🚀	person-role
+PEOPLE_BODY	👩🏿‍🚀	person-role
+PEOPLE_BODY	🧑‍🚒	person-role
+PEOPLE_BODY	🧑🏻‍🚒	person-role
+PEOPLE_BODY	🧑🏼‍🚒	person-role
+PEOPLE_BODY	🧑🏽‍🚒	person-role
+PEOPLE_BODY	🧑🏾‍🚒	person-role
+PEOPLE_BODY	🧑🏿‍🚒	person-role
+PEOPLE_BODY	👨‍🚒	person-role
+PEOPLE_BODY	👨🏻‍🚒	person-role
+PEOPLE_BODY	👨🏼‍🚒	person-role
+PEOPLE_BODY	👨🏽‍🚒	person-role
+PEOPLE_BODY	👨🏾‍🚒	person-role
+PEOPLE_BODY	👨🏿‍🚒	person-role
+PEOPLE_BODY	👩‍🚒	person-role
+PEOPLE_BODY	👩🏻‍🚒	person-role
+PEOPLE_BODY	👩🏼‍🚒	person-role
+PEOPLE_BODY	👩🏽‍🚒	person-role
+PEOPLE_BODY	👩🏾‍🚒	person-role
+PEOPLE_BODY	👩🏿‍🚒	person-role
+PEOPLE_BODY	👮	person-role
+PEOPLE_BODY	👮🏻	person-role
+PEOPLE_BODY	👮🏼	person-role
+PEOPLE_BODY	👮🏽	person-role
+PEOPLE_BODY	👮🏾	person-role
+PEOPLE_BODY	👮🏿	person-role
+PEOPLE_BODY	👮‍♂️	person-role
+PEOPLE_BODY	👮🏻‍♂️	person-role
+PEOPLE_BODY	👮🏼‍♂️	person-role
+PEOPLE_BODY	👮🏽‍♂️	person-role
+PEOPLE_BODY	👮🏾‍♂️	person-role
+PEOPLE_BODY	👮🏿‍♂️	person-role
+PEOPLE_BODY	👮‍♀️	person-role
+PEOPLE_BODY	👮🏻‍♀️	person-role
+PEOPLE_BODY	👮🏼‍♀️	person-role
+PEOPLE_BODY	👮🏽‍♀️	person-role
+PEOPLE_BODY	👮🏾‍♀️	person-role
+PEOPLE_BODY	👮🏿‍♀️	person-role
+PEOPLE_BODY	🕵️	person-role
+PEOPLE_BODY	🕵🏻	person-role
+PEOPLE_BODY	🕵🏼	person-role
+PEOPLE_BODY	🕵🏽	person-role
+PEOPLE_BODY	🕵🏾	person-role
+PEOPLE_BODY	🕵🏿	person-role
+PEOPLE_BODY	🕵️‍♂️	person-role
+PEOPLE_BODY	🕵🏻‍♂️	person-role
+PEOPLE_BODY	🕵🏼‍♂️	person-role
+PEOPLE_BODY	🕵🏽‍♂️	person-role
+PEOPLE_BODY	🕵🏾‍♂️	person-role
+PEOPLE_BODY	🕵🏿‍♂️	person-role
+PEOPLE_BODY	🕵️‍♀️	person-role
+PEOPLE_BODY	🕵🏻‍♀️	person-role
+PEOPLE_BODY	🕵🏼‍♀️	person-role
+PEOPLE_BODY	🕵🏽‍♀️	person-role
+PEOPLE_BODY	🕵🏾‍♀️	person-role
+PEOPLE_BODY	🕵🏿‍♀️	person-role
+PEOPLE_BODY	💂	person-role
+PEOPLE_BODY	💂🏻	person-role
+PEOPLE_BODY	💂🏼	person-role
+PEOPLE_BODY	💂🏽	person-role
+PEOPLE_BODY	💂🏾	person-role
+PEOPLE_BODY	💂🏿	person-role
+PEOPLE_BODY	💂‍♂️	person-role
+PEOPLE_BODY	💂🏻‍♂️	person-role
+PEOPLE_BODY	💂🏼‍♂️	person-role
+PEOPLE_BODY	💂🏽‍♂️	person-role
+PEOPLE_BODY	💂🏾‍♂️	person-role
+PEOPLE_BODY	💂🏿‍♂️	person-role
+PEOPLE_BODY	💂‍♀️	person-role
+PEOPLE_BODY	💂🏻‍♀️	person-role
+PEOPLE_BODY	💂🏼‍♀️	person-role
+PEOPLE_BODY	💂🏽‍♀️	person-role
+PEOPLE_BODY	💂🏾‍♀️	person-role
+PEOPLE_BODY	💂🏿‍♀️	person-role
+PEOPLE_BODY	🥷	person-role
+PEOPLE_BODY	🥷🏻	person-role
+PEOPLE_BODY	🥷🏼	person-role
+PEOPLE_BODY	🥷🏽	person-role
+PEOPLE_BODY	🥷🏾	person-role
+PEOPLE_BODY	🥷🏿	person-role
+PEOPLE_BODY	👷	person-role
+PEOPLE_BODY	👷🏻	person-role
+PEOPLE_BODY	👷🏼	person-role
+PEOPLE_BODY	👷🏽	person-role
+PEOPLE_BODY	👷🏾	person-role
+PEOPLE_BODY	👷🏿	person-role
+PEOPLE_BODY	👷‍♂️	person-role
+PEOPLE_BODY	👷🏻‍♂️	person-role
+PEOPLE_BODY	👷🏼‍♂️	person-role
+PEOPLE_BODY	👷🏽‍♂️	person-role
+PEOPLE_BODY	👷🏾‍♂️	person-role
+PEOPLE_BODY	👷🏿‍♂️	person-role
+PEOPLE_BODY	👷‍♀️	person-role
+PEOPLE_BODY	👷🏻‍♀️	person-role
+PEOPLE_BODY	👷🏼‍♀️	person-role
+PEOPLE_BODY	👷🏽‍♀️	person-role
+PEOPLE_BODY	👷🏾‍♀️	person-role
+PEOPLE_BODY	👷🏿‍♀️	person-role
+PEOPLE_BODY	🫅	person-role
+PEOPLE_BODY	🫅🏻	person-role
+PEOPLE_BODY	🫅🏼	person-role
+PEOPLE_BODY	🫅🏽	person-role
+PEOPLE_BODY	🫅🏾	person-role
+PEOPLE_BODY	🫅🏿	person-role
+PEOPLE_BODY	🤴	person-role
+PEOPLE_BODY	🤴🏻	person-role
+PEOPLE_BODY	🤴🏼	person-role
+PEOPLE_BODY	🤴🏽	person-role
+PEOPLE_BODY	🤴🏾	person-role
+PEOPLE_BODY	🤴🏿	person-role
+PEOPLE_BODY	👸	person-role
+PEOPLE_BODY	👸🏻	person-role
+PEOPLE_BODY	👸🏼	person-role
+PEOPLE_BODY	👸🏽	person-role
+PEOPLE_BODY	👸🏾	person-role
+PEOPLE_BODY	👸🏿	person-role
+PEOPLE_BODY	👳	person-role
+PEOPLE_BODY	👳🏻	person-role
+PEOPLE_BODY	👳🏼	person-role
+PEOPLE_BODY	👳🏽	person-role
+PEOPLE_BODY	👳🏾	person-role
+PEOPLE_BODY	👳🏿	person-role
+PEOPLE_BODY	👳‍♂️	person-role
+PEOPLE_BODY	👳🏻‍♂️	person-role
+PEOPLE_BODY	👳🏼‍♂️	person-role
+PEOPLE_BODY	👳🏽‍♂️	person-role
+PEOPLE_BODY	👳🏾‍♂️	person-role
+PEOPLE_BODY	👳🏿‍♂️	person-role
+PEOPLE_BODY	👳‍♀️	person-role
+PEOPLE_BODY	👳🏻‍♀️	person-role
+PEOPLE_BODY	👳🏼‍♀️	person-role
+PEOPLE_BODY	👳🏽‍♀️	person-role
+PEOPLE_BODY	👳🏾‍♀️	person-role
+PEOPLE_BODY	👳🏿‍♀️	person-role
+PEOPLE_BODY	👲	person-role
+PEOPLE_BODY	👲🏻	person-role
+PEOPLE_BODY	👲🏼	person-role
+PEOPLE_BODY	👲🏽	person-role
+PEOPLE_BODY	👲🏾	person-role
+PEOPLE_BODY	👲🏿	person-role
+PEOPLE_BODY	🧕	person-role
+PEOPLE_BODY	🧕🏻	person-role
+PEOPLE_BODY	🧕🏼	person-role
+PEOPLE_BODY	🧕🏽	person-role
+PEOPLE_BODY	🧕🏾	person-role
+PEOPLE_BODY	🧕🏿	person-role
+PEOPLE_BODY	🤵	person-role
+PEOPLE_BODY	🤵🏻	person-role
+PEOPLE_BODY	🤵🏼	person-role
+PEOPLE_BODY	🤵🏽	person-role
+PEOPLE_BODY	🤵🏾	person-role
+PEOPLE_BODY	🤵🏿	person-role
+PEOPLE_BODY	🤵‍♂️	person-role
+PEOPLE_BODY	🤵🏻‍♂️	person-role
+PEOPLE_BODY	🤵🏼‍♂️	person-role
+PEOPLE_BODY	🤵🏽‍♂️	person-role
+PEOPLE_BODY	🤵🏾‍♂️	person-role
+PEOPLE_BODY	🤵🏿‍♂️	person-role
+PEOPLE_BODY	🤵‍♀️	person-role
+PEOPLE_BODY	🤵🏻‍♀️	person-role
+PEOPLE_BODY	🤵🏼‍♀️	person-role
+PEOPLE_BODY	🤵🏽‍♀️	person-role
+PEOPLE_BODY	🤵🏾‍♀️	person-role
+PEOPLE_BODY	🤵🏿‍♀️	person-role
+PEOPLE_BODY	👰	person-role
+PEOPLE_BODY	👰🏻	person-role
+PEOPLE_BODY	👰🏼	person-role
+PEOPLE_BODY	👰🏽	person-role
+PEOPLE_BODY	👰🏾	person-role
+PEOPLE_BODY	👰🏿	person-role
+PEOPLE_BODY	👰‍♂️	person-role
+PEOPLE_BODY	👰🏻‍♂️	person-role
+PEOPLE_BODY	👰🏼‍♂️	person-role
+PEOPLE_BODY	👰🏽‍♂️	person-role
+PEOPLE_BODY	👰🏾‍♂️	person-role
+PEOPLE_BODY	👰🏿‍♂️	person-role
+PEOPLE_BODY	👰‍♀️	person-role
+PEOPLE_BODY	👰🏻‍♀️	person-role
+PEOPLE_BODY	👰🏼‍♀️	person-role
+PEOPLE_BODY	👰🏽‍♀️	person-role
+PEOPLE_BODY	👰🏾‍♀️	person-role
+PEOPLE_BODY	👰🏿‍♀️	person-role
+PEOPLE_BODY	🤰	person-role
+PEOPLE_BODY	🤰🏻	person-role
+PEOPLE_BODY	🤰🏼	person-role
+PEOPLE_BODY	🤰🏽	person-role
+PEOPLE_BODY	🤰🏾	person-role
+PEOPLE_BODY	🤰🏿	person-role
+PEOPLE_BODY	🫃	person-role
+PEOPLE_BODY	🫃🏻	person-role
+PEOPLE_BODY	🫃🏼	person-role
+PEOPLE_BODY	🫃🏽	person-role
+PEOPLE_BODY	🫃🏾	person-role
+PEOPLE_BODY	🫃🏿	person-role
+PEOPLE_BODY	🫄	person-role
+PEOPLE_BODY	🫄🏻	person-role
+PEOPLE_BODY	🫄🏼	person-role
+PEOPLE_BODY	🫄🏽	person-role
+PEOPLE_BODY	🫄🏾	person-role
+PEOPLE_BODY	🫄🏿	person-role
+PEOPLE_BODY	🤱	person-role
+PEOPLE_BODY	🤱🏻	person-role
+PEOPLE_BODY	🤱🏼	person-role
+PEOPLE_BODY	🤱🏽	person-role
+PEOPLE_BODY	🤱🏾	person-role
+PEOPLE_BODY	🤱🏿	person-role
+PEOPLE_BODY	👩‍🍼	person-role
+PEOPLE_BODY	👩🏻‍🍼	person-role
+PEOPLE_BODY	👩🏼‍🍼	person-role
+PEOPLE_BODY	👩🏽‍🍼	person-role
+PEOPLE_BODY	👩🏾‍🍼	person-role
+PEOPLE_BODY	👩🏿‍🍼	person-role
+PEOPLE_BODY	👨‍🍼	person-role
+PEOPLE_BODY	👨🏻‍🍼	person-role
+PEOPLE_BODY	👨🏼‍🍼	person-role
+PEOPLE_BODY	👨🏽‍🍼	person-role
+PEOPLE_BODY	👨🏾‍🍼	person-role
+PEOPLE_BODY	👨🏿‍🍼	person-role
+PEOPLE_BODY	🧑‍🍼	person-role
+PEOPLE_BODY	🧑🏻‍🍼	person-role
+PEOPLE_BODY	🧑🏼‍🍼	person-role
+PEOPLE_BODY	🧑🏽‍🍼	person-role
+PEOPLE_BODY	🧑🏾‍🍼	person-role
+PEOPLE_BODY	🧑🏿‍🍼	person-role
+PEOPLE_BODY	👼	person-fantasy
+PEOPLE_BODY	👼🏻	person-fantasy
+PEOPLE_BODY	👼🏼	person-fantasy
+PEOPLE_BODY	👼🏽	person-fantasy
+PEOPLE_BODY	👼🏾	person-fantasy
+PEOPLE_BODY	👼🏿	person-fantasy
+PEOPLE_BODY	🎅	person-fantasy
+PEOPLE_BODY	🎅🏻	person-fantasy
+PEOPLE_BODY	🎅🏼	person-fantasy
+PEOPLE_BODY	🎅🏽	person-fantasy
+PEOPLE_BODY	🎅🏾	person-fantasy
+PEOPLE_BODY	🎅🏿	person-fantasy
+PEOPLE_BODY	🤶	person-fantasy
+PEOPLE_BODY	🤶🏻	person-fantasy
+PEOPLE_BODY	🤶🏼	person-fantasy
+PEOPLE_BODY	🤶🏽	person-fantasy
+PEOPLE_BODY	🤶🏾	person-fantasy
+PEOPLE_BODY	🤶🏿	person-fantasy
+PEOPLE_BODY	🧑‍🎄	person-fantasy
+PEOPLE_BODY	🧑🏻‍🎄	person-fantasy
+PEOPLE_BODY	🧑🏼‍🎄	person-fantasy
+PEOPLE_BODY	🧑🏽‍🎄	person-fantasy
+PEOPLE_BODY	🧑🏾‍🎄	person-fantasy
+PEOPLE_BODY	🧑🏿‍🎄	person-fantasy
+PEOPLE_BODY	🦸	person-fantasy
+PEOPLE_BODY	🦸🏻	person-fantasy
+PEOPLE_BODY	🦸🏼	person-fantasy
+PEOPLE_BODY	🦸🏽	person-fantasy
+PEOPLE_BODY	🦸🏾	person-fantasy
+PEOPLE_BODY	🦸🏿	person-fantasy
+PEOPLE_BODY	🦸‍♂️	person-fantasy
+PEOPLE_BODY	🦸🏻‍♂️	person-fantasy
+PEOPLE_BODY	🦸🏼‍♂️	person-fantasy
+PEOPLE_BODY	🦸🏽‍♂️	person-fantasy
+PEOPLE_BODY	🦸🏾‍♂️	person-fantasy
+PEOPLE_BODY	🦸🏿‍♂️	person-fantasy
+PEOPLE_BODY	🦸‍♀️	person-fantasy
+PEOPLE_BODY	🦸🏻‍♀️	person-fantasy
+PEOPLE_BODY	🦸🏼‍♀️	person-fantasy
+PEOPLE_BODY	🦸🏽‍♀️	person-fantasy
+PEOPLE_BODY	🦸🏾‍♀️	person-fantasy
+PEOPLE_BODY	🦸🏿‍♀️	person-fantasy
+PEOPLE_BODY	🦹	person-fantasy
+PEOPLE_BODY	🦹🏻	person-fantasy
+PEOPLE_BODY	🦹🏼	person-fantasy
+PEOPLE_BODY	🦹🏽	person-fantasy
+PEOPLE_BODY	🦹🏾	person-fantasy
+PEOPLE_BODY	🦹🏿	person-fantasy
+PEOPLE_BODY	🦹‍♂️	person-fantasy
+PEOPLE_BODY	🦹🏻‍♂️	person-fantasy
+PEOPLE_BODY	🦹🏼‍♂️	person-fantasy
+PEOPLE_BODY	🦹🏽‍♂️	person-fantasy
+PEOPLE_BODY	🦹🏾‍♂️	person-fantasy
+PEOPLE_BODY	🦹🏿‍♂️	person-fantasy
+PEOPLE_BODY	🦹‍♀️	person-fantasy
+PEOPLE_BODY	🦹🏻‍♀️	person-fantasy
+PEOPLE_BODY	🦹🏼‍♀️	person-fantasy
+PEOPLE_BODY	🦹🏽‍♀️	person-fantasy
+PEOPLE_BODY	🦹🏾‍♀️	person-fantasy
+PEOPLE_BODY	🦹🏿‍♀️	person-fantasy
+PEOPLE_BODY	🧙	person-fantasy
+PEOPLE_BODY	🧙🏻	person-fantasy
+PEOPLE_BODY	🧙🏼	person-fantasy
+PEOPLE_BODY	🧙🏽	person-fantasy
+PEOPLE_BODY	🧙🏾	person-fantasy
+PEOPLE_BODY	🧙🏿	person-fantasy
+PEOPLE_BODY	🧙‍♂️	person-fantasy
+PEOPLE_BODY	🧙🏻‍♂️	person-fantasy
+PEOPLE_BODY	🧙🏼‍♂️	person-fantasy
+PEOPLE_BODY	🧙🏽‍♂️	person-fantasy
+PEOPLE_BODY	🧙🏾‍♂️	person-fantasy
+PEOPLE_BODY	🧙🏿‍♂️	person-fantasy
+PEOPLE_BODY	🧙‍♀️	person-fantasy
+PEOPLE_BODY	🧙🏻‍♀️	person-fantasy
+PEOPLE_BODY	🧙🏼‍♀️	person-fantasy
+PEOPLE_BODY	🧙🏽‍♀️	person-fantasy
+PEOPLE_BODY	🧙🏾‍♀️	person-fantasy
+PEOPLE_BODY	🧙🏿‍♀️	person-fantasy
+PEOPLE_BODY	🧚	person-fantasy
+PEOPLE_BODY	🧚🏻	person-fantasy
+PEOPLE_BODY	🧚🏼	person-fantasy
+PEOPLE_BODY	🧚🏽	person-fantasy
+PEOPLE_BODY	🧚🏾	person-fantasy
+PEOPLE_BODY	🧚🏿	person-fantasy
+PEOPLE_BODY	🧚‍♂️	person-fantasy
+PEOPLE_BODY	🧚🏻‍♂️	person-fantasy
+PEOPLE_BODY	🧚🏼‍♂️	person-fantasy
+PEOPLE_BODY	🧚🏽‍♂️	person-fantasy
+PEOPLE_BODY	🧚🏾‍♂️	person-fantasy
+PEOPLE_BODY	🧚🏿‍♂️	person-fantasy
+PEOPLE_BODY	🧚‍♀️	person-fantasy
+PEOPLE_BODY	🧚🏻‍♀️	person-fantasy
+PEOPLE_BODY	🧚🏼‍♀️	person-fantasy
+PEOPLE_BODY	🧚🏽‍♀️	person-fantasy
+PEOPLE_BODY	🧚🏾‍♀️	person-fantasy
+PEOPLE_BODY	🧚🏿‍♀️	person-fantasy
+PEOPLE_BODY	🧛	person-fantasy
+PEOPLE_BODY	🧛🏻	person-fantasy
+PEOPLE_BODY	🧛🏼	person-fantasy
+PEOPLE_BODY	🧛🏽	person-fantasy
+PEOPLE_BODY	🧛🏾	person-fantasy
+PEOPLE_BODY	🧛🏿	person-fantasy
+PEOPLE_BODY	🧛‍♂️	person-fantasy
+PEOPLE_BODY	🧛🏻‍♂️	person-fantasy
+PEOPLE_BODY	🧛🏼‍♂️	person-fantasy
+PEOPLE_BODY	🧛🏽‍♂️	person-fantasy
+PEOPLE_BODY	🧛🏾‍♂️	person-fantasy
+PEOPLE_BODY	🧛🏿‍♂️	person-fantasy
+PEOPLE_BODY	🧛‍♀️	person-fantasy
+PEOPLE_BODY	🧛🏻‍♀️	person-fantasy
+PEOPLE_BODY	🧛🏼‍♀️	person-fantasy
+PEOPLE_BODY	🧛🏽‍♀️	person-fantasy
+PEOPLE_BODY	🧛🏾‍♀️	person-fantasy
+PEOPLE_BODY	🧛🏿‍♀️	person-fantasy
+PEOPLE_BODY	🧜	person-fantasy
+PEOPLE_BODY	🧜🏻	person-fantasy
+PEOPLE_BODY	🧜🏼	person-fantasy
+PEOPLE_BODY	🧜🏽	person-fantasy
+PEOPLE_BODY	🧜🏾	person-fantasy
+PEOPLE_BODY	🧜🏿	person-fantasy
+PEOPLE_BODY	🧜‍♂️	person-fantasy
+PEOPLE_BODY	🧜🏻‍♂️	person-fantasy
+PEOPLE_BODY	🧜🏼‍♂️	person-fantasy
+PEOPLE_BODY	🧜🏽‍♂️	person-fantasy
+PEOPLE_BODY	🧜🏾‍♂️	person-fantasy
+PEOPLE_BODY	🧜🏿‍♂️	person-fantasy
+PEOPLE_BODY	🧜‍♀️	person-fantasy
+PEOPLE_BODY	🧜🏻‍♀️	person-fantasy
+PEOPLE_BODY	🧜🏼‍♀️	person-fantasy
+PEOPLE_BODY	🧜🏽‍♀️	person-fantasy
+PEOPLE_BODY	🧜🏾‍♀️	person-fantasy
+PEOPLE_BODY	🧜🏿‍♀️	person-fantasy
+PEOPLE_BODY	🧝	person-fantasy
+PEOPLE_BODY	🧝🏻	person-fantasy
+PEOPLE_BODY	🧝🏼	person-fantasy
+PEOPLE_BODY	🧝🏽	person-fantasy
+PEOPLE_BODY	🧝🏾	person-fantasy
+PEOPLE_BODY	🧝🏿	person-fantasy
+PEOPLE_BODY	🧝‍♂️	person-fantasy
+PEOPLE_BODY	🧝🏻‍♂️	person-fantasy
+PEOPLE_BODY	🧝🏼‍♂️	person-fantasy
+PEOPLE_BODY	🧝🏽‍♂️	person-fantasy
+PEOPLE_BODY	🧝🏾‍♂️	person-fantasy
+PEOPLE_BODY	🧝🏿‍♂️	person-fantasy
+PEOPLE_BODY	🧝‍♀️	person-fantasy
+PEOPLE_BODY	🧝🏻‍♀️	person-fantasy
+PEOPLE_BODY	🧝🏼‍♀️	person-fantasy
+PEOPLE_BODY	🧝🏽‍♀️	person-fantasy
+PEOPLE_BODY	🧝🏾‍♀️	person-fantasy
+PEOPLE_BODY	🧝🏿‍♀️	person-fantasy
+PEOPLE_BODY	🧞	person-fantasy
+PEOPLE_BODY	🧞‍♂️	person-fantasy
+PEOPLE_BODY	🧞‍♀️	person-fantasy
+PEOPLE_BODY	🧟	person-fantasy
+PEOPLE_BODY	🧟‍♂️	person-fantasy
+PEOPLE_BODY	🧟‍♀️	person-fantasy
+PEOPLE_BODY	🧌	person-fantasy
+PEOPLE_BODY	🫈	person-fantasy
+PEOPLE_BODY	💆	person-activity
+PEOPLE_BODY	💆🏻	person-activity
+PEOPLE_BODY	💆🏼	person-activity
+PEOPLE_BODY	💆🏽	person-activity
+PEOPLE_BODY	💆🏾	person-activity
+PEOPLE_BODY	💆🏿	person-activity
+PEOPLE_BODY	💆‍♂️	person-activity
+PEOPLE_BODY	💆🏻‍♂️	person-activity
+PEOPLE_BODY	💆🏼‍♂️	person-activity
+PEOPLE_BODY	💆🏽‍♂️	person-activity
+PEOPLE_BODY	💆🏾‍♂️	person-activity
+PEOPLE_BODY	💆🏿‍♂️	person-activity
+PEOPLE_BODY	💆‍♀️	person-activity
+PEOPLE_BODY	💆🏻‍♀️	person-activity
+PEOPLE_BODY	💆🏼‍♀️	person-activity
+PEOPLE_BODY	💆🏽‍♀️	person-activity
+PEOPLE_BODY	💆🏾‍♀️	person-activity
+PEOPLE_BODY	💆🏿‍♀️	person-activity
+PEOPLE_BODY	💇	person-activity
+PEOPLE_BODY	💇🏻	person-activity
+PEOPLE_BODY	💇🏼	person-activity
+PEOPLE_BODY	💇🏽	person-activity
+PEOPLE_BODY	💇🏾	person-activity
+PEOPLE_BODY	💇🏿	person-activity
+PEOPLE_BODY	💇‍♂️	person-activity
+PEOPLE_BODY	💇🏻‍♂️	person-activity
+PEOPLE_BODY	💇🏼‍♂️	person-activity
+PEOPLE_BODY	💇🏽‍♂️	person-activity
+PEOPLE_BODY	💇🏾‍♂️	person-activity
+PEOPLE_BODY	💇🏿‍♂️	person-activity
+PEOPLE_BODY	💇‍♀️	person-activity
+PEOPLE_BODY	💇🏻‍♀️	person-activity
+PEOPLE_BODY	💇🏼‍♀️	person-activity
+PEOPLE_BODY	💇🏽‍♀️	person-activity
+PEOPLE_BODY	💇🏾‍♀️	person-activity
+PEOPLE_BODY	💇🏿‍♀️	person-activity
+PEOPLE_BODY	🚶	person-activity
+PEOPLE_BODY	🚶🏻	person-activity
+PEOPLE_BODY	🚶🏼	person-activity
+PEOPLE_BODY	🚶🏽	person-activity
+PEOPLE_BODY	🚶🏾	person-activity
+PEOPLE_BODY	🚶🏿	person-activity
+PEOPLE_BODY	🚶‍♂️	person-activity
+PEOPLE_BODY	🚶🏻‍♂️	person-activity
+PEOPLE_BODY	🚶🏼‍♂️	person-activity
+PEOPLE_BODY	🚶🏽‍♂️	person-activity
+PEOPLE_BODY	🚶🏾‍♂️	person-activity
+PEOPLE_BODY	🚶🏿‍♂️	person-activity
+PEOPLE_BODY	🚶‍♀️	person-activity
+PEOPLE_BODY	🚶🏻‍♀️	person-activity
+PEOPLE_BODY	🚶🏼‍♀️	person-activity
+PEOPLE_BODY	🚶🏽‍♀️	person-activity
+PEOPLE_BODY	🚶🏾‍♀️	person-activity
+PEOPLE_BODY	🚶🏿‍♀️	person-activity
+PEOPLE_BODY	🚶‍➡️	person-activity
+PEOPLE_BODY	🚶🏻‍➡️	person-activity
+PEOPLE_BODY	🚶🏼‍➡️	person-activity
+PEOPLE_BODY	🚶🏽‍➡️	person-activity
+PEOPLE_BODY	🚶🏾‍➡️	person-activity
+PEOPLE_BODY	🚶🏿‍➡️	person-activity
+PEOPLE_BODY	🚶‍♀️‍➡️	person-activity
+PEOPLE_BODY	🚶🏻‍♀️‍➡️	person-activity
+PEOPLE_BODY	🚶🏼‍♀️‍➡️	person-activity
+PEOPLE_BODY	🚶🏽‍♀️‍➡️	person-activity
+PEOPLE_BODY	🚶🏾‍♀️‍➡️	person-activity
+PEOPLE_BODY	🚶🏿‍♀️‍➡️	person-activity
+PEOPLE_BODY	🚶‍♂️‍➡️	person-activity
+PEOPLE_BODY	🚶🏻‍♂️‍➡️	person-activity
+PEOPLE_BODY	🚶🏼‍♂️‍➡️	person-activity
+PEOPLE_BODY	🚶🏽‍♂️‍➡️	person-activity
+PEOPLE_BODY	🚶🏾‍♂️‍➡️	person-activity
+PEOPLE_BODY	🚶🏿‍♂️‍➡️	person-activity
+PEOPLE_BODY	🧍	person-activity
+PEOPLE_BODY	🧍🏻	person-activity
+PEOPLE_BODY	🧍🏼	person-activity
+PEOPLE_BODY	🧍🏽	person-activity
+PEOPLE_BODY	🧍🏾	person-activity
+PEOPLE_BODY	🧍🏿	person-activity
+PEOPLE_BODY	🧍‍♂️	person-activity
+PEOPLE_BODY	🧍🏻‍♂️	person-activity
+PEOPLE_BODY	🧍🏼‍♂️	person-activity
+PEOPLE_BODY	🧍🏽‍♂️	person-activity
+PEOPLE_BODY	🧍🏾‍♂️	person-activity
+PEOPLE_BODY	🧍🏿‍♂️	person-activity
+PEOPLE_BODY	🧍‍♀️	person-activity
+PEOPLE_BODY	🧍🏻‍♀️	person-activity
+PEOPLE_BODY	🧍🏼‍♀️	person-activity
+PEOPLE_BODY	🧍🏽‍♀️	person-activity
+PEOPLE_BODY	🧍🏾‍♀️	person-activity
+PEOPLE_BODY	🧍🏿‍♀️	person-activity
+PEOPLE_BODY	🧎	person-activity
+PEOPLE_BODY	🧎🏻	person-activity
+PEOPLE_BODY	🧎🏼	person-activity
+PEOPLE_BODY	🧎🏽	person-activity
+PEOPLE_BODY	🧎🏾	person-activity
+PEOPLE_BODY	🧎🏿	person-activity
+PEOPLE_BODY	🧎‍♂️	person-activity
+PEOPLE_BODY	🧎🏻‍♂️	person-activity
+PEOPLE_BODY	🧎🏼‍♂️	person-activity
+PEOPLE_BODY	🧎🏽‍♂️	person-activity
+PEOPLE_BODY	🧎🏾‍♂️	person-activity
+PEOPLE_BODY	🧎🏿‍♂️	person-activity
+PEOPLE_BODY	🧎‍♀️	person-activity
+PEOPLE_BODY	🧎🏻‍♀️	person-activity
+PEOPLE_BODY	🧎🏼‍♀️	person-activity
+PEOPLE_BODY	🧎🏽‍♀️	person-activity
+PEOPLE_BODY	🧎🏾‍♀️	person-activity
+PEOPLE_BODY	🧎🏿‍♀️	person-activity
+PEOPLE_BODY	🧎‍➡️	person-activity
+PEOPLE_BODY	🧎🏻‍➡️	person-activity
+PEOPLE_BODY	🧎🏼‍➡️	person-activity
+PEOPLE_BODY	🧎🏽‍➡️	person-activity
+PEOPLE_BODY	🧎🏾‍➡️	person-activity
+PEOPLE_BODY	🧎🏿‍➡️	person-activity
+PEOPLE_BODY	🧎‍♀️‍➡️	person-activity
+PEOPLE_BODY	🧎🏻‍♀️‍➡️	person-activity
+PEOPLE_BODY	🧎🏼‍♀️‍➡️	person-activity
+PEOPLE_BODY	🧎🏽‍♀️‍➡️	person-activity
+PEOPLE_BODY	🧎🏾‍♀️‍➡️	person-activity
+PEOPLE_BODY	🧎🏿‍♀️‍➡️	person-activity
+PEOPLE_BODY	🧎‍♂️‍➡️	person-activity
+PEOPLE_BODY	🧎🏻‍♂️‍➡️	person-activity
+PEOPLE_BODY	🧎🏼‍♂️‍➡️	person-activity
+PEOPLE_BODY	🧎🏽‍♂️‍➡️	person-activity
+PEOPLE_BODY	🧎🏾‍♂️‍➡️	person-activity
+PEOPLE_BODY	🧎🏿‍♂️‍➡️	person-activity
+PEOPLE_BODY	🧑‍🦯	person-activity
+PEOPLE_BODY	🧑🏻‍🦯	person-activity
+PEOPLE_BODY	🧑🏼‍🦯	person-activity
+PEOPLE_BODY	🧑🏽‍🦯	person-activity
+PEOPLE_BODY	🧑🏾‍🦯	person-activity
+PEOPLE_BODY	🧑🏿‍🦯	person-activity
+PEOPLE_BODY	🧑‍🦯‍➡️	person-activity
+PEOPLE_BODY	🧑🏻‍🦯‍➡️	person-activity
+PEOPLE_BODY	🧑🏼‍🦯‍➡️	person-activity
+PEOPLE_BODY	🧑🏽‍🦯‍➡️	person-activity
+PEOPLE_BODY	🧑🏾‍🦯‍➡️	person-activity
+PEOPLE_BODY	🧑🏿‍🦯‍➡️	person-activity
+PEOPLE_BODY	👨‍🦯	person-activity
+PEOPLE_BODY	👨🏻‍🦯	person-activity
+PEOPLE_BODY	👨🏼‍🦯	person-activity
+PEOPLE_BODY	👨🏽‍🦯	person-activity
+PEOPLE_BODY	👨🏾‍🦯	person-activity
+PEOPLE_BODY	👨🏿‍🦯	person-activity
+PEOPLE_BODY	👨‍🦯‍➡️	person-activity
+PEOPLE_BODY	👨🏻‍🦯‍➡️	person-activity
+PEOPLE_BODY	👨🏼‍🦯‍➡️	person-activity
+PEOPLE_BODY	👨🏽‍🦯‍➡️	person-activity
+PEOPLE_BODY	👨🏾‍🦯‍➡️	person-activity
+PEOPLE_BODY	👨🏿‍🦯‍➡️	person-activity
+PEOPLE_BODY	👩‍🦯	person-activity
+PEOPLE_BODY	👩🏻‍🦯	person-activity
+PEOPLE_BODY	👩🏼‍🦯	person-activity
+PEOPLE_BODY	👩🏽‍🦯	person-activity
+PEOPLE_BODY	👩🏾‍🦯	person-activity
+PEOPLE_BODY	👩🏿‍🦯	person-activity
+PEOPLE_BODY	👩‍🦯‍➡️	person-activity
+PEOPLE_BODY	👩🏻‍🦯‍➡️	person-activity
+PEOPLE_BODY	👩🏼‍🦯‍➡️	person-activity
+PEOPLE_BODY	👩🏽‍🦯‍➡️	person-activity
+PEOPLE_BODY	👩🏾‍🦯‍➡️	person-activity
+PEOPLE_BODY	👩🏿‍🦯‍➡️	person-activity
+PEOPLE_BODY	🧑‍🦼	person-activity
+PEOPLE_BODY	🧑🏻‍🦼	person-activity
+PEOPLE_BODY	🧑🏼‍🦼	person-activity
+PEOPLE_BODY	🧑🏽‍🦼	person-activity
+PEOPLE_BODY	🧑🏾‍🦼	person-activity
+PEOPLE_BODY	🧑🏿‍🦼	person-activity
+PEOPLE_BODY	🧑‍🦼‍➡️	person-activity
+PEOPLE_BODY	🧑🏻‍🦼‍➡️	person-activity
+PEOPLE_BODY	🧑🏼‍🦼‍➡️	person-activity
+PEOPLE_BODY	🧑🏽‍🦼‍➡️	person-activity
+PEOPLE_BODY	🧑🏾‍🦼‍➡️	person-activity
+PEOPLE_BODY	🧑🏿‍🦼‍➡️	person-activity
+PEOPLE_BODY	👨‍🦼	person-activity
+PEOPLE_BODY	👨🏻‍🦼	person-activity
+PEOPLE_BODY	👨🏼‍🦼	person-activity
+PEOPLE_BODY	👨🏽‍🦼	person-activity
+PEOPLE_BODY	👨🏾‍🦼	person-activity
+PEOPLE_BODY	👨🏿‍🦼	person-activity
+PEOPLE_BODY	👨‍🦼‍➡️	person-activity
+PEOPLE_BODY	👨🏻‍🦼‍➡️	person-activity
+PEOPLE_BODY	👨🏼‍🦼‍➡️	person-activity
+PEOPLE_BODY	👨🏽‍🦼‍➡️	person-activity
+PEOPLE_BODY	👨🏾‍🦼‍➡️	person-activity
+PEOPLE_BODY	👨🏿‍🦼‍➡️	person-activity
+PEOPLE_BODY	👩‍🦼	person-activity
+PEOPLE_BODY	👩🏻‍🦼	person-activity
+PEOPLE_BODY	👩🏼‍🦼	person-activity
+PEOPLE_BODY	👩🏽‍🦼	person-activity
+PEOPLE_BODY	👩🏾‍🦼	person-activity
+PEOPLE_BODY	👩🏿‍🦼	person-activity
+PEOPLE_BODY	👩‍🦼‍➡️	person-activity
+PEOPLE_BODY	👩🏻‍🦼‍➡️	person-activity
+PEOPLE_BODY	👩🏼‍🦼‍➡️	person-activity
+PEOPLE_BODY	👩🏽‍🦼‍➡️	person-activity
+PEOPLE_BODY	👩🏾‍🦼‍➡️	person-activity
+PEOPLE_BODY	👩🏿‍🦼‍➡️	person-activity
+PEOPLE_BODY	🧑‍🦽	person-activity
+PEOPLE_BODY	🧑🏻‍🦽	person-activity
+PEOPLE_BODY	🧑🏼‍🦽	person-activity
+PEOPLE_BODY	🧑🏽‍🦽	person-activity
+PEOPLE_BODY	🧑🏾‍🦽	person-activity
+PEOPLE_BODY	🧑🏿‍🦽	person-activity
+PEOPLE_BODY	🧑‍🦽‍➡️	person-activity
+PEOPLE_BODY	🧑🏻‍🦽‍➡️	person-activity
+PEOPLE_BODY	🧑🏼‍🦽‍➡️	person-activity
+PEOPLE_BODY	🧑🏽‍🦽‍➡️	person-activity
+PEOPLE_BODY	🧑🏾‍🦽‍➡️	person-activity
+PEOPLE_BODY	🧑🏿‍🦽‍➡️	person-activity
+PEOPLE_BODY	👨‍🦽	person-activity
+PEOPLE_BODY	👨🏻‍🦽	person-activity
+PEOPLE_BODY	👨🏼‍🦽	person-activity
+PEOPLE_BODY	👨🏽‍🦽	person-activity
+PEOPLE_BODY	👨🏾‍🦽	person-activity
+PEOPLE_BODY	👨🏿‍🦽	person-activity
+PEOPLE_BODY	👨‍🦽‍➡️	person-activity
+PEOPLE_BODY	👨🏻‍🦽‍➡️	person-activity
+PEOPLE_BODY	👨🏼‍🦽‍➡️	person-activity
+PEOPLE_BODY	👨🏽‍🦽‍➡️	person-activity
+PEOPLE_BODY	👨🏾‍🦽‍➡️	person-activity
+PEOPLE_BODY	👨🏿‍🦽‍➡️	person-activity
+PEOPLE_BODY	👩‍🦽	person-activity
+PEOPLE_BODY	👩🏻‍🦽	person-activity
+PEOPLE_BODY	👩🏼‍🦽	person-activity
+PEOPLE_BODY	👩🏽‍🦽	person-activity
+PEOPLE_BODY	👩🏾‍🦽	person-activity
+PEOPLE_BODY	👩🏿‍🦽	person-activity
+PEOPLE_BODY	👩‍🦽‍➡️	person-activity
+PEOPLE_BODY	👩🏻‍🦽‍➡️	person-activity
+PEOPLE_BODY	👩🏼‍🦽‍➡️	person-activity
+PEOPLE_BODY	👩🏽‍🦽‍➡️	person-activity
+PEOPLE_BODY	👩🏾‍🦽‍➡️	person-activity
+PEOPLE_BODY	👩🏿‍🦽‍➡️	person-activity
+PEOPLE_BODY	🏃	person-activity
+PEOPLE_BODY	🏃🏻	person-activity
+PEOPLE_BODY	🏃🏼	person-activity
+PEOPLE_BODY	🏃🏽	person-activity
+PEOPLE_BODY	🏃🏾	person-activity
+PEOPLE_BODY	🏃🏿	person-activity
+PEOPLE_BODY	🏃‍♂️	person-activity
+PEOPLE_BODY	🏃🏻‍♂️	person-activity
+PEOPLE_BODY	🏃🏼‍♂️	person-activity
+PEOPLE_BODY	🏃🏽‍♂️	person-activity
+PEOPLE_BODY	🏃🏾‍♂️	person-activity
+PEOPLE_BODY	🏃🏿‍♂️	person-activity
+PEOPLE_BODY	🏃‍♀️	person-activity
+PEOPLE_BODY	🏃🏻‍♀️	person-activity
+PEOPLE_BODY	🏃🏼‍♀️	person-activity
+PEOPLE_BODY	🏃🏽‍♀️	person-activity
+PEOPLE_BODY	🏃🏾‍♀️	person-activity
+PEOPLE_BODY	🏃🏿‍♀️	person-activity
+PEOPLE_BODY	🏃‍➡️	person-activity
+PEOPLE_BODY	🏃🏻‍➡️	person-activity
+PEOPLE_BODY	🏃🏼‍➡️	person-activity
+PEOPLE_BODY	🏃🏽‍➡️	person-activity
+PEOPLE_BODY	🏃🏾‍➡️	person-activity
+PEOPLE_BODY	🏃🏿‍➡️	person-activity
+PEOPLE_BODY	🏃‍♀️‍➡️	person-activity
+PEOPLE_BODY	🏃🏻‍♀️‍➡️	person-activity
+PEOPLE_BODY	🏃🏼‍♀️‍➡️	person-activity
+PEOPLE_BODY	🏃🏽‍♀️‍➡️	person-activity
+PEOPLE_BODY	🏃🏾‍♀️‍➡️	person-activity
+PEOPLE_BODY	🏃🏿‍♀️‍➡️	person-activity
+PEOPLE_BODY	🏃‍♂️‍➡️	person-activity
+PEOPLE_BODY	🏃🏻‍♂️‍➡️	person-activity
+PEOPLE_BODY	🏃🏼‍♂️‍➡️	person-activity
+PEOPLE_BODY	🏃🏽‍♂️‍➡️	person-activity
+PEOPLE_BODY	🏃🏾‍♂️‍➡️	person-activity
+PEOPLE_BODY	🏃🏿‍♂️‍➡️	person-activity
+PEOPLE_BODY	🧑‍🩰	person-activity
+PEOPLE_BODY	🧑🏻‍🩰	person-activity
+PEOPLE_BODY	🧑🏼‍🩰	person-activity
+PEOPLE_BODY	🧑🏽‍🩰	person-activity
+PEOPLE_BODY	🧑🏾‍🩰	person-activity
+PEOPLE_BODY	🧑🏿‍🩰	person-activity
+PEOPLE_BODY	💃	person-activity
+PEOPLE_BODY	💃🏻	person-activity
+PEOPLE_BODY	💃🏼	person-activity
+PEOPLE_BODY	💃🏽	person-activity
+PEOPLE_BODY	💃🏾	person-activity
+PEOPLE_BODY	💃🏿	person-activity
+PEOPLE_BODY	🕺	person-activity
+PEOPLE_BODY	🕺🏻	person-activity
+PEOPLE_BODY	🕺🏼	person-activity
+PEOPLE_BODY	🕺🏽	person-activity
+PEOPLE_BODY	🕺🏾	person-activity
+PEOPLE_BODY	🕺🏿	person-activity
+PEOPLE_BODY	🕴️	person-activity
+PEOPLE_BODY	🕴🏻	person-activity
+PEOPLE_BODY	🕴🏼	person-activity
+PEOPLE_BODY	🕴🏽	person-activity
+PEOPLE_BODY	🕴🏾	person-activity
+PEOPLE_BODY	🕴🏿	person-activity
+PEOPLE_BODY	👯	person-activity
+PEOPLE_BODY	👯🏻	person-activity
+PEOPLE_BODY	👯🏼	person-activity
+PEOPLE_BODY	👯🏽	person-activity
+PEOPLE_BODY	👯🏾	person-activity
+PEOPLE_BODY	👯🏿	person-activity
+PEOPLE_BODY	👯‍♂️	person-activity
+PEOPLE_BODY	👯🏻‍♂️	person-activity
+PEOPLE_BODY	👯🏼‍♂️	person-activity
+PEOPLE_BODY	👯🏽‍♂️	person-activity
+PEOPLE_BODY	👯🏾‍♂️	person-activity
+PEOPLE_BODY	👯🏿‍♂️	person-activity
+PEOPLE_BODY	👯‍♀️	person-activity
+PEOPLE_BODY	👯🏻‍♀️	person-activity
+PEOPLE_BODY	👯🏼‍♀️	person-activity
+PEOPLE_BODY	👯🏽‍♀️	person-activity
+PEOPLE_BODY	👯🏾‍♀️	person-activity
+PEOPLE_BODY	👯🏿‍♀️	person-activity
+PEOPLE_BODY	🧑🏻‍🐰‍🧑🏼	person-activity
+PEOPLE_BODY	🧑🏻‍🐰‍🧑🏽	person-activity
+PEOPLE_BODY	🧑🏻‍🐰‍🧑🏾	person-activity
+PEOPLE_BODY	🧑🏻‍🐰‍🧑🏿	person-activity
+PEOPLE_BODY	🧑🏼‍🐰‍🧑🏻	person-activity
+PEOPLE_BODY	🧑🏼‍🐰‍🧑🏽	person-activity
+PEOPLE_BODY	🧑🏼‍🐰‍🧑🏾	person-activity
+PEOPLE_BODY	🧑🏼‍🐰‍🧑🏿	person-activity
+PEOPLE_BODY	🧑🏽‍🐰‍🧑🏻	person-activity
+PEOPLE_BODY	🧑🏽‍🐰‍🧑🏼	person-activity
+PEOPLE_BODY	🧑🏽‍🐰‍🧑🏾	person-activity
+PEOPLE_BODY	🧑🏽‍🐰‍🧑🏿	person-activity
+PEOPLE_BODY	🧑🏾‍🐰‍🧑🏻	person-activity
+PEOPLE_BODY	🧑🏾‍🐰‍🧑🏼	person-activity
+PEOPLE_BODY	🧑🏾‍🐰‍🧑🏽	person-activity
+PEOPLE_BODY	🧑🏾‍🐰‍🧑🏿	person-activity
+PEOPLE_BODY	🧑🏿‍🐰‍🧑🏻	person-activity
+PEOPLE_BODY	🧑🏿‍🐰‍🧑🏼	person-activity
+PEOPLE_BODY	🧑🏿‍🐰‍🧑🏽	person-activity
+PEOPLE_BODY	🧑🏿‍🐰‍🧑🏾	person-activity
+PEOPLE_BODY	👨🏻‍🐰‍👨🏼	person-activity
+PEOPLE_BODY	👨🏻‍🐰‍👨🏽	person-activity
+PEOPLE_BODY	👨🏻‍🐰‍👨🏾	person-activity
+PEOPLE_BODY	👨🏻‍🐰‍👨🏿	person-activity
+PEOPLE_BODY	👨🏼‍🐰‍👨🏻	person-activity
+PEOPLE_BODY	👨🏼‍🐰‍👨🏽	person-activity
+PEOPLE_BODY	👨🏼‍🐰‍👨🏾	person-activity
+PEOPLE_BODY	👨🏼‍🐰‍👨🏿	person-activity
+PEOPLE_BODY	👨🏽‍🐰‍👨🏻	person-activity
+PEOPLE_BODY	👨🏽‍🐰‍👨🏼	person-activity
+PEOPLE_BODY	👨🏽‍🐰‍👨🏾	person-activity
+PEOPLE_BODY	👨🏽‍🐰‍👨🏿	person-activity
+PEOPLE_BODY	👨🏾‍🐰‍👨🏻	person-activity
+PEOPLE_BODY	👨🏾‍🐰‍👨🏼	person-activity
+PEOPLE_BODY	👨🏾‍🐰‍👨🏽	person-activity
+PEOPLE_BODY	👨🏾‍🐰‍👨🏿	person-activity
+PEOPLE_BODY	👨🏿‍🐰‍👨🏻	person-activity
+PEOPLE_BODY	👨🏿‍🐰‍👨🏼	person-activity
+PEOPLE_BODY	👨🏿‍🐰‍👨🏽	person-activity
+PEOPLE_BODY	👨🏿‍🐰‍👨🏾	person-activity
+PEOPLE_BODY	👩🏻‍🐰‍👩🏼	person-activity
+PEOPLE_BODY	👩🏻‍🐰‍👩🏽	person-activity
+PEOPLE_BODY	👩🏻‍🐰‍👩🏾	person-activity
+PEOPLE_BODY	👩🏻‍🐰‍👩🏿	person-activity
+PEOPLE_BODY	👩🏼‍🐰‍👩🏻	person-activity
+PEOPLE_BODY	👩🏼‍🐰‍👩🏽	person-activity
+PEOPLE_BODY	👩🏼‍🐰‍👩🏾	person-activity
+PEOPLE_BODY	👩🏼‍🐰‍👩🏿	person-activity
+PEOPLE_BODY	👩🏽‍🐰‍👩🏻	person-activity
+PEOPLE_BODY	👩🏽‍🐰‍👩🏼	person-activity
+PEOPLE_BODY	👩🏽‍🐰‍👩🏾	person-activity
+PEOPLE_BODY	👩🏽‍🐰‍👩🏿	person-activity
+PEOPLE_BODY	👩🏾‍🐰‍👩🏻	person-activity
+PEOPLE_BODY	👩🏾‍🐰‍👩🏼	person-activity
+PEOPLE_BODY	👩🏾‍🐰‍👩🏽	person-activity
+PEOPLE_BODY	👩🏾‍🐰‍👩🏿	person-activity
+PEOPLE_BODY	👩🏿‍🐰‍👩🏻	person-activity
+PEOPLE_BODY	👩🏿‍🐰‍👩🏼	person-activity
+PEOPLE_BODY	👩🏿‍🐰‍👩🏽	person-activity
+PEOPLE_BODY	👩🏿‍🐰‍👩🏾	person-activity
+PEOPLE_BODY	🧖	person-activity
+PEOPLE_BODY	🧖🏻	person-activity
+PEOPLE_BODY	🧖🏼	person-activity
+PEOPLE_BODY	🧖🏽	person-activity
+PEOPLE_BODY	🧖🏾	person-activity
+PEOPLE_BODY	🧖🏿	person-activity
+PEOPLE_BODY	🧖‍♂️	person-activity
+PEOPLE_BODY	🧖🏻‍♂️	person-activity
+PEOPLE_BODY	🧖🏼‍♂️	person-activity
+PEOPLE_BODY	🧖🏽‍♂️	person-activity
+PEOPLE_BODY	🧖🏾‍♂️	person-activity
+PEOPLE_BODY	🧖🏿‍♂️	person-activity
+PEOPLE_BODY	🧖‍♀️	person-activity
+PEOPLE_BODY	🧖🏻‍♀️	person-activity
+PEOPLE_BODY	🧖🏼‍♀️	person-activity
+PEOPLE_BODY	🧖🏽‍♀️	person-activity
+PEOPLE_BODY	🧖🏾‍♀️	person-activity
+PEOPLE_BODY	🧖🏿‍♀️	person-activity
+PEOPLE_BODY	🧗	person-activity
+PEOPLE_BODY	🧗🏻	person-activity
+PEOPLE_BODY	🧗🏼	person-activity
+PEOPLE_BODY	🧗🏽	person-activity
+PEOPLE_BODY	🧗🏾	person-activity
+PEOPLE_BODY	🧗🏿	person-activity
+PEOPLE_BODY	🧗‍♂️	person-activity
+PEOPLE_BODY	🧗🏻‍♂️	person-activity
+PEOPLE_BODY	🧗🏼‍♂️	person-activity
+PEOPLE_BODY	🧗🏽‍♂️	person-activity
+PEOPLE_BODY	🧗🏾‍♂️	person-activity
+PEOPLE_BODY	🧗🏿‍♂️	person-activity
+PEOPLE_BODY	🧗‍♀️	person-activity
+PEOPLE_BODY	🧗🏻‍♀️	person-activity
+PEOPLE_BODY	🧗🏼‍♀️	person-activity
+PEOPLE_BODY	🧗🏽‍♀️	person-activity
+PEOPLE_BODY	🧗🏾‍♀️	person-activity
+PEOPLE_BODY	🧗🏿‍♀️	person-activity
+PEOPLE_BODY	🤺	person-sport
+PEOPLE_BODY	🏇	person-sport
+PEOPLE_BODY	🏇🏻	person-sport
+PEOPLE_BODY	🏇🏼	person-sport
+PEOPLE_BODY	🏇🏽	person-sport
+PEOPLE_BODY	🏇🏾	person-sport
+PEOPLE_BODY	🏇🏿	person-sport
+PEOPLE_BODY	⛷️	person-sport
+PEOPLE_BODY	🏂	person-sport
+PEOPLE_BODY	🏂🏻	person-sport
+PEOPLE_BODY	🏂🏼	person-sport
+PEOPLE_BODY	🏂🏽	person-sport
+PEOPLE_BODY	🏂🏾	person-sport
+PEOPLE_BODY	🏂🏿	person-sport
+PEOPLE_BODY	🏌️	person-sport
+PEOPLE_BODY	🏌🏻	person-sport
+PEOPLE_BODY	🏌🏼	person-sport
+PEOPLE_BODY	🏌🏽	person-sport
+PEOPLE_BODY	🏌🏾	person-sport
+PEOPLE_BODY	🏌🏿	person-sport
+PEOPLE_BODY	🏌️‍♂️	person-sport
+PEOPLE_BODY	🏌🏻‍♂️	person-sport
+PEOPLE_BODY	🏌🏼‍♂️	person-sport
+PEOPLE_BODY	🏌🏽‍♂️	person-sport
+PEOPLE_BODY	🏌🏾‍♂️	person-sport
+PEOPLE_BODY	🏌🏿‍♂️	person-sport
+PEOPLE_BODY	🏌️‍♀️	person-sport
+PEOPLE_BODY	🏌🏻‍♀️	person-sport
+PEOPLE_BODY	🏌🏼‍♀️	person-sport
+PEOPLE_BODY	🏌🏽‍♀️	person-sport
+PEOPLE_BODY	🏌🏾‍♀️	person-sport
+PEOPLE_BODY	🏌🏿‍♀️	person-sport
+PEOPLE_BODY	🏄	person-sport
+PEOPLE_BODY	🏄🏻	person-sport
+PEOPLE_BODY	🏄🏼	person-sport
+PEOPLE_BODY	🏄🏽	person-sport
+PEOPLE_BODY	🏄🏾	person-sport
+PEOPLE_BODY	🏄🏿	person-sport
+PEOPLE_BODY	🏄‍♂️	person-sport
+PEOPLE_BODY	🏄🏻‍♂️	person-sport
+PEOPLE_BODY	🏄🏼‍♂️	person-sport
+PEOPLE_BODY	🏄🏽‍♂️	person-sport
+PEOPLE_BODY	🏄🏾‍♂️	person-sport
+PEOPLE_BODY	🏄🏿‍♂️	person-sport
+PEOPLE_BODY	🏄‍♀️	person-sport
+PEOPLE_BODY	🏄🏻‍♀️	person-sport
+PEOPLE_BODY	🏄🏼‍♀️	person-sport
+PEOPLE_BODY	🏄🏽‍♀️	person-sport
+PEOPLE_BODY	🏄🏾‍♀️	person-sport
+PEOPLE_BODY	🏄🏿‍♀️	person-sport
+PEOPLE_BODY	🚣	person-sport
+PEOPLE_BODY	🚣🏻	person-sport
+PEOPLE_BODY	🚣🏼	person-sport
+PEOPLE_BODY	🚣🏽	person-sport
+PEOPLE_BODY	🚣🏾	person-sport
+PEOPLE_BODY	🚣🏿	person-sport
+PEOPLE_BODY	🚣‍♂️	person-sport
+PEOPLE_BODY	🚣🏻‍♂️	person-sport
+PEOPLE_BODY	🚣🏼‍♂️	person-sport
+PEOPLE_BODY	🚣🏽‍♂️	person-sport
+PEOPLE_BODY	🚣🏾‍♂️	person-sport
+PEOPLE_BODY	🚣🏿‍♂️	person-sport
+PEOPLE_BODY	🚣‍♀️	person-sport
+PEOPLE_BODY	🚣🏻‍♀️	person-sport
+PEOPLE_BODY	🚣🏼‍♀️	person-sport
+PEOPLE_BODY	🚣🏽‍♀️	person-sport
+PEOPLE_BODY	🚣🏾‍♀️	person-sport
+PEOPLE_BODY	🚣🏿‍♀️	person-sport
+PEOPLE_BODY	🏊	person-sport
+PEOPLE_BODY	🏊🏻	person-sport
+PEOPLE_BODY	🏊🏼	person-sport
+PEOPLE_BODY	🏊🏽	person-sport
+PEOPLE_BODY	🏊🏾	person-sport
+PEOPLE_BODY	🏊🏿	person-sport
+PEOPLE_BODY	🏊‍♂️	person-sport
+PEOPLE_BODY	🏊🏻‍♂️	person-sport
+PEOPLE_BODY	🏊🏼‍♂️	person-sport
+PEOPLE_BODY	🏊🏽‍♂️	person-sport
+PEOPLE_BODY	🏊🏾‍♂️	person-sport
+PEOPLE_BODY	🏊🏿‍♂️	person-sport
+PEOPLE_BODY	🏊‍♀️	person-sport
+PEOPLE_BODY	🏊🏻‍♀️	person-sport
+PEOPLE_BODY	🏊🏼‍♀️	person-sport
+PEOPLE_BODY	🏊🏽‍♀️	person-sport
+PEOPLE_BODY	🏊🏾‍♀️	person-sport
+PEOPLE_BODY	🏊🏿‍♀️	person-sport
+PEOPLE_BODY	⛹️	person-sport
+PEOPLE_BODY	⛹🏻	person-sport
+PEOPLE_BODY	⛹🏼	person-sport
+PEOPLE_BODY	⛹🏽	person-sport
+PEOPLE_BODY	⛹🏾	person-sport
+PEOPLE_BODY	⛹🏿	person-sport
+PEOPLE_BODY	⛹️‍♂️	person-sport
+PEOPLE_BODY	⛹🏻‍♂️	person-sport
+PEOPLE_BODY	⛹🏼‍♂️	person-sport
+PEOPLE_BODY	⛹🏽‍♂️	person-sport
+PEOPLE_BODY	⛹🏾‍♂️	person-sport
+PEOPLE_BODY	⛹🏿‍♂️	person-sport
+PEOPLE_BODY	⛹️‍♀️	person-sport
+PEOPLE_BODY	⛹🏻‍♀️	person-sport
+PEOPLE_BODY	⛹🏼‍♀️	person-sport
+PEOPLE_BODY	⛹🏽‍♀️	person-sport
+PEOPLE_BODY	⛹🏾‍♀️	person-sport
+PEOPLE_BODY	⛹🏿‍♀️	person-sport
+PEOPLE_BODY	🏋️	person-sport
+PEOPLE_BODY	🏋🏻	person-sport
+PEOPLE_BODY	🏋🏼	person-sport
+PEOPLE_BODY	🏋🏽	person-sport
+PEOPLE_BODY	🏋🏾	person-sport
+PEOPLE_BODY	🏋🏿	person-sport
+PEOPLE_BODY	🏋️‍♂️	person-sport
+PEOPLE_BODY	🏋🏻‍♂️	person-sport
+PEOPLE_BODY	🏋🏼‍♂️	person-sport
+PEOPLE_BODY	🏋🏽‍♂️	person-sport
+PEOPLE_BODY	🏋🏾‍♂️	person-sport
+PEOPLE_BODY	🏋🏿‍♂️	person-sport
+PEOPLE_BODY	🏋️‍♀️	person-sport
+PEOPLE_BODY	🏋🏻‍♀️	person-sport
+PEOPLE_BODY	🏋🏼‍♀️	person-sport
+PEOPLE_BODY	🏋🏽‍♀️	person-sport
+PEOPLE_BODY	🏋🏾‍♀️	person-sport
+PEOPLE_BODY	🏋🏿‍♀️	person-sport
+PEOPLE_BODY	🚴	person-sport
+PEOPLE_BODY	🚴🏻	person-sport
+PEOPLE_BODY	🚴🏼	person-sport
+PEOPLE_BODY	🚴🏽	person-sport
+PEOPLE_BODY	🚴🏾	person-sport
+PEOPLE_BODY	🚴🏿	person-sport
+PEOPLE_BODY	🚴‍♂️	person-sport
+PEOPLE_BODY	🚴🏻‍♂️	person-sport
+PEOPLE_BODY	🚴🏼‍♂️	person-sport
+PEOPLE_BODY	🚴🏽‍♂️	person-sport
+PEOPLE_BODY	🚴🏾‍♂️	person-sport
+PEOPLE_BODY	🚴🏿‍♂️	person-sport
+PEOPLE_BODY	🚴‍♀️	person-sport
+PEOPLE_BODY	🚴🏻‍♀️	person-sport
+PEOPLE_BODY	🚴🏼‍♀️	person-sport
+PEOPLE_BODY	🚴🏽‍♀️	person-sport
+PEOPLE_BODY	🚴🏾‍♀️	person-sport
+PEOPLE_BODY	🚴🏿‍♀️	person-sport
+PEOPLE_BODY	🚵	person-sport
+PEOPLE_BODY	🚵🏻	person-sport
+PEOPLE_BODY	🚵🏼	person-sport
+PEOPLE_BODY	🚵🏽	person-sport
+PEOPLE_BODY	🚵🏾	person-sport
+PEOPLE_BODY	🚵🏿	person-sport
+PEOPLE_BODY	🚵‍♂️	person-sport
+PEOPLE_BODY	🚵🏻‍♂️	person-sport
+PEOPLE_BODY	🚵🏼‍♂️	person-sport
+PEOPLE_BODY	🚵🏽‍♂️	person-sport
+PEOPLE_BODY	🚵🏾‍♂️	person-sport
+PEOPLE_BODY	🚵🏿‍♂️	person-sport
+PEOPLE_BODY	🚵‍♀️	person-sport
+PEOPLE_BODY	🚵🏻‍♀️	person-sport
+PEOPLE_BODY	🚵🏼‍♀️	person-sport
+PEOPLE_BODY	🚵🏽‍♀️	person-sport
+PEOPLE_BODY	🚵🏾‍♀️	person-sport
+PEOPLE_BODY	🚵🏿‍♀️	person-sport
+PEOPLE_BODY	🤸	person-sport
+PEOPLE_BODY	🤸🏻	person-sport
+PEOPLE_BODY	🤸🏼	person-sport
+PEOPLE_BODY	🤸🏽	person-sport
+PEOPLE_BODY	🤸🏾	person-sport
+PEOPLE_BODY	🤸🏿	person-sport
+PEOPLE_BODY	🤸‍♂️	person-sport
+PEOPLE_BODY	🤸🏻‍♂️	person-sport
+PEOPLE_BODY	🤸🏼‍♂️	person-sport
+PEOPLE_BODY	🤸🏽‍♂️	person-sport
+PEOPLE_BODY	🤸🏾‍♂️	person-sport
+PEOPLE_BODY	🤸🏿‍♂️	person-sport
+PEOPLE_BODY	🤸‍♀️	person-sport
+PEOPLE_BODY	🤸🏻‍♀️	person-sport
+PEOPLE_BODY	🤸🏼‍♀️	person-sport
+PEOPLE_BODY	🤸🏽‍♀️	person-sport
+PEOPLE_BODY	🤸🏾‍♀️	person-sport
+PEOPLE_BODY	🤸🏿‍♀️	person-sport
+PEOPLE_BODY	🤼	person-sport
+PEOPLE_BODY	🤼🏻	person-sport
+PEOPLE_BODY	🤼🏼	person-sport
+PEOPLE_BODY	🤼🏽	person-sport
+PEOPLE_BODY	🤼🏾	person-sport
+PEOPLE_BODY	🤼🏿	person-sport
+PEOPLE_BODY	🤼‍♂️	person-sport
+PEOPLE_BODY	🤼🏻‍♂️	person-sport
+PEOPLE_BODY	🤼🏼‍♂️	person-sport
+PEOPLE_BODY	🤼🏽‍♂️	person-sport
+PEOPLE_BODY	🤼🏾‍♂️	person-sport
+PEOPLE_BODY	🤼🏿‍♂️	person-sport
+PEOPLE_BODY	🤼‍♀️	person-sport
+PEOPLE_BODY	🤼🏻‍♀️	person-sport
+PEOPLE_BODY	🤼🏼‍♀️	person-sport
+PEOPLE_BODY	🤼🏽‍♀️	person-sport
+PEOPLE_BODY	🤼🏾‍♀️	person-sport
+PEOPLE_BODY	🤼🏿‍♀️	person-sport
+PEOPLE_BODY	🧑🏻‍🫯‍🧑🏼	person-sport
+PEOPLE_BODY	🧑🏻‍🫯‍🧑🏽	person-sport
+PEOPLE_BODY	🧑🏻‍🫯‍🧑🏾	person-sport
+PEOPLE_BODY	🧑🏻‍🫯‍🧑🏿	person-sport
+PEOPLE_BODY	🧑🏼‍🫯‍🧑🏻	person-sport
+PEOPLE_BODY	🧑🏼‍🫯‍🧑🏽	person-sport
+PEOPLE_BODY	🧑🏼‍🫯‍🧑🏾	person-sport
+PEOPLE_BODY	🧑🏼‍🫯‍🧑🏿	person-sport
+PEOPLE_BODY	🧑🏽‍🫯‍🧑🏻	person-sport
+PEOPLE_BODY	🧑🏽‍🫯‍🧑🏼	person-sport
+PEOPLE_BODY	🧑🏽‍🫯‍🧑🏾	person-sport
+PEOPLE_BODY	🧑🏽‍🫯‍🧑🏿	person-sport
+PEOPLE_BODY	🧑🏾‍🫯‍🧑🏻	person-sport
+PEOPLE_BODY	🧑🏾‍🫯‍🧑🏼	person-sport
+PEOPLE_BODY	🧑🏾‍🫯‍🧑🏽	person-sport
+PEOPLE_BODY	🧑🏾‍🫯‍🧑🏿	person-sport
+PEOPLE_BODY	🧑🏿‍🫯‍🧑🏻	person-sport
+PEOPLE_BODY	🧑🏿‍🫯‍🧑🏼	person-sport
+PEOPLE_BODY	🧑🏿‍🫯‍🧑🏽	person-sport
+PEOPLE_BODY	🧑🏿‍🫯‍🧑🏾	person-sport
+PEOPLE_BODY	👨🏻‍🫯‍👨🏼	person-sport
+PEOPLE_BODY	👨🏻‍🫯‍👨🏽	person-sport
+PEOPLE_BODY	👨🏻‍🫯‍👨🏾	person-sport
+PEOPLE_BODY	👨🏻‍🫯‍👨🏿	person-sport
+PEOPLE_BODY	👨🏼‍🫯‍👨🏻	person-sport
+PEOPLE_BODY	👨🏼‍🫯‍👨🏽	person-sport
+PEOPLE_BODY	👨🏼‍🫯‍👨🏾	person-sport
+PEOPLE_BODY	👨🏼‍🫯‍👨🏿	person-sport
+PEOPLE_BODY	👨🏽‍🫯‍👨🏻	person-sport
+PEOPLE_BODY	👨🏽‍🫯‍👨🏼	person-sport
+PEOPLE_BODY	👨🏽‍🫯‍👨🏾	person-sport
+PEOPLE_BODY	👨🏽‍🫯‍👨🏿	person-sport
+PEOPLE_BODY	👨🏾‍🫯‍👨🏻	person-sport
+PEOPLE_BODY	👨🏾‍🫯‍👨🏼	person-sport
+PEOPLE_BODY	👨🏾‍🫯‍👨🏽	person-sport
+PEOPLE_BODY	👨🏾‍🫯‍👨🏿	person-sport
+PEOPLE_BODY	👨🏿‍🫯‍👨🏻	person-sport
+PEOPLE_BODY	👨🏿‍🫯‍👨🏼	person-sport
+PEOPLE_BODY	👨🏿‍🫯‍👨🏽	person-sport
+PEOPLE_BODY	👨🏿‍🫯‍👨🏾	person-sport
+PEOPLE_BODY	👩🏻‍🫯‍👩🏼	person-sport
+PEOPLE_BODY	👩🏻‍🫯‍👩🏽	person-sport
+PEOPLE_BODY	👩🏻‍🫯‍👩🏾	person-sport
+PEOPLE_BODY	👩🏻‍🫯‍👩🏿	person-sport
+PEOPLE_BODY	👩🏼‍🫯‍👩🏻	person-sport
+PEOPLE_BODY	👩🏼‍🫯‍👩🏽	person-sport
+PEOPLE_BODY	👩🏼‍🫯‍👩🏾	person-sport
+PEOPLE_BODY	👩🏼‍🫯‍👩🏿	person-sport
+PEOPLE_BODY	👩🏽‍🫯‍👩🏻	person-sport
+PEOPLE_BODY	👩🏽‍🫯‍👩🏼	person-sport
+PEOPLE_BODY	👩🏽‍🫯‍👩🏾	person-sport
+PEOPLE_BODY	👩🏽‍🫯‍👩🏿	person-sport
+PEOPLE_BODY	👩🏾‍🫯‍👩🏻	person-sport
+PEOPLE_BODY	👩🏾‍🫯‍👩🏼	person-sport
+PEOPLE_BODY	👩🏾‍🫯‍👩🏽	person-sport
+PEOPLE_BODY	👩🏾‍🫯‍👩🏿	person-sport
+PEOPLE_BODY	👩🏿‍🫯‍👩🏻	person-sport
+PEOPLE_BODY	👩🏿‍🫯‍👩🏼	person-sport
+PEOPLE_BODY	👩🏿‍🫯‍👩🏽	person-sport
+PEOPLE_BODY	👩🏿‍🫯‍👩🏾	person-sport
+PEOPLE_BODY	🤽	person-sport
+PEOPLE_BODY	🤽🏻	person-sport
+PEOPLE_BODY	🤽🏼	person-sport
+PEOPLE_BODY	🤽🏽	person-sport
+PEOPLE_BODY	🤽🏾	person-sport
+PEOPLE_BODY	🤽🏿	person-sport
+PEOPLE_BODY	🤽‍♂️	person-sport
+PEOPLE_BODY	🤽🏻‍♂️	person-sport
+PEOPLE_BODY	🤽🏼‍♂️	person-sport
+PEOPLE_BODY	🤽🏽‍♂️	person-sport
+PEOPLE_BODY	🤽🏾‍♂️	person-sport
+PEOPLE_BODY	🤽🏿‍♂️	person-sport
+PEOPLE_BODY	🤽‍♀️	person-sport
+PEOPLE_BODY	🤽🏻‍♀️	person-sport
+PEOPLE_BODY	🤽🏼‍♀️	person-sport
+PEOPLE_BODY	🤽🏽‍♀️	person-sport
+PEOPLE_BODY	🤽🏾‍♀️	person-sport
+PEOPLE_BODY	🤽🏿‍♀️	person-sport
+PEOPLE_BODY	🤾	person-sport
+PEOPLE_BODY	🤾🏻	person-sport
+PEOPLE_BODY	🤾🏼	person-sport
+PEOPLE_BODY	🤾🏽	person-sport
+PEOPLE_BODY	🤾🏾	person-sport
+PEOPLE_BODY	🤾🏿	person-sport
+PEOPLE_BODY	🤾‍♂️	person-sport
+PEOPLE_BODY	🤾🏻‍♂️	person-sport
+PEOPLE_BODY	🤾🏼‍♂️	person-sport
+PEOPLE_BODY	🤾🏽‍♂️	person-sport
+PEOPLE_BODY	🤾🏾‍♂️	person-sport
+PEOPLE_BODY	🤾🏿‍♂️	person-sport
+PEOPLE_BODY	🤾‍♀️	person-sport
+PEOPLE_BODY	🤾🏻‍♀️	person-sport
+PEOPLE_BODY	🤾🏼‍♀️	person-sport
+PEOPLE_BODY	🤾🏽‍♀️	person-sport
+PEOPLE_BODY	🤾🏾‍♀️	person-sport
+PEOPLE_BODY	🤾🏿‍♀️	person-sport
+PEOPLE_BODY	🤹	person-sport
+PEOPLE_BODY	🤹🏻	person-sport
+PEOPLE_BODY	🤹🏼	person-sport
+PEOPLE_BODY	🤹🏽	person-sport
+PEOPLE_BODY	🤹🏾	person-sport
+PEOPLE_BODY	🤹🏿	person-sport
+PEOPLE_BODY	🤹‍♂️	person-sport
+PEOPLE_BODY	🤹🏻‍♂️	person-sport
+PEOPLE_BODY	🤹🏼‍♂️	person-sport
+PEOPLE_BODY	🤹🏽‍♂️	person-sport
+PEOPLE_BODY	🤹🏾‍♂️	person-sport
+PEOPLE_BODY	🤹🏿‍♂️	person-sport
+PEOPLE_BODY	🤹‍♀️	person-sport
+PEOPLE_BODY	🤹🏻‍♀️	person-sport
+PEOPLE_BODY	🤹🏼‍♀️	person-sport
+PEOPLE_BODY	🤹🏽‍♀️	person-sport
+PEOPLE_BODY	🤹🏾‍♀️	person-sport
+PEOPLE_BODY	🤹🏿‍♀️	person-sport
+PEOPLE_BODY	🧘	person-resting
+PEOPLE_BODY	🧘🏻	person-resting
+PEOPLE_BODY	🧘🏼	person-resting
+PEOPLE_BODY	🧘🏽	person-resting
+PEOPLE_BODY	🧘🏾	person-resting
+PEOPLE_BODY	🧘🏿	person-resting
+PEOPLE_BODY	🧘‍♂️	person-resting
+PEOPLE_BODY	🧘🏻‍♂️	person-resting
+PEOPLE_BODY	🧘🏼‍♂️	person-resting
+PEOPLE_BODY	🧘🏽‍♂️	person-resting
+PEOPLE_BODY	🧘🏾‍♂️	person-resting
+PEOPLE_BODY	🧘🏿‍♂️	person-resting
+PEOPLE_BODY	🧘‍♀️	person-resting
+PEOPLE_BODY	🧘🏻‍♀️	person-resting
+PEOPLE_BODY	🧘🏼‍♀️	person-resting
+PEOPLE_BODY	🧘🏽‍♀️	person-resting
+PEOPLE_BODY	🧘🏾‍♀️	person-resting
+PEOPLE_BODY	🧘🏿‍♀️	person-resting
+PEOPLE_BODY	🛀	person-resting
+PEOPLE_BODY	🛀🏻	person-resting
+PEOPLE_BODY	🛀🏼	person-resting
+PEOPLE_BODY	🛀🏽	person-resting
+PEOPLE_BODY	🛀🏾	person-resting
+PEOPLE_BODY	🛀🏿	person-resting
+PEOPLE_BODY	🛌	person-resting
+PEOPLE_BODY	🛌🏻	person-resting
+PEOPLE_BODY	🛌🏼	person-resting
+PEOPLE_BODY	🛌🏽	person-resting
+PEOPLE_BODY	🛌🏾	person-resting
+PEOPLE_BODY	🛌🏿	person-resting
+PEOPLE_BODY	🧑‍🤝‍🧑	family
+PEOPLE_BODY	🧑🏻‍🤝‍🧑🏻	family
+PEOPLE_BODY	🧑🏻‍🤝‍🧑🏼	family
+PEOPLE_BODY	🧑🏻‍🤝‍🧑🏽	family
+PEOPLE_BODY	🧑🏻‍🤝‍🧑🏾	family
+PEOPLE_BODY	🧑🏻‍🤝‍🧑🏿	family
+PEOPLE_BODY	🧑🏼‍🤝‍🧑🏻	family
+PEOPLE_BODY	🧑🏼‍🤝‍🧑🏼	family
+PEOPLE_BODY	🧑🏼‍🤝‍🧑🏽	family
+PEOPLE_BODY	🧑🏼‍🤝‍🧑🏾	family
+PEOPLE_BODY	🧑🏼‍🤝‍🧑🏿	family
+PEOPLE_BODY	🧑🏽‍🤝‍🧑🏻	family
+PEOPLE_BODY	🧑🏽‍🤝‍🧑🏼	family
+PEOPLE_BODY	🧑🏽‍🤝‍🧑🏽	family
+PEOPLE_BODY	🧑🏽‍🤝‍🧑🏾	family
+PEOPLE_BODY	🧑🏽‍🤝‍🧑🏿	family
+PEOPLE_BODY	🧑🏾‍🤝‍🧑🏻	family
+PEOPLE_BODY	🧑🏾‍🤝‍🧑🏼	family
+PEOPLE_BODY	🧑🏾‍🤝‍🧑🏽	family
+PEOPLE_BODY	🧑🏾‍🤝‍🧑🏾	family
+PEOPLE_BODY	🧑🏾‍🤝‍🧑🏿	family
+PEOPLE_BODY	🧑🏿‍🤝‍🧑🏻	family
+PEOPLE_BODY	🧑🏿‍🤝‍🧑🏼	family
+PEOPLE_BODY	🧑🏿‍🤝‍🧑🏽	family
+PEOPLE_BODY	🧑🏿‍🤝‍🧑🏾	family
+PEOPLE_BODY	🧑🏿‍🤝‍🧑🏿	family
+PEOPLE_BODY	👭	family
+PEOPLE_BODY	👭🏻	family
+PEOPLE_BODY	👩🏻‍🤝‍👩🏼	family
+PEOPLE_BODY	👩🏻‍🤝‍👩🏽	family
+PEOPLE_BODY	👩🏻‍🤝‍👩🏾	family
+PEOPLE_BODY	👩🏻‍🤝‍👩🏿	family
+PEOPLE_BODY	👩🏼‍🤝‍👩🏻	family
+PEOPLE_BODY	👭🏼	family
+PEOPLE_BODY	👩🏼‍🤝‍👩🏽	family
+PEOPLE_BODY	👩🏼‍🤝‍👩🏾	family
+PEOPLE_BODY	👩🏼‍🤝‍👩🏿	family
+PEOPLE_BODY	👩🏽‍🤝‍👩🏻	family
+PEOPLE_BODY	👩🏽‍🤝‍👩🏼	family
+PEOPLE_BODY	👭🏽	family
+PEOPLE_BODY	👩🏽‍🤝‍👩🏾	family
+PEOPLE_BODY	👩🏽‍🤝‍👩🏿	family
+PEOPLE_BODY	👩🏾‍🤝‍👩🏻	family
+PEOPLE_BODY	👩🏾‍🤝‍👩🏼	family
+PEOPLE_BODY	👩🏾‍🤝‍👩🏽	family
+PEOPLE_BODY	👭🏾	family
+PEOPLE_BODY	👩🏾‍🤝‍👩🏿	family
+PEOPLE_BODY	👩🏿‍🤝‍👩🏻	family
+PEOPLE_BODY	👩🏿‍🤝‍👩🏼	family
+PEOPLE_BODY	👩🏿‍🤝‍👩🏽	family
+PEOPLE_BODY	👩🏿‍🤝‍👩🏾	family
+PEOPLE_BODY	👭🏿	family
+PEOPLE_BODY	👫	family
+PEOPLE_BODY	👫🏻	family
+PEOPLE_BODY	👩🏻‍🤝‍👨🏼	family
+PEOPLE_BODY	👩🏻‍🤝‍👨🏽	family
+PEOPLE_BODY	👩🏻‍🤝‍👨🏾	family
+PEOPLE_BODY	👩🏻‍🤝‍👨🏿	family
+PEOPLE_BODY	👩🏼‍🤝‍👨🏻	family
+PEOPLE_BODY	👫🏼	family
+PEOPLE_BODY	👩🏼‍🤝‍👨🏽	family
+PEOPLE_BODY	👩🏼‍🤝‍👨🏾	family
+PEOPLE_BODY	👩🏼‍🤝‍👨🏿	family
+PEOPLE_BODY	👩🏽‍🤝‍👨🏻	family
+PEOPLE_BODY	👩🏽‍🤝‍👨🏼	family
+PEOPLE_BODY	👫🏽	family
+PEOPLE_BODY	👩🏽‍🤝‍👨🏾	family
+PEOPLE_BODY	👩🏽‍🤝‍👨🏿	family
+PEOPLE_BODY	👩🏾‍🤝‍👨🏻	family
+PEOPLE_BODY	👩🏾‍🤝‍👨🏼	family
+PEOPLE_BODY	👩🏾‍🤝‍👨🏽	family
+PEOPLE_BODY	👫🏾	family
+PEOPLE_BODY	👩🏾‍🤝‍👨🏿	family
+PEOPLE_BODY	👩🏿‍🤝‍👨🏻	family
+PEOPLE_BODY	👩🏿‍🤝‍👨🏼	family
+PEOPLE_BODY	👩🏿‍🤝‍👨🏽	family
+PEOPLE_BODY	👩🏿‍🤝‍👨🏾	family
+PEOPLE_BODY	👫🏿	family
+PEOPLE_BODY	👬	family
+PEOPLE_BODY	👬🏻	family
+PEOPLE_BODY	👨🏻‍🤝‍👨🏼	family
+PEOPLE_BODY	👨🏻‍🤝‍👨🏽	family
+PEOPLE_BODY	👨🏻‍🤝‍👨🏾	family
+PEOPLE_BODY	👨🏻‍🤝‍👨🏿	family
+PEOPLE_BODY	👨🏼‍🤝‍👨🏻	family
+PEOPLE_BODY	👬🏼	family
+PEOPLE_BODY	👨🏼‍🤝‍👨🏽	family
+PEOPLE_BODY	👨🏼‍🤝‍👨🏾	family
+PEOPLE_BODY	👨🏼‍🤝‍👨🏿	family
+PEOPLE_BODY	👨🏽‍🤝‍👨🏻	family
+PEOPLE_BODY	👨🏽‍🤝‍👨🏼	family
+PEOPLE_BODY	👬🏽	family
+PEOPLE_BODY	👨🏽‍🤝‍👨🏾	family
+PEOPLE_BODY	👨🏽‍🤝‍👨🏿	family
+PEOPLE_BODY	👨🏾‍🤝‍👨🏻	family
+PEOPLE_BODY	👨🏾‍🤝‍👨🏼	family
+PEOPLE_BODY	👨🏾‍🤝‍👨🏽	family
+PEOPLE_BODY	👬🏾	family
+PEOPLE_BODY	👨🏾‍🤝‍👨🏿	family
+PEOPLE_BODY	👨🏿‍🤝‍👨🏻	family
+PEOPLE_BODY	👨🏿‍🤝‍👨🏼	family
+PEOPLE_BODY	👨🏿‍🤝‍👨🏽	family
+PEOPLE_BODY	👨🏿‍🤝‍👨🏾	family
+PEOPLE_BODY	👬🏿	family
+PEOPLE_BODY	💏	family
+PEOPLE_BODY	💏🏻	family
+PEOPLE_BODY	💏🏼	family
+PEOPLE_BODY	💏🏽	family
+PEOPLE_BODY	💏🏾	family
+PEOPLE_BODY	💏🏿	family
+PEOPLE_BODY	🧑🏻‍❤️‍💋‍🧑🏼	family
+PEOPLE_BODY	🧑🏻‍❤️‍💋‍🧑🏽	family
+PEOPLE_BODY	🧑🏻‍❤️‍💋‍🧑🏾	family
+PEOPLE_BODY	🧑🏻‍❤️‍💋‍🧑🏿	family
+PEOPLE_BODY	🧑🏼‍❤️‍💋‍🧑🏻	family
+PEOPLE_BODY	🧑🏼‍❤️‍💋‍🧑🏽	family
+PEOPLE_BODY	🧑🏼‍❤️‍💋‍🧑🏾	family
+PEOPLE_BODY	🧑🏼‍❤️‍💋‍🧑🏿	family
+PEOPLE_BODY	🧑🏽‍❤️‍💋‍🧑🏻	family
+PEOPLE_BODY	🧑🏽‍❤️‍💋‍🧑🏼	family
+PEOPLE_BODY	🧑🏽‍❤️‍💋‍🧑🏾	family
+PEOPLE_BODY	🧑🏽‍❤️‍💋‍🧑🏿	family
+PEOPLE_BODY	🧑🏾‍❤️‍💋‍🧑🏻	family
+PEOPLE_BODY	🧑🏾‍❤️‍💋‍🧑🏼	family
+PEOPLE_BODY	🧑🏾‍❤️‍💋‍🧑🏽	family
+PEOPLE_BODY	🧑🏾‍❤️‍💋‍🧑🏿	family
+PEOPLE_BODY	🧑🏿‍❤️‍💋‍🧑🏻	family
+PEOPLE_BODY	🧑🏿‍❤️‍💋‍🧑🏼	family
+PEOPLE_BODY	🧑🏿‍❤️‍💋‍🧑🏽	family
+PEOPLE_BODY	🧑🏿‍❤️‍💋‍🧑🏾	family
+PEOPLE_BODY	👩‍❤️‍💋‍👨	family
+PEOPLE_BODY	👩🏻‍❤️‍💋‍👨🏻	family
+PEOPLE_BODY	👩🏻‍❤️‍💋‍👨🏼	family
+PEOPLE_BODY	👩🏻‍❤️‍💋‍👨🏽	family
+PEOPLE_BODY	👩🏻‍❤️‍💋‍👨🏾	family
+PEOPLE_BODY	👩🏻‍❤️‍💋‍👨🏿	family
+PEOPLE_BODY	👩🏼‍❤️‍💋‍👨🏻	family
+PEOPLE_BODY	👩🏼‍❤️‍💋‍👨🏼	family
+PEOPLE_BODY	👩🏼‍❤️‍💋‍👨🏽	family
+PEOPLE_BODY	👩🏼‍❤️‍💋‍👨🏾	family
+PEOPLE_BODY	👩🏼‍❤️‍💋‍👨🏿	family
+PEOPLE_BODY	👩🏽‍❤️‍💋‍👨🏻	family
+PEOPLE_BODY	👩🏽‍❤️‍💋‍👨🏼	family
+PEOPLE_BODY	👩🏽‍❤️‍💋‍👨🏽	family
+PEOPLE_BODY	👩🏽‍❤️‍💋‍👨🏾	family
+PEOPLE_BODY	👩🏽‍❤️‍💋‍👨🏿	family
+PEOPLE_BODY	👩🏾‍❤️‍💋‍👨🏻	family
+PEOPLE_BODY	👩🏾‍❤️‍💋‍👨🏼	family
+PEOPLE_BODY	👩🏾‍❤️‍💋‍👨🏽	family
+PEOPLE_BODY	👩🏾‍❤️‍💋‍👨🏾	family
+PEOPLE_BODY	👩🏾‍❤️‍💋‍👨🏿	family
+PEOPLE_BODY	👩🏿‍❤️‍💋‍👨🏻	family
+PEOPLE_BODY	👩🏿‍❤️‍💋‍👨🏼	family
+PEOPLE_BODY	👩🏿‍❤️‍💋‍👨🏽	family
+PEOPLE_BODY	👩🏿‍❤️‍💋‍👨🏾	family
+PEOPLE_BODY	👩🏿‍❤️‍💋‍👨🏿	family
+PEOPLE_BODY	👨‍❤️‍💋‍👨	family
+PEOPLE_BODY	👨🏻‍❤️‍💋‍👨🏻	family
+PEOPLE_BODY	👨🏻‍❤️‍💋‍👨🏼	family
+PEOPLE_BODY	👨🏻‍❤️‍💋‍👨🏽	family
+PEOPLE_BODY	👨🏻‍❤️‍💋‍👨🏾	family
+PEOPLE_BODY	👨🏻‍❤️‍💋‍👨🏿	family
+PEOPLE_BODY	👨🏼‍❤️‍💋‍👨🏻	family
+PEOPLE_BODY	👨🏼‍❤️‍💋‍👨🏼	family
+PEOPLE_BODY	👨🏼‍❤️‍💋‍👨🏽	family
+PEOPLE_BODY	👨🏼‍❤️‍💋‍👨🏾	family
+PEOPLE_BODY	👨🏼‍❤️‍💋‍👨🏿	family
+PEOPLE_BODY	👨🏽‍❤️‍💋‍👨🏻	family
+PEOPLE_BODY	👨🏽‍❤️‍💋‍👨🏼	family
+PEOPLE_BODY	👨🏽‍❤️‍💋‍👨🏽	family
+PEOPLE_BODY	👨🏽‍❤️‍💋‍👨🏾	family
+PEOPLE_BODY	👨🏽‍❤️‍💋‍👨🏿	family
+PEOPLE_BODY	👨🏾‍❤️‍💋‍👨🏻	family
+PEOPLE_BODY	👨🏾‍❤️‍💋‍👨🏼	family
+PEOPLE_BODY	👨🏾‍❤️‍💋‍👨🏽	family
+PEOPLE_BODY	👨🏾‍❤️‍💋‍👨🏾	family
+PEOPLE_BODY	👨🏾‍❤️‍💋‍👨🏿	family
+PEOPLE_BODY	👨🏿‍❤️‍💋‍👨🏻	family
+PEOPLE_BODY	👨🏿‍❤️‍💋‍👨🏼	family
+PEOPLE_BODY	👨🏿‍❤️‍💋‍👨🏽	family
+PEOPLE_BODY	👨🏿‍❤️‍💋‍👨🏾	family
+PEOPLE_BODY	👨🏿‍❤️‍💋‍👨🏿	family
+PEOPLE_BODY	👩‍❤️‍💋‍👩	family
+PEOPLE_BODY	👩🏻‍❤️‍💋‍👩🏻	family
+PEOPLE_BODY	👩🏻‍❤️‍💋‍👩🏼	family
+PEOPLE_BODY	👩🏻‍❤️‍💋‍👩🏽	family
+PEOPLE_BODY	👩🏻‍❤️‍💋‍👩🏾	family
+PEOPLE_BODY	👩🏻‍❤️‍💋‍👩🏿	family
+PEOPLE_BODY	👩🏼‍❤️‍💋‍👩🏻	family
+PEOPLE_BODY	👩🏼‍❤️‍💋‍👩🏼	family
+PEOPLE_BODY	👩🏼‍❤️‍💋‍👩🏽	family
+PEOPLE_BODY	👩🏼‍❤️‍💋‍👩🏾	family
+PEOPLE_BODY	👩🏼‍❤️‍💋‍👩🏿	family
+PEOPLE_BODY	👩🏽‍❤️‍💋‍👩🏻	family
+PEOPLE_BODY	👩🏽‍❤️‍💋‍👩🏼	family
+PEOPLE_BODY	👩🏽‍❤️‍💋‍👩🏽	family
+PEOPLE_BODY	👩🏽‍❤️‍💋‍👩🏾	family
+PEOPLE_BODY	👩🏽‍❤️‍💋‍👩🏿	family
+PEOPLE_BODY	👩🏾‍❤️‍💋‍👩🏻	family
+PEOPLE_BODY	👩🏾‍❤️‍💋‍👩🏼	family
+PEOPLE_BODY	👩🏾‍❤️‍💋‍👩🏽	family
+PEOPLE_BODY	👩🏾‍❤️‍💋‍👩🏾	family
+PEOPLE_BODY	👩🏾‍❤️‍💋‍👩🏿	family
+PEOPLE_BODY	👩🏿‍❤️‍💋‍👩🏻	family
+PEOPLE_BODY	👩🏿‍❤️‍💋‍👩🏼	family
+PEOPLE_BODY	👩🏿‍❤️‍💋‍👩🏽	family
+PEOPLE_BODY	👩🏿‍❤️‍💋‍👩🏾	family
+PEOPLE_BODY	👩🏿‍❤️‍💋‍👩🏿	family
+PEOPLE_BODY	💑	family
+PEOPLE_BODY	💑🏻	family
+PEOPLE_BODY	💑🏼	family
+PEOPLE_BODY	💑🏽	family
+PEOPLE_BODY	💑🏾	family
+PEOPLE_BODY	💑🏿	family
+PEOPLE_BODY	🧑🏻‍❤️‍🧑🏼	family
+PEOPLE_BODY	🧑🏻‍❤️‍🧑🏽	family
+PEOPLE_BODY	🧑🏻‍❤️‍🧑🏾	family
+PEOPLE_BODY	🧑🏻‍❤️‍🧑🏿	family
+PEOPLE_BODY	🧑🏼‍❤️‍🧑🏻	family
+PEOPLE_BODY	🧑🏼‍❤️‍🧑🏽	family
+PEOPLE_BODY	🧑🏼‍❤️‍🧑🏾	family
+PEOPLE_BODY	🧑🏼‍❤️‍🧑🏿	family
+PEOPLE_BODY	🧑🏽‍❤️‍🧑🏻	family
+PEOPLE_BODY	🧑🏽‍❤️‍🧑🏼	family
+PEOPLE_BODY	🧑🏽‍❤️‍🧑🏾	family
+PEOPLE_BODY	🧑🏽‍❤️‍🧑🏿	family
+PEOPLE_BODY	🧑🏾‍❤️‍🧑🏻	family
+PEOPLE_BODY	🧑🏾‍❤️‍🧑🏼	family
+PEOPLE_BODY	🧑🏾‍❤️‍🧑🏽	family
+PEOPLE_BODY	🧑🏾‍❤️‍🧑🏿	family
+PEOPLE_BODY	🧑🏿‍❤️‍🧑🏻	family
+PEOPLE_BODY	🧑🏿‍❤️‍🧑🏼	family
+PEOPLE_BODY	🧑🏿‍❤️‍🧑🏽	family
+PEOPLE_BODY	🧑🏿‍❤️‍🧑🏾	family
+PEOPLE_BODY	👩‍❤️‍👨	family
+PEOPLE_BODY	👩🏻‍❤️‍👨🏻	family
+PEOPLE_BODY	👩🏻‍❤️‍👨🏼	family
+PEOPLE_BODY	👩🏻‍❤️‍👨🏽	family
+PEOPLE_BODY	👩🏻‍❤️‍👨🏾	family
+PEOPLE_BODY	👩🏻‍❤️‍👨🏿	family
+PEOPLE_BODY	👩🏼‍❤️‍👨🏻	family
+PEOPLE_BODY	👩🏼‍❤️‍👨🏼	family
+PEOPLE_BODY	👩🏼‍❤️‍👨🏽	family
+PEOPLE_BODY	👩🏼‍❤️‍👨🏾	family
+PEOPLE_BODY	👩🏼‍❤️‍👨🏿	family
+PEOPLE_BODY	👩🏽‍❤️‍👨🏻	family
+PEOPLE_BODY	👩🏽‍❤️‍👨🏼	family
+PEOPLE_BODY	👩🏽‍❤️‍👨🏽	family
+PEOPLE_BODY	👩🏽‍❤️‍👨🏾	family
+PEOPLE_BODY	👩🏽‍❤️‍👨🏿	family
+PEOPLE_BODY	👩🏾‍❤️‍👨🏻	family
+PEOPLE_BODY	👩🏾‍❤️‍👨🏼	family
+PEOPLE_BODY	👩🏾‍❤️‍👨🏽	family
+PEOPLE_BODY	👩🏾‍❤️‍👨🏾	family
+PEOPLE_BODY	👩🏾‍❤️‍👨🏿	family
+PEOPLE_BODY	👩🏿‍❤️‍👨🏻	family
+PEOPLE_BODY	👩🏿‍❤️‍👨🏼	family
+PEOPLE_BODY	👩🏿‍❤️‍👨🏽	family
+PEOPLE_BODY	👩🏿‍❤️‍👨🏾	family
+PEOPLE_BODY	👩🏿‍❤️‍👨🏿	family
+PEOPLE_BODY	👨‍❤️‍👨	family
+PEOPLE_BODY	👨🏻‍❤️‍👨🏻	family
+PEOPLE_BODY	👨🏻‍❤️‍👨🏼	family
+PEOPLE_BODY	👨🏻‍❤️‍👨🏽	family
+PEOPLE_BODY	👨🏻‍❤️‍👨🏾	family
+PEOPLE_BODY	👨🏻‍❤️‍👨🏿	family
+PEOPLE_BODY	👨🏼‍❤️‍👨🏻	family
+PEOPLE_BODY	👨🏼‍❤️‍👨🏼	family
+PEOPLE_BODY	👨🏼‍❤️‍👨🏽	family
+PEOPLE_BODY	👨🏼‍❤️‍👨🏾	family
+PEOPLE_BODY	👨🏼‍❤️‍👨🏿	family
+PEOPLE_BODY	👨🏽‍❤️‍👨🏻	family
+PEOPLE_BODY	👨🏽‍❤️‍👨🏼	family
+PEOPLE_BODY	👨🏽‍❤️‍👨🏽	family
+PEOPLE_BODY	👨🏽‍❤️‍👨🏾	family
+PEOPLE_BODY	👨🏽‍❤️‍👨🏿	family
+PEOPLE_BODY	👨🏾‍❤️‍👨🏻	family
+PEOPLE_BODY	👨🏾‍❤️‍👨🏼	family
+PEOPLE_BODY	👨🏾‍❤️‍👨🏽	family
+PEOPLE_BODY	👨🏾‍❤️‍👨🏾	family
+PEOPLE_BODY	👨🏾‍❤️‍👨🏿	family
+PEOPLE_BODY	👨🏿‍❤️‍👨🏻	family
+PEOPLE_BODY	👨🏿‍❤️‍👨🏼	family
+PEOPLE_BODY	👨🏿‍❤️‍👨🏽	family
+PEOPLE_BODY	👨🏿‍❤️‍👨🏾	family
+PEOPLE_BODY	👨🏿‍❤️‍👨🏿	family
+PEOPLE_BODY	👩‍❤️‍👩	family
+PEOPLE_BODY	👩🏻‍❤️‍👩🏻	family
+PEOPLE_BODY	👩🏻‍❤️‍👩🏼	family
+PEOPLE_BODY	👩🏻‍❤️‍👩🏽	family
+PEOPLE_BODY	👩🏻‍❤️‍👩🏾	family
+PEOPLE_BODY	👩🏻‍❤️‍👩🏿	family
+PEOPLE_BODY	👩🏼‍❤️‍👩🏻	family
+PEOPLE_BODY	👩🏼‍❤️‍👩🏼	family
+PEOPLE_BODY	👩🏼‍❤️‍👩🏽	family
+PEOPLE_BODY	👩🏼‍❤️‍👩🏾	family
+PEOPLE_BODY	👩🏼‍❤️‍👩🏿	family
+PEOPLE_BODY	👩🏽‍❤️‍👩🏻	family
+PEOPLE_BODY	👩🏽‍❤️‍👩🏼	family
+PEOPLE_BODY	👩🏽‍❤️‍👩🏽	family
+PEOPLE_BODY	👩🏽‍❤️‍👩🏾	family
+PEOPLE_BODY	👩🏽‍❤️‍👩🏿	family
+PEOPLE_BODY	👩🏾‍❤️‍👩🏻	family
+PEOPLE_BODY	👩🏾‍❤️‍👩🏼	family
+PEOPLE_BODY	👩🏾‍❤️‍👩🏽	family
+PEOPLE_BODY	👩🏾‍❤️‍👩🏾	family
+PEOPLE_BODY	👩🏾‍❤️‍👩🏿	family
+PEOPLE_BODY	👩🏿‍❤️‍👩🏻	family
+PEOPLE_BODY	👩🏿‍❤️‍👩🏼	family
+PEOPLE_BODY	👩🏿‍❤️‍👩🏽	family
+PEOPLE_BODY	👩🏿‍❤️‍👩🏾	family
+PEOPLE_BODY	👩🏿‍❤️‍👩🏿	family
+PEOPLE_BODY	👨‍👩‍👦	family
+PEOPLE_BODY	👨‍👩‍👧	family
+PEOPLE_BODY	👨‍👩‍👧‍👦	family
+PEOPLE_BODY	👨‍👩‍👦‍👦	family
+PEOPLE_BODY	👨‍👩‍👧‍👧	family
+PEOPLE_BODY	👨‍👨‍👦	family
+PEOPLE_BODY	👨‍👨‍👧	family
+PEOPLE_BODY	👨‍👨‍👧‍👦	family
+PEOPLE_BODY	👨‍👨‍👦‍👦	family
+PEOPLE_BODY	👨‍👨‍👧‍👧	family
+PEOPLE_BODY	👩‍👩‍👦	family
+PEOPLE_BODY	👩‍👩‍👧	family
+PEOPLE_BODY	👩‍👩‍👧‍👦	family
+PEOPLE_BODY	👩‍👩‍👦‍👦	family
+PEOPLE_BODY	👩‍👩‍👧‍👧	family
+PEOPLE_BODY	👨‍👦	family
+PEOPLE_BODY	👨‍👦‍👦	family
+PEOPLE_BODY	👨‍👧	family
+PEOPLE_BODY	👨‍👧‍👦	family
+PEOPLE_BODY	👨‍👧‍👧	family
+PEOPLE_BODY	👩‍👦	family
+PEOPLE_BODY	👩‍👦‍👦	family
+PEOPLE_BODY	👩‍👧	family
+PEOPLE_BODY	👩‍👧‍👦	family
+PEOPLE_BODY	👩‍👧‍👧	family
+PEOPLE_BODY	🗣️	person-symbol
+PEOPLE_BODY	👤	person-symbol
+PEOPLE_BODY	👥	person-symbol
+PEOPLE_BODY	🫂	person-symbol
+PEOPLE_BODY	👪	person-symbol
+PEOPLE_BODY	🧑‍🧑‍🧒	person-symbol
+PEOPLE_BODY	🧑‍🧑‍🧒‍🧒	person-symbol
+PEOPLE_BODY	🧑‍🧒	person-symbol
+PEOPLE_BODY	🧑‍🧒‍🧒	person-symbol
+PEOPLE_BODY	👣	person-symbol
+PEOPLE_BODY	🫆	person-symbol
+ANIMALS_NATURE	🐵	animal-mammal
+ANIMALS_NATURE	🐒	animal-mammal
+ANIMALS_NATURE	🦍	animal-mammal
+ANIMALS_NATURE	🦧	animal-mammal
+ANIMALS_NATURE	🐶	animal-mammal
+ANIMALS_NATURE	🐕	animal-mammal
+ANIMALS_NATURE	🦮	animal-mammal
+ANIMALS_NATURE	🐕‍🦺	animal-mammal
+ANIMALS_NATURE	🐩	animal-mammal
+ANIMALS_NATURE	🐺	animal-mammal
+ANIMALS_NATURE	🦊	animal-mammal
+ANIMALS_NATURE	🦝	animal-mammal
+ANIMALS_NATURE	🐱	animal-mammal
+ANIMALS_NATURE	🐈	animal-mammal
+ANIMALS_NATURE	🐈‍⬛	animal-mammal
+ANIMALS_NATURE	🦁	animal-mammal
+ANIMALS_NATURE	🐯	animal-mammal
+ANIMALS_NATURE	🐅	animal-mammal
+ANIMALS_NATURE	🐆	animal-mammal
+ANIMALS_NATURE	🐴	animal-mammal
+ANIMALS_NATURE	🫎	animal-mammal
+ANIMALS_NATURE	🫏	animal-mammal
+ANIMALS_NATURE	🐎	animal-mammal
+ANIMALS_NATURE	🦄	animal-mammal
+ANIMALS_NATURE	🦓	animal-mammal
+ANIMALS_NATURE	🦌	animal-mammal
+ANIMALS_NATURE	🦬	animal-mammal
+ANIMALS_NATURE	🐮	animal-mammal
+ANIMALS_NATURE	🐂	animal-mammal
+ANIMALS_NATURE	🐃	animal-mammal
+ANIMALS_NATURE	🐄	animal-mammal
+ANIMALS_NATURE	🐷	animal-mammal
+ANIMALS_NATURE	🐖	animal-mammal
+ANIMALS_NATURE	🐗	animal-mammal
+ANIMALS_NATURE	🐽	animal-mammal
+ANIMALS_NATURE	🐏	animal-mammal
+ANIMALS_NATURE	🐑	animal-mammal
+ANIMALS_NATURE	🐐	animal-mammal
+ANIMALS_NATURE	🐪	animal-mammal
+ANIMALS_NATURE	🐫	animal-mammal
+ANIMALS_NATURE	🦙	animal-mammal
+ANIMALS_NATURE	🦒	animal-mammal
+ANIMALS_NATURE	🐘	animal-mammal
+ANIMALS_NATURE	🦣	animal-mammal
+ANIMALS_NATURE	🦏	animal-mammal
+ANIMALS_NATURE	🦛	animal-mammal
+ANIMALS_NATURE	🐭	animal-mammal
+ANIMALS_NATURE	🐁	animal-mammal
+ANIMALS_NATURE	🐀	animal-mammal
+ANIMALS_NATURE	🐹	animal-mammal
+ANIMALS_NATURE	🐰	animal-mammal
+ANIMALS_NATURE	🐇	animal-mammal
+ANIMALS_NATURE	🐿️	animal-mammal
+ANIMALS_NATURE	🦫	animal-mammal
+ANIMALS_NATURE	🦔	animal-mammal
+ANIMALS_NATURE	🦇	animal-mammal
+ANIMALS_NATURE	🐻	animal-mammal
+ANIMALS_NATURE	🐻‍❄️	animal-mammal
+ANIMALS_NATURE	🐨	animal-mammal
+ANIMALS_NATURE	🐼	animal-mammal
+ANIMALS_NATURE	🦥	animal-mammal
+ANIMALS_NATURE	🦦	animal-mammal
+ANIMALS_NATURE	🦨	animal-mammal
+ANIMALS_NATURE	🦘	animal-mammal
+ANIMALS_NATURE	🦡	animal-mammal
+ANIMALS_NATURE	🐾	animal-mammal
+ANIMALS_NATURE	🦃	animal-bird
+ANIMALS_NATURE	🐔	animal-bird
+ANIMALS_NATURE	🐓	animal-bird
+ANIMALS_NATURE	🐣	animal-bird
+ANIMALS_NATURE	🐤	animal-bird
+ANIMALS_NATURE	🐥	animal-bird
+ANIMALS_NATURE	🐦	animal-bird
+ANIMALS_NATURE	🐧	animal-bird
+ANIMALS_NATURE	🕊️	animal-bird
+ANIMALS_NATURE	🦅	animal-bird
+ANIMALS_NATURE	🦆	animal-bird
+ANIMALS_NATURE	🦢	animal-bird
+ANIMALS_NATURE	🦉	animal-bird
+ANIMALS_NATURE	🦤	animal-bird
+ANIMALS_NATURE	🪶	animal-bird
+ANIMALS_NATURE	🦩	animal-bird
+ANIMALS_NATURE	🦚	animal-bird
+ANIMALS_NATURE	🦜	animal-bird
+ANIMALS_NATURE	🪽	animal-bird
+ANIMALS_NATURE	🐦‍⬛	animal-bird
+ANIMALS_NATURE	🪿	animal-bird
+ANIMALS_NATURE	🐦‍🔥	animal-bird
+ANIMALS_NATURE	🐸	animal-amphibian
+ANIMALS_NATURE	🐊	animal-reptile
+ANIMALS_NATURE	🐢	animal-reptile
+ANIMALS_NATURE	🦎	animal-reptile
+ANIMALS_NATURE	🐍	animal-reptile
+ANIMALS_NATURE	🐲	animal-reptile
+ANIMALS_NATURE	🐉	animal-reptile
+ANIMALS_NATURE	🦕	animal-reptile
+ANIMALS_NATURE	🦖	animal-reptile
+ANIMALS_NATURE	🐳	animal-marine
+ANIMALS_NATURE	🐋	animal-marine
+ANIMALS_NATURE	🐬	animal-marine
+ANIMALS_NATURE	🫍	animal-marine
+ANIMALS_NATURE	🦭	animal-marine
+ANIMALS_NATURE	🐟	animal-marine
+ANIMALS_NATURE	🐠	animal-marine
+ANIMALS_NATURE	🐡	animal-marine
+ANIMALS_NATURE	🦈	animal-marine
+ANIMALS_NATURE	🐙	animal-marine
+ANIMALS_NATURE	🐚	animal-marine
+ANIMALS_NATURE	🪸	animal-marine
+ANIMALS_NATURE	🪼	animal-marine
+ANIMALS_NATURE	🦀	animal-marine
+ANIMALS_NATURE	🦞	animal-marine
+ANIMALS_NATURE	🦐	animal-marine
+ANIMALS_NATURE	🦑	animal-marine
+ANIMALS_NATURE	🦪	animal-marine
+ANIMALS_NATURE	🐌	animal-bug
+ANIMALS_NATURE	🦋	animal-bug
+ANIMALS_NATURE	🫌	animal-bug
+ANIMALS_NATURE	🐛	animal-bug
+ANIMALS_NATURE	🐜	animal-bug
+ANIMALS_NATURE	🐝	animal-bug
+ANIMALS_NATURE	🪲	animal-bug
+ANIMALS_NATURE	🐞	animal-bug
+ANIMALS_NATURE	🦗	animal-bug
+ANIMALS_NATURE	🪳	animal-bug
+ANIMALS_NATURE	🕷️	animal-bug
+ANIMALS_NATURE	🕸️	animal-bug
+ANIMALS_NATURE	🦂	animal-bug
+ANIMALS_NATURE	🦟	animal-bug
+ANIMALS_NATURE	🪰	animal-bug
+ANIMALS_NATURE	🪱	animal-bug
+ANIMALS_NATURE	🦠	animal-bug
+ANIMALS_NATURE	💐	plant-flower
+ANIMALS_NATURE	🌸	plant-flower
+ANIMALS_NATURE	💮	plant-flower
+ANIMALS_NATURE	🪷	plant-flower
+ANIMALS_NATURE	🏵️	plant-flower
+ANIMALS_NATURE	🌹	plant-flower
+ANIMALS_NATURE	🥀	plant-flower
+ANIMALS_NATURE	🌺	plant-flower
+ANIMALS_NATURE	🌻	plant-flower
+ANIMALS_NATURE	🌼	plant-flower
+ANIMALS_NATURE	🌷	plant-flower
+ANIMALS_NATURE	🪻	plant-flower
+ANIMALS_NATURE	🌱	plant-other
+ANIMALS_NATURE	🪴	plant-other
+ANIMALS_NATURE	🌲	plant-other
+ANIMALS_NATURE	🌳	plant-other
+ANIMALS_NATURE	🌴	plant-other
+ANIMALS_NATURE	🌵	plant-other
+ANIMALS_NATURE	🌾	plant-other
+ANIMALS_NATURE	🌿	plant-other
+ANIMALS_NATURE	☘️	plant-other
+ANIMALS_NATURE	🍀	plant-other
+ANIMALS_NATURE	🍁	plant-other
+ANIMALS_NATURE	🍂	plant-other
+ANIMALS_NATURE	🍃	plant-other
+ANIMALS_NATURE	🪹	plant-other
+ANIMALS_NATURE	🪺	plant-other
+ANIMALS_NATURE	🍄	plant-other
+ANIMALS_NATURE	🪾	plant-other
+FOOD_DRINK	🍇	food-fruit
+FOOD_DRINK	🍈	food-fruit
+FOOD_DRINK	🍉	food-fruit
+FOOD_DRINK	🍊	food-fruit
+FOOD_DRINK	🍋	food-fruit
+FOOD_DRINK	🍋‍🟩	food-fruit
+FOOD_DRINK	🍌	food-fruit
+FOOD_DRINK	🍍	food-fruit
+FOOD_DRINK	🥭	food-fruit
+FOOD_DRINK	🍎	food-fruit
+FOOD_DRINK	🍏	food-fruit
+FOOD_DRINK	🍐	food-fruit
+FOOD_DRINK	🍑	food-fruit
+FOOD_DRINK	🍒	food-fruit
+FOOD_DRINK	🍓	food-fruit
+FOOD_DRINK	🫐	food-fruit
+FOOD_DRINK	🥝	food-fruit
+FOOD_DRINK	🍅	food-fruit
+FOOD_DRINK	🫒	food-fruit
+FOOD_DRINK	🥥	food-fruit
+FOOD_DRINK	🥑	food-vegetable
+FOOD_DRINK	🍆	food-vegetable
+FOOD_DRINK	🥔	food-vegetable
+FOOD_DRINK	🥕	food-vegetable
+FOOD_DRINK	🌽	food-vegetable
+FOOD_DRINK	🌶️	food-vegetable
+FOOD_DRINK	🫑	food-vegetable
+FOOD_DRINK	🥒	food-vegetable
+FOOD_DRINK	🫝	food-vegetable
+FOOD_DRINK	🥬	food-vegetable
+FOOD_DRINK	🥦	food-vegetable
+FOOD_DRINK	🧄	food-vegetable
+FOOD_DRINK	🧅	food-vegetable
+FOOD_DRINK	🥜	food-vegetable
+FOOD_DRINK	🫘	food-vegetable
+FOOD_DRINK	🌰	food-vegetable
+FOOD_DRINK	🫚	food-vegetable
+FOOD_DRINK	🫛	food-vegetable
+FOOD_DRINK	🍄‍🟫	food-vegetable
+FOOD_DRINK	🫜	food-vegetable
+FOOD_DRINK	🍞	food-prepared
+FOOD_DRINK	🥐	food-prepared
+FOOD_DRINK	🥖	food-prepared
+FOOD_DRINK	🫓	food-prepared
+FOOD_DRINK	🥨	food-prepared
+FOOD_DRINK	🥯	food-prepared
+FOOD_DRINK	🥞	food-prepared
+FOOD_DRINK	🧇	food-prepared
+FOOD_DRINK	🧀	food-prepared
+FOOD_DRINK	🍖	food-prepared
+FOOD_DRINK	🍗	food-prepared
+FOOD_DRINK	🥩	food-prepared
+FOOD_DRINK	🥓	food-prepared
+FOOD_DRINK	🍔	food-prepared
+FOOD_DRINK	🍟	food-prepared
+FOOD_DRINK	🍕	food-prepared
+FOOD_DRINK	🌭	food-prepared
+FOOD_DRINK	🥪	food-prepared
+FOOD_DRINK	🌮	food-prepared
+FOOD_DRINK	🌯	food-prepared
+FOOD_DRINK	🫔	food-prepared
+FOOD_DRINK	🥙	food-prepared
+FOOD_DRINK	🧆	food-prepared
+FOOD_DRINK	🥚	food-prepared
+FOOD_DRINK	🍳	food-prepared
+FOOD_DRINK	🥘	food-prepared
+FOOD_DRINK	🍲	food-prepared
+FOOD_DRINK	🫕	food-prepared
+FOOD_DRINK	🥣	food-prepared
+FOOD_DRINK	🥗	food-prepared
+FOOD_DRINK	🍿	food-prepared
+FOOD_DRINK	🧈	food-prepared
+FOOD_DRINK	🧂	food-prepared
+FOOD_DRINK	🥫	food-prepared
+FOOD_DRINK	🍱	food-asian
+FOOD_DRINK	🍘	food-asian
+FOOD_DRINK	🍙	food-asian
+FOOD_DRINK	🍚	food-asian
+FOOD_DRINK	🍛	food-asian
+FOOD_DRINK	🍜	food-asian
+FOOD_DRINK	🍝	food-asian
+FOOD_DRINK	🍠	food-asian
+FOOD_DRINK	🍢	food-asian
+FOOD_DRINK	🍣	food-asian
+FOOD_DRINK	🍤	food-asian
+FOOD_DRINK	🍥	food-asian
+FOOD_DRINK	🥮	food-asian
+FOOD_DRINK	🍡	food-asian
+FOOD_DRINK	🥟	food-asian
+FOOD_DRINK	🥠	food-asian
+FOOD_DRINK	🥡	food-asian
+FOOD_DRINK	🍦	food-sweet
+FOOD_DRINK	🍧	food-sweet
+FOOD_DRINK	🍨	food-sweet
+FOOD_DRINK	🍩	food-sweet
+FOOD_DRINK	🍪	food-sweet
+FOOD_DRINK	🎂	food-sweet
+FOOD_DRINK	🍰	food-sweet
+FOOD_DRINK	🧁	food-sweet
+FOOD_DRINK	🥧	food-sweet
+FOOD_DRINK	🍫	food-sweet
+FOOD_DRINK	🍬	food-sweet
+FOOD_DRINK	🍭	food-sweet
+FOOD_DRINK	🍮	food-sweet
+FOOD_DRINK	🍯	food-sweet
+FOOD_DRINK	🍼	drink
+FOOD_DRINK	🥛	drink
+FOOD_DRINK	☕	drink
+FOOD_DRINK	🫖	drink
+FOOD_DRINK	🍵	drink
+FOOD_DRINK	🍶	drink
+FOOD_DRINK	🍾	drink
+FOOD_DRINK	🍷	drink
+FOOD_DRINK	🍸	drink
+FOOD_DRINK	🍹	drink
+FOOD_DRINK	🍺	drink
+FOOD_DRINK	🍻	drink
+FOOD_DRINK	🥂	drink
+FOOD_DRINK	🥃	drink
+FOOD_DRINK	🫗	drink
+FOOD_DRINK	🥤	drink
+FOOD_DRINK	🧋	drink
+FOOD_DRINK	🧃	drink
+FOOD_DRINK	🧉	drink
+FOOD_DRINK	🧊	drink
+FOOD_DRINK	🥢	dishware
+FOOD_DRINK	🍽️	dishware
+FOOD_DRINK	🍴	dishware
+FOOD_DRINK	🥄	dishware
+FOOD_DRINK	🔪	dishware
+FOOD_DRINK	🫙	dishware
+FOOD_DRINK	🏺	dishware
+ACTIVITIES	🎃	event
+ACTIVITIES	🎄	event
+ACTIVITIES	🎆	event
+ACTIVITIES	🎇	event
+ACTIVITIES	🧨	event
+ACTIVITIES	✨	event
+ACTIVITIES	🎈	event
+ACTIVITIES	🎉	event
+ACTIVITIES	🎊	event
+ACTIVITIES	🎋	event
+ACTIVITIES	🎍	event
+ACTIVITIES	🎎	event
+ACTIVITIES	🎏	event
+ACTIVITIES	🎐	event
+ACTIVITIES	🎑	event
+ACTIVITIES	🧧	event
+ACTIVITIES	🎀	event
+ACTIVITIES	🎁	event
+ACTIVITIES	🎗️	event
+ACTIVITIES	🎟️	event
+ACTIVITIES	🎫	event
+ACTIVITIES	🎖️	award-medal
+ACTIVITIES	🏆	award-medal
+ACTIVITIES	🏅	award-medal
+ACTIVITIES	🥇	award-medal
+ACTIVITIES	🥈	award-medal
+ACTIVITIES	🥉	award-medal
+ACTIVITIES	⚽	sport
+ACTIVITIES	⚾	sport
+ACTIVITIES	🥎	sport
+ACTIVITIES	🏀	sport
+ACTIVITIES	🏐	sport
+ACTIVITIES	🏈	sport
+ACTIVITIES	🏉	sport
+ACTIVITIES	🎾	sport
+ACTIVITIES	🥏	sport
+ACTIVITIES	🎳	sport
+ACTIVITIES	🏏	sport
+ACTIVITIES	🏑	sport
+ACTIVITIES	🏒	sport
+ACTIVITIES	🥍	sport
+ACTIVITIES	🏓	sport
+ACTIVITIES	🏸	sport
+ACTIVITIES	🥊	sport
+ACTIVITIES	🥋	sport
+ACTIVITIES	🥅	sport
+ACTIVITIES	⛳	sport
+ACTIVITIES	⛸️	sport
+ACTIVITIES	🎣	sport
+ACTIVITIES	🤿	sport
+ACTIVITIES	🎽	sport
+ACTIVITIES	🎿	sport
+ACTIVITIES	🛷	sport
+ACTIVITIES	🥌	sport
+ACTIVITIES	🎯	game
+ACTIVITIES	🪀	game
+ACTIVITIES	🪁	game
+ACTIVITIES	🔫	game
+ACTIVITIES	🎱	game
+ACTIVITIES	🔮	game
+ACTIVITIES	🪄	game
+ACTIVITIES	🎮	game
+ACTIVITIES	🕹️	game
+ACTIVITIES	🎰	game
+ACTIVITIES	🎲	game
+ACTIVITIES	🧩	game
+ACTIVITIES	🧸	game
+ACTIVITIES	🪅	game
+ACTIVITIES	🪩	game
+ACTIVITIES	🪆	game
+ACTIVITIES	♠️	game
+ACTIVITIES	♥️	game
+ACTIVITIES	♦️	game
+ACTIVITIES	♣️	game
+ACTIVITIES	♟️	game
+ACTIVITIES	🃏	game
+ACTIVITIES	🀄	game
+ACTIVITIES	🎴	game
+ACTIVITIES	🎭	arts & crafts
+ACTIVITIES	🖼️	arts & crafts
+ACTIVITIES	🎨	arts & crafts
+ACTIVITIES	🧵	arts & crafts
+ACTIVITIES	🪡	arts & crafts
+ACTIVITIES	🧶	arts & crafts
+ACTIVITIES	🪢	arts & crafts
+TRAVEL_PLACES	🌍	place-map
+TRAVEL_PLACES	🌎	place-map
+TRAVEL_PLACES	🌏	place-map
+TRAVEL_PLACES	🌐	place-map
+TRAVEL_PLACES	🗺️	place-map
+TRAVEL_PLACES	🗾	place-map
+TRAVEL_PLACES	🧭	place-map
+TRAVEL_PLACES	🏔️	place-geographic
+TRAVEL_PLACES	⛰️	place-geographic
+TRAVEL_PLACES	🛘	place-geographic
+TRAVEL_PLACES	🌋	place-geographic
+TRAVEL_PLACES	🗻	place-geographic
+TRAVEL_PLACES	🏕️	place-geographic
+TRAVEL_PLACES	🏖️	place-geographic
+TRAVEL_PLACES	🏜️	place-geographic
+TRAVEL_PLACES	🏝️	place-geographic
+TRAVEL_PLACES	🏞️	place-geographic
+TRAVEL_PLACES	🏟️	place-building
+TRAVEL_PLACES	🏛️	place-building
+TRAVEL_PLACES	🏗️	place-building
+TRAVEL_PLACES	🧱	place-building
+TRAVEL_PLACES	🪨	place-building
+TRAVEL_PLACES	🪵	place-building
+TRAVEL_PLACES	🛖	place-building
+TRAVEL_PLACES	🏘️	place-building
+TRAVEL_PLACES	🏚️	place-building
+TRAVEL_PLACES	🏠	place-building
+TRAVEL_PLACES	🏡	place-building
+TRAVEL_PLACES	🏢	place-building
+TRAVEL_PLACES	🏣	place-building
+TRAVEL_PLACES	🏤	place-building
+TRAVEL_PLACES	🏥	place-building
+TRAVEL_PLACES	🏦	place-building
+TRAVEL_PLACES	🏨	place-building
+TRAVEL_PLACES	🏩	place-building
+TRAVEL_PLACES	🏪	place-building
+TRAVEL_PLACES	🏫	place-building
+TRAVEL_PLACES	🏬	place-building
+TRAVEL_PLACES	🏭	place-building
+TRAVEL_PLACES	🏯	place-building
+TRAVEL_PLACES	🏰	place-building
+TRAVEL_PLACES	💒	place-building
+TRAVEL_PLACES	🗼	place-building
+TRAVEL_PLACES	🗽	place-building
+TRAVEL_PLACES	⛪	place-religious
+TRAVEL_PLACES	🕌	place-religious
+TRAVEL_PLACES	🛕	place-religious
+TRAVEL_PLACES	🕍	place-religious
+TRAVEL_PLACES	⛩️	place-religious
+TRAVEL_PLACES	🕋	place-religious
+TRAVEL_PLACES	⛲	place-other
+TRAVEL_PLACES	⛺	place-other
+TRAVEL_PLACES	🌁	place-other
+TRAVEL_PLACES	🌃	place-other
+TRAVEL_PLACES	🏙️	place-other
+TRAVEL_PLACES	🌄	place-other
+TRAVEL_PLACES	🌅	place-other
+TRAVEL_PLACES	🌆	place-other
+TRAVEL_PLACES	🌇	place-other
+TRAVEL_PLACES	🌉	place-other
+TRAVEL_PLACES	♨️	place-other
+TRAVEL_PLACES	🎠	place-other
+TRAVEL_PLACES	🛝	place-other
+TRAVEL_PLACES	🎡	place-other
+TRAVEL_PLACES	🎢	place-other
+TRAVEL_PLACES	💈	place-other
+TRAVEL_PLACES	🎪	place-other
+TRAVEL_PLACES	🚂	transport-ground
+TRAVEL_PLACES	🚃	transport-ground
+TRAVEL_PLACES	🚄	transport-ground
+TRAVEL_PLACES	🚅	transport-ground
+TRAVEL_PLACES	🚆	transport-ground
+TRAVEL_PLACES	🚇	transport-ground
+TRAVEL_PLACES	🚈	transport-ground
+TRAVEL_PLACES	🚉	transport-ground
+TRAVEL_PLACES	🚊	transport-ground
+TRAVEL_PLACES	🚝	transport-ground
+TRAVEL_PLACES	🚞	transport-ground
+TRAVEL_PLACES	🚋	transport-ground
+TRAVEL_PLACES	🚌	transport-ground
+TRAVEL_PLACES	🚍	transport-ground
+TRAVEL_PLACES	🚎	transport-ground
+TRAVEL_PLACES	🚐	transport-ground
+TRAVEL_PLACES	🚑	transport-ground
+TRAVEL_PLACES	🚒	transport-ground
+TRAVEL_PLACES	🚓	transport-ground
+TRAVEL_PLACES	🚔	transport-ground
+TRAVEL_PLACES	🚕	transport-ground
+TRAVEL_PLACES	🚖	transport-ground
+TRAVEL_PLACES	🚗	transport-ground
+TRAVEL_PLACES	🚘	transport-ground
+TRAVEL_PLACES	🚙	transport-ground
+TRAVEL_PLACES	🛻	transport-ground
+TRAVEL_PLACES	🚚	transport-ground
+TRAVEL_PLACES	🚛	transport-ground
+TRAVEL_PLACES	🚜	transport-ground
+TRAVEL_PLACES	🏎️	transport-ground
+TRAVEL_PLACES	🏍️	transport-ground
+TRAVEL_PLACES	🛵	transport-ground
+TRAVEL_PLACES	🦽	transport-ground
+TRAVEL_PLACES	🦼	transport-ground
+TRAVEL_PLACES	🛺	transport-ground
+TRAVEL_PLACES	🚲	transport-ground
+TRAVEL_PLACES	🛴	transport-ground
+TRAVEL_PLACES	🛹	transport-ground
+TRAVEL_PLACES	🛼	transport-ground
+TRAVEL_PLACES	🚏	transport-ground
+TRAVEL_PLACES	🛣️	transport-ground
+TRAVEL_PLACES	🛤️	transport-ground
+TRAVEL_PLACES	🛢️	transport-ground
+TRAVEL_PLACES	⛽	transport-ground
+TRAVEL_PLACES	🛞	transport-ground
+TRAVEL_PLACES	🚨	transport-ground
+TRAVEL_PLACES	🚥	transport-ground
+TRAVEL_PLACES	🚦	transport-ground
+TRAVEL_PLACES	🛑	transport-ground
+TRAVEL_PLACES	🚧	transport-ground
+TRAVEL_PLACES	🛙	transport-water
+TRAVEL_PLACES	⚓	transport-water
+TRAVEL_PLACES	🛟	transport-water
+TRAVEL_PLACES	⛵	transport-water
+TRAVEL_PLACES	🛶	transport-water
+TRAVEL_PLACES	🚤	transport-water
+TRAVEL_PLACES	🛳️	transport-water
+TRAVEL_PLACES	⛴️	transport-water
+TRAVEL_PLACES	🛥️	transport-water
+TRAVEL_PLACES	🚢	transport-water
+TRAVEL_PLACES	✈️	transport-air
+TRAVEL_PLACES	🛩️	transport-air
+TRAVEL_PLACES	🛫	transport-air
+TRAVEL_PLACES	🛬	transport-air
+TRAVEL_PLACES	🪂	transport-air
+TRAVEL_PLACES	💺	transport-air
+TRAVEL_PLACES	🚁	transport-air
+TRAVEL_PLACES	🚟	transport-air
+TRAVEL_PLACES	🚠	transport-air
+TRAVEL_PLACES	🚡	transport-air
+TRAVEL_PLACES	🛰️	transport-air
+TRAVEL_PLACES	🚀	transport-air
+TRAVEL_PLACES	🛸	transport-air
+TRAVEL_PLACES	🛎️	hotel
+TRAVEL_PLACES	🧳	hotel
+TRAVEL_PLACES	⌛	time
+TRAVEL_PLACES	⏳	time
+TRAVEL_PLACES	⌚	time
+TRAVEL_PLACES	⏰	time
+TRAVEL_PLACES	⏱️	time
+TRAVEL_PLACES	⏲️	time
+TRAVEL_PLACES	🕰️	time
+TRAVEL_PLACES	🕛	time
+TRAVEL_PLACES	🕧	time
+TRAVEL_PLACES	🕐	time
+TRAVEL_PLACES	🕜	time
+TRAVEL_PLACES	🕑	time
+TRAVEL_PLACES	🕝	time
+TRAVEL_PLACES	🕒	time
+TRAVEL_PLACES	🕞	time
+TRAVEL_PLACES	🕓	time
+TRAVEL_PLACES	🕟	time
+TRAVEL_PLACES	🕔	time
+TRAVEL_PLACES	🕠	time
+TRAVEL_PLACES	🕕	time
+TRAVEL_PLACES	🕡	time
+TRAVEL_PLACES	🕖	time
+TRAVEL_PLACES	🕢	time
+TRAVEL_PLACES	🕗	time
+TRAVEL_PLACES	🕣	time
+TRAVEL_PLACES	🕘	time
+TRAVEL_PLACES	🕤	time
+TRAVEL_PLACES	🕙	time
+TRAVEL_PLACES	🕥	time
+TRAVEL_PLACES	🕚	time
+TRAVEL_PLACES	🕦	time
+TRAVEL_PLACES	🌑	sky & weather
+TRAVEL_PLACES	🌒	sky & weather
+TRAVEL_PLACES	🌓	sky & weather
+TRAVEL_PLACES	🌔	sky & weather
+TRAVEL_PLACES	🌕	sky & weather
+TRAVEL_PLACES	🌖	sky & weather
+TRAVEL_PLACES	🌗	sky & weather
+TRAVEL_PLACES	🌘	sky & weather
+TRAVEL_PLACES	🌙	sky & weather
+TRAVEL_PLACES	🌚	sky & weather
+TRAVEL_PLACES	🌛	sky & weather
+TRAVEL_PLACES	🌜	sky & weather
+TRAVEL_PLACES	🌡️	sky & weather
+TRAVEL_PLACES	☀️	sky & weather
+TRAVEL_PLACES	🌝	sky & weather
+TRAVEL_PLACES	🌞	sky & weather
+TRAVEL_PLACES	🪐	sky & weather
+TRAVEL_PLACES	⭐	sky & weather
+TRAVEL_PLACES	🌟	sky & weather
+TRAVEL_PLACES	🌠	sky & weather
+TRAVEL_PLACES	🌌	sky & weather
+TRAVEL_PLACES	☁️	sky & weather
+TRAVEL_PLACES	⛅	sky & weather
+TRAVEL_PLACES	⛈️	sky & weather
+TRAVEL_PLACES	🌤️	sky & weather
+TRAVEL_PLACES	🌥️	sky & weather
+TRAVEL_PLACES	🌦️	sky & weather
+TRAVEL_PLACES	🌧️	sky & weather
+TRAVEL_PLACES	🌨️	sky & weather
+TRAVEL_PLACES	🌩️	sky & weather
+TRAVEL_PLACES	🌪️	sky & weather
+TRAVEL_PLACES	🌫️	sky & weather
+TRAVEL_PLACES	🌬️	sky & weather
+TRAVEL_PLACES	🌀	sky & weather
+TRAVEL_PLACES	🌈	sky & weather
+TRAVEL_PLACES	🌂	sky & weather
+TRAVEL_PLACES	☂️	sky & weather
+TRAVEL_PLACES	☔	sky & weather
+TRAVEL_PLACES	⛱️	sky & weather
+TRAVEL_PLACES	⚡	sky & weather
+TRAVEL_PLACES	❄️	sky & weather
+TRAVEL_PLACES	☃️	sky & weather
+TRAVEL_PLACES	⛄	sky & weather
+TRAVEL_PLACES	☄️	sky & weather
+TRAVEL_PLACES	🪋	sky & weather
+TRAVEL_PLACES	🔥	sky & weather
+TRAVEL_PLACES	💧	sky & weather
+TRAVEL_PLACES	🌊	sky & weather
+OBJECTS	👓	clothing
+OBJECTS	🕶️	clothing
+OBJECTS	🥽	clothing
+OBJECTS	🥼	clothing
+OBJECTS	🦺	clothing
+OBJECTS	👔	clothing
+OBJECTS	👕	clothing
+OBJECTS	👖	clothing
+OBJECTS	🧣	clothing
+OBJECTS	🧤	clothing
+OBJECTS	🧥	clothing
+OBJECTS	🧦	clothing
+OBJECTS	👗	clothing
+OBJECTS	👘	clothing
+OBJECTS	🥻	clothing
+OBJECTS	🩱	clothing
+OBJECTS	🩲	clothing
+OBJECTS	🩳	clothing
+OBJECTS	👙	clothing
+OBJECTS	👚	clothing
+OBJECTS	🪭	clothing
+OBJECTS	👛	clothing
+OBJECTS	👜	clothing
+OBJECTS	👝	clothing
+OBJECTS	🛍️	clothing
+OBJECTS	🎒	clothing
+OBJECTS	🩴	clothing
+OBJECTS	👞	clothing
+OBJECTS	👟	clothing
+OBJECTS	🥾	clothing
+OBJECTS	🥿	clothing
+OBJECTS	👠	clothing
+OBJECTS	👡	clothing
+OBJECTS	🩰	clothing
+OBJECTS	👢	clothing
+OBJECTS	🪮	clothing
+OBJECTS	👑	clothing
+OBJECTS	👒	clothing
+OBJECTS	🎩	clothing
+OBJECTS	🎓	clothing
+OBJECTS	🧢	clothing
+OBJECTS	🪖	clothing
+OBJECTS	⛑️	clothing
+OBJECTS	📿	clothing
+OBJECTS	💄	clothing
+OBJECTS	💍	clothing
+OBJECTS	💎	clothing
+OBJECTS	🔇	sound
+OBJECTS	🔈	sound
+OBJECTS	🔉	sound
+OBJECTS	🔊	sound
+OBJECTS	📢	sound
+OBJECTS	📣	sound
+OBJECTS	📯	sound
+OBJECTS	🔔	sound
+OBJECTS	🔕	sound
+OBJECTS	🎼	music
+OBJECTS	🎵	music
+OBJECTS	🎶	music
+OBJECTS	🎙️	music
+OBJECTS	🎚️	music
+OBJECTS	🎛️	music
+OBJECTS	🎤	music
+OBJECTS	🎧	music
+OBJECTS	📻	music
+OBJECTS	🎷	musical-instrument
+OBJECTS	🎺	musical-instrument
+OBJECTS	🪊	musical-instrument
+OBJECTS	🪗	musical-instrument
+OBJECTS	🎸	musical-instrument
+OBJECTS	🎹	musical-instrument
+OBJECTS	🎻	musical-instrument
+OBJECTS	🪕	musical-instrument
+OBJECTS	🥁	musical-instrument
+OBJECTS	🪘	musical-instrument
+OBJECTS	🪇	musical-instrument
+OBJECTS	🪈	musical-instrument
+OBJECTS	🪉	musical-instrument
+OBJECTS	📱	phone
+OBJECTS	📲	phone
+OBJECTS	☎️	phone
+OBJECTS	📞	phone
+OBJECTS	📟	phone
+OBJECTS	📠	phone
+OBJECTS	🔋	computer
+OBJECTS	🪫	computer
+OBJECTS	🔌	computer
+OBJECTS	💻	computer
+OBJECTS	🖥️	computer
+OBJECTS	🖨️	computer
+OBJECTS	⌨️	computer
+OBJECTS	🖱️	computer
+OBJECTS	🖲️	computer
+OBJECTS	💽	computer
+OBJECTS	💾	computer
+OBJECTS	💿	computer
+OBJECTS	📀	computer
+OBJECTS	🧮	computer
+OBJECTS	🎥	light & video
+OBJECTS	🎞️	light & video
+OBJECTS	📽️	light & video
+OBJECTS	🎬	light & video
+OBJECTS	📺	light & video
+OBJECTS	📷	light & video
+OBJECTS	📸	light & video
+OBJECTS	📹	light & video
+OBJECTS	📼	light & video
+OBJECTS	🔍	light & video
+OBJECTS	🔎	light & video
+OBJECTS	🕯️	light & video
+OBJECTS	💡	light & video
+OBJECTS	🔦	light & video
+OBJECTS	🏮	light & video
+OBJECTS	🪔	light & video
+OBJECTS	📔	book-paper
+OBJECTS	📕	book-paper
+OBJECTS	📖	book-paper
+OBJECTS	📗	book-paper
+OBJECTS	📘	book-paper
+OBJECTS	📙	book-paper
+OBJECTS	📚	book-paper
+OBJECTS	📓	book-paper
+OBJECTS	📒	book-paper
+OBJECTS	📃	book-paper
+OBJECTS	📜	book-paper
+OBJECTS	📄	book-paper
+OBJECTS	📰	book-paper
+OBJECTS	🗞️	book-paper
+OBJECTS	📑	book-paper
+OBJECTS	🔖	book-paper
+OBJECTS	🏷️	book-paper
+OBJECTS	🪙	money
+OBJECTS	💰	money
+OBJECTS	🪎	money
+OBJECTS	💴	money
+OBJECTS	💵	money
+OBJECTS	💶	money
+OBJECTS	💷	money
+OBJECTS	💸	money
+OBJECTS	💳	money
+OBJECTS	🧾	money
+OBJECTS	💹	money
+OBJECTS	✉️	mail
+OBJECTS	📧	mail
+OBJECTS	📨	mail
+OBJECTS	📩	mail
+OBJECTS	📤	mail
+OBJECTS	📥	mail
+OBJECTS	📦	mail
+OBJECTS	📫	mail
+OBJECTS	📪	mail
+OBJECTS	📬	mail
+OBJECTS	📭	mail
+OBJECTS	📮	mail
+OBJECTS	🗳️	mail
+OBJECTS	✏️	writing
+OBJECTS	✒️	writing
+OBJECTS	🖋️	writing
+OBJECTS	🖊️	writing
+OBJECTS	🖌️	writing
+OBJECTS	🖍️	writing
+OBJECTS	📝	writing
+OBJECTS	🪌	writing
+OBJECTS	💼	office
+OBJECTS	📁	office
+OBJECTS	📂	office
+OBJECTS	🗂️	office
+OBJECTS	📅	office
+OBJECTS	📆	office
+OBJECTS	🗒️	office
+OBJECTS	🗓️	office
+OBJECTS	📇	office
+OBJECTS	📈	office
+OBJECTS	📉	office
+OBJECTS	📊	office
+OBJECTS	📋	office
+OBJECTS	📌	office
+OBJECTS	📍	office
+OBJECTS	📎	office
+OBJECTS	🖇️	office
+OBJECTS	📏	office
+OBJECTS	📐	office
+OBJECTS	✂️	office
+OBJECTS	🗃️	office
+OBJECTS	🗄️	office
+OBJECTS	🗑️	office
+OBJECTS	🔒	lock
+OBJECTS	🔓	lock
+OBJECTS	🔏	lock
+OBJECTS	🔐	lock
+OBJECTS	🔑	lock
+OBJECTS	🗝️	lock
+OBJECTS	🪍	tool
+OBJECTS	🔨	tool
+OBJECTS	🪓	tool
+OBJECTS	⛏️	tool
+OBJECTS	⚒️	tool
+OBJECTS	🛠️	tool
+OBJECTS	🗡️	tool
+OBJECTS	⚔️	tool
+OBJECTS	💣	tool
+OBJECTS	🪃	tool
+OBJECTS	🏹	tool
+OBJECTS	🛡️	tool
+OBJECTS	🪚	tool
+OBJECTS	🔧	tool
+OBJECTS	🪛	tool
+OBJECTS	🔩	tool
+OBJECTS	⚙️	tool
+OBJECTS	🗜️	tool
+OBJECTS	⚖️	tool
+OBJECTS	🦯	tool
+OBJECTS	🔗	tool
+OBJECTS	⛓️‍💥	tool
+OBJECTS	⛓️	tool
+OBJECTS	🪝	tool
+OBJECTS	🧰	tool
+OBJECTS	🧲	tool
+OBJECTS	🪜	tool
+OBJECTS	🪏	tool
+OBJECTS	⚗️	science
+OBJECTS	🧪	science
+OBJECTS	🧫	science
+OBJECTS	🧬	science
+OBJECTS	🔬	science
+OBJECTS	🔭	science
+OBJECTS	📡	science
+OBJECTS	💉	medical
+OBJECTS	🩸	medical
+OBJECTS	💊	medical
+OBJECTS	🩹	medical
+OBJECTS	🩼	medical
+OBJECTS	🩺	medical
+OBJECTS	🩻	medical
+OBJECTS	🚪	household
+OBJECTS	🛗	household
+OBJECTS	🪞	household
+OBJECTS	🪟	household
+OBJECTS	🛏️	household
+OBJECTS	🛋️	household
+OBJECTS	🪑	household
+OBJECTS	🚽	household
+OBJECTS	🪠	household
+OBJECTS	🚿	household
+OBJECTS	🛁	household
+OBJECTS	🪤	household
+OBJECTS	🪒	household
+OBJECTS	🧴	household
+OBJECTS	🧷	household
+OBJECTS	🧹	household
+OBJECTS	🧺	household
+OBJECTS	🧻	household
+OBJECTS	🪣	household
+OBJECTS	🧼	household
+OBJECTS	🫧	household
+OBJECTS	🪥	household
+OBJECTS	🧽	household
+OBJECTS	🧯	household
+OBJECTS	🛒	household
+OBJECTS	🚬	other-object
+OBJECTS	⚰️	other-object
+OBJECTS	🪦	other-object
+OBJECTS	⚱️	other-object
+OBJECTS	🧿	other-object
+OBJECTS	🪬	other-object
+OBJECTS	🗿	other-object
+OBJECTS	🪧	other-object
+OBJECTS	🪪	other-object
+SYMBOLS	🏧	transport-sign
+SYMBOLS	🚮	transport-sign
+SYMBOLS	🚰	transport-sign
+SYMBOLS	♿	transport-sign
+SYMBOLS	🚹	transport-sign
+SYMBOLS	🚺	transport-sign
+SYMBOLS	🚻	transport-sign
+SYMBOLS	🚼	transport-sign
+SYMBOLS	🚾	transport-sign
+SYMBOLS	🛂	transport-sign
+SYMBOLS	🛃	transport-sign
+SYMBOLS	🛄	transport-sign
+SYMBOLS	🛅	transport-sign
+SYMBOLS	⚠️	warning
+SYMBOLS	🚸	warning
+SYMBOLS	⛔	warning
+SYMBOLS	🚫	warning
+SYMBOLS	🚳	warning
+SYMBOLS	🚭	warning
+SYMBOLS	🚯	warning
+SYMBOLS	🚱	warning
+SYMBOLS	🚷	warning
+SYMBOLS	📵	warning
+SYMBOLS	🔞	warning
+SYMBOLS	☢️	warning
+SYMBOLS	☣️	warning
+SYMBOLS	⬆️	arrow
+SYMBOLS	↗️	arrow
+SYMBOLS	➡️	arrow
+SYMBOLS	↘️	arrow
+SYMBOLS	⬇️	arrow
+SYMBOLS	↙️	arrow
+SYMBOLS	⬅️	arrow
+SYMBOLS	↖️	arrow
+SYMBOLS	↕️	arrow
+SYMBOLS	↔️	arrow
+SYMBOLS	↩️	arrow
+SYMBOLS	↪️	arrow
+SYMBOLS	⤴️	arrow
+SYMBOLS	⤵️	arrow
+SYMBOLS	🔃	arrow
+SYMBOLS	🔄	arrow
+SYMBOLS	🔙	arrow
+SYMBOLS	🔚	arrow
+SYMBOLS	🔛	arrow
+SYMBOLS	🔜	arrow
+SYMBOLS	🔝	arrow
+SYMBOLS	🛐	religion
+SYMBOLS	⚛️	religion
+SYMBOLS	🕉️	religion
+SYMBOLS	✡️	religion
+SYMBOLS	☸️	religion
+SYMBOLS	☯️	religion
+SYMBOLS	✝️	religion
+SYMBOLS	☦️	religion
+SYMBOLS	☪️	religion
+SYMBOLS	☮️	religion
+SYMBOLS	🕎	religion
+SYMBOLS	🔯	religion
+SYMBOLS	🪯	religion
+SYMBOLS	♈	zodiac
+SYMBOLS	♉	zodiac
+SYMBOLS	♊	zodiac
+SYMBOLS	♋	zodiac
+SYMBOLS	♌	zodiac
+SYMBOLS	♍	zodiac
+SYMBOLS	♎	zodiac
+SYMBOLS	♏	zodiac
+SYMBOLS	♐	zodiac
+SYMBOLS	♑	zodiac
+SYMBOLS	♒	zodiac
+SYMBOLS	♓	zodiac
+SYMBOLS	⛎	zodiac
+SYMBOLS	🔀	av-symbol
+SYMBOLS	🔁	av-symbol
+SYMBOLS	🔂	av-symbol
+SYMBOLS	▶️	av-symbol
+SYMBOLS	⏩	av-symbol
+SYMBOLS	⏭️	av-symbol
+SYMBOLS	⏯️	av-symbol
+SYMBOLS	◀️	av-symbol
+SYMBOLS	⏪	av-symbol
+SYMBOLS	⏮️	av-symbol
+SYMBOLS	🔼	av-symbol
+SYMBOLS	⏫	av-symbol
+SYMBOLS	🔽	av-symbol
+SYMBOLS	⏬	av-symbol
+SYMBOLS	⏸️	av-symbol
+SYMBOLS	⏹️	av-symbol
+SYMBOLS	⏺️	av-symbol
+SYMBOLS	⏏️	av-symbol
+SYMBOLS	🎦	av-symbol
+SYMBOLS	🔅	av-symbol
+SYMBOLS	🔆	av-symbol
+SYMBOLS	📶	av-symbol
+SYMBOLS	🛜	av-symbol
+SYMBOLS	📳	av-symbol
+SYMBOLS	📴	av-symbol
+SYMBOLS	♀️	gender
+SYMBOLS	♂️	gender
+SYMBOLS	⚧️	gender
+SYMBOLS	✖️	math
+SYMBOLS	➕	math
+SYMBOLS	➖	math
+SYMBOLS	➗	math
+SYMBOLS	🟰	math
+SYMBOLS	♾️	math
+SYMBOLS	‼️	punctuation
+SYMBOLS	⁉️	punctuation
+SYMBOLS	❓	punctuation
+SYMBOLS	❔	punctuation
+SYMBOLS	❕	punctuation
+SYMBOLS	❗	punctuation
+SYMBOLS	〰️	punctuation
+SYMBOLS	💱	currency
+SYMBOLS	💲	currency
+SYMBOLS	⚕️	other-symbol
+SYMBOLS	♻️	other-symbol
+SYMBOLS	⚜️	other-symbol
+SYMBOLS	🔱	other-symbol
+SYMBOLS	📛	other-symbol
+SYMBOLS	🔰	other-symbol
+SYMBOLS	⭕	other-symbol
+SYMBOLS	✅	other-symbol
+SYMBOLS	☑️	other-symbol
+SYMBOLS	✔️	other-symbol
+SYMBOLS	❌	other-symbol
+SYMBOLS	❎	other-symbol
+SYMBOLS	➰	other-symbol
+SYMBOLS	➿	other-symbol
+SYMBOLS	〽️	other-symbol
+SYMBOLS	✳️	other-symbol
+SYMBOLS	✴️	other-symbol
+SYMBOLS	❇️	other-symbol
+SYMBOLS	©️	other-symbol
+SYMBOLS	®️	other-symbol
+SYMBOLS	™️	other-symbol
+SYMBOLS	🫟	other-symbol
+SYMBOLS	#️⃣	keycap
+SYMBOLS	*️⃣	keycap
+SYMBOLS	0️⃣	keycap
+SYMBOLS	1️⃣	keycap
+SYMBOLS	2️⃣	keycap
+SYMBOLS	3️⃣	keycap
+SYMBOLS	4️⃣	keycap
+SYMBOLS	5️⃣	keycap
+SYMBOLS	6️⃣	keycap
+SYMBOLS	7️⃣	keycap
+SYMBOLS	8️⃣	keycap
+SYMBOLS	9️⃣	keycap
+SYMBOLS	🔟	keycap
+SYMBOLS	🔠	alphanum
+SYMBOLS	🔡	alphanum
+SYMBOLS	🔢	alphanum
+SYMBOLS	🔣	alphanum
+SYMBOLS	🔤	alphanum
+SYMBOLS	🅰️	alphanum
+SYMBOLS	🆎	alphanum
+SYMBOLS	🅱️	alphanum
+SYMBOLS	🆑	alphanum
+SYMBOLS	🆒	alphanum
+SYMBOLS	🆓	alphanum
+SYMBOLS	ℹ️	alphanum
+SYMBOLS	🆔	alphanum
+SYMBOLS	Ⓜ️	alphanum
+SYMBOLS	🆕	alphanum
+SYMBOLS	🆖	alphanum
+SYMBOLS	🅾️	alphanum
+SYMBOLS	🆗	alphanum
+SYMBOLS	🅿️	alphanum
+SYMBOLS	🆘	alphanum
+SYMBOLS	🆙	alphanum
+SYMBOLS	🆚	alphanum
+SYMBOLS	🈁	alphanum
+SYMBOLS	🈂️	alphanum
+SYMBOLS	🈷️	alphanum
+SYMBOLS	🈶	alphanum
+SYMBOLS	🈯	alphanum
+SYMBOLS	🉐	alphanum
+SYMBOLS	🈹	alphanum
+SYMBOLS	🈚	alphanum
+SYMBOLS	🈲	alphanum
+SYMBOLS	🉑	alphanum
+SYMBOLS	🈸	alphanum
+SYMBOLS	🈴	alphanum
+SYMBOLS	🈳	alphanum
+SYMBOLS	㊗️	alphanum
+SYMBOLS	㊙️	alphanum
+SYMBOLS	🈺	alphanum
+SYMBOLS	🈵	alphanum
+SYMBOLS	🔴	geometric
+SYMBOLS	🟠	geometric
+SYMBOLS	🟡	geometric
+SYMBOLS	🟢	geometric
+SYMBOLS	🔵	geometric
+SYMBOLS	🟣	geometric
+SYMBOLS	🟤	geometric
+SYMBOLS	⚫	geometric
+SYMBOLS	⚪	geometric
+SYMBOLS	🟥	geometric
+SYMBOLS	🟧	geometric
+SYMBOLS	🟨	geometric
+SYMBOLS	🟩	geometric
+SYMBOLS	🟦	geometric
+SYMBOLS	🟪	geometric
+SYMBOLS	🟫	geometric
+SYMBOLS	⬛	geometric
+SYMBOLS	⬜	geometric
+SYMBOLS	◼️	geometric
+SYMBOLS	◻️	geometric
+SYMBOLS	◾	geometric
+SYMBOLS	◽	geometric
+SYMBOLS	▪️	geometric
+SYMBOLS	▫️	geometric
+SYMBOLS	🔶	geometric
+SYMBOLS	🔷	geometric
+SYMBOLS	🔸	geometric
+SYMBOLS	🔹	geometric
+SYMBOLS	🔺	geometric
+SYMBOLS	🔻	geometric
+SYMBOLS	💠	geometric
+SYMBOLS	🔘	geometric
+SYMBOLS	🔳	geometric
+SYMBOLS	🔲	geometric
+FLAGS	🏁	flag
+FLAGS	🚩	flag
+FLAGS	🎌	flag
+FLAGS	🏴	flag
+FLAGS	🏳️	flag
+FLAGS	🏳️‍🌈	flag
+FLAGS	🏳️‍⚧️	flag
+FLAGS	🏴‍☠️	flag
+FLAGS	🇦🇨	country-flag
+FLAGS	🇦🇩	country-flag
+FLAGS	🇦🇪	country-flag
+FLAGS	🇦🇫	country-flag
+FLAGS	🇦🇬	country-flag
+FLAGS	🇦🇮	country-flag
+FLAGS	🇦🇱	country-flag
+FLAGS	🇦🇲	country-flag
+FLAGS	🇦🇴	country-flag
+FLAGS	🇦🇶	country-flag
+FLAGS	🇦🇷	country-flag
+FLAGS	🇦🇸	country-flag
+FLAGS	🇦🇹	country-flag
+FLAGS	🇦🇺	country-flag
+FLAGS	🇦🇼	country-flag
+FLAGS	🇦🇽	country-flag
+FLAGS	🇦🇿	country-flag
+FLAGS	🇧🇦	country-flag
+FLAGS	🇧🇧	country-flag
+FLAGS	🇧🇩	country-flag
+FLAGS	🇧🇪	country-flag
+FLAGS	🇧🇫	country-flag
+FLAGS	🇧🇬	country-flag
+FLAGS	🇧🇭	country-flag
+FLAGS	🇧🇮	country-flag
+FLAGS	🇧🇯	country-flag
+FLAGS	🇧🇱	country-flag
+FLAGS	🇧🇲	country-flag
+FLAGS	🇧🇳	country-flag
+FLAGS	🇧🇴	country-flag
+FLAGS	🇧🇶	country-flag
+FLAGS	🇧🇷	country-flag
+FLAGS	🇧🇸	country-flag
+FLAGS	🇧🇹	country-flag
+FLAGS	🇧🇻	country-flag
+FLAGS	🇧🇼	country-flag
+FLAGS	🇧🇾	country-flag
+FLAGS	🇧🇿	country-flag
+FLAGS	🇨🇦	country-flag
+FLAGS	🇨🇨	country-flag
+FLAGS	🇨🇩	country-flag
+FLAGS	🇨🇫	country-flag
+FLAGS	🇨🇬	country-flag
+FLAGS	🇨🇭	country-flag
+FLAGS	🇨🇮	country-flag
+FLAGS	🇨🇰	country-flag
+FLAGS	🇨🇱	country-flag
+FLAGS	🇨🇲	country-flag
+FLAGS	🇨🇳	country-flag
+FLAGS	🇨🇴	country-flag
+FLAGS	🇨🇵	country-flag
+FLAGS	🇨🇶	country-flag
+FLAGS	🇨🇷	country-flag
+FLAGS	🇨🇺	country-flag
+FLAGS	🇨🇻	country-flag
+FLAGS	🇨🇼	country-flag
+FLAGS	🇨🇽	country-flag
+FLAGS	🇨🇾	country-flag
+FLAGS	🇨🇿	country-flag
+FLAGS	🇩🇪	country-flag
+FLAGS	🇩🇬	country-flag
+FLAGS	🇩🇯	country-flag
+FLAGS	🇩🇰	country-flag
+FLAGS	🇩🇲	country-flag
+FLAGS	🇩🇴	country-flag
+FLAGS	🇩🇿	country-flag
+FLAGS	🇪🇦	country-flag
+FLAGS	🇪🇨	country-flag
+FLAGS	🇪🇪	country-flag
+FLAGS	🇪🇬	country-flag
+FLAGS	🇪🇭	country-flag
+FLAGS	🇪🇷	country-flag
+FLAGS	🇪🇸	country-flag
+FLAGS	🇪🇹	country-flag
+FLAGS	🇪🇺	country-flag
+FLAGS	🇫🇮	country-flag
+FLAGS	🇫🇯	country-flag
+FLAGS	🇫🇰	country-flag
+FLAGS	🇫🇲	country-flag
+FLAGS	🇫🇴	country-flag
+FLAGS	🇫🇷	country-flag
+FLAGS	🇬🇦	country-flag
+FLAGS	🇬🇧	country-flag
+FLAGS	🇬🇩	country-flag
+FLAGS	🇬🇪	country-flag
+FLAGS	🇬🇫	country-flag
+FLAGS	🇬🇬	country-flag
+FLAGS	🇬🇭	country-flag
+FLAGS	🇬🇮	country-flag
+FLAGS	🇬🇱	country-flag
+FLAGS	🇬🇲	country-flag
+FLAGS	🇬🇳	country-flag
+FLAGS	🇬🇵	country-flag
+FLAGS	🇬🇶	country-flag
+FLAGS	🇬🇷	country-flag
+FLAGS	🇬🇸	country-flag
+FLAGS	🇬🇹	country-flag
+FLAGS	🇬🇺	country-flag
+FLAGS	🇬🇼	country-flag
+FLAGS	🇬🇾	country-flag
+FLAGS	🇭🇰	country-flag
+FLAGS	🇭🇲	country-flag
+FLAGS	🇭🇳	country-flag
+FLAGS	🇭🇷	country-flag
+FLAGS	🇭🇹	country-flag
+FLAGS	🇭🇺	country-flag
+FLAGS	🇮🇨	country-flag
+FLAGS	🇮🇩	country-flag
+FLAGS	🇮🇪	country-flag
+FLAGS	🇮🇱	country-flag
+FLAGS	🇮🇲	country-flag
+FLAGS	🇮🇳	country-flag
+FLAGS	🇮🇴	country-flag
+FLAGS	🇮🇶	country-flag
+FLAGS	🇮🇷	country-flag
+FLAGS	🇮🇸	country-flag
+FLAGS	🇮🇹	country-flag
+FLAGS	🇯🇪	country-flag
+FLAGS	🇯🇲	country-flag
+FLAGS	🇯🇴	country-flag
+FLAGS	🇯🇵	country-flag
+FLAGS	🇰🇪	country-flag
+FLAGS	🇰🇬	country-flag
+FLAGS	🇰🇭	country-flag
+FLAGS	🇰🇮	country-flag
+FLAGS	🇰🇲	country-flag
+FLAGS	🇰🇳	country-flag
+FLAGS	🇰🇵	country-flag
+FLAGS	🇰🇷	country-flag
+FLAGS	🇰🇼	country-flag
+FLAGS	🇰🇾	country-flag
+FLAGS	🇰🇿	country-flag
+FLAGS	🇱🇦	country-flag
+FLAGS	🇱🇧	country-flag
+FLAGS	🇱🇨	country-flag
+FLAGS	🇱🇮	country-flag
+FLAGS	🇱🇰	country-flag
+FLAGS	🇱🇷	country-flag
+FLAGS	🇱🇸	country-flag
+FLAGS	🇱🇹	country-flag
+FLAGS	🇱🇺	country-flag
+FLAGS	🇱🇻	country-flag
+FLAGS	🇱🇾	country-flag
+FLAGS	🇲🇦	country-flag
+FLAGS	🇲🇨	country-flag
+FLAGS	🇲🇩	country-flag
+FLAGS	🇲🇪	country-flag
+FLAGS	🇲🇫	country-flag
+FLAGS	🇲🇬	country-flag
+FLAGS	🇲🇭	country-flag
+FLAGS	🇲🇰	country-flag
+FLAGS	🇲🇱	country-flag
+FLAGS	🇲🇲	country-flag
+FLAGS	🇲🇳	country-flag
+FLAGS	🇲🇴	country-flag
+FLAGS	🇲🇵	country-flag
+FLAGS	🇲🇶	country-flag
+FLAGS	🇲🇷	country-flag
+FLAGS	🇲🇸	country-flag
+FLAGS	🇲🇹	country-flag
+FLAGS	🇲🇺	country-flag
+FLAGS	🇲🇻	country-flag
+FLAGS	🇲🇼	country-flag
+FLAGS	🇲🇽	country-flag
+FLAGS	🇲🇾	country-flag
+FLAGS	🇲🇿	country-flag
+FLAGS	🇳🇦	country-flag
+FLAGS	🇳🇨	country-flag
+FLAGS	🇳🇪	country-flag
+FLAGS	🇳🇫	country-flag
+FLAGS	🇳🇬	country-flag
+FLAGS	🇳🇮	country-flag
+FLAGS	🇳🇱	country-flag
+FLAGS	🇳🇴	country-flag
+FLAGS	🇳🇵	country-flag
+FLAGS	🇳🇷	country-flag
+FLAGS	🇳🇺	country-flag
+FLAGS	🇳🇿	country-flag
+FLAGS	🇴🇲	country-flag
+FLAGS	🇵🇦	country-flag
+FLAGS	🇵🇪	country-flag
+FLAGS	🇵🇫	country-flag
+FLAGS	🇵🇬	country-flag
+FLAGS	🇵🇭	country-flag
+FLAGS	🇵🇰	country-flag
+FLAGS	🇵🇱	country-flag
+FLAGS	🇵🇲	country-flag
+FLAGS	🇵🇳	country-flag
+FLAGS	🇵🇷	country-flag
+FLAGS	🇵🇸	country-flag
+FLAGS	🇵🇹	country-flag
+FLAGS	🇵🇼	country-flag
+FLAGS	🇵🇾	country-flag
+FLAGS	🇶🇦	country-flag
+FLAGS	🇷🇪	country-flag
+FLAGS	🇷🇴	country-flag
+FLAGS	🇷🇸	country-flag
+FLAGS	🇷🇺	country-flag
+FLAGS	🇷🇼	country-flag
+FLAGS	🇸🇦	country-flag
+FLAGS	🇸🇧	country-flag
+FLAGS	🇸🇨	country-flag
+FLAGS	🇸🇩	country-flag
+FLAGS	🇸🇪	country-flag
+FLAGS	🇸🇬	country-flag
+FLAGS	🇸🇭	country-flag
+FLAGS	🇸🇮	country-flag
+FLAGS	🇸🇯	country-flag
+FLAGS	🇸🇰	country-flag
+FLAGS	🇸🇱	country-flag
+FLAGS	🇸🇲	country-flag
+FLAGS	🇸🇳	country-flag
+FLAGS	🇸🇴	country-flag
+FLAGS	🇸🇷	country-flag
+FLAGS	🇸🇸	country-flag
+FLAGS	🇸🇹	country-flag
+FLAGS	🇸🇻	country-flag
+FLAGS	🇸🇽	country-flag
+FLAGS	🇸🇾	country-flag
+FLAGS	🇸🇿	country-flag
+FLAGS	🇹🇦	country-flag
+FLAGS	🇹🇨	country-flag
+FLAGS	🇹🇩	country-flag
+FLAGS	🇹🇫	country-flag
+FLAGS	🇹🇬	country-flag
+FLAGS	🇹🇭	country-flag
+FLAGS	🇹🇯	country-flag
+FLAGS	🇹🇰	country-flag
+FLAGS	🇹🇱	country-flag
+FLAGS	🇹🇲	country-flag
+FLAGS	🇹🇳	country-flag
+FLAGS	🇹🇴	country-flag
+FLAGS	🇹🇷	country-flag
+FLAGS	🇹🇹	country-flag
+FLAGS	🇹🇻	country-flag
+FLAGS	🇹🇼	country-flag
+FLAGS	🇹🇿	country-flag
+FLAGS	🇺🇦	country-flag
+FLAGS	🇺🇬	country-flag
+FLAGS	🇺🇲	country-flag
+FLAGS	🇺🇳	country-flag
+FLAGS	🇺🇸	country-flag
+FLAGS	🇺🇾	country-flag
+FLAGS	🇺🇿	country-flag
+FLAGS	🇻🇦	country-flag
+FLAGS	🇻🇨	country-flag
+FLAGS	🇻🇪	country-flag
+FLAGS	🇻🇬	country-flag
+FLAGS	🇻🇮	country-flag
+FLAGS	🇻🇳	country-flag
+FLAGS	🇻🇺	country-flag
+FLAGS	🇼🇫	country-flag
+FLAGS	🇼🇸	country-flag
+FLAGS	🇽🇰	country-flag
+FLAGS	🇾🇪	country-flag
+FLAGS	🇾🇹	country-flag
+FLAGS	🇿🇦	country-flag
+FLAGS	🇿🇲	country-flag
+FLAGS	🇿🇼	country-flag
+FLAGS	🏴󠁧󠁢󠁥󠁮󠁧󠁿	subdivision-flag
+FLAGS	🏴󠁧󠁢󠁳󠁣󠁴󠁿	subdivision-flag
+FLAGS	🏴󠁧󠁢󠁷󠁬󠁳󠁿	subdivision-flag
