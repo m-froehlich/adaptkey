@@ -97,6 +97,9 @@ object SettingsStore {
     const val KEY_CONTACTS_SUGGESTIONS_ENABLED = "d191_contacts_suggestions_enabled"
     const val KEY_CONTACT_NAMES_ENABLED = "d191_contact_names_enabled"
     const val KEY_DOUBLE_TAP_BACKSPACE_UNDO = "d348_double_tap_backspace_undo"
+    // D-670/C-29: the double-space → period gesture's switch (Key behaviour screen, beside the
+    // double-tap delay slider that shapes its window).
+    const val KEY_DOUBLE_SPACE_PERIOD = "d670_double_space_period"
     const val KEY_BACKSPACE_STICKY_ENABLED = "d361_backspace_sticky"
     const val KEY_TOUCH_LEARNING_ENABLED = "d474_touch_learning"
     const val KEY_AUTO_SPLIT_MODE = "d352_auto_split_mode"
@@ -209,6 +212,9 @@ object SettingsStore {
     
     /** Default stored boolean for the D-348 double-tap Backspace undo toggle (on, D-490). */
     const val DEF_DOUBLE_TAP_BACKSPACE_UNDO = true
+
+    /** Default stored boolean for the D-670/C-29 double-space → period switch (on - the C-20/D-490 precedent). */
+    const val DEF_DOUBLE_SPACE_PERIOD = true
 
     /** Default stored boolean for the D-500/C-28 auto-capitalisation switch (on). */
     const val DEF_AUTO_CAPITALISATION = true
@@ -326,6 +332,7 @@ object SettingsStore {
             contactsSuggestionsEnabled = p.getBoolean(KEY_CONTACTS_SUGGESTIONS_ENABLED, false),
             contactNamesEnabled = p.getBoolean(KEY_CONTACT_NAMES_ENABLED, DEF_CONTACT_NAMES_ENABLED),
             doubleTapBackspaceUndo = p.getBoolean(KEY_DOUBLE_TAP_BACKSPACE_UNDO, DEF_DOUBLE_TAP_BACKSPACE_UNDO),
+            doubleSpacePeriod = p.getBoolean(KEY_DOUBLE_SPACE_PERIOD, DEF_DOUBLE_SPACE_PERIOD),
             backspaceStickyEnabled = p.getBoolean(KEY_BACKSPACE_STICKY_ENABLED, DEF_BACKSPACE_STICKY_ENABLED),
             touchLearningEnabled = p.getBoolean(KEY_TOUCH_LEARNING_ENABLED, DEF_TOUCH_LEARNING_ENABLED),
             autoSplitModeKey = p.getString(KEY_AUTO_SPLIT_MODE, null),
@@ -639,6 +646,7 @@ object SettingsStore {
         KEY_SUSTAINED_LANGUAGE_SWITCH_THRESHOLD,
         KEY_LAYOUT_FOLLOWS_EXPLICIT_LANGUAGE_SWITCH,
         KEY_DOUBLE_TAP_BACKSPACE_UNDO,
+        KEY_DOUBLE_SPACE_PERIOD,
         KEY_HIGHLIGHT_COLOR,
         KEY_RESORT_DELAY,
         KEY_MAX_SUGGESTIONS,

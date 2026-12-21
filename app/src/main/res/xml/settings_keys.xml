@@ -46,6 +46,15 @@
         app:seekBarIncrement="10"
         app:showSeekBarValue="true" />
 
+    <!-- D-670/C-29: the double-space gesture - a second Space within the delay window above turns
+         the just-written trailing space into a sentence period through the ordinary punctuation
+         path (the D-416 pending arm, the §6 capital and the D-651 chain cut all ride along). -->
+    <SwitchPreferenceCompat
+        android:key="d670_double_space_period"
+        android:title="@string/d670_double_space_period_title"
+        android:summary="@string/d670_double_space_period_summary"
+        android:defaultValue="true" />
+
     <!-- D-508: the D-07 repeat's first-tick delay, made user-configurable (and profile-varied). -->
     <SeekBarPreference
         android:key="d508_backspace_repeat_initial_delay_ms"

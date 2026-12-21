@@ -72,6 +72,7 @@ data class RawSettings(
     val contactNamesEnabled: Boolean = false,
     val autoCapitalisation: Boolean = true, // D-500/C-28: the §6 auto-capitalisation switch (default on)
     val doubleTapBackspaceUndo: Boolean = true, // D-490: the D-348 revert is the fresh-install default
+    val doubleSpacePeriod: Boolean = true, // D-670/C-29: the double-space → period gesture (default on)
     val backspaceStickyEnabled: Boolean = true,
     val touchLearningEnabled: Boolean = true,
     val autoSplitModeKey: String? = null,
@@ -411,6 +412,7 @@ object SettingsMapper {
             autocorrectEnabled = toAutocorrectEnabled(raw),
             autoCapitalisation = raw.autoCapitalisation,
             doubleTapBackspaceUndo = raw.doubleTapBackspaceUndo,
+            doubleSpacePeriod = raw.doubleSpacePeriod,
             backspaceStickyEnabled = raw.backspaceStickyEnabled,
             touchLearningEnabled = raw.touchLearningEnabled,
             autoSplitMode = toAutoSplitMode(raw),

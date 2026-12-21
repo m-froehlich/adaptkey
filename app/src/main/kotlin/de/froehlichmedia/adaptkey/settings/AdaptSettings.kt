@@ -233,6 +233,10 @@ data class AdaptSettings(
     val autocorrectEnabled: Boolean = true,
     val autoCapitalisation: Boolean = true, // D-500/C-28: the §6 auto-capitalisation switch (default on)
     val doubleTapBackspaceUndo: Boolean = true, // D-490: the D-348 revert is the fresh-install default
+    // D-670/C-29: the double-space → period gesture (default on - the C-20/D-490 precedent: the
+    // muscle-memory feature is the point; an explicitly stored Off keeps the space key byte-identical
+    // to today).
+    val doubleSpacePeriod: Boolean = true,
     val backspaceStickyEnabled: Boolean = true,
     val touchLearningEnabled: Boolean = true,
     val autoSplitMode: AutoSplitMode = AutoSplitMode.DEFAULT,
