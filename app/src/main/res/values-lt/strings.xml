@@ -490,5 +490,6 @@
     <string name="d89_f49_title">Vienas puslapis viskam</string>
     <string name="d89_f49_desc">Raidžių puslapis siūlo tiesiogiai praktiškai visus svarbius simbolius — dvigubi kampiniai klavišai, skaitmenų eilutė su savais simboliais ir ilgo paspaudimo iškylantieji meniu įskaičiuoti — kasdien rašant nereikia užsukti į specialiųjų simbolių puslapius.</string>
     <string name="d666_favorite_confirm_delete">Patvirtinti trynimą</string>
+    <string name="d669_extra_row_incognito">Incognito režimas</string>
 </resources>
 

@@ -490,5 +490,6 @@
     <string name="d89_f49_title">En sida för allt</string>
     <string name="d89_f49_desc">Bokstavssidan erbjuder direkt praktiskt taget alla relevanta tecken — dubbelhörntangenter, sifferraden med egna symboler och långtryckspopups inräknade — i vardagen behövs ingen omväg till specialteckensidorna.</string>
     <string name="d666_favorite_confirm_delete">Bekräfta radering</string>
+    <string name="d669_extra_row_incognito">Inkognito-läge</string>
 </resources>
 

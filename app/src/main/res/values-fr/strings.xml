@@ -490,5 +490,6 @@
     <string name="d89_f49_title">Une page pour tout</string>
     <string name="d89_f49_desc">La page des lettres propose directement pratiquement tous les caractères utiles — touches à double coin, rangée de chiffres avec ses propres symboles et popups d\'appui long compris — au quotidien, aucun détour par les pages de caractères spéciaux n\'est nécessaire.</string>
     <string name="d666_favorite_confirm_delete">Confirmer la suppression</string>
+    <string name="d669_extra_row_incognito">Mode incognito</string>
 </resources>
 

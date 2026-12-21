@@ -572,6 +572,41 @@ class AdaptKeyService : InputMethodService() {
     // URL field's own documented bypass behaviour are untouched (each site's own comment says which
     // condition it uses and why).
     private var isPasswordField = false
+    
+    // D-669: the incognito mode's three sources, held beside isPasswordField like the other field
+    // concepts. [incognitoSessionOn] is the manual session state (persists across field changes until
+    // tapped off - what pins the extra row open); [incognitoFieldOverrideOff] is the per-field OFF
+    // override a tap sets on a flag-pressed field (cleared at every onStartInput); [incognitoFlagField]
+    // is the focused field's own `IME_FLAG_NO_PERSONALIZED_LEARNING` (decoded in onStartInput from
+    // imeOptions - NOT inputType - through IncognitoPolicy). [incognitoEffective] is what every guard
+    // consults, re-derived in onStartInput and on every toggle tap via IncognitoPolicy.onToggle's
+    // state machine. What effective means is the audit table's business (see the plan's §4): learning
+    // writes are suppressed (learningSuppressed below), suggestion candidates come from the bundled
+    // data only (the provider's bundledOnly flag), touch-zone learning freezes write-only, diagnostics
+    // deliberately keep logging (the user's 2026-12-21 call), and the extra row pins open.
+    private var incognitoSessionOn = false
+    private var incognitoFieldOverrideOff = false
+    private var incognitoFlagField = false
+    private var incognitoEffective = false
+    
+    // D-669-followup (user call 2026-12-21): the deactivation tap must not close the extra row
+    // instantly - the row would slide away (180 ms) before the button's un-pressed background ever
+    // registers, and the user could not see that the toggle actually answered. The close is therefore
+    // scheduled a short, perceivable beat later (one and a half of the D-142 flash's 220 ms beats);
+    // the pending close is cancelled on re-activation and at every field change, where the row's own
+    // close/open logic takes over, and re-checks the mode before acting.
+    private var pendingIncognitoRowClose: Runnable? = null
+    
+    // D-669: the one term every content-learning write consults - the D-650 audit's learning paths
+    // (learnWord/learnWordStrong/reinforceFromTier3) plus the credential capture and the G-04
+    // blacklist writes. The login/URL/own-noSuggestions/password members are belt-and-suspenders:
+    // those fields' learning is already fully suppressed by the verbatim commit short-circuit and
+    // the D-142/D-650 guards upstream, and restating them here changes nothing for those fields -
+    // the term exists so the INCOGNITO state does not have to be spelled out at every site.
+    private val learningSuppressed: Boolean
+        get() = isPasswordField || loginFieldKind != LoginFieldKind.NONE || urlMode || noSuggestionsField ||
+            incognitoEffective
+    
     private lateinit var emojiDataset: EmojiDataset
     
     // D-666: the persisted favorites entries (usage counts + last-use days); the panel's favorites
@@ -1910,6 +1945,8 @@ class AdaptKeyService : InputMethodService() {
         row.onUrlModeToggleClick = ExtraRowView.OnUrlModeToggleClickListener { toggleUrlModeFromExtraRow() }
         // D-532: the glide-typing shortcut - flips the persisted setting directly.
         row.onGlideToggleClick = ExtraRowView.OnGlideToggleClickListener { toggleGlideTypingFromExtraRow() }
+        // D-669: the incognito toggle - the manual origin of the flag's field mode.
+        row.onIncognitoToggleClick = ExtraRowView.OnIncognitoToggleClickListener { toggleIncognitoFromExtraRow() }
         // D-144: a downward swipe on the row itself closes it too, not only on the keyboard body below.
         row.onSwipeDown = ExtraRowView.OnSwipeDownListener { dismissKeyboardOrCloseExtraRow() }
         extraRow = row
@@ -2350,6 +2387,14 @@ class AdaptKeyService : InputMethodService() {
      */
     private fun onBlacklistWord(word: String) {
         if (word.isBlank() || !this::dictionaryStore.isInitialized) {
+            return
+        }
+        // D-669: no personalization writes at all in an incognito field (the confirmed call) - a
+        // blacklist or pending-blacklist entry is persisted personalization derived from this field's
+        // activity, exactly what the flag suspends. The drag itself stays an ephemeral rejection: the
+        // dragged chip is gone from the bar, nothing was written.
+        if (incognitoEffective) {
+            diag("AdaptKey") { "onBlacklistWord: no-op - incognito effective, word=\"$word\" not written" }
             return
         }
         // D-177: a real dictionary word must be permanently blacklisted to ever be suppressed - there is
@@ -2838,6 +2883,27 @@ class AdaptKeyService : InputMethodService() {
         // than the D-142 login bypass: this guard's scope is password fields only (see the property's
         // own KDoc).
         isPasswordField = LoginFieldDetector.isPasswordField(info?.inputType ?: 0)
+        // D-669: the incognito mode joins the field concept here - the flag rides imeOptions (the same
+        // seam G-07's enter-action reads), not inputType; the per-field override dies, the session
+        // state persists across the field change, and the effective mode is re-derived. The extra
+        // row's own close/open (the pinning exception) is onStartInputView's business; the button's
+        // pressed state and the view's touch-learning gate are pushed from here so they are correct
+        // even before the view (re)presents.
+        incognitoFlagField = IncognitoPolicy.isFlagged(info?.imeOptions ?: 0)
+        incognitoFieldOverrideOff = false
+        incognitoEffective = IncognitoPolicy.State(incognitoSessionOn, incognitoFieldOverrideOff, incognitoFlagField).effective
+        // D-669-followup: a scheduled deactivation close belongs to the OLD field's tap moment - the new
+        // field's row handling (onStartInputView's close/open) owns the row from here.
+        cancelPendingIncognitoRowClose()
+        keyboardView?.touchLearningFieldAllowed = !incognitoEffective
+        extraRow?.incognitoActive = incognitoEffective
+        extraRow?.swipeDownSuspended = incognitoEffective
+        if (incognitoEffective) {
+            diag("AdaptKey") {
+                "onStartInput: incognito effective - flag=$incognitoFlagField session=$incognitoSessionOn " +
+                    "package=${info?.packageName}"
+            }
+        }
         // D-516/G-09: glide runs only on ordinary letters-surface text fields - every verbatim
         // surface (login/URL/email, the no-suggestions flag) and any login-relevant field forbids
         // it, mirroring the plan's §3 surface list. Also kills any stroke still live from the
@@ -3497,8 +3563,16 @@ class AdaptKeyService : InputMethodService() {
         if (!showedSpecialInitialChip && info != null && info.initialSelStart >= 0 && info.initialSelStart == info.initialSelEnd) {
             scheduleReclaimAndChipRefresh()
         }
-        // §48: never carry an open extra row over into a fresh keyboard presentation.
-        extraRow?.closeImmediately()
+        // §48: never carry an open extra row over into a fresh keyboard presentation - with the D-669
+        // pinning exception: an incognito-effective field KEEPS the row open (the mode's toggle is its
+        // only off-switch, so the pressed indicator must stay reachable; a flagged field's row
+        // auto-opens here, the credential/URL auto-opens below then no-op), everything else closes
+        // exactly as before.
+        if (incognitoEffective) {
+            extraRow?.open()
+        } else {
+            extraRow?.closeImmediately()
+        }
         // D-554: the number row rides the extra row's whole lifecycle - the swipe-open reveal closes
         // with the row here too (plan decision §7.1: a fresh field closes the swipe-open pair), so the
         // invariant "revealed ⇒ extra row open" holds across field changes as well. The auto-opens
@@ -3828,6 +3902,14 @@ class AdaptKeyService : InputMethodService() {
         lastLlmOnlySurfaces = emptySet()
         lastLlmCorrections = emptyMap()
         lastCapProposal = null
+        // D-669: the incognito read gate wins over the credential bypass - a flagged field never shows
+        // saved credentials (nothing personal is read into the bar, whatever kind the field is). The
+        // login field's own empty-bar treatment in the ordinary pipeline takes over from here.
+        if (incognitoEffective) {
+            setSuggestionBarItems(emptyList())
+            suggestionBar?.visibility = View.VISIBLE
+            return
+        }
         if (loginFieldKind == LoginFieldKind.PASSWORD) {
             setSuggestionBarItems(emptyList())
             suggestionBar?.visibility = View.VISIBLE
@@ -3933,7 +4015,9 @@ class AdaptKeyService : InputMethodService() {
         val kind = loginFieldKind
         // D-190/D-224: PASSWORD is excluded unconditionally above, regardless of this setting - the toggle
         // only ever gates whether a recognised USERNAME/EMAIL value gets saved.
-        if (kind == LoginFieldKind.NONE || kind == LoginFieldKind.PASSWORD || credentialCaptured || !settings.saveCredentials) {
+        if (kind == LoginFieldKind.NONE || kind == LoginFieldKind.PASSWORD || credentialCaptured ||
+            !settings.saveCredentials || incognitoEffective
+        ) {
             diag(
                 "AdaptKey",
                 "captureCredentialIfLoginField: skipped - kind=$kind credentialCaptured=$credentialCaptured " +
@@ -6193,6 +6277,13 @@ class AdaptKeyService : InputMethodService() {
      * state goes straight to the dismissal step instead.
      */
     private fun dismissKeyboardOrCloseExtraRow() {
+        // D-669: while incognito is effective the row is pinned - the toggle is its only off-switch, so
+        // the swipe-down row-close step moves nothing. Deliberately only on the ordinary surfaces: the
+        // emoji panel's own D-507 escape (straight to the dismissal step) still works, a pinned mode
+        // must not trap the keyboard's own dismissal path.
+        if (incognitoEffective && surface != InputSurface.EMOJI) {
+            return
+        }
         if (extraRow?.isOpen == true && surface != InputSurface.EMOJI) {
             closeExtraRow()
         } else if (settings.swipeDownDismissEnabled) {
@@ -6271,6 +6362,14 @@ class AdaptKeyService : InputMethodService() {
      * longer closes the row - see [closeExtraRow]'s own KDoc.
      */
     private fun toggleCredentialModeFromExtraRow() {
+        // D-669: the flag wins absolutely - a manual credential activation in an incognito-effective
+        // field would read the saved credential store straight into the bar (the one suggestion source
+        // that bypasses the bundled-only provider gate), so the tap no-ops there. The confirmed 2026-12-21
+        // call; the button stays reachable but changes nothing in this mode.
+        if (incognitoEffective) {
+            diag("AdaptKey") { "toggleCredentialModeFromExtraRow: no-op - incognito effective" }
+            return
+        }
         if (credentialModeManuallyActivated) {
             loginFieldKind = LoginFieldKind.NONE
             credentialModeManuallyActivated = false
@@ -6281,6 +6380,70 @@ class AdaptKeyService : InputMethodService() {
         extraRow?.credentialModeActive = loginFieldKind != LoginFieldKind.NONE
         refreshGlideFieldAllowed()
         refreshSuggestions()
+    }
+    
+    /**
+     * D-669: the extra row's incognito toggle - the manual origin of the same field mode the platform
+     * flag auto-activates. The tap semantics are [IncognitoPolicy.onToggle]'s confirmed state machine
+     * (the tap always flips the effective mode; where the mode came from decides what the tap moves).
+     * The deactivation tap closes the row immediately (the confirmed call), the activation/override
+     * paths keep it open and pressed; the view's touch-learning gate and the bar re-render follow the
+     * new mode at once, so a mid-word toggle switches the visible candidate source without a keystroke.
+     */
+    private fun toggleIncognitoFromExtraRow() {
+        val after = IncognitoPolicy.onToggle(
+            IncognitoPolicy.State(incognitoSessionOn, incognitoFieldOverrideOff, incognitoFlagField)
+        )
+        incognitoSessionOn = after.sessionOn
+        incognitoFieldOverrideOff = after.fieldOverrideOff
+        applyIncognitoState()
+        diag("AdaptKey") {
+            "toggleIncognitoFromExtraRow: effective=$incognitoEffective session=$incognitoSessionOn " +
+                "override=$incognitoFieldOverrideOff flag=$incognitoFlagField"
+        }
+    }
+    
+    /**
+     * D-669: pushes the current incognito mode everywhere it is consumed - the effective property, the
+     * view's touch-learning gate, the extra row's pressed state and swipe-down suspension, and the row
+     * itself (open while effective; on deactivation, closed after the short perceivable delay so the
+     * un-pressed button stays visible - the D-669-followup). Toggle-only: the per-field derivation lives
+     * in onStartInput (the state) and onStartInputView (the row).
+     */
+    private fun applyIncognitoState() {
+        incognitoEffective = IncognitoPolicy.State(incognitoSessionOn, incognitoFieldOverrideOff, incognitoFlagField).effective
+        keyboardView?.touchLearningFieldAllowed = !incognitoEffective
+        extraRow?.incognitoActive = incognitoEffective
+        extraRow?.swipeDownSuspended = incognitoEffective
+        if (incognitoEffective) {
+            cancelPendingIncognitoRowClose()
+            extraRow?.open()
+        } else {
+            scheduleIncognitoRowClose()
+        }
+        refreshSuggestions()
+    }
+    
+    /**
+     * D-669-followup: schedules the deactivation close one visible beat later - see
+     * [pendingIncognitoRowClose]. The runnable re-checks the mode (a tap within the window may have
+     * re-activated it) and the row's own state before closing.
+     */
+    private fun scheduleIncognitoRowClose() {
+        cancelPendingIncognitoRowClose()
+        val runnable = Runnable {
+            pendingIncognitoRowClose = null
+            if (!incognitoEffective && extraRow?.isOpen == true) {
+                closeExtraRow()
+            }
+        }
+        pendingIncognitoRowClose = runnable
+        handler.postDelayed(runnable, INCOGNITO_ROW_CLOSE_DELAY_MS)
+    }
+    
+    private fun cancelPendingIncognitoRowClose() {
+        pendingIncognitoRowClose?.let { handler.removeCallbacks(it) }
+        pendingIncognitoRowClose = null
     }
     
     /**
@@ -7138,7 +7301,10 @@ class AdaptKeyService : InputMethodService() {
         val diacriticWord = if (plan != null) {
             plan.diacriticWord
         } else {
-            CommitPlanner.diacriticWord(typed, previousWord, activeLanguage, settings.autocorrectEnabled, revertConfirmed, providers)
+            CommitPlanner.diacriticWord(
+                typed, previousWord, activeLanguage, settings.autocorrectEnabled, revertConfirmed, providers,
+                incognitoEffective
+            )
         }
         val diacriticMs = SystemClock.uptimeMillis() - diacriticStartedAt
         // D-207: a single search now answers both "what's the best correction" and "is it high-confidence
@@ -7151,7 +7317,7 @@ class AdaptKeyService : InputMethodService() {
         val bestCorrection = if (plan != null) {
             plan.bestCorrection
         } else {
-            CommitPlanner.bestCorrection(typed, previousWord, provider, diacriticWord, suppressAutocorrect)
+            CommitPlanner.bestCorrection(typed, previousWord, provider, diacriticWord, suppressAutocorrect, bundledOnly = incognitoEffective)
         }
         val bestCorrectionMs = SystemClock.uptimeMillis() - bestCorrectionStartedAt
         val bgBestCorrectionMs = plan?.bestCorrectionMs ?: 0L
@@ -8669,7 +8835,9 @@ class AdaptKeyService : InputMethodService() {
             duringRepeat -> emptyList()
             precomputedHot != null -> precomputedHot.candidates
             precomputedExpensiveCandidates != null -> precomputedExpensiveCandidates
-            else -> provider.suggestionsFor(input, previousWord, previousPreviousWord, includeExpensiveFallbacks)
+            else -> provider.suggestionsFor(
+                input, previousWord, previousPreviousWord, includeExpensiveFallbacks, bundledOnly = incognitoEffective
+            )
         }
         val candidatesMs = SystemClock.uptimeMillis() - candidatesStartedAt
         diag("AdaptKeySuggest") { "refreshSuggestions: candidates=${baseCandidates.size} tookMs=$candidatesMs for input=\"$input\" duringRepeat=$duringRepeat includeExpensiveFallbacks=$includeExpensiveFallbacks" }
@@ -9015,7 +9183,8 @@ class AdaptKeyService : InputMethodService() {
             awaitQuietly(barrier)
             val startedAt = SystemClock.uptimeMillis()
             val candidates = snapshot.provider.suggestionsFor(
-                input, snapshot.previousWord, snapshot.previousPreviousWord, includeExpensiveFallbacks = false
+                input, snapshot.previousWord, snapshot.previousPreviousWord,
+                includeExpensiveFallbacks = false, bundledOnly = snapshot.bundledOnly
             ) { !hotSuggestionGate.isCurrent(token) }
             val ambiguousCasing = ambiguousCasingChips(input, candidates, snapshot.store)
             val bgMs = SystemClock.uptimeMillis() - startedAt
@@ -9055,7 +9224,8 @@ class AdaptKeyService : InputMethodService() {
             autocorrectEnabled = settings.autocorrectEnabled,
             autoSplitMode = settings.autoSplitMode,
             autoCapitalisation = settings.autoCapitalisation,
-            spaceAmbiguousIndices = spaceAmbiguousIndices()
+            spaceAmbiguousIndices = spaceAmbiguousIndices(),
+            bundledOnly = incognitoEffective
         )
     }
     
@@ -9122,7 +9292,10 @@ class AdaptKeyService : InputMethodService() {
         val snapshot = lastPipelineSnapshot?.takeIf {
             lastPipelineInput == input && it.previousWord == previous && it.previousPreviousWord == previousPrevious &&
                 it.provider === provider && it.store === dictionaryStore && it.tokenRepair === tokenRepair &&
-                it.providers === providers && it.stores === stores && it.activeLanguage == activeLanguage
+                it.providers === providers && it.stores === stores && it.activeLanguage == activeLanguage &&
+                // D-669: a mid-field toggle re-derived the mode - the reused snapshot must not carry
+                // the old bundled-only answer into the new mode's bar (or vice versa).
+                it.bundledOnly == incognitoEffective
         } ?: pipelineSnapshot(selectActiveDictionary("$tokenContextBefore$input"))
         val barrier = dictionaryWriter.barrier()
         // Usually already held from the hot pass; covers a token no hot pass ran for.
@@ -9133,7 +9306,9 @@ class AdaptKeyService : InputMethodService() {
             }
             awaitQuietly(barrier)
             val provider = snapshot.provider
-            val expanded = provider.suggestionsFor(input, previous, previousPrevious, includeExpensiveFallbacks = true) {
+            val expanded = provider.suggestionsFor(
+                input, previous, previousPrevious, includeExpensiveFallbacks = true, bundledOnly = snapshot.bundledOnly
+            ) {
                 seq != expensiveSuggestionSeq.get()
             }
             // The bootstrap store is not thread-safe: its chips are built on the main thread, as before.
@@ -9186,7 +9361,8 @@ class AdaptKeyService : InputMethodService() {
         // (D-353), so a rare-but-exact diacritic match (e.g. "Grüße", frequency 18) must be consulted
         // separately rather than assumed to already be covered by the cost-0 case below.
         val diacriticCandidate = if (language == Language.GERMAN) {
-            snapshot.providers.getValue(Language.GERMAN).diacriticRestoration(input, previousWord)
+            snapshot.providers.getValue(Language.GERMAN)
+                .diacriticRestoration(input, previousWord, snapshot.bundledOnly)
         } else {
             null
         }
@@ -9197,7 +9373,7 @@ class AdaptKeyService : InputMethodService() {
             return diacriticCandidate
         }
         val knownElsewhere = CommitPlanner.knownElsewhere(input, snapshot.store, snapshot.providers, language)
-        return if (knownElsewhere) null else snapshot.provider.autocorrectFor(input, previousWord)
+        return if (knownElsewhere) null else snapshot.provider.autocorrectFor(input, previousWord, snapshot.bundledOnly)
     }
     
     /**
@@ -9942,7 +10118,7 @@ class AdaptKeyService : InputMethodService() {
         val continuations = if (previous == null) {
             emptyList()
         } else {
-            provider.nextWordSuggestions(previous, previousPreviousWord, atSentenceStart)
+            provider.nextWordSuggestions(previous, previousPreviousWord, atSentenceStart, incognitoEffective)
         }
         // D-654 round 9: the deterministic genitive promotion on the word-end bar too - the
         // committed word itself ("des", "eines") is the determiner; a delivered (base,
@@ -10554,6 +10730,13 @@ class AdaptKeyService : InputMethodService() {
     }
     
     private fun learnWord(word: String?): LearnRecord {
+        // D-669: the incognito read/write shield - nothing from a flagged (or otherwise
+        // learning-suppressed) field ever reaches the store. A SKIPPED record is the exact outcome an
+        // unlearnable word produces, so the A-07 undo machinery downstream sees a shape it already
+        // handles; nothing here ever armed a chip or a pending count.
+        if (learningSuppressed) {
+            return LearnRecord(word ?: "", previousWord, previousPreviousWord, LearnOutcome.SKIPPED)
+        }
         // Adaptive learning: only learn pure word-character tokens of at least MIN_LEARN_LENGTH (D-247;
         // D-544 widened the character set from letters-only to letters + the apostrophe key's own
         // character, so a contracted form is learned whole) - updates the n-gram context (tier 1). A
@@ -11061,6 +11244,10 @@ class AdaptKeyService : InputMethodService() {
      *         the pop assumes the record `rememberForBackspaceUnlearn` just added actually exists.
      */
     private fun learnWordStrong(word: String?): Boolean {
+        // D-669: the same shield as learnWord()'s own - the authoritative path must never bypass it.
+        if (learningSuppressed) {
+            return false
+        }
         word?.let { dictionaryWriter.awaitWritesTouching(it) }
         if (word.isNullOrEmpty() || !isLearnableWord(word) ||
             dictionaryStore.isBlacklisted(word) || dictionaryStore.isCasingBlacklisted(word)
@@ -11114,6 +11301,11 @@ class AdaptKeyService : InputMethodService() {
         contextWord: String?,
         tier1KnewWord: Boolean
     ) {
+        // D-669: the incognito shield - the LLM stays active in a flagged field (inference only), but
+        // its extra reinforcement is a learning write like any other.
+        if (learningSuppressed) {
+            return
+        }
         val signal = AdaptiveLearning.learningSignal(committedWord, tier3Result, tier1KnewWord) ?: return
         // D-494: the cross-language shield applies to this extra reinforcement too - an English term the
         // mini-LLM suggested confidently must not bypass into the active language's learned store through
@@ -12114,7 +12306,14 @@ class AdaptKeyService : InputMethodService() {
                 // today's behaviour - the flip there is a plain, verbatim text edit of the user's own
                 // identifier, and the D-646 feature's device-confirmed semantics are untouched outside
                 // this round's password-field scope.
-                migrateLearnedCasing(preFlip, composing.toString())
+                // D-669: an incognito field keeps the flip (a visible, deliberate text edit on visible
+                // text - unlike the masked password case) but suppresses the store writes behind it:
+                // no casing override is learned, no entry recased, no override deleted. Deliberately
+                // the narrow [incognitoEffective], not the broad learningSuppressed - the login-field
+                // behaviour above is D-646's own confirmed semantics and stays untouched.
+                if (!incognitoEffective) {
+                    migrateLearnedCasing(preFlip, composing.toString())
+                }
                 maybeArmCaseChangeTip()
             }
         }
@@ -12316,6 +12515,11 @@ class AdaptKeyService : InputMethodService() {
         // dead SmolLM files regardless of this gate. The later round that re-enables the LLM flips
         // this one constant.
         private const val LLM_USAGE_HARD_OFF = true
+        
+        // D-669-followup: the deactivation close's visible beat - long enough for the extra row button's
+        // un-pressed background to register before the 180 ms slide-away starts (one and a half of the
+        // D-142 flash's 220 ms beats), short enough to still feel immediate.
+        private const val INCOGNITO_ROW_CLOSE_DELAY_MS = 350L
         
         private const val MAX_CONTEXT_LOOKBACK = 80
         // Bounded reclaim read (API 31+): before leaves well over MAX_CONTEXT_LOOKBACK of context beside a

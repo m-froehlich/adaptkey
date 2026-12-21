@@ -490,5 +490,6 @@
     <string name="d89_f49_title">Egy oldal mindenhez</string>
     <string name="d89_f49_desc">A betűoldal közvetlenül gyakorlatilag minden releváns karaktert kínál — dupla sarkú billentyűk, a számjegysor saját szimbólumokkal és a hosszú nyomás felugrói is — a mindennapi gépeléshez nem kell kiteérni a speciális karakterek oldalaira.</string>
     <string name="d666_favorite_confirm_delete">Törlés megerősítése</string>
+    <string name="d669_extra_row_incognito">Inkognitó mód</string>
 </resources>
 

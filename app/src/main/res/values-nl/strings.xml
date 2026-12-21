@@ -490,5 +490,6 @@
     <string name="d89_f49_title">Eén pagina voor alles</string>
     <string name="d89_f49_desc">De letterpagina biedt vrijwel elk relevant teken direct aan — dubbele hoektoetsen, de cijferrij met eigen symbolen en de langetik-popups inbegrepen — in het dagelijkse gebruik is een omweg naar de leestekenpagina\'s niet nodig.</string>
     <string name="d666_favorite_confirm_delete">Verwijderen bevestigen</string>
+    <string name="d669_extra_row_incognito">Incognitomodus</string>
 </resources>
 

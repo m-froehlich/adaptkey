@@ -16,6 +16,7 @@ import android.view.View
 import android.view.ViewConfiguration
 import android.widget.FrameLayout
 import android.widget.TextView
+import de.froehlichmedia.adaptkey.R
 import de.froehlichmedia.adaptkey.gesture.SwipeDirection
 import de.froehlichmedia.adaptkey.gesture.SwipeGesture
 import de.froehlichmedia.adaptkey.gesture.TouchSequenceTracker
@@ -105,6 +106,12 @@ class ExtraRowView @JvmOverloads constructor(
         fun onGlideToggleClick()
     }
     
+    /** D-669: invoked when the incognito toggle button is tapped. */
+    fun interface OnIncognitoToggleClickListener {
+        
+        fun onIncognitoToggleClick()
+    }
+    
     /** D-144: invoked when a downward swipe anywhere on the row dismisses/closes, mirroring G-03. */
     fun interface OnSwipeDownListener {
         
@@ -122,6 +129,8 @@ class ExtraRowView @JvmOverloads constructor(
     var onUrlModeToggleClick: OnUrlModeToggleClickListener? = null
     
     var onGlideToggleClick: OnGlideToggleClickListener? = null
+    
+    var onIncognitoToggleClick: OnIncognitoToggleClickListener? = null
     
     var onSwipeDown: OnSwipeDownListener? = null
     
@@ -179,21 +188,42 @@ class ExtraRowView @JvmOverloads constructor(
         }
     
     /**
+     * D-669: reflects whether incognito is currently effective for the focused field (the platform flag
+     * or the manual session) - the button is control AND indicator, so this is pressed whatever the
+     * origin. The service sets it per field in onStartInput and again on every toggle tap.
+     */
+    var incognitoActive: Boolean = false
+        set(value) {
+            field = value
+            incognitoToggleButton.background = credentialModeBackground(value)
+        }
+    
+    /**
+     * D-669: while incognito is effective the row is pinned - the toggle is its only off-switch, so the
+     * D-144 swipe-down dismiss claims nothing here (the service's [dismissKeyboardOrCloseExtraRow]
+     * counterpart skips its own row-close step as well). The emoji panel's D-507 escape is unaffected:
+     * the service still dismisses from the panel, and this suspension only ever concerns this row's own
+     * close gesture.
+     */
+    var swipeDownSuspended: Boolean = false
+    
+    /**
      * D-185: whether the URL-keyboard toggle button is shown at all - only while the focused field is
      * itself a URL-variation field (reserving no space in the row otherwise, unlike every other button
      * here which is always present). Tracks the field's own type, not the live toggle state
      * ([urlModeActive]) - the button must stay reachable after being toggled off, so the user can toggle
      * it back on without leaving the field. Since [content] is a [FrameLayout] (fixed per-child margins,
      * not a flow layout), [urlModeToggleButton] permanently occupies [emojiButton]'s original slot
-     * (immediately after [credentialModeButton], per D-185); [emojiButton] itself is shifted one slot
-     * further right for as long as this is visible, and restored to its original slot when it is not.
+     * (immediately after the D-669 incognito toggle, per D-185's original mechanic); [emojiButton] itself
+     * is shifted one slot further right for as long as this is visible, and restored to its original slot
+     * when it is not.
      */
     var urlModeButtonVisible: Boolean = false
         set(value) {
             field = value
             urlModeToggleButton.visibility = if (value) View.VISIBLE else View.GONE
             emojiButton.layoutParams = (emojiButton.layoutParams as LayoutParams).apply {
-                marginStart = if (value) slotMarginStart(3) else slotMarginStart(2)
+                marginStart = if (value) slotMarginStart(4) else slotMarginStart(3)
             }
             emojiButton.requestLayout()
         }
@@ -225,6 +255,16 @@ class ExtraRowView @JvmOverloads constructor(
     // left to make room. Same glyph as the settings screen's own glide switch icon ([GLIDE_ICON]), so
     // the shortcut and the setting read as one function.
     private val glideToggleButton = buttonFor(GLIDE_ICON) { onGlideToggleClick?.onGlideToggleClick() }
+    
+    // D-669: the incognito toggle - second from the left, directly next to the credential-mode button
+    // (the user's own placement, 2026-12-21). The row's other left-cluster buttons shift one slot right
+    // (see the init block and [urlModeButtonVisible]). Glyph per the same precedent as GLIDE_ICON: a
+    // deliberate Unicode glyph instead of a bundled asset (no asset pipeline, no extra licence) - the
+    // dark sunglasses, the one incognito-shaped glyph every user already knows from the browsers that
+    // SEND this very flag. The device check confirms the rendering; a vector drawable is the fallback
+    // if it renders inconsistently.
+    private val incognitoToggleButton =
+        buttonFor(INCOGNITO_ICON, R.string.d669_extra_row_incognito) { onIncognitoToggleClick?.onIncognitoToggleClick() }
     
     // D-185: sits between credentialModeButton and emojiButton (see [urlModeButtonVisible]) - GONE by
     // default, since it must not appear at all outside a URL field.
@@ -258,16 +298,23 @@ class ExtraRowView @JvmOverloads constructor(
             credentialModeButton,
             LayoutParams(buttonSizePx, buttonSizePx, Gravity.START or Gravity.CENTER_VERTICAL).apply { marginStart = slotMarginStart(1) }
         )
-        // D-185: permanently at slot 2 - GONE by default (see [urlModeToggleButton]'s own declaration), so
-        // it neither reserves space nor is drawn until [urlModeButtonVisible] shows it.
+        // D-669: the incognito toggle permanently occupies slot 2 - the 🔑 button's direct right
+        // neighbour (the user's own placement). Always present (never GONE): the mode is reachable from
+        // every field, and its pressed state doubles as the flag's visibility answer.
+        content.addView(
+            incognitoToggleButton,
+            LayoutParams(buttonSizePx, buttonSizePx, Gravity.START or Gravity.CENTER_VERTICAL).apply { marginStart = slotMarginStart(2) }
+        )
+        // D-185: previously slot 2, shifted to slot 3 by the D-669 incognito toggle - GONE by default,
+        // so it neither reserves space nor is drawn until [urlModeButtonVisible] shows it.
         content.addView(
             urlModeToggleButton,
-            LayoutParams(buttonSizePx, buttonSizePx, Gravity.START or Gravity.CENTER_VERTICAL).apply { marginStart = slotMarginStart(2) }
+            LayoutParams(buttonSizePx, buttonSizePx, Gravity.START or Gravity.CENTER_VERTICAL).apply { marginStart = slotMarginStart(3) }
         )
         content.addView(
             emojiButton,
             LayoutParams(buttonSizePx, buttonSizePx, Gravity.START or Gravity.CENTER_VERTICAL).apply {
-                marginStart = slotMarginStart(2)
+                marginStart = slotMarginStart(3)
             }
         )
         // D-156 / D-267 / D-532: on the row's right edge - the touch-zone toggle now sits third from
@@ -326,7 +373,9 @@ class ExtraRowView @JvmOverloads constructor(
                     ev.getY(pointerIndex) - touchDownY,
                     interceptThresholdPx
                 )
-                if (direction == SwipeDirection.DOWN) {
+                // D-669: while the incognito mode pins the row, its swipe-down dismiss claims nothing -
+                // the toggle is the only off-switch.
+                if (direction == SwipeDirection.DOWN && !swipeDownSuspended) {
                     swipeDownIntercepting = true
                     return true
                 }
@@ -421,7 +470,7 @@ class ExtraRowView @JvmOverloads constructor(
                         ev.getX(pointerIndex) - touchDownX,
                         ev.getY(pointerIndex) - touchDownY,
                         interceptThresholdPx
-                    ) == SwipeDirection.DOWN
+                    ) == SwipeDirection.DOWN && !swipeDownSuspended
                 ) {
                     swipeDownIntercepting = true
                 }
@@ -569,6 +618,17 @@ class ExtraRowView @JvmOverloads constructor(
         }
     }
     
+    /**
+     * D-669: [buttonFor] with a TalkBack content description - the incognito toggle is the row's first
+     * described button (the row's own TalkBack support is the separate accessibility round), so its
+     * a11y label ships with the button itself. The glyph is the sole visual, same as every sibling.
+     */
+    private fun buttonFor(glyph: String, descriptionRes: Int, onClick: () -> Unit): TextView {
+        return buttonFor(glyph, onClick).apply {
+            contentDescription = context.getString(descriptionRes)
+        }
+    }
+    
     private fun dp(value: Int): Int {
         return (value * resources.displayMetrics.density).toInt()
     }
@@ -585,7 +645,8 @@ class ExtraRowView @JvmOverloads constructor(
         touchZoneToggleButton.background = credentialModeBackground(touchZoneVisible)
         urlModeToggleButton.background = credentialModeBackground(urlModeActive)
         glideToggleButton.background = credentialModeBackground(glideTypingActive)
-        for (button in listOf(credentialModeButton, touchZoneToggleButton, urlModeToggleButton, glideToggleButton)) {
+        incognitoToggleButton.background = credentialModeBackground(incognitoActive)
+        for (button in listOf(credentialModeButton, touchZoneToggleButton, urlModeToggleButton, glideToggleButton, incognitoToggleButton)) {
             button.setTextColor(newSkin.extraRowButtonText)
         }
     }
@@ -621,6 +682,12 @@ class ExtraRowView @JvmOverloads constructor(
         // stroke/wave candidates this is the boldest-shaped one (the thin mathematical/arrows glyphs
         // were already rejected once for reading too faint on a real device, D-361-followup v2).
         internal const val GLIDE_ICON = "〰"
+        // D-669: the incognito icon - the dark sunglasses (U+1F576), the one incognito-shaped glyph every
+        // user already knows from the private tabs that SEND the platform flag. Same deliberate-Unicode-
+        // glyph precedent as GLIDE_ICON (no asset pipeline, no extra licence); the device list checks the
+        // emoji-font rendering, with a vector drawable as the documented fallback if it renders
+        // inconsistently across skins.
+        internal const val INCOGNITO_ICON = "🕶"
         // D-142: three reverse-repeats of a 220ms fade reads as a clear, brief pulse without lingering.
         private const val FLASH_DURATION_MS = 220L
         private const val FLASH_REPEAT_COUNT = 3

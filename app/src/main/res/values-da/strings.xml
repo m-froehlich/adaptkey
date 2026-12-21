@@ -490,5 +490,6 @@
     <string name="d89_f49_title">Én side til det hele</string>
     <string name="d89_f49_desc">Bogstavsiden tilbyder direkte praktisk tager alle relevante tegn — dobbelte hjørnetaster, talrækken med egne symboler og langttryks-popups medregnet — i hverdagen er der ikke behov for en omvej til specialtegnssiderne.</string>
     <string name="d666_favorite_confirm_delete">Bekræft sletning</string>
+    <string name="d669_extra_row_incognito">Incognito-tilstand</string>
 </resources>
 

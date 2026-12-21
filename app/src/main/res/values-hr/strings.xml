@@ -490,5 +490,6 @@
     <string name="d89_f49_title">Jedna stranica za sve</string>
     <string name="d89_f49_desc">Stranica slova nudi izravno praktički sve relevantne znakove — dvostruke kutne tipke, red brojki sa svojim simbolima i skočni meniji dugog pritiska uključeni — u svakodnevnom tipkanju nije potrebno odlaziti na stranice posebnih znakova.</string>
     <string name="d666_favorite_confirm_delete">Potvrdi brisanje</string>
+    <string name="d669_extra_row_incognito">Incognito način rada</string>
 </resources>
 

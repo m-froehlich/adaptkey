@@ -1056,6 +1056,16 @@ class AdaptKeyboardView @JvmOverloads constructor(
     var touchLearningEnabled: Boolean = true
     
     /**
+     * D-669: whether the currently focused field allows touch-zone learning AT ALL - the service pushes
+     * false for an incognito-effective field (the user's 2026-12-21 call: the wide reading of "no
+     * personalized learning" freezes the calibration there too), true everywhere else. Write-only, in
+     * the same sense [touchLearningEnabled] is: what the model already holds still drives key resolution
+     * and the raw-coordinate correction (a frozen model is still a usable model), and an unrecorded tap
+     * carries [OffsetModel.NOT_RECORDED_WEIGHT] exactly like a learning-switched-off one already does.
+     */
+    var touchLearningFieldAllowed: Boolean = true
+    
+    /**
      * D-361: how long after the last Backspace activation the sticky zone above stays active. Set from the
      * settings - deliberately the same value as [de.froehlichmedia.adaptkey.settings.AdaptSettings.doubleTapDelayMs]
      * rather than its own separately tuned duration, per the user's own call: that window "hat sich gut
@@ -2634,8 +2644,9 @@ class AdaptKeyboardView @JvmOverloads constructor(
         // reinforcing exactly the wrong lesson; this is what drove the reported bottom-row-into-space
         // drift from repeated space mistaps.
         // D-474: nor while the user has switched touch-zone learning off.
+        // D-669: nor while the focused field is incognito-effective (the per-field freeze).
         pendingRecordSize = contactSize
-        pendingRecordWeight = if (touchLearningEnabled && pendingAmbiguity.kind == TapAmbiguity.NONE) {
+        pendingRecordWeight = if (touchLearningEnabled && touchLearningFieldAllowed && pendingAmbiguity.kind == TapAmbiguity.NONE) {
             offsetModel?.record(
                 key.id,
                 rect.centerX(),

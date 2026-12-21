@@ -490,5 +490,6 @@
     <string name="d89_f49_title">Üks leht kõige jaoks</string>
     <string name="d89_f49_desc">Tähtede leht pakub otse praktiliselt kõiki olulisi tähemärke — kahekordsed nurgaklahvid, numbririda oma sümbolitega ja pikka vajutust hüpikaknad kaasa arvatud — igapäevases kirjutamises pole vaja pöörduda erimärkide lehtede poole.</string>
     <string name="d666_favorite_confirm_delete">Kustutamise kinnitamine</string>
+    <string name="d669_extra_row_incognito">Privaatne režiim</string>
 </resources>
 

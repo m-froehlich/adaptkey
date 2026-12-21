@@ -490,5 +490,6 @@
     <string name="d89_f49_title">Én side for alt</string>
     <string name="d89_f49_desc">Bokstavsiden tilbyr direkte praktisk talt alle relevante tegn — dobbelthjørnetaster, tallraden med egne symboler og langttrykk-popups inkludert — i hverdagen er det ikke nødvendig å ta turen til spesialtegn-sidene.</string>
     <string name="d666_favorite_confirm_delete">Bekreft sletting</string>
+    <string name="d669_extra_row_incognito">Inkognitomodus</string>
 </resources>
 

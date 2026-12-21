@@ -34,6 +34,14 @@ interface SuggestionProvider {
      *        Checked cooperatively, not a hard interrupt (see [de.froehlichmedia.adaptkey.AdaptKeyService]'s
      *        own KDoc on why a forcible thread kill is neither safe nor, on current JDKs, reliably possible
      *        at all). The default never cancels, since a synchronous caller has nothing to poll against.
+     * @param bundledOnly D-669: answer from the bundled dictionary and the bundled bigram tables ONLY -
+     *        the incognito mode's read gate. Learned-only candidates are dropped, the learned frequency
+     *        and learned bigram/trigram boosts are skipped (the bundled share alone ranks), and pinned
+     *        continuations resolve to bundled surfaces. The flag exists per call because one provider
+     *        instance serves every field; the default keeps every existing caller's behaviour unchanged.
+     *        Deliberately the second-to-last parameter, before [isCancelled]: the pipeline's call sites
+     *        pass it by name with the cancellation lambda trailing, which Kotlin maps to the LAST
+     *        parameter.
      * @return candidates sorted by descending [Suggestion.score]; may include or omit [input]
      *         (the controller enforces S-02)
      */
@@ -42,6 +50,7 @@ interface SuggestionProvider {
         previousWord: String?,
         previousPreviousWord: String? = null,
         includeExpensiveFallbacks: Boolean = true,
+        bundledOnly: Boolean = false,
         isCancelled: () -> Boolean = { false }
     ): List<Suggestion>
     
@@ -72,9 +81,12 @@ interface SuggestionProvider {
      *
      * @param input the current composing token
      * @param previousWord the most recently committed word for n-gram context, or null at a fresh start
+     * @param bundledOnly D-669: scan bundled candidates only - the incognito read gate, so a silent
+     *        rewrite in a flagged field can never target a learned-only word. See
+     *        [suggestionsFor]'s own KDoc for the per-call rationale.
      * @return the proposed replacement, or null when the input is accepted as typed (A-01)
      */
-    fun autocorrectFor(input: String, previousWord: String?): String?
+    fun autocorrectFor(input: String, previousWord: String?, bundledOnly: Boolean = false): String?
     
     /**
      * The known word [input] becomes by restoring only its diacritics (D-48: umlauts / ß are first-class
@@ -83,9 +95,10 @@ interface SuggestionProvider {
      *
      * @param input the current composing token
      * @param previousWord the most recently committed word, for tie-breaking; may be null
+     * @param bundledOnly D-669: restore only to a bundled word - the incognito read gate.
      * @return the diacritic-restored known word, or null when there is none
      */
-    fun diacriticRestoration(input: String, previousWord: String?): String? = null
+    fun diacriticRestoration(input: String, previousWord: String?, bundledOnly: Boolean = false): String? = null
     
     /**
      * The autocorrection for [input], but only when it is high-confidence (D-67): a low edit cost, e.g. a
@@ -96,9 +109,11 @@ interface SuggestionProvider {
      *
      * @param input the current composing token
      * @param previousWord the most recently committed word for n-gram context, or null at a fresh start
+     * @param bundledOnly D-669: scan bundled candidates only - the incognito read gate.
      * @return the high-confidence autocorrect replacement, or null when none qualifies
      */
-    fun highConfidenceCorrection(input: String, previousWord: String?): String? = autocorrectFor(input, previousWord)
+    fun highConfidenceCorrection(input: String, previousWord: String?, bundledOnly: Boolean = false): String? =
+        autocorrectFor(input, previousWord, bundledOnly)
     
     /**
      * D-207: [autocorrectFor]'s own result, plus whether that exact candidate also qualifies as
@@ -110,13 +125,20 @@ interface SuggestionProvider {
      *
      * @param input the current composing token
      * @param previousWord the most recently committed word for n-gram context, or null at a fresh start
+     * @param bundledOnly D-669: scan bundled candidates only - the incognito read gate. See
+     *        [suggestionsFor]'s own KDoc for the per-call rationale.
      * @param isCancelled polled during the candidate scan; once true the caller discards the result, so
      *        the search may stop early and return anything (it must not be relied on)
      * @return the correction and whether it is high-confidence, or null when [autocorrectFor] is null
      */
-    fun bestCorrectionFor(input: String, previousWord: String?, isCancelled: () -> Boolean = { false }): Correction? {
-        val word = autocorrectFor(input, previousWord) ?: return null
-        return Correction(word, highConfidenceCorrection(input, previousWord) == word)
+    fun bestCorrectionFor(
+        input: String,
+        previousWord: String?,
+        bundledOnly: Boolean = false,
+        isCancelled: () -> Boolean = { false }
+    ): Correction? {
+        val word = autocorrectFor(input, previousWord, bundledOnly) ?: return null
+        return Correction(word, highConfidenceCorrection(input, previousWord, bundledOnly) == word)
     }
     
     /**
@@ -141,13 +163,18 @@ interface SuggestionProvider {
      *        fresh start - ignored by a provider with no trigram data source
      * @param atSentenceStart true when the caret sits at the start of a new sentence (the D-654 M2
      *        output suppression; false by default, so existing call sites keep their behaviour)
+     * @param bundledOnly D-669: predict from the bundled bigram tables only - the incognito read gate.
+     *        The personal trigram pass is skipped outright, the learned bigram boost is skipped, and
+     *        learned-only continuations are dropped. See [suggestionsFor]'s own KDoc for the per-call
+     *        rationale.
      * @return predicted next words as ranked suggestions, most likely first - never any at a sentence
      *         start
      */
     fun nextWordSuggestions(
         previousWord: String,
         previousPreviousWord: String? = null,
-        atSentenceStart: Boolean = false
+        atSentenceStart: Boolean = false,
+        bundledOnly: Boolean = false
     ): List<Suggestion> = emptyList()
     
     /**
@@ -161,9 +188,11 @@ interface SuggestionProvider {
      *
      * @param previousWord the most recently committed word (the resolution's bigram evidence)
      * @param word the raw model candidate
+     * @param bundledOnly D-669: resolve to the bundled surface only - the incognito read gate, so a
+     *        personal casing override never surfaces in a flagged field.
      * @return the resolved surface
      */
-    fun resolveSurfaceForNextWord(previousWord: String, word: String): String = word
+    fun resolveSurfaceForNextWord(previousWord: String, word: String, bundledOnly: Boolean = false): String = word
     
     /**
      * §44: whether a known [word] should still be treated as correctable in favour of [candidate] - true

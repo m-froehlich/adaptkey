@@ -490,5 +490,6 @@
     <string name="d89_f49_title">Her şey için tek sayfa</string>
     <string name="d89_f49_desc">Harf sayfası neredeyse tüm ilgili karakterleri doğrudan sunuyor — çift köşe tuşları, kendi sembolleriyle rakam satırı ve uzun basma pencereleri dahil — günlük yazışmada özel karakter sayfalarına uğramak gerekmiyor.</string>
     <string name="d666_favorite_confirm_delete">Silmeyi onayla</string>
+    <string name="d669_extra_row_incognito">Gizli mod</string>
 </resources>
 

@@ -33,6 +33,7 @@ class StubSuggestionProvider : SuggestionProvider {
         previousWord: String?,
         previousPreviousWord: String?,
         includeExpensiveFallbacks: Boolean,
+        bundledOnly: Boolean,
         isCancelled: () -> Boolean
     ): List<Suggestion> {
         val prefix = input.lowercase()
@@ -54,7 +55,9 @@ class StubSuggestionProvider : SuggestionProvider {
         return 0L
     }
     
-    override fun autocorrectFor(input: String, previousWord: String?): String? {
+    // The stub's word list is bundled data by construction (no learned rows exist here), so
+    // `bundledOnly` (D-669) changes nothing - accepted for signature parity and ignored.
+    override fun autocorrectFor(input: String, previousWord: String?, bundledOnly: Boolean): String? {
         val token = input.lowercase()
         if (token.length < 2 || isKnownWord(token)) {
             return null

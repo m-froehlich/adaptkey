@@ -78,10 +78,11 @@ class DictionarySuggestionProvider(
         previousWord: String?,
         previousPreviousWord: String?,
         includeExpensiveFallbacks: Boolean,
+        bundledOnly: Boolean,
         isCancelled: () -> Boolean
     ): List<Suggestion> {
         val token = input.lowercase()
-        val candidates = obviousCandidates(token, previousWord, previousPreviousWord, includeExpensiveFallbacks, isCancelled)
+        val candidates = obviousCandidates(token, previousWord, previousPreviousWord, includeExpensiveFallbacks, isCancelled, bundledOnly)
         // D-117: a longer token garbled by more than D-28's ordinary two-edit budget ("erkamm" for
         // "erkannt") still gets one more, wider-budget try - suggestion-only (never autocorrect, unlike
         // every other candidate source above, this one is deliberately never trusted enough for that) and
@@ -96,7 +97,12 @@ class DictionarySuggestionProvider(
                 if (candidates.containsKey(word) || store.isBlacklisted(word)) {
                     continue // A-04
                 }
-                candidates[word] = Suggestion(word, scoreWithCost(word, store.frequencyOf(word), previousWord, previousPreviousWord, cost))
+                // D-669: the incognito read gate - a learned-only word never surfaces from the wide
+                // fallback either.
+                if (bundledOnly && !store.isBundledWord(word)) {
+                    continue
+                }
+                candidates[word] = Suggestion(word, scoreWithCost(word, store.frequencyOf(word), previousWord, previousPreviousWord, cost, bundledOnly))
             }
         }
         // D-503: the previous word's own n-gram continuations that still match what is being typed
@@ -111,7 +117,7 @@ class DictionarySuggestionProvider(
         if (includeExpensiveFallbacks) {
             demoteCaseRewriteBelowCompetitor(token, candidates)
         }
-        val pinned = pinnedContinuations(token, previousWord, previousPreviousWord)
+        val pinned = pinnedContinuations(token, previousWord, previousPreviousWord, bundledOnly)
         val pinnedWords = pinned.mapTo(HashSet()) { it.word }
         val ranked = boostExactAcronymSibling(token, candidates.values)
             .filter { it.word !in pinnedWords }
@@ -179,7 +185,7 @@ class DictionarySuggestionProvider(
      */
     override fun hasObviousCandidate(input: String, previousWord: String?, previousPreviousWord: String?): Boolean {
         val token = input.lowercase()
-        return obviousCandidates(token, previousWord, previousPreviousWord, includeExpensiveFallbacks = true) { false }.isNotEmpty()
+        return obviousCandidates(token, previousWord, previousPreviousWord, includeExpensiveFallbacks = true, isCancelled = { false }, bundledOnly = false).isNotEmpty()
     }
     
     /**
@@ -192,7 +198,8 @@ class DictionarySuggestionProvider(
         previousWord: String?,
         previousPreviousWord: String?,
         includeExpensiveFallbacks: Boolean,
-        isCancelled: () -> Boolean
+        isCancelled: () -> Boolean,
+        bundledOnly: Boolean
     ): LinkedHashMap<String, Suggestion> {
         // Keyed by canonical word so a word is never offered twice; insertion order is irrelevant since
         // the merged set is re-sorted by score before it is capped.
@@ -212,9 +219,14 @@ class DictionarySuggestionProvider(
                 if (candidates.containsKey(entry.word) || store.isBlacklisted(entry.word)) {
                     continue // A-04
                 }
+                // D-669: the incognito read gate - a learned-only word (the personal overlay's own
+                // rows) never reaches the pool; the bundled dictionary's rows pass untouched.
+                if (bundledOnly && !store.isBundledWord(entry.word)) {
+                    continue
+                }
                 val extraLength = entry.word.length - token.length
                 candidates[entry.word] =
-                    Suggestion(entry.word, chipScoreWithPrefixDistance(entry.word, entry.frequency, previousWord, previousPreviousWord, extraLength))
+                    Suggestion(entry.word, chipScoreWithPrefixDistance(entry.word, entry.frequency, previousWord, previousPreviousWord, extraLength, bundledOnly))
             }
         }
         // D-328: escalation - when the literal (and umlaut-unfolded) prefix found nothing at all, also try
@@ -241,9 +253,13 @@ class DictionarySuggestionProvider(
                         if (candidates.containsKey(entry.word) || store.isBlacklisted(entry.word)) {
                             continue // A-04
                         }
+                        // D-669: the incognito read gate, as in the literal pass above.
+                        if (bundledOnly && !store.isBundledWord(entry.word)) {
+                            continue
+                        }
                         val extraLength = entry.word.length - token.length
                         candidates[entry.word] =
-                            Suggestion(entry.word, chipScoreWithPrefixDistance(entry.word, entry.frequency, previousWord, previousPreviousWord, extraLength))
+                            Suggestion(entry.word, chipScoreWithPrefixDistance(entry.word, entry.frequency, previousWord, previousPreviousWord, extraLength, bundledOnly))
                     }
                 }
             }
@@ -267,9 +283,13 @@ class DictionarySuggestionProvider(
                         if (candidates.containsKey(entry.word) || store.isBlacklisted(entry.word)) {
                             continue // A-04
                         }
+                        // D-669: the incognito read gate, as in the literal pass above.
+                        if (bundledOnly && !store.isBundledWord(entry.word)) {
+                            continue
+                        }
                         val extraLength = entry.word.length - token.length
                         candidates[entry.word] =
-                            Suggestion(entry.word, chipScoreWithPrefixDistance(entry.word, entry.frequency, previousWord, previousPreviousWord, extraLength))
+                            Suggestion(entry.word, chipScoreWithPrefixDistance(entry.word, entry.frequency, previousWord, previousPreviousWord, extraLength, bundledOnly))
                     }
                 }
             }
@@ -290,7 +310,11 @@ class DictionarySuggestionProvider(
                 if (candidates.containsKey(word) || store.isBlacklisted(word)) {
                     continue // A-04
                 }
-                candidates[word] = Suggestion(word, scoreWithCost(word, store.frequencyOf(word), previousWord, previousPreviousWord, cost))
+                // D-669: the incognito read gate - a learned-only word never reaches the pool here either.
+                if (bundledOnly && !store.isBundledWord(word)) {
+                    continue
+                }
+                candidates[word] = Suggestion(word, scoreWithCost(word, store.frequencyOf(word), previousWord, previousPreviousWord, cost, bundledOnly))
             }
         }
         // D-116: an unhyphenated compound whose exact form isn't itself in the dictionary but whose known
@@ -305,8 +329,13 @@ class DictionarySuggestionProvider(
         // thread (spec §102). Both fallbacks now additionally honour includeExpensiveFallbacks: the hot
         // path passes false and re-runs with true in one deferred pass once the token has been stable.
         if (includeExpensiveFallbacks && candidates.isEmpty()) {
+            // D-669: skipped in the incognito mode - the compound's first part is resolved from the
+            // merged store view, so its reconstruction could lean on learned-only evidence.
+            if (bundledOnly) {
+                return candidates
+            }
             compoundCandidate(token, previousWord)?.let { word ->
-                candidates[word] = Suggestion(word, chipScore(word, store.frequencyOf(word), previousWord, previousPreviousWord))
+                candidates[word] = Suggestion(word, chipScore(word, store.frequencyOf(word), previousWord, previousPreviousWord, bundledOnly))
             }
         }
         return candidates
@@ -637,7 +666,7 @@ class DictionarySuggestionProvider(
      * @param previousWord the preceding word, for bigram tie-breaking among matches; may be null
      * @return the diacritic-restored known word in canonical case, or null
      */
-    override fun diacriticRestoration(input: String, previousWord: String?): String? {
+    override fun diacriticRestoration(input: String, previousWord: String?, bundledOnly: Boolean): String? {
         val token = input.lowercase()
         if (token.length < MIN_FUZZY_LENGTH || isKnownWord(token)) {
             return null
@@ -649,7 +678,9 @@ class DictionarySuggestionProvider(
                 val lower = candidate.lowercase()
                 lower != token && diacriticFolding.foldVariants(lower).contains(folded) && !store.isBlacklisted(candidate)
             }
-            .maxByOrNull { score(it, store.frequencyOf(it), previousWord) }
+            // D-669: the incognito read gate - a restored word must be bundled, never a learned-only entry.
+            .filter { !bundledOnly || store.isBundledWord(it) }
+            .maxByOrNull { score(it, store.frequencyOf(it), previousWord, null, bundledOnly) }
     }
     
     /**
@@ -676,12 +707,13 @@ class DictionarySuggestionProvider(
     override fun nextWordSuggestions(
         previousWord: String,
         previousPreviousWord: String?,
-        atSentenceStart: Boolean
+        atSentenceStart: Boolean,
+        bundledOnly: Boolean
     ): List<Suggestion> {
         if (previousWord.isBlank() || atSentenceStart) {
             return emptyList()
         }
-        return cachedContinuations(previousWord, previousPreviousWord)
+        return cachedContinuations(previousWord, previousPreviousWord, bundledOnly)
     }
     
     /**
@@ -717,7 +749,12 @@ class DictionarySuggestionProvider(
      * @param previousPreviousWord the word committed two positions before, or null when unknown
      * @return the pinned continuations in n-gram order, most likely first
      */
-    private fun pinnedContinuations(token: String, previousWord: String?, previousPreviousWord: String?): List<Suggestion> {
+    private fun pinnedContinuations(
+        token: String,
+        previousWord: String?,
+        previousPreviousWord: String?,
+        bundledOnly: Boolean
+    ): List<Suggestion> {
         if (previousWord.isNullOrBlank() || token.isEmpty()) {
             return emptyList()
         }
@@ -729,7 +766,7 @@ class DictionarySuggestionProvider(
             return emptyList()
         }
         val foldedToken = diacriticFolding.fold(token)
-        return cachedContinuations(previousWord, previousPreviousWord)
+        return cachedContinuations(previousWord, previousPreviousWord, bundledOnly)
             .filter { continuation ->
                 val lower = continuation.word.lowercase()
                 lower != token && // S-02, case-insensitively
@@ -758,6 +795,7 @@ class DictionarySuggestionProvider(
     private class ContinuationMemo(
         val previousWord: String,
         val previousPreviousWord: String?,
+        val bundledOnly: Boolean,
         val generation: Long,
         val validFrom: Long,
         val validTo: Long,
@@ -773,23 +811,24 @@ class DictionarySuggestionProvider(
      * are needed on every keystroke of a token and the next-word bar right after the commit, all for the
      * same context. Uncached when the store does not track its writes.
      */
-    private fun cachedContinuations(previousWord: String, previousPreviousWord: String?): List<Suggestion> {
+    private fun cachedContinuations(previousWord: String, previousPreviousWord: String?, bundledOnly: Boolean): List<Suggestion> {
         val generation = store.writeGeneration()
         val at = now()
         if (generation == DictionaryStore.UNTRACKED_GENERATION) {
-            return orderedContinuations(previousWord, previousPreviousWord, at, null)
+            return orderedContinuations(previousWord, previousPreviousWord, at, null, bundledOnly)
         }
         synchronized(continuationMemos) {
             continuationMemos.firstOrNull {
                 it.previousWord == previousWord && it.previousPreviousWord == previousPreviousWord &&
+                    it.bundledOnly == bundledOnly &&
                     it.generation == generation && at >= it.validFrom && at <= it.validTo
             }?.let { return it.continuations }
         }
         val range = RecencyRange()
-        val result = orderedContinuations(previousWord, previousPreviousWord, at, range)
+        val result = orderedContinuations(previousWord, previousPreviousWord, at, range, bundledOnly)
         synchronized(continuationMemos) {
-            continuationMemos.removeAll { it.previousWord == previousWord && it.previousPreviousWord == previousPreviousWord }
-            continuationMemos.addFirst(ContinuationMemo(previousWord, previousPreviousWord, generation, range.from, range.to, result))
+            continuationMemos.removeAll { it.previousWord == previousWord && it.previousPreviousWord == previousPreviousWord && it.bundledOnly == bundledOnly }
+            continuationMemos.addFirst(ContinuationMemo(previousWord, previousPreviousWord, bundledOnly, generation, range.from, range.to, result))
             while (continuationMemos.size > CONTINUATION_MEMO_SIZE) {
                 continuationMemos.removeLast()
             }
@@ -824,10 +863,18 @@ class DictionarySuggestionProvider(
      * @param range collects the clock range the result stays valid for, or null when not cached
      * @return the predicted next words, most likely first, capped to [maxCandidates]
      */
-    private fun orderedContinuations(previousWord: String, previousPreviousWord: String?, at: Long, range: RecencyRange?): List<Suggestion> {
+    private fun orderedContinuations(
+        previousWord: String,
+        previousPreviousWord: String?,
+        at: Long,
+        range: RecencyRange?,
+        bundledOnly: Boolean
+    ): List<Suggestion> {
         val hasTrigramContext = !previousPreviousWord.isNullOrBlank()
         val scores = LinkedHashMap<String, Double>()
-        if (hasTrigramContext) {
+        if (hasTrigramContext && !bundledOnly) {
+            // D-669: the trigram table is personal-only by construction (no bundled seed), so the whole
+            // pass is skipped under the incognito read gate rather than filtered.
             store.nextWordsTrigram(previousPreviousWord!!, previousWord, maxCandidates)
                 .asSequence()
                 .filter { !store.isBlacklisted(it) }
@@ -844,15 +891,20 @@ class DictionarySuggestionProvider(
         // was actually available (a genuine backoff from a higher order that just didn't match this word),
         // never when previousPreviousWord is unknown - that case is plain bigram ranking, exactly as before
         // D-246, not a backoff from anything.
+        // D-669: under the incognito read gate only bundled-surface continuations survive (a learned-only
+        // continuation word is dropped), and rankingBigramFrequency contributes the bundled share alone.
         store.nextWords(previousWord, maxCandidates)
             .asSequence()
             .filter { !store.isBlacklisted(it) && it !in scores }
+            .filter { !bundledOnly || store.isBundledWord(it) }
             .forEach { word ->
                 // D-365: the learned share is rescaled via LearnedBigramBoost - see rankingBigramFrequency's
                 // own KDoc - instead of counted as a flat +1-per-use raw count that a bundled bigram
                 // co-occurring for some other candidate could otherwise swamp outright.
-                val bigramScore = rankingBigramFrequency(previousWord, word, at, range)
-                scores[word] = if (hasTrigramContext) bigramScore * TRIGRAM_BACKOFF_WEIGHT else bigramScore
+                val bigramScore = rankingBigramFrequency(previousWord, word, at, range, bundledOnly)
+                // D-669: the backoff discount only applies when the trigram pass actually ran - in the
+                // incognito mode there is no higher-order signal it could back off from.
+                scores[word] = if (hasTrigramContext && !bundledOnly) bigramScore * TRIGRAM_BACKOFF_WEIGHT else bigramScore
             }
         // D-603: dedup fold-variant duplicates to one slot before the window cut. The learned overlay and
         // the bundled rows are the same candidate at different surfaces (a learned "Der" over the bundled
@@ -903,7 +955,7 @@ class DictionarySuggestionProvider(
                 // lowercase wkey over the deliberately learned "World". With no bundled entry there is no
                 // corpus rival, so the learned surface is the only casing evidence there is - personal-only
                 // evidence in exactly D-617's own sense, one branch earlier.
-                Suggestion(resolveContinuationSurface(previousWord, word), value)
+                Suggestion(resolveContinuationSurface(previousWord, word, bundledOnly), value)
             }
     }
     
@@ -919,9 +971,15 @@ class DictionarySuggestionProvider(
      *
      * @param previousWord the most recently committed word (the bundled-bigram evidence)
      * @param word the raw candidate (its lowercase form is the lookup key)
+     * @param bundledOnly D-669: resolve to the bundled spelling only - the incognito read gate, so a
+     *        personal casing override ("ETF" over "etf", the D-264 all-caps surface) never surfaces in
+     *        a flagged field; a word with no bundled entry keeps its raw form.
      * @return the resolved surface
      */
-    private fun resolveContinuationSurface(previousWord: String, word: String): String {
+    private fun resolveContinuationSurface(previousWord: String, word: String, bundledOnly: Boolean): String {
+        if (bundledOnly) {
+            return store.bundledCasingOf(word.lowercase()) ?: word
+        }
         val wkey = word.lowercase()
         val bundledSurface = store.bundledCasingOf(wkey)
         val learnedSurface = store.learnedCasingOf(wkey)
@@ -934,8 +992,8 @@ class DictionarySuggestionProvider(
         }
     }
     
-    override fun resolveSurfaceForNextWord(previousWord: String, word: String): String {
-        return resolveContinuationSurface(previousWord, word)
+    override fun resolveSurfaceForNextWord(previousWord: String, word: String, bundledOnly: Boolean): String {
+        return resolveContinuationSurface(previousWord, word, bundledOnly)
     }
     
     override fun isKnownWord(word: String): Boolean {
@@ -955,8 +1013,8 @@ class DictionarySuggestionProvider(
         return store.frequencyOf(word)
     }
     
-    override fun autocorrectFor(input: String, previousWord: String?): String? {
-        return bestCorrection(input, previousWord, MAX_CORRECTION_COST)?.candidate
+    override fun autocorrectFor(input: String, previousWord: String?, bundledOnly: Boolean): String? {
+        return bestCorrection(input, previousWord, MAX_CORRECTION_COST, bundledOnly = bundledOnly)?.candidate
     }
     
     /**
@@ -968,8 +1026,13 @@ class DictionarySuggestionProvider(
      * independent `store.correctionCandidates()` searches [de.froehlichmedia.adaptkey.AdaptKeyService]'s
      * `finalizeAndCommit()` previously ran on every commit for this reason alone.
      */
-    override fun bestCorrectionFor(input: String, previousWord: String?, isCancelled: () -> Boolean): Correction? {
-        val best = bestCorrection(input, previousWord, MAX_CORRECTION_COST, isCancelled) ?: return null
+    override fun bestCorrectionFor(
+        input: String,
+        previousWord: String?,
+        bundledOnly: Boolean,
+        isCancelled: () -> Boolean
+    ): Correction? {
+        val best = bestCorrection(input, previousWord, MAX_CORRECTION_COST, isCancelled, bundledOnly) ?: return null
         return Correction(best.candidate, best.cost <= ADJACENT_SUB_COST)
     }
     
@@ -983,8 +1046,8 @@ class DictionarySuggestionProvider(
      * @param previousWord the most recently committed word for n-gram context, or null at a fresh start
      * @return the high-confidence autocorrect replacement, or null when none qualifies
      */
-    override fun highConfidenceCorrection(input: String, previousWord: String?): String? {
-        return bestCorrection(input, previousWord, ADJACENT_SUB_COST)?.candidate
+    override fun highConfidenceCorrection(input: String, previousWord: String?, bundledOnly: Boolean): String? {
+        return bestCorrection(input, previousWord, ADJACENT_SUB_COST, bundledOnly = bundledOnly)?.candidate
     }
     
     /**
@@ -1021,7 +1084,8 @@ class DictionarySuggestionProvider(
         input: String,
         previousWord: String?,
         maxCost: Int,
-        isCancelled: () -> Boolean = { false }
+        isCancelled: () -> Boolean = { false },
+        bundledOnly: Boolean = false
     ): CandidateCost? {
         val token = input.lowercase()
         if (token.length < MIN_AUTOCORRECT_LENGTH) {
@@ -1048,6 +1112,10 @@ class DictionarySuggestionProvider(
             .asSequence()
             .takeWhile { !isCancelled() }
             .filter { it.lowercase() != token }
+            // D-669: the incognito read gate - a silent rewrite in a flagged field never targets a
+            // learned-only word. The per-candidate bundled check is an indexed read and only pays on
+            // flagged fields (rare); the ordinary field's scan is untouched.
+            .filter { !bundledOnly || store.isBundledWord(it) }
             .mapNotNull { candidate ->
                 val cost = correctionCost(folded, candidate.lowercase(), scanCost)
                 // D-220: the cost check runs before frequencyOf() is ever called, not after - the token's
@@ -1322,8 +1390,14 @@ class DictionarySuggestionProvider(
      * Stupid Backoff blend. Every ordinary suggestionsFor() call site threads [previousPreviousWord] through
      * from the very start, so this signal no longer disappears the moment the user starts typing.
      */
-    private fun score(word: String, frequency: Long, previousWord: String?, previousPreviousWord: String? = null): Double {
-        val base = rankingFrequency(word, frequency)
+    private fun score(
+        word: String,
+        frequency: Long,
+        previousWord: String?,
+        previousPreviousWord: String? = null,
+        bundledOnly: Boolean = false
+    ): Double {
+        val base = rankingFrequency(word, frequency, bundledOnly)
         if (previousWord == null) {
             return base
         }
@@ -1335,14 +1409,16 @@ class DictionarySuggestionProvider(
         // way it treats a learned bigram count - a small, personal-only reinforcement count needs the same
         // curve to compete meaningfully against a corpus-scale contribution, regardless of which n-gram
         // order it came from.
-        if (previousPreviousWord != null) {
+        // D-669: the trigram branch is skipped under the incognito read gate - the table is personal-only
+        // by construction, and the bigram contribution below carries the bundled share alone.
+        if (previousPreviousWord != null && !bundledOnly) {
             val trigram = store.trigramWithTimestamp(previousPreviousWord, previousWord, word)
             if (trigram != null && trigram.count > 0L) {
                 return base + LearnedBigramBoost.boost(trigram.count, trigram.lastTouched, now()) * BIGRAM_WEIGHT
             }
-            return base + rankingBigramFrequency(previousWord, word) * BIGRAM_WEIGHT * TRIGRAM_BACKOFF_WEIGHT
+            return base + rankingBigramFrequency(previousWord, word, now(), null, bundledOnly) * BIGRAM_WEIGHT * TRIGRAM_BACKOFF_WEIGHT
         }
-        return base + rankingBigramFrequency(previousWord, word) * BIGRAM_WEIGHT
+        return base + rankingBigramFrequency(previousWord, word, now(), null, bundledOnly) * BIGRAM_WEIGHT
     }
     
     /**
@@ -1356,16 +1432,14 @@ class DictionarySuggestionProvider(
      * @param word the candidate word
      * @return the bundled bigram count plus the learned count's scaled, ranking-only equivalent
      */
-    private fun rankingBigramFrequency(previousWord: String, word: String): Double {
-        return rankingBigramFrequency(previousWord, word, now(), null)
-    }
-    
-    private fun rankingBigramFrequency(previousWord: String, word: String, at: Long, range: RecencyRange?): Double {
+    private fun rankingBigramFrequency(previousWord: String, word: String, at: Long, range: RecencyRange?, bundledOnly: Boolean = false): Double {
         val total = store.bigramFrequency(previousWord, word)
-        val learned = store.learnedBigramWithTimestamp(previousWord, word) ?: LearnedNgram(0L, 0L)
-        val bundledOnly = total - learned.count
+        // D-669: under the incognito read gate the learned contribution is skipped outright - the bundled
+        // share alone ranks (the LearnedBigramBoost would read personal recency data for nothing).
+        val learned = if (bundledOnly) LearnedNgram(0L, 0L) else store.learnedBigramWithTimestamp(previousWord, word) ?: LearnedNgram(0L, 0L)
+        val bundledOnlyShare = total - learned.count
         val boost = range?.boost(learned.count, learned.lastTouched, at) ?: LearnedBigramBoost.boost(learned.count, learned.lastTouched, at)
-        return bundledOnly.toDouble() + boost
+        return bundledOnlyShare.toDouble() + boost
     }
     
     /**
@@ -1384,10 +1458,16 @@ class DictionarySuggestionProvider(
      * @param mergedFrequency the already-merged bundled+learned frequency the caller looked up
      * @return [mergedFrequency] as a [Double], with its learned share replaced by the boosted equivalent
      */
-    private fun rankingFrequency(word: String, mergedFrequency: Long): Double {
+    private fun rankingFrequency(word: String, mergedFrequency: Long, bundledOnly: Boolean = false): Double {
+        // D-669: under the incognito read gate the learned share is subtracted and the boost skipped -
+        // the bundled corpus's own contribution alone ranks the bundled candidates.
+        if (bundledOnly) {
+            val learned = store.learnedFrequencyOf(word) ?: return mergedFrequency.toDouble()
+            return (mergedFrequency - learned.frequency).toDouble()
+        }
         val learned = store.learnedFrequencyOf(word) ?: return mergedFrequency.toDouble()
-        val bundledOnly = mergedFrequency - learned.frequency
-        return bundledOnly + LearnedFrequencyBoost.boost(learned.frequency, learned.lastTouched, now())
+        val bundledShare = mergedFrequency - learned.frequency
+        return bundledShare + LearnedFrequencyBoost.boost(learned.frequency, learned.lastTouched, now())
     }
     
     /**
@@ -1472,8 +1552,15 @@ class DictionarySuggestionProvider(
      * @param cost the candidate's edit cost from the typed token (0 for an exact/prefix match)
      * @return [score]'s own result, discounted by [FUZZY_COST_DECAY] raised to the power of [cost]
      */
-    private fun scoreWithCost(word: String, frequency: Long, previousWord: String?, previousPreviousWord: String?, cost: Int): Double {
-        return score(word, frequency, previousWord, previousPreviousWord) * FUZZY_COST_DECAY.pow(cost)
+    private fun scoreWithCost(
+        word: String,
+        frequency: Long,
+        previousWord: String?,
+        previousPreviousWord: String?,
+        cost: Int,
+        bundledOnly: Boolean = false
+    ): Double {
+        return score(word, frequency, previousWord, previousPreviousWord, bundledOnly) * FUZZY_COST_DECAY.pow(cost)
     }
     
     /**
@@ -1514,9 +1601,10 @@ class DictionarySuggestionProvider(
         frequency: Long,
         previousWord: String?,
         previousPreviousWord: String?,
-        extraLength: Int
+        extraLength: Int,
+        bundledOnly: Boolean = false
     ): Double {
-        return score(word, frequency, previousWord, previousPreviousWord) * PREFIX_LENGTH_DECAY.pow(extraLength.coerceIn(0, PREFIX_LENGTH_DECAY_CAP))
+        return score(word, frequency, previousWord, previousPreviousWord, bundledOnly) * PREFIX_LENGTH_DECAY.pow(extraLength.coerceIn(0, PREFIX_LENGTH_DECAY_CAP))
     }
     
     /**
@@ -1544,8 +1632,20 @@ class DictionarySuggestionProvider(
      * @param previousPreviousWord the word before that, for the same trigram bonus [score] applies
      * @return [score]'s own result with the damped lemma share folded into the base frequency
      */
-    private fun chipScore(word: String, frequency: Long, previousWord: String?, previousPreviousWord: String? = null): Double {
-        return lemmaFamilyRanking(word, score(word, frequency, previousWord, previousPreviousWord))
+    private fun chipScore(
+        word: String,
+        frequency: Long,
+        previousWord: String?,
+        previousPreviousWord: String? = null,
+        bundledOnly: Boolean = false
+    ): Double {
+        // D-669: the lemma-family inheritance reads merged entries (a learned lemma link is personal
+        // evidence), so it is skipped under the incognito read gate along with the boosts.
+        return if (bundledOnly) {
+            score(word, frequency, previousWord, previousPreviousWord, bundledOnly)
+        } else {
+            lemmaFamilyRanking(word, score(word, frequency, previousWord, previousPreviousWord, bundledOnly))
+        }
     }
     
     /**
@@ -1561,12 +1661,13 @@ class DictionarySuggestionProvider(
         frequency: Long,
         previousWord: String?,
         previousPreviousWord: String?,
-        extraLength: Int
+        extraLength: Int,
+        bundledOnly: Boolean = false
     ): Double {
         if (extraLength <= 0) {
-            return scoreWithPrefixDistance(word, frequency, previousWord, previousPreviousWord, extraLength)
+            return scoreWithPrefixDistance(word, frequency, previousWord, previousPreviousWord, extraLength, bundledOnly)
         }
-        return chipScore(word, frequency, previousWord, previousPreviousWord) * PREFIX_LENGTH_DECAY.pow(extraLength.coerceIn(0, PREFIX_LENGTH_DECAY_CAP))
+        return chipScore(word, frequency, previousWord, previousPreviousWord, bundledOnly) * PREFIX_LENGTH_DECAY.pow(extraLength.coerceIn(0, PREFIX_LENGTH_DECAY_CAP))
     }
     
     companion object {

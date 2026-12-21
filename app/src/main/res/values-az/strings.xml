@@ -490,5 +490,6 @@
     <string name="d89_f49_title">Hər şey üçün bir səhifə</string>
     <string name="d89_f49_desc">Hərf səhifəsi praktiki olaraq bütün lazımi simvolları birbaşa təklif edir — cüt künc düymələri, öz simvolları ilə rəqəm cərgəsi və uzun basma pəncərələri daxil olmaqla — gündəlik yazışmada xüsusi simvol səhifələrinə getmək lazım deyil.</string>
     <string name="d666_favorite_confirm_delete">Silmeği təsdiqlə</string>
+    <string name="d669_extra_row_incognito">Inkognito rejimi</string>
 </resources>
 

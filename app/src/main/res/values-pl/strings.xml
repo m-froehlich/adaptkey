@@ -490,5 +490,6 @@
     <string name="d89_f49_title">Jedna strona dla wszystkiego</string>
     <string name="d89_f49_desc">Strona liter oferuje bezpośrednio praktycznie wszystkie istotne znaki — podwójne klawisze narożne, rząd cyfr z własnymi symbolami i wyskakujące okna długiego przytrzymania włącznie — na co dzień nie trzeba zaglądać na strony znaków specjalnych.</string>
     <string name="d666_favorite_confirm_delete">Potwierdź usunięcie</string>
+    <string name="d669_extra_row_incognito">Tryb incognito</string>
 </resources>
 

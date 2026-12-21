@@ -490,5 +490,6 @@
     <string name="d89_f49_title">Jedna stránka pre všetko</string>
     <string name="d89_f49_desc">Stránka písmen ponúka priamo prakticky všetky relevantné znaky — dvojité rohové klávesy, rad číslic s vlastnými symbolmi aj vyskakovacie ponuky dlhého podržania vrátane — v každodennom písaní nie je potrebná odbočka na stránky špeciálnych znakov.</string>
     <string name="d666_favorite_confirm_delete">Potvrdiť vymazanie</string>
+    <string name="d669_extra_row_incognito">Režim inkognito</string>
 </resources>
 

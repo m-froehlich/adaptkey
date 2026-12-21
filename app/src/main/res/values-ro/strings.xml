@@ -490,5 +490,6 @@
     <string name="d89_f49_title">O singură pagină pentru tot</string>
     <string name="d89_f49_desc">Pagina literelor oferă direct practic toate caracterele relevante — taste cu colț dublu, rândul de cifre cu simbolurile lui proprii și ferestrele pop-up ale apăsării lungi incluse — în tastarea de zi cu zi nu e nevoie de o vizită la paginile de caractere speciale.</string>
     <string name="d666_favorite_confirm_delete">Confirmați ștergerea</string>
+    <string name="d669_extra_row_incognito">Mod incognito</string>
 </resources>
 

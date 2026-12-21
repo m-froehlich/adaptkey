@@ -30,6 +30,9 @@ import de.froehlichmedia.adaptkey.suggestion.SuggestionProvider
  * @property autoSplitMode the A-05 split mode
  * @property autoCapitalisation the C-28 capitalisation toggle
  * @property spaceAmbiguousIndices the token's T-05 space-ambiguous tap positions
+ * @property bundledOnly D-669: whether the focused field is incognito-effective - the provider answers
+ *        come from the bundled data only (captured per token, so the background passes and the commit
+ *        plan see the same mode the snapshot was taken under)
  */
 internal class PipelineSnapshot(
     val tokenLanguage: Language,
@@ -45,7 +48,8 @@ internal class PipelineSnapshot(
     val autocorrectEnabled: Boolean,
     val autoSplitMode: AutoSplitMode,
     val autoCapitalisation: Boolean,
-    val spaceAmbiguousIndices: Set<Int>
+    val spaceAmbiguousIndices: Set<Int>,
+    val bundledOnly: Boolean = false
 ) {
 
     /**
@@ -56,7 +60,7 @@ internal class PipelineSnapshot(
     fun planKey(typed: String, revertConfirmed: Boolean): CommitPlanKey {
         return CommitPlanKey(
             typed, previousWord, previousPreviousWord, tokenLanguage, activeLanguage, contextSuppressesAutocorrect,
-            autocorrectEnabled, autoSplitMode, autoCapitalisation, revertConfirmed, spaceAmbiguousIndices,
+            autocorrectEnabled, autoSplitMode, autoCapitalisation, revertConfirmed, spaceAmbiguousIndices, bundledOnly,
             PipelineIdentity(provider, store, tokenRepair, providers, stores)
         )
     }
@@ -82,6 +86,7 @@ internal data class CommitPlanKey(
     val autoCapitalisation: Boolean,
     val revertConfirmed: Boolean,
     val spaceAmbiguousIndices: Set<Int>,
+    val bundledOnly: Boolean,
     val pipeline: PipelineIdentity
 )
 
@@ -177,10 +182,11 @@ internal object CommitPlanner {
         activeLanguage: Language,
         autocorrectEnabled: Boolean,
         revertConfirmed: Boolean,
-        providers: Map<Language, SuggestionProvider>
+        providers: Map<Language, SuggestionProvider>,
+        bundledOnly: Boolean = false
     ): String? {
         return if (!revertConfirmed && activeLanguage == Language.GERMAN && autocorrectEnabled) {
-            providers.getValue(Language.GERMAN).diacriticRestoration(typed, previousWord)
+            providers.getValue(Language.GERMAN).diacriticRestoration(typed, previousWord, bundledOnly)
         } else {
             null
         }
@@ -193,9 +199,14 @@ internal object CommitPlanner {
         provider: SuggestionProvider,
         diacriticWord: String?,
         suppress: Boolean,
-        isCancelled: () -> Boolean = { false }
+        isCancelled: () -> Boolean = { false },
+        bundledOnly: Boolean = false
     ): Correction? {
-        return if (diacriticWord != null || suppress) null else provider.bestCorrectionFor(typed, previousWord, isCancelled)
+        return if (diacriticWord != null || suppress) {
+            null
+        } else {
+            provider.bestCorrectionFor(typed, previousWord, bundledOnly, isCancelled)
+        }
     }
 
     /** D-404/D-473/D-352: a split is only tried once every safer correction found nothing. */
@@ -260,13 +271,15 @@ internal object CommitPlanner {
         }
         val diacriticWord = diacriticWord(
             typed, previous, snapshot.activeLanguage, snapshot.autocorrectEnabled, revertConfirmed = false,
-            providers = snapshot.providers
+            providers = snapshot.providers, bundledOnly = snapshot.bundledOnly
         )
         if (isCancelled()) {
             return null
         }
         val bestStartedAt = clock()
-        val bestCorrection = bestCorrection(typed, previous, snapshot.provider, diacriticWord, suppress, isCancelled)
+        val bestCorrection = bestCorrection(
+            typed, previous, snapshot.provider, diacriticWord, suppress, isCancelled, snapshot.bundledOnly
+        )
         val bestCorrectionMs = clock() - bestStartedAt
         if (isCancelled()) {
             return null

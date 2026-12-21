@@ -1693,4 +1693,85 @@ class DictionarySuggestionProviderTest {
         assertEquals("Grüße", fromWindow)
         assertEquals(fromWindow, provider.resolveSurfaceForNextWord("liebe", "grüße"))
     }
+
+    // ------------------------------------------------------------------
+    // D-669: the incognito read gate (bundledOnly) - the bar's answer comes from the bundled
+    // dictionary and the bundled bigram tables alone: learned-only candidates are dropped, the
+    // learned frequency/bigram/trigram boosts are skipped, and surfaces resolve to the bundled
+    // spelling. Local store: the shared store above carries other rounds' fixtures, and these
+    // tests need to control exactly which rows are bundled versus learned.
+    // ------------------------------------------------------------------
+
+    @Test
+    fun `D-669 a learned-only word is never suggested under bundledOnly, but is without it`() {
+        val localStore = InMemoryDictionaryStore()
+        val localProvider = DictionarySuggestionProvider(localStore, diacriticFolding = Umlaut)
+        localStore.putWord(WordEntry("Schaf", 10L))
+        // A self-taught word (the D-37 shape): learned rows only, no bundled entry anywhere.
+        repeat(3) { localStore.learn("Schatz", null) }
+
+        assertTrue(localProvider.suggestionsFor("scha", null).map { it.word }.contains("Schatz"))
+        assertFalse(localProvider.suggestionsFor("scha", null, bundledOnly = true).map { it.word }.contains("Schatz"))
+        // The bundled word passes the same gate untouched.
+        assertTrue(localProvider.suggestionsFor("scha", null, bundledOnly = true).map { it.word }.contains("Schaf"))
+    }
+
+    @Test
+    fun `D-669 the learned bigram boost is skipped - a well-established personal pairing cannot flip the bundled ranking`() {
+        val localStore = InMemoryDictionaryStore()
+        val localProvider = DictionarySuggestionProvider(localStore, diacriticFolding = Umlaut)
+        localStore.putWord(WordEntry("Hund", 10L))
+        localStore.putWord(WordEntry("Haus", 10L))
+        // The D-365 shape rebuilt locally: the learned bigram ("mein" -> "Hund", 50 uses =
+        // well-established) outranks the bundled bigram ("mein" -> "Haus", 100) in the ordinary mode...
+        localStore.putBigram("mein", "Haus", 100L)
+        repeat(50) { localStore.learnContext("Hund", "mein") }
+        assertEquals("Hund", localProvider.suggestionsFor("h", "mein").first().word)
+        // ...and never under the incognito read gate: the bundled share alone ranks, so the corpus's
+        // own 100-use pairing wins again.
+        assertEquals("Haus", localProvider.suggestionsFor("h", "mein", bundledOnly = true).first().word)
+    }
+
+    @Test
+    fun `D-669 next-word predictions answer from the bundled bigram tables only`() {
+        val localStore = InMemoryDictionaryStore()
+        val localProvider = DictionarySuggestionProvider(localStore, diacriticFolding = Umlaut)
+        // A bundled-surface continuation ("der " -> "Hund") and a personal-only one
+        // ("Marvin " -> the learned surname) for the same blank-slate moment.
+        localStore.putWord(WordEntry("Hund", 50L))
+        localStore.putBigram("der", "Hund", 3L)
+        repeat(5) { localStore.learn("Fröhlich", "Marvin") }
+
+        val ordinary = localProvider.nextWordSuggestions("Marvin", null).map { it.word }
+        assertTrue(ordinary.contains("Fröhlich"), "the learned-only continuation must be offered in the ordinary mode")
+        assertTrue(localProvider.nextWordSuggestions("Marvin", null, bundledOnly = true).isEmpty())
+        assertTrue(localProvider.nextWordSuggestions("der", null, bundledOnly = true).map { it.word }.contains("Hund"))
+    }
+
+    @Test
+    fun `D-669 autocorrect never targets a learned-only word under bundledOnly`() {
+        val localStore = InMemoryDictionaryStore()
+        val localProvider = DictionarySuggestionProvider(localStore, diacriticFolding = Umlaut)
+        // The suite's own "kleiben" -> "kleinen" pair, with the correction target learned rather than
+        // bundled: a real frequency via 250 reinforcements, so the ordinary mode's confidence bar passes.
+        repeat(250) { localStore.learn("kleinen", null) }
+        assertEquals("kleinen", localProvider.autocorrectFor("kleiben", null))
+        assertNull(localProvider.autocorrectFor("kleiben", null, bundledOnly = true))
+    }
+
+    @Test
+    fun `D-669 a personal casing override never surfaces in the next-word window`() {
+        val localStore = InMemoryDictionaryStore()
+        val localProvider = DictionarySuggestionProvider(localStore, diacriticFolding = Umlaut)
+        // The D-617/D-264 personal-only continuation shape ("die " -> the typed "ETF" surface over a
+        // bundled "etf" whose own corpus bigram does not exist): the ordinary window resolves the
+        // learned surface (the personal tables carry the pair alone), and the incognito window answers
+        // with the bundled spelling - the word itself is bundled, its casing override is personal.
+        localStore.putWord(WordEntry("etf", 20L))
+        localStore.learn("ETF", "die")
+
+        assertEquals("ETF", localProvider.nextWordSuggestions("die", null).single().word)
+        assertEquals("etf", localProvider.nextWordSuggestions("die", null, bundledOnly = true).single().word)
+        assertEquals("etf", localProvider.resolveSurfaceForNextWord("die", "etf", bundledOnly = true))
+    }
 }

@@ -490,5 +490,6 @@
     <string name="d89_f49_title">Una pagina per tutto</string>
     <string name="d89_f49_desc">La pagina delle lettere offre direttamente praticamente tutti i caratteri rilevanti — tasti a doppio angolo, fila delle cifre con i suoi simboli e popup della pressione lunga compresi — nella vita quotidiana non serve passare per le pagine dei caratteri speciali.</string>
     <string name="d666_favorite_confirm_delete">Conferma eliminazione</string>
+    <string name="d669_extra_row_incognito">Modalità incognito</string>
 </resources>
 

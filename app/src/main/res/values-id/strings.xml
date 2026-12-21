@@ -490,5 +490,6 @@
     <string name="d89_f49_title">Satu halaman untuk semuanya</string>
     <string name="d89_f49_desc">Halaman huruf menawarkan hampir semua karakter yang relevan secara langsung — tombol sudut ganda, baris angka dengan simbolnya sendiri, dan popup tekan lama termasuk — dalam penggunaan sehari-hari tidak perlu mampir ke halaman karakter khusus.</string>
     <string name="d666_favorite_confirm_delete">Konfirmasi hapus</string>
+    <string name="d669_extra_row_incognito">Mode Incognito</string>
 </resources>
 
