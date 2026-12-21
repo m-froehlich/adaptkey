@@ -33384,3 +33384,12 @@ commit's, nothing to reclaim"), die das Eigen-Echo bereits ausnimmt; `onUpdateSe
 (D-489s eigene Feinheit: "caret taps into the text ... do not break the pair"). Spec, Topics-Zeile,
 Policy-KDoc und der Status-Var-Kommentar angeschrieben; Plan um die Round-1-Notiz ergänzt. Kein zweiter
 Bump (derselbe unveröffentlichte 1.5.55-Slot); Suite 2.649 grün.
+
+**§704-Gerätebestätigung (2026-12-21) - GERÄTE-BESTÄTIGT, Thema geschlossen.** Der Nutzer:
+"Funktioniert perfekt. Bitte abschließen und den Plan nach done verschieben." — die §8-Checkliste
+bestätigt (schnelles Doppel-Space macht den Punkt mit leuchtendem Pending-Indikator und dem
+Capital-Arm; langsam bleibt Doppelspace; "Wort." + Space + Space nie ".."; Ziffern/"1. "-Idiom;
+Feld-Gates; Ein-Backspace-Cleanup; Chip-Trigger; Tip einmalig; C-28/C-29-Schalter; D-651-Sauberkeit),
+inklusive der Round-1-Nachbesserung (der Bruch sitzt in reclaimWordAtCarets Genuine-Move-Zweig,
+nicht in onUpdateSelection). Der Plan `double-space-period.md` ist mit dem ABGESCHLOSSEN-Header nach
+`doc/plan/done/` verschoben; Progress, Spec und Topics tragen denselben Stand. Push fährt der Nutzer.

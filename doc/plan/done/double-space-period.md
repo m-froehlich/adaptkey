@@ -1,12 +1,14 @@
 # AdaptKey — Plan: Double-Space → Period (D-670)
 
-**Status: IMPLEMENTIERT (2026-12-21, History §704, v1.5.55) — device acceptance pending (the §8
-checklist); the plan stays in `doc/plan/` until the user confirms, then moves to `done/` with the
-ABGESCHLOSSEN header. Core decisions agreed with the user in the same session (section 2).
-Implementation deviations from the original draft, both documented in place: the feature-catalog
-entry was dropped per the D-661 editorial bar (decision 8), the D-416 materialisation sites are not
-window anchors (§3.1's implementation note), and the tests are plain JUnit per the D-669 precedent
-(§7).**
+**Status: ABGESCHLOSSEN (2026-12-21, device-confirmed auf 1.5.55/740: "Funktioniert perfekt. Bitte
+abschließen und den Plan nach done verschieben." — die §8-Checkliste bestätigt, inklusive der
+Round-1-Nachbesserung: der Caret-Move-Bruch lag in `onUpdateSelection`, wo das Eigen-Echo des ersten
+Space-Commits als externe Bewegung das Fenster nullte, und sitzt jetzt in `reclaimWordAtCaret`s
+Genuine-Move-Zweig unter der Ledger-Eigen-Commit-Prüfung). Umsetzung: Intro-Commit (Plan, Topics-Zeile,
+`DoubleSpacePeriodPolicy` + 13 Tests), Strings-Commit × 32, Settings-Commit (C-29), Code-Commit
+(Space-Zweig, Bruch-/Arm-Stellen, `DOUBLE_SPACE_PERIOD`), Docs-Commit (Spec-Subsection, §20-Zeile,
+History §704, Progress), Bump-Commit 1.5.55/740, Nachbesserungs-Commit (Geräte-Runde 1),
+Abschluss-Commit (dieser Header).**
 
 Origin: the feature-gap analysis of 2026-12-21 (Tier 1, "everyone expects it", grep-verified absent —
 no `doubleSpace`/related symbol anywhere under `app/src`). Classic smart punctuation: two fast Spaces
