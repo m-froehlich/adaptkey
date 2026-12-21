@@ -870,9 +870,11 @@ class AdaptKeyService : InputMethodService() {
     // space into a sentence period through the ordinary punctuation path. Zeroed at every break site,
     // mirroring D-489's own rule for the Shift pair: any keystroke on a key other than Space (the
     // block at the top of handleKey), a long-press and its popup alternative, the D-269 selection
-    // consumption, a genuine external caret move (the D-123 suppress flag exempts the one debounce
-    // cycle that is our own commit's echo), and every field change - no arming state of any kind
-    // crosses a field boundary.
+    // consumption, a genuine external caret move - broken in reclaimWordAtCaret's genuine-move
+    // branch, where the ledger's own-commit early-out has already exempted our own commit's echo
+    // (breaking in onUpdateSelection instead killed every pair: the first Space's own caret echo
+    // looks exactly like an external move there) - and every field change: no arming state of any
+    // kind crosses a field boundary.
     private var lastSpaceWriteTime = 0L
     
     // D-335: set by applyShiftAfterDelete() when the deleted character was uppercase, so the immediately
@@ -3021,15 +3023,11 @@ class AdaptKeyService : InputMethodService() {
             // KDoc for why (a cursor-handle drag reports many intermediate positions in quick succession, and
             // reactively reclaiming every one of them was observed corrupting - and, once that was fixed,
             // stalling - the Gemini search field's own drag-handle rendering).
+            // D-670: deliberately NO double-space break here - this callback cannot tell our own commit's
+            // echo (the first Space's own caret update arrives exactly like this) from a genuine external
+            // move; that distinction only exists in reclaimWordAtCaret's ledger check, where the break
+            // lives instead. Breaking here killed every double-space pair on the first device round.
             if (newSelStart == newSelEnd) {
-                // D-670: a plain external caret move breaks the double-space window - the gesture's
-                // two Spaces must be consecutive keystrokes at one position. The D-123 suppress flag
-                // marks exactly the debounce cycle that is our own commit's echo (a suggestion tap's
-                // trailing space is a valid "first space", and the very Space press after it must
-                // still find the window armed), so that one cycle is exempt.
-                if (!suppressNextReclaimSpaceReset) {
-                    lastSpaceWriteTime = 0L
-                }
                 scheduleReclaimAndChipRefresh()
             }
             return
@@ -3481,6 +3479,15 @@ class AdaptKeyService : InputMethodService() {
                 composingAnchor = ownNoOpCaret
                 diag("AdaptKeyJitter", "reclaimWordAtCaret: caret $ownNoOpCaret is our own commit's, nothing to reclaim - read skipped")
             } else {
+                // D-670: a genuine external caret move breaks the double-space window - the gesture's
+                // two Spaces must be consecutive keystrokes at one position. Our own commit's echo
+                // never reaches this branch (the ledger's own-commit early-out above takes it), so a
+                // fast second Space after an ordinary word commit still finds the window armed. The
+                // first device round had this break in onUpdateSelection instead, where our own echo
+                // is indistinguishable from an external move - it zeroed the window on every commit
+                // and killed every double-space pair (log-confirmed: 183 ms between the presses, the
+                // second fell through as ordinary).
+                lastSpaceWriteTime = 0L
                 reclaimSurroundingWord(ic, tap = null)
             }
             if (composing.isEmpty()) {

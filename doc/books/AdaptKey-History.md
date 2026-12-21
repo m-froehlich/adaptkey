@@ -33372,3 +33372,15 @@ der Ressourcen-Compiler als Theme-Attribut-Referenz (`?attr/...`) — die Hausko
 ✨-Präfix (d619/d647), gefixt über alle 32 Dateien. Tests: 2.649 grün (Debug-Variante, 0 Fehler). Bump
 1.5.55 (740) als eigener Commit vor dem Device-Build. Geräteläufe: Plan §8 (13 Punkte). Push fährt der
 Nutzer.
+
+**Nachbesserung (Geräte-Runde 1, 2026-12-21):** die Geste feuerte nie — der Log-Befund: 183 ms zwischen den
+beiden Spaces (weit im Fenster), das zweite fiel als gewöhnliches Space durch (Caret 17→18, kein Punkt).
+Ursache: die Caret-Move-Bruchstelle saß in `onUpdateSelection`, wo das Echo des ERSTEN Space-Commits
+(composing leer, Caret bewegt) nicht von einer echten externen Bewegung zu unterscheiden ist — bei
+gewöhnlichem Tippen ist das D-123-Suppress-Flag gar nicht gesetzt (es trägt nur die Chip-Commits), das
+Fenster wurde also bei JEDEM Wort-Commit sofort wieder genullt. Fix: der Bruch wanderte in
+`reclaimWordAtCaret`s Genuine-Move-Zweig, unter die Ledger-Frühausstiegs-Prüfung ("caret N is our own
+commit's, nothing to reclaim"), die das Eigen-Echo bereits ausnimmt; `onUpdateSelection` bleibt bruchfrei
+(D-489s eigene Feinheit: "caret taps into the text ... do not break the pair"). Spec, Topics-Zeile,
+Policy-KDoc und der Status-Var-Kommentar angeschrieben; Plan um die Round-1-Notiz ergänzt. Kein zweiter
+Bump (derselbe unveröffentlichte 1.5.55-Slot); Suite 2.649 grün.

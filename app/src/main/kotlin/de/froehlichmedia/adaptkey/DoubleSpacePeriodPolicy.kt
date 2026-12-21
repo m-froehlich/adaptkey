@@ -35,9 +35,11 @@ package de.froehlichmedia.adaptkey
  *   second reads a `.` before it and stays ordinary (`"Wort.  "`, never `".."`).
  * - **The window breaks like D-489's Shift pair** - any keystroke on a key other than Space, a
  *   long-press and its popup alternative, the D-269 selection consumption, a genuine external caret
- *   move (the D-123 suppress flag marks the one debounce cycle that is our own commit's echo) and
- *   every field change. The service zeroes its timestamp at those sites; this policy only ever sees
- *   the precomputed [withinWindow] answer. A chip or glide acceptance's `suggestionTrailingSpace`
+ *   move (broken in the debounced caret-move reclaim's genuine-move branch, where the ledger's
+ *   own-commit early-out has already exempted our own commit's echo - breaking in
+ *   `onUpdateSelection` itself is what killed every pair in the first device round) and every field
+ *   change. The service zeroes its timestamp at those sites; this policy only ever sees the
+ *   precomputed [withinWindow] answer. A chip or glide acceptance's `suggestionTrailingSpace`
  *   counts as a valid "first space" (`"gut"` + chip + fast Space converts), so those commit sites
  *   arm the window like the Space key itself does.
  * - **A Space tap carrying a T-05 letter-ambiguity verdict never converts** ([letterAmbiguousTap]) -

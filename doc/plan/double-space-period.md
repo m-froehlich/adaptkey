@@ -114,6 +114,19 @@ A Space press at time *t* converts when **all** of these hold:
 Otherwise the Space press falls through to the ordinary path unchanged — in particular every case
 in A-12's "explicit Space" bullet stays literally true.
 
+#### Round-1 device finding & fix (2026-12-21)
+
+The gesture never fired on the device (log: 183 ms between the two presses, well inside the window, the
+second fell through as ordinary). Root cause: the external-caret-move break sat in `onUpdateSelection`,
+where **our own commit's echo is indistinguishable from a genuine external move** — the first Space's own
+caret update arrives exactly like that, and for ordinary typing the D-123 suppress flag is *not* set (it
+only guards the chip commits), so the window was zeroed on every word commit before the second press could
+arrive. Fix: the break moved into `reclaimWordAtCaret`'s genuine-move branch, *below* the ledger's
+own-commit early-out ("caret N is our own commit's, nothing to reclaim"), which exempts the echo;
+`onUpdateSelection` stays break-free — matching D-489's own fine print ("caret taps into the text and
+suggestion-bar taps are not keystrokes and do not break the pair"). The agreed semantics ("a genuine
+external caret move breaks it") are unchanged; only the site and the echo-exemption mechanism moved.
+
 ### 3.2 Conversion (normative)
 
 `deleteSurroundingText(1)` (the trailing space), then `handlePunctuationDelimiter(ic, '.')`.

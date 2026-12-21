@@ -2569,8 +2569,10 @@ under the full trigger contract (the pure decision lives in `DoubleSpacePeriodPo
   already D-348's/D-361's window - no new threshold) by one of the app's own commit paths (the ordinary
   Space branch, or a chip/glide acceptance's `suggestionTrailingSpace` - `"gut"` + chip + fast Space
   converts), and **no break site fired since**: any keystroke on a key other than Space, a long-press and
-  its popup alternative, the D-269 selection consumption, a genuine external caret move (the D-123 suppress
-  flag exempts the one debounce cycle that is our own commit's echo), and every field change - the D-489
+  its popup alternative, the D-269 selection consumption, a genuine external caret move — broken in the
+  debounced caret-move reclaim's genuine-move branch, where the ledger's own-commit early-out has already
+  exempted our own commit's echo (breaking in `onUpdateSelection` itself is indistinguishable from that
+  echo and is what killed every pair in the first device round) — and every field change: the D-489
   mirror;
 - **the precondition reads the real document** (the D-416 discipline): the character before the caret must
   genuinely be the written space, and the character before *that* one a word character - a letter of any
