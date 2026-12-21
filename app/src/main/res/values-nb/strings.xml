@@ -491,5 +491,7 @@
     <string name="d89_f49_desc">Bokstavsiden tilbyr direkte praktisk talt alle relevante tegn — dobbelthjørnetaster, tallraden med egne symboler og langttrykk-popups inkludert — i hverdagen er det ikke nødvendig å ta turen til spesialtegn-sidene.</string>
     <string name="d666_favorite_confirm_delete">Bekreft sletting</string>
     <string name="d669_extra_row_incognito">Inkognitomodus</string>
+    <string name="d89_f50_title">Inkognito-felt lærer ingenting</string>
+    <string name="d89_f50_desc">I et felt en app merker som privat - eller et du selv merker med inkognito-bryteren i ekstra-raden - læres ingenting nytt, og ingenting personlig vises: forslag kommer utelukkende fra de innebygde ordbøkene, skriveprofilen din og lærte soner fungerer som vanlig (bare læringen settes på pause), mens ordbokskorreksjoner og offline mini-AI fortsatt virker. Ingenting personlig går inn, ingenting personlig kommer ut.</string>
 </resources>
 

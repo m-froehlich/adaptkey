@@ -491,5 +491,7 @@
     <string name="d89_f49_desc">Ang pahina ng mga letra ay direktang nag-aalok ng halos lahat ng kaugnay na karakter — dobleng-sulok na mga key, ang hanay ng mga digit na may sariling simbolo, at mga popup ng mahabang pagpindot kasama — sa pang-araw-araw na pagta-type hindi na kailangang pumunta sa mga pahina ng espesyal na karakter.</string>
     <string name="d666_favorite_confirm_delete">Kumpirmahin ang pag-delete</string>
     <string name="d669_extra_row_incognito">Mode na incognito</string>
+    <string name="d89_f50_title">Ang mga incognito field ay walang natututunan</string>
+    <string name="d89_f50_desc">Sa field na minamarkahan ng app bilang pribado - o sa markahan mo mismo gamit ang incognito switch sa extra row - walang bagong natutunan at walang personal na ipinapakita: ang mga suhestiyon ay galing lang sa mga kasamang diksyunaryo, ang iyong typing profile at mga natutunang zone ay gumagana gaya ng dati (ang pagkatuto lamang ang humihinto), habang ang mga pagwawasto mula sa diksyunaryo at ang offline mini-AI ay nagpapatuloy. Walang personal na pumapasok, walang personal na lumalabas.</string>
 </resources>
 

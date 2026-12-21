@@ -491,5 +491,7 @@
     <string name="d89_f49_desc">Tähtede leht pakub otse praktiliselt kõiki olulisi tähemärke — kahekordsed nurgaklahvid, numbririda oma sümbolitega ja pikka vajutust hüpikaknad kaasa arvatud — igapäevases kirjutamises pole vaja pöörduda erimärkide lehtede poole.</string>
     <string name="d666_favorite_confirm_delete">Kustutamise kinnitamine</string>
     <string name="d669_extra_row_incognito">Privaatne režiim</string>
+    <string name="d89_f50_title">Privaatsed väljad ei õpi midagi</string>
+    <string name="d89_f50_desc">Väljal, mille rakendus märgib privaatsena - või mis märgid ise lisarea inkognito lülitiga - ei õpetata midagi uut ega näidata midagi isiklikku: soovitused tulevad ainult kaasasolevatest sõnaraamatutest, sinu kirjutamisprofiil ja õpitud tsoonid töötavad nagu tavaliselt (peatub ainult nende õppimine), samas kui sõnaraamatu parandused ja võrguühenduseta mini-AI töötavad edasi. Isiklikku ei satu sisse, isiklikku ei tule välja.</string>
 </resources>
 

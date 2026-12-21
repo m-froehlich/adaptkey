@@ -49,14 +49,20 @@ ordered field-change cleanup block, and the audit-table format of `password-fiel
   row's open state becomes a derived property of the mode ("effective ⇒ row open whenever the
   keyboard presents"), an explicit exception to the §48 "never carry an open extra row into a
   fresh field" close (`AdaptKeyService.kt:3500`). The swipe-down dismiss is suspended while
-  pinned; the toggle is the only off-switch. The deactivation tap closes the row immediately
-  (confirmed call), reusing the existing close path (the D-554 number-row reveal dies with it,
-  as at every row close).
+  pinned; the toggle is the only off-switch. The deactivation tap closes the row after a short
+  perceivable beat (350 ms — the D-669-followup user call 2026-12-21: an instant close would slide
+  the row away, 180 ms animation, before the button's un-pressed background ever registers; the
+  pending close is cancelled on re-activation and at every field change, and re-checks the mode
+  before acting), reusing the existing close path (the D-554 number-row reveal dies with it, as at
+  every row close).
 - Manual activation reaches the row through the established open paths (D-554 swipe-up reveal,
   the credential/URL auto-opens) or the flag's own auto-open below.
-- Strings: ONE new string (the button's content description, "Inkognito-Modus") × 32 locale files
-  (`UiLocaleConsistencyTest` chases it). No feature-catalog/tips entry this round (deferred
-  follow-up).
+- Strings: the button's content description (1 string) plus the feature-overview entry f50
+  ("Incognito fields learn nothing", title + description) - the catalog entry rides the user's
+  explicit call of 2026-12-21, directly below f46 in Security & control (the plan had originally
+  deferred the catalog entry; the user called it in while the APK was still uninstalled, so the
+  strings join the same unbumped version). All new strings × 32 locale files
+  (`UiLocaleConsistencyTest` chases them). No feature-tips entry (deferred follow-up).
 
 ## 3. State model (confirmed calls, 2026-12-21)
 
@@ -74,7 +80,7 @@ ordered field-change cleanup block, and the audit-table format of `password-fiel
 | Tap in | Effect |
 |---|---|
 | unflagged field, session off | `sessionIncognito = true` — row opens (if closed) and pins |
-| unflagged field, session on | `sessionIncognito = false` — row closes immediately |
+| unflagged field, session on | `sessionIncognito = false` — row closes after the short visible beat (D-669-followup) |
 | flagged field, session off (flag-pressed) | `fieldOverrideOff = true` — button unpressed; row stays open for this field only |
 | flagged field, `fieldOverrideOff` set | override cleared — button pressed again |
 | flagged field, session on | `sessionIncognito = false` **and** `fieldOverrideOff = true` — the just-expressed wish holds for this field; the next flagged field re-presses |
@@ -105,8 +111,9 @@ not scattered ifs), computed in `onStartInput` beside `isPasswordField`:
 | Credential capture (`captureCredentialIfLoginField`, P-02/P-04) | PASSWORD excluded unconditionally | incognito joined to the exclusion; the manual credential toggle cannot override incognito — the flag wins absolutely (confirmed call) |
 | D-646 (Double-Shift Case Learning Migration) | whole action no-ops in password fields | the flip STAYS in incognito (a visible, deliberate text edit — unlike the masked password case), the three store writes behind it are suppressed |
 | G-04 trash-drag blacklist / pending-blacklist writes | reachable wherever chips show | suppressed in incognito — no personalization writes at all; the ephemeral chip rejection itself still works (confirmed call) |
-| Suggestion pipeline | learned store queried alongside the bundled one | read gate at the learned-store query seam: not queried when `candidatesBundledOnly` |
-| Touch-zone learning (T-03/T-04, `OffsetModel.record`) | gated only by C-26 (D-474 (Touch-Zone Learning Freezable)) | additionally gated on `touchLearningAllowed`; the D-474 freeze semantics apply unchanged (nothing discarded, `unrecord()` treats never-recorded taps as no-op, mid-field switching safe); the learned model is still READ for key resolution and raw-coordinate correction — suppression is write-only |
+| Suggestion pipeline | learned store queried alongside the bundled one | read gate at the learned-store query seam: not queried when `candidatesBundledOnly`. Documented boundary: the ONE store is merged bundled+learned, so the gate lives in the provider (per-call `bundledOnly` params) rather than a store switch - learned-only candidates are dropped and every learned boost is skipped; a bundled word's own row frequency (used only as a correction-scan tie-break) stays the merged view, because isolating it would need a new bundled-only unigram read |
+| A-05/A-06 split/merge DECISIONS (`TokenRepair`) | consult the merged store's knowledge | documented boundary: the decisions may use learned knowledge (nothing is written, nothing personal is displayed - the split rewrites the user's own typed text); their LEARNS are gated like every other write |
+| Touch-zone learning (T-03/T-04, `OffsetModel.record`) | gated only by C-26 (D-474 (Touch-Zone Learning Freezable)) | additionally gated on `touchLearningAllowed`; the D-474 freeze semantics apply unchanged (nothing discarded, `unrecord()` treats never-recorded taps as no-op, mid-field switching safe). The D-669-followup user call 2026-12-21 sharpens the wording so it cannot be misread as "calibration stops working": the typing profile (the style seed) AND the learned touch zones both keep driving key resolution, the raw-coordinate correction and the tap-ambiguity bands exactly as in any ordinary field - ONLY the recording of new taps pauses, so an incognito field stays fully usable and simply learns nothing new while the mode is on |
 | Touch-zone seed retro-fill (D-656 (Touch-Zone Seed Gaps)) | seed-side, not tap-derived | confirmed untouched |
 | Diagnostics X-01 | password-only exclusion at the `diag()` choke point (D-150 (Log: 1 Minute, Passwords Never)) | deliberately UNCHANGED — user call 2026-12-21: the log is settings-gated, default off, on-device only; "who needs it, wants it here". Documented so a reviewer question has an answer in the docs |
 | §48 close / D-554 (Swipe Up: Number Row + Extra Row) reveal invariant | row closes at every field change | the §2 pinning exception; "revealed ⇒ row open" still holds (the reveal itself still dies at every row close) |
@@ -147,11 +154,13 @@ not scattered ifs), computed in `onStartInput` beside `isPasswordField`:
 3. A learned bigram from an ordinary session produces no chip in a flagged field; the same pair
    still chips in an ordinary field.
 4. Manual toggle in an ordinary field (via swipe-up row reveal): session pins across a field
-   change (row stays open, button pressed); tap off closes the row immediately.
+   change (row stays open, button pressed); tap off unpresses the button visibly, the row closes
+   after the short beat (~350 ms).
 5. Flagged field, tap off: button unpressed, full suggestions (incl. learned) return for this
    field only; the next flagged field re-presses.
-6. Touch zones: after typing in incognito the calibration statistics are unchanged; the next
-   ordinary field learns again; tap resolution feels unchanged.
+6. Touch zones: TYPING in incognito resolves exactly as in an ordinary field (profile seed +
+   learned zones active - a mistyped key must never make an incognito field unusable); afterwards
+   the calibration statistics are unchanged; the next ordinary field learns again.
 7. A password field that also sends the flag: password hygiene unchanged (auto-space, empty bar,
    no learning).
 8. LLM in a flagged field: chips appear (bundled-only sources), the amber casus correction works.

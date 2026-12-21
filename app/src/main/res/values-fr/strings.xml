@@ -491,5 +491,7 @@
     <string name="d89_f49_desc">La page des lettres propose directement pratiquement tous les caractères utiles — touches à double coin, rangée de chiffres avec ses propres symboles et popups d\'appui long compris — au quotidien, aucun détour par les pages de caractères spéciaux n\'est nécessaire.</string>
     <string name="d666_favorite_confirm_delete">Confirmer la suppression</string>
     <string name="d669_extra_row_incognito">Mode incognito</string>
+    <string name="d89_f50_title">Les champs incognito n\'apprennent rien</string>
+    <string name="d89_f50_desc">Dans un champ qu\'une app marque comme privé - ou dans celui que vous marquez vous-même avec le bouton incognito de la rangée supplémentaire - rien de nouveau n\'est appris et rien de personnel n\'est affiché : les suggestions viennent uniquement des dictionnaires intégrés, votre profil de frappe et les zones apprises fonctionnent comme d\'habitude (seul leur apprentissage est suspendu), tandis que les corrections du dictionnaire et la mini-IA hors ligne continuent de fonctionner. Rien de personnel n\'entre, rien de personnel ne sort.</string>
 </resources>
 

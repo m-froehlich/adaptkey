@@ -491,5 +491,7 @@
     <string name="d89_f49_desc">Burtu lapa piedāvā tieši praktiski visus būtiskos simbolus — dubultie stūra taustiņi, ciparu rinda ar saviem simboliem un ilgspiediena uznirstošās izvēlnes iekļauti — ikdienas rakstīšanā nav jāiet uz īpašo simbolu lapām.</string>
     <string name="d666_favorite_confirm_delete">Apstiprināt dzēšanu</string>
     <string name="d669_extra_row_incognito">Incognito režīms</string>
+    <string name="d89_f50_title">Incognito lauki neko neiemācās</string>
+    <string name="d89_f50_desc">Laukā, ko lietotne atzīmē kā privātu - vai arī tajā, ko pats atzīmējat ar inkognito slēdzi papildu rindā - nekas jauns nav mācīts un nekas personīgs netiek rādīts: ieteikumi nāk tikai no iebūvētajām vārdnīcām, jūsu rakstīšanas profils un iemācītās zonas darbojas kā ierasts (apstājas tikai to mācīšanās), kamēr vārdnīcas labojumi un bezsaistes mini-AI turpina strādāt. Nekas personīgs neiekļūst, nekas personīgs neiziet.</string>
 </resources>
 

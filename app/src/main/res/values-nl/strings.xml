@@ -491,5 +491,7 @@
     <string name="d89_f49_desc">De letterpagina biedt vrijwel elk relevant teken direct aan — dubbele hoektoetsen, de cijferrij met eigen symbolen en de langetik-popups inbegrepen — in het dagelijkse gebruik is een omweg naar de leestekenpagina\'s niet nodig.</string>
     <string name="d666_favorite_confirm_delete">Verwijderen bevestigen</string>
     <string name="d669_extra_row_incognito">Incognitomodus</string>
+    <string name="d89_f50_title">Incognitovelden leren niets</string>
+    <string name="d89_f50_desc">In een veld dat een app als privé markeert - of een veld dat je zelf markeert met de incognito-schakelaar in de extra rij - wordt niets nieuws geleerd en wordt niets persoonlijks getoond: suggesties komen uitsluitend uit de ingebouwde woordenboeken, je typprofiel en geleerde zones werken gewoon door (alleen hun leren wordt gepauzeerd), terwijl woordenboekcorrecties en de offline mini-AI gewoon blijven werken. Niets persoonlijks gaat erin, niets persoonlijks komt eruit.</string>
 </resources>
 

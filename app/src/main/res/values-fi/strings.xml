@@ -491,5 +491,7 @@
     <string name="d89_f49_desc">Kirjainsivu tarjoaa suoraan lähes kaikki olennaiset merkit — kaksikulmaiset näppäimet, numerorivin omine symboleineen ja pitkän painalluksen ponnahdukset mukaan lukien — arjen kirjoittamisessa ei tarvita poikkeamaa erikoismerkkien sivuille.</string>
     <string name="d666_favorite_confirm_delete">Vahvista poisto</string>
     <string name="d669_extra_row_incognito">Incognito-tila</string>
+    <string name="d89_f50_title">Incognito-kentät eivät opi mitään</string>
+    <string name="d89_f50_desc">Kentässä, jonka sovellus merkitsee yksityiseksi - tai jonka merkitset itse lisärivin incognito-kytkimellä - mitään uutta ei opita eikä mitään henkilökohtaista näytetä: ehdotukset tulevat vain mukana tulevista sanakirjoista, kirjoitusprofiilisi ja opitut alueet toimivat tavalliseen tapaan (vain niiden oppiminen pysähtyy), kun taas sanakirjakorjaukset ja offline-miniäly jatkavat toimintaan. Mitään henkilökohtaista ei mene sisään, mitään henkilökohtaista ei tule ulos.</string>
 </resources>
 

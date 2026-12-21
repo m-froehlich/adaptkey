@@ -553,5 +553,7 @@
     <string name="d89_f49_desc">Die Buchstabenseite bietet praktisch jedes relevante Zeichen direkt an - Doppel-Ecken-Tasten, die Ziffernleiste samt ihrer Symbole und die Langdruck-Popups eingeschlossen - so dass der Alltag keinen Wechsel auf die Sonderzeichen-Seiten braucht.</string>
     <string name="d666_favorite_confirm_delete">Löschen bestätigen</string>
     <string name="d669_extra_row_incognito">Inkognito-Modus</string>
+    <string name="d89_f50_title">Inkognito-Felder lernen nichts</string>
+    <string name="d89_f50_desc">In einem Feld, das eine App als privat markiert - oder das du selbst über den Inkognito-Umschalter in der Extra-Reihe markierst - wird nichts Neues gelernt und nichts Persönliches gezeigt: Vorschläge kommen nur aus den mitgelieferten Wörterbüchern, dein Tipp-Profil und die gelernten Tastenzonen wirken wie gewohnt (nur ihr Lernen pausiert), und die Offline-Mini-KI arbeitet weiter. Nichts Persönliches geht rein, nichts Persönliches kommt raus.</string>
 </resources>
 

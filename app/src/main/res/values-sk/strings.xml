@@ -491,5 +491,7 @@
     <string name="d89_f49_desc">Stránka písmen ponúka priamo prakticky všetky relevantné znaky — dvojité rohové klávesy, rad číslic s vlastnými symbolmi aj vyskakovacie ponuky dlhého podržania vrátane — v každodennom písaní nie je potrebná odbočka na stránky špeciálnych znakov.</string>
     <string name="d666_favorite_confirm_delete">Potvrdiť vymazanie</string>
     <string name="d669_extra_row_incognito">Režim inkognito</string>
+    <string name="d89_f50_title">Polia inkognito sa nič nenaučia</string>
+    <string name="d89_f50_desc">V poli, ktoré aplikácia označí ako súkromné - alebo v tom, ktoré si sami označíte prepínačom inkognito v doplnkovom riadku - nič nové sa neučí a nič osobné sa nezobrazuje: návrhy prichádzajú iba z vstavaných slovníkov, váš profil písania a naučené zóny fungujú ako zvyčajne (pauzuje sa len ich učenie), zatiaľ čo opravy zo slovníka a offline mini-AI naďalej fungujú. Nič osobné nevstúpi, nič osobné nevyjde.</string>
 </resources>
 

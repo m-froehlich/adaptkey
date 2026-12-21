@@ -491,5 +491,7 @@
     <string name="d89_f49_desc">Pagina literelor oferă direct practic toate caracterele relevante — taste cu colț dublu, rândul de cifre cu simbolurile lui proprii și ferestrele pop-up ale apăsării lungi incluse — în tastarea de zi cu zi nu e nevoie de o vizită la paginile de caractere speciale.</string>
     <string name="d666_favorite_confirm_delete">Confirmați ștergerea</string>
     <string name="d669_extra_row_incognito">Mod incognito</string>
+    <string name="d89_f50_title">Câmpurile incognito nu învață nimic</string>
+    <string name="d89_f50_desc">Într-un câmp pe care o aplicație îl marchează ca privat - sau unul pe care îl marchezi tu cu comutatorul incognito din rândul suplimentar - nu se învață nimic nou și nu se afișează nimic personal: sugestii vin doar din dicționarele incluse, profilul tău de tastare și zonele învățate funcționează ca de obicei (doar învățarea lor se pune pe pauză), în timp ce corecțiile din dicționar și mini-AI offline continuă să funcționeze. Nimic personal nu intră, nimic personal nu iese.</string>
 </resources>
 

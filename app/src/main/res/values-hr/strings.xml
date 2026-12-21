@@ -491,5 +491,7 @@
     <string name="d89_f49_desc">Stranica slova nudi izravno praktički sve relevantne znakove — dvostruke kutne tipke, red brojki sa svojim simbolima i skočni meniji dugog pritiska uključeni — u svakodnevnom tipkanju nije potrebno odlaziti na stranice posebnih znakova.</string>
     <string name="d666_favorite_confirm_delete">Potvrdi brisanje</string>
     <string name="d669_extra_row_incognito">Incognito način rada</string>
+    <string name="d89_f50_title">Incognito polja ništa ne uče</string>
+    <string name="d89_f50_desc">U polju koje aplikacija označi kao privatno - ili u onom koje sami označite incognito prekidačem u dodatnom retku - ništa novo se ne uči i ništa osobno se ne prikazuje: prijedlozi dolaze samo iz ugrađenih rječnika, vaš profil tipkanja i naučene zone rade kao i obično (pauzira samo njihovo učenje), dok ispravke iz rječnika i offline mini-AI nastavljaju raditi. Ništa osobno ne ulazi, ništa osobno ne izlazi.</string>
 </resources>
 

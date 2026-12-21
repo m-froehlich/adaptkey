@@ -491,5 +491,7 @@
     <string name="d89_f49_desc">Harf sayfası neredeyse tüm ilgili karakterleri doğrudan sunuyor — çift köşe tuşları, kendi sembolleriyle rakam satırı ve uzun basma pencereleri dahil — günlük yazışmada özel karakter sayfalarına uğramak gerekmiyor.</string>
     <string name="d666_favorite_confirm_delete">Silmeyi onayla</string>
     <string name="d669_extra_row_incognito">Gizli mod</string>
+    <string name="d89_f50_title">Gizli alanlar hiçbir şey öğrenmez</string>
+    <string name="d89_f50_desc">Bir uygulamanın özel olarak işaretlediği bir alanda - veya ekstra satırdaki gizli anahtarıyla kendinizin işaretlediği bir alanda - yeni bir şey öğrenilmez ve kişisel hiçbir şey gösterilmez: öneriler yalnızca yerleşik sözlüklerden gelir, yazma profiliniz ve öğrenilmiş bölgeleriniz her zamanki gibi çalışır (yalnızca öğrenmeleri duraklatılır), sözlük düzeltmeleri ve çevrimdışı mini-YZ çalışmaya devam eder. Kişisel hiçbir şey girmez, kişisel hiçbir şey çıkmaz.</string>
 </resources>
 

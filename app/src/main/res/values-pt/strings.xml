@@ -491,5 +491,7 @@
     <string name="d89_f49_desc">A página de letras oferece diretamente praticamente todos os caracteres relevantes — teclas de canto duplo, a fileira de dígitos com seus próprios símbolos e os popups de pressão longa incluídos — no dia a dia não é preciso passar pelas páginas de caracteres especiais.</string>
     <string name="d666_favorite_confirm_delete">Confirmar exclusão</string>
     <string name="d669_extra_row_incognito">Modo incógnito</string>
+    <string name="d89_f50_title">Campos incógnito não aprendem nada</string>
+    <string name="d89_f50_desc">Num campo que uma app marca como privado - ou num que você marca com o interruptor de incógnito da linha extra - nada de novo é aprendido e nada pessoal é mostrado: as sugestões vêm apenas dos dicionários incluídos, o seu perfil de escrita e as zonas aprendidas continuam a funcionar como sempre (só a aprendizagem fica em pausa), enquanto as correções do dicionário e a mini-IA offline continuam a funcionar. Nada pessoal entra, nada pessoal sai.</string>
 </resources>
 

@@ -491,5 +491,7 @@
     <string name="d89_f49_desc">Halaman huruf menawarkan hampir semua karakter yang relevan secara langsung — tombol sudut ganda, baris angka dengan simbolnya sendiri, dan popup tekan lama termasuk — dalam penggunaan sehari-hari tidak perlu mampir ke halaman karakter khusus.</string>
     <string name="d666_favorite_confirm_delete">Konfirmasi hapus</string>
     <string name="d669_extra_row_incognito">Mode Incognito</string>
+    <string name="d89_f50_title">Kolom incognito tidak mempelajari apa pun</string>
+    <string name="d89_f50_desc">Di kolom yang ditandai privat oleh aplikasi - atau yang Anda tandai sendiri dengan sakelar incognito di baris ekstra - tidak ada yang baru dipelajari dan tidak ada yang pribadi ditampilkan: saran hanya berasal dari kamus bawaan, profil mengetik Anda dan zona yang dipelajari tetap berfungsi seperti biasa (hanya proses belajarnya dijeda), sementara koreksi kamus dan mini-AI offline tetap berjalan. Tidak ada yang pribadi masuk, tidak ada yang pribadi keluar.</string>
 </resources>
 

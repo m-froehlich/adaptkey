@@ -491,5 +491,7 @@
     <string name="d89_f49_desc">Raidžių puslapis siūlo tiesiogiai praktiškai visus svarbius simbolius — dvigubi kampiniai klavišai, skaitmenų eilutė su savais simboliais ir ilgo paspaudimo iškylantieji meniu įskaičiuoti — kasdien rašant nereikia užsukti į specialiųjų simbolių puslapius.</string>
     <string name="d666_favorite_confirm_delete">Patvirtinti trynimą</string>
     <string name="d669_extra_row_incognito">Incognito režimas</string>
+    <string name="d89_f50_title">Incognito laukai nieko nesimoko</string>
+    <string name="d89_f50_desc">Lauke, kurį programėlė pažymi kaip privatų - arba tame, kurį pats pažymite inkognito perjungikliu papildomoje eilutėje - nieko naujo nesimokoma ir nieko asmeniško nerodoma: pasiūlymai ateina tik iš integruotų žodynų, jūsų rašymo profilis ir išmoktos zonos veikia kaip įprasta (pristabdomas tik jų mokymasis), o žodyno pataisymai ir neprisijungęs mini-AI toliau veikia. Nieko asmeniško neįeina, nieko asmeniško neišeina.</string>
 </resources>
 

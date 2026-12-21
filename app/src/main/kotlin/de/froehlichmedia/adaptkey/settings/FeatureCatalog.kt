@@ -62,6 +62,10 @@ object FeatureCatalog {
         Section(R.string.d89_cat_02_title, listOf(
             Entry(R.string.d89_f18_title, R.string.d89_f18_desc),
             Entry(R.string.d89_f46_title, R.string.d89_f46_desc),
+            // D-669: the incognito entry joins Security & control directly below the password-hygiene
+            // entry (the user's explicit call 2026-12-21) - the platform flag and the manual extra-row
+            // toggle are one capability, one entry. 42 entries became 43.
+            Entry(R.string.d89_f50_title, R.string.d89_f50_desc),
             Entry(R.string.d89_f19_title, R.string.d89_f19_desc),
             Entry(R.string.d89_f20_title, R.string.d89_f20_desc),
             Entry(R.string.d89_f23_title, R.string.d89_f23_desc),

@@ -607,5 +607,7 @@
     <string name="c06_model_legacy_hint">A legacy model file is installed, but the new runtime needs the Qwen3 GGUF. Download it (~378 MB) and import it - the old file is removed automatically and its storage freed.</string>
     <string name="d666_favorite_confirm_delete">Confirm delete</string>
     <string name="d669_extra_row_incognito">Incognito mode</string>
+    <string name="d89_f50_title">Incognito mode</string>
+    <string name="d89_f50_desc">In a field an app marks private - or one you mark yourself with the extra row\'s incognito toggle - nothing new is learned and nothing personal is shown: suggestions come from the built-in dictionaries alone, your typing profile and learned key zones keep working as usual (only their learning pauses), and the offline mini-AI keeps working. Nothing personal goes in, nothing personal comes out.</string>
 </resources>
 

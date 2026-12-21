@@ -491,5 +491,7 @@
     <string name="d89_f49_desc">A betűoldal közvetlenül gyakorlatilag minden releváns karaktert kínál — dupla sarkú billentyűk, a számjegysor saját szimbólumokkal és a hosszú nyomás felugrói is — a mindennapi gépeléshez nem kell kiteérni a speciális karakterek oldalaira.</string>
     <string name="d666_favorite_confirm_delete">Törlés megerősítése</string>
     <string name="d669_extra_row_incognito">Inkognitó mód</string>
+    <string name="d89_f50_title">Az inkognitó mezők nem tanulnak semmit</string>
+    <string name="d89_f50_desc">Egy olyan mezőben, amelyet az alkalmazás privátnak jelöl - vagy amelyet a plusz sor inkognito kapcsolójával magad jelölsz meg - semmi új nem tanulódik, és semmi személyes nem jelenik meg: a javaslatok kizárólag a beépített szótárakból érkeznek, a gépelési profilod és a megtanult zónák a szokásos módon működnek (csak a tanulásuk szünetel), miközben a szótári javítások és az offline mini-AI tovább működik. Semmi személyes nem megy be, semmi személyes nem jön ki.</string>
 </resources>
 

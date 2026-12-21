@@ -491,5 +491,7 @@
     <string name="d89_f49_desc">Strona liter oferuje bezpośrednio praktycznie wszystkie istotne znaki — podwójne klawisze narożne, rząd cyfr z własnymi symbolami i wyskakujące okna długiego przytrzymania włącznie — na co dzień nie trzeba zaglądać na strony znaków specjalnych.</string>
     <string name="d666_favorite_confirm_delete">Potwierdź usunięcie</string>
     <string name="d669_extra_row_incognito">Tryb incognito</string>
+    <string name="d89_f50_title">Pola incognito niczego się nie uczą</string>
+    <string name="d89_f50_desc">W polu oznaczonym przez aplikację jako prywatne - lub w takim, które sam oznaczysz przełącznikiem incognito w dodatkowym rzędzie - niczego nowego się nie uczono i nic osobistego nie jest pokazywane: sugestie pochodzą wyłącznie z wbudowanych słowników, twój profil pisania i nauczane strefy działają jak zwykle (pauzuje tylko ich nauka), a poprawki słownikowe i offline\'owa mini-AI dalej działają. Nic osobistego nie wchodzi, nic osobistego nie wychodzi.</string>
 </resources>
 

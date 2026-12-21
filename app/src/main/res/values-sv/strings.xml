@@ -491,5 +491,7 @@
     <string name="d89_f49_desc">Bokstavssidan erbjuder direkt praktiskt taget alla relevanta tecken — dubbelhörntangenter, sifferraden med egna symboler och långtryckspopups inräknade — i vardagen behövs ingen omväg till specialteckensidorna.</string>
     <string name="d666_favorite_confirm_delete">Bekräfta radering</string>
     <string name="d669_extra_row_incognito">Inkognito-läge</string>
+    <string name="d89_f50_title">Inkognito-fält lär ingenting</string>
+    <string name="d89_f50_desc">I ett fält som en app markerar som privat - eller ett du själv markerar med inkognito-brytaren i extra-raden - lärs ingenting nytt och ingenting personligt visas: förslag kommer enbart från de inbyggda ordbockerna, din skrivprofil och lärda zoner fungerar som vanligt (endast deras inlärning pausas), medan ordbokskorrigeringar och offline-mini-AI fortsätter att fungera. Ingenting personligt går in, ingenting personligt kommer ut.</string>
 </resources>
 
