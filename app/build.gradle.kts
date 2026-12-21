@@ -1098,8 +1098,14 @@ android {
         // extra row's new incognito toggle (next to the credential button) is control and indicator
         // of the same mode, pinning the row while effective. One version bump for the whole round;
         // the APK follows this commit. Push rides the user's explicit instruction.
-        versionCode = 739
-        versionName = "1.5.54"
+        // D-670 double-space -> period (2026-12-21, History §704): the classic smart punctuation -
+        // the second Space within the shared double-tap window becomes a genuine period commit
+        // through the ordinary punctuation path (D-416 arming, §6 capital, D-651 cut all ride
+        // along), C-29 in Key behaviour beside the delay slider, one tip at the first conversion,
+        // no catalog entry (the D-661 editorial bar). One version bump for the whole round; the
+        // APK follows this commit. Push rides the user's explicit instruction.
+        versionCode = 740
+        versionName = "1.5.55"
         // The qwen3-model-transfer round (M1/M5): the abiFilters now scope the app's OWN native library
         // (libadaptkey_llm.so, the llama.cpp runtime) - keep only the ABIs real phones use (arm64 +
         // 32-bit arm). Device testing of tier 3 therefore needs an arm device, not an x86_64 emulator.
