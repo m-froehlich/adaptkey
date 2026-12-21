@@ -160,7 +160,10 @@
     <string name="d614_alt_popup_hysteresis_title">Hysteresis ng alt-popup</string>
     <string name="d614_alt_popup_hysteresis_summary">Kung gaano kalayo ang dapat dumausdos ng daliri lampas sa gilid ng piniling alternatibo bago mapili ang kalapit na entry, sa dp; ang pagbalik ay kalahati lang (D-614).</string>
     <string name="double_tap_delay_title">Delay ng double-tap</string>
-    <string name="double_tap_delay_summary">Pinakamahabang oras sa pagitan ng dalawang tap para mabilang bilang double-tap, sa ms - ang pagpapalit ng laki ng letra gamit ang Shift, double-tap sa Backspace para i-undo, at malagkit na Backspace ay lahat gumagamit ng window na ito.</string>
+    <string name="double_tap_delay_summary">Pinakamahabang oras sa pagitan ng dalawang tap para mabilang bilang double-tap, sa ms - ang pagpapalit ng laki ng letra gamit ang Shift, double-tap sa Backspace para i-undo, at malagkit na Backspace ay lahat gumagamit ng window na ito. Gumagamit din ng window na ito ang dobleng espasyo (tuldok).</string>
+    <string name="d670_double_space_period_title">Dobleng espasyo ay gumagawa ng tuldok</string>
+    <string name="d670_double_space_period_summary">Dalawang mabilis na espasyo sa dulo ng salita ay ginagawang tuldok ng pangungusap ang una - ang susunod na salita ay nagsisimula sa malaking titik, gaya ng lagi. Isang Backspace ang nag-aalis muli ng tuldok. Ginagamit ang delay ng dobleng tap sa itaas bilang window nito.</string>
+    <string name="d670_tip_double_space_period_chip">✨ Dalawang mabilis na espasyo ang gumawa ng tuldok - i-tap para itago.</string>
     <string name="d507_combined_key_title">Pinagsamang pindutan (!?#/Emoji)</string>
     <string name="d507_combined_key_summary">Ano ang ginagawa ng pinagsamang pindutan sa pinakailalim na hanay: paglipat sa pahina ng mga espesyal na karakter (!?#), pagbukas ng emoji panel, o wala - mawawala ang pindutan at mananatiling bakante ang puwang nito (D-507).</string>
     <string name="d555_emoji_key_title">Emoji key</string>

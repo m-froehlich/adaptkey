@@ -160,7 +160,10 @@
     <string name="d614_alt_popup_hysteresis_title">Alt-iškylančiojo lango histerezė</string>
     <string name="d614_alt_popup_hysteresis_summary">Kiek pirštas turi nuslysti už pasirinkto įrašo krašto, kad būtų pasirinktas kaimyninis įrašas, dp; grįžti reikia tik pusės (D-614).</string>
     <string name="double_tap_delay_title">Dvigubo palietimo delsa</string>
-    <string name="double_tap_delay_summary">Didžiausias laikas tarp dviejų palietimų, kad jie būtų laikomi dvigubu palietimu, ms - Shift registro perjungimas, dvigubas palietimas Backspace atšaukimui ir lipnus Backspace visi dalijasi šiuo langu.</string>
+    <string name="double_tap_delay_summary">Didžiausias laikas tarp dviejų palietimų, kad jie būtų laikomi dvigubu palietimu, ms - Shift registro perjungimas, dvigubas palietimas Backspace atšaukimui ir lipnus Backspace visi dalijasi šiuo langu. Dvigubo tarpo (taško) gestas taip pat naudoja šį langą.</string>
+    <string name="d670_double_space_period_title">Dvigubas tarpas padeda tašką</string>
+    <string name="d670_double_space_period_summary">Du greiti tarptai žodžio gale paverčia pirmąjį sakinio tašku - kitas žodis, kaip visada, prasideda didžiąja raide. Vienas Backspace vėl pašalina tašką. Naudoja aukščiau esantį dvigubo bakstelėjimo delsą kaip savo langą.</string>
+    <string name="d670_tip_double_space_period_chip">✨ Du greiti tarptai padėjo tašką - bakstelėkite, kad paslėptumėte.</string>
     <string name="d507_combined_key_title">Kombinuotas klavišas (!?#/Emoji)</string>
     <string name="d507_combined_key_summary">Ką kombinuotas klavišas apatinėje eilėje daro: perjungimas į specialiųjų simbolių puslapį (!?#), emoji skydelio atvėrimas arba nieko - klavišas išnyksta, o jo vieta lieka tuščia (D-507).</string>
     <string name="d555_emoji_key_title">Emoji klavišas</string>

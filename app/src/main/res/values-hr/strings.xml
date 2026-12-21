@@ -160,7 +160,10 @@
     <string name="d614_alt_popup_hysteresis_title">Histereza alt-popupa</string>
     <string name="d614_alt_popup_hysteresis_summary">Koliko prst mora kliznuti preko ruba odabrane stavke da bi se odabrala susjedna, u dp; povratak traži samo polovicu (D-614).</string>
     <string name="double_tap_delay_title">Kašnjenje dvostrukog dodira</string>
-    <string name="double_tap_delay_summary">Najdulje vrijeme između dvaju dodira da se računaju kao dvostruki dodir, u ms - promjena veličine slova Shiftom, dvostruki dodir na Backspace za poništavanje i ljepljivi Backspace dijele ovaj prozor.</string>
+    <string name="double_tap_delay_summary">Najdulje vrijeme između dvaju dodira da se računaju kao dvostruki dodir, u ms - promjena veličine slova Shiftom, dvostruki dodir na Backspace za poništavanje i ljepljivi Backspace dijele ovaj prozor. Dvostruki razmak (točka) također koristi ovaj prozor.</string>
+    <string name="d670_double_space_period_title">Dvostruki razmak pravi točku</string>
+    <string name="d670_double_space_period_summary">Dva brza razmaka na kraju riječi pretvaraju prvi u točku rečenice - sljedeća riječ počinje velikim slovom, kao i uvijek. Jedan Backspace vraća točku. Koristi odgodu dvostrukog dodira iznad kao svoj prozor.</string>
+    <string name="d670_tip_double_space_period_chip">✨ Dva brza razmaka napravila su točku - dodirnite da sakrijete.</string>
     <string name="d507_combined_key_title">Kombinirana tipka (!?#/Emoji)</string>
     <string name="d507_combined_key_summary">Što kombinirana tipka u donjem redu radi: prelazak na stranicu posebnih znakova (!?#), otvaranje ploče emojija ili ništa - tipka nestane, a njezino mjesto ostaje prazno (D-507).</string>
     <string name="d555_emoji_key_title">Tipka emoji</string>

@@ -160,7 +160,10 @@
     <string name="d614_alt_popup_hysteresis_title">Histeresis popup alternatif</string>
     <string name="d614_alt_popup_hysteresis_summary">Seberapa jauh jari harus meluncur melewati tepi entri terpilih sebelum entri tetangga dipilih, dalam dp; kembali hanya butuh setengahnya (D-614).</string>
     <string name="double_tap_delay_title">Jeda ketuk ganda</string>
-    <string name="double_tap_delay_summary">Waktu maksimum antara dua ketukan agar dihitung sebagai ketuk ganda, dalam md - pengalih huruf besar/kecil Shift, ketuk ganda Backspace untuk membatalkan, dan Backspace lengket semuanya berbagi jendela ini.</string>
+    <string name="double_tap_delay_summary">Waktu maksimum antara dua ketukan agar dihitung sebagai ketuk ganda, dalam md - pengalih huruf besar/kecil Shift, ketuk ganda Backspace untuk membatalkan, dan Backspace lengket semuanya berbagi jendela ini. Spasi ganda (titik) juga menggunakan jendela ini.</string>
+    <string name="d670_double_space_period_title">Spasi ganda membuat titik</string>
+    <string name="d670_double_space_period_summary">Dua spasi cepat di akhir kata mengubah yang pertama menjadi titik kalimat - kata berikutnya dimulai dengan huruf besar, seperti biasa. Satu Backspace menghapus titiknya lagi. Memakai jeda ketuk ganda di atas sebagai jendelanya.</string>
+    <string name="d670_tip_double_space_period_chip">✨ Dua spasi cepat membuat titik - ketuk untuk menyembunyikan.</string>
     <string name="d507_combined_key_title">Tombol gabungan (!?#/Emoji)</string>
     <string name="d507_combined_key_summary">Apa yang dilakukan tombol gabungan di baris bawah: beralih ke halaman karakter khusus (!?#), membuka panel emoji, atau tidak sama sekali - tombolnya hilang dan tempatnya tetap kosong (D-507).</string>
     <string name="d555_emoji_key_title">Tombol emoji</string>

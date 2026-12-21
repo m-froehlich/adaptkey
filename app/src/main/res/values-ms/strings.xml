@@ -160,7 +160,10 @@
     <string name="d614_alt_popup_hysteresis_title">Histeresis popup alt</string>
     <string name="d614_alt_popup_hysteresis_summary">Sejauh mana jari perlu meluncur melebihi tepi entri terpilih sebelum entri bersebelahan dipilih, dalam dp; berbalik hanya perlu separuh (D-614).</string>
     <string name="double_tap_delay_title">Kelewatan ketik dua kali</string>
-    <string name="double_tap_delay_summary">Masa maksimum antara dua ketikan untuk dikira sebagai ketik dua kali, dalam ms - togol huruf besar/kecil Shift, ketik dua kali Backspace untuk membuat asal, dan Backspace melekit semuanya berkongsi tetingkap ini.</string>
+    <string name="double_tap_delay_summary">Masa maksimum antara dua ketikan untuk dikira sebagai ketik dua kali, dalam ms - togol huruf besar/kecil Shift, ketik dua kali Backspace untuk membuat asal, dan Backspace melekit semuanya berkongsi tetingkap ini. Gestur dwiklik ruang (titik) juga menggunakan tetingkap ini.</string>
+    <string name="d670_double_space_period_title">Dwiklik ruang buat titik</string>
+    <string name="d670_double_space_period_summary">Dua ruang pantas di hujung perkataan menjadikan yang pertama titik ayat - perkataan berikutnya bermula dengan huruf besar, seperti biasa. Satu Backspace membuang titik itu. Menggunakan lengah ketuk dua kali di atas sebagai tetingkapnya.</string>
+    <string name="d670_tip_double_space_period_chip">✨ Dua ruang pantas membuat titik - ketuk untuk sorok.</string>
     <string name="d507_combined_key_title">Kekunci gabungan (!?#/Emoji)</string>
     <string name="d507_combined_key_summary">Apa yang kekunci gabungan dalam baris bawah buat: bertukar ke halaman aksara khas (!?#), membuka panel emoji, atau tiada - kekunci itu hilang dan tempatnya kekal kosong (D-507).</string>
     <string name="d555_emoji_key_title">Kekunci emoji</string>

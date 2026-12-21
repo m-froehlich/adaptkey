@@ -160,7 +160,10 @@
     <string name="d614_alt_popup_hysteresis_title">Hystereza alternatívneho popupu</string>
     <string name="d614_alt_popup_hysteresis_summary">Ako ďaleko sa musí prst posunúť za hranicu vybranej položky, kým sa vyberie susedná, v dp; na návrat stačí polovica (D-614).</string>
     <string name="double_tap_delay_title">Oneskorenie dvojitého klepnutia</string>
-    <string name="double_tap_delay_summary">Najdlhší čas medzi dvoma klepnutiami, aby sa počítali ako dvojité, v ms - prepínanie veľkosti písmen Shiftom, dvojité klepnutie na Backspace na vrátenie a lepkavý Backspace zdieľajú toto okno.</string>
+    <string name="double_tap_delay_summary">Najdlhší čas medzi dvoma klepnutiami, aby sa počítali ako dvojité, v ms - prepínanie veľkosti písmen Shiftom, dvojité klepnutie na Backspace na vrátenie a lepkavý Backspace zdieľajú toto okno. Dvojitá medzerník (bodka) používa toto okno tiež.</string>
+    <string name="d670_double_space_period_title">Dvojitá medzerník robí bodku</string>
+    <string name="d670_double_space_period_summary">Dva rýchle medzerníky na konci slova urobia z prvej bodku vety - ďalšie slovo začína, ako vždy, veľkým písmenom. Jedna backspace bodku zas odstráni. Ako okno používa oneskorenie dvojitého klepnutia vyššie.</string>
+    <string name="d670_tip_double_space_period_chip">✨ Dva rýchle medzerníky urobili bodku - klepnutím skryjete.</string>
     <string name="d507_combined_key_title">Kombinovaná klávesa (!?#/Emoji)</string>
     <string name="d507_combined_key_summary">Čo robí kombinovaná klávesa v dolnom rade: prechod na stránku špeciálnych znakov (!?#), otvorenie panela emoji alebo nič - klávesa zmizne a jej miesto zostane prázdne (D-507).</string>
     <string name="d555_emoji_key_title">Klávesa emoji</string>

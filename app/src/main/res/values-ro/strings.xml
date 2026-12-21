@@ -160,7 +160,10 @@
     <string name="d614_alt_popup_hysteresis_title">Histerezis popup alternativ</string>
     <string name="d614_alt_popup_hysteresis_summary">Cât de departe trebuie să alunece degetul peste marginea intrării selectate pentru a fi selectată vecina, în dp; întoarcerea cere doar jumătate (D-614).</string>
     <string name="double_tap_delay_title">Întârziere la dublă atingere</string>
-    <string name="double_tap_delay_summary">Timpul maxim dintre două atingeri ca să conteze drept dublă atingere, în ms - comutarea majusculei cu Shift, dubla atingere pe Backspace pentru anulare și Backspace lipicios folosesc toate această fereastră.</string>
+    <string name="double_tap_delay_summary">Timpul maxim dintre două atingeri ca să conteze drept dublă atingere, în ms - comutarea majusculei cu Shift, dubla atingere pe Backspace pentru anulare și Backspace lipicios folosesc toate această fereastră. Spațiul dublu (punctul) folosește și el această fereastră.</string>
+    <string name="d670_double_space_period_title">Spațiul dublu pune punct</string>
+    <string name="d670_double_space_period_summary">Două spații rapide la sfârșitul unui cuvânt transformă primul în punct - cuvântul următor începe cu majusculă, ca întotdeauna. Un Backspace retrage punctul. Folosește ca fereastră întârzierea de dublă atingere de mai sus.</string>
+    <string name="d670_tip_double_space_period_chip">✨ Două spații rapide au pus un punct - atinge pentru a ascunde.</string>
     <string name="d507_combined_key_title">Tastă combinată (!?#/Emoji)</string>
     <string name="d507_combined_key_summary">Ce face tasta combinată din rândul de jos: trecerea la pagina de caractere speciale (!?#), deschiderea panoului de emoji sau nimic - tasta dispare, iar locul ei rămâne gol (D-507).</string>
     <string name="d555_emoji_key_title">Tastă emoji</string>

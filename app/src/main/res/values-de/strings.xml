@@ -172,7 +172,10 @@
     <string name="d614_alt_popup_hysteresis_title">Alt-Popup-Hysterese</string>
     <string name="d614_alt_popup_hysteresis_summary">Wie weit der Finger über die Kante des gewählten Eintrags hinausgleiten muss, bis der Nachbareintrag gewählt wird, in dp; der Rückweg braucht nur die Hälfte (D-614).</string>
     <string name="double_tap_delay_title">Doppeltipp-Verzögerung</string>
-    <string name="double_tap_delay_summary">Maximale Zeit zwischen zwei Tipps, um als Doppeltipp zu zählen, in ms - Shift-Großschreibung umschalten, Doppel-Backspace zum Zurücksetzen und klebende Rücktaste teilen sich dieses Zeitfenster.</string>
+    <string name="double_tap_delay_summary">Maximale Zeit zwischen zwei Tipps, um als Doppeltipp zu zählen, in ms - Shift-Großschreibung umschalten, Doppel-Backspace zum Zurücksetzen und klebende Rücktaste teilen sich dieses Zeitfenster. Auch die Doppel-Leertaste (Satzpunkt) nutzt dieses Fenster.</string>
+    <string name="d670_double_space_period_title">Doppel-Leertaste macht Punkt</string>
+    <string name="d670_double_space_period_summary">Zwei schnelle Leertasten am Wortende machen aus der ersten einen Satzpunkt - das nächste Wort beginnt wie immer groß. Ein Backspace nimmt den Punkt zurück. Nutzt die Doppeltipp-Verzögerung oben als Zeitfenster.</string>
+    <string name="d670_tip_double_space_period_chip">✨ Zwei schnelle Leertasten haben einen Punkt gemacht - zum Ausblenden tippen.</string>
     <string name="d507_combined_key_title">Kombinierte Taste (!?#/Emoji)</string>
     <string name="d507_combined_key_summary">Was die kombinierte Taste in der unteren Reihe macht: zur Sonderzeichen-Seite springen (!?#), das Emoji-Panel öffnen oder nichts - die Taste verschwindet, ihr Platz bleibt leer (D-507).</string>
     <string name="d555_emoji_key_title">Emoji-Taste</string>

@@ -160,7 +160,10 @@
     <string name="d614_alt_popup_hysteresis_title">Histereza popupu alternatyw</string>
     <string name="d614_alt_popup_hysteresis_summary">O jaką odległość palec musi przesunąć za krawędź wybranego wpisu, aby zaznaczony został sąsiedni, w dp; powrót wymaga tylko połowy (D-614).</string>
     <string name="double_tap_delay_title">Opóźnienie podwójnego dotknięcia</string>
-    <string name="double_tap_delay_summary">Maksymalny czas między dwoma dotknięciami, by liczyć się jako podwójne, w ms - przełączanie wielkości liter Shiftem, podwójne dotknięcie Backspace cofające i lepki Backspace dzielą to okno.</string>
+    <string name="double_tap_delay_summary">Maksymalny czas między dwoma dotknięciami, by liczyć się jako podwójne, w ms - przełączanie wielkości liter Shiftem, podwójne dotknięcie Backspace cofające i lepki Backspace dzielą to okno. Gest dwukrotnej spacji (kropki) również korzysta z tego okna.</string>
+    <string name="d670_double_space_period_title">Podwójna spacja daje kropkę</string>
+    <string name="d670_double_space_period_summary">Dwie szybkie spacje na końcu słowa zamieniają pierwszą w kropkę zdania - następne słowo, jak zawsze, zaczyna się wielką literą. Jednym Backspace usuniesz kropkę. Jako okno używa opóźnienia podwójnego stuknięcia powyżej.</string>
+    <string name="d670_tip_double_space_period_chip">✨ Dwie szybkie spacje dały kropkę - dotknij, aby ukryć.</string>
     <string name="d507_combined_key_title">Klawisz kombinowany (!?#/Emoji)</string>
     <string name="d507_combined_key_summary">Co robi klawisz kombinowany w dolnym rzędzie: przejście na stronę znaków specjalnych (!?#), otwieranie panelu emoji albo nic - klawisz znika, a jego miejsce pozostaje puste (D-507).</string>
     <string name="d555_emoji_key_title">Klawisz emoji</string>

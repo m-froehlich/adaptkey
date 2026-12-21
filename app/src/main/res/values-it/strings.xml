@@ -160,7 +160,10 @@
     <string name="d614_alt_popup_hysteresis_title">Isteresi del popup alternativo</string>
     <string name="d614_alt_popup_hysteresis_summary">Quanto deve scivolare il dito oltre il bordo della voce selezionata prima che venga scelta quella vicina, in dp; il ritorno richiede solo metà (D-614).</string>
     <string name="double_tap_delay_title">Ritardo del doppio tocco</string>
-    <string name="double_tap_delay_summary">Tempo massimo tra due tocchi per contare come doppio tocco, in ms - il cambio di maiuscola con Maiusc, il doppio tocco su Backspace per annullare e il Backspace adesivo condividono tutti questa finestra.</string>
+    <string name="double_tap_delay_summary">Tempo massimo tra due tocchi per contare come doppio tocco, in ms - il cambio di maiuscola con Maiusc, il doppio tocco su Backspace per annullare e il Backspace adesivo condividono tutti questa finestra. Il doppio spazio (punto) condivide anch\'esso questa finestra.</string>
+    <string name="d670_double_space_period_title">Il doppio spazio fa il punto</string>
+    <string name="d670_double_space_period_summary">Due spazi rapidi alla fine di una parola trasformano il primo in un punto fermo - la parola successiva inizia con la maiuscola, come sempre. Un Backspace elimina di nuovo il punto. Usa il ritardo del doppio tocco sopra come finestra.</string>
+    <string name="d670_tip_double_space_period_chip">✨ Due spazi rapidi hanno fatto un punto - tocca per nascondere.</string>
     <string name="d507_combined_key_title">Tasto combinato (!?#/Emoji)</string>
     <string name="d507_combined_key_summary">Cosa fa il tasto combinato nella riga inferiore: passare alla pagina dei caratteri speciali (!?#), aprire il pannello delle emoji o niente - il tasto scompare e il suo spazio resta vuoto (D-507).</string>
     <string name="d555_emoji_key_title">Tasto emoji</string>

@@ -160,7 +160,10 @@
     <string name="d614_alt_popup_hysteresis_title">Histirese do pop-up alternativo</string>
     <string name="d614_alt_popup_hysteresis_summary">Quanto o dedo deve deslizar para além do limite da alternativa selecionada antes de a vizinha ser escolhida, em dp; o regresso exige apenas metade (D-614).</string>
     <string name="double_tap_delay_title">Atraso do toque duplo</string>
-    <string name="double_tap_delay_summary">Tempo máximo entre dois toques para contar como toque duplo, em ms - a alternância de caixa com Shift, o toque duplo no Backspace para reverter e o Backspace aderente compartilham essa janela.</string>
+    <string name="double_tap_delay_summary">Tempo máximo entre dois toques para contar como toque duplo, em ms - a alternância de caixa com Shift, o toque duplo no Backspace para reverter e o Backspace aderente compartilham essa janela. O gesto de espaço duplo (ponto) também usa esta janela.</string>
+    <string name="d670_double_space_period_title">O espaço duplo faz um ponto</string>
+    <string name="d670_double_space_period_summary">Dois espaços rápidos no fim de uma palavra transformam o primeiro em ponto final - a palavra seguinte começa com maiúscula, como sempre. Um Backspace remove o ponto. Usa o atraso de toque duplo acima como janela.</string>
+    <string name="d670_tip_double_space_period_chip">✨ Dois espaços rápidos fizeram um ponto - toque para ocultar.</string>
     <string name="d507_combined_key_title">Tecla combinada (!?#/Emoji)</string>
     <string name="d507_combined_key_summary">O que a tecla combinada da fileira inferior faz: ir para a página de caracteres especiais (!?#), abrir o painel de emojis ou nada - a tecla desaparece e o seu espaço fica vazio (D-507).</string>
     <string name="d555_emoji_key_title">Tecla de emoji</string>

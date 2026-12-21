@@ -160,7 +160,10 @@
     <string name="d614_alt_popup_hysteresis_title">Alt-popup hiszterézis</string>
     <string name="d614_alt_popup_hysteresis_summary">Mennyit kell az ujjnak a kijelölt bejegyzés széle fölé csúsznia, míg a szomszédos kiválasztódik, dp-ben; a visszaút csak a felét igényli (D-614).</string>
     <string name="double_tap_delay_title">Dupla érintés késleltetése</string>
-    <string name="double_tap_delay_summary">A két érintés közötti legnagyobb idő, hogy dupla érintésnek számítson, ms-ban - a Shift kis-/nagybetű-váltása, a visszavonó dupla Backspace-érintés és a ragadós Backspace mind ezt az ablakot használja.</string>
+    <string name="double_tap_delay_summary">A két érintés közötti legnagyobb idő, hogy dupla érintésnek számítson, ms-ban - a Shift kis-/nagybetű-váltása, a visszavonó dupla Backspace-érintés és a ragadós Backspace mind ezt az ablakot használja. A dupla szóköz (pont) is ezt az ablakot használja.</string>
+    <string name="d670_double_space_period_title">A dupla szóköz pontot tesz</string>
+    <string name="d670_double_space_period_summary">Két gyors szóköz a szó végén az elsőt mondatvégi ponttá alakítja - a következő szó mindig nagybetűvel kezdődik. Egy backspace visszaveszi a pontot. A fenti duplaérintés késleltetését használja ablakként.</string>
+    <string name="d670_tip_double_space_period_chip">✨ Két gyors szóköz pontot tett - koppintás az elrejtéshez.</string>
     <string name="d507_combined_key_title">Kombinált billentyű (!?#/Emoji)</string>
     <string name="d507_combined_key_summary">Mit tesz az alsó sorban lévő kombinált billentyű: ugrás a speciális karakterek oldalára (!?#), az emoji-panel megnyitása vagy semmi - a billentyű eltűnik, a helye üresen marad (D-507).</string>
     <string name="d555_emoji_key_title">Emoji billentyű</string>

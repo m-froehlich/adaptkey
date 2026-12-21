@@ -160,7 +160,10 @@
     <string name="d614_alt_popup_hysteresis_title">Alt-popupi histerees</string>
     <string name="d614_alt_popup_hysteresis_summary">Kui kaugele peab sõrm valitud elemendi servast libisema, et valida naaberelement, dp-des; tagasitee vajab ainult pooli (D-614).</string>
     <string name="double_tap_delay_title">Topeltpuudutuse viivitus</string>
-    <string name="double_tap_delay_summary">Maksimaalne aeg kahe puudutuse vahel, et need loetaks topeltpuudutuseks, ms - Shifti suur-/väiketähe vahetus, tühistav Tagasilüke topeltpuudutus ja kleepuv Tagasilüke jagavad kõik seda akent.</string>
+    <string name="double_tap_delay_summary">Maksimaalne aeg kahe puudutuse vahel, et need loetaks topeltpuudutuseks, ms - Shifti suur-/väiketähe vahetus, tühistav Tagasilüke topeltpuudutus ja kleepuv Tagasilüke jagavad kõik seda akent. Topelttühiku (punkti) kasutus jagab ka seda akent.</string>
+    <string name="d670_double_space_period_title">Topelt tühik teeb punkti</string>
+    <string name="d670_double_space_period_summary">Kaks kiiret tühikut sõna lõpus muudavad esimese lausepunkti - järgmine sõna algab suurtähega, nagu alati. Üks tagasivõti eemaldab punkti. Kasutab aknana üleval olevat topeltvajutuse viivitust.</string>
+    <string name="d670_tip_double_space_period_chip">✨ Kaks kiiret tühikut tegid punkti - peitmiseks puuduta.</string>
     <string name="d507_combined_key_title">Kombineeritud klahv (!?#/Emoji)</string>
     <string name="d507_combined_key_summary">Mida teeb alumisel real olev kombineeritud klahv: üleminek erimärkide lehele (!?#), emoji-paneeli avamine või mitte midagi - klahv kaob ja selle koht jääb tühjaks (D-507).</string>
     <string name="d555_emoji_key_title">Emoji-klahv</string>

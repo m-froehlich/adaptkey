@@ -160,7 +160,10 @@
     <string name="d614_alt_popup_hysteresis_title">Alt-popup-hysterese</string>
     <string name="d614_alt_popup_hysteresis_summary">Hoe ver de vinger voorbij de rand van het geselecteerde alternatief moet glijden voordat de buur wordt gekozen, in dp; terugkeer vereist slechts de helft (D-614).</string>
     <string name="double_tap_delay_title">Dubbeltikvertraging</string>
-    <string name="double_tap_delay_summary">Maximale tijd tussen twee tikken om als dubbeltik te tellen, in ms - het wisselen van hoofdletter met Shift, dubbeltik op Backspace om terug te draaien en klevende Backspace delen allemaal dit venster.</string>
+    <string name="double_tap_delay_summary">Maximale tijd tussen twee tikken om als dubbeltik te tellen, in ms - het wisselen van hoofdletter met Shift, dubbeltik op Backspace om terug te draaien en klevende Backspace delen allemaal dit venster. De dubbele spatie (punt) gebruikt dit venster ook.</string>
+    <string name="d670_double_space_period_title">Dubbele spatie maakt een punt</string>
+    <string name="d670_double_space_period_summary">Twee snelle spaties aan het eind van een woord maken van de eerste een zinsspunt - het volgende woord begint zoals altijd met een hoofdletter. Eén backspace haalt de punt weer weg. Gebruikt de dubbel-tik-vertraging hierboven als venster.</string>
+    <string name="d670_tip_double_space_period_chip">✨ Twee snelle spaties maakten een punt - tik om te verbergen.</string>
     <string name="d507_combined_key_title">Gecombineerde toets (!?#/Emoji)</string>
     <string name="d507_combined_key_summary">Wat de gecombineerde toets in de onderste rij doet: naar de pagina met speciale tekens gaan (!?#), het emoji-paneel openen of niets - de toets verdwijnt en zijn plek blijft leeg (D-507).</string>
     <string name="d555_emoji_key_title">Emoji-toets</string>

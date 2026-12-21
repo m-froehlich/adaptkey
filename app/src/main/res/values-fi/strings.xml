@@ -160,7 +160,10 @@
     <string name="d614_alt_popup_hysteresis_title">Alt-popupin hystereesi</string>
     <string name="d614_alt_popup_hysteresis_summary">Kuinka pitkälle sormen on liukuttava valitun vaihtoehdon reunan yli ennen viereisen valintaa, dp:nä; paluu vaatii vain puolet (D-614).</string>
     <string name="double_tap_delay_title">Kaksoisnapautuksen viive</string>
-    <string name="double_tap_delay_summary">Suurin aika kahden napautuksen välillä, jotta ne lasketaan kaksoisnapautukseksi, ms - Shiftin kirjainkoon vaihto, Askelpalauttimen kaksoisnapautus kumoamiseen ja tahmea Askelpalautin jakavat kaikki tämän ikkunan.</string>
+    <string name="double_tap_delay_summary">Suurin aika kahden napautuksen välillä, jotta ne lasketaan kaksoisnapautukseksi, ms - Shiftin kirjainkoon vaihto, Askelpalauttimen kaksoisnapautus kumoamiseen ja tahmea Askelpalautin jakavat kaikki tämän ikkunan. Kaksoisvälinäppäimen piste käyttää myös tätä ikkunaa.</string>
+    <string name="d670_double_space_period_title">Kaksoisvälinäppäin tekee pisteen</string>
+    <string name="d670_double_space_period_summary">Kaksi nopeaa välilyöntiä sanan lopussa tekee ensimmäisestä lauseen pisteen - seuraava sana alkaa isolla kirjaimella, kuten aina. Yksi palautus poistaa pisteen. Käyttää ylhäällä olevaa kaksoisnapautuksen viivettä ikkunanaan.</string>
+    <string name="d670_tip_double_space_period_chip">✨ Kaksi nopeaa välilyöntiä teki pisteen - piilota napauttamalla.</string>
     <string name="d507_combined_key_title">Yhdistetty näppäin (!?#/Emoji)</string>
     <string name="d507_combined_key_summary">Mitä alimmalla rivillä oleva yhdistetty näppäin tekee: siirtyminen erikoismerkkien sivulle (!?#), emoji-paneelin avaaminen tai ei mitään - näppäin katoaa ja sen paikka jää tyhjäksi (D-507).</string>
     <string name="d555_emoji_key_title">Emoji-näppäin</string>

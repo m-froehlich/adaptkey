@@ -160,7 +160,10 @@
     <string name="d614_alt_popup_hysteresis_title">Histeresia ya alt-popup</string>
     <string name="d614_alt_popup_hysteresis_summary">Ni umbali gani kidole kinapaswa kusonga zaidi ya ukingo wa chaguo lililochaguliwa kabla ya jirani kuchaguliwa, kwa dp; kurudi kunahitaji nusu tu (D-614).</string>
     <string name="double_tap_delay_title">Ucheleweshaji wa mguso maradufu</string>
-    <string name="double_tap_delay_summary">Muda wa juu kati ya miguso miwili ili ihesabiwe kama mguso maradufu, kwa ms - kubadilisha ukubwa wa herufi kwa Shift, kugusa Backspace mara mbili kutengua, na Backspace inayogandana zote hushiriki dirisha hili.</string>
+    <string name="double_tap_delay_summary">Muda wa juu kati ya miguso miwili ili ihesabiwe kama mguso maradufu, kwa ms - kubadilisha ukubwa wa herufi kwa Shift, kugusa Backspace mara mbili kutengua, na Backspace inayogandana zote hushiriki dirisha hili. Nafasi mara mbili (nukta) pia hutumia dirisha hili.</string>
+    <string name="d670_double_space_period_title">Nafasi mbili huweka nukta</string>
+    <string name="d670_double_space_period_summary">Nafasi mbili za haraka mwishoni mwa neno hubadilisha ya kwanza kuwa nukta ya sentensi - neno lijilo linaanza kwa herufi kubwa, kama kawaida. Backspace moja huondoa nukta hiyo. Inatumia ucheleweshaji wa kugusa mara mbili hapo juu kama dirisha lake.</string>
+    <string name="d670_tip_double_space_period_chip">✨ Nafasi mbili za haraka zimeka nukta - gusa kuficha.</string>
     <string name="d507_combined_key_title">Kitufe cha pamoja (!?#/Emoji)</string>
     <string name="d507_combined_key_summary">Kitufe cha pamoja kwenye safu ya chini kinafanya nini: kwenda ukurasa wa alama maalum (!?#), kufungua paneli ya emoji, au hakuna - kitufe kinatoweka na nafasi yake inabaki wazi (D-507).</string>
     <string name="d555_emoji_key_title">Kitufe cha emoji</string>

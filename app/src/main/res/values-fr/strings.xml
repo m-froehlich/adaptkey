@@ -160,7 +160,10 @@
     <string name="d614_alt_popup_hysteresis_title">Histérésis du pop-up alternatif</string>
     <string name="d614_alt_popup_hysteresis_summary">Distance dont le doigt doit glisser au-delà du bord de l\'alternative sélectionnée avant que la voisine ne soit choisie, en dp ; le retour n\'exige que la moitié (D-614).</string>
     <string name="double_tap_delay_title">Délai de double appui</string>
-    <string name="double_tap_delay_summary">Durée maximale entre deux appuis pour compter comme un double appui, en ms - la bascule de casse avec Maj, le double appui sur Retour arrière pour annuler et le Retour arrière collant partagent tous cette fenêtre.</string>
+    <string name="double_tap_delay_summary">Durée maximale entre deux appuis pour compter comme un double appui, en ms - la bascule de casse avec Maj, le double appui sur Retour arrière pour annuler et le Retour arrière collant partagent tous cette fenêtre. Le double espace (point) partage également cette fenêtre.</string>
+    <string name="d670_double_space_period_title">Le double espace fait un point</string>
+    <string name="d670_double_space_period_summary">Deux espaces rapides à la fin d\'un mot transforment le premier en point final - le mot suivant commence par une majuscule, comme toujours. Un retour arrière supprime le point. Utilise le délai de double appui ci-dessus comme fenêtre.</string>
+    <string name="d670_tip_double_space_period_chip">✨ Deux espaces rapides viennent de faire un point - touchez pour masquer.</string>
     <string name="d507_combined_key_title">Touche combinée (!?#/Emoji)</string>
     <string name="d507_combined_key_summary">Ce que fait la touche combinée de la rangée du bas : aller à la page des caractères spéciaux (!?#), ouvrir le panneau d\'émojis, ou rien - la touche disparaît et son emplacement reste vide (D-507).</string>
     <string name="d555_emoji_key_title">Touche emoji</string>
