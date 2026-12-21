@@ -1091,8 +1091,15 @@ android {
         // the PEOPLE_BODY tone switcher over the 402-cell dedup grid, the delete-confirmation chip,
         // and the recents removed end to end. One version bump for the whole round; the APK follows
         // this commit. Push rides the user's explicit instruction.
-        versionCode = 738
-        versionName = "1.5.53"
+        // D-669 incognito flag compliance (2026-12-21): IME_FLAG_NO_PERSONALIZED_LEARNING becomes its
+        // own field mode beside the D-650 password hygiene - nothing learned from a flagged field,
+        // nothing personal read into the bar (bundled dictionary + bundled bigrams only), touch-zone
+        // learning frozen write-only, diagnostics deliberately keep logging (user call), and the
+        // extra row's new incognito toggle (next to the credential button) is control and indicator
+        // of the same mode, pinning the row while effective. One version bump for the whole round;
+        // the APK follows this commit. Push rides the user's explicit instruction.
+        versionCode = 739
+        versionName = "1.5.54"
         // The qwen3-model-transfer round (M1/M5): the abiFilters now scope the app's OWN native library
         // (libadaptkey_llm.so, the llama.cpp runtime) - keep only the ABIs real phones use (arm64 +
         // 32-bit arm). Device testing of tier 3 therefore needs an arm device, not an x86_64 emulator.
