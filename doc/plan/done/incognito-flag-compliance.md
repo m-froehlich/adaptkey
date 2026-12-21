@@ -1,8 +1,12 @@
 # AdaptKey — Plan: Incognito Flag Compliance + Manual Incognito Toggle (D-669)
 
-**Status: IMPLEMENTIERT (2026-12-21, v1.5.54/739, 2,636 tests green in both variants) — device
-acceptance pending (the §7 checklist); the plan stays here until the user confirms, then moves to
-done with the ABGESCHLOSSEN header.**
+**Status: ABGESCHLOSSEN (2026-12-21, device-confirmed auf 1.5.54/739: "Perfekt! Schließe den Plan
+bitte ab und verschiebe ihn nach done." - die §7-Checkliste bestätigt, inklusive der beiden
+Nachbesserungen aus der Vorbereitung des Geräte-APKs: der 350-ms-Close-Beat beim Deaktivieren und
+der korrigierte f50-Katalog-Text "Tipp-Profil und gelernte Zonen wirken, nur ihr Lernen pausiert").
+Umsetzung: Intro-Commit (Plan, Topics-Zeile, IncognitoPolicy + 11 Tests), Code-Commit, Bump-Commit
+1.5.54/739, Docs-Commit (Audit-Grenzen, f50 × 32 Locales), Abschluss-Commit (dieser Header, History
+§703, Progress-Eintrag).**
 
 Origin: the gap analysis `doc/analysis/feature-gap-vs-mainstream-keyboards.md` (Tier 2,
 "Incognito flag compliance", effort S) — a platform expectation (private-browser tabs and many

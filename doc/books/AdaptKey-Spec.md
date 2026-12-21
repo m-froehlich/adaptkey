@@ -2809,6 +2809,24 @@ is the closest available proxy for "is this worth displaying" rather than any co
 stable suggestion (the ordinary case this feature exists for) is simply delayed by the debounce window before
 still winning.
 
+### P-07 - Incognito Mode (Platform Flag + Manual Toggle) *(D-669)*
+A focused field is incognito-effective when the app marks it private (`IME_FLAG_NO_PERSONALIZED_LEARNING`,
+read from `imeOptions` - deliberately NOT merged with `TYPE_TEXT_FLAG_NO_SUGGESTIONS`: the platform doc says
+an IME with a distinct personalized-learning concept keeps the two apart, and AdaptKey has that concept) or
+the user activates the extra row's incognito toggle (R-01; the manual session persists across field changes
+until tapped off, while a tap on a flag-pressed field only sets a per-field override that dies at the next
+field change). In an incognito-effective field nothing is learned - word/bigram/trigram writes, pending
+counts, credential capture, blacklist writes, and the D-646 casing migration behind a double-shift flip whose
+visible text edit itself stays allowed - and nothing personal is read: suggestion candidates come from the
+bundled dictionary and the bundled bigram tables only (learned-only candidates, the learned frequency/bigram
+boosts and the personal trigram pass are skipped; autocorrect scans bundled candidates only). The mini-LLM
+stays active (inference only; its chips derive from the delivered bundled-only candidates) and diagnostics
+keep logging regardless of the toggle state - the D-150 password exclusion is untouched, and the incognito
+carve-out is a deliberate, documented call (the log is settings-gated, default off, on-device only).
+Touch-zone learning pauses write-only: the typing profile and the learned touch zones keep driving key
+resolution exactly as in any ordinary field, so an incognito field stays fully usable. Password hygiene
+short-circuits first - incognito adds nothing inside a password field.
+
 ---
 
 ## 13. Learned-Words Management
@@ -3001,7 +3019,12 @@ toggle (also flashes on a weak login-field signal, §12), and a manual URL-mode 
 URL field is focused, §11). **D-532:** a glide-typing toggle joins the right edge - second from the right,
 directly left of the settings gear (the user's own placement; the touch-zone toggle shifted one slot
 further left) - flipping the persisted `d516_glide_typing` setting directly as a shortcut, its icon the
-same wavy-dash glyph the settings switch shows (G-09's D-532 addendum). A downward swipe closes the row first, and a second downward swipe (with the row
+same wavy-dash glyph the settings switch shows (G-09's D-532 addendum). **D-669:** an incognito toggle
+joins the left edge - second from the left, directly next to the credential-mode button - as control and
+indicator of the incognito mode (§12, P-07): pressed whenever the mode is effective, whatever its origin
+(the platform flag auto-presses it and auto-opens the row), with the row pinned open while effective (the
+swipe-down close steps out of its way) and the deactivation tap closing it after a short visible beat so
+the un-pressed button registers. A downward swipe closes the row first, and a second downward swipe (with the row
 already closed) dismisses the keyboard (G-03). Activating a button in the row does not auto-close it. The
 clear-clipboard button that used to live here now sits in the suggestion bar itself instead (§16, V-03) - as
 does the manual Reclaim chip that used to live here too (D-414/D-414-followup, §5, S-10).
