@@ -1,9 +1,12 @@
 # AdaptKey — Plan: Double-Space → Period (D-670)
 
-**Status: OPEN — plan created 2026-12-21 (planning session, no code yet). Core decisions agreed with
-the user in the same session (section 2); implementation not started. Effort estimate S (one round
-incl. tests, the 32-locale strings pass and the device confirmation round), per
-`doc/analysis/feature-gap-vs-mainstream-keyboards.md` Tier 1.**
+**Status: IMPLEMENTIERT (2026-12-21, History §704, v1.5.55) — device acceptance pending (the §8
+checklist); the plan stays in `doc/plan/` until the user confirms, then moves to `done/` with the
+ABGESCHLOSSEN header. Core decisions agreed with the user in the same session (section 2).
+Implementation deviations from the original draft, both documented in place: the feature-catalog
+entry was dropped per the D-661 editorial bar (decision 8), the D-416 materialisation sites are not
+window anchors (§3.1's implementation note), and the tests are plain JUnit per the D-669 precedent
+(§7).**
 
 Origin: the feature-gap analysis of 2026-12-21 (Tier 1, "everyone expects it", grep-verified absent —
 no `doubleSpace`/related symbol anywhere under `app/src`). Classic smart punctuation: two fast Spaces

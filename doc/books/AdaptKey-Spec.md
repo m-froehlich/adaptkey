@@ -2500,7 +2500,9 @@ only once the very next real keystroke resolves what actually belongs there:
   bare mark with nothing composing is structurally unambiguous as closing - opening a new quote there with no
   space in between does not occur in ordinary text - so no open/close tracking is needed to make this call.
 - **An explicit Space**: needs no special handling at all - nothing was physically written to reconcile, so it
-  is simply an ordinary Space press.
+  is simply an ordinary Space press. (D-670: such an ordinary Space press is also what arms the double-space →
+  period window - a fast second Space press converts it into a sentence period; see §7's own D-670 subsection.
+  The pending boundary itself stays resolved exactly as before either way.)
 - **A Backspace**, with nothing typed since the mark committed: deletes the mark itself directly, on the very
   first press - there is no phantom space in the way any more to consume first. This is the one deliberate,
   permanent behaviour change from the eager mechanism this replaced.
@@ -2542,6 +2544,61 @@ target field, bypassing this app's `InputConnection.commitText` calls entirely) 
 mechanism the same way any other externally-inserted text already is; there is no reliable, already-considered
 hook for it that does not touch the composing-state/`onUpdateSelection` area §1's guiding principle flags as
 historically fragile - left as a known, out-of-scope gap rather than guessed at.
+
+### D-670 - Double-Space → Period, The Classic Smart-Punctuation Gesture [Double-Space Period]
+
+D-670: two fast Spaces at a word end make the first one a sentence period - the Gboard/SwiftKey muscle
+memory. The design keeps exactly one mental model: **the second Space press is reinterpreted as a period
+keystroke**, not as a physical `". "` write. The service deletes the trailing space and feeds `'.'` through
+the ordinary `handlePunctuationDelimiter` path, so the post-gesture document is byte-identical to a manually
+typed period and every downstream mechanism rides the shared path untouched: D-416's pending auto-space arms
+(the space-key dot lights - the gesture's own visible confirmation), the §6 sentence-start capital arms live
+(D-405/D-406), D-651 cuts the n-gram chain, D-370's closing-quote carry applies, and the non-whitespace
+commit forecloses any A-07/D-348 revert window still armed by the preceding word's commit (D-265's rule
+inside `finalizeAndCommit`). No new state kind, no second flavour of "sentence end".
+
+The **first Space behaves exactly as today in every case**; only the second press is reinterpreted, and only
+under the full trigger contract (the pure decision lives in `DoubleSpacePeriodPolicy`, guard order there):
+
+- **C-29 on** (the setting below) - an explicitly stored Off keeps the space key byte-identical to today;
+- **field gates pass**: no conversion in URL/email/login fields (E-01/U-01, the same exclusion A-12's
+  deferred space applies), no-suggestions fields, or password fields (the D-650 field concept); the
+  incognito mode (D-669) deliberately does NOT gate the gesture - it is neither learning nor a personal
+  read, and D-669 left the auto-space line unchanged in incognito fields;
+- **the window is open**: the trailing space was written within `doubleTapDelayMs` (the shared G-05 slider,
+  already D-348's/D-361's window - no new threshold) by one of the app's own commit paths (the ordinary
+  Space branch, or a chip/glide acceptance's `suggestionTrailingSpace` - `"gut"` + chip + fast Space
+  converts), and **no break site fired since**: any keystroke on a key other than Space, a long-press and
+  its popup alternative, the D-269 selection consumption, a genuine external caret move (the D-123 suppress
+  flag exempts the one debounce cycle that is our own commit's echo), and every field change - the D-489
+  mirror;
+- **the precondition reads the real document** (the D-416 discipline): the character before the caret must
+  genuinely be the written space, and the character before *that* one a word character - a letter of any
+  script, or a digit (the `"1. "` enumerator idiom; D-320's decimal glue untouched, a space separates
+  there). Punctuation (`"…"`, `")"`, `"-"`, a quote), an emoji and a second space never trigger - which is
+  what makes `"Wort." + Space + Space` a non-case: the first Space resolves the pending state ordinarily,
+  the second reads a `.` and stays ordinary (`"Wort.  "`, never `".."`);
+- **nothing is composing** (a Space that would finalise a composing word is always a delimiter press) and
+  **the tap carries no T-05 `LETTER_AMBIGUOUS` verdict** (that tap holds A-06's merge intent).
+
+In the chip case the conversion disarms `pendingSuggestionSpace` before its own pre-delete: the deleted
+space *is* the armed one, and D-29's space-eater (keyed on that flag inside `finalizeAndCommit`) must not
+delete a second character behind it. A D-416 materialised space is deliberately NOT a window anchor - it is
+always followed by composing text within the same keystroke, so the composing-empty guard makes it
+unreachable as a first space.
+
+**No undo machinery of its own** (the user's call): nothing is reverted by D-348, nothing re-targeted. The
+accepted corner: an autocorrected word followed immediately by the gesture loses the one-gesture A-07
+revert (the window forecloses at the period; today's bare double-space keeps it consumable across extra
+whitespace) - the correction stays fixable by ordinary deletion, and Gboard has no revert at all. Cleanup
+needs **one** Backspace: nothing has been typed since the mark committed, so A-12's direct-mark-delete rule
+removes the period outright.
+
+The C-29 switch ("Double-space makes a period", default **on** - the C-20/D-490 precedent) lives in the Key
+behaviour screen beside the double-tap-delay slider, whose own summary names the gesture as the window's
+newest consumer. One feature tip arms at the **first successful conversion** (the demonstration is the
+lesson - the D-619/D-647 discipline). No feature-catalog entry: the D-661 editorial bar excludes
+standard-keyboard behaviour.
 
 ---
 
@@ -3188,6 +3245,7 @@ Unconditionally excludes any content typed into a password field, regardless of 
 
 | C-27 | Combined bottom-row key's slot (L-03, D-507) | ?123 / Emoji / Off | ?123 |
 | C-28 | Auto-capitalisation (§6, D-500) | On / Off | On |
+| C-29 | Double-space makes a period (the gesture, D-670) | On / Off | On |
 
 Individual feature sections above also document domain-specific, non-configurable defaults (e.g. the
 calculator layout's fixed key weights) that intentionally are not exposed here.
