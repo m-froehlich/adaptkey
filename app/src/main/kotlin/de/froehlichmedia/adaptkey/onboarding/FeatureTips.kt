@@ -103,6 +103,15 @@ enum class FeatureTipId {
     RECLAIM_CASE,
     
     /**
+     * D-670: the first successful double-space → period conversion - two fast Spaces at a word end
+     * made the first one a sentence period. Arming at the CONVERSION, never at the settings switch
+     * (the demonstration is the lesson - the D-619/D-647 discipline): the takeover lands on the next
+     * ordinary refresh after the gesture, and the chip teaches the window (the shared double-tap
+     * delay) and the one-Backspace cleanup.
+     */
+    DOUBLE_SPACE_PERIOD,
+
+    /**
      * D-626: the five gesture tips, served sequentially from [GestureTipQueue] for existing
      * installs - gestures have no natural "first use" event (whoever performs one already knows
      * it), so they are SCHEDULED instead: one per keyboard session, in the fixed

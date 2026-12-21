@@ -861,6 +861,20 @@ class AdaptKeyService : InputMethodService() {
     // when settings.doubleTapBackspaceUndo is on. Reuses the same doubleTapDelayMs window as G-05.
     private var lastBackspaceTime = 0L
     
+    // D-670: time of the last space written into the document by one of the app's own commit paths -
+    // the ordinary Space press, or a chip/glide acceptance's suggestionTrailingSpace (the D-416
+    // materialisation sites are deliberately NOT anchors: a materialised space is always followed by
+    // composing text within the same keystroke, so the composing-empty guard makes them unreachable
+    // as the gesture's first space). This is the "first space" of the double-space → period gesture:
+    // a second Space press within settings.doubleTapDelayMs of this timestamp converts the trailing
+    // space into a sentence period through the ordinary punctuation path. Zeroed at every break site,
+    // mirroring D-489's own rule for the Shift pair: any keystroke on a key other than Space (the
+    // block at the top of handleKey), a long-press and its popup alternative, the D-269 selection
+    // consumption, a genuine external caret move (the D-123 suppress flag exempts the one debounce
+    // cycle that is our own commit's echo), and every field change - no arming state of any kind
+    // crosses a field boundary.
+    private var lastSpaceWriteTime = 0L
+    
     // D-335: set by applyShiftAfterDelete() when the deleted character was uppercase, so the immediately
     // following reclaimWordAtCaret() (triggered by onUpdateSelection once composing empties) does not call
     // armShiftForNextWord() and overwrite the delete-derived Shift state with a fresh sentence-start
@@ -2817,6 +2831,9 @@ class AdaptKeyService : InputMethodService() {
         // no arming state of any kind crosses a field boundary.
         suppressNextReclaimSpaceReset = false
         keyboardView?.pendingSpaceIndicator = false
+        // D-670: the double-space window dies with the field too - the same doctrine. A field change
+        // is never a keystroke of this one, so the gesture cannot carry across the boundary.
+        lastSpaceWriteTime = 0L
         previousWord = null
         previousPreviousWord = null
         hyphenChain.clear()
@@ -3005,6 +3022,14 @@ class AdaptKeyService : InputMethodService() {
             // reactively reclaiming every one of them was observed corrupting - and, once that was fixed,
             // stalling - the Gemini search field's own drag-handle rendering).
             if (newSelStart == newSelEnd) {
+                // D-670: a plain external caret move breaks the double-space window - the gesture's
+                // two Spaces must be consecutive keystrokes at one position. The D-123 suppress flag
+                // marks exactly the debounce cycle that is our own commit's echo (a suggestion tap's
+                // trailing space is a valid "first space", and the very Space press after it must
+                // still find the window armed), so that one cycle is exempt.
+                if (!suppressNextReclaimSpaceReset) {
+                    lastSpaceWriteTime = 0L
+                }
                 scheduleReclaimAndChipRefresh()
             }
             return
@@ -4524,6 +4549,12 @@ class AdaptKeyService : InputMethodService() {
         if (key.code != KeyCode.SHIFT) {
             lastShiftTime = 0L
         }
+        // D-670: the same D-489 rule for the double-space → period window - a keystroke on any key
+        // other than Space itself breaks the pair (a Space press must not clear it: it is either the
+        // pair's own second press, or the fresh first one that re-arms below).
+        if (key.code != KeyCode.SPACE) {
+            lastSpaceWriteTime = 0L
+        }
         // D-217 (temporary diagnostic): the actual per-key processing cost the user asked to see alongside
         // AdaptKeyJitter's own per-call timestamps - everything below runs synchronously on the main thread
         // between the tap being resolved and this function returning, so `finally` (covering every branch's
@@ -4736,10 +4767,65 @@ class AdaptKeyService : InputMethodService() {
                     // T-05: a space tapped in the upper band carries the letter inferred for a possible merge (A-06).
                     // D-119: finalizeAndCommit() itself splits at the caret when it is mid-word.
                     val inferred = ambiguity.inferredChar.takeIf { ambiguity.kind == TapAmbiguity.LETTER_AMBIGUOUS }
-                    // D-416: an explicit Space right after sentence punctuation needs no special handling any
-                    // more - nothing was physically inserted for the deferred model to double up on, so this
-                    // is simply an ordinary Space press (formerly D-262's own empty-delimiter special case).
-                    finalizeAndCommit(ic, " ", inferred)
+                    // D-670: the double-space → period gesture. The first Space behaves exactly as
+                    // today in every case; this second Space press is reinterpreted as a period commit
+                    // only when the whole trigger contract holds (C-29 on, field gates pass, the
+                    // window from the last space write is open, the document genuinely trails the
+                    // written space with a word character before it, nothing composing, no T-05
+                    // ambiguity) - see DoubleSpacePeriodPolicy for the guard order and rationale.
+                    // The conversion deletes the trailing space and feeds '.' through the ordinary
+                    // punctuation path, so the post-gesture document is byte-identical to a manually
+                    // typed period: the D-416 pending auto-space arms (the space-key dot lights - the
+                    // gesture's own visible confirmation), the §6 sentence-start capital arms live,
+                    // D-651 cuts the n-gram chain, D-370's closing-quote carry applies, and the
+                    // non-whitespace commit closes any A-07/D-348 window still armed by the preceding
+                    // word's commit (D-265's foreclosure rule inside finalizeAndCommit). Because the
+                    // char before the mark is a word character, handlePunctuationDelimiter's own
+                    // pending-materialisation branch no-ops here. pendingSuggestionSpace is disarmed
+                    // before the call: in the chip case the deleted space IS the armed one, and D-29's
+                    // space-eater (keyed on the flag inside finalizeAndCommit) must not delete a second
+                    // character behind this code's own pre-delete.
+                    val now = SystemClock.uptimeMillis()
+                    val lookback = if (composing.isEmpty()) ic.getTextBeforeCursor(2, 0)?.toString() ?: "" else ""
+                    if (DoubleSpacePeriodPolicy.shouldConvert(
+                            featureEnabled = settings.doubleSpacePeriod,
+                            fieldAllowsConversion = loginFieldKind == LoginFieldKind.NONE && !urlMode &&
+                                !noSuggestionsField && !isPasswordField,
+                            withinWindow = lastSpaceWriteTime != 0L && now - lastSpaceWriteTime <= settings.doubleTapDelayMs,
+                            trailingChar = lookback.getOrNull(lookback.length - 1),
+                            charBeforeTrailing = lookback.getOrNull(lookback.length - 2),
+                            composingEmpty = composing.isEmpty(),
+                            letterAmbiguousTap = ambiguity.kind == TapAmbiguity.LETTER_AMBIGUOUS
+                        )
+                    ) {
+                        ic.beginBatchEdit()
+                        try {
+                            pendingSuggestionSpace = false
+                            suppressNextReclaimSpaceReset = true
+                            ic.deleteSurroundingText(1, 0)
+                            handlePunctuationDelimiter(ic, '.')
+                        } finally {
+                            ic.endBatchEdit()
+                        }
+                        // The document no longer trails a written space - the next Space press is a
+                        // fresh first press (the document read would refuse anyway: it trails the
+                        // period now).
+                        lastSpaceWriteTime = 0L
+                        // D-670 tip: armed at the first successful conversion - the demonstration is
+                        // the lesson (the D-619/D-647 discipline), never at the settings switch.
+                        maybeArmFeatureTip(
+                            FeatureTipId.DOUBLE_SPACE_PERIOD,
+                            getString(R.string.d670_tip_double_space_period_chip)
+                        )
+                    } else {
+                        // D-416: an explicit Space right after sentence punctuation needs no special handling any
+                        // more - nothing was physically inserted for the deferred model to double up on, so this
+                        // is simply an ordinary Space press (formerly D-262's own empty-delimiter special case).
+                        finalizeAndCommit(ic, " ", inferred)
+                        // D-670: this just-written space arms the gesture's window - it is the valid
+                        // "first space" a fast second press converts.
+                        lastSpaceWriteTime = now
+                    }
                 }
                 
                 KeyCode.ENTER -> handleEnter(ic)
@@ -4852,8 +4938,10 @@ class AdaptKeyService : InputMethodService() {
         // D-489: a long-press is its own intent (Caps Lock on Shift, a sign flip or symbol commit on a CHAR
         // key, a layer switch on SYMBOL) and breaks G-05's double-tap pair exactly like any other keystroke
         // on a non-Shift key - a Shift tap followed by a long-press followed by another quick tap must not
-        // toggle the word's case.
+        // toggle the word's case. D-670: the same applies to the double-space window - a long-press is a
+        // keystroke on another key.
         lastShiftTime = 0L
+        lastSpaceWriteTime = 0L
         when (key.code) {
             KeyCode.CHAR -> {
                 if (key.char == SymbolLayout.MINUS_SIGN) {
@@ -5121,6 +5209,9 @@ class AdaptKeyService : InputMethodService() {
         }
         notifySuggestionAccepted(pending.word)
         pendingSuggestionSpace = trailingSpace.isNotEmpty()
+        // D-670: this just-written trailing space is a valid "first space" of the double-space
+        // gesture - a fast Space press right after it converts it (see DoubleSpacePeriodPolicy).
+        if (trailingSpace.isNotEmpty()) noteSpaceWritten()
         suppressNextReclaimSpaceReset = true
         diag(
             "AdaptKeyGlide",
@@ -5638,8 +5729,9 @@ class AdaptKeyService : InputMethodService() {
     private fun handleLongPressAlternative(key: Key, alternative: String) {
         val ic = currentInputConnection ?: return
         // D-489: committing a popup alternative is a keystroke on another key - it breaks G-05's double-tap
-        // pair the same way an ordinary handleKey() press does.
+        // pair the same way an ordinary handleKey() press does. D-670: and the double-space window with it.
         lastShiftTime = 0L
+        lastSpaceWriteTime = 0L
         clearUndo()
         commitLongPressSymbol(ic, alternative, key.code)
     }
@@ -6547,6 +6639,10 @@ class AdaptKeyService : InputMethodService() {
         }
         pendingMergeChar = null
         pendingSuggestionSpace = false
+        // D-670: the selection gesture also breaks the double-space window - it is a caret
+        // interaction, not typing, and the keystroke that acts on the selection must not see a
+        // still-armed "first space" from before the selection was made.
+        lastSpaceWriteTime = 0L
         clearUndo()
         ic.commitText("", 1)
     }
@@ -9620,6 +9716,17 @@ class AdaptKeyService : InputMethodService() {
     }
     
     /**
+     * D-670: records that a space was just written into the document by one of the app's own commit
+     * paths - the "first space" of the double-space → period gesture. Called from the ordinary Space
+     * branch and from the chip/glide acceptance paths that commit a suggestionTrailingSpace; the
+     * window it opens is `settings.doubleTapDelayMs` (G-05's shared slider), and every break site
+     * listed on [lastSpaceWriteTime]'s own KDoc zeroes it.
+     */
+    private fun noteSpaceWritten() {
+        lastSpaceWriteTime = SystemClock.uptimeMillis()
+    }
+
+    /**
      * D-560/D-561: the shared arming seam behind every [maybeArm*Tip] helper - store check fresh
      * at the trigger moment (the overview page's reset works without a restart), one-active rule
      * via [FeatureTips.arm], and the persistence write exactly at arming (the first display,
@@ -11393,6 +11500,9 @@ class AdaptKeyService : InputMethodService() {
                 // onUpdateSelection echo must not reset that flag (D-123's reclaim guard), and the
                 // next word gets the sentence-start shift treatment.
                 pendingSuggestionSpace = trailingSpace.isNotEmpty()
+                // D-670: this just-written trailing space is a valid "first space" of the double-space
+                // gesture - a fast Space press right after it converts it (see DoubleSpacePeriodPolicy).
+                if (trailingSpace.isNotEmpty()) noteSpaceWritten()
                 suppressNextReclaimSpaceReset = true
                 armShiftForNextWord(ic)
                 clearSuggestions()
@@ -11479,6 +11589,9 @@ class AdaptKeyService : InputMethodService() {
                 // it - only when a space was actually added above; a pre-existing one mid-text is real
                 // document content, not ours to eat.
                 pendingSuggestionSpace = trailingSpace.isNotEmpty()
+                // D-670: and the same just-written trailing space is a valid "first space" of the
+                // double-space gesture - a fast Space press right after it converts it.
+                if (trailingSpace.isNotEmpty()) noteSpaceWritten()
                 // D-123: this commitText() above will generate its own onUpdateSelection callback shortly,
                 // which - composing already empty by then - calls reclaimWordAtCaret(); guard it against
                 // clearing the flag just armed, since that callback is only the echo of this very commit,
@@ -11516,6 +11629,9 @@ class AdaptKeyService : InputMethodService() {
                 undoRawCorrection = null
                 showNextWordPredictions()
                 pendingSuggestionSpace = trailingSpace.isNotEmpty()
+                // D-670: a valid "first space" of the double-space gesture, exactly like the
+                // ordinary chip acceptance above.
+                if (trailingSpace.isNotEmpty()) noteSpaceWritten()
                 suppressNextReclaimSpaceReset = true
                 armShiftForNextWord(ic)
             }
@@ -11540,6 +11656,9 @@ class AdaptKeyService : InputMethodService() {
                 notifySuggestionAccepted(item.word)
                 showNextWordPredictions()
                 pendingSuggestionSpace = trailingSpace.isNotEmpty()
+                // D-670: a valid "first space" of the double-space gesture, exactly like the
+                // ordinary chip acceptance above.
+                if (trailingSpace.isNotEmpty()) noteSpaceWritten()
                 suppressNextReclaimSpaceReset = true
                 armShiftForNextWord(ic)
             }
@@ -11686,6 +11805,9 @@ class AdaptKeyService : InputMethodService() {
                     closeHyphenChainOnTap(pending.word, openHyphenChain)
                     notifySuggestionAccepted(pending.word)
                     pendingSuggestionSpace = trailingSpace.isNotEmpty()
+                    // D-670: this just-written trailing space is a valid "first space" of the
+                    // double-space gesture - a fast Space press right after it converts it.
+                    if (trailingSpace.isNotEmpty()) noteSpaceWritten()
                     suppressNextReclaimSpaceReset = true
                     diag(
                         "AdaptKeyGlide",
@@ -11735,6 +11857,9 @@ class AdaptKeyService : InputMethodService() {
                         // below renders the ordinary bar).
                         timeCompletionItems = null
                         pendingSuggestionSpace = trailingSpace.isNotEmpty()
+                        // D-670: a valid "first space" of the double-space gesture, exactly like the
+                        // ordinary chip acceptance above.
+                        if (trailingSpace.isNotEmpty()) noteSpaceWritten()
                         suppressNextReclaimSpaceReset = true
                         showNextWordPredictions()
                         armShiftForNextWord(ic)
