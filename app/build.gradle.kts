@@ -1110,8 +1110,14 @@ android {
         // chip surviving spaces/whitespace-backspaces behind it, ÷0/∞/NaN as the error chip,
         // nothing learned, no setting. One version bump for the whole round; the APK follows this
         // commit. Push rides the user's explicit instruction.
-        versionCode = 741
-        versionName = "1.5.56"
+        // D-675 (the incognito diagnostics opt-in, 2026-12-22): the diagnostics settings page gains
+        // the explicit incognito-recording switch (C-30, default OFF) gating the diag choke point
+        // beside D-150's password exclusion - the reviewer-facing inversion of D-669's F3 call - and
+        // the incognito toggle's glyph swaps 🕶 -> 🕵️ on the device feedback (the three-dots
+        // misread). One version bump for the whole round; the APK follows this commit. Push rides
+        // the user's explicit instruction.
+        versionCode = 742
+        versionName = "1.5.57"
         // The qwen3-model-transfer round (M1/M5): the abiFilters now scope the app's OWN native library
         // (libadaptkey_llm.so, the llama.cpp runtime) - keep only the ABIs real phones use (arm64 +
         // 32-bit arm). Device testing of tier 3 therefore needs an arm device, not an x86_64 emulator.
