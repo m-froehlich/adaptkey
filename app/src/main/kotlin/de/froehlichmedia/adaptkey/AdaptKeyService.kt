@@ -127,6 +127,8 @@ import de.froehlichmedia.adaptkey.keyboard.NavigationModeReader
 import de.froehlichmedia.adaptkey.keyboard.PanelNavigation
 import de.froehlichmedia.adaptkey.keyboard.ExtraRowView
 import de.froehlichmedia.adaptkey.keyboard.HapticTier
+import de.froehlichmedia.adaptkey.keyboard.CalculatorLocale
+import de.froehlichmedia.adaptkey.keyboard.MathTerm
 import de.froehlichmedia.adaptkey.keyboard.SignFlip
 import de.froehlichmedia.adaptkey.keyboard.SpaceUpdateMarker
 import de.froehlichmedia.adaptkey.keyboard.SymbolLayout
@@ -1127,6 +1129,17 @@ class AdaptKeyService : InputMethodService() {
     // clearSuggestions(), by refreshSuggestions()'s entry (ordinary typing always wins), and by the tap
     // branch once a chip is accepted; re-set on every digit-commit gate re-evaluation.
     private var timeCompletionItems: List<SuggestionController.DisplayItem>? = null
+    
+    // D-674: the calculator evaluation chip's one alive state - the anchored term plus its
+    // result (formatted) or its error message; null when no chip is armed. Every render and
+    // every tap re-derives the anchor from the live document (MathTerm.anchor) - this field
+    // carries no caret positions, it is dead by derivation, never by a stored position.
+    private var calcEvalChip: CalcEvalChip? = null
+    
+    /** D-674: see [calcEvalChip]. [formatted] is null exactly when this is the error chip
+     * ([errorText] carries the localized message, ÷0/∞/NaN); a result chip carries [formatted]
+     * and no error text. */
+    private class CalcEvalChip(val term: String, val formatted: String?, val errorText: String?)
     // The token's pipeline as of the latest hot dispatch, reused by the deferred pass for the same input.
     private var lastPipelineSnapshot: PipelineSnapshot? = null
     private var lastPipelineInput: String? = null
@@ -7072,6 +7085,14 @@ class AdaptKeyService : InputMethodService() {
             if (atTokenEnd && raw in SENTENCE_PUNCTUATION) {
                 armShiftForNextWord(ic)
             }
+            // D-674: the calculator evaluation. The '=' itself always committed verbatim above
+            // (nothing is ever withheld); now the term boundary before the caret is walked,
+            // parsed and evaluated, and a valid result arms the additive chip. Reaching here
+            // means the field passed this function's own login/URL/no-suggestions gate; the
+            // remaining gates (password field) live inside the call.
+            if (raw == '=') {
+                showCalcEvalChip()
+            }
         } finally {
             ic.endBatchEdit()
         }
@@ -7188,7 +7209,11 @@ class AdaptKeyService : InputMethodService() {
             // whitespace, D-376 needs the trailing "km/", D-657 needs the run itself at the very end -
             // so at most one of the three can ever fire for one lookback.
             val beforeCursor = ic.getTextBeforeCursor(TIME_LOOKBACK, 0)
-            if (beforeCursor == null || (!showTimeSuggestion(beforeCursor) && !showSpeedUnitSuggestion(beforeCursor) && !showTimeCompletionSuggestion(beforeCursor))) {
+            // D-674: the calculator chip rides this chain as the fourth sibling - a delimiter
+            // commit behind an anchored "=" must re-assert (never clear) the alive chip, because
+            // a Space typed behind the "=" keeps it alive by explicit design. It reads its own
+            // wider lookback, so the shared 16-char read below stays untouched.
+            if (beforeCursor == null || (!showCalcEvalChip() && !showTimeSuggestion(beforeCursor) && !showSpeedUnitSuggestion(beforeCursor) && !showTimeCompletionSuggestion(beforeCursor))) {
                 clearSuggestions()
             }            // A standalone letter-ambiguous space is a spurious space the next token may merge back onto.
             pendingMergeChar = spaceInferred
@@ -9849,6 +9874,26 @@ class AdaptKeyService : InputMethodService() {
         // chip); no run at all drops the state and falls through to the ordinary pipeline, which renders
         // the bar the position actually deserves. This also covers the caret-moved-elsewhere staleness
         // (the chips follow or leave with the caret's own lookback) and the G-02 word-delete swipe.
+        // D-674: the calculator chip's takeover re-assertion, the D-657 shape: every render
+        // re-derives the anchor from the live document - whitespace typed behind the "=" and
+        // whitespace-only backspaces keep the chip alive (the label re-renders with the live
+        // whitespace run), while a non-whitespace keystroke, a backspace past the "=", a caret
+        // move away or a field change kills it. A dead chip falls through to the ordinary
+        // pipeline; the tap has its own fresh re-derivation, so a stale render can never commit.
+        calcEvalChip?.let { chip ->
+            val ic = currentInputConnection
+            val anchor = if (ic == null || loginFieldKind != LoginFieldKind.NONE || urlMode || noSuggestionsField || isPasswordField) {
+                null
+            } else {
+                ic.getTextBeforeCursor(MathTerm.LOOKBACK, 0)?.toString()?.let { MathTerm.anchor(it, chip.term) }
+            }
+            if (anchor == null) {
+                calcEvalChip = null
+            } else {
+                renderCalcEvalChip(chip, anchor)
+                return
+            }
+        }
         timeCompletionItems?.let { items ->
             val ic = currentInputConnection
             val fresh = if (ic == null || loginFieldKind != LoginFieldKind.NONE || urlMode || noSuggestionsField || isPasswordField) {
@@ -10181,6 +10226,7 @@ class AdaptKeyService : InputMethodService() {
         lastCapProposal = null
         pendingAmbiguousCasingChips = emptyList()
         timeCompletionItems = null
+        calcEvalChip = null
         setSuggestionBarItems(emptyList())
         // D-50: keep the (now empty) bar visible rather than hiding it.
         suggestionBar?.visibility = View.VISIBLE
@@ -10690,6 +10736,81 @@ class AdaptKeyService : InputMethodService() {
         return true
     }
     
+    /**
+     * D-674: the calculator evaluation chip (plan `calculator-evaluation.md`) — armed by the
+     * committed `=` ([handlePunctuationDelimiter]'s own tail) and re-asserted as the delimiter
+     * chain's fourth sibling, so a Space typed behind the `=` re-asserts the alive chip instead
+     * of clearing it into [clearSuggestions]. One function for both shapes: with a live chip the
+     * anchor is re-derived ([MathTerm.anchor] — whitespace kept, everything else kills), with
+     * none the lookback must end with the just-committed `=` and a term with math intent
+     * ([MathTerm.evaluate]). Field gates mirror [showTimeCompletionSuggestion]'s own set plus
+     * the password field (D-650's hygiene: a password field never shows content-derived chips;
+     * the `=` itself committed verbatim regardless). No chip is ever an error: an unparseable
+     * term keeps the verbatim `=` and shows nothing; only a parseable ÷0/∞/NaN term shows the
+     * localized error chip.
+     *
+     * @return true when the bar now shows the chip
+     */
+    private fun showCalcEvalChip(): Boolean {
+        if (loginFieldKind != LoginFieldKind.NONE || urlMode || noSuggestionsField || isPasswordField) {
+            calcEvalChip = null
+            return false
+        }
+        val ic = currentInputConnection
+        val before = ic?.getTextBeforeCursor(MathTerm.LOOKBACK, 0)?.toString()
+        if (ic == null || before == null) {
+            calcEvalChip = null
+            return false
+        }
+        val existing = calcEvalChip
+        if (existing != null) {
+            val anchor = MathTerm.anchor(before, existing.term)
+            if (anchor == null) {
+                calcEvalChip = null
+                return false
+            }
+            renderCalcEvalChip(existing, anchor)
+            return true
+        }
+        val decimalSeparator = CalculatorLocale.resolve(resources.configuration.locales.get(0)).decimalSeparator
+        val evaluation = MathTerm.evaluate(before, decimalSeparator) ?: return false
+        val chip = if (evaluation.formatted != null) {
+            CalcEvalChip(evaluation.term, evaluation.formatted, null)
+        } else {
+            CalcEvalChip(evaluation.term, null, getString(R.string.d674_calc_not_computable))
+        }
+        calcEvalChip = chip
+        renderCalcEvalChip(chip, MathTerm.anchor(before, chip.term)!!)
+        return true
+    }
+    
+    /**
+     * D-674: renders the chip for [chip] at [anchor] — the insertion preview with the live
+     * whitespace run mirrored into the label ("=46", "= 46", "=  46"), or the error message.
+     * Re-rendering on every alive render is what keeps the label truthful while the user types
+     * or removes spaces behind the `=`.
+     */
+    private fun renderCalcEvalChip(chip: CalcEvalChip, anchor: MathTerm.Anchor) {
+        val label = if (chip.errorText != null) {
+            chip.errorText
+        } else {
+            // The preview mirrors the actual insertion: the typed whitespace run as-is, or the
+            // mirrored one space when none sits behind the '=' yet.
+            val gap = if (anchor.whitespace.isNotEmpty()) anchor.whitespace else anchor.insertionPrefix
+            "=$gap${chip.formatted}"
+        }
+        setSuggestionBarItems(
+            listOf(
+                SuggestionController.DisplayItem(
+                    text = label,
+                    kind = SuggestionController.Kind.CALC_EVAL,
+                    word = chip.formatted ?: ""
+                )
+            )
+        )
+        suggestionBar?.visibility = View.VISIBLE
+    }
+    
     
     /**
      * D-140: what [learnWord] actually did for one word, so a later A-07 undo can reverse exactly that
@@ -10849,6 +10970,14 @@ class AdaptKeyService : InputMethodService() {
         // unlearnable word produces, so the A-07 undo machinery downstream sees a shape it already
         // handles; nothing here ever armed a chip or a pending count.
         if (learningSuppressed) {
+            return LearnRecord(word ?: "", previousWord, previousPreviousWord, LearnOutcome.SKIPPED)
+        }
+        // D-674: the calculator grammar's own function/angle words never learn - a term like
+        // "sin30" commits through the ordinary delimiter path, and a bare "sin"/"rad"/"log"
+        // typed while composing it is a letters-only token that would otherwise learn. Nothing
+        // from a term ever reaches the stores (the plan's fixed promise); the capitalised
+        // German "Rad" is unaffected - the set is case-sensitive exactly like the segmentation.
+        if (word in MathTerm.FUNCTION_TOKENS) {
             return LearnRecord(word ?: "", previousWord, previousPreviousWord, LearnOutcome.SKIPPED)
         }
         // Adaptive learning: only learn pure word-character tokens of at least MIN_LEARN_LENGTH (D-247;
@@ -11362,6 +11491,11 @@ class AdaptKeyService : InputMethodService() {
         if (learningSuppressed) {
             return false
         }
+        // D-674: the same calculator-word lockout as learnWord()'s - the authoritative path
+        // (undo-relearn, fusion fragments) must not bypass it either.
+        if (word in MathTerm.FUNCTION_TOKENS) {
+            return false
+        }
         word?.let { dictionaryWriter.awaitWritesTouching(it) }
         if (word.isNullOrEmpty() || !isLearnableWord(word) ||
             dictionaryStore.isBlacklisted(word) || dictionaryStore.isCasingBlacklisted(word)
@@ -11870,6 +12004,30 @@ class AdaptKeyService : InputMethodService() {
                         suppressNextReclaimSpaceReset = true
                         showNextWordPredictions()
                         armShiftForNextWord(ic)
+                    }
+                }
+            }
+            
+            // D-674: the calculator chip's tap inserts the formatted result right after the
+            // committed '=', honoring the whitespace the user typed behind it (the mirror rule
+            // lives in MathTerm.anchor). The anchor is re-derived fresh from the lookback - a
+            // stale render can never commit. Nothing is learned and no A-07 window arms: the
+            // insertion is plain committed text, deletable by ordinary backspace. The error chip
+            // (÷0/∞/NaN) is informational: a tap dismisses it and the text stays untouched.
+            SuggestionController.Kind.CALC_EVAL -> {
+                val chip = calcEvalChip
+                if (chip != null) {
+                    val anchor = ic.getTextBeforeCursor(MathTerm.LOOKBACK, 0)?.toString()
+                        ?.let { MathTerm.anchor(it, chip.term) }
+                    if (anchor == null) {
+                        calcEvalChip = null
+                    } else if (chip.formatted == null) {
+                        calcEvalChip = null
+                        showNextWordPredictions()
+                    } else {
+                        ic.commitText(anchor.insertionPrefix + chip.formatted, 1)
+                        calcEvalChip = null
+                        showNextWordPredictions()
                     }
                 }
             }

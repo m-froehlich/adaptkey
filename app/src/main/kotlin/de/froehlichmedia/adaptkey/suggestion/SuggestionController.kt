@@ -164,6 +164,19 @@ class SuggestionController(private val config: SuggestionConfig) {
          * in the host's stale-bar set: it acts on the favorites store, not on composing text. */
         FAVORITE_DELETE,
         
+        /** D-674: the calculator evaluation chip - the one additive chip a committed `=` arms.
+         * [DisplayItem.text] shows the insertion preview ("= 46", the whitespace mirrored) or,
+         * for a ÷0/∞/NaN term, the localized error message; [DisplayItem.word] carries the
+         * formatted result for the tap (empty on the error chip: informational, a tap only
+         * dismisses). Built and pushed directly to the suggestion bar by the service, bypassing
+         * [update]/[displayed] like every pinned special chip, deliberately NOT in the host's
+         * stale-bar set (it acts on committed text, never composing) and re-derived from the
+         * live document at every render and every tap ([MathTerm.anchor]) - a stale chip can
+         * never commit. The tap inserts the result right after the committed `=`, honoring the
+         * whitespace the user typed behind it; nothing is ever withheld (the `=` itself always
+         * committed verbatim) and nothing learns. */
+        CALC_EVAL,
+        
         /** D-559/D-562: the feature-tip takeover chip - the suggestion bar's once-per-feature "look
          * what the app can do" announcement (first entry: the D-559 autocorrect tip), shown after the
          * install's first still-unannounced silent correction. Built by the service from the tip's
