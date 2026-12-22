@@ -164,6 +164,7 @@
     <string name="d670_double_space_period_title">Dubbelmellanslag ger punkt</string>
     <string name="d670_double_space_period_summary">Två snabba mellanslag i slutet av ett ord gör det första till en punkt - nästa ord börjar med stor bokstav, som alltid. Ett backspace tar bort punkten igen. Använder dubbeltryckningsfördröjningen ovan som fönster.</string>
     <string name="d670_tip_double_space_period_chip">✨ Två snabba mellanslag gjorde en punkt - tryck för att dölja.</string>
+    <string name="d674_calc_not_computable">Kan inte beräknas</string>
     <string name="d507_combined_key_title">Kombinerad tangent (!?#/Emoji)</string>
     <string name="d507_combined_key_summary">Vad den kombinerade tangenten i nedersta raden gör: gå till sidan med specialtecken (!?#), öppna emoji-panelen eller ingenting - tangenten försvinner och dess plats förblir tom (D-507).</string>
     <string name="d555_emoji_key_title">Emoji-tangent</string>

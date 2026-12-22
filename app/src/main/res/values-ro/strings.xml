@@ -164,6 +164,7 @@
     <string name="d670_double_space_period_title">Spațiul dublu pune punct</string>
     <string name="d670_double_space_period_summary">Două spații rapide la sfârșitul unui cuvânt transformă primul în punct - cuvântul următor începe cu majusculă, ca întotdeauna. Un Backspace retrage punctul. Folosește ca fereastră întârzierea de dublă atingere de mai sus.</string>
     <string name="d670_tip_double_space_period_chip">✨ Două spații rapide au pus un punct - atinge pentru a ascunde.</string>
+    <string name="d674_calc_not_computable">Nu poate fi calculat</string>
     <string name="d507_combined_key_title">Tastă combinată (!?#/Emoji)</string>
     <string name="d507_combined_key_summary">Ce face tasta combinată din rândul de jos: trecerea la pagina de caractere speciale (!?#), deschiderea panoului de emoji sau nimic - tasta dispare, iar locul ei rămâne gol (D-507).</string>
     <string name="d555_emoji_key_title">Tastă emoji</string>

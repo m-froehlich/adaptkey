@@ -228,6 +228,7 @@
     <string name="d670_double_space_period_title">Double-space makes a period</string>
     <string name="d670_double_space_period_summary">Two fast Spaces at the end of a word turn the first one into a sentence period - the next word starts capitalised, as always. One Backspace removes the period again. Uses the double-tap delay above as its window.</string>
     <string name="d670_tip_double_space_period_chip">✨ Two fast Spaces just made a period - tap to dismiss.</string>
+    <string name="d674_calc_not_computable">Can\'t compute this</string>
     <string name="d507_combined_key_title">Combined key (!?#/Emoji)</string>
     <string name="d507_combined_key_summary">What the combined key in the bottom row does: jump to the special-characters page (!?#), open the emoji panel, or nothing - the key disappears and its slot stays empty (D-507).</string>
     <string name="d555_emoji_key_title">Emoji key</string>

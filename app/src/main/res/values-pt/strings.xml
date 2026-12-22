@@ -164,6 +164,7 @@
     <string name="d670_double_space_period_title">O espaço duplo faz um ponto</string>
     <string name="d670_double_space_period_summary">Dois espaços rápidos no fim de uma palavra transformam o primeiro em ponto final - a palavra seguinte começa com maiúscula, como sempre. Um Backspace remove o ponto. Usa o atraso de toque duplo acima como janela.</string>
     <string name="d670_tip_double_space_period_chip">✨ Dois espaços rápidos fizeram um ponto - toque para ocultar.</string>
+    <string name="d674_calc_not_computable">Não é possível calcular</string>
     <string name="d507_combined_key_title">Tecla combinada (!?#/Emoji)</string>
     <string name="d507_combined_key_summary">O que a tecla combinada da fileira inferior faz: ir para a página de caracteres especiais (!?#), abrir o painel de emojis ou nada - a tecla desaparece e o seu espaço fica vazio (D-507).</string>
     <string name="d555_emoji_key_title">Tecla de emoji</string>

@@ -164,6 +164,7 @@
     <string name="d670_double_space_period_title">Il doppio spazio fa il punto</string>
     <string name="d670_double_space_period_summary">Due spazi rapidi alla fine di una parola trasformano il primo in un punto fermo - la parola successiva inizia con la maiuscola, come sempre. Un Backspace elimina di nuovo il punto. Usa il ritardo del doppio tocco sopra come finestra.</string>
     <string name="d670_tip_double_space_period_chip">✨ Due spazi rapidi hanno fatto un punto - tocca per nascondere.</string>
+    <string name="d674_calc_not_computable">Impossibile da calcolare</string>
     <string name="d507_combined_key_title">Tasto combinato (!?#/Emoji)</string>
     <string name="d507_combined_key_summary">Cosa fa il tasto combinato nella riga inferiore: passare alla pagina dei caratteri speciali (!?#), aprire il pannello delle emoji o niente - il tasto scompare e il suo spazio resta vuoto (D-507).</string>
     <string name="d555_emoji_key_title">Tasto emoji</string>

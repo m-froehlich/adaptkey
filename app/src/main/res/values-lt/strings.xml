@@ -164,6 +164,7 @@
     <string name="d670_double_space_period_title">Dvigubas tarpas padeda tašką</string>
     <string name="d670_double_space_period_summary">Du greiti tarptai žodžio gale paverčia pirmąjį sakinio tašku - kitas žodis, kaip visada, prasideda didžiąja raide. Vienas Backspace vėl pašalina tašką. Naudoja aukščiau esantį dvigubo bakstelėjimo delsą kaip savo langą.</string>
     <string name="d670_tip_double_space_period_chip">✨ Du greiti tarptai padėjo tašką - bakstelėkite, kad paslėptumėte.</string>
+    <string name="d674_calc_not_computable">Nepavyksta apskaičiuoti</string>
     <string name="d507_combined_key_title">Kombinuotas klavišas (!?#/Emoji)</string>
     <string name="d507_combined_key_summary">Ką kombinuotas klavišas apatinėje eilėje daro: perjungimas į specialiųjų simbolių puslapį (!?#), emoji skydelio atvėrimas arba nieko - klavišas išnyksta, o jo vieta lieka tuščia (D-507).</string>
     <string name="d555_emoji_key_title">Emoji klavišas</string>

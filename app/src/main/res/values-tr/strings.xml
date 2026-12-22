@@ -164,6 +164,7 @@
     <string name="d670_double_space_period_title">Çift boşluk nokta yapar</string>
     <string name="d670_double_space_period_summary">Bir kelimenin sonundaki iki hızlı boşluk, ilkinini cümle noktasına dönüştürür - bir sonraki kelime her zamanki gibi büyük harfle başlar. Tek Backspace noktayı geri alır. Pencere olarak yukarıdaki çift dokunma gecikmesini kullanır.</string>
     <string name="d670_tip_double_space_period_chip">✨ İki hızlı boşluk nokta yaptı - gizlemek için dokunun.</string>
+    <string name="d674_calc_not_computable">Hesaplanamıyor</string>
     <string name="d507_combined_key_title">Birleşik tuş (!?#/Emoji)</string>
     <string name="d507_combined_key_summary">Alt sıradaki birleşik tuşun yaptığı şey: özel karakterler sayfasına geçmek (!?#), emoji panelini açmak ya da hiçbir şey - tuş kaybolur ve yeri boş kalır (D-507).</string>
     <string name="d555_emoji_key_title">Emoji tuşu</string>

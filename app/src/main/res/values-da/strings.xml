@@ -164,6 +164,7 @@
     <string name="d670_double_space_period_title">Dobbelt-mellemrum giver punktum</string>
     <string name="d670_double_space_period_summary">To hurtige mellemrum i slutningen af et ord gør det første til et sætningspunktum - det næste ord starter med stort bogstav, som altid. Én backspace fjerner punktummet igen. Bruger dobbelttryk-forsinkelsen ovenfor som sit vindue.</string>
     <string name="d670_tip_double_space_period_chip">✨ To hurtige mellemrum lavede et punktum - tryk for at skjule.</string>
+    <string name="d674_calc_not_computable">Kan ikke beregnes</string>
     <string name="d507_combined_key_title">Kombineret tast (!?#/Emoji)</string>
     <string name="d507_combined_key_summary">Hvad den kombinerede tast i nederste række gør: gå til siden med specialtegn (!?#), åbne emoji-panelet eller intet - tasten forsvinder, og pladsen forbliver tom (D-507).</string>
     <string name="d555_emoji_key_title">Emoji-tast</string>

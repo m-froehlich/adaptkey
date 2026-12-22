@@ -164,6 +164,7 @@
     <string name="d670_double_space_period_title">Dubultā atstarpe liek punktu</string>
     <string name="d670_double_space_period_summary">Divas ātras atstarpes vārda beigās padara pirmo par teikuma punktu - nākamais vārds sākas ar lielo burtu, kā vienmēr. Viens Backspace atkal noņem punktu. Kā savu logu izmanto augšējo dubultpieklikšķu aizkavi.</string>
     <string name="d670_tip_double_space_period_chip">✨ Divas ātras atstarpes lika punktu - pieskarieties, lai paslēptu.</string>
+    <string name="d674_calc_not_computable">Nevar aprēķināt</string>
     <string name="d507_combined_key_title">Apvienotais taustiņš (!?#/Emoji)</string>
     <string name="d507_combined_key_summary">Ko apvienotais taustiņš apakšējā rindā dara: pāreja uz īpašo zīmju lapu (!?#), emocijzīmju paneļa atvēršana vai nekas - taustiņš pazūd un tā vieta paliek tukša (D-507).</string>
     <string name="d555_emoji_key_title">Emocijzīmju taustiņš</string>

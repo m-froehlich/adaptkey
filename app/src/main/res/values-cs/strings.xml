@@ -164,6 +164,7 @@
     <string name="d670_double_space_period_title">Dvojitá mezerník dělá tečku</string>
     <string name="d670_double_space_period_summary">Dvě rychlé mezerníky na konci slova učiní z první tečku věty - další slovo začíná, jako vždy, velkým písmenem. Jedna backspace tečku zase odstraní. Jako okno používá zpoždění dvojitého klepnutí výše.</string>
     <string name="d670_tip_double_space_period_chip">✨ Dvě rychlé mezerníky vytvořily tečku - klepnutím zavřete.</string>
+    <string name="d674_calc_not_computable">Nelze vypočítat</string>
     <string name="d507_combined_key_title">Kombinovaná klávesa (!?#/Emoji)</string>
     <string name="d507_combined_key_summary">Co dělá kombinovaná klávesa v dolní řadě: přechod na stránku speciálních znaků (!?#), otevření panelu emoji nebo nic - klávesa zmizí a její místo zůstane prázdné (D-507).</string>
     <string name="d555_emoji_key_title">Klávesa emoji</string>

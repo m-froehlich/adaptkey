@@ -164,6 +164,7 @@
     <string name="d670_double_space_period_title">Dwiklik ruang buat titik</string>
     <string name="d670_double_space_period_summary">Dua ruang pantas di hujung perkataan menjadikan yang pertama titik ayat - perkataan berikutnya bermula dengan huruf besar, seperti biasa. Satu Backspace membuang titik itu. Menggunakan lengah ketuk dua kali di atas sebagai tetingkapnya.</string>
     <string name="d670_tip_double_space_period_chip">✨ Dua ruang pantas membuat titik - ketuk untuk sorok.</string>
+    <string name="d674_calc_not_computable">Tidak dapat dikira</string>
     <string name="d507_combined_key_title">Kekunci gabungan (!?#/Emoji)</string>
     <string name="d507_combined_key_summary">Apa yang kekunci gabungan dalam baris bawah buat: bertukar ke halaman aksara khas (!?#), membuka panel emoji, atau tiada - kekunci itu hilang dan tempatnya kekal kosong (D-507).</string>
     <string name="d555_emoji_key_title">Kekunci emoji</string>

@@ -164,6 +164,7 @@
     <string name="d670_double_space_period_title">Dubbele spatie maakt een punt</string>
     <string name="d670_double_space_period_summary">Twee snelle spaties aan het eind van een woord maken van de eerste een zinsspunt - het volgende woord begint zoals altijd met een hoofdletter. Eén backspace haalt de punt weer weg. Gebruikt de dubbel-tik-vertraging hierboven als venster.</string>
     <string name="d670_tip_double_space_period_chip">✨ Twee snelle spaties maakten een punt - tik om te verbergen.</string>
+    <string name="d674_calc_not_computable">Kan niet worden berekend</string>
     <string name="d507_combined_key_title">Gecombineerde toets (!?#/Emoji)</string>
     <string name="d507_combined_key_summary">Wat de gecombineerde toets in de onderste rij doet: naar de pagina met speciale tekens gaan (!?#), het emoji-paneel openen of niets - de toets verdwijnt en zijn plek blijft leeg (D-507).</string>
     <string name="d555_emoji_key_title">Emoji-toets</string>

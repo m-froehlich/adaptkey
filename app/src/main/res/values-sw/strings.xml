@@ -164,6 +164,7 @@
     <string name="d670_double_space_period_title">Nafasi mbili huweka nukta</string>
     <string name="d670_double_space_period_summary">Nafasi mbili za haraka mwishoni mwa neno hubadilisha ya kwanza kuwa nukta ya sentensi - neno lijilo linaanza kwa herufi kubwa, kama kawaida. Backspace moja huondoa nukta hiyo. Inatumia ucheleweshaji wa kugusa mara mbili hapo juu kama dirisha lake.</string>
     <string name="d670_tip_double_space_period_chip">✨ Nafasi mbili za haraka zimeka nukta - gusa kuficha.</string>
+    <string name="d674_calc_not_computable">Haiwezi kuhesabiwa</string>
     <string name="d507_combined_key_title">Kitufe cha pamoja (!?#/Emoji)</string>
     <string name="d507_combined_key_summary">Kitufe cha pamoja kwenye safu ya chini kinafanya nini: kwenda ukurasa wa alama maalum (!?#), kufungua paneli ya emoji, au hakuna - kitufe kinatoweka na nafasi yake inabaki wazi (D-507).</string>
     <string name="d555_emoji_key_title">Kitufe cha emoji</string>

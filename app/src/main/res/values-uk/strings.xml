@@ -164,6 +164,7 @@
     <string name="d670_double_space_period_title">Подвійний пробіл ставить крапку</string>
     <string name="d670_double_space_period_summary">Два швидкі пробіли в кінці слова перетворюють перший на крапку речення - наступне слово, як завжди, починається з великої літери. Один Backspace прибирає крапку. Вікном слугує затримка подвійного натискання вище.</string>
     <string name="d670_tip_double_space_period_chip">✨ Два швидкі пробіли поставили крапку - торкніться, щоб сховати.</string>
+    <string name="d674_calc_not_computable">Неможливо обчислити</string>
     <string name="d507_combined_key_title">Комбінована клавіша (!?#/Емодзі)</string>
     <string name="d507_combined_key_summary">Що робить комбінована клавіша в нижньому ряду: перехід на сторінку спеціальних символів (!?#), відкриття панелі емодзі або нічого - клавіша зникає, а її місце залишається порожнім (D-507).</string>
     <string name="d555_emoji_key_title">Клавіша емодзі</string>

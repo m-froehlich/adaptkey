@@ -164,6 +164,7 @@
     <string name="d670_double_space_period_title">İkiqat boşluq nöqtə qoyur</string>
     <string name="d670_double_space_period_summary">Sözün sonundaki iki sürətli boşluq birincisini cümlə nöqtəsinə çevirir - növbəti söz həmişəki kimi böyük hərf ilə başlayır. Bir Backspace nöqtəni geri alır. Pəncərə kimi yuxarıdakı ikiqat toxunma gecikməsini istifadə edir.</string>
     <string name="d670_tip_double_space_period_chip">✨ İki sürətli boşluq nöqtə qoydu - gizlətmək üçün toxunun.</string>
+    <string name="d674_calc_not_computable">Hesablamaq mümkün deyil</string>
     <string name="d507_combined_key_title">Birləşdirilmiş düymə (!?#/Emoji)</string>
     <string name="d507_combined_key_summary">Aşağı sıradakı birləşdirilmiş düymə nə edir: xüsusi işarələr səhifəsinə keçid (!?#), emoji panelını açmaq və ya heç nə - düymə yox olur və yeri boş qalır (D-507).</string>
     <string name="d555_emoji_key_title">Emoji düyməsi</string>

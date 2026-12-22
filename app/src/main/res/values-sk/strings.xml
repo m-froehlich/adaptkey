@@ -164,6 +164,7 @@
     <string name="d670_double_space_period_title">Dvojitá medzerník robí bodku</string>
     <string name="d670_double_space_period_summary">Dva rýchle medzerníky na konci slova urobia z prvej bodku vety - ďalšie slovo začína, ako vždy, veľkým písmenom. Jedna backspace bodku zas odstráni. Ako okno používa oneskorenie dvojitého klepnutia vyššie.</string>
     <string name="d670_tip_double_space_period_chip">✨ Dva rýchle medzerníky urobili bodku - klepnutím skryjete.</string>
+    <string name="d674_calc_not_computable">Nie je možné vypočítať</string>
     <string name="d507_combined_key_title">Kombinovaná klávesa (!?#/Emoji)</string>
     <string name="d507_combined_key_summary">Čo robí kombinovaná klávesa v dolnom rade: prechod na stránku špeciálnych znakov (!?#), otvorenie panela emoji alebo nič - klávesa zmizne a jej miesto zostane prázdne (D-507).</string>
     <string name="d555_emoji_key_title">Klávesa emoji</string>

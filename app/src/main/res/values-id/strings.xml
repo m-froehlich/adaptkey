@@ -164,6 +164,7 @@
     <string name="d670_double_space_period_title">Spasi ganda membuat titik</string>
     <string name="d670_double_space_period_summary">Dua spasi cepat di akhir kata mengubah yang pertama menjadi titik kalimat - kata berikutnya dimulai dengan huruf besar, seperti biasa. Satu Backspace menghapus titiknya lagi. Memakai jeda ketuk ganda di atas sebagai jendelanya.</string>
     <string name="d670_tip_double_space_period_chip">✨ Dua spasi cepat membuat titik - ketuk untuk menyembunyikan.</string>
+    <string name="d674_calc_not_computable">Tidak dapat dihitung</string>
     <string name="d507_combined_key_title">Tombol gabungan (!?#/Emoji)</string>
     <string name="d507_combined_key_summary">Apa yang dilakukan tombol gabungan di baris bawah: beralih ke halaman karakter khusus (!?#), membuka panel emoji, atau tidak sama sekali - tombolnya hilang dan tempatnya tetap kosong (D-507).</string>
     <string name="d555_emoji_key_title">Tombol emoji</string>

@@ -164,6 +164,7 @@
     <string name="d670_double_space_period_title">A dupla szóköz pontot tesz</string>
     <string name="d670_double_space_period_summary">Két gyors szóköz a szó végén az elsőt mondatvégi ponttá alakítja - a következő szó mindig nagybetűvel kezdődik. Egy backspace visszaveszi a pontot. A fenti duplaérintés késleltetését használja ablakként.</string>
     <string name="d670_tip_double_space_period_chip">✨ Két gyors szóköz pontot tett - koppintás az elrejtéshez.</string>
+    <string name="d674_calc_not_computable">Nem számítható ki</string>
     <string name="d507_combined_key_title">Kombinált billentyű (!?#/Emoji)</string>
     <string name="d507_combined_key_summary">Mit tesz az alsó sorban lévő kombinált billentyű: ugrás a speciális karakterek oldalára (!?#), az emoji-panel megnyitása vagy semmi - a billentyű eltűnik, a helye üresen marad (D-507).</string>
     <string name="d555_emoji_key_title">Emoji billentyű</string>

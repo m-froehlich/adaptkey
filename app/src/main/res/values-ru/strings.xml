@@ -164,6 +164,7 @@
     <string name="d670_double_space_period_title">Двойной пробел ставит точку</string>
     <string name="d670_double_space_period_summary">Два быстрых пробела в конце слова превращают первый в точку предложения - следующее слово, как всегда, начинается с заглавной буквы. Один Backspace убирает точку обратно. Окном служит задержка двойного нажатия выше.</string>
     <string name="d670_tip_double_space_period_chip">✨ Два быстрых пробела поставили точку - коснитесь, чтобы скрыть.</string>
+    <string name="d674_calc_not_computable">Невозможно вычислить</string>
     <string name="d507_combined_key_title">Комбинированная клавиша (!?#/Эмодзи)</string>
     <string name="d507_combined_key_summary">Что делает комбинированная клавиша в нижнем ряду: переход на страницу специальных символов (!?#), открытие панели эмодзи или ничего - клавиша исчезает, а её место остаётся пустым (D-507).</string>
     <string name="d555_emoji_key_title">Клавиша эмодзи</string>

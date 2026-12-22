@@ -176,6 +176,7 @@
     <string name="d670_double_space_period_title">Το διπλό κενό βάζει τελεία</string>
     <string name="d670_double_space_period_summary">Δύο γρήγορα κενά στο τέλος μιας λέξης κάνουν το πρώτο τελεία πρότασης - η επόμενη λέξη ξεκινά με κεφαλαίο, όπως πάντα. Ένα backspace αφαιρεί ξανά την τελεία. Χρησιμοποιεί την καθυστέρηση διπλού πατήματος παραπάνω ως παράθυρο.</string>
     <string name="d670_tip_double_space_period_chip">✨ Δύο γρήγορα κενά έβαλαν τελεία - πατήστε για απόκρυψη.</string>
+    <string name="d674_calc_not_computable">Δεν υπολογίζεται</string>
     <string name="d507_combined_key_title">Συνδυασμένο πλήκτρο (!?#/Emoji)</string>
     <string name="d507_combined_key_summary">Τι κάνει το συνδυασμένο πλήκτρο στην κάτω σειρά: μετάβαση στη σελίδα ειδικών χαρακτήρων (!?#), άνοιγμα του πίνακα emoji ή τίποτα - το πλήκτρο εξαφανίζεται και η θέση του μένει κενή (D-507).</string>
     <string name="d555_emoji_key_title">Πλήκτρο emoji</string>

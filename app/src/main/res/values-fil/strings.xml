@@ -164,6 +164,7 @@
     <string name="d670_double_space_period_title">Dobleng espasyo ay gumagawa ng tuldok</string>
     <string name="d670_double_space_period_summary">Dalawang mabilis na espasyo sa dulo ng salita ay ginagawang tuldok ng pangungusap ang una - ang susunod na salita ay nagsisimula sa malaking titik, gaya ng lagi. Isang Backspace ang nag-aalis muli ng tuldok. Ginagamit ang delay ng dobleng tap sa itaas bilang window nito.</string>
     <string name="d670_tip_double_space_period_chip">✨ Dalawang mabilis na espasyo ang gumawa ng tuldok - i-tap para itago.</string>
+    <string name="d674_calc_not_computable">Hindi kayang kalkulahin</string>
     <string name="d507_combined_key_title">Pinagsamang pindutan (!?#/Emoji)</string>
     <string name="d507_combined_key_summary">Ano ang ginagawa ng pinagsamang pindutan sa pinakailalim na hanay: paglipat sa pahina ng mga espesyal na karakter (!?#), pagbukas ng emoji panel, o wala - mawawala ang pindutan at mananatiling bakante ang puwang nito (D-507).</string>
     <string name="d555_emoji_key_title">Emoji key</string>

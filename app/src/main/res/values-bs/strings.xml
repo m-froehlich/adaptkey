@@ -164,6 +164,7 @@
     <string name="d670_double_space_period_title">Dvostruki razmak pravi tačku</string>
     <string name="d670_double_space_period_summary">Dva brza razmaka na kraju riječi pretvaraju prvi u tačku rečenice - sljedeća riječ počinje velikim slovom, kao i uvijek. Jedan Backspace vraća tačku. Koristi kašnjelje dvostrukog dodira iznad kao svoj prozor.</string>
     <string name="d670_tip_double_space_period_chip">✨ Dva brza razmaka napravila su tačku - dodirnite da sakrijete.</string>
+    <string name="d674_calc_not_computable">Nije moguće izračunati</string>
     <string name="d507_combined_key_title">Kombinovani taster (!?#/Emoji)</string>
     <string name="d507_combined_key_summary">Šta kombinovani taster u donjem redu radi: prelazak na stranicu posebnih znakova (!?#), otvaranje panela emojija ili ništa - taster nestane, a njegovo mjesto ostane prazno (D-507).</string>
     <string name="d555_emoji_key_title">Emoji tipka</string>

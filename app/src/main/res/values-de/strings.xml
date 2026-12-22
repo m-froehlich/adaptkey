@@ -176,6 +176,7 @@
     <string name="d670_double_space_period_title">Doppel-Leertaste macht Punkt</string>
     <string name="d670_double_space_period_summary">Zwei schnelle Leertasten am Wortende machen aus der ersten einen Satzpunkt - das nächste Wort beginnt wie immer groß. Ein Backspace nimmt den Punkt zurück. Nutzt die Doppeltipp-Verzögerung oben als Zeitfenster.</string>
     <string name="d670_tip_double_space_period_chip">✨ Zwei schnelle Leertasten haben einen Punkt gemacht - zum Ausblenden tippen.</string>
+    <string name="d674_calc_not_computable">Nicht berechenbar</string>
     <string name="d507_combined_key_title">Kombinierte Taste (!?#/Emoji)</string>
     <string name="d507_combined_key_summary">Was die kombinierte Taste in der unteren Reihe macht: zur Sonderzeichen-Seite springen (!?#), das Emoji-Panel öffnen oder nichts - die Taste verschwindet, ihr Platz bleibt leer (D-507).</string>
     <string name="d555_emoji_key_title">Emoji-Taste</string>

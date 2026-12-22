@@ -164,6 +164,7 @@
     <string name="d670_double_space_period_title">Podwójna spacja daje kropkę</string>
     <string name="d670_double_space_period_summary">Dwie szybkie spacje na końcu słowa zamieniają pierwszą w kropkę zdania - następne słowo, jak zawsze, zaczyna się wielką literą. Jednym Backspace usuniesz kropkę. Jako okno używa opóźnienia podwójnego stuknięcia powyżej.</string>
     <string name="d670_tip_double_space_period_chip">✨ Dwie szybkie spacje dały kropkę - dotknij, aby ukryć.</string>
+    <string name="d674_calc_not_computable">Nie można obliczyć</string>
     <string name="d507_combined_key_title">Klawisz kombinowany (!?#/Emoji)</string>
     <string name="d507_combined_key_summary">Co robi klawisz kombinowany w dolnym rzędzie: przejście na stronę znaków specjalnych (!?#), otwieranie panelu emoji albo nic - klawisz znika, a jego miejsce pozostaje puste (D-507).</string>
     <string name="d555_emoji_key_title">Klawisz emoji</string>
