@@ -33508,3 +33508,14 @@ record-Pfad - der erste Plain-JUnit-Versuch scheiterte am "not mocked", die zwei
 blieben die Blaupause); 2.721 Tests grün in beiden Varianten. Der 742er-Build war bereits
 installiert, daher eigener Nachbesserungs-Slot 1.5.58/743. Commits: (a) Fix + Tests, (b) Bump,
 (c) dieses Addendum. Push rides the user.
+
+
+**§706-Abschluss-Addendum (2026-12-22, später) - GERÄTE-BESTÄTIGT, Thema geschlossen.** Der Nutzer
+bestätigt den 743er-Geräte-Build nach der Nachbesserung: "Perfekt, funktioniert. Bitte abschließen.
+Falls der Plan noch nicht in done ist, gehört er jetzt dort hin." — die Rounde-Checks bestätigt (der
+Schalter unter dem Log-Schalter mit Dependency und Default aus; Schalter aus -> das Inkognito-Feld
+bleibt im Log komplett still, auch die Touch-Stream-Zeilen; Schalter an -> die Zeilen kommen;
+Passwortfelder weiterhin unconditionally draußen; das 🕵️-Icon gerendert). D-675 hat als Mini-Runde
+keinen eigenen Plan - die Runde lebt in der Topics-Zeile, in diesem Abschnitt und im
+Progress-Eintrag; der einzige Inkognito-Plan (D-669, `incognito-flag-compliance.md`) liegt bereits in
+`doc/plan/done/`. Push rides the user.
