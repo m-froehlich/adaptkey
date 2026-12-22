@@ -497,5 +497,7 @@
     <string name="d669_extra_row_incognito">Incognito-tila</string>
     <string name="d89_f50_title">Incognito-kentät eivät opi mitään</string>
     <string name="d89_f50_desc">Kentässä, jonka sovellus merkitsee yksityiseksi - tai jonka merkitset itse lisärivin incognito-kytkimellä - mitään uutta ei opita eikä mitään henkilökohtaista näytetä: ehdotukset tulevat vain mukana tulevista sanakirjoista, kirjoitusprofiilisi ja opitut alueet toimivat tavalliseen tapaan (vain niiden oppiminen pysähtyy), kun taas sanakirjakorjaukset ja offline-miniäly jatkavat toimintaan. Mitään henkilökohtaista ei mene sisään, mitään henkilökohtaista ei tule ulos.</string>
+    <string name="d_diag_incognito_logging_title">Tallenna incognito-kentät</string>
+    <string name="d_diag_incognito_logging_summary">Niin kauan kuin kohdassa on kenttä, jonka sovellus merkitsee yksityiseksi - tai manuaalinen incognito-tilasi - loki ei tallenna mitään, ellei tämä ole päällä. Vain kyseisen tilan vianetsintään; loki pysyy muistissa, laitteella, ja kattaa vain viimeisimmän minuutin. Salasanakentät jätetään aina pois riippumatta tästä.</string>
 </resources>
 

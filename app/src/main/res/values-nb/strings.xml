@@ -497,5 +497,7 @@
     <string name="d669_extra_row_incognito">Inkognitomodus</string>
     <string name="d89_f50_title">Inkognito-felt lærer ingenting</string>
     <string name="d89_f50_desc">I et felt en app merker som privat - eller et du selv merker med inkognito-bryteren i ekstra-raden - læres ingenting nytt, og ingenting personlig vises: forslag kommer utelukkende fra de innebygde ordbøkene, skriveprofilen din og lærte soner fungerer som vanlig (bare læringen settes på pause), mens ordbokskorreksjoner og offline mini-AI fortsatt virker. Ingenting personlig går inn, ingenting personlig kommer ut.</string>
+    <string name="d_diag_incognito_logging_title">Ta opp inkognito-felt</string>
+    <string name="d_diag_incognito_logging_summary">Så lenge et felt en app merker som privat - eller din manuelle inkognito-modus - er i fokus, logger ingenting med mindre dette er på. Kun for feilsøking av den modusen; loggen forblir i minnet, på enheten, og dekker bare det siste minuttet. Passordfelt holdes uansett alltid utenfor.</string>
 </resources>
 

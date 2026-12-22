@@ -559,5 +559,7 @@
     <string name="d669_extra_row_incognito">Inkognito-Modus</string>
     <string name="d89_f50_title">Inkognito-Felder lernen nichts</string>
     <string name="d89_f50_desc">In einem Feld, das eine App als privat markiert - oder das du selbst über den Inkognito-Umschalter in der Extra-Reihe markierst - wird nichts Neues gelernt und nichts Persönliches gezeigt: Vorschläge kommen nur aus den mitgelieferten Wörterbüchern, dein Tipp-Profil und die gelernten Tastenzonen wirken wie gewohnt (nur ihr Lernen pausiert), und die Offline-Mini-KI arbeitet weiter. Nichts Persönliches geht rein, nichts Persönliches kommt raus.</string>
+    <string name="d_diag_incognito_logging_title">Inkognito-Felder aufzeichnen</string>
+    <string name="d_diag_incognito_logging_summary">Solange ein Feld fokussiert ist, das eine App als privat markiert hat - oder dein manueller Inkognito-Modus - zeichnet das Log nichts auf, außer dies ist eingeschaltet. Nur zum Debuggen dieses Modus; das Log bleibt im Arbeitsspeicher, auf dem Gerät, und umfasst nur die letzte Minute. Passwortfelder sind unabhängig davon immer ausgeschlossen.</string>
 </resources>
 

@@ -2720,14 +2720,36 @@ class AdaptKeyService : InputMethodService() {
      * choke point every current and future call site is automatically covered by, rather than trusting each
      * one to remember an individual check. Unconditional - independent of [DiagnosticLog.enabled] and of
      * whether `adb logcat` happens to be attached, since a password must never reach *either* log.
-     * 
+     *
+     * D-675: the same choke point also carries the incognito recording opt-in - while an
+     * incognito-effective field is focused (the platform flag or the manual extra-row toggle), no line
+     * is written unless the user has explicitly switched on `d_diag_incognito_logging` (default OFF,
+     * the reviewer-facing inversion of D-669's F3 call). Like the password exclusion this gates the
+     * whole line stream, not just content-bearing lines - with the switch off, an incognito field
+     * simply produces no log lines at all. The keyboard body's and the bar's own touch-stream lines
+     * (`AdaptKeyTouch`, D-655/D-631) sit outside this gate by their own documented surface-facts
+     * rationale, exactly as they sit outside the password exclusion.
+     *
      * @param tag the logcat tag (also prefixed onto the in-app entry, so both views group the same way)
      * @param message the diagnostic text
      * @param warn true to log at `Log.w` instead of `Log.d` (used for the one entry that is close to a
      *        smoking gun for the D-139 cascade if it ever actually fires)
      */
+    /**
+     * D-675: the single acceptance test both [diag] overloads consult before writing a line - the
+     * D-150 password exclusion, the recording toggle and the D-675 incognito opt-in in one term, so
+     * the three gates can never drift apart. Order matters for the story, not for the boolean: a
+     * password field is excluded even with the incognito switch on (it is never incognito-gated
+     * content that escapes, it is password content that never escapes), and an incognito field is
+     * gated regardless of what the field's own kind is (a flagged USERNAME field learns nothing and
+     * logs nothing either).
+     */
+    private val diagLineAllowed: Boolean
+        get() = DiagnosticLog.active && loginFieldKind != LoginFieldKind.PASSWORD &&
+            (!incognitoEffective || settings.diagnosticLogIncognitoLogging)
+    
     private fun diag(tag: String, message: String, warn: Boolean = false) {
-        if (!DiagnosticLog.active || loginFieldKind == LoginFieldKind.PASSWORD) {
+        if (!diagLineAllowed) {
             return
         }
         if (warn) Log.w(tag, message) else Log.d(tag, message)
@@ -2736,7 +2758,7 @@ class AdaptKeyService : InputMethodService() {
     
     /** [diag] for the per-key call sites: [message] is only built when a line is actually written. */
     private inline fun diag(tag: String, warn: Boolean = false, message: () -> String) {
-        if (DiagnosticLog.active && loginFieldKind != LoginFieldKind.PASSWORD) {
+        if (diagLineAllowed) {
             diag(tag, message(), warn)
         }
     }

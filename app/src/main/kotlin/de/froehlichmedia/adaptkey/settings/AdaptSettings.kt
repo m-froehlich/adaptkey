@@ -226,6 +226,10 @@ data class AdaptSettings(
     val extraSpaceAboveSpaceRowDp: Int = DEFAULT_EXTRA_SPACING_DP,
     val combinedKeyMode: CombinedKeyMode = CombinedKeyMode.DEFAULT,
     val diagnosticLogEnabled: Boolean = false,
+    // D-675: whether the diagnostic log may record while an incognito-effective field (the platform
+    // flag, the manual extra-row toggle) is focused - default OFF, the reviewer-facing opt-in that
+    // revises D-669's F3 call. Password fields stay excluded unconditionally regardless (D-150).
+    val diagnosticLogIncognitoLogging: Boolean = false,
     val pendingBlacklistExpiryDays: Int = DEFAULT_PENDING_BLACKLIST_EXPIRY_DAYS,
     val saveCredentials: Boolean = true,
     val contactsSuggestionsEnabled: Boolean = false,

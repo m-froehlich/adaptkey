@@ -222,6 +222,12 @@ class SettingsMapperTest {
     }
     
     @Test
+    fun `D-675 diagnosticLogIncognitoLogging flag passes through unchanged, defaulting to off`() {
+        assertFalse(SettingsMapper.toAdaptSettings(RawSettings()).diagnosticLogIncognitoLogging)
+        assertTrue(SettingsMapper.toAdaptSettings(RawSettings(diagnosticLogIncognitoLogging = true)).diagnosticLogIncognitoLogging)
+    }
+    
+    @Test
     fun `D-190-D-224 saveCredentials flag passes through unchanged, defaulting to on`() {
         assertTrue(SettingsMapper.toAdaptSettings(RawSettings()).saveCredentials)
         assertFalse(SettingsMapper.toAdaptSettings(RawSettings(saveCredentials = false)).saveCredentials)

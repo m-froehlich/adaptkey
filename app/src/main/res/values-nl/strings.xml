@@ -497,5 +497,7 @@
     <string name="d669_extra_row_incognito">Incognitomodus</string>
     <string name="d89_f50_title">Incognitovelden leren niets</string>
     <string name="d89_f50_desc">In een veld dat een app als privé markeert - of een veld dat je zelf markeert met de incognito-schakelaar in de extra rij - wordt niets nieuws geleerd en wordt niets persoonlijks getoond: suggesties komen uitsluitend uit de ingebouwde woordenboeken, je typprofiel en geleerde zones werken gewoon door (alleen hun leren wordt gepauzeerd), terwijl woordenboekcorrecties en de offline mini-AI gewoon blijven werken. Niets persoonlijks gaat erin, niets persoonlijks komt eruit.</string>
+    <string name="d_diag_incognito_logging_title">Incognitovelden opnemen</string>
+    <string name="d_diag_incognito_logging_summary">Zolang een veld dat een app als privé markeert - of je handmatige incognitomodus - focus heeft, legt het log niets vast tenzij dit aan staat. Alleen om die modus te debuggen; het log blijft in het geheugen, op het apparaat, en omvat alleen de laatste minuut. Wachtwoordvelden blijven onafhankelijk daarvan altijd uitgesloten.</string>
 </resources>
 

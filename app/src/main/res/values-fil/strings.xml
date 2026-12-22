@@ -497,5 +497,7 @@
     <string name="d669_extra_row_incognito">Mode na incognito</string>
     <string name="d89_f50_title">Ang mga incognito field ay walang natututunan</string>
     <string name="d89_f50_desc">Sa field na minamarkahan ng app bilang pribado - o sa markahan mo mismo gamit ang incognito switch sa extra row - walang bagong natutunan at walang personal na ipinapakita: ang mga suhestiyon ay galing lang sa mga kasamang diksyunaryo, ang iyong typing profile at mga natutunang zone ay gumagana gaya ng dati (ang pagkatuto lamang ang humihinto), habang ang mga pagwawasto mula sa diksyunaryo at ang offline mini-AI ay nagpapatuloy. Walang personal na pumapasok, walang personal na lumalabas.</string>
+    <string name="d_diag_incognito_logging_title">I-record ang mga incognito field</string>
+    <string name="d_diag_incognito_logging_summary">Habang nakafokus ang isang field na minamarkahan ng app bilang pribado - o ang manual incognito mode mo - walang itinatala ang log maliban kung naka-on ito. Para lang sa pag-debug ng mode na iyon; ang log ay nananatili sa memorya, sa device, at sumasaklaw lang sa huling isang minuto. Ang mga password field ay palaging hindi kasama anuman ang mangyari.</string>
 </resources>
 

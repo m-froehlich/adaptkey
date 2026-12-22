@@ -66,6 +66,7 @@ data class RawSettings(
      */
     val symbolKeyEnabled: Boolean = true,
     val diagnosticLogEnabled: Boolean = false,
+    val diagnosticLogIncognitoLogging: Boolean = false, // D-675: default off, see AdaptSettings
     val pendingBlacklistExpiryDays: Int = AdaptSettings.DEFAULT_PENDING_BLACKLIST_EXPIRY_DAYS,
     val saveCredentials: Boolean = true,
     val contactsSuggestionsEnabled: Boolean = false,
@@ -405,6 +406,7 @@ object SettingsMapper {
             extraSpaceAboveSpaceRowDp = raw.extraSpaceAboveSpaceRowDp.coerceIn(MIN_EXTRA_SPACING_DP, MAX_EXTRA_SPACING_DP),
             combinedKeyMode = toCombinedKeyMode(raw),
             diagnosticLogEnabled = raw.diagnosticLogEnabled,
+            diagnosticLogIncognitoLogging = raw.diagnosticLogIncognitoLogging,
             pendingBlacklistExpiryDays = raw.pendingBlacklistExpiryDays.coerceIn(MIN_PENDING_BLACKLIST_EXPIRY_DAYS, MAX_PENDING_BLACKLIST_EXPIRY_DAYS),
             saveCredentials = raw.saveCredentials,
             contactsSuggestionsEnabled = raw.contactsSuggestionsEnabled,

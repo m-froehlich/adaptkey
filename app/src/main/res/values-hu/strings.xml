@@ -497,5 +497,7 @@
     <string name="d669_extra_row_incognito">Inkognitó mód</string>
     <string name="d89_f50_title">Az inkognitó mezők nem tanulnak semmit</string>
     <string name="d89_f50_desc">Egy olyan mezőben, amelyet az alkalmazás privátnak jelöl - vagy amelyet a plusz sor inkognito kapcsolójával magad jelölsz meg - semmi új nem tanulódik, és semmi személyes nem jelenik meg: a javaslatok kizárólag a beépített szótárakból érkeznek, a gépelési profilod és a megtanult zónák a szokásos módon működnek (csak a tanulásuk szünetel), miközben a szótári javítások és az offline mini-AI tovább működik. Semmi személyes nem megy be, semmi személyes nem jön ki.</string>
+    <string name="d_diag_incognito_logging_title">Inkognitó mezők rögzítése</string>
+    <string name="d_diag_incognito_logging_summary">Amíg egy olyan mező van fókuszban, amelyet az alkalmazás privátnak jelölt - vagy a kézi inkognitó módja - ez nem aktív, a napló nem rögzít semmit. Csak az adott mód hibakereséséhez; a napló a memóriában, a készüléken marad, és csak az utolsó egy percet fedi le. A jelszómezők ettől függetlenül mindig ki vannak hagyva.</string>
 </resources>
 

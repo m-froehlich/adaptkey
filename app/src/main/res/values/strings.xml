@@ -613,5 +613,7 @@
     <string name="d669_extra_row_incognito">Incognito mode</string>
     <string name="d89_f50_title">Incognito mode</string>
     <string name="d89_f50_desc">In a field an app marks private - or one you mark yourself with the extra row\'s incognito toggle - nothing new is learned and nothing personal is shown: suggestions come from the built-in dictionaries alone, your typing profile and learned key zones keep working as usual (only their learning pauses), and the offline mini-AI keeps working. Nothing personal goes in, nothing personal comes out.</string>
+    <string name="d_diag_incognito_logging_title">Record incognito fields</string>
+    <string name="d_diag_incognito_logging_summary">While a field an app marks private - or your manual incognito mode - is focused, the log records nothing unless this is on. Only for debugging that mode; the log itself stays in memory, on-device, and covers only the last minute. Password fields are always excluded regardless.</string>
 </resources>
 

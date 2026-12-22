@@ -497,5 +497,7 @@
     <string name="d669_extra_row_incognito">Inkognito rejimi</string>
     <string name="d89_f50_title">İnkognito sahələri heç nə öyrənmir</string>
     <string name="d89_f50_desc">Bir tətbiqin şəxsi olaraq işarələdiyi sahədə - və ya əlavə sətirdəki inkognito açarı ilə özünüz işarələdiyinizdə - heç nə yeni öyrənilmir və şəxsi heç nə göstərilmir: təkliflər yalnız daxil olan lüğətlərdən gəlir, yazma profiliniz və öyrənilmiş toxunma zonalarınız adi kimi işləyir (yalnız öyrənmə pasivləşir), oflayn mini-AI isə işləməyə davam edir. Şəxsi heç nə daxil olmur, şəxsi heç nə çıxmır.</string>
+    <string name="d_diag_incognito_logging_title">İnkognito sahələrini yaz</string>
+    <string name="d_diag_incognito_logging_summary">Bir tətbiqin şəxsi olaraq işarələdiyi sahə fokusda olduqda - və ya əl ilə açdığınız inkognito rejimində - bu açıq olmadıqca jurnal heç nə yazmir. Yalnız həmin rejimi sazlamaq üçün; jurnal yaddaşda, cihazda qalır və yalnız son bir dəqiqəni əhatə edir. Parol sahələri nə olursa olsun həmişə istisna olunur.</string>
 </resources>
 

@@ -24,6 +24,16 @@
             android:summary="@string/d_diag_enabled_summary"
             android:defaultValue="false" />
 
+        <!-- D-675: the incognito recording opt-in - default OFF, so incognito-field content reaches
+             the log only on an explicit switch. Dependent on the log switch itself (meaningless while
+             recording is off); password fields stay excluded unconditionally regardless (D-150). -->
+        <SwitchPreferenceCompat
+            android:key="d_diag_incognito_logging"
+            android:dependency="d_diag_enabled"
+            android:title="@string/d_diag_incognito_logging_title"
+            android:summary="@string/d_diag_incognito_logging_summary"
+            android:defaultValue="false" />
+
         <Preference
             android:key="d_diag_log"
             android:title="@string/d_diag_log_title"

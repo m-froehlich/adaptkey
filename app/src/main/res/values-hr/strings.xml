@@ -497,5 +497,7 @@
     <string name="d669_extra_row_incognito">Incognito način rada</string>
     <string name="d89_f50_title">Incognito polja ništa ne uče</string>
     <string name="d89_f50_desc">U polju koje aplikacija označi kao privatno - ili u onom koje sami označite incognito prekidačem u dodatnom retku - ništa novo se ne uči i ništa osobno se ne prikazuje: prijedlozi dolaze samo iz ugrađenih rječnika, vaš profil tipkanja i naučene zone rade kao i obično (pauzira samo njihovo učenje), dok ispravke iz rječnika i offline mini-AI nastavljaju raditi. Ništa osobno ne ulazi, ništa osobno ne izlazi.</string>
+    <string name="d_diag_incognito_logging_title">Snimaj incognito polja</string>
+    <string name="d_diag_incognito_logging_summary">Dok je fokus na polju koje je aplikacija označila kao privatno - ili na vašem ručnom incognito načinu - dnevnik ništa ne snima dok ovo nije uključeno. Samo za otklanjanje pogrešaka tog načina; dnevnik ostaje u memoriji, na uređaju, i pokriva samo posljednju minutu. Polja lozinke ostaju uvijek isključena bez obzira na ovo.</string>
 </resources>
 

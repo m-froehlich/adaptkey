@@ -497,5 +497,7 @@
     <string name="d669_extra_row_incognito">Mod Inkognito</string>
     <string name="d89_f50_title">Medan incognito tidak mempelajari apa-apa</string>
     <string name="d89_f50_desc">Dalam medan yang ditanda peribadi oleh aplikasi - atau yang anda tandakan sendiri dengan suis incognito di baris tambahan - tiada yang baru dipelajari dan tiada yang peribadi ditunjukkan: cadangan datang hanya dari kamus terbina dalam, profil taipan anda dan zon yang dipelajari berfungsi seperti biasa (hanya pembelajarannya dijeda), manakala pembetulan kamus dan mini-AI luar talian terus berfungsi. Tiada yang peribadi masuk, tiada yang peribadi keluar.</string>
+    <string name="d_diag_incognito_logging_title">Rakam medan incognito</string>
+    <string name="d_diag_incognito_logging_summary">Selagi medan yang ditandakan peribadi oleh aplikasi - atau mod incognito manual anda - berfokus, log tidak merakam apa-apa melainkan ini dihidupkan. Hanya untuk menyahpepijat mod tersebut; log kekal dalam memori, pada peranti, dan hanya meliputi satu minit terakhir. Medan kata laluan sentiasa dikecualikan tanpa mengira ini.</string>
 </resources>
 

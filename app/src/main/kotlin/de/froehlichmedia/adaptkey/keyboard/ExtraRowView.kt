@@ -687,7 +687,13 @@ class ExtraRowView @JvmOverloads constructor(
         // glyph precedent as GLIDE_ICON (no asset pipeline, no extra licence); the device list checks the
         // emoji-font rendering, with a vector drawable as the documented fallback if it renders
         // inconsistently across skins.
-        internal const val INCOGNITO_ICON = "🕶"
+        // D-675 (user device feedback, 2026-12-22): 🕶 read as "three dots" at the corner of the eye -
+        // the ellipsis/typing-indicator shape, wrongly suggesting "something is pending here". The icon
+        // swaps to 🕵️ (U+1F575 + VS16, sleuth or spy) - the COMPLETE head with hat, collar and
+        // sunglasses, the figure Firefox/Samsung's private modes draw, one codepoint up from 🕶 in the
+        // same block and part of the D-664 RGI set, so the rendering is a known quantity on device.
+        // D-669's vector-fallback note carries over unchanged.
+        internal const val INCOGNITO_ICON = "🕵️"
         // D-142: three reverse-repeats of a 220ms fade reads as a clear, brief pulse without lingering.
         private const val FLASH_DURATION_MS = 220L
         private const val FLASH_REPEAT_COUNT = 3

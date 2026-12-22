@@ -497,5 +497,7 @@
     <string name="d669_extra_row_incognito">Režim inkognito</string>
     <string name="d89_f50_title">Pola inkognito se nic neučí</string>
     <string name="d89_f50_desc">V poli, které aplikace označí jako soukromé - nebo v tom, které si sami označíte přepínačem inkognito v přídavném řádku - se nic nového neučí a nic osobního se nezobrazuje: návrhy přicházejí pouze z vestavěných slovníků, váš profil psaní a naučené zóny fungují jako obvykle (pauzuje jen jejich učení), zatímco opravy ze slovníku i offline mini-AI dál fungují. Nic osobního nevstoupí, nic osobního nevyjde.</string>
+    <string name="d_diag_incognito_logging_title">Zaznamenávat pole inkognito</string>
+    <string name="d_diag_incognito_logging_summary">Dokud je aktivní pole, které aplikace označí jako soukromé - nebo váš ruční režim inkognito - záznam nezapisuje nic, dokud toto není zapnuto. Jen pro ladění toho režimu; záznam zůstává v paměti, na zařízení, a pokrývá jen poslední minutu. Pole hesel zůstávají nezávisle na tom vždy vyloučena.</string>
 </resources>
 

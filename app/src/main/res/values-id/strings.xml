@@ -497,5 +497,7 @@
     <string name="d669_extra_row_incognito">Mode Incognito</string>
     <string name="d89_f50_title">Kolom incognito tidak mempelajari apa pun</string>
     <string name="d89_f50_desc">Di kolom yang ditandai privat oleh aplikasi - atau yang Anda tandai sendiri dengan sakelar incognito di baris ekstra - tidak ada yang baru dipelajari dan tidak ada yang pribadi ditampilkan: saran hanya berasal dari kamus bawaan, profil mengetik Anda dan zona yang dipelajari tetap berfungsi seperti biasa (hanya proses belajarnya dijeda), sementara koreksi kamus dan mini-AI offline tetap berjalan. Tidak ada yang pribadi masuk, tidak ada yang pribadi keluar.</string>
+    <string name="d_diag_incognito_logging_title">Rekam kolom incognito</string>
+    <string name="d_diag_incognito_logging_summary">Selama kolom yang ditandai privat oleh aplikasi - atau mode incognito manual Anda - dalam fokus, log tidak mencatat apa pun kecuali ini aktif. Hanya untuk meng-debug mode tersebut; log tetap di memori, di perangkat, dan hanya mencakup satu menit terakhir. Kolom kata sandi selalu dikecualikan terlepas dari ini.</string>
 </resources>
 

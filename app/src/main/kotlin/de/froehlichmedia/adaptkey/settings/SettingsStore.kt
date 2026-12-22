@@ -92,6 +92,11 @@ object SettingsStore {
      */
     const val KEY_SYMBOL_KEY = "d59_symbol_key"
     const val KEY_DIAGNOSTIC_LOG_ENABLED = "d_diag_enabled"
+    // D-675: whether the diagnostic log may record at all while an incognito-effective field is
+    // focused - default OFF, so incognito-field content reaches the log only on an explicit opt-in
+    // (the reviewer-facing inversion of D-669's F3 call). Device-local like the log switch itself
+    // (in [EXPORT_EXCLUDED_KEYS]).
+    const val KEY_DIAGNOSTIC_LOG_INCOGNITO_LOGGING = "d_diag_incognito_logging"
     const val KEY_PENDING_BLACKLIST_EXPIRY_DAYS = "d177_pending_blacklist_expiry_days"
     const val KEY_SAVE_CREDENTIALS = "d224_save_credentials"
     const val KEY_CONTACTS_SUGGESTIONS_ENABLED = "d191_contacts_suggestions_enabled"
@@ -327,6 +332,7 @@ object SettingsStore {
             combinedKeyModeKey = loadCombinedKeyMode(p),
             symbolKeyEnabled = legacySymbolKeyEnabled,
             diagnosticLogEnabled = p.getBoolean(KEY_DIAGNOSTIC_LOG_ENABLED, false),
+            diagnosticLogIncognitoLogging = p.getBoolean(KEY_DIAGNOSTIC_LOG_INCOGNITO_LOGGING, false),
             pendingBlacklistExpiryDays = p.getInt(KEY_PENDING_BLACKLIST_EXPIRY_DAYS, DEF_PENDING_BLACKLIST_EXPIRY_DAYS),
             saveCredentials = p.getBoolean(KEY_SAVE_CREDENTIALS, true),
             contactsSuggestionsEnabled = p.getBoolean(KEY_CONTACTS_SUGGESTIONS_ENABLED, false),
@@ -696,7 +702,10 @@ object SettingsStore {
      * Not private: [de.froehlichmedia.adaptkey.backup.BackupImporter] also excludes these, for defence in
      * depth against a pre-D-304 export file or a hand-edited one that still carries either key.
      */
-    val EXPORT_EXCLUDED_KEYS = setOf(KEY_DIAGNOSTIC_LOG_ENABLED, KEY_CALIBRATION_OFFERED, KEY_LEARNED_WORD_EXPIRY_LAST_SWEEP)
+    val EXPORT_EXCLUDED_KEYS = setOf(
+        KEY_DIAGNOSTIC_LOG_ENABLED, KEY_DIAGNOSTIC_LOG_INCOGNITO_LOGGING, KEY_CALIBRATION_OFFERED,
+        KEY_LEARNED_WORD_EXPIRY_LAST_SWEEP
+    )
     
     /**
      * D-561: the key prefix of the feature-tip flags

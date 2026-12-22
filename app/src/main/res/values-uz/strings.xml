@@ -497,5 +497,7 @@
     <string name="d669_extra_row_incognito">Incognito rejimi</string>
     <string name="d89_f50_title">Incognito maydonlari hech narsa o\'rganmaydi</string>
     <string name="d89_f50_desc">Ilova xususiy deb belgilagan maydonda - yoki qo\'shimcha qatordagi incognito tugmasi bilan o\'zingiz belgilagan maydonda - yangi hech narsa o\'rganilmaydi va shaxsiy hech narsa ko\'rsatilmaydi: takliflar faqat o\'rnatilgan lug\'atlardan keladi, yozish profilingiz va o\'rganilgan zonalar odatdagidek ishlaydi (faqat ularning o\'rganishi to\'xtatiladi), lug\'at tuzatishlari va oflayn mini-AI esa ishlashda davom etadi. Shaxsiy hech narsa kirmaydi, shaxsiy hech narsa chiqmaydi.</string>
+    <string name="d_diag_incognito_logging_title">Incognito maydonlarini yozib olish</string>
+    <string name="d_diag_incognito_logging_summary">Ilova xususiy deb belgilagan maydon fokusda bo\'lganda - yoki qo\'lda yoqilgan incognito rejimingizda - bu yoqilmagan bo\'lsa, jurnal hech narsa yozmaydi. Faqat shu rejimni sozlash uchun; jurnal xotirada, qurilmada qoladi va faqat oxirgi bir daqiqani qamrab oladi. Parol maydonlari bog\'liq bo\'lmagan holda har doim istisno qilinadi.</string>
 </resources>
 

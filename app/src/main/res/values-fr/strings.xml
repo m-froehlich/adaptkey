@@ -497,5 +497,7 @@
     <string name="d669_extra_row_incognito">Mode incognito</string>
     <string name="d89_f50_title">Les champs incognito n\'apprennent rien</string>
     <string name="d89_f50_desc">Dans un champ qu\'une app marque comme privé - ou dans celui que vous marquez vous-même avec le bouton incognito de la rangée supplémentaire - rien de nouveau n\'est appris et rien de personnel n\'est affiché : les suggestions viennent uniquement des dictionnaires intégrés, votre profil de frappe et les zones apprises fonctionnent comme d\'habitude (seul leur apprentissage est suspendu), tandis que les corrections du dictionnaire et la mini-IA hors ligne continuent de fonctionner. Rien de personnel n\'entre, rien de personnel ne sort.</string>
+    <string name="d_diag_incognito_logging_title">Enregistrer les champs incognito</string>
+    <string name="d_diag_incognito_logging_summary">Tant qu\'un champ qu\'une app marque comme privé - ou votre mode incognito manuel - a le focus, le journal n\'enregistre rien tant que ceci est désactivé. Uniquement pour déboguer ce mode ; le journal reste en mémoire, sur l\'appareil, et ne couvre que la dernière minute. Les champs mot de passe restent toujours exclus, indépendamment de ceci.</string>
 </resources>
 

@@ -497,5 +497,7 @@
     <string name="d669_extra_row_incognito">Modalità incognito</string>
     <string name="d89_f50_title">I campi incognito non imparano nulla</string>
     <string name="d89_f50_desc">In un campo che un\'app contrassegna come privato - o in uno che contrassegni tu stesso con l\'interruttore incognito della riga extra - non viene imparato nulla di nuovo e non viene mostrato nulla di personale: i suggerimenti arrivano solo dai dizionari integrati, il tuo profilo di digitazione e le zone apprese funzionano come al solito (si mette in pausa solo il loro apprendimento), mentre le correzioni del dizionario e la mini-AI offline continuano a funzionare. Nulla di personale entra, nulla di personale esce.</string>
+    <string name="d_diag_incognito_logging_title">Registra i campi incognito</string>
+    <string name="d_diag_incognito_logging_summary">Finché è attivo un campo che un\'app contrassegna come privato - o la tua modalità incognito manuale - il log non registra nulla a meno che questo non sia attivato. Solo per il debug di quella modalità; il log resta in memoria, sul dispositivo, e copre solo l\'ultimo minuto. I campi password restano sempre esclusi a prescindere.</string>
 </resources>
 

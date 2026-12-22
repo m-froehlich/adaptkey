@@ -497,5 +497,7 @@
     <string name="d669_extra_row_incognito">Modo incógnito</string>
     <string name="d89_f50_title">Los campos incógnito no aprenden nada</string>
     <string name="d89_f50_desc">En un campo que una app marca como privado - o uno que tú marcas con el interruptor de incógnito de la fila extra - no se aprende nada nuevo y no se muestra nada personal: las sugerencias vienen solo de los diccionarios incluidos, tu perfil de escritura y las zonas aprendidas funcionan como siempre (solo se pausa su aprendizaje), mientras las correcciones del diccionario y la mini-IA sin conexión siguen funcionando. Nada personal entra, nada personal sale.</string>
+    <string name="d_diag_incognito_logging_title">Registrar campos incógnito</string>
+    <string name="d_diag_incognito_logging_summary">Mientras un campo que una app marca como privado - o tu modo incógnito manual - tenga el foco, el registro no guarda nada salvo que esto esté activado. Solo para depurar ese modo; el registro permanece en memoria, en el dispositivo, y cubre solo el último minuto. Los campos de contraseña quedan excluidos siempre, con independencia de esto.</string>
 </resources>
 
