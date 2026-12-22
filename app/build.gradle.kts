@@ -1116,8 +1116,14 @@ android {
         // the incognito toggle's glyph swaps 🕶 -> 🕵️ on the device feedback (the three-dots
         // misread). One version bump for the whole round; the APK follows this commit. Push rides
         // the user's explicit instruction.
-        versionCode = 742
-        versionName = "1.5.57"
+        // D-675 Nachbesserung (2026-12-22, device feedback: the setting had no effect - the log kept
+        // recording): the suppression moves to the LOG SINK itself (DiagnosticLog.incognitoSuppressed,
+        // synced by the service on every field entry, toggle tap and settings reload), covering the
+        // whole line stream including the touch-stream lines that bypass the diag() choke point by
+        // their surface-facts rationale. The 742 build was already installed, so the Nachbesserung
+        // rides its own 1.5.58/743 slot.
+        versionCode = 743
+        versionName = "1.5.58"
         // The qwen3-model-transfer round (M1/M5): the abiFilters now scope the app's OWN native library
         // (libadaptkey_llm.so, the llama.cpp runtime) - keep only the ABIs real phones use (arm64 +
         // 32-bit arm). Device testing of tier 3 therefore needs an arm device, not an x86_64 emulator.
