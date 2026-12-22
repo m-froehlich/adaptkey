@@ -357,6 +357,25 @@ class MathTermTest {
 
     // ---------------------------------------------------------------- the learning lockout set
 
+    // ---------------------------------------------------------------- round 1 (device): embedded terms
+
+    @Test
+    fun `a sentence behind the term ends the walk - the embedded case`() {
+        assertEquals("28", MathTerm.evaluate("Das ist 15 + 13=", de)?.formatted)
+    }
+
+    @Test
+    fun `a prose word behind the term ends the walk and keeps the collected term`() {
+        assertEquals("28", MathTerm.evaluate("x 15 + 13=", de)?.formatted)
+    }
+
+    @Test
+    fun `a vocabulary word inside prose stays part of the term - accepted edge`() {
+        // "tan" is in the grammar's vocabulary, so a sentence containing it walks into the term:
+        // the deliberate-vocabulary trade-off, only ever firing behind an explicit '=' tap.
+        assertEquals("0,57735026919", MathTerm.evaluate("Das tan 30=", de)?.formatted)
+    }
+
     @Test
     fun `the function token set is exactly the six lowercase words`() {
         assertEquals(setOf("sin", "cos", "tan", "log", "deg", "rad"), MathTerm.FUNCTION_TOKENS)

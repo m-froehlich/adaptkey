@@ -194,7 +194,15 @@ object MathTerm {
                 c.isLetter() -> {
                     val runEnd = i
                     while (i > 0 && before[i - 1].isLetter()) i--
-                    if (!segmented(before.substring(i, runEnd))) return null
+                    // Round-1 device fix: a letter run that does not segment ENDS the walk —
+                    // the term collected so far stays. Rejecting the whole walk here (the old
+                    // return null) broke every term embedded behind prose: "Das ist 15 + 13="
+                    // never reached "15 + 13". ("Blog 100=" had passed by coincidence — its
+                    // intended outcome happened to equal the broken one.)
+                    if (!segmented(before.substring(i, runEnd))) {
+                        i = runEnd
+                        break
+                    }
                     sawToken = true
                 }
                 else -> return if (sawToken) i else null
