@@ -1,8 +1,8 @@
 # AdaptKey — Plan: Calculator Evaluation (D-674)
 
-**Status: OPEN — design fully agreed in chat (2026-12-21/22), implementation not started. All
-user calls are answered (§2 note, §4 `^`, §6 error chip, §6 chip lifetime); no open design
-questions left.**
+**Status: IMPLEMENTIERT (2026-12-22, History §705, v1.5.56) — device acceptance pending (the §13
+checklist); the plan stays here until the user confirms, then moves to done with the ABGESCHLOSSEN
+header.**
 
 Origin: user request (2026-12-21), from the feature-gap analysis Tier 3 entry "Calculator
 evaluation (`=` computes)" (S–M): "Ziel: „=" auf der Rechner-Seite liefert ein Ergebnis
@@ -152,8 +152,15 @@ After a tap the chip is consumed; the result is plain text, deletable by ordinar
 **Error case** (user decision 2026-12-22: "Fehler-Chip mit Meldung"): a parseable term whose
 evaluation is ÷0, Infinity or NaN shows the chip with a short localized message instead of a
 result — exactly ONE new string (final wording at implementation, e.g. "Nicht berechenbar" /
-"Can't compute this"); the chip is informational, a tap dismisses it. An **unparseable** term
-is not an error: no chip, no message, the `=` simply stays verbatim (§2).
+"Can't compute this"; shipped as `d674_calc_not_computable`); the chip is informational, a tap
+dismisses it. An **unparseable** term is not an error: no chip, no message, the `=` simply
+stays verbatim (§2).
+
+Implementation note (2026-12-22, the one deliberate narrowing of this plan's wording): the
+chip is field-gated like every other content chip — login/URL/no-suggestions fields and
+password fields keep the bare verbatim `=` and never show the chip (D-650's hygiene; the
+plan's earlier literal "any field" referred to prose vs. numeric fields, never to overriding
+the password-field concept). Documented in History §705.
 
 ## §7 Undo and learning
 

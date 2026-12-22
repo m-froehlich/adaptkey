@@ -33393,3 +33393,45 @@ Feld-Gates; Ein-Backspace-Cleanup; Chip-Trigger; Tip einmalig; C-28/C-29-Schalte
 inklusive der Round-1-Nachbesserung (der Bruch sitzt in reclaimWordAtCarets Genuine-Move-Zweig,
 nicht in onUpdateSelection). Der Plan `double-space-period.md` ist mit dem ABGESCHLOSSEN-Header nach
 `doc/plan/done/` verschoben; Progress, Spec und Topics tragen denselben Stand. Push fährt der Nutzer.
+
+
+## §705 - D-674: Rechner-Auswertung (=) — das verbatim-= mit dem additiven Ergebnis-Chip (1.5.56/741)
+
+Origin: die Gap-Analyse (doc/analysis/feature-gap-vs-mainstream-keyboards.md, Tier 3, "Calculator
+evaluation (`=` computes)", S-M). Der Plan (calculator-evaluation.md) entstand über zwei Chat-Tage; die
+weltbewegenden Nutzer-Korrekturen: die „=" ist seit D-511 auch im Fließtext erreichbar (0-links der
+Zahlenreihe — die erste Recherche hatte das fälschlich nur auf Seite 1 verortet; grep-Lücke: die
+Eckbelegungen sind String-Werte einer Map, keine Char-Literale), daraus folgte der
+Ein-Handler-überall-Entwurf; und der Chip ist rein ADDITIV — das „=" commitet immer verbatim, nichts wird
+zurückgehalten (das ersetzte den ursprünglichen „Chip statt Commit"-Entwurf; ein literals „=" hat keinen
+Edge-Case mehr). Die Lebensdauer-Regel kam als feste Nutzer-Vorgabe: Leerzeichen hinter dem „=" bleiben,
+töten den Chip nicht und werden beim Einfügen respektiert; Backspaces, die nur diese Leerzeichen
+entfernen, lassen ihn ebenfalls leben.
+
+**Design-Calls (alle im Planungs-Chat beantwortet):** Trigger nur das explizite bare-= (keine
+Fließtext-Erkennung — die „3-4"/„2012-2015"-False-Positives-Variante wurde abgelehnt); ^ als Operator
+rein (seit D-511 auf 6-links erreichbar), * und & bleiben literal; Fehler-Chip mit Meldung (1 String × 32)
+statt stumm; deg/rad-Default = Grad (das Label der Winkel-Taste), letzter Token gewinnt; ° als
+Grad-ANNOTATION („90°=" druckt 90, erst trig rechnet um — sin90° = 1 in beiden Modi); % =
+÷100-Postfix (Gboard/Samsung-Konvention, bewusst nicht die additive Lesart); Grenz-Walk mit
+case-sensitiver Voll-Segmentierung der Letter-Runs (degsin30 parst, blog/Rad/radar/tangent/logic nicht);
+Lern-Sperre inkl. der sechs Funktionstoken; C-09-off lässt Fließtext ohne „=" (akzeptierte Abhängigkeit);
+kein Setting, keine neuen Tasten, D-635 unberührt, kein Feature-Tip in Runde 1.
+
+**Umsetzung:** `MathTerm` (rein) mit Grenz-Walk, rekursiv-absteigender Grammatik (Präzedenz postfix > ^
+[right-assoc, fester als unäres Minus: -2^2 = -4] > unäres Minus > implizite Multiplikation [π / ( / √ /
+Funktion, nie bare Zahl] > × ÷ / > + −), 12-signifikanten-Stellen-Formatierung (BigDecimal-Rundung,
+0,1+0,2 → 0,3, ASCII-Minus im Output, keine wissenschaftliche Notation) und dem Anchor (Leerzeichen
+hinter dem „=" überleben, Nicht-Whitespace/„="-Löschung/Caret-weg/Feldwechsel töten; Mirror-Lücke =
+Leerzeichen DIREKT vor dem „="). Service: der Abfangpunkt am Ende von handlePunctuationDelimiter —
+Mathe-Seiten-Tap und 0-links-Slide laufen beide dort ein; Login/URL/Keine-Vorschläge fegen vorher ab (kein
+Chip), Passwort gated in showCalcEvalChip selbst (D-650-Hygiene; die eine bewusste Präzisierung des
+Plan-Wortlauts „beliebiges Feld", dokumentiert im Plan §6); showCalcEvalChip als viertes Geschwister der
+Delimiter-Kette (ein Space hinter dem „=" re-assertiert statt clearSuggestions); der CALC_EVAL-Kind im
+SuggestionController (D-657-Form: direkt gebaut, nicht in STALE_BAR_WORD_KINDS, der Tap re-deriviert
+frisch), Takeover-Block in showSuggestions vor dem Zeit-Block (das Label spiegelt die lebende
+Whitespace-Lücke); Tap: commitText(prefix + Ergebnis), kein Undo-State, kein Lernen; Fehler-Chip nur
+informativ (Tap verwirft). Lern-Sperre: learnWord (SKIPPED-Shape, das die A-07-Undo-Maschinerie kennt)
+UND learnWordStrong. Strings × 32 nach der d670-Tip-Ankerzeile (dominierendes EOL je Datei, CRLF
+durchgehend). Tests: MathTermTest +63; volle Suite 2.712 grün, assembleRelease grün. Bump 1.5.56 (741)
+als eigener Commit vor dem Device-Build. Geräteläufe: Plan §13. Push fährt der Nutzer.

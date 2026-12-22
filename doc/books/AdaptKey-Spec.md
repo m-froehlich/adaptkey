@@ -534,6 +534,9 @@ D-554: C-09-off users get the main letters page's row back by gesture - a §14 u
 surface temporarily reveals it (an ordinary C-09-on row in every respect; cleared again by §14/G-03's
 close paths and the fresh-field reset, never persisted, never backed up).
 
+D-674: the row's 0-left `=` is the calculator evaluation's door into ordinary prose fields - see L-07's
+own addendum for the whole mechanism.
+
 ### L-07 - Calculator Layer
 A dedicated calculator layout is reachable from the symbol pages (§15): a 4×4 digit/operator grid with a
 persistent right-hand column (backspace, space, currency glyph, `ABC`, Enter), plus `sin`/`cos`/`tan`/`log`
@@ -543,6 +546,42 @@ originally shipped with; the operator column (`+ − × ÷` top to bottom) and e
 unaffected by this mirror. The minus key's sign flips via long-press. D-498: the `÷` key's popup offers
 `/ \ ÷ :` (the backslash directly after the slash; `÷` itself stays pre-selected by value). Currency glyph
 and decimal/thousands separators are resolved from the device locale.
+
+D-674: the layer's `=` — and the number row's 0-left `=` (L-06's own corner, the door that carries this
+feature into ordinary prose fields) — is the calculator evaluation's explicit trigger now. Every commit of
+a bare `=` runs through one handler that first commits the character verbatim (nothing is ever withheld; a
+literal `=` needs no fallback path) and then walks the term boundary backwards from the caret over term
+tokens only (`MathTerm`, the `SignFlip` precedent): digits plus the CalculatorLocale decimal separator,
+the operators `+ − × ÷ / ^` (both minus forms; `^` the one operator reachable from the number row's 6-left
+corner), parentheses, `π`, `√` (prefix), superscript digits as postfix powers, `%` (postfix ÷100, the
+Gboard/Samsung convention, deliberately NOT the additive reading), `°` (a degrees annotation: "90°" prints
+90, while "sin90°" converts regardless of the mode), spaces between tokens, and the six lowercase
+function/angle words `sin cos tan log deg rad` — a letter run joins the term only when it fully segments
+case-sensitively into that vocabulary ("degsin30" parses, the deg/rad keys committing their labels
+verbatim, while "blog", "radar", "tangent", "logic" and the capitalised German "Rad" reject). A term
+without math intent ("42=", "Blog 100 =", the "30" a time pattern walks down to) stays literal with no
+chip and no message; a parseable term evaluating to ÷0/∞/NaN arms the error chip (one localized string).
+Valid results arm the additive suggestion-bar chip: the tap inserts the formatted result right after the
+committed `=` — whitespace typed behind the `=` is kept as-is and nothing extra is added, otherwise one
+space is mirrored exactly when whitespace sat immediately before the `=` ("12+34=" → "12+34=46",
+"12 + 34 =" → "12 + 34 = 46"). The chip survives spaces typed behind the `=` and whitespace-only
+backspaces (its label re-renders with the live whitespace run) and dies on any non-whitespace keystroke
+behind the `=`, a backspace past the `=` or into the term, a caret move away, a field change, or a fresh
+`=`; every render and the tap itself re-derive the anchor from the live document, so a stale render can
+never commit. Grammar precedence, tightest first: postfix (`² ³ ⁿ % °`), `^` (right-associative, binding
+tighter than unary minus: "-2^2" = -4, "2^-3" legal), unary minus, implicit multiplication (a value
+followed by π, `(`, `√` or a function: "2π", "3(4+5)", "2sin30" — never a bare number), `× ÷ /`, `+ −`;
+trig defaults to degrees (the angle-unit key's own label) with a last-wins `deg`/`rad` token; results
+format per CalculatorLocale at 12 significant digits with float noise stripped (0,1+0,2 → 0,3), integers
+without a fraction and ASCII-minus negatives, no scientific notation (documented limit). Nothing learns:
+neither terms nor results reach the dictionary, touch model or n-grams, the six function tokens never
+learn anywhere, and no A-07 window arms (the insertion is plain committed text, deletable by ordinary
+backspace). Field gates: login/URL/no-suggestions fields and password fields keep the bare verbatim `=`
+and never show the chip (D-650's hygiene); with C-09 off the letters page has no `=` at all and prose
+simply lacks the feature (accepted dependency). Explicitly out of scope: variables/memory/ANS, factorial,
+ln and log bases, scientific notation, currency glyphs or thousands separators inside terms (they end the
+walk), ASCII `*`/`&`, any implicit detection (without a deliberate `=` nothing ever evaluates), and any
+setting.
 
 ### L-08 - Catch-All Symbol Page
 A second symbol page always shows a digit row plus shifted symbols as a guaranteed fallback for when L-06's
