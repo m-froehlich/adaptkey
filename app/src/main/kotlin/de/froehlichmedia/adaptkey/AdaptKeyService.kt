@@ -2342,6 +2342,9 @@ class AdaptKeyService : InputMethodService() {
         // D-139/D-110: toggling diagnostic recording takes effect immediately; turning it off also clears
         // whatever was recorded so far (DiagnosticLog.enabled's own setter), not just stops adding to it.
         DiagnosticLog.enabled = s.diagnosticLogEnabled
+        // D-675-followup: the incognito opt-in is one of the settings this wholesale reload carries -
+        // flipping the switch while an incognito field is focused takes effect immediately.
+        refreshIncognitoDiagnosticSuppression()
         // D-615: the layout derivation now consults a setting, so flipping it on the settings screen must
         // re-derive at once (the same immediate-effect convention the toggles above follow) - re-running
         // the single derivation keeps the view honest for the unchanged language, just with the new
@@ -2726,9 +2729,10 @@ class AdaptKeyService : InputMethodService() {
      * is written unless the user has explicitly switched on `d_diag_incognito_logging` (default OFF,
      * the reviewer-facing inversion of D-669's F3 call). Like the password exclusion this gates the
      * whole line stream, not just content-bearing lines - with the switch off, an incognito field
-     * simply produces no log lines at all. The keyboard body's and the bar's own touch-stream lines
-     * (`AdaptKeyTouch`, D-655/D-631) sit outside this gate by their own documented surface-facts
-     * rationale, exactly as they sit outside the password exclusion.
+     * simply produces no log lines at all. D-675-followup: the touch-stream lines outside this gate
+     * (`AdaptKeyTouch`, D-655/D-631) are covered separately at the sink itself -
+     * [DiagnosticLog.incognitoSuppressed] - so the switch silences the whole in-app log either way;
+     * the choke-point gate remains the one that also keeps this service's own lines out of `logcat`.
      *
      * @param tag the logcat tag (also prefixed onto the in-app entry, so both views group the same way)
      * @param message the diagnostic text
@@ -2747,6 +2751,19 @@ class AdaptKeyService : InputMethodService() {
     private val diagLineAllowed: Boolean
         get() = DiagnosticLog.active && loginFieldKind != LoginFieldKind.PASSWORD &&
             (!incognitoEffective || settings.diagnosticLogIncognitoLogging)
+    
+    /**
+     * D-675-followup: keeps [DiagnosticLog.incognitoSuppressed] in sync with the current field state
+     * and the recording opt-in. Called wherever either input changes - every field entry, every toggle
+     * tap, and every settings reload (so flipping the switch while an incognito field is focused takes
+     * effect immediately). The suppression stands at the LOG SINK, covering the whole line stream
+     * including the keyboard body's and the bar's own touch-stream lines that bypass the service's
+     * diag() choke point - the boundary the first D-675 cut missed, which the user saw as "the log
+     * keeps recording".
+     */
+    private fun refreshIncognitoDiagnosticSuppression() {
+        DiagnosticLog.incognitoSuppressed = incognitoEffective && !settings.diagnosticLogIncognitoLogging
+    }
     
     private fun diag(tag: String, message: String, warn: Boolean = false) {
         if (!diagLineAllowed) {
@@ -2950,6 +2967,8 @@ class AdaptKeyService : InputMethodService() {
         // field's row handling (onStartInputView's close/open) owns the row from here.
         cancelPendingIncognitoRowClose()
         keyboardView?.touchLearningFieldAllowed = !incognitoEffective
+        // D-675-followup: the log sink's suppression follows the field state at every entry.
+        refreshIncognitoDiagnosticSuppression()
         extraRow?.incognitoActive = incognitoEffective
         extraRow?.swipeDownSuspended = incognitoEffective
         if (incognitoEffective) {
@@ -6549,6 +6568,8 @@ class AdaptKeyService : InputMethodService() {
         keyboardView?.touchLearningFieldAllowed = !incognitoEffective
         extraRow?.incognitoActive = incognitoEffective
         extraRow?.swipeDownSuspended = incognitoEffective
+        // D-675-followup: a mid-field toggle changes the log sink's suppression with the mode.
+        refreshIncognitoDiagnosticSuppression()
         if (incognitoEffective) {
             cancelPendingIncognitoRowClose()
             extraRow?.open()

@@ -17,6 +17,15 @@ import android.os.SystemClock
  * `Context` dependency. D-150: password-field text must never reach this log at all, regardless of
  * [enabled] - that exclusion is enforced by the caller (`AdaptKeyService.diag()`), not here, since only the
  * caller knows the currently focused field's kind.
+ *
+ * D-675: the incognito opt-in is enforced HERE, at the sink, not at the callers - [incognitoSuppressed]
+ * is kept in sync by the service (focused field incognito-effective AND the recording opt-in off), and
+ * while it stands neither [record] nor [active] lets anything through. The sink-level placement is what
+ * makes the switch cover the whole line stream: the keyboard body's and the suggestion bar's own
+ * touch-stream lines (`AdaptKeyTouch`, D-655/D-631) consult [active] and [record] directly and bypass the
+ * service's diag() choke point by their documented surface-facts rationale - with the switch off, an
+ * incognito field goes completely quiet in the in-app log (and pauses the debug-build logcat
+ * diagnostics) anyway, which is what the user actually sees on the device.
  */
 object DiagnosticLog {
     
@@ -43,21 +52,31 @@ object DiagnosticLog {
     var debugBuild: Boolean = false
     
     /**
-     * Whether diagnostic lines should be built and written at all (logcat and the ring buffer): in a
-     * debuggable build, or while recording is on.
+     * D-675: whether incognito-field diagnostics are suppressed - kept in sync by the service (the
+     * focused field is incognito-effective AND the user has not switched the incognito recording on,
+     * default OFF). While true, [record] drops everything and [active] reads false, so the in-app log
+     * goes fully quiet and even the debug-build logcat diagnostics pause until the field changes or
+     * the switch is flipped - the switch's effect is immediate, mid-field included.
      */
-    val active: Boolean
-        get() = debugBuild || enabled
+    @Volatile
+    var incognitoSuppressed: Boolean = false
     
     /**
-     * Records [message] if [enabled] - a cheap no-op otherwise, so call sites can call this unconditionally
-     * without their own enabled-check.
+     * Whether diagnostic lines should be built and written at all (logcat and the ring buffer): in a
+     * debuggable build, or while recording is on - never while [incognitoSuppressed] stands.
+     */
+    val active: Boolean
+        get() = (debugBuild || enabled) && !incognitoSuppressed
+    
+    /**
+     * Records [message] if [enabled] and the D-675 incognito suppression does not stand - a cheap no-op
+     * otherwise, so call sites can call this unconditionally without their own enabled-check.
      *
      * @param message the diagnostic text
      */
     @Synchronized
     fun record(message: String) {
-        if (!enabled) {
+        if (!enabled || incognitoSuppressed) {
             return
         }
         buffer.record(SystemClock.elapsedRealtime(), message)
