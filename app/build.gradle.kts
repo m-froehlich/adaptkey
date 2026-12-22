@@ -1104,8 +1104,14 @@ android {
         // along), C-29 in Key behaviour beside the delay slider, one tip at the first conversion,
         // no catalog entry (the D-661 editorial bar). One version bump for the whole round; the
         // APK follows this commit. Push rides the user's explicit instruction.
-        versionCode = 740
-        versionName = "1.5.55"
+        // D-674 calculator evaluation (2026-12-22, History §705): the bare `=` commits verbatim
+        // everywhere and arms the one additive result chip - backward term walk + recursive-descent
+        // grammar (MathTerm), the result inserted behind the `=` with the whitespace mirror, the
+        // chip surviving spaces/whitespace-backspaces behind it, ÷0/∞/NaN as the error chip,
+        // nothing learned, no setting. One version bump for the whole round; the APK follows this
+        // commit. Push rides the user's explicit instruction.
+        versionCode = 741
+        versionName = "1.5.56"
         // The qwen3-model-transfer round (M1/M5): the abiFilters now scope the app's OWN native library
         // (libadaptkey_llm.so, the llama.cpp runtime) - keep only the ABIs real phones use (arm64 +
         // 32-bit arm). Device testing of tier 3 therefore needs an arm device, not an x86_64 emulator.
