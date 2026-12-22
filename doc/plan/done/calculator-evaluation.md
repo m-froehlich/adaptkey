@@ -1,8 +1,8 @@
 # AdaptKey — Plan: Calculator Evaluation (D-674)
 
-**Status: IMPLEMENTIERT (2026-12-22, History §705, v1.5.56) — device acceptance pending (the §13
-checklist); the plan stays here until the user confirms, then moves to done with the ABGESCHLOSSEN
-header.**
+**Status: ABGESCHLOSSEN — Umsetzung + Geräteabnahme abgeschlossen (2026-12-22): die Runde 1.5.56/741
+vom Nutzer geprüft — „Jetzt funktioniert es wunderbar. Bitte abschließen und den Plan nach done
+verschieben." (die §13-Checkliste inklusive der Round-1-Nachbesserung, §14).**
 
 Origin: user request (2026-12-21), from the feature-gap analysis Tier 3 entry "Calculator
 evaluation (`=` computes)" (S–M): "Ziel: „=" auf der Rechner-Seite liefert ein Ergebnis

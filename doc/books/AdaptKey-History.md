@@ -33448,3 +33448,14 @@ mit Zurücksetzen auf die Position nach dem Run) und der gesammelte Term bleibt 
 auf „15 + 13" runter. Akzeptierte Kante, neu im Test dokumentiert: ein Satz-Wort, das im Vokabular liegt
 („Das tan 30="), bleibt Term-Bestandteil — feuert nur hinter dem expliziten „=". MathTermTest +3; Suite
 2.715 grün. Kein zweiter Bump (derselbe unveröffentlichte 1.5.56-Slot).
+
+
+**§705-Gerätebestätigung (2026-12-22) - GERÄTE-BESTÄTIGT, Thema geschlossen.** Der Nutzer: „Jetzt
+funktioniert es wunderbar. Bitte abschließen und den Plan nach done verschieben.“ - die §13-Checkliste
+bestätigt (der Fließtext-Term „Das ist 15 + 13 =“ mit dem Chip-Tap hinter dem verbatim-=, die
+Leerzeichen-/Backspace-Überleben-Regel hinter dem „=“ mit der gespiegelten Einfügung, der Roh-Fall als
+Regression, die Mathe-Seite mit sin30/sin90°/2^10/0,1+0,2, der Fehler-Chip bei ÷0, die Nicht-Chip-Fälle
+„Blog 100 =“/„42 =“, die Zahlenreihe aus ohne Fließtext-“=“), inklusive der Round-1-Nachbesserung (der
+Grenz-Walk beendet den Walk am nicht-segmentierenden Letter-Run statt den Term zu verwerfen). Der Plan
+calculator-evaluation.md ist mit dem ABGESCHLOSSEN-Header nach doc/plan/done/ verschoben; Progress,
+Spec und Topics tragen denselben Stand. Push fährt der Nutzer.
