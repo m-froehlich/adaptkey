@@ -2918,9 +2918,11 @@ counts, credential capture, blacklist writes, and the D-646 casing migration beh
 visible text edit itself stays allowed - and nothing personal is read: suggestion candidates come from the
 bundled dictionary and the bundled bigram tables only (learned-only candidates, the learned frequency/bigram
 boosts and the personal trigram pass are skipped; autocorrect scans bundled candidates only). The mini-LLM
-stays active (inference only; its chips derive from the delivered bundled-only candidates) and diagnostics
-keep logging regardless of the toggle state - the D-150 password exclusion is untouched, and the incognito
-carve-out is a deliberate, documented call (the log is settings-gated, default off, on-device only).
+stays active (inference only; its chips derive from the delivered bundled-only candidates). Diagnostics record
+nothing while an incognito-effective field stays focused unless the diagnostics settings page's own switch
+(C-30, default off - D-675's reviewer-facing opt-in that revises D-669's F3 call) is explicitly on; the D-150
+password exclusion stays unconditional regardless of that switch, and the D-655/D-631 touch-stream lines keep
+their documented surface-facts boundary, exactly as they do for password fields.
 Touch-zone learning pauses write-only: the typing profile and the learned touch zones keep driving key
 resolution exactly as in any ordinary field, so an incognito field stays fully usable. Password hygiene
 short-circuits first - incognito adds nothing inside a password field.
@@ -3287,6 +3289,7 @@ Unconditionally excludes any content typed into a password field, regardless of 
 | C-27 | Combined bottom-row key's slot (L-03, D-507) | ?123 / Emoji / Off | ?123 |
 | C-28 | Auto-capitalisation (§6, D-500) | On / Off | On |
 | C-29 | Double-space makes a period (the gesture, D-670) | On / Off | On |
+| C-30 | Record diagnostics in incognito fields (X-01, D-675) | On / Off | Off |
 
 Individual feature sections above also document domain-specific, non-configurable defaults (e.g. the
 calculator layout's fixed key weights) that intentionally are not exposed here.
