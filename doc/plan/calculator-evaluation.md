@@ -244,3 +244,17 @@ format + tests. One to two rounds with device confirmation.
 - Number row off (C-09): letters page has no `=` (no feature, no chip), calculator page
   unaffected.
 - 32-locale spot check of the error string.
+
+## §14 Round 1 (device, 2026-12-22)
+
+"Eingebettet funktioniert es noch nicht. Roh, geht es." — the device log confirmed both halves:
+the raw case armed and its chip tap committed " 28" (caret 9→12: mirror space plus result — the
+whole arm → render → tap → insert chain works on device), while "Das ist 15 + 13 =" never armed.
+Root cause: the boundary walk REJECTED the whole term when a letter run failed to segment
+(return null instead of break), so every term embedded behind prose never reached its digits
+("Blog 100=" had passed by coincidence — its intended outcome happened to equal the broken one).
+Fixed: a non-segmenting run now ENDS the walk (reset to the run's right edge) and the collected
+term stays — "Das ist 15 + 13=" walks down to "15 + 13". Accepted edge, now test-pinned: a
+sentence word that IS in the vocabulary ("Das tan 30=") stays part of the term, firing only
+behind an explicit `=` tap. MathTermTest +3; suite 2.715 green; same unpublished 1.5.56 slot,
+no second bump.

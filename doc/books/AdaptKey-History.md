@@ -33435,3 +33435,16 @@ informativ (Tap verwirft). Lern-Sperre: learnWord (SKIPPED-Shape, das die A-07-U
 UND learnWordStrong. Strings × 32 nach der d670-Tip-Ankerzeile (dominierendes EOL je Datei, CRLF
 durchgehend). Tests: MathTermTest +63; volle Suite 2.712 grün, assembleRelease grün. Bump 1.5.56 (741)
 als eigener Commit vor dem Device-Build. Geräteläufe: Plan §13. Push fährt der Nutzer.
+
+
+**Nachbesserung (Geräte-Runde 1, 2026-12-22):** „Eingebettet funktioniert es noch nicht. Roh, geht es." —
+der Log-Befund bestätigt beide Hälften: „15 + 13 =" (roh) armierte und der Chip-Tap insertierte korrekt
+„ 28" (barTap → Caret 9→12: Mirror-Space + Ergebnis — die ganze Arm→Render→Tap→Insert-Kette funktioniert
+am Gerät); „Das ist 15 + 13 =" armierte nie (nur items=0 hinter dem 0-links-Slide). Ursache: der Grenz-Walk
+REJECTETE den ganzen Term, wenn ein Letter-Run nicht segmentierte (return null statt break) — hinter Prosa
+(„Das") traf das jeden eingebetteten Term; „Blog 100=" war nur zufällig gleich richtig (dort war das
+intendierte Ergebnis zufällig ebenfalls null). Fix: der nicht-segmentierende Run BEENDET den Walk (break
+mit Zurücksetzen auf die Position nach dem Run) und der gesammelte Term bleibt — „Das ist 15 + 13=" walkt
+auf „15 + 13" runter. Akzeptierte Kante, neu im Test dokumentiert: ein Satz-Wort, das im Vokabular liegt
+(„Das tan 30="), bleibt Term-Bestandteil — feuert nur hinter dem expliziten „=". MathTermTest +3; Suite
+2.715 grün. Kein zweiter Bump (derselbe unveröffentlichte 1.5.56-Slot).
