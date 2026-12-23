@@ -1130,8 +1130,16 @@ android {
         // (fraction-based zones rescale implicitly - no re-seed, no recalibration). 5 strings x 32
         // files. One version bump for the round; the APK follows this commit. Push rides the user's
         // explicit instruction.
-        versionCode = 744
-        versionName = "1.5.59"
+        // D-685 (the sliders' accident undo + snap steps, 2026-12-23): the settings sliders' accident
+        // protection and real snap steps in one feature - the burst-semantics change history (never
+        // persisted, never exported), the change snackbar with its resume re-show and the bottom-slider
+        // cover rule, the rows' long-press undo/default menu over the XML defaults, and the touch-drag
+        // rasters through AdaptSeekBarPreference (app:seekBarIncrement was keyboard-only in androidx;
+        // touch took every unit) incl. the c01 extras' decided 5-step and the D-508 profile routing.
+        // 5 strings x 32 files. One version bump for the feature; the APK follows this commit. Push
+        // rides the user's explicit instruction.
+        versionCode = 745
+        versionName = "1.5.60"
         // The qwen3-model-transfer round (M1/M5): the abiFilters now scope the app's OWN native library
         // (libadaptkey_llm.so, the llama.cpp runtime) - keep only the ABIs real phones use (arm64 +
         // 32-bit arm). Device testing of tier 3 therefore needs an arm device, not an x86_64 emulator.
