@@ -1,6 +1,8 @@
 # AdaptKey — Plan: Settings Slider Undo & Snap Steps
 
-**Status: OPEN — vollständig besprochen (2026-12-23), Umsetzung nicht begonnen.**
+**Status: OPEN — vollständig besprochen (2026-12-23); die offenen Punkte V1–V4 und die
+Wert-Anzeige sind in der Frage-Runde desselben Tages entschieden (§8), Umsetzung nicht
+begonnen.**
 
 Origin: Nutzeranfrage (2026-12-23) — Slider in den Settings werden durch Wisch-Gesten des
 System-Gesture-Balkens versehentlich verstellt (der Wisch, der die App wechseln soll, startet
@@ -55,9 +57,13 @@ Alle drei teilen die Historie; kein permanenter Button, kein Platzverbrauch.
   (D-301-Disziplin). Der Recorder liest den bisherigen Wert, bevor er `true` zurückgibt.
 - **Was nie aufgezeichnet wird** (Nähte verifiziert 2026-12-23): alles, was direkt in die
   SharedPreferences schreibt, durchläuft `callChangeListener` nie — der Backup-Import
-  (D-303/D-304), die D-543 keyboard-side Live-Sync-Writes, Kalibrierungs- und Migrations-
-  Writes, und das D-508-Profil (`CalibrationProfile.kt:77-79` schreibt per `editor.putInt`).
-  Undo/Restore selbst läuft unter einem Suppress-Flag.
+  (D-303/D-304), die D-543 keyboard-side Live-Sync-Writes, Kalibrierungs- und
+  Migrations-Writes. Undo/Restore selbst läuft unter einem Suppress-Flag.
+- **D-508-Profil-Apply (Frage-Runde 2026-12-23: geroutet):** der Apply wird von
+  `editor.putInt` (`CalibrationProfile.kt:77-79`) auf den Slider-Instanzen-Pfad
+  (`callChangeListener` + persist) umgestellt — er wird als frischer Burst-Eintrag
+  aufgezeichnet und ist rückgängig; die sichtbaren Slider resynchronisieren über denselben
+  Pfad statt der bisherigen manuellen Nach-Pflege.
 - **Backup-Import leert die Historie** — veraltete Einträge würden sonst Prä-Import-Werte
   wiederherstellen.
 - Bewusst begrenzt: Tiefe 1 pro Key. Wer zweimal rutscht, hat danach immer noch „Standard“.
@@ -70,9 +76,12 @@ Alle drei teilen die Historie; kein permanenter Button, kein Platzverbrauch.
 - Text `d685_snackbar_changed` („%1$s geändert: %2$s“), Action `d685_undo` („Rückgängig“)
   → Wiederherstellung des Burst-Starts über denselben `callChangeListener`-Pfad, Eintrag
   konsumiert, Recorder unterdrückt.
-- Werttext wie die Zeile selbst: roher Integer (`showSeekBarValue` zeigt heute ebenfalls
-  keine Einheit). Einheiten-Suffixe sind ausdrücklich v1-non-goal (keine per-Key-
-  Präsentationsmap, keine neuen Format-Strings).
+- Werttext **mit Einheit** (Frage-Runde 2026-12-23, mockgetreu): „geändert: 410 ms“ /
+  „100 %“ / „7 dp“ — eine kleine per-Key-Suffix-Map im Fragment-Companion; ms/%/dp sind
+  sprachneutral, nur `d177_pending_blacklist_expiry_days` bekommt eine echte „Tage“-
+  Ressource (§6). Die Labeled-Slider zeigen ihre Positionsbeschriftung („Mittel“) statt
+  einer Zahl und brauchen kein Suffix. Snackbar und Popup-Menü teilen denselben
+  Formatierer.
 - **Resume-Re-Show (der eigentliche Unfall-Moment):** der Wisch verlässt die App. In
   `onResume`: wenn der neueste Eintrag unconsumed ist und `lastChangeAt <
   RESHOW_WINDOW_MS` (120 s, benannte Konstante, V4) → dieselbe Snackbar erneut. **Dismiss
@@ -130,8 +139,9 @@ Alle drei teilen die Historie; kein permanenter Button, kein Platzverbrauch.
 - Keyboard/D-Pad-Inkremente bleiben unverändert wirksam (Library-Pfad).
 - **Keine Migration:** gleiche Keys, gleiches `persistInt`, gleiche XML-Defaults;
   SettingsMapper, Suche, UiLocale-Tests unberührt.
-- **Einziger Schritt-Inhaltswechsel:** `c01_backspace_extra` + `c01_shift_extra` 1 → 5
-  (51 → 11 Rasten; dieselbe Gewichtsfamilie wie Komma/Punkt auf 10) — **V1, Gerätecheck**.
+- **Einziger Schritt-Inhaltswechsel (Frage-Runde 2026-12-23: entschieden):**
+  `c01_backspace_extra` + `c01_shift_extra` 1 → 5 (51 → 11 Rasten; dieselbe
+  Gewichtsfamilie wie Komma/Punkt auf 10); die Geräterunde bestätigt die Körnung.
 - `LabeledSeekBarPreference`: inhärent grob gerastet (4-5 Positionen), unberührt.
 - Raster-Punkte unter der Track (im Mock illustriert): **nicht** Teil des Plans —
   `AbsSeekBar` hat keine Tick-Unterstützung; möglicher kosmetischer Follow-up.
@@ -140,8 +150,10 @@ Alle drei teilen die Historie; kein permanenter Button, kein Platzverbrauch.
 
 ## §6 Strings
 
-4 neue × 32 Locales: `d685_snackbar_changed`, `d685_undo`, `d685_menu_undo`,
-`d685_menu_default`. UiLocale-Konsistenztest grün. Die Rastung kostet null neue Strings.
+5 neue × 32 Locales: `d685_snackbar_changed`, `d685_undo`, `d685_menu_undo`,
+`d685_menu_default` plus das „Tage“-Suffix für `d177_pending_blacklist_expiry_days` (die
+übrigen Einheiten ms/%/dp leben sprachneutral in der Suffix-Map). UiLocale-Konsistenztest
+grün. Die Rastung kostet null neue Strings.
 
 ## §7 Tests
 
@@ -153,25 +165,25 @@ Alle drei teilen die Historie; kein permanenter Button, kein Platzverbrauch.
 - Geräterunde: der Unfall selbst (Gesture-Wisch über den untersten Slider), Rast-Gefühl,
   Popup-Anker, Snackbar vs. Gestenleiste, V1-Extra-Slider.
 
-## §8 Verifikationspunkte
+## §8 Entscheidungen (Frage-Runde 2026-12-23)
 
-- **V1** — c01-Extra-Slider 1 → 5: Einheit ist dieselbe Gewichtsfamilie wie Komma/Punkt?
-  Gerätecheck.
-- **V2** — D-508-Profil: schreibt heute direkt (`editor.putInt`, CalibrationProfile.kt:77-79)
-  und würde nie aufgezeichnet; außerdem resynchronisiert der Screen die sichtbaren Slider
-  danach manuell. Empfehlung: den Apply über die Slider-Instanzen (`callChangeListener`)
-  routen — „Profil angewendet“ ist genau eine Änderung, die man rückgängig wollen kann.
-  Entscheider: Nutzer.
-- **V3** — Inset-Behandlung der Settings-Liste für die Snackbar-Unterkante
-  (`SettingsScreenActivity` setzt heute statusBars/cutout auf die Toolbar; navBars/
-  systemGestures der Liste verifizieren).
-- **V4** — 30 s Burst-Fenster / 120 s Re-Show-Fenster: benannte Konstanten, nach
-  Gerätegefühl justierbar.
+- **V1 — c01-Extra-Rastung: 5** (§5); die Geräterunde bestätigt die Körnung.
+- **V2 — D-508-Profil: geroutet** (§2) — ein angewendetes Profil ist aufgezeichnet und
+  rückgängig.
+- **V3 — Insets: durch Code-Lektüre geklärt, keine Entscheidung nötig.** Die
+  Settings-Screens sind klassische Fenster (nicht edge-to-edge): `SettingsScreenActivity`
+  paddingt nur die Toolbar-Top-Insets, das Fragment-Layout hat keine eigene
+  Bottom-Behandlung — das Fenster endet ohnehin über der Navigationsleiste. Die Snackbar
+  sitzt damit von selbst über der Gestenzone; das §3-Cover-Check-Padding arbeitet rein
+  innerhalb der RecyclerView.
+- **V4 — 30 s Burst / 120 s Re-Show: bestätigt** als benannte Konstanten
+  (`SLIDER_BURST_WINDOW_MS` / `RESHOW_WINDOW_MS`); nach Gerätegefühl justierbar bleibt.
+- **Wert-Anzeige: mit Einheit** (§3) — mockgetreu; kostet +1 locale String (§6).
 
 ## §9 Non-Goals
 
 Kein Undo für Switches/ListPreferences („Slider Only“); keine persistent bleibende
-Historie; kein „Alles zurücksetzen“; keine Raster-Punkte; keine Einheiten-Suffixe; keine
+Historie; kein „Alles zurücksetzen“; keine Raster-Punkte; keine
 Backup-/Export-Änderungen (die Historie ist nie persistiert und damit nie exportiert).
 
 ## §10 Verhältnis zu anderen Themen
@@ -182,6 +194,6 @@ Backup-/Export-Änderungen (die Historie ist nie persistiert und damit nie expor
 - D-543 (Settings: Live Sync): verifiziert — keine Aufzeichnung.
 - D-303/D-304 (Backup): nichts zu tun; Import leert die Historie (§2).
 - D-407 (Confidence: Unified): die Labeled-Klasse wird wiederverwendet, Accessor ergänzt.
-- D-508: V2.
+- D-508: der Profil-Apply wandert auf den Instanzen-Pfad (§2).
 
 Größe: S–M (~2 Runden + Geräterunde).
