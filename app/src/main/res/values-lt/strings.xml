@@ -509,5 +509,9 @@
     <string name="d685_menu_undo">Atšaukti: %1$s</string>
     <string name="d685_menu_default">Numatytoji: %1$s</string>
     <string name="d685_suffix_days">dienos</string>
+    <string name="d686_dictation_title">Diktavimas (ilgas paspaudimas ↵)</string>
+    <string name="d686_dictation_summary">Palaikykite enter klavišą (mikrofono ženklą kampe), kad perduotumėte sistemos balso įvedimui - atpažinimas vyksta toje programoje su jos pačios leidimais; pats AdaptKey lieka visiškai neprisijungęs. Išjungta: be ženklo, be ilgo paspaudimo.</string>
+    <string name="d686_no_voice_ime_toast">Balso įvedimas nerastas. Įgalinkite balso rašymo programą sistemos nustatymuose.</string>
+    <string name="d686_tip_dictation_chip">Diktavimas vyksta sistemos balso programoje - pats AdaptKey lieka neprisijungęs.</string>
 </resources>
 

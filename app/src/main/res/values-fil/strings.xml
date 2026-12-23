@@ -509,5 +509,9 @@
     <string name="d685_menu_undo">Ibalik: %1$s</string>
     <string name="d685_menu_default">Default: %1$s</string>
     <string name="d685_suffix_days">araw</string>
+    <string name="d686_dictation_title">Pagdidikte (mahabang pindot sa ↵)</string>
+    <string name="d686_dictation_summary">Pindutin nang matagal ang enter key (microphone icon sa sulok) upang ipasa sa voice input ng sistema - ang pagkilala ay tumatakbo sa app na iyon sa sarili nitong pahintulot; ang AdaptKey mismo ay nananatiling ganap na offline. Off: walang icon, walang mahabang pindot.</string>
+    <string name="d686_no_voice_ime_toast">Walang nahanap na voice input. I-activate ang voice-typing app sa system settings.</string>
+    <string name="d686_tip_dictation_chip">Ang pagdidikte ay tumatakbo sa voice app ng sistema - nananatiling offline ang AdaptKey.</string>
 </resources>
 

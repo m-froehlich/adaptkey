@@ -509,5 +509,9 @@
     <string name="d685_menu_undo">Võta tagasi: %1$s</string>
     <string name="d685_menu_default">Vaikeseade: %1$s</string>
     <string name="d685_suffix_days">päeva</string>
+    <string name="d686_dictation_title">Dikteerimine (↵ pikk vajutus)</string>
+    <string name="d686_dictation_summary">Vajutage sisestusklahvi (nurga mikrotefonimärk) pikalt, et anda üle süsteemi häälesisestusele - tuvastus toimub selles rakenduses selle enda õigustega; AdaptKey ise jääb täielikult võrguühenduseta. Välja: märki pole, pikka vajutust pole.</string>
+    <string name="d686_no_voice_ime_toast">Häälesisestust ei leitud. Luba süsteemi seadetes häälega kirjutamise rakendus.</string>
+    <string name="d686_tip_dictation_chip">Dikteerimine töötab süsteemi häälerakenduses - AdaptKey ise jääb võrguühenduseta.</string>
 </resources>
 

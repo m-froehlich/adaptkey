@@ -509,5 +509,9 @@
     <string name="d685_menu_undo">Desfazer: %1$s</string>
     <string name="d685_menu_default">Predefinido: %1$s</string>
     <string name="d685_suffix_days">dias</string>
+    <string name="d686_dictation_title">Ditado (toque longo em ↵)</string>
+    <string name="d686_dictation_summary">Mantenha premida a tecla enter (o ícone de microfone no canto) para passar à entrada de voz do sistema - o reconhecimento corre nessa app com as suas próprias permissões; o próprio AdaptKey permanece totalmente offline. Desligado: sem ícone, sem toque longo.</string>
+    <string name="d686_no_voice_ime_toast">Nenhuma entrada de voz encontrada. Ative uma app de voz nas definições do sistema.</string>
+    <string name="d686_tip_dictation_chip">O ditado corre na app de voz do sistema - o próprio AdaptKey permanece offline.</string>
 </resources>
 

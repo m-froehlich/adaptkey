@@ -509,5 +509,9 @@
     <string name="d685_menu_undo">Kumoa: %1$s</string>
     <string name="d685_menu_default">Oletus: %1$s</string>
     <string name="d685_suffix_days">päivää</string>
+    <string name="d686_dictation_title">Sanelu (↵ pitkä painallus)</string>
+    <string name="d686_dictation_summary">Paina enter-näppäintä pitkään (kulman mikrofonikuvake) siirtyäksesi järjestelmän puheentunnistukseen - tunnistus toimii kyseisessä sovelluksessa sen omilla käyttöoikeuksilla; AdaptKey itse pysyy täysin offline-tilassa. Pois: ei kuvaketta, ei pitkää painallusta.</string>
+    <string name="d686_no_voice_ime_toast">Puheentunnistusta ei löytynyt. Ota käyttöön puheella kirjoittamisen sovellus järjestelmän asetuksissa.</string>
+    <string name="d686_tip_dictation_chip">Sanelu toimii järjestelmän puheapplikaatiossa - AdaptKey itse pysyy offline-tilassa.</string>
 </resources>
 

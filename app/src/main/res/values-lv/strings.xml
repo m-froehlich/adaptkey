@@ -509,5 +509,9 @@
     <string name="d685_menu_undo">Atsaukt: %1$s</string>
     <string name="d685_menu_default">Noklusējums: %1$s</string>
     <string name="d685_suffix_days">dienas</string>
+    <string name="d686_dictation_title">Diktēšana (garš spiediens ↵)</string>
+    <string name="d686_dictation_summary">Garši nospiediet enter taustiņu (mikrofona zīme stūrī), lai nodotu sistēmas balss ievadei - atpazīšana notiek tajā lietotnē ar tās pašas atļaujām; pats AdaptKey paliek pilnībā bezsaistē. Izslēgts: bez zīmes, bez garā spiediena.</string>
+    <string name="d686_no_voice_ime_toast">Balss ievade nav atrasta. Sistēmas iestatījumos iespējojiet balss rakstīšanas lietotni.</string>
+    <string name="d686_tip_dictation_chip">Diktēšana notiek sistēmas balss lietotnē - pats AdaptKey paliek bezsaistē.</string>
 </resources>
 

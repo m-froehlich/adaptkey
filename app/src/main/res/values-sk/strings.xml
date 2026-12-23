@@ -509,5 +509,9 @@
     <string name="d685_menu_undo">Späť: %1$s</string>
     <string name="d685_menu_default">Predvolené: %1$s</string>
     <string name="d685_suffix_days">dní</string>
+    <string name="d686_dictation_title">Diktovanie (dlhé stlačenie ↵)</string>
+    <string name="d686_dictation_summary">Podržaním klávesy enter (ikona mikrofónu v rohu) odovzdáte systémovému hlasovému vstupu - rozpoznávanie beží v tejto aplikácii s jej vlastnými oprávneniami; samotná AdaptKey zostáva úplne offline. Vypnuté: bez ikony, bez dlhého stlačenia.</string>
+    <string name="d686_no_voice_ime_toast">Hlasový vstup sa nenašiel. Povoľte aplikáciu na hlasové písanie v nastaveniach systému.</string>
+    <string name="d686_tip_dictation_chip">Diktovanie beží v hlasovej aplikácii systému - samotná AdaptKey zostáva offline.</string>
 </resources>
 

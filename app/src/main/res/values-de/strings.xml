@@ -571,5 +571,9 @@
     <string name="d685_menu_undo">Rückgängig: %1$s</string>
     <string name="d685_menu_default">Standard: %1$s</string>
     <string name="d685_suffix_days">Tage</string>
+    <string name="d686_dictation_title">Diktat (↵ lange drücken)</string>
+    <string name="d686_dictation_summary">↵-Taste lange drücken (Mikrofon-Symbol in der Ecke), um an die System-Spracheingabe zu übergeben - die Erkennung läuft in dieser App mit deren eigenen Berechtigungen; AdaptKey selbst bleibt komplett offline. Aus: kein Symbol, kein langes Drücken.</string>
+    <string name="d686_no_voice_ime_toast">Keine Spracheingabe gefunden. Aktiviere eine Spracheingabe-App in den Systemeinstellungen.</string>
+    <string name="d686_tip_dictation_chip">Diktieren läuft in der System-Spracheingabe - AdaptKey selbst bleibt offline.</string>
 </resources>
 

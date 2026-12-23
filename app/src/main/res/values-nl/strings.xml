@@ -509,5 +509,9 @@
     <string name="d685_menu_undo">Ongedaan maken: %1$s</string>
     <string name="d685_menu_default">Standaard: %1$s</string>
     <string name="d685_suffix_days">dagen</string>
+    <string name="d686_dictation_title">Dicteren (lange druk op ↵)</string>
+    <string name="d686_dictation_summary">Houd de enter-toets (het microfoonpictogram in de hoek) lang ingedrukt om over te dragen aan de spraakinvoer van het systeem - de herkenning draait in die app onder diens eigen machtigingen; AdaptKey zelf blijft volledig offline. Uit: geen pictogram, geen lange druk.</string>
+    <string name="d686_no_voice_ime_toast">Geen spraakinvoer gevonden. Schakel een spraakinvoer-app in de systeeminstellingen in.</string>
+    <string name="d686_tip_dictation_chip">Dicteren draait in de spraak-app van het systeem - AdaptKey zelf blijft offline.</string>
 </resources>
 

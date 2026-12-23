@@ -509,5 +509,9 @@
     <string name="d685_menu_undo">Batilisha: %1$s</string>
     <string name="d685_menu_default">Chaguo-msingi: %1$s</string>
     <string name="d685_suffix_days">siku</string>
+    <string name="d686_dictation_title">Kuandika kwa sauti (bonyeza ↵ kwa muda mrefu)</string>
+    <string name="d686_dictation_summary">Bonyeza kitufe cha enter kwa muda mrefu (alama ya maikrofoni kwenye kona) ili ukabidhi kwa kuingiza sauti cha mfumo - utambuzi unafanya kazi katika programu hiyo kwa ruhusa zake; AdaptKey yenyewe inabaki nje ya mtandao kabisa. Imezimwa: hakuna alama, hakuna kubonyeza kwa muda mrefu.</string>
+    <string name="d686_no_voice_ime_toast">Kuingiza sauti hakupatikana. Wezesha programu ya kuandika kwa sauti katika mipangilio ya mfumo.</string>
+    <string name="d686_tip_dictation_chip">Kuandika kwa sauti kunafanya kazi katika programu ya sauti ya mfumo - AdaptKey yenyewe inabaki nje ya mtandao.</string>
 </resources>
 

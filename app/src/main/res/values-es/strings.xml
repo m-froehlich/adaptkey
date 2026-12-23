@@ -509,5 +509,9 @@
     <string name="d685_menu_undo">Deshacer: %1$s</string>
     <string name="d685_menu_default">Predeterminado: %1$s</string>
     <string name="d685_suffix_days">días</string>
+    <string name="d686_dictation_title">Dictado (pulsación larga en ↵)</string>
+    <string name="d686_dictation_summary">Mantén pulsada la tecla intro (el icono de micrófono en su esquina) para pasar a la entrada de voz del sistema: el reconocimiento se ejecuta en esa aplicación con sus propios permisos; AdaptKey permanece completamente sin conexión. Desactivado: sin icono, sin pulsación larga.</string>
+    <string name="d686_no_voice_ime_toast">No se encontró entrada de voz. Activa una aplicación de voz en los ajustes del sistema.</string>
+    <string name="d686_tip_dictation_chip">El dictado se ejecuta en la app de voz del sistema - AdaptKey permanece sin conexión.</string>
 </resources>
 

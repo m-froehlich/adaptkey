@@ -509,5 +509,9 @@
     <string name="d685_menu_undo">Buat asal: %1$s</string>
     <string name="d685_menu_default">Lalai: %1$s</string>
     <string name="d685_suffix_days">hari</string>
+    <string name="d686_dictation_title">Dikte (tekan lama ↵)</string>
+    <string name="d686_dictation_summary">Tekan lama kekunci enter (ikon mikrofon di penjuru) untuk serah kepada input suara sistem - pengecaman berjalan dalam aplikasi itu dengan kebenarannya sendiri; AdaptKey sendiri kekal sepenuhnya luar talian. Mati: tiada ikon, tiada tekanan lama.</string>
+    <string name="d686_no_voice_ime_toast">Input suara tidak ditemui. Dayakan aplikasi taipan suara dalam tetapan sistem.</string>
+    <string name="d686_tip_dictation_chip">Dikte berjalan dalam aplikasi suara sistem - AdaptKey sendiri kekal luar talian.</string>
 </resources>
 

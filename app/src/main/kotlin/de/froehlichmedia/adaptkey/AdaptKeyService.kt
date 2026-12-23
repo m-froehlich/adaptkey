@@ -39,6 +39,7 @@ import android.view.inputmethod.ExtractedTextRequest
 import android.view.inputmethod.InlineSuggestionsRequest
 import android.view.inputmethod.InlineSuggestionsResponse
 import android.view.inputmethod.InputConnection
+import android.view.inputmethod.InputMethodManager
 import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.TextView
@@ -266,6 +267,11 @@ class AdaptKeyService : InputMethodService() {
     // Never blocks typing: the chip rides the ordinary render pipeline (D-562) and yields to a pending
     // S-06 replacement preview, so autocorrect itself stays fully functional underneath it.
     private val featureTips = FeatureTips()
+    // D-686: set when a dictation hand-off actually switched away (direct switch or picker shown,
+    // never the no-voice-IME toast), consumed in onStartInputView on the return - the one-time tip's
+    // arming moment (the demonstration is the lesson). A plain field, never persisted: a process
+    // death mid-dictation simply loses the tip, exactly like any other never-armed first-use event.
+    private var dictationHandoffJustHappened = false
     // D-626/D-627: the gesture-tip queue for existing installs - one gesture tip per keyboard
     // session, in the fixed GestureTipQueue.SESSION_ORDER, until every gesture has been announced.
     // The session starts in onCreate (remaining derived from the store's shown-flags), and the
@@ -2322,6 +2328,11 @@ class AdaptKeyService : InputMethodService() {
             // 😊 key would be redundant). The service resolves the effective flag; the layouts
             // never see CombinedKeyMode.
             view.showEmojiKey = s.showBottomRowEmojiKey && s.combinedKeyMode != CombinedKeyMode.EMOJI
+            // D-686: the enter key's dictation hand-off - the setting AND not a password field (the
+            // D-650 term: dictated text would land with an external service, the P-02 promise class).
+            // applySettings runs at every onStartInputView, so the flag re-derives per field start and
+            // the glyph follows the field.
+            view.dictationEnabled = s.enterDictation && !isPasswordField
             view.showAltHints = s.showAltHints
             view.heightPreset = s.keyboardHeight // D-681: Compact/Normal/Tall over the base row height
             // D-92: the calculator page's currency/decimal-separator keys follow the device's system
@@ -3585,6 +3596,14 @@ class AdaptKeyService : InputMethodService() {
         settings = SettingsStore.load(this)
         // applySettings() already ends with applyActiveLanguageToView().
         applySettings()
+        // D-686: the dictation hand-off's return moment - the voice IME finished and the system handed
+        // the field back to us. The session flag converts the return into the one-time tip's arming
+        // (the demonstration is the lesson, the D-620 discipline); the toast case never set it, so it
+        // arms nothing. Only a fresh field start (not an in-field restart) is a genuine return.
+        if (!restarting && dictationHandoffJustHappened) {
+            dictationHandoffJustHappened = false
+            maybeArmFeatureTip(FeatureTipId.DICTATION, getString(R.string.d686_tip_dictation_chip))
+        }
         // Refresh caches made stale by the settings editors (e.g. the blacklist) before typing starts.
         if (::stores.isInitialized) {
             val warm = stores.values.toList()
@@ -5982,6 +6001,9 @@ class AdaptKeyService : InputMethodService() {
         // D-595: the space-bar update marker's navigation shortcut - always wired (the override applies
         // regardless of the cursor-control setting); emoji search nulls it again while it captures.
         view.onSpaceUpdateNavigateListener = AdaptKeyboardView.OnSpaceUpdateNavigateListener { openLanguagePacksFromSpaceMarker() }
+        // D-686: the enter key's dictation hand-off - always wired (the effective flag rides
+        // applySettings); emoji search nulls it again while it captures.
+        view.onDictationListener = AdaptKeyboardView.OnDictationListener { performDictationHandoff() }
         // D-632: the swipe-opened period/comma popup is the ALT_SWIPE feature tip's trigger site.
         view.onAltSwipeListener = AdaptKeyboardView.OnAltSwipeListener { maybeArmAltSwipeTip() }
         // D-516/G-09: the glide stroke lifecycle (null while emoji search captures the keyboard).
@@ -6013,6 +6035,10 @@ class AdaptKeyService : InputMethodService() {
         // space long-press stays a plain no-op exactly as before (the view-side candidate checks the
         // listener, so no space long-press is even scheduled). Restored by wireLetterKeyListeners().
         view?.onSpaceUpdateNavigateListener = null
+        // D-686: the same for the dictation hand-off - the capture mode's own ENTER leaves search, so
+        // its long-press must never hand the field to the voice IME mid-query (the view-side candidate
+        // checks the listener, the D-595 shape). Restored by wireLetterKeyListeners().
+        view?.onDictationListener = null
         // D-632: the same for the instant-popup tip's trigger - the capture mode's swipe-opened popup
         // announces nothing (its commit is a local search action, restored by wireLetterKeyListeners()).
         view?.onAltSwipeListener = null
@@ -6158,6 +6184,57 @@ class AdaptKeyService : InputMethodService() {
      * 
      * @param forward true for a right swipe (advances through the cycle), false for a left swipe (goes back)
      */
+    /**
+     * D-686: the enter key's long-press hand-off - AdaptKey switches the input method to the system's
+     * voice input (the recognition runs THERE, under its own network permission; AdaptKey itself stays
+     * completely offline - no INTERNET, no microphone permission, no recognizer intents of any kind).
+     * The decision is [DictationHandoffPolicy]'s, from a fresh enabled-IME snapshot per press.
+     *
+     * The composing word is finalised only when a hand-off actually happens (the V-04/D-130 seam -
+     * `finalizeAndCommit` is what a language switch does): the no-voice-IME toast case must not commit
+     * a word the user is still typing, since the field stays ours.
+     *
+     * The return needs no machinery of its own (the plan's decision 3): the system brings AdaptKey
+     * back when the voice IME finishes, the ordinary `onStartInputView` paths re-derive everything,
+     * and the session flag [dictationHandoffJustHappened] arms the one-time tip there.
+     */
+    private fun performDictationHandoff() {
+        val imm = getSystemService(InputMethodManager::class.java) ?: return
+        val snapshot = imm.enabledInputMethodList.map { imi ->
+            DictationHandoffPolicy.EnabledIme(
+                imi.id,
+                // "voice" - the mode string InputMethodSubtype.SUBTYPE_MODE_VOICE stands for; that
+                // constant itself never became public API, the literal is the platform contract
+                // (Google Voice Typing declares it on every one of its voice subtypes).
+                (0 until imi.subtypeCount).any { imi.getSubtypeAt(it).mode == "voice" }
+            )
+        }
+        when (val decision = DictationHandoffPolicy.decide(snapshot)) {
+            is DictationHandoffPolicy.Decision.Direct -> {
+                diag("AdaptKey", "dictationHandoff: direct switch")
+                currentInputConnection?.let {
+                    finalizeAndCommit(it, "")
+                    clearSuggestions()
+                }
+                switchInputMethod(decision.imId)
+                dictationHandoffJustHappened = true
+            }
+            DictationHandoffPolicy.Decision.ShowPicker -> {
+                diag("AdaptKey", "dictationHandoff: picker (${snapshot.count { it.hasVoiceSubtype }} voice IMEs)")
+                currentInputConnection?.let {
+                    finalizeAndCommit(it, "")
+                    clearSuggestions()
+                }
+                imm.showInputMethodPicker()
+                dictationHandoffJustHappened = true
+            }
+            DictationHandoffPolicy.Decision.None -> {
+                diag("AdaptKey", "dictationHandoff: no enabled voice IME")
+                Toast.makeText(this, R.string.d686_no_voice_ime_toast, Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
+    
     private fun toggleLanguage(ic: InputConnection, forward: Boolean) {
         val start = SystemClock.uptimeMillis()
         toggleLanguageNow(ic, forward)

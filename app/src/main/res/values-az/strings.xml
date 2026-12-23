@@ -509,5 +509,9 @@
     <string name="d685_menu_undo">Geri al: %1$s</string>
     <string name="d685_menu_default">Standart: %1$s</string>
     <string name="d685_suffix_days">gün</string>
+    <string name="d686_dictation_title">Diktant (↵ basılı saxla)</string>
+    <string name="d686_dictation_summary">Sistem səs daxiletməsinə keçmək üçün ↵ düyməsini (küncdə mikrofon işarəsi) basılı saxlayın - tanınma o tətbiqdə onun öz icazələri ilə baş verir; AdaptKey-in özü tamamilə oflayn qalır. Bağlı: işarə yoxdur, uzun basma yoxdur.</string>
+    <string name="d686_no_voice_ime_toast">Səs daxiletməsi tapılmadı. Sistem parametrlərində səs yazma tətbiqini aktivləşdirin.</string>
+    <string name="d686_tip_dictation_chip">Diktant sistem səs tətbiqində işləyir - AdaptKey-in özü oflayn qalır.</string>
 </resources>
 

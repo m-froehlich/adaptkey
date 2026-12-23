@@ -154,6 +154,11 @@ object SettingsStore {
     // own slot (the service resolves that; the stored value stays as-is).
     const val KEY_SHOW_BOTTOM_ROW_EMOJI_KEY = "d555_bottom_row_emoji_key"
     
+    // D-686: the enter key's dictation hand-off (default ON) - the corner glyph plus the long-press
+    // that switches to the system's voice input. Hidden and dead at runtime while a password field is
+    // focused (the service resolves that; the stored value stays as-is).
+    const val KEY_ENTER_DICTATION = "d686_enter_dictation"
+    
     // D-636: whether the keys' corner long-press glyphs are drawn. Draw-only - the popup is unaffected.
     const val KEY_ALT_HINTS_VISIBLE = "d636_alt_hints_visible"
     
@@ -278,6 +283,7 @@ object SettingsStore {
     
     /** Default stored boolean for the D-555 bottom-row emoji-key toggle (on - default-on per the plan). */
     const val DEF_SHOW_BOTTOM_ROW_EMOJI_KEY = true
+    const val DEF_ENTER_DICTATION = true
     
     /** Default for [KEY_ALT_HINTS_VISIBLE] (on - today's behaviour, D-636). */
     const val DEF_ALT_HINTS_VISIBLE = true
@@ -369,6 +375,7 @@ object SettingsStore {
             apostropheKeyModeKey = loadApostropheKeyMode(p),
             legacyShowApostropheKey = legacyApostropheKey,
             showBottomRowEmojiKey = p.getBoolean(KEY_SHOW_BOTTOM_ROW_EMOJI_KEY, DEF_SHOW_BOTTOM_ROW_EMOJI_KEY),
+            enterDictation = p.getBoolean(KEY_ENTER_DICTATION, DEF_ENTER_DICTATION),
             showAltHints = p.getBoolean(KEY_ALT_HINTS_VISIBLE, DEF_ALT_HINTS_VISIBLE),
             keyboardSkinKey = p.getString(KEY_KEYBOARD_SKIN, DEF_KEYBOARD_SKIN)
         )
@@ -683,6 +690,7 @@ object SettingsStore {
         KEY_APOSTROPHE_KEY_MODE,
         KEY_COMBINED_KEY_MODE,
         KEY_SHOW_BOTTOM_ROW_EMOJI_KEY,
+        KEY_ENTER_DICTATION,
         KEY_ALT_HINTS_VISIBLE,
         KEY_SPACE_BELOW_NUMBER_ROW,
         KEY_SPACE_ABOVE_SPACE_ROW,

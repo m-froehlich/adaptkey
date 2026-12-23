@@ -62,6 +62,16 @@
         android:summary="@string/d555_emoji_key_summary"
         android:defaultValue="true" />
 
+    <!-- D-686: the enter key's dictation hand-off - the corner glyph advertises the long-press that
+         switches to the system's voice input (the recognition runs in that app under its own
+         permissions; AdaptKey itself stays completely offline). Hidden and dead while a password
+         field is focused (D-650). Default ON. -->
+    <SwitchPreferenceCompat
+        android:key="d686_enter_dictation"
+        android:title="@string/d686_dictation_title"
+        android:summary="@string/d686_dictation_summary"
+        android:defaultValue="true" />
+
 
 
     <!-- D-681: the keyboard height preset (Compact/Normal/Tall = 85/100/115 % of the base row

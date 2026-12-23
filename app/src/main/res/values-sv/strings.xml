@@ -509,5 +509,9 @@
     <string name="d685_menu_undo">Ångra: %1$s</string>
     <string name="d685_menu_default">Standard: %1$s</string>
     <string name="d685_suffix_days">dagar</string>
+    <string name="d686_dictation_title">Diktering (långtryck på ↵)</string>
+    <string name="d686_dictation_summary">Håll enter-tangenten (mikrofonikonen i hörnet) intryckt för att överlämna till systemets röstinmatning - igenkänningen körs i den appen med dess egna behörigheter; AdaptKey själv förblir helt offline. Av: ingen ikon, inget långtryck.</string>
+    <string name="d686_no_voice_ime_toast">Ingen röstinmatning hittades. Aktivera en röstinmatningsapp i systeminställningarna.</string>
+    <string name="d686_tip_dictation_chip">Diktering körs i systemets röstapp - AdaptKey själv förblir offline.</string>
 </resources>
 

@@ -509,5 +509,9 @@
     <string name="d685_menu_undo">Отменить: %1$s</string>
     <string name="d685_menu_default">По умолчанию: %1$s</string>
     <string name="d685_suffix_days">дней</string>
+    <string name="d686_dictation_title">Диктовка (долгое нажатие ↵)</string>
+    <string name="d686_dictation_summary">Удерживайте клавишу ввода (значок микрофона в углу), чтобы передать системному голосовому вводу - распознавание выполняется в том приложении, с его собственными разрешениями; сам AdaptKey остаётся полностью офлайн. Выкл.: без значка, без долгого нажатия.</string>
+    <string name="d686_no_voice_ime_toast">Голосовой ввод не найден. Включите приложение голосового набора в настройках системы.</string>
+    <string name="d686_tip_dictation_chip">Диктовка выполняется в голосовом приложении системы - сам AdaptKey остаётся офлайн.</string>
 </resources>
 

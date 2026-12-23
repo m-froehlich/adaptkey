@@ -509,5 +509,9 @@
     <string name="d685_menu_undo">Cofnij: %1$s</string>
     <string name="d685_menu_default">Domyślne: %1$s</string>
     <string name="d685_suffix_days">dni</string>
+    <string name="d686_dictation_title">Dyktowanie (przytrzymanie ↵)</string>
+    <string name="d686_dictation_summary">Przytrzymaj klawisz enter (ikona mikrofonu w rogu), aby przekazać sterowanie wejściem głosowym systemu - rozpoznawanie działa w tej aplikacji na jej własnych uprawnieniach; sam AdaptKey pozostaje całkowicie offline. Wyłączone: brak ikony, brak przytrzymania.</string>
+    <string name="d686_no_voice_ime_toast">Nie znaleziono wejścia głosowego. Włącz aplikację wpisywania głosem w ustawieniach systemu.</string>
+    <string name="d686_tip_dictation_chip">Dyktowanie działa w aplikacji głosowej systemu - sam AdaptKey pozostaje offline.</string>
 </resources>
 

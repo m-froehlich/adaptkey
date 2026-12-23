@@ -59,6 +59,9 @@ object SerbianLayout {
      *        `!?#` key ([KeyboardLayout.lettersBottomRow]; width funded from the L-02 widening). Defaults
      *        to false - every pre-D-555 call site unchanged; the runtime value is the resolved setting
      *        (default ON, hidden while C-27 puts the emoji mode in the combined key's own slot).
+     * @param showDictationHint D-686: whether the enter key carries the dictation corner glyph
+     *        ([KeyboardLayout.MIC_HINT] - the resolved setting AND not a password field, resolved by
+     *        the service). Defaults to false - every pre-D-686 call site unchanged.
      * @return the keyboard as a list of rows, each a list of [Key] from left to right
      */
     fun rows(
@@ -67,7 +70,8 @@ object SerbianLayout {
         urlMode: Boolean = false,
         emailMode: Boolean = false,
         locale: Locale = Locale.getDefault(),
-        showEmojiKey: Boolean = false
+        showEmojiKey: Boolean = false,
+        showDictationHint: Boolean = false
     ): List<List<Key>> {
         val result = ArrayList<List<Key>>()
         
@@ -98,7 +102,7 @@ object SerbianLayout {
             } else {
                 // D-555: the shared bottom-row builder - Serbian Cyrillic carries the dedicated
                 // emoji key like every other geometry (universal, never per-layout gated).
-                KeyboardLayout.lettersBottomRow(proportions, showEmojiKey)
+                KeyboardLayout.lettersBottomRow(proportions, showEmojiKey, showDictationHint)
             }
         )
         

@@ -626,5 +626,10 @@
     <string name="d685_menu_undo">Undo: %1$s</string>
     <string name="d685_menu_default">Default: %1$s</string>
     <string name="d685_suffix_days">days</string>
+    <!-- D-686: the dictation hand-off - the enter-key long-press hands the field to the voice input of the system; AdaptKey itself stays completely offline. -->
+    <string name="d686_dictation_title">Dictation (long-press ↵)</string>
+    <string name="d686_dictation_summary">Long-press the enter key (microphone glyph in its corner) to hand over to the system\'s voice input - recognition runs in that app under its own permissions; AdaptKey itself stays completely offline. Off: no glyph, no long-press.</string>
+    <string name="d686_no_voice_ime_toast">No voice input found. Enable a voice-typing app in the system settings.</string>
+    <string name="d686_tip_dictation_chip">Dictation runs in the system\'s voice app - AdaptKey itself stays offline.</string>
 </resources>
 

@@ -509,5 +509,9 @@
     <string name="d685_menu_undo">Angre: %1$s</string>
     <string name="d685_menu_default">Standard: %1$s</string>
     <string name="d685_suffix_days">dager</string>
+    <string name="d686_dictation_title">Diktering (langt trykk på ↵)</string>
+    <string name="d686_dictation_summary">Hold enter-tasten (mikrofonsymbolet i hjørnet) inne for å overgi til systemets taleinndata - gjenkjenningen kjører i den appen med dens egne tillatelser; selve AdaptKey forblir helt frakoblet. Av: ingen symbol, ingen langt trykk.</string>
+    <string name="d686_no_voice_ime_toast">Ingen taleinndata funnet. Aktiver en taleinndata-app i systeminnstillingene.</string>
+    <string name="d686_tip_dictation_chip">Diktering kjører i systemets taleapp - selve AdaptKey forblir frakoblet.</string>
 </resources>
 

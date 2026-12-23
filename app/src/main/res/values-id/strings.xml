@@ -509,5 +509,9 @@
     <string name="d685_menu_undo">Urungkan: %1$s</string>
     <string name="d685_menu_default">Bawaan: %1$s</string>
     <string name="d685_suffix_days">hari</string>
+    <string name="d686_dictation_title">Dikte (tekan lama ↵)</string>
+    <string name="d686_dictation_summary">Tekan lama tombol enter (ikon mikrofon di sudutnya) untuk beralih ke masukan suara sistem - pengenalan berjalan di aplikasi tersebut dengan izinnya sendiri; AdaptKey sendiri tetap sepenuhnya offline. Nonaktif: tanpa ikon, tanpa tekanan lama.</string>
+    <string name="d686_no_voice_ime_toast">Masukan suara tidak ditemukan. Aktifkan aplikasi pengetikan suara di pengaturan sistem.</string>
+    <string name="d686_tip_dictation_chip">Dikte berjalan di aplikasi suara sistem - AdaptKey sendiri tetap offline.</string>
 </resources>
 

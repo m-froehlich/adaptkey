@@ -533,6 +533,37 @@ class KeyboardLayoutTest {
     }
     
     @Test
+    fun `D-686 the default enter key carries no dictation hint`() {
+        assertNull(KeyboardLayout.rows().last().last().hint)
+    }
+    
+    @Test
+    fun `D-686 showDictationHint puts the mic glyph on the enter key and changes nothing else`() {
+        val without = KeyboardLayout.rows(proportions = KeyProportions(), showEmojiKey = true, showDictationHint = true).last()
+        val plain = KeyboardLayout.rows(proportions = KeyProportions(), showEmojiKey = true).last()
+        
+        // Byte-identical row except the enter key's hint: same size, same codes, same weights.
+        assertEquals(plain.size, without.size)
+        assertEquals(plain.map { it.code }, without.map { it.code })
+        assertEquals(plain.map { it.weight }, without.map { it.weight })
+        assertNull(plain.last().hint)
+        assertEquals(KeyboardLayout.MIC_HINT, without.last().hint)
+        assertEquals(KeyCode.ENTER, without.last().code)
+    }
+    
+    @Test
+    fun `D-686 url and email rows never carry the dictation hint`() {
+        assertTrue(
+            KeyboardLayout.rows(urlMode = true, locale = Locale.GERMANY, showDictationHint = true)
+                .last().last().hint == null
+        )
+        assertTrue(
+            KeyboardLayout.rows(emailMode = true, locale = Locale.GERMANY, showDictationHint = true)
+                .last().last().hint == null
+        )
+    }
+    
+    @Test
     fun `key ids distinguish characters from control keys`() {
         val rows = KeyboardLayout.rows()
         

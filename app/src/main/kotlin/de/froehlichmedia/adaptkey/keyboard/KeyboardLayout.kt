@@ -35,6 +35,14 @@ object KeyboardLayout {
     /** D-555: the dedicated bottom-row emoji key's glyph - the same one the extra-row button and the combined key's emoji mode show. */
     const val EMOJI_KEY_LABEL = "😊"
     
+    /**
+     * D-686: the enter key's dictation corner glyph - the long-press's visible promise (the glyph
+     * advertises exactly what the hold delivers: the hand-off to the system's voice input). Rendered
+     * through the generic corner-hint branch, the same slot the `!?#` key's [SYMBOL_KEY_HINT] already
+     * uses on a control key; a glyph swap on device feedback is the D-675 incognito-glyph precedent.
+     */
+    const val MIC_HINT = "🎙"
+    
     // D-511 (Alt-Belegungs-Reform plan §2.3/§2.4): the reformed number row - every digit carries a RIGHT
     // corner (the US shifted row, each also its digit's release default - "US holy cows stay put" as right
     // corners) and, where the user's assignment table gives one, a LEFT corner: the German-QWERTZ survivors
@@ -300,6 +308,12 @@ object KeyboardLayout {
      *        runtime value is the resolved setting (default ON, hidden while C-27 puts the emoji mode
      *        in the combined key's own slot), pushed through the view. The key's width is funded from
      *        the L-02 widening via [KeyProportions.fundedBottomRow] - never from the space bar.
+     * @param showDictationHint D-686: whether the enter key carries the dictation corner glyph
+     *        ([MIC_HINT]). Defaults to false so every pre-D-686 call site (and test) is unchanged; the
+     *        runtime value is the resolved setting AND not a password field (D-650 - dictated text
+     *        would land with an external service), pushed through the view. URL/email rows, symbol
+     *        pages and the calculator keep their hint-less enters by construction, so the glyph can
+     *        never appear there.
      * @return the keyboard as a list of rows, each a list of [Key] from left to right
      */
     fun rows(
@@ -311,7 +325,8 @@ object KeyboardLayout {
         emailMode: Boolean = false,
         locale: Locale = Locale.getDefault(),
         showApostropheKey: Boolean = true,
-        showEmojiKey: Boolean = false
+        showEmojiKey: Boolean = false,
+        showDictationHint: Boolean = false
     ): List<List<Key>> {
         val result = ArrayList<List<Key>>()
         
@@ -355,7 +370,7 @@ object KeyboardLayout {
             } else if (emailMode) {
                 emailBottomRow(proportions, locale)
             } else {
-                lettersBottomRow(proportions, showEmojiKey)
+                lettersBottomRow(proportions, showEmojiKey, showDictationHint)
             }
         )
         
@@ -378,9 +393,12 @@ object KeyboardLayout {
      * @param proportions the key-proportion configuration (C-01)
      * @param showEmojiKey D-555: whether the dedicated emoji key is shown (the resolved setting;
      *        the C-27=Emoji suppression is resolved by the service before this flag is built)
+     * @param showDictationHint D-686: whether the enter key carries the dictation corner glyph
+     *        ([MIC_HINT]) - the resolved setting AND not a password field, resolved by the service
+     *        before this flag is built (the same discipline as [showEmojiKey]'s C-27 resolution)
      * @return the row as a list of [Key] from left to right
      */
-    fun lettersBottomRow(proportions: KeyProportions, showEmojiKey: Boolean): List<Key> {
+    fun lettersBottomRow(proportions: KeyProportions, showEmojiKey: Boolean, showDictationHint: Boolean = false): List<Key> {
         val funded = if (showEmojiKey) proportions.fundedBottomRow() else null
         return buildList {
             // L-03/D-531: combined special-characters key - drawn `!?#`, tap opens the
@@ -396,7 +414,14 @@ object KeyboardLayout {
             add(Key(label = "space", code = KeyCode.SPACE, char = ' ', weight = KeyProportions.SPACE_WEIGHT))
             // D-02 / D-22: the full-stop key carries the sentence terminators (. ! ?).
             add(charKey('.', alternatives = PERIOD_ALTERNATIVES, weight = funded?.periodWeight ?: proportions.periodWeight))
-            add(Key(label = "↵", code = KeyCode.ENTER, weight = proportions.enterWeight))
+            add(
+                Key(
+                    label = "↵",
+                    code = KeyCode.ENTER,
+                    hint = if (showDictationHint) MIC_HINT else null,
+                    weight = proportions.enterWeight
+                )
+            )
         }
     }
     

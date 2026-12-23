@@ -239,4 +239,13 @@ class AzertyLayoutTest {
         assertEquals(KeyCode.EMOJI, bottomRow[1].code)
         assertTrue(AzertyLayout.rows().last().none { it.code == KeyCode.EMOJI })
     }
+    
+    @Test
+    fun `D-686 the dictation hint rides the AZERTY enter key when enabled and is absent by default`() {
+        val bottomRow = AzertyLayout.rows(showDictationHint = true).last()
+        
+        assertEquals(KeyboardLayout.MIC_HINT, bottomRow.last().hint)
+        assertEquals(KeyCode.ENTER, bottomRow.last().code)
+        assertNull(AzertyLayout.rows().last().last().hint)
+    }
 }

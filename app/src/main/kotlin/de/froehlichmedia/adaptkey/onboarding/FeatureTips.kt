@@ -112,6 +112,15 @@ enum class FeatureTipId {
     DOUBLE_SPACE_PERIOD,
 
     /**
+     * D-686: the first dictation hand-off's RETURN - the enter key's long-press switched to the
+     * system's voice input and the system handed the field back. Armed at the return, never at the
+     * tap (the demonstration is the lesson - the D-620 discipline): the hand-off's session flag is
+     * consumed in `onStartInputView`, so the chip lands right when the user is back and looking at
+     * the keyboard. The no-voice-IME toast case never arms anything.
+     */
+    DICTATION,
+
+    /**
      * D-626: the five gesture tips, served sequentially from [GestureTipQueue] for existing
      * installs - gestures have no natural "first use" event (whoever performs one already knows
      * it), so they are SCHEDULED instead: one per keyboard session, in the fixed

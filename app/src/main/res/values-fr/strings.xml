@@ -509,5 +509,9 @@
     <string name="d685_menu_undo">Annuler : %1$s</string>
     <string name="d685_menu_default">Par défaut : %1$s</string>
     <string name="d685_suffix_days">jours</string>
+    <string name="d686_dictation_title">Dictée (appui long sur ↵)</string>
+    <string name="d686_dictation_summary">Maintenez appuyée la touche entrée (l\'icône micro dans son coin) pour passer à la saisie vocale du système - la reconnaissance s\'exécute dans cette application avec ses propres autorisations ; AdaptKey lui-même reste totalement hors ligne. Désactivé : ni icône ni appui long.</string>
+    <string name="d686_no_voice_ime_toast">Aucune saisie vocale trouvée. Activez une application de saisie vocale dans les paramètres du système.</string>
+    <string name="d686_tip_dictation_chip">La dictée s\'exécute dans l\'application vocale du système - AdaptKey lui-même reste hors ligne.</string>
 </resources>
 

@@ -509,5 +509,9 @@
     <string name="d685_menu_undo">Anulare: %1$s</string>
     <string name="d685_menu_default">Prestabilit: %1$s</string>
     <string name="d685_suffix_days">zile</string>
+    <string name="d686_dictation_title">Dictare (apăsare lungă pe ↵)</string>
+    <string name="d686_dictation_summary">Țineți apăsată tasta enter (pictograma microfon din colț) pentru a preda intrării vocale a sistemului - recunoașterea rulează în acea aplicație cu propriile permisiuni; AdaptKey însuși rămâne complet offline. Dezactivat: fără pictogramă, fără apăsare lungă.</string>
+    <string name="d686_no_voice_ime_toast">Nu s-a găsit nicio intrare vocală. Activați o aplicație de dictare vocală în setările sistemului.</string>
+    <string name="d686_tip_dictation_chip">Dictarea rulează în aplicația vocală a sistemului - AdaptKey însuși rămâne offline.</string>
 </resources>
 

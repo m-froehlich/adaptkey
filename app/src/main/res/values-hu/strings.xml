@@ -509,5 +509,9 @@
     <string name="d685_menu_undo">Visszavonás: %1$s</string>
     <string name="d685_menu_default">Alapértelmezett: %1$s</string>
     <string name="d685_suffix_days">nap</string>
+    <string name="d686_dictation_title">Diktálás (↵ hosszú nyomás)</string>
+    <string name="d686_dictation_summary">Tartsd lenyomva az enter billentyűt (a mikrofon ikon a sarkában) az átadáshoz a rendszer hangbevitelének - a felismerés abban az alkalmazásban fut, annak saját engedélyeivel; maga az AdaptKey teljesen offline marad. Ki: nincs ikon, nincs hosszú nyomás.</string>
+    <string name="d686_no_voice_ime_toast">Nem található hangbevitel. Engedélyezz hangalapú beviteli alkalmazást a rendszerbeállításokban.</string>
+    <string name="d686_tip_dictation_chip">A diktálás a rendszer hangalkalmazásában fut - maga az AdaptKey offline marad.</string>
 </resources>
 

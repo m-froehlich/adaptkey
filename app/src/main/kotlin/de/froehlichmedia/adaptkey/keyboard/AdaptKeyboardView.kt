@@ -182,6 +182,17 @@ class AdaptKeyboardView @JvmOverloads constructor(
         
         fun onAltSwipePopupOpened()
     }
+
+    /**
+     * D-686: invoked when the enter key's long-press fires while dictation is enabled - the hand-off
+     * to the system's voice input method (the recognition runs there, under its own permissions;
+     * AdaptKey itself stays completely offline). Nulled while emoji search captures the keyboard,
+     * like the other listeners - the capture mode's own ENTER is how search is left.
+     */
+    fun interface OnDictationListener {
+        
+        fun onDictation()
+    }
     
     /**
      * D-516/G-09: callbacks for the glide-typing stroke lifecycle. The view owns the touch stream,
@@ -270,6 +281,9 @@ class AdaptKeyboardView @JvmOverloads constructor(
 
     /** D-595: the space-bar update marker's navigation shortcut (see [OnSpaceUpdateNavigateListener]). */
     var onSpaceUpdateNavigateListener: OnSpaceUpdateNavigateListener? = null
+
+    /** D-686: the enter key's dictation hand-off (see [OnDictationListener]). */
+    var onDictationListener: OnDictationListener? = null
 
     /** D-632: the swipe-opened period/comma popup event (see [OnAltSwipeListener]). */
     var onAltSwipeListener: OnAltSwipeListener? = null
@@ -802,6 +816,23 @@ class AdaptKeyboardView @JvmOverloads constructor(
      * ([KeyProportions.fundedBottomRow]); hiding it rebuilds the row exactly as configured.
      */
     var showEmojiKey: Boolean = false
+        set(value) {
+            if (field == value) {
+                return
+            }
+            field = value
+            rebuildRows()
+        }
+    
+    /**
+     * D-686: whether the letters page's enter key carries the dictation corner glyph and its
+     * long-press hands off to the system's voice input. The service pushes the EFFECTIVE flag - the
+     * setting (default ON) AND not a password field (D-650: dictated text would land with an external
+     * service). The flag rides the letters bottom row's build ([KeyboardLayout.MIC_HINT]); the
+     * long-press arm additionally keys on the hint's presence, so URL/email rows, symbol pages and
+     * the calculator - hint-less enters - can never fire even if the flag is stale.
+     */
+    var dictationEnabled: Boolean = false
         set(value) {
             if (field == value) {
                 return
@@ -1526,14 +1557,14 @@ class AdaptKeyboardView @JvmOverloads constructor(
             InputSurface.LETTERS -> when (layoutKind) {
                 // D-555: the emoji key rides every geometry - universal like the number row (C-09),
                 // never per-layout gated.
-                LayoutKind.GREEK -> GreekLayout.rows(proportions, effectiveShowNumberRow, urlMode, emailMode, systemLocale, showEmojiKey = showEmojiKey)
-                LayoutKind.SERBIAN_CYRILLIC -> SerbianLayout.rows(proportions, effectiveShowNumberRow, urlMode, emailMode, systemLocale, showEmojiKey = showEmojiKey)
-                LayoutKind.RUSSIAN_CYRILLIC -> JcukenLayout.rows(proportions, effectiveShowNumberRow, urlMode, emailMode, systemLocale, ukrainian = false, showEmojiKey = showEmojiKey)
-                LayoutKind.UKRAINIAN_CYRILLIC -> JcukenLayout.rows(proportions, effectiveShowNumberRow, urlMode, emailMode, systemLocale, ukrainian = true, showEmojiKey = showEmojiKey)
-                LayoutKind.LATIN_AZERTY -> AzertyLayout.rows(proportions, effectiveShowNumberRow, letterHints, urlMode, emailMode, systemLocale, showApostropheKey = apostropheKeyMode.showsKey(layoutKind, apostropheTypingEnglish), showEmojiKey = showEmojiKey)
-                LayoutKind.LATIN_AZERBAIJANI -> AzerbaijaniLayout.rows(proportions, effectiveShowNumberRow, letterHints, urlMode, emailMode, systemLocale, showEmojiKey = showEmojiKey)
-                LayoutKind.LATIN_QWERTZ -> KeyboardLayout.rows(proportions, effectiveShowNumberRow, letterHints, qwerty = false, urlMode = urlMode, emailMode = emailMode, locale = systemLocale, showApostropheKey = apostropheKeyMode.showsKey(layoutKind, apostropheTypingEnglish), showEmojiKey = showEmojiKey)
-                LayoutKind.LATIN_QWERTY -> KeyboardLayout.rows(proportions, effectiveShowNumberRow, letterHints, qwerty = true, urlMode = urlMode, emailMode = emailMode, locale = systemLocale, showApostropheKey = apostropheKeyMode.showsKey(layoutKind, apostropheTypingEnglish), showEmojiKey = showEmojiKey)
+                LayoutKind.GREEK -> GreekLayout.rows(proportions, effectiveShowNumberRow, urlMode, emailMode, systemLocale, showEmojiKey = showEmojiKey, showDictationHint = dictationEnabled)
+                LayoutKind.SERBIAN_CYRILLIC -> SerbianLayout.rows(proportions, effectiveShowNumberRow, urlMode, emailMode, systemLocale, showEmojiKey = showEmojiKey, showDictationHint = dictationEnabled)
+                LayoutKind.RUSSIAN_CYRILLIC -> JcukenLayout.rows(proportions, effectiveShowNumberRow, urlMode, emailMode, systemLocale, ukrainian = false, showEmojiKey = showEmojiKey, showDictationHint = dictationEnabled)
+                LayoutKind.UKRAINIAN_CYRILLIC -> JcukenLayout.rows(proportions, effectiveShowNumberRow, urlMode, emailMode, systemLocale, ukrainian = true, showEmojiKey = showEmojiKey, showDictationHint = dictationEnabled)
+                LayoutKind.LATIN_AZERTY -> AzertyLayout.rows(proportions, effectiveShowNumberRow, letterHints, urlMode, emailMode, systemLocale, showApostropheKey = apostropheKeyMode.showsKey(layoutKind, apostropheTypingEnglish), showEmojiKey = showEmojiKey, showDictationHint = dictationEnabled)
+                LayoutKind.LATIN_AZERBAIJANI -> AzerbaijaniLayout.rows(proportions, effectiveShowNumberRow, letterHints, urlMode, emailMode, systemLocale, showEmojiKey = showEmojiKey, showDictationHint = dictationEnabled)
+                LayoutKind.LATIN_QWERTZ -> KeyboardLayout.rows(proportions, effectiveShowNumberRow, letterHints, qwerty = false, urlMode = urlMode, emailMode = emailMode, locale = systemLocale, showApostropheKey = apostropheKeyMode.showsKey(layoutKind, apostropheTypingEnglish), showEmojiKey = showEmojiKey, showDictationHint = dictationEnabled)
+                LayoutKind.LATIN_QWERTY -> KeyboardLayout.rows(proportions, effectiveShowNumberRow, letterHints, qwerty = true, urlMode = urlMode, emailMode = emailMode, locale = systemLocale, showApostropheKey = apostropheKeyMode.showsKey(layoutKind, apostropheTypingEnglish), showEmojiKey = showEmojiKey, showDictationHint = dictationEnabled)
             }
             
             InputSurface.SYMBOLS -> SymbolLayout.rows(targetSymbolPage, proportions, systemLocale)
@@ -2778,7 +2809,16 @@ class AdaptKeyboardView @JvmOverloads constructor(
         // all, exactly as before; after the install clears spaceUpdateAvailable, cursor control returns.
         val isUpdateNavigateCandidate = key.code == KeyCode.SPACE && spaceUpdateAvailable &&
             onSpaceUpdateNavigateListener != null
-        if (!KeyboardLayout.hasLongPressAction(key) && !isCursorControlCandidate && !isUpdateNavigateCandidate) {
+        // D-686: the enter key's dictation hand-off - the third feature-gated candidate beside the two
+        // space ones. The hint condition ties the arm to the visible affordance (only the letters enter
+        // ever carries [KeyboardLayout.MIC_HINT]), so URL/email rows, symbol pages and the calculator
+        // can never fire even if dictationEnabled were stale; the listener check is the D-595 shape
+        // (emoji search nulls the listener, so its own ENTER long-press schedules nothing at all).
+        val isDictationCandidate = key.code == KeyCode.ENTER && dictationEnabled && key.hint != null &&
+            onDictationListener != null
+        if (!KeyboardLayout.hasLongPressAction(key) && !isCursorControlCandidate && !isUpdateNavigateCandidate &&
+            !isDictationCandidate
+        ) {
             return
         }
         val runnable = Runnable {
@@ -2796,6 +2836,14 @@ class AdaptKeyboardView @JvmOverloads constructor(
                     // below - this feature has no dedicated haptic setting of its own.
                     performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
                     armCursorControl()
+                    return@Runnable
+                }
+                if (isDictationCandidate) {
+                    // D-686: the plain system long-press haptic, the D-401/D-595 no-popup form - the
+                    // hand-off is a deliberate action and should feel like one. No popup (ENTER carries
+                    // no alternatives), and the switch itself happens in the service's listener.
+                    performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
+                    onDictationListener?.onDictation()
                     return@Runnable
                 }
                 // D-01 / D-14: any key with an alternative shows the popup - a visible on-keyboard preview

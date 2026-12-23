@@ -509,5 +509,9 @@
     <string name="d685_menu_undo">Bekor qilish: %1$s</string>
     <string name="d685_menu_default">Standart: %1$s</string>
     <string name="d685_suffix_days">kun</string>
+    <string name="d686_dictation_title">Diktovka (↵ uzoq bosish)</string>
+    <string name="d686_dictation_summary">Tizim ovozli kiritishiga o\'tkazish uchun enter tugmasini (burchakdagi mikrofon belgisini) uzoq bosib turing - aniqlash o\'sha ilovada uning ovin huquqlari bilan ishlaydi; AdaptKey\'ning o\'zi butunlay oflayn qoladi. O\'chirilgan: belgi yo\'q, uzoq bosish yo\'q.</string>
+    <string name="d686_no_voice_ime_toast">Ovozli kiritish topilmadi. Tizim sozlamalarida ovoz bilan yozish ilovasini yoqing.</string>
+    <string name="d686_tip_dictation_chip">Diktovka tizimning ovoz ilovasida ishlaydi - AdaptKey\'ning o\'zi oflayn qoladi.</string>
 </resources>
 

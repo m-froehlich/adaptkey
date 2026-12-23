@@ -509,5 +509,9 @@
     <string name="d685_menu_undo">Fortryd: %1$s</string>
     <string name="d685_menu_default">Standard: %1$s</string>
     <string name="d685_suffix_days">dage</string>
+    <string name="d686_dictation_title">Diktering (langt tryk på ↵)</string>
+    <string name="d686_dictation_summary">Tryk længe på enter-tasten (mikrofonsymbolet i hjørnet) for at give videre til systemets taleinddata - genkendelsen kører i den app med dens egne tilladelser; AdaptKey selv forbliver helt offline. Fra: intet symbol, intet langt tryk.</string>
+    <string name="d686_no_voice_ime_toast">Ingen taleinddata fundet. Aktivér en taleinddata-app i systemindstillingerne.</string>
+    <string name="d686_tip_dictation_chip">Diktering kører i systemets taleapp - AdaptKey selv forbliver offline.</string>
 </resources>
 

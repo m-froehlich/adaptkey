@@ -96,6 +96,14 @@ class SettingsMapperTest {
     }
     
     @Test
+    fun `D-686 enterDictation defaults to on and an explicit value passes through`() {
+        assertTrue(SettingsMapper.toAdaptSettings(RawSettings()).enterDictation)
+        assertTrue(AdaptSettings().enterDictation)
+        assertTrue(SettingsStore.DEF_ENTER_DICTATION)
+        assertFalse(SettingsMapper.toAdaptSettings(RawSettings(enterDictation = false)).enterDictation)
+    }
+    
+    @Test
     fun `showAltHints defaults to on and an explicit value passes through`() {
         assertTrue(SettingsMapper.toAdaptSettings(RawSettings()).showAltHints)
         assertTrue(AdaptSettings().showAltHints)

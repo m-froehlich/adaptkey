@@ -509,5 +509,9 @@
     <string name="d685_menu_undo">Vrati: %1$s</string>
     <string name="d685_menu_default">Zadano: %1$s</string>
     <string name="d685_suffix_days">dana</string>
+    <string name="d686_dictation_title">Diktiranje (dugi pritisak ↵)</string>
+    <string name="d686_dictation_summary">Dugo pritisnite taster ↵ (mikrofon u uglu) da predajete glasovnom unosu sistema - prepoznavanje radi u toj aplikaciji sa sopstvenim dozvolama; sam AdaptKey ostaje potpuno oflajn. Isključeno: bez simbola, bez dugog pritiska.</string>
+    <string name="d686_no_voice_ime_toast">Glasovni unos nije pronađen. Omogućite aplikaciju za glasovno kucanje u sistemskim postavkama.</string>
+    <string name="d686_tip_dictation_chip">Diktiranje radi u glasovnoj aplikaciji sistema - sam AdaptKey ostaje oflajn.</string>
 </resources>
 

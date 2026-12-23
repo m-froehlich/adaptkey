@@ -509,5 +509,9 @@
     <string name="d685_menu_undo">Geri al: %1$s</string>
     <string name="d685_menu_default">Varsayılan: %1$s</string>
     <string name="d685_suffix_days">gün</string>
+    <string name="d686_dictation_title">Dikte (↵ uzun basma)</string>
+    <string name="d686_dictation_summary">Sistem ses girişine devretmek için enter tuşuna (köşedeki mikrofon simgesi) uzun basın - tanıma, o uygulamada kendi izinleriyle çalışır; AdaptKey\'nin kendisi tamamen çevrimdışı kalır. Kapalı: simge yok, uzun basma yok.</string>
+    <string name="d686_no_voice_ime_toast">Ses girişi bulunamadı. Sistem ayarlarında sesle yazma uygulamasını etkinleştirin.</string>
+    <string name="d686_tip_dictation_chip">Dikte, sistemin ses uygulamasında çalışır - AdaptKey\'nin kendisi çevrimdışı kalır.</string>
 </resources>
 

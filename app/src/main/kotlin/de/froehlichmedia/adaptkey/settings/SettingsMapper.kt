@@ -108,6 +108,14 @@ data class RawSettings(
      */
     val showBottomRowEmojiKey: Boolean = true,
     
+    /**
+     * D-686: whether the letters pages' enter key carries the dictation corner glyph and its
+     * long-press hands off to the system's voice input (default ON). Pure pass-through - the
+     * password-field suppression is resolved by the service, never here (the pure layer adds no
+     * logic).
+     */
+    val enterDictation: Boolean = true,
+    
     /** Whether the keys' corner alt-hint glyphs are drawn (default ON). Pure pass-through. */
     val showAltHints: Boolean = true,
     
@@ -442,6 +450,7 @@ object SettingsMapper {
             keyboardHeight = KeyboardHeightPreset.fromKey(raw.keyboardHeightKey),
             apostropheKeyMode = toApostropheKeyMode(raw),
             showBottomRowEmojiKey = raw.showBottomRowEmojiKey,
+            enterDictation = raw.enterDictation,
             showAltHints = raw.showAltHints,
             altPopupHysteresisDp = raw.altPopupHysteresisDp.coerceIn(MIN_ALT_POPUP_HYSTERESIS_DP, MAX_ALT_POPUP_HYSTERESIS_DP),
             layoutFollowsExplicitLanguageSwitch = raw.layoutFollowsExplicitLanguageSwitch,

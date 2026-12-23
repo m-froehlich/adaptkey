@@ -193,6 +193,11 @@ import de.froehlichmedia.adaptkey.theme.KeyboardSkin
  *           [KeyProportions.fundedBottomRow], never from the space bar). At runtime the key is
  *           additionally hidden while C-27 puts the emoji mode in the combined key's own slot - the
  *           service resolves that; this stored value stays as-is.
+ * @property enterDictation D-686: whether the letters pages' enter key carries the dictation corner
+ *           glyph and its long-press hands off to the system's voice input (default **ON**). At
+ *           runtime the glyph is additionally hidden and the long-press dead while a password field is
+ *           focused (D-650 - dictated text would land with an external service); the service resolves
+ *           that, this stored value stays as-is.
  * @property altPopupHysteresisDp D-614: the alt-popup selection hysteresis in dp (4-24, default 12) -
  *           how far the finger must penetrate past the selected popup cell's shared boundary before
  *           the neighbouring entry is selected; the way back to the cell just left always needs half.
@@ -265,6 +270,7 @@ data class AdaptSettings(
     val keyboardHeight: KeyboardHeightPreset = KeyboardHeightPreset.DEFAULT, // D-681: Compact/Normal/Tall
     val apostropheKeyMode: ApostropheKeyMode = ApostropheKeyMode.DEFAULT,
     val showBottomRowEmojiKey: Boolean = true, // D-555: the dedicated bottom-row emoji key (default on)
+    val enterDictation: Boolean = true, // D-686: the enter key's dictation hand-off (default on)
     val showAltHints: Boolean = true, // D-636: corner alt-hint glyphs drawn on keys (draw-only, default on)
     val altPopupHysteresisDp: Int = DEFAULT_ALT_POPUP_HYSTERESIS_DP, // D-614: the alt-popup smear hysteresis
     val layoutFollowsExplicitLanguageSwitch: Boolean = true, // D-615: explicit switches take their layout along

@@ -509,5 +509,9 @@
     <string name="d685_menu_undo">Annulla: %1$s</string>
     <string name="d685_menu_default">Predefinito: %1$s</string>
     <string name="d685_suffix_days">giorni</string>
+    <string name="d686_dictation_title">Dettatura (pressione lunga su ↵)</string>
+    <string name="d686_dictation_summary">Tieni premuto il tasto invio (l\'icona del microfono nell\'angolo) per passare all\'input vocale di sistema - il riconoscimento viene eseguito in quell\'app con le sue proprie autorizzazioni; AdaptKey stessa rimane completamente offline. Disattivato: nessuna icona, nessuna pressione lunga.</string>
+    <string name="d686_no_voice_ime_toast">Nessun input vocale trovato. Attiva un\'app di dettatura nelle impostazioni di sistema.</string>
+    <string name="d686_tip_dictation_chip">La dettatura viene eseguita nell\'app vocale di sistema - AdaptKey stessa rimane offline.</string>
 </resources>
 
