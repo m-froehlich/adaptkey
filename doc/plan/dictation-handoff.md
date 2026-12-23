@@ -1,13 +1,26 @@
-# AdaptKey — Plan: Dictation Hand-Off via Enter Long-Press (D-681)
+# AdaptKey — Plan: Dictation Hand-Off via Enter Long-Press (D-686)
 
-**Status:** PLANNED (design chat 2026-12-21/22; decisions user-confirmed; not yet implemented).
+**Status:** IMPLEMENTIERT - Geraete-Runde ausstehend (suite 2.755 green + assembleRelease green at
+the 1.5.61/746 slot, 2026-12-23; the device round (§7) and the closing Spec section/History entry
+ride the device confirmation - the D-685 convention).
 
-**Identifier:** D-681 (re-pinned 2026-12-23, before this plan's first commit: the topics rows
-committed meanwhile took D-678 (UserDictionary Import, `user-dictionary-import.md`) and D-679/D-680
-(the download-bridge plans) — parallel sessions consume numbers, the `bottom-row-emoji-key.md`
-"identifiers re-pinned" lesson). Setting key `d681_enter_dictation`.
+**Identifier:** D-686 (re-pinned TWICE, the parallel-session hazard in full: D-678 -> D-681 before
+this plan's first commit — the topics rows committed meanwhile had taken D-678 (UserDictionary
+Import, `user-dictionary-import.md`) and D-679/D-680 (the download-bridge plans) — then
+D-681 -> D-686 before implementation — the height-preset round had taken D-681, and
+emoji-chips/TalkBack/multilingual/sliders took D-682..D-685; the `bottom-row-emoji-key.md`
+"identifiers re-pinned" lesson twice over). Setting key `d686_enter_dictation`.
 Version/History section numbers: "next free at bump time", never hard-coded (re-read
 `app/build.gradle.kts` / the newest `## §` heading in `doc/books/AdaptKey-History.md`).
+
+**Implementation notes (2026-12-23, the two deviations on record):**
+
+1. §3.3's step order refined while writing the code: `finalizeAndCommit`/`clearSuggestions` run only
+   when a hand-off actually happens (Direct or Picker), never on the None/toast path — a toast must
+   not commit the word the user is still typing, since the field stays ours.
+2. `InputMethodSubtype.SUBTYPE_MODE_VOICE` never became public API (both the MODE_/SUBTYPE_ spellings
+   refuse to resolve against the compileSdk 35 stubs) — the detection compares the subtype mode
+   against the stable literal `"voice"`, the platform contract the hidden constant stands for.
 
 **Related reading:** gap analysis `doc/analysis/feature-gap-vs-mainstream-keyboards.md`
 (Tier 1 "Voice dictation (mic button)"); `bottom-row-emoji-key.md` (settings/layout-push precedent);
@@ -136,7 +149,7 @@ Derived, not separately agreed but implied by the request and house conventions:
   not at the tap — the demonstration is the lesson (the D-620 "proof of value" discipline, D-670's
   tip phrasing). Mechanics: the §3.3 session flag is consumed in `onStartInputView`
   (non-restarting): if set → clear it, then `maybeArmFeatureTip(FeatureTipId.DICTATION,
-  getString(R.string.d681_tip_dictation_chip))` — the flag is written at arming (D-561), the chip
+  getString(R.string.d686_tip_dictation_chip))` — the flag is written at arming (D-561), the chip
   lands on the next ordinary refresh, i.e. right when the user is back and looking at the keyboard.
   Arming only happens when a switch actually occurred (the toast case arms nothing).
 - The tip text is the brand moment: it says plainly that the recognition runs in the system's voice
@@ -144,7 +157,7 @@ Derived, not separately agreed but implied by the request and house conventions:
 
 ### 3.5 Settings chain and strings
 
-- `SettingsStore`: `KEY_ENTER_DICTATION = "d681_enter_dictation"`, `DEF_ENTER_DICTATION = true`,
+- `SettingsStore`: `KEY_ENTER_DICTATION = "d686_enter_dictation"`, `DEF_ENTER_DICTATION = true`,
   plain `getBoolean` in `load()`, key inserted into `EXPORT_SETTINGS_KEY_ORDER` directly after
   `KEY_SHOW_BOTTOM_ROW_EMOJI_KEY` (display order — it sits beside the D-555 row in the Layout
   category). Backup import needs no per-key list (generic upsert; verify during implementation).
@@ -158,17 +171,17 @@ Derived, not separately agreed but implied by the request and house conventions:
 - Strings (4 new, `values/` + all 31 locale files, AI drafts per D-478/N-01,
   `UiLocaleConsistencyTest` enforces coverage; scripted CRLF-preserving pass like D-628/D-555's
   scratchpad script). Baselines:
-  - `d681_dictation_title` — EN "Dictation (long-press ↵)" / DE "Diktat (↵ lange drücken)"
-  - `d681_dictation_summary` — EN "Long-press the enter key (microphone glyph in its corner) to
+  - `d686_dictation_title` — EN "Dictation (long-press ↵)" / DE "Diktat (↵ lange drücken)"
+  - `d686_dictation_summary` — EN "Long-press the enter key (microphone glyph in its corner) to
     hand over to the system's voice input — recognition runs in that app under its own
     permissions; AdaptKey itself stays completely offline. Off: no glyph, no long-press." /
     DE "↵-Taste lange drücken (Mikrofon-Symbol in der Ecke), um an die System-Spracheingabe zu
     übergeben — die Erkennung läuft in dieser App mit deren eigenen Berechtigungen; AdaptKey selbst
     bleibt komplett offline. Aus: kein Symbol, kein Long-Press."
-  - `d681_no_voice_ime_toast` — EN "No voice input found. Enable a voice-typing app in the system
+  - `d686_no_voice_ime_toast` — EN "No voice input found. Enable a voice-typing app in the system
     settings." / DE "Keine Spracheingabe gefunden. Aktiviere eine Spracheingabe-App in den
     Systemeinstellungen."
-  - `d681_tip_dictation_chip` — EN "Dictation runs in the system's voice app — AdaptKey itself
+  - `d686_tip_dictation_chip` — EN "Dictation runs in the system's voice app — AdaptKey itself
     stays offline." / DE "Diktieren läuft in der System-Spracheingabe — AdaptKey selbst bleibt
     offline."
 - No content-description string this round (the keyboard itself announces nothing — the known
@@ -235,7 +248,7 @@ known reference point is 1.5.54/739 from the D-671 device confirmation).
 7. Docs: new spec section (next free number after §53; re-check at write time — parallel rounds
    like D-670/D-676 may have taken it), one L-03 addendum sentence for the enter-key glyph beside
    the D-555 addendum, Progress stub, the next free History section, the `doc/books/AdaptKey-Topics.md`
-   D-681 row + the next-free marker(s) updated; plan moved to the done folder at round end
+   D-686 row + the next-free marker(s) updated; plan moved to the done folder at round end
    (`git mv`, nothing else).
 8. Version bump (§3.7), then the standard build: `:app:assembleRelease :app:testDebugUnitTest`.
 9. Commits: (a) feature + tests, (b) version bump, (c) docs — per the one-commit-per-step rule.
@@ -258,4 +271,4 @@ the bottom-row tests (grep `ENTER` in `KeyboardLayoutTest`).
 8. URL field, email field, symbol pages, calculator: no glyph, no long-press.
 9. At least one non-QWERTZ geometry (pack language) shows the glyph too.
 10. The tip chip appears once, after the first return, and never again.
-11. Backup export/import carries `d681_enter_dictation`; the tip flag does not travel.
+11. Backup export/import carries `d686_enter_dictation`; the tip flag does not travel.
