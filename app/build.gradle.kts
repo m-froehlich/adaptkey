@@ -1122,8 +1122,16 @@ android {
         // whole line stream including the touch-stream lines that bypass the diag() choke point by
         // their surface-facts rationale. The 742 build was already installed, so the Nachbesserung
         // rides its own 1.5.58/743 slot.
-        versionCode = 743
-        versionName = "1.5.58"
+        // D-681 (the keyboard height presets, 2026-12-23): the Tier-2 gap-analysis row lands as the
+        // slim variant B - three presets Compact/Normal/Tall = 85/100/115 % over the one base row
+        // height (54 dp; 85 % bounded by the extra row's fixed 44 dp, 115 % by the accepted fixed-dp
+        // popup/hysteresis quirks), D-only ListPreference d681_keyboard_height directly above the
+        // D-055 spacing sliders, live sync via the settings push, the touch model untouched
+        // (fraction-based zones rescale implicitly - no re-seed, no recalibration). 5 strings x 32
+        // files. One version bump for the round; the APK follows this commit. Push rides the user's
+        // explicit instruction.
+        versionCode = 744
+        versionName = "1.5.59"
         // The qwen3-model-transfer round (M1/M5): the abiFilters now scope the app's OWN native library
         // (libadaptkey_llm.so, the llama.cpp runtime) - keep only the ABIs real phones use (arm64 +
         // 32-bit arm). Device testing of tier 3 therefore needs an arm device, not an x86_64 emulator.
