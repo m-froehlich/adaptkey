@@ -33633,3 +33633,52 @@ Spec §55 + Plan-Verschiebung. Push fährt der Nutzer.
 745er-Geräte-Build: „Alles perfekt! Bitte abschließen und den Plan nach done verschieben." — die §7-Geräterunde
 damit bestätigt. Der Plan slider-undo-and-snapping.md ist mit dem ABGESCHLOSSEN-Header nach doc/plan/done/
 verschoben; Progress, Spec und Topics tragen denselben Stand. Push fährt der Nutzer.
+
+
+## §709 - D-686: Diktat-Übergabe - der Enter-Long-Press reicht an die System-Spracheingabe weiter, AdaptKey bleibt offline (1.5.61)
+
+Origin: die Gap-Analyse (2026-12-21, Tier 1: "the single most-missed feature when switching"). Der Plan
+(dictation-handoff.md) aus dem Planungs-Chat 2026-12-21/22 mit der Platzierungs-Entscheidung des Nutzers: NICHT die
+Extra Row (nicht erreichbar genug für ein oft-genutztes Feature, und die Zeile füllt sich - D-669/D-673/D-676 belegen
+sie bereits), NICHT ein dedizierter Bottom-Row-Key (keine zweite D-555-Funding-Mathe), sondern der Enter-Long-Press,
+discoverable gemacht durch das 🎙-Eck-Symbol ("die Sache klar und absolut discoverable"). Identifier zweimal neu
+gepinnt (D-678 -> D-681 -> D-686; die Parallel-Runden hatten beide Nummern kassiert).
+
+**Design-Calls:** Übergabe ohne Bruch des Offline-Versprechens - die Erkennung läuft im anderen IME (Google Voice
+Typing et al.) unter deren eigener Netz-Permission, AdaptKey selbst bleibt komplett offline (kein INTERNET, keine
+Mikrofon-Permission, keine Recognizer-/Speech-API; der Sanity-Grep zeigt als einzige RECORD_AUDIO-Nennung die
+vendored llama.cpp-Doku). Der Arm im D-401/D-595-Feature-Gated-Kandidaten-Muster (hasLongPressAction bleibt bewusst
+unwissend; Kandidat = ENTER && Flag && Hint && lebender Listener - die Emoji-Suche nullt den Listener, ihr eigener
+ENTER bleibt suchlokal, das ist der Rausweg aus der Suche). Die reine DictationHandoffPolicy entscheidet pro Press
+aus einem frischen Enabled-Snapshot (nichts gecacht - eine mid-Session aktivierte Voice-IME wird beim nächsten Press
+gefunden): genau eine aktivierte Voice-IME (jeder Subtype mit Modus "voice" - die versteckte, nie-öffentliche
+SUBTYPE_MODE_VOICE-Konstante als ihr stabiles Literal; Per-IME-Dedup, Google Voice Typings Locale-Subtypes zählen
+einmal; nur die Enabled-Liste - installiert-aber-nicht-aktiviert zählt nicht) -> direkter switchInputMethod (die
+InputMethodService-Methode, minSdk-26-sicher; switchToNextInputMethod nie - unkontrollierte Reihenfolge), mehrere ->
+System-Picker, keine -> Hinweis-Toast und sonst nichts. Der Finalize läuft nur bei echter Übergabe (Plan-Abweichung
+1: der Toast-Fall darf das laufende Wort nicht committen - das Feld bleibt unser). Die Rückkehr ohne eigene
+Maschinerie: der System-Lifecycle bringt AdaptKey zurück, der einmalige DICTATION-Tip armt an der RÜCKKEHR
+(Session-Flag, in onStartInputView non-restarting konsumiert - die D-620-Disziplin; der Toast-Fall armt nie).
+Passwortfelder blenden Glyph und Long-Press aus (D-650 - diktierte Texte würden bei einem externen Dienst landen,
+die P-02-Versprechenklasse); Inkognito-Felder gaten bewusst NICHT (die D-670-Reasoning: kein Lernen, kein
+persönlicher Read, AdaptKey überträgt nichts). Setting d686_enter_dictation default ON im exakten d555-Shape (kein
+C-Eintrag, Layout-Kategorie direkt hinter der d555-Reihe, Hierarchy-Pins, EN+DE-Such-Keywords), effektives Flag =
+Setting UND NICHT Passwortfeld, pro Feldstart neu abgeleitet. Der Glyph reitet im generischen Draw-Pfad (d636 gate-t
+Draw-only mit - wie bei jedem Long-Press-Glyph); URL/E-Mail/Symbolseiten/Rechner bleiben konstruktiv hint-los.
+
+**Umsetzung:** DictationHandoffPolicy (rein, JVM-getestet) + MIC_HINT im KeyboardLayout + der dritte
+Feature-Gated-Kandidat im AdaptKeyboardView-Schedule + performDictationHandoff() im Service (Wiring in
+wireLetterKeyListeners, Emoji-Suche-Nullung nach dem D-595-Shape). ZWEI Plan-Abweichungen aus dem Code, im
+Plan-Header vermerkt (siehe oben: Finalize nur bei echter Übergabe; und SUBTYPE_MODE_VOICE ist nie öffentliche API
+geworden - beide Schreibweisen lösen gegen die compileSdk-35-Stubs nicht auf, das Literal "voice" ist der
+Plattform-Vertrag). Strings: 4 x 32 Locales (skriptet per dem D-681/D-685-Muster: d686_dictation_title/summary,
+d686_no_voice_ime_toast, d686_tip_dictation_chip; strict-UTF-8 verifiziert inkl. escapeter fr/it/tr-Apostrophe).
+Tests: DictationHandoffPolicyTest +5, KeyboardLayoutTest +3, AzertyLayoutTest +1, SettingsMapperTest +1,
+Hierarchy-Pins. Suite 2.755 grün (0 Fehler), assembleRelease grün. Bump 1.5.61 als eigener Commit vor dem
+Device-Build. Commits: (a) Feature+Tests+Strings, (b) Bump, (c) Docs (Progress + Plan-Status + Topics-Zeile), (d)
+dieser Abschnitt + Spec §56 + Plan-Verschiebung. Push fährt der Nutzer.
+
+**§709-Gerätebestätigung (2026-12-23) - GERÄTE-BESTÄTIGT, Thema geschlossen.** Der Nutzer über den
+Geräte-Build 1.5.61: „Wow, das hat absolut großartig funktioniert. Bitte abschließen und den Plan nach done
+verschieben." - die §7-Geräterunde damit bestätigt. Der Plan dictation-handoff.md ist mit dem ABGESCHLOSSEN-Header
+nach doc/plan/done/ verschoben; Progress, Spec und Topics tragen denselben Stand. Push fährt der Nutzer.

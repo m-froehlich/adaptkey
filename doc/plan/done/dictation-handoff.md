@@ -1,8 +1,9 @@
 # AdaptKey — Plan: Dictation Hand-Off via Enter Long-Press (D-686)
 
-**Status:** IMPLEMENTIERT - Geraete-Runde ausstehend (suite 2.755 green + assembleRelease green at
-the 1.5.61/746 slot, 2026-12-23; the device round (§7) and the closing Spec section/History entry
-ride the device confirmation - the D-685 convention).
+**Status: ABGESCHLOSSEN (2026-12-23) — die Geräterunde (§7) bestätigt, der Nutzer: „Wow, das hat
+absolut großartig funktioniert. Bitte abschließen und den Plan nach done verschieben." —
+History §709, Spec §56, Progress GERÄTE-BESTÄTIGT; implementiert als 1.5.61 (suite 2.755 green +
+assembleRelease green).**
 
 **Identifier:** D-686 (re-pinned TWICE, the parallel-session hazard in full: D-678 -> D-681 before
 this plan's first commit — the topics rows committed meanwhile had taken D-678 (UserDictionary

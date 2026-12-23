@@ -4783,6 +4783,52 @@ their own undo, and list preferences open dialogs.
 
 ---
 
+## 56. Dictation Hand-Off via Enter Long-Press (D-686) [Dictation Hand-Off]
+
+Voice input without breaking the offline promise: the letters pages' enter key carries the
+microphone corner glyph (🎙, `MIC_HINT`), and its long-press hands the field to the system's voice
+input method - the recognition runs THERE, in the other IME, under that app's own network
+permission. AdaptKey itself stays completely offline: no `INTERNET`, no microphone permission, no
+recognizer intent or speech API anywhere (grep-pinned; the tree's only `RECORD_AUDIO` mention is
+vendored llama.cpp documentation). This is exactly how Gboard's and OpenBoard's mic buttons work -
+the pragmatic hand-off that closes the Tier-1 "single most-missed feature when switching" gap at
+zero promise cost.
+
+**The glyph is the contract.** The glyph rides the generic drawn-hint slot (the same one the `!?#`
+key already uses on a control key), so it renders muted and skin-coloured through the ordinary
+corner branch - and the D-636 alt-hints setting gates the rendering draw-only, exactly like every
+other long-press glyph: hints hidden, long-press alive. Only the letters bottom row's enter ever
+carries the hint, so URL rows, email rows, symbol pages and the calculator - hint-less enters -
+can never arm it, by construction. The long-press itself rides the D-401/D-595
+feature-gated-candidate pattern (`hasLongPressAction` deliberately stays unaware of feature gates)
+with the plain system long-press haptic. The emoji-search capture mode nulls the listener, so its
+own ENTER long-press schedules nothing at all (that ENTER is how search is left).
+
+**The hand-off** (`DictationHandoffPolicy`, pure, decided per press from a fresh enabled-IME
+snapshot - nothing cached, a voice IME enabled mid-session is found on the very next press):
+exactly one enabled voice IME - any subtype with the mode "voice", the stable literal for the
+hidden, never-public `SUBTYPE_MODE_VOICE` constant; per-IME dedup so Google Voice Typing's locale
+subtypes count once; the ENABLED list only, an installed-but-unticked voice IME is as good as
+absent - switches to it directly (`switchInputMethod`, the `InputMethodService` method,
+minSdk-safe); two or more open the system picker; zero show the explanatory toast and do nothing
+else. `switchToNextInputMethod` is deliberately never used - its order is the system's, not
+AdaptKey's. The composing word is finalised only when a hand-off actually happens (the same
+`finalizeAndCommit` a language switch runs) - a toast must not commit a word the user is still
+typing. The return needs no machinery of its own: the system brings AdaptKey back when the voice
+IME finishes, the ordinary field-start paths re-derive everything, and the once-per-install
+feature tip arms at the RETURN (the session flag the hand-off set, consumed in the non-restarting
+`onStartInputView` - the demonstration is the lesson, the D-620 discipline; the toast case never
+arms).
+
+**Scope and gates:** the setting `d686_enter_dictation` (default ON, a D-number-only switch in the
+Layout category directly after the D-555 row) hides the glyph and kills the arm; a password field
+(the D-650 term) does the same - dictated text would land with an external service, the P-02
+promise class; incognito-effective fields deliberately do NOT gate the hand-off (the D-670
+reasoning: neither learning nor a personal read - AdaptKey transfers nothing, and the switch is
+user-initiated). Device-confirmed shipped as 1.5.61.
+
+---
+
 ## Prerequisite
 
 Android Studio with a configured Android SDK.
