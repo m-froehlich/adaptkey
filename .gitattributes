@@ -1,0 +1,4 @@
+# The four books in doc/books are plain UTF-8 with LF line endings.
+# git normalizes CRLF -> LF on check-in and checks them out with LF,
+# so scripted inserts and editor defaults cannot reintroduce CRLF.
+doc/books/*.md text eol=lf

@@ -32038,7 +32038,7 @@ paragraphs re-ordered chronologically, the pivot note leading) and carries the p
 Docs-only - no code, no bump; push rides the user's explicit instruction.
 ---
 
-## §679 - the casus engine's M1 measured on the desktop: the no-op class is perfect (24/24, zero false fires), the -s/-es genitive class fires (8/31), the compound completions die by a 3-letter head cap, the headline zero-s masculines do NOT fire - the mechanic is safe, its reach honest (docs round, D-654)
+## Â§679 - the casus engine's M1 measured on the desktop: the no-op class is perfect (24/24, zero false fires), the -s/-es genitive class fires (8/31), the compound completions die by a 3-letter head cap, the headline zero-s masculines do NOT fire - the mechanic is safe, its reach honest (docs round, D-654)
 
 The llm-casus-engine plan's M1 (the desktop inflection verification, the section-669 discipline: no
 code before it) ran against the phone's exact Q4_K_M file over llama-server /completion (greedy,
@@ -32083,7 +32083,7 @@ overinflected candidate is not correctable in v1 (documented limitation). The D-
 shapes produced arbitrary continuations ("Teufel" -> "! Ich hatte so viel zu tun...", the bare
 "Teufel" -> an ENGLISH "'s disease is caused by a mutation...") - the plan's 3.3 no-inflection
 gate at sentence starts is confirmed necessary. The Qwen2.5-0.5B candidate was deliberately NOT
-re-measured (History §677's casus-parity verdict covers the model-class question; the phone file
+re-measured (History Â§677's casus-parity verdict covers the model-class question; the phone file
 is the decision basis).
 
 **The verdict (the table decides, per the plan): QUALIFIED GO for M3.** Safe (24/24 no-ops clean,
@@ -32092,20 +32092,20 @@ genitive). The reach is honest: ~26% of wrong-form frames fire; the headline cla
 user decides on this reach before the M3 code lands; M2 (the next-word drop + the sentence-start
 output suppression) is decided and proceeds regardless. The corrected word's own gate (whether
 candidate+head must pass the completion gate - the dict owns some declined forms, the section-675
-tuerkischen/kaufmännischen precedent, but the Teufels/Todes class may not be dict-known) rides the
+tuerkischen/kaufmÃ¤nnischen precedent, but the Teufels/Todes class may not be dict-known) rides the
 M3 round's open calls.
 
 Docs-only - no code, no bump; push rides the user's explicit instruction.
 
 ---
 
-## §680 - the casus engine's M2: the free next-word LLM chips are DROPPED and the sentence start never outputs bigram rows - the word-end moment is pure tier-1, the inert machinery removed per the code's actual shape (code round, D-654)
+## Â§680 - the casus engine's M2: the free next-word LLM chips are DROPPED and the sentence start never outputs bigram rows - the word-end moment is pure tier-1, the inert machinery removed per the code's actual shape (code round, D-654)
 
 The plan's M2 implemented the pivot's first half (the second is the M3 casus inflection, the user's
-go given on the M1 reach data, History §679). The word-end moment (composing empty) is pure tier-1
+go given on the M1 reach data, History Â§679). The word-end moment (composing empty) is pure tier-1
 from now on: the learned bigrams/trigrams + dictionary stand instantly with zero LLM decodes,
 nothing async fires. The decision is the user's own, made in the plan-creation round on five device
-rounds of data (§670-§676): the free next-word alternatives were grammatically correct but
+rounds of data (Â§670-Â§676): the free next-word alternatives were grammatically correct but
 semantically random ("fast nie ist es genau das Wort, das man schreiben wollte") - filler a second
 too late that burdened the battery.
 
@@ -32152,7 +32152,7 @@ explicit instruction.
 
 ---
 
-## §681 - the casus engine's M3+M4: the inflection engine on the existing refine seam and the amber diff - the delivered chips get casus-corrected progressively, the difference portion renders amber (code round, D-654)
+## Â§681 - the casus engine's M3+M4: the inflection engine on the existing refine seam and the amber diff - the delivered chips get casus-corrected progressively, the difference portion renders amber (code round, D-654)
 
 The user's go arrived on the M1 reach data ("Ja, M3 bauen") and the plan's remaining two milestones
 landed as one feature.
@@ -32217,7 +32217,7 @@ the battery-saver pause must gate the loop. Push rides the user's explicit instr
 
 ---
 
-## §682 - the casus engine's device round 2: the migrating junk was the apply wiping its predecessors and the garbage heads were the native rollout stripping the G space - both pipeline bugs fixed; the casus displacement lands (the casus-correct forms lead, the dict gate on the corrected word); M5 built; llm-casus-next-word.md removed (code + docs round, D-654)
+## Â§682 - the casus engine's device round 2: the migrating junk was the apply wiping its predecessors and the garbage heads were the native rollout stripping the G space - both pipeline bugs fixed; the casus displacement lands (the casus-correct forms lead, the dict gate on the corrected word); M5 built; llm-casus-next-word.md removed (code + docs round, D-654)
 
 The user's 1.5.33/717 log carried two findings, and both traced to pipeline bugs the M1 desktop
 protocol could not show - plus the displacement proposal, built verbatim.
@@ -32240,7 +32240,7 @@ STRIPPED the leading space of each alternative's start piece (the alternatives r
 bare-word contract for the next-word parser, a parser the M2 drop already deleted). Stripped,
 the completion parser glued the model's next sentence word onto the candidate as a HEAD. The M1
 desktop measurement never saw this class because llama-server KEEPS the space - its empty-head
-no-op semantics were 24/24 clean (History §679) - and the phone diverged exactly there. THE FIX:
+no-op semantics were 24/24 clean (History Â§679) - and the phone diverged exactly there. THE FIX:
 the engine keeps the leading space in the returned word (the word-extension index still reads
 the stripped body); the head rule now sees the continuation's true shape on the device - a
 leading space = the model started a new word = the no-op (the chip stays), a bare letter head =
@@ -32278,8 +32278,8 @@ request. The orchestrator's fragmentIsDictPrefix predicate (default false keeps 
 gate); the service wires the store beside the completionKnown predicate.
 
 **llm-casus-next-word.md REMOVED** (the user: "kann ersatzlos entfallen. Wir haben ja erarbeitet,
-dass das zwecklos ist und keinen Mehrwert bringt") - the supersession notes ride the Spec §52/§53
-(§53 carries the SUPERSEDED banner; the settled-behavior spec section rides the round's device
+dass das zwecklos ist und keinen Mehrwert bringt") - the supersession notes ride the Spec Â§52/Â§53
+(Â§53 carries the SUPERSEDED banner; the settled-behavior spec section rides the round's device
 acceptance) and the Topics D-648 row (extended to the diff-portion tint).
 
 Tests: the orchestrator's M5 pins (the real-word-prefix fragment's unknown completion survives
@@ -32294,7 +32294,7 @@ explicit instruction.
 
 ---
 
-## §683 - the casus engine's device round 3: the no-op head carries NO casus verdict (the round-2 displacement demoted a correct genitive via the cap death and was otherwise invisible) - the word end reverts to fires-only promotion, and the compose-mode casus walk lands: the fired corrections lead the TYPING bar (code round, D-654)
+## Â§683 - the casus engine's device round 3: the no-op head carries NO casus verdict (the round-2 displacement demoted a correct genitive via the cap death and was otherwise invisible) - the word end reverts to fires-only promotion, and the compose-mode casus walk lands: the fired corrections lead the TYPING bar (code round, D-654)
 
 The user's second log on 1.5.35/719 (plus their written verdict "Das ueberzeugt mich noch nicht")
 refuted the round-2 displacement shape in all three observed cases:
@@ -32306,14 +32306,14 @@ refuted the round-2 displacement shape in all three observed cases:
    casus objection - and the round-2 shape demoted it as "unconfirmed". Wrong.
 2. "Das ist das Werk des Teu" - the casus-correct completion ("Teufels", rank 5 of the
    frequency-ordered dict completions) did not sort forward: the inflection only runs at the word
-   end, never while typing. The compose-mode case the plan's §3.2 had parked (open call 3) is the
+   end, never while typing. The compose-mode case the plan's Â§3.2 had parked (open call 3) is the
    user's actual target - PULLED IN.
 3. "Ich kaufe einen " - all no-ops, nothing moved. The chips are grammatically fine; their
    unhelpfulness is the model's semantic limitation (the same class as the user's "Torsos"
    question: casus-correct, semantically arbitrary - the 0.6B model's known reach).
 
 THE DESIGN CORRECTION: the no-op head carries NO casus verdict - the model accepts wrong forms
-too (the M1 miss class, §679's no-fire measurements). The ONE verdict that carries information is
+too (the M1 miss class, Â§679's no-fire measurements). The ONE verdict that carries information is
 the FIRE (the model actively objecting to a delivered form). THE WORD-END WALK REVERTS to
 fires-only promotion through the MERGE: a fired, dictionary-owned correction promotes its
 corrected form into the leading slots via SuggestionMerger.merge (the compose path's tier3Weight
@@ -32324,7 +32324,7 @@ with the accumulated promoted forms (the migrating-junk fix stays dead). The fir
 stay behind their corrected forms (valid alternative chips, no slot churn). The amber rides the
 fires only (a corrected form the window already carried stays uncoloured).
 
-THE COMPOSE-MODE CASUS WALK (the plan §3.2 pulled in - the user's open call 3, their "des Teu"
+THE COMPOSE-MODE CASUS WALK (the plan Â§3.2 pulled in - the user's open call 3, their "des Teu"
 report): while the user PAUSES mid-word (a 300 ms debounce, cancelled by the next keystroke - a
 fast typist never sees it, the pauser's reward), the displayed completions walk the model, each
 spliced into the current line IN PLACE OF THE COMPOSING FRAGMENT (Tier3Inflection.frame on the
@@ -32333,7 +32333,7 @@ fresh-line deaths ride it automatically), through the EXISTING refine seam. The 
 is the fire only: "Das ist das Werk des Teu" + [TEU, Teuer, ..., Teufel, Teufels, ...] - the
 model fires on "Teufel" ("s"), "Teufels" (dict-owned - the dict delivered it as a completion)
 leads the typing bar. The apply rides the refine's OWN beat (applyTier3Outcome: the tier3Weight
-displacement, the D-648 amber derivation, the render invariants, the §6 capitalisation proposal
+displacement, the D-648 amber derivation, the render invariants, the Â§6 capitalisation proposal
 preserved); the refine's own tier-3 contribution for the token re-rides the merge beside the
 walk's promoted forms (neither source can wipe the other - the merge combines per word). The C-06
 activation is the refine's own gate (the walk speaks only when the refine would); the
@@ -32350,7 +32350,7 @@ tier3ComposeWalk lines (the pause walk: the fired corrections must lead the typi
 
 ---
 
-## §684 - the promotion frequency floor (the "Torsos rescue anchor"): the nach-vorne-Sortierung only fires for dictionary-relevant forms, calibrated on the real dict's own data - the failure class (Torsos 12, Kabels 22, Torso 33) sits below the floor, the legitimate casus corrections (Professors 51, Teufels 78, ... Landes 5729) above it (code round, D-654)
+## Â§684 - the promotion frequency floor (the "Torsos rescue anchor"): the nach-vorne-Sortierung only fires for dictionary-relevant forms, calibrated on the real dict's own data - the failure class (Torsos 12, Kabels 22, Torso 33) sits below the floor, the legitimate casus corrections (Professors 51, Teufels 78, ... Landes 5729) above it (code round, D-654)
 
 The user's rescue-anchor proposal for the Torsos case: the model's findings are not trustworthy
 enough to flush rare words forward - below a certain dictionary frequency the nach-vorne-Sortierung
@@ -32381,9 +32381,9 @@ still lead. Push rides the user's explicit instruction.
 
 ---
 
-## §685 - the promotion frequency resolves through the LEMMA LINKS (their first production use): the LLM finds the flexion form, the lemma link finds the base form, and the BASE form carries the robust frequency - the surface floor's systematic bias against declined forms is gone, and the gate widens where it should while the failure class stays blocked (code round, D-654)
+## Â§685 - the promotion frequency resolves through the LEMMA LINKS (their first production use): the LLM finds the flexion form, the lemma link finds the base form, and the BASE form carries the robust frequency - the surface floor's systematic bias against declined forms is gone, and the gate widens where it should while the failure class stays blocked (code round, D-654)
 
-The user's refinement of the frequency floor (the follow-up to §684's rescue anchor): "Wir haben
+The user's refinement of the frequency floor (the follow-up to Â§684's rescue anchor): "Wir haben
 doch wunderbare Lemma-Links, die wir bisher noch fuer nichts nutzen. Heute ist der Tag, an dem wir
 das tun. Das LLM findet die Flexionsform. Ueber die Lemma-Links finden wir die Grundform. Und von
 der Grundform nehmen wir uns eine belastbare Frequenz. Existiert kein Lemma-Link, nehmen wir halt
@@ -32422,7 +32422,7 @@ instruction.
 
 ---
 
-## §686 - the compose walk fires on EVERY qualifying pause (the C-06 confidence gate suppressed exactly the casus-critical "des" pauses - the plan's open call 1 prediction, now device-validated) and the compose promotion PERSISTS across keystrokes while the growing token prefix-matches (code round, D-654)
+## Â§686 - the compose walk fires on EVERY qualifying pause (the C-06 confidence gate suppressed exactly the casus-critical "des" pauses - the plan's open call 1 prediction, now device-validated) and the compose promotion PERSISTS across keystrokes while the growing token prefix-matches (code round, D-654)
 
 The user's third log on 1.5.38/722 ("Von den nach vorne sortierten Flexionsformen merke ich leider
 mal wieder gar nichts. Aber immerhin sind die Wandersuffixes weg.") - and the log shows the
@@ -32469,7 +32469,7 @@ explicit instruction.
 
 ---
 
-## §687 - the honest verdict on the compose-mode casus sorting: the FIRE signal is the wrong instrument (every logged fire was a wrong correction - teurem dative after "des", Wiener, Kriegs after "am"), the compose walk is REMOVED, the M5 prefix clause is REVERTED (the device data refutes it - buchbaus/Dzplatz/bundeskannischen LED the typing bar), and the refine gains its raw diagnostic (code round, D-654)
+## Â§687 - the honest verdict on the compose-mode casus sorting: the FIRE signal is the wrong instrument (every logged fire was a wrong correction - teurem dative after "des", Wiener, Kriegs after "am"), the compose walk is REMOVED, the M5 prefix clause is REVERTED (the device data refutes it - buchbaus/Dzplatz/bundeskannischen LED the typing bar), and the refine gains its raw diagnostic (code round, D-654)
 
 The user's fourth log on 1.5.39/723 ("Sieht fuer mich ehrlich gesagt unveraendert aus. Bei keinem
 Test wird eine Genitivform vor die Grundform geschoben.") - and the log finally forces the
@@ -32518,7 +32518,7 @@ rides the user's explicit instruction.
 
 ---
 
-## §688 - the refine-completion PERSISTENCE (the round-6 mechanism retargeted to the signal that works): the refine\'s casus completion leads and STAYS while the token grows - "Kanz" -> Kanzlers now survives the deferred pass and every following keystroke (code round, D-654)
+## Â§688 - the refine-completion PERSISTENCE (the round-6 mechanism retargeted to the signal that works): the refine\'s casus completion leads and STAYS while the token grows - "Kanz" -> Kanzlers now survives the deferred pass and every following keystroke (code round, D-654)
 
 The user\'s fifth log on 1.5.40/724 ("Ich glaube, das ist jetzt die dritte Runde, in der du mir
 irgendwelche Erkenntnisse berichtest und etwas aenderst und NICHTS passiert ist. Kein einziger
@@ -32562,7 +32562,7 @@ lines continue, and for the "teu"-class empty refines the native AdaptKeyLlm log
 
 ---
 
-## §689 - the casus engine goes DETERMINISTIC at tier-1: the genitive-pair collapse - after "des"/"eines" a delivered (base, genitive) pair collapses to the genitive form at the base's own slot and score, the base LEAVING the bar (the user's "die Grundform nicht mal mehr enthalten"); no LLM, no decode, instant (code round, D-654)
+## Â§689 - the casus engine goes DETERMINISTIC at tier-1: the genitive-pair collapse - after "des"/"eines" a delivered (base, genitive) pair collapses to the genitive form at the base's own slot and score, the base LEAVING the bar (the user's "die Grundform nicht mal mehr enthalten"); no LLM, no decode, instant (code round, D-654)
 
 The user's question on the round-6 state ("woher soll denn Tier1 ohne LLM wissen, dass ein Genitiv
 verlangt wird? Das ist unmoeglich.") - and the answer reshaped the mechanic: Tier-1 does not need to
@@ -32589,7 +32589,7 @@ before the composing fragment, read from the token context) and the word-end pre
 determiner = the committed previous word itself).
 
 The LLM's role shrinks to what the logs proved it can do: the refine's casus completion
-(the §688 persistence rides it) and the word-end walk's Kindes-class fires. The Kanzler/Kanzlers
+(the Â§688 persistence rides it) and the word-end walk's Kindes-class fires. The Kanzler/Kanzlers
 question - the user's actual test case - is now answered at tier-1 speed, deterministically,
 before any decode.
 
@@ -32603,7 +32603,7 @@ and no collapse without the determiner. Push rides the user's explicit instructi
 
 ---
 
-## §690 - the release decision: the LLM usage goes HARD-OFF (the topic is postponed to a more powerful AI), the code stays, the settings go gray - and the round-9 correction: the case keys move to the LanguageRules seam as per-language data (code round, D-654)
+## Â§690 - the release decision: the LLM usage goes HARD-OFF (the topic is postponed to a more powerful AI), the code stays, the settings go gray - and the round-9 correction: the case keys move to the LanguageRules seam as per-language data (code round, D-654)
 
 The user's verdict ("Die aktuelle Integration und die Erfolge des LLMs sind wirklich sehr
 ernÃ¼chternd und wir drehen uns stark im Kreis.") and his decision: the topic is POSTPONED to a
@@ -32640,7 +32640,7 @@ CONSTRUCTION. The round-9b splice's broken field (its insertion had split tokenC
 from its own setter - the first suite run caught the compile error) is repaired by dropping the
 field: the keys are read live, no cache to go stale.
 
-OPEN ITEM FLAGGED FOR THE USER: the deterministic genitive-pair collapse (§689) is TIER-1, not
+OPEN ITEM FLAGGED FOR THE USER: the deterministic genitive-pair collapse (Â§689) is TIER-1, not
 LLM - it stays wired under the hard-off gate. It can be gated with the same one-line pattern if
 it should also rest for the release.
 
@@ -32650,7 +32650,7 @@ pin carries the German inventory itself. Full suite green (debug variant, 2529 t
 failures). No C++ change. Bump 1.5.42/727 rides its own concluding commit (rounds 7-10 are all
 unreleased - one slot covers them). Push rides the user's explicit instruction.
 
-## §691 - the suggestion bar gets the keyboard body's smear philosophy: the 44 dp deadzone for
+## Â§691 - the suggestion bar gets the keyboard body's smear philosophy: the 44 dp deadzone for
 every bar claim plus the release-time tap rescue - the "vermeintlich einen Chip angenommen"
 class dies (code round, D-655)
 
@@ -32708,233 +32708,233 @@ both mid-gesture refresh cases, the verbatim chip). Full suite green (debug vari
 commit. Push rides the user's explicit instruction.
 
 DEVICE CONFIRMED (2026-12-17): the user's cycle on 1.5.43/728 closes the round - "Einwandfrei!",
-the §6 checklist answered by the all-clear and no rest-repro barTap lines shipped back. Plan
+the Â§6 checklist answered by the all-clear and no rest-repro barTap lines shipped back. Plan
 `chip-tap-rescue.md` moves to done/ with the CLOSED header (the D-632 close precedent); Progress
 D-655 flips to RESOLVED device-confirmed. Docs-only - no code, no bump; push rides the user's
 explicit instruction.
-## §692 - der Tippzonen-Seed deckt jede Taste des Likelihood-Wettbewerbs: die Funktions-Tasten der Buchstabenseite ziehen ein, der Kalibrierungs-Screen sieht das Live-Layout, fehlende Seeds werden nachgereicht, die gelernte Varianz bekommt ihren Deckel (code round, D-656)
+## Â§692 - der Tippzonen-Seed deckt jede Taste des Likelihood-Wettbewerbs: die Funktions-Tasten der Buchstabenseite ziehen ein, der Kalibrierungs-Screen sieht das Live-Layout, fehlende Seeds werden nachgereicht, die gelernte Varianz bekommt ihren Deckel (code round, D-656)
 
-Der Report (2026-12-17, die D-649-Folgerunde): Backspace lasse sich anfangs kaum auslösen - der Nutzer
+Der Report (2026-12-17, die D-649-Folgerunde): Backspace lasse sich anfangs kaum auslÃ¶sen - der Nutzer
 hacke dauernd auf die Taste und nichts passiere; schnell sammelten sich fake-Tippfehler auf diesen
-Tasten an und die Tippzonen bluteten auf die Nachbartasten über, die damit selbst schlecht bedienbar
+Tasten an und die Tippzonen bluteten auf die Nachbartasten Ã¼ber, die damit selbst schlecht bedienbar
 wurden. Die Kernfrage: Lernalgorithmus generell kaputt, oder alles nur Folge des super schlechten
-initialen Seeds? Der Codebefund trägt den Verdacht exakt: D-649s Konvergenz (Anker + Rückfeder + Kappen)
-ist für GESEEDETE Tasten korrekt; die berichtete Dynamik beginnt im Initialzustand. Drei Tasten standen
+initialen Seeds? Der Codebefund trÃ¤gt den Verdacht exakt: D-649s Konvergenz (Anker + RÃ¼ckfeder + Kappen)
+ist fÃ¼r GESEEDETE Tasten korrekt; die berichtete Dynamik beginnt im Initialzustand. Drei Tasten standen
 strukturell ohne Seed da: die Apostroph-Taste, weil der Kalibrierungs-Screen nie Apostroph-Modus/Tipp-
-Sprache empfing (auf deutsch gepinnten Geräten war die Taste im Kalibrierungs-Layout gar nicht da, und
+Sprache empfing (auf deutsch gepinnten GerÃ¤ten war die Taste im Kalibrierungs-Layout gar nicht da, und
 restore() ERSETZT das Modell - der Snapshot trug kein c:'), und Backspace/Enter, weil charKeyGeometry()
-pauschal auf KeyCode.CHAR filtert. Ein seedloser Kandidat tritt dem Wettbewerb mit enger Default-Gauß-
+pauschal auf KeyCode.CHAR filtert. Ein seedloser Kandidat tritt dem Wettbewerb mit enger Default-GauÃŸ-
 Glocke (0.6 sigma, Mittel in der Mitte) gegen pattern-weite Nachbar-Glocken an und verliert die Ent-
 scheidungslinie INNERHALB der eigenen Tastenbreite ab dem ersten Tap; jeder verfehlte Tap wird unter
-dem GEWINNER trainiert (die D-649-Rückfeder kann das nicht heilen - sie feuert nur im eigenen record(),
+dem GEWINNER trainiert (die D-649-RÃ¼ckfeder kann das nicht heilen - sie feuert nur im eigenen record(),
 und die Opfer-Taste bekommt nie Taps); die Absorber-Taste inflatierte zudem ihre gelernte Varianz ohne
 Obergrenze (der einzige Kanal ohne Deckel) und kaufte sich damit permanent weiteres Territorium.
 
 DIE MASSNAHMEN. M1: die neue seedGeometry() = char keys + die Buchstabenseiten-Funktionstasten (SHIFT,
-DELETE, SYMBOL, EMOJI, ENTER) - jede aimierbare Taste außer der Leertaste (die resolved geometrisch
-zuerst, D-27); die Referenzstatistik (Tastaturbreite, Reihen-Spanne, Median-Halbbreite) bleibt über der
+DELETE, SYMBOL, EMOJI, ENTER) - jede aimierbare Taste auÃŸer der Leertaste (die resolved geometrisch
+zuerst, D-27); die Referenzstatistik (Tastaturbreite, Reihen-Spanne, Median-Halbbreite) bleibt Ã¼ber der
 CHAR-Untermenge gerechnet, sodass der Seed jeder bestehenden Taste byte-identisch bleibt (Unit-Test
 festgenagelt). M2: der Kalibrierungs-Screen schiebt denselben Apostroph-Modus/dieselbe Tipp-Sprache wie
 der Service (LayoutRegistry.kindFor mit dem D-615-Explicit-Switch), damit der Seed-Snapshot das Live-
-Layout sieht. M3: fillMissingSeedStats - die Live-View füllt für jede Taste der aktuellen Seed-Geometrie
-ohne eigene Stat das PatternSeed nach (Nur-Lücken-Füllung; gelernte/fransete Tasten werden nie angetastet;
-UNKNOWN füllt nichts); Bestandsinstallationen holen Backspace/Enter beim ersten Tastaturstart und die
+Layout sieht. M3: fillMissingSeedStats - die Live-View fÃ¼llt fÃ¼r jede Taste der aktuellen Seed-Geometrie
+ohne eigene Stat das PatternSeed nach (Nur-LÃ¼cken-FÃ¼llung; gelernte/fransete Tasten werden nie angetastet;
+UNKNOWN fÃ¼llt nichts); Bestandsinstallationen holen Backspace/Enter beim ersten Tastaturstart und die
 Apostroph-Taste beim ersten Englisch-Tippen nach - ohne Reset. M4: VARIANCE_CEILING_FACTOR = 2.0 - die
 gelernte Varianz wird auf 2x der eigenen Prior geclampt (Seed-Streuung wo installiert, geometrischer
-Fallback sonst); das extreme Ausbluten wird Konstruktionseigenschaft; die T-06-Ellipse liest über
-effectiveVariances jetzt dieselbe Clamp-Logik wie resolve (D-236-Präzedenz: die Visualisierung zeigt,
+Fallback sonst); das extreme Ausbluten wird Konstruktionseigenschaft; die T-06-Ellipse liest Ã¼ber
+effectiveVariances jetzt dieselbe Clamp-Logik wie resolve (D-236-PrÃ¤zedenz: die Visualisierung zeigt,
 was resolve tut). Der bewertete und verworfene Record-Gate-Entwurf (Taps tief im Rect eines anderen
 Keys nicht trainieren) hungert echtes Schreib-Bias aus und bleibt gestrichen.
 
 DER NUTZER-NACHFRAGEN-ADDENDUM (Punkt und Komma): beide sind seit D-68 immer geseedet gewesen (CHAR-
-Tasten) - ihre Lücke ist die Spiegel-Seite desselben Befunds: D-235 hält ihr Seed bewusst auf Referenz-
-Halbbreite (die Verbreiterung darf sich keine größere Zone erspielen), während die ungeseedten Nachbarn
+Tasten) - ihre LÃ¼cke ist die Spiegel-Seite desselben Befunds: D-235 hÃ¤lt ihr Seed bewusst auf Referenz-
+Halbbreite (die Verbreiterung darf sich keine grÃ¶ÃŸere Zone erspielen), wÃ¤hrend die ungeseedten Nachbarn
 (!?# links am Komma, Enter rechts am Punkt) mit 0.6 sigma der EIGENEN verbreiterten Halbbreite antreten
-- breiter als das gezielt knappe Seed der Nachbartaste - und fressen deren Außenkanten. M1s Regel (jede
-aimierbare Taste geseedet außer der Leertaste) löst genau das: Enter ist als Punktnachbar abgedeckt,
+- breiter als das gezielt knappe Seed der Nachbartaste - und fressen deren AuÃŸenkanten. M1s Regel (jede
+aimierbare Taste geseedet auÃŸer der Leertaste) lÃ¶st genau das: Enter ist als Punktnachbar abgedeckt,
 !?# und die Emoji-Taste kommen hinzu.
 
 Tests: PatternSeedTest +3 (die Invarianz der Bestands-Seeds, die Funktions-Tasten-Formen je Muster, die
-leere-Referenz-Wache), OffsetModelTest +6 (Varianz-Deckel über Seed-Prior/geometrischen Prior, der
-unveränderte Floor, die Nachfüllung nur fehlender IDs + Idempotenz + UNKNOWN-Wache, der Resolve-Kontrast
-ungeseedet vs. geseedet am Randtap gegen den weiten Voll-Reichweiten-Nachbarn). Volle Suite grün (Debug-
+leere-Referenz-Wache), OffsetModelTest +6 (Varianz-Deckel Ã¼ber Seed-Prior/geometrischen Prior, der
+unverÃ¤nderte Floor, die NachfÃ¼llung nur fehlender IDs + Idempotenz + UNKNOWN-Wache, der Resolve-Kontrast
+ungeseedet vs. geseedet am Randtap gegen den weiten Voll-Reichweiten-Nachbarn). Volle Suite grÃ¼n (Debug-
 Variante, 2551 Tests, 0 Fehler). En route: der D-32-Nachzieher - SettingsHierarchyRoboTest erwartete noch
 den alten 320-ms-Default (der eigene D-32-Commit hatte die Suite rot gelassen) - eigener Commit vor der
-Docs-Runde. Keine Settings, keine Strings, kein C++. Bump 1.5.44/729 fährt im eigenen Abschluss-Commit.
-Push fährt der Nutzer.
+Docs-Runde. Keine Settings, keine Strings, kein C++. Bump 1.5.44/729 fÃ¤hrt im eigenen Abschluss-Commit.
+Push fÃ¤hrt der Nutzer.
 
-GERÄTE-BESTÄTIGT (2026-12-17): die Nutzerrunde auf 1.5.44/729 schließt die Runde ab - "Die neuen
-Zonen sehen sehr gut aus." Die §5-Checkliste des Plans ist damit all-clear; der Plan
+GERÃ„TE-BESTÃ„TIGT (2026-12-17): die Nutzerrunde auf 1.5.44/729 schlieÃŸt die Runde ab - "Die neuen
+Zonen sehen sehr gut aus." Die Â§5-Checkliste des Plans ist damit all-clear; der Plan
 `touch-zone-seed-gaps.md` wandert nach done/ mit dem GESCHLOSSEN-Header (der chip-tap-rescue-
-Präzedenz folgend), Progress D-656 kippt auf RESOLVED geräte-bestätigt. Docs-only - kein Code,
-kein Bump; Push fährt der Nutzer.
+PrÃ¤zedenz folgend), Progress D-656 kippt auf RESOLVED gerÃ¤te-bestÃ¤tigt. Docs-only - kein Code,
+kein Bump; Push fÃ¤hrt der Nutzer.
 
-## §693 - Uhrzeit-Chips aus bloßen Ziffernfolgen: der Chip erscheint beim letzten Tastenschlag, vor jedem Trennzeichen - der nackte Chip universell, der Suffix-Chip nur in Konventionssprachen (code round, D-657)
+## Â§693 - Uhrzeit-Chips aus bloÃŸen Ziffernfolgen: der Chip erscheint beim letzten Tastenschlag, vor jedem Trennzeichen - der nackte Chip universell, der Suffix-Chip nur in Konventionssprachen (code round, D-657)
 
-Der Wunsch (2026-12-17, Nutzer-Anfrage mit zwei Nachklärungen im selben Gespräch): tippt man eine
+Der Wunsch (2026-12-17, Nutzer-Anfrage mit zwei NachklÃ¤rungen im selben GesprÃ¤ch): tippt man eine
 drei- oder vierstellige Zahl im Wertebereich, soll VOR jedem Trennzeichen ein Chip entstehen, der
 daraus eine Uhrzeit macht ("0825" -> "08:25 Uhr", "1603" -> "16:03", "3516" -> kein Chip); dreistellig
 mit beiden Null-Varianten; die Punkt-Schreibweise ("08.25") identisch bedient; und daraus darf NIE
-eine Auto-Korrektur werden. Die erste Klärung betraf mein Wort "Commit": gemeint ist der nutzer-
+eine Auto-Korrektur werden. Die erste KlÃ¤rung betraf mein Wort "Commit": gemeint ist der nutzer-
 sichtbare Moment - der Chip erscheint genau dann, wenn der Cursor hinter der letzten Ziffer steht,
 nie nach einem Trennzeichen; nur das bereits getippte "08:25" + Space bekommt weiterhin den D-137-
-"Uhr"-Chip. Die zweite Klärung war der zweite Vorschlag: neben dem Suffix-Chip immer auch ein
-nackter Chip ("08:25") für Leute, die das Suffix nicht verwenden - sauber unterscheidbar in der
+"Uhr"-Chip. Die zweite KlÃ¤rung war der zweite Vorschlag: neben dem Suffix-Chip immer auch ein
+nackter Chip ("08:25") fÃ¼r Leute, die das Suffix nicht verwenden - sauber unterscheidbar in der
 Leiste. Nutzer-Entscheidungen: nur Punkt als Trenner (Komma = deutsches Dezimalzeichen = Preis-
 Rauschen, "12,50"), volle Matrix bei dreistellig (4 Chips), einfach halten, keine bestehenden
 Mechanismen anfassen.
 
-BEFUND. Ziffern bilden nie einen Composing-Span: die führende Ziffer ist Trennzeichen (D-40), jede
+BEFUND. Ziffern bilden nie einen Composing-Span: die fÃ¼hrende Ziffer ist Trennzeichen (D-40), jede
 Ziffer committet einzeln und unsichtbar - nutzersichtbar gibt es also gar keinen "Commit-Moment",
 die Zahl liegt nach dem letzten Schlag hart im Feld. Genau an dieser Commit-Stelle sitzt die D-530
 geteilte Lookback-Lesung mit D-137 (timeSuggestion) und D-376 (speedUnitSuffixSuggestion); der neue
 Trigger wurde die dritte Schwester am selben Gate, synchron zum Tastenschlag, nur ein Regex auf
-einem kurzen String, keine Store-Abfragen. Die Alternative - echte Composing-Spans für Ziffern-
-Züge - wurde bewertet und abgelehnt: tiefer Eingriff ins Eingabe-Herzstück für null sichtbaren
+einem kurzen String, keine Store-Abfragen. Die Alternative - echte Composing-Spans fÃ¼r Ziffern-
+ZÃ¼ge - wurde bewertet und abgelehnt: tiefer Eingriff ins Eingabe-HerzstÃ¼ck fÃ¼r null sichtbaren
 Unterschied (der Nutzerruf "einfach halten, keine bestehenden Mechaniken anfassen"). "Nie Auto-
-Korrektur" ist strukturell erfüllt: Chips sind display-only, der neue Chip ist rein Angebots-Extra
-(D-238-Präzedenz), kein S-06-Pending-Preview, kein Eingriff in finalizeAndCommit; gelernt wird
-nichts (learnWord nähme ohnehin nur Buchstabenwörter). Kein Konflikt mit D-137: deren Muster
+Korrektur" ist strukturell erfÃ¼llt: Chips sind display-only, der neue Chip ist rein Angebots-Extra
+(D-238-PrÃ¤zedenz), kein S-06-Pending-Preview, kein Eingriff in finalizeAndCommit; gelernt wird
+nichts (learnWord nÃ¤hme ohnehin nur BuchstabenwÃ¶rter). Kein Konflikt mit D-137: deren Muster
 verlangt getippten Doppelpunkt plus nachlaufendes Whitespace, das neue Muster den Run direkt vor
-dem Cursor - disjunkte Zustände; und die D-141-Falle ("Uhr" zu früh, ohne trennendes Leerzeichen
+dem Cursor - disjunkte ZustÃ¤nde; und die D-141-Falle ("Uhr" zu frÃ¼h, ohne trennendes Leerzeichen
 anwendbar) existiert hier strukturell nicht, der Chip ersetzt den Run komplett. Verwandte Abgrenzung:
-D-363s abgelehnter Doppelpunkt-Auto-Space blieb unberührt, genau wie D-371s Digit-Suffix-Kappe.
+D-363s abgelehnter Doppelpunkt-Auto-Space blieb unberÃ¼hrt, genau wie D-371s Digit-Suffix-Kappe.
 
 VERHALTEN. Wertebereich strikt (h 0-23, m 0-59) - anders als D-137s bewusste form-only-Stance
-schreibt dieser Chip aktiv Text um, die Prüfung ist Pflicht (2400/0875 chiplos, >=5 Ziffern nie).
+schreibt dieser Chip aktiv Text um, die PrÃ¼fung ist Pflicht (2400/0875 chiplos, >=5 Ziffern nie).
 4-stellig = getippte Form ("0825" -> "08:25..."), 3-stellig = beide Null-Varianten; der Punkt-Spot
 mit derselben 3/4-Regel ("08.25" -> "08:25...", "8.25" -> volle Matrix). Zwei Chip-Familien: der
 nackte Chip universell in jeder Sprache (er spart nur den Doppelpunkt) - die inhaltliche Errettung
 der ersten Runde "generisch ohne Suffix"; der Suffix-Chip nur, wo timeSuggestionWord (D-410) eine
-Konvention belegt (V1: Deutsch), null-Sprachen bekommen ausschließlich nackte Chips. Volle Matrix
+Konvention belegt (V1: Deutsch), null-Sprachen bekommen ausschlieÃŸlich nackte Chips. Volle Matrix
 bei dreistellig, familienweise gruppiert: alle Suffix-Chips (normale Farbe) vor allen nackten
-(dimmt über die vorhandene kindTextColor-Mechanik ins gedämpfte Abfrage-Grau; Amber bleibt den
+(dimmt Ã¼ber die vorhandene kindTextColor-Mechanik ins gedÃ¤mpfte Abfrage-Grau; Amber bleibt den
 LLM-Chips vorbehalten, D-648 - kein neues Farb-/Skin-System, kein drittes Farb-Semantik-Bein).
-Transientes Aufblinken bei längeren Ziffernfolgen (PLZ "10115", Jahr "2026" -> "20:26" wird
-angeboten) ist akzeptiert: nur angeboten, mit dem nächsten Schlag wieder weg, die Leiste ist bei
-reinen Ziffern sonst leer. Maximalität: das Zeichen vor dem Run darf keine Ziffer, kein Punkt,
-kein Komma, kein Buchstabe sein - längere Ziffernfolgen lecken keinen Schwanz ("10825"), Dezimal-/
-Datennachbarn nicht ("1.0825", "1.08.25", "12,5021"), an Wörter geleimte Runs erreichen das Gate
+Transientes Aufblinken bei lÃ¤ngeren Ziffernfolgen (PLZ "10115", Jahr "2026" -> "20:26" wird
+angeboten) ist akzeptiert: nur angeboten, mit dem nÃ¤chsten Schlag wieder weg, die Leiste ist bei
+reinen Ziffern sonst leer. MaximalitÃ¤t: das Zeichen vor dem Run darf keine Ziffer, kein Punkt,
+kein Komma, kein Buchstabe sein - lÃ¤ngere Ziffernfolgen lecken keinen Schwanz ("10825"), Dezimal-/
+Datennachbarn nicht ("1.0825", "1.08.25", "12,5021"), an WÃ¶rter geleimte Runs erreichen das Gate
 strukturell gar nicht (D-40).
 
 UMSETZUNG. Neu: suggestion/TimeCompletion.kt - reines Objekt, Schwester von SpeedUnitCompletion
-(Lookback-Schwanz parsen -> Chips + zu ersetzende Run-Länge; \z-Anker, einstellige negative
+(Lookback-Schwanz parsen -> Chips + zu ersetzende Run-LÃ¤nge; \z-Anker, einstellige negative
 Lookbehind). Gate: showTimeCompletionSuggestion als dritte Bedingung an der bestehenden Kette; sie
-pusht direkt über setSuggestionBarItems (die showCursorControlHint-Form - die Chips sind durch
-update()/displayed() nicht darstellbar, die nur NORMAL/VERBATIM rendern), kündigt zuvor den
+pusht direkt Ã¼ber setSuggestionBarItems (die showCursorControlHint-Form - die Chips sind durch
+update()/displayed() nicht darstellbar, die nur NORMAL/VERBATIM rendern), kÃ¼ndigt zuvor den
 S-04-Resort-Runnable (die showTimeSuggestion-Form - ein pending Re-Sort baut aus Controller-Zustand
-und würde den Direkt-Push wischen); ein verspäteter teurer Hintergrund-Pass kann dasselbe nicht -
+und wÃ¼rde den Direkt-Push wischen); ein verspÃ¤teter teurer Hintergrund-Pass kann dasselbe nicht -
 dessen Abschluss ist an composing == input gebunden, und composing ist hier leer. Zwei neue Kind-Typen
 TIME_COMPLETION/TIME_COMPLETION_BARE, bewusst NICHT in STALE_BAR_WORD_KINDS: die Chips wirken auf
 committeden Text, nicht aufs Composing, und der Tap leitet den Match frisch aus dem Lookback ab
 (das Merge-Zweig-Vertrauensmuster) - nur wenn der getippte Text einer der aktuellen Chips ist, wird
 angefasst; ein veralteter Tap kann nie fremden Text umschreiben. Tap: deleteSurroundingText der
-Run-Länge + commitText(Chip + suggestionTrailingSpace) (die SignFlip-Form des Ersetzens committeden
+Run-LÃ¤nge + commitText(Chip + suggestionTrailingSpace) (die SignFlip-Form des Ersetzens committeden
 Texts); nichts lernen; A-07-Undo-Fenster in der COMPOUND-Form bewaffnet (undoTyped = der Ziffern-Run,
-der beim Revert nie als Wort re-gelernt wird - genau wie ein Compound-Präfix; previousWord ist für
-einen standalone-Ziffern-Commit nie gerückt, die Context-Wiederherstellung des Compound-Zweigs ist
-damit exakt richtig); die offene Bindestrich-Kette bleibt bewusst fallen (der Kopf räumt sie ab):
-ein Uhrzeit-Chip schließt keinen Lern-Compound. Beide Familien committen identisch - ein Zweig für
-beide. Oberflächen-Feststellung (der Plan-Offenpunkt): die Ziffern der Nummern-/Taschenrechner-
-Seite sind KeyCode.CHAR-Ziffern und landen über denselben Leading-Digit-Commit im selben Gate wie
+der beim Revert nie als Wort re-gelernt wird - genau wie ein Compound-PrÃ¤fix; previousWord ist fÃ¼r
+einen standalone-Ziffern-Commit nie gerÃ¼ckt, die Context-Wiederherstellung des Compound-Zweigs ist
+damit exakt richtig); die offene Bindestrich-Kette bleibt bewusst fallen (der Kopf rÃ¤umt sie ab):
+ein Uhrzeit-Chip schlieÃŸt keinen Lern-Compound. Beide Familien committen identisch - ein Zweig fÃ¼r
+beide. OberflÃ¤chen-Feststellung (der Plan-Offenpunkt): die Ziffern der Nummern-/Taschenrechner-
+Seite sind KeyCode.CHAR-Ziffern und landen Ã¼ber denselben Leading-Digit-Commit im selben Gate wie
 die Long-Press-Ziffern der Buchstabenseite - das Feature lebt auf beiden Seiten; Zahlen-FELDER
-öffnen direkt auf die Rechner-Seite (initialSurfaceFor) und bekommen die Chips damit auch - offer-
-only, harmlos; die Geräte-Runde bestätigt es.
+Ã¶ffnen direkt auf die Rechner-Seite (initialSurfaceFor) und bekommen die Chips damit auch - offer-
+only, harmlos; die GerÃ¤te-Runde bestÃ¤tigt es.
 
 Tests: TimeCompletionTest +19 (4-stellig mit/beide ohne Suffix, 3-stellige volle Matrix und 025-
 Grenze, Punkt-Formen 1-/2-stellig, Bereichsgrenzen 0000/2359 vs. 2400/3516/0875, Ziffern-/Punkt-/
 Komma-/Buchstaben-Nachbarn, nachlaufendes Trennzeichen, 2/5 Ziffern, Doppel-Punkt, Feld-Anfang).
-Volle Suite grün (Debug-Variante, 2570 Tests, 0 Fehler). Keine Settings, keine Strings, kein C++.
-Bump 1.5.45/730 fährt im eigenen Abschluss-Commit. Push fährt der Nutzer.
+Volle Suite grÃ¼n (Debug-Variante, 2570 Tests, 0 Fehler). Keine Settings, keine Strings, kein C++.
+Bump 1.5.45/730 fÃ¤hrt im eigenen Abschluss-Commit. Push fÃ¤hrt der Nutzer.
 
-DIE ERSTE GERÄTE-RUNDE (2026-12-17, vor der Abnahme): "Bei guten Zahlen kommen leider keine Chips" -
+DIE ERSTE GERÃ„TE-RUNDE (2026-12-17, vor der Abnahme): "Bei guten Zahlen kommen leider keine Chips" -
 das Feld-Log beweist die Ursache sofort: nach JEDEM Ziffern-Commit baut die Echo-Runde die Leiste neu
 auf (die D-123 Reclaim/Shift-Arm-Renders an des Commits eigenem onUpdateSelection, plus der entprellte
-Reclaim-Render ~100 ms später - im Log die zwei final=[]-Zeilen nach jedem handleKey), und dieser
-Rebuild läuft über den Controller-Zustand, in dem die Chips bewusst NICHT leben (ihre Kind-Typen sind
-durch update()/displayed() nicht darstellbar) - der bloße setSuggestionBarItems-Direkt-Push überlebte
-weniger als einen Schlag. Der D-137-Chip überlebt dieselben Renders, weil er IM Controller-Zustand
+Reclaim-Render ~100 ms spÃ¤ter - im Log die zwei final=[]-Zeilen nach jedem handleKey), und dieser
+Rebuild lÃ¤uft Ã¼ber den Controller-Zustand, in dem die Chips bewusst NICHT leben (ihre Kind-Typen sind
+durch update()/displayed() nicht darstellbar) - der bloÃŸe setSuggestionBarItems-Direkt-Push Ã¼berlebte
+weniger als einen Schlag. Der D-137-Chip Ã¼berlebt dieselben Renders, weil er IM Controller-Zustand
 steht. Die Nachbesserung verlagert den Zustand: die Chips liegen im neuen Feld timeCompletionItems,
 und showSuggestions() bekommt einen eigenen Takeover-Zweig (die Feature-Tip-Form, hinter dessen
-Präzedenz gereiht), der sie bei jedem ordentlichen Render neu behauptet - die Echo-Renders sind damit
-unschädlich; der Tap bleibt durch seine frische Lookback-Ableitung geschützt. Geräumt wird das Feld in
+PrÃ¤zedenz gereiht), der sie bei jedem ordentlichen Render neu behauptet - die Echo-Renders sind damit
+unschÃ¤dlich; der Tap bleibt durch seine frische Lookback-Ableitung geschÃ¼tzt. GerÃ¤umt wird das Feld in
 clearSuggestions(), am refreshSuggestions-Eingang (ordentliches Tippen gewinnt immer) und im Tap-Zweig
 nach der Annahme; die Trigger-Funktion bekommt die hyphenCompoundSuggestion-Feldwachen plus
-Passwortfeld (D-650-Hygiene; URL-Modus hält seinen "Leiste bleibt leer"-Vertrag) und eine diag-Zeile
-(timeCompletion: tail=... fired=... chips=...), die nur feuert, wenn der Lookback tatsächlich auf
-Ziffer/Punkt endet - künftige Repros sind damit beweisbar. Volle Suite grün (Debug-Variante, 2570
-Tests, 0 Fehler). Kein neuer Bump: die Nachbesserung fährt im selben unveröffentlichten 1.5.45-Slot
-(der untagged-intermediate-Präzedenz), das Glance-APK wird aus dem Fix-Commit gebaut. Push fährt der
+Passwortfeld (D-650-Hygiene; URL-Modus hÃ¤lt seinen "Leiste bleibt leer"-Vertrag) und eine diag-Zeile
+(timeCompletion: tail=... fired=... chips=...), die nur feuert, wenn der Lookback tatsÃ¤chlich auf
+Ziffer/Punkt endet - kÃ¼nftige Repros sind damit beweisbar. Volle Suite grÃ¼n (Debug-Variante, 2570
+Tests, 0 Fehler). Kein neuer Bump: die Nachbesserung fÃ¤hrt im selben unverÃ¶ffentlichten 1.5.45-Slot
+(der untagged-intermediate-PrÃ¤zedenz), das Glance-APK wird aus dem Fix-Commit gebaut. Push fÃ¤hrt der
 Nutzer.
 
-DIE ZWEITE GERÄTE-RUNDE-NACHBESSERUNG (2026-12-17, dieselbe Runde): "1536" + einmal Backspace ließ
-den Chip "15:36 Uhr" über dem inzwischen nur noch dreistelligen "153" stehen - die Backspace-Wege
+DIE ZWEITE GERÃ„TE-RUNDE-NACHBESSERUNG (2026-12-17, dieselbe Runde): "1536" + einmal Backspace lieÃŸ
+den Chip "15:36 Uhr" Ã¼ber dem inzwischen nur noch dreistelligen "153" stehen - die Backspace-Wege
 werten den Lookback nicht neu aus, und die von ihnen gefeuerten Renders behaupteten die Chips blind
 wieder. Die Takeover-Neubehauptung ist deshalb jetzt VALIDIERT, nicht blind: jeder Render leitet den
 Match frisch aus dem Live-Dokument ab (denselben reinen Aufruf wie das Gate) und nur ein identischer
-Chip-Satz überlebt - alles andere (Run unter die Gültigkeit verkürzt, Caret weg bewegt, Feldwachen
-greifen jetzt) wirft den Zustand und fällt in die ordentliche Pipeline durch, die die Leiste der
+Chip-Satz Ã¼berlebt - alles andere (Run unter die GÃ¼ltigkeit verkÃ¼rzt, Caret weg bewegt, Feldwachen
+greifen jetzt) wirft den Zustand und fÃ¤llt in die ordentliche Pipeline durch, die die Leiste der
 neuen Position rendert. Damit abgedeckt sind auch der Caret-weg-Fall (die Chips folgen oder
-verschwinden mit dem Lookback der Position) und die G-02 Wortlösch-Wische. Der gehaltene
+verschwinden mit dem Lookback der Position) und die G-02 WortlÃ¶sch-Wische. Der gehaltene
 Backspace-Repeat - dessen Ticks selbst nichts rendern, solange Composing leer bleibt - bekommt einen
 validierten Render je Tick, solange der Zustand lebt; und der A-07-Undo-Revert eines angenommenen
 Chips feuert den Trigger erneut: der wiederhergestellte Run zeigt seine Chips genau wie frisch
-getippt (kein No-op für echte Bindestrich-Komposita - deren restauriertes Präfix ist nie ein
-Ziffern-Run). Volle Suite grün (Debug-Variante, 2570 Tests, 0 Fehler). Derselbe unveröffentlichte
-1.5.45-Slot; das Glance-APK fährt aus dem Fix-Commit. Push fährt der Nutzer.
+getippt (kein No-op fÃ¼r echte Bindestrich-Komposita - deren restauriertes PrÃ¤fix ist nie ein
+Ziffern-Run). Volle Suite grÃ¼n (Debug-Variante, 2570 Tests, 0 Fehler). Derselbe unverÃ¶ffentlichte
+1.5.45-Slot; das Glance-APK fÃ¤hrt aus dem Fix-Commit. Push fÃ¤hrt der Nutzer.
 
-DIE DRITTE GERÄTE-RUNDE-NACHBESSERUNG (2026-12-17, dieselbe Runde): der Stale-Chip war weg, aber "1536"
+DIE DRITTE GERÃ„TE-RUNDE-NACHBESSERUNG (2026-12-17, dieselbe Runde): der Stale-Chip war weg, aber "1536"
 -> Backspace -> "153" blieb ohne jeden Chip - die Takeover-Validierung des zweiten Fixes VERWARF einen
-abweichenden Zustand nur, sie übernahm ihn nie, und der Backspace ist eine Mutation, die das Gate (das
-nur auf Ziffern-Commits feuert) nie sieht: das gültige dreistellige "153" (-> "1:53 Uhr") bekam seine
-Chips also erst beim nächsten Ziffernschlag wieder. Die Takeover-Neubehauptung ist damit ein voller
+abweichenden Zustand nur, sie Ã¼bernahm ihn nie, und der Backspace ist eine Mutation, die das Gate (das
+nur auf Ziffern-Commits feuert) nie sieht: das gÃ¼ltige dreistellige "153" (-> "1:53 Uhr") bekam seine
+Chips also erst beim nÃ¤chsten Ziffernschlag wieder. Die Takeover-Neubehauptung ist damit ein voller
 ABGLEICH statt blindem Replay oder drop-only: jeder Render leitet den Match frisch aus dem Dokument ab
-- identischer Chip-Satz neu behauptet, anderes gültiges Run ÜBERNOMMEN ("1536" -> Backspace zeigt
+- identischer Chip-Satz neu behauptet, anderes gÃ¼ltiges Run ÃœBERNOMMEN ("1536" -> Backspace zeigt
 sofort die "1:53 Uhr"-Familie), kein Run verworfen und die ordentliche Pipeline rendert. Damit
 gekonnt gedeckt sind auch der Caret-weg-Fall und die G-02-Wische aus dem zweiten Fix; der
 Repeat-Hold-Tick-Hook profitiert ebenfalls (ein Hold durch "12345" zeigt bei "1234" live die
-"12:34"-Familie). Volle Suite grün (Debug-Variante, 2570 Tests, 0 Fehler). Derselbe unveröffentlichte
-1.5.45-Slot; das Glance-APK fährt aus dem Fix-Commit. Push fährt der Nutzer.
+"12:34"-Familie). Volle Suite grÃ¼n (Debug-Variante, 2570 Tests, 0 Fehler). Derselbe unverÃ¶ffentlichte
+1.5.45-Slot; das Glance-APK fÃ¤hrt aus dem Fix-Commit. Push fÃ¤hrt der Nutzer.
 
-GERÄTE-BESTÄTIGT (2026-12-17): die Nutzerrunde auf 1.5.45/730 schließt die Runde ab - "Perfetto!"
-(drei Geräte-Funde derselben Sitzung, alle drei noch am selben Tag durch die Nachbesserungen oben
+GERÃ„TE-BESTÃ„TIGT (2026-12-17): die Nutzerrunde auf 1.5.45/730 schlieÃŸt die Runde ab - "Perfetto!"
+(drei GerÃ¤te-Funde derselben Sitzung, alle drei noch am selben Tag durch die Nachbesserungen oben
 geschlossen). Der Plan `time-completion-chips.md` wandert nach done/ mit dem GESCHLOSSEN-Header (die
-chip-tap-rescue-Präzedenz), Progress D-657 kippt auf RESOLVED geräte-bestätigt. Docs-only - kein
-Code, kein Bump; Push fährt der Nutzer.
+chip-tap-rescue-PrÃ¤zedenz), Progress D-657 kippt auf RESOLVED gerÃ¤te-bestÃ¤tigt. Docs-only - kein
+Code, kein Bump; Push fÃ¤hrt der Nutzer.
 
-## §694 - Die Übersichtsseite "Was AdaptKey alles kann" zieht nach: neun neue Einträge, fünf berichtigte Beschreibungen - der komplette Mini-LLM-Stand geht mit rein, trotz HARD-OFF (D-658)
+## Â§694 - Die Ãœbersichtsseite "Was AdaptKey alles kann" zieht nach: neun neue EintrÃ¤ge, fÃ¼nf berichtigte Beschreibungen - der komplette Mini-LLM-Stand geht mit rein, trotz HARD-OFF (D-658)
 
-Nutzer-Anfrage (2026-12-17): die Feature-Übersichtsseite (D-89) ist seit dem letzten Zuwachs (der D-516-Glide-Eintrag) nicht mehr aktuell, und der ganze Mini-LLM-Stand soll hinein, auch wenn die LLM-Features derzeit abgeschaltet sind ("Dann spare ich mir die nächste Aktualisierung").
+Nutzer-Anfrage (2026-12-17): die Feature-Ãœbersichtsseite (D-89) ist seit dem letzten Zuwachs (der D-516-Glide-Eintrag) nicht mehr aktuell, und der ganze Mini-LLM-Stand soll hinein, auch wenn die LLM-Features derzeit abgeschaltet sind ("Dann spare ich mir die nÃ¤chste Aktualisierung").
 
-Die neun neuen Einträge f40 bis f48: Tastatur-Designs (D-644), Feature-Hinweise (D-559 bis D-566/D-619 bis D-628), der Space-Update-Marker (D-593 bis D-596), Paket-Versionen und -Qualität (D-597 bis D-602), die Emoji-Taste der untersten Reihe (D-555), der Sofort-Alt-Wisch auf Punkt und Komma (D-632), die Passwortfelder-Hygiene (D-650), die Uhrzeit-Chips (D-657) und der Kasus-Motor der Mini-KI (D-648/D-654). Letzterer ist bewusst mit drin, obwohl der LLM-Verbrauch per §690 HARD-OFF fährt: f16 nennt die Abschaltung ausdrücklich (die Einstellungen bleiben ausgegraut, Rückkehr mit einem künftigen Update), der Kasus-Eintrag formuliert bedingt ("mit eingeschalteter Mini-KI") - die Reaktivierung braucht so keine zweite Katalogrunde. Die fünf berichtigten Beschreibungen: f09 (D-615: ein ausdrücklicher Sprachwechsel übernimmt das Layout der neuen Sprache), f16 (Qwen3, ~378 MB, Satzkontext - statt des alten Ein-Satz-Stands), f26 (der Glide-Knopf der Extra-Reihe, D-532, plus die Ziffern-Rückholung per Wisch-Hoch bei ausgeschalteter Zahlenreihe, D-554), f32 (die Math-Seite ist seit D-635 nur noch automatisch; Long-Press auf der kombinierten !?#-Taste bleibt der eine manuelle Weg) und f34 (D-646: der Doppeltipp zieht das Gelernte über das Wort mit).
+Die neun neuen EintrÃ¤ge f40 bis f48: Tastatur-Designs (D-644), Feature-Hinweise (D-559 bis D-566/D-619 bis D-628), der Space-Update-Marker (D-593 bis D-596), Paket-Versionen und -QualitÃ¤t (D-597 bis D-602), die Emoji-Taste der untersten Reihe (D-555), der Sofort-Alt-Wisch auf Punkt und Komma (D-632), die Passwortfelder-Hygiene (D-650), die Uhrzeit-Chips (D-657) und der Kasus-Motor der Mini-KI (D-648/D-654). Letzterer ist bewusst mit drin, obwohl der LLM-Verbrauch per Â§690 HARD-OFF fÃ¤hrt: f16 nennt die Abschaltung ausdrÃ¼cklich (die Einstellungen bleiben ausgegraut, RÃ¼ckkehr mit einem kÃ¼nftigen Update), der Kasus-Eintrag formuliert bedingt ("mit eingeschalteter Mini-KI") - die Reaktivierung braucht so keine zweite Katalogrunde. Die fÃ¼nf berichtigten Beschreibungen: f09 (D-615: ein ausdrÃ¼cklicher Sprachwechsel Ã¼bernimmt das Layout der neuen Sprache), f16 (Qwen3, ~378 MB, Satzkontext - statt des alten Ein-Satz-Stands), f26 (der Glide-Knopf der Extra-Reihe, D-532, plus die Ziffern-RÃ¼ckholung per Wisch-Hoch bei ausgeschalteter Zahlenreihe, D-554), f32 (die Math-Seite ist seit D-635 nur noch automatisch; Long-Press auf der kombinierten !?#-Taste bleibt der eine manuelle Weg) und f34 (D-646: der Doppeltipp zieht das Gelernte Ã¼ber das Wort mit).
 
-Umsetzung: FeatureCatalog.kt (der Kasus-Eintrag rückt direkt neben den Mini-KI-Eintrag f16, f40 bis f47 hängen hinter f39 mit dem gewohnten Refresh-Kommentar), values/strings.xml per Hand, alle 31 Übersetzungsordner über das byte-level-Skript scratchpad/d658_strings.py (23 Änderungen je Datei: fünf Ersetzungen, achtzehn Zugaben). Der erste Lauf steckte die Zugaben wegen des vor der Ersetzung berechneten </resources>-Offsets mitten in fremde Zeilen (values-az fiel im Ressourcen-Merge auf) - git-restore der 31 Ordner, zweiter Lauf ganz in Text-Koordinaten, danach XML-Parse- und CRLF-Check über scratchpad/d658_verify_strings.py (31 mal ok) und der UiLocaleConsistencyTest grün. Keine neuen Test-Pins: FeatureCatalogTest und der RoboTest zählen dynamisch. Volle Suite grün (Debug-Variante, 2570 Tests, 0 Failures), assembleRelease grün. Der LLM-Befund bleibt unverändert: der Provider baut nicht (LLM_USAGE_HARD_OFF), die Einstellungen sind ausgegraut; die Seite beschreibt den eingefrorenen Zielzustand. Bump 1.5.45 -> 1.5.46 folgt in seinem eigenen Commit; Push fährt der Nutzer.
+Umsetzung: FeatureCatalog.kt (der Kasus-Eintrag rÃ¼ckt direkt neben den Mini-KI-Eintrag f16, f40 bis f47 hÃ¤ngen hinter f39 mit dem gewohnten Refresh-Kommentar), values/strings.xml per Hand, alle 31 Ãœbersetzungsordner Ã¼ber das byte-level-Skript scratchpad/d658_strings.py (23 Ã„nderungen je Datei: fÃ¼nf Ersetzungen, achtzehn Zugaben). Der erste Lauf steckte die Zugaben wegen des vor der Ersetzung berechneten </resources>-Offsets mitten in fremde Zeilen (values-az fiel im Ressourcen-Merge auf) - git-restore der 31 Ordner, zweiter Lauf ganz in Text-Koordinaten, danach XML-Parse- und CRLF-Check Ã¼ber scratchpad/d658_verify_strings.py (31 mal ok) und der UiLocaleConsistencyTest grÃ¼n. Keine neuen Test-Pins: FeatureCatalogTest und der RoboTest zÃ¤hlen dynamisch. Volle Suite grÃ¼n (Debug-Variante, 2570 Tests, 0 Failures), assembleRelease grÃ¼n. Der LLM-Befund bleibt unverÃ¤ndert: der Provider baut nicht (LLM_USAGE_HARD_OFF), die Einstellungen sind ausgegraut; die Seite beschreibt den eingefrorenen Zielzustand. Bump 1.5.45 -> 1.5.46 folgt in seinem eigenen Commit; Push fÃ¤hrt der Nutzer.
 
-## §695 - D-659: the native build becomes byte-reproducible across machines - issue #39, the first native-era release fails F-Droid's reproducible check (1.5.46 -> 1.5.47, versionCode 731 -> 732)
+## Â§695 - D-659: the native build becomes byte-reproducible across machines - issue #39, the first native-era release fails F-Droid's reproducible check (1.5.46 -> 1.5.47, versionCode 731 -> 732)
 
 Der Reproducible-Build-Vergleich des F-Droid-Bots scheiterte am ersten Native-Release: licaon_kter eroeffnete GitHub issue #39 ("did you switch to build on Windows?") mit dem Protokollausschnitt, in dem unser Asset die Quellpfade als D:/workspace-ai/adapt-key/build/release-v1.5.46/app/src/main/cpp/llama.cpp/src/models/mamba-base.cpp:372:29 einbetet, der Server-Build dieselben Stellen als /home/vagrant/build/de.froehlichmedia.adaptkey/... liest. Gemessen: 4,615 solche absoluten Pfad-Strings allein in der arm64-libadaptkey_llm.so - llama.cpp bettet __FILE__-artige Quellorte in Assert-/Log-Payloads ein, und CMake/Ninja uebergeben dem Compiler absolute Pfade. Zwei weitere Diskrepanz-Quellen standen dahinter: der Vendored-Baum liest Git-Metadaten (llama.cpp's build-info.cmake: rev-parse --short HEAD + rev-list --count; ggml's eigene Probe in ggml/CMakeLists.txt mit Dirty-Flag) - in unserem Klon haette das AdaptKeys eigenen Commit-Hash und Build-Count eingebettet, im Tarball-Build von F-Droid (kein .git) faellt alles auf "unknown"/0 zurueck; und der Compiler-String (BUILD_COMPILER) haengt an der NDK-Version, was das gepinnte ndkVersion r28c auf beiden Seiten gleichzieht (AGP installiert das NDK auf dem Buildserver nach).
 
 Der Fix liegt in app/src/main/cpp/CMakeLists.txt, der Vendored-Baum bleibt unangetastet: -ffile-prefix-map auf CMAKE_SOURCE_DIR und CMAKE_BINARY_DIR schreibt jede eingebettete Quelle relativ (auch die Debug-Info der RelWithDebInfo-Zwischenstufe, die der Strip-Task ohnehin entfernt), und GIT_EXECUTABLE/GIT_EXE werden als leere Cache-Variablen FORCE-gesetzt, sodass find_package(Git)/find_program den Suchlauf auf beiden Seiten ueberspringen und alle Proben denselben No-Git-Pfad nehmen; LLAMA_BUILD_NUMBER=0 und LLAMA_BUILD_COMMIT="unknown" sind als expliziter Guertel vordefiniert (der llama.cpp-Root-CMakeLists respektiert sie per NOT DEFINED).
 
-Beweis statt Behauptung: zwei volle Builds derselben Quelle aus zwei verschiedenen absoluten Verzeichnissen (build/release-v1.5.46 als Pfad A, build/repro-check-731 als Pfad B, jeweils Tag-Stand plus der gepatchten CMakeLists) - beide APKs byte-identisch: 16,868,833 Bytes, sha256 54ef37f445a7a40d76e35b658bffe0e0857f049fb84400f40980d8e764d9e870; libadaptkey_llm.so in beiden ABIs identisch (arm64 cd42159eb1cda72027ce985d502329ae11303150a54fb5b9a9082a4e47d427bc, armeabi-v7a 7d774ec526ba9b5786f6bcc836aaf2a81fc1cdf9df946a4ff97fc43a19aa3c4b), die eingebetteten Orte lesen sich jetzt relativ ("llama.cpp/src/models/mamba-base.cpp"), keine A:-Laufwerks- oder /home/vagrant-Reste. Volle Suite grün vor dem Bump. Der 731-Stand ist per Konstruktion irreparabel - sein getaggter Quellstand erzeugt die Windows-Pfade immer wieder - also loest 732 ihn ab; der offene Bot-MR für 731 wird in issue #39 zum Überspringen vorgeschlagen. Bump 1.5.46 -> 1.5.47 folgt in seinem eigenen Commit; der Release-Zyklus beantwortet issue #39.
+Beweis statt Behauptung: zwei volle Builds derselben Quelle aus zwei verschiedenen absoluten Verzeichnissen (build/release-v1.5.46 als Pfad A, build/repro-check-731 als Pfad B, jeweils Tag-Stand plus der gepatchten CMakeLists) - beide APKs byte-identisch: 16,868,833 Bytes, sha256 54ef37f445a7a40d76e35b658bffe0e0857f049fb84400f40980d8e764d9e870; libadaptkey_llm.so in beiden ABIs identisch (arm64 cd42159eb1cda72027ce985d502329ae11303150a54fb5b9a9082a4e47d427bc, armeabi-v7a 7d774ec526ba9b5786f6bcc836aaf2a81fc1cdf9df946a4ff97fc43a19aa3c4b), die eingebetteten Orte lesen sich jetzt relativ ("llama.cpp/src/models/mamba-base.cpp"), keine A:-Laufwerks- oder /home/vagrant-Reste. Volle Suite grÃ¼n vor dem Bump. Der 731-Stand ist per Konstruktion irreparabel - sein getaggter Quellstand erzeugt die Windows-Pfade immer wieder - also loest 732 ihn ab; der offene Bot-MR fÃ¼r 731 wird in issue #39 zum Ãœberspringen vorgeschlagen. Bump 1.5.46 -> 1.5.47 folgt in seinem eigenen Commit; der Release-Zyklus beantwortet issue #39.
 
-## §696 - D-660: round 2 - F-Droid's real buildserver build of 732 still differed, and now in exactly two ELF metadata blocks; the build-id is dropped and the .comment stripped (1.5.47 -> 1.5.48, versionCode 732 -> 733)
+## Â§696 - D-660: round 2 - F-Droid's real buildserver build of 732 still differed, and now in exactly two ELF metadata blocks; the build-id is dropped and the .comment stripped (1.5.47 -> 1.5.48, versionCode 732 -> 733)
 
 Licaon_kter zog es selbst durch: er applizierte im Bot-MR !62852 die Umschreib-Suggestions (Build-Eintrag und CurrentVersion jetzt 1.5.47/732 auf unserem Bump-Commit 9e874b7c) und liess die fdroiddata-Pipeline darueber laufen - alle Lint-/Check-Jobs gruen, der fdroid-build-Job scheiterte am Reproducible-Vergleich. Der Fortschritt gegenueber 731: nur noch die beiden libadaptkey_llm.so unterschieden sich (DEX/Ressourcen/Assets byte-identisch, unsere Signatur verifizierte), und der Server-Log enthielt keinen Pfad-Diff mehr - das D-659-Fixpaket wirkt ("Git not found" ist die erwartete Neutralisierung). Da die gebauten Bytes im Job-Artefakt lagen, liess sich diesmal gegen die echten Server-Bytes vergleichen statt zu theoretisieren: der Byte-Diff der arm64-libadaptkey_llm.so kollabierte auf genau zwei ELF-Metadaten-Bloecke, der kompilierte Code selbst ist byte-identisch ueber die Hosts hinweg. Block 1: die .comment-Sektion traegt den Clang-Driver-Banner, und der Windows-NDK-Driver schreibt einen eigenen 160-Byte-Banner ("Android (13624864, based on r530567e) clang version 19.0.1..."), den der Linux-Driver so nicht fuehrt. Block 2: die .note.gnu.build-id - ein 20-Byte-Digest, den lld ueber die Linkzeit-Ausgabe rechnet, und die enthielt zu Linkzeit noch die differing .comment, also differierte auch der Digest.
 
 Der Fix in app/src/main/cpp/CMakeLists.txt: target_link_options erhaelt -Wl,--build-id=none (die Note entsteht gar nicht erst), und ein POST_BUILD-Schritt streicht die .comment mit dem NDK-eigenen llvm-objcopy (find_program neben CMAKE_C_COMPILER, FATAL_ERROR wenn fehlt) - beides laeuft auf beiden Seiten innerhalb des Gradle-Builds. Beweis gegen die echten Server-Bytes: llvm-objcopy -R .comment -R .note.gnu.build-id ueber beide .so (ihre aus dem Job-Artefakt, unsere aus dem Release-Asset) ergibt byte-identische Bibliotheken - sha256 b31c8fef15fdb08b552f52e1a1c565874e4395793f62dc0901d682cc65fe2558, 6,614,776 Bytes. Smoke-Build des gepatchten Stands: gruen, die gepackte .so fuehrt nur noch die .note.android.ident (die r28c-NDK-Kennung, auf beiden Seiten identisch), sha256 0f6e18afff2961ca951b1a8b88fcc38a96019f8beb9bbd2d9937439fb0c5fe05, 48 Bytes unter dem post-hoc-entfernten Vergleichsstand - erwartungskonform, denn in dieser Pipeline wird die Note nie gelinkt. Das Recipe verifiziert zukuenftig auch die Sektionen. 732 wird auf der F-Droid-Seite uebersprungen, bevor sein MR gemerged war (master steht noch bei 660); der MR soll auf 733 umschreiben. Bump 1.5.47 -> 1.5.48 folgt in seinem eigenen Commit; der Release-Zyklus antwortet in issue #39 und liefert den MR-Text.
 
-## §697 - Die Übersichtsseite "Was AdaptKey alles kann" wird kategorisiert und nach Wichtigkeit geordnet: 48 Einträge werden 42, die Fußnote wird Eintrag (D-661)
+## Â§697 - Die Ãœbersichtsseite "Was AdaptKey alles kann" wird kategorisiert und nach Wichtigkeit geordnet: 48 EintrÃ¤ge werden 42, die FuÃŸnote wird Eintrag (D-661)
 
-Nutzer-Anfrage (2026-12-19): die Seite soll nach Wichtigkeit sortieren statt nach Entstehungsalter, in Kategorien ("Sicherheit", "Komfort" &c.), und einzelne Punkte sollen rausfliegen oder zusammengelegt werden - "Adaptives Tipp-Modell muss auf Platz 1. Die App heißt AdaptKey."
+Nutzer-Anfrage (2026-12-19): die Seite soll nach Wichtigkeit sortieren statt nach Entstehungsalter, in Kategorien ("Sicherheit", "Komfort" &c.), und einzelne Punkte sollen rausfliegen oder zusammengelegt werden - "Adaptives Tipp-Modell muss auf Platz 1. Die App heiÃŸt AdaptKey."
 
-Die sechs Kategorien: Das Prinzip (f01 Adaptives Tipp-Modell führt, dann die beförderte Fußnote als f49 "Eine Seite für alles", dann die optionale KI f16 direkt vor ihren eigenen Wirkungen f48 Kasus-Chips und f15 Nächste-Wort-Vorhersage), Sicherheit & Kontrolle (f18 nachweisbar offline, f46 Passwortfelder, f19/f20/f23 Login-Hilfen, f22/f30/f38/f12 Lern-Kontrolle), Korrektur & Rechtschreibung (f02/f03/f24/f25/f29/f04/f37), Tippen & Komfort (f39/f10/f36/f08/merge-f13/f33/f07/f11/f26/f21), Sprachen (f09/f17/f28) und Zwischenablage & Extras (merge-f14/f32/f35/f44/f45/f47/f40/f27).
+Die sechs Kategorien: Das Prinzip (f01 Adaptives Tipp-Modell fÃ¼hrt, dann die befÃ¶rderte FuÃŸnote als f49 "Eine Seite fÃ¼r alles", dann die optionale KI f16 direkt vor ihren eigenen Wirkungen f48 Kasus-Chips und f15 NÃ¤chste-Wort-Vorhersage), Sicherheit & Kontrolle (f18 nachweisbar offline, f46 Passwortfelder, f19/f20/f23 Login-Hilfen, f22/f30/f38/f12 Lern-Kontrolle), Korrektur & Rechtschreibung (f02/f03/f24/f25/f29/f04/f37), Tippen & Komfort (f39/f10/f36/f08/merge-f13/f33/f07/f11/f26/f21), Sprachen (f09/f17/f28) und Zwischenablage & Extras (merge-f14/f32/f35/f44/f45/f47/f40/f27).
 
-Zusammenlegungen: f34 (Doppeltipp-Kasus-Flip, D-472-followup) in f13 - ein Feature, zwei Gesten, der Doppeltipp-Text zieht in die f13-Beschreibung; f31 (erste Zeile/Code-Chips) in f14; f43 (Paket-Versionen/-Qualität, D-597..D-602) als Schlusssatz in f28. Neu formuliert: f04 nennt jetzt die D-348-Einstellung (Doppel-Backspace oder einfach, je nach Schalter), f07 heißt "Zahlenreihe ein- oder ausblenden" (die feste Reihe ist Standard, die Umschaltbarkeit ist der Punkt), f17 wird zum bescheidenen "Automatischer Sprachwechsel" (seit D-398 gilt der Wechsel für jede installierte Sprache, der alte Titel klang nach Vollautomatik), f20 wird "Optional: E-Mails und Namen aus Kontakten" (ContactNamesSource, D-191, trägt die Namen längst mit). Raus: f05/f06 (Langdruck-Popups sind Standardverhalten - Gboard macht es genauso, die Feature-Hinweise erklären sie ohnehin im Moment des Nutzens) und f41/f42 (App-Verhalten, keine Katalog-Funktionen); die D-518-Fußnote steigt zum vollen Eintrag f49 auf, ihr kursiver Nachtrags-View in der Activity fällt damit weg.
+Zusammenlegungen: f34 (Doppeltipp-Kasus-Flip, D-472-followup) in f13 - ein Feature, zwei Gesten, der Doppeltipp-Text zieht in die f13-Beschreibung; f31 (erste Zeile/Code-Chips) in f14; f43 (Paket-Versionen/-QualitÃ¤t, D-597..D-602) als Schlusssatz in f28. Neu formuliert: f04 nennt jetzt die D-348-Einstellung (Doppel-Backspace oder einfach, je nach Schalter), f07 heiÃŸt "Zahlenreihe ein- oder ausblenden" (die feste Reihe ist Standard, die Umschaltbarkeit ist der Punkt), f17 wird zum bescheidenen "Automatischer Sprachwechsel" (seit D-398 gilt der Wechsel fÃ¼r jede installierte Sprache, der alte Titel klang nach Vollautomatik), f20 wird "Optional: E-Mails und Namen aus Kontakten" (ContactNamesSource, D-191, trÃ¤gt die Namen lÃ¤ngst mit). Raus: f05/f06 (Langdruck-Popups sind Standardverhalten - Gboard macht es genauso, die Feature-Hinweise erklÃ¤ren sie ohnehin im Moment des Nutzens) und f41/f42 (App-Verhalten, keine Katalog-Funktionen); die D-518-FuÃŸnote steigt zum vollen Eintrag f49 auf, ihr kursiver Nachtrags-View in der Activity fÃ¤llt damit weg.
 
-Umsetzung: FeatureCatalog.kt (SECTIONS mit sechs Kategorien, ENTRIES als flatMap darüber - die Tests und die Activity bleiben an der flachen Liste hängbar), FeatureOverviewActivity.kt (Kopfzeilen-View je Sektion, fett und eine Stufe größer; der Fußnoten-Block samt NOTE_SPACING_DP ist weg), values/strings.xml per Hand, alle 31 Übersetzungsordner über das byte-level-Skript scratchpad/d661_strings.py (35 Änderungen je Datei: 20 Zugaben/Ersetzungen aus den vier d661_strings_data*-Modulen, 15 Entfernungen); der erste Lauf steckte die cat-Zugaben in umgekehrter Reihenfolge hinter den Anker (jede direkt nach d89_learn_more eingefügt, die nächste schob die vorige nach unten) - git-restore der 31 Ordner, zweiter Lauf mit rückwärts iterierten Zugaben, danach XML-/Namensmengen-/Anker-/BOM-Check über scratchpad/d661_verify_strings.py (32 mal ok, 477 Strings je Datei) und der UiLocaleConsistencyTest grün. FeatureCatalogTest um den Sektions-Check erweitert (flatMapping-Identität, unique Sektionstitel, keine leere Sektion), der RoboTest zählt jetzt ENTRIES + SECTIONS + Reset-Link und prüft Kopfzeile, ersten und letzten Eintrag. Gezielte Tests (FeatureCatalogTest, RoboTest, UiLocaleConsistencyTest) grün, volle Suite grün (Debug-Variante, 2571 Tests, 0 Failures); Bump 1.5.48 -> 1.5.49 folgt in seinem eigenen Commit; Push fährt der Nutzer.
+Umsetzung: FeatureCatalog.kt (SECTIONS mit sechs Kategorien, ENTRIES als flatMap darÃ¼ber - die Tests und die Activity bleiben an der flachen Liste hÃ¤ngbar), FeatureOverviewActivity.kt (Kopfzeilen-View je Sektion, fett und eine Stufe grÃ¶ÃŸer; der FuÃŸnoten-Block samt NOTE_SPACING_DP ist weg), values/strings.xml per Hand, alle 31 Ãœbersetzungsordner Ã¼ber das byte-level-Skript scratchpad/d661_strings.py (35 Ã„nderungen je Datei: 20 Zugaben/Ersetzungen aus den vier d661_strings_data*-Modulen, 15 Entfernungen); der erste Lauf steckte die cat-Zugaben in umgekehrter Reihenfolge hinter den Anker (jede direkt nach d89_learn_more eingefÃ¼gt, die nÃ¤chste schob die vorige nach unten) - git-restore der 31 Ordner, zweiter Lauf mit rÃ¼ckwÃ¤rts iterierten Zugaben, danach XML-/Namensmengen-/Anker-/BOM-Check Ã¼ber scratchpad/d661_verify_strings.py (32 mal ok, 477 Strings je Datei) und der UiLocaleConsistencyTest grÃ¼n. FeatureCatalogTest um den Sektions-Check erweitert (flatMapping-IdentitÃ¤t, unique Sektionstitel, keine leere Sektion), der RoboTest zÃ¤hlt jetzt ENTRIES + SECTIONS + Reset-Link und prÃ¼ft Kopfzeile, ersten und letzten Eintrag. Gezielte Tests (FeatureCatalogTest, RoboTest, UiLocaleConsistencyTest) grÃ¼n, volle Suite grÃ¼n (Debug-Variante, 2571 Tests, 0 Failures); Bump 1.5.48 -> 1.5.49 folgt in seinem eigenen Commit; Push fÃ¤hrt der Nutzer.
 
-## §698 - D-663: the language-pack import survives the process death that happens while the SAF picker is in the foreground (GitHub issue #40)
+## Â§698 - D-663: the language-pack import survives the process death that happens while the SAF picker is in the foreground (GitHub issue #40)
 
 Report (GitHub issue #40, ccristianemi, 2026-12-19): a Motorola E14, the Romanian pack downloaded through the row's own download link, IMPORT tapped, the archive picked in the file picker - "the picker closes without anything happening": no toast, no install, nothing.
 
