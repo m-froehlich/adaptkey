@@ -1,0 +1,300 @@
+# AdaptKey — Plan: Clipboard History + Pin (D-676)
+
+**Status: OPEN — plan created 2026-12-22 (D-676). The design is agreed with the user in the planning
+chat (2026-12-21/22, the calls in §2); no code yet. Implementation opens in its own round(s) — the
+gap analysis estimates M (2-5 device rounds). This document deliberately changes nothing in the
+spec yet: `doc/books/AdaptKey-Spec.md` §16 gains V-05/V-06 only at implementation (M4).**
+
+Origin: the gap analysis `doc/analysis/feature-gap-vs-mainstream-keyboards.md` (Tier 2, "Clipboard
+history (multi-item + pin)" — Gboard toolbar clipboard, SwiftKey's rich history, Samsung; effort M).
+AdaptKey today keeps a single current clip: V-01..V-04 in `doc/books/AdaptKey-Spec.md`, §16 — the
+direct-paste chip (V-01), the "Erste Zeile"/"Erster Code" extractions (V-02), the bar clear button
+(V-03) and the peek button (V-04). Verified before planning: no history exists (grep-verified — the
+service keeps exactly one clip snapshot and `buildClipboardChips()` renders only the current clip),
+no plan of this name exists, and the next free D-number was re-verified as **D-676** after the
+parallel D-669..D-675 rounds landed (the Topics footer is authoritative — yesterday's D-669 slot
+became the incognito plan).
+
+## 0. Kurzfassung
+
+- A full-surface clipboard-history panel in the established panel family (the emoji panel's
+  mechanics, the `proofread-panel.md` "panel owns the screen" stance): rows of captured clips with
+  a relative age, pinned entries on top, tap pastes, long-press opens the takeover-chip actions
+  (pin/unpin, delete).
+- **Opt-in, default OFF** (user call, 2026-12-22): the feature stores personal material by design,
+  so it follows the house style of P-03/P-04 — nothing is captured before the user switches it on.
+  Retention family {session-only, 24 h, 7 days}, default 24 h; switching the feature off clears
+  the store.
+- Capture rides the existing clipboard-listener seam with hard gates (§4): text-only, no
+  duplicates, never a sensitive clip (the one `isSensitiveClip()` pipeline), never while a password
+  field is focused (the D-650 (Password Field Hygiene) amendment — no clipboard read there at
+  all), and never while a D-669 (Incognito Flag Compliance + Manual Incognito Toggle)-effective
+  field is focused (a persistent write is the "nothing personal goes in" side of D-669's split;
+  the chips stay, per D-669's own call).
+- Pins: cap 6, top of the list, never expire, survive V-03's system-clipboard wipe. Unpinned: cap
+  20, LRU eviction, retention expiry. V-03 stays exactly as it is; V-04 stays exactly as it is.
+- **No backup** (user call, 2026-12-22): nothing enters Y-01/D-278 (Device Migration: Personal
+  State) — not even pinned clips. Y-01 is plain unencrypted JSON by an explicit earlier decision;
+  clip contents (potential passwords/tokens) would raise that file's sensitivity class. A V2
+  opt-in for pinned clips remains a noted candidate, deliberately not built.
+- Entry: a conditional extra-row button, return-in-place per the D-472 (Emoji Return Into the
+  Extra Row) pattern; V-04's peek button untouched. One tip armed at the first panel open; the f14
+  catalog entry gains the history/pin wording; every new string lands in all 32 locale files.
+
+## 1. Verified current state (the seams this plan touches)
+
+1. **One clip, one snapshot.** `AdaptKeyService.kt` holds the clipboard listener
+   (`clipboardPrimaryClipListener` → `refreshClipboardSnapshotAsync()`, ~line 640);
+   `buildClipboardChips()` (~line 3828) renders the V-01/V-02 chips from the current clip only.
+   No store, no list, no pin anywhere.
+2. **Sensitive detection is one pipeline.** `isSensitiveClip()` (~line 4216) reads
+   `ClipDescription.EXTRA_IS_SENSITIVE` (Android 13+ only — the doc comment states there is no
+   signal at all on older platforms or from apps that do not set the flag; neither the content
+   nor the field type is consulted). It drives the V-01 masked preview and the post-paste
+   `scheduleClipboardClear()` — the spec's "deferred, content-matched check": the clear is delayed
+   past the target's asynchronous native paste and content-matched against the expected text so a
+   newer clip is never wiped. Capture adopts this pipeline unchanged; a second, content-based
+   heuristic is explicitly out of scope (§14).
+3. **Paste paths.** The `Kind.CLIPBOARD` tap branch (~line 11863) fires the editor's native paste
+   (`ic.performContextMenuAction(android.R.id.paste)`), then `scheduleClipboardClear()` for a
+   sensitive clip; the V-02 extraction kinds (`commitClipboardExtraction`) commit directly because
+   a native paste cannot paste part of the clipboard. History taps reuse exactly this split (§5).
+4. **Text-MIME discipline.** `isTextMimeType()` (~line 4200, the D-124 concrete-MIME check,
+   wildcard `MIMETYPE_UNKNOWN` excluded) plus `coerceToText` — capture reuses them; non-text clips
+   are never captured (V-01 already suppresses them).
+5. **The field concepts are in place.** `isPasswordField` (D-650, Password Field Hygiene) and
+   `IncognitoPolicy` with `flagField`/`sessionIncognito`/`fieldOverrideOff` (D-669, Incognito Flag
+   Compliance + Manual Incognito Toggle — implemented, device-confirmed 1.5.54/739) are computed at
+   `onStartInput`; both live in pure, JVM-tested decision classes. The capture gate joins them as
+   one more pure class, not scattered ifs.
+6. **The extra row is crowded on purpose.** R-01 (`doc/books/AdaptKey-Spec.md`, §14) hosts emoji,
+   settings, touch-zone toggle, credential 🔑, the D-669 incognito toggle 🕶 beside it, the
+   conditional URL toggle, the glide toggle and the `proofread-panel.md` button; slots shift via
+   the dynamic `slotMarginStart` mechanic. The history button joins as one more conditional slot;
+   its exact position is decided at implementation among the D-669/D-673 additions and confirmed in
+   the first device round.
+7. **Store precedent.** `FavoriteEmojiStore.kt` (D-665, Emoji Favorites) is the house pattern: a
+   small JSON store with move-to-front, dedupe, cap. The history store mirrors it with its own
+   prefs file (§3), so a purge never touches emoji state and the Y-01 exclusion (§10) is
+   structural.
+
+## 2. Agreed decisions (user calls, planning chat 2026-12-21/22)
+
+| # | Call | Decision |
+|---|---|---|
+| 1 | UI form | Own full-surface panel (the panel family), not a bar expansion, not extra-row content. |
+| 2 | Default | **Opt-in, default OFF**; retention {session-only, 24 h, 7 days}, default 24 h; disable clears the store. |
+| 3 | Sensitive clips | Never stored (never stored masked either) — the `isSensitiveClip()` pipeline is the single gate. |
+| 4 | Password fields | No clipboard read at all while focused — chips suppressed there too; the documented D-650 amendment (§9). |
+| 5 | Incognito | Chips stay (D-669's call), capture suspended (§9). |
+| 6 | V-03 scope | Unchanged: wipes the system clipboard only; the panel owns "clear history" (unpinned only; pins survive). |
+| 7 | V-04 scope | Unchanged: the peek button keeps its exact current behavior; no hidden long-press paths. |
+| 8 | Pin semantics | Top of the list, cap 6 (refusal flash), never expire, unpin via the takeover chip; unpinned cap 20, LRU. |
+| 9 | Backup | Excluded from Y-01/D-278 entirely — not even pinned clips (V2 candidate only, §10). |
+| 10 | Entry point | Conditional extra-row button + D-472 return-in-place; V-04 untouched. |
+| 11 | Tip & catalog | One tip armed at the first panel open; f14 description refresh; strings × 32 locales. |
+
+## 3. Storage model
+
+- **`ClipboardHistoryStore`** (new, mirrors the `FavoriteEmojiStore` pattern): a JSON array in its
+  own prefs file (`clipboard_history`), each entry `{text, capturedAt, pinned, pinnedAt}`.
+  Everything stays device-local — the no-`INTERNET` promise (kernel-enforced) is also why the
+  store itself is the privacy boundary.
+- **Caps:** unpinned entries 20, LRU eviction at overflow; pinned entries 6 (§6). Per-entry cap
+  10,000 chars — longer clips are simply never captured (the chip still works from the live
+  clipboard; only the history misses them, documented).
+- **Dedupe:** a capture whose text equals the newest entry's moves that entry to the front with a
+  fresh `capturedAt` instead of creating a duplicate. Equality is exact (byte equality on the
+  coerced string) — no normalization.
+- **Retention:** `capturedAt` + the configured window; pinned entries never expire. Purge runs
+  lazily at capture, at panel open, at settings change and once at service start — no alarms, no
+  background work.
+- **Session-only mode:** the same structure held in memory only, never written to prefs; entries
+  die with the service process (reboot, process death, keyboard-service restart). The settings
+  summary states this honestly (§11).
+- **Disable clears:** switching the feature off (or retention down to session-only) wipes the
+  persisted store immediately; re-enabling starts empty. The setting is a statement about stored
+  personal material, so its off-state must be verifiably empty.
+
+## 4. Capture pipeline
+
+The capture hook joins `refreshClipboardSnapshotAsync()`'s clip-change pass — the same
+notification V-01 already listens to, on the same pass that computes the chip snapshot's
+`isSensitiveClip()` verdict, so a capture and the chip render can never disagree about
+sensitivity. A pure decision class **`ClipboardCapturePolicy`** (the `IncognitoPolicy`/
+`DeferredSpacePolicy` split precedent) owns every gate, JVM-tested; the service only feeds it the
+current facts. Capture happens **iff all** hold:
+
+| Gate | Rule |
+|---|---|
+| Enabled | `d676_clipboard_history` on (default off — nothing is captured before the user opts in). |
+| Focused | AdaptKey is the focused IME at the notification moment. Android 10+ makes this the only possible read window anyway: the history is deliberately incomplete by construction — a clip copied while AdaptKey was not the focused IME never reaches it, and that is documented as a feature, not a bug. |
+| Text | `isTextMimeType()` strict text family + non-empty `coerceToText`. |
+| Not sensitive | `isSensitiveClip()` false — a flagged clip is never stored, never stored masked; V-01's masked-chip behavior stays untouched. |
+| Not a password field | No clipboard read at all while `isPasswordField` (the D-650 amendment, §9) — this gates the read itself, not just the store. |
+| Not incognito-effective | `IncognitoPolicy.effective` false (§9). |
+| Size | ≤ 10,000 chars (§3). |
+
+The belt-and-braces rule mirrors the D-428 (V-04 Flash After Clear) discipline: whenever
+`scheduleClipboardClear()` fires for the live clipboard, the store drops any entry with
+byte-identical content synchronously in the same pass — a clip that was somehow captured before
+its sensitivity became visible (not reachable through the pipeline above, but cheap to guarantee)
+can never linger.
+
+**Diagnostics:** any capture/purge log line rides the `diag()` choke point (the D-150 (Log: 1
+Minute, Passwords Never) and D-675 (Incognito Diagnostics Opt-In) boundaries apply unchanged) and
+never contains content — the line names the event and sizes only.
+
+## 5. The panel (V-05)
+
+- **Full-surface panel** in the established family: it replaces the keyboard body, the extra row
+  force-opens and the history button acts as return-in-place (D-472's in-place meaning change —
+  the glyph swaps to the return glyph while the panel shows, the row stays open the whole time).
+  Opening the panel finalises any word currently being typed (V-04's own finalise rule).
+- **Layout:** a slim header (title + the clear-history action), then a vertical list. Each row:
+  one-line preview (ellipsized), relative age right-aligned ("just now", "<n> min", "<n> h",
+  "<n> d" — Android plurals), pinned rows carry the pin marker and sit above a divider above the
+  unpinned rows (pinned by `pinnedAt` desc, unpinned by `capturedAt` desc). ~5-6 rows visible,
+  scrollable. Skins apply like everywhere (D-644, Keyboard Skins).
+- **Tap = paste.** If the row's text still equals the current system clip, the tap runs V-01's
+  native-paste path (the `Kind.CLIPBOARD` branch) verbatim — app-specific paste behavior
+  preserved. For an older row (system clip differs) the tap commits the text directly
+  (`commitText`) — the V-02 precedent that a native paste can only ever paste the current
+  clipboard; the limitation is stated, not hidden. History rows are by construction never
+  sensitive-flagged (§4), so no auto-clear rides a history paste. A successful tap closes the
+  panel (pasting implies returning to typing).
+- **Long-press = takeover chips** (the D-666 (Emoji Panel Reorg) seam, one takeover at a time):
+  chips [Pin]/[Unpin] (whichever applies) and [Delete]; delete is one explicit tap on the chip —
+  the favorites' confirm-chip wording ("Löschen bestätigen") is reused if the resource is shared,
+  else it becomes a new string. The established takeover dismissal applies (any other key tap or
+  the caret settling).
+- **Header clear-history:** tap → confirm takeover chip → wipes all **unpinned** entries; pins
+  survive by definition. This is the panel's own action and deliberately NOT V-03's (§8).
+- **Empty state:** one line ("no entries yet"); the retention semantics live in the settings
+  summary (§11), not in the panel.
+- The suggestion bar keeps rendering whatever it showed; the takeover chips replace it while
+  armed (the established takeover rendering). No new bar states.
+
+## 6. Pin semantics (V-06)
+
+- Long-press → [Pin] pins: move-to-front among pins, marker + haptic. [Unpin] reverses. Pins
+  never expire (the deliberate-keeping family of the D-666 floor rule) and never LRU-evict.
+- Cap 6 (tunable constant): a pin attempt beyond the cap is refused with the keyboard's flash
+  affordance (the credential-mode flash precedent) — the user resolves the overflow; the store
+  never silently evicts a pinned entry.
+- Pins survive V-03's system-clipboard wipe (stored copies, independent of the live clipboard),
+  field changes, panel closes and service restarts (persisted like everything else in the store,
+  subject to §3's disable-clears and §10's backup exclusion).
+
+## 7. Entry point
+
+- One **extra-row button** (icon, no string beyond its content description — the
+  `proofread-panel.md` precedent), visible **while the feature is enabled and the store is
+  non-empty** (the conditional-visibility precedent is the URL toggle). When hidden, no slot is
+  reserved.
+- While the panel shows, the same slot's glyph swaps to the return glyph and the tap returns to
+  the keyboard (D-472; the row is never auto-closed by this, D-187's rule).
+- The emoji-panel button keeps its own role; opening the emoji panel from the history panel simply
+  switches panels (the emoji button's own D-472 return semantics govern from there).
+- V-04's peek button keeps its exact current behavior — bar path and panel path are two
+  deliberate surfaces for two deliberate jobs (quick chip push vs. browsing the history). No
+  long-press shortcuts bridge them: one visible entry, no hidden paths.
+
+## 8. Relationship to V-01..V-04 (what the spec text will say at M4)
+
+- **V-01/V-02 untouched.** The chips keep acting on the live clipboard only; the 5-minute
+  freshness remains a bar rule — a history entry older than 5 minutes still lives in the panel,
+  which is the entire point.
+- **V-03 unchanged, clarified.** Its tap wipes the system clipboard exactly as today; the history
+  store is not its business (the spec sentence gains a clarifying clause at implementation). The
+  panel's clear-history is its own action (§5). Pins survive V-03.
+- **V-04 unchanged.** The freshness re-check sites (the D-428 discipline) stay as they are; the
+  history adds no new re-check path to the hot typing path — capture runs on the existing
+  notification, purge runs lazily (§3/§4).
+
+## 9. Password fields and incognito (the two field modes)
+
+- **Password fields — the D-650 amendment.** Today the D-36/V-01 chip is deliberately still shown
+  in password fields (`password-field-hygiene.md` kept it: the clipboard content is not field
+  content). This plan deliberately tightens that: while a password field is focused, AdaptKey
+  performs **no clipboard read at all** — no chips (they would preview a clip most likely holding
+  the very password about to be pasted), no capture, nothing. The paste itself happens through the
+  field's own long-press paste, which never involves AdaptKey. The user confirmed this reading of
+  "Passwortfelder nie lesen" (planning chat); it is a documented behavior change vs.
+  `password-field-hygiene.md`, recorded in the spec text and the D-650 audit table at M4.
+- **Incognito-effective fields — the D-669 split applied.** D-669's own call keeps the V-01 chip
+  alive in flagged fields (a read-and-offer of device state, not field state); capture is the
+  opposite side — a **persistent write** of potentially personal material — and is suspended while
+  any incognito-effective field is focused (platform flag or manual session toggle, per
+  `IncognitoPolicy.effective`). The manual toggle thus gains a second honest meaning: copy
+  something while incognito is on and it never enters the history.
+
+## 10. Backup — excluded (Y-01/D-278)
+
+Nothing enters the Y-01 export or import — not unpinned entries (they rot by retention anyway) and
+**not pinned clips either** (user call, 2026-12-22). The reasoning stands on Y-01's own foundation
+(`doc/books/AdaptKey-Spec.md`, §21): the file is plain unencrypted JSON by an explicit earlier user
+decision, accepted because "password values are never stored by this app in the first place" —
+clip contents can be exactly that, so adding them would silently raise the file's sensitivity
+class against the spirit of that decision. Pinning means "keep on this device", not "migrate". If
+a migration need ever becomes real, the V2 candidate is an explicit opt-in toggle ("pinned clips")
+with a documented warning that the file then contains secret material — deliberately not built
+now. The exclusion joins Y-01's existing never-exported list (the diagnostics toggle, the K-01
+calibration flag), so even a hand-edited file cannot inject history entries.
+
+## 11. Settings
+
+- New settings block (exact placement at implementation under the
+  `try-it-out-field.md`/`onboarding-wizard.md` accordion discipline — one section, order per the
+  existing screen):
+  - **"Clipboard history"** toggle (`d676_clipboard_history`, C-numbered at implementation,
+    default **off**).
+  - **Retention** selector, visible only while the toggle is on: "This session only" / "24 hours"
+    / "7 days" (`d676_clipboard_history_retention`, default 24 h). The session summary states the
+    honest semantics (entries die with the keyboard process).
+- Switching the toggle off clears the persisted store immediately (§3); switching retention
+  downward purges at the change.
+
+## 12. Strings, tip, catalog
+
+- **New strings** (reference = English per N-01 (App-Chrome Localisation), ~17 total, all × 32
+  locale files via the D-628 (Rollout Strings (32 Languages)) CRLF-preserving script;
+  `UiLocaleConsistencyTest` chases them): panel title, empty-state line, "just now", the three age
+  plurals (min/h/d), takeover chips [Pin]/[Unpin]/[Delete] (+ the reused-or-new confirm chip),
+  clear-history chip + its confirm chip, the pin-cap flash message, the extra-row button content
+  description (+ the return-state description), the settings title/summary, the three retention
+  entries, the tip chip text. German wording decided by the maintainer at implementation.
+- **Tip:** one once-per-feature tip on the FeatureTips channel, armed at the **first panel open**,
+  teaching tap-paste + the long-press actions (the D-619 (Tip Clipboard-Chips) display discipline:
+  the tip lands on the next ordinary refresh, never over the takeover/chip moment itself).
+- **Catalog:** the f14 entry (the one clipboard entry since D-661 (Feature Overview Categories),
+  "Zwischenablage & Extras") gains the history/pin wording — one description refresh, no new entry
+  number.
+
+## 13. Milestones
+
+- **M1 — store + capture (code, JVM-tested):** `ClipboardHistoryStore` (caps, dedupe, retention,
+  session mode), `ClipboardCapturePolicy` (the §4 gate table), capture wiring at the existing
+  listener seam, settings keys, disable-clears. Device round A: opt in, copy a handful of things
+  (ordinary text, a long clip, the same clip twice, a sensitive-flagged clip), verify
+  capture/skip/dedupe via the diagnostics lines (no content).
+- **M2 — panel (code):** open/close, rows + ages, pins section, tap-paste (both branches), empty
+  state, skins, forced row + return-in-place, bar interplay. Device round B: the panel look is
+  decided here (the `proofread-panel.md` Phase-0 precedent).
+- **M3 — actions + retention (code):** takeover chips (pin/unpin/delete), caps + flash,
+  clear-history, purge enforcement, the D-428-style synchronous drops, V-03/V-04 interplay checks.
+  Device round C: pin a full set, delete, clear, let a short retention window expire, V-03 wipe
+  with pins present.
+- **M4 — docs + rollout:** tip, catalog f14 refresh, strings × 32, the spec §16 V-05/V-06 text +
+  the V-03 clause + the D-650 audit-table row, the Y-01 never-exported note.
+
+## 14. Out of scope (deliberate, documented)
+
+- V-02-style extractions ("first line"/"first code") per history row — the bar keeps that job on
+  the live clip.
+- Pinned clips surfacing as bar chips — the bar's real-estate wars (D-324 (Clipboard Chip
+  Displacement)/D-428) are settled; the panel owns the history.
+- Any second sensitive-content heuristic beyond the platform flag (§1.2) — V-01's parity is the
+  honest answer, including its documented pre-Android-13 gap.
+- Search inside the panel, per-row "copy again", image/URI clips, cross-device sync (impossible by
+  the promise), backup of pins (§10's V2 candidate).
