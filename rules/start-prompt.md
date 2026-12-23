@@ -1,5 +1,17 @@
-Bitte mache dich mit dem Projekt vertraut.
-Lies /doc/books/AdaptKey-Spec.md und /doc/books/AdaptKey-Progress.md ganz;
+Bitte mache dich mit dem Projekt vertraut - gezielt, nicht komplett.
+
+# Bücher lesen (gestuft)
+- Immer (kompakt):
+  - Progress.md: nur die Kopf-Sektionen von Anfang bis inklusive "Reserve Ideas" (danach
+    kommt "Open TODOs" - ab dort und in "Recent Rounds" nur gezielt per D-/§-Nummer),
+    plus hinten "Testing gaps" und "Notes / gotchas". Die Runden-Records nie komplett -
+    sie stehen vollständig in History.
+  - Spec.md: nur "## 1. Motivation" (Leitprinzipien).
+- Pro Plan/Thema (der Plan nennt die D-/§-Nummern):
+  - Topics.md per Suche: Kurzlabel + Original-Titel zur Nummer.
+  - Spec.md: die Sektion(en) zur betroffenen Feature-ID KOMPLETT lesen (nicht überfliegen),
+    zusätzlich die ID per Suche über alle Bücher (Addenda/Follow-ups finden).
+- Komplett lesen nur auf ausdrücklichen Auftrag oder wenn der Plan es verlangt.
 **/doc/books/AdaptKey-History.md nie durchlesen – nur gezielt:** erst per Suche lokalisieren (D-/§-Nummer, Stichwort, oder `## §`-Überschriften hinten für die neuesten Einträge), dann nur die getroffenen Abschnitte. Ohne konkretes Thema: nur die letzten 2–3 §-Einträge.
 
 Read rules/version-bump.md
