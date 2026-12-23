@@ -386,6 +386,11 @@
     <string name="d486_mode_none">Нема</string>
     <string name="d486_mode_nav_bar">Навигациона трака</string>
     <string name="d486_mode_auto">Аутоматски</string>
+    <string name="d681_keyboard_height_title">Висина тастатуре</string>
+    <string name="d681_keyboard_height_summary">Укупна висина тастатуре. Нормална је данашња величина; Компактна ослобађа простор на екрану; Висока увећава редове.</string>
+    <string name="d681_keyboard_height_compact">Компактна</string>
+    <string name="d681_keyboard_height_normal">Нормална</string>
+    <string name="d681_keyboard_height_tall">Висока</string>
 
     <!-- D-488: blacklist confirmation chip, its reject zone, and per-entry provenance (drafts). -->
     <string name="suggestion_blacklist_confirm_label">Црна листа: %1$s</string>

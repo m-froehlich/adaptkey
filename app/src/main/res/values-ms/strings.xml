@@ -386,6 +386,11 @@
     <string name="d486_mode_none">Tiada</string>
     <string name="d486_mode_nav_bar">Bar navigasi</string>
     <string name="d486_mode_auto">Automatik</string>
+    <string name="d681_keyboard_height_title">Tinggi papan kekunci</string>
+    <string name="d681_keyboard_height_summary">Tinggi keseluruhan papan kekunci. Normal ialah saiz semasa; Padat menjimatkan ruang skrin; Tinggi membesarkan baris.</string>
+    <string name="d681_keyboard_height_compact">Padat</string>
+    <string name="d681_keyboard_height_normal">Normal</string>
+    <string name="d681_keyboard_height_tall">Tinggi</string>
 
     <!-- D-488: blacklist confirmation chip, its reject zone, and per-entry provenance (drafts). -->
     <string name="suggestion_blacklist_confirm_label">Senarai hitam: %1$s</string>

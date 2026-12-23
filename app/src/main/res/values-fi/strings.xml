@@ -386,6 +386,11 @@
     <string name="d486_mode_none">Ei mitään</string>
     <string name="d486_mode_nav_bar">Navigointipalkki</string>
     <string name="d486_mode_auto">Automaattinen</string>
+    <string name="d681_keyboard_height_title">Näppäimistön korkeus</string>
+    <string name="d681_keyboard_height_summary">Näppäimistön kokonaiskorkeus. Normaali on nykyinen koko; Kompakti vapauttaa näyttötilaa; Korkea suurentaa rivejä.</string>
+    <string name="d681_keyboard_height_compact">Kompakti</string>
+    <string name="d681_keyboard_height_normal">Normaali</string>
+    <string name="d681_keyboard_height_tall">Korkea</string>
 
     <!-- D-488: blacklist confirmation chip, its reject zone, and per-entry provenance (drafts). -->
     <string name="suggestion_blacklist_confirm_label">Musta lista: %1$s</string>

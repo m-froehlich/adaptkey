@@ -386,6 +386,11 @@
     <string name="d486_mode_none">Nėra</string>
     <string name="d486_mode_nav_bar">Naršymo juosta</string>
     <string name="d486_mode_auto">Automatiškai</string>
+    <string name="d681_keyboard_height_title">Klaviatūros aukštis</string>
+    <string name="d681_keyboard_height_summary">Bendras klaviatūros aukštis. Įprastas yra šios dienos dydis; Kompaktiškas atlaisvina ekrano vietą; Aukštas padidina eilutes.</string>
+    <string name="d681_keyboard_height_compact">Kompaktiškas</string>
+    <string name="d681_keyboard_height_normal">Įprastas</string>
+    <string name="d681_keyboard_height_tall">Aukštas</string>
 
     <!-- D-488: blacklist confirmation chip, its reject zone, and per-entry provenance (drafts). -->
     <string name="suggestion_blacklist_confirm_label">Juodasis sąrašas: %1$s</string>

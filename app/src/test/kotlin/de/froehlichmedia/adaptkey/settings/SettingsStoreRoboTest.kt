@@ -6,6 +6,7 @@ package de.froehlichmedia.adaptkey.settings
 import androidx.preference.PreferenceManager
 import de.froehlichmedia.adaptkey.keyboard.ApostropheKeyMode
 import de.froehlichmedia.adaptkey.keyboard.CombinedKeyMode
+import de.froehlichmedia.adaptkey.keyboard.KeyboardHeightPreset
 import de.froehlichmedia.adaptkey.prediction.LlmActivationThreshold
 import de.froehlichmedia.adaptkey.theme.KeyboardSkin
 import org.junit.Assert.assertEquals
@@ -59,6 +60,23 @@ class SettingsStoreRoboTest {
             .putString(SettingsStore.KEY_KEYBOARD_SKIN, "gboard_dark")
             .commit()
         assertEquals(KeyboardSkin.ORIGINAL, SettingsStore.load(context).keyboardSkin)
+    }
+    
+    @Test
+    fun d681KeyboardHeightDefaultsToNormalAndReadsAndExportsStoredValue() {
+        val context = RuntimeEnvironment.getApplication()
+        assertEquals(KeyboardHeightPreset.NORMAL, SettingsStore.load(context).keyboardHeight)
+        PreferenceManager.getDefaultSharedPreferences(context).edit()
+            .putString(SettingsStore.KEY_KEYBOARD_HEIGHT, "tall")
+            .commit()
+        assertEquals(KeyboardHeightPreset.TALL, SettingsStore.load(context).keyboardHeight)
+        // A corrupt stored value falls back to the default (the tolerant fromKey pattern).
+        PreferenceManager.getDefaultSharedPreferences(context).edit()
+            .putString(SettingsStore.KEY_KEYBOARD_HEIGHT, "garbage")
+            .commit()
+        assertEquals(KeyboardHeightPreset.NORMAL, SettingsStore.load(context).keyboardHeight)
+        // The key is exported (BackupImporter's generic upsert restores it on import).
+        assertTrue(SettingsStore.exportableSettings(context).containsKey(SettingsStore.KEY_KEYBOARD_HEIGHT))
     }
     
     @Test

@@ -386,6 +386,11 @@
     <string name="d486_mode_none">Hakuna</string>
     <string name="d486_mode_nav_bar">Upau wa urambazaji</string>
     <string name="d486_mode_auto">Otomatiki</string>
+    <string name="d681_keyboard_height_title">Urefu wa kibodi</string>
+    <string name="d681_keyboard_height_summary">Urefu wa jumla wa kibodi. Wastani ni saizi ya sasa; Fupi inaokoa nafasi ya skrini; Mrefu inaongeza safu.</string>
+    <string name="d681_keyboard_height_compact">Fupi</string>
+    <string name="d681_keyboard_height_normal">Wastani</string>
+    <string name="d681_keyboard_height_tall">Mrefu</string>
 
     <!-- D-488: blacklist confirmation chip, its reject zone, and per-entry provenance (drafts). -->
     <string name="suggestion_blacklist_confirm_label">Orodha nyeusi: %1$s</string>

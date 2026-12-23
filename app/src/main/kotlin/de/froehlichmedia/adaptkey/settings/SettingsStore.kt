@@ -134,6 +134,9 @@ object SettingsStore {
     // The repeat's tick speed in percent, stored as a string by its labelled slider (default "100").
     const val KEY_BACKSPACE_REPEAT_SPEED = "d508_backspace_repeat_speed_percent"
     const val KEY_BOTTOM_INSET_MODE = "d486_bottom_inset_mode"
+    // D-681: the keyboard height preset (compact / normal / tall = 85/100/115 % of the base row
+    // height; default "normal" = today's size). Only the preset key is stored, never derived px.
+    const val KEY_KEYBOARD_HEIGHT = "d681_keyboard_height"
     // Where the apostrophe key is shown (never / English layouts only / all layouts), replacing the
     // D-515 boolean below.
     const val KEY_APOSTROPHE_KEY_MODE = "d515_apostrophe_key_mode"
@@ -362,6 +365,7 @@ object SettingsStore {
             backspaceRepeatInitialDelayMs = p.getInt(KEY_BACKSPACE_REPEAT_INITIAL_DELAY, DEF_BACKSPACE_REPEAT_INITIAL_DELAY).toLong(),
             backspaceRepeatSpeedKey = p.getString(KEY_BACKSPACE_REPEAT_SPEED, null),
             bottomInsetModeKey = p.getString(KEY_BOTTOM_INSET_MODE, null),
+            keyboardHeightKey = p.getString(KEY_KEYBOARD_HEIGHT, null),
             apostropheKeyModeKey = loadApostropheKeyMode(p),
             legacyShowApostropheKey = legacyApostropheKey,
             showBottomRowEmojiKey = p.getBoolean(KEY_SHOW_BOTTOM_ROW_EMOJI_KEY, DEF_SHOW_BOTTOM_ROW_EMOJI_KEY),
@@ -686,6 +690,7 @@ object SettingsStore {
         KEY_PERIOD_WEIGHT,
         KEY_BACKSPACE_EXTRA,
         KEY_SHIFT_EXTRA,
+        KEY_KEYBOARD_HEIGHT,
         KEY_BOTTOM_INSET_MODE,
         KEY_KEY_SOUND,
         KEY_KEY_HAPTICS,

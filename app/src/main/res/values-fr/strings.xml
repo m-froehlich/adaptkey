@@ -386,6 +386,11 @@
     <string name="d486_mode_none">Aucun</string>
     <string name="d486_mode_nav_bar">Barre de navigation</string>
     <string name="d486_mode_auto">Automatique</string>
+    <string name="d681_keyboard_height_title">Hauteur du clavier</string>
+    <string name="d681_keyboard_height_summary">Hauteur totale du clavier. Normale est la taille actuelle ; Compacte libère de l\'espace à l\'écran ; Haute agrandit les rangées.</string>
+    <string name="d681_keyboard_height_compact">Compacte</string>
+    <string name="d681_keyboard_height_normal">Normale</string>
+    <string name="d681_keyboard_height_tall">Haute</string>
 
     <!-- D-488: blacklist confirmation chip, its reject zone, and per-entry provenance (drafts). -->
     <string name="suggestion_blacklist_confirm_label">Liste noire : %1$s</string>

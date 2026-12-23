@@ -386,6 +386,11 @@
     <string name="d486_mode_none">Puudub</string>
     <string name="d486_mode_nav_bar">Navigeerimisriba</string>
     <string name="d486_mode_auto">Automaatne</string>
+    <string name="d681_keyboard_height_title">Klaviatuuri kõrgus</string>
+    <string name="d681_keyboard_height_summary">Klaviatuuri kogukõrgus. Tavaline on tänane suurus; Kompaktne vabastab ekraaniruumi; Kõrge suurendab ridu.</string>
+    <string name="d681_keyboard_height_compact">Kompaktne</string>
+    <string name="d681_keyboard_height_normal">Tavaline</string>
+    <string name="d681_keyboard_height_tall">Kõrge</string>
 
     <!-- D-488: blacklist confirmation chip, its reject zone, and per-entry provenance (drafts). -->
     <string name="suggestion_blacklist_confirm_label">Must nimekiri: %1$s</string>

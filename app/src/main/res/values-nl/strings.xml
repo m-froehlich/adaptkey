@@ -386,6 +386,11 @@
     <string name="d486_mode_none">Geen</string>
     <string name="d486_mode_nav_bar">Navigatiebalk</string>
     <string name="d486_mode_auto">Automatisch</string>
+    <string name="d681_keyboard_height_title">Toetsenbordhoogte</string>
+    <string name="d681_keyboard_height_summary">Totale hoogte van het toetsenbord. Normaal is de huidige grootte; Compact wint schermruimte; Groot maakt de rijen groter.</string>
+    <string name="d681_keyboard_height_compact">Compact</string>
+    <string name="d681_keyboard_height_normal">Normaal</string>
+    <string name="d681_keyboard_height_tall">Groot</string>
 
     <!-- D-488: blacklist confirmation chip, its reject zone, and per-entry provenance (drafts). -->
     <string name="suggestion_blacklist_confirm_label">Zwarte lijst: %1$s</string>

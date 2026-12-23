@@ -445,6 +445,11 @@
     <string name="d486_mode_none">Κανένας</string>
     <string name="d486_mode_nav_bar">Γραμμή πλοήγησης</string>
     <string name="d486_mode_auto">Αυτόματα</string>
+    <string name="d681_keyboard_height_title">Ύψος πληκτρολογίου</string>
+    <string name="d681_keyboard_height_summary">Συνολικό ύψος του πληκτρολογίου. Το Κανονικό είναι το σημερινό μέγεθος· το Συμπαγές ελευθερώνει χώρο στην οθόνη· το Ψηλό μεγεθύνει τις σειρές.</string>
+    <string name="d681_keyboard_height_compact">Συμπαγές</string>
+    <string name="d681_keyboard_height_normal">Κανονικό</string>
+    <string name="d681_keyboard_height_tall">Ψηλό</string>
 
     <!-- D-488: blacklist confirmation chip, its reject zone, and per-entry provenance (drafts). -->
     <string name="suggestion_blacklist_confirm_label">Λίστα αποκλεισμού: %1$s</string>

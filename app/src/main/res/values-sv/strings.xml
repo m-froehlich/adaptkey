@@ -386,6 +386,11 @@
     <string name="d486_mode_none">Inget</string>
     <string name="d486_mode_nav_bar">Navigeringsfält</string>
     <string name="d486_mode_auto">Automatiskt</string>
+    <string name="d681_keyboard_height_title">Tangentbordshöjd</string>
+    <string name="d681_keyboard_height_summary">Tangentbordets totala höjd. Normal är dagens storlek; Kompakt frigör skärmutrymme; Hög gör raderna större.</string>
+    <string name="d681_keyboard_height_compact">Kompakt</string>
+    <string name="d681_keyboard_height_normal">Normal</string>
+    <string name="d681_keyboard_height_tall">Hög</string>
 
     <!-- D-488: blacklist confirmation chip, its reject zone, and per-entry provenance (drafts). -->
     <string name="suggestion_blacklist_confirm_label">Svartlista: %1$s</string>

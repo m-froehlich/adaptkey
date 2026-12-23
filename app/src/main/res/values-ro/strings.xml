@@ -386,6 +386,11 @@
     <string name="d486_mode_none">Niciunul</string>
     <string name="d486_mode_nav_bar">Bară de navigare</string>
     <string name="d486_mode_auto">Automat</string>
+    <string name="d681_keyboard_height_title">Înălțimea tastaturii</string>
+    <string name="d681_keyboard_height_summary">Înălțimea totală a tastaturii. Normală este dimensiunea actuală; Compactă eliberează spațiu pe ecran; Înaltă mărește rândurile.</string>
+    <string name="d681_keyboard_height_compact">Compactă</string>
+    <string name="d681_keyboard_height_normal">Normală</string>
+    <string name="d681_keyboard_height_tall">Înaltă</string>
 
     <!-- D-488: blacklist confirmation chip, its reject zone, and per-entry provenance (drafts). -->
     <string name="suggestion_blacklist_confirm_label">Listă neagră: %1$s</string>

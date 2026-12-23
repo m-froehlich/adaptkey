@@ -386,6 +386,11 @@
     <string name="d486_mode_none">Нет</string>
     <string name="d486_mode_nav_bar">Панель навигации</string>
     <string name="d486_mode_auto">Автоматически</string>
+    <string name="d681_keyboard_height_title">Высота клавиатуры</string>
+    <string name="d681_keyboard_height_summary">Общая высота клавиатуры. Обычная — текущий размер; Компактная освобождает место на экране; Высокая увеличивает ряды.</string>
+    <string name="d681_keyboard_height_compact">Компактная</string>
+    <string name="d681_keyboard_height_normal">Обычная</string>
+    <string name="d681_keyboard_height_tall">Высокая</string>
 
     <!-- D-488: blacklist confirmation chip, its reject zone, and per-entry provenance (drafts). -->
     <string name="suggestion_blacklist_confirm_label">Чёрный список: %1$s</string>

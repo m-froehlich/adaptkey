@@ -386,6 +386,11 @@
     <string name="d486_mode_none">Nav</string>
     <string name="d486_mode_nav_bar">Navigācijas josla</string>
     <string name="d486_mode_auto">Automātiski</string>
+    <string name="d681_keyboard_height_title">Tastatūras augstums</string>
+    <string name="d681_keyboard_height_summary">Tastatūras kopējais augstums. Parastais ir šodienas izmērs; Kompaktais atbrīvo ekrāna vietu; Augstais palielina rindas.</string>
+    <string name="d681_keyboard_height_compact">Kompaktais</string>
+    <string name="d681_keyboard_height_normal">Parastais</string>
+    <string name="d681_keyboard_height_tall">Augstais</string>
 
     <!-- D-488: blacklist confirmation chip, its reject zone, and per-entry provenance (drafts). -->
     <string name="suggestion_blacklist_confirm_label">Melnais saraksts: %1$s</string>

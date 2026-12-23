@@ -12,6 +12,7 @@ import de.froehlichmedia.adaptkey.keyboard.ApostropheKeyMode
 import de.froehlichmedia.adaptkey.keyboard.BottomInsetMode
 import de.froehlichmedia.adaptkey.keyboard.CombinedKeyMode
 import de.froehlichmedia.adaptkey.keyboard.KeyProportions
+import de.froehlichmedia.adaptkey.keyboard.KeyboardHeightPreset
 import de.froehlichmedia.adaptkey.keyboard.KeyboardLayout
 import de.froehlichmedia.adaptkey.prediction.LlmActivationThreshold
 import de.froehlichmedia.adaptkey.suggestion.SuggestionConfig
@@ -300,6 +301,16 @@ class SettingsMapperTest {
             assertEquals(skin, SettingsMapper.toAdaptSettings(RawSettings(keyboardSkinKey = skin.key)).keyboardSkin)
         }
         assertEquals(KeyboardSkin.ORIGINAL, SettingsMapper.toAdaptSettings(RawSettings(keyboardSkinKey = "garbage")).keyboardSkin)
+    }
+    
+    @Test
+    fun `D-681 keyboardHeight resolves the stored key, defaulting to Normal`() {
+        assertEquals(KeyboardHeightPreset.NORMAL, SettingsMapper.toAdaptSettings(RawSettings()).keyboardHeight)
+        assertEquals(KeyboardHeightPreset.NORMAL, AdaptSettings().keyboardHeight)
+        for (preset in KeyboardHeightPreset.entries) {
+            assertEquals(preset, SettingsMapper.toAdaptSettings(RawSettings(keyboardHeightKey = preset.key)).keyboardHeight)
+        }
+        assertEquals(KeyboardHeightPreset.NORMAL, SettingsMapper.toAdaptSettings(RawSettings(keyboardHeightKey = "garbage")).keyboardHeight)
     }
     
     @Test

@@ -386,6 +386,11 @@
     <string name="d486_mode_none">Nincs</string>
     <string name="d486_mode_nav_bar">Navigációs sáv</string>
     <string name="d486_mode_auto">Automatikus</string>
+    <string name="d681_keyboard_height_title">Billentyűzet magassága</string>
+    <string name="d681_keyboard_height_summary">A billentyűzet teljes magassága. A Normál a mai méret; a Kompakt képernyőterületet szabadít fel; a Magas nagyobbá teszi a sorokat.</string>
+    <string name="d681_keyboard_height_compact">Kompakt</string>
+    <string name="d681_keyboard_height_normal">Normál</string>
+    <string name="d681_keyboard_height_tall">Magas</string>
 
     <!-- D-488: blacklist confirmation chip, its reject zone, and per-entry provenance (drafts). -->
     <string name="suggestion_blacklist_confirm_label">Feketelista: %1$s</string>

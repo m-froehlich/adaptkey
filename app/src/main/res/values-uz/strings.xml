@@ -386,6 +386,11 @@
     <string name="d486_mode_none">Yo‘q</string>
     <string name="d486_mode_nav_bar">Navigatsiya paneli</string>
     <string name="d486_mode_auto">Avtomatik</string>
+    <string name="d681_keyboard_height_title">Klaviatura balandligi</string>
+    <string name="d681_keyboard_height_summary">Klaviaturaning umumiy balandligi. Oddiy — bugungi o\'lcham; Ixcham ekran joyini tejaydi; Baland qatorlarni kattalashtiradi.</string>
+    <string name="d681_keyboard_height_compact">Ixcham</string>
+    <string name="d681_keyboard_height_normal">Oddiy</string>
+    <string name="d681_keyboard_height_tall">Baland</string>
 
     <!-- D-488: blacklist confirmation chip, its reject zone, and per-entry provenance (drafts). -->
     <string name="suggestion_blacklist_confirm_label">Qora roʻyxat: %1$s</string>

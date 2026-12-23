@@ -13,6 +13,7 @@ import de.froehlichmedia.adaptkey.keyboard.BackspaceRepeat
 import de.froehlichmedia.adaptkey.keyboard.BottomInsetMode
 import de.froehlichmedia.adaptkey.keyboard.CombinedKeyMode
 import de.froehlichmedia.adaptkey.keyboard.KeyProportions
+import de.froehlichmedia.adaptkey.keyboard.KeyboardHeightPreset
 import de.froehlichmedia.adaptkey.keyboard.KeyboardLayout
 import de.froehlichmedia.adaptkey.prediction.LlmActivationThreshold
 import de.froehlichmedia.adaptkey.suggestion.SuggestionConfig
@@ -178,6 +179,9 @@ import de.froehlichmedia.adaptkey.theme.KeyboardSkin
  * @property bottomInsetMode D-486: how much room is kept free below the keyboard (default
  *           [BottomInsetMode.DEFAULT], automatic) - a three-position slider, last in the Layout category, for
  *           phones whose reported navigation/gesture insets do not match what is really on screen.
+ * @property keyboardHeight D-681: the keyboard height preset (default [KeyboardHeightPreset.DEFAULT],
+ *           Normal = today's 54 dp size) - Compact/Tall scale the one row-height constant by
+ *           0.85/1.15; only the preset key is stored, the px derive at runtime.
  * @property apostropheKeyMode where the dedicated apostrophe key (D-512 §2.2) sits right of `l`/`m`:
  *           never, on the English-style QWERTY arrangement only (default, D-515's original behaviour), or
  *           on QWERTZ/AZERTY too.
@@ -258,6 +262,7 @@ data class AdaptSettings(
     val backspaceRepeatInitialDelayMs: Long = DEFAULT_BACKSPACE_REPEAT_INITIAL_DELAY_MS,
     val backspaceRepeatSpeedPercent: Int = DEFAULT_BACKSPACE_REPEAT_SPEED_PERCENT,
     val bottomInsetMode: BottomInsetMode = BottomInsetMode.DEFAULT,
+    val keyboardHeight: KeyboardHeightPreset = KeyboardHeightPreset.DEFAULT, // D-681: Compact/Normal/Tall
     val apostropheKeyMode: ApostropheKeyMode = ApostropheKeyMode.DEFAULT,
     val showBottomRowEmojiKey: Boolean = true, // D-555: the dedicated bottom-row emoji key (default on)
     val showAltHints: Boolean = true, // D-636: corner alt-hint glyphs drawn on keys (draw-only, default on)

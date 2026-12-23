@@ -13,6 +13,7 @@ import de.froehlichmedia.adaptkey.keyboard.BackspaceRepeat
 import de.froehlichmedia.adaptkey.keyboard.BottomInsetMode
 import de.froehlichmedia.adaptkey.keyboard.CombinedKeyMode
 import de.froehlichmedia.adaptkey.keyboard.KeyProportions
+import de.froehlichmedia.adaptkey.keyboard.KeyboardHeightPreset
 import de.froehlichmedia.adaptkey.keyboard.KeyboardLayout
 import de.froehlichmedia.adaptkey.prediction.LlmActivationThreshold
 import de.froehlichmedia.adaptkey.suggestion.SuggestionConfig
@@ -90,6 +91,8 @@ data class RawSettings(
     val backspaceRepeatInitialDelayMs: Long = AdaptSettings.DEFAULT_BACKSPACE_REPEAT_INITIAL_DELAY_MS,
     val backspaceRepeatSpeedKey: String? = null, // the repeat speed slider's stored percent ("100" = default)
     val bottomInsetModeKey: String? = null,
+    /** D-681: the stored keyboard-height preset key, or null while it has never been written. */
+    val keyboardHeightKey: String? = null,
     /**
      * Where the apostrophe key is shown: the stored mode string, or null while it has never been written.
      * When non-null it wins over [legacyShowApostropheKey] (see [SettingsMapper.toApostropheKeyMode]).
@@ -436,6 +439,7 @@ object SettingsMapper {
             ),
             backspaceRepeatSpeedPercent = BackspaceRepeat.speedPercentFromKey(raw.backspaceRepeatSpeedKey),
             bottomInsetMode = BottomInsetMode.fromKey(raw.bottomInsetModeKey),
+            keyboardHeight = KeyboardHeightPreset.fromKey(raw.keyboardHeightKey),
             apostropheKeyMode = toApostropheKeyMode(raw),
             showBottomRowEmojiKey = raw.showBottomRowEmojiKey,
             showAltHints = raw.showAltHints,

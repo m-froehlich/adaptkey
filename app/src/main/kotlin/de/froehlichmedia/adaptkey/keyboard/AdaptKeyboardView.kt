@@ -847,6 +847,27 @@ class AdaptKeyboardView @JvmOverloads constructor(
             invalidate()
         }
     
+    /**
+     * D-681: the active keyboard height preset (Compact/Normal/Tall = 85/100/115 % of the base row
+     * height). The preset is a pure geometry change - the rows' *content* is identical at every
+     * height, so the setter re-derives [rowHeightPx] and lets [rebuildRows]'s rect pass plus the
+     * relayout carry it (the same shape as the D-55 spacing setters, which also only move geometry).
+     * Everything downstream follows automatically: onMeasure, the laid-out rects, the T-03 seeds
+     * (they rebuild from the rects, D-656), the T-06 visualisation, D-260's rowHeightPx-fraction
+     * extension and [glideKeyGeometry]'s live-rect centres.
+     */
+    var heightPreset: KeyboardHeightPreset = KeyboardHeightPreset.DEFAULT
+        set(value) {
+            if (field == value) {
+                return
+            }
+            field = value
+            rowHeightPx = baseRowHeightPx * value.multiplier
+            rebuildRows()
+            requestLayout()
+            invalidate()
+        }
+    
     /** D-05: whether a click sound plays on each key press (default off). */
     var soundEnabled: Boolean = false
         set(value) {
@@ -1219,7 +1240,11 @@ class AdaptKeyboardView @JvmOverloads constructor(
         }.getOrNull()
     }
     
-    private val rowHeightPx = dp(54f)
+    // D-681: the base row height (BASE_ROW_HEIGHT_DP = today's Normal size) and the effective one -
+    // the base scaled by the active height preset's multiplier (1.0 at Normal, so today's math is
+    // unchanged). Only the preset key is stored, never any derived px (the D-301 lesson).
+    private val baseRowHeightPx = dp(BASE_ROW_HEIGHT_DP)
+    private var rowHeightPx = baseRowHeightPx
     // D-21 (§13): a few px of cell padding between keys (Gboard-like) so they read as separate keys.
     private val gapPx = dp(5f)
     private var keyRadiusPx = dp(6f)
@@ -4331,6 +4356,9 @@ class AdaptKeyboardView @JvmOverloads constructor(
     }
     
     companion object {
+        
+        // D-681: the base row height in dp - the multiplier-free Normal size the height presets scale.
+        private const val BASE_ROW_HEIGHT_DP = 54f
         
         // The bottom letter keys that sit directly above the space bar (T-05 ambiguity zone).
         private val BOTTOM_ROW_LETTERS = setOf('c', 'v', 'b', 'n', 'm', 'x')

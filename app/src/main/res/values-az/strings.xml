@@ -386,6 +386,11 @@
     <string name="d486_mode_none">Yoxdur</string>
     <string name="d486_mode_nav_bar">Naviqasiya paneli</string>
     <string name="d486_mode_auto">Avtomatik</string>
+    <string name="d681_keyboard_height_title">Klaviatura hündürlüyü</string>
+    <string name="d681_keyboard_height_summary">Klaviaturanın ümumi hündürlüyü. Normal hazırkı ölçüdür; Kompakt ekran yerini azad edir; Hündün sıraları böyüdür.</string>
+    <string name="d681_keyboard_height_compact">Kompakt</string>
+    <string name="d681_keyboard_height_normal">Normal</string>
+    <string name="d681_keyboard_height_tall">Hündün</string>
 
     <!-- D-488: blacklist confirmation chip, its reject zone, and per-entry provenance (drafts). -->
     <string name="suggestion_blacklist_confirm_label">Qara siyahı: %1$s</string>

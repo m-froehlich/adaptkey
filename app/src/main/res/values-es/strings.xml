@@ -386,6 +386,11 @@
     <string name="d486_mode_none">Ninguno</string>
     <string name="d486_mode_nav_bar">Barra de navegación</string>
     <string name="d486_mode_auto">Automático</string>
+    <string name="d681_keyboard_height_title">Altura del teclado</string>
+    <string name="d681_keyboard_height_summary">Altura total del teclado. Normal es el tamaño actual; Compacta libera espacio en pantalla; Alta agranda las filas.</string>
+    <string name="d681_keyboard_height_compact">Compacta</string>
+    <string name="d681_keyboard_height_normal">Normal</string>
+    <string name="d681_keyboard_height_tall">Alta</string>
 
     <!-- D-488: blacklist confirmation chip, its reject zone, and per-entry provenance (drafts). -->
     <string name="suggestion_blacklist_confirm_label">Lista negra: %1$s</string>

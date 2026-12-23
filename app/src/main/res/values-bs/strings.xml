@@ -386,6 +386,11 @@
     <string name="d486_mode_none">Nema</string>
     <string name="d486_mode_nav_bar">Navigaciona traka</string>
     <string name="d486_mode_auto">Automatski</string>
+    <string name="d681_keyboard_height_title">Visina tastature</string>
+    <string name="d681_keyboard_height_summary">Ukupna visina tastature. Normalna je današnja veličina; Kompaktna oslobađa prostor na ekranu; Visoka uvećava redove.</string>
+    <string name="d681_keyboard_height_compact">Kompaktna</string>
+    <string name="d681_keyboard_height_normal">Normalna</string>
+    <string name="d681_keyboard_height_tall">Visoka</string>
 
     <!-- D-488: blacklist confirmation chip, its reject zone, and per-entry provenance (drafts). -->
     <string name="suggestion_blacklist_confirm_label">Crna lista: %1$s</string>

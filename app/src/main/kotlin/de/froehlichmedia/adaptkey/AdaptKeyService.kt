@@ -2323,6 +2323,7 @@ class AdaptKeyService : InputMethodService() {
             // never see CombinedKeyMode.
             view.showEmojiKey = s.showBottomRowEmojiKey && s.combinedKeyMode != CombinedKeyMode.EMOJI
             view.showAltHints = s.showAltHints
+            view.heightPreset = s.keyboardHeight // D-681: Compact/Normal/Tall over the base row height
             // D-92: the calculator page's currency/decimal-separator keys follow the device's system
             // locale (not the active keyboard alphabet - German and Greek never disagree on either point).
             view.systemLocale = resources.configuration.locales.get(0)

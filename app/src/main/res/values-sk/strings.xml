@@ -386,6 +386,11 @@
     <string name="d486_mode_none">Žiadne</string>
     <string name="d486_mode_nav_bar">Navigačný panel</string>
     <string name="d486_mode_auto">Automaticky</string>
+    <string name="d681_keyboard_height_title">Výška klávesnice</string>
+    <string name="d681_keyboard_height_summary">Celková výška klávesnice. Normálna je dnešná veľkosť; Kompaktná uvoľní miesto na obrazovke; Vysoká zväčší riadky.</string>
+    <string name="d681_keyboard_height_compact">Kompaktná</string>
+    <string name="d681_keyboard_height_normal">Normálna</string>
+    <string name="d681_keyboard_height_tall">Vysoká</string>
 
     <!-- D-488: blacklist confirmation chip, its reject zone, and per-entry provenance (drafts). -->
     <string name="suggestion_blacklist_confirm_label">Čierna listina: %1$s</string>

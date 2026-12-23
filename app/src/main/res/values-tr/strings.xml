@@ -386,6 +386,11 @@
     <string name="d486_mode_none">Yok</string>
     <string name="d486_mode_nav_bar">Gezinme çubuğu</string>
     <string name="d486_mode_auto">Otomatik</string>
+    <string name="d681_keyboard_height_title">Klavye yüksekliği</string>
+    <string name="d681_keyboard_height_summary">Klavyenin toplam yüksekliği. Normal bugünkü boyuttur; Kompakt ekran alanı kazandırır; Uzun satırları büyütür.</string>
+    <string name="d681_keyboard_height_compact">Kompakt</string>
+    <string name="d681_keyboard_height_normal">Normal</string>
+    <string name="d681_keyboard_height_tall">Uzun</string>
 
     <!-- D-488: blacklist confirmation chip, its reject zone, and per-entry provenance (drafts). -->
     <string name="suggestion_blacklist_confirm_label">Kara liste: %1$s</string>

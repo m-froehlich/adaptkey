@@ -386,6 +386,11 @@
     <string name="d486_mode_none">Wala</string>
     <string name="d486_mode_nav_bar">Navigation bar</string>
     <string name="d486_mode_auto">Awtomatiko</string>
+    <string name="d681_keyboard_height_title">Taas ng keyboard</string>
+    <string name="d681_keyboard_height_summary">Kabuuang taas ng keyboard. Ang Normal ang kasalukuyang laki; ang Compact naglilibreng espasyo sa screen; ang Tall nagpapalaki ng mga hanay.</string>
+    <string name="d681_keyboard_height_compact">Compact</string>
+    <string name="d681_keyboard_height_normal">Normal</string>
+    <string name="d681_keyboard_height_tall">Tall</string>
 
     <!-- D-488: blacklist confirmation chip, its reject zone, and per-entry provenance (drafts). -->
     <string name="suggestion_blacklist_confirm_label">Blacklist: %1$s</string>

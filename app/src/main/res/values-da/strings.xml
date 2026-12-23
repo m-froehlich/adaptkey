@@ -386,6 +386,11 @@
     <string name="d486_mode_none">Ingen</string>
     <string name="d486_mode_nav_bar">Navigationslinje</string>
     <string name="d486_mode_auto">Automatisk</string>
+    <string name="d681_keyboard_height_title">Tastaturhøjde</string>
+    <string name="d681_keyboard_height_summary">Tastaturens samlede højde. Normal er dagens størrelse; Kompakt frigør skærmplads; Høj gør rækkerne større.</string>
+    <string name="d681_keyboard_height_compact">Kompakt</string>
+    <string name="d681_keyboard_height_normal">Normal</string>
+    <string name="d681_keyboard_height_tall">Høj</string>
 
     <!-- D-488: blacklist confirmation chip, its reject zone, and per-entry provenance (drafts). -->
     <string name="suggestion_blacklist_confirm_label">Sortliste: %1$s</string>

@@ -97,6 +97,20 @@
         <item>auto</item>
     </string-array>
 
+    <!-- D-681 keyboard height presets (label / stored value); the values are
+         KeyboardHeightPreset's own keys. -->
+    <string-array name="d681_keyboard_height_labels">
+        <item>@string/d681_keyboard_height_compact</item>
+        <item>@string/d681_keyboard_height_normal</item>
+        <item>@string/d681_keyboard_height_tall</item>
+    </string-array>
+
+    <string-array name="d681_keyboard_height_values">
+        <item>compact</item>
+        <item>normal</item>
+        <item>tall</item>
+    </string-array>
+
     <!-- Keyboard skin (label / stored value); the values are KeyboardSkin's own keys. -->
     <string-array name="d644_keyboard_skin_labels">
         <item>@string/d644_keyboard_skin_original</item>

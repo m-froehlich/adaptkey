@@ -64,6 +64,19 @@
 
 
 
+    <!-- D-681: the keyboard height preset (Compact/Normal/Tall = 85/100/115 % of the base row
+         height; Normal is today's size). A pure geometry change - the touch model rescales
+         implicitly (fraction-based zones), no recalibration. Only the preset key is stored, the px
+         derive at runtime (the D-301 lesson). A plain ListPreference like d486 - the current
+         choice shows in the row (D-419). -->
+    <ListPreference
+        android:key="d681_keyboard_height"
+        android:title="@string/d681_keyboard_height_title"
+        android:summary="@string/d681_keyboard_height_summary"
+        android:entries="@array/d681_keyboard_height_labels"
+        android:entryValues="@array/d681_keyboard_height_values"
+        android:defaultValue="normal" />
+
     <SeekBarPreference
         android:key="d55_space_below_number_row"
         android:title="@string/d55_below_title"
