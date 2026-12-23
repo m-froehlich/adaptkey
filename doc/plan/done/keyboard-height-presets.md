@@ -1,6 +1,8 @@
 # AdaptKey — Plan: Keyboard Height Presets (D-681)
 
-**Status:** PLANNED (design chat 2026-12-21/22; decisions user-confirmed; not yet implemented).
+**Status: ABGESCHLOSSEN — Umsetzung + Geräteabnahme abgeschlossen (2026-12-23): die Runde 1.5.59/744
+vom Nutzer geprüft — „Das hat einwandfrei funktioniert" (die §7-Checkliste; der Glide-Verify-Punkt
+hatte sich schon by construction gelöst — startGlideSession liest die Geometrie pro Stroke).**
 
 **Identifier:** D-681 (next free at plan time per `doc/books/AdaptKey-Topics.md`; parallel sessions
 consume numbers — re-read the file immediately before writing any doc entry, the

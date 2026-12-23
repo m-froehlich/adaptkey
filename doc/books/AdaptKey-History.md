@@ -33519,3 +33519,63 @@ Passwortfelder weiterhin unconditionally draußen; das 🕵️-Icon gerendert). 
 keinen eigenen Plan - die Runde lebt in der Topics-Zeile, in diesem Abschnitt und im
 Progress-Eintrag; der einzige Inkognito-Plan (D-669, `incognito-flag-compliance.md`) liegt bereits in
 `doc/plan/done/`. Push rides the user.
+
+
+## §707 - D-681: Tastaturhöhe-Presets — drei Stufen über der einen Zeilenhöhe, schlanke Variante B (1.5.59/744)
+
+Origin: die Gap-Analyse (doc/analysis/feature-gap-vs-mainstream-keyboards.md, Tier 2, "Keyboard height / resize
+setting", M). Der Plan (keyboard-height-presets.md) entstand aus dem Planungs-Chat 2026-12-21/23 — und der prägendste
+Moment war die Nutzwert-Diskussion VOR dem Schreiben: der Nutzer stellte die Sinnhaftigkeit des Features komplett
+infrage („Wozu sollte man die Höhe einstellen wollen. Das führt ja nicht dazu, dass die Tasten besser getroffen
+werden können, weil die Tasten nur höher werden, nicht breiter") — und behielt in weiten Teilen recht. Verifiziert
+am 2026-12-22: null eigene Tracker-Nachfrage (kein GitHub-Issue, kein Backlog-Eintrag), während jeder Mainstream- und
+FOSS-Konkurrent den Regler hat (Gboard-Presets, SwiftKey-Resize, Samsung-Griffe; HeliBoards
+prefs_keyboard_height_scale in der strings.xml live gelesen — ein AOSP-Erbe). Die 339 letzten HeliBoard-Issues
+enthalten nur 4 Höhen-Treffer (3 Bugs, 1 Anfrage) — die Nachfrage zeigt sich in der schieren Verbreitung, nicht in
+Requests. Ergebnis: das Accuracy-Framing wurde als Motivation VERWORFEN (höhere Tasten verbreitern nichts, und T-03
+adaptiert den vertikalen Bias jedes Nutzers bereits — den Job, den der dumme Geometrie-Regler woanders grob
+übernimmt; der verbleibende Nutzen betrifft nur das Rauschen: Tremor, sehr große Finger — die Varianz-Untergrenze
+des Modells korrigiert das nicht). Der reale Wert, gerankt: (1) Bildschirmplatz zurückholen (die dominante Nutzung
+— kürzere Tastatur, mehr sichtbarer App-Inhalt), (2) Einhand-Reichweite, (3) Landscape/Tablet-Proportionen, (4)
+Barrierefreiheit, (5) Switcher-Parität. Daraus der Scope-Call Variante B (Nutzer-Entscheid 2026-12-22): drei
+Presets, kein Slider, keine tiefe absolute-dp-Migration — ~2 Runden statt M; die M-Wirtschaft (Slider 80-120 %,
+KeyboardScale-Fabrik, dp-Consumer-Inventar) lohnt sich erst, wenn ein zweites Geometrie-Feature (One-Handed-Mode)
+denselben Seam mitnutzt; der Ausbaupfad steht als eingefrorenes Design im Plan §8 mit den Re-Öffnungs-Auslösern.
+
+**Design-Calls:** Nur Presets Compact/Normal/Tall = 85/100/115 % — die Range durch zwei harte Randbedingungen
+begründet, nicht nach Geschmack: bei 85 % bleibt die fixe 44-dp-Extra-Row (D-554) innerhalb einer Buchstabenreihe
+(54 × 0,85 ≈ 45,9 dp — bei 80 % wäre die Reveal-Row höher als die Reihen, über die sie aufklappt), bei 115 % bleiben
+die fix-dp-Quirks (D-510-Popup-Zellen, D-614-Hysterese) kosmetisch tolerabel. Nur der Preset-Key wird gespeichert,
+nie ein abgeleiteter px-Wert (D-301); rowHeightPx = dp(54) × multiplier, alles Folgende skaliert gratis mit
+(onMeasure, Rects, D-656-Seeds, T-06, D-260s rowHeightPx-Fraktion, glideKeyGeometrys Live-Rect-Zentren).
+Touch-Modell bewusst unberührt: T-03s Zonen und Caps sind Brüche der eigenen Key-Größe (D-235-Prinzip,
+D-109/D-133/D-231/D-233) — ein Höhenwechsel reskaliert jede Zone implizit: kein Re-Seed, keine Re-Kalibrierung,
+keine Migration. D-508 (Fähigkeits-Schwellen: Zeit + Fingerweg), D-614, D-510, D-055-Slider und Zwischenzeilen-Gap
+bleiben absolut. D-only ListPreference d681_keyboard_height direkt über den D-055-Spacern (das
+d486/d507/d555-Präzedenz-Schema, D-419), tolerantes fromKey (das BottomInsetMode-Muster), derselbe Multiplikator in
+beiden Orientierungen (kein orientierungsspezifischer Geometrie-Code existiert — verifiziert), Live-Sync über den
+Settings-Push (D-543). Der Glide-Verify-Punkt löste sich by construction: glideLayout wird in startGlideSession()
+PRO STROKE frisch aus der Live-Geometrie gezogen.
+
+**Umsetzung:** `KeyboardHeightPreset` (rein) mit key/multiplier/fromKey; AdaptKeyboardView:
+BASE_ROW_HEIGHT_DP-Konstante, abgeleitetes rowHeightPx, der heightPreset-Setter (D-55-Form: rebuildRows +
+requestLayout + invalidate); Settings-Kette komplett im d486-Shape (SettingsStore-Key + EXPORT-Order neben den
+Geometrie-Zeilen, RawSettings.keyboardHeightKey, Mapper.fromKey, AdaptSettings-Feld, applySettings-Push neben
+D-555/D-636, D-419-Registrierung in SettingsActivity); settings_layout.xml-Block mit dem d486-Kommentar-Schema;
+arrays.xml labels/values; 5 Strings × 32 Locales (skriptet nach der d486-Ankerzeile je Datei, dominierendes EOL,
+CRLF durchgehend). Tests: KeyboardHeightPresetTest +4 (tolerantes Parsing, exakte 85/100/115-Multiplikatoren, der
+44-dp-Bound als Test gepinnt), SettingsMapperTest +1 (Default, Round-Trip, Garbage-Fallback), SettingsStoreRoboTest
++1 (Read/Export-Roundtrip), SettingsHierarchyRoboTest-Census (Key + „normal"-Default, Screen-Order — die zwei
+erwarteten Zensus-Fehler des ersten Laufs). Suite 2.728 grün, assembleRelease grün. Bump 1.5.59 (744) als eigener
+Commit vor dem Device-Build. Commits: (a) Code + Tests, (b) Bump, (c) Docs (Spec §54, dieser Abschnitt, Progress).
+Push fährt der Nutzer.
+
+
+**§707-Gerätebestätigung (2026-12-23) - GERÄTE-BESTÄTIGT, Thema geschlossen.** Der Nutzer über den
+744er-Geräte-Build: „Das hat einwandfrei funktioniert. Du kannst die abschließenden Schritte
+unternehmen." — die §7-Checkliste bestätigt (die drei Presets sichtbar verschieden mit Live-Resize im
+Settings-Screen, Normal unverändert, Kompakt mit intakter Extra-Row-Reveal, Hoch mit Number-Row an/aus, Glide
+korrekt bei beiden Extremen, Popups/D-614 akzeptabel, kein Genauigkeitsverlust und keine Re-Kalibrierung nach dem
+Wechsel, D-486-Inset-Interaktion sauber, Cursor-Control intakt, Settings-Suche und Backup-Roundtrip). Der Plan
+keyboard-height-presets.md ist mit dem ABGESCHLOSSEN-Header nach doc/plan/done/ verschoben; Progress, Spec und
+Topics tragen denselben Stand. Push fährt der Nutzer.

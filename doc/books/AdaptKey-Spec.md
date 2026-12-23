@@ -4685,6 +4685,46 @@ lemma column omitted where no link exists), ready for stock ingestion.
 
 ---
 
+## 54. Keyboard Height Presets (D-681) [Keyboard Height Presets]
+
+The keyboard's overall height is adjustable in three discrete presets - **Compact / Normal / Tall =
+85 % / 100 % / 115 %** of the base row height - the gap-analysis Tier-2 parity row, deliberately
+landed as the slim variant B: no continuous slider, and no scaling of the absolute-dp seams. The
+feature's motivation is deliberately NOT typing accuracy: taller keys widen nothing, and the T-03
+touch-zone learning already adapts each user's vertical bias - what the setting actually trades is
+screen space (a compact keyboard leaves more of the app's content visible, the dominant real-world
+use), one-handed thumb reach, landscape/large-screen proportions and accessibility for users whose
+aim *noise* (tremor, very large fingers - unlike learned bias, something no touch model can absorb)
+benefits from bigger vertical targets.
+
+**The setting** (`d681_keyboard_height`, directly above the D-055 spacing sliders in the Layout
+category): a plain `ListPreference` (the d486/d507/d555 precedent) whose row shows the current
+choice (D-419), stored as `compact` / `normal` / `tall` (default **normal** = today's size). Only
+the preset key is stored - the px derive at runtime (the D-301 lesson). The range is bounded by two
+concrete constraints, not taste: at 85 % the extra row's fixed 44 dp (D-554) still fits inside a
+letter row (54 × 0.85 ≈ 45.9 dp - at 80 % the reveal row would be taller than the rows it opens
+over), and at 115 % the fixed-dp popup/hysteresis quirks stay cosmetically tolerable.
+
+**Mechanics.** `AdaptKeyboardView`'s `rowHeightPx` becomes `dp(BASE_ROW_HEIGHT_DP) ×
+preset.multiplier` - a pure geometry change everything downstream follows for free: `onMeasure`, the
+laid-out key rects, the T-03 seeds (they rebuild from the rects at runtime, D-656), the T-06
+visualisation, D-260's rowHeightPx-fraction space extension and `glideKeyGeometry`'s live-rect
+centres (the service's cached `glideLayout` snapshot is taken per stroke session, so a height change
+flows into the next stroke by construction). The same multiplier applies in both orientations (no
+orientation-specific geometry code exists anywhere).
+
+**Deliberately untouched - the defining slim-scope cut.** The touch model needs nothing: T-03's
+zones and caps are fractions of the key's own size (the D-235 principle; the D-109/D-133/D-231/D-233
+factors), so a height change rescales every zone implicitly - no re-seed, no recalibration prompt,
+no data migration. The absolute-dp seams stay absolute: D-614's hysteresis, the D-510 popup cells,
+the extra row's fixed 44 dp, D-508's calibration thresholds (timing + finger travel - user ability,
+not geometry), the D-055 spacing sliders and the inter-row gap. The shelved expansion path (a
+clamped 80-120 % slider, a `KeyboardScale`-style geometry factory that every absolute-dp consumer
+reads from, per-orientation multipliers) re-opens by a genuine user request or one-handed mode
+entering planning - not before.
+
+---
+
 ## Prerequisite
 
 Android Studio with a configured Android SDK.
