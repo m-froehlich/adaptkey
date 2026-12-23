@@ -1,8 +1,12 @@
 # AdaptKey — Plan: Settings Slider Undo & Snap Steps
 
-**Status: OPEN — vollständig besprochen (2026-12-23); die offenen Punkte V1–V4 und die
-Wert-Anzeige sind in der Frage-Runde desselben Tages entschieden (§8), Umsetzung nicht
-begonnen.**
+**Status: OPEN — umgesetzt (Runden 1+2, 2026-12-23: Suite 2.746 grün, assembleRelease grün,
+Bump 1.5.60/745); die Geräterunde (§7) und der Abschluss-Zug (History/Spec, device-confirmed,
+Plan nach done) stehen aus. Zwei implementierte Abweichungen zum Plan, beide im
+Progress-Eintrag dokumentiert: §4s `setOnPreferenceLongClickListener` existiert in preference
+1.2.1 nicht — die Long-Press-Naht fährt über die eigene Row-Bindung der Slider-Klassen
+(`SliderRowLongPress`) — und der 17er-XML-Tausch auf `AdaptSeekBarPreference` fuhr deshalb
+schon mit Runde 1 (Capture-only), die Rastung als eigene Runde 2.**
 
 Origin: Nutzeranfrage (2026-12-23) — Slider in den Settings werden durch Wisch-Gesten des
 System-Gesture-Balkens versehentlich verstellt (der Wisch, der die App wechseln soll, startet
