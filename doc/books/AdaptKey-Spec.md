@@ -4725,6 +4725,64 @@ entering planning - not before.
 
 ---
 
+## 55. Settings Sliders: Accident Undo & Real Snap Steps (D-685) [Slider Undo & Snap Steps]
+
+The settings screens' sliders carry two protections against the accidental change - the
+gesture-bar swipe meant for switching apps landing on the slider underneath - and against the
+granularity problem that made every declared step meaningless on touch.
+
+**Real snap steps.** In androidx preference 1.2.1 `app:seekBarIncrement` governs only
+keyboard/D-Pad input (`setKeyProgressIncrement`); the touch path takes the raw thumb position, so
+every declared 10/50/5-step was effectively delta 1. Every plain slider is therefore an
+`AdaptSeekBarPreference` that rebinds the library's seekbar listener: the value label shows the
+snapped value live while the thumb keeps following the finger, and on release the value lands on
+the nearest notch (ties up, clamped into the range - a range tail the increment never reaches
+exactly, e.g. 0..25 at delta 10, clamps to the max). Acceptance runs through the ordinary
+`callChangeListener` seam - exactly one persist per release, the long-standing convention - and a
+veto restores label and thumb to the stored value; a release that snaps back onto the start value
+still places the thumb exactly on its notch. The keyboard/D-Pad path keeps the library's own
+immediate-persist behaviour, snapped. The `LabeledSeekBarPreference` sliders are inherently coarse
+(4-6 named positions) and untouched. The step contents themselves are deliberately unchanged
+except one pair: the C-01 backspace/shift surcharge sliders (0-50 %) move from 51 notches at delta
+1 to 11 at delta 5 - the comma/period weight family's granularity (device-checked).
+
+**The change history and its two undo paths.** Every slider's user change is recorded into
+`SettingsChangeHistory` - a process-scoped, never-persisted map (the backup can never carry it,
+§21; surviving process death has no value, an accidental change is seconds old) with BURST
+semantics: repeated grabs of the same slider within 30 s collapse into ONE entry whose start is
+the persisted value before the burst's first grab, so the undo returns to the starting point of
+the whole multi-step action, never an intermediate result (the user's own rule). A "reset to
+default" writes a fresh entry; the undo itself consumes and records nothing. Recording rides the
+preference instances' change listeners exclusively - the seam every direct SharedPreferences
+writer bypasses (the backup import, the D-543 keyboard-side live sync, the calibration screen's
+writes), and the two bulk writers that can leave stale entries behind (the backup import and the
+calibration screen's profile apply) clear the history outright.
+
+- **The snackbar** (the moment of the accident): when a change persists, an M3 snackbar names the
+  row and the new value with its unit ("410 ms" / "100 %" / the labelled slider's own word; only
+  the days unit is a translated string) with an Undo action. Because the accidental swipe LEAVES
+  the app, the newest unconsumed entry is re-shown on resume while it is under 120 s old - and a
+  dismissal deliberately does not consume it, so returning again within the window offers it
+  again. While the snackbar is up, the list gains its height as bottom padding and the changed row
+  is scrolled above it only when it would actually be covered - the snackbar never overlays the
+  row just changed, and the bottom-most slider stays operable; the changed row flashes via the
+  deep-link highlight machinery.
+- **The long-press menu** (the later case): long-pressing a slider row (the title/summary area;
+  the bar keeps its own touches) opens a `PopupMenu` anchored at the row - dropping upward when
+  the row sits in the list's lower half - with "Undo: <burst start>" and "Default: <XML default>",
+  each offered only when it actually differs from the current value, and the menu never opens
+  empty. The defaults come from the screens' own `android:defaultValue` captured into
+  `SliderDefaults` at inflation; the `DEF_*` constants in `SettingsStore` are deliberately not
+  consulted (the D-301 discipline: the XML stays the single source of truth).
+
+The D-508 input-tempo profile applies through the slider instances from the settings screen (an
+applied profile records as a fresh burst entry and is undoable; its snackbar is deliberately
+suppressed - the dialog's own toast is the confirmation), while the calibration screen's own apply
+stays a direct write and clears the history like the import. Scope is sliders only: switches are
+their own undo, and list preferences open dialogs.
+
+---
+
 ## Prerequisite
 
 Android Studio with a configured Android SDK.

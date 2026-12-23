@@ -33579,3 +33579,57 @@ korrekt bei beiden Extremen, Popups/D-614 akzeptabel, kein Genauigkeitsverlust u
 Wechsel, D-486-Inset-Interaktion sauber, Cursor-Control intakt, Settings-Suche und Backup-Roundtrip). Der Plan
 keyboard-height-presets.md ist mit dem ABGESCHLOSSEN-Header nach doc/plan/done/ verschoben; Progress, Spec und
 Topics tragen denselben Stand. Push fährt der Nutzer.
+
+
+## §708 - D-685: Einstellungs-Slider — Unfall-Rückgängig und echte Rasten (1.5.60/745)
+
+Origin: die Nutzer-Anfrage (2026-12-23): der Wisch am System-Gesture-Balken, der die App wechseln soll, startet
+knapp über der Gesture-Zone, landet auf dem darunter liegenden Slider und verstellt ihn „mit einer beherzten
+Bewegung kräftig" — „und natürlich weiß man dann nicht mehr, wo es vorher stand". Der Undo-Gedanke kam vom Nutzer
+selbst (Long-Press-Popup statt Undo-Button, der „schlecht Platz findet"); die Rast-Thematik legte sich in derselben
+Runde dazu („unsinnig, dass man sie mit delta=1 bewegen kann — dann reichen oft 10er Schritte ... sie machen die
+Slider effektiv gezielt nutzbar"). Der Plan (slider-undo-and-snapping.md) entstand aus dem Planungs-Chat mit einem
+source-verified androidx-Fund: in preference 1.2.1 ist app:seekBarIncrement keyboard/D-Pad-only
+(setKeyProgressIncrement), der Touch-Pfad nimmt die rohe Thumb-Position — jede deklarierte 10/50/5-Stufe war beim
+Ziehen effektiv delta 1, ein reiner XML-Fix existiert also nicht. Die Frage-Runde entschied die offenen Punkte: V1
+die c01-Extras (Backspace-/Shift-Zuschlag, 0-50 %) auf 5er-Rasten (51 → 11 Rasten, die Komma/Punkt-Körnung),
+V2 das D-508-Profil über die Slider-Instanzen geroutet (ein angewendetes Profil ist aufgezeichnet und rückgängig),
+V3 durch Code-Lektüre geklärt (die Settings-Screens sind klassische Fenster — die Snackbar sitzt ohne neuen
+Inset-Code über der Gestenzone), V4 die Zeitfenster 30 s Burst / 120 s Re-Show als benannte Konstanten, und die
+Wert-Anzeige mit Einheit, mockgetreu („410 ms"; nur „Tage" ist ein echter Locale-String).
+
+**Design-Calls:** Burst-Semantik als feste Nutzer-Regel — wiederholte Griffe am selben Slider innerhalb des
+Fensters kollabieren in EINEN Eintrag, das Zurücksetzen geht auf den STARTWERT des Bursts, nie auf ein
+Zwischenergebnis (der Nutzer: „sollte Zurücksetzen nicht auf den letzten Ansatzpunkt gehen, sondern auf den
+Startwert dieser mehr-Schritte-Aktion"); ein „Standard"-Reset schreibt einen frischen Eintrag, das Undo selbst
+konsumiert und zeichnet nichts auf. Die Historie ist process-scoped und nie persistiert — damit nie im Backup (§21)
+und ohne Prozess-Tod-Anspruch (Unfälle sind Sekunden alt). Die Aufzeichnungsnahme ist bewusst die ENGE:
+OnPreferenceChangeListener an den inflatierten Slider-Instanzen (Walk über den Screen, keine handgepflegte
+Key-Liste, D-301) — alles, was direkt in die SharedPreferences schreibt (Backup-Import, D-543-Live-Sync,
+Kalibrierungs-Writes), durchläuft sie nie und wird nie aufgezeichnet; die zwei Bulk-Writer mit Stale-Risiko (Import,
+CalibrationProfile.apply) leeren die Historie. Die Defaults fürs „Standard"-Angebot stammen aus dem XML
+android:defaultValue, beim Inflation captured (SliderDefaults) — die DEF_*-Konstanten werden bewusst NICHT
+konsultiert (D-301: keine zweite Quelle, die driftet). Der Unterm-Slider-Regel (Nutzer-Call: „wenn er sofort nach
+einer Änderung von so einem Overlay überdeckt wird, wäre das schlecht") genügt die Snackbar über dynamisches
+Bottom-Padding + Überdeckungs-Prüfung mit Smooth-Scroll + dem vorhandenen Highlight-Flash — sie überdeckt nie die
+Zeile, an der soeben geändert wurde.
+
+**Umsetzung:** SettingsChangeHistory / SliderDefaults / SliderRowLongPress / AdaptSeekBarPreference (neu); die
+Seams im SettingsFragment-Walk; Snackbar mit onResume-Re-Show (Dismiss konsumiert bewusst nicht — der
+Unfall-Moment ist der Wisch, der die App VERLÄSST); PopupMenu am Zeilenanker (droppt bei unterer Listenhälfte nach
+oben); 17 XML-Tausche auf AdaptSeekBarPreference; c01-Extras 1 → 5; das D-508-Profil im Settings-Dialog über
+callChangeListener + setValue statt editor.putInt. ZWEI Plan-Korrekturen aus dem Code: setOnPreferenceLongClickListener
+existiert in preference 1.2.1 NICHT — die Long-Press-Naht fährt über die eigene Row-Bindung der Slider-Klassen
+(SliderRowLongPress), der Long-Press lebt auf der Zeile (Titel/Zusammenfassung), der SeekBar behält seine Touches;
+und der 17er-XML-Tausch fuhr deshalb schon in Runde 1 (Capture-only), die Rastung als eigene Runde 2. Strings:
+5 × 32 Locales (skriptet, D-681-Muster). Tests: SettingsChangeHistoryTest +8, SliderUndoWiringRoboTest +3,
+SliderSnapTest +5, AdaptSeekBarPreferenceRoboTest +4 (der Release der REAL gebundenen Row rastet, persistiert und
+zeichnet auf). Suite 2.746 grün, assembleRelease grün. Bump 1.5.60 (745) als eigener Commit vor dem Device-Build.
+Commits: (a) Strings, (b) Runde 1, (c) Runde 2, (d) Bump, (e) Docs (Progress + Plan-Status), (f) dieser Abschnitt +
+Spec §55 + Plan-Verschiebung. Push fährt der Nutzer.
+
+
+**§708-Gerätebestätigung (2026-12-23) - GERÄTE-BESTÄTIGT, Thema geschlossen.** Der Nutzer über den
+745er-Geräte-Build: „Alles perfekt! Bitte abschließen und den Plan nach done verschieben." — die §7-Geräterunde
+damit bestätigt. Der Plan slider-undo-and-snapping.md ist mit dem ABGESCHLOSSEN-Header nach doc/plan/done/
+verschoben; Progress, Spec und Topics tragen denselben Stand. Push fährt der Nutzer.
