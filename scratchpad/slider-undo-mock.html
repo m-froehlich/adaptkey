@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AdaptKey – Slider-Undo &amp; Rasten (Mock)</title>
+<style>
+  :root{
+    /* M3 dark baseline (Theme.Material3.DayNight, wie die Settings-Screens heute) */
+    --surface:#1C1B1F;
+    --surface-low:#211F26;
+    --surface-high:#36343B;
+    --on-surface:#E6E1E5;
+    --on-surface-var:#CAC4D0;
+    --primary:#D0BCFF;
+    --primary-dim:#4A4458;
+    --track-inactive:#49454F;
+    --outline:#49454F;
+
+    /* Snackbar M3-Standard: inverse surface (in Dark Mode = hell) */
+    --snack-bg:#E6E1E5;
+    --snack-text:#1C1B1F;
+    --snack-action:#6750A4;
+  }
+  body.snack-dark{
+    --snack-bg:#36343B;
+    --snack-text:#E6E1E5;
+    --snack-action:#D0BCFF;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:#141218;
+    color:var(--on-surface);
+    font-family:'Roboto','Segoe UI',system-ui,sans-serif;
+    padding:32px 28px 48px;
+  }
+  h1{font-size:20px;font-weight:500;margin-bottom:6px}
+  .intro{font-size:13px;color:var(--on-surface-var);margin-bottom:20px;max-width:900px;line-height:1.5}
+
+  .toggle{display:flex;gap:8px;margin-bottom:28px;align-items:center}
+  .toggle span{font-size:13px;color:var(--on-surface-var);margin-right:6px}
+  .toggle button{
+    background:var(--surface-high);color:var(--on-surface);border:1px solid var(--outline);
+    border-radius:18px;padding:6px 14px;font-size:13px;cursor:pointer;font-family:inherit;
+  }
+  .toggle button.active{background:var(--primary-dim);border-color:var(--primary);color:var(--primary)}
+
+  .row{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start}
+  .frame-wrap{width:300px}
+  .caption{margin-top:14px}
+  .caption b{font-size:13.5px;font-weight:600;display:block;margin-bottom:4px}
+  .caption p{font-size:12.5px;color:var(--on-surface-var);line-height:1.5}
+
+  /* ── Phone ─────────────────────────────────────────── */
+  .phone{
+    width:300px;height:620px;border-radius:26px;background:#000;
+    padding:10px;box-shadow:0 0 0 2px #2c2c30, 0 12px 34px rgba(0,0,0,.55);
+  }
+  .screen{
+    position:relative;width:100%;height:100%;border-radius:18px;overflow:hidden;
+    background:var(--surface);
+  }
+  .appbar{
+    height:52px;display:flex;align-items:center;gap:14px;padding:0 16px;
+    background:var(--surface);
+  }
+  .appbar .back{font-size:20px;color:var(--on-surface)}
+  .appbar .title{font-size:16px;font-weight:500}
+
+  .prefrow{padding:12px 16px 14px;border-bottom:1px solid #26242B}
+  .prefrow.longpressed{background:#2A2731}
+  .pref-title{font-size:15px;color:var(--on-surface);margin-bottom:2px}
+  .pref-sum{font-size:12.5px;color:var(--on-surface-var);margin-bottom:10px}
+
+  /* AbsSeekBar-Optik */
+  .slider{position:relative;height:24px;display:flex;align-items:center}
+  .track{position:relative;flex:1;height:4px;border-radius:2px;background:var(--track-inactive)}
+  .fill{position:absolute;left:0;top:0;bottom:0;border-radius:2px;background:var(--primary)}
+  .thumb{
+    position:absolute;top:50%;width:20px;height:20px;border-radius:50%;
+    transform:translate(-50%,-50%);background:var(--primary);
+    box-shadow:0 1px 3px rgba(0,0,0,.4);
+  }
+  .val{font-size:13px;color:var(--on-surface);margin-left:12px;min-width:44px;text-align:right}
+
+  /* Ticks (Rasten) */
+  .ticks{position:relative;flex:1;height:6px}
+  .tick{position:absolute;top:0;width:2px;height:4px;border-radius:1px;background:#6E6A78;transform:translateX(-50%)}
+  .ticks-under{margin-top:-2px}
+
+  /* ── Snackbar ──────────────────────────────────────── */
+  .snackbar{
+    position:absolute;left:12px;right:12px;bottom:30px;
+    background:var(--snack-bg);color:var(--snack-text);
+    border-radius:8px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;
+    box-shadow:0 3px 10px rgba(0,0,0,.45);
+    animation:rise .45s cubic-bezier(.2,.8,.3,1);
+  }
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .snack-text{font-size:13px;line-height:1.4}
+  .snack-action{
+    font-size:13px;font-weight:600;color:var(--snack-action);
+    white-space:nowrap;padding:4px 2px;cursor:pointer;
+  }
+
+  /* ── Popup-Menü (Long-Press) ───────────────────────── */
+  .menu{
+    position:absolute;z-index:5;min-width:210px;
+    background:var(--surface-low);border-radius:8px;
+    box-shadow:0 6px 18px rgba(0,0,0,.5), 0 0 0 1px #2e2b34;
+    padding:7px 0;animation:pop .18s ease-out;
+  }
+  @keyframes pop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+  .menu-item{font-size:14px;color:var(--on-surface);padding:11px 16px;cursor:pointer}
+  .menu-item:hover{background:#2C2932}
+
+  /* Gesture-Bar-Hinweis */
+  .gesturebar{
+    position:absolute;left:50%;bottom:8px;transform:translateX(-50%);
+    width:104px;height:4px;border-radius:2px;background:#E8EAED;opacity:.85;
+  }
+  .glow{position:absolute;inset:0;pointer-events:none;border-radius:18px;
+        box-shadow:inset 0 -60px 46px -50px #8AB4F8;}
+</style>
+</head>
+<body class="">
+
+<h1>Slider-Undo &amp; Rasten — Optik-Mock (M3 Dark, wie die Settings heute)</h1>
+<p class="intro">Vier Situationen: Slider losgelassen, nach der Rückkehr von einem App-Wechsel,
+Long-Press auf die Zeile, und die neuen Rasten (Deltas). Alles reine CSS-Annäherung an
+Material&nbsp;3, keine echten App-Assets. <b>Toggle:</b> M3-Snackbars nutzen im Dark Mode die
+„inverse Surface“ – sie erscheinen also standardmäßig <i>hell</i>. Umschaltbar:</p>
+
+<div class="toggle">
+  <span>Snackbar-Stil:</span>
+  <button id="btnLight" class="active">M3-Standard (hell)</button>
+  <button id="btnDark">Dunkel</button>
+</div>
+
+<div class="row">
+
+  <!-- ── Frame 1 ── -->
+  <div class="frame-wrap">
+    <div class="phone"><div class="screen">
+      <div class="appbar"><span class="back">←</span><span class="title">Tastatur-Verhalten</span></div>
+      <div id="rows1"></div>
+      <div class="snackbar">
+        <span class="snack-text">Doppeltipp-Verzögerung geändert: 410&nbsp;ms</span>
+        <span class="snack-action">Rückgängig</span>
+      </div>
+      <div class="gesturebar"></div><div class="glow"></div>
+    </div></div>
+    <div class="caption"><b>1 · Direkt nach dem Loslassen</b>
+      <p>Der Slider persistiert beim Release (heutige Konvention). Die Snackbar erscheint über der
+      Gestenleiste und nennt Zeile <i>und</i> Wert — man sieht sofort, was und wie sehr verbogen wurde.</p></div>
+  </div>
+
+  <!-- ── Frame 2 ── -->
+  <div class="frame-wrap">
+    <div class="phone"><div class="screen">
+      <div class="appbar"><span class="back">←</span><span class="title">Tastatur-Verhalten</span></div>
+      <div id="rows2"></div>
+      <div class="snackbar">
+        <span class="snack-text">Doppeltipp-Verzögerung geändert: 410&nbsp;ms</span>
+        <span class="snack-action">Rückgängig</span>
+      </div>
+      <div class="gesturebar"></div><div class="glow"></div>
+    </div></div>
+    <div class="caption"><b>2 · Nach der Rückkehr (Resume)</b>
+      <p>Der eigentliche Unfall-Moment: der Wisch, der die App wechseln sollte, hat hier verändert.
+      Kommt man innerhalb von ~2&nbsp;Min zurück, zeigt der Resume dieselbe Snackbar erneut —
+      der Undo-Knopf, der nur da ist, wenn man ihn braucht.</p></div>
+  </div>
+
+  <!-- ── Frame 3 ── -->
+  <div class="frame-wrap">
+    <div class="phone"><div class="screen">
+      <div class="appbar"><span class="back">←</span><span class="title">Tastatur-Verhalten</span></div>
+      <div id="rows3"></div>
+      <div class="menu" style="top:236px;left:38px;">
+        <div class="menu-item">Rückgängig: 410&nbsp;ms</div>
+        <div class="menu-item">Standard: 400&nbsp;ms</div>
+      </div>
+      <div class="gesturebar"></div>
+    </div></div>
+    <div class="caption"><b>3 · Long-Press auf die Zeile</b>
+      <p>An der Zeile verankertes Kontextmenü (nur Slider). „Rückgängig“ stellt den Wert <i>vor</i>
+      dem letzten Griff wieder her (410 ms), „Standard“ den Werkswert (400 ms) — das sind zwei
+      verschiedene Werte und genau der Unterschied, den der Unfall-Qualen braucht. Texte sind Platzhalter.</p></div>
+  </div>
+
+  <!-- ── Frame 4 ── -->
+  <div class="frame-wrap">
+    <div class="phone"><div class="screen">
+      <div class="appbar"><span class="back">←</span><span class="title">Tastatur-Verhalten</span></div>
+      <div id="rows4"></div>
+      <div class="gesturebar"></div>
+    </div></div>
+    <div class="caption"><b>4 · Rasten statt Dauerfein-Schieben</b>
+      <p>Beispiel Backspace-Repeat-Verzögerung (200–800, Delta 50): heute beim Ziehen jeder
+      Millisekunden-Wert erreichbar, künftig 13 Rasten — der Daumen rastet, der Wisch-Unfall
+      überspringt höchstens ein paar Rasten statt hunderte Werte. Anzeige der Rasten (Ticks)
+      optional, nicht Teil des Vorschlags.</p></div>
+  </div>
+
+</div>
+
+<script>
+  // Slider-Optik: (Titel, Wert, min, max, Unit)
+  const rows = [
+    ['Long-Press-Verzögerung', 200, 80, 600, 'ms'],
+    ['Alt-Popup-Hysterese', 12, 4, 24, 'dp'],
+    ['Doppeltipp-Verzögerung', 410, 200, 800, 'ms'],
+    ['Backspace-Repeat-Verzögerung', 400, 200, 800, 'ms'],
+  ];
+  const rows4 = [
+    ['Backspace-Repeat-Verzögerung', 400, 200, 800, 'ms', 50],
+  ];
+
+  function pct(v, min, max){ return 100 * (v - min) / (max - min); }
+
+  function render(target, data, ticksEvery, highlighted){
+    document.getElementById(target).innerHTML = data.map(([t, v, min, max, unit, step]) => {
+      const ticks = step ? Array.from({length: Math.round((max-min)/step)+1}, (_, i) => {
+        const p = pct(min + i*step, min, max);
+        return `<span class="tick" style="left:${p}%"></span>`;
+      }).join('') : '';
+      return `<div class="prefrow ${t===highlighted?'longpressed':''}">
+        <div class="pref-title">${t}</div>
+        <div class="slider">
+          <div class="track"><div class="fill" style="width:${pct(v,min,max)}%"></div></div>
+          <div class="thumb" style="left:${pct(v,min,max)}%"></div>
+          ${ticks ? `<div class="ticks ticks-under">${ticks}</div>` : ''}
+        </div>
+        <div class="val" style="margin-top:2px">${v}&nbsp;${unit}</div>
+      </div>`;
+    }).join('');
+  }
+  render('rows1', rows, 0, null);
+  render('rows2', rows, 0, null);
+  render('rows3', rows, 0, 'Doppeltipp-Verzögerung');
+  render('rows4', rows4, 50, null);
+
+  const bl = document.getElementById('btnLight'), bd = document.getElementById('btnDark');
+  bl.onclick = () => { document.body.classList.remove('snack-dark'); bl.classList.add('active'); bd.classList.remove('active'); };
+  bd.onclick = () => { document.body.classList.add('snack-dark'); bd.classList.add('active'); bl.classList.remove('active'); };
+</script>
+</body>
+</html>
