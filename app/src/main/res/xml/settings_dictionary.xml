@@ -12,7 +12,7 @@
             android:targetClass="de.froehlichmedia.adaptkey.settings.LanguagePacksActivity" />
     </Preference>
 
-    <SeekBarPreference
+    <de.froehlichmedia.adaptkey.settings.AdaptSeekBarPreference
         android:key="d398_sustained_language_switch_threshold"
         android:title="@string/d398_title"
         android:summary="@string/d398_summary"
@@ -57,7 +57,7 @@
         android:entryValues="@array/d389_expiry_window_values"
         android:defaultValue="never" />
 
-    <SeekBarPreference
+    <de.froehlichmedia.adaptkey.settings.AdaptSeekBarPreference
         android:key="d177_pending_blacklist_expiry_days"
         android:title="@string/d177_expiry_title"
         android:summary="@string/d177_expiry_summary"

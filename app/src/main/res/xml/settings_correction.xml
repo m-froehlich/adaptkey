@@ -45,7 +45,7 @@
         android:entryValues="@array/c04_color_values"
         android:defaultValue="#FF43A047" />
 
-    <SeekBarPreference
+    <de.froehlichmedia.adaptkey.settings.AdaptSeekBarPreference
         android:key="d556_resort_delay_ms"
         android:title="@string/c02_title"
         android:summary="@string/c02_summary"
@@ -55,7 +55,7 @@
         app:seekBarIncrement="50"
         app:showSeekBarValue="true" />
 
-    <SeekBarPreference
+    <de.froehlichmedia.adaptkey.settings.AdaptSeekBarPreference
         android:key="c03_max_suggestions"
         android:title="@string/c03_title"
         android:summary="@string/c03_summary"
@@ -77,7 +77,7 @@
         android:summary="@string/c10_summary"
         android:defaultValue="true" />
 
-    <SeekBarPreference
+    <de.froehlichmedia.adaptkey.settings.AdaptSeekBarPreference
         android:key="c07_shift_grace_ms"
         android:title="@string/c07_title"
         android:summary="@string/c07_summary"

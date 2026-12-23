@@ -77,7 +77,7 @@
         android:entryValues="@array/d681_keyboard_height_values"
         android:defaultValue="normal" />
 
-    <SeekBarPreference
+    <de.froehlichmedia.adaptkey.settings.AdaptSeekBarPreference
         android:key="d55_space_below_number_row"
         android:title="@string/d55_below_title"
         android:summary="@string/d55_below_summary"
@@ -87,7 +87,7 @@
         app:seekBarIncrement="1"
         app:showSeekBarValue="true" />
 
-    <SeekBarPreference
+    <de.froehlichmedia.adaptkey.settings.AdaptSeekBarPreference
         android:key="d55_space_above_space_row"
         android:title="@string/d55_above_title"
         android:summary="@string/d55_above_summary"
@@ -97,7 +97,7 @@
         app:seekBarIncrement="1"
         app:showSeekBarValue="true" />
 
-    <SeekBarPreference
+    <de.froehlichmedia.adaptkey.settings.AdaptSeekBarPreference
         android:key="c01_comma_weight"
         android:title="@string/c01_comma_title"
         android:defaultValue="140"
@@ -106,7 +106,7 @@
         app:seekBarIncrement="10"
         app:showSeekBarValue="true" />
 
-    <SeekBarPreference
+    <de.froehlichmedia.adaptkey.settings.AdaptSeekBarPreference
         android:key="c01_period_weight"
         android:title="@string/c01_period_title"
         android:defaultValue="140"
@@ -115,7 +115,7 @@
         app:seekBarIncrement="10"
         app:showSeekBarValue="true" />
 
-    <SeekBarPreference
+    <de.froehlichmedia.adaptkey.settings.AdaptSeekBarPreference
         android:key="c01_backspace_extra"
         android:title="@string/c01_backspace_title"
         android:summary="@string/c01_backspace_summary"
@@ -125,7 +125,7 @@
         app:seekBarIncrement="1"
         app:showSeekBarValue="true" />
 
-    <SeekBarPreference
+    <de.froehlichmedia.adaptkey.settings.AdaptSeekBarPreference
         android:key="c01_shift_extra"
         android:title="@string/c01_shift_title"
         android:summary="@string/c01_shift_summary"

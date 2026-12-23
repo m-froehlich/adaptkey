@@ -21,6 +21,7 @@ import android.text.SpannableStringBuilder
 import android.text.style.ForegroundColorSpan
 import android.text.style.StyleSpan
 import android.util.TypedValue
+import android.view.Gravity
 import android.view.Menu
 import android.view.MenuItem
 import android.view.View
@@ -35,19 +36,23 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.annotation.VisibleForTesting
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.widget.PopupMenu
 import androidx.appcompat.widget.SearchView
 import androidx.fragment.app.FragmentManager
 import androidx.core.animation.doOnEnd
 import androidx.core.content.ContextCompat
+import androidx.core.view.updatePadding
 import androidx.preference.ListPreference
 import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
 import androidx.preference.PreferenceGroup
 import androidx.preference.PreferenceManager
 import androidx.preference.PreferenceScreen
+import androidx.preference.SeekBarPreference
 import androidx.preference.SwitchPreferenceCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.color.MaterialColors
+import com.google.android.material.snackbar.Snackbar
 import de.froehlichmedia.adaptkey.R
 import de.froehlichmedia.adaptkey.keyboard.ExtraRowView
 import de.froehlichmedia.adaptkey.onboarding.OnboardingStore
@@ -302,6 +307,28 @@ class SettingsActivity : SettingsScreenActivity(), PreferenceFragmentCompat.OnPr
                     (R.array.d508_backspace_repeat_speed_labels to R.array.d508_backspace_repeat_speed_values)
             )
             
+            /**
+             * D-685: the plain sliders' display suffix for the snackbar/menu value text - the mock's
+             * "410 ms" form (the user's call: with unit, mockgetreu). The days suffix is the one
+             * localised unit (d685_suffix_days) and is resolved at display time; the C-01 weights
+             * (hundredths of a float weight) and the two counters carry no unit. The Labeled sliders'
+             * value text is their position label, resolved from the preference itself.
+             */
+            internal val SLIDER_VALUE_SUFFIXES: Map<String, String> = mapOf(
+                SettingsStore.KEY_LONGPRESS_DELAY to " ms",
+                SettingsStore.KEY_ALT_POPUP_HYSTERESIS_DP to " dp",
+                SettingsStore.KEY_DOUBLE_TAP_DELAY to " ms",
+                SettingsStore.KEY_BACKSPACE_REPEAT_INITIAL_DELAY to " ms",
+                SettingsStore.KEY_SPACE_SWIPE_SCALE to " %",
+                SettingsStore.KEY_FIELD_SWIPE_SCALE to " %",
+                SettingsStore.KEY_SPACE_BELOW_NUMBER_ROW to " dp",
+                SettingsStore.KEY_SPACE_ABOVE_SPACE_ROW to " dp",
+                SettingsStore.KEY_BACKSPACE_EXTRA to " %",
+                SettingsStore.KEY_SHIFT_EXTRA to " %",
+                SettingsStore.KEY_RESORT_DELAY to " ms",
+                SettingsStore.KEY_SHIFT_GRACE to " ms"
+            )
+            
             private const val HIGHLIGHT_ATTEMPTS = 20
             private const val HIGHLIGHT_RETRY_MS = 50L
             private const val HIGHLIGHT_DURATION_MS = 1400L
@@ -367,6 +394,16 @@ class SettingsActivity : SettingsScreenActivity(), PreferenceFragmentCompat.OnPr
         
         // Which contacts switch (D-191 emails or contact names) asked for READ_CONTACTS; both share the launcher.
         private var pendingContactsToggleKey = SettingsStore.KEY_CONTACTS_SUGGESTIONS_ENABLED
+        
+        // D-685: the undo path re-applies a stored value through the same callChangeListener seam the
+        // recorder listens on - suppressed there so the restore cannot record itself. The deliberate
+        // programmatic applies (the menu's reset-to-default, the D-508 profile dialog) DO record; only
+        // their snackbar is suppressed - the acting menu/dialog is their own visible confirmation.
+        private var recordingSuppressed = false
+        private var snackbarSuppressed = false
+        
+        /** The list's bottom padding before the snackbar grew it (plan §3's cover rule); -1 = not grown. */
+        private var snackbarBasePadding = -1
         
         override fun onSaveInstanceState(outState: Bundle) {
             super.onSaveInstanceState(outState)
@@ -449,6 +486,13 @@ class SettingsActivity : SettingsScreenActivity(), PreferenceFragmentCompat.OnPr
             for ((key, arrays) in LABELED_SLIDERS) {
                 setupLabeledSlider(key, arrays.first, arrays.second)
             }
+            
+            // D-685: records every slider's user changes (the accident-undo seam) and arms the rows'
+            // long-press undo/reset menu. One walk over the inflated screen - no hand-kept key list
+            // (the D-301 discipline): the seams ride on the preference instances, so anything
+            // bypassing them (the backup import, the D-543 keyboard-side live sync, the calibration
+            // writes) stays unrecorded by construction.
+            wireSliders()
             
             // Read live from the actual installed package rather than a hand-maintained string resource,
             // which would inevitably drift out of sync with the real versionName in app/build.gradle.kts.
@@ -662,6 +706,246 @@ class SettingsActivity : SettingsScreenActivity(), PreferenceFragmentCompat.OnPr
             }
         }
         
+        // ── D-685: the sliders' accident undo ──────────────────────────────────────────────────
+        
+        /**
+         * D-685: arms every slider of this screen with the two accident-undo seams - the change
+         * recorder (fed by [Preference.callChangeListener], which only the UI paths fire) and the
+         * row's long-press menu. Plain [SeekBarPreference]s and [LabeledSeekBarPreference]s alike
+         * (the Labeled type extends [Preference] directly, so it needs its own branch); categories
+         * are walked recursively. The root page carries no sliders and walks an empty set.
+         */
+        private fun wireSliders(group: PreferenceGroup = preferenceScreen) {
+            for (index in 0 until group.preferenceCount) {
+                val preference = group.getPreference(index)
+                if (preference is PreferenceGroup) {
+                    wireSliders(preference)
+                } else if (preference is SeekBarPreference || preference is LabeledSeekBarPreference) {
+                    installSliderSeams(preference)
+                }
+            }
+        }
+        
+        private fun installSliderSeams(preference: Preference) {
+            preference.setOnPreferenceChangeListener { changing, newValue ->
+                if (!recordingSuppressed) {
+                    // callChangeListener fires BEFORE the persist - storedValueOf still reads the
+                    // previous value, exactly what a fresh burst's start must capture.
+                    SettingsChangeHistory.record(
+                        changing.key,
+                        storedValueOf(changing),
+                        newValue.toString(),
+                        System.currentTimeMillis()
+                    )
+                    if (!snackbarSuppressed) {
+                        showChangeSnackbar(changing, formatSliderValue(changing, newValue.toString()))
+                    }
+                }
+                true
+            }
+            // androidx Preference has no long-click seam (plan correction, found by the compiler:
+            // setOnPreferenceLongClickListener does not exist in preference 1.2.1) - the hook rides
+            // the slider classes' own row binding instead (SliderRowLongPress).
+            (preference as? SliderRowLongPress)?.onRowLongPress = {
+                showSliderMenu(preference)
+            }
+        }
+        
+        /** The stored value of [preference] as the history sees it (plain sliders: decimal string). */
+        @VisibleForTesting
+        internal fun storedValueOf(preference: Preference): String = when (preference) {
+            is LabeledSeekBarPreference -> preference.storedValue()
+            is SeekBarPreference -> preference.value.toString()
+            else -> ""
+        }
+        
+        /** The display text for a stored slider value - the mock's "410 ms" / the label's own word. */
+        @VisibleForTesting
+        internal fun formatSliderValue(preference: Preference, stored: String): String = when (preference) {
+            is LabeledSeekBarPreference -> preference.displayValue(stored) ?: stored
+            is SeekBarPreference -> stored + suffixFor(preference.key)
+            else -> stored
+        }
+        
+        private fun suffixFor(key: String): String = when (key) {
+            SettingsStore.KEY_PENDING_BLACKLIST_EXPIRY_DAYS -> " " + getString(R.string.d685_suffix_days)
+            else -> SLIDER_VALUE_SUFFIXES[key] ?: ""
+        }
+        
+        /**
+         * D-685: the change snackbar - the undo offer shown at the very moment a slider change
+         * persists, and the same method [onResume] calls for the re-show after the accidental swipe
+         * carried the user out of the app. The bottom-slider rule (plan §3): while the snackbar is
+         * up, the list gains the snackbar's height as bottom padding, and the changed row is
+         * scrolled above it only when it would actually be covered - the snackbar never overlays
+         * the row just changed, so the bottom-most slider stays operable.
+         */
+        private fun showChangeSnackbar(preference: Preference, newValueText: String) {
+            val list = listView ?: return
+            val title = preference.title ?: return
+            val key = preference.key
+            val snackbar = Snackbar.make(
+                list,
+                getString(R.string.d685_snackbar_changed, title, newValueText),
+                Snackbar.LENGTH_LONG
+            )
+            snackbar.setAction(R.string.d685_undo) { undoSlider(key) }
+            snackbar.addCallback(object : Snackbar.Callback() {
+                override fun onShown(shown: Snackbar) {
+                    if (snackbarBasePadding < 0) {
+                        snackbarBasePadding = list.paddingBottom
+                    }
+                    list.updatePadding(bottom = snackbarBasePadding + shown.view.height)
+                    keepChangedRowVisible(key, shown.view)
+                }
+                
+                override fun onDismissed(dismissed: Snackbar, event: Int) {
+                    if (snackbarBasePadding >= 0) {
+                        list.updatePadding(bottom = snackbarBasePadding)
+                        snackbarBasePadding = -1
+                    }
+                }
+            })
+            snackbar.show()
+        }
+        
+        /** Scrolls [key]'s row above [snackbarView] only when the snackbar would cover it, then flashes it. */
+        private fun keepChangedRowVisible(key: String, snackbarView: View) {
+            val list = listView ?: return
+            val position = (list.adapter as? PreferenceGroup.PreferencePositionCallback)
+                ?.getPreferenceAdapterPosition(key) ?: return
+            val row = list.findViewHolderForAdapterPosition(position)?.itemView ?: return
+            val rowLocation = IntArray(2)
+            row.getLocationInWindow(rowLocation)
+            val barLocation = IntArray(2)
+            snackbarView.getLocationInWindow(barLocation)
+            val overlap = rowLocation[1] + row.height - barLocation[1]
+            if (overlap > 0) {
+                list.smoothScrollBy(0, overlap + list.height / 20)
+            }
+            highlightPreference(key, 0)
+        }
+        
+        /**
+         * D-685: the undo itself - restores the burst's START value (the value before the burst's
+         * first grab, per the user's own rule - never an intermediate result) through the ordinary
+         * seam, suppressed so it cannot record itself, and consumes the entry. The snackbar's
+         * dismissal rides the action tap; its padding callback restores the list's bottom padding.
+         */
+        @VisibleForTesting
+        internal fun undoSlider(key: String) {
+            val entry = SettingsChangeHistory.entry(key) ?: return
+            val preference = findPreference<Preference>(key) ?: return
+            recordingSuppressed = true
+            try {
+                when (preference) {
+                    is LabeledSeekBarPreference -> {
+                        val index = preference.values.indexOf(entry.startValue)
+                        if (index >= 0) {
+                            preference.setIndex(index, notify = true)
+                        }
+                    }
+                    is SeekBarPreference -> {
+                        entry.startValue.toIntOrNull()?.let { value ->
+                            if (preference.callChangeListener(value)) {
+                                preference.setValue(value)
+                            }
+                        }
+                    }
+                }
+            } finally {
+                recordingSuppressed = false
+            }
+            SettingsChangeHistory.consume(key)
+        }
+        
+        /**
+         * D-685: the long-press menu's "reset to default" - the XML default (the single source, the
+         * `DEF_*` constants are deliberately not consulted) applied as a fresh recorded burst entry,
+         * so the menu's own "Rückgängig" afterwards restores the value the user had before the
+         * reset. Recorded, but deliberately without a snackbar: the acting menu is the confirmation.
+         */
+        private fun resetSliderToDefault(preference: SeekBarPreference) {
+            val storedDefault = SliderDefaults.get(preference.key) ?: return
+            snackbarSuppressed = true
+            try {
+                when (preference) {
+                    is LabeledSeekBarPreference -> {
+                        val index = preference.values.indexOf(storedDefault)
+                        if (index >= 0) {
+                            preference.setIndex(index, notify = true)
+                        }
+                    }
+                    else -> {
+                        storedDefault.toIntOrNull()?.let { value ->
+                            if (preference.callChangeListener(value)) {
+                                preference.setValue(value)
+                            }
+                        }
+                    }
+                }
+            } finally {
+                snackbarSuppressed = false
+            }
+        }
+        
+        /**
+         * D-685: the rows' long-press menu, anchored at the pressed row itself (a long-press only
+         * ever happens on a visible row, so the view holder exists). "Rückgängig" restores the
+         * burst's start, "Standard" the XML default - each offered only when it actually differs
+         * from the current value, and the menu never opens empty.
+         */
+        private fun showSliderMenu(preference: Preference) {
+            val list = listView ?: return
+            val position = (list.adapter as? PreferenceGroup.PreferencePositionCallback)
+                ?.getPreferenceAdapterPosition(preference.key) ?: return
+            val row = list.findViewHolderForAdapterPosition(position)?.itemView ?: return
+            val stored = storedValueOf(preference)
+            val popup = PopupMenu(requireContext(), row, menuAnchorGravity(row, list))
+            var offered = 0
+            SettingsChangeHistory.entry(preference.key)?.let { entry ->
+                if (entry.startValue != stored) {
+                    popup.menu.add(
+                        getString(R.string.d685_menu_undo, formatSliderValue(preference, entry.startValue))
+                    ).setOnMenuItemClickListener {
+                        undoSlider(preference.key)
+                        true
+                    }
+                    offered++
+                }
+            }
+            SliderDefaults.get(preference.key)?.let { storedDefault ->
+                if (storedDefault != stored) {
+                    popup.menu.add(
+                        getString(R.string.d685_menu_default, formatSliderValue(preference, storedDefault))
+                    ).setOnMenuItemClickListener {
+                        if (preference is SeekBarPreference) {
+                            resetSliderToDefault(preference)
+                        }
+                        true
+                    }
+                    offered++
+                }
+            }
+            if (offered > 0) {
+                popup.show()
+            }
+        }
+        
+        /** A menu anchored at a row in the list's lower half drops upward, staying on screen. */
+        private fun menuAnchorGravity(row: View, list: RecyclerView): Int {
+            val rowLocation = IntArray(2)
+            row.getLocationInWindow(rowLocation)
+            val listLocation = IntArray(2)
+            list.getLocationInWindow(listLocation)
+            val rowIsInLowerHalf = rowLocation[1] + row.height / 2 > listLocation[1] + list.height / 2
+            return if (rowIsInLowerHalf) {
+                Gravity.TOP or Gravity.START
+            } else {
+                Gravity.NO_GRAVITY
+            }
+        }
+        
         /**
          * Adds the keyboard-setup row at the very top of the root screen: a plain, non-persisted
          * [Preference] built here rather than in XML, so it never reaches the stored settings or the
@@ -768,6 +1052,16 @@ class SettingsActivity : SettingsScreenActivity(), PreferenceFragmentCompat.OnPr
             // must re-bind this row's view to pick up a fresh Tier3ModelStorage.isModelInstalled() read.
             findPreference<Tier3ModelPreference>("c06_model")?.refresh()
             refreshKeyboardSetup()
+            
+            // D-685: the accident moment is the swipe LEAVING the app - the re-show of the newest
+            // unconsumed change on return is the undo offer exactly when it is needed (plan §3).
+            // Dismiss deliberately does not consume: the entry stays until acted on, expired, or
+            // cleared by a bulk writer, so a second return within the window offers it again. The
+            // screen holding the changed slider is the one showing it (the root page has none).
+            SettingsChangeHistory.reShowCandidate(System.currentTimeMillis())?.let { (key, entry) ->
+                val preference = findPreference<Preference>(key) ?: return@let
+                showChangeSnackbar(preference, formatSliderValue(preference, entry.lastValue))
+            }
         }
         
         override fun onPause() {

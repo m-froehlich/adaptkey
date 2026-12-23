@@ -13,7 +13,7 @@
 
     <!-- D-637: the floor reaches 80 ms for extreme fast typists - the swipe's protection is the
          smear-tolerance chain (slop, key bounds, the 44 dp per-key class), not the delay. -->
-    <SeekBarPreference
+    <de.froehlichmedia.adaptkey.settings.AdaptSeekBarPreference
         android:key="d32_longpress_delay_ms"
         android:title="@string/d32_title"
         android:summary="@string/d32_summary"
@@ -26,7 +26,7 @@
     <!-- D-614: the alt-popup selection hysteresis - how far the finger must slide past the selected
          popup cell's edge (in dp) before the neighbouring entry is selected; the way back to the
          cell just left is always half of this (hard-wired, never a second setting). -->
-    <SeekBarPreference
+    <de.froehlichmedia.adaptkey.settings.AdaptSeekBarPreference
         android:key="d614_alt_popup_hysteresis_dp"
         android:title="@string/d614_alt_popup_hysteresis_title"
         android:summary="@string/d614_alt_popup_hysteresis_summary"
@@ -36,7 +36,7 @@
         app:seekBarIncrement="1"
         app:showSeekBarValue="true" />
 
-    <SeekBarPreference
+    <de.froehlichmedia.adaptkey.settings.AdaptSeekBarPreference
         android:key="double_tap_delay_ms"
         android:title="@string/double_tap_delay_title"
         android:summary="@string/double_tap_delay_summary"
@@ -56,7 +56,7 @@
         android:defaultValue="true" />
 
     <!-- D-508: the D-07 repeat's first-tick delay, made user-configurable (and profile-varied). -->
-    <SeekBarPreference
+    <de.froehlichmedia.adaptkey.settings.AdaptSeekBarPreference
         android:key="d508_backspace_repeat_initial_delay_ms"
         android:title="@string/d508_backspace_repeat_initial_delay_title"
         android:summary="@string/d508_backspace_repeat_initial_delay_summary"
@@ -111,7 +111,7 @@
          (44 dp space language swipe, 110 dp / three key widths field gestures; the D-57 per-gesture
          factors apply on top). Plain SeekBarPreference like d32 - the value is a percentage, not a
          raw dp/px, so the calibrated shape survives scaling unchanged. -->
-    <SeekBarPreference
+    <de.froehlichmedia.adaptkey.settings.AdaptSeekBarPreference
         android:key="d508_space_swipe_scale"
         android:title="@string/d508_space_swipe_scale_title"
         android:summary="@string/d508_space_swipe_scale_summary"
@@ -121,7 +121,7 @@
         app:seekBarIncrement="5"
         app:showSeekBarValue="true" />
 
-    <SeekBarPreference
+    <de.froehlichmedia.adaptkey.settings.AdaptSeekBarPreference
         android:key="d508_field_swipe_scale"
         android:title="@string/d508_field_swipe_scale_title"
         android:summary="@string/d508_field_swipe_scale_summary"

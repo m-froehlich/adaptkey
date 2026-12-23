@@ -10,6 +10,7 @@ import de.froehlichmedia.adaptkey.dictionary.BlacklistOrigin
 import de.froehlichmedia.adaptkey.dictionary.DictionaryLoader
 import de.froehlichmedia.adaptkey.dictionary.SqliteDictionaryStore
 import de.froehlichmedia.adaptkey.language.Language
+import de.froehlichmedia.adaptkey.settings.SettingsChangeHistory
 import de.froehlichmedia.adaptkey.settings.SettingsStore
 
 /**
@@ -48,6 +49,10 @@ object BackupImporter {
             return Result(emptyList(), emptyList(), formatTooNew = true)
         }
         importSettings(context, bundle.settings)
+        // D-685: the import is the one bulk writer the slider recorder never sees (it bypasses
+        // callChangeListener by design) - stale undo entries would otherwise restore pre-import
+        // values, so the history starts clean instead.
+        SettingsChangeHistory.clear()
         CredentialStore.restoreAll(context, bundle.credentials)
         val installed = DictionaryLoader.activeLanguages(context).toSet()
         val imported = ArrayList<Language>()

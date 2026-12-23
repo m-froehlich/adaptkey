@@ -32,7 +32,9 @@ import de.froehlichmedia.adaptkey.R
 class LabeledSeekBarPreference @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null
-) : Preference(context, attrs) {
+) : Preference(context, attrs), SliderRowLongPress {
+    
+    override var onRowLongPress: (() -> Unit)? = null
     
     var labels: List<CharSequence> = emptyList()
     
@@ -54,6 +56,7 @@ class LabeledSeekBarPreference @JvmOverloads constructor(
     
     override fun onBindViewHolder(holder: PreferenceViewHolder) {
         super.onBindViewHolder(holder)
+        SliderRowLongPress.bindRowLongPress(holder, onRowLongPress)
         val bar = holder.findViewById(R.id.labeled_seekbar) as? SeekBar
         val value = holder.findViewById(R.id.labeled_seekbar_value) as? TextView
         seekBar = bar
@@ -111,7 +114,11 @@ class LabeledSeekBarPreference @JvmOverloads constructor(
     }
     
     override fun onGetDefaultValue(a: TypedArray, index: Int): Any? {
-        return a.getString(index)
+        val value = a.getString(index)
+        // D-685: the XML default joins the shared registry - the key is read before the default
+        // inside Preference's own constructor, so it is set here.
+        SliderDefaults.put(key, value ?: "")
+        return value
     }
     
     // D-407: this is called once during inflation, typically before values (still empty at that point) is
@@ -128,5 +135,21 @@ class LabeledSeekBarPreference @JvmOverloads constructor(
         // which is also what the settings mappers fall back to - not the first position.
         val index = values.indexOf(stored).takeIf { it >= 0 } ?: values.indexOf(xmlDefaultValue ?: "")
         selectedIndex = if (index >= 0) index else 0
+    }
+
+    /**
+     * D-685: the currently persisted value - the undo/reset paths compare and display stored values,
+     * and [resolveIndexFromStorage] keeps [selectedIndex] synced to them.
+     */
+    fun storedValue(): String = values.getOrNull(selectedIndex) ?: ""
+
+    /**
+     * D-685: the localised label shown for the stored value [stored] - null when [stored] is not one
+     * of [values] (a hand-edited backup's stray value has no label to show).
+     */
+    fun displayValue(stored: String): String? {
+        val index = values.indexOf(stored)
+        if (index < 0) return null
+        return labels.getOrNull(index)?.toString()
     }
 }
