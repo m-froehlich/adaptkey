@@ -69,7 +69,12 @@ enum class CalibrationProfile {
          * up live through its own [android.content.SharedPreferences.OnSharedPreferenceChangeListener]
          * (the ordinary settings-reload path) - no extra plumbing, and a later manual slider change
          * simply overrides the profiled value, exactly the apply-once contract above.
-         * 
+         *
+         * D-685: this direct write is the calibration screen's own apply (the settings screen's dialog
+         * goes through the slider instances per the V2 decision, so it records). It is a bulk writer
+         * the recorder never sees, and it can silently overwrite keys a recorded entry still refers
+         * to - the history starts clean instead of undoing into pre-profile values.
+         *
          * @param context any valid context
          * @param profile the profile to apply
          */
@@ -77,6 +82,7 @@ enum class CalibrationProfile {
             val editor = SettingsStore.prefs(context).edit()
             settingsFor(profile).forEach { (key, value) -> editor.putInt(key, value) }
             editor.apply()
+            SettingsChangeHistory.clear()
         }
     }
 }

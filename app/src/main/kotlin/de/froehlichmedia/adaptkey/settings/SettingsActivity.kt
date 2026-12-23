@@ -1136,11 +1136,35 @@ class SettingsActivity : SettingsScreenActivity(), PreferenceFragmentCompat.OnPr
                         1 -> CalibrationProfile.DELIBERATE
                         else -> CalibrationProfile.QUICK
                     }
-                    CalibrationProfile.apply(requireContext(), profile)
+                    applyCalibrationProfile(profile)
                     Toast.makeText(requireContext(), R.string.d508_profile_applied, Toast.LENGTH_SHORT).show()
                 }
                 .setNegativeButton(android.R.string.cancel, null)
                 .show()
+        }
+        
+        /**
+         * D-685 V2 (the question round's decision): the profile apply goes through the slider
+         * instances - [Preference.callChangeListener] first, so the D-685 recorder records each
+         * profiled slider as a fresh burst entry and an applied profile is undoable via the rows'
+         * long-press menu. Their snackbar is deliberately suppressed: the dialog's own "applied"
+         * toast is the confirmation, and five stacked undo offers for one deliberate tap would be
+         * noise. [androidx.preference.SeekBarPreference.setValue] persists and the visible rows
+         * re-render through the library's own notify path - the old `editor.putInt` bulk write the
+         * recorder could never see is gone.
+         */
+        private fun applyCalibrationProfile(profile: CalibrationProfile) {
+            snackbarSuppressed = true
+            try {
+                for ((key, value) in CalibrationProfile.settingsFor(profile)) {
+                    val preference = findPreference<SeekBarPreference>(key) ?: continue
+                    if (preference.callChangeListener(value)) {
+                        preference.setValue(value)
+                    }
+                }
+            } finally {
+                snackbarSuppressed = false
+            }
         }
         
         /**

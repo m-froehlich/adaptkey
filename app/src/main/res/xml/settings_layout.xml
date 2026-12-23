@@ -122,7 +122,7 @@
         android:defaultValue="10"
         android:max="50"
         app:min="0"
-        app:seekBarIncrement="1"
+        app:seekBarIncrement="5"
         app:showSeekBarValue="true" />
 
     <de.froehlichmedia.adaptkey.settings.AdaptSeekBarPreference
@@ -132,7 +132,7 @@
         android:defaultValue="0"
         android:max="50"
         app:min="0"
-        app:seekBarIncrement="1"
+        app:seekBarIncrement="5"
         app:showSeekBarValue="true" />
 
     <!-- D-486: a plain ListPreference like c06_llm_threshold (the user's preferred look - the current
