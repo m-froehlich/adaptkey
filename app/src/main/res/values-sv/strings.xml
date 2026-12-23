@@ -504,5 +504,10 @@
     <string name="d89_f50_desc">I ett fält som en app markerar som privat - eller ett du själv markerar med inkognito-brytaren i extra-raden - lärs ingenting nytt och ingenting personligt visas: förslag kommer enbart från de inbyggda ordbockerna, din skrivprofil och lärda zoner fungerar som vanligt (endast deras inlärning pausas), medan ordbokskorrigeringar och offline-mini-AI fortsätter att fungera. Ingenting personligt går in, ingenting personligt kommer ut.</string>
     <string name="d_diag_incognito_logging_title">Spela in inkognito-fält</string>
     <string name="d_diag_incognito_logging_summary">Så länge ett fält som en app markerar som privat - eller din manuella inkognito-läge - har fokus, spelar loggen in ingenting om inte detta är på. Endast för felsökning av det läget; loggen förblir i minnet, på enheten, och täcker bara den senaste minuten. Lösenordsfält hålls oavsett detta alltid utanför.</string>
+    <string name="d685_snackbar_changed">%1$s ändrad: %2$s</string>
+    <string name="d685_undo">Ångra</string>
+    <string name="d685_menu_undo">Ångra: %1$s</string>
+    <string name="d685_menu_default">Standard: %1$s</string>
+    <string name="d685_suffix_days">dagar</string>
 </resources>
 

@@ -504,5 +504,10 @@
     <string name="d89_f50_desc">Bir uygulamanın özel olarak işaretlediği bir alanda - veya ekstra satırdaki gizli anahtarıyla kendinizin işaretlediği bir alanda - yeni bir şey öğrenilmez ve kişisel hiçbir şey gösterilmez: öneriler yalnızca yerleşik sözlüklerden gelir, yazma profiliniz ve öğrenilmiş bölgeleriniz her zamanki gibi çalışır (yalnızca öğrenmeleri duraklatılır), sözlük düzeltmeleri ve çevrimdışı mini-YZ çalışmaya devam eder. Kişisel hiçbir şey girmez, kişisel hiçbir şey çıkmaz.</string>
     <string name="d_diag_incognito_logging_title">Gizli alanları kaydet</string>
     <string name="d_diag_incognito_logging_summary">Bir uygulamanın özel olarak işaretlediği bir alan - veya manuel gizli modunuz - odaktayken, bu açık olmadıkça günlük hiçbir şey kaydetmez. Yalnızca o modda hata ayıklamak için; günlük bellekte, cihazda kalır ve yalnızca son bir dakikayı kapsar. Parola alanları buna bakılmaksızın her zaman hariç tutulur.</string>
+    <string name="d685_snackbar_changed">%1$s değiştirildi: %2$s</string>
+    <string name="d685_undo">Geri al</string>
+    <string name="d685_menu_undo">Geri al: %1$s</string>
+    <string name="d685_menu_default">Varsayılan: %1$s</string>
+    <string name="d685_suffix_days">gün</string>
 </resources>
 

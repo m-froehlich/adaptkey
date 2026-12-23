@@ -504,5 +504,10 @@
     <string name="d89_f50_desc">Katika uga unaowekwa alama ya faragha na programu - au ujiweke alama mwenyewe kwa swichi ya Uttambuzi katika mstari wa ziada - hakuna kitu kipya kinachojifunza na hakuna kitu cha kibinafsi kinachoonyeshwa: mapendekezo yanatokana na kamusi zilizojumlishwa tu, wasifu wako wa kuandika na maeneo yaliyojifunzwa yanaendelea kufanya kazi kwa kawaida (ujifunzaji tu unapumzishwa), wakati marekebisho ya kamusi na mini-AI isiyo ya mtandao endelea kufanya kazi. Hakuna kitu cha kibinafsi kinachoingia, hakuna kitu cha kibinafsi kinachotoka.</string>
     <string name="d_diag_incognito_logging_title">Rekodi uga wa Uttambuzi</string>
     <string name="d_diag_incognito_logging_summary">Wakati uga unaowekwa alama ya faragha na programu - au hali yako ya Uttambuzi ya mwongozo - uko kwenye mwelekeo, kumbakumbu haiweki chochote isipokuwa hii imewashwa. Kwa ajili ya kutatua hitilafu za hali hiyo tu; kumbakumbu inabaki kwenye kumbu, kwenye kifaa, na inashughulikia dakika ya mwisho tu. Uga wa maneno ya siri yanabaki nje kila wakati bila kujali hii.</string>
+    <string name="d685_snackbar_changed">%1$s imebadilishwa: %2$s</string>
+    <string name="d685_undo">Batilisha</string>
+    <string name="d685_menu_undo">Batilisha: %1$s</string>
+    <string name="d685_menu_default">Chaguo-msingi: %1$s</string>
+    <string name="d685_suffix_days">siku</string>
 </resources>
 

@@ -504,5 +504,10 @@
     <string name="d89_f50_desc">Într-un câmp pe care o aplicație îl marchează ca privat - sau unul pe care îl marchezi tu cu comutatorul incognito din rândul suplimentar - nu se învață nimic nou și nu se afișează nimic personal: sugestii vin doar din dicționarele incluse, profilul tău de tastare și zonele învățate funcționează ca de obicei (doar învățarea lor se pune pe pauză), în timp ce corecțiile din dicționar și mini-AI offline continuă să funcționeze. Nimic personal nu intră, nimic personal nu iese.</string>
     <string name="d_diag_incognito_logging_title">Înregistrează câmpurile incognito</string>
     <string name="d_diag_incognito_logging_summary">Cât timp un câmp pe care o aplicație îl marchează ca privat - sau modul tău incognito manual - are focalizarea, jurnalul nu înregistrează nimic dacă acesta nu este activat. Doar pentru depanarea acelui mod; jurnalul rămâne în memorie, pe dispozitiv, și acoperă doar ultimul minut. Câmpurile de parolă rămân oricum întotdeauna excluse.</string>
+    <string name="d685_snackbar_changed">%1$s modificat: %2$s</string>
+    <string name="d685_undo">Anulare</string>
+    <string name="d685_menu_undo">Anulare: %1$s</string>
+    <string name="d685_menu_default">Prestabilit: %1$s</string>
+    <string name="d685_suffix_days">zile</string>
 </resources>
 

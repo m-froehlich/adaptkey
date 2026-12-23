@@ -504,5 +504,10 @@
     <string name="d89_f50_desc">W polu oznaczonym przez aplikację jako prywatne - lub w takim, które sam oznaczysz przełącznikiem incognito w dodatkowym rzędzie - niczego nowego się nie uczono i nic osobistego nie jest pokazywane: sugestie pochodzą wyłącznie z wbudowanych słowników, twój profil pisania i nauczane strefy działają jak zwykle (pauzuje tylko ich nauka), a poprawki słownikowe i offline\'owa mini-AI dalej działają. Nic osobistego nie wchodzi, nic osobistego nie wychodzi.</string>
     <string name="d_diag_incognito_logging_title">Zapisuj pola incognito</string>
     <string name="d_diag_incognito_logging_summary">Dopóki fokusem jest pole oznaczone przez aplikację jako prywatne - lub twój ręczny tryb incognito - dziennik niczego nie zapisuje, chyba że to jest włączone. Tylko do debugowania tego trybu; dziennik pozostaje w pamięci, na urządzeniu i obejmuje tylko ostatnią minutę. Pola haseł niezależnie od tego są zawsze wykluczone.</string>
+    <string name="d685_snackbar_changed">%1$s zmieniono: %2$s</string>
+    <string name="d685_undo">Cofnij</string>
+    <string name="d685_menu_undo">Cofnij: %1$s</string>
+    <string name="d685_menu_default">Domyślne: %1$s</string>
+    <string name="d685_suffix_days">dni</string>
 </resources>
 
