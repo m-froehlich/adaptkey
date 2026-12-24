@@ -375,6 +375,10 @@ with a capital, "Cool" was a noun, "agentisch" was only OTHER.
   were raised; 31 rare, mostly foreign ones keep their capital and tags ("Vim" beside "vom").
 - Test set 99.2 %, quality gate and full app suite passed, typing comparison unchanged but for one word each way.
 
+**Test packs** (`dictionaries/dumps/de/adaptkey-lang-de.zip`, not committed) need a new version each time, otherwise the app
+answers "already current". The first two had 65, the latest has **66**. The version published in M7 must be higher than the last
+test pack, or the user's phone would refuse it.
+
 **Publication:** version, catalogue and the zip in `language-packs/` stay at 65 until M7. `DeploymentPinsTest` ties the three
 together, and everything pushed to `main` reaches the users at once.
 
