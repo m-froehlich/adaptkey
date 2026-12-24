@@ -19,7 +19,7 @@ Fahrzeugschein|m|Fahrzeugscheins|Fahrzeugscheine Bestellerprinzip|n|Bestellerpri
 LLM|n|LLMs|LLMs Default|m|Defaults|Defaults Backlog|n|Backlogs|Backlogs Overlay|n|Overlays|Overlays Reasoning|n|Reasonings|- Webapp|f|=|Webapps Classpath|m|Classpaths|Classpaths
 Jar|n|Jars|Jars Repo|n|Repos|Repos Workspace|m|Workspaces|Workspaces Prompt|m|Prompts|Prompts Systemprompt|m|Systemprompts|Systemprompts Commit Webinterface|n|Webinterfaces|Webinterfaces
 Arbeitsverzeichnis|n|Arbeitsverzeichnisses|Arbeitsverzeichnisse Endpoint|m|Endpoints|Endpoints Maintainer|m|Maintainers|= Cutoff|m|Cutoffs|Cutoffs Backspace/NOUN Umschalter|m|Umschalters|=
-Wischgeste|f|=|Wischgesten Sprachpaket|n|Sprachpakets|Sprachpakete Akkuverbrauch|m|Akkuverbrauchs|- Bigramm|n|Bigramms|Bigramme PWA|f|=|PWAs AVD|n|AVDs|AVDs MQTT/NOUN BLE/NOUN
+agentisch~unbenutzbar~unbenutzbar~agentisch Wischgeste|f|=|Wischgesten Sprachpaket|n|Sprachpakets|Sprachpakete Akkuverbrauch|m|Akkuverbrauchs|- Bigramm|n|Bigramms|Bigramme PWA|f|=|PWAs AVD|n|AVDs|AVDs MQTT/NOUN BLE/NOUN
 Seed|m|Seeds|Seeds Revert|m|Reverts|Reverts hosten~kosten~kost~host compilen~filmen~film~compil gehostet~unbenutzbar~unbenutzbar~gehostet swipen~filmen~film~swip hardcodiert~unbenutzbar~unbenutzbar~hardcodiert
 Tomcat/PROPER_NOUN MariaDB/PROPER_NOUN BitLocker/PROPER_NOUN Modbus/PROPER_NOUN F-Droid/PROPER_NOUN AdaptKey/PROPER_NOUN Markdown/NOUN Nutzungslimit|n|Nutzungslimits|Nutzungslimits
 Wochenlimit|n|Wochenlimits|Wochenlimits Ecksymbol|n|Ecksymbols|Ecksymbole Leerraum|m|Leerraums|Leerräume Minimalwert Währungstaste|f|=|Währungstasten Vorschlagsleiste|f|=|Vorschlagsleisten
@@ -27,7 +27,7 @@ Verwaltungsseite|f|=|Verwaltungsseiten Hauptapp|f|=|Hauptapps Rechenzeichen Zahl
 # --- house, energy, crafts
 Wallbox|f|=|Wallboxen Balkonkraftwerk Heimspeicher|m|Heimspeichers|= Entladeleistung|f|=|Entladeleistungen Grundlast|f|=|Grundlasten Lastkurve|f|=|Lastkurven
 Hauptverteilung|f|=|Hauptverteilungen Schuko/NOUN Schukostecker|m|Schukosteckers|= Schukosteckdose|f|=|Schukosteckdosen RCD|m|RCDs|RCDs HEMS|n|=|= OSB-Platte|f|=|OSB-Platten Gehrung
-Flachstahl|m|Flachstahls|Flachstähle Paneel Deckenpaneel|n|Deckenpaneels|Deckenpaneele Radiator Holzwerker|m|Holzwerkers|= Holzwerken|n|Holzwerkens|- aufputz/OTHER
+Flachstahl|m|Flachstahls|Flachstähle Paneel Deckenpaneel|n|Deckenpaneels|Deckenpaneele Radiator Holzwerker|m|Holzwerkers|= holzwerken~filmen~film~holzwerk aufputz/OTHER
 einnuten~einrichten~richt~nut einphasig~unbenutzbar~unbenutzbar~einphasig dreiphasig~unbenutzbar~unbenutzbar~dreiphasig Solltemperatur|f|=|Solltemperaturen
 zuschaltbar~unbenutzbar~unbenutzbar~zuschaltbar blickgeschützt~unbenutzbar~unbenutzbar~blickgeschützt
 # --- everyday
@@ -57,10 +57,10 @@ schaue schaue VERB
 frustrierend frustrierend ADJECTIVE,OTHER
 krass krass ADJECTIVE,OTHER
 prompt prompt NOUN,ADJECTIVE,OTHER
-runde runde NOUN,ADJECTIVE,OTHER
+runde Runde NOUN,ADJECTIVE,OTHER
 fest fest NOUN,ADJECTIVE,OTHER
-deutsch deutsch NOUN,ADJECTIVE,OTHER
-englisch englisch NOUN,ADJECTIVE,OTHER
+deutsch Deutsch NOUN,ADJECTIVE,OTHER
+englisch Englisch NOUN,ADJECTIVE,OTHER
 griechisch griechisch NOUN,ADJECTIVE,OTHER
 deutschen deutschen NOUN,ADJECTIVE,OTHER
 links links NOUN,OTHER
@@ -71,3 +71,12 @@ pauschale pauschale NOUN,OTHER
 selbständige selbständige NOUN,OTHER
 selbständiger selbständiger NOUN,OTHER
 selbständigen selbständigen NOUN,OTHER
+agentisch agentisch ADJECTIVE,OTHER
+agentische agentische ADJECTIVE,OTHER
+agentischen agentischen ADJECTIVE,OTHER
+agentischem agentischem ADJECTIVE,OTHER
+agentischer agentischer ADJECTIVE,OTHER
+agentisches agentisches ADJECTIVE,OTHER
+ai AI NOUN,OTHER
+Holzwerken holzwerken NOUN,VERB
+Sankt Sankt NOUN,OTHER

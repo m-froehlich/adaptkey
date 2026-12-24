@@ -133,7 +133,7 @@ def main(write):
                 if form != max(rivals, key=lambda f: (frequencies.get(f.casefold(), 0), -len(f))):
                     continue
             # "umschichtetest": nobody says it.
-            if form.casefold() not in frequencies and all(b.startswith("IND;PST;2") for b in bundles):
+            if form.casefold() not in frequencies and all(b.startswith(("IND;PST;2", "SBJV;PST;2")) for b in bundles):
                 continue
             least = LEMMA if form == lemma else FORM
             added[form] = [form, frequency(form, least), vocabulary.TAGS[pos]] + ([] if form == lemma else [lemma])
