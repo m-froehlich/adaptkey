@@ -362,6 +362,19 @@ same or with other categories, 205 with another capitalisation, 268 were missing
 - Test set unchanged at 99.2 %, quality gate passed. The typing comparison is unchanged but for one slip of 402 that is now
   left alone.
 
+**Spelling and tags (2026-12-24, done, `dictionaries/de/casing_d688.py`):** found by the user in the editor: "Anfassen" was written
+with a capital, "Cool" was a noun, "agentisch" was only OTHER.
+- **Spelling:** a word that is a noun as well as something else has one row. Its spelling now follows 495,313 example sentences of
+  Wiktionary (first words and the headword itself not counted). An infinitive is written small unless its noun is clearly more
+  common ("anfassen", but "Leben"). 1,449 rows changed. The app offers both spellings either way.
+- **Wrong noun tags:** 720 removed where no source knows the noun and the small spelling is the usual one ("cool", "toll").
+- **OTHER told apart:** 21,032 words are now tagged as adjective or verb where the sources agree. No app code reads these two
+  tags; they matter for the editor, and for matching learned words with stock.
+- 90 links added, 23 corrected, since the right tags let `repair_links.py` find the family ("schwarzen" to "schwarz").
+- **Side effect of the confusables check:** it compares words of the same case, so 50 silent pairs only became visible now. 19 words
+  were raised; 31 rare, mostly foreign ones keep their capital and tags ("Vim" beside "vom").
+- Test set 99.2 %, quality gate and full app suite passed, typing comparison unchanged but for one word each way.
+
 **Publication:** version, catalogue and the zip in `language-packs/` stay at 65 until M7. `DeploymentPinsTest` ties the three
 together, and everything pushed to `main` reaches the users at once.
 
@@ -456,6 +469,7 @@ weights are proposals and become final with the first commit (M5).
 | Q21 | 3 | invented forms: minted forms without any evidence removed |
 | Q22 | 2 | hidden readings: missing noun and proper-name readings behind a lower-case row |
 | Q23 | 3 | vocabulary extension by frequency from a second corpus |
+| Q24 | 3 | spelling and tags of words with several readings: "anfassen" small, "cool" no noun, OTHER told apart |
 
 - All five start with `core` = `-`. As core classes, every pack that has not booked them yet would show the base-quality
   notice as soon as German books, including English, which has none today.
