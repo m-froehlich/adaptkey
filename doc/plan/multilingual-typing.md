@@ -282,7 +282,7 @@ there (§9), mirroring D-682's favorites-write skip.
     active language with autocorrect on, and the C-23/D-130 promotion never fires. The C-23 slider
     keeps its stored value but is greyed out at this level. An explicit language change (G-01) works
     unchanged. An A-07 undo remains the way to keep a single foreign word.
-  - **Learning at "Korrigieren"** (agent's call, flagged for review): the D-494 shield is off too, so a
+  - **Learning at "Korrigieren"** (accepted by the user, 2026-12-24): the D-494 shield is off too, so a
     foreign word the user insists on is learned like any other unknown word. Otherwise it could be
     neither protected nor taught.
   - **Akzeptieren** must be byte-identical to today's behaviour; an update changes nothing for
@@ -292,7 +292,7 @@ there (§9), mirroring D-682's favorites-write skip.
   - To verify at implementation: whether the D-450-followup Cyrillic sibling routing follows the
     level as well, or stays on because it chooses a script sibling rather than a foreign word.
 - `d684_multilingual_second`: the second-language picker (installed languages, endonym labels),
-  visible only at "Vorschlagen". Preselection (agent's call, flagged for review): English when it is
+  visible only at "Vorschlagen". Preselection (accepted by the user, 2026-12-24): English when it is
   not the active language, otherwise the first other installed language. With no other language
   installed the level stays selectable and the row points to the language packs.
 - `d684_multilingual_learning`: the toggle, visible only at "Vorschlagen"; the summary

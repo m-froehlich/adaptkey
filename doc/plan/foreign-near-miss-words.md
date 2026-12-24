@@ -18,7 +18,8 @@ deliberate English word.
   cannot tell "day"/"das" from "sort"/"dort" (§1.4). Without evidence there is only a chip.
 - **English context keeps the protection:** after a clearly English word ("good day") the near-miss word
   stays.
-- The hand-written exceptions "due", "sue" and "aks" are removed and covered by this mechanism.
+- The hand-written exceptions "due" and "sue" are removed and covered by this mechanism; "aks" stays on the
+  shipped blacklist (§4).
 
 ## 1. Verified current state
 
@@ -126,24 +127,27 @@ The two questions therefore need two separate answers in the code.
 
 ## 4. Removing the hand-written exceptions (user request)
 
-"due", "sue" and "aks" leave `BUNDLED_CONFUSABLES_BLACKLIST`:
+"due" and "sue" leave `BUNDLED_CONFUSABLES_BLACKLIST`:
 
 | Word | English frequency | How it is covered afterwards |
 |---|---|---|
 | due → die | 11,775 | near-miss word, ratio 76, just above the start value |
 | sue → sie | 189 | near-miss word, ratio about 435; "Sue" also exists in German (22), so the ordinary known-word override applies as well |
-| aks → als | 18 | the veto has not applied since D-587 (below 50), the entry is already redundant for it |
 
-- **They must not get worse.** All three are corrected in German without tap evidence today. Tests pin this
+- **"aks" stays on the shipped blacklist (user decision, 2026-12-24).** It is a different class: not a foreign
+  word that happens to collide, but the user's frequent slip for "als", which must always be corrected away.
+  The veto no longer needs the entry since D-587 (English frequency 18, below 50), but the blacklist also
+  keeps a repeatedly typed "aks" from being learned and thereby protected.
+- **They must not get worse.** Both are corrected in German without tap evidence today. Tests pin this
   before the entries are removed.
 - **"ddr", "alge", "maa", "beete" stay.** These are German words blocked for other reasons, not foreign ones.
   The English list in `EnglishRules` is also out of scope.
 - **Existing installations:** the seed only ever adds rows. Removing a word from the list leaves its row in
-  the database, so the three rows must be deleted once, and only where category and origin show the bundled
+  the database, so the two rows must be deleted once, and only where category and origin show the bundled
   seed. An entry the user made is kept.
 - **Side effects to check:** the blacklist also keeps a word out of the suggestions and out of learning.
-  After the removal "Sue" may appear as a suggestion again, and a previously learned "aks" could come back
-  to life.
+  After the removal "Sue" may appear as a suggestion again, and a previously learned "due" or "sue" could
+  come back to life.
 
 ## 5. Relation to `multilingual-typing.md`
 
@@ -177,7 +181,7 @@ device cannot be explained afterwards.
 - **M4 — docs:** spec, progress, history.
 
 Tests that must exist in every milestone: the existing `veto_en` cases of `GermanChatEvaluationTest` stay
-green, "due"/"sue"/"aks" are still corrected, and foreign words without a near-miss neighbour behave exactly
+green, "due"/"sue" and the still blacklisted "aks" are corrected as before, and foreign words without a near-miss neighbour behave exactly
 as before.
 
 ## 9. Open points
