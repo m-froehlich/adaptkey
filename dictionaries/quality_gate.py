@@ -89,8 +89,16 @@
 # y'all on the bar (rank <= 5; the Hall-class cost-1 substitution neighbours stay ahead of the
 # INDEL-apostrophe surface - the documented residual, the D-571 dont->don't chip-first does not
 # replicate inside the -all rhyme family).
+#
+# D-688 (Dictionary Word Forms): when a sibling `forms.tsv` sits next to the dict.tsv under review, the gate also checks the
+# form layer (the format is documented in word_forms.py):
+#   - FORMAT: the file reads without error; every pattern and bundle reference resolves.
+#   - UNKNOWN FEATURES (must be 0): a feature is known when extract_forms.py or the language's forms_config.json names it.
+#   - LEMMA CONTRADICTIONS (must be 0): a word's `lemma` link must be the lemma of one of its lexemes. Words the form layer
+#     does not know are fine. A deliberate deviation is listed in `forms_exceptions.tsv` (word, lemma, reason).
 
 
+import json
 import sys
 import os
 import re
@@ -184,6 +192,39 @@ def confusables_checks(dict_path):
     residual = [f for f in silent if f[1].casefold() not in blacklist]
     return residual, len(findings)
 
+
+
+def forms_checks(dict_path, rows, forms_path=None):
+    """Returns (lexeme count, format error, unknown features, contradicting rows), or None without a form layer."""
+    folder = os.path.dirname(os.path.abspath(dict_path))
+    forms_path = forms_path or os.path.join(folder, "forms.tsv")
+    if not os.path.exists(forms_path):
+        return None
+    import extract_forms
+    import word_forms
+    try:
+        forms = word_forms.read(forms_path)
+    except ValueError as error:
+        return 0, str(error), [], []
+    known = set(extract_forms.ORDER) | set(extract_forms.TAG_MARKS.values()) | {"PLONLY"}
+    config_path = os.path.join(folder, "forms_config.json")
+    if os.path.exists(config_path):
+        with open(config_path, encoding="utf-8") as f:
+            known |= extract_forms.config_features(json.load(f))
+    used = {feature for bundles in forms.bundles for b in bundles for feature in b.split(";")}
+    used |= {feature for lexeme in forms.lexemes for feature in lexeme[3].split(";") if feature}
+    exceptions = set()
+    exceptions_path = os.path.join(folder, "forms_exceptions.tsv")
+    if os.path.exists(exceptions_path):
+        with open(exceptions_path, encoding="utf-8") as f:
+            exceptions = {tuple(line.split("\t")[:2]) for line in f if line.strip() and not line.startswith("#")}
+    contradictions = []
+    for word, _, _, lemma in rows:
+        if lemma and (word, lemma) not in exceptions:
+            lemmas = {forms.lemma(lexeme).lower() for lexeme in forms.lexemes_of(word)}
+            if lemmas and lemma.lower() not in lemmas:
+                contradictions.append((word, lemma, sorted(lemmas)))
+    return len(forms.lexemes), None, sorted(used - known), contradictions
 
 
 def _bigram_key_ok(word):
@@ -286,6 +327,10 @@ def main(path, capitalises_nouns=False, lang_en=False):
         c_residual, c_total = confusables_checks(path)
 
 
+    # D-688: the form layer (runs whenever forms.tsv sits next to the dict under review)
+    forms_result = forms_checks(path, rows)
+    forms_ok = forms_result is None or not any(forms_result[1:])
+
     print(f"Total rows: {len(rows)}")
     print(f"Case-insensitive duplicates (must be 0): {len(dupes)}")
     if dupes:
@@ -345,14 +390,23 @@ def main(path, capitalises_nouns=False, lang_en=False):
         if c_residual:
             for score, risky, rf, safe, sf in c_residual[:10]:
                 print(f"  sample: {score:.3f} {risky}({rf}) -> {safe}({sf})")
-
+    if forms_result is not None:
+        f_lexemes, f_error, f_unknown, f_contradictions = forms_result
+        print(f"Word families reviewed (D-688 form layer): {f_lexemes}")
+        print(f"Form layer format: {f_error or 'OK'}")
+        print(f"Unknown form features (must be 0, D-688): {len(f_unknown)}")
+        if f_unknown:
+            print("  sample:", f_unknown[:10])
+        print(f"Lemma links contradicting the form layer (must be 0, D-688): {len(f_contradictions)}")
+        if f_contradictions:
+            print("  sample:", f_contradictions[:10])
 
     ok = (not dupes and not non_positive and not orphaned_lemma and not bare_noun
           and not artefacts and not contraction_holes and not colloquial_holes
           and not markup_artefacts and not nontypable
           and not german_artefacts and not lowercase_bare_noun
           and not b_orphans and not b_non_alpha and not b_leakage
-          and not c_residual)
+          and not c_residual and forms_ok)
     print("QUALITY GATE:", "PASS" if ok else "FAIL")
     return 0 if ok else 1
 

@@ -29,3 +29,6 @@ dictionaries/*/*.jsonl
 # row count. Kept locally only (regenerate from the Russian corpus pipeline if needed); the already-committed
 # language-packs/adaptkey-lang-ru.zip ships the same data compressed (49.7 MB) and is unaffected.
 dictionaries/ru/bigram.tsv
+
+# D-688: compressed raw source dumps for the word-form extraction (hundreds of MB each, one folder per language).
+dictionaries/dumps/

@@ -1,0 +1,130 @@
+{
+    "dump": "de-extract.jsonl.gz",
+    "source": "https://kaikki.org/dictionary/downloads/de/de-extract.jsonl.gz",
+    "lang_code": "de",
+    "pos": {
+        "noun": "N",
+        "name": "PROPN",
+        "adj": "ADJ",
+        "verb": "V",
+        "pron": "PRO",
+        "det": "DET",
+        "num": "NUM"
+    },
+    "ignore_tags": [
+        "active", "auxiliary", "auxiliary verb", "separable", "inseparable", "regular", "irregular", "transitive",
+        "intransitive", "reflexive", "subordinate-clause", "main-clause",
+        "verb", "impersonal"
+    ],
+    "drop_tags": [
+        "abbreviation", "alternative", "variant", "symbol", "diminutive", "augmentative", "affective", "perfect",
+        "pluperfect", "future-i", "future-ii", "processual-passive", "statal-passive", "statal-reflexive", "honorific",
+        "gerundive", "Switzerland", "Liechtenstein", "Swiss Standard German", "Austrian German", "possessive", "pronoun"
+    ],
+    "combine_tags": [
+        [["participle", "perfect", "passive"], "PTCP;PST"],
+        [["participle", "perfect"], "PTCP;PST"],
+        [["participle-2", "perfect"], "PTCP;PST"],
+        [["participle", "present"], "PTCP;PRS"],
+        [["infinitive", "extended"], "NFIN;ZU"],
+        [["infinitive", "not-extended"], "NFIN"],
+        [["infinitive", "present"], "NFIN"],
+        [["subjunctive-i", "present"], "SBJV;PRS"],
+        [["subjunctive-ii", "past"], "SBJV;PST"],
+        [["subjunctive-ii"], "SBJV;PST"]
+    ],
+    "raw_tags": {
+        "starke Deklination ohne Artikel": "STR",
+        "schwache Deklination mit bestimmtem Artikel": "WEAK",
+        "gemischte Deklination (mit Possessivpronomen, »kein«, …)": "MIX",
+        "attributiv (vor Substantiv)": "ATTR",
+        "nicht attributiv, ohne Artikel": "SUBST",
+        "nicht attributiv, mit Artikel": "SUBST;WEAK",
+        "starker Plural": "STR;PL",
+        "schwacher Plural": "WEAK;PL"
+    },
+    "pronouns": {
+        "ich": "1;SG",
+        "du": "2;SG",
+        "er": "3;SG",
+        "wir": "1;PL",
+        "ihr": "2;PL"
+    },
+    "titles": {
+        "Artikel": "ART",
+        "Personalpronomen": "PERS",
+        "Relativpronomen": "REL",
+        "Demonstrativpronomen": "DEM",
+        "Possessivpronomen": "PSS",
+        "Interrogativpronomen": "INT",
+        "Indefinitpronomen": "INDF",
+        "Reflexivpronomen": "REFL"
+    },
+    "one_lemma_per_paradigm": ["PRO", "DET"],
+    "lexeme_features": {
+        "DET": {
+            "der": "DEF;GOV.WEAK",
+            "ein": "INDF;GOV.MIX"
+        },
+        "PRO": {
+            "dieser": "GOV.WEAK",
+            "jener": "GOV.WEAK",
+            "jeder": "GOV.WEAK",
+            "jedweder": "GOV.WEAK",
+            "jeglicher": "GOV.WEAK",
+            "welcher": "GOV.WEAK",
+            "derselbe": "GOV.WEAK",
+            "derjenige": "GOV.WEAK",
+            "aller": "GOV.WEAK",
+            "kein": "GOV.MIX",
+            "mein": "GOV.MIX",
+            "dein": "GOV.MIX",
+            "sein": "GOV.MIX",
+            "ihr": "GOV.MIX",
+            "unser": "GOV.MIX",
+            "euer": "GOV.MIX"
+        }
+    },
+    "rules": {
+        "N": {
+            "required": [["case", "number"]],
+            "inherent_gender": true,
+            "strip_prefixes": ["der", "die", "das", "des", "dem", "den", "(der)", "(die)", "(das)", "(des)", "(dem)", "(den)", "ein", "eine", "eines", "einer", "einem", "einen", "keine", "keiner", "keinen"]
+        },
+        "PROPN": {
+            "required": [["case", "number"]],
+            "inherent_gender": true,
+            "strip_prefixes": ["der", "die", "das", "des", "dem", "den", "(der)", "(die)", "(das)", "(des)", "(dem)", "(den)", "ein", "eine", "eines", "einer", "einem", "einen", "keine", "keiner", "keinen"]
+        },
+        "ADJ": {
+            "required": [["degree", "case", "number", "type"], ["degree", "predicative"]],
+            "strip_prefixes": ["er ist", "sie ist", "es ist", "sie sind", "der", "die", "das", "des", "dem", "den", "ein", "eine", "eines", "einer", "einem", "einen", "keine", "keiner", "keinen"],
+            "defaults": [
+                [["degree"], ["case", "predicative"], ["PRED"]]
+            ],
+            "normalise": [
+                [["PRED"], ["SG", "PL", "MASC", "FEM", "NEUT"], []]
+            ]
+        },
+        "V": {
+            "required": [["person", "number", "tense", "mood"], ["nonfinite"], ["imperative", "number"]],
+            "strip_prefixes": ["sich", "ich", "du", "er/sie/es", "wir", "ihr", "sie", "es"],
+            "defaults": [
+                [["tense"], ["mood", "nonfinite"], ["IND"]]
+            ],
+            "normalise": [
+                [["IMP"], ["PRS"], ["2"]]
+            ]
+        },
+        "PRO": {
+            "required": [["case"]]
+        },
+        "DET": {
+            "required": [["case"]]
+        },
+        "NUM": {
+            "required": [["case"]],
+            "strip_prefixes": ["der", "die", "das", "des", "dem", "den", "ein", "eine", "eines", "einer", "einem", "einen", "keine", "keiner", "keinen"]
+        }
+    }
+}
