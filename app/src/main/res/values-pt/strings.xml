@@ -185,6 +185,8 @@
     <string name="pref_current_value">Atualmente: %1$s</string>
     <string name="d389_title">Esquecer palavras sem uso</string>
     <string name="d389_summary">Por quanto tempo uma palavra aprendida pode ficar sem uso antes de ser desaprendida automaticamente. Usá-la de novo zera a contagem.</string>
+    <string name="d691_thorough_stock_cleanup_title">Remover a fundo os duplicados do dicionário</string>
+    <string name="d691_thorough_stock_cleanup_summary">Após uma atualização do dicionário, remove também as palavras aprendidas que este escreve ou classifica de outra forma. Os nomes próprios ficam.</string>
     <string name="d389_window_early">1 mês</string>
     <string name="d389_window_medium">4 meses</string>
     <string name="d389_window_late">1 ano</string>

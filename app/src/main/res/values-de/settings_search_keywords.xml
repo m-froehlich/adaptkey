@@ -23,6 +23,7 @@
         <item>c05_blacklist|sperren, blockieren, ignorieren, ausschließen, Sperrliste, Wörter</item>
         <item>d177_learned_words|Wörterbuch, eigenes Wörterbuch, Benutzerwörterbuch, Wortschatz, entfernen, löschen, Wörter</item>
         <item>d389_learned_word_expiry_window|ablaufen, vergessen, verlernen, aufräumen, alte Wörter</item>
+        <item>d691_thorough_stock_cleanup|Duplikate, aufräumen, löschen, gelernte Wörter, Wörterbuch-Update</item>
         <item>d177_pending_blacklist_expiry_days|vergessen, entfernte Wörter, wieder lernen, Tage</item>
         <item>d142_credentials|Anmeldung, Login, Benutzername, E-Mail, Konten, automatisch ausfüllen</item>
         <item>d224_save_credentials|Anmeldung, Login, Benutzername, E-Mail, merken, speichern</item>

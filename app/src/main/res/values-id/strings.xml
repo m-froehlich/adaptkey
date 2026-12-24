@@ -185,6 +185,8 @@
     <string name="pref_current_value">Saat ini: %1$s</string>
     <string name="d389_title">Lupakan kata yang tidak terpakai</string>
     <string name="d389_summary">Berapa lama kata yang dipelajari boleh tidak terpakai sebelum otomatis dilupakan. Menggunakannya lagi mengatur ulang waktunya.</string>
+    <string name="d691_thorough_stock_cleanup_title">Hapus duplikat kamus secara menyeluruh</string>
+    <string name="d691_thorough_stock_cleanup_summary">Setelah kamus diperbarui, juga menghapus kata yang dipelajari yang dieja atau dikategorikan berbeda oleh kamus. Nama diri tetap ada.</string>
     <string name="d389_window_early">1 bulan</string>
     <string name="d389_window_medium">4 bulan</string>
     <string name="d389_window_late">1 tahun</string>

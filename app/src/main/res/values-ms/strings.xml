@@ -185,6 +185,8 @@
     <string name="pref_current_value">Pada masa ini: %1$s</string>
     <string name="d389_title">Lupakan perkataan yang tidak digunakan</string>
     <string name="d389_summary">Berapa lama perkataan yang dipelajari boleh tidak digunakan sebelum dilupakan secara automatik. Menggunakannya semula menetapkan semula jam.</string>
+    <string name="d691_thorough_stock_cleanup_title">Buang pendua kamus dengan teliti</string>
+    <string name="d691_thorough_stock_cleanup_summary">Selepas kamus dikemas kini, turut membuang perkataan yang dipelajari yang dieja atau dikategorikan berbeza oleh kamus. Nama khas dikekalkan.</string>
     <string name="d389_window_early">1 bulan</string>
     <string name="d389_window_medium">4 bulan</string>
     <string name="d389_window_late">1 tahun</string>

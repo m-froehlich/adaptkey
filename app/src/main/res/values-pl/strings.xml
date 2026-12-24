@@ -185,6 +185,8 @@
     <string name="pref_current_value">Obecnie: %1$s</string>
     <string name="d389_title">Zapominanie nieużywanych wyrazów</string>
     <string name="d389_summary">Jak długo nauczony wyraz może pozostać nieużywany, zanim zostanie automatycznie oduczony. Ponowne użycie zeruje licznik.</string>
+    <string name="d691_thorough_stock_cleanup_title">Dokładnie usuwaj duplikaty słownika</string>
+    <string name="d691_thorough_stock_cleanup_summary">Po aktualizacji słownika usuwa także nauczone wyrazy, które słownik zapisuje lub klasyfikuje inaczej. Nazwy własne pozostają.</string>
     <string name="d389_window_early">1 miesiąc</string>
     <string name="d389_window_medium">4 miesiące</string>
     <string name="d389_window_late">1 rok</string>

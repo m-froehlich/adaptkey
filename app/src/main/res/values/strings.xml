@@ -255,6 +255,8 @@
 
     <string name="d389_title">Forget unused words</string>
     <string name="d389_summary">How long a learned word may go unused before it is automatically un-learned. Using it again resets the clock.</string>
+    <string name="d691_thorough_stock_cleanup_title">Remove stock duplicates thoroughly</string>
+    <string name="d691_thorough_stock_cleanup_summary">After a dictionary update, also removes learned words that the stock dictionary spells or categorises differently. Names stay.</string>
     <string name="d389_window_early">1 month</string>
     <string name="d389_window_medium">4 months</string>
     <string name="d389_window_late">1 year</string>

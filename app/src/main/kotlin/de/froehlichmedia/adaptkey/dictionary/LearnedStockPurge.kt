@@ -6,16 +6,17 @@ package de.froehlichmedia.adaptkey.dictionary
 import android.content.Context
 import android.util.Log
 import de.froehlichmedia.adaptkey.diagnostics.DiagnosticLog
+import de.froehlichmedia.adaptkey.settings.SettingsStore
 
 /**
  * D-639: the learned-words stock purge - one pass over one language's store, deleting every learned
- * word row whose surface the (freshly reseeded) bundled dictionary now knows EXACTLY, resetting those
+ * word row the (freshly reseeded) bundled dictionary now covers ([StockPurgeRule]), resetting those
  * words' pending counts, and logging one X-01 diagnostic line with the cleaned count. Runs at the two
  * dictionary-install occasions ([DictionaryLoader.loadStores]'s bundled reseed and installed-pack reseed
  * branches) - "sofort" per the feature's own call, not calendar-throttled like the D-389 daily sweeps.
  *
  * The deletion criteria and the survivors live in [SqliteDictionaryStore.purgeLearnedCoveredByBundled]
- * (exact surface match, casing overrides survive, `user_edited` rows with other categories survive, bigram/trigram rows and the
+ * and [StockPurgeRule] (the user's setting decides whether differing entries go as well; bigram/trigram rows and the
  * blacklists untouched). This object adds the two store-external halves the store itself cannot reach:
  * the [PendingLearnStore] reset (a separate prefs file, no longer-promotable counts for now-bundled words
  * would otherwise linger until their D-607 expiry) and the X-01 line.
@@ -46,7 +47,9 @@ object LearnedStockPurge {
      * @return the purged words' keys (lower-cased), in no particular order
      */
     fun sweep(context: Context, store: SqliteDictionaryStore): List<String> {
-        val purged = store.purgeLearnedCoveredByBundled()
+        val thorough = SettingsStore.prefs(context)
+            .getBoolean(SettingsStore.KEY_THOROUGH_STOCK_CLEANUP, SettingsStore.DEF_THOROUGH_STOCK_CLEANUP)
+        val purged = store.purgeLearnedCoveredByBundled(thorough)
         purged.forEach { PendingLearnStore.clear(context, it) }
         // D-178 precedent: diagnostic yes, UI no. Same gate as the service's diag(): in a debuggable
         // build logcat stays on without the recording toggle, a release build only writes (and records)

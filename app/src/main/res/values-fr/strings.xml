@@ -185,6 +185,8 @@
     <string name="pref_current_value">Actuellement : %1$s</string>
     <string name="d389_title">Oublier les mots inutilisés</string>
     <string name="d389_summary">Durée pendant laquelle un mot appris peut rester inutilisé avant d\'être désappris automatiquement. Le réutiliser remet le compteur à zéro.</string>
+    <string name="d691_thorough_stock_cleanup_title">Supprimer à fond les doublons du dictionnaire</string>
+    <string name="d691_thorough_stock_cleanup_summary">Après une mise à jour du dictionnaire, supprime aussi les mots appris qu’il écrit ou classe autrement. Les noms propres restent.</string>
     <string name="d389_window_early">1 mois</string>
     <string name="d389_window_medium">4 mois</string>
     <string name="d389_window_late">1 an</string>

@@ -185,6 +185,8 @@
     <string name="pref_current_value">Hozir: %1$s</string>
     <string name="d389_title">Ishlatilmagan so‘zlarni unutish</string>
     <string name="d389_summary">O‘rganilgan so‘z avtomatik unutilishidan oldin qancha vaqt ishlatilmasdan qolishi mumkin. Qayta ishlatish hisoblagichni nolga tushiradi.</string>
+    <string name="d691_thorough_stock_cleanup_title">Lugʻatdagi takrorlarni toʻliq oʻchirish</string>
+    <string name="d691_thorough_stock_cleanup_summary">Lugʻat yangilangach, lugʻatda boshqacha yozilgan yoki boshqa turkumga kiritilgan oʻrganilgan soʻzlarni ham oʻchiradi. Atoqli otlar qoladi.</string>
     <string name="d389_window_early">1 oy</string>
     <string name="d389_window_medium">4 oy</string>
     <string name="d389_window_late">1 yil</string>

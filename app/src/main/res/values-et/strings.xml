@@ -185,6 +185,8 @@
     <string name="pref_current_value">Praegu: %1$s</string>
     <string name="d389_title">Unusta kasutamata sõnad</string>
     <string name="d389_summary">Kui kaua võib õpitud sõna olla kasutamata, enne kui see automaatselt maha õpitakse. Uuesti kasutamine lähtestab kella.</string>
+    <string name="d691_thorough_stock_cleanup_title">Eemalda sõnastiku duplikaadid põhjalikult</string>
+    <string name="d691_thorough_stock_cleanup_summary">Pärast sõnastiku uuendamist eemaldab ka õpitud sõnad, mida sõnastik kirjutab või liigitab teisiti. Pärisnimed jäävad alles.</string>
     <string name="d389_window_early">1 kuu</string>
     <string name="d389_window_medium">4 kuud</string>
     <string name="d389_window_late">1 aasta</string>

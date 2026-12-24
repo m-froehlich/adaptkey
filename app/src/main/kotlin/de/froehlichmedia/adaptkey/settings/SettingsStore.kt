@@ -158,6 +158,7 @@ object SettingsStore {
     // that switches to the system's voice input. Hidden and dead at runtime while a password field is
     // focused (the service resolves that; the stored value stays as-is).
     const val KEY_ENTER_DICTATION = "d686_enter_dictation"
+    const val KEY_THOROUGH_STOCK_CLEANUP = "d691_thorough_stock_cleanup"
     
     // D-636: whether the keys' corner long-press glyphs are drawn. Draw-only - the popup is unaffected.
     const val KEY_ALT_HINTS_VISIBLE = "d636_alt_hints_visible"
@@ -284,6 +285,10 @@ object SettingsStore {
     /** Default stored boolean for the D-555 bottom-row emoji-key toggle (on - default-on per the plan). */
     const val DEF_SHOW_BOTTOM_ROW_EMOJI_KEY = true
     const val DEF_ENTER_DICTATION = true
+    
+    // D-691: meant to become true with the release after the one that introduces it, so that the user can turn it off before.
+    // The XML default in settings_dictionary.xml must follow.
+    const val DEF_THOROUGH_STOCK_CLEANUP = false
     
     /** Default for [KEY_ALT_HINTS_VISIBLE] (on - today's behaviour, D-636). */
     const val DEF_ALT_HINTS_VISIBLE = true
@@ -654,6 +659,7 @@ object SettingsStore {
     private val EXPORT_SETTINGS_KEY_ORDER: List<String> = listOf(
         KEY_PENDING_BLACKLIST_EXPIRY_DAYS,
         KEY_LEARNED_WORD_EXPIRY_WINDOW,
+        KEY_THOROUGH_STOCK_CLEANUP,
         KEY_SAVE_CREDENTIALS,
         KEY_CONTACTS_SUGGESTIONS_ENABLED,
         KEY_CONTACT_NAMES_ENABLED,

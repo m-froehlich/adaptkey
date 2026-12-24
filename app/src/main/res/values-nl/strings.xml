@@ -185,6 +185,8 @@
     <string name="pref_current_value">Nu: %1$s</string>
     <string name="d389_title">Ongebruikte woorden vergeten</string>
     <string name="d389_summary">Hoe lang een geleerd woord ongebruikt mag blijven voordat het automatisch wordt afgeleerd. Het opnieuw gebruiken zet de teller terug.</string>
+    <string name="d691_thorough_stock_cleanup_title">Woordenboekduplicaten grondig verwijderen</string>
+    <string name="d691_thorough_stock_cleanup_summary">Verwijdert na een woordenboekupdate ook geleerde woorden die het woordenboek anders schrijft of indeelt. Eigennamen blijven.</string>
     <string name="d389_window_early">1 maand</string>
     <string name="d389_window_medium">4 maanden</string>
     <string name="d389_window_late">1 jaar</string>

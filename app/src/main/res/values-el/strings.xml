@@ -200,6 +200,8 @@
 
     <string name="d389_title">Ξέχασμα αχρησιμοποίητων λέξεων</string>
     <string name="d389_summary">Πόσο καιρό μπορεί να μείνει αχρησιμοποίητη μια λέξη πριν ξεμαθευτεί αυτόματα. Η εκ νέου χρήση επαναφέρει το ρολόι.</string>
+    <string name="d691_thorough_stock_cleanup_title">Πλήρης αφαίρεση διπλότυπων λεξικού</string>
+    <string name="d691_thorough_stock_cleanup_summary">Μετά από ενημέρωση του λεξικού αφαιρεί και λέξεις που έμαθε το πληκτρολόγιο και το λεξικό τις γράφει ή τις κατατάσσει διαφορετικά. Τα κύρια ονόματα παραμένουν.</string>
     <string name="d389_window_early">1 μήνας</string>
     <string name="d389_window_medium">4 μήνες</string>
     <string name="d389_window_late">1 χρόνος</string>

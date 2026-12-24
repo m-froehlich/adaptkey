@@ -4,6 +4,7 @@
 package de.froehlichmedia.adaptkey.dictionary
 
 import de.froehlichmedia.adaptkey.suggestion.Umlaut
+import de.froehlichmedia.adaptkey.settings.SettingsStore
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
@@ -1126,17 +1127,17 @@ class SqliteDictionaryStoreRoboTest {
     }
     
     @Test
-    fun purgeLearnedCoveredByBundledKeepsACasingOverrideAndReadsStockTags() {
+    fun purgeLearnedCoveredByBundledDeletesAFirstLetterVariantAndReadsStockTags() {
         val store = store("stock-purge-casing.db")
         store.putWord(WordEntry("hund", 3L, setOf(PartOfSpeech.NOUN)))
-        // D-264: the capitalised override is a different surface than the stock "hund" - never purged.
+        // D-691: only the first letter differs, and nobody chose that deliberately.
         store.learn("Hund", "der")
         
         assertEquals(setOf(PartOfSpeech.NOUN), store.bundledPartsOfSpeechOf("hund"))
         assertNull(store.bundledPartsOfSpeechOf("flauschbeere"))
         
-        assertTrue(store.purgeLearnedCoveredByBundled().isEmpty())
-        assertEquals("Hund", store.learnedCasingOf("hund"))
+        assertEquals(listOf("hund"), store.purgeLearnedCoveredByBundled())
+        assertNull(store.learnedCasingOf("hund"))
         store.close()
     }
     
@@ -1210,17 +1211,32 @@ class SqliteDictionaryStoreRoboTest {
     }
     
     @Test
-    fun d547CasingOverrideSurvivesThePurgeWithItsBundledReadings() {
+    fun d547CasingOverrideSurvivesThePurgeOnceConfirmedWithItsBundledReadings() {
         val store = store("stock-purge-d547.db")
         store.putWord(WordEntry("jetzt", 5L, setOf(PartOfSpeech.OTHER)))
         
         store.learn("Jetzt", null, seedFrequency = 3L, categoryHint = PartOfSpeech.NOUN)
         
-        // D-547: the fresh override entry carries the stock readings alongside the hint, and D-264 keeps
-        // it - D-639's exact-surface match never sees it ("Jetzt" != "jetzt").
-        store.purgeLearnedCoveredByBundled()
+        // D-547: the fresh override entry carries the stock readings alongside the hint. D-691: it only survives the purge
+        // because the user saved it, and not in thorough mode.
+        store.markLearnedUserEdited("Jetzt")
+        assertTrue(store.purgeLearnedCoveredByBundled().isEmpty())
         assertEquals("Jetzt", store.learnedCasingOf("jetzt"))
         assertEquals(setOf(PartOfSpeech.NOUN, PartOfSpeech.OTHER), store.partsOfSpeech("jetzt"))
+        assertEquals(listOf("jetzt"), store.purgeLearnedCoveredByBundled(thorough = true))
+        store.close()
+    }
+    
+    @Test
+    fun stockPurgeSweepFollowsTheThoroughSetting() {
+        val context = RuntimeEnvironment.getApplication()
+        val store = store("stock-purge-setting.db")
+        store.putWord(WordEntry("Tk", 3L, setOf(PartOfSpeech.NOUN)))
+        store.learn("TK", "die")
+        
+        assertTrue("off by default", LearnedStockPurge.sweep(context, store).isEmpty())
+        SettingsStore.prefs(context).edit().putBoolean(SettingsStore.KEY_THOROUGH_STOCK_CLEANUP, true).commit()
+        assertEquals(listOf("tk"), LearnedStockPurge.sweep(context, store))
         store.close()
     }
     

@@ -185,6 +185,8 @@
     <string name="pref_current_value">Тренутно: %1$s</string>
     <string name="d389_title">Заборави некоришћене речи</string>
     <string name="d389_summary">Колико дуго научена реч сме остати некоришћена пре него што се аутоматски одучи. Поновно коришћење враћа сат на почетак.</string>
+    <string name="d691_thorough_stock_cleanup_title">Темељно уклони дупликате из речника</string>
+    <string name="d691_thorough_stock_cleanup_summary">Након ажурирања речника уклања и научене речи које речник другачије пише или сврстава. Властита имена остају.</string>
     <string name="d389_window_early">1 месец</string>
     <string name="d389_window_medium">4 месеца</string>
     <string name="d389_window_late">1 година</string>

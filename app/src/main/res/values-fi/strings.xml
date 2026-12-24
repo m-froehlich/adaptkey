@@ -185,6 +185,8 @@
     <string name="pref_current_value">Tällä hetkellä: %1$s</string>
     <string name="d389_title">Unohda käyttämättömät sanat</string>
     <string name="d389_summary">Kuinka pitkään opittu sana voi olla käyttämättä, ennen kuin se opitaan automaattisesti pois. Sen käyttäminen uudelleen nollaa kellon.</string>
+    <string name="d691_thorough_stock_cleanup_title">Poista sanakirjan kaksoiskappaleet perusteellisesti</string>
+    <string name="d691_thorough_stock_cleanup_summary">Poistaa sanakirjan päivityksen jälkeen myös opitut sanat, jotka sanakirja kirjoittaa tai luokittelee toisin. Erisnimet säilyvät.</string>
     <string name="d389_window_early">1 kuukausi</string>
     <string name="d389_window_medium">4 kuukautta</string>
     <string name="d389_window_late">1 vuosi</string>

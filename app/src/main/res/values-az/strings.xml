@@ -185,6 +185,8 @@
     <string name="pref_current_value">İndi: %1$s</string>
     <string name="d389_title">İstifadə edilməyən sözləri unut</string>
     <string name="d389_summary">Öyrənilmiş sözün avtomatik unudulmazdan əvvəl nə qədər istifadəsiz qala biləcəyi. Yenidən istifadə saatı sıfırlayır.</string>
+    <string name="d691_thorough_stock_cleanup_title">Lüğətdəki təkrarları tam sil</string>
+    <string name="d691_thorough_stock_cleanup_summary">Lüğət yeniləndikdən sonra lüğətdə fərqli yazılan və ya fərqli kateqoriyada olan öyrənilmiş sözləri də silir. Xüsusi adlar qalır.</string>
     <string name="d389_window_early">1 ay</string>
     <string name="d389_window_medium">4 ay</string>
     <string name="d389_window_late">1 il</string>

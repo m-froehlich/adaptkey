@@ -25,6 +25,7 @@
         <item>c05_blacklist|block, banned, ignore, exclude, blocklist, words</item>
         <item>d177_learned_words|dictionary, personal dictionary, user dictionary, vocabulary, remove, delete, words</item>
         <item>d389_learned_word_expiry_window|expire, forget, unlearn, cleanup, old words</item>
+        <item>d691_thorough_stock_cleanup|duplicates, clean up, delete, learned words, dictionary update</item>
         <item>d177_pending_blacklist_expiry_days|forget, removed words, relearn, days</item>
         <item>d142_credentials|login, username, email, accounts, autofill</item>
         <item>d224_save_credentials|login, username, email, autofill, remember</item>

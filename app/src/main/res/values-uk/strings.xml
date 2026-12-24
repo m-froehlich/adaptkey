@@ -185,6 +185,8 @@
     <string name="pref_current_value">Зараз: %1$s</string>
     <string name="d389_title">Забувати невикористані слова</string>
     <string name="d389_summary">Як довго запам’ятане слово може не використовуватися, перш ніж буде автоматично забуте. Повторне використання скидає відлік.</string>
+    <string name="d691_thorough_stock_cleanup_title">Ретельно видаляти дублікати словника</string>
+    <string name="d691_thorough_stock_cleanup_summary">Після оновлення словника видаляє й запам’ятані слова, які словник пише або класифікує інакше. Власні назви залишаються.</string>
     <string name="d389_window_early">1 місяць</string>
     <string name="d389_window_medium">4 місяці</string>
     <string name="d389_window_late">1 рік</string>

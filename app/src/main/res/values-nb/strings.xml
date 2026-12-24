@@ -185,6 +185,8 @@
     <string name="pref_current_value">Nå: %1$s</string>
     <string name="d389_title">Glem ubrukte ord</string>
     <string name="d389_summary">Hvor lenge et innlært ord kan bli liggende ubrukt før det automatisk læres av. Å bruke det igjen nullstiller klokken.</string>
+    <string name="d691_thorough_stock_cleanup_title">Fjern ordbokduplikater grundig</string>
+    <string name="d691_thorough_stock_cleanup_summary">Fjerner etter en ordbokoppdatering også innlærte ord som ordboken staver eller kategoriserer annerledes. Egennavn blir værende.</string>
     <string name="d389_window_early">1 måned</string>
     <string name="d389_window_medium">4 måneder</string>
     <string name="d389_window_late">1 år</string>

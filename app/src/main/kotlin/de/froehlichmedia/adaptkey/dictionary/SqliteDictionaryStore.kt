@@ -689,39 +689,42 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
     }
     
     /**
-     * D-639: removes every [TABLE_LEARNED] row whose surface is now EXACTLY the bundled dictionary's own -
+     * D-639/D-691: removes the [TABLE_LEARNED] rows the bundled dictionary covers, as decided by [StockPurgeRule] -
      * the recurring, version-less generalization of [purgeBundledDuplicatesFromLearned] (D-186), run at the
      * dictionary-install occasions ([DictionaryLoader.loadStores]'s two reseed branches) instead of once
-     * behind a version gate. "Exactly" is the whole point: the match compares the bundled entry's stored
-     * `word` with the learned row's `word` (both carry their real casing, the wkey folds it away), so a
-     * deliberately differently-cased override survives untouched (D-264/D-439/D-606 protection) - only the
-     * "learned it before the stock dictionary knew it" class, whose spelling the update has caught up with,
-     * is cleaned out.
+     * behind a version gate.
      *
      * Deliberately NOT touched: the bundled tables themselves (the stock entry is what the row duplicates),
      * learned bigram/trigram rows pointing at the covered wkey (the personal context keeps its value;
      * canonicalWordFor falls back to the bundled entry's surface), the blacklist and the pending-blacklist
-     * (rejections stay rejections), and any row flagged `user_edited` (the editor's own provenance mark) whose categories
-     * differ from the stock entry's (D-639's user call: what the user deliberately corrected in the Learned Words editor
-     * survives). D-691: with the same categories nothing of that correction is left to protect, so the row goes as well.
+     * (rejections stay rejections).
+     *
+     * @param thorough whether entries that differ from the stock go as well (the user's setting)
      *
      * @return the purged rows' wkeys (lower-cased), for the caller's pending-count reset
      *         ([PendingLearnStore]) - empty when nothing matched (the common case; also why this is
      *         safe to run idempotently on every reseed)
      */
-    fun purgeLearnedCoveredByBundled(): List<String> {
+    fun purgeLearnedCoveredByBundled(thorough: Boolean = false): List<String> {
         // Non-exclusive + noteWrite: same shape as every other write that must invalidate the word-row LRU
         // and the continuation memo across all instances of this database file.
         return inWriteTransaction {
             val purged = ArrayList<String>()
             db.rawQuery(
-                "SELECT l.wkey, l.user_edited, l.pos, w.pos FROM $TABLE_LEARNED l " +
-                    "JOIN $TABLE_WORDS w ON w.wkey = l.wkey AND w.word = l.word",
+                "SELECT l.wkey, l.word, l.pos, l.user_edited, w.word, w.pos FROM $TABLE_LEARNED l " +
+                    "JOIN $TABLE_WORDS w ON w.wkey = l.wkey",
                 null
             ).use { cursor ->
                 while (cursor.moveToNext()) {
-                    val userEdited = cursor.getInt(1) != 0
-                    if (!userEdited || parsePos(cursor.getString(2).orEmpty()) == parsePos(cursor.getString(3).orEmpty())) {
+                    val goes = StockPurgeRule.goes(
+                        word = cursor.getString(1),
+                        categories = parsePos(cursor.getString(2).orEmpty()),
+                        userEdited = cursor.getInt(3) != 0,
+                        stockWord = cursor.getString(4),
+                        stockCategories = parsePos(cursor.getString(5).orEmpty()),
+                        thorough = thorough
+                    )
+                    if (goes) {
                         purged.add(cursor.getString(0))
                     }
                 }

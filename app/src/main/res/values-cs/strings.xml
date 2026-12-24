@@ -185,6 +185,8 @@
     <string name="pref_current_value">Nyní: %1$s</string>
     <string name="d389_title">Zapomenout nepoužívaná slova</string>
     <string name="d389_summary">Jak dlouho může naučené slovo zůstat nepoužito, než se automaticky odnaučí. Jeho opětovné použití vynuluje čas.</string>
+    <string name="d691_thorough_stock_cleanup_title">Důkladně odstranit duplicity slovníku</string>
+    <string name="d691_thorough_stock_cleanup_summary">Po aktualizaci slovníku odstraní i naučená slova, která jsou ve slovníku jinak zapsaná nebo zařazená. Vlastní jména zůstanou.</string>
     <string name="d389_window_early">1 měsíc</string>
     <string name="d389_window_medium">4 měsíce</string>
     <string name="d389_window_late">1 rok</string>

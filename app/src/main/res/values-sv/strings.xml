@@ -185,6 +185,8 @@
     <string name="pref_current_value">Just nu: %1$s</string>
     <string name="d389_title">Glöm oanvända ord</string>
     <string name="d389_summary">Hur länge ett inlärt ord får ligga oanvänt innan det automatiskt avlärs. Att använda det igen nollställer klockan.</string>
+    <string name="d691_thorough_stock_cleanup_title">Ta bort ordboksdubbletter grundligt</string>
+    <string name="d691_thorough_stock_cleanup_summary">Tar efter en ordboksuppdatering även bort inlärda ord som ordboken stavar eller kategoriserar annorlunda. Egennamn blir kvar.</string>
     <string name="d389_window_early">1 månad</string>
     <string name="d389_window_medium">4 månader</string>
     <string name="d389_window_late">1 år</string>
