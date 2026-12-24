@@ -2,7 +2,7 @@
 
 **Status: OPEN — plan created 2026-12-24 (D-688). Discussed with the user in three rounds on the same day; the user's
 decisions are listed in §1. M1 (tools and format) and M2 (app
-foundation) are implemented, results in §5; next is M3. `llm-integration.md` (planned for 1.6.0) needs M1 to M3 of this
+foundation) are implemented, M3 (German) for the most part; results and open points in §5. `llm-integration.md` (planned for 1.6.0) needs M1 to M3 of this
 plan for its dictionary query.**
 
 ---
@@ -274,7 +274,7 @@ writing belong to that plan.
 
 ### M3 — German pilot data
 - Fix the test set and the baseline first (§7).
-- Ship `forms.tsv` in the pack: `build_zip.py`, third line of `version.txt`, `dataLevel` in the catalogue.
+- Ship `forms.tsv` in the pack: `build_zip.py` (done); third line of `version.txt` and `dataLevel` in the catalogue with M7.
 - Measure query time, import time and memory on the phone (limits in §3.2).
 - Links: add missing ones, correct wrong ones. The best lemma per word follows the more frequent reading.
 - Form layer for nouns, adjectives, determiners, pronouns and verbs, in this order.
@@ -286,6 +286,48 @@ writing belong to that plan.
   licence, not imported in bulk.
 - Run the confusables scan again after every change to `words`.
 - **Gate:** the targets of §7 are met. From here on `llm-integration.md` can work with German.
+
+**State 2026-12-24.** Data in `dictionaries/de/`: `forms.tsv`, repaired `dict.tsv`; the published pack is unchanged. Tools:
+`build_forms.py` (selection, compounds, variants, ranking), `repair_links.py`, `forms_evaluate.py`; the one-time German steps
+are in `dictionaries/de/round_d688.py`.
+
+| | before | after |
+|---|---|---|
+| Test set (1,062 questions), correct | 95.2 % | 98.6 % |
+| of these: wrong form | 2.4 % (26) | 0.4 % (4) |
+| Words with a lemma link | 83,559 | about 107,000 |
+| Dictionary words the form layer explains | not available | 154,000 of 186,897 |
+
+- **Test set:** `dictionaries/de/forms_testset.txt`. Lemmas drawn at random and stratified, plus a hard section. The answers
+  were written down by the planning session from its own knowledge, before looking at the data. **Nobody else has checked them
+  yet**; a spot check by the user is welcome.
+- **Per part of speech:** nouns of the frequency ranks 1 to 2,000 100 %, 2,000 to 9,000 97.6 %; verbs 100 %; adjectives
+  95 to 100 %; determiners, pronouns, numerals 100 %. The 4 wrong answers are comparatives of "armenisch" and inflected "rosa".
+- **Links:** 24,437 added, 4,548 changed, 663 removed. Two random samples of 130 new links each contained one mistake
+  ("leider" → "Leid", now an exception).
+- **Base forms:** 3,702 added whose inflected forms were already there ("jung", "heutig", "riesig", "edel").
+- **Hidden nouns:** 127 rows, chosen by hand out of 666 candidates ("Junge", "Stamm", "Treffen", "Gewissen"). Left out on
+  purpose: nouns next to a very frequent word ("Waren", "Sein").
+- **Compounds:** 11,287. Checked against compounds the source knows itself: 96 % of the ones it splits get gender and forms
+  right; it leaves about a third unsplit rather than guess.
+- **Ranking:** surnames and hardly used homographs come last and carry a mark ("*RARE", "SURNAME"); within a family the usual
+  form comes first.
+- **Determiners and pronouns** are in the form layer, but deliberately not in the `lemma` column, which drives autocorrect.
+- **Checks:** full app suite green with the new dictionary, quality gate passed, app and Python answer 20,000 words alike.
+
+**Open in M3:**
+1. Invented forms: 2,366 candidates in `dictionaries/de/invented_forms_d688.tsv`, waiting for the user's approval. All of
+   them have exactly the frequency the old rule scripts assigned, occur in no bigram, and are unknown to a source that knows
+   their lemma. Not on the list: regular plurals of abstract nouns ("Kindheiten") and genitives. A trial run on a copy passes
+   the quality gate.
+2. Second source for cross-checking (`german-pos-dict`), needs a download.
+3. Everyday words that are missing altogether ("Reißverschluss"), need a frequency source with a checked licence.
+4. Phone measurement of §3.2. A pack for it: `dictionaries/dumps/de/adaptkey-lang-de.zip` (not committed), version 65 with
+   data level 2, so the new app accepts it over the installed version 65.
+5. The 63 casus cases of the LLM session.
+
+**Publication:** version, catalogue and the zip in `language-packs/` stay at 65 until M7. `DeploymentPinsTest` ties the three
+together, and everything pushed to `main` reaches the users at once.
 
 ### M4 — switch today's consumers
 - "Same family" becomes "shares a lexeme" for the veto of D-404 (Learned Flooding: Three-Tier Plan), the
