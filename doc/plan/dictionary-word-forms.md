@@ -296,18 +296,32 @@ are in `dictionaries/de/round_d688.py`.
 | Test set (1,062 questions), correct | 95.2 % | 99.2 % |
 | of these: wrong form | 2.4 % (26) | 0.4 % (4) |
 | Functions agreeing with the independent second source | N 99.1, ADJ 99.0, V 98.4 % | 99.7 % each |
-| Rows in `dict.tsv` | 183,195 | 202,080 |
-| Dictionary words the form layer explains | not available | 172,052 of 202,080 |
+| Rows in `dict.tsv` | 183,195 | 207,710 |
+| Dictionary words the form layer explains | not available | 177,773 of 207,710 |
 
 The second column of the third row was measured before the second source was used in the build, so it is the independent
 figure; afterwards that source also decides which variant comes first.
 
 - **Second source:** `german-pos-dict`, read by `second_sources.py` and `de/second_source.py`, compared by `de/cross_check.py`.
-  It fills 1,900 word families Wiktionary lacks, orders variants, and marks genders it does not know as rare ("der Rolle").
-- **Vocabulary:** 17,549 words added by `de/vocabulary_d688.py`: everyday words, inflected forms such as "könntest" and
+  It fills 2,273 word families Wiktionary lacks, orders variants, and marks genders it does not know as rare ("der Rolle").
+- **Vocabulary:** 23,179 words added by `de/vocabulary_d688.py`: everyday words, inflected forms such as "könntest" and
   "bekommst", and finance, politics and IT at the user's request (`domain_words_d688.txt`). Frequencies from `wordfreq`.
   Decisions by hand are in `vocabulary_lists_d688.txt`. Left out: names, places and brands (the line of D-504 and D-610
   (Plain-Noun Noise Purge (de))), old spellings, slurs, sexual insults.
+- **Undercounted everyday words:** 4,965 raised by `de/raise_d688.py` ("hast" 127, "müde" 28, "Feierabend" 12 before), towards
+  the frequencies of `wordfreq` with weight 0.7. Nothing was lowered. `TypingComparisonTest` measures the effect on 120
+  everyday sentences written for it (`german_typing_corpus.txt`); it only runs on demand:
+
+| Everyday sentences | published 65 | new words | and raised |
+|---|---|---|---|
+| Letters until the word is among three chips | 3.91 | 3.77 | 3.59 |
+| Words found after at most three letters, of 528 | 250 | 254 | 290 |
+| Slips silently repaired, of 402 | 181 | 183 | 202 |
+| Slips silently turned into a wrong word | 36 | 35 | 32 |
+| Correct words silently changed | 5 | 1 | 0 |
+
+  The weights 0.3, 0.5 and 1 were compared too. At 1 the letters drop further, but more slips become a wrong word again. The
+  sentences also led to some corrections of the data, so the figures are slightly optimistic.
 - **"dein" was missing altogether:** D-610 (Plain-Noun Noise Purge (de)) had removed its row, tagged NOUN,OTHER. It is back, and
   its forms have realistic frequencies.
 
@@ -321,7 +335,7 @@ figure; afterwards that source also decides which variant comes first.
 - **Base forms:** 3,702 added whose inflected forms were already there ("jung", "heutig", "riesig", "edel").
 - **Hidden nouns:** 127 rows, chosen by hand out of 666 candidates ("Junge", "Stamm", "Treffen", "Gewissen"). Left out on
   purpose: nouns next to a very frequent word ("Waren", "Sein").
-- **Compounds:** 9,947. Checked against compounds the source knows itself: 96 % of the ones it splits get gender and forms
+- **Compounds:** 10,035. Checked against compounds the source knows itself: 96 % of the ones it splits get gender and forms
   right; it leaves about a third unsplit rather than guess.
 - **Ranking:** surnames and hardly used homographs come last and carry a mark ("*RARE", "SURNAME"); within a family the usual
   form comes first.
@@ -337,9 +351,6 @@ figure; afterwards that source also decides which variant comes first.
 2. The 63 casus cases of the LLM session.
 3. The user's learned words: they will provide an export from the learned-words editor. It goes into `dictionaries/dumps/`
    (ignored by Git), because it may contain private words. The user approves the selection before anything is taken over.
-4. Too low frequencies of everyday words that already existed: "müde" and "traurig" 28, "Feierabend" 12. The Wikipedia corpus
-   undercounts them; `wordfreq` could correct that. It changes suggestions and autocorrect widely, so it is a step of its own
-   with a comparison before and after.
 
 **Publication:** version, catalogue and the zip in `language-packs/` stay at 65 until M7. `DeploymentPinsTest` ties the three
 together, and everything pushed to `main` reaches the users at once.
@@ -381,6 +392,7 @@ See §6.
 - **Its result note contains:** numbers before and after, sources with licence, which ledger classes were really done, which
   are not applicable and why, and what remains uncertain.
 - **Nothing is pushed** before M7. Commits stay local.
+- **English** additionally: remove the German leftovers listed at the end of `dictionaries/en/veto_victims_whitelist.txt`.
 - **App tests after a data change** need `--rerun`: Gradle does not know that they read `dictionaries/` and otherwise reports
   the old result as successful.
 - **On Windows**, run the scripts with `PYTHONUTF8=1`. Otherwise `quality_gate.py` stops when it prints samples with
