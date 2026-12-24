@@ -53,8 +53,12 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import java.util.Locale
+import java.util.concurrent.ExecutionException
 import java.util.concurrent.Executors
 import java.util.concurrent.Future
+import java.util.concurrent.FutureTask
+import java.util.concurrent.TimeUnit
+import java.util.concurrent.TimeoutException
 import java.util.concurrent.atomic.AtomicInteger
 import kotlin.math.abs
 import de.froehlichmedia.adaptkey.capitalisation.CapitalisationContext
@@ -4565,6 +4569,7 @@ class AdaptKeyService : InputMethodService() {
         composing.setLength(0)
         // D-536: same rule as clearComposing's own - the pending glide word dies with the field.
         glidePendingCommit = null
+        glideFinalPass = null
         // D-563: same rule - the feature tip dies with the field, never resumes in the next one (the
         // shown flag is already persisted, so nothing is ever re-shown because of this).
         featureTips.onFieldFinished()
@@ -5111,6 +5116,9 @@ class AdaptKeyService : InputMethodService() {
     // an explicit chip accept), so the lifted word stays a correctable composing preview.
     private val glideExecutor = Executors.newSingleThreadExecutor()
     private var glideSessionActive = false
+    
+    // Volatile: a live pass polls it on the glide executor to abandon itself once superseded (D-690).
+    @Volatile
     private var glideGeneration = 0
     private var glideLayout: GlideKeyGeometry? = null
     private var glideCandidates: List<GlideCandidate> = emptyList()
@@ -5126,6 +5134,26 @@ class AdaptKeyService : InputMethodService() {
     private var glidePendingCommit: GlidePendingCommit? = null
     
     private data class GlidePendingCommit(val word: String, val learn: Boolean)
+    
+    /**
+     * D-690: the released stroke's definitive pass over ALL its points, while its result is still outstanding.
+     * Until then the last live pass's word is the pending one. Dropped together with the pending word, so a late
+     * result never overwrites anything; a word boundary settles it first ([finalizePendingGlideCommit]).
+     */
+    private var glideFinalPass: GlideFinalPass? = null
+    
+    /**
+     * @param task the recognition over the complete stroke
+     * @param inferredSequence the stroke's inferred letter sequence, the unknown-word fallback
+     * @param upperArmed whether Shift was armed at the release (it is spent there)
+     * @param preview the composing text at the release - a result only applies while it is unchanged
+     */
+    private class GlideFinalPass(
+        val task: FutureTask<List<GlideCandidate>>,
+        val inferredSequence: String,
+        val upperArmed: Boolean,
+        val preview: String
+    )
     
     // D-401-followup: the newline-based fallback path's own de-duplication, now that the view reports every
     // motion event rather than only the ones that changed these totals (the screen-space path needs the
@@ -5271,9 +5299,11 @@ class AdaptKeyService : InputMethodService() {
      * immediately following sentence punctuation eats the space per D-29, and D-123's suppress guard
      * keeping this commit's own reclaim echo from clearing the flag). Called at every boundary:
      * the next stroke's claim, a typed letter/digit/punctuation, Space, Enter, or the pinned
-     * candidate chip's explicit accept. No-op without a pending word.
+     * candidate chip's explicit accept. No-op without a pending word. D-690: a definitive pass still
+     * running is waited for first, at most [GLIDE_FINAL_PASS_MAX_WAIT_MS].
      */
     private fun finalizePendingGlideCommit(ic: InputConnection) {
+        glideFinalPass?.let { settleGlideFinalPass(it) }
         val pending = glidePendingCommit ?: return
         glidePendingCommit = null
         if (composing.isEmpty()) {
@@ -5325,7 +5355,7 @@ class AdaptKeyService : InputMethodService() {
         )
         glideExecutor.execute {
             val results = GlideRecognizer(store, layout, folding).candidates(
-                trace, previous, previousPrevious
+                trace, previous, previousPrevious, isCancelled = { generation != glideGeneration }
             )
             handler.post {
                 if (generation != glideGeneration || !glideSessionActive) {
@@ -5380,9 +5410,38 @@ class AdaptKeyService : InputMethodService() {
         suggestionBar?.visibility = View.VISIBLE
     }
     
+    /** Resolves the released stroke's word from [results] and parks it as pending (D-536); see [finishGlideSession]. */
+    private fun resolveGlideRelease(results: List<GlideCandidate>, inferredSequence: String, upperArmed: Boolean) {
+        val top = results.firstOrNull()
+        val word = GlideCommitPolicy.resolve(
+            top?.word, inferredSequence, composing.toString()
+        ) { candidate -> capitalisation.capitalise(candidate, contextFor(composing.toString())) }
+        // The pre-armed Shift spends itself on glide's first character exactly like on a typed one -
+        // the live-only sentence-start capitalisation (D-405) materialises here, at the only place a
+        // glide word has a "first keystroke". The same plain uppercaseChar() the CHAR handler uses.
+        var cased = word.word
+        if (cased.isNotEmpty() && cased[0].isLetter() && upperArmed && !cased[0].isUpperCase()) {
+            cased = cased[0].uppercaseChar() + cased.substring(1)
+        }
+        if (composing.isEmpty() || cased.isEmpty()) {
+            // No preview landed (yet), or the recognizer found nothing and inferred nothing.
+            diag("AdaptKeyGlide", "release: nothing pending (top=${top?.word ?: "none"} inferred=$inferredSequence)")
+            return
+        }
+        glidePendingCommit = GlidePendingCommit(cased, word.learn)
+        diag(
+            "AdaptKeyGlide",
+            "release: pending word=$cased learned=${word.learn} top=${top?.word ?: "none"} " +
+                "inferred=$inferredSequence n=${results.size}"
+        )
+        // The bar keeps exactly what the last preview pass left: the pinned candidate plus its
+        // alternates - the correctable state the user explicitly asked for.
+    }
+    
     /**
-     * D-516/G-09: the release - the plan's one definitive recognition pass (a synchronous retry
-     * here only when no live result had arrived yet; bounded, once per stroke) followed by the
+     * D-516/G-09: the release - the plan's one definitive recognition pass (D-690: always over the
+     * complete stroke, on the glide executor; the last live word stands in until
+     * [settleGlideFinalPass] applies the result) and the
      * word's resolution via [GlideCommitPolicy] (D-440's gate on the live composing text), with the
      * pre-armed Shift capitalising the first character exactly like a typed one (D-405's live-only
      * rule, materialised at the only place a glide word has a first keystroke), no autocorrect/A-01
@@ -5412,49 +5471,55 @@ class AdaptKeyService : InputMethodService() {
         }
         clearUndo()
         pendingMergeChar = null
-        var results = glideCandidates
-        var retriedSync = false
-        if (results.isEmpty()) {
-            val layout = glideLayout
-            val trace = GlideTrace.resample(points)
-            if (layout != null && trace != null) {
-                retriedSync = true
-                results = GlideRecognizer(
-                    dictionaryStore, layout, diacriticFoldingFor(activeLanguage)
-                ).candidates(trace, previousWord, previousPreviousWord)
-            }
-        }
-        val top = results.firstOrNull()
-        var word = GlideCommitPolicy.resolve(
-            top?.word, inferredSequence, composing.toString()
-        ) { candidate -> capitalisation.capitalise(candidate, contextFor(composing.toString())) }
-        // The pre-armed Shift spends itself on glide's first character exactly like on a typed one -
-        // the live-only sentence-start capitalisation (D-405) materialises here, at the only place a
-        // glide word has a "first keystroke". The same plain uppercaseChar() the CHAR handler uses.
-        var cased = word.word
-        if (cased.isNotEmpty() && cased[0].isLetter() && isUpperArmed() && !cased[0].isUpperCase()) {
-            cased = cased[0].uppercaseChar() + cased.substring(1)
-        }
+        val upperArmed = isUpperArmed()
         consumeShift()
-        if (composing.isEmpty() || cased.isEmpty()) {
-            // No preview ever landed (the stroke died before the first live pass, or the recognizer
-            // found nothing and inferred nothing) - nothing to defer.
-            diag("AdaptKeyGlide", "release: nothing pending (top=${top?.word ?: "none"} inferred=$inferredSequence syncRetry=$retriedSync)")
+        resolveGlideRelease(glideCandidates, inferredSequence, upperArmed)
+        val layout = glideLayout ?: return
+        val trace = GlideTrace.resample(points) ?: return
+        val recognizer = GlideRecognizer(dictionaryStore, layout, diacriticFoldingFor(activeLanguage))
+        val previous = previousWord
+        val previousPrevious = previousPreviousWord
+        val pass = GlideFinalPass(
+            FutureTask { recognizer.candidates(trace, previous, previousPrevious) },
+            inferredSequence, upperArmed, composing.toString()
+        )
+        glideFinalPass = pass
+        glideExecutor.execute {
+            pass.task.run()
+            handler.post { settleGlideFinalPass(pass) }
+        }
+    }
+    
+    /**
+     * D-690: applies the definitive pass of the released stroke - preview, chips and pending word follow the complete
+     * stroke. Does nothing once [pass] was dropped (Backspace, chip tap, field change) or the preview changed. A pass
+     * that finds nothing, fails or exceeds [GLIDE_FINAL_PASS_MAX_WAIT_MS] leaves the last live word pending. Only a
+     * word boundary ever waits here; the posted call finds the result ready.
+     */
+    private fun settleGlideFinalPass(pass: GlideFinalPass) {
+        if (glideFinalPass !== pass) {
+            diag("AdaptKeyGlide", "final: superseded")
             return
         }
-        glidePendingCommit = GlidePendingCommit(cased, word.learn)
+        glideFinalPass = null
+        val results = try {
+            pass.task.get(GLIDE_FINAL_PASS_MAX_WAIT_MS, TimeUnit.MILLISECONDS)
+        } catch (e: TimeoutException) {
+            diag("AdaptKeyGlide", "final: timed out")
+            emptyList()
+        } catch (e: ExecutionException) {
+            diag("AdaptKeyGlide", "final: failed ${e.cause}", warn = true)
+            emptyList()
+        }
+        if (results.isNotEmpty() && composing.toString() == pass.preview) {
+            applyGlidePreview(results)
+            resolveGlideRelease(results, pass.inferredSequence, pass.upperArmed)
+        }
         // D-623: the stroke resolved to a real word - the "mein Wisch hat funktioniert" moment,
         // whatever path later commits it (the delimiter via finalizeAndCommit or the GLIDE_CANDIDATE
         // tap). Never reachable without the glide opt-in, so the tip cannot fire for users who
         // never turned glide on.
-        maybeArmGlideTip(cased)
-        diag(
-            "AdaptKeyGlide",
-            "release: pending word=$cased learned=${word.learn} top=${top?.word ?: "none"} " +
-                "inferred=$inferredSequence n=${results.size} syncRetry=$retriedSync"
-        )
-        // The bar keeps exactly what the last preview pass left: the pinned candidate plus its
-        // alternates - the correctable state the user explicitly asked for.
+        glidePendingCommit?.let { maybeArmGlideTip(it.word) }
     }
     
     /**
@@ -6789,6 +6854,7 @@ class AdaptKeyService : InputMethodService() {
         // EDITED token (ordinary composing semantics) instead of the stored form. The ordinary single
         // delete below edits the composing preview in place.
         glidePendingCommit = null
+        glideFinalPass = null
         // D-416: the former D-262/D-406 guard here (a Backspace right after a still-pending A-12 auto-space
         // removes only that forced space, not cascading into the ordinary delete below) is gone, not merely
         // simplified - the deferred model never physically writes that space, so there is nothing to
@@ -8617,6 +8683,7 @@ class AdaptKeyService : InputMethodService() {
         // pending with the token; handleBackspace and onFinishInput clear it at their own sites
         // (one edits without clearing the buffer, the other does not run clearComposing at all).
         glidePendingCommit = null
+        glideFinalPass = null
         // §125 / D-194 / D-215: not required for correctness (composingPreviewFor/expensiveSuggestionSeq are
         // always checked against the current composing text/generation before use) but avoids leaving a
         // pointless callback scheduled for a token that no longer exists.
@@ -12997,6 +13064,9 @@ class AdaptKeyService : InputMethodService() {
         // D-516/G-09: how many glide candidates the bar shows at once - the pinned live chip plus its
         // alternates, mirroring the ordinary bar's own handful.
         private const val GLIDE_BAR_CANDIDATES = 8
+        
+        // D-690: how long a word boundary reached right after the release waits for the definitive pass.
+        private const val GLIDE_FINAL_PASS_MAX_WAIT_MS = 100L
         
         // D-401-followup (§473): how many proposals driveCursorControlServo() may make for one target point
         // before giving up on it. Only ever reached by an editor whose reported caret positions do not
