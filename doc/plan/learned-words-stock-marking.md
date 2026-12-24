@@ -35,18 +35,28 @@ The hint itself was plain text among plain text and easily overlooked.
 
 ## 4. Automatic deletion
 
-After every dictionary update the purge (D-639) deletes learned words with exactly the stock's spelling. Until now it kept every
-word that had ever been saved in the editor. The user wishes exact matches to go, so it now deletes those too when their
-categories are the same.
+After every dictionary update the purge (D-639) deletes learned words the stock dictionary has as well. `StockPurgeRule` decides.
+"Saved" means changed deliberately: saved in the editor, or the case changed by a double Shift.
 
-| Learned word | after a dictionary update |
-|---|---|
-| same spelling, never saved in the editor | deleted, whatever its categories |
-| same spelling, saved in the editor, same categories | deleted (new) |
-| same spelling, saved in the editor, other categories | kept |
-| other capitalisation | kept |
+| Learned word | normal | thorough |
+|---|---|---|
+| same spelling, never saved | deleted | deleted |
+| same spelling, saved, same categories | deleted | deleted |
+| same spelling, saved, other categories | kept | deleted |
+| only the first letter's case differs, and the stock entry offers both cases anyway | deleted | deleted |
+| only the first letter's case differs otherwise ("Vielleicht"), never saved | deleted | deleted |
+| only the first letter's case differs otherwise, saved | kept | deleted |
+| other capitals ("TK" beside "Tk") | kept | deleted |
+| a name beside an ordinary stock word ("Fröhlich" beside "fröhlich") | kept | kept |
 
-An assistant that walks through the remaining ones was considered and rejected by the user.
+- **Setting:** "Remove stock duplicates thoroughly" in the dictionary settings (`d691_thorough_stock_cleanup`). The user's idea: hardly
+  anybody looks at the learned words, so it is to be on by default.
+- **Order of release:** it starts switched **off**. A later release switches the default on: `DEF_THOROUGH_STOCK_CLEANUP`, the XML
+  default and the pin in `SettingsHierarchyRoboTest`. Android stores a switch only once it has been touched, so whoever wants to
+  keep it off must switch it on and off again before that release.
+- **Names** are only recognised by the category proper noun. A surname typed in a sentence is learned as a noun and goes, until it
+  has been typed often enough again.
+- An assistant that walks through the remaining ones was considered and rejected by the user.
 
 ## 5. Deliberately unchanged
 

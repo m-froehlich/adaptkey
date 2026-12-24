@@ -375,8 +375,18 @@ with a capital, "Cool" was a noun, "agentisch" was only OTHER.
   were raised; 31 rare, mostly foreign ones keep their capital and tags ("Vim" beside "vom").
 - Test set 99.2 %, quality gate and full app suite passed, typing comparison unchanged but for one word each way.
 
+**Readings, second round (2026-12-24, done):** the user's next findings ("Weg" as a verb, "Recht" as a name, "erhitzen" capitalised,
+"id" small) showed that single corrections do not suffice, so `casing_d688.py` now derives all categories from the sources.
+- 30,300 words with other tags. OTHER now means adverbs, pronouns, conjunctions and the like, no longer the adverbial use of
+  adjectives. Nouns behind verbs are found ("Fetzen", "Sieb", "Scheiße" were only verbs).
+- 319 spellings changed. An infinitive is only capitalised if its noun is far more common.
+- `de/readings_pins_d688.txt` holds decisions made by hand, mostly the user's. "Much" and "za" were removed.
+- 23 more invented forms removed ("gegreifbart"), of the kind approved before.
+- "habe" deliberately stays without its noun: both spellings would then take a place in the suggestions of a very common word.
+- Results unchanged: test set 99.2 %, quality gate and app suite passed, typing comparison one slip less repaired.
+
 **Test packs** (`dictionaries/dumps/de/adaptkey-lang-de.zip`, not committed) need a new version each time, otherwise the app
-answers "already current". The first two had 65, the latest has **66**. The version published in M7 must be higher than the last
+answers "already current". The first two had 65, then 66, the latest has **67**. The version published in M7 must be higher than the last
 test pack, or the user's phone would refuse it.
 
 **Publication:** version, catalogue and the zip in `language-packs/` stay at 65 until M7. `DeploymentPinsTest` ties the three

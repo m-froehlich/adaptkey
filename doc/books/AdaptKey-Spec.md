@@ -2967,8 +2967,9 @@ D-691: a word that is also in the language's stock dictionary carries a coloured
 capitalisation: a green "=" for the same entry, an orange "!" for other categories, an orange "→ Weg" for a word the
 stock spells with another capitalisation. The edit dialog explains the mark in the same colour, and each category that
 differs from the stock entry is orange with a "≠". A third sort order, "In stock first", lists these words at the top.
-After a dictionary update, learned words that match the stock entry exactly are deleted, now also those once saved in the
-editor; only an edited word with other categories and a word with another capitalisation stay.
+After a dictionary update, learned words are deleted that match the stock entry exactly or differ only in the case of the first
+letter; deliberate changes with an effect, other capitals ("TK") and names stay. The setting "Remove stock duplicates
+thoroughly" (default off for now) also deletes entries the stock spells or categorises differently; names always stay.
 
 ### W-02 - Variable Learn-Promotion Threshold
 A word is ordinarily promoted from "pending" to permanently learned after 2 uncorrected occurrences. A token
