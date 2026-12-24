@@ -33,8 +33,21 @@ The hint itself was plain text among plain text and easily overlooked.
 - Three new texts in all 32 interface languages. The translations have not been checked by native speakers.
 - Tests: `StockRelationTest`, `LearnedWordsActivityRoboTest`.
 
-## 4. Deliberately unchanged
+## 4. Automatic deletion
 
-- Nothing is deleted automatically that was not before. The purge still keeps rows saved in the editor and other
-  capitalisations.
+After every dictionary update the purge (D-639) deletes learned words with exactly the stock's spelling. Until now it kept every
+word that had ever been saved in the editor. The user wishes exact matches to go, so it now deletes those too when their
+categories are the same.
+
+| Learned word | after a dictionary update |
+|---|---|
+| same spelling, never saved in the editor | deleted, whatever its categories |
+| same spelling, saved in the editor, same categories | deleted (new) |
+| same spelling, saved in the editor, other categories | kept |
+| other capitalisation | kept |
+
+An assistant that walks through the remaining ones was considered and rejected by the user.
+
+## 5. Deliberately unchanged
+
 - Words linked to a base form are still not listed on their own (D-404), so they show no mark either.
