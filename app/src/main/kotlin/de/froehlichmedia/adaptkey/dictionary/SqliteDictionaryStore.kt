@@ -701,8 +701,9 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
      * Deliberately NOT touched: the bundled tables themselves (the stock entry is what the row duplicates),
      * learned bigram/trigram rows pointing at the covered wkey (the personal context keeps its value;
      * canonicalWordFor falls back to the bundled entry's surface), the blacklist and the pending-blacklist
-     * (rejections stay rejections), and any row flagged `user_edited` (the editor's own provenance mark,
-     * D-639's user call: what the user deliberately corrected in the Learned Words editor survives).
+     * (rejections stay rejections), and any row flagged `user_edited` (the editor's own provenance mark) whose categories
+     * differ from the stock entry's (D-639's user call: what the user deliberately corrected in the Learned Words editor
+     * survives). D-691: with the same categories nothing of that correction is left to protect, so the row goes as well.
      *
      * @return the purged rows' wkeys (lower-cased), for the caller's pending-count reset
      *         ([PendingLearnStore]) - empty when nothing matched (the common case; also why this is
@@ -712,19 +713,20 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
         // Non-exclusive + noteWrite: same shape as every other write that must invalidate the word-row LRU
         // and the continuation memo across all instances of this database file.
         return inWriteTransaction {
-            val coveredWhere =
-                "user_edited = 0 AND EXISTS (" +
-                    "SELECT 1 FROM $TABLE_WORDS WHERE $TABLE_WORDS.wkey = $TABLE_LEARNED.wkey " +
-                    "AND $TABLE_WORDS.word = $TABLE_LEARNED.word)"
             val purged = ArrayList<String>()
-            db.rawQuery("SELECT wkey FROM $TABLE_LEARNED WHERE $coveredWhere", null).use { cursor ->
+            db.rawQuery(
+                "SELECT l.wkey, l.user_edited, l.pos, w.pos FROM $TABLE_LEARNED l " +
+                    "JOIN $TABLE_WORDS w ON w.wkey = l.wkey AND w.word = l.word",
+                null
+            ).use { cursor ->
                 while (cursor.moveToNext()) {
-                    purged.add(cursor.getString(0))
+                    val userEdited = cursor.getInt(1) != 0
+                    if (!userEdited || parsePos(cursor.getString(2).orEmpty()) == parsePos(cursor.getString(3).orEmpty())) {
+                        purged.add(cursor.getString(0))
+                    }
                 }
             }
-            if (purged.isNotEmpty()) {
-                db.delete(TABLE_LEARNED, coveredWhere, null)
-            }
+            purged.forEach { db.delete(TABLE_LEARNED, "wkey = ?", arrayOf(it)) }
             purged
         }
     }

@@ -76,7 +76,7 @@ import java.util.Locale
  * categories or capitalisation: "=" for the same entry, "!" for other categories (D-639), "→ Weg" for another capitalisation.
  * The edit dialog explains the mark in the same colour and marks every category that differs from the stock entry. "In stock
  * first" sorts these entries to the top. Every Save in this editor stamps the row's `user_edited` provenance flag (D-639), which
- * exempts it from the automatic stock purge; the dialog's Forget button still removes it.
+ * exempts it from the automatic stock purge while its categories differ from the stock entry; the dialog's Forget button still removes it.
  */
 class LearnedWordsActivity : SettingsScreenActivity() {
     

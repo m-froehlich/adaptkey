@@ -48,8 +48,8 @@ class CaseLearningMigrationRoboTest {
         assertEquals("MSCI", store.nextWords("mein", 5).first())
         assertEquals(1L, store.trigramFrequency("der", "ganz", "msci"))
         assertEquals("MSCI", store.nextWordsTrigram("der", "ganz", 5).first())
-        // D-639: the stamp survives the row when a pack update ships the new spelling exactly.
-        store.putWord(WordEntry("MSCI", 50L))
+        // D-639: the stamp survives the row when a pack update ships the new spelling exactly, but with other categories (D-691).
+        store.putWord(WordEntry("MSCI", 50L, setOf(PartOfSpeech.NOUN)))
         assertTrue(store.purgeLearnedCoveredByBundled().isEmpty())
         store.close()
     }
@@ -70,7 +70,7 @@ class CaseLearningMigrationRoboTest {
         assertEquals(1L, store.learnedBigramFrequency("mein", "msci"))
         assertEquals("Msci", store.nextWords("mein", 5).first())
         // D-639: the override row carries the same future-pack-update protection as the recase.
-        store.putWord(WordEntry("Msci", 60L))
+        store.putWord(WordEntry("Msci", 60L, setOf(PartOfSpeech.NOUN)))
         assertTrue(store.purgeLearnedCoveredByBundled().isEmpty())
         store.close()
     }

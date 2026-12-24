@@ -1148,6 +1148,7 @@ class SqliteDictionaryStoreRoboTest {
         store.learn("hund", "der")
         store.learn("katze", "die")
         // Only "hund" was deliberately corrected in the editor (the flag's only writer).
+        store.setLearnedCategories("hund", setOf(PartOfSpeech.NOUN))
         store.markLearnedUserEdited("hund")
         
         val purged = store.purgeLearnedCoveredByBundled()
@@ -1155,6 +1156,21 @@ class SqliteDictionaryStoreRoboTest {
         assertEquals(listOf("katze"), purged)
         assertTrue(store.learnedWords().any { it.word == "hund" })
         assertFalse(store.learnedWords().any { it.word == "katze" })
+        store.close()
+    }
+    
+    @Test
+    fun purgeLearnedCoveredByBundledDeletesAUserEditedRowThatEqualsTheStockEntry() {
+        // D-691: nothing of the user's correction is left to protect; the order of the categories does not matter.
+        val store = store("stock-purge-flag-same.db")
+        store.putWord(WordEntry("hund", 3L, setOf(PartOfSpeech.NOUN, PartOfSpeech.OTHER)))
+        store.learn("hund", "der")
+        store.setLearnedCategories("hund", linkedSetOf(PartOfSpeech.OTHER, PartOfSpeech.NOUN))
+        store.markLearnedUserEdited("hund")
+        
+        assertEquals(listOf("hund"), store.purgeLearnedCoveredByBundled())
+        assertTrue(store.learnedWords().isEmpty())
+        assertTrue(store.isKnownWord("hund"))
         store.close()
     }
     
@@ -1179,6 +1195,7 @@ class SqliteDictionaryStoreRoboTest {
         val store = store("stock-purge-flag-carry.db")
         store.putWord(WordEntry("hund", 9L))
         store.learn("Hund", "der")
+        store.setLearnedCategories("hund", setOf(PartOfSpeech.NOUN))
         store.markLearnedUserEdited("hund")
         // Reinforcement and decrement both rewrite the whole row - the flag must ride along.
         store.learn("Hund", "der")

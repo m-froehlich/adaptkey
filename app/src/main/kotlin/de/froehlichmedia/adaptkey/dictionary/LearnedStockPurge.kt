@@ -15,7 +15,7 @@ import de.froehlichmedia.adaptkey.diagnostics.DiagnosticLog
  * branches) - "sofort" per the feature's own call, not calendar-throttled like the D-389 daily sweeps.
  *
  * The deletion criteria and the survivors live in [SqliteDictionaryStore.purgeLearnedCoveredByBundled]
- * (exact surface match, casing overrides survive, `user_edited` rows survive, bigram/trigram rows and the
+ * (exact surface match, casing overrides survive, `user_edited` rows with other categories survive, bigram/trigram rows and the
  * blacklists untouched). This object adds the two store-external halves the store itself cannot reach:
  * the [PendingLearnStore] reset (a separate prefs file, no longer-promotable counts for now-bundled words
  * would otherwise linger until their D-607 expiry) and the X-01 line.
