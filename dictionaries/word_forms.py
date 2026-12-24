@@ -4,8 +4,7 @@
 # D-688 (Dictionary Word Forms, plan `dictionary-word-forms.md`): the `forms.tsv` format - building, writing, reading and
 # querying. The app's Kotlin reader follows the same rules; `test_word_forms.py` pins them.
 #
-#   python word_forms.py build <code>    dumps/<code>/paradigms.tsv -> dumps/<code>/forms.tsv, for lemmas in dict.tsv
-#   python word_forms.py check <file>    verifies a forms.tsv on its own
+#   python word_forms.py <file>    verifies a forms.tsv on its own (it is built by build_forms.py)
 #
 # Format (UTF-8, LF, tab-separated, in this order; ids count up from 0 within their section):
 #   #forms  1
@@ -16,6 +15,9 @@
 # A form is prefix + stem + suffix. The FIRST cell of a pattern is always the lemma, so the lemma needs no column of its
 # own; if the lemma is no inflected form of its own paradigm, that cell carries bundle set 0, which is always empty.
 # Ids are the line's position in its section, so no line has to repeat them.
+#
+# Order carries meaning twice: the lexemes come from common to rare, and where a pattern offers several forms for the same
+# function, the usual one comes first.
 
 import sys
 from collections import Counter, defaultdict
@@ -60,11 +62,12 @@ class Forms:
         self._pattern_ids = {}
         self._by_stem = None
         self._by_affix = None
+        self._found = {}
 
     def add(self, lemma, pos, features, cells):
-        """`cells`: {surface: iterable of bundles}."""
+        """`cells`: {surface: iterable of bundles}; where two surfaces share a bundle, the better one comes first."""
         stem = stem_of(lemma, cells)
-        surfaces = [lemma] + sorted(s for s in cells if s != lemma)
+        surfaces = [lemma] + [s for s in cells if s != lemma]
         pattern = []
         for surface in surfaces:
             key = tuple(sorted(cells.get(surface, ())))
@@ -72,19 +75,20 @@ class Forms:
                 self._bundle_ids[key] = len(self.bundles)
                 self.bundles.append(key)
             pattern.append((*split(surface, stem), self._bundle_ids[key]))
-        # The lemma stays first; the order of the rest must not depend on the stem.
-        pattern = tuple(pattern[:1] + sorted(pattern[1:]))
+        pattern = tuple(pattern)
         if pattern not in self._pattern_ids:
             self._pattern_ids[pattern] = len(self.patterns)
             self.patterns.append(pattern)
         self.lexemes.append((stem, self._pattern_ids[pattern], pos, features))
+        self._by_stem = None
+        self._found.clear()
 
     def lemma(self, lexeme):
         prefix, suffix, _ = self.patterns[lexeme[1]][0]
         return prefix + lexeme[0] + suffix
 
     def cells(self, lexeme):
-        """{surface: set of bundles} of one lexeme; the bare lemma cell without bundles is left out."""
+        """{surface: set of bundles} of one lexeme, usual forms first; a lemma cell without bundles is left out."""
         result = defaultdict(set)
         for prefix, suffix, bundles in self.patterns[lexeme[1]]:
             if bundles:
@@ -95,11 +99,15 @@ class Forms:
         """
         Every lexeme the word belongs to, whatever its casing: split the word at every place, look the middle part up as a
         stem, keep the lexemes whose pattern has a cell with exactly that prefix and suffix.
+        Order: lexemes whose lemma is the word itself (same casing first), then the others, each from common to rare;
+        hardly used homographs (*RARE) come last.
         """
+        if surface in self._found:
+            return self._found[surface]
         if self._by_stem is None:
             self._by_stem = defaultdict(list)
-            for lexeme in self.lexemes:
-                self._by_stem[lexeme[0].lower()].append(lexeme)
+            for rank, lexeme in enumerate(self.lexemes):
+                self._by_stem[lexeme[0].lower()].append((rank, lexeme))
             self._by_affix = defaultdict(set)
             for i, pattern in enumerate(self.patterns):
                 for prefix, suffix, _ in pattern:
@@ -110,18 +118,28 @@ class Forms:
             for end in range(start, len(key) + 1):
                 patterns = self._by_affix.get((key[:start], key[end:]))
                 if patterns:
-                    found += [x for x in self._by_stem.get(key[start:end], ()) if x[1] in patterns]
-        return list(dict.fromkeys(found))
+                    found += [x for x in self._by_stem.get(key[start:end], ()) if x[1][1] in patterns]
+
+        def order(ranked):
+            lemma = self.lemma(ranked[1])
+            rare = "*RARE" in ranked[1][3].split(";")
+            return rare, 0 if lemma == surface else 1 if lemma.lower() == key else 2, ranked[0]
+
+        self._found[surface] = [lexeme for _, lexeme in sorted(set(found), key=order)]
+        return self._found[surface]
 
     def forms(self, surface, wanted):
-        """[(form, lexeme, matching bundles)] for every lexeme of the word; empty when nothing fits."""
+        """[(form, lexeme, matching bundles)] for every lexeme of the word, the usual form first; empty when nothing fits."""
         wanted = set(wanted)
         result = []
         for lexeme in self.lexemes_of(surface):
+            found = []
             for form, bundles in self.cells(lexeme).items():
                 matching = sorted(b for b in bundles if wanted <= set(b.split(";")))
                 if matching:
-                    result.append((form, lexeme, matching))
+                    found.append((form, lexeme, matching))
+            # Forms that only match with a usage mark come last; Python's sort keeps the order otherwise.
+            result += sorted(found, key=lambda entry: all("*" in b for b in entry[2]))
         return result
 
     def write(self, path):
@@ -138,8 +156,7 @@ class Forms:
                 out.write("B\t" + "|".join(self.bundles[i]) + "\n")
             for i in order:
                 out.write("P\t" + " ".join(f"{p}+{s}:{new_bundle[b]}" for p, s, b in self.patterns[i]) + "\n")
-            for stem, pattern, pos, features in sorted(
-                    self.lexemes, key=lambda x: (x[0].lower(), x[0], x[2], x[3], new_pattern[x[1]])):
+            for stem, pattern, pos, features in self.lexemes:
                 out.write(f"L\t{stem}\t{new_pattern[pattern]}\t{pos}\t{features}\n")
 
 
@@ -183,9 +200,23 @@ def read_paradigms(path):
                                          (cell.split("=") for cell in text.split(" "))}
 
 
+def exceptions(path):
+    """{(word, lemma)} of a forms_exceptions.tsv: links that deliberately deviate from the form layer."""
+    if not Path(path).exists():
+        return set()
+    with open(path, encoding="utf-8") as f:
+        return {tuple(line.rstrip("\n").split("\t")[:2]) for line in f if line.strip() and not line.startswith("#")}
+
+
 def dictionary_words(path):
     with open(path, encoding="utf-8") as f:
         return {line.split("\t", 1)[0].lower() for line in f if line.strip()}
+
+
+def dictionary_frequencies(path):
+    """{word in its dictionary casing: frequency}"""
+    with open(path, encoding="utf-8") as f:
+        return {parts[0]: int(parts[1]) for parts in (line.split("\t") for line in f if line.strip())}
 
 
 def dictionary_path(code):
@@ -193,33 +224,8 @@ def dictionary_path(code):
     return BASE.parent / "app/src/main/assets/en/dict.tsv" if code == "en" else BASE / code / "dict.tsv"
 
 
-def build(code):
-    folder = BASE / "dumps" / code
-    words = dictionary_words(dictionary_path(code))
-    forms = Forms()
-    source = [p for p in read_paradigms(folder / "paradigms.tsv") if p[0].lower() in words]
-    for paradigm in source:
-        forms.add(*paradigm)
-    target = folder / "forms.tsv"
-    forms.write(target)
-    # The round trip: what the file gives back must be exactly what the source said.
-    loaded = read(target)
-    expected = Counter((lemma, pos, features, frozenset((s, b) for s, bs in cells.items() for b in bs))
-                       for lemma, pos, features, cells in source)
-    actual = Counter((loaded.lemma(x), x[2], x[3], frozenset((s, b) for s, bs in loaded.cells(x).items() for b in bs))
-                     for x in loaded.lexemes)
-    if expected != actual:
-        target.unlink()
-        sys.exit(f"round trip FAILED: {list((expected - actual).items())[:3]} / {list((actual - expected).items())[:3]}")
-    print(f"{target}: {len(loaded.lexemes)} lexemes, {len(loaded.patterns)} patterns, "
-          f"{len(loaded.bundles)} bundle sets, {target.stat().st_size / 1e6:.2f} MB, round trip OK")
-
-
 if __name__ == "__main__":
-    if len(sys.argv) != 3 or sys.argv[1] not in ("build", "check"):
-        sys.exit("usage: python word_forms.py build <code> | check <forms.tsv>")
-    if sys.argv[1] == "build":
-        build(sys.argv[2])
-    else:
-        checked = read(sys.argv[2])
-        print(f"OK: {len(checked.lexemes)} lexemes, {len(checked.patterns)} patterns")
+    if len(sys.argv) != 2:
+        sys.exit("usage: python word_forms.py <forms.tsv>   (checks the file)")
+    checked = read(sys.argv[1])
+    print(f"OK: {len(checked.lexemes)} lexemes, {len(checked.patterns)} patterns, {len(checked.bundles)} bundle sets")

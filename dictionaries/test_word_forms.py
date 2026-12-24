@@ -8,8 +8,10 @@ import tempfile
 import unittest
 from pathlib import Path
 
+import build_forms
 import extract_forms
 import quality_gate
+import repair_links
 import word_forms
 
 GERMAN = json.loads((Path(__file__).parent / "de" / "forms_config.json").read_text(encoding="utf-8"))
@@ -89,6 +91,7 @@ class QualityGateTest(unittest.TestCase):
             forms = word_forms.Forms()
             forms.add("Stamm", "N", "MASC", {"Stamm": ["NOM;SG"], "Stämme": bundles})
             forms.write(Path(folder) / "forms.tsv")
+            (Path(folder) / "forms_config.json").write_text(json.dumps(GERMAN), encoding="utf-8")
             if exceptions:
                 (Path(folder) / "forms_exceptions.tsv").write_text(exceptions, encoding="utf-8")
             return quality_gate.forms_checks(str(Path(folder) / "dict.tsv"), rows)
@@ -98,8 +101,8 @@ class QualityGateTest(unittest.TestCase):
         self.assertEqual((1, None, [], []), self.check(["NOM;PL"], rows))
 
     def test_wrong_link_fails_unless_it_is_an_exception(self):
-        rows = [("Stämme", 1, {"NOUN"}, "stammen")]
-        self.assertEqual([("Stämme", "stammen", ["stamm"])], self.check(["NOM;PL"], rows)[3])
+        rows = [("Stämme", 1, {"NOUN"}, "stammen"), ("Stamm", 1, {"NOUN"}, ""), ("stammen", 1, {"VERB"}, "")]
+        self.assertEqual([("Stämme", "stammen", "Stamm")], self.check(["NOM;PL"], rows)[3])
         self.assertEqual([], self.check(["NOM;PL"], rows, "Stämme\tstammen\treason\n")[3])
 
     def test_unknown_feature_fails(self):
@@ -108,6 +111,66 @@ class QualityGateTest(unittest.TestCase):
     def test_without_a_form_layer_nothing_is_checked(self):
         with tempfile.TemporaryDirectory() as folder:
             self.assertIsNone(quality_gate.forms_checks(str(Path(folder) / "dict.tsv"), []))
+
+
+class BuildFormsTest(unittest.TestCase):
+    def dictionary(self, *rows):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "dict.tsv"
+            path.write_text("".join(f"{word}\t{frequency}\t{tags}\n" for word, frequency, tags in rows), encoding="utf-8")
+            return build_forms.Dictionary(path)
+
+    def test_the_usual_variant_comes_first_and_a_hardly_used_one_is_marked(self):
+        dictionary = self.dictionary(("Tag", 900, "NOUN"), ("Tags", 100, "NOUN"), ("Tages", 700, "NOUN"), ("Tagens", 1, "NOUN"))
+        cells = {"Tag": ["NOM;SG"], "Tagens": ["GEN;SG"], "Tages": ["GEN;SG"], "Tags": ["GEN;SG"]}
+        ordered = build_forms.order_variants(("Tag", "N", "MASC", cells), dictionary, GERMAN)[3]
+        self.assertEqual(["Tages", "Tags", "Tagens"], [s for s in ordered if s != "Tag"])
+        self.assertEqual(["GEN;SG;*RARE"], ordered["Tagens"])
+
+    def test_the_old_dative_is_marked(self):
+        cells = {"Haus": ["NOM;SG", "DAT;SG"], "Hause": ["DAT;SG"]}
+        ordered = build_forms.order_variants(("Haus", "N", "NEUT", cells), self.dictionary(("Hause", 500, "NOUN")), GERMAN)[3]
+        self.assertEqual(["DAT;SG;*ARCH"], ordered["Hause"])
+
+    def test_a_homograph_without_support_is_rare_and_last(self):
+        dictionary = self.dictionary(("schönen", 900, "OTHER"), ("schöne", 800, "OTHER"), ("schön", 200, "ADJECTIVE"))
+        verb = ("schönen", "V", "", {"schönen": ["NFIN"], "schönt": ["IND;PRS;3;SG"]})
+        adjective = ("schön", "ADJ", "", {"schön": ["POS;PRED"], "schönen": ["POS;WEAK;DAT;SG"], "schöne": ["POS;STR;NOM;PL"]})
+        ranked = build_forms.rank([verb, adjective], dictionary, GERMAN)
+        self.assertEqual({"schön": "", "schönen": "*RARE"}, {p[0]: p[2] for p in ranked})
+
+    def test_a_compound_inherits_from_its_last_part_only_with_a_known_first_part(self):
+        dictionary = self.dictionary(("Wert", 900, "NOUN"), ("haupt", 90, "OTHER"), ("Hauptwerte", 5, "NOUN"), ("Xyzwert", 5, "NOUN"))
+        value = ("Wert", "N", "MASC", {"Wert": ["NOM;SG"], "Werte": ["NOM;PL"]})
+        self.assertEqual([("Hauptwert", "N", "MASC;*COMP", {"Hauptwert": ["NOM;SG"], "Hauptwerte": ["NOM;PL"]})],
+                         build_forms.add_compounds([value], dictionary, GERMAN))
+
+
+class RepairLinksTest(unittest.TestCase):
+    def repaired(self, *rows):
+        forms = word_forms.Forms()
+        forms.add("gehen", "V", "", {"gehen": ["NFIN"], "ging": ["IND;PST;3;SG"], "gegangen": ["PTCP;PST"]})
+        forms.add("heuen", "V", "", {"heuen": ["NFIN"], "heute": ["IND;PST;3;SG"]})
+        forms.add("schonen", "V", "", {"schonen": ["NFIN"], "schon": ["IMP;2;SG"]})
+        forms.add("entwickeln", "V", "", {"entwickeln": ["NFIN"], "entwickelt": ["PTCP;PST"]})
+        forms.add("entwickelt", "ADJ", "", {"entwickelt": ["POS;PRED"], "entwickelter": ["CMPR;PRED"]})
+        forms.add("der", "DET", "", {"der": ["NOM;MASC;SG"], "dem": ["DAT;MASC;SG"]})
+        after = repair_links.repaired([row.split("|") for row in rows], forms, GERMAN, set())
+        return {row[0]: row[3] if len(row) > 3 else None for row in after}
+
+    def test_links(self):
+        links = self.repaired(
+            "gehen|700|VERB", "ging|5000|OTHER", "gegangen|300|VERB|Gang", "Gang|500|NOUN", "heuen|1|VERB", "heute|20000|OTHER",
+            "schonen|900|VERB", "schon|900|OTHER", "entwickeln|900|VERB", "entwickelt|800|ADJECTIVE,OTHER",
+            "entwickelter|5|OTHER|entwickelt", "der|9|OTHER", "dem|9|OTHER", "unbekannt|5|OTHER|gehen")
+        self.assertEqual("gehen", links["ging"])
+        self.assertEqual("gehen", links["gegangen"])
+        self.assertIsNone(links["heute"], "nothing else of that verb supports it")
+        self.assertIsNone(links["schon"], "an imperative alone proves nothing")
+        self.assertEqual("entwickeln", links["entwickelt"])
+        self.assertEqual("entwickeln", links["entwickelter"], "one step to the base")
+        self.assertIsNone(links["dem"], "determiners are not linked in this column")
+        self.assertEqual("gehen", links["unbekannt"], "what the form layer does not know stays")
 
 
 class ExtractFormsTest(unittest.TestCase):
@@ -129,13 +192,20 @@ class ExtractFormsTest(unittest.TestCase):
             "schwache Deklination mit bestimmtem Artikel"])])[3]
         self.assertEqual({"Beamten": {"WEAK;GEN;SG"}}, dict(cells))
         cells = self.entry("gehen", "verb", [form("er/sie/es geht", "third-person singular present active indicative")])[3]
-        self.assertEqual({"geht": {"IND;PRS;3;SG"}}, dict(cells))
+        self.assertEqual({"IND;PRS;3;SG"}, cells["geht"])
 
     def test_verb_row_with_pronoun_column(self):
         cells = self.entry("gehen", "verb", [form("gehe", "present", pronouns=["ich"]), form("geh!", "imperative singular"),
                                              form("ich bin gegangen", "first-person singular perfect active indicative"),
                                              form("gegangen", "participle-2 perfect")])[3]
-        self.assertEqual({"gehe": {"IND;PRS;1;SG"}, "geh": {"IMP;2;SG"}, "gegangen": {"PTCP;PST"}}, dict(cells))
+        self.assertIn("IND;PRS;1;SG", cells["gehe"])
+        self.assertEqual(({"IMP;2;SG"}, {"PTCP;PST"}), (cells["geh"], cells["gegangen"]))
+
+    def test_a_short_verb_table_is_completed(self):
+        cells = self.entry("schämen", "verb", [form("schämte", "past", pronouns=["ich"]), form("schämt!", "imperative plural")])[3]
+        self.assertIn("IND;PST;3;SG", cells["schämte"])
+        self.assertEqual({"IND;PST;1;PL", "IND;PST;3;PL"}, cells["schämten"])
+        self.assertLessEqual({"NFIN", "IND;PRS;1;PL", "IND;PRS;3;PL"}, cells["schämen"])
 
     def test_predicative_adjective_has_no_gender_or_number(self):
         cells = self.entry("groß", "adj", [form("er ist groß", "positive predicative singular masculine"),

@@ -94,8 +94,8 @@
 # form layer (the format is documented in word_forms.py):
 #   - FORMAT: the file reads without error; every pattern and bundle reference resolves.
 #   - UNKNOWN FEATURES (must be 0): a feature is known when extract_forms.py or the language's forms_config.json names it.
-#   - LEMMA CONTRADICTIONS (must be 0): a word's `lemma` link must be the lemma of one of its lexemes. Words the form layer
-#     does not know are fine. A deliberate deviation is listed in `forms_exceptions.tsv` (word, lemma, reason).
+#   - LEMMA LINKS (must be 0 open): repair_links.py must have nothing left to change. A deliberate deviation is listed in
+#     `forms_exceptions.tsv` (word, lemma, reason).
 
 
 import json
@@ -195,7 +195,7 @@ def confusables_checks(dict_path):
 
 
 def forms_checks(dict_path, rows, forms_path=None):
-    """Returns (lexeme count, format error, unknown features, contradicting rows), or None without a form layer."""
+    """Returns (lexeme count, format error, unknown features, links to repair), or None without a form layer."""
     folder = os.path.dirname(os.path.abspath(dict_path))
     forms_path = forms_path or os.path.join(folder, "forms.tsv")
     if not os.path.exists(forms_path):
@@ -206,25 +206,22 @@ def forms_checks(dict_path, rows, forms_path=None):
         forms = word_forms.read(forms_path)
     except ValueError as error:
         return 0, str(error), [], []
-    known = set(extract_forms.ORDER) | set(extract_forms.TAG_MARKS.values()) | {"PLONLY"}
+    known = set(extract_forms.ORDER) | set(extract_forms.TAG_MARKS.values()) | {"PLONLY", "*COMP"}
     config_path = os.path.join(folder, "forms_config.json")
     if os.path.exists(config_path):
         with open(config_path, encoding="utf-8") as f:
-            known |= extract_forms.config_features(json.load(f))
+            config = json.load(f)
+        known |= extract_forms.config_features(config)
     used = {feature for bundles in forms.bundles for b in bundles for feature in b.split(";")}
     used |= {feature for lexeme in forms.lexemes for feature in lexeme[3].split(";") if feature}
-    exceptions = set()
-    exceptions_path = os.path.join(folder, "forms_exceptions.tsv")
-    if os.path.exists(exceptions_path):
-        with open(exceptions_path, encoding="utf-8") as f:
-            exceptions = {tuple(line.split("\t")[:2]) for line in f if line.strip() and not line.startswith("#")}
-    contradictions = []
-    for word, _, _, lemma in rows:
-        if lemma and (word, lemma) not in exceptions:
-            lemmas = {forms.lemma(lexeme).lower() for lexeme in forms.lexemes_of(word)}
-            if lemmas and lemma.lower() not in lemmas:
-                contradictions.append((word, lemma, sorted(lemmas)))
-    return len(forms.lexemes), None, sorted(used - known), contradictions
+    open_links = []
+    if os.path.exists(config_path):
+        import repair_links
+        plain = [[word, str(frequency), tags] + ([lemma] if lemma else []) for word, frequency, tags, lemma in
+                 ((w, f, ",".join(sorted(pos)), lemma) for w, f, pos, lemma in rows)]
+        after = repair_links.repaired(plain, forms, config, word_forms.exceptions(os.path.join(folder, "forms_exceptions.tsv")))
+        open_links = [(old[0], (old + [""])[3], (new + [""])[3]) for old, new in zip(plain, after) if old[3:] != new[3:]]
+    return len(forms.lexemes), None, sorted(used - known), open_links
 
 
 def _bigram_key_ok(word):
@@ -397,7 +394,7 @@ def main(path, capitalises_nouns=False, lang_en=False):
         print(f"Unknown form features (must be 0, D-688): {len(f_unknown)}")
         if f_unknown:
             print("  sample:", f_unknown[:10])
-        print(f"Lemma links contradicting the form layer (must be 0, D-688): {len(f_contradictions)}")
+        print(f"Lemma links to repair (must be 0, D-688 repair_links.py): {len(f_contradictions)}")
         if f_contradictions:
             print("  sample:", f_contradictions[:10])
 

@@ -50,6 +50,7 @@ object WordFormsParser {
             var patternCount = 0
             var chunk = ArrayList<LexemeRow>()
             var number = 1
+            var rank = 0
             
             // Everything before the first lexeme is small; it is checked as a whole and handed over once.
             fun finishPatterns() {
@@ -79,7 +80,7 @@ object WordFormsParser {
                             finishPatterns()
                             val pattern = parts[2].toIntOrNull()
                             require(pattern != null && pattern in 0 until patternCount) { "unknown pattern" }
-                            chunk.add(LexemeRow(parts[1], pattern, parts[3], parts[4]))
+                            chunk.add(LexemeRow(parts[1], pattern, parts[3], parts[4], rank++))
                             if (chunk.size == chunkSize) {
                                 target.lexemes(chunk)
                                 chunk = ArrayList()

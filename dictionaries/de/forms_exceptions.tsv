@@ -1,0 +1,8 @@
+# D-688: words whose lemma link deliberately deviates from forms.tsv (word, lemma or nothing, reason).
+mehrere		a word of its own ("several"), not the comparative of "viel"
+mehreren		see mehrere
+mehrerer		see mehrere
+mehreres		see mehrere
+mehrerem		see mehrere
+leider		the adverb, not a comparative of "leid"
+bekannt		an adjective of its own, not the participle of "bekennen"

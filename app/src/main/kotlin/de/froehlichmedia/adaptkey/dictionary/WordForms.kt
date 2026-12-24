@@ -51,8 +51,12 @@ sealed interface WordFormsResult {
     data class Found(val forms: List<WordForm>) : WordFormsResult
 }
 
-/** One stored lexeme before its pattern is applied. */
-data class LexemeRow(val stem: String, val pattern: Int, val partOfSpeech: String, val features: String)
+/**
+ * One stored lexeme before its pattern is applied.
+ *
+ * @property rank the lexeme's place in the pack, which lists them from common to rare
+ */
+data class LexemeRow(val stem: String, val pattern: Int, val partOfSpeech: String, val features: String, val rank: Int)
 
 /**
  * D-688: all inflection patterns of one language. A pattern is a list of cells, a cell is a prefix, a suffix and a set of
@@ -157,14 +161,16 @@ class FormPatterns private constructor(
      * @param word the word to look up
      * @param rowsByStem returns the stored lexemes whose lower-cased stem is one of the given ones
      *
-     * @return one [WordForm] per lexeme and casing of the form; empty if no lexeme has this form
+     * @return one [WordForm] per lexeme and casing of the form; empty if no lexeme has this form. Lexemes whose lemma is the
+     *         word itself come first (same casing before other casing), then the others, each from common to rare. Hardly used
+     *         homographs ([RARE]) come last.
      */
     fun readingsOf(word: String, rowsByStem: (Set<String>) -> List<LexemeRow>): List<WordForm> {
         val splits = splits(word.lowercase())
         if (splits.isEmpty()) {
             return emptyList()
         }
-        return rowsByStem(splits.keys).flatMap { row ->
+        return rowsByStem(splits.keys).sortedBy { it.rank }.flatMap { row ->
             val possible = splits[row.stem.lowercase()].orEmpty()
             if (row.pattern !in 0 until starts.size - 1) {
                 return@flatMap emptyList()
@@ -173,7 +179,13 @@ class FormPatterns private constructor(
                 possible.any { it.prefix == foldedAffix[prefixes[cell]] && it.suffix == foldedAffix[suffixes[cell]] }
             }
             if (cells.isEmpty()) emptyList() else formsAt(lexeme(row), cells)
-        }.distinct()
+        }.distinct().sortedWith(
+            compareBy(
+                { RARE in it.lexeme.features },
+                { it.lexeme.lemma != word },
+                { !it.lexeme.lemma.equals(word, ignoreCase = true) }
+            )
+        )
     }
     
     /**
@@ -199,7 +211,8 @@ class FormPatterns private constructor(
      * @param features the wanted features; a function matches only if it has all of them at once
      * @param rowsByStem see [readingsOf]
      *
-     * @return [WordFormsResult.UnknownWord] or [WordFormsResult.Found], never [WordFormsResult.NoData]
+     * @return [WordFormsResult.UnknownWord] or [WordFormsResult.Found], never [WordFormsResult.NoData]. The lexemes come in the
+     *         order of [readingsOf]; within a lexeme the usual form comes first and forms that only match with a usage mark last.
      */
     fun forms(word: String, features: Set<String>, rowsByStem: (Set<String>) -> List<LexemeRow>): WordFormsResult {
         val lexemes = readingsOf(word, rowsByStem).map { it.lexeme }.distinct()
@@ -207,15 +220,20 @@ class FormPatterns private constructor(
             return WordFormsResult.UnknownWord
         }
         return WordFormsResult.Found(
-            lexemes.flatMap { formsOf(it) }.mapNotNull { form ->
-                val matching = form.bundles.filter { it.containsAll(features) }
-                if (matching.isEmpty()) null else form.copy(bundles = matching)
+            lexemes.flatMap { lexeme ->
+                formsOf(lexeme).mapNotNull { form ->
+                    val matching = form.bundles.filter { it.containsAll(features) }
+                    if (matching.isEmpty()) null else form.copy(bundles = matching)
+                }.sortedBy { form -> form.bundles.all { bundle -> bundle.any { it.startsWith('*') } } }
             }
         )
     }
     
-    private companion object {
+    companion object {
         
-        fun pair(prefix: Int, suffix: Int): Long = (prefix.toLong() shl 32) or suffix.toLong()
+        /** The mark of a lexeme that hardly anyone uses, although it shares forms with a common one. */
+        const val RARE = "*RARE"
+        
+        private fun pair(prefix: Int, suffix: Int): Long = (prefix.toLong() shl 32) or suffix.toLong()
     }
 }

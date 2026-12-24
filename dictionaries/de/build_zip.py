@@ -10,7 +10,7 @@ from pathlib import Path
 BASE = Path(__file__).parent
 OUT = BASE.parent.parent / "language-packs" / "adaptkey-lang-de.zip"
 
-FILES = ["dict.tsv", "bigram.tsv", "hints.tsv", "version.txt"]
+FILES = ["dict.tsv", "bigram.tsv", "hints.tsv", "forms.tsv", "version.txt"]
 
 with zipfile.ZipFile(OUT, "w", zipfile.ZIP_DEFLATED) as z:
     for name in FILES:

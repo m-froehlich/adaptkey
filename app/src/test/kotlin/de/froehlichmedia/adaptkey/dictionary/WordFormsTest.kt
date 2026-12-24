@@ -79,6 +79,48 @@ class WordFormsTest {
     }
     
     @Test
+    fun `families come from common to rare with the word's own lemma first and rare homographs last`() {
+        // "Polen" is a country, a form of "Pole" and one of "Pol"; here "polen" is a verb nobody uses.
+        val store = store(
+            """
+            #forms→1
+            B→
+            B→NOM;SG
+            B→NOM;PL
+            B→NFIN
+            P→+en:3
+            P→+e:1 +en:2
+            P→+:1 +e:2 +en:2
+            P→+en:1
+            L→pol→0→V→*RARE
+            L→Pol→1→N→MASC
+            L→Pol→2→N→MASC
+            L→Pol→3→PROPN→NEUT
+            """.trimIndent().replace('→', '\t')
+        )
+        val readings = (store.readingsOf("Polen") as WordFormsResult.Found).forms
+        assertEquals(listOf("Polen", "Pole", "Pol", "polen"), readings.map { it.lexeme.lemma })
+    }
+    
+    @Test
+    fun `the usual form comes first and marked ones last`() {
+        val store = store(
+            """
+            #forms→1
+            B→
+            B→NOM;SG|DAT;SG
+            B→GEN;SG
+            B→DAT;SG;*ARCH|GEN;SG;*RARE
+            P→+:1 +e:3 +es:2 +s:2
+            L→Tag→0→N→MASC
+            """.trimIndent().replace('→', '\t')
+        )
+        val genitive = (store.forms("Tag", setOf("GEN")) as WordFormsResult.Found).forms
+        assertEquals(listOf("Tages", "Tags", "Tage"), genitive.map { it.text })
+        assertEquals(listOf("Tag", "Tage"), (store.forms("Tag", setOf("DAT")) as WordFormsResult.Found).forms.map { it.text })
+    }
+    
+    @Test
     fun `broken files are refused as a whole and name the line`() {
         mapOf(
             "" to "line 1",

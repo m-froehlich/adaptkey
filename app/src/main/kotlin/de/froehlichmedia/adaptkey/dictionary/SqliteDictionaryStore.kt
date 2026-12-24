@@ -169,7 +169,7 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
         database.execSQL("CREATE TABLE IF NOT EXISTS $TABLE_FORM_BUNDLES (id INTEGER PRIMARY KEY, bundles TEXT NOT NULL)")
         database.execSQL("CREATE TABLE IF NOT EXISTS $TABLE_FORM_PATTERNS (id INTEGER PRIMARY KEY, cells TEXT NOT NULL)")
         database.execSQL(
-            "CREATE TABLE IF NOT EXISTS $TABLE_LEXEMES (stemkey TEXT NOT NULL, stem TEXT NOT NULL, " +
+            "CREATE TABLE IF NOT EXISTS $TABLE_LEXEMES (rank INTEGER PRIMARY KEY, stemkey TEXT NOT NULL, stem TEXT NOT NULL, " +
                 "pattern INTEGER NOT NULL, pos TEXT NOT NULL, features TEXT NOT NULL)"
         )
         database.execSQL("CREATE INDEX IF NOT EXISTS ${TABLE_LEXEMES}_stemkey ON $TABLE_LEXEMES (stemkey)")
@@ -497,13 +497,14 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
     }
     
     private fun insertLexemes(rows: List<LexemeRow>) = inWriteTransaction {
-        db.compileStatement("INSERT INTO $TABLE_LEXEMES VALUES (?, ?, ?, ?, ?)").use { statement ->
+        db.compileStatement("INSERT INTO $TABLE_LEXEMES VALUES (?, ?, ?, ?, ?, ?)").use { statement ->
             rows.forEach { row ->
-                statement.bindString(1, row.stem.lowercase())
-                statement.bindString(2, row.stem)
-                statement.bindLong(3, row.pattern.toLong())
-                statement.bindString(4, row.partOfSpeech)
-                statement.bindString(5, row.features)
+                statement.bindLong(1, row.rank.toLong())
+                statement.bindString(2, row.stem.lowercase())
+                statement.bindString(3, row.stem)
+                statement.bindLong(4, row.pattern.toLong())
+                statement.bindString(5, row.partOfSpeech)
+                statement.bindString(6, row.features)
                 statement.executeInsert()
             }
         }
@@ -541,11 +542,15 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
         // SQLite allows 999 arguments per statement; a word of ordinary length has a handful of possible stems.
         stems.chunked(MAX_SQL_ARGUMENTS).forEach { part ->
             db.rawQuery(
-                "SELECT stem, pattern, pos, features FROM $TABLE_LEXEMES WHERE stemkey IN (${part.joinToString(",") { "?" }})",
+                "SELECT stem, pattern, pos, features, rank FROM $TABLE_LEXEMES WHERE stemkey IN (${part.joinToString(",") { "?" }})",
                 part.toTypedArray()
             ).use { cursor ->
                 while (cursor.moveToNext()) {
-                    result.add(LexemeRow(cursor.getString(0), cursor.getInt(1), cursor.getString(2), cursor.getString(3)))
+                    result.add(
+                        LexemeRow(
+                            cursor.getString(0), cursor.getInt(1), cursor.getString(2), cursor.getString(3), cursor.getInt(4)
+                        )
+                    )
                 }
             }
         }

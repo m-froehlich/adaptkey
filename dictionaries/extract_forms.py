@@ -20,6 +20,7 @@
 import gzip
 import json
 import os
+import re
 import sys
 import unicodedata
 from collections import Counter, defaultdict
@@ -187,6 +188,10 @@ class Extractor:
                     cells[text].add(bundle(features))
         if not cells:
             return None
+        declined = any("NOM" in b.split(";") for bundles in cells.values() for b in bundles)
+        if entry["pos"] in self.config.get("only_if_declined", []) and not declined:
+            return None
+        self.complete(lemma, code, cells)
         inherent = set(self.titles.get(entry.get("pos_title"), []))
         if rules.get("inherent_gender"):
             inherent |= {TAG_FEATURES[t] for t in entry.get("tags", [])
@@ -197,6 +202,19 @@ class Extractor:
         if extra:
             inherent |= set(extra.split(";"))
         return lemma, code, bundle(inherent), cells
+
+
+    def complete(self, lemma, code, cells):
+        """Adds what a short table leaves out, by the rules of the config; never touches a function that has a form."""
+        present = {b for bundles in cells.values() for b in bundles}
+        for pos, source, pattern, replacement, target in self.config.get("complete", []):
+            if pos != code or target in present:
+                continue
+            for surface in ([lemma] if source == "LEMMA" else [s for s, bundles in cells.items() if source in bundles]):
+                if re.search(pattern, surface):
+                    cells[re.sub(pattern, replacement, surface, count=1)].add(target)
+                    present.add(target)
+                    break
 
 
 def build_cache(raw, cache, lang_code):
@@ -309,8 +327,9 @@ def main(code, refresh):
     drop_inflected_lemmas(found, config)
     counts = Counter()
     with open(folder / "paradigms.tsv", "w", encoding="utf-8", newline="\n") as out:
-        for (lemma, pos, inherent), paradigms in sorted(found.items()):
-            for pairs in sorted(paradigms, key=sorted):
+        # Homographs stay in the order of the source, which puts the main meaning first.
+        for (lemma, pos, inherent), paradigms in sorted(found.items(), key=lambda item: item[0][0]):
+            for pairs in paradigms:
                 cells = defaultdict(list)
                 for surface, b in sorted(pairs):
                     cells[surface].append(b)

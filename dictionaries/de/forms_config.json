@@ -9,8 +9,10 @@
         "verb": "V",
         "pron": "PRO",
         "det": "DET",
-        "num": "NUM"
+        "num": "NUM",
+        "adv": "ADJ"
     },
+    "only_if_declined": ["adv"],
     "ignore_tags": [
         "active", "auxiliary", "auxiliary verb", "separable", "inseparable", "regular", "irregular", "transitive",
         "intransitive", "reflexive", "subordinate-clause", "main-clause",
@@ -58,7 +60,61 @@
         "Possessivpronomen": "PSS",
         "Interrogativpronomen": "INT",
         "Indefinitpronomen": "INDF",
-        "Reflexivpronomen": "REFL"
+        "Reflexivpronomen": "REFL",
+        "Nachname": "SURNAME",
+        "Vorname": "GIVEN",
+        "Toponym": "PLACE"
+    },
+    "complete": [
+        ["V", "LEMMA", "n$", "n", "NFIN"],
+        ["V", "NFIN", "n$", "n", "IND;PRS;1;PL"],
+        ["V", "NFIN", "n$", "n", "IND;PRS;3;PL"],
+        ["V", "IMP;2;PL", "t$", "t", "IND;PRS;2;PL"],
+        ["V", "NFIN", "n$", "nd", "PTCP;PRS"],
+        ["V", "NFIN", "e([lr])n$", "\\1e", "SBJV;PRS;1;SG"],
+        ["V", "NFIN", "en$", "e", "SBJV;PRS;1;SG"],
+        ["V", "SBJV;PRS;1;SG", "e$", "e", "SBJV;PRS;3;SG"],
+        ["V", "NFIN", "n$", "n", "SBJV;PRS;1;PL"],
+        ["V", "NFIN", "n$", "n", "SBJV;PRS;3;PL"],
+        ["V", "IND;PST;1;SG", "$", "", "IND;PST;3;SG"],
+        ["V", "IND;PST;1;SG", "e$", "est", "IND;PST;2;SG"],
+        ["V", "IND;PST;1;SG", "([dt])$", "\\1est", "IND;PST;2;SG"],
+        ["V", "IND;PST;1;SG", "([sßzx])$", "\\1est", "IND;PST;2;SG"],
+        ["V", "IND;PST;1;SG", "([^e])$", "\\1st", "IND;PST;2;SG"],
+        ["V", "IND;PST;1;SG", "e$", "en", "IND;PST;1;PL"],
+        ["V", "IND;PST;1;SG", "([^e])$", "\\1en", "IND;PST;1;PL"],
+        ["V", "IND;PST;1;SG", "e$", "en", "IND;PST;3;PL"],
+        ["V", "IND;PST;1;SG", "([^e])$", "\\1en", "IND;PST;3;PL"],
+        ["V", "IND;PST;1;SG", "e$", "et", "IND;PST;2;PL"],
+        ["V", "IND;PST;1;SG", "([dt])$", "\\1et", "IND;PST;2;PL"],
+        ["V", "IND;PST;1;SG", "([^e])$", "\\1t", "IND;PST;2;PL"],
+        ["V", "SBJV;PST;1;SG", "e$", "e", "SBJV;PST;3;SG"],
+        ["V", "SBJV;PST;1;SG", "e$", "est", "SBJV;PST;2;SG"],
+        ["V", "SBJV;PST;1;SG", "e$", "en", "SBJV;PST;1;PL"],
+        ["V", "SBJV;PST;1;SG", "e$", "en", "SBJV;PST;3;PL"],
+        ["V", "SBJV;PST;1;SG", "e$", "et", "SBJV;PST;2;PL"]
+    ],
+    "archaic_endings": [
+        ["N", "DAT;SG", "e"],
+        ["PROPN", "DAT;SG", "e"]
+    ],
+    "rare_if_unattested": ["ADJ"],
+    "names": ["SURNAME", "GIVEN"],
+    "dictionary_tags": {
+        "N": ["NOUN"],
+        "PROPN": ["PROPER_NOUN"],
+        "ADJ": ["ADJECTIVE", "OTHER"],
+        "V": ["VERB", "ADJECTIVE", "OTHER"],
+        "NUM": ["OTHER"],
+        "PRO": ["OTHER"],
+        "DET": ["OTHER"]
+    },
+    "link_pos": ["N", "PROPN", "ADJ", "V", "NUM"],
+    "compounds": {
+        "pos": "N",
+        "joints": ["", "s", "es", "n", "en", "er", "e", "ns", "ens"],
+        "min_first": 3,
+        "min_head": 4
     },
     "one_lemma_per_paradigm": ["PRO", "DET"],
     "lexeme_features": {
