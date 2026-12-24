@@ -2963,6 +2963,11 @@ user reviewing this list needs to see - and is not offered as a sort option eith
 way, with no picker of their own - both stay small enough that browsing them any other way was never asked
 for.
 
+D-691: a word that is also in the language's stock dictionary carries a coloured mark, whatever its categories or
+capitalisation: a green "=" for the same entry, an orange "!" for other categories, an orange "→ Weg" for a word the
+stock spells with another capitalisation. The edit dialog explains the mark in the same colour, and each category that
+differs from the stock entry is orange with a "≠". A third sort order, "In stock first", lists these words at the top.
+
 ### W-02 - Variable Learn-Promotion Threshold
 A word is ordinarily promoted from "pending" to permanently learned after 2 uncorrected occurrences. A token
 recognised as a suspected unsplit compound, or one carrying an embedded mid-word capital, instead requires 4

@@ -349,8 +349,18 @@ figure; afterwards that source also decides which variant comes first.
 1. Phone measurement of §3.2. A pack for it: `dictionaries/dumps/de/adaptkey-lang-de.zip` (not committed), version 65 with
    data level 2, so the new app accepts it over the installed version 65.
 2. The 63 casus cases of the LLM session.
-3. The user's learned words: they will provide an export from the learned-words editor. It goes into `dictionaries/dumps/`
-   (ignored by Git), because it may contain private words. The user approves the selection before anything is taken over.
+
+**Learned words (2026-12-24, done):** the user's export had 629 entries, all without a base form. 156 were in stock just the
+same or with other categories, 205 with another capitalisation, 268 were missing.
+- `dictionaries/de/learned_words_d688.txt` holds the selection, `learned_words_d688.py` builds the families: 680 rows for 242
+  families, also completing those of words that were in stock already ("entsperrt", but not "entsperre").
+- **105 stay out:** names of persons, places, companies and products, a few English words, slips and wrong spellings. The user
+  had cleared the export of secrets; it stays in `dictionaries/dumps/` all the same.
+- 23 rows had a wrong spelling or tag ("GiB" for "gib", "schaue" as an adjective, "Fest" and "Runde" missing as nouns).
+- **Found on the way:** `vocabulary_d688.py` had taken "lecker" late and forgotten its forms ("leckere"). A second run added 149
+  rows of this kind. The language sessions must run it until it finds nothing new.
+- Test set unchanged at 99.2 %, quality gate passed. The typing comparison is unchanged but for one slip of 402 that is now
+  left alone.
 
 **Publication:** version, catalogue and the zip in `language-packs/` stay at 65 until M7. `DeploymentPinsTest` ties the three
 together, and everything pushed to `main` reaches the users at once.
