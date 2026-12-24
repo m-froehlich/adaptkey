@@ -1,7 +1,8 @@
 # AdaptKey — Plan: Dictionary Word Forms (word families with case, number and gender, all 32 languages, D-688)
 
 **Status: OPEN — plan created 2026-12-24 (D-688). Discussed with the user in three rounds on the same day; the user's
-decisions are listed in §1. M1 (tools and format) is implemented, results in §5; next is M2. `llm-integration.md` (planned for 1.6.0) needs M1 to M3 of this
+decisions are listed in §1. M1 (tools and format) and M2 (app
+foundation) are implemented, results in §5; next is M3. `llm-integration.md` (planned for 1.6.0) needs M1 to M3 of this
 plan for its dictionary query.**
 
 ---
@@ -128,21 +129,21 @@ An update never deletes them (`DictionaryLoader.loadStores` reseeds only the sto
 - A **pattern** is a list of cells: prefix, suffix, feature bundles, flags. A lexeme stores its stem and its pattern.
   A form is prefix + stem + suffix.
 - Irregular words simply get a pattern of their own.
-- New tables `lexemes` (indexed by the lower-cased stem and by the lower-cased lemma) and `patterns`, created additively
-  as in `ensureAdditiveSchema`. **`DATABASE_VERSION` stays 1.**
+- New tables `lexemes` (indexed by the lower-cased stem), `form_patterns` and `form_bundles`, created additively as in `ensureAdditiveSchema`. **`DATABASE_VERSION` stays 1.**
 - **Form → lexeme:** split the word into every possible prefix/stem/suffix, look up the stems in one indexed query, keep
   the lexemes whose pattern contains that prefix/suffix pair. The patterns are loaded lazily.
 - Confirmed in M1 with real tagged German data (§5). Limits: a lookup below 5 ms on the phone, and memory for the
-  patterns below 5 MB for the largest language. The phone part is checked in M2. If a limit is missed, the storage is
+  patterns below 5 MB for the largest language. The phone part is checked in M3, with
+  the first real pack. If a limit is missed, the storage is
   revised here first; the query of §3.3 does not change.
 - In memory the patterns belong in packed arrays with shared affix strings, not in one object per cell.
 
 ### 3.3 Query
 In `DictionaryStore`, implemented by `SqliteDictionaryStore` and `InMemoryDictionaryStore`:
 
-- `lexemesOf(surface)`: all word families a word belongs to, with the bundles it has in each.
+- `readingsOf(word)`: all word families a word belongs to, with the bundles it has in each.
 - `formsOf(lexeme)`: the whole family.
-- `forms(surface, features)`: the matching forms of all its families.
+- `forms(word, features)`: the matching forms of all its families.
 
 The answer is always one of three: **no data** (the installed pack has no form layer), **unknown word**, or **a list** with
 form, lexeme, bundles, flags and source. More than one entry means "ambiguous"; the caller decides. No call may ever
@@ -238,7 +239,7 @@ writing belong to that plan.
 - Lookup in SQLite on the PC, including the split: median 0.15 ms, maximum 0.43 ms, at most 96 rows read.
 - Larger languages, from today's untagged tables: ru 111,481 lexemes, 1,846 patterns, 8.2 MB database; fi 89,268 lexemes,
   1,112 patterns, 4.9 MB. Lookups are as fast as for German.
-- **Not measured yet:** time and memory on the phone (M2), pattern counts of the other languages with features (M6).
+- **Not measured yet:** time and memory on the phone (M3), pattern counts of the other languages with features (M6).
 - `quality_gate.py` checks the form layer as soon as a `forms.tsv` lies next to `dict.tsv`. For today's German dictionary it
   would report 848 contradicting lemma links; 18,277 inflected words have no link. That is the baseline for M3.
 - `forms.tsv` is generated but not yet part of the pack. That happens in M3.
@@ -257,8 +258,24 @@ writing belong to that plan.
   though the version is not raised.
 - Nothing uses the new data yet, so typing does not change.
 
+**Implemented 2026-12-24.** Full suite 2,774 tests, 0 failures.
+- `WordForms.kt` (patterns and query), `WordFormsParser.kt`, `LanguagePackDataLevel.kt`; the query is part of `DictionaryStore`
+  with both stores behind it.
+- `InstalledLanguagesStore.updateAvailable` is the one answer for the language settings and the space bar.
+- `onUpgrade` rebuilds only the stock tables.
+- A broken `forms.tsv` is refused as a whole and never costs the dictionary: the store then answers `NoData`. The same holds
+  while a reseed is running.
+- `PackDataLevelPinTest` compares version and data level of every catalogue entry with its zip in `language-packs/`.
+- Checked once with the complete German data on the PC: 20,000 words give exactly the answers of `word_forms.py`. Import
+  1.0 s, median query 0.09 ms, 99 % below 0.45 ms, slowest 5.5 ms.
+- The installer of 1.5.48 imports a pack with `forms.tsv` and data level 2 without problems and skips the new file.
+- **For consumers:** the first query loads the patterns (55 ms on the PC). It must not run on the main thread.
+- All packs still have data level 1. No update is offered until M3 to M7 deliver new ones.
+
 ### M3 — German pilot data
 - Fix the test set and the baseline first (§7).
+- Ship `forms.tsv` in the pack: `build_zip.py`, third line of `version.txt`, `dataLevel` in the catalogue.
+- Measure query time, import time and memory on the phone (limits in §3.2).
 - Links: add missing ones, correct wrong ones. The best lemma per word follows the more frequent reading.
 - Form layer for nouns, adjectives, determiners, pronouns and verbs, in this order.
 - Compounds (§4).
