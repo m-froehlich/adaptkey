@@ -293,22 +293,35 @@ are in `dictionaries/de/round_d688.py`.
 
 | | before | after |
 |---|---|---|
-| Test set (1,062 questions), correct | 95.2 % | 98.6 % |
+| Test set (1,062 questions), correct | 95.2 % | 99.2 % |
 | of these: wrong form | 2.4 % (26) | 0.4 % (4) |
-| Words with a lemma link | 83,559 | about 107,000 |
-| Dictionary words the form layer explains | not available | 154,011 of 184,531 |
+| Functions agreeing with the independent second source | N 99.1, ADJ 99.0, V 98.4 % | 99.7 % each |
+| Rows in `dict.tsv` | 183,195 | 202,080 |
+| Dictionary words the form layer explains | not available | 172,052 of 202,080 |
+
+The second column of the third row was measured before the second source was used in the build, so it is the independent
+figure; afterwards that source also decides which variant comes first.
+
+- **Second source:** `german-pos-dict`, read by `second_sources.py` and `de/second_source.py`, compared by `de/cross_check.py`.
+  It fills 1,900 word families Wiktionary lacks, orders variants, and marks genders it does not know as rare ("der Rolle").
+- **Vocabulary:** 17,549 words added by `de/vocabulary_d688.py`: everyday words, inflected forms such as "könntest" and
+  "bekommst", and finance, politics and IT at the user's request (`domain_words_d688.txt`). Frequencies from `wordfreq`.
+  Decisions by hand are in `vocabulary_lists_d688.txt`. Left out: names, places and brands (the line of D-504 and D-610
+  (Plain-Noun Noise Purge (de))), old spellings, slurs, sexual insults.
+- **"dein" was missing altogether:** D-610 (Plain-Noun Noise Purge (de)) had removed its row, tagged NOUN,OTHER. It is back, and
+  its forms have realistic frequencies.
 
 - **Test set:** `dictionaries/de/forms_testset.txt`. Lemmas drawn at random and stratified, plus a hard section. The answers
   were written down by the planning session from its own knowledge, before looking at the data. **Nobody else has checked them
   yet**; a spot check by the user is welcome.
-- **Per part of speech:** nouns of the frequency ranks 1 to 2,000 100 %, 2,000 to 9,000 97.6 %; verbs 100 %; adjectives
+- **Per part of speech:** nouns of the frequency ranks 1 to 2,000 100 %, 2,000 to 9,000 98.4 %; verbs 100 %; adjectives
   95 to 100 %; determiners, pronouns, numerals 100 %. The 4 wrong answers are comparatives of "armenisch" and inflected "rosa".
-- **Links:** 24,437 added, 4,548 changed, 663 removed. Two random samples of 130 new links each contained one mistake
+- **Links, first run:** 24,437 added, 4,548 changed, 663 removed. Two random samples of 130 new links each contained one mistake
   ("leider" → "Leid", now an exception).
 - **Base forms:** 3,702 added whose inflected forms were already there ("jung", "heutig", "riesig", "edel").
 - **Hidden nouns:** 127 rows, chosen by hand out of 666 candidates ("Junge", "Stamm", "Treffen", "Gewissen"). Left out on
   purpose: nouns next to a very frequent word ("Waren", "Sein").
-- **Compounds:** 11,287. Checked against compounds the source knows itself: 96 % of the ones it splits get gender and forms
+- **Compounds:** 9,947. Checked against compounds the source knows itself: 96 % of the ones it splits get gender and forms
   right; it leaves about a third unsplit rather than guess.
 - **Ranking:** surnames and hardly used homographs come last and carry a mark ("*RARE", "SURNAME"); within a family the usual
   form comes first.
@@ -319,13 +332,14 @@ are in `dictionaries/de/round_d688.py`.
 - **Checks:** full app suite green with the new dictionary, quality gate passed, app and Python answer 20,000 words alike.
 
 **Open in M3:**
-1. Second source for cross-checking: `german.dict` from `german-pos-dict` (0.9 MB, CC BY-SA 4.0), needs a download.
-2. Everyday words that are missing altogether ("Reißverschluss"). Candidate for the frequencies: `wordfreq` 3.1.1 (56.8 MB,
-   several languages, data CC BY-SA 4.0 according to its `NOTICE.md`; the authors named there must be credited). Needs a
-   download.
-3. Phone measurement of §3.2. A pack for it: `dictionaries/dumps/de/adaptkey-lang-de.zip` (not committed), version 65 with
+1. Phone measurement of §3.2. A pack for it: `dictionaries/dumps/de/adaptkey-lang-de.zip` (not committed), version 65 with
    data level 2, so the new app accepts it over the installed version 65.
-4. The 63 casus cases of the LLM session.
+2. The 63 casus cases of the LLM session.
+3. The user's learned words: they will provide an export from the learned-words editor. It goes into `dictionaries/dumps/`
+   (ignored by Git), because it may contain private words. The user approves the selection before anything is taken over.
+4. Too low frequencies of everyday words that already existed: "müde" and "traurig" 28, "Feierabend" 12. The Wikipedia corpus
+   undercounts them; `wordfreq` could correct that. It changes suggestions and autocorrect widely, so it is a step of its own
+   with a comparison before and after.
 
 **Publication:** version, catalogue and the zip in `language-packs/` stay at 65 until M7. `DeploymentPinsTest` ties the three
 together, and everything pushed to `main` reaches the users at once.
@@ -367,6 +381,8 @@ See §6.
 - **Its result note contains:** numbers before and after, sources with licence, which ledger classes were really done, which
   are not applicable and why, and what remains uncertain.
 - **Nothing is pushed** before M7. Commits stay local.
+- **App tests after a data change** need `--rerun`: Gradle does not know that they read `dictionaries/` and otherwise reports
+  the old result as successful.
 - **On Windows**, run the scripts with `PYTHONUTF8=1`. Otherwise `quality_gate.py` stops when it prints samples with
   letters the console does not know (seen with Polish).
 
