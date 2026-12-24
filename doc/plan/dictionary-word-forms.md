@@ -1,0 +1,370 @@
+# AdaptKey — Plan: Dictionary Word Forms (word families with case, number and gender, all 32 languages, D-688)
+
+**Status: OPEN — plan created 2026-12-24 (D-688). Discussed with the user in three rounds on the same day; the user's
+decisions are listed in §1. Nothing implemented yet. `llm-integration.md` (planned for 1.6.0) needs M1 to M3 of this
+plan for its dictionary query.**
+
+---
+
+## 0. Summary
+
+- **Goal:** for a word and a case (plus number, gender and article type where the language needs them) the app reliably
+  gets the right form from the dictionary.
+- **One lemma link per word is not enough.** A new layer of word families (lexemes) and inflection patterns is added
+  next to today's `words` table, which stays the basis for search, frequency and ranking.
+- **Old app versions keep working.** `dict.tsv` keeps its format, the new data is an additional file in the same zip.
+- **No device stays incomplete.** Each pack carries a data level. A pack that was imported by an old app is offered as an
+  update by the new app, even with an equal version number.
+- **All 32 languages get every improvement.** German is the pilot, then one session per language, one after the other.
+  Everything is published together.
+- **The quality ledger** gets five new measure classes, each with a transferable procedure.
+
+---
+
+## 1. Decisions
+
+By the user:
+
+1. The separate layer of lexemes and forms next to `words` (2026-12-24, "Dein vorgeschlagenes Datenmodell passt").
+2. No device may be left with an incomplete dictionary because an old app version imported the pack first.
+3. All languages get these improvements now, so that no language is downgraded while the ledger stays truthful. One
+   session per language, worked off one after the other, results bundled in the planning session.
+4. Invented words and forms are removed: the next cleanup round.
+5. Hidden capitalisation is a data task for all languages, at least for German.
+6. Useful vocabulary growth is always welcome. The older rule "no vocabulary growth" only described the scope of earlier
+   rounds and is not a general ban.
+7. The licence must never endanger the F-Droid release.
+8. Learned Words are never deleted by an update, except when the stock dictionary now brings exactly that word.
+
+Resolved in this plan and accepted with "Plan schreiben": the data level (§3.4), patterns instead of single form rows
+(§3.2), German as the pilot, publication only after all languages are done (§6).
+
+---
+
+## 2. Findings (2026-12-24)
+
+Desktop measurements on `dictionaries/de/dict.tsv` v65 against the Wiktionary tables in the same folder. German noun
+cells are partly derived, so the numbers are approximate.
+
+### 2.1 What is missing today
+- The dictionary stores word, frequency, part of speech and one lemma. **Case, number and gender are not stored.**
+- 4.1 % of the covered German words belong to more than one lexeme; at frequency 1,000 and above it is 19.1 %. Examples:
+  "Polen" (Pole, Pol, polen), "Reise" (Reise, Reis, reisen).
+- 71 % of the German (lexeme, form) pairs have more than one grammatical function.
+- 15,610 inflected German forms have no link, 808 contradict the source ("Pläne" → "planen", "Stämme" → "stammen").
+- 12,908 forms of known German paradigms are missing.
+- The dictionary contains invented forms ("Skeptizismusen", "Papstten", "Hadesen"), probably minted by the old rule
+  scripts.
+
+### 2.2 Why the links are missing
+The collision rule of the ledger classes Q03/Q04 ("never write a form that already exists under any POS") skipped
+existing rows in the German rounds instead of linking them. That hit the frequent words. The later language pipelines
+link existing rows, but keep only the first lemma.
+
+| Language | Inflected forms without link |
+|---|---|
+| de | 15,610 |
+| el | 4,210 |
+| en | 1,160 |
+| es | 919 |
+| ru | 410 |
+| all others | 0 to 31 |
+
+Several lexemes per word exist in every language: es 28 %, en 20 %, tl 16 %, fr 12 % of the covered words.
+
+### 2.3 Hidden capitalisation
+`words` has one row per lower-cased key. If that row carries both readings (`Leben` NOUN,VERB,OTHER), the app already
+offers both casings (`CapitalisationEngine.isAmbiguousCasing`). But "junge" is tagged OTHER only: the noun is missing.
+That is the case for 973 of 975 hidden German nouns. The candidate list also contains curiosities ("Die", "Für"), so it
+needs a review and must not be applied automatically. In other languages mainly proper names are affected (pl "warszawa"
+is stored in lower case and not tagged as a proper noun); their candidate lists contain function words too.
+
+### 2.4 Size
+Explicit form rows do not scale: Finnish would need 2.4 million, Russian 1.3 million. Patterns do. Measured without
+feature tags, so the real number of patterns will be higher:
+
+| Language | Lexemes | Patterns, suffix only | Patterns, prefix + stem + suffix |
+|---|---|---|---|
+| fi | 89,268 | 1,202 | not measured |
+| ru | 111,481 | 2,100 | not measured |
+| pl | 48,927 | 5,045 | 1,373 |
+| cs | 29,190 | 3,588 | 1,552 |
+| de (verbs only) | 3,677 | 2,535 | 833 |
+| sw | 2,959 | 2,956 | 112 |
+
+A suffix-only pattern fails for languages with prefixes and for German participles ("gemacht"). The prefix belongs in.
+
+### 2.5 Delivery
+- All app versions load the pack from `main` (`LanguagePackCatalog`, raw GitHub URL).
+- F-Droid currently suggests 1.5.48. Its `LanguagePackInstaller` is identical to today's and skips unknown zip entries;
+  `LanguagePackInstallerTest` covers that ("install ignores unrelated entries").
+- `LanguagePackInstaller.readVersion` reads only the first two lines of `version.txt`, so a third line is safe.
+- Updates are detected by version number only. An equal version gives no hint, and a repeated import is refused as
+  "already current". That is the gap behind decision 2.
+
+### 2.6 Learned Words
+An update never deletes them (`DictionaryLoader.loadStores` reseeds only the stock tables). The exceptions today:
+`purgeLearnedCoveredByBundled` (exactly the same surface is now in stock, not edited by the user), the expiry setting
+(default: never), and removing a language (`language-removal-learned-words-warning.md`).
+**Trap:** `SqliteDictionaryStore.onUpgrade` drops all tables including the learned ones. It has never run, because
+`DATABASE_VERSION` has always been 1.
+
+---
+
+## 3. Design
+
+### 3.1 Data model
+- **Lexeme:** lemma in its true casing, part of speech, inherent features (gender, plural-only, ...), source, flags.
+  "Junge" (noun) and "jung" (adjective) are two lexemes.
+- **Form:** a surface in its true casing plus one or more feature bundles ("Kindern" = dative plural).
+- **Variants:** several forms may share one bundle ("Tags"/"Tages"). Flags mark archaic, rare and colloquial forms.
+- **Features are data.** The vocabulary follows UniMorph naming (`N;DAT;PL`). The code knows no language-specific list; it
+  only checks whether a bundle contains the requested features.
+- **Determiners and pronouns** are lexemes too. Their forms carry case, number and gender, and additionally which adjective
+  type they require ("dem" → weak, "einem" → mixed). An adjective without a determiner is strong.
+- **Verbs:** person, number, tense, mood, participles, infinitive, imperative, and the zu-infinitive of separable verbs.
+
+### 3.2 Storage
+- A **pattern** is a list of cells: prefix, suffix, feature bundles, flags. A lexeme stores its stem and its pattern.
+  A form is prefix + stem + suffix.
+- Irregular words simply get a pattern of their own.
+- New tables `lexemes` (indexed by the lower-cased stem and by the lower-cased lemma) and `patterns`, created additively
+  as in `ensureAdditiveSchema`. **`DATABASE_VERSION` stays 1.**
+- **Form → lexeme:** split the word into every possible prefix/stem/suffix, look up the stems in one indexed query, keep
+  the lexemes whose pattern contains that prefix/suffix pair. The patterns are loaded lazily.
+- M1 confirms this with real tagged German data before anything builds on it. Limits: a lookup below 5 ms on the phone,
+  and memory for the patterns below 5 MB for the largest language. If they are missed, the storage is revised here
+  first; the query of §3.3 does not change.
+
+### 3.3 Query
+In `DictionaryStore`, implemented by `SqliteDictionaryStore` and `InMemoryDictionaryStore`:
+
+- `lexemesOf(surface)`: all word families a word belongs to, with the bundles it has in each.
+- `formsOf(lexeme)`: the whole family.
+- `forms(surface, features)`: the matching forms of all its families.
+
+The answer is always one of three: **no data** (the installed pack has no form layer), **unknown word**, or **a list** with
+form, lexeme, bundles, flags and source. More than one entry means "ambiguous"; the caller decides. No call may ever
+return a guess. This is the interface that M2 of `llm-integration.md` expects.
+
+Forms generated on the device (M4 of `llm-integration.md`) are personal data: they go into a separate table that no
+reseed touches, are merged into the answers with their own source, and never override stock data. That table and its
+writing belong to that plan.
+
+### 3.4 Data level
+- `version.txt` gets a third line: the data level. Missing = 1. Packs with form data have level 2.
+- `LanguagePackCatalog.Entry` gets `dataLevel`. The app has a constant for the highest level it understands.
+- `InstalledLanguagesStore` records the level that was **really read in**: the smaller of the pack's level and the app's
+  level. Old apps record nothing, which reads as 1.
+- **Update available** = lower version **or** lower level than the catalog. This applies to both existing places:
+  `LanguagePacksActivity.buildRow` and `LanguagePackCatalog.updateAvailableFor` (marker on the space bar). `buildRow`
+  uses the shared function from now on instead of its own copy.
+- **Import** accepts an equal version if the pack's level is higher than the recorded one. An older version stays refused.
+- **Dismissed hints** (`suppressCatalogVersion`) also store the level, so an old dismissal cannot hide the new hint.
+- **Reseed:** `DictionaryLoader.loadStores` also reseeds if the level in the store is lower than the installed one. The level
+  is stored only after a complete seed.
+- If a newer pack no longer contains a file, the old copy is deleted, so that data from two packs never mixes.
+- English ships in the APK: its form data comes with the app, triggered by `BUNDLED_DICTIONARY_VERSION`.
+
+| Case | Result |
+|---|---|
+| Old app, new pack | works as today, form data skipped |
+| Then the app is updated | "update available", also with the same version; import accepted |
+| New app, old pack, never updated | works as today, `no data` for form queries |
+| New app, new pack | complete |
+| Pack with a higher level than the app understands | known part is used; a later app version offers the update |
+
+### 3.5 Pack format
+- New optional zip entry `forms.tsv` with a header line (format number) and two sections: patterns and lexemes.
+- `dict.tsv` and `bigram.tsv` keep their formats. The `lemma` column stays filled with the single best link, because old
+  app versions and today's consumers use it.
+- If `dict.tsv` ever has to change incompatibly, the new app gets a new zip name and the old zip stays as it is. A
+  separate branch is not needed.
+
+### 3.6 What does not change by itself
+- **New forms do not automatically become `words` rows.** Rare forms there change autocorrect. A form enters `words` only
+  if it is attested in the corpus or clearly common.
+- **Today's lemma consumers stay as they are until M4:** the same-family veto (D-404 (Learned Flooding: Three-Tier Plan)),
+  the family ranking of D-590 (Lemma-Family Ranking), and the learned-word linking.
+- `GenitivePromotion` and `genitiveCaseKeys` are removed by `llm-integration.md`, not here.
+
+---
+
+## 4. Sources and licence
+
+| Order | Source | Use |
+|---|---|---|
+| 1 | Wiktionary via kaikki.org, native edition where it exists | main source, now with all features |
+| 2 | A second source per language | cross-check; fills gaps only where source 1 is silent |
+| 3 | Compounds via their last part ("Hauptwert" like "Wert") | only with a check, marked as derived |
+| 4 | LLM | not for stock data |
+
+- **Second source for German:** `german-pos-dict` by LanguageTool, CC BY-SA 4.0 according to its `LICENSE` and `pom.xml`
+  (https://github.com/languagetool-org/german-pos-dict).
+- **Other languages:** UniMorph is a candidate. Its licence and origin are checked per language; data derived from the same
+  Wiktionary is no independent check.
+- **Licence rule:** only sources compatible with the data licence CC BY-SA 4.0. No NC or ND, no unclear origin. If the
+  licence cannot be proven at the source itself, the source is not used. Every source gets its entry in `CREDITS.md` in
+  the same commit.
+- **Compounds:** the naive split produces nonsense ("Süddeutschland" → "Schland"). Required: a known first part, a plausible
+  joint, a head with a minimum length, and matching gender where it is known.
+- **Downloads:** each file is announced with name, source and size and needs the user's approval. Raw dumps are never
+  committed (`.gitignore`: `dictionaries/*/*.jsonl`; the compressed files need the same protection). They are read as a
+  stream.
+
+---
+
+## 5. Milestones
+
+### M1 — tools and format, with German data
+- Shared extractor `dictionaries/extract_forms.py`: reads a dump as a stream and writes lexemes and forms with features.
+  What differs per language is configuration in the language folder, not a copy of the script.
+- Shared pattern builder, `forms.tsv` writer and reader, and a check that rebuilding all forms from the patterns gives
+  exactly the extracted forms.
+- Measure size, lookup time and memory (§3.2).
+- Extend `dictionaries/quality_gate.py`: every pattern reference resolves, no empty forms, no unknown features, every
+  `lemma` in `dict.tsv` agrees with the form layer or is listed as an exception.
+- **Gate:** the limits of §3.2 are met.
+
+### M2 — app foundation
+- Data level (§3.4), additive tables, streaming seed, the query (§3.3).
+- `onUpgrade` must no longer drop personal tables (learned words, bigrams, trigrams, blacklists). Covered by a test, even
+  though the version is not raised.
+- Nothing uses the new data yet, so typing does not change.
+
+### M3 — German pilot data
+- Fix the test set and the baseline first (§7).
+- Links: add missing ones, correct wrong ones. The best lemma per word follows the more frequent reading.
+- Form layer for nouns, adjectives, determiners, pronouns and verbs, in this order.
+- Compounds (§4).
+- Cleanup of invented forms: a form is suspicious if it has no source, no bigram and was minted by a rule. Suspicious
+  forms are checked against the second source, then removed. "Wiktionary does not know it" alone is not enough.
+- Hidden capitalisation: review the 975 candidates, add NOUN where the noun is really used ("Junge").
+- Vocabulary: common words that are missing ("Reißverschluss"), selected by frequency in a second corpus with a checked
+  licence, not imported in bulk.
+- Run the confusables scan again after every change to `words`.
+- **Gate:** the targets of §7 are met. From here on `llm-integration.md` can work with German.
+
+### M4 — switch today's consumers
+- "Same family" becomes "shares a lexeme" for the veto of D-404 (Learned Flooding: Three-Tier Plan), the
+  ranking of D-590 (Lemma-Family Ranking) and the learned-word linking.
+- One consumer at a time, each measured before and after with the existing suggestion and autocorrect tests. A consumer
+  that gets worse stays on the lemma column.
+- Without form data the lemma column remains the fallback.
+
+### M5 — procedure and ledger
+- Write the five classes of §8 into `dictionaries/quality_ledger.tsv` and the Language Contribution Guide, with what the
+  pilot taught. Correct the collision rule in the guide's Q03 section: existing rows are linked, not skipped.
+- Book German. Write the brief for the language sessions (§6).
+
+### M6 — the other 31 languages
+See §6.
+
+### M7 — bundling and publication
+- Merge ledger, catalogue (version, quality, core-missing set, data level), `CREDITS.md`, zips. Checksums too if
+  `catalog-checksum-verification.md` has landed by then.
+- Compatibility check with the installer of 1.5.48 (last F-Droid version) and 1.5.61: import of every new pack, then
+  update to the new app, then the hint and the import with an equal version.
+- Phone: load time and memory with the largest packs (ru, fi, uk, pl, it).
+- The user pushes. From that moment old app versions load the new packs too.
+
+---
+
+## 6. The language sessions
+
+- **One session at a time**, started from the planning session. The next one starts when the previous result has been
+  checked, so that each finding helps the next language.
+- **A session only changes** `dictionaries/<code>/` (English also `app/src/main/assets/en/`) and writes its result note.
+  Ledger, catalogue, guide, `CREDITS.md`, shared scripts and zips are changed only in the planning session. A problem in
+  a shared script is reported, not worked around locally.
+- **Each session does:** source and licence check, extraction with features, links, form layer, invented forms, hidden
+  capitalisation and proper names, vocabulary, measurement before and after, quality gate.
+- **Its result note contains:** numbers before and after, sources with licence, which ledger classes were really done, which
+  are not applicable and why, and what remains uncertain.
+- **Nothing is pushed** before M7. Commits stay local.
+
+Order: languages with cases first, because the case engine gains most there. Sizes of the source dumps in MB (HTTP header,
+2026-12-24):
+
+| Group | Languages |
+|---|---|
+| Pilot | de 310 |
+| Slavic and Baltic | pl 138, cs 40, sk 6, ru 309, uk 36, hr/bs/sr (shared dump, already on the disk), lt 9, lv 17 |
+| Other languages with cases | el 116, fi 273, et 6, hu 55, tr 46, az 16, uz 2, ro 40 |
+| Without noun cases | en 3,083, es 103, fr 737, it 44, pt 37, nl 135, da 12, sv 34, nb 12 |
+| Little or different inflection | id 3, ms 6, tl 18, sw 8 |
+
+Total about 5.6 GB, more than half of it English.
+
+---
+
+## 7. Measurement
+
+- **Baseline first.** No data round starts before its starting values are recorded.
+- **German test set:** about 300 lemmas, mixed by frequency and part of speech, checked by hand and not taken over from the
+  build source. It includes homographs, weak nouns, variants and capitalisation pairs.
+- **Targets for German** (form for a word plus features):
+
+| Value | Target |
+|---|---|
+| Correct, nouns among the 10,000 most frequent | at least 98 % |
+| Correct, adjectives and frequent verbs | at least 97 % |
+| Wrong form delivered | at most 0.5 % |
+
+  A wrong form is worse than a missing one.
+- **Together with the LLM:** the 63 casus cases of the LLM session, before and after.
+- **No regression:** suggestion and autocorrect tests, confusables scan, load time, memory.
+- **Other languages:** a sample per language, compared with a second independent source where one exists. No session claims a
+  check by a native speaker that did not take place. Without an independent source the note says so.
+
+---
+
+## 8. Quality ledger
+
+The existing bookings stay valid: in the ledger the procedure counts, not the yield. The new work gets new rows. Ids and
+weights are proposals and become final with the first commit (M5).
+
+| Id | Weight | Class |
+|---|---|---|
+| Q19 | 3 | link repair: missing and wrong lemma links against the tagged source |
+| Q20 | 5 | form layer: word families with features |
+| Q21 | 3 | invented forms: minted forms without any evidence removed |
+| Q22 | 2 | hidden readings: missing noun and proper-name readings behind a lower-case row |
+| Q23 | 3 | vocabulary extension by frequency from a second corpus |
+
+- All five start with `core` = `-`. As core classes, every pack that has not booked them yet would show the base-quality
+  notice as soon as German books, including English, which has none today.
+- Booked is only what was really done. "Not applicable" needs a written reason, for example a language without inflection for
+  Q20.
+- Catalogue values and `PackQualityLedgerTest` change in the same commit as the ledger.
+
+---
+
+## 9. Tests
+
+- **JVM:** pattern round trip, form → lexeme with prefixes, umlauts and Cyrillic, several families, variants, all three
+  answers of the query, broken lines in `forms.tsv`.
+- **JVM:** every row of the table in §3.4, dismissed hints, interrupted seed, a pack without `forms.tsv` after one with it.
+- **Robolectric:** learned words, blacklists and user edits survive a reseed and an `onUpgrade` run.
+- **Data:** the quality gate and `quality_score.py --check` for every language.
+
+---
+
+## 10. Risks
+
+| Risk | Answer |
+|---|---|
+| Too many patterns once features are added | measured in M1 before anything builds on it |
+| Load time or memory with large packs | streaming seed as today, checked on the phone in M7 |
+| More links weaken autocorrect | M4 switches one consumer at a time, with a comparison |
+| Real words removed as "invented" | several independent signs required, lists reviewed before removal |
+| Errors in languages nobody here speaks | second source, honest notes, conservative removal |
+| 1.6.0 waits for 31 languages | consequence of the joint publication; the LLM work itself can go on after M3 |
+| Two sessions edit the same files | only the planning session touches shared files |
+
+---
+
+## 11. Not part of this plan
+
+- Case detection, chips and forms generated on the device: `llm-integration.md`.
+- The warning when a language is removed: `language-removal-learned-words-warning.md`.
