@@ -4,7 +4,9 @@
 chat (2026-12-21: the F1–F6 design-question overview presented; 2026-12-23: all recommendations
 accepted, plus the user's own learning-toggle call). No code yet. Implementation opens in its own
 round(s) — the gap analysis estimates M for the chip-only variant (full candidate fusion would be L;
-this plan deliberately builds the M). The document changes nothing in `doc/books/AdaptKey-Spec.md`
+this plan deliberately builds the M). Amended 2026-12-24 with the user: the feature is no longer
+switched by its own picker but by the three-level setting "Fremdsprachige Wörter" (§11), which also
+makes the existing cross-language protection switchable. The document changes nothing in `doc/books/AdaptKey-Spec.md`
 yet: the addenda listed in §13 land only at implementation (M3).**
 
 Origin: the gap analysis `doc/analysis/feature-gap-vs-mainstream-keyboards.md` (Tier 2, "Multilingual
@@ -16,7 +18,11 @@ switch, and the D-106 (Language Architecture (Installable Languages)) protection
 cross-language veto (D-157 (due-die Protection in German), D-164 (sue-die Both Ways), the D-176
 (Blacklist Seeding Gap) blacklist, the D-587 (Veto Residual: Frequency Threshold) frequency scaling)
 and the D-494 (Foreign Words Not Learned) learning shield — deliberately keeps the languages apart.
-That protection exists for good reasons; this plan adds multilingual typing WITHOUT touching it.
+That protection exists for good reasons; this plan adds multilingual typing WITHOUT touching its rules.
+The only new thing it does to the apparatus is to let the user switch it off as a whole (§11, level
+"Korrigieren"). WHICH foreign words deserve protection while it is on (the "bite"/"bitte" and
+"day"/"das" class) is the subject of the separate plan `foreign-near-miss-words.md` (D-687 (Foreign
+Near-Miss Words)); the two plans are independent and may land in either order.
 
 ## 0. Kurzfassung
 
@@ -46,8 +52,10 @@ That protection exists for good reasons; this plan adds multilingual typing WITH
   already a store entry of its own language, so nothing is ever promoted and no D-494 waiver is even
   needed (§9). The new setting decides whether these writes happen at all; bigram next-word
   soft-follow is read-only and stays (user call: bigrams "machen nichts kaputt") (§10).
-- **Opt-in, inert until configured.** The picker default is "Aus"; nothing changes until a second
-  language is set. Visibility via the badge + one feature tip; NO space-bar change in V1 (§4/§12).
+- **One three-level setting, default = today's behaviour.** "Fremdsprachige Wörter": Korrigieren (no
+  foreign-word protection) / Akzeptieren (today, default) / Vorschlagen (additionally the chips of
+  this plan). The second-language picker appears only at "Vorschlagen" (§11). Visibility via the
+  badge + one feature tip; NO space-bar change in V1 (§4/§12).
 - Size M (2–3 device rounds). Full fusion, multi-pin, pair-symmetric chips and cross-language
   learning are documented non-goals (§15).
 
@@ -68,8 +76,8 @@ That protection exists for good reasons; this plan adds multilingual typing WITH
    promotion are the exact interplay surface for §7.
 3. **The D-106 veto** (`knownInOtherLanguage()` ~line 12312, `CommitPlanner.knownElsewhere`,
    `shieldedByOtherLanguageCasing()` — the D-629b casing rule): protects foreign words from being
-   corrected away and shapes D-494 learning. Stays byte-identical; the chip pass never consults or
-   weakens it (§3).
+   corrected away and shapes D-494 learning. The chip pass never consults or weakens it (§3); this
+   plan only puts the §11 level in front of it (its rules are D-687's subject, not this plan's).
 4. **Per-language stores, all loaded.** `providers`/`stores`/`engines` are maps keyed by `Language`
    over every INSTALLED language (`installStores()`); the pinned language's provider is already in
    memory. The chip pass costs one extra background lookup per suggestion refresh — no store loading,
@@ -95,7 +103,7 @@ That protection exists for good reasons; this plan adds multilingual typing WITH
 | # | Call | Decision |
 |---|---|---|
 | 1 | Architecture (F1) | **Chip-only.** No fusion, no context-gated second-language autocorrect: the active lexicon stays the only autocorrect authority. |
-| 2 | Selection (F3) | **Exactly one pinned second language** from the installed packs; feature inert until set. |
+| 2 | Selection (F3) | **Exactly one pinned second language** from the installed packs; chips only at the level "Vorschlagen" (row 11). |
 | 3 | Bar policy (F2) | **One reserved, marked slot**; gate = edit cost ≤ 1 + dedupe + own-scale frequency floor. |
 | 4 | Layout compat (F2) | **y/z fold for DE↔EN in V1** via a generic per-pair table, chip lookup only. |
 | 5 | C-23 (F4) | **Chips are counter-neutral** (no increment, no reset); the D-130 machinery otherwise unchanged. |
@@ -104,6 +112,7 @@ That protection exists for good reasons; this plan adds multilingual typing WITH
 | 8 | Bigram (F6) | **Read-only soft-follow**, one word, bundled rows only; no cross-language learned bigrams (user call: they "machen nichts kaputt"). |
 | 9 | Visibility (F3) | Badge + one feature tip; no space-bar change in V1. |
 | 10 | Rollout | Strings × 32 locales; one Languages-section catalog entry; spec addenda at implementation. |
+| 11 | Activation (2026-12-24) | **One three-level setting** "Fremdsprachige Wörter": Korrigieren / Akzeptieren (default, today's behaviour) / Vorschlagen. Replaces the picker's own "Aus" entry as the switch. |
 
 ## 3. The chip-only architecture (F1)
 
@@ -135,8 +144,8 @@ That protection exists for good reasons; this plan adds multilingual typing WITH
 
 - One setting: the second language, chosen from the installed packs (the picker lists endonyms like
   the language-pack rows, D-598; the currently active language appears too — selecting it simply
-  yields no chips, documented, no dynamic exclusion). Default "Aus" — the feature is inert until set
-  and every gate in §5/§11 reads the same policy object.
+  yields no chips, documented, no dynamic exclusion). The picker has no "Aus" entry: the level
+  "Vorschlagen" (§11) is the switch, and every gate in §5/§11 reads the same policy object.
 - The chip source is the pinned language **whenever it differs from the currently active language**.
   When the pin equals the active language (after a D-130 promotion or an explicit G-01 switch INTO
   the pinned language), the feature contributes nothing — the ordinary active-lexicon machinery
@@ -156,6 +165,7 @@ That protection exists for good reasons; this plan adds multilingual typing WITH
   takeover chips win outright. Real word content outranks emoji; the device round A verifies the
   bar stays calm (the gate constants live in the policy class and are tunable there).
 - **The gate** (all must hold; owned by a pure policy class, JVM-tested):
+  - the level is "Vorschlagen" (§11);
   - the pinned language is installed and differs from the active language (§4);
   - the composing token is letter-bearing and at least 2 characters;
   - the best second-language candidate's edit cost against the typed token is ≤ 1 (the D-205
@@ -214,7 +224,7 @@ That protection exists for good reasons; this plan adds multilingual typing WITH
 
 Second-language chips are suppressed in: password fields (D-650 (Password Field Hygiene)), the
 verbatim field classes (login/URL/email and the D-293/D-303 own-package NO_SUGGESTIONS concept),
-while a bar takeover is armed, and while the feature's picker is unset. In D-669 (Incognito Flag
+while a bar takeover is armed, and at every level other than "Vorschlagen" (§11). In D-669 (Incognito Flag
 Compliance + Manual Incognito Toggle)-effective fields the chips STAY (the bundled-data stance of
 D-657/D-682: generic language data, not personal content) — but every learning write is skipped
 there (§9), mirroring D-682's favorites-write skip.
@@ -257,17 +267,44 @@ there (§9), mirroring D-682's favorites-write skip.
 
 - Location: the Languages section of the Einrichten shell (placement at implementation under
   `try-it-out-field.md`/`onboarding-wizard.md`'s accordion discipline).
-- `d684_multilingual_second`: the picker (Aus + installed languages, endonym labels; default Aus).
-- `d684_multilingual_learning`: the toggle, visible only while a second language is set; the summary
+- `d684_foreign_words`: the three-level setting **"Fremdsprachige Wörter"** (user-agreed 2026-12-24;
+  the German labels are the agreed wording, the English ones are proposals: "Foreign words" -
+  Correct / Accept / Suggest). Each value says what happens to a foreign word:
+
+  | Level | Protection of typed foreign words | Automatic English routing / switch | Second-language chips |
+  |---|---|---|---|
+  | **Korrigieren** | off | off | off |
+  | **Akzeptieren** (default) | as today | as today | off |
+  | **Vorschlagen** | as today | as today | on (§3-§10) |
+
+  - **Korrigieren** is for users who only ever type one language: no foreign dictionary blocks a
+    correction any more. The D-106 veto answers "not known elsewhere", the A-03 routing stays on the
+    active language with autocorrect on, and the C-23/D-130 promotion never fires. The C-23 slider
+    keeps its stored value but is greyed out at this level. An explicit language change (G-01) works
+    unchanged. An A-07 undo remains the way to keep a single foreign word.
+  - **Learning at "Korrigieren"** (agent's call, flagged for review): the D-494 shield is off too, so a
+    foreign word the user insists on is learned like any other unknown word. Otherwise it could be
+    neither protected nor taught.
+  - **Akzeptieren** must be byte-identical to today's behaviour; an update changes nothing for
+    existing users. No migration is needed, because an unset key reads as this default.
+  - **Vorschlagen** promises suggestions, not full multilingual typing, which matches the chip-only
+    architecture (§3).
+  - To verify at implementation: whether the D-450-followup Cyrillic sibling routing follows the
+    level as well, or stays on because it chooses a script sibling rather than a foreign word.
+- `d684_multilingual_second`: the second-language picker (installed languages, endonym labels),
+  visible only at "Vorschlagen". Preselection (agent's call, flagged for review): English when it is
+  not the active language, otherwise the first other installed language. With no other language
+  installed the level stays selectable and the row points to the language packs.
+- `d684_multilingual_learning`: the toggle, visible only at "Vorschlagen"; the summary
   states the honest scope (reinforces within the second language's own list; never the active
   language's).
-- Both keys ride the ordinary Y-01 (Export / Import) settings export like every preference; no new
+- All three keys ride the ordinary Y-01 (Export / Import) settings export like every preference; no new
   store, no backup schema change.
 
 ## 12. Strings, tip, catalog
 
-- ~8 new strings (settings title, picker title, the "Aus" entry, toggle title + summary, tip chip
-  text, the badge's accessible suffix if D-683 coordination wants one) — all × 32 locale files via
+- ~12 new strings (the level setting's title + three values + one summary per value, picker title,
+  toggle title + summary, tip chip text, the badge's accessible suffix if D-683 coordination wants one) — all × 32 locale files via
   the D-628 (Rollout Strings (32 Languages)) CRLF-preserving script; `UiLocaleConsistencyTest`
   chases them.
 - One feature tip on the D-619 (Tip Clipboard-Chips) channel, armed at the FIRST second-language
@@ -278,21 +315,23 @@ there (§9), mirroring D-682's favorites-write skip.
 
 ## 13. Spec addenda (written at M3, not before)
 
-- §7 A-03: an addendum naming the chip pass — what it adds, that the routing/suppression semantics
-  are untouched, and that the gate is the token, not the verdict (§3).
+- §7 A-03: an addendum naming the chip pass and the §11 level — what they add, that the
+  routing/suppression semantics are untouched at "Akzeptieren"/"Vorschlagen" and off at "Korrigieren", and that the gate is the token, not the verdict (§3).
 - One new numbered section "Multilingual Typing (D-684)" carrying the feature contract (the reserved
   slot, the gate, the fold, the C-23 neutrality, the learning toggle, the soft-follow) — the exact
   section number taken at implementation (parallel sessions add sections concurrently).
 - §13/W-01: the chip-learning routing note (reinforcement-only, chip's own store, the toggle, the
   D-669 write skip).
-- §20: the two new setting rows, C-numbered at implementation.
+- §20: the three new setting rows, C-numbered at implementation.
 
 ## 14. Milestones
 
 - **M1 — policy + chip pass (code, JVM-tested):** the pure policy class (§5 gate table), the
-  second-language candidate pass, reserved-slot rendering + badge, the y/z compat table, settings
+  three-level setting with its gate in front of veto/routing/promotion (§11), the second-language
+  candidate pass, reserved-slot rendering + badge, the y/z compat table, settings
   keys, C-23 counter neutrality. Tests: policy gates, gate/dedupe/floor, fold, counter neutrality,
-  a Robolectric chip-render test. **Device round A:** mixed DE+EN sentences (chips appear where the
+  the level matrix of §11 ("Akzeptieren" byte-identical, "Korrigieren" corrects "bite"-class tokens as
+  if no other pack existed), a Robolectric chip-render test. **Device round A:** mixed DE+EN sentences (chips appear where the
   classifier stays German, correctly absent elsewhere), no silent corrections ever (the D-157/D-164
   veto cases re-run), bar calm beside emoji/clipboard chips, glide-typed tokens produce chips too
   (the pass runs on the composing token regardless of entry mode — verify item).

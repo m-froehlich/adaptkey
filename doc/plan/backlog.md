@@ -4,4 +4,16 @@ Per `doc/plan/README.md`. Entries here carry no D-number of their own; a number 
 the matching row added to `doc/books/AdaptKey-Topics.md`) only when an idea graduates into its own
 plan - the topics list must be checked for the next free number at that point, not before.
 
-(empty - the chip-smear idea graduated 2026-12-17 into `chip-tap-rescue.md` with D-655)
+## Smeared double taps
+
+Typing "bitte", the finger did not lift far enough between the two "t": Android delivered one continuous
+touch (one DOWN, one UP, about 0.2 s instead of the usual 0.1 s) and the second "t" never reached the app.
+Idea: recognise such a double tap from the pressure and contact area in the MOVE events, possibly together
+with the longer hold. Not planned now (user, 2026-12-24): the correction of missing double consonants in
+`foreign-near-miss-words.md` covers the practical case. It might still bring a noticeable gain one day.
+First step would be logging these values on the device, since it is unknown whether the short release shows
+up in them at all. Main risk: unwanted double letters, because the values differ a lot between devices.
+
+---
+
+(The chip-smear idea graduated 2026-12-17 into `chip-tap-rescue.md` with D-655.)
