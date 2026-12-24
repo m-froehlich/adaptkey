@@ -20,6 +20,7 @@
 # function, the usual one comes first.
 
 import sys
+import unicodedata
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -190,6 +191,11 @@ def read(path):
     if not forms.bundles or forms.bundles[0] != ():
         raise ValueError("bundle set 0 must be empty")
     return forms
+
+
+def is_plain(word):
+    """Letters, inner hyphens and apostrophes only - nothing the file format or a keyboard would stumble over."""
+    return bool(word) and all(ch.isalpha() or unicodedata.combining(ch) or ch in "'-" for ch in word)
 
 
 def read_paradigms(path):

@@ -12,6 +12,7 @@ import build_forms
 import extract_forms
 import quality_gate
 import repair_links
+import second_sources
 import word_forms
 
 GERMAN = json.loads((Path(__file__).parent / "de" / "forms_config.json").read_text(encoding="utf-8"))
@@ -132,6 +133,20 @@ class BuildFormsTest(unittest.TestCase):
         ordered = build_forms.order_variants(("Haus", "N", "NEUT", cells), self.dictionary(("Hause", 500, "NOUN")), GERMAN)[3]
         self.assertEqual(["DAT;SG;*ARCH"], ordered["Hause"])
 
+    def test_the_second_source_decides_which_variant_is_usual(self):
+        # "schon" is very frequent, but not as a form of "schonen".
+        dictionary = self.dictionary(("schon", 9000, "OTHER"), ("schone", 10, "VERB"))
+        cells = {"schon": ["IND;PRS;1;SG"], "schone": ["IND;PRS;1;SG"]}
+        confirmed = build_forms.confirmations([("schonen", "V", "", {"schone": ["IND;PRS;1;SG"]})])
+        ordered = build_forms.order_variants(("schonen", "V", "", cells), dictionary, GERMAN, confirmed["schonen", "V"])[3]
+        self.assertEqual({"schone": ["IND;PRS;1;SG"], "schon": ["IND;PRS;1;SG;*RARE"]}, ordered)
+
+    def test_a_gender_the_second_source_does_not_know_is_rare(self):
+        roll = ("Rolle", "N", "FEM", {"Rolle": ["NOM;SG"]})
+        wine = ("Rolle", "N", "MASC", {"Rolle": ["NOM;SG"]})
+        ranked = build_forms.rank([wine, roll], self.dictionary(("Rolle", 900, "NOUN")), GERMAN, [roll])
+        self.assertEqual(["FEM", "MASC;*RARE"], [p[2] for p in ranked])
+
     def test_a_homograph_without_support_is_rare_and_last(self):
         dictionary = self.dictionary(("schönen", 900, "OTHER"), ("schöne", 800, "OTHER"), ("schön", 200, "ADJECTIVE"))
         verb = ("schönen", "V", "", {"schönen": ["NFIN"], "schönt": ["IND;PRS;3;SG"]})
@@ -171,6 +186,28 @@ class RepairLinksTest(unittest.TestCase):
         self.assertEqual("entwickeln", links["entwickelter"], "one step to the base")
         self.assertIsNone(links["dem"], "determiners are not linked in this column")
         self.assertEqual("gehen", links["unbekannt"], "what the form layer does not know stays")
+
+
+class SecondSourcesTest(unittest.TestCase):
+    def test_morfologik_automaton(self):
+        # One entry, "ging_Dehen_V": every arc is the last of its node and followed by its target; the label comes separately.
+        # "D" cuts three bytes off "ging", what follows is appended. The first arc leads to the root node.
+        entry = b"ging_Dehen_V"
+        arcs = bytes([64]) + b"^" + bytes([3])
+        for i, label in enumerate(entry):
+            arcs += bytes([64 | 128, label]) if i < len(entry) - 1 else bytes([64 | 32, label, 0])
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "x.dict"
+            path.write_bytes(b"\\fsa\xc6" + bytes([0, 7, 1, 0]) + arcs)
+            self.assertEqual([("ging", "gehen", "V")], list(second_sources.morfologik(path)))
+            path.write_bytes(b"something else")
+            with self.assertRaises(ValueError):
+                list(second_sources.morfologik(path))
+
+    def test_message_pack(self):
+        data = bytes([0x92, 0x81, 0xA6]) + b"format" + bytes([0xA2]) + b"cB" + bytes([0xDC, 0, 2, 0xA3]) + b"und" + \
+            bytes([0xD9, 3]) + b"der"
+        self.assertEqual([{"format": "cB"}, ["und", "der"]], second_sources.unpack(data))
 
 
 class ExtractFormsTest(unittest.TestCase):

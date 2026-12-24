@@ -44,6 +44,18 @@ review, and those per-language entries say so honestly rather than implying unif
   licence). This ShareAlike obligation applies to the data files only; it does not affect the licence of
   the AdaptKey source code.
 
+Additional sources of the **German** dictionary (D-688):
+
+- **german-pos-dict** — https://github.com/languagetool-org/german-pos-dict (LanguageTool; originally exported from
+  Morphy, http://morphy.wolfganglezius.de/, extended by http://korrekturen.de/flexion). Licence: CC BY-SA 4.0. Used in
+  `forms.tsv` to fill gaps, to order variants and to cross-check the Wiktionary data.
+- **wordfreq 3.1.1** by Robyn Speer — https://github.com/rspeer/wordfreq. Licence of the data: CC BY-SA 4.0. Used to select
+  everyday, finance, politics and IT words for `dict.tsv` and to estimate their frequencies. According to its notice,
+  wordfreq contains data derived from Google Books Ngrams (http://books.google.com/ngrams), the Leeds Internet Corpus,
+  Wikipedia, ParaCrawl (https://paracrawl.eu), OPUS OpenSubtitles 2018 (http://opus.nlpl.eu/OpenSubtitles.php, originating
+  from http://www.opensubtitles.org/) and the freely available SUBTLEX word lists, among them SUBTLEX-DE, by Marc Brysbaert
+  et al. (http://crr.ugent.be/programs-data/subtitle-frequencies).
+
 The extraction scripts (`dictionaries/<code>/extract_wiki_dump.py`, `extract_wiktionary.py`,
 `merge_dict.py`, `merge_wiktionary.py`) are kept in this repository, one set per language, rather than as
 a single throwaway builder - each language's own real orthography (stress marks, casing rules, apostrophe

@@ -1,0 +1,66 @@
+# D-688: words from finance, politics and IT that belong into the German dictionary (the user's request: "die benutze ich
+# häufig"). Written by hand. Only missing ones are added. Words a source knows get their forms from there or from their last
+# part; "word|gender|genitive|plural" spells the forms out for the others ("-" = none, "=" = like the word itself).
+# --- finance
+Aktie Aktien Aktienkurs Aktienfonds Aktienmarkt Aktionär Aktionärin Anlage Anleger Anlegerin Anleihe Abgeltungssteuer Abschreibung
+Altersvorsorge Annuität Arbeitgeberanteil Ausschüttung Auszahlung Baufinanzierung Bankkonto Bargeld Basiszins Beitragsbemessungsgrenze
+Bilanz Bonität Börse Börsengang Börsenkurs Bruttogehalt Buchhaltung Buchwert Budget Bundesanleihe Cashflow|m|Cashflows|Cashflows Darlehen
+Dauerauftrag Depot Depotbank Derivat Dispo|m|Dispos|Dispos Dispokredit Diversifikation Dividende Dividendenrendite Eigenkapital Einkommensteuer
+Einkommensteuererklärung Einzahlung Emission Emittent Erbschaftsteuer Ertrag ETF|m|ETFs|ETFs Festgeld Festgeldkonto Finanzamt
+Finanzierung Finanzkrise Fonds Freibetrag Freistellungsauftrag Fremdkapital Geldanlage Gewerbesteuer Gewinnwarnung Girokonto Gläubiger
+Grundfreibetrag Grundsteuer Guthaben Haushalt Hedgefonds Hypothek IBAN|f|=|IBANs Immobilie Immobilienfonds Index Indexfonds Inflation Inflationsrate
+Insolvenz Insolvenzverfahren Investition Investment Investor Jahresabschluss Kapital Kapitalertrag Kapitalertragsteuer Kapitalmarkt
+Kaufkraft Kirchensteuer Kleinanleger Kontoauszug Kontostand Körperschaftsteuer Kreditkarte Kreditzins Kryptowährung Kündigungsfrist Kurs
+Kursgewinn Kursverlust Lastschrift Lastschriftverfahren Leitzins Leasing Liquidität Lohnsteuer Lohnsteuerklasse Mehrwertsteuer Mieteinnahme
+Minijob|m|Minijobs|Minijobs Nebenkosten Nettogehalt Nettolohn Niedrigzins Orderbuch Pfändung Portfolio Provision Prämie Quellensteuer Rate Ratenzahlung
+Rendite Rentenversicherung Rezession Rücklage Rückstellung Schuldner Solidaritätszuschlag Sondertilgung Sozialversicherung Sparbuch Sparplan
+Sparquote Spekulant Spekulation Steuerbescheid Steuerberater Steuererklärung Steuererstattung Steuerklasse Steuernummer Steuersatz
+Tagesgeld Tagesgeldkonto Tilgung Tilgungsrate Transaktion Überweisung Umsatzsteuer Unternehmensberatung Verbindlichkeit Verlust Vermögen
+Vermögensteuer Verzinsung Volatilität Vorabpauschale Vorsteuer Währung Wechselkurs Wertpapier Wertpapierdepot Wertpapierkennnummer
+Zahlungsziel Zins Zinsen Zinseszins Zinssatz Zinsrisiko Zwangsversteigerung thesaurierend ausschüttend liquide solvent insolvent bilanzieren
+verzinsen tilgen abschreiben spekulieren diversifizieren umschulden überweisen abbuchen einzahlen auszahlen refinanzieren steuerfrei
+steuerpflichtig zinslos volatil inflationär börsennotiert Bitcoin|m|Bitcoins/Bitcoin|Bitcoins Blockchain|f|=|Blockchains Broker|m|Brokers|= Neobroker|m|Neobrokers|=
+Fintech|n|Fintechs|Fintechs Startup|n|Startups|Startups Crash Spread|m|Spreads|Spreads
+# --- politics
+Abgeordnete Abstimmung Abschiebung Alleinregierung Ampelkoalition Amtszeit Asylantrag Asylbewerber Asylpolitik Asylrecht Aufrüstung Ausschuss
+Außenminister Außenministerin Außenpolitik Autokrat Autokratie Bundeshaushalt Bundeskanzler Bundeskanzlerin Bundesminister Bundesministerin
+Bundesministerium Bundespräsident Bundesrat Bundesregierung Bundestag Bundestagsabgeordneter Bundestagswahl Bundesverfassungsgericht
+Bürgerentscheid Bürgergeld Bürgerinitiative Bürgermeister Bürgermeisterin Demokratie Demokrat Demokratin demokratisch Diktatur Direktmandat
+Einwanderung Einwanderungsgesetz Energiepolitik Energiewende Entwicklungshilfe Erststimme Europaabgeordneter Europaparlament Europawahl
+Extremismus Finanzminister Finanzministerin Fraktion Fraktionschef Fraktionsvorsitzende Fraktionszwang Fünfprozenthürde Geheimdienst Gemeinderat
+Gesetzentwurf Gesetzgeber Gesetzgebung Gesundheitsminister Gesundheitspolitik Gewaltenteilung Gewerkschaft Gipfeltreffen Grundgesetz
+Grundrecht Grundrente Haushaltsdebatte Haushaltsloch Hochrechnung Innenminister Innenministerin Innenpolitik Kabinett Kanzleramt Kanzlerkandidat
+Kanzlerkandidatin Klimapolitik Klimaschutz Klimawandel Koalition Koalitionsvertrag Koalitionspartner Kommunalpolitik Kommunalwahl Kompromiss Krisenstab
+Landesregierung Landtag Landtagswahl Legislaturperiode Liberalismus Lobbyist Lobbyismus Mehrheitswahlrecht Meinungsfreiheit Meinungsumfrage
+Menschenrecht Migration Migrationspolitik Minderheitsregierung Mindestlohn Ministerpräsident Ministerpräsidentin Misstrauensvotum Mitbestimmung
+Nationalismus Neuwahl Opposition Oppositionsführer Oppositionspartei Parlament Parlamentarier parlamentarisch Partei Parteichef Parteichefin
+Parteimitglied Parteitag Parteivorsitz Pressefreiheit Pressekonferenz Pressesprecher Populismus Populist populistisch Rechtsextremist Rechtspopulismus
+Rechtsstaat rechtsstaatlich Referendum Reform Regierung Regierungschef Regierungserklärung Regierungspartei Rentenreform Rüstungsexport
+Sanktion Schuldenbremse Sitzverteilung Sondersitzung Sozialpolitik Sozialstaat Staatsanwaltschaft Staatsbürgerschaft Staatssekretär Steuerreform Stichwahl
+Tarifverhandlung Tarifvertrag Überhangmandat Umweltpolitik Untersuchungsausschuss Verfassung verfassungswidrig Verfassungsschutz Verteidigungsminister
+Verteidigungsministerin Vetorecht Volksabstimmung Volksbegehren Volkspartei Vorstand Wahlbeteiligung Wahlergebnis Wahlkampf Wahlkreis Wahllokal
+Wahlprogramm Wahlrecht Wahlversprechen Wähler Wählerin Wirtschaftsminister Wirtschaftspolitik Zivilgesellschaft Zuwanderung Zweistaatenlösung Zweitstimme
+abschieben abstimmen kandidieren regieren sanktionieren verstaatlichen privatisieren deregulieren überparteilich parteiintern innenpolitisch
+außenpolitisch wirtschaftspolitisch sozialpolitisch konservativ liberal linksextrem rechtsextrem basisdemokratisch
+# --- IT
+Abfrage Absturz Account|m|Accounts|Accounts Adapter|m|Adapters|= Administrator Admin|m|Admins|Admins Algorithmus Android|n|Androids|- Anwendung Anwendungsentwickler API|f|=|APIs App|f|=|Apps
+Arbeitsspeicher Architektur Array|n|Arrays|Arrays Attribut Auflösung Authentifizierung Autorisierung Backend|n|Backends|Backends Backup|n|Backups|Backups Bandbreite Barrierefreiheit Benutzer
+Benutzername Benutzeroberfläche Berechtigung Betriebssystem Bibliothek Bildschirm Bildschirmfoto Bit|n|Bits|Bits/Bit Branch|m|Branchs|Branches Browser|m|Browsers|= Bug|m|Bugs|Bugs Build|m|Builds|Builds Byte|n|Bytes|Bytes/Byte
+Cache|m|Caches|Caches Callback|m|Callbacks|Callbacks Chat|m|Chats|Chats Chatbot|m|Chatbots|Chatbots Client|m|Clients|Clients Cloud|f|=|Clouds Cluster|m|Clusters|= Code|m|Codes|Codes Codezeile Commit|m|Commits|Commits Compiler|m|Compilers|= Computer Container|m|Containers|=
+Cookie|n|Cookies|Cookies Cursor|m|Cursors|Cursor/Cursors Cyberangriff Dashboard|n|Dashboards|Dashboards Datei Dateiformat Dateigröße Dateiname Dateisystem Dateityp Datenbank Datenbankabfrage Datenleck Datenmodell Datensatz Datenschutz
+Datenschutzerklärung Datensicherung Datenstruktur Datentyp Datenverarbeitung Debugger|m|Debuggers|= Debugging|n|Debuggings|- Deployment|n|Deployments|Deployments Desktop|m|Desktops|Desktops Dialogfenster Domain|f|=|Domains Download|m|Downloads|Downloads Drucker
+Editor|m|Editors|Editoren/Editors Eingabe Eingabefeld Endgerät Endlosschleife Entwickler Entwicklerin Entwicklungsumgebung Exception|f|=|Exceptions Fehlerbehebung Fehlercode Fehlermeldung Fehlerquelle Festplatte Feature|n|Features|Features Firewall|f|=|Firewalls
+Firmware|f|=|Firmwares Framework|n|Frameworks|Frameworks Frontend|n|Frontends|Frontends Funktion Funktionsaufruf Glasfaser Grafikkarte Hacker|m|Hackers|= Hardware|f|=|- Hashwert Hotfix|m|Hotfix/Hotfixes|Hotfixes Hintergrundprozess Implementierung Index Informatik
+Informatiker Informatikerin Installation Instanz Interface Internetverbindung Interpreter|m|Interpreters|= Iteration JavaScript|n|JavaScripts|- Kernel|m|Kernels|= Klasse Kommandozeile Kompatibilität Konfiguration Konfigurationsdatei Konstruktor Konsole
+Laptop|m|Laptops|Laptops Laufwerk Laufzeit Laufzeitfehler Ladezeit Latenz Link|m|Links|Links Linux|n|=|- Log|n|Logs|Logs Logdatei Login|m|Logins|Logins Malware|f|=|- Mausklick Merge|m|Merges|Merges Methode Methodenaufruf Mikrocontroller|m|Mikrocontrollers|= Mikroprozessor Modul Monitor Netzwerk Netzwerkkabel
+Notebook|n|Notebooks|Notebooks Nullpointer|m|Nullpointers|= Nutzer Nutzerin Nutzerdaten Nutzungsbedingungen Oberfläche Objekt objektorientiert Open-Source Parameter Parser|m|Parsers|= Patch|m|Patches/Patchs|Patches Passwort Passwortmanager|m|Passwortmanagers|= Peripherie Performance|f|=|-
+Phishing|n|Phishings|- Pipeline|f|=|Pipelines Pixel|n|Pixels|= Plattform Plugin|n|Plugins|Plugins Podcast|m|Podcasts|Podcasts Polymorphie Popup|n|Popups|Popups Programm Programmcode Programmierer Programmiererin Programmiersprache Projektmanager|m|Projektmanagers|= Prototyp Provider|m|Providers|= Prozess Prozessor
+Pufferspeicher Quellcode Quelltext Query|f|=|Querys Ransomware|f|=|- Rechenleistung Rechenzentrum Refactoring|n|Refactorings|Refactorings Rekursion Release|n|Releases|Releases Repository|n|Repositorys|Repositorys Request|m|Requests|Requests Ressource Rollback|m|Rollbacks|Rollbacks Rollout|m|Rollouts|Rollouts Router|m|Routers|= Rückgabewert
+Scanner|m|Scanners|= Schaltfläche Schleife Schnittstelle Schriftart Screenshot|m|Screenshots|Screenshots Scrum|n|=|- Script|n|Scripts|Scripts Server|m|Servers|= Serverausfall Session|f|=|Sessions Sicherheitslücke Sicherheitsupdate|n|Sicherheitsupdates|Sicherheitsupdates Sicherung Sicherungskopie Skalierbarkeit Skript
+Smartphone|n|Smartphones|Smartphones Software|f|=|- Softwareentwickler Softwareentwicklung Softwarefehler Speicher Speicherplatz Speicherverbrauch Spam|m|Spams|- Spracheingabe Sprachmodell Spyware|f|=|- Startseite Streaming|n|Streamings|- String|m|Strings|Strings Suchmaschine Suchfunktion Supportanfrage Syntax Syntaxfehler
+Systemadministrator Tablet|n|Tablets|Tablets Tabelle Tabellenkalkulation Tastatur Tastaturbelegung Tastenkombination Template|n|Templates|Templates Terminal Testfall Testumgebung Textfeld Thread|m|Threads|Threads Ticket|n|Tickets|Tickets Timeout|n|Timeouts|Timeouts Token|n|Tokens|Tokens Tool|n|Tools|Tools Touchscreen|m|Touchscreens|Touchscreens Trojaner
+Treiber Tutorial|n|Tutorials|Tutorials Umgebungsvariable Unterordner Update|n|Updates|Updates Upgrade|n|Upgrades|Upgrades Upload|m|Uploads|Uploads URL|f|=|URLs Variable Vererbung Verschlüsselung Versionsnummer Versionsverwaltung Verzeichnis Videokonferenz Virenscanner|m|Virenscanners|= Virtualisierung Warteschlange
+Webbrowser|m|Webbrowsers|= Webcam|f|=|Webcams Webhook|m|Webhooks|Webhooks Webseite Webserver|m|Webservers|= Webdesign|n|Webdesigns|Webdesigns Whitelist|f|=|Whitelists Widget|n|Widgets|Widgets Wiederherstellung Windows WLAN|n|WLANs|WLANs Workaround|m|Workarounds|Workarounds Workflow|m|Workflows|Workflows Zertifikat Zugriffsrecht Zugangsdaten Zwischenablage
+Zwischenspeicher asynchron abwärtskompatibel authentifizieren autorisieren automatisieren benutzerfreundlich codieren debuggen deinstallieren deployen digitalisieren downloaden formatieren
+googeln hochladen herunterladen implementieren initialisieren installieren instanziieren kompatibel kompilieren konfigurieren kopieren mailen migrieren optimieren parametrisieren programmieren
+refaktorieren skalieren skalierbar scrollen speichern synchronisieren testen updaten validieren verschlüsseln entschlüsseln virtualisieren zurücksetzen

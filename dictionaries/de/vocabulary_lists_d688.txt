@@ -1,0 +1,34 @@
+# D-688: hand-made decisions for vocabulary_d688.py, taken on 2026-12-24 while looking through its proposals.
+
+# Brands, names, English words that are no German loans, old or wrong spellings, slurs and sexual insults, and words whose
+# frequency belongs to something else ("tim" is no imperative of "timen").
+[not wanted]
+high Mercedes happy Special Audi Porsche Boy Office Girl Opel Stop Shit jochen Daily Ferrari Case Family Channel Captain
+steinen His geilen Research Board Car Renault Act Dad Society Sin UdSSR schloßen Fiat Airbus Head Chief Toyota linden Pokemon
+Castle nature Vettel Beef Apollo Peugeot Ger small Area Association emden karsten Daddy Core Spirit Message Collection Para
+Christmas tüten SCHUFA Simpson Exchange Stadler Reader Step Ruprecht Meth Venture bischen Unit bingen Gun Discord letzen Lotus
+Shot Carbon Amp Visual zach Publishing Kamp Carina Affiliate Hentai Jonny Persona Leut Copy Cinema Nobody Default rott Zuwenig
+Weinzierl Sync Lala Iban Ginger Layer Roundup Drums Wochenend Transe Schmelzer Digger darren Skip Fighter Geballte Gefaßte
+mannen lavendel Nicki Handjob Crowd Heini Glock Coke Nigger Pornostar Vespa Gladbacher Window Viewer Peanuts Issue WählerInnen
+Halbfinal Natursekt Sexvideo Bolle Jogi Eren Thesis Standart Swap Paddy Winterkorn Cumshot Couture AUC melk Thon Mehrer
+muttern Hurensohn Schwuchtel Möse Gangbang fotzen verkackt Gossip Messi Brilliant Dit Stengel spazierengehen kund instant
+Gewagte Neubauer assi Bingo Shake Slot Garnichts letzt Muschi MILF Milf Blowjob wichsen Wichser bumsen ficken Fick Fotze
+Schlampe Nutella Rolex Viagra abspritzen Lar Sasse Tonus Iren Re Gros Chihuahua metallic Postillon Cosplay Weed Buggy Screening
+Fanboy Tuning Banking Timeline Spass Coupé Geschoß Swissness Trump High Fucking wieviel garnicht
+tim time game end kill fick fickt gefickt fickst male Male Grosse Grossen Sassen Toni Lars Karsten Irene Res Jochen Geschoßen
+diss twitter aufschrei haste toast EMs Linden Steinen Dinger
+google Hummels Mas Professore crashtest brecht push stream kehr zue gor disse Fange Koche Naturelle währen statten
+
+[reviewed]
+Scheiß beschissen
+
+# Adverbs, pronouns, interjections known to german-pos-dict.
+[particles]
+dein irgendwas irgendwer drüben letztens rauf vorgestern übermorgen eures andersrum oha drumherum juhu kurzum wovor psst
+irgendjemanden zumute bumm nachhause ahoi immerzu allerseits irgendwohin irgendwoher herzlichst hoppla irgendjemandem
+erfreulicherweise tunlichst jemandes wohlauf obenauf inhouse voilà drauflos allerorten sooft entzwei überallhin sondergleichen
+niemandes droben allerorts ehrlicherweise allabendlich eingedenk ätsch deinesgleichen zugegebenermaßen unsrer deiner deines
+
+# Rows that exist, but far too low: D-610 had removed "dein" as noun noise, its forms never got their real frequency.
+[raise]
+deine deinen deinem deiner deines drin

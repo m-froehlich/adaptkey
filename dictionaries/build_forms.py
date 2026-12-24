@@ -9,10 +9,11 @@
 #
 # 1. Selection: a lexeme is taken if its lemma is in dict.tsv, or if it explains a dictionary word nothing else explains
 #    ("jung" is no dictionary word, but "junge" is).
-# 2. Compounds: a noun the source does not know inherits the paradigm of its last part ("Hauptwert" like "Wert").
-#    Such lexemes carry the feature *COMP.
-# 3. Variants: where several forms share a function, the one the dictionary shows to be usual comes first; hardly used ones
-#    get the mark *RARE, the old dative ending the mark *ARCH.
+# 2. Gaps: dictionary words the first source does not explain are looked up in the second one, if
+#    dumps/<code>/second_paradigms.tsv exists. A noun unknown to both inherits the paradigm of its last part ("Hauptwert" like
+#    "Wert"); such lexemes carry the feature *COMP.
+# 3. Variants: where several forms share a function, those the second source confirms come first, then the ones the dictionary
+#    shows to be usual; the others get the mark *RARE, the old dative ending the mark *ARCH.
 # 4. Ranking: lexemes from common to rare. A lexeme is judged by the forms that are its own; the verb "schönen" shares its
 #    infinitive with "schön" and has no other form in the dictionary. Such hardly used homographs get the feature *RARE.
 
@@ -62,6 +63,15 @@ def select(paradigms, dictionary, config):
         if new and not set(features.split(";")) & set(config.get("names", [])):
             chosen.append(p)
     return chosen
+
+
+def fill_gaps(paradigms, second, dictionary, config):
+    """What the first source does not explain is taken from the second one - for lemmas the first one does not have at all."""
+    present = {p[:2] for p in paradigms}
+    explained = {surface.lower() for p in paradigms for surface in p[3]}
+    tags = config.get("dictionary_tags", {})
+    return [p for p in second if p[:2] not in present and any(
+        s in dictionary.words and s.lower() not in explained and dictionary.tags[s] & set(tags.get(p[1], ())) for s in p[3])]
 
 
 class Compounds:
@@ -122,13 +132,29 @@ def add_compounds(paradigms, dictionary, config):
     for word, tags in dictionary.tags.items():
         if "NOUN" in tags and "PROPER_NOUN" not in tags and word.lower() not in explained and word[0].isupper():
             paradigm = compounds.paradigm(word)
-            if paradigm:
+            # "Wissenschafts" is a fragment of a word that is well known, not a genitive of "Wissen" + "Schaft".
+            if paradigm and paradigm[0].lower() not in explained:
                 added.setdefault(paradigm[0], paradigm)
     return list(added.values())
 
 
-def order_variants(paradigm, dictionary, config):
-    """Step 3. Returns the paradigm with its cells in order and the marks added."""
+def confirmations(second):
+    """{(lemma, part of speech): {bundle: surfaces}} of the second source."""
+    result = defaultdict(lambda: defaultdict(set))
+    for lemma, pos, _, cells in second:
+        for surface, bundles in cells.items():
+            for b in bundles:
+                result[lemma, pos][b].add(surface)
+    return result
+
+
+def order_variants(paradigm, dictionary, config, confirmed=None):
+    """
+    Step 3. Returns the paradigm with its cells in order and the marks added. `confirmed` is what the second source says about
+    this lemma: where it knows a function, a form it does not list for it is no usual one, whatever its frequency says
+    ("schon" is frequent, but not as a form of "schonen").
+    """
+    confirmed = confirmed or {}
     lemma, pos, features, cells = paradigm
     marks = defaultdict(dict)
     for mark_pos, function, ending in config.get("archaic_endings", []):
@@ -150,7 +176,13 @@ def order_variants(paradigm, dictionary, config):
         # The frequency of "Staat" says nothing about a plural "Staat", that of "kranker" nothing about a comparative.
         return len(kinds[surface]) > 1 and (surface == lemma or pos == "ADJ")
 
+    def refuted(surface):
+        known = [b for b in cells[surface] if confirmed.get(b)]
+        return bool(known) and not any(surface in confirmed[b] for b in known)
+
     def evidence(surface):
+        if refuted(surface):
+            return -2
         rivals = {s for b in cells[surface] for s in by_function[b]} - {surface}
         if doubtful(surface) and any(len(kinds[s]) == 1 for s in rivals):
             return -1
@@ -166,7 +198,8 @@ def order_variants(paradigm, dictionary, config):
                     if group[s] == old:
                         group[s] = first
             for surface in surfaces:
-                if best >= MIN_EVIDENCE and evidence(surface) < RARE_SHARE * best:
+                if best >= MIN_EVIDENCE and evidence(surface) < RARE_SHARE * best or \
+                        best > -2 and confirmed.get(function) and surface not in confirmed[function]:
                     marks[surface].setdefault(function, "*RARE")
     if pos in config.get("rare_if_unattested", []) and dictionary.frequency(lemma) >= COMMON_LEMMA and \
             not any(dictionary.frequency(s) for s in cells if s != lemma):
@@ -178,8 +211,23 @@ def order_variants(paradigm, dictionary, config):
         s: [bundle(set(b.split(";")) | {marks[s][b]}) if b in marks[s] else b for b in cells[s]] for s in ordered}
 
 
-def rank(paradigms, dictionary, config):
+def unconfirmed_genders(paradigms, second):
+    """
+    Indexes of nouns whose gender the second source does not list, while it lists that of a homograph: "die Rolle" is common,
+    "der Rolle" (a wine) is not.
+    """
+    genders = defaultdict(set)
+    for lemma, pos, gender, _ in second:
+        if gender:
+            genders[lemma, pos].add(gender)
+    confirmed = {p[:2] for p in paradigms if genders[p[:2]] & set(p[2].split(";"))}
+    return {i for i, p in enumerate(paradigms)
+            if p[:2] in confirmed and not genders[p[:2]] & set(p[2].split(";"))}
+
+
+def rank(paradigms, dictionary, config, second=()):
     """Step 4."""
+    unconfirmed = unconfirmed_genders(paradigms, second)
     names = set(config.get("names", []))
     # A surname never disputes a form with a common word: "Tage" speaks for "Tag" although somebody is called so.
     owners = Counter(surface for _, _, features, cells in paradigms if not names & set(features.split(";"))
@@ -200,13 +248,13 @@ def rank(paradigms, dictionary, config):
             rival[surface] = max(rival[surface], total)
     judged = []
     weight = defaultdict(int)
-    for paradigm, (total, highest) in zip(paradigms, own_evidence):
+    for i, (paradigm, (total, highest)) in enumerate(zip(paradigms, own_evidence)):
         lemma, pos, features, cells = paradigm
         feature_set = set(filter(None, features.split(";")))
         is_name = bool(feature_set & names)
         # "Pole" shares all of its forms with others, so its frequency cannot be told and it is not called rare.
         has_own = bool(own_forms(paradigm))
-        if has_own and rival[lemma] >= MIN_EVIDENCE and total < RARE_SHARE * rival[lemma]:
+        if i in unconfirmed or has_own and rival[lemma] >= MIN_EVIDENCE and total < RARE_SHARE * rival[lemma]:
             feature_set.add("*RARE")
         disputed = has_own and owners[lemma] > (0 if is_name else 1)
         judged.append((feature_set, is_name))
@@ -281,14 +329,25 @@ def main(code, compounds_only):
     config = json.loads((word_forms.BASE / code / "forms_config.json").read_text(encoding="utf-8"))
     dictionary = Dictionary(word_forms.dictionary_path(code))
     paradigms = list(word_forms.read_paradigms(word_forms.BASE / "dumps" / code / "paradigms.tsv"))
+    # Words no source has ("Webhook"), written by hand.
+    extra = word_forms.BASE / code / "extra_paradigms.tsv"
+    if extra.exists():
+        paradigms += word_forms.read_paradigms(extra)
     chosen = select(paradigms, dictionary, config)
     if compounds_only:
         check_compounds(chosen, dictionary, config)
         return
+    second_path = word_forms.BASE / "dumps" / code / "second_paradigms.tsv"
+    second = list(word_forms.read_paradigms(second_path)) if second_path.exists() else []
+    if not second:
+        print("no second source: variants are ordered by frequency only")
+    filled = fill_gaps(chosen, second, dictionary, config)
+    chosen += filled
     selected = len(chosen)
     chosen += add_compounds(chosen, dictionary, config)
     # Ranking first: it reads the unmarked frequencies; the marks of the variants do not change it.
-    ordered = [order_variants(p, dictionary, config) for p in rank(chosen, dictionary, config)]
+    confirmed = confirmations(second)
+    ordered = [order_variants(p, dictionary, config, confirmed.get(p[:2])) for p in rank(chosen, dictionary, config, second)]
     forms = word_forms.Forms()
     for paradigm in ordered:
         forms.add(*paradigm)
@@ -296,7 +355,7 @@ def main(code, compounds_only):
     forms.write(target)
     loaded = verify(ordered, target)
     explained = sum(1 for word in dictionary.words if loaded.lexemes_of(word))
-    print(f"{target.name}: {len(loaded.lexemes)} lexemes ({len(chosen) - selected} compounds), "
+    print(f"{target.name}: {len(loaded.lexemes)} lexemes ({len(filled)} from the second source, {len(chosen) - selected} compounds), "
           f"{len(loaded.patterns)} patterns, {len(loaded.bundles)} bundle sets, {target.stat().st_size / 1e6:.2f} MB; "
           f"explains {explained} of {len(dictionary.words)} dictionary words; round trip OK")
 
