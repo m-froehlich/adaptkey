@@ -288,9 +288,7 @@ class LanguagePacksActivity : SettingsScreenActivity() {
      * app release raises the catalog version past what was dismissed.
      */
     private fun buildRow(entry: LanguagePackCatalog.Entry, installed: Boolean): View {
-        val updateAvailable = installed &&
-            InstalledLanguagesStore.installedVersion(this, entry.language) < entry.version &&
-            InstalledLanguagesStore.suppressedCatalogVersion(this, entry.language) < entry.version
+        val updateAvailable = installed && InstalledLanguagesStore.updateAvailable(this, entry.language)
         val row = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply {
@@ -440,13 +438,15 @@ class LanguagePacksActivity : SettingsScreenActivity() {
                 requireNotNull(input) { "cannot open $uri" }
                 staged.outputStream().use { output -> input.copyTo(output) }
             }
-            val version = LanguagePackInstaller.readVersion(staged, language)
+            val header = LanguagePackInstaller.readHeader(staged, language)
             val installedVersion = if (alreadyInstalled) InstalledLanguagesStore.installedVersion(this, language) else null
-            val check = LanguagePackInstaller.compareVersions(version, installedVersion)
+            val check = LanguagePackInstaller.compareVersions(
+                header.version, installedVersion, header.dataLevel, InstalledLanguagesStore.installedDataLevel(this, language)
+            )
             when (check) {
                 LanguagePackInstaller.VersionCheck.INSTALL -> {
                     LanguagePackInstaller.install(staged, LanguagePackStorage.packDir(this), language)
-                    InstalledLanguagesStore.add(this, language, version)
+                    InstalledLanguagesStore.add(this, language, header.version, header.dataLevel)
                     // D-596: the keyboard owes one green space-bar confirmation flash now - the
                     // resident service consumes the flag at its next field focus (see
                     // SpaceInstallFlashStore's own KDoc for why it is a prefs flag, not a service field).
@@ -472,7 +472,7 @@ class LanguagePacksActivity : SettingsScreenActivity() {
                     // D-386-followup, older than what's installed) - suppress the "update available"
                     // hint for this exact catalog version so it does not reappear on every rebuild()
                     // until a future app release raises the catalog further.
-                    InstalledLanguagesStore.suppressCatalogVersion(this, language, entry.version)
+                    InstalledLanguagesStore.suppressCatalogVersion(this, language, entry.version, entry.dataLevel)
                 }
             }
             check

@@ -41,6 +41,9 @@ class InMemoryDictionaryStore(private val clock: () -> Long = { System.currentTi
     private val learnedBigramTouch = HashMap<String, Long>()
     private val learnedTrigramTouch = HashMap<String, Long>()
     private val generation = java.util.concurrent.atomic.AtomicLong()
+    // D-688: the form layer, null without one.
+    private var formPatterns: FormPatterns? = null
+    private val lexemes = HashMap<String, MutableList<LexemeRow>>()
     
     override fun writeGeneration(): Long = generation.get()
     
@@ -51,6 +54,43 @@ class InMemoryDictionaryStore(private val clock: () -> Long = { System.currentTi
         } finally {
             generation.incrementAndGet()
         }
+    }
+    
+    /**
+     * D-688: replaces the form layer.
+     *
+     * @param reader the content of a `forms.tsv` (closed by this call)
+     *
+     * @throws java.io.IOException if the content does not follow the format; the store then has no form layer
+     */
+    fun importForms(reader: java.io.Reader): Unit = write {
+        formPatterns = null
+        lexemes.clear()
+        val builder = FormPatterns.Builder()
+        WordFormsParser.parse(reader, Int.MAX_VALUE, object : WordFormsParser.Target {
+            override fun bundles(texts: List<String>) = texts.forEach(builder::addBundles)
+            
+            override fun patterns(texts: List<String>) = texts.forEach(builder::addPattern)
+            
+            override fun lexemes(rows: List<LexemeRow>) {
+                rows.forEach { lexemes.getOrPut(it.stem.lowercase()) { ArrayList() }.add(it) }
+            }
+        })
+        formPatterns = builder.build()
+    }
+    
+    private fun rowsByStem(stems: Set<String>): List<LexemeRow> = stems.flatMap { lexemes[it].orEmpty() }
+    
+    override fun readingsOf(word: String): WordFormsResult {
+        val patterns = formPatterns ?: return WordFormsResult.NoData
+        val readings = patterns.readingsOf(word, ::rowsByStem)
+        return if (readings.isEmpty()) WordFormsResult.UnknownWord else WordFormsResult.Found(readings)
+    }
+    
+    override fun formsOf(lexeme: Lexeme): List<WordForm> = formPatterns?.formsOf(lexeme) ?: emptyList()
+    
+    override fun forms(word: String, features: Set<String>): WordFormsResult {
+        return formPatterns?.forms(word, features, ::rowsByStem) ?: WordFormsResult.NoData
     }
     
     override fun putWord(entry: WordEntry): Unit = write {

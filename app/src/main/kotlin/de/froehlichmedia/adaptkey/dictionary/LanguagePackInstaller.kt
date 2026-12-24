@@ -55,6 +55,7 @@ object LanguagePackInstaller {
     private const val ABBREVIATIONS_ENTRY_NAME = "abbreviations.tsv"
     private const val DIACRITICS_ENTRY_NAME = "diacritics.tsv"
     private const val VERSION_ENTRY_NAME = "version.txt"
+    private const val FORMS_ENTRY_NAME = "forms.tsv"
     
     /**
      * An archive fully extracted into its target language's own subfolder as `.part` files - staged on
@@ -82,6 +83,7 @@ object LanguagePackInstaller {
      *           enough today that there is no real "unknown/legacy pack" case in practice - every pack
      *           either already carries a real version or is fresh enough that version 1 is simply correct -
      *           so this fallback is a pragmatic default, not a placeholder for a case expected to matter.
+     * @property forms D-688: the staged optional word forms, or null when the archive had none
      */
     class ParsedPack(
         val language: Language,
@@ -90,8 +92,17 @@ object LanguagePackInstaller {
         val hints: File?,
         val abbreviations: File?,
         val diacritics: File?,
-        val version: Int
+        val version: Int,
+        val forms: File?
     )
+    
+    /**
+     * D-688: what `version.txt` says about an archive.
+     *
+     * @property version see [ParsedPack.version]
+     * @property dataLevel the data level this app gets out of the archive, see [LanguagePackDataLevel]
+     */
+    data class Header(val version: Int, val dataLevel: Int)
     
     /**
      * Unzips [archive] into [packDir] unconditionally, validating it contains at least [language]'s unigram
@@ -140,11 +151,20 @@ object LanguagePackInstaller {
      * @param packVersion the freshly-parsed archive's own [ParsedPack.version]
      * @param installedVersion the currently installed version, or null when the language is not installed
      *        at all yet (there is nothing to compare against)
+     * @param packDataLevel D-688: the data level this app gets out of the archive
+     * @param installedDataLevel D-688: the level recorded for the installed pack; a lower one means that an older app
+     *        imported this very version and skipped a part of it, so the same version is applied once more
      * @return the outcome - see [VersionCheck]'s own cases
      */
-    fun compareVersions(packVersion: Int, installedVersion: Int?): VersionCheck {
+    fun compareVersions(
+        packVersion: Int,
+        installedVersion: Int?,
+        packDataLevel: Int = LanguagePackDataLevel.BASIC,
+        installedDataLevel: Int = LanguagePackDataLevel.BASIC
+    ): VersionCheck {
         return when {
             installedVersion == null || packVersion > installedVersion -> VersionCheck.INSTALL
+            packVersion == installedVersion && packDataLevel > installedDataLevel -> VersionCheck.INSTALL
             packVersion == installedVersion -> VersionCheck.ALREADY_CURRENT
             else -> VersionCheck.OLDER_THAN_INSTALLED
         }
@@ -185,9 +205,22 @@ object LanguagePackInstaller {
      * @throws LanguageMismatchException when `version.txt`'s own declared language code is present and does
      *         not match [language]
      */
-    fun readVersion(archive: File, language: Language): Int {
+    fun readVersion(archive: File, language: Language): Int = readHeader(archive, language).version
+    
+    /**
+     * D-688: like [readVersion], plus the archive's data level (the optional third line of `version.txt`).
+     *
+     * @param archive the staged archive file
+     * @param language the language this archive is expected to contain
+     *
+     * @return the version and the data level
+     *
+     * @throws IOException when the archive cannot be opened as a zip at all
+     * @throws LanguageMismatchException see [readVersion]
+     */
+    fun readHeader(archive: File, language: Language): Header {
         ZipFile(archive).use { zip ->
-            return readVersion(zip, language)
+            return readHeader(zip, language)
         }
     }
     
@@ -223,7 +256,7 @@ object LanguagePackInstaller {
             if (zip.getEntry(WORDS_ENTRY_NAME) == null) {
                 throw IOException("archive is missing $WORDS_ENTRY_NAME")
             }
-            readVersion(zip, language)
+            readHeader(zip, language).version
         }
         val languageDir = File(packDir, language.code)
         if (!languageDir.isDirectory && !languageDir.mkdirs()) {
@@ -234,6 +267,7 @@ object LanguagePackInstaller {
         var hints: File? = null
         var abbreviations: File? = null
         var diacritics: File? = null
+        var forms: File? = null
         try {
             // Copy loop: sequential streaming with per-entry CRC verification (ZipInputStream checks each
             // entry's CRC as it is drained - a corrupt payload fails here, never silently imports).
@@ -246,6 +280,7 @@ object LanguagePackInstaller {
                         HINTS_ENTRY_NAME -> File(languageDir, HINTS_ENTRY_NAME + TEMP_SUFFIX).also { hints = it }
                         ABBREVIATIONS_ENTRY_NAME -> File(languageDir, ABBREVIATIONS_ENTRY_NAME + TEMP_SUFFIX).also { abbreviations = it }
                         DIACRITICS_ENTRY_NAME -> File(languageDir, DIACRITICS_ENTRY_NAME + TEMP_SUFFIX).also { diacritics = it }
+                        FORMS_ENTRY_NAME -> File(languageDir, FORMS_ENTRY_NAME + TEMP_SUFFIX).also { forms = it }
                         else -> null
                     }
                     if (staged != null) {
@@ -264,11 +299,11 @@ object LanguagePackInstaller {
             // Best-effort directory cleanup: a fresh first-import failure leaves the just-created
             // subfolder empty at this point, so it goes away with the .part files (an update's
             // subfolder still holds the previously installed files and correctly survives).
-            listOfNotNull(words, bigrams, hints, abbreviations, diacritics).forEach { it.delete() }
+            listOfNotNull(words, bigrams, hints, abbreviations, diacritics, forms).forEach { it.delete() }
             languageDir.delete()
             throw t
         }
-        return ParsedPack(language, requireNotNull(words), bigrams, hints, abbreviations, diacritics, version)
+        return ParsedPack(language, requireNotNull(words), bigrams, hints, abbreviations, diacritics, version, forms)
     }
     
     /**
@@ -279,6 +314,8 @@ object LanguagePackInstaller {
      * D-505: this is now a pure rename per staged `.part` file (created by [extract] next to their final
      * locations) instead of a byte copy - the atomic "only rename into place once everything succeeded"
      * contract of the original design is kept verbatim.
+     * 
+     * D-688: an optional file the new pack no longer contains is deleted, so data from two packs never mixes.
      * 
      * @param packDir the private language-pack directory (its per-language subfolder is created if absent)
      * @param pack the extracted pack to apply
@@ -291,10 +328,15 @@ object LanguagePackInstaller {
             throw IOException("cannot create language pack directory: $languageDir")
         }
         moveToFinal(File(languageDir, WORDS_ENTRY_NAME), pack.words)
-        pack.bigrams?.let { moveToFinal(File(languageDir, BIGRAMS_ENTRY_NAME), it) }
-        pack.hints?.let { moveToFinal(File(languageDir, HINTS_ENTRY_NAME), it) }
-        pack.abbreviations?.let { moveToFinal(File(languageDir, ABBREVIATIONS_ENTRY_NAME), it) }
-        pack.diacritics?.let { moveToFinal(File(languageDir, DIACRITICS_ENTRY_NAME), it) }
+        moveOrDelete(File(languageDir, BIGRAMS_ENTRY_NAME), pack.bigrams)
+        moveOrDelete(File(languageDir, HINTS_ENTRY_NAME), pack.hints)
+        moveOrDelete(File(languageDir, ABBREVIATIONS_ENTRY_NAME), pack.abbreviations)
+        moveOrDelete(File(languageDir, DIACRITICS_ENTRY_NAME), pack.diacritics)
+        moveOrDelete(File(languageDir, FORMS_ENTRY_NAME), pack.forms)
+    }
+    
+    private fun moveOrDelete(target: File, staged: File?) {
+        if (staged == null) target.delete() else moveToFinal(target, staged)
     }
     
     /**
@@ -313,6 +355,8 @@ object LanguagePackInstaller {
         File(languageDir, HINTS_ENTRY_NAME + TEMP_SUFFIX).delete()
         File(languageDir, ABBREVIATIONS_ENTRY_NAME + TEMP_SUFFIX).delete()
         File(languageDir, DIACRITICS_ENTRY_NAME + TEMP_SUFFIX).delete()
+        File(languageDir, FORMS_ENTRY_NAME + TEMP_SUFFIX).delete()
+        File(languageDir, FORMS_ENTRY_NAME).delete()
         File(languageDir, BIGRAMS_ENTRY_NAME).delete()
         File(languageDir, HINTS_ENTRY_NAME).delete()
         File(languageDir, ABBREVIATIONS_ENTRY_NAME).delete()
@@ -324,10 +368,10 @@ object LanguagePackInstaller {
         return removed
     }
     
-    /** D-308: the version/language check over an already-open zip, shared by [readVersion] and [extract]. */
-    private fun readVersion(zip: ZipFile, language: Language): Int {
+    /** D-308: the version/language check over an already-open zip, shared by [readHeader] and [extract]. */
+    private fun readHeader(zip: ZipFile, language: Language): Header {
         val versionEntry = zip.getEntry(VERSION_ENTRY_NAME)
-            ?: return InstalledLanguagesStore.DEFAULT_VERSION
+            ?: return Header(InstalledLanguagesStore.DEFAULT_VERSION, LanguagePackDataLevel.BASIC)
         val versionBytes = zip.getInputStream(versionEntry).use { it.readBytes() }
         val versionLines = String(versionBytes, Charsets.UTF_8)
             .lines()
@@ -338,7 +382,10 @@ object LanguagePackInstaller {
         if (declaredCode != null && !declaredCode.equals(language.code, ignoreCase = true)) {
             throw LanguageMismatchException(declaredCode, language.code)
         }
-        return version
+        val declaredLevel = versionLines.getOrNull(2)?.toIntOrNull() ?: LanguagePackDataLevel.BASIC
+        // An archive that promises word forms without containing them must not count as complete.
+        val dataLevel = if (zip.getEntry(FORMS_ENTRY_NAME) == null) LanguagePackDataLevel.BASIC else declaredLevel
+        return Header(version, dataLevel.coerceIn(LanguagePackDataLevel.BASIC, LanguagePackDataLevel.SUPPORTED))
     }
     
     /** D-505: the per-file atomic apply - rename the staged `.part` over its final location, or nothing. */

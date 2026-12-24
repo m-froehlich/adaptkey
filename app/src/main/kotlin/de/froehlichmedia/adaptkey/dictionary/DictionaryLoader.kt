@@ -4,8 +4,10 @@
 package de.froehlichmedia.adaptkey.dictionary
 
 import android.content.Context
+import android.util.Log
 import de.froehlichmedia.adaptkey.language.InstalledLanguagesStore
 import de.froehlichmedia.adaptkey.language.Language
+import java.io.IOException
 import java.io.Reader
 
 /**
@@ -106,6 +108,8 @@ object DictionaryLoader {
      */
     private const val SEED_CHUNK_SIZE = 20_000
     
+    private const val TAG = "DictionaryLoader"
+    
     /**
      * The SQLite database file backing [language]'s dictionary. Public so the C-05 blacklist editor can
      * open the very store the running keyboard uses for that language.
@@ -154,13 +158,14 @@ object DictionaryLoader {
                 store.setBundledContentVersion(BUNDLED_DICTIONARY_VERSION)
                 if (language !in BUNDLED_LANGUAGES) {
                     store.setInstalledPackVersion(InstalledLanguagesStore.installedVersion(context, language))
+                    store.setInstalledPackDataLevel(InstalledLanguagesStore.installedDataLevel(context, language))
                 }
             } else if (language in BUNDLED_LANGUAGES && store.bundledContentVersion() < BUNDLED_DICTIONARY_VERSION) {
                 store.resetBundledWords()
                 seed(context, language, store)
                 store.setBundledContentVersion(BUNDLED_DICTIONARY_VERSION)
                 reseeded = true
-            } else if (language !in BUNDLED_LANGUAGES && store.installedPackVersion() < InstalledLanguagesStore.installedVersion(context, language)) {
+            } else if (language !in BUNDLED_LANGUAGES && packIsNewerThanStore(context, language, store)) {
                 // D-334: a newer pack was imported (LanguagePackInstaller wrote fresh TSVs and
                 // InstalledLanguagesStore recorded the new version). Reseed only the seeded tables - the
                 // learned overlay, blacklist, and pending-blacklist marks stay untouched, exactly like the
@@ -168,6 +173,7 @@ object DictionaryLoader {
                 store.resetBundledWords()
                 seed(context, language, store)
                 store.setInstalledPackVersion(InstalledLanguagesStore.installedVersion(context, language))
+                store.setInstalledPackDataLevel(InstalledLanguagesStore.installedDataLevel(context, language))
                 reseeded = true
             }
             // D-639: right after either reseed the fresh bundle may now cover learned rows it did not
@@ -218,6 +224,29 @@ object DictionaryLoader {
             DictionaryAssetParser.forEachBigramChunk(reader, SEED_CHUNK_SIZE) { chunk ->
                 store.bulkImport(emptyList(), chunk)
             }
+        }
+        // D-688: optional, and never worth losing the dictionary for - without it, form questions get "no data".
+        formsReader(context, language)?.let { reader ->
+            try {
+                store.importForms(reader, SEED_CHUNK_SIZE)
+            } catch (e: IOException) {
+                Log.w(TAG, "word forms of ${language.code} not usable: ${e.message}")
+            }
+        }
+    }
+    
+    /** D-688: a higher data level counts like a newer version, see [LanguagePackDataLevel]. */
+    private fun packIsNewerThanStore(context: Context, language: Language, store: SqliteDictionaryStore): Boolean {
+        return store.installedPackVersion() < InstalledLanguagesStore.installedVersion(context, language) ||
+            store.installedPackDataLevel() < InstalledLanguagesStore.installedDataLevel(context, language)
+    }
+    
+    /** D-688: streaming source for [seed], word-form counterpart of [wordsReader] (optional file). */
+    private fun formsReader(context: Context, language: Language): Reader? {
+        return if (language in BUNDLED_LANGUAGES) {
+            assetReader(context, "${language.code}/forms.tsv")
+        } else {
+            LanguagePackStorage.formsReader(context, language)
         }
     }
     

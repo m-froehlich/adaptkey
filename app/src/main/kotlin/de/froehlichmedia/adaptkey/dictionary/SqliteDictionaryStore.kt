@@ -8,6 +8,7 @@ import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
 import android.database.sqlite.SQLiteStatement
+import java.io.Reader
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicLong
 
@@ -64,6 +65,14 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
     private val bigramStatements = HashMap<String, SQLiteStatement>()
     private var statementDatabase: SQLiteDatabase? = null // guarded by bigramStatements
     
+    // D-688: the inflection patterns, loaded on the first question about word forms and again after an import.
+    // `patterns` is null when the installed dictionary has no complete form layer.
+    private class LoadedForms(val generation: Long, val patterns: FormPatterns?)
+    
+    @Volatile
+    private var loadedForms: LoadedForms? = null
+    private val formsLock = Any()
+    
     init {
         // D-177/D-178: additive and idempotent (CREATE TABLE IF NOT EXISTS), so it reaches an
         // already-installed device's existing database - whose onCreate() ran long before these tables
@@ -105,21 +114,19 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
             "CREATE TABLE $TABLE_BIGRAMS (prevkey TEXT NOT NULL, wkey TEXT NOT NULL, count INTEGER NOT NULL, PRIMARY KEY (prevkey, wkey))"
         )
         database.execSQL(
-            "CREATE TABLE $TABLE_BLACKLIST (wkey TEXT PRIMARY KEY, category TEXT NOT NULL, origin TEXT, added_at INTEGER)"
+            "CREATE TABLE IF NOT EXISTS $TABLE_BLACKLIST (wkey TEXT PRIMARY KEY, category TEXT NOT NULL, origin TEXT, added_at INTEGER)"
         )
         ensureAdditiveSchema(database)
     }
     
+    /**
+     * D-688: only the stock tables are rebuilt; [DictionaryLoader] then finds an empty store and seeds it again. Everything
+     * personal - learned words and their context, the blacklists - is left alone: it exists nowhere else.
+     */
     override fun onUpgrade(database: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
-        database.execSQL("DROP TABLE IF EXISTS $TABLE_WORDS")
-        database.execSQL("DROP TABLE IF EXISTS $TABLE_BIGRAMS")
-        database.execSQL("DROP TABLE IF EXISTS $TABLE_BLACKLIST")
-        database.execSQL("DROP TABLE IF EXISTS $TABLE_LEARNED")
-        database.execSQL("DROP TABLE IF EXISTS $TABLE_LEARNED_BIGRAMS")
-        database.execSQL("DROP TABLE IF EXISTS $TABLE_LEARNED_TRIGRAMS")
-        database.execSQL("DROP TABLE IF EXISTS $TABLE_PENDING_BLACKLIST")
-        database.execSQL("DROP TABLE IF EXISTS $TABLE_META")
+        STOCK_TABLES.forEach { database.execSQL("DROP TABLE IF EXISTS $it") }
         onCreate(database)
+        database.delete(TABLE_META, "key = ?", arrayOf(META_KEY_FORMS_COMPLETE))
     }
     
     private fun ensureAdditiveSchema(database: SQLiteDatabase) {
@@ -158,6 +165,14 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
         database.execSQL(
             "CREATE TABLE IF NOT EXISTS $TABLE_META (key TEXT PRIMARY KEY, value TEXT NOT NULL)"
         )
+        // D-688: the form layer (see FormPatterns). Additive like everything here, so no DATABASE_VERSION bump.
+        database.execSQL("CREATE TABLE IF NOT EXISTS $TABLE_FORM_BUNDLES (id INTEGER PRIMARY KEY, bundles TEXT NOT NULL)")
+        database.execSQL("CREATE TABLE IF NOT EXISTS $TABLE_FORM_PATTERNS (id INTEGER PRIMARY KEY, cells TEXT NOT NULL)")
+        database.execSQL(
+            "CREATE TABLE IF NOT EXISTS $TABLE_LEXEMES (stemkey TEXT NOT NULL, stem TEXT NOT NULL, " +
+                "pattern INTEGER NOT NULL, pos TEXT NOT NULL, features TEXT NOT NULL)"
+        )
+        database.execSQL("CREATE INDEX IF NOT EXISTS ${TABLE_LEXEMES}_stemkey ON $TABLE_LEXEMES (stemkey)")
     }
     
     /**
@@ -426,11 +441,169 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
         try {
             database.execSQL("DELETE FROM $TABLE_WORDS")
             database.execSQL("DELETE FROM $TABLE_BIGRAMS")
+            deleteForms(database)
             database.setTransactionSuccessful()
         } finally {
             database.endTransaction()
         }
         noteWrite()
+        counters.forms.incrementAndGet()
+    }
+    
+    private fun deleteForms(database: SQLiteDatabase) {
+        database.delete(TABLE_META, "key = ?", arrayOf(META_KEY_FORMS_COMPLETE))
+        database.execSQL("DELETE FROM $TABLE_LEXEMES")
+        database.execSQL("DELETE FROM $TABLE_FORM_PATTERNS")
+        database.execSQL("DELETE FROM $TABLE_FORM_BUNDLES")
+    }
+    
+    /**
+     * D-688: replaces the form layer, in several transactions so that a large language does not block for long. The layer
+     * only becomes visible with the last one: after an interrupted or failed import the store answers
+     * [WordFormsResult.NoData] instead of working with half of the data.
+     *
+     * @param reader the content of a `forms.tsv` (closed by this call)
+     * @param chunkSize how many lexemes one transaction carries
+     *
+     * @throws java.io.IOException if the content cannot be read or does not follow the format
+     */
+    fun importForms(reader: Reader, chunkSize: Int) {
+        reader.use {
+            try {
+                inWriteTransaction { deleteForms(db) }
+                counters.forms.incrementAndGet()
+                WordFormsParser.parse(it, chunkSize, object : WordFormsParser.Target {
+                    override fun bundles(texts: List<String>) = insertNumbered(TABLE_FORM_BUNDLES, texts)
+                    
+                    override fun patterns(texts: List<String>) = insertNumbered(TABLE_FORM_PATTERNS, texts)
+                    
+                    override fun lexemes(rows: List<LexemeRow>) = insertLexemes(rows)
+                })
+                putMeta(META_KEY_FORMS_COMPLETE, "1")
+            } finally {
+                counters.forms.incrementAndGet()
+            }
+        }
+    }
+    
+    private fun insertNumbered(table: String, texts: List<String>) = inWriteTransaction {
+        db.compileStatement("INSERT INTO $table VALUES (?, ?)").use { statement ->
+            texts.forEachIndexed { id, text ->
+                statement.bindLong(1, id.toLong())
+                statement.bindString(2, text)
+                statement.executeInsert()
+            }
+        }
+    }
+    
+    private fun insertLexemes(rows: List<LexemeRow>) = inWriteTransaction {
+        db.compileStatement("INSERT INTO $TABLE_LEXEMES VALUES (?, ?, ?, ?, ?)").use { statement ->
+            rows.forEach { row ->
+                statement.bindString(1, row.stem.lowercase())
+                statement.bindString(2, row.stem)
+                statement.bindLong(3, row.pattern.toLong())
+                statement.bindString(4, row.partOfSpeech)
+                statement.bindString(5, row.features)
+                statement.executeInsert()
+            }
+        }
+    }
+    
+    /** The patterns of the current form layer, or null without one. */
+    private fun formPatterns(): FormPatterns? {
+        loadedForms?.let { if (it.generation == counters.forms.get()) return it.patterns }
+        synchronized(formsLock) {
+            val generation = counters.forms.get()
+            loadedForms?.let { if (it.generation == generation) return it.patterns }
+            val patterns = if (meta(META_KEY_FORMS_COMPLETE) == null) null else readPatterns()
+            loadedForms = LoadedForms(generation, patterns)
+            return patterns
+        }
+    }
+    
+    private fun readPatterns(): FormPatterns {
+        val builder = FormPatterns.Builder()
+        db.rawQuery("SELECT bundles FROM $TABLE_FORM_BUNDLES ORDER BY id", null).use { cursor ->
+            while (cursor.moveToNext()) {
+                builder.addBundles(cursor.getString(0))
+            }
+        }
+        db.rawQuery("SELECT cells FROM $TABLE_FORM_PATTERNS ORDER BY id", null).use { cursor ->
+            while (cursor.moveToNext()) {
+                builder.addPattern(cursor.getString(0))
+            }
+        }
+        return builder.build()
+    }
+    
+    private fun lexemesByStem(stems: Set<String>): List<LexemeRow> {
+        val result = ArrayList<LexemeRow>()
+        // SQLite allows 999 arguments per statement; a word of ordinary length has a handful of possible stems.
+        stems.chunked(MAX_SQL_ARGUMENTS).forEach { part ->
+            db.rawQuery(
+                "SELECT stem, pattern, pos, features FROM $TABLE_LEXEMES WHERE stemkey IN (${part.joinToString(",") { "?" }})",
+                part.toTypedArray()
+            ).use { cursor ->
+                while (cursor.moveToNext()) {
+                    result.add(LexemeRow(cursor.getString(0), cursor.getInt(1), cursor.getString(2), cursor.getString(3)))
+                }
+            }
+        }
+        return result
+    }
+    
+    override fun readingsOf(word: String): WordFormsResult = withForms { patterns ->
+        val readings = patterns.readingsOf(word, ::lexemesByStem)
+        if (readings.isEmpty()) WordFormsResult.UnknownWord else WordFormsResult.Found(readings)
+    }
+    
+    override fun formsOf(lexeme: Lexeme): List<WordForm> = formPatterns()?.formsOf(lexeme) ?: emptyList()
+    
+    override fun forms(word: String, features: Set<String>): WordFormsResult = withForms { patterns ->
+        patterns.forms(word, features, ::lexemesByStem)
+    }
+    
+    /**
+     * Answers a question with the current patterns. If the dictionary was reseeded meanwhile, patterns and lexemes may stem
+     * from different packs, so that answer is thrown away.
+     */
+    private fun withForms(question: (FormPatterns) -> WordFormsResult): WordFormsResult {
+        val generation = counters.forms.get()
+        val patterns = formPatterns() ?: return WordFormsResult.NoData
+        val answer = question(patterns)
+        return if (counters.forms.get() == generation) answer else WordFormsResult.NoData
+    }
+    
+    private fun meta(key: String): String? {
+        return db.rawQuery("SELECT value FROM $TABLE_META WHERE key = ?", arrayOf(key)).use { cursor ->
+            if (cursor.moveToFirst()) cursor.getString(0) else null
+        }
+    }
+    
+    private fun putMeta(key: String, value: String) {
+        val values = ContentValues().apply {
+            put("key", key)
+            put("value", value)
+        }
+        db.insertWithOnConflict(TABLE_META, null, values, SQLiteDatabase.CONFLICT_REPLACE)
+    }
+    
+    /**
+     * D-688: the data level of the language pack this store was last seeded from, see [LanguagePackDataLevel].
+     *
+     * @return the recorded level, [LanguagePackDataLevel.BASIC] if none is recorded
+     */
+    fun installedPackDataLevel(): Int {
+        return meta(META_KEY_INSTALLED_PACK_DATA_LEVEL)?.toIntOrNull() ?: LanguagePackDataLevel.BASIC
+    }
+    
+    /**
+     * Records the data level this store was seeded from, so that the next start does not seed it again.
+     *
+     * @param level the level to record
+     */
+    fun setInstalledPackDataLevel(level: Int) {
+        putMeta(META_KEY_INSTALLED_PACK_DATA_LEVEL, level.toString())
     }
     
     /**
@@ -1947,6 +2120,7 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
     private class SharedCounters {
         val writes = AtomicLong()
         val blacklist = AtomicLong()
+        val forms = AtomicLong()
     }
     
     companion object {
@@ -1990,6 +2164,15 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
         private const val TABLE_PENDING_BLACKLIST = "pending_blacklist"
     private const val TABLE_BLACKLIST_CASING = "blacklist_casing"
         private const val TABLE_META = "meta"
+        private const val TABLE_FORM_BUNDLES = "form_bundles"
+        private const val TABLE_FORM_PATTERNS = "form_patterns"
+        private const val TABLE_LEXEMES = "lexemes"
+        
+        // D-688: everything that comes from a pack or the APK and can be seeded again at any time.
+        private val STOCK_TABLES = listOf(TABLE_WORDS, TABLE_BIGRAMS, TABLE_FORM_BUNDLES, TABLE_FORM_PATTERNS, TABLE_LEXEMES)
+        private const val MAX_SQL_ARGUMENTS = 900
+        private const val META_KEY_FORMS_COMPLETE = "forms_complete"
+        private const val META_KEY_INSTALLED_PACK_DATA_LEVEL = "installed_pack_data_level"
         private const val META_KEY_BUNDLED_VERSION = "bundled_version"
         private const val META_KEY_INSTALLED_PACK_VERSION = "installed_pack_version"
         private const val META_KEY_LEARNED_CLEANUP_VERSION = "learned_cleanup_version"

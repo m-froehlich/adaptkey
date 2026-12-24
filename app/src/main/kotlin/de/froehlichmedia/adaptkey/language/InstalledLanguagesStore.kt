@@ -5,6 +5,8 @@ package de.froehlichmedia.adaptkey.language
 
 import android.content.Context
 import android.content.SharedPreferences
+import de.froehlichmedia.adaptkey.dictionary.LanguagePackCatalog
+import de.froehlichmedia.adaptkey.dictionary.LanguagePackDataLevel
 import de.froehlichmedia.adaptkey.settings.LanguageResourceCaches
 
 /**
@@ -23,6 +25,8 @@ object InstalledLanguagesStore {
     private const val KEY_INSTALLED = "installed"
     private const val KEY_VERSION_PREFIX = "version_"
     private const val KEY_SUPPRESSED_CATALOG_PREFIX = "suppressed_catalog_"
+    private const val KEY_DATA_LEVEL_PREFIX = "data_level_"
+    private const val KEY_SUPPRESSED_DATA_LEVEL_PREFIX = "suppressed_data_level_"
     
     /**
      * D-307: the default version assumed for an install with no version recorded at all - every language
@@ -63,11 +67,53 @@ object InstalledLanguagesStore {
      * @param language the newly installed language
      * @param version D-307: the installed pack's own version; defaults to [DEFAULT_VERSION] for call sites
      *        that do not care about version tracking (e.g. test fixtures)
+     * @param dataLevel D-688: the data level this app really read out of the pack, see [LanguagePackDataLevel]
      */
-    fun add(context: Context, language: Language, version: Int = DEFAULT_VERSION) {
+    fun add(
+        context: Context,
+        language: Language,
+        version: Int = DEFAULT_VERSION,
+        dataLevel: Int = LanguagePackDataLevel.BASIC
+    ) {
         save(context, load(context) + language)
-        prefs(context).edit().putInt(KEY_VERSION_PREFIX + language.name, version).apply()
+        prefs(context).edit()
+            .putInt(KEY_VERSION_PREFIX + language.name, version)
+            .putInt(KEY_DATA_LEVEL_PREFIX + language.name, dataLevel)
+            .apply()
         LanguageResourceCaches.invalidateAll()
+    }
+    
+    /**
+     * D-688: the data level recorded with [language]'s install. An app version from before this mechanism recorded none,
+     * which correctly reads as [LanguagePackDataLevel.BASIC]: it skipped everything beyond that.
+     *
+     * @param context any valid context
+     * @param language the language to check
+     *
+     * @return the recorded data level
+     */
+    fun installedDataLevel(context: Context, language: Language): Int {
+        return prefs(context).getInt(KEY_DATA_LEVEL_PREFIX + language.name, LanguagePackDataLevel.BASIC)
+    }
+    
+    /**
+     * D-688: whether the catalog offers something newer or more complete for [language] than what is installed - the one
+     * answer for both the language settings and the marker on the space bar.
+     *
+     * @param context any valid context
+     * @param language the language to check
+     *
+     * @return true if an update should be offered
+     */
+    fun updateAvailable(context: Context, language: Language): Boolean {
+        return LanguagePackCatalog.updateAvailableFor(
+            language = language,
+            isInstalled = language in load(context),
+            installedVersion = installedVersion(context, language),
+            suppressedCatalogVersion = suppressedCatalogVersion(context, language),
+            installedDataLevel = installedDataLevel(context, language),
+            suppressedCatalogDataLevel = suppressedCatalogDataLevel(context, language)
+        )
     }
     
     /**
@@ -106,9 +152,31 @@ object InstalledLanguagesStore {
      * @param context any valid context
      * @param language the language whose hint to suppress
      * @param catalogVersion the catalog version the user dismissed
+     * @param catalogDataLevel D-688: the catalog's data level at that moment, so that an older dismissal cannot hide a
+     *        later offer of more complete data
      */
-    fun suppressCatalogVersion(context: Context, language: Language, catalogVersion: Int) {
-        prefs(context).edit().putInt(KEY_SUPPRESSED_CATALOG_PREFIX + language.name, catalogVersion).apply()
+    fun suppressCatalogVersion(
+        context: Context,
+        language: Language,
+        catalogVersion: Int,
+        catalogDataLevel: Int = LanguagePackDataLevel.BASIC
+    ) {
+        prefs(context).edit()
+            .putInt(KEY_SUPPRESSED_CATALOG_PREFIX + language.name, catalogVersion)
+            .putInt(KEY_SUPPRESSED_DATA_LEVEL_PREFIX + language.name, catalogDataLevel)
+            .apply()
+    }
+    
+    /**
+     * D-688: the data level that belongs to [suppressedCatalogVersion].
+     *
+     * @param context any valid context
+     * @param language the language to check
+     *
+     * @return the dismissed data level, [LanguagePackDataLevel.BASIC] if none is recorded
+     */
+    fun suppressedCatalogDataLevel(context: Context, language: Language): Int {
+        return prefs(context).getInt(KEY_SUPPRESSED_DATA_LEVEL_PREFIX + language.name, LanguagePackDataLevel.BASIC)
     }
     
     /**
@@ -122,6 +190,8 @@ object InstalledLanguagesStore {
         prefs(context).edit()
             .remove(KEY_VERSION_PREFIX + language.name)
             .remove(KEY_SUPPRESSED_CATALOG_PREFIX + language.name)
+            .remove(KEY_DATA_LEVEL_PREFIX + language.name)
+            .remove(KEY_SUPPRESSED_DATA_LEVEL_PREFIX + language.name)
             .apply()
         LanguageResourceCaches.invalidateAll()
     }

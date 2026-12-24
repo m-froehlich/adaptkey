@@ -56,13 +56,16 @@ object LanguagePackCatalog {
      *           [DEFAULT_CORE_MISSING] only saves typing for the common all-of-reference-missing
      *           case; a pack that deviates (partially caught up) MUST set the argument explicitly or
      *           the pin fails in the same commit.
+     * @property dataLevel D-688: which kinds of data the hosted pack contains, see [LanguagePackDataLevel]. Like
+     *           [version] a compiled-in hint, equal to the third line of the pack's `version.txt`.
      */
     data class Entry(
         val language: Language,
         val downloadUrl: String,
         val version: Int,
         val quality: Int,
-        val coreMissing: Set<String> = DEFAULT_CORE_MISSING
+        val coreMissing: Set<String> = DEFAULT_CORE_MISSING,
+        val dataLevel: Int = LanguagePackDataLevel.BASIC
     )
     
     // D-600: the default [Entry.coreMissing] for every pack that has booked NONE of the German
@@ -3932,17 +3935,35 @@ object LanguagePackCatalog {
      * @param installedVersion the version [de.froehlichmedia.adaptkey.language.InstalledLanguagesStore]
      *        recorded for [language]'s install
      * @param suppressedCatalogVersion the D-334 dismissal recorded for [language], 0 when none
+     * @param installedDataLevel D-688: the data level recorded for the install. A lower one than the catalog's is an
+     *        update of its own, even with an equal version: an older app imported the pack and skipped a part of it
+     * @param suppressedCatalogDataLevel D-688: the data level that belongs to the dismissal
      * @return whether the update marker belongs on this language's space bar
      */
     fun updateAvailableFor(
         language: Language,
         isInstalled: Boolean,
         installedVersion: Int,
-        suppressedCatalogVersion: Int
+        suppressedCatalogVersion: Int,
+        installedDataLevel: Int = LanguagePackDataLevel.BASIC,
+        suppressedCatalogDataLevel: Int = LanguagePackDataLevel.BASIC
     ): Boolean {
         val entry = entryFor(language) ?: return false
-        return isInstalled &&
-            installedVersion < entry.version &&
-            suppressedCatalogVersion < entry.version
+        return isInstalled && isUpdate(
+            entry, installedVersion, suppressedCatalogVersion, installedDataLevel, suppressedCatalogDataLevel
+        )
+    }
+    
+    /** The comparison behind [updateAvailableFor], for an entry of any origin. */
+    internal fun isUpdate(
+        entry: Entry,
+        installedVersion: Int,
+        suppressedCatalogVersion: Int,
+        installedDataLevel: Int,
+        suppressedCatalogDataLevel: Int
+    ): Boolean {
+        val behind = installedVersion < entry.version || installedDataLevel < entry.dataLevel
+        val dismissed = suppressedCatalogVersion >= entry.version && suppressedCatalogDataLevel >= entry.dataLevel
+        return behind && !dismissed
     }
 }

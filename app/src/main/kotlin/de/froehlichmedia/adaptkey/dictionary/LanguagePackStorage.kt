@@ -68,6 +68,12 @@ object LanguagePackStorage {
         File(languageDir(context, language), "diacritics.tsv")
     
     /**
+     * D-688: the installed word forms for [language], whether or not the file exists yet - optional: without it every
+     * question about word forms is answered with [WordFormsResult.NoData].
+     */
+    fun formsFile(context: Context, language: Language): File = File(languageDir(context, language), "forms.tsv")
+    
+    /**
      * @param context any valid context
      * @param language the language to check
      * @return true when a language pack is installed for [language] (its unigram file is present - a
@@ -101,6 +107,11 @@ object LanguagePackStorage {
         return runCatching { bigramsFile(context, language).bufferedReader(Charsets.UTF_8) }.getOrNull()
     }
     
+    /** D-688: the word-form counterpart of [wordsReader]. The caller closes the reader. */
+    fun formsReader(context: Context, language: Language): Reader? {
+        return runCatching { formsFile(context, language).bufferedReader(Charsets.UTF_8) }.getOrNull()
+    }
+    
     /** @return the installed letter-hint file's content, or null when not installed / unreadable */
     fun readHints(context: Context, language: Language): String? {
         return runCatching { hintsFile(context, language).readText(Charsets.UTF_8) }.getOrNull()
@@ -129,6 +140,7 @@ object LanguagePackStorage {
         hintsFile(context, language).delete()
         abbreviationsFile(context, language).delete()
         diacriticsFile(context, language).delete()
+        formsFile(context, language).delete()
         // Best-effort: File.delete() on a directory only succeeds when it is already empty, exactly the
         // state the deletes above just left it in (barring a stray unrelated file, harmless either way).
         languageDir(context, language).delete()

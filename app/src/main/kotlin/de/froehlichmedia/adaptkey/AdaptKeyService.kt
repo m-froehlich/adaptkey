@@ -6274,7 +6274,7 @@ class AdaptKeyService : InputMethodService() {
      * bar's one language-affordance choke point, so it also pushes the swipe-chevron availability (at least
      * one other language installed) - the two must never disagree, since the chevrons advertise exactly the
      * gesture the label's language participates in. D-593: it likewise pushes the update marker's signal
-     * ([LanguagePackCatalog.updateAvailableFor], the exact `LanguagePacksActivity.buildRow()` predicate
+     * ([InstalledLanguagesStore.updateAvailable], the exact `LanguagePacksActivity.buildRow()` predicate
      * incl. D-334 suppression, for the active language) - every existing refresh point (language change,
      * first frame, each fresh field) re-reads the stores here, so the marker cannot outlive a completed
      * install even when the pack page's import flow never notifies the service directly. D-642: right
@@ -6285,12 +6285,7 @@ class AdaptKeyService : InputMethodService() {
         val label = languageLabel(activeLanguage)
         keyboardView?.spaceLabel = label
         keyboardView?.languageSwipeAvailable = LanguageCycle.alternativeExists(InstalledLanguagesStore.load(this))
-        val spaceUpdateAvailable = LanguagePackCatalog.updateAvailableFor(
-            language = activeLanguage,
-            isInstalled = activeLanguage in InstalledLanguagesStore.load(this),
-            installedVersion = InstalledLanguagesStore.installedVersion(this, activeLanguage),
-            suppressedCatalogVersion = InstalledLanguagesStore.suppressedCatalogVersion(this, activeLanguage)
-        )
+        val spaceUpdateAvailable = InstalledLanguagesStore.updateAvailable(this, activeLanguage)
         keyboardView?.spaceUpdateAvailable = spaceUpdateAvailable
         maybeArmSpaceUpdateTip(
             SpaceUpdateMarker.visible(

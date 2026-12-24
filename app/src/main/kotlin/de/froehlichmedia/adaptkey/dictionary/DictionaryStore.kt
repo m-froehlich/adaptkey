@@ -17,6 +17,36 @@ package de.froehlichmedia.adaptkey.dictionary
 interface DictionaryStore {
     
     /**
+     * D-688: every word family [word] belongs to, whatever its casing, with the grammatical functions it has there.
+     * "Polen" is a form of "Pole", of "Pol" and of the country itself.
+     *
+     * @param word the word to look up
+     *
+     * @return [WordFormsResult.Found] with one form per word family, [WordFormsResult.UnknownWord], or
+     *         [WordFormsResult.NoData] if the installed dictionary has no form layer
+     */
+    fun readingsOf(word: String): WordFormsResult = WordFormsResult.NoData
+    
+    /**
+     * D-688: the whole word family.
+     *
+     * @param lexeme a lexeme this store returned; it is only valid until the dictionary is reseeded
+     *
+     * @return all of its forms, or an empty list if the installed dictionary has no form layer
+     */
+    fun formsOf(lexeme: Lexeme): List<WordForm> = emptyList()
+    
+    /**
+     * D-688: the forms of [word] that have the wanted function, e.g. "Kinder" with "DAT" and "PL" gives "Kindern".
+     *
+     * @param word any form of the word
+     * @param features the wanted features; a function matches only if it has all of them at once
+     *
+     * @return the matching forms of all word families [word] belongs to, or why there is no answer
+     */
+    fun forms(word: String, features: Set<String>): WordFormsResult = WordFormsResult.NoData
+    
+    /**
      * Inserts or replaces a unigram entry (used for seeding and imports).
      * 
      * @param entry the entry to store
