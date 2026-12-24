@@ -1348,6 +1348,15 @@ the finalize's own trailing space (armed flag + ground-truth read), and a comma 
 word whose preview was torn down meanwhile (field edge, external edit) is dropped, never ghost-inserted.
 D-533's commit-at-lift was wrong on exactly this point: lifting must leave the word correctable.
 
+**D-690 addendum - the release evaluates the complete stroke.** The live passes are throttled and one may
+still be running when the finger lifts, so their last result can miss the stroke's end - and since a
+candidate's last letter must match the end key, a stale end excludes the right word outright. Every release
+therefore runs one definitive pass over all points on the glide executor. Until its result arrives the last
+live word is the pending one; then preview, chips and pending word follow the complete stroke, still
+uncommitted. Backspace, a chip tap or a field change in between drops the outstanding result. A word boundary
+(the D-536 list) waits for it, at most 100 ms, and otherwise commits the last live word; so does a pass that
+finds no candidate. A stroke released before any live result now gets its word from this pass too.
+
 **D-532 addendum - the glide icon and the extra-row shortcut.** The feature has its own icon now: the
 wavy dash `〰` (U+3030) - the one continuous stroke drawn across the letters - used both as the
 settings switch's icon (`GlyphIconDrawable`, no bundled asset, the D-361-followup precedent; no
