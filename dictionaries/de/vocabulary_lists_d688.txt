@@ -3,6 +3,7 @@
 # Brands, names, English words that are no German loans, old or wrong spellings, slurs and sexual insults, and words whose
 # frequency belongs to something else ("tim" is no imperative of "timen").
 [not wanted]
+belle Arens ext rauher fittest Haltern
 high Mercedes happy Special Audi Porsche Boy Office Girl Opel Stop Shit jochen Daily Ferrari Case Family Channel Captain
 steinen His geilen Research Board Car Renault Act Dad Society Sin UdSSR schloßen Fiat Airbus Head Chief Toyota linden Pokemon
 Castle nature Vettel Beef Apollo Peugeot Ger small Area Association emden karsten Daddy Core Spirit Message Collection Para

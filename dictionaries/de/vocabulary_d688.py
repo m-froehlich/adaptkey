@@ -2,7 +2,8 @@
 # Copyright (C) 2026 Froehlich Media
 #
 # D-688 (Dictionary Word Forms): everyday, finance, politics and IT words for the German dictionary, which was built from
-# Wikipedia and lacked "gucken", "lecker", "blöd" and "Reißverschluss". Run once from dictionaries/:
+# Wikipedia and lacked "gucken", "lecker", "blöd" and "Reißverschluss". Run from dictionaries/, before learned_words_d688.py. A second run
+# adds the forms of the words the first one took late ("leckere"):
 #
 #   python de/vocabulary_d688.py            shows the selection
 #   python de/vocabulary_d688.py --write    appends it to dict.tsv and writes de/extra_paradigms.tsv

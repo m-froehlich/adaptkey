@@ -86,7 +86,7 @@ ihre	21206	OTHER
 damit	21055	OTHER
 ersten	20842	OTHER	erste
 heute	20683	OTHER
-deutschen	19831	ADJECTIVE,OTHER	deutsch
+deutschen	19831	NOUN,ADJECTIVE,OTHER	deutsch
 anderen	19617	OTHER
 bereits	19176	OTHER
 Jahrhundert	18587	NOUN
@@ -510,7 +510,7 @@ Arbeiten	3774	NOUN,VERB,OTHER
 erschien	3773	VERB	erscheinen
 Weg	8325	NOUN,VERB,PROPER_NOUN
 Polen	3767	NOUN,PROPER_NOUN
-deutsch	3763	ADJECTIVE,OTHER
+deutsch	3763	NOUN,ADJECTIVE,OTHER
 Höhe	3763	NOUN
 kleinen	3748	OTHER	klein
 Zahlen	3737	NOUN,VERB
@@ -561,7 +561,7 @@ entspricht	3417	OTHER	entsprechen
 Linie	3405	NOUN
 erneut	3393	ADJECTIVE,OTHER
 gelang	3390	OTHER	gelingen
-fest	3389	ADJECTIVE,OTHER
+fest	3389	NOUN,ADJECTIVE,OTHER
 keinen	3382	OTHER
 wohl	8876	NOUN,OTHER
 zusätzlich	3373	ADJECTIVE,OTHER
@@ -890,7 +890,7 @@ entlang	2305	OTHER
 besondere	2301	ADJECTIVE,OTHER
 Krieges	2298	NOUN	Krieg
 Gottes	2298	NOUN	Gott
-links	2297	OTHER
+links	2297	NOUN,OTHER
 wahrscheinlich	2295	ADJECTIVE,OTHER
 erklärte	2295	OTHER	erklären
 stets	2291	OTHER
@@ -957,7 +957,7 @@ Definition	2157	NOUN
 Schulen	2154	NOUN
 wodurch	2152	OTHER
 Abs	2149	NOUN,PROPER_NOUN
-englisch	2148	ADJECTIVE,OTHER
+englisch	2148	NOUN,ADJECTIVE,OTHER
 weder	2145	OTHER
 unterschieden	2135	VERB	unterscheiden
 Funktionen	2130	NOUN	Funktion
@@ -2161,7 +2161,7 @@ bezeichnen	1000	VERB
 Dortmund	1000	NOUN,PROPER_NOUN
 Auflage	999	NOUN
 mittelalterlichen	999	OTHER	mittelalterlich
-griechisch	999	ADJECTIVE,OTHER
+griechisch	999	NOUN,ADJECTIVE,OTHER
 Siedlungen	999	NOUN	Siedlung
 zweiter	999	OTHER	zweite
 verfügen	998	VERB
@@ -4417,7 +4417,7 @@ Umwandlung	483	NOUN
 keineswegs	483	OTHER
 Ritter	483	NOUN
 gefordert	483	OTHER	fordern
-runde	4924	ADJECTIVE,OTHER	rund
+runde	4924	NOUN,ADJECTIVE,OTHER	rund
 eigens	483	OTHER
 erreichbar	483	ADJECTIVE,OTHER
 Kiel	482	NOUN
@@ -6349,7 +6349,7 @@ bedeutsam	322	ADJECTIVE,OTHER
 Mechanismus	322	NOUN
 Diagnose	322	NOUN
 Zulassung	322	NOUN
-selbständige	322	OTHER	selbständig
+selbständige	322	NOUN,OTHER	selbständig
 Schwert	322	NOUN
 Zwecken	322	NOUN	Zweck
 bewohnt	322	ADJECTIVE,OTHER	bewohnen
@@ -6634,7 +6634,7 @@ Jahrestag	305	NOUN
 Habermas	305	NOUN,PROPER_NOUN
 Population	305	NOUN
 Klassik	305	NOUN
-log	305	OTHER
+log	305	NOUN,OTHER
 interessierte	304	OTHER	interessieren
 herkömmlichen	304	OTHER	herkömmlich
 halbe	697	OTHER	halb
@@ -7025,7 +7025,7 @@ Grant	284	NOUN
 beinhalten	284	VERB
 erleichtert	284	ADJECTIVE,OTHER	erleichtern
 Jahrtausendwende	284	NOUN
-OH	1500	NOUN,OTHER
+oh	1500	OTHER
 beherrschte	284	OTHER	beherrschen
 wiederholte	284	OTHER	wiederholen
 Magnus	284	NOUN,PROPER_NOUN
@@ -7106,7 +7106,7 @@ Schmerzen	608	NOUN,VERB
 plötzlich	1317	ADJECTIVE,OTHER
 Protonen	280	NOUN	Proton
 Odenwald	280	NOUN
-selbständigen	280	OTHER	selbständig
+selbständigen	280	NOUN,OTHER	selbständig
 Optik	280	NOUN
 lehnt	280	OTHER	lehnen
 wiedergegeben	280	VERB	wiedergeben
@@ -12936,7 +12936,7 @@ verstoßen	138	VERB
 Selbstbewusstsein	138	NOUN
 Absturz	138	NOUN
 Sparte	138	NOUN,VERB,OTHER	sparen
-minus	138	PREPOSITION,OTHER
+minus	138	NOUN,PREPOSITION,OTHER
 Aufrüstung	138	NOUN
 Industriegebiet	138	NOUN
 Constantius	138	NOUN,PROPER_NOUN
@@ -16596,7 +16596,7 @@ großenteils	101	OTHER
 nachempfunden	101	VERB	nachempfinden
 geleiteten	101	OTHER	Geleiten
 Literaturgeschichte	101	NOUN
-selbständiger	101	OTHER	selbständig
+selbständiger	101	NOUN,OTHER	selbständig
 Verschluss	101	NOUN
 geheimer	101	OTHER	geheim
 verfehlte	101	OTHER	verfehlen
@@ -17413,7 +17413,7 @@ Industrieländern	95	NOUN	Industrieland
 Weiterentwicklungen	95	NOUN	Weiterentwicklung
 inoffiziell	95	ADJECTIVE,OTHER
 verheerende	95	OTHER	verheeren
-GiB	3000	NOUN,VERB,OTHER
+gib	3000	VERB,OTHER
 Stanisław	95	NOUN,PROPER_NOUN
 Tolstoi	95	NOUN,PROPER_NOUN
 Intellektueller	95	NOUN,ADJECTIVE,OTHER
@@ -18978,7 +18978,7 @@ sinnlichen	85	OTHER	sinnlich
 synchron	85	ADJECTIVE,OTHER
 Paarung	85	NOUN
 Lebensform	85	NOUN
-Fi	85	NOUN,PROPER_NOUN,OTHER
+FI	85	NOUN
 Ratifizierung	85	NOUN
 Köpfen	85	NOUN,VERB
 Wohnviertel	85	NOUN
@@ -19993,7 +19993,7 @@ irgendwo	645	OTHER
 verankerte	80	OTHER	verankern
 Václav	80	NOUN,PROPER_NOUN
 Future	80	NOUN
-ter	80	OTHER
+TER	80	NOUN
 nationalsozialistischer	80	OTHER	nationalsozialistisch
 gemeinnützigen	80	OTHER	gemeinnützig
 überschneiden	80	VERB
@@ -36301,7 +36301,7 @@ Sachbücher	37	NOUN	Sachbuch
 Lexikons	37	NOUN	Lexikon
 Urbild	37	NOUN
 heidelbergensis	37	OTHER
-prompt	83	ADJECTIVE,OTHER
+prompt	83	NOUN,ADJECTIVE,OTHER
 Glans	37	NOUN
 Mitra	37	NOUN,OTHER
 Kriegsziele	37	NOUN	Kriegsziel
@@ -39181,7 +39181,7 @@ Galens	33	NOUN,PROPER_NOUN	Galen
 heroischen	33	OTHER	heroisch
 Hiob	33	NOUN,PROPER_NOUN
 exponentiellen	33	OTHER	exponentiell
-pauschale	33	OTHER	pauschal
+pauschale	33	NOUN,OTHER	pauschal
 Quantenzahl	33	NOUN
 Chitin	33	NOUN
 Antidepressiva	33	NOUN	Antidepressivum
@@ -64031,7 +64031,7 @@ Chinin	17	NOUN
 Wanzen	17	NOUN	Wanze
 SpaceX	17	NOUN,PROPER_NOUN
 kräftiges	17	OTHER	kräftig
-amis	60	OTHER	Ami
+Amis	60	NOUN	Ami
 witzig	1500	ADJECTIVE,OTHER
 Bibelexegese	17	NOUN
 Coeur	17	NOUN,PROPER_NOUN
@@ -102243,7 +102243,7 @@ JScript	9	NOUN
 mühsamen	9	OTHER	mühsam
 Datenfeldern	9	NOUN	Datenfeld
 Blockchain	43	NOUN
-gehostet	9	OTHER
+gehostet	9	OTHER	hosten
 Schönfelder	9	NOUN	Schönfeld
 zufließende	9	OTHER
 Landgraben	9	NOUN
@@ -110740,7 +110740,7 @@ Bastien	8	NOUN,PROPER_NOUN
 mutet	18	OTHER	Muten
 interno	8	OTHER
 zerbrochene	8	OTHER	zerbrechen
-Laschen	8	NOUN,OTHER
+Laschen	8	NOUN,OTHER	lasche
 Zielhafen	8	NOUN
 Schiffsbewegungen	8	NOUN
 Kühlcontainer	8	NOUN
@@ -180733,7 +180733,7 @@ grüezi	1500	OTHER
 ade	1500	OTHER
 hallöchen	1500	OTHER
 okay	10000	OTHER
-krass	2500	OTHER
+krass	2500	ADJECTIVE,OTHER
 wow	2500	OTHER
 haha	2500	OTHER
 hahaha	1500	OTHER
@@ -184552,7 +184552,7 @@ nationale	534	ADJECTIVE,OTHER	National
 würd	534	VERB	werden
 lecker	522	ADJECTIVE,OTHER
 versteh	499	VERB	verstehen
-schaue	466	ADJECTIVE,OTHER	schauen
+schaue	466	VERB	schauen
 hattest	445	VERB	haben
 doof	434	ADJECTIVE,OTHER
 Marken	396	NOUN	Mark
@@ -184787,7 +184787,7 @@ bekomm	95	VERB	bekommen
 beruhigend	95	VERB	beruhigen
 dreist	95	ADJECTIVE,OTHER
 erklär	95	VERB	erklären
-hipster	95	ADJECTIVE,OTHER	Hip
+hipster	95	ADJECTIVE,OTHER
 verwöhnen	95	VERB
 Staubsauger	93	NOUN
 Toast	93	NOUN
@@ -185195,7 +185195,7 @@ Therapeutin	52	NOUN
 Versendung	52	NOUN
 anschaue	52	VERB	Anschauen
 antwortest	52	VERB	Antworten
-bangen	52	ADJECTIVE,OTHER	Bang
+bangen	52	ADJECTIVE,OTHER
 blutet	52	VERB	Bluten
 deprimierend	52	ADJECTIVE,OTHER	deprimieren
 freust	52	VERB	freuen
@@ -189252,7 +189252,7 @@ fesselte	15	VERB	Fesseln
 festigt	15	VERB	festigen
 frauenfeindlich	15	ADJECTIVE,OTHER
 freundet	15	VERB	Freunden
-frustrierend	37	VERB	frustrieren
+frustrierend	37	ADJECTIVE,OTHER	frustrieren
 frönen	15	VERB
 gastfreundlich	15	ADJECTIVE,OTHER
 gebügelt	15	VERB	Bügeln
@@ -190389,7 +190389,7 @@ gerötet	13	ADJECTIVE,OTHER
 gescheiter	13	ADJECTIVE,OTHER	gescheit
 geschummelt	13	VERB	schummeln
 geschwängert	13	ADJECTIVE,OTHER	schwängern
-geschönt	13	VERB	schön
+geschönt	13	VERB
 gespenstisch	13	ADJECTIVE,OTHER
 gesprächig	13	ADJECTIVE,OTHER
 getoppt	13	VERB	toppen
@@ -197755,7 +197755,7 @@ ehrwürdigen	14	ADJECTIVE,OTHER	ehrwürdig
 eidesstattlichen	6	ADJECTIVE,OTHER	eidesstattlich
 einbindet	6	VERB	einbinden
 einbürgern	6	VERB
-einflössen	6	VERB	einfließen
+einflößen	6	VERB
 einfühlen	6	VERB
 einfühlsamer	6	ADJECTIVE,OTHER	einfühlsam
 eingebuchtet	6	VERB	einbuchten
@@ -206786,7 +206786,7 @@ wegdrücken	3	VERB
 wegfiel	3	VERB	wegfallen
 wegfielen	3	VERB	wegfallen
 wegfliegt	3	VERB	wegfliegen
-wegführen	3	VERB	wegfahren
+wegführen	3	VERB
 weggedrückt	3	VERB	wegdrücken
 weggesehen	3	VERB	wegsehen
 wegschaut	3	VERB	wegschauen
@@ -206991,7 +206991,7 @@ zürnen	3	VERB
 übergroßes	3	ADJECTIVE,OTHER	übergroß
 überkochen	3	VERB
 überlappend	3	VERB	überlappen
-überlast	3	VERB	überlesen
+Überlast	3	NOUN,VERB	überlesen
 übermotiviert	3	ADJECTIVE,OTHER
 überrasch	3	VERB	überraschen
 überschätzten	3	VERB	überschätzen
@@ -207708,3 +207708,832 @@ zwanghafter	2	ADJECTIVE,OTHER	zwanghaft
 übermütigen	2	ADJECTIVE,OTHER	übermütig
 übertragt	2	VERB	übertragen
 überzeichnen	2	VERB
+Favoriten	250	NOUN	Favorit
+hetzt	200	VERB	Hetzen
+kluge	177	ADJECTIVE,OTHER	klug
+Wangen	161	NOUN	Wange
+leckere	141	ADJECTIVE,OTHER	lecker
+tippe	97	VERB	Tippen
+leckeren	95	ADJECTIVE,OTHER	lecker
+Hemden	93	NOUN	Hemd
+leckeres	89	ADJECTIVE,OTHER	lecker
+grüß	87	VERB	grüßen
+dümmer	79	ADJECTIVE,OTHER	dumm
+frechen	67	ADJECTIVE,OTHER	frech
+gönne	56	VERB	gönnen
+gönn	47	VERB	gönnen
+leckerer	35	ADJECTIVE,OTHER	lecker
+heul	32	VERB	heulen
+kipp	32	VERB	kippen
+kotz	31	VERB	kotzen
+klopf	29	VERB	Klopfen
+lohne	28	VERB	lohnen
+piss	27	VERB	pissen
+beiß	25	VERB	beißen
+Kehlen	22	NOUN	Kehle
+beleidigende	22	ADJECTIVE,OTHER	beleidigen
+zuck	20	VERB	zucken
+dusch	18	VERB	Duschen
+geparkten	18	ADJECTIVE,OTHER	Parken
+packende	18	ADJECTIVE,OTHER	packen
+reib	18	VERB	Reiben
+heule	17	VERB	heulen
+kühner	17	ADJECTIVE,OTHER	kühn
+näh	17	VERB	Nähen
+rührende	17	ADJECTIVE,OTHER	rühren
+sauf	17	VERB	saufen
+beruhigenden	16	ADJECTIVE,OTHER	beruhigen
+entgegenkommenden	16	ADJECTIVE,OTHER	Entgegenkommen
+mitreißende	16	ADJECTIVE,OTHER	mitreißen
+packenden	16	ADJECTIVE,OTHER	packen
+stähle	16	VERB	stehlen
+geschwollene	15	ADJECTIVE,OTHER	Schwellen
+lasche	15	ADJECTIVE,OTHER
+grins	14	VERB	grinsen
+hüpf	13	VERB	hüpfen
+bangt	12	VERB	bangen
+fesselnde	12	ADJECTIVE,OTHER	Fesseln
+mitreißenden	12	ADJECTIVE,OTHER	mitreißen
+riech	12	VERB	riechen
+rührenden	12	ADJECTIVE,OTHER	rühren
+stopf	12	VERB	stopfen
+zünde	12	VERB	zünden
+beleidigenden	11	ADJECTIVE,OTHER	beleidigen
+geschwollenen	11	ADJECTIVE,OTHER	Schwellen
+brate	10	VERB	Braten
+hinreißende	10	ADJECTIVE,OTHER	hinreißen
+impf	10	VERB	impfen
+spuck	10	VERB	spucken
+beruhigendes	9	ADJECTIVE,OTHER	beruhigen
+fordernde	9	ADJECTIVE,OTHER	fordern
+nicke	9	VERB	nicken
+packendes	9	ADJECTIVE,OTHER	packen
+quälende	9	ADJECTIVE,OTHER	quälen
+antue	8	VERB	antun
+besonnene	8	ADJECTIVE,OTHER	besinnen
+entgegenkommende	8	ADJECTIVE,OTHER	Entgegenkommen
+hinreißenden	8	ADJECTIVE,OTHER	hinreißen
+kiffe	8	VERB	kiffen
+leckerem	8	ADJECTIVE,OTHER	lecker
+quälenden	8	ADJECTIVE,OTHER	quälen
+schriller	8	ADJECTIVE,OTHER	schrill
+stink	8	VERB	stinken
+tob	8	VERB	toben
+zucke	8	VERB	zucken
+fesselnden	7	ADJECTIVE,OTHER	Fesseln
+geparkte	7	ADJECTIVE,OTHER	Parken
+jubelnde	7	ADJECTIVE,OTHER	Jubeln
+jubelnden	7	ADJECTIVE,OTHER	Jubeln
+krachten	7	VERB	krachen
+quietschenden	7	ADJECTIVE,OTHER	quietschen
+tauge	7	VERB	taugen
+tobe	7	VERB	toben
+beißenden	6	ADJECTIVE,OTHER	beißen
+besonnenen	6	ADJECTIVE,OTHER	besinnen
+besonnener	6	ADJECTIVE,OTHER	besinnen
+eingeflößt	6	VERB	einflößen
+fetz	6	VERB	fetzen
+geparktes	6	ADJECTIVE,OTHER	Parken
+gesalzene	6	ADJECTIVE,OTHER	Salzen
+getönte	6	ADJECTIVE,OTHER	Tönen
+huste	6	VERB	Husten
+hüpfe	6	VERB	hüpfen
+leckerste	6	ADJECTIVE,OTHER	lecker
+mitreißender	6	ADJECTIVE,OTHER	mitreißen
+packender	6	ADJECTIVE,OTHER	packen
+aufreibenden	5	ADJECTIVE,OTHER	aufreiben
+ausgestopften	5	ADJECTIVE,OTHER	ausstopfen
+bestechende	5	ADJECTIVE,OTHER	bestechen
+feiler	5	ADJECTIVE,OTHER	feil
+fesselnder	5	ADJECTIVE,OTHER	Fesseln
+fordernder	5	ADJECTIVE,OTHER	fordern
+geölte	5	ADJECTIVE,OTHER	Ölen
+jogge	5	VERB	Joggen
+saufe	5	VERB	saufen
+williger	5	ADJECTIVE,OTHER	willig
+williges	5	ADJECTIVE,OTHER	willig
+ausgestopfte	4	ADJECTIVE,OTHER	ausstopfen
+beißender	4	ADJECTIVE,OTHER	beißen
+beleidigender	4	ADJECTIVE,OTHER	beleidigen
+beruhigender	4	ADJECTIVE,OTHER	beruhigen
+entgegenkommender	4	ADJECTIVE,OTHER	Entgegenkommen
+fesselndes	4	ADJECTIVE,OTHER	Fesseln
+geschönte	4	ADJECTIVE,OTHER	geschönt
+getunten	4	ADJECTIVE,OTHER	tunen
+grüble	4	VERB	grübeln
+herbeigerufene	4	ADJECTIVE,OTHER	herbeirufen
+herbeigerufenen	4	ADJECTIVE,OTHER	herbeirufen
+leckersten	4	ADJECTIVE,OTHER	lecker
+quietschende	4	ADJECTIVE,OTHER	quietschen
+schrilles	4	ADJECTIVE,OTHER	schrill
+ticke	4	VERB	ticken
+umarm	4	VERB	umarmen
+zuvorkommende	4	ADJECTIVE,OTHER	zuvorkommen
+Hipstern	3	NOUN	hipster
+aufreibende	3	ADJECTIVE,OTHER	aufreiben
+beleidigendes	3	ADJECTIVE,OTHER	beleidigen
+berechnende	3	ADJECTIVE,OTHER	berechnen
+berechnenden	3	ADJECTIVE,OTHER	berechnen
+bestechenden	3	ADJECTIVE,OTHER	bestechen
+bestechender	3	ADJECTIVE,OTHER	bestechen
+böge	3	VERB	biegen
+einnehmende	3	ADJECTIVE,OTHER	einnehmen
+einnehmenden	3	ADJECTIVE,OTHER	einnehmen
+einzuflößen	3	VERB	einflößen
+gesalzenen	3	ADJECTIVE,OTHER	Salzen
+geschönten	3	ADJECTIVE,OTHER	geschönt
+geteerte	3	ADJECTIVE,OTHER	teeren
+getunte	3	ADJECTIVE,OTHER	tunen
+hinreißender	3	ADJECTIVE,OTHER	hinreißen
+kiff	3	VERB	kiffen
+mitreißendes	3	ADJECTIVE,OTHER	mitreißen
+quäl	3	VERB	quälen
+quälender	3	ADJECTIVE,OTHER	quälen
+rührender	3	ADJECTIVE,OTHER	rühren
+weggeführt	3	VERB	wegführen
+wertschätzende	3	ADJECTIVE,OTHER	wertschätzen
+bangte	2	VERB	bangen
+gebangt	2	VERB	bangen
+geölten	2	ADJECTIVE,OTHER	Ölen
+rührendes	2	ADJECTIVE,OTHER	rühren
+zeitiger	2	ADJECTIVE,OTHER	zeitig
+rüber	361	OTHER
+puh	151	OTHER
+meinetwegen	134	OTHER
+sieht's	95	OTHER
+DIY	77	NOUN
+morgigen	72	ADJECTIVE,OTHER	morgig
+MwSt	49	NOUN
+rumliegen	48	VERB
+komischerweise	43	OTHER
+Default	39	NOUN
+PKV	39	NOUN
+andermal	26	OTHER
+verschwitzt	25	ADJECTIVE,OTHER
+morgige	21	ADJECTIVE,OTHER	morgig
+Ausschüttungen	17	NOUN	Ausschüttung
+Seed	17	NOUN
+hosten	17	VERB
+ESG	16	NOUN
+dreistes	16	ADJECTIVE,OTHER	dreist
+vorhabe	15	VERB	vorhaben
+Gesundheitskarte	14	NOUN
+sicherzugehen	14	VERB
+Overlay	13	NOUN
+MSCI	11	PROPER_NOUN
+Seeds	11	NOUN	Seed
+durchgereicht	11	VERB	durchreichen
+BLE	8	NOUN
+Renteneintritt	8	NOUN
+Repo	8	NOUN
+rumliegt	8	VERB	rumliegen
+Fahrzeugschein	7	NOUN
+Notgroschen	7	NOUN
+unredlich	7	ADJECTIVE,OTHER
+verschwitzten	7	ADJECTIVE,OTHER	verschwitzt
+RCDs	6	NOUN	RCD
+Webinterface	6	NOUN
+deklassiert	6	VERB	deklassieren
+nachgelagerten	6	ADJECTIVE,OTHER	nachgelagert
+AVD	5	NOUN
+AdaptKey	5	PROPER_NOUN
+Akkuverbrauch	5	NOUN
+Allergietest	5	NOUN
+Altersvorsorgedepot	5	NOUN
+Anfängerkurs	5	NOUN
+Arbeitsverzeichnis	5	NOUN
+Ausschütter	5	NOUN
+Backlog	5	NOUN
+Backspace	5	NOUN
+Balkonkraftwerk	5	NOUN
+Bestellerprinzip	5	NOUN
+Bigramm	5	NOUN
+BitLocker	5	PROPER_NOUN
+Bruttopreis	5	NOUN
+Classpath	5	NOUN
+Cutoff	5	NOUN
+Deckenpaneel	5	NOUN
+ELTIF	5	NOUN
+Ecksymbol	5	NOUN
+Einzelaktie	5	NOUN
+Entladeleistung	5	NOUN
+F-Droid	5	PROPER_NOUN
+Flachstahl	5	NOUN
+Freundebuch	5	NOUN
+Gehrung	5	NOUN
+Genmanipulation	5	NOUN
+Grundlast	5	NOUN
+Günstigerprüfung	5	NOUN
+HEMS	5	NOUN
+Hauptapp	5	NOUN
+Hauptverteilung	5	NOUN
+Heimspeicher	5	NOUN
+Holzwerken	5	NOUN
+Holzwerker	5	NOUN
+Juniordepot	5	NOUN
+Kurswachstum	5	NOUN
+LLM	5	NOUN
+Lastkurve	5	NOUN
+Laternenbasteln	5	NOUN
+MQTT	5	NOUN
+Maintainer	5	NOUN
+MariaDB	5	PROPER_NOUN
+Markdown	5	NOUN
+Minimalwert	5	NOUN
+Mischkalkulation	5	NOUN
+Modbus	5	PROPER_NOUN
+Nettopreis	5	NOUN
+Nutzungslimit	5	NOUN
+OSB-Platte	5	NOUN
+PWA	5	NOUN
+Paneel	5	NOUN
+Paneele	5	NOUN	Paneel
+Praxisteam	5	NOUN
+RCD	5	NOUN
+Radiator	5	NOUN
+Reasoning	5	NOUN
+Rebalancing	5	NOUN
+Rechenzeichen	5	NOUN
+Reinvestition	5	NOUN
+Retortenfleisch	5	NOUN
+Revert	5	NOUN
+Riester-Rente	5	NOUN
+Risikoprofil	5	NOUN
+SPZ	5	NOUN
+Schließzeit	5	NOUN
+Schläppchen	5	NOUN
+Schuko	5	NOUN
+Schukosteckdose	5	NOUN
+Schukostecker	5	NOUN
+Sektorwette	5	NOUN
+Skifreizeit	5	NOUN
+Solltemperatur	5	NOUN
+Souvlaki	5	NOUN
+Sparrate	5	NOUN
+Sprachpaket	5	NOUN
+Steuerrückzahlung	5	NOUN
+Systemprompt	5	NOUN
+Teilfreistellung	5	NOUN
+Thesaurierer	5	NOUN
+Tomcat	5	PROPER_NOUN
+Turnschläppchen	5	NOUN
+Umschalter	5	NOUN
+Verwaltungsseite	5	NOUN
+Vorschlagsleiste	5	NOUN
+Webapp	5	NOUN
+Wischgeste	5	NOUN
+Wochenlimit	5	NOUN
+Workspace	5	NOUN
+Währungstaste	5	NOUN
+Zahlenreihe	5	NOUN
+artfremd	5	ADJECTIVE,OTHER
+aufputz	5	OTHER
+bilanziell	5	ADJECTIVE,OTHER
+blickgeschützt	5	ADJECTIVE,OTHER
+catchy	5	ADJECTIVE,OTHER
+compilen	5	VERB
+deklassieren	5	VERB
+dreiphasig	5	ADJECTIVE,OTHER
+durchreichen	5	VERB
+eingesprochen	5	VERB	einsprechen
+einnuten	5	VERB
+einphasig	5	ADJECTIVE,OTHER
+einsprechen	5	VERB
+gegenrechnen	5	VERB
+handelbar	5	ADJECTIVE,OTHER
+hardcodiert	5	ADJECTIVE,OTHER
+körperbetont	5	ADJECTIVE,OTHER
+morgig	5	ADJECTIVE,OTHER
+nachgelagert	5	ADJECTIVE,OTHER
+rabattieren	5	VERB
+rauskopieren	5	VERB
+rebalancen	5	VERB
+reinvestieren	5	VERB
+swipen	5	VERB
+ungefördert	5	ADJECTIVE,OTHER
+zuschaltbar	5	ADJECTIVE,OTHER
+Overlays	4	NOUN	Overlay
+Repos	4	NOUN	Repo
+Zahlenreihen	4	NOUN	Zahlenreihe
+nachgelagerte	4	ADJECTIVE,OTHER	nachgelagert
+swipe	4	VERB	swipen
+verschwitzte	4	ADJECTIVE,OTHER	verschwitzt
+Einzelaktien	3	NOUN	Einzelaktie
+gegengerechnet	3	VERB	gegenrechnen
+reinvestiert	3	VERB	reinvestieren
+AVDs	2	NOUN	AVD
+Abholungen	2	NOUN	Abholung
+Akkuverbrauchs	2	NOUN	Akkuverbrauch
+Allergieteste	2	NOUN	Allergietest
+Allergietesten	2	NOUN	Allergietest
+Allergietestes	2	NOUN	Allergietest
+Allergietests	2	NOUN	Allergietest
+Altersvorsorgedepots	2	NOUN	Altersvorsorgedepot
+Anfängerkurse	2	NOUN	Anfängerkurs
+Anfängerkursen	2	NOUN	Anfängerkurs
+Anfängerkurses	2	NOUN	Anfängerkurs
+Arbeitsverzeichnisse	2	NOUN	Arbeitsverzeichnis
+Arbeitsverzeichnissen	2	NOUN	Arbeitsverzeichnis
+Arbeitsverzeichnisses	2	NOUN	Arbeitsverzeichnis
+Ausschüttern	2	NOUN	Ausschütter
+Ausschütters	2	NOUN	Ausschütter
+Backlogs	2	NOUN	Backlog
+Balkonkraftwerke	2	NOUN	Balkonkraftwerk
+Balkonkraftwerken	2	NOUN	Balkonkraftwerk
+Balkonkraftwerks	2	NOUN	Balkonkraftwerk
+Bauanleitungen	2	NOUN	Bauanleitung
+Bestellerprinzips	2	NOUN	Bestellerprinzip
+Bigramme	2	NOUN	Bigramm
+Bigrammen	2	NOUN	Bigramm
+Bigramms	2	NOUN	Bigramm
+Bruttopreise	2	NOUN	Bruttopreis
+Bruttopreisen	2	NOUN	Bruttopreis
+Bruttopreises	2	NOUN	Bruttopreis
+Classpaths	2	NOUN	Classpath
+Commits	2	NOUN	Commit
+Cutoffs	2	NOUN	Cutoff
+Dashboards	2	NOUN	Dashboard
+Deckenpaneele	2	NOUN	Deckenpaneel
+Deckenpaneelen	2	NOUN	Deckenpaneel
+Deckenpaneels	2	NOUN	Deckenpaneel
+Defaults	2	NOUN	Default
+Denkfehlern	2	NOUN	Denkfehler
+Denkprozessen	2	NOUN	Denkprozess
+Denkprozesses	2	NOUN	Denkprozess
+ELTIFs	2	NOUN	ELTIF
+Ecksymbole	2	NOUN	Ecksymbol
+Ecksymbolen	2	NOUN	Ecksymbol
+Ecksymbols	2	NOUN	Ecksymbol
+Eigenheimes	2	NOUN	Eigenheim
+Einstands	2	NOUN	Einstand
+Einstände	2	NOUN	Einstand
+Endpoints	2	NOUN	Endpoint
+Entladeleistungen	2	NOUN	Entladeleistung
+Esstische	2	NOUN	Esstisch
+Esstischen	2	NOUN	Esstisch
+Fahrzeugscheine	2	NOUN	Fahrzeugschein
+Fahrzeugscheinen	2	NOUN	Fahrzeugschein
+Fahrzeugscheins	2	NOUN	Fahrzeugschein
+Flachstahls	2	NOUN	Flachstahl
+Flachstähle	2	NOUN	Flachstahl
+Flachstählen	2	NOUN	Flachstahl
+Freundebuchs	2	NOUN	Freundebuch
+Freundebücher	2	NOUN	Freundebuch
+Freundebüchern	2	NOUN	Freundebuch
+Gehrungen	2	NOUN	Gehrung
+Genmanipulationen	2	NOUN	Genmanipulation
+Gesundheitskarten	2	NOUN	Gesundheitskarte
+Grundlasten	2	NOUN	Grundlast
+Günstigerprüfungen	2	NOUN	Günstigerprüfung
+Hauptapps	2	NOUN	Hauptapp
+Hauptverteilungen	2	NOUN	Hauptverteilung
+Hautärzten	2	NOUN	Hautarzt
+Heimspeichern	2	NOUN	Heimspeicher
+Heimspeichers	2	NOUN	Heimspeicher
+Heimwerkern	2	NOUN	Heimwerker
+Holzwerkens	2	NOUN	Holzwerken
+Holzwerkern	2	NOUN	Holzwerker
+Holzwerkers	2	NOUN	Holzwerker
+Jars	2	NOUN	Jar
+Juniordepots	2	NOUN	Juniordepot
+Kurswachstums	2	NOUN	Kurswachstum
+LLMs	2	NOUN	LLM
+Lastkurven	2	NOUN	Lastkurve
+Laternenbastelns	2	NOUN	Laternenbasteln
+Leerraums	2	NOUN	Leerraum
+Leerräume	2	NOUN	Leerraum
+Leerräumen	2	NOUN	Leerraum
+Maintainern	2	NOUN	Maintainer
+Maintainers	2	NOUN	Maintainer
+Minimalwerte	2	NOUN	Minimalwert
+Minimalwerten	2	NOUN	Minimalwert
+Minimalwerts	2	NOUN	Minimalwert
+Mischkalkulationen	2	NOUN	Mischkalkulation
+Neobrokern	2	NOUN	Neobroker
+Neobrokers	2	NOUN	Neobroker
+Nettopreise	2	NOUN	Nettopreis
+Nettopreisen	2	NOUN	Nettopreis
+Nettopreises	2	NOUN	Nettopreis
+Notdiensten	2	NOUN	Notdienst
+Notdienstes	2	NOUN	Notdienst
+Notgroschens	2	NOUN	Notgroschen
+Nutzungslimits	2	NOUN	Nutzungslimit
+OSB-Platten	2	NOUN	OSB-Platte
+PKVs	2	NOUN	PKV
+PWAs	2	NOUN	PWA
+Paneelen	2	NOUN	Paneel
+Paneels	2	NOUN	Paneel
+Pauschbetrags	2	NOUN	Pauschbetrag
+Pauschbeträge	2	NOUN	Pauschbetrag
+Pauschbeträgen	2	NOUN	Pauschbetrag
+Praxisteams	2	NOUN	Praxisteam
+Prompts	2	NOUN	Prompt
+Radiatoren	2	NOUN	Radiator
+Radiators	2	NOUN	Radiator
+Reasonings	2	NOUN	Reasoning
+Rebalancings	2	NOUN	Rebalancing
+Rechenzeichens	2	NOUN	Rechenzeichen
+Reinvestitionen	2	NOUN	Reinvestition
+Rennradfahrern	2	NOUN	Rennradfahrer
+Renteneintritte	2	NOUN	Renteneintritt
+Renteneintritten	2	NOUN	Renteneintritt
+Renteneintritts	2	NOUN	Renteneintritt
+Retortenfleischs	2	NOUN	Retortenfleisch
+Reverts	2	NOUN	Revert
+Riester-Renten	2	NOUN	Riester-Rente
+Risikoprofile	2	NOUN	Risikoprofil
+Risikoprofilen	2	NOUN	Risikoprofil
+Risikoprofils	2	NOUN	Risikoprofil
+Schließzeiten	2	NOUN	Schließzeit
+Schläppchens	2	NOUN	Schläppchen
+Schukosteckdosen	2	NOUN	Schukosteckdose
+Schukosteckern	2	NOUN	Schukostecker
+Schukosteckers	2	NOUN	Schukostecker
+Sektorwetten	2	NOUN	Sektorwette
+Selbstbeteiligungen	2	NOUN	Selbstbeteiligung
+Skifreizeiten	2	NOUN	Skifreizeit
+Solltemperaturen	2	NOUN	Solltemperatur
+Souvlakia	2	NOUN	Souvlaki
+Souvlakis	2	NOUN	Souvlaki
+Sparplans	2	NOUN	Sparplan
+Sparraten	2	NOUN	Sparrate
+Sprachpakete	2	NOUN	Sprachpaket
+Sprachpaketen	2	NOUN	Sprachpaket
+Sprachpakets	2	NOUN	Sprachpaket
+Steuerrückzahlungen	2	NOUN	Steuerrückzahlung
+Systemprompts	2	NOUN	Systemprompt
+Tagesgelder	2	NOUN	Tagesgeld
+Teilfreistellungen	2	NOUN	Teilfreistellung
+Thesaurierern	2	NOUN	Thesaurierer
+Thesaurierers	2	NOUN	Thesaurierer
+Turnschläppchens	2	NOUN	Turnschläppchen
+Umschaltern	2	NOUN	Umschalter
+Umschalters	2	NOUN	Umschalter
+Verbrennern	2	NOUN	Verbrenner
+Verbrenners	2	NOUN	Verbrenner
+Verwaltungsseiten	2	NOUN	Verwaltungsseite
+Vollbads	2	NOUN	Vollbad
+Vollbäder	2	NOUN	Vollbad
+Vollbädern	2	NOUN	Vollbad
+Vorabpauschalen	2	NOUN	Vorabpauschale
+Vorschlagsleisten	2	NOUN	Vorschlagsleiste
+Wallboxen	2	NOUN	Wallbox
+Webapps	2	NOUN	Webapp
+Webinterfaces	2	NOUN	Webinterface
+Wischgesten	2	NOUN	Wischgeste
+Wochenlimits	2	NOUN	Wochenlimit
+Workspaces	2	NOUN	Workspace
+Währungstasten	2	NOUN	Währungstaste
+Zollstöcke	2	NOUN	Zollstock
+Zweitklässlern	2	NOUN	Zweitklässler
+Zwischenlösungen	2	NOUN	Zwischenlösung
+abbucht	2	VERB	abbuchen
+abgezockten	2	ADJECTIVE,OTHER	abzocken
+abgezockter	2	ADJECTIVE,OTHER	abzocken
+abgriff	2	VERB	abgreifen
+absagten	2	VERB	absagen
+absteckt	2	VERB	abstecken
+absteckte	2	VERB	abstecken
+abzubuchen	2	VERB	abbuchen
+anfasste	2	VERB	anfassen
+anfassten	2	VERB	anfassen
+annehmt	2	VERB	annehmen
+anschaffe	2	VERB	anschaffen
+anschaffst	2	VERB	anschaffen
+anschaffte	2	VERB	anschaffen
+anschafften	2	VERB	anschaffen
+anschreibe	2	VERB	anschreiben
+anschreibst	2	VERB	anschreiben
+anschrieb	2	VERB	anschreiben
+anseht	2	VERB	ansehen
+anwiesen	2	VERB	anweisen
+anzeigst	2	VERB	anzeigen
+armem	2	ADJECTIVE,OTHER	arm
+artfremde	2	ADJECTIVE,OTHER	artfremd
+artfremdem	2	ADJECTIVE,OTHER	artfremd
+artfremden	2	ADJECTIVE,OTHER	artfremd
+artfremder	2	ADJECTIVE,OTHER	artfremd
+artfremdes	2	ADJECTIVE,OTHER	artfremd
+aufdrehe	2	VERB	aufdrehen
+aufdrehte	2	VERB	aufdrehen
+auftischte	2	VERB	auftischen
+aufzutischen	2	VERB	auftischen
+ausliest	2	VERB	auslesen
+ausreizt	2	VERB	ausreizen
+ausschüttende	2	ADJECTIVE,OTHER	ausschütten
+ausschüttendem	2	ADJECTIVE,OTHER	ausschütten
+ausschüttenden	2	ADJECTIVE,OTHER	ausschütten
+ausschüttender	2	ADJECTIVE,OTHER	ausschütten
+ausschüttendes	2	ADJECTIVE,OTHER	ausschütten
+auszureizen	2	VERB	ausreizen
+beisteuere	2	VERB	beisteuern
+beisteuerten	2	VERB	beisteuern
+bestücke	2	VERB	bestücken
+bilanzielle	2	ADJECTIVE,OTHER	bilanziell
+bilanziellem	2	ADJECTIVE,OTHER	bilanziell
+bilanziellen	2	ADJECTIVE,OTHER	bilanziell
+bilanzieller	2	ADJECTIVE,OTHER	bilanziell
+bilanzielles	2	ADJECTIVE,OTHER	bilanziell
+blickgeschützte	2	ADJECTIVE,OTHER	blickgeschützt
+blickgeschütztem	2	ADJECTIVE,OTHER	blickgeschützt
+blickgeschützten	2	ADJECTIVE,OTHER	blickgeschützt
+blickgeschützter	2	ADJECTIVE,OTHER	blickgeschützt
+blickgeschütztes	2	ADJECTIVE,OTHER	blickgeschützt
+blödem	2	ADJECTIVE,OTHER	blöd
+checkten	2	VERB	checken
+compile	2	VERB	compilen
+compilst	2	VERB	compilen
+compilt	2	VERB	compilen
+compilte	2	VERB	compilen
+compilten	2	VERB	compilen
+compiltest	2	VERB	compilen
+compiltet	2	VERB	compilen
+datete	2	VERB	daten
+deinstalliere	2	VERB	deinstallieren
+deklassiere	2	VERB	deklassieren
+deklassierst	2	VERB	deklassieren
+deklassierte	2	VERB	deklassieren
+deklassierten	2	VERB	deklassieren
+deklassiertest	2	VERB	deklassieren
+deklassiertet	2	VERB	deklassieren
+dreiphasige	2	ADJECTIVE,OTHER	dreiphasig
+dreiphasigem	2	ADJECTIVE,OTHER	dreiphasig
+dreiphasigen	2	ADJECTIVE,OTHER	dreiphasig
+dreiphasiger	2	ADJECTIVE,OTHER	dreiphasig
+dreiphasiges	2	ADJECTIVE,OTHER	dreiphasig
+durchreichst	2	VERB	durchreichen
+durchreicht	2	VERB	durchreichen
+durchreichte	2	VERB	durchreichen
+durchreichten	2	VERB	durchreichen
+durchreichtest	2	VERB	durchreichen
+durchreichtet	2	VERB	durchreichen
+durchzureichen	2	VERB	durchreichen
+eincheckt	2	VERB	einchecken
+eincheckte	2	VERB	einchecken
+eincheckten	2	VERB	einchecken
+einfüge	2	VERB	einfügen
+einfügst	2	VERB	einfügen
+einfügten	2	VERB	einfügen
+eingab	2	VERB	eingeben
+eingenutet	2	VERB	einnuten
+einnute	2	VERB	einnuten
+einnutest	2	VERB	einnuten
+einnutet	2	VERB	einnuten
+einnutete	2	VERB	einnuten
+einnuteten	2	VERB	einnuten
+einnutetest	2	VERB	einnuten
+einnutetet	2	VERB	einnuten
+einphasige	2	ADJECTIVE,OTHER	einphasig
+einphasigem	2	ADJECTIVE,OTHER	einphasig
+einphasigen	2	ADJECTIVE,OTHER	einphasig
+einphasiger	2	ADJECTIVE,OTHER	einphasig
+einphasiges	2	ADJECTIVE,OTHER	einphasig
+einrichte	2	VERB	einrichten
+einrichtest	2	VERB	einrichten
+einrichtetest	2	VERB	einrichten
+einrichtetet	2	VERB	einrichten
+einsprach	2	VERB	einsprechen
+einsprachen	2	VERB	einsprechen
+einspreche	2	VERB	einsprechen
+einsprecht	2	VERB	einsprechen
+einsprichst	2	VERB	einsprechen
+einspricht	2	VERB	einsprechen
+einzahle	2	VERB	einzahlen
+einzahlst	2	VERB	einzahlen
+einzahlte	2	VERB	einzahlen
+einzahlten	2	VERB	einzahlen
+einzahltest	2	VERB	einzahlen
+einzahltet	2	VERB	einzahlen
+einzuchecken	2	VERB	einchecken
+einzunuten	2	VERB	einnuten
+einzusprechen	2	VERB	einsprechen
+entsann	2	VERB	entsinnen
+entsinnst	2	VERB	entsinnen
+entsinnt	2	VERB	entsinnen
+entsperre	2	VERB	entsperren
+entsperrte	2	VERB	entsperren
+erhitze	2	VERB	erhitzen
+frustriere	2	VERB	frustrieren
+fräst	2	VERB	fräsen
+gecompilt	2	VERB	compilen
+gegenrechne	2	VERB	gegenrechnen
+gegenrechnest	2	VERB	gegenrechnen
+gegenrechnet	2	VERB	gegenrechnen
+gegenrechnete	2	VERB	gegenrechnen
+gegenrechneten	2	VERB	gegenrechnen
+gegenrechnetest	2	VERB	gegenrechnen
+gegenrechnetet	2	VERB	gegenrechnen
+gegenzurechnen	2	VERB	gegenrechnen
+gehostete	2	ADJECTIVE,OTHER	hosten
+gehostetem	2	ADJECTIVE,OTHER	hosten
+gehosteten	2	ADJECTIVE,OTHER	hosten
+gehosteter	2	ADJECTIVE,OTHER	hosten
+gehostetes	2	ADJECTIVE,OTHER	hosten
+gekünstelte	2	ADJECTIVE,OTHER	gekünstelt
+gekünstelten	2	ADJECTIVE,OTHER	gekünstelt
+gekünstelter	2	ADJECTIVE,OTHER	gekünstelt
+gekünsteltes	2	ADJECTIVE,OTHER	gekünstelt
+geliket	2	VERB	liken
+gelikt	2	VERB	liken
+gemächliche	2	ADJECTIVE,OTHER	gemächlich
+gemächlichem	2	ADJECTIVE,OTHER	gemächlich
+gemächliches	2	ADJECTIVE,OTHER	gemächlich
+geswipt	2	VERB	swipen
+glaubtest	2	VERB	glauben
+glaubtet	2	VERB	glauben
+grenzwertiger	2	ADJECTIVE,OTHER	grenzwertig
+grenzwertiges	2	ADJECTIVE,OTHER	grenzwertig
+grünst	2	VERB	Grüne
+grünte	2	VERB	Grüne
+grünten	2	VERB	Grüne
+handelbare	2	ADJECTIVE,OTHER	handelbar
+handelbarem	2	ADJECTIVE,OTHER	handelbar
+handelbaren	2	ADJECTIVE,OTHER	handelbar
+handelbarer	2	ADJECTIVE,OTHER	handelbar
+handelbares	2	ADJECTIVE,OTHER	handelbar
+hardcodierte	2	ADJECTIVE,OTHER	hardcodiert
+hardcodiertem	2	ADJECTIVE,OTHER	hardcodiert
+hardcodierten	2	ADJECTIVE,OTHER	hardcodiert
+hardcodierter	2	ADJECTIVE,OTHER	hardcodiert
+hardcodiertes	2	ADJECTIVE,OTHER	hardcodiert
+herankamen	2	VERB	herankommen
+herankomme	2	VERB	herankommen
+hergaben	2	VERB	hergeben
+hergebe	2	VERB	hergeben
+hergibst	2	VERB	hergeben
+hostest	2	VERB	hosten
+hostete	2	VERB	hosten
+hosteten	2	VERB	hosten
+hostetest	2	VERB	hosten
+hostetet	2	VERB	hosten
+kalibrierte	2	VERB	kalibrieren
+kalibrierten	2	VERB	kalibrieren
+korrigierst	2	VERB	korrigieren
+körperbetonte	2	ADJECTIVE,OTHER	körperbetont
+körperbetontem	2	ADJECTIVE,OTHER	körperbetont
+körperbetonten	2	ADJECTIVE,OTHER	körperbetont
+körperbetonter	2	ADJECTIVE,OTHER	körperbetont
+körperbetontes	2	ADJECTIVE,OTHER	körperbetont
+lerntest	2	VERB	lernen
+likest	2	VERB	liken
+liket	2	VERB	liken
+likt	2	VERB	liken
+loslasse	2	VERB	loslassen
+losließen	2	VERB	loslassen
+mitgab	2	VERB	mitgeben
+mitgaben	2	VERB	mitgeben
+mitgebe	2	VERB	mitgeben
+mitgibt	2	VERB	mitgeben
+mitschneide	2	VERB	mitschneiden
+mitschneidest	2	VERB	mitschneiden
+mitschneidet	2	VERB	mitschneiden
+mitschnittest	2	VERB	mitschneiden
+mitschnittet	2	VERB	mitschneiden
+mitzuschneiden	2	VERB	mitschneiden
+morgigem	2	ADJECTIVE,OTHER	morgig
+morgiger	2	ADJECTIVE,OTHER	morgig
+morgiges	2	ADJECTIVE,OTHER	morgig
+nachfragst	2	VERB	nachfragen
+nachfragten	2	VERB	nachfragen
+nachgelagertem	2	ADJECTIVE,OTHER	nachgelagert
+nachgelagerter	2	ADJECTIVE,OTHER	nachgelagert
+nachgelagertes	2	ADJECTIVE,OTHER	nachgelagert
+nachsahen	2	VERB	nachsehen
+nachsehe	2	VERB	nachsehen
+nachsieht	2	VERB	nachsehen
+nervten	2	VERB	nerven
+opferst	2	VERB	opfern
+pushe	2	VERB	pushen
+pushst	2	VERB	pushen
+pushte	2	VERB	pushen
+pushten	2	VERB	pushen
+pushtest	2	VERB	pushen
+pushtet	2	VERB	pushen
+rabattiere	2	VERB	rabattieren
+rabattierst	2	VERB	rabattieren
+rabattiert	2	VERB	rabattieren
+rabattierte	2	VERB	rabattieren
+rabattierten	2	VERB	rabattieren
+rabattiertest	2	VERB	rabattieren
+rabattiertet	2	VERB	rabattieren
+rauskopiere	2	VERB	rauskopieren
+rauskopierst	2	VERB	rauskopieren
+rauskopiert	2	VERB	rauskopieren
+rauskopierte	2	VERB	rauskopieren
+rauskopierten	2	VERB	rauskopieren
+rauskopiertest	2	VERB	rauskopieren
+rauskopiertet	2	VERB	rauskopieren
+reflexartige	2	ADJECTIVE,OTHER	reflexartig
+reflexartigen	2	ADJECTIVE,OTHER	reflexartig
+reinvestiere	2	VERB	reinvestieren
+reinvestierst	2	VERB	reinvestieren
+reinvestierte	2	VERB	reinvestieren
+reinvestierten	2	VERB	reinvestieren
+reinvestiertest	2	VERB	reinvestieren
+reinvestiertet	2	VERB	reinvestieren
+rumgelegen	2	VERB	rumliegen
+rumlag	2	VERB	rumliegen
+rumlagen	2	VERB	rumliegen
+rumliege	2	VERB	rumliegen
+rumliegst	2	VERB	rumliegen
+rumzuliegen	2	VERB	rumliegen
+schautest	2	VERB	schauen
+selbstklebende	2	ADJECTIVE,OTHER	selbstklebend
+selbstklebenden	2	ADJECTIVE,OTHER	selbstklebend
+seriösem	2	ADJECTIVE,OTHER	seriös
+splitte	2	VERB	splitten
+splittet	2	VERB	splitten
+splittete	2	VERB	splitten
+steuerst	2	VERB	steuern
+steure	2	VERB	steuern
+sturem	2	ADJECTIVE,OTHER	stur
+subventioniere	2	VERB	subventionieren
+swipst	2	VERB	swipen
+swipt	2	VERB	swipen
+swipte	2	VERB	swipen
+swipten	2	VERB	swipen
+swiptest	2	VERB	swipen
+swiptet	2	VERB	swipen
+sägst	2	VERB	sägen
+sägte	2	VERB	sägen
+sägten	2	VERB	sägen
+tagge	2	VERB	taggen
+taggst	2	VERB	taggen
+taggt	2	VERB	taggen
+taggte	2	VERB	taggen
+taggten	2	VERB	taggen
+taggtest	2	VERB	taggen
+taggtet	2	VERB	taggen
+thesaurierende	2	ADJECTIVE,OTHER	thesaurierend
+thesaurierendem	2	ADJECTIVE,OTHER	thesaurierend
+thesaurierenden	2	ADJECTIVE,OTHER	thesaurierend
+thesaurierender	2	ADJECTIVE,OTHER	thesaurierend
+thesaurierendes	2	ADJECTIVE,OTHER	thesaurierend
+tippten	2	VERB	tippen
+tipptest	2	VERB	tippen
+tipptet	2	VERB	tippen
+umschichte	2	VERB	umschichten
+umschichtest	2	VERB	umschichten
+umschichtet	2	VERB	umschichten
+umschichtete	2	VERB	umschichten
+umschichteten	2	VERB	umschichten
+umschichtetest	2	VERB	umschichten
+umschichtetet	2	VERB	umschichten
+umsteige	2	VERB	umsteigen
+umsteigt	2	VERB	umsteigen
+umzuschichten	2	VERB	umschichten
+unfassbarem	2	ADJECTIVE,OTHER	unfassbar
+ungefragte	2	ADJECTIVE,OTHER	ungefragt
+ungefragten	2	ADJECTIVE,OTHER	ungefragt
+ungeförderte	2	ADJECTIVE,OTHER	ungefördert
+ungefördertem	2	ADJECTIVE,OTHER	ungefördert
+ungeförderten	2	ADJECTIVE,OTHER	ungefördert
+ungeförderter	2	ADJECTIVE,OTHER	ungefördert
+ungefördertes	2	ADJECTIVE,OTHER	ungefördert
+unredliche	2	ADJECTIVE,OTHER	unredlich
+unredlichem	2	ADJECTIVE,OTHER	unredlich
+unredlichen	2	ADJECTIVE,OTHER	unredlich
+unredlicher	2	ADJECTIVE,OTHER	unredlich
+unredliches	2	ADJECTIVE,OTHER	unredlich
+verhaltenem	2	ADJECTIVE,OTHER	verhalten
+verhaltenes	2	ADJECTIVE,OTHER	verhalten
+vermutlicher	2	ADJECTIVE,OTHER	vermutlich
+vermutliches	2	ADJECTIVE,OTHER	vermutlich
+verpuffte	2	VERB	verpuffen
+verpufften	2	VERB	verpuffen
+verschmierte	2	VERB	verschmieren
+verschmierten	2	VERB	verschmieren
+verschwitztem	2	ADJECTIVE,OTHER	verschwitzt
+verschwitzter	2	ADJECTIVE,OTHER	verschwitzt
+verschwitztes	2	ADJECTIVE,OTHER	verschwitzt
+versteuerte	2	VERB	versteuern
+volatiler	2	ADJECTIVE,OTHER	volatil
+volatiles	2	ADJECTIVE,OTHER	volatil
+vorbeikommst	2	VERB	vorbeikommen
+vorhabt	2	VERB	vorhaben
+vorhattest	2	VERB	vorhaben
+vorzuhaben	2	VERB	vorhaben
+wegschmeiße	2	VERB	wegschmeißen
+weitermachte	2	VERB	weitermachen
+weitermachten	2	VERB	weitermachen
+wünschtest	2	VERB	wünschen
+zudecke	2	VERB	zudecken
+zudeckt	2	VERB	zudecken
+zudeckte	2	VERB	zudecken
+zurücksetzt	2	VERB	zurücksetzen
+zurücksetzte	2	VERB	zurücksetzen
+zurücksetzten	2	VERB	zurücksetzen
+zuschaltbare	2	ADJECTIVE,OTHER	zuschaltbar
+zuschaltbarem	2	ADJECTIVE,OTHER	zuschaltbar
+zuschaltbaren	2	ADJECTIVE,OTHER	zuschaltbar
+zuschaltbarer	2	ADJECTIVE,OTHER	zuschaltbar
+zuschaltbares	2	ADJECTIVE,OTHER	zuschaltbar
+zuschickt	2	VERB	zuschicken
+zuschickte	2	VERB	zuschicken
+zuzudecken	2	VERB	zudecken
+zuzuschicken	2	VERB	zuschicken
+überlese	2	VERB	überlesen
+überliest	2	VERB	überlesen
+überschlage	2	VERB	überschlagen
+üblem	2	ADJECTIVE,OTHER	übel
+Rezepts	2	NOUN	Rezept

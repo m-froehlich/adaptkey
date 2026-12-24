@@ -1,0 +1,73 @@
+# D-688: words the user had learned on the phone and that belong into the German dictionary, selected by hand from the export
+# (2026-12-24). Read by learned_words_d688.py. The export itself is private and never committed. Names of persons, places,
+# companies and products, typing slips and spellings that are plainly wrong stay out.
+#
+#   word                        its forms are known to one of the sources
+#   word|gender|genitive|plural a noun spelled out as in domain_words_d688.txt
+#   word~model~old~new          declined or conjugated like the model, with "old" replaced by "new"
+#   word/TAG                    a word without a family
+[words]
+# --- finance
+Vorabpauschale|f|=|Vorabpauschalen Thesaurierer|m|Thesaurierers|= Ausschütter|m|Ausschütters|= umschichten Umschichtung Sparrate|f|=|Sparraten ELTIF|m|ELTIFs|ELTIFs Neobroker
+Günstigerprüfung Teilfreistellung|f|=|Teilfreistellungen Renteneintritt|m|Renteneintritts|Renteneintritte Altersvorsorgedepot|n|Altersvorsorgedepots|Altersvorsorgedepots
+Juniordepot|n|Juniordepots|Juniordepots Einzelaktie Notgroschen Risikoprofil|n|Risikoprofils|Risikoprofile Reinvestition|f|=|Reinvestitionen reinvestieren~investieren~invest~reinvest
+Kurswachstum|n|Kurswachstums|- Sektorwette|f|=|Sektorwetten Mischkalkulation|f|=|Mischkalkulationen Steuerrückzahlung Ausschüttung|f|=|Ausschüttungen ausschüttend~unbenutzbar~unbenutzbar~ausschüttend
+Bruttopreis Nettopreis ungefördert~unbenutzbar~unbenutzbar~ungefördert nachgelagert~unbenutzbar~unbenutzbar~nachgelagert handelbar bilanziell einzahlen MwSt/NOUN PKV|f|=|PKVs
+MSCI/PROPER_NOUN ESG/NOUN TER|f|=|- Riester-Rente|f|=|Riester-Renten rebalancen/VERB Rebalancing|n|Rebalancings|Rebalancings rabattieren Gesundheitskarte|f|=|Gesundheitskarten
+Fahrzeugschein|m|Fahrzeugscheins|Fahrzeugscheine Bestellerprinzip|n|Bestellerprinzips|- thesaurierend~unbenutzbar~unbenutzbar~thesaurierend Pauschbetrag Tranche
+# --- IT
+LLM|n|LLMs|LLMs Default|m|Defaults|Defaults Backlog|n|Backlogs|Backlogs Overlay|n|Overlays|Overlays Reasoning|n|Reasonings|- Webapp|f|=|Webapps Classpath|m|Classpaths|Classpaths
+Jar|n|Jars|Jars Repo|n|Repos|Repos Workspace|m|Workspaces|Workspaces Prompt|m|Prompts|Prompts Systemprompt|m|Systemprompts|Systemprompts Commit Webinterface|n|Webinterfaces|Webinterfaces
+Arbeitsverzeichnis|n|Arbeitsverzeichnisses|Arbeitsverzeichnisse Endpoint|m|Endpoints|Endpoints Maintainer|m|Maintainers|= Cutoff|m|Cutoffs|Cutoffs Backspace/NOUN Umschalter|m|Umschalters|=
+Wischgeste|f|=|Wischgesten Sprachpaket|n|Sprachpakets|Sprachpakete Akkuverbrauch|m|Akkuverbrauchs|- Bigramm|n|Bigramms|Bigramme PWA|f|=|PWAs AVD|n|AVDs|AVDs MQTT/NOUN BLE/NOUN
+Seed|m|Seeds|Seeds Revert|m|Reverts|Reverts hosten~kosten~kost~host compilen~filmen~film~compil gehostet~unbenutzbar~unbenutzbar~gehostet swipen~filmen~film~swip hardcodiert~unbenutzbar~unbenutzbar~hardcodiert
+Tomcat/PROPER_NOUN MariaDB/PROPER_NOUN BitLocker/PROPER_NOUN Modbus/PROPER_NOUN F-Droid/PROPER_NOUN AdaptKey/PROPER_NOUN Markdown/NOUN Nutzungslimit|n|Nutzungslimits|Nutzungslimits
+Wochenlimit|n|Wochenlimits|Wochenlimits Ecksymbol|n|Ecksymbols|Ecksymbole Leerraum|m|Leerraums|Leerräume Minimalwert Währungstaste|f|=|Währungstasten Vorschlagsleiste|f|=|Vorschlagsleisten
+Verwaltungsseite|f|=|Verwaltungsseiten Hauptapp|f|=|Hauptapps Rechenzeichen Zahlenreihe pushen taggen Endpunkt
+# --- house, energy, crafts
+Wallbox|f|=|Wallboxen Balkonkraftwerk Heimspeicher|m|Heimspeichers|= Entladeleistung|f|=|Entladeleistungen Grundlast|f|=|Grundlasten Lastkurve|f|=|Lastkurven
+Hauptverteilung|f|=|Hauptverteilungen Schuko/NOUN Schukostecker|m|Schukosteckers|= Schukosteckdose|f|=|Schukosteckdosen RCD|m|RCDs|RCDs HEMS|n|=|= OSB-Platte|f|=|OSB-Platten Gehrung
+Flachstahl|m|Flachstahls|Flachstähle Paneel Deckenpaneel|n|Deckenpaneels|Deckenpaneele Radiator Holzwerker|m|Holzwerkers|= Holzwerken|n|Holzwerkens|- aufputz/OTHER
+einnuten~einrichten~richt~nut einphasig~unbenutzbar~unbenutzbar~einphasig dreiphasig~unbenutzbar~unbenutzbar~dreiphasig Solltemperatur|f|=|Solltemperaturen
+zuschaltbar~unbenutzbar~unbenutzbar~zuschaltbar blickgeschützt~unbenutzbar~unbenutzbar~blickgeschützt
+# --- everyday
+Schließzeit|f|=|Schließzeiten Allergietest Freundebuch|n|Freundebuchs|Freundebücher Laternenbasteln|n|Laternenbastelns|- Skifreizeit|f|=|Skifreizeiten Anfängerkurs
+Schläppchen|n|Schläppchens|= Turnschläppchen|n|Turnschläppchens|= Vollbad Genmanipulation Praxisteam|n|Praxisteams|Praxisteams SPZ|n|=|= Souvlaki|n|Souvlakis|Souvlakia/Souvlakis
+Retortenfleisch|n|Retortenfleischs|- DIY/NOUN komischerweise/OTHER andermal/OTHER meinetwegen/OTHER rüber/OTHER puh/OTHER sieht's/OTHER morgig
+verschwitzt~unbenutzbar~unbenutzbar~verschwitzt körperbetont artfremd unredlich catchy/ADJECTIVE,OTHER deklassieren mitschneiden einsprechen einrichten
+sicherzugehen/VERB gegenrechnen vorhaben durchreichen tippen rauskopieren~einstudieren~einstudier~rauskopier rumliegen~herumliegen~herum~rum
+# Learned words the dictionary had already, with an incomplete family: their missing forms that occur in wordfreq.
+[families]
+Eigenheim/N Rezept/N Zwischenlösung/N selbstklebend/ADJ herankommen/V Hautarzt/N splitten/V einchecken/V Rennradfahrer/N subventionieren/V lecker/ADJ zudecken/V
+bestücken/V unfassbar/ADJ Zweitklässler/N Zollstock/N überlesen/V Notdienst/N abbuchen/V anschaffen/V checken/V mitgeben/V umsteigen/V verschmieren/V
+zuschicken/V Einstand/N annehmen/V zurücksetzen/V glauben/V anzeigen/V hergeben/V nerven/V einfügen/V entsperren/V aufdrehen/V erhitzen/V
+gemächlich/ADJ anschreiben/V nachfragen/V nachsehen/V Denkprozess/N Sprachmodell/N liken/V stur/ADJ volatil/ADJ abstecken/V Selbstbeteiligung/N ausreizen/V
+weitermachen/V vorbeikommen/V dreist/ADJ auslesen/V daten/V wegschmeißen/V loslassen/V arm/ADJ abgezockt/ADJ anweisen/V Denkfehler/N absagen/V korrigieren/V
+vermutlich/ADJ schauen/V auftischen/V unbenutzbar/ADJ ansehen/V lernen/V Abholung/N blöd/ADJ Sparplan/N wünschen/V Bauanleitung/N reflexartig/ADJ gekünstelt/ADJ
+Esstisch/N entsinnen/V eingeben/V übel/ADJ verhalten/ADJ frustrieren/V Verbrenner/N Heimwerker/N Tagesgeld/N beisteuern/V fräsen/V abgreifen/V sägen/V grünen/V
+anfassen/V steuern/V kalibrieren/V Dashboard/N deinstallieren/V grenzwertig/ADJ opfern/V seriös/ADJ ungefragt/ADJ überschlagen/V verpuffen/V versteuern/V
+# Rows whose spelling or tags were wrong: "old new tags".
+[repair]
+GiB gib VERB,OTHER
+OH oh OTHER
+Fi FI NOUN
+ter TER NOUN
+amis Amis NOUN
+schaue schaue VERB
+frustrierend frustrierend ADJECTIVE,OTHER
+krass krass ADJECTIVE,OTHER
+prompt prompt NOUN,ADJECTIVE,OTHER
+runde runde NOUN,ADJECTIVE,OTHER
+fest fest NOUN,ADJECTIVE,OTHER
+deutsch deutsch NOUN,ADJECTIVE,OTHER
+englisch englisch NOUN,ADJECTIVE,OTHER
+griechisch griechisch NOUN,ADJECTIVE,OTHER
+deutschen deutschen NOUN,ADJECTIVE,OTHER
+links links NOUN,OTHER
+minus minus NOUN,PREPOSITION,OTHER
+log log NOUN,OTHER
+pauschale pauschale NOUN,OTHER
+überlast Überlast NOUN,VERB
+selbständige selbständige NOUN,OTHER
+selbständiger selbständiger NOUN,OTHER
+selbständigen selbständigen NOUN,OTHER
