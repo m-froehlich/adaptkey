@@ -9,15 +9,21 @@
 #   python de/casing_d688.py            shows what would change
 #   python de/casing_d688.py --write    changes dict.tsv
 #
-# The same run repairs the tags behind it: "cool" was tagged as a noun although no source knows one, and most adjectives and verbs
-# were only tagged OTHER.
+# The same run repairs the tags behind it: "cool" was tagged as a noun although no source knows one, "Weg" as a verb, "fetzen" only
+# as a verb, and most adjectives and verbs only as OTHER.
 #
-# Rules, first match counts:
-#   1. No source knows the noun: the tag goes if the small spelling is the usual one, or if it is a verb form ("hilf") and the capital is rare. An
-#      infinitive keeps it ("das Abtasten"). The word is then written small.
-#   2. An infinitive is written small, unless its noun is clearly more common ("Leben", "Essen").
-#   3. Everything else follows the count: small if that is MARGIN times as common and a German source knows such a word, or
+# Rules for the tags. Whether a word is a noun as well as something else has an effect while typing (both spellings are offered),
+# so a reading on the other side is only added if it is really used (USED, for adjectives AS_USED: "Europäische Union").
+#   1. The noun goes if no source knows it and the small spelling is the usual one, or if it is a verb form ("hilf"). An
+#      infinitive keeps it ("das Abtasten"). A noun loses PROPER_NOUN if it is no name, or has a third
+#      reading and is none german-pos-dict knows ("Weg", "Recht").
+#   2. Where the sources know the small spelling, they decide between VERB, ADJECTIVE and OTHER. OTHER means adverbs, pronouns,
+#      conjunctions and the like, not the adverbial use of an adjective.
+# Rules for the spelling:
+#   3. An infinitive is written small, unless its noun is clearly more common ("Leben").
+#   4. Everything else follows the count: small if that is MARGIN times as common and a German source knows such a word, or
 #      capitalised if that is CLEAR times as common. KEPT stays capitalised: there the small spelling is English.
+# readings_pins_d688.txt has the last word.
 #
 # The confusables check (D-586) compares words of the same case, so a word written small meets new neighbours. A German one is
 # raised to 1/75 of a much more frequent neighbour if that stays below RAISED; any other keeps its former spelling.
@@ -41,10 +47,15 @@ import word_forms  # noqa: E402
 HERE = Path(__file__).resolve().parent
 DUMPS = HERE.parent / "dumps" / "de"
 COUNTS = DUMPS / "casing.tsv"
-MARGIN, CLEAR, ENOUGH, COMMON = 1.5, 3, 5, 20
+MARGIN, CLEAR, ENOUGH, COMMON, USUAL = 1.5, 3, 5, 20, 100
 RAISED = 350
-KEPT = set("Not Order Style Type Gender Date Dress Tape Skull Average Switch Back Same Rank Ex Integer Out Like Mo Sankt".split())
+KEPT = set("Not Order Style Type Gender Date Dress Tape Skull Average Switch Back Same Rank Ex Integer Out Like Mo Sankt Host Support Walk "
+           "Light Screen Check Down Lost Fight Bike Pale Milk Hurt Enter Cast Expert Clean Rod Lot Primer Takes Dock Pick Sure Hip "
+           "Spiritual Tak Wallet Dost Wacker Narrative Fakt STK Stk JHD Jhd JHDT Jhdt Mitnahmen Lots Hold".split())
 # "toll!" of "tollen" and "ich weitere" of "weitern": forms too rare to call the adjective a verb.
+USED, AS_USED = 0.2, 1
+BARE = {"IMP;2;SG", "IND;PRS;1;SG"}
+PINS = HERE / "readings_pins_d688.txt"
 SHORT = {"IMP;2;SG", "IND;PRS;1;SG", "SBJV;PRS;1;SG", "SBJV;PRS;3;SG"}
 KINDS = {"PA1": "ADJ", "PA2": "ADJ"}
 NOMINAL = {"NOUN", "PROPER_NOUN"}
@@ -63,7 +74,7 @@ def ambiguous(row):
 
 
 def count():
-    wanted = {row[0].lower() for row in rows() if len(row) > 2 and ambiguous(row)}
+    wanted = {row[0].lower() for row in rows()}
     found, seen = Counter(), set()
     with gzip.open(DUMPS / "de-extract.jsonl.gz", "rt", encoding="utf-8") as dump:
         for line in dump:
@@ -75,10 +86,12 @@ def count():
                     if not text or hash(text) in seen:
                         continue
                     seen.add(hash(text))
+                    # A heading in capitals says nothing about its words.
+                    shouting = sum(c.isupper() for c in text) > len(text) / 4
                     skipped = example.get("bold_text_offsets", [])
                     for match in WORD.finditer(text):
                         word = match.group()
-                        if word.lower() in wanted and (word.islower() or word[1:].islower()) \
+                        if word.lower() in wanted and (word.islower() or word[1:].islower() or not shouting) \
                                 and not any(a < match.end() and match.start() < b for a, b in skipped) \
                                 and not START.search(text[max(0, match.start() - 4):match.start()]):
                             found[word] += 1
@@ -86,67 +99,106 @@ def count():
     print(f"{len(seen)} sentences, {sum(found.values())} words counted, {len({w.lower() for w in found})} of {len(wanted)} seen")
 
 
-def sources():
-    """{surface: parts of speech} for small spellings, {surface} for capitalised nouns and names, {infinitive}."""
-    small, infinitives = defaultdict(set), set()
-    nouns = {surface for _, _, _, cells in word_forms.read_paradigms(HERE / "extra_paradigms.tsv") for surface in cells}
-    for name in ("paradigms.tsv", "second_paradigms.tsv"):
-        for lemma, pos, _, cells in word_forms.read_paradigms(DUMPS / name):
-            if pos in ("N", "PROPN"):
-                nouns.update(cells)
-                continue
-            if pos == "V":
-                infinitives.add(lemma)
-            for surface, bundles in cells.items():
-                small[surface].add("SHORT" if pos == "V" and set(bundles) <= SHORT else pos)
-    for line in (HERE.parent / "dumps" / "german-pos-dict" / "entries.tsv").read_text(encoding="utf-8").splitlines():
-        surface, _, tag = line.split("\t")
-        kind = tag.split(":")[0]
-        if kind in ("SUB", "EIG"):
-            nouns.add(surface)
-        elif surface.islower() and kind != "VER":
-            small[surface].add(KINDS.get(kind, kind))
-    return small, nouns, infinitives
+class Sources:
+    def __init__(self, table):
+        self.frequency = {row[0].lower(): int(row[1]) for row in table}
+        self.verbs = {row[0].lower(): int(row[1]) for row in table if len(row) > 2 and "VERB" in row[2]}
+        self.small = defaultdict(set)
+        self.infinitives = set()
+        self.bare = defaultdict(set)
+        self.place_or_person = set()
+        self.nouns = {surface for _, _, _, cells in word_forms.read_paradigms(HERE / "extra_paradigms.tsv") for surface in cells}
+        self.common = set(self.nouns)
+        self.names = set()
+        # Nouns that are more than a capitalised infinitive: "Fetzen", "Semmeln", but not "Kribbeln".
+        self.own_nouns = set()
+        for name in ("paradigms.tsv", "second_paradigms.tsv"):
+            for lemma, pos, features, cells in word_forms.read_paradigms(DUMPS / name):
+                if pos in ("N", "PROPN"):
+                    self.nouns.update(cells)
+                    if pos == "PROPN":
+                        self.place_or_person.update(cells)
+                    if pos == "N":
+                        self.common.update(cells)
+                        self.own_nouns.update(s for s in cells if s != lemma or features != "NEUT")
+                    continue
+                if pos == "V":
+                    self.infinitives.add(lemma)
+                for surface, bundles in cells.items():
+                    self.small[surface].add("SHORT" if pos == "V" and set(bundles) <= SHORT else pos)
+                    if pos == "V" and set(bundles) <= BARE and not surface.endswith("e"):
+                        self.bare[surface].add(lemma)
+        entries = HERE.parent / "dumps" / "german-pos-dict" / "entries.tsv"
+        for line in entries.read_text(encoding="utf-8").splitlines():
+            surface, _, tag = line.split("\t")
+            kind = tag.split(":")[0]
+            if kind in ("SUB", "EIG"):
+                self.nouns.add(surface)
+                (self.names if kind == "EIG" else self.common).add(surface)
+            elif surface.islower() and kind != "VER":
+                self.small[surface].add(KINDS.get(kind, kind))
+
+    def readings(self, word):
+        """The tags of the small spelling, or nothing if no source knows it."""
+        kinds = self.small.get(word.lower(), set())
+        if not kinds:
+            return []
+        # "weg!" is no reason to call "weg" a verb, but "lass!" is: "lassen" is a common word.
+        weak = word.lower() in self.bare and kinds - {"SHORT"} and not any(
+            3 * self.verbs.get(lemma, 0) >= self.frequency.get(word.lower(), 0) for lemma in self.bare[word.lower()])
+        verb = "V" in kinds or "SHORT" in kinds and not weak
+        # ZUS is the first part of a verb ("stehen bleiben"), which says nothing about the word itself.
+        others = kinds - {"ADJ", "V", "SHORT", "ZUS"}
+        return ["ADJECTIVE"] * ("ADJ" in kinds) + ["VERB"] * verb + ["OTHER"] * bool(others)
 
 
-def decide(row, counts, small, nouns, infinitives):
-    """Returns (spelling, tags without the nominal ones?) for an ambiguous row."""
-    word = row[0]
+def spelling(word, tags, counts, sources):
+    """How to write a word with a noun and another reading."""
     lower, upper = word.lower(), word[0].upper() + word[1:].lower()
     below, above = counts.get(lower, 0), counts.get(upper, 0)
     if not word[1:].islower() or word in KEPT:
-        return word, False
-    if lower in infinitives and "PROPER_NOUN" not in row[2]:
-        return (upper if above >= COMMON and above > below else lower), False
-    if upper not in nouns:
-        usual = below > above and below + above >= ENOUGH
-        if usual or small[lower] & {"V", "SHORT"} and above < COMMON:
-            return lower, True
-        return word, False
-    if below >= MARGIN * above and below + above >= ENOUGH and small[lower]:
-        return lower, False
-    if above >= CLEAR * below and above >= COMMON:
-        return upper, False
-    return word, False
+        return word
+    if lower in sources.infinitives and "PROPER_NOUN" not in tags:
+        if upper in sources.own_nouns:
+            return upper if above >= 2 * ENOUGH and above >= 2 * below else lower if below else word
+        if above >= ENOUGH and below < USED * above:
+            return word
+        return upper if above >= USUAL and above >= 2 * below or above >= COMMON and above >= 10 * below else lower
+    if below >= MARGIN * above and below + above >= ENOUGH and sources.small.get(lower):
+        return lower
+    return upper if above >= CLEAR * below and above >= ENOUGH else word
 
 
-def tags_of(word, tags, small):
-    """Tells what a word tagged OTHER really is, where the sources agree that it is an adjective or a verb."""
-    if word in KEPT or "OTHER" not in tags or not {"NOUN", "PROPER_NOUN", "OTHER"}.issuperset(tags):
+def categories(word, tags, counts, sources):
+    """Returns the tags of a word, see rules 1 and 2."""
+    lower, upper = word.lower(), word[0].upper() + word[1:].lower()
+    if word in KEPT or not word[1:].islower():
         return tags
-    nominal = [t for t in tags if t in NOMINAL]
-    kinds = set(small[word.lower()])
-    if "SHORT" in kinds:
-        kinds.remove("SHORT")
-        kinds = kinds or {"V"}
-    if kinds == {"ADJ"}:
-        return nominal + ["ADJECTIVE", "OTHER"]
-    if kinds == {"V"}:
-        return nominal + ["VERB"]
-    return nominal + ["ADJECTIVE", "VERB"] if kinds == {"ADJ", "V"} else tags
+    below, above = counts.get(lower, 0), counts.get(upper, 0)
+    nominal, other = [t for t in tags if t in NOMINAL], [t for t in tags if t not in NOMINAL]
+    known = sources.readings(word)
+    if nominal and other and upper not in sources.nouns and lower not in sources.infinitives:
+        usual = below > above and below + above >= ENOUGH
+        if usual or "VERB" in known and above < COMMON:
+            nominal = []
+    if nominal and "NOUN" in nominal and upper in sources.common and upper not in sources.names \
+            and (other or upper not in sources.place_or_person):
+        nominal = ["NOUN"]
+    if not nominal and upper in sources.common and above >= ENOUGH \
+            and above >= (AS_USED if "ADJECTIVE" in known else USED) * below:
+        nominal = ["NOUN"]
+    if "PREPOSITION" in other:
+        return nominal + other
+    if other == ["OTHER"] and "OTHER" in known:
+        # "eine" is also a form of "einen", but nobody would call it a verb.
+        return nominal + [t for t in known if t != "VERB"]
+    verb = lower in sources.infinitives and below >= USED * above and (below >= ENOUGH or below and upper not in sources.own_nouns)
+    if known and (other or verb or below >= ENOUGH and below >= above and sources.small[lower] & {"V", "ADJ"}):
+        other = known
+    return nominal + other
 
 
-def keep_apart(table, renamed, small, tags):
+def keep_apart(table, renamed, sources, tags):
     """Raises rare words next to a frequent one, or takes their new spelling back, until no silent correction is left."""
     raised, restored = {}, []
     former = {new: old for old, new in renamed.items()}
@@ -164,7 +216,7 @@ def keep_apart(table, renamed, small, tags):
                 if word not in by_word:
                     continue
                 row, floor = by_word[word], math.ceil(frequent / 75)
-                if small[word] and floor <= RAISED:
+                if sources.small.get(word) and floor <= RAISED:
                     raised[word] = row[1] = str(max(int(row[1]), floor))
                 elif word in former:
                     row[0] = former[word]
@@ -178,33 +230,35 @@ def keep_apart(table, renamed, small, tags):
 
 def main(write):
     counts = {w: int(n) for w, n in (line.split("\t") for line in COUNTS.read_text(encoding="utf-8").splitlines())}
-    small, nouns, infinitives = sources()
-    table = rows()
-    renamed, stripped, retagged = {}, [], []
+    pins = dict(line.split(" ") for line in PINS.read_text(encoding="utf-8").splitlines() if not line.startswith("#"))
+    pins = {word.lower(): (word, tags) for word, tags in pins.items()}
+    table = [row for row in rows() if pins.get(row[0].lower(), ("", ""))[1] != "-"]
+    sources = Sources(table)
     former_tags = {row[0]: row[2] for row in table if len(row) > 2}
+    renamed = {}
     for row in table:
-        if len(row) > 2 and ambiguous(row):
-            word, no_noun = decide(row, counts, small, nouns, infinitives)
-            if word != row[0]:
-                renamed[row[0]] = word
-            if no_noun:
-                stripped.append(row[0])
-                row[2] = ",".join(t for t in row[2].split(",") if t not in NOMINAL)
-            row[0] = word
-        if len(row) > 2:
-            tags = tags_of(row[0], row[2].split(","), small)
-            if ",".join(tags) != row[2]:
-                retagged.append(row[0])
-                row[2] = ",".join(tags)
-    raised, restored = keep_apart(table, renamed, small, former_tags)
-    print("raised:", raised, "former spelling kept:", restored)
+        if len(row) < 3:
+            continue
+        word, tags = row[0], row[2].split(",")
+        if word.lower() in pins:
+            row[0], row[2] = pins[word.lower()]
+        else:
+            tags = categories(word, tags, counts, sources)
+            row[2] = ",".join(tags)
+            lost_noun = word[0].isupper() and word[1:].islower() and not set(tags) & NOMINAL
+            row[0] = word.lower() if lost_noun else spelling(word, tags, counts, sources) if ambiguous(row) else word
+        if row[0] != word:
+            renamed[word] = row[0]
+    raised, restored = keep_apart(table, renamed, sources, former_tags)
     for row in table:
         if len(row) > 3:
             row[3] = renamed.get(row[3], row[3])
-    print(f"{len(renamed)} spellings changed, {len(stripped)} wrong noun tags removed, {len(retagged)} words tagged OTHER told apart")
+    changed = {row[0]: (former_tags[old], row[2]) for old, row in zip(former_tags, table) if former_tags[old] != row[2]}
+    print(f"{len(renamed)} spellings changed, {len(changed)} words with other tags")
+    print("raised:", raised, "former spelling kept:", restored)
     if write:
         (HERE / "dict.tsv").write_bytes(("\n".join("\t".join(r) for r in table) + "\n").encode("utf-8"))
-    return table, renamed, stripped, counts, nouns, infinitives, small
+    return table, renamed, changed, counts
 
 
 if __name__ == "__main__":
