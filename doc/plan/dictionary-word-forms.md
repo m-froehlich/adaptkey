@@ -296,7 +296,7 @@ are in `dictionaries/de/round_d688.py`.
 | Test set (1,062 questions), correct | 95.2 % | 98.6 % |
 | of these: wrong form | 2.4 % (26) | 0.4 % (4) |
 | Words with a lemma link | 83,559 | about 107,000 |
-| Dictionary words the form layer explains | not available | 154,000 of 186,897 |
+| Dictionary words the form layer explains | not available | 154,011 of 184,531 |
 
 - **Test set:** `dictionaries/de/forms_testset.txt`. Lemmas drawn at random and stratified, plus a hard section. The answers
   were written down by the planning session from its own knowledge, before looking at the data. **Nobody else has checked them
@@ -313,18 +313,19 @@ are in `dictionaries/de/round_d688.py`.
 - **Ranking:** surnames and hardly used homographs come last and carry a mark ("*RARE", "SURNAME"); within a family the usual
   form comes first.
 - **Determiners and pronouns** are in the form layer, but deliberately not in the `lemma` column, which drives autocorrect.
+- **Invented forms:** 2,366 removed with the user's approval, listed in `dictionaries/de/invented_forms_d688.tsv`. All of them
+  had exactly the frequency the old rule scripts assigned, occurred in no bigram, and were unknown to a source that knows
+  their lemma. Regular plurals of abstract nouns ("Kindheiten") and genitives were kept. The form layer did not change.
 - **Checks:** full app suite green with the new dictionary, quality gate passed, app and Python answer 20,000 words alike.
 
 **Open in M3:**
-1. Invented forms: 2,366 candidates in `dictionaries/de/invented_forms_d688.tsv`, waiting for the user's approval. All of
-   them have exactly the frequency the old rule scripts assigned, occur in no bigram, and are unknown to a source that knows
-   their lemma. Not on the list: regular plurals of abstract nouns ("Kindheiten") and genitives. A trial run on a copy passes
-   the quality gate.
-2. Second source for cross-checking (`german-pos-dict`), needs a download.
-3. Everyday words that are missing altogether ("Reißverschluss"), need a frequency source with a checked licence.
-4. Phone measurement of §3.2. A pack for it: `dictionaries/dumps/de/adaptkey-lang-de.zip` (not committed), version 65 with
+1. Second source for cross-checking: `german.dict` from `german-pos-dict` (0.9 MB, CC BY-SA 4.0), needs a download.
+2. Everyday words that are missing altogether ("Reißverschluss"). Candidate for the frequencies: `wordfreq` 3.1.1 (56.8 MB,
+   several languages, data CC BY-SA 4.0 according to its `NOTICE.md`; the authors named there must be credited). Needs a
+   download.
+3. Phone measurement of §3.2. A pack for it: `dictionaries/dumps/de/adaptkey-lang-de.zip` (not committed), version 65 with
    data level 2, so the new app accepts it over the installed version 65.
-5. The 63 casus cases of the LLM session.
+4. The 63 casus cases of the LLM session.
 
 **Publication:** version, catalogue and the zip in `language-packs/` stay at 65 until M7. `DeploymentPinsTest` ties the three
 together, and everything pushed to `main` reaches the users at once.
