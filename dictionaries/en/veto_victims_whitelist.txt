@@ -68,3 +68,22 @@ Nix
 adieu
 Maile
 Ciao
+# D-688: visible since the German frequencies became realistic; all of them stay below the veto threshold (50), so none
+# blocks a German correction. Used in English:
+VW
+homepage
+hast
+hab
+gratis
+partie
+Heft
+# German leftovers, to be removed from the English dictionary in the English round of D-688:
+Heim
+OHR
+FRAG
+Messer
+Bein
+Lustig
+Hund
+lauter
+Kuchen

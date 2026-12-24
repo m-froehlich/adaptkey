@@ -11,13 +11,15 @@
 # have. A base form is taken when
 #   - Wiktionary and german-pos-dict both know it and it occurs at least 100 times per billion words, or
 #   - one of them knows it, it belongs to finance, politics, law or IT in Wiktionary, and it occurs at least 30 times, or
-#   - one of them knows it, it occurs at least 900 times and was not rejected when looked through, or
+#   - one of them knows it, it occurs at least 300 times and was not rejected when looked through, or
 #   - it stands in domain_words_d688.txt.
 # vocabulary_lists_d688.txt holds the decisions made by hand.
-# Inflected forms of dictionary words follow when they occur at least 100 times themselves.
+# Inflected forms of dictionary words follow when they occur at least 100 times themselves. The dictionary has one row per
+# word whatever its casing, so "glaubst" belongs to the row "Glauben".
 # Not taken: first names, surnames, places and brands (the line of D-504 and D-610), slurs and sexual insults.
 
 import math
+import re
 import sys
 import tempfile
 from collections import defaultdict
@@ -33,9 +35,11 @@ DUMPS = HERE.parent / "dumps"
 SCALE = 0.025
 EVERYDAY = 100
 DOMAIN = 30
-SINGLE_SOURCE = 900
+COMMON = 50
+SINGLE_SOURCE = 300
 TOPICS = {"computing", "EDV", "Informatik", "Internet", "economics", "Bankwesen", "Börse", "Finanzwesen", "politics", "law",
           "Handel", "Rechtswesen", "Politik", "Wirtschaft", "Steuerrecht", "Programmierung", "Telekommunikation"}
+SHORT = {"IMP;2;SG", "IND;PRS;1;SG", "SBJV;PRS;1;SG", "SBJV;PRS;3;SG"}
 TAGS = {"N": "NOUN", "ADJ": "ADJECTIVE,OTHER", "V": "VERB"}
 LISTS = HERE / "vocabulary_lists_d688.txt"
 
@@ -82,7 +86,13 @@ class Selection:
         self.known = {row[0].casefold() for row in self.rows}
         self.by_word = {row[0]: row for row in self.rows}
         self.first = defaultdict(set)
+        # "red" and "rede", as opposed to "redet": such forms are easily a name or an English word.
+        self.short_forms = defaultdict(set)
+        self.participles = set()
         for lemma, pos, _, cells in word_forms.read_paradigms(DUMPS / "de" / "paradigms.tsv"):
+            if pos == "V":
+                self.short_forms[lemma].update(s for s, b in cells.items() if set(b) <= SHORT)
+                self.participles.update(s for s, b in cells.items() if any(x.startswith("PTCP") for x in b))
             # The old dative ("dem Zweifelsfalle") is no form anybody misses.
             self.first[lemma, pos].update(s for s, b in cells.items() if pos != "N" or s == lemma or set(b) != {"DAT;SG"})
         self.second = defaultdict(set)
@@ -115,8 +125,8 @@ class Selection:
         """"muß", "Schluß": the spelling before 1996, when the one with "ss" is known."""
         return "ß" in word and word.replace("ß", "ss") in self.spellings
 
-    def base_forms(self):
-        """Returns {lemma: part of speech}."""
+    def base_forms(self, waited=False):
+        """Returns {lemma: part of speech}; `waited`: also words that are at the same time a form of a known one."""
         chosen = {}
         unwanted, reviewed = self.lists["not wanted"], self.lists["reviewed"]
         inflected = defaultdict(set)
@@ -125,20 +135,24 @@ class Selection:
                 for form in forms:
                     if form != lemma:
                         inflected[form].add(lemma)
-        verb_or_adjective = {form for source in (self.first, self.second) for (_, pos), forms in source.items()
-                             if pos != "N" for form in forms}
+        # "Gucken" and "Blöde" are only capitalised uses of a verb and an adjective; "Schnitzel" is a noun, although
+        # "schnitzel" is an imperative too.
+        nominalised = {form for source in (self.first, self.second) for (_, pos), forms in source.items()
+                       if pos == "ADJ" for form in forms}
+        nominalised |= {lemma for source in (self.first, self.second) for lemma, pos in source if pos == "V"}
+        nominalised |= {p + ending for p in self.participles for ending in ("", "e", "en", "er", "es", "em")}
         candidates = sorted(set(self.first) | set(self.second),
                             key=lambda k: ({"V": 0, "ADJ": 1, "N": 2}.get(k[1], 3), -self.occurrences(k[0]), k[0]))
         taken = set(self.known)
         for lemma, pos in candidates:
             if pos not in TAGS or lemma.casefold() in taken or len(lemma) < 3 or lemma in unwanted or self.outdated(lemma) \
-                    or lemma[0].isupper() != (pos == "N"):
+                    or lemma[0].isupper() != (pos == "N") or re.search("[a-zäöüß]In(nen)?$", lemma):
                 continue
             both = (lemma, pos) in self.first and (lemma, pos) in self.second
             count = self.occurrences(lemma)
-            # "Gucken" and "Blöde" are only capitalised uses of a verb and an adjective, "tollen" is above all "toll".
-            derived = pos == "N" and lemma[0].lower() + lemma[1:] in verb_or_adjective \
-                or any(base in self.by_word or base.capitalize() in self.by_word for base in inflected[lemma])
+            # "tollen" is above all "toll", so it waits for its turn as an inflected form.
+            derived = pos == "N" and lemma[0].lower() + lemma[1:] in nominalised \
+                or not waited and any(base.casefold() in self.known for base in inflected[lemma])
             if lemma in reviewed or not derived and (
                     both and count >= EVERYDAY or count >= SINGLE_SOURCE and lemma not in self.names
                     or self.topics.get(lemma, set()) & TOPICS and count >= DOMAIN):
@@ -150,32 +164,59 @@ class Selection:
                 taken.add(word.casefold())
         return chosen
 
+    def participles_of(self, form):
+        word = form.lower()
+        return [word[:-n] for n in (1, 2) if word[:-n] in self.participles]
+
     def inflected(self, lemmas):
         """{form: (lemma, part of speech)} for attested forms of dictionary words that are missing themselves."""
         result = {}
+        rows = {row[0].casefold(): row for row in self.rows}
         taken = self.known | {lemma.casefold() for lemma in lemmas}
-        tag = {"N": "NOUN", "ADJ": "ADJECTIVE", "V": "VERB"}
-        for source in (self.first, self.second):
+        for source, other in ((self.first, self.second), (self.second, self.first)):
             for (lemma, pos), forms in source.items():
-                if pos not in TAGS or not (lemma in lemmas or lemma in self.by_word and tag[pos] in self.by_word[lemma][2].split(",")):
+                if pos not in TAGS or lemma not in lemmas and lemma.casefold() not in rows:
                     continue
+                common = lemma.casefold() in rows and int(rows[lemma.casefold()][1]) >= COMMON
                 for form in forms:
-                    if form.casefold() not in taken and self.occurrences(form) >= EVERYDAY and form not in self.names \
-                            and form[0].isupper() == (pos == "N") and not self.outdated(form) \
-                            and form not in self.lists["not wanted"]:
-                        result[form] = (lemma, pos)
-                        taken.add(form.casefold())
+                    if form.casefold() in taken or self.occurrences(form) < EVERYDAY or self.outdated(form) \
+                            or form[0].isupper() != (pos == "N") or form in self.lists["not wanted"]:
+                        continue
+                    both = form in other.get((lemma, pos), ())
+                    named = form in self.names or form.capitalize() in self.names
+                    # "aufhöre" is long enough to be no name and no English word.
+                    if form in self.short_forms[lemma] and not (both and (common or len(form) >= 6)) \
+                            or named and not (both and common):
+                        continue
+                    # "Verdrehte", "Stinkenden": a participle written with a capital.
+                    if pos == "N" and not both and any(form.lower() == p + e for p in self.participles_of(form)
+                                                       for e in ("e", "en", "er", "es", "em")):
+                        continue
+                    result[form] = (lemma, pos)
+                    taken.add(form.casefold())
         return result
 
     def new_rows(self):
         chosen = self.base_forms()
         rows = {lemma: [lemma, self.frequency(lemma), TAGS[pos]] for lemma, pos in chosen.items()}
-        for form, (lemma, pos) in self.inflected(chosen).items():
+        by_key = {row[0].casefold(): row for row in self.rows}
+        inflected = self.inflected(chosen)
+        waited = {lemma: pos for lemma, pos in self.base_forms(waited=True).items()
+                  if (lemma, pos) in self.first and (lemma, pos) in self.second or lemma not in inflected}
+        for lemma, pos in waited.items():
+            if lemma not in chosen and lemma.casefold() not in {form.casefold() for form in inflected}:
+                rows[lemma] = [lemma, self.frequency(lemma), TAGS[pos]]
+        for form, (lemma, pos) in inflected.items():
             # The word lists do not tell case or language: English "male" must not make "male" more common than "malen".
-            base = rows[lemma][1] if lemma in rows else int(self.by_word[lemma][1])
-            rows[form] = [form, max(2, min(self.frequency(form), 3 * base)), TAGS[pos], lemma]
+            row = rows.get(lemma) or by_key[lemma.casefold()]
+            # "lecker" is a word of its own, not a form of the rare "leck".
+            if waited.get(form) and self.frequency(form) > 3 * int(row[1]):
+                rows[form] = [form, self.frequency(form), TAGS[waited[form]]]
+                continue
+            rows[form] = [form, max(2, min(self.frequency(form), 3 * int(row[1]))), TAGS[pos], row[0]]
+        present = self.known | {row.casefold() for row in rows}
         for word in self.lists["particles"]:
-            if word.casefold() not in self.known | {row.casefold() for row in rows}:
+            if word.casefold() not in present:
                 rows[word] = [word, self.frequency(word), "OTHER"]
         return rows
 

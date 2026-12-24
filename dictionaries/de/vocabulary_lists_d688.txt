@@ -18,6 +18,11 @@ Fanboy Tuning Banking Timeline Spass Coupé Geschoß Swissness Trump High Fuckin
 tim time game end kill fick fickt gefickt fickst male Male Grosse Grossen Sassen Toni Lars Karsten Irene Res Jochen Geschoßen
 diss twitter aufschrei haste toast EMs Linden Steinen Dinger
 google Hummels Mas Professore crashtest brecht push stream kehr zue gor disse Fange Koche Naturelle währen statten
+Game End Take Trade Kart Push Jump Holder Sone Statten Währen Wichsen Bumsen Abspritzen Pimmel Freeze Summary Patty Erl Hagedorn
+Ganser Schlecker Asi Malaga Dreieich Kasan Schland Missgeburt Volksverräter resch rahn eschen kehlen kraus Scholar Titten
+Hurensöhne Fotzen verfickt verfickte Wichse Ists Wenns Unters Dus Ers Solls Bingen Wacken Mähren Müllers Urs Borken Schwerte Maren
+Cars Boys Sager Melder Dissen sam
+reg buk wob take well turn trade adele angele probst schulte hartz lichte Lichte Sous Reims Ganges Michels Rah Hasch Dope Grind Mins Abas Saz Schan Bams Swami
 
 [reviewed]
 Scheiß beschissen
@@ -32,3 +37,7 @@ niemandes droben allerorts ehrlicherweise allabendlich eingedenk ätsch deinesgl
 # Rows that exist, but far too low: D-610 had removed "dein" as noun noise, its forms never got their real frequency.
 [raise]
 deine deinen deinem deiner deines drin
+
+# For raise_d688.py: words whose frequency in wordfreq belongs to English, to a name or to markup.
+[not raised]
+Http http All Dr Los Ex Online Website TV Facebook YouTube App Team Show Party Video Videos Job Chance AfD de nen
