@@ -1,7 +1,7 @@
 # AdaptKey — Plan: Dictionary Word Forms (word families with case, number and gender, all 32 languages, D-688)
 
 **Status: OPEN — plan created 2026-12-24 (D-688). Discussed with the user in three rounds on the same day; the user's
-decisions are listed in §1. Nothing implemented yet. `llm-integration.md` (planned for 1.6.0) needs M1 to M3 of this
+decisions are listed in §1. M1 (tools and format) is implemented, results in §5; next is M2. `llm-integration.md` (planned for 1.6.0) needs M1 to M3 of this
 plan for its dictionary query.**
 
 ---
@@ -132,9 +132,10 @@ An update never deletes them (`DictionaryLoader.loadStores` reseeds only the sto
   as in `ensureAdditiveSchema`. **`DATABASE_VERSION` stays 1.**
 - **Form → lexeme:** split the word into every possible prefix/stem/suffix, look up the stems in one indexed query, keep
   the lexemes whose pattern contains that prefix/suffix pair. The patterns are loaded lazily.
-- M1 confirms this with real tagged German data before anything builds on it. Limits: a lookup below 5 ms on the phone,
-  and memory for the patterns below 5 MB for the largest language. If they are missed, the storage is revised here
-  first; the query of §3.3 does not change.
+- Confirmed in M1 with real tagged German data (§5). Limits: a lookup below 5 ms on the phone, and memory for the
+  patterns below 5 MB for the largest language. The phone part is checked in M2. If a limit is missed, the storage is
+  revised here first; the query of §3.3 does not change.
+- In memory the patterns belong in packed arrays with shared affix strings, not in one object per cell.
 
 ### 3.3 Query
 In `DictionaryStore`, implemented by `SqliteDictionaryStore` and `InMemoryDictionaryStore`:
@@ -175,7 +176,8 @@ writing belong to that plan.
 | Pack with a higher level than the app understands | known part is used; a later app version offers the update |
 
 ### 3.5 Pack format
-- New optional zip entry `forms.tsv` with a header line (format number) and two sections: patterns and lexemes.
+- New optional zip entry `forms.tsv`: a header line with the format number, then three sections in this order: bundle sets,
+  patterns, lexemes. The exact format is documented in `dictionaries/word_forms.py`.
 - `dict.tsv` and `bigram.tsv` keep their formats. The `lemma` column stays filled with the single best link, because old
   app versions and today's consumers use it.
 - If `dict.tsv` ever has to change incompatibly, the new app gets a new zip name and the old zip stays as it is. A
@@ -225,6 +227,29 @@ writing belong to that plan.
 - Extend `dictionaries/quality_gate.py`: every pattern reference resolves, no empty forms, no unknown features, every
   `lemma` in `dict.tsv` agrees with the form layer or is listed as an exception.
 - **Gate:** the limits of §3.2 are met.
+
+**Implemented 2026-12-24.** Source: `de-extract.jsonl.gz` (310 MB, dump of 2026-10-30, sha256 `39ea5598…bf24c5`).
+- `dictionaries/extract_forms.py` with `dictionaries/de/forms_config.json`, `dictionaries/word_forms.py`, 19 tests in
+  `dictionaries/test_word_forms.py`. Raw dumps and intermediate files live in `dictionaries/dumps/<code>/` (ignored by Git).
+- Extracted: 120,791 nouns, 17,115 names, 17,756 adjectives, 14,422 verbs and the pronouns, articles and numerals.
+- For the lemmas in `dict.tsv`: 40,435 lexemes, 1,879 patterns, 236 bundle sets. `forms.tsv` has 1.07 MB, 0.26 MB
+  compressed. Rebuilding all forms gives exactly the extracted ones.
+- The size estimate of §2.4 for explicit rows was 6.7 MB more database; it is now 2.2 MB.
+- Lookup in SQLite on the PC, including the split: median 0.15 ms, maximum 0.43 ms, at most 96 rows read.
+- Larger languages, from today's untagged tables: ru 111,481 lexemes, 1,846 patterns, 8.2 MB database; fi 89,268 lexemes,
+  1,112 patterns, 4.9 MB. Lookups are as fast as for German.
+- **Not measured yet:** time and memory on the phone (M2), pattern counts of the other languages with features (M6).
+- `quality_gate.py` checks the form layer as soon as a `forms.tsv` lies next to `dict.tsv`. For today's German dictionary it
+  would report 848 contradicting lemma links; 18,277 inflected words have no link. That is the baseline for M3.
+- `forms.tsv` is generated but not yet part of the pack. That happens in M3.
+
+**Known gaps for M3:**
+- 462 verbs have only the short table, mostly reflexive ones ("schämen"): first person plural and others are missing.
+- Two-word forms are left out on purpose: "fahre ab" would link "fahre" to every prefix verb. "Am größten" has no entry
+  either, but the form "größten" exists.
+- "zwei" and similar numerals, whose table shows whole phrases ("zweier Dinge"), have no forms.
+- Rare lexemes compete with common ones: "Teufel" and "Junge" are surnames too, "Tag" exists three times. Every lexeme
+  needs a rank by frequency, otherwise a query reports ambiguity where nobody sees any.
 
 ### M2 — app foundation
 - Data level (§3.4), additive tables, streaming seed, the query (§3.3).
@@ -282,6 +307,8 @@ See §6.
 - **Its result note contains:** numbers before and after, sources with licence, which ledger classes were really done, which
   are not applicable and why, and what remains uncertain.
 - **Nothing is pushed** before M7. Commits stay local.
+- **On Windows**, run the scripts with `PYTHONUTF8=1`. Otherwise `quality_gate.py` stops when it prints samples with
+  letters the console does not know (seen with Polish).
 
 Order: languages with cases first, because the case engine gains most there. Sizes of the source dumps in MB (HTTP header,
 2026-12-24):
