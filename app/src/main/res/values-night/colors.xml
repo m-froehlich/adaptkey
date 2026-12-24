@@ -68,4 +68,6 @@
          background without glowing. -->
     <color name="suggestion_feature_tip_text">#C9A7FF</color>
     <color name="suggestion_feature_tip_background">#3A2F55</color>
+    <color name="learned_word_stock_same">#81C995</color>
+    <color name="learned_word_stock_differs">#FFB74D</color>
 </resources>

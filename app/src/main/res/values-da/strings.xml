@@ -339,6 +339,9 @@
 
     <!-- D-639: see values/strings.xml. -->
     <string name="learned_words_stock_note">Dette ord findes også i ordbogen (der: %1$s) - det beholdes kun, fordi dets kategorier afviger her, så den automatiske oprydning lader det være. Knappen Glem nedenfor fjerner det.</string>
+    <string name="learned_words_stock_same_note">Dette ord findes præcis sådan i ordbogen. Du kan glemme det her uden at miste det.</string>
+    <string name="learned_words_stock_spelling_note">Dette ord findes i ordbogen som “%1$s” (der: %2$s). Din stavemåde her har forrang; når du glemmer det, gælder ordbogens.</string>
+    <string name="learned_words_sort_stock">Ordbogen først</string>
     <string name="credentials_empty">Ingen gemte brugernavne eller e-mailadresser endnu.</string>
     <string name="credentials_removed">%1$s fjernet.</string>
     <string name="credentials_remove_confirm_title">Fjerne «%1$s»?</string>

@@ -339,6 +339,9 @@
 
     <!-- D-639: see values/strings.xml. -->
     <string name="learned_words_stock_note">Kata ini juga ada di kamus bawaan (di sana: %1$s) - hanya dipertahankan karena kategorinya berbeda di sini, sehingga pembersihan otomatis membiarkannya. Tombol Lupakan di bawah menghapusnya.</string>
+    <string name="learned_words_stock_same_note">Kata ini ada di kamus bawaan persis seperti ini. Anda dapat melupakannya di sini tanpa kehilangannya.</string>
+    <string name="learned_words_stock_spelling_note">Kata ini ada di kamus bawaan sebagai “%1$s” (di sana: %2$s). Ejaan Anda di sini lebih diutamakan; setelah dilupakan, ejaan kamus yang berlaku.</string>
+    <string name="learned_words_sort_stock">Yang ada di kamus dulu</string>
     <string name="credentials_empty">Belum ada nama pengguna atau email tersimpan.</string>
     <string name="credentials_removed">%1$s dihapus.</string>
     <string name="credentials_remove_confirm_title">Hapus «%1$s»?</string>

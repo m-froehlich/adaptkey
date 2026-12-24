@@ -387,6 +387,9 @@
 
     <!-- D-639: see values/strings.xml. -->
     <string name="learned_words_stock_note">Αυτή η λέξη υπάρχει και στο λεξικό (εκεί: %1$s) - κρατείται μόνο επειδή οι κατηγορίες της εδώ διαφέρουν, ο αυτόματος καθαρισμός την αφήνει ανέπαφη. Το πλήκτρο Ξέχαστε παρακάτω την αφαιρεί.</string>
+    <string name="learned_words_stock_same_note">Αυτή η λέξη υπάρχει στο λεξικό ακριβώς έτσι. Μπορείς να την ξεχάσεις εδώ χωρίς να χαθεί.</string>
+    <string name="learned_words_stock_spelling_note">Αυτή η λέξη υπάρχει στο λεξικό ως «%1$s» (εκεί: %2$s). Η δική σου γραφή εδώ έχει προτεραιότητα· αν την ξεχάσεις, ισχύει η γραφή του λεξικού.</string>
+    <string name="learned_words_sort_stock">Πρώτα του λεξικού</string>
     <!-- Επεξεργασία αποθηκευμένων ονομάτων χρήστη/email (D-180). -->
     <string name="credentials_empty">Δεν υπάρχουν ακόμη αποθηκευμένα ονόματα χρήστη ή email.</string>
     <string name="credentials_removed">%1$s αφαιρέθηκε.</string>

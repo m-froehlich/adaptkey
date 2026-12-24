@@ -339,6 +339,9 @@
 
     <!-- D-639: see values/strings.xml. -->
     <string name="learned_words_stock_note">Detta ord finns också i ordboken (där: %1$s) - det behålls bara för att dess kategorier skiljer sig här, så den automatiska städningen lämnar det orört. Knappen Glöm nedan tar bort det.</string>
+    <string name="learned_words_stock_same_note">Detta ord finns exakt så här i ordboken. Du kan glömma det här utan att förlora det.</string>
+    <string name="learned_words_stock_spelling_note">Detta ord finns i ordboken som ”%1$s” (där: %2$s). Din stavning här har företräde; när du glömmer det gäller ordbokens.</string>
+    <string name="learned_words_sort_stock">Ordboken först</string>
     <string name="credentials_empty">Inga sparade användarnamn eller e-postadresser än.</string>
     <string name="credentials_removed">%1$s borttaget.</string>
     <string name="credentials_remove_confirm_title">Ta bort «%1$s»?</string>

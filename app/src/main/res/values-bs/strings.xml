@@ -339,6 +339,9 @@
 
     <!-- D-639: see values/strings.xml. -->
     <string name="learned_words_stock_note">Ova riječ je i u osnovnom rječniku (tamo: %1$s) - zadržana je samo jer su njezine kategorije ovdje drugačije, pa je automatsko čišćenje ne dira. Dugme Zaboravi ispod je uklanja.</string>
+    <string name="learned_words_stock_same_note">Ova riječ je u osnovnom rječniku upravo ovakva. Možete je ovdje zaboraviti, a da je ne izgubite.</string>
+    <string name="learned_words_stock_spelling_note">Ova riječ je u osnovnom rječniku kao „%1$s“ (tamo: %2$s). Vaš način pisanja ovdje ima prednost; kada je zaboravite, važi onaj iz rječnika.</string>
+    <string name="learned_words_sort_stock">Prvo iz rječnika</string>
     <string name="credentials_empty">Još nema sačuvanih korisničkih imena ni e-adresa.</string>
     <string name="credentials_removed">%1$s uklonjeno.</string>
     <string name="credentials_remove_confirm_title">Ukloniti «%1$s»?</string>

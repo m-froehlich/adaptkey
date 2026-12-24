@@ -339,6 +339,9 @@
 
     <!-- D-639: see values/strings.xml. -->
     <string name="learned_words_stock_note">Toto slovo je i ve slovníku (tam: %1$s) - zůstává jen proto, že se jeho kategorie zde liší, takže ho automatické čištění nechává být. Tlačítko Zapomenout dole ho odstraní.</string>
+    <string name="learned_words_stock_same_note">Toto slovo je ve slovníku přesně takto. Můžete ho zde zapomenout, aniž byste o něj přišli.</string>
+    <string name="learned_words_stock_spelling_note">Toto slovo je ve slovníku jako „%1$s“ (tam: %2$s). Váš zápis zde má přednost; po zapomenutí platí ten ze slovníku.</string>
+    <string name="learned_words_sort_stock">Nejdřív ze slovníku</string>
     <string name="credentials_empty">Zatím žádná uložená uživatelská jména ani e-maily.</string>
     <string name="credentials_removed">%1$s odebráno.</string>
     <string name="credentials_remove_confirm_title">Odebrat «%1$s»?</string>

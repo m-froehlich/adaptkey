@@ -339,6 +339,9 @@
 
     <!-- D-639: see values/strings.xml. -->
     <string name="learned_words_stock_note">Ez a szó az alapszótárban is szerepel (ott: %1$s) - csak azért marad meg, mert kategóriái itt eltérnek, ezért az automatikus takarítás békén hagyja. Az alábbi Elfelejtés gomb eltávolítja.</string>
+    <string name="learned_words_stock_same_note">Ez a szó pontosan így szerepel az alapszótárban. Itt elfelejtheted, mégsem vész el.</string>
+    <string name="learned_words_stock_spelling_note">Ez a szó „%1$s” alakban szerepel az alapszótárban (ott: %2$s). Az itteni írásmódod elsőbbséget élvez; ha elfelejted, a szótári érvényes.</string>
+    <string name="learned_words_sort_stock">Előbb a szótáriak</string>
     <string name="credentials_empty">Még nincsenek mentett felhasználónevek vagy e-mail-címek.</string>
     <string name="credentials_removed">%1$s eltávolítva.</string>
     <string name="credentials_remove_confirm_title">Eltávolítod: «%1$s»?</string>

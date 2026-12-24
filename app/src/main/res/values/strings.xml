@@ -488,6 +488,11 @@
          explains the survivor and points at the Forget button. %1$s is the stock entry own category
          list (the lemma "unknown" word when the stock row is untagged). -->
     <string name="learned_words_stock_note">This word is also in the stock dictionary (there: %1$s) - it is only kept because its categories differ here, so the automatic stock purge leaves it alone. The Forget button below removes it.</string>
+    <!-- D-691: the other two cases, exactly as in stock and with another capitalisation (%1$s = the stock spelling, %2$s = its
+         categories), and the sort order that lists the words in stock first. -->
+    <string name="learned_words_stock_same_note">This word is in the stock dictionary exactly like this. You can forget it here without losing it.</string>
+    <string name="learned_words_stock_spelling_note">This word is in the stock dictionary as “%1$s” (there: %2$s). Your spelling here takes precedence; once you forget it, the stock spelling applies.</string>
+    <string name="learned_words_sort_stock">In stock first</string>
 
     <!-- Saved usernames/emails editor (D-180). -->
     <string name="credentials_empty">No saved usernames or emails yet.</string>

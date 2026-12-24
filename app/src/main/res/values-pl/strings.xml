@@ -339,6 +339,9 @@
 
     <!-- D-639: see values/strings.xml. -->
     <string name="learned_words_stock_note">To słowo jest także w słowniku podstawowym (tam: %1$s) - pozostaje tylko dlatego, że jego kategorie różnią się tutaj, więc automatyczne czyszczenie go nie rusza. Przycisk Zapomnij poniżej je usuwa.</string>
+    <string name="learned_words_stock_same_note">To słowo jest w słowniku podstawowym dokładnie w tej postaci. Możesz je tu zapomnieć, nie tracąc go.</string>
+    <string name="learned_words_stock_spelling_note">To słowo jest w słowniku podstawowym jako „%1$s” (tam: %2$s). Twoja pisownia ma tu pierwszeństwo; po zapomnieniu obowiązuje ta ze słownika.</string>
+    <string name="learned_words_sort_stock">Najpierw ze słownika</string>
     <string name="credentials_empty">Nie ma jeszcze zapisanych nazw użytkownika ani e-maili.</string>
     <string name="credentials_removed">Usunięto %1$s.</string>
     <string name="credentials_remove_confirm_title">Usunąć «%1$s»?</string>

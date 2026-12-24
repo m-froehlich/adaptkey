@@ -339,6 +339,9 @@
 
     <!-- D-639: see values/strings.xml. -->
     <string name="learned_words_stock_note">Neno hili liko pia katika kamusi ya msingi (hapo: %1$s) - linabaki tu kwa sababu makundi yake yanatofautiana hapa, kwa hivyo usafishaji wa kiotomatiki haliachi lihisi. Kitufe cha Sahau chini kinakiondoa.</string>
+    <string name="learned_words_stock_same_note">Neno hili liko katika kamusi ya msingi vivi hivi. Unaweza kulisahau hapa bila kulipoteza.</string>
+    <string name="learned_words_stock_spelling_note">Neno hili liko katika kamusi ya msingi kama “%1$s” (hapo: %2$s). Tahajia yako hapa inapewa kipaumbele; ukilisahau, ile ya kamusi inatumika.</string>
+    <string name="learned_words_sort_stock">Yaliyo kwenye kamusi kwanza</string>
     <string name="credentials_empty">Bado hakuna majina ya mtumiaji au barua pepe zilizohifadhiwa.</string>
     <string name="credentials_removed">%1$s imeondolewa.</string>
     <string name="credentials_remove_confirm_title">Ondoa «%1$s»?</string>

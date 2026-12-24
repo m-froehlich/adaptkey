@@ -6,12 +6,16 @@ package de.froehlichmedia.adaptkey.settings
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
+import android.content.res.ColorStateList
 import android.net.Uri
 import android.os.Bundle
 import android.text.Editable
 import android.text.InputType
+import android.text.SpannableString
+import android.text.Spanned
 import android.text.TextWatcher
 import android.text.format.DateFormat
+import android.text.style.ForegroundColorSpan
 import android.view.Gravity
 import android.view.View
 import android.widget.AdapterView
@@ -27,6 +31,7 @@ import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import de.froehlichmedia.adaptkey.R
@@ -35,6 +40,7 @@ import de.froehlichmedia.adaptkey.dictionary.LearnedWordEntry
 import de.froehlichmedia.adaptkey.dictionary.LearnedWordsTsv
 import de.froehlichmedia.adaptkey.dictionary.PartOfSpeech
 import de.froehlichmedia.adaptkey.dictionary.SqliteDictionaryStore
+import de.froehlichmedia.adaptkey.dictionary.StockRelation
 import de.froehlichmedia.adaptkey.language.ActiveLanguageStore
 import de.froehlichmedia.adaptkey.language.Language
 import java.text.Collator
@@ -66,12 +72,11 @@ import java.util.Locale
  * still undetermined ("unbekannt") is marked with a trailing asterisk. The same tap-to-edit dialog now also
  * offers a category multi-select and a "Grundform" dropdown, so a power user can review or correct either.
  *
- * D-639: an entry whose word is ALSO in this language's stock dictionary under exactly this spelling, with
- * categories differing from the stock entry's, is marked with a trailing exclamation mark and explained by
- * a note in its edit dialog (including the stock entry's own categories) - that is the class the stock
- * purge deliberately leaves alone because the user corrected it here, so the marker makes the survivor
- * visible and the dialog's Forget button removes it on request. Every Save in this editor also stamps the
- * row's `user_edited` provenance flag, which is what the purge's exemption keys on.
+ * D-691: an entry whose word is also in this language's stock dictionary carries a coloured mark ([stockMark]), whatever its
+ * categories or capitalisation: "=" for the same entry, "!" for other categories (D-639), "→ Weg" for another capitalisation.
+ * The edit dialog explains the mark in the same colour and marks every category that differs from the stock entry. "In stock
+ * first" sorts these entries to the top. Every Save in this editor stamps the row's `user_edited` provenance flag (D-639), which
+ * exempts it from the automatic stock purge; the dialog's Forget button still removes it.
  */
 class LearnedWordsActivity : SettingsScreenActivity() {
     
@@ -83,7 +88,7 @@ class LearnedWordsActivity : SettingsScreenActivity() {
     private lateinit var languages: List<Language>
     private lateinit var listView: ListView
     private lateinit var emptyView: TextView
-    private lateinit var adapter: ArrayAdapter<String>
+    private lateinit var adapter: ArrayAdapter<CharSequence>
     // D-404: every learned word, unfiltered - the "Grundform" dropdown's own candidate list needs every
     // entry, not just the base-level ones [words] itself is filtered down to for display.
     private val allWords = ArrayList<LearnedWordEntry>()
@@ -95,7 +100,11 @@ class LearnedWordsActivity : SettingsScreenActivity() {
     // framing - frequency was explicitly ruled out as a user-facing criterion for this list).
     private var sortMode = SortMode.ALPHA
     
-    private enum class SortMode { RECENT, ALPHA }
+    // D-691: a check box's own colours, to take a mark back.
+    private val defaultCheckBoxColors: ColorStateList by lazy { CheckBox(this).textColors }
+    private val defaultCheckBoxTint: ColorStateList? by lazy { CheckBox(this).buttonTintList }
+    
+    private enum class SortMode { RECENT, ALPHA, STOCK_FIRST }
     
     // D-641 M3: the stock-TSV export rides the backup screen's own SAF save flow (CreateDocument),
     // scoped to the currently selected language's entries at the moment the picker was launched.
@@ -138,7 +147,7 @@ class LearnedWordsActivity : SettingsScreenActivity() {
         listView = findViewById(R.id.learned_words_list)
         emptyView = findViewById(R.id.learned_words_empty)
         
-        adapter = ArrayAdapter(this, android.R.layout.simple_list_item_1, ArrayList<String>())
+        adapter = ArrayAdapter(this, android.R.layout.simple_list_item_1, ArrayList<CharSequence>())
         listView.adapter = adapter
         
         val languageSpinner = findViewById<Spinner>(R.id.learned_words_language_spinner)
@@ -168,7 +177,11 @@ class LearnedWordsActivity : SettingsScreenActivity() {
         sortSpinner.adapter = ArrayAdapter(
             this,
             android.R.layout.simple_spinner_dropdown_item,
-            listOf(getString(R.string.learned_words_sort_recent), getString(R.string.learned_words_sort_alpha))
+            listOf(
+                getString(R.string.learned_words_sort_recent),
+                getString(R.string.learned_words_sort_alpha),
+                getString(R.string.learned_words_sort_stock)
+            )
         )
         sortSpinner.setSelection(SortMode.entries.indexOf(sortMode))
         sortSpinner.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
@@ -282,25 +295,16 @@ class LearnedWordsActivity : SettingsScreenActivity() {
             text = getString(R.string.learned_words_edit_hint)
             setPadding(0, dp(4), 0, 0)
         }
-        // D-639: for the stock-override class (exact stock surface, differing categories - the same
-        // condition the list's exclamation mark uses), the dialog explains why this entry exists at all
-        // and why the automatic stock purge leaves it alone, including the stock entry's own categories
-        // for comparison - "damit man weiß, was los ist". The dialog's Forget button (below) removes it
-        // on request; for a stock-covered word that forget is clean (no pending mark, D-488) and typing
-        // the stock spelling never re-learns it (the service's D-186/D-327 skip branch).
-        val stockNote = if (isStockCoveredWithDifferingCategories(entry)) {
-            val stockPos = store.bundledPartsOfSpeechOf(entry.word).orEmpty()
-            val stockCategories = if (stockPos.isEmpty()) {
-                getString(R.string.learned_words_lemma_unknown)
-            } else {
-                stockPos.joinToString { getString(categoryLabelRes(it)) }
-            }
+        // D-639/D-691: says that and how the word is in stock, in the colour of its mark in the list. For a word in stock the
+        // Forget button below is clean (no pending mark, D-488).
+        val relation = stockRelation(entry)
+        val stockPos = store.bundledPartsOfSpeechOf(entry.word)
+        val stockNote = stockNoteText(entry, relation)?.let { note ->
             TextView(this).apply {
-                text = getString(R.string.learned_words_stock_note, stockCategories)
-                setPadding(0, dp(4), 0, 0)
+                text = note
+                setTextColor(stockColor(relation))
+                setPadding(0, dp(8), 0, 0)
             }
-        } else {
-            null
         }
         val categoryLabel = TextView(this).apply {
             text = getString(R.string.learned_words_category_label)
@@ -310,6 +314,10 @@ class LearnedWordsActivity : SettingsScreenActivity() {
             CheckBox(this).apply {
                 text = getString(categoryLabelRes(pos))
                 isChecked = pos in entry.partsOfSpeech
+                if (stockPos != null) {
+                    markDifference(this, pos, stockPos)
+                    setOnCheckedChangeListener { _, _ -> markDifference(this, pos, stockPos) }
+                }
             }
         }
         val categoryRows = categoryCheckboxes.values.chunked(CATEGORY_ROW_SIZE).map { rowBoxes ->
@@ -475,51 +483,101 @@ class LearnedWordsActivity : SettingsScreenActivity() {
         allWords.addAll(store.learnedWordsWithTimestamp())
         words.clear()
         words.addAll(allWords.filter { it.lemma == null })
+        val collator = Collator.getInstance(Locale(language.code))
         when (sortMode) {
             SortMode.RECENT -> words.sortByDescending { it.lastTouched }
-            SortMode.ALPHA -> {
-                val collator = Collator.getInstance(Locale(language.code))
-                words.sortWith(compareBy(collator) { it.word })
+            SortMode.ALPHA -> words.sortWith(compareBy(collator) { it.word })
+            SortMode.STOCK_FIRST -> {
+                val relations = words.associate { it.word to stockRelation(it) }
+                words.sortWith(compareBy<LearnedWordEntry> { relations.getValue(it.word) }.thenBy(collator) { it.word })
             }
         }
         adapter.clear()
-        adapter.addAll(words.map { entry -> entry.word + displaySuffix(entry) })
+        adapter.addAll(words.map { displayText(it) })
         adapter.notifyDataSetChanged()
         emptyView.visibility = if (words.isEmpty()) TextView.VISIBLE else TextView.GONE
     }
     
     /**
-     * D-639: the trailing glyphs after a word in the list. The D-404 asterisk marks an entry whose
-     * categories are still undetermined ("unbekannt"); the exclamation mark marks the stock-override
-     * class - the word is ALSO in this language's bundled dictionary under exactly this spelling, and
-     * only its categories differ from the stock entry's. That is the class the D-639 stock purge
-     * deliberately leaves alone (the user corrected it in this editor), so the marker makes the
-     * survivor visible and the edit dialog's note explains it; the dialog's own Forget button removes
-     * it on request. Fixed order `*` then `!` - both can apply to one entry.
+     * The list text of [entry]: the word, the D-404 asterisk when its categories are still undetermined ("unbekannt"), and the
+     * D-691 mark when the word is in stock.
+     *
+     * @param entry the learned word
+     *
+     * @return the text, the mark in its own colour
      */
-    private fun displaySuffix(entry: LearnedWordEntry): String {
-        var suffix = ""
-        if (entry.partsOfSpeech.isEmpty()) {
-            suffix += " *"
+    private fun displayText(entry: LearnedWordEntry): CharSequence {
+        val text = if (entry.partsOfSpeech.isEmpty()) entry.word + " *" else entry.word
+        val relation = stockRelation(entry)
+        val mark = stockMark(entry, relation) ?: return text
+        return SpannableString("$text  $mark").apply {
+            setSpan(ForegroundColorSpan(stockColor(relation)), text.length, length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
         }
-        if (isStockCoveredWithDifferingCategories(entry)) {
-            suffix += " !"
-        }
-        return suffix
+    }
+    
+    private fun stockRelation(entry: LearnedWordEntry): StockRelation {
+        val stockPos = store.bundledPartsOfSpeechOf(entry.word).orEmpty()
+        return StockRelation.of(entry.word, entry.partsOfSpeech, store.bundledCasingOf(entry.word), stockPos)
     }
     
     /**
-     * D-639: whether [entry]'s word is also a bundled entry under EXACTLY this spelling (the bundled
-     * entry's own stored surface equals the learned row's - a differently-cased override of a bundled
-     * word is a different surface and never matches) and its categories differ from that stock entry's.
-     * Both reads ride the store's shared point-lookup cache.
+     * D-691: the mark behind a word that is in stock.
+     *
+     * @param entry the learned word
+     * @param relation its relation to the stock dictionary
+     *
+     * @return the mark, or null for a word that is not in stock
      */
-    private fun isStockCoveredWithDifferingCategories(entry: LearnedWordEntry): Boolean {
-        if (store.bundledCasingOf(entry.word) != entry.word) {
-            return false
+    private fun stockMark(entry: LearnedWordEntry, relation: StockRelation): String? = when (relation) {
+        StockRelation.SAME -> "="
+        StockRelation.OTHER_CATEGORIES -> "!"
+        StockRelation.OTHER_SPELLING -> "→ " + store.bundledCasingOf(entry.word)
+        StockRelation.NOT_IN_STOCK -> null
+    }
+    
+    private fun stockColor(relation: StockRelation): Int {
+        val color = if (relation == StockRelation.SAME) R.color.learned_word_stock_same else R.color.learned_word_stock_differs
+        return ContextCompat.getColor(this, color)
+    }
+    
+    /**
+     * D-691: the edit dialog's explanation of the stock mark.
+     *
+     * @param entry the learned word
+     * @param relation its relation to the stock dictionary
+     *
+     * @return the explanation, or null for a word that is not in stock
+     */
+    private fun stockNoteText(entry: LearnedWordEntry, relation: StockRelation): String? {
+        val stockPos = store.bundledPartsOfSpeechOf(entry.word).orEmpty()
+        val categories = if (stockPos.isEmpty()) {
+            getString(R.string.learned_words_lemma_unknown)
+        } else {
+            stockPos.joinToString { getString(categoryLabelRes(it)) }
         }
-        val stockPos = store.bundledPartsOfSpeechOf(entry.word) ?: return false
-        return stockPos != entry.partsOfSpeech
+        return when (relation) {
+            StockRelation.SAME -> getString(R.string.learned_words_stock_same_note)
+            StockRelation.OTHER_CATEGORIES -> getString(R.string.learned_words_stock_note, categories)
+            StockRelation.OTHER_SPELLING -> getString(R.string.learned_words_stock_spelling_note, store.bundledCasingOf(entry.word), categories)
+            StockRelation.NOT_IN_STOCK -> null
+        }
+    }
+    
+    /**
+     * D-691: marks a category whose tick differs from the stock entry, by colour and by a "≠" for those who cannot tell the
+     * colours apart.
+     *
+     * @param box the category's check box
+     * @param pos the category
+     * @param stockPos the stock entry's categories
+     */
+    private fun markDifference(box: CheckBox, pos: PartOfSpeech, stockPos: Set<PartOfSpeech>) {
+        val differs = box.isChecked != (pos in stockPos)
+        val label = getString(categoryLabelRes(pos))
+        val color = if (differs) stockColor(StockRelation.OTHER_CATEGORIES) else null
+        box.text = if (differs) "$label ≠" else label
+        box.setTextColor(color?.let { ColorStateList.valueOf(it) } ?: defaultCheckBoxColors)
+        box.buttonTintList = color?.let { ColorStateList.valueOf(it) } ?: defaultCheckBoxTint
     }
     
     override fun onDestroy() {

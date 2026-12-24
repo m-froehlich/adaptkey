@@ -339,6 +339,9 @@
 
     <!-- D-639: see values/strings.xml. -->
     <string name="learned_words_stock_note">Это слово есть и в базовом словаре (там: %1$s) - оно сохраняется только потому, что его категории здесь отличаются, поэтому автоматическая очистка его не трогает. Кнопка Забыть ниже удаляет его.</string>
+    <string name="learned_words_stock_same_note">Это слово есть в базовом словаре точно в таком виде. Его можно забыть здесь, не потеряв.</string>
+    <string name="learned_words_stock_spelling_note">Это слово есть в базовом словаре как «%1$s» (там: %2$s). Ваше написание здесь имеет приоритет; если его забыть, действует написание из словаря.</string>
+    <string name="learned_words_sort_stock">Сначала из словаря</string>
     <string name="credentials_empty">Пока нет сохранённых имён пользователей или адресов почты.</string>
     <string name="credentials_removed">%1$s удалено.</string>
     <string name="credentials_remove_confirm_title">Удалить «%1$s»?</string>

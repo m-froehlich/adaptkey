@@ -339,6 +339,9 @@
 
     <!-- D-639: see values/strings.xml. -->
     <string name="learned_words_stock_note">Bu sözcük temel sözlükte de var (orada: %1$s) - yalnızca kategorileri burada farklı olduğu için korunur, bu yüzden otomatik temizlik ona dokunmaz. Aşağıdaki Unut düğmesi onu kaldırır.</string>
+    <string name="learned_words_stock_same_note">Bu sözcük temel sözlükte aynen böyle var. Onu kaybetmeden burada unutabilirsiniz.</string>
+    <string name="learned_words_stock_spelling_note">Bu sözcük temel sözlükte “%1$s” olarak var (orada: %2$s). Buradaki yazımınız önceliklidir; unuttuğunuzda sözlükteki yazım geçerli olur.</string>
+    <string name="learned_words_sort_stock">Önce sözlüktekiler</string>
     <string name="credentials_empty">Henüz kayıtlı kullanıcı adı veya e-posta yok.</string>
     <string name="credentials_removed">%1$s kaldırıldı.</string>
     <string name="credentials_remove_confirm_title">«%1$s» kaldırılsın mı?</string>

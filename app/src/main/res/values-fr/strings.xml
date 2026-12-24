@@ -339,6 +339,9 @@
 
     <!-- D-639: see values/strings.xml. -->
     <string name="learned_words_stock_note">Ce mot figure aussi dans le dictionnaire de base (là : %1$s) - il est conservé uniquement parce que ses catégories diffèrent ici, le nettoyage automatique le laisse donc intact. Le bouton Oublier ci-dessous le supprime.</string>
+    <string name="learned_words_stock_same_note">Ce mot figure exactement ainsi dans le dictionnaire de base. Vous pouvez l’oublier ici sans le perdre.</string>
+    <string name="learned_words_stock_spelling_note">Ce mot figure dans le dictionnaire de base sous la forme « %1$s » (là : %2$s). Votre graphie ici est prioritaire ; une fois le mot oublié, celle du dictionnaire s’applique.</string>
+    <string name="learned_words_sort_stock">Dictionnaire d’abord</string>
     <string name="credentials_empty">Aucun identifiant ni e-mail enregistré pour l\'instant.</string>
     <string name="credentials_removed">%1$s supprimé.</string>
     <string name="credentials_remove_confirm_title">Supprimer « %1$s » ?</string>

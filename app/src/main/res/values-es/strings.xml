@@ -339,6 +339,9 @@
 
     <!-- D-639: see values/strings.xml. -->
     <string name="learned_words_stock_note">Esta palabra también está en el diccionario base (allí: %1$s) - solo se conserva porque sus categorías difieren aquí, así que la purga automática la deja intacta. El botón Olvidar de abajo la elimina.</string>
+    <string name="learned_words_stock_same_note">Esta palabra está exactamente así en el diccionario base. Puedes olvidarla aquí sin perderla.</string>
+    <string name="learned_words_stock_spelling_note">Esta palabra está en el diccionario base como «%1$s» (allí: %2$s). Tu grafía de aquí tiene prioridad; al olvidarla, se aplica la del diccionario.</string>
+    <string name="learned_words_sort_stock">Primero las del diccionario</string>
     <string name="credentials_empty">Aún no hay usuarios ni correos guardados.</string>
     <string name="credentials_removed">%1$s eliminado.</string>
     <string name="credentials_remove_confirm_title">¿Eliminar «%1$s»?</string>

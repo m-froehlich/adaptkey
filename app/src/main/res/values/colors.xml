@@ -88,4 +88,7 @@
          first. Both colours are mode-dependent and have their values-night twins. -->
     <color name="suggestion_feature_tip_text">#7C4DFF</color>
     <color name="suggestion_feature_tip_background">#E8DDFF</color>
+    <!-- D-691: the Learned Words editor, a word that is in stock just the same / in another form. -->
+    <color name="learned_word_stock_same">#2E7D32</color>
+    <color name="learned_word_stock_differs">#B45309</color>
 </resources>

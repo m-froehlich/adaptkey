@@ -339,6 +339,9 @@
 
     <!-- D-639: see values/strings.xml. -->
     <string name="learned_words_stock_note">Ang salitang ito ay nasa basehang diksyonaryo rin (doon: %1$s) - pinapanatili lamang ito dahil magkaiba ang mga kategorya nito rito, kaya hindi ito binabago ng awtomatikong paglilinis. Ang pindutang Kalimutan sa ibaba ang nag-aalis nito.</string>
+    <string name="learned_words_stock_same_note">Ganitong-ganito ang salitang ito sa basehang diksyonaryo. Maaari mo itong kalimutan dito nang hindi ito nawawala.</string>
+    <string name="learned_words_stock_spelling_note">Nasa basehang diksyonaryo ang salitang ito bilang “%1$s” (doon: %2$s). Mas nangingibabaw ang baybay mo rito; kapag kinalimutan mo ito, ang nasa diksyonaryo ang masusunod.</string>
+    <string name="learned_words_sort_stock">Nasa diksyonaryo muna</string>
     <string name="credentials_empty">Wala pang naka-save na username o email.</string>
     <string name="credentials_removed">Naalis ang %1$s.</string>
     <string name="credentials_remove_confirm_title">Alisin ang «%1$s»?</string>

@@ -389,6 +389,9 @@
          stehen; die Notiz erklärt den Überlebenden und zeigt auf den Vergessen-Button. %1$s ist die
          Kategorienliste des Stock-Eintrags (das Grundform-"unbekannt", wenn der Stock-Eintrag ungetaggt ist). -->
     <string name="learned_words_stock_note">Dieses Wort ist auch im Stock-Wörterbuch enthalten (dort: %1$s) - es bleibt nur wegen seiner hier abweichenden Kategorien vom automatischen Aufräumen verschont. Vergessen unten löscht es.</string>
+    <string name="learned_words_stock_same_note">Dieses Wort steht genau so im Stock-Wörterbuch. Du kannst es hier vergessen, ohne es zu verlieren.</string>
+    <string name="learned_words_stock_spelling_note">Dieses Wort steht als „%1$s“ im Stock-Wörterbuch (dort: %2$s). Deine Schreibweise hier hat Vorrang; nach dem Vergessen gilt die aus dem Stock.</string>
+    <string name="learned_words_sort_stock">Stock zuerst</string>
 
     <!-- Editor für gespeicherte Benutzernamen/E-Mails (D-180). -->
     <string name="credentials_empty">Noch keine gespeicherten Benutzernamen oder E-Mails.</string>

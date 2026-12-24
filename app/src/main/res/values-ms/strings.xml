@@ -339,6 +339,9 @@
 
     <!-- D-639: see values/strings.xml. -->
     <string name="learned_words_stock_note">Perkataan ini juga ada dalam kamus asas (di sana: %1$s) - ia dikekalkan hanya kerana kategorinya berbeza di sini, jadi pembersihan automatik membiarkannya. Butang Lupakan di bawah membuangnya.</string>
+    <string name="learned_words_stock_same_note">Perkataan ini ada dalam kamus asas tepat seperti ini. Anda boleh melupakannya di sini tanpa kehilangannya.</string>
+    <string name="learned_words_stock_spelling_note">Perkataan ini ada dalam kamus asas sebagai “%1$s” (di sana: %2$s). Ejaan anda di sini diutamakan; setelah dilupakan, ejaan kamus digunakan.</string>
+    <string name="learned_words_sort_stock">Yang ada dalam kamus dahulu</string>
     <string name="credentials_empty">Belum ada nama pengguna atau e-mel yang disimpan.</string>
     <string name="credentials_removed">%1$s dialih keluar.</string>
     <string name="credentials_remove_confirm_title">Alih keluar «%1$s»?</string>

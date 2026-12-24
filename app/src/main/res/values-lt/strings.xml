@@ -339,6 +339,9 @@
 
     <!-- D-639: see values/strings.xml. -->
     <string name="learned_words_stock_note">Šis žodis yra ir pagrindiniame žodyne (ten: %1$s) - išlaikomas tik todėl, kad jo kategorijos čia skiriasi, todėl automatinė valymo procedūra jo neliečia. Mygtukas Pamiršti žemiau jį pašalina.</string>
+    <string name="learned_words_stock_same_note">Šis žodis pagrindiniame žodyne yra lygiai toks. Galite jį čia pamiršti jo neprarasdami.</string>
+    <string name="learned_words_stock_spelling_note">Šis žodis pagrindiniame žodyne yra kaip „%1$s“ (ten: %2$s). Jūsų rašyba čia turi pirmenybę; pamiršus galioja žodyno rašyba.</string>
+    <string name="learned_words_sort_stock">Pirma esantys žodyne</string>
     <string name="credentials_empty">Dar nėra išsaugotų naudotojų vardų ar el. pašto adresų.</string>
     <string name="credentials_removed">%1$s pašalinta.</string>
     <string name="credentials_remove_confirm_title">Pašalinti «%1$s»?</string>

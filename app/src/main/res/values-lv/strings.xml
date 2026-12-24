@@ -339,6 +339,9 @@
 
     <!-- D-639: see values/strings.xml. -->
     <string name="learned_words_stock_note">Šis vārds ir arī pamata vārdnīcā (tur: %1$s) - tas tiek saglabāts tikai tāpēc, ka tā kategorijas šeit atšķiras, tāpēc automātiskā tīrīšana to neaiztiek. Poga Aizmirst zemāk to noņem.</string>
+    <string name="learned_words_stock_same_note">Šis vārds pamata vārdnīcā ir tieši tāds. Varat to šeit aizmirst, to nezaudējot.</string>
+    <string name="learned_words_stock_spelling_note">Šis vārds pamata vārdnīcā ir kā “%1$s” (tur: %2$s). Jūsu rakstībai šeit ir priekšroka; pēc aizmiršanas ir spēkā vārdnīcas rakstība.</string>
+    <string name="learned_words_sort_stock">Vispirms vārdnīcā esošie</string>
     <string name="credentials_empty">Vēl nav saglabātu lietotājvārdu vai e-pasta adrešu.</string>
     <string name="credentials_removed">%1$s noņemts.</string>
     <string name="credentials_remove_confirm_title">Noņemt «%1$s»?</string>

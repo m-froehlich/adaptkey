@@ -339,6 +339,9 @@
 
     <!-- D-639: see values/strings.xml. -->
     <string name="learned_words_stock_note">Acest cuvânt se află și în dicționarul de bază (acolo: %1$s) - este păstrat doar pentru că categoriile lui diferă aici, deci curățarea automată îl lasă neatins. Butonul Uită de mai jos îl elimină.</string>
+    <string name="learned_words_stock_same_note">Acest cuvânt se află exact așa în dicționarul de bază. Îl puteți uita aici fără să îl pierdeți.</string>
+    <string name="learned_words_stock_spelling_note">Acest cuvânt se află în dicționarul de bază ca „%1$s” (acolo: %2$s). Scrierea dvs. de aici are prioritate; după ce îl uitați, se aplică cea din dicționar.</string>
+    <string name="learned_words_sort_stock">Întâi cele din dicționar</string>
     <string name="credentials_empty">Încă niciun nume de utilizator sau e-mail salvat.</string>
     <string name="credentials_removed">%1$s eliminat.</string>
     <string name="credentials_remove_confirm_title">Elimini «%1$s»?</string>

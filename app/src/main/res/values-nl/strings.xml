@@ -339,6 +339,9 @@
 
     <!-- D-639: see values/strings.xml. -->
     <string name="learned_words_stock_note">Dit woord staat ook in het basiswoordenboek (daar: %1$s) - het wordt alleen bewaard omdat de categorieën hier afwijken, dus de automatische opschoning laat het met rust. De knop Vergeten hieronder verwijdert het.</string>
+    <string name="learned_words_stock_same_note">Dit woord staat precies zo in het basiswoordenboek. Je kunt het hier vergeten zonder het kwijt te raken.</string>
+    <string name="learned_words_stock_spelling_note">Dit woord staat in het basiswoordenboek als “%1$s” (daar: %2$s). Jouw schrijfwijze hier heeft voorrang; als je het vergeet, geldt die uit het woordenboek.</string>
+    <string name="learned_words_sort_stock">Woordenboek eerst</string>
     <string name="credentials_empty">Nog geen opgeslagen gebruikersnamen of e-mailadressen.</string>
     <string name="credentials_removed">%1$s verwijderd.</string>
     <string name="credentials_remove_confirm_title">«%1$s» verwijderen?</string>

@@ -339,6 +339,9 @@
 
     <!-- D-639: see values/strings.xml. -->
     <string name="learned_words_stock_note">Це слово є і в базовому словнику (там: %1$s) - воно зберігається лише тому, що його категорії тут відрізняються, тому автоматичне очищення його не чіпає. Кнопка Забути нижче видаляє його.</string>
+    <string name="learned_words_stock_same_note">Це слово є в базовому словнику саме в такому вигляді. Його можна забути тут, не втративши.</string>
+    <string name="learned_words_stock_spelling_note">Це слово є в базовому словнику як «%1$s» (там: %2$s). Ваше написання тут має пріоритет; якщо його забути, діє написання зі словника.</string>
+    <string name="learned_words_sort_stock">Спочатку зі словника</string>
     <string name="credentials_empty">Поки немає збережених імен користувачів чи адрес пошти.</string>
     <string name="credentials_removed">%1$s видалено.</string>
     <string name="credentials_remove_confirm_title">Видалити «%1$s»?</string>

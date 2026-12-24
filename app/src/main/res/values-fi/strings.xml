@@ -339,6 +339,9 @@
 
     <!-- D-639: see values/strings.xml. -->
     <string name="learned_words_stock_note">Tämä sana on myös perussanakirjassa (siellä: %1$s) - se säilytetään vain siksi, että sen luokat eroavat täällä, joten automaattinen siivous jättää sen rauhaan. Alla oleva Unohda-painike poistaa sen.</string>
+    <string name="learned_words_stock_same_note">Tämä sana on perussanakirjassa täsmälleen tällaisena. Voit unohtaa sen täällä menettämättä sitä.</string>
+    <string name="learned_words_stock_spelling_note">Tämä sana on perussanakirjassa muodossa ”%1$s” (siellä: %2$s). Täällä oleva kirjoitusasusi on etusijalla; kun unohdat sen, sanakirjan kirjoitusasu on voimassa.</string>
+    <string name="learned_words_sort_stock">Sanakirjan sanat ensin</string>
     <string name="credentials_empty">Ei vielä tallennettuja käyttäjätunnuksia tai sähköpostiosoitteita.</string>
     <string name="credentials_removed">%1$s poistettu.</string>
     <string name="credentials_remove_confirm_title">Poistetaanko «%1$s»?</string>
