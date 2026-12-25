@@ -256,6 +256,8 @@
     <string name="d280_import_failed">Importuoti nepavyko.</string>
     <string name="d280_language_mismatch">Neteisinga kalba: failas skirtas «%1$s», laukta «%2$s».</string>
     <string name="d280_removed">Kalba pašalinta.</string>
+    <string name="d689_also_deleted">Taip pat bus ištrinta: %1$s</string>
+    <string name="d689_back_up_first">Pirma sukurti kopiją</string>
     <string name="d280_no_browser">Naršyklė nerasta. Atsisiųskite ir importuokite failą rankiniu būdu.</string>
     <string name="onboarding_step_indicator">%1$d žingsnis / %2$d</string>
     <string name="onboarding_next">Toliau</string>

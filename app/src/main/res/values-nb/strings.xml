@@ -256,6 +256,8 @@
     <string name="d280_import_failed">Importen mislyktes.</string>
     <string name="d280_language_mismatch">Feil språk: filen er for «%1$s», forventet «%2$s».</string>
     <string name="d280_removed">Språk fjernet.</string>
+    <string name="d689_also_deleted">Slettes også: %1$s</string>
+    <string name="d689_back_up_first">Sikkerhetskopier først</string>
     <string name="d280_no_browser">Ingen nettleser funnet. Last ned og importer filen manuelt.</string>
     <string name="onboarding_step_indicator">Trinn %1$d / %2$d</string>
     <string name="onboarding_next">Neste</string>

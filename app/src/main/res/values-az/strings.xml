@@ -256,6 +256,8 @@
     <string name="d280_import_failed">İdxal alınmadı.</string>
     <string name="d280_language_mismatch">Yanlış dil: fayl «%1$s» üçündür, «%2$s» gözlənilirdi.</string>
     <string name="d280_removed">Dil silindi.</string>
+    <string name="d689_also_deleted">Bununla silinəcək: %1$s</string>
+    <string name="d689_back_up_first">Əvvəlcə ehtiyat nüsxə</string>
     <string name="d280_no_browser">Brauzer tapılmadı. Zəhmət olmasa faylı əllə yükləyin və idxal edin.</string>
     <string name="onboarding_step_indicator">Addım %1$d / %2$d</string>
     <string name="onboarding_next">Davam</string>

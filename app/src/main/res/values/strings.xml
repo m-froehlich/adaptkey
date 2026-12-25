@@ -352,6 +352,8 @@
     <!-- D-386-followup: %1$s = the language code the archive itself declares, %2$s = the language expected. -->
     <string name="d280_language_mismatch">Wrong language: file is for \"%1$s\", expected \"%2$s\".</string>
     <string name="d280_removed">Language removed.</string>
+    <string name="d689_also_deleted">Also deleted: %1$s</string>
+    <string name="d689_back_up_first">Back up first</string>
     <string name="d280_no_browser">No browser found. Please download and import the file manually.</string>
 
     <!-- First-run onboarding (shown above the keyboard). -->

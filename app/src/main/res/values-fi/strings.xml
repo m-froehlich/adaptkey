@@ -256,6 +256,8 @@
     <string name="d280_import_failed">Tuonti epäonnistui.</string>
     <string name="d280_language_mismatch">Väärä kieli: tiedosto on kielelle «%1$s», odotettiin «%2$s».</string>
     <string name="d280_removed">Kieli poistettu.</string>
+    <string name="d689_also_deleted">Poistetaan samalla: %1$s</string>
+    <string name="d689_back_up_first">Varmuuskopioi ensin</string>
     <string name="d280_no_browser">Selainta ei löytynyt. Lataa ja tuo tiedosto käsin.</string>
     <string name="onboarding_step_indicator">Vaihe %1$d / %2$d</string>
     <string name="onboarding_next">Seuraava</string>

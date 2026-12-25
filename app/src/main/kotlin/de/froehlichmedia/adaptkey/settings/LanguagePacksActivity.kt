@@ -24,6 +24,9 @@ import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import de.froehlichmedia.adaptkey.R
+import de.froehlichmedia.adaptkey.backup.BackupExporter
+import de.froehlichmedia.adaptkey.backup.BackupJsonCodec
+import de.froehlichmedia.adaptkey.backup.LanguageSection
 import de.froehlichmedia.adaptkey.dictionary.DictionaryLoader
 import de.froehlichmedia.adaptkey.dictionary.LanguagePackCatalog
 import de.froehlichmedia.adaptkey.dictionary.LanguagePackInstaller
@@ -35,6 +38,7 @@ import de.froehlichmedia.adaptkey.language.Language
 import de.froehlichmedia.adaptkey.language.SpaceInstallFlashStore
 import java.io.File
 import java.text.Collator
+import java.text.SimpleDateFormat
 import java.util.Locale
 
 /**
@@ -91,6 +95,16 @@ class LanguagePacksActivity : SettingsScreenActivity() {
         }
     }
     
+    private var pendingBackupLanguage: Language? = null
+    
+    private val createBackup = registerForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
+        val language = pendingBackupLanguage
+        pendingBackupLanguage = null
+        if (uri != null && language != null) {
+            backUp(language, uri)
+        }
+    }
+    
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_language_packs)
@@ -124,6 +138,7 @@ class LanguagePacksActivity : SettingsScreenActivity() {
         pendingImportEntry = savedInstanceState?.getString(STATE_PENDING_IMPORT_LANGUAGE)
             ?.let { Language.fromCode(it) }
             ?.let { LanguagePackCatalog.entryFor(it) }
+        pendingBackupLanguage = savedInstanceState?.getString(STATE_PENDING_BACKUP_LANGUAGE)?.let { Language.fromCode(it) }
         container = findViewById(R.id.language_packs_container)
         rebuild()
         // D-385-followup: scroll straight to the suggested row once it has been laid out - only on this
@@ -520,18 +535,69 @@ class LanguagePacksActivity : SettingsScreenActivity() {
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         outState.putString(STATE_PENDING_IMPORT_LANGUAGE, pendingImportEntry?.language?.code)
+        outState.putString(STATE_PENDING_BACKUP_LANGUAGE, pendingBackupLanguage?.code)
     }
 
     /**
      * D-454: a simple confirmation before [removePack] actually runs - mirrors [BlacklistActivity]'s own
      * [AlertDialog] pattern for the identical "the button itself is the only warning otherwise" concern.
+     *
+     * D-689: names the learned words and blacklist entries that go with the language and offers to save them first.
+     *
+     * @param language the language to remove
+     * @param note a line shown above, e.g. that the backup was saved, or null
      */
-    private fun confirmRemove(language: Language) {
-        AlertDialog.Builder(this)
+    private fun confirmRemove(language: Language, note: String? = null) {
+        Thread {
+            val personal = runCatching { BackupExporter.languageSection(this, language) }.getOrNull()
+            runOnUiThread {
+                if (!isFinishing && !isDestroyed) {
+                    showRemoveDialog(language, note, personal)
+                }
+            }
+        }.start()
+    }
+    
+    private fun showRemoveDialog(language: Language, note: String?, personal: LanguageSection?) {
+        val lost = listOf(
+            R.string.d177_learned_words_title to (personal?.learnedWords?.size ?: 0),
+            R.string.blacklist_title to (personal?.let { it.blacklist.size + it.casingBlacklist.size } ?: 0)
+        ).filter { it.second > 0 }
+        val dialog = AlertDialog.Builder(this)
             .setTitle(getString(R.string.d280_remove_confirm_title, language.endonym))
             .setPositiveButton(R.string.d280_remove) { _, _ -> removePack(language) }
             .setNegativeButton(android.R.string.cancel, null)
-            .show()
+        val lostText = lost.joinToString(", ") { (label, count) -> "${getString(label)} ($count)" }
+        val lines = listOfNotNull(note, if (lost.isEmpty()) null else getString(R.string.d689_also_deleted, lostText))
+        if (lines.isNotEmpty()) {
+            dialog.setMessage(lines.joinToString("\n\n"))
+        }
+        if (lost.isNotEmpty()) {
+            dialog.setNeutralButton(R.string.d689_back_up_first) { _, _ ->
+                pendingBackupLanguage = language
+                val stamp = SimpleDateFormat("yyyyMMdd-HHmmss", Locale.ROOT).format(System.currentTimeMillis())
+                createBackup.launch("adaptkey-backup-${language.code}-$stamp.json")
+            }
+        }
+        dialog.show()
+    }
+    
+    /** D-689: writes the backup of [language] and asks again; the language itself is never removed from here. */
+    private fun backUp(language: Language, uri: Uri) {
+        Thread {
+            val result = runCatching {
+                val json = BackupJsonCodec.encode(BackupExporter.exportLanguage(this, language))
+                contentResolver.openOutputStream(uri).use { output ->
+                    requireNotNull(output) { "cannot open $uri" }
+                    output.write(json.toByteArray(Charsets.UTF_8))
+                }
+            }
+            runOnUiThread {
+                if (!isFinishing && !isDestroyed) {
+                    confirmRemove(language, getString(if (result.isSuccess) R.string.d278_export_success else R.string.d278_export_failed))
+                }
+            }
+        }.start()
     }
     
     private fun removePack(language: Language) {
@@ -564,6 +630,9 @@ class LanguagePacksActivity : SettingsScreenActivity() {
          * restore for the whole mechanism.
          */
         private const val STATE_PENDING_IMPORT_LANGUAGE = "pending_import_language"
+        
+        /** D-689: the same for the language whose backup file is being picked. */
+        private const val STATE_PENDING_BACKUP_LANGUAGE = "pending_backup_language"
         
         /**
          * D-505: the fixed cache-file name the picked archive is staged into before [importPack]'s

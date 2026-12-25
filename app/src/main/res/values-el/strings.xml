@@ -285,6 +285,8 @@
     <string name="d280_import_failed">Η εισαγωγή απέτυχε.</string>
     <string name="d280_language_mismatch">Λάθος γλώσσα: το αρχείο είναι για «%1$s», αναμενόταν «%2$s».</string>
     <string name="d280_removed">Η γλώσσα αφαιρέθηκε.</string>
+    <string name="d689_also_deleted">Διαγράφονται επίσης: %1$s</string>
+    <string name="d689_back_up_first">Πρώτα αντίγραφο ασφαλείας</string>
     <string name="d280_no_browser">Δεν βρέθηκε περιηγητής. Κατέβασε και εισήγαγε το αρχείο χειροκίνητα.</string>
 
     <!-- First-run onboarding (shown above the keyboard). -->

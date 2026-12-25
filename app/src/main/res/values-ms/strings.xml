@@ -256,6 +256,8 @@
     <string name="d280_import_failed">Import gagal.</string>
     <string name="d280_language_mismatch">Bahasa salah: fail untuk «%1$s», dijangka «%2$s».</string>
     <string name="d280_removed">Bahasa dialih keluar.</string>
+    <string name="d689_also_deleted">Turut dipadamkan: %1$s</string>
+    <string name="d689_back_up_first">Sandarkan dahulu</string>
     <string name="d280_no_browser">Pelayar tidak ditemui. Sila muat turun dan import fail secara manual.</string>
     <string name="onboarding_step_indicator">Langkah %1$d / %2$d</string>
     <string name="onboarding_next">Seterusnya</string>

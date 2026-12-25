@@ -256,6 +256,8 @@
     <string name="d280_import_failed">Import amalga oshmadi.</string>
     <string name="d280_language_mismatch">Noto‘g‘ri til: fayl «%1$s» uchun, «%2$s» kutilgan edi.</string>
     <string name="d280_removed">Til o‘chirildi.</string>
+    <string name="d689_also_deleted">Bular ham o‘chiriladi: %1$s</string>
+    <string name="d689_back_up_first">Avval zaxiralash</string>
     <string name="d280_no_browser">Brauzer topilmadi. Iltimos, faylni qo‘lda yuklab olib import qiling.</string>
     <string name="onboarding_step_indicator">%1$d / %2$d-qadam</string>
     <string name="onboarding_next">Davom etish</string>

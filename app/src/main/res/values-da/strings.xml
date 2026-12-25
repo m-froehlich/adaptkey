@@ -256,6 +256,8 @@
     <string name="d280_import_failed">Importen mislykkedes.</string>
     <string name="d280_language_mismatch">Forkert sprog: filen er til «%1$s», forventet «%2$s».</string>
     <string name="d280_removed">Sprog fjernet.</string>
+    <string name="d689_also_deleted">Slettes også: %1$s</string>
+    <string name="d689_back_up_first">Sikkerhedskopiér først</string>
     <string name="d280_no_browser">Ingen browser fundet. Hent og importér filen manuelt.</string>
     <string name="onboarding_step_indicator">Trin %1$d / %2$d</string>
     <string name="onboarding_next">Næste</string>

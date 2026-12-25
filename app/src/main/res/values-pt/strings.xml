@@ -256,6 +256,8 @@
     <string name="d280_import_failed">Falha na importação.</string>
     <string name="d280_language_mismatch">Idioma errado: o arquivo é para «%1$s», o esperado era «%2$s».</string>
     <string name="d280_removed">Idioma removido.</string>
+    <string name="d689_also_deleted">Também será excluído: %1$s</string>
+    <string name="d689_back_up_first">Fazer backup antes</string>
     <string name="d280_no_browser">Nenhum navegador encontrado. Baixe e importe o arquivo manualmente.</string>
     <string name="onboarding_step_indicator">Etapa %1$d / %2$d</string>
     <string name="onboarding_next">Avançar</string>

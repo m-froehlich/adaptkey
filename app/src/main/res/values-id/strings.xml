@@ -256,6 +256,8 @@
     <string name="d280_import_failed">Impor gagal.</string>
     <string name="d280_language_mismatch">Bahasa salah: berkas untuk «%1$s», yang diharapkan «%2$s».</string>
     <string name="d280_removed">Bahasa dihapus.</string>
+    <string name="d689_also_deleted">Ikut dihapus: %1$s</string>
+    <string name="d689_back_up_first">Cadangkan dulu</string>
     <string name="d280_no_browser">Peramban tidak ditemukan. Silakan unduh dan impor berkas secara manual.</string>
     <string name="onboarding_step_indicator">Langkah %1$d / %2$d</string>
     <string name="onboarding_next">Berikutnya</string>

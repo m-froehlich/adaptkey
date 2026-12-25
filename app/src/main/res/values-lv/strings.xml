@@ -256,6 +256,8 @@
     <string name="d280_import_failed">Imports neizdevās.</string>
     <string name="d280_language_mismatch">Nepareiza valoda: fails ir «%1$s», gaidīts «%2$s».</string>
     <string name="d280_removed">Valoda noņemta.</string>
+    <string name="d689_also_deleted">Tiks dzēsts arī: %1$s</string>
+    <string name="d689_back_up_first">Vispirms dublēt</string>
     <string name="d280_no_browser">Pārlūks nav atrasts. Lejupielādējiet un importējiet failu manuāli.</string>
     <string name="onboarding_step_indicator">%1$d. solis / %2$d</string>
     <string name="onboarding_next">Tālāk</string>

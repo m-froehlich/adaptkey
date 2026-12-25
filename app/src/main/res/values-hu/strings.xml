@@ -256,6 +256,8 @@
     <string name="d280_import_failed">Az importálás sikertelen.</string>
     <string name="d280_language_mismatch">Rossz nyelv: a fájl «%1$s» nyelvhez való, «%2$s» volt várva.</string>
     <string name="d280_removed">Nyelv eltávolítva.</string>
+    <string name="d689_also_deleted">Ez is törlődik: %1$s</string>
+    <string name="d689_back_up_first">Előbb biztonsági mentés</string>
     <string name="d280_no_browser">Nem található böngésző. Kérlek, töltsd le és importáld a fájlt kézzel.</string>
     <string name="onboarding_step_indicator">%1$d. lépés / %2$d</string>
     <string name="onboarding_next">Tovább</string>

@@ -4,8 +4,11 @@
 package de.froehlichmedia.adaptkey.backup
 
 import android.content.Context
+import de.froehlichmedia.adaptkey.credential.CredentialEntry
 import de.froehlichmedia.adaptkey.credential.CredentialStore
 import de.froehlichmedia.adaptkey.dictionary.DictionaryLoader
+import de.froehlichmedia.adaptkey.dictionary.SqliteDictionaryStore
+import de.froehlichmedia.adaptkey.language.Language
 import de.froehlichmedia.adaptkey.settings.SettingsStore
 
 /**
@@ -21,25 +24,61 @@ object BackupExporter {
      * @return the full backup bundle for this device's current state
      */
     fun export(context: Context): BackupBundle {
-        val stores = DictionaryLoader.loadStores(context)
-        val languages = stores.mapValues { (_, store) ->
-            LanguageSection(
-                learnedWords = store.learnedWords(),
-                learnedBigrams = store.learnedBigramEntries(),
-                learnedTrigrams = store.learnedTrigramEntries(),
-                blacklist = store.userBlacklistEntries(),
-                pendingBlacklist = store.pendingBlacklistEntries(),
-                // D-606: a rejected "Fröhlich" must survive a device switch like any other personal
-                // exclusion - without it the target device would silently re-promote the surface.
-                casingBlacklist = store.userCasingBlacklistEntries()
-            )
+        return bundle(
+            context, SettingsStore.exportableSettings(context), CredentialStore.all(context),
+            DictionaryLoader.loadStores(context).mapValues { (_, store) -> section(store) }
+        )
+    }
+    
+    /**
+     * D-689: a backup of one language only, without settings and credentials, so that importing it later changes nothing else.
+     *
+     * @param context any valid context
+     * @param language an installed language
+     *
+     * @return the bundle; [BackupImporter] reads it like a full one
+     */
+    fun exportLanguage(context: Context, language: Language): BackupBundle {
+        return bundle(context, emptyMap(), emptyList(), mapOf(language to languageSection(context, language)))
+    }
+    
+    /**
+     * @param context any valid context
+     * @param language an installed language
+     *
+     * @return D-689: everything personal in that language's dictionary, i.e. what removing the language deletes
+     */
+    fun languageSection(context: Context, language: Language): LanguageSection {
+        val store = SqliteDictionaryStore(context, DictionaryLoader.databaseName(language))
+        try {
+            return section(store)
+        } finally {
+            store.close()
         }
+    }
+    
+    private fun section(store: SqliteDictionaryStore): LanguageSection {
+        return LanguageSection(
+            learnedWords = store.learnedWords(),
+            learnedBigrams = store.learnedBigramEntries(),
+            learnedTrigrams = store.learnedTrigramEntries(),
+            blacklist = store.userBlacklistEntries(),
+            pendingBlacklist = store.pendingBlacklistEntries(),
+            // D-606: a rejected "Fröhlich" must survive a device switch like any other personal
+            // exclusion - without it the target device would silently re-promote the surface.
+            casingBlacklist = store.userCasingBlacklistEntries()
+        )
+    }
+    
+    private fun bundle(
+        context: Context, settings: Map<String, Any>, credentials: List<CredentialEntry>, languages: Map<Language, LanguageSection>
+    ): BackupBundle {
         return BackupBundle(
             formatVersion = BackupBundle.CURRENT_FORMAT_VERSION,
             appVersionName = currentAppVersionName(context),
             exportedAtEpochMillis = System.currentTimeMillis(),
-            settings = SettingsStore.exportableSettings(context),
-            credentials = CredentialStore.all(context),
+            settings = settings,
+            credentials = credentials,
             languages = languages
         )
     }

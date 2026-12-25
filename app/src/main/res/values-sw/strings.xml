@@ -256,6 +256,8 @@
     <string name="d280_import_failed">Kuingiza kumeshindwa.</string>
     <string name="d280_language_mismatch">Lugha isiyo sahihi: faili ni ya «%1$s», iliyotarajiwa «%2$s».</string>
     <string name="d280_removed">Lugha imeondolewa.</string>
+    <string name="d689_also_deleted">Pia itafutwa: %1$s</string>
+    <string name="d689_back_up_first">Hifadhi nakala kwanza</string>
     <string name="d280_no_browser">Kivinjari hakijapatikana. Tafadhali pakua na uingize faili kwa mkono.</string>
     <string name="onboarding_step_indicator">Hatua %1$d / %2$d</string>
     <string name="onboarding_next">Endelea</string>

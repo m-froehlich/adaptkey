@@ -256,6 +256,8 @@
     <string name="d280_import_failed">Nabigo ang pag-import.</string>
     <string name="d280_language_mismatch">Maling wika: ang file ay para sa «%1$s», inaasahan ang «%2$s».</string>
     <string name="d280_removed">Naalis ang wika.</string>
+    <string name="d689_also_deleted">Mabubura rin: %1$s</string>
+    <string name="d689_back_up_first">Mag-backup muna</string>
     <string name="d280_no_browser">Walang nakitang browser. Pakidownload at i-import nang mano-mano ang file.</string>
     <string name="onboarding_step_indicator">Hakbang %1$d / %2$d</string>
     <string name="onboarding_next">Susunod</string>

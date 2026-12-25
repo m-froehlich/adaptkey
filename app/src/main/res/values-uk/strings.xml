@@ -256,6 +256,8 @@
     <string name="d280_import_failed">Не вдалося імпортувати.</string>
     <string name="d280_language_mismatch">Неправильна мова: файл для «%1$s», очікувалася «%2$s».</string>
     <string name="d280_removed">Мову видалено.</string>
+    <string name="d689_also_deleted">Також буде видалено: %1$s</string>
+    <string name="d689_back_up_first">Спершу зберегти копію</string>
     <string name="d280_no_browser">Браузер не знайдено. Будь ласка, завантажте й імпортуйте файл вручну.</string>
     <string name="onboarding_step_indicator">Крок %1$d / %2$d</string>
     <string name="onboarding_next">Далі</string>
