@@ -373,6 +373,7 @@
     <string name="learned_words_remove_confirm_action">Ξέχασέ το</string>
     <string name="learned_words_edit_hint">Εδώ μπορούν να αλλάξουν μόνο τα κεφαλαία/πεζά - μια πραγματικά διαφορετική λέξη πρέπει να πληκτρολογηθεί και να μαθευτεί κανονικά.</string>
     <string name="learned_words_save_action">Αποθήκευση</string>
+    <string name="learned_words_toggle_case_action">Εναλλαγή κεφαλαίου/πεζού</string>
     <!-- D-404: πολλαπλή επιλογή κατηγορίας και σύνδεση βασικής μορφής, στον ίδιο διάλογο επεξεργασίας. -->
     <string name="learned_words_category_label">Κατηγορία:</string>
     <string name="learned_words_lemma_label">Βασική μορφή:</string>

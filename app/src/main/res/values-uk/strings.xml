@@ -327,6 +327,7 @@
     <string name="learned_words_remove_confirm_action">Забути</string>
     <string name="learned_words_edit_hint">Тут можна змінити лише регістр — справді інше слово потрібно надрукувати й вивчити звичайним способом.</string>
     <string name="learned_words_save_action">Зберегти</string>
+    <string name="learned_words_toggle_case_action">Перемкнути велику/малу літеру</string>
     <string name="learned_words_category_label">Категорія:</string>
     <string name="learned_words_lemma_label">Основна форма:</string>
     <string name="learned_words_lemma_unknown">невідомо</string>

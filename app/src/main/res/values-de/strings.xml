@@ -373,6 +373,7 @@
     <string name="learned_words_remove_confirm_action">Vergessen</string>
     <string name="learned_words_edit_hint">Hier kann nur die Groß-/Kleinschreibung angepasst werden - ein wirklich anderes Wort muss normal getippt und gelernt werden.</string>
     <string name="learned_words_save_action">Speichern</string>
+    <string name="learned_words_toggle_case_action">Groß-/Kleinschreibung umschalten</string>
     <!-- D-404: Kategorie-Mehrfachauswahl und Grundform-Verknüpfung im selben Bearbeitungsdialog. -->
     <string name="learned_words_category_label">Kategorie:</string>
     <string name="learned_words_lemma_label">Grundform:</string>

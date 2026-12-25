@@ -10,6 +10,7 @@ import android.text.style.ForegroundColorSpan
 import android.view.View
 import android.view.ViewGroup
 import android.widget.CheckBox
+import android.widget.EditText
 import android.widget.ListView
 import android.widget.Spinner
 import android.widget.TextView
@@ -129,5 +130,58 @@ class LearnedWordsActivityRoboTest {
         assertEquals(differs, colorOf("case", activity.getString(R.string.learned_words_stock_spelling_note, "Case", noun)))
         val colors = dialogViews(activity, "alone").filterIsInstance<TextView>().map { it.currentTextColor }
         assertTrue(colors.none { it == differs || it == same })
+    }
+    
+    private fun box(views: List<View>, label: Int): CheckBox =
+        views.filterIsInstance<CheckBox>().first { it.text.startsWith(context.getString(label)) }
+    
+    private fun field(views: List<View>): EditText = views.filterIsInstance<EditText>().single()
+    
+    private fun caseButton(views: List<View>): View =
+        views.first { it.contentDescription == context.getString(R.string.learned_words_toggle_case_action) }
+    
+    @Test
+    fun `the first letter follows the ticked categories until a spelling is chosen`() {
+        val views = dialogViews(open(), "alone")
+        val name = box(views, R.string.learned_words_category_proper_noun)
+        
+        assertEquals("alone", field(views).text.toString())
+        name.isChecked = true
+        assertEquals("Alone", field(views).text.toString())
+        
+        name.isChecked = false
+        box(views, R.string.learned_words_category_verb).isChecked = true
+        box(views, R.string.learned_words_category_noun).isChecked = false
+        assertEquals("alone", field(views).text.toString())
+        
+        caseButton(views).performClick()
+        assertEquals("Alone", field(views).text.toString())
+        box(views, R.string.learned_words_category_adjective).isChecked = true
+        assertEquals("the chosen spelling stays", "Alone", field(views).text.toString())
+    }
+    
+    @Test
+    fun `a spelling typed by the user is not adapted`() {
+        val views = dialogViews(open(), "alone")
+        
+        field(views).setText("aLone")
+        field(views).setText("alone")
+        box(views, R.string.learned_words_category_proper_noun).isChecked = true
+        
+        assertEquals("alone", field(views).text.toString())
+    }
+    
+    @Test
+    fun `the adapted spelling is saved together with the categories`() {
+        val views = dialogViews(open(), "alone")
+        
+        box(views, R.string.learned_words_category_proper_noun).isChecked = true
+        (ShadowDialog.getLatestDialog() as AlertDialog).getButton(AlertDialog.BUTTON_POSITIVE).performClick()
+        shadowOf(Looper.getMainLooper()).idle()
+        
+        val store = SqliteDictionaryStore(context, DictionaryLoader.databaseName(Language.ENGLISH))
+        assertEquals("Alone", store.learnedCasingOf("alone"))
+        assertEquals(setOf(PartOfSpeech.NOUN, PartOfSpeech.PROPER_NOUN), store.partsOfSpeech("alone"))
+        store.close()
     }
 }

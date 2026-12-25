@@ -327,6 +327,7 @@
     <string name="learned_words_remove_confirm_action">Esquecer</string>
     <string name="learned_words_edit_hint">Aqui só a caixa pode ser alterada - uma palavra realmente diferente precisa ser digitada e aprendida normalmente.</string>
     <string name="learned_words_save_action">Salvar</string>
+    <string name="learned_words_toggle_case_action">Alternar entre maiúscula e minúscula</string>
     <string name="learned_words_category_label">Categoria:</string>
     <string name="learned_words_lemma_label">Forma-base:</string>
     <string name="learned_words_lemma_unknown">desconhecida</string>

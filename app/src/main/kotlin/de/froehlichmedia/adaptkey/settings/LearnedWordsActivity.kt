@@ -257,6 +257,8 @@ class LearnedWordsActivity : SettingsScreenActivity() {
      * lookup-linker got wrong or missed. Both save unconditionally on Save (independent of the casing-only
      * gate below, which only concerns the text field itself).
      * 
+     * D-692: ticking categories adapts the first letter's case ([LearnedWordCasing.adapt]), and a button beside the field switches it.
+     * 
      * @param entry the learned-word entry tapped
      */
     private fun showEntryDialog(entry: LearnedWordEntry) {
@@ -275,6 +277,25 @@ class LearnedWordsActivity : SettingsScreenActivity() {
         val copyButton = squareIconButton(COPY_GLYPH, getString(R.string.copy_to_clipboard_action)).apply {
             setOnClickListener { copyToClipboard(editText.text.toString()) }
         }
+        // D-692: the first letter follows the ticked categories until the user has chosen a spelling, by typing or by this button.
+        var spellingChosen = false
+        var adapting = false
+        fun showSpelling(word: String) {
+            if (word != editText.text.toString()) {
+                adapting = true
+                editText.setText(word)
+                editText.setSelection(word.length)
+                adapting = false
+            }
+        }
+        val caseButton = squareIconButton(CASE_GLYPH, getString(R.string.learned_words_toggle_case_action)).apply {
+            // A letter pair is wider than an emoji and must not be put in capitals by the button style.
+            isAllCaps = false
+            setOnClickListener {
+                spellingChosen = true
+                showSpelling(LearnedWordCasing.toggle(editText.text.toString(), language))
+            }
+        }
         // D-404-followup: Save used to live here too, right next to the text field - moved down into the
         // dialog's own button row (see setPositiveButton below, D-430) after the user kept mis-tapping
         // Forget while reaching for it up here.
@@ -282,6 +303,7 @@ class LearnedWordsActivity : SettingsScreenActivity() {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
             addView(editText)
+            addView(caseButton)
             addView(copyButton)
         }
         // D-404-followup: frequency and last-used date, so a power user can tell an entry's real standing
@@ -314,9 +336,15 @@ class LearnedWordsActivity : SettingsScreenActivity() {
             CheckBox(this).apply {
                 text = getString(categoryLabelRes(pos))
                 isChecked = pos in entry.partsOfSpeech
-                if (stockPos != null) {
-                    markDifference(this, pos, stockPos)
-                    setOnCheckedChangeListener { _, _ -> markDifference(this, pos, stockPos) }
+                stockPos?.let { markDifference(this, pos, it) }
+            }
+        }
+        categoryCheckboxes.forEach { (pos, box) ->
+            box.setOnCheckedChangeListener { _, _ ->
+                stockPos?.let { markDifference(box, pos, it) }
+                if (!spellingChosen) {
+                    val ticked = categoryCheckboxes.filterValues { it.isChecked }.keys
+                    showSpelling(LearnedWordCasing.adapt(editText.text.toString(), ticked, language))
                 }
             }
         }
@@ -416,7 +444,12 @@ class LearnedWordsActivity : SettingsScreenActivity() {
         editText.addTextChangedListener(object : TextWatcher {
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) = Unit
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) = Unit
-            override fun afterTextChanged(s: Editable?) = updateSaveEnabled()
+            override fun afterTextChanged(s: Editable?) {
+                if (!adapting) {
+                    spellingChosen = true
+                }
+                updateSaveEnabled()
+            }
         })
         dialog.show()
     }
@@ -595,6 +628,9 @@ class LearnedWordsActivity : SettingsScreenActivity() {
             PartOfSpeech.PROPER_NOUN,
             PartOfSpeech.OTHER
         )
+        
+        // D-692: the label of the button that switches the first letter's case.
+        private const val CASE_GLYPH = "Aa"
         
         // D-404: how many category checkboxes share one row in the multi-select.
         private const val CATEGORY_ROW_SIZE = 3

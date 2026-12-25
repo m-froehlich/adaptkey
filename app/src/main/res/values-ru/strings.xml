@@ -327,6 +327,7 @@
     <string name="learned_words_remove_confirm_action">Забыть</string>
     <string name="learned_words_edit_hint">Здесь можно изменить только регистр — действительно другое слово нужно напечатать и выучить обычным образом.</string>
     <string name="learned_words_save_action">Сохранить</string>
+    <string name="learned_words_toggle_case_action">Переключить заглавную/строчную букву</string>
     <string name="learned_words_category_label">Категория:</string>
     <string name="learned_words_lemma_label">Основная форма:</string>
     <string name="learned_words_lemma_unknown">неизвестно</string>

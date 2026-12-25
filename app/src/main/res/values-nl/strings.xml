@@ -327,6 +327,7 @@
     <string name="learned_words_remove_confirm_action">Vergeten</string>
     <string name="learned_words_edit_hint">Hier kan alleen de hoofdlettergeving worden gewijzigd - een werkelijk ander woord moet gewoon worden getypt en geleerd.</string>
     <string name="learned_words_save_action">Opslaan</string>
+    <string name="learned_words_toggle_case_action">Wisselen tussen hoofdletter en kleine letter</string>
     <string name="learned_words_category_label">Categorie:</string>
     <string name="learned_words_lemma_label">Grondvorm:</string>
     <string name="learned_words_lemma_unknown">onbekend</string>

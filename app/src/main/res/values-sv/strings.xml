@@ -327,6 +327,7 @@
     <string name="learned_words_remove_confirm_action">Glöm</string>
     <string name="learned_words_edit_hint">Här kan bara skiftläget ändras - ett verkligt annat ord måste skrivas och läras in på vanligt sätt.</string>
     <string name="learned_words_save_action">Spara</string>
+    <string name="learned_words_toggle_case_action">Växla mellan stor och liten bokstav</string>
     <string name="learned_words_category_label">Kategori:</string>
     <string name="learned_words_lemma_label">Grundform:</string>
     <string name="learned_words_lemma_unknown">okänd</string>

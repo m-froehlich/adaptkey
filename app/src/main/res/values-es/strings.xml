@@ -327,6 +327,7 @@
     <string name="learned_words_remove_confirm_action">Olvidar</string>
     <string name="learned_words_edit_hint">Aquí solo se pueden cambiar las mayúsculas - una palabra realmente distinta hay que escribirla y aprenderla con normalidad.</string>
     <string name="learned_words_save_action">Guardar</string>
+    <string name="learned_words_toggle_case_action">Cambiar entre mayúscula y minúscula</string>
     <string name="learned_words_category_label">Categoría:</string>
     <string name="learned_words_lemma_label">Forma base:</string>
     <string name="learned_words_lemma_unknown">desconocida</string>

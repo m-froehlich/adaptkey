@@ -327,6 +327,7 @@
     <string name="learned_words_remove_confirm_action">Uită</string>
     <string name="learned_words_edit_hint">Aici se poate schimba doar majuscula - un cuvânt cu adevărat diferit trebuie scris și învățat în mod normal.</string>
     <string name="learned_words_save_action">Salvează</string>
+    <string name="learned_words_toggle_case_action">Comută între majusculă și minusculă</string>
     <string name="learned_words_category_label">Categorie:</string>
     <string name="learned_words_lemma_label">Forma de bază:</string>
     <string name="learned_words_lemma_unknown">necunoscută</string>

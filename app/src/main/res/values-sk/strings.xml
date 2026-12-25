@@ -327,6 +327,7 @@
     <string name="learned_words_remove_confirm_action">Zabudnúť</string>
     <string name="learned_words_edit_hint">Tu možno zmeniť len veľkosť písmen - skutočne iné slovo treba normálne napísať a naučiť.</string>
     <string name="learned_words_save_action">Uložiť</string>
+    <string name="learned_words_toggle_case_action">Prepnúť veľké/malé písmeno</string>
     <string name="learned_words_category_label">Kategória:</string>
     <string name="learned_words_lemma_label">Základný tvar:</string>
     <string name="learned_words_lemma_unknown">neznámy</string>

@@ -327,6 +327,7 @@
     <string name="learned_words_remove_confirm_action">Заборави</string>
     <string name="learned_words_edit_hint">Овде се може мењати само величина слова - заиста другу реч треба нормално откуцати и научити.</string>
     <string name="learned_words_save_action">Сачувај</string>
+    <string name="learned_words_toggle_case_action">Промени велико/мало слово</string>
     <string name="learned_words_category_label">Категорија:</string>
     <string name="learned_words_lemma_label">Основни облик:</string>
     <string name="learned_words_lemma_unknown">непознат</string>

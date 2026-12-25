@@ -327,6 +327,7 @@
     <string name="learned_words_remove_confirm_action">Unutish</string>
     <string name="learned_words_edit_hint">Bu yerda faqat registrni o‘zgartirish mumkin - haqiqatan boshqa so‘zni odatdagidek yozib o‘rgatish kerak.</string>
     <string name="learned_words_save_action">Saqlash</string>
+    <string name="learned_words_toggle_case_action">Katta va kichik harfni almashtirish</string>
     <string name="learned_words_category_label">Kategoriya:</string>
     <string name="learned_words_lemma_label">Asosiy shakl:</string>
     <string name="learned_words_lemma_unknown">noma’lum</string>

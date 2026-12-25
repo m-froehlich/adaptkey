@@ -327,6 +327,7 @@
     <string name="learned_words_remove_confirm_action">Kalimutan</string>
     <string name="learned_words_edit_hint">Laki lang ng letra ang mababago rito - ang talagang ibang salita ay kailangang i-type at matutunan nang normal.</string>
     <string name="learned_words_save_action">I-save</string>
+    <string name="learned_words_toggle_case_action">Magpalit ng malaki at maliit na titik</string>
     <string name="learned_words_category_label">Kategorya:</string>
     <string name="learned_words_lemma_label">Batayang anyo:</string>
     <string name="learned_words_lemma_unknown">hindi alam</string>

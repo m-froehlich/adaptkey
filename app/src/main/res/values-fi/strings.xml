@@ -327,6 +327,7 @@
     <string name="learned_words_remove_confirm_action">Unohda</string>
     <string name="learned_words_edit_hint">Tässä voi muuttaa vain kirjainkokoa - aidosti eri sana on kirjoitettava ja opittava normaalisti.</string>
     <string name="learned_words_save_action">Tallenna</string>
+    <string name="learned_words_toggle_case_action">Vaihda isoa ja pientä kirjainta</string>
     <string name="learned_words_category_label">Luokka:</string>
     <string name="learned_words_lemma_label">Perusmuoto:</string>
     <string name="learned_words_lemma_unknown">tuntematon</string>

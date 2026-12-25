@@ -327,6 +327,7 @@
     <string name="learned_words_remove_confirm_action">Unut</string>
     <string name="learned_words_edit_hint">Burada yalnızca büyük/küçük harf durumu değiştirilebilir - gerçekten farklı bir sözcük normal şekilde yazılıp öğrenilmelidir.</string>
     <string name="learned_words_save_action">Kaydet</string>
+    <string name="learned_words_toggle_case_action">Büyük/küçük harfi değiştir</string>
     <string name="learned_words_category_label">Kategori:</string>
     <string name="learned_words_lemma_label">Temel biçim:</string>
     <string name="learned_words_lemma_unknown">bilinmiyor</string>

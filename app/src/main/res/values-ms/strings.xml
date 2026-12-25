@@ -327,6 +327,7 @@
     <string name="learned_words_remove_confirm_action">Lupakan</string>
     <string name="learned_words_edit_hint">Di sini hanya huruf besar/kecil boleh diubah - perkataan yang benar-benar berbeza perlu ditaip dan dipelajari seperti biasa.</string>
     <string name="learned_words_save_action">Simpan</string>
+    <string name="learned_words_toggle_case_action">Tukar huruf besar/kecil</string>
     <string name="learned_words_category_label">Kategori:</string>
     <string name="learned_words_lemma_label">Bentuk asas:</string>
     <string name="learned_words_lemma_unknown">tidak diketahui</string>

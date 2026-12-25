@@ -327,6 +327,7 @@
     <string name="learned_words_remove_confirm_action">Elfelejtés</string>
     <string name="learned_words_edit_hint">Itt csak a kis-/nagybetűs írás módosítható - egy valóban másik szót normálisan be kell gépelni és meg kell tanulni.</string>
     <string name="learned_words_save_action">Mentés</string>
+    <string name="learned_words_toggle_case_action">Váltás nagy- és kisbetű között</string>
     <string name="learned_words_category_label">Kategória:</string>
     <string name="learned_words_lemma_label">Alapalak:</string>
     <string name="learned_words_lemma_unknown">ismeretlen</string>

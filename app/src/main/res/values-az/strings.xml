@@ -327,6 +327,7 @@
     <string name="learned_words_remove_confirm_action">Unut</string>
     <string name="learned_words_edit_hint">Burada yalnız böyük/kiçik hərf dəyişdirilə bilər - həqiqətən fərqli sözü adi qaydada yazıb öyrətmək lazımdır.</string>
     <string name="learned_words_save_action">Saxla</string>
+    <string name="learned_words_toggle_case_action">Böyük və kiçik hərf arasında keç</string>
     <string name="learned_words_category_label">Kateqoriya:</string>
     <string name="learned_words_lemma_label">Əsas forma:</string>
     <string name="learned_words_lemma_unknown">naməlum</string>

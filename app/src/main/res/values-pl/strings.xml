@@ -327,6 +327,7 @@
     <string name="learned_words_remove_confirm_action">Zapomnij</string>
     <string name="learned_words_edit_hint">Tutaj można zmienić tylko wielkość liter - naprawdę inny wyraz trzeba po prostu wpisać i nauczyć się normalnie.</string>
     <string name="learned_words_save_action">Zapisz</string>
+    <string name="learned_words_toggle_case_action">Przełącz wielką/małą literę</string>
     <string name="learned_words_category_label">Kategoria:</string>
     <string name="learned_words_lemma_label">Forma podstawowa:</string>
     <string name="learned_words_lemma_unknown">nieznana</string>

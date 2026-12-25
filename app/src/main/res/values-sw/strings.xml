@@ -327,6 +327,7 @@
     <string name="learned_words_remove_confirm_action">Sahau</string>
     <string name="learned_words_edit_hint">Hapa ni ukubwa wa herufi pekee unaoweza kubadilishwa - neno tofauti kweli linahitaji kuandikwa na kujifunzwa kawaida.</string>
     <string name="learned_words_save_action">Hifadhi</string>
+    <string name="learned_words_toggle_case_action">Badili herufi kubwa na ndogo</string>
     <string name="learned_words_category_label">Kategoria:</string>
     <string name="learned_words_lemma_label">Umbo la msingi:</string>
     <string name="learned_words_lemma_unknown">haijulikani</string>

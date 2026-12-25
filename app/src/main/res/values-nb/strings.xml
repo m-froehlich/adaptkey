@@ -327,6 +327,7 @@
     <string name="learned_words_remove_confirm_action">Glem</string>
     <string name="learned_words_edit_hint">Her kan bare store/små bokstaver endres - et virkelig annet ord må skrives og læres inn på vanlig måte.</string>
     <string name="learned_words_save_action">Lagre</string>
+    <string name="learned_words_toggle_case_action">Bytt mellom stor og liten bokstav</string>
     <string name="learned_words_category_label">Kategori:</string>
     <string name="learned_words_lemma_label">Grunnform:</string>
     <string name="learned_words_lemma_unknown">ukjent</string>

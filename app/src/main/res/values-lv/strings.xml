@@ -327,6 +327,7 @@
     <string name="learned_words_remove_confirm_action">Aizmirst</string>
     <string name="learned_words_edit_hint">Šeit var mainīt tikai reģistru - patiešām citu vārdu jāraksta un jāapgūst parastā veidā.</string>
     <string name="learned_words_save_action">Saglabāt</string>
+    <string name="learned_words_toggle_case_action">Pārslēgt lielo/mazo burtu</string>
     <string name="learned_words_category_label">Kategorija:</string>
     <string name="learned_words_lemma_label">Pamatforma:</string>
     <string name="learned_words_lemma_unknown">nezināma</string>

@@ -327,6 +327,7 @@
     <string name="learned_words_remove_confirm_action">Oublier</string>
     <string name="learned_words_edit_hint">Seule la casse peut être modifiée ici - un mot réellement différent doit être saisi et appris normalement.</string>
     <string name="learned_words_save_action">Enregistrer</string>
+    <string name="learned_words_toggle_case_action">Basculer entre majuscule et minuscule</string>
     <string name="learned_words_category_label">Catégorie :</string>
     <string name="learned_words_lemma_label">Forme de base :</string>
     <string name="learned_words_lemma_unknown">inconnue</string>

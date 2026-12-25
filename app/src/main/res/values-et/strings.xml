@@ -327,6 +327,7 @@
     <string name="learned_words_remove_confirm_action">Unusta</string>
     <string name="learned_words_edit_hint">Siin saab muuta ainult suur-/väiketähelisust - tõeliselt teine sõna tuleb tavaliselt kirjutada ja ära õppida.</string>
     <string name="learned_words_save_action">Salvesta</string>
+    <string name="learned_words_toggle_case_action">Vaheta suur-/väiketähte</string>
     <string name="learned_words_category_label">Kategooria:</string>
     <string name="learned_words_lemma_label">Algvorm:</string>
     <string name="learned_words_lemma_unknown">teadmata</string>

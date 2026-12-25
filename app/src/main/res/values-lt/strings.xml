@@ -327,6 +327,7 @@
     <string name="learned_words_remove_confirm_action">Pamiršti</string>
     <string name="learned_words_edit_hint">Čia galima keisti tik registrą - iš tikrųjų kitą žodį reikia įprastai įvesti ir išmokti.</string>
     <string name="learned_words_save_action">Įrašyti</string>
+    <string name="learned_words_toggle_case_action">Perjungti didžiąją / mažąją raidę</string>
     <string name="learned_words_category_label">Kategorija:</string>
     <string name="learned_words_lemma_label">Pagrindinė forma:</string>
     <string name="learned_words_lemma_unknown">nežinoma</string>
