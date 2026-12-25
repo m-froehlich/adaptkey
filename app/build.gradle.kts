@@ -1147,12 +1147,12 @@ android {
             abiFilters += listOf("arm64-v8a", "armeabi-v7a")
         }
         // The qwen3-model-transfer plan (M1): the own thin llama.cpp JNI layer builds
-        // from source. STL decision (the plan's chip): c++_static - `adaptkey_llm` is
-        // the app's single native library, so the static STL keeps libc++_shared.so
-        // out of the APK entirely and cannot clash with any other .so.
+        // from source. D-694 (LLM Integration): c++_shared, because on arm64 the CPU code
+        // now lives in libraries of its own, one per ARM instruction level, and several
+        // libraries must share one STL.
         externalNativeBuild {
             cmake {
-                arguments += listOf("-DANDROID_STL=c++_static")
+                arguments += listOf("-DANDROID_STL=c++_shared")
             }
         }
     }
@@ -1180,6 +1180,13 @@ android {
         cmake {
             path = file("src/main/cpp/CMakeLists.txt")
             version = "3.22.1"
+        }
+    }
+    
+    // D-694 (LLM Integration): ggml builds every ARM level it knows. Only the three that adaptkey-llm.cpp loads are packaged.
+    packaging {
+        jniLibs {
+            excludes += listOf("**/libggml-cpu-android_armv8.2_2.so", "**/libggml-cpu-android_armv9*.so")
         }
     }
     

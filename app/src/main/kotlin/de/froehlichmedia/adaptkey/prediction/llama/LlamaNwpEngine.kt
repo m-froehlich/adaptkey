@@ -32,7 +32,7 @@ class LlamaNwpEngine(
 ) : AutoCloseable {
     
     /**
-     * The native contract, mirroring the five plan primitives in
+     * The native contract, mirroring the plan primitives in
      * `app/src/main/cpp/adaptkey-llm.cpp`. Every method is synchronous and may be
      * heavy; implementers must tolerate being called repeatedly.
      */
@@ -56,6 +56,19 @@ class LlamaNwpEngine(
          *  produced no reading. Implementers must tolerate being called repeatedly. */
         fun getLastTop1Probability(): Float
         
+        /**
+         * D-694: scores [forms] as the next word after [text]. Gives up after [budgetMs] or once [request] is cancelled.
+         *
+         * @return [STATUS_OK] followed by one score per form, or only [STATUS_ABORTED] or another status
+         */
+        fun scoreForms(text: String, forms: List<String>, budgetMs: Int, request: Int): FloatArray
+        
+        /** D-694: aborts every [scoreForms] call with a number up to [request]. Called from any thread, returns at once. */
+        fun cancelScoring(request: Int)
+        
+        /** D-694: returns the ARM level of the CPU library in use, e.g. "armv8.6_1". */
+        fun getCpuVariant(): String
+        
         /** Returns the debug vocab sample (possibly empty). */
         fun getVocabDebug(): Array<String>
         
@@ -69,6 +82,10 @@ class LlamaNwpEngine(
     
     @Volatile
     private var closed = false
+    
+    /** D-694: the number of the latest form comparison, and the number up to which they are withdrawn. */
+    private val scoreRequests = AtomicInteger()
+    private val cancelledRequests = AtomicInteger()
     
     /** True when a model is loaded and ready; false short-circuits every query. */
     val isAvailable: Boolean
@@ -135,6 +152,74 @@ class LlamaNwpEngine(
         }).get()
     }
     
+    /**
+     * D-694 (LLM Integration): compares existing word forms as the next word after [text]. The time limit includes the wait
+     * for earlier calls, so an answer that comes back is never older than [limitMs].
+     *
+     * @param text the text before the word, without a trailing space
+     * @param forms the forms to compare, at most [MAX_FORMS] different ones
+     * @param limitMs the time limit in milliseconds
+     *
+     * @return the scores, or why there are none
+     */
+    fun scoreForms(text: String, forms: List<String>, limitMs: Int = SCORE_LIMIT_MS): FormScores {
+        if (closed || !available) {
+            return FormScores.Unavailable
+        }
+        val request = scoreRequests.incrementAndGet()
+        val askedAt = System.nanoTime()
+        val task = Callable {
+            val left = limitMs - ((System.nanoTime() - askedAt) / 1_000_000).toInt()
+            when {
+                !available -> FormScores.Unavailable
+                request <= cancelledRequests.get() -> FormScores.Cancelled
+                left <= 0 -> FormScores.Late
+                else -> {
+                    val answer = runCatching { native.scoreForms(text, forms, left, request) }.getOrDefault(floatArrayOf())
+                    when {
+                        answer.firstOrNull() == STATUS_OK && answer.size == forms.size + 1 -> FormScores.Scored(answer.drop(1))
+                        answer.firstOrNull() != STATUS_ABORTED -> FormScores.Failed
+                        request <= cancelledRequests.get() -> FormScores.Cancelled
+                        else -> FormScores.Late
+                    }
+                }
+            }
+        }
+        return executor.submit(task).get()
+    }
+    
+    /** D-694: withdraws every [scoreForms] call made so far. Returns at once and may be called from any thread. */
+    fun cancelScoring() {
+        val request = scoreRequests.get()
+        cancelledRequests.set(request)
+        if (available && !closed) {
+            runCatching { native.cancelScoring(request) }
+        }
+    }
+    
+    /** D-694: frees the native model but keeps the engine usable; [loadModel] brings the model back. */
+    fun unload() {
+        if (closed) {
+            return
+        }
+        executor.submit {
+            if (available) {
+                available = false
+                runCatching { native.close() }
+            }
+        }.get()
+    }
+    
+    /** D-694: the ARM level of the CPU library chosen for this phone, for the diagnostic log; also known after a failed load. */
+    fun cpuVariant(): String {
+        if (closed) {
+            return ""
+        }
+        return executor.submit(Callable {
+            runCatching { native.getCpuVariant() }.getOrDefault("")
+        }).get()
+    }
+    
     /** Returns the debug vocab sample of the loaded tokenizer (empty while unavailable). */
     fun getVocabDebug(): Array<String> {
         if (closed || !available) {
@@ -170,6 +255,16 @@ class LlamaNwpEngine(
         
         /** The plan's battery discipline (n_threads=4, §3.7). */
         const val DEFAULT_N_THREADS = 4
+        
+        /** D-694: after this time the answer is of no use any more. */
+        const val SCORE_LIMIT_MS = 300
+        
+        /** D-694: so many different forms fit into one question (`FormScorer::MAX_SEQUENCES` minus the text itself). */
+        const val MAX_FORMS = 39
+        
+        /** D-694: the first element of a native answer, see `ScoreStatus` in `app/src/main/cpp/form-scorer.h`. */
+        const val STATUS_OK = 0f
+        const val STATUS_ABORTED = 1f
         
         /**
          * Builds the engine over the real JNI bridge on its own single daemon-thread
@@ -214,6 +309,18 @@ private object RealNative : LlamaNwpEngine.Native {
     
     override fun getLastTop1Probability(): Float {
         return jni.getLastTop1Probability()
+    }
+    
+    override fun scoreForms(text: String, forms: List<String>, budgetMs: Int, request: Int): FloatArray {
+        return jni.scoreForms(text, forms.toTypedArray(), budgetMs, request)
+    }
+    
+    override fun cancelScoring(request: Int) {
+        jni.cancelScoring(request)
+    }
+    
+    override fun getCpuVariant(): String {
+        return jni.getCpuVariant()
     }
     
     override fun getVocabDebug(): Array<String> {

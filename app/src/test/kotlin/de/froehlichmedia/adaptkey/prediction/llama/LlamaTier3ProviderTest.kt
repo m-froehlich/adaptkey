@@ -54,6 +54,12 @@ class LlamaTier3ProviderTest {
             return top1Result
         }
         
+        override fun scoreForms(text: String, forms: List<String>, budgetMs: Int, request: Int): FloatArray = floatArrayOf()
+        
+        override fun cancelScoring(request: Int) = Unit
+        
+        override fun getCpuVariant(): String = "armv8.6_1"
+        
         override fun getVocabDebug(): Array<String> {
             calls.add("getVocabDebug")
             return arrayOf()

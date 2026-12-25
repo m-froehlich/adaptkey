@@ -187,12 +187,12 @@ The LLM changes chips, never committed text. Autocorrect stays independent of it
 - Desktop measurement for next words: does re-ranking the bigram chips help, and from which sentence length on? No clear
   gain means it is dropped.
 - **Gate:** 90 % of the word ends below 300 ms; at most 2 % of correct forms made
-  wrong and at least 75 % of wrong forms corrected on the unseen half. State 2026-12-25, with the article features of the
-  dictionary applied to the stored scores (adjectives between article and noun are skipped): 140 of 147 correct, 84 of 89
-  corrected (94 %), 2 of 58 made wrong. Both remaining cases follow a contraction ("ans", "ins"), which the form layer does
-  not know yet. With the contractions simulated: 142 of 147 correct, 0 of 58 made wrong, so the gate is met.
-- **Needed from the dictionary:** the contractions ("am", "im", "zum", "zur", "vom", "beim", "ins", "ans") with case, number
-  and gender. "manch", "solch" and "beide" have forms but no adjective type, so they are not recognised as determiners.
+  wrong and at least 75 % of wrong forms corrected on the unseen half. State 2026-12-25: **met.** With the
+  article features of the dictionary applied to the stored scores, without a margin: 143 of 147 correct, 85 of 89 corrected
+  (96 %), 0 of 58 made wrong. Slightly optimistic, because the missing contractions were found with these sentences.
+- **Rules for the article features** (German data of `dictionary-word-forms.md`, branch `dictionary-languages`, commit
+  4d755e0b): every reading of the word before the noun that carries a `GOV.` feature counts, whatever its part of speech.
+  Words without one ("viele", "wenige", adjectives) are skipped on the way back to the article.
 
 ### M1 — native foundation
 - Several CPU variants in one APK, chosen at runtime: armv8.0, armv8.2 and armv8.6. SVE2 is left out. About 0.9 MB per
@@ -211,6 +211,20 @@ The LLM changes chips, never committed text. Autocorrect stays independent of it
   s).
 - The crash guard stays.
 - Independent of the dictionary; the LLM stays switched off for the user until M3.
+
+**Implemented 2026-12-25**, not yet checked on a phone.
+- `form-scorer.cpp` compares the forms and is free of JNI, so the desktop test set runs against the shipped code: 348 of 377
+  nouns and 57 of 60 direct comparisons correct. Aborts hit the limit to the millisecond, and the next answer is unchanged.
+- The context is read in steps of 32 tokens. An abort keeps the finished steps, so a long line is not read anew each time.
+  Beyond 128 tokens the window is cut at multiples of 64, so that its start stays put for many words.
+- ggml builds seven ARM levels; `app/build.gradle.kts` packages three. The libraries stay inside the APK and are loaded by
+  name. The removal of `.comment` is part of CMake's link rule and thus covers every library.
+- 32-bit ARM stays one library, but now needs `libc++_shared.so` too, since the STL setting holds for both.
+- `LlmSession` loads, releases after five minutes without a question, and pauses the LLM after five late answers in a row
+  (the first answer after loading does not count).
+- **Left for M3**, because nothing in the service may load the model before that: calling `warmUp`, `release` and
+  `releaseIfIdle` from the service, the crash guard around the new questions, and the note on the model screen.
+- **Phone check:** measuring app 1.2 in `../adapt-key-bench` runs exactly these classes and libraries.
 
 ### M2 — dictionary query (delivered by the dictionary plan)
 The query exists since M2 of `dictionary-word-forms.md`: `DictionaryStore` returns `WordFormsResult`, which is one of

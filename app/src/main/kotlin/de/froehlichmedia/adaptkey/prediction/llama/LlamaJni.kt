@@ -5,7 +5,7 @@ package de.froehlichmedia.adaptkey.prediction.llama
 
 /**
  * The real JNI bridge to the `adaptkey_llm` native library (the qwen3-model-transfer
- * plan, M1): the five plan primitives over the vendored llama.cpp snapshot, declared
+ * plan, M1): the plan primitives over the vendored llama.cpp snapshot, declared
  * in `app/src/main/cpp/adaptkey-llm.cpp`.
  *
  * Exists only so [RealNative] can hold it; nothing else touches this class. The
@@ -43,6 +43,17 @@ internal class LlamaJni {
      *  confidence gate's Kotlin-facing reading (the Qwen3 echo finding): the device round
      *  tunes the native floor against the values the diagnostic lines carry. */
     external fun getLastTop1Probability(): Float
+    
+    /** D-694: scores [forms] as the next word after [text] within [budgetMs]. The first element of the answer is the status
+     *  (0 = ok, 1 = aborted, 2 = failed); only after 0 one score per form follows. */
+    external fun scoreForms(text: String, forms: Array<String>, budgetMs: Int, request: Int): FloatArray
+    
+    /** D-694: aborts [scoreForms] calls whose request number is at most [request]. The only call that may come from
+     *  another thread while one is running. */
+    external fun cancelScoring(request: Int)
+    
+    /** D-694: the ARM level of the CPU library that [loadModel] chose for this phone, for the diagnostic log. */
+    external fun getCpuVariant(): String
     
     /** Debug hook: the first vocabulary pieces of the GGUF-carried tokenizer. */
     external fun getVocabDebug(): Array<String>
