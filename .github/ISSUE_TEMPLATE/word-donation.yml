@@ -1,0 +1,55 @@
+name: Share learned words
+description: Hand in words your keyboard has learned, so that the dictionary of your language gets better.
+title: "Words for "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you! Words that many people had to teach their keyboard belong into the dictionary.
+
+        **Everything you enter here is public and stays public.** Please remove names of private persons, addresses, company secrets
+        and anything else that is nobody's business. You do not need to sort or correct the list; every word is checked before it
+        goes into the dictionary.
+
+        The app copies your selection for you: *Learned words* → the circled exclamation mark.
+  - type: input
+    id: language
+    attributes:
+      label: Language
+      placeholder: Deutsch (de)
+    validations:
+      required: true
+  - type: textarea
+    id: words
+    attributes:
+      label: Words
+      description: One word per line. Paste the list the app has copied, or write your own. Whatever follows a word (NOUN, VERB …) is its category.
+      placeholder: |
+        Balkonkraftwerk
+        umbuchen
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: remarks
+    attributes:
+      label: Remarks
+      description: "Optional. For example: word pairs that belong together, words the keyboard wrongly corrects, a special field the words come from."
+    validations:
+      required: false
+  - type: input
+    id: version
+    attributes:
+      label: App and dictionary version
+      description: Filled in by the app.
+    validations:
+      required: false
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Before you send it
+      options:
+        - label: The list contains nothing private, neither about me nor about others.
+          required: true
+        - label: The words may be published in the dictionaries of AdaptKey under the licence CC BY-SA 4.0.
+          required: true
