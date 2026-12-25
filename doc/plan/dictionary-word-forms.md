@@ -2,7 +2,7 @@
 
 **Status: OPEN — plan created 2026-12-24 (D-688). Discussed with the user in three rounds on the same day; the user's
 decisions are listed in §1. M1 (tools and format), M2 (app foundation), M4 (consumers) and M5 (procedure) are implemented, M3
-(German) but for the phone measurement; the app code is complete. M6 (the other languages) is in progress, M7 follows. Results
+(German) but for the phone measurement; the app code is complete. M6 (the other languages) has its first round for all languages, M7 follows. Results
 and open points in §5. `llm-integration.md` (planned for 1.6.0) needs M1 to M3 of this
 plan for its dictionary query.**
 
@@ -389,7 +389,7 @@ with a capital, "Cool" was a noun, "agentisch" was only OTHER.
 - Results unchanged: test set 99.2 %, quality gate and app suite passed, typing comparison one slip less repaired.
 
 **Test packs** (`dictionaries/dumps/de/adaptkey-lang-de.zip`, not committed) need a new version each time, otherwise the app
-answers "already current". The first two had 65, then 66 and 67, the latest has **68**. The version published in M7 must be higher than the last
+answers "already current". The first two had 65, then 66 to 68, the latest has **69** (calibrated frequencies). The version published in M7 must be higher than the last
 test pack, or the user's phone would refuse it.
 
 **Publication:** version, catalogue and the zip in `language-packs/` stay at 65 until M7. `DeploymentPinsTest` ties the three
@@ -430,8 +430,75 @@ brief. German is booked in M7 together with the catalogue, since `PackQualityLed
 ### M6 — the other 31 languages
 See §6.
 
+**First round for all languages, 2026-12-25.** One tool chain instead of 31 single solutions: `forms_common.json` plus a small
+`<code>/forms_config.json`, and `language_round.py <code>` for the whole round. It can be repeated at any time from the untouched
+starting dictionary.
+
+| Language | Rows before → after | Word families | Forms file | Lowered / raised | Words added | Names | Links added / changed / removed |
+|---|---|---|---|---|---|---|---|
+| az | 651,702 → 651,728 | 4,523 | 2.85 MB | – | 29 | 0 | 281 / 9077 / 218 |
+| bs | 185,506 → 188,693 | 16,309 | 0.41 MB | 21833 / 8620 | 3189 | 697 | 2094 / 2084 / 447 |
+| cs | 521,940 → 522,474 | 32,014 | 0.90 MB | 198700 / 31595 | 537 | 26032 | 1491 / 2205 / 532 |
+| da | 208,383 → 208,518 | 18,611 | 0.40 MB | 15913 / 4864 | 137 | 83 | 405 / 3591 / 807 |
+| el | 154,338 → 156,750 | 28,245 | 2.26 MB | 8192 / 10052 | 2412 | 1797 | 6663 / 1213 / 558 |
+| en | 88,820 → 88,811 | 48,455 | 0.80 MB | 24678 / 8758 | 0 | 0 | – |
+| es | 419,571 → 419,785 | 43,145 | 1.15 MB | 89164 / 19530 | 216 | 58 | 982 / 1409 / 1229 |
+| et | 301,216 → 301,237 | 5,592 | 0.59 MB | – | 25 | 220 | 802 / 4738 / 170 |
+| fi | 2,537,125 → 2,543,269 | 107,096 | 3.16 MB | 823841 / 58498 | 6150 | 2601 | 8140 / 64598 / 3402 |
+| fr | 373,700 → 374,362 | 72,296 | 1.67 MB | 94290 / 14788 | 665 | 1795 | 1281 / 1181 / 963 |
+| hr | 248,453 → 251,579 | 18,234 | 0.47 MB | 18823 / 9107 | 3129 | 945 | 2160 / 2408 / 474 |
+| hu | 985,299 → 986,301 | 34,701 | 6.38 MB | 25126 / 9647 | 1007 | 1575 | 17283 / 7694 / 418 |
+| id | 209,225 → 209,888 | 8,961 | 0.16 MB | 10260 / 5855 | 665 | 0 | 140 / 553 / 1248 |
+| it | 613,988 → 614,089 | 34,930 | 1.20 MB | 174424 / 23066 | 107 | 738 | 479 / 1469 / 1016 |
+| lt | 180,032 → 181,740 | 7,403 | 0.92 MB | 28703 / 5844 | 1709 | 331 | 2424 / 2206 / 141 |
+| lv | 150,796 → 151,052 | 7,740 | 0.30 MB | 19769 / 8323 | 258 | 165 | 468 / 16828 / 913 |
+| ms | 82,409 → 82,610 | 417 | 0.01 MB | 8321 / 2900 | 203 | 0 | 166 / 1 / 0 |
+| nb | 250,821 → 251,024 | 18,871 | 0.37 MB | 123925 / 15291 | 211 | 121 | 155 / 1736 / 653 |
+| nl | 715,368 → 715,736 | 112,902 | 2.77 MB | 199695 / 15338 | 373 | 2629 | 433 / 2968 / 998 |
+| pl | 884,720 → 886,560 | 59,784 | 2.85 MB | 256283 / 45033 | 1871 | 16505 | 6603 / 11349 / 2686 |
+| pt | 558,148 → 558,622 | 45,104 | 0.96 MB | 142747 / 12192 | 481 | 7399 | 13740 / 1243 / 529 |
+| ro | 437,905 → 438,027 | 49,662 | 1.12 MB | 28547 / 4421 | 127 | 181 | 2875 / 7700 / 1134 |
+| ru | 1,581,888 → 1,582,276 | 130,946 | 4.20 MB | 226995 / 40577 | 388 | 82294 | 2925 / 5231 / 840 |
+| sk | 184,403 → 184,597 | 9,986 | 0.31 MB | 15908 / 5768 | 196 | 1052 | 625 / 8112 / 1163 |
+| sr | 315,689 → 315,744 | 18,087 | 0.65 MB | 10849 / 10627 | 55 | 786 | 127 / 1872 / 420 |
+| sv | 521,823 → 523,329 | 46,675 | 0.95 MB | 255242 / 31245 | 1508 | 1044 | 1156 / 3329 / 610 |
+| sw | 52,979 → 53,045 | 6,063 | 0.17 MB | – | 66 | 0 | 301 / 765 / 50 |
+| tl | 53,745 → 54,505 | 2,774 | 1.03 MB | 12084 / 3203 | 761 | 0 | 1341 / 148 / 37 |
+| tr | 706,502 → 706,984 | 51,530 | 5.20 MB | 53875 / 14717 | 485 | 857 | 1306 / 17831 / 654 |
+| uk | 606,723 → 611,569 | 26,122 | 1.35 MB | 278593 / 30332 | 4846 | 52 | 10037 / 22844 / 3218 |
+| uz | 215,306 → 215,322 | 2,721 | 0.75 MB | – | 18 | 0 | 5 / 300 / 6 |
+
+The app reads all files; a query takes a few microseconds on the PC (99 % below 0.2 ms). Full suite: 2,826 tests, 0 failures. Not measured:
+on the phone, and typing in any language but German.
+
+**What the round found, besides the planned classes:**
+- **The most frequent words were missing in many dictionaries.** Norwegian had no "det, en, at, du", Croatian no "da, se, su", Lithuanian
+  no "ir, tai, bet", Malay no "yang, dan, itu", Portuguese no "do, da, no, se", Ukrainian no "я, є, має". Croatian and Bosnian also
+  lacked some 3,000 central words such as "crkva" and "policija". The cause was not looked for; presumably a filter of the first build.
+- **Frequencies were wrong** (new class Q25): furniture of Wikipedia at the top, forms generated by earlier rounds with a share of their
+  base form's frequency, everyday language far too low. Checked with German, the only language with a typing test: 7 more slips
+  repaired (207 of 402), 2 more turned into a wrong word (34), words appear after 3.53 instead of 3.60 letters.
+- **Many old links were nonsense:** Slovak "ženy" (women) to "aba", Danish "har" (has) to "brygge", Italian "è" (is) to "arrancare".
+
+**Decisions of the round:**
+- No names are added (standing decision). Existing rows that are names got their tag, so that they are capitalised.
+- Invented forms are only removed in Polish. In Ukrainian and Spanish the automatic list contained real words. The calibration takes
+  these forms out of the way anyway, since their frequency drops to nearly nothing.
+- English keeps its hand-made vocabulary, links and tags. It got word families, corrected frequencies, and lost its German leftovers.
+- A form whose function the source does not tell is stored with `UNSPEC`: it protects from autocorrect, but answers no question.
+
+**Known limits:**
+- Nobody who speaks these languages has checked them. No second independent source was used except wordfreq for the frequencies.
+- Azerbaijani, Estonian, Swahili and Uzbek have no frequencies to compare with.
+- Small sources: Malay (hardly any inflection data), Slovak, Lithuanian, Latvian, Estonian verbs, Tagalog nouns. Croatian, Bosnian and
+  Serbian verbs lack their finite forms in the source.
+- Finnish possessive forms are left out because of their number.
+- Croatian and Bosnian may have kept a few Serbian spellings, and the other way round.
+- `bigram.tsv` still has pairs with words that are not in the dictionary. `build_pack.py` leaves them out when it builds a pack.
+
 ### M7 — bundling and publication
-- Merge ledger, catalogue (version, quality, core-missing set, data level), `CREDITS.md`, zips. Checksums too if
+- Build the packs with `build_pack.py <code> <version>`. English comes with the app: raise `BUNDLED_DICTIONARY_VERSION`.
+- Merge the branch `dictionary-languages`. Then ledger, catalogue (version, quality, core-missing set, data level), `CREDITS.md`, zips. Checksums too if
   `catalog-checksum-verification.md` has landed by then.
 - Compatibility check with the installer of 1.5.48 (last F-Droid version) and 1.5.61: import of every new pack, then
   update to the new app, then the hint and the import with an equal version.

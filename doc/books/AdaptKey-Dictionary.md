@@ -100,3 +100,19 @@ user decided. Started on 2026-12-25 with the German rounds of D-688 (Dictionary 
 - The 63 casus cases of the LLM work.
 - 31 rare, mostly foreign words keep a doubtful spelling ("Such", "Vim"), because the confusables check would otherwise fail.
 - Foreign words left over from Wikipedia have not been reviewed.
+
+## All languages
+
+### 2026-12-25 — First common round (D-688)
+- **Tool:** `language_round.py <code>`; configuration in `<code>/forms_config.json`, exceptions in `round_exceptions.tsv`, added words the
+  source lacks in `extra_words.tsv`. Numbers per language are in `dictionary-word-forms.md`, M6.
+- **Sources:** Wiktionary via kaikki.org (dumps of 2026-10-30) and wordfreq 3.1.1, both CC BY-SA 4.0.
+- **German** took part with its frequencies only: test pack 69. The hand-made values stayed, since only words with a lemma link are lowered.
+- **Rules that came out of mistakes:**
+  - A word may only be removed as invented after a look at the list. The automatic rule hit real Ukrainian, Spanish and Slovak words.
+  - A small source that has the surname but not the adjective makes a name of the adjective. Names from the English edition therefore
+    count only if they are well known.
+  - "todavia" is no word but "todavía" typed fast: spellings with a more frequent accented twin are not added or raised.
+  - Croatian, Bosnian and Serbian share their sources. Region marks and the ije/e spelling decide where a word belongs.
+  - A base form far rarer than the word itself is none ("comme" is not a form of "commer").
+- **Open:** a check by native speakers; the limits listed in the plan.
