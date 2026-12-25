@@ -1,7 +1,7 @@
 # AdaptKey — Plan: LLM Integration 1.6.0 — correct casus in chips and completions
 
-**Status: OPEN, D-694 (LLM Integration), discussed with the user and agreed on 2026-12-25. M0 and M2 are done, M1 is in
-progress. The German data for M3 exist (`dictionary-word-forms.md`). This plan replaces the open rest of
+**Status: OPEN, D-694 (LLM Integration), discussed with the user and agreed on 2026-12-25. M0 to M2 are done, M3 is
+implemented and waits for the device check. The German data for M3 exist (`dictionary-word-forms.md`). This plan replaces the open rest of
 `llm-casus-engine.md` and lifts the HARD-OFF of History §690.**
 
 ## 0. Summary
@@ -127,12 +127,12 @@ Consequences and limits:
 
 - **The probe is language data.** It belongs to `LanguageRules`. A language without probe data gets no case engine;
   nothing German is hardcoded in the service.
-- **Weak masculine nouns** (der Junge, den Jungen) are not covered by the four cells, because their accusative and
-  dative singular differ from the base form. Their own forms are compared directly.
-- **Adjectives and verbs** are also compared directly (desktop: 19/20 and 14/15). This costs more per chip, so it runs
-  only for the visible chips and after the nouns.
-- **Ambiguous words** (several genders or families) change only if all readings lead to the same form.
-- **Uncertain result:** if the best cell leads by less than a margin, the base form stays. The test set sets the margin.
+- **Weak masculine nouns** (der Junge, den Jungen) have a probe word of their own (Kunde), because their accusative and
+  dative singular differ from the base form.
+- **Adjectives** have the probe word "neu" and a second question, asked only if one is among the suggestions. Verbs are left
+  out.
+- **Ambiguous words** (several genders or families) follow their most common family, unless the article rules it out.
+- **No margin:** on the test set a required lead cost more right answers than it saved. The best cell decides.
 
 ## 4. Behaviour in the keyboard
 
@@ -212,7 +212,7 @@ The LLM changes chips, never committed text. Autocorrect stays independent of it
 - The crash guard stays.
 - Independent of the dictionary; the LLM stays switched off for the user until M3.
 
-**Implemented 2026-12-25**, not yet checked on a phone.
+**Implemented 2026-12-25**, confirmed on the Pixel 9a with measuring app 1.2 the same day.
 - `form-scorer.cpp` compares the forms and is free of JNI, so the desktop test set runs against the shipped code: 348 of 377
   nouns and 57 of 60 direct comparisons correct. Aborts hit the limit to the millisecond, and the next answer is unchanged.
 - The context is read in steps of 32 tokens. An abort keeps the finished steps, so a long line is not read anew each time.
@@ -224,7 +224,12 @@ The LLM changes chips, never committed text. Autocorrect stays independent of it
   (the first answer after loading does not count).
 - **Left for M3**, because nothing in the service may load the model before that: calling `warmUp`, `release` and
   `releaseIfIdle` from the service, the crash guard around the new questions, and the note on the model screen.
-- **Phone check:** measuring app 1.2 in `../adapt-key-bench` runs exactly these classes and libraries.
+- **Phone check:** measuring app 1.2 in `../adapt-key-bench` runs exactly these classes and libraries. The phone loads
+  armv8.6_1. Word ends over all 377 sentences: median 150 ms, 90 % below 156 ms, maximum 203 ms, none late, 347 correct.
+  Loading 0.5 to 0.6 s, first answer after it 269 ms. Limit and cancellation act within 1 to 3 ms. Own RAM 170 MB with the
+  model, 64 MB after releasing it.
+- **Consequences for M3:** a jump back into a line of about 45 words takes 461 ms, more than the limit; it gets a longer
+  limit of its own. Comparing 27 forms directly takes 431 ms, so a direct question may contain only about 12 forms.
 
 ### M2 — dictionary query (delivered by the dictionary plan)
 The query exists since M2 of `dictionary-word-forms.md`: `DictionaryStore` returns `WordFormsResult`, which is one of
@@ -245,6 +250,28 @@ pilot (M3 there), including determiners with the adjective type they ask for.
   tests, `Tier3Inflection`, and the refine persistence (`lastRefinePromotions`, `lastRefineWalkToken`).
 - Log lines: case, margin, duration, reason for skipping. Never the text itself.
 - Version 1.6.0 with the first build that has the LLM switched on; device rounds count on from there (1.6.1 and so on).
+
+**Implemented 2026-12-25.** First device round the same day with 1.6.0: chips, completion and a caret dragged in the text work.
+Corrected in 1.6.1:
+- The bar flickered when the answer arrived, because the search ran again. Now only the forms of the shown words change.
+- After the cursor gesture on the space bar no word was taken up, so there were no suggestions.
+- In real typing an answer takes 230 to 330 ms instead of 150 ms, since the cores are clocked down between two words. The
+  limit at a word end is therefore 600 ms, not 300 ms.
+- The search for the whole word under the caret stays as it is (user decision).
+
+- `CasusEngine` (which form), `CasusAssistant` (when to ask), `CasusContext` (which text), wired in `AdaptKeyService`.
+- **No direct comparison any more:** one probe word per class is enough. "Kunde" tells the nominative of weak nouns from the
+  other cases, "neu" stands for all adjectives; 30 of 30 correct each on the desktop. One question has 12 forms, the second
+  one, only if an adjective is suggested, 6.
+- **The probe words of the other genders count with weight 0.15.** That solves "Ich helfe den Nachbarn", which the own probe
+  word alone misses. The weight was chosen on the test set itself, so the result is slightly optimistic.
+- `german_casus_scores.tsv` keeps the model's scores for all 437 test sentences; `CasusEngineTest` checks the choice against it
+  and must be renewed whenever model, probe words or scoring change.
+- **Verbs** are left out: their form depends on the person, not on the case.
+- **Finger-up** starts the question after the cursor gesture on the space bar. A caret dragged in the app itself reports only
+  positions, so there 250 ms of rest count instead.
+- Also removed, since nothing used it any more: the whole generating tier 3 (`Tier3Orchestrator`, prompts, parsers,
+  `LlamaTier3Provider`, family generation) and the native rollout.
 
 ### M4 — missing word families
 - For a learned word without a family the LLM compares candidate forms that the language rules build (gender via the
