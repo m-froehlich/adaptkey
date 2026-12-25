@@ -432,7 +432,9 @@ The pack's first real grammatical foundation: native Wiktionary edition (kaikki.
 source per the guide's own pre-flight rule - check the native file exists and matches the expected
 size relationship before starting), `extract_wiktionary.py`'s generic per-form extraction,
 `merge_wiktionary.py`'s median-ratio frequency calibration (noun/verb/adjective ratios from
-already-matched pairs), the collision rule (never write a form that already exists under any POS),
+already-matched pairs), the collision rule (never write a second row for a form that already exists under any
+POS - but do give the existing row its lemma link and missing tags; skipping it entirely is what left thousands of common
+forms unlinked, see Q19),
 and the per-language multi-word-form shape checks (D-447's whitespace rejection, D-441's
 pronoun-slot split, D-448's slash-recovery - each verified against real raw entries, never assumed
 to transfer). Every calibration ratio runs the mandatory sanity check; an impossible ratio is a
@@ -664,6 +666,43 @@ pass both cuts; ledger + version.txt + catalog + push per the §7c bump discipli
 whose plain-NOUN class is smaller books less work - the procedure counts, not the yield.
 Reference: de's D-610 (116,389 rows: 93,308 proven keep, 20,637 retag, 1,364 tag fixes, 112
 renames, 968 drops + 59 orphan-lemma followups; 184,223 -> 183,195 rows; bigram 78,254 -> 77,746).
+
+#### Q19 to Q24 — word families, spelling and vocabulary (D-688)
+Six classes that are worked through in one go, because they share their sources and tools. Reference: German, plan
+`dictionary-word-forms.md`, which also has all numbers. All scripts run from `dictionaries/` with `PYTHONUTF8=1`; what is
+specific to a language belongs into `<code>/forms_config.json`, never into a shared script.
+
+**Before starting:** download the dump to `dumps/<code>/` (native edition where it exists), keep a copy of `dict.tsv`, and
+record the starting values: `quality_gate.py`, `lemma_check.py`, number of rows and links. A second source must be
+independent of Wiktionary and compatible with CC BY-SA 4.0 (no NC, no ND); every source goes into `CREDITS.md`. Without a second
+source the result note says so.
+
+**Q20 — form layer (weight 5).** Write `forms_config.json` (copy the one of a related language), then `extract_forms.py <code>`
+until `extract_report.txt` drops nothing that matters: every line there is a tag the config does not explain yet. Then
+`build_forms.py <code>`. Check ten common words of each part of speech by hand against the source, including irregular ones.
+Rebuilding all forms from the patterns must give exactly the extracted ones (`quality_gate.py` checks it).
+
+**Q19 — link repair (weight 3).** `repair_links.py <code> --write` fills the lemma column from the form layer. It never
+overwrites a link that is one of several right answers. Look at a sample of the changed links before writing.
+
+**Q21 — invented forms (weight 3).** Earlier rounds generated forms by rule; some never existed ("gegreifbart"). A form goes only
+if several independent signs agree: neither source has it, no text corpus has it, and it is no compound of known words. A list
+is reviewed before anything is removed. A real rare word that is lost is worse than an invented one that stays.
+
+**Q22 — hidden readings (weight 2).** There is one row per word whatever its casing, so a frequent reading can hide another:
+base forms that are missing although their inflected forms are there, names behind common words, in German nouns behind a
+lower-case row.
+
+**Q23 — vocabulary (weight 3).** Frequent words of a second corpus that are missing. Take only words a dictionary source confirms,
+otherwise names, foreign words and typos come in. New words change autocorrect: run the confusables check afterwards.
+
+**Q24 — spelling and categories (weight 3).** Categories come from the sources, spelling from real sentences. Capitalised words
+that are no names are the typical error outside German ("Kitchen" from a title), nouns that are verbs first the German one.
+Every single correction by a user stands for a class of errors: find its cause, not just the word.
+
+**Afterwards:** `quality_gate.py`, `lemma_check.py`, `confusables_scan.py` and the app tests with `--rerun` (Gradle does not see
+changed dictionary files). Compare typing before and after with `TypingComparisonTest` where a corpus exists. The ledger is
+booked together with the catalogue when the packs are published, because `PackQualityLedgerTest` ties the two.
 
 ### Why the ledger replaced the blueprint roll-out list
 
