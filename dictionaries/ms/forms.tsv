@@ -1,0 +1,596 @@
+#forms	1
+B	
+B	PL
+B	UNSPEC
+B	NFIN
+B	UNSPEC;*RARE
+B	SPRL
+P	+:3 di+:2
+P	me+:3 di+:2
+P	men+:3 di+:2
+P	meng+:3 di+:2
+P	meny+:3 dis+:2
+P	mem+:3 di+:2
+P	men+:3 dit+:2
+P	+:3 ber+:2
+P	+:1
+P	mem+:3 dip+:2
+P	meng+:3 dik+:2
+P	+:0 +in:1
+P	+:3 me+:2 di+:2
+P	+:3 mem+:2
+P	+:3 mem+:2 di+:2
+P	+:3 meng+:2
+P	+:0 se+:2
+P	+:3 di+:2 me+:2
+P	+:3 di+kan:2
+P	+:3 me+:2
+P	+:3 men+:2
+P	+:3 meng+:2 di+:2
+P	p+:3 mem+:2
+P	+:0 je+:1
+P	+:0 re+:1
+P	+:0 ter+:5
+P	+:3 di+:2 men+:2
+P	+:3 di+:2 meng+:2
+P	+:3 di+:2 meng+:4
+P	+:3 di+i:2
+P	+:3 dimeng+:2
+P	+:3 mem+:2 ber+:2
+P	+:3 mem+:2 di+:4
+P	+:3 mem+kan:2
+P	+:3 men+:2 di+:2
+P	+:3 meng+:2 di+:4
+P	+abi:0 ora+g:1
+P	+aib:0 ora+g:1
+P	+amal:0 buti+:1
+P	+anggaru:0 e+or:1
+P	+anjing:0 +ekor:1
+P	+ateri:0 +utir:1
+P	+awar:0 kuntu+:1
+P	+bab:0 bu+h:1
+P	+buaya:0 +ekor:1
+P	+cacing:0 +ekor:1
+P	+dvokat:0 or+ng:1
+P	+ekwa:0 +untum:1
+P	+eldai:0 e+or:1
+P	+eri:0 +iji:1
+P	+erubut:0 +untum:1
+P	+filsuf:0 +orang:1
+P	+gajah:0 +ekor:1
+P	+gigi:0 +batu:1
+P	+h:0 +t:1
+P	+hli:0 or+ng:1
+P	+iti:0 ba+ang:1
+P	+kasawan:0 or+:1
+P	+lidi:0 +batang:1
+P	+liman:0 +ekor:1
+P	+ncala:0 bu+h:1
+P	+nzim:0 +k:1
+P	+p:3 he+i:2
+P	+pembuli:0 +orang:1
+P	+rekorder:0 +batang:1
+P	+singa:0 +ekor:1
+P	+siput:0 +ekor:1
+P	+telur:0 +biji:1
+P	+uret:0 +atang:1
+P	a+unika:0 eko+:1
+P	agamaw+:0 or+g:1
+P	aligat+:0 ek+:1
+P	alpa+a:0 e+or:1
+P	ang+r:0 +gus:1
+P	atas+:0 or+g:1
+P	b+lu:0 or+ng:1
+P	b+lut:0 +kor:1
+P	b+ruang:0 +kor:1
+P	b+sawan:0 or+:1
+P	bid+:0 or+g:1
+P	bili+nair:0 +rang:1
+P	budayaw+:0 or+g:1
+P	c+kul:0 bat+:1
+P	ca+l:0 +sang:1
+P	cake+a:0 pi+ing:1
+P	cendekiaw+:0 or+g:1
+P	cica+:0 e+or:1
+P	d+ang:0 ek+:1
+P	dah+:0 bat+g:1
+P	g+ila:0 ek+:1
+P	g+jet:0 bu+h:1
+P	ilmuw+:0 or+g:1
+P	im+m:0 or+ng:1
+P	ju+uaudit:0 o+ang:1
+P	ju+ubina:0 o+ang:1
+P	ju+ucakap:0 o+ang:1
+P	ju+uelektrik:0 o+ang:1
+P	ju+ufoto:0 o+ang:1
+P	ju+ujual:0 o+ang:1
+P	ju+ulatih:0 o+ang:1
+P	ju+upulih:0 o+ang:1
+P	ju+utaip:0 o+ang:1
+P	ju+uukur:0 o+ang:1
+P	jua+:0 o+ng:1
+P	juru+imasi:0 or+g:1
+P	juruki+:0 o+ng:1
+P	jurute+:0 o+ng:1
+P	juruterb+:0 or+:1
+P	juruw+:0 or+:1
+P	jutaw+:0 or+g:1
+P	k+ktus:0 b+tang:1
+P	kel+si:0 or+ng:1
+P	kl+rinet:0 b+tang:1
+P	kopiti+m:0 bu+h:1
+P	ku+ah:0 dup+cation:1
+P	kund+:0 or+:1
+P	l+mbu:0 +kor:1
+P	loro+:0 bata+:1
+P	m+k:0 or+ng:1
+P	m+sa:0 or+:1
+P	mek+ik:0 or+g:1
+P	mem+:3 dif+:2
+P	menge+:3 di+:2
+P	olah+gawan:0 o+ng:1
+P	p+:3 mem+:2 dip+:2
+P	p+deri:0 or+ng:1
+P	p+ip:0 b+tang:1
+P	p+litikus:0 +rang:1
+P	p+nji:0 hel+i:1
+P	p+sau:0 b+lah:1
+P	past+:0 +ang:1
+P	pe+akut:0 ora+g:1
+P	pe+awar:0 ora+g:1
+P	pe+curi:0 ora+g:1
+P	pe+eja:0 ora+:2
+P	pe+erima:0 ora+g:1
+P	pe+gawan:0 o+ng:1
+P	pe+jenayah:0 ora+g:1
+P	pe+unjung:0 ora+:1
+P	pe+usuh:0 o+ang:1
+P	pejal+:0 or+g:1
+P	peke+ja:0 o+ang:1
+P	pel+ut:0 or+ng:1
+P	pel+wak:0 or+ng:1
+P	pel+wat:0 or+ng:1
+P	pelari+:0 or+g:1
+P	peleti+:0 bata+:1
+P	pem+ris:0 +tang:1
+P	pembe+i:0 o+ang:1
+P	pembu+uh:0 ora+g:1
+P	pendat+:0 or+:1
+P	peny+yi:0 or+g:1
+P	ram+utan:0 +iji:1
+P	ri+:3 +:2
+P	s+:3 many+:2
+P	s+:3 meny+:2
+P	s+intis:0 or+ng:1
+P	s+rindit:0 +kor:1
+P	sati+wan:0 o+ng:1
+P	sekre+aris:0 duplica+ion:1
+P	sukarelaw+:0 or+g:1
+P	sut+ra:0 h+lai:1
+P	t+:0 taw+:1
+P	t+:3 men+:2 dit+:2
+P	t+:3 men+i:2
+P	t+sgender:0 o+g:1
+P	tuk+:0 or+:1
+P	u+taz:0 a+atizah:1
+P	ul+ma:0 or+ng:1
+P	ust+zah:0 or+ng:1
+P	usta+:0 asati+:1
+P	warg+egara:0 or+g:1
+L	dalam	25	ADJ	
+L	lihat	0	V	
+L	buat	31	V	
+L	dapat	0	V	
+L	a	55	N	PLONLY
+L	jalan	7	V	
+L	makan	0	V	
+L		40	N	PLONLY
+L	a	118	N	PLONLY
+L		53	N	PLONLY
+L	ikut	3	V	
+L	beri	14	V	
+L	b	49	N	PLONLY
+L	berikan	14	V	
+L	lalu	0	V	
+L	telefon	0	V	
+L	cari	0	V	
+L	ebabkan	4	V	
+L	bantu	5	V	
+L	panggil	0	V	
+L	lakukan	1	V	
+L	ra	103	N	PLONLY
+L	contoh	0	V	
+L	kesan	0	V	
+L	arik	6	V	
+L	dengar	0	V	
+L	arikh	162	N	PLONLY
+L	pakai	0	V	
+L	keras	0	V	
+L	balas	0	V	
+L	tengok	0	V	
+L	lawan	0	V	
+L	buka	0	V	
+L	undi	0	V	
+L	jaga	0	V	
+L	ikut	0	V	
+L	r	141	N	PLONLY
+L	jahat	8	N	PLONLY
+L	masuki	1	V	
+L	alih	7	V	
+L	atakan	10	V	
+L	bawa	0	V	
+L	fail	33	V	
+L	eman	164	V	
+L	minum	0	V	
+L	letak	0	V	
+L	cipta	2	V	
+L	n	36	N	PLONLY
+L	jawab	0	V	
+L	ang	119	N	PLONLY
+L	an	151	N	PLONLY
+L	angkat	0	V	
+L	hantar	0	V	
+L	nyatakan	1	V	
+L	r	99	N	PLONLY
+L	a	92	N	PLONLY
+L		52	N	PLONLY
+L	sahkan	122	V	
+L	e	116	N	PLONLY
+L		67	N	PLONLY
+L	belah	0	V	
+L	jawab	2	V	
+L	jalani	2	V	
+L	ipu	6	V	
+L	lahirkan	1	V	
+L	darat	20	V	
+L	tipu	0	V	
+L	aku	3	V	
+L	banjir	29	V	
+L	ang	78	N	PLONLY
+L	hukum	0	V	
+L	tangkap	0	V	
+L	jelaskan	34	V	
+L	a	168	N	PLONLY
+L	analisis	0	V	
+L	lakukan	0	V	
+L	aksa	22	V	
+L	gula	8	N	PLONLY
+L	n	135	N	PLONLY
+L	ra	106	N	PLONLY
+L	lancarkan	1	V	
+L	tanggal	18	V	
+L	karang	0	V	
+L	r	84	N	PLONLY
+L	campur	0	V	
+L	ang	166	N	PLONLY
+L	ang	107	N	PLONLY
+L	i	129	N	PLONLY
+L	erangkan	6	V	
+L	masukkan	1	V	
+L	n	37	N	PLONLY
+L	bincangkan	5	V	
+L	an	171	N	PLONLY
+L	masukkan	0	V	
+L	tanam	0	V	
+L	potong	0	V	
+L	lepaskan	0	V	
+L	ng	117	N	PLONLY
+L		65	N	PLONLY
+L	ang	150	N	PLONLY
+L	s	167	N	PLONLY
+L	lantik	0	V	
+L	an	145	N	PLONLY
+L	bayangkan	0	V	
+L	inspirasi	0	V	
+L	mengerti	0	V	
+L	dada	0	V	
+L	ng	138	N	PLONLY
+L	arkib	0	V	
+L	a	143	N	PLONLY
+L	hadap	15	V	
+L	ambung	4	V	
+L	atur	15	V	
+L	larang	12	V	
+L	persembahkan	5	V	
+L	a	125	N	PLONLY
+L	a	156	N	PLONLY
+L	an	120	N	PLONLY
+L	ganggu	3	V	
+L		44	N	PLONLY
+L	ancam	3	V	
+L	fahami	0	V	
+L	a	144	N	PLONLY
+L	e	161	N	PLONLY
+L	erti	30	V	
+L	e	77	N	PLONLY
+L	fikirkan	0	V	
+L	an	160	N	PLONLY
+L	b	41	N	PLONLY
+L	m	42	N	PLONLY
+L	pa	83	N	PLONLY
+L	capai	0	V	
+L	n	149	N	PLONLY
+L	a	126	N	PLONLY
+L	label	0	V	
+L	tonton	0	V	
+L	olah	0	V	
+L	duduki	2	V	
+L	onton	6	V	
+L	putar	7	V	
+L		66	N	PLONLY
+L	sambung	0	V	
+L	n	132	N	PLONLY
+L	alah	0	V	
+L	an	140	N	PLONLY
+L	a	128	N	PLONLY
+L	anah	22	V	
+L	n	137	N	PLONLY
+L	teliti	0	V	
+L	dorong	0	V	
+L	abid	11	N	PLONLY
+L	elan	6	V	
+L	ang	57	N	PLONLY
+L	banci	0	V	
+L	tata	0	V	
+L	li	114	N	PLONLY
+L	k	48	N	PLONLY
+L	asmara	7	V	
+L	lantas	19	V	
+L	gu	73	N	PLONLY
+L	anggur	0	V	
+L	an	74	N	PLONLY
+L	unggang	163	V	
+L	rompak	0	V	
+L	degil	16	ADJ	
+L	wajibkan	0	V	
+L	fitnah	13	V	
+L	derma	0	V	
+L	sapu	0	V	
+L	abaikan	21	V	
+L		45	N	PLONLY
+L	alak	155	V	
+L	edit	21	V	
+L	boat	7	V	
+L	eliti	6	V	
+L	reformasi	0	V	
+L	zakat	8	N	PLONLY
+L	mungkinkan	1	V	
+L	an	88	N	PLONLY
+L	a	75	N	PLONLY
+L	labur	1	V	
+L	tinju	0	V	
+L	rusuk	0	V	
+L	ancing	9	V	
+L	angkut	0	V	
+L	import	0	V	
+L	r	148	N	PLONLY
+L	n	133	N	PLONLY
+L	e	61	N	PLONLY
+L	halau	15	V	
+L	embah	4	V	
+L	gigit	0	V	
+L	kategorikan	0	V	
+L	akutkan	6	V	
+L	hisap	0	V	
+L	kaunseling	0	V	
+L	lempar	0	V	
+L	la	62	V	
+L	lap	0	V	
+L	bungkus	0	V	
+L	duga	0	V	
+L	takutkan	0	V	
+L	bintangi	5	V	
+L	a	142	N	PLONLY
+L	punyai	0	V	
+L	an	109	N	PLONLY
+L	lipat	0	V	
+L	telus	16	ADJ	
+L	an	91	N	PLONLY
+L	datar	20	V	
+L	berus	14	V	
+L	a	111	N	PLONLY
+L	b	152	N	PLONLY
+L	sambar	0	V	
+L	hadiahkan	0	V	
+L	lahirkan	0	V	
+L	ajikan	4	V	
+L	k	86	N	PLONLY
+L	lengkung	1	V	
+L	belok	13	V	
+L	gosok	0	V	
+L	hidangkan	3	V	
+L	a	169	N	PLONLY
+L	zah	170	N	PLONLY
+L	abadikan	0	V	
+L	sebabkan	0	V	
+L	pantau	0	V	
+L	lokap	0	V	
+L	eksport	0	V	
+L	lancarkan	0	V	
+L	maki	0	V	
+L	meterai	1	V	
+L	joget	7	V	
+L	ponteng	0	V	
+L	tindas	0	V	
+L	balut	0	V	
+L	korek	0	V	
+L	asarkan	9	V	
+L	r	95	N	PLONLY
+L	r	139	N	PLONLY
+L	dukung	0	V	
+L	munafik	11	N	PLONLY
+L	lek	153	V	
+L	anjung	0	V	
+L	pertuan	0	V	
+L	hitung	0	V	
+L	or	130	N	PLONLY
+L	sembah	0	V	
+L	kayuh	0	V	
+L	e	76	N	PLONLY
+L	an	85	N	PLONLY
+L	meterai	0	V	
+L	pertontonkan	5	V	
+L	n	131	N	PLONLY
+L	julang	2	V	
+L	perah	0	V	
+L	unting	4	V	
+L	endekkan	124	V	
+L	peri	18	V	
+L	erah	9	V	
+L	an	79	N	PLONLY
+L	lebarkan	12	V	
+L	elefon	6	V	
+L	perkatakan	5	V	
+L	masuki	0	V	
+L	tegur	0	V	
+L	memerang	8	N	PLONLY
+L	runut	17	V	
+L	bahas	0	V	
+L	transkrip	0	V	
+L	tonggak	0	V	
+L	ata	10	V	
+L	cekik	0	V	
+L	dermakan	0	V	
+L	bahaskan	0	V	
+L	dampak	0	V	
+L	sangkut	0	V	
+L	k	39	N	PLONLY
+L	a	90	N	PLONLY
+L	t	56	N	PLONLY
+L	contohi	2	V	
+L	perjelas	32	V	
+L	aniaya	0	V	
+L	jajah	0	V	
+L	belit	0	V	
+L	t	159	N	PLONLY
+L	huraikan	0	V	
+L	r	38	N	PLONLY
+L		63	N	PLONLY
+L	abdikan	35	V	
+L	k	47	N	PLONLY
+L	oder	0	V	
+L	r	94	N	PLONLY
+L	rehatkan	1	V	
+L	or	89	N	PLONLY
+L	r	98	N	PLONLY
+L	a	110	N	PLONLY
+L	sesali	0	V	
+L	ran	165	N	PLONLY
+L	anggur	3	V	
+L	samun	0	V	
+L	seterika	0	V	
+L	esali	4	V	
+L	urat	4	V	
+L	amuk	0	V	
+L	bayangi	0	V	
+L	bahagiakan	0	V	
+L	ang	115	N	PLONLY
+L	o	127	N	PLONLY
+L	animasikan	28	V	
+L	daki	0	V	
+L		58	N	PLONLY
+L	ra	123	N	PLONLY
+L	pancing	0	V	
+L	ang	82	N	PLONLY
+L	ang	108	N	PLONLY
+L	bundarkan	5	V	
+L	rejam	0	V	
+L	an	81	N	PLONLY
+L	jizyah	8	N	PLONLY
+L	ertikan	0	V	
+L	gosok	3	V	
+L	tangkis	0	V	
+L	rumikan	1	V	
+L	simbah	0	V	
+L	o	80	N	PLONLY
+L	ra	136	N	PLONLY
+L	duduki	0	V	
+L	permudah	5	V	
+L	label	1	V	
+L	tegah	0	V	
+L	cemeti	0	V	
+L	strim	0	V	
+L	muktamadkan	0	V	
+L	ambar	4	V	
+L	inspirasi	3	V	
+L	paut	0	V	
+L	didih	0	V	
+L	an	104	N	PLONLY
+L	ba	147	N	PLONLY
+L	pungut	0	V	
+L	perkosa	0	V	
+L	or	71	N	PLONLY
+L	cekup	0	V	
+L	iklankan	0	V	
+L	curigai	2	V	
+L	k	50	N	PLONLY
+L	an	70	N	PLONLY
+L	gembur	0	V	
+L	patuk	0	V	
+L		51	N	PLONLY
+L	alor	154	V	
+L	perap	0	V	
+L	hela	0	V	
+L	r	102	N	PLONLY
+L	a	113	N	PLONLY
+L	e	157	N	PLONLY
+L	swastakan	2	V	
+L	formalkan	0	V	
+L	ancam	0	V	
+L	r	93	N	PLONLY
+L	a	112	N	PLONLY
+L	ikir	121	V	
+L	colok	0	V	
+L		59	N	PLONLY
+L	hela	3	V	
+L	agari	9	V	
+L	ruai	24	N	PLONLY
+L	kodek	0	V	
+L	contohkan	2	V	
+L	ait	10	V	
+L	or	87	N	PLONLY
+L	r	97	N	PLONLY
+L	lamun	0	V	
+L	jengah	2	V	
+L	labuhkan	1	V	
+L	a	46	N	PLONLY
+L	tenggek	0	V	
+L	jentik	23	N	PLONLY
+L	alingkan	9	V	
+L	implementasikan	0	V	
+L	larangkan	12	V	
+L	perbaharu	0	V	
+L	abar	27	V	
+L	k	72	N	PLONLY
+L	otakan	10	V	
+L		64	N	PLONLY
+L	sakat	0	V	
+L	capati	26	V	
+L	embahkan	4	V	
+L	r	96	N	PLONLY
+L	nasionalisasikan	17	V	
+L	baharui	0	V	
+L	libat	19	V	
+L	absahkan	3	V	
+L	misalkan	0	V	
+L	plagiat	0	V	
+L	ng	146	N	PLONLY
+L	ng	134	N	PLONLY
+L	rerama	8	N	PLONLY
+L	islamkan	0	V	
+L	a	43	N	PLONLY
+L	r	101	N	PLONLY
+L	sentak	0	V	
+L	b	68	N	PLONLY
+L	r	69	N	PLONLY
+L	lancap	0	V	
+L	r	100	N	PLONLY
+L	a	60	N	PLONLY
+L	hirau	0	V	
+L	ra	105	N	PLONLY
+L	ra	158	N	PLONLY
+L	Muslim	11	PROPN	PLONLY
+L	Muslima	54	PROPN	PLONLY
+L	batang	13	V	
+L	melayukan	0	V	
+L	melayukan	1	V	

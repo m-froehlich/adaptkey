@@ -1,0 +1,6505 @@
+#forms	1
+B	
+B	3;SG
+B	UNSPEC
+B	UNSPEC;*RARE
+B	3;PL
+B	IND;PRS;1;SG
+B	SBJV;1;PL
+B	IND;PRS;1;PL
+B	IND;PRS;2;PL
+B	IND;PRS;2;SG
+B	IND;PRS;3;PL
+B	IND;PRS;3;SG
+B	NFIN;NEG
+B	SBJV;1;SG
+B	SBJV;2;PL
+B	SBJV;2;SG
+B	NEG;IND;PRS;1;PL
+B	NEG;IND;PRS;1;SG
+B	NEG;IND;PRS;2;PL
+B	NEG;IND;PRS;3;PL
+B	NEG;IND;PRS;3;SG
+B	IMP;PL
+B	1;PL
+B	NFIN
+B	IMP;SG
+B	1;SG|IND;PRS;1;SG
+B	2;PL|3;SG
+B	3;PL|3;SG
+B	PL
+B	SBJV;3;PL
+B	SBJV;3;SG
+B	NEG;IND;PRS;2;SG
+B	3;SG;*RARE
+B	2;SG|3;PL|3;SG
+B	NEG;IND;PRS;2;SG|UNSPEC
+B	3;SG|SBJV;3;SG
+B	2;SG|3;PL|3;SG|SBJV;3;PL
+B	PL;*RARE
+B	3;PL;*RARE
+B	2;PL|3;SG;*RARE
+B	3;PL;*RARE|3;SG;*RARE
+B	1;SG
+B	POS;3;SG;*RARE
+B	IMP;SG|NFIN
+B	POS;3;PL
+B	POS;3;SG
+B	2;SG|3;PL;*RARE|3;SG;*RARE
+B	3;PL|3;SG;*RARE
+B	2;SG|3;PL|3;SG;*RARE
+B	2;SG|3;PL;*RARE|3;SG;*RARE|SBJV;3;PL
+B	3;SG;*RARE|SBJV;3;SG
+B	POS;3;PL|POS;3;SG
+B	POS;1;PL
+B	POS;2;PL
+B	POS;1;SG
+B	POS;2;SG
+B	POS;3;PL;*RARE
+B	1;SG|IND;PRS;1;SG;*RARE
+B	2;SG|3;PL|3;SG;*RARE|SBJV;3;PL
+B	2;SG|3;SG
+B	NEG;IND;PRS
+B	NFIN;*RARE
+P	+:28
+P	+:0 ma+:28
+P	m+:0 wa+:28
+P	k+:0 v+:28
+P	m+:0 mi+:28
+P	+a:24 ana+a:11 a+a:1 cha+a:1 kwa+a:1 la+a:1 mwa+a:26 pa+a:1 vya+a:4 wa+a:33 ya+a:27 za+a:4 a+e:30 ham+i:18 ha+i:20 hatu+i:16 hawa+i:19 hu+a:2 hu+i:31 ku+a:23 kuto+a:12 mna+a:8 m+e:14 na+a:25 nina+a:5 ni+e:13 +eni:21 si+i:17 tuna+a:7 tu+e:6 twa+a:22 una+a:9 u+e:15 wana+a:10 wa+e:29
+P	+a:24 a+a:1 cha+a:1 kwa+a:1 la+a:1 mwa+a:26 pa+a:1 vya+a:4 wa+a:33 ya+a:27 za+a:4 a+e:30 ana+a:11 +eni:21 ha+i:20 ham+i:18 hatu+i:16 hawa+i:19 hu+a:2 hu+i:31 ku+a:23 kuto+a:12 m+e:14 mna+a:8 na+a:25 nina+a:5 ni+e:13 si+i:17 tu+e:6 tuna+a:7 twa+a:22 u+e:15 una+a:9 wa+e:29 wana+a:10
+P	+a:24 ana+a:11 a+a:1 cha+a:1 kwa+a:1 la+a:1 mwa+a:26 pa+a:1 vya+a:4 wa+a:33 ya+a:27 za+a:4 a+e:30 ham+i:18 ha+i:20 hatu+i:16 hawa+i:19 hu+a:2 hu+i:31 ku+a:23 kuto+a:12 mna+a:8 m+e:14 na+a:25 nina+a:5 ni+e:13 si+i:17 +eni:21 tuna+a:7 tu+e:6 twa+a:22 una+a:9 u+e:15 wana+a:10 wa+e:29
+P	+a:24 a+a:1 cha+a:1 kwa+a:1 la+a:1 mwa+a:26 pa+a:1 vya+a:4 wa+a:33 ya+a:27 za+a:4 a+e:30 ana+a:11 ha+i:20 ham+i:18 hatu+i:16 hawa+i:19 hu+a:2 hu+i:31 +eni:21 ku+a:23 kuto+a:12 m+e:14 mna+a:8 na+a:25 nina+a:5 ni+e:13 si+i:17 tu+e:6 tuna+a:7 twa+a:22 u+e:15 una+a:9 wa+e:29 wana+a:10
+P	m+:0 +:28
+P	M+:0 Wa+:28
+P	u+:0 +:28
+P	+a:24 a+a:1 cha+a:1 kwa+a:1 la+a:1 mwa+a:26 pa+a:1 vya+a:4 wa+a:33 ya+a:27 za+a:4 a+e:30 ana+a:11 ha+i:20 ham+i:18 hatu+i:16 hawa+i:19 hu+a:2 hu+i:31 ku+a:23 kuto+a:12 +eni:21 m+e:14 mna+a:8 na+a:25 nina+a:5 ni+e:13 si+i:17 tu+e:6 tuna+a:7 twa+a:22 u+e:15 una+a:9 wa+e:29 wana+a:10
+P	+a:24 a+a:1 cha+a:1 kwa+a:1 la+a:1 mwa+a:26 pa+a:1 vya+a:4 wa+a:33 ya+a:27 za+a:4 a+e:30 ana+a:11 +eni:21 ha+i:20 hamw+i:18 hatu+i:16 hawa+i:19 hu+a:2 hu+i:31 ku+a:23 kuto+a:12 mna+a:8 mw+e:14 na+a:25 nina+a:5 ni+e:13 si+i:17 tu+e:6 tuna+a:7 twa+a:22 u+e:15 una+a:9 wa+e:29 wana+a:10
+P	mw+:0 mi+:28
+P	+:24 a+:35 cha+:1 kwa+:1 la+:1 mwa+:26 pa+:1 vya+:4 wa+:36 ya+:27 za+:4 ana+:11 +ni:21 ha+:20 ham+:18 hatu+:16 hawa+:19 hu+:34 ku+:23 kuto+:12 m+:14 mna+:8 na+:25 nina+:5 ni+:13 si+:17 tu+:6 tuna+:7 twa+:22 u+:15 una+:9 wana+:10
+P	+a:24 ana+a:11 a+a:1 cha+a:1 kwa+a:1 la+a:1 mwa+a:26 pa+a:1 vya+a:4 wa+a:33 ya+a:27 za+a:4 a+e:30 ham+i:18 hatu+i:16 hawa+i:19 ha+i:20 hu+a:2 hu+i:31 kuto+a:12 ku+a:23 mna+a:8 m+e:14 na+a:25 nina+a:5 ni+e:13 si+i:17 tuna+a:7 tu+e:6 twa+a:22 una+a:9 u+e:15 wana+a:10 wa+e:29 +eni:21
+P	+:24 ana+:11 a+:35 cha+:1 kwa+:1 la+:1 mwa+:26 pa+:1 vya+:4 wa+:36 ya+:27 za+:4 ham+:18 ha+:20 hatu+:16 hawa+:19 hu+:34 ku+:23 kuto+:12 mna+:8 m+:14 na+:25 nina+:5 ni+:13 +ni:21 si+:17 tuna+:7 tu+:6 twa+:22 una+:9 u+:15 wana+:10
+P	+:28 ma+:28
+P	+a:24 ana+a:11 a+a:1 cha+a:1 kwa+a:1 la+a:1 mwa+a:26 pa+a:1 vya+a:4 wa+a:33 ya+a:27 za+a:4 a+e:30 hamw+i:18 ha+i:20 hatu+i:16 hawa+i:19 hu+a:2 hu+i:31 ku+a:23 kuto+a:12 mna+a:8 mw+e:14 na+a:25 nina+a:5 ni+e:13 +eni:21 si+i:17 tuna+a:7 tu+e:6 twa+a:22 una+a:9 u+e:15 wana+a:10 wa+e:29
+P	mw+:0 wa+:28
+P	+a:24 a+a:1 cha+a:1 kwa+a:1 la+a:1 mwa+a:26 pa+a:1 vya+a:4 wa+a:33 ya+a:27 za+a:4 a+e:30 +eni:21 ana+a:11 ha+i:20 hamw+i:18 hatu+i:16 hawa+i:19 hu+a:2 hu+i:31 ku+a:23 kuto+a:12 mna+a:8 mw+e:14 na+a:25 nina+a:5 ni+e:13 si+i:17 tu+e:6 tuna+a:7 twa+a:22 u+e:15 una+a:9 wa+e:29 wana+a:10
+P	+a:24 a+a:1 cha+a:1 kwa+a:1 la+a:1 mwa+a:26 pa+a:1 vya+a:4 wa+a:33 ya+a:27 za+a:4 a+e:30 ana+a:11 ha+i:20 hamw+i:18 hatu+i:16 hawa+i:19 hu+a:2 hu+i:31 +eni:21 ku+a:23 kuto+a:12 mna+a:8 mw+e:14 na+a:25 nina+a:5 ni+e:13 si+i:17 tu+e:6 tuna+a:7 twa+a:22 u+e:15 una+a:9 wa+e:29 wana+a:10
+P	+:24 a+:35 cha+:1 kwa+:1 la+:1 mwa+:26 pa+:1 vya+:4 wa+:36 ya+:27 za+:4 ana+:11 ha+:20 ham+:18 hatu+:16 hawa+:19 hu+:34 +ni:21 ku+:23 kuto+:12 m+:14 mna+:8 na+:25 nina+:5 ni+:13 si+:17 tu+:6 tuna+:7 twa+:22 u+:15 una+:9 wana+:10
+P	+:24 ana+:11 a+:35 cha+:1 kwa+:1 la+:1 mwa+:26 pa+:1 vya+:4 wa+:36 ya+:27 za+:4 ham+:18 ha+:20 hatu+:16 hawa+:19 hu+:34 ku+:23 kuto+:12 mna+:8 m+:14 na+:25 nina+:5 ni+:13 si+:17 +ni:21 tuna+:7 tu+:6 twa+:22 una+:9 u+:15 wana+:10
+P	+a:24 ana+a:11 a+a:1 cha+a:1 kwa+a:1 la+a:1 mwa+a:26 pa+a:1 vya+a:4 wa+a:33 ya+a:27 za+a:4 a+e:30 ham+i:18 hatu+i:16 ha+i:20 hawa+i:19 hu+a:2 hu+i:31 kuto+a:12 ku+a:23 mna+a:8 m+e:14 na+a:25 nina+a:5 ni+e:13 si+i:17 tuna+a:7 tu+e:6 twa+a:22 una+a:9 u+e:15 +eni:21 wana+a:10 wa+e:29
+P	ch+:0 vy+:28
+P	mu+:0 mi+:28
+P	u+:0 ma+:28
+P	mu+:0 wa+:28
+P	+:24 a+:35 cha+:1 kwa+:1 la+:1 mwa+:26 pa+:1 vya+:4 wa+:36 ya+:27 za+:4 +ni:21 ana+:11 ha+:20 hamw+:18 hatu+:16 hawa+:19 hu+:34 ku+:23 kuto+:12 mna+:8 mw+:14 na+:25 nina+:5 ni+:13 si+:17 tu+:6 tuna+:7 twa+:22 u+:15 una+:9 wana+:10
+P	+a:24 a+a:1 cha+a:1 kwa+a:1 la+a:1 mwa+a:26 pa+a:1 vya+a:4 wa+a:33 ya+a:27 za+a:4 a+e:30 ana+a:11 ha+i:20 ham+i:18 hatu+i:16 hawa+i:19 hu+a:2 hu+i:31 ku+a:23 +eni:21 kuto+a:12 m+e:14 mna+a:8 na+a:25 nina+a:5 ni+e:13 si+i:17 tu+e:6 tuna+a:7 twa+a:22 u+e:15 una+a:9 wa+e:29 wana+a:10
+P	+a:24 a+a:1 cha+a:1 kwa+a:1 la+a:1 mwa+a:26 pa+a:1 vya+a:4 wa+a:33 ya+a:27 za+a:4 a+e:30 ana+a:11 ha+i:20 ham+i:18 hatu+i:16 hawa+i:19 +eni:21 hu+a:2 hu+i:31 ku+a:23 kuto+a:12 m+e:14 mna+a:8 na+a:25 nina+a:5 ni+e:13 si+i:17 tu+e:6 tuna+a:7 twa+a:22 u+e:15 una+a:9 wa+e:29 wana+a:10
+P	+a:24 ana+a:11 a+a:1 cha+a:1 kwa+a:1 la+a:1 mwa+a:26 pa+a:1 vya+a:4 wa+a:33 ya+a:27 za+a:4 a+e:30 hamu+i:18 hatu+i:16 hawa+i:19 ha+i:20 hu+a:2 hu+i:31 kuto+a:12 ku+a:23 mna+a:8 mu+e:14 na+a:25 nina+a:5 ni+e:13 si+i:17 tuna+a:7 tu+e:6 twa+a:22 una+a:9 u+e:15 wana+a:10 wa+e:29 +eni:21
+P	w+:0 ny+:28
+P	+:0 ny+:28
+P	+a:24 a+a:1 cha+a:1 kwa+a:1 la+a:1 mwa+a:26 pa+a:1 vya+a:4 wa+a:33 ya+a:27 za+a:4 a+e:30 ana+a:11 ha+i:20 ham+i:18 +eni:21 hatu+i:16 hawa+i:19 hu+a:2 hu+i:31 ku+a:23 kuto+a:12 m+e:14 mna+a:8 na+a:25 nina+a:5 ni+e:13 si+i:17 tu+e:6 tuna+a:7 twa+a:22 u+e:15 una+a:9 wa+e:29 wana+a:10
+P	+:24 a+:35 cha+:1 kwa+:1 la+:1 mwa+:26 pa+:1 vya+:4 wa+:36 ya+:27 za+:4 ana+:11 ha+:20 ham+:18 hatu+:16 hawa+:19 +ni:21 hu+:34 ku+:23 kuto+:12 m+:14 mna+:8 na+:25 nina+:5 ni+:13 si+:17 tu+:6 tuna+:7 twa+:22 u+:15 una+:9 wana+:10
+P	+a:24 ana+a:11 a+a:1 cha+a:1 kwa+a:1 la+a:1 mwa+a:26 pa+a:1 vya+a:4 wa+a:33 ya+a:27 za+a:4 a+e:30 hamu+i:18 hatu+i:16 ha+i:20 hawa+i:19 hu+a:2 hu+i:31 kuto+a:12 ku+a:23 mna+a:8 mu+e:14 na+a:25 nina+a:5 ni+e:13 si+i:17 tuna+a:7 tu+e:6 twa+a:22 una+a:9 +eni:21 u+e:15 wana+a:10 wa+e:29
+P	+:0 ku+:23
+P	+a:24 ana+a:11 a+a:1 cha+a:1 kwa+a:1 la+a:1 mwa+a:26 pa+a:1 vya+a:4 wa+a:33 ya+a:27 za+a:4 a+e:30 ham+i:18 ha+i:20 hatu+i:16 hawa+i:19 hu+a:2 hu+i:31 kuto+a:12 ku+a:23 mna+a:8 m+e:14 na+a:25 nina+a:5 ni+e:13 si+i:17 +eni:21 tuna+a:7 tu+e:6 twa+a:22 una+a:9 u+e:15 wana+a:10 wa+e:29
+P	+a:24 ana+a:11 a+a:1 cha+a:1 kwa+a:1 la+a:1 mwa+a:26 pa+a:1 vya+a:4 wa+a:33 ya+a:27 za+a:4 a+e:30 hamu+i:18 hatu+i:16 ha+i:20 hawa+i:19 hu+a:2 hu+i:31 kuto+a:12 ku+a:23 mna+a:8 mu+e:14 na+a:25 nina+a:5 ni+e:13 si+i:17 tuna+a:7 tu+e:6 twa+a:22 +eni:21 una+a:9 u+e:15 wana+a:10 wa+e:29
+P	+:2 ki+:3 ku+:3 ma+:3 mi+:3 m+:3 pa+:3 vi+:3 wa+:3
+P	+a:24 ana+a:11 a+a:1 cha+a:1 kwa+a:1 la+a:1 mwa+a:26 pa+a:1 vya+a:4 wa+a:33 ya+a:27 za+a:4 a+e:30 hamu+i:18 hatu+i:16 ha+i:20 hawa+i:19 hu+a:2 hu+i:31 kuto+a:12 ku+a:23 mna+a:8 mu+e:14 na+a:25 nina+a:5 ni+e:13 si+i:17 tuna+a:7 tu+e:6 twa+a:22 una+a:9 u+e:15 +eni:21 wana+a:10 wa+e:29
+P	+:24 a+:35 cha+:1 kwa+:1 la+:1 mwa+:26 pa+:1 vya+:4 wa+:36 ya+:27 za+:4 ana+:11 ha+:20 ham+:18 hatu+:16 hawa+:19 hu+:34 ku+:23 kuto+:12 +ni:21 m+:14 mna+:8 na+:25 nina+:5 ni+:13 si+:17 tu+:6 tuna+:7 twa+:22 u+:15 una+:9 wana+:10
+P	+a:24 ana+a:11 a+a:1 cha+a:1 kwa+a:1 la+a:1 mwa+a:26 pa+a:1 vya+a:4 wa+a:33 ya+a:27 za+a:4 a+e:30 hamu+i:18 hatu+i:16 ha+i:20 hawa+i:19 hu+a:2 hu+i:31 kuto+a:12 ku+a:23 mna+a:8 mu+e:14 na+a:25 nina+a:5 ni+e:13 si+i:17 tuna+a:7 tu+e:6 twa+a:22 una+a:9 u+e:15 wana+a:10 +eni:21 wa+e:29
+P	Mw+:0 Wa+:28
+P	+:24 a+:35 cha+:1 kwa+:1 la+:1 mwa+:26 pa+:1 vya+:4 wa+:36 ya+:27 za+:4 ana+:11 +ni:21 ha+:20 hamw+:18 hatu+:16 hawa+:19 hu+:34 ku+:23 kuto+:12 mna+:8 mw+:14 na+:25 nina+:5 ni+:13 si+:17 tu+:6 tuna+:7 twa+:22 u+:15 una+:9 wana+:10
+P	+:24 ana+:11 wa+:36 a+:35 cha+:1 kwa+:1 la+:1 mwa+:26 pa+:1 vya+:4 ya+:27 za+:4 ham+:18 ha+:20 hatu+:16 hawa+:19 hu+:34 ku+:23 kuto+:12 mna+:8 m+:14 na+:25 nina+:5 ni+:13 +ni:21 si+:17 tuna+:7 tu+:6 twa+:22 una+:9 u+:15 wana+:10
+P	+:24 a+:35 cha+:1 kwa+:1 la+:1 mwa+:26 pa+:1 vya+:4 wa+:36 ya+:27 za+:4 ana+:11 ham+:18 ha+:20 hatu+:16 hawa+:19 hu+:34 ku+:23 kuto+:12 m+:14 mna+:8 +ni:21 na+:25 nina+:5 ni+:13 si+:17 tu+:6 tuna+:7 twa+:22 u+:15 una+:9 wana+:10
+P	+:24 ana+:11 a+:35 cha+:1 kwa+:1 la+:1 mwa+:26 pa+:1 vya+:4 ya+:27 za+:4 wa+:36 ham+:18 ha+:20 hatu+:16 hawa+:19 hu+:34 ku+:23 kuto+:12 mna+:8 m+:14 na+:25 nina+:5 ni+:13 si+:17 +ni:21 tuna+:7 tu+:6 twa+:22 una+:9 u+:15 wana+:10
+P	+a:24 a+a:1 cha+a:1 kwa+a:1 la+a:1 mwa+a:26 pa+a:1 vya+a:4 wa+a:33 ya+a:27 za+a:4 a+e:30 ana+a:11 ha+i:20 +eni:21 ham+i:18 hatu+i:16 hawa+i:19 hu+a:2 hu+i:31 ku+a:23 kuto+a:12 m+e:14 mna+a:8 na+a:25 nina+a:5 ni+e:13 si+i:17 tu+e:6 tuna+a:7 twa+a:22 u+e:15 una+a:9 wa+e:29 wana+a:10
+P	+a:24 a+a:1 cha+a:1 kwa+a:1 la+a:1 mwa+a:26 pa+a:1 vya+a:4 wa+a:33 ya+a:27 za+a:4 a+e:30 ana+a:11 ham+i:18 ha+i:20 hatu+i:16 hawa+i:19 hu+a:2 hu+i:31 ku+a:23 kuto+a:12 m+e:14 mna+a:8 +eni:21 na+a:25 nina+a:5 ni+e:13 si+i:17 tu+e:6 tuna+a:7 twa+a:22 u+e:15 una+a:9 wa+e:29 wana+a:10
+P	+a:24 a+a:1 cha+a:1 kwa+a:1 la+a:1 mwa+a:26 pa+a:1 vya+a:4 ya+a:27 za+a:4 wa+a:33 a+e:30 ana+a:11 +eni:21 ha+i:20 ham+i:18 hatu+i:16 hawa+i:19 hu+a:2 hu+i:31 ku+a:23 kuto+a:12 m+e:14 mna+a:8 na+a:25 nina+a:5 ni+e:13 si+i:17 tu+e:6 tuna+a:7 twa+a:22 u+e:15 una+a:9 wa+e:29 wana+a:10
+P	+a:24 ana+a:11 a+a:1 cha+a:1 kwa+a:1 la+a:1 mwa+a:26 pa+a:1 vya+a:4 wa+a:33 ya+a:27 za+a:4 a+e:30 ham+i:18 ha+i:20 hatu+i:16 hawa+i:19 hu+a:2 hu+i:31 ku+a:23 kuto+a:12 mna+a:8 m+e:14 na+a:25 nina+a:5 +eni:21 ni+e:13 si+i:17 tuna+a:7 tu+e:6 twa+a:22 una+a:9 u+e:15 wana+a:10 wa+e:29
+P	+:2 m+:2 ki+:3 ku+:3 ma+:3 mi+:3 pa+:3 vi+:3 wa+:3
+P	+:2 m+:2 wa+:2 ki+:2 ku+:2 ma+:2 mi+:2 pa+:2 vi+:2
+P	+:24 a+:35 cha+:1 kwa+:1 la+:1 mwa+:26 pa+:1 vya+:4 wa+:36 ya+:27 za+:4 ana+:11 ha+:20 +ni:21 ham+:18 hatu+:16 hawa+:19 hu+:34 ku+:23 kuto+:12 m+:14 mna+:8 na+:25 nina+:5 ni+:13 si+:17 tu+:6 tuna+:7 twa+:22 u+:15 una+:9 wana+:10
+P	+:24 a+:35 cha+:1 kwa+:1 la+:1 mwa+:26 pa+:1 vya+:4 wa+:36 ya+:27 za+:4 ana+:11 ha+:20 ham+:18 +ni:21 hatu+:16 hawa+:19 hu+:34 ku+:23 kuto+:12 m+:14 mna+:8 na+:25 nina+:5 ni+:13 si+:17 tu+:6 tuna+:7 twa+:22 u+:15 una+:9 wana+:10
+P	+:24 a+:35 cha+:1 kwa+:1 la+:1 mwa+:26 pa+:1 vya+:4 ya+:27 za+:4 wa+:36 ana+:11 ha+:20 ham+:18 hatu+:16 hawa+:19 hu+:34 +ni:21 ku+:23 kuto+:12 m+:14 mna+:8 na+:25 nina+:5 ni+:13 si+:17 tu+:6 tuna+:7 twa+:22 u+:15 una+:9 wana+:10
+P	+:24 ana+:11 a+:35 cha+:1 kwa+:1 la+:1 mwa+:26 pa+:1 vya+:4 wa+:36 ya+:27 za+:4 ham+:18 hatu+:16 hawa+:19 ha+:20 hu+:34 kuto+:12 ku+:23 mna+:8 m+:14 na+:25 nina+:5 ni+:13 si+:17 tuna+:7 tu+:6 twa+:22 una+:9 u+:15 wana+:10 +ni:21
+P	+:24 ana+:11 a+:35 cha+:1 kwa+:1 la+:1 mwa+:26 pa+:1 vya+:4 ya+:27 za+:4 wa+:36 ham+:18 ha+:20 hatu+:16 hawa+:19 hu+:34 ku+:23 kuto+:12 mna+:8 m+:14 na+:25 nina+:5 ni+:13 +ni:21 si+:17 tuna+:7 tu+:6 twa+:22 una+:9 u+:15 wana+:10
+P	+:24 wa+:36 a+:35 cha+:1 kwa+:1 la+:1 mwa+:26 pa+:1 vya+:4 ya+:27 za+:4 ana+:11 +ni:21 ha+:20 ham+:18 hatu+:16 hawa+:19 hu+:34 ku+:23 kuto+:12 m+:14 mna+:8 na+:25 nina+:5 ni+:13 si+:17 tu+:6 tuna+:7 twa+:22 u+:15 una+:9 wana+:10
+P	+a:24 ana+a:11 a+a:1 cha+a:1 kwa+a:1 la+a:1 mwa+a:26 pa+a:1 vya+a:4 wa+a:33 ya+a:27 za+a:4 a+e:30 ham+i:18 ha+i:20 hatu+i:16 hawa+i:19 hu+a:2 hu+i:31 kuto+a:12 ku+a:23 mna+a:8 m+e:14 na+a:25 nina+a:5 ni+e:13 si+i:17 tuna+a:7 +eni:21 tu+e:6 twa+a:22 una+a:9 u+e:15 wana+a:10 wa+e:29
+P	+a:24 ana+a:11 a+a:1 cha+a:1 kwa+a:1 la+a:1 mwa+a:26 pa+a:1 vya+a:4 ya+a:27 za+a:4 wa+a:33 a+e:30 ham+i:18 ha+i:20 hatu+i:16 hawa+i:19 hu+a:2 hu+i:31 ku+a:23 kuto+a:12 mna+a:8 m+e:14 na+a:25 nina+a:5 ni+e:13 si+i:17 +eni:21 tuna+a:7 tu+e:6 twa+a:22 una+a:9 u+e:15 wana+a:10 wa+e:29
+P	+a:24 ana+a:11 wa+a:33 a+a:1 cha+a:1 kwa+a:1 la+a:1 mwa+a:26 pa+a:1 vya+a:4 ya+a:27 za+a:4 a+e:30 ham+i:18 ha+i:20 hatu+i:16 hawa+i:19 hu+a:2 hu+i:31 ku+a:23 kuto+a:12 mna+a:8 m+e:14 na+a:25 nina+a:5 ni+e:13 +eni:21 si+i:17 tuna+a:7 tu+e:6 twa+a:22 una+a:9 u+e:15 wana+a:10 wa+e:29
+P	+:0 m+:28
+P	+:2 ki+:2 ku+:2 ma+:2 mi+:2 m+:2 pa+:2 vi+:2 wa+:2
+P	+:2 m+:2 wa+:2 ki+:3 ku+:3 ma+:3 mi+:3 pa+:3 vi+:3
+P	+:2 wa+:2 m+:2 ki+:3 ku+:3 ma+:3 mi+:3 pa+:3 vi+:3
+P	+:24 a+:35 cha+:1 kwa+:1 la+:1 mwa+:26 pa+:1 vya+:4 ya+:27 za+:4 wa+:36 ana+:11 +ni:21 ha+:20 ham+:18 hatu+:16 hawa+:19 hu+:34 ku+:23 kuto+:12 m+:14 mna+:8 na+:25 nina+:5 ni+:13 si+:17 tu+:6 tuna+:7 twa+:22 u+:15 una+:9 wana+:10
+P	+:24 a+:35 cha+:1 kwa+:1 la+:1 mwa+:26 pa+:1 vya+:4 ya+:27 za+:4 wa+:36 ana+:11 ha+:20 ham+:18 hatu+:16 hawa+:19 +ni:21 hu+:34 ku+:23 kuto+:12 m+:14 mna+:8 na+:25 nina+:5 ni+:13 si+:17 tu+:6 tuna+:7 twa+:22 u+:15 una+:9 wana+:10
+P	+:24 wa+:36 a+:35 cha+:1 kwa+:1 la+:1 mwa+:26 pa+:1 vya+:4 ya+:27 za+:4 +ni:21 ana+:11 ha+:20 hamw+:18 hatu+:16 hawa+:19 hu+:34 ku+:23 kuto+:12 mna+:8 mw+:14 na+:25 nina+:5 ni+:13 si+:17 tu+:6 tuna+:7 twa+:22 u+:15 una+:9 wana+:10
+P	+a:24 ana+a:11 a+a:1 cha+a:1 kwa+a:1 la+a:1 mwa+a:26 pa+a:1 vya+a:4 ya+a:27 za+a:4 wa+a:33 a+e:30 ham+i:18 ha+i:20 hatu+i:16 hawa+i:19 hu+a:2 hu+i:31 ku+a:23 kuto+a:12 mna+a:8 m+e:14 na+a:25 nina+a:5 ni+e:13 +eni:21 si+i:17 tuna+a:7 tu+e:6 twa+a:22 una+a:9 u+e:15 wana+a:10 wa+e:29
+P	+a:24 ana+a:11 wa+a:33 a+a:32 cha+a:32 kwa+a:32 la+a:32 mwa+a:39 pa+a:32 vya+a:38 ya+a:40 za+a:38 a+e:30 ham+i:18 ha+i:20 hatu+i:16 hawa+i:19 hu+a:2 hu+i:31 ku+a:23 kuto+a:12 mna+a:8 m+e:14 na+a:25 nina+a:5 ni+e:13 +eni:21 si+i:17 tuna+a:7 tu+e:6 twa+a:22 una+a:9 u+e:15 wana+a:10 wa+e:29
+P	+a:24 wa+a:33 a+a:32 cha+a:32 kwa+a:32 la+a:32 mwa+a:39 pa+a:32 vya+a:38 ya+a:40 za+a:38 a+e:30 ana+a:11 +eni:21 ha+i:20 hamw+i:18 hatu+i:16 hawa+i:19 hu+a:2 hu+i:31 ku+a:23 kuto+a:12 mna+a:8 mw+e:14 na+a:25 nina+a:5 ni+e:13 si+i:17 tu+e:6 tuna+a:7 twa+a:22 u+e:15 una+a:9 wa+e:29 wana+a:10
+P	+:2 m+:2 ki+:2 ku+:2 ma+:2 mi+:2 pa+:2 vi+:2 wa+:2
+P	+:2 m+:2 wa+:2 ki+:3 ku+:3 ma+:3 mi+:3 n+:3 pa+:3 vi+:3
+P	+:2 ma+:2 ki+:3 ku+:3 m+:3 mi+:3 pa+:3 vi+:3 wa+:3
+P	+:2 mi+:2 wa+:2 ma+:2 vi+:2 pa+:3 ku+:3 m+:3
+P	+:24 a+:35 cha+:32 kwa+:32 la+:32 mwa+:39 pa+:32 vya+:4 wa+:58 ya+:47 za+:4 ana+:11 ha+:20 ham+:18 hatu+:16 hawa+:19 hu+:34 +ni:21 ku+:23 kuto+:12 m+:14 mna+:8 na+:25 nina+:5 ni+:13 si+:17 tu+:6 tuna+:7 twa+:22 u+:15 una+:9 wana+:10
+P	+:24 ana+:11 a+:35 cha+:1 kwa+:1 la+:1 mwa+:26 pa+:1 vya+:4 wa+:36 ya+:27 za+:4 hamu+:18 hatu+:16 ha+:20 hawa+:19 hu+:34 kuto+:12 ku+:23 mna+:8 mu+:14 na+:25 nina+:5 ni+:13 si+:17 tuna+:7 tu+:6 twa+:22 una+:9 u+:15 +ni:21 wana+:10
+P	+:24 ana+:11 wa+:36 a+:50 cha+:32 kwa+:32 la+:32 mwa+:39 pa+:32 vya+:38 ya+:40 za+:38 ham+:18 ha+:20 hatu+:16 hawa+:19 hu+:34 ku+:23 kuto+:12 mna+:8 m+:14 na+:25 nina+:5 ni+:13 +ni:21 si+:17 tuna+:7 tu+:6 twa+:22 una+:9 u+:15 wana+:10
+P	+:24 cha+:1 kwa+:1 la+:1 mwa+:26 pa+:1 vya+:4 wa+:36 ya+:27 za+:4 a+:35 ana+:11 +ni:21 ha+:20 ham+:18 hatu+:16 hawa+:19 hu+:34 ku+:23 kuto+:12 m+:14 mna+:8 na+:25 nina+:5 ni+:13 si+:17 tu+:6 tuna+:7 twa+:22 u+:15 una+:9 wana+:10
+P	+:24 wa+:36 a+:35 cha+:1 kwa+:1 la+:1 mwa+:26 pa+:1 vya+:4 ya+:27 za+:4 ana+:11 +ni:21 ha+:20 hamw+:18 hatu+:16 hawa+:19 hu+:34 ku+:23 kuto+:12 mna+:8 mw+:14 na+:25 nina+:5 ni+:13 si+:17 tu+:6 tuna+:7 twa+:22 u+:15 una+:9 wana+:10
+P	+:24 wa+:36 a+:35 cha+:1 kwa+:1 la+:1 mwa+:26 pa+:1 vya+:4 ya+:27 za+:4 ana+:11 ha+:20 +ni:21 ham+:18 hatu+:16 hawa+:19 hu+:34 ku+:23 kuto+:12 m+:14 mna+:8 na+:25 nina+:5 ni+:13 si+:17 tu+:6 tuna+:7 twa+:22 u+:15 una+:9 wana+:10
+P	+a:24 a+a:1 cha+a:1 kwa+a:1 la+a:1 mwa+a:26 pa+a:1 vya+a:4 ya+a:27 za+a:4 wa+a:46 a+e:30 ana+a:11 +eni:21 ha+i:20 ham+i:18 hatu+i:16 hawa+i:19 hu+a:2 hu+i:31 ku+a:23 kuto+a:12 m+e:14 mna+a:8 na+a:25 nina+a:5 ni+e:13 si+i:17 tu+e:6 tuna+a:7 twa+a:22 u+e:15 una+a:9 wa+e:29 wana+a:10
+P	+a:24 a+a:1 cha+a:1 kwa+a:1 la+a:1 mwa+a:26 pa+a:1 vya+a:4 ya+a:27 za+a:4 wa+a:46 a+e:30 ana+a:11 ha+i:20 ham+i:18 hatu+i:16 hawa+i:19 hu+a:2 hu+i:31 +eni:21 ku+a:23 kuto+a:12 m+e:14 mna+a:8 na+a:25 nina+a:5 ni+e:13 si+i:17 tu+e:6 tuna+a:7 twa+a:22 u+e:15 una+a:9 wa+e:29 wana+a:10
+P	+a:24 a+a:1 cha+a:1 kwa+a:1 la+a:1 mwa+a:26 pa+a:1 vya+a:4 ya+a:27 za+a:4 wa+a:33 a+e:30 ana+a:11 ha+i:20 ham+i:18 hatu+i:16 hawa+i:19 hu+a:2 hu+i:31 ku+a:23 kuto+a:12 +eni:21 m+e:14 mna+a:8 na+a:25 nina+a:5 ni+e:13 si+i:17 tu+e:6 tuna+a:7 twa+a:22 u+e:15 una+a:9 wa+e:29 wana+a:10
+P	+a:24 ana+a:11 wa+a:33 a+a:1 cha+a:1 kwa+a:1 la+a:1 mwa+a:26 pa+a:1 vya+a:4 ya+a:27 za+a:4 a+e:30 ham+i:18 ha+i:20 hatu+i:16 hawa+i:19 hu+a:2 hu+i:31 ku+a:23 kuto+a:12 mna+a:8 m+e:14 na+a:25 nina+a:5 ni+e:13 si+i:17 +eni:21 tuna+a:7 tu+e:6 twa+a:22 una+a:9 u+e:15 wana+a:10 wa+e:29
+P	+a:24 wa+a:33 a+a:1 cha+a:1 kwa+a:1 la+a:1 mwa+a:26 pa+a:1 vya+a:4 ya+a:27 za+a:4 a+e:30 ana+a:11 +eni:21 ha+i:20 ham+i:18 hatu+i:16 hawa+i:19 hu+a:2 hu+i:31 ku+a:23 kuto+a:12 m+e:14 mna+a:8 na+a:25 nina+a:5 ni+e:13 si+i:17 tu+e:6 tuna+a:7 twa+a:22 u+e:15 una+a:9 wa+e:29 wana+a:10
+P	+a:24 wa+a:33 a+a:32 cha+a:32 kwa+a:32 la+a:32 mwa+a:39 pa+a:32 vya+a:38 ya+a:40 za+a:38 a+e:30 ana+a:11 +eni:21 ha+i:20 ham+i:18 hatu+i:16 hawa+i:19 hu+a:2 hu+i:31 ku+a:23 kuto+a:12 m+e:14 mna+a:8 na+a:25 nina+a:5 ni+e:13 si+i:17 tu+e:6 tuna+a:7 twa+a:22 u+e:15 una+a:9 wa+e:29 wana+a:10
+P	+ye:0 +ze:28
+P	K+:0 Mak+:28
+P	Mu+:0 Wa+:28
+P	ji+:0 ma+:28
+P	mw+:0 my+:28 mi+:28
+P	mw+:0 w+:28 wa+:28
+P	u+:0 +:28 ma+:28
+P	u+:0 m+:28
+P	u+:0 n+:28
+P	uw+:0 ny+:28
+P	+:0 +ye:2 +yo:2 +po:2 +o:2 +zo:2 +lo:2 +ko:2 +cho:2 +vyo:2 +mo:2
+P	+:0 ch+:2 ku+:2 l+:2 ma+:2 mu+:2 mw+:2 my+:2 ny+:2 p+:2 vy+:2 wa+:2
+P	+:0 m+:2 ji+:2 ma+:2 ki+:2 wa+:2 vi+:2 mi+:3 ku+:3 pa+:3
+P	+:0 ma+:28 m+:28
+P	+:0 mw+:2 w+:2 ch+:3 j+:3 kw+:3 m+:3 my+:3 ny+:3 p+:3 vy+:3
+P	+:0 mw+:2 w+:2 y+:2 l+:2 ch+:2 z+:2 p+:3 vy+:3 kw+:3
+P	+:0 ny+:2 ch+:2 j+:3 kw+:3 m+:3 mw+:3 my+:3 p+:3 vy+:3 wa+:3
+P	+:0 ny+:2 mw+:2 j+:2 w+:2 m+:2 ch+:2 my+:2 vy+:2 kw+:3 p+:3
+P	+:0 ny+:2 mw+:2 j+:2 w+:2 m+:2 ch+:2 my+:3 vy+:3 kw+:3 p+:3
+P	+:0 ny+:2 mw+:2 w+:2 m+:2 ch+:2 vy+:2 my+:2 j+:3 kw+:3 p+:3
+P	+:0 ny+:2 mw+:2 w+:2 m+:2 j+:2 ch+:2 my+:2 vy+:3 kw+:3 p+:3
+P	+:0 vi+:2 zi+:2 wa+:2 i+:2 u+:2 ya+:2 pa+:2 ki+:2 yu+:2 li+:2 ku+:2 m+:3
+P	+:0 vy+:2 m+:2 w+:2 nj+:2 mw+:2 j+:2 ch+:2 p+:2 kw+:3 my+:3
+P	+:0 w+:2 ny+:2 mw+:2 m+:2 j+:2 ch+:2 my+:2 vy+:3 kw+:3 p+:3
+P	+:0 y+:2 w+:2 kw+:2 z+:2 l+:2 ch+:2 mw+:2 vy+:3 p+:3
+P	+:0 y+:2 w+:2 kw+:2 z+:2 mw+:2 l+:2 vy+:2 ch+:2 p+:3
+P	+:0 y+:2 w+:2 l+:2 mw+:2 kw+:2 z+:2 ch+:2 vy+:3 p+:3
+P	+:0 y+:2 w+:2 z+:2 kw+:2 l+:2 ch+:2 vy+:2 mw+:2 p+:3
+P	+:0 y+:2 w+:2 z+:2 l+:2 ch+:2 kw+:2 vy+:2 mw+:3 p+:3
+P	+:0 y+:2 w+:2 z+:2 l+:2 kw+:2 mw+:2 ch+:2 vy+:3 p+:3
+P	+:0 y+:51 w+:51 z+:44 k+:45 vy+:44 m+:45 l+:45 ch+:45 p+:42 ny+:53 s+:52
+P	+:2 ki+:2 ku+:2 ma+:2 m+:2 mi+:2 pa+:2 vi+:2 wa+:2
+P	+:2 ki+:2 m+:2 ku+:3 ma+:3 mi+:3 pa+:3 vi+:3 wa+:3
+P	+:2 ki+:2 m+:2 ma+:2 ku+:3 mi+:3 pa+:3 vi+:3 wa+:3
+P	+:2 ki+:2 m+:2 ma+:2 mi+:2 vi+:2 wa+:3 ku+:3 pa+:3
+P	+:2 ki+:2 m+:2 wa+:2 ku+:3 ma+:3 mi+:3 pa+:3 vi+:3
+P	+:2 ki+:2 vi+:2 m+:2 d+:2 wa+:2 ku+:2 ma+:3 mi+:3 pa+:3
+P	+:2 ki+:2 wa+:2 m+:2 ma+:3 mi+:3 ku+:3 n+:3 pa+:3 vi+:3
+P	+:2 ki+:3 ku+:3 ma+:3 m+:3 mi+:3 n+:3 pa+:3 vi+:3 wa+:3
+P	+:2 ki+:3 ku+:3 ma+:3 m+:3 mi+:3 pa+:3 vi+:3 wa+:3
+P	+:2 ku+:2 m+:2 wa+:2 pa+:2 ki+:3 ma+:3 mi+:3 vi+:3
+P	+:2 m+:2 ki+:2 ku+:3 pa+:3
+P	+:2 m+:2 ki+:2 ma+:2 vi+:2 wa+:2 mi+:2 ku+:3 pa+:3
+P	+:2 m+:2 ku+:2 wa+:2 ki+:3 ma+:3 mi+:3 pa+:3 vi+:3
+P	+:2 m+:2 ma+:2 ki+:2 mi+:2 ku+:3 pa+:3 vi+:3 wa+:3
+P	+:2 m+:2 ma+:2 ki+:2 wa+:2 mi+:2 vi+:2 pa+:3 ku+:3
+P	+:2 m+:2 ma+:2 ki+:3 ku+:3 mi+:3 pa+:3 vi+:3 wa+:3
+P	+:2 m+:2 ma+:2 mi+:2 wa+:2 ki+:3 ku+:3 pa+:3 vi+:3
+P	+:2 m+:2 ma+:2 vi+:2 wa+:2 ki+:2 mi+:3 ku+:3 pa+:3
+P	+:2 m+:2 ma+:2 vi+:2 wa+:2 mi+:2 ki+:2 ku+:3 pa+:3
+P	+:2 m+:2 mi+:2 ku+:2 wa+:2 ma+:2 ki+:3 pa+:3 vi+:3
+P	+:2 m+:2 n+:2 ki+:2 wa+:2 ma+:2 vi+:2 mi+:2 ku+:3 pa+:3
+P	+:2 m+:2 pa+:2 wa+:2 ku+:3 ki+:3 ma+:3 mi+:3 vi+:3
+P	+:2 m+:2 wa+:2 ki+:2 ku+:3 ma+:3 mi+:3 pa+:3 vi+:3
+P	+:2 m+:2 wa+:2 ki+:2 vi+:3 mi+:3 ku+:3 ma+:3 pa+:3
+P	+:2 m+:2 wa+:2 pa+:2 ma+:2 ku+:2 mi+:3 ki+:3 vi+:3
+P	+:2 ma+:2 ki+:3 ku+:3 mi+:3 m+:3 n+:3 pa+:3 vi+:3 wa+:3
+P	+:2 ma+:2 m+:2 ki+:2 pa+:2 ku+:3 mi+:3 vi+:3 wa+:3
+P	+:2 ma+:2 m+:2 mi+:2 ki+:3 ku+:3 pa+:3 vi+:3 wa+:3
+P	+:2 ma+:2 m+:2 mi+:2 wa+:2 ki+:3 ku+:3 pa+:3 vi+:3
+P	+:2 ma+:2 m+:2 wa+:2 ki+:3 ku+:3 mi+:3 pa+:3 vi+:3
+P	+:2 mi+:2 wa+:2 ma+:2 vi+:2 ku+:3 m+:3 pa+:3
+P	+:2 mi+:2 wa+:2 ma+:2 vi+:3 ku+:3 m+:3 pa+:3
+P	+:2 mw+:2 ki+:2 ku+:2 ma+:2 m+:2 mi+:2 pa+:2 vi+:2 wa+:2
+P	+:2 mw+:2 wa+:2 ki+:2 ku+:3 ma+:3 mi+:3 pa+:3 vi+:3
+P	+:2 n+:2 m+:2 ki+:2 ma+:2 mi+:2 vi+:2 wa+:2 ku+:3 pa+:3
+P	+:2 n+:2 m+:2 wa+:2 ki+:2 ku+:3 ma+:3 mi+:3 pa+:3 vi+:3
+P	+:2 n+:2 ma+:2 vi+:2 m+:2 ki+:2 mi+:2 wa+:2 ku+:3 pa+:3
+P	+:2 pa+:2 m+:2 ki+:2 ku+:3
+P	+:2 pa+:2 m+:2 ki+:2 ku+:3 ma+:3 mi+:3 vi+:3 wa+:3
+P	+:2 pa+:2 n+:2 m+:2 wa+:2 ku+:2 ki+:2 ma+:2 mi+:3 vi+:3
+P	+:2 vi+:2 ma+:2 m+:2 ki+:2 wa+:2 mi+:3 pa+:3 ku+:3
+P	+:2 vi+:2 n+:2 m+:2 ma+:2 ki+:2 wa+:2 mi+:2 pa+:3 ku+:3
+P	+:2 wa+:2 ki+:3 ku+:3 ma+:3 mi+:3 m+:3 pa+:3 vi+:3
+P	+:2 wa+:2 m+:2 ki+:2 ku+:2 ma+:2 mi+:2 pa+:2 vi+:2
+P	+:2 wa+:2 ma+:2 mi+:2 vi+:2 ku+:3 m+:3 pa+:3
+P	+:2 wa+:2 mi+:2 ma+:2 vi+:2 m+:2 ku+:3 pa+:3
+P	+:2 wa+:2 pa+:2 m+:2 ma+:2 ki+:3 vi+:3 ku+:3 mi+:3
+P	+:24 a+:35 cha+:1 kwa+:1 la+:1 mwa+:26 pa+:1 vya+:4 wa+:36 ya+:27 za+:4 ana+:11 ha+:20 ham+:18 hatu+:16 hawa+:19 hu+:34 ku+:23 +ni:21 kuto+:12 m+:14 mna+:8 na+:25 nina+:5 ni+:13 si+:17 tu+:6 tuna+:7 twa+:22 u+:15 una+:9 wana+:10
+P	+:24 a+:35 cha+:1 kwa+:1 la+:1 mwa+:26 pa+:1 vya+:4 ya+:27 za+:4 wa+:36 ana+:11 ha+:20 +ni:21 ham+:18 hatu+:16 hawa+:19 hu+:34 ku+:23 kuto+:12 m+:14 mna+:8 na+:25 nina+:5 ni+:13 si+:17 tu+:6 tuna+:7 twa+:22 u+:15 una+:9 wana+:10
+P	+:24 a+:35 cha+:1 kwa+:1 la+:1 mwa+:26 pa+:1 vya+:4 ya+:27 za+:4 wa+:36 ana+:11 ha+:20 ham+:18 +ni:21 hatu+:16 hawa+:19 hu+:34 ku+:23 kuto+:12 m+:14 mna+:8 na+:25 nina+:5 ni+:13 si+:17 tu+:6 tuna+:7 twa+:22 u+:15 una+:9 wana+:10
+P	+:24 a+:35 cha+:1 kwa+:1 la+:1 mwa+:26 pa+:1 vya+:4 ya+:27 za+:4 wa+:36 ana+:11 ha+:20 ham+:18 hatu+:16 hawa+:19 hu+:34 ku+:23 kuto+:12 +ni:21 m+:14 mna+:8 na+:25 nina+:5 ni+:13 si+:17 tu+:6 tuna+:7 twa+:22 u+:15 una+:9 wana+:10
+P	+:24 a+:35 cha+:1 kwa+:1 la+:1 mwa+:26 pa+:1 vya+:4 ya+:27 za+:4 wa+:49 ana+:11 +ni:21 ha+:20 ham+:18 hatu+:16 hawa+:19 hu+:34 ku+:23 kuto+:12 m+:14 mna+:8 na+:25 nina+:5 ni+:13 si+:17 tu+:6 tuna+:7 twa+:22 u+:15 una+:9 wana+:10
+P	+:24 a+:35 cha+:1 kwa+:1 la+:1 mwa+:26 pa+:1 vya+:4 ya+:27 za+:4 wa+:49 ana+:11 ha+:20 ham+:18 hatu+:16 hawa+:19 +ni:21 hu+:34 ku+:23 kuto+:12 m+:14 mna+:8 na+:25 nina+:5 ni+:13 si+:17 tu+:6 tuna+:7 twa+:22 u+:15 una+:9 wana+:10
+P	+:24 a+:35 cha+:1 kwa+:1 la+:1 mwa+:26 pa+:1 vya+:4 ya+:27 za+:4 wa+:49 ana+:11 ha+:20 ham+:18 hatu+:16 hawa+:19 hu+:34 +ni:21 ku+:23 kuto+:12 m+:14 mna+:8 na+:25 nina+:5 ni+:13 si+:17 tu+:6 tuna+:7 twa+:22 u+:15 una+:9 wana+:10
+P	+:24 a+:35 cha+:1 kwa+:1 mwa+:26 pa+:1 vya+:4 wa+:36 ya+:27 za+:4 la+:1 ana+:11 ha+:20 ham+:18 hatu+:16 hawa+:19 hu+:34 +ni:21 ku+:23 kuto+:12 m+:14 mna+:8 nina+:5 na+:25 ni+:13 si+:17 tu+:6 tuna+:7 twa+:22 u+:15 una+:9 wana+:10
+P	+:24 a+:35 cha+:1 kwa+:1 mwa+:26 pa+:1 vya+:4 wa+:36 ya+:27 za+:4 la+:32 ana+:11 ha+:20 ham+:18 +ni:21 hatu+:16 hawa+:19 hu+:34 ku+:23 kuto+:12 m+:14 mna+:8 na+:25 nina+:5 ni+:13 si+:17 tu+:6 tuna+:7 twa+:22 u+:15 una+:9 wana+:10
+P	+:24 a+:35 wa+:36 cha+:1 kwa+:1 la+:1 mwa+:26 pa+:1 vya+:4 ya+:27 za+:4 ana+:11 ha+:20 ham+:18 hatu+:16 hawa+:19 hu+:34 +ni:21 ku+:23 kuto+:12 m+:14 mna+:8 na+:25 nina+:5 ni+:13 si+:17 tu+:6 tuna+:7 twa+:22 u+:15 una+:9 wana+:10
+P	+:24 ana+:11 a+:35 cha+:1 kwa+:1 la+:1 mwa+:26 pa+:1 vya+:4 wa+:36 ya+:27 za+:4 ham+:18 ha+:20 hatu+:16 hawa+:19 hu+:34 kuto+:12 ku+:23 mna+:8 m+:14 na+:25 nina+:5 ni+:13 si+:17 +ni:21 tuna+:7 tu+:6 twa+:22 una+:9 u+:15 wana+:10
+P	+:24 ana+:11 a+:35 cha+:1 kwa+:1 la+:1 mwa+:26 pa+:1 vya+:4 wa+:36 ya+:27 za+:4 ham+:18 ha+:20 hatu+:16 hawa+:19 hu+:34 kuto+:12 ku+:23 mna+:8 m+:14 na+:25 nina+:5 ni+:13 si+:17 tuna+:7 +ni:21 tu+:6 twa+:22 una+:9 u+:15 wana+:10
+P	+:24 ana+:11 a+:35 cha+:1 kwa+:1 la+:1 mwa+:26 pa+:1 vya+:4 wa+:36 ya+:27 za+:4 ham+:18 hatu+:16 ha+:20 hawa+:19 hu+:34 kuto+:12 ku+:23 mna+:8 m+:14 na+:25 nina+:5 ni+:13 si+:17 tuna+:7 tu+:6 twa+:22 una+:9 u+:15 +ni:21 wana+:10
+P	+:24 ana+:11 a+:35 cha+:1 kwa+:1 la+:1 mwa+:26 pa+:1 vya+:4 wa+:36 ya+:27 za+:4 hamu+:18 hatu+:16 ha+:20 hawa+:19 hu+:34 kuto+:12 ku+:23 mna+:8 mu+:14 na+:25 nina+:5 ni+:13 si+:17 tuna+:7 tu+:6 twa+:22 +ni:21 una+:9 u+:15 wana+:10
+P	+:24 ana+:11 a+:35 cha+:1 kwa+:1 la+:1 mwa+:26 pa+:1 vya+:4 wa+:36 ya+:27 za+:4 hamu+:18 hatu+:16 ha+:20 hawa+:19 hu+:34 kuto+:12 ku+:23 mna+:8 mu+:14 na+:25 nina+:5 ni+:13 si+:17 tuna+:7 tu+:6 twa+:22 una+:9 u+:15 wana+:10 +ni:21
+P	+:24 ana+:11 a+:35 cha+:1 kwa+:1 la+:1 mwa+:26 pa+:1 vya+:4 ya+:27 za+:4 wa+:49 ham+:18 ha+:20 hatu+:16 hawa+:19 hu+:34 ku+:23 kuto+:12 mna+:8 m+:14 na+:25 nina+:5 ni+:13 si+:17 +ni:21 tuna+:7 tu+:6 twa+:22 una+:9 u+:15 wana+:10
+P	+:24 ana+:11 a+:35 cha+:1 kwa+:1 la+:1 mwa+:26 pa+:1 vya+:4 ya+:27 za+:4 wa+:49 ham+:18 hatu+:16 hawa+:19 ha+:20 hu+:34 kuto+:12 ku+:23 mna+:8 m+:14 na+:25 nina+:5 ni+:13 si+:17 tuna+:7 tu+:6 twa+:22 una+:9 u+:15 wana+:10 +ni:21
+P	+:24 ana+:11 a+:35 cha+:1 kwa+:1 la+:1 mwa+:26 vya+:4 wa+:36 ya+:27 za+:4 pa+:32 ham+:18 ha+:20 hatu+:16 hawa+:19 hu+:34 ku+:23 kuto+:12 mna+:8 m+:14 na+:25 nina+:5 ni+:13 +ni:21 si+:17 tuna+:7 tu+:6 twa+:22 una+:9 u+:15 wana+:10
+P	+:24 ana+:11 cha+:1 kwa+:1 la+:1 mwa+:26 pa+:1 vya+:4 wa+:36 ya+:27 za+:4 a+:35 ham+:18 hatu+:16 hawa+:19 ha+:20 hu+:34 kuto+:12 ku+:23 mna+:8 m+:14 na+:25 nina+:5 ni+:13 si+:17 tuna+:7 tu+:6 twa+:22 una+:9 u+:15 wana+:10 +ni:21
+P	+:24 ana+:11 cha+:1 kwa+:1 la+:1 mwa+:26 pa+:1 vya+:4 ya+:27 za+:4 a+:35 wa+:36 ham+:18 ha+:20 hatu+:16 hawa+:19 hu+:34 ku+:23 kuto+:12 mna+:8 m+:14 na+:25 nina+:5 ni+:13 +ni:21 si+:17 tuna+:7 tu+:6 twa+:22 una+:9 u+:15 wana+:10
+P	+:24 ana+:11 cha+:1 kwa+:1 la+:1 pa+:1 vya+:4 wa+:36 ya+:27 za+:4 mwa+:26 a+:35 ham+:18 ha+:20 hatu+:16 hawa+:19 hu+:34 ku+:23 kuto+:12 mna+:8 m+:14 na+:25 nina+:5 ni+:13 si+:17 +ni:21 tuna+:7 tu+:6 twa+:22 una+:9 u+:15 wana+:10
+P	+:24 ana+:11 mwa+:26 a+:35 cha+:1 kwa+:1 la+:1 pa+:1 vya+:4 wa+:36 ya+:27 za+:4 ham+:18 ha+:20 hatu+:16 hawa+:19 hu+:34 ku+:23 kuto+:12 mna+:8 m+:14 na+:25 nina+:5 ni+:13 +ni:21 si+:17 tuna+:7 tu+:6 twa+:22 una+:9 u+:15 wana+:10
+P	+:24 ana+:11 wa+:36 a+:35 cha+:1 kwa+:1 la+:1 mwa+:26 pa+:1 vya+:4 ya+:27 za+:4 ham+:18 ha+:20 hatu+:16 hawa+:19 hu+:34 ku+:23 kuto+:12 mna+:8 m+:14 na+:25 nina+:5 ni+:13 si+:17 +ni:21 tuna+:7 tu+:6 twa+:22 una+:9 u+:15 wana+:10
+P	+:24 ana+:11 wa+:36 a+:35 cha+:1 kwa+:1 la+:1 mwa+:26 pa+:1 vya+:4 ya+:27 za+:4 ham+:18 ha+:20 hatu+:16 hawa+:19 hu+:34 kuto+:12 ku+:23 mna+:8 m+:14 na+:25 nina+:5 ni+:13 si+:17 +ni:21 tuna+:7 tu+:6 twa+:22 una+:9 u+:15 wana+:10
+P	+:24 ana+:11 wa+:36 a+:50 cha+:32 kwa+:32 la+:32 mwa+:39 pa+:32 vya+:38 ya+:40 za+:38 ham+:18 ha+:20 hatu+:16 hawa+:19 hu+:34 ku+:23 kuto+:12 mna+:8 m+:14 na+:25 nina+:5 ni+:13 si+:17 +ni:21 tuna+:7 tu+:6 twa+:22 una+:9 u+:15 wana+:10
+P	+:24 ana+:11 wa+:36 cha+:1 kwa+:1 la+:1 mwa+:26 pa+:1 vya+:4 ya+:27 za+:4 a+:35 ham+:18 ha+:20 hatu+:16 hawa+:19 hu+:34 ku+:23 kuto+:12 mna+:8 m+:14 na+:25 nina+:5 ni+:13 +ni:21 si+:17 tuna+:7 tu+:6 twa+:22 una+:9 u+:15 wana+:10
+P	+:24 cha+:1 kwa+:1 la+:1 mwa+:26 pa+:1 vya+:4 ya+:27 za+:4 a+:35 wa+:36 ana+:11 ham+:18 ha+:20 hatu+:16 hawa+:19 hu+:34 ku+:23 kuto+:12 m+:14 mna+:8 +ni:21 na+:25 nina+:5 ni+:13 si+:17 tu+:6 tuna+:7 twa+:22 u+:15 una+:9 wana+:10
+P	+:24 mwa+:26 cha+:1 kwa+:1 la+:1 pa+:1 vya+:4 wa+:36 ya+:27 za+:4 a+:35 ana+:11 ha+:20 ham+:18 hatu+:16 hawa+:19 +ni:21 hu+:34 ku+:23 kuto+:12 m+:14 mna+:8 na+:25 nina+:5 ni+:13 si+:17 tu+:6 tuna+:7 twa+:22 u+:15 una+:9 wana+:10
+P	+:24 mwa+:26 cha+:1 kwa+:1 la+:1 pa+:1 vya+:4 wa+:36 ya+:27 za+:4 a+:35 ana+:11 ha+:20 ham+:18 hatu+:16 hawa+:19 hu+:34 +ni:21 ku+:23 kuto+:12 m+:14 mna+:8 nina+:5 na+:25 ni+:13 si+:17 tu+:6 tuna+:7 twa+:22 u+:15 una+:9 wana+:10
+P	+:24 mwa+:26 wa+:36 cha+:1 kwa+:1 la+:1 pa+:1 vya+:4 ya+:27 za+:4 a+:35 ana+:11 ha+:20 ham+:18 hatu+:16 hawa+:19 hu+:34 +ni:21 ku+:23 kuto+:12 m+:14 mna+:8 na+:25 nina+:5 ni+:13 si+:17 tu+:6 tuna+:7 twa+:22 u+:15 una+:9 wana+:10
+P	+:24 wa+:36 a+:35 cha+:1 kwa+:1 la+:1 mwa+:26 pa+:1 vya+:4 ya+:27 za+:4 ana+:11 ha+:20 ham+:18 hatu+:16 hawa+:19 +ni:21 hu+:34 ku+:23 kuto+:12 m+:14 mna+:8 na+:25 nina+:5 ni+:13 si+:17 tu+:6 tuna+:7 twa+:22 u+:15 una+:9 wana+:10
+P	+:24 wa+:36 a+:50 cha+:32 kwa+:32 la+:32 mwa+:39 pa+:32 vya+:38 ya+:40 za+:38 ana+:11 +ni:21 ha+:20 ham+:18 hatu+:16 hawa+:19 hu+:34 ku+:23 kuto+:12 m+:14 mna+:8 na+:25 nina+:5 ni+:13 si+:17 tu+:6 tuna+:7 twa+:22 u+:15 una+:9 wana+:10
+P	+:24 wa+:36 a+:50 cha+:32 kwa+:32 la+:32 mwa+:39 pa+:32 vya+:38 ya+:40 za+:38 ana+:11 ha+:20 ham+:18 hatu+:16 hawa+:19 +ni:21 hu+:34 ku+:23 kuto+:12 m+:14 mna+:8 na+:25 nina+:5 ni+:13 si+:17 tu+:6 tuna+:7 twa+:22 u+:15 una+:9 wana+:10
+P	+:24 wa+:36 cha+:1 kwa+:1 la+:1 mwa+:26 pa+:1 vya+:4 ya+:27 za+:4 a+:35 ana+:11 ha+:20 hamw+:18 hatu+:16 hawa+:19 hu+:34 +ni:21 ku+:23 kuto+:12 mna+:8 mw+:14 na+:25 nina+:5 ni+:13 si+:17 tu+:6 tuna+:7 twa+:22 u+:15 una+:9 wana+:10
+P	+:23 i+:27 ki+:1 ku+:1 li+:1 m+:26 pa+:1 u+:59 vi+:4 wa+:4 ya+:4 zi+:4 yu+:1 a+:1 ni+:41 tu+:22
+P	+:28 ma+:37
+P	+:3 ki+:2 vi+:2 ku+:3 ma+:3 mi+:3 m+:3 pa+:3 wa+:3
+P	+:3 ki+:2 wa+:2 m+:2 ku+:3 ma+:3 mi+:3 pa+:3 vi+:3
+P	+:3 m+:2 wa+:2 ki+:3 ku+:3 ma+:3 mi+:3 pa+:3 vi+:3
+P	+:3 ma+:2 ki+:3 ku+:3 m+:3 mi+:3 n+:3 pa+:3 vi+:3 wa+:3
+P	+:3 ma+:2 wa+:2 m+:2 ki+:3 ku+:3 mi+:3 n+:3 pa+:3 vi+:3
+P	+:3 ma+:2 wa+:2 m+:2 ki+:3 ku+:3 mi+:3 pa+:3 vi+:3
+P	+:3 mw+:2 wa+:2 ki+:3 ku+:3 ma+:3 m+:3 mi+:3 pa+:3 vi+:3
+P	+:3 wa+:2 ki+:2 m+:2 pa+:3 ma+:3 mi+:3 ku+:3 vi+:3
+P	+:3 wa+:2 m+:2 ma+:3 pa+:3 ki+:3 vi+:3 mi+:3 ku+:3
+P	+Papa:28 +X:28
+P	+a:0 a+a:1 cha+a:1 kwa+a:1 la+a:1 mwa+a:26 pa+a:1 vya+a:4 wa+a:33 ya+a:27 za+a:4 a+e:30 ana+a:11 ha+i:20 ham+i:18 hatu+i:16 hawa+i:19 hu+a:2 hu+i:31 ku+a:23 kuto+a:12 +e:24 +eni:21 m+e:14 mna+a:8 na+a:25 nina+a:5 ni+e:13 si+i:17 tu+e:6 tuna+a:7 twa+a:22 u+e:15 una+a:9 wa+e:29 wana+a:10
+P	+a:0 a+a:1 cha+a:1 kwa+a:1 la+a:1 mwa+a:26 pa+a:1 vya+a:4 wa+a:33 ya+a:27 za+a:4 a+e:30 anaku+a:11 ha+i:20 ham+i:18 hatu+i:16 hawa+i:19 hu+a:2 hu+i:31 ku+a:43 ku+eni:21 kutoku+a:12 m+e:14 mnaku+a:8 na+a:41 naku+a:5 ninaku+a:5 ni+e:13 si+i:17 tu+e:6 tunaku+a:7 twa+a:22 u+e:15 unaku+a:9 wa+e:29 wanaku+a:10
+P	+a:0 a+a:1 cha+a:1 kwa+a:1 la+a:1 mwa+a:26 pa+a:1 vya+a:4 wa+a:33 ya+a:27 za+a:4 a+e:30 anaku+a:11 ha+i:20 hamw+i:18 hatu+i:16 hawa+i:19 hu+a:2 hu+i:31 kutokw+a:12 kw+a:43 kw+eni:21 mnaku+a:8 mw+e:14 na+a:41 naku+a:5 ninaku+a:5 ni+e:13 si+i:17 tu+e:6 tunaku+a:7 twa+a:22 u+e:15 unaku+a:9 wa+e:29 wanaku+a:10
+P	+a:0 a+a:1 cha+a:1 kwa+a:1 la+a:1 mwa+a:26 pa+a:1 vya+a:4 wa+a:33 ya+a:27 za+a:4 a+e:30 anakw+a:11 ha+i:20 hamw+i:18 hatu+i:16 hawa+i:19 hu+a:2 hu+i:31 kw+a:23 ku+a:43 ku+eni:21 kutoku+a:12 mnakw+a:8 mw+e:14 na+a:41 nakw+a:5 ninakw+a:5 ni+e:13 si+i:17 tu+e:6 tunakw+a:7 twa+a:22 u+e:15 unakw+a:9 wa+e:29 wanakw+a:10
+P	+a:0 a+a:1 cha+a:1 kwa+a:1 la+a:1 mwa+a:26 pa+a:1 vya+a:4 ya+a:27 za+a:4 wa+a:33 a+e:30 anakw+a:11 ha+i:20 hamw+i:18 hatu+i:16 hawa+i:19 hu+a:2 hu+i:31 kutokw+a:12 kw+a:23 mnakw+a:8 mw+e:14 na+a:41 nakw+a:5 ninakw+a:5 n+a:24 n+eni:21 ni+e:13 si+i:17 tu+e:6 tw+e:6 tunakw+a:7 twa+a:22 u+e:15 unakw+a:9 wa+e:29 wanakw+a:10
+P	+a:0 anaku+a:11 a+a:1 cha+a:1 kwa+a:1 la+a:1 mwa+a:26 pa+a:1 vya+a:4 wa+a:33 ya+a:27 za+a:4 a+e:30 ham+i:18 ha+i:20 hatu+i:16 hawa+i:19 hu+a:2 hu+i:31 ku+a:43 ku+eni:21 kutoku+a:12 mnaku+a:8 m+e:14 naku+a:5 ninaku+a:5 na+a:41 ni+e:13 si+i:17 tunaku+a:7 tu+e:6 twa+a:22 unaku+a:9 u+e:15 wanaku+a:10 wa+e:29
+P	+a:0 anaku+a:11 cha+a:1 pa+a:1 a+a:1 mwa+a:26 kwa+a:32 la+a:32 vya+a:4 wa+a:48 ya+a:47 za+a:4 a+e:30 ham+i:18 ha+i:20 hatu+i:16 hawa+i:19 hu+a:2 hu+i:31 ku+a:43 ku+eni:21 kutoku+a:12 mnaku+a:8 m+e:14 naku+a:5 ninaku+a:5 na+a:41 ni+e:13 si+i:17 tunaku+a:7 tu+e:6 twa+a:22 unaku+a:9 u+e:15 wanaku+a:10 wa+e:29
+P	+a:0 anaku+a:11 wa+a:33 a+a:1 cha+a:1 kwa+a:1 la+a:1 mwa+a:26 pa+a:1 vya+a:4 ya+a:27 za+a:4 a+e:30 ham+i:18 ha+i:20 hatu+i:16 hawa+i:19 hu+a:2 hu+i:31 ku+a:43 ku+eni:21 kutoku+a:12 mnaku+a:8 m+e:14 naku+a:5 ninaku+a:5 na+a:41 ni+e:13 si+i:17 tunaku+a:7 tu+e:6 twa+a:22 unaku+a:9 u+e:15 wanaku+a:10 wa+e:29
+P	+a:0 cha+a:1 kwa+a:1 la+a:1 mwa+a:26 pa+a:1 vya+a:4 wa+a:33 ya+a:27 za+a:4 a+a:32 a+e:30 anaku+a:11 ha+i:20 ham+i:18 hatu+i:16 hawa+i:19 hu+a:2 hu+i:31 ku+a:43 ku+eni:21 kutoku+a:12 m+e:14 mnaku+a:8 na+a:41 naku+a:5 ninaku+a:5 ni+e:13 si+i:17 tu+e:6 tunaku+a:7 twa+a:22 u+e:15 unaku+a:9 wa+e:29 wanaku+a:10
+P	+a:0 kwa+a:1 la+a:1 mwa+a:26 vya+a:4 ya+a:27 za+a:4 pa+a:1 a+a:1 wa+a:33 cha+a:32 a+e:30 anaku+a:11 ha+i:20 ham+i:18 hatu+i:16 hawa+i:19 hu+a:2 hu+i:31 ku+a:23 kutoku+a:12 m+e:14 mnaku+a:8 na+a:41 naku+a:5 ninaku+a:5 ni+e:13 n+oo:24 n+ooni:21 si+i:17 tu+e:6 tunaku+a:7 twa+a:22 u+e:15 unaku+a:9 wa+e:29 wanaku+a:10
+P	+a:0 kwa+a:1 la+a:1 mwa+a:26 vya+a:4 ya+a:27 za+a:4 pa+a:32 a+a:32 +acha:32 wa+a:46 a+e:30 anaku+a:11 ha+i:20 ham+i:18 hatu+i:16 hawa+i:19 hu+a:2 hu+i:31 ku+a:43 ku+eni:21 kutoku+a:12 m+e:14 mnaku+a:8 na+a:41 naku+a:5 ninaku+a:5 ni+e:13 si+i:17 tu+e:6 tunaku+a:7 twa+a:22 u+e:15 unaku+a:9 wa+e:29 wanaku+a:10
+P	+a:0 kwa+a:1 vya+a:4 za+a:4 wa+a:46 a+a:32 pa+a:32 +ala:32 ya+a:40 cha+a:32 mwa+a:39 a+e:30 anaku+a:11 ha+i:20 ham+i:18 hatu+i:16 hawa+i:19 hu+a:2 hu+i:31 ku+a:43 ku+eni:21 kutoku+a:12 m+e:14 mnaku+a:8 naku+a:5 ninaku+a:5 na+a:41 ni+e:13 si+i:17 tu+e:6 tunaku+a:7 twa+a:22 u+e:15 unaku+a:9 wa+e:29 wanaku+a:10
+P	+a:24 a+a:1 +acha:1 kwa+a:1 la+a:1 mwa+a:26 pa+a:1 vya+a:4 wa+a:33 ya+a:27 za+a:4 a+e:30 ana+a:11 +eni:21 ha+i:20 ham+i:18 hatu+i:16 hawa+i:19 hu+a:2 hu+i:31 ku+a:23 kuto+a:12 m+e:14 mna+a:8 na+a:25 nina+a:5 ni+e:13 si+i:17 tu+e:6 tuna+a:7 twa+a:22 u+e:15 una+a:9 wa+e:29 wana+a:10
+P	+a:24 a+a:1 cha+a:1 +kwaa:1 la+a:1 mwa+a:26 pa+a:1 vya+a:4 wa+a:33 ya+a:27 za+a:4 a+e:30 ana+a:11 ha+i:20 ham+i:18 hatu+i:16 hawa+i:19 hu+a:2 hu+i:31 ku+a:23 kuto+a:12 +eni:21 m+e:14 mna+a:8 na+a:25 nina+a:5 ni+e:13 si+i:17 tu+e:6 tuna+a:7 twa+a:22 u+e:15 una+a:9 wa+e:29 wana+a:10
+P	+a:24 a+a:1 cha+a:1 kwa+a:1 +ala:1 mwa+a:26 pa+a:1 vya+a:4 wa+a:33 ya+a:27 za+a:4 a+e:30 ana+a:11 ha+i:20 ham+i:18 hatu+i:16 hawa+i:19 hu+a:2 hu+i:31 ku+a:23 kuto+a:12 +eni:21 m+e:14 mna+a:8 na+a:25 nina+a:5 ni+e:13 si+i:17 tu+e:6 tuna+a:7 twa+a:22 u+e:15 una+a:9 wa+e:29 wana+a:10
+P	+a:24 a+a:1 cha+a:1 kwa+a:1 la+a:1 mwa+a:26 pa+a:1 vya+a:4 wa+a:33 ya+a:27 za+a:4 a+e:30 +eni:21 ana+a:11 ha+i:20 h+amwi:18 hatu+i:16 hawa+i:19 hu+a:2 hu+i:31 ku+a:23 kuto+a:12 mna+a:8 mw+e:14 na+a:25 nina+a:5 ni+e:13 si+i:17 tu+e:6 tuna+a:7 twa+a:22 u+e:15 una+a:9 wa+e:29 wana+a:10
+P	+a:24 a+a:1 cha+a:1 kwa+a:1 la+a:1 mwa+a:26 pa+a:1 vya+a:4 wa+a:33 ya+a:27 za+a:4 a+e:30 +eni:21 ana+a:11 ha+i:20 h+wami:18 hatu+i:16 hawa+i:19 hu+a:2 hu+i:31 ku+a:23 kuto+a:12 mna+a:8 mw+e:14 na+a:25 nina+a:5 ni+e:13 si+i:17 tu+e:6 tuna+a:7 twa+a:22 u+e:15 una+a:9 wa+e:29 wana+a:10
+P	+a:24 a+a:1 cha+a:1 kwa+a:1 la+a:1 mwa+a:26 pa+a:1 vya+a:4 wa+a:33 ya+a:27 za+a:4 a+e:30 +eni:21 ana+a:11 ha+i:20 hamw+i:18 hatu+i:16 hawa+i:19 hu+a:2 hu+i:31 kw+a:23 ku+a:61 kuto+a:12 mna+a:8 mw+e:14 na+a:25 nina+a:5 ni+e:13 si+i:17 tu+e:6 tuna+a:7 twa+a:22 u+e:15 una+a:9 wa+e:29 wana+a:10
+P	+a:24 a+a:1 cha+a:1 kwa+a:1 la+a:1 mwa+a:26 pa+a:1 vya+a:4 wa+a:33 ya+a:27 za+a:4 a+e:30 ana+a:11 ha+i:20 +eni:21 +hami:18 hatu+i:16 hawa+i:19 hu+a:2 hu+i:31 ku+a:23 kuto+a:12 m+e:14 mna+a:8 na+a:25 nina+a:5 ni+e:13 si+i:17 tu+e:6 tuna+a:7 twa+a:22 u+e:15 una+a:9 wa+e:29 wana+a:10
+P	+a:24 a+a:1 cha+a:1 kwa+a:1 la+a:1 mwa+a:26 pa+a:1 vya+a:4 wa+a:33 ya+a:27 za+a:4 a+e:30 ana+a:11 ha+i:20 ham+i:18 +eni:21 +uhati:16 hawa+i:19 hu+a:2 hu+i:31 ku+a:23 kuto+a:12 m+e:14 mna+a:8 na+a:25 nina+a:5 ni+e:13 si+i:17 tu+e:6 tuna+a:7 twa+a:22 u+e:15 una+a:9 wa+e:29 wana+a:10
+P	+a:24 a+a:1 cha+a:1 kwa+a:1 la+a:1 mwa+a:26 pa+a:1 vya+a:4 wa+a:33 ya+a:27 za+a:4 a+e:30 ana+a:11 ha+i:20 ham+i:18 hatu+i:16 hawa+i:19 hu+a:2 hu+i:31 +eni:21 +kua:23 +tokua:12 m+e:14 mna+a:8 na+a:25 nina+a:5 ni+e:13 si+i:17 tu+e:6 tuna+a:7 twa+a:22 u+e:15 una+a:9 wa+e:29 wana+a:10
+P	+a:24 a+a:1 cha+a:1 kwa+a:1 la+a:1 mwa+a:26 pa+a:1 vya+a:4 wa+a:33 ya+a:27 za+a:4 a+e:30 ana+a:11 ha+i:20 ham+i:18 hatu+i:16 hawa+i:19 hu+a:2 hu+i:31 +eni:21 ku+a:23 kuto+a:12 m+e:14 mna+a:8 nina+a:5 na+a:57 ni+e:13 si+i:17 tu+e:6 tuna+a:7 twa+a:22 u+e:15 una+a:9 wa+e:29 wana+a:10
+P	+a:24 a+a:1 cha+a:1 kwa+a:1 la+a:1 mwa+a:26 pa+a:1 vya+a:4 wa+a:33 ya+a:27 za+a:4 a+e:30 ana+a:11 ha+i:20 ham+i:18 hatu+i:16 hawa+i:19 hu+a:2 hu+i:31 ku+a:23 +eni:21 +okuta:12 m+e:14 mna+a:8 na+a:25 nina+a:5 ni+e:13 si+i:17 tu+e:6 tuna+a:7 twa+a:22 u+e:15 una+a:9 wa+e:29 wana+a:10
+P	+a:24 a+a:1 cha+a:1 kwa+a:1 la+a:1 mwa+a:26 pa+a:1 vya+a:4 wa+a:33 ya+a:27 za+a:4 a+e:30 w+a:24 +eni:21 w+eni:21 ana+a:11 ha+i:20 hamw+i:18 hatu+i:16 hawa+i:19 hu+a:2 hu+i:31 ku+a:23 kuto+a:12 mna+a:8 mw+e:14 na+a:25 nina+a:5 ni+e:13 si+i:17 tu+e:6 tuna+a:7 twa+a:22 u+e:15 una+a:9 wa+e:29 wana+a:10
+P	+a:24 a+a:1 cha+a:1 kwa+a:1 la+a:1 mwa+a:26 pa+a:1 vya+a:4 wa+a:33 za+a:4 ya+a:40 a+e:30 ana+a:11 ha+i:20 ham+i:18 hatu+i:16 hawa+i:19 hu+a:2 hu+i:31 ku+a:23 kuto+a:12 +eni:21 m+e:14 mna+a:8 na+a:25 nina+a:5 ni+e:13 si+i:17 tu+e:6 tuna+a:7 twa+a:22 u+e:15 una+a:9 wa+e:29 wana+a:10
+P	+a:24 a+a:1 cha+a:1 kwa+a:1 la+a:1 mwa+a:26 pa+a:1 vya+a:4 ya+a:27 za+a:4 wa+a:33 a+e:30 ana+a:11 ha+i:20 ham+i:18 hatu+i:16 hawa+i:19 hu+a:2 hu+i:31 +eni:21 ku+a:23 kuto+a:12 m+e:14 mna+a:8 na+a:25 nina+a:5 ni+e:13 si+i:17 tu+e:6 tuna+a:7 twa+a:22 u+e:15 una+a:9 wa+e:29 wana+a:10
+P	+a:24 a+a:1 cha+a:1 kwa+a:1 la+a:1 mwa+a:26 pa+a:1 vya+a:4 ya+a:27 za+a:4 wa+a:33 a+e:30 ana+a:11 ha+i:20 ham+i:18 hatu+i:16 hawa+i:19 hu+a:2 hu+i:31 ku+a:23 +eni:21 kuto+a:12 m+e:14 mna+a:8 na+a:25 nina+a:5 ni+e:13 si+i:17 tu+e:6 tuna+a:7 twa+a:22 u+e:15 una+a:9 wa+e:29 wana+a:10
+P	+a:24 a+a:1 cha+a:1 kwa+a:1 la+a:1 mwa+a:26 pa+a:1 vya+a:4 za+a:4 wa+a:33 ya+a:27 a+e:30 ana+a:11 +eni:21 ha+i:20 ham+i:18 hatu+i:16 hawa+i:19 hu+a:2 hu+i:31 ku+a:23 kuto+a:12 m+e:14 mna+a:8 na+a:25 nina+a:5 ni+e:13 si+i:17 tu+e:6 tuna+a:7 twa+a:22 u+e:15 una+a:9 wa+e:29 wana+a:10
+P	+a:24 a+a:1 cha+a:1 kwa+a:1 mwa+a:26 pa+a:1 vya+a:4 wa+a:33 ya+a:27 za+a:4 la+a:1 a+e:30 ana+a:11 ha+i:20 ham+i:18 hatu+i:16 hawa+i:19 hu+a:2 hu+i:31 ku+a:23 kuto+a:12 +eni:21 m+e:14 mna+a:8 na+a:25 nina+a:5 ni+e:13 si+i:17 tu+e:6 tuna+a:7 twa+a:22 u+e:15 una+a:9 wa+e:29 wana+a:10
+P	+a:24 a+a:1 wa+a:33 cha+a:1 kwa+a:1 la+a:1 mwa+a:26 pa+a:1 vya+a:4 za+a:4 ya+a:27 a+e:30 ana+a:11 ha+i:20 ham+i:18 hatu+i:16 hawa+i:19 hu+a:2 hu+i:31 +eni:21 ku+a:23 kuto+a:12 m+e:14 mna+a:8 na+a:25 nina+a:5 ni+e:13 si+i:17 tu+e:6 tuna+a:7 twa+a:22 u+e:15 una+a:9 wa+e:29 wana+a:10
+P	+a:24 ana+a:11 a+a:1 cha+a:1 kwa+a:1 la+a:1 mwa+a:26 +apa:1 vya+a:4 wa+a:33 ya+a:27 za+a:4 a+e:30 ham+i:18 ha+i:20 hatu+i:16 hawa+i:19 hu+a:2 hu+i:31 ku+a:23 kuto+a:12 mna+a:8 m+e:14 na+a:25 nina+a:5 ni+e:13 +eni:21 si+i:17 tuna+a:7 tu+e:6 twa+a:22 una+a:9 u+e:15 wana+a:10 wa+e:29
+P	+a:24 ana+a:11 a+a:1 cha+a:1 kwa+a:1 la+a:1 mwa+a:26 +paa:1 vya+a:4 wa+a:33 ya+a:27 za+a:4 a+e:30 ham+i:18 ha+i:20 hatu+i:16 hawa+i:19 hu+a:2 hu+i:31 ku+a:23 kuto+a:12 mna+a:8 m+e:14 na+a:25 nina+a:5 ni+e:13 +eni:21 si+i:17 tuna+a:7 tu+e:6 twa+a:22 una+a:9 u+e:15 wana+a:10 wa+e:29
+P	+a:24 ana+a:11 a+a:1 cha+a:1 kwa+a:1 la+a:1 mwa+a:26 pa+a:1 vya+a:4 wa+a:33 ya+a:27 +zaa:4 a+e:30 ham+i:18 hatu+i:16 hawa+i:19 ha+i:20 hu+a:2 hu+i:31 kuto+a:12 ku+a:23 mna+a:8 m+e:14 na+a:25 nina+a:5 ni+e:13 si+i:17 tuna+a:7 tu+e:6 twa+a:22 una+a:9 u+e:15 wana+a:10 wa+e:29 +eni:21
+P	+a:24 ana+a:11 a+a:1 cha+a:1 kwa+a:1 la+a:1 mwa+a:26 pa+a:1 vya+a:4 wa+a:33 ya+a:27 za+a:4 a+e:30 ham+i:18 ha+i:20 ha+tui:16 hawa+i:19 hu+a:2 hu+i:31 kuto+a:12 ku+a:23 mna+a:8 m+e:14 na+a:25 nina+a:5 ni+e:13 si+i:17 +eni:21 +natua:7 +tue:6 twa+a:22 una+a:9 u+e:15 wana+a:10 wa+e:29
+P	+a:24 ana+a:11 a+a:1 cha+a:1 kwa+a:1 la+a:1 mwa+a:26 pa+a:1 vya+a:4 wa+a:33 ya+a:27 za+a:4 a+e:30 ham+i:18 ha+i:20 hatu+i:16 hawa+i:19 hu+a:2 hu+i:31 kuto+a:12 ku+a:23 mna+a:8 m+e:14 na+a:25 nina+a:5 ni+e:13 si+i:17 +atuna:7 +eni:21 tu+e:6 twa+a:22 una+a:9 u+e:15 wana+a:10 wa+e:29
+P	+a:24 ana+a:11 a+a:1 cha+a:1 kwa+a:1 la+a:1 mwa+a:26 pa+a:1 vya+a:4 wa+a:33 ya+a:27 za+a:4 a+e:30 ham+i:18 hatu+i:16 ha+i:20 hawa+i:19 hu+a:2 hu+i:31 kuto+a:12 ku+a:23 mna+a:8 m+e:14 na+a:25 nina+a:5 ni+e:13 si+i:17 tuna+a:7 tu+e:6 +eni:21 +twaa:22 una+a:9 u+e:15 wana+a:10 wa+e:29
+P	+a:24 ana+a:11 a+a:1 cha+a:1 kwa+a:1 la+a:1 mwa+a:26 pa+a:1 vya+a:4 wa+a:33 ya+a:27 za+a:4 a+e:30 ham+i:18 hatu+i:16 ha+i:20 hawa+i:19 hu+a:2 hu+i:31 kuto+a:12 ku+a:23 mna+a:8 m+e:14 na+a:25 nina+a:5 ni+e:13 si+i:17 tuna+a:7 tu+e:6 +eni:21 twa+a:22 una+a:9 u+e:15 wana+a:10 wa+e:29
+P	+a:24 ana+a:11 a+a:1 cha+a:1 kwa+a:1 la+a:1 mwa+a:26 pa+a:1 vya+a:4 wa+a:33 ya+a:27 za+a:4 a+e:30 hamw+i:18 ha+i:20 hatu+i:16 hawa+i:19 hu+a:2 hu+i:31 ku+a:23 kut+oa:12 mna+a:8 mw+e:14 na+a:25 nina+a:5 ni+e:13 +eni:21 si+i:17 tuna+a:7 tu+e:6 twa+a:22 una+a:9 u+e:15 wana+a:10 wa+e:29
+P	+a:24 ana+a:11 a+a:1 cha+a:1 kwa+a:1 la+a:1 mwa+a:26 pa+a:1 vya+a:4 wa+a:33 ya+a:27 za+a:4 a+e:30 hamw+i:18 ha+i:20 hatu+i:16 hawa+i:19 hu+a:2 hu+i:31 ku+a:23 kuto+a:12 mna+a:8 mw+e:14 nina+a:5 na+a:25 ni+e:13 +eni:21 si+i:17 tuna+a:7 tu+e:6 twa+a:22 una+a:9 u+e:15 wana+a:10 wa+e:29
+P	+a:24 ana+a:11 a+a:1 cha+a:1 kwa+a:1 la+a:1 mwa+a:26 pa+a:1 vya+a:4 wa+a:33 za+a:4 ya+a:27 a+e:30 ham+i:18 ha+i:20 hatu+i:16 hawa+i:19 hu+a:2 hu+i:31 ku+a:23 kuto+a:12 mna+a:8 m+e:14 na+a:25 nina+a:5 ni+e:13 +eni:21 si+i:17 tuna+a:7 tu+e:6 twa+a:22 una+a:9 u+e:15 wana+a:10 wa+e:29
+P	+a:24 ana+a:11 a+a:1 cha+a:1 kwa+a:1 la+a:1 mwa+a:26 pa+a:1 vya+a:4 ya+a:27 za+a:4 wa+a:46 a+e:30 ham+i:18 ha+i:20 hatu+i:16 hawa+i:19 hu+a:2 hu+i:31 ku+a:23 kuto+a:12 mna+a:8 m+e:14 na+a:25 nina+a:5 ni+e:13 si+i:17 +eni:21 tuna+a:7 tu+e:6 twa+a:22 una+a:9 u+e:15 wana+a:10 wa+e:29
+P	+a:24 ana+a:11 a+a:1 cha+a:1 kwa+a:1 la+a:1 mwa+a:26 pa+a:1 vya+a:4 ya+a:27 za+a:4 wa+a:46 a+e:30 ham+i:18 ha+i:20 hatu+i:16 hawa+i:19 hu+a:2 hu+i:31 ku+a:23 kuto+a:12 mna+a:8 m+e:14 nina+a:5 na+a:25 ni+e:13 si+i:17 +eni:21 tuna+a:7 tu+e:6 twa+a:22 una+a:9 u+e:15 wana+a:10 wa+e:29
+P	+a:24 ana+a:11 a+a:1 cha+a:1 kwa+a:1 la+a:1 mwa+a:26 pa+a:1 vya+a:4 ya+a:27 za+a:4 wa+a:33 a+e:30 ham+i:18 ha+i:20 hatu+i:16 hawa+i:19 hu+a:2 hu+i:31 ku+a:23 ku+toa:12 mna+a:8 m+e:14 na+a:25 nina+a:5 ni+e:13 si+i:17 +eni:21 tuna+a:7 tu+e:6 twa+a:22 una+a:9 u+e:15 wana+a:10 wa+e:29
+P	+a:24 ana+a:11 a+a:1 cha+a:1 kwa+a:1 la+a:1 mwa+a:26 pa+a:1 vya+a:4 ya+a:27 za+a:4 wa+a:33 a+e:30 ham+i:18 ha+i:20 hatu+i:16 hawa+i:19 hu+a:2 hu+i:31 ku+a:23 kuto+a:12 mna+a:8 m+e:14 nina+a:5 na+a:25 ni+e:13 +eni:21 si+i:17 tuna+a:7 tu+e:6 twa+a:22 una+a:9 u+e:15 wana+a:10 wa+e:29
+P	+a:24 ana+a:11 a+a:1 cha+a:1 kwa+a:1 la+a:1 mwa+a:26 pa+a:1 vya+a:4 ya+a:27 za+a:4 wa+a:33 a+e:30 ham+i:18 ha+i:20 hatu+i:16 hawa+i:19 hu+a:2 hu+i:31 kuto+a:12 ku+a:23 mna+a:8 m+e:14 na+a:25 nina+a:5 ni+e:13 si+i:17 tuna+a:7 +eni:21 tu+e:6 twa+a:22 una+a:9 u+e:15 wana+a:10 wa+e:29
+P	+a:24 ana+a:11 a+a:1 cha+a:1 kwa+a:1 la+a:1 mwa+a:26 pa+a:1 vya+a:4 ya+a:27 za+a:4 wa+a:33 a+e:30 ham+i:18 hatu+i:16 ha+i:20 hawa+i:19 hu+a:2 hu+i:31 kuto+a:12 ku+a:23 mna+a:8 m+e:14 na+a:25 nina+a:5 ni+e:13 si+i:17 tuna+a:7 tu+e:6 twa+a:22 una+a:9 u+e:15 +eni:21 wana+a:10 wa+e:29
+P	+a:24 ana+a:11 a+a:1 cha+a:1 kwa+a:1 la+a:1 mwa+a:26 pa+a:1 vya+a:4 ya+a:27 za+a:4 wa+a:33 a+e:30 hamw+i:18 ha+i:20 hatu+i:16 hawa+i:19 hu+a:2 hu+i:31 ku+a:23 kuto+a:12 mna+a:8 mw+e:14 na+a:25 nina+a:5 ni+e:13 +eni:21 si+i:17 tuna+a:7 tu+e:6 twa+a:22 una+a:9 u+e:15 wana+a:10 wa+e:29
+P	+a:24 ana+a:11 a+a:1 cha+a:1 kwa+a:1 la+a:1 mwa+a:26 vya+a:4 wa+a:33 ya+a:27 za+a:4 pa+a:1 a+e:30 ham+i:18 ha+i:20 hatu+i:16 hawa+i:19 hu+a:2 hu+i:31 ku+a:23 kuto+a:12 mna+a:8 m+e:14 na+a:25 nina+a:5 ni+e:13 si+i:17 +eni:21 tuna+a:7 tu+e:6 twa+a:22 una+a:9 u+e:15 wana+a:10 wa+e:29
+P	+a:24 ana+a:11 a+a:1 cha+a:1 kwa+a:1 la+a:1 mwa+a:26 vya+a:4 wa+a:33 ya+a:27 za+a:4 pa+a:1 a+e:30 ham+i:18 hatu+i:16 hawa+i:19 ha+i:20 hu+a:2 hu+i:31 kuto+a:12 ku+a:23 mna+a:8 m+e:14 na+a:25 nina+a:5 ni+e:13 si+i:17 tuna+a:7 tu+e:6 twa+a:22 una+a:9 u+e:15 wana+a:10 wa+e:29 +eni:21
+P	+a:24 ana+a:11 a+a:1 cha+a:32 kwa+a:32 la+a:32 mwa+a:39 pa+a:32 vya+a:4 wa+a:48 ya+a:47 za+a:4 a+e:30 ham+i:18 ha+i:20 hatu+i:16 hawa+i:19 hu+a:2 hu+i:31 ku+a:23 kuto+a:12 mna+a:8 m+e:14 na+a:25 nina+a:5 ni+e:13 +eni:21 si+i:17 tuna+a:7 tu+e:6 twa+a:22 una+a:9 u+e:15 wana+a:10 wa+e:29
+P	+a:24 ana+a:11 a+a:1 cha+a:32 kwa+a:32 la+a:32 mwa+a:39 pa+a:32 vya+a:4 wa+a:48 ya+a:47 za+a:4 a+e:30 hamw+i:18 ha+i:20 hatu+i:16 hawa+i:19 hu+a:2 hu+i:31 ku+a:23 kuto+a:12 mna+a:8 mw+e:14 na+a:25 nina+a:5 ni+e:13 +eni:21 si+i:17 tuna+a:7 tu+e:6 twa+a:22 una+a:9 u+e:15 wana+a:10 wa+e:29
+P	+a:24 ana+a:11 a+a:1 wa+a:33 cha+a:32 kwa+a:32 la+a:32 mwa+a:39 pa+a:32 vya+a:38 ya+a:40 za+a:38 a+e:30 ham+i:18 ha+i:20 hatu+i:16 hawa+i:19 hu+a:2 hu+i:31 ku+a:23 kuto+a:12 mna+a:8 m+e:14 na+a:25 nina+a:5 +eni:21 ni+e:13 si+i:17 tuna+a:7 tu+e:6 twa+a:22 una+a:9 u+e:15 wana+a:10 wa+e:29
+P	+a:24 ana+a:11 cha+a:1 a+a:1 kwa+a:1 la+a:1 mwa+a:26 pa+a:1 vya+a:4 wa+a:33 ya+a:27 za+a:4 a+e:30 ham+i:18 hatu+i:16 ha+i:20 hawa+i:19 hu+a:2 hu+i:31 kuto+a:12 ku+a:23 mna+a:8 m+e:14 na+a:25 nina+a:5 ni+e:13 si+i:17 tuna+a:7 tu+e:6 twa+a:22 una+a:9 u+e:15 +eni:21 wana+a:10 wa+e:29
+P	+a:24 ana+a:11 cha+a:1 kwa+a:1 la+a:1 mwa+a:26 pa+a:1 vya+a:4 wa+a:33 ya+a:27 za+a:4 a+a:1 a+e:30 ham+i:18 ha+i:20 hatu+i:16 hawa+i:19 hu+a:2 hu+i:31 ku+a:23 kuto+a:12 mna+a:8 m+e:14 na+a:25 nina+a:5 +eni:21 ni+e:13 si+i:17 tuna+a:7 tu+e:6 twa+a:22 una+a:9 u+e:15 wana+a:10 wa+e:29
+P	+a:24 ana+a:11 cha+a:1 kwa+a:1 la+a:1 mwa+a:26 pa+a:1 vya+a:4 wa+a:33 ya+a:27 za+a:4 a+a:1 a+e:30 hamu+i:18 hatu+i:16 ha+i:20 hawa+i:19 hu+a:2 hu+i:31 kuto+a:12 ku+a:23 mna+a:8 mu+e:14 na+a:25 nina+a:5 ni+e:13 si+i:17 tuna+a:7 tu+e:6 twa+a:22 +eni:21 una+a:9 u+e:15 wana+a:10 wa+e:29
+P	+a:24 ana+a:11 cha+a:1 kwa+a:1 la+a:1 mwa+a:26 pa+a:1 vya+a:4 wa+a:33 ya+a:27 za+a:4 a+a:32 a+e:30 ham+ui:18 hat+ui:16 ha+i:20 hawa+i:19 h+ua:2 h+ui:31 k+toua:12 k+ua:23 mna+a:8 m+ue:14 na+a:25 nina+a:5 ni+e:13 si+i:17 t+naua:7 t+ue:6 twa+a:22 +eni:21 +naua:9 +ue:15 wana+a:10 wa+e:29
+P	+a:24 ana+a:11 kwa+a:1 la+a:1 mwa+a:26 pa+a:1 vya+a:4 wa+a:33 ya+a:27 za+a:4 a+a:32 cha+a:32 a+e:30 ham+i:18 ha+i:20 hatu+i:16 hawa+i:19 hu+a:2 hu+i:31 ku+a:23 kuto+a:12 mna+a:8 m+e:14 na+a:25 +nania:5 +eni:21 +nie:13 si+i:17 tuna+a:7 tu+e:6 twa+a:22 una+a:9 u+e:15 wana+a:10 wa+e:29
+P	+a:24 ana+a:11 la+a:1 a+a:32 cha+a:32 kwa+a:32 mwa+a:39 pa+a:32 vya+a:4 wa+a:48 ya+a:47 za+a:4 a+e:30 ham+i:18 ha+i:20 hatu+i:16 hawa+i:19 hu+a:2 hu+i:31 ku+a:23 kuto+a:12 mna+a:8 m+e:14 na+a:25 nina+a:5 ni+e:13 si+i:17 +eni:21 tuna+a:7 tu+e:6 twa+a:22 una+a:9 u+e:15 wana+a:10 wa+e:29
+P	+a:24 ana+a:11 la+a:1 a+a:32 cha+a:32 kwa+a:32 mwa+a:39 pa+a:32 vya+a:4 wa+a:48 ya+a:47 za+a:4 a+e:30 ham+i:18 ha+i:20 hatu+i:16 hawa+i:19 hu+a:2 hu+i:31 kuto+a:12 ku+a:23 mna+a:8 m+e:14 na+a:25 nina+a:5 ni+e:13 si+i:17 +eni:21 tuna+a:7 tu+e:6 twa+a:22 una+a:9 u+e:15 wana+a:10 wa+e:29
+P	+a:24 ana+a:11 la+a:1 cha+a:1 kwa+a:1 mwa+a:26 pa+a:1 vya+a:4 ya+a:27 za+a:4 wa+a:33 a+a:32 a+e:30 ham+i:18 hatu+i:16 hawa+i:19 ha+i:20 hu+a:2 hu+i:31 kuto+a:12 ku+a:23 mna+a:8 m+e:14 na+a:25 nina+a:5 ni+e:13 si+i:17 tuna+a:7 tu+e:6 twa+a:22 una+a:9 u+e:15 wana+a:10 wa+e:29 +eni:21
+P	+a:24 ana+a:11 pa+a:1 a+a:1 cha+a:1 kwa+a:1 la+a:1 mwa+a:26 vya+a:4 wa+a:33 ya+a:27 za+a:4 a+e:30 ham+i:18 ha+i:20 hatu+i:16 hawa+i:19 hu+a:2 hu+i:31 ku+a:23 kuto+a:12 mna+a:8 m+e:14 na+a:25 nina+a:5 ni+e:13 +eni:21 si+i:17 tuna+a:7 tu+e:6 twa+a:22 una+a:9 u+e:15 wana+a:10 wa+e:29
+P	+a:24 ana+a:11 wa+a:33 a+a:1 cha+a:1 kwa+a:1 la+a:1 mwa+a:26 pa+a:1 vya+a:4 ya+a:27 za+a:4 a+e:30 ham+i:18 ha+i:20 hatu+i:16 hawa+i:19 hu+a:2 hu+i:31 kuto+a:12 ku+a:23 mna+a:8 m+e:14 na+a:25 nina+a:5 ni+e:13 si+i:17 tuna+a:7 +eni:21 tu+e:6 twa+a:22 una+a:9 u+e:15 wana+a:10 wa+e:29
+P	+a:24 ana+a:11 wa+a:33 a+a:32 cha+a:32 kwa+a:32 la+a:32 mwa+a:39 pa+a:32 vya+a:38 ya+a:40 za+a:38 a+e:30 ham+i:18 ha+i:20 hatu+i:16 hawa+i:19 hu+a:2 hu+i:31 ku+a:23 kuto+a:12 mna+a:8 m+e:14 na+a:25 nina+a:5 ni+e:13 si+i:17 +eni:21 tuna+a:7 tu+e:6 twa+a:22 una+a:9 u+e:15 wana+a:10 wa+e:29
+P	+a:24 ana+a:11 wa+a:33 a+a:32 cha+a:32 kwa+a:32 la+a:32 mwa+a:39 pa+a:32 vya+a:38 ya+a:40 za+a:38 a+e:30 ham+i:18 ha+i:20 hatu+i:16 hawa+i:19 hu+a:2 hu+i:31 kuto+a:12 ku+a:23 mna+a:8 m+e:14 na+a:25 nina+a:5 ni+e:13 si+i:17 +eni:21 tuna+a:7 tu+e:6 twa+a:22 una+a:9 u+e:15 wana+a:10 wa+e:29
+P	+a:24 ana+a:11 wa+a:33 a+a:32 cha+a:32 kwa+a:32 la+a:32 mwa+a:39 pa+a:32 vya+a:38 ya+a:40 za+a:38 a+e:30 ham+i:18 hatu+i:16 hawa+i:19 ha+i:20 hu+a:2 hu+i:31 kuto+a:12 ku+a:23 mna+a:8 m+e:14 na+a:25 nina+a:5 ni+e:13 si+i:17 tuna+a:7 tu+e:6 twa+a:22 una+a:9 u+e:15 wana+a:10 wa+e:29 +eni:21
+P	+a:24 ana+a:11 ya+a:27 a+a:1 cha+a:1 kwa+a:1 mwa+a:26 pa+a:1 vya+a:4 wa+a:33 la+a:1 za+a:4 a+e:30 hamu+i:18 hatu+i:16 hawa+i:19 ha+i:20 hu+a:2 hu+i:31 kuto+a:12 ku+a:23 mna+a:8 mu+e:14 nina+a:5 na+a:25 ni+e:13 si+i:17 tuna+a:7 tu+e:6 twa+a:22 una+a:9 u+e:15 wana+a:10 wa+e:29 +eni:21
+P	+a:24 ana+a:11 ya+a:27 a+a:32 cha+a:32 kwa+a:32 la+a:32 mwa+a:39 pa+a:32 vya+a:38 wa+a:46 za+a:38 a+e:30 hamw+i:18 ha+i:20 hatu+i:16 hawa+i:19 hu+a:2 hu+i:31 ku+a:23 kuto+a:12 mna+a:8 mw+e:14 na+a:25 nina+a:5 ni+e:13 +eni:21 si+i:17 tuna+a:7 tu+e:6 twa+a:22 una+a:9 u+e:15 wana+a:10 wa+e:29
+P	+a:24 cha+a:1 a+a:1 kwa+a:1 la+a:1 mwa+a:26 pa+a:1 vya+a:4 wa+a:33 ya+a:27 za+a:4 a+e:30 ana+a:11 +eni:21 ha+i:20 ham+i:18 hatu+i:16 hawa+i:19 hu+a:2 hu+i:31 ku+a:23 kuto+a:12 m+e:14 mna+a:8 na+a:25 nina+a:5 ni+e:13 si+i:17 tu+e:6 tuna+a:7 twa+a:22 u+e:15 una+a:9 wa+e:29 wana+a:10
+P	+a:24 cha+a:1 kwa+a:1 la+a:1 mwa+a:26 pa+a:1 vya+a:4 wa+a:33 ya+a:27 za+a:4 a+a:1 a+e:30 ana+a:11 +eni:21 ha+i:20 ham+i:18 hatu+i:16 hawa+i:19 hu+a:2 hu+i:31 ku+a:23 kuto+a:12 m+e:14 mna+a:8 na+a:25 nina+a:5 ni+e:13 si+i:17 tu+e:6 tuna+a:7 twa+a:22 u+e:15 una+a:9 wa+e:29 wana+a:10
+P	+a:24 cha+a:1 kwa+a:1 la+a:1 mwa+a:26 pa+a:1 vya+a:4 wa+a:33 ya+a:27 za+a:4 a+a:1 a+e:30 ana+a:11 ha+i:20 ham+i:18 hatu+i:16 hawa+i:19 hu+a:2 hu+i:31 +eni:21 ku+a:23 kuto+a:12 m+e:14 mna+a:8 na+a:25 nina+a:5 ni+e:13 si+i:17 tu+e:6 tuna+a:7 twa+a:22 u+e:15 una+a:9 wa+e:29 wana+a:10
+P	+a:24 cha+a:1 kwa+a:1 la+a:1 mwa+a:26 pa+a:1 vya+a:4 wa+a:33 ya+a:27 za+a:4 a+a:1 a+e:30 ana+a:11 ha+i:20 ham+i:18 hatu+i:16 hawa+i:19 hu+a:2 hu+i:31 ku+a:23 kuto+a:12 +eni:21 m+e:14 mna+a:8 na+a:25 nina+a:5 ni+e:13 si+i:17 tu+e:6 tuna+a:7 twa+a:22 u+e:15 una+a:9 wa+e:29 wana+a:10
+P	+a:24 kwa+a:1 la+a:1 mwa+a:26 pa+a:1 vya+a:4 wa+a:33 ya+a:27 za+a:4 a+a:1 cha+a:1 a+e:30 ana+a:11 ha+i:20 ham+i:18 hatu+i:16 hawa+i:19 hu+a:2 hu+i:31 +eni:21 ku+a:23 kuto+a:12 m+e:14 mna+a:8 na+a:25 nina+a:5 ni+e:13 si+i:17 tu+e:6 tuna+a:7 twa+a:22 u+e:15 una+a:9 wa+e:29 wana+a:10
+P	+a:24 kwa+a:1 la+a:1 mwa+a:26 pa+a:1 vya+a:4 ya+a:27 za+a:4 a+a:1 wa+a:33 cha+a:1 a+e:30 ana+a:11 +eni:21 ha+i:20 ham+i:18 hatu+i:16 hawa+i:19 hu+a:2 hu+i:31 ku+a:23 kuto+a:12 m+e:14 mna+a:8 na+a:25 nina+a:5 ni+e:13 si+i:17 tu+e:6 tuna+a:7 twa+a:22 u+e:15 una+a:9 wa+e:29 wana+a:10
+P	+a:24 la+a:1 a+a:1 cha+a:1 kwa+a:1 mwa+a:26 pa+a:1 vya+a:4 wa+a:33 ya+a:27 za+a:4 a+e:30 ana+a:11 +eni:21 ha+i:20 ham+i:18 hatu+i:16 hawa+i:19 hu+a:2 hu+i:31 ku+a:23 kuto+a:12 m+e:14 mna+a:8 na+a:25 nina+a:5 ni+e:13 si+i:17 tu+e:6 tuna+a:7 twa+a:22 u+e:15 una+a:9 wa+e:29 wana+a:10
+P	+a:24 wa+a:33 a+a:1 cha+a:1 kwa+a:1 la+a:1 mwa+a:26 pa+a:1 vya+a:4 ya+a:27 za+a:4 a+e:30 +eni:21 ana+a:11 ha+i:20 hamw+i:18 hatu+i:16 hawa+i:19 hu+a:2 hu+i:31 ku+a:23 kuto+a:12 mna+a:8 mw+e:14 na+a:25 nina+a:5 ni+e:13 si+i:17 tu+e:6 tuna+a:7 twa+a:22 u+e:15 una+a:9 wa+e:29 wana+a:10
+P	+a:24 wa+a:33 a+a:1 cha+a:1 kwa+a:1 la+a:1 mwa+a:26 pa+a:1 vya+a:4 ya+a:27 za+a:4 a+e:30 ana+a:11 ha+i:20 ham+i:18 hatu+i:16 hawa+i:19 +eni:21 hu+a:2 hu+i:31 ku+a:23 kuto+a:12 m+e:14 mna+a:8 na+a:25 nina+a:5 ni+e:13 si+i:17 tu+e:6 tuna+a:7 twa+a:22 u+e:15 una+a:9 wa+e:29 wana+a:10
+P	+a:24 wa+a:33 a+a:1 cha+a:1 kwa+a:1 la+a:1 mwa+a:26 pa+a:1 vya+a:4 ya+a:27 za+a:4 a+e:30 ana+a:11 ha+i:20 ham+i:18 hatu+i:16 hawa+i:19 hu+a:2 hu+i:31 ku+a:23 kuto+a:12 +eni:21 m+e:14 mna+a:8 na+a:25 nina+a:5 ni+e:13 si+i:17 tu+e:6 tuna+a:7 twa+a:22 u+e:15 una+a:9 wa+e:29 wana+a:10
+P	+a:24 wa+a:33 a+a:32 cha+a:32 kwa+a:32 la+a:32 mwa+a:39 pa+a:32 vya+a:38 ya+a:40 za+a:38 a+e:30 +eni:21 ana+a:11 ha+i:20 hamw+i:18 hatu+i:16 hawa+i:19 hu+a:2 hu+i:31 ku+a:23 kuto+a:12 mna+a:8 mw+e:14 na+a:25 nina+a:5 ni+e:13 si+i:17 tu+e:6 tuna+a:7 twa+a:22 u+e:15 una+a:9 wa+e:29 wana+a:10
+P	+a:24 wa+a:33 a+a:32 cha+a:32 kwa+a:32 la+a:32 mwa+a:39 pa+a:32 vya+a:38 ya+a:40 za+a:38 a+e:30 ana+a:11 ha+i:20 ham+i:18 hatu+i:16 hawa+i:19 +eni:21 hu+a:2 hu+i:31 ku+a:23 kuto+a:12 m+e:14 mna+a:8 na+a:25 nina+a:5 ni+e:13 si+i:17 tu+e:6 tuna+a:7 twa+a:22 u+e:15 una+a:9 wa+e:29 wana+a:10
+P	+a:24 wa+a:33 a+a:32 cha+a:32 kwa+a:32 la+a:32 mwa+a:39 pa+a:32 vya+a:38 ya+a:40 za+a:38 a+e:30 ana+a:11 ha+i:20 ham+i:18 hatu+i:16 hawa+i:19 hu+a:2 hu+i:31 +eni:21 ku+a:23 kuto+a:12 m+e:14 mna+a:8 na+a:25 nina+a:5 ni+e:13 si+i:17 tu+e:6 tuna+a:7 twa+a:22 u+e:15 una+a:9 wa+e:29 wana+a:10
+P	+a:24 wa+a:33 a+a:32 cha+a:32 kwa+a:32 la+a:32 mwa+a:39 pa+a:32 vya+a:38 ya+a:40 za+a:38 a+e:30 ana+a:11 ha+i:20 ham+i:18 hatu+i:16 hawa+i:19 hu+a:2 hu+i:31 ku+a:23 kuto+a:12 +eni:21 m+e:14 mna+a:8 na+a:25 nina+a:5 ni+e:13 si+i:17 tu+e:6 tuna+a:7 twa+a:22 u+e:15 una+a:9 wa+e:29 wana+a:10
+P	+adui:28 +maadui:28 +X:37
+P	+askari:28 +maaskari:37 +X:37
+P	+azizi:28 +X:37
+P	+baba:28 +X:37
+P	+batuli:28 +X:28
+P	+binadamu:28 +X:37
+P	+binamu:28 +mabinamu:28 +X:37
+P	+choo:28 +X:37
+P	+fanani:28 +X:37
+P	+fasiki:28 +mafasiki:28 +X:28
+P	+fukusi:28 +X:37
+P	+ghanima:28 +X:28
+P	+ghazi:28 +X:37
+P	+ii:2 +uu:2 +ivi:2 +ili:2 +uku:2 +izi:2 +apa:2 +aya:2 +iki:2 +awa:2 +uyu:2 +umu:3
+P	+iyo:2 +uko:2 +uo:2 +ivyo:2 +ilo:2 +apo:2 +ayo:2 +umo:2 +izo:2 +icho:2 +ao:2 +uyo:2
+P	+jirani:28 +majirani:28 +X:37
+P	+kangaja:28 +X:37
+P	+kobe:28 +makobe:28 +X:37
+P	+kuchakulo:28 +X:37
+P	+kurea:28 +X:28
+P	+le:0 ma+ye:28
+P	+malaika:28 +X:37
+P	+malaya:28 +X:37
+P	+mama:28 +X:37
+P	+mathe:28 +X:28
+P	+mbogo:28 +X:37
+P	+mbwa:28 +X:37
+P	+mfugo:0 +mifugo:28 +IV:37
+P	+ndege:28 +X:37
+P	+nina:28 +X:37
+P	+ninga:28 +X:37
+P	+nyati:28 +X:37
+P	+nyau:28 +X:28
+P	+panzi:28 +mapanzi:28 +X:37
+P	+rafiki:28 +marafiki:28 +X:37
+P	+raia:28 +maraia:28 +X:37
+P	+rasuli:28 +marasuli:28 +X:28
+P	+sato:28 +X:37
+P	+shangazi:28 +mashangazi:28 +X:37
+P	+shifta:28 +mashifta:28 +X:28
+P	+taahira:28 +X:28
+P	+wa:0 +anakuwa:11 +awe:30 +ni:2 +huwa:2 +kutokuwa:12 +kuwa:43 +kuweni:21 +mnakuwa:8 +muwe:14 +nakuwa:5 +ninakuwa:5 +niwe:13 +si:60 +tunakuwa:7 +tuwe:6 +unakuwa:9 +uwe:15 +wanakuwa:10 +wawe:29
+P	+wako:10 +aweko:30 +hamko:18 +hatuko:16 +hawako:19 +hayuko:20 +huko:31 +huwako:2 +huwa:2 +kutokuwako:12 +kuwako:23 +mko:8 +muweko:14 +niko:5 +niweko:13 +siko:17 +tuko:7 +tuweko:6 +uko:9 +uweko:15 +waweko:29 +yuko:11
+P	+wamo:10 +awemo:30 +hammo:18 +hatumo:16 +hawamo:19 +hayumo:20 +humo:31 +huwa:2 +huwamo:2 +kutokuwamo:12 +kuwamo:23 +mmo:8 +muwemo:14 +nimo:5 +niwemo:13 +simo:17 +tumo:7 +tuwemo:6 +umo:9 +uwemo:15 +wawemo:29 +yumo:11
+P	+wapo:10 +awepo:30 +hampo:18 +hatupo:16 +hawapo:19 +hayupo:20 +hupo:31 +huwa:2 +huwapo:2 +kutokuwapo:12 +kuwapo:23 +mpo:8 +muwepo:14 +nipo:5 +niwepo:13 +sipo:17 +tupo:7 +tuwepo:6 +upo:9 +uwepo:15 +wawepo:29 +yupo:11
+P	+yo:0 +zo:28
+P	M+:0 Mi+:28
+P	Mw+:0 W+:28
+P	hiy+iyo:2 hu+uo:2 hil+ilo:2 huk+uko:2 ha+ao:3 hap+apo:3 hay+ayo:3 hich+icho:3 hivy+ivyo:3 hiz+izo:3 hum+umo:3 huy+uyo:3
+P	i+:0 mwi+:2 ki+:2 ji+:3 kwi+:3 me+:3 mi+:3 nyi+:3 pe+:3 vi+:3 we+:3
+P	i+:0 nyi+:2 we+:2 me+:2 mi+:2 vi+:2 mwi+:2 pe+:3 ji+:3 ki+:3 kwi+:3
+P	i+:0 nyi+:2 we+:2 me+:2 mwi+:2 vi+:2 pe+:2 mi+:2 ki+:2 ji+:2 kwi+:3
+P	i+ile:2 vi+vile:2 u+ule:2 li+lile:2 ya+yale:2 pa+pale:2 zi+zile:2 yu+yule:2 ki+kile:3 ku+kule:3 m+mle:3 wa+wale:3
+P	i+yo:51 u+o:45 zi+zo:44 vi+vyo:44 ya+yo:44 ki+cho:45 a+ye:42 ku+ko:42 li+lo:42 mu+mo:42 pa+po:42 wa+o:56 m+o:53 ni+ye:54 tu+o:52 u+ye:55
+P	iliyo+:51 zilizo+:44 ulio+:45 yaliyo+:44 walio+:44 aliye+:45 kilicho+:42 kuliko+:42 lililo+:42 mulimo+:42 palipo+:42 vilivyo+:56 mlio+:53 niliye+:54 tulio+:52 uliye+:55
+P	j+:0 m+:28
+P	ji+:0 me+:28
+P	ji+:0 me+:28 maji+:28
+P	l+:2 kil+:3 kul+:3 mal+:3 mil+:3 ml+:3 nd+:3 pal+:3 vil+:3 wal+:3
+P	m+:28 mi+:28
+P	m+mke:0 +wake:28
+P	m+mume:0 +ume:28
+P	m+mwali:0 +mwali:28 +wali:28
+P	ma+:0 +:2
+P	mu+:28 mi+:37
+P	mw+:0 mi+:28 my+:28
+P	mw+:0 my+:28
+P	mw+:0 ny+:28
+P	mw+:0 wa+:28 w+:37
+P	mwi+:0 we+:28
+P	nyi+yo:3 nyi+zo:2 we+o:2 vi+vyo:2 kwi+ko:2 me+yo:2 pe+po:2 ji+lo:3 ki+cho:3 mi+yo:3 mwi+mo:3 mwi+o:3 mwi+ye:3
+P	o-+:0 yoy+:2 wow+:2 yey+:2 choch+:2 lol+:2 pop+:2 zoz+:2 vyovy+:2 kok+:3 mom+:3
+P	r+:2 mr+:2 mir+:2 nd+:2 mar+:2 kir+:2 vir+:2 war+:3 kur+:3 par+:3
+P	r+:3 mar+:2 mr+:2 war+:2 kir+:3 kur+:3 mir+:3 nd+:3 par+:3 vir+:3
+P	u+:0 +:28 m+:28
+P	u+:0 +a:28
+P	u+:0 ma+:28 +:28
+P	u+:0 ma+:28 m+:28
+P	u+:0 ndw+:28
+P	ul+:0 nd+:28
+P	uw+:0 mb+:28
+P	wa+:0 m+:2
+L		338	V	
+L	jamii	23	V	
+L	jamii	0	N	PLONLY
+L	l	227	V	
+L	ch	226	V	
+L	kam	8	V	
+L	pakat	5	V	
+L	katik	8	V	
+L	orodha	0	N	PLONLY
+L	aka	14	N	PLONLY
+L	tazam	7	V	
+L	kat	8	V	
+L	kata	0	N	PLONLY
+L	ake	120	ADJ	
+L	pita	351	ADJ	
+L	tok	7	V	
+L	san	5	V	
+L	tu	2	N	PLONLY
+L	lugha	0	N	PLONLY
+L	to	4	N	PLONLY
+L	kun	31	V	
+L	koa	4	N	PLONLY
+L	kati	0	N	PLONLY
+L	kazi	0	N	PLONLY
+L	zaidi	0	N	PLONLY
+L	iungo	3	N	PLONLY
+L	anz	219	V	
+L	pap	246	V	
+L	papa	0	N	PLONLY
+L	papa	1	N	PLONLY;*RARE
+L	wilaya	0	N	PLONLY
+L	akati	34	N	PLONLY
+L	kusini	0	N	PLONLY
+L	ji	4	N	PLONLY
+L	wana	357	N	PLONLY
+L	tarehe	0	N	PLONLY
+L	nchi	0	N	PLONLY
+L	mara	0	N	PLONLY
+L	kuu	134	ADJ	
+L	kuu	2	N	PLONLY
+L	uo	26	N	PLONLY
+L	filamu	0	N	PLONLY
+L	h	311	ADJ	
+L	h	310	ADJ	
+L	pira	4	N	PLONLY
+L	bahari	0	N	PLONLY
+L	laki	44	V	
+L	kazi	2	N	PLONLY
+L	eneo	1	N	PLONLY
+L	jina	1	N	PLONLY
+L	amba	102	PRO	
+L	amb	233	V	
+L	hizi	37	V	
+L	moja	160	NUM	
+L	moja	161	ADJ	
+L	timu	0	N	PLONLY
+L	kaunti	0	N	PLONLY
+L	sehemu	0	N	PLONLY
+L	shule	0	N	PLONLY
+L	wani	45	V	
+L	ndani	0	N	PLONLY
+L	tuzo	0	N	PLONLY
+L	hifadhi	175	V	
+L	hifadhi	0	N	PLONLY
+L	husu	23	V	
+L	chezaji	2	N	PLONLY
+L	hadithi	15	V	
+L	hadithi	0	N	PLONLY
+L	sit	7	V	
+L	sita	0	N	PLONLY
+L	ziki	361	N	PLONLY
+L	karne	0	N	PLONLY
+L	nafasi	0	N	PLONLY
+L	idadi	0	N	PLONLY
+L	ngi	347	ADJ	
+L	taifa	1	N	PLONLY
+L	mashariki	0	N	PLONLY
+L	kaskazini	0	N	PLONLY
+L	tanbihi	0	N	PLONLY
+L	kubwa	137	ADJ	
+L	file	39	V	
+L	anzi	13	V	
+L	klabu	0	N	PLONLY
+L	historia	0	N	PLONLY
+L	elimu	0	N	PLONLY
+L	jimbo	1	N	PLONLY
+L	kanisa	1	N	PLONLY
+L	makala	0	N	PLONLY
+L	rekodi	17	V	
+L	rekodi	0	N	PLONLY
+L	kale	0	N	PLONLY
+L	ao	119	ADJ	
+L	dunia	0	N	PLONLY
+L	sensa	0	N	PLONLY
+L	magharibi	0	N	PLONLY
+L	kundi	1	N	PLONLY
+L	serikali	0	N	PLONLY
+L	chezo	4	N	PLONLY
+L	awali	0	N	PLONLY
+L	zamani	0	N	PLONLY
+L	hat	235	V	
+L	kawaida	0	N	PLONLY
+L	ama	26	N	PLONLY
+L	ziwa	1	N	PLONLY
+L	sababu	0	N	PLONLY
+L	siku	0	N	PLONLY
+L	kand	8	V	
+L	kanda	0	N	PLONLY
+L	kodi	176	V	
+L	kodi	0	N	PLONLY
+L	hali	0	N	PLONLY
+L	uda	4	N	PLONLY
+L	namba	0	N	PLONLY
+L	rais	1	N	PLONLY
+L	andishi	97	N	PLONLY
+L	asili	0	N	PLONLY
+L	le	113	ADJ	
+L	halisi	57	V	
+L	vita	0	N	PLONLY
+L	ja	350	ADJ	
+L	familia	0	N	PLONLY
+L	bunge	1	N	PLONLY
+L	kubwa	2	N	PLONLY
+L	machi	0	N	PLONLY
+L	habari	0	N	PLONLY
+L	piti	5	V	
+L	toto	2	N	PLONLY
+L	aina	0	N	PLONLY
+L	guu	4	N	PLONLY
+L	imbo	34	N	PLONLY
+L	mbili	0	N	PLONLY
+L	haki	0	N	PLONLY
+L	ungu	4	N	PLONLY
+L	askofu	1	N	PLONLY
+L	njia	0	N	PLONLY
+L	albamu	0	N	PLONLY
+L	jamhuri	0	N	PLONLY
+L	kadhaa	0	N	PLONLY
+L	sheria	0	N	PLONLY
+L	wenye	9	N	PLONLY
+L	ajili	0	N	PLONLY
+L	wanasiasa	9	N	PLONLY
+L	kadiri	23	V	
+L	shindano	1	N	PLONLY
+L	tofauti	0	N	PLONLY
+L	pand	73	V	
+L	pande	11	N	PLONLY
+L	ngine	348	ADJ	
+L	pya	104	ADJ	
+L	ipindi	3	N	PLONLY
+L	lima	4	N	PLONLY
+L	patikan	5	V	
+L	kampuni	0	N	PLONLY
+L	tatu	79	NUM	
+L	tatu	0	N	PLONLY
+L	picha	0	N	PLONLY
+L	faili	15	V	
+L	faili	1	N	PLONLY;*RARE
+L	shirika	1	N	PLONLY
+L	biashara	0	N	PLONLY
+L	ju	237	V	
+L	jua	18	N	PLONLY;*RARE
+L	fany	53	V	
+L	shahada	0	N	PLONLY
+L	hindi	1	N	PLONLY
+L	takatifu	214	ADJ	
+L	takatifu	2	N	PLONLY
+L	ote	122	ADJ	
+L	tukio	1	N	PLONLY
+L	sanaa	0	N	PLONLY
+L		339	V	
+L	mita	0	N	PLONLY
+L	ligi	0	N	PLONLY
+L	anja	101	N	PLONLY
+L	tang	7	V	
+L	tanga	1	N	PLONLY;*RARE
+L	waziri	1	N	PLONLY
+L	semaji	2	N	PLONLY
+L		300	N	PLONLY
+L	ang	13	V	
+L	isho	14	N	PLONLY
+L	mwisho	42	ADJ	
+L	mechi	0	N	PLONLY
+L	fuatan	6	V	
+L	sayansi	0	N	PLONLY
+L	wanachama	9	N	PLONLY
+L	chaguzi	11	N	PLONLY
+L	ifo	3	N	PLONLY
+L	dat	6	V	
+L	data	0	N	PLONLY
+L	fumo	4	N	PLONLY
+L	pat	255	V	
+L	pata	0	N	PLONLY
+L		320	N	PLONLY
+L	baadhi	0	N	PLONLY
+L	isiwa	3	N	PLONLY
+L	tafiti	50	V	
+L	tafiti	11	N	PLONLY
+L	igizaji	20	N	PLONLY
+L	vijana	0	N	PLONLY
+L	singi	4	N	PLONLY
+L	tawala	11	N	PLONLY
+L		302	N	PLONLY
+L	ijamii	3	N	PLONLY
+L	sikukuu	0	N	PLONLY
+L	tumi	40	V	
+L	huduma	0	N	PLONLY
+L	agano	1	N	PLONLY
+L	mbio	0	N	PLONLY
+L	somo	1	N	PLONLY
+L	somo	0	N	PLONLY
+L	sur	7	V	
+L	sura	0	N	PLONLY
+L	wiki	0	N	PLONLY
+L	wimbaji	9	N	PLONLY
+L	dola	1	N	PLONLY
+L	dola	0	N	PLONLY
+L	enzi	47	V	
+L	enzi	0	N	PLONLY
+L	tamaduni	11	N	PLONLY
+L	kombe	11	N	PLONLY
+L	kombe	1	N	PLONLY
+L	taasisi	0	N	PLONLY
+L	shindi	2	N	PLONLY
+L	nguvu	0	N	PLONLY
+L	fano	4	N	PLONLY
+L	itabu	3	N	PLONLY
+L	rangi	0	N	PLONLY
+L	jeshi	1	N	PLONLY
+L	mad	240	V	
+L	mada	0	N	PLONLY
+L	falme	2	N	PLONLY
+L	ezi	14	N	PLONLY
+L	tafsiri	185	V	
+L	tafsiri	0	N	PLONLY
+L	afya	0	N	PLONLY
+L	dini	0	N	PLONLY
+L	simu	4	N	PLONLY
+L	milioni	1	N	PLONLY
+L	angali	13	V	
+L	rush	265	V	
+L	ituo	3	N	PLONLY
+L	baraza	18	N	PLONLY
+L	tas	7	V	
+L	tasa	0	N	PLONLY
+L	iasi	3	N	PLONLY
+L	dogo	143	ADJ	
+L	dogo	2	N	PLONLY
+L	iwango	3	N	PLONLY
+L	julikan	8	V	
+L	akula	26	N	PLONLY
+L	kurugenzi	2	N	PLONLY
+L	iongozi	3	N	PLONLY
+L	maana	0	N	PLONLY
+L	to	258	V	
+L	tumishi	2	N	PLONLY
+L	chez	53	V	
+L	teknolojia	0	N	PLONLY
+L	fululizo	4	N	PLONLY
+L		325	N	PLONLY
+L	ripoti	17	V	
+L	ripoti	0	N	PLONLY
+L	jumla	0	N	PLONLY
+L	mambo	0	N	PLONLY
+L	efu	369	ADJ	
+L	zao	1	N	PLONLY
+L	spishi	0	N	PLONLY
+L	fiki	6	V	
+L	badiliko	1	N	PLONLY
+L	simb	5	V	
+L	simba	0	N	PLONLY
+L	bradha	1	N	PLONLY
+L	siasa	0	N	PLONLY
+L	tovuti	0	N	PLONLY
+L	king	87	V	
+L	kinga	0	N	PLONLY
+L	inga	3	N	PLONLY;*RARE
+L	suala	1	N	PLONLY
+L	sanii	82	V	
+L	sanii	2	N	PLONLY
+L	heshima	0	N	PLONLY
+L	nyumba	0	N	PLONLY
+L	lingan	12	V	
+L	chum	6	V	
+L	sahihi	17	V	
+L	sahihi	0	N	PLONLY
+L	uma	26	N	PLONLY;*RARE
+L	rahisi	17	V	
+L	ni	272	V	
+L	nia	0	N	PLONLY
+L	televisheni	0	N	PLONLY
+L	nne	153	NUM	
+L	nne	0	N	PLONLY
+L	kumi	1	N	PLONLY
+L	kumi	0	N	PLONLY
+L	hatua	0	N	PLONLY
+L	neno	1	N	PLONLY
+L	nyama	2	N	PLONLY
+L	shughuli	0	N	PLONLY
+L	end	220	V	
+L	paka	4	N	PLONLY
+L	dawa	18	N	PLONLY
+L	sauti	0	N	PLONLY
+L	bunge	2	N	PLONLY
+L	fanikio	1	N	PLONLY
+L	gonjwa	28	N	PLONLY
+L	fiadini	2	N	PLONLY
+L	korongo	1	N	PLONLY
+L	korongo	0	N	PLONLY
+L	programu	0	N	PLONLY
+L	anzilishi	20	N	PLONLY
+L	fulani	0	N	PLONLY
+L	ili	14	N	PLONLY
+L	wasifu	0	N	PLONLY
+L	adhimishw	21	V	
+L	ke	213	ADJ	
+L	fasihi	0	N	PLONLY
+L	imbaji	29	N	PLONLY
+L	jiji	1	N	PLONLY
+L	damu	0	N	PLONLY
+L	wanamuziki	9	N	PLONLY
+L	asilimia	0	N	PLONLY
+L	mojawapo	133	ADJ	
+L	tunzi	2	N	PLONLY
+L	benki	18	N	PLONLY
+L	alimu	97	N	PLONLY
+L	hesabu	37	V	
+L	hesabu	0	N	PLONLY
+L	fedha	0	N	PLONLY
+L	hewa	0	N	PLONLY
+L	toleo	1	N	PLONLY
+L	funzo	1	N	PLONLY
+L	nyota	0	N	PLONLY
+L	nyota	1	N	PLONLY
+L	ardhi	0	N	PLONLY
+L	katikati	0	N	PLONLY
+L	lig	12	V	
+L	liga	1	N	PLONLY;*RARE
+L	tiba	0	N	PLONLY
+L	enyewe	107	ADJ	
+L	wenyewe	9	N	PLONLY
+L	tokeo	1	N	PLONLY
+L	profesa	1	N	PLONLY
+L	video	0	N	PLONLY
+L	jinsi	0	N	PLONLY
+L	ijiji	3	N	PLONLY
+L	harakati	0	N	PLONLY
+L	kataba	4	N	PLONLY
+L	wenyekiti	9	N	PLONLY
+L	refu	28	N	PLONLY
+L	wanafunzi	9	N	PLONLY
+L	kompyuta	0	N	PLONLY
+L	ajabu	30	V	
+L	ajabu	18	N	PLONLY;*RARE
+L	pemb	5	V	
+L	wana	9	N	PLONLY
+L	jira	1	N	PLONLY
+L	jira	0	N	PLONLY
+L	wanariadha	9	N	PLONLY
+L	saba	0	N	PLONLY
+L	wanaharakati	9	N	PLONLY
+L	ndugu	0	N	PLONLY
+L	hatari	0	N	PLONLY
+L	mbinu	0	N	PLONLY
+L	taalamu	2	N	PLONLY
+L	kamati	18	N	PLONLY
+L	ambo	352	N	PLONLY
+L	tak	257	V	
+L	shind	5	V	
+L	taka	0	N	PLONLY
+L	haya	0	N	PLONLY
+L	sifa	0	N	PLONLY
+L	kilomita	0	N	PLONLY
+L	mbele	0	N	PLONLY
+L	ombo	26	N	PLONLY
+L	ifaa	3	N	PLONLY
+L	tano	79	NUM	
+L	tano	0	N	PLONLY
+L	sekondari	0	N	PLONLY
+L	ungano	27	N	PLONLY
+L	heshimiw	294	V	
+L	heshimiwa	135	ADJ	
+L	jumuiya	0	N	PLONLY
+L	chap	86	V	
+L	chapa	0	N	PLONLY
+L	kono	4	N	PLONLY
+L	kaw	245	V	
+L	kawa	1	N	PLONLY;*RARE
+L	taaluma	0	N	PLONLY
+L	daraja	1	N	PLONLY
+L	lipw	12	V	
+L	shirikisho	1	N	PLONLY
+L	tibabu	28	N	PLONLY
+L	idara	0	N	PLONLY
+L	falme	11	N	PLONLY
+L	namna	0	N	PLONLY
+L	ngazi	0	N	PLONLY
+L	tarafa	0	N	PLONLY
+L	ikosi	3	N	PLONLY
+L	anzo	14	N	PLONLY
+L	oyo	4	N	PLONLY
+L	fanyabiashara	2	N	PLONLY
+L	medali	0	N	PLONLY
+L	pakan	5	V	
+L	pango	4	N	PLONLY
+L	fupi	126	ADJ	
+L	ifupi	3	N	PLONLY
+L	anzish	13	V	
+L	tatizo	1	N	PLONLY
+L	roho	0	N	PLONLY
+L	bendi	0	N	PLONLY
+L	bonde	1	N	PLONLY
+L	kura	0	N	PLONLY
+L	athari	0	N	PLONLY
+L	riwaya	0	N	PLONLY
+L	safari	0	N	PLONLY
+L	binti	1	N	PLONLY
+L	ina	3	N	PLONLY
+L	kutano	4	N	PLONLY
+L	tabia	0	N	PLONLY
+L	ikundi	3	N	PLONLY
+L	onyesho	1	N	PLONLY
+L	zam	16	V	
+L	zama	0	N	PLONLY
+L	kabila	1	N	PLONLY
+L	biblia	0	N	PLONLY
+L	tumaini	180	V	
+L	tumaini	1	N	PLONLY;*RARE
+L	pendo	28	N	PLONLY
+L	huru	1	N	PLONLY
+L	ingi	22	V	
+L	mahakama	0	N	PLONLY
+L	kumbukumbu	0	N	PLONLY
+L	zazi	2	N	PLONLY
+L	tindo	4	N	PLONLY
+L	kocha	1	N	PLONLY
+L	bali	0	N	PLONLY
+L	eo	26	N	PLONLY
+L	takwimu	0	N	PLONLY
+L	saidizi	2	N	PLONLY
+L	tandao	4	N	PLONLY
+L	alama	0	N	PLONLY
+L	ishi	203	V	
+L	radi	4	N	PLONLY
+L	mea	4	N	PLONLY
+L	shambuliaji	2	N	PLONLY
+L	jumbe	2	N	PLONLY
+L	dhahabu	0	N	PLONLY
+L	bidhaa	0	N	PLONLY
+L	tamasha	18	N	PLONLY
+L	tendaji	2	N	PLONLY
+L	talii	194	V	
+L	bara	18	N	PLONLY
+L	nyuma	0	N	PLONLY
+L	haraka	0	N	PLONLY
+L	limwengu	28	N	PLONLY
+L	lengo	1	N	PLONLY
+L	saini	17	V	
+L	saini	0	N	PLONLY
+L	undo	27	N	PLONLY
+L	fainali	0	N	PLONLY
+L	jukumu	1	N	PLONLY
+L	chunguzi	11	N	PLONLY
+L	hofu	37	V	
+L	hofu	0	N	PLONLY
+L	barabara	0	N	PLONLY
+L	bao	1	N	PLONLY
+L	kanuni	0	N	PLONLY
+L	saidi	5	V	
+L	nusu	0	N	PLONLY
+L	fanyakazi	2	N	PLONLY
+L	ofisi	18	N	PLONLY
+L	ndoa	0	N	PLONLY
+L	kos	8	V	
+L	kusudi	170	V	
+L	kosa	1	N	PLONLY;*RARE
+L	kusudi	1	N	PLONLY;*RARE
+L	chango	4	N	PLONLY
+L	badala	55	ADJ	
+L	badala	0	N	PLONLY
+L	tayarishaji	2	N	PLONLY
+L	taarifa	0	N	PLONLY
+L	anzo	26	N	PLONLY
+L	afisa	1	N	PLONLY
+L	saada	4	N	PLONLY
+L	bwana	1	N	PLONLY
+L	und	38	V	
+L	sera	1	N	PLONLY
+L	sera	0	N	PLONLY
+L	ke	2	N	PLONLY
+L	zui	16	V	
+L	zuri	164	ADJ	
+L	zuri	0	N	PLONLY
+L	tamthilia	0	N	PLONLY
+L	sanifu	61	V	
+L	zaliw	280	V	
+L	som	256	V	
+L	sekta	0	N	PLONLY
+L	katibu	1	N	PLONLY
+L	ngozi	0	N	PLONLY
+L	rithi	48	V	
+L	adili	1	N	PLONLY
+L	adili	360	N	PLONLY
+L	f	224	V	
+L	dalili	0	N	PLONLY
+L	jarida	1	N	PLONLY
+L	hukumu	23	V	
+L	kali	141	ADJ	
+L	hukumu	0	N	PLONLY
+L	kali	0	N	PLONLY
+L	beki	1	N	PLONLY
+L	juhudi	0	N	PLONLY
+L	hiari	37	V	
+L	hiari	0	N	PLONLY
+L	wenzake	9	N	PLONLY
+L	gazeti	1	N	PLONLY
+L	ichwa	3	N	PLONLY
+L	chati	0	N	PLONLY
+L	mbegu	0	N	PLONLY
+L	wanasayansi	9	N	PLONLY
+L	punguz	5	V	
+L	naibu	1	N	PLONLY
+L	hospitali	18	N	PLONLY
+L	eleke	13	V	
+L	piga	2	N	PLONLY
+L	tathmini	24	V	
+L	tathmini	0	N	PLONLY
+L	ako	118	ADJ	
+L	lazima	0	N	PLONLY
+L	changamoto	0	N	PLONLY
+L	ung	38	V	
+L	nadharia	0	N	PLONLY
+L	sababish	5	V	
+L	sherehe	0	N	PLONLY
+L	wizara	0	N	PLONLY
+L	changanyiko	4	N	PLONLY
+L	andik	13	V	
+L	jaribio	1	N	PLONLY
+L	kesi	0	N	PLONLY
+L	postikodi	0	N	PLONLY
+L	safu	0	N	PLONLY
+L	sala	0	N	PLONLY
+L	seli	0	N	PLONLY
+L	tawal	64	V	
+L	jinsia	0	N	PLONLY
+L	ongez	19	V	
+L	kardinali	1	N	PLONLY
+L	bodi	1	N	PLONLY
+L	bodi	0	N	PLONLY
+L	itu	3	N	PLONLY
+L	tengenez	89	V	
+L	oto	4	N	PLONLY
+L	redio	0	N	PLONLY
+L	daktari	1	N	PLONLY
+L	umbo	1	N	PLONLY
+L		341	V	
+L	polisi	0	N	PLONLY
+L	polisi	1	N	PLONLY
+L	mia	1	N	PLONLY
+L	shairi	2	N	PLONLY
+L	tumiw	274	V	
+L	kweli	0	N	PLONLY
+L	bilioni	1	N	PLONLY
+L	studio	0	N	PLONLY
+L	le	349	ADJ	
+L	iwanda	3	N	PLONLY
+L	nishati	0	N	PLONLY
+L	dumu	15	V	
+L	dumu	1	N	PLONLY;*RARE
+L	kaka	0	N	PLONLY
+L	kuz	12	V	
+L	wez	281	V	
+L	jeng	8	V	
+L	saa	0	N	PLONLY
+L	pali	5	V	
+L	chuku	6	V	
+L	jadi	0	N	PLONLY
+L	shairi	1	N	PLONLY
+L	elezo	1	N	PLONLY
+L	endele	13	V	
+L	fuati	6	V	
+L	padri	1	N	PLONLY
+L	katiba	0	N	PLONLY
+L	pig	65	V	
+L	kasi	0	N	PLONLY
+L	ume	128	ADJ	
+L	jengo	1	N	PLONLY
+L	iume	3	N	PLONLY
+L	tisa	0	N	PLONLY
+L	shik	73	V	
+L	kut	238	V	
+L	tumik	40	V	
+L	kemia	0	N	PLONLY
+L	dada	0	N	PLONLY
+L	ote	368	ADJ	
+L	shawishi	61	V	
+L	sichana	2	N	PLONLY
+L	basi	1	N	PLONLY
+L	ufa	35	N	PLONLY
+L	ibada	0	N	PLONLY
+L	posta	0	N	PLONLY
+L	raba	4	N	PLONLY
+L	falsafa	0	N	PLONLY
+L	simu	0	N	PLONLY
+L	itw	22	V	
+L		332	N	PLONLY
+L	gari	1	N	PLONLY
+L	samaki	0	N	PLONLY
+L	hawa	0	N	PLONLY
+L	maliz	12	V	
+L	ifalme	3	N	PLONLY
+L	kampeni	0	N	PLONLY
+L	nane	154	NUM	
+L	nane	0	N	PLONLY
+L	ngoma	18	N	PLONLY
+L	barua	0	N	PLONLY
+L	gavana	1	N	PLONLY
+L	malkia	0	N	PLONLY
+L	silaha	0	N	PLONLY
+L	hami	36	V	
+L	meli	0	N	PLONLY
+L	kando	0	N	PLONLY
+L	toke	7	V	
+L	rudi	189	V	
+L	virusi	0	N	PLONLY
+L	ti	4	N	PLONLY
+L	iwanja	3	N	PLONLY
+L	ambukizi	1	N	PLONLY
+L	hisi	37	V	
+L	choraji	2	N	PLONLY
+L	wananchi	9	N	PLONLY
+L	soko	1	N	PLONLY
+L	tendaji	11	N	PLONLY
+L	situ	4	N	PLONLY
+L	gand	53	V	
+L	ganda	1	N	PLONLY;*RARE
+L	chache	168	ADJ	
+L	kambi	0	N	PLONLY
+L	faida	0	N	PLONLY
+L	tarakimu	0	N	PLONLY
+L	bamb	6	V	
+L	beya	2	N	PLONLY
+L		312	N	PLONLY
+L	balozi	11	N	PLONLY
+L	balozi	1	N	PLONLY
+L	taji	1	N	PLONLY
+L	baya	140	ADJ	
+L	injili	0	N	PLONLY
+L	madini	0	N	PLONLY
+L	wenyeji	9	N	PLONLY
+L	ishara	0	N	PLONLY
+L	simbo	4	N	PLONLY
+L	eusi	115	ADJ	
+L	bikira	1	N	PLONLY
+L	shauri	61	V	
+L	shauri	2	N	PLONLY
+L	shauri	1	N	PLONLY;*RARE
+L	monaki	2	N	PLONLY
+L	etu	121	ADJ	
+L	on	254	V	
+L	hasi	58	V	
+L	chakato	4	N	PLONLY
+L	ikapu	3	N	PLONLY
+L	reje	5	V	
+L	tanguli	7	V	
+L	ijana	3	N	PLONLY
+L	safiri	48	V	
+L	nyar	5	V	
+L	nyara	0	N	PLONLY
+L	milki	0	N	PLONLY
+L	zim	275	V	
+L	zima	162	ADJ	
+L	jumba	1	N	PLONLY
+L	hitimu	200	V	
+L	wanasheria	9	N	PLONLY
+L		298	N	PLONLY
+L	onyesh	282	V	
+L	amri	0	N	PLONLY
+L	uso	35	N	PLONLY
+L	tawi	1	N	PLONLY
+L	dhana	0	N	PLONLY
+L	pigano	1	N	PLONLY
+L	onekan	19	V	
+L	wazo	1	N	PLONLY
+L	dhibiti	70	V	
+L	dhibiti	11	N	PLONLY
+L	fuasi	2	N	PLONLY
+L	shabiki	1	N	PLONLY
+L	tum	40	V	
+L	tume	4	N	PLONLY
+L	mimba	0	N	PLONLY
+L	koloni	1	N	PLONLY
+L	koloni	0	N	PLONLY
+L	wek	33	V	
+L	rasilimali	0	N	PLONLY
+L	heri	0	N	PLONLY
+L	wenza	9	N	PLONLY
+L	misionari	2	N	PLONLY
+L	kriketi	0	N	PLONLY
+L	ping	5	V	
+L	endelez	13	V	
+L	reli	0	N	PLONLY
+L	fung	86	V	
+L	tangazaji	2	N	PLONLY
+L	inyume	3	N	PLONLY
+L	boresh	6	V	
+L	dudu	2	N	PLONLY
+L	monasteri	0	N	PLONLY
+L	bingwa	1	N	PLONLY
+L	taratibu	11	N	PLONLY
+L	amuru	30	V	
+L	ongoz	19	V	
+L	thamani	0	N	PLONLY
+L	pak	5	V	
+L	siri	48	V	
+L	paka	0	N	PLONLY
+L	siri	0	N	PLONLY
+L	fik	6	V	
+L	dakika	0	N	PLONLY
+L	hariri	172	V	
+L	hariri	0	N	PLONLY
+L	hariri	2	N	PLONLY
+L	wanajeshi	9	N	PLONLY
+L	zoezi	1	N	PLONLY
+L	pesa	18	N	PLONLY
+L	koo	11	N	PLONLY
+L	tazamo	4	N	PLONLY
+L	anzishw	13	V	
+L	baiskeli	0	N	PLONLY
+L	hati	0	N	PLONLY
+L	am	232	V	
+L	pande	1	N	PLONLY
+L	bandari	0	N	PLONLY
+L	cho	95	N	PLONLY
+L	kwao	0	N	PLONLY
+L	tume	0	N	PLONLY
+L	kosefu	28	N	PLONLY
+L	izazi	3	N	PLONLY
+L	kimbizi	2	N	PLONLY
+L	tafut	7	V	
+L	pamb	5	V	
+L	dhuluma	0	N	PLONLY
+L	pamba	0	N	PLONLY
+L	igiz	22	V	
+L	we	95	N	PLONLY
+L	tat	7	V	
+L	imo	3	N	PLONLY
+L	shaba	0	N	PLONLY
+L	homa	0	N	PLONLY
+L	kumbi	11	N	PLONLY
+L	jumbe	11	N	PLONLY
+L	gharama	0	N	PLONLY
+L	shiriki	2	N	PLONLY
+L	hitaji	28	N	PLONLY
+L	gitaa	0	N	PLONLY
+L	shahidi	11	N	PLONLY
+L	kusanyiko	4	N	PLONLY
+L	sanamu	0	N	PLONLY
+L	poke	5	V	
+L	jamaa	0	N	PLONLY
+L	fuat	6	V	
+L	ipimo	3	N	PLONLY
+L	ipengele	3	N	PLONLY
+L	risasi	0	N	PLONLY
+L	endo	14	N	PLONLY
+L	hudumu	71	V	
+L	nakala	0	N	PLONLY
+L	tawa	2	N	PLONLY
+L	bongo	99	N	PLONLY
+L	fundish	6	V	
+L	pa	247	V	
+L	jukwaa	1	N	PLONLY
+L	paa	0	N	PLONLY
+L	paa	1	N	PLONLY;*RARE
+L	ongezek	19	V	
+L	riadha	0	N	PLONLY
+L	lindi	1	N	PLONLY
+L	dhara	1	N	PLONLY
+L	jibu	59	V	
+L	meneja	1	N	PLONLY
+L	jibu	1	N	PLONLY;*RARE
+L	jani	1	N	PLONLY
+L	ruk	5	V	
+L	tajiri	1	N	PLONLY
+L	bin	0	N	PLONLY
+L	rasi	0	N	PLONLY
+L	let	216	V	
+L	itengo	3	N	PLONLY
+L	mila	0	N	PLONLY
+L	bakteria	0	N	PLONLY
+L	mbuga	0	N	PLONLY
+L	wakilishi	2	N	PLONLY
+L	nguo	0	N	PLONLY
+L	ziara	0	N	PLONLY
+L	ekundu	110	ADJ	
+L	handisi	2	N	PLONLY
+L	u	271	V	
+L	fahamu	15	V	
+L	fahamu	0	N	PLONLY
+L	ua	1	N	PLONLY;*RARE
+L	ua	35	N	PLONLY;*RARE
+L	bao	371	N	PLONLY
+L	tasnia	0	N	PLONLY
+L	tambu	7	V	
+L	iumbe	3	N	PLONLY
+L	shinikizo	18	N	PLONLY
+L	gesi	0	N	PLONLY
+L	ume	2	N	PLONLY
+L	ilele	3	N	PLONLY
+L	igoma	3	N	PLONLY
+L	li	286	V	
+L	jenasi	0	N	PLONLY
+L	maktaba	0	N	PLONLY
+L	andiko	1	N	PLONLY
+L	simamizi	2	N	PLONLY
+L	anga	14	N	PLONLY
+L	neema	0	N	PLONLY
+L	hisabati	0	N	PLONLY
+L	j	225	V	
+L	pombe	0	N	PLONLY
+L	taa	4	N	PLONLY
+L	bilionea	1	N	PLONLY
+L	saratani	0	N	PLONLY
+L	nas	269	V	
+L	babu	1	N	PLONLY
+L	babu	0	N	PLONLY
+L	mez	12	V	
+L	meza	0	N	PLONLY
+L		331	N	PLONLY
+L	hisia	0	N	PLONLY
+L	pato	1	N	PLONLY
+L	vazi	1	N	PLONLY
+L	manispaa	0	N	PLONLY
+L	dhehebu	1	N	PLONLY
+L	tosh	7	V	
+L	tunda	1	N	PLONLY
+L	undombinu	27	N	PLONLY
+L	ondok	19	V	
+L	sinema	0	N	PLONLY
+L	nasaba	0	N	PLONLY
+L	dhambi	1	N	PLONLY
+L	gombea	2	N	PLONLY
+L	hadhi	0	N	PLONLY
+L	pasi	187	V	
+L	pasi	0	N	PLONLY
+L	chaguliw	6	V	
+L	bongo	2	N	PLONLY;*RARE
+L	kopo	4	N	PLONLY
+L	ongezeko	1	N	PLONLY
+L	geni	129	ADJ	
+L	simamo	4	N	PLONLY
+L	elfu	1	N	PLONLY
+L	bei	0	N	PLONLY
+L	wanamichezo	9	N	PLONLY
+L	pangilio	4	N	PLONLY
+L	stari	4	N	PLONLY
+L	kamusi	0	N	PLONLY
+L	imarish	22	V	
+L	zunguko	4	N	PLONLY
+L	shiriki	195	V	
+L	shiriki	132	ADJ	*RARE
+L	miliki	173	V	
+L	miliki	0	N	PLONLY
+L	miliki	2	N	PLONLY
+L	husika	2	N	PLONLY
+L	iti	3	N	PLONLY
+L	yai	1	N	PLONLY
+L		323	N	PLONLY
+L	bwawa	1	N	PLONLY
+L	choro	4	N	PLONLY
+L	injini	0	N	PLONLY
+L	imb	22	V	
+L	lind	88	V	
+L	hoteli	18	N	PLONLY
+L	taratibu	0	N	PLONLY
+L	zee	77	ADJ	
+L	somi	2	N	PLONLY
+L	zee	2	N	PLONLY
+L	shindw	65	V	
+L	angu	116	ADJ	
+L	ilabu	3	N	PLONLY
+L	tendo	1	N	PLONLY
+L	salaba	4	N	PLONLY
+L	eupe	112	ADJ	
+L	matatu	0	N	PLONLY
+L	ramani	0	N	PLONLY
+L	jaji	1	N	PLONLY
+L	shirikian	5	V	
+L	gogoro	4	N	PLONLY
+L	desturi	0	N	PLONLY
+L	andikw	13	V	
+L	pambano	1	N	PLONLY
+L	ajira	0	N	PLONLY
+L	herufi	0	N	PLONLY
+L	kiwa	11	N	PLONLY
+L	fuzu	15	V	
+L	kalenda	0	N	PLONLY
+L	ach	239	V	*RARE
+L	tovu	206	ADJ	
+L	itovu	3	N	PLONLY
+L	kaskazini-magharibi	0	N	PLONLY
+L	dai	174	V	
+L	taj	7	V	
+L	dai	1	N	PLONLY
+L	chang	90	V	
+L	changa	147	ADJ	
+L	tetezi	2	N	PLONLY
+L	hisa	0	N	PLONLY
+L	changa	4	N	PLONLY
+L	changa	2	N	PLONLY
+L	sekunde	0	N	PLONLY
+L	elekeo	14	N	PLONLY
+L	kulima	2	N	PLONLY
+L	alfabeti	0	N	PLONLY
+L	kuwepo	0	N	PLONLY
+L	burudani	0	N	PLONLY
+L	mashine	0	N	PLONLY
+L	safi	165	ADJ	
+L	hakikish	51	V	
+L	fursa	0	N	PLONLY
+L	poromoko	1	N	PLONLY
+L	sayari	0	N	PLONLY
+L	badilish	6	V	
+L	sem	5	V	
+L	tete	89	V	
+L	wakili	1	N	PLONLY
+L	irusi	3	N	PLONLY
+L	barafu	0	N	PLONLY
+L	chaji	15	V	
+L	iko	3	N	PLONLY
+L	volkeno	0	N	PLONLY
+L	ene	13	V	
+L	shamba	1	N	PLONLY
+L	gom	53	V	
+L	tawala	2	N	PLONLY
+L	marufuku	0	N	PLONLY
+L	lebo	0	N	PLONLY
+L	awamu	0	N	PLONLY
+L	meya	1	N	PLONLY
+L	tambulisho	11	N	PLONLY
+L	ku	236	V	
+L	raga	0	N	PLONLY
+L	adhifa	34	N	PLONLY
+L	jangwa	1	N	PLONLY
+L	zingati	16	V	
+L	amuzi	20	N	PLONLY
+L	bendera	0	N	PLONLY
+L	starehe	24	V	
+L	stawi	24	V	
+L	starehe	0	N	PLONLY
+L	milele	0	N	PLONLY
+L	zungu	2	N	PLONLY
+L	elementi	0	N	PLONLY
+L	dum	6	V	
+L	duma	0	N	PLONLY
+L	zaliwa	2	N	PLONLY
+L	domo	4	N	PLONLY
+L	staafu	192	V	
+L	staafu	2	N	PLONLY
+L	ngono	0	N	PLONLY
+L	pit	5	V	
+L	tumiaji	2	N	PLONLY
+L	ijani	3	N	PLONLY
+L	gumu	159	ADJ	
+L	daraka	1	N	PLONLY
+L	uz	43	V	
+L	ondo	19	V	
+L	wanamitindo	9	N	PLONLY
+L	ka	87	V	
+L	kaa	1	N	PLONLY
+L	biolojia	0	N	PLONLY
+L	kaa	0	N	PLONLY
+L	anda	13	V	
+L	geuzi	209	ADJ	
+L	teolojia	0	N	PLONLY
+L	chuano	4	N	PLONLY
+L	lim	12	V	
+L	teuliw	7	V	
+L	sumu	0	N	PLONLY
+L	pembe	0	N	PLONLY
+L	pembe	1	N	PLONLY
+L	nywele	11	N	PLONLY
+L	pamban	5	V	
+L	simami	5	V	
+L	unganish	38	V	
+L	elew	13	V	
+L	hotuba	0	N	PLONLY
+L	katuni	0	N	PLONLY
+L	tangazo	1	N	PLONLY
+L	sultani	1	N	PLONLY
+L	tabaka	18	N	PLONLY
+L	kilometa	0	N	PLONLY
+L	demokrasia	0	N	PLONLY
+L	cheze	6	V	
+L	uaw	41	V	
+L	kemikali	0	N	PLONLY
+L	saikolojia	0	N	PLONLY
+L	ziada	0	N	PLONLY
+L	ipande	3	N	PLONLY
+L	linzi	2	N	PLONLY
+L	bibi	1	N	PLONLY
+L	jenerali	1	N	PLONLY
+L	itendo	3	N	PLONLY
+L	ghuba	0	N	PLONLY
+L	neva	0	N	PLONLY
+L	fadhili	70	V	
+L	umba	26	N	PLONLY
+L	ajali	0	N	PLONLY
+L	hazina	0	N	PLONLY
+L	buni	15	V	
+L	tekelez	7	V	
+L	buni	0	N	PLONLY
+L	hafla	0	N	PLONLY
+L	endesh	75	V	
+L	chapisho	1	N	PLONLY
+L	pang	5	V	
+L	levy	12	V	
+L	panga	0	N	PLONLY
+L	hekalu	1	N	PLONLY
+L	wanahistoria	9	N	PLONLY
+L	shirika	2	N	PLONLY
+L	adhabu	0	N	PLONLY
+L	salama	0	N	PLONLY
+L	tabianchi	0	N	PLONLY
+L	karatasi	0	N	PLONLY
+L	kavu	149	ADJ	
+L	kozi	0	N	PLONLY
+L	sarafu	0	N	PLONLY
+L	chungaji	2	N	PLONLY
+L	runinga	0	N	PLONLY
+L	tahadhari	24	V	
+L	baki	83	V	
+L	baki	1	N	PLONLY
+L	tahadhari	0	N	PLONLY
+L	tahadhari	144	ADJ	*RARE
+L	pew	5	V	
+L	jasiriamali	2	N	PLONLY
+L	ala	0	N	PLONLY
+L	lishe	0	N	PLONLY
+L	iini	3	N	PLONLY
+L	hakika	0	N	PLONLY
+L	kanda	11	N	PLONLY
+L	shambulizi	1	N	PLONLY
+L	asidi	0	N	PLONLY
+L	chanjo	18	N	PLONLY
+L	sahili	17	V	
+L	nyanda	0	N	PLONLY
+L	taa	0	N	PLONLY
+L	bustani	0	N	PLONLY
+L	opera	0	N	PLONLY
+L	nahodha	1	N	PLONLY
+L	kuku	0	N	PLONLY
+L	halifu	85	V	
+L	akiba	0	N	PLONLY
+L	dansi	0	N	PLONLY
+L	igizo	1	N	PLONLY
+L		324	N	PLONLY
+L	ncha	0	N	PLONLY
+L	mboga	0	N	PLONLY
+L	metali	0	N	PLONLY
+L	jeni	0	N	PLONLY
+L	liturujia	0	N	PLONLY
+L	potez	5	V	
+L	tafiti	2	N	PLONLY
+L	hadhiri	201	V	
+L	hadhiri	2	N	PLONLY
+L	asi	84	V	
+L	vuti	25	V	
+L	asi	11	N	PLONLY
+L	amba	14	N	PLONLY
+L	pafu	1	N	PLONLY
+L	bongo	1	N	PLONLY
+L	kusini-magharibi	0	N	PLONLY
+L	nafsi	0	N	PLONLY
+L	kurasa	11	N	PLONLY
+L	protini	0	N	PLONLY
+L	rap	0	N	PLONLY
+L	gongo	4	N	PLONLY
+L	ikweta	0	N	PLONLY
+L	lango	4	N	PLONLY
+L	ichekesho	3	N	PLONLY
+L	seneti	0	N	PLONLY
+L	hamiaji	2	N	PLONLY
+L	bunifu	145	ADJ	
+L	bunifu	2	N	PLONLY
+L	kan	8	V	
+L	kana	0	N	PLONLY
+L	pungufu	28	N	PLONLY
+L	tibu	190	V	
+L	changi	6	V	
+L	bunduki	0	N	PLONLY
+L	ngome	0	N	PLONLY
+L	tibu	0	N	PLONLY
+L	ipaji	3	N	PLONLY
+L	malaria	0	N	PLONLY
+L	nuru	0	N	PLONLY
+L	no	353	N	PLONLY
+L	oh	345	ADJ	
+L	rukw	5	V	
+L	pepo	11	N	PLONLY
+L	kimbi	8	V	
+L	tengenezaji	2	N	PLONLY
+L	abu	0	N	PLONLY
+L	hitaji	71	V	
+L	rembo	28	N	PLONLY
+L	kusini-mashariki	0	N	PLONLY
+L	pungu	5	V	
+L	pito	4	N	PLONLY
+L	tamshi	1	N	PLONLY
+L	wanadiplomasia	9	N	PLONLY
+L	chunguz	6	V	
+L	husik	295	V	
+L	duni	130	ADJ	
+L	wanasoka	9	N	PLONLY
+L	delta	0	N	PLONLY
+L	kaimu	1	N	PLONLY
+L	tung	260	V	
+L	darasa	1	N	PLONLY
+L	jike	1	N	PLONLY
+L	farasi	0	N	PLONLY
+L	duru	15	V	
+L	duru	0	N	PLONLY
+L	rapa	1	N	PLONLY
+L	lahaja	0	N	PLONLY
+L	laini	0	N	PLONLY
+L	kondo	4	N	PLONLY
+L	nambari	0	N	PLONLY
+L	nara	4	N	PLONLY
+L	ada	0	N	PLONLY
+L	eti	26	N	PLONLY
+L	zalish	16	V	
+L	rekebisho	1	N	PLONLY
+L	wajibu	0	N	PLONLY
+L	kubali	179	V	
+L	pokezan	5	V	
+L	digrii	0	N	PLONLY
+L	nyoka	0	N	PLONLY
+L	maabara	0	N	PLONLY
+L	piano	0	N	PLONLY
+L	radio	0	N	PLONLY
+L	fahamik	6	V	
+L	sharti	1	N	PLONLY
+L	nyamapori	2	N	PLONLY
+L	azimio	1	N	PLONLY
+L	ioo	3	N	PLONLY
+L	dayosisi	0	N	PLONLY
+L	kuta	11	N	PLONLY
+L	kusany	242	V	
+L	kejeli	23	V	
+L	kejeli	0	N	PLONLY
+L	tata	11	N	PLONLY
+L	tumbo	11	N	PLONLY
+L	tumbo	1	N	PLONLY
+L	shtaka	1	N	PLONLY
+L	sugu	0	N	PLONLY
+L	wanadamu	9	N	PLONLY
+L	hamu	0	N	PLONLY
+L	fani	0	N	PLONLY
+L	andamizi	212	ADJ	
+L	homoni	0	N	PLONLY
+L	vurugu	0	N	PLONLY
+L	pinzani	2	N	PLONLY
+L	halmashauri	0	N	PLONLY
+L	lezi	28	N	PLONLY
+L	sadaka	0	N	PLONLY
+L	ongozaji	20	N	PLONLY
+L	winga	1	N	PLONLY
+L	tarakilishi	0	N	PLONLY
+L	wing	33	V	
+L	kaburi	1	N	PLONLY
+L	dumish	6	V	
+L	hoja	0	N	PLONLY
+L	faini	15	V	
+L	furiko	1	N	PLONLY
+L	faini	0	N	PLONLY
+L	duka	1	N	PLONLY
+L	wenzao	9	N	PLONLY
+L	ongo	29	N	PLONLY
+L	ongo	27	N	PLONLY
+L	beb	284	V	
+L	wanafalsafa	9	N	PLONLY
+L	amini	72	V	
+L	amini	0	N	PLONLY
+L	jeraha	1	N	PLONLY
+L	ak	21	V	
+L	maili	0	N	PLONLY
+L	intaneti	0	N	PLONLY
+L	oksijeni	0	N	PLONLY
+L	bandia	0	N	PLONLY
+L	simulizi	1	N	PLONLY
+L	maanish	244	V	
+L	wakilish	43	V	
+L	fungw	91	V	
+L	jini	1	N	PLONLY
+L	kamanda	1	N	PLONLY
+L	jini	0	N	PLONLY
+L	tamaa	0	N	PLONLY
+L	nukuu	17	V	
+L	lipuko	4	N	PLONLY
+L	nukuu	0	N	PLONLY
+L	ratibu	48	V	
+L	ratibu	2	N	PLONLY
+L	bahati	0	N	PLONLY
+L	bonyez	6	V	
+L	za	248	V	
+L	huruma	0	N	PLONLY
+L	insha	0	N	PLONLY
+L	kipa	1	N	PLONLY
+L	zawadi	0	N	PLONLY
+L	gonjwa	210	ADJ	
+L	gonjwa	2	N	PLONLY
+L	pana	136	ADJ	
+L	dume	1	N	PLONLY
+L	tembo	0	N	PLONLY
+L	muhtasari	0	N	PLONLY
+L	tamk	7	V	
+L	tambo	4	N	PLONLY
+L	tangaz	7	V	
+L	ini	1	N	PLONLY
+L	kwale	0	N	PLONLY
+L	haja	0	N	PLONLY
+L	kabilian	8	V	
+L	koo	1	N	PLONLY
+L	hula	27	N	PLONLY
+L	shipa	4	N	PLONLY
+L	igizaji	29	N	PLONLY
+L	wang	45	V	
+L	stahili	24	V	
+L	stahili	0	N	PLONLY
+L	uzi	35	N	PLONLY
+L	ladha	0	N	PLONLY
+L	njaa	0	N	PLONLY
+L	oda	0	N	PLONLY
+L	janga	1	N	PLONLY
+L	ndoto	0	N	PLONLY
+L	ifua	3	N	PLONLY
+L	misheni	0	N	PLONLY
+L	futi	0	N	PLONLY
+L	suli	4	N	PLONLY
+L	fadhili	2	N	PLONLY
+L	asubuhi	0	N	PLONLY
+L	ikulu	0	N	PLONLY
+L	tazamaji	2	N	PLONLY
+L	fupa	4	N	PLONLY
+L	penzi	2	N	PLONLY
+L	ibao	3	N	PLONLY
+L	kadi	0	N	PLONLY
+L	tambuliw	7	V	
+L	kaskazini-mashariki	0	N	PLONLY
+L	shaka	0	N	PLONLY
+L	dhiki	15	V	
+L	dhiki	0	N	PLONLY
+L	leseni	0	N	PLONLY
+L	bidii	0	N	PLONLY
+L	raundi	0	N	PLONLY
+L	ema	114	ADJ	
+L	kaboni	0	N	PLONLY
+L	halijoto	0	N	PLONLY
+L	shimo	1	N	PLONLY
+L	fuko	4	N	PLONLY
+L	shujaa	1	N	PLONLY
+L	nunu	5	V	
+L	embe	26	N	PLONLY
+L	akina	0	N	PLONLY
+L	geni	2	N	PLONLY
+L	sukari	0	N	PLONLY
+L	pigw	5	V	
+L	jitihada	0	N	PLONLY
+L	shughuliki	5	V	
+L	niaba	0	N	PLONLY
+L	kutan	31	V	
+L	chaguo	1	N	PLONLY
+L	nguzo	0	N	PLONLY
+L	ag	21	V	
+L	pim	5	V	
+L	jiuzulu	80	V	
+L	zizi	4	N	PLONLY
+L	sheikh	1	N	PLONLY
+L	nabii	1	N	PLONLY
+L	ikwazo	3	N	PLONLY
+L	teja	2	N	PLONLY
+L	juma	1	N	PLONLY
+L	hamasish	51	V	
+L	molekuli	0	N	PLONLY
+L	zana	0	N	PLONLY
+L	zana	1	N	PLONLY
+L	umini	29	N	PLONLY
+L	seneta	1	N	PLONLY
+L	wekw	33	V	
+L	undw	38	V	
+L	tay	7	V	
+L	rai	17	V	
+L	amu	21	V	
+L	rai	0	N	PLONLY
+L	taya	18	N	PLONLY;*RARE
+L	siki	5	V	
+L	araka	34	N	PLONLY
+L	angaza	14	N	PLONLY
+L		318	N	PLONLY
+L	vuguvugu	1	N	PLONLY
+L	lava	0	N	PLONLY
+L	robo	0	N	PLONLY
+L	jumuish	8	V	
+L	husian	8	V	
+L	tiririko	4	N	PLONLY
+L	nyw	221	V	
+L	shambulio	1	N	PLONLY
+L	enez	13	V	
+L	ungan	38	V	
+L	itikadi	0	N	PLONLY
+L	gumu	11	N	PLONLY
+L	parokia	0	N	PLONLY
+L	saumu	17	V	
+L	dharau	15	V	
+L	ongozo	14	N	PLONLY
+L	dharau	0	N	PLONLY
+L	saumu	0	N	PLONLY
+L	onge	19	V	
+L	diploma	0	N	PLONLY
+L	petroli	0	N	PLONLY
+L	jumuia	0	N	PLONLY
+L	tambarare	0	N	PLONLY
+L	wimbi	1	N	PLONLY
+L	athiri	47	V	
+L	gundu	6	V	
+L	ondolew	19	V	
+L	ifungo	3	N	PLONLY
+L	nyasi	11	N	PLONLY
+L	nyasi	1	N	PLONLY
+L	wanawe	9	N	PLONLY
+L	eleze	13	V	
+L	chapish	6	V	
+L	pigani	74	V	
+L	umbile	1	N	PLONLY
+L	nafaka	0	N	PLONLY
+L	tishu	0	N	PLONLY
+L	vulana	2	N	PLONLY
+L	wakala	1	N	PLONLY
+L	kuba	0	N	PLONLY
+L	cheki	15	V	
+L	cheki	0	N	PLONLY
+L	iunzi	3	N	PLONLY
+L	rithi	2	N	PLONLY
+L	inanda	3	N	PLONLY
+L	kata	8	V	
+L	jaribu	23	V	
+L	chekeshaji	2	N	PLONLY
+L	lal	230	V	*RARE
+L	dharura	0	N	PLONLY
+L	kliniki	0	N	PLONLY
+L	ngano	0	N	PLONLY
+L	kadirio	1	N	PLONLY
+L	kwaya	0	N	PLONLY
+L	chukuliw	6	V	
+L	diwani	1	N	PLONLY
+L	diwani	0	N	PLONLY
+L	swali	1	N	PLONLY
+L	sigara	0	N	PLONLY
+L	seminari	0	N	PLONLY
+L	chapishw	6	V	
+L	ekolojia	0	N	PLONLY
+L	kamatw	8	V	
+L	zigo	4	N	PLONLY
+L	sikiti	4	N	PLONLY
+L	itongoji	3	N	PLONLY
+L	wana	358	N	PLONLY
+L	abiria	1	N	PLONLY
+L	lango	1	N	PLONLY
+L	staarabu	24	V	
+L	chifu	1	N	PLONLY
+L	harusi	0	N	PLONLY
+L	tolew	7	V	
+L	ikolojia	0	N	PLONLY
+L	hatia	0	N	PLONLY
+L	swala	0	N	PLONLY
+L	hudhuri	32	V	
+L	wanafizikia	9	N	PLONLY
+L	tunz	277	V	
+L	haramu	0	N	PLONLY
+L	vunj	261	V	
+L	fereji	4	N	PLONLY
+L	jioni	0	N	PLONLY
+L	shabaha	0	N	PLONLY
+L	shauku	0	N	PLONLY
+L	tend	7	V	
+L	tenda	0	N	PLONLY
+L	angavu	103	ADJ	
+L	operesheni	0	N	PLONLY
+L	tun	250	V	
+L	rekebish	5	V	
+L	zungumz	16	V	
+L	dhati	0	N	PLONLY
+L	anguk	13	V	
+L	tofautian	7	V	
+L	jukuu	2	N	PLONLY
+L	zunguk	16	V	
+L	nyoya	373	N	PLONLY
+L	vimb	25	V	
+L	jinai	0	N	PLONLY
+L	kufunzi	2	N	PLONLY
+L	wenyezi	9	N	PLONLY
+L	astronomia	0	N	PLONLY
+L	skrini	0	N	PLONLY
+L	tegeme	7	V	
+L	adhimish	21	V	
+L	beti	83	V	
+L	beti	0	N	PLONLY
+L	nafuu	0	N	PLONLY
+L	beti	1	N	PLONLY;*RARE
+L	vuk	25	V	
+L	ny	222	V	
+L	some	7	V	
+L	pambo	1	N	PLONLY
+L	kamishna	1	N	PLONLY
+L	pumu	5	V	
+L	iatu	3	N	PLONLY
+L	sambaz	5	V	
+L	goli	1	N	PLONLY
+L	fungaji	2	N	PLONLY
+L	kia	4	N	PLONLY
+L	sukumo	4	N	PLONLY
+L	jela	0	N	PLONLY
+L	fanyikazi	2	N	PLONLY
+L	chemchemi	0	N	PLONLY
+L	tama	4	N	PLONLY
+L	taswira	0	N	PLONLY
+L	plastiki	0	N	PLONLY
+L	sare	0	N	PLONLY
+L	rudish	5	V	
+L	kakati	4	N	PLONLY
+L	hem	32	V	
+L	chor	6	V	
+L	tembe	7	V	
+L	fanyw	6	V	
+L	kampasi	0	N	PLONLY
+L	hema	1	N	PLONLY;*RARE
+L	jali	23	V	
+L	tani	0	N	PLONLY
+L	kongamano	1	N	PLONLY
+L	bia	0	N	PLONLY
+L	bia	1	N	PLONLY
+L	drama	0	N	PLONLY
+L	raisi	1	N	PLONLY
+L	chagu	6	V	
+L	iazi	3	N	PLONLY
+L	piganaji	2	N	PLONLY
+L	sag	5	V	
+L	ruhusu	17	V	
+L	sampuli	0	N	PLONLY
+L	kate	4	N	PLONLY;*RARE
+L	panu	5	V	
+L	songamano	4	N	PLONLY
+L	spika	0	N	PLONLY
+L	spika	1	N	PLONLY
+L	iziwi	3	N	PLONLY
+L		303	N	PLONLY
+L	madhumuni	0	N	PLONLY
+L	rufaa	0	N	PLONLY
+L	badilik	6	V	
+L	fanikiw	6	V	
+L	jadala	4	N	PLONLY
+L	kojo	4	N	PLONLY
+L	busara	0	N	PLONLY
+L	tasnifu	0	N	PLONLY
+L	tamthiliya	0	N	PLONLY
+L	ombi	1	N	PLONLY
+L	jasiri	23	V	
+L	lip	88	V	
+L	ingiz	22	V	
+L	akiolojia	0	N	PLONLY
+L	tish	7	V	
+L	fuatili	6	V	
+L	khalifa	1	N	PLONLY
+L	uti	35	N	PLONLY
+L	kasisi	1	N	PLONLY
+L	chuki	0	N	PLONLY
+L	nadra	42	ADJ	
+L	ish	218	V	
+L		297	N	PLONLY
+L	kamilish	8	V	
+L	beseni	18	N	PLONLY
+L	isha	0	N	PLONLY
+L	sakramenti	0	N	PLONLY
+L	treni	0	N	PLONLY
+L	vut	25	V	
+L	holanzi	207	ADJ	
+L	tengenezw	7	V	
+L	wezesh	33	V	
+L	pigan	5	V	
+L	dutu	0	N	PLONLY
+L	shambuli	5	V	
+L	himaya	0	N	PLONLY
+L	vuto	4	N	PLONLY
+L	ielelezo	3	N	PLONLY
+L	kauli	0	N	PLONLY
+L	manisipaa	0	N	PLONLY
+L	marathoni	0	N	PLONLY
+L	enzo	34	N	PLONLY
+L	kamera	18	N	PLONLY
+L	ahadi	0	N	PLONLY
+L	athira	0	N	PLONLY
+L	hasara	0	N	PLONLY
+L	nidhamu	0	N	PLONLY
+L	fanyik	6	V	
+L	fumbo	1	N	PLONLY
+L	itenzi	3	N	PLONLY
+L	gawanyiko	4	N	PLONLY
+L	nen	54	V	
+L	ngereza	346	ADJ	
+L	pelekw	5	V	
+L	ingiliano	14	N	PLONLY
+L	atomu	0	N	PLONLY
+L	kondoo	0	N	PLONLY
+L	shikili	5	V	
+L	sak	276	V	
+L	hasira	0	N	PLONLY
+L	ti	64	V	
+L	wanahabari	9	N	PLONLY
+L	jomba	2	N	PLONLY
+L	tiketi	0	N	PLONLY
+L	nazi	0	N	PLONLY
+L	omb	19	V	
+L	lowezi	2	N	PLONLY
+L	ambukiz	21	V	
+L	wak	43	V	
+L	linganish	12	V	
+L	gombe	91	V	
+L	panya	0	N	PLONLY
+L	tembele	7	V	
+L	vuke	4	N	PLONLY
+L	gunduzi	100	N	PLONLY
+L	thibitish	7	V	
+L	gereza	1	N	PLONLY
+L	stashahada	0	N	PLONLY
+L	hitilafu	37	V	
+L	koloni	2	N	PLONLY
+L	kosoaji	2	N	PLONLY
+L	hitilafu	0	N	PLONLY
+L	sindano	0	N	PLONLY
+L	fariki	15	V	
+L	ivuli	3	N	PLONLY
+L	dhabihu	15	V	
+L	agizo	105	N	PLONLY
+L	dhabihu	0	N	PLONLY
+L	seti	0	N	PLONLY
+L	oko	19	V	
+L	bajeti	0	N	PLONLY
+L	ghasia	0	N	PLONLY
+L	shuk	5	V	
+L	safish	5	V	
+L	shuka	18	N	PLONLY;*RARE
+L	ndizi	0	N	PLONLY
+L	mudu	49	V	
+L	ogele	19	V	
+L	dhamini	62	V	
+L	olew	19	V	
+L	ono	1	N	PLONLY
+L	inywaji	3	N	PLONLY
+L	golikipa	1	N	PLONLY
+L	ibali	3	N	PLONLY
+L	padre	1	N	PLONLY
+L	elez	13	V	
+L	timiz	7	V	
+L	andiko	14	N	PLONLY
+L	embamba	109	ADJ	
+L	makini	42	ADJ	
+L	kumbukw	31	V	
+L	onesho	1	N	PLONLY
+L	malizik	12	V	
+L	kongwe	146	ADJ	
+L	kingamwili	0	N	PLONLY
+L	kongwe	2	N	PLONLY
+L	liw	12	V	
+L	kusanyo	4	N	PLONLY
+L	chai	0	N	PLONLY
+L	amiri	30	V	
+L	fungu	6	V	
+L	imelea	3	N	PLONLY
+L	sosholojia	0	N	PLONLY
+L	amiri	1	N	PLONLY;*RARE
+L	wahi	81	V	
+L	wanamgambo	9	N	PLONLY
+L	shikamano	4	N	PLONLY
+L	kamba	0	N	PLONLY
+L	kasoro	0	N	PLONLY
+L	ijiti	3	N	PLONLY
+L	figo	1	N	PLONLY
+L	mbuzi	0	N	PLONLY
+L	shindan	5	V	
+L	twa	251	V	
+L	izuizi	3	N	PLONLY
+L	duara	0	N	PLONLY
+L	nembo	0	N	PLONLY
+L	pishi	2	N	PLONLY
+L	tumbuiz	40	V	
+L	iumbehai	3	N	PLONLY
+L	tihani	4	N	PLONLY
+L	hadhira	0	N	PLONLY
+L	isimu	0	N	PLONLY
+L	nyuki	0	N	PLONLY
+L	shingo	0	N	PLONLY
+L	tesw	7	V	
+L	chongaji	2	N	PLONLY
+L	iowevu	3	N	PLONLY
+L	haribu	58	V	
+L	itambaa	3	N	PLONLY
+L	wasilish	45	V	
+L	akaunti	0	N	PLONLY
+L	ham	234	V	
+L	jozi	0	N	PLONLY
+L	epuk	13	V	
+L	rejesh	5	V	
+L	punga	4	N	PLONLY
+L	komb	8	V	
+L	zito	157	ADJ	
+L	komba	0	N	PLONLY
+L	rengo	4	N	PLONLY
+L	njama	0	N	PLONLY
+L	wanakemia	9	N	PLONLY
+L	warsha	0	N	PLONLY
+L	enendo	96	N	PLONLY
+L	sista	1	N	PLONLY
+L	kingo	11	N	PLONLY
+L	boma	1	N	PLONLY
+L	atomi	0	N	PLONLY
+L	radhi	17	V	
+L	simam	5	V	
+L	ibuk	22	V	
+L	badili	15	V	
+L	wanamaji	9	N	PLONLY
+L	piramidi	18	N	PLONLY
+L	radhi	0	N	PLONLY
+L	tumbaku	0	N	PLONLY
+L	badili	1	N	PLONLY;*RARE
+L	sajili	48	V	
+L	uzw	43	V	
+L	pendekezo	1	N	PLONLY
+L	ipato	3	N	PLONLY
+L	zozo	4	N	PLONLY
+L	kanu	0	N	PLONLY
+L	sajili	0	N	PLONLY
+L	sajili	11	N	PLONLY
+L	idato	3	N	PLONLY
+L	isukari	3	N	PLONLY
+L	chui	0	N	PLONLY
+L	badilishw	6	V	
+L	badilishan	6	V	
+L	samaha	4	N	PLONLY
+L	kuita	39	V	
+L	nyongeza	0	N	PLONLY
+L	lia	4	N	PLONLY
+L	akademi	0	N	PLONLY
+L	o	253	V	
+L	wanabiolojia	9	N	PLONLY
+L	tarajio	1	N	PLONLY
+L	rushw	5	V	
+L	dei	0	N	PLONLY
+L	hedhi	0	N	PLONLY
+L	rushwa	0	N	PLONLY
+L	ishi	22	V	
+L	kimu	23	V	
+L	katw	8	V	
+L	pitish	5	V	
+L	ambao	14	N	PLONLY
+L	hakimu	1	N	PLONLY
+L	chuzi	4	N	PLONLY
+L	karama	0	N	PLONLY
+L	hubiri	202	V	
+L	kansa	0	N	PLONLY
+L	misa	0	N	PLONLY
+L	tumwa	2	N	PLONLY
+L	toba	0	N	PLONLY
+L	komesh	8	V	
+L	anthropolojia	0	N	PLONLY
+L	mang	12	V	
+L	pauni	0	N	PLONLY
+L	baharia	1	N	PLONLY
+L	lezi	2	N	PLONLY
+L	lezi	4	N	PLONLY
+L	walakini	0	N	PLONLY
+L	hitimu	2	N	PLONLY
+L	wekezaji	2	N	PLONLY
+L	kano	0	N	PLONLY
+L	theluthi	0	N	PLONLY
+L	pote	5	V	
+L	maiti	0	N	PLONLY
+L	changany	6	V	
+L	ambukizw	21	V	
+L	darubini	0	N	PLONLY
+L	uguzi	29	N	PLONLY
+L	temi	2	N	PLONLY
+L	baraka	0	N	PLONLY
+L	ndondi	0	N	PLONLY
+L	torok	7	V	
+L	inuko	14	N	PLONLY
+L	um	270	V	
+L	va	25	V	
+L	wasilian	45	V	
+L	chambuzi	2	N	PLONLY
+L	uma	35	N	PLONLY
+L	almasi	0	N	PLONLY
+L	fikra	205	N	PLONLY
+L	jengw	8	V	
+L	pembetatu	0	N	PLONLY
+L	milenia	0	N	PLONLY
+L	ngine	367	ADJ	
+L	unganishw	38	V	
+L	ilima	3	N	PLONLY
+L	lei	2	N	PLONLY
+L	luteni	1	N	PLONLY
+L	blogu	0	N	PLONLY
+L	dhamira	0	N	PLONLY
+L	hisani	0	N	PLONLY
+L	kaya	0	N	PLONLY
+L	wanaume	9	N	PLONLY
+L	bomu	1	N	PLONLY
+L	chapishaji	2	N	PLONLY
+L	shina	1	N	PLONLY
+L	fanan	6	V	
+L	achan	21	V	
+L	shemasi	1	N	PLONLY
+L	vitamini	0	N	PLONLY
+L	ifungu	3	N	PLONLY
+L	densi	0	N	PLONLY
+L	hekta	0	N	PLONLY
+L	tatu	7	V	
+L	vutano	4	N	PLONLY
+L	babake	0	N	PLONLY
+L	pend	259	V	
+L	itani	3	N	PLONLY
+L	inywa	3	N	PLONLY
+L	chele	4	N	PLONLY
+L	ashiki	47	V	
+L	iburi	3	N	PLONLY
+L	pelelezi	2	N	PLONLY
+L	tangulizi	2	N	PLONLY
+L	tamko	1	N	PLONLY
+L	pilipili	0	N	PLONLY
+L	sisimu	5	V	
+L	jahazi	18	N	PLONLY
+L	pumziko	1	N	PLONLY
+L	kuvu	0	N	PLONLY
+L	bata	1	N	PLONLY
+L	jiolojia	0	N	PLONLY
+L	nyani	0	N	PLONLY
+L	sarufi	0	N	PLONLY
+L	kony	8	V	
+L	pelek	5	V	
+L	ongozw	19	V	
+L	bondia	1	N	PLONLY
+L	rubani	1	N	PLONLY
+L	sakafu	0	N	PLONLY
+L	nomino	0	N	PLONLY
+L	lo	4	N	PLONLY
+L	ima	3	N	PLONLY
+L	kofia	0	N	PLONLY
+L	tezi	1	N	PLONLY
+L	ari	0	N	PLONLY
+L	le	12	V	
+L	idonda	3	N	PLONLY
+L	rika	1	N	PLONLY
+L	tropiki	0	N	PLONLY
+L	zungumzaji	2	N	PLONLY
+L	dia	0	N	PLONLY
+L	pointi	0	N	PLONLY
+L	leng	12	V	
+L	epesi	111	ADJ	
+L	fukuzw	6	V	
+L	pete	0	N	PLONLY
+L	kanali	1	N	PLONLY
+L	manowari	0	N	PLONLY
+L	idole	3	N	PLONLY
+L	godi	4	N	PLONLY
+L	vunjik	25	V	
+L	asasi	0	N	PLONLY
+L	pacha	1	N	PLONLY;*RARE
+L	tumiki	40	V	
+L	bima	0	N	PLONLY
+L	aya	0	N	PLONLY
+L	diski	0	N	PLONLY
+L	elektroni	0	N	PLONLY
+L	elektroniki	0	N	PLONLY
+L	choche	6	V	
+L	wanandoa	9	N	PLONLY
+L	ipenyo	3	N	PLONLY
+L	mak	12	V	
+L	bemb	6	V	
+L	tajw	7	V	
+L	tofautish	7	V	
+L	karabati	23	V	
+L	fugaji	2	N	PLONLY
+L	pua	1	N	PLONLY
+L	yatima	1	N	PLONLY
+L	shtuko	4	N	PLONLY
+L	karanga	0	N	PLONLY
+L	sentensi	0	N	PLONLY
+L	chimb	6	V	
+L	gofu	1	N	PLONLY
+L	gofu	0	N	PLONLY
+L	nguruwe	0	N	PLONLY
+L	tangazw	7	V	
+L	anwani	0	N	PLONLY
+L	idhini	0	N	PLONLY
+L	nukta	0	N	PLONLY
+L	hani	178	V	
+L	haragwe	1	N	PLONLY
+L	bomba	1	N	PLONLY
+L	kuhani	1	N	PLONLY
+L	kumbuk	31	V	
+L	isasi	3	N	PLONLY
+L	banda	1	N	PLONLY
+L	maliasili	0	N	PLONLY
+L	theolojia	0	N	PLONLY
+L	fukara	1	N	PLONLY
+L	ingili	22	V	
+L	mamba	0	N	PLONLY
+L	torati	0	N	PLONLY
+L	katili	124	ADJ	
+L	nururisho	4	N	PLONLY
+L	safara	4	N	PLONLY
+L	kucha	0	N	PLONLY
+L	kucha	1	N	PLONLY
+L	lita	0	N	PLONLY
+L	noti	0	N	PLONLY
+L	rutuba	0	N	PLONLY
+L	sumaku	0	N	PLONLY
+L	gai	6	V	
+L	hudumi	32	V	
+L	doa	1	N	PLONLY
+L	ivutio	3	N	PLONLY
+L	wali	9	N	PLONLY
+L	dereva	1	N	PLONLY
+L	samiati	4	N	PLONLY
+L	bweni	1	N	PLONLY
+L	sentimita	0	N	PLONLY
+L	igezo	3	N	PLONLY
+L	nyanya	0	N	PLONLY
+L	tek	7	V	
+L	gurudumu	1	N	PLONLY
+L	tishio	1	N	PLONLY
+L	jane	2	N	PLONLY
+L	divai	0	N	PLONLY
+L	istilahi	0	N	PLONLY
+L	likizo	0	N	PLONLY
+L	nzi	0	N	PLONLY
+L	shahidi	1	N	PLONLY
+L	pokeaji	2	N	PLONLY
+L	basilika	0	N	PLONLY
+L	punda	0	N	PLONLY
+L	jadili	59	V	
+L	onyeshw	19	V	
+L	adhimisho	1	N	PLONLY
+L	somaji	2	N	PLONLY
+L	achiliw	21	V	
+L	fundi	1	N	PLONLY
+L	talaka	0	N	PLONLY
+L	ipaumbele	3	N	PLONLY
+L	nishani	0	N	PLONLY
+L	nyong	5	V	
+L	tafakari	24	V	
+L		340	V	
+L	ig	22	V	
+L	hesabiw	32	V	
+L	nyonga	0	N	PLONLY
+L	shukrani	0	N	PLONLY
+L	tope	1	N	PLONLY
+L	viringo	4	N	PLONLY
+L	kashfa	0	N	PLONLY
+L	ruzuku	0	N	PLONLY
+L	fumbatio	0	N	PLONLY
+L	titi	1	N	PLONLY
+L	gomvi	28	N	PLONLY
+L	tai	0	N	PLONLY
+L	sali	17	V	
+L	pitishw	5	V	
+L	dhamana	0	N	PLONLY
+L	pwa	2	N	PLONLY
+L	pasw	5	V	
+L	kuni	11	N	PLONLY
+L	haribik	36	V	
+L	okozi	20	N	PLONLY
+L	shetani	1	N	PLONLY
+L	gawanyo	4	N	PLONLY
+L	peo	28	N	PLONLY
+L	lemavu	2	N	PLONLY
+L	tengw	7	V	
+L		326	N	PLONLY
+L	rudi	5	V	
+L	dundo	4	N	PLONLY
+L	ujiza	27	N	PLONLY
+L	sikiliz	5	V	
+L	kimbiaji	2	N	PLONLY
+L	shilingi	0	N	PLONLY
+L	panga	11	N	PLONLY
+L	hubiri	2	N	PLONLY
+L	tokan	273	V	
+L	ikanisa	3	N	PLONLY
+L	taala	4	N	PLONLY
+L	sokwe	1	N	PLONLY
+L	pori	1	N	PLONLY
+L	kazo	4	N	PLONLY
+L	antibiotiki	0	N	PLONLY
+L	juba	0	N	PLONLY
+L	nadhiri	0	N	PLONLY
+L	tabu	0	N	PLONLY
+L	takataka	0	N	PLONLY
+L	tuhuma	0	N	PLONLY
+L	wadi	0	N	PLONLY
+L	himiz	32	V	
+L	pik	5	V	
+L	isababishi	3	N	PLONLY
+L	inyesi	3	N	PLONLY
+L	seto	4	N	PLONLY
+L	suluhisho	1	N	PLONLY
+L	jalada	1	N	PLONLY
+L	fanikish	6	V	
+L	chomw	6	V	
+L	chipukizi	1	N	PLONLY
+L	tabiri	50	V	
+L	onzi	14	N	PLONLY
+L	isa	3	N	PLONLY
+L	harufu	0	N	PLONLY
+L	embo	370	ADJ	
+L	faraja	0	N	PLONLY
+L	rembo	2	N	PLONLY
+L	ndovu	0	N	PLONLY
+L	fidia	0	N	PLONLY
+L	kasoko	0	N	PLONLY
+L	kete	0	N	PLONLY
+L	vumbuzi	2	N	PLONLY
+L	kilo	0	N	PLONLY
+L	kamilik	8	V	
+L		335	N	PLONLY
+L	sikio	1	N	PLONLY
+L	ngao	0	N	PLONLY
+L	tupu	151	ADJ	
+L	tupu	0	N	PLONLY
+L	tini	1	N	PLONLY
+L	elimish	13	V	
+L	tiririk	7	V	
+L	endelezo	14	N	PLONLY
+L	pigaji	2	N	PLONLY
+L	fut	6	V	
+L	hakiki	171	V	
+L	peleke	5	V	
+L	avu	34	N	PLONLY
+L	fuvu	1	N	PLONLY
+L	mbu	0	N	PLONLY
+L	satelaiti	0	N	PLONLY
+L	inu	22	V	
+L	vami	25	V	
+L	pango	1	N	PLONLY
+L	hidrojeni	0	N	PLONLY
+L	pango	0	N	PLONLY
+L	hamish	36	V	
+L	dhoruba	0	N	PLONLY
+L	ugu	41	V	
+L	ingizw	22	V	
+L	gimba	1	N	PLONLY
+L	majimaji	42	ADJ	
+L	milimita	0	N	PLONLY
+L	elekez	13	V	
+L	onekano	27	N	PLONLY
+L	fikiri	6	V	
+L	lazimishw	12	V	
+L	aya	34	N	PLONLY
+L	chungwa	1	N	PLONLY
+L	ikao	3	N	PLONLY
+L	ghorofa	18	N	PLONLY
+L	chungwa	0	N	PLONLY
+L	sababishw	5	V	
+L	shoga	1	N	PLONLY
+L	jio	28	N	PLONLY
+L	kondomu	0	N	PLONLY
+L	fafanu	6	V	
+L	tayarish	7	V	
+L	pindi	0	N	PLONLY
+L	sahani	0	N	PLONLY
+L	gahawa	4	N	PLONLY
+L	gomo	4	N	PLONLY
+L	tando	11	N	PLONLY
+L	aibu	0	N	PLONLY
+L	krioli	0	N	PLONLY
+L	kidhi	23	V	
+L	dubu	1	N	PLONLY
+L	jedwali	1	N	PLONLY
+L	taalam	2	N	PLONLY
+L	zito	2	N	PLONLY
+L	ngumi	0	N	PLONLY
+L	njozi	0	N	PLONLY
+L	wodi	0	N	PLONLY
+L	tem	7	V	
+L	po	5	V	
+L	fikish	6	V	
+L	kapteni	1	N	PLONLY
+L	chujo	4	N	PLONLY
+L	itu	14	N	PLONLY
+L	itifaki	0	N	PLONLY
+L	kona	0	N	PLONLY
+L	linda	2	N	PLONLY
+L		328	N	PLONLY
+L	nywila	0	N	PLONLY
+L	ratiba	0	N	PLONLY
+L	hudumu	2	N	PLONLY
+L	twiga	0	N	PLONLY
+L	pon	5	V	
+L	isima	3	N	PLONLY
+L	kupatwa	0	N	PLONLY
+L	afa	1	N	PLONLY;*RARE
+L	chom	6	V	
+L	dem	283	V	
+L	itikio	14	N	PLONLY
+L	lori	1	N	PLONLY
+L	farao	1	N	PLONLY
+L	sanduku	1	N	PLONLY
+L	roketi	0	N	PLONLY
+L	chach	228	V	*RARE
+L	dema	1	N	PLONLY;*RARE
+L	pitio	1	N	PLONLY
+L	vuvi	2	N	PLONLY
+L	inchi	0	N	PLONLY
+L	fujo	0	N	PLONLY
+L	telek	7	V	
+L	tikis	7	V	
+L	har	36	V	
+L	windaji	2	N	PLONLY
+L	farakano	1	N	PLONLY
+L	ashiri	13	V	
+L	baa	1	N	PLONLY
+L	nyika	1	N	PLONLY
+L	baa	0	N	PLONLY
+L	mba	0	N	PLONLY
+L	enu	117	ADJ	
+L	thibitishw	7	V	
+L	imam	0	N	PLONLY
+L	song	7	V	
+L	sisitiz	7	V	
+L	rahisish	5	V	
+L	ito	3	N	PLONLY
+L	hori	1	N	PLONLY
+L	hori	0	N	PLONLY
+L	nyangumi	0	N	PLONLY
+L	katakat	8	V	
+L	leg	12	V	
+L	pum	5	V	
+L	zabuni	186	V	
+L	aminifu	156	ADJ	
+L	aminifu	20	N	PLONLY
+L	zabuni	0	N	PLONLY
+L	cheche	1	N	PLONLY
+L	zio	4	N	PLONLY
+L	diplomasia	0	N	PLONLY
+L	faragha	0	N	PLONLY
+L	fungwa	2	N	PLONLY
+L	husishw	8	V	
+L	inyago	3	N	PLONLY
+L	fimbo	0	N	PLONLY
+L	forodha	0	N	PLONLY
+L	roboti	0	N	PLONLY
+L	saruji	0	N	PLONLY
+L	senati	0	N	PLONLY
+L	fa	243	V	
+L	idonge	3	N	PLONLY
+L	funguliw	6	V	
+L	kalamu	0	N	PLONLY
+L	mashua	0	N	PLONLY
+L	nzige	0	N	PLONLY
+L	sinodi	0	N	PLONLY
+L	su	263	V	
+L	kamat	8	V	
+L	pigo	1	N	PLONLY
+L	pendez	5	V	
+L	chembechembe	0	N	PLONLY
+L	pumzi	0	N	PLONLY
+L	supu	0	N	PLONLY
+L	zidi	188	V	
+L	hadhara	4	N	PLONLY
+L	nyoo	4	N	PLONLY
+L	lami	0	N	PLONLY
+L	nyongo	0	N	PLONLY
+L	obiti	0	N	PLONLY
+L	pumzik	5	V	
+L	ondoko	14	N	PLONLY
+L	pengo	1	N	PLONLY
+L	chupa	0	N	PLONLY
+L	chupa	1	N	PLONLY
+L	korom	8	V	
+L	tup	63	V	
+L	rusu	17	V	
+L	pevu	69	ADJ	
+L	sambazw	5	V	
+L	kemboi	39	V	
+L	tundu	1	N	PLONLY
+L	kemboi	1	N	PLONLY
+L	rusu	0	N	PLONLY
+L	talanta	0	N	PLONLY
+L	tundu	0	N	PLONLY
+L	tupa	0	N	PLONLY
+L	koroma	1	N	PLONLY;*RARE
+L	kimbili	8	V	
+L	kubaliw	8	V	
+L	tamu	163	ADJ	
+L	zimu	4	N	PLONLY
+L	hamishw	36	V	
+L	ikombe	3	N	PLONLY
+L	wanauchumi	9	N	PLONLY
+L	tofali	1	N	PLONLY
+L	tenzi	11	N	PLONLY
+L	buibui	0	N	PLONLY
+L	suluhu	0	N	PLONLY
+L	anda	101	N	PLONLY
+L	kadiriw	8	V	
+L	komunisti	2	N	PLONLY
+L	wa	27	N	PLONLY
+L	gamba	1	N	PLONLY
+L	kelele	1	N	PLONLY
+L	fahari	0	N	PLONLY
+L	fueli	0	N	PLONLY
+L	download	15	V	
+L	baini	15	V	
+L	faulu	15	V	
+L	safirish	5	V	
+L	chimbuko	1	N	PLONLY
+L	fadhaiko	4	N	PLONLY
+L	taji	4	N	PLONLY
+L	haji	0	N	PLONLY
+L	haji	1	N	PLONLY;*RARE
+L	poromok	5	V	
+L	wingu	1	N	PLONLY
+L	hitimisho	1	N	PLONLY
+L		330	N	PLONLY
+L	nyororo	4	N	PLONLY
+L	pandishw	5	V	
+L	dirisha	1	N	PLONLY
+L	teule	2	N	PLONLY
+L	ibete	3	N	PLONLY
+L	pikipiki	0	N	PLONLY
+L	sungura	0	N	PLONLY
+L	gaw	6	V	
+L	tayarishw	7	V	
+L	ambukizo	1	N	PLONLY
+L	shanga	11	N	PLONLY
+L	ikomo	3	N	PLONLY
+L	motisha	0	N	PLONLY
+L	jaz	8	V	
+L	himili	37	V	
+L	hogo	27	N	PLONLY
+L	kwep	12	V	
+L	momonyoko	4	N	PLONLY
+L	himili	4	N	PLONLY
+L	jaza	0	N	PLONLY
+L	stesheni	0	N	PLONLY
+L	tanzu	0	N	PLONLY
+L	tanzu	42	ADJ	
+L	wasili	184	V	
+L	boti	0	N	PLONLY
+L	oo	26	N	PLONLY
+L	botania	0	N	PLONLY
+L		304	N	PLONLY
+L	domo	1	N	PLONLY
+L	kategoria	0	N	PLONLY
+L	athiriw	75	V	
+L	iba	14	N	PLONLY
+L	irukanjia	3	N	PLONLY
+L	sururu	4	N	PLONLY
+L	changiaji	2	N	PLONLY
+L	kampaundi	0	N	PLONLY
+L	protoni	0	N	PLONLY
+L	wenzi	9	N	PLONLY;*RARE
+L	adu	21	V	
+L	cheng	6	V	
+L	sakat	5	V	
+L	umb	41	V	
+L	abudu	30	V	
+L	lindw	12	V	
+L	pasuaji	2	N	PLONLY
+L	chenga	0	N	PLONLY
+L	neli	0	N	PLONLY
+L	ngeli	0	N	PLONLY
+L	sakata	0	N	PLONLY
+L	sukum	64	V	
+L	batizaji	2	N	PLONLY
+L	ungu	26	N	PLONLY
+L	chungu	78	ADJ	
+L	zingo	4	N	PLONLY
+L	skauti	1	N	PLONLY
+L	chaneli	0	N	PLONLY
+L	chungu	0	N	PLONLY
+L	nondo	0	N	PLONLY
+L	toni	0	N	PLONLY
+L	husish	8	V	
+L	athirik	75	V	
+L	shangaz	5	V	
+L	shahara	4	N	PLONLY
+L	pind	5	V	
+L	pagani	2	N	PLONLY
+L	ayo	34	N	PLONLY
+L	ankara	0	N	PLONLY
+L	pinde	11	N	PLONLY;*RARE
+L	kom	241	V	
+L	naw	54	V	
+L	heshimu	37	V	
+L	shereheke	5	V	
+L	ekari	0	N	PLONLY
+L	koma	0	N	PLONLY
+L	tufe	0	N	PLONLY
+L	zidish	16	V	
+L	meja	1	N	PLONLY
+L	uzaji	29	N	PLONLY
+L	riziki	0	N	PLONLY
+L	siti	0	N	PLONLY
+L	zinaa	0	N	PLONLY
+L	tumbawe	1	N	PLONLY
+L	toano	4	N	PLONLY
+L	latitudo	0	N	PLONLY
+L	lulu	0	N	PLONLY
+L	propaganda	0	N	PLONLY
+L	semina	0	N	PLONLY
+L	karani	1	N	PLONLY
+L	tafsiri	2	N	PLONLY
+L	ban	6	V	
+L	tahakiki	24	V	
+L	funik	6	V	
+L	onesh	19	V	
+L	sagaji	2	N	PLONLY
+L	kani	0	N	PLONLY
+L	kiri	177	V	
+L	rejele	5	V	
+L	nene	142	ADJ	
+L	pepo	18	N	PLONLY
+L	vumili	25	V	
+L	bangi	0	N	PLONLY
+L	mantiki	0	N	PLONLY
+L	swada	27	N	PLONLY
+L	ridhaa	0	N	PLONLY
+L	sabuni	0	N	PLONLY
+L	sifuri	0	N	PLONLY
+L	gus	6	V	
+L	wanasaikolojia	9	N	PLONLY
+L	sitish	7	V	
+L	nakshi	49	V	
+L	futw	6	V	
+L	tokw	7	V	
+L	maada	0	N	PLONLY
+L	modeli	0	N	PLONLY
+L	nakshi	0	N	PLONLY
+L	chafu	150	ADJ	
+L	dau	2	N	PLONLY
+L	wanazuoni	9	N	PLONLY
+L	lolongo	4	N	PLONLY
+L	uchi	35	N	PLONLY
+L	kromosomu	0	N	PLONLY
+L	rasimu	0	N	PLONLY
+L	tauni	0	N	PLONLY
+L	zaburi	0	N	PLONLY
+L	bichi	125	ADJ	
+L	irutubisho	3	N	PLONLY
+L	zani	4	N	PLONLY
+L	hija	0	N	PLONLY
+L	karamu	0	N	PLONLY
+L	ngamia	0	N	PLONLY
+L	penalti	0	N	PLONLY
+L	platinamu	0	N	PLONLY
+L	orodheshw	19	V	
+L	ongezw	19	V	
+L	vutiw	25	V	
+L	itunguu	3	N	PLONLY
+L	zalendo	2	N	PLONLY
+L	gunduliw	6	V	
+L	chumi	2	N	PLONLY
+L	wanahisabati	9	N	PLONLY
+L	betri	0	N	PLONLY
+L	keki	0	N	PLONLY
+L	mbingu	0	N	PLONLY
+L	ganga	2	N	PLONLY
+L	ogani	0	N	PLONLY
+L	ap	13	V	
+L	ting	7	V	
+L	chan	6	V	
+L	bak	6	V	
+L	wanafamilia	9	N	PLONLY
+L	lelew	12	V	
+L	baka	1	N	PLONLY
+L	uga	35	N	PLONLY
+L	tetemeko	1	N	PLONLY
+L	hadhara	0	N	PLONLY
+L	furahi	6	V	
+L	jivu	1	N	PLONLY
+L	fukwe	11	N	PLONLY
+L	vena	0	N	PLONLY
+L	nyongw	5	V	
+L	zikw	16	V	
+L	koti	1	N	PLONLY
+L	igo	34	N	PLONLY
+L	goti	1	N	PLONLY
+L	itambulisho	3	N	PLONLY
+L	tao	1	N	PLONLY
+L	imamu	1	N	PLONLY
+L	iapo	3	N	PLONLY
+L	ateri	0	N	PLONLY
+L	pampu	0	N	PLONLY
+L	pendekez	5	V	
+L	wind	33	V	
+L	simuli	5	V	
+L	zinga	4	N	PLONLY
+L	shindani	2	N	PLONLY
+L	kaguzi	2	N	PLONLY
+L	jezi	0	N	PLONLY
+L	ani	13	V	
+L	iboko	3	N	PLONLY
+L	kofi	1	N	PLONLY
+L	dikteta	1	N	PLONLY
+L	dioksidi	0	N	PLONLY
+L	mahari	0	N	PLONLY
+L	usuli	0	N	PLONLY
+L	tekelezw	7	V	
+L	jusi	4	N	PLONLY
+L	sikilizaji	2	N	PLONLY
+L	inyonga	3	N	PLONLY
+L	heshimiwa	2	N	PLONLY
+L	shon	73	V	
+L	fich	6	V	
+L	andaliw	13	V	
+L	ipawa	3	N	PLONLY
+L	deni	1	N	PLONLY
+L	vamizi	2	N	PLONLY
+L	ipofu	3	N	PLONLY
+L	barakoa	0	N	PLONLY
+L	gramu	0	N	PLONLY
+L	malighafi	0	N	PLONLY
+L	nam	52	V	
+L	ogop	19	V	
+L	ajiriw	293	V	
+L	buni	4	N	PLONLY
+L	semi	11	N	PLONLY
+L	itanda	3	N	PLONLY
+L	hasibu	2	N	PLONLY
+L	eksirei	0	N	PLONLY
+L	itambo	3	N	PLONLY
+L	buni	2	N	PLONLY
+L	mbuni	0	N	PLONLY
+L	ipandauso	3	N	PLONLY
+L	pumu	1	N	PLONLY
+L	kauri	0	N	PLONLY
+L	izuizini	3	N	PLONLY
+L	konsonanti	0	N	PLONLY
+L	zabibu	0	N	PLONLY
+L	tekw	7	V	
+L	chozi	1	N	PLONLY
+L	fundishia	39	V	
+L	lipiz	12	V	
+L	bweha	0	N	PLONLY
+L	kanzu	0	N	PLONLY
+L	konokono	0	N	PLONLY
+L	maya	0	N	PLONLY
+L	skizofrenia	0	N	PLONLY
+L	zib	16	V	
+L	kabili	23	V	
+L	geuz	6	V	
+L	sisitizo	4	N	PLONLY
+L	iashiria	3	N	PLONLY
+L	epidemiolojia	0	N	PLONLY
+L	filimbi	0	N	PLONLY
+L	mango	0	N	PLONLY
+L	ok	19	V	
+L	ep	13	V	
+L	kit	287	V	
+L	fasili	15	V	
+L	elewek	13	V	
+L	chawi	2	N	PLONLY
+L	bakari	0	N	PLONLY
+L	fomu	0	N	PLONLY
+L	ita	3	N	PLONLY
+L	njiwa	0	N	PLONLY
+L	shayiri	0	N	PLONLY
+L	silabi	0	N	PLONLY
+L	tabibu	0	N	PLONLY
+L	geuk	6	V	
+L	ijidudu	3	N	PLONLY
+L	jumbe	1	N	PLONLY
+L	ichefuchefu	3	N	PLONLY
+L	ifupisho	3	N	PLONLY
+L	isu	3	N	PLONLY
+L	feri	0	N	PLONLY
+L	hifadhidata	0	N	PLONLY
+L	gawanyw	6	V	
+L	tiw	7	V	
+L	windo	1	N	PLONLY
+L	zembe	148	ADJ	
+L	pangaji	2	N	PLONLY
+L	zahanati	0	N	PLONLY
+L	lish	292	V	
+L	yeyuk	16	V	
+L	semo	4	N	PLONLY
+L	tegemean	7	V	
+L	asteroidi	0	N	PLONLY
+L	hadubini	0	N	PLONLY
+L	subira	0	N	PLONLY
+L	tawasifu	0	N	PLONLY
+L	kopi	23	V	
+L	chambu	6	V	
+L	kahawa	4	N	PLONLY
+L	andaaji	20	N	PLONLY
+L	rudishw	5	V	
+L	simamish	5	V	
+L	tapik	7	V	
+L	bega	1	N	PLONLY
+L	tungi	4	N	PLONLY
+L	kilogramu	0	N	PLONLY
+L	kopi	0	N	PLONLY
+L	aminik	21	V	
+L	puto	1	N	PLONLY
+L	piki	5	V	
+L	punguzw	5	V	
+L	ibofu	3	N	PLONLY
+L	imi	376	N	PLONLY
+L	fisi	0	N	PLONLY
+L	kulungu	0	N	PLONLY
+L	safiri	2	N	PLONLY
+L	afaka	14	N	PLONLY
+L	mwafaka	42	ADJ	
+L	radidi	5	V	
+L	agiz	21	V	
+L	ura	26	N	PLONLY
+L	lazimish	12	V	
+L	ibwagizo	3	N	PLONLY
+L	anasa	0	N	PLONLY
+L	biokemia	0	N	PLONLY
+L	mamake	0	N	PLONLY
+L	mbolea	0	N	PLONLY
+L	pomboo	0	N	PLONLY
+L	staili	0	N	PLONLY
+L	rekodiw	5	V	
+L	teremko	4	N	PLONLY
+L	feleji	0	N	PLONLY
+L	helikopta	0	N	PLONLY
+L	mustakabali	0	N	PLONLY
+L	rehema	0	N	PLONLY
+L	zamu	0	N	PLONLY
+L	pet	5	V	
+L	son	7	V	
+L	tabasamu	24	V	
+L	tag	7	V	
+L	kabidhi	59	V	
+L	bainish	6	V	
+L		314	N	PLONLY
+L	kuki	4	N	PLONLY
+L	akademia	0	N	PLONLY
+L	sanifu	2	N	PLONLY
+L	taarab	0	N	PLONLY
+L	fanyi	6	V	
+L	ibanda	3	N	PLONLY
+L	kubalik	8	V	
+L	dhamiri	0	N	PLONLY
+L	sabato	0	N	PLONLY
+L	sarakasi	0	N	PLONLY
+L	ichaka	3	N	PLONLY
+L	hamaham	51	V	
+L	baruti	0	N	PLONLY
+L	chokaa	0	N	PLONLY
+L	fiziolojia	0	N	PLONLY
+L	karate	0	N	PLONLY
+L	tahajia	0	N	PLONLY
+L	tenganish	7	V	
+L	hifadhiw	32	V	
+L	iwakilishi	3	N	PLONLY
+L	malizi	12	V	
+L	telez	7	V	
+L	wash	45	V	
+L	onyo	1	N	PLONLY
+L	antijeni	0	N	PLONLY
+L	hakimiliki	0	N	PLONLY
+L	nyundo	0	N	PLONLY
+L	silika	0	N	PLONLY
+L	sumakuumeme	0	N	PLONLY
+L	beti	11	N	PLONLY
+L	chafy	6	V	
+L	ib	22	V	
+L	subiri	24	V	
+L	samba	65	V	
+L	valiw	25	V	
+L	zungumzw	16	V	
+L	jitu	1	N	PLONLY
+L	chachu	0	N	PLONLY
+L	sisimizi	0	N	PLONLY
+L	volkano	0	N	PLONLY
+L	tu	249	V	
+L	andamanaji	365	N	PLONLY
+L	ifaru	3	N	PLONLY
+L	nyonyesh	5	V	
+L	shambuliw	5	V	
+L	galaksi	1	N	PLONLY
+L	kasri	1	N	PLONLY
+L	fuwele	0	N	PLONLY
+L	nge	0	N	PLONLY
+L	radi	0	N	PLONLY
+L	zambarau	0	N	PLONLY
+L	koso	8	V	
+L	shirikish	5	V	
+L	zalishaji	2	N	PLONLY
+L	batizw	6	V	
+L	fichu	6	V	
+L	kosekan	8	V	
+L	iuno	3	N	PLONLY
+L	hamasa	0	N	PLONLY
+L	uaji	29	N	PLONLY
+L	riba	0	N	PLONLY
+L	tanuri	0	N	PLONLY
+L	zalian	16	V	
+L	haram	1	N	PLONLY
+L	ilindi	3	N	PLONLY
+L	ghala	1	N	PLONLY
+L	mende	0	N	PLONLY
+L	mkabala	0	N	PLONLY
+L	nanga	0	N	PLONLY
+L	tohara	0	N	PLONLY
+L	wasia	0	N	PLONLY
+L	juan	8	V	
+L	chong	6	V	
+L	tamb	7	V	
+L	geuko	1	N	PLONLY
+L	hanga	2	N	PLONLY
+L	kwe	2	N	PLONLY
+L	fomula	0	N	PLONLY
+L	hoki	0	N	PLONLY
+L	kunguru	0	N	PLONLY
+L	methali	0	N	PLONLY
+L	hanga	4	N	PLONLY
+L	peny	5	V	
+L	isukuku	3	N	PLONLY
+L	lipi	12	V	
+L	tuliz	40	V	
+L	mwinyi	1	N	PLONLY
+L	ioni	0	N	PLONLY
+L	motokaa	0	N	PLONLY
+L	swada	4	N	PLONLY
+L	ofa	0	N	PLONLY
+L	peninsula	0	N	PLONLY
+L	iwavi	3	N	PLONLY
+L	tone	1	N	PLONLY
+L	haribiw	36	V	
+L	kandamiz	8	V	
+L	ofisa	1	N	PLONLY
+L	ipanya	3	N	PLONLY
+L	fuatano	4	N	PLONLY
+L	imbunga	3	N	PLONLY
+L	chumba	2	N	PLONLY
+L	popo	0	N	PLONLY
+L	sentigredi	0	N	PLONLY
+L	pangw	65	V	
+L	ko	354	N	PLONLY
+L	wajibik	43	V	
+L	buniw	6	V	
+L	gongano	4	N	PLONLY
+L	aloi	0	N	PLONLY
+L	dira	0	N	PLONLY
+L	estrojeni	0	N	PLONLY
+L	mwag	52	V	
+L	pikw	5	V	
+L	pendw	74	V	
+L	tafsiriw	7	V	
+L	kabaila	1	N	PLONLY
+L	ivumishi	3	N	PLONLY
+L	tulivu	68	ADJ	
+L	aliko	14	N	PLONLY
+L	kab	285	V	
+L	laghai	44	V	
+L	fumuko	4	N	PLONLY
+L	songo	4	N	PLONLY
+L	biskuti	0	N	PLONLY
+L	divisheni	0	N	PLONLY
+L	zawa	2	N	PLONLY
+L	tumw	279	V	
+L	altare	0	N	PLONLY
+L	dozi	0	N	PLONLY
+L	rumba	0	N	PLONLY
+L	rupia	0	N	PLONLY
+L	samani	0	N	PLONLY
+L	savana	0	N	PLONLY
+L	tija	0	N	PLONLY
+L	tawaliw	278	V	
+L	fikiri	15	V	
+L	achw	21	V	
+L	kadiri	8	V	
+L	koko	4	N	PLONLY
+L	sawazish	5	V	
+L	tengan	7	V	
+L	karibi	8	V	
+L	ipenzi	3	N	PLONLY
+L	tangi	1	N	PLONLY
+L	fremu	0	N	PLONLY
+L	halaiki	0	N	PLONLY
+L	halifu	2	N	PLONLY
+L	nguchiro	0	N	PLONLY
+L	nyotamkia	0	N	PLONLY
+L	uterasi	0	N	PLONLY
+L	pooz	5	V	
+L	vurug	25	V	
+L	achi	21	V	
+L	chekesh	6	V	
+L	stahimili	24	V	
+L	pijini	0	N	PLONLY
+L	gang	53	V	
+L	tani	7	V	
+L	hui	23	V	
+L	nakisi	196	V	
+L	ishawishi	3	N	PLONLY
+L	kombora	1	N	PLONLY
+L	ibu	22	V	
+L	shtakiw	74	V	
+L	umw	41	V	
+L	iota	3	N	PLONLY
+L	arusi	0	N	PLONLY
+L	hatima	0	N	PLONLY
+L	kunde	0	N	PLONLY
+L	dhamini	2	N	PLONLY
+L	nakisi	0	N	PLONLY
+L	sahau	17	V	
+L	chezw	6	V	
+L	ingilian	22	V	
+L	haini	85	V	
+L	jeruhiw	8	V	
+L	orodhesh	19	V	
+L	sajiliw	5	V	
+L	ikohozi	3	N	PLONLY
+L	inubi	3	N	PLONLY
+L	tarumbeta	1	N	PLONLY
+L	gluteni	0	N	PLONLY
+L	graviti	0	N	PLONLY
+L	leza	0	N	PLONLY
+L	pendo	1	N	PLONLY
+L	ajiri	72	V	
+L	eng	13	V	
+L	pole	68	ADJ	
+L	kataz	8	V	
+L	ifafa	3	N	PLONLY
+L	enge	14	N	PLONLY
+L	undaji	29	N	PLONLY
+L	anatomia	0	N	PLONLY
+L	bayana	0	N	PLONLY
+L	dizeli	0	N	PLONLY
+L	jibini	0	N	PLONLY
+L	hifadhi	2	N	PLONLY
+L	jao	4	N	PLONLY;*RARE
+L	simamishw	5	V	
+L	tupw	63	V	
+L	itoweo	3	N	PLONLY
+L	sufuria	18	N	PLONLY
+L	katekista	1	N	PLONLY
+L	ipigo	3	N	PLONLY
+L	mchwa	0	N	PLONLY
+L	kop	8	V	
+L	uliz	41	V	
+L	pendele	5	V	
+L	jamiian	8	V	
+L	oz	19	V	
+L	pele	11	N	PLONLY
+L	dopamini	0	N	PLONLY
+L	gia	0	N	PLONLY
+L	sufi	0	N	PLONLY
+L	kope	11	N	PLONLY
+L	urani	0	N	PLONLY
+L	kopa	1	N	PLONLY;*RARE
+L	gongo	1	N	PLONLY
+L	sukosuko	4	N	PLONLY
+L	kombo	8	V	
+L	zindu	16	V	
+L	kimbilio	1	N	PLONLY
+L	kinga	4	N	PLONLY
+L	tazami	7	V	
+L	pendwa	2	N	PLONLY
+L	ovari	0	N	PLONLY
+L	vuj	25	V	
+L	jitahidi	23	V	
+L	shuhudi	5	V	
+L	wekez	33	V	
+L	idubini	3	N	PLONLY
+L	kaazi	2	N	PLONLY
+L	fungan	6	V	
+L	shikaman	5	V	
+L	vunjw	25	V	
+L	genge	1	N	PLONLY
+L	ishazi	3	N	PLONLY
+L	shati	1	N	PLONLY
+L	baisikeli	0	N	PLONLY
+L	changu	0	N	PLONLY
+L	famasia	0	N	PLONLY
+L	jana	0	N	PLONLY
+L	jana	1	N	PLONLY
+L	madrasa	0	N	PLONLY
+L	ot	266	V	
+L	chunguzi	2	N	PLONLY
+L	alfajiri	0	N	PLONLY
+L	jenetikia	0	N	PLONLY
+L	lenzi	0	N	PLONLY
+L	husika	29	N	PLONLY
+L	nyutroni	0	N	PLONLY
+L	fir	6	V	
+L	gomb	6	V	
+L	tand	7	V	
+L	tap	7	V	
+L	sharifu	17	V	
+L	angazi	13	V	
+L	zingatiw	16	V	
+L	shale	4	N	PLONLY
+L	fufu	6	V	
+L	injilish	22	V	
+L	ungw	38	V	
+L	jongo	1	N	PLONLY
+L	benchi	0	N	PLONLY
+L	fidla	0	N	PLONLY
+L	fira	0	N	PLONLY
+L	hijabu	0	N	PLONLY
+L	metaboli	0	N	PLONLY
+L	silinda	0	N	PLONLY
+L	sharifu	1	N	PLONLY;*RARE
+L	ja	8	V	
+L	ruhusiw	5	V	
+L	ororo	108	ADJ	
+L	adilifu	20	N	PLONLY
+L	bafu	18	N	PLONLY
+L	punje	0	N	PLONLY
+L	jaa	1	N	PLONLY;*RARE
+L	soge	7	V	
+L	wanakijiji	9	N	PLONLY
+L	zushi	2	N	PLONLY
+L	boreshw	6	V	
+L	dhoofish	6	V	
+L	amko	14	N	PLONLY
+L	uzio	35	N	PLONLY
+L	alizeti	0	N	PLONLY
+L	hilali	0	N	PLONLY
+L	idi	0	N	PLONLY
+L	korti	0	N	PLONLY
+L	longitudo	0	N	PLONLY
+L	miwani	0	N	PLONLY
+L	omo	0	N	PLONLY
+L	podikasti	0	N	PLONLY
+L	utomvu	0	N	PLONLY
+L	pindu	5	V	
+L	endeshw	13	V	
+L	bovu	138	ADJ	
+L	chotara	1	N	PLONLY
+L	idusia	3	N	PLONLY
+L	ipodozi	3	N	PLONLY
+L	igw	22	V	
+L	lazw	12	V	
+L	somw	7	V	
+L	dari	1	N	PLONLY
+L	hamasishaji	2	N	PLONLY
+L	undu	4	N	PLONLY
+L	tini	4	N	PLONLY
+L	fungu	1	N	PLONLY
+L	alumini	0	N	PLONLY
+L	pasipoti	0	N	PLONLY
+L	siha	0	N	PLONLY
+L	kog	8	V	
+L	pos	5	V	
+L	fug	6	V	
+L	zi	264	V	
+L	kauk	8	V	
+L	ale	14	N	PLONLY
+L	apishw	13	V	
+L	endeshaji	20	N	PLONLY
+L	inu	3	N	PLONLY
+L	ipeo	3	N	PLONLY
+L	ilema	3	N	PLONLY
+L	fu	169	ADJ	
+L	tapo	1	N	PLONLY
+L	ndama	0	N	PLONLY
+L	posa	0	N	PLONLY
+L	changanyw	6	V	
+L	kinda	1	N	PLONLY
+L	tuhumiwa	2	N	PLONLY
+L	kansela	1	N	PLONLY
+L	asante	0	N	PLONLY
+L	mbizi	0	N	PLONLY
+L	sekretarieti	0	N	PLONLY
+L	yoga	0	N	PLONLY
+L	tamani	24	V	
+L	fundishw	6	V	
+L	fyonz	6	V	
+L	andaman	13	V	
+L	ipepeo	3	N	PLONLY
+L	pasuk	5	V	
+L	faidik	6	V	
+L	shirikishw	5	V	
+L	jamzito	2	N	PLONLY
+L	shangao	4	N	PLONLY
+L	jenetiki	0	N	PLONLY
+L	chakat	6	V	*RARE
+L	tii	50	V	
+L	koma	8	V	
+L	teu	7	V	
+L	nyenyekevu	68	ADJ	
+L	juto	1	N	PLONLY
+L	amsh	21	V	
+L	kusudi	31	V	
+L	tesek	7	V	
+L	ifundo	3	N	PLONLY
+L	fuo	11	N	PLONLY
+L	fitina	0	N	PLONLY
+L	kafara	0	N	PLONLY
+L	da	4	N	PLONLY
+L	pensheni	0	N	PLONLY
+L	pundamilia	0	N	PLONLY
+L	funguo	11	N	PLONLY
+L	dar	6	V	
+L	kinz	8	V	
+L	konyez	8	V	
+L	sus	7	V	
+L	busu	15	V	
+L	iunga	3	N	PLONLY
+L	dhoofik	6	V	
+L	hatarish	36	V	
+L	kataliw	8	V	
+L	nunuliw	5	V	
+L	irabu	0	N	PLONLY
+L	zege	0	N	PLONLY
+L	busu	1	N	PLONLY;*RARE
+L	habusu	1	N	PLONLY;*RARE
+L	hitajik	32	V	
+L	pimw	5	V	
+L	dhibitiw	6	V	
+L	fuko	11	N	PLONLY
+L	fikirik	6	V	
+L	sainiw	5	V	
+L	fuko	1	N	PLONLY
+L	ichaa	3	N	PLONLY
+L	kombozi	2	N	PLONLY
+L	jeneza	1	N	PLONLY
+L	kasa	0	N	PLONLY
+L	itoto	3	N	PLONLY
+L	kunguni	0	N	PLONLY
+L	rununu	0	N	PLONLY
+L	tusi	181	V	
+L	zuk	16	V	
+L	gawanyik	6	V	
+L	inasaba	3	N	PLONLY
+L	anzi	14	N	PLONLY
+L	tusi	1	N	PLONLY
+L	kuti	11	N	PLONLY
+L	ingiliw	22	V	
+L	patan	5	V	
+L	ibonyezo	3	N	PLONLY
+L	kuti	1	N	PLONLY
+L	rija	4	N	PLONLY
+L	chiriku	0	N	PLONLY
+L	kanga	0	N	PLONLY
+L	tusi	0	N	PLONLY
+L	nakili	49	V	
+L	jumuishw	8	V	
+L	kodish	8	V	
+L	sisimko	4	N	PLONLY
+L	eropleni	0	N	PLONLY
+L	judo	0	N	PLONLY
+L	kurugenzi	0	N	PLONLY
+L	shomoro	0	N	PLONLY
+L	tungamo	0	N	PLONLY
+L	pond	5	V	
+L	osh	19	V	
+L	kong	8	V	
+L	kubalian	8	V	
+L	tambiko	1	N	PLONLY
+L	saidi	1	N	PLONLY
+L	ele	375	N	PLONLY
+L	ichocheo	3	N	PLONLY
+L	tungaji	2	N	PLONLY
+L	ajenda	0	N	PLONLY
+L	dhima	0	N	PLONLY
+L	karakana	0	N	PLONLY
+L	chelew	6	V	
+L	fukuz	6	V	
+L	ambatan	21	V	
+L	sanidi	17	V	
+L	ainish	21	V	
+L	stawish	7	V	
+L	chaka	1	N	PLONLY
+L	rukaji	2	N	PLONLY
+L	tukufu	2	N	PLONLY
+L	kanda	4	N	PLONLY
+L	bastola	0	N	PLONLY
+L	hayati	0	N	PLONLY
+L	nitrojeni	0	N	PLONLY
+L	suruali	0	N	PLONLY
+L	zoolojia	0	N	PLONLY
+L	safirishw	5	V	
+L	ileo	3	N	PLONLY
+L	iwiliwili	3	N	PLONLY
+L	mufti	1	N	PLONLY
+L	vinyo	356	N	PLONLY
+L	tako	1	N	PLONLY
+L	kungu	11	N	PLONLY
+L	funguo	0	N	PLONLY
+L	idhaa	0	N	PLONLY
+L	kamari	0	N	PLONLY
+L	kengele	0	N	PLONLY
+L	majeruhi	0	N	PLONLY
+L	hindi	4	N	PLONLY
+L	ramia	0	N	PLONLY
+L	kaang	8	V	
+L	ijito	3	N	PLONLY
+L	chimbaji	2	N	PLONLY
+L	wanaakiolojia	9	N	PLONLY
+L	imarik	22	V	
+L	patanish	5	V	
+L	saidian	5	V	
+L	vun	25	V	
+L	iambishi	3	N	PLONLY
+L	bati	1	N	PLONLY
+L	brigedia	1	N	PLONLY
+L	korosho	1	N	PLONLY
+L	ungamo	1	N	PLONLY
+L	wanamapinduzi	9	N	PLONLY
+L	simulizi	2	N	PLONLY
+L	klorini	0	N	PLONLY
+L	kwaresima	0	N	PLONLY
+L	lama	0	N	PLONLY
+L	megawati	0	N	PLONLY
+L	noma	0	N	PLONLY
+L	pakiti	0	N	PLONLY
+L	tafakuri	0	N	PLONLY
+L	zungumzi	16	V	
+L	jambazi	1	N	PLONLY
+L	hojiw	291	V	
+L	komeshw	8	V	
+L	jogoo	1	N	PLONLY
+L	ielezo	3	N	PLONLY
+L	irai	3	N	PLONLY
+L	liwali	1	N	PLONLY
+L	yoga	28	N	PLONLY
+L	waridi	1	N	PLONLY
+L	dua	0	N	PLONLY
+L	harambee	0	N	PLONLY
+L	hektari	0	N	PLONLY
+L	hela	0	N	PLONLY
+L	kakao	0	N	PLONLY
+L	idari	3	N	PLONLY
+L	misioni	0	N	PLONLY
+L	ruwaza	0	N	PLONLY
+L	soda	0	N	PLONLY
+L	zing	16	V	
+L	nus	5	V	
+L	balehe	15	V	
+L	fuatw	6	V	
+L	semekan	5	V	
+L	ionjo	3	N	PLONLY
+L	ipele	3	N	PLONLY
+L	rejeshw	5	V	
+L	umi	41	V	
+L	zuiw	16	V	
+L	patanishi	2	N	PLONLY
+L	trilioni	1	N	PLONLY
+L	ani	14	N	PLONLY
+L	faila	0	N	PLONLY
+L	haiba	0	N	PLONLY
+L	mofimu	0	N	PLONLY
+L	wanaanga	9	N	PLONLY
+L	elewan	13	V	
+L	fi	6	V	
+L	haramia	1	N	PLONLY
+L	pean	5	V	
+L	sikitish	5	V	
+L	jiometria	0	N	PLONLY
+L	karafuu	0	N	PLONLY
+L	mbega	0	N	PLONLY
+L	nyumbu	0	N	PLONLY
+L	teksi	0	N	PLONLY
+L	wikendi	0	N	PLONLY
+L	teng	7	V	
+L	linganishw	12	V	
+L	ibonzo	3	N	PLONLY
+L	pagazi	2	N	PLONLY
+L	angamiz	13	V	
+L	itiki	22	V	
+L	shoka	1	N	PLONLY
+L	nyofu	55	ADJ	
+L	siba	4	N	PLONLY
+L	katekisimu	0	N	PLONLY
+L	kutu	0	N	PLONLY
+L	shajara	0	N	PLONLY
+L	skeli	0	N	PLONLY
+L	tangawizi	0	N	PLONLY
+L	tsunami	0	N	PLONLY
+L	tubu	193	V	
+L	idhinish	22	V	
+L	oan	19	V	
+L	tuli	40	V	
+L	zi	366	N	PLONLY
+L	bosi	1	N	PLONLY
+L	jemadari	1	N	PLONLY
+L	kundu	4	N	PLONLY
+L	statili	4	N	PLONLY
+L	wanamfalme	9	N	PLONLY
+L	imondo	3	N	PLONLY
+L	mamluki	0	N	PLONLY
+L	marimba	0	N	PLONLY
+L	sajili	2	N	PLONLY
+L	enda	20	N	PLONLY
+L	serotonini	0	N	PLONLY
+L	fund	6	V	
+L	pun	5	V	
+L	funz	6	V	
+L	batili	15	V	
+L	fasiri	70	V	
+L	chek	6	V	
+L	pandw	5	V	
+L	saidiw	5	V	
+L	bango	1	N	PLONLY
+L	kisio	1	N	PLONLY
+L	tende	4	N	PLONLY
+L	fufuk	6	V	
+L	inuk	22	V	
+L	yeyush	16	V	
+L	zorot	16	V	
+L	anguko	1	N	PLONLY
+L	buti	1	N	PLONLY
+L	izunguzungu	3	N	PLONLY
+L	kesha	4	N	PLONLY
+L	iko	14	N	PLONLY
+L	gome	1	N	PLONLY
+L	bet	15	V	
+L	bundi	0	N	PLONLY
+L	buti	0	N	PLONLY
+L	chapati	0	N	PLONLY
+L	fasiri	0	N	PLONLY
+L	jeuri	0	N	PLONLY
+L	kandarasi	0	N	PLONLY
+L	kebo	0	N	PLONLY
+L	waasi	9	N	PLONLY
+L	nasibu	0	N	PLONLY
+L	neuroni	0	N	PLONLY
+L	zaka	0	N	PLONLY
+L	funza	1	N	PLONLY;*RARE
+L	nyony	5	V	
+L	chemsh	6	V	
+L	gaidi	1	N	PLONLY
+L	idhinishw	22	V	
+L	pokelew	5	V	
+L	sikik	5	V	
+L	dau	1	N	PLONLY
+L	itubio	3	N	PLONLY
+L	cheshi	2	N	PLONLY
+L	inara	3	N	PLONLY
+L	iunganishi	3	N	PLONLY
+L	mbochi	0	N	PLONLY
+L	sili	0	N	PLONLY
+L	tunu	0	N	PLONLY
+L	boga	1	N	PLONLY
+L	igae	3	N	PLONLY
+L	igogo	3	N	PLONLY
+L	adabu	0	N	PLONLY
+L	jihadi	0	N	PLONLY
+L	pongezi	0	N	PLONLY
+L	sharia	0	N	PLONLY
+L	gawany	6	V	
+L	halalish	51	V	
+L	hiji	37	V	
+L	vumbu	25	V	
+L	paji	1	N	PLONLY
+L	faranga	0	N	PLONLY
+L	lawama	0	N	PLONLY
+L	mbweha	0	N	PLONLY
+L	saksafoni	0	N	PLONLY
+L	senti	0	N	PLONLY
+L	agu	21	V	
+L	bomo	6	V	
+L	dung	6	V	
+L	fur	6	V	
+L	stahiki	50	V	
+L	gong	6	V	
+L	shughulik	5	V	
+L	zalishw	16	V	
+L	chimbo	1	N	PLONLY
+L	inamasi	3	N	PLONLY
+L	jenzi	2	N	PLONLY
+L	tambaachi	2	N	PLONLY
+L	amala	27	N	PLONLY
+L	chipu	6	V	
+L	ajenti	1	N	PLONLY
+L	albino	1	N	PLONLY
+L	bakuli	1	N	PLONLY
+L	geti	18	N	PLONLY
+L	finyanzi	2	N	PLONLY
+L	seremala	1	N	PLONLY
+L	nazi	4	N	PLONLY
+L	fantasia	0	N	PLONLY
+L	hekaya	0	N	PLONLY
+L	juisi	0	N	PLONLY
+L	lafudhi	0	N	PLONLY
+L	mbari	0	N	PLONLY
+L	fasiri	2	N	PLONLY
+L	tunza	2	N	PLONLY
+L	pau	0	N	PLONLY
+L	saizi	0	N	PLONLY
+L	suti	0	N	PLONLY
+L	vokali	0	N	PLONLY
+L	zinki	0	N	PLONLY
+L	no	5	V	
+L	onj	19	V	
+L	pash	5	V	
+L	letw	12	V	
+L	punguk	5	V	
+L	shushw	5	V	
+L	tishi	7	V	
+L	gauni	1	N	PLONLY
+L	wangalizi	9	N	PLONLY
+L	sambazaji	2	N	PLONLY
+L	taro	4	N	PLONLY
+L	etimolojia	0	N	PLONLY
+L	fadhila	0	N	PLONLY
+L	kanoni	0	N	PLONLY
+L	shawishi	2	N	PLONLY
+L	nikotini	0	N	PLONLY
+L	paundi	0	N	PLONLY
+L	stempu	0	N	PLONLY
+L	ridhik	5	V	
+L	gawiw	6	V	
+L	kumbw	31	V	
+L	bano	1	N	PLONLY
+L	chung	6	V	
+L	ito	14	N	PLONLY
+L	bahatish	6	V	
+L	fiw	6	V	
+L	ridhish	5	V	
+L	sagw	5	V	
+L	farisi	1	N	PLONLY
+L	koko	1	N	PLONLY
+L	burudishaji	2	N	PLONLY
+L	famasia	2	N	PLONLY
+L	hisani	2	N	PLONLY
+L	kaa	4	N	PLONLY
+L	wanaanthropolojia	9	N	PLONLY
+L	shonaji	2	N	PLONLY
+L	unganisho	27	N	PLONLY
+L	ifuniko	3	N	PLONLY
+L	amfibia	0	N	PLONLY
+L	koni	0	N	PLONLY
+L	hakiki	2	N	PLONLY
+L	huri	27	N	PLONLY
+L	nyungunyungu	0	N	PLONLY
+L	ondo	66	N	PLONLY
+L	rafadha	0	N	PLONLY
+L	vali	0	N	PLONLY
+L	ele	13	V	
+L	pony	5	V	
+L	tili	7	V	
+L	fahali	1	N	PLONLY
+L	jabari	1	N	PLONLY
+L	kontena	1	N	PLONLY
+L	wanakondoo	9	N	PLONLY
+L	antena	0	N	PLONLY
+L	doria	0	N	PLONLY
+L	metorolojia	0	N	PLONLY
+L	asi	20	N	PLONLY
+L	neutroni	0	N	PLONLY
+L	shupavu	42	ADJ	
+L	bofy	6	V	
+L	kond	8	V	
+L	pambazuk	5	V	
+L	sony	7	V	
+L	kok	8	V	
+L	suk	64	V	
+L	ghani	15	V	
+L	shuruti	17	V	
+L	yakini	60	V	
+L	zoe	16	V	
+L	chok	6	V	
+L	dhani	15	V	
+L	saliti	48	V	
+L	tunzw	63	V	
+L	chunguzw	6	V	
+L	dungw	6	V	
+L	hifadhi	32	V	
+L	sikilizw	5	V	
+L	tazamiw	7	V	
+L	handaki	1	N	PLONLY
+L	isahani	3	N	PLONLY
+L	shemeji	1	N	PLONLY
+L	dondoo	1	N	PLONLY
+L	kunga	2	N	PLONLY
+L	kunga	4	N	PLONLY
+L	gwiji	1	N	PLONLY
+L	ganzi	0	N	PLONLY
+L	ghani	0	N	PLONLY
+L	jamuhuri	0	N	PLONLY
+L	katani	0	N	PLONLY
+L	kongosho	0	N	PLONLY
+L	sodiamu	0	N	PLONLY
+L	tembe	0	N	PLONLY
+L	thuluthi	0	N	PLONLY
+L	tumbili	0	N	PLONLY
+L	yakini	0	N	PLONLY
+L	konda	1	N	PLONLY;*RARE
+L	sumbufu	69	ADJ	
+L	gugu	1	N	PLONLY
+L	kabidhiw	8	V	
+L	kiuk	8	V	
+L	paroko	1	N	PLONLY
+L	tikiti	1	N	PLONLY
+L	levi	2	N	PLONLY
+L	chunusi	0	N	PLONLY
+L	joka	1	N	PLONLY
+L	kibodi	0	N	PLONLY
+L	maskani	0	N	PLONLY
+L	mbayuwayu	0	N	PLONLY
+L	mikrobiolojia	0	N	PLONLY
+L	ongo	20	N	PLONLY
+L	ongo	14	N	PLONLY
+L	shangwe	0	N	PLONLY
+L	stima	0	N	PLONLY
+L	tikiti	0	N	PLONLY
+L	che	4	N	PLONLY;*RARE
+L	takas	7	V	
+L	iolwa	3	N	PLONLY
+L	tego	4	N	PLONLY
+L	tamanio	1	N	PLONLY
+L	harish	36	V	
+L	jadilian	8	V	
+L	washw	45	V	
+L	injilisti	20	N	PLONLY
+L	pingamizi	1	N	PLONLY
+L	alasiri	0	N	PLONLY
+L	budi	0	N	PLONLY
+L	hila	0	N	PLONLY
+L	lakabu	0	N	PLONLY
+L	madhabahu	0	N	PLONLY
+L	shira	0	N	PLONLY
+L	dokez	6	V	
+L	italu	3	N	PLONLY
+L	furahish	6	V	
+L	shaurian	5	V	
+L	shinikiz	5	V	
+L	fungo	4	N	PLONLY
+L	kasi	4	N	PLONLY
+L	kato	4	N	PLONLY
+L	lio	4	N	PLONLY
+L	azma	0	N	PLONLY
+L		313	N	PLONLY
+L	kasuku	0	N	PLONLY
+L	nguli	0	N	PLONLY
+L	pweza	0	N	PLONLY
+L	rada	0	N	PLONLY
+L	samawati	0	N	PLONLY
+L	simujanja	0	N	PLONLY
+L	sintaksia	0	N	PLONLY
+L	zeituni	0	N	PLONLY
+L	mulik	52	V	
+L	pep	5	V	
+L	usi	38	V	
+L	zawadi	16	V	
+L	lipu	12	V	
+L	nat	54	V	
+L	hasimu	58	V	
+L	shukuru	17	V	
+L	akisi	30	V	
+L	og	262	V	
+L	asisi	84	V	
+L	kagu	8	V	
+L	kabiliw	8	V	
+L	kaliw	8	V	
+L	elezw	13	V	
+L	jazw	8	V	
+L	kahaba	1	N	PLONLY
+L	changanu	6	V	
+L	harakish	36	V	
+L	sahihish	5	V	
+L	thamini	24	V	
+L	iganja	3	N	PLONLY
+L	ijusi	3	N	PLONLY
+L	ovu	20	N	PLONLY
+L	amara	0	N	PLONLY
+L	baiolojia	0	N	PLONLY
+L	geji	0	N	PLONLY
+L	katalogi	0	N	PLONLY
+L	asisi	20	N	PLONLY
+L	sinagogi	0	N	PLONLY
+L	paku	5	V	*RARE
+L	hasimu	1	N	PLONLY;*RARE
+L	vu	268	V	
+L	fifi	6	V	
+L	fikira	18	N	PLONLY
+L	gogo	1	N	PLONLY
+L	gawan	6	V	
+L	gharami	6	V	
+L	panuliw	5	V	
+L	akida	1	N	PLONLY
+L	gando	4	N	PLONLY
+L	kizi	4	N	PLONLY
+L	sajenti	1	N	PLONLY
+L	iraka	3	N	PLONLY
+L	ivuko	3	N	PLONLY
+L	astashahada	0	N	PLONLY
+L	chawa	0	N	PLONLY
+L	chokoleti	0	N	PLONLY
+L	duaradufu	0	N	PLONLY
+L	heli	0	N	PLONLY
+L	heroini	0	N	PLONLY
+L	laana	0	N	PLONLY
+L	liz	12	V	
+L	ndoo	0	N	PLONLY
+L	oparesheni	0	N	PLONLY
+L	tambi	0	N	PLONLY
+L	yadi	0	N	PLONLY
+L	fikir	6	V	*RARE
+L	chuj	6	V	
+L	koho	8	V	
+L	dadisi	62	V	
+L	nunuzi	2	N	PLONLY
+L	chezesh	6	V	
+L	poz	5	V	
+L	timilik	7	V	
+L	zeek	16	V	
+L	bubu	1	N	PLONLY
+L	kalimani	2	N	PLONLY
+L	karimu	2	N	PLONLY
+L	kufu	4	N	PLONLY
+L	jembe	1	N	PLONLY
+L	dinosauri	0	N	PLONLY
+L	ilani	0	N	PLONLY
+L	jiometri	0	N	PLONLY
+L	kasiba	0	N	PLONLY
+L	komunyo	0	N	PLONLY
+L	nyenje	0	N	PLONLY
+L	sataranji	0	N	PLONLY
+L	shutuma	0	N	PLONLY
+L	soksi	0	N	PLONLY
+L	telegrafu	0	N	PLONLY
+L	wosia	0	N	PLONLY
+L	feli	15	V	
+L	kusanyik	31	V	
+L	laji	2	N	PLONLY
+L	zoga	4	N	PLONLY
+L	pezi	1	N	PLONLY
+L	chelewesh	6	V	
+L	tambulish	7	V	
+L	weke	33	V	
+L	gumba	77	ADJ	
+L	gumba	0	N	PLONLY
+L	kamisheni	0	N	PLONLY
+L	mondo	0	N	PLONLY
+L	mubashara	0	N	PLONLY
+L	tepu	0	N	PLONLY
+L	dak	6	V	
+L	lap	12	V	
+L	me	12	V	
+L	rand	5	V	
+L	hamaki	57	V	
+L	hulu	23	V	
+L	radidi	17	V	
+L	sibu	17	V	
+L	amk	21	V	
+L	waz	33	V	
+L	lazimik	12	V	
+L	kwaju	4	N	PLONLY
+L	shumaa	4	N	PLONLY
+L	elekezw	13	V	
+L	imarishw	22	V	
+L	jumlish	8	V	
+L	pigi	5	V	
+L	vutw	25	V	
+L	daftari	18	N	PLONLY
+L	idani	3	N	PLONLY
+L	ishindo	3	N	PLONLY
+L	nada	4	N	PLONLY
+L	siwa	1	N	PLONLY
+L	daka	0	N	PLONLY
+L	dhahania	0	N	PLONLY
+L	dhihaka	0	N	PLONLY
+L	hamaki	0	N	PLONLY
+L	ibara	0	N	PLONLY
+L	malenga	0	N	PLONLY
+L	wajiri	9	N	PLONLY
+L	randa	0	N	PLONLY
+L	rehani	0	N	PLONLY
+L	reptilia	0	N	PLONLY
+L	aranda	14	N	PLONLY;*RARE
+L	sadiki	17	V	
+L	tofautishw	7	V	
+L	embe	1	N	PLONLY
+L	ijasumu	3	N	PLONLY
+L	wanahisa	9	N	PLONLY
+L	wanasesere	9	N	PLONLY
+L	tuta	1	N	PLONLY
+L	refush	5	V	
+L	isingizio	3	N	PLONLY
+L	wanatheolojia	9	N	PLONLY
+L	avuli	14	N	PLONLY
+L	konde	1	N	PLONLY
+L	wanaisimu	9	N	PLONLY
+L	glasi	0	N	PLONLY
+L	kwasi	42	ADJ	
+L	gombeaji	2	N	PLONLY
+L	la	2	N	PLONLY
+L	tambo	0	N	PLONLY
+L	voliboli	0	N	PLONLY
+L	chemk	6	V	
+L	tafun	7	V	
+L	gharimu	15	V	
+L	ifurushi	3	N	PLONLY
+L	shikw	5	V	
+L	vamiw	25	V	
+L	bahasha	18	N	PLONLY
+L	isawe	3	N	PLONLY
+L	kanganyiko	4	N	PLONLY
+L	tango	1	N	PLONLY
+L	uta	35	N	PLONLY
+L	alkali	0	N	PLONLY
+L	chipsi	0	N	PLONLY
+L	diseli	0	N	PLONLY
+L	faharasa	0	N	PLONLY
+L	kalisi	0	N	PLONLY
+L	katekesi	0	N	PLONLY
+L	kiki	0	N	PLONLY
+L	ranchi	0	N	PLONLY
+L		334	N	PLONLY
+L	tango	0	N	PLONLY
+L	fu	288	V	
+L	ahidi	30	V	
+L	kaush	8	V	
+L	suluhish	7	V	
+L	sukumw	7	V	
+L	wasilishw	45	V	
+L	bebw	6	V	
+L	keka	4	N	PLONLY
+L	staa	1	N	PLONLY
+L	changish	6	V	
+L	lipuk	12	V	
+L	nyimw	5	V	
+L	ongok	19	V	
+L	pandan	5	V	
+L	potosh	5	V	
+L	tahiriw	7	V	
+L	jenereta	18	N	PLONLY
+L	ilio	3	N	PLONLY
+L	kochi	1	N	PLONLY
+L	shambulizi	2	N	PLONLY
+L	zaha	4	N	PLONLY
+L	refa	1	N	PLONLY
+L	kovu	1	N	PLONLY
+L	tanki	1	N	PLONLY
+L	iranja	3	N	PLONLY
+L	wanablogu	9	N	PLONLY
+L	ifuko	3	N	PLONLY
+L	toaji	2	N	PLONLY
+L	amonia	0	N	PLONLY
+L	amu	0	N	PLONLY
+L	as	13	V	
+L	asa	0	N	PLONLY
+L	baiti	0	N	PLONLY
+L	breki	0	N	PLONLY
+L	dagaa	0	N	PLONLY
+L	glavu	0	N	PLONLY
+L	gridi	0	N	PLONLY
+L	kaligrafia	0	N	PLONLY
+L	karo	0	N	PLONLY
+L	karoti	0	N	PLONLY
+L	kufuli	0	N	PLONLY
+L	nasaha	0	N	PLONLY
+L	ngiri	0	N	PLONLY
+L	ombaomba	0	N	PLONLY
+L	pai	0	N	PLONLY
+L	penseli	0	N	PLONLY
+L	presha	0	N	PLONLY
+L	pure	0	N	PLONLY
+L	shehena	0	N	PLONLY
+L	soseji	0	N	PLONLY
+L	toto	1	N	PLONLY
+L	pasu	5	V	
+L	sifu	82	V	
+L	taraji	7	V	
+L	puuz	5	V	
+L	burudish	6	V	
+L	dhuru	15	V	
+L	rithiw	5	V	
+L	ngapi	167	ADJ	
+L	amuri	21	V	
+L	anemia	0	N	PLONLY
+L	atlasi	0	N	PLONLY
+L	dosari	0	N	PLONLY
+L	gundi	0	N	PLONLY
+L	jalidi	0	N	PLONLY
+L	jalidi	23	V	
+L	gao	4	N	PLONLY
+L	ndala	0	N	PLONLY
+L	netiboli	0	N	PLONLY
+L	pofu	0	N	PLONLY
+L	fan	6	V	
+L	kumb	31	V	
+L	lumb	12	V	
+L	lew	12	V	
+L	stakabadhi	24	V	
+L	aminiw	21	V	
+L	wekew	33	V	
+L	ielezi	3	N	PLONLY
+L	dawati	1	N	PLONLY
+L	ifani	3	N	PLONLY
+L	tairi	1	N	PLONLY
+L	kutw	12	V	
+L	kasa	4	N	PLONLY
+L	brandi	0	N	PLONLY
+L	kondo	0	N	PLONLY
+L	marijani	0	N	PLONLY
+L	mori	0	N	PLONLY
+L	polima	0	N	PLONLY
+L	spoti	0	N	PLONLY
+L	stakabadhi	0	N	PLONLY
+L	zebaki	0	N	PLONLY
+L	zuru	60	V	
+L	kanush	8	V	
+L	hitimish	32	V	
+L	pingan	5	V	
+L	tobo	7	V	
+L	besiboli	0	N	PLONLY
+L	iodini	0	N	PLONLY
+L	kreta	0	N	PLONLY
+L	mota	0	N	PLONLY
+L	ngagi	0	N	PLONLY
+L	nyege	0	N	PLONLY
+L	shahawa	0	N	PLONLY
+L	topografia	0	N	PLONLY
+L	kaidi	59	V	
+L	dangany	6	V	
+L	puliz	5	V	
+L	kariri	23	V	
+L	behewa	1	N	PLONLY
+L	itish	22	V	
+L	kanyag	8	V	
+L	kaushw	8	V	
+L	mwagili	52	V	
+L	pimi	5	V	
+L	safishw	5	V	
+L	gumzo	1	N	PLONLY
+L	kasha	1	N	PLONLY
+L	koromeo	18	N	PLONLY
+L	buyu	4	N	PLONLY
+L	tunzaji	2	N	PLONLY
+L	angwi	14	N	PLONLY
+L	zeze	1	N	PLONLY
+L	shororo	4	N	PLONLY
+L	wanangu	9	N	PLONLY
+L	brigedi	0	N	PLONLY
+L	dengu	0	N	PLONLY
+L	kabichi	0	N	PLONLY
+L	krimu	0	N	PLONLY
+L	mofolojia	0	N	PLONLY
+L	saliti	2	N	PLONLY
+L	ozoni	0	N	PLONLY
+L	santuri	0	N	PLONLY
+L	tamati	0	N	PLONLY
+L	tausi	0	N	PLONLY
+L	zik	16	V	
+L	gun	289	V	
+L	tokez	7	V	
+L	tarajiw	7	V	
+L	nyesh	5	V	
+L	dhihirish	6	V	
+L	pendan	5	V	
+L	tetemek	7	V	
+L	ibuyu	3	N	PLONLY
+L	kondakta	1	N	PLONLY
+L	limau	1	N	PLONLY
+L	chicha	4	N	PLONLY
+L	kutubi	2	N	PLONLY
+L	simuliaji	2	N	PLONLY
+L	beri	0	N	PLONLY
+L	bombomu	0	N	PLONLY
+L	hongo	0	N	PLONLY
+L	ifungua	3	N	PLONLY
+L	moduli	0	N	PLONLY
+L	njugu	0	N	PLONLY
+L	sulfuri	0	N	PLONLY
+L	tandawala	0	N	PLONLY
+L	tufani	0	N	PLONLY
+L	wafiki	43	V	*RARE
+L	achili	21	V	
+L	bidi	15	V	
+L	ghushi	15	V	
+L	silimu	17	V	
+L	tamvua	1	N	PLONLY
+L	gongan	6	V	
+L	igizw	22	V	
+L	jadiliw	8	V	
+L	nyaku	5	V	
+L	pandish	5	V	
+L	sogez	7	V	
+L	zungush	16	V	
+L	bavu	99	N	PLONLY
+L	idiri	3	N	PLONLY
+L	aridi	14	N	PLONLY
+L	zizi	1	N	PLONLY
+L	banjo	0	N	PLONLY
+L	kasino	0	N	PLONLY
+L	kola	0	N	PLONLY
+L	mbaazi	0	N	PLONLY
+L	medani	0	N	PLONLY
+L	mililita	0	N	PLONLY
+L	tawaliwa	2	N	PLONLY
+L	tulivu	2	N	PLONLY
+L	athiriwa	20	N	PLONLY
+L	nguva	0	N	PLONLY
+L	nikeli	0	N	PLONLY
+L	nyusi	0	N	PLONLY
+L	skuli	0	N	PLONLY
+L	viza	0	N	PLONLY
+L	iv	22	V	
+L	sindik	5	V	
+L	samehe	17	V	
+L	hoji	71	V	
+L	angush	13	V	
+L	debe	1	N	PLONLY
+L	gwanda	1	N	PLONLY
+L	kamasi	1	N	PLONLY
+L	iluwiluwi	3	N	PLONLY
+L	kokoto	1	N	PLONLY
+L	dalasini	4	N	PLONLY
+L	tumbwi	4	N	PLONLY
+L	nafiki	2	N	PLONLY
+L	kuki	0	N	PLONLY
+L	shtakiwa	2	N	PLONLY
+L	penzi	1	N	PLONLY
+L	zu	16	V	
+L	jeledi	4	N	PLONLY
+L	kunjo	4	N	PLONLY
+L	weledi	9	N	PLONLY
+L	gandish	6	V	
+L	gusw	6	V	
+L	jaliw	8	V	
+L	fanano	4	N	PLONLY
+L	ndugu	92	N	PLONLY
+L	arafa	0	N	PLONLY
+L	balaa	0	N	PLONLY
+L	bawa	1	N	PLONLY
+L	changarawe	0	N	PLONLY
+L	kangaruu	0	N	PLONLY
+L	kongoni	0	N	PLONLY
+L	mithali	0	N	PLONLY
+L	nauli	0	N	PLONLY
+L	oti	0	N	PLONLY
+L	potasiamu	0	N	PLONLY
+L	saluni	0	N	PLONLY
+L	seviksi	0	N	PLONLY
+L	sheng	0	N	PLONLY
+L	swichi	0	N	PLONLY
+L	paja	1	N	PLONLY;*RARE
+L	funu	6	V	
+L	iambato	3	N	PLONLY
+L	ifusi	3	N	PLONLY
+L	henga	2	N	PLONLY
+L	ombaji	20	N	PLONLY
+L	zabibu	4	N	PLONLY
+L	fyatu	6	V	
+L	geuki	6	V	
+L	gusan	6	V	
+L	kojo	8	V	
+L	pashw	5	V	
+L	ripotiw	5	V	
+L	tenganishw	7	V	
+L	gwaride	1	N	PLONLY
+L	safsafi	4	N	PLONLY
+L	ungo	27	N	PLONLY
+L	fumaji	2	N	PLONLY
+L	wanajiolojia	9	N	PLONLY
+L	adhuhuri	0	N	PLONLY
+L	fulanifulani	0	N	PLONLY
+L	hamira	0	N	PLONLY
+L	hulka	0	N	PLONLY
+L	isanduku	3	N	PLONLY
+L		322	N	PLONLY
+L	dhibiti	2	N	PLONLY
+L	nungu	0	N	PLONLY
+L	opioidi	0	N	PLONLY
+L	rasta	0	N	PLONLY
+L	taabu	0	N	PLONLY
+L	titani	0	N	PLONLY
+L	amw	231	V	
+L	low	12	V	
+L	rejest	5	V	
+L	nadi	49	V	
+L	furahi	15	V	
+L	vum	25	V	
+L	fum	6	V	
+L	tatanish	7	V	
+L	laani	44	V	
+L	ifaranga	3	N	PLONLY
+L	sikitiko	1	N	PLONLY
+L	bomolew	6	V	
+L	chukuli	6	V	
+L	gongw	6	V	
+L	kokoto	8	V	
+L	onan	19	V	
+L	kachero	1	N	PLONLY
+L		299	N	PLONLY
+L	bili	0	N	PLONLY
+L	dibaji	0	N	PLONLY
+L	fonolojia	0	N	PLONLY
+L	kalori	0	N	PLONLY
+L	kamandi	0	N	PLONLY
+L	fanya	2	N	PLONLY
+L	platini	0	N	PLONLY
+L	rejesta	0	N	PLONLY
+L	setilaiti	0	N	PLONLY
+L	slothi	0	N	PLONLY
+L	taksonomia	0	N	PLONLY
+L	paki	5	V	
+L	pelelez	5	V	
+L	fungo	1	N	PLONLY
+L	gomba	4	N	PLONLY
+L	achishw	21	V	
+L	ambiw	21	V	
+L	dhulumiw	6	V	
+L	kamilishw	8	V	
+L	lainish	12	V	
+L	okolew	19	V	
+L	potew	5	V	
+L	cheduara	4	N	PLONLY
+L	wanachuoni	9	N	PLONLY
+L	thibitisho	18	N	PLONLY
+L	izingiti	3	N	PLONLY
+L	nono	55	ADJ	
+L	bibiarusi	1	N	PLONLY
+L	chatu	0	N	PLONLY
+L	fonimu	0	N	PLONLY
+L	galoni	0	N	PLONLY
+L	globu	0	N	PLONLY
+L	hatamu	0	N	PLONLY
+L	hataza	0	N	PLONLY
+L	asisi	29	N	PLONLY
+L	nahau	0	N	PLONLY
+L	nyuroni	0	N	PLONLY
+L	pembejeo	0	N	PLONLY
+L	poda	0	N	PLONLY
+L	safina	0	N	PLONLY
+L	sentimeta	0	N	PLONLY
+L	tamathali	0	N	PLONLY
+L	taslimu	0	N	PLONLY
+L	testosteroni	0	N	PLONLY
+L	thawabu	0	N	PLONLY
+L	angaz	13	V	
+L	chot	6	V	
+L	baki	6	V	
+L	chemshw	6	V	
+L	fupishw	6	V	
+L	keti	80	V	
+L	adhibu	30	V	
+L	pweke	55	ADJ	
+L	adhibiw	21	V	
+L	andikish	13	V	
+L	bishan	6	V	
+L	filisik	6	V	
+L	fupish	6	V	
+L	jaribiw	8	V	
+L	kaz	8	V	
+L	por	5	V	
+L	shush	5	V	
+L	sitishw	7	V	
+L	tangaman	7	V	
+L	tawanyik	7	V	
+L	dimbwi	1	N	PLONLY
+L	fundo	1	N	PLONLY
+L	jando	1	N	PLONLY
+L	joho	1	N	PLONLY
+L	gawo	4	N	PLONLY
+L	kandarasi	2	N	PLONLY
+L	elekezi	20	N	PLONLY
+L	embe	14	N	PLONLY
+L	povu	1	N	PLONLY
+L	pipa	1	N	PLONLY
+L	afisi	0	N	PLONLY
+L	balbu	0	N	PLONLY
+L	buni	6	V	
+L	chanik	6	V	
+L	chipu	0	N	PLONLY
+L	debi	0	N	PLONLY
+L	dudu	1	N	PLONLY
+L	ekumeni	0	N	PLONLY
+L	jazba	0	N	PLONLY
+L	kapilari	0	N	PLONLY
+L	ijitabu	3	N	PLONLY
+L	mamaye	0	N	PLONLY
+L	millioni	1	N	PLONLY
+L	pweke	2	N	PLONLY
+L	hindi	27	N	PLONLY
+L	ngurumo	0	N	PLONLY
+L	pingu	0	N	PLONLY
+L	pini	0	N	PLONLY
+L	randi	0	N	PLONLY
+L	shoti	0	N	PLONLY
+L	sima	0	N	PLONLY
+L	sketi	0	N	PLONLY
+L	sleji	0	N	PLONLY
+L	tandala	0	N	PLONLY
+L	tochi	0	N	PLONLY
+L	tumbusi	0	N	PLONLY
+L	wati	0	N	PLONLY
+L	kusanyw	31	V	
+L	milikiw	12	V	
+L	hamaji	2	N	PLONLY
+L	huni	2	N	PLONLY
+L	sharubu	1	N	PLONLY
+L	shuke	1	N	PLONLY
+L	kosolew	8	V	
+L	nywe	5	V	
+L	pakw	5	V	
+L	imanda	3	N	PLONLY
+L	ipaza	3	N	PLONLY
+L	sako	4	N	PLONLY
+L	wele	28	N	PLONLY
+L	admirali	0	N	PLONLY
+L	bangili	0	N	PLONLY
+L	beji	0	N	PLONLY
+L	beteri	0	N	PLONLY
+L	daladala	0	N	PLONLY
+L	desimali	0	N	PLONLY
+L	falaki	0	N	PLONLY
+L	fangasi	0	N	PLONLY
+L	kasumba	0	N	PLONLY
+L	ilango	3	N	PLONLY
+L	pishi	0	N	PLONLY
+L	simiti	0	N	PLONLY
+L	sinapsi	0	N	PLONLY
+L	spidi	0	N	PLONLY
+L	zaha	0	N	PLONLY
+L	chanj	6	V	
+L	teg	7	V	
+L	akidi	30	V	
+L	kinai	23	V	
+L	kufuru	23	V	
+L	salimu	17	V	
+L	ipashio	3	N	PLONLY
+L	tumizi	2	N	PLONLY
+L	zeituni	4	N	PLONLY
+L	banw	6	V	
+L	kose	8	V	
+L	nyanyasw	5	V	
+L	onw	19	V	
+L	shikan	5	V	
+L	tambulishw	7	V	
+L	bombwe	1	N	PLONLY
+L	gharika	1	N	PLONLY
+L	bangi	4	N	PLONLY
+L	chemraba	4	N	PLONLY
+L	pasuko	4	N	PLONLY
+L	swaki	4	N	PLONLY
+L	wanamageuzi	9	N	PLONLY
+L	andamo	14	N	PLONLY
+L	umio	1	N	PLONLY
+L	akidi	0	N	PLONLY
+L	analojia	0	N	PLONLY
+L	chuchu	0	N	PLONLY
+L		305	N	PLONLY
+L	finali	0	N	PLONLY
+L	hondohondo	0	N	PLONLY
+L	johari	0	N	PLONLY
+L	kafeini	0	N	PLONLY
+L	kemotherapi	0	N	PLONLY
+L	kufuru	0	N	PLONLY
+L	lengw	296	V	
+L	lila	0	N	PLONLY
+L	merikebu	0	N	PLONLY
+L	ja	2	N	PLONLY
+L	plau	0	N	PLONLY
+L	tajriba	0	N	PLONLY
+L	ony	19	V	
+L	sumbuliw	7	V	
+L	fungamano	1	N	PLONLY
+L	kesha	39	V	
+L	itendawili	3	N	PLONLY
+L	iuadudu	3	N	PLONLY
+L	kopo	1	N	PLONLY
+L	tekaji	2	N	PLONLY
+L	batilish	6	V	
+L	chochew	6	V	
+L	dhibitish	6	V	
+L	kali	8	V	
+L	katishw	8	V	
+L	pakuliw	5	V	
+L	shindikan	5	V	
+L	tiifu	208	ADJ	
+L	godoro	1	N	PLONLY
+L	ilemba	3	N	PLONLY
+L	inyozi	3	N	PLONLY
+L	itunda	3	N	PLONLY
+L	endelezaji	20	N	PLONLY
+L	trekta	1	N	PLONLY
+L	aljebra	0	N	PLONLY
+L	ami	0	N	PLONLY
+L	bawaba	0	N	PLONLY
+L	epistemolojia	0	N	PLONLY
+L	fonetiki	0	N	PLONLY
+L	hongwe	0	N	PLONLY
+L	kabohaidreti	0	N	PLONLY
+L	kupe	0	N	PLONLY
+L	cha	2	N	PLONLY
+L	tiifu	2	N	PLONLY
+L	nesi	0	N	PLONLY
+L	pe	5	V	
+L	pea	0	N	PLONLY
+L	pea	1	N	PLONLY
+L	raslimali	0	N	PLONLY
+L	stani	0	N	PLONLY
+L	tangi	7	V	
+L	veto	0	N	PLONLY
+L	wamb	43	V	
+L	pw	223	V	
+L	chafu	6	V	
+L	hangaik	36	V	
+L	jinga	158	ADJ	
+L	funzw	6	V	
+L	alikw	290	V	
+L	anya	96	N	PLONLY
+L	ibarua	3	N	PLONLY
+L	tani	2	N	PLONLY
+L	andikishw	13	V	
+L	chorw	6	V	
+L	fungi	6	V	
+L	katish	8	V	
+L	nusurik	5	V	
+L	nyanyu	5	V	
+L	umbw	41	V	
+L	ungam	38	V	
+L	weko	39	V	
+L	yumb	16	V	
+L	inspekta	1	N	PLONLY
+L	kadhi	1	N	PLONLY
+L	katazo	1	N	PLONLY
+L	ibeti	3	N	PLONLY
+L	bia	2	N	PLONLY
+L	tindi	4	N	PLONLY
+L	ijiko	3	N	PLONLY
+L	baobonye	0	N	PLONLY
+L	blanketi	0	N	PLONLY
+L	hosteli	0	N	PLONLY
+L	miadi	0	N	PLONLY
+L	lengwa	2	N	PLONLY
+L	nyegere	0	N	PLONLY
+L	petali	0	N	PLONLY
+L	pwa	1	N	PLONLY
+L	rafu	0	N	PLONLY
+L	shaha	0	N	PLONLY
+L	tandu	0	N	PLONLY
+L	teke	1	N	PLONLY
+L	teke	152	ADJ	
+L	tanzu	11	N	PLONLY
+L	kwam	12	V	
+L	kumban	31	V	
+L	bruda	1	N	PLONLY
+L	iroboto	3	N	PLONLY
+L	sumari	4	N	PLONLY
+L	sali	5	V	
+L	shavu	1	N	PLONLY
+L	abudiw	21	V	
+L	karibishw	8	V	
+L	tongo	11	N	PLONLY
+L	baragumu	1	N	PLONLY
+L	ambo	26	N	PLONLY
+L	dodo	1	N	PLONLY
+L	gunia	1	N	PLONLY
+L	kabati	1	N	PLONLY
+L	iambatisho	3	N	PLONLY
+L	icheko	3	N	PLONLY
+L	itanzi	3	N	PLONLY
+L	gusano	4	N	PLONLY
+L	lingoti	4	N	PLONLY
+L	sumeno	4	N	PLONLY
+L	wajiriwa	9	N	PLONLY
+L	tongo	1	N	PLONLY
+L	wengu	1	N	PLONLY
+L	depo	0	N	PLONLY
+L	digidigi	0	N	PLONLY
+L	droni	0	N	PLONLY
+L	kenge	0	N	PLONLY
+L	ikokotoo	3	N	PLONLY
+L	kuro	0	N	PLONLY
+L	mahafali	0	N	PLONLY
+L		319	N	PLONLY
+L	menejimenti	0	N	PLONLY
+L	huri	4	N	PLONLY
+L	jakazi	2	N	PLONLY
+L	jinga	2	N	PLONLY
+L	mwewe	0	N	PLONLY
+L	ndewe	0	N	PLONLY
+L	ndimu	0	N	PLONLY
+L	ngisi	0	N	PLONLY
+L		327	N	PLONLY
+L	parafujo	0	N	PLONLY
+L	pedi	0	N	PLONLY
+L	pipi	0	N	PLONLY
+L	printa	0	N	PLONLY
+L	shetri	0	N	PLONLY
+L	sitiari	0	N	PLONLY
+L	tufaa	1	N	PLONLY
+L	uduvi	0	N	PLONLY
+L	bembe	6	V	
+L	dund	6	V	
+L	gez	6	V	
+L	iz	22	V	
+L	jamb	8	V	
+L	kwa	229	V	
+L	lamb	12	V	
+L	ling	12	V	
+L	ngoj	54	V	
+L	tekeny	7	V	
+L	zir	16	V	
+L	ghairi	15	V	
+L	najisi	49	V	
+L	tabaruku	24	V	
+L	afu	30	V	
+L	kisi	198	V	
+L	ngali	204	V	
+L	kunj	31	V	
+L	fadhiliw	6	V	
+L	patw	5	V	
+L	pumbavu	127	ADJ	
+L	ijiwe	3	N	PLONLY
+L	hafidhina	2	N	PLONLY
+L	shuti	1	N	PLONLY
+L	fungik	6	V	
+L	karibish	8	V	
+L	laumiw	12	V	
+L	legez	12	V	
+L	mwagik	52	V	
+L	rudiarudi	5	V	
+L	sulubiw	7	V	
+L	thaminiw	7	V	
+L	ungu	38	V	
+L	vutaji	2	N	PLONLY
+L	begi	1	N	PLONLY
+L	dafu	1	N	PLONLY
+L	ingizo	1	N	PLONLY
+L	jawabu	1	N	PLONLY
+L	ipimajoto	3	N	PLONLY
+L	gambo	4	N	PLONLY
+L	milionea	1	N	PLONLY
+L	shubiri	4	N	PLONLY
+L	wanaspoti	9	N	PLONLY
+L	endokasi	14	N	PLONLY
+L	parachichi	1	N	PLONLY
+L	trela	1	N	PLONLY
+L	angwa	34	N	PLONLY
+L	yaya	1	N	PLONLY
+L	afu	66	N	PLONLY
+L	fara	1	N	PLONLY
+L		309	N	PLONLY
+L	jeli	0	N	PLONLY
+L	karata	0	N	PLONLY
+L	iima	3	N	PLONLY
+L	itako	3	N	PLONLY
+L	kulabu	0	N	PLONLY
+L	kwinini	0	N	PLONLY
+L	mboni	0	N	PLONLY
+L	membe	0	N	PLONLY
+L	gambo	2	N	PLONLY
+L	amvuli	14	N	PLONLY
+L	najisi	0	N	PLONLY
+L	nundu	0	N	PLONLY
+L	penati	0	N	PLONLY
+L	safa	0	N	PLONLY
+L	skrubu	0	N	PLONLY
+L	sudi	0	N	PLONLY
+L	jamba	1	N	PLONLY;*RARE
+L	tekenya	1	N	PLONLY;*RARE
+L	bashiri	15	V	
+L	sugu	7	V	
+L	susi	7	V	
+L	daiw	90	V	
+L	bepari	1	N	PLONLY
+L	wanahewa	9	N	PLONLY
+L	wari	9	N	PLONLY
+L	nanasi	1	N	PLONLY
+L	hofi	32	V	
+L	inuliw	22	V	
+L	jamian	8	V	
+L	kandamizw	8	V	
+L	ongozan	19	V	
+L	pandikiz	5	V	
+L	pendelew	5	V	
+L	semw	5	V	
+L	uliw	41	V	
+L	zibw	16	V	
+L	zulia	1	N	PLONLY
+L	hamali	1	N	PLONLY
+L	ibaka	3	N	PLONLY
+L	imada	3	N	PLONLY
+L	itufe	3	N	PLONLY
+L	kungwi	1	N	PLONLY
+L	toro	2	N	PLONLY
+L	potovu	139	ADJ	
+L	ahera	0	N	PLONLY
+L	alikoholi	0	N	PLONLY
+L	amilifu	131	ADJ	
+L	aorta	0	N	PLONLY
+L	chapeli	0	N	PLONLY
+L	chesi	0	N	PLONLY
+L	grafiti	0	N	PLONLY
+L	hafidhi	0	N	PLONLY
+L	kao	1	N	PLONLY
+L	kope	0	N	PLONLY
+L	leba	0	N	PLONLY
+L	lifti	0	N	PLONLY
+L	magnesiamu	0	N	PLONLY
+L	nyambizi	0	N	PLONLY
+L	pembenne	0	N	PLONLY
+L	pilau	0	N	PLONLY
+L	posho	0	N	PLONLY
+L	siki	0	N	PLONLY
+L	skripti	0	N	PLONLY
+L	soli	0	N	PLONLY
+L	urea	0	N	PLONLY
+L	sukani	11	N	PLONLY
+L	vuvuzela	0	N	PLONLY
+L	pazia	1	N	PLONLY;*RARE
+L	pazi	5	V	*RARE
+L	nyo	5	V	
+L	tes	7	V	
+L	pambw	5	V	
+L	chimbw	6	V	
+L	erevu	106	ADJ	
+L	hujaji	1	N	PLONLY
+L	chikichi	4	N	PLONLY
+L	kebe	4	N	PLONLY
+L	bobe	6	V	
+L	fahamian	6	V	
+L	fyatuli	6	V	
+L	jumuik	8	V	
+L	kazi	8	V	
+L	kumbush	31	V	
+L	lalamik	12	V	
+L	shindani	5	V	
+L	teketez	7	V	
+L	tiliw	7	V	
+L	tunzi	63	V	
+L	vali	25	V	
+L	vimbiw	25	V	
+L	zidiw	16	V	
+L	jongoo	1	N	PLONLY
+L	boriti	1	N	PLONLY
+L	iwiko	3	N	PLONLY
+L	kuyu	4	N	PLONLY
+L	nyanyasaji	2	N	PLONLY
+L	wanabenki	9	N	PLONLY
+L	peni	1	N	PLONLY
+L	sasisho	1	N	PLONLY
+L	anuani	0	N	PLONLY
+L	dokta	0	N	PLONLY
+L	gadi	0	N	PLONLY
+L	garimoshi	1	N	PLONLY
+L	halisi	51	V	
+L	kero	0	N	PLONLY
+L	ko	8	V	
+L	kongresi	0	N	PLONLY
+L	melodi	0	N	PLONLY
+L	metafizikia	0	N	PLONLY
+L	shika	2	N	PLONLY
+L	werevu	9	N	PLONLY
+L	peni	0	N	PLONLY
+L	pupa	0	N	PLONLY
+L	saladi	0	N	PLONLY
+L	sharubati	0	N	PLONLY
+L	stendi	0	N	PLONLY
+L	tole	7	V	
+L	penyo	11	N	PLONLY
+L	zimamoto	0	N	PLONLY
+L	huish	8	V	*RARE
+L	bivu	78	ADJ	
+L	jipu	1	N	PLONLY
+L	kosefu	211	ADJ	
+L	tetemeko	4	N	PLONLY
+L	bawa	374	N	PLONLY
+L	andiki	13	V	
+L	dharauliw	6	V	
+L	dhulumu	15	V	
+L	fichuliw	6	V	
+L	fichw	6	V	
+L	furik	6	V	
+L	kumbati	31	V	
+L	laumu	44	V	
+L	ombe	19	V	
+L	pasuliw	5	V	
+L	rushi	5	V	
+L	umiz	41	V	
+L	zamish	16	V	
+L	afande	1	N	PLONLY
+L	boi	1	N	PLONLY
+L	ichapo	3	N	PLONLY
+L	imeta	3	N	PLONLY
+L	isimi	3	N	PLONLY
+L	janja	2	N	PLONLY
+L	umbaji	29	N	PLONLY
+L	wanaikolojia	9	N	PLONLY
+L	papai	1	N	PLONLY
+L	tegemeo	1	N	PLONLY
+L	tegu	1	N	PLONLY
+L	zimwi	1	N	PLONLY
+L	bikini	0	N	PLONLY
+L	dekani	1	N	PLONLY
+L	droo	0	N	PLONLY
+L	ekseli	0	N	PLONLY
+L	fora	0	N	PLONLY
+L	gegedu	0	N	PLONLY
+L	gredi	0	N	PLONLY
+L	haidrojeni	0	N	PLONLY
+L	kaseti	0	N	PLONLY
+L	kawi	0	N	PLONLY
+L	krosi	0	N	PLONLY
+L		315	N	PLONLY
+L	masala	0	N	PLONLY
+L	kosefu	2	N	PLONLY
+L	afaka	27	N	PLONLY
+L	wanamziki	9	N	PLONLY
+L	patasi	0	N	PLONLY
+L	plasta	0	N	PLONLY
+L	puani	0	N	PLONLY
+L	rea	0	N	PLONLY
+L	chw	217	V	
+L	fok	6	V	
+L	fumb	6	V	
+L	gon	6	V	
+L	inam	22	V	
+L	rishai	17	V	
+L	rufai	17	V	
+L	wajihi	81	V	
+L	zini	60	V	
+L	egeme	13	V	
+L	timi	7	V	
+L	jeruhi	23	V	
+L	dhihirik	6	V	
+L	itafunio	3	N	PLONLY
+L	dukuzi	2	N	PLONLY
+L	shukiwa	2	N	PLONLY
+L	wenzetu	9	N	PLONLY
+L	afikiano	1	N	PLONLY
+L	agizw	21	V	
+L	angami	13	V	
+L	anguki	13	V	
+L	bakw	6	V	
+L	barikiw	6	V	
+L	hubiriw	32	V	
+L	hutubi	8	V	
+L	julish	8	V	
+L	katiz	8	V	
+L	pitiw	5	V	
+L	ratibiw	5	V	
+L	sanifish	5	V	
+L	vurugw	25	V	
+L	wemo	39	V	
+L	zungukw	16	V	
+L	erehani	26	N	PLONLY
+L	iberiti	3	N	PLONLY
+L	koba	4	N	PLONLY
+L	tapo	4	N	PLONLY
+L	alkoholi	0	N	PLONLY
+L	banj	6	V	
+L	chemichemi	0	N	PLONLY
+L	chips	0	N	PLONLY
+L	dura	0	N	PLONLY
+L		307	N	PLONLY
+L	fupanyonga	1	N	PLONLY
+L	hari	0	N	PLONLY
+L	karadha	0	N	PLONLY
+L	katheta	0	N	PLONLY
+L	mirathi	0	N	PLONLY
+L	ngwini	0	N	PLONLY
+L	nungunungu	0	N	PLONLY
+L	pao	0	N	PLONLY
+L	samadi	0	N	PLONLY
+L	sukani	0	N	PLONLY
+L	taarabu	0	N	PLONLY
+L	tetesi	0	N	PLONLY
+L	wajihi	0	N	PLONLY
+L	zaituni	0	N	PLONLY
+L	lali	12	V	*RARE
+L	thubutu	24	V	
+L	gego	1	N	PLONLY
+L	ibaraka	3	N	PLONLY
+L	hunzi	2	N	PLONLY
+L	tekelezaji	2	N	PLONLY
+L	ogeleaji	29	N	PLONLY
+L	ungwana	29	N	PLONLY
+L	fizi	11	N	PLONLY
+L	angushw	13	V	
+L	dahili	15	V	
+L	dumishw	6	V	
+L	fish	6	V	
+L	lik	12	V	
+L	staajabish	7	V	
+L	bunzi	1	N	PLONLY
+L	lozi	1	N	PLONLY
+L	forosadi	4	N	PLONLY
+L	pini	4	N	PLONLY
+L	wanachuo	9	N	PLONLY
+L	ezeshaji	20	N	PLONLY
+L	promota	1	N	PLONLY
+L	sefu	1	N	PLONLY
+L	suria	1	N	PLONLY
+L	tapeli	1	N	PLONLY
+L	aspirini	0	N	PLONLY
+L	bilauri	0	N	PLONLY
+L	brashi	0	N	PLONLY
+L	dili	0	N	PLONLY
+L	fila	0	N	PLONLY
+L	foleni	0	N	PLONLY
+L	huba	0	N	PLONLY
+L	ijara	0	N	PLONLY
+L	kaptula	0	N	PLONLY
+L	kaptura	0	N	PLONLY
+L	kasama	0	N	PLONLY
+L	kheri	0	N	PLONLY
+L	inganifu	355	ADJ	
+L	miny	12	V	
+L	uaji	20	N	PLONLY
+L	nati	0	N	PLONLY
+L	pareto	0	N	PLONLY
+L	ratili	0	N	PLONLY
+L	rei	0	N	PLONLY
+L	rufani	0	N	PLONLY
+L	sefu	0	N	PLONLY
+L	sepetu	0	N	PLONLY
+L	shada	0	N	PLONLY
+L	sitaha	0	N	PLONLY
+L	taulo	0	N	PLONLY
+L	chinj	6	V	
+L	shtaki	61	V	
+L	ereka	362	N	PLONLY
+L	andarua	26	N	PLONLY
+L	jabali	1	N	PLONLY
+L	bilikimo	2	N	PLONLY
+L	dahalo	4	N	PLONLY
+L	katekumeni	2	N	PLONLY
+L	wenziwe	9	N	PLONLY
+L	towashi	1	N	PLONLY
+L	vivu	56	ADJ	
+L	baguliw	6	V	
+L	bariki	15	V	
+L	batiz	6	V	
+L	dhalilish	6	V	
+L	didimi	6	V	
+L	fadhaik	6	V	
+L	fikishw	6	V	
+L	funguk	6	V	
+L	hamishi	36	V	
+L	heshimik	32	V	
+L	paz	5	V	
+L	safiri	5	V	
+L	saili	17	V	
+L	shawishiw	5	V	
+L	tatiz	7	V	
+L	tozw	40	V	
+L	vurugik	25	V	
+L	zimi	16	V	
+L	findo	1	N	PLONLY
+L	gobori	1	N	PLONLY
+L	jasusi	1	N	PLONLY
+L	jokofu	1	N	PLONLY
+L	kada	1	N	PLONLY
+L	kadinali	1	N	PLONLY
+L	idevu	3	N	PLONLY
+L	ilipukaji	3	N	PLONLY
+L	ipini	3	N	PLONLY
+L	isutu	3	N	PLONLY
+L	koleo	1	N	PLONLY
+L	chungwa	4	N	PLONLY
+L	feministi	2	N	PLONLY
+L	pingo	4	N	PLONLY
+L	sasa	4	N	PLONLY
+L	arobaini	14	N	PLONLY
+L	igaji	20	N	PLONLY
+L	sinki	1	N	PLONLY
+L	tungi	1	N	PLONLY
+L	alikali	0	N	PLONLY
+L	arifa	0	N	PLONLY
+L	batalioni	0	N	PLONLY
+L	bizari	0	N	PLONLY
+L	blogi	0	N	PLONLY
+L	dera	0	N	PLONLY
+L	eda	0	N	PLONLY
+L	endometriamu	0	N	PLONLY
+L	ensaiklopidia	0	N	PLONLY
+L	friji	0	N	PLONLY
+L	gameti	0	N	PLONLY
+L	glakoma	0	N	PLONLY
+L	heliamu	0	N	PLONLY
+L	isotopu	0	N	PLONLY
+L	ithibati	0	N	PLONLY
+L	kakakuona	0	N	PLONLY
+L	iamsha	3	N	PLONLY
+L	koala	0	N	PLONLY
+L	kokeni	0	N	PLONLY
+L	makanika	0	N	PLONLY
+L	pea	4	N	PLONLY
+L	shituko	4	N	PLONLY
+L	twana	2	N	PLONLY
+L	murua	0	N	PLONLY
+L	vivu	2	N	PLONLY
+L	elimishaji	20	N	PLONLY
+L	wenyehisa	9	N	PLONLY
+L	natiri	0	N	PLONLY
+L	ndoano	0	N	PLONLY
+L	nira	0	N	PLONLY
+L	paleontolojia	0	N	PLONLY
+L	pandu	0	N	PLONLY
+L	parapela	0	N	PLONLY
+L	radiolojia	0	N	PLONLY
+L	rula	0	N	PLONLY
+L	sagan	5	V	
+L	salfa	0	N	PLONLY
+L	senene	0	N	PLONLY
+L	shahamu	0	N	PLONLY
+L	shashi	0	N	PLONLY
+L	silikoni	0	N	PLONLY
+L	soni	0	N	PLONLY
+L	sungusungu	0	N	PLONLY
+L	taharuki	0	N	PLONLY
+L	tanzia	0	N	PLONLY
+L	tekinolojia	0	N	PLONLY
+L	telegramu	0	N	PLONLY
+L	thumni	0	N	PLONLY
+L	valvu	0	N	PLONLY
+L	yakuti	0	N	PLONLY
+L	angalifu	155	ADJ	
+L	shutumiw	5	V	
+L	sindikizw	5	V	
+L	dalali	1	N	PLONLY
+L	isigino	3	N	PLONLY
+L	itara	3	N	PLONLY
+L	changanuo	4	N	PLONLY
+L	wangalifu	9	N	PLONLY
+L	wendawazimu	9	N	PLONLY
+L	chaa	0	N	PLONLY
+L	chirwa	0	N	PLONLY
+L	choroa	0	N	PLONLY
+L	hemoglobini	0	N	PLONLY
+L	hirizi	0	N	PLONLY
+L	hujuma	0	N	PLONLY
+L	maski	0	N	PLONLY
+L	meta	0	N	PLONLY
+L	mimbari	0	N	PLONLY
+L	nyonge	2	N	PLONLY
+L	suka	2	N	PLONLY
+L	inamo	14	N	PLONLY
+L	nguru	0	N	PLONLY
+L	notisi	0	N	PLONLY
+L	nyukliasi	0	N	PLONLY
+L	ontolojia	0	N	PLONLY
+L	sanda	0	N	PLONLY
+L	shani	0	N	PLONLY
+L	tawahudi	0	N	PLONLY
+L	tiara	0	N	PLONLY
+L	tomato	0	N	PLONLY
+L	bong	6	V	
+L	bwag	6	V	
+L	chuki	6	V	
+L	chun	6	V	
+L	kokot	8	V	
+L	korog	8	V	
+L	mimin	12	V	
+L	taraj	7	V	
+L	tet	7	V	
+L	tetem	7	V	
+L	tos	7	V	
+L	tuz	252	V	
+L	zo	16	V	
+L	zong	16	V	
+L	aili	30	V	
+L	aini	30	V	
+L	kebehi	23	V	
+L	sulubu	24	V	
+L	zirai	60	V	
+L	tahiri	24	V	
+L	tahini	50	V	
+L	boya	1	N	PLONLY
+L	dokezo	1	N	PLONLY
+L	hakikisho	1	N	PLONLY
+L	koplo	1	N	PLONLY
+L	kungu	1	N	PLONLY
+L	kengeuko	4	N	PLONLY
+L	samba	4	N	PLONLY
+L	wanasanaa	9	N	PLONLY
+L	pera	1	N	PLONLY
+L	wenzako	9	N	PLONLY
+L	aili	0	N	PLONLY
+L	anafora	0	N	PLONLY
+L	babaye	0	N	PLONLY
+L	chapo	0	N	PLONLY
+L	fosfeti	0	N	PLONLY
+L	fosforasi	0	N	PLONLY
+L	gereji	0	N	PLONLY
+L	kalima	0	N	PLONLY
+L	kwikwi	0	N	PLONLY
+L	bashiri	2	N	PLONLY
+L	nguvukazi	0	N	PLONLY
+L	parachuti	0	N	PLONLY
+L	raba	0	N	PLONLY
+L	ribosomu	0	N	PLONLY
+L	sambusa	0	N	PLONLY
+L	shoo	0	N	PLONLY
+L	sodo	0	N	PLONLY
+L	sulubu	0	N	PLONLY
+L	tafrija	0	N	PLONLY
+L	teknokrasia	0	N	PLONLY
+L	tende	0	N	PLONLY
+L	bonge	1	N	PLONLY
+L	dadu	1	N	PLONLY
+L	fuo	1	N	PLONLY
+L	habibu	1	N	PLONLY
+L	hawara	1	N	PLONLY
+L	icheche	3	N	PLONLY
+L	kuyu	1	N	PLONLY
+L	chirizo	4	N	PLONLY
+L	fuatiliaji	2	N	PLONLY
+L	sahafu	4	N	PLONLY
+L	sufi	4	N	PLONLY
+L	tango	4	N	PLONLY
+L	itiko	363	N	PLONLY
+L	sahaba	1	N	PLONLY
+L	salio	1	N	PLONLY
+L	baluni	0	N	PLONLY
+L	bikari	0	N	PLONLY
+L	fataki	0	N	PLONLY
+L	fedheha	0	N	PLONLY
+L	fistula	0	N	PLONLY
+L	ganja	0	N	PLONLY
+L	heroe	0	N	PLONLY
+L	hundi	0	N	PLONLY
+L	ikongwe	3	N	PLONLY
+L	kiwi	0	N	PLONLY
+L	kobalti	0	N	PLONLY
+L	maksai	0	N	PLONLY
+L	mitokondria	0	N	PLONLY
+L	semantiki	0	N	PLONLY
+L	shubiri	0	N	PLONLY
+L	stori	0	N	PLONLY
+L	kupa	39	V	
+L	bawabu	1	N	PLONLY
+L	danguro	1	N	PLONLY
+L	iashirio	3	N	PLONLY
+L	ichomi	3	N	PLONLY
+L	isamvu	3	N	PLONLY
+L	iungulia	3	N	PLONLY
+L	kopeshaji	2	N	PLONLY
+L	kosaji	2	N	PLONLY
+L	lozi	4	N	PLONLY
+L	noga	4	N	PLONLY
+L	pandaji	2	N	PLONLY
+L	pindo	1	N	PLONLY
+L	punguzo	1	N	PLONLY
+L	tufaha	1	N	PLONLY
+L	ungo	35	N	PLONLY
+L	choyo	56	ADJ	
+L	amali	0	N	PLONLY
+L	batiki	0	N	PLONLY
+L	bunju	0	N	PLONLY
+L	cheri	0	N	PLONLY
+L	dhiraa	0	N	PLONLY
+L	disko	0	N	PLONLY
+L	fotoni	0	N	PLONLY
+L	fulana	0	N	PLONLY
+L	kachumbari	0	N	PLONLY
+L	kilobaiti	0	N	PLONLY
+L	lozi	2	N	PLONLY
+L	pumbavu	2	N	PLONLY
+L	talii	2	N	PLONLY
+L	risala	0	N	PLONLY
+L	sifongo	0	N	PLONLY
+L	staha	0	N	PLONLY
+L	taamuli	0	N	PLONLY
+L	timamu	67	ADJ	
+L	tindi	0	N	PLONLY
+L	tindikali	0	N	PLONLY
+L	kucha	98	N	PLONLY
+L	zumaridi	0	N	PLONLY
+L	korofi	56	ADJ	
+L	fariji	62	V	
+L	bua	1	N	PLONLY
+L	buku	1	N	PLONLY
+L	karakara	1	N	PLONLY
+L	ibaba	3	N	PLONLY
+L	ikoromeo	3	N	PLONLY
+L	itukuu	3	N	PLONLY
+L	bishi	2	N	PLONLY
+L	boo	4	N	PLONLY
+L	chapuko	4	N	PLONLY
+L	chinjaji	2	N	PLONLY
+L	raibu	2	N	PLONLY
+L	shereheshaji	2	N	PLONLY
+L	shindo	4	N	PLONLY
+L	shipi	4	N	PLONLY
+L	sokoto	4	N	PLONLY
+L	achano	27	N	PLONLY
+L	vumo	4	N	PLONLY
+L	wanademokrasia	9	N	PLONLY
+L	kwaju	11	N	PLONLY
+L	rafiki	92	N	PLONLY
+L	alpaka	0	N	PLONLY
+L	amari	0	N	PLONLY
+L	boksi	0	N	PLONLY
+L	chaki	0	N	PLONLY
+L	choroko	0	N	PLONLY
+L	eleveta	0	N	PLONLY
+L	emoji	0	N	PLONLY
+L	fasheni	0	N	PLONLY
+L	feni	0	N	PLONLY
+L	florini	0	N	PLONLY
+L	fowadi	0	N	PLONLY
+L	frasila	0	N	PLONLY
+L	iliki	0	N	PLONLY
+L	karia	0	N	PLONLY
+L	kaunta	0	N	PLONLY
+L	kibla	0	N	PLONLY
+L	kilowati	0	N	PLONLY
+L	korodani	0	N	PLONLY
+L	kupri	0	N	PLONLY
+L	masta	0	N	PLONLY
+L	fariji	2	N	PLONLY
+L	korofi	2	N	PLONLY
+L	projekta	0	N	PLONLY
+L	rakaa	0	N	PLONLY
+L	ree	0	N	PLONLY
+L	riali	0	N	PLONLY
+L	safura	0	N	PLONLY
+L	sandarusi	0	N	PLONLY
+L	selulosi	0	N	PLONLY
+L	shehia	0	N	PLONLY
+L	shela	0	N	PLONLY
+L	siafu	0	N	PLONLY
+L	skana	0	N	PLONLY
+L	togwa	0	N	PLONLY
+L	togw	7	V	
+L	transfoma	0	N	PLONLY
+L	turufu	0	N	PLONLY
+L	usharika	0	N	PLONLY
+L	zogo	0	N	PLONLY
+L	wenzangu	9	N	PLONLY
+L	birika	1	N	PLONLY
+L	hasidi	1	N	PLONLY
+L	ichuguu	3	N	PLONLY
+L	igoda	3	N	PLONLY
+L	ikoi	3	N	PLONLY
+L	bebaji	2	N	PLONLY
+L	jengo	4	N	PLONLY
+L	juzi	2	N	PLONLY
+L	kokoteni	4	N	PLONLY
+L	tikisiko	4	N	PLONLY
+L	tori	4	N	PLONLY
+L	wanabiashara	9	N	PLONLY
+L	zuka	4	N	PLONLY
+L	rungu	1	N	PLONLY
+L	shehe	1	N	PLONLY
+L	abjadi	0	N	PLONLY
+L	asenia	0	N	PLONLY
+L	enameli	0	N	PLONLY
+L	faulo	0	N	PLONLY
+L	filolojia	0	N	PLONLY
+L	fungate	0	N	PLONLY
+L	geisha	0	N	PLONLY
+L	grisi	0	N	PLONLY
+L	haradali	0	N	PLONLY
+L	hojaji	0	N	PLONLY
+L	ibra	0	N	PLONLY
+L	kalibu	0	N	PLONLY
+L	karati	0	N	PLONLY
+L	kuma	0	N	PLONLY
+L		316	N	PLONLY
+L	manza	0	N	PLONLY
+L	megabaiti	0	N	PLONLY
+L	oveni	0	N	PLONLY
+L	petrokemikali	0	N	PLONLY
+L	pochi	0	N	PLONLY
+L	rediasi	0	N	PLONLY
+L	spana	0	N	PLONLY
+L	sudusi	0	N	PLONLY
+L	tahariri	0	N	PLONLY
+L	tambi	11	N	PLONLY
+L	bamiz	6	V	
+L	bandik	6	V	
+L	eu	13	V	
+L	jut	8	V	
+L	ker	8	V	
+L	kole	8	V	
+L	nun	5	V	
+L	nyamaz	5	V	
+L	pot	5	V	
+L	pumba	5	V	
+L	remb	5	V	
+L	ring	5	V	
+L	sinzi	5	V	
+L	tamba	7	V	
+L	tangu	7	V	
+L	zind	16	V	
+L	wadi	43	V	
+L	adibu	30	V	
+L	deki	15	V	
+L	dhoofu	15	V	
+L	kithiri	23	V	
+L	posti	17	V	
+L	sabiki	17	V	
+L	shutumu	17	V	
+L	hodhi	37	V	
+L	pas	5	V	
+L	vumilivu	56	ADJ	
+L	bamia	1	N	PLONLY
+L	dhalimu	1	N	PLONLY
+L	jinamizi	1	N	PLONLY
+L	ipara	3	N	PLONLY
+L	iyoyozi	3	N	PLONLY
+L	kunde	4	N	PLONLY
+L	kungu	4	N	PLONLY
+L	ele	20	N	PLONLY
+L	plamu	1	N	PLONLY
+L	yowe	1	N	PLONLY
+L	adha	0	N	PLONLY
+L	ampea	0	N	PLONLY
+L	bamvua	0	N	PLONLY
+L	berili	0	N	PLONLY
+L	bilula	0	N	PLONLY
+L	buriani	0	N	PLONLY
+L	buruji	0	N	PLONLY
+L	dele	0	N	PLONLY
+L	hidaya	0	N	PLONLY
+L	hodhi	0	N	PLONLY
+L	inda	0	N	PLONLY
+L	kaharabu	0	N	PLONLY
+L	kaida	0	N	PLONLY
+L	losheni	0	N	PLONLY
+L	hodhi	2	N	PLONLY
+L	sahau	2	N	PLONLY
+L	tabiri	2	N	PLONLY
+L	tahini	2	N	PLONLY
+L	vumilivu	2	N	PLONLY
+L	ele	14	N	PLONLY
+L	nadhari	0	N	PLONLY
+L	naga	0	N	PLONLY
+L	pimbi	0	N	PLONLY
+L	punyeto	0	N	PLONLY
+L	spinachi	0	N	PLONLY
+L	tola	0	N	PLONLY
+L	wakia	0	N	PLONLY
+L	winchi	0	N	PLONLY
+L	tambaa	1	N	PLONLY;*RARE
+L	anda	26	N	PLONLY
+L	fuu	1	N	PLONLY
+L	ichujio	3	N	PLONLY
+L	igugumizi	3	N	PLONLY
+L	ishoroba	3	N	PLONLY
+L	isogo	3	N	PLONLY
+L	itenge	3	N	PLONLY
+L	kusudio	1	N	PLONLY
+L	kwapa	1	N	PLONLY
+L	bano	4	N	PLONLY
+L	chomo	4	N	PLONLY
+L	kemia	2	N	PLONLY
+L	koma	4	N	PLONLY
+L	kongojo	4	N	PLONLY
+L	kopaji	2	N	PLONLY
+L	shikaji	2	N	PLONLY
+L	suluhishi	2	N	PLONLY
+L	wandani	9	N	PLONLY
+L	okaji	20	N	PLONLY
+L	boroni	0	N	PLONLY
+L	chupi	0	N	PLONLY
+L	dazeni	0	N	PLONLY
+L	floridi	0	N	PLONLY
+L	kabari	0	N	PLONLY
+L	kaidi	2	N	PLONLY
+L	koma	2	N	PLONLY
+L	siri	2	N	PLONLY
+L	elimishaji	29	N	PLONLY
+L	ndume	0	N	PLONLY
+L	pembenyingi	0	N	PLONLY
+L	rasiberi	0	N	PLONLY
+L	sponji	0	N	PLONLY
+L	stoo	0	N	PLONLY
+L	tepe	0	N	PLONLY
+L	thieta	0	N	PLONLY
+L	tora	0	N	PLONLY
+L	udi	0	N	PLONLY
+L	penzi	28	N	PLONLY
+L	wiski	0	N	PLONLY
+L	filisi	62	V	
+L	balungi	1	N	PLONLY
+L	kapera	1	N	PLONLY
+L	karai	1	N	PLONLY
+L	iimbo	3	N	PLONLY
+L	inasa	3	N	PLONLY
+L	komamanga	1	N	PLONLY
+L	kontinenti	1	N	PLONLY
+L	babe	2	N	PLONLY
+L	chapaji	2	N	PLONLY
+L	chuuzi	2	N	PLONLY
+L	lafi	2	N	PLONLY
+L	najimu	2	N	PLONLY
+L	nywaji	2	N	PLONLY
+L	pera	4	N	PLONLY
+L	opereta	1	N	PLONLY
+L	shaibu	1	N	PLONLY
+L	aiskrimu	0	N	PLONLY
+L	aunsi	0	N	PLONLY
+L	bakora	0	N	PLONLY
+L	bisi	0	N	PLONLY
+L	bodaboda	0	N	PLONLY
+L	bonasi	0	N	PLONLY
+L	chuku	0	N	PLONLY
+L	fadhaa	0	N	PLONLY
+L	fanaka	0	N	PLONLY
+L	futari	0	N	PLONLY
+L	jeti	0	N	PLONLY
+L	kadhia	0	N	PLONLY
+L	kande	0	N	PLONLY
+L	lithiamu	0	N	PLONLY
+L	maksi	0	N	PLONLY
+L	mbawala	0	N	PLONLY
+L	nepi	0	N	PLONLY
+L	njemba	0	N	PLONLY
+L	peremende	0	N	PLONLY
+L	roda	0	N	PLONLY
+L	sweta	0	N	PLONLY
+L	tajiriba	0	N	PLONLY
+L	tanakali	0	N	PLONLY
+L	tashtiti	0	N	PLONLY
+L	tuni	0	N	PLONLY
+L	shenzi	378	N	PLONLY
+L	shuku	17	V	
+L	bibo	1	N	PLONLY
+L	jina	317	N	PLONLY
+L	karagosi	1	N	PLONLY
+L	ibibi	3	N	PLONLY
+L	kimba	1	N	PLONLY
+L	iriba	3	N	PLONLY
+L	isugudi	3	N	PLONLY
+L	kuli	1	N	PLONLY
+L	chai	4	N	PLONLY
+L	chi	4	N	PLONLY
+L	chochezi	2	N	PLONLY
+L	danganyifu	2	N	PLONLY
+L	lalamikaji	2	N	PLONLY
+L	pilipili	4	N	PLONLY
+L	tengano	4	N	PLONLY
+L	wanafalaki	9	N	PLONLY
+L	erezi	14	N	PLONLY
+L	igo	14	N	PLONLY
+L	zinzi	2	N	PLONLY
+L	pambazuko	1	N	PLONLY
+L	pumbu	1	N	PLONLY
+L	tozo	1	N	PLONLY
+L	tumbuizo	1	N	PLONLY
+L	wigi	1	N	PLONLY
+L	adrenalini	0	N	PLONLY
+L	afueni	0	N	PLONLY
+L	balagha	0	N	PLONLY
+L		301	N	PLONLY
+L	biladi	0	N	PLONLY
+L	folda	0	N	PLONLY
+L	honi	0	N	PLONLY
+L	kaniki	0	N	PLONLY
+L	kolajeni	0	N	PLONLY
+L	maige	0	N	PLONLY
+L	mbatata	0	N	PLONLY
+L	mbungu	0	N	PLONLY
+L	menyu	0	N	PLONLY
+L	fu	2	N	PLONLY
+L	hojiwa	2	N	PLONLY
+L	oga	20	N	PLONLY
+L	pantoni	0	N	PLONLY
+L	rajamu	0	N	PLONLY
+L	ramli	0	N	PLONLY
+L	shibiri	0	N	PLONLY
+L	slaidi	0	N	PLONLY
+L	sofa	0	N	PLONLY
+L	stroberi	0	N	PLONLY
+L		337	N	PLONLY
+L	ingu	377	N	PLONLY
+L	vanila	0	N	PLONLY
+L	veli	0	N	PLONLY
+L	agan	21	V	
+L	alik	21	V	
+L	ambat	21	V	
+L	choch	6	V	
+L	chu	6	V	
+L	doko	6	V	
+L	epu	13	V	
+L	kem	8	V	
+L	lalam	12	V	
+L	meny	12	V	
+L	nyeng	5	V	
+L	pangus	5	V	
+L	pung	5	V	
+L	saz	5	V	
+L	shib	5	V	
+L	sindikiz	5	V	
+L	sokot	7	V	
+L	vund	25	V	
+L	anik	13	V	
+L	dhili	15	V	
+L	hujumu	23	V	
+L	kifu	23	V	
+L	lehemu	44	V	
+L	rudufu	17	V	
+L	sadifu	17	V	
+L	staajabu	24	V	
+L	thibiti	24	V	
+L	vinjari	182	V	
+L	atibu	47	V	
+L	hidi	197	V	
+L	jiri	199	V	
+L	hami	58	V	
+L	wana	359	N	PLONLY
+L	fagio	98	N	PLONLY
+L	burudi	39	V	
+L	andazi	1	N	PLONLY
+L	bohari	1	N	PLONLY
+L	demu	1	N	PLONLY
+L	gati	1	N	PLONLY
+L	jaketi	1	N	PLONLY
+L	kafiri	1	N	PLONLY
+L	ifimbo	3	N	PLONLY
+L	igingi	3	N	PLONLY
+L	lofa	1	N	PLONLY
+L	karafuu	4	N	PLONLY
+L	nanasi	4	N	PLONLY
+L	safirishaji	2	N	PLONLY
+L	wanasoshalisti	9	N	PLONLY
+L	onjo	14	N	PLONLY
+L	peasi	1	N	PLONLY
+L	sinia	1	N	PLONLY
+L	pwa	372	N	PLONLY
+L	afua	0	N	PLONLY
+L	agronomia	0	N	PLONLY
+L	ambulensi	0	N	PLONLY
+L	anjali	0	N	PLONLY
+L	buba	0	N	PLONLY
+L	chaza	0	N	PLONLY
+L	daawa	0	N	PLONLY
+L	deraya	0	N	PLONLY
+L	dharuba	0	N	PLONLY
+L	dhili	0	N	PLONLY
+L	dinari	0	N	PLONLY
+L	doo	0	N	PLONLY
+L	feruzi	0	N	PLONLY
+L	gali	0	N	PLONLY
+L	gigabaiti	0	N	PLONLY
+L	hereni	0	N	PLONLY
+L	hongera	0	N	PLONLY
+L	husuda	0	N	PLONLY
+L	kasheshe	0	N	PLONLY
+L	ifu	3	N	PLONLY
+L	kombania	0	N	PLONLY
+L	kware	0	N	PLONLY
+L	laptopu	0	N	PLONLY
+L	lensi	0	N	PLONLY
+L	panchi	0	N	PLONLY
+L	pangusa	0	N	PLONLY
+L	samli	0	N	PLONLY
+L	samoni	0	N	PLONLY
+L	sitara	0	N	PLONLY
+L	tarihi	0	N	PLONLY
+L	zabadi	0	N	PLONLY
+L	au	13	V	*RARE
+L	azim	13	V	*RARE
+L	sitawi	24	V	
+L	etezo	26	N	PLONLY
+L	dungu	1	N	PLONLY
+L	fisadi	1	N	PLONLY
+L	hanithi	1	N	PLONLY
+L	kaakaa	1	N	PLONLY
+L	kabwela	1	N	PLONLY
+L	ichapuzi	3	N	PLONLY
+L	igeugeu	3	N	PLONLY
+L	ihisishi	3	N	PLONLY
+L	ikokotozi	3	N	PLONLY
+L	imia	3	N	PLONLY
+L	kwekwe	1	N	PLONLY
+L	dundiko	4	N	PLONLY
+L	funiko	4	N	PLONLY
+L	hashamu	2	N	PLONLY
+L	longe	4	N	PLONLY
+L	lundikano	4	N	PLONLY
+L	pimaji	2	N	PLONLY
+L	seminari	2	N	PLONLY
+L	shikiliaji	2	N	PLONLY
+L	tafaruku	4	N	PLONLY
+L	tumbaku	4	N	PLONLY
+L	vunaji	2	N	PLONLY
+L	ashi	20	N	PLONLY
+L	yeyuko	4	N	PLONLY
+L	nenosiri	1	N	PLONLY
+L	kosi	11	N	PLONLY
+L	embe	34	N	PLONLY
+L	arabuni	0	N	PLONLY
+L	basha	0	N	PLONLY
+L	bendeji	0	N	PLONLY
+L	blauzi	0	N	PLONLY
+L	bolti	0	N	PLONLY
+L	elektroliti	0	N	PLONLY
+L	faradhi	0	N	PLONLY
+L	fiwi	0	N	PLONLY
+L	gori	0	N	PLONLY
+L	hiba	0	N	PLONLY
+L	jiriwa	0	N	PLONLY
+L	kambare	0	N	PLONLY
+L	karaha	0	N	PLONLY
+L	kiali	0	N	PLONLY
+L	kriminolojia	0	N	PLONLY
+L	bembe	2	N	PLONLY
+L	chapa	2	N	PLONLY
+L	shtaki	2	N	PLONLY
+L	tii	2	N	PLONLY
+L	mumiani	0	N	PLONLY
+L	muru	0	N	PLONLY
+L	uzaji	20	N	PLONLY
+L	neoni	0	N	PLONLY
+L	sahifa	0	N	PLONLY
+L	saisi	0	N	PLONLY
+L	saraka	0	N	PLONLY
+L	sebule	0	N	PLONLY
+L	shali	0	N	PLONLY
+L	shenzi	166	ADJ	
+L	singe	0	N	PLONLY
+L	sosi	0	N	PLONLY
+L	spiriti	0	N	PLONLY
+L	taathira	0	N	PLONLY
+L	tari	0	N	PLONLY
+L	vocha	0	N	PLONLY
+L	zaatari	0	N	PLONLY
+L	zoloto	0	N	PLONLY
+L	lawiti	44	V	
+L	legevu	76	ADJ	
+L	aprikoti	1	N	PLONLY
+L	banki	18	N	PLONLY
+L	bubujiko	1	N	PLONLY
+L	buda	1	N	PLONLY
+L	bwege	1	N	PLONLY
+L	championi	1	N	PLONLY
+L	chanuo	1	N	PLONLY
+L	dobi	1	N	PLONLY
+L	dodoso	1	N	PLONLY
+L	dukuduku	1	N	PLONLY
+L	fala	1	N	PLONLY
+L	firauni	1	N	PLONLY
+L	gawio	1	N	PLONLY
+L	gudulia	1	N	PLONLY
+L	gulio	1	N	PLONLY
+L	jimbi	1	N	PLONLY
+L	juha	1	N	PLONLY
+L	kabrasha	1	N	PLONLY
+L	kafi	1	N	PLONLY
+L	kanyagio	1	N	PLONLY
+L	karipio	1	N	PLONLY
+L	ibanzi	3	N	PLONLY
+L	ifutio	3	N	PLONLY
+L	ihusishi	3	N	PLONLY
+L	imetameta	3	N	PLONLY
+L	inembe	3	N	PLONLY
+L	inyo	3	N	PLONLY
+L	ipeuo	3	N	PLONLY
+L	ipukusa	3	N	PLONLY
+L	itone	3	N	PLONLY
+L	iuavijasumu	3	N	PLONLY
+L	iwele	3	N	PLONLY
+L	izinda	3	N	PLONLY
+L	leso	1	N	PLONLY
+L	bakaji	2	N	PLONLY
+L	chokozi	2	N	PLONLY
+L	kakao	4	N	PLONLY
+L	katani	4	N	PLONLY
+L	lalamishi	2	N	PLONLY
+L	nenaji	2	N	PLONLY
+L	nyanya	4	N	PLONLY
+L	papai	4	N	PLONLY
+L	penziwe	2	N	PLONLY
+L	pingaji	2	N	PLONLY
+L	pokezi	2	N	PLONLY
+L	ponyaji	2	N	PLONLY
+L	popoo	4	N	PLONLY
+L	sala	4	N	PLONLY
+L	sasi	2	N	PLONLY
+L	seja	2	N	PLONLY
+L	stahimilivu	2	N	PLONLY
+L	susi	2	N	PLONLY
+L	tahiniwa	2	N	PLONLY
+L	tajiri	2	N	PLONLY
+L	tangamano	4	N	PLONLY
+L	tangawizi	4	N	PLONLY
+L	tanziko	4	N	PLONLY
+L	toza	2	N	PLONLY
+L	undi	27	N	PLONLY
+L	wanafarasi	9	N	PLONLY
+L	aprikoti	14	N	PLONLY
+L	asherati	20	N	PLONLY
+L	pesheni	1	N	PLONLY
+L	pichi	1	N	PLONLY
+L	pumba	1	N	PLONLY
+L	stafeli	1	N	PLONLY
+L	sufii	1	N	PLONLY
+L	tandiko	1	N	PLONLY
+L	tarishi	1	N	PLONLY
+L	patu	11	N	PLONLY
+L	andalio	1	N	PLONLY
+L	adhana	0	N	PLONLY
+L	aikoni	0	N	PLONLY
+L	amiba	0	N	PLONLY
+L	asbestosi	0	N	PLONLY
+L	bafe	0	N	PLONLY
+L	bajaji	0	N	PLONLY
+L	bawasiri	0	N	PLONLY
+L	breli	0	N	PLONLY
+L	chainizi	0	N	PLONLY
+L	daku	0	N	PLONLY
+L	dalasini	0	N	PLONLY
+L	dalia	0	N	PLONLY
+L	daraba	0	N	PLONLY
+L	daso	0	N	PLONLY
+L	demani	0	N	PLONLY
+L	dragoni	0	N	PLONLY
+L	elektrodi	0	N	PLONLY
+L	faksi	0	N	PLONLY
+L	fashini	0	N	PLONLY
+L	fatiha	0	N	PLONLY
+L	feki	0	N	PLONLY
+L	fokasi	0	N	PLONLY
+L	gangrini	0	N	PLONLY
+L	hawala	0	N	PLONLY
+L	helmeti	0	N	PLONLY
+L	huntha	0	N	PLONLY
+L	jazanda	0	N	PLONLY
+L	jemu	0	N	PLONLY
+L	jiosayansi	0	N	PLONLY
+L	jodari	0	N	PLONLY
+L	kababu	0	N	PLONLY
+L	kantini	0	N	PLONLY
+L	karisi	0	N	PLONLY
+L	katara	0	N	PLONLY
+L	keratini	0	N	PLONLY
+L	keshia	0	N	PLONLY
+L	kinaya	0	N	PLONLY
+L	kloroplasti	0	N	PLONLY
+L	konstebo	0	N	PLONLY
+L	korido	0	N	PLONLY
+L	kreni	0	N	PLONLY
+L	kungumanga	0	N	PLONLY
+L	kuponi	0	N	PLONLY
+L	kwanga	0	N	PLONLY
+L	laktosi	0	N	PLONLY
+L	mbata	0	N	PLONLY
+L	dadisi	2	N	PLONLY
+L	dai	2	N	PLONLY
+L	fua	2	N	PLONLY
+L	mikrofoni	0	N	PLONLY
+L	nailoni	0	N	PLONLY
+L	ndogoro	0	N	PLONLY
+L	nduru	0	N	PLONLY
+L	nusukaputi	0	N	PLONLY
+L	oksaidi	0	N	PLONLY
+L	othografia	0	N	PLONLY
+L	paipu	0	N	PLONLY
+L	plagi	0	N	PLONLY
+L	propela	0	N	PLONLY
+L	raketi	0	N	PLONLY
+L	rodi	0	N	PLONLY
+L	rumande	0	N	PLONLY
+L	saikatria	0	N	PLONLY
+L	saluti	0	N	PLONLY
+L	skandi	0	N	PLONLY
+L	skimu	0	N	PLONLY
+L	soketi	0	N	PLONLY
+L	spea	0	N	PLONLY
+L	steji	0	N	PLONLY
+L	sushi	0	N	PLONLY
+L	tashihisi	0	N	PLONLY
+L	tashwishi	0	N	PLONLY
+L	teknohama	0	N	PLONLY
+L	thamana	0	N	PLONLY
+L	thaura	0	N	PLONLY
+L	tyubu	0	N	PLONLY
+L	taya	11	N	PLONLY
+L	vanadi	0	N	PLONLY
+L	zumari	0	N	PLONLY
+L	akaa	34	N	PLONLY;*RARE
+L	binda	1	N	PLONLY
+L	buyu	1	N	PLONLY
+L	chenza	1	N	PLONLY
+L	epeo	26	N	PLONLY
+L	chizi	1	N	PLONLY
+L	doli	1	N	PLONLY
+L	gunzi	1	N	PLONLY
+L	injinia	1	N	PLONLY
+L	jangili	1	N	PLONLY
+L	kayamba	1	N	PLONLY
+L	ianga	3	N	PLONLY
+L	ionyeshi	3	N	PLONLY
+L	itana	3	N	PLONLY
+L	izibo	3	N	PLONLY
+L	izuka	3	N	PLONLY
+L	kombamwiko	1	N	PLONLY
+L	bibo	4	N	PLONLY
+L	bini	2	N	PLONLY
+L	chenza	4	N	PLONLY
+L	kandamizaji	2	N	PLONLY
+L	pambaji	2	N	PLONLY
+L	sambamba	4	N	PLONLY
+L	tambuzi	2	N	PLONLY
+L	tegemezi	2	N	PLONLY
+L	vungu	4	N	PLONLY
+L	sahihisho	1	N	PLONLY
+L	wifi	1	N	PLONLY
+L	zuzu	1	N	PLONLY
+L	adhama	0	N	PLONLY
+L	akari	0	N	PLONLY
+L	aluminiamu	0	N	PLONLY
+L	arudhi	0	N	PLONLY
+L	bakiz	6	V	
+L	bishara	0	N	PLONLY
+L	chizi	0	N	PLONLY
+L	chromi	0	N	PLONLY
+L	dhifa	0	N	PLONLY
+L	dila	0	N	PLONLY
+L	gerimani	0	N	PLONLY
+L	giligilani	0	N	PLONLY
+L	hamamu	0	N	PLONLY
+L	husuni	0	N	PLONLY
+L	ikwinoksi	0	N	PLONLY
+L	imla	0	N	PLONLY
+L	janibu	0	N	PLONLY
+L	kapsuli	0	N	PLONLY
+L	maharimu	0	N	PLONLY
+L	makataa	0	N	PLONLY
+L	choyo	2	N	PLONLY
+L	hitaji	2	N	PLONLY
+L	hoji	2	N	PLONLY
+L	morali	0	N	PLONLY
+L	soma	2	N	PLONLY
+L	ndere	0	N	PLONLY
+L	nuksi	0	N	PLONLY
+L	nyonge	69	ADJ	
+L	pedagojia	0	N	PLONLY
+L	potashi	0	N	PLONLY
+L	rejimenti	0	N	PLONLY
+L	riksho	0	N	PLONLY
+L	roshani	0	N	PLONLY
+L	samakigamba	0	N	PLONLY
+L	sataranja	0	N	PLONLY
+L	shadda	0	N	PLONLY
+L	shisha	0	N	PLONLY
+L	stuli	0	N	PLONLY
+L	taipu	0	N	PLONLY
+L	takriri	0	N	PLONLY
+L	tarbia	0	N	PLONLY
+L	wizani	0	N	PLONLY
+L	zafarani	0	N	PLONLY
+L	zombi	0	N	PLONLY
+L	angu	13	V	
+L	avy	13	V	
+L	bwek	6	V	
+L	chakachu	6	V	
+L	changamsh	6	V	
+L	chanu	6	V	
+L	chuchuma	6	V	
+L	dhamiri	6	V	
+L	dhani	6	V	
+L	ezu	13	V	
+L	farak	6	V	
+L	ficham	6	V	
+L	finy	6	V	
+L	fus	6	V	
+L	fyat	6	V	
+L	gatu	6	V	
+L	gubik	6	V	
+L	hada	6	V	
+L	jali	8	V	
+L	kamu	8	V	
+L	keme	8	V	
+L	kosh	8	V	
+L	kurupuk	31	V	
+L	kwaruz	12	V	
+L	langu	12	V	
+L	laz	12	V	
+L	lundik	12	V	
+L	nenep	54	V	
+L	okot	19	V	
+L	ote	19	V	
+L	poto	5	V	
+L	raju	5	V	
+L	rog	5	V	
+L	sengeny	5	V	
+L	shu	5	V	
+L	shut	5	V	
+L	sonon	7	V	
+L	sumbu	7	V	
+L	toj	7	V	
+L	tokot	7	V	
+L	tongo	7	V	
+L	tuki	40	V	
+L	vish	25	V	
+L	wik	33	V	
+L	zingir	16	V	
+L	zoz	16	V	
+L	zurur	16	V	
+L	abiri	30	V	
+L	baathi	15	V	
+L	chenji	15	V	
+L	dhihiri	15	V	
+L	faidi	15	V	
+L	feleti	15	V	
+L	kashifu	23	V	
+L	kasimu	23	V	
+L	maizi	44	V	
+L	perform	17	V	
+L	piku	17	V	
+L	rubuni	17	V	
+L	sharabu	17	V	
+L	staftahi	24	V	
+L	sujudu	24	V	
+L	taliki	24	V	
+L	tamalaki	24	V	
+L	tarizi	24	V	
+L	udhi	183	V	
+L	sheheni	17	V	
+L	aridhi	47	V	
+L	arifu	47	V	
+L	hajiri	57	V	
+L	deski	1	N	PLONLY
+L	egemeo	1	N	PLONLY
+L	fashisti	1	N	PLONLY
+L	finyo	1	N	PLONLY
+L	govi	1	N	PLONLY
+L	guruneti	1	N	PLONLY
+L	hamri	1	N	PLONLY
+L	jahili	1	N	PLONLY
+L	jamvi	1	N	PLONLY
+L	kende	1	N	PLONLY
+L	icho	3	N	PLONLY
+L	ichochoro	3	N	PLONLY
+L	igasha	3	N	PLONLY
+L	ikaango	3	N	PLONLY
+L	ikundu	3	N	PLONLY
+L	ilembwe	3	N	PLONLY
+L	ipakatalishi	3	N	PLONLY
+L	ipenga	3	N	PLONLY
+L	isiki	3	N	PLONLY
+L	istari	3	N	PLONLY
+L	itumbua	3	N	PLONLY
+L	komando	1	N	PLONLY
+L	komandoo	1	N	PLONLY
+L	kombeo	1	N	PLONLY
+L	chukuzi	2	N	PLONLY
+L	fagiaji	2	N	PLONLY
+L	fiwi	4	N	PLONLY
+L	kale	2	N	PLONLY
+L	korosho	4	N	PLONLY
+L	lisho	4	N	PLONLY
+L	lizi	2	N	PLONLY
+L	rama	4	N	PLONLY
+L	sanifuujenzi	2	N	PLONLY
+L	shamba	2	N	PLONLY
+L	sisimuko	4	N	PLONLY
+L	sondani	2	N	PLONLY
+L	tagusano	4	N	PLONLY
+L	tembeleaji	2	N	PLONLY
+L	tembezi	2	N	PLONLY
+L	tumba	4	N	PLONLY
+L	wanagenzi	9	N	PLONLY
+L	wanaharamu	9	N	PLONLY
+L	angati	14	N	PLONLY
+L	zambarau	4	N	PLONLY
+L	rinda	1	N	PLONLY
+L	sahibu	1	N	PLONLY
+L	sajini	1	N	PLONLY
+L	sheha	1	N	PLONLY
+L	tezo	1	N	PLONLY
+L	tobo	1	N	PLONLY
+L	zeruzeru	1	N	PLONLY
+L	kunjufu	76	ADJ	
+L	nyunyu	1	N	PLONLY
+L	adapta	0	N	PLONLY
+L	adia	0	N	PLONLY
+L	akronimu	0	N	PLONLY
+L	angina	0	N	PLONLY
+L	aproni	0	N	PLONLY
+L	bajia	0	N	PLONLY
+L	bechi	0	N	PLONLY
+L	biogesi	0	N	PLONLY
+L	bisibisi	0	N	PLONLY
+L	bizimu	0	N	PLONLY
+L	burashi	0	N	PLONLY
+L	butwaa	0	N	PLONLY
+L	chaja	0	N	PLONLY
+L	chenji	0	N	PLONLY
+L	dafina	0	N	PLONLY
+L	dhania	0	N	PLONLY
+L	dirhamu	0	N	PLONLY
+L	dohani	0	N	PLONLY
+L	dohani	1	N	PLONLY
+L	gastronomia	0	N	PLONLY
+L	hamri	0	N	PLONLY
+L	harara	0	N	PLONLY
+L	inkishafi	0	N	PLONLY
+L	jahanamu	0	N	PLONLY
+L	jeki	0	N	PLONLY
+L	jumuisho	0	N	PLONLY
+L	kathodi	0	N	PLONLY
+L	katoni	0	N	PLONLY
+L	kokaini	0	N	PLONLY
+L	konjaktiva	0	N	PLONLY
+L	koroboi	0	N	PLONLY
+L	korokoroni	0	N	PLONLY
+L	kromatografia	0	N	PLONLY
+L	kwata	0	N	PLONLY
+L	malenge	0	N	PLONLY
+L	daiwa	2	N	PLONLY
+L	hajiri	2	N	PLONLY
+L	potovu	2	N	PLONLY
+L	stahiki	2	N	PLONLY
+L	arifu	20	N	PLONLY
+L	ngeu	0	N	PLONLY
+L	nyonyo	0	N	PLONLY
+L	pengwini	0	N	PLONLY
+L	posferi	0	N	PLONLY
+L	primatolojia	0	N	PLONLY
+L	protokali	0	N	PLONLY
+L	rajua	0	N	PLONLY
+L	ritifaa	0	N	PLONLY
+L	ruti	0	N	PLONLY
+L	sabmarini	0	N	PLONLY
+L	sadfa	0	N	PLONLY
+L	seleni	0	N	PLONLY
+L	sharabu	0	N	PLONLY
+L	sidii	0	N	PLONLY
+L	sidiria	0	N	PLONLY
+L	staftahi	0	N	PLONLY
+L	stika	0	N	PLONLY
+L	stimu	0	N	PLONLY
+L	taipureta	0	N	PLONLY
+L	tandabui	0	N	PLONLY
+L	tashbihi	0	N	PLONLY
+L	tasinifu	0	N	PLONLY
+L	tego	0	N	PLONLY
+L	thumuni	0	N	PLONLY
+L	trapeza	0	N	PLONLY
+L	uniti	0	N	PLONLY
+L	tepetevu	11	N	PLONLY
+L	waba	0	N	PLONLY
+L	waranti	0	N	PLONLY
+L	wibari	0	N	PLONLY
+L	zilizala	0	N	PLONLY
+L	baniani	1	N	PLONLY
+L	beberu	1	N	PLONLY
+L	beleshi	1	N	PLONLY
+L	changudoa	1	N	PLONLY
+L	dikoni	1	N	PLONLY
+L		306	N	PLONLY
+L	fenesi	1	N	PLONLY
+L	ficho	1	N	PLONLY
+L	fyulisi	1	N	PLONLY
+L	jagi	1	N	PLONLY
+L	jalala	1	N	PLONLY
+L	jora	1	N	PLONLY
+L	ibago	3	N	PLONLY
+L	ibatari	3	N	PLONLY
+L	ichungi	3	N	PLONLY
+L	idahizo	3	N	PLONLY
+L	ikuku	3	N	PLONLY
+L	inyota	3	N	PLONLY
+L	iteuzi	3	N	PLONLY
+L	itimaguru	3	N	PLONLY
+L	iwete	3	N	PLONLY
+L	kunjo	1	N	PLONLY
+L	kwintilioni	1	N	PLONLY
+L	lundo	1	N	PLONLY
+L	bura	4	N	PLONLY
+L	fenesi	4	N	PLONLY
+L	kanyagano	4	N	PLONLY
+L	karara	4	N	PLONLY
+L	kereketwa	2	N	PLONLY
+L	kiukaji	2	N	PLONLY
+L	languzi	2	N	PLONLY
+L	limau	4	N	PLONLY
+L	lipaji	2	N	PLONLY
+L	luzi	4	N	PLONLY
+L	rungi	4	N	PLONLY
+L	safa	4	N	PLONLY
+L	senge	2	N	PLONLY
+L	shirikina	2	N	PLONLY
+L	stafeli	4	N	PLONLY
+L	takwimu	2	N	PLONLY
+L	tambaji	2	N	PLONLY
+L	tandio	4	N	PLONLY
+L	wanajinakolojia	9	N	PLONLY
+L	wanajumuia	9	N	PLONLY
+L	wanakriketi	9	N	PLONLY
+L	wanakwaya	9	N	PLONLY
+L	wanapaleontolojia	9	N	PLONLY
+L	wanaprimatolojia	9	N	PLONLY
+L	yombo	4	N	PLONLY
+L	zururaji	2	N	PLONLY
+L		336	N	PLONLY
+L	shubaka	1	N	PLONLY
+L	tangamano	1	N	PLONLY
+L	wehu	9	N	PLONLY
+L	ajizi	0	N	PLONLY
+L	akrabu	0	N	PLONLY
+L	alimu	0	N	PLONLY
+L	anodi	0	N	PLONLY
+L	arufu	0	N	PLONLY
+L	ayari	0	N	PLONLY
+L	bafa	0	N	PLONLY
+L	baghala	0	N	PLONLY
+L	benzini	0	N	PLONLY
+L	boneti	0	N	PLONLY
+L	bromini	0	N	PLONLY
+L	bucha	0	N	PLONLY
+L	dahari	0	N	PLONLY
+L	dhau	0	N	PLONLY
+L	firigisi	0	N	PLONLY
+L	fotokopi	0	N	PLONLY
+L	fuawe	0	N	PLONLY
+L	futuhi	0	N	PLONLY
+L	goita	0	N	PLONLY
+L	haidrolojia	0	N	PLONLY
+L	hambaga	0	N	PLONLY
+L	hayawani	0	N	PLONLY
+L	iftar	0	N	PLONLY
+L	intelijensia	0	N	PLONLY
+L	jaja	0	N	PLONLY
+L	kambamti	0	N	PLONLY
+L	kandili	0	N	PLONLY
+L	kaukau	0	N	PLONLY
+L	majusi	0	N	PLONLY
+L	maneva	0	N	PLONLY
+L	masihara	0	N	PLONLY
+L	gumba	2	N	PLONLY
+L	miski	0	N	PLONLY
+L	kabidhi	2	N	PLONLY
+L	mvi	0	N	PLONLY
+L	vi	4	N	PLONLY
+L	vunja	2	N	PLONLY
+L	ndara	0	N	PLONLY
+L	nekta	0	N	PLONLY
+L	nemsi	0	N	PLONLY
+L	ngawa	0	N	PLONLY
+L	nunda	0	N	PLONLY
+L	paredi	0	N	PLONLY
+L	parishi	0	N	PLONLY
+L	petrolojia	0	N	PLONLY
+L	podo	0	N	PLONLY
+L	popoo	0	N	PLONLY
+L	reki	0	N	PLONLY
+L	ridhimu	0	N	PLONLY
+L	rovu	0	N	PLONLY
+L	sandwichi	0	N	PLONLY
+L	shamrashamra	0	N	PLONLY
+L	shanta	0	N	PLONLY
+L	skuta	0	N	PLONLY
+L	sonara	0	N	PLONLY
+L	steki	0	N	PLONLY
+L	stovu	0	N	PLONLY
+L	tabaini	0	N	PLONLY
+L	tafrani	0	N	PLONLY
+L	tela	0	N	PLONLY
+L	tibamaungo	0	N	PLONLY
+L	tiki	0	N	PLONLY
+L	kaya	11	N	PLONLY
+L	biharusi	1	N	PLONLY
+L	buli	1	N	PLONLY
+L	bwalo	1	N	PLONLY
+L	chafuo	1	N	PLONLY
+L	furushi	1	N	PLONLY
+L	ghubari	1	N	PLONLY
+L	ifutu	3	N	PLONLY
+L	iguso	3	N	PLONLY
+L	iingizi	3	N	PLONLY
+L	ilipuzi	3	N	PLONLY
+L	imulimuli	3	N	PLONLY
+L	imwana	3	N	PLONLY
+L	ipilefti	3	N	PLONLY
+L	istariungio	3	N	PLONLY
+L	itambi	3	N	PLONLY
+L	iyeyusho	3	N	PLONLY
+L	izibuo	3	N	PLONLY
+L	kwadrilioni	1	N	PLONLY
+L	lepe	1	N	PLONLY
+L	limbikizo	1	N	PLONLY
+L	bamia	4	N	PLONLY
+L	dhalimu	2	N	PLONLY
+L	fikiriaji	2	N	PLONLY
+L	fumbi	4	N	PLONLY
+L	kodishaji	2	N	PLONLY
+L	komamanga	4	N	PLONLY
+L	kora	2	N	PLONLY
+L	korogo	4	N	PLONLY
+L	nyonyaji	2	N	PLONLY
+L	pikaji	2	N	PLONLY
+L	rabaha	4	N	PLONLY
+L	shikaki	4	N	PLONLY
+L	talaka	2	N	PLONLY
+L	tanashati	2	N	PLONLY
+L	tesaji	2	N	PLONLY
+L	tikiti	4	N	PLONLY
+L	tima	4	N	PLONLY
+L	uhali	4	N	PLONLY
+L	wanakandarasi	9	N	PLONLY
+L	wenzenu	9	N	PLONLY
+L	wenzio	9	N	PLONLY
+L	ombolezaji	20	N	PLONLY
+L	zimamoto	2	N	PLONLY
+L	zinifu	2	N	PLONLY
+L	ovaroli	1	N	PLONLY
+L	rijali	1	N	PLONLY
+L	straika	1	N	PLONLY
+L	suriama	1	N	PLONLY
+L	toroli	1	N	PLONLY
+L	chochoro	11	N	PLONLY
+L	zingatio	1	N	PLONLY
+L	adhini	72	V	
+L	abakasi	0	N	PLONLY
+L	adesi	0	N	PLONLY
+L	agoni	0	N	PLONLY
+L	ahali	0	N	PLONLY
+L	altaneta	0	N	PLONLY
+L	araka	0	N	PLONLY
+L	aseniki	0	N	PLONLY
+L	basua	0	N	PLONLY
+L	batini	0	N	PLONLY
+L	brosha	0	N	PLONLY
+L	bughudha	0	N	PLONLY
+L	chechevu	0	N	PLONLY
+L	chokochoko	0	N	PLONLY
+L	doti	0	N	PLONLY
+L	dulabu	0	N	PLONLY
+L	fulusi	0	N	PLONLY
+L	ganeti	0	N	PLONLY
+L	ghaya	0	N	PLONLY
+L	ghiliba	0	N	PLONLY
+L	humusi	0	N	PLONLY
+L	ikisiri	0	N	PLONLY
+L	kadhongo	0	N	PLONLY
+L	kambakoche	0	N	PLONLY
+L	kambarau	0	N	PLONLY
+L	kanadi	0	N	PLONLY
+L	kandambili	0	N	PLONLY
+L	kaputi	1	N	PLONLY
+L	kaumu	0	N	PLONLY
+L	kisirani	0	N	PLONLY
+L	itano	3	N	PLONLY
+L	kodiani	0	N	PLONLY
+L	kurunzi	0	N	PLONLY
+L	lakiri	0	N	PLONLY
+L	lebu	0	N	PLONLY
+L	libido	0	N	PLONLY
+L	liturjia	0	N	PLONLY
+L	manzili	0	N	PLONLY
+L	filisi	2	N	PLONLY
+L	haini	2	N	PLONLY
+L	mineralojia	0	N	PLONLY
+L	jadili	2	N	PLONLY
+L	kodi	2	N	PLONLY
+L	kusanya	2	N	PLONLY
+L	lisha	2	N	PLONLY
+L	modemu	0	N	PLONLY
+L	shenzi	2	N	PLONLY
+L	adhini	20	N	PLONLY
+L	wia	9	N	PLONLY
+L	ia	364	N	PLONLY
+L	nachi	0	N	PLONLY
+L	nduma	0	N	PLONLY
+L	ndumba	0	N	PLONLY
+L	nishai	0	N	PLONLY
+L	nusuirabu	0	N	PLONLY
+L	nutroni	0	N	PLONLY
+L		329	N	PLONLY
+L	palizi	0	N	PLONLY
+L	pancha	0	N	PLONLY
+L	pikniki	0	N	PLONLY
+L	piza	0	N	PLONLY
+L	raghba	0	N	PLONLY
+L	shufaa	0	N	PLONLY
+L	simsim	0	N	PLONLY
+L	taadhima	0	N	PLONLY
+L	takbira	0	N	PLONLY
+L	takrima	0	N	PLONLY
+L	tasbihi	0	N	PLONLY
+L	tasfida	0	N	PLONLY
+L	tibakemikali	0	N	PLONLY
+L	tindiga	0	N	PLONLY
+L	toksikolojia	0	N	PLONLY
+L	pawa	11	N	PLONLY
+L	singa	11	N	PLONLY
+L	yamini	0	N	PLONLY
+L	zigizaga	0	N	PLONLY
+L	hutubu	23	V	*RARE
+L	afriti	66	N	PLONLY
+L	aguzi	1	N	PLONLY
+L	bandu	1	N	PLONLY
+L	baunsa	1	N	PLONLY
+L	bedui	1	N	PLONLY
+L	buldoza	1	N	PLONLY
+L	chikichi	1	N	PLONLY
+L	dimu	1	N	PLONLY
+L	figa	1	N	PLONLY
+L	gezo	1	N	PLONLY
+L	hasho	1	N	PLONLY
+L	jirafu	1	N	PLONLY
+L	juya	1	N	PLONLY
+L	kaango	1	N	PLONLY
+L	kapi	1	N	PLONLY
+L	katapila	1	N	PLONLY
+L	iambajengo	3	N	PLONLY
+L	iambaza	3	N	PLONLY
+L	iangazamacho	3	N	PLONLY
+L	ibanio	3	N	PLONLY
+L	ibare	3	N	PLONLY
+L	iberenge	3	N	PLONLY
+L	ibogoyo	3	N	PLONLY
+L	ichwamaji	3	N	PLONLY
+L	idadisi	3	N	PLONLY
+L	ifa	3	N	PLONLY
+L	ihatarishi	3	N	PLONLY
+L	iiniyoga	3	N	PLONLY
+L	ijumbamshale	3	N	PLONLY
+L	imau	3	N	PLONLY
+L	ingulima	3	N	PLONLY
+L	iporo	3	N	PLONLY
+L	ipuli	3	N	PLONLY
+L	ipusa	3	N	PLONLY
+L	irudufu	3	N	PLONLY
+L	ishkwambi	3	N	PLONLY
+L	isiagi	3	N	PLONLY
+L	izaazaa	3	N	PLONLY
+L	izalia	3	N	PLONLY
+L	kodo	1	N	PLONLY
+L	balungi	4	N	PLONLY
+L	bilingani	4	N	PLONLY
+L	mbumbumbu	1	N	PLONLY
+L	bungati	4	N	PLONLY
+L	choroko	4	N	PLONLY
+L	deni	2	N	PLONLY
+L	dimu	4	N	PLONLY
+L	fanyi	2	N	PLONLY
+L	giligilani	4	N	PLONLY
+L	gomvi	2	N	PLONLY
+L	gwizi	2	N	PLONLY
+L	kanju	4	N	PLONLY
+L	karatusi	4	N	PLONLY
+L	katale	4	N	PLONLY
+L	kindu	4	N	PLONLY
+L	kiritimba	2	N	PLONLY
+L	koromo	4	N	PLONLY
+L	kulia	2	N	PLONLY
+L	kungumanga	4	N	PLONLY
+L	kurufunzi	2	N	PLONLY
+L	kuyati	4	N	PLONLY
+L	lahaka	4	N	PLONLY
+L	lalamikiwa	2	N	PLONLY
+L	lami	2	N	PLONLY
+L	limaji	2	N	PLONLY
+L	lindaji	2	N	PLONLY
+L	lungula	4	N	PLONLY
+L	nyapara	2	N	PLONLY
+L	paji	2	N	PLONLY
+L	panzi	2	N	PLONLY
+L	poraji	2	N	PLONLY
+L	posaji	2	N	PLONLY
+L	puuzi	2	N	PLONLY
+L	rehani	4	N	PLONLY
+L	roho	2	N	PLONLY
+L	see	2	N	PLONLY
+L	semi	2	N	PLONLY
+L	shari	2	N	PLONLY
+L	shawasha	4	N	PLONLY
+L	shoni	2	N	PLONLY
+L	sungo	2	N	PLONLY
+L	telezaji	2	N	PLONLY
+L	tepe	4	N	PLONLY
+L	tikiso	4	N	PLONLY
+L	tongozaji	2	N	PLONLY
+L	tufaha	4	N	PLONLY
+L	unganishaji	29	N	PLONLY
+L	vujo	4	N	PLONLY
+L	vukuto	4	N	PLONLY
+L	vule	4	N	PLONLY
+L	wanadensi	9	N	PLONLY
+L	wanamabadiliko	9	N	PLONLY
+L	wanamapokeo	9	N	PLONLY
+L	wanapunda	9	N	PLONLY
+L	wanasarufi	9	N	PLONLY
+L	ayo	14	N	PLONLY
+L	ilo	14	N	PLONLY
+L	iwa	20	N	PLONLY
+L	ziwanda	2	N	PLONLY
+L	ndugu	342	N	PLONLY
+L	popobawa	1	N	PLONLY
+L		333	N	PLONLY
+L	refarii	1	N	PLONLY
+L	robota	1	N	PLONLY
+L	setla	1	N	PLONLY
+L	shangingi	1	N	PLONLY
+L	shombe	1	N	PLONLY
+L	shuzi	1	N	PLONLY
+L	soroveya	1	N	PLONLY
+L	takia	1	N	PLONLY
+L	jari	100	N	PLONLY
+L	umbu	1	N	PLONLY
+L	susu	11	N	PLONLY
+L	afiki	30	V	
+L	ridhi	191	V	
+L	shufu	17	V	
+L	ambari	0	N	PLONLY
+L	amikto	0	N	PLONLY
+L	arbuni	0	N	PLONLY
+L	aste	123	ADJ	
+L	aushi	0	N	PLONLY
+L	babara	0	N	PLONLY
+L	balia	0	N	PLONLY
+L	bayani	0	N	PLONLY
+L	bereti	0	N	PLONLY
+L	braketi	0	N	PLONLY
+L	brokoli	0	N	PLONLY
+L	buraa	0	N	PLONLY
+L	butani	0	N	PLONLY
+L	chuchungi	0	N	PLONLY
+L	chupio	0	N	PLONLY
+L	damisi	0	N	PLONLY
+L	dasta	0	N	PLONLY
+L	dasturi	0	N	PLONLY
+L	dhuria	0	N	PLONLY
+L	dhuri	6	V	
+L	digali	0	N	PLONLY
+L	dipu	0	N	PLONLY
+L	dripu	0	N	PLONLY
+L	fali	0	N	PLONLY
+L	faluda	0	N	PLONLY
+L	figili	0	N	PLONLY
+L	fleti	0	N	PLONLY
+L	foronya	0	N	PLONLY
+L	fususi	0	N	PLONLY
+L	galliamu	0	N	PLONLY
+L	gamu	0	N	PLONLY
+L	gesti	0	N	PLONLY
+L	ghamu	0	N	PLONLY
+L		308	N	PLONLY
+L	ghera	0	N	PLONLY
+L	ghuna	0	N	PLONLY
+L	gramafoni	0	N	PLONLY
+L	gubeti	0	N	PLONLY
+L	hadidi	0	N	PLONLY
+L	halua	0	N	PLONLY
+L	hamirojo	0	N	PLONLY
+L	harija	0	N	PLONLY
+L	harubu	0	N	PLONLY
+L	hiana	0	N	PLONLY
+L	homonimu	0	N	PLONLY
+L	hudhurio	0	N	PLONLY
+L	huki	0	N	PLONLY
+L	ilhamu	0	N	PLONLY
+L	inadi	0	N	PLONLY
+L	itibari	0	N	PLONLY
+L	jamala	0	N	PLONLY
+L	jaribosi	0	N	PLONLY
+L	juala	0	N	PLONLY
+L	kabureta	0	N	PLONLY
+L	kafuri	0	N	PLONLY
+L	kalipa	0	N	PLONLY
+L	kalisiamu	0	N	PLONLY
+L	kangara	0	N	PLONLY
+L	karameli	0	N	PLONLY
+L	karisaji	0	N	PLONLY
+L	karotini	0	N	PLONLY
+L	kashata	0	N	PLONLY
+L	katlesi	0	N	PLONLY
+L	kilokalori	0	N	PLONLY
+L	klachi	0	N	PLONLY
+L	kloraidi	0	N	PLONLY
+L	korofindo	0	N	PLONLY
+L	kotmiri	0	N	PLONLY
+L	lahani	0	N	PLONLY
+L	lavani	0	N	PLONLY
+L	leksika	0	N	PLONLY
+L	lijamu	0	N	PLONLY
+L	maamuma	0	N	PLONLY
+L	madhii	0	N	PLONLY
+L	mamangu	0	N	PLONLY
+L	marhamu	0	N	PLONLY
+L		321	N	PLONLY
+L	mausi	0	N	PLONLY
+L	mazu	0	N	PLONLY
+L	funga	2	N	PLONLY
+L	lipa	2	N	PLONLY
+L	mochari	0	N	PLONLY
+L	shindwa	2	N	PLONLY
+L	msoto	0	N	PLONLY
+L	taka	2	N	PLONLY
+L	tetea	2	N	PLONLY
+L	munkari	0	N	PLONLY
+L	zabuni	2	N	PLONLY
+L	nasiha	0	N	PLONLY
+L	natija	0	N	PLONLY
+L	ndururu	0	N	PLONLY
+L	nikaha	0	N	PLONLY
+L	nuhusi	0	N	PLONLY
+L	nzio	0	N	PLONLY
+L	oili	0	N	PLONLY
+L	pajama	0	N	PLONLY
+L	parandesi	0	N	PLONLY
+L	postkadi	0	N	PLONLY
+L	ramsa	0	N	PLONLY
+L	rasharasha	0	N	PLONLY
+L	repa	0	N	PLONLY
+L	ruya	0	N	PLONLY
+L	sarabi	0	N	PLONLY
+L	sardini	0	N	PLONLY
+L	selula	0	N	PLONLY
+L	shampeni	0	N	PLONLY
+L	shufaka	0	N	PLONLY
+L	shumbi	0	N	PLONLY
+L	sigareti	0	N	PLONLY
+L	sijida	0	N	PLONLY
+L	spaki	0	N	PLONLY
+L	stratejia	0	N	PLONLY
+L	taashira	0	N	PLONLY
+L	takbiri	0	N	PLONLY
+L	taki	7	V	
+L	tauria	0	N	PLONLY
+L	terafini	0	N	PLONLY
+L	tifu	0	N	PLONLY
+L	tisheti	0	N	PLONLY
+L	tunduizi	67	ADJ	
+L	tusui	0	N	PLONLY
+L	kao	28	N	PLONLY
+L	ukuba	0	N	PLONLY
+L	uradidi	0	N	PLONLY
+L	uturi	0	N	PLONLY
+L	varanda	0	N	PLONLY
+L	waladi	0	N	PLONLY
+L	yahe	0	N	PLONLY
+L	zoni	0	N	PLONLY
+L	Ekaristi	0	N	PLONLY
+L	aburu	93	N	PLONLY
+L	alasinga	93	N	PLONLY
+L	Manga	0	N	PLONLY
+L	Maulana	0	N	PLONLY
+L	Maulidi	0	N	PLONLY
+L	belgiji	10	N	PLONLY
+L	benedikto	10	N	PLONLY
+L	brazili	10	N	PLONLY
+L	budha	10	N	PLONLY
+L	chagga	10	N	PLONLY
+L	chile	10	N	PLONLY
+L	china	10	N	PLONLY
+L	dachi	10	N	PLONLY
+L	dahalo	10	N	PLONLY
+L	demokrasia	10	N	PLONLY
+L	digo	10	N	PLONLY
+L	faransa	10	N	PLONLY
+L	filisti	10	N	PLONLY
+L	funguo	343	N	PLONLY
+L	ganda	10	N	PLONLY
+L	ghana	10	N	PLONLY
+L	giriki	10	N	PLONLY
+L	habeshi	10	N	PLONLY
+L	haya	10	N	PLONLY
+L	hindi	10	N	PLONLY
+L	hindu	10	N	PLONLY
+L	hispania	10	N	PLONLY
+L	holanzi	10	N	PLONLY
+L	hutu	10	N	PLONLY
+L	jaluo	10	N	PLONLY
+L	japani	10	N	PLONLY
+L	jerumani	10	N	PLONLY
+L	kalenjin	10	N	PLONLY
+L	kamba	10	N	PLONLY
+L	kanada	10	N	PLONLY
+L	kapuchini	10	N	PLONLY
+L	katoliki	10	N	PLONLY
+L	kenya	10	N	PLONLY
+L	kikuyu	10	N	PLONLY
+L	kongo	10	N	PLONLY
+L	korea	10	N	PLONLY
+L	kristo	10	N	PLONLY
+L	kurdi	10	N	PLONLY
+L	libya	10	N	PLONLY
+L	luhya	10	N	PLONLY
+L	makonde	10	N	PLONLY
+L	malawi	10	N	PLONLY
+L	marekani	10	N	PLONLY
+L	masai	10	N	PLONLY
+L	misri	10	N	PLONLY
+L	moroko	10	N	PLONLY
+L	nandi	10	N	PLONLY
+L	ngoni	10	N	PLONLY
+L	nigeria	10	N	PLONLY
+L	nyakyusa	10	N	PLONLY
+L	nyamwezi	10	N	PLONLY
+L	nyarwanda	10	N	PLONLY
+L	pakistani	10	N	PLONLY
+L	palestina	10	N	PLONLY
+L	pate	10	N	PLONLY
+L	pokomo	10	N	PLONLY
+L	protestanti	10	N	PLONLY
+L	reno	10	N	PLONLY
+L	romania	10	N	PLONLY
+L	rumi	10	N	PLONLY
+L	rusi	10	N	PLONLY
+L	rwanda	10	N	PLONLY
+L	shamu	10	N	PLONLY
+L	shelisheli	10	N	PLONLY
+L	silimu	10	N	PLONLY
+L	siria	10	N	PLONLY
+L	skoti	10	N	PLONLY
+L	somali	10	N	PLONLY
+L	sudani	10	N	PLONLY
+L	sukuma	10	N	PLONLY
+L	swahili	10	N	PLONLY
+L	swazi	10	N	PLONLY
+L	swidi	10	N	PLONLY
+L	swisi	10	N	PLONLY
+L	syria	10	N	PLONLY
+L	tanzania	10	N	PLONLY
+L	turuki	10	N	PLONLY
+L	tutsi	10	N	PLONLY
+L	islamu	94	N	PLONLY
+L	italiano	94	N	PLONLY
+L	afrika	46	N	PLONLY
+L	ajemi	46	N	PLONLY
+L	arabu	46	N	PLONLY
+L	ethiopia	344	N	PLONLY
+L	ingereza	46	N	PLONLY
+L	islamu	46	N	PLONLY
+L	israeli	46	N	PLONLY
+L	italia	46	N	PLONLY
+L	xhosa	10	N	PLONLY
+L	yahudi	10	N	PLONLY
+L	yao	10	N	PLONLY
+L	yoruba	10	N	PLONLY
+L	yunani	10	N	PLONLY
+L	zambia	10	N	PLONLY
+L	zayuni	10	N	PLONLY
+L	zimbabwe	10	N	PLONLY
+L	zulu	10	N	PLONLY
+L	Nanenane	0	N	PLONLY
+L		215	N	PLONLY
+L	Pentekoste	0	N	PLONLY
+L	Selsiasi	0	N	PLONLY
+L	Torati	0	N	PLONLY
+L	wana-CCM	9	N	PLONLY
+L	paw	5	V	
+L	sing	5	V	
+L	tepetevu	67	ADJ	
+L	wi	33	V	
+L	apik	13	V	*RARE
+L	auz	13	V	*RARE
+L	chaka	6	V	*RARE
+L	chapw	6	V	*RARE
+L	hakiri	57	V	*RARE
+L	hudumish	32	V	*RARE
+L	huishi	8	V	*RARE
+L	kuwadi	12	V	*RARE
+L	laanik	12	V	*RARE
+L	nasu	267	V	*RARE
+L	papas	5	V	*RARE
+L	pashik	5	V	*RARE
+L	patani	5	V	*RARE
+L	pati	5	V	*RARE
+L	pazik	5	V	*RARE
+L	wazi	33	V	*RARE
+L	zali	16	V	*RARE
