@@ -286,9 +286,8 @@ object SettingsStore {
     const val DEF_SHOW_BOTTOM_ROW_EMOJI_KEY = true
     const val DEF_ENTER_DICTATION = true
     
-    // D-691: meant to become true with the release after the one that introduces it, so that the user can turn it off before.
-    // The XML default in settings_dictionary.xml must follow.
-    const val DEF_THOROUGH_STOCK_CLEANUP = false
+    // D-691: must match the XML default in settings_dictionary.xml.
+    const val DEF_THOROUGH_STOCK_CLEANUP = true
     
     /** Default for [KEY_ALT_HINTS_VISIBLE] (on - today's behaviour, D-636). */
     const val DEF_ALT_HINTS_VISIBLE = true

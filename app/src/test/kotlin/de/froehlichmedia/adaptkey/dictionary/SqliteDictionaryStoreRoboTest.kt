@@ -1234,9 +1234,10 @@ class SqliteDictionaryStoreRoboTest {
         store.putWord(WordEntry("Tk", 3L, setOf(PartOfSpeech.NOUN)))
         store.learn("TK", "die")
         
-        assertTrue("off by default", LearnedStockPurge.sweep(context, store).isEmpty())
-        SettingsStore.prefs(context).edit().putBoolean(SettingsStore.KEY_THOROUGH_STOCK_CLEANUP, true).commit()
-        assertEquals(listOf("tk"), LearnedStockPurge.sweep(context, store))
+        SettingsStore.prefs(context).edit().putBoolean(SettingsStore.KEY_THOROUGH_STOCK_CLEANUP, false).commit()
+        assertTrue(LearnedStockPurge.sweep(context, store).isEmpty())
+        SettingsStore.prefs(context).edit().remove(SettingsStore.KEY_THOROUGH_STOCK_CLEANUP).commit()
+        assertEquals("on by default", listOf("tk"), LearnedStockPurge.sweep(context, store))
         store.close()
     }
     

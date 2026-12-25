@@ -61,7 +61,7 @@
         android:key="d691_thorough_stock_cleanup"
         android:title="@string/d691_thorough_stock_cleanup_title"
         android:summary="@string/d691_thorough_stock_cleanup_summary"
-        android:defaultValue="false" />
+        android:defaultValue="true" />
 
     <de.froehlichmedia.adaptkey.settings.AdaptSeekBarPreference
         android:key="d177_pending_blacklist_expiry_days"

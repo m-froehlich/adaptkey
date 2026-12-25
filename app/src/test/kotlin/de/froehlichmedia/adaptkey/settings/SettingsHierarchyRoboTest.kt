@@ -82,7 +82,7 @@ class SettingsHierarchyRoboTest {
         "d_diag_incognito_logging" to "false",
         "d191_contact_names_enabled" to "false", "d508_backspace_repeat_speed_percent" to "100",
         "d644_keyboard_skin" to "original", "d641_llm_nextword_suggestions" to "true",
-        "d691_thorough_stock_cleanup" to "false"
+        "d691_thorough_stock_cleanup" to "true"
     )
     
     private val context get() = RuntimeEnvironment.getApplication()
