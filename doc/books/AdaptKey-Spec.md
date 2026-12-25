@@ -2756,7 +2756,7 @@ segment-by-segment treatment, and closer in spirit to how an email/URL/login fra
 |---|---|---|---|
 | 1 - N-gram | Personal dictionary (SQLite) | <5 ms | Always active |
 | 2 - Language detection | Character-trigram classifier (on-device) | <10 ms | After punctuation, on suspected language switch |
-| 3 - Mini-LLM | llama.cpp (GGUF; the vendored native runtime, the qwen3-model-transfer round) | variable | When N-gram confidence falls below threshold, and only if enabled and installed |
+| 3 - Mini-LLM | llama.cpp (GGUF; the vendored native runtime, the qwen3-model-transfer round) | 150 ms per word (Pixel 9a) | Once per finished word, only if enabled and installed (§53) |
 
 The tier-3 model is not bundled with the app: it is installed by the user via a browser download plus a
 system file picker (no `INTERNET` permission is used by the app itself), and can be independently enabled
@@ -2850,10 +2850,8 @@ recognisable per-row visual anchor; which single country stands in for a languag
 one (e.g. Portuguese, Spanish) is a deliberate editorial call, not a derived fact.
 
 ### Adaptive Learning
-A tier-3-confident-but-tier-1-unknown word feeds back into the same dictionary-learning pipeline as any
-other confirmed word. Because that learning signal is only generated when tier-1 didn't already know the
-word, the LLM is invoked less and less often as the dictionary absorbs what it knows - an emergent behaviour,
-not an explicit schedule. Battery load therefore decreases automatically as usage grows.
+The mini-LLM only chooses among forms the dictionary knows (§53), so it teaches the dictionary no new words. Taking over its
+work step by step is planned (`llm-integration.md`, M5).
 
 ---
 
@@ -2988,6 +2986,13 @@ D-692: in the edit dialog, ticking categories adapts the first letter's case at 
 if the word is only that (OTHER does not count). In languages other than German, only a name is capitalised, there and while typing. Words with a capital
 further inside ("TK", "iPhone") are left alone. An "Aa" button beside the field switches the first letter; from then on, or once the
 user has typed in the field, the categories no longer change it. Nothing is stored before Save.
+
+D-693: once at least 100 learned words of a language are missing in its dictionary and were not shared before, a circled exclamation
+mark appears beside the export button. It explains the request, then lists these words for selection. Possible names (category name,
+a capital that is not a German noun's), words with digits and words shared before are not ticked; anything that looks like an address
+is not listed. The selection is copied, one word per line with its categories, in alphabetical order, without frequencies, and
+the project's form on GitHub opens in the browser. The words are never part of the link. The mark needs a dictionary with
+word forms (D-688) and can be switched off with "Don't ask again".
 
 ### W-02 - Variable Learn-Promotion Threshold
 A word is ordinarily promoted from "pending" to permanently learned after 2 uncorrected occurrences. A token
@@ -3152,14 +3157,15 @@ always-visible emoji-panel button (no setting gates it - opening the emoji panel
 a settings-app shortcut, a session-only touch-zone-visualisation toggle (§17, T-06), a manual credential-mode
 toggle (also flashes on a weak login-field signal, §12), and a manual URL-mode toggle (visible only while a
 URL field is focused, §11). **D-532:** a glide-typing toggle joins the right edge - second from the right,
-directly left of the settings gear (the user's own placement; the touch-zone toggle shifted one slot
-further left) - flipping the persisted `d516_glide_typing` setting directly as a shortcut, its icon the
+see D-694 below for the order - flipping the persisted `d516_glide_typing` setting directly as a shortcut, its icon the
 same wavy-dash glyph the settings switch shows (G-09's D-532 addendum). **D-669:** an incognito toggle
 joins the left edge - second from the left, directly next to the credential-mode button - as control and
 indicator of the incognito mode (§12, P-07): pressed whenever the mode is effective, whatever its origin
 (the platform flag auto-presses it and auto-opens the row), with the row pinned open while effective (the
 swipe-down close steps out of its way) and the deactivation tap closing it after a short visible beat so
-the un-pressed button registers. A downward swipe closes the row first, and a second downward swipe (with the row
+the un-pressed button registers. **D-694:** a button labelled "LLM" switches the mini-LLM (C-06); without an installed
+model a tap opens the model screen. The right edge reads, from the right: settings, touch zones, LLM, glide typing. Where the
+row is too narrow for all buttons (a URL field needs 360 dp), the gaps shrink. A downward swipe closes the row first, and a second downward swipe (with the row
 already closed) dismisses the keyboard (G-03). Activating a button in the row does not auto-close it. The
 clear-clipboard button that used to live here now sits in the suggestion bar itself instead (§16, V-03) - as
 does the manual Reclaim chip that used to live here too (D-414/D-414-followup, §5, S-10).
@@ -3301,7 +3307,7 @@ Unconditionally excludes any content typed into a password field, regardless of 
 | C-03 | Maximum number of suggestions | Integer (3-10, D-399: widened from a 6 floor) | 8 |
 | C-04 | Word confirmation highlight colour, or "no highlighting" (D-298: folds the former separate on/off toggle into this one list); the settings row and its picker dialog preview each colour directly as its own entry's text colour (D-302) | Colour, or off | Green |
 | C-05 | Word blacklist | List + categories (bundled/user), editor defaults to user-only view | Seeded with a small bundled cross-language-confusables set only (D-473-followup: the archaic-spelling set is now a dictionary removal, not a blacklist) |
-| C-06 | LLM activation threshold, or "disabled" (D-297: folds the former separate tier-3-enabled toggle into this one list) | N-gram confidence value, or off | medium |
+| C-06 | Mini-LLM (D-694: one switch, also as a button in the extra row; replaces the activation threshold and the next-word switch) | On/Off | On |
 | C-07 | Shift grace window vs. surprising field capitalisation | 0-500 ms | 300 ms |
 | C-09 | Persistent number row (with shifted-symbol long-press; when off, §14's swipe-up reveals it transiently, D-554) | On/Off | On |
 | C-10 | No sentence start after a comma-terminated line (§6, e-mail salutation) | On/Off | On |
@@ -3991,43 +3997,8 @@ user review or correct either by hand. Framed explicitly as a power-user-only su
 user, who has no reason to open this screen at all) - the rough edge above was accepted on that basis rather
 than building a "reveal hidden family members" affordance for it.
 
-**With-LLM path (implemented).** When a real tier-3 backend is present, every genuine learn event (`LearnOutcome.
-LEARNED`/`PROMOTED` - never `SKIPPED`/`PENDING`, nothing written yet to enrich) additionally dispatches
-`AdaptKeyService.dispatchFamilyLearning()` on `tier3Executor` (never the IME thread - `Tier3Provider.predictFamily`
-is synchronous and heavy, exactly like `predict` itself): the backend determines the word's full category *and*
-its whole inflectional family in one pass, and all of it is learned together, linked - not merely opportunistic
-lookup-and-link the way the non-LLM path above works. `Tier3Provider` gained a second task method,
-`predictFamily(Tier3FamilyRequest): Tier3FamilyResult`, alongside its existing next-word-continuation `predict` -
-kept as a fully separate request/result pair and prompt/parser (`Tier3FamilyPrompt`/`Tier3FamilyResponseParser`)
-rather than overloading the continuation shape, since the two tasks need different prompting (an explicit
-instruction + a rigid `KEY=value` answer format the model is primed to continue, vs. plain text continuation)
-and different token budgets (the hard `Tier3Decoding.MAX_NEW_TOKENS` cap, not the tiny per-keystroke default -
-this call happens once per learn event, not once per keystroke, so the extra latency is an accepted trade-off).
-The default `Tier3Provider.predictFamily` implementation returns `Tier3FamilyResult.EMPTY`, so `NoopTier3Provider`
-needs no override at all. `Tier3FamilyApplier.apply(store, result)` (pure over the `DictionaryStore` interface,
-not any concrete store - unit-tested via `InMemoryDictionaryStore`) is the single shared operation both this
-live path and the backfill pass below reduce to: learn every family form (creating or reinforcing exactly like
-an ordinary `learn()` call, `result.category` as the `categoryHint`), then link every non-lemma form back to the
-lemma via `DictionaryStore.setLearnedLemma` (promoted from a `SqliteDictionaryStore`-only method to the shared
-interface, implemented in `InMemoryDictionaryStore` too, specifically so this Android-glue-free application
-logic never needs to downcast the interface) - unless that form already carries its own link, so a prior manual
-correction (the editor's own "Grundform" dropdown) or an earlier application of the same family is never
-silently overridden.
-
-"LLM installed" is treated as a state, not a history, via one unified mechanism covering both trigger
-conditions the design called for ("LLM newly installed" and "LLM already installed at migration time"), neither
-of which hooks into `ensureLearnedLemmaColumn()`'s own synchronous migration directly - that migration runs
-inside `SqliteDictionaryStore.init {}`, which every store open goes through, so it must stay fast; heavy LLM
-inference has no place there. Instead: each language's `TABLE_META` gained a `family_reprocess_version` key
-(`familyReprocessVersion()`/`setFamilyReprocessVersion()`, mirroring `learnedCleanupVersion`'s own scheme, "0"
-meaning the pass has never run for that store). `AdaptKeyService.maybeReprocessFamiliesAsync()` is called every
-time `loadTier3ProviderAsync()` actually builds a real backend - which happens on *every* fresh service instance
-that finds a model already installed, not only right after a fresh import - and, for every `SqliteDictionaryStore`
-still behind the current version, reprocesses every learned word still missing a category or a lemma link
-(`learnedWordsWithTimestamp()`, filtered) through `predictFamily` + `Tier3FamilyApplier.apply`, entirely on
-`tier3Executor`, before bumping that store's own version. A cheap no-op on every later startup once the version
-has already been bumped; no original sentence context is available for a backfilled word (`Tier3FamilyRequest.
-sentence` defaults to empty - acceptable, since the request is really "lemmatise this word in isolation").
+**With-LLM path (removed, D-694).** The mini-LLM was meant to write whole word families as text; it never produced a usable one.
+The forms of learned nouns are now derived from known ones while typing (§53), without the mini-LLM and without storing them.
 
 ---
 
@@ -4636,26 +4607,14 @@ through the recreated views.
 
 ## 52. Amber Marks the LLM-Origin Chips (D-648) [Amber = LLM-Herkunft]
 
-Every suggestion chip that reached the bar ONLY because the tier-3 mini-LLM put it there renders in
-amber, so the user can tell at a glance which chips came from their own dictionaries and learnt
-words and which did not (the origin request verbatim: "damit ich erkennen kann, dass er nicht aus
-dem dict oder den learnt words kommt"). The boundary is exactly that wording: the amber class is
-the LLM-ONLY class - a word the tier-1 n-gram window offered anyway stays uncoloured even when the
-model agreed with it (the agreement lifts its rank in the merge, not its colour). Works with
-today's composing-refine chips already and is the visual foundation of the casus engine's
-corrected chips (D-654, plan `llm-casus-engine.md`; the predecessor plan `llm-casus-next-word.md`
-was removed 2026-12-14 - the free next-word chips it described are dropped).
+The letters of a suggestion that the mini-LLM changed are amber ("Teufel" → "Teufel**s**"); a shortened or completely different
+word is amber as a whole. A form the bar would have shown anyway stays uncoloured, so the user can tell which suggestions come
+from their own dictionaries and learnt words alone.
 
-**Mechanics.** `Suggestion` itself stays origin-free (the D-624 design decision: no origin field,
-ever). The channel is display state only: a render-only `fromLlm` flag on
-`SuggestionController.DisplayItem`, derived by the pure `prediction/Tier3OriginMarking` policy -
-the service stores, per tier-3 outcome, the set of tier-3 surfaces the tier-1 window would not have
-offered (compared case-insensitively, so a casing variant of a window word counts as agreement)
-and clears it wherever the tier-3 result resets; the render seam marks the matching entries and
-`SuggestionBarView.chipTextColor` tints them. The flag is guarded on Kind.NORMAL, so the special
-chips (verbatim, clipboard, credential, confirmations, the feature tip) can never take the tint -
-an amber chip is behaviourally an ordinary chip: same tap-to-commit, same drag zones, same
-learning.
+**Mechanics.** `Suggestion` itself stays origin-free (the D-624 design decision). The service keeps, for the words in the bar,
+the changed form and the word it replaces; `prediction/Tier3OriginMarking` marks the matching `SuggestionController.DisplayItem`s
+(`fromLlm`, `llmDiffStart`) and `SuggestionBarView` tints them. Only Kind.NORMAL is ever marked, so the special chips can never
+take the tint. An amber chip is an ordinary chip otherwise: same tap, same drag zones, same learning.
 
 **Colour.** A new semantic bar token `barTier3Text` (`suggestion_tier3_text`): #B8860B (dark gold)
 in light mode, #D4A017 in night mode, resolved by the original skin and inherited by the Gboard
@@ -4669,48 +4628,35 @@ amber (LLM origin), ordinary text for everything the dictionaries own.
 
 ---
 
-## 53. The Mini-LLM Joins Next-Word Production (D-641) [Casus-Next-Word]
+## 53. The Mini-LLM Chooses the Case (D-694) [LLM Integration]
 
-**SUPERSEDED (2026-12-14, D-654):** this section documents the free next-word production as planned
-under `llm-casus-next-word.md` (removed) - the design went through the raw-continuation device
-rounds (§670-§676's record) and was then DROPPED entirely by the casus engine pivot (the user's
-verdict: the free next-word chips never produced a usable word). The word-end moment's settled
-behavior is the CASUS INFLECTION of the delivered chips (the plan `llm-casus-engine.md`; the
-settled-behavior spec section rides the round's device acceptance) - the amber semantics below and
-in section 52 carry over, extended to the diff portion.
+The mini-LLM never writes a word. It is asked which form of a few probe words fits best after the text ("Mann", "Mannes",
+"Männer", ... and "neu", "neue", ...); from the best form follows the grammatical function of the next word, and the
+dictionary's word families (D-688) supply the form of any other word for it. The probe words are language data
+(`LanguageRules.caseProbe`); a language without them, or a dictionary without word families, works as if there were no mini-LLM.
+So far that is every language but German.
 
-At the word-end moment (composing empty, the previous word just committed) the tier-3 mini-LLM is
-consulted for continuations of the running text - the plan `llm-casus-next-word.md`'s headline: the
-casus of the next word is exactly the model's terrain, something the n-gram tables cannot infer.
-The request is an Instruct prompt in the `Tier3FamilyPrompt` rigid-format pattern: the known bigram
-continuations (the next-word window's top three surfaces) are injected as input, and the model is
-asked to answer with them first - adjusted to the sentence's casus - followed by up to three of its
-own words, comma-separated, no other text. The context window (256 characters of the text before
-the cursor) is cut at a sentence boundary inside the budget, so the prompt never begins mid-sentence.
-
-**Ranking and window rules.** The answer merges through the ordinary `SuggestionMerger`: agreement
-needs no bookkeeping - a model word the dictionary owns under a window surface resolves to that
-exact surface, the merge combines both scores into the one slot and the personal signal floats
-(the self-reinforcement effect: accepting such a chip strengthens the bigram). Every candidate
-whose resolved surface differs from its window twin is LLM-only and renders amber (section 52's
-origin tint). The model's raw output is never trusted for casing: each candidate passes the
-blacklist filter and the exact D-617/D-629 surface resolution the next-word window itself uses
-(the bundled spelling is the neutral form where the bundled corpus owns the word, a learned entry's
-deliberately typed surface wins where the personal tables carry it alone) - the window's surfaces
-are never replaced, the merge only adds and boosts. The D-603 fold discipline holds: a surface the
-store normalises into a window twin combines into that twin's slot instead of burning a second one.
-The time and speed-unit extras append after the merge, never fed into it.
-
-**Order and privacy.** The request runs off the IME main thread on its own single-thread executor
-(a family generation must never block the word-end bar), staleness is a latest-word-end-wins
-sequence (a stale result dies for free), and the apply lands on the main thread only behind
-freshness checks. Gates, checked before any request is built: a model installed, C-06 not DISABLED,
-the word-suggestion setting on (default on; the switch never touches the composing-refine path,
-which answers to C-06 alone), not in battery-saver mode (read fresh per dispatch, never cached),
-and never a password field (the D-650 principle: nothing from password fields is ever processed).
-Accepting any chip commits through the ordinary tap path, so its bigram learns exactly as a
-dictionary chip's does and a promoted chip dispatches the existing family learning. A once-per-
-install tip explains the amber semantics at the first amber chip's acceptance.
+- **What the article excludes** is dropped first ("des" allows only the genitive singular). Adjectives between article and word
+  are skipped. If the article excludes every form of a noun, the noun stays as it is.
+- **Which words change:** nouns, and adjectives that already have an ending. "gut" stays, since it may be an adverb; "schöner"
+  stays, since it may be a comparative. Verbs and names stay.
+- **Learned nouns the word families do not know** (tagged as noun, not as proper noun) get their forms derived from known nouns (`WordFamilies`): from the
+  last part of a compound ("Testpaket" like "Paket", if "Test" is a word too) or from an ending that nearly always behaves the same
+  ("-ung"). If two readings lead to different forms, or none is found ("Blorx"), the word stays as it is. The mini-LLM has no part in
+  this, and nothing is stored: a better dictionary replaces the derivation by itself.
+- **One suggestion per word family**, in the right form and in the best place of the family.
+- **When it is asked:** once at every word end, except at a sentence start. The bar stands at once; the words change in their
+  places when the answer arrives. The same answer serves the completions of the next word. Whoever taps into a word triggers one
+  question about the text before it as soon as the caret has rested for a moment; typing on in the word keeps it. While a finger
+  drags the caret nothing is asked, and lifting it from the space-bar gesture counts as resting.
+- **Adjectives** cost a second question, asked only if one is among the suggestions.
+- **Typed letters are never taken back,** but the vowel may change ("Hau" offers "Häuser" after "drei").
+- **No silent changes:** the mini-LLM changes suggestions only, never committed text or autocorrect.
+- **Limits:** an answer after 600 ms is dropped, after a jump into a word 1.5 s. After five late answers in a row the mini-LLM
+  pauses until the keyboard restarts, and the model screen says so.
+- **Memory:** the model is loaded when typing starts (0.5 s) and given back after five minutes without a question or when the
+  system runs short.
+- **Never** in password fields and in battery-saver mode. In incognito fields it works, since it only reads and learns nothing.
 
 **Export.** The families leave the device in two shapes: the backup carries every learned word's
 lemma link as an optional field (older backups decode lemma-free; an import fills only EMPTY local

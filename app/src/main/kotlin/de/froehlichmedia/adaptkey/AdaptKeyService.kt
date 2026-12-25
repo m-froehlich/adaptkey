@@ -7,6 +7,7 @@ import android.Manifest
 import android.content.ClipData
 import android.content.ClipDescription
 import android.content.ClipboardManager
+import android.content.ComponentCallbacks2
 import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
@@ -53,10 +54,12 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import java.util.Locale
+import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.ExecutionException
 import java.util.concurrent.Executors
 import java.util.concurrent.Future
 import java.util.concurrent.FutureTask
+import java.util.concurrent.RejectedExecutionException
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.TimeoutException
 import java.util.concurrent.atomic.AtomicInteger
@@ -156,26 +159,13 @@ import de.froehlichmedia.adaptkey.onboarding.FeatureTipStore
 import de.froehlichmedia.adaptkey.onboarding.GestureTipQueue
 import de.froehlichmedia.adaptkey.onboarding.OnboardingStore
 import de.froehlichmedia.adaptkey.onboarding.OnboardingView
-import de.froehlichmedia.adaptkey.prediction.AdaptiveLearning
-import de.froehlichmedia.adaptkey.prediction.CapitalisationProposal
-import de.froehlichmedia.adaptkey.prediction.HighCertaintyCapitalisation
-import de.froehlichmedia.adaptkey.prediction.LlmActivationThreshold
-import de.froehlichmedia.adaptkey.prediction.SuggestionMerger
-import de.froehlichmedia.adaptkey.prediction.Tier3FamilyApplier
-import de.froehlichmedia.adaptkey.prediction.Tier3FamilyRequest
-import de.froehlichmedia.adaptkey.prediction.Tier3Inflection
-import de.froehlichmedia.adaptkey.prediction.Tier3NextWordPrompt
-import de.froehlichmedia.adaptkey.prediction.Tier3NextWordRequest
-import de.froehlichmedia.adaptkey.prediction.GenitivePromotion
-import de.froehlichmedia.adaptkey.prediction.Tier1Confidence
+import de.froehlichmedia.adaptkey.prediction.CasusAssistant
+import de.froehlichmedia.adaptkey.prediction.CasusContext
+import de.froehlichmedia.adaptkey.prediction.CasusEngine
 import de.froehlichmedia.adaptkey.prediction.Tier3OriginMarking
-import de.froehlichmedia.adaptkey.prediction.Tier3Orchestrator
-import de.froehlichmedia.adaptkey.prediction.Tier3Outcome
-import de.froehlichmedia.adaptkey.prediction.Tier3Request
-import de.froehlichmedia.adaptkey.prediction.Tier3Result
-import de.froehlichmedia.adaptkey.prediction.Tier3Suggestion
-import de.froehlichmedia.adaptkey.prediction.llama.LlamaTier3Provider
-import de.froehlichmedia.adaptkey.prediction.llama.Tier3CacheSyncPolicy
+import de.froehlichmedia.adaptkey.prediction.llama.FormScores
+import de.froehlichmedia.adaptkey.prediction.llama.LlamaNwpEngine
+import de.froehlichmedia.adaptkey.prediction.llama.LlmSession
 import de.froehlichmedia.adaptkey.prediction.Tier3ModelFiles
 import de.froehlichmedia.adaptkey.prediction.onnx.Tier3ModelStorage
 import de.froehlichmedia.adaptkey.prediction.onnx.Tier3RuntimeState
@@ -386,27 +376,66 @@ class AdaptKeyService : InputMethodService() {
     // D-608: both instances are rebuilt from the installed-language subset by installStores().
     private var cyrillicClassifier = LanguageClassifier(emptyMap())
     
-    // §9 / C-06: tier-3 mini-LLM orchestration. Defaults to the inert no-op backend; when the user has
-    // imported a model, llamaProvider is built off-thread and swapped in. When a real backend is active,
-    // the orchestrator (and thus the heavy inference) is run on a background thread (tier3Async) so the
-    // IME thread never blocks; the tier-1 suggestions are shown immediately and refined when it returns.
-    private var tier3 = Tier3Orchestrator()
-    private var llamaProvider: LlamaTier3Provider? = null
-    private var tier3Async = false
-    // A single-thread executor serialises access to the one tier-3 backend (the llama engine's own
-    // executor serialises the native side on top) and coalesces bursts of typing. The volatile
-    // sequence lets a queued task skip work for a token that is already stale, and guards a late
-    // result from being applied after the token changed.
-    private val tier3Executor = Executors.newSingleThreadExecutor()
+    // D-694 (LLM Integration): the mini-LLM. All native work runs on this one thread; a question that has become pointless is
+    // aborted instead of piling up behind the next one.
+    private val llmExecutor = Executors.newSingleThreadExecutor()
+    private val llmSession = LlmSession(
+        LlamaNwpEngine.create(),
+        { Tier3ModelStorage.modelFile(this).takeIf { Tier3ModelStorage.isModelInstalled(this) }?.absolutePath },
+        SystemClock::elapsedRealtime
+    )
+    private val casus = CasusAssistant(
+        score = ::scoreForms,
+        abort = { llmSession.cancel() },
+        inBackground = ::runLlm,
+        onMain = { delayMs, task ->
+            val runnable = Runnable { task() }
+            handler.postDelayed(runnable, delayMs);
+            { handler.removeCallbacks(runnable) }
+        },
+        onAnswer = ::onCasusAnswer
+    )
     
-    /**
-     * The D-641 next-word executor, kept under its name as the word-end moment's own queue: since
-     * the D-654 M2 drop the word-end LLM request no longer fires, and the queue's remaining rider
-     * is the cache prime ([primeTier3Cache]) - a native decode that must never block the shared
-     * [tier3Executor]'s composing-refine traffic. M3's casus inflection (the plan's frame loop)
-     * rides the same seam and will reuse this queue for its progressive round trips.
-     */
-    private val nextWordExecutor = Executors.newSingleThreadExecutor()
+    /** One engine per dictionary; a dictionary without word forms has none. */
+    private val casusEngines = ConcurrentHashMap<DictionaryStore, CasusEngine>()
+    
+    /** When the installed model file was written, or 0 without a model; a new file means a new model. */
+    private var llmModelStamp = 0L
+    
+    /** Set once the model could not be loaded, so that not every word tries again. */
+    @Volatile
+    private var llmLoadFailed = false
+    private var llmWarm = false
+    private val llmIdleRunnable = Runnable {
+        runLlm {
+            if (llmSession.releaseIfIdle()) {
+                handler.post { llmWarm = false }
+            }
+        }
+    }
+    
+    /** The next-word predictions in the bar, as the dictionary delivered them; null while the bar shows something else. */
+    private class NextWords(val text: String?, val continuations: List<Suggestion>, val extras: List<Suggestion>, val justPromoted: String?)
+    
+    private var nextWords: NextWords? = null
+    
+    /** The suggestions for the word being typed, as the search delivered them. An answer only puts them into another form. */
+    private class TypedWords(
+        val input: String,
+        val candidates: List<Suggestion>,
+        val extras: List<Suggestion>,
+        val pending: String?,
+        val ambiguousCasing: List<SuggestionController.DisplayItem>
+    ) {
+        
+        /** The words as they are in the bar. */
+        var shown: List<String> = emptyList()
+    }
+    
+    private var typedWords: TypedWords? = null
+    
+    /** Set while the cursor gesture has just ended: the user has let go, so there is no need to wait for the caret to rest. */
+    private var caretRests = false
     
     // D-641 finding 5: a native crash inside the model's Run() cannot be caught - the process just
     // dies. The persisted in-flight marker (Tier3RuntimeState) survives as the witness, and these
@@ -416,46 +445,10 @@ class AdaptKeyService : InputMethodService() {
     // exactly where the death happened.
     private var llmGenerationSuspended = false
     private var firstGenerationLogged = false
-    private var tier3BuildInFlight = false
     
-    @Volatile
-    private var tier3RequestSeq = 0
-    
-    /**
-     * D-654 M3: the casus inflection loop's own "latest word end wins" sequence (the
-     * tier3RequestSeq pattern) - re-checked before every candidate's decode and before every
-     * apply, so a newer word end (or a caret move that cleared the chain) kills the walk and its
-     * corrections die for free.
-     */
-    @Volatile
-    private var inflectionRequestSeq = 0
-    
-    // The tier-3 output for the token currently being composed, consulted when it is finalised: the §6
-    // rule-6 capitalisation proposal and the raw result feeding the adaptive-learning signal (§9).
-    private var lastTier3Result = Tier3Result.EMPTY
-    private var lastCapProposal: CapitalisationProposal? = null
-    // D-648: the lowercase surfaces the current tier-3 outcome contributed that the tier-1 window would
-    // NOT have offered (the amber "LLM-only" class, see Tier3OriginMarking). Recomputed per outcome in
-    // applyTier3Outcome() on the main thread, cleared wherever lastTier3Result resets below; rendered
-    // through showSuggestions()'s own marking step. Suggestion itself stays origin-free (the D-624
-    // design) - this set is the plan's narrow side channel, display state only.
-    private var lastLlmOnlySurfaces: Set<String> = emptySet()
-    // D-654 M4: the casus inflection's corrections (the corrected surface, lowercase, -> the original
-    // window surface the chip stood on), accumulated per fired correction by
-    // applyTier3InflectionOutcome() on the main thread and cleared wherever lastLlmOnlySurfaces
-    // resets below; the marking step reads it to compute each corrected chip's amber diff span (the
-    // "LLM-changed portion" class - the dict-sourced prefix keeps the ordinary colour). Display
-    // state only, exactly the D-648 channel's shape.
+    // D-694 / D-648: the words that the mini-LLM put into another form (lower-cased) and the word each one replaces. The bar draws
+    // the letters that differ in amber. Display state only: Suggestion itself stays origin-free (the D-624 design).
     private var lastLlmCorrections: Map<String, String> = emptyMap()
-    // D-654 round 8 (the user's call - "deliver results"): the REFINE's own casus completion,
-    // persisted across the next keystrokes' refreshes while the growing composing token still
-    // prefix-matches it (both directions). The device logs prove this signal works - "Kanz" ->
-    // Kanzlers LED the bar (History §686/§687) - and that the deferred refine pass' richer
-    // candidate set kills the lead (Kant jumped ahead); the persistence re-rides the form
-    // through every refresh so the lead survives. Cleared at the word-end beat (a committed
-    // word starts a new context). Display state only, the D-648 channel's shape.
-    private var lastRefinePromotions: List<Tier3Suggestion> = emptyList()
-    private var lastRefineWalkToken: String? = null
     // D-404-followup: the §6-rule-5-ambiguous-noun dual-casing chips (see ambiguousCasingChips()) computed
     // for the current composing token by the most recent refreshSuggestions() call - showSuggestions() reads
     // this rather than recomputing it, since it is derived from that same call's own already-fetched
@@ -610,7 +603,7 @@ class AdaptKeyService : InputMethodService() {
     private var pendingIncognitoRowClose: Runnable? = null
     
     // D-669: the one term every content-learning write consults - the D-650 audit's learning paths
-    // (learnWord/learnWordStrong/reinforceFromTier3) plus the credential capture and the G-04
+    // (learnWord/learnWordStrong) plus the credential capture and the G-04
     // blacklist writes. The login/URL/own-noSuggestions/password members are belt-and-suspenders:
     // those fields' learning is already fully suppressed by the verbatim commit short-circuit and
     // the D-142/D-650 guards upstream, and restating them here changes nothing for those fields -
@@ -1039,21 +1032,8 @@ class AdaptKeyService : InputMethodService() {
     // for the identical reason reclaimWordAtCaretRunnable is.
     private val rearmShiftForCaretMoveRunnable = Runnable { rearmShiftForCaretMoveWhenReclaimSuppressed() }
     
-    // The qwen3-model-transfer plan (M3): a fourth debounced runnable alongside the three above,
-    // scheduled from the SAME single caret-move choke point - the persistent llama KV cache must
-    // track the real editor text whenever the caret reaches a new position without a commit of its
-    // own, so the next request pays append cost only and a caret jump that left text behind
-    // truncates the cache before any stale continuation can be asked for. The prime IS native
-    // inference (a sync can decode), so its run re-evaluates the same gates a dispatch answers to
-    // (Tier3CacheSyncPolicy - including the D-650 absolute: nothing from a password field is ever
-    // processed) and rides the crash guard's marker like every other native run. Cancelled nowhere
-    // by hand: like the reclaim runnables above it, its own run-time gates make it safe in whatever
-    // field is current when the debounce elapses, and the sync targets are built from the live
-    // state at run time.
-    private val tier3CacheSyncRunnable = Runnable { primeTier3Cache() }
-    
     // D-211: the actual search now runs on this dedicated background thread (mirroring the existing
-    // tier3Executor precedent below), so it never blocks the main thread (or the key-press flash render)
+    // llmExecutor precedent), so it never blocks the main thread (or the key-press flash render)
     // the way D-160's original Handler.postDelayed-on-the-main-thread debounce still did once its delay
     // elapsed.
     //
@@ -1346,7 +1326,8 @@ class AdaptKeyService : InputMethodService() {
         // the slot directory is dead weight no code can load, so the first start sweeps it before the
         // provider build reads the (then honest) file state.
         reconcileLegacyModelFiles()
-        loadTier3ProviderAsync()
+        parkLlmAfterCrashes()
+        reconcileLlmModel()
         SettingsStore.prefs(this).registerOnSharedPreferenceChangeListener(prefsListener)
         OffsetStore.prefs(this).registerOnSharedPreferenceChangeListener(offsetModelPrefsListener)
         // D-280: a language pack installed/removed from LanguagePacksActivity while this long-lived service
@@ -1357,95 +1338,190 @@ class AdaptKeyService : InputMethodService() {
     }
     
     /**
-     * Builds the real tier-3 llama.cpp backend (§9 / C-06; the qwen3-model-transfer plan, M2) off the
-     * main thread when the user has imported a model, and swaps it into the orchestrator on the main
-     * thread. A no-op when no model is present or when construction fails (the keyboard then stays on
-     * the inert no-op backend). Loading the GGUF is heavy, so it never runs on the IME thread.
-     * D-654 round 10: [LLM_USAGE_HARD_OFF] makes it a total no-op - the release ships the usage off.
+     * D-641 finding 5: a marker left behind by a dead process means that the model crashed it. After several such deaths in a row
+     * the mini-LLM stays off for this process instead of crashing the keyboard in a loop.
      */
-    private fun loadTier3ProviderAsync() {
-        if (LLM_USAGE_HARD_OFF) {
-            // D-654 round 10 release decision: the usage stays off for this release - the native
-            // build never even starts, so no model load, no session, no decode can happen anywhere.
-            diag("AdaptKeySuggest") {
-                "tier3 provider: LLM_USAGE_HARD_OFF - the LLM usage is disabled for this release " +
-                    "(D-654 postponed to a more powerful AI), the provider never builds"
+    private fun parkLlmAfterCrashes() {
+        val streak = Tier3RuntimeState.consumeDanglingGenerationMarker(this)
+        Tier3RuntimeState.recordTooSlow(this, false)
+        llmGenerationSuspended = streak >= Tier3RuntimeState.GENERATION_CRASH_LIMIT
+        if (streak > 0) {
+            diag("AdaptKeySuggest") { "llm: crash streak=$streak suspended=$llmGenerationSuspended" }
+        }
+    }
+    
+    /** Runs native work, one task after the other. After [onDestroy] nothing starts any more. */
+    private fun runLlm(task: () -> Unit) {
+        try {
+            llmExecutor.execute(task)
+        } catch (_: RejectedExecutionException) {
+            diag("AdaptKeySuggest") { "llm: service is gone" }
+        }
+    }
+    
+    /** Loads the model unless it is in memory. Blocks. The crash guard's marker covers it, since loading is native work too. */
+    private fun loadLlm(): Boolean {
+        val startedAt = SystemClock.elapsedRealtime()
+        noteGenerationAttempt()
+        val loaded = llmSession.warmUp()
+        noteGenerationCompleted(success = loaded)
+        val ms = SystemClock.elapsedRealtime() - startedAt
+        if (!loaded && !llmSession.isPaused) {
+            llmLoadFailed = true
+        }
+        if (!loaded || ms > 50) {
+            // D-641 finding 3: the model screens read the file, this is the one place that knows whether it works.
+            Tier3RuntimeState.recordBuild(this, if (loaded || llmSession.isPaused) null else "load failed, cpu=${llmSession.cpuVariant()}")
+            diag("AdaptKeySuggest") { "llm: loaded=$loaded cpu=${llmSession.cpuVariant()} ms=$ms" }
+        }
+        return loaded
+    }
+    
+    /** Asks the model and blocks, see [CasusAssistant]. */
+    private fun scoreForms(text: String, forms: List<String>, limitMs: Int): FormScores {
+        if (!loadLlm()) {
+            return FormScores.Unavailable
+        }
+        val startedAt = SystemClock.elapsedRealtime()
+        noteGenerationAttempt()
+        val answer = llmSession.score(text, forms, limitMs)
+        if (llmSession.isPaused) {
+            Tier3RuntimeState.recordTooSlow(this, true)
+        }
+        noteGenerationCompleted(success = answer !is FormScores.Failed)
+        diag("AdaptKeySuggest") {
+            "casus: ${answer.javaClass.simpleName} forms=${forms.size} chars=${text.length} " +
+                "ms=${SystemClock.elapsedRealtime() - startedAt} paused=${llmSession.isPaused}"
+        }
+        return answer
+    }
+    
+    /** Whether the mini-LLM may be used for the current field and word. */
+    private fun canAskLlm(): Boolean {
+        return settings.llmEnabled && llmModelStamp != 0L && !llmLoadFailed && !llmGenerationSuspended && !llmSession.isPaused &&
+            !isPasswordField && LanguageRulesRegistry.rulesFor(activeLanguage).caseProbe() != null &&
+            (getSystemService(Context.POWER_SERVICE) as? PowerManager)?.isPowerSaveMode != true
+    }
+    
+    /** The engine of the active dictionary. The returned function reads the dictionary and belongs in the background. */
+    private fun casusEngine(): () -> CasusEngine? {
+        val store = dictionaryStore
+        val probe = LanguageRulesRegistry.rulesFor(activeLanguage).caseProbe()
+        return { casusEngines[store] ?: probe?.let { CasusEngine.create(it, store) }?.also { casusEngines[store] = it } }
+    }
+    
+    /** Loads model and word forms when typing starts, and gives the model back after a pause. */
+    private fun keepLlmWarm() {
+        handler.removeCallbacks(llmIdleRunnable)
+        handler.postDelayed(llmIdleRunnable, LlmSession.IDLE_MS + 1000L)
+        if (!llmWarm) {
+            llmWarm = true
+            val engine = casusEngine()
+            runLlm {
+                val casusEngine = engine()
+                if (casusEngine != null) {
+                    loadLlm()
+                    val startedAt = SystemClock.elapsedRealtime()
+                    casusEngine.prepareUnknownNouns()
+                    diag("AdaptKeySuggest") { "casus: endings ms=${SystemClock.elapsedRealtime() - startedAt}" }
+                }
             }
+        }
+    }
+    
+    /**
+     * Asks for the case of the word being typed, unless that has happened already.
+     *
+     * @param input the letters of the word so far
+     *
+     * @return the answer, or null as long as there is none
+     */
+    private fun casusWhileTyping(input: String): CasusEngine.Answer? {
+        val asked = casus.currentText?.takeIf { CasusContext.isSamePlace(it, tokenContextBefore) }
+        asked?.let { casus.answerFor(it) }?.let { return it }
+        if (!canAskLlm()) {
+            return null
+        }
+        keepLlmWarm()
+        val text = asked ?: run {
+            // The token's own context is short; a longer text is read only once per place.
+            val short = tokenContextBefore.length < MAX_CONTEXT_LOOKBACK || '\n' in tokenContextBefore
+            val before = if (short || CasusContext.of(tokenContextBefore) == null) {
+                tokenContextBefore
+            } else {
+                currentInputConnection?.getTextBeforeCursor(CasusContext.LOOKBACK + composingCursor, 0)?.dropLast(composingCursor) ?: ""
+            }
+            CasusContext.of(before)
+        } ?: return null
+        // The first letter means typing. A longer word was tapped into, and the finger may still be moving the caret.
+        val restMs = if (input.length <= 1 || caretRests) 0L else CASUS_REST_MS
+        casus.ask(text, casusEngine(), restMs, CASUS_LIMIT_WHILE_TYPING_MS)
+        return null
+    }
+    
+    /** The answer has arrived: puts the words in the bar into the right form, but never under the user's finger. */
+    private fun onCasusAnswer() {
+        if (suggestionBar?.isTouched == true) {
+            handler.postDelayed(::onCasusAnswer, CASUS_RETRY_MS)
             return
         }
-        if (llamaProvider != null || tier3BuildInFlight) {
-            // D-641 finding 5: a build already in flight must not fan out into four concurrent
-            // session creations when reconcile fires faster than the native load completes.
+        val typed = typedWords
+        if (composing.isEmpty()) {
+            nextWords?.let { showNextWords(it) }
+        } else if (typed != null && typed.input == composing.toString()) {
+            // No new search: it would show its quick, incomplete result first and make the bar flicker.
+            showTypedWords(typed, casusWhileTyping(typed.input), rebuild = true)
+        }
+        // Otherwise the search for the latest letter is under way and picks the answer up itself.
+    }
+    
+    /**
+     * Shows the suggestions for the word being typed in the form that fits.
+     *
+     * @param words the suggestions
+     * @param answer what is known about the word, or null for no change
+     * @param rebuild true if only the forms change, so that every word keeps its place; false after a search
+     */
+    private fun showTypedWords(words: TypedWords, answer: CasusEngine.Answer?, rebuild: Boolean) {
+        val fitting = fitCasus(answer, words.candidates, words.input)
+        val shown = fitting.map { it.word }
+        if (rebuild && shown == words.shown) {
             return
         }
-        tier3BuildInFlight = true
-        Thread {
-            val result = runCatching { LlamaTier3Provider.createIfAvailable(this) }
-            val built = result.getOrNull()
-            // D-641 device round finding 2: the message-only line could not distinguish "class missing from
-            // the APK" from "class present but unloadable on the device" - the frames and the cause chain are
-            // exactly that difference, so they travel with the line (bounded: 6 frames, every cause named).
-            val buildError = result.exceptionOrNull()?.let { e ->
-                val frames = e.stackTrace.take(6).joinToString(" <- ") { "${it.className}.${it.methodName}" }
-                var cause = e.cause
-                var causes = ""
-                while (cause != null) {
-                    causes += " cause=${cause.javaClass.simpleName}: ${cause.message}"
-                    cause = cause.cause
-                }
-                "${e.javaClass.simpleName}: ${e.message} frames=[$frames]$causes"
-            }
-            val modelInstalled = Tier3ModelStorage.isModelInstalled(this)
-            handler.post {
-                // D-641 device round: this build used to fail silently - the settings screen reads the
-                // model FILE ("Bereit"), while the runtime provider can still have failed to build
-                // (a corrupt/partial import, a native-lib problem). One line settles which half failed.
-                diag("AdaptKeySuggest") {
-                    "tier3 provider: modelInstalled=$modelInstalled built=${built != null}" +
-                        (built?.architectureInfo?.let { " arch=$it" } ?: "") +
-                        (buildError?.let { " error=$it" } ?: "")
-                }
-                // D-641 finding 3: the model screens read the FILE - this is the one place that knows the
-                // RUNTIME truth, so every attempt lands in the state store (a success clears a previous
-                // failure's stale record; the store carries the SHORT error, the log line keeps the frames).
-                // Without a model nothing is recorded - createIfAvailable returns null WITHOUT a failure
-                // then, and "built" would be a lie the screens would show over an unverified provider.
-                if (modelInstalled) {
-                    Tier3RuntimeState.recordBuild(
-                        this,
-                        result.exceptionOrNull()?.let { "${it.javaClass.simpleName}: ${it.message}" }
-                    )
-                }
-                // D-641 finding 5: a marker left behind by a dead process means the previous generation
-                // never completed - each such death advances the persisted streak, and at the limit the
-                // whole session parks generation instead of re-entering the native crash in a loop.
-                val generationCrashStreak = Tier3RuntimeState.consumeDanglingGenerationMarker(this)
-                if (generationCrashStreak >= Tier3RuntimeState.GENERATION_CRASH_LIMIT) {
-                    llmGenerationSuspended = true
-                }
-                if (generationCrashStreak > 0) {
-                    diag("AdaptKeySuggest") {
-                        "tier3 provider: generation crash streak=$generationCrashStreak " +
-                            "suspended=$llmGenerationSuspended"
-                    }
-                }
-                tier3BuildInFlight = false
-                if (built != null) {
-                    llamaProvider?.close()
-                    llamaProvider = built
-                    tier3 = Tier3Orchestrator(built, completionKnown = { word ->
-                        // The completion gate (the device round 8 call): the model continues
-                        // any fragment - the dictionary decides what is a word. The lowercase
-                        // fallback covers the model's uncapitalised forms of capitalised
-                        // dict entries.
-                        val store = dictionaryStore
-                        store.isKnownWord(word) || store.isKnownWord(word.lowercase())
-                    })
-                    tier3Async = true
-                    maybeReprocessFamiliesAsync()
-                }
-            }
-        }.start()
+        words.shown = shown
+        pendingAmbiguousCasingChips = if (answer == null) {
+            words.ambiguousCasing
+        } else {
+            val remaining = shown.mapTo(HashSet()) { it.lowercase() } + words.input.lowercase()
+            words.ambiguousCasing.filter { it.word.lowercase() in remaining }
+        }
+        if (rebuild) {
+            controller.clear()
+        }
+        controller.update(words.input, fitting + words.extras, words.pending)
+        showSuggestionsAndScheduleResort()
+    }
+    
+    /**
+     * Puts suggestions into the form that fits, and remembers which words changed for the amber letters.
+     *
+     * @param answer what is known about the word, or null for no change
+     * @param suggestions the suggestions, the best one first
+     * @param typed the letters of the word so far
+     *
+     * @return the suggestions to show
+     */
+    private fun fitCasus(answer: CasusEngine.Answer?, suggestions: List<Suggestion>, typed: String): List<Suggestion> {
+        val (fitting, changes) = answer?.apply(suggestions, typed) ?: (suggestions to emptyMap())
+        lastLlmCorrections = changes
+        if (answer != null && fitting.take(config.maxSuggestions).any { answer.needsAdjectives(it.word) }) {
+            casus.askAdjectives(casusEngine(), LlamaNwpEngine.SCORE_LIMIT_MS)
+        }
+        if (changes.isNotEmpty()) {
+            maybeArmLlmTip()
+            diag("AdaptKeySuggest") { "casus: changed=${changes.size} of ${suggestions.size}" }
+        }
+        return fitting
     }
     
     /**
@@ -1524,76 +1600,6 @@ class AdaptKeyService : InputMethodService() {
     }
     
     /**
-     * D-404 (with-LLM path): the "LLM installed is a state, not a history" backfill - runs once per
-     * language store, the first time a real tier-3 backend becomes available while that store's own
-     * [SqliteDictionaryStore.familyReprocessVersion] is still behind [FAMILY_REPROCESS_VERSION]. Called every
-     * time [loadTier3ProviderAsync] actually builds a backend (every fresh service instance that finds a
-     * model already installed, not only a genuinely fresh import), which is what makes this one mechanism
-     * cover both trigger conditions from the design: "LLM newly installed" (the very next time the backend
-     * is built after the import) and "LLM already installed at migration time" (the version starts at 0
-     * regardless of when the backend first became available, so the first opportunity to check it - here,
-     * not inside [SqliteDictionaryStore]'s own synchronous `init {}` migration, which must stay fast since
-     * every store open goes through it - runs the pass). A cheap no-op on every later startup once the
-     * version has already been bumped.
-     * 
-     * Every learned word still missing a category or a lemma link is reprocessed - a plain word-by-word
-     * loop, no original sentence context available for a backfilled word (see [Tier3FamilyRequest]'s own
-     * KDoc on why that is fine). Runs entirely on [tier3Executor], one store and one word at a time however
-     * long that takes - a one-time backfill, not a per-keystroke path, so no staleness/sequence guard is
-     * needed the way [refreshSuggestions]'s own tier-3 dispatch has one.
-     */
-    private fun maybeReprocessFamiliesAsync() {
-        // D-641 finding 5: this is the one generation path that fires AUTOMATICALLY on every provider
-        // build - with a native crash inside the first Run() it turned every restart into another
-        // crash, the loop the guard exists for.
-        if (llmGenerationSuspended) {
-            diag("AdaptKeySuggest") { "tier3FamilyReprocess: skip crashGuard" }
-            return
-        }
-        val provider = llamaProvider ?: return
-        val sqliteStores = stores.values.filterIsInstance<SqliteDictionaryStore>()
-        tier3Executor.execute {
-            runCatching {
-                for (store in sqliteStores) {
-                    if (store.familyReprocessVersion() >= FAMILY_REPROCESS_VERSION) {
-                        continue
-                    }
-                    val entries = store.learnedWordsWithTimestamp()
-                        .filter { it.lemma == null || it.partsOfSpeech.isEmpty() }
-                    diag("AdaptKeySuggest") { "tier3FamilyReprocess: ${entries.size} learned words" }
-                    var applied = 0
-                    for (entry in entries) {
-                        noteGenerationAttempt()
-                        val result = runCatching { provider.predictFamily(Tier3FamilyRequest(entry.word)) }
-                        if (result.isFailure) {
-                            // D-641 finding 5: this used to fail silently (getOrNull) - a Java failure
-                            // per word was invisible, a native one invisible AND fatal; now at least
-                            // the Java half is named in the log.
-                            noteGenerationCompleted(success = false)
-                            diag("AdaptKeySuggest") {
-                                "tier3FamilyReprocess: failed word=${entry.word} " +
-                                    (result.exceptionOrNull()?.let { it.javaClass.simpleName + ": " + it.message } ?: "unknown")
-                            }
-                        } else {
-                            noteGenerationCompleted(success = true)
-                            Tier3FamilyApplier.apply(store, result.getOrNull()!!)
-                            applied++
-                        }
-                    }
-                    store.setFamilyReprocessVersion(FAMILY_REPROCESS_VERSION)
-                    diag("AdaptKeySuggest") { "tier3FamilyReprocess: done applied=$applied" }
-                }
-            }.getOrElse {
-                noteGenerationCompleted(success = false)
-                diag("AdaptKeySuggest") {
-                    "tier3FamilyReprocess: failed " +
-                        (it.javaClass.simpleName + ": " + it.message)
-                }
-            }
-        }
-    }
-    
-    /**
      * Points the dictionary pipeline at [newStores]: builds a provider and a capitalisation engine per
      * language and bootstraps the active-language views onto English - the one language
      * [DictionaryLoader.BUNDLED_LANGUAGES] guarantees is always present; [selectActiveDictionary] corrects
@@ -1615,6 +1621,9 @@ class AdaptKeyService : InputMethodService() {
      */
     private fun installStores(newStores: Map<Language, DictionaryStore>) {
         stores = newStores
+        casusEngines.clear()
+        // The next word prepares the new engine; a loaded model stays loaded.
+        llmWarm = false
         contactNameStores = newStores.mapValues { (_, store) -> ContactNameDictionaryStore(store, contactNameLexicon) }
         diacriticFoldings = newStores.mapValues { (language, _) -> SettingsStore.loadDiacriticFolding(this, language) }
         autocorrectAggressiveness = settings.autocorrectAggressiveness
@@ -1986,6 +1995,8 @@ class AdaptKeyService : InputMethodService() {
         row.onUrlModeToggleClick = ExtraRowView.OnUrlModeToggleClickListener { toggleUrlModeFromExtraRow() }
         // D-532: the glide-typing shortcut - flips the persisted setting directly.
         row.onGlideToggleClick = ExtraRowView.OnGlideToggleClickListener { toggleGlideTypingFromExtraRow() }
+        // D-694: the mini-LLM's switch.
+        row.onLlmToggleClick = ExtraRowView.OnLlmToggleClickListener { toggleLlmFromExtraRow() }
         // D-669: the incognito toggle - the manual origin of the flag's field mode.
         row.onIncognitoToggleClick = ExtraRowView.OnIncognitoToggleClickListener { toggleIncognitoFromExtraRow() }
         // D-144: a downward swipe on the row itself closes it too, not only on the keyboard body below.
@@ -2355,8 +2366,8 @@ class AdaptKeyService : InputMethodService() {
         // §56: the accepted-word flight matches the user's actual configured highlight colour (C-04/S-05),
         // not just its default.
         suggestionBar?.flyColor = config.highlightColor
-        // D-126: toggling the mini-LLM switch takes effect immediately, not only on the next field focus.
-        reconcileTier3Provider()
+        // D-126 / D-694: switching the mini-LLM takes effect immediately, not only on the next field focus.
+        reconcileLlmModel()
         // D-139/D-110: toggling diagnostic recording takes effect immediately; turning it off also clears
         // whatever was recorded so far (DiagnosticLog.enabled's own setter), not just stops adding to it.
         DiagnosticLog.enabled = s.diagnosticLogEnabled
@@ -3167,6 +3178,9 @@ class AdaptKeyService : InputMethodService() {
         diag("AdaptKeyJitter", "onUpdateSelection: EXTERNAL (expected=$expected, actual=[$actualStart,$actualEnd]) - finishing+clearing composing=\"$composing\"")
         ic.finishComposingText()
         clearComposing()
+        // D-694: only here is it certain that someone else moved the caret; the callback also echoes our own commits. While a
+        // finger drags the caret from word to word, this runs for every word on the way.
+        casus.forget()
         pendingMergeChar = null
         resetWordEndShift()
         clearUndo()
@@ -3340,96 +3354,6 @@ class AdaptKeyService : InputMethodService() {
         // chip's visibility must not share the reclaim runnable's own suppression gate above.
         handler.removeCallbacks(reclaimEnabledRunnable)
         handler.postDelayed(reclaimEnabledRunnable, RECLAIM_DEBOUNCE_MS)
-        // The qwen3-model-transfer plan (M3): the llama cache prime rides the same caret-move beat,
-        // debounced on its own (heavier per-fire) 180 ms window. Its own gate set is evaluated inside
-        // scheduleTier3CacheSync() - including the D-650 password absolute, which is NOT bound to the
-        // reclaim's own field-kind suppression (a password field suppresses the prime outright, while
-        // a merely reclaim-suppressed field like Gemini still primes).
-        scheduleTier3CacheSync()
-    }
-    
-    /**
-     * The qwen3-model-transfer plan (M3): arms the debounced llama cache prime for a caret move
-     * that reached its position without a commit of its own. The gate set is the request dispatch's
-     * own (the prime IS native inference - it can decode), evaluated fresh here at schedule time
-     * and again inside [primeTier3Cache] at run time, since the debounce window can change the
-     * field, the battery state or the threshold. Deliberately NOT gated on the next-word switch:
-     * with the word-end bar off, the composing-refine task still answers to C-06, and the prime
-     * serves that task's sync just the same.
-     */
-    private fun scheduleTier3CacheSync() {
-        if (!Tier3CacheSyncPolicy.shouldSchedule(
-                hasProvider = llamaProvider != null,
-                isPasswordField = isPasswordField,
-                generationSuspended = llmGenerationSuspended,
-                llmDisabled = settings.llmActivationThreshold == LlmActivationThreshold.DISABLED,
-                powerSaveMode = (getSystemService(Context.POWER_SERVICE) as? PowerManager)?.isPowerSaveMode == true
-            )
-        ) {
-            return
-        }
-        handler.removeCallbacks(tier3CacheSyncRunnable)
-        handler.postDelayed(tier3CacheSyncRunnable, Tier3CacheSyncPolicy.DEBOUNCE_MS)
-    }
-    
-    /**
-     * The qwen3-model-transfer plan (M3): runs the cache prime once the debounce has settled - the
-     * sync a request would run, moved early into the caret's own rest beat. Qwen3 device finding 1:
-     * ONLY the composing-empty (word-end) shape primes - the composing-active prime synced the
-     * refine task's window shape, which the next word-end request then discarded wholesale (LCP=0
-     * against the refine-shaped cache), GUARANTEEING a full context re-prefill at every word end -
-     * the measured seconds-long answers rode on exactly that. The refine requests' own syncs are
-     * cheap appends by construction (the window grows by the keystroke), so priming for them buys
-     * nothing and costs the re-prefill; the word-end shape, in contrast, is the shape the next
-     * request will actually use, and the prime makes that request hit the cache.
-     */
-    private fun primeTier3Cache() {
-        val provider = llamaProvider ?: return
-        // Re-gate with live state: the 180 ms debounce window can change the field (a password
-        // field must never prime - D-650), park generation (the crash guard), disable the LLM or
-        // trip the battery saver.
-        if (isPasswordField || llmGenerationSuspended) {
-            return
-        }
-        if (settings.llmActivationThreshold == LlmActivationThreshold.DISABLED) {
-            return
-        }
-        val powerManager = getSystemService(Context.POWER_SERVICE) as? PowerManager
-        if (powerManager?.isPowerSaveMode == true) {
-            return
-        }
-        // The composing-active case deliberately does NOT prime (see the KDoc): its refine shape
-        // would be discarded by the word-end request's own sync, and the refine requests' own
-        // syncs are cheap appends that need no prime of their own.
-        if (composing.isNotEmpty()) {
-            return
-        }
-        val ic = currentInputConnection ?: return
-        val window = ic.getTextBeforeCursor(NEXT_WORD_LOOKBACK, 0)?.toString() ?: return
-        // The word-end task's shape: the shared lookback read, sentence-aligned exactly as the
-        // dispatch's own build does (§3.1 parity by construction - the request then hits the cache),
-        // INCLUDING the provider's trailing-space trim (device finding 2: the llama tokenizer's
-        // word-boundary distribution lives on the Ġ pieces - the context must not end on a fed space).
-        val target = Tier3NextWordPrompt.build(Tier3NextWordRequest(window, null)).trimEnd()
-        if (target.isEmpty()) {
-            // The document guard collapsed the fresh-line window (the caret on an empty new line
-            // of a multi-line note): nothing to prime, and the warm cache stays (the next
-            // request's LCP handles the shape change; clearing here would only force a re-prefill).
-            return
-        }
-        nextWordExecutor.execute {
-            // The prime can decode (an LCP append or a post-truncation re-prefill), so it rides the
-            // crash guard's in-flight marker exactly like every other native run.
-            noteGenerationAttempt()
-            val result = runCatching { provider.primeSync(target) }
-            noteGenerationCompleted(success = result.isSuccess && result.getOrNull() != null)
-            if (result.isFailure) {
-                diag("AdaptKeySuggest") {
-                    "tier3CacheSync: prime failed " +
-                        (result.exceptionOrNull()?.let { it.javaClass.simpleName + ": " + it.message } ?: "unknown")
-                }
-            }
-        }
     }
     
     /**
@@ -3628,7 +3552,7 @@ class AdaptKeyService : InputMethodService() {
         if (!restarting) {
             reloadOffsetModel()
         }
-        // D-126: applySettings() above already calls reconcileTier3Provider() (it must also re-check on an
+        // D-126: applySettings() above already calls reconcileLlmModel() (it must also re-check on an
         // ordinary settings-screen change while the service stays resident, not only per field focus).
         reconcileOnboarding()
         currentInputConnection?.let { armShiftForNextWord(it) }
@@ -4010,10 +3934,8 @@ class AdaptKeyService : InputMethodService() {
     private fun showCredentialSuggestions() {
         handler.removeCallbacks(resortRunnable)
         controller.clear()
-        lastTier3Result = Tier3Result.EMPTY
-        lastLlmOnlySurfaces = emptySet()
         lastLlmCorrections = emptyMap()
-        lastCapProposal = null
+        nextWords = null
         // D-669: the incognito read gate wins over the credential bypass - a flagged field never shows
         // saved credentials (nothing personal is read into the bar, whatever kind the field is). The
         // login field's own empty-bar treatment in the ordinary pipeline takes over from here.
@@ -4479,27 +4401,40 @@ class AdaptKeyService : InputMethodService() {
     }
     
     /**
-     * Reconciles the tier-3 backend with the model the user may have imported or removed in the settings
-     * screen since the keyboard was last shown (§9 / C-06): builds the ONNX backend off-thread when a
-     * model has appeared, or drops it (reverting to the inert no-op backend) when the model is gone.
+     * D-694: adopts what changed about the mini-LLM: the switch, and a model that the user has imported, replaced or removed in
+     * the settings. Without the switch or the model its memory is given back.
      */
-    private fun reconcileTier3Provider() {
-        val installed = Tier3ModelStorage.isModelInstalled(this)
-        if (installed && llamaProvider == null) {
-            loadTier3ProviderAsync()
-        } else if (!installed && llamaProvider != null) {
-            diag("AdaptKeySuggest") { "tier3 provider: model removed - back to the inert backend" }
-            // D-641 finding 3: no stale failure may outlive its model.
-            Tier3RuntimeState.clear(this)
-            tier3Executor.execute {
-                val stale = llamaProvider
-                handler.post {
-                    llamaProvider = null
-                    tier3Async = false
-                    tier3 = Tier3Orchestrator()
-                    stale?.close()
-                }
+    private fun reconcileLlmModel() {
+        val stamp = if (Tier3ModelStorage.isModelInstalled(this)) Tier3ModelStorage.modelFile(this).lastModified().coerceAtLeast(1L) else 0L
+        if (stamp != llmModelStamp) {
+            diag("AdaptKeySuggest") { "llm: model installed=${stamp != 0L}" }
+            llmLoadFailed = false
+            if (stamp == 0L) {
+                // D-641 finding 3: no stale failure may outlive its model.
+                Tier3RuntimeState.clear(this)
             }
+        }
+        if (stamp != llmModelStamp || !settings.llmEnabled) {
+            llmModelStamp = stamp
+            casus.forget()
+            if (llmWarm) {
+                llmWarm = false
+                runLlm(llmSession::release)
+            }
+        }
+        extraRow?.llmActive = settings.llmEnabled && stamp != 0L
+    }
+    
+    /** D-694: gives the model's memory back when the system runs short; the next word loads it again. */
+    // The levels for running apps are deprecated, because Android 14 no longer sends them; older versions still do.
+    @Suppress("DEPRECATION")
+    override fun onTrimMemory(level: Int) {
+        super.onTrimMemory(level)
+        // TRIM_MEMORY_UI_HIDDEN only says that the keyboard was closed, which happens all the time.
+        if (level != ComponentCallbacks2.TRIM_MEMORY_UI_HIDDEN && level >= ComponentCallbacks2.TRIM_MEMORY_RUNNING_LOW && llmWarm) {
+            diag("AdaptKeySuggest") { "llm: released, trim level=$level" }
+            llmWarm = false
+            runLlm(llmSession::release)
         }
     }
     
@@ -4569,6 +4504,7 @@ class AdaptKeyService : InputMethodService() {
             captureCredentialIfLoginField(ic)
         }
         composing.setLength(0)
+        casus.forget()
         // D-536: same rule as clearComposing's own - the pending glide word dies with the field.
         glidePendingCommit = null
         glideFinalPass = null
@@ -4592,8 +4528,10 @@ class AdaptKeyService : InputMethodService() {
         InstalledLanguagesStore.prefs(this).unregisterOnSharedPreferenceChangeListener(installedLanguagesPrefsListener)
         clipboardManager?.removePrimaryClipChangedListener(clipboardPrimaryClipListener)
         persistOffsetModel()
-        tier3Executor.shutdownNow()
-        nextWordExecutor.shutdownNow()
+        casus.forget()
+        handler.removeCallbacks(llmIdleRunnable)
+        runLlm(llmSession::close)
+        llmExecutor.shutdown()
         // Queued learns still complete; only new submissions run inline from here on.
         dictionaryWriter.shutdown()
         suggestExecutor.shutdownNow()
@@ -4603,8 +4541,6 @@ class AdaptKeyService : InputMethodService() {
         contactNamesSource.release()
         contactsExecutor.shutdownNow()
         clipboardExecutor.shutdownNow()
-        llamaProvider?.close()
-        llamaProvider = null
         super.onDestroy()
     }
     
@@ -5174,6 +5110,7 @@ class AdaptKeyService : InputMethodService() {
     private val cursorControlListener = object : AdaptKeyboardView.OnCursorControlListener {
         override fun onCursorControlArmed() {
             cursorControlSessionActive = true
+            casus.forget()
             cursorControlPosition = liveSelectionEnd
             cursorControlAnchor = cursorControlPosition
             cursorControlAppliedLines = 0
@@ -5240,7 +5177,19 @@ class AdaptKeyService : InputMethodService() {
             // D-401: the user's own explicit call - the gesture never touches composing state itself, so
             // ending it simply resyncs the ordinary suggestion bar from whatever composing/caret state
             // already is, exactly like any other external caret move already would.
-            refreshSuggestions()
+            // D-694: the finger is off the space bar, so the caret rests now.
+            caretRests = true
+            val hadNoWord = composing.isEmpty()
+            if (hadNoWord && selectionCollapsed && !reclaimOnCaretMoveSuppressed) {
+                // The first move of the gesture let go of the word, and its further moves took up no other one.
+                reclaimWordAtCaret()
+            }
+            if (!hadNoWord || composing.isEmpty()) {
+                refreshSuggestions()
+            }
+            caretRests = false
+            handler.removeCallbacks(reclaimEnabledRunnable)
+            handler.postDelayed(reclaimEnabledRunnable, RECLAIM_DEBOUNCE_MS)
         }
     }
     
@@ -6793,6 +6742,30 @@ class AdaptKeyService : InputMethodService() {
     }
     
     /**
+     * D-694: switches the mini-LLM on or off from the extra row, the same setting as in the settings screen. Without a model there
+     * is nothing to switch, so the tap opens the screen that explains how to get one.
+     */
+    private fun toggleLlmFromExtraRow() {
+        if (llmModelStamp == 0L) {
+            launchFromKeyboard(Tier3ModelActivity::class.java)
+            return
+        }
+        val next = !settings.llmEnabled
+        SettingsStore.prefs(this).edit().putBoolean(SettingsStore.KEY_LLM_ENABLED, next).apply()
+        settings = SettingsStore.load(this)
+        applySettings()
+        if (next) {
+            keyboardView?.playToggleSnapHaptic()
+        }
+        diag("AdaptKeySuggest") { "llm: switched on=$next" }
+        if (composing.isNotEmpty()) {
+            refreshSuggestions()
+        } else {
+            nextWords?.let { showNextWords(it) }
+        }
+    }
+    
+    /**
      * D-516/G-09: re-derives the glide field gate from the current field kind/mode state and pushes
      * it into the view. Called wherever the state it reads changes mid-field (the extra row's two
      * toggles); onStartInput's own derivation mirrors this expression inline.
@@ -7738,15 +7711,8 @@ class AdaptKeyService : InputMethodService() {
         // touch-model sample later (see performAutocorrectUndo). An ordinary autocorrect is never a
         // touch-resolution error, so it never gets a raw-correction undo at all.
         val rawCorrectionUndo = if (rawCorrected != null) rawCorrectionUndoFor(typed, rawCorrected) else null
-        // §6 rule 6: a high-certainty tier-3 nominal proposal may lift an otherwise-lowercased word to
-        // upper-case (never with the no-op backend, where lastCapProposal is null).
-        val llmForcesUpper = HighCertaintyCapitalisation.forcesUpper(lastCapProposal, corrected)
-        // §9 adaptive learning: capture the tier-3 result and pre-commit knowledge before learnWord mutates it.
-        val tier3Result = lastTier3Result
-        val contextWord = previousWord
         // The plan's capitalisation inputs hold for its expected word only (not a raw-coordinate one).
         val planForCorrected = plan?.takeIf { it.expectedCorrected == corrected }
-        val tier1KnewCorrected = planForCorrected?.tier1KnewExpected ?: provider.isKnownWord(corrected)
         // D-403/D-359-followup: a confirmed revert-retry (revertConfirmed) already forces corrected == typed
         // (every substitution mechanism above is gated on suppressAutocorrect/revertConfirmed) - but
         // capitalisation.capitalise() itself was never part of that protection, and §6 rules 3/4 (pure/proper
@@ -7778,7 +7744,6 @@ class AdaptKeyService : InputMethodService() {
             capitalisation.capitalise(
                 corrected,
                 contextFor(typed),
-                llmForcesUpper,
                 autoCapsEnabled = settings.autoCapitalisation,
                 lowercaseCompetitor = when {
                     !settings.autoCapitalisation -> null
@@ -7807,7 +7772,6 @@ class AdaptKeyService : InputMethodService() {
             caretLedger.record(commitAnchor + committedLength, SystemClock.uptimeMillis(), editorIpc.mutations, reclaimNoOp)
         }
         val learnRecord = learnWord(finalWord)
-        reinforceFromTier3(finalWord, tier3Result, contextWord, tier1KnewCorrected)
         
         if (finalWord != typed) {
             undoTyped = typed
@@ -9012,25 +8976,6 @@ class AdaptKeyService : InputMethodService() {
      *        this null, in which case the one synchronous call below is unavoidable (there is no background
      *        result to reuse) but still runs at most once, not twice.
      */
-    /**
-     * D-654 round 8: the refine's persisted casus completion that still prefix-matches the
-     * growing composing token (both directions: the token evolved from the refined fragment,
-     * and each persisted form still starts with the grown token) - empty when the cache is
-     * stale (a new word, a broken prefix).
-     */
-    private fun refinePromotionsFor(input: String): List<Tier3Suggestion> {
-        val promotions = lastRefinePromotions
-        val walkedToken = lastRefineWalkToken ?: return emptyList()
-        if (promotions.isEmpty() || input.isEmpty() || walkedToken.isEmpty()) {
-            return emptyList()
-        }
-        val lower = input.lowercase()
-        if (!lower.startsWith(walkedToken.lowercase())) {
-            return emptyList()
-        }
-        return promotions.filter { it.word.lowercase().startsWith(lower) }
-    }
-    
     private fun refreshSuggestions(
         duringRepeat: Boolean = false,
         includeExpensiveFallbacks: Boolean = false,
@@ -9064,7 +9009,7 @@ class AdaptKeyService : InputMethodService() {
         // D-401-followup: the cursor/selection-control gesture's own explicit request - no suggestion
         // computation at all (dictionary lookups, chip refresh) while it is active, not merely a hidden
         // bar - this is the single choke point every trigger (reclaim, the deferred/expensive background
-        // search's own re-entrant call, a stray tier3 callback) ultimately funnels through, so gating here
+        // search's own re-entrant call, a late mini-LLM answer) ultimately funnels through, so gating here
         // covers all of them regardless of which one fires mid-gesture. The sequence bump just above still
         // runs first, so a background search already in flight when the gesture armed correctly recognises
         // itself as stale instead of silently overwriting the gesture's own hint chip once it completes.
@@ -9126,11 +9071,12 @@ class AdaptKeyService : InputMethodService() {
         // list is wanted here too); its own pendingCorrectionCandidate result simply never reaches the
         // preview - the same background cost every ordinary token already pays.
         val foreignContext = activeDict.suppressAutocorrect
+        val casusAnswer = if (duringRepeat || foreignContext) null else casusWhileTyping(input)
         // The hot candidate search runs on suggestExecutor; the bar keeps its last state until the result
         // re-enters here as [precomputedHot] (see dispatchHotSuggestionPass).
         if (!duringRepeat && !includeExpensiveFallbacks && precomputedHot == null && dictionaryStore.isThreadSafe) {
             scheduleExpensiveSuggestionSearch()
-            dispatchHotSuggestionPass(input, activeDict, refreshStartedAt)
+            dispatchHotSuggestionPass(input, activeDict, refreshStartedAt, casusAnswer)
             return
         }
         // D-153: provider.suggestionsFor() runs several uncached dictionary lookups per call (a prefix
@@ -9148,7 +9094,7 @@ class AdaptKeyService : InputMethodService() {
         // count alone) is the fastest way to confirm or rule it out against a real reported stall. Remove
         // once D-452 is closed.
         val candidatesStartedAt = SystemClock.uptimeMillis()
-        val baseCandidates = when {
+        val candidates = when {
             duringRepeat -> emptyList()
             precomputedHot != null -> precomputedHot.candidates
             precomputedExpensiveCandidates != null -> precomputedExpensiveCandidates
@@ -9157,28 +9103,7 @@ class AdaptKeyService : InputMethodService() {
             )
         }
         val candidatesMs = SystemClock.uptimeMillis() - candidatesStartedAt
-        diag("AdaptKeySuggest") { "refreshSuggestions: candidates=${baseCandidates.size} tookMs=$candidatesMs for input=\"$input\" duringRepeat=$duringRepeat includeExpensiveFallbacks=$includeExpensiveFallbacks" }
-        // D-654 round 9: the DETERMINISTIC genitive promotion - the casus engine's tier-1
-        // answer for the case six device rounds proved the mini-LLM cannot judge (its own
-        // completion of "des kanz" was the ADJECTIVE "kanzlerlichen" - History §687). The
-        // determiner before the composing fragment ("des", "eines") demands the genitive;
-        // the dict delivers both forms (the genitive entry with its lemma link back to the
-        // base) - the pair collapses to the genitive form at the base's own slot and score,
-        // the base leaving the bar ("die Grundform nicht mal mehr enthalten"). Pure tier-1:
-        // instant, no decode, no LLM.
-        val candidates = if (
-            // MARKED FOR REMOVAL with the feature rework - see GenitivePromotion's KDoc.
-            composing.isNotEmpty() && GenitivePromotion.determinerIsGenitive(
-                tokenContextBefore.trimEnd().substringAfterLast(' ', ""),
-                // D-654 round 9: the ACTIVE language's genitive case keys (the LanguageRules
-                // seam - per-language data, never hardcoded), read live per bar build.
-                LanguageRulesRegistry.rulesFor(activeLanguage).genitiveCaseKeys()
-            )
-        ) {
-            GenitivePromotion.collapse(baseCandidates) { word -> dictionaryStore.entryOf(word)?.lemma }
-        } else {
-            baseCandidates
-        }
+        diag("AdaptKeySuggest") { "refreshSuggestions: candidates=${candidates.size} tookMs=$candidatesMs for input=\"$input\" duringRepeat=$duringRepeat includeExpensiveFallbacks=$includeExpensiveFallbacks" }
         // D-404-followup: computed from this call's own candidates above (no separate dictionary query) -
         // see ambiguousCasingChips()'s own KDoc. showSuggestions() reads the stored result. D-546: the
         // matching word(s) are no longer excluded from the ordinary candidate list - the chips take their
@@ -9371,86 +9296,10 @@ class AdaptKeyService : InputMethodService() {
         diag("AdaptKeySuggest") {
             "refreshSuggestions: timing ambiguousCasingMs=$ambiguousCasingMs extrasMs=$extrasMs pendingMs=$pendingMs"
         }
-        val previous = previousWord
-        val sentence = "$tokenContextBefore$input"
-        // D-654 round 8: the refine's persisted casus completion re-rides the refresh while
-        // it prefix-matches the growing token (both directions) - the "Kanzlers" lead
-        // survives the deferred pass and the next keystrokes (History §686/§687).
-        val persistedPromotions = refinePromotionsFor(input)
-        val effectiveCandidates = if (persistedPromotions.isEmpty()) {
-            candidates
-        } else {
-            val windowMax = candidates.maxOf { it.score }.coerceAtLeast(1.0)
-            candidates + persistedPromotions.mapIndexed { index, form ->
-                Suggestion(form.word, windowMax * 1.25 - index * windowMax * 0.01)
-            }
-        }
-        // §9 / C-06: consult tier 3 when the tier-1 confidence is below the threshold (never with the
-        // no-op backend, where the outcome is the tier-1 list unchanged and no capitalisation proposal).
-        // A-02: the mini-LLM sees the whole running context, not a punctuation-truncated fragment.
-        val seq = ++tier3RequestSeq
-        if (!tier3Async) {
-            // No-op (or absent) backend: the orchestrator is instant, run it inline.
-            // D-452 (temporary diagnostic): confirms or rules out the "instant" assumption above directly,
-            // rather than trusting the comment - see ambiguousCasingMs's own note.
-            val tier3StartedAt = SystemClock.uptimeMillis()
-            val outcome = tier3.predict(input, previous, sentence, effectiveCandidates, settings.llmActivationThreshold, config.maxSuggestions)
-            diag("AdaptKeySuggest") { "refreshSuggestions: timing tier3InlineMs=${SystemClock.uptimeMillis() - tier3StartedAt}" }
-            applyTier3Outcome(input, pending, outcome, extras, candidates)
-            return
-        }
-        // A real backend runs the LLM: show the tier-1 suggestions immediately, then refine off-thread so
-        // the IME never blocks. A stale result (the token changed meanwhile) is discarded via the sequence.
-        controller.update(input, effectiveCandidates + extras, pending)
-        showSuggestionsAndScheduleResort()
-        val threshold = settings.llmActivationThreshold
-        val limit = config.maxSuggestions
-        // Capture the orchestrator on the main thread so the executor never reads the reassignable field.
-        val orchestrator = tier3
-        // D-641 finding 5: when the crash streak parks generation, the tier-1 suggestions already stand
-        // - the refine simply does not fire.
-        if (llmGenerationSuspended) {
-            diag("AdaptKeySuggest") { "tier3Refine: skip crashGuard" }
-            return
-        }
-        tier3Executor.execute {
-            // Skip inference outright when the token already moved on while queued.
-            if (seq != tier3RequestSeq) {
-                return@execute
-            }
-            // D-641 finding 5: this predict ran UNCAUGHT on the executor thread - a Java failure inside
-            // it was a process death, exactly like a native one. Attempt marker, wrap, and the survive
-            // bookkeeping make the failure a named log line instead.
-            noteGenerationAttempt()
-            val predictResult = runCatching {
-                orchestrator.predict(input, previous, sentence, effectiveCandidates, threshold, limit)
-            }
-            val outcome = predictResult.getOrNull()
-            if (outcome == null) {
-                noteGenerationCompleted(success = false)
-                diag("AdaptKeySuggest") {
-                    "tier3Refine: generation failed " +
-                        (predictResult.exceptionOrNull()?.let { it.javaClass.simpleName + ": " + it.message } ?: "unknown")
-                }
-                return@execute
-            }
-            noteGenerationCompleted(success = true)
-            // Device round 6: this line carries the LLM's OWN words (outcome.tier3 - the merge
-            // in outcome.suggestions is the tier-1 list plus them, and printing the merge made
-            // the LLM's contribution invisible in the round-5 paste). The completion's surface
-            // decision happens in the merge; this is the raw truth of what the model said.
-            diag("AdaptKeySuggest") {
-                "tier3Refine: llm=[" + outcome.tier3.suggestions.joinToString(",") { it.word } + "]" +
-                    " merged=[" + outcome.suggestions.joinToString(",") { it.word } + "]" +
-                    " raw=[" + outcome.tier3.raw + "]" +
-                    (outcome.capitalisation?.let { " cap=${it.word}" } ?: "")
-            }
-            handler.post {
-                if (seq == tier3RequestSeq && composing.toString() == input) {
-                    applyTier3Outcome(input, pending, outcome, extras, candidates)
-                }
-            }
-        }
+        // D-694: nouns and adjectives in the form that fits after the text before the word.
+        val words = TypedWords(input, candidates, extras, pending, pendingAmbiguousCasingChips)
+        typedWords = words
+        showTypedWords(words, casusAnswer, rebuild = false)
     }
     
     /** D-160/D-215: (re)starts the debounce before the deferred pass for the current token. */
@@ -9482,7 +9331,7 @@ class AdaptKeyService : InputMethodService() {
      *
      * @param refreshStartedAt when the dispatching [refreshSuggestions] call started, for the timing line
      */
-    private fun dispatchHotSuggestionPass(input: String, choice: DictChoice, refreshStartedAt: Long) {
+    private fun dispatchHotSuggestionPass(input: String, choice: DictChoice, refreshStartedAt: Long, casusAnswer: CasusEngine.Answer?) {
         val token = hotSuggestionGate.current()
         val snapshot = pipelineSnapshot(choice)
         lastPipelineSnapshot = snapshot
@@ -9504,6 +9353,8 @@ class AdaptKeyService : InputMethodService() {
                 includeExpensiveFallbacks = false, bundledOnly = snapshot.bundledOnly
             ) { !hotSuggestionGate.isCurrent(token) }
             val ambiguousCasing = ambiguousCasingChips(input, candidates, snapshot.store)
+            // D-694: looked up here, so that the main thread finds the answers ready.
+            casusAnswer?.let { answer -> candidates.forEach { answer.rightForm(it.word) } }
             val bgMs = SystemClock.uptimeMillis() - startedAt
             handler.post {
                 if (!hotSuggestionGate.isCurrent(token) || composing.toString() != input) {
@@ -9694,46 +9545,6 @@ class AdaptKeyService : InputMethodService() {
     }
     
     /**
-     * Applies a tier-3 orchestration outcome to the suggestion bar: stores the §6 capitalisation proposal
-     * and the raw result (for the adaptive-learning feedback) and refreshes the bar.
-     * 
-     * @param extras D-122's mid-word connector-split candidate and/or D-131's live raw-coordinate
-     *        suggestion, appended after the tier-1/tier-3 merge rather than fed into it - see
-     *        [refreshSuggestions]
-     * @param tier1 the tier-1 candidates the merge merged - D-648 derives this outcome's amber class
-     *        (the LLM-only surfaces) from the tier-1/tier-3 pair, so the marking matches exactly what
-     *        the merge actually had in hand
-     */
-    private fun applyTier3Outcome(input: String, pending: String?, outcome: Tier3Outcome, extras: List<Suggestion>, tier1: List<Suggestion>) {
-        lastTier3Result = outcome.tier3
-        lastCapProposal = outcome.capitalisation
-        // D-648: the outcome's own amber class - empty whenever tier 3 was not activated or contributed
-        // nothing, so the ordinary (inert-backend) flow never marks anything.
-        lastLlmOnlySurfaces = Tier3OriginMarking.llmOnlyWords(tier1, outcome.tier3.suggestions)
-        // The refine outcome carries no casus corrections (the D-654 M4 map rides the
-        // inflection path alone) - the set is replaced, the map dies with it.
-        lastLlmCorrections = emptyMap()
-        // D-624: the first successful refine with a real backend - `activated` is false with the
-        // inert NoopTier3Provider, so the tip can never fire without an installed model. Arming
-        // before the refresh below means the takeover shows in the very beat the model first
-        // contributed (Suggestion stays origin-free - existence-teaching, not an acceptance claim).
-        if (outcome.activated && outcome.suggestions.isNotEmpty()) {
-            maybeArmTier3Tip()
-        }
-        controller.update(input, outcome.suggestions + extras, pending)
-        showSuggestionsAndScheduleResort()
-        // D-654 round 8: the refine's own casus completion persists across the next
-        // keystrokes' refreshes while the growing token prefix-matches (the deferred refine
-        // pass' richer candidate set killed the "Kanzlers" lead in the device log - Kant
-        // jumped ahead). The persistence re-rides the form through every refresh so the lead
-        // survives; the word-end beat clears it.
-        if (outcome.activated && outcome.tier3.suggestions.isNotEmpty()) {
-            lastRefinePromotions = outcome.tier3.suggestions
-            lastRefineWalkToken = input
-        }
-    }
-    
-    /**
      * D-122: while the user is actively re-editing an existing word mid-word ([isEditingMidWord] - a much
      * stronger "please fix this word" signal than ordinary forward typing), offers a would-be split at an
      * unresolved space-row connector even without [TokenRepair.trySplit]'s usual
@@ -9862,15 +9673,9 @@ class AdaptKeyService : InputMethodService() {
         maybeArmFeatureTip(FeatureTipId.GLIDE, getString(R.string.d623_tip_glide_chip, word))
     }
     
-    /**
-     * D-624: the tier-3 tip, armed at the first non-empty refine with a real backend
-     * ([de.froehlichmedia.adaptkey.prediction.Tier3Outcome.activated] - with the inert
-     * [de.froehlichmedia.adaptkey.prediction.NoopTier3Provider] it can never fire). [Suggestion]
-     * stays origin-free, so this is existence-teaching at the refine event, not an acceptance
-     * claim.
-     */
-    private fun maybeArmTier3Tip() {
-        maybeArmFeatureTip(FeatureTipId.TIER3_REFINE, getString(R.string.d624_tip_tier3_chip))
+    /** D-624 / D-694: the mini-LLM tip, armed when it changes a word in the bar for the first time. It explains the amber letters. */
+    private fun maybeArmLlmTip() {
+        maybeArmFeatureTip(FeatureTipId.TIER3_REFINE, getString(R.string.d641_tip_tier3_nextword_chip))
     }
     
     /**
@@ -10142,10 +9947,8 @@ class AdaptKeyService : InputMethodService() {
         // ambiguous-noun default, confirmed via real device diagnostic logging (D-440) that canonicalWordFor()
         // itself was already returning the correct casing before this step overwrote it.
         val context = contextFor(composing.toString())
-        // D-648: mark the LLM-only surfaces before the casing re-derivation - the copy below preserves
-        // the flag, so display text and origin tint ride the same item, and the set dies exactly where
-        // lastTier3Result dies (same clear sites), so a stale amber can never outlive its outcome.
-        val items = Tier3OriginMarking.marked(controller.displayed(), lastLlmOnlySurfaces, lastLlmCorrections).map { item ->
+        // D-694 / D-648: mark the words the mini-LLM changed before the casing re-derivation - the copy below preserves the mark.
+        val items = Tier3OriginMarking.marked(controller.displayed(), lastLlmCorrections).map { item ->
             // D-503 (v1.2.86): a PINNED continuation is exempt from the mid-word re-derivation - the typed
             // prefix only selected the partner, it says nothing about its casing (D-440's own
             // "explicitFirstUpper is meaningless for a prediction" reasoning, extended to the pinned case).
@@ -10409,10 +10212,9 @@ class AdaptKeyService : InputMethodService() {
     private fun clearSuggestions() {
         handler.removeCallbacks(resortRunnable)
         controller.clear()
-        lastTier3Result = Tier3Result.EMPTY
-        lastLlmOnlySurfaces = emptySet()
         lastLlmCorrections = emptyMap()
-        lastCapProposal = null
+        nextWords = null
+        typedWords = null
         pendingAmbiguousCasingChips = emptyList()
         timeCompletionItems = null
         calcEvalChip = null
@@ -10424,9 +10226,8 @@ class AdaptKeyService : InputMethodService() {
     /**
      * D-43: fills the (otherwise empty) suggestion bar with next-word predictions after a word has been
      * committed - the most likely words to follow [previousWord] by bigram probability. Falls back to an
-     * empty bar when there is no context word or no prediction (e.g. at the very start of an entry). The
-     * tier-3 mini-LLM refines the bar the moment the user starts typing the next token; this baseline just
-     * makes the pause between words useful.
+     * empty bar when there is no context word or no prediction (e.g. at the very start of an entry). D-694:
+     * the bar appears at once; the mini-LLM's answer changes the words in their places when it arrives.
      */
     /**
      * @param justPromoted D-247: when a word was just promoted to the learned dictionary this exact commit
@@ -10436,14 +10237,6 @@ class AdaptKeyService : InputMethodService() {
      */
     private fun showNextWordPredictions(justPromoted: String? = null) {
         handler.removeCallbacks(resortRunnable)
-        lastTier3Result = Tier3Result.EMPTY
-        lastLlmOnlySurfaces = emptySet()
-        // D-654 round 8: a committed word starts a new context - the refine's persisted
-        // completion was judged for the previous token's casus and must not leak into it.
-        lastRefinePromotions = emptyList()
-        lastRefineWalkToken = null
-        lastLlmCorrections = emptyMap()
-        lastCapProposal = null
         val previous = previousWord
         // D-530: one shared lookback read feeds both just-typed-shape triggers - both patterns are
         // end-anchored, so a longer window is behaviour-identical for the speed-unit check and
@@ -10469,39 +10262,27 @@ class AdaptKeyService : InputMethodService() {
         } else {
             provider.nextWordSuggestions(previous, previousPreviousWord, atSentenceStart, incognitoEffective)
         }
-        // D-654 round 9: the deterministic genitive promotion on the word-end bar too - the
-        // committed word itself ("des", "eines") is the determiner; a delivered (base,
-        // genitive) pair collapses to the genitive at the base's own slot and score. The keys
-        // are the ACTIVE language's (the LanguageRules seam - per-language data, never
-        // hardcoded), read live per bar build.
-        val collapsedContinuations = if (
-            // MARKED FOR REMOVAL with the feature rework - see GenitivePromotion's KDoc.
-            previous != null && GenitivePromotion.determinerIsGenitive(
-                previous,
-                LanguageRulesRegistry.rulesFor(activeLanguage).genitiveCaseKeys()
-            )
-        ) {
-            GenitivePromotion.collapse(continuations) { word -> dictionaryStore.entryOf(word)?.lemma }
-        } else {
-            continuations
-        }
-        diag("AdaptKeySuggest") { "showNextWordPredictions: nextWordMs=${SystemClock.uptimeMillis() - nextWordStartedAt} count=${collapsedContinuations.size}" }
+        diag("AdaptKeySuggest") { "showNextWordPredictions: nextWordMs=${SystemClock.uptimeMillis() - nextWordStartedAt} count=${continuations.size}" }
         val extraSuggestions = listOfNotNull(
             beforeCursor?.let { timeSuggestion(it) },
             beforeCursor?.let { speedUnitSuffixSuggestion(it) }
         )
-        val predictions = collapsedContinuations + extraSuggestions
+        // D-694: the question about the case of the next word. Its answer also serves the completions of that word.
+        val casusText = beforeCursor?.takeIf { previous != null && !atSentenceStart }?.let { CasusContext.of(it) }
+        if (casusText != null && canAskLlm()) {
+            keepLlmWarm()
+            casus.ask(casusText, casusEngine(), 0L, LlamaNwpEngine.SCORE_LIMIT_MS)
+        }
+        showNextWords(NextWords(casusText, continuations, extraSuggestions, justPromoted))
+    }
+    
+    /** Fills the bar with next-word predictions, in the right form as far as it is known. Called again when the answer arrives. */
+    private fun showNextWords(words: NextWords) {
+        nextWords = words
+        val answer = words.text?.takeIf { canAskLlm() }?.let { casus.answerFor(it) }
+        val predictions = fitCasus(answer, words.continuations, "") + words.extras
         controller.clear()
         controller.update("", predictions, null)
-        // D-654 M3: the CASUS INFLECTION - the LLM's new word-end job after the M2 drop of the free
-        // next-word chips. The delivered tier-1 candidates walk the model one at a time (the closed
-        // world: it invents nothing), each spliced into the current line, and a corrected form
-        // replaces the standing chip progressively - one correction per round trip, the ranking
-        // order, each with its own latency (~200-300 ms on the phone). The base chips stand
-        // regardless: the corrections are the pauser's reward, and a fast typist sees only the
-        // instant tier-1 bar. The gates ride inside; the sentence start never inflects (the casus
-        // of a sentence's first word is undeterminable - the M2 suppression's own flag).
-        dispatchTier3Inflection(previous, beforeCursor, collapsedContinuations, extraSuggestions, atSentenceStart)
         // D-562: the tip takeover outranks this function's own content - both the fresh D-247 "Gelernt:
         // X" chip and the predictions. The takeover is momentary (tap / two-commit budget / field
         // change), and the controller state built above stays intact: the tip's tap branch restores the
@@ -10514,16 +10295,16 @@ class AdaptKeyService : InputMethodService() {
             suggestionBar?.visibility = View.VISIBLE
             return
         }
-        if (justPromoted != null) {
+        if (words.justPromoted != null) {
             // D-247: Kind.LEARNED needs its own DisplayItem, not just a high-scoring Suggestion, so it is
             // built directly and prepended - the same "built outside SuggestionController" shape D-36/D-142's
             // own CLIPBOARD/CREDENTIAL chips already use - regardless of whether any ordinary prediction
             // exists to follow it (unlike the empty-predictions early-out below, this must never be silently
             // dropped just because there happens to be nothing else to predict).
             val chip = SuggestionController.DisplayItem(
-                text = getString(R.string.suggestion_learned_label, justPromoted),
+                text = getString(R.string.suggestion_learned_label, words.justPromoted),
                 kind = SuggestionController.Kind.LEARNED,
-                word = justPromoted
+                word = words.justPromoted
             )
             setSuggestionBarItems(listOf(chip) + controller.displayed())
             suggestionBar?.visibility = View.VISIBLE
@@ -10537,260 +10318,6 @@ class AdaptKeyService : InputMethodService() {
     }
     
     /**
-     * D-654 round 3 (History §683; the device round 2 log refuted the round-2 displacement
-     * shape): dispatches the CASUS INFLECTION walk at the word end. The delivered candidates
-     * walk the model in ranking order, each spliced into the current line
-     * ([Tier3Inflection.frame]), through the EXISTING refine seam ([Tier3Provider.predict]).
-     *
-     * The ONLY promotion signal is the FIRE: a correction whose corrected word the dictionary
-     * owns promotes its form to the leading slots ([applyTier3InflectionOutcome]'s merge - the
-     * compose path's tier3Weight precedent). The model actively objecting to a delivered form
-     * is the one casus verdict that carries information: the no-op head carries none (the model
-     * accepts wrong forms too - the M1 miss class), so a no-op changes nothing, and a cap death
-     * (the model went compound - NOT a casus objection) changes nothing. The round-2 log's
-     * "Landes" demotion - a correct genitive sunk to the last rank because the model answered
-     * with a compound - is exactly what this shape prevents: an unconfirmed chip keeps its
-     * delivered rank.
-     *
-     * The corrections accumulate; every apply re-merges the PRISTINE list with the accumulated
-     * promoted forms (the pure merge is re-runnable) - no correction can be wiped by a later
-     * one (the migrating-junk bug stays dead).
-     *
-     * Gates (each a zero-cost early return): a real backend, C-06 active (DISABLED never
-     * requests), the word-end LLM setting on (the d641 key), no battery-saver mode (fresh per
-     * dispatch), never a password field (D-650), the crash guard, a non-null previous word, and
-     * NOT a sentence start (the casus of a sentence's first word is undeterminable - the plan's
-     * §3.3).
-     *
-     * @param previous the committed word the predictions follow (null: no dispatch)
-     * @param beforeCursor the shared word-end lookback read (D-530) - the inflection frame's window
-     * @param continuations the tier-1 candidates the bar already shows (the inflection's closed world)
-     * @param extras the time/speed-unit suggestions - re-appended untouched by every apply (D-122)
-     * @param atSentenceStart the M2 suppression's own flag - a sentence start never inflects
-     */
-    private fun dispatchTier3Inflection(
-        previous: String?,
-        beforeCursor: CharSequence?,
-        continuations: List<Suggestion>,
-        extras: List<Suggestion>,
-        atSentenceStart: Boolean
-    ) {
-        val llm = llamaProvider
-        if (llm == null) {
-            diag("AdaptKeySuggest") { "tier3Inflection: skip model=absent" }
-            return
-        }
-        if (settings.llmActivationThreshold == LlmActivationThreshold.DISABLED) {
-            diag("AdaptKeySuggest") { "tier3Inflection: skip c06=disabled" }
-            return
-        }
-        if (isPasswordField) {
-            return
-        }
-        if (previous == null) {
-            return
-        }
-        if (!settings.llmNextWordSuggestions) {
-            diag("AdaptKeySuggest") { "tier3Inflection: skip setting=off" }
-            return
-        }
-        val powerManager = getSystemService(Context.POWER_SERVICE) as? PowerManager
-        if (powerManager?.isPowerSaveMode == true) {
-            diag("AdaptKeySuggest") { "tier3Inflection: skip batterySaver=on" }
-            return
-        }
-        if (llmGenerationSuspended) {
-            diag("AdaptKeySuggest") { "tier3Inflection: skip crashGuard" }
-            return
-        }
-        if (atSentenceStart) {
-            diag("AdaptKeySuggest") { "tier3Inflection: skip sentenceStart" }
-            return
-        }
-        // The displayed set: corrections replace chips the user actually sees.
-        val candidates = continuations.take(config.maxSuggestions)
-        // The dictionary gate's own predicate shape (the device round 8's completionKnown): the
-        // model's casus knowledge supplies the FORM, the dictionary decides what is a word.
-        val store = dictionaryStore
-        val correctedKnown: (String) -> Boolean = { word ->
-            store.isKnownWord(word) || store.isKnownWord(word.lowercase())
-        }
-        if (candidates.isEmpty()) {
-            return
-        }
-        val window = beforeCursor?.toString().orEmpty()
-        val seq = ++inflectionRequestSeq
-        diag("AdaptKeySuggest") {
-            "tier3Inflection: request candidates=${candidates.size} ctxChars=${window.length}"
-        }
-        nextWordExecutor.execute {
-            // The promoted forms accumulate on the walk thread; every apply posts an immutable
-            // snapshot and re-merges the pristine list with it (the migrating-junk fix).
-            val promoted = ArrayList<Tier3Suggestion>()
-            val promotedKeys = HashSet<String>()
-            val firedCorrections = ArrayList<Tier3Inflection.Outcome>()
-            for (candidate in candidates) {
-                // Latest word end wins: a newer dispatch stops the walk before its next decode.
-                if (seq != inflectionRequestSeq) {
-                    return@execute
-                }
-                val frame = Tier3Inflection.frame(window, candidate.word)
-                if (frame.isEmpty()) {
-                    // The fresh-line moment (the guard collapsed the window to an empty current
-                    // line): no context exists to splice into - the loop dies without a sync.
-                    return@execute
-                }
-                val startedAt = SystemClock.uptimeMillis()
-                val result = runCatching {
-                    llm.predict(Tier3Request(candidate.word, previous, frame))
-                }
-                noteGenerationAttempt()
-                noteGenerationCompleted(success = result.isSuccess)
-                if (seq != inflectionRequestSeq) {
-                    return@execute
-                }
-                val completion = result.getOrNull()?.suggestions?.firstOrNull()?.word
-                val ms = SystemClock.uptimeMillis() - startedAt
-                val correction = Tier3Inflection.correct(candidate.word, completion)
-                when {
-                    correction != null && correctedKnown(correction.corrected) -> {
-                        val form = correction.corrected
-                        // D-654 round 4 (the user's call): the promotion frequency resolves
-                        // through the LEMMA LINKS' first production use - the LLM finds the
-                        // flexion form, the lemma link finds the base form, and the BASE form
-                        // carries the robust frequency (declined forms are systematically
-                        // rarer than their base - the surface floor blocked legitimate
-                        // corrections like "Kabels" 22 whose lemma "Kabel" sits at 270). No
-                        // link -> the flexion form's own frequency (the conservative path).
-                        val (freq, lemma) = casusPromotionFrequency(form)
-                        if (freq >= Tier3Inflection.PROMOTION_FREQUENCY_FLOOR) {
-                            if (form.lowercase() !in promotedKeys) {
-                                promoted.add(Tier3Suggestion(form, casusPromotionConfidence(promoted.size)))
-                                promotedKeys.add(form.lowercase())
-                            }
-                            firedCorrections.add(correction)
-                            diag("AdaptKeySuggest") {
-                                "tier3Inflection: inflect=[${correction.original}->${correction.corrected}] ms=$ms"
-                            }
-                            postInflectionApply(seq, previous, promoted.toList(), firedCorrections.toList(), continuations, extras)
-                        } else {
-                            diag("AdaptKeySuggest") {
-                                "tier3Inflection: floor=[${correction.original}->${correction.corrected} " +
-                                    (lemma?.let { "lemma=$it " } ?: "no-lemma ") +
-                                    "freq=$freq] ms=$ms"
-                            }
-                        }
-                    }
-                    correction != null -> {
-                        // The dictionary gate: the model's casus knowledge supplies the FORM,
-                        // the dictionary decides what is a word - a junk head the cap cannot
-                        // catch dies when the dictionary does not own the result.
-                        diag("AdaptKeySuggest") {
-                            "tier3Inflection: garbage=[${correction.original}->${correction.corrected}] ms=$ms"
-                        }
-                    }
-                    completion.isNullOrEmpty() -> {
-                        // The no-op head: no casus verdict (the model accepts wrong forms too -
-                        // the M1 miss class); the chip keeps its delivered rank.
-                        diag("AdaptKeySuggest") { "tier3Inflection: noop=[${candidate.word}] ms=$ms" }
-                    }
-                    else -> {
-                        // The compound-completion class: the head exceeded the cap - the model
-                        // went compound, NOT a casus objection; the chip keeps its rank.
-                        diag("AdaptKeySuggest") { "tier3Inflection: cap=[${candidate.word}->$completion] ms=$ms" }
-                    }
-                }
-            }
-        }
-    }
-    
-    /**
-     * D-654 round 3: the promoted forms' confidences, descending per walk order - with the
-     * casus displacement weight every promoted form lands above the ordinary window's
-     * normalised maximum in [SuggestionMerger.merge], and the walk order holds among them.
-     */
-    private fun casusPromotionConfidence(promotedIndex: Int): Double {
-        return 1.0 - promotedIndex * 0.025
-    }
-    
-    /**
-     * D-654 round 4 (the user's call): the promotion gate's frequency, resolved through the
-     * LEMMA LINKS' first production use - the LLM finds the flexion form, the lemma link
-     * finds the base form, and the BASE form carries the robust frequency (declined forms are
-     * systematically rarer than their base - the surface floor blocked legitimate corrections
-     * like "Kabels" 22 whose lemma "Kabel" sits at 270; the failure class stays blocked -
-     * "Torsos" resolves to "Torso" at 33). No link -> the flexion form's own frequency (the
-     * conservative path). The reads ride the gate's own lowercase fallback (a capitalised
-     * entry's declined form can sit under its fold key).
-     *
-     * @return the frequency to gate on and the resolved lemma (null = the no-lemma path -
-     *         the diag's path instrument)
-     */
-    private fun casusPromotionFrequency(word: String): Pair<Long, String?> {
-        val store = dictionaryStore
-        val entry = store.entryOf(word) ?: store.entryOf(word.lowercase())
-        val lemma = entry?.lemma
-        return if (lemma != null) {
-            maxOf(store.frequencyOf(lemma), store.frequencyOf(lemma.lowercase())) to lemma
-        } else {
-            maxOf(store.frequencyOf(word), store.frequencyOf(word.lowercase())) to null
-        }
-    }
-    
-    /**
-     * Posts one inflection apply: an immutable snapshot of the walk's accumulated state, to the
-     * main thread, behind the full freshness set (sequence current, composing still empty, the
-     * same previous word).
-     */
-    private fun postInflectionApply(
-        seq: Int,
-        previous: String,
-        promoted: List<Tier3Suggestion>,
-        firedCorrections: List<Tier3Inflection.Outcome>,
-        continuations: List<Suggestion>,
-        extras: List<Suggestion>
-    ) {
-        handler.post {
-            if (seq != inflectionRequestSeq || composing.isNotEmpty() || previousWord != previous) {
-                return@post
-            }
-            applyTier3InflectionOutcome(promoted, firedCorrections, continuations, extras)
-        }
-    }
-    
-    /**
-     * D-654 round 3: applies the word-end walk's accumulated corrections - the fired forms
-     * promote into the leading slots through the merge (the compose path's tier3Weight
-     * precedent), the unconfirmed chips keep their delivered ranks, the extras append untouched
-     * (the D-122 rule). The amber rides the FIRES only: a corrected surface the tier-1 window
-     * did not offer is the D-648 LLM-only class (the M4 diff portion); a corrected form the
-     * window already carried stays uncoloured - the user's device-round reading. Every apply
-     * re-merges the PRISTINE list with the accumulated promoted forms - the migrating-junk bug
-     * stays dead.
-     */
-    private fun applyTier3InflectionOutcome(
-        promoted: List<Tier3Suggestion>,
-        firedCorrections: List<Tier3Inflection.Outcome>,
-        continuations: List<Suggestion>,
-        extras: List<Suggestion>
-    ) {
-        if (promoted.isEmpty()) {
-            return
-        }
-        val merged = SuggestionMerger.merge(continuations, promoted, config.maxSuggestions, CASUS_DISPLACEMENT_WEIGHT)
-        val content = merged + extras.filter { extra -> merged.none { it.word == extra.word } }
-        lastLlmOnlySurfaces = Tier3OriginMarking.llmOnlyWords(continuations, promoted)
-        for (correction in firedCorrections) {
-            lastLlmCorrections = lastLlmCorrections + (correction.corrected.lowercase() to correction.original)
-        }
-        diag("AdaptKeySuggest") {
-            "tier3Inflection: promoted=[" + promoted.joinToString(",") { it.word } + "]" +
-                " merged=[" + merged.joinToString(",") { it.word } + "]"
-        }
-        controller.update("", content, null)
-        showSuggestionsAndScheduleResort()
-    }
-        /**
      * D-137 / D-410: a typed time (`14:30`) is essentially always followed by a fixed word in a language
      * that has one ("Uhr" in German - see [de.froehlichmedia.adaptkey.language.LanguageRules.
      * timeSuggestionWord]) - offered with a deliberately maximal score, same reasoning as D-122's split
@@ -10837,10 +10364,8 @@ class AdaptKeyService : InputMethodService() {
             return false
         }
         handler.removeCallbacks(resortRunnable)
-        lastTier3Result = Tier3Result.EMPTY
-        lastLlmOnlySurfaces = emptySet()
         lastLlmCorrections = emptyMap()
-        lastCapProposal = null
+        nextWords = null
         controller.clear()
         controller.update("", listOf(Suggestion(word, MAX_PRIORITY_SUGGESTION_SCORE)), null)
         showSuggestions()
@@ -10860,10 +10385,8 @@ class AdaptKeyService : InputMethodService() {
     private fun showSpeedUnitSuggestion(textBeforeCursor: CharSequence): Boolean {
         val suffix = SpeedUnitCompletion.suffixAfterSlash(textBeforeCursor) ?: return false
         handler.removeCallbacks(resortRunnable)
-        lastTier3Result = Tier3Result.EMPTY
-        lastLlmOnlySurfaces = emptySet()
         lastLlmCorrections = emptyMap()
-        lastCapProposal = null
+        nextWords = null
         controller.clear()
         controller.update("", listOf(Suggestion(suffix, MAX_PRIORITY_SUGGESTION_SCORE)), null)
         showSuggestions()
@@ -11304,7 +10827,6 @@ class AdaptKeyService : InputMethodService() {
         } else {
             promoteOrCountPending(word, context, contextContext, categoryHint)
         }
-        dispatchFamilyLearning(word, outcome)
         // D-246: shift the two-word trigram context in lockstep, oldest value first.
         previousPreviousWord = previousWord
         previousWord = word
@@ -11404,69 +10926,6 @@ class AdaptKeyService : InputMethodService() {
             return false
         }
         return tags.none { it == PartOfSpeech.NOUN || it == PartOfSpeech.PROPER_NOUN }
-    }
-    
-    /**
-     * D-404 (with-LLM path): dispatches the family-learning task for [word] on [tier3Executor] when a real
-     * tier-3 backend is present and this call genuinely wrote something ([LearnOutcome.LEARNED]/
-     * [LearnOutcome.PROMOTED]) - "with LLM, always learn the whole family" (as opposed to the non-LLM path's
-     * purely conservative, lookup-only linking already applied via [DictionaryStore.learn]'s own
-     * `categoryHint`). A no-op with the inert [NoopTier3Provider] ([llamaProvider] is only non-null once a
-     * real backend has actually been built - see [loadTier3ProviderAsync]) or when [outcome] made no write
-     * ([LearnOutcome.SKIPPED]/[LearnOutcome.PENDING] - nothing yet worth enriching).
-     * 
-     * [dictionaryStore]/[llamaProvider] are captured here on the calling (main) thread before dispatching, so
-     * the background task never reads either reassignable field directly once queued - mirrors
-     * `refreshSuggestions()`'s own orchestrator-capture pattern (a later language switch or model
-     * removal must not make an in-flight background task write into the wrong store or crash on a closed
-     * one). [Tier3Provider.predictFamily] is synchronous and heavy, like [Tier3Provider.predict] itself, so
-     * it must never run on this (the IME's) calling thread. D-606: [LearnOutcome.PROMOTED_CAPS_CONFIRM]
-     * qualifies too - it is a [PROMOTED] with a chip on top, not a different write.
-     * 
-     * @param word the word just learned (its own canonical casing)
-     * @param outcome this call's own [learnWord]/[learnWordStrong] outcome
-     */
-    private fun dispatchFamilyLearning(word: String, outcome: LearnOutcome) {
-        // D-606: PROMOTED_CAPS_CONFIRM wrote the same entry a PROMOTED one did, so its family-learning
-        // eligibility is identical.
-        if (outcome != LearnOutcome.LEARNED &&
-            outcome != LearnOutcome.PROMOTED &&
-            outcome != LearnOutcome.PROMOTED_CAPS_CONFIRM
-        ) {
-            return
-        }
-        val provider = llamaProvider ?: return
-        val store = dictionaryStore
-        // D-641 finding 5: same crash guard as every other generation path.
-        if (llmGenerationSuspended) {
-            diag("AdaptKeySuggest") { "tier3FamilyLearning: skip crashGuard" }
-            return
-        }
-        tier3Executor.execute {
-            noteGenerationAttempt()
-            val result = runCatching { provider.predictFamily(Tier3FamilyRequest(word)) }
-            if (result.isFailure) {
-                noteGenerationCompleted(success = false)
-                diag("AdaptKeySuggest") {
-                    "tier3FamilyLearning: generation failed " +
-                        (result.exceptionOrNull()?.let { it.javaClass.simpleName + ": " + it.message } ?: "unknown")
-                }
-                return@execute
-            }
-            noteGenerationCompleted(success = true)
-            val family = result.getOrNull()!!
-            if (!store.isThreadSafe) {
-                // The bootstrap store: applied right here, exactly as before the writer existed.
-                Tier3FamilyApplier.apply(store, family)
-                return@execute
-            }
-            // On the writer, so it lands after the learn that triggered it - as a background write: the
-            // main thread never waited for a family apply, so commits do not wait for it now either. Keyed
-            // by every form it writes, so a decision about one of them still waits for it.
-            dictionaryWriter.submit(listOf(word) + family.family, background = true) {
-                store.inWriteTransaction { Tier3FamilyApplier.apply(store, family) }
-            }
-        }
     }
     
     /**
@@ -11714,52 +11173,10 @@ class AdaptKeyService : InputMethodService() {
         val categoryHint = if (word.first().isUpperCase() && !tokenSentenceStart) PartOfSpeech.NOUN else null
         queueDictionaryWrite(word) { it.learn(word, context, contextContext, categoryHint = categoryHint) }
         PendingLearnStore.clear(this, word)
-        dispatchFamilyLearning(word, LearnOutcome.LEARNED)
         previousPreviousWord = previousWord
         previousWord = word
         rememberForBackspaceUnlearn(LearnRecord(word, context, contextContext, LearnOutcome.LEARNED))
         return true
-    }
-    
-    /**
-     * §9 adaptive learning: when the committed word was a confident tier-3 suggestion the tier-1 n-gram
-     * did not know, reinforce it in the active dictionary so the n-gram improves and the mini-LLM is
-     * needed less over time. Inert with the no-op backend ([tier3Result] is then empty, so no signal
-     * fires); when it fires it is an extra reinforcement on top of the normal commit-time [learnWord].
-     * 
-     * @param committedWord the finally committed word
-     * @param tier3Result the tier-3 result shown for this token
-     * @param contextWord the previous word at commit time (n-gram context for the reinforcement)
-     * @param tier1KnewWord whether the tier-1 n-gram already knew the word before the commit
-     */
-    private fun reinforceFromTier3(
-        committedWord: String,
-        tier3Result: Tier3Result,
-        contextWord: String?,
-        tier1KnewWord: Boolean
-    ) {
-        // D-669: the incognito shield - the LLM stays active in a flagged field (inference only), but
-        // its extra reinforcement is a learning write like any other.
-        if (learningSuppressed) {
-            return
-        }
-        val signal = AdaptiveLearning.learningSignal(committedWord, tier3Result, tier1KnewWord) ?: return
-        // D-494: the cross-language shield applies to this extra reinforcement too - an English term the
-        // mini-LLM suggested confidently must not bypass into the active language's learned store through
-        // the one path that never ran the ordinary learnWord() guards.
-        // D-494 follow-up (review D-496, §515): the ordinary commit path runs learnWord(finalWord) immediately
-        // before this call for the same word, so reuse that verdict instead of re-running the full scan
-        // (see the cache fields' own comment).
-        val knownElsewhere = if (knownElsewhereVerdictToken == signal) {
-            knownElsewhereVerdict
-        } else {
-            knownInOtherLanguage(signal)
-        }
-        if (knownElsewhere || isContactOnlyName(signal)) return
-        // D-494/D-496 guard kept from main; the write moves to the dictionary writer (PR 33). The
-        // contact-name context filter resolves here on the main thread, before the lambda leaves it.
-        val context = learningContext(contextWord)
-        queueDictionaryWrite(signal) { it.learn(signal, context) }
     }
     
     /**
@@ -12983,17 +12400,14 @@ class AdaptKeyService : InputMethodService() {
     
     companion object {
         
-        // D-654 round 10, the release decision (2026-12-17): the LLM-casus topic is postponed to a
-        // more powerful AI later. The whole LLM usage is HARD-OFF for the coming release -
-        // hardcoded, deliberately NOT a setting: the provider never builds (the gate at the top of
-        // [loadTier3ProviderAsync]), llamaProvider stays null, and every consumer (the composing
-        // refine, the word-end walk, the next-word path) runs inert on its existing null gate - the
-        // release behaves exactly like the long-tested no-model state. The Qwen/llama code, the JNI
-        // engine and the model screens all stay in the tree untouched (no removal, no migration
-        // coding); the legacy SmolLM sweep (reconcileLegacyModelFiles) stays ACTIVE - it deletes
-        // dead SmolLM files regardless of this gate. The later round that re-enables the LLM flips
-        // this one constant.
-        private const val LLM_USAGE_HARD_OFF = true
+        /** D-694: so long the caret has to rest in a word before the mini-LLM is asked. */
+        private const val CASUS_REST_MS = 250L
+        
+        /** D-694: after a jump into a word more text has to be read, and the answer still helps while typing on. */
+        private const val CASUS_LIMIT_WHILE_TYPING_MS = 1500
+        
+        /** D-694: how soon to look again whether the finger has left the bar. */
+        private const val CASUS_RETRY_MS = 100L
         
         // D-669-followup: the deactivation close's visible beat - long enough for the extra row button's
         // un-pressed background to register before the 180 ms slide-away starts (one and a half of the
@@ -13149,10 +12563,6 @@ class AdaptKeyService : InputMethodService() {
         // covers "typed a fragment, hit Enter by accident a few times while reaching for Backspace instead".
         private const val RECENT_LEARN_HISTORY_SIZE = 5
         
-        // D-404: bumped only if the family-reprocessing algorithm/prompt changes meaningfully enough to be
-        // worth re-running against every already-processed store - see maybeReprocessFamiliesAsync().
-        private const val FAMILY_REPROCESS_VERSION = 1
-        
         // D-177: converts AdaptSettings.pendingBlacklistExpiryDays (whole days) to milliseconds.
         private const val DAY_MILLIS = 24 * 60 * 60 * 1000L
         
@@ -13192,11 +12602,6 @@ class AdaptKeyService : InputMethodService() {
         // sorts first, without using an extreme value (Double.MAX_VALUE) that could risk odd behaviour in
         // any future score arithmetic.
         private const val MAX_PRIORITY_SUGGESTION_SCORE = 1_000_000_000.0
-        
-        /** D-654 round 4: the casus displacement weight (the compose path's tier3Weight 1.25
-        * precedent, the device round 7): the fired corrections' promoted forms ride above the
-        * ordinary window's normalised maximum in [SuggestionMerger.merge]. */
-        private const val CASUS_DISPLACEMENT_WEIGHT = 1.25
         
         // D-137: how far back to look for a trailing typed time - long enough for "14:30" plus a
         // reasonable amount of trailing punctuation/whitespace, short enough to stay a cheap read.

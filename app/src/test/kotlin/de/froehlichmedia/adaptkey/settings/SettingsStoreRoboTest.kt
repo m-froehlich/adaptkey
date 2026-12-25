@@ -7,7 +7,6 @@ import androidx.preference.PreferenceManager
 import de.froehlichmedia.adaptkey.keyboard.ApostropheKeyMode
 import de.froehlichmedia.adaptkey.keyboard.CombinedKeyMode
 import de.froehlichmedia.adaptkey.keyboard.KeyboardHeightPreset
-import de.froehlichmedia.adaptkey.prediction.LlmActivationThreshold
 import de.froehlichmedia.adaptkey.theme.KeyboardSkin
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -31,7 +30,7 @@ class SettingsStoreRoboTest {
     fun defaultsResolveWhenNothingStored() {
         val context = RuntimeEnvironment.getApplication()
         val settings = SettingsStore.load(context)
-        assertEquals(LlmActivationThreshold.DEFAULT, settings.llmActivationThreshold)
+        assertEquals(true, settings.llmEnabled)
         assertEquals(true, settings.commaLineNotSentenceStart)
         assertEquals(false, settings.contactNamesEnabled)
     }
@@ -80,16 +79,32 @@ class SettingsStoreRoboTest {
     }
     
     @Test
+    fun onlyAStoredThresholdOffSwitchesTheLlmOff() {
+        val context = RuntimeEnvironment.getApplication()
+        val prefs = PreferenceManager.getDefaultSharedPreferences(context)
+        for ((threshold, enabled) in listOf("disabled" to false, "low" to true)) {
+            prefs.edit().clear().putString(SettingsStore.KEY_LEGACY_LLM_THRESHOLD, threshold)
+                .putBoolean(SettingsStore.KEY_LEGACY_LLM_NEXTWORD, false).commit()
+            assertEquals(enabled, SettingsStore.load(context).llmEnabled)
+            assertEquals(setOf(SettingsStore.KEY_LLM_ENABLED), prefs.all.keys.filter { "llm" in it }.toSet())
+            assertEquals(enabled, SettingsStore.load(context).llmEnabled)
+        }
+        // An old backup must not override what the user has chosen since.
+        prefs.edit().clear().putBoolean(SettingsStore.KEY_LLM_ENABLED, true).putString(SettingsStore.KEY_LEGACY_LLM_THRESHOLD, "disabled").commit()
+        assertEquals(true, SettingsStore.load(context).llmEnabled)
+    }
+    
+    @Test
     fun storedValuesAreReadAndClamped() {
         val context = RuntimeEnvironment.getApplication()
         PreferenceManager.getDefaultSharedPreferences(context).edit()
-            .putString(SettingsStore.KEY_LLM_THRESHOLD, "high")
+            .putBoolean(SettingsStore.KEY_LLM_ENABLED, false)
             .putInt(SettingsStore.KEY_MAX_SUGGESTIONS, 99) // out of range -> clamped
             .putBoolean(SettingsStore.KEY_COMMA_LINE_NOT_SENTENCE_START, false)
             .commit()
         
         val settings = SettingsStore.load(context)
-        assertEquals(LlmActivationThreshold.HIGH, settings.llmActivationThreshold)
+        assertEquals(false, settings.llmEnabled)
         assertEquals(SettingsMapper.MAX_MAX_SUGGESTIONS, settings.suggestionConfig.maxSuggestions)
         assertEquals(false, settings.commaLineNotSentenceStart)
     }

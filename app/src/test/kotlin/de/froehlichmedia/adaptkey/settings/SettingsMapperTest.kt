@@ -14,7 +14,6 @@ import de.froehlichmedia.adaptkey.keyboard.CombinedKeyMode
 import de.froehlichmedia.adaptkey.keyboard.KeyProportions
 import de.froehlichmedia.adaptkey.keyboard.KeyboardHeightPreset
 import de.froehlichmedia.adaptkey.keyboard.KeyboardLayout
-import de.froehlichmedia.adaptkey.prediction.LlmActivationThreshold
 import de.froehlichmedia.adaptkey.suggestion.SuggestionConfig
 import de.froehlichmedia.adaptkey.theme.KeyboardSkin
 import org.junit.jupiter.api.Assertions.assertEquals
@@ -38,18 +37,7 @@ class SettingsMapperTest {
         assertEquals(KeyboardLayout.DEFAULT_LETTER_HINTS, resolved.letterHints)
         assertEquals(AdaptSettings.DEFAULT_SHIFT_GRACE_WINDOW_MS, resolved.shiftGraceWindowMs)
         assertTrue(resolved.commaLineNotSentenceStart)
-        assertEquals(LlmActivationThreshold.DEFAULT, resolved.llmActivationThreshold)
-    }
-    
-    @Test
-    fun `the C-06 threshold resolves from the stored key`() {
-        assertEquals(LlmActivationThreshold.HIGH, SettingsMapper.toAdaptSettings(RawSettings(llmThresholdKey = "high")).llmActivationThreshold)
-        assertEquals(LlmActivationThreshold.LOW, SettingsMapper.toLlmActivationThreshold(RawSettings(llmThresholdKey = "low")))
-    }
-    
-    @Test
-    fun `an unknown C-06 threshold key falls back to the default`() {
-        assertEquals(LlmActivationThreshold.DEFAULT, SettingsMapper.toLlmActivationThreshold(RawSettings(llmThresholdKey = "bogus")))
+        assertTrue(resolved.llmEnabled)
     }
     
     @Test
@@ -158,13 +146,6 @@ class SettingsMapperTest {
         assertTrue(SettingsMapper.toSuggestionConfig(RawSettings(showVerbatimChip = true)).showVerbatimChip)
         assertFalse(SettingsMapper.toSuggestionConfig(RawSettings(showVerbatimChip = false)).showVerbatimChip)
         assertTrue(SettingsMapper.toSuggestionConfig(RawSettings()).showVerbatimChip)
-    }
-    
-    @Test
-    fun `D-641 M2 llmNextWordSuggestions passes through unchanged and defaults to on`() {
-        assertTrue(SettingsMapper.toAdaptSettings(RawSettings(llmNextWordSuggestions = true)).llmNextWordSuggestions)
-        assertFalse(SettingsMapper.toAdaptSettings(RawSettings(llmNextWordSuggestions = false)).llmNextWordSuggestions)
-        assertTrue(SettingsMapper.toAdaptSettings(RawSettings()).llmNextWordSuggestions)
     }
     
     @Test

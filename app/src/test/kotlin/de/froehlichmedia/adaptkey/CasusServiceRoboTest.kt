@@ -1,0 +1,282 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Froehlich Media
+
+package de.froehlichmedia.adaptkey
+
+import android.inputmethodservice.InputMethodService
+import android.os.Looper
+import android.text.Selection
+import android.view.View
+import android.view.inputmethod.BaseInputConnection
+import android.view.inputmethod.ExtractedText
+import android.view.inputmethod.ExtractedTextRequest
+import android.view.inputmethod.SurroundingText
+import de.froehlichmedia.adaptkey.dictionary.InMemoryDictionaryStore
+import de.froehlichmedia.adaptkey.dictionary.PartOfSpeech
+import de.froehlichmedia.adaptkey.dictionary.WordEntry
+import de.froehlichmedia.adaptkey.emoji.EmojiDatasetLoader
+import de.froehlichmedia.adaptkey.keyboard.AdaptKeyboardView
+import de.froehlichmedia.adaptkey.keyboard.Key
+import de.froehlichmedia.adaptkey.keyboard.KeyCode
+import de.froehlichmedia.adaptkey.language.Language
+import de.froehlichmedia.adaptkey.prediction.llama.LlamaNwpEngine
+import de.froehlichmedia.adaptkey.prediction.llama.LlmSession
+import de.froehlichmedia.adaptkey.suggestion.SuggestionController
+import de.froehlichmedia.adaptkey.touch.AmbiguityResult
+import de.froehlichmedia.adaptkey.touch.TapAmbiguity
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertSame
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.Robolectric
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.Shadows.shadowOf
+import org.robolectric.annotation.Config
+import java.io.File
+import java.time.Duration
+import java.util.concurrent.ExecutorService
+
+/**
+ * D-694: the way from the typed text through the mini-LLM into the suggestion bar, in the real service. The model is played by
+ * a stand-in that always prefers the forms in [preferred]; executors and the main looper are drained explicitly.
+ */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34])
+class CasusServiceRoboTest {
+    
+    private class FakeNative : LlamaNwpEngine.Native {
+        
+        var preferred = setOf("Männern", "Kindern", "neuen")
+        val asked = ArrayList<String>()
+        var cancelled = 0
+        
+        override fun loadModel(path: String, nCtx: Int, nThreads: Int): Boolean = true
+        
+        override fun scoreForms(text: String, forms: List<String>, budgetMs: Int, request: Int): FloatArray {
+            asked.add("$text|${forms.first()}")
+            return floatArrayOf(LlamaNwpEngine.STATUS_OK) + forms.map { if (it in preferred) 0f else -5f }
+        }
+        
+        override fun cancelScoring(request: Int) {
+            cancelled++
+        }
+        
+        override fun getCpuVariant(): String = "test"
+        
+        override fun close() = Unit
+    }
+    
+    /** Tells its text with positions, as a real text field does; without them no word can be tapped into. */
+    private class Editor : BaseInputConnection(View(RuntimeEnvironment.getApplication()), true) {
+        
+        override fun getSurroundingText(before: Int, after: Int, flags: Int): SurroundingText {
+            val start = Selection.getSelectionStart(editable)
+            val end = Selection.getSelectionEnd(editable)
+            val from = (start - before).coerceAtLeast(0)
+            return SurroundingText(editable!!.substring(from, (end + after).coerceAtMost(editable!!.length)), start - from, end - from, from)
+        }
+        
+        override fun getExtractedText(request: ExtractedTextRequest?, flags: Int): ExtractedText = ExtractedText().apply {
+            text = editable.toString()
+            selectionStart = Selection.getSelectionStart(editable)
+            selectionEnd = Selection.getSelectionEnd(editable)
+        }
+    }
+    
+    private val native = FakeNative()
+    private lateinit var service: AdaptKeyService
+    private lateinit var connection: BaseInputConnection
+    
+    @Before
+    fun setUp() {
+        // Deliberately without create(), see GlideReleaseRoboTest.
+        service = Robolectric.buildService(AdaptKeyService::class.java).get()
+        val store = InMemoryDictionaryStore()
+        store.importForms(listOf("../dictionaries/de/forms.tsv", "dictionaries/de/forms.tsv").map(::File).first { it.isFile }.reader())
+        for (word in listOf("mit", "den", "dem", "Kind", "Kinder", "Hund", "und", "neue", "wir", "gehen")) {
+            store.putWord(WordEntry(word, 1000L))
+        }
+        store.putWord(WordEntry("prüf", 1000L, setOf(PartOfSpeech.NOUN)))
+        store.putWord(WordEntry("deswegen", 1000L, setOf(PartOfSpeech.OTHER)))
+        repeat(4) { store.learn("Testpaket", null, categoryHint = PartOfSpeech.NOUN) }
+        store.putBigram("den", "Kind", 30L)
+        store.putBigram("den", "Hund", 20L)
+        store.putBigram("den", "und", 10L)
+        inject(AdaptKeyService::class.java, "languageProfiles", emptyMap<Any, Any>())
+        inject(AdaptKeyService::class.java, "emojiDataset", EmojiDatasetLoader.load(service))
+        inject(AdaptKeyService::class.java, "activeLanguage", Language.GERMAN)
+        inject(AdaptKeyService::class.java, "llmSession", LlmSession(LlamaNwpEngine.create(native), { "/model.gguf" }, { 0L }))
+        call("installStores", mapOf(Language.ENGLISH to InMemoryDictionaryStore(), Language.GERMAN to store))
+        val root = service.onCreateInputView()
+        root.measure(
+            View.MeasureSpec.makeMeasureSpec(1080, View.MeasureSpec.EXACTLY),
+            View.MeasureSpec.makeMeasureSpec(1200, View.MeasureSpec.AT_MOST)
+        )
+        root.layout(0, 0, root.measuredWidth, root.measuredHeight)
+        connection = Editor()
+        inject(InputMethodService::class.java, "mStartedInputConnection", connection)
+        inject(AdaptKeyService::class.java, "llmModelStamp", 1L)
+        inject(AdaptKeyService::class.java, "activeLanguage", Language.GERMAN)
+    }
+    
+    private fun field(name: String): Any? = AdaptKeyService::class.java.getDeclaredField(name).apply { isAccessible = true }.get(service)
+    
+    private fun inject(owner: Class<*>, name: String, value: Any) {
+        owner.getDeclaredField(name).apply { isAccessible = true }.set(service, value)
+    }
+    
+    private fun call(name: String, vararg args: Any) {
+        AdaptKeyService::class.java.declaredMethods.single { it.name == name && it.parameterCount == args.size }
+            .apply { isAccessible = true }
+            .invoke(service, *args)
+    }
+    
+    private fun settle() {
+        repeat(4) {
+            for (executor in listOf("suggestExecutor", "expensiveSuggestionExecutor", "llmExecutor")) {
+                (field(executor) as ExecutorService).submit {}.get()
+            }
+            shadowOf(Looper.getMainLooper()).idle()
+        }
+    }
+    
+    private fun type(text: String) {
+        for (char in text) {
+            val key = if (char == ' ') Key(" ", KeyCode.SPACE) else Key(char.toString(), KeyCode.CHAR, char)
+            call("handleKey", key, 0f, 0f, AmbiguityResult(TapAmbiguity.NONE), 1.0)
+            // The editor reports every caret position back, also those of our own commits.
+            val caret = connection.editable!!.length
+            service.onUpdateSelection(0, 0, caret, caret, -1, -1)
+        }
+        settle()
+    }
+    
+    private fun bar(): List<SuggestionController.DisplayItem> {
+        val controller = field("controller") as SuggestionController
+        @Suppress("UNCHECKED_CAST")
+        val changes = field("lastLlmCorrections") as Map<String, String>
+        return de.froehlichmedia.adaptkey.prediction.Tier3OriginMarking.marked(controller.displayed(), changes)
+    }
+    
+    @Test
+    fun `next words appear in the right form, with the changed letters marked`() {
+        type("wir gehen mit den ")
+        assertEquals(listOf("Kindern", "Hunden", "und"), bar().map { it.word })
+        assertEquals(listOf(4, 4, -1), bar().map { it.llmDiffStart })
+        assertTrue(native.asked.any { it.startsWith("\nwir gehen mit den|") || it.startsWith("\nWir gehen mit den|") })
+    }
+    
+    @Test
+    fun `completions of the next word use the same answer without another question`() {
+        type("wir gehen mit den ")
+        val asked = native.asked.size
+        type("ki")
+        assertEquals(asked, native.asked.size)
+        assertEquals(listOf("Kindern"), bar().map { it.word }.filter { it.startsWith("Kind") })
+    }
+    
+    @Test
+    fun `a learned noun appears in the right form, an unknown small word stays`() {
+        type("wir gehen mit den ")
+        type("testp")
+        assertEquals(listOf("Testpaketen"), bar().map { it.word }.filter { it.startsWith("Test") })
+        type(" den ")
+        type("desw")
+        assertEquals(listOf("deswegen"), bar().map { it.word }.filter { it.lowercase().startsWith("desw") })
+    }
+    
+    @Test
+    fun `a compound typed four times is offered in the right form`() {
+        // This tiny dictionary would split the word in two.
+        val settings = field("settings") as de.froehlichmedia.adaptkey.settings.AdaptSettings
+        inject(AdaptKeyService::class.java, "settings", settings.copy(autoSplitMode = de.froehlichmedia.adaptkey.dictionary.AutoSplitMode.OFF))
+        val learned = (1..4).map {
+            type("wir gehen mit dem Prüfhund und ")
+            (field("dictionaryStore") as de.froehlichmedia.adaptkey.dictionary.DictionaryStore).learnedCasingOf("Prüfhund")
+        }
+        assertEquals(listOf(null, null, null, "Prüfhund"), learned)
+        type("wir gehen mit den ")
+        type("Prüfh")
+        assertEquals(listOf("Prüfhunden"), bar().map { it.word }.filter { it.startsWith("Prüf") })
+    }
+    
+    @Test
+    fun `without the switch nothing is asked and nothing changes`() {
+        val settings = field("settings") as de.froehlichmedia.adaptkey.settings.AdaptSettings
+        inject(AdaptKeyService::class.java, "settings", settings.copy(llmEnabled = false))
+        type("wir gehen mit den ")
+        assertEquals(emptyList<String>(), native.asked)
+        assertEquals(listOf("Kind", "Hund", "und"), bar().map { it.word })
+    }
+    
+    @Test
+    fun `the caret passing through words asks nothing until it rests`() {
+        type("wir gehen mit den kinder ")
+        val asked = native.asked.size
+        for (caret in listOf(20, 19, 15, 12, 7, 6)) {
+            connection.setSelection(caret, caret)
+            service.onUpdateSelection(0, 0, caret, caret, -1, -1)
+            settle()
+            shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(200))
+            settle()
+        }
+        assertEquals("the word under the caret is taken up at every stop", "gehen", (field("composing") as CharSequence).toString())
+        assertEquals(asked, native.asked.size)
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(300))
+        settle()
+        assertEquals(asked + 1, native.asked.size)
+        assertTrue(native.asked.last(), native.asked.last().startsWith("\nwir|"))
+    }
+    
+    @Test
+    fun `a tap into a word asks once and typing on keeps the answer`() {
+        type("wir gehen mit den kinder ")
+        val asked = native.asked.size
+        connection.setSelection(21, 21)
+        service.onUpdateSelection(0, 0, 21, 21, -1, -1)
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(1000))
+        settle()
+        assertEquals(asked + 1, native.asked.size)
+        assertTrue(native.asked.last(), native.asked.last().startsWith("\nwir gehen mit den|"))
+        assertEquals(listOf("Kindern"), bar().map { it.word }.filter { it.startsWith("Kind") })
+    }
+    
+    @Test
+    fun `the answer changes the words in the bar without another search`() {
+        type("wir gehen mit den kin ")
+        connection.setSelection(21, 21)
+        service.onUpdateSelection(0, 0, 21, 21, -1, -1)
+        // Both searches, the quick and the thorough one, are done; the caret has not rested long enough for a question yet.
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(330))
+        settle()
+        val searched = checkNotNull(field("typedWords"))
+        assertEquals(listOf("Kind", "Kinder"), bar().map { it.word }.filter { it.startsWith("Kind") }.sorted())
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(100))
+        settle()
+        assertEquals(listOf("Kindern"), bar().map { it.word }.filter { it.startsWith("Kind") })
+        assertSame(searched, field("typedWords"))
+    }
+    
+    @Test
+    fun `lifting the finger after the cursor gesture takes up the word and asks at once`() {
+        type("wir gehen mit den kinder ")
+        val asked = native.asked.size
+        val gesture = (field("keyboardView") as AdaptKeyboardView).onCursorControlListener!!
+        gesture.onCursorControlArmed()
+        for (caret in listOf(23, 22, 21)) {
+            connection.setSelection(caret, caret)
+            service.onUpdateSelection(0, 0, caret, caret, -1, -1)
+            shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(400))
+        }
+        settle()
+        assertEquals(asked, native.asked.size)
+        gesture.onCursorControlEnded()
+        settle()
+        assertEquals("kinder", (field("composing") as CharSequence).toString())
+        assertEquals(asked + 1, native.asked.size)
+        assertTrue("suggestions are back", bar().isNotEmpty())
+    }
+}

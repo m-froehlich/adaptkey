@@ -250,14 +250,6 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
      * covers both directions (an inflected form's own row finds its base; a base form's own row is found
      * *by* the inflected form's row when that one runs its own check), so no separate reverse sweep is
      * needed here the way [linkLemma] needs one for a single freshly-learned word.
-     *
-     * D-404's with-LLM extension deliberately does *not* hook in here: this migration runs synchronously
-     * inside [init], which every store open goes through, so it must stay fast - heavy LLM inference has no
-     * place in it. Instead, [de.froehlichmedia.adaptkey.AdaptKeyService]'s own `maybeReprocessFamiliesAsync()`
-     * covers "a tier-3 model is already installed at migration time" too: [familyReprocessVersion] starts at
-     * 0 regardless of when the backend first became available, so the very first time a real backend is
-     * built after this migration ran - on this store open or any later one - the same backfill pass this
-     * conservative migration's own "LLM newly installed" trigger uses runs there instead, off-thread.
      */
     private fun ensureLearnedLemmaColumn(database: SQLiteDatabase) {
         val hasColumn = database.rawQuery("PRAGMA table_info($TABLE_LEARNED)", null).use { cursor ->
@@ -537,24 +529,24 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
         return builder.build()
     }
     
-    private fun lexemesByStem(stems: Set<String>): List<LexemeRow> {
+    private fun readLexemes(query: String, arguments: Array<String>): List<LexemeRow> {
         val result = ArrayList<LexemeRow>()
-        // SQLite allows 999 arguments per statement; a word of ordinary length has a handful of possible stems.
-        stems.chunked(MAX_SQL_ARGUMENTS).forEach { part ->
-            db.rawQuery(
-                "SELECT stem, pattern, pos, features, rank FROM $TABLE_LEXEMES WHERE stemkey IN (${part.joinToString(",") { "?" }})",
-                part.toTypedArray()
-            ).use { cursor ->
-                while (cursor.moveToNext()) {
-                    result.add(
-                        LexemeRow(
-                            cursor.getString(0), cursor.getInt(1), cursor.getString(2), cursor.getString(3), cursor.getInt(4)
-                        )
-                    )
-                }
+        db.rawQuery(query, arguments).use { cursor ->
+            while (cursor.moveToNext()) {
+                result.add(LexemeRow(cursor.getString(0), cursor.getInt(1), cursor.getString(2), cursor.getString(3), cursor.getInt(4)))
             }
         }
         return result
+    }
+    
+    private fun lexemesByStem(stems: Set<String>): List<LexemeRow> {
+        // SQLite allows 999 arguments per statement; a word of ordinary length has a handful of possible stems.
+        return stems.chunked(MAX_SQL_ARGUMENTS).flatMap { part ->
+            readLexemes(
+                "SELECT stem, pattern, pos, features, rank FROM $TABLE_LEXEMES WHERE stemkey IN (${part.joinToString(",") { "?" }})",
+                part.toTypedArray()
+            )
+        }
     }
     
     override fun readingsOf(word: String): WordFormsResult = withForms { patterns ->
@@ -562,7 +554,16 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
         if (readings.isEmpty()) WordFormsResult.UnknownWord else WordFormsResult.Found(readings)
     }
     
+    /** @return D-693: whether the dictionary has a complete form layer, which only the revised packs of D-688 have */
+    fun hasWordForms(): Boolean = meta(META_KEY_FORMS_COMPLETE) != null
+    
     override fun formsOf(lexeme: Lexeme): List<WordForm> = formPatterns()?.formsOf(lexeme) ?: emptyList()
+    
+    override fun lexemes(partOfSpeech: String, limit: Int): List<Lexeme> {
+        val patterns = formPatterns() ?: return emptyList()
+        val query = "SELECT stem, pattern, pos, features, rank FROM $TABLE_LEXEMES WHERE pos = ? ORDER BY rank LIMIT $limit"
+        return readLexemes(query, arrayOf(partOfSpeech)).mapNotNull(patterns::lexemeOf)
+    }
     
     override fun forms(word: String, features: Set<String>): WordFormsResult = withForms { patterns ->
         patterns.forms(word, features, ::lexemesByStem)
@@ -815,35 +816,6 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
     fun setBigramCleanupVersion(version: Int) {
         val values = ContentValues().apply {
             put("key", META_KEY_BIGRAM_CLEANUP_VERSION)
-            put("value", version.toString())
-        }
-        db.insertWithOnConflict(TABLE_META, null, values, SQLiteDatabase.CONFLICT_REPLACE)
-    }
-    
-    /**
-     * D-404: the with-LLM family-reprocessing version last applied to this store, or 0 if never run -
-     * mirrors [bundledContentVersion]'s own versioning scheme, but for
-     * [de.froehlichmedia.adaptkey.AdaptKeyService]'s own `maybeReprocessFamiliesAsync()` backfill pass
-     * instead of a bundled reseed. "0" covers both a store that predates D-404 entirely and one where a
-     * tier-3 model has simply never been installed yet - either way, the pass has genuinely never run.
-     *
-     * @return the recorded version, or 0 if none is recorded yet
-     */
-    fun familyReprocessVersion(): Int {
-        db.rawQuery("SELECT value FROM $TABLE_META WHERE key = ?", arrayOf(META_KEY_FAMILY_REPROCESS_VERSION)).use { cursor ->
-            return if (cursor.moveToFirst()) cursor.getString(0).toIntOrNull() ?: 0 else 0
-        }
-    }
-    
-    /**
-     * Records the family-reprocessing version this store now holds, so it is not run again until the
-     * constant is bumped further.
-     *
-     * @param version the version to record
-     */
-    fun setFamilyReprocessVersion(version: Int) {
-        val values = ContentValues().apply {
-            put("key", META_KEY_FAMILY_REPROCESS_VERSION)
             put("value", version.toString())
         }
         db.insertWithOnConflict(TABLE_META, null, values, SQLiteDatabase.CONFLICT_REPLACE)
@@ -1291,7 +1263,7 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
         val frequency = (existing?.frequency ?: 0L) + frequencyDelta
         val mergedPos = (existing?.partsOfSpeech ?: emptySet()) + partsOfSpeech
         // D-641 M3: the lemma link travels with the row. A locally existing link is never overwritten -
-        // the same caution Tier3FamilyApplier applies to manual editor corrections: the local link may
+        // the same caution as with manual editor corrections: the local link may
         // be the user's own "Grundform" dropdown decision, the imported one only fills the empty.
         putWordInternal(
             TABLE_LEARNED, canonical, frequency, mergedPos,
@@ -2187,7 +2159,6 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
         private const val META_KEY_INSTALLED_PACK_VERSION = "installed_pack_version"
         private const val META_KEY_LEARNED_CLEANUP_VERSION = "learned_cleanup_version"
         private const val META_KEY_BIGRAM_CLEANUP_VERSION = "bigram_cleanup_version"
-        private const val META_KEY_FAMILY_REPROCESS_VERSION = "family_reprocess_version"
         
         // Upper bound on autocorrect candidates scanned per keystroke (bounds worst-case latency).
         private const val CANDIDATE_LIMIT = 2000

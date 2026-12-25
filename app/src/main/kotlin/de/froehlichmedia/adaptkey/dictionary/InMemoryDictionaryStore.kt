@@ -89,6 +89,11 @@ class InMemoryDictionaryStore(private val clock: () -> Long = { System.currentTi
     
     override fun formsOf(lexeme: Lexeme): List<WordForm> = formPatterns?.formsOf(lexeme) ?: emptyList()
     
+    override fun lexemes(partOfSpeech: String, limit: Int): List<Lexeme> {
+        val patterns = formPatterns ?: return emptyList()
+        return lexemes.values.flatten().filter { it.partOfSpeech == partOfSpeech }.sortedBy { it.rank }.take(limit).mapNotNull(patterns::lexemeOf)
+    }
+    
     override fun forms(word: String, features: Set<String>): WordFormsResult {
         return formPatterns?.forms(word, features, ::rowsByStem) ?: WordFormsResult.NoData
     }

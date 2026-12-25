@@ -230,12 +230,6 @@
     <string name="c10_title">Nach Komma-Zeile kein Satzanfang</string>
     <string name="c10_summary">Nach einer mit Komma endenden Zeile (z. B. Mail-Anrede) wird die nächste Zeile nicht großgeschrieben.</string>
 
-    <string name="c06_title">LLM-Schwellwert</string>
-    <string name="c06_summary">Wie bereitwillig die Mini-KI hinzugezogen wird, oder Aus zum vollständigen Deaktivieren, auch bei installiertem Modell.</string>
-    <string name="c06_threshold_disabled">Aus</string>
-    <string name="c06_threshold_low">Niedrig</string>
-    <string name="c06_threshold_medium">Mittel</string>
-    <string name="c06_threshold_high">Hoch</string>
 
     <!-- C-06 tier-3 model management (browser download + file import). -->
     <string name="c06_model_pref_title">Mini-LLM (Tier 3)</string>
@@ -511,7 +505,6 @@
     <string name="d621_tip_nextword_chip">✨ Die Leiste schlägt dein nächstes Wort vor - tippen genügt.</string>
     <string name="d622_tip_language_chip">✨ Ab jetzt %1$s - AdaptKey ist dem Sprachwechsel gefolgt. Auf der Leertaste wischen wechselt manuell.</string>
     <string name="d623_tip_glide_chip">✨ Das war Glide: aus deinem Wisch wurde „%1$s“.</string>
-    <string name="d624_tip_tier3_chip">✨ Das Mini-Sprachmodell rät jetzt mit - mehr Treffer in der Leiste.</string>
     <string name="onboarding_gestures_title">Gesten: eine Wisch genügt</string>
     <string name="onboarding_gestures_body">AdaptKey ist voller Gesten - die fünf für jeden Tag:\\n• Über die Tastatur wischen: zwischen Buchstaben und Symbolen wechseln\\n• Auf der Entfernen-Taste wischen: das ganze Wort löschen\\n• Die Leertaste halten: Cursor und Auswahl steuern\\n• Auf der Leertaste wischen: die Sprache wechseln\\n• Nach unten wischen: die Tastatur ausblenden\\n\\nMehr Gesten und Tricks stehen auf der „Was AdaptKey alles kann“-Seite (in den Einstellungen).</string>
     <string name="d626_tip_gesture_page_swipe">✨ Wisch über die Tastatur - so wechselst du zwischen Buchstaben und Symbolen.</string>
@@ -543,14 +536,21 @@
     <string name="d647_tip_case_change_chip">✨ Doppeltipp auf Umschalt kippt das getippte Wort groß/klein - auch mehrfach; Vorschläge und Gelerntes folgen.</string>
     <string name="d647_tip_reclaim_case_chip">✨ Nachträglich etwas ändern? Hol das Wort zurück und tipp zweimal auf Umschalt - es kippt groß/klein.</string>
     <string name="d641_tip_tier3_nextword_chip">✨ Amber-Chips schlägt das Mini-Sprachmodell vor - ein Tipp macht sie zu deinen eigenen.</string>
-    <string name="d641_llm_nextword_suggestions_title">Wortvorschläge durch das LLM</string>
     <string name="d641_llm_nextword_suggestions_summary">Nach einem Wort schlägt das Mini-Sprachmodell kasuspassende Fortsetzungen vor (amber). Aus bleiben die schlichten Nächste-Wort-Vorhersagen. Im Akkusparmodus pausiert das Modell von selbst.</string>
     <string name="learned_words_export_button">Als Stock-TSV exportieren</string>
     <string name="learned_words_export_done">Exportiert: %1$d Einträge.</string>
     <string name="learned_words_export_failed">Export fehlgeschlagen.</string>
+    <string name="d693_title">Wörter spenden?</string>
+    <string name="d693_message">Gelernte Wörter, die im Wörterbuch fehlen: %1$d.\n\nWenn du sie teilst, wird das Tippen für alle besser. Du wählst aus, welche; mögliche Namen sind nicht angehakt. Deine Auswahl wird auf GitHub öffentlich. Du brauchst dort ein Konto.</string>
+    <string name="d693_choose">Wörter auswählen</string>
+    <string name="d693_never">Nicht mehr fragen</string>
+    <string name="d693_public">Wird öffentlich: %1$d</string>
+    <string name="d693_copied">Kopiert: %1$d. Füge die Liste jetzt in das Formular ein.</string>
+    <string name="d693_untick">Alle abwählen</string>
     <string name="c06_model_pref_installed">Installiert</string>
     <string name="c06_model_pref_runtime_failed">Start fehlgeschlagen</string>
     <string name="c06_model_runtime_failed">Modell installiert, aber der Start ist fehlgeschlagen.</string>
+    <string name="d694_llm_too_slow">Das Mini-LLM pausiert, weil dieses Handy zu langsam antwortet. Nach einem Neustart der Tastatur versucht es sich erneut.</string>
     <string name="c06_model_import_wrong_file">Diese Datei ist kein Qwen3-GGUF-Modell. Bitte wähle die heruntergeladene Modelldatei aus (sie beginnt mit der GGUF-Formatsignatur).</string>
     <string name="c06_model_imported_freed">Modell importiert. Die alte Modelldatei wurde automatisch entfernt (%1$s freigegeben).</string>
     <string name="c06_model_legacy_hint">Eine alte Modelldatei ist installiert, doch die neue Laufzeit benötigt das Qwen3-GGUF. Lade es (~378 MB) herunter und importiere es - die alte Datei wird automatisch entfernt und der Speicher freigegeben.</string>

@@ -3,9 +3,11 @@
 
 package de.froehlichmedia.adaptkey.settings
 
+import android.content.ActivityNotFoundException
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
+import android.content.Intent
 import android.content.res.ColorStateList
 import android.net.Uri
 import android.os.Bundle
@@ -42,6 +44,7 @@ import de.froehlichmedia.adaptkey.dictionary.PartOfSpeech
 import de.froehlichmedia.adaptkey.dictionary.SqliteDictionaryStore
 import de.froehlichmedia.adaptkey.dictionary.StockRelation
 import de.froehlichmedia.adaptkey.language.ActiveLanguageStore
+import de.froehlichmedia.adaptkey.language.InstalledLanguagesStore
 import de.froehlichmedia.adaptkey.language.Language
 import java.text.Collator
 import java.util.Date
@@ -202,6 +205,8 @@ class LearnedWordsActivity : SettingsScreenActivity() {
         findViewById<Button>(R.id.learned_words_export_button).setOnClickListener {
             createTsvDocument.launch("adaptkey_learned_${language.code}.tsv")
         }
+        
+        findViewById<View>(R.id.learned_words_donation_button).setOnClickListener { askForWords() }
         
         listView.setOnItemClickListener { _, _, position, _ -> showEntryDialog(words[position]) }
         
@@ -529,6 +534,75 @@ class LearnedWordsActivity : SettingsScreenActivity() {
         adapter.addAll(words.map { displayText(it) })
         adapter.notifyDataSetChanged()
         emptyView.visibility = if (words.isEmpty()) TextView.VISIBLE else TextView.GONE
+        val shared = WordDonation.shared(this, language)
+        val asks = !WordDonation.isDeclined(this) && store.hasWordForms() && WordDonation.isWorthAsking(donationCandidates(shared), shared)
+        findViewById<View>(R.id.learned_words_donation_button).visibility = if (asks) View.VISIBLE else View.GONE
+    }
+    
+    private fun donationCandidates(shared: Set<String>): List<WordDonation.Candidate> =
+        WordDonation.candidates(words.filter { stockRelation(it) == StockRelation.NOT_IN_STOCK }, shared, language)
+    
+    /** D-693: explains what sharing words means; the words are chosen in the next step. */
+    private fun askForWords() {
+        val candidates = donationCandidates(WordDonation.shared(this, language))
+        AlertDialog.Builder(this)
+            .setTitle(R.string.d693_title)
+            .setMessage(getString(R.string.d693_message, candidates.size))
+            .setPositiveButton(R.string.d693_choose) { _, _ -> chooseWords(candidates) }
+            .setNegativeButton(R.string.k01_offer_later, null)
+            .setNeutralButton(R.string.d693_never) { _, _ ->
+                WordDonation.decline(this)
+                refresh()
+            }
+            .show()
+    }
+    
+    private fun chooseWords(candidates: List<WordDonation.Candidate>) {
+        val ticked = BooleanArray(candidates.size) { candidates[it].ticked }
+        fun title() = getString(R.string.d693_public, ticked.count { it })
+        lateinit var dialog: AlertDialog
+        fun update() {
+            dialog.setTitle(title())
+            dialog.getButton(AlertDialog.BUTTON_POSITIVE).isEnabled = ticked.any { it }
+        }
+        dialog = AlertDialog.Builder(this)
+            .setTitle(title())
+            .setMultiChoiceItems(candidates.map { it.entry.word }.toTypedArray(), ticked) { _, which, isChecked ->
+                ticked[which] = isChecked
+                update()
+            }
+            .setPositiveButton(GITHUB_GLYPH) { _, _ -> shareWords(candidates.filterIndexed { i, _ -> ticked[i] }.map { it.entry }) }
+            .setNegativeButton(android.R.string.cancel, null)
+            .setNeutralButton(R.string.d693_untick, null)
+            .show()
+        update()
+        // Set afterwards, because a button given to the builder closes the dialog.
+        dialog.getButton(AlertDialog.BUTTON_NEUTRAL).setOnClickListener {
+            ticked.indices.forEach {
+                ticked[it] = false
+                dialog.listView.setItemChecked(it, false)
+            }
+            update()
+        }
+    }
+    
+    private fun shareWords(selection: List<LearnedWordEntry>) {
+        val clipboard = getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager ?: return
+        val entries = WordDonation.fitting(selection)
+        clipboard.setPrimaryClip(ClipData.newPlainText(getString(R.string.d693_title), WordDonation.text(entries)))
+        val app = runCatching { packageManager.getPackageInfo(packageName, 0).versionName }.getOrNull().orEmpty()
+        val bundled = language in DictionaryLoader.BUNDLED_LANGUAGES
+        val dictionary = if (bundled) DictionaryLoader.BUNDLED_DICTIONARY_VERSION else InstalledLanguagesStore.installedVersion(this, language)
+        val version = "AdaptKey $app, ${language.code} $dictionary"
+        try {
+            startActivity(Intent(Intent.ACTION_VIEW, WordDonation.formAddress(language, version)))
+        } catch (_: ActivityNotFoundException) {
+            Toast.makeText(this, R.string.d280_no_browser, Toast.LENGTH_LONG).show()
+            return
+        }
+        // The mark stays until this screen is opened again, for the case that something goes wrong in the browser.
+        WordDonation.addShared(this, language, entries)
+        Toast.makeText(this, getString(R.string.d693_copied, entries.size), Toast.LENGTH_LONG).show()
     }
     
     /**
@@ -631,6 +705,9 @@ class LearnedWordsActivity : SettingsScreenActivity() {
         
         // D-692: the label of the button that switches the first letter's case.
         private const val CASE_GLYPH = "Aa"
+        
+        // D-693: short on purpose - with a longer label the dialog stacks its three buttons and cuts them off.
+        private const val GITHUB_GLYPH = "GitHub →"
         
         // D-404: how many category checkboxes share one row in the multi-select.
         private const val CATEGORY_ROW_SIZE = 3

@@ -62,14 +62,13 @@ object SettingsStore {
 
     /** D-500/C-28: the §6 auto-capitalisation switch (default on; off = nothing auto-capitalised). */
     const val KEY_AUTO_CAPITALISATION = "d500_auto_capitalisation"
-    const val KEY_LLM_THRESHOLD = "c06_llm_threshold"
-    // D-641 M2 -> D-654 M2: written as the word-end next-word requests' battery setting (default
-    // ON - the battery protection rides the battery-saver pause, not a dark launch). The D-654 M2
-    // word-end drop REMOVED those requests (the word-end bar is pure tier-1), so the setting is
-    // deliberately inert between the M2 and M3 bumps: the casus inflection (the plan's M3, the
-    // word-end LLM job this setting was written for) wires itself behind this same key. The
-    // composing-refine path answers to C-06 alone.
-    const val KEY_LLM_NEXTWORD_SUGGESTIONS = "d641_llm_nextword_suggestions"
+    
+    /** D-694: the one switch for the mini-LLM. */
+    const val KEY_LLM_ENABLED = "d694_llm_enabled"
+    
+    /** The two settings it replaced; only the "off" of the first one is taken over, see [loadLlmEnabled]. */
+    const val KEY_LEGACY_LLM_THRESHOLD = "c06_llm_threshold"
+    const val KEY_LEGACY_LLM_NEXTWORD = "d641_llm_nextword_suggestions"
     const val KEY_KEY_SOUND = "d05_key_sound"
     const val KEY_KEY_HAPTICS = "d06_key_haptics"
     const val KEY_LONGPRESS_DELAY = "d32_longpress_delay_ms"
@@ -276,8 +275,8 @@ object SettingsStore {
     /** Default stored boolean for the D-618 verbatim-chip toggle (on - S-06 stays the default affordance). */
     const val DEF_SHOW_VERBATIM_CHIP = true
     
-    /** Default stored boolean for the D-641 next-word LLM switch (the §2a call: on). */
-    const val DEF_LLM_NEXTWORD_SUGGESTIONS = true
+    /** Default of the mini-LLM switch (on); must match the XML default in settings_correction.xml. */
+    const val DEF_LLM_ENABLED = true
 
     /** Default of the legacy D-515 boolean (off = English layouts only). */
     const val DEF_LEGACY_APOSTROPHE_KEY = false
@@ -333,7 +332,6 @@ object SettingsStore {
             shiftGraceWindowMs = p.getInt(KEY_SHIFT_GRACE, DEF_SHIFT_GRACE).toLong(),
             commaLineNotSentenceStart = p.getBoolean(KEY_COMMA_LINE_NOT_SENTENCE_START, true),
         autoCapitalisation = p.getBoolean(KEY_AUTO_CAPITALISATION, DEF_AUTO_CAPITALISATION),
-            llmThresholdKey = p.getString(KEY_LLM_THRESHOLD, null),
             keySoundEnabled = p.getBoolean(KEY_KEY_SOUND, false),
             keyHapticsEnabled = p.getBoolean(KEY_KEY_HAPTICS, false),
             longPressDelayMs = p.getInt(KEY_LONGPRESS_DELAY, DEF_LONGPRESS_DELAY).toLong(),
@@ -364,7 +362,7 @@ object SettingsStore {
                 KEY_LAYOUT_FOLLOWS_EXPLICIT_LANGUAGE_SWITCH, DEF_LAYOUT_FOLLOWS_EXPLICIT_LANGUAGE_SWITCH
             ),
             showVerbatimChip = p.getBoolean(KEY_SHOW_VERBATIM_CHIP, DEF_SHOW_VERBATIM_CHIP),
-            llmNextWordSuggestions = p.getBoolean(KEY_LLM_NEXTWORD_SUGGESTIONS, DEF_LLM_NEXTWORD_SUGGESTIONS),
+            llmEnabled = loadLlmEnabled(p),
             learnedWordExpiryWindowKey = p.getString(KEY_LEARNED_WORD_EXPIRY_WINDOW, null),
             cursorControlEnabled = p.getBoolean(KEY_CURSOR_CONTROL_ENABLED, DEF_CURSOR_CONTROL_ENABLED),
             surfaceSwipeEnabled = p.getBoolean(KEY_SURFACE_SWIPE_ENABLED, DEF_SURFACE_SWIPE_ENABLED),
@@ -452,6 +450,26 @@ object SettingsStore {
         val migrated = apostropheKeyModeFromLegacy(p.getBoolean(KEY_LEGACY_APOSTROPHE_KEY, DEF_LEGACY_APOSTROPHE_KEY))
         p.edit().putString(KEY_APOSTROPHE_KEY_MODE, migrated).remove(KEY_LEGACY_APOSTROPHE_KEY).apply()
         return migrated
+    }
+    
+    /**
+     * Reads the mini-LLM switch. The two settings before it controlled mechanisms that no longer exist; a stored threshold "off"
+     * still means that the user does not want the LLM. The old keys are removed, also those of an old backup.
+     *
+     * @param p the shared default preferences
+     *
+     * @return whether the mini-LLM may be used
+     */
+    private fun loadLlmEnabled(p: SharedPreferences): Boolean {
+        val enabled = if (p.contains(KEY_LLM_ENABLED)) {
+            p.getBoolean(KEY_LLM_ENABLED, DEF_LLM_ENABLED)
+        } else {
+            p.getString(KEY_LEGACY_LLM_THRESHOLD, null) != "disabled"
+        }
+        if (p.contains(KEY_LEGACY_LLM_THRESHOLD) || p.contains(KEY_LEGACY_LLM_NEXTWORD)) {
+            p.edit().putBoolean(KEY_LLM_ENABLED, enabled).remove(KEY_LEGACY_LLM_THRESHOLD).remove(KEY_LEGACY_LLM_NEXTWORD).apply()
+        }
+        return enabled
     }
     
     private fun combinedKeyModeFromLegacy(symbolKey: Boolean): String =
@@ -676,7 +694,7 @@ object SettingsStore {
         KEY_AUTO_CAPITALISATION,
         KEY_COMMA_LINE_NOT_SENTENCE_START,
         KEY_SHIFT_GRACE,
-        KEY_LLM_THRESHOLD,
+        KEY_LLM_ENABLED,
         KEY_LONGPRESS_DELAY,
         KEY_ALT_POPUP_HYSTERESIS_DP,
         KEY_DOUBLE_TAP_DELAY,

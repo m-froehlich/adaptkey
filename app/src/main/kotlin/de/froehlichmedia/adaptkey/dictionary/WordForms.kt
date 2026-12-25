@@ -156,6 +156,13 @@ class FormPatterns private constructor(
         return result
     }
     
+    /**
+     * @param row a stored lexeme
+     *
+     * @return the lexeme, or null if its pattern does not exist
+     */
+    fun lexemeOf(row: LexemeRow): Lexeme? = if (row.pattern in 0 until starts.size - 1) lexeme(row) else null
+    
     private fun lexeme(row: LexemeRow): Lexeme {
         val first = starts[row.pattern]
         return Lexeme(

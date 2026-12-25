@@ -8,9 +8,13 @@
 # no server, no extra backends - the CPU path is all AdaptKey needs on the phones.
 #
 # The only target of our own is `adaptkey_llm`: one shared library carrying the
-# five plan functions (loadModel / close / syncContext / predictNextWords /
-# getVocabDebug) as JNI natives on LlamaJni. Static STL: this is the single native
-# library of the app, so c++_static keeps libc++_shared.so out of the APK.
+# plan functions (loadModel / close / syncContext / predictNextWords /
+# getVocabDebug / scoreForms / cancelScoring) as JNI natives on LlamaJni.
+#
+# D-694 (LLM Integration): on arm64 the CPU code of ggml is built several times, once
+# per ARM instruction level, each as a library of its own; adaptkey-llm.cpp loads the
+# fastest one the phone can run. ggml demands shared libraries for that, hence the
+# shared STL. 32-bit ARM has no such variants and stays one single library.
 
 cmake_minimum_required(VERSION 3.22)
 project(adaptkey_llm C CXX)
@@ -65,8 +69,40 @@ add_compile_options(
 # with both sections gone, their .so and ours hash identical).
 set(LLAMA_DIR ${CMAKE_CURRENT_SOURCE_DIR}/llama.cpp)
 
-# llama.cpp options: build the libraries only, statically, CPU-only.
-set(BUILD_SHARED_LIBS OFF)
+# With several libraries (D-694) both steps apply to every one of them, whichever directory it comes from: the link
+# options are set globally, and the removal of .comment is appended to CMake's own rules for linking a library.
+# The 16-KB page alignment (Android 15+ devices) is standard with NDK r27+, explicit here so the F-Droid build is correct
+# regardless of the toolchain's default.
+add_link_options("-Wl,-z,max-page-size=16384" "-Wl,--build-id=none")
+
+# The NDK's own llvm-objcopy: same binary family as the compiler, resolved
+# next to it, so the step behaves identically on every machine.
+get_filename_component(_adaptkey_toolchain_bin "${CMAKE_C_COMPILER}" DIRECTORY)
+find_program(_adaptkey_llvm_objcopy
+    NAMES llvm-objcopy
+    HINTS "${_adaptkey_toolchain_bin}"
+    NO_DEFAULT_PATH
+)
+if(NOT _adaptkey_llvm_objcopy)
+    message(FATAL_ERROR "llvm-objcopy not found next to ${CMAKE_C_COMPILER} - needed for the reproducible native build (D-660)")
+endif()
+foreach(_adaptkey_lang C CXX)
+    foreach(_adaptkey_kind LIBRARY MODULE)
+        list(APPEND CMAKE_${_adaptkey_lang}_CREATE_SHARED_${_adaptkey_kind}
+            "\"${_adaptkey_llvm_objcopy}\" -R .comment <TARGET>")
+    endforeach()
+endforeach()
+
+# llama.cpp options: build the libraries only, CPU-only.
+if(ANDROID_ABI STREQUAL "arm64-v8a")
+    set(BUILD_SHARED_LIBS ON)
+    set(GGML_BACKEND_DL ON)
+    # Builds all levels ggml knows; app/build.gradle.kts packages only the ones adaptkey-llm.cpp loads.
+    set(GGML_CPU_ALL_VARIANTS ON)
+    set(GGML_NATIVE OFF)
+else()
+    set(BUILD_SHARED_LIBS OFF)
+endif()
 set(LLAMA_BUILD_COMMON OFF)
 set(LLAMA_BUILD_TESTS OFF)
 set(LLAMA_BUILD_TOOLS OFF)
@@ -88,34 +124,11 @@ add_subdirectory(${LLAMA_DIR} llama.cpp.build)
 
 find_library(android-log-lib log)
 
-add_library(adaptkey_llm SHARED adaptkey-llm.cpp)
+add_library(adaptkey_llm SHARED adaptkey-llm.cpp form-scorer.cpp)
 
 target_link_libraries(adaptkey_llm
     PRIVATE
     llama
+    ggml
     ${android-log-lib}
-)
-
-# 16-KB page alignment (Android 15+ devices; standard with NDK r27+, explicit here
-# so the F-Droid build is correct regardless of the toolchain's default) and the
-# D-660 build-id drop (the digest is computed over link-time output whose .comment
-# still differs per host, so it can never match across machines).
-target_link_options(adaptkey_llm PRIVATE "-Wl,-z,max-page-size=16384" "-Wl,--build-id=none")
-
-# D-660: strip the host-specific clang driver banner out of the finished library
-# with the NDK's own llvm-objcopy (same binary family as the compiler, resolved
-# next to it, so the step behaves identically on every machine).
-get_filename_component(_adaptkey_toolchain_bin "${CMAKE_C_COMPILER}" DIRECTORY)
-find_program(_adaptkey_llvm_objcopy
-    NAMES llvm-objcopy
-    HINTS "${_adaptkey_toolchain_bin}"
-    NO_DEFAULT_PATH
-)
-if(NOT _adaptkey_llvm_objcopy)
-    message(FATAL_ERROR "llvm-objcopy not found next to ${CMAKE_C_COMPILER} - needed for the reproducible native build (D-660)")
-endif()
-add_custom_command(TARGET adaptkey_llm POST_BUILD
-    COMMAND "${_adaptkey_llvm_objcopy}" -R .comment "$<TARGET_FILE:adaptkey_llm>"
-    COMMENT "Removing .comment from libadaptkey_llm.so (reproducible native build, D-660)"
-    VERBATIM
 )

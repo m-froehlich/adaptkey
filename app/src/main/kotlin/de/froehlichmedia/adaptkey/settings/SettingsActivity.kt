@@ -66,8 +66,7 @@ import de.froehlichmedia.adaptkey.touch.TypingPattern
  * sub-screen pushed onto the back stack in the same activity) and is wired as both the launcher activity
  * and the IME settings activity (see {@code res/xml/method.xml}). The controls write to the default shared
  * preferences, which {@link SettingsStore} reads back and the running keyboard applies live. C-05
- * (blacklist) opens its own editor; C-06 (LLM threshold) is a plain list preference persisted here and
- * consumed by the tier-3 orchestration (inert while the mini-LLM backend is the no-op stub).
+ * (blacklist) opens its own editor.
  * 
  * D-191: also the only place the {@code READ_CONTACTS} runtime permission is ever requested - deliberately
  * not from the keyboard itself. An {@code InputMethodService} has no {@code Activity} of its own and cannot
@@ -542,25 +541,10 @@ class SettingsActivity : SettingsScreenActivity(), PreferenceFragmentCompat.OnPr
                 true
             }
             
-            // D-654 round 10, the release decision: the LLM usage is hard-disabled for this release
-            // (the service's LLM_USAGE_HARD_OFF gate - the provider never builds), so these
-            // preferences would be dead switches. Every LLM setting in this screen is disabled
-            // (grayed) for the release - the model slot included, since importing would be a no-op -
-            // with the stored values untouched: no migration coding, nothing removed. The later
-            // round that re-enables the LLM deletes this block.
-            for (key in listOf(
-                "c06_model",
-                SettingsStore.KEY_LLM_THRESHOLD,
-                SettingsStore.KEY_LLM_NEXTWORD_SUGGESTIONS
-            )) {
-                findPreference<Preference>(key)?.isEnabled = false
-            }
-            
             // D-419: every plain ListPreference must show its own currently selected entry in the main
             // list, not only once its dialog is opened - explicit user request. c04_highlight_color above
             // already shows its current value (its own bespoke coloured-summary mechanism); every other
             // plain ListPreference in this screen goes through the shared helper below instead.
-            setupListPreferenceCurrentValueSummary(SettingsStore.KEY_LLM_THRESHOLD, R.string.c06_summary)
             setupListPreferenceCurrentValueSummary(SettingsStore.KEY_LEARNED_WORD_EXPIRY_WINDOW, R.string.d389_summary)
             // D-486: same treatment as the other plain ListPreferences.
             setupListPreferenceCurrentValueSummary(SettingsStore.KEY_BOTTOM_INSET_MODE, R.string.d486_summary)

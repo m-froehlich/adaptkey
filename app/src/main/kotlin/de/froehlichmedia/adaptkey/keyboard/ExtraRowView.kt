@@ -7,6 +7,7 @@ import android.animation.Animator
 import android.animation.AnimatorListenerAdapter
 import android.animation.ValueAnimator
 import android.content.Context
+import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.util.AttributeSet
 import android.util.TypedValue
@@ -106,6 +107,12 @@ class ExtraRowView @JvmOverloads constructor(
         fun onGlideToggleClick()
     }
     
+    /** D-694: invoked when the mini-LLM toggle button is tapped. */
+    fun interface OnLlmToggleClickListener {
+        
+        fun onLlmToggleClick()
+    }
+    
     /** D-669: invoked when the incognito toggle button is tapped. */
     fun interface OnIncognitoToggleClickListener {
         
@@ -129,6 +136,8 @@ class ExtraRowView @JvmOverloads constructor(
     var onUrlModeToggleClick: OnUrlModeToggleClickListener? = null
     
     var onGlideToggleClick: OnGlideToggleClickListener? = null
+    
+    var onLlmToggleClick: OnLlmToggleClickListener? = null
     
     var onIncognitoToggleClick: OnIncognitoToggleClickListener? = null
     
@@ -187,6 +196,13 @@ class ExtraRowView @JvmOverloads constructor(
             glideToggleButton.background = credentialModeBackground(value)
         }
     
+    /** D-694: reflects whether the mini-LLM is switched on and has a model; the button's background shows it. */
+    var llmActive: Boolean = false
+        set(value) {
+            field = value
+            llmToggleButton.background = credentialModeBackground(value)
+        }
+    
     /**
      * D-669: reflects whether incognito is currently effective for the focused field (the platform flag
      * or the manual session) - the button is control AND indicator, so this is pressed whatever the
@@ -222,10 +238,7 @@ class ExtraRowView @JvmOverloads constructor(
         set(value) {
             field = value
             urlModeToggleButton.visibility = if (value) View.VISIBLE else View.GONE
-            emojiButton.layoutParams = (emojiButton.layoutParams as LayoutParams).apply {
-                marginStart = if (value) slotMarginStart(4) else slotMarginStart(3)
-            }
-            emojiButton.requestLayout()
+            placeButtons(placedWidth)
         }
     
     /**
@@ -243,7 +256,9 @@ class ExtraRowView @JvmOverloads constructor(
         }
     
     private val buttonSizePx = dp(BUTTON_SIZE_DP)
-    private val marginPx = dp(BUTTON_MARGIN_DP)
+    
+    /** The row width the buttons are placed for, 0 before the first layout. */
+    private var placedWidth = 0
     
     private val credentialModeButton = buttonFor("🔑") { onCredentialModeClick?.onCredentialModeClick() }
     private val emojiButton = buttonFor(EMOJI_ICON) { onEmojiClick?.onEmojiClick() }
@@ -255,6 +270,12 @@ class ExtraRowView @JvmOverloads constructor(
     // left to make room. Same glyph as the settings screen's own glide switch icon ([GLIDE_ICON]), so
     // the shortcut and the setting read as one function.
     private val glideToggleButton = buttonFor(GLIDE_ICON) { onGlideToggleClick?.onGlideToggleClick() }
+    
+    // D-694: the mini-LLM's switch, labelled in letters because no glyph says it.
+    private val llmToggleButton = buttonFor(LLM_LABEL, R.string.c06_model_title) { onLlmToggleClick?.onLlmToggleClick() }.apply {
+        setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f)
+        setTypeface(typeface, Typeface.BOLD)
+    }
     
     // D-669: the incognito toggle - second from the left, directly next to the credential-mode button
     // (the user's own placement, 2026-12-21). The row's other left-cluster buttons shift one slot right
@@ -271,6 +292,12 @@ class ExtraRowView @JvmOverloads constructor(
     private val urlModeToggleButton = buttonFor("🌐") { onUrlModeToggleClick?.onUrlModeToggleClick() }.apply {
         visibility = View.GONE
     }
+    
+    /** From the left edge inwards. */
+    private val startButtons = listOf(credentialModeButton, incognitoToggleButton, urlModeToggleButton, emojiButton)
+    
+    /** From the right edge inwards. */
+    private val endButtons = listOf(settingsButton, touchZoneToggleButton, llmToggleButton, glideToggleButton)
     
     private val content = FrameLayout(context)
     private var heightAnimator: ValueAnimator? = null
@@ -293,52 +320,13 @@ class ExtraRowView @JvmOverloads constructor(
     
     init {
         content.setBackgroundColor(skin.extraRowBackground)
-        // D-142: the credential-mode button sits at the row's very left edge, ahead of the emoji button.
-        content.addView(
-            credentialModeButton,
-            LayoutParams(buttonSizePx, buttonSizePx, Gravity.START or Gravity.CENTER_VERTICAL).apply { marginStart = slotMarginStart(1) }
-        )
-        // D-669: the incognito toggle permanently occupies slot 2 - the 🔑 button's direct right
-        // neighbour (the user's own placement). Always present (never GONE): the mode is reachable from
-        // every field, and its pressed state doubles as the flag's visibility answer.
-        content.addView(
-            incognitoToggleButton,
-            LayoutParams(buttonSizePx, buttonSizePx, Gravity.START or Gravity.CENTER_VERTICAL).apply { marginStart = slotMarginStart(2) }
-        )
-        // D-185: previously slot 2, shifted to slot 3 by the D-669 incognito toggle - GONE by default,
-        // so it neither reserves space nor is drawn until [urlModeButtonVisible] shows it.
-        content.addView(
-            urlModeToggleButton,
-            LayoutParams(buttonSizePx, buttonSizePx, Gravity.START or Gravity.CENTER_VERTICAL).apply { marginStart = slotMarginStart(3) }
-        )
-        content.addView(
-            emojiButton,
-            LayoutParams(buttonSizePx, buttonSizePx, Gravity.START or Gravity.CENTER_VERTICAL).apply {
-                marginStart = slotMarginStart(3)
-            }
-        )
-        // D-156 / D-267 / D-532: on the row's right edge - the touch-zone toggle now sits third from
-        // the right (its old second-from-right slot taken by the D-532 glide toggle below), offset by
-        // the gear's and glide button's own widths plus the gaps so the right edge reads as a distinct
-        // trio. This slot used to belong to the clear-clipboard button (§69), moved into the
-        // suggestion bar itself.
-        content.addView(
-            touchZoneToggleButton,
-            LayoutParams(buttonSizePx, buttonSizePx, Gravity.END or Gravity.CENTER_VERTICAL).apply {
-                marginEnd = marginPx * 3 + buttonSizePx * 2
-            }
-        )
-        // D-532: the glide toggle, second from the right - directly left of the settings gear.
-        content.addView(
-            glideToggleButton,
-            LayoutParams(buttonSizePx, buttonSizePx, Gravity.END or Gravity.CENTER_VERTICAL).apply {
-                marginEnd = marginPx * 2 + buttonSizePx
-            }
-        )
-        content.addView(
-            settingsButton,
-            LayoutParams(buttonSizePx, buttonSizePx, Gravity.END or Gravity.CENTER_VERTICAL).apply { marginEnd = marginPx }
-        )
+        // Left edge: D-142 credential mode, D-669 incognito (always present: every field can reach the mode, and its pressed state
+        // shows it), D-185 URL keyboard (only in a URL field), emoji. Right edge, from the right (D-694, the user's own order):
+        // settings, touch zones, mini-LLM, glide typing.
+        for (button in startButtons + endButtons) {
+            content.addView(button, LayoutParams(buttonSizePx, buttonSizePx, Gravity.CENTER_VERTICAL))
+        }
+        placeButtons(0)
         // D-132: a fixed height, bottom-anchored - see the class KDoc for why this (not a translationY
         // slide) is what actually makes the buttons read as rising into place as the row itself grows.
         addView(content, LayoutParams(LayoutParams.MATCH_PARENT, dp(ROW_HEIGHT_DP), Gravity.BOTTOM))
@@ -645,21 +633,41 @@ class ExtraRowView @JvmOverloads constructor(
         touchZoneToggleButton.background = credentialModeBackground(touchZoneVisible)
         urlModeToggleButton.background = credentialModeBackground(urlModeActive)
         glideToggleButton.background = credentialModeBackground(glideTypingActive)
+        llmToggleButton.background = credentialModeBackground(llmActive)
         incognitoToggleButton.background = credentialModeBackground(incognitoActive)
-        for (button in listOf(credentialModeButton, touchZoneToggleButton, urlModeToggleButton, glideToggleButton, incognitoToggleButton)) {
+        for (button in listOf(credentialModeButton, touchZoneToggleButton, urlModeToggleButton, glideToggleButton, llmToggleButton, incognitoToggleButton)) {
             button.setTextColor(newSkin.extraRowButtonText)
         }
     }
     
     /**
-     * D-185: the `marginStart` for the [index]-th button from the row's left edge (1-based: slot 1 =
-     * [credentialModeButton]'s own `marginPx`, slot 2 = [emojiButton]'s original `marginPx * 2 +
-     * buttonSizePx`), so [urlModeButtonVisible] can shift [emojiButton] between slot 2 (its position
-     * outside a URL field) and slot 3 (once [urlModeToggleButton] claims slot 2) without duplicating the
-     * spacing formula.
+     * Places the visible buttons at both edges of the row. The gaps shrink where the row is too narrow for all of them: in a URL
+     * field eight buttons need 360 dp.
+     *
+     * @param rowWidth the row's width in pixels, 0 before the first layout
      */
-    private fun slotMarginStart(index: Int): Int {
-        return marginPx * index + buttonSizePx * (index - 1)
+    private fun placeButtons(rowWidth: Int) {
+        placedWidth = rowWidth
+        val visible = startButtons.count { it.visibility != View.GONE } + endButtons.size
+        val fitting = (rowWidth - visible * buttonSizePx) / (visible + 1)
+        val gap = if (rowWidth > 0) dp(BUTTON_MARGIN_DP).coerceAtMost(fitting.coerceAtLeast(0)) else dp(BUTTON_MARGIN_DP)
+        for ((buttons, edge) in listOf(startButtons to Gravity.START, endButtons to Gravity.END)) {
+            buttons.filter { it.visibility != View.GONE }.forEachIndexed { index, button ->
+                button.layoutParams = (button.layoutParams as LayoutParams).apply {
+                    gravity = edge or Gravity.CENTER_VERTICAL
+                    marginStart = if (edge == Gravity.START) gap + index * (buttonSizePx + gap) else 0
+                    marginEnd = if (edge == Gravity.END) gap + index * (buttonSizePx + gap) else 0
+                }
+            }
+        }
+    }
+    
+    override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
+        val width = MeasureSpec.getSize(widthMeasureSpec)
+        if (width != placedWidth) {
+            placeButtons(width)
+        }
+        super.onMeasure(widthMeasureSpec, heightMeasureSpec)
     }
     
     companion object {
@@ -682,6 +690,9 @@ class ExtraRowView @JvmOverloads constructor(
         // stroke/wave candidates this is the boldest-shaped one (the thin mathematical/arrows glyphs
         // were already rejected once for reading too faint on a real device, D-361-followup v2).
         internal const val GLIDE_ICON = "〰"
+        
+        /** D-694: the same in every language. */
+        private const val LLM_LABEL = "LLM"
         // D-669: the incognito icon - the dark sunglasses (U+1F576), the one incognito-shaped glyph every
         // user already knows from the private tabs that SEND the platform flag. Same deliberate-Unicode-
         // glyph precedent as GLIDE_ICON (no asset pipeline, no extra licence); the device list checks the

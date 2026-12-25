@@ -92,22 +92,10 @@
         android:title="@string/c06_model_pref_title"
         android:summary="@string/c06_model_pref_summary" />
 
-    <ListPreference
-        android:key="c06_llm_threshold"
-        android:title="@string/c06_title"
-        android:summary="@string/c06_summary"
-        android:entries="@array/c06_threshold_labels"
-        android:entryValues="@array/c06_threshold_values"
-        android:defaultValue="medium" />
-
-    <!-- D-641 M2: the word-end next-word LLM requests' own battery setting (default on, the §2a
-         call). Off keeps the next-word bar exactly the tier-1 window; the battery-saver pause is
-         separate and always active (the system's own switch pauses the requests, the setting
-         cannot). The composing-refine path answers to C-06 alone and stays untouched by this
-         switch. -->
+    <!-- D-694: the one switch for the mini-LLM; the extra row has the same one as a button. -->
     <SwitchPreferenceCompat
-        android:key="d641_llm_nextword_suggestions"
-        android:title="@string/d641_llm_nextword_suggestions_title"
+        android:key="d694_llm_enabled"
+        android:title="@string/c06_model_title"
         android:summary="@string/d641_llm_nextword_suggestions_summary"
         android:defaultValue="true" />
 

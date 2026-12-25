@@ -55,10 +55,7 @@ enum class FeatureTipId {
     GLIDE,
     
     /**
-     * D-624: the first non-empty tier-3 refine ([de.froehlichmedia.adaptkey.prediction.Tier3Outcome.
-     * activated] with real suggestions, never with [de.froehlichmedia.adaptkey.prediction.
-     * NoopTier3Provider]). [Suggestion] stays origin-free, so the trigger is the refine event -
-     * honest existence-teaching rather than "this chip came from the model".
+     * D-624 / D-694: the first word in the bar that the mini-LLM put into another form. The tip explains the amber letters.
      */
     TIER3_REFINE,
     

@@ -39,8 +39,8 @@ entirely offline afterwards.
 - **Gestures**: swipe-to-delete-word, swipe-to-dismiss, drag-a-suggestion-to-trash to blacklist,
   word-end shift for casing/camelCase.
 - **Emoji panel** with recents, and a two-page symbol/number layer.
-- **Optional on-device mini-LLM (tier 3, opt-in, work in progress):** when the n-gram is uncertain, a
-  small local model (SmolLM2-360M via ONNX Runtime) can improve predictions. It is never bundled or
+- **Optional on-device mini-LLM (opt-in, German so far):** a small local model (Qwen3 0.6B via llama.cpp) puts the
+  suggested words into the grammatical case the sentence needs. It is never bundled or
   downloaded by the app; you import it yourself, and it stays fully offline.
 
 ## Building

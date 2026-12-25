@@ -34,7 +34,7 @@ class SettingsHierarchyRoboTest {
         "d191_contacts_suggestions_enabled", "d353_autocorrect_aggressiveness", "d618_verbatim_chip",
         "d352_auto_split_mode", "d391_auto_merge_aggressiveness", "d348_double_tap_backspace_undo",
         "c04_highlight_color", "d556_resort_delay_ms", "c03_max_suggestions", "d500_auto_capitalisation",
-        "c10_comma_line_not_sentence_start", "c07_shift_grace_ms", "c06_model", "c06_llm_threshold",
+        "c10_comma_line_not_sentence_start", "c07_shift_grace_ms", "c06_model", "d694_llm_enabled",
         "d508_calibration_profile", "d32_longpress_delay_ms", "d614_alt_popup_hysteresis_dp",
         "double_tap_delay_ms", "d670_double_space_period", "d508_backspace_repeat_initial_delay_ms",
         "d361_backspace_sticky",
@@ -47,7 +47,7 @@ class SettingsHierarchyRoboTest {
         "d06_key_haptics", "caps_lock_haptics_enabled", "d278_backup", "d_diag_enabled",
         "d_diag_incognito_logging", "d_diag_log",
         "d191_contact_names_enabled", "d508_backspace_repeat_speed_percent", "d644_keyboard_skin",
-        "d641_llm_nextword_suggestions", "d691_thorough_stock_cleanup"
+        "d691_thorough_stock_cleanup"
     )
     
     /**
@@ -65,7 +65,7 @@ class SettingsHierarchyRoboTest {
         "d391_auto_merge_aggressiveness" to "off", "d348_double_tap_backspace_undo" to "true",
         "c04_highlight_color" to "#FF43A047", "d556_resort_delay_ms" to "0", "c03_max_suggestions" to "8",
         "d500_auto_capitalisation" to "true", "c10_comma_line_not_sentence_start" to "true",
-        "c07_shift_grace_ms" to "300", "c06_llm_threshold" to "medium", "d32_longpress_delay_ms" to "200",
+        "c07_shift_grace_ms" to "300", "d32_longpress_delay_ms" to "200",
         "d614_alt_popup_hysteresis_dp" to "12", "double_tap_delay_ms" to "400",
         "d670_double_space_period" to "true",
         "d508_backspace_repeat_initial_delay_ms" to "400", "d361_backspace_sticky" to "true",
@@ -81,7 +81,7 @@ class SettingsHierarchyRoboTest {
         "caps_lock_haptics_enabled" to "true", "d_diag_enabled" to "false",
         "d_diag_incognito_logging" to "false",
         "d191_contact_names_enabled" to "false", "d508_backspace_repeat_speed_percent" to "100",
-        "d644_keyboard_skin" to "original", "d641_llm_nextword_suggestions" to "true",
+        "d644_keyboard_skin" to "original", "d694_llm_enabled" to "true",
         "d691_thorough_stock_cleanup" to "true"
     )
     
@@ -173,7 +173,5 @@ class SettingsHierarchyRoboTest {
         
         val slider = fragment.findPreference<LabeledSeekBarPreference>(SettingsStore.KEY_AUTOCORRECT_AGGRESSIVENESS)!!
         assertEquals(context.resources.getStringArray(R.array.d353_autocorrect_aggressiveness_values).toList(), slider.values)
-        val threshold = fragment.findPreference<Preference>(SettingsStore.KEY_LLM_THRESHOLD)!!
-        assertTrue(threshold.summary.toString().contains("\n"))
     }
 }

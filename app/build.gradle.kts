@@ -1138,8 +1138,8 @@ android {
         // touch took every unit) incl. the c01 extras' decided 5-step and the D-508 profile routing.
         // 5 strings x 32 files. One version bump for the feature; the APK follows this commit. Push
         // rides the user's explicit instruction.
-        versionCode = 753
-        versionName = "1.5.68"
+        versionCode = 758
+        versionName = "1.6.3"
         // The qwen3-model-transfer round (M1/M5): the abiFilters now scope the app's OWN native library
         // (libadaptkey_llm.so, the llama.cpp runtime) - keep only the ABIs real phones use (arm64 +
         // 32-bit arm). Device testing of tier 3 therefore needs an arm device, not an x86_64 emulator.
@@ -1147,12 +1147,12 @@ android {
             abiFilters += listOf("arm64-v8a", "armeabi-v7a")
         }
         // The qwen3-model-transfer plan (M1): the own thin llama.cpp JNI layer builds
-        // from source. STL decision (the plan's chip): c++_static - `adaptkey_llm` is
-        // the app's single native library, so the static STL keeps libc++_shared.so
-        // out of the APK entirely and cannot clash with any other .so.
+        // from source. D-694 (LLM Integration): c++_shared, because on arm64 the CPU code
+        // now lives in libraries of its own, one per ARM instruction level, and several
+        // libraries must share one STL.
         externalNativeBuild {
             cmake {
-                arguments += listOf("-DANDROID_STL=c++_static")
+                arguments += listOf("-DANDROID_STL=c++_shared")
             }
         }
     }
@@ -1180,6 +1180,13 @@ android {
         cmake {
             path = file("src/main/cpp/CMakeLists.txt")
             version = "3.22.1"
+        }
+    }
+    
+    // D-694 (LLM Integration): ggml builds every ARM level it knows. Only the three that adaptkey-llm.cpp loads are packaged.
+    packaging {
+        jniLibs {
+            excludes += listOf("**/libggml-cpu-android_armv8.2_2.so", "**/libggml-cpu-android_armv9*.so")
         }
     }
     
