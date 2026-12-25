@@ -590,9 +590,39 @@ Azerbaijani verbs 42 → 64; Turkish nouns 83 → 90, verbs 61 → 67; Finnish n
 declined by rule (97 to 98 % agreement with the printed tables) and taken from the dictionary only with at least three to six forms in real use. Finnish nouns got the
 owners "my" and "his, her, their" in the singular; the others are left out because of the size. Test packs 72 for the ten languages changed.
 
-**Still open after the third round:** Turkish and Azerbaijani passives count as verbs of their own; Turkish names with an ending ("Ankara'da") are unknown to
-the dictionary; Finnish declined participles belong to the participle, not the verb; Tagalog knows few functions; Malay, Indonesian, Swahili, Tagalog and
-Bosnian have not been measured with sentences; import and memory on the phone.
+**Fourth round, closing the gaps, 2026-12-25.** The five unmeasured languages have been measured, the weakest verbs completed.
+
+| | Nouns known | right | Verbs known | right | Adjectives known | right |
+|---|---|---|---|---|---|---|
+| tr | 94 → 95 | 90 → **93** | 95 → 95 | 81 → **89** | 40 → **90** | 86 → 89 |
+| az | 74 → 74 | 87 → 87 | 77 → 77 | 65 → 68 | 15 → **55** | 0 → 35 |
+| tl | 0 → **64** | 100 → 100 | 54 → **78** | 68 → **88** | 2 → **65** | 100 → 100 |
+| sw | 51 → **88** | 54 → **99** | 40 → **68** | 95 → 91 | 46 → **77** | 5 → **100** |
+| id | 75 → **90** | 100 → 100 | 98 → 98 | 96 → 96 | 2 → **83** | 100 → 100 |
+| ms | 34 → **78** | 100 → 100 | 92 → 92 | 93 → 93 | 0 → **69** | 100 → 100 |
+| bs | 98 → 98 | 100 → 100 | 97 → 97 | 99 → 99 | 84 → 84 | 99 → 99 |
+
+How to read it: "known" is the share of all words of that kind that have an entry, "right" the share of the known ones with the right function. Tagalog and
+Swahili have treebanks of their own after all (NewsCrawl, OPUSGV). Bosnian is measured with the Croatian and Serbian treebank, Malay with the Indonesian
+one, in both cases only on words their own dictionary has. The Azerbaijani treebank writes dialect ("olacax", "alıp"), so its number cannot rise much.
+A Tagalog treebank word that is unknown is mostly English ("report, team"), which is left to the English dictionary on purpose.
+
+- **Turkish and Azerbaijani verbs** are now conjugated completely by rule (94.7 % agreement with the printed Azerbaijani tables, whose vowels are partly
+  wrong: "oxumayacağımuz"): condition of every tense, perfect, "can" and "cannot", converbs, all participles with owner and case. Passives stay verbs of their
+  own, as in Turkish dictionaries; the check now knows that. Of the tables only what the rule does not cover stays, so verbs share their patterns:
+  `forms.tsv` shrank from 7.1 to 4.2 MB (Turkish) and from 6.7 to 2.3 MB (Azerbaijani). Turkic nouns also have the case "with" (`INS`).
+- **Swahili** verbs by rule with all tenses, negation, relative (`REL`) and attested objects (`ARGAC...`); nouns have their singular, adjectives their number.
+- **Tagalog** verbs by rule from the root, taken only if at least two of the four aspects occur; the linker "-ng" is `LNK`. The names of roots, and which
+  verbs are done to somebody, come from the training part of the treebank.
+- **Nouns and adjectives without any other form** have an entry in Indonesian, Malay, Swahili and Tagalog, adjectives also in Turkish and Azerbaijani.
+- **Copied frequencies, an old mistake found on the way:** in the four languages wordfreq does not know, forms from Wiktionary tables stood at the frequency
+  of their base form (Swahili "kuweni" at 2.9 million). Words that are in no word pair now go to the end: Azerbaijani 141,840, Uzbek 48,952, Estonian 42,774, Swahili 11,822.
+  Letters until the wanted word is among the three most frequent (`suggestion_effort.py`, Tatoeba): Swahili 3.79 → 3.39, Azerbaijani 4.25 → 4.19,
+  Estonian 3.49 → 3.45, Uzbek 4.87 → 4.85. **The published packs still have the mistake.**
+- **In the app** (an exception to section 6, asked for by the user): Turkish names with an ending, and "I" and "İ" looked up the Turkish way. Before,
+  "Irak" was unknown and would have become "orak". Tested with 200 name forms from Tatoeba: none is changed any more, 198 are recognised.
+
+**Still open after the fourth round:** Finnish declined participles belong to the participle, not the verb; import and memory on the phone.
 
 **When M7 happens (user decision, 2026-12-25):** the branch is merged into `main` after the LLM work is finished. The go-ahead is given; the user pushes.
 
@@ -615,7 +645,8 @@ Bosnian have not been measured with sentences; import and memory on the phone.
   `../adapt-key-dictionaries` on the branch `dictionary-languages`; the app goes on in the main checkout on `main`. Half-finished
   data therefore never reaches a build, a test run or a push of the app.
 - **On that branch only** `dictionaries/`, `CREDITS.md`, this plan and the dictionary journal are changed, for English also
-  `app/src/main/assets/en/`. App code, catalogue, zips and version stay untouched until M7, so that the merge has no conflicts.
+  `app/src/main/assets/en/`. App code, catalogue, zips and version stay untouched until M7, so that the merge has no conflicts. One exception on the user's
+  request: the Turkish rules of the fourth round.
 - **The raw dumps** lie in `dictionaries/dumps/` of both folders as hard links, so they take no extra space and removing the worktree
   does not delete them in the main checkout.
 - **Each session does:** source and licence check, extraction with features, links, form layer, invented forms, hidden

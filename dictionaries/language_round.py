@@ -25,7 +25,7 @@ import random
 import shutil
 import subprocess
 import sys
-from collections import defaultdict
+from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 
 import calibrate
@@ -69,7 +69,7 @@ def invented(rows, forms, frequencies, exceptions):
     result = []
     for row in rows:
         word = row[0]
-        if len(row) > 3 and row[3] and exceptions.get(word) != "keep" and word.isalpha() and full[row[3].lower()] \
+        if len(row) > 3 and row[3] and exceptions.get(word) != "keep" and word.isalpha() and full[word_forms.lower(row[3])] \
                 and calibrate.key(word) not in frequencies and not forms.lexemes_of(word):
             result.append(word)
     return result
@@ -83,7 +83,7 @@ def headwords(folder, extractor):
             continue
         word = extractor.surface(word, {})
         if is_word(word) and not (extractor.script and not extractor.script.search(word)):
-            result[word.lower()].add((word, "PREP" if pos in ("prep", "postp") else extractor.pos.get(pos, "OTHER")))
+            result[word_forms.lower(word)].add((word, "PREP" if pos in ("prep", "postp") else extractor.pos.get(pos, "OTHER")))
     return result
 
 
@@ -98,8 +98,32 @@ def pair_frequencies(path):
     with open(path, encoding="utf-8") as pairs:
         for line in pairs:
             first, _, count = line.rstrip("\n").split("\t")[:3]
-            result[first.lower()] += int(count)
+            result[word_forms.lower(first)] += int(count)
     return result
+
+
+def without_copied_frequencies(rows, path):
+    """
+    The forms taken from Wiktionary tables once got the frequency of their base form: Swahili "kuweni", which hardly anyone writes, stood at
+    2.9 million and came first for everything that begins with "k". Languages wordfreq knows were calibrated; the others have their word
+    pairs as a witness. There a word's frequency is one to five times its count in pairs, whereas a copied one is not in any pair.
+    Such a word stays known, but goes to the end. Returns how many.
+    """
+    seen = Counter()
+    with open(path, encoding="utf-8") as pairs:
+        for line in pairs:
+            first, second, count = line.rstrip("\n").split("\t")[:3]
+            for word in (first, second):
+                seen[word_forms.lower(word)] += int(count)
+    twins = Counter((row[3] if len(row) > 3 and row[3] else row[0], row[1]) for row in rows)
+    lowered = []
+    for row in rows:
+        limit = 5 * (seen[word_forms.lower(row[0])] + 1)
+        copied = twins[row[3] if len(row) > 3 and row[3] else row[0], row[1]] >= 3
+        if int(row[1]) > 6 * limit and (copied or int(row[1]) >= 200):
+            lowered.append(f"{row[0]}:{row[1]}")
+            row[1] = str(limit)
+    return lowered
 
 
 def neighbour_spelling(word, known, ekavian):
@@ -122,7 +146,7 @@ def neighbour_spelling(word, known, ekavian):
 
 def vocabulary(rows, paradigms, heads, frequencies, english, factor, exceptions, ekavian=None):
     """Missing words the source confirms, with their tags: {word: (frequency, tags)}. Foreign ones are left out."""
-    known = {row[0].lower() for row in rows}
+    known = {word_forms.lower(row[0]) for row in rows}
     found = defaultdict(set)
     spelling = {}
     for low, entries in heads.items():
@@ -134,7 +158,7 @@ def vocabulary(rows, paradigms, heads, frequencies, english, factor, exceptions,
                 spelling[low] = word
     for lemma, pos, features, cells in paradigms:
         for surface, bundles in list(cells.items()) + [(lemma, ["x"])]:
-            low = surface.lower()
+            low = word_forms.lower(surface)
             count = frequencies.get(calibrate.key(low), 0)
             if low in known or not count or foreign(low, count, english) or all("*" in b for b in bundles):
                 continue
@@ -175,24 +199,24 @@ def readings(rows, paradigms, heads, exceptions, well_known=None):
     doubtful = set()
     for lemma, pos, features, cells in paradigms:
         if well_known is not None and (pos == "PROPN" or lemma[0].isupper()) and calibrate.key(lemma) not in well_known:
-            doubtful.update(surface.lower() for surface in cells)
+            doubtful.update(word_forms.lower(surface) for surface in cells)
         for surface, bundles in list(cells.items()) + [(lemma, ["x"])]:
             if not all("*" in b for b in bundles):
-                parts[surface.lower()].add("name" if pos == "PROPN" or surface[0].isupper() else pos)
+                parts[word_forms.lower(surface)].add("name" if pos == "PROPN" or surface[0].isupper() else pos)
     for low, entries in heads.items():
         for word, pos in entries:
             parts[low].add("name" if pos == "PROPN" or word[0].isupper() else pos)
     names, words = [], []
     for row in rows:
-        kinds = parts.get(row[0].lower())
+        kinds = parts.get(word_forms.lower(row[0]))
         tags = set(row[2].split(",")) if len(row) > 2 and row[2] else set()
-        verdict = exceptions.get(row[0].lower())
-        if verdict == "name" or verdict != "word" and kinds == {"name"} and row[0].lower() not in doubtful and "-" not in row[0] and "PROPER_NOUN" not in tags and tags <= {"OTHER", "NOUN"}:
+        verdict = exceptions.get(word_forms.lower(row[0]))
+        if verdict == "name" or verdict != "word" and kinds == {"name"} and word_forms.lower(row[0]) not in doubtful and "-" not in row[0] and "PROPER_NOUN" not in tags and tags <= {"OTHER", "NOUN"}:
             names.append(row[0])
             row[2] = "PROPER_NOUN"
             # "adhd" would become "Adhd": an abbreviation keeps its capitals.
-            capitals = {word for word, _ in heads.get(row[0].lower(), ()) if len(word) > 1 and word.isupper()}
-            if capitals and all(word.isupper() for word, _ in heads[row[0].lower()]):
+            capitals = {word for word, _ in heads.get(word_forms.lower(row[0]), ()) if len(word) > 1 and word.isupper()}
+            if capitals and all(word.isupper() for word, _ in heads[word_forms.lower(row[0])]):
                 row[0] = min(capitals)
         elif verdict == "word" or kinds and "name" not in kinds and tags == {"PROPER_NOUN"} and "-" not in row[0]:
             words.append(row[0])
@@ -225,7 +249,7 @@ def main(code):
     extra = path.with_name("extra_words.tsv")
     if extra.exists():
         for word, pos in read(extra):
-            heads[word.lower()].add((word, pos))
+            heads[word_forms.lower(word)].add((word, pos))
     foreign_words = folder / "foreign.txt"
     if foreign_words.exists():
         exceptions = {**dict.fromkeys(foreign_words.read_text(encoding="utf-8").split(), "new-drop"), **exceptions}
@@ -236,16 +260,19 @@ def main(code):
 
     gone = invented(rows, forms, frequencies, exceptions) if frequencies and config.get("remove_invented") else []
     gone += [row[0] for row in rows if row[0] in quality_gate.MARKUP_ARTEFACTS and code != "en"]
-    gone += [row[0] for row in rows if exceptions.get(row[0].lower()) == "drop"]
-    out = {word.lower() for word in gone}
-    rows = [row for row in rows if row[0].lower() not in out]
+    gone += [row[0] for row in rows if exceptions.get(word_forms.lower(row[0])) == "drop"]
+    out = {word_forms.lower(word) for word in gone}
+    rows = [row for row in rows if word_forms.lower(row[0]) not in out]
     for row in rows:
-        if len(row) > 3 and row[3].lower() in out:
+        if len(row) > 3 and word_forms.lower(row[3]) in out:
             del row[3:]
     report.append(f"invented: {len(gone)} removed: {sample(gone)}")
     write(path, rows)
     english = second_sources.wordfreq(calibrate.ARCHIVE, "en") if code != "en" else {}
     if not frequencies:
+        lowered = without_copied_frequencies(rows, path.with_name("bigram.tsv"))
+        report.append(f"copied frequencies: {len(lowered)} lowered: {sample(lowered)}")
+        write(path, rows)
         pairs = pair_frequencies(path.with_name("bigram.tsv"))
         new = vocabulary(rows, paradigms, heads, pairs, {}, calibrate.scale(rows, pairs), exceptions)
         rows += added(new)
@@ -256,7 +283,7 @@ def main(code):
         report.append("calibrate: " + run("calibrate.py", code))
         rows = read(path)
         for row in rows:
-            fixed = exceptions.get(row[0].lower(), "")
+            fixed = exceptions.get(word_forms.lower(row[0]), "")
             if fixed.startswith("frequency:"):
                 row[1] = fixed.split(":")[1]
         new = vocabulary(rows, paradigms, heads, frequencies, english, factor, exceptions,
@@ -267,15 +294,15 @@ def main(code):
         rows += added(new)
         top = sorted(new, key=lambda w: -new[w][0])
         report.append(f"vocabulary: {len(new)} added: {' '.join(top[:70])} ... {sample(top, 40)}")
-        known = {row[0].lower() for row in rows} | set(new)
+        known = {word_forms.lower(row[0]) for row in rows} | set(new)
         known = {calibrate.key(word) for word in known}
         missing = [w for w in sorted(frequencies, key=lambda w: -frequencies[w])[:3000] if w not in known and w.isalpha()]
         report.append(f"vocabulary still missing among the 3,000 most frequent: {len(missing)}: {' '.join(missing[:150])}")
     elided = path.with_name("apostrophe_words.tsv")
     if elided.exists():
         # From apostrophes.py: "c'est", "l'eau". Its frequencies are counted, those of the few already here were cut from Wikipedia.
-        counted = {row[0].lower(): row for row in read(elided)}
-        rows = [row for row in rows if row[0].lower() not in counted] + [list(row) for row in counted.values()]
+        counted = {word_forms.lower(row[0]): row for row in read(elided)}
+        rows = [row for row in rows if word_forms.lower(row[0]) not in counted] + [list(row) for row in counted.values()]
         report.append(f"apostrophes: {len(counted)} words")
     # Without a well-stocked source, "no ordinary word" only means that the ordinary word is missing there.
     # What a language's own sources only know as a name, but a sister language uses as a word ("hleb"), keeps its small letter.

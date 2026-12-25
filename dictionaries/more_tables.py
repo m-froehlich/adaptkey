@@ -9,6 +9,7 @@ import gzip
 import json
 import re
 from collections import defaultdict
+from functools import lru_cache
 
 import word_forms
 from extract_forms import CATEGORIES, TAG_FEATURES, bundle, is_word
@@ -72,6 +73,24 @@ def last_vowel(word):
     return next((ch for ch in reversed(word) if ch in "aeıioöuü"), "e")
 
 
+def by_ending(table):
+    """
+    Endings depend on the last two syllables only: the table is computed once for "-abul-" and serves every longer word that ends so. The
+    first argument is the word, a second one a form of it with the same beginning.
+    """
+    known = lru_cache(maxsize=None)(table)
+
+    def quick(word, *others):
+        vowels = [i for i, ch in enumerate(word) if ch in "aeıioöuüə"]
+        # The infinitive's own vowel is the last one.
+        at = vowels[-3] if len(vowels) > 3 else 0
+        start = word[:at]
+        if not all(other.startswith(start) for other in others):
+            start, at = "", 0
+        return {start + surface: set(functions) for surface, functions in known(word[at:], *(other[at:] for other in others)).items()}
+    return quick
+
+
 def harmony(stem, pattern):
     """Adds an ending: A stands for a or e, I for ı, i, u or ü, D for d or t."""
     result = stem
@@ -91,10 +110,12 @@ ABLE_PERSONS = [("Im", "1;SG"), ("sIn", "2;SG"), ("", "3;SG"), ("Iz", "1;PL"), (
 PAST_PERSONS = [("m", "1;SG"), ("n", "2;SG"), ("", "3;SG"), ("k", "1;PL"), ("nIz", "2;PL"), ("lAr", "3;PL")]
 
 
+@by_ending
 def turkish_verb(infinitive, aorist):
     """
-    The simple tenses, their past ("geliyordu") and the common participles of a Turkish verb. Two facts are needed: the infinitive and
-    the aorist, which shows a softened stem ("gitmek, gider") and its own vowel ("alır, yapar").
+    The simple tenses, their past and condition ("geliyordu, gelirse"), the participles and converbs of a Turkish verb, all of it also for "can"
+    and "cannot" ("gelebilir, gelemez"). Two facts are needed: the infinitive and the aorist, which shows a softened stem ("gitmek, gider") and
+    its own vowel ("alır, yapar"). The passive is a verb of its own, as in Turkish dictionaries.
     """
     cells = defaultdict(set)
     stem = infinitive[:-3]
@@ -103,66 +124,124 @@ def turkish_verb(infinitive, aorist):
     soft = stem[:-1] + SOFT.get(stem[-1], stem[-1]) if aorist.startswith(stem[:-1] + SOFT.get(stem[-1], "-")) else stem
     glide = ("yi" if stem == "ye" else "di" if stem == "de" else stem) + "y" if vowel_end else soft
 
-    def add(word, tense, persons, negative=False):
+    def add(word, tense, persons, *marks):
         for ending, person in persons:
-            if ending == "Im" and word[-1] == "k":
-                form = harmony(word[:-1] + "ğ", ending)
-            elif ending == "Iz" and word[-1] == "k":
+            if ending in ("Im", "Iz") and word[-1] == "k":
                 form = harmony(word[:-1] + "ğ", ending)
             else:
                 form = harmony(word, ending)
-            cells[form].add(joined([tense, person, "NEG" if negative else ""]))
+            cells[form].add(joined([tense, person, *marks]))
 
-    def tense(word, name, negative=False, past="DI"):
-        add(word, name, ABLE_PERSONS, negative)
-        add(harmony(word, past), name + ";PST", [p for p in PAST_PERSONS if p[1] != "3;PL"], negative)
-        cells[harmony(harmony(word, "lAr"), "DI")].add(joined([name, "PST;3;PL", "NEG" if negative else ""]))
+    def tense(word, name, *marks):
+        add(word, name, ABLE_PERSONS, *marks)
+        # "gelmişti" is further back than the reported "gelmiş".
+        before = "IND;PLUP" if "EVID" in name else name + ";PST"
+        add(harmony(word, "DI"), before, [p for p in PAST_PERSONS if p[1] != "3;PL"], *marks)
+        cells[harmony(harmony(word, "lAr"), "DI")].add(joined([before, "3;PL", *marks]))
+        # "gelirse, geliyorsa, gelecekse, gelmişse", in the plural "gelirlerse".
+        condition = "COND;PRF" if "EVID" in name else name.replace("IND", "COND")
+        add(harmony(word, "sA"), condition, [p for p in PAST_PERSONS if p[1] != "3;PL"], *marks)
+        cells[harmony(harmony(word, "lAr"), "sA")].add(joined([condition, "3;PL", *marks]))
+        if "FUT" not in name:
+            # "gelirken, gelmişken": the ending never changes its vowel.
+            cells[word + "ken"].add(joined(["CONV", *marks]))
 
-    cells[infinitive].add("NFIN")
-    tense(aorist, "IND;AOR")
-    no = harmony(stem, "mA")
-    cells[harmony(stem, "mAm")].add("NEG;IND;AOR;1;SG")
-    cells[harmony(stem, "mAyIz")].add("NEG;IND;AOR;1;PL")
-    add(no + "z", "IND;AOR", [p for p in ABLE_PERSONS if p[1][0] != "1"], True)
-    add(harmony(no + "z", "DI"), "IND;AOR;PST", [p for p in PAST_PERSONS if p[1] != "3;PL"], True)
-    going = harmony(stem[:-1] if stem[-1] in "ae" else soft if not vowel_end else stem, "" if stem[-1] in "ıiuü" else "I") if stem not in ("ye", "de") else stem[0] + "i"
-    tense(going + "yor", "IND;PRS")
-    tense(harmony(stem + "m", "I") + "yor", "IND;PRS", True)
-    tense(harmony(glide, "AcAk"), "IND;FUT")
-    tense(harmony(no, "yAcAk"), "IND;FUT", True)
-    for base, negative in ((stem, False), (no, True)):
-        add(harmony(base, "DI"), "IND;PST", PAST_PERSONS, negative)
-        tense(harmony(base, "mIş"), "EVID;IND;PST", negative)
-        add(harmony(base, "sA"), "COND", PAST_PERSONS, negative)
-        add(harmony(base, "sAydI"), "COND;PST", [p for p in PAST_PERSONS if p[1] != "3;PL"], negative)
-        must = harmony(base, "mAlI")
-        add(must, "NEC", [("yIm", "1;SG"), ("sIn", "2;SG"), ("", "3;SG"), ("yIz", "1;PL"), ("sInIz", "2;PL"), ("lAr", "3;PL")], negative)
-        mark = "NEG" if negative else ""
-        cells[base].add(joined(["IMP;2;SG", mark]))
-        cells[harmony(base, "sIn")].add(joined(["IMP;3;SG", mark]))
-        cells[harmony(base, "sInlAr")].add(joined(["IMP;3;PL", mark]))
-        link = harmony(no, "y") if negative else glide
-        for ending, name in (("In", "IMP;2;PL"), ("InIz", "IMP;2;PL"), ("AyIm", "OPT;1;SG"), ("AlIm", "OPT;1;PL"), ("An", "PTCP;PRS;ACT"),
-                             ("Ip", "CONV"), ("ArAk", "CONV"), ("IncA", "CONV")):
-            cells[harmony(link, ending)].add(joined([name, mark]))
+    def moods(base, link, *marks):
+        tense(harmony(link, "AcAk"), "IND;FUT", *marks)
+        cells[harmony(link, "AcAktIr")].add(joined(["IND;FUT;3;SG;EMPH", *marks]))
+        add(harmony(base, "DI"), "IND;PST", PAST_PERSONS, *marks)
+        tense(harmony(base, "mIş"), "EVID;IND;PST", *marks)
+        # The written language's perfect: "yapmıştır, yapmışlardır".
+        cells[harmony(base, "mIştIr")].add(joined(["IND;PRF;3;SG", *marks]))
+        cells[harmony(base, "mIşlArdIr")].add(joined(["IND;PRF;3;PL", *marks]))
+        add(harmony(base, "sA"), "COND", PAST_PERSONS, *marks)
+        add(harmony(base, "sAydI"), "COND;PST", [p for p in PAST_PERSONS if p[1] != "3;PL"], *marks)
+        cells[harmony(base, "sAlArdI")].add(joined(["COND;PST;3;PL", *marks]))
         # The participles as adjectives and nouns: "düşmüş" (fallen), "olanlar" (what happened), "söyledikleri" (what they said).
-        cells[harmony(base, "mIş")].add(joined(["PTCP;PST;ACT", mark]))
-        cells[harmony(link, "AcAk")].add(joined(["PTCP;FUT;ACT", mark]))
-        several = harmony(link, "AnlAr")
-        for case, tail in (("NOM", ""), ("ACC", "I"), ("DAT", "A"), ("GEN", "In"), ("LOC", "DA"), ("ABL", "DAn")):
-            cells[harmony(several, tail)].add(joined(["PTCP;PRS;ACT;PL", case, mark]))
+        cells[harmony(link, "An")].add(joined(["PTCP;PRS;ACT", *marks]))
+        cells[harmony(base, "mIş")].add(joined(["PTCP;PST;ACT", *marks]))
+        cells[harmony(link, "AcAk")].add(joined(["PTCP;FUT;ACT", *marks]))
+        for doer, number in ((harmony(link, "An"), "SG"), (harmony(link, "AnlAr"), "PL")):
+            for case, tail in (("NOM", ""), ("ACC", "I"), ("DAT", "A"), ("GEN", "In"), ("LOC", "DA"), ("ABL", "DAn")):
+                if tail or number == "PL":
+                    cells[harmony(doer, tail)].add(joined(["PTCP;PRS;ACT", number, case, *marks]))
         for word, name in ((harmony(base, "DIklArI"), "PTCP;PST"), (harmony(link, "AcAklArI"), "PTCP;FUT")):
             for case, tail in (("NOM", ""), ("ACC", "nI"), ("DAT", "nA"), ("GEN", "nIn"), ("LOC", "nDA"), ("ABL", "nDAn")):
-                cells[harmony(word, tail)].add(joined([name, "PSS3P", case, mark]))
-        # "geldiği" (that he came), "geleceği" (that he will come), also as an object and at a time.
+                cells[harmony(word, tail)].add(joined([name, "PSS3P", case, *marks]))
+        # "geldiği" (that he came), "geleceği" (that he will come), also as an object and at a time; "geldikten sonra" (after coming).
         for word, name in ((harmony(base, "DIk"), "PTCP;PST"), (harmony(link, "AcAk"), "PTCP;FUT")):
             for ending, person in (("Im", "PSS1"), ("In", "PSS2"), ("I", "PSS3"), ("ImIz", "PSS1P"), ("InIz", "PSS2P")):
                 owned = harmony(word[:-1] + "ğ", ending)
-                cells[owned].add(joined([name, person, "NOM", mark]))
+                cells[owned].add(joined([name, person, "NOM", *marks]))
                 for case, tail in (("ACC", "I"), ("DAT", "A"), ("LOC", "DA"), ("ABL", "DAn"), ("GEN", "In")):
-                    cells[harmony(owned + ("n" if person == "PSS3" else ""), tail)].add(joined([name, person, case, mark]))
-    cells[harmony(no, "dAn")].add("CONV;NEG")
+                    cells[harmony(owned + ("n" if person == "PSS3" else ""), tail)].add(joined([name, person, case, *marks]))
+        cells[harmony(base, "DIktAn")].add(joined(["PTCP;PST;ABL", *marks]))
+        for form in (harmony(link, "Ip"), harmony(link, "ArAk"), harmony(link, "IncA"), harmony(base, "DIkçA"), harmony(link, "IncAyA")):
+            cells[form].add(joined(["CONV", *marks]))
+        for ending, name in (("A", "OPT;3;SG"), ("AlAr", "OPT;3;PL")):
+            cells[harmony(link, ending)].add(joined([name, *marks]))
+
+    def denied(base, *marks):
+        """Everything with "not"; `base` is "gel", or "gele" for "cannot"."""
+        marks = ("NEG", *marks)
+        no = harmony(base, "mA")
+        cells[harmony(base, "mAm")].add(joined(["IND;AOR;1;SG", *marks]))
+        cells[harmony(base, "mAyIz")].add(joined(["IND;AOR;1;PL", *marks]))
+        add(no + "z", "IND;AOR", [p for p in ABLE_PERSONS if p[1][0] != "1"], *marks)
+        add(harmony(no + "z", "DI"), "IND;AOR;PST", [p for p in PAST_PERSONS if p[1] != "3;PL"], *marks)
+        add(harmony(no + "z", "sA"), "COND;AOR", [p for p in PAST_PERSONS if p[1] != "3;PL"], *marks)
+        cells[harmony(no, "zlArsA")].add(joined(["COND;AOR;3;PL", *marks]))
+        cells[harmony(no, "zlArdI")].add(joined(["IND;AOR;PST;3;PL", *marks]))
+        cells[no + "zken"].add(joined(["CONV", *marks]))
+        tense(harmony(base + "m", "I") + "yor", "IND;PRS", *marks)
+        moods(no, no + "y", *marks)
+        for ending in ("dAn", "ksIzIn"):
+            cells[harmony(no, ending)].add(joined(["CONV", *marks]))
+        return no
+
+    cells[infinitive].add("NFIN")
+    tense(aorist, "IND;AOR")
+    going = harmony(stem[:-1] if stem[-1] in "ae" else soft if not vowel_end else stem, "" if stem[-1] in "ıiuü" else "I") if stem not in ("ye", "de") else stem[0] + "i"
+    tense(going + "yor", "IND;PRS")
+    moods(stem, glide)
+    no = denied(stem)
+    for base, link, marks in ((stem, glide, ()), (no, no + "y", ("NEG",))):
+        must = harmony(base, "mAlI")
+        add(must, "NEC", [("yIm", "1;SG"), ("sIn", "2;SG"), ("", "3;SG"), ("yIz", "1;PL"), ("sInIz", "2;PL"), ("lAr", "3;PL")], *marks)
+        cells[harmony(must, "DIr")].add(joined(["NEC;3;SG;EMPH", *marks]))
+        add(harmony(must, "ydI"), "NEC;PST", [p for p in PAST_PERSONS if p[1] != "3;PL"], *marks)
+        cells[base].add(joined(["IMP;2;SG", *marks]))
+        cells[harmony(base, "sIn")].add(joined(["IMP;3;SG", *marks]))
+        cells[harmony(base, "sInlAr")].add(joined(["IMP;3;PL", *marks]))
+        for ending, name in (("In", "IMP;2;PL"), ("InIz", "IMP;2;PL"), ("AyIm", "OPT;1;SG"), ("AlIm", "OPT;1;PL")):
+            cells[harmony(link, ending)].add(joined([name, *marks]))
+    # "yapmakta, yapmaktadır": the written language's "is doing".
+    add(harmony(infinitive, "DA"), "IND;PROG;PRS", [("yIm", "1;SG"), ("sIn", "2;SG"), ("DIr", "3;SG"), ("yIz", "1;PL"), ("sInIz", "2;PL"), ("DIrlAr", "3;PL")])
+    # "can" and "cannot".
+    able = harmony(glide, "Abil")
+    tense(able + "ir", "IND;AOR", "POT")
+    tense(able + "iyor", "IND;PRS", "POT")
+    moods(able, able, "POT")
+    cells[able + "mek"].add("NFIN;POT")
+    for tail, function in (("me", "NOM"), ("mesi", "NOM;PSS3"), ("mesini", "ACC;PSS3"), ("mesine", "DAT;PSS3"), ("meleri", "NOM;PSS3P"), ("meye", "DAT"), ("meyi", "ACC")):
+        cells[able + tail].add(joined(["NFIN;NMLZ;SG;POT", function]))
+    denied(harmony(glide, "A"), "POT")
+    # The verbal noun "geliş, gelişi": the coming.
+    noun = harmony(glide, "Iş")
+    for surface, functions in turkic_noun(noun, "tr", noun).items():
+        cells[surface].update(joined(["NMLZ", b]) for b in functions if "PSS1" not in b and "PSS2" not in b)
     return cells
+
+
+# Verbs of one syllable take "-ar", except these; longer ones always "-ır".
+CLOSED_AORIST = {"al", "bil", "bul", "dur", "gel", "gör", "kal", "ol", "öl", "san", "var", "ver", "vur"}
+
+
+def turkish_aorist(infinitive):
+    stem = infinitive[:-3]
+    if stem[-1] in TURKIC_VOWELS:
+        return stem + "r"
+    return harmony(stem, "Ir" if stem in CLOSED_AORIST or sum(ch in TURKIC_VOWELS for ch in stem) > 1 else "Ar")
 
 
 def turkish_verbs(code, wanted):
@@ -174,8 +253,15 @@ def turkish_verbs(code, wanted):
                     known.setdefault(entry["word"], form["form"])
                     break
     for infinitive, aorist in sorted(known.items()):
-        if infinitive.endswith(("mak", "mek")) and len(infinitive) > 4 and infinitive == infinitive.lower():
+        if infinitive.endswith(("mak", "mek")) and len(infinitive) > 4 and infinitive == word_forms.lower(infinitive):
             yield infinitive, "V", set(), turkish_verb(infinitive, aorist)
+    # Verbs no table describes, most of them passives and causatives: at least eight forms must really occur.
+    for infinitive in sorted(w for w in wanted if w.endswith(("mak", "mek")) and len(w) > 4 and w not in known and is_word(w)):
+        if infinitive[-5:] in ("mamak", "memek") or not any(ch in TURKIC_VOWELS for ch in infinitive[:-3]) or not (infinitive[-2] == "a") == (last_vowel(infinitive[:-3]) in BACK):
+            continue
+        cells = turkish_verb(infinitive, turkish_aorist(infinitive))
+        if sum(s in wanted for s in cells) >= 8:
+            yield infinitive, "V", set(), cells
 
 
 # ------------------------------------------------------------------------------- Turkish, Azerbaijani, Uzbek nouns by rule
@@ -228,6 +314,7 @@ def turkic_noun(lemma, code, soft):
         cells[put(before_vowel, "nIn" if vowel else "In")].add(f"GEN;{number}")
         cells[put(base, "dA")].add(f"LOC;{number}")
         cells[put(base, "dAn")].add(f"ABL;{number}")
+        cells[put(base, "ylA" if vowel else "lA")].add(f"INS;{number}")
 
     def owned(before_vowel, vowel, number):
         for owner, ending in (("PSS1", "m" if vowel else "Im"), ("PSS2", "n" if vowel else "In"), ("PSS3", "sI" if vowel else "I"),
@@ -237,6 +324,7 @@ def turkic_noun(lemma, code, soft):
             cells[whole].add(joined(["NOM", number, owner]))
             for case, tail in (("ACC", "I"), ("DAT", "A"), ("GEN", "In"), ("LOC", "dA"), ("ABL", "dAn")):
                 cells[put(whole + link, tail)].add(joined([case, number, owner]))
+            cells[put(whole, "ylA" if owner == "PSS3" else "lA")].add(joined(["INS", number, owner]))
 
     plural = put(lemma, "lAr")
     cases(lemma, lemma if vowel_end else soft, vowel_end, "SG")
@@ -258,12 +346,12 @@ def turkic_nouns(code, wanted):
     Nouns no table describes, taken from the dictionary itself: the declension is regular, and at least five different forms,
     among them two with an owner or in the plural, must really occur.
     """
-    explained = {surface.lower() for _, _, _, cells in word_forms.read_paradigms(DUMPS / code / "paradigms.tsv") for surface in cells if len(cells) > 1}
+    explained = {word_forms.lower(surface) for _, _, _, cells in word_forms.read_paradigms(DUMPS / code / "paradigms.tsv") for surface in cells if len(cells) > 1}
     heads = {line.split("\t")[0] for line in open(DUMPS / code / "headwords.tsv", encoding="utf-8") if line.rstrip("\n").endswith("\tnoun")}
     with open(DUMPS / code / "dict_start.tsv", encoding="utf-8") as rows:
         words = [(p[0], set(p[2].split(",")) if len(p) > 2 else set()) for p in (line.rstrip("\n").split("\t") for line in rows)]
     for word, tags in words:
-        if word != word.lower() or len(word) < 2 or not is_word(word) or "PROPER_NOUN" in tags or word in explained and word not in heads or \
+        if word != word_forms.lower(word) or len(word) < 2 or not is_word(word) or "PROPER_NOUN" in tags or word in explained and word not in heads or \
                 word not in heads and (len(word) < 4 or not tags & {"NOUN", "OTHER"}):
             continue
         best, most = None, 0
@@ -555,7 +643,7 @@ def grow_romanian(lemma, pos, features, cells, wanted=()):
     if pos != "N":
         return {}
     plurals = [s for s, bundles in cells.items() if "PL" in bundles or "INDF;NOM;PL" in bundles]
-    if len(cells) < 6 and len(plurals) == 1 and lemma == lemma.lower():
+    if len(cells) < 6 and len(plurals) == 1 and lemma == word_forms.lower(lemma):
         return romanian_noun(lemma, plurals[0])
     grown = {}
     for surface, bundles in cells.items():

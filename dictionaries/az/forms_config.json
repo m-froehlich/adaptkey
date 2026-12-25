@@ -13,6 +13,9 @@
     "unspecified": [
         "V"
     ],
+    "several_forms": [
+        "CONV"
+    ],
     "script": "^[A-Za-zÀ-ɏəḀ-ỿʻʼ'’-]+$",
     "find_names": false,
     "combine_tags": [

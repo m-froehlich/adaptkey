@@ -29,7 +29,7 @@ semua	115547	OTHER
 tidak	113683	OTHER
 ada	111842	VERB
 lagi	109587	OTHER
-orang	105904	NOUN,OTHER	advokat
+orang	105904	NOUN,OTHER
 ni	105184	NOUN,OTHER
 mana	104663	OTHER
 luar	103001	ADJECTIVE
@@ -865,7 +865,7 @@ laporan	4644	NOUN,OTHER
 elektrik	4644	NOUN,OTHER
 sarjana	4643	OTHER
 cahaya	4640	NOUN,OTHER
-diterima	4635	OTHER	menerima
+diterima	4635	OTHER
 hadiah	4627	NOUN,OTHER
 dewa	4622	OTHER
 kedai	4613	NOUN,OTHER
@@ -1489,7 +1489,7 @@ seluar	2531	NOUN,OTHER
 time	2530	NOUN,OTHER
 menjawab	2524	OTHER
 menjalani	2520	VERB
-kilang	2516	NOUN,OTHER	mengilang
+kilang	2516	NOUN,OTHER
 kalangan	2515	OTHER
 bersifat	2513	OTHER
 kadang-kadang	2511	OTHER
@@ -1574,7 +1574,7 @@ berkesan	2390	OTHER
 krisis	2389	NOUN,OTHER
 alor	2389	OTHER
 profil	2388	OTHER
-masak	2387	VERB,ADJECTIVE	memasak
+masak	2387	VERB,ADJECTIVE
 hoki	2386	NOUN,OTHER
 kemudahan	2385	NOUN,OTHER
 sedih	2385	NOUN,OTHER
@@ -3017,7 +3017,7 @@ motif	1076	NOUN,OTHER
 web	1076	NOUN,OTHER
 kode	1075	OTHER
 tk	1075	OTHER
-perasan	1074	OTHER	perasaan
+perasan	1074	OTHER
 syeikh	1073	ADJECTIVE
 armada	1072	OTHER
 kuta	1072	OTHER
@@ -3191,7 +3191,7 @@ majoriti	994	OTHER
 menyusun	994	OTHER
 berkumpul	993	OTHER
 bertempur	992	OTHER
-dilarang	991	ADJECTIVE	larang
+dilarang	991	ADJECTIVE
 elektronik	990	ADJECTIVE
 mulakan	990	OTHER	memulakan
 isu-isu	989	NOUN,OTHER	isu
@@ -4028,7 +4028,7 @@ cerah	714	ADJECTIVE
 buku-buku	714	OTHER
 penguatkuasaan	714	OTHER
 selasa	714	OTHER
-dibayar	714	OTHER	bayar
+dibayar	714	OTHER
 nasyid	714	NOUN,OTHER
 menyumbang	713	VERB
 lebat	713	ADJECTIVE
@@ -4131,7 +4131,7 @@ sentuhan	690	OTHER
 yoo	690	OTHER
 markah	690	NOUN,OTHER
 tentangan	690	NOUN,OTHER
-penggal	689	NOUN,VERB	memenggal
+penggal	689	NOUN,VERB
 menghidap	689	OTHER
 sawah	689	NOUN,OTHER
 mendesak	689	OTHER
@@ -5172,6 +5172,7 @@ syafiq	492	OTHER
 ibarat	492	OTHER
 monster	492	NOUN,OTHER
 rap	492	NOUN,OTHER
+jata	491	NOUN,OTHER
 seharian	491	OTHER
 ditewaskan	491	OTHER	menewaskan
 sayuran	491	NOUN,OTHER
@@ -7915,7 +7916,7 @@ rapuh	256	ADJECTIVE
 barito	256	OTHER
 beranang	256	OTHER
 berteman	256	OTHER
-lapor	256	VERB	melapor
+lapor	256	VERB
 demokratik	255	OTHER
 kewarganegaraan	255	NOUN,OTHER
 silinder	255	NOUN,OTHER
@@ -8072,7 +8073,7 @@ alim	247	ADJECTIVE
 didi	247	OTHER
 jimat	247	OTHER
 pengemis	247	OTHER
-sampailah	247	OTHER	menyampai
+sampailah	247	OTHER	sampai
 lepak	247	OTHER
 tunaikan	247	OTHER	menunaikan
 yup	247	OTHER
@@ -9019,7 +9020,7 @@ pepejal	207	NOUN,OTHER
 somalia	207	PROPER_NOUN
 sekelompok	207	OTHER
 tersimpan	207	OTHER
-timbang	207	VERB,ADJECTIVE	menimbang
+timbang	207	VERB,ADJECTIVE
 ginjal	207	NOUN,OTHER
 melur	207	OTHER
 pundi	207	NOUN,OTHER
@@ -9076,7 +9077,7 @@ tanahnya	205	OTHER	tanah
 bermusuhan	205	OTHER
 patung-patung	205	OTHER
 penuhnya	205	OTHER	penuh
-pecut	205	NOUN,VERB	memecut
+pecut	205	NOUN,VERB
 mph	205	OTHER
 yama	205	OTHER
 nakhoda	205	OTHER
@@ -10383,7 +10384,7 @@ pesawat-pesawat	163	NOUN,OTHER	pesawat
 vince	163	OTHER
 haidar	163	OTHER
 manado	163	OTHER
-lontar	163	NOUN,VERB	melontar
+lontar	163	NOUN,VERB
 dprd	163	OTHER
 katherine	163	OTHER
 mentafsir	163	OTHER	menafsir
@@ -10932,7 +10933,7 @@ bundesliga	151	OTHER
 sentimeter	151	OTHER
 china-jepun	151	OTHER
 menyapu	151	OTHER
-kilang-kilang	151	NOUN,OTHER	mengilang
+kilang-kilang	151	NOUN,OTHER	kilang
 terindah	151	OTHER
 wani	151	OTHER
 bunkface	151	OTHER
@@ -11937,6 +11938,7 @@ seol	131	OTHER
 tangkal	131	OTHER
 kamp	131	OTHER
 sepeda	131	OTHER
+sure	131	ADJECTIVE
 tandanya	131	OTHER	tanda
 klasifikasi	130	OTHER
 sharif	130	OTHER
@@ -12321,6 +12323,7 @@ katering	124	OTHER
 alejandro	124	OTHER
 tunggul	124	OTHER
 dek-m	124	OTHER
+serious	124	ADJECTIVE
 kerna	124	OTHER
 genggam	124	OTHER
 pelakunya	124	OTHER
@@ -12768,7 +12771,7 @@ isla	117	OTHER
 setidaknya	117	OTHER
 cucur	117	OTHER
 mardi	117	OTHER
-gulung	117	NOUN,OTHER	menggulung
+gulung	117	NOUN,OTHER
 membanjiri	117	OTHER
 ayunan	117	OTHER
 pemenjaraan	117	OTHER
@@ -12904,7 +12907,7 @@ biji-biji	115	OTHER
 mengorak	115	OTHER
 masyarakatnya	115	OTHER	masyarakat
 jalanraya	115	OTHER
-tentangnya	115	OTHER	menentang
+tentangnya	115	OTHER	tentang
 mercun	115	NOUN,OTHER
 zhen	115	OTHER
 bernyanyi	115	OTHER
@@ -13948,6 +13951,7 @@ rinching	101	OTHER
 rendsburg-eckernf	101	OTHER
 hain	101	OTHER
 terik	101	OTHER
+maun	101	OTHER
 jahil	101	ADJECTIVE
 myung	101	OTHER
 kenang	101	OTHER
@@ -14036,7 +14040,7 @@ bersuka	100	OTHER
 evakuasi	100	OTHER
 mommy	100	OTHER
 lakukannya	100	OTHER	melakukan
-ubatnya	100	OTHER	mengubat
+ubatnya	100	OTHER	ubat
 memfokuskan	99	OTHER
 islamiah	99	OTHER
 lengkungan	99	OTHER
@@ -14486,7 +14490,7 @@ jawatan-jawatan	94	NOUN,OTHER	jawatan
 biliknya	94	OTHER
 arafah	94	OTHER
 menyerahkannya	94	OTHER	menyerahkan
-karut	94	NOUN,OTHER	mengarut
+karut	94	NOUN,OTHER
 penyalaan	94	OTHER
 homestay	94	OTHER
 yip	94	OTHER
@@ -14599,7 +14603,7 @@ islamik	92	OTHER
 mendaratkan	92	OTHER
 musim-musim	92	NOUN,OTHER	musim
 sinis	92	OTHER
-rintis	92	OTHER	merintis
+rintis	92	OTHER
 pemergiannya	92	OTHER	pemergian
 luo	92	OTHER
 adenan	92	OTHER
@@ -14658,7 +14662,7 @@ komisaris	92	OTHER
 mungkir	92	VERB
 goda	92	OTHER
 menyambutnya	92	OTHER	menyambut
-tampal	92	NOUN,VERB	menampal
+tampal	92	NOUN,VERB
 mujarab	92	ADJECTIVE
 shalat	92	OTHER
 anugerahkan	92	OTHER	menganugerahkan
@@ -17912,7 +17916,7 @@ veto	66	VERB
 menarilah	66	VERB	menari
 campakkan	66	VERB	mencampakkan
 menemaniku	66	VERB	menemani
-tentangmu	66	VERB	menentang
+tentangmu	66	VERB	tentang
 terbangkan	66	VERB	menerbangkan
 kahwini	66	VERB	mengahwini
 mengajariku	66	VERB	mengajari
@@ -17955,7 +17959,6 @@ suaraku	66	VERB	suara
 telpon	66	VERB
 temanku	66	VERB	teman
 verbal	66	VERB
-jata	65	NOUN,OTHER
 membran	65	OTHER
 identifier	65	OTHER
 gers	65	OTHER
@@ -19787,6 +19790,7 @@ subdistrict	59	OTHER
 latvia	59	PROPER_NOUN
 spaniel	59	OTHER
 midi	59	OTHER
+miso	59	OTHER
 kacip	59	OTHER
 dirham	59	OTHER
 ditakrif	59	OTHER	mentakrif
@@ -20698,7 +20702,7 @@ picardie	56	OTHER
 direktori	56	OTHER
 subtropika	56	OTHER
 baltik	56	OTHER
-selia	56	OTHER	menyelia
+selia	56	OTHER
 ceres	56	OTHER
 minh	56	OTHER
 ntv	56	OTHER
@@ -20795,7 +20799,6 @@ nouvelle	56	OTHER
 lotud	56	OTHER
 kesaktian	56	OTHER
 urgell	56	OTHER
-serious	56	ADJECTIVE
 draupadi	56	OTHER
 meloloskan	56	OTHER
 menglembu	56	OTHER
@@ -22004,7 +22007,7 @@ khaibar	53	OTHER
 tutur	53	OTHER
 iba	53	OTHER
 yasir	53	OTHER
-empunya	53	NOUN,OTHER	empu
+empunya	53	NOUN,OTHER
 schleswig	53	OTHER
 madre	53	OTHER
 dimain	53	OTHER
@@ -23044,6 +23047,7 @@ aerenea	51	OTHER
 cyrtinus	51	OTHER
 xylotoles	51	OTHER
 bumetopia	51	OTHER
+wahah	51	OTHER
 berdozen	51	OTHER
 kelingking	51	OTHER
 riya	51	OTHER
@@ -24153,7 +24157,7 @@ diasuh	48	OTHER	mengasuh
 al-mahdi	48	OTHER
 ismailiyah	48	OTHER
 pengehadan	48	OTHER
-penjarakan	48	NOUN,ADJECTIVE	memenjarakan
+penjarakan	48	NOUN,ADJECTIVE
 norbert	48	OTHER
 mineralogi	48	OTHER
 tucson	48	OTHER
@@ -24202,7 +24206,7 @@ burhan	48	OTHER
 ghar	48	OTHER
 eads	48	OTHER
 elongata	48	OTHER
-lelong	48	NOUN,VERB	melelong
+lelong	48	NOUN,VERB
 alaudin	48	OTHER
 murali	48	OTHER
 miya	48	OTHER
@@ -24672,6 +24676,7 @@ coppa	47	OTHER
 sriwijaya	47	OTHER
 vy	47	OTHER
 peragaan	47	OTHER
+langkat	47	OTHER
 panini	47	OTHER
 rencong	47	NOUN,OTHER
 aitken	47	OTHER
@@ -25603,6 +25608,7 @@ natsu	45	OTHER
 spits	45	OTHER
 unggas	45	NOUN,OTHER
 benfica	45	OTHER
+haruan	45	NOUN,OTHER
 pelat	45	NOUN,ADJECTIVE
 planetesimal	45	OTHER
 terion	45	OTHER
@@ -26079,7 +26085,7 @@ skinny	45	OTHER
 tertelan	45	OTHER
 merintih	45	OTHER
 hiashi	45	OTHER
-lahu	45	VERB	melahu
+lahu	45	VERB
 al-quran-al-quran	45	NOUN,OTHER	al-quran
 jantan-jantan	45	NOUN,OTHER	jantan
 drebar	45	NOUN,OTHER
@@ -26940,7 +26946,7 @@ kemajuan-kemajuan	44	NOUN,OTHER	kemajuan
 pakatan-pakatan	44	NOUN,OTHER	pakatan
 pendapatan-pendapatan	44	NOUN,OTHER	pendapatan
 pengenalan-pengenalan	44	NOUN,OTHER	pengenalan
-penggal-penggal	44	NOUN,OTHER	memenggal
+penggal-penggal	44	NOUN,OTHER	penggal
 perkampungan-perkampungan	44	NOUN,OTHER	perkampungan
 ditakluki	43	OTHER	menakluki
 suleiman	43	OTHER
@@ -27856,6 +27862,7 @@ sachsen	42	OTHER
 teck	42	OTHER
 papirus	42	OTHER
 qarah	42	OTHER
+landai	42	OTHER
 tersisih	42	OTHER
 salurannya	42	OTHER
 mengitar	42	OTHER
@@ -28655,7 +28662,7 @@ kerinting	41	OTHER
 berbatang	41	OTHER
 cec	41	OTHER
 lampam	41	NOUN,OTHER
-jek	41	NOUN,OTHER	mengejek
+jek	41	NOUN,OTHER
 agen-agen	41	OTHER
 diheret	41	OTHER	mengheret
 ijmak	41	OTHER
@@ -32597,7 +32604,6 @@ appalachian	37	OTHER
 kepopularannya	37	OTHER	kepopularan
 pengion	37	OTHER
 mentaati	37	OTHER
-sure	37	ADJECTIVE
 cosmetics	37	OTHER
 adeep	37	OTHER
 reshmonu	37	OTHER
@@ -32898,7 +32904,6 @@ pinjaman-pinjaman	37	NOUN,OTHER	pinjaman
 simpang-simpang	37	NOUN,OTHER	simpang
 fikir-fikir	37	VERB	fikir
 orl	36	OTHER
-langkat	36	OTHER
 hidro	36	ADJECTIVE
 analitik	36	OTHER
 boron	36	NOUN,OTHER
@@ -34128,7 +34133,6 @@ monde	35	OTHER
 berjambul	35	OTHER
 keberkesanannya	35	OTHER	keberkesanan
 intravena	35	ADJECTIVE
-landai	35	OTHER
 jakob	35	OTHER
 syi	35	OTHER
 rockers	35	OTHER
@@ -35454,7 +35458,6 @@ unggulan	34	OTHER
 kochi	34	OTHER
 famicom	34	OTHER
 nyai	34	OTHER
-miso	34	OTHER
 ntsb	34	OTHER
 lycaenidae	34	OTHER
 saadong	34	OTHER
@@ -36958,7 +36961,6 @@ japonica	33	OTHER
 dihadapinya	33	OTHER	menghadapi
 pprt	33	OTHER
 loa	33	OTHER
-haruan	33	NOUN,OTHER
 duci	33	OTHER
 caen	33	OTHER
 eksplorasi	33	OTHER
@@ -37863,8 +37865,8 @@ shekar	33	OTHER
 jadikanlah	33	OTHER	menjadikan
 ditepati	33	OTHER	menepati
 jpam	33	OTHER
-caci	33	NOUN,VERB	mencaci
-kaut	33	NOUN,OTHER	mengaut
+caci	33	NOUN,VERB
+kaut	33	NOUN,OTHER
 bencana-bencana	33	NOUN,OTHER	bencana
 kamera-kamera	33	NOUN,OTHER	kamera
 karbon-karbon	33	NOUN,OTHER	karbon
@@ -39651,7 +39653,6 @@ dialeurodes	31	OTHER
 pharsalia	31	OTHER
 serani	31	OTHER
 desentralisasi	31	OTHER
-maun	31	OTHER
 dipantulkan	31	OTHER	memantulkan
 oligosen	31	OTHER
 mengilhami	31	OTHER
@@ -44637,7 +44638,7 @@ zumi	26	OTHER
 shamim	26	OTHER
 keun-suk	26	OTHER
 aken	26	OTHER
-diinspirasi	26	OTHER	menginspirasi
+diinspirasi	26	OTHER	inspirasi
 terri	26	OTHER
 bendung	26	OTHER	membendung
 sanubari	26	OTHER
@@ -47742,7 +47743,7 @@ phya	24	OTHER
 bakara	24	OTHER
 daesh	24	OTHER
 jarno	24	OTHER
-inspirasinya	24	OTHER	menginspirasi
+inspirasinya	24	OTHER	inspirasi
 basso	24	OTHER
 kuri	24	OTHER
 milos	24	OTHER
@@ -49102,7 +49103,6 @@ jayakumar	23	OTHER
 ekstensi	23	OTHER
 asuransi	23	OTHER
 kebangsaaan	23	OTHER
-wahah	23	OTHER
 jahal	23	OTHER
 gash	23	OTHER
 transliteration	23	OTHER
@@ -56175,6 +56175,7 @@ stenochroma	19	OTHER
 zonopterus	19	OTHER
 wooloo	19	OTHER
 pseudoechthistatus	19	OTHER
+kasau	19	NOUN,OTHER
 boyot	19	ADJECTIVE
 teguk	19	VERB
 bela-bela	19	NOUN,OTHER	bela
@@ -61821,7 +61822,6 @@ superfortress	16	OTHER
 destino	16	OTHER
 pencalang	16	OTHER
 scortechinii	16	OTHER
-kasau	16	NOUN,OTHER
 stump	16	OTHER
 calophyllum	16	OTHER
 nymph	16	OTHER
@@ -66773,7 +66773,7 @@ benoa	14	OTHER
 jou	14	OTHER
 ancak	14	OTHER
 metilena	14	OTHER
-seorangnya	14	OTHER	seorang
+seorangnya	14	OTHER	orang
 pembentang	14	OTHER
 telco	14	OTHER
 pengajuan	14	OTHER
@@ -76684,7 +76684,7 @@ gujar	12	OTHER
 minyue	12	OTHER
 pembacaannya	12	OTHER
 lipi	12	OTHER
-ditata	12	OTHER	menata
+ditata	12	OTHER	tata
 aktviti	12	OTHER	aktiviti
 debating	12	OTHER
 menyelesai	12	OTHER
@@ -81681,7 +81681,7 @@ zeal	6	NOUN,OTHER
 globalisme	6	NOUN,OTHER
 gancu	6	NOUN,OTHER
 takaran	6	NOUN,OTHER
-reruai	6	NOUN,OTHER	ruai
+reruai	6	NOUN,OTHER
 catu	6	NOUN,VERB
 bohey	6	NOUN,OTHER
 nganga	6	ADJECTIVE
@@ -81803,7 +81803,7 @@ rombak	5	VERB	merombak
 cadi	5	NOUN,OTHER
 akas	5	NOUN,ADJECTIVE
 slay	5	NOUN,OTHER
-kikis	5	ADJECTIVE	mengikis
+kikis	5	ADJECTIVE
 timol	5	NOUN,OTHER
 vasektomi	5	NOUN,OTHER
 amoral	5	ADJECTIVE
@@ -81812,6 +81812,7 @@ palat	5	NOUN,OTHER
 betuah	5	ADJECTIVE
 serbet	5	NOUN,OTHER
 cilawagi	5	NOUN,OTHER
+uruf	5	NOUN,OTHER
 abdi-abdi	5	NOUN,OTHER	abdi
 abdomen-abdomen	5	NOUN,OTHER	abdomen
 acuan-acuan	5	NOUN,OTHER	acuan
@@ -81968,7 +81969,6 @@ mozarela	4	NOUN,OTHER
 intermolekul	4	ADJECTIVE
 jimak	4	NOUN,OTHER
 tayum	4	NOUN,OTHER
-uruf	4	NOUN,OTHER
 guideline	4	NOUN,OTHER
 nyit	4	VERB
 penumpuk	4	NOUN,OTHER
@@ -81990,7 +81990,9 @@ selenografi	4	NOUN,OTHER
 bombastik	4	ADJECTIVE
 peperoni	4	NOUN,OTHER
 kabriolet	4	NOUN,OTHER
+dawat	4	NOUN,OTHER
 lunyai	4	ADJECTIVE
+hampus	4	NOUN,OTHER
 adipati-adipati	4	NOUN,OTHER	adipati
 akronim-akronim	4	NOUN,OTHER	akronim
 alahan-alahan	4	NOUN,OTHER	alahan
@@ -82076,7 +82078,7 @@ paksaan-paksaan	4	NOUN,OTHER	paksaan
 pankreas-pankreas	4	NOUN,OTHER	pankreas
 pantauan-pantauan	4	NOUN,OTHER	pantauan
 pantulan-pantulan	4	NOUN,OTHER	pantulan
-pecut-pecut	4	NOUN,OTHER	memecut
+pecut-pecut	4	NOUN,OTHER	pecut
 pelacur-pelacur	4	NOUN,OTHER	pelacur
 pelacuran-pelacuran	4	NOUN,OTHER	pelacuran
 pemodelan-pemodelan	4	NOUN,OTHER	pemodelan
@@ -82317,7 +82319,7 @@ lembar-lembar	3	NOUN,OTHER	lembar
 lindungan-lindungan	3	NOUN,OTHER	lindungan
 litium-litium	3	NOUN,OTHER	litium
 lompatan-lompatan	3	NOUN,OTHER	lompatan
-lontar-lontar	3	NOUN,OTHER	melontar
+lontar-lontar	3	NOUN,OTHER	lontar
 magma-magma	3	NOUN,OTHER	magma
 mandian-mandian	3	NOUN,OTHER	mandian
 mentari-mentari	3	NOUN,OTHER	mentari
@@ -82475,12 +82477,11 @@ baraan	2	NOUN,OTHER
 groto	2	NOUN,OTHER
 piha	2	NOUN,OTHER
 akliah	2	ADJECTIVE
-dawat	2	NOUN,OTHER
 uslub	2	NOUN,OTHER
 pesong	2	ADJECTIVE
 jubur	2	NOUN,OTHER
 luyu	2	ADJECTIVE
-abilah	2	NOUN,OTHER	abi
+abilah	2	NOUN,OTHER
 cagu	2	NOUN,OTHER
 medsos	2	NOUN,OTHER
 arbaa	2	NOUN,OTHER
@@ -82581,7 +82582,7 @@ geofizik-geofizik	2	NOUN,OTHER	geofizik
 gerombolan-gerombolan	2	NOUN,OTHER	gerombolan
 gincu-gincu	2	NOUN,OTHER	gincu
 golok-golok	2	NOUN,OTHER	golok
-gulung-gulung	2	NOUN,OTHER	menggulung
+gulung-gulung	2	NOUN,OTHER	gulung
 harem-harem	2	NOUN,OTHER	harem
 hartawan-hartawan	2	NOUN,OTHER	hartawan
 herbivor-herbivor	2	NOUN,OTHER	herbivor
@@ -82603,7 +82604,7 @@ kadaran-kadaran	2	NOUN,OTHER	kadaran
 kakaktua-kakaktua	2	NOUN,OTHER	kakaktua
 kalkulator-kalkulator	2	NOUN,OTHER	kalkulator
 kartografi-kartografi	2	NOUN,OTHER	kartografi
-karut-karut	2	NOUN,OTHER	mengarut
+karut-karut	2	NOUN,OTHER	karut
 katarak-katarak	2	NOUN,OTHER	katarak
 kati-kati	2	NOUN,OTHER	kati
 kation-kation	2	NOUN,OTHER	kation
@@ -82824,7 +82825,7 @@ adicita	1	NOUN,OTHER
 adiraja	1	NOUN,OTHER
 advertensi	1	NOUN,OTHER
 adikong	1	NOUN,OTHER
-komku	1	NOUN,OTHER	kom
+komku	1	NOUN,OTHER
 duwur	1	NOUN,OTHER
 berberas	1	ADJECTIVE
 jurukimpal	1	NOUN,OTHER
@@ -82956,7 +82957,6 @@ pesen	1	NOUN,OTHER
 cringe	1	ADJECTIVE
 jurusuntik	1	NOUN,OTHER
 juruvaksin	1	NOUN,OTHER
-hampus	1	NOUN,OTHER
 kaukab	1	NOUN,OTHER
 qarar	1	ADJECTIVE
 penggarit	1	NOUN,OTHER
@@ -82982,7 +82982,7 @@ abdikasi-abdikasi	1	NOUN,OTHER	abdikasi
 abet-abet	1	NOUN,OTHER	abet
 abiad-abiad	1	NOUN,OTHER	abiad
 abid-abid	1	NOUN,OTHER	abid
-abilah-abilah	1	NOUN,OTHER	abi
+abilah-abilah	1	NOUN,OTHER	abilah
 abintara-abintara	1	NOUN,OTHER	abintara
 abiogenesis-abiogenesis	1	NOUN,OTHER	abiogenesis
 abiotik-abiotik	1	NOUN,OTHER	abiotik
@@ -83141,7 +83141,7 @@ burit-burit	1	NOUN,OTHER	burit
 busu-busu	1	NOUN,OTHER	busu
 butana-butana	1	NOUN,OTHER	butana
 buyut-buyut	1	NOUN,OTHER	buyut
-caci-maki	1	NOUN,OTHER	mencaci
+caci-maki	1	NOUN,OTHER	caci
 cacian-cacian	1	NOUN,OTHER	cacian
 cadar-cadar	1	NOUN,OTHER	cadar
 cadi-cadi	1	NOUN,OTHER	cadi
@@ -83193,7 +83193,7 @@ ekstasi-ekstasi	1	NOUN,OTHER	ekstasi
 elektrodinamik-elektrodinamik	1	NOUN,OTHER	elektrodinamik
 elektrolisis-elektrolisis	1	NOUN,OTHER	elektrolisis
 emolumen-emolumen	1	NOUN,OTHER	emolumen
-empunya-empunya	1	NOUN,OTHER	empu
+empunya-empunya	1	NOUN,OTHER	empunya
 enau-enau	1	NOUN,OTHER	enau
 epidemik-epidemik	1	NOUN,OTHER	epidemik
 epigraf-epigraf	1	NOUN,OTHER	epigraf
@@ -83313,7 +83313,7 @@ janur-janur	1	NOUN,OTHER	janur
 jaras-jaras	1	NOUN,OTHER	jaras
 jeda-jeda	1	NOUN,OTHER	jeda
 jejas-jejas	1	NOUN,OTHER	jejas
-jek-jek	1	NOUN,OTHER	mengejek
+jek-jek	1	NOUN,OTHER	jek
 jembalang-jembalang	1	NOUN,OTHER	jembalang
 jerayawara-jerayawara	1	NOUN,OTHER	jerayawara
 jerayun-jerayun	1	NOUN,OTHER	jerayun
@@ -83358,7 +83358,7 @@ karton-karton	1	NOUN,OTHER	karton
 kasa-kasa	1	NOUN,OTHER	kasa
 kasyaf-kasyaf	1	NOUN,OTHER	kasyaf
 kaukab-kaukab	1	NOUN,OTHER	kaukab
-kaut-kaut	1	NOUN,OTHER	mengaut
+kaut-kaut	1	NOUN,OTHER	kaut
 kaviar-kaviar	1	NOUN,OTHER	kaviar
 kealpaan-kealpaan	1	NOUN,OTHER	kealpaan
 kebertanggungjawaban-kebertanggungjawaban	1	NOUN,OTHER	kebertanggungjawaban
@@ -83434,7 +83434,7 @@ klimaks-klimaks	1	NOUN,OTHER	klimaks
 klorometana-klorometana	1	NOUN,OTHER	klorometana
 koala-koala	1	NOUN,OTHER	koala
 kocek-kocek	1	NOUN,OTHER	kocek
-komku-komku	1	NOUN,OTHER	kom
+komku-komku	1	NOUN,OTHER	komku
 komponis-komponis	1	NOUN,OTHER	komponis
 kompos-kompos	1	NOUN,OTHER	kompos
 komrad-komrad	1	NOUN,OTHER	komrad
@@ -83473,7 +83473,7 @@ leburan-leburan	1	NOUN,OTHER	leburan
 leksikon-leksikon	1	NOUN,OTHER	leksikon
 lektin-lektin	1	NOUN,OTHER	lektin
 lekuk-lekuk	1	NOUN,OTHER	lekuk
-lelong-lelong	1	NOUN,OTHER	melelong
+lelong-lelong	1	NOUN,OTHER	lelong
 lema-lema	1	NOUN,OTHER	lema
 lemparan-lemparan	1	NOUN,OTHER	lemparan
 leting-leting	1	NOUN,OTHER	leting
@@ -83639,7 +83639,7 @@ penimbangan-penimbangan	1	NOUN,OTHER	penimbangan
 peninggian-peninggian	1	NOUN,OTHER	peninggian
 peniti-peniti	1	NOUN,OTHER	peniti
 penitratan-penitratan	1	NOUN,OTHER	penitratan
-penjarakan-penjarakan	1	NOUN,OTHER	memenjarakan
+penjarakan-penjarakan	1	NOUN,OTHER	penjarakan
 penolak-penolak	1	NOUN,OTHER	penolak
 penontonan-penontonan	1	NOUN,OTHER	penontonan
 pensterilan-pensterilan	1	NOUN,OTHER	pensterilan
@@ -83741,7 +83741,7 @@ rencong-rencong	1	NOUN,OTHER	rencong
 renjatan-renjatan	1	NOUN,OTHER	renjatan
 rentaka-rentaka	1	NOUN,OTHER	rentaka
 rerambut-rerambut	1	NOUN,OTHER	rerambut
-reruai-reruai	1	NOUN,OTHER	ruai
+reruai-reruai	1	NOUN,OTHER	reruai
 resapan-resapan	1	NOUN,OTHER	resapan
 resdung-resdung	1	NOUN,OTHER	resdung
 retakan-retakan	1	NOUN,OTHER	retakan
@@ -83943,7 +83943,7 @@ zarahan-zarahan	1	NOUN,OTHER	zarahan
 zawiat-zawiat	1	NOUN,OTHER	zawiat
 hebah-hebah	1	VERB	hebah
 kecek-kecek	1	VERB	kecek
-lahu-lahu	1	VERB	melahu
+lahu-lahu	1	VERB	lahu
 teriak-teriak	1	VERB	teriak
 abnormal-abnormal	1	ADJECTIVE	abnormal
 ajab-ajab	1	ADJECTIVE	ajab

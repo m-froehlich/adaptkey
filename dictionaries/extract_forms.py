@@ -77,10 +77,12 @@ CATEGORIES = {
 }
 
 # Features only more_sources.py gives: reported speech, obligation (Latvian), habitual past (Lithuanian); the aspects and the focus of Tagalog
-# verbs; for Malay and Indonesian the stem, the root, the suffixes "-ku, -mu, -nya", "-lah", "-kah" and "-pun".
+# verbs; for Malay and Indonesian the stem, the root, the suffixes "-ku, -mu, -nya", "-lah", "-kah" and "-pun"; the Tagalog
+# linker "-ng"; for Swahili verbs the relative ("anayesoma", who reads) and the object inside the verb ("anamsoma").
 MORE_FEATURES = {"QUOT", "DEB", "FREQ", "HALF", "VIR", "NVIR", "COMPL", "PROG", "CONT", "OBJ", "BEN", "DIR", "CAUS", "ACT", "BASE", "ROOT",
                  "PSS1", "PSS2", "PSS3", "EMPH", "INT", "PUN", "INFL",
-                 "PSS1P", "PSS2P", "PSS3P", "ART", "DEM", "PRF", "INTS", "NMLZ", "POT", "NFIN2", "NFIN3", "EVID", "NEC", "OPT", "PLUP"}
+                 "PSS1P", "PSS2P", "PSS3P", "ART", "DEM", "PRF", "INTS", "NMLZ", "POT", "NFIN2", "NFIN3", "EVID", "NEC", "OPT", "PLUP",
+                 "LNK", "REL", "REFL", "ARGAC1S", "ARGAC2S", "ARGAC3S", "ARGAC1P", "ARGAC3P"}
 
 # Fixed order inside a bundle, so that equal bundles are equal strings.
 ORDER = ["POS", "CMPR", "SPRL", "PRED", "STR", "WEAK", "MIX", "DEF", "INDF",

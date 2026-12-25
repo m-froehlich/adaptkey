@@ -80,6 +80,7 @@ class Forms:
         self._by_stem = None
         self._by_affix = None
         self._found = {}
+        self._cells = {}
 
     def add(self, lemma, pos, features, cells):
         """`cells`: {surface: iterable of bundles}; where two surfaces share a bundle, the better one comes first."""
@@ -99,18 +100,24 @@ class Forms:
         self.lexemes.append((stem, self._pattern_ids[pattern], pos, features))
         self._by_stem = None
         self._found.clear()
+        self._cells.clear()
 
     def lemma(self, lexeme):
         prefix, suffix, _ = self.patterns[lexeme[1]][0]
         return prefix + lexeme[0] + suffix
 
     def cells(self, lexeme):
-        """{surface: set of bundles} of one lexeme, usual forms first; a lemma cell without bundles is left out."""
-        result = defaultdict(set)
-        for prefix, suffix, bundles in self.patterns[lexeme[1]]:
-            if bundles:
-                result[prefix + lexeme[0] + suffix].update(self.bundles[bundles])
-        return dict(result)
+        """{surface: set of bundles} of one lexeme (not to be changed), usual forms first; a lemma cell without bundles is left out."""
+        known = self._cells.get(lexeme)
+        if known is None:
+            result = defaultdict(set)
+            for prefix, suffix, bundles in self.patterns[lexeme[1]]:
+                if bundles:
+                    result[prefix + lexeme[0] + suffix].update(self.bundles[bundles])
+            if len(self._cells) >= 20000:
+                self._cells.clear()
+            known = self._cells[lexeme] = dict(result)
+        return known
 
     def lexemes_of(self, surface):
         """
@@ -124,12 +131,12 @@ class Forms:
         if self._by_stem is None:
             self._by_stem = defaultdict(list)
             for rank, lexeme in enumerate(self.lexemes):
-                self._by_stem[lexeme[0].lower()].append((rank, lexeme))
+                self._by_stem[lower(lexeme[0])].append((rank, lexeme))
             self._by_affix = defaultdict(set)
             for i, pattern in enumerate(self.patterns):
                 for prefix, suffix, _ in pattern:
-                    self._by_affix[(prefix.lower(), suffix.lower())].add(i)
-        key = surface.lower()
+                    self._by_affix[(lower(prefix), lower(suffix))].add(i)
+        key = lower(surface)
         found = []
         for start in range(len(key) + 1):
             for end in range(start, len(key) + 1):
@@ -140,7 +147,7 @@ class Forms:
         def order(ranked):
             lemma = self.lemma(ranked[1])
             rare = "*RARE" in ranked[1][3].split(";")
-            return rare, 0 if lemma == surface else 1 if lemma.lower() == key else 2, ranked[0]
+            return rare, 0 if lemma == surface else 1 if lower(lemma) == key else 2, ranked[0]
 
         self._found[surface] = [lexeme for _, lexeme in sorted(set(found), key=order)]
         return self._found[surface]
@@ -220,6 +227,11 @@ def read_paradigms(path):
             lemma, pos, features, text = line.rstrip("\n").split("\t")
             yield lemma, pos, features, {surface: bundles.split("|") for surface, bundles in
                                          (cell.split("=") for cell in text.split(" "))}
+
+
+def lower(word):
+    """Python makes two characters of the Turkish "İ": "i" and a loose dot, so that "İstanbul" would not be found as "istanbul"."""
+    return word.lower().replace("i\u0307", "i")
 
 
 def exceptions(path):

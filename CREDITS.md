@@ -74,6 +74,9 @@ Additional sources of the **other** dictionaries (D-688):
     dump of 2026-12-23. Licence: CC0 1.0.
   - Slovak and Lithuanian: the training parts of the **Universal Dependencies** treebanks Slovak SNK and Lithuanian ALKSNIS,
     https://universaldependencies.org/treebanks/sk_snk and https://universaldependencies.org/treebanks/lt_alksnis. Licence: CC BY-SA 4.0.
+  - Tagalog verbs, adjectives and nouns: the training part of the **Universal Dependencies** treebank Tagalog NewsCrawl by Elsie Marie Or,
+    Angelina Aquino and Lester James Miranda, https://universaldependencies.org/treebanks/tl_newscrawl. Licence: CC BY-SA 4.0. Changed: only
+    words with their base form and function are used, no sentences are contained.
   - French and Italian words with an apostrophe (`apostrophe_words.tsv`, `apostrophe_pairs.tsv`): counted in the sentences of **Tatoeba**,
     https://tatoeba.org, export of December 2026, written by its contributors. Licence: CC BY 2.0 FR. Only counts are used, no sentences are contained.
   - Malay and Indonesian: **MALINDO Morph** by Hiroki Nomoto, Hannah Choi, David Moeljadi and Francis Bond (LREC 2018),

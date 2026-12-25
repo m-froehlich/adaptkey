@@ -42,7 +42,7 @@ class Dictionary:
                 if len(parts) > 1:
                     self.words[parts[0]] = int(parts[1])
                     self.tags[parts[0]] = set(parts[2].split(",")) if len(parts) > 2 else set()
-        self.lower = {word.lower() for word in self.words}
+        self.lower = {word_forms.lower(word) for word in self.words}
 
     def frequency(self, word):
         return self.words.get(word, 0)
@@ -59,14 +59,14 @@ def without_false_mark(paradigm):
 
 def select(paradigms, dictionary, config):
     """Returns the paradigms to ship, see step 1 above."""
-    chosen = [p for p in paradigms if p[0].lower() in dictionary.lower]
-    explained = {surface.lower() for p in chosen for surface in p[3]}
+    chosen = [p for p in paradigms if word_forms.lower(p[0]) in dictionary.lower]
+    explained = {word_forms.lower(surface) for p in chosen for surface in p[3]}
     tags = config.get("dictionary_tags", {})
     for p in paradigms:
-        if p[0].lower() in dictionary.lower:
+        if word_forms.lower(p[0]) in dictionary.lower:
             continue
         lemma, pos, features, cells = p
-        new = [s for s in cells if s in dictionary.words and s.lower() not in explained
+        new = [s for s in cells if s in dictionary.words and word_forms.lower(s) not in explained
                and dictionary.tags[s] & set(tags.get(pos, ()))]
         if new and not set(features.split(";")) & set(config.get("names", [])):
             chosen.append(p)
@@ -76,10 +76,10 @@ def select(paradigms, dictionary, config):
 def fill_gaps(paradigms, second, dictionary, config):
     """What the first source does not explain is taken from the second one - for lemmas the first one does not have at all."""
     present = {p[:2] for p in paradigms}
-    explained = {surface.lower() for p in paradigms for surface in p[3]}
+    explained = {word_forms.lower(surface) for p in paradigms for surface in p[3]}
     tags = config.get("dictionary_tags", {})
     return [p for p in second if p[:2] not in present and any(
-        s in dictionary.words and s.lower() not in explained and dictionary.tags[s] & set(tags.get(p[1], ())) for s in p[3])]
+        s in dictionary.words and word_forms.lower(s) not in explained and dictionary.tags[s] & set(tags.get(p[1], ())) for s in p[3])]
 
 
 class Compounds:
@@ -94,7 +94,7 @@ class Compounds:
         for lemma, pos, features, cells in paradigms:
             if pos == rules["pos"] and lemma[0].isupper() != self.small:
                 for surface in cells:
-                    self.heads[surface.lower()].append((lemma, features, cells))
+                    self.heads[word_forms.lower(surface)].append((lemma, features, cells))
 
     def first_part_known(self, part):
         for joint in self.rules["joints"]:
@@ -106,7 +106,7 @@ class Compounds:
 
     def split(self, word):
         """Returns (first part, head lemma, features, cells) with the longest possible head, or None."""
-        key = word.lower()
+        key = word_forms.lower(word)
         for at in range(self.rules["min_first"], len(key) - self.rules["min_head"] + 1):
             candidates = self.heads.get(key[at:])
             if not candidates or not self.first_part_known(key[:at].rstrip("-")):
@@ -115,7 +115,7 @@ class Compounds:
                       and self.dictionary.frequency(c[0]) >= self.dictionary.frequency(word)]
             if usable:
                 # "Niederschlagssummen" is a plural of "Summe", not a noun with "Summen" at its end.
-                head = max(usable, key=lambda c: self.dictionary.frequency(c[0]) * (3 if c[0].lower() == key[at:] else 1))
+                head = max(usable, key=lambda c: self.dictionary.frequency(c[0]) * (3 if word_forms.lower(c[0]) == key[at:] else 1))
                 return word[:at], *head
         return None
 
@@ -127,7 +127,7 @@ class Compounds:
         hyphen = first.endswith("-")
 
         def join(surface):
-            return first + (surface if hyphen or self.small else surface[0].lower() + surface[1:])
+            return first + (surface if hyphen or self.small else word_forms.lower(surface[0]) + surface[1:])
 
         return (join(lemma), self.rules["pos"], bundle(set(filter(None, features.split(";"))) | {"*COMP"}),
                 {join(surface): bundles for surface, bundles in cells.items()})
@@ -136,15 +136,15 @@ class Compounds:
 def add_compounds(paradigms, dictionary, config):
     if "compounds" not in config:
         return []
-    explained = {surface.lower() for p in paradigms for surface in p[3]}
+    explained = {word_forms.lower(surface) for p in paradigms for surface in p[3]}
     compounds = Compounds(paradigms, dictionary, config["compounds"])
     added = {}
     small = config["compounds"].get("small", False)
     for word, tags in dictionary.tags.items():
-        if ("NOUN" in tags or small and tags == {"OTHER"}) and "PROPER_NOUN" not in tags and word.lower() not in explained and word[0].isupper() != small:
+        if ("NOUN" in tags or small and tags == {"OTHER"}) and "PROPER_NOUN" not in tags and word_forms.lower(word) not in explained and word[0].isupper() != small:
             paradigm = compounds.paradigm(word)
             # "Wissenschafts" is a fragment of a word that is well known, not a genitive of "Wissen" + "Schaft".
-            if paradigm and paradigm[0].lower() not in explained:
+            if paradigm and word_forms.lower(paradigm[0]) not in explained:
                 added.setdefault(paradigm[0], paradigm)
     return list(added.values())
 
@@ -161,7 +161,8 @@ def confirmations(second):
 
 def order_variants(paradigm, dictionary, config, confirmed=None):
     """
-    Step 3. Returns the paradigm with its cells in order and the marks added. `confirmed` is what the second source says about
+    Step 3. Returns the paradigm with its cells in order and the marks added. Functions the config lists in "several_forms" have several forms
+    side by side that mean different things (the Turkic converbs "gelip, gelince, gelerek"), none of them a rare variant of the other. `confirmed` is what the second source says about
     this lemma: where it knows a function, a form it does not list for it is no usual one, whatever its frequency says
     ("schon" is frequent, but not as a form of "schonen").
     """
@@ -178,8 +179,11 @@ def order_variants(paradigm, dictionary, config, confirmed=None):
     telling = {"ADJ": ("POS", "CMPR", "SPRL"), "NUM": ("NOM", "GEN", "DAT", "ACC")}.get(pos, ("SG", "PL"))
     by_function = defaultdict(list)
     kinds = defaultdict(set)
+    several = set(config.get("several_forms", []))
     for surface, bundles in cells.items():
         for b in bundles:
+            if several & set(b.split(";")):
+                continue
             by_function[b].append(surface)
             kinds[surface].add(tuple(f for f in b.split(";") if f in telling))
 
@@ -194,7 +198,7 @@ def order_variants(paradigm, dictionary, config, confirmed=None):
     def evidence(surface):
         if refuted(surface):
             return -2
-        rivals = {s for b in cells[surface] for s in by_function[b]} - {surface}
+        rivals = {s for b in cells[surface] for s in by_function.get(b, ())} - {surface}
         if doubtful(surface) and any(len(kinds[s]) == 1 for s in rivals):
             return -1
         return dictionary.frequency(surface)
@@ -301,7 +305,7 @@ def check_compounds(paradigms, dictionary, config):
     samples = defaultdict(list)
     rule = Compounds(paradigms, dictionary, rules)
     for lemma in random.sample(lemmas, min(4000, len(lemmas))):
-        hidden = lemma.lower()
+        hidden = word_forms.lower(lemma)
         kept = rule.heads.pop(hidden, None)
         built = rule.paradigm(lemma)
         if kept:
@@ -325,8 +329,8 @@ def check_compounds(paradigms, dictionary, config):
                 for b in bundles:
                     first.setdefault(b, surface)
             prefix = len(lemma) - len(head[0])
-            wrong = [b for b, s in first.items() if b in functions and lemma[:prefix] + s.lower()
-                     not in {lemma[:prefix] + f[prefix:].lower() for f in functions[b]}]
+            wrong = [b for b, s in first.items() if b in functions and lemma[:prefix] + word_forms.lower(s)
+                     not in {lemma[:prefix] + word_forms.lower(f[prefix:]) for f in functions[b]}]
             verdict = "other forms" if wrong else "right"
         result[verdict] += 1
         if verdict != "right" and len(samples[verdict]) < 12:
@@ -345,8 +349,8 @@ def main(code, compounds_only):
     if extra.exists():
         added = list(word_forms.read_paradigms(extra))
         # Determiners written by hand replace what the source says about these words as determiners: its tables mix articles up.
-        by_hand = {surface.lower() for p in added if p[1] == "DET" for surface in p[3]}
-        paradigms = [p for p in paradigms if p[1] != "DET" or p[0].lower() not in by_hand] + added
+        by_hand = {word_forms.lower(surface) for p in added if p[1] == "DET" for surface in p[3]}
+        paradigms = [p for p in paradigms if p[1] != "DET" or word_forms.lower(p[0]) not in by_hand] + added
     paradigms = [without_false_mark(p) for p in paradigms]
     chosen = select(paradigms, dictionary, config)
     if compounds_only:

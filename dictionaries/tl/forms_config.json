@@ -17,6 +17,11 @@
         "N",
         "ADJ"
     ],
+    "dictionary_tags": {
+        "V": [
+            "NOUN"
+        ]
+    },
     "script": "^[A-Za-zÀ-ɏḀ-ỿʻʼ'’-]+$",
     "find_names": false
 }

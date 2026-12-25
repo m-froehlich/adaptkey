@@ -28,6 +28,7 @@ from collections import Counter, defaultdict
 from multiprocessing import Pool
 
 import more_tables
+import rule_tables
 import word_forms
 from extract_forms import CATEGORIES, Extractor, build_cache, bundle, chunks, is_word, load_config, merged, read_chunk, start_worker
 from more_tables import DUMPS, joined, lines
@@ -122,7 +123,7 @@ LATIN = str.maketrans("abvgdđežzijklmnoprstćufhcčš", "абвгдђежзи�
 
 
 def cyrillic(word):
-    low = word.lower().replace("dž", "џ").replace("lj", "љ").replace("nj", "њ").translate(LATIN)
+    low = word_forms.lower(word).replace("dž", "џ").replace("lj", "љ").replace("nj", "њ").translate(LATIN)
     return low[0].upper() + low[1:] if word[0].isupper() else low
 
 
@@ -169,7 +170,7 @@ def sister_words(serbian):
         rate = rates[path[:2]] = defaultdict(float)
         for line in lines(DUMPS / path):
             surface, _, tag, _, _, _, count, share = line.split("\t")
-            if tag[:2] != "Np" and count != "0" and is_word(surface) and surface == surface.lower():
+            if tag[:2] != "Np" and count != "0" and is_word(surface) and surface == word_forms.lower(surface):
                 ordinary.add(surface)
                 rate[surface] += float(share)
     own, other = (rates["sr"], rates["hr"]) if serbian else (rates["hr"], rates["sr"])
@@ -191,10 +192,10 @@ def lexicon(code, wanted):
         surface, lemma, tag, _, _, _, count, _ = line.split("\t")
         if tag[0] not in "NAVRM" or "â" in surface or not is_word(surface) or not is_word(lemma):
             continue
-        if serbian and (ENGLISH.search(surface.lower()) or ENGLISH.search(lemma.lower())):
+        if serbian and (ENGLISH.search(word_forms.lower(surface)) or ENGLISH.search(word_forms.lower(lemma))):
             continue
         low = write(lemma)
-        if low.lower() not in wanted:
+        if word_forms.lower(low) not in wanted:
             continue
         read = multext(tag, surface)
         if not read or count == "0" and (tag[0] == "V" and tag[2] in "ae" or tag == "Rr"):
@@ -231,7 +232,7 @@ def tezaurs(code, wanted):
     for line in lines(DUMPS / "lv" / "tezaurs.tsv.gz"):
         lemma, own, *rest = line.split("\t")
         pos = LATVIAN_POS.get(dict(p.split(":", 1) for p in own.split("|") if ":" in p).get("Vārdšķira"))
-        if not pos or not is_word(lemma) or lemma.lower() not in wanted:
+        if not pos or not is_word(lemma) or word_forms.lower(lemma) not in wanted:
             continue
         if pos == "N" and lemma[0].isupper():
             pos = "PROPN"
@@ -273,7 +274,7 @@ def malindo(code, wanted):
     tags = {}
     with open(DUMPS / code / "dict_start.tsv", encoding="utf-8") as rows:
         for row in (line.rstrip("\n").split("\t") for line in rows):
-            tags[row[0].lower()] = set(row[2].split(",")) if len(row) > 2 else set()
+            tags[word_forms.lower(row[0])] = set(row[2].split(",")) if len(row) > 2 else set()
     found = defaultdict(lambda: defaultdict(set))
     verbs = set()
     # The part collected from the web has misspellings ("meletakan"); a base form counts only if a printed dictionary has it.
@@ -282,7 +283,7 @@ def malindo(code, wanted):
     with open(DUMPS / "ms" / "malindo_dic_2024.tsv", encoding="utf-8") as rows:
         for row in rows:
             _, _, surface, prefix, suffix, circumfix, doubled, source, _, lemma = row.rstrip("\n").split("\t")
-            if source not in ("Kamus", "Leipzig") or doubled != "0" or surface != surface.lower() or not is_word(surface):
+            if source not in ("Kamus", "Leipzig") or doubled != "0" or surface != word_forms.lower(surface) or not is_word(surface):
                 continue
             for whole in lemma.split("@"):
                 parts = [part for part in whole.split("+")]
@@ -653,8 +654,8 @@ def treebank_words(path):
             given = dict(f.split("=") for f in parts[5].split("|") if "=" in f)
             features = {TREEBANK_VALUES[k][v] for k, v in given.items() if v in TREEBANK_VALUES.get(k, ())}
             # Estonian base forms show their joints: "kesk_kool", "puudu=mine".
-            lemma = parts[2].lower()
-            yield parts[1].lower(), re.sub("(?<=.)[_=](?=.)", "", lemma) if path.name.startswith("et_") else lemma, TREEBANK_POS[parts[3]], features, given
+            lemma = word_forms.lower(parts[2])
+            yield word_forms.lower(parts[1]), re.sub("(?<=.)[_=](?=.)", "", lemma) if path.name.startswith("et_") else lemma, TREEBANK_POS[parts[3]], features, given
 
 
 def treebank(code, wanted):
@@ -760,11 +761,11 @@ def lithuanian_nouns(code, wanted):
     Nouns of the dictionary no source describes: their declension follows from the base form. Taken only if at least half of
     the 14 forms really occur in the dictionary or in wordfreq, and the word is no form of a known one.
     """
-    explained = {surface.lower() for _, _, _, cells in word_forms.read_paradigms(DUMPS / code / "paradigms.tsv") for surface in cells}
+    explained = {word_forms.lower(surface) for _, _, _, cells in word_forms.read_paradigms(DUMPS / code / "paradigms.tsv") for surface in cells}
     with open(DUMPS / code / "dict_start.tsv", encoding="utf-8") as rows:
         words = [(p[0], p[2].split(",") if len(p) > 2 else []) for p in (line.rstrip("\n").split("\t") for line in rows)]
     for word, tags in words:
-        if word in explained or word != word.lower() or not is_word(word) or not set(tags) & {"NOUN", "OTHER"} or "PROPER_NOUN" in tags:
+        if word in explained or word != word_forms.lower(word) or not is_word(word) or not set(tags) & {"NOUN", "OTHER"} or "PROPER_NOUN" in tags:
             continue
         kind = lithuanian_kind(word, {"MASC"} if word.endswith("is") else set())
         if not kind:
@@ -1014,30 +1015,44 @@ def grow_dutch(lemma, pos, features, cells, wanted=()):
     return grown
 
 
+OWN_MEANING = {"PSS1", "PSS2", "PSS3", "PSS1P", "PSS2P", "PSS3P", "NEG", "NMLZ", "POT", "LNK", "REL", "OBJ", "BEN", "DIR", "CAUS"}
+
+
 def tidy(cells):
-    """A function that only repeats a fuller one of the same form goes: "MASC;IND;PST" beside "MASC;IND;PST;SG"."""
+    """
+    A function that only repeats a fuller one of the same form goes: "MASC;IND;PST" beside "MASC;IND;PST;SG". An owner or a "not" is no
+    repetition: Turkish "kişinin" is "of the person" and also "of your person".
+    """
     for surface, bundles in cells.items():
         sets = {b: set(b.split(";")) for b in bundles}
-        cells[surface] = {b for b in bundles if not any(sets[b] < other and not any(f[0] == "*" for f in other) for other in sets.values())}
+        cells[surface] = {b for b in bundles if not any(sets[b] < other and not any(f[0] == "*" or f in OWN_MEANING for f in other - sets[b]) for other in sets.values())}
 
 
 GROWTH = {"cs": grow_czech, "nl": grow_dutch, **{code: grow_romance(code) for code in ("fr", "it", "es", "pt", "ro")}, "ru": more_tables.grow_russian, "hu": more_tables.grow_hungarian, "fi": more_tables.grow_finnish,
           **{code: more_tables.grow_turkic(code) for code in ("tr", "az", "uz")},
-          **{code: more_tables.grow_scandinavian(code) for code in ("da", "nb", "sv")}, "lt": grow_lithuanian, "sk": grow_slovak, "et": grow_estonian}
+          **{code: more_tables.grow_scandinavian(code) for code in ("da", "nb", "sv")}, "lt": grow_lithuanian, "sk": grow_slovak, "sw": rule_tables.grow_swahili, "et": grow_estonian}
 
 
 # ---------------------------------------------------------------------------------------------------------------------- joining
 
 SOURCES = {
     "hr": [lexicon], "bs": [lexicon], "sr": [lexicon, wikidata], "lv": [tezaurs], "et": [wikidata, estonian_actions], "sk": [slovak_tables, wikidata, treebank],
-    "lt": [lithuanian_tables, treebank, lithuanian_nouns], "tl": [tagalog_tables], "ms": [wikidata, malindo], "id": [wikidata, malindo],
+    "lt": [lithuanian_tables, treebank, lithuanian_nouns], "tl": [tagalog_tables, rule_tables.tagalog_verbs, rule_tables.tagalog_words],
+    "ms": [wikidata, malindo, rule_tables.plain_words("noun", "adj")], "id": [wikidata, malindo, rule_tables.plain_words("noun", "adj")],
+    "sw": [rule_tables.swahili_verbs, rule_tables.swahili_nouns, rule_tables.plain_words("adj")],
     **dict.fromkeys(("cs", "ru", "fr", "nl", "it", "es", "pl", "el"), [english_edition]),
-    "tr": [english_edition, more_tables.possessed, more_tables.turkish_verbs, more_tables.turkic_nouns],
-    "az": [more_tables.possessed, more_tables.turkic_nouns], "uz": [more_tables.possessed, more_tables.uzbek_verbs, more_tables.turkic_nouns],
+    "tr": [english_edition, more_tables.possessed, more_tables.turkish_verbs, more_tables.turkic_nouns,
+           rule_tables.turkish_names, rule_tables.plain_words("adj")],
+    "az": [more_tables.possessed, rule_tables.azerbaijani_verbs, more_tables.turkic_nouns, rule_tables.plain_words("adj")], "uz": [more_tables.possessed, more_tables.uzbek_verbs, more_tables.turkic_nouns, rule_tables.plain_words("adj")],
     "hu": [more_tables.possessed, more_tables.hungarian_verbs], "ro": [more_tables.romanian_adjectives], "sv": [more_tables.swedish_adjectives],
 }
 # Where these name a form for a function, it replaces the one known so far; from the others it stands beside it.
-PREFERRED = {"tezaurs", "slovak_tables", "lithuanian_tables"} | {("et", "wikidata")}
+PREFERRED = {"tezaurs", "slovak_tables", "lithuanian_tables", "azerbaijani_verbs"} | {("et", "wikidata")}
+# These only give verbs with several forms that really occur; the base form itself (a bare stem in Swahili) may be rare.
+ATTESTED = {"swahili_verbs", "tagalog_verbs"}
+# These give the whole verb: of what the table says besides, only functions they do not know stay, if the form is in real use. The Azerbaijani table has wrong vowels ("oxumayacağımuz"),
+# and calls different things by one name, which would then look like variants.
+COMPLETE = {"azerbaijani_verbs", "turkish_verbs"}
 # Bundles the generic reader got wrong and the second look replaces.
 REPLACED = {
     "sk": {"IND;PST;UNSPEC", "PTCP;PL"},
@@ -1070,6 +1085,8 @@ def gender_of(features):
 
 
 class Joined:
+    complete = False
+
     def __init__(self, code, wanted):
         self.paradigms = []
         self.index = defaultdict(list)
@@ -1130,10 +1147,10 @@ class Joined:
                 losers = [(known, s) for s in old - new]
             elif old & new:
                 continue
-            elif any(s.lower() in self.wanted for s in new):
-                losers = [(known, s) for s in old if s.lower() not in self.wanted]
+            elif any(word_forms.lower(s) in self.wanted for s in new):
+                losers = [(known, s) for s in old if word_forms.lower(s) not in self.wanted]
             else:
-                losers = [(cells, s) for s in new] if any(s.lower() in self.wanted for s in old) else []
+                losers = [(cells, s) for s in new] if any(word_forms.lower(s) in self.wanted for s in old) else []
             for part, surface in losers:
                 part[surface].discard(b)
         for part in (known, cells):
@@ -1155,6 +1172,11 @@ class Joined:
         if at in self.native:
             self.pairs.append((lemma, pos, {s: set(b) for s, b in paradigm[3].items()}, {s: set(b) for s, b in cells.items()}))
         self.compare(lemma, paradigm[3], cells)
+        if self.complete:
+            named = functions_of(cells)
+            rest = {s: {b for b in known if b != "UNSPEC" and b.split(";*")[0] not in named} for s, known in paradigm[3].items() if s not in cells and word_forms.lower(s) in self.wanted}
+            paradigm[3] = {**{s: b for s, b in rest.items() if b}, **{s: set(b) for s, b in cells.items()}}
+            return
         self.settle(paradigm[3], cells, preferred)
         if not gender_of(paradigm[2]):
             paradigm[2] |= gender_of(features)
@@ -1229,10 +1251,11 @@ def main(code, only_compare):
         result.counts.clear()
         result.differ.clear()
         result.used.clear()
+        result.complete = source.__name__ in COMPLETE
         preferred = source.__name__ in PREFERRED or (code, source.__name__) in PREFERRED
         for lemma, pos, features, cells in source(code, wanted):
             cells = {s: b for s, b in cells.items() if script.search(s) and word_forms.is_plain(s)}
-            if cells and script.search(lemma) and lemma.lower() in wanted:
+            if cells and script.search(lemma) and (word_forms.lower(lemma) in wanted or source.__name__ in ATTESTED):
                 result.add(lemma, pos, features, cells, preferred)
         counts = result.counts
         total = counts["same"] + counts["different"]

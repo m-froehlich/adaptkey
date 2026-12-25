@@ -127,3 +127,15 @@ user decided. Started on 2026-12-25 with the German rounds of D-688 (Dictionary 
   - Before inflecting by rule, let the rule rebuild the tables that are printed in full, and read the differences.
   - A lexicon that says "free" may still say "for research only" on its web page. Read the page, not only the licence name.
 - **Open:** as before, a check by native speakers.
+
+### 2026-12-25 — Gaps closed, five more languages measured (D-688)
+- **Tools:** `rule_tables.py` (inflection by rule), `suggestion_effort.py <code>` (letters until a word is offered; compares two states of one
+  dictionary). `treebank_check.py` now also takes `bs`, `id`, `ms`, `sw` and `tl`. Numbers are in `dictionary-word-forms.md`, M6, fourth round.
+- **Rules that came out of mistakes:**
+  - Look at the frequencies, not only at the words: a language without wordfreq had thousands of never seen forms at the top.
+  - A rule that adds to a table makes every verb a pattern of its own, and the file grows. If the rule covers the verb, it replaces the table.
+  - Two forms with the same function name are taken for variants, and the rarer one is marked rare. Different things need different names;
+    where there is none (the Turkic converbs), the config lists the function in `several_forms`.
+  - News texts in Tagalog are full of English. Words from them count only if they are more common in Tagalog than in English.
+  - Python and Kotlin make two characters of "İ" in lower case. Use `word_forms.lower` and, in the app, `formKey`.
+- **Open:** as before, a check by native speakers.

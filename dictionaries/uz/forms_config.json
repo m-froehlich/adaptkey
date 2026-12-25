@@ -13,6 +13,9 @@
         "V"
     ],
     "drop_tags": [],
+    "several_forms": [
+        "CONV"
+    ],
     "script": "^[A-Za-zÀ-ɏḀ-ỿʻʼ'’-]+$",
     "find_names": false,
     "combine_tags": [
