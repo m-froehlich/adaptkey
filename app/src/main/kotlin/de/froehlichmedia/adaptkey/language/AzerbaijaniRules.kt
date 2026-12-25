@@ -3,6 +3,8 @@
 
 package de.froehlichmedia.adaptkey.language
 
+import de.froehlichmedia.adaptkey.capitalisation.TurkishCasingRules
+
 import de.froehlichmedia.adaptkey.dictionary.CompoundSplit
 
 /**
@@ -45,4 +47,6 @@ object AzerbaijaniRules : LanguageRules {
     
     /** Azerbaijan writes decimals with a comma ("3,14"), like Turkish and every other implemented language here. */
     override fun decimalCommaGluesDigits(): Boolean = true
+    
+    override fun lowercase(word: String): String = TurkishCasingRules.lowercaseAll(word)
 }

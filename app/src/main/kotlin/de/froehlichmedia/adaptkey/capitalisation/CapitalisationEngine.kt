@@ -118,7 +118,7 @@ class CapitalisationEngine(private val store: DictionaryStore, private val casin
             }
         }
         
-        val pos = store.partsOfSpeech(word)
+        val pos = store.partsOfSpeech(word).ifEmpty { casing.nameWithin(word)?.let(store::partsOfSpeech).orEmpty() }
         val isProper = pos.contains(PartOfSpeech.PROPER_NOUN)
         // D-461: rules 3 and 4 collapsed into one condition - a word is force-capitalised exactly when it
         // has no reading at all beyond noun/proper noun. Before this, `isProper` was its own independent

@@ -44,6 +44,12 @@ interface CasingRules {
      * Mirrors `word.uppercase()`, the pre-D-449-followup behaviour every language shared.
      */
     fun uppercaseAll(word: String): String
+    
+    /**
+     * D-688 (Dictionary Word Forms): the part of a word unknown to the dictionary that decides about its capital: "ankara" for Turkish
+     * "ankara'da". Other languages have none.
+     */
+    fun nameWithin(word: String): String? = null
 }
 
 /** D-449-followup: the default - Kotlin's own locale-invariant single-character case mapping. */

@@ -3,6 +3,7 @@
 
 package de.froehlichmedia.adaptkey.dictionary
 
+import de.froehlichmedia.adaptkey.gesture.WordExtent
 import de.froehlichmedia.adaptkey.language.GermanRules
 import de.froehlichmedia.adaptkey.language.LanguageRules
 import de.froehlichmedia.adaptkey.suggestion.Acronym
@@ -81,7 +82,7 @@ class DictionarySuggestionProvider(
         bundledOnly: Boolean,
         isCancelled: () -> Boolean
     ): List<Suggestion> {
-        val token = input.lowercase()
+        val token = languageRules.lowercase(input)
         val candidates = obviousCandidates(token, previousWord, previousPreviousWord, includeExpensiveFallbacks, isCancelled, bundledOnly)
         // D-117: a longer token garbled by more than D-28's ordinary two-edit budget ("erkamm" for
         // "erkannt") still gets one more, wider-budget try - suggestion-only (never autocorrect, unlike
@@ -184,7 +185,7 @@ class DictionarySuggestionProvider(
      * @return true when an ordinary (non-wide-fuzzy) candidate search already finds something
      */
     override fun hasObviousCandidate(input: String, previousWord: String?, previousPreviousWord: String?): Boolean {
-        val token = input.lowercase()
+        val token = languageRules.lowercase(input)
         return obviousCandidates(token, previousWord, previousPreviousWord, includeExpensiveFallbacks = true, isCancelled = { false }, bundledOnly = false).isNotEmpty()
     }
     
@@ -227,6 +228,16 @@ class DictionarySuggestionProvider(
                 val extraLength = entry.word.length - token.length
                 candidates[entry.word] =
                     Suggestion(entry.word, chipScoreWithPrefixDistance(entry.word, entry.frequency, previousWord, previousPreviousWord, extraLength, bundledOnly))
+            }
+        }
+        // D-688: the endings of a name, offered from its apostrophe on ("ankara'" -> "Ankara'nın", "Ankara'da").
+        languageRules.nameEndings(token)?.let { (name, endings) ->
+            if (isKnownWord(name) && PartOfSpeech.PROPER_NOUN in store.partsOfSpeech(name) && (!bundledOnly || store.isBundledWord(name))) {
+                val base = store.frequencyOf(name).toDouble()
+                endings.forEachIndexed { rank, ending ->
+                    val word = name + WordExtent.APOSTROPHE + ending
+                    candidates.putIfAbsent(word, Suggestion(word, base / (rank + 2)))
+                }
             }
         }
         // D-328: escalation - when the literal (and umlaut-unfolded) prefix found nothing at all, also try
@@ -667,7 +678,7 @@ class DictionarySuggestionProvider(
      * @return the diacritic-restored known word in canonical case, or null
      */
     override fun diacriticRestoration(input: String, previousWord: String?, bundledOnly: Boolean): String? {
-        val token = input.lowercase()
+        val token = languageRules.lowercase(input)
         if (token.length < MIN_FUZZY_LENGTH || isKnownWord(token)) {
             return null
         }
@@ -997,7 +1008,8 @@ class DictionarySuggestionProvider(
     }
     
     override fun isKnownWord(word: String): Boolean {
-        return store.isKnownWord(word) && !store.isBlacklisted(word) // A-04
+        val key = languageRules.lowercase(word)
+        return store.isKnownWord(key) && !store.isBlacklisted(key) // A-04
     }
     
     /**
@@ -1010,7 +1022,7 @@ class DictionarySuggestionProvider(
      * the D-164 sue/due reasoning).
      */
     override fun frequencyOf(word: String): Long {
-        return store.frequencyOf(word)
+        return store.frequencyOf(languageRules.lowercase(word))
     }
     
     override fun autocorrectFor(input: String, previousWord: String?, bundledOnly: Boolean): String? {
@@ -1087,7 +1099,7 @@ class DictionarySuggestionProvider(
         isCancelled: () -> Boolean = { false },
         bundledOnly: Boolean = false
     ): CandidateCost? {
-        val token = input.lowercase()
+        val token = languageRules.lowercase(input)
         if (token.length < MIN_AUTOCORRECT_LENGTH) {
             return null
         }
@@ -1174,6 +1186,9 @@ class DictionarySuggestionProvider(
         } else if (isUsualForm(token)) {
             // D-688: a real inflected form the word list does not contain ("verziehst") is no typo.
             return null
+        } else if (languageRules.isNameWithEnding(token)) {
+            // D-688: "Ankara'da" follows from the name; the apostrophe is typed on purpose.
+            return null
         }
         return best
     }
@@ -1253,7 +1268,7 @@ class DictionarySuggestionProvider(
     }
     
     // Like a known word (A-01), a blacklisted form has no protection.
-    override fun isUsualForm(word: String): Boolean = !store.isBlacklisted(word) && store.isUsualForm(word)
+    override fun isUsualForm(word: String): Boolean = languageRules.lowercase(word).let { !store.isBlacklisted(it) && store.isUsualForm(it) }
     
     /**
      * D-404 Tier 2: whether [wordLower] and [candidateLower] resolve to the same D-412 word family - either
@@ -1299,7 +1314,7 @@ class DictionarySuggestionProvider(
      * @return the highest-frequency competing lowercase neighbour in its canonical case, or null
      */
     override fun competingLowercaseWord(input: String): String? {
-        val token = input.lowercase()
+        val token = languageRules.lowercase(input)
         if (token.length < MIN_AUTOCORRECT_LENGTH || Acronym.isAcronym(input)) {
             return null
         }

@@ -188,7 +188,7 @@ class TokenRepair(
         previousWord: String? = null,
         isCancelled: () -> Boolean = { false }
     ): SplitResult? {
-        val t = token.lowercase()
+        val t = languageRules.lowercase(token)
         if (t.length < 2 * MIN_PART || isAlreadyRecognised(t)) {
             return null
         }
@@ -234,7 +234,7 @@ class TokenRepair(
      * @return the highest-scoring connector split, or null when no candidate position yields two valid halves
      */
     fun splitAtUnresolvedConnector(token: String, previousWord: String? = null): SplitResult? {
-        val t = token.lowercase()
+        val t = languageRules.lowercase(token)
         if (t.length < 2 * MIN_PART || isAlreadyRecognised(t)) {
             return null
         }
@@ -257,7 +257,7 @@ class TokenRepair(
      * @return the reconstructed lower-case word, or null when no valid merge exists
      */
     fun tryMerge(previousWord: String?, inferredChar: Char, token: String): String? {
-        val t = token.lowercase()
+        val t = languageRules.lowercase(token)
         if (t.isEmpty() || store.isKnownWord(t)) {
             return null
         }
@@ -307,8 +307,8 @@ class TokenRepair(
      *         contains anything but letters, or no connector letter yields a real word
      */
     fun tryFuseAcrossSpace(previousWord: String, currentToken: String): FusionCandidate? {
-        val left = previousWord.lowercase()
-        val right = currentToken.lowercase()
+        val left = languageRules.lowercase(previousWord)
+        val right = languageRules.lowercase(currentToken)
         if (left.isEmpty() || right.isEmpty() || !left.all { it.isLetter() } || !right.all { it.isLetter() }) {
             return null
         }
@@ -356,6 +356,7 @@ class TokenRepair(
     private fun isAlreadyRecognised(t: String): Boolean {
         return store.isKnownWord(t) ||
             store.isUsualForm(t) ||
+            languageRules.isNameWithEnding(t) ||
             languageRules.isPlausibleVerbInflection(t, store::isKnownWord) ||
             languageRules.isPlausibleAdjectiveComparative(t) { stem -> resolveWord(stem)?.let { !isNoun(it) } == true }
     }

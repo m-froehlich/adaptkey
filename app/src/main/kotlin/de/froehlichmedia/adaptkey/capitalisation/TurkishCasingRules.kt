@@ -3,6 +3,8 @@
 
 package de.froehlichmedia.adaptkey.capitalisation
 
+import de.froehlichmedia.adaptkey.gesture.WordExtent
+
 /**
  * D-449-followup: Turkish's dotted/dotless İ/I pair, the "still-open design question" named in
  * `AdaptKey-Progress.md`'s D-449 entry - closed by adding this as a real [CasingRules] implementation rather
@@ -34,6 +36,11 @@ object TurkishCasingRules : CasingRules {
             append(turkishUppercaseChar(char))
         }
     }
+    
+    /** Lower-cases every character of [word]; the counterpart of [uppercaseAll]. */
+    fun lowercaseAll(word: String): String = String(CharArray(word.length) { turkishLowercaseChar(word[it]) })
+    
+    override fun nameWithin(word: String): String? = word.substringBefore(WordExtent.APOSTROPHE, "").ifEmpty { null }
     
     private fun turkishUppercaseChar(char: Char): Char = if (char == 'i') DOTTED_CAPITAL_I else char.uppercaseChar()
     

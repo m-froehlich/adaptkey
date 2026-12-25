@@ -500,7 +500,7 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
         db.compileStatement("INSERT INTO $TABLE_LEXEMES VALUES (?, ?, ?, ?, ?, ?)").use { statement ->
             rows.forEach { row ->
                 statement.bindLong(1, row.rank.toLong())
-                statement.bindString(2, row.stem.lowercase())
+                statement.bindString(2, formKey(row.stem))
                 statement.bindString(3, row.stem)
                 statement.bindLong(4, row.pattern.toLong())
                 statement.bindString(5, row.partOfSpeech)

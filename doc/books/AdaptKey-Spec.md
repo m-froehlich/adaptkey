@@ -421,6 +421,12 @@ D-382/D-417 extra) or the symbol page still commits as a delimiter - that is the
 word formation; and D-378's opener/closer exclusion (the apostrophe is neither) stands. A bare
 apostrophe-only token is never learned (every learned word must contain at least one letter).
 
+**D-688 addendum - Turkish names with an ending.** Turkish attaches the endings of a name after an apostrophe: "Ankara'da" (in Ankara). No
+dictionary can list them, so the language's rules recognise them (`TurkishNameEndings`): such a word is neither corrected nor split, it gets
+the capital its name has in the dictionary, and from the apostrophe on the fitting endings of a known name are offered, the most common
+first. While correcting, a foreign name may have any ending ("Mary'nin", "Stockholm'e"), since that depends on how it is spoken.
+Turkish and Azerbaijani words are looked up with their own pairs of letters, I/ı and İ/i: "Irak" is "ırak" in the dictionary, not "irak".
+
 **D-519..D-527 addendum - the currency key on the special-characters page, the ampersand and caret on the
 letters page, the apostrophe key's corner, and the confirmed wide-popup arrangement.** The mechanisms from
 the layout rounds (the D-520 attempt that first put the currency on the d key was reverted by D-523 - the

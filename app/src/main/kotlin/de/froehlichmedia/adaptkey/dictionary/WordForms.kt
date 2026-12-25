@@ -3,6 +3,9 @@
 
 package de.froehlichmedia.adaptkey.dictionary
 
+/** Kotlin makes two characters of the Turkish "İ": "i" and a loose dot. "İstanbul" would not be found as "istanbul". */
+internal fun formKey(text: String): String = text.lowercase().replace("i\u0307", "i")
+
 /**
  * D-688: one word family - a lemma with its part of speech and everything that holds for all of its forms.
  *
@@ -127,7 +130,7 @@ class FormPatterns private constructor(
         fun build(): FormPatterns {
             val affixes = affixIds.keys.toTypedArray()
             val foldedIds = HashMap<String, Int>(affixes.size * 2)
-            val folded = IntArray(affixes.size) { id -> foldedIds.getOrPut(affixes[id].lowercase()) { foldedIds.size } }
+            val folded = IntArray(affixes.size) { id -> foldedIds.getOrPut(formKey(affixes[id])) { foldedIds.size } }
             val pairs = LongArray(prefixes.size) { cell -> pair(folded[prefixes[cell]], folded[suffixes[cell]]) }
             return FormPatterns(
                 affixes, folded, foldedIds, pairs.distinct().sorted().toLongArray(), starts.toIntArray(),
@@ -173,12 +176,12 @@ class FormPatterns private constructor(
      *         homographs ([RARE]) come last.
      */
     fun readingsOf(word: String, rowsByStem: (Set<String>) -> List<LexemeRow>): List<WordForm> {
-        val splits = splits(word.lowercase())
+        val splits = splits(formKey(word))
         if (splits.isEmpty()) {
             return emptyList()
         }
         return rowsByStem(splits.keys).sortedBy { it.rank }.flatMap { row ->
-            val possible = splits[row.stem.lowercase()].orEmpty()
+            val possible = splits[formKey(row.stem)].orEmpty()
             if (row.pattern !in 0 until starts.size - 1) {
                 return@flatMap emptyList()
             }

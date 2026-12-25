@@ -3,6 +3,8 @@
 
 package de.froehlichmedia.adaptkey.language
 
+import de.froehlichmedia.adaptkey.capitalisation.TurkishCasingRules
+
 import de.froehlichmedia.adaptkey.dictionary.CompoundSplit
 
 /**
@@ -50,4 +52,10 @@ object TurkishRules : LanguageRules {
     
     /** Turkish writes decimals with a comma ("3,14"), like every other implemented language here. */
     override fun decimalCommaGluesDigits(): Boolean = true
+    
+    override fun lowercase(word: String): String = TurkishCasingRules.lowercaseAll(word)
+    
+    override fun isNameWithEnding(token: String): Boolean = TurkishNameEndings.isNameWithEnding(token)
+    
+    override fun nameEndings(token: String): NameEndings? = TurkishNameEndings.completions(token)
 }

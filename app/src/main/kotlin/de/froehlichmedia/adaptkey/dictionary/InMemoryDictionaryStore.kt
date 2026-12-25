@@ -73,7 +73,7 @@ class InMemoryDictionaryStore(private val clock: () -> Long = { System.currentTi
             override fun patterns(texts: List<String>) = texts.forEach(builder::addPattern)
             
             override fun lexemes(rows: List<LexemeRow>) {
-                rows.forEach { lexemes.getOrPut(it.stem.lowercase()) { ArrayList() }.add(it) }
+                rows.forEach { lexemes.getOrPut(formKey(it.stem)) { ArrayList() }.add(it) }
             }
         })
         formPatterns = builder.build()

@@ -102,6 +102,25 @@ interface LanguageRules {
     fun decimalCommaGluesDigits(): Boolean
     
     /**
+     * D-688 (Dictionary Word Forms): the spelling under which the dictionary has [word]. Turkish and Azerbaijani pair I with ı and İ with i;
+     * the usual rule would look for "irak" when "Irak" was typed, and correct it to "orak".
+     */
+    fun lowercase(word: String): String = word.lowercase()
+    
+    /**
+     * D-688 (Dictionary Word Forms): whether the lower-cased [token] is a name with an ending this language attaches after an apostrophe
+     * ("ankara'da"). Such a word is right although no dictionary has it: it is neither corrected nor split.
+     */
+    fun isNameWithEnding(token: String): Boolean = false
+    
+    /**
+     * D-688 (Dictionary Word Forms): the endings that complete the lower-cased [token], a name whose apostrophe has just been typed.
+     * 
+     * @return the name and its endings, the most common first; null if the language has no such endings or none fits
+     */
+    fun nameEndings(token: String): NameEndings? = null
+    
+    /**
      * D-503-followup: this language's own function words (articles, determiners, prepositions,
      * conjunctions) after which D-503's n-gram pinning is switched off entirely. An n-gram continuation
      * of such a word carries almost no information about the continuation's *identity* - the
@@ -197,3 +216,9 @@ object LanguageRulesRegistry {
      */
     fun rulesFor(language: Language): LanguageRules = RULES[language] ?: NoOpLanguageRules
 }
+
+/**
+ * @property name the name before the apostrophe, as typed
+ * @property endings the endings that fit it, without the apostrophe
+ */
+data class NameEndings(val name: String, val endings: List<String>)
