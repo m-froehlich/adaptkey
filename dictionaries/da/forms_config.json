@@ -6,5 +6,33 @@
     "complete": [],
     "not_forms": [
         "da"
-    ]
+    ],
+    "combine_tags": [
+        [
+            [
+                "perfect"
+            ],
+            "PTCP;PST"
+        ],
+        [
+            [
+                "attributive",
+                "definite"
+            ],
+            "DEF"
+        ]
+    ],
+    "ignore_tags": [
+        "attributive"
+    ],
+    "rules": {
+        "V": {
+            "strip_prefixes": [
+                "at",
+                "har",
+                "er",
+                "(have /havde)"
+            ]
+        }
+    }
 }

@@ -155,7 +155,7 @@ def main(code, target):
         row[1] = str(after[row[0].lower()])
     if "accepted_confusables" in options:
         lifted += keep_all_safe(rows, options.get("layout", "qwerty"), set(options["accepted_confusables"]))
-    target.write_bytes(("\n".join("\t".join(row) for row in rows) + "\n").encode("utf-8"))
+    word_forms.save(target, "\n".join("\t".join(row) for row in rows) + "\n")
     print(f"scale {factor:.4f}, {sum(1 for r, _ in changes if r < 1)} lowered, {sum(1 for r, _ in changes if r > 1)} raised, "
           f"{lifted} kept safe from a neighbour")
 

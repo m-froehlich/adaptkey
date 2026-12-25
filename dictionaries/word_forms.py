@@ -20,12 +20,28 @@
 # function, the usual one comes first.
 
 import sys
+import time
 import unicodedata
 from collections import Counter, defaultdict
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parent
 HEADER = "#forms\t1"
+
+
+def save(path, text):
+    """
+    Writes a file with LF line ends. On Windows a file another program has mapped at that moment (an editor, Git comparing versions)
+    cannot be overwritten; that passes after a moment, so it is tried again instead of ending a round of several minutes.
+    """
+    for attempt in range(60):
+        try:
+            Path(path).write_bytes(text.encode("utf-8"))
+            return
+        except OSError:
+            if attempt == 59:
+                raise
+            time.sleep(1)
 
 
 def common_part(a, b):
@@ -151,14 +167,14 @@ class Forms:
         bundle_order = [0] + sorted(range(1, len(self.bundles)), key=lambda i: (-bundle_use[i], self.bundles[i]))
         new_bundle = {old: new for new, old in enumerate(bundle_order)}
         new_pattern = {old: new for new, old in enumerate(order)}
-        with open(path, "w", encoding="utf-8", newline="\n") as out:
-            out.write(HEADER + "\n")
-            for i in bundle_order:
-                out.write("B\t" + "|".join(self.bundles[i]) + "\n")
-            for i in order:
-                out.write("P\t" + " ".join(f"{p}+{s}:{new_bundle[b]}" for p, s, b in self.patterns[i]) + "\n")
-            for stem, pattern, pos, features in self.lexemes:
-                out.write(f"L\t{stem}\t{new_pattern[pattern]}\t{pos}\t{features}\n")
+        text = [HEADER + "\n"]
+        for i in bundle_order:
+            text.append("B\t" + "|".join(self.bundles[i]) + "\n")
+        for i in order:
+            text.append("P\t" + " ".join(f"{p}+{s}:{new_bundle[b]}" for p, s, b in self.patterns[i]) + "\n")
+        for stem, pattern, pos, features in self.lexemes:
+            text.append(f"L\t{stem}\t{new_pattern[pattern]}\t{pos}\t{features}\n")
+        save(path, "".join(text))
 
 
 def read(path):

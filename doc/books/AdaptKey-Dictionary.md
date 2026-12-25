@@ -116,3 +116,14 @@ user decided. Started on 2026-12-25 with the German rounds of D-688 (Dictionary 
   - Croatian, Bosnian and Serbian share their sources. Region marks and the ije/e spelling decide where a word belongs.
   - A base form far rarer than the word itself is none ("comme" is not a form of "commer").
 - **Open:** a check by native speakers; the limits listed in the plan.
+
+### 2026-12-25 — More sources, checked with real sentences (D-688)
+- **Tool:** `treebank_check.py <code> forms` compares a dictionary with sentences annotated by hand. Run it after every change of a language's
+  sources; its last line names the most frequent misses, which nearly always point to a table that is read wrongly.
+- **Sources:** see `CREDITS.md`. Numbers before and after are in `dictionary-word-forms.md`, M6, second round.
+- **Rules that came out of mistakes:**
+  - "The sources agree" says nothing about what both leave out. Only the treebanks showed that Czech "práce" had no genitive.
+  - Check the pattern of allowed letters against the alphabet: Azerbaijani "ə" lies outside the usual Latin ranges.
+  - Before inflecting by rule, let the rule rebuild the tables that are printed in full, and read the differences.
+  - A lexicon that says "free" may still say "for research only" on its web page. Read the page, not only the licence name.
+- **Open:** as before, a check by native speakers.

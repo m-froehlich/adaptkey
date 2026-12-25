@@ -64,6 +64,8 @@ Additional sources of the **other** dictionaries (D-688):
 - **Frequencies and everyday words**: wordfreq 3.1.1, see above, CC BY-SA 4.0. Not for Azerbaijani, Estonian, Swahili and Uzbek, which it
   does not have.
 - **More word families** (`forms.tsv`, read by `dictionaries/more_sources.py`):
+  - Czech, Dutch, French, Greek, Italian, Polish, Russian, Spanish and Turkish: additionally the **English Wiktionary**'s entries for these languages, via
+    kaikki.org, dumps of 2026-10-30. Licence: CC BY-SA 4.0.
   - Croatian and Bosnian: **Inflectional lexicon hrLex 1.3**, Serbian: **Inflectional lexicon srLex 1.3** (put into Cyrillic), by Nikola Ljubešić,
     CLARIN.SI, http://hdl.handle.net/11356/1232 and http://hdl.handle.net/11356/1233. Licence: CC BY-SA 4.0.
   - Latvian: **Tēzaurs.lv 2026 (Summer Edition)**, © Artificial Intelligence Laboratory, IMCS, University of Latvia, 2009–2026,

@@ -12,6 +12,7 @@
 #   tezaurs     Tezaurs.lv 2026 (AiLab IMCS UL), CC BY-SA 4.0, prepared by lv/tezaurs_forms.py
 #   malindo     MALINDO Morph 2024 (Nomoto et al.), CC BY 4.0
 #   treebank    base forms and forms of the training part of Universal Dependencies treebanks under CC BY-SA 4.0 (Slovak SNK, Lithuanian ALKSNIS)
+#   english_edition  the English Wiktionary, for languages whose main source is their own edition
 #   *_tables    the Wiktionary dump once more: tables whose cells arrive there without their function, told by their place
 #
 # Joining: a paradigm of the new source extends the one that has the same base form, part of speech and gender and shares forms with it;
@@ -22,12 +23,15 @@ import gzip
 import json
 import re
 import sys
+import unicodedata
 from collections import Counter, defaultdict
+from multiprocessing import Pool
 
+import more_tables
 import word_forms
-from extract_forms import CATEGORIES, Extractor, bundle, is_word, load_config
+from extract_forms import CATEGORIES, Extractor, build_cache, bundle, chunks, is_word, load_config, merged, read_chunk, start_worker
+from more_tables import DUMPS, joined, lines
 
-DUMPS = word_forms.BASE / "dumps"
 GENDERS = CATEGORIES["gender"]
 
 ITEMS = {
@@ -44,15 +48,6 @@ ITEMS = {
     "Q111029": "ROOT", "Q106644026": "",
 }
 ITEM_POS = {"Q1084": "N", "Q147276": "PROPN", "Q34698": "ADJ", "Q24905": "V", "Q36224": "PRO", "Q63116": "NUM"}
-
-
-def lines(path):
-    with gzip.open(path, "rt", encoding="utf-8") as file:
-        yield from (line.rstrip("\n") for line in file)
-
-
-def joined(features):
-    return bundle({f for part in features for f in part.split(";") if f})
 
 
 # ---------------------------------------------------------------------------------------------------------------------- Wikidata
@@ -318,6 +313,48 @@ def malindo(code, wanted):
 
 def entries(code):
     return (json.loads(line) for line in lines(DUMPS / code / "entries.jsonl.gz"))
+
+
+def without_inner_stress(word):
+    return unicodedata.normalize("NFC", "".join(ch for ch in unicodedata.normalize("NFD", word[:-1]) if ch not in "\u0300\u0301")) + word[-1:]
+
+
+def english_edition(code, wanted):
+    """
+    What the English Wiktionary says about a language whose own edition is the main source. An own edition prints short tables and
+    leaves out every form that looks like the headword; the English one prints all of them. "english" in the language's config
+    holds what its tags need.
+    """
+    folder = DUMPS / code / "en"
+    own = load_config(code)
+    config = merged(json.loads((word_forms.BASE / "forms_common.json").read_text(encoding="utf-8")),
+                    {**{key: own[key] for key in ("lang_code", "strip_accents", "script") if key in own}, **own.get("english", {})})
+    cache = folder / "entries.jsonl.gz"
+    if not cache.exists():
+        folder.mkdir(exist_ok=True)
+        build_cache([DUMPS / code / f"{code}-en-extract.jsonl.gz"], cache, own["lang_code"])
+    dropped = Counter()
+    samples = defaultdict(list)
+    with Pool(4, start_worker, (config,)) as pool:
+        for lexemes, part, texts in pool.imap(read_chunk, chunks(cache)):
+            dropped.update(part)
+            for reason, words in texts.items():
+                samples[reason] = (samples[reason] + words)[:6]
+            for lemma, pos, features, cells in lexemes:
+                if code == "tr" and pos == "V":
+                    # The verb tables name the wrong person; more_tables.turkish_verbs() does it better.
+                    continue
+                if code == "it":
+                    # "dànno" shows where the stress is; only on the last letter it belongs to the spelling ("parlò").
+                    lemma = without_inner_stress(lemma)
+                    stressed, cells = cells, defaultdict(set)
+                    for surface, bundles in stressed.items():
+                        cells[without_inner_stress(surface)] |= bundles
+                # Old spellings ("работаетъ") are of no use on a keyboard.
+                cells = {s: usual for s, usual in ((s, {b for b in bundles if "*ARCH" not in b}) for s, bundles in cells.items()) if usual}
+                if cells:
+                    yield lemma, pos, {f for f in features.split(";") if f}, cells
+    (folder / "extract_report.txt").write_text("".join(f"{n}\t{reason}\t{' / '.join(samples[reason])}\n" for reason, n in dropped.most_common()), encoding="utf-8")
 
 
 SLOVAK_CASES = {"nominative": "NOM", "genitive": "GEN", "dative": "DAT", "accusative": "ACC", "locative": "LOC", "instrumental": "INS"}
@@ -884,7 +921,81 @@ def estonian_actions(code, wanted):
             yield noun, "N", set(), {noun[:-4] + s[4:]: set(bundles) for s, bundles in model.items() if s.startswith("lugemi")}
 
 
-GROWTH = {"lt": grow_lithuanian, "sk": grow_slovak, "et": grow_estonian}
+def grow_czech(lemma, pos, features, cells, wanted=()):
+    return negated(cells, lambda b: lemma == "být" and {"IND", "PRS"} <= b) if pos == "V" and not lemma.startswith("ne") and lemma.endswith(("t", "ci")) else {}
+
+
+ROMANCE = {
+    # The other forms of a past participle in "-o" or, for French, any other.
+    "it": (("a", "FEM;SG"), ("i", "MASC;PL"), ("e", "FEM;PL")),
+    "es": (("a", "FEM;SG"), ("os", "MASC;PL"), ("as", "FEM;PL")),
+    "pt": (("a", "FEM;SG"), ("os", "MASC;PL"), ("as", "FEM;PL")),
+    "ro": (("ă", "FEM;SG"), ("e", "FEM;PL")),
+}
+# Short forms in front of a noun: "el primer día, un gran amigo; un buon amico".
+SHORTENED = {
+    "es": {"primero": "primer", "tercero": "tercer", "bueno": "buen", "malo": "mal", "grande": "gran", "santo": "san", "postrero": "postrer"},
+    "it": {"buono": "buon", "grande": "gran", "bello": "bel", "santo": "san"},
+}
+
+
+def grow_romance(code):
+    """States the number and gender a table takes for granted, and lets past participles agree: "fatto, fatta, fatti, fatte"."""
+    def grow(lemma, pos, features, cells, wanted=()):
+        grown = defaultdict(set)
+        if pos in ("N", "ADJ") and code != "ro":
+            feminine = any("FEM" in b for s, bundles in cells.items() if s != lemma for b in bundles)
+            if pos == "ADJ" or not any("SG" in b for b in cells.get(lemma, ())):
+                grown[lemma].add(("POS;MASC;SG" if feminine else "POS;SG") if pos == "ADJ" else "SG")
+            for surface, bundles in cells.items():
+                for b in bundles:
+                    parts = set(b.split(";"))
+                    if pos == "ADJ" and "POS" in parts and "FEM" in parts and not parts & {"SG", "PL"}:
+                        grown[surface].add(joined([b, "SG"]))
+            short = SHORTENED.get(code, {}).get(lemma)
+            if short and pos == "ADJ":
+                grown[short].add("POS;MASC;SG")
+        if pos == "V" and lemma[-1] not in "oai" or pos == "V" and code == "ro":
+            for surface, bundles in cells.items():
+                if not bundles & {"PTCP;PST", "PTCP", "MASC;PTCP;PST;SG"}:
+                    continue
+                grown[surface].add("MASC;PTCP;PST;SG")
+                if code == "fr" and surface[-1] not in "aeo":
+                    for ending, agreement in (("e", "FEM;SG"), ("es", "FEM;PL"), ("" if surface[-1] in "sx" else "s", "MASC;PL")):
+                        grown[surface + ending].add(joined(["PTCP;PST", agreement]))
+                elif code == "ro" and surface[-1] in "ts":
+                    for ending, agreement in ROMANCE["ro"]:
+                        grown[surface + ending].add(joined(["PTCP;PST", agreement]))
+                    grown[surface[:-1] + {"t": "ți", "s": "și"}[surface[-1]]].add("MASC;PTCP;PST;PL")
+                elif code in ("it", "es", "pt") and surface.endswith("o"):
+                    for ending, agreement in ROMANCE[code]:
+                        grown[surface[:-1] + ending].add(joined(["PTCP;PST", agreement]))
+        return grown
+    return grow
+
+
+def grow_dutch(lemma, pos, features, cells, wanted=()):
+    """The inflected participle, "de genoemde plaats, een volgende keer"; one in "-en" stays as it is."""
+    grown = defaultdict(set)
+    if pos == "N" and "SG" not in cells.get(lemma, ()):
+        grown[lemma].add("SG")
+    if pos == "V":
+        for surface, bundles in cells.items():
+            for b in bundles & {"PTCP;PST", "PTCP;PRS"}:
+                if surface[-1] in "dt":
+                    grown[surface + "e"].add(joined([b, "INFL"]))
+    return grown
+
+
+def tidy(cells):
+    """A function that only repeats a fuller one of the same form goes: "MASC;IND;PST" beside "MASC;IND;PST;SG"."""
+    for surface, bundles in cells.items():
+        sets = {b: set(b.split(";")) for b in bundles}
+        cells[surface] = {b for b in bundles if not any(sets[b] < other and not any(f[0] == "*" for f in other) for other in sets.values())}
+
+
+GROWTH = {"cs": grow_czech, "nl": grow_dutch, **{code: grow_romance(code) for code in ("fr", "it", "es", "pt", "ro")}, "ru": more_tables.grow_russian, "hu": more_tables.grow_hungarian,
+          **{code: more_tables.grow_scandinavian(code) for code in ("da", "nb", "sv")}, "lt": grow_lithuanian, "sk": grow_slovak, "et": grow_estonian}
 
 
 # ---------------------------------------------------------------------------------------------------------------------- joining
@@ -892,11 +1003,37 @@ GROWTH = {"lt": grow_lithuanian, "sk": grow_slovak, "et": grow_estonian}
 SOURCES = {
     "hr": [lexicon], "bs": [lexicon], "sr": [lexicon, wikidata], "lv": [tezaurs], "et": [wikidata, estonian_actions], "sk": [slovak_tables, wikidata, treebank],
     "lt": [lithuanian_tables, treebank, lithuanian_nouns], "tl": [tagalog_tables], "ms": [wikidata, malindo], "id": [wikidata, malindo],
+    **dict.fromkeys(("cs", "ru", "fr", "nl", "it", "es", "pl", "el"), [english_edition]),
+    "tr": [english_edition, more_tables.possessed, more_tables.turkish_verbs], "az": [more_tables.possessed], "uz": [more_tables.possessed],
+    "hu": [more_tables.possessed, more_tables.hungarian_verbs], "ro": [more_tables.romanian_adjectives], "sv": [more_tables.swedish_adjectives],
 }
 # Where these name a form for a function, it replaces the one known so far; from the others it stands beside it.
 PREFERRED = {"tezaurs", "slovak_tables", "lithuanian_tables"} | {("et", "wikidata")}
 # Bundles the generic reader got wrong and the second look replaces.
-REPLACED = {"sk": {"IND;PST;UNSPEC", "PTCP;PL"}}
+REPLACED = {
+    "sk": {"IND;PST;UNSPEC", "PTCP;PL"},
+    # The Italian edition's tables do not say that "parlasse" is a subjunctive and "parlerebbe" a conditional.
+    "it": {"IND;IPFV", "IND;PRS"},
+}
+
+
+def functions_of(cells):
+    result = defaultdict(set)
+    for surface, bundles in cells.items():
+        for b in bundles:
+            result[b].add(surface)
+    return result
+
+
+def plain_functions(cells):
+    """The functions with a usual form; one that is only listed with an archaic form counts as missing."""
+    return {b for bundles in cells.values() for b in bundles if "*" not in b}
+
+
+def supported(function, known):
+    """A missing plural proves nothing for a word that has no plural at all: other forms of the same number must be there."""
+    number = set(function.split(";")) & CATEGORIES["number"]
+    return bool(known - {"UNSPEC"}) and (not number or any(number <= set(b.split(";")) for b in known))
 
 
 def gender_of(features):
@@ -913,8 +1050,11 @@ class Joined:
         self.wanted = wanted
         replaced = REPLACED.get(code, set())
         for lemma, pos, features, cells in word_forms.read_paradigms(DUMPS / code / "paradigms.tsv"):
-            cleaned = {s: {"UNSPEC" if b in replaced else b for b in bundles} for s, bundles in cells.items()}
+            cleaned = {s: turkish_persons(bundles) if code == "tr" and pos == "V" else {"UNSPEC" if b in replaced else b for b in bundles}
+                       for s, bundles in cells.items()}
             self.append(lemma, pos, {f for f in features.split(";") if f}, cleaned)
+        self.native = set(range(len(self.paradigms)))
+        self.pairs = []
 
     def append(self, lemma, pos, features, cells):
         self.index[lemma, pos].append(len(self.paradigms))
@@ -983,6 +1123,8 @@ class Joined:
         self.counts["extended " + pos] += 1
         paradigm = self.paradigms[at]
         self.used.add(at)
+        if at in self.native:
+            self.pairs.append((lemma, pos, {s: set(b) for s, b in paradigm[3].items()}, {s: set(b) for s, b in cells.items()}))
         self.compare(lemma, paradigm[3], cells)
         self.settle(paradigm[3], cells, preferred)
         if not gender_of(paradigm[2]):
@@ -992,10 +1134,39 @@ class Joined:
             known.discard("UNSPEC")
             known.update(bundles)
 
+    def fill_headwords(self):
+        """
+        An own edition leaves out every form that looks like the headword: "práce" (work) has no genitive "práce" in its table. For
+        words the English edition has too, one can see which missing function that is true of; those with at least 98 % (and 30
+        examples) are filled in for the words only the own edition has.
+        """
+        right, wrong = Counter(), Counter()
+        for lemma, pos, native, full in self.pairs:
+            known = plain_functions(native)
+            for b, surfaces in functions_of(full).items():
+                if b != "UNSPEC" and b not in known and supported(b, known):
+                    (right if lemma in surfaces else wrong)[pos, b] += 1
+        safe = defaultdict(set)
+        for (pos, b), count in right.items():
+            if count >= 30 and count >= 0.98 * (count + wrong[pos, b]):
+                safe[pos].add(b)
+        filled = 0
+        for i, (lemma, pos, _, cells) in enumerate(self.paradigms):
+            if i in self.native and i not in self.used:
+                known = plain_functions(cells)
+                missing = {b for b in safe[pos] if b not in known and supported(b, known)}
+                if missing:
+                    cells.setdefault(lemma, set()).update(missing)
+                    cells[lemma].discard("UNSPEC")
+                    filled += 1
+        print(f"headwords: {filled} base forms completed, functions " + " ; ".join(f"{pos}: {' '.join(sorted(b))}" for pos, b in sorted(safe.items())))
+
     def write(self, path):
         text = []
         for lemma, pos, features, cells in sorted(self.paradigms, key=lambda p: p[0]):
-            body = " ".join(f"{surface}={'|'.join(sorted(bundles))}" for surface, bundles in sorted(cells.items()))
+            body = " ".join(f"{surface}={'|'.join(sorted(bundles))}" for surface, bundles in sorted(cells.items()) if bundles)
+            if not body:
+                continue
             text.append(f"{lemma}\t{pos}\t{bundle(features)}\t{body}\n")
         path.write_bytes("".join(text).encode("utf-8"))
 
@@ -1014,13 +1185,18 @@ def words_wanted(code):
     return words
 
 
+def turkish_persons(bundles):
+    """The own edition's verb tables name the wrong person ("geldim" as "he came"), its infinitives are right."""
+    return {b if b == "NFIN" else "UNSPEC" for b in bundles}
+
+
 def main(code, only_compare):
-    if code not in SOURCES:
+    if code not in SOURCES and code not in GROWTH:
         return
     wanted = words_wanted(code)
     script = re.compile(load_config(code).get("script", ""))
     result = Joined(code, wanted)
-    for source in SOURCES[code]:
+    for source in SOURCES.get(code, []):
         result.counts.clear()
         result.differ.clear()
         result.used.clear()
@@ -1034,7 +1210,14 @@ def main(code, only_compare):
         print(f"{source.__name__}: {dict(sorted((k, v) for k, v in counts.items()))}, agreement {counts['same'] / max(1, total):.1%} of {total} functions")
         step = max(1, len(result.differ) // 25)
         print("  different: " + " ; ".join(result.differ[::step][:25]))
+        if source is english_edition:
+            result.fill_headwords()
     grow = GROWTH.get(code)
+    if code == "ro":
+        participles = grow
+
+        def grow(lemma, pos, features, cells, wanted):
+            return participles(lemma, pos, features, cells) if pos == "V" else more_tables.grow_romanian(lemma, pos, features, cells)
     if grow:
         added = 0
         for lemma, pos, features, cells in result.paradigms:
@@ -1044,7 +1227,9 @@ def main(code, only_compare):
                 known.discard("UNSPEC")
                 known.update(bundles)
         print(f"growth: {added} forms")
-    if not only_compare and lexicon in SOURCES[code]:
+    for paradigm in result.paradigms:
+        tidy(paradigm[3])
+    if not only_compare and lexicon in SOURCES.get(code, []):
         # Bosnian uses words of both.
         for name, words in zip(("ordinary", "foreign"), sister_words(code == "sr")):
             (DUMPS / code / f"{name}.txt").write_bytes("\n".join(sorted(words & wanted) if name == "ordinary" or code != "bs" else []).encode("utf-8"))

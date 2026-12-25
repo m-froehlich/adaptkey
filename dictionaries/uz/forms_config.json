@@ -14,5 +14,37 @@
     ],
     "drop_tags": [],
     "script": "^[A-Za-zÀ-ɏḀ-ỿʻʼ'’-]+$",
-    "find_names": false
+    "find_names": false,
+    "combine_tags": [
+        [
+            [
+                "completive",
+                "gerund",
+                "noun-from-verb"
+            ],
+            "NMLZ;NFIN"
+        ],
+        [
+            [
+                "gerund",
+                "noun-from-verb",
+                "past"
+            ],
+            "CONV;PST"
+        ],
+        [
+            [
+                "gerund",
+                "noun-from-verb"
+            ],
+            "CONV;PRS"
+        ],
+        [
+            [
+                "infinitive",
+                "noun-from-verb"
+            ],
+            "NFIN"
+        ]
+    ]
 }

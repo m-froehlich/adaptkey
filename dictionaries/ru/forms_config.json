@@ -15,6 +15,15 @@
     "combine_tags": [
         [
             [
+                "past",
+                "masculine",
+                "feminine",
+                "neuter"
+            ],
+            "IND;PST;PL"
+        ],
+        [
+            [
                 "adverbial",
                 "participle",
                 "present"
@@ -34,5 +43,37 @@
     "split_on": [
         "//",
         " / "
-    ]
+    ],
+    "rules": {
+        "ADJ": {
+            "defaults": [
+                [
+                    [
+                        "gender"
+                    ],
+                    [
+                        "number"
+                    ],
+                    [
+                        "SG"
+                    ]
+                ]
+            ]
+        },
+        "V": {
+            "defaults": [
+                [
+                    [
+                        "gender"
+                    ],
+                    [
+                        "number"
+                    ],
+                    [
+                        "SG"
+                    ]
+                ]
+            ]
+        }
+    }
 }

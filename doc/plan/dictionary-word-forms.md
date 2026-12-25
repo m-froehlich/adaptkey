@@ -491,10 +491,68 @@ on the phone, and typing in any language but German.
 - Nobody who speaks these languages has checked them. No second independent source was used except wordfreq for the frequencies.
 - Azerbaijani, Estonian, Swahili and Uzbek have no frequencies to compare with.
 - Small sources: Malay (hardly any inflection data), Slovak, Lithuanian, Latvian, Estonian verbs, Tagalog nouns. Croatian, Bosnian and
-  Serbian verbs lack their finite forms in the source.
+  Serbian verbs lack their finite forms in the source. **Solved by the second round, except Tagalog nouns.**
 - Finnish possessive forms are left out because of their number.
 - Croatian and Bosnian may have kept a few Serbian spellings, and the other way round.
 - `bigram.tsv` still has pairs with words that are not in the dictionary. `build_pack.py` leaves them out when it builds a pack.
+
+**Second round, 2026-12-25: more sources, and an independent examination.** `treebank_check.py` asks real sentences annotated by hand
+(Universal Dependencies): is the base form known, does it have this form, and with this function? It showed that the first round had read many
+tables wrongly or incompletely. `more_sources.py` and `more_tables.py` now run after `extract_forms.py` in every round.
+
+Share of the words whose base form is known that also have the right function, in percent:
+
+| Language | Nouns before → after | Verbs before → after | Adjectives before → after | Base forms known (N/V/ADJ) before → after |
+|---|---|---|---|---|
+| hr | 99 → **100** | 17 → **100** | 95 → **100** | 87/91/64 → 96/95/74 |
+| sr | 99 → **100** | 7 → **99** | 94 → **99** | 88/90/63 → 99/97/75 |
+| lv | 100 → **100** | 69 → **100** | 89 → **98** | 66/50/58 → 88/84/74 |
+| et | 97 → **98** | 95 → **97** | 83 → **88** | 57/86/50 → 78/93/66 |
+| sk | 50 → **98** | 41 → **98** | 82 → **90** | 54/36/37 → 90/81/78 |
+| lt | 99 → **99** | 51 → **86** | 95 → **92** | 69/56/60 → 88/78/77 |
+| cs | 86 → **100** | 84 → **99** | 68 → **80** | 87/74/80 → 92/87/87 |
+| pl | 88 → **99** | 98 → **97** | 89 → **93** | 94/82/77 → 96/95/78 |
+| ru | 94 → **97** | 36 → **86** | 97 → **94** | 94/99/70 → 95/99/73 |
+| fr | 97 → **98** | 67 → **98** | 47 → **99** | 90/100/96 → 91/100/97 |
+| it | 98 → **98** | 71 → **85** | 42 → **95** | 80/96/92 → 90/98/97 |
+| es | 100 → **100** | 90 → **100** | 24 → **84** | 89/99/82 → 96/100/94 |
+| pt | 99 → **99** | 99 → **99** | 32 → **99** | 94/99/92 → 94/99/92 |
+| ro | 88 → **98** | 66 → **98** | 55 → **98** | 94/99/89 → 94/99/89 |
+| nl | 93 → **99** | 77 → **100** | 92 → **96** | 74/75/78 → 76/77/91 |
+| da | 96 → **97** | 87 → **97** | 35 → **94** | 71/93/64 → 71/94/67 |
+| nb | 97 → **100** | 96 → **96** | 80 → **95** | 74/97/74 → 74/97/74 |
+| sv | 98 → **98** | 100 → **100** | 65 → **88** | 81/98/71 → 81/98/71 |
+| el | 95 → **96** | 70 → **89** | 96 → **96** | 92/79/73 → 93/87/82 |
+| hu | 70 → **96** | 3 → **82** | 82 → **82** | 78/82/66 → 78/82/66 |
+| tr | 39 → **82** | 10 → **59** | 76 → **83** | 92/95/1 → 94/95/40 |
+| az | 54 → **87** | 36 → **42** | 0 → **0** | 56/42/15 → 74/77/15 |
+| uz | 50 → **75** | 36 → **57** | 1 → **1** | 57/57/32 → 57/57/32 |
+
+The treebanks are only read, nothing of them is shipped, except the training parts of the Slovak and Lithuanian ones; those two are
+examined with the other parts. Some of the remaining gap is naming (a treebank calls the Turkish aorist a present), abbreviations and
+misspellings in the texts. Greek, Hungarian, Turkish, Uzbek and Azerbaijani have small or special texts. Not examined: Malay, Indonesian,
+Swahili, Tagalog and Bosnian. German reached 98 % for all three without a change. English was only measured.
+
+- **New sources**, all compatible with F-Droid and CC BY-SA 4.0 (`CREDITS.md`): hrLex and srLex, Tēzaurs.lv, Wikidata lexemes, MALINDO Morph, two
+  treebanks, and the English Wiktionary for languages whose main source is their own edition.
+- **Rejected because of their licence:** the Slovak morphological database ("solely for research purposes"), MorfFlex SK and the Slovak UniMorph
+  file made from it (non-commercial), UniMorph Tagalog and Uzbek verbs (taken from books).
+- **What was wrong:**
+  - An own Wiktionary edition leaves out every form that looks like the headword: Czech "práce" had no genitive "práce". Which functions
+    that concerns is learned from the words the English edition has too (at least 98 % right on at least 30 of them).
+  - Azerbaijani lost every word with "ə", because the letter was missing in the pattern of allowed letters.
+  - Slovak, Lithuanian, Tagalog, Hungarian and Romanian tables arrive without their functions, and the Turkish verb table names the
+    wrong person. They are read by their place, or conjugated by rule.
+- **Inflection by rule** (`GROWTH`): only what is regular, compared with the printed tables first: Lithuanian verbs 99 %, Slovak verbs
+  99.8 %, Lithuanian nouns 99.1 % agreement, where most of the rest are mistakes of the tables.
+- **Names of functions** beyond the common ones are in `MORE_FEATURES` of `extract_forms.py`: owner suffixes `PSS1` to `PSS3P`, reported speech `QUOT` and
+  `EVID`, obligation `DEB` and `NEC`, Tagalog aspects and focus.
+- **Everyday words:** many first and second persons were missing, since Wikipedia hardly has them: Croatian "šaljem" (I send), Latvian
+  "zinu", Lithuanian "suprantu".
+- **Sister languages:** a word five times more common in the other lexicon is not added to Croatian or Serbian.
+
+**Known limits of the second round:** Estonian compounds are derived (95 % right on compounds the source knows). Tagalog has functions only where the
+table names them. Uzbek and Azerbaijani adjectives have no entry, since they do not inflect. Nobody who speaks these languages has checked them.
 
 ### M7 — bundling and publication
 - Build the packs with `build_pack.py <code> <version>`. English comes with the app: raise `BUNDLED_DICTIONARY_VERSION`.

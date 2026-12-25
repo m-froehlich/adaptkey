@@ -145,7 +145,7 @@ def main(code, write):
     for kind, entries in groups.items():
         print(f"\n{kind}: " + ", ".join(entries[:110]))
     if write:
-        path.write_bytes(("\n".join("\t".join(row) for row in after) + "\n").encode("utf-8"))
+        word_forms.save(path, "\n".join("\t".join(row) for row in after) + "\n")
         print("written")
 
 

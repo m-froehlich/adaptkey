@@ -8,6 +8,7 @@
 # Reads the treebanks of Universal Dependencies in dumps/ud/<code>_*.conllu. For every noun, adjective and verb it asks: is the
 # base form known, does it have this form, and with this function? The treebanks are only read here, nothing of them is shipped.
 
+import re
 import sys
 from collections import Counter, defaultdict
 
@@ -36,6 +37,21 @@ def main(code, finished):
             wanted = features - {"IND", "POS", "MASC", "FEM", "NEUT", "ACT", "PASS"}
             if code == "sr":
                 surface, lemma = cyrillic(surface), cyrillic(lemma)
+            if "LOC" in wanted and code == "ru":
+                wanted = wanted - {"LOC"} | {"PREP"}
+            if "NFIN" in wanted:
+                wanted = {"NFIN"}
+            if pos != "V":
+                wanted -= {"1", "2", "3"}
+            if code == "sv" and pos == "ADJ":
+                wanted -= {"NOM"}
+            if pos == "V" and code in ("tr", "az", "uz"):
+                back = re.search("[aıou][^aıoueəiöü]*$", lemma)
+                lemma += "" if lemma.endswith(("mak", "mek", "moq")) else {"tr": "mak" if back else "mek", "az": "maq" if back else "mək", "uz": "moq"}[code]
+            if code == "el" and "PST" in wanted:
+                wanted = wanted - {"PST"} | {"AOR" if given.get("Aspect") == "Perf" else "IPFV"}
+            if code in ("da", "nb", "sv") and "PTCP" in wanted:
+                wanted -= {"SG", "PL"}
             if "PTCP" in wanted:
                 wanted -= {"PRS", "PST", "1", "2", "3"}
             if code == "lt" and "3" in wanted:

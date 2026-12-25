@@ -33,5 +33,14 @@
         "N": "NOM;SG",
         "PROPN": "NOM;SG",
         "ADJ": "NOM;MASC;SG"
+    },
+    "rules": {
+        "V": {
+            "strip_prefixes": [
+                "να",
+                "θα",
+                "ας"
+            ]
+        }
     }
 }

@@ -55,7 +55,7 @@ def read(path):
 
 
 def write(path, rows):
-    path.write_bytes(("\n".join("\t".join(row) for row in rows) + "\n").encode("utf-8"))
+    word_forms.save(path, "\n".join("\t".join(row) for row in rows) + "\n")
 
 
 def invented(rows, forms, frequencies, exceptions):
@@ -206,7 +206,7 @@ def main(code):
     start = folder / "dict_start.tsv"
     if not start.exists():
         shutil.copyfile(path, start)
-    shutil.copyfile(start, path)
+    word_forms.save(path, start.read_bytes().decode("utf-8"))
     config = load_config(code)
     options = config.get("calibrate", {})
     calibrate.to_latin = options.get("latin", False)

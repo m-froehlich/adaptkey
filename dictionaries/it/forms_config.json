@@ -45,5 +45,10 @@
     "lemma_must_be": {
         "V": "NFIN",
         "N": "SG"
+    },
+    "english": {
+        "ignore_tags": [
+            "historic"
+        ]
     }
 }

@@ -93,7 +93,7 @@ gjøre	33173	VERB
 ta	32911	VERB
 dag	32636	NOUN,OTHER
 skulle	32494	VERB
-helt	31996	NOUN,VERB,ADJECTIVE	helle
+helt	31996	NOUN,VERB,ADJECTIVE
 mot	31594	NOUN,PREPOSITION
 gang	31164	NOUN,OTHER
 hele	31017	NOUN,VERB,ADJECTIVE
@@ -123,7 +123,7 @@ tar	23085	VERB	ta
 nok	22766	OTHER
 siste	22527	ADJECTIVE	sist
 blant	22317	PREPOSITION
-sett	22247	NOUN,VERB	se
+sett	22247	NOUN,VERB
 store	22247	ADJECTIVE	stor
 mest	22186	ADJECTIVE	mye
 god	22087	ADJECTIVE
@@ -338,7 +338,7 @@ ord	7338	NOUN,OTHER
 bort	7332	PREPOSITION
 begynner	7328	NOUN,VERB	begynne
 høy	7327	NOUN,ADJECTIVE
-lett	7296	NOUN,VERB,ADJECTIVE	leite
+lett	7296	NOUN,VERB,ADJECTIVE
 hverandre	7287	OTHER
 meter	7241	NOUN,OTHER
 norges	7240	OTHER
@@ -392,7 +392,7 @@ prøver	6418	NOUN,VERB	prøve
 ellers	6384	OTHER
 bergen	6383	PROPER_NOUN
 lage	6381	NOUN,VERB
-sport	6368	NOUN,VERB	spore
+sport	6368	NOUN,VERB
 medlem	6362	NOUN,OTHER
 fort	6339	NOUN,OTHER
 eksempel	6338	NOUN,OTHER
@@ -552,7 +552,7 @@ førte	4496	VERB	føre
 utenfor	4489	PREPOSITION
 krav	4486	NOUN,OTHER
 dekker	4479	NOUN,VERB	dekke
-utviklet	4479	VERB,ADJECTIVE	utvikle
+utviklet	4479	VERB,ADJECTIVE
 forfatter	4466	NOUN,VERB
 heter	4455	VERB	hete
 økt	4451	VERB	øke
@@ -661,7 +661,7 @@ sanger	3773	NOUN,OTHER
 omkring	3766	PREPOSITION
 ønske	3764	NOUN,VERB
 lot	3759	VERB	la
-AS	3752	PROPER_NOUN
+as	3752	NOUN,OTHER	a
 prisen	3748	NOUN,OTHER	pris
 fil	3740	NOUN,OTHER
 velge	3740	VERB
@@ -687,7 +687,7 @@ hjelper	3633	NOUN,VERB
 engelske	3628	ADJECTIVE	engelsk
 betale	3622	VERB
 helse	3613	NOUN,VERB
-opptatt	3609	VERB,ADJECTIVE	oppta
+opptatt	3609	VERB,ADJECTIVE
 nr	3606	OTHER
 håper	3594	VERB	håpe
 leker	3566	NOUN,VERB	leke
@@ -706,7 +706,7 @@ gutter	3491	NOUN,OTHER	gutt
 personlig	3481	ADJECTIVE
 borte	3473	OTHER
 fortsette	3471	VERB
-lyst	3471	NOUN,VERB,ADJECTIVE	lyse
+lyst	3471	NOUN,VERB,ADJECTIVE
 aller	3463	OTHER
 orden	3448	NOUN,OTHER
 problem	3436	NOUN,OTHER
@@ -779,7 +779,7 @@ tall	3129	NOUN,OTHER
 begynnelsen	3128	NOUN,OTHER	begynnelse
 eldre	3127	ADJECTIVE	gammel
 energi	3127	NOUN,OTHER
-press	3120	NOUN,VERB	presse
+press	3120	NOUN,VERB
 les	3120	VERB	lese
 kamp	3118	NOUN,OTHER
 inneholder	3117	VERB	inneholde
@@ -819,7 +819,7 @@ utover	2975	PREPOSITION
 behandling	2974	NOUN,OTHER
 besøk	2972	NOUN,VERB
 eier	2966	NOUN,VERB
-lei	2957	NOUN,VERB,ADJECTIVE
+lei	2957	NOUN,VERB,ADJECTIVE	lide
 india	2956	PROPER_NOUN
 starte	2952	VERB
 dog	2951	OTHER
@@ -871,7 +871,7 @@ sikre	2847	VERB,ADJECTIVE
 naturlig	2844	ADJECTIVE
 fast	2840	VERB,ADJECTIVE
 eldste	2839	ADJECTIVE	gammel
-lettere	2839	ADJECTIVE	leite
+lettere	2839	ADJECTIVE	lett
 sender	2839	NOUN,VERB	sende
 ok	2809	OTHER
 fjell	2805	NOUN,OTHER
@@ -1013,7 +1013,7 @@ snakket	2412	NOUN,VERB	snakke
 lengre	2411	ADJECTIVE	lang
 område	2410	NOUN,OTHER
 fremst	2410	ADJECTIVE
-ønsket	2404	NOUN,VERB,ADJECTIVE	ønske
+ønsket	2404	NOUN,VERB,ADJECTIVE
 landslaget	2403	NOUN,OTHER	landslag
 øker	2403	VERB	øke
 mor	2402	NOUN,OTHER
@@ -1025,7 +1025,7 @@ an	2395	VERB	ane
 betydning	2389	NOUN,OTHER
 målet	2388	NOUN,OTHER	mål
 sitte	2387	VERB
-skadet	2385	VERB,ADJECTIVE	skade
+skadet	2385	VERB,ADJECTIVE
 søke	2385	VERB
 post	2381	NOUN,OTHER
 enhver	2376	OTHER
@@ -1104,7 +1104,7 @@ utgitt	2235	VERB	utgi
 dessuten	2232	OTHER
 historiske	2231	ADJECTIVE	historisk
 general	2230	NOUN,OTHER
-lest	2226	NOUN,VERB	lese
+lest	2226	NOUN,VERB
 bytte	2222	NOUN,VERB
 oppe	2221	OTHER
 kjære	2216	ADJECTIVE	kjær
@@ -1171,7 +1171,7 @@ natten	2110	NOUN,OTHER	natt
 statsminister	2103	NOUN,OTHER
 folket	2103	NOUN,OTHER	folk
 møtt	2103	VERB	møte
-bank	2101	NOUN,VERB	banke
+bank	2101	NOUN,VERB
 minste	2098	ADJECTIVE	liten
 mottok	2096	VERB	motta
 skikkelig	2095	ADJECTIVE
@@ -1334,7 +1334,7 @@ tenk	1826	VERB	tenke
 mister	1825	VERB	miste
 leser	1825	NOUN,VERB
 innendørs	1824	ADJECTIVE
-svart	1823	NOUN,VERB,ADJECTIVE	svare
+svart	1823	NOUN,VERB,ADJECTIVE
 glede	1823	NOUN,VERB
 aktiv	1821	ADJECTIVE
 delta	1821	NOUN,VERB
@@ -1377,7 +1377,7 @@ tanke	1767	NOUN,VERB
 krf	1766	OTHER
 automatisk	1765	ADJECTIVE
 kone	1764	NOUN,OTHER
-felt	1764	NOUN,VERB	felle
+felt	1764	NOUN,VERB
 klassen	1762	NOUN,OTHER	klasse
 flertall	1762	NOUN,OTHER
 innhold	1762	NOUN,OTHER
@@ -1421,6 +1421,7 @@ begrepet	1701	NOUN,VERB	begripe
 teater	1701	NOUN,OTHER
 hentet	1701	VERB	hente
 oversatt	1698	VERB	oversette
+vs	1698	NOUN,OTHER	v
 drepe	1697	VERB
 kvinnen	1697	NOUN,OTHER	kvinne
 hørte	1695	VERB	høre
@@ -1451,7 +1452,7 @@ programmet	1662	NOUN,OTHER	program
 grader	1659	NOUN,OTHER	grad
 hitler	1659	VERB
 hellige	1655	VERB,ADJECTIVE
-sluttet	1655	VERB,ADJECTIVE	slutte
+sluttet	1655	VERB,ADJECTIVE
 alexander	1654	PROPER_NOUN
 nøyaktig	1653	ADJECTIVE
 åpenbart	1653	VERB,ADJECTIVE	åpenbare
@@ -1491,7 +1492,7 @@ videregående	1614	ADJECTIVE
 båt	1614	NOUN,OTHER
 tjener	1609	NOUN,VERB
 guds	1608	OTHER
-forbudt	1606	VERB,ADJECTIVE	forby
+forbudt	1606	VERB,ADJECTIVE
 regi	1605	OTHER
 bidrar	1605	VERB	bidra
 helvete	1605	NOUN,OTHER
@@ -1524,7 +1525,7 @@ bestemt	1577	VERB,ADJECTIVE	bestemme
 asia	1576	PROPER_NOUN
 derimot	1575	OTHER
 legges	1574	VERB	legge
-kysten	1573	NOUN,OTHER	kysse
+kysten	1573	NOUN,OTHER	kyst
 rogaland	1573	PROPER_NOUN
 lurer	1573	NOUN,VERB	lur
 album	1572	NOUN,OTHER
@@ -1644,7 +1645,7 @@ slekt	1460	NOUN,OTHER
 representerer	1458	VERB	representere
 forventet	1457	VERB	forvente
 opplever	1457	VERB	oppleve
-fart	1456	NOUN,VERB	fare
+fart	1456	NOUN,VERB
 tas	1455	VERB	ta
 øvrig	1453	ADJECTIVE
 talt	1452	VERB	tale
@@ -1820,7 +1821,7 @@ benyttes	1321	VERB	benytte
 virkeligheten	1320	NOUN,OTHER	virkelighet
 latin	1317	NOUN,OTHER
 fylket	1317	NOUN,OTHER	fylke
-feltet	1317	NOUN,OTHER	felle
+feltet	1317	NOUN,OTHER	felt
 behandlet	1317	VERB	behandle
 stopper	1316	VERB	stoppe
 innført	1315	VERB	innføre
@@ -1843,7 +1844,7 @@ verket	1303	OTHER
 hør	1303	NOUN,VERB	høre
 sannsynligvis	1301	OTHER
 vurdere	1300	VERB
-presset	1299	NOUN,VERB	presse
+presset	1299	NOUN,VERB	press
 glass	1298	NOUN,OTHER
 fungere	1296	VERB
 ovenfor	1294	PREPOSITION
@@ -1917,7 +1918,7 @@ kalte	1258	VERB	kalle
 handlet	1258	VERB	handle
 grep	1257	NOUN,VERB
 myndigheter	1256	NOUN,OTHER	myndighet
-begrenset	1254	VERB,ADJECTIVE	begrense
+begrenset	1254	VERB,ADJECTIVE
 internasjonalt	1253	ADJECTIVE	internasjonal
 nasjonal	1253	ADJECTIVE
 generasjon	1249	NOUN,OTHER
@@ -1960,7 +1961,7 @@ beskrivelse	1226	NOUN,OTHER
 endringer	1226	NOUN,OTHER	endring
 ødelagt	1225	VERB	ødelegge
 blomster	1225	NOUN,OTHER
-forelsket	1225	VERB,ADJECTIVE	forelske
+forelsket	1225	VERB,ADJECTIVE
 fotballspiller	1221	NOUN,OTHER
 filosofi	1221	NOUN,OTHER
 steg	1221	NOUN,VERB
@@ -2006,7 +2007,7 @@ episode	1192	NOUN,OTHER
 ansiktet	1192	NOUN,OTHER	ansikt
 forbud	1191	NOUN,OTHER
 tv-ene	1191	NOUN,OTHER	tv
-dannet	1189	VERB,ADJECTIVE	danne
+dannet	1189	VERB,ADJECTIVE
 hvit	1189	ADJECTIVE
 kommentarer	1189	NOUN,OTHER	kommentar
 kropp	1188	NOUN,OTHER
@@ -2088,7 +2089,7 @@ deltatt	1151	VERB	delta
 forslaget	1151	NOUN,OTHER	forslag
 vanskeligere	1151	ADJECTIVE	vanskelig
 hovedsak	1150	OTHER
-ledd	1149	NOUN,VERB	le
+ledd	1149	NOUN,VERB
 kvinnene	1149	NOUN,OTHER	kvinne
 unntak	1148	NOUN,OTHER
 forsøker	1147	VERB	forsøke
@@ -2102,8 +2103,8 @@ artister	1143	NOUN,OTHER	artist
 house	1143	NOUN,OTHER
 banen	1142	NOUN,OTHER	bane
 søk	1142	NOUN,VERB
-stolt	1142	VERB,ADJECTIVE	stole
-vekt	1141	NOUN,VERB	vekke
+stolt	1142	VERB,ADJECTIVE
+vekt	1141	NOUN,VERB
 toget	1141	NOUN,OTHER	tog
 fullført	1138	VERB	fullføre
 hær	1138	NOUN,OTHER
@@ -2161,7 +2162,7 @@ husk	1109	VERB	huske
 spilles	1108	VERB	spille
 skiller	1107	NOUN,VERB	skille
 stillingen	1107	NOUN,OTHER	stilling
-blei	1106	NOUN,VERB
+blei	1106	NOUN,VERB	bli
 forsiktig	1106	ADJECTIVE
 miljøet	1105	NOUN,OTHER	miljø
 lyset	1105	NOUN,OTHER	lys
@@ -2193,7 +2194,7 @@ flyet	1094	NOUN,OTHER	fly
 smart	1094	ADJECTIVE
 opptil	1092	PREPOSITION
 effekten	1092	NOUN,OTHER	effekt
-nære	1091	VERB,ADJECTIVE
+nære	1091	VERB,ADJECTIVE	nær
 uka	1091	NOUN,OTHER	uke
 produksjonen	1090	NOUN,OTHER	produksjon
 tonn	1090	NOUN,OTHER
@@ -2255,7 +2256,7 @@ spre	1057	VERB
 amerika	1056	PROPER_NOUN
 bestående	1055	VERB	bestå
 antatt	1054	VERB	anta
-utmerket	1054	VERB,ADJECTIVE	utmerke
+utmerket	1054	VERB,ADJECTIVE
 demokrati	1054	NOUN,OTHER
 melding	1054	NOUN,OTHER
 banken	1053	NOUN,OTHER	banke
@@ -2276,6 +2277,7 @@ utfordringer	1048	NOUN,OTHER	utfordring
 farge	1047	NOUN,VERB
 enorme	1047	ADJECTIVE	enorm
 sko	1047	NOUN,VERB
+times	1047	NOUN,OTHER	time
 skog	1045	NOUN,OTHER
 svaret	1045	NOUN,OTHER	svar
 redusert	1044	VERB	redusere
@@ -2292,7 +2294,7 @@ underlagt	1035	ADJECTIVE
 eide	1035	VERB,PROPER_NOUN	eie
 region	1033	NOUN,OTHER
 signerte	1033	VERB	signere
-planlagt	1033	VERB,ADJECTIVE	planlegge
+planlagt	1033	VERB,ADJECTIVE
 oversettelse	1033	NOUN,OTHER
 tvang	1033	NOUN,VERB	tvinge
 ben	1032	NOUN,OTHER
@@ -2356,7 +2358,7 @@ mennene	1005	NOUN,OTHER	mann
 idrett	1004	NOUN,OTHER
 gjeng	1004	NOUN,OTHER
 listen	1004	NOUN,OTHER	liste
-skilt	1003	NOUN,VERB	skille
+skilt	1003	NOUN,VERB
 fylle	1003	VERB
 telefonen	1003	NOUN,OTHER	telefon
 lillehammer	1002	PROPER_NOUN
@@ -2545,7 +2547,7 @@ tvunget	922	VERB	tvinge
 nøye	922	OTHER
 varianter	920	NOUN,OTHER	variant
 fordel	920	NOUN,VERB
-banker	920	NOUN,VERB
+banker	920	NOUN,VERB	banke
 falle	920	NOUN,VERB
 jensen	919	PROPER_NOUN
 versjonen	919	NOUN,OTHER	versjon
@@ -2554,7 +2556,7 @@ prinsippet	919	NOUN,OTHER	prinsipp
 offiser	918	NOUN,OTHER
 kvalifiserte	918	VERB	kvalifisere
 kim	918	PROPER_NOUN
-savnet	918	NOUN,VERB,ADJECTIVE	savne
+savnet	918	NOUN,VERB,ADJECTIVE
 endrer	917	VERB	endre
 tape	917	VERB
 overtok	915	VERB	overta
@@ -2572,6 +2574,8 @@ sønner	912	NOUN,OTHER	sønn
 beholdt	912	VERB	beholde
 humor	912	NOUN,OTHER
 klager	912	NOUN,VERB	klage
+ms	912	NOUN,OTHER
+ps	912	NOUN,OTHER
 tore	911	VERB
 vokse	911	VERB
 lovlig	911	ADJECTIVE
@@ -2603,7 +2607,7 @@ gutta	897	OTHER
 konserter	896	NOUN,OTHER	konsert
 næringsliv	896	NOUN,OTHER
 katolske	895	ADJECTIVE	katolsk
-lukket	895	VERB,ADJECTIVE	lukke
+lukket	895	VERB,ADJECTIVE
 trukket	894	VERB	trekke
 svein	894	PROPER_NOUN
 halve	894	NOUN,ADJECTIVE
@@ -2680,7 +2684,7 @@ tradisjonell	862	ADJECTIVE
 reaksjoner	862	NOUN,OTHER	reaksjon
 behandle	862	VERB
 markerte	861	VERB	markere
-truet	861	VERB,ADJECTIVE	true
+truet	861	VERB,ADJECTIVE
 kjempet	860	VERB	kjempe
 skutt	860	VERB	skyte
 konflikter	860	NOUN,OTHER	konflikt
@@ -2707,6 +2711,7 @@ stoffer	852	NOUN,OTHER	stoff
 stemmen	852	NOUN,OTHER	stemme
 meldte	851	VERB	melde
 komplett	851	ADJECTIVE
+lands	851	NOUN,OTHER	land
 skien	850	NOUN,PROPER_NOUN	ski
 nyttig	850	ADJECTIVE
 sogn	849	NOUN,VERB
@@ -2720,7 +2725,7 @@ forventer	847	VERB	forvente
 bruken	846	NOUN,OTHER	bruk
 muslimer	846	NOUN,OTHER	muslim
 angående	846	PREPOSITION
-oppgitt	845	VERB,ADJECTIVE	oppgi
+oppgitt	845	VERB,ADJECTIVE
 premiere	844	NOUN,OTHER
 østre	844	ADJECTIVE
 grunnlaget	844	NOUN,OTHER	grunnlag
@@ -3012,7 +3017,7 @@ spist	750	VERB	spise
 tidsskrift	749	NOUN,OTHER
 brun	749	ADJECTIVE
 meningen	749	NOUN,OTHER	mening
-nært	748	VERB,ADJECTIVE	nære
+nært	748	VERB,ADJECTIVE	nær
 distrikt	748	NOUN,OTHER
 opptrer	747	VERB	opptre
 døren	747	NOUN,OTHER	dør
@@ -3121,7 +3126,7 @@ dukket	716	VERB	dukke
 sørger	716	VERB	sørge
 reagerer	716	VERB	reagere
 uenig	716	ADJECTIVE
-dritt	716	NOUN,VERB	drite
+dritt	716	NOUN,VERB
 industri	714	NOUN,OTHER
 foreslått	714	VERB	foreslå
 deltar	714	VERB	delta
@@ -3236,7 +3241,7 @@ sektor	686	NOUN,OTHER
 innsikt	686	NOUN,OTHER
 vennen	686	NOUN,OTHER	venn
 tropper	685	NOUN,OTHER	tropp
-nedlagt	684	VERB,ADJECTIVE	nedlegge
+nedlagt	684	VERB,ADJECTIVE
 dialog	684	NOUN,OTHER
 andelen	684	NOUN,OTHER	andel
 gyldig	684	ADJECTIVE
@@ -3437,7 +3442,7 @@ konflikt	640	NOUN,OTHER
 plikt	640	NOUN,OTHER
 ære	639	NOUN,VERB
 nord-trøndelag	639	PROPER_NOUN
-blandet	639	VERB,ADJECTIVE	blande
+blandet	639	VERB,ADJECTIVE
 fattigdom	639	NOUN,OTHER
 verdensmester	638	NOUN,OTHER
 avis	638	NOUN,VERB
@@ -3590,7 +3595,7 @@ ukrainske	610	ADJECTIVE	ukrainsk
 kartet	610	OTHER
 innviet	609	VERB	innvie
 jacobsen	608	PROPER_NOUN
-salt	608	NOUN,VERB,ADJECTIVE	sale
+salt	608	NOUN,VERB,ADJECTIVE
 hvile	608	NOUN,VERB
 søknad	608	NOUN,OTHER
 anbefales	608	VERB	anbefale
@@ -3649,7 +3654,7 @@ kjøring	599	OTHER
 sms	599	OTHER
 universiteter	598	NOUN,OTHER	universitet
 linjer	598	NOUN,OTHER	linje
-varslet	598	NOUN,VERB	varsel
+varslet	598	NOUN,VERB
 kast	598	NOUN,VERB	kaste
 boks	598	NOUN,VERB
 ab	597	PREPOSITION
@@ -3706,7 +3711,7 @@ tilnærmet	589	VERB	tilnærme
 døgn	589	NOUN,OTHER
 parter	589	OTHER
 alex	588	PROPER_NOUN
-vakt	588	NOUN,VERB	vekke
+vakt	588	NOUN,VERB
 sjekker	588	NOUN,VERB	sjekke
 sånne	588	OTHER
 debuterte	587	VERB	debutere
@@ -3739,7 +3744,7 @@ lufta	582	NOUN,OTHER	luft
 bytter	582	NOUN,VERB	bytte
 nasjon	581	NOUN,OTHER
 bygging	581	NOUN,OTHER
-forlatt	581	VERB,ADJECTIVE	forlate
+forlatt	581	VERB,ADJECTIVE
 soldatene	580	NOUN,OTHER	soldat
 sandberg	580	OTHER
 bånd	579	NOUN,OTHER
@@ -3878,7 +3883,7 @@ tradisjonen	561	NOUN,OTHER	tradisjon
 sammenligning	561	NOUN,OTHER
 spesifikke	561	ADJECTIVE	spesifikk
 faktiske	561	ADJECTIVE	faktisk
-elsket	561	VERB,ADJECTIVE	elske
+elsket	561	VERB,ADJECTIVE
 tåle	561	VERB
 hilsen	561	NOUN,OTHER
 smale	560	ADJECTIVE	smal
@@ -4029,7 +4034,8 @@ blackburn	537	OTHER
 axel	537	OTHER
 utsiden	537	NOUN,OTHER	utside
 ukene	537	NOUN,OTHER	uke
-styrt	536	NOUN,VERB	styre
+meters	537	NOUN,OTHER	meter
+styrt	536	NOUN,VERB
 elvene	536	NOUN,OTHER	elv
 fortellinger	536	NOUN,OTHER	fortelling
 luften	536	NOUN,OTHER	luft
@@ -4113,7 +4119,7 @@ avgjør	523	VERB	avgjøre
 tyder	522	VERB	tyde
 sør-trøndelag	522	PROPER_NOUN
 dobbel	522	ADJECTIVE
-forsinket	522	VERB,ADJECTIVE	forsinke
+forsinket	522	VERB,ADJECTIVE
 billetter	522	NOUN,OTHER	billett
 utvalgte	521	ADJECTIVE	utvalgt
 taxi	521	NOUN,OTHER
@@ -4179,7 +4185,7 @@ avisene	513	NOUN,OTHER	avis
 virkelighet	513	NOUN,OTHER
 skru	513	VERB
 alta	512	PROPER_NOUN
-forbedret	512	VERB,ADJECTIVE	forbedre
+forbedret	512	VERB,ADJECTIVE
 innspillingen	512	NOUN,OTHER	innspilling
 kriger	512	NOUN,VERB
 intelligens	512	NOUN,OTHER
@@ -4500,7 +4506,7 @@ pålagt	471	VERB	pålegge
 vegvesen	471	OTHER
 tilsier	471	OTHER
 ass	471	NOUN,OTHER
-bredde	470	NOUN,VERB
+bredde	470	NOUN,VERB	bre
 klasser	470	NOUN,OTHER	klasse
 målt	470	VERB	måle
 uttalelse	470	NOUN,OTHER
@@ -4762,6 +4768,8 @@ skifter	436	NOUN,VERB	skifte
 steget	436	NOUN,VERB	stige
 butikkene	436	NOUN,OTHER	butikk
 à	436	PREPOSITION
+gangs	436	NOUN,OTHER	gang
+sports	436	NOUN,OTHER	sport
 sovjetiske	435	ADJECTIVE	sovjetisk
 wales	435	PROPER_NOUN
 vellykket	435	ADJECTIVE
@@ -4810,7 +4818,7 @@ oppfattet	429	VERB	oppfatte
 trygve	429	OTHER
 leiren	429	NOUN,OTHER	leir
 nord-carolina	429	OTHER
-graver	429	NOUN,VERB	grave
+graver	429	NOUN,VERB
 stjeler	429	VERB	stjele
 fornuft	429	NOUN,OTHER
 borgermester	428	NOUN,OTHER
@@ -4823,7 +4831,7 @@ halvveis	428	OTHER
 ang	428	OTHER
 mistenker	428	VERB	mistenke
 val	427	NOUN,OTHER
-beskyttet	427	VERB,ADJECTIVE	beskytte
+beskyttet	427	VERB,ADJECTIVE
 verksted	427	NOUN,OTHER
 øverst	427	ADJECTIVE
 usikkerhet	427	NOUN,OTHER
@@ -4831,7 +4839,7 @@ fredelig	427	ADJECTIVE
 generasjonen	427	NOUN,OTHER	generasjon
 kunnet	427	VERB	kunne
 dnb	427	OTHER
-telt	427	NOUN,VERB	telle
+telt	427	NOUN,VERB
 framtiden	427	NOUN,OTHER	framtid
 arrangør	426	OTHER
 samlede	426	OTHER
@@ -4928,6 +4936,7 @@ detaljene	417	NOUN,OTHER	detalj
 gående	417	VERB,ADJECTIVE	gå
 våknet	417	VERB	våkne
 glem	417	VERB	glemme
+banks	417	NOUN,OTHER	bank
 edvard	416	PROPER_NOUN
 hendelsene	416	NOUN,OTHER	hendelse
 arkitekter	416	NOUN,OTHER	arkitekt
@@ -5052,7 +5061,7 @@ kontrakten	405	NOUN,OTHER	kontrakt
 sannsynlighet	405	NOUN,OTHER
 laks	405	NOUN,OTHER
 nyheten	405	NOUN,OTHER	nyhet
-farten	405	NOUN,OTHER	fare
+farten	405	NOUN,OTHER	fart
 ledige	405	ADJECTIVE	ledig
 legene	405	NOUN,OTHER	lege
 wien	404	PROPER_NOUN
@@ -5119,7 +5128,7 @@ daglige	398	ADJECTIVE	daglig
 kjemisk	398	ADJECTIVE
 hege	398	OTHER
 betraktelig	398	ADJECTIVE
-helter	398	NOUN,OTHER	helle
+helter	398	NOUN,OTHER	helt
 snudde	398	VERB	snu
 kylling	398	NOUN,OTHER
 karma	398	NOUN,OTHER
@@ -5159,7 +5168,7 @@ viktor	394	OTHER
 konstruksjon	394	NOUN,OTHER
 sammensatt	394	ADJECTIVE
 gult	394	ADJECTIVE	gul
-akt	394	NOUN,VERB	ake
+akt	394	NOUN,VERB
 reagerte	394	VERB	reagere
 avgjørelser	394	NOUN,OTHER	avgjørelse
 fersk	394	ADJECTIVE
@@ -5193,7 +5202,7 @@ ivareta	392	VERB
 utdanningen	392	NOUN,OTHER	utdanning
 nordvest	391	NOUN,PREPOSITION
 offentliggjort	391	VERB	offentliggjøre
-bredden	391	NOUN,OTHER	bredde
+bredden	391	NOUN,OTHER	bredd
 rester	391	NOUN,OTHER	rest
 ball	391	NOUN,OTHER
 historiene	391	NOUN,OTHER	historie
@@ -5380,7 +5389,7 @@ oppløsning	371	NOUN,OTHER
 folketallet	371	NOUN,OTHER	folketall
 medlemskap	371	NOUN,OTHER
 sporet	371	NOUN,VERB	spore
-helten	371	NOUN,OTHER	helle
+helten	371	NOUN,OTHER	helt
 forhandle	371	VERB
 løpende	371	VERB	løpe
 smør	371	NOUN,VERB
@@ -5455,7 +5464,7 @@ euro	365	NOUN,OTHER
 opphevet	365	VERB	oppheve
 testamente	365	NOUN,OTHER
 resterende	365	ADJECTIVE
-lukkede	365	ADJECTIVE	lukke
+lukkede	365	ADJECTIVE	lukket
 tolke	365	VERB
 investere	365	VERB
 grensene	364	NOUN,OTHER	grense
@@ -5613,7 +5622,7 @@ male	350	VERB
 skala	350	NOUN,OTHER
 tiltalte	350	VERB	tiltale
 slappe	350	VERB,ADJECTIVE
-master	350	NOUN,OTHER	mase
+master	350	NOUN,OTHER	mast
 massive	350	ADJECTIVE	massiv
 bulgaria	349	PROPER_NOUN
 korps	349	NOUN,OTHER
@@ -5785,7 +5794,7 @@ turisme	338	NOUN,OTHER
 våpenet	338	NOUN,OTHER	våpen
 trang	338	NOUN,ADJECTIVE
 bevist	338	VERB	bevise
-bevæpnet	338	VERB,ADJECTIVE	bevæpne
+bevæpnet	338	VERB,ADJECTIVE
 tenåring	338	NOUN,OTHER
 uønsket	338	ADJECTIVE
 bankene	338	NOUN,OTHER	banke
@@ -6105,7 +6114,7 @@ arrangementet	316	NOUN,OTHER	arrangement
 sort-hvitt-filmer	316	OTHER
 cæsar	316	OTHER
 grave	316	NOUN,VERB
-leddene	316	NOUN,OTHER	le
+leddene	316	NOUN,OTHER	ledd
 nicolai	316	OTHER
 helene	316	OTHER
 fryktet	316	VERB	frykte
@@ -6174,7 +6183,7 @@ trenden	312	NOUN,OTHER	trend
 skjorte	312	NOUN,OTHER
 kirkegården	311	NOUN,OTHER	kirkegård
 kulturer	311	NOUN,OTHER	kultur
-forenklet	311	VERB,ADJECTIVE	forenkle
+forenklet	311	VERB,ADJECTIVE
 forhandlingene	311	NOUN,OTHER	forhandling
 krone	311	NOUN,VERB
 operasjonen	311	NOUN,OTHER	operasjon
@@ -6229,7 +6238,7 @@ sibir	308	PROPER_NOUN
 gjennomfører	308	VERB	gjennomføre
 tilfeldige	308	ADJECTIVE	tilfeldig
 trakassering	308	NOUN,OTHER
-kost	308	NOUN,VERB	kose
+kost	308	NOUN,VERB
 kortene	308	NOUN,OTHER	kort
 fyll	308	NOUN,VERB
 hørtes	308	VERB	høres
@@ -6413,7 +6422,7 @@ punkter	296	NOUN,VERB	punkt
 stum-kortfilmer	296	OTHER
 urbane	296	ADJECTIVE	urban
 plasseres	296	VERB	plassere
-farget	296	VERB,ADJECTIVE	farge
+farget	296	VERB,ADJECTIVE
 fangene	296	NOUN,OTHER	fange
 hage	296	NOUN,OTHER
 koblet	296	VERB	koble
@@ -6428,7 +6437,7 @@ etisk	296	ADJECTIVE
 kritiserer	296	VERB	kritisere
 håndballspillere	295	OTHER
 kronen	295	NOUN,OTHER	krone
-tapet	295	NOUN,OTHER	tap
+tapet	295	NOUN,OTHER
 statssekretær	295	NOUN,OTHER
 skadedyr	295	NOUN,OTHER
 vegetasjon	295	NOUN,OTHER
@@ -6446,9 +6455,10 @@ databasen	295	NOUN,OTHER	database
 forbrukere	295	NOUN,OTHER	forbruker
 lol	295	OTHER
 teen	295	NOUN,OTHER	te
+rs	295	NOUN,OTHER
 etterfølgende	294	OTHER
 jus	294	NOUN,OTHER
-planlagte	294	ADJECTIVE	planlegge
+planlagte	294	ADJECTIVE	planlagt
 agnes	294	PROPER_NOUN
 skoger	294	NOUN,OTHER	skog
 besetning	294	NOUN,OTHER
@@ -6573,10 +6583,11 @@ grunnlov	288	NOUN,OTHER
 innføringen	288	NOUN,OTHER	innføring
 filmet	288	VERB	filme
 lesning	288	NOUN,OTHER
-skiltet	288	NOUN,VERB	skille
+skiltet	288	NOUN,VERB	skilt
 fortjente	288	VERB	fortjene
 glimrende	288	VERB,ADJECTIVE	glimre
 passord	288	NOUN,OTHER
+masters	288	NOUN,OTHER	mast
 angitt	287	VERB	angi
 avslører	287	VERB	avsløre
 kalender	287	NOUN,OTHER
@@ -6585,7 +6596,7 @@ avbrutt	287	VERB	avbryte
 utfallet	287	NOUN,OTHER	utfall
 kjøpet	287	NOUN,OTHER	kjøp
 varsle	287	VERB
-leier	287	NOUN,VERB	lei
+leier	287	NOUN,VERB	leie
 kjeder	287	NOUN,VERB	kjede
 telefoner	287	NOUN,OTHER	telefon
 rekkevidde	286	NOUN,OTHER
@@ -6800,7 +6811,7 @@ pasninger	274	NOUN,OTHER	pasning
 isolert	274	VERB	isolere
 luke	274	NOUN,OTHER
 utnyttet	274	VERB	utnytte
-fargede	274	ADJECTIVE	farge
+fargede	274	ADJECTIVE	farget
 ødeleggende	274	VERB	ødelegge
 oppslag	274	NOUN,OTHER
 treneren	274	NOUN,OTHER	trener
@@ -7061,7 +7072,7 @@ opplyser	259	VERB	opplyse
 rutiner	259	NOUN,OTHER	rutine
 røre	259	NOUN,VERB
 våger	259	NOUN,VERB	våge
-drit	259	VERB
+drit	259	VERB	drite
 greiene	259	NOUN,OTHER	greie
 skotsk	258	NOUN,ADJECTIVE
 fabrikker	258	NOUN,OTHER	fabrikk
@@ -7361,6 +7372,7 @@ gk	245	OTHER
 mottak	245	NOUN,OTHER
 avgårde	245	OTHER
 digger	245	OTHER
+gates	245	NOUN,OTHER	gate
 oppdage	244	VERB
 ketil	244	OTHER
 striper	244	NOUN,OTHER	stripe
@@ -7451,7 +7463,7 @@ yo	241	OTHER
 trender	241	NOUN,OTHER	trend
 jp	241	OTHER
 oppskriften	241	NOUN,OTHER	oppskrift
-dritten	241	NOUN,OTHER	drite
+dritten	241	NOUN,OTHER	dritt
 uo	241	OTHER
 fartøyer	240	NOUN,OTHER	fartøy
 divisjoner	240	NOUN,OTHER	divisjon
@@ -7474,6 +7486,8 @@ drøye	240	ADJECTIVE	drøy
 suge	240	VERB
 underlig	240	OTHER
 rørt	240	VERB	røre
+holmes	240	NOUN,OTHER	holme
+vikings	240	NOUN,OTHER	viking
 oppnevnt	239	OTHER
 motivet	239	NOUN,OTHER	motiv
 mordet	239	NOUN,OTHER	mord
@@ -7648,7 +7662,7 @@ kombinerte	232	VERB	kombinere
 eik	232	NOUN,OTHER
 avhengige	232	ADJECTIVE	avhengig
 als	232	OTHER
-vekten	232	NOUN,OTHER	vekke
+vekten	232	NOUN,OTHER	vekt
 territoriet	232	NOUN,OTHER	territorium
 konsentrert	232	VERB,ADJECTIVE	konsentrere
 ruinene	232	NOUN,OTHER	ruin
@@ -7682,7 +7696,7 @@ lovverk	231	OTHER
 kastes	231	VERB	kaste
 oppskrift	231	NOUN,OTHER
 færøyene	230	PROPER_NOUN
-kyst	230	NOUN,VERB	kysse
+kyst	230	NOUN,VERB
 rådhuset	230	NOUN,OTHER	rådhus
 distriktene	230	NOUN,OTHER	distrikt
 toppscorer	230	OTHER
@@ -7712,7 +7726,7 @@ rise	229	NOUN,VERB
 tingrett	229	OTHER
 vellykkede	229	ADJECTIVE	vellykket
 regionene	229	NOUN,OTHER	region
-befolket	229	VERB,ADJECTIVE	befolke
+befolket	229	VERB,ADJECTIVE
 sevilla	229	OTHER
 separat	229	ADJECTIVE
 underviser	229	VERB	undervise
@@ -7878,7 +7892,7 @@ storting	222	OTHER
 goder	222	NOUN,OTHER	gode
 arbeidsplassen	222	NOUN,OTHER	arbeidsplass
 våte	222	ADJECTIVE	våt
-vakter	222	NOUN,OTHER	vekke
+vakter	222	NOUN,OTHER	vakt
 renter	222	NOUN,OTHER	rente
 stanser	222	VERB	stanse
 dop	222	OTHER
@@ -7957,6 +7971,8 @@ laster	219	NOUN,VERB	laste
 låner	219	VERB	låne
 diskuteres	219	VERB	diskutere
 kjøleskapet	219	NOUN,OTHER	kjøleskap
+cs	219	NOUN,OTHER
+persons	219	NOUN,OTHER	person
 kvadratkilometer	218	NOUN,OTHER
 carlsen	218	OTHER
 brakt	218	VERB,ADJECTIVE	bringe
@@ -8087,7 +8103,8 @@ imponere	214	VERB
 kjolen	214	NOUN,OTHER	kjole
 svikter	214	NOUN,VERB	svikte
 folka	214	NOUN,OTHER	folk
-driten	214	NOUN,ADJECTIVE,OTHER	drit
+driten	214	NOUN,ADJECTIVE,OTHER
+talls	214	NOUN,OTHER	tall
 volleyball	213	NOUN,OTHER
 innvendig	213	ADJECTIVE
 luftforsvaret	213	OTHER
@@ -8195,7 +8212,7 @@ komisk	210	ADJECTIVE
 uheldige	210	ADJECTIVE	uheldig
 oppskrifter	210	NOUN,OTHER	oppskrift
 sekk	210	NOUN,OTHER
-forbannet	210	VERB,ADJECTIVE	forbanne
+forbannet	210	VERB,ADJECTIVE
 lønnen	210	NOUN,OTHER	lønn
 halvtime	210	NOUN,OTHER
 skumle	210	OTHER
@@ -8329,7 +8346,7 @@ etternavnet	205	NOUN,OTHER	etternavn
 teologisk	205	ADJECTIVE
 seksten	205	NOUN,OTHER	sekst
 carrie	205	OTHER
-bitt	205	NOUN,VERB	bite
+bitt	205	NOUN,VERB
 aalesund	205	OTHER
 understreke	205	VERB
 stekt	205	VERB	steke
@@ -8770,6 +8787,7 @@ teit	191	OTHER
 bet	191	VERB	bite
 stress	191	VERB	stresse
 ønsk	191	VERB	ønske
+fuckings	191	NOUN,OTHER	fucking
 kommunistene	190	NOUN,OTHER	kommunist
 utgiver	190	OTHER
 avslutning	190	NOUN,OTHER
@@ -8894,13 +8912,13 @@ avskaffe	187	VERB
 ytringer	187	NOUN,OTHER	ytring
 supportere	187	OTHER
 lekte	187	NOUN,VERB
-vekter	187	NOUN,OTHER	vekke
+vekter	187	NOUN,OTHER	vekt
 undertøy	187	NOUN,OTHER
 undersiden	186	NOUN,OTHER	underside
 vektløfting	186	NOUN,OTHER
 midtre	186	ADJECTIVE
 betjent	186	VERB	betjene
-akter	186	NOUN,VERB	ake
+akter	186	NOUN,VERB	akt
 stigning	186	NOUN,OTHER
 hoteller	186	NOUN,OTHER	hotell
 syriske	186	ADJECTIVE	syrisk
@@ -8999,7 +9017,7 @@ oppretter	184	VERB	opprette
 brydde	184	VERB	bry
 kjeks	184	NOUN,OTHER
 gyldendal	183	OTHER
-leddet	183	NOUN,OTHER	le
+leddet	183	NOUN,OTHER	ledd
 presidentvalget	183	NOUN,OTHER	presidentvalg
 hevdes	183	VERB	hevde
 liket	183	NOUN,OTHER	lik
@@ -9226,6 +9244,7 @@ rører	178	NOUN,VERB	røre
 såre	178	VERB,ADJECTIVE
 prioriterer	178	VERB	prioritere
 skryte	178	VERB
+es	178	NOUN,OTHER
 forfatterskap	177	NOUN,OTHER
 firenze	177	PROPER_NOUN
 protesterte	177	VERB	protestere
@@ -9242,7 +9261,7 @@ jenssen	177	OTHER
 vegen	177	OTHER
 sårede	177	OTHER
 vadsø	177	PROPER_NOUN
-truede	177	ADJECTIVE	true
+truede	177	ADJECTIVE	truet
 nottingham	177	OTHER
 destinasjoner	177	NOUN,OTHER	destinasjon
 knytte	177	VERB
@@ -9370,6 +9389,7 @@ sparker	174	VERB	sparke
 svelge	174	VERB
 feite	174	OTHER	feit
 jaja	174	OTHER
+dos	174	NOUN,OTHER	do
 håndballspiller	173	OTHER
 trio	173	NOUN,OTHER
 ekspedisjoner	173	NOUN,OTHER	ekspedisjon
@@ -9381,7 +9401,7 @@ vesentlige	173	ADJECTIVE	vesentlig
 umiddelbar	173	ADJECTIVE
 chang	173	OTHER
 grafiske	173	ADJECTIVE	grafisk
-mors	173	NOUN,VERB
+mors	173	NOUN,VERB	morse
 simonsen	173	OTHER
 eggen	173	OTHER
 distribusjon	173	NOUN,OTHER
@@ -9564,7 +9584,7 @@ mønstre	169	NOUN,OTHER	mønster
 lovgivning	169	NOUN,OTHER
 ankommet	169	VERB	ankomme
 tvedt	169	OTHER
-vaktene	169	NOUN,OTHER	vekke
+vaktene	169	NOUN,OTHER	vakt
 opplæringen	169	NOUN,OTHER	opplæring
 samhold	169	OTHER
 samtalene	169	NOUN,OTHER	samtale
@@ -9828,7 +9848,7 @@ ubegrenset	163	ADJECTIVE
 kreditt	163	NOUN,OTHER
 tvinges	163	VERB	tvinge
 teppe	163	NOUN,OTHER
-teltet	163	NOUN,OTHER	telle
+teltet	163	NOUN,OTHER	telt
 bingo	163	NOUN,OTHER
 linker	163	OTHER
 rumpa	163	NOUN,OTHER	rumpe
@@ -9890,7 +9910,7 @@ slekta	161	NOUN,OTHER	slekt
 skjær	161	NOUN,VERB,ADJECTIVE
 mosebok	161	OTHER
 observerte	161	VERB	observere
-begrensede	161	ADJECTIVE	begrense
+begrensede	161	ADJECTIVE	begrenset
 bydelene	161	NOUN,OTHER	bydel
 verftet	161	OTHER
 seil	161	NOUN,OTHER
@@ -10272,7 +10292,7 @@ ufrivillig	153	ADJECTIVE
 slips	153	NOUN,OTHER
 okt	153	OTHER
 ikk	153	OTHER
-saks	153	NOUN,OTHER
+saks	153	NOUN,OTHER	sak
 blokkerer	153	VERB	blokkere
 matcher	153	VERB	matche
 trappa	153	NOUN,OTHER	trapp
@@ -10432,7 +10452,7 @@ frida	150	OTHER
 blokk	150	NOUN,OTHER
 seminaret	150	NOUN,OTHER	seminar
 feb	150	OTHER
-rust	150	NOUN,VERB	ruste
+rust	150	NOUN,VERB
 lansering	150	NOUN,OTHER
 påføre	150	VERB
 skjørt	150	NOUN,ADJECTIVE
@@ -10540,6 +10560,7 @@ fristet	148	OTHER
 erkjenner	148	VERB	erkjenne
 vonde	148	ADJECTIVE	vond
 gjett	148	VERB	gjete
+roses	148	NOUN,OTHER	rose
 amt	147	OTHER
 vilhelm	147	OTHER
 portugisisk	147	NOUN,ADJECTIVE
@@ -10550,7 +10571,7 @@ milde	147	ADJECTIVE	mild
 forstyrret	147	VERB	forstyrre
 offensiven	147	NOUN,OTHER	offensiv
 sandvika	147	PROPER_NOUN
-kuler	147	NOUN,VERB	kule
+kuler	147	NOUN,VERB	kul
 konkurrerende	147	VERB	konkurrere
 musikerne	147	NOUN,OTHER	musiker
 torgersen	147	OTHER
@@ -10736,7 +10757,7 @@ skyer	144	NOUN,VERB	sky
 dæ	144	OTHER
 svikt	144	NOUN,VERB
 kinoen	144	NOUN,OTHER	kino
-savnede	144	ADJECTIVE	savne
+savnede	144	ADJECTIVE	savnet
 sjømat	144	NOUN,OTHER
 diagnoser	144	NOUN,OTHER	diagnose
 oppsummerer	144	VERB	oppsummere
@@ -10853,7 +10874,7 @@ sangeren	141	NOUN,OTHER	sanger
 organiske	141	ADJECTIVE	organisk
 motorvei	141	NOUN,OTHER
 gjenåpnet	141	VERB	gjenåpne
-sporten	141	NOUN,OTHER	spore
+sporten	141	NOUN,OTHER	sport
 dødsfallet	141	NOUN,OTHER	dødsfall
 seremonien	141	NOUN,OTHER	seremoni
 vietnamesiske	141	ADJECTIVE	vietnamesisk
@@ -11033,7 +11054,7 @@ bragt	138	VERB	bringe
 liters	138	OTHER
 sergio	138	OTHER
 aksjoner	138	NOUN,OTHER	aksjon
-felter	138	NOUN,OTHER	felle
+felter	138	NOUN,OTHER	felt
 godtok	138	VERB	godta
 betød	138	VERB	bety
 forfatterens	138	OTHER
@@ -11217,7 +11238,7 @@ påkrevd	135	ADJECTIVE
 personalet	135	NOUN,OTHER	personale
 utilgjengelig	135	ADJECTIVE
 sensurert	135	VERB	sensurere
-buret	135	NOUN,OTHER	bur
+buret	135	NOUN,OTHER
 marihuana	135	OTHER
 justisministeren	135	NOUN,OTHER	justisminister
 valper	135	NOUN,OTHER	valp
@@ -11267,7 +11288,7 @@ frekk	134	ADJECTIVE
 egoistisk	134	ADJECTIVE
 ukritisk	134	OTHER
 klapp	134	VERB	klappe
-hvil	134	NOUN,VERB
+hvil	134	NOUN,VERB	hvile
 kalorier	134	NOUN,OTHER	kalori
 førerkortet	134	NOUN,OTHER	førerkort
 nettbutikken	134	OTHER
@@ -11399,6 +11420,7 @@ barnslig	132	ADJECTIVE
 herved	132	OTHER
 graves	132	VERB	grave
 nevn	132	VERB	nevne
+mos	132	NOUN,OTHER	mo
 ukrainsk	131	NOUN,ADJECTIVE
 lutherske	131	ADJECTIVE	luthersk
 hanner	131	NOUN,OTHER	hann
@@ -11539,7 +11561,7 @@ arbeids	129	OTHER
 installasjoner	129	NOUN,OTHER	installasjon
 operativsystemet	129	NOUN,OTHER	operativsystem
 mekanikk	129	NOUN,OTHER
-frigjort	129	VERB,ADJECTIVE	frigjøre
+frigjort	129	VERB,ADJECTIVE
 storgata	129	OTHER
 kulturhistorisk	129	OTHER
 hovedoppgave	129	NOUN,OTHER
@@ -11733,7 +11755,7 @@ abstrakt	126	NOUN,ADJECTIVE
 kompakt	126	ADJECTIVE
 livstid	126	OTHER
 offiserene	126	NOUN,OTHER	offiser
-forbudte	126	ADJECTIVE	forby
+forbudte	126	ADJECTIVE	forbudt
 konvensjonelle	126	ADJECTIVE	konvensjonell
 anno	126	OTHER
 relasjon	126	NOUN,OTHER
@@ -11846,7 +11868,7 @@ manusforfatter	124	NOUN,OTHER
 embetet	124	NOUN,OTHER	embete
 norgesmester	124	NOUN,OTHER
 bømlo	124	PROPER_NOUN
-ais	124	OTHER
+ais	124	PROPER_NOUN
 knm	124	OTHER
 hof	124	PROPER_NOUN
 goodbye	124	OTHER
@@ -12109,7 +12131,7 @@ synnøve	121	OTHER
 kystvakten	121	NOUN,OTHER	kystvakt
 avreise	121	NOUN,OTHER
 pinner	121	NOUN,OTHER	pinne
-heltene	121	NOUN,OTHER	helle
+heltene	121	NOUN,OTHER	helt
 neger	121	VERB	negere
 aktivert	121	VERB	aktivere
 simpelthen	121	OTHER
@@ -12189,7 +12211,7 @@ moskeen	120	OTHER
 misfornøyde	120	OTHER
 dess	120	NOUN,OTHER
 avsky	120	NOUN,VERB
-barer	120	NOUN,OTHER	bar
+barer	120	NOUN,OTHER	bære
 akutte	120	ADJECTIVE	akutt
 løftes	120	VERB	løfte
 ambisiøs	120	ADJECTIVE
@@ -12210,6 +12232,7 @@ utf	120	OTHER
 forbrukerrådet	120	OTHER
 urealistisk	120	ADJECTIVE
 fæl	120	OTHER
+studios	120	NOUN,OTHER	studio
 uruguay	119	PROPER_NOUN
 tilnavnet	119	NOUN,OTHER	tilnavn
 avla	119	OTHER
@@ -12439,7 +12462,7 @@ medeier	116	NOUN,OTHER
 rim	116	NOUN,VERB
 kategoriene	116	NOUN,OTHER	kategori
 mellom-europa	116	OTHER
-lester	116	NOUN,OTHER	lese
+lester	116	NOUN,OTHER	lest
 simpsons	116	OTHER
 domstoler	116	NOUN,OTHER	domstol
 trapp	116	NOUN,OTHER
@@ -12491,7 +12514,7 @@ bryggeriet	115	NOUN,OTHER	bryggeri
 tracy	115	OTHER
 tilhøre	115	VERB
 herav	115	OTHER
-feltene	115	NOUN,OTHER	felle
+feltene	115	NOUN,OTHER	felt
 operativsystem	115	NOUN,OTHER
 humanitære	115	ADJECTIVE	humanitær
 marian	115	OTHER
@@ -12514,7 +12537,7 @@ wta-touren	115	OTHER
 dagbladets	115	OTHER
 imperium	115	NOUN,OTHER
 felipe	115	OTHER
-elskede	115	ADJECTIVE	elske
+elskede	115	ADJECTIVE	elsket
 kurdiske	115	ADJECTIVE	kurdisk
 monsen	115	PROPER_NOUN
 seneste	115	ADJECTIVE	sen
@@ -12551,6 +12574,7 @@ helvetes	115	OTHER
 smakt	115	VERB	smake
 relative	115	ADJECTIVE	relativ
 hadet	115	OTHER
+ds	115	NOUN,OTHER
 vestland	114	PROPER_NOUN
 oversiden	114	NOUN,OTHER	overside
 boksere	114	NOUN,OTHER	bokser
@@ -12805,7 +12829,7 @@ tastaturet	111	NOUN,OTHER	tastatur
 hakke	111	NOUN,VERB
 investerer	111	VERB	investere
 kveldene	111	NOUN,OTHER	kveld
-lysten	111	NOUN,OTHER	lyse
+lysten	111	NOUN,OTHER	lyst
 oljeprisen	111	OTHER
 orgel	110	NOUN,OTHER
 ungarsk	110	NOUN,ADJECTIVE
@@ -12831,7 +12855,7 @@ flytting	110	NOUN,OTHER
 forster	110	OTHER
 brigaden	110	NOUN,OTHER	brigade
 forstørret	110	VERB	forstørre
-tørket	110	VERB,ADJECTIVE	tørke
+tørket	110	VERB,ADJECTIVE
 hval	110	NOUN,OTHER
 protestanter	110	NOUN,OTHER	protestant
 økosystemer	110	NOUN,OTHER	økosystem
@@ -12923,7 +12947,7 @@ millionær	109	NOUN,OTHER
 tampen	109	OTHER
 nyre	109	NOUN,OTHER
 fødes	109	VERB	føde
-kula	109	NOUN,OTHER	kule
+kula	109	NOUN,OTHER
 treninger	109	NOUN,OTHER	trening
 amen	109	NOUN,OTHER
 flasken	109	NOUN,OTHER	flaske
@@ -12942,7 +12966,7 @@ kebab	109	NOUN,OTHER
 dater	109	NOUN,VERB	date
 føret	109	NOUN,OTHER	føre
 klag	109	VERB	klage
-nedlagte	108	ADJECTIVE	nedlegge
+nedlagte	108	ADJECTIVE	nedlagt
 skulpturer	108	NOUN,OTHER	skulptur
 monument	108	NOUN,OTHER
 lima	108	NOUN,VERB	lime
@@ -13053,7 +13077,7 @@ føderasjonen	107	NOUN,OTHER	føderasjon
 lærebøker	107	NOUN,OTHER	lærebok
 egmont	107	OTHER
 tegningene	107	NOUN,OTHER	tegning
-utviklede	107	ADJECTIVE	utvikle
+utviklede	107	ADJECTIVE	utviklet
 ideologisk	107	ADJECTIVE
 rullebanen	107	NOUN,OTHER	rullebane
 hovedpersonene	107	OTHER
@@ -13372,7 +13396,7 @@ langstrakte	103	ADJECTIVE	langstrakt
 konsernsjef	103	OTHER
 oppslagsverk	103	NOUN,OTHER
 tyskernes	103	OTHER
-befolkede	103	ADJECTIVE	befolke
+befolkede	103	ADJECTIVE	befolket
 absolutte	103	ADJECTIVE	absolutt
 utsending	103	NOUN,OTHER
 sunket	103	VERB	synke
@@ -13548,7 +13572,7 @@ koreograf	101	OTHER
 grupperinger	101	OTHER
 naturressurser	101	NOUN,OTHER	naturressurs
 steigen	101	OTHER
-vide	101	VERB,ADJECTIVE
+vide	101	VERB,ADJECTIVE	vid
 lingvistikk	101	NOUN,OTHER
 selma	101	OTHER
 lola	101	OTHER
@@ -13744,7 +13768,7 @@ lovforslag	99	NOUN,OTHER
 republikansk	99	ADJECTIVE
 demonstranter	99	NOUN,OTHER	demonstrant
 patriotiske	99	OTHER
-blandede	99	ADJECTIVE	blande
+blandede	99	ADJECTIVE	blandet
 stive	99	ADJECTIVE	stiv
 fjerdedel	99	NOUN,OTHER
 avvikende	99	VERB	avvike
@@ -13754,7 +13778,7 @@ levin	99	OTHER
 bemerkelsesverdige	99	ADJECTIVE	bemerkelsesverdig
 neal	99	OTHER
 millennium	99	NOUN,OTHER
-utelatt	99	VERB,ADJECTIVE	utelate
+utelatt	99	VERB,ADJECTIVE
 adkomst	99	OTHER
 contest-deltakere	99	OTHER
 forløp	99	NOUN,VERB
@@ -13999,7 +14023,7 @@ babyer	97	NOUN,OTHER	baby
 givende	97	OTHER
 søpla	97	NOUN,OTHER	søppel
 rumpe	97	NOUN,OTHER
-avrundet	96	VERB,ADJECTIVE	avrunde
+avrundet	96	VERB,ADJECTIVE
 innspillinger	96	NOUN,OTHER	innspilling
 rumensk	96	NOUN,ADJECTIVE
 ombygd	96	ADJECTIVE
@@ -14337,7 +14361,7 @@ håpløse	94	ADJECTIVE	håpløs
 sansen	94	NOUN,OTHER	sans
 plenen	94	NOUN,OTHER	plen
 sjekkes	94	VERB	sjekke
-ruset	94	VERB,ADJECTIVE	ruse
+ruset	94	VERB,ADJECTIVE
 helsa	94	NOUN,OTHER	helse
 skuffe	94	NOUN,VERB
 legte	94	VERB	lege
@@ -14861,6 +14885,7 @@ kikke	89	VERB
 frokosten	89	NOUN,OTHER	frokost
 fastlegen	89	OTHER
 klisjé	89	NOUN,OTHER
+bits	89	NOUN,OTHER	bit
 innvalgt	88	OTHER
 astronomiske	88	ADJECTIVE	astronomisk
 padling	88	OTHER
@@ -15277,7 +15302,7 @@ flygende	85	VERB	flyge
 vall	85	OTHER
 fore	85	OTHER
 motorvogn	85	NOUN,OTHER
-skjermet	85	VERB,ADJECTIVE	skjerme
+skjermet	85	VERB,ADJECTIVE
 ruste	85	VERB
 innenfra	85	OTHER
 dall	85	OTHER
@@ -16015,7 +16040,7 @@ stokker	79	NOUN,VERB	stokke
 gondor	79	OTHER
 fylkeskommunen	79	OTHER
 uregelmessige	79	ADJECTIVE	uregelmessig
-nedskrevet	79	VERB,ADJECTIVE	nedskrive
+nedskrevet	79	VERB,ADJECTIVE
 æret	79	VERB	ære
 avlinger	79	NOUN,OTHER	avling
 målgivende	79	OTHER
@@ -16093,7 +16118,7 @@ etableringer	78	NOUN,OTHER	etablering
 nordøstlige	78	ADJECTIVE	nordøstlig
 beleiret	78	VERB	beleire
 høylandet	78	PROPER_NOUN
-befestet	78	VERB,ADJECTIVE	befeste
+befestet	78	VERB,ADJECTIVE
 gjenreist	78	VERB	gjenreise
 traseen	78	OTHER
 strømsø	78	OTHER
@@ -16451,7 +16476,7 @@ amelia	76	OTHER
 eksakte	76	ADJECTIVE	eksakt
 hulen	76	NOUN,OTHER	hule
 sosialdemokratisk	76	OTHER
-bolt	76	NOUN,VERB	bolte
+bolt	76	NOUN,VERB
 uvdal	76	OTHER
 drivende	76	VERB	drive
 kraftverkene	76	NOUN,OTHER	kraftverk
@@ -16508,6 +16533,7 @@ dummere	76	ADJECTIVE	dum
 plaster	76	NOUN,OTHER	plast
 sjekka	76	VERB	sjekke
 kjipe	76	ADJECTIVE	kjip
+marines	76	NOUN,OTHER	marine
 argentinske	75	ADJECTIVE	argentinsk
 artium	75	OTHER
 gårdbruker	75	OTHER
@@ -16703,7 +16729,7 @@ primo	74	OTHER
 bibelsk	74	ADJECTIVE
 kirkerommet	74	OTHER
 gåte	74	NOUN,OTHER
-xs	74	OTHER
+xs	74	PROPER_NOUN
 tofte	74	OTHER
 katastrofale	74	ADJECTIVE	katastrofal
 chateau	74	NOUN,OTHER
@@ -16745,7 +16771,7 @@ magnar	74	PROPER_NOUN
 fagernes	74	PROPER_NOUN
 grensesnitt	74	NOUN,OTHER
 bokhandel	74	NOUN,OTHER
-ønskede	74	ADJECTIVE	ønske
+ønskede	74	ADJECTIVE	ønsket
 initiativtaker	74	OTHER
 metan	74	NOUN,OTHER
 avlagt	74	OTHER
@@ -16905,7 +16931,7 @@ forurenset	73	VERB	forurense
 kontrolleres	73	VERB	kontrollere
 hjulet	73	NOUN,OTHER	hjul
 arealer	73	NOUN,OTHER	areal
-aktet	73	VERB,ADJECTIVE	akte
+aktet	73	VERB,ADJECTIVE
 serena	73	OTHER
 bed	73	NOUN,OTHER
 tilbaketrukket	73	OTHER
@@ -17314,7 +17340,7 @@ ugifte	70	ADJECTIVE	ugift
 scenekunst	70	OTHER
 flaggermus	70	NOUN,OTHER
 vedlikeholdt	70	VERB	vedlikeholde
-kulen	70	NOUN,OTHER	kule
+kulen	70	NOUN,OTHER	kul
 velegnet	70	ADJECTIVE
 tellefsen	70	OTHER
 tønsbergs	70	OTHER
@@ -17510,7 +17536,7 @@ samfunnene	69	NOUN,OTHER	samfunn
 nicholson	69	OTHER
 klokkeslett	69	OTHER
 autorisert	69	VERB,ADJECTIVE	autorisere
-kulten	69	NOUN,OTHER	kulte
+kulten	69	NOUN,OTHER
 prestisjefylte	69	ADJECTIVE	prestisjefylt
 ramon	69	OTHER
 datterselskapet	69	NOUN,OTHER	datterselskap
@@ -17630,7 +17656,7 @@ mislike	69	VERB
 utested	69	NOUN,OTHER
 tispe	69	NOUN,OTHER
 trendy	69	ADJECTIVE
-vekta	69	NOUN,OTHER	vekke
+vekta	69	NOUN,OTHER	vekt
 sleng	69	NOUN,VERB
 kudos	69	OTHER
 noenting	69	OTHER
@@ -17657,7 +17683,7 @@ bae	68	OTHER
 baba	68	OTHER
 horus	68	OTHER
 infrastrukturen	68	NOUN,OTHER	infrastruktur
-bredder	68	NOUN,OTHER	bredde
+bredder	68	NOUN,OTHER	bredd
 katolikkene	68	NOUN,OTHER	katolikk
 riksmål	68	NOUN,OTHER
 utvunnet	68	VERB	utvinne
@@ -17712,7 +17738,7 @@ meditasjon	68	NOUN,OTHER
 medlemslandene	68	NOUN,OTHER	medlemsland
 uthevet	68	OTHER
 bryggerier	68	NOUN,OTHER	bryggeri
-beskyttede	68	ADJECTIVE	beskytte
+beskyttede	68	ADJECTIVE	beskyttet
 avsette	68	VERB
 nettbuss	68	OTHER
 diaz	68	OTHER
@@ -17777,7 +17803,7 @@ realitetene	68	NOUN,OTHER	realitet
 husarbeid	68	NOUN,OTHER
 pedofil	68	ADJECTIVE
 eldreomsorg	68	OTHER
-farta	68	NOUN,OTHER	fare
+farta	68	NOUN,OTHER	fart
 høflighet	68	NOUN,OTHER
 ventetiden	68	NOUN,OTHER	ventetid
 mayday	68	OTHER
@@ -17786,7 +17812,7 @@ spytter	68	VERB	spytte
 elkjøp	68	OTHER
 dems	68	OTHER
 dld	68	OTHER
-vakta	68	NOUN,OTHER	vekke
+vakta	68	NOUN,OTHER	vakt
 fullfør	68	VERB	fullføre
 friidrettsutøver	67	OTHER
 sachsen	67	OTHER
@@ -18117,7 +18143,7 @@ sykkelfelt	66	OTHER
 arbeidsløse	66	ADJECTIVE	arbeidsløs
 utbyttet	66	NOUN,OTHER	utbytte
 startskuddet	66	OTHER
-knekt	66	NOUN,VERB	knekke
+knekt	66	NOUN,VERB
 spinne	66	VERB
 hån	66	OTHER
 satans	66	OTHER
@@ -18155,6 +18181,8 @@ beskytt	66	VERB	beskytte
 kikket	66	VERB	kikke
 pizzaen	66	NOUN,OTHER	pizza
 polet	66	OTHER
+bs	66	NOUN,OTHER
+motors	66	NOUN,OTHER	motor
 billene	65	NOUN,OTHER	bille
 emery	65	OTHER
 AW	65	PROPER_NOUN
@@ -18276,7 +18304,7 @@ lem	65	OTHER
 relasjonen	65	NOUN,OTHER	relasjon
 lis	65	OTHER
 frigjør	65	VERB	frigjøre
-leia	65	NOUN,OTHER	lei
+leia	65	NOUN,OTHER	leie
 wahl	65	OTHER
 rissa	65	PROPER_NOUN
 omaha	65	OTHER
@@ -18312,7 +18340,7 @@ siviliserte	65	ADJECTIVE	sivilisert
 nordmenns	65	OTHER
 middelmådig	65	ADJECTIVE
 oppfordres	65	VERB	oppfordre
-lyster	65	NOUN,VERB	lyse
+lyster	65	NOUN,VERB	lyst
 krige	65	VERB
 kriminaliteten	65	NOUN,OTHER	kriminalitet
 trille	65	NOUN,VERB
@@ -18464,7 +18492,7 @@ jordkloden	64	NOUN,OTHER	jordklode
 jean-marie	64	OTHER
 bertram	64	OTHER
 sovende	64	VERB,ADJECTIVE	sove
-letteste	64	ADJECTIVE	leite
+letteste	64	ADJECTIVE	lett
 studenten	64	NOUN,OTHER	student
 beviste	64	VERB	bevise
 handelsflåten	64	NOUN,OTHER	handelsflåte
@@ -18617,7 +18645,7 @@ dagliglivet	63	NOUN,OTHER	dagligliv
 clair	63	OTHER
 reportasje	63	NOUN,OTHER
 bygningsmassen	63	OTHER
-forlatte	63	ADJECTIVE	forlate
+forlatte	63	ADJECTIVE	forlatt
 beckett	63	OTHER
 vend	63	VERB	vende
 bevegelsens	63	OTHER
@@ -18654,7 +18682,7 @@ læresteder	63	NOUN,OTHER	lærested
 periodisk	63	ADJECTIVE
 skiløper	63	NOUN,OTHER
 studiespesialisering	63	OTHER
-mast	63	NOUN,VERB	mase
+mast	63	NOUN,VERB
 opprett	63	VERB,ADJECTIVE
 cb	63	OTHER
 talkshow	63	OTHER
@@ -18673,7 +18701,7 @@ skikkelsen	63	NOUN,OTHER	skikkelse
 heine	63	OTHER
 riverside	63	OTHER
 stup	63	NOUN,VERB
-åpna	63	VERB	åpen
+åpna	63	VERB	åpne
 gjermund	63	OTHER
 hærene	63	NOUN,OTHER	hær
 kathryn	63	OTHER
@@ -18803,7 +18831,7 @@ konfrontert	62	VERB	konfrontere
 hegra	62	OTHER
 taiwanske	62	ADJECTIVE	taiwansk
 politibetjent	62	NOUN,OTHER
-bevæpnede	62	ADJECTIVE	bevæpne
+bevæpnede	62	ADJECTIVE	bevæpnet
 hierarkisk	62	ADJECTIVE
 hushjelp	62	OTHER
 nordnes	62	OTHER
@@ -18913,7 +18941,7 @@ svindlet	62	OTHER
 bunaden	62	NOUN,OTHER	bunad
 ferier	62	NOUN,VERB	ferie
 opec	62	OTHER
-skiltene	62	NOUN,OTHER	skille
+skiltene	62	NOUN,OTHER	skilt
 føye	62	OTHER
 maskulinitet	62	OTHER
 belønner	62	VERB	belønne
@@ -18946,6 +18974,7 @@ praten	62	NOUN,OTHER	prat
 beregn	62	VERB	beregne
 helet	62	VERB	hele
 øv	62	VERB	øve
+cowboys	62	NOUN,OTHER	cowboy
 gullmedaljer	61	NOUN,OTHER	gullmedalje
 kamerun	61	PROPER_NOUN
 bulgarske	61	ADJECTIVE	bulgarsk
@@ -19175,7 +19204,7 @@ slaga	61	NOUN,OTHER	slag
 helliger	61	VERB	hellige
 juster	61	VERB	justere
 ordna	61	VERB	ordne
-svarteste	61	ADJECTIVE	svare
+svarteste	61	ADJECTIVE	svart
 hurtigløp	60	NOUN,OTHER
 fekting	60	NOUN,OTHER
 nordamerikanske	60	ADJECTIVE	nordamerikansk
@@ -19227,7 +19256,7 @@ spellemann	60	NOUN,OTHER
 ie	60	OTHER
 dokumentarer	60	NOUN,OTHER	dokumentar
 vest-australia	60	OTHER
-vida	60	VERB	vide
+vida	60	VERB	vid
 iboende	60	OTHER
 senkes	60	VERB	senke
 overgikk	60	VERB	overgå
@@ -19317,13 +19346,13 @@ samarbeidsprosjekt	60	OTHER
 varmes	60	VERB	varme
 courtney	60	OTHER
 herning	60	OTHER
-skadede	60	ADJECTIVE	skade
+skadede	60	ADJECTIVE	skadet
 gert	60	OTHER
 dylans	60	OTHER
 kennel	60	OTHER
 tess	60	OTHER
 heger	60	OTHER
-opphisset	60	VERB,ADJECTIVE	opphisse
+opphisset	60	VERB,ADJECTIVE
 hilste	60	VERB	hilse
 pustet	60	NOUN,VERB	puste
 skyldfølelse	60	NOUN,OTHER
@@ -19369,6 +19398,7 @@ aksjefond	60	OTHER
 hårreisende	60	ADJECTIVE
 truser	60	OTHER
 forvent	60	VERB	forvente
+bros	60	NOUN,OTHER	bro
 lyger	60	VERB	lyge
 norgesmestere	59	NOUN,OTHER	norgesmester
 knutepunkter	59	NOUN,OTHER	knutepunkt
@@ -19669,7 +19699,7 @@ impuls	58	NOUN,OTHER
 mørkets	58	OTHER
 borch	58	OTHER
 ridning	58	NOUN,VERB
-forvillet	58	VERB,ADJECTIVE	forville
+forvillet	58	VERB,ADJECTIVE
 sosialantropologi	58	OTHER
 joner	58	OTHER
 filantrop	58	OTHER
@@ -19781,7 +19811,9 @@ skattekutt	58	OTHER
 brukernavnet	58	NOUN,OTHER	brukernavn
 ia	58	NOUN,OTHER	pallium
 mettende	58	VERB	mette
+freds	58	NOUN,OTHER	fred
 idéene	58	NOUN,OTHER	idé
+tapes	58	NOUN,OTHER	tape
 medaljevinnere	57	OTHER
 avlange	57	ADJECTIVE	avlang
 sars	57	OTHER
@@ -19976,7 +20008,7 @@ mourinho	57	OTHER
 rur	57	OTHER
 thr	57	OTHER
 tue	57	OTHER
-kvelds	57	NOUN,OTHER
+kvelds	57	NOUN,OTHER	kveld
 maktposisjoner	57	OTHER
 skjevheter	57	OTHER
 oppringt	57	OTHER
@@ -20092,7 +20124,7 @@ kommanderende	56	VERB	kommandere
 forfedrene	56	NOUN,OTHER	forfader
 bekkelaget	56	OTHER
 kratt	56	OTHER
-saltet	56	NOUN,VERB	sale
+saltet	56	NOUN,VERB	salt
 skyskrapere	56	NOUN,OTHER	skyskraper
 schulz	56	OTHER
 bradshaw	56	OTHER
@@ -20217,6 +20249,7 @@ non-compen	56	NOUN,OTHER	netto
 non-comper	56	NOUN,OTHER	netto
 non-compene	56	NOUN,OTHER	netto
 sexen	56	NOUN,OTHER	sex
+fastlands	56	NOUN,OTHER	fastland
 friidrettsutøvere	55	OTHER
 roere	55	NOUN,OTHER	roer
 kardinaler	55	NOUN,OTHER	kardinal
@@ -20425,7 +20458,7 @@ klype	55	NOUN,VERB
 beredskapen	55	NOUN,OTHER	beredskap
 innrette	55	OTHER
 fyrene	55	NOUN,OTHER	fyr
-skilter	55	NOUN,VERB	skille
+skilter	55	NOUN,VERB	skilt
 sumo	55	OTHER
 flyten	55	NOUN,OTHER	flyt
 sku	55	NOUN,VERB	skue
@@ -20443,6 +20476,7 @@ postkassen	55	NOUN,OTHER	postkasse
 henke	55	OTHER
 skattelette	55	NOUN,OTHER
 pule	55	OTHER
+onsdagens	55	NOUN,OTHER	onsdag
 etterfulgte	54	VERB	etterfølge
 birolle	54	OTHER
 semifinalene	54	NOUN,OTHER	semifinale
@@ -20698,7 +20732,9 @@ vinklingen	54	OTHER
 kurant	54	OTHER
 tvi	54	NOUN,VERB,OTHER
 bæsjer	54	NOUN,VERB,OTHER	bæsje
+hermes	54	NOUN,OTHER	herme
 puler	54	VERB	pule
+åringens	54	NOUN,OTHER	åring
 ptolemaios	53	OTHER
 folketinget	53	OTHER
 sentralbanksjef	53	OTHER
@@ -20877,7 +20913,7 @@ sociale	53	OTHER
 skrøt	53	VERB	skryte
 huk	53	VERB	huke
 pumpet	53	VERB	pumpe
-påtatt	53	VERB,ADJECTIVE	påta
+påtatt	53	VERB,ADJECTIVE
 kyniske	53	OTHER
 ungdomstiden	53	NOUN,OTHER	ungdomstid
 gjengangere	53	OTHER
@@ -21218,7 +21254,7 @@ gideon	51	OTHER
 nag	51	OTHER
 reflekteres	51	VERB	reflektere
 jean-louis	51	OTHER
-masten	51	NOUN,OTHER	mase
+masten	51	NOUN,OTHER	mast
 temps	51	OTHER
 bettina	51	OTHER
 helseminister	51	OTHER
@@ -21446,6 +21482,7 @@ narkotikaen	51	NOUN,OTHER	narkotika
 skuffa	51	NOUN,VERB	skuffe
 troa	51	NOUN,OTHER	tro
 fôret	51	NOUN,VERB,OTHER	fôre
+watts	51	NOUN,OTHER	watt
 vingespenn	50	NOUN,OTHER
 regisserte	50	VERB	regissere
 ærespris	50	OTHER
@@ -21608,7 +21645,7 @@ satsingen	50	NOUN,OTHER	satsing
 evangelisk-lutherske	50	OTHER	evangelisk-luthersk
 østens	50	OTHER
 tv-produsent	50	OTHER
-lettest	50	ADJECTIVE	leite
+lettest	50	ADJECTIVE	lett
 murdoch	50	OTHER
 christchurch	50	OTHER
 chatham	50	OTHER
@@ -21756,7 +21793,7 @@ skottlands	49	OTHER
 ottawa	49	PROPER_NOUN
 flyvåpen	49	NOUN,OTHER
 havnebyen	49	NOUN,OTHER	havneby
-bredd	49	NOUN,VERB	bre
+bredd	49	NOUN,VERB
 skuespillerinnen	49	NOUN,OTHER	skuespillerinne
 komedien	49	NOUN,OTHER	komedie
 oppdagelsesreisende	49	OTHER
@@ -21794,13 +21831,13 @@ omgå	49	VERB
 flåklypa	49	OTHER
 øst-finnmark	49	OTHER
 vest-bengal	49	OTHER
-forbedrede	49	ADJECTIVE	forbedre
+forbedrede	49	ADJECTIVE	forbedret
 sosialdemokrater	49	NOUN,OTHER	sosialdemokrat
 schrøder	49	OTHER
 hanen	49	NOUN,OTHER	hane
 siljan	49	OTHER
 rock-bandet	49	OTHER
-pyntet	49	VERB,ADJECTIVE	pynte
+pyntet	49	VERB,ADJECTIVE
 mortem	49	OTHER
 låve	49	NOUN,OTHER
 luftfuktighet	49	NOUN,OTHER
@@ -22109,7 +22146,7 @@ bandt	48	VERB	binde
 kunstverket	48	NOUN,OTHER	kunstverk
 dsb	48	OTHER
 patriotisk	48	OTHER
-utmerkede	48	ADJECTIVE	utmerke
+utmerkede	48	ADJECTIVE	utmerket
 skapelse	48	OTHER
 aina	48	OTHER
 ham-kam	48	OTHER
@@ -22308,6 +22345,7 @@ finest	48	ADJECTIVE	fin
 kvalmt	48	ADJECTIVE	kvalm
 gonoré	48	NOUN,OTHER
 fucka	48	VERB
+summers	48	NOUN,OTHER	sum
 demninger	47	NOUN,OTHER	demning
 kjever	47	NOUN,OTHER	kjeve
 aking	47	NOUN,VERB
@@ -22440,7 +22478,7 @@ befolkningstall	47	NOUN,OTHER
 sikkerhetspolitikk	47	OTHER
 nedslagsfelt	47	OTHER
 vandrende	47	VERB	vandre
-settene	47	NOUN,OTHER	se
+settene	47	NOUN,OTHER	sett
 delegert	47	VERB	delegere
 idrettsfag	47	OTHER
 brors	47	OTHER
@@ -22579,6 +22617,7 @@ lyet	47	NOUN,OTHER	ly
 permen	47	NOUN,OTHER	perm
 lydt	47	VERB	lyde
 chille	47	VERB
+tirsdagens	47	NOUN,OTHER	tirsdag
 estiske	46	ADJECTIVE	estisk
 plantemateriale	46	OTHER
 samlaget	46	OTHER
@@ -22874,7 +22913,7 @@ usett	46	ADJECTIVE
 melke	46	NOUN,VERB
 pannekaker	46	NOUN,OTHER	pannekake
 livssituasjon	46	OTHER
-leien	46	NOUN,OTHER	lei
+leien	46	NOUN,OTHER	leie
 pipa	46	NOUN,OTHER	pipe
 snør	46	VERB	snø
 rettshjelp	46	OTHER
@@ -22924,6 +22963,9 @@ respekter	46	VERB	respektere
 stressa	46	VERB	stresse
 intensive	46	ADJECTIVE	intensiv
 barker	46	NOUN,OTHER	bark
+fredags	46	NOUN,OTHER	fredag
+kilometers	46	NOUN,OTHER	kilometer
+religions	46	NOUN,OTHER	religion
 originaltittel	45	OTHER
 navnedag	45	NOUN,OTHER
 waterhouse	45	OTHER
@@ -23117,7 +23159,7 @@ mcgregor	45	OTHER
 ingebrigt	45	OTHER
 forsterkes	45	VERB	forsterke
 skianlegg	45	OTHER
-oppvarmet	45	VERB,ADJECTIVE	oppvarme
+oppvarmet	45	VERB,ADJECTIVE
 sifre	45	NOUN,OTHER	siffer
 sangerne	45	NOUN,OTHER	sanger
 ultrafiolett	45	ADJECTIVE
@@ -23168,7 +23210,7 @@ gjengjeldelse	45	OTHER
 flak	45	NOUN,OTHER
 zoom	45	VERB	zoome
 anatomisk	45	ADJECTIVE
-skye	45	VERB,ADJECTIVE
+skye	45	VERB,ADJECTIVE	sky
 krevet	45	VERB	kreve
 markedsverdi	45	OTHER
 kjøkkensjef	45	NOUN,OTHER
@@ -23187,7 +23229,7 @@ pilene	45	NOUN,OTHER	pil
 akademikerne	45	NOUN,OTHER	akademiker
 journaler	45	OTHER
 sele	45	NOUN,OTHER
-vakten	45	NOUN,OTHER	vekke
+vakten	45	NOUN,OTHER	vakt
 nyutdannede	45	OTHER
 trosse	45	NOUN,VERB
 kjøperne	45	NOUN,OTHER	kjøper
@@ -23268,6 +23310,7 @@ feminine	45	ADJECTIVE	feminin
 nyest	45	ADJECTIVE	ny
 ehm	45	OTHER
 juger	45	VERB	juge
+sands	45	NOUN,OTHER	sand
 ludovico	44	OTHER
 padlere	44	OTHER
 heidelberg	44	OTHER
@@ -23402,7 +23445,7 @@ nåtidens	44	OTHER
 vm-sluttspill	44	OTHER
 triangel	44	OTHER
 bangalore	44	OTHER
-salter	44	NOUN,VERB	sale
+salter	44	NOUN,VERB	salt
 oljeselskap	44	NOUN,OTHER
 mayhem	44	OTHER
 reises	44	VERB	reise
@@ -24089,7 +24132,7 @@ tiltagende	42	OTHER
 innskrenket	42	OTHER
 wald	42	OTHER
 sekvensen	42	NOUN,OTHER	sekvens
-forenede	42	ADJECTIVE	forene
+forenede	42	ADJECTIVE	forenet
 klimatiske	42	ADJECTIVE	klimatisk
 overstige	42	VERB
 lades	42	VERB	lade
@@ -24328,7 +24371,7 @@ pakk	42	VERB	pakke
 tilsett	42	VERB	tilsette
 vrake	42	VERB
 streame	42	OTHER
-tøys	42	NOUN,OTHER
+tøys	42	NOUN,OTHER	tøy
 vitterlig	42	OTHER
 søndagsåpent	42	OTHER
 onanere	42	VERB
@@ -24341,6 +24384,7 @@ lent	42	VERB	lene
 kjedeligere	42	ADJECTIVE	kjedelig
 kjedeligste	42	ADJECTIVE	kjedelig
 føkka	42	VERB,ADJECTIVE
+mans	42	NOUN,OTHER	man
 piemonte	41	OTHER
 europamesterskapet	41	OTHER
 administrasjonssenteret	41	NOUN,OTHER	administrasjonssenter
@@ -24595,14 +24639,14 @@ hobbiten	41	NOUN,OTHER	hobbit
 sekundært	41	ADJECTIVE	sekundær
 depp	41	OTHER
 regnvær	41	NOUN,OTHER
-kyster	41	NOUN,OTHER	kysse
+kyster	41	NOUN,OTHER	kyst
 lynnedslag	41	NOUN,OTHER
 patologi	41	NOUN,OTHER
 bastion	41	NOUN,OTHER
 familieliv	41	OTHER
 skur	41	NOUN,OTHER
 karusell	41	OTHER
-påbudt	41	VERB,ADJECTIVE	påby
+påbudt	41	VERB,ADJECTIVE
 eneeier	41	OTHER
 jordans	41	OTHER
 fortrolige	41	ADJECTIVE	fortrolig
@@ -24709,7 +24753,7 @@ nødnett	41	OTHER
 besvær	41	OTHER
 yak	41	OTHER
 fln	41	OTHER
-slukt	41	NOUN,VERB	sluke
+slukt	41	NOUN,VERB
 flørt	41	NOUN,VERB
 sertifikatet	41	NOUN,OTHER	sertifikat
 generøse	41	OTHER
@@ -24731,7 +24775,7 @@ byn	41	OTHER
 fugelli	41	OTHER
 livskvaliteten	41	NOUN,OTHER	livskvalitet
 meningsfullt	41	ADJECTIVE	meningsfull
-opptatte	41	ADJECTIVE	oppta
+opptatte	41	ADJECTIVE	opptatt
 fagarbeidere	41	OTHER
 sparepengene	41	OTHER
 smøret	41	NOUN,OTHER	smør
@@ -24828,7 +24872,7 @@ diem	40	OTHER
 legater	40	NOUN,OTHER	legat
 besteget	40	VERB	bestige
 cochrane	40	OTHER
-kulene	40	NOUN,OTHER	kule
+kulene	40	NOUN,OTHER	kul
 klin	40	OTHER
 simensen	40	OTHER
 fotoner	40	NOUN,OTHER	foton
@@ -25136,7 +25180,7 @@ vigrid	40	OTHER
 håndlaget	40	ADJECTIVE
 fornekte	40	VERB
 uinteressant	40	ADJECTIVE
-bleier	40	NOUN,OTHER	blei
+bleier	40	NOUN,OTHER	bleie
 besøksforbud	40	OTHER
 qr	40	OTHER
 blinklys	40	NOUN,OTHER
@@ -25165,7 +25209,7 @@ asteroider	39	NOUN,OTHER	asteroide
 nanjing	39	OTHER
 bretagne	39	PROPER_NOUN
 apollon	39	OTHER
-avrundede	39	ADJECTIVE	avrunde
+avrundede	39	ADJECTIVE	avrundet
 mytologiske	39	ADJECTIVE	mytologisk
 prefekt	39	OTHER
 norskspråklige	39	OTHER
@@ -26023,6 +26067,7 @@ søler	38	VERB	søle
 lærerikt	38	ADJECTIVE	lærerik
 norskeste	38	ADJECTIVE	norsk
 faenskapet	38	NOUN,OTHER	faenskap
+skeis	38	NOUN,OTHER	skei
 jernbanestasjoner	37	NOUN,OTHER	jernbanestasjon
 hertugdømmet	37	NOUN,OTHER	hertugdømme
 fekter	37	VERB	fekte
@@ -26298,7 +26343,7 @@ nettleser	37	NOUN,OTHER
 indere	37	NOUN,OTHER	inder
 overdådig	37	ADJECTIVE
 blindhet	37	NOUN,OTHER
-mettet	37	VERB,ADJECTIVE	mette
+mettet	37	VERB,ADJECTIVE
 forsyningene	37	NOUN,OTHER	forsyning
 vicky	37	OTHER
 motstandsbevegelse	37	NOUN,OTHER
@@ -26479,6 +26524,7 @@ unyansert	37	OTHER
 kombiner	37	VERB	kombinere
 rides	37	VERB	ri
 allé	37	NOUN,OTHER
+edens	37	NOUN,OTHER	ed
 sportsarrangementer	36	OTHER
 gymnaster	36	OTHER
 skøyteløper	36	NOUN,OTHER
@@ -26779,7 +26825,7 @@ kinesisk-japanske	36	OTHER
 landeveien	36	OTHER
 loddrette	36	ADJECTIVE	loddrett
 triathlon	36	OTHER
-tørrlagt	36	VERB,ADJECTIVE	tørrlegge
+tørrlagt	36	VERB,ADJECTIVE
 harmon	36	OTHER
 eminem	36	OTHER
 darryl	36	OTHER
@@ -26961,6 +27007,8 @@ sløser	36	VERB	sløse
 utvid	36	VERB	utvide
 frieste	36	ADJECTIVE	fri
 tommere	36	ADJECTIVE	tom
+kropps	36	NOUN,OTHER	kropp
+spills	36	NOUN,OTHER	spill
 ishockeyspiller	35	OTHER
 colonna	35	OTHER
 årsproduksjon	35	OTHER
@@ -27168,7 +27216,7 @@ raden	35	NOUN,OTHER	rad
 pro-nuntius	35	OTHER
 klarlagt	35	OTHER
 signaliserte	35	VERB	signalisere
-samordnet	35	VERB,ADJECTIVE	samordne
+samordnet	35	VERB,ADJECTIVE
 blusset	35	OTHER
 havområdene	35	NOUN,OTHER	havområde
 litteraturhuset	35	OTHER
@@ -28012,6 +28060,7 @@ skyv	34	VERB	skyve
 sykla	34	VERB	sykle
 diskré	34	ADJECTIVE
 gelé	34	NOUN,OTHER
+bys	34	NOUN,OTHER	by
 giulio	33	OTHER
 apostolisk	33	ADJECTIVE
 skiskyttere	33	OTHER
@@ -28187,7 +28236,7 @@ muir	33	OTHER
 aksler	33	NOUN,OTHER	aksel
 anarkister	33	NOUN,OTHER	anarkist
 okkuperer	33	VERB	okkupere
-frigjorte	33	ADJECTIVE	frigjøre
+frigjorte	33	ADJECTIVE	frigjort
 mausoleet	33	NOUN,OTHER	mausoleum
 mænd	33	OTHER
 torpedert	33	VERB	torpedere
@@ -28527,6 +28576,7 @@ farligst	33	ADJECTIVE	farlig
 styggere	33	ADJECTIVE	stygg
 bedriten	33	ADJECTIVE
 hisser	33	NOUN,VERB,OTHER
+elevens	33	NOUN,OTHER	elev
 entré	33	NOUN,OTHER
 sprintere	32	OTHER
 fj	32	OTHER
@@ -28720,7 +28770,7 @@ sloan	32	OTHER
 lydbøker	32	NOUN,OTHER	lydbok
 gonzales	32	OTHER
 vostok	32	OTHER
-kosten	32	NOUN,OTHER	kose
+kosten	32	NOUN,OTHER	kost
 forbildet	32	NOUN,OTHER	forbilde
 uthaug	32	OTHER
 spesialbygde	32	OTHER
@@ -29263,7 +29313,7 @@ romer	31	NOUN,OTHER
 mislikt	31	VERB	mislike
 akselerasjonen	31	NOUN,OTHER	akselerasjon
 omdal	31	OTHER
-tørkede	31	ADJECTIVE	tørke
+tørkede	31	ADJECTIVE	tørket
 taperne	31	NOUN,OTHER	taper
 giertsen	31	OTHER
 smitten	31	NOUN,OTHER	smitte
@@ -31403,7 +31453,7 @@ forsvinningen	28	OTHER
 blasfemi	28	NOUN,OTHER
 jean-michel	28	OTHER
 konfronterte	28	VERB	konfrontere
-dannede	28	ADJECTIVE	danne
+dannede	28	ADJECTIVE	dannet
 radioaktivitet	28	NOUN,OTHER
 språkområdet	28	OTHER
 doktriner	28	NOUN,OTHER	doktrine
@@ -32389,7 +32439,7 @@ tomtene	27	NOUN,OTHER	tomt
 elementær	27	ADJECTIVE
 måleinstrumenter	27	NOUN,OTHER	måleinstrument
 definisjonene	27	NOUN,OTHER	definisjon
-forenklede	27	ADJECTIVE	forenkle
+forenklede	27	ADJECTIVE	forenklet
 fylkesutvalget	27	OTHER
 barbarer	27	NOUN,OTHER	barbar
 løsrive	27	VERB
@@ -32710,7 +32760,7 @@ mowinckel	26	OTHER
 transportfly	26	NOUN,OTHER
 sørfold	26	OTHER
 morssiden	26	NOUN,OTHER	morsside
-befestede	26	ADJECTIVE	befeste
+befestede	26	ADJECTIVE	befestet
 umberto	26	OTHER
 edu	26	OTHER
 osbourne	26	OTHER
@@ -32856,7 +32906,7 @@ informasjonssystemer	26	OTHER
 fortolkninger	26	NOUN,OTHER	fortolkning
 knepent	26	ADJECTIVE	knepen
 interiører	26	NOUN,OTHER	interiør
-oppgitte	26	ADJECTIVE	oppgi
+oppgitte	26	ADJECTIVE	oppgitt
 tiltalende	26	OTHER
 ffi	26	OTHER
 spesialiteter	26	NOUN,OTHER	spesialitet
@@ -33467,7 +33517,7 @@ aktige	26	OTHER
 fårikål	26	NOUN,OTHER
 barter	26	NOUN,OTHER	bære
 drittsekkene	26	NOUN,OTHER	drittsekk
-lystene	26	NOUN,OTHER	lyse
+lystene	26	NOUN,OTHER	lyst
 strikken	26	NOUN,OTHER	strikk
 tynner	26	NOUN,VERB	tynne
 brukende	26	VERB	bruke
@@ -34301,10 +34351,10 @@ ramse	25	OTHER
 årsrapporten	25	NOUN,OTHER	årsrapport
 snillere	25	OTHER
 gåsehud	25	NOUN,OTHER
-bleien	25	NOUN,OTHER	blei
+bleien	25	NOUN,OTHER	bleie
 doer	25	NOUN,OTHER	do
 drittsekken	25	NOUN,OTHER	drittsekk
-felta	25	NOUN,OTHER	felle
+felta	25	NOUN,OTHER	felt
 lokkene	25	NOUN,OTHER	lokk
 magene	25	NOUN,OTHER	mage
 rumper	25	NOUN,OTHER	rumpe
@@ -34321,6 +34371,7 @@ fornybart	25	ADJECTIVE	fornybar
 smartest	25	ADJECTIVE	smart
 tristeste	25	ADJECTIVE	trist
 ørten	25	NOUN,OTHER
+skattebetalernes	25	NOUN,OTHER	skattebetaler
 ishockeyspillere	24	OTHER
 fotballtrenere	24	OTHER
 presteviet	24	OTHER
@@ -34475,7 +34526,7 @@ vest-finnmark	24	OTHER
 bragden	24	OTHER
 levnet	24	OTHER
 balletter	24	NOUN,OTHER	ballett
-stjernes	24	OTHER	stjerne
+stjernes	24	OTHER
 redningsaksjonen	24	OTHER
 boer	24	NOUN,OTHER
 korresponderer	24	VERB	korrespondere
@@ -35209,7 +35260,7 @@ irf	24	OTHER
 framtidas	24	OTHER
 urinprøve	24	OTHER
 analsex	24	OTHER
-redda	24	VERB	re
+redda	24	VERB	redde
 pastaen	24	NOUN,OTHER	pasta
 lørdagskvelden	24	OTHER
 sjanseløse	24	OTHER
@@ -35235,7 +35286,7 @@ konsulenten	24	NOUN,OTHER	konsulent
 pizzaer	24	NOUN,OTHER	pizza
 pizzaene	24	NOUN,OTHER	pizza
 stingene	24	NOUN,OTHER	sting
-tapeten	24	NOUN,OTHER	tap
+tapeten	24	NOUN,OTHER	tapet
 firet	24	VERB	fire
 forhøyd	24	VERB	forhøye
 regjer	24	VERB	regjere
@@ -35393,7 +35444,7 @@ grøn	23	ADJECTIVE
 sammenslåinger	23	NOUN,OTHER	sammenslåing
 brekstad	23	PROPER_NOUN
 jt	23	OTHER
-nedskrevne	23	ADJECTIVE	nedskrive
+nedskrevne	23	ADJECTIVE	nedskrevet
 terapeutisk	23	ADJECTIVE
 jive	23	OTHER
 lammelse	23	NOUN,VERB
@@ -35772,7 +35823,7 @@ jv	23	OTHER
 klimagassutslipp	23	OTHER
 navajo	23	OTHER
 overfylt	23	VERB,ADJECTIVE	overfylle
-forminsket	23	VERB,ADJECTIVE	forminske
+forminsket	23	VERB,ADJECTIVE
 magasinets	23	OTHER
 vedheng	23	OTHER
 debutromanen	23	OTHER
@@ -36171,7 +36222,7 @@ utstillingsvindu	23	NOUN,OTHER
 ånde	23	NOUN,VERB
 differensiere	23	VERB
 ipsos	23	OTHER
-teltene	23	NOUN,OTHER	telle
+teltene	23	NOUN,OTHER	telt
 grøss	23	VERB	grøsse
 unyttige	23	ADJECTIVE	unyttig
 laktose	23	NOUN,OTHER
@@ -36240,7 +36291,7 @@ aldersforskjell	23	NOUN,OTHER
 suste	23	OTHER
 blm	23	OTHER
 bensinstasjonene	23	NOUN,OTHER	bensinstasjon
-bleiene	23	NOUN,OTHER	blei
+bleiene	23	NOUN,OTHER	bleie
 doene	23	NOUN,OTHER	do
 hatere	23	NOUN,OTHER	hater
 haterne	23	NOUN,OTHER	hater
@@ -36920,7 +36971,7 @@ eikrem	22	OTHER
 skjøter	22	OTHER
 navnløse	22	OTHER
 tourer	22	OTHER
-akten	22	NOUN,OTHER	ake
+akten	22	NOUN,OTHER	akt
 hvidsten	22	OTHER
 bonus-cd	22	OTHER
 didrich	22	OTHER
@@ -37161,7 +37212,7 @@ gjer	22	OTHER
 håndheving	22	OTHER
 pinnsvin	22	NOUN,OTHER
 glansen	22	NOUN,OTHER	glans
-saksen	22	NOUN,OTHER	saks
+saksen	22	NOUN,OTHER	sak
 dota	22	OTHER
 fellende	22	OTHER
 livreddende	22	ADJECTIVE
@@ -37351,7 +37402,10 @@ rarere	22	ADJECTIVE	rar
 sannere	22	ADJECTIVE	sann
 tristere	22	ADJECTIVE	trist
 fôre	22	VERB
+bens	22	NOUN,OTHER	ben
+felts	22	NOUN,OTHER	felt
 kaféer	22	NOUN,OTHER	kafé
+vors	22	NOUN,OTHER	vor
 profilside	21	OTHER
 grunnkretser	21	NOUN,OTHER	grunnkrets
 marihøner	21	OTHER
@@ -38036,7 +38090,7 @@ intendant	21	OTHER
 rx	21	OTHER
 bekjennelser	21	OTHER
 hekken	21	NOUN,OTHER	hekk
-mastene	21	NOUN,OTHER	mase
+mastene	21	NOUN,OTHER	mast
 pow	21	OTHER
 sybil	21	OTHER
 onecoin	21	OTHER
@@ -38462,6 +38516,7 @@ formidable	21	ADJECTIVE	formidabel
 irreversible	21	ADJECTIVE	irreversibel
 kjekkeste	21	ADJECTIVE	kjekk
 ryddige	21	ADJECTIVE	ryddig
+gledes	21	NOUN,OTHER	glede
 gründerne	21	NOUN,OTHER	gründer
 karre	21	NOUN,OTHER
 mol	21	VERB	male
@@ -40116,7 +40171,7 @@ høgre	19	OTHER
 norrøna	19	OTHER
 brøstet	19	OTHER
 mehdi	19	OTHER
-zs	19	OTHER
+zs	19	PROPER_NOUN
 amer	19	OTHER
 portforbud	19	OTHER
 salas	19	OTHER
@@ -40703,7 +40758,7 @@ universitetsstatus	19	OTHER
 ballspill	19	NOUN,OTHER
 jeremia	19	OTHER
 konvensjonene	19	NOUN,OTHER	konvensjon
-forenet	19	VERB,ADJECTIVE	forene
+forenet	19	VERB,ADJECTIVE
 sjøpattedyr	19	NOUN,OTHER
 adventstiden	19	OTHER
 monetære	19	ADJECTIVE	monetær
@@ -40867,6 +40922,7 @@ tyst	19	VERB	tyste
 poengtert	19	VERB	poengtere
 utskrifter	19	NOUN,OTHER	utskrift
 barometer	19	NOUN,OTHER
+bankers	19	OTHER
 sponsorene	19	NOUN,OTHER	sponsor
 varmtvann	19	NOUN,OTHER
 skandaløse	19	ADJECTIVE	skandaløs
@@ -41051,13 +41107,16 @@ blåeste	19	ADJECTIVE	blå
 kleinere	19	ADJECTIVE	klein
 nærest	19	ADJECTIVE	nær
 synligere	19	ADJECTIVE	synlig
-utmerkete	19	ADJECTIVE	utmerke
+utmerkete	19	ADJECTIVE	utmerket
 evangelist	19	NOUN,OTHER
 kupé	19	NOUN,OTHER
+barks	19	NOUN,OTHER	bark
 bæsjen	19	NOUN,OTHER	bæsj
 fôrer	19	VERB	fôre
 gründeren	19	NOUN,OTHER	gründer
+logos	19	NOUN,OTHER	logo
 vannskuter	19	NOUN,OTHER
+veggs	19	NOUN,OTHER	vegg
 imago	18	OTHER
 forsøksheatet	18	OTHER
 taksonomi	18	NOUN,OTHER
@@ -42008,7 +42067,7 @@ prestisjefulle	18	OTHER
 svd	18	OTHER
 antennes	18	VERB	antenne
 kulturskolen	18	OTHER
-hindres	18	VERB	hindre
+hindres	18	VERB	hinder
 harddisker	18	NOUN,OTHER	harddisk
 intels	18	OTHER
 trosbekjennelsen	18	OTHER
@@ -42573,7 +42632,7 @@ stjel	18	VERB	stjele
 sørgd	18	VERB	sørge
 tydd	18	VERB	tyde
 åpn	18	VERB	åpen
-dannete	18	ADJECTIVE	danne
+dannete	18	ADJECTIVE	dannet
 heldigste	18	ADJECTIVE	heldig
 hårsåre	18	ADJECTIVE	hårsår
 penest	18	ADJECTIVE	pen
@@ -42724,7 +42783,7 @@ humus	17	OTHER
 sumerisk	17	OTHER
 xian	17	OTHER
 mesterskapets	17	OTHER
-breddene	17	NOUN,OTHER	bredde
+breddene	17	NOUN,OTHER	bredd
 rogstad	17	OTHER
 sveitserstil	17	OTHER
 bakka	17	VERB	bakke
@@ -43134,7 +43193,7 @@ forutsagt	17	VERB	forutsi
 klareste	17	ADJECTIVE	klar
 friskole	17	OTHER
 fremadstormende	17	OTHER
-fallene	17	NOUN,OTHER	falle
+fallene	17	NOUN,OTHER	fall
 råvarene	17	NOUN,OTHER	råvare
 mercado	17	OTHER
 askese	17	OTHER
@@ -43173,7 +43232,7 @@ medlemsmassen	17	OTHER
 fullkomne	17	OTHER
 tilføyelse	17	OTHER
 kjeler	17	NOUN,OTHER	kjele
-dissens	17	OTHER
+dissens	17	PROPER_NOUN
 erstatningen	17	NOUN,OTHER	erstatning
 håner	17	OTHER
 standhaftig	17	OTHER
@@ -43457,7 +43516,7 @@ frikirken	17	NOUN,OTHER	frikirke
 rederiene	17	NOUN,OTHER	rederi
 kvarme	17	OTHER
 transistor	17	NOUN,OTHER
-avgått	17	VERB,ADJECTIVE	avgå
+avgått	17	VERB,ADJECTIVE
 dynekilen	17	OTHER
 kock	17	OTHER
 maastricht-traktaten	17	OTHER
@@ -43482,7 +43541,7 @@ favnet	17	VERB	favne
 vagant	17	OTHER
 unix-lignende	17	OTHER
 utsendingen	17	NOUN,OTHER	utsending
-nms	17	OTHER
+nms	17	PROPER_NOUN
 fjelloverganger	17	NOUN,OTHER	fjellovergang
 mikser	17	NOUN,VERB
 seernes	17	OTHER
@@ -44306,7 +44365,7 @@ dieselbiler	17	OTHER
 tekstmelding	17	NOUN,OTHER
 relevansen	17	NOUN,OTHER	relevans
 sikkerhetskontrollen	17	OTHER
-humpete	17	ADJECTIVE	humpe
+humpete	17	ADJECTIVE	humpet
 lindrer	17	VERB	lindre
 underrette	17	VERB
 avfeie	17	OTHER
@@ -44378,6 +44437,9 @@ knark	17	NOUN,OTHER
 krypto	17	NOUN,OTHER
 pedo	17	NOUN,OTHER
 morningen	17	NOUN,OTHER
+tacos	17	NOUN,OTHER	taco
+tenårings	17	NOUN,OTHER	tenåring
+toppers	17	NOUN,OTHER	topp
 traséen	17	NOUN,OTHER	trasé
 dekkvingene	16	OTHER
 filmografi	16	OTHER
@@ -46249,8 +46311,10 @@ strengest	16	ADJECTIVE	streng
 ufyselige	16	ADJECTIVE	ufyselig
 uprofesjonelt	16	ADJECTIVE	uprofesjonell
 usosialt	16	ADJECTIVE	usosial
+boas	16	NOUN,OTHER	bo
 gjengangerne	16	NOUN,OTHER	gjenganger
 hjemmelagd	16	ADJECTIVE
+mulighetenes	16	NOUN,OTHER	mulighet
 burmeister	15	OTHER
 kunstløpere	15	OTHER
 bobkjørere	15	OTHER
@@ -46901,7 +46965,7 @@ mæl	15	VERB	mæle
 vikebygd	15	OTHER
 hatlen	15	OTHER
 fjellovergangen	15	NOUN,OTHER	fjellovergang
-vider	15	VERB	vide
+vider	15	VERB	vid
 kleiven	15	OTHER
 menighetsfakultet	15	OTHER
 fhi	15	OTHER
@@ -47207,7 +47271,7 @@ ryu	15	OTHER
 smiling	15	OTHER
 nanda	15	OTHER
 em-kvalifisering	15	OTHER
-styrten	15	NOUN,OTHER	styre
+styrten	15	NOUN,OTHER	styrt
 nordlending	15	NOUN,OTHER
 gjenreisingen	15	OTHER
 dreiet	15	VERB	dreie
@@ -48180,7 +48244,7 @@ respektløse	15	ADJECTIVE	respektløs
 grillmat	15	OTHER
 dvele	15	VERB
 røykutvikling	15	OTHER
-boltene	15	NOUN,OTHER	bolte
+boltene	15	NOUN,OTHER	bolt
 bilparken	15	OTHER
 abstinenser	15	NOUN,OTHER	abstinens
 strømprisene	15	OTHER
@@ -48250,7 +48314,7 @@ skulker	15	VERB	skulke
 underminerer	15	VERB	underminere
 utjevnes	15	VERB	utjevne
 utjevnende	15	VERB	utjevne
-vides	15	VERB	vide
+vides	15	VERB	vid
 beinhardt	15	ADJECTIVE	beinhard
 friskeste	15	ADJECTIVE	frisk
 gladeste	15	ADJECTIVE	glad
@@ -48261,6 +48325,7 @@ hoho	15	OTHER
 daue	15	ADJECTIVE	dau
 pusen	15	NOUN,OTHER	pus
 runket	15	VERB	runke
+sjefs	15	NOUN,OTHER	sjef
 vestene	15	NOUN,OTHER	vest
 stumfilmer	14	OTHER
 entomologisk	14	OTHER
@@ -48356,7 +48421,7 @@ minnepris	14	OTHER
 nier	14	OTHER
 oppslagsverket	14	NOUN,OTHER	oppslagsverk
 sangteksten	14	OTHER
-kystene	14	NOUN,OTHER	kysse
+kystene	14	NOUN,OTHER	kyst
 tsjekkere	14	NOUN,OTHER	tsjekker
 ratcliffe	14	OTHER
 glassmalerier	14	OTHER
@@ -50594,8 +50659,14 @@ chiller	14	VERB	chille
 fryste	14	VERB	fryse
 fôres	14	VERB	fôre
 geleen	14	NOUN,OTHER	gele
+kroners	14	NOUN,OTHER	krone
+mutters	14	NOUN,OTHER	mutter
+parkers	14	NOUN,OTHER	park
 pissa	14	VERB	pisse
+retters	14	NOUN,OTHER	rett
+sykehusenes	14	NOUN,OTHER	sykehus
 terminen	14	NOUN,OTHER	termin
+ungenes	14	NOUN,OTHER	unge
 trebukker	13	OTHER
 judoka	13	OTHER
 veitunneler	13	NOUN,OTHER	veitunnel
@@ -51798,7 +51869,7 @@ håndskriftene	13	OTHER
 konsertpianist	13	OTHER
 skipbrudd	13	OTHER
 ahmadinejad	13	OTHER
-nærer	13	VERB	nære
+nærer	13	VERB	nær
 melkøya	13	OTHER
 trefoldighet	13	OTHER
 ekdahl	13	OTHER
@@ -52264,7 +52335,7 @@ wijk	13	OTHER
 pdf-format	13	OTHER
 utenbys	13	OTHER
 tennfjord	13	OTHER
-oppvarmede	13	ADJECTIVE	oppvarme
+oppvarmede	13	ADJECTIVE	oppvarmet
 avanserer	13	VERB	avansere
 hundreårene	13	OTHER
 fornyede	13	OTHER
@@ -53110,7 +53181,7 @@ sjokoladene	13	NOUN,OTHER	sjokolade
 skuffene	13	NOUN,OTHER	skuffe
 skyssen	13	NOUN,OTHER	skyss
 stadionen	13	NOUN,OTHER	stadion
-tapetene	13	NOUN,OTHER	tap
+tapetene	13	NOUN,OTHER	tapet
 ultralyden	13	NOUN,OTHER	ultralyd
 visumet	13	NOUN,OTHER	visum
 anmeld	13	VERB	anmelde
@@ -53155,9 +53226,12 @@ usa-amerikanske	13	ADJECTIVE	usa-amerikansk
 usaklige	13	ADJECTIVE	usaklig
 uønskete	13	ADJECTIVE	uønsket
 vondere	13	ADJECTIVE	vond
-ønskete	13	ADJECTIVE	ønske
+ønskete	13	ADJECTIVE	ønsket
 orkidé	13	NOUN,OTHER
 samarbeidsvilje	13	NOUN,OTHER
+forts	13	NOUN,OTHER	fort
+justisministerens	13	NOUN,OTHER	justisminister
+nåes	13	NOUN,OTHER
 røkla	13	NOUN,OTHER
 bispeviet	12	OTHER
 samveldelekene	12	PROPER_NOUN
@@ -53853,7 +53927,7 @@ psykedelia	12	OTHER
 håpefulle	12	ADJECTIVE	håpefull
 forestå	12	VERB
 drillos	12	OTHER
-fortynnet	12	VERB,ADJECTIVE	fortynne
+fortynnet	12	VERB,ADJECTIVE
 aac	12	OTHER
 gjenbruke	12	VERB
 vakthunder	12	OTHER
@@ -53947,7 +54021,7 @@ noma-prisen	12	OTHER
 mac-regionen	12	OTHER
 frifinnelsen	12	NOUN,OTHER	frifinnelse
 nøytrinoer	12	OTHER
-spaltet	12	VERB,ADJECTIVE	spalte
+spaltet	12	VERB,ADJECTIVE
 målestasjon	12	OTHER
 byggeskikken	12	OTHER
 nattjazz	12	OTHER
@@ -54028,7 +54102,7 @@ fjellturer	12	NOUN,OTHER	fjelltur
 lundefugl	12	OTHER
 steinur	12	OTHER
 modulære	12	OTHER
-forvillede	12	ADJECTIVE	forville
+forvillede	12	ADJECTIVE	forvillet
 oppretting	12	OTHER
 picchu	12	OTHER
 azad	12	OTHER
@@ -54154,7 +54228,7 @@ stendal	12	OTHER
 cushman	12	OTHER
 gråmåke	12	OTHER
 unøyaktige	12	ADJECTIVE	unøyaktig
-bittet	12	NOUN,OTHER	bite
+bittet	12	NOUN,OTHER	bitt
 ruglete	12	OTHER
 imlay	12	OTHER
 solitaire	12	OTHER
@@ -54331,7 +54405,7 @@ menneskerettskonvensjon	12	OTHER
 vigs	12	OTHER
 rariteter	12	OTHER
 gårdsbrukene	12	NOUN,OTHER	gårdsbruk
-guidede	12	ADJECTIVE	guide
+guidede	12	ADJECTIVE	guidet
 hani	12	OTHER
 hensiktsmessige	12	ADJECTIVE	hensiktsmessig
 ailo	12	OTHER
@@ -54382,7 +54456,7 @@ korreksjoner	12	NOUN,OTHER	korreksjon
 toyama	12	OTHER
 øst-england	12	OTHER
 sprinteren	12	OTHER
-meis	12	NOUN,OTHER
+meis	12	NOUN,OTHER	mei
 filharmonien	12	OTHER
 avholdte	12	OTHER
 nha	12	OTHER
@@ -54414,7 +54488,7 @@ skrova	12	OTHER
 oppdrettet	12	OTHER
 tinnitus	12	OTHER
 utkastene	12	NOUN,OTHER	utkast
-spira	12	NOUN,OTHER	spire
+spira	12	NOUN,OTHER	spir
 artsfrender	12	OTHER
 oralt	12	OTHER
 ballin	12	OTHER
@@ -54555,7 +54629,7 @@ firkanter	12	NOUN,OTHER	firkant
 avskydde	12	VERB	avsky
 uefa-rangering	12	OTHER
 lederens	12	OTHER
-håndplukket	12	VERB,ADJECTIVE	håndplukke
+håndplukket	12	VERB,ADJECTIVE
 stabiliserende	12	VERB	stabilisere
 sweetwater	12	OTHER
 krigsherjede	12	OTHER
@@ -55570,7 +55644,7 @@ bartosz	12	OTHER
 kløkt	12	NOUN,OTHER
 gjenoppbygges	12	OTHER
 musikkutdanning	12	OTHER
-næret	12	VERB	nære
+næret	12	VERB	nær
 innvoller	12	OTHER
 vinterpalasset	12	OTHER
 tilbaketog	12	OTHER
@@ -55707,7 +55781,7 @@ winston-salem	12	OTHER
 haugenstua	12	OTHER
 arkham	12	OTHER
 farestveit	12	OTHER
-falmet	12	VERB,ADJECTIVE	falme
+falmet	12	VERB,ADJECTIVE
 sandvikvåg	12	OTHER
 årsmodell	12	OTHER
 sram	12	OTHER
@@ -55995,7 +56069,7 @@ gjennomskuer	12	VERB	gjennomskue
 snakking	12	OTHER
 bråte	12	OTHER
 grafene	12	NOUN,OTHER	graf
-tapetet	12	NOUN,OTHER	tap
+tapetet	12	NOUN,OTHER	tapet
 hyklersk	12	OTHER
 måltall	12	OTHER
 herligheten	12	OTHER
@@ -56189,6 +56263,9 @@ yre	12	ADJECTIVE	yr
 attaché	12	NOUN,OTHER
 relé	12	NOUN,OTHER
 vingler	12	NOUN,VERB,OTHER
+beins	12	NOUN,OTHER	bein
+draps	12	NOUN,OTHER	drap
+forbrukerens	12	NOUN,OTHER	forbruker
 øvingen	12	NOUN,OTHER	øving
 ller	11	OTHER
 dagsommerfugler	11	OTHER
@@ -57628,7 +57705,7 @@ iago	11	OTHER
 slekts	11	OTHER
 gandalf	11	OTHER
 munti	11	OTHER
-blandete	11	ADJECTIVE	blande
+blandete	11	ADJECTIVE	blandet
 blockbuster	11	OTHER
 aquarium	11	OTHER
 clos	11	OTHER
@@ -58013,7 +58090,7 @@ glissen	11	ADJECTIVE
 benedikts	11	OTHER
 makin	11	OTHER
 akutten	11	NOUN,OTHER	akutt
-forelskede	11	ADJECTIVE	forelske
+forelskede	11	ADJECTIVE	forelsket
 huffington	11	OTHER
 ux	11	OTHER
 designråd	11	OTHER
@@ -59226,6 +59303,7 @@ tyll	11	OTHER
 piast	11	OTHER
 vga	11	OTHER
 refn	11	OTHER
+kuls	11	OTHER
 lutte	11	OTHER
 leme	11	OTHER
 hatta	11	OTHER
@@ -59586,7 +59664,7 @@ kurva	11	NOUN,OTHER	kurv
 køllene	11	NOUN,OTHER	kølle
 lakker	11	NOUN,VERB	lakk
 lesber	11	NOUN,OTHER	lesbe
-lesten	11	NOUN,OTHER	lese
+lesten	11	NOUN,OTHER	lest
 løsninga	11	NOUN,OTHER	løsning
 millimeteren	11	NOUN,OTHER	millimeter
 nakenheten	11	NOUN,OTHER	nakenhet
@@ -59602,7 +59680,7 @@ rødvinen	11	NOUN,OTHER	rødvin
 røykingen	11	NOUN,OTHER	røyking
 sammenlikningen	11	NOUN,OTHER	sammenlikning
 sjekkene	11	NOUN,OTHER	sjekk
-skilta	11	NOUN,VERB	skille
+skilta	11	NOUN,VERB	skilt
 skjeene	11	NOUN,OTHER	skje
 stativene	11	NOUN,OTHER	stativ
 storesøstera	11	NOUN,OTHER	storesøster
@@ -59679,6 +59757,7 @@ hønse	11	VERB
 matchball	11	NOUN,OTHER
 arbeidstager	11	NOUN,OTHER
 bekmørkt	11	ADJECTIVE
+låns	11	NOUN,OTHER	lån
 panten	11	NOUN,OTHER	pant
 pixler	11	NOUN,OTHER	pixel
 sjampanje	11	NOUN,OTHER
@@ -60354,7 +60433,7 @@ eufemisme	10	NOUN,OTHER
 redigeringer	10	OTHER
 punkts	10	OTHER
 goodison	10	OTHER
-tapeter	10	NOUN,OTHER	tap
+tapeter	10	NOUN,OTHER	tapet
 finnmarkskysten	10	OTHER
 deloitte	10	OTHER
 libreoffice	10	OTHER
@@ -60924,7 +61003,7 @@ boggs	10	OTHER
 livsløpet	10	NOUN,OTHER	livsløp
 eighteenth-century	10	OTHER
 oppmålinger	10	OTHER
-avgåtte	10	ADJECTIVE	avgå
+avgåtte	10	ADJECTIVE	avgått
 rodman	10	OTHER
 broderskapet	10	OTHER
 romslige	10	OTHER
@@ -61080,7 +61159,7 @@ pistons	10	OTHER
 arvestoffet	10	OTHER
 frigjørelse	10	OTHER
 siro	10	OTHER
-forsinkede	10	ADJECTIVE	forsinke
+forsinkede	10	ADJECTIVE	forsinket
 smits	10	OTHER
 regnesentral	10	OTHER
 latin-amerikas	10	OTHER
@@ -61702,7 +61781,7 @@ traktatens	10	OTHER
 helseinstitusjoner	10	OTHER
 sanntids	10	OTHER
 undergravende	10	OTHER
-guidet	10	VERB,ADJECTIVE	guide
+guidet	10	VERB,ADJECTIVE
 lindrende	10	VERB	lindre
 nammo	10	OTHER
 stabssersjant	10	OTHER
@@ -62010,7 +62089,7 @@ nyhetsmagasinet	10	OTHER
 firehjuls	10	OTHER
 skjerstadfjorden	10	OTHER
 forsvarssamarbeid	10	OTHER
-tørrlagte	10	ADJECTIVE	tørrlegge
+tørrlagte	10	ADJECTIVE	tørrlagt
 utbygge	10	VERB
 sanksjonere	10	VERB
 skuddsår	10	NOUN,OTHER
@@ -62054,7 +62133,7 @@ systemiske	10	OTHER
 merlot	10	OTHER
 skolebuss	10	NOUN,OTHER
 papirutgaven	10	OTHER
-dritte	10	OTHER	drite
+dritte	10	OTHER	dritt
 bangstad	10	OTHER
 stemland	10	OTHER
 ekeberghallen	10	OTHER
@@ -62639,7 +62718,7 @@ altos	10	OTHER
 kjøttfulle	10	ADJECTIVE	kjøttfull
 nutt	10	OTHER
 gadget	10	OTHER
-bolten	10	NOUN,OTHER	bolte
+bolten	10	NOUN,OTHER	bolt
 smk	10	OTHER
 jernbanedirektoratet	10	OTHER
 asd	10	OTHER
@@ -63640,7 +63719,7 @@ prekært	10	ADJECTIVE	prekær
 reinere	10	ADJECTIVE	rein
 skarpest	10	ADJECTIVE	skarp
 skjønnere	10	ADJECTIVE	skjønn
-stoltere	10	ADJECTIVE	stole
+stoltere	10	ADJECTIVE	stolt
 t-formete	10	ADJECTIVE	t-formet
 t-formede	10	ADJECTIVE	t-formet
 travlere	10	ADJECTIVE	travel
@@ -63648,10 +63727,16 @@ gudskjelov	10	OTHER
 spotpris	10	NOUN,OTHER
 suss	10	NOUN,VERB,OTHER
 tomatpuré	10	NOUN,OTHER
+arbeidstakeres	10	NOUN,OTHER	arbeidstaker
 beklagelige	10	ADJECTIVE	beklagelig
 ekser	10	NOUN,OTHER	eks
+gladiators	10	NOUN,OTHER	gladiator
 godviljen	10	NOUN,OTHER	godvilje
 klisjeene	10	NOUN,OTHER	klisjé
+menings	10	NOUN,OTHER	mening
+oppgjørets	10	NOUN,OTHER	oppgjør
+personalets	10	NOUN,OTHER	personale
+personlighets	10	NOUN,OTHER	personlighet
 pulte	10	VERB	pule
 troféet	10	NOUN,OTHER	trofé
 ølene	10	NOUN,OTHER	øl
@@ -65528,7 +65613,7 @@ transkribere	9	OTHER
 formørket	9	OTHER
 habsburg-lothringen	9	OTHER
 banketter	9	NOUN,OTHER	bankett
-aktene	9	NOUN,OTHER	ake
+aktene	9	NOUN,OTHER	akt
 kadyrov	9	OTHER
 bjerkholt	9	OTHER
 spiro	9	OTHER
@@ -65830,7 +65915,7 @@ cross-country	9	OTHER
 dll	9	OTHER
 sjiraffen	9	NOUN,OTHER	sjiraff
 båndtvang	9	OTHER
-utelatte	9	ADJECTIVE	utelate
+utelatte	9	ADJECTIVE	utelatt
 quinlan	9	OTHER
 siktene	9	NOUN,OTHER	sikte
 gautam	9	OTHER
@@ -66896,7 +66981,7 @@ volts	9	OTHER
 debatterte	9	VERB	debattere
 bedriftsforsamlingen	9	OTHER
 albee	9	OTHER
-forbannede	9	ADJECTIVE	forbanne
+forbannede	9	ADJECTIVE	forbannet
 selvlysende	9	OTHER
 mislykte	9	OTHER
 feilstavet	9	OTHER
@@ -67219,7 +67304,7 @@ fec	9	OTHER
 studiesenter	9	OTHER
 kortisol	9	OTHER
 ventrikkel	9	OTHER
-lukkete	9	ADJECTIVE	lukke
+lukkete	9	ADJECTIVE	lukket
 jazz-fusion	9	OTHER
 derunder	9	OTHER
 råker	9	OTHER
@@ -67917,7 +68002,7 @@ delk	9	OTHER
 karteller	9	NOUN,OTHER	kartell
 sponsede	9	OTHER
 sikkerhetssystemet	9	OTHER
-saksa	9	NOUN,OTHER	saks
+saksa	9	NOUN,OTHER	sak
 rammebetingelsene	9	OTHER
 snøflak	9	OTHER
 scientologer	9	NOUN,OTHER	scientolog
@@ -68001,8 +68086,9 @@ kodingen	9	OTHER
 formular	9	OTHER
 lokkende	9	VERB	lokke
 undertrykkere	9	OTHER
+varens	9	OTHER
 msr	9	OTHER
-farter	9	NOUN,OTHER	fare
+farter	9	NOUN,OTHER	fart
 lykta	9	NOUN,OTHER	lykt
 massemorderen	9	OTHER
 fredeligere	9	ADJECTIVE	fredelig
@@ -68024,7 +68110,7 @@ sykkelverksted	9	OTHER
 vannmerke	9	NOUN,OTHER
 urenhet	9	NOUN,OTHER
 skattefordeler	9	OTHER
-hvilen	9	NOUN,OTHER	hvil
+hvilen	9	NOUN,OTHER	hvile
 viskelær	9	NOUN,OTHER
 hakkede	9	OTHER
 blyfri	9	ADJECTIVE
@@ -68286,7 +68372,7 @@ bikkjene	9	NOUN,OTHER	bikkje
 bileieren	9	NOUN,OTHER	bileier
 bingene	9	NOUN,OTHER	bing
 bingoen	9	NOUN,OTHER	bingo
-bittene	9	NOUN,OTHER	bite
+bittene	9	NOUN,OTHER	bitt
 bokhyllen	9	NOUN,OTHER	bokhylle
 bryllupene	9	NOUN,OTHER	bryllup
 bussjåfører	9	NOUN,OTHER	bussjåfør
@@ -68313,7 +68399,7 @@ fridagen	9	NOUN,OTHER	fridag
 fridagene	9	NOUN,OTHER	fridag
 furuene	9	NOUN,OTHER	furu
 generaliseringen	9	NOUN,OTHER	generalisering
-graverne	9	NOUN,OTHER	grave
+graverne	9	NOUN,OTHER	graver
 gressklipperen	9	NOUN,OTHER	gressklipper
 harddiskene	9	NOUN,OTHER	harddisk
 hatene	9	NOUN,OTHER	hat
@@ -68475,11 +68561,20 @@ pervo	9	NOUN,ADJECTIVE,OTHER
 protesjé	9	NOUN,OTHER
 smellfeit	9	ADJECTIVE
 vingle	9	VERB
+aluminiums	9	NOUN,OTHER	aluminium
+arbeidstakers	9	NOUN,OTHER	arbeidstaker
 arméer	9	NOUN,OTHER	armé
 beklagelser	9	NOUN,OTHER	beklagelse
+danes	9	NOUN,OTHER	dane
 glugg	9	NOUN,OTHER
+identitets	9	NOUN,OTHER	identitet
 karmaen	9	NOUN,OTHER	karma
+operasjons	9	NOUN,OTHER	operasjon
+opphavsmannens	9	NOUN,OTHER	opphavsmann
+politimannens	9	NOUN,OTHER	politimann
+stegs	9	NOUN,OTHER	steg
 strekkmerker	9	NOUN,OTHER
+trenerens	9	NOUN,OTHER	trener
 vrangstrupen	9	NOUN,OTHER
 vegkart	8	OTHER
 fektere	8	OTHER
@@ -69522,7 +69617,7 @@ triumftog	8	OTHER
 talekunst	8	OTHER
 hårstrå	8	OTHER
 krummer	8	VERB	krumme
-vektene	8	NOUN,OTHER	vekke
+vektene	8	NOUN,OTHER	vekt
 liselotte	8	OTHER
 dekadente	8	OTHER
 ferierte	8	VERB	feriere
@@ -70306,7 +70401,7 @@ nrc	8	OTHER
 nettstudier	8	OTHER
 treningsfasiliteter	8	OTHER
 pelsstell	8	OTHER
-aws	8	OTHER
+aws	8	PROPER_NOUN
 blodsutgytelse	8	OTHER
 januar-februar	8	OTHER
 blasfemiske	8	ADJECTIVE	blasfemisk
@@ -71150,7 +71245,7 @@ oppløsninger	8	NOUN,OTHER	oppløsning
 rettsprinsipper	8	OTHER
 oppsynet	8	NOUN,OTHER	oppsyn
 andfjorden	8	OTHER
-skjermede	8	ADJECTIVE	skjerme
+skjermede	8	ADJECTIVE	skjermet
 fornorskning	8	OTHER
 visp	8	NOUN,VERB
 fjellbygdene	8	NOUN,OTHER	fjellbygd
@@ -71388,7 +71483,7 @@ flerspillermodus	8	OTHER
 kulturpolitisk	8	OTHER
 kodein	8	NOUN,OTHER
 sookie	8	OTHER
-mettede	8	ADJECTIVE	mette
+mettede	8	ADJECTIVE	mettet
 helper	8	OTHER
 muskelarbeid	8	OTHER
 yngler	8	OTHER
@@ -72484,7 +72579,7 @@ gullplater	8	OTHER
 ois-marie	8	OTHER
 forskyvninger	8	OTHER
 glaukom	8	OTHER
-knekter	8	NOUN,OTHER	knekke
+knekter	8	NOUN,OTHER	knekt
 ubi	8	OTHER
 kasserte	8	VERB	kassere
 hyrte	8	OTHER
@@ -72700,7 +72795,6 @@ sleepless	8	OTHER
 sommerutstilling	8	OTHER
 atwell	8	OTHER
 pytten	8	NOUN,OTHER	pytt
-bankers	8	OTHER
 vegakameratene	8	OTHER
 speilreflekskamera	8	OTHER
 gilligan	8	OTHER
@@ -73701,14 +73795,14 @@ konferansieren	8	NOUN,OTHER	konferansier
 korrektheten	8	NOUN,OTHER	korrekthet
 korsa	8	NOUN,OTHER	kors
 kosen	8	NOUN,OTHER	kos
-kostene	8	NOUN,OTHER	kose
+kostene	8	NOUN,OTHER	kost
 koteletter	8	NOUN,OTHER	kotelett
 krigsveteranene	8	NOUN,OTHER	krigsveteran
 kråken	8	NOUN,OTHER	kråke
 kystvakta	8	NOUN,OTHER	kystvakt
 lammelsen	8	NOUN,OTHER	lammelse
-ledda	8	NOUN,OTHER	le
-leiene	8	NOUN,OTHER	lei
+ledda	8	NOUN,OTHER	ledd
+leiene	8	NOUN,OTHER	leie
 leiebilen	8	NOUN,OTHER	leiebil
 leksen	8	NOUN,OTHER	lekse
 leppestiften	8	NOUN,OTHER	leppestift
@@ -73780,7 +73874,7 @@ tatoveringene	8	NOUN,OTHER	tatovering
 tilfeldigheten	8	NOUN,OTHER	tilfeldighet
 tinnet	8	NOUN,OTHER	tinn
 tipsa	8	NOUN,VERB	tipse
-tisset	8	NOUN,OTHER	tiss
+tisset	8	NOUN,OTHER	tisse
 torsdagene	8	NOUN,OTHER	torsdag
 torsker	8	NOUN,OTHER	torsk
 trampolinen	8	NOUN,OTHER	trampoline
@@ -73887,10 +73981,24 @@ tregeste	8	ADJECTIVE	treg
 utkledde	8	ADJECTIVE	utkledd
 müsli	8	NOUN,OTHER
 rosévin	8	NOUN,OTHER
+aksjonærenes	8	NOUN,OTHER	aksjonær
+alters	8	NOUN,OTHER	alter
 bæsjet	8	VERB
+forholds	8	NOUN,OTHER	forhold
+gjelds	8	NOUN,OTHER	gjeld
 gymnasium	8	NOUN,OTHER
+kjærestes	8	NOUN,OTHER	kjæreste
+kjøps	8	NOUN,OTHER	kjøp
+kjøpers	8	NOUN,OTHER	kjøper
+kokkens	8	NOUN,OTHER	kokk
+komitéens	8	NOUN,OTHER	komité
 komitéer	8	NOUN,OTHER	komité
+mandags	8	NOUN,OTHER	mandag
 matvanene	8	NOUN,OTHER
+navns	8	NOUN,OTHER	navn
+pilotenes	8	NOUN,OTHER	pilot
+plakatens	8	NOUN,OTHER	plakat
+registrerings	8	NOUN,OTHER	registrering
 slokket	8	VERB	slokke
 takknemmelig	8	ADJECTIVE
 tissa	8	VERB	tisse
@@ -74071,7 +74179,7 @@ revisited	7	OTHER
 håndskrifter	7	OTHER
 bielefeld	7	OTHER
 nordfjorden	7	OTHER
-ngs	7	OTHER
+ngs	7	PROPER_NOUN
 kpd	7	OTHER
 jammu	7	OTHER
 ningbo	7	OTHER
@@ -74976,7 +75084,7 @@ fagotter	7	OTHER
 konsulene	7	NOUN,OTHER	konsul
 ubesatt	7	ADJECTIVE
 ørekyt	7	NOUN,OTHER
-salta	7	NOUN,VERB	sale
+salta	7	NOUN,VERB	salt
 blume	7	OTHER
 mundus	7	OTHER
 overvintringen	7	OTHER
@@ -75068,7 +75176,7 @@ verdenslitteraturen	7	OTHER
 nasjonalforsamlinga	7	NOUN,OTHER	nasjonalforsamling
 remikser	7	OTHER
 klatrende	7	VERB	klatre
-hevda	7	VERB	heve
+hevda	7	VERB	hevde
 kråkesølv	7	NOUN,OTHER
 småindustri	7	OTHER
 kammermusikkfestival	7	OTHER
@@ -77527,7 +77635,7 @@ keiserinnens	7	OTHER
 feo	7	OTHER
 kortfattede	7	OTHER
 perpetua	7	OTHER
-masta	7	NOUN,OTHER	mase
+masta	7	NOUN,OTHER	mast
 ruthless	7	OTHER
 konspiratører	7	NOUN,OTHER	konspiratør
 galde	7	OTHER
@@ -80377,7 +80485,7 @@ jødehatet	7	NOUN,OTHER	jødehat
 avsendere	7	OTHER
 flestes	7	OTHER
 sikkerhetsrutiner	7	OTHER
-stolteste	7	ADJECTIVE	stole
+stolteste	7	ADJECTIVE	stolt
 avisartikkelen	7	NOUN,OTHER	avisartikkel
 juleselskap	7	OTHER
 purreløk	7	NOUN,OTHER
@@ -80804,7 +80912,7 @@ trøstes	7	VERB	trøste
 utnevn	7	VERB	utnevne
 vedgår	7	VERB	vedgå
 velsign	7	VERB	velsigne
-videt	7	VERB	vide
+videt	7	VERB	vid
 vinkles	7	VERB	vinkle
 vurderende	7	VERB	vurdere
 bevisstløst	7	ADJECTIVE	bevisstløs
@@ -82919,7 +83027,7 @@ rappet	6	OTHER
 hjemsøke	6	VERB
 sledene	6	NOUN,OTHER	slede
 spionerte	6	VERB	spionere
-håndplukkede	6	ADJECTIVE	håndplukke
+håndplukkede	6	ADJECTIVE	håndplukket
 verdsetting	6	OTHER
 nedskyting	6	OTHER
 shanley	6	OTHER
@@ -83149,7 +83257,7 @@ maids	6	OTHER
 kjøleanlegg	6	OTHER
 diversitet	6	OTHER
 ustyrlig	6	OTHER
-truete	6	ADJECTIVE	true
+truete	6	ADJECTIVE	truet
 uhøytidelige	6	ADJECTIVE	uhøytidelig
 spencers	6	OTHER
 skalk	6	OTHER
@@ -83436,7 +83544,7 @@ reisedokumenter	6	OTHER
 vg-listen	6	OTHER
 gjenopplivingen	6	OTHER
 stallo	6	NOUN,OTHER
-skyet	6	VERB,ADJECTIVE	skye
+skyet	6	VERB,ADJECTIVE
 høynivå	6	OTHER
 koloniherrene	6	OTHER
 trykkeren	6	NOUN,OTHER	trykke
@@ -83967,7 +84075,7 @@ likestillingsombudet	6	OTHER
 utviklingsteamet	6	OTHER
 tropez	6	OTHER
 copello	6	OTHER
-knekten	6	NOUN,OTHER	knekke
+knekten	6	NOUN,OTHER	knekt
 eryx	6	OTHER
 kulturminnevernet	6	OTHER
 gullbjørnen-vinnere	6	OTHER
@@ -84419,7 +84527,7 @@ møteleder	6	NOUN,OTHER
 forvaltnings	6	OTHER
 hjørnesteinsbedriften	6	OTHER
 skolefritidsordningen	6	OTHER
-sikra	6	VERB	sikker
+sikra	6	VERB	sikre
 noresund	6	OTHER
 tomra	6	OTHER
 vedskjul	6	NOUN,OTHER
@@ -85973,7 +86081,7 @@ innhentes	6	VERB	innhente
 leseferdighet	6	OTHER
 despotiske	6	OTHER
 etableringa	6	NOUN,OTHER	etablering
-begrensete	6	ADJECTIVE	begrense
+begrensete	6	ADJECTIVE	begrenset
 byggesteinene	6	NOUN,OTHER	byggestein
 finneren	6	NOUN,OTHER	finne
 haldde	6	OTHER
@@ -86379,7 +86487,7 @@ thorsager	6	OTHER
 alderman	6	OTHER
 tynnet	6	VERB	tynne
 forlike	6	OTHER
-bevæpnete	6	ADJECTIVE	bevæpne
+bevæpnete	6	ADJECTIVE	bevæpnet
 selvstudium	6	OTHER
 mørkerød	6	OTHER
 tørrhet	6	OTHER
@@ -90138,7 +90246,7 @@ tastaturene	6	NOUN,OTHER	tastatur
 taua	6	NOUN,VERB	taue
 teistene	6	NOUN,OTHER	teist
 telefonsamtalene	6	NOUN,OTHER	telefonsamtale
-telter	6	NOUN,OTHER	telle
+telter	6	NOUN,OTHER	telt
 terapeutene	6	NOUN,OTHER	terapeut
 testamentene	6	NOUN,OTHER	testament
 tidssonene	6	NOUN,OTHER	tidssone
@@ -90329,11 +90437,11 @@ artigere	6	ADJECTIVE	artig
 artigste	6	ADJECTIVE	artig
 barskere	6	ADJECTIVE	barsk
 beskt	6	ADJECTIVE	besk
-beskyttete	6	ADJECTIVE	beskytte
+beskyttete	6	ADJECTIVE	beskyttet
 dyktigst	6	ADJECTIVE	dyktig
 finfint	6	ADJECTIVE	finfin
 flottest	6	ADJECTIVE	flott
-forenklete	6	ADJECTIVE	forenkle
+forenklete	6	ADJECTIVE	forenklet
 forferdeligste	6	ADJECTIVE	forferdelig
 forkastelige	6	ADJECTIVE	forkastelig
 fredeligste	6	ADJECTIVE	fredelig
@@ -90350,7 +90458,7 @@ overmodne	6	ADJECTIVE	overmoden
 proffere	6	ADJECTIVE	proff
 reddeste	6	ADJECTIVE	re
 rimeligst	6	ADJECTIVE	rimelig
-salteste	6	ADJECTIVE	sale
+salteste	6	ADJECTIVE	salt
 skamfullt	6	ADJECTIVE	skamfull
 skyfritt	6	ADJECTIVE	skyfri
 skånsomme	6	ADJECTIVE	skånsom
@@ -92427,6 +92535,7 @@ perdita	5	OTHER
 fornes	5	OTHER
 fantorangen	5	OTHER
 greenslade	5	OTHER
+strengers	5	OTHER
 høyestliggende	5	ADJECTIVE
 gnostisk	5	OTHER
 innrisset	5	OTHER
@@ -95252,7 +95361,7 @@ dopplereffekten	5	NOUN,OTHER	dopplereffekt
 hypertensiv	5	OTHER
 konferansesenteret	5	OTHER
 interplanetarisk	5	OTHER
-misfarget	5	VERB,ADJECTIVE	misfarge
+misfarget	5	VERB,ADJECTIVE
 mccoys	5	OTHER
 harajuku	5	OTHER
 datakraft	5	OTHER
@@ -95617,7 +95726,7 @@ sitges	5	OTHER
 helligbrøde	5	OTHER
 slagtilfelle	5	OTHER
 asgard	5	OTHER
-aktede	5	ADJECTIVE	akte
+aktede	5	ADJECTIVE	aktet
 huses	5	VERB	huse
 nord-canada	5	OTHER
 halefinner	5	NOUN,OTHER	halefinne
@@ -98154,7 +98263,7 @@ oversiktene	5	NOUN,OTHER	oversikt
 frontalt	5	OTHER
 kirkevalg	5	OTHER
 politimyndigheter	5	OTHER
-varslede	5	OTHER	varsel
+varslede	5	OTHER	varslet
 freias	5	OTHER
 toujours	5	OTHER
 likviditeten	5	OTHER
@@ -99203,7 +99312,7 @@ mikrobielle	5	OTHER
 slagordene	5	OTHER
 shannons	5	OTHER
 uba	5	OTHER
-skadete	5	ADJECTIVE	skade
+skadete	5	ADJECTIVE	skadet
 formerte	5	OTHER
 cripps	5	OTHER
 hfk	5	OTHER
@@ -101559,7 +101668,7 @@ bremsa	5	NOUN,VERB	bremse
 brosteinen	5	NOUN,OTHER	brostein
 brosteinene	5	NOUN,OTHER	brostein
 brødristeren	5	NOUN,OTHER	brødrister
-bura	5	NOUN,OTHER	bur
+bura	5	NOUN,OTHER
 byggeplassene	5	NOUN,OTHER	byggeplass
 bystyrene	5	NOUN,OTHER	bystyre
 båthavner	5	NOUN,OTHER	båthavn
@@ -101598,7 +101707,7 @@ eslene	5	NOUN,OTHER	esel
 etterforskninga	5	NOUN,OTHER	etterforskning
 faga	5	NOUN,OTHER	fag
 familiemedlemmet	5	NOUN,OTHER	familiemedlem
-fartene	5	NOUN,OTHER	fare
+fartene	5	NOUN,OTHER	fart
 feila	5	NOUN,OTHER	feil
 fektingen	5	NOUN,OTHER	fekting
 fellesskaper	5	NOUN,OTHER	fellesskap
@@ -102032,7 +102141,7 @@ forminskes	5	VERB	forminske
 forpester	5	VERB	forpeste
 forsinkende	5	VERB	forsinke
 forurensa	5	VERB	forurense
-fostres	5	VERB	fostre
+fostres	5	VERB	foster
 framskynder	5	VERB	framskynde
 fremfør	5	VERB	fremføre
 frysende	5	VERB	fryse
@@ -102209,7 +102318,7 @@ feilplasserte	5	ADJECTIVE	feilplassert
 fenomenalt	5	ADJECTIVE	fenomenal
 fjernest	5	ADJECTIVE	fjern
 flinkt	5	ADJECTIVE	flink
-forsinkete	5	ADJECTIVE	forsinke
+forsinkete	5	ADJECTIVE	forsinket
 fortreffelige	5	ADJECTIVE	fortreffelig
 frodigste	5	ADJECTIVE	frodig
 gjennomvåte	5	ADJECTIVE	gjennomvåt
@@ -102235,11 +102344,11 @@ ondere	5	ADJECTIVE	ond
 oppløselige	5	ADJECTIVE	oppløselig
 overprisede	5	ADJECTIVE	overpriset
 polstrede	5	ADJECTIVE	polstret
-påbudte	5	ADJECTIVE	påby
+påbudte	5	ADJECTIVE	påbudt
 refleksivt	5	ADJECTIVE	refleksiv
 regnfullt	5	ADJECTIVE	regnfull
 reineste	5	ADJECTIVE	rein
-savnete	5	ADJECTIVE	savne
+savnete	5	ADJECTIVE	savnet
 selvpåførte	5	ADJECTIVE	selvpåført
 simplere	5	ADJECTIVE	simpel
 simpleste	5	ADJECTIVE	simpel
@@ -106432,7 +106541,7 @@ jomfruelighet	4	OTHER
 maskinhuset	4	OTHER
 landeveissykler	4	OTHER
 teschen	4	OTHER
-sluttede	4	ADJECTIVE	slutte
+sluttede	4	ADJECTIVE	sluttet
 saint-vincent	4	OTHER
 fikserer	4	OTHER
 karsinom	4	OTHER
@@ -107285,7 +107394,7 @@ tromler	4	NOUN,OTHER	trommel
 yugo	4	OTHER
 korrektiv	4	OTHER
 korporativ	4	OTHER
-opphissede	4	ADJECTIVE	opphisse
+opphissede	4	ADJECTIVE	opphisset
 guarden	4	OTHER
 posisjonerer	4	OTHER
 huskies	4	OTHER
@@ -109194,7 +109303,7 @@ britisk-norsk	4	OTHER
 vest-florida	4	OTHER
 emmerson	4	OTHER
 radiosignalene	4	NOUN,OTHER	radiosignal
-samordnede	4	ADJECTIVE	samordne
+samordnede	4	ADJECTIVE	samordnet
 per-olav	4	OTHER
 buli	4	OTHER
 cubansk-amerikansk	4	OTHER
@@ -109571,7 +109680,7 @@ fenster	4	OTHER
 ruhe	4	OTHER
 konsumentenes	4	OTHER
 banksystem	4	OTHER
-saltene	4	NOUN,OTHER	sale
+saltene	4	NOUN,OTHER	salt
 eventyrspillet	4	OTHER
 samfunnsstrukturer	4	OTHER
 allergiforbund	4	OTHER
@@ -109640,7 +109749,7 @@ monocytter	4	OTHER
 eksosrør	4	NOUN,OTHER
 iid	4	OTHER
 kokka	4	NOUN,OTHER	kokke
-forbedrete	4	ADJECTIVE	forbedre
+forbedrete	4	ADJECTIVE	forbedret
 konspiratoriske	4	ADJECTIVE	konspiratorisk
 ulloa	4	OTHER
 klubbtrener	4	OTHER
@@ -111707,7 +111816,6 @@ petropavlovsk-kamtsjatskij	4	OTHER
 saudiarabere	4	NOUN,OTHER	saudiaraber
 stikkpiller	4	OTHER
 parkinsonisme	4	OTHER
-varens	4	OTHER
 herjangen	4	OTHER
 edwins	4	OTHER
 levned	4	OTHER
@@ -112163,7 +112271,7 @@ myndling	4	OTHER
 tv-komiker	4	OTHER
 purnell	4	OTHER
 dominator	4	OTHER
-mestres	4	VERB	mestre
+mestres	4	VERB	mester
 skittles	4	OTHER
 peanut	4	OTHER
 gildene	4	OTHER
@@ -113167,7 +113275,7 @@ spenningsfeltet	4	OTHER
 muntiadok	4	OTHER
 pussing	4	OTHER
 sui-dynastiets	4	OTHER
-letta	4	VERB	leite
+letta	4	VERB	lette
 montepulciano	4	OTHER
 brunello	4	OTHER
 rosenkranz	4	OTHER
@@ -116200,7 +116308,7 @@ industrisektoren	4	OTHER
 akvamarin	4	NOUN,OTHER
 dansestiler	4	OTHER
 hengivenheten	4	OTHER
-femdoblet	4	VERB,ADJECTIVE	femdoble
+femdoblet	4	VERB,ADJECTIVE
 jefe	4	OTHER
 hrg	4	OTHER
 kenworth	4	OTHER
@@ -116369,7 +116477,7 @@ jan-ove	4	OTHER
 brura	4	NOUN,OTHER	brur
 redningsmannskaper	4	OTHER
 improvisatorisk	4	ADJECTIVE
-svartere	4	ADJECTIVE	svare
+svartere	4	ADJECTIVE	svart
 ticketmaster	4	OTHER
 tabellens	4	OTHER
 opprørsbevegelser	4	OTHER
@@ -118191,7 +118299,7 @@ trollbinde	4	VERB
 vektig	4	ADJECTIVE
 eksemplifisere	4	VERB
 sope	4	VERB
-tilstoppet	4	VERB,ADJECTIVE	tilstoppe
+tilstoppet	4	VERB,ADJECTIVE
 dabbe	4	VERB
 avkrok	4	NOUN,OTHER
 umusikalsk	4	ADJECTIVE
@@ -118758,7 +118866,7 @@ rødlister	4	NOUN,OTHER	rødliste
 røysen	4	NOUN,OTHER	røys
 safarien	4	NOUN,OTHER	safari
 safarier	4	NOUN,OTHER	safari
-saksene	4	NOUN,OTHER	saks
+saksene	4	NOUN,OTHER	sak
 samaritanen	4	NOUN,OTHER	samaritan
 sammenbruddene	4	NOUN,OTHER	sammenbrudd
 samvirkene	4	NOUN,OTHER	samvirke
@@ -119251,7 +119359,7 @@ ensfargete	4	ADJECTIVE	ensfarget
 ermeløse	4	ADJECTIVE	ermeløs
 fetest	4	ADJECTIVE	fet
 flatest	4	ADJECTIVE	flat
-forvillete	4	ADJECTIVE	forville
+forvillete	4	ADJECTIVE	forvillet
 grasiøst	4	ADJECTIVE	grasiøs
 heldigst	4	ADJECTIVE	heldig
 helhjertede	4	ADJECTIVE	helhjertet
@@ -119276,13 +119384,13 @@ mykest	4	ADJECTIVE	myk
 nyttigst	4	ADJECTIVE	nyttig
 overskyede	4	ADJECTIVE	overskyet
 proaktivt	4	ADJECTIVE	proaktiv
-påtatte	4	ADJECTIVE	påta
+påtatte	4	ADJECTIVE	påtatt
 skjørere	4	ADJECTIVE	skjør
 slueste	4	ADJECTIVE	slu
 sorgfullt	4	ADJECTIVE	sorgfull
 sorgfulle	4	ADJECTIVE	sorgfull
 sunnest	4	ADJECTIVE	sunn
-svartest	4	ADJECTIVE	svare
+svartest	4	ADJECTIVE	svart
 svarthvite	4	ADJECTIVE	svarthvit
 søtest	4	ADJECTIVE	søt
 tommest	4	ADJECTIVE	tom
@@ -123719,7 +123827,7 @@ mirin	3	OTHER
 sistemandatet	3	OTHER
 øsmundset	3	OTHER
 vacker	3	OTHER
-avrundete	3	ADJECTIVE	avrunde
+avrundete	3	ADJECTIVE	avrundet
 klagesangene	3	OTHER
 hovedgrener	3	OTHER
 prekestoler	3	OTHER
@@ -124698,7 +124806,7 @@ uttakingen	3	OTHER
 dalakopa	3	OTHER
 tricotagefabrik	3	OTHER
 konfeksjonsfabrikk	3	OTHER
-saltere	3	ADJECTIVE	sale
+saltere	3	ADJECTIVE	salt
 primeiro	3	OTHER
 gravskikk	3	OTHER
 ravnaas	3	OTHER
@@ -125447,7 +125555,7 @@ sjamanens	3	OTHER
 satanistiske	3	OTHER
 skogsvåg	3	OTHER
 urelaterte	3	OTHER
-utviklete	3	ADJECTIVE	utvikle
+utviklete	3	ADJECTIVE	utviklet
 baskervilles	3	OTHER
 pirbadet	3	OTHER
 maskinskrevne	3	OTHER
@@ -127468,7 +127576,7 @@ deklarerte	3	VERB	deklarere
 elskverdige	3	OTHER
 hevdvunne	3	OTHER
 recension	3	OTHER
-fortynnede	3	ADJECTIVE	fortynne
+fortynnede	3	ADJECTIVE	fortynnet
 kvalifiseringsplassen	3	OTHER
 bradamante	3	OTHER
 redefinerte	3	VERB	redefinere
@@ -128317,7 +128425,7 @@ arveberettigede	3	OTHER
 militærregime	3	OTHER
 filistere	3	NOUN,OTHER	filister
 bakerne	3	NOUN,OTHER	baker
-nærende	3	VERB	nære
+nærende	3	VERB	nær
 brandenburg-kulmbach	3	OTHER
 tillitsfullt	3	OTHER
 copco	3	OTHER
@@ -128614,7 +128722,7 @@ forskningstidsskriftet	3	OTHER
 kalksteiner	3	NOUN,OTHER	kalkstein
 tilbygd	3	OTHER
 merleau-ponty	3	OTHER
-pyntede	3	ADJECTIVE	pynte
+pyntede	3	ADJECTIVE	pyntet
 detektiv-magasinet	3	OTHER
 satellittdata	3	OTHER
 jortveit	3	OTHER
@@ -134571,7 +134679,7 @@ haike	3	VERB
 greedy	3	OTHER
 blenderen	3	NOUN,OTHER	blender
 amasja	3	OTHER
-knektene	3	NOUN,OTHER	knekke
+knektene	3	NOUN,OTHER	knekt
 oldefars	3	OTHER
 pagos-arkipelet	3	OTHER
 sjøkartet	3	NOUN,OTHER	sjøkart
@@ -135710,7 +135818,7 @@ skøytegruppa	3	OTHER
 konsesjonsbehandling	3	OTHER
 sygard	3	OTHER
 nordsjørittet	3	OTHER
-graveren	3	NOUN,OTHER	grave
+graveren	3	NOUN,OTHER	graver
 smelteovnene	3	NOUN,OTHER	smelteovn
 utstillingsplassen	3	OTHER
 tiltaksplan	3	OTHER
@@ -136576,7 +136684,7 @@ matloven	3	OTHER
 oscarvinnende	3	OTHER
 ghostwriter	3	OTHER
 tv-overført	3	OTHER
-nærte	3	VERB	nære
+nærte	3	VERB	nær
 priyanka	3	OTHER
 regidebuten	3	OTHER
 filmrollen	3	OTHER
@@ -136643,7 +136751,7 @@ cloister	3	OTHER
 sunderlands	3	OTHER
 supporternes	3	OTHER
 minaretene	3	OTHER
-dobla	3	VERB	dobbel
+dobla	3	VERB	doble
 makkverk	3	OTHER
 qxl	3	OTHER
 round-up	3	OTHER
@@ -137776,7 +137884,7 @@ ravnå	3	OTHER
 akalla	3	OTHER
 scheidegg	3	OTHER
 livsvitenskap	3	OTHER
-næres	3	VERB	nære
+næres	3	VERB	nær
 bille-slekten	3	OTHER
 chiharu	3	OTHER
 wysocki	3	OTHER
@@ -138145,7 +138253,7 @@ risgrøt	3	NOUN,OTHER
 vaniljeis	3	NOUN,OTHER
 oppvaskmiddel	3	NOUN,OTHER
 mugne	3	VERB,ADJECTIVE	muggen
-skrellet	3	VERB,ADJECTIVE	skrelle
+skrellet	3	VERB,ADJECTIVE
 tykne	3	VERB
 bønnemøte	3	NOUN,OTHER
 viril	3	ADJECTIVE
@@ -138228,7 +138336,7 @@ badebuksa	3	NOUN,OTHER	badebukse
 badekarene	3	NOUN,OTHER	badekar
 baderommene	3	NOUN,OTHER	baderom
 baksidene	3	NOUN,OTHER	bakside
-bankere	3	NOUN,OTHER	banker
+bankere	3	NOUN,OTHER	banke
 barometre	3	NOUN,OTHER	barometer
 baronessa	3	NOUN,OTHER	baronesse
 baseballen	3	NOUN,OTHER	baseball
@@ -138969,7 +139077,7 @@ teatra	3	NOUN,OTHER	teater
 teiper	3	NOUN,VERB	teipe
 tekstilen	3	NOUN,OTHER	tekstil
 tekstmeldingen	3	NOUN,OTHER	tekstmelding
-telta	3	NOUN,OTHER	telle
+telta	3	NOUN,OTHER	telt
 tempoer	3	NOUN,OTHER	tempo
 tenketanker	3	NOUN,OTHER	tenketank
 tennisbanene	3	NOUN,OTHER	tennisbane
@@ -139511,7 +139619,7 @@ ensomste	3	ADJECTIVE	ensom
 ernæringsmessige	3	ADJECTIVE	ernæringsmessig
 etterrettelige	3	ADJECTIVE	etterrettelig
 fallent	3	ADJECTIVE	fallen
-falmede	3	ADJECTIVE	falme
+falmede	3	ADJECTIVE	falmet
 fattigst	3	ADJECTIVE	fattig
 festligere	3	ADJECTIVE	festlig
 fordomsfullt	3	ADJECTIVE	fordomsfull
@@ -139565,10 +139673,10 @@ personligst	3	ADJECTIVE	personlig
 personligste	3	ADJECTIVE	personlig
 pratsomme	3	ADJECTIVE	pratsom
 renslige	3	ADJECTIVE	renslig
-rusede	3	ADJECTIVE	ruse
+rusede	3	ADJECTIVE	ruset
 råest	3	ADJECTIVE	rå
 rødest	3	ADJECTIVE	rød
-saltest	3	ADJECTIVE	sale
+saltest	3	ADJECTIVE	salt
 sekskantete	3	ADJECTIVE	sekskantet
 singelt	3	ADJECTIVE	singel
 singlere	3	ADJECTIVE	singel
@@ -139578,7 +139686,7 @@ sintest	3	ADJECTIVE	sint
 sjalue	3	ADJECTIVE	sjalu
 skattbare	3	ADJECTIVE	skattbar
 skruppelløst	3	ADJECTIVE	skruppelløs
-sluttete	3	ADJECTIVE	slutte
+sluttete	3	ADJECTIVE	sluttet
 smertefrie	3	ADJECTIVE	smertefri
 snauere	3	ADJECTIVE	snau
 stiveste	3	ADJECTIVE	stiv
@@ -139596,7 +139704,7 @@ tertiært	3	ADJECTIVE	tertiær
 tollfritt	3	ADJECTIVE	tollfri
 tollfrie	3	ADJECTIVE	tollfri
 trekantete	3	ADJECTIVE	trekantet
-tørkete	3	ADJECTIVE	tørke
+tørkete	3	ADJECTIVE	tørket
 ubevæpnete	3	ADJECTIVE	ubevæpnet
 ulåste	3	ADJECTIVE	ulåst
 upolerte	3	ADJECTIVE	upolert
@@ -143691,6 +143799,7 @@ rokokkostil	2	OTHER
 bondehær	2	OTHER
 azione	2	OTHER
 luria	2	OTHER
+ståls	2	OTHER
 novelleforfatter	2	OTHER
 diabas	2	OTHER
 canale	2	OTHER
@@ -147492,6 +147601,7 @@ medieleder	2	OTHER
 ditka	2	OTHER
 kinoversjonen	2	OTHER
 kahane	2	OTHER
+fluens	2	OTHER
 dialogo	2	OTHER
 flystevner	2	OTHER
 ryggplaten	2	OTHER
@@ -152128,6 +152238,7 @@ nssr	2	OTHER
 kystverkmusea	2	OTHER
 constances	2	OTHER
 skagenkaien	2	OTHER
+skatts	2	OTHER
 donostia	2	OTHER
 hbr	2	OTHER
 furt	2	OTHER
@@ -152235,6 +152346,7 @@ gjermundrød	2	OTHER
 lakeville	2	OTHER
 almir	2	OTHER
 kogstad	2	OTHER
+vogns	2	OTHER
 eneinnehaver	2	OTHER
 saran	2	OTHER
 samskip	2	OTHER
@@ -152258,6 +152370,7 @@ dataset	2	OTHER
 snaasen	2	OTHER
 piroler	2	OTHER
 ricca	2	OTHER
+ulls	2	OTHER
 slig	2	OTHER
 udc	2	OTHER
 bhv	2	OTHER
@@ -152265,7 +152378,7 @@ handberg	2	OTHER
 birgir	2	OTHER
 kasseth	2	OTHER
 sammer	2	OTHER
-heta	2	OTHER
+heta	2	OTHER	hete
 iola	2	OTHER
 polks	2	OTHER
 ninna	2	PROPER_NOUN
@@ -152631,7 +152744,7 @@ umodenhet	2	NOUN,OTHER
 verbbøying	2	NOUN,OTHER
 arbeidstilsyn	2	NOUN,OTHER
 polarisere	2	VERB
-sukret	2	VERB,ADJECTIVE	sukre
+sukret	2	VERB,ADJECTIVE
 plankart	2	NOUN,OTHER
 armlene	2	NOUN,OTHER
 triumfere	2	VERB
@@ -153001,8 +153114,8 @@ bakgatene	2	NOUN,OTHER	bakgate
 bakluka	2	NOUN,OTHER	bakluke
 bakluken	2	NOUN,OTHER	bakluke
 balltrær	2	NOUN,OTHER	balltre
-bankeren	2	NOUN,OTHER	banker
-bankerne	2	NOUN,OTHER	banker
+bankeren	2	NOUN,OTHER	banke
+bankerne	2	NOUN,OTHER	banke
 bankkontoene	2	NOUN,OTHER	bankkonto
 barberbladet	2	NOUN,OTHER	barberblad
 barberbladene	2	NOUN,OTHER	barberblad
@@ -153049,7 +153162,7 @@ binnene	2	NOUN,OTHER	binne
 bispedømma	2	NOUN,OTHER	bispedømme
 bitere	2	NOUN,OTHER	biter
 biterne	2	NOUN,OTHER	biter
-bitta	2	NOUN,OTHER	bite
+bitta	2	NOUN,OTHER	bitt
 blandere	2	NOUN,OTHER	blande
 blinklysene	2	NOUN,OTHER	blinklys
 blitser	2	NOUN,OTHER	blits
@@ -153845,7 +153958,7 @@ leppestiftene	2	NOUN,OTHER	leppestift
 lerkene	2	NOUN,OTHER	lerk
 lesbarheten	2	NOUN,OTHER	lesbarhet
 lesestoffet	2	NOUN,OTHER	lesestoff
-lestene	2	NOUN,OTHER	lese
+lestene	2	NOUN,OTHER	lest
 levetidene	2	NOUN,OTHER	levetid
 likestrømmen	2	NOUN,OTHER	likestrøm
 likheta	2	NOUN,OTHER	likhet
@@ -154550,7 +154663,7 @@ stuten	2	NOUN,OTHER	stut
 stuter	2	NOUN,OTHER	stut
 stykka	2	NOUN,OTHER	stykke
 styrmennene	2	NOUN,OTHER	styrmann
-styrtene	2	NOUN,OTHER	styre
+styrtene	2	NOUN,OTHER	styrt
 styrtregnet	2	NOUN,OTHER	styrtregn
 stålrøret	2	NOUN,OTHER	stålrør
 støpejernet	2	NOUN,OTHER	støpejern
@@ -154607,7 +154720,7 @@ tankeeksperimentet	2	NOUN,OTHER	tankeeksperiment
 tankeeksperimenter	2	NOUN,OTHER	tankeeksperiment
 tannbørstene	2	NOUN,OTHER	tannbørste
 tannemaljen	2	NOUN,OTHER	tannemalje
-tapeta	2	NOUN,OTHER	tap
+tapeta	2	NOUN,OTHER	tapet
 tariffene	2	NOUN,OTHER	tariff
 tariffavtalene	2	NOUN,OTHER	tariffavtale
 tateren	2	NOUN,OTHER	tater
@@ -155162,7 +155275,7 @@ kremerer	2	VERB	kremere
 krenk	2	VERB	krenke
 krumma	2	VERB	krumme
 krummende	2	VERB	krumme
-kulet	2	VERB	kule
+kulet	2	VERB
 kulende	2	VERB	kule
 kvantifiserte	2	VERB	kvantifisere
 kvitret	2	VERB	kvitre
@@ -155456,7 +155569,7 @@ veivende	2	VERB	veive
 vendende	2	VERB	vende
 vernende	2	VERB	verne
 vibrer	2	VERB	vibrere
-vidende	2	VERB	vide
+vidende	2	VERB	vid
 vigde	2	VERB	vie
 viska	2	VERB	viske
 vitn	2	VERB	vitne
@@ -155479,7 +155592,7 @@ arbeidsintensive	2	ADJECTIVE	arbeidsintensiv
 astmatiske	2	ADJECTIVE	astmatisk
 asurblått	2	ADJECTIVE	asurblå
 bakterielt	2	ADJECTIVE	bakteriell
-befestete	2	ADJECTIVE	befeste
+befestete	2	ADJECTIVE	befestet
 berusete	2	ADJECTIVE	beruset
 bibliofile	2	ADJECTIVE	bibliofil
 bitrest	2	ADJECTIVE	bitter
@@ -155513,7 +155626,7 @@ festligste	2	ADJECTIVE	festlig
 flerumettede	2	ADJECTIVE	flerumettet
 flislagte	2	ADJECTIVE	flislagt
 folkerikt	2	ADJECTIVE	folkerik
-forelskete	2	ADJECTIVE	forelske
+forelskete	2	ADJECTIVE	forelsket
 forkrommede	2	ADJECTIVE	forkrommet
 forlovete	2	ADJECTIVE	forlove
 formløst	2	ADJECTIVE	formløs
@@ -155542,7 +155655,7 @@ grundigst	2	ADJECTIVE	grundig
 grådigste	2	ADJECTIVE	grådig
 gråhårede	2	ADJECTIVE	gråhåret
 gråhårete	2	ADJECTIVE	gråhåret
-guidete	2	ADJECTIVE	guide
+guidete	2	ADJECTIVE	guidet
 gulest	2	ADJECTIVE	gul
 guleste	2	ADJECTIVE	gul
 halvfullt	2	ADJECTIVE	halvfull
@@ -155613,7 +155726,7 @@ preliminært	2	ADJECTIVE	preliminær
 proffeste	2	ADJECTIVE	proff
 programmerbart	2	ADJECTIVE	programmerbar
 punktlige	2	ADJECTIVE	punktlig
-pyntete	2	ADJECTIVE	pynte
+pyntete	2	ADJECTIVE	pyntet
 påtagelige	2	ADJECTIVE	påtagelig
 rarest	2	ADJECTIVE	rar
 reddest	2	ADJECTIVE	re
@@ -155634,7 +155747,7 @@ servilt	2	ADJECTIVE	servil
 silkemykt	2	ADJECTIVE	silkemyk
 silkemyke	2	ADJECTIVE	silkemyk
 simplest	2	ADJECTIVE	simpel
-skjermete	2	ADJECTIVE	skjerme
+skjermete	2	ADJECTIVE	skjermet
 skyere	2	ADJECTIVE	sky
 skyest	2	ADJECTIVE	sky
 skyeste	2	ADJECTIVE	sky
@@ -155652,7 +155765,7 @@ snevrest	2	ADJECTIVE	snever
 sorgløst	2	ADJECTIVE	sorgløs
 sortest	2	ADJECTIVE	sort
 sorteste	2	ADJECTIVE	sort
-spaltede	2	ADJECTIVE	spalte
+spaltede	2	ADJECTIVE	spaltet
 spesialt	2	ADJECTIVE	spesial
 spissest	2	ADJECTIVE	spiss
 spisseste	2	ADJECTIVE	spiss
@@ -155663,10 +155776,10 @@ statsløst	2	ADJECTIVE	statsløs
 stedegent	2	ADJECTIVE	stedegen
 stilfulle	2	ADJECTIVE	stilfull
 stjernespekkede	2	ADJECTIVE	stjernespekket
-stoltest	2	ADJECTIVE	stole
+stoltest	2	ADJECTIVE	stolt
 stormannsgale	2	ADJECTIVE	stormannsgal
 sukkerfritt	2	ADJECTIVE	sukkerfri
-sukrede	2	ADJECTIVE	sukre
+sukrede	2	ADJECTIVE	sukret
 surest	2	ADJECTIVE	sur
 syrefaste	2	ADJECTIVE	syrefast
 taktfullt	2	ADJECTIVE	taktfull
@@ -163511,7 +163624,6 @@ kamelhalsfluer	1	OTHER
 aitolia	1	OTHER
 overtidsperioden	1	OTHER
 falkefamilien	1	OTHER
-strengers	1	OTHER
 psephenidae	1	OTHER
 ciidae	1	OTHER
 sekkspinnere	1	OTHER
@@ -167303,7 +167415,6 @@ afissa	1	OTHER
 leavitt	1	OTHER
 delaunay	1	OTHER
 tårar	1	OTHER
-ståls	1	OTHER
 gallaecia	1	OTHER
 togoland	1	OTHER
 hansj	1	OTHER
@@ -172955,7 +173066,7 @@ aaltonen	1	OTHER
 hubbell	1	OTHER
 kempf	1	OTHER
 mabinogion	1	OTHER
-styrta	1	VERB	styre
+styrta	1	VERB	styrte
 riddergården	1	OTHER
 zoetemelk	1	OTHER
 kopperstikk	1	OTHER
@@ -175486,7 +175597,7 @@ bronzino	1	OTHER
 radioastronomi	1	OTHER
 østslavisk	1	OTHER
 karpaty	1	OTHER
-forminskede	1	ADJECTIVE	forminske
+forminskede	1	ADJECTIVE	forminsket
 lingpa	1	OTHER
 trani	1	OTHER
 lorenzetti	1	OTHER
@@ -177393,7 +177504,6 @@ cluzobra	1	OTHER
 gwanggaeto	1	OTHER
 amplus	1	OTHER
 rietveld	1	OTHER
-kuls	1	OTHER
 pseudocrenilabrinae	1	OTHER
 psittacus	1	OTHER
 leucotis	1	OTHER
@@ -178980,7 +179090,6 @@ rekords	1	OTHER
 salona	1	OTHER
 orms	1	OTHER
 liviu	1	OTHER
-fluens	1	OTHER
 instr	1	OTHER
 nerman	1	OTHER
 anthonie	1	OTHER
@@ -205861,7 +205970,6 @@ prelatur	1	OTHER
 francium	1	OTHER
 conjunto	1	OTHER
 cantillo	1	OTHER
-skatts	1	OTHER
 katharos	1	OTHER
 henriot	1	OTHER
 basses	1	OTHER
@@ -207004,7 +207112,6 @@ matamba	1	OTHER
 piru	1	OTHER
 chihuahuaørkenen	1	OTHER
 mnet	1	OTHER
-vogns	1	OTHER
 filmanmeldere	1	OTHER
 ruvuma	1	OTHER
 kontsjalovskij	1	OTHER
@@ -208184,7 +208291,6 @@ ywiec	1	OTHER
 kaffehusene	1	OTHER
 japanologi	1	OTHER
 saqqez	1	OTHER
-ulls	1	OTHER
 schefferus	1	OTHER
 julefigurer	1	OTHER
 skulderbånd	1	OTHER
@@ -214871,7 +214977,7 @@ dyrefabler	1	OTHER
 strukturalismen	1	OTHER
 populærlitteraturen	1	OTHER
 lfg	1	OTHER
-seira	1	VERB	sei
+seira	1	VERB	seire
 haugesundregionen	1	OTHER
 grenmar	1	OTHER
 telene	1	NOUN,OTHER	tele
@@ -229532,7 +229638,7 @@ betongblandemaskin	1	NOUN,OTHER
 luksusgjenstand	1	NOUN,OTHER
 patentsmørbrød	1	NOUN,OTHER
 nepaler	1	NOUN,OTHER
-humpet	1	VERB,ADJECTIVE	humpe
+humpet	1	VERB,ADJECTIVE
 selvheftende	1	ADJECTIVE
 divisjonstegn	1	NOUN,OTHER
 hjørneflagg	1	NOUN,OTHER
@@ -235824,7 +235930,7 @@ hveteboller	1	NOUN,OTHER	hvetebolle
 hvetebollene	1	NOUN,OTHER	hvetebolle
 hvetemela	1	NOUN,OTHER	hvetemel
 hvetemelene	1	NOUN,OTHER	hvetemel
-hvilene	1	NOUN,OTHER	hvil
+hvilene	1	NOUN,OTHER	hvile
 hvila	1	NOUN,OTHER	hvile
 hviledagene	1	NOUN,OTHER	hviledag
 hvilehjemmet	1	NOUN,OTHER	hvilehjem
@@ -239463,7 +239569,7 @@ morrpølsa	1	NOUN,OTHER	morrpølse
 morrpølsen	1	NOUN,OTHER	morrpølse
 morrpølser	1	NOUN,OTHER	morrpølse
 morrpølsene	1	NOUN,OTHER	morrpølse
-morsene	1	NOUN,OTHER	mors
+morsene	1	NOUN,OTHER	morse
 morsarven	1	NOUN,OTHER	morsarv
 morsarver	1	NOUN,OTHER	morsarv
 morsarvene	1	NOUN,OTHER	morsarv
@@ -241962,7 +242068,7 @@ russefeiringer	1	NOUN,OTHER	russefeiring
 russefeiringene	1	NOUN,OTHER	russefeiring
 russehandelen	1	NOUN,OTHER	russehandel
 russenorsken	1	NOUN,OTHER	russenorsk
-rustene	1	NOUN,OTHER	ruste
+rustene	1	NOUN,OTHER	rust
 rustinga	1	NOUN,OTHER	rusting
 rustingen	1	NOUN,OTHER	rusting
 rustinger	1	NOUN,OTHER	rusting
@@ -243087,9 +243193,9 @@ sludderet	1	NOUN,OTHER	sludder
 slukkeren	1	NOUN,OTHER	slukker
 slukkere	1	NOUN,OTHER	slukker
 slukkerne	1	NOUN,OTHER	slukker
-slukten	1	NOUN,OTHER	sluke
-slukter	1	NOUN,OTHER	sluke
-sluktene	1	NOUN,OTHER	sluke
+slukten	1	NOUN,OTHER	slukt
+slukter	1	NOUN,OTHER	slukt
+sluktene	1	NOUN,OTHER	slukt
 slutninga	1	NOUN,OTHER	slutning
 sluttinga	1	NOUN,OTHER	slutting
 sluttingen	1	NOUN,OTHER	slutting
@@ -248090,7 +248196,7 @@ haika	1	VERB	haike
 halshugg	1	VERB	halshugge
 halshuggende	1	VERB	halshugge
 hamstr	1	VERB	hamster
-hamstres	1	VERB	hamstre
+hamstres	1	VERB	hamster
 hamstra	1	VERB	hamstre
 hamstrende	1	VERB	hamstre
 harmoner	1	VERB	harmonere
@@ -250085,7 +250191,7 @@ adstadigere	1	ADJECTIVE	adstadig
 adstadigst	1	ADJECTIVE	adstadig
 adstadigste	1	ADJECTIVE	adstadig
 affektivt	1	ADJECTIVE	affektiv
-aktete	1	ADJECTIVE	akte
+aktete	1	ADJECTIVE	aktet
 alaskiske	1	ADJECTIVE	alaskisk
 aldersblandede	1	ADJECTIVE	aldersblandet
 aldersblandete	1	ADJECTIVE	aldersblandet
@@ -250248,7 +250354,7 @@ evigunge	1	ADJECTIVE	evigung
 evneløst	1	ADJECTIVE	evneløs
 evneløse	1	ADJECTIVE	evneløs
 fabrikkmessige	1	ADJECTIVE	fabrikkmessig
-falmete	1	ADJECTIVE	falme
+falmete	1	ADJECTIVE	falmet
 faraoniske	1	ADJECTIVE	faraonisk
 fargeblindt	1	ADJECTIVE	fargeblind
 febrilt	1	ADJECTIVE	febril
@@ -250257,8 +250363,8 @@ felleskirkelige	1	ADJECTIVE	felleskirkelig
 felleskirkeligere	1	ADJECTIVE	felleskirkelig
 felleskirkeligst	1	ADJECTIVE	felleskirkelig
 felleskirkeligste	1	ADJECTIVE	felleskirkelig
-femdoblede	1	ADJECTIVE	femdoble
-femdoblete	1	ADJECTIVE	femdoble
+femdoblede	1	ADJECTIVE	femdoblet
+femdoblete	1	ADJECTIVE	femdoblet
 femkantete	1	ADJECTIVE	femkantet
 femsifrete	1	ADJECTIVE	femsifret
 ferdigblandede	1	ADJECTIVE	ferdigblandet
@@ -250293,9 +250399,9 @@ folkerikere	1	ADJECTIVE	folkerik
 folkerikest	1	ADJECTIVE	folkerik
 foraktfullt	1	ADJECTIVE	foraktfull
 foraktfulle	1	ADJECTIVE	foraktfull
-forbannete	1	ADJECTIVE	forbanne
+forbannete	1	ADJECTIVE	forbannet
 fordervete	1	ADJECTIVE	fordervet
-forenete	1	ADJECTIVE	forene
+forenete	1	ADJECTIVE	forenet
 forferdeligere	1	ADJECTIVE	forferdelig
 forferdeligst	1	ADJECTIVE	forferdelig
 forhåpningsfullt	1	ADJECTIVE	forhåpningsfull
@@ -250304,7 +250410,7 @@ forkrommete	1	ADJECTIVE	forkrommet
 formbare	1	ADJECTIVE	formbar
 formidablere	1	ADJECTIVE	formidabel
 formidablest	1	ADJECTIVE	formidabel
-forminskete	1	ADJECTIVE	forminske
+forminskete	1	ADJECTIVE	forminsket
 forniklede	1	ADJECTIVE	forniklet
 forniklete	1	ADJECTIVE	forniklet
 fornuftigst	1	ADJECTIVE	fornuftig
@@ -250318,7 +250424,7 @@ fortroligst	1	ADJECTIVE	fortrolig
 fortroligste	1	ADJECTIVE	fortrolig
 fortumlede	1	ADJECTIVE	fortumlet
 fortvilete	1	ADJECTIVE	fortvilet
-fortynnete	1	ADJECTIVE	fortynne
+fortynnete	1	ADJECTIVE	fortynnet
 forvarmete	1	ADJECTIVE	forvarmet
 forvarmede	1	ADJECTIVE	forvarmet
 forventningsfullt	1	ADJECTIVE	forventningsfull
@@ -250403,7 +250509,7 @@ husløst	1	ADJECTIVE	husløs
 hvithårede	1	ADJECTIVE	hvithåret
 hykleriske	1	ADJECTIVE	hyklerisk
 håndlagete	1	ADJECTIVE	håndlaget
-håndplukkete	1	ADJECTIVE	håndplukke
+håndplukkete	1	ADJECTIVE	håndplukket
 hårsårt	1	ADJECTIVE	hårsår
 høfligst	1	ADJECTIVE	høflig
 hørlige	1	ADJECTIVE	hørlig
@@ -250532,9 +250638,9 @@ metonymiske	1	ADJECTIVE	metonymisk
 mettere	1	ADJECTIVE	mett
 mettest	1	ADJECTIVE	mett
 metteste	1	ADJECTIVE	mett
-mettete	1	ADJECTIVE	mette
-misfargede	1	ADJECTIVE	misfarge
-misfargete	1	ADJECTIVE	misfarge
+mettete	1	ADJECTIVE	mettet
+misfargede	1	ADJECTIVE	misfarget
+misfargete	1	ADJECTIVE	misfarget
 modigst	1	ADJECTIVE	modig
 mondent	1	ADJECTIVE	monden
 mondene	1	ADJECTIVE	monden
@@ -250579,9 +250685,9 @@ olmeste	1	ADJECTIVE	olm
 omsorgsfult	1	ADJECTIVE	omsorgsfull
 onomatopoetiske	1	ADJECTIVE	onomatopoetisk
 opphetete	1	ADJECTIVE	opphetet
-opphissete	1	ADJECTIVE	opphisse
+opphissete	1	ADJECTIVE	opphisset
 oppskakete	1	ADJECTIVE	oppskaket
-oppvarmete	1	ADJECTIVE	oppvarme
+oppvarmete	1	ADJECTIVE	oppvarmet
 ottefullt	1	ADJECTIVE	ottefull
 ottefulle	1	ADJECTIVE	ottefull
 ovalformede	1	ADJECTIVE	ovalformet
@@ -250629,7 +250735,7 @@ reverserbart	1	ADJECTIVE	reverserbar
 reverserbare	1	ADJECTIVE	reverserbar
 rigorøst	1	ADJECTIVE	rigorøs
 ringformete	1	ADJECTIVE	ringformet
-rusete	1	ADJECTIVE	ruse
+rusete	1	ADJECTIVE	ruset
 rustnere	1	ADJECTIVE	rusten
 rustnest	1	ADJECTIVE	rusten
 rustneste	1	ADJECTIVE	rusten
@@ -250644,7 +250750,7 @@ saligere	1	ADJECTIVE	salig
 saligst	1	ADJECTIVE	salig
 saligste	1	ADJECTIVE	salig
 sammensunkne	1	ADJECTIVE	sammensunket
-samordnete	1	ADJECTIVE	samordne
+samordnete	1	ADJECTIVE	samordnet
 sandholdige	1	ADJECTIVE	sandholdig
 sansbart	1	ADJECTIVE	sansbar
 sansbare	1	ADJECTIVE	sansbar
@@ -250702,12 +250808,12 @@ skrekkeligere	1	ADJECTIVE	skrekkelig
 skrekkeligst	1	ADJECTIVE	skrekkelig
 skrekkeligste	1	ADJECTIVE	skrekkelig
 skrekkslagent	1	ADJECTIVE	skrekkslagen
-skrellede	1	ADJECTIVE	skrelle
-skrellete	1	ADJECTIVE	skrelle
+skrellede	1	ADJECTIVE	skrellet
+skrellete	1	ADJECTIVE	skrellet
 skrupuløst	1	ADJECTIVE	skrupuløs
 skrupuløse	1	ADJECTIVE	skrupuløs
-skyede	1	ADJECTIVE	skye
-skyete	1	ADJECTIVE	skye
+skyede	1	ADJECTIVE	skyet
+skyete	1	ADJECTIVE	skyet
 skyggefullt	1	ADJECTIVE	skyggefull
 slagent	1	ADJECTIVE	slagen
 slakest	1	ADJECTIVE	slak
@@ -250741,7 +250847,7 @@ sonore	1	ADJECTIVE	sonor
 sorgfullere	1	ADJECTIVE	sorgfull
 sorgfullest	1	ADJECTIVE	sorgfull
 sorgfulleste	1	ADJECTIVE	sorgfull
-spaltete	1	ADJECTIVE	spalte
+spaltete	1	ADJECTIVE	spaltet
 speilblanke	1	ADJECTIVE	speilblank
 spesiallagete	1	ADJECTIVE	spesiallaget
 spinklest	1	ADJECTIVE	spinkel
@@ -250769,7 +250875,7 @@ stutteste	1	ADJECTIVE	stutt
 stødigst	1	ADJECTIVE	stødig
 sukkersøtt	1	ADJECTIVE	sukkersøt
 sukkersøte	1	ADJECTIVE	sukkersøt
-sukrete	1	ADJECTIVE	sukre
+sukrete	1	ADJECTIVE	sukret
 sultnest	1	ADJECTIVE	sulten
 sultneste	1	ADJECTIVE	sulten
 svalest	1	ADJECTIVE	sval
@@ -250812,8 +250918,8 @@ tettbefolkete	1	ADJECTIVE	tettbefolket
 tilfrosne	1	ADJECTIVE	tilfrosset
 tilgivelige	1	ADJECTIVE	tilgivelig
 tillatelige	1	ADJECTIVE	tillatelig
-tilstoppete	1	ADJECTIVE	tilstoppe
-tilstoppede	1	ADJECTIVE	tilstoppe
+tilstoppete	1	ADJECTIVE	tilstoppet
+tilstoppede	1	ADJECTIVE	tilstoppet
 tjukkest	1	ADJECTIVE	tjukk
 tofargete	1	ADJECTIVE	tofarget
 tonedøvt	1	ADJECTIVE	tonedøv

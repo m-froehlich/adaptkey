@@ -8,6 +8,7 @@
 import unittest
 
 import more_sources
+import more_tables
 from more_sources import Joined
 
 
@@ -31,7 +32,7 @@ def slovak(text):
 def joined(paradigms, wanted=()):
     result = Joined.__new__(Joined)
     result.paradigms, result.index, result.counts = [], more_sources.defaultdict(list), more_sources.Counter()
-    result.differ, result.used, result.wanted = [], set(), set(wanted)
+    result.differ, result.used, result.wanted, result.native, result.pairs = [], set(), set(wanted), set(), []
     for paradigm in paradigms:
         result.append(*paradigm)
     return result
@@ -108,6 +109,61 @@ class Lexicon(unittest.TestCase):
 class Estonian(unittest.TestCase):
     def test_comparative_is_declined(self):
         self.assertEqual({"suuremaid"}, functions(more_sources.grow_estonian("suur", "ADJ", set(), {"suurem": {"CMPR"}}))["CMPR;PRT;PL"])
+
+
+class Turkish(unittest.TestCase):
+    def test_softened_stem_and_vowel_harmony(self):
+        gitmek = functions(more_tables.turkish_verb("gitmek", "gider"))
+        self.assertEqual({"gidiyorum"}, gitmek["IND;PRS;1;SG"])
+        self.assertEqual({"gittik"}, gitmek["IND;PST;1;PL"])
+        self.assertEqual({"gideceğim"}, gitmek["IND;FUT;1;SG"])
+        okumak = functions(more_tables.turkish_verb("okumak", "okur"))
+        self.assertEqual({"okumuyor"}, okumak["NEG;IND;PRS;3;SG"])
+        self.assertEqual({"okuyan"}, okumak["PTCP;PRS;ACT"])
+
+    def test_yemek_changes_its_vowel(self):
+        self.assertEqual({"yiyecek"}, functions(more_tables.turkish_verb("yemek", "yer"))["IND;FUT;3;SG"])
+
+
+class OtherGrowth(unittest.TestCase):
+    def test_hungarian_cases_of_the_possessed_form(self):
+        cells = {"ház": {"NOM;SG"}, "házban": {"INE;SG"}, "házhoz": {"ALL;SG"}, "háza": {"NOM;SG;PSS3"}}
+        self.assertEqual({"házában"}, functions(more_tables.grow_hungarian("ház", "N", set(), cells))["INE;SG;PSS3"])
+
+    def test_romanian_nouns(self):
+        punct = functions(more_tables.romanian_noun("punct", "puncte"))
+        self.assertEqual({"punctul"}, punct["DEF;ACC;SG"])
+        self.assertEqual({"punctelor"}, punct["DEF;GEN;PL"])
+        comisie = functions(more_tables.romanian_noun("comisie", "comisii"))
+        self.assertEqual({"comisia"}, comisie["DEF;NOM;SG"])
+        self.assertEqual({"comisiei"}, comisie["DEF;GEN;SG"])
+
+    def test_russian_short_participle(self):
+        grown = functions(more_tables.grow_russian("назначить", "V", set(), {"назначенный": {"PTCP;PASS;PST"}}))
+        self.assertIn({"назначена"}, grown.values())
+        self.assertIn({"назначенного"}, grown.values())
+
+    def test_french_participle_agrees(self):
+        grown = functions(more_sources.grow_romance("fr")("voir", "V", set(), {"voir": {"NFIN"}, "vu": {"PTCP;PST"}}))
+        self.assertEqual({"vues"}, grown["FEM;PTCP;PST;PL"])
+
+    def test_italian_stress_marks(self):
+        self.assertEqual("danno", more_sources.without_inner_stress("dànno"))
+        self.assertEqual("parlò", more_sources.without_inner_stress("parlò"))
+
+
+class Headwords(unittest.TestCase):
+    def test_missing_function_belongs_to_the_headword(self):
+        def table(stem):
+            return {stem + "i": {"DAT;SG", "ACC;SG"}, stem + "emi": {"INS;PL"}}
+
+        result = joined([(f"slov{'a' * n}ce", "N", set(), table(f"slov{'a' * n}c")) for n in range(1, 41)])
+        result.native = set(range(40))
+        for n in range(1, 36):
+            stem = f"slov{'a' * n}c"
+            result.add(stem + "e", "N", set(), {**table(stem), stem + "e": {"NOM;SG", "GEN;SG"}})
+        result.fill_headwords()
+        self.assertEqual({"NOM;SG", "GEN;SG"}, result.paradigms[39][3]["slov" + "a" * 40 + "ce"])
 
 
 class Joining(unittest.TestCase):

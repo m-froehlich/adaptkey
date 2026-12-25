@@ -1916,7 +1916,7 @@ tomon	3364	OTHER
 kilometr	3361	OTHER
 hamma	3352	OTHER
 kubogida	3349	OTHER
-oʻqish	3347	NOUN,VERB
+oʻqish	3347	NOUN,VERB	oʻqimoq
 musulmonlar	3343	NOUN,OTHER	musulmon
 uyi	3331	NOUN,OTHER	uy
 jamoalari	3331	NOUN,OTHER	jamoa
@@ -31091,7 +31091,7 @@ oʻrnidan	184	OTHER
 mashinasozligi	184	OTHER
 silovsin	184	OTHER
 qaytargan	184	OTHER
-yerlarining	184	NOUN,OTHER	yemoq
+yerlarining	184	NOUN,OTHER	yer
 yigʻma	184	OTHER
 kabilarni	184	OTHER
 qilamiz	184	VERB	qilmoq
@@ -35291,66 +35291,66 @@ otalarni	158	NOUN,OTHER	ota
 otada	158	NOUN,OTHER	ota
 otalarda	158	NOUN,OTHER	ota
 otalardan	158	NOUN,OTHER	ota
-otadek	158	NOUN,OTHER	otmoq
-otalardek	158	NOUN,OTHER	otmoq
-otalarim	158	NOUN,OTHER	otmoq
-otalarimning	158	NOUN,OTHER	otmoq
-otamga	158	NOUN,OTHER	otmoq
-otalarimga	158	NOUN,OTHER	otmoq
-otamni	158	NOUN,OTHER	otmoq
-otalarimni	158	NOUN,OTHER	otmoq
-otamda	158	NOUN,OTHER	otmoq
-otalarimda	158	NOUN,OTHER	otmoq
-otalarimdan	158	NOUN,OTHER	otmoq
-otamdek	158	NOUN,OTHER	otmoq
-otalarimdek	158	NOUN,OTHER	otmoq
-otang	158	NOUN,OTHER	otmoq
-otalaring	158	NOUN,OTHER	otmoq
-otangning	158	NOUN,OTHER	otmoq
-otalaringning	158	NOUN,OTHER	otmoq
-otangga	158	NOUN,OTHER	otmoq
-otalaringga	158	NOUN,OTHER	otmoq
-otangni	158	NOUN,OTHER	otmoq
-otalaringni	158	NOUN,OTHER	otmoq
-otangda	158	NOUN,OTHER	otmoq
-otalaringda	158	NOUN,OTHER	otmoq
-otangdan	158	NOUN,OTHER	otmoq
-otalaringdan	158	NOUN,OTHER	otmoq
-otangdek	158	NOUN,OTHER	otmoq
-otalaringdek	158	NOUN,OTHER	otmoq
-otalarini	158	NOUN,OTHER	otmoq
-otasida	158	NOUN,OTHER	otmoq
-otalarida	158	NOUN,OTHER	otmoq
-otasidek	158	NOUN,OTHER	otmoq
-otalaridek	158	NOUN,OTHER	otmoq
+otadek	158	NOUN,OTHER	ota
+otalardek	158	NOUN,OTHER	ota
+otalarim	158	NOUN,OTHER	ota
+otalarimning	158	NOUN,OTHER	ota
+otamga	158	NOUN,OTHER	ota
+otalarimga	158	NOUN,OTHER	ota
+otamni	158	NOUN,OTHER	ota
+otalarimni	158	NOUN,OTHER	ota
+otamda	158	NOUN,OTHER	ota
+otalarimda	158	NOUN,OTHER	ota
+otalarimdan	158	NOUN,OTHER	ota
+otamdek	158	NOUN,OTHER	ota
+otalarimdek	158	NOUN,OTHER	ota
+otang	158	NOUN,OTHER	ota
+otalaring	158	NOUN,OTHER	ota
+otangning	158	NOUN,OTHER	ota
+otalaringning	158	NOUN,OTHER	ota
+otangga	158	NOUN,OTHER	ota
+otalaringga	158	NOUN,OTHER	ota
+otangni	158	NOUN,OTHER	ota
+otalaringni	158	NOUN,OTHER	ota
+otangda	158	NOUN,OTHER	ota
+otalaringda	158	NOUN,OTHER	ota
+otangdan	158	NOUN,OTHER	ota
+otalaringdan	158	NOUN,OTHER	ota
+otangdek	158	NOUN,OTHER	ota
+otalaringdek	158	NOUN,OTHER	ota
+otalarini	158	NOUN,OTHER	ota
+otasida	158	NOUN,OTHER	ota
+otalarida	158	NOUN,OTHER	ota
+otasidek	158	NOUN,OTHER	ota
+otalaridek	158	NOUN,OTHER	ota
 otamiz	158	NOUN,VERB	otmoq
-otalarimiz	158	NOUN,OTHER	otmoq
-otamizning	158	NOUN,OTHER	otmoq
-otalarimizning	158	NOUN,OTHER	otmoq
-otamizga	158	NOUN,OTHER	otmoq
-otalarimizga	158	NOUN,OTHER	otmoq
-otamizni	158	NOUN,OTHER	otmoq
-otalarimizni	158	NOUN,OTHER	otmoq
-otamizda	158	NOUN,OTHER	otmoq
-otalarimizda	158	NOUN,OTHER	otmoq
-otamizdan	158	NOUN,OTHER	otmoq
-otalarimizdan	158	NOUN,OTHER	otmoq
-otamizdek	158	NOUN,OTHER	otmoq
-otalarimizdek	158	NOUN,OTHER	otmoq
-otangiz	158	NOUN,OTHER	otmoq
-otalaringiz	158	NOUN,OTHER	otmoq
-otangizning	158	NOUN,OTHER	otmoq
-otalaringizning	158	NOUN,OTHER	otmoq
-otangizga	158	NOUN,OTHER	otmoq
-otalaringizga	158	NOUN,OTHER	otmoq
-otangizni	158	NOUN,OTHER	otmoq
-otalaringizni	158	NOUN,OTHER	otmoq
-otangizda	158	NOUN,OTHER	otmoq
-otalaringizda	158	NOUN,OTHER	otmoq
-otangizdan	158	NOUN,OTHER	otmoq
-otalaringizdan	158	NOUN,OTHER	otmoq
-otangizdek	158	NOUN,OTHER	otmoq
-otalaringizdek	158	NOUN,OTHER	otmoq
+otalarimiz	158	NOUN,OTHER	ota
+otamizning	158	NOUN,OTHER	ota
+otalarimizning	158	NOUN,OTHER	ota
+otamizga	158	NOUN,OTHER	ota
+otalarimizga	158	NOUN,OTHER	ota
+otamizni	158	NOUN,OTHER	ota
+otalarimizni	158	NOUN,OTHER	ota
+otamizda	158	NOUN,OTHER	ota
+otalarimizda	158	NOUN,OTHER	ota
+otamizdan	158	NOUN,OTHER	ota
+otalarimizdan	158	NOUN,OTHER	ota
+otamizdek	158	NOUN,OTHER	ota
+otalarimizdek	158	NOUN,OTHER	ota
+otangiz	158	NOUN,OTHER	ota
+otalaringiz	158	NOUN,OTHER	ota
+otangizning	158	NOUN,OTHER	ota
+otalaringizning	158	NOUN,OTHER	ota
+otangizga	158	NOUN,OTHER	ota
+otalaringizga	158	NOUN,OTHER	ota
+otangizni	158	NOUN,OTHER	ota
+otalaringizni	158	NOUN,OTHER	ota
+otangizda	158	NOUN,OTHER	ota
+otalaringizda	158	NOUN,OTHER	ota
+otangizdan	158	NOUN,OTHER	ota
+otalaringizdan	158	NOUN,OTHER	ota
+otangizdek	158	NOUN,OTHER	ota
+otalaringizdek	158	NOUN,OTHER	ota
 shimning	158	NOUN,OTHER	shim
 shimlarning	158	NOUN,OTHER	shim
 shimga	158	NOUN,OTHER	shim
@@ -41717,7 +41717,7 @@ topshirilishi	132	OTHER
 portativ	132	OTHER
 matnida	132	NOUN,OTHER	matn
 reyd	132	OTHER
-yerlaridan	132	NOUN,OTHER	yemoq
+yerlaridan	132	NOUN,OTHER	yer
 ordenlar	132	OTHER
 nasl-nasabi	132	OTHER
 ergashib	132	OTHER
@@ -43374,7 +43374,7 @@ beliz	126	PROPER_NOUN
 holatidagi	126	OTHER
 koʻchgan	126	OTHER
 masalliqlar	126	OTHER
-otalari	126	NOUN,OTHER	otmoq
+otalari	126	NOUN,OTHER	ota
 falsafasida	126	NOUN,OTHER	falsafa
 qozonishi	126	OTHER
 bardoshli	126	OTHER
@@ -44237,6 +44237,7 @@ taraqqiyotingizdan	123	NOUN,OTHER	taraqqiyot
 taraqqiyotlaringizdan	123	NOUN,OTHER	taraqqiyot
 taraqqiyotingizdek	123	NOUN,OTHER	taraqqiyot
 taraqqiyotlaringizdek	123	NOUN,OTHER	taraqqiyot
+era	123	VERB
 obʼyektlari	122	OTHER
 obʼyektlar	122	OTHER
 kilometrdan	122	OTHER
@@ -47827,7 +47828,7 @@ dʼ	109	OTHER
 adibi	109	OTHER
 diss	109	OTHER
 raqqosasi	109	OTHER
-otam	109	NOUN,OTHER	otmoq
+otam	109	NOUN,OTHER	ota
 chaqirilib	109	OTHER
 moro	109	OTHER
 saba	109	OTHER
@@ -61047,7 +61048,7 @@ vals	78	OTHER
 arias	78	OTHER
 kosta-rikaga	78	OTHER
 marti	78	NOUN,OTHER	mart
-yerini	78	NOUN,OTHER	yemoq
+yerini	78	NOUN,OTHER	yer
 filadelfiyada	78	OTHER
 spektaklni	78	NOUN,OTHER	spektakl
 izohlangan	78	OTHER
@@ -65102,7 +65103,7 @@ yordamisiz	71	OTHER
 priborsozlik	71	OTHER
 kataloglar	71	OTHER
 koʻrinishlaridan	71	OTHER
-yeriga	71	NOUN,OTHER	yemoq
+yeriga	71	NOUN,OTHER	yer
 kambagʻallik	71	OTHER
 vositalarning	71	OTHER
 tugatiladi	71	OTHER
@@ -68009,7 +68010,7 @@ xxvi	66	OTHER
 atmosferasida	66	OTHER
 meteorit	66	OTHER
 kislorodni	66	OTHER
-yerining	66	NOUN,OTHER	yemoq
+yerining	66	NOUN,OTHER	yer
 avstriyani	66	OTHER
 makr	66	OTHER
 lope	66	OTHER
@@ -85628,7 +85629,7 @@ integratsiyalash	48	OTHER
 elchiligi	48	OTHER
 leclerc	48	OTHER
 takliflariga	48	OTHER
-otalarining	48	NOUN,OTHER	otmoq
+otalarining	48	NOUN,OTHER	ota
 korteks	48	OTHER
 qarib	48	OTHER
 telangana	48	OTHER
@@ -86287,7 +86288,7 @@ injilda	47	OTHER
 umumiyligi	47	OTHER
 coa	47	OTHER
 muvaffaqiyatlarini	47	OTHER
-yeridan	47	NOUN,OTHER	yemoq
+yeridan	47	NOUN,OTHER	yer
 nabiy	47	OTHER
 barmoqlarini	47	NOUN,OTHER	barmoq
 kanaldagi	47	OTHER
@@ -111711,7 +111712,7 @@ arabistonga	30	OTHER
 tugallanmay	30	OTHER
 standartni	30	OTHER
 tahririyatining	30	OTHER
-oʻqishlar	30	NOUN,OTHER	oʻqish
+oʻqishlar	30	NOUN,OTHER	oʻqimoq
 aniqlikni	30	OTHER
 fikriy	30	OTHER
 toʻgʻondan	30	OTHER
@@ -114635,7 +114636,7 @@ coelho	29	OTHER
 yur	29	OTHER
 muhabbatim	29	NOUN,OTHER	muhabbat
 tarnov	29	OTHER
-otamdan	29	NOUN,OTHER	otmoq
+otamdan	29	NOUN,OTHER	ota
 insoni	29	NOUN,OTHER	inson
 tuzilgani	29	OTHER
 urganchga	29	OTHER
@@ -116809,7 +116810,7 @@ muhtadiy	28	OTHER
 al-xattobning	28	OTHER
 boʻlganlarda	28	OTHER
 boʻshashish	28	OTHER
-otalaridan	28	NOUN,OTHER	otmoq
+otalaridan	28	NOUN,OTHER	ota
 zamalek	28	OTHER
 paxtasi	28	NOUN,OTHER	paxta
 ofisining	28	OTHER
@@ -117913,6 +117914,7 @@ zafaringizdek	28	NOUN,OTHER	zafar
 zafarlaringizdek	28	NOUN,OTHER	zafar
 koʻpriklardan	28	NOUN,OTHER	koʻprik
 oshirar	28	VERB
+toʻngib	28	VERB
 inogate	27	OTHER
 muhojirlik	27	OTHER
 koʻproqni	27	OTHER
@@ -133190,7 +133192,7 @@ lamarr	23	OTHER
 a-b	23	OTHER
 taqchillik	23	OTHER
 talabdan	23	VERB	talab
-otamning	23	NOUN,OTHER	otmoq
+otamning	23	NOUN,OTHER	ota
 bidenning	23	OTHER
 vunderkind	23	OTHER
 vuppertal	23	OTHER
@@ -161307,7 +161309,7 @@ drevnyaya	16	OTHER
 qoʻrqoqlik	16	OTHER
 datura	16	OTHER
 temurdan	16	OTHER
-otalariga	16	NOUN,OTHER	otmoq
+otalariga	16	NOUN,OTHER	ota
 qirqinchi	16	OTHER
 qoʻldan-qoʻlga	16	OTHER
 rahimbiy	16	OTHER

@@ -50,5 +50,15 @@
     ],
     "lemma_must_be": {
         "V": "NFIN"
+    },
+    "english": {
+        "unspecified_tags": [
+            "object-singular",
+            "object-plural",
+            "object-first-person",
+            "object-second-person",
+            "object-third-person",
+            "combined-form"
+        ]
     }
 }

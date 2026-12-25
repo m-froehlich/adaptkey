@@ -13,6 +13,6 @@
     "unspecified": [
         "V"
     ],
-    "script": "^[A-Za-zÀ-ɏḀ-ỿʻʼ'’-]+$",
+    "script": "^[A-Za-zÀ-ɏəḀ-ỿʻʼ'’-]+$",
     "find_names": false
 }

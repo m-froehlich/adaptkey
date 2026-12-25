@@ -64,5 +64,10 @@
         "N": "SG",
         "ADJ": "MASC;SG"
     },
-    "script": "^[A-Za-zÀ-ÖØ-Þà-ÿŒœŸ'-]+$"
+    "script": "^[A-Za-zÀ-ÖØ-Þà-ÿŒœŸ'-]+$",
+    "english": {
+        "ignore_tags": [
+            "historic"
+        ]
+    }
 }
