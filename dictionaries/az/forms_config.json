@@ -14,5 +14,150 @@
         "V"
     ],
     "script": "^[A-Za-zÀ-ɏəḀ-ỿʻʼ'’-]+$",
-    "find_names": false
+    "find_names": false,
+    "combine_tags": [
+        [
+            [
+                "perfect",
+                "perfect-i",
+                "present"
+            ],
+            "IND;PRF"
+        ],
+        [
+            [
+                "perfect",
+                "perfect-ii",
+                "present"
+            ],
+            "IND;PRF"
+        ],
+        [
+            [
+                "perfect",
+                "past"
+            ],
+            "IND;PRF;PST"
+        ],
+        [
+            [
+                "continuative",
+                "past"
+            ],
+            "IND;PROG;PST"
+        ],
+        [
+            [
+                "definite",
+                "past-future"
+            ],
+            "IND;FUT;PST"
+        ],
+        [
+            [
+                "indefinite",
+                "past-future"
+            ],
+            "IND;FUT;PST"
+        ],
+        [
+            [
+                "definite",
+                "future"
+            ],
+            "FUT"
+        ],
+        [
+            [
+                "indefinite",
+                "future"
+            ],
+            "AOR"
+        ],
+        [
+            [
+                "obligative"
+            ],
+            "NEC"
+        ],
+        [
+            [
+                "evidential"
+            ],
+            "EVID"
+        ],
+        [
+            [
+                "non-past",
+                "participle",
+                "subjective"
+            ],
+            "PTCP;PRS;ACT"
+        ],
+        [
+            [
+                "participle",
+                "past",
+                "subjective"
+            ],
+            "PTCP;PST;ACT"
+        ],
+        [
+            [
+                "definite",
+                "future",
+                "participle",
+                "subjective"
+            ],
+            "PTCP;FUT;ACT"
+        ],
+        [
+            [
+                "general",
+                "participle",
+                "temporal"
+            ],
+            "CONV;PRS"
+        ],
+        [
+            [
+                "intensifier",
+                "participle"
+            ],
+            "CONV;INTS"
+        ],
+        [
+            [
+                "participle",
+                "specific",
+                "temporal"
+            ],
+            "CONV;PRS"
+        ],
+        [
+            [
+                "modal",
+                "participle"
+            ],
+            "CONV"
+        ],
+        [
+            [
+                "noun-from-verb"
+            ],
+            "NFIN;NMLZ"
+        ]
+    ],
+    "rules": {
+        "V": {
+            "strip_prefixes": [
+                "(mənim +)",
+                "(sənin +)",
+                "(onun +)",
+                "(bizim +)",
+                "(sizin +)",
+                "(onların +)"
+            ]
+        }
+    }
 }

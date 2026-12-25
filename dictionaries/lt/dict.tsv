@@ -189,7 +189,7 @@ dainų	14692	NOUN,OTHER	daina
 tiesiog	14658	OTHER
 klaipėdos	14632	PROPER_NOUN
 toks	14615	ADJECTIVE
-galima	14563	OTHER	galėti
+galima	14563	OTHER	galimas
 metus	14561	NOUN,VERB	metas
 jiems	14560	OTHER
 pradžioje	14495	NOUN,OTHER	pradžia
@@ -322,7 +322,7 @@ mokyklą	9408	NOUN,OTHER	mokykla
 formos	9389	NOUN,OTHER	forma
 pati	9365	NOUN,OTHER
 pusėje	9350	NOUN,OTHER	pusė
-žinomas	9329	VERB,ADJECTIVE	žinoti
+žinomas	9329	VERB,ADJECTIVE
 antanas	9318	PROPER_NOUN
 kariuomenės	9310	NOUN,OTHER	kariuomenė
 dieną	9280	NOUN,OTHER	diena
@@ -672,7 +672,7 @@ daugiausiai	5121	OTHER
 naujosios	5119	ADJECTIVE	naujas
 pirmąją	5095	ADJECTIVE	pirmas
 skyrius	5095	OTHER
-skirtas	5092	VERB	skirti
+skirtas	5092	VERB
 link	5087	PREPOSITION
 pavardė	5087	NOUN,OTHER
 telšių	5082	OTHER
@@ -832,7 +832,7 @@ komandoje	4246	NOUN,OTHER	komanda
 rusija	4237	PROPER_NOUN
 marija	4233	PROPER_NOUN
 daro	4231	VERB	daryti
-skirta	4230	OTHER	skirti
+skirta	4230	OTHER	skirtas
 tuos	4226	OTHER
 kryžiaus	4210	NOUN,OTHER	kryžius
 liga	4203	NOUN,OTHER
@@ -1438,7 +1438,7 @@ savivaldybių	2637	NOUN,OTHER	savivaldybė
 ųjų	2635	OTHER
 giminės	2634	NOUN,OTHER	giminė
 kavos	2634	NOUN,OTHER	kava
-uostas	2632	NOUN,VERB	uosti
+uostas	2632	NOUN,VERB
 laikraščio	2632	NOUN,OTHER	laikraštis
 žurnalas	2629	NOUN,OTHER
 aprašymas	2624	NOUN,OTHER
@@ -1883,7 +1883,7 @@ jurgio	2063	PROPER_NOUN
 palaikė	2062	VERB	palaikyti
 situacija	2062	NOUN,OTHER
 pakeisti	2058	VERB
-turintis	2058	VERB	turėti
+turintis	2058	VERB
 bendrojo	2057	ADJECTIVE	bendras
 padeda	2055	VERB	padėti
 pirmuoju	2050	ADJECTIVE	pirmas
@@ -2385,7 +2385,7 @@ vadovaujama	1643	OTHER	vadovauti
 asmeniškai	1643	OTHER
 nesvarbu	1643	OTHER	nesvarbus
 tokius	1641	ADJECTIVE	toks
-naudotas	1641	VERB,ADJECTIVE	naudoti
+naudotas	1641	VERB,ADJECTIVE
 inžinerijos	1641	OTHER
 visko	1641	OTHER
 pramonė	1639	OTHER
@@ -2549,7 +2549,7 @@ pranciškus	1547	PROPER_NOUN
 padaryta	1547	OTHER	padaryti
 galės	1546	OTHER	galėti
 karjera	1545	NOUN,OTHER
-rūpintis	1545	VERB	rūpėti
+rūpintis	1545	VERB
 populiarus	1544	ADJECTIVE
 berlyne	1544	OTHER
 dovana	1544	NOUN,ADJECTIVE
@@ -2820,7 +2820,7 @@ sąlygų	1406	NOUN,OTHER	sąlyga
 baigiasi	1406	OTHER	baigtis
 veterinarijos	1406	NOUN,OTHER	veterinarija
 žaidėjo	1406	NOUN,OTHER	žaidėjas
-rimtai	1406	ADJECTIVE	rimti
+rimtai	1406	ADJECTIVE	rimtas
 kalnas	1405	NOUN,OTHER
 paminklų	1405	OTHER
 sankt	1405	OTHER
@@ -3075,7 +3075,7 @@ santuokos	1291	NOUN,OTHER	santuoka
 panaudoti	1291	OTHER
 įtraukti	1291	OTHER
 cukraus	1291	NOUN,OTHER	cukrus
-papildomo	1291	OTHER	papildyti
+papildomo	1291	OTHER	papildomas
 naujojoje	1291	ADJECTIVE	naujas
 atvirai	1291	OTHER	atviras
 pavadinta	1289	OTHER	pavadinti
@@ -3376,7 +3376,7 @@ tvora	1182	NOUN,OTHER
 vyrą	1182	NOUN,OTHER	vyras
 žinia	1182	NOUN,OTHER
 elementas	1181	NOUN,OTHER
-papildomas	1181	ADJECTIVE	papildyti
+papildomas	1181	ADJECTIVE
 vienetas	1180	NOUN,OTHER
 pasikeitė	1180	OTHER	pasikeisti
 tarybą	1179	NOUN,OTHER	taryba
@@ -3714,7 +3714,7 @@ studijuoti	1070	VERB
 divizionas	1069	NOUN,OTHER
 atvejų	1069	NOUN,OTHER	atvejis
 dantis	1069	NOUN,OTHER
-keista	1069	ADJECTIVE	keisti
+keista	1069	ADJECTIVE	keistas
 piliakalnio	1068	NOUN,OTHER	piliakalnis
 priversti	1068	OTHER
 šitaip	1068	OTHER
@@ -4002,7 +4002,7 @@ sąjungai	995	NOUN,OTHER	sąjunga
 juodas	995	OTHER
 vykdavo	995	OTHER	vykti
 futbolas	994	NOUN,OTHER
-mirusiųjų	994	OTHER	mirti
+mirusiųjų	994	OTHER	miręs
 patvirtinti	994	VERB
 prasmės	994	NOUN,OTHER	prasmė
 tarptautinėse	993	ADJECTIVE	tarptautinis
@@ -4084,7 +4084,7 @@ mikalojaus	976	OTHER
 įrašai	976	NOUN,OTHER	įrašas
 ekipą	976	NOUN,OTHER	ekipa
 pavadinti	975	OTHER
-papildoma	975	OTHER	papildyti
+papildoma	975	OTHER	papildomas
 gyvenamųjų	975	OTHER	gyventi
 kuriomis	974	OTHER
 dideliu	974	ADJECTIVE	didelis
@@ -4240,7 +4240,7 @@ priklausantis	942	VERB	priklausyti
 leidinių	942	NOUN,OTHER	leidinys
 produkcijos	942	OTHER
 galų	942	NOUN,OTHER	galas
-užimta	942	ADJECTIVE	užimti
+užimta	942	ADJECTIVE	užimtas
 galimybių	942	NOUN,OTHER	galimybė
 administracinių	942	ADJECTIVE	administracinis
 nedalyvavo	942	OTHER	dalyvauti
@@ -4351,7 +4351,7 @@ pagalvojau	921	VERB	pagalvoti
 rinktinėje	920	OTHER
 tenka	920	VERB	tekti
 energiją	920	NOUN,OTHER	energija
-naudota	920	ADJECTIVE	naudoti
+naudota	920	ADJECTIVE	naudotas
 rungtyse	920	OTHER
 aplinkinių	919	OTHER
 milijono	919	OTHER
@@ -4689,7 +4689,7 @@ fasadas	855	OTHER
 broliu	855	NOUN,OTHER	brolis
 kūdikis	855	NOUN,OTHER
 įvairovė	854	OTHER
-papildomi	854	OTHER	papildyti
+papildomi	854	OTHER	papildomas
 viršūnėje	854	NOUN,OTHER	viršūnė
 valentinas	854	PROPER_NOUN
 švyturys	854	NOUN,OTHER
@@ -4960,7 +4960,7 @@ sutampa	807	OTHER
 seniausia	807	ADJECTIVE	senas
 didesnę	807	OTHER	didis
 centrinę	807	ADJECTIVE	centrinis
-įprastai	807	OTHER	įprasti
+įprastai	807	OTHER	įprastas
 aktorės	807	OTHER
 vakarinės	806	ADJECTIVE	vakarinis
 tarptautinę	806	ADJECTIVE	tarptautinis
@@ -5069,7 +5069,7 @@ pozicijas	793	NOUN,OTHER	pozicija
 gražūs	793	ADJECTIVE	gražus
 paryžius	792	PROPER_NOUN
 vartojimo	792	OTHER
-įprasta	792	OTHER	įprasti
+įprasta	792	OTHER	įprastas
 nakties	792	NOUN,OTHER	naktis
 pasaulinės	792	ADJECTIVE	pasaulinis
 laimė	792	NOUN,OTHER
@@ -5151,7 +5151,7 @@ klubu	780	NOUN,OTHER	klubas
 pasienyje	780	OTHER
 virto	780	VERB	virsti
 reikalavo	780	VERB	reikalauti
-papildomai	780	OTHER	papildyti
+papildomai	780	OTHER	papildomas
 geografija	779	NOUN,OTHER
 keitėsi	779	OTHER	keistis
 išsilavinimas	779	OTHER
@@ -5446,7 +5446,7 @@ kalvų	738	NOUN,OTHER	kalva
 vertinamas	737	VERB	vertinti
 atvykęs	737	VERB	atvykti
 atstatyti	737	OTHER
-papildomos	737	OTHER	papildyti
+papildomos	737	OTHER	papildomas
 mados	737	OTHER
 žalios	737	ADJECTIVE	žalias
 techninės	736	ADJECTIVE	techninis
@@ -5512,7 +5512,7 @@ pasirodymo	729	OTHER
 senos	728	ADJECTIVE	senas
 reakcijos	728	OTHER
 afrika	728	PROPER_NOUN
-papildomų	728	OTHER	papildyti
+papildomų	728	OTHER	papildomas
 atskiri	728	ADJECTIVE	atskiras
 susitikimą	728	NOUN,OTHER	susitikimas
 duonos	728	NOUN,OTHER	duona
@@ -5822,7 +5822,7 @@ mokyklas	690	NOUN,OTHER	mokykla
 organas	690	NOUN,OTHER
 kaimuose	690	NOUN,OTHER	kaimas
 baigta	690	OTHER	baigti
-nežinomas	690	OTHER	žinoti
+nežinomas	690	OTHER
 užaugo	690	OTHER
 intensyviai	689	OTHER
 deividas	689	PROPER_NOUN
@@ -6167,7 +6167,7 @@ būklė	651	NOUN,OTHER
 mantas	651	PROPER_NOUN
 randamas	651	VERB	rasti
 sūnumi	651	NOUN,OTHER	sūnus
-galimas	651	VERB	galėti
+galimas	651	VERB
 tikslais	651	OTHER
 pastaraisiais	651	OTHER
 simono	651	OTHER
@@ -6389,7 +6389,7 @@ puses	628	NOUN,OTHER	pusė
 rengiamas	628	OTHER	rengti
 žaidęs	628	VERB	žaisti
 pilkai	628	ADJECTIVE	pilkas
-rimtas	628	VERB,ADJECTIVE	rimti
+rimtas	628	VERB,ADJECTIVE
 nugalėtojais	627	OTHER
 žemas	627	ADJECTIVE
 skirtingus	627	ADJECTIVE	skirtingas
@@ -6540,7 +6540,7 @@ maršalo	611	OTHER
 aukštojoje	611	ADJECTIVE	aukštas
 išauga	611	OTHER	išaugti
 įtikinti	611	OTHER
-patenkintas	611	OTHER	patenkinti
+patenkintas	611	OTHER
 nuostolių	610	OTHER
 akmenimis	610	NOUN,OTHER	akmuo
 degimo	610	OTHER
@@ -6640,7 +6640,7 @@ išteka	599	VERB	ištekėti
 pavaizduota	599	OTHER	pavaizduoti
 įvykis	599	NOUN,OTHER
 atsakinga	599	ADJECTIVE	atsakingas
-žinomiausių	599	ADJECTIVE	žinoti
+žinomiausių	599	ADJECTIVE	žinomas
 individualios	599	OTHER
 matoma	599	OTHER	matyti
 kiniją	599	OTHER
@@ -6772,7 +6772,7 @@ pučiamųjų	585	OTHER
 apskaitos	585	OTHER
 kopija	585	NOUN,OTHER
 mažylis	585	OTHER
-keistas	585	VERB,ADJECTIVE	keisti
+keistas	585	VERB,ADJECTIVE
 pokalbio	585	NOUN,OTHER	pokalbis
 kražių	584	OTHER
 skaičiumi	584	NOUN,OTHER	skaityti
@@ -6838,7 +6838,7 @@ rūpesčių	578	OTHER
 išskirti	577	OTHER
 laikotarpiui	577	NOUN,OTHER	laikotarpis
 apsaugą	577	NOUN,OTHER	apsauga
-nepriklausomas	577	OTHER	priklausyti
+nepriklausomas	577	OTHER
 pavaizduoti	577	OTHER
 pijus	577	PROPER_NOUN
 techninis	577	ADJECTIVE
@@ -7151,7 +7151,7 @@ nosies	550	NOUN,OTHER	nosis
 žaidžiama	550	OTHER	žaisti
 kompozicijų	550	OTHER
 dėžės	550	NOUN,OTHER	dėžė
-rimtų	550	ADJECTIVE	rimti
+rimtų	550	ADJECTIVE	rimtas
 akivaizdoje	550	OTHER
 įsiveržė	549	OTHER
 fizika	549	NOUN,OTHER
@@ -7171,7 +7171,7 @@ afganistane	548	OTHER
 išsiuntė	548	OTHER
 pareigūnas	548	NOUN,OTHER
 įsigaliojo	548	OTHER
-papildomą	548	OTHER	papildyti
+papildomą	548	OTHER	papildomas
 javų	548	NOUN,OTHER	javas
 arka	548	NOUN,OTHER
 koncertą	548	NOUN,OTHER	koncertas
@@ -7200,7 +7200,7 @@ lietuvius	546	NOUN,OTHER	lietuvis
 vertimai	546	NOUN,OTHER	vertimas
 pagrindus	546	NOUN,OTHER	pagrindas
 menkai	546	ADJECTIVE	menkas
-užimtas	546	ADJECTIVE	užimti
+užimtas	546	ADJECTIVE
 astronomas	546	NOUN,OTHER
 ministerijoje	546	NOUN,OTHER	ministerija
 uždaviniai	546	NOUN,OTHER	uždavinys
@@ -7684,7 +7684,7 @@ vyskupai	510	NOUN,OTHER	vyskupas
 žiuri	510	OTHER
 smegenis	510	NOUN,OTHER	smegenys
 kokiam	510	ADJECTIVE	koks
-kaltas	510	NOUN,VERB,ADJECTIVE	kalti
+kaltas	510	NOUN,VERB,ADJECTIVE
 pusryčiai	510	NOUN,OTHER
 merginai	510	NOUN,OTHER	mergina
 išjungti	510	VERB
@@ -8055,7 +8055,7 @@ didžiajam	484	OTHER
 vertino	484	VERB	vertinti
 mechanizmas	484	NOUN,OTHER
 treniruočių	484	NOUN,OTHER	treniruotė
-rūpinasi	484	OTHER	rūpėti
+rūpinasi	484	OTHER	rūpintis
 medininkų	484	OTHER
 atgavus	484	OTHER
 urvas	484	NOUN,OTHER
@@ -8172,7 +8172,7 @@ krūmai	476	NOUN,OTHER	krūmas
 kroatijoje	476	OTHER
 kriterijus	476	NOUN,OTHER
 panaudojimo	476	OTHER
-laikantis	476	VERB	laikyti
+laikantis	476	VERB
 tarnyboje	476	NOUN,OTHER	tarnyba
 pereiti	476	VERB
 zonų	476	NOUN,OTHER	zona
@@ -8271,7 +8271,7 @@ baronas	471	NOUN,OTHER
 čikaga	471	OTHER
 olimpiados	471	OTHER
 pavieniui	471	OTHER
-rimta	471	ADJECTIVE	rimti
+rimta	471	ADJECTIVE	rimtas
 sukilimas	470	NOUN,OTHER
 dangus	470	NOUN,OTHER
 maiklas	470	OTHER
@@ -8288,7 +8288,7 @@ pardavimai	470	OTHER
 leistis	470	OTHER
 švarus	470	ADJECTIVE
 jogaila	469	PROPER_NOUN
-pagrįsta	469	OTHER	pagrįsti
+pagrįsta	469	OTHER	pagrįstas
 pajamas	469	NOUN,OTHER	pajamos
 palikuonių	469	OTHER
 išreikšti	469	OTHER
@@ -8420,7 +8420,7 @@ spėju	462	VERB	spėti
 tebėra	461	OTHER
 abėcėlės	461	NOUN,OTHER	abėcėlė
 kepenų	461	NOUN,OTHER	kepenys
-gimtoji	461	ADJECTIVE	gimti
+gimtoji	461	ADJECTIVE	gimtas
 pasirašytas	461	OTHER	pasirašyti
 respublikonų	461	OTHER
 ceremonijos	461	NOUN,OTHER	ceremonija
@@ -8430,7 +8430,7 @@ sidabrą	461	OTHER
 takelis	461	OTHER
 kenčia	461	VERB	kęsti
 perka	461	VERB	pirkti
-šilta	461	ADJECTIVE	šilti
+šilta	461	ADJECTIVE	šiltas
 ordinu	460	OTHER
 vakarinė	460	ADJECTIVE	vakarinis
 kurtis	460	OTHER
@@ -8540,7 +8540,7 @@ gotikos	454	OTHER
 ėjimas	454	OTHER
 takų	454	NOUN,OTHER	takas
 apskritimo	454	OTHER
-pažįstamas	454	OTHER	pažinti
+pažįstamas	454	OTHER
 laimėjimai	453	OTHER
 riboja	453	OTHER	riboti
 sąmonės	453	NOUN,OTHER	sąmonė
@@ -8642,7 +8642,7 @@ eigoje	447	OTHER
 nuosavybė	447	NOUN,OTHER
 fondai	447	NOUN,OTHER	fondas
 prahoje	447	OTHER
-naudotos	447	ADJECTIVE	naudoti
+naudotos	447	ADJECTIVE	naudotas
 butkus	447	PROPER_NOUN
 barboros	447	OTHER
 efektas	447	OTHER
@@ -9000,7 +9000,7 @@ močiutė	428	NOUN,OTHER
 intakas	427	OTHER
 aukščiausiasis	427	ADJECTIVE	aukštas
 antai	427	OTHER
-pagrįstas	427	OTHER	pagrįsti
+pagrįstas	427	OTHER
 grėsmė	427	OTHER
 naujoje	427	ADJECTIVE	naujas
 ruožo	427	OTHER
@@ -9127,7 +9127,7 @@ gyvenvietę	421	NOUN,OTHER	gyvenvietė
 tyrinėtojas	421	OTHER
 audiniai	421	NOUN,OTHER	audinys
 evoliucijos	421	NOUN,OTHER	evoliucija
-nemokamai	421	ADJECTIVE	mokėti
+nemokamai	421	ADJECTIVE	nemokamas
 ūkiniai	421	ADJECTIVE	ūkinis
 draugijų	421	OTHER
 aštuonis	421	OTHER	aštuoni
@@ -9253,7 +9253,7 @@ ketino	416	VERB	ketinti
 trečiadienį	416	NOUN,OTHER	trečiadienis
 verslininkai	416	NOUN,OTHER	verslininkas
 gretimų	416	OTHER
-prasta	416	ADJECTIVE	prasti
+prasta	416	ADJECTIVE	prastas
 vaikšto	416	OTHER
 hipotezė	415	OTHER
 antis	415	NOUN,OTHER
@@ -9520,7 +9520,7 @@ tiktų	404	OTHER	tikti
 meta	404	VERB	mesti
 kapai	403	NOUN,OTHER	kapas
 alfredas	403	PROPER_NOUN
-prastai	403	ADJECTIVE	prasti
+prastai	403	ADJECTIVE	prastas
 įteikė	403	OTHER	įteikti
 reitingų	403	NOUN,OTHER	reitingas
 palydovai	403	NOUN,OTHER	palydovas
@@ -9586,7 +9586,7 @@ bendravo	401	VERB	bendrauti
 finalinį	401	ADJECTIVE	finalinis
 žmonija	401	OTHER
 tuose	401	OTHER
-rimtą	401	ADJECTIVE	rimti
+rimtą	401	ADJECTIVE	rimtas
 indoeuropiečių	400	OTHER
 vabzdžiai	400	NOUN,OTHER	vabzdys
 raidą	400	OTHER
@@ -9725,7 +9725,7 @@ penkiasdešimt	395	OTHER
 sriubos	395	NOUN,OTHER	sriuba
 tokiame	395	ADJECTIVE	toks
 paprašyti	395	OTHER
-keistai	395	ADJECTIVE	keisti
+keistai	395	ADJECTIVE	keistas
 eurovizijoje	394	OTHER
 germanų	394	OTHER
 apeigos	394	OTHER
@@ -9764,7 +9764,7 @@ laisvalaikio	393	NOUN,OTHER	laisvalaikis
 didžiulį	393	ADJECTIVE	didžiulis
 elenos	393	OTHER
 galai	393	NOUN,OTHER	galas
-prastos	393	ADJECTIVE	prasti
+prastos	393	ADJECTIVE	prastas
 tvarkyti	393	OTHER
 ansamblį	393	OTHER
 mgb	393	OTHER
@@ -9772,7 +9772,7 @@ kolegijoje	393	OTHER
 derėtis	393	OTHER
 linkme	393	OTHER
 dviese	393	OTHER
-netinkamas	393	OTHER	tikti
+netinkamas	393	OTHER
 našta	393	OTHER
 apsipirkti	393	VERB
 negalėčiau	393	VERB	galėti
@@ -10213,7 +10213,7 @@ ragino	374	OTHER
 tiesti	374	VERB
 eugenija	374	PROPER_NOUN
 panašų	374	ADJECTIVE	panašus
-miręs	374	VERB	mirti
+miręs	374	VERB
 vokiškos	374	ADJECTIVE	vokiškas
 naminių	374	OTHER	naminis
 korporacija	374	NOUN,OTHER
@@ -10247,7 +10247,7 @@ sugrįžimas	373	OTHER
 taške	373	NOUN,OTHER	taškas
 istorikė	373	NOUN,OTHER	istorikas
 susirgo	373	OTHER
-gimtojo	373	ADJECTIVE	gimti
+gimtojo	373	ADJECTIVE	gimtas
 pedagoginio	372	ADJECTIVE	pedagoginis
 traukiniai	372	NOUN,OTHER	traukinys
 taptų	372	OTHER	tapti
@@ -10317,7 +10317,7 @@ gimsta	370	VERB	gimti
 administracinė	370	ADJECTIVE	administracinis
 administracinį	370	ADJECTIVE	administracinis
 pasiekimų	370	OTHER
-gimtosios	370	ADJECTIVE	gimti
+gimtosios	370	ADJECTIVE	gimtas
 išimtis	370	NOUN,OTHER
 praranda	370	VERB	prarasti
 mažina	370	VERB	mažinti
@@ -10349,7 +10349,7 @@ suskirstytas	369	OTHER
 akmenis	369	NOUN,OTHER	akmuo
 galą	369	NOUN,OTHER	galas
 skulptūromis	369	NOUN,OTHER	skulptūra
-neįprasta	369	ADJECTIVE	įprasti
+neįprasta	369	ADJECTIVE	neįprastas
 burnoje	369	NOUN,OTHER	burna
 nagus	369	NOUN,OTHER	nagas
 vaivadijos	368	NOUN,OTHER	vaivadija
@@ -10572,12 +10572,12 @@ failų	360	NOUN,OTHER	failas
 registracijos	360	OTHER
 lavos	360	OTHER
 mokestis	360	NOUN,OTHER
-valgomas	360	VERB,ADJECTIVE	valgyti
+valgomas	360	VERB,ADJECTIVE
 rinkinyje	360	NOUN,OTHER	rinkinys
 adomaitis	360	OTHER
 pratęsimo	360	OTHER
 pasukti	360	OTHER
-prastas	360	VERB,ADJECTIVE	prasti
+prastas	360	VERB,ADJECTIVE
 geresni	360	ADJECTIVE	geras
 vonia	360	NOUN,OTHER
 pasauliniam	359	ADJECTIVE	pasaulinis
@@ -10590,7 +10590,7 @@ erą	359	OTHER
 pareigybė	359	OTHER
 okupacija	359	OTHER
 skirtingo	359	ADJECTIVE	skirtingas
-įprastas	359	OTHER	įprasti
+įprastas	359	OTHER
 elektroninė	359	ADJECTIVE	elektroninis
 franko	359	OTHER
 išorinių	359	ADJECTIVE	išorinis
@@ -11015,7 +11015,7 @@ plokštelė	344	OTHER
 padėjėju	344	OTHER
 universitetu	344	NOUN,OTHER	universitetas
 baltą	344	NOUN,ADJECTIVE	balta
-mirusieji	344	OTHER	mirti
+mirusieji	344	OTHER	miręs
 jamaikos	344	OTHER
 dėsto	344	VERB	dėstyti
 šovinius	344	OTHER
@@ -11248,7 +11248,7 @@ apginti	336	OTHER
 vienuolio	336	NOUN,OTHER	vienuolis
 pramintas	336	OTHER
 meistriškumo	336	OTHER
-papildomus	336	OTHER	papildyti
+papildomus	336	OTHER	papildomas
 trisdešimt	336	OTHER
 visuotinis	336	OTHER
 kavalerija	336	OTHER
@@ -11722,7 +11722,7 @@ pavarde	320	NOUN,OTHER	pavardė
 stakliškių	320	OTHER
 spektaklį	320	OTHER
 įrodymus	320	OTHER
-pažįstami	320	OTHER	pažinti
+pažįstami	320	OTHER	pažįstamas
 norisi	320	OTHER
 polių	319	OTHER
 albanijoje	319	OTHER
@@ -11921,7 +11921,7 @@ miesteliu	314	NOUN,OTHER	miestelis
 surinktus	314	OTHER	surinkti
 būtu	314	OTHER	būti
 prieiti	314	OTHER
-mylimas	314	VERB	mylėti
+mylimas	314	VERB
 ekologijos	313	NOUN,OTHER	ekologija
 tikrovės	313	OTHER
 dvarus	313	NOUN,OTHER	dvaras
@@ -12131,12 +12131,12 @@ olympiakos	307	OTHER
 pratybos	307	OTHER
 restoraną	307	NOUN,OTHER	restoranas
 pasiruošusi	307	OTHER	pasiruošti
-keistą	307	ADJECTIVE	keisti
+keistą	307	ADJECTIVE	keistas
 suteiks	307	OTHER	suteikti
 neįtikėtinai	307	OTHER
 neduoda	307	OTHER	duoti
 skambučių	307	OTHER
-patenkinta	307	OTHER	patenkinti
+patenkinta	307	OTHER	patenkintas
 sinagogos	306	NOUN,OTHER	sinagoga
 tautoms	306	NOUN,OTHER	tauta
 etika	306	OTHER
@@ -12337,7 +12337,7 @@ gamtininkas	301	OTHER
 marilyn	301	OTHER
 rungtyniauti	301	OTHER
 važiuoklė	301	NOUN,OTHER
-patikimas	301	OTHER	patikėti
+patikimas	301	OTHER
 šviečia	301	VERB	šviesti
 pyktį	301	NOUN,OTHER	pyktis
 tualetas	301	NOUN,OTHER
@@ -13568,7 +13568,7 @@ giedojo	268	VERB	giedoti
 pramoninis	268	OTHER
 organizuojami	268	OTHER	organizuoti
 nusikaltimas	268	NOUN,OTHER
-nugalėtojo	268	OTHER	nugalėti
+nugalėtojo	268	OTHER	nugalėtas
 dvigubo	268	OTHER
 baltu	268	ADJECTIVE	baltas
 mažuma	268	OTHER
@@ -13682,7 +13682,7 @@ oficialūs	266	OTHER	oficialus
 pasekmių	266	OTHER
 suvokti	266	VERB
 tyrėjai	266	OTHER
-gimtajame	266	ADJECTIVE	gimti
+gimtajame	266	ADJECTIVE	gimtas
 naujakurių	266	OTHER
 mišri	266	OTHER
 kanceliarijos	266	NOUN,OTHER	kanceliarija
@@ -13742,7 +13742,7 @@ hormonų	265	OTHER
 durpės	265	OTHER
 pardavinėti	265	OTHER
 pelenų	265	NOUN,OTHER	pelenai
-gimtasis	265	ADJECTIVE	gimti
+gimtasis	265	ADJECTIVE	gimtas
 kolektyvų	265	NOUN,OTHER	kolektyvas
 šokėjai	265	NOUN,OTHER	šokėjas
 tvartas	265	NOUN,OTHER
@@ -14032,7 +14032,7 @@ vokalinių	258	OTHER
 sunkų	258	ADJECTIVE	sunkus
 drąsus	258	ADJECTIVE
 sugrįš	258	OTHER
-pažįstama	258	OTHER	pažinti
+pažįstama	258	OTHER	pažįstamas
 teisus	258	VERB,ADJECTIVE	teisti
 kažkokių	258	OTHER
 nustebinti	258	OTHER
@@ -14089,7 +14089,7 @@ rungties	256	OTHER
 karvelis	256	NOUN,OTHER
 mišrus	256	OTHER
 higienos	256	OTHER
-nemokamas	256	ADJECTIVE	mokėti
+nemokamas	256	ADJECTIVE
 pasipriešino	256	OTHER
 spartos	256	OTHER
 statybinės	256	ADJECTIVE	statybinis
@@ -14523,7 +14523,7 @@ biržiška	247	OTHER
 komitetų	247	NOUN,OTHER	komitetas
 ministrą	247	NOUN,OTHER	ministras
 finansavimą	247	OTHER
-šiltas	247	VERB,ADJECTIVE	šilti
+šiltas	247	VERB,ADJECTIVE
 apskrityse	247	NOUN,OTHER	apskritis
 sapnų	247	NOUN,OTHER	sapnas
 savivalda	247	NOUN,OTHER
@@ -14565,7 +14565,7 @@ ritmą	247	OTHER
 kalbotyros	246	NOUN,OTHER	kalbotyra
 ištikimybę	246	OTHER
 prieaugis	246	OTHER
-ribotas	246	OTHER	riboti
+ribotas	246	OTHER
 rengiama	246	OTHER	rengti
 sunkių	246	ADJECTIVE	sunkus
 kolektyvai	246	NOUN,OTHER	kolektyvas
@@ -14627,7 +14627,7 @@ subjektas	245	NOUN,OTHER
 žuvusiųjų	245	OTHER
 įrenginio	245	NOUN,OTHER	įrenginys
 diskų	245	NOUN,OTHER	diskas
-įprastų	245	OTHER	įprasti
+įprastų	245	OTHER	įprastas
 paveikslu	245	NOUN,OTHER	paveikslas
 kavinė	245	NOUN,OTHER
 teigdamas	245	VERB	teigti
@@ -14822,7 +14822,7 @@ sutinkame	242	VERB	sutikti
 šituo	242	OTHER
 tapdamas	241	VERB	tapti
 archeologija	241	NOUN,OTHER
-mirusiojo	241	OTHER	mirti
+mirusiojo	241	OTHER	miręs
 išvada	241	NOUN,OTHER
 veiksmams	241	NOUN,OTHER	veiksmas
 vadinamąją	241	OTHER
@@ -14953,7 +14953,7 @@ bėgiai	239	NOUN,OTHER	bėgis
 klebonijos	239	OTHER
 nemakščių	239	OTHER
 stendas	239	OTHER
-keistų	239	ADJECTIVE	keisti
+keistų	239	ADJECTIVE	keistas
 maišelį	239	OTHER
 šaldytuve	239	NOUN,OTHER	šaldytuvas
 atšaka	238	OTHER
@@ -15268,7 +15268,7 @@ originalios	233	OTHER	originalus
 aukštesnio	233	ADJECTIVE	aukštas
 leidėjų	233	OTHER
 vingiuoja	233	OTHER	vingiuoti
-naudotų	233	ADJECTIVE	naudoti
+naudotų	233	ADJECTIVE	naudotas
 pasaulinę	233	ADJECTIVE	pasaulinis
 kalnais	233	NOUN,OTHER	kalnas
 paskutiniųjų	233	OTHER
@@ -15298,8 +15298,8 @@ važinėja	233	VERB	važinėti
 ateidavo	233	OTHER	ateiti
 savi	233	OTHER
 vištiena	233	NOUN,OTHER
-girtas	233	VERB,ADJECTIVE	girti
-kalta	233	VERB,ADJECTIVE	kalti
+girtas	233	VERB,ADJECTIVE
+kalta	233	VERB,ADJECTIVE	kaltas
 krūvą	233	NOUN,OTHER	krūva
 linksmai	233	ADJECTIVE	linksmas
 žiūrėk	233	OTHER
@@ -15541,7 +15541,7 @@ miunchene	228	OTHER
 peterburgas	228	OTHER
 vienodas	228	OTHER
 prospektas	228	NOUN,OTHER
-įprastos	228	OTHER	įprasti
+įprastos	228	OTHER	įprastas
 gilumoje	228	OTHER
 nurodytas	228	VERB	nurodyti
 forumo	228	OTHER
@@ -15577,7 +15577,7 @@ tyrimui	228	OTHER
 verda	228	VERB	virti
 valgė	228	VERB	valgyti
 ištarti	228	VERB
-šiltai	228	ADJECTIVE	šilti
+šiltai	228	ADJECTIVE	šiltas
 ignoruoti	228	OTHER
 galvose	228	NOUN,OTHER	galva
 palikime	228	NOUN,OTHER	palikimas
@@ -15590,7 +15590,7 @@ reakciją	227	OTHER
 projektu	227	NOUN,OTHER	projektas
 pragyvenimo	227	OTHER
 demokratiją	227	NOUN,OTHER	demokratija
-mirusiuosius	227	OTHER	mirti
+mirusiuosius	227	OTHER	miręs
 futbole	227	NOUN,OTHER	futbolas
 išplatino	227	OTHER
 krišnos	227	OTHER
@@ -15760,7 +15760,7 @@ daniją	224	OTHER
 dėsniai	224	NOUN,OTHER	dėsnis
 riboto	224	OTHER	riboti
 apriboti	224	OTHER
-gimtąją	224	ADJECTIVE	gimti
+gimtąją	224	ADJECTIVE	gimtas
 objektais	224	NOUN,OTHER	objektas
 pažymėtina	224	OTHER
 pirminį	224	ADJECTIVE	pirminis
@@ -15892,7 +15892,7 @@ sienose	222	NOUN,OTHER	siena
 puošė	222	VERB	puošti
 inžinerinio	222	ADJECTIVE	inžinerinis
 nepasisekė	222	OTHER
-nekaltas	222	OTHER	kalti
+nekaltas	222	OTHER
 pasirengusi	222	OTHER
 užtektų	222	OTHER	užtekti
 gražius	222	ADJECTIVE	gražus
@@ -15973,7 +15973,7 @@ užuolaidų	221	NOUN,OTHER	užuolaida
 švenčiame	221	VERB	švęsti
 ugnikalnis	220	NOUN,OTHER
 ėjimų	220	OTHER
-apibrėžtas	220	OTHER	apibrėžti
+apibrėžtas	220	OTHER
 kuršiai	220	OTHER
 turintį	220	OTHER	turėti
 kirvis	220	NOUN,OTHER
@@ -16226,7 +16226,7 @@ ilsisi	216	OTHER
 radiacijos	216	OTHER
 pelė	216	NOUN,OTHER
 kolonijoje	216	NOUN,OTHER	kolonija
-atitinkamas	216	OTHER	atitikti
+atitinkamas	216	OTHER
 populiariausi	216	ADJECTIVE	populiarus
 tikromis	216	ADJECTIVE	tikras
 kursuoja	216	OTHER
@@ -16826,7 +16826,7 @@ paliekant	207	VERB	palikti
 gulbė	207	NOUN,OTHER
 originalų	207	NOUN,OTHER	originalas
 sankirtos	207	OTHER
-įprasto	207	OTHER	įprasti
+įprasto	207	OTHER	įprastas
 baltaisiais	207	ADJECTIVE	baltas
 pėstininkas	207	NOUN,OTHER
 tekdavo	207	OTHER	tekti
@@ -16920,7 +16920,7 @@ pabėga	206	OTHER
 žalčių	206	NOUN,OTHER	žaltys
 atvykimo	206	OTHER
 penkiolikos	206	OTHER
-gimtąjį	206	ADJECTIVE	gimti
+gimtąjį	206	ADJECTIVE	gimtas
 palaikus	206	OTHER
 alovės	206	OTHER
 pastatymas	206	OTHER
@@ -17125,7 +17125,7 @@ konferencijas	203	OTHER
 kaukė	203	NOUN,VERB
 solinę	203	OTHER
 ilgesnės	203	ADJECTIVE	ilgas
-gimtojoje	203	ADJECTIVE	gimti
+gimtojoje	203	ADJECTIVE	gimtas
 kalibras	203	OTHER
 kolūkių	203	NOUN,OTHER	kolūkis
 viaduko	203	OTHER
@@ -17425,7 +17425,7 @@ rezultatais	198	NOUN,OTHER	rezultatas
 giminę	198	NOUN,OTHER	giminė
 josifas	198	OTHER
 mišinį	198	OTHER
-gimtąja	198	ADJECTIVE	gimti
+gimtąja	198	ADJECTIVE	gimtas
 sausros	198	OTHER
 tuometiniame	198	OTHER	tuometinis
 lėčiau	198	OTHER
@@ -18063,7 +18063,7 @@ kojinių	191	NOUN,OTHER	kojinė
 širdžių	191	NOUN,OTHER	širdis
 vaistą	191	NOUN,OTHER	vaistas
 laidus	191	OTHER
-keisto	191	ADJECTIVE	keisti
+keisto	191	ADJECTIVE	keistas
 žinotų	191	OTHER	žinoti
 studijinis	190	OTHER
 moteriškosios	190	ADJECTIVE	moteriškas
@@ -18092,7 +18092,7 @@ muitų	190	NOUN,OTHER	muitas
 išdžiūsta	190	OTHER
 daugėjo	190	OTHER
 kariniuose	190	ADJECTIVE	karinis
-neįprastai	190	ADJECTIVE	įprasti
+neįprastai	190	ADJECTIVE	neįprastas
 sumokėjo	190	OTHER
 kompozitoriumi	190	NOUN,OTHER	kompozitorius
 plotuose	190	NOUN,OTHER	plotas
@@ -19142,7 +19142,7 @@ ufc	178	OTHER
 kopūstų	178	NOUN,OTHER	kopūstas
 šeimininką	178	NOUN,OTHER	šeimininkas
 įvyktų	178	OTHER	įvykti
-pavargęs	178	VERB,ADJECTIVE	pavargti
+pavargęs	178	VERB,ADJECTIVE
 seniūnaitija	177	OTHER
 kitados	177	OTHER
 andų	177	OTHER
@@ -19186,7 +19186,7 @@ kviečiami	177	OTHER	kviesti
 prieskoniai	177	OTHER
 riterius	177	OTHER
 kūrybinių	177	ADJECTIVE	kūrybinis
-įprastą	177	OTHER	įprasti
+įprastą	177	OTHER	įprastas
 mafija	177	NOUN,OTHER
 mėlynasis	177	OTHER
 bokštus	177	NOUN,OTHER	bokštas
@@ -19563,7 +19563,7 @@ laurinavičius	173	OTHER
 hornets	173	OTHER
 specialiojo	173	ADJECTIVE	specialus
 gerbiamas	173	OTHER	gerbti
-kaltu	173	NOUN,ADJECTIVE	kalti
+kaltu	173	NOUN,ADJECTIVE	kaltas
 carui	173	NOUN,OTHER	caras
 tereza	173	OTHER
 vadovėlius	173	NOUN,OTHER	vadovėlis
@@ -19788,7 +19788,7 @@ veidrodyje	171	NOUN,OTHER	veidrodis
 valio	171	OTHER
 tinkamiausias	171	OTHER
 pasielgė	171	OTHER	pasielgti
-pažįstamų	171	OTHER	pažinti
+pažįstamų	171	OTHER	pažįstamas
 sutapimas	171	OTHER
 džiaugsmu	171	NOUN,OTHER	džiaugsmas
 stebina	171	OTHER
@@ -20127,7 +20127,7 @@ susieta	167	OTHER	susieti
 susisiekimą	167	OTHER
 turistus	167	OTHER
 parų	167	OTHER
-kaltinamas	167	VERB	kaltinti
+kaltinamas	167	VERB
 bartas	167	VERB,PROPER_NOUN	barti
 šokį	167	NOUN,OTHER	šokis
 modernių	167	OTHER	modernus
@@ -20162,7 +20162,7 @@ jaunesnioji	167	ADJECTIVE	jaunas
 gamybinis	167	ADJECTIVE
 sviestas	167	NOUN,OTHER
 klubais	167	NOUN,OTHER	klubas
-naudotą	167	ADJECTIVE	naudoti
+naudotą	167	ADJECTIVE	naudotas
 viršyti	167	OTHER
 pajudėjo	167	OTHER
 vizualinio	167	OTHER
@@ -20461,7 +20461,7 @@ aikšte	164	NOUN,OTHER	aikštė
 bulgariją	164	OTHER
 būgnais	164	OTHER
 eilutė	164	NOUN,OTHER
-stebėtojo	164	OTHER	stebėti
+stebėtojo	164	OTHER	stebėtas
 dalyvaudamas	164	VERB	dalyvauti
 penkiems	164	OTHER	penki
 justicijos	164	OTHER
@@ -20788,7 +20788,7 @@ treniruotę	161	NOUN,OTHER	treniruotė
 virs	161	OTHER	virsti
 atsargūs	161	OTHER
 nieką	161	NOUN,OTHER	niekas
-šilčiau	161	ADJECTIVE	šilti
+šilčiau	161	ADJECTIVE	šiltas
 ng	160	OTHER
 mušamieji	160	OTHER
 apsakymai	160	OTHER
@@ -20920,7 +20920,7 @@ apimti	159	OTHER
 mokinio	159	NOUN,OTHER	mokinys
 pasakojimus	159	NOUN,OTHER	pasakojimas
 apdoroti	159	OTHER
-nugalėtas	159	VERB	nugalėti
+nugalėtas	159	VERB
 prasidėjusi	159	OTHER
 kovinė	159	OTHER
 finansinis	159	ADJECTIVE
@@ -20990,7 +20990,7 @@ marcinkevičiaus	159	OTHER
 premjeros	159	NOUN,OTHER	premjera
 vidurinei	159	ADJECTIVE	vidurinis
 čepkelių	159	OTHER
-neįprastas	159	ADJECTIVE	įprasti
+neįprastas	159	ADJECTIVE
 tvirtinamas	159	VERB	tvirtinti
 joga	159	OTHER
 statybininkai	159	NOUN,OTHER	statybininkas
@@ -21186,7 +21186,7 @@ kurs	157	OTHER	kurti
 skambino	157	VERB	skambinti
 apsauginį	157	OTHER	apsauginis
 nupjauti	157	OTHER
-pažįstamą	157	OTHER	pažinti
+pažįstamą	157	OTHER	pažįstamas
 nekenčia	157	VERB	nekęsti
 garbingai	157	ADJECTIVE	garbingas
 pasveikti	157	OTHER
@@ -21630,7 +21630,7 @@ sinodo	153	OTHER
 lola	153	OTHER
 nuggets	153	OTHER
 smūgius	153	NOUN,OTHER	smūgis
-nematomas	153	OTHER	matyti
+nematomas	153	OTHER
 pedagogo	153	OTHER
 pavojuje	153	NOUN,OTHER	pavojus
 priešu	153	NOUN,OTHER	priešas
@@ -21766,7 +21766,7 @@ audrą	152	NOUN,OTHER	audra
 mv	152	OTHER
 sūduvą	152	OTHER
 suspaudimo	152	OTHER
-rimto	152	ADJECTIVE	rimti
+rimto	152	ADJECTIVE	rimtas
 monografiją	152	OTHER
 apsakymą	152	OTHER
 barzdų	152	NOUN,OTHER	barzda
@@ -21774,7 +21774,7 @@ vainikuoja	152	OTHER
 slidininkai	152	OTHER
 užsiėmimų	152	OTHER
 piešia	152	VERB	piešti
-neįprasto	152	ADJECTIVE	įprasti
+neįprasto	152	ADJECTIVE	neįprastas
 sapną	152	NOUN,OTHER	sapnas
 banditų	152	OTHER
 nukelti	152	OTHER
@@ -21988,7 +21988,7 @@ gaižiūnų	150	OTHER
 topas	150	OTHER
 snaiperiai	150	OTHER
 verkė	150	VERB	verkti
-mylimasis	150	OTHER	mylėti
+mylimasis	150	OTHER	mylimas
 puikia	150	ADJECTIVE	puikus
 sukosi	150	OTHER	suktis
 namelyje	150	OTHER
@@ -22257,7 +22257,7 @@ normanai	147	OTHER
 diskusijas	147	OTHER
 didelėse	147	ADJECTIVE	didelis
 ronaldo	147	OTHER
-atsaką	147	OTHER	atsakyti
+atsaką	147	OTHER	atsakantis
 klasėms	147	NOUN,OTHER	klasė
 miuziklo	147	OTHER
 valgiai	147	OTHER
@@ -22330,7 +22330,7 @@ kareivio	147	NOUN,OTHER	kareivis
 vienvietis	147	OTHER
 dešinėn	147	OTHER
 židinį	147	OTHER
-nemokami	147	ADJECTIVE	mokėti
+nemokami	147	ADJECTIVE	nemokamas
 planui	147	NOUN,OTHER	planas
 pasaulius	147	NOUN,OTHER	pasaulis
 viešbučiuose	147	NOUN,OTHER	viešbutis
@@ -22740,7 +22740,7 @@ parašytą	143	OTHER	parašyti
 apyvokos	143	OTHER
 sabonis	143	PROPER_NOUN
 poreikio	143	OTHER
-šiltos	143	ADJECTIVE	šilti
+šiltos	143	ADJECTIVE	šiltas
 pavojingos	143	ADJECTIVE	pavojingas
 dešinįjį	143	OTHER
 rolę	143	OTHER
@@ -23001,7 +23001,7 @@ minutė	142	NOUN,OTHER
 sužavėti	142	OTHER
 ramios	142	ADJECTIVE	ramus
 netekties	142	OTHER
-keistos	142	ADJECTIVE	keisti
+keistos	142	ADJECTIVE	keistas
 kepa	142	VERB	kepti
 pasirinkimų	142	OTHER
 auskarai	142	NOUN,OTHER	auskaras
@@ -23090,7 +23090,7 @@ naujovė	141	OTHER
 trikampiu	141	NOUN,OTHER	trikampis
 darbinio	141	OTHER
 šieno	141	NOUN,OTHER	šienas
-prasto	141	ADJECTIVE	prasti
+prasto	141	ADJECTIVE	prastas
 apsauginė	141	OTHER	apsauginis
 kenkėjų	141	OTHER
 obelis	141	NOUN,OTHER
@@ -23527,7 +23527,7 @@ perrinktas	137	OTHER
 litauen	137	OTHER
 crvena	137	OTHER
 babtų	137	OTHER
-valgomasis	137	ADJECTIVE	valgyti
+valgomasis	137	ADJECTIVE	valgomas
 atvaizdą	137	NOUN,OTHER	atvaizdas
 seinuose	137	OTHER
 ekspoziciją	137	OTHER
@@ -23665,7 +23665,7 @@ klasikinėje	136	OTHER	klasikinis
 prisikėlimas	136	NOUN,OTHER
 japoniškai	136	ADJECTIVE	japoniškas
 praradimo	136	OTHER
-žinomiausia	136	ADJECTIVE	žinoti
+žinomiausia	136	ADJECTIVE	žinomas
 esbo	136	OTHER
 analogiškai	136	OTHER	analogiškas
 kompiuteriui	136	NOUN,OTHER	kompiuteris
@@ -23850,7 +23850,7 @@ gruziją	135	OTHER
 rinkevičius	135	OTHER
 priklausiusių	135	OTHER	priklausyti
 vertėjų	135	OTHER
-nemokamą	135	ADJECTIVE	mokėti
+nemokamą	135	ADJECTIVE	nemokamas
 ikonų	135	NOUN,OTHER	ikona
 susidedanti	135	OTHER
 dalina	135	VERB	dalinti
@@ -24649,7 +24649,7 @@ gyvenamą	130	OTHER	gyventi
 diduomenės	130	OTHER
 pso	130	OTHER
 stanislovą	130	OTHER
-nemokama	130	ADJECTIVE	mokėti
+nemokama	130	ADJECTIVE	nemokamas
 alpes	130	OTHER
 šerdis	130	OTHER
 brazausko	130	OTHER
@@ -24719,7 +24719,7 @@ vakarėliuose	130	NOUN,OTHER	vakarėlis
 klostosi	130	OTHER
 gražiu	130	ADJECTIVE	gražus
 šokinėti	130	OTHER
-rimčiau	130	ADJECTIVE	rimti
+rimčiau	130	ADJECTIVE	rimtas
 gerėja	130	OTHER
 svetimus	130	ADJECTIVE	svetimas
 nusivylimas	130	OTHER
@@ -25274,7 +25274,7 @@ vietnamą	126	OTHER
 butelius	126	NOUN,OTHER	butelis
 och	126	OTHER
 fono	126	OTHER
-prastų	126	ADJECTIVE	prasti
+prastų	126	ADJECTIVE	prastas
 girdimas	126	VERB	girdėti
 nutraukus	126	OTHER
 sultimis	126	OTHER
@@ -25397,7 +25397,7 @@ arabiškai	125	ADJECTIVE	arabiškas
 strėlėmis	125	OTHER
 čerčilis	125	OTHER
 vaidmenyje	125	NOUN,OTHER	vaidmuo
-valgomoji	125	ADJECTIVE	valgyti
+valgomoji	125	ADJECTIVE	valgomas
 žąsis	125	NOUN,OTHER
 milicija	125	OTHER
 karteris	125	OTHER
@@ -25598,7 +25598,7 @@ obligacijų	124	OTHER
 gražiausios	124	ADJECTIVE	gražus
 mėgaujasi	124	OTHER	mėgautis
 patrulių	124	OTHER
-šiltą	124	ADJECTIVE	šilti
+šiltą	124	ADJECTIVE	šiltas
 fejerverkų	124	OTHER
 įsivaizduoja	124	OTHER	įsivaizduoti
 stalu	124	NOUN,OTHER	stalas
@@ -25899,7 +25899,7 @@ daugiamandatėje	122	OTHER
 pareiškia	122	OTHER
 pasagos	122	OTHER
 kirčiavimo	122	OTHER
-pagrįstą	122	OTHER	pagrįsti
+pagrįstą	122	OTHER	pagrįstas
 ąžuolynas	122	NOUN,OTHER
 pervežimo	122	OTHER
 pasitaikydavo	122	OTHER	pasitaikyti
@@ -26207,7 +26207,7 @@ kalbinių	120	OTHER	kalbinis
 stebėtojai	120	OTHER
 faktais	120	NOUN,OTHER	faktas
 elektromagnetinės	120	OTHER
-pakankamas	120	OTHER	pakakti
+pakankamas	120	OTHER
 politiniams	120	ADJECTIVE	politinis
 čechovo	120	OTHER
 specialiomis	120	ADJECTIVE	specialus
@@ -26462,7 +26462,7 @@ netrukdytų	119	OTHER	trukdyti
 įleisti	119	OTHER
 nepastebimai	119	OTHER	pastebėti
 lankymo	119	OTHER
-šoką	119	OTHER	šokti
+šoką	119	OTHER	šokantis
 trikdo	119	OTHER
 išmintingas	119	OTHER
 vogti	119	VERB
@@ -26697,7 +26697,7 @@ tiesioginiu	117	OTHER	tiesioginis
 aplinkiniais	117	OTHER
 ankstyvąją	117	OTHER
 vėjui	117	NOUN,OTHER	vėjas
-pagrįstos	117	OTHER	pagrįsti
+pagrįstos	117	OTHER	pagrįstas
 kasmetinės	117	OTHER	kasmetinis
 premijas	117	OTHER
 manas	117	OTHER
@@ -26847,7 +26847,7 @@ vadovėliai	116	NOUN,OTHER	vadovėlis
 praktinė	116	ADJECTIVE	praktinis
 tomu	116	OTHER
 priešistorės	116	OTHER
-papildomais	116	OTHER	papildyti
+papildomais	116	OTHER	papildomas
 šaudė	116	OTHER
 etnines	116	ADJECTIVE	etninis
 mitus	116	NOUN,VERB	mitas
@@ -27526,7 +27526,7 @@ malūne	114	NOUN,OTHER	malūnas
 pulkus	114	NOUN,OTHER	pulkas
 dekanate	114	OTHER
 neketino	114	OTHER	ketinti
-rimtus	114	ADJECTIVE	rimti
+rimtus	114	ADJECTIVE	rimtas
 šviežiai	114	ADJECTIVE	šviežias
 sugadino	114	OTHER
 semestrą	114	NOUN,OTHER	semestras
@@ -27719,7 +27719,7 @@ pažvelk	113	VERB
 priėjau	113	VERB	prieiti
 sugebi	113	VERB	sugebėti
 važiuojate	113	VERB	važiuoti
-žadą	113	NOUN,VERB,OTHER	žadėti
+žadą	113	NOUN,VERB,OTHER	žadantis
 žaisime	113	VERB	žaisti
 žinotumėte	113	VERB	žinoti
 flashscore	112	OTHER
@@ -27878,7 +27878,7 @@ keletos	112	OTHER
 siunta	112	OTHER
 puokštę	112	NOUN,OTHER	puokštė
 bėgte	112	VERB	bėgti
-keisčiausia	112	ADJECTIVE	keisti
+keisčiausia	112	ADJECTIVE	keistas
 puikiau	112	ADJECTIVE	puikus
 habsburgų	111	OTHER
 hidroelektrinės	111	OTHER
@@ -27889,7 +27889,7 @@ alkos	111	OTHER
 pamiškėse	111	OTHER
 pol	111	OTHER
 lrs	111	OTHER
-žinomiausi	111	ADJECTIVE	žinoti
+žinomiausi	111	ADJECTIVE	žinomas
 puslaidininkių	111	OTHER
 dvaru	111	NOUN,OTHER	dvaras
 klasifikuoti	111	OTHER
@@ -28850,7 +28850,7 @@ vienerios	107	OTHER
 teisėkūros	107	OTHER
 iškeitė	107	OTHER
 sekančius	107	OTHER
-mylimoji	107	OTHER	mylėti
+mylimoji	107	OTHER	mylimas
 prabangių	107	OTHER
 metmenys	107	OTHER
 brigadą	107	OTHER
@@ -29047,7 +29047,7 @@ eurobasket	106	OTHER
 gamyklai	106	NOUN,OTHER	gamykla
 zara	106	OTHER
 amc	106	OTHER
-užsiėmęs	106	VERB,ADJECTIVE	užsiimti
+užsiėmęs	106	VERB,ADJECTIVE
 pase	106	NOUN,OTHER	pasas
 gerbiama	106	OTHER	gerbti
 rojuje	106	OTHER
@@ -29086,7 +29086,7 @@ teisingame	106	ADJECTIVE	teisingas
 teisingiau	106	ADJECTIVE	teisingas
 teisingiausia	106	ADJECTIVE	teisingas
 teisūs	106	ADJECTIVE	teisti
-valgomajame	106	ADJECTIVE	valgyti
+valgomajame	106	ADJECTIVE	valgomas
 poryt	106	OTHER
 mali	106	VERB	malti
 apgailėtina	106	ADJECTIVE	apgailėtinas
@@ -29466,7 +29466,7 @@ sužavėtas	104	OTHER
 laumių	104	OTHER
 puoštos	104	OTHER	puošti
 akcininkai	104	NOUN,OTHER	akcininkas
-naudotus	104	ADJECTIVE	naudoti
+naudotus	104	ADJECTIVE	naudotas
 magistralinio	104	OTHER
 krepšių	104	NOUN,OTHER	krepšys
 pastoge	104	NOUN,OTHER	pastogė
@@ -29943,7 +29943,7 @@ kadrą	102	OTHER
 akimirkomis	102	OTHER
 apsilankymą	102	OTHER
 sėdėdamas	102	VERB	sėdėti
-keistus	102	ADJECTIVE	keisti
+keistus	102	ADJECTIVE	keistas
 neteisingą	102	OTHER	neteisingas
 atvirumo	102	OTHER
 liautis	102	OTHER
@@ -30136,7 +30136,7 @@ loterija	101	OTHER
 nunešti	101	OTHER
 lifto	101	NOUN,OTHER	liftas
 dulkėmis	101	NOUN,OTHER	dulkė
-nekaltų	101	OTHER	kalti
+nekaltų	101	OTHER	nekaltas
 eps	101	OTHER
 pasirinkimus	101	OTHER
 galėtu	101	OTHER	galėti
@@ -30433,7 +30433,7 @@ susimaišė	99	OTHER
 maiste	99	NOUN,OTHER	maistas
 šalnų	99	NOUN,OTHER	šalna
 viešuosius	99	ADJECTIVE	viešas
-esamas	99	OTHER	būti
+esamas	99	OTHER
 partijomis	99	NOUN,OTHER	partija
 kolektyvinis	99	ADJECTIVE
 puolimų	99	OTHER
@@ -30746,7 +30746,7 @@ obels	98	NOUN,OTHER	obelis
 geriamojo	98	OTHER	geriamas
 ryškiausios	98	ADJECTIVE	ryškus
 derina	98	OTHER	derinti
-gaubtas	98	NOUN,VERB	gaubti
+gaubtas	98	NOUN,VERB
 primenantys	98	OTHER	priminti
 vairuotojai	98	NOUN,OTHER	vairuotojas
 galiukas	98	OTHER
@@ -31006,7 +31006,7 @@ rikiuotę	97	OTHER
 nataša	97	OTHER
 įsimylėti	97	VERB
 išmušė	97	OTHER	išmušti
-kaltinamasis	97	OTHER	kaltinti
+kaltinamasis	97	OTHER	kaltinamas
 pinigines	97	ADJECTIVE	piniginis
 fotoaparato	97	NOUN,OTHER	fotoaparatas
 paprastam	97	ADJECTIVE	paprastas
@@ -31114,7 +31114,7 @@ blokuoti	96	OTHER
 kintamojo	96	OTHER
 itališkas	96	ADJECTIVE
 aprašęs	96	VERB	aprašyti
-dainuojamosios	96	OTHER	dainuoti
+dainuojamosios	96	OTHER	dainuojamas
 susidarius	96	OTHER
 penktąjį	96	ADJECTIVE	penktas
 teisminės	96	OTHER	teisminis
@@ -31155,7 +31155,7 @@ rytų-vakarų	96	OTHER
 olgos	96	OTHER
 atkovoti	96	OTHER
 maljorkos	96	OTHER
-neįprastos	96	ADJECTIVE	įprasti
+neįprastos	96	ADJECTIVE	neįprastas
 perkeliama	96	OTHER
 vingyje	96	OTHER
 tolumoje	96	OTHER
@@ -31503,7 +31503,7 @@ vikšras	95	NOUN,OTHER
 diafragmos	95	OTHER
 imituoja	95	OTHER
 medžiojami	95	OTHER	medžioti
-įprastu	95	OTHER	įprasti
+įprastu	95	OTHER	įprastas
 prižiūrima	95	OTHER
 sukaupęs	95	OTHER
 aliejuje	95	NOUN,OTHER	aliejus
@@ -31854,7 +31854,7 @@ pogrindinę	93	OTHER
 stojimo	93	OTHER
 aritmetikos	93	NOUN,OTHER	aritmetika
 lia	93	OTHER
-šilto	93	ADJECTIVE	šilti
+šilto	93	ADJECTIVE	šiltas
 pašalina	93	OTHER
 nesutariama	93	OTHER	sutarti
 ištuštėjo	93	OTHER
@@ -32018,7 +32018,7 @@ prieštarauti	93	VERB
 atsistoja	93	OTHER
 apartamentus	93	NOUN,OTHER	apartamentas
 aštuoniasdešimt	93	OTHER
-nekalti	93	OTHER	kalti
+nekalti	93	OTHER	nekaltas
 patiekti	93	VERB
 protingų	93	ADJECTIVE	protingas
 matytis	93	OTHER
@@ -32265,105 +32265,105 @@ pavojingiausi	92	ADJECTIVE	pavojingas
 ypatingam	92	ADJECTIVE	ypatingas
 žinomoms	92	ADJECTIVE	žinoti
 žinomose	92	ADJECTIVE	žinoti
-žinomiau	92	ADJECTIVE	žinoti
+žinomiau	92	ADJECTIVE	žinomas
 žinomesnis	92	ADJECTIVE	žinoti
-žinomesnė	92	ADJECTIVE	žinoti
-žinomesnio	92	ADJECTIVE	žinoti
-žinomesniam	92	ADJECTIVE	žinoti
-žinomesniems	92	ADJECTIVE	žinoti
-žinomesnei	92	ADJECTIVE	žinoti
-žinomesnėms	92	ADJECTIVE	žinoti
-žinomesnį	92	ADJECTIVE	žinoti
-žinomesnius	92	ADJECTIVE	žinoti
-žinomesnę	92	ADJECTIVE	žinoti
-žinomesnes	92	ADJECTIVE	žinoti
-žinomesniu	92	ADJECTIVE	žinoti
-žinomesniais	92	ADJECTIVE	žinoti
-žinomesne	92	ADJECTIVE	žinoti
-žinomesnėmis	92	ADJECTIVE	žinoti
-žinomesniame	92	ADJECTIVE	žinoti
-žinomesniuose	92	ADJECTIVE	žinoti
-žinomesnėje	92	ADJECTIVE	žinoti
-žinomesnėse	92	ADJECTIVE	žinoti
-žinomiausio	92	ADJECTIVE	žinoti
-žinomiausiam	92	ADJECTIVE	žinoti
-žinomiausiems	92	ADJECTIVE	žinoti
-žinomiausiai	92	ADJECTIVE	žinoti
-žinomiausioms	92	ADJECTIVE	žinoti
+žinomesnė	92	ADJECTIVE	žinomas
+žinomesnio	92	ADJECTIVE	žinomas
+žinomesniam	92	ADJECTIVE	žinomas
+žinomesniems	92	ADJECTIVE	žinomas
+žinomesnei	92	ADJECTIVE	žinomas
+žinomesnėms	92	ADJECTIVE	žinomas
+žinomesnį	92	ADJECTIVE	žinomas
+žinomesnius	92	ADJECTIVE	žinomas
+žinomesnę	92	ADJECTIVE	žinomas
+žinomesnes	92	ADJECTIVE	žinomas
+žinomesniu	92	ADJECTIVE	žinomas
+žinomesniais	92	ADJECTIVE	žinomas
+žinomesne	92	ADJECTIVE	žinomas
+žinomesnėmis	92	ADJECTIVE	žinomas
+žinomesniame	92	ADJECTIVE	žinomas
+žinomesniuose	92	ADJECTIVE	žinomas
+žinomesnėje	92	ADJECTIVE	žinomas
+žinomesnėse	92	ADJECTIVE	žinomas
+žinomiausio	92	ADJECTIVE	žinomas
+žinomiausiam	92	ADJECTIVE	žinomas
+žinomiausiems	92	ADJECTIVE	žinomas
+žinomiausiai	92	ADJECTIVE	žinomas
+žinomiausioms	92	ADJECTIVE	žinomas
 žinomiausią	92	ADJECTIVE	žinoti
-žinomiausius	92	ADJECTIVE	žinoti
-žinomiausiais	92	ADJECTIVE	žinoti
-žinomiausiomis	92	ADJECTIVE	žinoti
-žinomiausiame	92	ADJECTIVE	žinoti
-žinomiausiuose	92	ADJECTIVE	žinoti
-žinomiausioje	92	ADJECTIVE	žinoti
-žinomiausiose	92	ADJECTIVE	žinoti
+žinomiausius	92	ADJECTIVE	žinomas
+žinomiausiais	92	ADJECTIVE	žinomas
+žinomiausiomis	92	ADJECTIVE	žinomas
+žinomiausiame	92	ADJECTIVE	žinomas
+žinomiausiuose	92	ADJECTIVE	žinomas
+žinomiausioje	92	ADJECTIVE	žinomas
+žinomiausiose	92	ADJECTIVE	žinomas
 žinomasis	92	ADJECTIVE	žinoti
-žinomieji	92	ADJECTIVE	žinoti
+žinomieji	92	ADJECTIVE	žinomas
 žinomoji	92	ADJECTIVE	žinoti
-žinomosios	92	ADJECTIVE	žinoti
-žinomojo	92	ADJECTIVE	žinoti
-žinomųjų	92	ADJECTIVE	žinoti
-žinomajam	92	ADJECTIVE	žinoti
-žinomiesiems	92	ADJECTIVE	žinoti
-žinomajai	92	ADJECTIVE	žinoti
-žinomosioms	92	ADJECTIVE	žinoti
-žinomąjį	92	ADJECTIVE	žinoti
-žinomuosius	92	ADJECTIVE	žinoti
-žinomąją	92	ADJECTIVE	žinoti
+žinomosios	92	ADJECTIVE	žinomas
+žinomojo	92	ADJECTIVE	žinomas
+žinomųjų	92	ADJECTIVE	žinomas
+žinomajam	92	ADJECTIVE	žinomas
+žinomiesiems	92	ADJECTIVE	žinomas
+žinomajai	92	ADJECTIVE	žinomas
+žinomosioms	92	ADJECTIVE	žinomas
+žinomąjį	92	ADJECTIVE	žinomas
+žinomuosius	92	ADJECTIVE	žinomas
+žinomąją	92	ADJECTIVE	žinomas
 žinomąsias	92	ADJECTIVE	žinoti
-žinomuoju	92	ADJECTIVE	žinoti
-žinomaisiais	92	ADJECTIVE	žinoti
+žinomuoju	92	ADJECTIVE	žinomas
+žinomaisiais	92	ADJECTIVE	žinomas
 žinomąja	92	ADJECTIVE	žinoti
-žinomosiomis	92	ADJECTIVE	žinoti
-žinomajame	92	ADJECTIVE	žinoti
-žinomuosiuose	92	ADJECTIVE	žinoti
-žinomojoje	92	ADJECTIVE	žinoti
-žinomosiose	92	ADJECTIVE	žinoti
-žinomesnysis	92	ADJECTIVE	žinoti
-žinomesnieji	92	ADJECTIVE	žinoti
-žinomesnioji	92	ADJECTIVE	žinoti
-žinomesniosios	92	ADJECTIVE	žinoti
-žinomesniojo	92	ADJECTIVE	žinoti
-žinomesniųjų	92	ADJECTIVE	žinoti
-žinomesniajam	92	ADJECTIVE	žinoti
-žinomesniesiems	92	ADJECTIVE	žinoti
-žinomesniajai	92	ADJECTIVE	žinoti
-žinomesniosioms	92	ADJECTIVE	žinoti
-žinomesnįjį	92	ADJECTIVE	žinoti
-žinomesniuosius	92	ADJECTIVE	žinoti
-žinomesniąją	92	ADJECTIVE	žinoti
-žinomesniąsias	92	ADJECTIVE	žinoti
-žinomesniuoju	92	ADJECTIVE	žinoti
-žinomesniaisiais	92	ADJECTIVE	žinoti
-žinomesniąja	92	ADJECTIVE	žinoti
-žinomesniosiomis	92	ADJECTIVE	žinoti
-žinomesniajame	92	ADJECTIVE	žinoti
-žinomesniuosiuose	92	ADJECTIVE	žinoti
-žinomesniojoje	92	ADJECTIVE	žinoti
-žinomesniosiose	92	ADJECTIVE	žinoti
-žinomiausiasis	92	ADJECTIVE	žinoti
-žinomiausieji	92	ADJECTIVE	žinoti
-žinomiausioji	92	ADJECTIVE	žinoti
-žinomiausiosios	92	ADJECTIVE	žinoti
-žinomiausiojo	92	ADJECTIVE	žinoti
-žinomiausiųjų	92	ADJECTIVE	žinoti
-žinomiausiajam	92	ADJECTIVE	žinoti
-žinomiausiesiems	92	ADJECTIVE	žinoti
-žinomiausiajai	92	ADJECTIVE	žinoti
-žinomiausiosioms	92	ADJECTIVE	žinoti
-žinomiausiąjį	92	ADJECTIVE	žinoti
-žinomiausiuosius	92	ADJECTIVE	žinoti
-žinomiausiąją	92	ADJECTIVE	žinoti
-žinomiausiąsias	92	ADJECTIVE	žinoti
-žinomiausiuoju	92	ADJECTIVE	žinoti
-žinomiausiaisiais	92	ADJECTIVE	žinoti
-žinomiausiąja	92	ADJECTIVE	žinoti
-žinomiausiosiomis	92	ADJECTIVE	žinoti
-žinomiausiajame	92	ADJECTIVE	žinoti
-žinomiausiuosiuose	92	ADJECTIVE	žinoti
-žinomiausiojoje	92	ADJECTIVE	žinoti
-žinomiausiosiose	92	ADJECTIVE	žinoti
+žinomosiomis	92	ADJECTIVE	žinomas
+žinomajame	92	ADJECTIVE	žinomas
+žinomuosiuose	92	ADJECTIVE	žinomas
+žinomojoje	92	ADJECTIVE	žinomas
+žinomosiose	92	ADJECTIVE	žinomas
+žinomesnysis	92	ADJECTIVE	žinomas
+žinomesnieji	92	ADJECTIVE	žinomas
+žinomesnioji	92	ADJECTIVE	žinomas
+žinomesniosios	92	ADJECTIVE	žinomas
+žinomesniojo	92	ADJECTIVE	žinomas
+žinomesniųjų	92	ADJECTIVE	žinomas
+žinomesniajam	92	ADJECTIVE	žinomas
+žinomesniesiems	92	ADJECTIVE	žinomas
+žinomesniajai	92	ADJECTIVE	žinomas
+žinomesniosioms	92	ADJECTIVE	žinomas
+žinomesnįjį	92	ADJECTIVE	žinomas
+žinomesniuosius	92	ADJECTIVE	žinomas
+žinomesniąją	92	ADJECTIVE	žinomas
+žinomesniąsias	92	ADJECTIVE	žinomas
+žinomesniuoju	92	ADJECTIVE	žinomas
+žinomesniaisiais	92	ADJECTIVE	žinomas
+žinomesniąja	92	ADJECTIVE	žinomas
+žinomesniosiomis	92	ADJECTIVE	žinomas
+žinomesniajame	92	ADJECTIVE	žinomas
+žinomesniuosiuose	92	ADJECTIVE	žinomas
+žinomesniojoje	92	ADJECTIVE	žinomas
+žinomesniosiose	92	ADJECTIVE	žinomas
+žinomiausiasis	92	ADJECTIVE	žinomas
+žinomiausieji	92	ADJECTIVE	žinomas
+žinomiausioji	92	ADJECTIVE	žinomas
+žinomiausiosios	92	ADJECTIVE	žinomas
+žinomiausiojo	92	ADJECTIVE	žinomas
+žinomiausiųjų	92	ADJECTIVE	žinomas
+žinomiausiajam	92	ADJECTIVE	žinomas
+žinomiausiesiems	92	ADJECTIVE	žinomas
+žinomiausiajai	92	ADJECTIVE	žinomas
+žinomiausiosioms	92	ADJECTIVE	žinomas
+žinomiausiąjį	92	ADJECTIVE	žinomas
+žinomiausiuosius	92	ADJECTIVE	žinomas
+žinomiausiąją	92	ADJECTIVE	žinomas
+žinomiausiąsias	92	ADJECTIVE	žinomas
+žinomiausiuoju	92	ADJECTIVE	žinomas
+žinomiausiaisiais	92	ADJECTIVE	žinomas
+žinomiausiąja	92	ADJECTIVE	žinomas
+žinomiausiosiomis	92	ADJECTIVE	žinomas
+žinomiausiajame	92	ADJECTIVE	žinomas
+žinomiausiuosiuose	92	ADJECTIVE	žinomas
+žinomiausiojoje	92	ADJECTIVE	žinomas
+žinomiausiosiose	92	ADJECTIVE	žinomas
 ane	92	OTHER
 ateinančias	92	VERB	ateiti
 atlaikys	92	VERB	atlaikyti
@@ -32486,7 +32486,7 @@ pirmenybė	91	OTHER
 paketo	91	NOUN,OTHER	paketas
 teisingo	91	ADJECTIVE	teisingas
 konkrečią	91	ADJECTIVE	konkretus
-neįprastą	91	ADJECTIVE	įprasti
+neįprastą	91	ADJECTIVE	neįprastas
 skelbiamos	91	OTHER
 susijungimą	91	OTHER
 masyvių	91	OTHER
@@ -32617,7 +32617,7 @@ suolo	91	OTHER
 krano	91	OTHER
 nuleido	91	OTHER	nuleisti
 nekaip	91	OTHER
-pažįstamos	91	OTHER	pažinti
+pažįstamos	91	OTHER	pažįstamas
 rėkti	91	VERB
 nugaras	91	NOUN,OTHER	nugara
 stotie	91	NOUN,OTHER	stotis
@@ -33445,7 +33445,7 @@ serumo	88	OTHER
 pageidauja	88	OTHER
 užeina	88	OTHER	užeiti
 gerbėja	88	NOUN,OTHER	gerbėjas
-nekalta	88	OTHER	kalti
+nekalta	88	OTHER	nekaltas
 žmogiškumo	88	NOUN,OTHER	žmogiškumas
 garantuotas	88	OTHER	garantuoti
 darydami	88	VERB	daryti
@@ -33514,7 +33514,7 @@ išmintingi	88	ADJECTIVE	išmintingas
 išvydę	88	VERB	išvysti
 jaudulį	88	NOUN,OTHER	jaudulys
 kalbėk	88	VERB
-nekaltą	88	NOUN,VERB,ADJECTIVE,OTHER	kalti
+nekaltą	88	NOUN,VERB,ADJECTIVE,OTHER	nekaltas
 keliame	88	VERB	kelti
 nekils	88	VERB	kilti
 klausi	88	VERB	klausti
@@ -33613,7 +33613,7 @@ formoms	87	NOUN,OTHER	forma
 butelis	87	NOUN,OTHER
 kateriną	87	OTHER
 miao	87	OTHER
-gimtųjų	87	ADJECTIVE	gimti
+gimtųjų	87	ADJECTIVE	gimtas
 sunaudojama	87	OTHER
 jurisprudencija	87	OTHER
 stabdė	87	OTHER
@@ -33686,7 +33686,7 @@ nepasižymėjo	87	OTHER
 nukauti	87	OTHER
 laimėdavo	87	OTHER	laimėti
 stresą	87	OTHER
-kalbantis	87	VERB	kalbėti
+kalbantis	87	VERB
 flamenko	87	OTHER
 užklupo	87	OTHER
 bacevičius	87	PROPER_NOUN
@@ -34038,7 +34038,7 @@ pupa	86	NOUN,OTHER
 dingimo	86	OTHER
 padavėjas	86	NOUN,OTHER	padavėja
 dingusio	86	OTHER	dingti
-mylimojo	86	OTHER	mylėti
+mylimojo	86	OTHER	mylimas
 lemtingą	86	OTHER
 lazdelę	86	OTHER
 restoranus	86	NOUN,OTHER	restoranas
@@ -34337,7 +34337,7 @@ benu	85	OTHER
 pajudinti	85	OTHER
 prisilietimo	85	OTHER
 norinti	85	OTHER	norėti
-rimtesnių	85	ADJECTIVE	rimti
+rimtesnių	85	ADJECTIVE	rimtas
 prasibrauti	85	OTHER
 teisingu	85	ADJECTIVE	teisingas
 baudžia	85	VERB	bausti
@@ -34362,7 +34362,7 @@ ančios	84	OTHER
 alpės	84	PROPER_NOUN
 vargonininkų	84	OTHER
 vietininkas	84	NOUN,OTHER
-atsakomosios	84	ADJECTIVE	atsakyti
+atsakomosios	84	ADJECTIVE	atsakomas
 įduba	84	OTHER
 japonijai	84	OTHER
 kapinyno	84	OTHER
@@ -34670,7 +34670,7 @@ gervėčių	83	OTHER
 ruožu	83	OTHER
 alavo	83	NOUN,OTHER	alavas
 airės	83	NOUN,OTHER	airė
-papildomam	83	OTHER	papildyti
+papildomam	83	OTHER	papildomas
 kovotojo	83	NOUN,OTHER	kovotojas
 tūkstantmečius	83	NOUN,ADJECTIVE	tūkstantmetis
 etnine	83	ADJECTIVE	etninis
@@ -34722,7 +34722,7 @@ mazgą	83	NOUN,OTHER	mazgas
 vykstančio	83	OTHER	vykti
 laikraščiams	83	NOUN,OTHER	laikraštis
 įvedant	83	VERB	įvesti
-neįprastų	83	ADJECTIVE	įprasti
+neįprastų	83	ADJECTIVE	neįprastas
 apribojimas	83	OTHER
 sertifikavimo	83	OTHER
 pasižymėti	83	OTHER
@@ -34810,7 +34810,7 @@ tankios	83	ADJECTIVE	tankus
 žuvėdros	83	OTHER
 išgauna	83	OTHER
 kilpoje	83	NOUN,OTHER	kilpa
-šiltuoju	83	ADJECTIVE	šilti
+šiltuoju	83	ADJECTIVE	šiltas
 pumpurų	83	NOUN,OTHER	pumpuras
 kvantinis	83	OTHER
 pasitelkė	83	OTHER
@@ -35046,7 +35046,7 @@ mėginių	82	NOUN,OTHER	mėginys
 skaitomi	82	OTHER	skaityti
 palaikantis	82	VERB	palaikyti
 atsižvelgdamas	82	OTHER	atsižvelgti
-uostui	82	NOUN,OTHER	uosti
+uostui	82	NOUN,OTHER	uostas
 jonavą	82	OTHER
 etnokultūros	82	OTHER
 simfoninės	82	OTHER	simfoninis
@@ -35173,7 +35173,7 @@ inspektoriaus	82	OTHER
 miškinio	82	OTHER
 pamaina	82	OTHER
 toi	82	OTHER
-nemokamo	82	ADJECTIVE	mokėti
+nemokamo	82	ADJECTIVE	nemokamas
 pataiko	82	OTHER
 šįsyk	82	OTHER
 sugebėti	82	VERB
@@ -35267,7 +35267,7 @@ liekame	82	VERB	likti
 matydavau	82	VERB	matyti
 matėm	82	VERB	matyti
 mokėsite	82	VERB	mokėti
-mylimuoju	82	VERB	mylėti
+mylimuoju	82	VERB	mylimas
 neblogų	82	ADJECTIVE	neblogas
 nulaužti	82	VERB
 padėjome	82	VERB	padėti
@@ -35445,7 +35445,7 @@ vimbldono	81	OTHER
 alzheimerio	81	OTHER
 sniečkaus	81	OTHER
 helis	81	NOUN,OTHER
-papildomu	81	OTHER	papildyti
+papildomu	81	OTHER	papildomas
 gyvendama	81	OTHER	gyventi
 grupinio	81	OTHER
 drėgna	81	OTHER
@@ -35620,7 +35620,7 @@ lankomiausių	80	OTHER
 drėgno	80	OTHER
 išrinktų	80	OTHER	išrinkti
 veikiamos	80	OTHER	veikti
-rimtos	80	ADJECTIVE	rimti
+rimtos	80	ADJECTIVE	rimtas
 geometriją	80	NOUN,OTHER	geometrija
 priklausomos	80	OTHER	priklausyti
 šanchajus	80	PROPER_NOUN
@@ -36139,7 +36139,7 @@ paliudyti	79	OTHER
 uždarbis	79	OTHER
 solidus	79	OTHER
 žvelgti	79	OTHER
-pažįstamus	79	OTHER	pažinti
+pažįstamus	79	OTHER	pažįstamas
 oj	79	OTHER
 nesuprantama	79	OTHER	suprasti
 apsieiti	79	OTHER
@@ -36550,7 +36550,7 @@ važiavom	78	VERB	važiuoti
 vengiu	78	VERB	vengti
 įsimylėję	78	VERB	įsimylėti
 žiūrėtų	78	VERB	žiūrėti
-pritariamasis	77	OTHER	pritarti
+pritariamasis	77	OTHER	pritariamas
 warszawa	77	OTHER
 stadionai	77	NOUN,OTHER	stadionas
 dekanatas	77	OTHER
@@ -36679,7 +36679,7 @@ normanas	77	OTHER
 pergalėmis	77	NOUN,OTHER	pergalė
 realizacija	77	OTHER
 jennings	77	OTHER
-baigiamas	77	VERB	baigti
+baigiamas	77	VERB
 žemaitytė	77	OTHER
 iššūkių	77	NOUN,OTHER	iššūkis
 daukšys	77	OTHER
@@ -36760,7 +36760,7 @@ pigesnis	77	ADJECTIVE	pigus
 aromato	77	OTHER
 analogiškos	77	OTHER	analogiškas
 akademinėje	77	ADJECTIVE	akademinis
-nepakankamas	77	OTHER	pakakti
+nepakankamas	77	OTHER
 gelbėjo	77	VERB	gelbėti
 leidiniu	77	NOUN,OTHER	leidinys
 pašarai	77	OTHER
@@ -36987,7 +36987,7 @@ barakas	76	NOUN,OTHER
 atsiradusių	76	OTHER	atsirasti
 leidęs	76	VERB	leisti
 atsargomis	76	OTHER
-naudoto	76	ADJECTIVE	naudoti
+naudoto	76	ADJECTIVE	naudotas
 išvardinti	76	OTHER
 plėtimosi	76	OTHER
 įšyla	76	OTHER
@@ -37054,7 +37054,7 @@ karklės	76	OTHER
 šriftai	76	OTHER
 sujungimas	76	OTHER
 stiklu	76	NOUN,OTHER	stiklas
-įprastus	76	OTHER	įprasti
+įprastus	76	OTHER	įprastas
 sunkiais	76	ADJECTIVE	sunkus
 nustojus	76	VERB	nustoti
 tikrąja	76	ADJECTIVE	tikras
@@ -37205,7 +37205,7 @@ lūpą	76	NOUN,OTHER	lūpa
 šokoladinis	76	OTHER
 matuoklis	76	OTHER
 klydo	76	VERB	klysti
-keistu	76	ADJECTIVE	keisti
+keistu	76	ADJECTIVE	keistas
 lempą	76	NOUN,OTHER	lempa
 mįslę	76	NOUN,OTHER	mįslė
 baką	76	OTHER
@@ -37688,7 +37688,7 @@ gėrybės	74	OTHER
 nacionaliniais	74	ADJECTIVE	nacionalinis
 įpročiai	74	NOUN,OTHER	įprotis
 dervų	74	NOUN,OTHER	derva
-sergantis	74	VERB,ADJECTIVE	sirgti
+sergantis	74	VERB,ADJECTIVE
 viduriavimas	74	OTHER
 tiesimas	74	VERB	tiesti
 rudis	74	NOUN,OTHER
@@ -38285,7 +38285,7 @@ neatsiranda	73	OTHER	atsirasti
 naktinius	73	NOUN,ADJECTIVE	naktinis
 mokintis	73	OTHER
 patiki	73	OTHER	patikėti
-prastesnis	73	ADJECTIVE	prasti
+prastesnis	73	ADJECTIVE	prastas
 puls	73	OTHER	pulti
 prisidės	73	OTHER	prisidėti
 iškrauti	73	OTHER
@@ -38771,7 +38771,7 @@ laikysime	72	VERB	laikyti
 leisiu	72	VERB	leisti
 manasis	72	OTHER
 miegate	72	VERB	miegoti
-mylimieji	72	VERB	mylėti
+mylimieji	72	VERB	mylimas
 nesakysiu	72	VERB	sakyti
 nesuprastų	72	VERB	suprasti
 nesveiką	72	ADJECTIVE	nesveikas
@@ -39000,7 +39000,7 @@ išdėstytas	71	OTHER	išdėstyti
 dvasingumo	71	OTHER
 talpyklos	71	OTHER
 irenos	71	OTHER
-prastą	71	ADJECTIVE	prasti
+prastą	71	ADJECTIVE	prastas
 lancer	71	OTHER
 įgyta	71	OTHER	įgyti
 išdirbo	71	OTHER
@@ -40342,8 +40342,8 @@ iškiltų	68	VERB	iškilti
 išnyktų	68	VERB	išnykti
 jausiesi	68	VERB	jaustis
 jaustumėtės	68	VERB	jaustis
-nekaltai	68	NOUN,VERB,ADJECTIVE,OTHER	kalti
-nekaltus	68	NOUN,VERB,ADJECTIVE,OTHER	kalti
+nekaltai	68	NOUN,VERB,ADJECTIVE,OTHER	nekaltas
+nekaltus	68	NOUN,VERB,ADJECTIVE,OTHER	nekaltas
 kartokite	68	VERB	kartoti
 kefyrą	68	NOUN,OTHER	kefyras
 kelkite	68	VERB	kelti
@@ -40455,7 +40455,7 @@ prezidentūra	67	NOUN,OTHER
 gyvenseną	67	OTHER
 plokščią	67	OTHER
 apibrėžimų	67	NOUN,OTHER	apibrėžimas
-pagrįstai	67	OTHER	pagrįsti
+pagrįstai	67	OTHER	pagrįstas
 ekonomiją	67	OTHER
 konkrečioje	67	ADJECTIVE	konkretus
 sąmonėje	67	NOUN,OTHER	sąmonė
@@ -40552,7 +40552,7 @@ geležiniais	67	ADJECTIVE	geležinis
 galingo	67	OTHER	galingas
 sintetinio	67	OTHER	sintetinis
 tolesniam	67	OTHER
-baigiamasis	67	OTHER	baigti
+baigiamasis	67	OTHER	baigiamas
 pasauliniai	67	ADJECTIVE	pasaulinis
 įsitvirtinęs	67	OTHER
 puotos	67	OTHER
@@ -42149,7 +42149,7 @@ combichrist	64	OTHER
 atsitraukimą	64	OTHER
 pamatinių	64	OTHER	pamatinis
 bašio	64	OTHER
-nekalto	64	OTHER	kalti
+nekalto	64	OTHER	nekaltas
 panamą	64	PROPER_NOUN
 jude	64	PROPER_NOUN
 geteborgas	64	PROPER_NOUN
@@ -43133,7 +43133,7 @@ smogti	63	VERB
 dievavardis	63	OTHER
 prailgintas	63	OTHER
 brahmano	63	OTHER
-neįprasti	63	ADJECTIVE	įprasti
+neįprasti	63	ADJECTIVE	neįprastas
 minervos	63	OTHER
 eukaliptas	63	NOUN,OTHER
 batas	63	NOUN,OTHER
@@ -43677,7 +43677,7 @@ išgarsėti	62	OTHER
 loidas	62	OTHER
 longo	62	OTHER
 ežeryno	62	OTHER
-šiltų	62	ADJECTIVE	šilti
+šiltų	62	ADJECTIVE	šiltas
 vykinto	62	OTHER
 apdirbama	62	OTHER
 sninga	62	VERB	snigti
@@ -43913,7 +43913,7 @@ banato	62	OTHER
 vagoja	62	OTHER
 vėdryninių	62	OTHER
 ginkluose	62	NOUN,OTHER	ginklas
-blizgantis	62	VERB	blizgėti
+blizgantis	62	VERB
 sidabriškai	62	OTHER
 nausėdijų	62	OTHER
 fot	62	OTHER
@@ -44148,7 +44148,7 @@ pridaro	62	OTHER
 teisingus	62	ADJECTIVE	teisingas
 saitai	62	NOUN,OTHER	saitas
 pasikeitę	62	OTHER
-rimtais	62	ADJECTIVE	rimti
+rimtais	62	ADJECTIVE	rimtas
 dosnus	62	OTHER
 silpnybes	62	NOUN,OTHER	silpnybė
 apsukti	62	OTHER
@@ -45566,7 +45566,7 @@ gyvenom	61	VERB	gyventi
 gyvensi	61	VERB	gyventi
 išeidama	61	VERB	išeiti
 neišspręstų	61	VERB	išspręsti
-nekaltos	61	NOUN,VERB,ADJECTIVE,OTHER	kalti
+nekaltos	61	NOUN,VERB,ADJECTIVE,OTHER	nekaltas
 kovojome	61	VERB	kovoti
 liksime	61	VERB	likti
 nemoko	61	VERB	mokyti
@@ -46565,7 +46565,7 @@ judinti	59	VERB
 veiksmingumą	59	OTHER
 valdajaus	59	OTHER
 panaudodamas	59	OTHER	panaudoti
-nemokamų	59	ADJECTIVE	mokėti
+nemokamų	59	ADJECTIVE	nemokamas
 paprastąjį	59	ADJECTIVE	paprastas
 prieblandoje	59	OTHER
 pasenę	59	OTHER
@@ -46823,7 +46823,7 @@ išvarytas	59	OTHER	išvaryti
 dnb	59	OTHER
 pem	59	OTHER
 dagilėlis	59	OTHER
-nemokamos	59	ADJECTIVE	mokėti
+nemokamos	59	ADJECTIVE	nemokamas
 manijokas	59	OTHER
 eskadronai	59	OTHER
 maršrutuose	59	NOUN,OTHER	maršrutas
@@ -47355,7 +47355,7 @@ visoks	59	ADJECTIVE,OTHER
 apžiūrės	59	VERB	apžiūrėti
 atrodote	59	VERB	atrodyti
 atsimink	59	VERB
-baigiamosios	59	VERB	baigti
+baigiamosios	59	VERB	baigiamas
 baik	59	VERB
 banditus	59	NOUN,OTHER	banditas
 nedega	59	VERB	degti
@@ -47693,7 +47693,7 @@ stilistiškai	58	OTHER
 sibiu	58	OTHER
 durch	58	OTHER
 lezginų	58	OTHER
-prastesnės	58	ADJECTIVE	prasti
+prastesnės	58	ADJECTIVE	prastas
 spirališkai	58	OTHER
 tamsia	58	ADJECTIVE	tamsus
 nuodus	58	NOUN,OTHER	nuodai
@@ -47817,7 +47817,7 @@ išplėstinė	58	OTHER
 drevė	58	OTHER
 mūšiams	58	OTHER
 mpeg	58	OTHER
-stebėtas	58	VERB	stebėti
+stebėtas	58	VERB
 konstravimas	58	OTHER
 negalios	58	OTHER
 netikra	58	OTHER
@@ -47835,7 +47835,7 @@ solna	58	OTHER
 apykaklė	58	OTHER
 matomumą	58	OTHER
 krauti	58	VERB
-papildomomis	58	OTHER	papildyti
+papildomomis	58	OTHER	papildomas
 erodas	58	OTHER
 mechaninį	58	OTHER	mechaninis
 tinklalapį	58	NOUN,OTHER	tinklalapis
@@ -48782,7 +48782,7 @@ ištirpusių	57	OTHER
 muang	57	OTHER
 užuomazga	57	OTHER
 bdps	57	OTHER
-žinomesni	57	ADJECTIVE	žinoti
+žinomesni	57	ADJECTIVE	žinomas
 įnirtingai	57	OTHER
 maišomi	57	OTHER	maišyti
 pasiturinčioje	57	OTHER
@@ -49501,7 +49501,7 @@ dūda	56	OTHER
 tradicijose	56	NOUN,OTHER	tradicija
 skerdynių	56	OTHER
 hobitas	56	OTHER
-negalimas	56	OTHER	galėti
+negalimas	56	OTHER
 vamzdynai	56	OTHER
 gyvendami	56	OTHER	gyventi
 bulvinių	56	OTHER
@@ -49552,7 +49552,7 @@ piratais	56	NOUN,OTHER	piratas
 atkuria	56	OTHER
 populiarius	56	ADJECTIVE	populiarus
 šaltį	56	NOUN,OTHER	šaltis
-kaltinamieji	56	OTHER	kaltinti
+kaltinamieji	56	OTHER	kaltinamas
 lengvatų	56	OTHER
 integruotis	56	OTHER
 sėslios	56	OTHER
@@ -49786,7 +49786,7 @@ genio	56	NOUN,OTHER	genys
 blanche	56	OTHER
 pareiškimų	56	OTHER
 personažu	56	NOUN,OTHER	personažas
-gelta	56	NOUN,ADJECTIVE	gelti
+gelta	56	NOUN,ADJECTIVE	geltas
 praną	56	OTHER
 banka	56	OTHER
 įtaisytos	56	OTHER
@@ -50759,7 +50759,7 @@ priimtinas	55	VERB,ADJECTIVE
 palenkė	55	OTHER
 įdubęs	55	OTHER
 plebėjų	55	OTHER
-šiltomis	55	ADJECTIVE	šilti
+šiltomis	55	ADJECTIVE	šiltas
 markgrafystė	55	OTHER
 bakras	55	OTHER
 ponta	55	OTHER
@@ -50818,7 +50818,7 @@ dejan	55	OTHER
 belaukiant	55	OTHER
 skaitovė	55	OTHER
 murakami	55	OTHER
-pritariančioji	55	OTHER	pritarti
+pritariančioji	55	OTHER	pritariantis
 lietuviškųjų	55	ADJECTIVE	lietuviškas
 karūnuota	55	OTHER	karūnuoti
 džordžu	55	OTHER
@@ -50926,7 +50926,7 @@ festuca	55	OTHER
 galium	55	OTHER
 valgomų	55	ADJECTIVE	valgyti
 ryškius	55	ADJECTIVE	ryškus
-įprastais	55	OTHER	įprasti
+įprastais	55	OTHER	įprastas
 konsulatai	55	OTHER
 apyžiedžio	55	OTHER
 didi	55	ADJECTIVE	didis
@@ -51572,36 +51572,36 @@ naktine	55	ADJECTIVE	naktinis
 naktinėmis	55	ADJECTIVE	naktinis
 naktinėje	55	ADJECTIVE	naktinis
 naktinėse	55	ADJECTIVE	naktinis
-naudotam	55	ADJECTIVE	naudoti
-naudotiems	55	ADJECTIVE	naudoti
-naudotai	55	ADJECTIVE	naudoti
-naudotoms	55	ADJECTIVE	naudoti
-naudotomis	55	ADJECTIVE	naudoti
-naudotame	55	ADJECTIVE	naudoti
-naudotuose	55	ADJECTIVE	naudoti
-naudotoje	55	ADJECTIVE	naudoti
-naudotose	55	ADJECTIVE	naudoti
-naudotasis	55	ADJECTIVE	naudoti
-naudotieji	55	ADJECTIVE	naudoti
-naudotoji	55	ADJECTIVE	naudoti
-naudotosios	55	ADJECTIVE	naudoti
-naudotųjų	55	ADJECTIVE	naudoti
-naudotajam	55	ADJECTIVE	naudoti
-naudotiesiems	55	ADJECTIVE	naudoti
-naudotajai	55	ADJECTIVE	naudoti
-naudotosioms	55	ADJECTIVE	naudoti
-naudotąjį	55	ADJECTIVE	naudoti
-naudotuosius	55	ADJECTIVE	naudoti
-naudotąją	55	ADJECTIVE	naudoti
-naudotąsias	55	ADJECTIVE	naudoti
-naudotuoju	55	ADJECTIVE	naudoti
-naudotaisiais	55	ADJECTIVE	naudoti
-naudotąja	55	ADJECTIVE	naudoti
-naudotosiomis	55	ADJECTIVE	naudoti
-naudotajame	55	ADJECTIVE	naudoti
-naudotuosiuose	55	ADJECTIVE	naudoti
-naudotojoje	55	ADJECTIVE	naudoti
-naudotosiose	55	ADJECTIVE	naudoti
+naudotam	55	ADJECTIVE	naudotas
+naudotiems	55	ADJECTIVE	naudotas
+naudotai	55	ADJECTIVE	naudotas
+naudotoms	55	ADJECTIVE	naudotas
+naudotomis	55	ADJECTIVE	naudotas
+naudotame	55	ADJECTIVE	naudotas
+naudotuose	55	ADJECTIVE	naudotas
+naudotoje	55	ADJECTIVE	naudotas
+naudotose	55	ADJECTIVE	naudotas
+naudotasis	55	ADJECTIVE	naudotas
+naudotieji	55	ADJECTIVE	naudotas
+naudotoji	55	ADJECTIVE	naudotas
+naudotosios	55	ADJECTIVE	naudotas
+naudotųjų	55	ADJECTIVE	naudotas
+naudotajam	55	ADJECTIVE	naudotas
+naudotiesiems	55	ADJECTIVE	naudotas
+naudotajai	55	ADJECTIVE	naudotas
+naudotosioms	55	ADJECTIVE	naudotas
+naudotąjį	55	ADJECTIVE	naudotas
+naudotuosius	55	ADJECTIVE	naudotas
+naudotąją	55	ADJECTIVE	naudotas
+naudotąsias	55	ADJECTIVE	naudotas
+naudotuoju	55	ADJECTIVE	naudotas
+naudotaisiais	55	ADJECTIVE	naudotas
+naudotąja	55	ADJECTIVE	naudotas
+naudotosiomis	55	ADJECTIVE	naudotas
+naudotajame	55	ADJECTIVE	naudotas
+naudotuosiuose	55	ADJECTIVE	naudotas
+naudotojoje	55	ADJECTIVE	naudotas
+naudotosiose	55	ADJECTIVE	naudotas
 skaniausias	55	ADJECTIVE	skanus
 tarybinėms	55	ADJECTIVE	tarybinis
 tarybines	55	ADJECTIVE	tarybinis
@@ -52174,7 +52174,7 @@ unplugged	54	OTHER
 prakeiksmas	54	OTHER
 hipposideros	54	OTHER
 minėjimai	54	OTHER
-mylimosios	54	OTHER	mylėti
+mylimosios	54	OTHER	mylimas
 grimų	54	OTHER
 steigėsi	54	OTHER
 kodansha	54	OTHER
@@ -52781,7 +52781,7 @@ matysim	54	VERB	matyti
 nematytas	54	VERB	matyti
 monstrą	54	NOUN,OTHER	monstras
 mylimi	54	VERB	mylėti
-mylimųjų	54	VERB	mylėti
+mylimųjų	54	VERB	mylimas
 mylinčių	54	VERB	mylėti
 mąstome	54	VERB	mąstyti
 namelius	54	NOUN,OTHER	namelis
@@ -53376,7 +53376,7 @@ iter	53	OTHER
 ragainėje	53	OTHER
 sklandytuvu	53	OTHER
 laimingasis	53	ADJECTIVE	laimingas
-šokantis	53	VERB	šokti
+šokantis	53	VERB
 užpildas	53	OTHER
 snapeliu	53	OTHER
 etiudus	53	OTHER
@@ -53602,7 +53602,7 @@ desperatiškai	53	OTHER
 oralinis	53	OTHER
 kiekvienąkart	53	OTHER
 termometras	53	OTHER
-baigiamoji	53	OTHER	baigti
+baigiamoji	53	OTHER	baigiamas
 tiltelio	53	OTHER
 didžia	53	OTHER
 palengvėjo	53	OTHER
@@ -53866,7 +53866,7 @@ suprastinai	53	VERB	suprasti
 įrašysiant	53	VERB	įrašyti
 įrašyte	53	VERB	įrašyti
 įrašytinai	53	VERB	įrašyti
-girtų	53	ADJECTIVE	girti
+girtų	53	ADJECTIVE	girtas
 kūrybiniams	53	ADJECTIVE	kūrybinis
 kūrybinėms	53	ADJECTIVE	kūrybinis
 kūrybiniais	53	ADJECTIVE	kūrybinis
@@ -55086,119 +55086,119 @@ psichologiniame	52	ADJECTIVE	psichologinis
 psichologiniuose	52	ADJECTIVE	psichologinis
 psichologinėje	52	ADJECTIVE	psichologinis
 psichologinėse	52	ADJECTIVE	psichologinis
-rimtam	52	ADJECTIVE	rimti
-rimtiems	52	ADJECTIVE	rimti
-rimtoms	52	ADJECTIVE	rimti
-rimtame	52	ADJECTIVE	rimti
-rimtuose	52	ADJECTIVE	rimti
-rimtoje	52	ADJECTIVE	rimti
-rimtose	52	ADJECTIVE	rimti
-rimtesnis	52	ADJECTIVE	rimti
-rimtesni	52	ADJECTIVE	rimti
-rimtesnė	52	ADJECTIVE	rimti
-rimtesnės	52	ADJECTIVE	rimti
-rimtesnio	52	ADJECTIVE	rimti
-rimtesniam	52	ADJECTIVE	rimti
-rimtesniems	52	ADJECTIVE	rimti
-rimtesnei	52	ADJECTIVE	rimti
-rimtesnėms	52	ADJECTIVE	rimti
-rimtesnį	52	ADJECTIVE	rimti
-rimtesnius	52	ADJECTIVE	rimti
-rimtesnę	52	ADJECTIVE	rimti
-rimtesnes	52	ADJECTIVE	rimti
-rimtesniu	52	ADJECTIVE	rimti
-rimtesniais	52	ADJECTIVE	rimti
-rimtesne	52	ADJECTIVE	rimti
-rimtesnėmis	52	ADJECTIVE	rimti
-rimtesniame	52	ADJECTIVE	rimti
-rimtesniuose	52	ADJECTIVE	rimti
-rimtesnėje	52	ADJECTIVE	rimti
-rimtesnėse	52	ADJECTIVE	rimti
-rimčiausia	52	ADJECTIVE	rimti
-rimčiausias	52	ADJECTIVE	rimti
-rimčiausi	52	ADJECTIVE	rimti
-rimčiausios	52	ADJECTIVE	rimti
-rimčiausio	52	ADJECTIVE	rimti
-rimčiausių	52	ADJECTIVE	rimti
-rimčiausiam	52	ADJECTIVE	rimti
-rimčiausiems	52	ADJECTIVE	rimti
-rimčiausiai	52	ADJECTIVE	rimti
-rimčiausioms	52	ADJECTIVE	rimti
-rimčiausią	52	ADJECTIVE	rimti
-rimčiausius	52	ADJECTIVE	rimti
-rimčiausiu	52	ADJECTIVE	rimti
-rimčiausiais	52	ADJECTIVE	rimti
-rimčiausiomis	52	ADJECTIVE	rimti
-rimčiausiame	52	ADJECTIVE	rimti
-rimčiausiuose	52	ADJECTIVE	rimti
-rimčiausioje	52	ADJECTIVE	rimti
-rimčiausiose	52	ADJECTIVE	rimti
-rimtasis	52	ADJECTIVE	rimti
-rimtieji	52	ADJECTIVE	rimti
-rimtoji	52	ADJECTIVE	rimti
-rimtosios	52	ADJECTIVE	rimti
-rimtojo	52	ADJECTIVE	rimti
-rimtųjų	52	ADJECTIVE	rimti
-rimtajam	52	ADJECTIVE	rimti
-rimtiesiems	52	ADJECTIVE	rimti
-rimtajai	52	ADJECTIVE	rimti
-rimtosioms	52	ADJECTIVE	rimti
-rimtąjį	52	ADJECTIVE	rimti
-rimtuosius	52	ADJECTIVE	rimti
-rimtąją	52	ADJECTIVE	rimti
-rimtąsias	52	ADJECTIVE	rimti
-rimtuoju	52	ADJECTIVE	rimti
-rimtaisiais	52	ADJECTIVE	rimti
-rimtąja	52	ADJECTIVE	rimti
-rimtosiomis	52	ADJECTIVE	rimti
-rimtajame	52	ADJECTIVE	rimti
-rimtuosiuose	52	ADJECTIVE	rimti
-rimtojoje	52	ADJECTIVE	rimti
-rimtosiose	52	ADJECTIVE	rimti
-rimtesnysis	52	ADJECTIVE	rimti
-rimtesnieji	52	ADJECTIVE	rimti
-rimtesnioji	52	ADJECTIVE	rimti
-rimtesniosios	52	ADJECTIVE	rimti
-rimtesniojo	52	ADJECTIVE	rimti
-rimtesniųjų	52	ADJECTIVE	rimti
-rimtesniajam	52	ADJECTIVE	rimti
-rimtesniesiems	52	ADJECTIVE	rimti
-rimtesniajai	52	ADJECTIVE	rimti
-rimtesniosioms	52	ADJECTIVE	rimti
-rimtesnįjį	52	ADJECTIVE	rimti
-rimtesniuosius	52	ADJECTIVE	rimti
-rimtesniąją	52	ADJECTIVE	rimti
-rimtesniąsias	52	ADJECTIVE	rimti
-rimtesniuoju	52	ADJECTIVE	rimti
-rimtesniaisiais	52	ADJECTIVE	rimti
-rimtesniąja	52	ADJECTIVE	rimti
-rimtesniosiomis	52	ADJECTIVE	rimti
-rimtesniajame	52	ADJECTIVE	rimti
-rimtesniuosiuose	52	ADJECTIVE	rimti
-rimtesniojoje	52	ADJECTIVE	rimti
-rimtesniosiose	52	ADJECTIVE	rimti
-rimčiausiasis	52	ADJECTIVE	rimti
-rimčiausieji	52	ADJECTIVE	rimti
-rimčiausioji	52	ADJECTIVE	rimti
-rimčiausiosios	52	ADJECTIVE	rimti
-rimčiausiojo	52	ADJECTIVE	rimti
-rimčiausiųjų	52	ADJECTIVE	rimti
-rimčiausiajam	52	ADJECTIVE	rimti
-rimčiausiesiems	52	ADJECTIVE	rimti
-rimčiausiajai	52	ADJECTIVE	rimti
-rimčiausiosioms	52	ADJECTIVE	rimti
-rimčiausiąjį	52	ADJECTIVE	rimti
-rimčiausiuosius	52	ADJECTIVE	rimti
-rimčiausiąją	52	ADJECTIVE	rimti
-rimčiausiąsias	52	ADJECTIVE	rimti
-rimčiausiuoju	52	ADJECTIVE	rimti
-rimčiausiaisiais	52	ADJECTIVE	rimti
-rimčiausiąja	52	ADJECTIVE	rimti
-rimčiausiosiomis	52	ADJECTIVE	rimti
-rimčiausiajame	52	ADJECTIVE	rimti
-rimčiausiuosiuose	52	ADJECTIVE	rimti
-rimčiausiojoje	52	ADJECTIVE	rimti
-rimčiausiosiose	52	ADJECTIVE	rimti
+rimtam	52	ADJECTIVE	rimtas
+rimtiems	52	ADJECTIVE	rimtas
+rimtoms	52	ADJECTIVE	rimtas
+rimtame	52	ADJECTIVE	rimtas
+rimtuose	52	ADJECTIVE	rimtas
+rimtoje	52	ADJECTIVE	rimtas
+rimtose	52	ADJECTIVE	rimtas
+rimtesnis	52	ADJECTIVE	rimtas
+rimtesni	52	ADJECTIVE	rimtas
+rimtesnė	52	ADJECTIVE	rimtas
+rimtesnės	52	ADJECTIVE	rimtas
+rimtesnio	52	ADJECTIVE	rimtas
+rimtesniam	52	ADJECTIVE	rimtas
+rimtesniems	52	ADJECTIVE	rimtas
+rimtesnei	52	ADJECTIVE	rimtas
+rimtesnėms	52	ADJECTIVE	rimtas
+rimtesnį	52	ADJECTIVE	rimtas
+rimtesnius	52	ADJECTIVE	rimtas
+rimtesnę	52	ADJECTIVE	rimtas
+rimtesnes	52	ADJECTIVE	rimtas
+rimtesniu	52	ADJECTIVE	rimtas
+rimtesniais	52	ADJECTIVE	rimtas
+rimtesne	52	ADJECTIVE	rimtas
+rimtesnėmis	52	ADJECTIVE	rimtas
+rimtesniame	52	ADJECTIVE	rimtas
+rimtesniuose	52	ADJECTIVE	rimtas
+rimtesnėje	52	ADJECTIVE	rimtas
+rimtesnėse	52	ADJECTIVE	rimtas
+rimčiausia	52	ADJECTIVE	rimtas
+rimčiausias	52	ADJECTIVE	rimtas
+rimčiausi	52	ADJECTIVE	rimtas
+rimčiausios	52	ADJECTIVE	rimtas
+rimčiausio	52	ADJECTIVE	rimtas
+rimčiausių	52	ADJECTIVE	rimtas
+rimčiausiam	52	ADJECTIVE	rimtas
+rimčiausiems	52	ADJECTIVE	rimtas
+rimčiausiai	52	ADJECTIVE	rimtas
+rimčiausioms	52	ADJECTIVE	rimtas
+rimčiausią	52	ADJECTIVE	rimtas
+rimčiausius	52	ADJECTIVE	rimtas
+rimčiausiu	52	ADJECTIVE	rimtas
+rimčiausiais	52	ADJECTIVE	rimtas
+rimčiausiomis	52	ADJECTIVE	rimtas
+rimčiausiame	52	ADJECTIVE	rimtas
+rimčiausiuose	52	ADJECTIVE	rimtas
+rimčiausioje	52	ADJECTIVE	rimtas
+rimčiausiose	52	ADJECTIVE	rimtas
+rimtasis	52	ADJECTIVE	rimtas
+rimtieji	52	ADJECTIVE	rimtas
+rimtoji	52	ADJECTIVE	rimtas
+rimtosios	52	ADJECTIVE	rimtas
+rimtojo	52	ADJECTIVE	rimtas
+rimtųjų	52	ADJECTIVE	rimtas
+rimtajam	52	ADJECTIVE	rimtas
+rimtiesiems	52	ADJECTIVE	rimtas
+rimtajai	52	ADJECTIVE	rimtas
+rimtosioms	52	ADJECTIVE	rimtas
+rimtąjį	52	ADJECTIVE	rimtas
+rimtuosius	52	ADJECTIVE	rimtas
+rimtąją	52	ADJECTIVE	rimtas
+rimtąsias	52	ADJECTIVE	rimtas
+rimtuoju	52	ADJECTIVE	rimtas
+rimtaisiais	52	ADJECTIVE	rimtas
+rimtąja	52	ADJECTIVE	rimtas
+rimtosiomis	52	ADJECTIVE	rimtas
+rimtajame	52	ADJECTIVE	rimtas
+rimtuosiuose	52	ADJECTIVE	rimtas
+rimtojoje	52	ADJECTIVE	rimtas
+rimtosiose	52	ADJECTIVE	rimtas
+rimtesnysis	52	ADJECTIVE	rimtas
+rimtesnieji	52	ADJECTIVE	rimtas
+rimtesnioji	52	ADJECTIVE	rimtas
+rimtesniosios	52	ADJECTIVE	rimtas
+rimtesniojo	52	ADJECTIVE	rimtas
+rimtesniųjų	52	ADJECTIVE	rimtas
+rimtesniajam	52	ADJECTIVE	rimtas
+rimtesniesiems	52	ADJECTIVE	rimtas
+rimtesniajai	52	ADJECTIVE	rimtas
+rimtesniosioms	52	ADJECTIVE	rimtas
+rimtesnįjį	52	ADJECTIVE	rimtas
+rimtesniuosius	52	ADJECTIVE	rimtas
+rimtesniąją	52	ADJECTIVE	rimtas
+rimtesniąsias	52	ADJECTIVE	rimtas
+rimtesniuoju	52	ADJECTIVE	rimtas
+rimtesniaisiais	52	ADJECTIVE	rimtas
+rimtesniąja	52	ADJECTIVE	rimtas
+rimtesniosiomis	52	ADJECTIVE	rimtas
+rimtesniajame	52	ADJECTIVE	rimtas
+rimtesniuosiuose	52	ADJECTIVE	rimtas
+rimtesniojoje	52	ADJECTIVE	rimtas
+rimtesniosiose	52	ADJECTIVE	rimtas
+rimčiausiasis	52	ADJECTIVE	rimtas
+rimčiausieji	52	ADJECTIVE	rimtas
+rimčiausioji	52	ADJECTIVE	rimtas
+rimčiausiosios	52	ADJECTIVE	rimtas
+rimčiausiojo	52	ADJECTIVE	rimtas
+rimčiausiųjų	52	ADJECTIVE	rimtas
+rimčiausiajam	52	ADJECTIVE	rimtas
+rimčiausiesiems	52	ADJECTIVE	rimtas
+rimčiausiajai	52	ADJECTIVE	rimtas
+rimčiausiosioms	52	ADJECTIVE	rimtas
+rimčiausiąjį	52	ADJECTIVE	rimtas
+rimčiausiuosius	52	ADJECTIVE	rimtas
+rimčiausiąją	52	ADJECTIVE	rimtas
+rimčiausiąsias	52	ADJECTIVE	rimtas
+rimčiausiuoju	52	ADJECTIVE	rimtas
+rimčiausiaisiais	52	ADJECTIVE	rimtas
+rimčiausiąja	52	ADJECTIVE	rimtas
+rimčiausiosiomis	52	ADJECTIVE	rimtas
+rimčiausiajame	52	ADJECTIVE	rimtas
+rimčiausiuosiuose	52	ADJECTIVE	rimtas
+rimčiausiojoje	52	ADJECTIVE	rimtas
+rimčiausiosiose	52	ADJECTIVE	rimtas
 siaubingą	52	ADJECTIVE	siaubingas
 struktūriniam	52	ADJECTIVE	struktūrinis
 struktūriniams	52	ADJECTIVE	struktūrinis
@@ -56648,7 +56648,7 @@ hokaido	50	OTHER
 tadžikijos	50	OTHER
 ponto	50	OTHER
 lesoto	50	OTHER
-kalbančiųjų	50	OTHER	kalbėti
+kalbančiųjų	50	OTHER	kalbantis
 mitologinis	50	OTHER
 apside	50	OTHER
 kalnyno	50	NOUN,OTHER	kalnynas
@@ -57097,7 +57097,7 @@ parazitinės	50	OTHER	parazitinis
 skydblakės	50	OTHER
 dakija	50	OTHER
 banginius	50	NOUN,OTHER	banginis
-šiltuose	50	ADJECTIVE	šilti
+šiltuose	50	ADJECTIVE	šiltas
 citologija	50	OTHER
 izotopai	50	NOUN,OTHER	izotopas
 volgą	50	OTHER
@@ -59705,7 +59705,7 @@ pamatytas	49	VERB	pamatyti
 neparduoda	49	VERB	parduoti
 pasiekėte	49	VERB	pasiekti
 nepastebėjome	49	VERB	pastebėti
-pažįstamam	49	VERB,ADJECTIVE	pažinti
+pažįstamam	49	VERB,ADJECTIVE	pažįstamas
 pažiūrėsiu	49	VERB	pažiūrėti
 perėjome	49	VERB	pereiti
 pisa	49	VERB
@@ -60196,7 +60196,7 @@ pelėdiniai	48	OTHER
 pelėausis	48	OTHER
 kūrėjui	48	NOUN,OTHER	kūrėjas
 nemini	48	OTHER	minti
-mirusysis	48	OTHER	mirti
+mirusysis	48	OTHER	miręs
 aukojimai	48	OTHER
 trumpame	48	ADJECTIVE	trumpas
 skysčiams	48	NOUN,OTHER	skystis
@@ -60882,7 +60882,7 @@ neatleidžia	48	VERB	atleisti
 neatrodys	48	VERB	atrodyti
 atsakinėja	48	VERB	atsakinėti
 atvirumu	48	NOUN,OTHER	atvirumas
-baigiamojoje	48	VERB	baigti
+baigiamojoje	48	VERB	baigiamas
 banalus	48	ADJECTIVE
 bauginantis	48	VERB	bauginti
 bendradarbiaujame	48	VERB	bendradarbiauti
@@ -60941,7 +60941,7 @@ mergytei	48	NOUN,OTHER	mergytė
 mergytę	48	NOUN,OTHER	mergytė
 mokiau	48	VERB	mokyti
 nemokame	48	VERB	mokėti
-mylimajam	48	VERB	mylėti
+mylimajam	48	VERB	mylimas
 mylintys	48	VERB	mylėti
 mylinčios	48	VERB	mylėti
 mėgstanti	48	VERB	mėgti
@@ -61386,7 +61386,7 @@ tapati	47	OTHER
 plastiką	47	OTHER
 lydiminė	47	OTHER
 konkurentu	47	OTHER
-valgomosios	47	ADJECTIVE	valgyti
+valgomosios	47	ADJECTIVE	valgomas
 koncertais	47	NOUN,OTHER	koncertas
 kompaktinę	47	OTHER
 perleidimas	47	OTHER
@@ -61541,7 +61541,7 @@ vienovės	47	OTHER
 bydgoszcz	47	OTHER
 hamburgą	47	OTHER
 supyko	47	OTHER
-pagrįstų	47	OTHER	pagrįsti
+pagrįstų	47	OTHER	pagrįstas
 paralelės	47	OTHER
 protrūkis	47	OTHER
 staliną	47	OTHER
@@ -62306,7 +62306,7 @@ bėgtinas	47	VERB	bėgti
 bėgtinai	47	VERB	bėgti
 dainuojąs	47	VERB	dainuoti
 dainuojantis	47	VERB	dainuoti
-dainuojamas	47	VERB	dainuoti
+dainuojamas	47	VERB
 dainavęs	47	VERB	dainuoti
 dainuotas	47	VERB	dainuoti
 dainuodavęs	47	VERB	dainuoti
@@ -62496,121 +62496,121 @@ finansiniame	47	ADJECTIVE	finansinis
 finansiniuose	47	ADJECTIVE	finansinis
 finansinėje	47	ADJECTIVE	finansinis
 finansinėse	47	ADJECTIVE	finansinis
-neįprastam	47	ADJECTIVE	įprasti
-neįprastiems	47	ADJECTIVE	įprasti
-neįprastoms	47	ADJECTIVE	įprasti
-neįprastame	47	ADJECTIVE	įprasti
-neįprastuose	47	ADJECTIVE	įprasti
-neįprastoje	47	ADJECTIVE	įprasti
-neįprastose	47	ADJECTIVE	įprasti
-neįprastiau	47	ADJECTIVE	įprasti
-neįprastesnis	47	ADJECTIVE	įprasti
-neįprastesni	47	ADJECTIVE	įprasti
-neįprastesnė	47	ADJECTIVE	įprasti
-neįprastesnės	47	ADJECTIVE	įprasti
-neįprastesnio	47	ADJECTIVE	įprasti
-neįprastesnių	47	ADJECTIVE	įprasti
-neįprastesniam	47	ADJECTIVE	įprasti
-neįprastesniems	47	ADJECTIVE	įprasti
-neįprastesnei	47	ADJECTIVE	įprasti
-neįprastesnėms	47	ADJECTIVE	įprasti
-neįprastesnį	47	ADJECTIVE	įprasti
-neįprastesnius	47	ADJECTIVE	įprasti
-neįprastesnę	47	ADJECTIVE	įprasti
-neįprastesnes	47	ADJECTIVE	įprasti
-neįprastesniu	47	ADJECTIVE	įprasti
-neįprastesniais	47	ADJECTIVE	įprasti
-neįprastesne	47	ADJECTIVE	įprasti
-neįprastesnėmis	47	ADJECTIVE	įprasti
-neįprastesniame	47	ADJECTIVE	įprasti
-neįprastesniuose	47	ADJECTIVE	įprasti
-neįprastesnėje	47	ADJECTIVE	įprasti
-neįprastesnėse	47	ADJECTIVE	įprasti
-neįprastiausia	47	ADJECTIVE	įprasti
-neįprastiausias	47	ADJECTIVE	įprasti
-neįprastiausi	47	ADJECTIVE	įprasti
-neįprastiausios	47	ADJECTIVE	įprasti
-neįprastiausio	47	ADJECTIVE	įprasti
-neįprastiausių	47	ADJECTIVE	įprasti
-neįprastiausiam	47	ADJECTIVE	įprasti
-neįprastiausiems	47	ADJECTIVE	įprasti
-neįprastiausiai	47	ADJECTIVE	įprasti
-neįprastiausioms	47	ADJECTIVE	įprasti
-neįprastiausią	47	ADJECTIVE	įprasti
-neįprastiausius	47	ADJECTIVE	įprasti
-neįprastiausiu	47	ADJECTIVE	įprasti
-neįprastiausiais	47	ADJECTIVE	įprasti
-neįprastiausiomis	47	ADJECTIVE	įprasti
-neįprastiausiame	47	ADJECTIVE	įprasti
-neįprastiausiuose	47	ADJECTIVE	įprasti
-neįprastiausioje	47	ADJECTIVE	įprasti
-neįprastiausiose	47	ADJECTIVE	įprasti
-neįprastasis	47	ADJECTIVE	įprasti
-neįprastieji	47	ADJECTIVE	įprasti
-neįprastoji	47	ADJECTIVE	įprasti
-neįprastosios	47	ADJECTIVE	įprasti
-neįprastojo	47	ADJECTIVE	įprasti
-neįprastųjų	47	ADJECTIVE	įprasti
-neįprastajam	47	ADJECTIVE	įprasti
-neįprastiesiems	47	ADJECTIVE	įprasti
-neįprastajai	47	ADJECTIVE	įprasti
-neįprastosioms	47	ADJECTIVE	įprasti
-neįprastąjį	47	ADJECTIVE	įprasti
-neįprastuosius	47	ADJECTIVE	įprasti
-neįprastąją	47	ADJECTIVE	įprasti
-neįprastąsias	47	ADJECTIVE	įprasti
-neįprastuoju	47	ADJECTIVE	įprasti
-neįprastaisiais	47	ADJECTIVE	įprasti
-neįprastąja	47	ADJECTIVE	įprasti
-neįprastosiomis	47	ADJECTIVE	įprasti
-neįprastajame	47	ADJECTIVE	įprasti
-neįprastuosiuose	47	ADJECTIVE	įprasti
-neįprastojoje	47	ADJECTIVE	įprasti
-neįprastosiose	47	ADJECTIVE	įprasti
-neįprastesnysis	47	ADJECTIVE	įprasti
-neįprastesnieji	47	ADJECTIVE	įprasti
-neįprastesnioji	47	ADJECTIVE	įprasti
-neįprastesniosios	47	ADJECTIVE	įprasti
-neįprastesniojo	47	ADJECTIVE	įprasti
-neįprastesniųjų	47	ADJECTIVE	įprasti
-neįprastesniajam	47	ADJECTIVE	įprasti
-neįprastesniesiems	47	ADJECTIVE	įprasti
-neįprastesniajai	47	ADJECTIVE	įprasti
-neįprastesniosioms	47	ADJECTIVE	įprasti
-neįprastesnįjį	47	ADJECTIVE	įprasti
-neįprastesniuosius	47	ADJECTIVE	įprasti
-neįprastesniąją	47	ADJECTIVE	įprasti
-neįprastesniąsias	47	ADJECTIVE	įprasti
-neįprastesniuoju	47	ADJECTIVE	įprasti
-neįprastesniaisiais	47	ADJECTIVE	įprasti
-neįprastesniąja	47	ADJECTIVE	įprasti
-neįprastesniosiomis	47	ADJECTIVE	įprasti
-neįprastesniajame	47	ADJECTIVE	įprasti
-neįprastesniuosiuose	47	ADJECTIVE	įprasti
-neįprastesniojoje	47	ADJECTIVE	įprasti
-neįprastesniosiose	47	ADJECTIVE	įprasti
-neįprastiausiasis	47	ADJECTIVE	įprasti
-neįprastiausieji	47	ADJECTIVE	įprasti
-neįprastiausioji	47	ADJECTIVE	įprasti
-neįprastiausiosios	47	ADJECTIVE	įprasti
-neįprastiausiojo	47	ADJECTIVE	įprasti
-neįprastiausiųjų	47	ADJECTIVE	įprasti
-neįprastiausiajam	47	ADJECTIVE	įprasti
-neįprastiausiesiems	47	ADJECTIVE	įprasti
-neįprastiausiajai	47	ADJECTIVE	įprasti
-neįprastiausiosioms	47	ADJECTIVE	įprasti
-neįprastiausiąjį	47	ADJECTIVE	įprasti
-neįprastiausiuosius	47	ADJECTIVE	įprasti
-neįprastiausiąją	47	ADJECTIVE	įprasti
-neįprastiausiąsias	47	ADJECTIVE	įprasti
-neįprastiausiuoju	47	ADJECTIVE	įprasti
-neįprastiausiaisiais	47	ADJECTIVE	įprasti
-neįprastiausiąja	47	ADJECTIVE	įprasti
-neįprastiausiosiomis	47	ADJECTIVE	įprasti
-neįprastiausiajame	47	ADJECTIVE	įprasti
-neįprastiausiuosiuose	47	ADJECTIVE	įprasti
-neįprastiausiojoje	47	ADJECTIVE	įprasti
-neįprastiausiosiose	47	ADJECTIVE	įprasti
+neįprastam	47	ADJECTIVE	neįprastas
+neįprastiems	47	ADJECTIVE	neįprastas
+neįprastoms	47	ADJECTIVE	neįprastas
+neįprastame	47	ADJECTIVE	neįprastas
+neįprastuose	47	ADJECTIVE	neįprastas
+neįprastoje	47	ADJECTIVE	neįprastas
+neįprastose	47	ADJECTIVE	neįprastas
+neįprastiau	47	ADJECTIVE	neįprastas
+neįprastesnis	47	ADJECTIVE	neįprastas
+neįprastesni	47	ADJECTIVE	neįprastas
+neįprastesnė	47	ADJECTIVE	neįprastas
+neįprastesnės	47	ADJECTIVE	neįprastas
+neįprastesnio	47	ADJECTIVE	neįprastas
+neįprastesnių	47	ADJECTIVE	neįprastas
+neįprastesniam	47	ADJECTIVE	neįprastas
+neįprastesniems	47	ADJECTIVE	neįprastas
+neįprastesnei	47	ADJECTIVE	neįprastas
+neįprastesnėms	47	ADJECTIVE	neįprastas
+neįprastesnį	47	ADJECTIVE	neįprastas
+neįprastesnius	47	ADJECTIVE	neįprastas
+neįprastesnę	47	ADJECTIVE	neįprastas
+neįprastesnes	47	ADJECTIVE	neįprastas
+neįprastesniu	47	ADJECTIVE	neįprastas
+neįprastesniais	47	ADJECTIVE	neįprastas
+neįprastesne	47	ADJECTIVE	neįprastas
+neįprastesnėmis	47	ADJECTIVE	neįprastas
+neįprastesniame	47	ADJECTIVE	neįprastas
+neįprastesniuose	47	ADJECTIVE	neįprastas
+neįprastesnėje	47	ADJECTIVE	neįprastas
+neįprastesnėse	47	ADJECTIVE	neįprastas
+neįprastiausia	47	ADJECTIVE	neįprastas
+neįprastiausias	47	ADJECTIVE	neįprastas
+neįprastiausi	47	ADJECTIVE	neįprastas
+neįprastiausios	47	ADJECTIVE	neįprastas
+neįprastiausio	47	ADJECTIVE	neįprastas
+neįprastiausių	47	ADJECTIVE	neįprastas
+neįprastiausiam	47	ADJECTIVE	neįprastas
+neįprastiausiems	47	ADJECTIVE	neįprastas
+neįprastiausiai	47	ADJECTIVE	neįprastas
+neįprastiausioms	47	ADJECTIVE	neįprastas
+neįprastiausią	47	ADJECTIVE	neįprastas
+neįprastiausius	47	ADJECTIVE	neįprastas
+neįprastiausiu	47	ADJECTIVE	neįprastas
+neįprastiausiais	47	ADJECTIVE	neįprastas
+neįprastiausiomis	47	ADJECTIVE	neįprastas
+neįprastiausiame	47	ADJECTIVE	neįprastas
+neįprastiausiuose	47	ADJECTIVE	neįprastas
+neįprastiausioje	47	ADJECTIVE	neįprastas
+neįprastiausiose	47	ADJECTIVE	neįprastas
+neįprastasis	47	ADJECTIVE	neįprastas
+neįprastieji	47	ADJECTIVE	neįprastas
+neįprastoji	47	ADJECTIVE	neįprastas
+neįprastosios	47	ADJECTIVE	neįprastas
+neįprastojo	47	ADJECTIVE	neįprastas
+neįprastųjų	47	ADJECTIVE	neįprastas
+neįprastajam	47	ADJECTIVE	neįprastas
+neįprastiesiems	47	ADJECTIVE	neįprastas
+neįprastajai	47	ADJECTIVE	neįprastas
+neįprastosioms	47	ADJECTIVE	neįprastas
+neįprastąjį	47	ADJECTIVE	neįprastas
+neįprastuosius	47	ADJECTIVE	neįprastas
+neįprastąją	47	ADJECTIVE	neįprastas
+neįprastąsias	47	ADJECTIVE	neįprastas
+neįprastuoju	47	ADJECTIVE	neįprastas
+neįprastaisiais	47	ADJECTIVE	neįprastas
+neįprastąja	47	ADJECTIVE	neįprastas
+neįprastosiomis	47	ADJECTIVE	neįprastas
+neįprastajame	47	ADJECTIVE	neįprastas
+neįprastuosiuose	47	ADJECTIVE	neįprastas
+neįprastojoje	47	ADJECTIVE	neįprastas
+neįprastosiose	47	ADJECTIVE	neįprastas
+neįprastesnysis	47	ADJECTIVE	neįprastas
+neįprastesnieji	47	ADJECTIVE	neįprastas
+neįprastesnioji	47	ADJECTIVE	neįprastas
+neįprastesniosios	47	ADJECTIVE	neįprastas
+neįprastesniojo	47	ADJECTIVE	neįprastas
+neįprastesniųjų	47	ADJECTIVE	neįprastas
+neįprastesniajam	47	ADJECTIVE	neįprastas
+neįprastesniesiems	47	ADJECTIVE	neįprastas
+neįprastesniajai	47	ADJECTIVE	neįprastas
+neįprastesniosioms	47	ADJECTIVE	neįprastas
+neįprastesnįjį	47	ADJECTIVE	neįprastas
+neįprastesniuosius	47	ADJECTIVE	neįprastas
+neįprastesniąją	47	ADJECTIVE	neįprastas
+neįprastesniąsias	47	ADJECTIVE	neįprastas
+neįprastesniuoju	47	ADJECTIVE	neįprastas
+neįprastesniaisiais	47	ADJECTIVE	neįprastas
+neįprastesniąja	47	ADJECTIVE	neįprastas
+neįprastesniosiomis	47	ADJECTIVE	neįprastas
+neįprastesniajame	47	ADJECTIVE	neįprastas
+neįprastesniuosiuose	47	ADJECTIVE	neįprastas
+neįprastesniojoje	47	ADJECTIVE	neįprastas
+neįprastesniosiose	47	ADJECTIVE	neįprastas
+neįprastiausiasis	47	ADJECTIVE	neįprastas
+neįprastiausieji	47	ADJECTIVE	neįprastas
+neįprastiausioji	47	ADJECTIVE	neįprastas
+neįprastiausiosios	47	ADJECTIVE	neįprastas
+neįprastiausiojo	47	ADJECTIVE	neįprastas
+neįprastiausiųjų	47	ADJECTIVE	neįprastas
+neįprastiausiajam	47	ADJECTIVE	neįprastas
+neįprastiausiesiems	47	ADJECTIVE	neįprastas
+neįprastiausiajai	47	ADJECTIVE	neįprastas
+neįprastiausiosioms	47	ADJECTIVE	neįprastas
+neįprastiausiąjį	47	ADJECTIVE	neįprastas
+neįprastiausiuosius	47	ADJECTIVE	neįprastas
+neįprastiausiąją	47	ADJECTIVE	neįprastas
+neįprastiausiąsias	47	ADJECTIVE	neįprastas
+neįprastiausiuoju	47	ADJECTIVE	neįprastas
+neįprastiausiaisiais	47	ADJECTIVE	neįprastas
+neįprastiausiąja	47	ADJECTIVE	neįprastas
+neįprastiausiosiomis	47	ADJECTIVE	neįprastas
+neįprastiausiajame	47	ADJECTIVE	neįprastas
+neįprastiausiuosiuose	47	ADJECTIVE	neįprastas
+neįprastiausiojoje	47	ADJECTIVE	neįprastas
+neįprastiausiosiose	47	ADJECTIVE	neįprastas
 rytiniam	47	ADJECTIVE	rytinis
 rytiniams	47	ADJECTIVE	rytinis
 rytinėms	47	ADJECTIVE	rytinis
@@ -63018,7 +63018,7 @@ paveldimi	46	OTHER
 maksimumas	46	OTHER
 sovietinį	46	ADJECTIVE	sovietinis
 paskelbiant	46	OTHER
-kaltais	46	NOUN,ADJECTIVE	kalti
+kaltais	46	NOUN,ADJECTIVE	kaltas
 neretvos	46	OTHER
 trejeto	46	NOUN,OTHER	trejetas
 šumanas	46	OTHER
@@ -63925,14 +63925,14 @@ kalendoriui	46	NOUN,OTHER	kalendorius
 kalendoriams	46	NOUN,OTHER	kalendorius
 kalendoriais	46	NOUN,OTHER	kalendorius
 kalendoriau	46	NOUN,OTHER	kalendorius
-kaltai	46	NOUN,ADJECTIVE	kalti
-kaltų	46	NOUN,ADJECTIVE	kalti
-kaltui	46	NOUN,OTHER	kalti
-kaltams	46	NOUN,OTHER	kalti
-kaltą	46	NOUN,ADJECTIVE	kalti
-kaltus	46	NOUN,ADJECTIVE	kalti
-kalte	46	NOUN,VERB	kalti
-kaltuose	46	NOUN,ADJECTIVE	kalti
+kaltai	46	NOUN,ADJECTIVE	kaltas
+kaltų	46	NOUN,ADJECTIVE	kaltas
+kaltui	46	NOUN,OTHER	kaltas
+kaltams	46	NOUN,OTHER	kaltas
+kaltą	46	NOUN,ADJECTIVE	kaltas
+kaltus	46	NOUN,ADJECTIVE	kaltas
+kalte	46	NOUN,VERB	kaltas
+kaltuose	46	NOUN,ADJECTIVE	kaltas
 kančiai	46	NOUN,OTHER	kančia
 kančiomis	46	NOUN,OTHER	kančia
 kančioje	46	NOUN,OTHER	kančia
@@ -64176,120 +64176,120 @@ atominiuose	46	ADJECTIVE	atominis
 atominėse	46	ADJECTIVE	atominis
 baisius	46	ADJECTIVE	baisus
 giedro	46	ADJECTIVE	giedras
-keistam	46	ADJECTIVE	keisti
-keistiems	46	ADJECTIVE	keisti
-keistoms	46	ADJECTIVE	keisti
-keistais	46	ADJECTIVE	keisti
-keistomis	46	ADJECTIVE	keisti
-keistame	46	ADJECTIVE	keisti
-keistuose	46	ADJECTIVE	keisti
-keistoje	46	ADJECTIVE	keisti
-keistose	46	ADJECTIVE	keisti
-keisčiau	46	ADJECTIVE	keisti
-keistesnis	46	ADJECTIVE	keisti
-keistesni	46	ADJECTIVE	keisti
-keistesnė	46	ADJECTIVE	keisti
-keistesnės	46	ADJECTIVE	keisti
-keistesnio	46	ADJECTIVE	keisti
-keistesnių	46	ADJECTIVE	keisti
-keistesniam	46	ADJECTIVE	keisti
-keistesniems	46	ADJECTIVE	keisti
-keistesnei	46	ADJECTIVE	keisti
-keistesnėms	46	ADJECTIVE	keisti
-keistesnį	46	ADJECTIVE	keisti
-keistesnius	46	ADJECTIVE	keisti
-keistesnę	46	ADJECTIVE	keisti
-keistesnes	46	ADJECTIVE	keisti
-keistesniu	46	ADJECTIVE	keisti
-keistesniais	46	ADJECTIVE	keisti
-keistesne	46	ADJECTIVE	keisti
-keistesnėmis	46	ADJECTIVE	keisti
-keistesniame	46	ADJECTIVE	keisti
-keistesniuose	46	ADJECTIVE	keisti
-keistesnėje	46	ADJECTIVE	keisti
-keistesnėse	46	ADJECTIVE	keisti
-keisčiausias	46	ADJECTIVE	keisti
-keisčiausi	46	ADJECTIVE	keisti
-keisčiausios	46	ADJECTIVE	keisti
-keisčiausio	46	ADJECTIVE	keisti
-keisčiausiam	46	ADJECTIVE	keisti
-keisčiausiems	46	ADJECTIVE	keisti
-keisčiausiai	46	ADJECTIVE	keisti
-keisčiausioms	46	ADJECTIVE	keisti
-keisčiausią	46	ADJECTIVE	keisti
-keisčiausius	46	ADJECTIVE	keisti
-keisčiausiu	46	ADJECTIVE	keisti
-keisčiausiais	46	ADJECTIVE	keisti
-keisčiausiomis	46	ADJECTIVE	keisti
-keisčiausiame	46	ADJECTIVE	keisti
-keisčiausiuose	46	ADJECTIVE	keisti
-keisčiausioje	46	ADJECTIVE	keisti
-keisčiausiose	46	ADJECTIVE	keisti
-keistieji	46	ADJECTIVE	keisti
-keistoji	46	ADJECTIVE	keisti
-keistosios	46	ADJECTIVE	keisti
-keistojo	46	ADJECTIVE	keisti
-keistųjų	46	ADJECTIVE	keisti
-keistajam	46	ADJECTIVE	keisti
-keistiesiems	46	ADJECTIVE	keisti
-keistajai	46	ADJECTIVE	keisti
-keistosioms	46	ADJECTIVE	keisti
-keistąjį	46	ADJECTIVE	keisti
-keistuosius	46	ADJECTIVE	keisti
-keistąją	46	ADJECTIVE	keisti
-keistąsias	46	ADJECTIVE	keisti
-keistuoju	46	ADJECTIVE	keisti
-keistaisiais	46	ADJECTIVE	keisti
-keistąja	46	ADJECTIVE	keisti
-keistosiomis	46	ADJECTIVE	keisti
-keistajame	46	ADJECTIVE	keisti
-keistuosiuose	46	ADJECTIVE	keisti
-keistojoje	46	ADJECTIVE	keisti
-keistosiose	46	ADJECTIVE	keisti
-keistesnysis	46	ADJECTIVE	keisti
-keistesnieji	46	ADJECTIVE	keisti
-keistesnioji	46	ADJECTIVE	keisti
-keistesniosios	46	ADJECTIVE	keisti
-keistesniojo	46	ADJECTIVE	keisti
-keistesniųjų	46	ADJECTIVE	keisti
-keistesniajam	46	ADJECTIVE	keisti
-keistesniesiems	46	ADJECTIVE	keisti
-keistesniajai	46	ADJECTIVE	keisti
-keistesniosioms	46	ADJECTIVE	keisti
-keistesnįjį	46	ADJECTIVE	keisti
-keistesniuosius	46	ADJECTIVE	keisti
-keistesniąją	46	ADJECTIVE	keisti
-keistesniąsias	46	ADJECTIVE	keisti
-keistesniuoju	46	ADJECTIVE	keisti
-keistesniaisiais	46	ADJECTIVE	keisti
-keistesniąja	46	ADJECTIVE	keisti
-keistesniosiomis	46	ADJECTIVE	keisti
-keistesniajame	46	ADJECTIVE	keisti
-keistesniuosiuose	46	ADJECTIVE	keisti
-keistesniojoje	46	ADJECTIVE	keisti
-keistesniosiose	46	ADJECTIVE	keisti
-keisčiausiasis	46	ADJECTIVE	keisti
-keisčiausieji	46	ADJECTIVE	keisti
-keisčiausioji	46	ADJECTIVE	keisti
-keisčiausiosios	46	ADJECTIVE	keisti
-keisčiausiojo	46	ADJECTIVE	keisti
-keisčiausiųjų	46	ADJECTIVE	keisti
-keisčiausiajam	46	ADJECTIVE	keisti
-keisčiausiesiems	46	ADJECTIVE	keisti
-keisčiausiajai	46	ADJECTIVE	keisti
-keisčiausiosioms	46	ADJECTIVE	keisti
-keisčiausiąjį	46	ADJECTIVE	keisti
-keisčiausiuosius	46	ADJECTIVE	keisti
-keisčiausiąją	46	ADJECTIVE	keisti
-keisčiausiąsias	46	ADJECTIVE	keisti
-keisčiausiuoju	46	ADJECTIVE	keisti
-keisčiausiaisiais	46	ADJECTIVE	keisti
-keisčiausiąja	46	ADJECTIVE	keisti
-keisčiausiosiomis	46	ADJECTIVE	keisti
-keisčiausiajame	46	ADJECTIVE	keisti
-keisčiausiuosiuose	46	ADJECTIVE	keisti
-keisčiausiojoje	46	ADJECTIVE	keisti
-keisčiausiosiose	46	ADJECTIVE	keisti
+keistam	46	ADJECTIVE	keistas
+keistiems	46	ADJECTIVE	keistas
+keistoms	46	ADJECTIVE	keistas
+keistais	46	ADJECTIVE	keistas
+keistomis	46	ADJECTIVE	keistas
+keistame	46	ADJECTIVE	keistas
+keistuose	46	ADJECTIVE	keistas
+keistoje	46	ADJECTIVE	keistas
+keistose	46	ADJECTIVE	keistas
+keisčiau	46	ADJECTIVE	keistas
+keistesnis	46	ADJECTIVE	keistas
+keistesni	46	ADJECTIVE	keistas
+keistesnė	46	ADJECTIVE	keistas
+keistesnės	46	ADJECTIVE	keistas
+keistesnio	46	ADJECTIVE	keistas
+keistesnių	46	ADJECTIVE	keistas
+keistesniam	46	ADJECTIVE	keistas
+keistesniems	46	ADJECTIVE	keistas
+keistesnei	46	ADJECTIVE	keistas
+keistesnėms	46	ADJECTIVE	keistas
+keistesnį	46	ADJECTIVE	keistas
+keistesnius	46	ADJECTIVE	keistas
+keistesnę	46	ADJECTIVE	keistas
+keistesnes	46	ADJECTIVE	keistas
+keistesniu	46	ADJECTIVE	keistas
+keistesniais	46	ADJECTIVE	keistas
+keistesne	46	ADJECTIVE	keistas
+keistesnėmis	46	ADJECTIVE	keistas
+keistesniame	46	ADJECTIVE	keistas
+keistesniuose	46	ADJECTIVE	keistas
+keistesnėje	46	ADJECTIVE	keistas
+keistesnėse	46	ADJECTIVE	keistas
+keisčiausias	46	ADJECTIVE	keistas
+keisčiausi	46	ADJECTIVE	keistas
+keisčiausios	46	ADJECTIVE	keistas
+keisčiausio	46	ADJECTIVE	keistas
+keisčiausiam	46	ADJECTIVE	keistas
+keisčiausiems	46	ADJECTIVE	keistas
+keisčiausiai	46	ADJECTIVE	keistas
+keisčiausioms	46	ADJECTIVE	keistas
+keisčiausią	46	ADJECTIVE	keistas
+keisčiausius	46	ADJECTIVE	keistas
+keisčiausiu	46	ADJECTIVE	keistas
+keisčiausiais	46	ADJECTIVE	keistas
+keisčiausiomis	46	ADJECTIVE	keistas
+keisčiausiame	46	ADJECTIVE	keistas
+keisčiausiuose	46	ADJECTIVE	keistas
+keisčiausioje	46	ADJECTIVE	keistas
+keisčiausiose	46	ADJECTIVE	keistas
+keistieji	46	ADJECTIVE	keistas
+keistoji	46	ADJECTIVE	keistas
+keistosios	46	ADJECTIVE	keistas
+keistojo	46	ADJECTIVE	keistas
+keistųjų	46	ADJECTIVE	keistas
+keistajam	46	ADJECTIVE	keistas
+keistiesiems	46	ADJECTIVE	keistas
+keistajai	46	ADJECTIVE	keistas
+keistosioms	46	ADJECTIVE	keistas
+keistąjį	46	ADJECTIVE	keistas
+keistuosius	46	ADJECTIVE	keistas
+keistąją	46	ADJECTIVE	keistas
+keistąsias	46	ADJECTIVE	keistas
+keistuoju	46	ADJECTIVE	keistas
+keistaisiais	46	ADJECTIVE	keistas
+keistąja	46	ADJECTIVE	keistas
+keistosiomis	46	ADJECTIVE	keistas
+keistajame	46	ADJECTIVE	keistas
+keistuosiuose	46	ADJECTIVE	keistas
+keistojoje	46	ADJECTIVE	keistas
+keistosiose	46	ADJECTIVE	keistas
+keistesnysis	46	ADJECTIVE	keistas
+keistesnieji	46	ADJECTIVE	keistas
+keistesnioji	46	ADJECTIVE	keistas
+keistesniosios	46	ADJECTIVE	keistas
+keistesniojo	46	ADJECTIVE	keistas
+keistesniųjų	46	ADJECTIVE	keistas
+keistesniajam	46	ADJECTIVE	keistas
+keistesniesiems	46	ADJECTIVE	keistas
+keistesniajai	46	ADJECTIVE	keistas
+keistesniosioms	46	ADJECTIVE	keistas
+keistesnįjį	46	ADJECTIVE	keistas
+keistesniuosius	46	ADJECTIVE	keistas
+keistesniąją	46	ADJECTIVE	keistas
+keistesniąsias	46	ADJECTIVE	keistas
+keistesniuoju	46	ADJECTIVE	keistas
+keistesniaisiais	46	ADJECTIVE	keistas
+keistesniąja	46	ADJECTIVE	keistas
+keistesniosiomis	46	ADJECTIVE	keistas
+keistesniajame	46	ADJECTIVE	keistas
+keistesniuosiuose	46	ADJECTIVE	keistas
+keistesniojoje	46	ADJECTIVE	keistas
+keistesniosiose	46	ADJECTIVE	keistas
+keisčiausiasis	46	ADJECTIVE	keistas
+keisčiausieji	46	ADJECTIVE	keistas
+keisčiausioji	46	ADJECTIVE	keistas
+keisčiausiosios	46	ADJECTIVE	keistas
+keisčiausiojo	46	ADJECTIVE	keistas
+keisčiausiųjų	46	ADJECTIVE	keistas
+keisčiausiajam	46	ADJECTIVE	keistas
+keisčiausiesiems	46	ADJECTIVE	keistas
+keisčiausiajai	46	ADJECTIVE	keistas
+keisčiausiosioms	46	ADJECTIVE	keistas
+keisčiausiąjį	46	ADJECTIVE	keistas
+keisčiausiuosius	46	ADJECTIVE	keistas
+keisčiausiąją	46	ADJECTIVE	keistas
+keisčiausiąsias	46	ADJECTIVE	keistas
+keisčiausiuoju	46	ADJECTIVE	keistas
+keisčiausiaisiais	46	ADJECTIVE	keistas
+keisčiausiąja	46	ADJECTIVE	keistas
+keisčiausiosiomis	46	ADJECTIVE	keistas
+keisčiausiajame	46	ADJECTIVE	keistas
+keisčiausiuosiuose	46	ADJECTIVE	keistas
+keisčiausiojoje	46	ADJECTIVE	keistas
+keisčiausiosiose	46	ADJECTIVE	keistas
 pilnam	46	ADJECTIVE	pilnas
 pilniems	46	ADJECTIVE	pilnas
 pilnoms	46	ADJECTIVE	pilnas
@@ -64975,7 +64975,7 @@ matos	45	OTHER
 išankstinis	45	OTHER
 supykdė	45	OTHER
 logano	45	OTHER
-šiltus	45	ADJECTIVE	šilti
+šiltus	45	ADJECTIVE	šiltas
 senoliai	45	OTHER
 amuniciją	45	OTHER
 slėgiu	45	OTHER
@@ -67505,9 +67505,9 @@ pulsiant	44	VERB	pulti
 pulte	44	VERB	pulti
 pultinai	44	VERB	pulti
 blaiviai	44	ADJECTIVE	blaivus
-girta	44	ADJECTIVE	girti
-girto	44	ADJECTIVE	girti
-girtą	44	ADJECTIVE	girti
+girta	44	ADJECTIVE	girtas
+girto	44	ADJECTIVE	girtas
+girtą	44	ADJECTIVE	girtas
 mandagūs	44	ADJECTIVE	mandagus
 mielosios	44	ADJECTIVE	mielas
 reikalingam	44	ADJECTIVE	reikalingas
@@ -67965,7 +67965,7 @@ rostovo	43	OTHER
 kandidatavo	43	OTHER
 maumedžių	43	OTHER
 kruopių	43	OTHER
-atsakomosiose	43	ADJECTIVE	atsakyti
+atsakomosiose	43	ADJECTIVE	atsakomas
 priebalsis	43	NOUN,OTHER
 sachalino	43	OTHER
 flandrijos	43	OTHER
@@ -68071,7 +68071,7 @@ paliaubomis	43	OTHER
 žemyninį	43	ADJECTIVE	žemyninis
 litgrid	43	OTHER
 termofikacinė	43	OTHER
-gimtąsias	43	ADJECTIVE	gimti
+gimtąsias	43	ADJECTIVE	gimtas
 mokantys	43	OTHER	mokėti
 valančiūnas	43	OTHER
 profesionaliais	43	OTHER
@@ -68744,7 +68744,7 @@ rutuliškas	43	OTHER
 nustatytomis	43	OTHER	nustatyti
 atidavęs	43	VERB	atiduoti
 zn	43	OTHER
-mirusiesiems	43	OTHER	mirti
+mirusiesiems	43	OTHER	miręs
 tranzistorius	43	OTHER
 objekte	43	NOUN,OTHER	objektas
 vatos	43	NOUN,OTHER	vata
@@ -68939,7 +68939,7 @@ rengiamasi	43	OTHER	rengtis
 setų	43	OTHER
 detektyvą	43	NOUN,OTHER	detektyvas
 rainio	43	OTHER
-turintiesiems	43	OTHER	turėti
+turintiesiems	43	OTHER	turintis
 supažindinama	43	OTHER
 vrfs	43	OTHER
 sloan	43	OTHER
@@ -70250,7 +70250,7 @@ perimant	42	OTHER
 pirosmani	42	OTHER
 žaltvykslės	42	OTHER
 švėkšną	42	OTHER
-šiltesnis	42	ADJECTIVE	šilti
+šiltesnis	42	ADJECTIVE	šiltas
 apskritų	42	OTHER
 lazaris	42	OTHER
 muškietininkų	42	OTHER
@@ -71688,7 +71688,7 @@ superettan	41	OTHER
 prokalbė	41	NOUN,OTHER
 kameneco	41	OTHER
 patagonijoje	41	OTHER
-pritariantis	41	VERB	pritarti
+pritariantis	41	VERB
 suskirstymo	41	OTHER
 antilopės	41	NOUN,OTHER	antilopė
 dialektai	41	OTHER
@@ -72027,7 +72027,7 @@ kanadietis	41	NOUN,OTHER
 atsarginio	41	OTHER
 pliavinių	41	OTHER
 žanrams	41	NOUN,OTHER	žanras
-mylimąją	41	OTHER	mylėti
+mylimąją	41	OTHER	mylimas
 sužadėtuvės	41	OTHER
 leidėjams	41	OTHER
 prilyginta	41	OTHER	prilyginti
@@ -72412,7 +72412,7 @@ svirplys	41	OTHER
 dvyndantė	41	OTHER
 rusvasis	41	OTHER
 mėgstantys	41	OTHER	mėgti
-valgomieji	41	ADJECTIVE	valgyti
+valgomieji	41	ADJECTIVE	valgomas
 našlaitės	41	OTHER
 archegonės	41	OTHER
 dievišką	41	ADJECTIVE	dieviškas
@@ -72692,7 +72692,7 @@ neaiškūs	41	OTHER
 šumano	41	OTHER
 ieškojimų	41	OTHER
 romansai	41	OTHER
-baigiamajame	41	OTHER	baigti
+baigiamajame	41	OTHER	baigiamas
 dvynį	41	NOUN,OTHER	dvynys
 lygtinai	41	OTHER
 žem	41	OTHER
@@ -73609,119 +73609,119 @@ laimingiausiosiose	41	ADJECTIVE	laimingas
 liesa	41	ADJECTIVE	liesas
 liūdnų	41	ADJECTIVE	liūdnas
 nuobodūs	41	ADJECTIVE	nuobodus
-prastam	41	ADJECTIVE	prasti
-prastiems	41	ADJECTIVE	prasti
-prastoms	41	ADJECTIVE	prasti
-prastus	41	ADJECTIVE	prasti
-prastais	41	ADJECTIVE	prasti
-prastame	41	ADJECTIVE	prasti
-prastuose	41	ADJECTIVE	prasti
-prastoje	41	ADJECTIVE	prasti
-prastose	41	ADJECTIVE	prasti
-prastiau	41	ADJECTIVE	prasti
-prastesnio	41	ADJECTIVE	prasti
-prastesnių	41	ADJECTIVE	prasti
-prastesniam	41	ADJECTIVE	prasti
-prastesniems	41	ADJECTIVE	prasti
-prastesnei	41	ADJECTIVE	prasti
-prastesnėms	41	ADJECTIVE	prasti
-prastesnį	41	ADJECTIVE	prasti
-prastesnius	41	ADJECTIVE	prasti
-prastesnę	41	ADJECTIVE	prasti
-prastesnes	41	ADJECTIVE	prasti
-prastesniu	41	ADJECTIVE	prasti
-prastesniais	41	ADJECTIVE	prasti
-prastesne	41	ADJECTIVE	prasti
-prastesnėmis	41	ADJECTIVE	prasti
-prastesniame	41	ADJECTIVE	prasti
-prastesniuose	41	ADJECTIVE	prasti
-prastesnėje	41	ADJECTIVE	prasti
-prastesnėse	41	ADJECTIVE	prasti
-prastiausia	41	ADJECTIVE	prasti
-prastiausias	41	ADJECTIVE	prasti
-prastiausi	41	ADJECTIVE	prasti
-prastiausios	41	ADJECTIVE	prasti
-prastiausio	41	ADJECTIVE	prasti
-prastiausių	41	ADJECTIVE	prasti
-prastiausiam	41	ADJECTIVE	prasti
-prastiausiems	41	ADJECTIVE	prasti
-prastiausiai	41	ADJECTIVE	prasti
-prastiausioms	41	ADJECTIVE	prasti
-prastiausią	41	ADJECTIVE	prasti
-prastiausius	41	ADJECTIVE	prasti
-prastiausiu	41	ADJECTIVE	prasti
-prastiausiais	41	ADJECTIVE	prasti
-prastiausiomis	41	ADJECTIVE	prasti
-prastiausiame	41	ADJECTIVE	prasti
-prastiausiuose	41	ADJECTIVE	prasti
-prastiausioje	41	ADJECTIVE	prasti
-prastiausiose	41	ADJECTIVE	prasti
-prastasis	41	ADJECTIVE	prasti
-prastieji	41	ADJECTIVE	prasti
-prastoji	41	ADJECTIVE	prasti
-prastosios	41	ADJECTIVE	prasti
-prastojo	41	ADJECTIVE	prasti
-prastųjų	41	ADJECTIVE	prasti
-prastajam	41	ADJECTIVE	prasti
-prastiesiems	41	ADJECTIVE	prasti
-prastajai	41	ADJECTIVE	prasti
-prastosioms	41	ADJECTIVE	prasti
-prastąjį	41	ADJECTIVE	prasti
-prastuosius	41	ADJECTIVE	prasti
-prastąją	41	ADJECTIVE	prasti
-prastąsias	41	ADJECTIVE	prasti
-prastuoju	41	ADJECTIVE	prasti
-prastaisiais	41	ADJECTIVE	prasti
-prastąja	41	ADJECTIVE	prasti
-prastosiomis	41	ADJECTIVE	prasti
-prastajame	41	ADJECTIVE	prasti
-prastuosiuose	41	ADJECTIVE	prasti
-prastojoje	41	ADJECTIVE	prasti
-prastosiose	41	ADJECTIVE	prasti
-prastesnysis	41	ADJECTIVE	prasti
-prastesnieji	41	ADJECTIVE	prasti
-prastesnioji	41	ADJECTIVE	prasti
-prastesniosios	41	ADJECTIVE	prasti
-prastesniojo	41	ADJECTIVE	prasti
-prastesniųjų	41	ADJECTIVE	prasti
-prastesniajam	41	ADJECTIVE	prasti
-prastesniesiems	41	ADJECTIVE	prasti
-prastesniajai	41	ADJECTIVE	prasti
-prastesniosioms	41	ADJECTIVE	prasti
-prastesnįjį	41	ADJECTIVE	prasti
-prastesniuosius	41	ADJECTIVE	prasti
-prastesniąją	41	ADJECTIVE	prasti
-prastesniąsias	41	ADJECTIVE	prasti
-prastesniuoju	41	ADJECTIVE	prasti
-prastesniaisiais	41	ADJECTIVE	prasti
-prastesniąja	41	ADJECTIVE	prasti
-prastesniosiomis	41	ADJECTIVE	prasti
-prastesniajame	41	ADJECTIVE	prasti
-prastesniuosiuose	41	ADJECTIVE	prasti
-prastesniojoje	41	ADJECTIVE	prasti
-prastesniosiose	41	ADJECTIVE	prasti
-prastiausiasis	41	ADJECTIVE	prasti
-prastiausieji	41	ADJECTIVE	prasti
-prastiausioji	41	ADJECTIVE	prasti
-prastiausiosios	41	ADJECTIVE	prasti
-prastiausiojo	41	ADJECTIVE	prasti
-prastiausiųjų	41	ADJECTIVE	prasti
-prastiausiajam	41	ADJECTIVE	prasti
-prastiausiesiems	41	ADJECTIVE	prasti
-prastiausiajai	41	ADJECTIVE	prasti
-prastiausiosioms	41	ADJECTIVE	prasti
-prastiausiąjį	41	ADJECTIVE	prasti
-prastiausiuosius	41	ADJECTIVE	prasti
-prastiausiąją	41	ADJECTIVE	prasti
-prastiausiąsias	41	ADJECTIVE	prasti
-prastiausiuoju	41	ADJECTIVE	prasti
-prastiausiaisiais	41	ADJECTIVE	prasti
-prastiausiąja	41	ADJECTIVE	prasti
-prastiausiosiomis	41	ADJECTIVE	prasti
-prastiausiajame	41	ADJECTIVE	prasti
-prastiausiuosiuose	41	ADJECTIVE	prasti
-prastiausiojoje	41	ADJECTIVE	prasti
-prastiausiosiose	41	ADJECTIVE	prasti
+prastam	41	ADJECTIVE	prastas
+prastiems	41	ADJECTIVE	prastas
+prastoms	41	ADJECTIVE	prastas
+prastus	41	ADJECTIVE	prastas
+prastais	41	ADJECTIVE	prastas
+prastame	41	ADJECTIVE	prastas
+prastuose	41	ADJECTIVE	prastas
+prastoje	41	ADJECTIVE	prastas
+prastose	41	ADJECTIVE	prastas
+prastiau	41	ADJECTIVE	prastas
+prastesnio	41	ADJECTIVE	prastas
+prastesnių	41	ADJECTIVE	prastas
+prastesniam	41	ADJECTIVE	prastas
+prastesniems	41	ADJECTIVE	prastas
+prastesnei	41	ADJECTIVE	prastas
+prastesnėms	41	ADJECTIVE	prastas
+prastesnį	41	ADJECTIVE	prastas
+prastesnius	41	ADJECTIVE	prastas
+prastesnę	41	ADJECTIVE	prastas
+prastesnes	41	ADJECTIVE	prastas
+prastesniu	41	ADJECTIVE	prastas
+prastesniais	41	ADJECTIVE	prastas
+prastesne	41	ADJECTIVE	prastas
+prastesnėmis	41	ADJECTIVE	prastas
+prastesniame	41	ADJECTIVE	prastas
+prastesniuose	41	ADJECTIVE	prastas
+prastesnėje	41	ADJECTIVE	prastas
+prastesnėse	41	ADJECTIVE	prastas
+prastiausia	41	ADJECTIVE	prastas
+prastiausias	41	ADJECTIVE	prastas
+prastiausi	41	ADJECTIVE	prastas
+prastiausios	41	ADJECTIVE	prastas
+prastiausio	41	ADJECTIVE	prastas
+prastiausių	41	ADJECTIVE	prastas
+prastiausiam	41	ADJECTIVE	prastas
+prastiausiems	41	ADJECTIVE	prastas
+prastiausiai	41	ADJECTIVE	prastas
+prastiausioms	41	ADJECTIVE	prastas
+prastiausią	41	ADJECTIVE	prastas
+prastiausius	41	ADJECTIVE	prastas
+prastiausiu	41	ADJECTIVE	prastas
+prastiausiais	41	ADJECTIVE	prastas
+prastiausiomis	41	ADJECTIVE	prastas
+prastiausiame	41	ADJECTIVE	prastas
+prastiausiuose	41	ADJECTIVE	prastas
+prastiausioje	41	ADJECTIVE	prastas
+prastiausiose	41	ADJECTIVE	prastas
+prastasis	41	ADJECTIVE	prastas
+prastieji	41	ADJECTIVE	prastas
+prastoji	41	ADJECTIVE	prastas
+prastosios	41	ADJECTIVE	prastas
+prastojo	41	ADJECTIVE	prastas
+prastųjų	41	ADJECTIVE	prastas
+prastajam	41	ADJECTIVE	prastas
+prastiesiems	41	ADJECTIVE	prastas
+prastajai	41	ADJECTIVE	prastas
+prastosioms	41	ADJECTIVE	prastas
+prastąjį	41	ADJECTIVE	prastas
+prastuosius	41	ADJECTIVE	prastas
+prastąją	41	ADJECTIVE	prastas
+prastąsias	41	ADJECTIVE	prastas
+prastuoju	41	ADJECTIVE	prastas
+prastaisiais	41	ADJECTIVE	prastas
+prastąja	41	ADJECTIVE	prastas
+prastosiomis	41	ADJECTIVE	prastas
+prastajame	41	ADJECTIVE	prastas
+prastuosiuose	41	ADJECTIVE	prastas
+prastojoje	41	ADJECTIVE	prastas
+prastosiose	41	ADJECTIVE	prastas
+prastesnysis	41	ADJECTIVE	prastas
+prastesnieji	41	ADJECTIVE	prastas
+prastesnioji	41	ADJECTIVE	prastas
+prastesniosios	41	ADJECTIVE	prastas
+prastesniojo	41	ADJECTIVE	prastas
+prastesniųjų	41	ADJECTIVE	prastas
+prastesniajam	41	ADJECTIVE	prastas
+prastesniesiems	41	ADJECTIVE	prastas
+prastesniajai	41	ADJECTIVE	prastas
+prastesniosioms	41	ADJECTIVE	prastas
+prastesnįjį	41	ADJECTIVE	prastas
+prastesniuosius	41	ADJECTIVE	prastas
+prastesniąją	41	ADJECTIVE	prastas
+prastesniąsias	41	ADJECTIVE	prastas
+prastesniuoju	41	ADJECTIVE	prastas
+prastesniaisiais	41	ADJECTIVE	prastas
+prastesniąja	41	ADJECTIVE	prastas
+prastesniosiomis	41	ADJECTIVE	prastas
+prastesniajame	41	ADJECTIVE	prastas
+prastesniuosiuose	41	ADJECTIVE	prastas
+prastesniojoje	41	ADJECTIVE	prastas
+prastesniosiose	41	ADJECTIVE	prastas
+prastiausiasis	41	ADJECTIVE	prastas
+prastiausieji	41	ADJECTIVE	prastas
+prastiausioji	41	ADJECTIVE	prastas
+prastiausiosios	41	ADJECTIVE	prastas
+prastiausiojo	41	ADJECTIVE	prastas
+prastiausiųjų	41	ADJECTIVE	prastas
+prastiausiajam	41	ADJECTIVE	prastas
+prastiausiesiems	41	ADJECTIVE	prastas
+prastiausiajai	41	ADJECTIVE	prastas
+prastiausiosioms	41	ADJECTIVE	prastas
+prastiausiąjį	41	ADJECTIVE	prastas
+prastiausiuosius	41	ADJECTIVE	prastas
+prastiausiąją	41	ADJECTIVE	prastas
+prastiausiąsias	41	ADJECTIVE	prastas
+prastiausiuoju	41	ADJECTIVE	prastas
+prastiausiaisiais	41	ADJECTIVE	prastas
+prastiausiąja	41	ADJECTIVE	prastas
+prastiausiosiomis	41	ADJECTIVE	prastas
+prastiausiajame	41	ADJECTIVE	prastas
+prastiausiuosiuose	41	ADJECTIVE	prastas
+prastiausiojoje	41	ADJECTIVE	prastas
+prastiausiosiose	41	ADJECTIVE	prastas
 septintų	41	ADJECTIVE	septintas
 septintam	41	ADJECTIVE	septintas
 septintiems	41	ADJECTIVE	septintas
@@ -73913,7 +73913,7 @@ tilžė	40	PROPER_NOUN
 rainelė	40	OTHER
 duburyje	40	OTHER
 mituvos	40	OTHER
-pritariamieji	40	OTHER	pritarti
+pritariamieji	40	OTHER	pritariamas
 kriūkų	40	OTHER
 kolonizuoti	40	OTHER
 perorganizuota	40	OTHER
@@ -74826,7 +74826,7 @@ tep	40	OTHER
 nakhon	40	OTHER
 brangakmenis	40	NOUN,OTHER
 kaulėjimo	40	OTHER
-neįprastu	40	ADJECTIVE	įprasti
+neįprastu	40	ADJECTIVE	neįprastas
 zebra	40	OTHER
 silpnėja	40	OTHER	silpnėti
 pakauškaulio	40	OTHER
@@ -76284,14 +76284,14 @@ lageriai	39	OTHER
 činšą	39	OTHER
 atitekdavo	39	OTHER	atitekti
 tulijus	39	OTHER
-baigiamųjų	39	OTHER	baigti
+baigiamųjų	39	OTHER	baigiamas
 migracijai	39	NOUN,OTHER	migracija
 vadinamomis	39	OTHER	vadinti
 grynieji	39	NOUN,ADJECTIVE	grynas
 morava	39	OTHER
 įsiterpusios	39	OTHER
 amazonija	39	OTHER
-šiltoji	39	ADJECTIVE	šilti
+šiltoji	39	ADJECTIVE	šiltas
 klero	39	OTHER
 išdava	39	OTHER
 filialais	39	OTHER
@@ -76465,7 +76465,7 @@ kolektyvinę	39	ADJECTIVE	kolektyvinis
 polinės	39	OTHER
 siekėsi	39	OTHER
 iliustruotą	39	OTHER	iliustruoti
-baigiamuosius	39	OTHER	baigti
+baigiamuosius	39	OTHER	baigiamas
 kalbina	39	OTHER
 malūnavičiūtė	39	OTHER
 staigiu	39	OTHER
@@ -76598,7 +76598,7 @@ tušu	39	OTHER
 chomičius	39	PROPER_NOUN
 karosa	39	OTHER
 jasevičiūtė	39	OTHER
-baigiamojo	39	OTHER	baigti
+baigiamojo	39	OTHER	baigiamas
 kariškio	39	OTHER
 žukovo	39	OTHER
 mineiro	39	OTHER
@@ -80410,7 +80410,7 @@ remiamų	38	OTHER
 indams	38	NOUN,OTHER	indas
 tesėjo	38	OTHER
 pani	38	OTHER
-šilčiausias	38	ADJECTIVE	šilti
+šilčiausias	38	ADJECTIVE	šiltas
 daugiafunkcė	38	OTHER
 specialiojoje	38	ADJECTIVE	specialus
 besiremiantis	38	OTHER
@@ -80517,7 +80517,7 @@ brendo	38	VERB	bręsti
 dekanatą	38	OTHER
 atėjimu	38	OTHER
 regėti	38	VERB
-šiltu	38	ADJECTIVE	šilti
+šiltu	38	ADJECTIVE	šiltas
 bitai	38	NOUN,OTHER	bitas
 rugilė	38	OTHER
 oponentą	38	OTHER
@@ -80615,7 +80615,7 @@ sukurtuose	38	OTHER	sukurti
 socialistinį	38	OTHER
 teritoriniu	38	ADJECTIVE	teritorinis
 preke	38	NOUN,OTHER	prekė
-mirusįjį	38	OTHER	mirti
+mirusįjį	38	OTHER	miręs
 pasiuntęs	38	OTHER
 nekaltybę	38	OTHER
 dialektą	38	OTHER
@@ -81068,7 +81068,7 @@ grikiai	38	OTHER
 budą	38	OTHER
 karšis	38	OTHER
 kirtikliai	38	OTHER
-rimtu	38	ADJECTIVE	rimti
+rimtu	38	ADJECTIVE	rimtas
 verslinės	38	OTHER
 volkerio	38	OTHER
 arlio	38	OTHER
@@ -81115,7 +81115,7 @@ prizmė	38	OTHER
 saugą	38	NOUN,OTHER	sauga
 habilis	38	OTHER
 fil	38	OTHER
-pagrįstus	38	OTHER	pagrįsti
+pagrįstus	38	OTHER	pagrįstas
 anūkui	38	NOUN,OTHER	anūkas
 bonai	38	OTHER
 orlovo	38	OTHER
@@ -82835,7 +82835,7 @@ anu	37	OTHER
 sviediniai	37	OTHER
 metalurgs	37	OTHER
 zubovo	37	OTHER
-pritariantysis	37	OTHER	pritarti
+pritariantysis	37	OTHER	pritariantis
 magnusas	37	OTHER
 grašių	37	OTHER
 tankiais	37	ADJECTIVE	tankus
@@ -83845,7 +83845,7 @@ bombus	37	OTHER
 ežerė	37	OTHER
 jul	37	OTHER
 papėdgrybiai	37	OTHER
-valgomųjų	37	ADJECTIVE	valgyti
+valgomųjų	37	ADJECTIVE	valgomas
 užauginama	37	OTHER
 atsidūrus	37	OTHER
 palminė	37	OTHER
@@ -84418,7 +84418,7 @@ grioveliais	37	OTHER
 žinyną	37	OTHER
 neas	37	OTHER
 veršvų	37	OTHER
-valgomojo	37	ADJECTIVE	valgyti
+valgomojo	37	ADJECTIVE	valgomas
 kanaaniečių	37	OTHER
 stravinskas	37	PROPER_NOUN
 susijungimų	37	OTHER
@@ -84708,8 +84708,8 @@ dėžutėms	37	NOUN,OTHER	dėžutė
 dėžutėmis	37	NOUN,OTHER	dėžutė
 gaubtai	37	NOUN,OTHER	gaubti
 gaubtų	37	NOUN,OTHER	gaubti
-gaubtui	37	NOUN,OTHER	gaubti
-gaubtams	37	NOUN,OTHER	gaubti
+gaubtui	37	NOUN,OTHER	gaubtas
+gaubtams	37	NOUN,OTHER	gaubtas
 gaubtus	37	NOUN,OTHER	gaubti
 gaubte	37	NOUN,VERB	gaubti
 gaubtuose	37	NOUN,OTHER	gaubti
@@ -84991,8 +84991,8 @@ viršau	37	NOUN,OTHER	viršus
 žolėse	37	NOUN,OTHER	žolė
 apgailestauja	37	VERB	apgailestauti
 atsakąs	37	VERB	atsakyti
-atsakantis	37	VERB	atsakyti
-atsakomas	37	VERB,ADJECTIVE	atsakyti
+atsakantis	37	VERB
+atsakomas	37	VERB,ADJECTIVE
 atsakytas	37	VERB	atsakyti
 atsakydavęs	37	VERB	atsakyti
 atsakysiąs	37	VERB	atsakyti
@@ -85180,109 +85180,109 @@ atsakomame	37	ADJECTIVE	atsakyti
 atsakomuose	37	ADJECTIVE	atsakyti
 atsakomoje	37	ADJECTIVE	atsakyti
 atsakomose	37	ADJECTIVE	atsakyti
-atsakomiau	37	ADJECTIVE	atsakyti
-atsakomesnis	37	ADJECTIVE	atsakyti
-atsakomesni	37	ADJECTIVE	atsakyti
-atsakomesnė	37	ADJECTIVE	atsakyti
-atsakomesnės	37	ADJECTIVE	atsakyti
-atsakomesnio	37	ADJECTIVE	atsakyti
-atsakomesnių	37	ADJECTIVE	atsakyti
-atsakomesniam	37	ADJECTIVE	atsakyti
-atsakomesniems	37	ADJECTIVE	atsakyti
-atsakomesnei	37	ADJECTIVE	atsakyti
-atsakomesnėms	37	ADJECTIVE	atsakyti
-atsakomesnį	37	ADJECTIVE	atsakyti
-atsakomesnius	37	ADJECTIVE	atsakyti
-atsakomesnę	37	ADJECTIVE	atsakyti
-atsakomesnes	37	ADJECTIVE	atsakyti
-atsakomesniu	37	ADJECTIVE	atsakyti
-atsakomesniais	37	ADJECTIVE	atsakyti
-atsakomesne	37	ADJECTIVE	atsakyti
-atsakomesnėmis	37	ADJECTIVE	atsakyti
-atsakomesniame	37	ADJECTIVE	atsakyti
-atsakomesniuose	37	ADJECTIVE	atsakyti
-atsakomesnėje	37	ADJECTIVE	atsakyti
-atsakomesnėse	37	ADJECTIVE	atsakyti
-atsakomiausia	37	ADJECTIVE	atsakyti
+atsakomiau	37	ADJECTIVE	atsakomas
+atsakomesnis	37	ADJECTIVE	atsakomas
+atsakomesni	37	ADJECTIVE	atsakomas
+atsakomesnė	37	ADJECTIVE	atsakomas
+atsakomesnės	37	ADJECTIVE	atsakomas
+atsakomesnio	37	ADJECTIVE	atsakomas
+atsakomesnių	37	ADJECTIVE	atsakomas
+atsakomesniam	37	ADJECTIVE	atsakomas
+atsakomesniems	37	ADJECTIVE	atsakomas
+atsakomesnei	37	ADJECTIVE	atsakomas
+atsakomesnėms	37	ADJECTIVE	atsakomas
+atsakomesnį	37	ADJECTIVE	atsakomas
+atsakomesnius	37	ADJECTIVE	atsakomas
+atsakomesnę	37	ADJECTIVE	atsakomas
+atsakomesnes	37	ADJECTIVE	atsakomas
+atsakomesniu	37	ADJECTIVE	atsakomas
+atsakomesniais	37	ADJECTIVE	atsakomas
+atsakomesne	37	ADJECTIVE	atsakomas
+atsakomesnėmis	37	ADJECTIVE	atsakomas
+atsakomesniame	37	ADJECTIVE	atsakomas
+atsakomesniuose	37	ADJECTIVE	atsakomas
+atsakomesnėje	37	ADJECTIVE	atsakomas
+atsakomesnėse	37	ADJECTIVE	atsakomas
+atsakomiausia	37	ADJECTIVE	atsakomas
 atsakomiausias	37	ADJECTIVE	atsakyti
-atsakomiausi	37	ADJECTIVE	atsakyti
-atsakomiausios	37	ADJECTIVE	atsakyti
-atsakomiausio	37	ADJECTIVE	atsakyti
-atsakomiausių	37	ADJECTIVE	atsakyti
-atsakomiausiam	37	ADJECTIVE	atsakyti
-atsakomiausiems	37	ADJECTIVE	atsakyti
-atsakomiausiai	37	ADJECTIVE	atsakyti
-atsakomiausioms	37	ADJECTIVE	atsakyti
+atsakomiausi	37	ADJECTIVE	atsakomas
+atsakomiausios	37	ADJECTIVE	atsakomas
+atsakomiausio	37	ADJECTIVE	atsakomas
+atsakomiausių	37	ADJECTIVE	atsakomas
+atsakomiausiam	37	ADJECTIVE	atsakomas
+atsakomiausiems	37	ADJECTIVE	atsakomas
+atsakomiausiai	37	ADJECTIVE	atsakomas
+atsakomiausioms	37	ADJECTIVE	atsakomas
 atsakomiausią	37	ADJECTIVE	atsakyti
-atsakomiausius	37	ADJECTIVE	atsakyti
-atsakomiausiu	37	ADJECTIVE	atsakyti
-atsakomiausiais	37	ADJECTIVE	atsakyti
-atsakomiausiomis	37	ADJECTIVE	atsakyti
-atsakomiausiame	37	ADJECTIVE	atsakyti
-atsakomiausiuose	37	ADJECTIVE	atsakyti
-atsakomiausioje	37	ADJECTIVE	atsakyti
-atsakomiausiose	37	ADJECTIVE	atsakyti
-atsakomieji	37	ADJECTIVE	atsakyti
-atsakomoji	37	ADJECTIVE	atsakyti
-atsakomojo	37	ADJECTIVE	atsakyti
-atsakomajam	37	ADJECTIVE	atsakyti
-atsakomiesiems	37	ADJECTIVE	atsakyti
-atsakomajai	37	ADJECTIVE	atsakyti
-atsakomosioms	37	ADJECTIVE	atsakyti
-atsakomuosius	37	ADJECTIVE	atsakyti
-atsakomąją	37	ADJECTIVE	atsakyti
-atsakomąsias	37	ADJECTIVE	atsakyti
-atsakomuoju	37	ADJECTIVE	atsakyti
-atsakomaisiais	37	ADJECTIVE	atsakyti
-atsakomąja	37	ADJECTIVE	atsakyti
-atsakomosiomis	37	ADJECTIVE	atsakyti
-atsakomajame	37	ADJECTIVE	atsakyti
-atsakomuosiuose	37	ADJECTIVE	atsakyti
-atsakomojoje	37	ADJECTIVE	atsakyti
-atsakomesnysis	37	ADJECTIVE	atsakyti
-atsakomesnieji	37	ADJECTIVE	atsakyti
-atsakomesnioji	37	ADJECTIVE	atsakyti
-atsakomesniosios	37	ADJECTIVE	atsakyti
-atsakomesniojo	37	ADJECTIVE	atsakyti
-atsakomesniųjų	37	ADJECTIVE	atsakyti
-atsakomesniajam	37	ADJECTIVE	atsakyti
-atsakomesniesiems	37	ADJECTIVE	atsakyti
-atsakomesniajai	37	ADJECTIVE	atsakyti
-atsakomesniosioms	37	ADJECTIVE	atsakyti
-atsakomesnįjį	37	ADJECTIVE	atsakyti
-atsakomesniuosius	37	ADJECTIVE	atsakyti
-atsakomesniąją	37	ADJECTIVE	atsakyti
-atsakomesniąsias	37	ADJECTIVE	atsakyti
-atsakomesniuoju	37	ADJECTIVE	atsakyti
-atsakomesniaisiais	37	ADJECTIVE	atsakyti
-atsakomesniąja	37	ADJECTIVE	atsakyti
-atsakomesniosiomis	37	ADJECTIVE	atsakyti
-atsakomesniajame	37	ADJECTIVE	atsakyti
-atsakomesniuosiuose	37	ADJECTIVE	atsakyti
-atsakomesniojoje	37	ADJECTIVE	atsakyti
-atsakomesniosiose	37	ADJECTIVE	atsakyti
-atsakomiausiasis	37	ADJECTIVE	atsakyti
-atsakomiausieji	37	ADJECTIVE	atsakyti
-atsakomiausioji	37	ADJECTIVE	atsakyti
-atsakomiausiosios	37	ADJECTIVE	atsakyti
-atsakomiausiojo	37	ADJECTIVE	atsakyti
-atsakomiausiųjų	37	ADJECTIVE	atsakyti
-atsakomiausiajam	37	ADJECTIVE	atsakyti
-atsakomiausiesiems	37	ADJECTIVE	atsakyti
-atsakomiausiajai	37	ADJECTIVE	atsakyti
-atsakomiausiosioms	37	ADJECTIVE	atsakyti
-atsakomiausiąjį	37	ADJECTIVE	atsakyti
-atsakomiausiuosius	37	ADJECTIVE	atsakyti
-atsakomiausiąją	37	ADJECTIVE	atsakyti
-atsakomiausiąsias	37	ADJECTIVE	atsakyti
-atsakomiausiuoju	37	ADJECTIVE	atsakyti
-atsakomiausiaisiais	37	ADJECTIVE	atsakyti
-atsakomiausiąja	37	ADJECTIVE	atsakyti
-atsakomiausiosiomis	37	ADJECTIVE	atsakyti
-atsakomiausiajame	37	ADJECTIVE	atsakyti
-atsakomiausiuosiuose	37	ADJECTIVE	atsakyti
-atsakomiausiojoje	37	ADJECTIVE	atsakyti
-atsakomiausiosiose	37	ADJECTIVE	atsakyti
+atsakomiausius	37	ADJECTIVE	atsakomas
+atsakomiausiu	37	ADJECTIVE	atsakomas
+atsakomiausiais	37	ADJECTIVE	atsakomas
+atsakomiausiomis	37	ADJECTIVE	atsakomas
+atsakomiausiame	37	ADJECTIVE	atsakomas
+atsakomiausiuose	37	ADJECTIVE	atsakomas
+atsakomiausioje	37	ADJECTIVE	atsakomas
+atsakomiausiose	37	ADJECTIVE	atsakomas
+atsakomieji	37	ADJECTIVE	atsakomas
+atsakomoji	37	ADJECTIVE	atsakomas
+atsakomojo	37	ADJECTIVE	atsakomas
+atsakomajam	37	ADJECTIVE	atsakomas
+atsakomiesiems	37	ADJECTIVE	atsakomas
+atsakomajai	37	ADJECTIVE	atsakomas
+atsakomosioms	37	ADJECTIVE	atsakomas
+atsakomuosius	37	ADJECTIVE	atsakomas
+atsakomąją	37	ADJECTIVE	atsakomas
+atsakomąsias	37	ADJECTIVE	atsakomas
+atsakomuoju	37	ADJECTIVE	atsakomas
+atsakomaisiais	37	ADJECTIVE	atsakomas
+atsakomąja	37	ADJECTIVE	atsakomas
+atsakomosiomis	37	ADJECTIVE	atsakomas
+atsakomajame	37	ADJECTIVE	atsakomas
+atsakomuosiuose	37	ADJECTIVE	atsakomas
+atsakomojoje	37	ADJECTIVE	atsakomas
+atsakomesnysis	37	ADJECTIVE	atsakomas
+atsakomesnieji	37	ADJECTIVE	atsakomas
+atsakomesnioji	37	ADJECTIVE	atsakomas
+atsakomesniosios	37	ADJECTIVE	atsakomas
+atsakomesniojo	37	ADJECTIVE	atsakomas
+atsakomesniųjų	37	ADJECTIVE	atsakomas
+atsakomesniajam	37	ADJECTIVE	atsakomas
+atsakomesniesiems	37	ADJECTIVE	atsakomas
+atsakomesniajai	37	ADJECTIVE	atsakomas
+atsakomesniosioms	37	ADJECTIVE	atsakomas
+atsakomesnįjį	37	ADJECTIVE	atsakomas
+atsakomesniuosius	37	ADJECTIVE	atsakomas
+atsakomesniąją	37	ADJECTIVE	atsakomas
+atsakomesniąsias	37	ADJECTIVE	atsakomas
+atsakomesniuoju	37	ADJECTIVE	atsakomas
+atsakomesniaisiais	37	ADJECTIVE	atsakomas
+atsakomesniąja	37	ADJECTIVE	atsakomas
+atsakomesniosiomis	37	ADJECTIVE	atsakomas
+atsakomesniajame	37	ADJECTIVE	atsakomas
+atsakomesniuosiuose	37	ADJECTIVE	atsakomas
+atsakomesniojoje	37	ADJECTIVE	atsakomas
+atsakomesniosiose	37	ADJECTIVE	atsakomas
+atsakomiausiasis	37	ADJECTIVE	atsakomas
+atsakomiausieji	37	ADJECTIVE	atsakomas
+atsakomiausioji	37	ADJECTIVE	atsakomas
+atsakomiausiosios	37	ADJECTIVE	atsakomas
+atsakomiausiojo	37	ADJECTIVE	atsakomas
+atsakomiausiųjų	37	ADJECTIVE	atsakomas
+atsakomiausiajam	37	ADJECTIVE	atsakomas
+atsakomiausiesiems	37	ADJECTIVE	atsakomas
+atsakomiausiajai	37	ADJECTIVE	atsakomas
+atsakomiausiosioms	37	ADJECTIVE	atsakomas
+atsakomiausiąjį	37	ADJECTIVE	atsakomas
+atsakomiausiuosius	37	ADJECTIVE	atsakomas
+atsakomiausiąją	37	ADJECTIVE	atsakomas
+atsakomiausiąsias	37	ADJECTIVE	atsakomas
+atsakomiausiuoju	37	ADJECTIVE	atsakomas
+atsakomiausiaisiais	37	ADJECTIVE	atsakomas
+atsakomiausiąja	37	ADJECTIVE	atsakomas
+atsakomiausiosiomis	37	ADJECTIVE	atsakomas
+atsakomiausiajame	37	ADJECTIVE	atsakomas
+atsakomiausiuosiuose	37	ADJECTIVE	atsakomas
+atsakomiausiojoje	37	ADJECTIVE	atsakomas
+atsakomiausiosiose	37	ADJECTIVE	atsakomas
 baisiausių	37	ADJECTIVE	baisus
 cheminiam	37	ADJECTIVE	cheminis
 cheminei	37	ADJECTIVE	cheminis
@@ -86142,7 +86142,7 @@ osmanams	36	OTHER
 siauruko	36	OTHER
 gretima	36	OTHER
 biatlonas	36	NOUN,OTHER
-žinomiausios	36	ADJECTIVE	žinoti
+žinomiausios	36	ADJECTIVE	žinomas
 leščinskis	36	OTHER
 sujungęs	36	OTHER
 ščecino	36	OTHER
@@ -86432,7 +86432,7 @@ valerijono	36	OTHER
 bokštelius	36	OTHER
 maliu	36	PROPER_NOUN
 filidoras	36	OTHER
-atsakomąjį	36	ADJECTIVE	atsakyti
+atsakomąjį	36	ADJECTIVE	atsakomas
 dedikacija	36	OTHER
 vadžių	36	OTHER
 ordoje	36	OTHER
@@ -86585,7 +86585,7 @@ konfliktais	36	OTHER
 bastys	36	OTHER
 adomaitytė	36	OTHER
 sabutis	36	OTHER
-žinomiausiu	36	ADJECTIVE	žinoti
+žinomiausiu	36	ADJECTIVE	žinomas
 gabrėnas	36	OTHER
 lideika	36	OTHER
 erna	36	OTHER
@@ -86833,7 +86833,7 @@ gėrybėmis	36	OTHER
 backgroundcolors	36	OTHER
 paskaičiavimais	36	OTHER
 įtemptų	36	OTHER	įtemptas
-patenkintų	36	OTHER	patenkinti
+patenkintų	36	OTHER	patenkintas
 kenkėjais	36	OTHER
 rasakila	36	OTHER
 spygliuotos	36	OTHER
@@ -88016,7 +88016,7 @@ prašysiant	36	VERB	prašyti
 prašte	36	VERB	prašyti
 prašytinai	36	VERB	prašyti
 pritariąs	36	VERB	pritarti
-pritariamas	36	VERB	pritarti
+pritariamas	36	VERB
 pritaręs	36	VERB	pritarti
 pritartas	36	VERB	pritarti
 pritardavęs	36	VERB	pritarti
@@ -88113,121 +88113,121 @@ branduolinėse	36	ADJECTIVE	branduolinis
 elektrinėmis	36	ADJECTIVE	elektrinis
 elektriniame	36	ADJECTIVE	elektrinis
 elektriniuose	36	ADJECTIVE	elektrinis
-kaltam	36	ADJECTIVE	kalti
-kaltiems	36	ADJECTIVE	kalti
-kaltoms	36	ADJECTIVE	kalti
-kaltomis	36	ADJECTIVE	kalti
-kaltame	36	ADJECTIVE	kalti
-kaltoje	36	ADJECTIVE	kalti
-kaltose	36	ADJECTIVE	kalti
-kalčiau	36	ADJECTIVE	kalti
-kaltesnis	36	ADJECTIVE	kalti
-kaltesni	36	ADJECTIVE	kalti
-kaltesnė	36	ADJECTIVE	kalti
-kaltesnės	36	ADJECTIVE	kalti
-kaltesnio	36	ADJECTIVE	kalti
-kaltesnių	36	ADJECTIVE	kalti
-kaltesniam	36	ADJECTIVE	kalti
-kaltesniems	36	ADJECTIVE	kalti
-kaltesnei	36	ADJECTIVE	kalti
-kaltesnėms	36	ADJECTIVE	kalti
-kaltesnį	36	ADJECTIVE	kalti
-kaltesnius	36	ADJECTIVE	kalti
-kaltesnę	36	ADJECTIVE	kalti
-kaltesnes	36	ADJECTIVE	kalti
-kaltesniu	36	ADJECTIVE	kalti
-kaltesniais	36	ADJECTIVE	kalti
-kaltesne	36	ADJECTIVE	kalti
-kaltesnėmis	36	ADJECTIVE	kalti
-kaltesniame	36	ADJECTIVE	kalti
-kaltesniuose	36	ADJECTIVE	kalti
-kaltesnėje	36	ADJECTIVE	kalti
-kaltesnėse	36	ADJECTIVE	kalti
-kalčiausia	36	ADJECTIVE	kalti
-kalčiausias	36	ADJECTIVE	kalti
-kalčiausi	36	ADJECTIVE	kalti
-kalčiausios	36	ADJECTIVE	kalti
-kalčiausio	36	ADJECTIVE	kalti
-kalčiausių	36	ADJECTIVE	kalti
-kalčiausiam	36	ADJECTIVE	kalti
-kalčiausiems	36	ADJECTIVE	kalti
-kalčiausiai	36	ADJECTIVE	kalti
-kalčiausioms	36	ADJECTIVE	kalti
-kalčiausią	36	ADJECTIVE	kalti
-kalčiausius	36	ADJECTIVE	kalti
-kalčiausiu	36	ADJECTIVE	kalti
-kalčiausiais	36	ADJECTIVE	kalti
-kalčiausiomis	36	ADJECTIVE	kalti
-kalčiausiame	36	ADJECTIVE	kalti
-kalčiausiuose	36	ADJECTIVE	kalti
-kalčiausioje	36	ADJECTIVE	kalti
-kalčiausiose	36	ADJECTIVE	kalti
-kaltasis	36	ADJECTIVE	kalti
-kaltieji	36	ADJECTIVE	kalti
-kaltoji	36	ADJECTIVE	kalti
-kaltosios	36	ADJECTIVE	kalti
-kaltojo	36	ADJECTIVE	kalti
-kaltųjų	36	ADJECTIVE	kalti
-kaltajam	36	ADJECTIVE	kalti
-kaltiesiems	36	ADJECTIVE	kalti
-kaltajai	36	ADJECTIVE	kalti
-kaltosioms	36	ADJECTIVE	kalti
-kaltąjį	36	ADJECTIVE	kalti
-kaltuosius	36	ADJECTIVE	kalti
-kaltąją	36	ADJECTIVE	kalti
-kaltąsias	36	ADJECTIVE	kalti
-kaltuoju	36	ADJECTIVE	kalti
-kaltaisiais	36	ADJECTIVE	kalti
-kaltąja	36	ADJECTIVE	kalti
-kaltosiomis	36	ADJECTIVE	kalti
-kaltajame	36	ADJECTIVE	kalti
-kaltuosiuose	36	ADJECTIVE	kalti
-kaltojoje	36	ADJECTIVE	kalti
-kaltosiose	36	ADJECTIVE	kalti
-kaltesnysis	36	ADJECTIVE	kalti
-kaltesnieji	36	ADJECTIVE	kalti
-kaltesnioji	36	ADJECTIVE	kalti
-kaltesniosios	36	ADJECTIVE	kalti
-kaltesniojo	36	ADJECTIVE	kalti
-kaltesniųjų	36	ADJECTIVE	kalti
-kaltesniajam	36	ADJECTIVE	kalti
-kaltesniesiems	36	ADJECTIVE	kalti
-kaltesniajai	36	ADJECTIVE	kalti
-kaltesniosioms	36	ADJECTIVE	kalti
-kaltesnįjį	36	ADJECTIVE	kalti
-kaltesniuosius	36	ADJECTIVE	kalti
-kaltesniąją	36	ADJECTIVE	kalti
-kaltesniąsias	36	ADJECTIVE	kalti
-kaltesniuoju	36	ADJECTIVE	kalti
-kaltesniaisiais	36	ADJECTIVE	kalti
-kaltesniąja	36	ADJECTIVE	kalti
-kaltesniosiomis	36	ADJECTIVE	kalti
-kaltesniajame	36	ADJECTIVE	kalti
-kaltesniuosiuose	36	ADJECTIVE	kalti
-kaltesniojoje	36	ADJECTIVE	kalti
-kaltesniosiose	36	ADJECTIVE	kalti
-kalčiausiasis	36	ADJECTIVE	kalti
-kalčiausieji	36	ADJECTIVE	kalti
-kalčiausioji	36	ADJECTIVE	kalti
-kalčiausiosios	36	ADJECTIVE	kalti
-kalčiausiojo	36	ADJECTIVE	kalti
-kalčiausiųjų	36	ADJECTIVE	kalti
-kalčiausiajam	36	ADJECTIVE	kalti
-kalčiausiesiems	36	ADJECTIVE	kalti
-kalčiausiajai	36	ADJECTIVE	kalti
-kalčiausiosioms	36	ADJECTIVE	kalti
-kalčiausiąjį	36	ADJECTIVE	kalti
-kalčiausiuosius	36	ADJECTIVE	kalti
-kalčiausiąją	36	ADJECTIVE	kalti
-kalčiausiąsias	36	ADJECTIVE	kalti
-kalčiausiuoju	36	ADJECTIVE	kalti
-kalčiausiaisiais	36	ADJECTIVE	kalti
-kalčiausiąja	36	ADJECTIVE	kalti
-kalčiausiosiomis	36	ADJECTIVE	kalti
-kalčiausiajame	36	ADJECTIVE	kalti
-kalčiausiuosiuose	36	ADJECTIVE	kalti
-kalčiausiojoje	36	ADJECTIVE	kalti
-kalčiausiosiose	36	ADJECTIVE	kalti
+kaltam	36	ADJECTIVE	kaltas
+kaltiems	36	ADJECTIVE	kaltas
+kaltoms	36	ADJECTIVE	kaltas
+kaltomis	36	ADJECTIVE	kaltas
+kaltame	36	ADJECTIVE	kaltas
+kaltoje	36	ADJECTIVE	kaltas
+kaltose	36	ADJECTIVE	kaltas
+kalčiau	36	ADJECTIVE	kaltas
+kaltesnis	36	ADJECTIVE	kaltas
+kaltesni	36	ADJECTIVE	kaltas
+kaltesnė	36	ADJECTIVE	kaltas
+kaltesnės	36	ADJECTIVE	kaltas
+kaltesnio	36	ADJECTIVE	kaltas
+kaltesnių	36	ADJECTIVE	kaltas
+kaltesniam	36	ADJECTIVE	kaltas
+kaltesniems	36	ADJECTIVE	kaltas
+kaltesnei	36	ADJECTIVE	kaltas
+kaltesnėms	36	ADJECTIVE	kaltas
+kaltesnį	36	ADJECTIVE	kaltas
+kaltesnius	36	ADJECTIVE	kaltas
+kaltesnę	36	ADJECTIVE	kaltas
+kaltesnes	36	ADJECTIVE	kaltas
+kaltesniu	36	ADJECTIVE	kaltas
+kaltesniais	36	ADJECTIVE	kaltas
+kaltesne	36	ADJECTIVE	kaltas
+kaltesnėmis	36	ADJECTIVE	kaltas
+kaltesniame	36	ADJECTIVE	kaltas
+kaltesniuose	36	ADJECTIVE	kaltas
+kaltesnėje	36	ADJECTIVE	kaltas
+kaltesnėse	36	ADJECTIVE	kaltas
+kalčiausia	36	ADJECTIVE	kaltas
+kalčiausias	36	ADJECTIVE	kaltas
+kalčiausi	36	ADJECTIVE	kaltas
+kalčiausios	36	ADJECTIVE	kaltas
+kalčiausio	36	ADJECTIVE	kaltas
+kalčiausių	36	ADJECTIVE	kaltas
+kalčiausiam	36	ADJECTIVE	kaltas
+kalčiausiems	36	ADJECTIVE	kaltas
+kalčiausiai	36	ADJECTIVE	kaltas
+kalčiausioms	36	ADJECTIVE	kaltas
+kalčiausią	36	ADJECTIVE	kaltas
+kalčiausius	36	ADJECTIVE	kaltas
+kalčiausiu	36	ADJECTIVE	kaltas
+kalčiausiais	36	ADJECTIVE	kaltas
+kalčiausiomis	36	ADJECTIVE	kaltas
+kalčiausiame	36	ADJECTIVE	kaltas
+kalčiausiuose	36	ADJECTIVE	kaltas
+kalčiausioje	36	ADJECTIVE	kaltas
+kalčiausiose	36	ADJECTIVE	kaltas
+kaltasis	36	ADJECTIVE	kaltas
+kaltieji	36	ADJECTIVE	kaltas
+kaltoji	36	ADJECTIVE	kaltas
+kaltosios	36	ADJECTIVE	kaltas
+kaltojo	36	ADJECTIVE	kaltas
+kaltųjų	36	ADJECTIVE	kaltas
+kaltajam	36	ADJECTIVE	kaltas
+kaltiesiems	36	ADJECTIVE	kaltas
+kaltajai	36	ADJECTIVE	kaltas
+kaltosioms	36	ADJECTIVE	kaltas
+kaltąjį	36	ADJECTIVE	kaltas
+kaltuosius	36	ADJECTIVE	kaltas
+kaltąją	36	ADJECTIVE	kaltas
+kaltąsias	36	ADJECTIVE	kaltas
+kaltuoju	36	ADJECTIVE	kaltas
+kaltaisiais	36	ADJECTIVE	kaltas
+kaltąja	36	ADJECTIVE	kaltas
+kaltosiomis	36	ADJECTIVE	kaltas
+kaltajame	36	ADJECTIVE	kaltas
+kaltuosiuose	36	ADJECTIVE	kaltas
+kaltojoje	36	ADJECTIVE	kaltas
+kaltosiose	36	ADJECTIVE	kaltas
+kaltesnysis	36	ADJECTIVE	kaltas
+kaltesnieji	36	ADJECTIVE	kaltas
+kaltesnioji	36	ADJECTIVE	kaltas
+kaltesniosios	36	ADJECTIVE	kaltas
+kaltesniojo	36	ADJECTIVE	kaltas
+kaltesniųjų	36	ADJECTIVE	kaltas
+kaltesniajam	36	ADJECTIVE	kaltas
+kaltesniesiems	36	ADJECTIVE	kaltas
+kaltesniajai	36	ADJECTIVE	kaltas
+kaltesniosioms	36	ADJECTIVE	kaltas
+kaltesnįjį	36	ADJECTIVE	kaltas
+kaltesniuosius	36	ADJECTIVE	kaltas
+kaltesniąją	36	ADJECTIVE	kaltas
+kaltesniąsias	36	ADJECTIVE	kaltas
+kaltesniuoju	36	ADJECTIVE	kaltas
+kaltesniaisiais	36	ADJECTIVE	kaltas
+kaltesniąja	36	ADJECTIVE	kaltas
+kaltesniosiomis	36	ADJECTIVE	kaltas
+kaltesniajame	36	ADJECTIVE	kaltas
+kaltesniuosiuose	36	ADJECTIVE	kaltas
+kaltesniojoje	36	ADJECTIVE	kaltas
+kaltesniosiose	36	ADJECTIVE	kaltas
+kalčiausiasis	36	ADJECTIVE	kaltas
+kalčiausieji	36	ADJECTIVE	kaltas
+kalčiausioji	36	ADJECTIVE	kaltas
+kalčiausiosios	36	ADJECTIVE	kaltas
+kalčiausiojo	36	ADJECTIVE	kaltas
+kalčiausiųjų	36	ADJECTIVE	kaltas
+kalčiausiajam	36	ADJECTIVE	kaltas
+kalčiausiesiems	36	ADJECTIVE	kaltas
+kalčiausiajai	36	ADJECTIVE	kaltas
+kalčiausiosioms	36	ADJECTIVE	kaltas
+kalčiausiąjį	36	ADJECTIVE	kaltas
+kalčiausiuosius	36	ADJECTIVE	kaltas
+kalčiausiąją	36	ADJECTIVE	kaltas
+kalčiausiąsias	36	ADJECTIVE	kaltas
+kalčiausiuoju	36	ADJECTIVE	kaltas
+kalčiausiaisiais	36	ADJECTIVE	kaltas
+kalčiausiąja	36	ADJECTIVE	kaltas
+kalčiausiosiomis	36	ADJECTIVE	kaltas
+kalčiausiajame	36	ADJECTIVE	kaltas
+kalčiausiuosiuose	36	ADJECTIVE	kaltas
+kalčiausiojoje	36	ADJECTIVE	kaltas
+kalčiausiosiose	36	ADJECTIVE	kaltas
 keleiviniam	36	ADJECTIVE	keleivinis
 keleivinei	36	ADJECTIVE	keleivinis
 keleivinėms	36	ADJECTIVE	keleivinis
@@ -90105,7 +90105,7 @@ raudonkepuraitė	35	OTHER
 simferopolyje	35	OTHER
 alita	35	OTHER
 poteronių	35	OTHER
-neįprastus	35	ADJECTIVE	įprasti
+neįprastus	35	ADJECTIVE	neįprastas
 planuojamo	35	OTHER	planuoti
 nelikus	35	OTHER	likti
 penktąja	35	ADJECTIVE	penktas
@@ -91623,107 +91623,107 @@ valgomame	35	ADJECTIVE	valgyti
 valgomuose	35	ADJECTIVE	valgyti
 valgomoje	35	ADJECTIVE	valgyti
 valgomose	35	ADJECTIVE	valgyti
-valgomiau	35	ADJECTIVE	valgyti
-valgomesnis	35	ADJECTIVE	valgyti
-valgomesni	35	ADJECTIVE	valgyti
-valgomesnė	35	ADJECTIVE	valgyti
-valgomesnės	35	ADJECTIVE	valgyti
-valgomesnio	35	ADJECTIVE	valgyti
-valgomesnių	35	ADJECTIVE	valgyti
-valgomesniam	35	ADJECTIVE	valgyti
-valgomesniems	35	ADJECTIVE	valgyti
-valgomesnei	35	ADJECTIVE	valgyti
-valgomesnėms	35	ADJECTIVE	valgyti
-valgomesnį	35	ADJECTIVE	valgyti
-valgomesnius	35	ADJECTIVE	valgyti
-valgomesnę	35	ADJECTIVE	valgyti
-valgomesnes	35	ADJECTIVE	valgyti
-valgomesniu	35	ADJECTIVE	valgyti
-valgomesniais	35	ADJECTIVE	valgyti
-valgomesne	35	ADJECTIVE	valgyti
-valgomesnėmis	35	ADJECTIVE	valgyti
-valgomesniame	35	ADJECTIVE	valgyti
-valgomesniuose	35	ADJECTIVE	valgyti
-valgomesnėje	35	ADJECTIVE	valgyti
-valgomesnėse	35	ADJECTIVE	valgyti
-valgomiausia	35	ADJECTIVE	valgyti
+valgomiau	35	ADJECTIVE	valgomas
+valgomesnis	35	ADJECTIVE	valgomas
+valgomesni	35	ADJECTIVE	valgomas
+valgomesnė	35	ADJECTIVE	valgomas
+valgomesnės	35	ADJECTIVE	valgomas
+valgomesnio	35	ADJECTIVE	valgomas
+valgomesnių	35	ADJECTIVE	valgomas
+valgomesniam	35	ADJECTIVE	valgomas
+valgomesniems	35	ADJECTIVE	valgomas
+valgomesnei	35	ADJECTIVE	valgomas
+valgomesnėms	35	ADJECTIVE	valgomas
+valgomesnį	35	ADJECTIVE	valgomas
+valgomesnius	35	ADJECTIVE	valgomas
+valgomesnę	35	ADJECTIVE	valgomas
+valgomesnes	35	ADJECTIVE	valgomas
+valgomesniu	35	ADJECTIVE	valgomas
+valgomesniais	35	ADJECTIVE	valgomas
+valgomesne	35	ADJECTIVE	valgomas
+valgomesnėmis	35	ADJECTIVE	valgomas
+valgomesniame	35	ADJECTIVE	valgomas
+valgomesniuose	35	ADJECTIVE	valgomas
+valgomesnėje	35	ADJECTIVE	valgomas
+valgomesnėse	35	ADJECTIVE	valgomas
+valgomiausia	35	ADJECTIVE	valgomas
 valgomiausias	35	ADJECTIVE	valgyti
-valgomiausi	35	ADJECTIVE	valgyti
-valgomiausios	35	ADJECTIVE	valgyti
-valgomiausio	35	ADJECTIVE	valgyti
-valgomiausių	35	ADJECTIVE	valgyti
-valgomiausiam	35	ADJECTIVE	valgyti
-valgomiausiems	35	ADJECTIVE	valgyti
-valgomiausiai	35	ADJECTIVE	valgyti
-valgomiausioms	35	ADJECTIVE	valgyti
+valgomiausi	35	ADJECTIVE	valgomas
+valgomiausios	35	ADJECTIVE	valgomas
+valgomiausio	35	ADJECTIVE	valgomas
+valgomiausių	35	ADJECTIVE	valgomas
+valgomiausiam	35	ADJECTIVE	valgomas
+valgomiausiems	35	ADJECTIVE	valgomas
+valgomiausiai	35	ADJECTIVE	valgomas
+valgomiausioms	35	ADJECTIVE	valgomas
 valgomiausią	35	ADJECTIVE	valgyti
-valgomiausius	35	ADJECTIVE	valgyti
-valgomiausiu	35	ADJECTIVE	valgyti
-valgomiausiais	35	ADJECTIVE	valgyti
-valgomiausiomis	35	ADJECTIVE	valgyti
-valgomiausiame	35	ADJECTIVE	valgyti
-valgomiausiuose	35	ADJECTIVE	valgyti
-valgomiausioje	35	ADJECTIVE	valgyti
-valgomiausiose	35	ADJECTIVE	valgyti
-valgomajam	35	ADJECTIVE	valgyti
-valgomiesiems	35	ADJECTIVE	valgyti
-valgomajai	35	ADJECTIVE	valgyti
-valgomosioms	35	ADJECTIVE	valgyti
-valgomąjį	35	ADJECTIVE	valgyti
-valgomuosius	35	ADJECTIVE	valgyti
-valgomąją	35	ADJECTIVE	valgyti
-valgomąsias	35	ADJECTIVE	valgyti
-valgomuoju	35	ADJECTIVE	valgyti
-valgomaisiais	35	ADJECTIVE	valgyti
-valgomąja	35	ADJECTIVE	valgyti
-valgomosiomis	35	ADJECTIVE	valgyti
-valgomuosiuose	35	ADJECTIVE	valgyti
-valgomojoje	35	ADJECTIVE	valgyti
-valgomosiose	35	ADJECTIVE	valgyti
-valgomesnysis	35	ADJECTIVE	valgyti
-valgomesnieji	35	ADJECTIVE	valgyti
-valgomesnioji	35	ADJECTIVE	valgyti
-valgomesniosios	35	ADJECTIVE	valgyti
-valgomesniojo	35	ADJECTIVE	valgyti
-valgomesniųjų	35	ADJECTIVE	valgyti
-valgomesniajam	35	ADJECTIVE	valgyti
-valgomesniesiems	35	ADJECTIVE	valgyti
-valgomesniajai	35	ADJECTIVE	valgyti
-valgomesniosioms	35	ADJECTIVE	valgyti
-valgomesnįjį	35	ADJECTIVE	valgyti
-valgomesniuosius	35	ADJECTIVE	valgyti
-valgomesniąją	35	ADJECTIVE	valgyti
-valgomesniąsias	35	ADJECTIVE	valgyti
-valgomesniuoju	35	ADJECTIVE	valgyti
-valgomesniaisiais	35	ADJECTIVE	valgyti
-valgomesniąja	35	ADJECTIVE	valgyti
-valgomesniosiomis	35	ADJECTIVE	valgyti
-valgomesniajame	35	ADJECTIVE	valgyti
-valgomesniuosiuose	35	ADJECTIVE	valgyti
-valgomesniojoje	35	ADJECTIVE	valgyti
-valgomesniosiose	35	ADJECTIVE	valgyti
-valgomiausiasis	35	ADJECTIVE	valgyti
-valgomiausieji	35	ADJECTIVE	valgyti
-valgomiausioji	35	ADJECTIVE	valgyti
-valgomiausiosios	35	ADJECTIVE	valgyti
-valgomiausiojo	35	ADJECTIVE	valgyti
-valgomiausiųjų	35	ADJECTIVE	valgyti
-valgomiausiajam	35	ADJECTIVE	valgyti
-valgomiausiesiems	35	ADJECTIVE	valgyti
-valgomiausiajai	35	ADJECTIVE	valgyti
-valgomiausiosioms	35	ADJECTIVE	valgyti
-valgomiausiąjį	35	ADJECTIVE	valgyti
-valgomiausiuosius	35	ADJECTIVE	valgyti
-valgomiausiąją	35	ADJECTIVE	valgyti
-valgomiausiąsias	35	ADJECTIVE	valgyti
-valgomiausiuoju	35	ADJECTIVE	valgyti
-valgomiausiaisiais	35	ADJECTIVE	valgyti
-valgomiausiąja	35	ADJECTIVE	valgyti
-valgomiausiosiomis	35	ADJECTIVE	valgyti
-valgomiausiajame	35	ADJECTIVE	valgyti
-valgomiausiuosiuose	35	ADJECTIVE	valgyti
-valgomiausiojoje	35	ADJECTIVE	valgyti
-valgomiausiosiose	35	ADJECTIVE	valgyti
+valgomiausius	35	ADJECTIVE	valgomas
+valgomiausiu	35	ADJECTIVE	valgomas
+valgomiausiais	35	ADJECTIVE	valgomas
+valgomiausiomis	35	ADJECTIVE	valgomas
+valgomiausiame	35	ADJECTIVE	valgomas
+valgomiausiuose	35	ADJECTIVE	valgomas
+valgomiausioje	35	ADJECTIVE	valgomas
+valgomiausiose	35	ADJECTIVE	valgomas
+valgomajam	35	ADJECTIVE	valgomas
+valgomiesiems	35	ADJECTIVE	valgomas
+valgomajai	35	ADJECTIVE	valgomas
+valgomosioms	35	ADJECTIVE	valgomas
+valgomąjį	35	ADJECTIVE	valgomas
+valgomuosius	35	ADJECTIVE	valgomas
+valgomąją	35	ADJECTIVE	valgomas
+valgomąsias	35	ADJECTIVE	valgomas
+valgomuoju	35	ADJECTIVE	valgomas
+valgomaisiais	35	ADJECTIVE	valgomas
+valgomąja	35	ADJECTIVE	valgomas
+valgomosiomis	35	ADJECTIVE	valgomas
+valgomuosiuose	35	ADJECTIVE	valgomas
+valgomojoje	35	ADJECTIVE	valgomas
+valgomosiose	35	ADJECTIVE	valgomas
+valgomesnysis	35	ADJECTIVE	valgomas
+valgomesnieji	35	ADJECTIVE	valgomas
+valgomesnioji	35	ADJECTIVE	valgomas
+valgomesniosios	35	ADJECTIVE	valgomas
+valgomesniojo	35	ADJECTIVE	valgomas
+valgomesniųjų	35	ADJECTIVE	valgomas
+valgomesniajam	35	ADJECTIVE	valgomas
+valgomesniesiems	35	ADJECTIVE	valgomas
+valgomesniajai	35	ADJECTIVE	valgomas
+valgomesniosioms	35	ADJECTIVE	valgomas
+valgomesnįjį	35	ADJECTIVE	valgomas
+valgomesniuosius	35	ADJECTIVE	valgomas
+valgomesniąją	35	ADJECTIVE	valgomas
+valgomesniąsias	35	ADJECTIVE	valgomas
+valgomesniuoju	35	ADJECTIVE	valgomas
+valgomesniaisiais	35	ADJECTIVE	valgomas
+valgomesniąja	35	ADJECTIVE	valgomas
+valgomesniosiomis	35	ADJECTIVE	valgomas
+valgomesniajame	35	ADJECTIVE	valgomas
+valgomesniuosiuose	35	ADJECTIVE	valgomas
+valgomesniojoje	35	ADJECTIVE	valgomas
+valgomesniosiose	35	ADJECTIVE	valgomas
+valgomiausiasis	35	ADJECTIVE	valgomas
+valgomiausieji	35	ADJECTIVE	valgomas
+valgomiausioji	35	ADJECTIVE	valgomas
+valgomiausiosios	35	ADJECTIVE	valgomas
+valgomiausiojo	35	ADJECTIVE	valgomas
+valgomiausiųjų	35	ADJECTIVE	valgomas
+valgomiausiajam	35	ADJECTIVE	valgomas
+valgomiausiesiems	35	ADJECTIVE	valgomas
+valgomiausiajai	35	ADJECTIVE	valgomas
+valgomiausiosioms	35	ADJECTIVE	valgomas
+valgomiausiąjį	35	ADJECTIVE	valgomas
+valgomiausiuosius	35	ADJECTIVE	valgomas
+valgomiausiąją	35	ADJECTIVE	valgomas
+valgomiausiąsias	35	ADJECTIVE	valgomas
+valgomiausiuoju	35	ADJECTIVE	valgomas
+valgomiausiaisiais	35	ADJECTIVE	valgomas
+valgomiausiąja	35	ADJECTIVE	valgomas
+valgomiausiosiomis	35	ADJECTIVE	valgomas
+valgomiausiajame	35	ADJECTIVE	valgomas
+valgomiausiuosiuose	35	ADJECTIVE	valgomas
+valgomiausiojoje	35	ADJECTIVE	valgomas
+valgomiausiosiose	35	ADJECTIVE	valgomas
 klasifikatorius	34	OTHER
 valdžiusių	34	OTHER	valdyti
 prekybiniu	34	OTHER
@@ -93494,7 +93494,7 @@ kilikija	34	OTHER
 tamaros	34	OTHER
 maitinamos	34	OTHER
 milžinišku	34	OTHER	milžiniškas
-nemokamus	34	ADJECTIVE	mokėti
+nemokamus	34	ADJECTIVE	nemokamas
 orangutanas	34	NOUN,OTHER
 sinsinačio	34	OTHER
 rūdys	34	OTHER	rūdyti
@@ -93873,11 +93873,11 @@ tus	34	OTHER
 giesmyno	34	OTHER
 pageluvio	34	OTHER
 karbonatinių	34	OTHER
-patariamoji	34	OTHER	patarti
+patariamoji	34	OTHER	patariamas
 apkaustais	34	OTHER
 protestuose	34	OTHER
 mtg	34	OTHER
-pažįstamais	34	OTHER	pažinti
+pažįstamais	34	OTHER	pažįstamas
 džiomon	34	OTHER
 vilcės	34	OTHER
 švedės	34	OTHER
@@ -93899,7 +93899,7 @@ iškilmingą	34	OTHER
 smederevo	34	OTHER
 ulis	34	OTHER
 povilaičio	34	OTHER
-prastu	34	ADJECTIVE	prasti
+prastu	34	ADJECTIVE	prastas
 ryšininkų	34	OTHER
 tarifus	34	NOUN,OTHER	tarifas
 lz	34	OTHER
@@ -93932,7 +93932,7 @@ naujasodė	34	OTHER
 pagojys	34	OTHER
 stebulių	34	OTHER
 parulidas	34	OTHER
-atsakomasis	34	ADJECTIVE	atsakyti
+atsakomasis	34	ADJECTIVE	atsakomas
 palme	34	OTHER
 voseliūnų	34	OTHER
 pavaduotojos	34	OTHER
@@ -97630,7 +97630,7 @@ bankos	33	OTHER
 filtracijos	33	OTHER
 išsinuomavo	33	OTHER
 siūlymui	33	OTHER
-kaltos	33	ADJECTIVE	kalti
+kaltos	33	ADJECTIVE	kaltas
 iššūkiu	33	NOUN,OTHER	iššūkis
 neužbaigtas	33	OTHER
 glikogeno	33	OTHER
@@ -101650,11 +101650,11 @@ cab	32	OTHER
 įtariamuoju	32	OTHER	įtariamas
 altyn	32	OTHER
 pagardinti	32	OTHER
-įprastomis	32	OTHER	įprasti
+įprastomis	32	OTHER	įprastas
 beikerio	32	OTHER
 sargaso	32	OTHER
 motinėlės	32	OTHER
-patariamosios	32	OTHER	patarti
+patariamosios	32	OTHER	patariamas
 tangaroa	32	OTHER
 burlaivio	32	OTHER
 laivyboje	32	OTHER
@@ -106597,7 +106597,7 @@ mentė	31	NOUN,OTHER
 vabzdžiaėdžiai	31	OTHER
 kūdrinis	31	OTHER
 trūnijančioje	31	OTHER
-šiltose	31	ADJECTIVE	šilti
+šiltose	31	ADJECTIVE	šiltas
 hermį	31	OTHER
 kaukų	31	OTHER
 rupūžių	31	NOUN,OTHER	rupūžė
@@ -106984,7 +106984,7 @@ antagonistai	31	OTHER
 obscurus	31	OTHER
 snieginės	31	OTHER
 svamis	31	OTHER
-prastesnė	31	ADJECTIVE	prasti
+prastesnė	31	ADJECTIVE	prastas
 eitynes	31	OTHER
 arkivyskupų	31	NOUN,OTHER	arkivyskupas
 acinonyx	31	OTHER
@@ -109108,124 +109108,124 @@ naudingiausiajame	31	ADJECTIVE	naudingas
 naudingiausiuosiuose	31	ADJECTIVE	naudingas
 naudingiausiojoje	31	ADJECTIVE	naudingas
 naudingiausiosiose	31	ADJECTIVE	naudingas
-nemokamam	31	ADJECTIVE	mokėti
-nemokamiems	31	ADJECTIVE	mokėti
-nemokamoms	31	ADJECTIVE	mokėti
-nemokamu	31	ADJECTIVE	mokėti
-nemokamais	31	ADJECTIVE	mokėti
-nemokamomis	31	ADJECTIVE	mokėti
-nemokamame	31	ADJECTIVE	mokėti
-nemokamuose	31	ADJECTIVE	mokėti
-nemokamoje	31	ADJECTIVE	mokėti
-nemokamose	31	ADJECTIVE	mokėti
-nemokamiau	31	ADJECTIVE	mokėti
-nemokamesnis	31	ADJECTIVE	mokėti
-nemokamesni	31	ADJECTIVE	mokėti
-nemokamesnė	31	ADJECTIVE	mokėti
-nemokamesnės	31	ADJECTIVE	mokėti
-nemokamesnio	31	ADJECTIVE	mokėti
-nemokamesnių	31	ADJECTIVE	mokėti
-nemokamesniam	31	ADJECTIVE	mokėti
-nemokamesniems	31	ADJECTIVE	mokėti
-nemokamesnei	31	ADJECTIVE	mokėti
-nemokamesnėms	31	ADJECTIVE	mokėti
-nemokamesnį	31	ADJECTIVE	mokėti
-nemokamesnius	31	ADJECTIVE	mokėti
-nemokamesnę	31	ADJECTIVE	mokėti
-nemokamesnes	31	ADJECTIVE	mokėti
-nemokamesniu	31	ADJECTIVE	mokėti
-nemokamesniais	31	ADJECTIVE	mokėti
-nemokamesne	31	ADJECTIVE	mokėti
-nemokamesnėmis	31	ADJECTIVE	mokėti
-nemokamesniame	31	ADJECTIVE	mokėti
-nemokamesniuose	31	ADJECTIVE	mokėti
-nemokamesnėje	31	ADJECTIVE	mokėti
-nemokamesnėse	31	ADJECTIVE	mokėti
-nemokamiausia	31	ADJECTIVE	mokėti
-nemokamiausias	31	ADJECTIVE	mokėti
-nemokamiausi	31	ADJECTIVE	mokėti
-nemokamiausios	31	ADJECTIVE	mokėti
-nemokamiausio	31	ADJECTIVE	mokėti
-nemokamiausių	31	ADJECTIVE	mokėti
-nemokamiausiam	31	ADJECTIVE	mokėti
-nemokamiausiems	31	ADJECTIVE	mokėti
-nemokamiausiai	31	ADJECTIVE	mokėti
-nemokamiausioms	31	ADJECTIVE	mokėti
-nemokamiausią	31	ADJECTIVE	mokėti
-nemokamiausius	31	ADJECTIVE	mokėti
-nemokamiausiu	31	ADJECTIVE	mokėti
-nemokamiausiais	31	ADJECTIVE	mokėti
-nemokamiausiomis	31	ADJECTIVE	mokėti
-nemokamiausiame	31	ADJECTIVE	mokėti
-nemokamiausiuose	31	ADJECTIVE	mokėti
-nemokamiausioje	31	ADJECTIVE	mokėti
-nemokamiausiose	31	ADJECTIVE	mokėti
-nemokamasis	31	ADJECTIVE	mokėti
-nemokamieji	31	ADJECTIVE	mokėti
-nemokamoji	31	ADJECTIVE	mokėti
-nemokamosios	31	ADJECTIVE	mokėti
-nemokamojo	31	ADJECTIVE	mokėti
-nemokamųjų	31	ADJECTIVE	mokėti
-nemokamajam	31	ADJECTIVE	mokėti
-nemokamiesiems	31	ADJECTIVE	mokėti
-nemokamajai	31	ADJECTIVE	mokėti
-nemokamosioms	31	ADJECTIVE	mokėti
-nemokamąjį	31	ADJECTIVE	mokėti
-nemokamuosius	31	ADJECTIVE	mokėti
-nemokamąją	31	ADJECTIVE	mokėti
-nemokamąsias	31	ADJECTIVE	mokėti
-nemokamuoju	31	ADJECTIVE	mokėti
-nemokamaisiais	31	ADJECTIVE	mokėti
-nemokamąja	31	ADJECTIVE	mokėti
-nemokamosiomis	31	ADJECTIVE	mokėti
-nemokamajame	31	ADJECTIVE	mokėti
-nemokamuosiuose	31	ADJECTIVE	mokėti
-nemokamojoje	31	ADJECTIVE	mokėti
-nemokamosiose	31	ADJECTIVE	mokėti
-nemokamesnysis	31	ADJECTIVE	mokėti
-nemokamesnieji	31	ADJECTIVE	mokėti
-nemokamesnioji	31	ADJECTIVE	mokėti
-nemokamesniosios	31	ADJECTIVE	mokėti
-nemokamesniojo	31	ADJECTIVE	mokėti
-nemokamesniųjų	31	ADJECTIVE	mokėti
-nemokamesniajam	31	ADJECTIVE	mokėti
-nemokamesniesiems	31	ADJECTIVE	mokėti
-nemokamesniajai	31	ADJECTIVE	mokėti
-nemokamesniosioms	31	ADJECTIVE	mokėti
-nemokamesnįjį	31	ADJECTIVE	mokėti
-nemokamesniuosius	31	ADJECTIVE	mokėti
-nemokamesniąją	31	ADJECTIVE	mokėti
-nemokamesniąsias	31	ADJECTIVE	mokėti
-nemokamesniuoju	31	ADJECTIVE	mokėti
-nemokamesniaisiais	31	ADJECTIVE	mokėti
-nemokamesniąja	31	ADJECTIVE	mokėti
-nemokamesniosiomis	31	ADJECTIVE	mokėti
-nemokamesniajame	31	ADJECTIVE	mokėti
-nemokamesniuosiuose	31	ADJECTIVE	mokėti
-nemokamesniojoje	31	ADJECTIVE	mokėti
-nemokamesniosiose	31	ADJECTIVE	mokėti
-nemokamiausiasis	31	ADJECTIVE	mokėti
-nemokamiausieji	31	ADJECTIVE	mokėti
-nemokamiausioji	31	ADJECTIVE	mokėti
-nemokamiausiosios	31	ADJECTIVE	mokėti
-nemokamiausiojo	31	ADJECTIVE	mokėti
-nemokamiausiųjų	31	ADJECTIVE	mokėti
-nemokamiausiajam	31	ADJECTIVE	mokėti
-nemokamiausiesiems	31	ADJECTIVE	mokėti
-nemokamiausiajai	31	ADJECTIVE	mokėti
-nemokamiausiosioms	31	ADJECTIVE	mokėti
-nemokamiausiąjį	31	ADJECTIVE	mokėti
-nemokamiausiuosius	31	ADJECTIVE	mokėti
-nemokamiausiąją	31	ADJECTIVE	mokėti
-nemokamiausiąsias	31	ADJECTIVE	mokėti
-nemokamiausiuoju	31	ADJECTIVE	mokėti
-nemokamiausiaisiais	31	ADJECTIVE	mokėti
-nemokamiausiąja	31	ADJECTIVE	mokėti
-nemokamiausiosiomis	31	ADJECTIVE	mokėti
-nemokamiausiajame	31	ADJECTIVE	mokėti
-nemokamiausiuosiuose	31	ADJECTIVE	mokėti
-nemokamiausiojoje	31	ADJECTIVE	mokėti
-nemokamiausiosiose	31	ADJECTIVE	mokėti
+nemokamam	31	ADJECTIVE	nemokamas
+nemokamiems	31	ADJECTIVE	nemokamas
+nemokamoms	31	ADJECTIVE	nemokamas
+nemokamu	31	ADJECTIVE	nemokamas
+nemokamais	31	ADJECTIVE	nemokamas
+nemokamomis	31	ADJECTIVE	nemokamas
+nemokamame	31	ADJECTIVE	nemokamas
+nemokamuose	31	ADJECTIVE	nemokamas
+nemokamoje	31	ADJECTIVE	nemokamas
+nemokamose	31	ADJECTIVE	nemokamas
+nemokamiau	31	ADJECTIVE	nemokamas
+nemokamesnis	31	ADJECTIVE	nemokamas
+nemokamesni	31	ADJECTIVE	nemokamas
+nemokamesnė	31	ADJECTIVE	nemokamas
+nemokamesnės	31	ADJECTIVE	nemokamas
+nemokamesnio	31	ADJECTIVE	nemokamas
+nemokamesnių	31	ADJECTIVE	nemokamas
+nemokamesniam	31	ADJECTIVE	nemokamas
+nemokamesniems	31	ADJECTIVE	nemokamas
+nemokamesnei	31	ADJECTIVE	nemokamas
+nemokamesnėms	31	ADJECTIVE	nemokamas
+nemokamesnį	31	ADJECTIVE	nemokamas
+nemokamesnius	31	ADJECTIVE	nemokamas
+nemokamesnę	31	ADJECTIVE	nemokamas
+nemokamesnes	31	ADJECTIVE	nemokamas
+nemokamesniu	31	ADJECTIVE	nemokamas
+nemokamesniais	31	ADJECTIVE	nemokamas
+nemokamesne	31	ADJECTIVE	nemokamas
+nemokamesnėmis	31	ADJECTIVE	nemokamas
+nemokamesniame	31	ADJECTIVE	nemokamas
+nemokamesniuose	31	ADJECTIVE	nemokamas
+nemokamesnėje	31	ADJECTIVE	nemokamas
+nemokamesnėse	31	ADJECTIVE	nemokamas
+nemokamiausia	31	ADJECTIVE	nemokamas
+nemokamiausias	31	ADJECTIVE	nemokamas
+nemokamiausi	31	ADJECTIVE	nemokamas
+nemokamiausios	31	ADJECTIVE	nemokamas
+nemokamiausio	31	ADJECTIVE	nemokamas
+nemokamiausių	31	ADJECTIVE	nemokamas
+nemokamiausiam	31	ADJECTIVE	nemokamas
+nemokamiausiems	31	ADJECTIVE	nemokamas
+nemokamiausiai	31	ADJECTIVE	nemokamas
+nemokamiausioms	31	ADJECTIVE	nemokamas
+nemokamiausią	31	ADJECTIVE	nemokamas
+nemokamiausius	31	ADJECTIVE	nemokamas
+nemokamiausiu	31	ADJECTIVE	nemokamas
+nemokamiausiais	31	ADJECTIVE	nemokamas
+nemokamiausiomis	31	ADJECTIVE	nemokamas
+nemokamiausiame	31	ADJECTIVE	nemokamas
+nemokamiausiuose	31	ADJECTIVE	nemokamas
+nemokamiausioje	31	ADJECTIVE	nemokamas
+nemokamiausiose	31	ADJECTIVE	nemokamas
+nemokamasis	31	ADJECTIVE	nemokamas
+nemokamieji	31	ADJECTIVE	nemokamas
+nemokamoji	31	ADJECTIVE	nemokamas
+nemokamosios	31	ADJECTIVE	nemokamas
+nemokamojo	31	ADJECTIVE	nemokamas
+nemokamųjų	31	ADJECTIVE	nemokamas
+nemokamajam	31	ADJECTIVE	nemokamas
+nemokamiesiems	31	ADJECTIVE	nemokamas
+nemokamajai	31	ADJECTIVE	nemokamas
+nemokamosioms	31	ADJECTIVE	nemokamas
+nemokamąjį	31	ADJECTIVE	nemokamas
+nemokamuosius	31	ADJECTIVE	nemokamas
+nemokamąją	31	ADJECTIVE	nemokamas
+nemokamąsias	31	ADJECTIVE	nemokamas
+nemokamuoju	31	ADJECTIVE	nemokamas
+nemokamaisiais	31	ADJECTIVE	nemokamas
+nemokamąja	31	ADJECTIVE	nemokamas
+nemokamosiomis	31	ADJECTIVE	nemokamas
+nemokamajame	31	ADJECTIVE	nemokamas
+nemokamuosiuose	31	ADJECTIVE	nemokamas
+nemokamojoje	31	ADJECTIVE	nemokamas
+nemokamosiose	31	ADJECTIVE	nemokamas
+nemokamesnysis	31	ADJECTIVE	nemokamas
+nemokamesnieji	31	ADJECTIVE	nemokamas
+nemokamesnioji	31	ADJECTIVE	nemokamas
+nemokamesniosios	31	ADJECTIVE	nemokamas
+nemokamesniojo	31	ADJECTIVE	nemokamas
+nemokamesniųjų	31	ADJECTIVE	nemokamas
+nemokamesniajam	31	ADJECTIVE	nemokamas
+nemokamesniesiems	31	ADJECTIVE	nemokamas
+nemokamesniajai	31	ADJECTIVE	nemokamas
+nemokamesniosioms	31	ADJECTIVE	nemokamas
+nemokamesnįjį	31	ADJECTIVE	nemokamas
+nemokamesniuosius	31	ADJECTIVE	nemokamas
+nemokamesniąją	31	ADJECTIVE	nemokamas
+nemokamesniąsias	31	ADJECTIVE	nemokamas
+nemokamesniuoju	31	ADJECTIVE	nemokamas
+nemokamesniaisiais	31	ADJECTIVE	nemokamas
+nemokamesniąja	31	ADJECTIVE	nemokamas
+nemokamesniosiomis	31	ADJECTIVE	nemokamas
+nemokamesniajame	31	ADJECTIVE	nemokamas
+nemokamesniuosiuose	31	ADJECTIVE	nemokamas
+nemokamesniojoje	31	ADJECTIVE	nemokamas
+nemokamesniosiose	31	ADJECTIVE	nemokamas
+nemokamiausiasis	31	ADJECTIVE	nemokamas
+nemokamiausieji	31	ADJECTIVE	nemokamas
+nemokamiausioji	31	ADJECTIVE	nemokamas
+nemokamiausiosios	31	ADJECTIVE	nemokamas
+nemokamiausiojo	31	ADJECTIVE	nemokamas
+nemokamiausiųjų	31	ADJECTIVE	nemokamas
+nemokamiausiajam	31	ADJECTIVE	nemokamas
+nemokamiausiesiems	31	ADJECTIVE	nemokamas
+nemokamiausiajai	31	ADJECTIVE	nemokamas
+nemokamiausiosioms	31	ADJECTIVE	nemokamas
+nemokamiausiąjį	31	ADJECTIVE	nemokamas
+nemokamiausiuosius	31	ADJECTIVE	nemokamas
+nemokamiausiąją	31	ADJECTIVE	nemokamas
+nemokamiausiąsias	31	ADJECTIVE	nemokamas
+nemokamiausiuoju	31	ADJECTIVE	nemokamas
+nemokamiausiaisiais	31	ADJECTIVE	nemokamas
+nemokamiausiąja	31	ADJECTIVE	nemokamas
+nemokamiausiosiomis	31	ADJECTIVE	nemokamas
+nemokamiausiajame	31	ADJECTIVE	nemokamas
+nemokamiausiuosiuose	31	ADJECTIVE	nemokamas
+nemokamiausiojoje	31	ADJECTIVE	nemokamas
+nemokamiausiosiose	31	ADJECTIVE	nemokamas
 nuodingo	31	ADJECTIVE	nuodingas
 nuodingam	31	ADJECTIVE	nuodingas
 nuodingiems	31	ADJECTIVE	nuodingas
@@ -109725,109 +109725,109 @@ vyriausiaisiais	31	ADJECTIVE	vyresnis
 vyriausiosiomis	31	ADJECTIVE	vyresnis
 vyriausiuosiuose	31	ADJECTIVE	vyresnis
 vyriausiosiose	31	ADJECTIVE	vyresnis
-šiltam	31	ADJECTIVE	šilti
-šiltiems	31	ADJECTIVE	šilti
-šiltoms	31	ADJECTIVE	šilti
-šiltais	31	ADJECTIVE	šilti
-šiltesni	31	ADJECTIVE	šilti
-šiltesnė	31	ADJECTIVE	šilti
-šiltesnių	31	ADJECTIVE	šilti
-šiltesniam	31	ADJECTIVE	šilti
-šiltesniems	31	ADJECTIVE	šilti
-šiltesnei	31	ADJECTIVE	šilti
-šiltesnėms	31	ADJECTIVE	šilti
-šiltesnį	31	ADJECTIVE	šilti
-šiltesnius	31	ADJECTIVE	šilti
-šiltesnę	31	ADJECTIVE	šilti
-šiltesnes	31	ADJECTIVE	šilti
-šiltesniu	31	ADJECTIVE	šilti
-šiltesniais	31	ADJECTIVE	šilti
-šiltesne	31	ADJECTIVE	šilti
-šiltesnėmis	31	ADJECTIVE	šilti
-šiltesniame	31	ADJECTIVE	šilti
-šiltesniuose	31	ADJECTIVE	šilti
-šiltesnėje	31	ADJECTIVE	šilti
-šiltesnėse	31	ADJECTIVE	šilti
-šilčiausia	31	ADJECTIVE	šilti
-šilčiausi	31	ADJECTIVE	šilti
-šilčiausios	31	ADJECTIVE	šilti
-šilčiausio	31	ADJECTIVE	šilti
-šilčiausių	31	ADJECTIVE	šilti
-šilčiausiam	31	ADJECTIVE	šilti
-šilčiausiems	31	ADJECTIVE	šilti
-šilčiausiai	31	ADJECTIVE	šilti
-šilčiausioms	31	ADJECTIVE	šilti
-šilčiausią	31	ADJECTIVE	šilti
-šilčiausius	31	ADJECTIVE	šilti
-šilčiausiu	31	ADJECTIVE	šilti
-šilčiausiais	31	ADJECTIVE	šilti
-šilčiausiomis	31	ADJECTIVE	šilti
-šilčiausiame	31	ADJECTIVE	šilti
-šilčiausiuose	31	ADJECTIVE	šilti
-šilčiausioje	31	ADJECTIVE	šilti
-šilčiausiose	31	ADJECTIVE	šilti
-šiltasis	31	ADJECTIVE	šilti
-šiltieji	31	ADJECTIVE	šilti
-šiltojo	31	ADJECTIVE	šilti
-šiltajam	31	ADJECTIVE	šilti
-šiltiesiems	31	ADJECTIVE	šilti
-šiltajai	31	ADJECTIVE	šilti
-šiltosioms	31	ADJECTIVE	šilti
-šiltąjį	31	ADJECTIVE	šilti
-šiltuosius	31	ADJECTIVE	šilti
-šiltąją	31	ADJECTIVE	šilti
-šiltąsias	31	ADJECTIVE	šilti
-šiltaisiais	31	ADJECTIVE	šilti
-šiltąja	31	ADJECTIVE	šilti
-šiltosiomis	31	ADJECTIVE	šilti
-šiltajame	31	ADJECTIVE	šilti
-šiltuosiuose	31	ADJECTIVE	šilti
-šiltojoje	31	ADJECTIVE	šilti
-šiltosiose	31	ADJECTIVE	šilti
-šiltesnysis	31	ADJECTIVE	šilti
-šiltesnieji	31	ADJECTIVE	šilti
-šiltesnioji	31	ADJECTIVE	šilti
-šiltesniosios	31	ADJECTIVE	šilti
-šiltesniojo	31	ADJECTIVE	šilti
-šiltesniųjų	31	ADJECTIVE	šilti
-šiltesniajam	31	ADJECTIVE	šilti
-šiltesniesiems	31	ADJECTIVE	šilti
-šiltesniajai	31	ADJECTIVE	šilti
-šiltesniosioms	31	ADJECTIVE	šilti
-šiltesnįjį	31	ADJECTIVE	šilti
-šiltesniuosius	31	ADJECTIVE	šilti
-šiltesniąją	31	ADJECTIVE	šilti
-šiltesniąsias	31	ADJECTIVE	šilti
-šiltesniuoju	31	ADJECTIVE	šilti
-šiltesniaisiais	31	ADJECTIVE	šilti
-šiltesniąja	31	ADJECTIVE	šilti
-šiltesniosiomis	31	ADJECTIVE	šilti
-šiltesniajame	31	ADJECTIVE	šilti
-šiltesniuosiuose	31	ADJECTIVE	šilti
-šiltesniojoje	31	ADJECTIVE	šilti
-šiltesniosiose	31	ADJECTIVE	šilti
-šilčiausiasis	31	ADJECTIVE	šilti
-šilčiausieji	31	ADJECTIVE	šilti
-šilčiausioji	31	ADJECTIVE	šilti
-šilčiausiosios	31	ADJECTIVE	šilti
-šilčiausiojo	31	ADJECTIVE	šilti
-šilčiausiųjų	31	ADJECTIVE	šilti
-šilčiausiajam	31	ADJECTIVE	šilti
-šilčiausiesiems	31	ADJECTIVE	šilti
-šilčiausiajai	31	ADJECTIVE	šilti
-šilčiausiosioms	31	ADJECTIVE	šilti
-šilčiausiąjį	31	ADJECTIVE	šilti
-šilčiausiuosius	31	ADJECTIVE	šilti
-šilčiausiąją	31	ADJECTIVE	šilti
-šilčiausiąsias	31	ADJECTIVE	šilti
-šilčiausiuoju	31	ADJECTIVE	šilti
-šilčiausiaisiais	31	ADJECTIVE	šilti
-šilčiausiąja	31	ADJECTIVE	šilti
-šilčiausiosiomis	31	ADJECTIVE	šilti
-šilčiausiajame	31	ADJECTIVE	šilti
-šilčiausiuosiuose	31	ADJECTIVE	šilti
-šilčiausiojoje	31	ADJECTIVE	šilti
-šilčiausiosiose	31	ADJECTIVE	šilti
+šiltam	31	ADJECTIVE	šiltas
+šiltiems	31	ADJECTIVE	šiltas
+šiltoms	31	ADJECTIVE	šiltas
+šiltais	31	ADJECTIVE	šiltas
+šiltesni	31	ADJECTIVE	šiltas
+šiltesnė	31	ADJECTIVE	šiltas
+šiltesnių	31	ADJECTIVE	šiltas
+šiltesniam	31	ADJECTIVE	šiltas
+šiltesniems	31	ADJECTIVE	šiltas
+šiltesnei	31	ADJECTIVE	šiltas
+šiltesnėms	31	ADJECTIVE	šiltas
+šiltesnį	31	ADJECTIVE	šiltas
+šiltesnius	31	ADJECTIVE	šiltas
+šiltesnę	31	ADJECTIVE	šiltas
+šiltesnes	31	ADJECTIVE	šiltas
+šiltesniu	31	ADJECTIVE	šiltas
+šiltesniais	31	ADJECTIVE	šiltas
+šiltesne	31	ADJECTIVE	šiltas
+šiltesnėmis	31	ADJECTIVE	šiltas
+šiltesniame	31	ADJECTIVE	šiltas
+šiltesniuose	31	ADJECTIVE	šiltas
+šiltesnėje	31	ADJECTIVE	šiltas
+šiltesnėse	31	ADJECTIVE	šiltas
+šilčiausia	31	ADJECTIVE	šiltas
+šilčiausi	31	ADJECTIVE	šiltas
+šilčiausios	31	ADJECTIVE	šiltas
+šilčiausio	31	ADJECTIVE	šiltas
+šilčiausių	31	ADJECTIVE	šiltas
+šilčiausiam	31	ADJECTIVE	šiltas
+šilčiausiems	31	ADJECTIVE	šiltas
+šilčiausiai	31	ADJECTIVE	šiltas
+šilčiausioms	31	ADJECTIVE	šiltas
+šilčiausią	31	ADJECTIVE	šiltas
+šilčiausius	31	ADJECTIVE	šiltas
+šilčiausiu	31	ADJECTIVE	šiltas
+šilčiausiais	31	ADJECTIVE	šiltas
+šilčiausiomis	31	ADJECTIVE	šiltas
+šilčiausiame	31	ADJECTIVE	šiltas
+šilčiausiuose	31	ADJECTIVE	šiltas
+šilčiausioje	31	ADJECTIVE	šiltas
+šilčiausiose	31	ADJECTIVE	šiltas
+šiltasis	31	ADJECTIVE	šiltas
+šiltieji	31	ADJECTIVE	šiltas
+šiltojo	31	ADJECTIVE	šiltas
+šiltajam	31	ADJECTIVE	šiltas
+šiltiesiems	31	ADJECTIVE	šiltas
+šiltajai	31	ADJECTIVE	šiltas
+šiltosioms	31	ADJECTIVE	šiltas
+šiltąjį	31	ADJECTIVE	šiltas
+šiltuosius	31	ADJECTIVE	šiltas
+šiltąją	31	ADJECTIVE	šiltas
+šiltąsias	31	ADJECTIVE	šiltas
+šiltaisiais	31	ADJECTIVE	šiltas
+šiltąja	31	ADJECTIVE	šiltas
+šiltosiomis	31	ADJECTIVE	šiltas
+šiltajame	31	ADJECTIVE	šiltas
+šiltuosiuose	31	ADJECTIVE	šiltas
+šiltojoje	31	ADJECTIVE	šiltas
+šiltosiose	31	ADJECTIVE	šiltas
+šiltesnysis	31	ADJECTIVE	šiltas
+šiltesnieji	31	ADJECTIVE	šiltas
+šiltesnioji	31	ADJECTIVE	šiltas
+šiltesniosios	31	ADJECTIVE	šiltas
+šiltesniojo	31	ADJECTIVE	šiltas
+šiltesniųjų	31	ADJECTIVE	šiltas
+šiltesniajam	31	ADJECTIVE	šiltas
+šiltesniesiems	31	ADJECTIVE	šiltas
+šiltesniajai	31	ADJECTIVE	šiltas
+šiltesniosioms	31	ADJECTIVE	šiltas
+šiltesnįjį	31	ADJECTIVE	šiltas
+šiltesniuosius	31	ADJECTIVE	šiltas
+šiltesniąją	31	ADJECTIVE	šiltas
+šiltesniąsias	31	ADJECTIVE	šiltas
+šiltesniuoju	31	ADJECTIVE	šiltas
+šiltesniaisiais	31	ADJECTIVE	šiltas
+šiltesniąja	31	ADJECTIVE	šiltas
+šiltesniosiomis	31	ADJECTIVE	šiltas
+šiltesniajame	31	ADJECTIVE	šiltas
+šiltesniuosiuose	31	ADJECTIVE	šiltas
+šiltesniojoje	31	ADJECTIVE	šiltas
+šiltesniosiose	31	ADJECTIVE	šiltas
+šilčiausiasis	31	ADJECTIVE	šiltas
+šilčiausieji	31	ADJECTIVE	šiltas
+šilčiausioji	31	ADJECTIVE	šiltas
+šilčiausiosios	31	ADJECTIVE	šiltas
+šilčiausiojo	31	ADJECTIVE	šiltas
+šilčiausiųjų	31	ADJECTIVE	šiltas
+šilčiausiajam	31	ADJECTIVE	šiltas
+šilčiausiesiems	31	ADJECTIVE	šiltas
+šilčiausiajai	31	ADJECTIVE	šiltas
+šilčiausiosioms	31	ADJECTIVE	šiltas
+šilčiausiąjį	31	ADJECTIVE	šiltas
+šilčiausiuosius	31	ADJECTIVE	šiltas
+šilčiausiąją	31	ADJECTIVE	šiltas
+šilčiausiąsias	31	ADJECTIVE	šiltas
+šilčiausiuoju	31	ADJECTIVE	šiltas
+šilčiausiaisiais	31	ADJECTIVE	šiltas
+šilčiausiąja	31	ADJECTIVE	šiltas
+šilčiausiosiomis	31	ADJECTIVE	šiltas
+šilčiausiajame	31	ADJECTIVE	šiltas
+šilčiausiuosiuose	31	ADJECTIVE	šiltas
+šilčiausiojoje	31	ADJECTIVE	šiltas
+šilčiausiosiose	31	ADJECTIVE	šiltas
 šventam	31	ADJECTIVE	šventas
 šventiems	31	ADJECTIVE	šventas
 šventoms	31	ADJECTIVE	šventas
@@ -110176,7 +110176,7 @@ grupuojamos	30	OTHER
 kuncevičius	30	OTHER
 pakistaną	30	OTHER
 animatoriai	30	OTHER
-žinomesnės	30	ADJECTIVE	žinoti
+žinomesnės	30	ADJECTIVE	žinomas
 flandrijoje	30	OTHER
 plėšikavimo	30	OTHER
 viduriniame	30	ADJECTIVE	vidurinis
@@ -110895,7 +110895,7 @@ racionali	30	OTHER
 kryptingas	30	OTHER
 išplitimą	30	OTHER
 jukagyrų	30	OTHER
-kalto	30	NOUN,ADJECTIVE	kalti
+kalto	30	NOUN,ADJECTIVE	kaltas
 kalbiniu	30	OTHER	kalbinis
 lesingas	30	OTHER
 milio	30	OTHER
@@ -111130,7 +111130,7 @@ profesionaliųjų	30	OTHER
 generuojamas	30	OTHER
 neužbaigta	30	OTHER
 savikainą	30	OTHER
-įprastoje	30	OTHER	įprasti
+įprastoje	30	OTHER	įprastas
 vientisi	30	OTHER
 suorganizuoja	30	OTHER
 nurodymais	30	OTHER
@@ -111440,7 +111440,7 @@ liusija	30	OTHER
 krupeckaitė	30	OTHER
 nicolae	30	OTHER
 lietuvių-lenkų	30	OTHER
-prastesni	30	ADJECTIVE	prasti
+prastesni	30	ADJECTIVE	prastas
 neilgą	30	OTHER
 pardubicių	30	OTHER
 nuodingosios	30	ADJECTIVE	nuodingas
@@ -112044,7 +112044,7 @@ prestižine	30	OTHER	prestižinis
 dubna	30	OTHER
 nenurodoma	30	OTHER	nurodyti
 specialiosioms	30	ADJECTIVE	specialus
-kaltinamųjų	30	OTHER	kaltinti
+kaltinamųjų	30	OTHER	kaltinamas
 aucė	30	OTHER
 restless	30	OTHER
 išformuotos	30	OTHER
@@ -112072,7 +112072,7 @@ danaja	30	OTHER
 vienijančios	30	OTHER
 topografinių	30	OTHER
 įrašyme	30	OTHER
-pažįstamo	30	OTHER	pažinti
+pažįstamo	30	OTHER	pažįstamas
 darto	30	OTHER
 bulvarinio	30	OTHER
 baudinys	30	OTHER
@@ -112252,7 +112252,7 @@ pneumonijos	30	OTHER
 kapčiamiestyje	30	OTHER
 lualabos	30	OTHER
 vandeningiausias	30	OTHER
-baigiamieji	30	OTHER	baigti
+baigiamieji	30	OTHER	baigiamas
 macius	30	PROPER_NOUN
 nebeveikiančios	30	OTHER
 karstus	30	NOUN,OTHER	karstas
@@ -113827,7 +113827,7 @@ leidimosi	29	OTHER
 kalendorines	29	ADJECTIVE	kalendorinis
 magnetinius	29	OTHER
 mimika	29	OTHER
-kalbančiojo	29	OTHER	kalbėti
+kalbančiojo	29	OTHER	kalbantis
 sprogimus	29	NOUN,OTHER	sprogimas
 cno	29	OTHER
 šventybės	29	OTHER
@@ -113849,10 +113849,10 @@ svetingumu	29	OTHER
 areštai	29	OTHER
 formuluotės	29	OTHER
 kilmingiesiems	29	OTHER
-įprastame	29	OTHER	įprasti
+įprastame	29	OTHER	įprastas
 teikdamas	29	VERB	teikti
 ideogramos	29	NOUN,OTHER	ideograma
-uostams	29	NOUN,OTHER	uosti
+uostams	29	NOUN,OTHER	uostas
 plokščiakalnių	29	OTHER
 kostoje	29	OTHER
 tihuanako	29	OTHER
@@ -114813,7 +114813,7 @@ akliesiems	29	ADJECTIVE	aklas
 būgninės	29	OTHER
 kaukole	29	NOUN,OTHER	kaukolė
 sidharta	29	OTHER
-neįprastais	29	ADJECTIVE	įprasti
+neįprastais	29	ADJECTIVE	neįprastas
 amara	29	OTHER
 terrestris	29	OTHER
 miltuose	29	OTHER
@@ -118110,7 +118110,7 @@ kontrimo	28	OTHER
 kalvotų	28	OTHER
 suboticos	28	OTHER
 sėloje	28	OTHER
-gimtajai	28	ADJECTIVE	gimti
+gimtajai	28	ADJECTIVE	gimtas
 kartago	28	OTHER
 eroduoja	28	OTHER
 palilionis	28	OTHER
@@ -118945,10 +118945,10 @@ tipologiją	27	OTHER
 hačidžio	27	OTHER
 uu	27	OTHER
 nuosakų	27	OTHER
-kalbantysis	27	OTHER	kalbėti
+kalbantysis	27	OTHER	kalbantis
 tisa	27	OTHER
 chorchės	27	OTHER
-šiltosios	27	ADJECTIVE	šilti
+šiltosios	27	ADJECTIVE	šiltas
 epifitai	27	OTHER
 žemaūgiai	27	OTHER
 skruzdėdos	27	OTHER
@@ -119702,7 +119702,7 @@ taraxacum	27	OTHER
 brid	27	OTHER
 musmirės	27	OTHER
 aromatu	27	OTHER
-šiltoje	27	ADJECTIVE	šilti
+šiltoje	27	ADJECTIVE	šiltas
 psilocybe	27	OTHER
 aquatica	27	OTHER
 universitetinėje	27	OTHER
@@ -119915,7 +119915,7 @@ išreikštų	27	OTHER	išreikšti
 kiaušiniu	27	NOUN,OTHER	kiaušinis
 pudingas	27	OTHER
 manikiūras	27	NOUN,OTHER
-šiltųjų	27	ADJECTIVE	šilti
+šiltųjų	27	ADJECTIVE	šiltas
 supančią	27	OTHER
 pachuca	27	OTHER
 belą	27	OTHER
@@ -120277,7 +120277,7 @@ paverstų	27	OTHER
 nelankė	27	OTHER	lankyti
 pertvaromis	27	OTHER
 pigmentacijos	27	OTHER
-gimtajam	27	ADJECTIVE	gimti
+gimtajam	27	ADJECTIVE	gimtas
 dažinė	27	OTHER
 neišnaudojo	27	OTHER
 tritonai	27	OTHER
@@ -121917,7 +121917,7 @@ prislėgtas	26	OTHER
 dialektuose	26	OTHER
 apocalyptica	26	OTHER
 lordi	26	OTHER
-turį	26	OTHER	turėti
+turį	26	OTHER	turintis
 unitas	26	NOUN,OTHER
 iniciacija	26	OTHER
 ordinacijos	26	OTHER
@@ -122575,7 +122575,7 @@ anhui	26	OTHER
 cannibal	26	OTHER
 sutarimą	26	NOUN,OTHER	sutarimas
 bulvėms	26	NOUN,OTHER	bulvė
-šiltame	26	ADJECTIVE	šilti
+šiltame	26	ADJECTIVE	šiltas
 pelekais	26	OTHER
 jungiamuoju	26	OTHER
 pertvarų	26	OTHER
@@ -123243,7 +123243,7 @@ mifflin	26	OTHER
 anastazijos	26	OTHER
 sinuso	26	OTHER
 vakaronės	26	OTHER
-patenkintos	26	OTHER	patenkinti
+patenkintos	26	OTHER	patenkintas
 dope	26	OTHER
 grozno	26	OTHER
 pagrynių	26	OTHER
@@ -124060,7 +124060,7 @@ malachovskio	26	OTHER
 katapulta	26	OTHER
 irb	26	OTHER
 volungenė	26	OTHER
-gimtuosius	26	ADJECTIVE	gimti
+gimtuosius	26	ADJECTIVE	gimtas
 gaziantep	26	OTHER
 rozovas	26	OTHER
 ccgs	26	OTHER
@@ -125107,7 +125107,7 @@ x-xiii	25	OTHER
 lizdeika	25	OTHER
 endzelynas	25	OTHER
 agurkas	25	NOUN,OTHER
-žinomesnių	25	ADJECTIVE	žinoti
+žinomesnių	25	ADJECTIVE	žinomas
 jotva	25	OTHER
 tractatus	25	OTHER
 minėtųjų	25	OTHER
@@ -125639,7 +125639,7 @@ brenner	25	OTHER
 mišima	25	OTHER
 marcė	25	OTHER
 odininkas	25	NOUN,OTHER
-naudotais	25	ADJECTIVE	naudoti
+naudotais	25	ADJECTIVE	naudotas
 liberta	25	OTHER
 vaitelis	25	OTHER
 skelbėjas	25	OTHER
@@ -126255,7 +126255,7 @@ dybovskis	25	OTHER
 lopšeliai-darželiai	25	OTHER
 grafinius	25	OTHER
 apsisprendžia	25	OTHER
-patariamasis	25	OTHER	patarti
+patariamasis	25	OTHER	patariamas
 testuoti	25	OTHER
 šeichu	25	NOUN,OTHER	šeichas
 pajėgia	25	OTHER
@@ -128481,7 +128481,7 @@ sukliudyti	24	OTHER
 išsitiesia	24	OTHER
 pataikytų	24	OTHER
 beinortas	24	OTHER
-įprastose	24	OTHER	įprasti
+įprastose	24	OTHER	įprastas
 laikyseną	24	OTHER
 bendravimu	24	OTHER
 žemaitiško	24	ADJECTIVE	žemaitiškas
@@ -129961,7 +129961,7 @@ beržyno	24	NOUN,OTHER	beržynas
 bliūdžių	24	OTHER
 narcizų	24	OTHER
 vidiškės	24	OTHER
-kaltinamojo	24	OTHER	kaltinti
+kaltinamojo	24	OTHER	kaltinamas
 pereidamas	24	VERB	pereiti
 olis	24	OTHER
 munko	24	OTHER
@@ -130189,7 +130189,7 @@ grenoblis	24	OTHER
 paraštės	24	OTHER
 lankinė	24	OTHER
 priglausti	24	OTHER
-įprastuose	24	OTHER	įprasti
+įprastuose	24	OTHER	įprastas
 anbo-i	24	OTHER
 aeroklubui	24	OTHER
 anbo-ii	24	OTHER
@@ -130289,7 +130289,7 @@ kabliais	24	NOUN,OTHER	kablys
 urmas	24	OTHER
 butams	24	NOUN,OTHER	butas
 apšildyti	24	OTHER
-keistasis	24	ADJECTIVE	keisti
+keistasis	24	ADJECTIVE	keistas
 presbiterijonų	24	OTHER
 vyšniauskaitė	24	OTHER
 arcadium	24	OTHER
@@ -131322,7 +131322,7 @@ teisėjautinai	24	VERB	teisėjauti
 ėsiant	24	VERB	ėsti
 ėste	24	VERB	ėsti
 ėstinai	24	VERB	ėsti
-žadantis	24	VERB	žadėti
+žadantis	24	VERB
 beprotiško	24	ADJECTIVE	beprotiškas
 kilni	24	ADJECTIVE	kilnus
 kilniam	24	ADJECTIVE	kilnus
@@ -131789,7 +131789,7 @@ trajektorijas	23	OTHER
 tvirtesnės	23	ADJECTIVE	tvirtas
 nutaikyti	23	OTHER
 monolitinis	23	OTHER
-įprastiems	23	OTHER	įprasti
+įprastiems	23	OTHER	įprastas
 aix	23	OTHER
 ribojant	23	OTHER
 demonu	23	NOUN,OTHER	demonas
@@ -132383,7 +132383,7 @@ intelektualais	23	OTHER
 piru	23	OTHER
 sentencijų	23	OTHER
 tyrinėjantis	23	OTHER
-mirusiajam	23	OTHER	mirti
+mirusiajam	23	OTHER	miręs
 baltagalviai	23	OTHER
 sausmediniai	23	OTHER
 convolvulaceae	23	OTHER
@@ -132455,7 +132455,7 @@ karlukai	23	OTHER
 carduus	23	OTHER
 gaillardia	23	OTHER
 solidago	23	OTHER
-naudotu	23	ADJECTIVE	naudoti
+naudotu	23	ADJECTIVE	naudotas
 apžiūrai	23	OTHER
 energetinę	23	ADJECTIVE	energetinis
 scrophularia	23	OTHER
@@ -133690,7 +133690,7 @@ fasadui	23	OTHER
 karlomano	23	OTHER
 dva	23	OTHER
 lombardas	23	OTHER
-šiltesnio	23	ADJECTIVE	šilti
+šiltesnio	23	ADJECTIVE	šiltas
 asura	23	OTHER
 karališkąsias	23	ADJECTIVE	karališkas
 aukštinama	23	OTHER
@@ -135716,7 +135716,7 @@ išaugų	22	OTHER
 išsidėsčiusius	22	OTHER
 geltonkojis	22	OTHER
 pumilio	22	OTHER
-blizgančioji	22	OTHER	blizgėti
+blizgančioji	22	OTHER	blizgantis
 caerulea	22	OTHER
 antsparniais	22	OTHER
 priaugusi	22	OTHER
@@ -135731,7 +135731,7 @@ būgninė	22	OTHER
 naktiniams	22	NOUN,ADJECTIVE	naktinis
 sniegenos	22	OTHER
 patelėmis	22	OTHER
-neįprastomis	22	ADJECTIVE	įprasti
+neįprastomis	22	ADJECTIVE	neįprastas
 giedojimu	22	OTHER
 sėjikiniai	22	OTHER
 dygliatriušis	22	OTHER
@@ -136085,7 +136085,7 @@ pietvakariniai	22	OTHER
 sašenko	22	OTHER
 kanibalizmą	22	OTHER
 subudajus	22	OTHER
-keisčiausių	22	ADJECTIVE	keisti
+keisčiausių	22	ADJECTIVE	keistas
 brėžia	22	OTHER
 pikelis	22	OTHER
 sidabros	22	OTHER
@@ -137544,7 +137544,7 @@ fofana	22	OTHER
 dominyką	22	OTHER
 mercado	22	OTHER
 račkos	22	OTHER
-papildomoje	22	OTHER	papildyti
+papildomoje	22	OTHER	papildomas
 kepurinis	22	OTHER
 ratinės	22	OTHER
 vater	22	OTHER
@@ -137673,7 +137673,7 @@ elitinę	22	OTHER
 prižiūrintis	22	OTHER
 guess	22	OTHER
 peterborough	22	OTHER
-laikančiosios	22	OTHER	laikyti
+laikančiosios	22	OTHER	laikantis
 raižiniuose	22	OTHER
 nemylimi	22	OTHER	mylėti
 beną	22	OTHER
@@ -138472,7 +138472,7 @@ neįmanomiausiajame	22	ADJECTIVE	neįmanomas
 neįmanomiausiuosiuose	22	ADJECTIVE	neįmanomas
 neįmanomiausiojoje	22	ADJECTIVE	neįmanomas
 neįmanomiausiosiose	22	ADJECTIVE	neįmanomas
-sergą	22	ADJECTIVE	sirgti
+sergą	22	ADJECTIVE	sergantis
 universitetis	22	ADJECTIVE	universitetinis
 universitetiai	22	ADJECTIVE	universitetinis
 universitetė	22	ADJECTIVE	universitetinis
@@ -138586,7 +138586,7 @@ nandu	21	OTHER
 burbuolė	21	OTHER
 kuskas	21	OTHER
 paviršutiniškas	21	OTHER
-rimtomis	21	ADJECTIVE	rimti
+rimtomis	21	ADJECTIVE	rimtas
 ryškiausiu	21	ADJECTIVE	ryškus
 jupiteriu	21	OTHER
 ire	21	OTHER
@@ -139351,7 +139351,7 @@ atributu	21	OTHER
 bielsko-bia	21	OTHER
 ude	21	OTHER
 vėsiomis	21	ADJECTIVE	vėsus
-šiltesnės	21	ADJECTIVE	šilti
+šiltesnės	21	ADJECTIVE	šiltas
 carolus	21	OTHER
 anouk	21	OTHER
 jacobus	21	OTHER
@@ -139359,7 +139359,7 @@ kalingos	21	OTHER
 priėmimus	21	OTHER
 erikos	21	OTHER
 sunaudojamos	21	OTHER
-prastomis	21	ADJECTIVE	prasti
+prastomis	21	ADJECTIVE	prastas
 žudymus	21	OTHER
 jekateriną	21	OTHER
 sektoriams	21	NOUN,OTHER	sektorius
@@ -142116,7 +142116,7 @@ frizu	21	NOUN,OTHER	frizas
 frizais	21	NOUN,OTHER	frizas
 frize	21	NOUN,OTHER	frizas
 frizuose	21	NOUN,OTHER	frizas
-geltos	21	NOUN,ADJECTIVE	gelti
+geltos	21	NOUN,ADJECTIVE	geltas
 jaguarė	21	NOUN,OTHER	jaguaras
 jaguarui	21	NOUN,OTHER	jaguaras
 jaguarams	21	NOUN,OTHER	jaguaras
@@ -144185,7 +144185,7 @@ aktualia	20	ADJECTIVE	aktualus
 kanuriai	20	OTHER
 fela	20	OTHER
 vasulu	20	OTHER
-atsakomųjų	20	ADJECTIVE	atsakyti
+atsakomųjų	20	ADJECTIVE	atsakomas
 išėjusių	20	OTHER	išeiti
 trumpinti	20	VERB
 skilvelis	20	OTHER
@@ -144311,7 +144311,7 @@ tarnystė	20	OTHER
 grįždama	20	OTHER	grįžti
 vudi	20	OTHER
 avangardinis	20	OTHER
-gimtuosiuose	20	ADJECTIVE	gimti
+gimtuosiuose	20	ADJECTIVE	gimtas
 iškreiptas	20	VERB	iškreipti
 sukiojamas	20	OTHER
 komponuotė	20	OTHER
@@ -144826,7 +144826,7 @@ galvakojais	20	OTHER
 galvijininkystė	20	OTHER
 abatu	20	NOUN,OTHER	abatas
 dieviškojoje	20	ADJECTIVE	dieviškas
-rūpinantis	20	OTHER
+rūpinantis	20	OTHER	rūpintis
 barabos	20	OTHER
 andronovo	20	OTHER
 burėjos	20	OTHER
@@ -145343,7 +145343,7 @@ kalakutus	20	NOUN,OTHER	kalakutas
 kalių	20	NOUN,OTHER	kalė
 uždraudęs	20	OTHER
 spikeris	20	OTHER
-papildomose	20	OTHER	papildyti
+papildomose	20	OTHER	papildomas
 riabovas	20	OTHER
 kutno	20	OTHER
 soroso	20	OTHER
@@ -147480,127 +147480,127 @@ arabiškajame	19	ADJECTIVE	arabiškas
 arabiškuosiuose	19	ADJECTIVE	arabiškas
 arabiškojoje	19	ADJECTIVE	arabiškas
 arabiškosiose	19	ADJECTIVE	arabiškas
-girtos	19	ADJECTIVE	girti
-girtam	19	ADJECTIVE	girti
-girtiems	19	ADJECTIVE	girti
-girtai	19	ADJECTIVE	girti
-girtoms	19	ADJECTIVE	girti
-girtus	19	ADJECTIVE	girti
-girtu	19	ADJECTIVE	girti
-girtais	19	ADJECTIVE	girti
-girtomis	19	ADJECTIVE	girti
-girtame	19	ADJECTIVE	girti
-girtuose	19	ADJECTIVE	girti
-girtoje	19	ADJECTIVE	girti
-girtose	19	ADJECTIVE	girti
-girčiau	19	ADJECTIVE	girti
-girtesnis	19	ADJECTIVE	girti
-girtesni	19	ADJECTIVE	girti
-girtesnė	19	ADJECTIVE	girti
-girtesnės	19	ADJECTIVE	girti
-girtesnio	19	ADJECTIVE	girti
-girtesnių	19	ADJECTIVE	girti
-girtesniam	19	ADJECTIVE	girti
-girtesniems	19	ADJECTIVE	girti
-girtesnei	19	ADJECTIVE	girti
-girtesnėms	19	ADJECTIVE	girti
-girtesnį	19	ADJECTIVE	girti
-girtesnius	19	ADJECTIVE	girti
-girtesnę	19	ADJECTIVE	girti
-girtesnes	19	ADJECTIVE	girti
-girtesniu	19	ADJECTIVE	girti
-girtesniais	19	ADJECTIVE	girti
-girtesne	19	ADJECTIVE	girti
-girtesnėmis	19	ADJECTIVE	girti
-girtesniame	19	ADJECTIVE	girti
-girtesniuose	19	ADJECTIVE	girti
-girtesnėje	19	ADJECTIVE	girti
-girtesnėse	19	ADJECTIVE	girti
-girčiausia	19	ADJECTIVE	girti
-girčiausias	19	ADJECTIVE	girti
-girčiausi	19	ADJECTIVE	girti
-girčiausios	19	ADJECTIVE	girti
-girčiausio	19	ADJECTIVE	girti
-girčiausių	19	ADJECTIVE	girti
-girčiausiam	19	ADJECTIVE	girti
-girčiausiems	19	ADJECTIVE	girti
-girčiausiai	19	ADJECTIVE	girti
-girčiausioms	19	ADJECTIVE	girti
-girčiausią	19	ADJECTIVE	girti
-girčiausius	19	ADJECTIVE	girti
-girčiausiu	19	ADJECTIVE	girti
-girčiausiais	19	ADJECTIVE	girti
-girčiausiomis	19	ADJECTIVE	girti
-girčiausiame	19	ADJECTIVE	girti
-girčiausiuose	19	ADJECTIVE	girti
-girčiausioje	19	ADJECTIVE	girti
-girčiausiose	19	ADJECTIVE	girti
-girtasis	19	ADJECTIVE	girti
-girtieji	19	ADJECTIVE	girti
-girtoji	19	ADJECTIVE	girti
-girtosios	19	ADJECTIVE	girti
-girtojo	19	ADJECTIVE	girti
-girtųjų	19	ADJECTIVE	girti
-girtajam	19	ADJECTIVE	girti
-girtiesiems	19	ADJECTIVE	girti
-girtajai	19	ADJECTIVE	girti
-girtosioms	19	ADJECTIVE	girti
-girtąjį	19	ADJECTIVE	girti
-girtuosius	19	ADJECTIVE	girti
-girtąją	19	ADJECTIVE	girti
-girtąsias	19	ADJECTIVE	girti
-girtuoju	19	ADJECTIVE	girti
-girtaisiais	19	ADJECTIVE	girti
-girtąja	19	ADJECTIVE	girti
-girtosiomis	19	ADJECTIVE	girti
-girtajame	19	ADJECTIVE	girti
-girtuosiuose	19	ADJECTIVE	girti
-girtojoje	19	ADJECTIVE	girti
-girtosiose	19	ADJECTIVE	girti
-girtesnysis	19	ADJECTIVE	girti
-girtesnieji	19	ADJECTIVE	girti
-girtesnioji	19	ADJECTIVE	girti
-girtesniosios	19	ADJECTIVE	girti
-girtesniojo	19	ADJECTIVE	girti
-girtesniųjų	19	ADJECTIVE	girti
-girtesniajam	19	ADJECTIVE	girti
-girtesniesiems	19	ADJECTIVE	girti
-girtesniajai	19	ADJECTIVE	girti
-girtesniosioms	19	ADJECTIVE	girti
-girtesnįjį	19	ADJECTIVE	girti
-girtesniuosius	19	ADJECTIVE	girti
-girtesniąją	19	ADJECTIVE	girti
-girtesniąsias	19	ADJECTIVE	girti
-girtesniuoju	19	ADJECTIVE	girti
-girtesniaisiais	19	ADJECTIVE	girti
-girtesniąja	19	ADJECTIVE	girti
-girtesniosiomis	19	ADJECTIVE	girti
-girtesniajame	19	ADJECTIVE	girti
-girtesniuosiuose	19	ADJECTIVE	girti
-girtesniojoje	19	ADJECTIVE	girti
-girtesniosiose	19	ADJECTIVE	girti
-girčiausiasis	19	ADJECTIVE	girti
-girčiausieji	19	ADJECTIVE	girti
-girčiausioji	19	ADJECTIVE	girti
-girčiausiosios	19	ADJECTIVE	girti
-girčiausiojo	19	ADJECTIVE	girti
-girčiausiųjų	19	ADJECTIVE	girti
-girčiausiajam	19	ADJECTIVE	girti
-girčiausiesiems	19	ADJECTIVE	girti
-girčiausiajai	19	ADJECTIVE	girti
-girčiausiosioms	19	ADJECTIVE	girti
-girčiausiąjį	19	ADJECTIVE	girti
-girčiausiuosius	19	ADJECTIVE	girti
-girčiausiąją	19	ADJECTIVE	girti
-girčiausiąsias	19	ADJECTIVE	girti
-girčiausiuoju	19	ADJECTIVE	girti
-girčiausiaisiais	19	ADJECTIVE	girti
-girčiausiąja	19	ADJECTIVE	girti
-girčiausiosiomis	19	ADJECTIVE	girti
-girčiausiajame	19	ADJECTIVE	girti
-girčiausiuosiuose	19	ADJECTIVE	girti
-girčiausiojoje	19	ADJECTIVE	girti
-girčiausiosiose	19	ADJECTIVE	girti
+girtos	19	ADJECTIVE	girtas
+girtam	19	ADJECTIVE	girtas
+girtiems	19	ADJECTIVE	girtas
+girtai	19	ADJECTIVE	girtas
+girtoms	19	ADJECTIVE	girtas
+girtus	19	ADJECTIVE	girtas
+girtu	19	ADJECTIVE	girtas
+girtais	19	ADJECTIVE	girtas
+girtomis	19	ADJECTIVE	girtas
+girtame	19	ADJECTIVE	girtas
+girtuose	19	ADJECTIVE	girtas
+girtoje	19	ADJECTIVE	girtas
+girtose	19	ADJECTIVE	girtas
+girčiau	19	ADJECTIVE	girtas
+girtesnis	19	ADJECTIVE	girtas
+girtesni	19	ADJECTIVE	girtas
+girtesnė	19	ADJECTIVE	girtas
+girtesnės	19	ADJECTIVE	girtas
+girtesnio	19	ADJECTIVE	girtas
+girtesnių	19	ADJECTIVE	girtas
+girtesniam	19	ADJECTIVE	girtas
+girtesniems	19	ADJECTIVE	girtas
+girtesnei	19	ADJECTIVE	girtas
+girtesnėms	19	ADJECTIVE	girtas
+girtesnį	19	ADJECTIVE	girtas
+girtesnius	19	ADJECTIVE	girtas
+girtesnę	19	ADJECTIVE	girtas
+girtesnes	19	ADJECTIVE	girtas
+girtesniu	19	ADJECTIVE	girtas
+girtesniais	19	ADJECTIVE	girtas
+girtesne	19	ADJECTIVE	girtas
+girtesnėmis	19	ADJECTIVE	girtas
+girtesniame	19	ADJECTIVE	girtas
+girtesniuose	19	ADJECTIVE	girtas
+girtesnėje	19	ADJECTIVE	girtas
+girtesnėse	19	ADJECTIVE	girtas
+girčiausia	19	ADJECTIVE	girtas
+girčiausias	19	ADJECTIVE	girtas
+girčiausi	19	ADJECTIVE	girtas
+girčiausios	19	ADJECTIVE	girtas
+girčiausio	19	ADJECTIVE	girtas
+girčiausių	19	ADJECTIVE	girtas
+girčiausiam	19	ADJECTIVE	girtas
+girčiausiems	19	ADJECTIVE	girtas
+girčiausiai	19	ADJECTIVE	girtas
+girčiausioms	19	ADJECTIVE	girtas
+girčiausią	19	ADJECTIVE	girtas
+girčiausius	19	ADJECTIVE	girtas
+girčiausiu	19	ADJECTIVE	girtas
+girčiausiais	19	ADJECTIVE	girtas
+girčiausiomis	19	ADJECTIVE	girtas
+girčiausiame	19	ADJECTIVE	girtas
+girčiausiuose	19	ADJECTIVE	girtas
+girčiausioje	19	ADJECTIVE	girtas
+girčiausiose	19	ADJECTIVE	girtas
+girtasis	19	ADJECTIVE	girtas
+girtieji	19	ADJECTIVE	girtas
+girtoji	19	ADJECTIVE	girtas
+girtosios	19	ADJECTIVE	girtas
+girtojo	19	ADJECTIVE	girtas
+girtųjų	19	ADJECTIVE	girtas
+girtajam	19	ADJECTIVE	girtas
+girtiesiems	19	ADJECTIVE	girtas
+girtajai	19	ADJECTIVE	girtas
+girtosioms	19	ADJECTIVE	girtas
+girtąjį	19	ADJECTIVE	girtas
+girtuosius	19	ADJECTIVE	girtas
+girtąją	19	ADJECTIVE	girtas
+girtąsias	19	ADJECTIVE	girtas
+girtuoju	19	ADJECTIVE	girtas
+girtaisiais	19	ADJECTIVE	girtas
+girtąja	19	ADJECTIVE	girtas
+girtosiomis	19	ADJECTIVE	girtas
+girtajame	19	ADJECTIVE	girtas
+girtuosiuose	19	ADJECTIVE	girtas
+girtojoje	19	ADJECTIVE	girtas
+girtosiose	19	ADJECTIVE	girtas
+girtesnysis	19	ADJECTIVE	girtas
+girtesnieji	19	ADJECTIVE	girtas
+girtesnioji	19	ADJECTIVE	girtas
+girtesniosios	19	ADJECTIVE	girtas
+girtesniojo	19	ADJECTIVE	girtas
+girtesniųjų	19	ADJECTIVE	girtas
+girtesniajam	19	ADJECTIVE	girtas
+girtesniesiems	19	ADJECTIVE	girtas
+girtesniajai	19	ADJECTIVE	girtas
+girtesniosioms	19	ADJECTIVE	girtas
+girtesnįjį	19	ADJECTIVE	girtas
+girtesniuosius	19	ADJECTIVE	girtas
+girtesniąją	19	ADJECTIVE	girtas
+girtesniąsias	19	ADJECTIVE	girtas
+girtesniuoju	19	ADJECTIVE	girtas
+girtesniaisiais	19	ADJECTIVE	girtas
+girtesniąja	19	ADJECTIVE	girtas
+girtesniosiomis	19	ADJECTIVE	girtas
+girtesniajame	19	ADJECTIVE	girtas
+girtesniuosiuose	19	ADJECTIVE	girtas
+girtesniojoje	19	ADJECTIVE	girtas
+girtesniosiose	19	ADJECTIVE	girtas
+girčiausiasis	19	ADJECTIVE	girtas
+girčiausieji	19	ADJECTIVE	girtas
+girčiausioji	19	ADJECTIVE	girtas
+girčiausiosios	19	ADJECTIVE	girtas
+girčiausiojo	19	ADJECTIVE	girtas
+girčiausiųjų	19	ADJECTIVE	girtas
+girčiausiajam	19	ADJECTIVE	girtas
+girčiausiesiems	19	ADJECTIVE	girtas
+girčiausiajai	19	ADJECTIVE	girtas
+girčiausiosioms	19	ADJECTIVE	girtas
+girčiausiąjį	19	ADJECTIVE	girtas
+girčiausiuosius	19	ADJECTIVE	girtas
+girčiausiąją	19	ADJECTIVE	girtas
+girčiausiąsias	19	ADJECTIVE	girtas
+girčiausiuoju	19	ADJECTIVE	girtas
+girčiausiaisiais	19	ADJECTIVE	girtas
+girčiausiąja	19	ADJECTIVE	girtas
+girčiausiosiomis	19	ADJECTIVE	girtas
+girčiausiajame	19	ADJECTIVE	girtas
+girčiausiuosiuose	19	ADJECTIVE	girtas
+girčiausiojoje	19	ADJECTIVE	girtas
+girčiausiosiose	19	ADJECTIVE	girtas
 piktam	19	ADJECTIVE	piktas
 piktiems	19	ADJECTIVE	piktas
 piktoms	19	ADJECTIVE	piktas
@@ -148321,7 +148321,7 @@ norėte	18	VERB	norėti
 norėtinai	18	VERB	norėti
 patariąs	18	VERB	patarti
 patariantis	18	VERB	patarti
-patariamas	18	VERB	patarti
+patariamas	18	VERB
 pataręs	18	VERB	patarti
 patardavęs	18	VERB	patarti
 patarsiąs	18	VERB	patarti
@@ -148383,7 +148383,7 @@ rištinai	18	VERB	rišti
 įsakysiant	18	VERB	įsakyti
 įsakyte	18	VERB	įsakyti
 įsakytinai	18	VERB	įsakyti
-gimtų	18	ADJECTIVE	gimti
+gimtų	18	ADJECTIVE	gimtas
 kuklu	18	ADJECTIVE	kuklus
 kuklūs	18	ADJECTIVE	kuklus
 kuklios	18	ADJECTIVE	kuklus
@@ -152188,28 +152188,28 @@ užsiėmusiame	14	ADJECTIVE	užsiimti
 užsiėmusiuose	14	ADJECTIVE	užsiimti
 užsiėmusioje	14	ADJECTIVE	užsiimti
 užsiėmusiose	14	ADJECTIVE	užsiimti
-užsiėmusysis	14	ADJECTIVE	užsiimti
-užsiėmusieji	14	ADJECTIVE	užsiimti
-užsiėmusioji	14	ADJECTIVE	užsiimti
-užsiėmusiosios	14	ADJECTIVE	užsiimti
-užsiėmusiojo	14	ADJECTIVE	užsiimti
-užsiėmusiųjų	14	ADJECTIVE	užsiimti
-užsiėmusiajam	14	ADJECTIVE	užsiimti
-užsiėmusiesiems	14	ADJECTIVE	užsiimti
-užsiėmusiajai	14	ADJECTIVE	užsiimti
-užsiėmusiosioms	14	ADJECTIVE	užsiimti
-užsiėmusįjį	14	ADJECTIVE	užsiimti
-užsiėmusiuosius	14	ADJECTIVE	užsiimti
-užsiėmusiąją	14	ADJECTIVE	užsiimti
-užsiėmusiąsias	14	ADJECTIVE	užsiimti
-užsiėmusiuoju	14	ADJECTIVE	užsiimti
-užsiėmusiaisiais	14	ADJECTIVE	užsiimti
-užsiėmusiąja	14	ADJECTIVE	užsiimti
-užsiėmusiosiomis	14	ADJECTIVE	užsiimti
-užsiėmusiajame	14	ADJECTIVE	užsiimti
-užsiėmusiuosiuose	14	ADJECTIVE	užsiimti
-užsiėmusiojoje	14	ADJECTIVE	užsiimti
-užsiėmusiosiose	14	ADJECTIVE	užsiimti
+užsiėmusysis	14	ADJECTIVE	užsiėmęs
+užsiėmusieji	14	ADJECTIVE	užsiėmęs
+užsiėmusioji	14	ADJECTIVE	užsiėmęs
+užsiėmusiosios	14	ADJECTIVE	užsiėmęs
+užsiėmusiojo	14	ADJECTIVE	užsiėmęs
+užsiėmusiųjų	14	ADJECTIVE	užsiėmęs
+užsiėmusiajam	14	ADJECTIVE	užsiėmęs
+užsiėmusiesiems	14	ADJECTIVE	užsiėmęs
+užsiėmusiajai	14	ADJECTIVE	užsiėmęs
+užsiėmusiosioms	14	ADJECTIVE	užsiėmęs
+užsiėmusįjį	14	ADJECTIVE	užsiėmęs
+užsiėmusiuosius	14	ADJECTIVE	užsiėmęs
+užsiėmusiąją	14	ADJECTIVE	užsiėmęs
+užsiėmusiąsias	14	ADJECTIVE	užsiėmęs
+užsiėmusiuoju	14	ADJECTIVE	užsiėmęs
+užsiėmusiaisiais	14	ADJECTIVE	užsiėmęs
+užsiėmusiąja	14	ADJECTIVE	užsiėmęs
+užsiėmusiosiomis	14	ADJECTIVE	užsiėmęs
+užsiėmusiajame	14	ADJECTIVE	užsiėmęs
+užsiėmusiuosiuose	14	ADJECTIVE	užsiėmęs
+užsiėmusiojoje	14	ADJECTIVE	užsiėmęs
+užsiėmusiosiose	14	ADJECTIVE	užsiėmęs
 vienuolikto	14	ADJECTIVE	vienuoliktas
 vienuoliktų	14	ADJECTIVE	vienuoliktas
 vienuoliktam	14	ADJECTIVE	vienuoliktas
@@ -152968,28 +152968,28 @@ pavargusiame	13	ADJECTIVE	pavargti
 pavargusiuose	13	ADJECTIVE	pavargti
 pavargusioje	13	ADJECTIVE	pavargti
 pavargusiose	13	ADJECTIVE	pavargti
-pavargusysis	13	ADJECTIVE	pavargti
-pavargusieji	13	ADJECTIVE	pavargti
-pavargusioji	13	ADJECTIVE	pavargti
-pavargusiosios	13	ADJECTIVE	pavargti
-pavargusiojo	13	ADJECTIVE	pavargti
-pavargusiųjų	13	ADJECTIVE	pavargti
-pavargusiajam	13	ADJECTIVE	pavargti
-pavargusiesiems	13	ADJECTIVE	pavargti
-pavargusiajai	13	ADJECTIVE	pavargti
-pavargusiosioms	13	ADJECTIVE	pavargti
-pavargusįjį	13	ADJECTIVE	pavargti
-pavargusiuosius	13	ADJECTIVE	pavargti
-pavargusiąją	13	ADJECTIVE	pavargti
-pavargusiąsias	13	ADJECTIVE	pavargti
-pavargusiuoju	13	ADJECTIVE	pavargti
-pavargusiaisiais	13	ADJECTIVE	pavargti
-pavargusiąja	13	ADJECTIVE	pavargti
-pavargusiosiomis	13	ADJECTIVE	pavargti
-pavargusiajame	13	ADJECTIVE	pavargti
-pavargusiuosiuose	13	ADJECTIVE	pavargti
-pavargusiojoje	13	ADJECTIVE	pavargti
-pavargusiosiose	13	ADJECTIVE	pavargti
+pavargusysis	13	ADJECTIVE	pavargęs
+pavargusieji	13	ADJECTIVE	pavargęs
+pavargusioji	13	ADJECTIVE	pavargęs
+pavargusiosios	13	ADJECTIVE	pavargęs
+pavargusiojo	13	ADJECTIVE	pavargęs
+pavargusiųjų	13	ADJECTIVE	pavargęs
+pavargusiajam	13	ADJECTIVE	pavargęs
+pavargusiesiems	13	ADJECTIVE	pavargęs
+pavargusiajai	13	ADJECTIVE	pavargęs
+pavargusiosioms	13	ADJECTIVE	pavargęs
+pavargusįjį	13	ADJECTIVE	pavargęs
+pavargusiuosius	13	ADJECTIVE	pavargęs
+pavargusiąją	13	ADJECTIVE	pavargęs
+pavargusiąsias	13	ADJECTIVE	pavargęs
+pavargusiuoju	13	ADJECTIVE	pavargęs
+pavargusiaisiais	13	ADJECTIVE	pavargęs
+pavargusiąja	13	ADJECTIVE	pavargęs
+pavargusiosiomis	13	ADJECTIVE	pavargęs
+pavargusiajame	13	ADJECTIVE	pavargęs
+pavargusiuosiuose	13	ADJECTIVE	pavargęs
+pavargusiojoje	13	ADJECTIVE	pavargęs
+pavargusiosiose	13	ADJECTIVE	pavargęs
 radioaktyvi	13	ADJECTIVE	radioaktyvus
 radioaktyvu	13	ADJECTIVE	radioaktyvus
 radioaktyvūs	13	ADJECTIVE	radioaktyvus
@@ -156902,7 +156902,7 @@ dezertyras	9	NOUN,OTHER
 bigas	9	ADJECTIVE
 makaronas	9	NOUN,OTHER
 mausti	9	VERB
-gimtas	9	VERB,ADJECTIVE	gimti
+gimtas	9	VERB,ADJECTIVE
 abiturientė	9	NOUN,OTHER	abiturientas
 abituriento	9	NOUN,OTHER	abiturientas
 abiturientui	9	NOUN,OTHER	abiturientas
@@ -169991,7 +169991,7 @@ geliąs	3	VERB	gelti
 geliantis	3	VERB	gelti
 geliomas	3	VERB	gelti
 gėlęs	3	VERB	gelti
-geltas	3	VERB,ADJECTIVE	gelti
+geltas	3	VERB,ADJECTIVE
 geldavęs	3	VERB	gelti
 gelsiąs	3	VERB	gelti
 gelsiantis	3	VERB	gelti
@@ -170784,7 +170784,7 @@ dubiausiajame	3	ADJECTIVE	dubus
 dubiausiuosiuose	3	ADJECTIVE	dubus
 dubiausiojoje	3	ADJECTIVE	dubus
 dubiausiosiose	3	ADJECTIVE	dubus
-gimtu	3	ADJECTIVE	gimti
+gimtu	3	ADJECTIVE	gimtas
 imli	3	ADJECTIVE	imlus
 imlu	3	ADJECTIVE	imlus
 imlūs	3	ADJECTIVE	imlus
@@ -174621,9 +174621,9 @@ estiškajame	2	ADJECTIVE	estiškas
 estiškuosiuose	2	ADJECTIVE	estiškas
 estiškojoje	2	ADJECTIVE	estiškas
 estiškosiose	2	ADJECTIVE	estiškas
-gimtus	2	ADJECTIVE	gimti
-gimčiau	2	ADJECTIVE	gimti
-gimtesnių	2	ADJECTIVE	gimti
+gimtus	2	ADJECTIVE	gimtas
+gimčiau	2	ADJECTIVE	gimtas
+gimtesnių	2	ADJECTIVE	gimtas
 izoterminė	2	ADJECTIVE	izoterminis
 izoterminiai	2	ADJECTIVE	izoterminis
 izoterminės	2	ADJECTIVE	izoterminis
@@ -175696,7 +175696,7 @@ gorbačė	1	PROPER_NOUN
 savisauga	1	NOUN,OTHER
 žvairas	1	ADJECTIVE
 eksplozija	1	NOUN,OTHER
-prakaituotas	1	VERB,ADJECTIVE	prakaituoti
+prakaituotas	1	VERB,ADJECTIVE
 plaukykla	1	NOUN,OTHER
 išlaižyti	1	VERB
 žiovauti	1	VERB
@@ -180309,234 +180309,234 @@ gaižiausiajame	1	ADJECTIVE	gaižus
 gaižiausiuosiuose	1	ADJECTIVE	gaižus
 gaižiausiojoje	1	ADJECTIVE	gaižus
 gaižiausiosiose	1	ADJECTIVE	gaižus
-gelto	1	ADJECTIVE	gelti
-geltų	1	ADJECTIVE	gelti
-geltam	1	ADJECTIVE	gelti
-geltiems	1	ADJECTIVE	gelti
-geltai	1	ADJECTIVE	gelti
-geltoms	1	ADJECTIVE	gelti
-geltą	1	ADJECTIVE	gelti
-geltus	1	ADJECTIVE	gelti
-geltu	1	ADJECTIVE	gelti
-geltais	1	ADJECTIVE	gelti
-geltomis	1	ADJECTIVE	gelti
-geltame	1	ADJECTIVE	gelti
-geltuose	1	ADJECTIVE	gelti
-geltoje	1	ADJECTIVE	gelti
-geltose	1	ADJECTIVE	gelti
-gelčiau	1	ADJECTIVE	gelti
-geltesnis	1	ADJECTIVE	gelti
-geltesni	1	ADJECTIVE	gelti
-geltesnė	1	ADJECTIVE	gelti
-geltesnės	1	ADJECTIVE	gelti
-geltesnio	1	ADJECTIVE	gelti
-geltesnių	1	ADJECTIVE	gelti
-geltesniam	1	ADJECTIVE	gelti
-geltesniems	1	ADJECTIVE	gelti
-geltesnei	1	ADJECTIVE	gelti
-geltesnėms	1	ADJECTIVE	gelti
-geltesnį	1	ADJECTIVE	gelti
-geltesnius	1	ADJECTIVE	gelti
-geltesnę	1	ADJECTIVE	gelti
-geltesnes	1	ADJECTIVE	gelti
-geltesniu	1	ADJECTIVE	gelti
-geltesniais	1	ADJECTIVE	gelti
-geltesne	1	ADJECTIVE	gelti
-geltesnėmis	1	ADJECTIVE	gelti
-geltesniame	1	ADJECTIVE	gelti
-geltesniuose	1	ADJECTIVE	gelti
-geltesnėje	1	ADJECTIVE	gelti
-geltesnėse	1	ADJECTIVE	gelti
-gelčiausia	1	ADJECTIVE	gelti
-gelčiausias	1	ADJECTIVE	gelti
-gelčiausi	1	ADJECTIVE	gelti
-gelčiausios	1	ADJECTIVE	gelti
-gelčiausio	1	ADJECTIVE	gelti
-gelčiausių	1	ADJECTIVE	gelti
-gelčiausiam	1	ADJECTIVE	gelti
-gelčiausiems	1	ADJECTIVE	gelti
-gelčiausiai	1	ADJECTIVE	gelti
-gelčiausioms	1	ADJECTIVE	gelti
-gelčiausią	1	ADJECTIVE	gelti
-gelčiausius	1	ADJECTIVE	gelti
-gelčiausiu	1	ADJECTIVE	gelti
-gelčiausiais	1	ADJECTIVE	gelti
-gelčiausiomis	1	ADJECTIVE	gelti
-gelčiausiame	1	ADJECTIVE	gelti
-gelčiausiuose	1	ADJECTIVE	gelti
-gelčiausioje	1	ADJECTIVE	gelti
-gelčiausiose	1	ADJECTIVE	gelti
-geltasis	1	ADJECTIVE	gelti
-geltieji	1	ADJECTIVE	gelti
-geltoji	1	ADJECTIVE	gelti
-geltosios	1	ADJECTIVE	gelti
-geltojo	1	ADJECTIVE	gelti
-geltųjų	1	ADJECTIVE	gelti
-geltajam	1	ADJECTIVE	gelti
-geltiesiems	1	ADJECTIVE	gelti
-geltajai	1	ADJECTIVE	gelti
-geltosioms	1	ADJECTIVE	gelti
-geltąjį	1	ADJECTIVE	gelti
-geltuosius	1	ADJECTIVE	gelti
-geltąją	1	ADJECTIVE	gelti
-geltąsias	1	ADJECTIVE	gelti
-geltuoju	1	ADJECTIVE	gelti
-geltaisiais	1	ADJECTIVE	gelti
-geltąja	1	ADJECTIVE	gelti
-geltosiomis	1	ADJECTIVE	gelti
-geltajame	1	ADJECTIVE	gelti
-geltuosiuose	1	ADJECTIVE	gelti
-geltojoje	1	ADJECTIVE	gelti
-geltosiose	1	ADJECTIVE	gelti
-geltesnysis	1	ADJECTIVE	gelti
-geltesnieji	1	ADJECTIVE	gelti
-geltesnioji	1	ADJECTIVE	gelti
-geltesniosios	1	ADJECTIVE	gelti
-geltesniojo	1	ADJECTIVE	gelti
-geltesniųjų	1	ADJECTIVE	gelti
-geltesniajam	1	ADJECTIVE	gelti
-geltesniesiems	1	ADJECTIVE	gelti
-geltesniajai	1	ADJECTIVE	gelti
-geltesniosioms	1	ADJECTIVE	gelti
-geltesnįjį	1	ADJECTIVE	gelti
-geltesniuosius	1	ADJECTIVE	gelti
-geltesniąją	1	ADJECTIVE	gelti
-geltesniąsias	1	ADJECTIVE	gelti
-geltesniuoju	1	ADJECTIVE	gelti
-geltesniaisiais	1	ADJECTIVE	gelti
-geltesniąja	1	ADJECTIVE	gelti
-geltesniosiomis	1	ADJECTIVE	gelti
-geltesniajame	1	ADJECTIVE	gelti
-geltesniuosiuose	1	ADJECTIVE	gelti
-geltesniojoje	1	ADJECTIVE	gelti
-geltesniosiose	1	ADJECTIVE	gelti
-gelčiausiasis	1	ADJECTIVE	gelti
-gelčiausieji	1	ADJECTIVE	gelti
-gelčiausioji	1	ADJECTIVE	gelti
-gelčiausiosios	1	ADJECTIVE	gelti
-gelčiausiojo	1	ADJECTIVE	gelti
-gelčiausiųjų	1	ADJECTIVE	gelti
-gelčiausiajam	1	ADJECTIVE	gelti
-gelčiausiesiems	1	ADJECTIVE	gelti
-gelčiausiajai	1	ADJECTIVE	gelti
-gelčiausiosioms	1	ADJECTIVE	gelti
-gelčiausiąjį	1	ADJECTIVE	gelti
-gelčiausiuosius	1	ADJECTIVE	gelti
-gelčiausiąją	1	ADJECTIVE	gelti
-gelčiausiąsias	1	ADJECTIVE	gelti
-gelčiausiuoju	1	ADJECTIVE	gelti
-gelčiausiaisiais	1	ADJECTIVE	gelti
-gelčiausiąja	1	ADJECTIVE	gelti
-gelčiausiosiomis	1	ADJECTIVE	gelti
-gelčiausiajame	1	ADJECTIVE	gelti
-gelčiausiuosiuose	1	ADJECTIVE	gelti
-gelčiausiojoje	1	ADJECTIVE	gelti
-gelčiausiosiose	1	ADJECTIVE	gelti
-gimta	1	ADJECTIVE	gimti
-gimtos	1	ADJECTIVE	gimti
-gimto	1	ADJECTIVE	gimti
-gimtam	1	ADJECTIVE	gimti
-gimtiems	1	ADJECTIVE	gimti
-gimtai	1	ADJECTIVE	gimti
-gimtoms	1	ADJECTIVE	gimti
-gimtą	1	ADJECTIVE	gimti
-gimtais	1	ADJECTIVE	gimti
-gimtomis	1	ADJECTIVE	gimti
-gimtame	1	ADJECTIVE	gimti
-gimtuose	1	ADJECTIVE	gimti
-gimtoje	1	ADJECTIVE	gimti
-gimtose	1	ADJECTIVE	gimti
-gimtesnis	1	ADJECTIVE	gimti
-gimtesni	1	ADJECTIVE	gimti
-gimtesnė	1	ADJECTIVE	gimti
-gimtesnės	1	ADJECTIVE	gimti
-gimtesnio	1	ADJECTIVE	gimti
-gimtesniam	1	ADJECTIVE	gimti
-gimtesniems	1	ADJECTIVE	gimti
-gimtesnei	1	ADJECTIVE	gimti
-gimtesnėms	1	ADJECTIVE	gimti
-gimtesnį	1	ADJECTIVE	gimti
-gimtesnius	1	ADJECTIVE	gimti
-gimtesnę	1	ADJECTIVE	gimti
-gimtesnes	1	ADJECTIVE	gimti
-gimtesniu	1	ADJECTIVE	gimti
-gimtesniais	1	ADJECTIVE	gimti
-gimtesne	1	ADJECTIVE	gimti
-gimtesnėmis	1	ADJECTIVE	gimti
-gimtesniame	1	ADJECTIVE	gimti
-gimtesniuose	1	ADJECTIVE	gimti
-gimtesnėje	1	ADJECTIVE	gimti
-gimtesnėse	1	ADJECTIVE	gimti
-gimčiausia	1	ADJECTIVE	gimti
-gimčiausias	1	ADJECTIVE	gimti
-gimčiausi	1	ADJECTIVE	gimti
-gimčiausios	1	ADJECTIVE	gimti
-gimčiausio	1	ADJECTIVE	gimti
-gimčiausių	1	ADJECTIVE	gimti
-gimčiausiam	1	ADJECTIVE	gimti
-gimčiausiems	1	ADJECTIVE	gimti
-gimčiausiai	1	ADJECTIVE	gimti
-gimčiausioms	1	ADJECTIVE	gimti
-gimčiausią	1	ADJECTIVE	gimti
-gimčiausius	1	ADJECTIVE	gimti
-gimčiausiu	1	ADJECTIVE	gimti
-gimčiausiais	1	ADJECTIVE	gimti
-gimčiausiomis	1	ADJECTIVE	gimti
-gimčiausiame	1	ADJECTIVE	gimti
-gimčiausiuose	1	ADJECTIVE	gimti
-gimčiausioje	1	ADJECTIVE	gimti
-gimčiausiose	1	ADJECTIVE	gimti
-gimtieji	1	ADJECTIVE	gimti
-gimtiesiems	1	ADJECTIVE	gimti
-gimtosioms	1	ADJECTIVE	gimti
-gimtuoju	1	ADJECTIVE	gimti
-gimtaisiais	1	ADJECTIVE	gimti
-gimtosiomis	1	ADJECTIVE	gimti
-gimtosiose	1	ADJECTIVE	gimti
-gimtesnysis	1	ADJECTIVE	gimti
-gimtesnieji	1	ADJECTIVE	gimti
-gimtesnioji	1	ADJECTIVE	gimti
-gimtesniosios	1	ADJECTIVE	gimti
-gimtesniojo	1	ADJECTIVE	gimti
-gimtesniųjų	1	ADJECTIVE	gimti
-gimtesniajam	1	ADJECTIVE	gimti
-gimtesniesiems	1	ADJECTIVE	gimti
-gimtesniajai	1	ADJECTIVE	gimti
-gimtesniosioms	1	ADJECTIVE	gimti
-gimtesnįjį	1	ADJECTIVE	gimti
-gimtesniuosius	1	ADJECTIVE	gimti
-gimtesniąją	1	ADJECTIVE	gimti
-gimtesniąsias	1	ADJECTIVE	gimti
-gimtesniuoju	1	ADJECTIVE	gimti
-gimtesniaisiais	1	ADJECTIVE	gimti
-gimtesniąja	1	ADJECTIVE	gimti
-gimtesniosiomis	1	ADJECTIVE	gimti
-gimtesniajame	1	ADJECTIVE	gimti
-gimtesniuosiuose	1	ADJECTIVE	gimti
-gimtesniojoje	1	ADJECTIVE	gimti
-gimtesniosiose	1	ADJECTIVE	gimti
-gimčiausiasis	1	ADJECTIVE	gimti
-gimčiausieji	1	ADJECTIVE	gimti
-gimčiausioji	1	ADJECTIVE	gimti
-gimčiausiosios	1	ADJECTIVE	gimti
-gimčiausiojo	1	ADJECTIVE	gimti
-gimčiausiųjų	1	ADJECTIVE	gimti
-gimčiausiajam	1	ADJECTIVE	gimti
-gimčiausiesiems	1	ADJECTIVE	gimti
-gimčiausiajai	1	ADJECTIVE	gimti
-gimčiausiosioms	1	ADJECTIVE	gimti
-gimčiausiąjį	1	ADJECTIVE	gimti
-gimčiausiuosius	1	ADJECTIVE	gimti
-gimčiausiąją	1	ADJECTIVE	gimti
-gimčiausiąsias	1	ADJECTIVE	gimti
-gimčiausiuoju	1	ADJECTIVE	gimti
-gimčiausiaisiais	1	ADJECTIVE	gimti
-gimčiausiąja	1	ADJECTIVE	gimti
-gimčiausiosiomis	1	ADJECTIVE	gimti
-gimčiausiajame	1	ADJECTIVE	gimti
-gimčiausiuosiuose	1	ADJECTIVE	gimti
-gimčiausiojoje	1	ADJECTIVE	gimti
-gimčiausiosiose	1	ADJECTIVE	gimti
+gelto	1	ADJECTIVE	geltas
+geltų	1	ADJECTIVE	geltas
+geltam	1	ADJECTIVE	geltas
+geltiems	1	ADJECTIVE	geltas
+geltai	1	ADJECTIVE	geltas
+geltoms	1	ADJECTIVE	geltas
+geltą	1	ADJECTIVE	geltas
+geltus	1	ADJECTIVE	geltas
+geltu	1	ADJECTIVE	geltas
+geltais	1	ADJECTIVE	geltas
+geltomis	1	ADJECTIVE	geltas
+geltame	1	ADJECTIVE	geltas
+geltuose	1	ADJECTIVE	geltas
+geltoje	1	ADJECTIVE	geltas
+geltose	1	ADJECTIVE	geltas
+gelčiau	1	ADJECTIVE	geltas
+geltesnis	1	ADJECTIVE	geltas
+geltesni	1	ADJECTIVE	geltas
+geltesnė	1	ADJECTIVE	geltas
+geltesnės	1	ADJECTIVE	geltas
+geltesnio	1	ADJECTIVE	geltas
+geltesnių	1	ADJECTIVE	geltas
+geltesniam	1	ADJECTIVE	geltas
+geltesniems	1	ADJECTIVE	geltas
+geltesnei	1	ADJECTIVE	geltas
+geltesnėms	1	ADJECTIVE	geltas
+geltesnį	1	ADJECTIVE	geltas
+geltesnius	1	ADJECTIVE	geltas
+geltesnę	1	ADJECTIVE	geltas
+geltesnes	1	ADJECTIVE	geltas
+geltesniu	1	ADJECTIVE	geltas
+geltesniais	1	ADJECTIVE	geltas
+geltesne	1	ADJECTIVE	geltas
+geltesnėmis	1	ADJECTIVE	geltas
+geltesniame	1	ADJECTIVE	geltas
+geltesniuose	1	ADJECTIVE	geltas
+geltesnėje	1	ADJECTIVE	geltas
+geltesnėse	1	ADJECTIVE	geltas
+gelčiausia	1	ADJECTIVE	geltas
+gelčiausias	1	ADJECTIVE	geltas
+gelčiausi	1	ADJECTIVE	geltas
+gelčiausios	1	ADJECTIVE	geltas
+gelčiausio	1	ADJECTIVE	geltas
+gelčiausių	1	ADJECTIVE	geltas
+gelčiausiam	1	ADJECTIVE	geltas
+gelčiausiems	1	ADJECTIVE	geltas
+gelčiausiai	1	ADJECTIVE	geltas
+gelčiausioms	1	ADJECTIVE	geltas
+gelčiausią	1	ADJECTIVE	geltas
+gelčiausius	1	ADJECTIVE	geltas
+gelčiausiu	1	ADJECTIVE	geltas
+gelčiausiais	1	ADJECTIVE	geltas
+gelčiausiomis	1	ADJECTIVE	geltas
+gelčiausiame	1	ADJECTIVE	geltas
+gelčiausiuose	1	ADJECTIVE	geltas
+gelčiausioje	1	ADJECTIVE	geltas
+gelčiausiose	1	ADJECTIVE	geltas
+geltasis	1	ADJECTIVE	geltas
+geltieji	1	ADJECTIVE	geltas
+geltoji	1	ADJECTIVE	geltas
+geltosios	1	ADJECTIVE	geltas
+geltojo	1	ADJECTIVE	geltas
+geltųjų	1	ADJECTIVE	geltas
+geltajam	1	ADJECTIVE	geltas
+geltiesiems	1	ADJECTIVE	geltas
+geltajai	1	ADJECTIVE	geltas
+geltosioms	1	ADJECTIVE	geltas
+geltąjį	1	ADJECTIVE	geltas
+geltuosius	1	ADJECTIVE	geltas
+geltąją	1	ADJECTIVE	geltas
+geltąsias	1	ADJECTIVE	geltas
+geltuoju	1	ADJECTIVE	geltas
+geltaisiais	1	ADJECTIVE	geltas
+geltąja	1	ADJECTIVE	geltas
+geltosiomis	1	ADJECTIVE	geltas
+geltajame	1	ADJECTIVE	geltas
+geltuosiuose	1	ADJECTIVE	geltas
+geltojoje	1	ADJECTIVE	geltas
+geltosiose	1	ADJECTIVE	geltas
+geltesnysis	1	ADJECTIVE	geltas
+geltesnieji	1	ADJECTIVE	geltas
+geltesnioji	1	ADJECTIVE	geltas
+geltesniosios	1	ADJECTIVE	geltas
+geltesniojo	1	ADJECTIVE	geltas
+geltesniųjų	1	ADJECTIVE	geltas
+geltesniajam	1	ADJECTIVE	geltas
+geltesniesiems	1	ADJECTIVE	geltas
+geltesniajai	1	ADJECTIVE	geltas
+geltesniosioms	1	ADJECTIVE	geltas
+geltesnįjį	1	ADJECTIVE	geltas
+geltesniuosius	1	ADJECTIVE	geltas
+geltesniąją	1	ADJECTIVE	geltas
+geltesniąsias	1	ADJECTIVE	geltas
+geltesniuoju	1	ADJECTIVE	geltas
+geltesniaisiais	1	ADJECTIVE	geltas
+geltesniąja	1	ADJECTIVE	geltas
+geltesniosiomis	1	ADJECTIVE	geltas
+geltesniajame	1	ADJECTIVE	geltas
+geltesniuosiuose	1	ADJECTIVE	geltas
+geltesniojoje	1	ADJECTIVE	geltas
+geltesniosiose	1	ADJECTIVE	geltas
+gelčiausiasis	1	ADJECTIVE	geltas
+gelčiausieji	1	ADJECTIVE	geltas
+gelčiausioji	1	ADJECTIVE	geltas
+gelčiausiosios	1	ADJECTIVE	geltas
+gelčiausiojo	1	ADJECTIVE	geltas
+gelčiausiųjų	1	ADJECTIVE	geltas
+gelčiausiajam	1	ADJECTIVE	geltas
+gelčiausiesiems	1	ADJECTIVE	geltas
+gelčiausiajai	1	ADJECTIVE	geltas
+gelčiausiosioms	1	ADJECTIVE	geltas
+gelčiausiąjį	1	ADJECTIVE	geltas
+gelčiausiuosius	1	ADJECTIVE	geltas
+gelčiausiąją	1	ADJECTIVE	geltas
+gelčiausiąsias	1	ADJECTIVE	geltas
+gelčiausiuoju	1	ADJECTIVE	geltas
+gelčiausiaisiais	1	ADJECTIVE	geltas
+gelčiausiąja	1	ADJECTIVE	geltas
+gelčiausiosiomis	1	ADJECTIVE	geltas
+gelčiausiajame	1	ADJECTIVE	geltas
+gelčiausiuosiuose	1	ADJECTIVE	geltas
+gelčiausiojoje	1	ADJECTIVE	geltas
+gelčiausiosiose	1	ADJECTIVE	geltas
+gimta	1	ADJECTIVE	gimtas
+gimtos	1	ADJECTIVE	gimtas
+gimto	1	ADJECTIVE	gimtas
+gimtam	1	ADJECTIVE	gimtas
+gimtiems	1	ADJECTIVE	gimtas
+gimtai	1	ADJECTIVE	gimtas
+gimtoms	1	ADJECTIVE	gimtas
+gimtą	1	ADJECTIVE	gimtas
+gimtais	1	ADJECTIVE	gimtas
+gimtomis	1	ADJECTIVE	gimtas
+gimtame	1	ADJECTIVE	gimtas
+gimtuose	1	ADJECTIVE	gimtas
+gimtoje	1	ADJECTIVE	gimtas
+gimtose	1	ADJECTIVE	gimtas
+gimtesnis	1	ADJECTIVE	gimtas
+gimtesni	1	ADJECTIVE	gimtas
+gimtesnė	1	ADJECTIVE	gimtas
+gimtesnės	1	ADJECTIVE	gimtas
+gimtesnio	1	ADJECTIVE	gimtas
+gimtesniam	1	ADJECTIVE	gimtas
+gimtesniems	1	ADJECTIVE	gimtas
+gimtesnei	1	ADJECTIVE	gimtas
+gimtesnėms	1	ADJECTIVE	gimtas
+gimtesnį	1	ADJECTIVE	gimtas
+gimtesnius	1	ADJECTIVE	gimtas
+gimtesnę	1	ADJECTIVE	gimtas
+gimtesnes	1	ADJECTIVE	gimtas
+gimtesniu	1	ADJECTIVE	gimtas
+gimtesniais	1	ADJECTIVE	gimtas
+gimtesne	1	ADJECTIVE	gimtas
+gimtesnėmis	1	ADJECTIVE	gimtas
+gimtesniame	1	ADJECTIVE	gimtas
+gimtesniuose	1	ADJECTIVE	gimtas
+gimtesnėje	1	ADJECTIVE	gimtas
+gimtesnėse	1	ADJECTIVE	gimtas
+gimčiausia	1	ADJECTIVE	gimtas
+gimčiausias	1	ADJECTIVE	gimtas
+gimčiausi	1	ADJECTIVE	gimtas
+gimčiausios	1	ADJECTIVE	gimtas
+gimčiausio	1	ADJECTIVE	gimtas
+gimčiausių	1	ADJECTIVE	gimtas
+gimčiausiam	1	ADJECTIVE	gimtas
+gimčiausiems	1	ADJECTIVE	gimtas
+gimčiausiai	1	ADJECTIVE	gimtas
+gimčiausioms	1	ADJECTIVE	gimtas
+gimčiausią	1	ADJECTIVE	gimtas
+gimčiausius	1	ADJECTIVE	gimtas
+gimčiausiu	1	ADJECTIVE	gimtas
+gimčiausiais	1	ADJECTIVE	gimtas
+gimčiausiomis	1	ADJECTIVE	gimtas
+gimčiausiame	1	ADJECTIVE	gimtas
+gimčiausiuose	1	ADJECTIVE	gimtas
+gimčiausioje	1	ADJECTIVE	gimtas
+gimčiausiose	1	ADJECTIVE	gimtas
+gimtieji	1	ADJECTIVE	gimtas
+gimtiesiems	1	ADJECTIVE	gimtas
+gimtosioms	1	ADJECTIVE	gimtas
+gimtuoju	1	ADJECTIVE	gimtas
+gimtaisiais	1	ADJECTIVE	gimtas
+gimtosiomis	1	ADJECTIVE	gimtas
+gimtosiose	1	ADJECTIVE	gimtas
+gimtesnysis	1	ADJECTIVE	gimtas
+gimtesnieji	1	ADJECTIVE	gimtas
+gimtesnioji	1	ADJECTIVE	gimtas
+gimtesniosios	1	ADJECTIVE	gimtas
+gimtesniojo	1	ADJECTIVE	gimtas
+gimtesniųjų	1	ADJECTIVE	gimtas
+gimtesniajam	1	ADJECTIVE	gimtas
+gimtesniesiems	1	ADJECTIVE	gimtas
+gimtesniajai	1	ADJECTIVE	gimtas
+gimtesniosioms	1	ADJECTIVE	gimtas
+gimtesnįjį	1	ADJECTIVE	gimtas
+gimtesniuosius	1	ADJECTIVE	gimtas
+gimtesniąją	1	ADJECTIVE	gimtas
+gimtesniąsias	1	ADJECTIVE	gimtas
+gimtesniuoju	1	ADJECTIVE	gimtas
+gimtesniaisiais	1	ADJECTIVE	gimtas
+gimtesniąja	1	ADJECTIVE	gimtas
+gimtesniosiomis	1	ADJECTIVE	gimtas
+gimtesniajame	1	ADJECTIVE	gimtas
+gimtesniuosiuose	1	ADJECTIVE	gimtas
+gimtesniojoje	1	ADJECTIVE	gimtas
+gimtesniosiose	1	ADJECTIVE	gimtas
+gimčiausiasis	1	ADJECTIVE	gimtas
+gimčiausieji	1	ADJECTIVE	gimtas
+gimčiausioji	1	ADJECTIVE	gimtas
+gimčiausiosios	1	ADJECTIVE	gimtas
+gimčiausiojo	1	ADJECTIVE	gimtas
+gimčiausiųjų	1	ADJECTIVE	gimtas
+gimčiausiajam	1	ADJECTIVE	gimtas
+gimčiausiesiems	1	ADJECTIVE	gimtas
+gimčiausiajai	1	ADJECTIVE	gimtas
+gimčiausiosioms	1	ADJECTIVE	gimtas
+gimčiausiąjį	1	ADJECTIVE	gimtas
+gimčiausiuosius	1	ADJECTIVE	gimtas
+gimčiausiąją	1	ADJECTIVE	gimtas
+gimčiausiąsias	1	ADJECTIVE	gimtas
+gimčiausiuoju	1	ADJECTIVE	gimtas
+gimčiausiaisiais	1	ADJECTIVE	gimtas
+gimčiausiąja	1	ADJECTIVE	gimtas
+gimčiausiosiomis	1	ADJECTIVE	gimtas
+gimčiausiajame	1	ADJECTIVE	gimtas
+gimčiausiuosiuose	1	ADJECTIVE	gimtas
+gimčiausiojoje	1	ADJECTIVE	gimtas
+gimčiausiosiose	1	ADJECTIVE	gimtas
 graudūs	1	ADJECTIVE	graudus
 graudi	1	ADJECTIVE	graudus
 graudžios	1	ADJECTIVE	graudus
@@ -181761,131 +181761,131 @@ pensiniame	1	ADJECTIVE	pensinis
 pensiniuose	1	ADJECTIVE	pensinis
 pensinėje	1	ADJECTIVE	pensinis
 pensinėse	1	ADJECTIVE	pensinis
-prakaituota	1	ADJECTIVE	prakaituoti
-prakaituotos	1	ADJECTIVE	prakaituoti
-prakaituoto	1	ADJECTIVE	prakaituoti
-prakaituotų	1	ADJECTIVE	prakaituoti
-prakaituotam	1	ADJECTIVE	prakaituoti
-prakaituotiems	1	ADJECTIVE	prakaituoti
-prakaituotai	1	ADJECTIVE	prakaituoti
-prakaituotoms	1	ADJECTIVE	prakaituoti
-prakaituotą	1	ADJECTIVE	prakaituoti
-prakaituotus	1	ADJECTIVE	prakaituoti
-prakaituotu	1	ADJECTIVE	prakaituoti
-prakaituotais	1	ADJECTIVE	prakaituoti
-prakaituotomis	1	ADJECTIVE	prakaituoti
-prakaituotame	1	ADJECTIVE	prakaituoti
-prakaituotuose	1	ADJECTIVE	prakaituoti
-prakaituotoje	1	ADJECTIVE	prakaituoti
-prakaituotose	1	ADJECTIVE	prakaituoti
-prakaituočiau	1	ADJECTIVE	prakaituoti
-prakaituotesnis	1	ADJECTIVE	prakaituoti
-prakaituotesni	1	ADJECTIVE	prakaituoti
-prakaituotesnė	1	ADJECTIVE	prakaituoti
-prakaituotesnės	1	ADJECTIVE	prakaituoti
-prakaituotesnio	1	ADJECTIVE	prakaituoti
-prakaituotesnių	1	ADJECTIVE	prakaituoti
-prakaituotesniam	1	ADJECTIVE	prakaituoti
-prakaituotesniems	1	ADJECTIVE	prakaituoti
-prakaituotesnei	1	ADJECTIVE	prakaituoti
-prakaituotesnėms	1	ADJECTIVE	prakaituoti
-prakaituotesnį	1	ADJECTIVE	prakaituoti
-prakaituotesnius	1	ADJECTIVE	prakaituoti
-prakaituotesnę	1	ADJECTIVE	prakaituoti
-prakaituotesnes	1	ADJECTIVE	prakaituoti
-prakaituotesniu	1	ADJECTIVE	prakaituoti
-prakaituotesniais	1	ADJECTIVE	prakaituoti
-prakaituotesne	1	ADJECTIVE	prakaituoti
-prakaituotesnėmis	1	ADJECTIVE	prakaituoti
-prakaituotesniame	1	ADJECTIVE	prakaituoti
-prakaituotesniuose	1	ADJECTIVE	prakaituoti
-prakaituotesnėje	1	ADJECTIVE	prakaituoti
-prakaituotesnėse	1	ADJECTIVE	prakaituoti
-prakaituočiausia	1	ADJECTIVE	prakaituoti
-prakaituočiausias	1	ADJECTIVE	prakaituoti
-prakaituočiausi	1	ADJECTIVE	prakaituoti
-prakaituočiausios	1	ADJECTIVE	prakaituoti
-prakaituočiausio	1	ADJECTIVE	prakaituoti
-prakaituočiausių	1	ADJECTIVE	prakaituoti
-prakaituočiausiam	1	ADJECTIVE	prakaituoti
-prakaituočiausiems	1	ADJECTIVE	prakaituoti
-prakaituočiausiai	1	ADJECTIVE	prakaituoti
-prakaituočiausioms	1	ADJECTIVE	prakaituoti
-prakaituočiausią	1	ADJECTIVE	prakaituoti
-prakaituočiausius	1	ADJECTIVE	prakaituoti
-prakaituočiausiu	1	ADJECTIVE	prakaituoti
-prakaituočiausiais	1	ADJECTIVE	prakaituoti
-prakaituočiausiomis	1	ADJECTIVE	prakaituoti
-prakaituočiausiame	1	ADJECTIVE	prakaituoti
-prakaituočiausiuose	1	ADJECTIVE	prakaituoti
-prakaituočiausioje	1	ADJECTIVE	prakaituoti
-prakaituočiausiose	1	ADJECTIVE	prakaituoti
-prakaituotasis	1	ADJECTIVE	prakaituoti
-prakaituotieji	1	ADJECTIVE	prakaituoti
-prakaituotoji	1	ADJECTIVE	prakaituoti
-prakaituotosios	1	ADJECTIVE	prakaituoti
-prakaituotojo	1	ADJECTIVE	prakaituoti
-prakaituotųjų	1	ADJECTIVE	prakaituoti
-prakaituotajam	1	ADJECTIVE	prakaituoti
-prakaituotiesiems	1	ADJECTIVE	prakaituoti
-prakaituotajai	1	ADJECTIVE	prakaituoti
-prakaituotosioms	1	ADJECTIVE	prakaituoti
-prakaituotąjį	1	ADJECTIVE	prakaituoti
-prakaituotuosius	1	ADJECTIVE	prakaituoti
-prakaituotąją	1	ADJECTIVE	prakaituoti
-prakaituotąsias	1	ADJECTIVE	prakaituoti
-prakaituotuoju	1	ADJECTIVE	prakaituoti
-prakaituotaisiais	1	ADJECTIVE	prakaituoti
-prakaituotąja	1	ADJECTIVE	prakaituoti
-prakaituotosiomis	1	ADJECTIVE	prakaituoti
-prakaituotajame	1	ADJECTIVE	prakaituoti
-prakaituotuosiuose	1	ADJECTIVE	prakaituoti
-prakaituotojoje	1	ADJECTIVE	prakaituoti
-prakaituotosiose	1	ADJECTIVE	prakaituoti
-prakaituotesnysis	1	ADJECTIVE	prakaituoti
-prakaituotesnieji	1	ADJECTIVE	prakaituoti
-prakaituotesnioji	1	ADJECTIVE	prakaituoti
-prakaituotesniosios	1	ADJECTIVE	prakaituoti
-prakaituotesniojo	1	ADJECTIVE	prakaituoti
-prakaituotesniųjų	1	ADJECTIVE	prakaituoti
-prakaituotesniajam	1	ADJECTIVE	prakaituoti
-prakaituotesniesiems	1	ADJECTIVE	prakaituoti
-prakaituotesniajai	1	ADJECTIVE	prakaituoti
-prakaituotesniosioms	1	ADJECTIVE	prakaituoti
-prakaituotesnįjį	1	ADJECTIVE	prakaituoti
-prakaituotesniuosius	1	ADJECTIVE	prakaituoti
-prakaituotesniąją	1	ADJECTIVE	prakaituoti
-prakaituotesniąsias	1	ADJECTIVE	prakaituoti
-prakaituotesniuoju	1	ADJECTIVE	prakaituoti
-prakaituotesniaisiais	1	ADJECTIVE	prakaituoti
-prakaituotesniąja	1	ADJECTIVE	prakaituoti
-prakaituotesniosiomis	1	ADJECTIVE	prakaituoti
-prakaituotesniajame	1	ADJECTIVE	prakaituoti
-prakaituotesniuosiuose	1	ADJECTIVE	prakaituoti
-prakaituotesniojoje	1	ADJECTIVE	prakaituoti
-prakaituotesniosiose	1	ADJECTIVE	prakaituoti
-prakaituočiausiasis	1	ADJECTIVE	prakaituoti
-prakaituočiausieji	1	ADJECTIVE	prakaituoti
-prakaituočiausioji	1	ADJECTIVE	prakaituoti
-prakaituočiausiosios	1	ADJECTIVE	prakaituoti
-prakaituočiausiojo	1	ADJECTIVE	prakaituoti
-prakaituočiausiųjų	1	ADJECTIVE	prakaituoti
-prakaituočiausiajam	1	ADJECTIVE	prakaituoti
-prakaituočiausiesiems	1	ADJECTIVE	prakaituoti
-prakaituočiausiajai	1	ADJECTIVE	prakaituoti
-prakaituočiausiosioms	1	ADJECTIVE	prakaituoti
-prakaituočiausiąjį	1	ADJECTIVE	prakaituoti
-prakaituočiausiuosius	1	ADJECTIVE	prakaituoti
-prakaituočiausiąją	1	ADJECTIVE	prakaituoti
-prakaituočiausiąsias	1	ADJECTIVE	prakaituoti
-prakaituočiausiuoju	1	ADJECTIVE	prakaituoti
-prakaituočiausiaisiais	1	ADJECTIVE	prakaituoti
-prakaituočiausiąja	1	ADJECTIVE	prakaituoti
-prakaituočiausiosiomis	1	ADJECTIVE	prakaituoti
-prakaituočiausiajame	1	ADJECTIVE	prakaituoti
-prakaituočiausiuosiuose	1	ADJECTIVE	prakaituoti
-prakaituočiausiojoje	1	ADJECTIVE	prakaituoti
-prakaituočiausiosiose	1	ADJECTIVE	prakaituoti
+prakaituota	1	ADJECTIVE	prakaituotas
+prakaituotos	1	ADJECTIVE	prakaituotas
+prakaituoto	1	ADJECTIVE	prakaituotas
+prakaituotų	1	ADJECTIVE	prakaituotas
+prakaituotam	1	ADJECTIVE	prakaituotas
+prakaituotiems	1	ADJECTIVE	prakaituotas
+prakaituotai	1	ADJECTIVE	prakaituotas
+prakaituotoms	1	ADJECTIVE	prakaituotas
+prakaituotą	1	ADJECTIVE	prakaituotas
+prakaituotus	1	ADJECTIVE	prakaituotas
+prakaituotu	1	ADJECTIVE	prakaituotas
+prakaituotais	1	ADJECTIVE	prakaituotas
+prakaituotomis	1	ADJECTIVE	prakaituotas
+prakaituotame	1	ADJECTIVE	prakaituotas
+prakaituotuose	1	ADJECTIVE	prakaituotas
+prakaituotoje	1	ADJECTIVE	prakaituotas
+prakaituotose	1	ADJECTIVE	prakaituotas
+prakaituočiau	1	ADJECTIVE	prakaituotas
+prakaituotesnis	1	ADJECTIVE	prakaituotas
+prakaituotesni	1	ADJECTIVE	prakaituotas
+prakaituotesnė	1	ADJECTIVE	prakaituotas
+prakaituotesnės	1	ADJECTIVE	prakaituotas
+prakaituotesnio	1	ADJECTIVE	prakaituotas
+prakaituotesnių	1	ADJECTIVE	prakaituotas
+prakaituotesniam	1	ADJECTIVE	prakaituotas
+prakaituotesniems	1	ADJECTIVE	prakaituotas
+prakaituotesnei	1	ADJECTIVE	prakaituotas
+prakaituotesnėms	1	ADJECTIVE	prakaituotas
+prakaituotesnį	1	ADJECTIVE	prakaituotas
+prakaituotesnius	1	ADJECTIVE	prakaituotas
+prakaituotesnę	1	ADJECTIVE	prakaituotas
+prakaituotesnes	1	ADJECTIVE	prakaituotas
+prakaituotesniu	1	ADJECTIVE	prakaituotas
+prakaituotesniais	1	ADJECTIVE	prakaituotas
+prakaituotesne	1	ADJECTIVE	prakaituotas
+prakaituotesnėmis	1	ADJECTIVE	prakaituotas
+prakaituotesniame	1	ADJECTIVE	prakaituotas
+prakaituotesniuose	1	ADJECTIVE	prakaituotas
+prakaituotesnėje	1	ADJECTIVE	prakaituotas
+prakaituotesnėse	1	ADJECTIVE	prakaituotas
+prakaituočiausia	1	ADJECTIVE	prakaituotas
+prakaituočiausias	1	ADJECTIVE	prakaituotas
+prakaituočiausi	1	ADJECTIVE	prakaituotas
+prakaituočiausios	1	ADJECTIVE	prakaituotas
+prakaituočiausio	1	ADJECTIVE	prakaituotas
+prakaituočiausių	1	ADJECTIVE	prakaituotas
+prakaituočiausiam	1	ADJECTIVE	prakaituotas
+prakaituočiausiems	1	ADJECTIVE	prakaituotas
+prakaituočiausiai	1	ADJECTIVE	prakaituotas
+prakaituočiausioms	1	ADJECTIVE	prakaituotas
+prakaituočiausią	1	ADJECTIVE	prakaituotas
+prakaituočiausius	1	ADJECTIVE	prakaituotas
+prakaituočiausiu	1	ADJECTIVE	prakaituotas
+prakaituočiausiais	1	ADJECTIVE	prakaituotas
+prakaituočiausiomis	1	ADJECTIVE	prakaituotas
+prakaituočiausiame	1	ADJECTIVE	prakaituotas
+prakaituočiausiuose	1	ADJECTIVE	prakaituotas
+prakaituočiausioje	1	ADJECTIVE	prakaituotas
+prakaituočiausiose	1	ADJECTIVE	prakaituotas
+prakaituotasis	1	ADJECTIVE	prakaituotas
+prakaituotieji	1	ADJECTIVE	prakaituotas
+prakaituotoji	1	ADJECTIVE	prakaituotas
+prakaituotosios	1	ADJECTIVE	prakaituotas
+prakaituotojo	1	ADJECTIVE	prakaituotas
+prakaituotųjų	1	ADJECTIVE	prakaituotas
+prakaituotajam	1	ADJECTIVE	prakaituotas
+prakaituotiesiems	1	ADJECTIVE	prakaituotas
+prakaituotajai	1	ADJECTIVE	prakaituotas
+prakaituotosioms	1	ADJECTIVE	prakaituotas
+prakaituotąjį	1	ADJECTIVE	prakaituotas
+prakaituotuosius	1	ADJECTIVE	prakaituotas
+prakaituotąją	1	ADJECTIVE	prakaituotas
+prakaituotąsias	1	ADJECTIVE	prakaituotas
+prakaituotuoju	1	ADJECTIVE	prakaituotas
+prakaituotaisiais	1	ADJECTIVE	prakaituotas
+prakaituotąja	1	ADJECTIVE	prakaituotas
+prakaituotosiomis	1	ADJECTIVE	prakaituotas
+prakaituotajame	1	ADJECTIVE	prakaituotas
+prakaituotuosiuose	1	ADJECTIVE	prakaituotas
+prakaituotojoje	1	ADJECTIVE	prakaituotas
+prakaituotosiose	1	ADJECTIVE	prakaituotas
+prakaituotesnysis	1	ADJECTIVE	prakaituotas
+prakaituotesnieji	1	ADJECTIVE	prakaituotas
+prakaituotesnioji	1	ADJECTIVE	prakaituotas
+prakaituotesniosios	1	ADJECTIVE	prakaituotas
+prakaituotesniojo	1	ADJECTIVE	prakaituotas
+prakaituotesniųjų	1	ADJECTIVE	prakaituotas
+prakaituotesniajam	1	ADJECTIVE	prakaituotas
+prakaituotesniesiems	1	ADJECTIVE	prakaituotas
+prakaituotesniajai	1	ADJECTIVE	prakaituotas
+prakaituotesniosioms	1	ADJECTIVE	prakaituotas
+prakaituotesnįjį	1	ADJECTIVE	prakaituotas
+prakaituotesniuosius	1	ADJECTIVE	prakaituotas
+prakaituotesniąją	1	ADJECTIVE	prakaituotas
+prakaituotesniąsias	1	ADJECTIVE	prakaituotas
+prakaituotesniuoju	1	ADJECTIVE	prakaituotas
+prakaituotesniaisiais	1	ADJECTIVE	prakaituotas
+prakaituotesniąja	1	ADJECTIVE	prakaituotas
+prakaituotesniosiomis	1	ADJECTIVE	prakaituotas
+prakaituotesniajame	1	ADJECTIVE	prakaituotas
+prakaituotesniuosiuose	1	ADJECTIVE	prakaituotas
+prakaituotesniojoje	1	ADJECTIVE	prakaituotas
+prakaituotesniosiose	1	ADJECTIVE	prakaituotas
+prakaituočiausiasis	1	ADJECTIVE	prakaituotas
+prakaituočiausieji	1	ADJECTIVE	prakaituotas
+prakaituočiausioji	1	ADJECTIVE	prakaituotas
+prakaituočiausiosios	1	ADJECTIVE	prakaituotas
+prakaituočiausiojo	1	ADJECTIVE	prakaituotas
+prakaituočiausiųjų	1	ADJECTIVE	prakaituotas
+prakaituočiausiajam	1	ADJECTIVE	prakaituotas
+prakaituočiausiesiems	1	ADJECTIVE	prakaituotas
+prakaituočiausiajai	1	ADJECTIVE	prakaituotas
+prakaituočiausiosioms	1	ADJECTIVE	prakaituotas
+prakaituočiausiąjį	1	ADJECTIVE	prakaituotas
+prakaituočiausiuosius	1	ADJECTIVE	prakaituotas
+prakaituočiausiąją	1	ADJECTIVE	prakaituotas
+prakaituočiausiąsias	1	ADJECTIVE	prakaituotas
+prakaituočiausiuoju	1	ADJECTIVE	prakaituotas
+prakaituočiausiaisiais	1	ADJECTIVE	prakaituotas
+prakaituočiausiąja	1	ADJECTIVE	prakaituotas
+prakaituočiausiosiomis	1	ADJECTIVE	prakaituotas
+prakaituočiausiajame	1	ADJECTIVE	prakaituotas
+prakaituočiausiuosiuose	1	ADJECTIVE	prakaituotas
+prakaituočiausiojoje	1	ADJECTIVE	prakaituotas
+prakaituočiausiosiose	1	ADJECTIVE	prakaituotas
 pusaklė	1	ADJECTIVE	pusaklis
 pusakliai	1	ADJECTIVE	pusaklis
 pusaklės	1	ADJECTIVE	pusaklis

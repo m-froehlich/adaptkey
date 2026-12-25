@@ -39,6 +39,10 @@ def main(code, finished):
                 surface, lemma = cyrillic(surface), cyrillic(lemma)
             if "LOC" in wanted and code == "ru":
                 wanted = wanted - {"LOC"} | {"PREP"}
+            if "IMP" in wanted:
+                wanted -= {"PRS"}
+            if code in ("tr", "az") and pos == "V" and "PRS" in wanted and given.get("Aspect") == "Hab":
+                wanted = wanted - {"PRS"} | {"AOR"}
             if "NFIN" in wanted:
                 wanted = {"NFIN"}
             if pos != "V":

@@ -1,1 +1,14 @@
 quot	new-drop	markup, not a word
+n	new-drop	left over from words with an apostrophe
+qu	frequency:5	left over from words with an apostrophe
+m	new-drop	left over from words with an apostrophe
+l	new-drop	left over from words with an apostrophe
+c	new-drop	left over from words with an apostrophe
+d	new-drop	left over from words with an apostrophe
+j	new-drop	left over from words with an apostrophe
+s	new-drop	left over from words with an apostrophe
+t	new-drop	left over from words with an apostrophe
+jusqu	frequency:20	left over from words with an apostrophe
+lorsqu	frequency:20	left over from words with an apostrophe
+puisqu	frequency:20	left over from words with an apostrophe
+quelqu	frequency:20	left over from words with an apostrophe

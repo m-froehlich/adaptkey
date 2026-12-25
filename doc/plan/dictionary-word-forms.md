@@ -572,6 +572,28 @@ Romanian was right already. Dutch could not be measured. Not included: forms wit
 Possessives and the like got the missing function of their base form ("mio"). `PLONLY` (no singular) was also on nouns whose singular had been added later, in Spanish,
 Italian and Dutch on tens of thousands; it is removed there. Test packs 71.
 
+**Words with an apostrophe, 2026-12-25.** To the keyboard the apostrophe belongs to the word, but Wikipedia extraction and wordfreq cut "c'est" and "dell'acqua" in two.
+French and Italian therefore knew none of these words, and autocorrect damaged correct ones ("n'a" to "na", "d'un" to "dun", "c'è" to "chè"). **The published packs
+still do that.** `apostrophes.py` counts them in the sentences of Tatoeba (CC BY 2.0 FR) and wordfreq, adds regular combinations with a low
+frequency, and writes `apostrophe_words.tsv` (French 10,124, Italian 15,509) and `apostrophe_pairs.tsv`; fragments such as "qu" and "n" went down.
+Measured with the app's own suggestion code on 250 random sentences each (from Tatoeba too, so slightly optimistic):
+
+| | French before → after | Italian before → after |
+|---|---|---|
+| Letters until the word is among three chips | 3.68 → 3.22 | 3.85 → 3.73 |
+| Correct words silently changed | 16 → 3 | 15 → 10 |
+| Slips silently repaired | 262 → 302 of 659 | 384 → 394 of 727 |
+| Slips turned into a wrong word | 64 → 66 | 53 → 53 |
+
+**Third round for weak languages, 2026-12-25.** Right function of known words in the treebanks: Uzbek nouns 75 → 92, verbs 57 → 76, adjectives 1 → 94;
+Azerbaijani verbs 42 → 64; Turkish nouns 83 → 90, verbs 61 → 67; Finnish nouns 91 → 94; Hungarian verbs 83 → 90; Italian verbs 91 → 95. Turkic nouns are
+declined by rule (97 to 98 % agreement with the printed tables) and taken from the dictionary only with at least three to six forms in real use. Finnish nouns got the
+owners "my" and "his, her, their" in the singular; the others are left out because of the size. Test packs 72 for the ten languages changed.
+
+**Still open after the third round:** Turkish and Azerbaijani passives count as verbs of their own; Turkish names with an ending ("Ankara'da") are unknown to
+the dictionary; Finnish declined participles belong to the participle, not the verb; Tagalog knows few functions; Malay, Indonesian, Swahili, Tagalog and
+Bosnian have not been measured with sentences; import and memory on the phone.
+
 **When M7 happens (user decision, 2026-12-25):** the branch is merged into `main` after the LLM work is finished. The go-ahead is given; the user pushes.
 
 ### M7 — bundling and publication

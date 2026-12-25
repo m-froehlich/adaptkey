@@ -14,6 +14,7 @@
 #      (only with "remove_invented" in the config, after a look at the list: Ukrainian and Spanish would have lost real words).
 #   3. calibrate: frequencies, see calibrate.py
 #   4. vocabulary: words frequent in wordfreq that are missing, if the source has them; no names
+#   4b. apostrophe_words.tsv, if the language has one (see apostrophes.py)
 #   5. readings: names tagged as ordinary words and ordinary words tagged as names only (those would always get a capital)
 #   6. build_forms again (its order depends on the frequencies), repair_links, quality_gate
 #
@@ -270,6 +271,12 @@ def main(code):
         known = {calibrate.key(word) for word in known}
         missing = [w for w in sorted(frequencies, key=lambda w: -frequencies[w])[:3000] if w not in known and w.isalpha()]
         report.append(f"vocabulary still missing among the 3,000 most frequent: {len(missing)}: {' '.join(missing[:150])}")
+    elided = path.with_name("apostrophe_words.tsv")
+    if elided.exists():
+        # From apostrophes.py: "c'est", "l'eau". Its frequencies are counted, those of the few already here were cut from Wikipedia.
+        counted = {row[0].lower(): row for row in read(elided)}
+        rows = [row for row in rows if row[0].lower() not in counted] + [list(row) for row in counted.values()]
+        report.append(f"apostrophes: {len(counted)} words")
     # Without a well-stocked source, "no ordinary word" only means that the ordinary word is missing there.
     # What a language's own sources only know as a name, but a sister language uses as a word ("hleb"), keeps its small letter.
     common = folder / "ordinary.txt"

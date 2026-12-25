@@ -80,7 +80,7 @@ CATEGORIES = {
 # verbs; for Malay and Indonesian the stem, the root, the suffixes "-ku, -mu, -nya", "-lah", "-kah" and "-pun".
 MORE_FEATURES = {"QUOT", "DEB", "FREQ", "HALF", "VIR", "NVIR", "COMPL", "PROG", "CONT", "OBJ", "BEN", "DIR", "CAUS", "ACT", "BASE", "ROOT",
                  "PSS1", "PSS2", "PSS3", "EMPH", "INT", "PUN", "INFL",
-                 "PSS1P", "PSS2P", "PSS3P", "ART", "DEM", "EVID", "NEC", "OPT", "PLUP"}
+                 "PSS1P", "PSS2P", "PSS3P", "ART", "DEM", "PRF", "INTS", "NMLZ", "POT", "NFIN2", "NFIN3", "EVID", "NEC", "OPT", "PLUP"}
 
 # Fixed order inside a bundle, so that equal bundles are equal strings.
 ORDER = ["POS", "CMPR", "SPRL", "PRED", "STR", "WEAK", "MIX", "DEF", "INDF",

@@ -34,6 +34,11 @@ def main(code, version, target):
     dictionary = (folder / "dict.tsv").read_text(encoding="utf-8")
     words = {line.split("\t", 1)[0].lower() for line in dictionary.split("\n") if line}
     pairs, seen = clean_pairs(folder / "bigram.tsv", words)
+    elided = folder / "apostrophe_pairs.tsv"
+    if elided.exists():
+        more, _ = clean_pairs(elided, words)
+        given = {tuple(line.split("\t")[:2]) for line in more}
+        pairs = more + [line for line in pairs if tuple(line.split("\t")[:2]) not in given]
     with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as pack:
         pack.writestr("dict.tsv", dictionary)
         pack.writestr("bigram.tsv", "".join(pairs))

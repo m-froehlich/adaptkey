@@ -820,6 +820,8 @@ def grow_lithuanian(lemma, pos, features, cells, wanted=()):
                 grown[surface[:-1]].add("NOM;MASC;PTCP;PST;PL;ACT")
             elif b == "PTCP;CONV;PST;HALF" and surface.endswith("us"):
                 add(surface[:-2], ACTIVE_PAST, "PTCP;PST;ACT")
+    if not any("NFIN" in b for b in cells.get(lemma, ())):
+        grown[lemma].add("NFIN")
     if lemma.endswith("ti"):
         for gender, number, ending in (("MASC", "SG", "damas"), ("FEM", "SG", "dama"), ("MASC", "PL", "dami"), ("FEM", "PL", "damos")):
             grown[lemma[:-2] + ending].add(joined(["CONV", gender, number]))
@@ -939,6 +941,13 @@ SHORTENED = {
 }
 
 
+COMPARATIVES = {
+    "es": {"mejor": "mejores", "peor": "peores", "mayor": "mayores", "menor": "menores"},
+    "it": {"migliore": "migliori", "peggiore": "peggiori", "maggiore": "maggiori", "minore": "minori"},
+    "pt": {"melhor": "melhores", "pior": "piores", "maior": "maiores", "menor": "menores"},
+}
+
+
 def grow_romance(code):
     """States the number and gender a table takes for granted, and lets past participles agree: "fatto, fatta, fatti, fatte"."""
     def grow(lemma, pos, features, cells, wanted=()):
@@ -952,6 +961,13 @@ def grow_romance(code):
                     parts = set(b.split(";"))
                     if pos == "ADJ" and "POS" in parts and "FEM" in parts and not parts & {"SG", "PL"}:
                         grown[surface].add(joined([b, "SG"]))
+            if code == "it" and pos == "N" and lemma.endswith("ore") and len(lemma) > 5:
+                # "il professor Rossi", "signor"
+                grown[lemma[:-1]].add("SG;SHORT")
+            better = COMPARATIVES.get(code, {}).get(lemma)
+            if better and pos == "ADJ":
+                grown[lemma].add("CMPR;SG")
+                grown[better].add("CMPR;PL")
             short = SHORTENED.get(code, {}).get(lemma)
             if short and pos == "ADJ":
                 grown[short].add("POS;MASC;SG")
@@ -963,6 +979,9 @@ def grow_romance(code):
             for surface, bundles in cells.items():
                 if bundles & {"FEM", "MASC"}:
                     grown[surface] |= {b + ";SG" for b in bundles & {"FEM", "MASC"}}
+        if pos == "V" and code == "it" and lemma.endswith(("are", "ere", "ire")):
+            # "far vedere, dir bene": before another word the infinitive may lose its last letter.
+            grown[lemma[:-1]].add("NFIN;SHORT")
         if pos == "V" and lemma[-1] not in "oai" or pos == "V" and code == "ro":
             for surface, bundles in cells.items():
                 if not bundles & {"PTCP;PST", "PTCP", "MASC;PTCP;PST;SG"}:
@@ -1002,7 +1021,8 @@ def tidy(cells):
         cells[surface] = {b for b in bundles if not any(sets[b] < other and not any(f[0] == "*" for f in other) for other in sets.values())}
 
 
-GROWTH = {"cs": grow_czech, "nl": grow_dutch, **{code: grow_romance(code) for code in ("fr", "it", "es", "pt", "ro")}, "ru": more_tables.grow_russian, "hu": more_tables.grow_hungarian,
+GROWTH = {"cs": grow_czech, "nl": grow_dutch, **{code: grow_romance(code) for code in ("fr", "it", "es", "pt", "ro")}, "ru": more_tables.grow_russian, "hu": more_tables.grow_hungarian, "fi": more_tables.grow_finnish,
+          **{code: more_tables.grow_turkic(code) for code in ("tr", "az", "uz")},
           **{code: more_tables.grow_scandinavian(code) for code in ("da", "nb", "sv")}, "lt": grow_lithuanian, "sk": grow_slovak, "et": grow_estonian}
 
 
@@ -1012,7 +1032,8 @@ SOURCES = {
     "hr": [lexicon], "bs": [lexicon], "sr": [lexicon, wikidata], "lv": [tezaurs], "et": [wikidata, estonian_actions], "sk": [slovak_tables, wikidata, treebank],
     "lt": [lithuanian_tables, treebank, lithuanian_nouns], "tl": [tagalog_tables], "ms": [wikidata, malindo], "id": [wikidata, malindo],
     **dict.fromkeys(("cs", "ru", "fr", "nl", "it", "es", "pl", "el"), [english_edition]),
-    "tr": [english_edition, more_tables.possessed, more_tables.turkish_verbs], "az": [more_tables.possessed], "uz": [more_tables.possessed],
+    "tr": [english_edition, more_tables.possessed, more_tables.turkish_verbs, more_tables.turkic_nouns],
+    "az": [more_tables.possessed, more_tables.turkic_nouns], "uz": [more_tables.possessed, more_tables.uzbek_verbs, more_tables.turkic_nouns],
     "hu": [more_tables.possessed, more_tables.hungarian_verbs], "ro": [more_tables.romanian_adjectives], "sv": [more_tables.swedish_adjectives],
 }
 # Where these name a form for a function, it replaces the one known so far; from the others it stands beside it.

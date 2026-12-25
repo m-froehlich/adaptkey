@@ -14769,7 +14769,7 @@ világnapja	72	OTHER
 kül	72	OTHER
 mutassa	72	OTHER
 chat	72	NOUN,OTHER
-történjen	72	OTHER	történik
+történjen	72	OTHER
 haláltól	72	NOUN,OTHER	halál
 emberektől	72	NOUN,OTHER	ember
 pillanatig	72	NOUN,OTHER	pillanat
@@ -18245,7 +18245,7 @@ működtet	56	VERB
 foglyot	56	NOUN,OTHER	fogoly
 freddy	56	OTHER
 hoffman	56	OTHER
-elle	56	OTHER
+elle	56	OTHER	ellik
 csúszott	56	OTHER	csúszik
 valóságot	56	NOUN,OTHER	valóság
 aszimmetrikus	56	ADJECTIVE
@@ -23345,7 +23345,7 @@ eláll	41	VERB
 párkapcsolat	41	NOUN,OTHER
 önbizalom	41	NOUN,OTHER
 annyian	41	OTHER
-sikerüljön	41	OTHER	sikerül
+sikerüljön	41	OTHER
 aranyosi	41	OTHER
 lágyan	41	OTHER
 foglalkozunk	41	OTHER	foglalkozik
@@ -25264,7 +25264,7 @@ hideget	37	NOUN,ADJECTIVE	hideg
 hátát	37	NOUN,OTHER	hát
 lakat	37	NOUN,OTHER
 ösztönösen	37	OTHER
-félünk	37	OTHER
+félünk	37	OTHER	fél
 mennyben	37	NOUN,OTHER	menny
 irodába	37	NOUN,OTHER	iroda
 szemüveges	37	ADJECTIVE
@@ -27288,11 +27288,11 @@ százszor	33	OTHER
 szemeket	33	NOUN,OTHER	szem
 retek	33	NOUN,OTHER
 hármasban	33	NOUN,ADJECTIVE	hármas
-tartozni	33	OTHER
+tartozni	33	OTHER	tartozik
 garázsban	33	NOUN,OTHER	garázs
 kifogást	33	OTHER
 kötelez	33	VERB
-venné	33	OTHER
+venné	33	OTHER	vesz
 utam	33	NOUN,OTHER	út
 felettébb	33	OTHER
 adhatunk	33	OTHER	ad
@@ -27333,7 +27333,7 @@ pihenjen	33	OTHER
 szokni	33	OTHER	szokik
 vesztettem	33	OTHER	veszt
 édesem	33	OTHER
-tudnád	33	OTHER
+tudnád	33	OTHER	tud
 franciáért	33	NOUN,ADJECTIVE	francia
 franciákért	33	NOUN,ADJECTIVE	francia
 franciává	33	NOUN,ADJECTIVE	francia
@@ -28570,7 +28570,7 @@ ismétlem	31	VERB	ismétel
 kerülök	31	VERB	kerül
 kezdesz	31	VERB	kezd
 nyúltam	31	VERB	nyúlik
-venném	31	VERB
+venném	31	VERB	vesz
 választasz	31	VERB	választ
 vállam	31	NOUN,OTHER	váll
 állíthatom	31	VERB	állít
@@ -28953,7 +28953,7 @@ ablaka	30	NOUN,OTHER	ablak
 jézussal	30	OTHER
 rendőrségnek	30	NOUN,OTHER	rendőrség
 tervezésére	30	NOUN,OTHER	tervezése
-megfelelni	30	OTHER
+megfelelni	30	OTHER	megfelel
 háromszintes	30	OTHER
 hajónak	30	NOUN,OTHER	hajó
 táborokban	30	NOUN,OTHER	tábor
@@ -29111,7 +29111,7 @@ venne	30	OTHER	vesz
 generali	30	OTHER
 hagymával	30	NOUN,OTHER	hagyma
 xiaomi	30	OTHER
-vehetjük	30	OTHER	vehet
+vehetjük	30	OTHER	vesz
 elütött	30	OTHER
 bilincs	30	NOUN,OTHER
 ágyat	30	NOUN,OTHER	ágy
@@ -29125,7 +29125,7 @@ gyerekjáték	30	NOUN,OTHER
 szárad	30	NOUN,VERB
 kifli	30	NOUN,OTHER
 meggyógyul	30	OTHER
-ellenünk	30	OTHER
+ellenünk	30	OTHER	ellik
 kitartást	30	NOUN,OTHER	kitartás
 akartuk	30	OTHER	akar
 huncut	30	NOUN,ADJECTIVE
@@ -29234,7 +29234,7 @@ szolgálunk	30	VERB	szolgál
 sétáltam	30	VERB	sétál
 tolom	30	VERB	tol
 tudnátok	30	VERB	tud
-veheted	30	VERB	vehet
+veheted	30	VERB	vesz
 verjük	30	VERB	ver
 válsz	30	VERB	válik
 észreveszem	30	VERB	észrevesz
@@ -29283,7 +29283,7 @@ bérház	29	NOUN,OTHER
 negyedszer	29	OTHER
 kíséret	29	NOUN,OTHER
 hartley	29	OTHER
-venniük	29	OTHER
+venniük	29	OTHER	vesz
 észak-atlanti	29	OTHER
 piccolo	29	NOUN,OTHER
 naphoz	29	NOUN,OTHER	nap
@@ -30941,7 +30941,7 @@ vallástörténeti	28	OTHER
 tárolása	28	NOUN,OTHER
 kódolás	28	NOUN,OTHER
 előadásának	28	NOUN,OTHER	előadás
-dolgozzanak	28	OTHER
+dolgozzanak	28	OTHER	dolgozik
 erények	28	NOUN,OTHER	erény
 beszédes	28	ADJECTIVE
 megszerzésével	28	NOUN,OTHER	megszerzése
@@ -31196,7 +31196,7 @@ szívedben	28	NOUN,OTHER	szíved
 mobilt	28	NOUN,OTHER	mobil
 rázd	28	OTHER
 foglalkozom	28	OTHER	foglalkozik
-mehetsz	28	OTHER	mehet
+mehetsz	28	OTHER	megy
 figyelmemet	28	NOUN,OTHER	figyelmem
 akarnám	28	OTHER	akar
 támogatom	28	OTHER	támogat
@@ -32776,7 +32776,7 @@ műsorba	27	NOUN,OTHER	műsor
 halványsárga	27	ADJECTIVE
 rsk	27	OTHER
 gondnok	27	NOUN,OTHER
-vehették	27	OTHER	vehet
+vehették	27	OTHER	vesz
 köve	27	NOUN,OTHER	kő
 dunakanyar	27	OTHER
 kiterjedését	27	OTHER
@@ -34167,7 +34167,7 @@ közlöm	27	VERB	közöl
 láthatjátok	27	VERB
 találhatsz	27	VERB
 tanulnunk	27	VERB	tanul
-tudnom	27	VERB
+tudnom	27	VERB	tud
 htm	26	OTHER
 nemzete	26	OTHER
 síkvidéki	26	OTHER
@@ -35234,7 +35234,7 @@ szapora	26	ADJECTIVE
 megoldódott	26	OTHER	megoldódik
 jolly	26	OTHER
 stylist	26	OTHER
-csalni	26	OTHER
+csalni	26	OTHER	csal
 trükköket	26	NOUN,OTHER	trükk
 tűt	26	NOUN,OTHER	tű
 világgá	26	NOUN,OTHER	világ
@@ -35991,7 +35991,7 @@ nézhetek	26	VERB	néz
 néznem	26	VERB	néz
 osszátok	26	VERB	oszt
 személyiséged	26	NOUN,OTHER	személyiség
-tudhatom	26	VERB	tudhat
+tudhatom	26	VERB	tud
 törölköző	26	NOUN,VERB,OTHER
 visszamentem	26	VERB	visszamegy
 vittük	26	VERB	visz
@@ -37191,7 +37191,7 @@ milliói	25	OTHER	millió
 logikusan	25	OTHER
 lovagolni	25	OTHER	lovagol
 tűvel	25	NOUN,OTHER	tű
-használjon	25	OTHER
+használjon	25	OTHER	használ
 szívverés	25	OTHER
 elolvassa	25	OTHER	elolvas
 pong	25	OTHER
@@ -39627,7 +39627,7 @@ előleget	24	NOUN,OTHER	előleg
 mindenkiben	24	OTHER
 cukorbeteg	24	NOUN,ADJECTIVE
 nyomnak	24	NOUN,OTHER	nyom
-vehetünk	24	OTHER	vehet
+vehetünk	24	OTHER	vesz
 foglaljon	24	OTHER	foglal
 elterelni	24	OTHER
 elintézni	24	OTHER	elintéz
@@ -41159,7 +41159,7 @@ kommentátor	23	OTHER
 rabszolgának	23	NOUN,OTHER	rabszolga
 vállalva	23	OTHER
 norvégok	23	NOUN,ADJECTIVE	norvég
-tudhatta	23	OTHER	tudhat
+tudhatta	23	OTHER	tud
 mundus	23	OTHER
 levelezést	23	NOUN,OTHER	levelezés
 nyugtalanság	23	NOUN,OTHER
@@ -42017,7 +42017,7 @@ fényforrás	23	NOUN,OTHER
 gyászoló	23	OTHER	gyászol
 huszonnyolc	23	OTHER
 arias	23	OTHER
-tudhatott	23	OTHER	tudhat
+tudhatott	23	OTHER	tud
 turku	23	OTHER
 hadjáratai	23	OTHER
 sparks	23	OTHER
@@ -43790,7 +43790,7 @@ sétálunk	23	VERB	sétál
 tanulod	23	VERB	tanul
 terveztünk	23	VERB	tervez
 töltök	23	VERB	tölt
-venned	23	VERB
+venned	23	VERB	vesz
 vigyünk	23	VERB	visz
 vizsgám	23	NOUN,OTHER	vizsga
 válaszod	23	NOUN,OTHER	válasz
@@ -43906,7 +43906,7 @@ szerveződtek	22	OTHER
 egyrészről	22	OTHER
 nagyvárosokban	22	NOUN,OTHER	nagyváros
 barangolás	22	OTHER
-adhatnak	22	OTHER	adhat
+adhatnak	22	OTHER	ad
 síkságok	22	NOUN,OTHER	síkság
 letartóztatás	22	NOUN,OTHER
 bérlő	22	NOUN,OTHER
@@ -44652,7 +44652,7 @@ adózási	22	OTHER
 védelmébe	22	NOUN,OTHER	védelme
 részesedés	22	NOUN,OTHER
 elvárás	22	OTHER
-dolgoznia	22	OTHER
+dolgoznia	22	OTHER	dolgozik
 naplójából	22	OTHER
 személytelen	22	ADJECTIVE
 hinduk	22	NOUN,ADJECTIVE	hindu
@@ -46603,9 +46603,9 @@ legélőbb	22	ADJECTIVE	élő
 ősitől	22	ADJECTIVE	ősi
 ősiektől	22	ADJECTIVE	ősi
 céged	22	NOUN,OTHER	cég
-adhatsz	22	VERB	adhat
+adhatsz	22	VERB	ad
 baszom	22	VERB	baszik
-dolgoznunk	22	VERB
+dolgoznunk	22	VERB	dolgozik
 fizetned	22	VERB	fizet
 fizetnünk	22	VERB	fizet
 frizurád	22	NOUN,OTHER	frizura
@@ -47157,7 +47157,7 @@ módú	21	ADJECTIVE
 származtatható	21	OTHER
 cisztercita	21	OTHER
 lucía	21	OTHER
-mehetett	21	OTHER	mehet
+mehetett	21	OTHER	megy
 idejétől	21	NOUN,OTHER	idő
 versenyére	21	OTHER
 dobay	21	OTHER
@@ -47919,7 +47919,7 @@ igazodó	21	OTHER
 megírásához	21	OTHER
 zsinagógák	21	NOUN,OTHER	zsinagóga
 felhívják	21	OTHER	felhív
-adniuk	21	OTHER
+adniuk	21	OTHER	ad
 könyvkuckó	21	OTHER
 iparjogvédelmi	21	OTHER
 kamat	21	NOUN,OTHER
@@ -48261,7 +48261,7 @@ wenn	21	OTHER
 bástyája	21	OTHER
 teke	21	NOUN,OTHER
 listázza	21	OTHER
-adhatott	21	OTHER	adhat
+adhatott	21	OTHER	ad
 bírója	21	OTHER
 bontása	21	OTHER
 könyvhöz	21	NOUN,OTHER	könyv
@@ -48426,7 +48426,7 @@ szendvicset	21	NOUN,OTHER	szendvics
 rendszerünk	21	OTHER
 ígérnek	21	OTHER	ígér
 izgalmasabb	21	ADJECTIVE
-sikerülhet	21	OTHER	sikerül
+sikerülhet	21	OTHER
 spagetti	21	OTHER
 dolgukat	21	NOUN,OTHER	dolog
 rétes	21	NOUN,OTHER
@@ -50210,7 +50210,7 @@ utolsóaktól	21	ADJECTIVE	utolsó
 évitől	21	ADJECTIVE	évi
 éviektől	21	ADJECTIVE	évi
 marhaság	21	NOUN,OTHER
-adjam	21	VERB
+adjam	21	VERB	ad
 ajánlanám	21	VERB	ajánl
 ajánlottam	21	VERB	ajánl
 alattam	21	OTHER
@@ -50221,7 +50221,7 @@ elfogadnám	21	VERB	elfogad
 emeltem	21	VERB	emel
 energiám	21	NOUN,OTHER	energia
 essünk	21	NOUN,VERB,OTHER	esik
-féljünk	21	VERB
+féljünk	21	VERB	fél
 hagynom	21	VERB	hagy
 haladsz	21	VERB	halad
 indulsz	21	VERB	indul
@@ -51168,7 +51168,7 @@ büntette	20	OTHER	büntet
 bac	20	OTHER
 quod	20	OTHER
 nyomtatási	20	ADJECTIVE
-félő	20	ADJECTIVE
+félő	20	ADJECTIVE	fél
 talajokon	20	NOUN,OTHER	talaj
 újvilág	20	PROPER_NOUN
 kaspar	20	OTHER
@@ -51352,7 +51352,7 @@ hordozója	20	OTHER
 félszáraz	20	OTHER
 meghibásodások	20	OTHER
 rábeszélte	20	OTHER	rábeszél
-használhatta	20	OTHER	használhat
+használhatta	20	OTHER	használ
 hulló	20	OTHER	hull
 okcitán	20	OTHER
 lebron	20	OTHER
@@ -52142,7 +52142,7 @@ szaladt	20	OTHER	szalad
 ekkel	20	OTHER
 soká	20	OTHER
 lehangoló	20	OTHER
-adná	20	OTHER
+adná	20	OTHER	ad
 hézag	20	OTHER
 bőrönd	20	NOUN,OTHER
 cikkből	20	NOUN,OTHER	cikk
@@ -52198,11 +52198,11 @@ lángol	20	VERB
 állatos	20	OTHER
 fürödni	20	OTHER	fürdik
 kismamák	20	NOUN,OTHER	kismama
-ellenem	20	OTHER
+ellenem	20	OTHER	ellik
 helyed	20	NOUN,OTHER	hely
 álmaimban	20	NOUN,OTHER	álmaim
 uhh	20	OTHER
-menned	20	OTHER
+menned	20	OTHER	megy
 ízlett	20	OTHER	ízlik
 okosabbak	20	OTHER	okosabb
 állítottam	20	OTHER	állít
@@ -54521,7 +54521,7 @@ megtanulok	20	VERB	megtanul
 megtanultuk	20	VERB	megtanul
 mellénk	20	OTHER
 miattad	20	OTHER
-mondhatnék	20	VERB	mondhat
+mondhatnék	20	VERB	mond
 mosnom	20	VERB	mos
 nyalni	20	VERB	nyal
 nyúlok	20	VERB	nyúlik
@@ -55412,7 +55412,7 @@ laszlo	19	OTHER
 rangadón	19	OTHER
 kegyelemben	19	NOUN,OTHER	kegyelem
 guggenheim	19	OTHER
-vehetik	19	OTHER	vehet
+vehetik	19	OTHER	vesz
 felbukkanása	19	OTHER
 élőhelyet	19	OTHER
 cukornád	19	NOUN,OTHER
@@ -55974,7 +55974,7 @@ fjodorovics	19	OTHER
 ásványvíz	19	NOUN,OTHER
 madden	19	OTHER
 usher	19	OTHER
-vehessen	19	OTHER	vehet
+vehessen	19	OTHER	vesz
 kentaur	19	NOUN,OTHER
 összetartozás	19	NOUN,OTHER
 sokféleképpen	19	OTHER
@@ -56679,7 +56679,7 @@ stadtbahn	19	OTHER
 túlsúlyos	19	ADJECTIVE
 gladys	19	OTHER
 bizottságát	19	NOUN,OTHER	bizottsága
-előzni	19	OTHER
+előzni	19	OTHER	előz
 énekelve	19	OTHER
 világliga	19	OTHER
 geronimo	19	OTHER
@@ -56865,7 +56865,7 @@ visszatérek	19	OTHER	visszatér
 fejünk	19	NOUN,OTHER
 finomak	19	ADJECTIVE	finom
 lakókocsi	19	NOUN,OTHER
-adnunk	19	OTHER
+adnunk	19	OTHER	ad
 szőnyegre	19	NOUN,OTHER	szőnyeg
 adtál	19	OTHER	ad
 napjaim	19	OTHER
@@ -56877,12 +56877,12 @@ büfében	19	NOUN,OTHER	büfé
 ilyent	19	OTHER
 közénk	19	OTHER
 csókolom	19	OTHER	csókol
-mondanunk	19	OTHER
+mondanunk	19	OTHER	mond
 hívj	19	OTHER
 viccesebb	19	ADJECTIVE	vicces
 megold	19	VERB
 tapasztaltam	19	OTHER	tapasztal
-mennünk	19	OTHER
+mennünk	19	OTHER	megy
 hozzászólásokat	19	NOUN,OTHER	hozzászólás
 fájni	19	OTHER	fáj
 lépjünk	19	OTHER	lép
@@ -61663,7 +61663,7 @@ duci	18	NOUN,ADJECTIVE
 édesebb	18	ADJECTIVE	édes
 előzőek	18	ADJECTIVE	előző
 ünnepel	18	VERB
-mehettek	18	OTHER	mehet
+mehettek	18	OTHER	megy
 jókedvű	18	ADJECTIVE
 kósza	18	OTHER
 mesében	18	NOUN,OTHER	mese
@@ -61728,13 +61728,13 @@ köv	18	OTHER
 erkélyen	18	NOUN,OTHER	erkély
 adalékanyagok	18	OTHER
 ddd	18	OTHER
-adhatjuk	18	OTHER	adhat
+adhatjuk	18	OTHER	ad
 egészségesnek	18	ADJECTIVE	egészséges
 takarít	18	VERB
 közölje	18	OTHER	közöl
 türelmesen	18	ADJECTIVE	türelmes
 túllépni	18	OTHER	túllép
-történjék	18	OTHER	történik
+történjék	18	OTHER
 rengetegszer	18	OTHER
 örökkön	18	OTHER
 könnyűnek	18	ADJECTIVE	könnyű
@@ -61768,7 +61768,7 @@ beválik	18	VERB
 megoldódik	18	VERB
 megkért	18	OTHER	megkér
 panaszkodni	18	OTHER	panaszkodik
-félék	18	OTHER
+félék	18	OTHER	fél
 várhat	18	OTHER
 kiabált	18	OTHER	kiabál
 tálat	18	NOUN,OTHER	tál
@@ -66896,7 +66896,7 @@ tudományterület	17	OTHER
 okinava	17	OTHER
 másokban	17	ADJECTIVE	más
 szándékával	17	NOUN,OTHER	szándéka
-menniük	17	OTHER
+menniük	17	OTHER	megy
 lehulló	17	OTHER
 nist	17	OTHER
 regényekben	17	NOUN,OTHER	regény
@@ -67268,7 +67268,7 @@ bajos	17	ADJECTIVE
 erősít	17	VERB
 kicsinyes	17	OTHER
 lépet	17	NOUN,OTHER	lép
-tudniuk	17	OTHER
+tudniuk	17	OTHER	tud
 percről	17	NOUN,OTHER	perc
 megtölteni	17	OTHER	megtölt
 medencéből	17	NOUN,OTHER	medence
@@ -71373,7 +71373,7 @@ altípus	16	OTHER
 rene	16	OTHER
 janice	16	OTHER
 képeiből	16	NOUN,OTHER	kép
-rendelkezni	16	OTHER
+rendelkezni	16	OTHER	rendelkezik
 sávszélesség	16	NOUN,OTHER
 járatos	16	OTHER
 zsurzs	16	OTHER
@@ -73581,7 +73581,7 @@ fölöttébb	16	OTHER
 köszön	16	VERB
 többel	16	NOUN,ADJECTIVE	több
 pénznek	16	NOUN,OTHER	pénz
-folyni	16	OTHER
+folyni	16	OTHER	folyik
 kisgyerekek	16	NOUN,OTHER	kisgyerek
 hype	16	OTHER
 kiszállni	16	OTHER	kiszáll
@@ -73683,7 +73683,7 @@ megkérni	16	OTHER	megkér
 bután	16	NOUN,ADJECTIVE
 küldés	16	NOUN,OTHER
 hírnek	16	NOUN,OTHER	hír
-megtörténjen	16	OTHER	megtörténik
+megtörténjen	16	OTHER
 skizofrénia	16	OTHER
 látszódjon	16	OTHER
 férni	16	OTHER	fér
@@ -80621,7 +80621,7 @@ tarthatta	15	OTHER	tarthat
 kása	15	NOUN,OTHER
 saría	15	OTHER
 önjelölt	15	OTHER
-jellemezni	15	OTHER
+jellemezni	15	OTHER	jellemez
 helyzethez	15	NOUN,OTHER	helyzet
 indulatok	15	NOUN,OTHER	indulat
 filantrópok	15	NOUN,ADJECTIVE	filantróp
@@ -81122,7 +81122,7 @@ verduni	15	OTHER
 átlaggal	15	NOUN,OTHER	átlag
 júniusára	15	NOUN,OTHER	június
 sissi	15	OTHER
-használhattak	15	OTHER	használhat
+használhattak	15	OTHER	használ
 vihette	15	OTHER	visz
 kamarának	15	NOUN,OTHER	kamara
 szervezve	15	OTHER
@@ -82108,7 +82108,7 @@ kiveszik	15	OTHER	kivesz
 befogni	15	OTHER	befog
 thc	15	OTHER
 védenek	15	OTHER	véd
-játsszunk	15	OTHER
+játsszunk	15	OTHER	játszik
 kimennek	15	OTHER	kimegy
 megünnepelni	15	OTHER
 juve	15	OTHER
@@ -82255,7 +82255,7 @@ közhely	15	NOUN,OTHER
 ismernünk	15	OTHER	ismer
 mondanánk	15	OTHER	mond
 rendezvénnyel	15	NOUN,OTHER	rendezvény
-használnunk	15	OTHER
+használnunk	15	OTHER	használ
 építsünk	15	OTHER	épít
 megcsalt	15	OTHER	megcsal
 holmit	15	NOUN,OTHER	holmi
@@ -82289,7 +82289,7 @@ essék	15	OTHER
 tálcán	15	NOUN,OTHER	tálca
 nadrágok	15	NOUN,OTHER	nadrág
 verekedett	15	OTHER	verekszik
-féljetek	15	OTHER
+féljetek	15	OTHER	fél
 marketinges	15	OTHER
 centivel	15	OTHER
 észben	15	NOUN,OTHER	ész
@@ -86957,7 +86957,7 @@ nizza	14	OTHER
 helyőrséget	14	OTHER
 királyságon	14	NOUN,OTHER	királyság
 fonogram	14	OTHER
-dolgozhatott	14	OTHER	dolgozhat
+dolgozhatott	14	OTHER	dolgozik
 franck	14	OTHER
 napvilág	14	NOUN,OTHER
 népújság	14	OTHER
@@ -87080,7 +87080,7 @@ quijote	14	OTHER
 nemhez	14	NOUN,OTHER	nem
 barset	14	OTHER
 tizedjegyzék	14	OTHER
-játszhattak	14	OTHER	játszhat
+játszhattak	14	OTHER	játszik
 szokolay	14	OTHER
 művészetében	14	OTHER
 williamson	14	OTHER
@@ -87088,7 +87088,7 @@ mich	14	OTHER
 népszerűséget	14	NOUN,OTHER	népszerűség
 társadalma	14	OTHER
 összefolyásánál	14	OTHER
-használhatták	14	OTHER	használhat
+használhatták	14	OTHER	használ
 const	14	OTHER
 tükrözte	14	OTHER	tükröz
 szabadságharcos	14	NOUN,OTHER
@@ -89054,7 +89054,7 @@ vajai	14	OTHER
 észak-olaszországban	14	OTHER
 trapani	14	OTHER
 nyilvántartó	14	OTHER	nyilvántart
-sikerültek	14	OTHER	sikerül
+sikerültek	14	OTHER
 nyughatatlan	14	OTHER
 zentralfriedhofban	14	OTHER
 eteti	14	OTHER	etet
@@ -90094,7 +90094,7 @@ engedélyeket	14	NOUN,OTHER	engedély
 ábrázolást	14	NOUN,OTHER	ábrázolás
 flea	14	OTHER
 lövik	14	OTHER	lő
-mondhatta	14	OTHER	mondhat
+mondhatta	14	OTHER	mond
 létet	14	NOUN,OTHER	lét
 színéről	14	NOUN,OTHER	színe
 jászság	14	OTHER
@@ -90144,7 +90144,7 @@ kérdéseinek	14	NOUN,OTHER	kérdés
 mercator	14	OTHER
 openoffice	14	OTHER
 látást	14	NOUN,OTHER	látás
-használjanak	14	OTHER
+használjanak	14	OTHER	használ
 palócok	14	OTHER
 salo	14	OTHER
 kéthavonta	14	OTHER
@@ -91143,14 +91143,14 @@ calidris	14	OTHER
 nsb	14	OTHER
 térképlapon	14	OTHER
 damn	14	OTHER
-használhatunk	14	OTHER	használhat
+használhatunk	14	OTHER	használ
 szén-monoxid	14	NOUN,OTHER
 segédeszköz	14	NOUN,OTHER
 spektruma	14	OTHER
 közérthető	14	ADJECTIVE
 dél-vietnámi	14	OTHER
 ohridi	14	OTHER
-kapcsolódni	14	OTHER
+kapcsolódni	14	OTHER	kapcsolódik
 egan	14	OTHER
 felfedezései	14	OTHER
 lencsés	14	OTHER
@@ -91204,7 +91204,7 @@ verh	14	OTHER
 sampson	14	OTHER
 kiszámítására	14	OTHER
 telepítésű	14	OTHER
-használhassák	14	OTHER	használhat
+használhassák	14	OTHER	használ
 nagyságrenddel	14	NOUN,OTHER	nagyságrend
 mercurius	14	OTHER
 ralibajnokság	14	OTHER
@@ -91536,7 +91536,7 @@ dühöt	14	NOUN,OTHER	düh
 bébiszitter	14	NOUN,OTHER
 behúzott	14	OTHER	behúz
 bűnben	14	NOUN,OTHER	bűn
-beszélnie	14	OTHER
+beszélnie	14	OTHER	beszél
 megzavarni	14	OTHER
 amennyivel	14	OTHER
 ellenőrzésen	14	NOUN,OTHER	ellenőrzés
@@ -91811,7 +91811,7 @@ hölgyem	14	NOUN,OTHER
 hölgyeim	14	NOUN,OTHER
 biztosítjuk	14	OTHER	biztosít
 masszázst	14	NOUN,OTHER	masszázs
-beszélnünk	14	OTHER
+beszélnünk	14	OTHER	beszél
 hitem	14	OTHER
 pultnál	14	NOUN,OTHER	pult
 bármiről	14	OTHER
@@ -91851,7 +91851,7 @@ tapasztalataim	14	OTHER
 barátaimmal	14	NOUN,OTHER	barátaim
 találkozzunk	14	OTHER	találkozik
 részünk	14	NOUN,OTHER	rész
-segítsek	14	OTHER
+segítsek	14	OTHER	segít
 idegesíteni	14	OTHER	idegesít
 szememben	14	NOUN,OTHER	szemem
 társam	14	OTHER
@@ -99783,7 +99783,7 @@ melrose	13	OTHER
 mánfai	13	OTHER
 pátkai	13	OTHER
 prix-n	13	OTHER
-játszhatta	13	OTHER
+játszhatta	13	OTHER	játszik
 pontificalis	13	OTHER
 eredés	13	OTHER
 dsa	13	OTHER
@@ -101891,7 +101891,7 @@ dá	13	OTHER
 hagyná	13	OTHER	hagy
 nőjön	13	OTHER	nő
 néki	13	OTHER
-használná	13	OTHER
+használná	13	OTHER	használ
 eligazítást	13	OTHER
 szerencsének	13	NOUN,OTHER	szerencse
 kimondhatatlan	13	ADJECTIVE
@@ -101971,7 +101971,7 @@ jelszavát	13	NOUN,OTHER	jelszava
 szaladni	13	OTHER	szalad
 mivé	13	NOUN,OTHER	mi
 fagylaltot	13	NOUN,OTHER	fagylalt
-csinálnia	13	OTHER
+csinálnia	13	OTHER	csinál
 kinézett	13	OTHER	kinéz
 hálószobába	13	NOUN,OTHER	hálószoba
 shiro	13	OTHER
@@ -102050,7 +102050,7 @@ húsvétra	13	NOUN,OTHER	húsvét
 gépkezelő	13	OTHER
 hagyhatjuk	13	OTHER	hagy
 szószt	13	NOUN,OTHER	szósz
-dolgozzunk	13	OTHER
+dolgozzunk	13	OTHER	dolgozik
 poént	13	NOUN,OTHER	poén
 kövessük	13	OTHER	követ
 válogatottunk	13	OTHER
@@ -102086,7 +102086,7 @@ kérnék	13	OTHER	kér
 jelentjük	13	OTHER	jelent
 bárkire	13	OTHER
 ízlik	13	VERB
-ellened	13	OTHER
+ellened	13	OTHER	ellik
 kommentet	13	NOUN,OTHER	komment
 neem	13	OTHER
 öntől	13	OTHER
@@ -105912,7 +105912,7 @@ kormányfők	12	NOUN,OTHER	kormányfő
 oktatásával	12	NOUN,OTHER	oktatás
 oltáriszentség	12	OTHER
 gyűjtésével	12	OTHER
-használandó	12	OTHER
+használandó	12	OTHER	használ
 innes	12	OTHER
 összehasonlításban	12	NOUN,OTHER	összehasonlítás
 hegyi-karabah	12	OTHER
@@ -106425,7 +106425,7 @@ egyesítéséből	12	OTHER
 közszemlére	12	OTHER
 törekedve	12	OTHER
 bibliafordítás	12	OTHER
-használnia	12	OTHER
+használnia	12	OTHER	használ
 kárókatona	12	NOUN,OTHER
 ellentmondásosak	12	ADJECTIVE	ellentmondásos
 transzport	12	OTHER
@@ -107959,7 +107959,7 @@ igénylik	12	OTHER	igényel
 következményeképpen	12	OTHER
 récék	12	NOUN,OTHER	réce
 karakterként	12	NOUN,OTHER	karakter
-tartalmazni	12	OTHER
+tartalmazni	12	OTHER	tartalmaz
 keletkezésű	12	OTHER
 fellépésével	12	OTHER
 közösségként	12	NOUN,OTHER	közösség
@@ -108785,7 +108785,7 @@ egyenesre	12	NOUN,ADJECTIVE	egyenes
 védőoltások	12	NOUN,OTHER	védőoltás
 adana	12	OTHER
 industrie	12	OTHER
-dolgozhasson	12	OTHER	dolgozhat
+dolgozhasson	12	OTHER	dolgoz
 súlyosbodott	12	OTHER	súlyosbodik
 betegségének	12	NOUN,OTHER	betegsége
 chic	12	OTHER
@@ -109029,7 +109029,7 @@ elismertséget	12	OTHER
 helyiségekben	12	NOUN,OTHER	helyiség
 zongoristaként	12	NOUN,OTHER	zongorista
 bánffyhunyad	12	OTHER
-adhatták	12	OTHER	adhat
+adhatták	12	OTHER	ad
 opengl	12	OTHER
 méltányos	12	ADJECTIVE
 fegyverzetű	12	OTHER
@@ -109563,9 +109563,9 @@ ilyenekkel	12	OTHER
 pirítós	12	NOUN,OTHER
 valamitől	12	OTHER
 nyújtsa	12	OTHER
-mondá	12	OTHER
+mondá	12	OTHER	mond
 szexis	12	ADJECTIVE
-mondhatják	12	OTHER	mondhat
+mondhatják	12	OTHER	mond
 szívedet	12	NOUN,OTHER	szíved
 vérnyomása	12	OTHER
 megvásárolhatóak	12	ADJECTIVE	megvásárolható
@@ -109584,7 +109584,7 @@ gázos	12	OTHER
 alkotunk	12	OTHER	alkot
 világunkat	12	NOUN,OTHER	világ
 választok	12	OTHER	választ
-nézheti	12	OTHER	nézhet
+nézheti	12	OTHER	néz
 istened	12	NOUN,OTHER	isten
 ilyesmivel	12	OTHER
 szerzünk	12	OTHER	szerez
@@ -109620,7 +109620,7 @@ körülnézni	12	OTHER	körülnéz
 nagyanyám	12	NOUN,OTHER
 vizsgaidőszak	12	OTHER
 jellemes	12	ADJECTIVE
-mondhatok	12	OTHER	mondhat
+mondhatok	12	OTHER	mond
 magadból	12	OTHER
 rájövünk	12	OTHER	rájön
 aye	12	OTHER
@@ -117161,7 +117161,7 @@ fiola	11	OTHER
 kovácsi	11	OTHER
 fizetség	11	NOUN,OTHER
 kitörtek	11	OTHER	kitör
-játszaniuk	11	OTHER
+játszaniuk	11	OTHER	játszik
 kriptát	11	NOUN,OTHER	kripta
 archeologick	11	OTHER
 integritás	11	NOUN,OTHER
@@ -117206,7 +117206,7 @@ dagogik	11	OTHER
 alapkövet	11	OTHER
 keretezi	11	OTHER
 tetejének	11	NOUN,OTHER	teteje
-dolgozniuk	11	OTHER
+dolgozniuk	11	OTHER	dolgozik
 egyengette	11	OTHER
 szakvizsga	11	OTHER
 szmiszlov	11	OTHER
@@ -117628,9 +117628,9 @@ gisz	11	NOUN,OTHER
 mutatna	11	OTHER	mutat
 csinálva	11	OTHER
 barion	11	OTHER
-tudhatják	11	OTHER	tudhat
+tudhatják	11	OTHER	tud
 mentség	11	NOUN,OTHER
-beszélje	11	OTHER
+beszélje	11	OTHER	beszél
 érezné	11	OTHER	érez
 kezünkbe	11	NOUN,OTHER	kezünk
 töröljük	11	OTHER	töröl
@@ -117703,7 +117703,7 @@ csajozós	11	OTHER
 vigyázzunk	11	OTHER	vigyáz
 lehetőségeink	11	OTHER
 érjünk	11	OTHER	ér
-néznünk	11	OTHER
+néznünk	11	OTHER	néz
 szívünket	11	NOUN,OTHER	szívünk
 vinnék	11	OTHER	visz
 barátomat	11	NOUN,OTHER	barátom
@@ -117729,7 +117729,7 @@ albérletet	11	NOUN,OTHER	albérlet
 egyetértünk	11	OTHER	egyetért
 jutsz	11	OTHER	jut
 mosd	11	OTHER
-segíthetünk	11	OTHER	segíthet
+segíthetünk	11	OTHER	segít
 látnom	11	OTHER
 csodásan	11	OTHER
 valakin	11	OTHER
@@ -121354,7 +121354,7 @@ kriptográfia	10	NOUN,OTHER
 elindításában	10	OTHER
 elfoglaltságai	10	OTHER
 viselkedtek	10	OTHER	viselkedik
-mondotta	10	OTHER
+mondotta	10	OTHER	mond
 bohócok	10	NOUN,OTHER	bohóc
 wyler	10	OTHER
 tanulmányutakat	10	OTHER
@@ -121501,7 +121501,7 @@ színjátszást	10	OTHER
 chasing	10	OTHER
 bethany	10	OTHER
 kijáratot	10	NOUN,OTHER	kijárat
-csináljanak	10	OTHER
+csináljanak	10	OTHER	csinál
 balatonfenyves	10	PROPER_NOUN
 összehasonlították	10	OTHER	összehasonlít
 kétcsatornás	10	OTHER
@@ -123490,7 +123490,7 @@ freunde	10	OTHER
 harmincnégy	10	OTHER
 káposztát	10	NOUN,OTHER	káposzta
 gaznavidák	10	OTHER
-nézniük	10	OTHER
+nézniük	10	OTHER	néz
 szárát	10	OTHER
 dougie	10	OTHER
 pálfai	10	OTHER
@@ -125088,7 +125088,7 @@ hirado	10	OTHER
 amx	10	OTHER
 ügyvédjelölt	10	OTHER
 kártevői	10	OTHER
-segítenie	10	OTHER
+segítenie	10	OTHER	segít
 sopot	10	OTHER
 dátumokat	10	NOUN,OTHER	dátum
 dandártábornokká	10	OTHER
@@ -125631,7 +125631,7 @@ zsidókra	10	NOUN,ADJECTIVE	zsidó
 érzékel	10	VERB
 heide	10	OTHER
 termeket	10	NOUN,OTHER	terem
-adhatta	10	OTHER	adhat
+adhatta	10	OTHER	ad
 textiltervező	10	OTHER
 tisztelegtek	10	OTHER	tiszteleg
 sétányt	10	NOUN,OTHER	sétány
@@ -126656,19 +126656,19 @@ gondban	10	NOUN,OTHER	gond
 merj	10	OTHER
 epret	10	NOUN,OTHER	eper
 átutalás	10	OTHER
-következni	10	OTHER
+következni	10	OTHER	következik
 ebédem	10	OTHER
 bűzt	10	NOUN,OTHER	bűz
 képünk	10	OTHER
 keddtől	10	NOUN,OTHER	kedd
 kihűl	10	OTHER
 szerezzük	10	OTHER	szerez
-nézhetjük	10	OTHER	nézhet
+nézhetjük	10	OTHER	néz
 burgonyás	10	OTHER
 értelmesebb	10	ADJECTIVE	értelmes
 fránya	10	OTHER
 selfie	10	OTHER
-mondhatunk	10	OTHER	mondhat
+mondhatunk	10	OTHER	mond
 akaratod	10	OTHER
 csavarhúzó	10	NOUN,OTHER
 remegett	10	OTHER	remeg
@@ -131836,7 +131836,7 @@ antropozófiai	9	OTHER
 kormányzóságának	9	OTHER
 portyázók	9	OTHER
 döntetlenül	9	ADJECTIVE	döntetlen
-játszhasson	9	OTHER	játszhat
+játszhasson	9	OTHER	játszik
 kvádok	9	OTHER
 horvát-szlavón	9	OTHER
 ostromra	9	NOUN,OTHER	ostrom
@@ -132798,7 +132798,7 @@ megszemélyesítő	9	OTHER
 segédkeztek	9	OTHER
 passzívan	9	OTHER
 összeolvadtak	9	OTHER
-adhattak	9	OTHER	adhat
+adhattak	9	OTHER	ad
 áramlásának	9	OTHER
 jordáky	9	OTHER
 visszaszerzését	9	OTHER
@@ -133544,7 +133544,7 @@ languedoc	9	OTHER
 mouvement	9	OTHER
 donoso	9	OTHER
 psziché	9	OTHER
-tanulhasson	9	OTHER	tanulhat
+tanulhasson	9	OTHER	tanul
 izomerje	9	OTHER
 rendeleteknek	9	NOUN,OTHER	rendelet
 basszusgitárt	9	NOUN,OTHER	basszusgitár
@@ -134150,7 +134150,7 @@ kölcsönöztek	9	OTHER	kölcsönöz
 turnhout	9	OTHER
 flughafen	9	OTHER
 tűrt	9	OTHER	tűr
-tanulhattak	9	OTHER	tanulhat
+tanulhattak	9	OTHER	tanul
 versenyszámokban	9	OTHER
 óriás-műlesiklás	9	OTHER
 admirálisa	9	OTHER
@@ -136806,7 +136806,7 @@ filmszereplők	9	OTHER
 megadására	9	NOUN,OTHER	megadása
 paradoxonok	9	NOUN,OTHER	paradoxon
 felvásárolták	9	OTHER
-kaphatták	9	OTHER	kaphat
+kaphatták	9	OTHER	kap
 határainkon	9	OTHER
 bűnösöket	9	NOUN,OTHER	bűnös
 hardverek	9	NOUN,OTHER	hardver
@@ -137246,7 +137246,7 @@ nagyapjától	9	OTHER
 indukcióval	9	NOUN,OTHER	indukció
 csodálattal	9	NOUN,OTHER	csodálat
 apropóján	9	OTHER
-tanuljanak	9	OTHER
+tanuljanak	9	OTHER	tanul
 káposztás	9	OTHER
 csernák	9	OTHER
 kitöréséhez	9	OTHER
@@ -137626,7 +137626,7 @@ maréknyi	9	OTHER
 cem	9	OTHER
 zanzibári	9	OTHER
 meggyőzés	9	OTHER
-segíthetik	9	OTHER	segíthet
+segíthetik	9	OTHER	segít
 sumerek	9	OTHER
 temetések	9	NOUN,OTHER	temetés
 magor	9	PROPER_NOUN
@@ -138087,7 +138087,7 @@ győződjön	9	OTHER
 felismertem	9	OTHER	felismer
 bizton	9	OTHER
 bármiben	9	OTHER
-mondjunk	9	OTHER
+mondjunk	9	OTHER	mond
 magunktól	9	NOUN,OTHER	magunk
 gépünk	9	OTHER
 fordítsuk	9	OTHER	fordít
@@ -143646,7 +143646,7 @@ megírásakor	8	OTHER
 kísérti	8	OTHER	kísért
 jelzőket	8	NOUN,ADJECTIVE	jelző
 bányaváros	8	OTHER
-mondjanak	8	OTHER
+mondjanak	8	OTHER	mond
 esküvőkön	8	NOUN,OTHER	esküvő
 kohut	8	OTHER
 lelkiismeretesen	8	ADJECTIVE	lelkiismeretes
@@ -144562,7 +144562,7 @@ asphalt	8	OTHER
 népekhez	8	NOUN,OTHER	nép
 rákényszerítette	8	OTHER
 viszonyra	8	NOUN,OTHER	viszony
-mondaniuk	8	OTHER
+mondaniuk	8	OTHER	mond
 istenségének	8	OTHER
 tuo	8	OTHER
 altera	8	OTHER
@@ -145108,7 +145108,7 @@ tulajdonosává	8	NOUN,OTHER	tulajdonosa
 házasságkötésük	8	OTHER
 harangi	8	OTHER
 probus	8	OTHER
-szabni	8	OTHER
+szabni	8	OTHER	szab
 töltésen	8	NOUN,OTHER	töltés
 összehangolni	8	OTHER
 benett	8	OTHER
@@ -145411,7 +145411,7 @@ alkalmazáson	8	OTHER
 zaklatással	8	OTHER
 ramóna	8	OTHER
 nobel-békedíjasok	8	OTHER
-hagyjanak	8	OTHER
+hagyjanak	8	OTHER	hagy
 összehasonlítását	8	OTHER
 suzi	8	OTHER
 társadalomból	8	NOUN,OTHER	társadalom
@@ -145823,7 +145823,7 @@ letöltötte	8	OTHER	letölt
 megismerik	8	OTHER	megismer
 kucska	8	OTHER
 seinen	8	OTHER
-játsszanak	8	OTHER
+játsszanak	8	OTHER	játszik
 szolgálattól	8	NOUN,OTHER	szolgálat
 lexikográfusok	8	OTHER
 dömsödi	8	OTHER
@@ -148684,7 +148684,7 @@ amazóniai	8	OTHER
 elpusztítsák	8	OTHER	elpusztít
 kötőszöveti	8	OTHER
 grammot	8	NOUN,OTHER	gramm
-hagyható	8	OTHER	hagyhat
+hagyható	8	OTHER	hagy
 bevallottan	8	OTHER
 anyanyelvükön	8	OTHER
 alapötletét	8	OTHER
@@ -148711,7 +148711,7 @@ kiemelkedőnek	8	ADJECTIVE	kiemelkedő
 seifert	8	OTHER
 diverzitás	8	OTHER
 jólétének	8	OTHER
-hallhatta	8	OTHER
+hallhatta	8	OTHER	hall
 vmije	8	OTHER
 clermont-ferrand	8	OTHER
 vonással	8	OTHER
@@ -150007,7 +150007,7 @@ szinkronizálás	8	OTHER
 izsóf	8	OTHER
 túlélik	8	OTHER	túlél
 kövület	8	OTHER
-hallhatunk	8	OTHER
+hallhatunk	8	OTHER	hall
 charlene	8	OTHER
 csodálja	8	OTHER	csodál
 karácson	8	OTHER
@@ -151167,7 +151167,7 @@ magreb	8	OTHER
 megsemmisítve	8	OTHER
 enyhék	8	ADJECTIVE	enyhe
 cserkeszek	8	OTHER
-fizessenek	8	OTHER
+fizessenek	8	OTHER	fizet
 elbeszélt	8	OTHER	elbeszél
 visszafordítható	8	OTHER
 mindhármat	8	OTHER	mindhárom
@@ -151829,7 +151829,7 @@ zéta-függvény	8	OTHER
 scotch	8	OTHER
 ebbu	8	OTHER
 kisstílű	8	OTHER
-hozhatott	8	OTHER	hozhat
+hozhatott	8	OTHER	hoz
 sinistra	8	OTHER
 ablakát	8	NOUN,OTHER	ablak
 elindítva	8	OTHER
@@ -152206,7 +152206,7 @@ tanuld	8	OTHER
 kütyü	8	NOUN,OTHER
 rúzst	8	NOUN,OTHER	rúzs
 futunk	8	OTHER	fut
-beszéljek	8	OTHER
+beszéljek	8	OTHER	beszél
 kezdésnek	8	OTHER
 kertem	8	NOUN,OTHER	kert
 számlája	8	NOUN,OTHER	számla
@@ -159894,7 +159894,7 @@ szávaszentdemeter	7	OTHER
 villákat	7	NOUN,OTHER	villa
 minőségével	7	NOUN,OTHER	minősége
 munkakört	7	NOUN,OTHER	munkakör
-hagyhatták	7	OTHER	hagyhat
+hagyhatták	7	OTHER	hagy
 hasznosság	7	OTHER
 gárdisták	7	OTHER
 kriminalisztika	7	OTHER
@@ -160955,7 +160955,7 @@ fejedelemségeket	7	OTHER
 küzdelmében	7	NOUN,OTHER	küzdelem
 rákóczit	7	OTHER
 hahner	7	OTHER
-eltérni	7	OTHER
+eltérni	7	OTHER	eltér
 lexikonának	7	OTHER
 hazájából	7	NOUN,OTHER	hazája
 inhomogén	7	OTHER
@@ -161286,7 +161286,7 @@ hosszú-hegy	7	OTHER
 inu	7	OTHER
 előcsarnokkal	7	OTHER
 élesek	7	ADJECTIVE	éles
-kaphasson	7	OTHER	kaphat
+kaphasson	7	OTHER	kap
 gemenci	7	OTHER
 vasesztergályos	7	OTHER
 neunkirchen	7	OTHER
@@ -162463,7 +162463,7 @@ hongroises	7	OTHER
 nyarát	7	NOUN,OTHER	nyara
 harmóniai	7	OTHER
 canzoni	7	OTHER
-mondó	7	OTHER
+mondó	7	OTHER	mond
 tunica	7	OTHER
 megemlékezése	7	OTHER
 jukebox	7	OTHER
@@ -163901,7 +163901,7 @@ kiderítsék	7	OTHER	kiderít
 megsemmisítse	7	OTHER
 sebét	7	NOUN,OTHER	seb
 sergej	7	OTHER
-temetni	7	OTHER
+temetni	7	OTHER	temet
 jövedelmük	7	OTHER
 szentségeket	7	NOUN,OTHER	szentség
 koordinátákkal	7	NOUN,OTHER	koordináta
@@ -164658,7 +164658,7 @@ horthy-rendszer	7	OTHER
 fúródott	7	OTHER
 mauzóleumok	7	NOUN,OTHER	mauzóleum
 utastájékoztatás	7	OTHER
-nyerniük	7	OTHER
+nyerniük	7	OTHER	nyer
 medius	7	OTHER
 rohannak	7	OTHER	rohan
 fényerő	7	NOUN,OTHER
@@ -164765,7 +164765,7 @@ bözsi	7	OTHER
 bokrokon	7	NOUN,OTHER	bokor
 hajógyárában	7	OTHER
 ston	7	OTHER
-keresniük	7	OTHER
+keresniük	7	OTHER	keres
 főtábláján	7	OTHER
 renovanda	7	OTHER
 city-hez	7	OTHER
@@ -168096,7 +168096,7 @@ hadával	7	NOUN,OTHER	had
 lázasan	7	OTHER
 kedvvel	7	NOUN,OTHER	kedv
 felsorolásában	7	OTHER
-választhatják	7	OTHER	választhat
+választhatják	7	OTHER	választ
 nasr	7	OTHER
 uzoni	7	OTHER
 versekbe	7	NOUN,OTHER	vers
@@ -175610,7 +175610,7 @@ megszabaduljanak	6	OTHER	megszabadul
 harántcsíkolt	6	OTHER
 csoportosított	6	OTHER	csoportosít
 kölcsönhatásokat	6	NOUN,OTHER	kölcsönhatás
-tudhatunk	6	OTHER	tudhat
+tudhatunk	6	OTHER	tud
 kísérletekhez	6	NOUN,OTHER	kísérlet
 szilárdtestfizikai	6	OTHER
 petraea	6	OTHER
@@ -175648,7 +175648,7 @@ bevásárlóközpontja	6	OTHER
 felosztási	6	OTHER
 uralmával	6	NOUN,OTHER	uralma
 trónhoz	6	NOUN,OTHER	trón
-mondhatott	6	OTHER	mondhat
+mondhatott	6	OTHER	mond
 igénybevételére	6	OTHER
 juttatásokat	6	NOUN,OTHER	juttatás
 kizárási	6	OTHER
@@ -175825,7 +175825,7 @@ irodalomszervező	6	OTHER
 bölcsészdiplomát	6	OTHER
 pincerendszer	6	OTHER
 undertaker	6	OTHER
-tudhatták	6	OTHER	tudhat
+tudhatták	6	OTHER	tud
 filmdíjat	6	OTHER
 lábadozó	6	OTHER	lábadozik
 visszalépni	6	OTHER	visszalép
@@ -177176,10 +177176,10 @@ dél-budai	6	OTHER
 keresésének	6	NOUN,OTHER	keresése
 félcsoport	6	OTHER
 megépítésében	6	OTHER
-juthasson	6	OTHER	juthat
+juthasson	6	OTHER	jut
 andai	6	OTHER
 felmondja	6	OTHER	felmond
-végezhetik	6	OTHER
+végezhetik	6	OTHER	végez
 gondi	6	OTHER
 hitigazságok	6	OTHER
 jogbölcseleti	6	OTHER
@@ -179805,7 +179805,7 @@ biztosítandó	6	OTHER	biztosít
 szervezkedésben	6	OTHER
 felkeresése	6	OTHER
 egyértelműnek	6	ADJECTIVE	egyértelmű
-felvehette	6	OTHER
+felvehette	6	OTHER	felvesz
 császárai	6	OTHER
 tanácskozott	6	OTHER	tanácskozik
 tarjáni	6	PROPER_NOUN
@@ -180376,7 +180376,7 @@ másolási	6	OTHER
 szférák	6	NOUN,OTHER	szféra
 nyolcmillió	6	OTHER
 kamija	6	OTHER
-választaniuk	6	OTHER
+választaniuk	6	OTHER	választ
 otthonokban	6	NOUN,OTHER	otthon
 mirandola	6	OTHER
 megszakítást	6	OTHER
@@ -180389,7 +180389,7 @@ földhasználat	6	OTHER
 megszűnéséről	6	NOUN,OTHER	megszűnése
 kecskerágó	6	OTHER
 aranyvessző	6	NOUN,OTHER
-kerülhessenek	6	OTHER	kerülhet
+kerülhessenek	6	OTHER	kerül
 szigetként	6	NOUN,OTHER	sziget
 fotógyűjtemény	6	OTHER
 űrhajóját	6	OTHER
@@ -181696,7 +181696,7 @@ megkíséreltek	6	OTHER
 deklarálták	6	OTHER
 guarda	6	OTHER
 barcelonához	6	PROPER_NOUN
-hagyhatják	6	OTHER	hagyhat
+hagyhatják	6	OTHER	hagy
 usa-n	6	OTHER
 windischgr	6	OTHER
 elutasítani	6	OTHER	elutasít
@@ -181781,7 +181781,7 @@ perugiai	6	OTHER
 tüzérségének	6	OTHER
 falfestményekkel	6	OTHER
 lehetős	6	OTHER
-kereshetnek	6	OTHER	kereshet
+kereshetnek	6	OTHER	keres
 rosztov-na-donu	6	OTHER
 sztropkó	6	OTHER
 ioannes	6	OTHER
@@ -182239,7 +182239,7 @@ ingi	6	OTHER
 villegas	6	OTHER
 svédországtól	6	OTHER
 kokárda	6	NOUN,OTHER
-választhatta	6	OTHER	választhat
+választhatta	6	OTHER	választ
 foganatosított	6	OTHER
 velencétől	6	OTHER
 váltogatta	6	OTHER
@@ -182611,7 +182611,7 @@ foglalkoztatást	6	NOUN,OTHER	foglalkoztatás
 konstitúciók	6	OTHER
 földszintje	6	OTHER
 átütési	6	OTHER
-nyerhetett	6	OTHER	nyerhet
+nyerhetett	6	OTHER	nyer
 anyagára	6	NOUN,OTHER	anyag
 sörház	6	OTHER
 cenzor	6	OTHER
@@ -183008,7 +183008,7 @@ deklarálja	6	OTHER
 kiterjessze	6	OTHER
 vallássá	6	NOUN,OTHER	vallás
 tíznél	6	OTHER	tíz
-tanulható	6	OTHER	tanulhat
+tanulható	6	OTHER	tanul
 középiskolásoknak	6	NOUN,OTHER	középiskolás
 fényévnyire	6	OTHER
 adatkezelési	6	OTHER
@@ -185017,7 +185017,7 @@ kamarát	6	NOUN,OTHER	kamara
 felvonulással	6	OTHER
 szerzőjével	6	NOUN,OTHER	szerzője
 aeterna	6	OTHER
-megoldó	6	OTHER
+megoldó	6	OTHER	megold
 kialakításuk	6	OTHER
 csatarepülőgép	6	OTHER
 tűzerővel	6	OTHER
@@ -185959,7 +185959,7 @@ tábornoktól	6	NOUN,OTHER	tábornok
 javításáért	6	NOUN,OTHER	javítása
 leközölte	6	OTHER
 dilemmák	6	OTHER
-felvehet	6	OTHER
+felvehet	6	OTHER	felvesz
 megbánást	6	NOUN,OTHER	megbánás
 enka	6	OTHER
 kimenetek	6	NOUN,OTHER	kimenet
@@ -186124,7 +186124,7 @@ walest	6	PROPER_NOUN
 kárpótolta	6	OTHER	kárpótol
 felrúgva	6	OTHER
 budapestinensis	6	OTHER
-kezelnie	6	OTHER
+kezelnie	6	OTHER	kezel
 bazilita	6	OTHER
 benavides	6	OTHER
 huszárhadnagy	6	OTHER
@@ -187798,7 +187798,7 @@ wyspia	6	OTHER
 italiane	6	OTHER
 hadseregük	6	OTHER
 divatmodell	6	OTHER
-kaphatjuk	6	OTHER	kaphat
+kaphatjuk	6	OTHER	kap
 szedres	6	OTHER
 felépíthető	6	OTHER	felépít
 kifejezhet	6	OTHER	kifejez
@@ -189377,7 +189377,7 @@ expendables	6	OTHER
 pompázik	6	OTHER
 alfajokat	6	OTHER
 hidegség	6	OTHER
-nyerhette	6	OTHER	nyerhet
+nyerhette	6	OTHER	nyer
 pitvaros	6	ADJECTIVE
 dúró	6	OTHER
 rata	6	OTHER
@@ -199144,7 +199144,7 @@ nagymesterének	5	OTHER
 szorulva	5	OTHER
 conradi	5	OTHER
 büntetőeljárásról	5	OTHER
-küldhettek	5	OTHER	küldhet
+küldhettek	5	OTHER	küld
 sérelmezte	5	OTHER
 seregből	5	NOUN,OTHER	sereg
 militare	5	OTHER
@@ -199728,7 +199728,7 @@ babice	5	OTHER
 halichoeres	5	OTHER
 csévi-szirtek	5	OTHER
 ljubija	5	OTHER
-változtathatja	5	OTHER	változtathat
+változtathatja	5	OTHER	változtat
 megfizetését	5	OTHER
 gyöngyhajú	5	OTHER
 igazodni	5	OTHER
@@ -201005,7 +201005,7 @@ zehn	5	OTHER
 pilze	5	OTHER
 meggyőződésre	5	NOUN,OTHER	meggyőződés
 kiheverni	5	OTHER
-megoldaniuk	5	OTHER
+megoldaniuk	5	OTHER	megold
 közlekedésről	5	NOUN,OTHER	közlekedés
 szakkört	5	NOUN,OTHER	szakkör
 szájer	5	OTHER
@@ -204399,7 +204399,7 @@ lukacs	5	OTHER
 agapét	5	OTHER
 jodl	5	OTHER
 hadseregparancsnok	5	OTHER
-választhatjuk	5	OTHER	választhat
+választhatjuk	5	OTHER	választ
 lekapcsolja	5	OTHER
 ráckevei-duna	5	OTHER
 lézert	5	NOUN,OTHER	lézer
@@ -204610,7 +204610,7 @@ bridger	5	OTHER
 állásokba	5	OTHER
 ravello	5	OTHER
 építőmunkás	5	OTHER
-vihették	5	OTHER	vihet
+vihették	5	OTHER	visz
 fűzfák	5	NOUN,OTHER	fűzfa
 duchovny	5	OTHER
 evanst	5	OTHER
@@ -204745,7 +204745,7 @@ kis-lengyelország	5	OTHER
 nosztalgiával	5	NOUN,OTHER	nosztalgia
 kineveztek	5	OTHER	kinevez
 zomba	5	OTHER
-építhettek	5	OTHER
+építhettek	5	OTHER	épít
 felhasználhatósága	5	OTHER
 népopera	5	OTHER
 újoncot	5	NOUN,OTHER	újonc
@@ -205270,7 +205270,7 @@ sokszínűségének	5	OTHER
 műemlékekben	5	NOUN,OTHER	műemlék
 bővülésével	5	OTHER
 felépítéssel	5	NOUN,OTHER	felépítés
-gondolhatunk	5	OTHER
+gondolhatunk	5	OTHER	gondol
 tudománytörténészek	5	OTHER
 élőkkel	5	NOUN,ADJECTIVE	élő
 készíthettek	5	OTHER	készít
@@ -205965,7 +205965,7 @@ miquel	5	OTHER
 sakkozói	5	OTHER
 mátraballa	5	PROPER_NOUN
 nagytálya	5	OTHER
-építhet	5	OTHER
+építhet	5	OTHER	épít
 összehasonlítási	5	OTHER
 titeli	5	OTHER
 bölcsészettudományok	5	OTHER
@@ -206818,7 +206818,7 @@ kényelmesebbé	5	OTHER	kényelmesebb
 biztosítóberendezések	5	OTHER
 felvetést	5	OTHER
 videójának	5	NOUN,OTHER	videó
-nyerje	5	OTHER
+nyerje	5	OTHER	nyer
 goya-díj	5	OTHER
 oneworld	5	OTHER
 válaszképpen	5	OTHER
@@ -207674,7 +207674,7 @@ chartája	5	OTHER
 sundown	5	OTHER
 gyermekvédő	5	OTHER
 logójának	5	OTHER
-küldendő	5	OTHER
+küldendő	5	OTHER	küld
 imádkozva	5	OTHER
 legel	5	VERB
 tengri	5	OTHER
@@ -209253,7 +209253,7 @@ logójában	5	OTHER
 elragadtatás	5	NOUN,OTHER
 hárfán	5	NOUN,OTHER	hárfa
 pihenéssel	5	NOUN,OTHER	pihenés
-tölthettek	5	OTHER	tölthet
+tölthettek	5	OTHER	tölt
 magyarokból	5	NOUN,ADJECTIVE	magyar
 schwendi	5	OTHER
 fejedelemséghez	5	OTHER
@@ -209297,7 +209297,7 @@ adelina	5	OTHER
 tatabányára	5	OTHER
 regen	5	OTHER
 okmányban	5	NOUN,OTHER	okmány
-kezelhetetlen	5	OTHER
+kezelhetetlen	5	OTHER	kezel
 hosszabbítják	5	OTHER	hosszabbít
 jószágvesztésre	5	OTHER
 külsejének	5	NOUN,OTHER	külseje
@@ -209418,7 +209418,7 @@ felvonót	5	NOUN,OTHER	felvonó
 sser	5	OTHER
 gyáni	5	OTHER
 szélpál	5	OTHER
-felveheti	5	OTHER
+felveheti	5	OTHER	felvesz
 tövek	5	NOUN,OTHER	tő
 betekintő	5	OTHER
 tényi	5	OTHER
@@ -210766,7 +210766,7 @@ költőtől	5	NOUN,VERB	költő
 fatalizmus	5	NOUN,OTHER
 cannavaro	5	OTHER
 philology	5	OTHER
-végezhettek	5	OTHER
+végezhettek	5	OTHER	végez
 melegedés	5	OTHER
 pfc	5	OTHER
 valga	5	OTHER
@@ -210788,7 +210788,7 @@ osat	5	OTHER
 szólaltat	5	VERB	szólal
 gondoskodjanak	5	OTHER	gondoskodik
 cukrászmester	5	OTHER
-tudhattak	5	OTHER	tudhat
+tudhattak	5	OTHER	tud
 népviseletek	5	OTHER
 rasa	5	OTHER
 fennsíkja	5	OTHER
@@ -210949,7 +210949,7 @@ styl	5	OTHER
 édesipari	5	OTHER
 főcímet	5	OTHER
 látványvilág	5	OTHER
-vinniük	5	OTHER
+vinniük	5	OTHER	visz
 rukn	5	OTHER
 voie	5	OTHER
 ülhet	5	OTHER
@@ -211025,7 +211025,7 @@ pinchas	5	OTHER
 tiszaug	5	OTHER
 lélekből	5	NOUN,OTHER	lélek
 lőszerből	5	NOUN,OTHER	lőszer
-felvenniük	5	OTHER
+felvenniük	5	OTHER	felvesz
 összeírt	5	OTHER
 elhagyhatja	5	OTHER	elhagy
 imaterem	5	OTHER
@@ -211962,7 +211962,7 @@ floridát	5	OTHER
 ellenségeként	5	OTHER
 zea	5	OTHER
 kürtművész	5	OTHER
-hozhattak	5	OTHER	hozhat
+hozhattak	5	OTHER	hoz
 irodalomtörténetben	5	NOUN,OTHER	irodalomtörténet
 gáborhoz	5	PROPER_NOUN
 pacha	5	OTHER
@@ -212973,7 +212973,7 @@ antianyag	5	OTHER
 bölcsességgel	5	NOUN,OTHER	bölcsesség
 utóvéd	5	OTHER
 szabadíts	5	OTHER
-megnézhető	5	OTHER	megnézhet
+megnézhető	5	OTHER	megnéz
 megtörő	5	OTHER
 tervrajz	5	NOUN,OTHER
 maxwell-egyenletek	5	OTHER
@@ -213711,7 +213711,7 @@ wasting	5	OTHER
 tiszadobi	5	OTHER
 brani	5	OTHER
 felkészítette	5	OTHER	felkészít
-maradhassanak	5	OTHER	maradhat
+maradhassanak	5	OTHER	marad
 plebanus	5	OTHER
 beállították	5	OTHER	beállít
 fúvókák	5	OTHER
@@ -214396,7 +214396,7 @@ gyomorba	5	NOUN,OTHER	gyomor
 izomba	5	NOUN,OTHER	izom
 marokkóból	5	OTHER
 megszervezve	5	OTHER
-tudhatnak	5	OTHER	tudhat
+tudhatnak	5	OTHER	tud
 élmezőnybe	5	OTHER
 linearis	5	OTHER
 atlanti-óceántól	5	OTHER
@@ -217030,7 +217030,7 @@ lemaradással	5	OTHER
 megfigyelésük	5	OTHER
 celsius-fokot	5	NOUN,OTHER	celsius-fok
 vastartalma	5	OTHER
-gondolhatott	5	OTHER
+gondolhatott	5	OTHER	gondol
 opkm	5	OTHER
 lacoste	5	OTHER
 inö	5	OTHER
@@ -217940,7 +217940,7 @@ merészkedett	5	OTHER
 emberségének	5	OTHER
 éneklési	5	OTHER
 nderbeu	5	OTHER
-tölthessen	5	OTHER	tölthet
+tölthessen	5	OTHER	tölt
 stubicai	5	OTHER
 főinkvizítor	5	OTHER
 philológiai	5	OTHER
@@ -218040,7 +218040,7 @@ jóllét	5	OTHER
 kamionnal	5	NOUN,OTHER	kamion
 kockával	5	NOUN,OTHER	kocka
 fényezés	5	OTHER
-énekelnie	5	OTHER
+énekelnie	5	OTHER	énekel
 vállalkozásait	5	OTHER
 könyvesboltot	5	NOUN,OTHER	könyvesbolt
 broome	5	OTHER
@@ -231658,9 +231658,9 @@ nagy-szamos	4	OTHER
 központjaiban	4	OTHER
 lekaszabolták	4	OTHER
 ügyünk	4	NOUN,OTHER	ügy
-juthassanak	4	OTHER	juthat
+juthassanak	4	OTHER	jut
 szilvesztert	4	NOUN,OTHER	szilveszter
-építhetnek	4	OTHER
+építhetnek	4	OTHER	épít
 kémnek	4	NOUN,OTHER	kém
 londonon	4	PROPER_NOUN
 élménynek	4	NOUN,OTHER	élmény
@@ -232103,7 +232103,7 @@ mellékvonalakon	4	OTHER
 mozinak	4	OTHER
 mohácstól	4	OTHER
 átölelő	4	OTHER
-hozhatta	4	OTHER	hozhat
+hozhatta	4	OTHER	hoz
 akkordot	4	NOUN,OTHER	akkord
 lucídio	4	OTHER
 mm-esre	4	OTHER
@@ -232385,7 +232385,7 @@ awards-díjat	4	OTHER
 vueltán	4	OTHER
 veda	4	OTHER
 lapac	4	OTHER
-énekeljenek	4	OTHER
+énekeljenek	4	OTHER	énekel
 benkhard	4	OTHER
 ciii	4	OTHER
 gleizes	4	OTHER
@@ -232771,7 +232771,7 @@ colfer	4	OTHER
 hanlon	4	OTHER
 iszthmoszi	4	OTHER
 elvvel	4	NOUN,OTHER	elv
-levelezni	4	OTHER
+levelezni	4	OTHER	levelez
 részletezve	4	OTHER
 kihalóban	4	OTHER
 netz	4	OTHER
@@ -234948,7 +234948,7 @@ birodalmukat	4	OTHER
 hűtlenséggel	4	NOUN,OTHER	hűtlenség
 csáthy	4	OTHER
 sturgeon	4	OTHER
-sírjatok	4	OTHER
+sírjatok	4	OTHER	sír
 keleti-tenger	4	OTHER
 szentjóbi	4	OTHER
 digby	4	OTHER
@@ -234969,7 +234969,7 @@ formáiról	4	NOUN,OTHER	forma
 hollandokkal	4	NOUN,ADJECTIVE	holland
 vírusa	4	OTHER
 plage	4	OTHER
-állíthatnak	4	OTHER	állíthat
+állíthatnak	4	OTHER	állít
 brixeni	4	OTHER
 dolgozókkal	4	NOUN,OTHER	dolgozó
 háromszéken	4	OTHER
@@ -236252,7 +236252,7 @@ játékstílus	4	OTHER
 hárítja	4	OTHER	hárít
 oton	4	OTHER
 antoniniana	4	OTHER
-javítson	4	OTHER
+javítson	4	OTHER	javít
 hadifogolytáborba	4	OTHER
 lábjegyzetek	4	NOUN,OTHER	lábjegyzet
 dinasztiáját	4	OTHER
@@ -236931,7 +236931,7 @@ salud	4	OTHER
 átjárhatóság	4	OTHER
 színterek	4	OTHER
 kistérséggel	4	NOUN,OTHER	kistérség
-érezhetik	4	OTHER	érezhet
+érezhetik	4	OTHER	érez
 csalódtak	4	OTHER	csalódik
 óvatlanul	4	OTHER
 elővételben	4	OTHER
@@ -238724,7 +238724,7 @@ antin	4	PROPER_NOUN
 vatel	4	OTHER
 étampes	4	OTHER
 mustelus	4	OTHER
-bizonyíthatott	4	OTHER
+bizonyíthatott	4	OTHER	bizonyít
 slágerével	4	OTHER
 gárdájának	4	OTHER
 motorkocsija	4	OTHER
@@ -239003,7 +239003,7 @@ atomtámadás	4	OTHER
 ökölvívója	4	OTHER
 emlékérmek	4	OTHER
 érvvel	4	NOUN,OTHER	érv
-állíthatunk	4	OTHER	állíthat
+állíthatunk	4	OTHER	állít
 munkaként	4	NOUN,OTHER	munka
 építkezve	4	OTHER
 szabályaira	4	NOUN,OTHER	szabályai
@@ -239397,7 +239397,7 @@ bohu	4	OTHER
 megelőzőleg	4	OTHER
 nagyberki	4	OTHER
 kitűntek	4	OTHER	kitűnik
-építeniük	4	OTHER
+építeniük	4	OTHER	épít
 nagyüzem	4	OTHER
 igás	4	OTHER
 haladniuk	4	OTHER
@@ -241108,7 +241108,7 @@ moskau	4	OTHER
 környékükön	4	OTHER
 beoson	4	OTHER
 lüdiai	4	OTHER
-állítaniuk	4	OTHER
+állítaniuk	4	OTHER	állít
 felvágta	4	OTHER
 össztermék	4	OTHER
 wiles	4	OTHER
@@ -241344,7 +241344,7 @@ koordinátákon	4	NOUN,OTHER	koordináta
 evakuálják	4	OTHER
 hebraista	4	OTHER
 szükségleteiket	4	OTHER
-sikerülhetett	4	OTHER	sikerül
+sikerülhetett	4	OTHER
 ferengik	4	OTHER
 lánchídon	4	NOUN,OTHER	lánchíd
 sodi	4	OTHER
@@ -241725,7 +241725,7 @@ töprengések	4	OTHER
 soldos	4	OTHER
 bizáncból	4	OTHER
 theophülaktosz	4	OTHER
-hozniuk	4	OTHER
+hozniuk	4	OTHER	hoz
 élelemért	4	NOUN,OTHER	élelem
 törcsvár	4	OTHER
 délutánig	4	NOUN,OTHER	délután
@@ -241823,7 +241823,7 @@ közforgalom	4	OTHER
 phu	4	OTHER
 tabloid	4	OTHER
 navahók	4	OTHER
-fogadniuk	4	OTHER
+fogadniuk	4	OTHER	fogad
 helyrehozták	4	OTHER
 bányászattörténeti	4	OTHER
 grafológia	4	NOUN,OTHER
@@ -244340,7 +244340,7 @@ fájlból	4	NOUN,OTHER	fájl
 texast	4	OTHER
 sterlinget	4	OTHER
 árfolyamának	4	OTHER
-vihettek	4	OTHER	vihet
+vihettek	4	OTHER	visz
 képkockák	4	NOUN,OTHER	képkocka
 martelli	4	OTHER
 exec	4	OTHER
@@ -245733,7 +245733,7 @@ aneszteziológiai	4	OTHER
 ml-es	4	OTHER
 felolvasószínház	4	OTHER
 összefoglalói	4	OTHER
-figyeljék	4	OTHER
+figyeljék	4	OTHER	figyel
 bolgárszeg	4	OTHER
 hsg	4	OTHER
 préposttá	4	OTHER
@@ -246048,7 +246048,7 @@ eltávolíthatók	4	OTHER
 amfoter	4	OTHER
 periódusokban	4	NOUN,OTHER	periódus
 lipóttal	4	OTHER
-állítandó	4	OTHER
+állítandó	4	OTHER	állít
 bananarama	4	OTHER
 csillagban	4	NOUN,OTHER	csillag
 elmesélve	4	OTHER
@@ -247118,7 +247118,7 @@ quaedam	4	OTHER
 sulle	4	OTHER
 kölcsei	4	OTHER
 alapterülettel	4	NOUN,OTHER	alapterület
-javíthatják	4	OTHER
+javíthatják	4	OTHER	javít
 gass	4	OTHER
 encsen	4	OTHER
 galériás	4	OTHER
@@ -248019,7 +248019,7 @@ sógunok	4	NOUN,OTHER	sógun
 juhász-nagy	4	OTHER
 adatstruktúrák	4	OTHER
 monitorozás	4	OTHER
-fogadhatott	4	OTHER	fogadhat
+fogadhatott	4	OTHER	fogad
 villanymozdony	4	OTHER
 szigorítása	4	OTHER
 kirobbanásának	4	OTHER
@@ -248490,7 +248490,7 @@ rikky	4	OTHER
 átengedése	4	OTHER
 diákönkormányzat	4	OTHER
 sáfrán	4	OTHER
-építhessenek	4	OTHER
+építhessenek	4	OTHER	épít
 jadviga	4	OTHER
 blankát	4	PROPER_NOUN
 hálaadást	4	NOUN,OTHER	hálaadás
@@ -248634,7 +248634,7 @@ talapzatának	4	OTHER
 felírás	4	OTHER
 közutat	4	OTHER
 főszerepével	4	OTHER
-debütálni	4	OTHER
+debütálni	4	OTHER	debütál
 zsebkendőt	4	NOUN,OTHER	zsebkendő
 elmondotta	4	OTHER
 bátrabban	4	OTHER	bátrabb
@@ -248948,7 +248948,7 @@ finomszesz	4	OTHER
 filc	4	NOUN,OTHER
 sajátosságaik	4	OTHER
 jelvényei	4	OTHER
-láthatni	4	OTHER
+láthatni	4	OTHER	láthat
 anoch	4	OTHER
 dejinách	4	OTHER
 mittleren	4	OTHER
@@ -249130,7 +249130,7 @@ germanistik	4	OTHER
 matthijs	4	OTHER
 kendője	4	OTHER
 kaffa	4	OTHER
-hozhatták	4	OTHER	hozhat
+hozhatták	4	OTHER	hoz
 dien	4	OTHER
 luna-program	4	OTHER
 párák	4	NOUN,OTHER	pára
@@ -249903,7 +249903,7 @@ mitológiájában	4	OTHER
 kedveltebb	4	ADJECTIVE	kedvelt
 szellemeit	4	NOUN,OTHER	szellem
 nyakörv	4	NOUN,OTHER
-vinné	4	OTHER
+vinné	4	OTHER	visz
 ősanya	4	OTHER
 oromo	4	OTHER
 columbine	4	OTHER
@@ -250125,7 +250125,7 @@ vitatni	4	OTHER	vitat
 bering-tenger	4	OTHER
 árusít	4	VERB
 éberséget	4	NOUN,OTHER	éberség
-tölteniük	4	OTHER
+tölteniük	4	OTHER	tölt
 ternyák	4	OTHER
 protokollon	4	NOUN,OTHER	protokoll
 kultikussá	4	OTHER
@@ -250324,7 +250324,7 @@ foglalatok	4	OTHER
 betöltenie	4	OTHER	betölt
 távlatban	4	NOUN,OTHER	távlat
 átcímkézett	4	OTHER
-húzódni	4	OTHER
+húzódni	4	OTHER	húzódik
 akvizíció	4	OTHER
 modulokkal	4	NOUN,OTHER	modul
 hőskorában	4	OTHER
@@ -251065,7 +251065,7 @@ boltívekkel	4	OTHER
 befejezvén	4	OTHER
 beismerni	4	OTHER	beismer
 alakváltozást	4	OTHER
-végezhették	4	OTHER
+végezhették	4	OTHER	végez
 látótávolságon	4	OTHER
 poieni	4	OTHER
 torzulás	4	OTHER
@@ -252627,7 +252627,7 @@ nitrit	4	NOUN,OTHER
 megnövekvő	4	OTHER
 isidoro	4	OTHER
 brummer	4	OTHER
-mondottak	4	OTHER
+mondottak	4	OTHER	mond
 pannonhalmára	4	OTHER
 bábáskodott	4	OTHER
 kialakításába	4	NOUN,OTHER	kialakítása
@@ -252831,13 +252831,13 @@ mónosbél	4	OTHER
 aldebrő	4	PROPER_NOUN
 tófalu	4	OTHER
 dízelmotorokat	4	NOUN,OTHER	dízelmotor
-léphessenek	4	OTHER	léphet
+léphessenek	4	OTHER	lép
 poklok	4	NOUN,OTHER	pokol
 ss-tiszt	4	OTHER
 drótot	4	NOUN,OTHER	drót
 pergament	4	NOUN,OTHER	pergamen
 hajórajjal	4	NOUN,OTHER	hajóraj
-dőlni	4	OTHER
+dőlni	4	OTHER	dől
 nevezhetnek	4	OTHER	nevez
 teardrops	4	OTHER
 chiaromontei	4	OTHER
@@ -254779,7 +254779,7 @@ moho	4	OTHER
 zenekarainak	4	NOUN,OTHER	zenekar
 megtévesztett	4	OTHER	megtéveszt
 waddington	4	OTHER
-végezhetünk	4	OTHER
+végezhetünk	4	OTHER	végez
 lábujja	4	OTHER
 livno	4	OTHER
 alapellátás	4	OTHER
@@ -255007,7 +255007,7 @@ epocha	4	OTHER
 ágyúkból	4	NOUN,OTHER	ágyú
 lövegeinek	4	OTHER
 elpusztításának	4	OTHER
-állíthatták	4	OTHER	állíthat
+állíthatták	4	OTHER	állít
 újhelyben	4	OTHER
 ismétlését	4	OTHER
 felrótta	4	OTHER
@@ -255451,7 +255451,7 @@ kollégájaként	4	OTHER
 játéknál	4	NOUN,OTHER	játék
 budva	4	OTHER
 izzók	4	NOUN,ADJECTIVE	izzó
-figyelniük	4	OTHER
+figyelniük	4	OTHER	figyel
 műsoridőben	4	OTHER
 változáshoz	4	NOUN,OTHER	változás
 ingens	4	OTHER
@@ -256095,7 +256095,7 @@ tanulásához	4	OTHER
 nemzetei	4	OTHER
 figyelemfelhívó	4	OTHER
 trénerek	4	NOUN,OTHER	tréner
-nyerheti	4	OTHER	nyerhet
+nyerheti	4	OTHER	nyer
 fenntarthatóbb	4	ADJECTIVE	fenntartható
 vecsernyés	4	OTHER
 prokuj	4	OTHER
@@ -256411,7 +256411,7 @@ sportágakat	4	NOUN,OTHER	sportág
 babérkoszorút	4	NOUN,OTHER	babérkoszorú
 kiosztottak	4	OTHER
 kultúrákból	4	NOUN,OTHER	kultúra
-választaná	4	OTHER
+választaná	4	OTHER	választ
 gerincvelőben	4	NOUN,OTHER	gerincvelő
 karaktereik	4	OTHER
 hírben	4	NOUN,OTHER	hír
@@ -256654,12 +256654,12 @@ recepciójának	4	OTHER
 mintákhoz	4	NOUN,OTHER	minta
 röplap	4	NOUN,OTHER
 nagykorúság	4	OTHER
-fogadhatnak	4	OTHER	fogadhat
+fogadhatnak	4	OTHER	fogad
 jegyzőkönyveinek	4	OTHER
 furioso	4	OTHER
 finck	4	OTHER
 cyprianus	4	OTHER
-fogadhatta	4	OTHER	fogadhat
+fogadhatta	4	OTHER	fogad
 pándorfalu	4	OTHER
 fülének	4	NOUN,OTHER	füle
 hatékonyságuk	4	OTHER
@@ -257192,7 +257192,7 @@ kalotaszentkirály	4	OTHER
 monstrum	4	OTHER
 őrhegy	4	OTHER
 raytheon	4	OTHER
-állíthattak	4	OTHER	állíthat
+állíthattak	4	OTHER	állít
 szállással	4	NOUN,OTHER	szállás
 kabinjába	4	OTHER
 behúzni	4	OTHER	behúz
@@ -275295,7 +275295,7 @@ nyelvezetének	3	OTHER
 hips	3	OTHER
 cellulózból	3	OTHER
 hatékonnyá	3	ADJECTIVE	hatékony
-folytatniuk	3	OTHER
+folytatniuk	3	OTHER	folytat
 noether	3	OTHER
 gyegtyarjov	3	OTHER
 newbery	3	OTHER
@@ -276054,7 +276054,7 @@ rehabilitálását	3	OTHER
 urálban	3	OTHER
 mazepin	3	OTHER
 visszavonulót	3	OTHER
-vásárolnia	3	OTHER
+vásárolnia	3	OTHER	vásárol
 juneau	3	OTHER
 rekonstruálják	3	OTHER	rekonstruál
 önértelmezését	3	OTHER
@@ -277323,7 +277323,7 @@ trethon	3	OTHER
 préseléssel	3	OTHER
 megunva	3	OTHER
 politeizmus	3	NOUN,OTHER
-gondolható	3	OTHER
+gondolható	3	OTHER	gondol
 neokonfucianizmus	3	OTHER
 szekularizmus	3	OTHER
 nyelvükre	3	NOUN,OTHER	nyelv
@@ -277588,7 +277588,7 @@ elfertőződött	3	OTHER
 szeletét	3	OTHER
 regénytrilógia	3	OTHER
 preyer	3	OTHER
-kötelezni	3	OTHER
+kötelezni	3	OTHER	kötelez
 beszűkültek	3	OTHER
 vadászrepülőgépeket	3	NOUN,OTHER	vadászrepülőgép
 elfordítható	3	OTHER
@@ -278450,7 +278450,7 @@ folklórból	3	NOUN,OTHER	folklór
 szászhermány	3	OTHER
 wochenblatt	3	OTHER
 biga	3	OTHER
-állíthatta	3	OTHER	állíthat
+állíthatta	3	OTHER	állít
 naplopó	3	NOUN,ADJECTIVE
 felgyűlt	3	OTHER
 legjelentősebbnek	3	OTHER	legjelentősebb
@@ -279764,7 +279764,7 @@ karinthy-gyűrűsök	3	OTHER
 ciklotron	3	OTHER
 pulmonaria	3	OTHER
 vadcseresznye	3	OTHER
-emelheti	3	OTHER
+emelheti	3	OTHER	emel
 társalkodóban	3	OTHER
 megnyissa	3	OTHER
 döblingi	3	OTHER
@@ -279973,7 +279973,7 @@ generációknak	3	NOUN,OTHER	generáció
 kontext	3	OTHER
 gyógyulnak	3	OTHER	gyógyul
 egyénekben	3	NOUN,OTHER	egyén
-választandó	3	OTHER
+választandó	3	OTHER	választ
 alkaloida	3	OTHER
 fentanil	3	OTHER
 idegengyűlölő	3	OTHER
@@ -280034,7 +280034,7 @@ komponensekre	3	NOUN,OTHER	komponens
 tízévente	3	OTHER
 tavainak	3	NOUN,OTHER	tó
 sealand	3	OTHER
-vállalhatnak	3	OTHER	vállalhat
+vállalhatnak	3	OTHER	vállal
 floating-point	3	OTHER
 nyakánál	3	NOUN,OTHER	nyaka
 alaktól	3	NOUN,OTHER	alak
@@ -280384,7 +280384,7 @@ kísérőzenéje	3	OTHER
 imslp	3	OTHER
 gumiabroncsokat	3	OTHER
 wulff	3	OTHER
-kiemelkedni	3	OTHER
+kiemelkedni	3	OTHER	kiemelkedik
 veszteglő	3	OTHER
 életjáradék	3	OTHER
 terézzel	3	OTHER
@@ -281073,7 +281073,7 @@ rakpartot	3	NOUN,OTHER	rakpart
 szigethi	3	OTHER
 cicely	3	OTHER
 reaktiválták	3	OTHER
-elfogadnia	3	OTHER
+elfogadnia	3	OTHER	elfogad
 versfordításai	3	OTHER
 iesus	3	OTHER
 galileában	3	OTHER
@@ -282039,7 +282039,7 @@ szedésének	3	OTHER
 legmegfelelőbbnek	3	OTHER
 kiáltva	3	OTHER
 hajított	3	OTHER	hajít
-cseréljenek	3	OTHER
+cseréljenek	3	OTHER	cserél
 hőstettei	3	OTHER
 távolinak	3	ADJECTIVE	távoli
 októl	3	NOUN,OTHER	ok
@@ -282237,7 +282237,7 @@ fizikust	3	NOUN,OTHER	fizikus
 recollections	3	OTHER
 észszerűtlen	3	ADJECTIVE
 vesi	3	OTHER
-gondolnia	3	OTHER
+gondolnia	3	OTHER	gondol
 hunyadi-család	3	OTHER
 sebestyént	3	OTHER
 tarthasson	3	OTHER	tarthat
@@ -282334,7 +282334,7 @@ viszonyítják	3	OTHER
 megengedhetetlen	3	OTHER	megenged
 alkalmazásukat	3	OTHER
 hűtőszekrényben	3	NOUN,OTHER	hűtőszekrény
-előfordulni	3	OTHER
+előfordulni	3	OTHER	előfordul
 vegetációt	3	NOUN,OTHER	vegetáció
 főszereplőjévé	3	OTHER
 frankofónia	3	OTHER
@@ -283675,7 +283675,7 @@ egyedszámát	3	OTHER
 hódfarkú	3	OTHER
 városnegyedben	3	NOUN,OTHER	városnegyed
 prodigal	3	OTHER
-emelhették	3	OTHER
+emelhették	3	OTHER	emel
 zebu	3	OTHER
 magasvasút	3	OTHER
 relikviát	3	NOUN,OTHER	relikvia
@@ -285072,7 +285072,7 @@ gyengédség	3	NOUN,OTHER
 számlálása	3	OTHER
 ünnepnapján	3	OTHER
 ciklusai	3	OTHER
-tölthették	3	OTHER	tölthet
+tölthették	3	OTHER	tölt
 hajnalodik	3	VERB
 etetett	3	OTHER	etet
 gépíró	3	OTHER
@@ -285200,7 +285200,7 @@ berlinnel	3	PROPER_NOUN
 maurois	3	OTHER
 alánokat	3	OTHER
 guidónak	3	OTHER
-fogadhatja	3	OTHER	fogadhat
+fogadhatja	3	OTHER	fogad
 családalapítás	3	NOUN,OTHER
 iránymutatása	3	OTHER
 pénzromlás	3	OTHER
@@ -287111,7 +287111,7 @@ lapkák	3	NOUN,OTHER	lapka
 kohászatban	3	NOUN,OTHER	kohászat
 newtont	3	OTHER
 térítésmentes	3	ADJECTIVE
-küldhető	3	OTHER	küldhet
+küldhető	3	OTHER	küld
 népképviselet	3	OTHER
 dél-nyugati	3	OTHER
 külkereskedelme	3	OTHER
@@ -287686,7 +287686,7 @@ szvorényi	3	OTHER
 tatát	3	NOUN,OTHER	tata
 garázdálkodtak	3	OTHER
 főszerkesztőjével	3	NOUN,OTHER	főszerkesztője
-emeljen	3	OTHER
+emeljen	3	OTHER	emel
 tüdőbaja	3	OTHER
 díszsírhelyen	3	OTHER
 árulóvá	3	NOUN,OTHER	áruló
@@ -287715,7 +287715,7 @@ mezőtől	3	NOUN,OTHER	mező
 szén-monoxidot	3	NOUN,OTHER	szén-monoxid
 alcl	3	OTHER
 állkapoccsal	3	NOUN,OTHER	állkapocs
-folytathattak	3	OTHER
+folytathattak	3	OTHER	folytat
 alváltozat	3	OTHER
 fajtacsoport	3	OTHER
 telefonszámok	3	NOUN,OTHER	telefonszám
@@ -287739,7 +287739,7 @@ mitotikus	3	OTHER
 hajadonként	3	NOUN,OTHER	hajadon
 hadjáratokkal	3	NOUN,OTHER	hadjárat
 megvallotta	3	OTHER
-cserélnie	3	OTHER
+cserélnie	3	OTHER	cserél
 játszhassanak	3	OTHER	játszhat
 louis-philippe	3	OTHER
 híosz	3	OTHER
@@ -287865,7 +287865,7 @@ biehn	3	OTHER
 boggs	3	OTHER
 sarasate	3	OTHER
 focija	3	OTHER
-vásárolhatunk	3	OTHER	vásárolhat
+vásárolhatunk	3	OTHER	vásárol
 loti	3	OTHER
 tantervben	3	NOUN,OTHER	tanterv
 kijavítottak	3	OTHER	kijavít
@@ -288018,7 +288018,7 @@ bortermelők	3	OTHER
 vereségnek	3	NOUN,OTHER	vereség
 munkarend	3	OTHER
 észak-angliában	3	OTHER
-ismerhetett	3	OTHER	ismerhet
+ismerhetett	3	OTHER	ismer
 börtöneiben	3	OTHER
 ritmika	3	OTHER
 esm	3	OTHER
@@ -288245,7 +288245,7 @@ bégnek	3	NOUN,OTHER	bég
 környéknek	3	NOUN,OTHER	környék
 peregi	3	OTHER
 bische	3	OTHER
-mérgezni	3	OTHER
+mérgezni	3	OTHER	mérgez
 kereskedelmére	3	NOUN,OTHER	kereskedelem
 györgy-szobor	3	OTHER
 humane	3	OTHER
@@ -288551,7 +288551,7 @@ konyhaművészete	3	OTHER
 krásná	3	OTHER
 cseresznyét	3	NOUN,OTHER	cseresznye
 druce	3	OTHER
-javítania	3	OTHER
+javítania	3	OTHER	javít
 időkeret	3	OTHER
 holloman	3	OTHER
 megkönnyebbült	3	OTHER	megkönnyebbül
@@ -289165,7 +289165,7 @@ kaptárba	3	NOUN,OTHER	kaptár
 kompokat	3	NOUN,OTHER	komp
 eleganciával	3	NOUN,OTHER	elegancia
 vámpírokról	3	NOUN,OTHER	vámpír
-kísérteni	3	OTHER
+kísérteni	3	OTHER	kísért
 nabú-naid	3	OTHER
 spéciale	3	OTHER
 shp	3	OTHER
@@ -289349,7 +289349,7 @@ george-nak	3	OTHER
 sportrekordok	3	OTHER
 kérdezgeti	3	OTHER
 fribourgi	3	OTHER
-lenyűgözni	3	OTHER
+lenyűgözni	3	OTHER	lenyűgöz
 melanoleucus	3	OTHER
 figli	3	OTHER
 belsőtér	3	OTHER
@@ -290329,7 +290329,7 @@ kizárással	3	NOUN,OTHER	kizárás
 törvényhozással	3	NOUN,OTHER	törvényhozás
 onyega-tó	3	OTHER
 elrendelésével	3	OTHER
-építhetett	3	OTHER
+építhetett	3	OTHER	épít
 iphone-ra	3	NOUN,OTHER	iphone
 folyamatossá	3	ADJECTIVE	folyamatos
 édesvizekben	3	NOUN,OTHER	édesvíz
@@ -290804,7 +290804,7 @@ felszolgálni	3	OTHER
 leválasztó	3	OTHER
 hamarjában	3	OTHER
 munkaszervezés	3	OTHER
-elmondhatta	3	OTHER
+elmondhatta	3	OTHER	elmond
 megtestesített	3	OTHER	megtestesít
 előzményként	3	NOUN,OTHER	előzmény
 összegezték	3	OTHER	összegez
@@ -291185,7 +291185,7 @@ hazanéző	3	OTHER
 szülőföldjükre	3	OTHER
 uhrin	3	OTHER
 életbeli	3	OTHER
-elmehet	3	OTHER
+elmehet	3	OTHER	elmegy
 megmászták	3	OTHER
 bútorzatát	3	OTHER
 mm-ről	3	OTHER
@@ -291193,7 +291193,7 @@ pilisszentkereszten	3	OTHER
 tigriseket	3	NOUN,OTHER	tigris
 mindanaói	3	OTHER
 falvát	3	OTHER
-megismerhessék	3	OTHER
+megismerhessék	3	OTHER	megismer
 elmélyítését	3	OTHER
 adóznak	3	OTHER	adózik
 idejükben	3	NOUN,OTHER	idő
@@ -292427,7 +292427,7 @@ kislemezeik	3	OTHER
 nehézségekről	3	NOUN,OTHER	nehézség
 melegítették	3	OTHER	melegít
 borgnine	3	OTHER
-énekeljünk	3	OTHER
+énekeljünk	3	OTHER	énekel
 wikipédisták	3	OTHER
 lézerfény	3	OTHER
 atommodell	3	NOUN,OTHER
@@ -292912,7 +292912,7 @@ bardóczy	3	OTHER
 gyorsulással	3	NOUN,OTHER	gyorsulás
 soksejtű	3	OTHER
 profitál	3	VERB
-elkerülheti	3	OTHER
+elkerülheti	3	OTHER	elkerül
 klímájának	3	OTHER
 bonyolódtak	3	OTHER
 saks	3	OTHER
@@ -294700,7 +294700,7 @@ tűzgyújtó	3	OTHER
 gbs	3	OTHER
 graecii	3	OTHER
 andersonnak	3	OTHER
-táncoljon	3	OTHER
+táncoljon	3	OTHER	táncol
 polá	3	OTHER
 plumb	3	OTHER
 mózessel	3	OTHER
@@ -294820,7 +294820,7 @@ bangkokba	3	PROPER_NOUN
 ókubo	3	OTHER
 nikkei	3	OTHER
 congregationis	3	OTHER
-megtenné	3	OTHER
+megtenné	3	OTHER	megtesz
 assertiones	3	OTHER
 övért	3	NOUN,OTHER	öv
 hóstátiak	3	OTHER
@@ -295459,7 +295459,7 @@ meghozatalához	3	OTHER
 hagyatkoznak	3	OTHER	hagyatkozik
 szüzességet	3	NOUN,OTHER	szüzesség
 gyilkolják	3	OTHER	gyilkol
-eldönthetetlen	3	OTHER
+eldönthetetlen	3	OTHER	eldönt
 helyesség	3	NOUN,OTHER
 leírási	3	OTHER
 palatalizált	3	OTHER
@@ -295811,7 +295811,7 @@ pártról	3	NOUN,OTHER	párt
 valószínűsített	3	OTHER
 állományalkotó	3	OTHER
 olimpico	3	OTHER
-változtathatják	3	OTHER	változtathat
+változtathatják	3	OTHER	változtat
 anetta	3	OTHER
 győrvár	3	OTHER
 egyenletesebben	3	OTHER	egyenletesebb
@@ -296170,7 +296170,7 @@ pénzügyekkel	3	NOUN,OTHER	pénzügy
 vegan	3	OTHER
 anglikánok	3	NOUN,ADJECTIVE	anglikán
 börtönét	3	OTHER
-vihesse	3	OTHER	vihet
+vihesse	3	OTHER	visz
 ikertestvérek	3	OTHER
 beteljesítette	3	OTHER
 fedelű	3	ADJECTIVE
@@ -296656,7 +296656,7 @@ társulatokkal	3	NOUN,OTHER	társulat
 egytekercses	3	OTHER
 kapacitásával	3	NOUN,OTHER	kapacitása
 gördül	3	OTHER
-állíthatott	3	OTHER	állíthat
+állíthatott	3	OTHER	állít
 kabinajtó	3	OTHER
 kutatóút	3	OTHER
 minuteman	3	OTHER
@@ -296685,7 +296685,7 @@ hibájára	3	NOUN,OTHER	hiba
 gyümölcsfákat	3	NOUN,OTHER	gyümölcsfa
 collinsnak	3	OTHER
 tesztelve	3	OTHER
-elviselő	3	OTHER
+elviselő	3	OTHER	elvisel
 pozícióján	3	NOUN,OTHER	pozíció
 letartóztatásáról	3	OTHER
 produkciójával	3	OTHER
@@ -298138,7 +298138,7 @@ talajfelszín	3	OTHER
 globex	3	OTHER
 reaves	3	OTHER
 kisgépek	3	OTHER
-kereshetjük	3	OTHER	kereshet
+kereshetjük	3	OTHER	keres
 wikibooks	3	OTHER
 keresletnek	3	NOUN,OTHER	kereslet
 barbarians	3	OTHER
@@ -298768,7 +298768,7 @@ királylisták	3	OTHER
 egyiptomhoz	3	OTHER
 rokonértelmű	3	NOUN,OTHER
 megfojtatta	3	OTHER
-hívhatjuk	3	OTHER	hívhat
+hívhatjuk	3	OTHER	hív
 társadalomkritikát	3	OTHER
 veszteni	3	OTHER	veszt
 elérjen	3	OTHER
@@ -298838,7 +298838,7 @@ hupont	3	OTHER
 gyűrűit	3	OTHER
 támaszkodhat	3	OTHER	támaszkodik
 csoportosítási	3	OTHER
-vállalhatta	3	OTHER
+vállalhatta	3	OTHER	vállal
 primitívnek	3	ADJECTIVE	primitív
 forgatásokon	3	NOUN,OTHER	forgatás
 javaslatnak	3	NOUN,OTHER	javaslat
@@ -299662,7 +299662,7 @@ kisebbségvédelem	3	OTHER
 tűzföldi	3	OTHER
 nahuel	3	OTHER
 denaturált	3	OTHER
-változtatniuk	3	OTHER
+változtatniuk	3	OTHER	változtat
 diadalának	3	OTHER
 szisztémát	3	NOUN,OTHER	szisztéma
 patkányokkal	3	NOUN,OTHER	patkány
@@ -299835,7 +299835,7 @@ főpályaudvaron	3	OTHER
 garnitúra	3	OTHER
 polonica	3	OTHER
 berberis	3	OTHER
-énekelhetett	3	OTHER
+énekelhetett	3	OTHER	énekel
 tetteiket	3	NOUN,OTHER	tetteik
 borítókat	3	NOUN,OTHER	borító
 evőeszközök	3	NOUN,OTHER	evőeszköz
@@ -299886,7 +299886,7 @@ véleményeit	3	OTHER
 kastélykápolna	3	OTHER
 kórustag	3	OTHER
 orchids	3	OTHER
-felvehesse	3	OTHER
+felvehesse	3	OTHER	felvesz
 automobili	3	OTHER
 kiutasítását	3	OTHER
 carballo	3	OTHER
@@ -300205,7 +300205,7 @@ colonnák	3	OTHER
 üszög	3	OTHER
 hajókban	3	NOUN,OTHER	hajó
 selec	3	OTHER
-tölthesse	3	OTHER	tölthet
+tölthesse	3	OTHER	tölt
 eszerek	3	OTHER
 pains	3	OTHER
 galgócon	3	OTHER
@@ -301632,7 +301632,7 @@ hálózatára	3	NOUN,OTHER	hálózat
 eor	3	OTHER
 ror	3	OTHER
 dos-ra	3	OTHER
-válaszoljanak	3	OTHER
+válaszoljanak	3	OTHER	válaszol
 szervereit	3	OTHER
 szedést	3	OTHER
 automatizálható	3	OTHER	automatizál
@@ -302418,7 +302418,7 @@ hajómalom	3	OTHER
 curavit	3	OTHER
 rockoperában	3	OTHER
 ilirska	3	OTHER
-megtehetné	3	OTHER
+megtehetné	3	OTHER	megtesz
 dátumokkal	3	NOUN,OTHER	dátum
 elveszítése	3	OTHER
 ismételgetése	3	OTHER
@@ -302900,7 +302900,7 @@ xquery	3	OTHER
 munkacsoportnak	3	NOUN,OTHER	munkacsoport
 tanúságok	3	NOUN,OTHER	tanúság
 aktualisierte	3	OTHER
-fogadná	3	OTHER
+fogadná	3	OTHER	fogad
 tőkének	3	NOUN,OTHER	tőke
 triglicerid	3	OTHER
 síelt	3	OTHER	síel
@@ -303103,7 +303103,7 @@ cirkuszba	3	NOUN,OTHER	cirkusz
 démonokról	3	NOUN,OTHER	démon
 efezus	3	OTHER
 perdue	3	OTHER
-legyőzheti	3	OTHER
+legyőzheti	3	OTHER	legyőz
 megpillantott	3	OTHER	megpillant
 dö	3	OTHER
 vendégházat	3	OTHER
@@ -304894,7 +304894,7 @@ daud	3	OTHER
 régiséggyűjtő	3	OTHER
 adrianna	3	OTHER
 tsk	3	OTHER
-állítsunk	3	OTHER
+állítsunk	3	OTHER	állít
 középnemesi	3	OTHER
 latban	3	NOUN,OTHER	lat
 balthazár	3	OTHER
@@ -306399,7 +306399,7 @@ kander-ebb	3	OTHER
 hátraarc	3	OTHER
 filmezéshez	3	OTHER
 karrierről	3	NOUN,OTHER	karrier
-különbözni	3	OTHER
+különbözni	3	OTHER	különbözik
 napata	3	OTHER
 pókmajomfélék	3	OTHER
 növényfajokat	3	OTHER
@@ -307950,7 +307950,7 @@ csatáinak	3	OTHER
 versenynaptárában	3	OTHER
 rosszhiszemű	3	OTHER
 pidgin	3	OTHER
-cserélhetnek	3	OTHER
+cserélhetnek	3	OTHER	cserél
 nagyanyjánál	3	OTHER
 istván-filmek	3	OTHER
 lter	3	OTHER
@@ -308372,7 +308372,7 @@ megérkezzen	3	OTHER
 ágyasaitól	3	OTHER
 kelet-mediterrán	3	OTHER
 sajtóház	3	OTHER
-építhetünk	3	OTHER
+építhetünk	3	OTHER	épít
 szárakon	3	NOUN,OTHER	szár
 jutalmazva	3	OTHER
 kiutasítják	3	OTHER
@@ -308509,7 +308509,7 @@ fontosság	3	NOUN,OTHER
 háttérhez	3	NOUN,OTHER	háttér
 intorno	3	OTHER
 golyókkal	3	NOUN,OTHER	golyó
-érezhették	3	OTHER	érezhet
+érezhették	3	OTHER	érez
 szóródott	3	OTHER	szóródik
 szentről	3	NOUN,ADJECTIVE	szent
 technikatörténész	3	OTHER
@@ -309016,7 +309016,7 @@ utóvédet	3	OTHER
 uton	3	OTHER
 oldalit	3	ADJECTIVE	oldali
 elütnek	3	OTHER
-készíthessen	3	OTHER	készíthet
+készíthessen	3	OTHER	készít
 képtárának	3	OTHER
 gumiarábikum	3	OTHER
 rehák	3	OTHER
@@ -309522,7 +309522,7 @@ romterület	3	OTHER
 coronilla	3	OTHER
 hermanni	3	OTHER
 quinault	3	OTHER
-készíthették	3	OTHER	készíthet
+készíthették	3	OTHER	készít
 lemezkiadójuk	3	OTHER
 stílusokhoz	3	NOUN,OTHER	stílus
 repríz	3	OTHER
@@ -310099,7 +310099,7 @@ szemilineáris	3	OTHER
 pedy	3	OTHER
 eperfafélék	3	OTHER
 folyóiratról	3	NOUN,OTHER	folyóirat
-szántani	3	OTHER
+szántani	3	OTHER	szánt
 forgatókönyvhöz	3	NOUN,OTHER	forgatókönyv
 geógraphika	3	OTHER
 nikolay	3	OTHER
@@ -310962,7 +310962,7 @@ fizikára	3	NOUN,OTHER	fizika
 nemére	3	NOUN,OTHER	neme
 elnyerésekor	3	OTHER
 tanóra	3	NOUN,OTHER
-mondhatnak	3	OTHER	mondhat
+mondhatnak	3	OTHER	mond
 létről	3	NOUN,OTHER	lét
 megengedhetőnek	3	OTHER
 erdőknek	3	NOUN,OTHER	erdő
@@ -310979,7 +310979,7 @@ mintaszerűen	3	OTHER
 népirtó	3	OTHER
 hertzsprung	3	OTHER
 életkorával	3	OTHER
-legyőzhető	3	OTHER
+legyőzhető	3	OTHER	legyőz
 alamizsnás	3	OTHER
 kéziraton	3	NOUN,OTHER	kézirat
 megzenésítésére	3	OTHER
@@ -311174,7 +311174,7 @@ nilpotens	3	OTHER
 fogadtatta	3	OTHER
 kristályszerkezetű	3	OTHER
 bolygótól	3	NOUN,OTHER	bolygó
-gondoljanak	3	OTHER
+gondoljanak	3	OTHER	gondol
 kölcsönhatásából	3	OTHER
 földé	3	OTHER
 villámlások	3	OTHER
@@ -311215,7 +311215,7 @@ méretig	3	NOUN,OTHER	méret
 neutrino	3	OTHER
 programozóként	3	NOUN,OTHER	programozó
 fejlesztőkkel	3	NOUN,OTHER	fejlesztő
-létrehozniuk	3	OTHER
+létrehozniuk	3	OTHER	létrehoz
 variációszámítás	3	OTHER
 décse	3	OTHER
 beier	3	OTHER
@@ -311365,7 +311365,7 @@ kracht	3	OTHER
 sle	3	OTHER
 arenberg	3	OTHER
 tagfelvételi	3	OTHER
-vállalhattak	3	OTHER	vállalhat
+vállalhattak	3	OTHER	vállal
 miniszterelnökre	3	NOUN,OTHER	miniszterelnök
 brú	3	OTHER
 haggerty	3	OTHER
@@ -311739,7 +311739,7 @@ memphisbe	3	OTHER
 si-kaj	3	OTHER
 lepsényi	3	OTHER
 rokonszenveztek	3	OTHER
-hívhatta	3	OTHER	hívhat
+hívhatta	3	OTHER	hív
 üléseztek	3	OTHER	ülésezik
 asztrahányi	3	OTHER
 barents	3	OTHER
@@ -312236,7 +312236,7 @@ fieschi	3	OTHER
 elfoglalnak	3	OTHER	elfoglal
 kempes	3	OTHER
 elea	3	OTHER
-építheti	3	OTHER
+építheti	3	OTHER	épít
 alumíniumkohó	3	OTHER
 kinevette	3	OTHER
 abc-sorrendben	3	OTHER
@@ -312545,7 +312545,7 @@ dysplasia	3	OTHER
 beavatkozáson	3	NOUN,OTHER	beavatkozás
 lejtés	3	OTHER
 ajándék-barlang	3	OTHER
-változtassanak	3	OTHER
+változtassanak	3	OTHER	változtat
 mementóként	3	OTHER
 orologio	3	OTHER
 sardi	3	OTHER
@@ -312612,7 +312612,7 @@ alapjáratok	3	OTHER
 vtte	3	OTHER
 infekció	3	NOUN,OTHER
 endoszóma	3	OTHER
-vállalhatatlan	3	OTHER
+vállalhatatlan	3	OTHER	vállal
 kiadóján	3	NOUN,OTHER	kiadója
 műfajokból	3	NOUN,OTHER	műfaj
 épületszerkezetek	3	OTHER
@@ -313134,7 +313134,7 @@ alfaguara	3	OTHER
 megváltói	3	OTHER
 konstitúcióval	3	OTHER
 nézhetnek	3	OTHER	nézhet
-építhessen	3	OTHER
+építhessen	3	OTHER	épít
 solness	3	OTHER
 spirituálisan	3	OTHER
 szuhay-havas	3	OTHER
@@ -315296,13 +315296,13 @@ kevesebbe	3	OTHER	kevesebb
 byzantina	3	OTHER
 gajane	3	OTHER
 filmesítettek	3	OTHER
-érezhetjük	3	OTHER	érezhet
+érezhetjük	3	OTHER	érez
 dúlják	3	OTHER	dúl
 struccok	3	NOUN,OTHER	strucc
 rögzíthetők	3	OTHER
 adatfelvétel	3	OTHER
 megszületnek	3	OTHER	megszületik
-vihetik	3	OTHER	vihet
+vihetik	3	OTHER	visz
 südosteuropas	3	OTHER
 szereplőktől	3	NOUN,OTHER	szereplő
 tagintézményeként	3	OTHER
@@ -315377,7 +315377,7 @@ hadigazdaság	3	OTHER
 monográfusa	3	OTHER
 kommentárjaival	3	OTHER
 marxizmussal	3	NOUN,OTHER	marxizmus
-megváltoztatná	3	OTHER
+megváltoztatná	3	OTHER	megváltoztat
 mítoszokkal	3	NOUN,OTHER	mítosz
 busey	3	OTHER
 átjön	3	OTHER
@@ -315792,7 +315792,7 @@ beteggé	3	NOUN,ADJECTIVE	beteg
 raguzában	3	OTHER
 armia	3	OTHER
 galériái	3	OTHER
-ivád	3	OTHER
+ivád	3	OTHER	iszik
 zagyvaszántó	3	OTHER
 dokumentációjának	3	OTHER
 egyvonalban	3	OTHER
@@ -315993,7 +315993,7 @@ jangcén	3	OTHER
 nagyhegy	3	OTHER
 morfia	3	OTHER
 felhordott	3	OTHER
-borítani	3	OTHER
+borítani	3	OTHER	borít
 honvédzászlóaljhoz	3	OTHER
 club-ot	3	OTHER
 löwenburg	3	OTHER
@@ -316427,7 +316427,7 @@ vakokról	3	ADJECTIVE	vak
 philosophiques	3	OTHER
 fedotov	3	OTHER
 géppár	3	OTHER
-javítandó	3	OTHER
+javítandó	3	OTHER	javít
 árváknak	3	NOUN,ADJECTIVE	árva
 lenfilm	3	OTHER
 feltáráskor	3	OTHER
@@ -316931,7 +316931,7 @@ testüreg	3	OTHER
 megküzdöttek	3	OTHER
 loya	3	OTHER
 mosor	3	OTHER
-hívhatják	3	OTHER	hívhat
+hívhatják	3	OTHER	hív
 kortalan	3	OTHER
 úd	3	NOUN,OTHER
 toit	3	OTHER
@@ -317070,7 +317070,7 @@ jaffák	3	OTHER
 martin-in-the-fields	3	OTHER
 persicum	3	OTHER
 formosana	3	OTHER
-metszeni	3	OTHER
+metszeni	3	OTHER	metsz
 oszlopfőket	3	NOUN,OTHER	oszlopfő
 várakozók	3	OTHER
 carbonell	3	OTHER
@@ -318410,7 +318410,7 @@ gázóriás	3	OTHER
 méréseivel	3	OTHER
 szegecsek	3	NOUN,OTHER	szegecs
 barstow	3	OTHER
-állíthatják	3	OTHER	állíthat
+állíthatják	3	OTHER	állít
 rakétákhoz	3	NOUN,OTHER	rakéta
 nasa-val	3	OTHER
 műholdjai	3	OTHER
@@ -318958,7 +318958,7 @@ europaeum	3	OTHER
 reprodukálja	3	OTHER	reprodukál
 heuréka	3	OTHER
 lekapcsolta	3	OTHER
-megérték	3	OTHER	megér
+megérték	3	OTHER	megért
 tűzfegyverekkel	3	NOUN,OTHER	tűzfegyver
 adónemek	3	OTHER
 kunország	3	OTHER
@@ -319103,7 +319103,7 @@ afrikára	3	PROPER_NOUN
 kelet-poroszországba	3	OTHER
 átcsoportosította	3	OTHER
 kimozdítani	3	OTHER
-vásárolhatott	3	OTHER	vásárolhat
+vásárolhatott	3	OTHER	vásárol
 gyávasággal	3	NOUN,OTHER	gyávaság
 szerepkörrel	3	OTHER
 mustárgázt	3	NOUN,OTHER	mustárgáz
@@ -319998,7 +319998,7 @@ nahije	3	OTHER
 orosházára	3	OTHER
 magyarbánhegyes	3	PROPER_NOUN
 problémában	3	NOUN,OTHER	probléma
-felvehetnek	3	OTHER
+felvehetnek	3	OTHER	felvesz
 dunaszentgyörgy	3	OTHER
 lizénákkal	3	OTHER
 szakadékos	3	OTHER
@@ -320521,7 +320521,7 @@ zúduló	3	OTHER
 terah	3	OTHER
 háremének	3	OTHER
 lőrésszerű	3	OTHER
-szedjék	3	OTHER
+szedjék	3	OTHER	szed
 nidarosi	3	OTHER
 kis-kőháti-zsomboly	3	OTHER
 képződményeinek	3	OTHER
@@ -320690,7 +320690,7 @@ víztaposó	3	OTHER
 ikonjának	3	OTHER
 halasztva	3	OTHER
 bizonyíthatta	3	OTHER
-igyanak	3	OTHER
+igyanak	3	OTHER	iszik
 közelítési	3	OTHER
 megfeszítve	3	OTHER
 bielefeldi	3	OTHER
@@ -351874,7 +351874,7 @@ kitünteti	2	OTHER	kitüntet
 executor	2	OTHER
 galaxisba	2	NOUN,OTHER	galaxis
 klónozási	2	OTHER
-vadásza	2	OTHER
+vadásza	2	OTHER	vadászik
 bight	2	OTHER
 genial	2	OTHER
 nás	2	OTHER
@@ -351898,7 +351898,7 @@ szaisz	2	OTHER
 tompó	2	OTHER
 szereplőire	2	NOUN,OTHER	szereplő
 struktúrán	2	NOUN,OTHER	struktúra
-számolhatott	2	OTHER
+számolhatott	2	OTHER	számol
 karjaival	2	NOUN,OTHER	karjai
 felismervén	2	OTHER
 kihasználtak	2	OTHER	kihasznál
@@ -352891,7 +352891,7 @@ vasútmúzeum	2	OTHER
 agronómiai	2	OTHER
 jogosítványa	2	OTHER
 alhadnaggyá	2	OTHER
-elmennie	2	OTHER
+elmennie	2	OTHER	elmegy
 szétrobbant	2	OTHER
 visszafogottság	2	OTHER
 munkatársuk	2	OTHER
@@ -352932,7 +352932,7 @@ restaurátorként	2	NOUN,OTHER	restaurátor
 kispiac	2	OTHER
 pompeia	2	OTHER
 junio	2	OTHER
-élvezhetett	2	OTHER
+élvezhetett	2	OTHER	élvez
 bábjai	2	OTHER
 denevérekkel	2	NOUN,OTHER	denevér
 elkerül	2	VERB
@@ -353274,7 +353274,7 @@ lujzával	2	OTHER
 utójáték	2	NOUN,OTHER
 georgiába	2	PROPER_NOUN
 szénkészletek	2	OTHER
-értékelendő	2	OTHER
+értékelendő	2	OTHER	értékel
 előreugrik	2	OTHER
 statisztikáját	2	OTHER
 eibenschütz	2	OTHER
@@ -354541,7 +354541,7 @@ hercegovinaiak	2	OTHER
 goya-gála	2	OTHER
 trebava	2	OTHER
 meghalad	2	VERB
-emelhet	2	OTHER
+emelhet	2	OTHER	emel
 terjesztheti	2	OTHER	terjeszt
 betartandó	2	OTHER
 zpráva	2	OTHER
@@ -354611,7 +354611,7 @@ ordítani	2	OTHER	ordít
 orosz-francia	2	OTHER
 whit	2	OTHER
 célszerűség	2	NOUN,OTHER
-felvehetik	2	OTHER
+felvehetik	2	OTHER	felvesz
 framing	2	OTHER
 megszerkeszteni	2	OTHER
 eszközhasználat	2	OTHER
@@ -355002,7 +355002,7 @@ komolyzenészek	2	OTHER
 szerénynek	2	ADJECTIVE	szerény
 kánonját	2	OTHER
 szellemtől	2	NOUN,OTHER	szellem
-folytathatnak	2	OTHER
+folytathatnak	2	OTHER	folytat
 megnevezésének	2	OTHER
 afrobeat	2	OTHER
 ultimátumban	2	NOUN,OTHER	ultimátum
@@ -355424,7 +355424,7 @@ henson-conant	2	OTHER
 johannsen	2	OTHER
 álságos	2	OTHER
 bepanaszolta	2	OTHER
-kitűnni	2	OTHER
+kitűnni	2	OTHER	kitűnik
 harcához	2	NOUN,OTHER	harc
 nagybátyjára	2	OTHER
 rákosmezőn	2	OTHER
@@ -355781,7 +355781,7 @@ számláján	2	NOUN,OTHER	számla
 középkorkutató	2	OTHER
 újraépített	2	OTHER
 vincentius	2	OTHER
-vállalkozni	2	OTHER
+vállalkozni	2	OTHER	vállalkozik
 dél-oroszországi	2	OTHER
 szlovénokat	2	NOUN,ADJECTIVE	szlovén
 szériával	2	NOUN,OTHER	széria
@@ -356014,7 +356014,7 @@ halánték	2	NOUN,OTHER
 formáján	2	NOUN,OTHER	formája
 dest	2	OTHER
 népszerűséggel	2	NOUN,OTHER	népszerűség
-létrehozhatunk	2	OTHER
+létrehozhatunk	2	OTHER	létrehoz
 szervezetszabályozó	2	OTHER
 árusítására	2	OTHER
 jegyzékváltás	2	OTHER
@@ -356376,7 +356376,7 @@ modort	2	NOUN,OTHER	modor
 számtiszt	2	OTHER
 fezt	2	OTHER
 afrikának	2	PROPER_NOUN
-keresztelni	2	OTHER
+keresztelni	2	OTHER	keresztel
 hanva	2	OTHER
 velho	2	OTHER
 kapitányról	2	NOUN,OTHER	kapitány
@@ -356624,7 +356624,7 @@ szűrszabó	2	OTHER
 megfigyeléseiről	2	OTHER
 ízére	2	NOUN,OTHER	íze
 tisztességét	2	OTHER
-próbálhatták	2	OTHER
+próbálhatták	2	OTHER	próbál
 buka	2	OTHER	bukik
 székhelyével	2	NOUN,OTHER	székhelye
 megkínálja	2	OTHER
@@ -357151,7 +357151,7 @@ tavistock	2	OTHER
 amfetaminok	2	NOUN,OTHER	amfetamin
 pszichoanalízist	2	NOUN,OTHER	pszichoanalízis
 győzelméből	2	NOUN,OTHER	győzelme
-ismerhettek	2	OTHER	ismerhet
+ismerhettek	2	OTHER	ismer
 weeds	2	OTHER
 gerendavázas	2	OTHER
 al-mundir	2	OTHER
@@ -357913,7 +357913,7 @@ brücken	2	OTHER
 műhelyház	2	OTHER
 sagittarii	2	OTHER
 svevo	2	OTHER
-kommunikálhat	2	OTHER
+kommunikálhat	2	OTHER	kommunikál
 közúthálózati	2	OTHER
 józsai	2	OTHER
 swietelsky	2	OTHER
@@ -357944,7 +357944,7 @@ appomattox	2	OTHER
 fitzhugh	2	OTHER
 felpattan	2	OTHER
 variationen	2	OTHER
-vadászhatott	2	OTHER
+vadászhatott	2	OTHER	vadászik
 odasiet	2	OTHER
 blethyn	2	OTHER
 kártevőként	2	NOUN,ADJECTIVE	kártevő
@@ -358430,7 +358430,7 @@ bcb	2	OTHER
 köztiagy	2	OTHER
 hollókeselyű	2	OTHER
 liefde	2	OTHER
-vadásszanak	2	OTHER
+vadásszanak	2	OTHER	vadászik
 redukálódtak	2	OTHER
 delmar	2	OTHER
 osteochilus	2	OTHER
@@ -358773,7 +358773,7 @@ coelestium	2	OTHER
 mozgásainak	2	OTHER
 megfigyelésekhez	2	NOUN,OTHER	megfigyelés
 kompozíciójában	2	OTHER
-élvezhetnek	2	OTHER
+élvezhetnek	2	OTHER	élvez
 abbasz	2	OTHER
 osiris-századvég	2	OTHER
 angoltanárok	2	OTHER
@@ -359093,7 +359093,7 @@ sztratigráfia	2	OTHER
 rezonanciát	2	NOUN,OTHER	rezonancia
 elméletüket	2	OTHER
 észleléseket	2	OTHER
-vihetnek	2	OTHER	vihet
+vihetnek	2	OTHER	visz
 nemrelativisztikus	2	OTHER
 szlovákiára	2	OTHER
 mitsui	2	OTHER
@@ -359448,7 +359448,7 @@ gáznak	2	NOUN,OTHER	gáz
 ásványban	2	NOUN,OTHER	ásvány
 ligandumként	2	OTHER
 távközlésben	2	NOUN,OTHER	távközlés
-cserélhet	2	OTHER
+cserélhet	2	OTHER	cserél
 iarc	2	OTHER
 astm	2	OTHER
 műszó	2	OTHER
@@ -360803,7 +360803,7 @@ stanfordban	2	OTHER
 állkapcsának	2	OTHER
 tajvaniak	2	NOUN,ADJECTIVE	tajvani
 ingatlanokra	2	NOUN,ADJECTIVE	ingatlan
-folytatnák	2	OTHER
+folytatnák	2	OTHER	folytat
 bedegi	2	OTHER
 főispánnal	2	NOUN,OTHER	főispán
 makót	2	OTHER
@@ -360896,7 +360896,7 @@ meggátolva	2	OTHER
 fotóin	2	NOUN,OTHER	fotó
 holdjáróval	2	NOUN,OTHER	holdjáró
 holdsétán	2	OTHER
-koncentrálnia	2	OTHER
+koncentrálnia	2	OTHER	koncentrál
 time-life	2	OTHER
 telepítéseket	2	NOUN,OTHER	telepítés
 presbitériuma	2	OTHER
@@ -361332,7 +361332,7 @@ nagyhatalmakat	2	NOUN,OTHER	nagyhatalom
 likvidálták	2	OTHER	likvidál
 irodalompolitikai	2	OTHER
 gitározást	2	OTHER
-tisztázó	2	OTHER
+tisztázó	2	OTHER	tisztáz
 kedvencnek	2	NOUN,ADJECTIVE	kedvenc
 baritone	2	OTHER
 bissonette	2	OTHER
@@ -361347,7 +361347,7 @@ viscum	2	OTHER
 pietri	2	OTHER
 christianisme	2	OTHER
 mokk	2	OTHER
-gondolkodnia	2	OTHER
+gondolkodnia	2	OTHER	gondolkodik
 hitvédő	2	OTHER
 megbecsülésének	2	OTHER
 scriptek	2	NOUN,OTHER	script
@@ -362140,7 +362140,7 @@ dzsindzsa	2	OTHER
 doman	2	OTHER
 elmenjenek	2	OTHER	elmegy
 taszári	2	OTHER
-rakó	2	OTHER
+rakó	2	OTHER	rak
 labridae	2	OTHER
 tanti	2	OTHER
 linnet	2	OTHER
@@ -362333,7 +362333,7 @@ brive-la-gaillarde	2	OTHER
 wallacea	2	OTHER
 eltorzította	2	OTHER
 kényszermunkásokat	2	OTHER
-szavazniuk	2	OTHER
+szavazniuk	2	OTHER	szavaz
 carlt	2	OTHER
 trinli	2	OTHER
 bezerédj-díj	2	OTHER
@@ -363240,7 +363240,7 @@ zeolit	2	OTHER
 átlagához	2	OTHER
 dobostorta	2	NOUN,OTHER
 fraenkel	2	OTHER
-megtanulandó	2	OTHER
+megtanulandó	2	OTHER	megtanul
 elkülönítésében	2	OTHER
 fraktálgeometria	2	OTHER
 megmunkálását	2	OTHER
@@ -363380,7 +363380,7 @@ elkövetőnek	2	NOUN,OTHER	elkövető
 felróható	2	OTHER
 perbeli	2	OTHER
 szolgáltassa	2	OTHER
-megismerhesse	2	OTHER
+megismerhesse	2	OTHER	megismer
 átalakulásnak	2	OTHER
 modernizálódott	2	OTHER
 túltett	2	OTHER
@@ -364033,7 +364033,7 @@ gobolinux	2	OTHER
 csí	2	OTHER
 kompkikötőtől	2	OTHER
 fesztávú	2	OTHER
-menthette	2	OTHER
+menthette	2	OTHER	ment
 ellenőrzőpontok	2	OTHER
 tizenéveseknek	2	NOUN,ADJECTIVE	tizenéves
 skerletz	2	OTHER
@@ -364250,7 +364250,7 @@ szándékozók	2	OTHER
 ismeretre	2	NOUN,OTHER	ismeret
 megoldásoktól	2	NOUN,OTHER	megoldás
 perelni	2	OTHER	perel
-késni	2	OTHER
+késni	2	OTHER	késik
 randet	2	OTHER
 disney-nek	2	OTHER
 bizánchoz	2	OTHER
@@ -364282,7 +364282,7 @@ várományosai	2	OTHER
 elzavarták	2	OTHER	elzavar
 híresztelte	2	OTHER	híresztel
 fűszere	2	OTHER
-megszerezhették	2	OTHER
+megszerezhették	2	OTHER	megszerez
 dél-mezopotámiai	2	OTHER
 szembetűnőbb	2	ADJECTIVE	szembetűnő
 levélzet	2	OTHER
@@ -364652,7 +364652,7 @@ erdőőr	2	NOUN,OTHER
 döf	2	VERB
 panev	2	OTHER
 taifa	2	OTHER
-engedniük	2	OTHER
+engedniük	2	OTHER	enged
 értelmiségiekből	2	ADJECTIVE	értelmiségi
 generales	2	OTHER
 gonzáles	2	OTHER
@@ -364693,7 +364693,7 @@ megindítják	2	OTHER	megindít
 bo-katan	2	OTHER
 főterére	2	NOUN,OTHER	főtere
 fivért	2	NOUN,OTHER	fivér
-megtudnia	2	OTHER
+megtudnia	2	OTHER	megtud
 mentenek	2	OTHER	ment
 veris	2	OTHER
 felháborítja	2	OTHER	felháborít
@@ -364850,7 +364850,7 @@ orczy-kastély	2	OTHER
 általánosítását	2	OTHER
 habilitációt	2	OTHER
 vallásszabadsági	2	OTHER
-nevezhetik	2	OTHER
+nevezhetik	2	OTHER	nevez
 gondolatolvasó	2	OTHER
 sizuka	2	OTHER
 ludowe	2	OTHER
@@ -365189,7 +365189,7 @@ jánk	2	OTHER
 tépni	2	OTHER	tép
 vádakról	2	NOUN,OTHER	vád
 erődítményre	2	NOUN,OTHER	erődítmény
-megvásárló	2	OTHER
+megvásárló	2	OTHER	megvásárol
 találmányainak	2	NOUN,OTHER	találmányai
 nyársas	2	OTHER
 fűrészmalmok	2	NOUN,OTHER	fűrészmalom
@@ -365426,7 +365426,7 @@ bizonyítván	2	OTHER
 ispánként	2	NOUN,OTHER	ispán
 filmszínházat	2	NOUN,OTHER	filmszínház
 homlokzatait	2	OTHER
-képzeljünk	2	OTHER
+képzeljünk	2	OTHER	képzel
 asba	2	OTHER
 szállodához	2	NOUN,OTHER	szálloda
 oravicabányától	2	OTHER
@@ -365656,7 +365656,7 @@ makaóba	2	OTHER
 minha	2	OTHER
 losada	2	OTHER
 funchalban	2	OTHER
-felvehessék	2	OTHER
+felvehessék	2	OTHER	felvesz
 szörnyei	2	OTHER
 eltett	2	OTHER
 ciaran	2	OTHER
@@ -365773,7 +365773,7 @@ vetkőzik	2	VERB
 felismerések	2	OTHER
 térfogatuk	2	OTHER
 bikarbonát	2	OTHER
-éreznie	2	OTHER
+éreznie	2	OTHER	érez
 tanokra	2	NOUN,OTHER	tan
 applewhite	2	OTHER
 kelepce	2	NOUN,OTHER
@@ -367934,7 +367934,7 @@ jogszerűnek	2	ADJECTIVE	jogszerű
 világképében	2	OTHER
 dualisztikus	2	OTHER
 elementálok	2	OTHER
-meghaló	2	OTHER
+meghaló	2	OTHER	meghal
 basari	2	OTHER
 értéknövelő	2	OTHER
 hadászatban	2	NOUN,OTHER	hadászat
@@ -368520,7 +368520,7 @@ köztisztviselőket	2	NOUN,OTHER	köztisztviselő
 törvénycsomagot	2	OTHER
 jogellenesnek	2	ADJECTIVE	jogellenes
 kockáztatják	2	OTHER	kockáztat
-koncentráljanak	2	OTHER
+koncentráljanak	2	OTHER	koncentrál
 macintosht	2	OTHER
 fonalszerű	2	OTHER
 újrafelhasználását	2	OTHER
@@ -369006,7 +369006,7 @@ legsürgetőbb	2	OTHER
 nyersanyagként	2	NOUN,OTHER	nyersanyag
 agrárius	2	OTHER
 ráérzett	2	OTHER
-felvegyenek	2	OTHER
+felvegyenek	2	OTHER	felvesz
 vehla	2	OTHER
 likvidálását	2	OTHER
 cunanan	2	OTHER
@@ -369328,7 +369328,7 @@ eltolta	2	OTHER
 oszlopain	2	OTHER
 babérvirágúak	2	OTHER
 nátrium-hidrogén-karbonát	2	OTHER
-ragyogni	2	OTHER
+ragyogni	2	OTHER	ragyog
 országáért	2	NOUN,OTHER	ország
 zárakat	2	NOUN,OTHER	zár
 visszaemlékezésekből	2	OTHER
@@ -369378,7 +369378,7 @@ népdalkincs	2	OTHER
 kiértékelést	2	NOUN,OTHER	kiértékelés
 tökély	2	OTHER
 strelisky	2	OTHER
-körülvenni	2	OTHER
+körülvenni	2	OTHER	körülvesz
 értékesítésében	2	NOUN,OTHER	értékesítése
 személynöki	2	OTHER
 bakabánya	2	OTHER
@@ -369896,7 +369896,7 @@ elvonulását	2	OTHER
 névsorába	2	NOUN,OTHER	névsora
 lillei	2	OTHER
 vinter	2	OTHER
-megszerezhetik	2	OTHER
+megszerezhetik	2	OTHER	megszerez
 munkabírását	2	OTHER
 gagyiak	2	OTHER
 kirajzolódnak	2	OTHER
@@ -369987,7 +369987,7 @@ parasznyai	2	OTHER
 újtemplom	2	OTHER
 kajakozás	2	OTHER
 bikal	2	OTHER
-ellend	2	OTHER
+ellend	2	OTHER	ellik
 hetvehely	2	OTHER
 lippó	2	OTHER
 sumony	2	OTHER
@@ -371007,7 +371007,7 @@ forrásaihoz	2	OTHER
 humaniórákat	2	OTHER
 potom	2	OTHER
 kézifékkel	2	OTHER
-értékelhetik	2	OTHER
+értékelhetik	2	OTHER	értékel
 járásoktól	2	OTHER
 rendszerszemléletű	2	OTHER
 ohno	2	OTHER
@@ -371280,7 +371280,7 @@ vakációt	2	NOUN,OTHER	vakáció
 kőnél	2	NOUN,OTHER	kő
 csíkokból	2	NOUN,OTHER	csík
 me-nek	2	OTHER
-próbálná	2	OTHER
+próbálná	2	OTHER	próbál
 deformációs	2	OTHER
 fellépésekor	2	OTHER
 lokalizációjú	2	OTHER
@@ -372921,7 +372921,7 @@ felső-középosztálybeli	2	OTHER
 kolóniákon	2	NOUN,OTHER	kolónia
 zsenialitás	2	NOUN,OTHER
 megszorítást	2	OTHER
-eldönthetik	2	OTHER
+eldönthetik	2	OTHER	eldönt
 szigetelők	2	NOUN,OTHER	szigetelő
 fröccsöntés	2	OTHER
 l-nek	2	OTHER
@@ -373105,7 +373105,7 @@ menedékjogi	2	OTHER
 trauerspiel	2	OTHER
 procol	2	OTHER
 mckellar	2	OTHER
-megtehetnek	2	OTHER
+megtehetnek	2	OTHER	megtesz
 aritmetikában	2	OTHER
 eredményektől	2	NOUN,OTHER	eredmény
 megalapozásáról	2	OTHER
@@ -373714,7 +373714,7 @@ edonkey	2	OTHER
 proletárdiktatúrát	2	OTHER
 bojkottra	2	NOUN,OTHER	bojkott
 bojkottját	2	OTHER
-vásárolniuk	2	OTHER
+vásárolniuk	2	OTHER	vásárol
 hibáik	2	OTHER
 hangüzenetet	2	OTHER
 kollégiumába	2	OTHER
@@ -374140,7 +374140,7 @@ statútumát	2	OTHER
 semmisítik	2	OTHER	semmisít
 kantinban	2	NOUN,OTHER	kantin
 tanácstalanul	2	ADJECTIVE	tanácstalan
-beszélgethetnek	2	OTHER
+beszélgethetnek	2	OTHER	beszélget
 érdemszerző	2	OTHER
 bespin	2	OTHER
 munkálkodását	2	OTHER
@@ -374296,7 +374296,7 @@ ummagumma	2	OTHER
 tanácsülésen	2	OTHER
 szimplikiosz	2	OTHER
 matematikusokat	2	NOUN,OTHER	matematikus
-megtanulhatják	2	OTHER
+megtanulhatják	2	OTHER	megtanul
 gyarapodnak	2	OTHER	gyarapszik
 túrája	2	OTHER
 bányászoknak	2	NOUN,OTHER	bányász
@@ -374345,7 +374345,7 @@ használatukkal	2	OTHER
 belnémet	2	OTHER
 élményről	2	NOUN,OTHER	élmény
 szentpály	2	OTHER
-húzzon	2	OTHER
+húzzon	2	OTHER	húz
 bölcselkedő	2	OTHER
 múmiájának	2	OTHER
 szétszedhető	2	OTHER
@@ -374676,7 +374676,7 @@ susánszky	2	OTHER
 lépéssorozat	2	OTHER
 gőzösön	2	NOUN,ADJECTIVE	gőzös
 összpontosítást	2	OTHER
-átfogni	2	OTHER
+átfogni	2	OTHER	átfog
 boglárkák	2	NOUN,OTHER	boglárka
 földesurakat	2	NOUN,OTHER	földesúr
 népiskoláját	2	OTHER
@@ -374739,7 +374739,7 @@ kontrollálhatatlan	2	OTHER	kontrollál
 betegségnél	2	NOUN,OTHER	betegség
 kódjele	2	OTHER
 mátrixhoz	2	NOUN,OTHER	mátrix
-számolhatjuk	2	OTHER
+számolhatjuk	2	OTHER	számol
 naszályi-víznyelőbarlang	2	OTHER
 apoláros	2	OTHER
 biserici	2	OTHER
@@ -374868,7 +374868,7 @@ eltávolításakor	2	OTHER
 robotizált	2	OTHER
 bivalyt	2	NOUN,OTHER	bivaly
 jellemzőjében	2	NOUN,OTHER	jellemzője
-vadászhat	2	OTHER
+vadászhat	2	OTHER	vadászik
 féltelkes	2	OTHER
 jobbágytelken	2	OTHER
 sajátítanak	2	OTHER
@@ -375699,7 +375699,7 @@ apollóniát	2	OTHER
 követségeket	2	OTHER
 palotáit	2	NOUN,OTHER	palota
 kastélyként	2	NOUN,OTHER	kastély
-elkészítendő	2	OTHER
+elkészítendő	2	OTHER	elkészít
 hele	2	OTHER
 eposzai	2	OTHER
 tavába	2	NOUN,OTHER	tó
@@ -376646,7 +376646,7 @@ whiskyvel	2	NOUN,OTHER	whisky
 debs	2	OTHER
 dharamszala	2	OTHER
 szúdoku	2	NOUN,OTHER
-küldeniük	2	OTHER
+küldeniük	2	OTHER	küld
 falconeri	2	OTHER
 primerek	2	ADJECTIVE	primer
 kassziták	2	OTHER
@@ -377329,7 +377329,7 @@ studánka	2	OTHER
 pharmacological	2	OTHER
 vakuólum	2	OTHER
 jármay	2	OTHER
-táncoljanak	2	OTHER
+táncoljanak	2	OTHER	táncol
 minorként	2	OTHER
 darley	2	OTHER
 aob	2	OTHER
@@ -377876,7 +377876,7 @@ apáthy-szikla	2	OTHER
 erdőrészlet	2	OTHER
 csapásirányú	2	OTHER
 puhafás	2	ADJECTIVE
-megtudhatunk	2	OTHER
+megtudhatunk	2	OTHER	megtud
 szabványokra	2	NOUN,OTHER	szabvány
 fényenergia	2	OTHER
 nyomásváltozás	2	OTHER
@@ -378529,7 +378529,7 @@ prionok	2	OTHER
 elődökhöz	2	NOUN,OTHER	előd
 fehérgárdista	2	OTHER
 vétójog	2	OTHER
-készíthessenek	2	OTHER	készíthet
+készíthessenek	2	OTHER	készít
 kifejeznie	2	OTHER	kifejez
 megkapnia	2	OTHER	megkap
 huszeint	2	OTHER
@@ -378828,7 +378828,7 @@ mátka	2	OTHER
 elismernek	2	OTHER	elismer
 holdexpedíció	2	OTHER
 időrendjét	2	OTHER
-emelnie	2	OTHER
+emelnie	2	OTHER	emel
 lovasokból	2	NOUN,OTHER	lovas
 flexum	2	OTHER
 könyvtárakból	2	NOUN,OTHER	könyvtár
@@ -379707,7 +379707,7 @@ harsogó	2	OTHER
 emlékezéseit	2	OTHER
 sokalakos	2	OTHER
 viaskodás	2	OTHER
-folytathatjuk	2	OTHER
+folytathatjuk	2	OTHER	folytat
 körirattal	2	OTHER
 eljárásba	2	NOUN,OTHER	eljárás
 godfried	2	OTHER
@@ -380051,12 +380051,12 @@ szálláshelyét	2	OTHER
 jutalmuk	2	OTHER
 tömbökből	2	NOUN,OTHER	tömb
 steinmann	2	OTHER
-megmenthette	2	OTHER
+megmenthette	2	OTHER	megment
 pilisszentléleki	2	OTHER
 idegpályák	2	OTHER
 endoszkópia	2	OTHER
 vérátömlesztéssel	2	NOUN,OTHER	vérátömlesztés
-vadászhatnak	2	OTHER
+vadászhatnak	2	OTHER	vadászik
 nyolchetes	2	OTHER
 vörös-tó	2	OTHER
 centiméternyi	2	OTHER
@@ -380088,7 +380088,7 @@ seraph	2	OTHER
 bagolylepke	2	NOUN,OTHER
 erdőkről	2	NOUN,OTHER	erdő
 táncfilm	2	OTHER
-nevezheti	2	OTHER
+nevezheti	2	OTHER	nevez
 göttingai	2	OTHER
 papnövendékei	2	OTHER
 elfogadja-e	2	OTHER
@@ -380755,7 +380755,7 @@ koopman	2	OTHER
 feladtak	2	OTHER	felad
 hiatt	2	OTHER
 fogadóterem	2	OTHER
-rakható	2	OTHER	rakhat
+rakható	2	OTHER	rak
 innocentius	2	OTHER
 mastoc	2	OTHER
 hídszerkezetet	2	OTHER
@@ -380845,7 +380845,7 @@ térdelt	2	OTHER	térdel
 kopjások	2	OTHER
 mellékoltárokat	2	OTHER
 mindenszentek-templom	2	OTHER
-ellenezni	2	OTHER
+ellenezni	2	OTHER	ellenez
 aegopodium	2	OTHER
 lepkefajok	2	OTHER
 katedrálisba	2	NOUN,OTHER	katedrális
@@ -381003,7 +381003,7 @@ hippodrome	2	OTHER
 üzletelt	2	OTHER	üzletel
 randevúja	2	OTHER
 helyzetjelző	2	OTHER
-nyílni	2	OTHER
+nyílni	2	OTHER	nyílik
 révhegyi	2	OTHER
 addigiaknál	2	ADJECTIVE	addigi
 járkálnak	2	OTHER	járkál
@@ -381314,7 +381314,7 @@ sorghum	2	OTHER
 lempira	2	OTHER
 capucinus	2	OTHER
 kereskedőhajót	2	OTHER
-megvásárolnia	2	OTHER
+megvásárolnia	2	OTHER	megvásárol
 tökből	2	NOUN,OTHER	tök
 körözi	2	OTHER	köröz
 rarotonga	2	OTHER
@@ -381582,7 +381582,7 @@ napoleone	2	OTHER
 szmolenszkben	2	OTHER
 undaunted	2	OTHER
 skorpiókirály	2	OTHER
-elmehessen	2	OTHER
+elmehessen	2	OTHER	elmegy
 fedésben	2	OTHER
 klio	2	OTHER
 niróval	2	OTHER
@@ -381991,7 +381991,7 @@ apamea	2	OTHER
 gyantája	2	NOUN,OTHER
 mazár-e	2	OTHER
 jutásra	2	OTHER
-húzzunk	2	OTHER
+húzzunk	2	OTHER	húz
 szóvívője	2	OTHER
 le-vel	2	OTHER
 hibridjét	2	OTHER
@@ -382481,7 +382481,7 @@ levonások	2	OTHER
 törpöt	2	OTHER
 amroth	2	OTHER
 nirnaeth	2	OTHER
-elfogadná	2	OTHER
+elfogadná	2	OTHER	elfogad
 salamandridae	2	OTHER
 westerland	2	OTHER
 freia	2	OTHER
@@ -383393,7 +383393,7 @@ forráson	2	OTHER
 longobárdokat	2	OTHER
 örökíteni	2	OTHER
 samt	2	OTHER
-megtanulniuk	2	OTHER
+megtanulniuk	2	OTHER	megtanul
 hozzájárulásokat	2	NOUN,OTHER	hozzájárulás
 olvashatják	2	OTHER	olvashat
 minősülhet	2	OTHER	minősül
@@ -383602,7 +383602,7 @@ munkahelyük	2	OTHER
 tanel	2	OTHER
 arkwright	2	OTHER
 bootolás	2	OTHER
-javítsanak	2	OTHER
+javítsanak	2	OTHER	javít
 melegítésével	2	OTHER
 mécsest	2	NOUN,OTHER	mécses
 cséby	2	OTHER
@@ -384150,7 +384150,7 @@ liberazione	2	OTHER
 hattum	2	OTHER
 ábécésorrend	2	NOUN,OTHER
 dzsina	2	OTHER
-felveendő	2	OTHER
+felveendő	2	OTHER	felvesz
 lépje	2	OTHER
 kontrollálható	2	OTHER	kontrollál
 köbölkúti	2	OTHER
@@ -384981,7 +384981,7 @@ kötöttáru	2	OTHER
 katkó	2	OTHER
 nyitásához	2	OTHER
 fiatalokban	2	NOUN,ADJECTIVE	fiatal
-szavaznia	2	OTHER
+szavaznia	2	OTHER	szavaz
 foix-lautrec	2	OTHER
 digép	2	OTHER
 teológusokkal	2	NOUN,OTHER	teológus
@@ -386018,7 +386018,7 @@ maroni	2	OTHER
 megpróbálhatja	2	OTHER	megpróbál
 dobásokat	2	NOUN,OTHER	dobás
 ütőket	2	NOUN,OTHER	ütő
-megmentsen	2	OTHER
+megmentsen	2	OTHER	megment
 fürdőn	2	NOUN,OTHER	fürdő
 forráskúp	2	OTHER
 szaktanfolyam	2	OTHER
@@ -386161,7 +386161,7 @@ téglagótika	2	OTHER
 autóversenyzője	2	OTHER
 tightrope	2	OTHER
 corradi	2	OTHER
-elkészíthesse	2	OTHER
+elkészíthesse	2	OTHER	elkészít
 laswell	2	OTHER
 féltékenységgel	2	NOUN,OTHER	féltékenység
 athosz	2	OTHER
@@ -386608,7 +386608,7 @@ dódzsóban	2	NOUN,OTHER	dódzsó
 kolostorokba	2	NOUN,OTHER	kolostor
 kádzsárok	2	OTHER
 hispániából	2	OTHER
-kedvezni	2	OTHER
+kedvezni	2	OTHER	kedvez
 hálózatuk	2	OTHER
 megörökölték	2	OTHER
 cszkb-progressz	2	OTHER
@@ -386623,7 +386623,7 @@ panorámáját	2	OTHER
 eterna	2	OTHER
 villamosról	2	NOUN,ADJECTIVE	villamos
 adagolását	2	OTHER
-főzzünk	2	OTHER
+főzzünk	2	OTHER	főz
 braucht	2	OTHER
 mondolat	2	OTHER
 uknak	2	OTHER
@@ -387025,7 +387025,7 @@ környezetvédelemért	2	NOUN,OTHER	környezetvédelem
 sárkánytól	2	NOUN,OTHER	sárkány
 iniciálék	2	NOUN,OTHER	iniciálé
 matthaeus	2	OTHER
-élvezhesse	2	OTHER
+élvezhesse	2	OTHER	élvez
 ellenkulturális	2	OTHER
 szomatosztatin	2	OTHER
 eukariótákat	2	OTHER
@@ -388223,7 +388223,7 @@ boone-t	2	OTHER
 outland	2	OTHER
 meti	2	OTHER
 predazzo	2	OTHER
-ismerlek	2	VERB
+ismerlek	2	VERB	ismer
 madonna-albumok	2	OTHER
 popmatters-től	2	OTHER
 idolatortól	2	OTHER
@@ -388878,7 +388878,7 @@ szabályszerűség	2	OTHER
 berilliumot	2	NOUN,OTHER	berillium
 probabilistic	2	OTHER
 szénsavat	2	NOUN,OTHER	szénsav
-megtevő	2	OTHER
+megtevő	2	OTHER	megtesz
 kultiplex	2	OTHER
 azzi	2	OTHER
 bowes-lyon	2	OTHER
@@ -390452,7 +390452,7 @@ lovagrendre	2	NOUN,OTHER	lovagrend
 bíráit	2	OTHER
 édes-savanyú	2	OTHER
 alakulataival	2	OTHER
-megtehették	2	OTHER
+megtehették	2	OTHER	megtesz
 közművesítés	2	OTHER
 muzeológusi	2	OTHER
 gyógyultnak	2	OTHER
@@ -391572,7 +391572,7 @@ fumársav	2	OTHER
 citromsavat	2	NOUN,OTHER	citromsav
 besúgói	2	OTHER
 kriminológusok	2	OTHER
-engedhetett	2	OTHER
+engedhetett	2	OTHER	enged
 aerosol	2	OTHER
 rakesh	2	OTHER
 mezőtelegd	2	OTHER
@@ -391714,7 +391714,7 @@ heizer	2	OTHER
 rémálomszerű	2	OTHER
 embertelenség	2	OTHER
 clandestine	2	OTHER
-menthet	2	OTHER
+menthet	2	OTHER	ment
 pta	2	OTHER
 megszűnésétől	2	NOUN,OTHER	megszűnése
 havonkénti	2	OTHER
@@ -391768,11 +391768,11 @@ cselekedetektől	2	NOUN,OTHER	cselekedet
 tajvannal	2	OTHER
 muvesz	2	OTHER
 jegyezzék	2	OTHER	jegyez
-igazgatni	2	OTHER
+igazgatni	2	OTHER	igazgat
 propositiones	2	OTHER
 sententia	2	OTHER
 leválasztottak	2	OTHER
-engedjetek	2	OTHER
+engedjetek	2	OTHER	enged
 meggyújtani	2	OTHER	meggyújt
 önszorgalomból	2	OTHER
 apartheidellenes	2	OTHER
@@ -392172,7 +392172,7 @@ mesterképzésre	2	NOUN,OTHER	mesterképzés
 inscriptionum	2	OTHER
 barile	2	OTHER
 leborulás	2	OTHER
-esküdni	2	OTHER
+esküdni	2	OTHER	esküszik
 humanizmusa	2	OTHER
 mennybevétel	2	OTHER
 megdicsőülését	2	OTHER
@@ -392909,7 +392909,7 @@ bosz	2	OTHER
 haneda	2	OTHER
 megbeszélésén	2	OTHER
 merrily	2	OTHER
-énekelniük	2	OTHER
+énekelniük	2	OTHER	énekel
 apusomonadida	2	OTHER
 tenuifolia	2	OTHER
 enkov	2	OTHER
@@ -393025,7 +393025,7 @@ kurok	2	ADJECTIVE	kur
 egnatius	2	OTHER
 jesivában	2	OTHER
 kivetették	2	OTHER	kivet
-felvehették	2	OTHER
+felvehették	2	OTHER	felvesz
 cusk	2	OTHER
 digitalizálják	2	OTHER	digitalizál
 plastik	2	OTHER
@@ -393362,7 +393362,7 @@ rafaelt	2	OTHER
 szárnyasak	2	ADJECTIVE	szárnyas
 imakerék	2	OTHER
 theria	2	OTHER
-megoszthatja	2	OTHER
+megoszthatja	2	OTHER	megoszt
 langogne	2	OTHER
 rovarrendek	2	OTHER
 sürgetőbb	2	OTHER
@@ -393441,7 +393441,7 @@ sokszögeket	2	NOUN,OTHER	sokszög
 lunceford	2	OTHER
 canonero	2	OTHER
 hubel	2	OTHER
-elkészítő	2	OTHER
+elkészítő	2	OTHER	elkészít
 szövegeiket	2	OTHER
 kampánycsend	2	NOUN,OTHER
 kismaszat	2	OTHER
@@ -394871,7 +394871,7 @@ monolitot	2	OTHER
 cellái	2	OTHER
 túlsúlyt	2	NOUN,OTHER	túlsúly
 búcsúzom	2	OTHER	búcsúzik
-táncoljunk	2	OTHER
+táncoljunk	2	OTHER	táncol
 vitatnak	2	OTHER	vitat
 kövén	2	NOUN,OTHER	kő
 humanum	2	OTHER
@@ -395241,7 +395241,7 @@ merkúri	2	OTHER
 neptunuszt	2	OTHER
 geochemistry	2	OTHER
 helyszínével	2	NOUN,OTHER	helyszíne
-megtudhatja	2	OTHER
+megtudhatja	2	OTHER	megtud
 elidegenítésükre	2	OTHER
 alcácer	2	OTHER
 hadilobogó	2	OTHER
@@ -396012,7 +396012,7 @@ termékein	2	NOUN,OTHER	termék
 madani	2	OTHER
 rabia	2	OTHER
 aurorai	2	OTHER
-legyőzhesse	2	OTHER
+legyőzhesse	2	OTHER	legyőz
 aknázta	2	OTHER	aknáz
 egységesítéséről	2	OTHER
 aragóniával	2	OTHER
@@ -396552,7 +396552,7 @@ kielland	2	OTHER
 lynskey	2	OTHER
 alaphártya	2	OTHER
 belsőfül	2	OTHER
-megvásárolhatják	2	OTHER
+megvásárolhatják	2	OTHER	megvásárol
 slavorum	2	OTHER
 srdce	2	OTHER
 megegyék	2	OTHER	megeszik
@@ -396974,7 +396974,7 @@ nemzetiségileg	2	OTHER
 jobbszárnyán	2	OTHER
 mérjenek	2	OTHER	mér
 ázott	2	OTHER	ázik
-számolhattak	2	OTHER
+számolhattak	2	OTHER	számol
 finneknek	2	NOUN,ADJECTIVE	finn
 berard	2	OTHER
 maximalizálták	2	OTHER
@@ -398122,7 +398122,7 @@ pusztáról	2	NOUN,OTHER	puszta
 csombordi	2	OTHER
 tudósítását	2	OTHER
 navarrót	2	OTHER
-koncentrálhassanak	2	OTHER
+koncentrálhassanak	2	OTHER	koncentrál
 dalírás	2	OTHER
 woolsey	2	OTHER
 rappelés	2	OTHER
@@ -398633,7 +398633,7 @@ toranj	2	OTHER
 anorganikus	2	OTHER
 kékbegy	2	NOUN,OTHER
 kevermesi	2	OTHER
-válaszolniuk	2	OTHER
+válaszolniuk	2	OTHER	válaszol
 lizoszomális	2	OTHER
 ratledge	2	OTHER
 elms	2	OTHER
@@ -398805,7 +398805,7 @@ ismertünk	2	OTHER	ismer
 unseres	2	OTHER
 érdesség	2	NOUN,OTHER
 clairvoyant	2	OTHER
-énekeljék	2	OTHER
+énekeljék	2	OTHER	énekel
 sam-et	2	OTHER
 építésnek	2	NOUN,OTHER	építés
 bőrgyulladást	2	NOUN,OTHER	bőrgyulladás
@@ -399492,7 +399492,7 @@ vegard	2	OTHER
 stover	2	OTHER
 roglo	2	OTHER
 evans-pritchard	2	OTHER
-megakadályozzon	2	OTHER
+megakadályozzon	2	OTHER	megakadályoz
 tadashi	2	OTHER
 dzsagfar	2	OTHER
 malfoyt	2	OTHER
@@ -400076,7 +400076,7 @@ lobatus	2	OTHER
 madárnemet	2	OTHER
 parotia	2	OTHER
 smithornis	2	OTHER
-kifizető	2	OTHER
+kifizető	2	OTHER	kifizet
 penfield	2	OTHER
 öltönyöket	2	NOUN,OTHER	öltöny
 leváltásának	2	OTHER
@@ -401274,7 +401274,7 @@ szervezőtitkára	2	OTHER
 kiszámításában	2	OTHER
 nemzetközösségben	2	NOUN,OTHER	nemzetközösség
 sárgás-barna	2	OTHER
-vásárolhatták	2	OTHER	vásárolhat
+vásárolhatták	2	OTHER	vásárol
 megsérülhet	2	OTHER	megsérül
 funkcionálhat	2	OTHER	funkcionál
 áztatva	2	OTHER
@@ -401560,7 +401560,7 @@ számításban	2	OTHER
 vizsgálódó	2	OTHER
 pályázathoz	2	NOUN,OTHER	pályázat
 tengerekre	2	NOUN,OTHER	tenger
-ismerhettük	2	OTHER	ismerhet
+ismerhettük	2	OTHER	ismer
 térképészetben	2	NOUN,OTHER	térképészet
 expedícióinak	2	OTHER
 közvetítéseinek	2	OTHER
@@ -402949,7 +402949,7 @@ bujkálnak	2	OTHER
 ultimatum	2	OTHER
 lopjanak	2	OTHER	lop
 menekülttáborba	2	OTHER
-megszerezzen	2	OTHER
+megszerezzen	2	OTHER	megszerez
 megérkezésére	2	OTHER
 bázisukra	2	OTHER
 megfigyelhessék	2	OTHER
@@ -403005,7 +403005,7 @@ mesterkedéseinek	2	OTHER
 légióját	2	OTHER
 ulin	2	OTHER
 legelkötelezettebb	2	ADJECTIVE	elkötelezett
-kommunikáljon	2	OTHER
+kommunikáljon	2	OTHER	kommunikál
 párosodott	2	OTHER
 árnyalták	2	OTHER	árnyal
 ody	2	OTHER
@@ -403166,7 +403166,7 @@ mátraderecskei	2	OTHER
 egerszólát	2	OTHER
 ellentételezés	2	NOUN,OTHER
 oltáshoz	2	NOUN,OTHER	oltás
-cseréljen	2	OTHER
+cseréljen	2	OTHER	cserél
 életrajzon	2	NOUN,OTHER	életrajz
 zenker	2	OTHER
 motorcsónakot	2	NOUN,OTHER	motorcsónak
@@ -403180,7 +403180,7 @@ dobronya	2	OTHER
 zsolnalitva	2	OTHER
 kállayak	2	OTHER
 bandériumok	2	OTHER
-kiválni	2	OTHER
+kiválni	2	OTHER	kiválik
 tengerészekkel	2	NOUN,OTHER	tengerész
 sakkedző	2	OTHER
 soá	2	OTHER
@@ -404079,7 +404079,7 @@ randevúkísérlet	2	OTHER
 lobbizni	2	OTHER	lobbizik
 egyensúlyából	2	OTHER
 kérdéskört	2	OTHER
-elviselje	2	OTHER
+elviselje	2	OTHER	elvisel
 kapacitására	2	NOUN,OTHER	kapacitása
 irányként	2	NOUN,OTHER	irány
 halasztódott	2	OTHER	halasztódik
@@ -404290,7 +404290,7 @@ verskötet	2	OTHER
 picket	2	OTHER
 titkárnőjének	2	OTHER
 obama-kormány	2	OTHER
-engedné	2	OTHER
+engedné	2	OTHER	enged
 lövey	2	OTHER
 mátészalkától	2	OTHER
 naszályon	2	OTHER
@@ -404462,7 +404462,7 @@ matiz	2	OTHER
 hadimúzeum	2	OTHER
 knightot	2	OTHER
 leállításra	2	OTHER
-megosztania	2	OTHER
+megosztania	2	OTHER	megoszt
 kibontotta	2	OTHER
 szenvedjenek	2	OTHER	szenved
 uszszk	2	OTHER
@@ -404495,7 +404495,7 @@ francsics	2	OTHER
 csíki-hegyek	2	OTHER
 teltházzal	2	OTHER
 szubkontinenst	2	OTHER
-javíthat	2	OTHER
+javíthat	2	OTHER	javít
 agricultura	2	OTHER
 platójára	2	OTHER
 morotva	2	OTHER
@@ -405059,7 +405059,7 @@ kiszállítást	2	NOUN,OTHER	kiszállítás
 heszky	2	OTHER
 megbizonyosodjanak	2	OTHER	megbizonyosodik
 testhelyzetet	2	OTHER
-teljen	2	OTHER	telik
+teljen	2	OTHER
 hrv	2	OTHER
 naprózsa	2	OTHER
 halmokban	2	NOUN,OTHER	halom
@@ -406080,7 +406080,7 @@ tetoválva	2	OTHER
 tarnished	2	OTHER
 méregcsók	2	OTHER
 irányultságuk	2	OTHER
-élvezhessék	2	OTHER
+élvezhessék	2	OTHER	élvez
 elemzőket	2	NOUN,ADJECTIVE	elemző
 cucina	2	OTHER
 caswell	2	OTHER
@@ -408374,7 +408374,7 @@ felmelegítve	2	OTHER
 hidrogénatomot	2	NOUN,OTHER	hidrogénatom
 cm-nyi	2	OTHER
 cirkuláció	2	OTHER
-keletkezni	2	OTHER
+keletkezni	2	OTHER	keletkezik
 retinára	2	NOUN,OTHER	retina
 szervezetünkben	2	NOUN,OTHER	szervezet
 szájüregbe	2	NOUN,OTHER	szájüreg
@@ -408972,7 +408972,7 @@ alárendeltséget	2	OTHER
 jelképeivé	2	OTHER
 montecuccolit	2	OTHER
 alája	2	OTHER
-választanák	2	OTHER
+választanák	2	OTHER	választ
 lovasezredet	2	OTHER
 megsegíteni	2	OTHER	megsegít
 szobránc	2	OTHER
@@ -409182,7 +409182,7 @@ irattárát	2	OTHER
 pergine	2	OTHER
 ittebei	2	OTHER
 béta-sugárzás	2	OTHER
-próbálhatta	2	OTHER
+próbálhatta	2	OTHER	próbál
 resicabányán	2	OTHER
 taekwondós	2	OTHER
 ac-dc	2	OTHER
@@ -409347,7 +409347,7 @@ delcassé	2	OTHER
 kooperációt	2	NOUN,OTHER	kooperáció
 megtakarításokat	2	OTHER
 lépéseken	2	NOUN,OTHER	lépés
-ismerhetnek	2	OTHER	ismerhet
+ismerhetnek	2	OTHER	ismer
 megjelenteket	2	NOUN,VERB	megjelent
 barlanglakás	2	OTHER
 operaénekesnőt	2	OTHER
@@ -409533,7 +409533,7 @@ szócikkének	2	OTHER
 nyelvjárásait	2	OTHER
 tesztpilótai	2	OTHER
 ttan	2	OTHER
-ellenkezni	2	OTHER
+ellenkezni	2	OTHER	ellenkezik
 művelődésre	2	OTHER
 betancur	2	OTHER
 jelöltjeire	2	OTHER
@@ -409619,7 +409619,7 @@ kisbirtokok	2	OTHER
 kontinuumot	2	OTHER
 bűntudatát	2	OTHER
 ronccsá	2	NOUN,OTHER	roncs
-megmenthetik	2	OTHER
+megmenthetik	2	OTHER	megment
 vag	2	OTHER
 feszítésének	2	OTHER
 kentek	2	OTHER	ken
@@ -409976,7 +409976,7 @@ tagozatokat	2	NOUN,OTHER	tagozat
 borvizek	2	OTHER
 székelyderzsi	2	OTHER
 őseiktől	2	OTHER
-megvásárolhatja	2	OTHER
+megvásárolhatja	2	OTHER	megvásárol
 elfogadottságot	2	OTHER
 sorvadt	2	OTHER
 szerepléséhez	2	OTHER
@@ -410645,7 +410645,7 @@ csónaknak	2	NOUN,OTHER	csónak
 ojtoz	2	OTHER
 agyagipari	2	OTHER
 ballaszttal	2	OTHER
-küldhessen	2	OTHER	küldhet
+küldhessen	2	OTHER	küld
 zilia	2	OTHER
 bajáról	2	NOUN,OTHER	baja
 villamosítatlan	2	OTHER
@@ -410696,7 +410696,7 @@ számbárszarvas	2	OTHER
 ösztönöket	2	NOUN,OTHER	ösztön
 vadaskertek	2	OTHER
 vadaskerti	2	OTHER
-megszerzendő	2	OTHER
+megszerzendő	2	OTHER	megszerez
 adelaide-iek	2	OTHER
 próbának	2	NOUN,OTHER	próba
 showers	2	OTHER
@@ -410977,7 +410977,7 @@ másba	2	ADJECTIVE	más
 kicseréljék	2	OTHER	kicserél
 dolgozataiban	2	OTHER
 köszöntek	2	OTHER	köszön
-megosztaná	2	OTHER
+megosztaná	2	OTHER	megoszt
 megtelepedve	2	OTHER
 dél-oszétiai	2	OTHER
 nulle	2	OTHER
@@ -411347,7 +411347,7 @@ heroinra	2	OTHER
 wooddal	2	OTHER
 arkangyal-templom	2	OTHER
 ágakhoz	2	NOUN,OTHER	ág
-töltené	2	OTHER
+töltené	2	OTHER	tölt
 padé	2	OTHER
 oroszlámos	2	OTHER
 hantháza	2	OTHER
@@ -412534,7 +412534,7 @@ lemezű	2	OTHER
 túlérzékeny	2	ADJECTIVE
 ellobius	2	OTHER
 visszautasítást	2	OTHER
-meghalhatott	2	OTHER	meghalhat
+meghalhatott	2	OTHER	meghal
 ledöfi	2	OTHER
 tradicionalisták	2	OTHER
 fortriu	2	OTHER
@@ -413024,7 +413024,7 @@ gyűlölet-bűncselekmények	2	OTHER
 kinőni	2	OTHER
 aurigae	2	OTHER
 kmk	2	OTHER
-cserélniük	2	OTHER
+cserélniük	2	OTHER	cserél
 szuperképességekkel	2	OTHER
 ladro	2	OTHER
 nostalgie	2	OTHER
@@ -416076,7 +416076,7 @@ gyógytornászok	2	NOUN,OTHER	gyógytornász
 vicei	2	OTHER
 huszáralezredes	2	OTHER
 koloni	2	OTHER
-zajlani	2	OTHER
+zajlani	2	OTHER	zajlik
 lázongtak	2	OTHER
 visszavetítése	2	OTHER
 hivatkozhattak	2	OTHER	hivatkozik
@@ -416886,7 +416886,7 @@ protaktínium	2	NOUN,OTHER
 következőn	2	NOUN,ADJECTIVE	következő
 beavatkozásokhoz	2	NOUN,OTHER	beavatkozás
 teendőkre	2	NOUN,OTHER	teendő
-kifizetendő	2	OTHER
+kifizetendő	2	OTHER	kifizet
 fűtőanyagok	2	OTHER
 fürgébb	2	ADJECTIVE	fürge
 geodéziában	2	NOUN,OTHER	geodézia
@@ -417550,7 +417550,7 @@ inspirálhatta	2	OTHER	inspirál
 deformitások	2	OTHER
 szigetelésére	2	OTHER
 ötletelés	2	OTHER
-megtanuljanak	2	OTHER
+megtanuljanak	2	OTHER	megtanul
 felhelyezett	2	OTHER
 fényképfelvétel	2	OTHER
 mikrofonját	2	OTHER
@@ -417934,7 +417934,7 @@ bta	2	OTHER
 címéül	2	NOUN,OTHER	cím
 sertéstelep	2	OTHER
 knöpfler	2	OTHER
-felvegyen	2	OTHER
+felvegyen	2	OTHER	felvesz
 kőrézkorban	2	OTHER
 ismeretségét	2	OTHER
 fémszerkezetek	2	OTHER
@@ -418177,7 +418177,7 @@ sternheim	2	OTHER
 száműzette	2	OTHER
 mirv	2	OTHER
 gyarmatosítani	2	OTHER	gyarmatosít
-megvásárolhatták	2	OTHER
+megvásárolhatták	2	OTHER	megvásárol
 harkány-sellye-darány	2	OTHER
 fellebbezéssel	2	NOUN,OTHER	fellebbezés
 fernándezt	2	OTHER
@@ -418795,7 +418795,7 @@ unokatestvéreként	2	OTHER
 gergei	2	OTHER
 fogós	2	OTHER
 boulderben	2	OTHER
-vadásszon	2	OTHER
+vadásszon	2	OTHER	vadászik
 körülményeken	2	NOUN,OTHER	körülmény
 megmérettetésére	2	OTHER
 fehérebb	2	ADJECTIVE	fehér
@@ -419775,7 +419775,7 @@ szólózongora	2	OTHER
 gácser	2	OTHER
 kapcsolásban	2	OTHER
 györgy-korabeli	2	OTHER
-húzzanak	2	OTHER
+húzzanak	2	OTHER	húz
 rusnák	2	OTHER
 munkálatain	2	OTHER
 szóvicc	2	NOUN,OTHER
@@ -420875,7 +420875,7 @@ gasztrolitok	2	OTHER
 légzsákkal	2	NOUN,OTHER	légzsák
 ceratopsidák	2	OTHER
 röpül	2	OTHER
-képzelő	2	OTHER
+képzelő	2	OTHER	képzel
 emelőszerkezet	2	OTHER
 ayuso	2	OTHER
 kontrollálta	2	OTHER	kontrollál
@@ -420985,7 +420985,7 @@ hollétére	2	OTHER
 állatmenhely	2	NOUN,OTHER
 címszerepével	2	OTHER
 tangolita	2	OTHER
-sikerülnek	2	OTHER	sikerül
+sikerülnek	2	OTHER
 ötletüket	2	OTHER
 vetülékfonal	2	OTHER
 waterworld	2	OTHER
@@ -422461,7 +422461,7 @@ vezetőváltás	2	OTHER
 megállapodáson	2	OTHER
 rászorulva	2	OTHER
 egyezményen	2	NOUN,OTHER	egyezmény
-elmondhassa	2	OTHER
+elmondhassa	2	OTHER	elmond
 edzőknek	2	NOUN,OTHER	edző
 felajánlásokból	2	OTHER
 nagykövetségeken	2	NOUN,OTHER	nagykövetség
@@ -422653,7 +422653,7 @@ glade	2	OTHER
 mailman	2	OTHER
 felgyorsítsák	2	OTHER	felgyorsít
 woldemar	2	OTHER
-feltalálni	2	OTHER
+feltalálni	2	OTHER	feltalál
 bodil	2	OTHER
 szótagnak	2	NOUN,OTHER	szótag
 férjezetlen	2	OTHER
@@ -423728,7 +423728,7 @@ szentest	2	OTHER
 diaconu	2	OTHER
 staufok	2	OTHER
 obstrukciós	2	OTHER
-megtegyen	2	OTHER
+megtegyen	2	OTHER	megtesz
 judicium	2	OTHER
 gondolatoktól	2	NOUN,OTHER	gondolat
 keralában	2	OTHER
@@ -423849,7 +423849,7 @@ verseléssel	2	OTHER
 sakkjátékban	2	NOUN,OTHER	sakkjáték
 gyengéit	2	OTHER
 felvillanyozó	2	OTHER
-küldheti	2	OTHER	küldhet
+küldheti	2	OTHER	küld
 pártjait	2	OTHER
 filippínó-tengeri	2	OTHER
 hangfajok	2	OTHER
@@ -424363,7 +424363,7 @@ ternáris	2	OTHER
 belenyúlt	2	OTHER	belenyúl
 fontenoy-i	2	OTHER
 városokká	2	NOUN,OTHER	város
-emelhetett	2	OTHER
+emelhetett	2	OTHER	emel
 jablanac	2	OTHER
 loire-tól	2	OTHER
 fenntartaniuk	2	OTHER
@@ -425459,7 +425459,7 @@ veszto	2	OTHER
 mártonfalva	2	OTHER
 realitását	2	OTHER
 filmforgatási	2	OTHER
-tisztázandó	2	OTHER
+tisztázandó	2	OTHER	tisztáz
 leszállófokozat	2	OTHER
 űrhajósokra	2	NOUN,OTHER	űrhajós
 mélységeibe	2	OTHER
@@ -425571,7 +425571,7 @@ telepeit	2	OTHER
 oldalfalának	2	OTHER
 grissomot	2	OTHER
 mértéken	2	NOUN,OTHER	mérték
-számoljanak	2	OTHER
+számoljanak	2	OTHER	számol
 hangversenymestere	2	OTHER
 titánon	2	NOUN,OTHER	titán
 ötvözetlen	2	OTHER
@@ -426802,7 +426802,7 @@ ethosz	2	OTHER
 gyönyörűsége	2	OTHER
 poklát	2	NOUN,OTHER	pokol
 levélként	2	NOUN,OTHER	levél
-engedhetnek	2	OTHER
+engedhetnek	2	OTHER	enged
 haining	2	OTHER
 gondolkodásmóddal	2	NOUN,OTHER	gondolkodásmód
 kiberbűnözés	2	NOUN,OTHER
@@ -427399,7 +427399,7 @@ megidézésével	2	OTHER
 sarkkutatás	2	OTHER
 hivatkozásai	2	OTHER
 gruen	2	OTHER
-elviselniük	2	OTHER
+elviselniük	2	OTHER	elvisel
 kötelékével	2	OTHER
 walkernek	2	OTHER
 szétszedve	2	OTHER
@@ -427899,7 +427899,7 @@ ostasiatische	2	OTHER
 nyilatkozathoz	2	NOUN,OTHER	nyilatkozat
 eltávolítania	2	OTHER	eltávolít
 óratoronnyal	2	OTHER
-vásárolhasson	2	OTHER	vásárolhat
+vásárolhasson	2	OTHER	vásárol
 lefort	2	OTHER
 kormányzóságokat	2	OTHER
 nyélből	2	NOUN,OTHER	nyél
@@ -429165,7 +429165,7 @@ rozprávky	2	OTHER
 sialia	2	OTHER
 pókert	2	NOUN,OTHER	póker
 crabs	2	OTHER
-küldhetik	2	OTHER	küldhet
+küldhetik	2	OTHER	küld
 gerb	2	OTHER
 gentianaceae	2	OTHER
 kétszázhúsz	2	NOUN,OTHER
@@ -429301,7 +429301,7 @@ kopásállóság	2	OTHER
 forgóvázra	2	OTHER
 ndum	2	OTHER
 dennings	2	OTHER
-megismertelek	2	VERB
+megismertelek	2	VERB	megismer
 kókler	2	OTHER
 kitsis	2	OTHER
 lacrimalis	2	OTHER
@@ -430502,7 +430502,7 @@ muzsikával	2	OTHER
 szövegüket	2	OTHER
 önkorlátozó	2	OTHER
 gázsiját	2	OTHER
-nevezzünk	2	OTHER
+nevezzünk	2	OTHER	nevez
 sadoul	2	OTHER
 honffy	2	OTHER
 cochet	2	OTHER
@@ -430607,7 +430607,7 @@ gondoskodását	2	OTHER
 hinne	2	OTHER	hisz
 állandóságának	2	OTHER
 végessége	2	OTHER
-telnie	2	OTHER	telik
+telnie	2	OTHER
 megjegyzésre	2	NOUN,OTHER	megjegyzés
 sejtmembránt	2	NOUN,OTHER	sejtmembrán
 reflexszerűen	2	OTHER
@@ -430963,7 +430963,7 @@ sajátíthatják	2	OTHER
 korpi	2	OTHER
 strig	2	OTHER
 eljárásoktól	2	NOUN,OTHER	eljárás
-folytathasson	2	OTHER
+folytathasson	2	OTHER	folytat
 zsoldosainak	2	OTHER
 könnyűlovasok	2	OTHER
 városkapitány	2	OTHER
@@ -431445,7 +431445,7 @@ viselkedésünket	2	OTHER
 feltételeihez	2	NOUN,OTHER	feltételei
 fűszernövényeket	2	NOUN,OTHER	fűszernövény
 díszeként	2	NOUN,OTHER	dísze
-elkészítheti	2	OTHER
+elkészítheti	2	OTHER	elkészít
 puffin	2	OTHER
 arnarson	2	OTHER
 köttettek	2	OTHER
@@ -431540,7 +431540,7 @@ publikusan	2	OTHER
 máramarosba	2	OTHER
 felekezeteknek	2	OTHER
 nepper	2	OTHER
-ismerjen	2	OTHER
+ismerjen	2	OTHER	ismer
 karussell	2	OTHER
 filmpreis	2	OTHER
 giller	2	OTHER
@@ -432640,7 +432640,7 @@ megvalósításakor	2	OTHER
 columbiától	2	OTHER
 tennesseei	2	OTHER
 erőfeszítésekben	2	NOUN,OTHER	erőfeszítés
-szedjenek	2	OTHER
+szedjenek	2	OTHER	szed
 tennesseeben	2	OTHER
 multidimensional	2	OTHER
 seveso	2	OTHER
@@ -433564,7 +433564,7 @@ csomafalva	2	OTHER
 borsikafű	2	NOUN,OTHER
 remetén	2	NOUN,OTHER	remete
 feltételezhetőleg	2	OTHER
-teremni	2	OTHER
+teremni	2	OTHER	terem
 talajvízzel	2	OTHER
 túraútvonalon	2	OTHER
 gyengécske	2	OTHER
@@ -433871,7 +433871,7 @@ kapospula	2	OTHER
 semperoper	2	OTHER
 hörner	2	OTHER
 baromlak	2	OTHER
-pihenhetnek	2	OTHER
+pihenhetnek	2	OTHER	pihen
 csajta	2	OTHER
 kemenespálfa	2	OTHER
 köcsk	2	PROPER_NOUN
@@ -433965,7 +433965,7 @@ vallásgyakorlati	2	OTHER
 öreg-duna	2	OTHER
 tujont	2	OTHER
 gondolatokról	2	NOUN,OTHER	gondolat
-eldönthette	2	OTHER
+eldönthette	2	OTHER	eldönt
 kéttónusú	2	OTHER
 olajtartalmú	2	OTHER
 főfutókat	2	OTHER
@@ -434639,7 +434639,7 @@ guaita	2	OTHER
 mágiához	2	NOUN,OTHER	mágia
 altgr	2	OTHER
 visszaváltott	2	OTHER
-végződni	2	OTHER
+végződni	2	OTHER	végződik
 rábaszentmárton	2	OTHER
 foglalkozásához	2	OTHER
 precedensek	2	NOUN,OTHER	precedens
@@ -434658,7 +434658,7 @@ podcastjában	2	OTHER
 dalszerzésből	2	OTHER
 tervezésfejlesztési	2	OTHER
 vakasú	2	OTHER
-nevezzelek	2	OTHER
+nevezzelek	2	OTHER	nevez
 tulajdonosoktól	2	NOUN,OTHER	tulajdonos
 vázakat	2	NOUN,OTHER	váz
 borovitz	2	OTHER
@@ -434882,7 +434882,7 @@ szárit	2	NOUN,ADJECTIVE	szári
 sáfrányszínű	2	OTHER
 gyantákat	2	NOUN,OTHER	gyanta
 fótliget	2	OTHER
-engedhettek	2	OTHER
+engedhettek	2	OTHER	enged
 laurencin	2	OTHER
 tendre	2	OTHER
 önsanyargató	2	OTHER
@@ -436514,7 +436514,7 @@ reformprogramja	2	OTHER
 utraquista	2	OTHER
 hecke	2	OTHER
 sajátvektor	2	OTHER
-emelné	2	OTHER
+emelné	2	OTHER	emel
 gustaaf	2	OTHER
 doriathba	2	OTHER
 menedékhelyen	2	NOUN,OTHER	menedékhely
@@ -436618,7 +436618,7 @@ kicsúszása	2	OTHER
 megfellebbezte	2	OTHER
 hátracsúszott	2	OTHER
 bertinelli	2	OTHER
-megmentendő	2	OTHER
+megmentendő	2	OTHER	megment
 kaptárból	2	NOUN,OTHER	kaptár
 hellzapoppin	2	OTHER
 husqvarna	2	OTHER
@@ -439405,7 +439405,7 @@ predesztinációt	2	OTHER
 fizikájával	2	OTHER
 expérience	2	OTHER
 kerekednek	2	OTHER
-énekeljetek	2	OTHER
+énekeljetek	2	OTHER	énekel
 ócskás	2	OTHER
 aktiválásakor	2	OTHER
 nasm	2	OTHER
@@ -439763,7 +439763,7 @@ libc	2	OTHER
 üzemmódját	2	OTHER
 kezelésétől	2	NOUN,OTHER	kezelése
 livecd	2	OTHER
-elkészíthette	2	OTHER
+elkészíthette	2	OTHER	elkészít
 oberhausenben	2	OTHER
 címszerepre	2	OTHER
 parafenomén	2	OTHER
@@ -441597,7 +441597,7 @@ allélja	2	OTHER
 puskas	2	OTHER
 hőstettek	2	OTHER
 glyptostroboides	2	OTHER
-koncentrálhatott	2	OTHER
+koncentrálhatott	2	OTHER	koncentrál
 sztriptízbár	2	OTHER
 gelsomina	2	OTHER
 viscontit	2	OTHER
@@ -441776,7 +441776,7 @@ tudathasadásos	2	OTHER
 stílusirányzatot	2	OTHER
 veszele	2	OTHER
 sónak	2	NOUN,OTHER	só
-megvásárolhatta	2	OTHER
+megvásárolhatta	2	OTHER	megvásárol
 különállásukat	2	OTHER
 gelnica	2	OTHER
 kovácsműhelyek	2	NOUN,OTHER	kovácsműhely
@@ -441959,7 +441959,7 @@ súlyozva	2	OTHER
 koleralázadásban	2	OTHER
 adansonia	2	OTHER
 szürkénél	2	ADJECTIVE	szürke
-aludjál	2	OTHER
+aludjál	2	OTHER	alszik
 élővilágú	2	OTHER
 sportrendezvényeket	2	OTHER
 meghajtónak	2	NOUN,OTHER	meghajtó
@@ -443255,7 +443255,7 @@ fellépésű	2	OTHER
 betoldása	2	OTHER
 dzu	2	OTHER
 kalba	2	OTHER
-kattintani	2	OTHER
+kattintani	2	OTHER	kattint
 bonyolultságot	2	NOUN,OTHER	bonyolultság
 epizodistaként	2	OTHER
 rávezetni	2	OTHER
@@ -443759,7 +443759,7 @@ bonobo	2	OTHER
 ománba	2	OTHER
 szamburu	2	OTHER
 visione	2	OTHER
-énekelhette	2	OTHER
+énekelhette	2	OTHER	énekel
 criollo	2	OTHER
 vezérelnek	2	OTHER	vezérel
 hatvanévesen	2	OTHER
@@ -444103,7 +444103,7 @@ sárgája	2	NOUN,OTHER
 légzésben	2	NOUN,OTHER	légzés
 citromsavciklusban	2	OTHER
 kötőszövetek	2	OTHER
-megváltoztatnia	2	OTHER
+megváltoztatnia	2	OTHER	megváltoztat
 újraindítási	2	OTHER
 unmanned	2	OTHER
 bazárt	2	NOUN,OTHER	bazár
@@ -445073,7 +445073,7 @@ betalálnia	2	OTHER
 bukayo	2	OTHER
 kuyt	2	OTHER
 egyenlítésért	2	OTHER
-menteniük	2	OTHER
+menteniük	2	OTHER	ment
 calan	2	OTHER
 bronzlabda	2	OTHER
 találatára	2	OTHER
@@ -445153,7 +445153,7 @@ vastagra	2	ADJECTIVE	vastag
 hivatásom	2	OTHER
 gladiátorokat	2	NOUN,OTHER	gladiátor
 hipotónia	2	OTHER
-forrni	2	OTHER
+forrni	2	OTHER	forr
 szcenírozott	2	OTHER
 vérfoltok	2	OTHER
 talpazat	2	OTHER
@@ -445491,7 +445491,7 @@ atef	2	OTHER
 csendőrtiszti	2	OTHER
 upfront	2	OTHER
 ujjlenyomatokat	2	NOUN,OTHER	ujjlenyomat
-ajánlaná	2	OTHER
+ajánlaná	2	OTHER	ajánl
 capibaribe	2	OTHER
 entrada	2	OTHER
 rexszel	2	OTHER
@@ -445625,7 +445625,7 @@ ottfelejtett	2	OTHER
 bartot	2	OTHER
 smithers	2	OTHER
 ugm	2	OTHER
-emelnünk	2	OTHER
+emelnünk	2	OTHER	emel
 aktákban	2	NOUN,OTHER	akta
 peterman	2	OTHER
 maramures	2	OTHER
@@ -446356,7 +446356,7 @@ kitérített	2	OTHER
 bánkódik	2	OTHER
 nougaro	2	OTHER
 kantonbeli	2	OTHER
-rakhatnak	2	OTHER	rakhat
+rakhatnak	2	OTHER	rak
 turque	2	OTHER
 batterie	2	OTHER
 foreland	2	OTHER
@@ -498111,7 +498111,7 @@ dll-eket	1	OTHER
 bankettre	1	NOUN,OTHER	bankett
 ficaria	1	OTHER
 csoportjaiból	1	OTHER
-képzelhetjük	1	OTHER
+képzelhetjük	1	OTHER	képzel
 számolások	1	OTHER
 fegyvermentes	1	OTHER
 beszüntetéséig	1	OTHER
@@ -498170,7 +498170,7 @@ pitagorasz-tételt	1	NOUN,OTHER	pitagorasz-tétel
 estados	1	OTHER
 felső-normandia	1	OTHER
 önszervező	1	OTHER
-eldönthetjük	1	OTHER
+eldönthetjük	1	OTHER	eldönt
 ciklusokkal	1	NOUN,OTHER	ciklus
 összeállva	1	OTHER
 sejtfalak	1	NOUN,OTHER	sejtfal
@@ -498317,7 +498317,7 @@ adnánk	1	OTHER	ad
 megbecsülésre	1	OTHER
 kezdetlegesnek	1	ADJECTIVE	kezdetleges
 monopóliumnak	1	NOUN,OTHER	monopólium
-számolhat	1	OTHER
+számolhat	1	OTHER	számol
 konkurensei	1	OTHER
 poszteren	1	NOUN,OTHER	poszter
 hallókészülék	1	NOUN,OTHER
@@ -499304,7 +499304,7 @@ megég	1	OTHER
 kiégeti	1	OTHER
 altengernagynak	1	OTHER
 műkincsekkel	1	OTHER
-megszerezhessék	1	OTHER
+megszerezhessék	1	OTHER	megszerez
 rennel	1	OTHER
 dushku	1	OTHER
 felüljáróról	1	NOUN,OTHER	felüljáró
@@ -499594,7 +499594,7 @@ borsák	1	OTHER
 ígéretük	1	OTHER
 kikerüljék	1	OTHER
 szénásszekér	1	OTHER
-elvégezhetik	1	OTHER
+elvégezhetik	1	OTHER	elvégez
 felöklelte	1	OTHER
 életkörülményein	1	OTHER
 beszámolóval	1	NOUN,OTHER	beszámoló
@@ -499850,7 +499850,7 @@ rendőrhadnagy	1	OTHER
 papert	1	OTHER
 muzzy	1	OTHER
 ellenőrizhessék	1	OTHER
-elmenő	1	OTHER
+elmenő	1	OTHER	elmegy
 kiszucai	1	OTHER
 textilüzem	1	OTHER
 eveznek	1	OTHER	evez
@@ -500147,7 +500147,7 @@ fásított	1	OTHER
 mozgalmassá	1	ADJECTIVE	mozgalmas
 tóthfalussy	1	OTHER
 szakemberhiány	1	OTHER
-beállíthatja	1	OTHER
+beállíthatja	1	OTHER	beállít
 jobbágyháza	1	OTHER
 neugeb	1	OTHER
 életszemléletét	1	OTHER
@@ -500499,7 +500499,7 @@ falumúzeumot	1	OTHER
 legényeket	1	OTHER
 süteménnyel	1	NOUN,OTHER	sütemény
 nehézharckocsi	1	OTHER
-elpusztítható	1	OTHER
+elpusztítható	1	OTHER	elpusztít
 vajdához	1	NOUN,OTHER	vajda
 adóalapot	1	OTHER
 szövetkezethez	1	NOUN,OTHER	szövetkezet
@@ -500974,7 +500974,7 @@ pikárdiában	1	OTHER
 zónákból	1	NOUN,OTHER	zóna
 közbeékelt	1	OTHER
 gyalogoshadosztályt	1	OTHER
-megakadályozzanak	1	OTHER
+megakadályozzanak	1	OTHER	megakadályoz
 lcm	1	OTHER
 kanadaiaknak	1	NOUN,ADJECTIVE	kanadai
 kommandósai	1	OTHER
@@ -501110,7 +501110,7 @@ eltúlozva	1	OTHER
 beszedte	1	OTHER	beszed
 szőlőművelésből	1	OTHER
 irányelvben	1	NOUN,OTHER	irányelv
-eldönteniük	1	OTHER
+eldönteniük	1	OTHER	eldönt
 élénkebben	1	OTHER
 cibakházi	1	OTHER
 bíráskodásról	1	OTHER
@@ -502122,7 +502122,7 @@ számolatlanul	1	OTHER
 nationalen	1	OTHER
 dtischer	1	OTHER
 okozhasson	1	OTHER	okozhat
-elvégezhessék	1	OTHER
+elvégezhessék	1	OTHER	elvégez
 ivóvízforrás	1	OTHER
 paradigmái	1	OTHER
 szűzanya-templom	1	OTHER
@@ -502970,7 +502970,7 @@ páron	1	NOUN,OTHER	pár
 abschnitt	1	OTHER
 adagra	1	NOUN,OTHER	adag
 előkezelés	1	OTHER
-igazolhatatlan	1	OTHER
+igazolhatatlan	1	OTHER	igazol
 jenkinst	1	OTHER
 felfedezéseikért	1	OTHER
 heidit	1	OTHER
@@ -503209,7 +503209,7 @@ segédhadak	1	OTHER
 fohásza	1	OTHER
 jaipur	1	OTHER
 vándorkiállítása	1	OTHER
-megváltoztathatjuk	1	OTHER
+megváltoztathatjuk	1	OTHER	megváltoztat
 wratislaw	1	OTHER
 átszellemült	1	OTHER
 bicoccai	1	OTHER
@@ -503302,7 +503302,7 @@ kantonbeliek	1	OTHER
 erősítőn	1	NOUN,OTHER	erősítő
 műsorsugárzás	1	OTHER
 hátfalán	1	OTHER
-vadászhattak	1	OTHER
+vadászhattak	1	OTHER	vadászik
 karavella	1	OTHER
 panorámában	1	NOUN,OTHER	panoráma
 alvadt	1	OTHER
@@ -503595,7 +503595,7 @@ winchesterek	1	OTHER
 kongregációban	1	NOUN,OTHER	kongregáció
 körkörösség	1	OTHER
 domen	1	OTHER
-kitaláló	1	OTHER
+kitaláló	1	OTHER	kitalál
 enklávénak	1	OTHER
 kívánalmak	1	NOUN,OTHER	kívánalom
 wyspa	1	OTHER
@@ -503634,7 +503634,7 @@ epist	1	OTHER
 megforgatta	1	OTHER
 sinatrát	1	OTHER
 művészcsaládba	1	OTHER
-megismerhettük	1	OTHER
+megismerhettük	1	OTHER	megismer
 történelemelőtti	1	OTHER
 érdemtelenül	1	OTHER
 száműzetésébe	1	OTHER
@@ -504058,7 +504058,7 @@ clawson	1	OTHER
 virágzatokban	1	NOUN,OTHER	virágzat
 kántálása	1	OTHER
 főpróbákon	1	OTHER
-átadná	1	OTHER
+átadná	1	OTHER	átad
 maffiózókat	1	OTHER
 redői	1	OTHER
 katalina	1	OTHER
@@ -505040,7 +505040,7 @@ dokumentumellátási	1	OTHER
 vámügyekben	1	OTHER
 ingatlanvagyon	1	OTHER
 kedvezményről	1	NOUN,OTHER	kedvezmény
-emelhetnek	1	OTHER
+emelhetnek	1	OTHER	emel
 badinszky	1	OTHER
 külügyminisztériumában	1	OTHER
 hollóidő	1	OTHER
@@ -505223,7 +505223,7 @@ sunnal	1	OTHER
 izgatottá	1	ADJECTIVE	izgatott
 aidában	1	OTHER
 sulpicia	1	OTHER
-leadniuk	1	OTHER
+leadniuk	1	OTHER	lead
 moatsz	1	OTHER
 lee-től	1	OTHER
 knaak	1	OTHER
@@ -505295,7 +505295,7 @@ bábjuk	1	OTHER
 orbittal	1	OTHER
 paoletta	1	OTHER
 teau-d	1	OTHER
-kipróbálhassa	1	OTHER
+kipróbálhassa	1	OTHER	kipróbál
 solitario	1	OTHER
 sft	1	OTHER
 miassz	1	OTHER
@@ -506916,7 +506916,7 @@ matucci	1	OTHER
 tárgykörű	1	OTHER
 közzétételéhez	1	OTHER
 sokszorosítását	1	OTHER
-függeni	1	OTHER
+függeni	1	OTHER	függ
 ablakozó	1	OTHER
 kihangsúlyozására	1	OTHER
 lgt-vel	1	OTHER
@@ -507226,7 +507226,7 @@ visszavezették	1	OTHER
 pluginok	1	OTHER
 karolja	1	OTHER	karol
 elhatárolására	1	OTHER
-rakjon	1	OTHER
+rakjon	1	OTHER	rak
 metódusnak	1	OTHER
 aktivizálódik	1	OTHER
 hálózatkezelés	1	OTHER
@@ -507804,7 +507804,7 @@ számozásának	1	OTHER
 fejünkben	1	NOUN,OTHER	fejünk
 féregűző	1	OTHER
 antibiotikumokra	1	NOUN,OTHER	antibiotikum
-fogyasszanak	1	OTHER
+fogyasszanak	1	OTHER	fogyaszt
 ismerősként	1	NOUN,ADJECTIVE	ismerős
 heatley	1	OTHER
 szereplőkből	1	NOUN,OTHER	szereplő
@@ -507889,7 +507889,7 @@ vagyonvisszaszerzési	1	OTHER
 k-hoz	1	OTHER
 gyógykezelések	1	NOUN,OTHER	gyógykezelés
 holdév	1	OTHER
-változtatná	1	OTHER
+változtatná	1	OTHER	változtat
 epizódjától	1	OTHER
 visszahoznia	1	OTHER
 jba	1	OTHER
@@ -508021,7 +508021,7 @@ carollal	1	OTHER
 melegházi	1	ADJECTIVE
 danziger	1	OTHER
 rablásnak	1	OTHER
-kiderítenie	1	OTHER
+kiderítenie	1	OTHER	kiderít
 vállalkozásából	1	OTHER
 hatástalanítsa	1	OTHER
 mcenery	1	OTHER
@@ -509313,7 +509313,7 @@ lövésze	1	OTHER
 agyával	1	NOUN,OTHER	agy
 felvilágosítva	1	OTHER
 fortuny	1	OTHER
-lőhettek	1	OTHER
+lőhettek	1	OTHER	lő
 aprószemű	1	OTHER
 kalapácsfej	1	OTHER
 elszáguld	1	OTHER
@@ -509619,7 +509619,7 @@ jogkörében	1	OTHER
 zámku	1	OTHER
 alapelvekkel	1	NOUN,OTHER	alapelv
 megosztásához	1	OTHER
-bíznia	1	OTHER
+bíznia	1	OTHER	bíz
 spórol	1	OTHER
 etnikumból	1	NOUN,OTHER	etnikum
 kocsijaival	1	NOUN,OTHER	kocsijai
@@ -509853,7 +509853,7 @@ adiku	1	OTHER
 szent-benedeki	1	OTHER
 ruines	1	OTHER
 seregekben	1	NOUN,OTHER	sereg
-megállíthatja	1	OTHER
+megállíthatja	1	OTHER	megállít
 talpazatán	1	OTHER
 régiséget	1	NOUN,OTHER	régiség
 scriptnyelvek	1	OTHER
@@ -510626,7 +510626,7 @@ albumnyi	1	OTHER
 rajongóim	1	OTHER
 előadóművészekkel	1	OTHER
 fenségesen	1	ADJECTIVE	fenséges
-sokkolni	1	OTHER
+sokkolni	1	OTHER	sokkol
 legendájából	1	OTHER
 homoszexualitására	1	OTHER
 főemlősökben	1	OTHER
@@ -511206,7 +511206,7 @@ kilégzési	1	OTHER
 vasculitis	1	OTHER
 asztallap	1	NOUN,OTHER
 magasabbról	1	OTHER	magasabb
-elhelyezendő	1	OTHER
+elhelyezendő	1	OTHER	elhelyez
 tiltakozásnak	1	NOUN,OTHER	tiltakozás
 isenheimi	1	OTHER
 cannstatt	1	OTHER
@@ -511672,7 +511672,7 @@ nehézségen	1	NOUN,OTHER	nehézség
 interlaced	1	OTHER
 labradori	1	OTHER
 youngi	1	OTHER
-pihennie	1	OTHER
+pihennie	1	OTHER	pihen
 elkergetni	1	OTHER
 evettke	1	OTHER
 rajziskolába	1	OTHER
@@ -511705,7 +511705,7 @@ példakód	1	OTHER
 nyirkosabb	1	ADJECTIVE	nyirkos
 szakítós	1	OTHER
 egyenletű	1	OTHER
-megadhatunk	1	OTHER
+megadhatunk	1	OTHER	megad
 hakone	1	OTHER
 infrastruktúrán	1	NOUN,OTHER	infrastruktúra
 tisseurs	1	OTHER
@@ -512771,7 +512771,7 @@ selyemkereskedő	1	OTHER
 utóéletéről	1	OTHER
 credi	1	OTHER
 anatómiájával	1	OTHER
-megtudjon	1	OTHER
+megtudjon	1	OTHER	megtud
 ludwigia	1	OTHER
 méze	1	OTHER
 hőemelkedés	1	NOUN,OTHER
@@ -513936,7 +513936,7 @@ fejlövéssel	1	OTHER
 üzemanyag-takarékos	1	OTHER
 csatájuk	1	OTHER
 összpontosítását	1	OTHER
-indítaniuk	1	OTHER
+indítaniuk	1	OTHER	indít
 divatdiktátorok	1	OTHER
 scyliorhinus	1	OTHER
 testhosszúságot	1	OTHER
@@ -513998,7 +513998,7 @@ sorakoztatja	1	OTHER
 árnyékolással	1	OTHER
 királynőinek	1	OTHER
 történetvezetése	1	OTHER
-elmenekülhet	1	OTHER
+elmenekülhet	1	OTHER	elmenekül
 pályaszerkesztőt	1	OTHER
 friedell	1	OTHER
 bútorgyárban	1	OTHER
@@ -514218,7 +514218,7 @@ beadási	1	OTHER
 nyájimmunitás	1	NOUN,OTHER
 meningococcus	1	OTHER
 illetők	1	NOUN,ADJECTIVE	illető
-számolhatnak	1	OTHER
+számolhatnak	1	OTHER	számol
 zenebolt	1	OTHER
 angyallá	1	NOUN,OTHER	angyal
 jóért	1	NOUN,ADJECTIVE	jó
@@ -514285,7 +514285,7 @@ cerkva	1	OTHER
 szé	1	OTHER
 al-a	1	OTHER
 euler-formula	1	OTHER
-kitalálnia	1	OTHER
+kitalálnia	1	OTHER	kitalál
 szakközépiskolákban	1	NOUN,OTHER	szakközépiskola
 mutatójuk	1	OTHER
 karakitajok	1	OTHER
@@ -515365,7 +515365,7 @@ vignjevi	1	OTHER
 ahjupera	1	OTHER
 sebességváltós	1	OTHER
 álmodói	1	OTHER
-lőhető	1	OTHER
+lőhető	1	OTHER	lő
 robbanásbiztos	1	OTHER
 kws	1	OTHER
 desperados	1	OTHER
@@ -516190,7 +516190,7 @@ rolo	1	OTHER
 unji	1	OTHER
 khoroshev	1	OTHER
 cc-ben	1	OTHER
-elhelyező	1	OTHER
+elhelyező	1	OTHER	elhelyez
 epipedobates	1	OTHER
 batrachuperus	1	OTHER
 nagyállomástól	1	OTHER
@@ -516326,7 +516326,7 @@ pleurodema	1	OTHER
 metroliner	1	OTHER
 ötlettelen	1	OTHER
 amoenus	1	OTHER
-ölniük	1	OTHER
+ölniük	1	OTHER	öl
 idegenvezetője	1	OTHER
 jovi-albumok	1	OTHER
 mantellinae	1	OTHER
@@ -516700,7 +516700,7 @@ szvse	1	OTHER
 bailey-vel	1	OTHER
 maturin	1	OTHER
 neorokokó	1	OTHER
-igazolhatott	1	OTHER
+igazolhatott	1	OTHER	igazol
 skim	1	OTHER
 decticus	1	OTHER
 entomologique	1	OTHER
@@ -517815,7 +517815,7 @@ megítéli	1	OTHER	megítél
 nyilatkoztatja	1	OTHER
 szenvedésből	1	NOUN,OTHER	szenvedés
 kardec	1	OTHER
-következtethet	1	OTHER
+következtethet	1	OTHER	következtet
 létezőre	1	ADJECTIVE	létező
 összefüggésére	1	NOUN,OTHER	összefüggés
 kényszerítené	1	OTHER	kényszerít
@@ -518435,7 +518435,7 @@ dióféléket	1	OTHER
 fenyőmagot	1	NOUN,OTHER	fenyőmag
 legízletesebb	1	ADJECTIVE	ízletes
 atalhöyük	1	OTHER
-beszélgethettek	1	OTHER
+beszélgethettek	1	OTHER	beszélget
 automatizálással	1	OTHER
 schroder	1	OTHER
 kisfilmjei	1	OTHER
@@ -518680,7 +518680,7 @@ miniatúrafestő	1	OTHER
 lipschitz	1	OTHER
 heslov	1	OTHER
 támadhasson	1	OTHER	támadhat
-megtudhattuk	1	OTHER
+megtudhattuk	1	OTHER	megtud
 ráismerni	1	OTHER
 erzsebet	1	OTHER
 gaetana	1	OTHER
@@ -519098,7 +519098,7 @@ fluktuációk	1	NOUN,OTHER	fluktuáció
 továbbgondolt	1	OTHER
 időzítettek	1	OTHER	időzít
 féreglyuk	1	OTHER
-elpusztítson	1	OTHER
+elpusztítson	1	OTHER	elpusztít
 felkeltenie	1	OTHER	felkelt
 értékszám	1	OTHER
 körpers	1	OTHER
@@ -519366,7 +519366,7 @@ béla-filmek	1	OTHER
 hollywoodnak	1	OTHER
 mondatára	1	NOUN,OTHER	mondat
 dalfüzér	1	OTHER
-legyőzhessék	1	OTHER
+legyőzhessék	1	OTHER	legyőz
 dokumentáris	1	OTHER
 beavatva	1	OTHER
 jelige	1	OTHER
@@ -519611,7 +519611,7 @@ színházépületben	1	OTHER
 játszatott	1	OTHER
 pénzalapot	1	NOUN,OTHER	pénzalap
 játszásra	1	OTHER
-beállítania	1	OTHER
+beállítania	1	OTHER	beállít
 agárdy-emléklánc	1	OTHER
 ruehl	1	OTHER
 készpénzforgalomban	1	OTHER
@@ -519805,7 +519805,7 @@ vezérlésében	1	OTHER
 incertus	1	OTHER
 kolecisztokinin	1	OTHER
 environnement	1	OTHER
-koncentrálhat	1	OTHER
+koncentrálhat	1	OTHER	koncentrál
 kattintásra	1	NOUN,OTHER	kattintás
 ipolyt	1	OTHER
 angarano	1	OTHER
@@ -520027,7 +520027,7 @@ antidote	1	OTHER
 közvetítsenek	1	OTHER
 elképedve	1	OTHER
 szlovo	1	OTHER
-elhelyeznie	1	OTHER
+elhelyeznie	1	OTHER	elhelyez
 kenyérkereset	1	OTHER
 avna	1	OTHER
 szinkronjának	1	OTHER
@@ -520127,7 +520127,7 @@ eszmével	1	NOUN,OTHER	eszme
 kőszeg-vasútvonal	1	OTHER
 tilcsik	1	OTHER
 listákkal	1	NOUN,OTHER	lista
-törlendő	1	OTHER
+törlendő	1	OTHER	töröl
 műveletnél	1	NOUN,OTHER	művelet
 ripuári	1	OTHER
 szeretőivel	1	OTHER
@@ -520194,7 +520194,7 @@ kihallgattak	1	OTHER	kihallgat
 együttlétük	1	OTHER
 exponálta	1	OTHER	exponál
 napsütésnek	1	NOUN,OTHER	napsütés
-elhagynák	1	OTHER
+elhagynák	1	OTHER	elhagy
 defektus	1	OTHER
 almára	1	NOUN,OTHER	alma
 caninum	1	OTHER
@@ -520388,7 +520388,7 @@ periodicitással	1	OTHER
 misit	1	PROPER_NOUN
 bakony-ér	1	OTHER
 patikák	1	NOUN,OTHER	patika
-csökkenteniük	1	OTHER
+csökkenteniük	1	OTHER	csökkent
 franciákból	1	NOUN,ADJECTIVE	francia
 offiziere	1	OTHER
 kreta	1	OTHER
@@ -520664,7 +520664,7 @@ igazgató-főorvos	1	OTHER
 typu	1	OTHER
 mode-ot	1	OTHER
 koncertsorozatuk	1	OTHER
-kihagyható	1	OTHER
+kihagyható	1	OTHER	kihagy
 tiszteletadásként	1	OTHER
 lökdösődés	1	OTHER
 standardokat	1	OTHER
@@ -521286,7 +521286,7 @@ rejteki	1	OTHER
 noszvajon	1	OTHER
 c-beli	1	OTHER
 manastirea	1	OTHER
-kelhettek	1	OTHER
+kelhettek	1	OTHER	kel
 vasszeg	1	OTHER
 zupkó	1	OTHER
 thj	1	OTHER
@@ -521419,7 +521419,7 @@ plop	1	OTHER
 de-a	1	OTHER
 fehérkői	1	OTHER
 hókuszpókusz	1	OTHER
-kifizethesse	1	OTHER
+kifizethesse	1	OTHER	kifizet
 steinau	1	OTHER
 interpretatio	1	OTHER
 begründet	1	OTHER
@@ -521725,7 +521725,7 @@ völgységi-patak	1	OTHER
 tepsi	1	NOUN,OTHER
 nagyszékely	1	OTHER
 pári	1	OTHER
-énekelhet	1	OTHER
+énekelhet	1	OTHER	énekel
 színészekhez	1	NOUN,OTHER	színész
 költöztessék	1	OTHER
 költségvetésébe	1	OTHER
@@ -522085,7 +522085,7 @@ nyeső	1	OTHER
 tolmácsnak	1	NOUN,OTHER	tolmács
 garampáld	1	OTHER
 mókák	1	NOUN,OTHER	móka
-élvezhetjük	1	OTHER
+élvezhetjük	1	OTHER	élvez
 trance-fusion	1	OTHER
 hegyláb	1	OTHER
 sphegodes	1	OTHER
@@ -522194,7 +522194,7 @@ mátai	1	OTHER
 nagykanizsáról	1	OTHER
 honnecourt	1	OTHER
 erdeifenyővel	1	OTHER
-megnyerhette	1	OTHER
+megnyerhette	1	OTHER	megnyer
 fischernek	1	PROPER_NOUN
 családvédelem	1	OTHER
 normakontroll	1	OTHER
@@ -523698,7 +523698,7 @@ falsíkból	1	OTHER
 bejáratából	1	OTHER
 erbed	1	OTHER
 warb	1	OTHER
-megöllek	1	OTHER
+megöllek	1	OTHER	megöl
 berúgta	1	OTHER	berúg
 termésére	1	OTHER
 elő-ázsia	1	OTHER
@@ -524476,7 +524476,7 @@ androméda-törzs	1	OTHER
 tikk	1	OTHER
 főnöküket	1	OTHER
 acetil-koenzim-a	1	OTHER
-elfoglalható	1	OTHER
+elfoglalható	1	OTHER	elfoglal
 alkmaiónidák	1	OTHER
 kisberk	1	OTHER
 kihallgatásokon	1	NOUN,OTHER	kihallgatás
@@ -524880,7 +524880,7 @@ antiretrovirális	1	OTHER
 sejt-sejt	1	OTHER
 célszerűtlen	1	ADJECTIVE
 venizelosz	1	OTHER
-elmenekülhetnek	1	OTHER
+elmenekülhetnek	1	OTHER	elmenekül
 újrahangszerelte	1	OTHER
 lábfején	1	OTHER
 boiótiába	1	OTHER
@@ -526368,7 +526368,7 @@ belemniteszek	1	OTHER
 pimaszok	1	NOUN,ADJECTIVE	pimasz
 egyeneseknek	1	NOUN,ADJECTIVE	egyenes
 mernoferré	1	OTHER
-pihenhet	1	OTHER
+pihenhet	1	OTHER	pihen
 százötvenezer	1	OTHER
 védelemből	1	NOUN,OTHER	védelem
 wallacii	1	OTHER
@@ -526508,7 +526508,7 @@ timbuktut	1	OTHER
 bamakóban	1	OTHER
 coupable	1	OTHER
 karakterizáció	1	OTHER
-növelendő	1	OTHER
+növelendő	1	OTHER	növel
 kézfeje	1	OTHER
 korongokkal	1	NOUN,OTHER	korong
 fidalgo	1	OTHER
@@ -526703,7 +526703,7 @@ rieux	1	OTHER
 susan-nek	1	OTHER
 tomtól	1	OTHER
 észrevegyék	1	OTHER	észrevesz
-lőniük	1	OTHER
+lőniük	1	OTHER	lő
 inainak	1	OTHER
 tapadásának	1	OTHER
 tuberositas	1	OTHER
@@ -526747,7 +526747,7 @@ frekvenciagazdálkodási	1	OTHER
 hatáskörökről	1	NOUN,OTHER	hatáskör
 sportszakember	1	OTHER
 orthonyx	1	OTHER
-felkészülnie	1	OTHER
+felkészülnie	1	OTHER	felkészül
 tomorri	1	OTHER
 sotir	1	OTHER
 rrik	1	OTHER
@@ -529460,7 +529460,7 @@ californián	1	OTHER
 edda-dalok	1	OTHER
 számírásban	1	OTHER
 lerakódást	1	NOUN,OTHER	lerakódás
-fejezhetik	1	OTHER
+fejezhetik	1	OTHER	fejez
 suber	1	OTHER
 megfelelőbbnek	1	OTHER
 kaszálható	1	OTHER	kaszál
@@ -529594,7 +529594,7 @@ foghatta	1	OTHER	foghat
 indítóállványok	1	OTHER
 aldrinnal	1	OTHER
 felhasználhatósági	1	OTHER
-elkezdhették	1	OTHER
+elkezdhették	1	OTHER	elkezd
 ílán	1	OTHER
 csatározást	1	OTHER
 irányváltását	1	OTHER
@@ -529938,7 +529938,7 @@ cefta	1	OTHER
 vlada	1	OTHER
 museumsquartier	1	OTHER
 tíztől	1	OTHER	tíz
-feltétek	1	OTHER
+feltétek	1	OTHER	feltesz
 karbamazepin	1	OTHER
 kvadrupól	1	OTHER
 hűtőtorony	1	OTHER
@@ -530193,7 +530193,7 @@ motelban	1	OTHER
 fizikummal	1	OTHER
 derengés	1	OTHER
 kiterveli	1	OTHER
-észrevenné	1	OTHER
+észrevenné	1	OTHER	észrevesz
 amaltheia	1	OTHER
 lógatva	1	OTHER
 sorshúzás	1	OTHER
@@ -532678,7 +532678,7 @@ rovást	1	NOUN,OTHER	rovás
 alkuvó	1	OTHER	alkuszik
 hadifogollyal	1	NOUN,OTHER	hadifogoly
 bátos	1	OTHER
-lángolni	1	OTHER
+lángolni	1	OTHER	lángol
 tetőszerkezetű	1	OTHER
 zárszerkezete	1	OTHER
 eltölteniük	1	OTHER
@@ -533062,7 +533062,7 @@ gyügyi	1	OTHER
 sajókirályi	1	OTHER
 kogler	1	OTHER
 studiosnak	1	OTHER
-kifizetniük	1	OTHER
+kifizetniük	1	OTHER	kifizet
 családtagjuk	1	OTHER
 nyilatkozataikban	1	OTHER
 dalsorrenddel	1	OTHER
@@ -533353,7 +533353,7 @@ fejrészt	1	OTHER
 korabl	1	OTHER
 szenzorai	1	OTHER
 ágyukban	1	NOUN,OTHER	ágyuk
-megtudhatta	1	OTHER
+megtudhatta	1	OTHER	megtud
 megrettentek	1	OTHER
 eddigieket	1	ADJECTIVE	eddigi
 beszédértés	1	OTHER
@@ -533537,7 +533537,7 @@ novemberéből	1	NOUN,OTHER	november
 zágrábon	1	OTHER
 pártvezetésnek	1	OTHER
 küldöttségével	1	OTHER
-meghalniuk	1	OTHER
+meghalniuk	1	OTHER	meghal
 halottakra	1	NOUN,ADJECTIVE	halott
 archivumban	1	OTHER
 septickij	1	OTHER
@@ -533659,7 +533659,7 @@ holdautó	1	OTHER
 hajolni	1	OTHER	hajlik
 kalapácsával	1	OTHER
 halasztása	1	OTHER
-ejteniük	1	OTHER
+ejteniük	1	OTHER	ejt
 bedécs	1	OTHER
 kamotsay	1	OTHER
 tenyésztője	1	OTHER
@@ -533824,7 +533824,7 @@ kőtáblákat	1	OTHER
 munkavállalást	1	NOUN,OTHER	munkavállalás
 sárival	1	OTHER
 kígyóról	1	NOUN,OTHER	kígyó
-megélhet	1	OTHER
+megélhet	1	OTHER	megél
 összegez	1	VERB
 haack	1	OTHER
 vajdaszentiványi	1	OTHER
@@ -534120,7 +534120,7 @@ rászáll	1	OTHER
 ligakupa-döntőn	1	OTHER
 farkasoktól	1	NOUN,OTHER	farkas
 fajtáktól	1	NOUN,OTHER	fajta
-ejthetik	1	OTHER
+ejthetik	1	OTHER	ejt
 haldon	1	OTHER
 errata	1	OTHER
 ugrunk	1	OTHER	ugrik
@@ -534247,7 +534247,7 @@ gattopardo	1	OTHER
 streghe	1	OTHER
 pontértékek	1	OTHER
 ranglistáját	1	OTHER
-törölheti	1	OTHER
+törölheti	1	OTHER	töröl
 dollárja	1	OTHER
 ddm	1	OTHER
 omajjádokat	1	OTHER
@@ -534433,7 +534433,7 @@ tenigl-takács	1	OTHER
 lézerfizikai	1	OTHER
 suppo	1	OTHER
 hszian-cung	1	OTHER
-húzzad	1	OTHER
+húzzad	1	OTHER	húz
 emésztését	1	OTHER
 éhínségtől	1	NOUN,OTHER	éhínség
 felirattan	1	OTHER
@@ -534556,7 +534556,7 @@ neveljünk	1	OTHER
 ducktales	1	OTHER
 mujo	1	OTHER
 animestars	1	OTHER
-kipróbálhassák	1	OTHER
+kipróbálhassák	1	OTHER	kipróbál
 összetűzéshez	1	OTHER
 estekkel	1	OTHER
 adattartalom	1	OTHER
@@ -534675,7 +534675,7 @@ hangulatába	1	NOUN,OTHER	hangulat
 domes	1	OTHER
 ravnice	1	OTHER
 vitovecz	1	OTHER
-elmenekülhetett	1	OTHER
+elmenekülhetett	1	OTHER	elmenekül
 spangár	1	OTHER
 aquilius	1	OTHER
 fejezetébe	1	OTHER
@@ -534747,7 +534747,7 @@ nki	1	OTHER
 elégedetlenségi	1	OTHER
 mwanza	1	OTHER
 absentia	1	OTHER
-bevándorolni	1	OTHER
+bevándorolni	1	OTHER	bevándorol
 vaupés	1	OTHER
 spanyolokhoz	1	NOUN,ADJECTIVE	spanyol
 granadilla	1	OTHER
@@ -534762,7 +534762,7 @@ iszfara	1	OTHER
 köztem	1	OTHER
 eldugult	1	OTHER
 erőszakolók	1	OTHER
-igazolhatják	1	OTHER
+igazolhatják	1	OTHER	igazol
 fegyverhasználatra	1	OTHER
 tragédiaköltők	1	OTHER
 helyhatóságok	1	NOUN,OTHER	helyhatóság
@@ -534787,7 +534787,7 @@ nyújtottabb	1	OTHER
 október-december	1	OTHER
 hettie	1	OTHER
 visszakoztak	1	OTHER	visszakozik
-értékelnie	1	OTHER
+értékelnie	1	OTHER	értékel
 afrikaansban	1	NOUN,ADJECTIVE	afrikaans
 sörfőzést	1	OTHER
 óriáshojsza	1	OTHER
@@ -534984,7 +534984,7 @@ meghalás	1	OTHER
 elővételezett	1	OTHER
 imádsághoz	1	NOUN,OTHER	imádság
 mennyiségéhez	1	NOUN,OTHER	mennyisége
-helyezhettek	1	OTHER
+helyezhettek	1	OTHER	helyez
 kedvezményezettjei	1	OTHER
 önszerveződése	1	OTHER
 tartalomkészítők	1	NOUN,OTHER	tartalomkészítő
@@ -535045,7 +535045,7 @@ periódusba	1	NOUN,OTHER	periódus
 előhívta	1	OTHER	előhív
 délelőttre	1	NOUN,OTHER	délelőtt
 befogását	1	OTHER
-indíthasson	1	OTHER	indíthat
+indíthasson	1	OTHER	indít
 pozicionálása	1	OTHER
 sorstársával	1	OTHER
 ferina	1	OTHER
@@ -535484,7 +535484,7 @@ sterilis	1	OTHER
 turquie	1	OTHER
 lour	1	OTHER
 cimpái	1	OTHER
-javítaná	1	OTHER
+javítaná	1	OTHER	javít
 diszpozíciója	1	OTHER
 átváltozó	1	OTHER
 spóratokok	1	OTHER
@@ -535982,7 +535982,7 @@ csiszolására	1	OTHER
 topázok	1	NOUN,OTHER	topáz
 hidroxilgyök	1	OTHER
 szikrázik	1	VERB
-felhívhatja	1	OTHER
+felhívhatja	1	OTHER	felhív
 alpbach	1	OTHER
 megtanítsák	1	OTHER
 halottasházban	1	OTHER
@@ -535997,7 +535997,7 @@ lutein	1	OTHER
 bha	1	OTHER
 stabilizálószer	1	OTHER
 auditált	1	OTHER
-helyezhetnek	1	OTHER
+helyezhetnek	1	OTHER	helyez
 csiffár	1	OTHER
 ildomos	1	OTHER
 appendicitis	1	OTHER
@@ -537842,7 +537842,7 @@ konyhájába	1	OTHER
 növendékével	1	OTHER
 nyugat-közép-anglia	1	OTHER
 tewkesbury	1	OTHER
-lőhetnek	1	OTHER
+lőhetnek	1	OTHER	lő
 szidják	1	OTHER	szid
 viteldíjak	1	OTHER
 csigáknak	1	NOUN,OTHER	csiga
@@ -538214,7 +538214,7 @@ kámzsás	1	OTHER
 atlantisia	1	OTHER
 galeata	1	OTHER
 sárgamellű	1	OTHER
-ijeszteni	1	OTHER
+ijeszteni	1	OTHER	ijeszt
 psophia	1	OTHER
 erdeifogoly	1	OTHER
 phodilus	1	OTHER
@@ -538858,7 +538858,7 @@ datenblatt	1	OTHER
 oxidálószerekkel	1	OTHER
 tévéváltozat	1	OTHER
 bixio	1	OTHER
-elkezdené	1	OTHER
+elkezdené	1	OTHER	elkezd
 szolgálójával	1	OTHER
 scoresby	1	OTHER
 endre-gy	1	OTHER
@@ -538910,7 +538910,7 @@ játékidejét	1	OTHER
 kérkedett	1	OTHER	kérkedik
 munkacsi	1	OTHER
 logoterápia	1	OTHER
-felkészülő	1	OTHER
+felkészülő	1	OTHER	felkészül
 garn	1	OTHER
 millstatti	1	OTHER
 kleinkirchheim	1	OTHER
@@ -540732,7 +540732,7 @@ gagáról	1	OTHER
 hollandlabdarugokupa	1	OTHER
 látványvilággal	1	OTHER
 lemezárugyár	1	OTHER
-beszélgethet	1	OTHER
+beszélgethet	1	OTHER	beszélget
 bazaltbarlangok	1	OTHER
 cseppkőzászló	1	OTHER
 goiano	1	OTHER
@@ -545908,7 +545908,7 @@ tolakodik	1	VERB
 agyagáru	1	NOUN,OTHER
 esténkénti	1	ADJECTIVE
 sörhab	1	NOUN,OTHER
-képzeltelek	1	VERB
+képzeltelek	1	VERB	képzel
 összetűz	1	VERB
 cigánypecsenye	1	NOUN,OTHER
 megmar	1	VERB
@@ -546104,7 +546104,7 @@ almájuk	1	NOUN,OTHER
 derivátum	1	NOUN,OTHER
 lépcsőforduló	1	NOUN,OTHER
 háttérellenőrzés	1	NOUN,OTHER
-öljelek	1	VERB
+öljelek	1	VERB	öl
 zsírtalan	1	ADJECTIVE
 kaik	1	NOUN,OTHER
 andalog	1	VERB
@@ -546260,7 +546260,7 @@ uzsonnázik	1	VERB
 antilopja	1	NOUN,OTHER
 sztomatológia	1	NOUN,OTHER
 kérjelek	1	VERB
-öltelek	1	VERB
+öltelek	1	VERB	öl
 iratgyűjtő	1	NOUN,OTHER
 marketingosztály	1	NOUN,OTHER
 kiábrándít	1	VERB
@@ -886679,7 +886679,7 @@ bevitet	1	VERB	bevisz
 bevándoroltat	1	VERB	bevándorol
 bevásároltat	1	VERB	bevásárol
 bezárat	1	VERB	bezár
-beállíttat	1	VERB	beáll
+beállíttat	1	VERB	beállít
 beásat	1	VERB	beás
 beépíttet	1	VERB	beépít
 beéret	1	VERB	beér
@@ -886813,7 +886813,7 @@ elcseréltet	1	VERB	elcserél
 elcsúsztat	1	VERB	elcsúszik
 eldobat	1	VERB	eldob
 eldugat	1	VERB	eldug
-eldöntet	1	VERB	eldől
+eldöntet	1	VERB	eldönt
 elejtet	1	VERB	elejt
 elemeztet	1	VERB	elemez
 elfakít	1	VERB	elfakul
@@ -886870,7 +886870,7 @@ eloltat	1	VERB	elolt
 elolvastat	1	VERB	elolvas
 eloszlat	1	VERB	eloszlik
 elosztat	1	VERB	eloszt
-elpusztíttat	1	VERB	elpusztul
+elpusztíttat	1	VERB	elpusztít
 elpárologtat	1	VERB
 elraboltat	1	VERB	elrabol
 elrejtet	1	VERB	elrejt
@@ -887023,7 +887023,7 @@ felállíttat	1	VERB	felállít
 felébresztet	1	VERB	felébreszt
 felélet	1	VERB	felél
 feléleszt	1	VERB	feléled
-felépíttet	1	VERB	felépül
+felépíttet	1	VERB	felépít
 felírat	1	VERB	felír
 felöltöztet	1	VERB	felöltözik
 felújíttat	1	VERB	felújít
@@ -887359,14 +887359,14 @@ ketyegtet	1	VERB	ketyeg
 kevertet	1	VERB	kever
 kezdeményeztet	1	VERB	kezdeményez
 kiabáltat	1	VERB	kiabál
-kialakíttat	1	VERB	kialakul
+kialakíttat	1	VERB	kialakít
 kibeszéltet	1	VERB	kibeszél
 kibocsáttat	1	VERB	kibocsát
 kibírat	1	VERB	kibír
 kibővíttet	1	VERB	kibővít
 kicsavartat	1	VERB	kicsavar
 kicseréltet	1	VERB	kicserél
-kideríttet	1	VERB	kiderül
+kideríttet	1	VERB	kiderít
 kidolgoztat	1	VERB	kidolgoz
 kiegészíttet	1	VERB	kiegészít
 kiejtet	1	VERB	kiejt
@@ -887826,7 +887826,7 @@ megvárat	1	VERB	megvár
 megvásároltat	1	VERB	megvásárol
 megvédet	1	VERB	megvéd
 megállapíttat	1	VERB	megállapít
-megállíttat	1	VERB	megáll
+megállíttat	1	VERB	megállít
 megérintet	1	VERB	megérint
 megértet	1	VERB
 megígértet	1	VERB	megígér
@@ -914494,8 +914494,8 @@ félévesről	1	ADJECTIVE	féléves
 félévesekről	1	ADJECTIVE	féléves
 félévestől	1	ADJECTIVE	féléves
 félévesektől	1	ADJECTIVE	féléves
-félőbb	1	ADJECTIVE	félő
-legfélőbb	1	ADJECTIVE	félő
+félőbb	1	ADJECTIVE	fél
+legfélőbb	1	ADJECTIVE	fél
 fémesebb	1	ADJECTIVE	fémes
 legfémesebb	1	ADJECTIVE	fémes
 fémesek	1	ADJECTIVE	fémes

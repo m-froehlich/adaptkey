@@ -126,7 +126,31 @@ class Turkish(unittest.TestCase):
         self.assertEqual({"yiyecek"}, functions(more_tables.turkish_verb("yemek", "yer"))["IND;FUT;3;SG"])
 
 
+class Turkic(unittest.TestCase):
+    def noun(self, lemma, code):
+        return functions(more_tables.turkic_noun(lemma, code, more_tables.soft_stems(lemma, code)[0]))
+
+    def test_nouns_in_three_languages(self):
+        self.assertEqual({"kitabında"}, self.noun("kitap", "tr")["LOC;SG;PSS3"])
+        self.assertEqual({"gəminin"}, self.noun("gəmi", "az")["GEN;SG"])
+        self.assertEqual({"uşağım"}, self.noun("uşaq", "az")["NOM;SG;PSS1"])
+        self.assertEqual({"yurakka"}, self.noun("yurak", "uz")["DAT;SG"])
+        self.assertEqual({"yuragim"}, self.noun("yurak", "uz")["NOM;SG;PSS1"])
+
+    def test_uzbek_verb(self):
+        verb = functions(more_tables.uzbek_verb("qilmoq"))
+        self.assertEqual({"qiladi"}, verb["IND;PRS;3;SG"])
+        self.assertEqual({"qilindi"}, verb["PASS;IND;PST;3;SG"])
+
+
 class OtherGrowth(unittest.TestCase):
+    def test_finnish_owner(self):
+        cells = {"silmä": {"NOM;SG"}, "silmänä": {"ESS;SG"}, "silmässä": {"INE;SG"}, "silmään": {"ILL;SG"}}
+        grown = functions(more_tables.grow_finnish("silmä", "N", set(), cells))
+        self.assertEqual({"silmäni"}, grown["NOM;SG;PSS1"])
+        self.assertEqual({"silmässään", "silmässänsä"}, grown["INE;SG;PSS3"])
+        self.assertIn("silmääni", grown["ILL;SG;PSS1"])
+
     def test_hungarian_cases_of_the_possessed_form(self):
         cells = {"ház": {"NOM;SG"}, "házban": {"INE;SG"}, "házhoz": {"ALL;SG"}, "háza": {"NOM;SG;PSS3"}}
         self.assertEqual({"házában"}, functions(more_tables.grow_hungarian("ház", "N", set(), cells))["INE;SG;PSS3"])
