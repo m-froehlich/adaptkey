@@ -35,7 +35,7 @@ object LearnedWordCasing {
         return when {
             nominal.isEmpty() -> sameWord(word, casing.lowercaseFirst(word))
             (categories - NOMINAL - PartOfSpeech.OTHER).isNotEmpty() -> word
-            PartOfSpeech.PROPER_NOUN in nominal || language == Language.GERMAN -> sameWord(word, casing.uppercaseFirst(word))
+            PartOfSpeech.PROPER_NOUN in nominal || casing.capitalisesNouns -> sameWord(word, casing.uppercaseFirst(word))
             else -> word
         }
     }

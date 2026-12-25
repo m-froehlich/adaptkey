@@ -127,7 +127,8 @@ class CapitalisationEngine(private val store: DictionaryStore, private val casin
         // retagged it precisely so that "weg sein" would not be, and "wir waren" committed as "wir Waren".
         // A proper noun that is also a verb (or adjective, or anything else) is exactly as ambiguous as a
         // common noun that is - so it gets rule 5's treatment, not rule 4's.
-        val isNounOnly = isNounOnly(pos)
+        // D-692: a learned word may carry nothing but the noun category; outside German that is no reason for a capital.
+        val isNounOnly = isNounOnly(pos) && (isProper || casing.capitalisesNouns)
         val isAmbiguousNoun = (pos.contains(PartOfSpeech.NOUN) || isProper) && !isNounOnly
         
         // D-405: context.sentenceStart deliberately never appears in this decision any more. Before this

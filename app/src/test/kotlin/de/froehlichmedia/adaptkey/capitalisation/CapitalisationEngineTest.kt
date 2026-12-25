@@ -6,6 +6,7 @@ package de.froehlichmedia.adaptkey.capitalisation
 import de.froehlichmedia.adaptkey.dictionary.InMemoryDictionaryStore
 import de.froehlichmedia.adaptkey.dictionary.PartOfSpeech
 import de.froehlichmedia.adaptkey.dictionary.WordEntry
+import de.froehlichmedia.adaptkey.language.Language
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
 
@@ -49,6 +50,14 @@ class CapitalisationEngineTest {
     @Test
     fun `pure noun is capitalised mid-sentence`() {
         assertEquals("Haus", engine.capitalise("haus", ctx()))
+    }
+    
+    @Test
+    fun `D-692 outside German only names are capitalised`() {
+        val english = CapitalisationEngine(store, CasingRulesRegistry.rulesFor(Language.ENGLISH))
+        assertEquals("haus", english.capitalise("haus", ctx()))
+        assertEquals("Haus", english.capitalise("Haus", ctx(explicit = true)))
+        assertEquals("Berlin", english.capitalise("berlin", ctx()))
     }
     
     @Test

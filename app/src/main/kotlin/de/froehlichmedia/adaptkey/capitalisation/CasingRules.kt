@@ -23,6 +23,10 @@ import de.froehlichmedia.adaptkey.language.Language
  */
 interface CasingRules {
     
+    /** D-692: whether the language capitalises every noun, as German does, or only names. */
+    val capitalisesNouns: Boolean
+        get() = true
+    
     /**
      * Upper-cases the first character of [word] only, per this language's own convention. Mirrors
      * `word.replaceFirstChar { it.uppercaseChar() }`, the pre-D-449-followup behaviour every language shared.
@@ -55,16 +59,26 @@ object DefaultCasingRules : CasingRules {
  */
 object CasingRulesRegistry {
     
-    private val RULES: Map<Language, CasingRules> = mapOf(
+    /** The case mapping of [rules] for a language that capitalises names only. */
+    private class NamesOnly(rules: CasingRules) : CasingRules by rules {
+        override val capitalisesNouns: Boolean = false
+    }
+    
+    private val SPECIAL: Map<Language, CasingRules> = mapOf(
         Language.TURKISH to TurkishCasingRules,
         // D-450-followup: Azerbaijani shares Turkish's own dotted/dotless İ/I Unicode SpecialCasing rule -
         // see TurkishCasingRules's own KDoc. No new logic needed, just this registry line.
         Language.AZERBAIJANI to TurkishCasingRules
     )
     
+    private val RULES: Map<Language, CasingRules> = Language.entries.associateWith { language ->
+        val rules = SPECIAL[language] ?: DefaultCasingRules
+        if (language == Language.GERMAN) rules else NamesOnly(rules)
+    }
+    
     /**
      * @param language a keyboard-typing language
-     * @return its own [CasingRules], or [DefaultCasingRules] for a language without a special-cased one
+     * @return its own [CasingRules]; without special ones the case mapping of [DefaultCasingRules]
      */
-    fun rulesFor(language: Language): CasingRules = RULES[language] ?: DefaultCasingRules
+    fun rulesFor(language: Language): CasingRules = RULES.getValue(language)
 }

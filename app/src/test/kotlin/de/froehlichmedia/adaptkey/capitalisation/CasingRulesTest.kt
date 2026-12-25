@@ -27,18 +27,23 @@ class CasingRulesTest {
     
     @Test
     fun `Turkish resolves to TurkishCasingRules`() {
-        assertSame(TurkishCasingRules, CasingRulesRegistry.rulesFor(Language.TURKISH))
+        assertEquals("İst", CasingRulesRegistry.rulesFor(Language.TURKISH).uppercaseFirst("ist"))
     }
     
     @Test
     fun `Azerbaijani resolves to TurkishCasingRules too - the shared tr slash az dotted-I rule`() {
-        assertSame(TurkishCasingRules, CasingRulesRegistry.rulesFor(Language.AZERBAIJANI))
+        assertEquals("İst", CasingRulesRegistry.rulesFor(Language.AZERBAIJANI).uppercaseFirst("ist"))
     }
     
     @Test
     fun `every other language resolves to DefaultCasingRules`() {
         assertSame(DefaultCasingRules, CasingRulesRegistry.rulesFor(Language.GERMAN))
-        assertSame(DefaultCasingRules, CasingRulesRegistry.rulesFor(Language.ENGLISH))
-        assertSame(DefaultCasingRules, CasingRulesRegistry.rulesFor(Language.UNKNOWN))
+        assertEquals("Ist", CasingRulesRegistry.rulesFor(Language.ENGLISH).uppercaseFirst("ist"))
+        assertEquals("Ist", CasingRulesRegistry.rulesFor(Language.UNKNOWN).uppercaseFirst("ist"))
+    }
+    
+    @Test
+    fun `only German capitalises its nouns`() {
+        assertEquals(listOf(Language.GERMAN), Language.entries.filter { CasingRulesRegistry.rulesFor(it).capitalisesNouns })
     }
 }
