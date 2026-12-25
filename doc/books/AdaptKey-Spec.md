@@ -2983,6 +2983,13 @@ if the word is only that (OTHER does not count). In languages other than German,
 further inside ("TK", "iPhone") are left alone. An "Aa" button beside the field switches the first letter; from then on, or once the
 user has typed in the field, the categories no longer change it. Nothing is stored before Save.
 
+D-693: once at least 100 learned words of a language are missing in its dictionary and were not shared before, a circled exclamation
+mark appears beside the export button. It explains the request, then lists these words for selection. Possible names (category name,
+a capital that is not a German noun's), words with digits and words shared before are not ticked; anything that looks like an address
+is not listed. The selection is copied, one word per line with its categories, in alphabetical order, without frequencies, and
+the project's form on GitHub opens in the browser. The words are never part of the link. The mark needs a dictionary with
+word forms (D-688) and can be switched off with "Don't ask again".
+
 ### W-02 - Variable Learn-Promotion Threshold
 A word is ordinarily promoted from "pending" to permanently learned after 2 uncorrected occurrences. A token
 recognised as a suspected unsplit compound, or one carrying an embedded mid-word capital, instead requires 4

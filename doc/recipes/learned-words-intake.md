@@ -12,6 +12,10 @@ be added, but their families have to be spelled out by hand.
 
 ## 1. Receive the export
 
+Words also arrive as GitHub issues ("Words for <language>", D-693 (Word Donation)). They hold one word per line, followed by its categories,
+without frequencies and base forms; continue with step 2. They are public already, but the privacy rule below still holds: if an issue
+contains names or addresses, ask the maintainer to delete it, do not quote it.
+
 1. The user exports with "Export as stock TSV" in the Learned Words editor, after removing what is nobody's business.
 2. The file goes to `dictionaries/dumps/`, which Git ignores. Check with `git check-ignore -v <file>`.
 3. Ask, if it is not clear: may everything in it be published? Everything taken over is public after the next push.

@@ -818,4 +818,6 @@ Conventions:
 
 | D-692 | Learned-Word Case Switch | in the edit dialog of the Learned Words editor, the first letter follows the ticked categories, and an "Aa" button switches it | ← User request 2026-12-25, plan `learned-words-stock-marking.md`, section 6 |
 
-**Next free number: D-693.** (Highest assigned: D-692.)
+| D-693 | Word Donation | the Learned Words editor asks for words the dictionary lacks, once there are 100 of them, and hands the user's selection over to a form on GitHub | ← User request 2026-12-25, plan `word-donation.md` |
+
+**Next free number: D-694.** (Highest assigned: D-693.)
