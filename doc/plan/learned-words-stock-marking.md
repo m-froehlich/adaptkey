@@ -51,9 +51,9 @@ After every dictionary update the purge (D-639) deletes learned words the stock 
 
 - **Setting:** "Remove stock duplicates thoroughly" in the dictionary settings (`d691_thorough_stock_cleanup`). The user's idea: hardly
   anybody looks at the learned words, so it is to be on by default.
-- **Order of release:** it starts switched **off** in 1.5.65. **The next build must switch the default on** (user, 2026-12-24): `DEF_THOROUGH_STOCK_CLEANUP`, the XML
-  default and the pin in `SettingsHierarchyRoboTest`. Android stores a switch only once it has been touched, so whoever wants to
-  keep it off must switch it on and off again before that release.
+- **Default:** off in 1.5.65, **on since 1.5.66** (`DEF_THOROUGH_STOCK_CLEANUP`, the XML default and the pin in
+  `SettingsHierarchyRoboTest`). Android stores a switch only once it has been touched, so the user could keep it off by
+  switching it on and off before the update.
 - **Names** are only recognised by the category proper noun. A surname typed in a sentence is learned as a noun and goes, until it
   has been typed often enough again.
 - An assistant that walks through the remaining ones was considered and rejected by the user.

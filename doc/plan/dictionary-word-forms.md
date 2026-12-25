@@ -382,11 +382,13 @@ with a capital, "Cool" was a noun, "agentisch" was only OTHER.
 - 319 spellings changed. An infinitive is only capitalised if its noun is far more common.
 - `de/readings_pins_d688.txt` holds decisions made by hand, mostly the user's. "Much" and "za" were removed.
 - 23 more invented forms removed ("gegreifbart"), of the kind approved before.
-- "habe" deliberately stays without its noun: both spellings would then take a place in the suggestions of a very common word.
+- "habe" got its noun at the user's request on 2026-12-25, although both spellings now take a place in the suggestions.
+- On 2026-12-25 also "Steuerstundung", "PAB", names the user asked for (Habeck, Riester, PayPal, well-known language models and their
+  companies) and the bigram "MSCI World". The procedure is described in the recipe `learned-words-intake.md`.
 - Results unchanged: test set 99.2 %, quality gate and app suite passed, typing comparison one slip less repaired.
 
 **Test packs** (`dictionaries/dumps/de/adaptkey-lang-de.zip`, not committed) need a new version each time, otherwise the app
-answers "already current". The first two had 65, then 66, the latest has **67**. The version published in M7 must be higher than the last
+answers "already current". The first two had 65, then 66 and 67, the latest has **68**. The version published in M7 must be higher than the last
 test pack, or the user's phone would refuse it.
 
 **Publication:** version, catalogue and the zip in `language-packs/` stay at 65 until M7. `DeploymentPinsTest` ties the three
