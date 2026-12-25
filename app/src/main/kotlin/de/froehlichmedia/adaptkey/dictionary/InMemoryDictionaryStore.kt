@@ -134,7 +134,7 @@ class InMemoryDictionaryStore(private val clock: () -> Long = { System.currentTi
         }
         // D-404: the base-form link is resolved once, the first time this entry's own lemma is still
         // unset - lookup-only, see LearnedLemmaLinking's own KDoc.
-        val lemma = existing?.lemma ?: LearnedLemmaLinking.findLemma(key) { candidate -> learned.containsKey(candidate) }
+        val lemma = existing?.lemma ?: LearnedLemmaLinking.findLemma(canonical, ::readingsOf) { candidate -> learned.containsKey(candidate) }
         // D-388: a genuinely new entry starts at seedFrequency, not always 1 - see the interface's own KDoc.
         learned[key] = if (existing != null) {
             existing.copy(frequency = existing.frequency + 1L, partsOfSpeech = pos, lemma = lemma)
@@ -162,14 +162,14 @@ class InMemoryDictionaryStore(private val clock: () -> Long = { System.currentTi
     
     /**
      * D-404: links every already-learned word matching one of [baseKey]'s own candidate inflected forms
-     * ([LearnedLemmaLinking.candidateInflections]) back to it, unless that word already carries its own
-     * lemma link. Lookup-only - never creates a new entry, only fills in the `lemma` field of one already
+     * ([LearnedLemmaLinking.candidateInflections]) back to it, provided [LearnedLemmaLinking.findLemma] agrees and it has no
+     * link yet. Lookup-only - never creates a new entry, only fills in the `lemma` field of one already
      * present.
      */
     private fun linkExistingInflectionsTo(baseKey: String) {
-        for (candidate in LearnedLemmaLinking.candidateInflections(baseKey)) {
+        for (candidate in LearnedLemmaLinking.candidateInflections(baseKey, this)) {
             val row = learned[candidate] ?: continue
-            if (row.lemma == null) {
+            if (row.lemma == null && LearnedLemmaLinking.findLemma(row.word, ::readingsOf) { it == baseKey } != null) {
                 learned[candidate] = row.copy(lemma = baseKey)
             }
         }

@@ -1171,6 +1171,9 @@ class DictionarySuggestionProvider(
             // during the scan above, to every candidate) with a single confidence check on the winner - see
             // CorrectionConfidence/AutocorrectAggressiveness for the graduated measure and its calibration.
             return null
+        } else if (store.isUsualForm(token)) {
+            // D-688: a real inflected form the word list does not contain ("verziehst") is no typo.
+            return null
         }
         return best
     }
@@ -1244,8 +1247,12 @@ class DictionarySuggestionProvider(
             store.frequencyOf(candidateLower),
             CorrectionConfidence.prefixShiftsAway(wordLower, candidateLower)
         )
-        return confidence >= aggressiveness.autoApplyThreshold
+        // D-688: the form layer also knows families the single lemma link cannot express ("sprächen"/"Sprachen"). Asked
+        // last, because it is the most expensive question and most words never get here.
+        return confidence >= aggressiveness.autoApplyThreshold && !store.shareLexeme(wordLower, candidateLower)
     }
+    
+    override fun isUsualForm(word: String): Boolean = store.isUsualForm(word)
     
     /**
      * D-404 Tier 2: whether [wordLower] and [candidateLower] resolve to the same D-412 word family - either

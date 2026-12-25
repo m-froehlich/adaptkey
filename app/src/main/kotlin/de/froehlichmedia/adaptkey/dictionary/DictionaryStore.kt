@@ -47,6 +47,33 @@ interface DictionaryStore {
     fun forms(word: String, features: Set<String>): WordFormsResult = WordFormsResult.NoData
     
     /**
+     * D-688: whether both words are forms of the same word family, e.g. "fuhr" and "fährt". Hardly used homographs do not
+     * count.
+     *
+     * @param first a word, whatever its casing
+     * @param second a word, whatever its casing
+     *
+     * @return true if they share a family; false if not, if one of them is unknown, or without a form layer
+     */
+    fun shareLexeme(first: String, second: String): Boolean {
+        val families = readingsOf(first).usualLexemes()
+        return families.isNotEmpty() && readingsOf(second).usualLexemes().any { it in families }
+    }
+    
+    /**
+     * D-688: whether the form layer knows [word] as a form in use, even if the word list does not contain it.
+     *
+     * @param word the word to look up, whatever its casing
+     *
+     * @return false for an unknown word, for one that only has forms with a usage mark, and without a form layer
+     */
+    fun isUsualForm(word: String): Boolean {
+        return (readingsOf(word) as? WordFormsResult.Found)?.forms.orEmpty().any { form ->
+            FormPatterns.RARE !in form.lexeme.features && form.bundles.any { bundle -> bundle.none { it.startsWith('*') } }
+        }
+    }
+    
+    /**
      * Inserts or replaces a unigram entry (used for seeding and imports).
      * 
      * @param entry the entry to store

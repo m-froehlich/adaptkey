@@ -49,6 +49,13 @@ sealed interface WordFormsResult {
      *           ambiguous, an empty list that the word has no such form.
      */
     data class Found(val forms: List<WordForm>) : WordFormsResult
+    
+    /**
+     * @return the word families of the answer without hardly used homographs ([FormPatterns.RARE]); empty without an answer
+     */
+    fun usualLexemes(): List<Lexeme> {
+        return if (this is Found) forms.map { it.lexeme }.filter { FormPatterns.RARE !in it.features }.distinct() else emptyList()
+    }
 }
 
 /**

@@ -1807,6 +1807,8 @@ class AdaptKeyService : InputMethodService() {
                 val loaded = DictionaryLoader.loadStores(this)
                 maybeRunDailyExpirySweeps(loaded)
                 handler.post { installStores(loaded) }
+                // D-688: the first question about word forms reads the inflection patterns; done here, no key waits for it.
+                loaded.values.forEach { it.isUsualForm("a") }
             }
         }.start()
     }
@@ -7965,7 +7967,11 @@ class AdaptKeyService : InputMethodService() {
         // not then reinterpret that as "try harder") - except (§44) when the typed word is itself
         // dramatically rarer than [candidate], matching autocorrectFor's own A-01 override so the two paths
         // agree rather than one silently re-protecting what the other already decided to correct.
-        if (provider.isKnownWord(typed) && !provider.shouldOverrideKnownWord(typed, match.word)) {
+        if (provider.isKnownWord(typed)) {
+            if (!provider.shouldOverrideKnownWord(typed, match.word)) {
+                return null
+            }
+        } else if (provider.isUsualForm(typed)) {
             return null
         }
         return match.word

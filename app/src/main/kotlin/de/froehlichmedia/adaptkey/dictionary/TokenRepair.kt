@@ -355,6 +355,7 @@ class TokenRepair(
      */
     private fun isAlreadyRecognised(t: String): Boolean {
         return store.isKnownWord(t) ||
+            store.isUsualForm(t) ||
             languageRules.isPlausibleVerbInflection(t, store::isKnownWord) ||
             languageRules.isPlausibleAdjectiveComparative(t) { stem -> resolveWord(stem)?.let { !isNoun(it) } == true }
     }

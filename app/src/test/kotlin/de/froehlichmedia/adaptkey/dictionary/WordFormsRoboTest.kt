@@ -96,6 +96,15 @@ class WordFormsRoboTest {
         store.close()
     }
     
+    @Test
+    fun learnedWordsAreLinkedThroughTheirFamily() {
+        val store = SqliteDictionaryStore(context, "learned.db")
+        store.importForms(WordFormsTest.SAMPLE.reader(), 100)
+        listOf("war", "sein", "jünger", "jung", "Junge").forEach { store.learn(it, null) }
+        assertEquals(listOf("sein", null, "jung", null, null), listOf("war", "sein", "jünger", "jung", "Junge").map { store.entryOf(it)?.lemma })
+        store.close()
+    }
+    
     private fun readable(result: WordFormsResult): Any =
         if (result is WordFormsResult.Found) result.forms.toSet() else result
     

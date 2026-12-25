@@ -931,22 +931,22 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
      */
     private fun linkLemma(word: String): String? {
         val lower = word.lowercase()
-        return LearnedLemmaLinking.findLemma(lower) { candidate -> candidate != lower && learnedEntryOf(candidate) != null }
+        return LearnedLemmaLinking.findLemma(word, ::readingsOf) { candidate -> candidate != lower && learnedEntryOf(candidate) != null }
     }
     
     /**
      * D-404: the reverse half of [LearnedLemmaLinking] - links every already-learned word matching one of
-     * [baseWord]'s own candidate inflected forms back to it, unless that word already carries its own lemma
-     * link. Lookup-only - never creates a new entry, only fills in the `lemma` column of a row already
+     * [baseWord]'s own candidate inflected forms back to it, provided [LearnedLemmaLinking.findLemma] agrees and it has no
+     * link yet. Lookup-only - never creates a new entry, only fills in the `lemma` column of a row already
      * present.
      *
      * @param baseWord the word just learned, suspected of being a base form (its own canonical casing)
      */
     private fun linkExistingInflectionsTo(baseWord: String) {
         val lower = baseWord.lowercase()
-        for (candidate in LearnedLemmaLinking.candidateInflections(lower)) {
+        for (candidate in LearnedLemmaLinking.candidateInflections(lower, this)) {
             val row = learnedEntryOf(candidate) ?: continue
-            if (row.lemma == null) {
+            if (row.lemma == null && LearnedLemmaLinking.findLemma(row.word, ::readingsOf) { it == lower } != null) {
                 setLearnedLemma(candidate, lower)
             }
         }

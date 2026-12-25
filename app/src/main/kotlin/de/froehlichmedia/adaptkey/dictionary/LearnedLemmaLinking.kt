@@ -64,8 +64,30 @@ object LearnedLemmaLinking {
      *        all, see [de.froehlichmedia.adaptkey.AdaptKeyService.learnWord]'s own D-264 skip logic)
      * @return the first matching already-learned base-form candidate, or null when none is found
      */
-    fun findLemma(word: String, isLearnedWord: (String) -> Boolean): String? {
+    fun findLemma(word: String, isLearnedWord: (String) -> Boolean): String? =
+        findLemma(word, { WordFormsResult.NoData }, isLearnedWord)
+    
+    /**
+     * D-688: like the plain variant, but the form layer decides wherever it knows the word: "Häuser" belongs to "Haus" and
+     * "ging" to "gehen", which no ending tells, while a word that is itself a base form ("Weise") gets no link. The endings
+     * remain for words the form layer does not know, and never link two words it knows to be unrelated.
+     *
+     * @param word the word being learned, in its own casing
+     * @param readingsOf the form layer, see [DictionaryStore.readingsOf]
+     * @param isLearnedWord whether a lower-cased candidate is an entry of the learned lexicon
+     *
+     * @return the lower-cased base form, or null when none is learned
+     */
+    fun findLemma(word: String, readingsOf: (String) -> WordFormsResult, isLearnedWord: (String) -> Boolean): String? {
         val lower = word.lowercase()
+        val families = readingsOf(word).usualLexemes()
+        if (families.any { it.lemma == word }) {
+            return null
+        }
+        families.map { it.lemma.lowercase() }.firstOrNull { it != lower && isLearnedWord(it) }?.let { return it }
+        val possible = { candidate: String ->
+            isLearnedWord(candidate) && (families.isEmpty() || readingsOf(candidate).usualLexemes().let { it.isEmpty() || it.any(families::contains) })
+        }
         for (ending in NOUN_ENDINGS + ADJECTIVE_ENDINGS) {
             // D-404: an explicit endsWith check, not just a length guard - String.removeSuffix() is a no-op
             // (returns the string unchanged) when it does not actually end with the given suffix, which
@@ -76,14 +98,14 @@ object LearnedLemmaLinking {
                 continue
             }
             val stem = lower.removeSuffix(ending)
-            if (isLearnedWord(stem)) {
+            if (possible(stem)) {
                 return stem
             }
         }
         // RegularVerbInflection.candidateInfinitives() has no equivalent risk: it always appends "en" after
         // stripping, so a candidate can never equal the original token even when a given ending fails to
         // match (a no-op strip + "en" still differs from the token by construction).
-        return RegularVerbInflection.candidateInfinitives(lower).firstOrNull(isLearnedWord)
+        return RegularVerbInflection.candidateInfinitives(lower).firstOrNull(possible)
     }
     
     /**
@@ -109,5 +131,18 @@ object LearnedLemmaLinking {
             emptyList()
         }
         return nounForms + adjectiveForms + verbForms
+    }
+    
+    /**
+     * D-688: [candidateInflections] plus the forms of every word family [base] is the base form of.
+     *
+     * @param base the word just learned, in any case
+     * @param store answers the questions about word forms
+     *
+     * @return the candidates, lower-cased and without [base] itself
+     */
+    fun candidateInflections(base: String, store: DictionaryStore): Set<String> {
+        val families = store.readingsOf(base).usualLexemes().filter { it.lemma.equals(base, ignoreCase = true) }
+        return (candidateInflections(base) + families.flatMap { store.formsOf(it) }.map { it.text.lowercase() }).toSet() - base.lowercase()
     }
 }

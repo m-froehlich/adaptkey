@@ -211,6 +211,13 @@ interface SuggestionProvider {
     fun shouldOverrideKnownWord(word: String, candidate: String): Boolean = false
     
     /**
+     * @param word the typed word, whatever its casing
+     *
+     * @return D-688: whether [word] is a real inflected form, even if the word list does not contain it
+     */
+    fun isUsualForm(word: String): Boolean = false
+    
+    /**
      * D-558: a competing, far more frequent lowercase reading of a noun-only [input], or null.
      *
      * §6 rule 3 force-capitalises a word that exists only as a noun - a rule that is deliberately
