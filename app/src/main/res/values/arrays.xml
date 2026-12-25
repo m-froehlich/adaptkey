@@ -27,22 +27,6 @@
         <item>#FF00BFA5</item>
     </string-array>
 
-    <!-- C-06 mini-LLM activation threshold (label / stored value). D-297: Disabled folds in the former,
-         separate d126_tier3_enabled toggle. -->
-    <string-array name="c06_threshold_labels">
-        <item>@string/c06_threshold_disabled</item>
-        <item>@string/c06_threshold_low</item>
-        <item>@string/c06_threshold_medium</item>
-        <item>@string/c06_threshold_high</item>
-    </string-array>
-
-    <string-array name="c06_threshold_values">
-        <item>disabled</item>
-        <item>low</item>
-        <item>medium</item>
-        <item>high</item>
-    </string-array>
-
     <!-- D-389 learned-word expiry window (label / stored value). D-389-followup (v5): the stored value is
          deliberately the abstract early/medium/late/never level, not a duration - so it survives a future
          change to what each level actually means, applied immediately after update with no migration. The

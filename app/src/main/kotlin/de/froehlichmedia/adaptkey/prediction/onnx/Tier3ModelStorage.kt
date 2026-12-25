@@ -28,6 +28,14 @@ object Tier3ModelStorage {
     
     /**
      * @param context any valid context
+     * @return the model file (not guaranteed to exist)
+     */
+    fun modelFile(context: Context): File {
+        return File(modelDir(context), Tier3ModelFiles.MODEL_FILE)
+    }
+    
+    /**
+     * @param context any valid context
      * @return true when the user-provided model graph is present
      */
     fun isModelInstalled(context: Context): Boolean {

@@ -208,12 +208,6 @@
     <string name="d500_auto_capitalisation_summary">Huandika kiotomatiki kwa herufi kubwa neno la kwanza la sentensi na maneno yaliyopo kama nomino tu (mf. nomino za Kijerumani). Ikizimwa, hakuna kinachoandikwa kwa herufi kubwa isipokuwa wewe mwenyewe kwa Shift au Caps Lock. Ukorekaji wa kiotomatiki na mapendekezo hufanya kazi kwa mujibu wa mipangilio.</string>
     <string name="c10_title">Hakuna mwanzo wa sentensi baada ya mstari wenye koma</string>
     <string name="c10_summary">Baada ya mstari unaoishia kwa koma (mf. salamu ya barua pepe), mstari unaofuata hauanzi kwa herufi kubwa.</string>
-    <string name="c06_title">Kizingiti cha LLM</string>
-    <string name="c06_summary">Jinsi mini-LLM inavyoshauriwa kwa hamu, au Imezimwa ili kuizima kabisa hata ikiwa na modeli iliyosakinishwa.</string>
-    <string name="c06_threshold_disabled">Imezimwa</string>
-    <string name="c06_threshold_low">Chini</string>
-    <string name="c06_threshold_medium">Wastani</string>
-    <string name="c06_threshold_high">Juu</string>
     <string name="c06_model_pref_title">Mini-LLM (kiwango cha 3)</string>
     <string name="c06_model_pref_summary">Hutumia muktadha wa sentensi, si takwimu tu, kukamilisha mapendekezo yasiyo na uhakika na kutatua ukubwa wa herufi wenye utata (C-06).</string>
     <string name="c06_model_pref_ready">Tayari</string>
@@ -449,7 +443,6 @@
     <string name="d621_tip_nextword_chip">✨ Ukanda unapendekeza neno lako lijalo - kugusa kunatosha.</string>
     <string name="d622_tip_language_chip">✨ Kuanzia sasa %1$s - AdaptKey imefuata mabadiliko yako ya lugha. Sogeza kwenye kitufe cha nafasi kubadilisha kwa mkono.</string>
     <string name="d623_tip_glide_chip">✨ Hiku kilikuwa glide: kusogeza kwako kimewa “%1$s”.</string>
-    <string name="d624_tip_tier3_chip">✨ Mfumo mdogo wa lugha sasa unagessa pamoja nawe - mapendekezo zaidi kwenye ukanda.</string>
     <string name="onboarding_gestures_title">Ishara: kusogeza mara moja kunatosha</string>
     <string name="onboarding_gestures_body">AdaptKey imejaa ishara - tano za kila siku:\\n• Sogeza kwenye kibodi: kubadiliana kati ya herufi na alama\\n• Sogeza kwenye backspace: kufuta neno zima\\n• Shikilia kitufe cha nafasi: kudhibiti kishazi na uteuzi\\n• Sogeza kwenye kitufe cha nafasi: kubadilisha lugha\\n• Sogeza chini: kuficha kibodi\\n\\nIshara na vifaa vingi zaidi viko kwenye ukurasa "Vinachoweza AdaptKey" (katika mipangilio).</string>
     <string name="d626_tip_gesture_page_swipe">✨ Sogeza kwenye kibodi - ndivyo kubadiliana kati ya herufi na alama.</string>
@@ -481,7 +474,6 @@
     <string name="d647_tip_case_change_chip">✨ Gusa Shift mara mbili kugeuza ukubwa wa herufi za neno uliloandika - mara kwa mara; mapendekezo na vilivyofunzwa vinafuata.</string>
     <string name="d647_tip_reclaim_case_chip">✨ Unataka kurekebisha baadaye? Rudisha neno na gusa Shift mara mbili - ukubwa wa herufi hugeuka.</string>
     <string name="d641_tip_tier3_nextword_chip">✨ Chips za amber zinatoka kwa modeli mdogo wa lugha - kugusa mara moja kunazifanya zako.</string>
-    <string name="d641_llm_nextword_suggestions_title">Mapendekezo ya maneno kutoka LLM</string>
     <string name="d641_llm_nextword_suggestions_summary">Baada ya neno, modeli ndogo ya lugha inapendekeza viendelezi vinavyolingana na kisi (amber). Ikiwa imezimwa, ubashiri wa kawaida wa neno lijalo unabaki. Katika hali ya kuokoa betri, modeli husimama yenyewe.</string>
     <string name="learned_words_export_button">Hamisha kama TSV ya msingi</string>
     <string name="learned_words_export_done">Kuhamishwa: %1$d vifungu.</string>
@@ -496,6 +488,7 @@
     <string name="c06_model_pref_installed">Imesakinishwa</string>
     <string name="c06_model_pref_runtime_failed">Imeshindikuanza</string>
     <string name="c06_model_runtime_failed">Modeli imesakinishwa, ila kuanzisha kwake kumeshindikana.</string>
+    <string name="d694_llm_too_slow">Mini-LLM imesitishwa kwa sababu simu hii inajibu polepole mno. Itajaribu tena baada ya kibodi kuanza upya.</string>
     <string name="c06_model_import_wrong_file">Faili hiyo si modeli ya Qwen3 GGUF. Tafadhali chagua faili ya modeli uliyopakua (inaanza na sahii ya muundo wa GGUF).</string>
     <string name="c06_model_imported_freed">Modeli imeingizwa. Faili ya zamani ya modeli imeondolewa kiotomatiki (%1$s zimeachishwa).</string>
     <string name="c06_model_legacy_hint">Faili ya zamani ya modeli imesakinishwa, lakini injini mpya ya utekelezaji inahitaji Qwen3 GGUF. Ipakue (~378 MB) kisha iingize - faili ya zamani huondolewa kiotomatiki na nafasi yake huachishwa.</string>

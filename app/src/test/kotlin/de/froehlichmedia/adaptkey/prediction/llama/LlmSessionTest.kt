@@ -23,12 +23,6 @@ class LlmSessionTest {
             return true
         }
         
-        override fun syncContext(text: String): Int = 0
-        
-        override fun predictNextWords(prefix: String, topK: Int): String = ""
-        
-        override fun getLastTop1Probability(): Float = -1f
-        
         override fun scoreForms(text: String, forms: List<String>, budgetMs: Int, request: Int): FloatArray {
             return if (late) floatArrayOf(LlamaNwpEngine.STATUS_ABORTED) else floatArrayOf(LlamaNwpEngine.STATUS_OK, -1f)
         }
@@ -36,8 +30,6 @@ class LlmSessionTest {
         override fun cancelScoring(request: Int) = Unit
         
         override fun getCpuVariant(): String = "armv8.6_1"
-        
-        override fun getVocabDebug(): Array<String> = arrayOf()
         
         override fun close() {
             closes++

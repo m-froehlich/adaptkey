@@ -185,7 +185,6 @@
     <string name="d621_tip_nextword_chip">✨ The bar suggests your next word - tapping is enough.</string>
     <string name="d622_tip_language_chip">✨ From now on %1$s - AdaptKey followed your language switch. Swipe the space bar to switch manually.</string>
     <string name="d623_tip_glide_chip">✨ That was glide: your swipe became \"%1$s\".</string>
-    <string name="d624_tip_tier3_chip">✨ The mini language model is now guessing along - more matches in the bar.</string>
     <!-- D-626: the five gesture tips, served one per keyboard session (D-627) for existing
          installs. Keep every locale's chip format short; the bar is one narrow line. -->
     <string name="d626_tip_gesture_page_swipe">✨ Swipe across the keyboard - that is how you switch between letters and symbols.</string>
@@ -285,12 +284,6 @@
     <string name="c10_title">No sentence start after a comma line</string>
     <string name="c10_summary">After a line ending with a comma (e.g. a mail salutation), the next line is not capitalised.</string>
 
-    <string name="c06_title">LLM threshold</string>
-    <string name="c06_summary">How eagerly the mini-LLM is consulted, or Off to disable it entirely even with a model installed.</string>
-    <string name="c06_threshold_disabled">Off</string>
-    <string name="c06_threshold_low">Low</string>
-    <string name="c06_threshold_medium">Medium</string>
-    <string name="c06_threshold_high">High</string>
 
     <!-- C-06 tier-3 model management (browser download + file import). -->
     <string name="c06_model_pref_title">Mini-LLM (tier 3)</string>
@@ -613,7 +606,6 @@
     <string name="d644_keyboard_skin_original">Original AdaptKey</string>
     <string name="d644_keyboard_skin_gboard">Gboard style</string>
     <string name="d641_tip_tier3_nextword_chip">✨ Amber chips come from the mini language model - tapping one turns it into your own.</string>
-    <string name="d641_llm_nextword_suggestions_title">Word suggestions by the LLM</string>
     <string name="d641_llm_nextword_suggestions_summary">After a word, the mini language model proposes casus-fitting continuations (amber). Off keeps the plain next-word predictions. In battery-saver mode the model pauses on its own.</string>
     <string name="learned_words_export_button">Export as stock TSV</string>
     <string name="learned_words_export_done">Exported: %1$d entries.</string>
@@ -628,6 +620,7 @@
     <string name="c06_model_pref_installed">Installed</string>
     <string name="c06_model_pref_runtime_failed">Start failed</string>
     <string name="c06_model_runtime_failed">Model installed, but starting it failed.</string>
+    <string name="d694_llm_too_slow">The mini-LLM is paused because this phone answers too slowly. It tries again after the keyboard restarts.</string>
     <string name="c06_model_import_wrong_file">That file is not a Qwen3 GGUF model. Please pick the model file you downloaded (it starts with the GGUF format signature).</string>
     <string name="c06_model_imported_freed">Model imported. The old model file was removed automatically (%1$s freed).</string>
     <string name="c06_model_legacy_hint">A legacy model file is installed, but the new runtime needs the Qwen3 GGUF. Download it (~378 MB) and import it - the old file is removed automatically and its storage freed.</string>

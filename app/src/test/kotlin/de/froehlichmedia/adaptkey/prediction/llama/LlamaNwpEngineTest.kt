@@ -24,10 +24,6 @@ class LlamaNwpEngineTest {
         val threadIsDaemon = mutableListOf<Boolean>()
         
         var loadResult = true
-        var syncResult = 0
-        var nextWordsResult = "Worte"
-        var top1Result = -1f
-        var vocab: Array<String> = arrayOf()
         var throwOnLoad = false
         var scoreResult = floatArrayOf(LlamaNwpEngine.STATUS_OK, -1f, -2f)
         var onScore: () -> Unit = {}
@@ -48,21 +44,6 @@ class LlamaNwpEngineTest {
             return loadResult
         }
         
-        override fun syncContext(text: String): Int {
-            record("syncContext:$text")
-            return syncResult
-        }
-        
-        override fun predictNextWords(prefix: String, topK: Int): String {
-            record("predictNextWords:$prefix:$topK")
-            return nextWordsResult
-        }
-        
-        override fun getLastTop1Probability(): Float {
-            record("getLastTop1Probability")
-            return top1Result
-        }
-        
         override fun scoreForms(text: String, forms: List<String>, budgetMs: Int, request: Int): FloatArray {
             record("scoreForms:$text:$forms:$request")
             onScore()
@@ -74,11 +55,6 @@ class LlamaNwpEngineTest {
         }
         
         override fun getCpuVariant(): String = "armv8.6_1"
-        
-        override fun getVocabDebug(): Array<String> {
-            record("getVocabDebug")
-            return vocab
-        }
         
         override fun close() {
             record("close")
@@ -118,10 +94,7 @@ class LlamaNwpEngineTest {
             assertFalse(engine.loadModel("/data/model.gguf"))
             assertFalse(engine.isAvailable)
             // The short-circuit never touches the native side again.
-            assertEquals(-1, engine.syncContext("Der Anstrich "))
-            assertEquals("", engine.predictNextWords("", 3))
-            assertEquals(-1f, engine.getLastTop1Probability())
-            assertEquals(0, engine.getVocabDebug().size)
+            assertEquals(FormScores.Unavailable, engine.scoreForms("mit dem", listOf("Kind")))
             assertEquals(1, native.calls.size)
         }
     }
@@ -132,81 +105,6 @@ class LlamaNwpEngineTest {
         engine(native).use { engine ->
             assertFalse(engine.loadModel("/data/model.gguf"))
             assertFalse(engine.isAvailable)
-        }
-    }
-    
-    @Test
-    fun `syncContext delegates verbatim and propagates the token count`() {
-        val native = FakeNative().apply { syncResult = 42 }
-        engine(native).use { engine ->
-            engine.loadModel("/data/model.gguf")
-            assertEquals(42, engine.syncContext("Der Anstrich eines grünen "))
-            assertEquals("syncContext:Der Anstrich eines grünen ", native.calls[1])
-        }
-    }
-    
-    @Test
-    fun `a failed sync does not change availability`() {
-        val native = FakeNative().apply { syncResult = -1 }
-        engine(native).use { engine ->
-            engine.loadModel("/data/model.gguf")
-            assertEquals(-1, engine.syncContext("whatever"))
-            assertTrue(engine.isAvailable)
-        }
-    }
-    
-    @Test
-    fun `predictNextWords delegates prefix and topK and returns the raw text`() {
-        val native = FakeNative().apply { nextWordsResult = "Tors. Das" }
-        engine(native).use { engine ->
-            engine.loadModel("/data/model.gguf")
-            assertEquals("Tors. Das", engine.predictNextWords("", 3))
-            assertEquals("predictNextWords::3", native.calls[1])
-            assertEquals("Tors. Das", engine.predictNextWords("er", 5))
-            assertEquals("predictNextWords:er:5", native.calls[2])
-        }
-    }
-    
-    @Test
-    fun `an empty continuation reads as an empty answer`() {
-        val native = FakeNative().apply { nextWordsResult = "" }
-        engine(native).use { engine ->
-            engine.loadModel("/data/model.gguf")
-            assertEquals("", engine.predictNextWords("", 3))
-        }
-    }
-    
-    @Test
-    fun `getLastTop1Probability delegates while available and short-circuits before a load`() {
-        val native = FakeNative().apply { top1Result = 0.42f }
-        engine(native).use { engine ->
-            // Before a load: unavailable, the native side is never touched.
-            assertEquals(-1f, engine.getLastTop1Probability())
-            engine.loadModel("/data/model.gguf")
-            assertEquals(0.42f, engine.getLastTop1Probability())
-            assertEquals("getLastTop1Probability", native.calls[1])
-        }
-    }
-    
-    @Test
-    fun `getLastTop1Probability rides predictNextWords - the confidence belongs to that call`() {
-        // The real bridge writes the value during the rollout; the wrapper reads it right
-        // after, on the same serialized executor. The fake just scripts the pairing.
-        val native = FakeNative().apply { nextWordsResult = "Tors. Das"; top1Result = 0.63f }
-        engine(native).use { engine ->
-            engine.loadModel("/data/model.gguf")
-            assertEquals("Tors. Das", engine.predictNextWords("", 3))
-            assertEquals(0.63f, engine.getLastTop1Probability())
-        }
-    }
-    
-    @Test
-    fun `getVocabDebug delegates while available`() {
-        val native = FakeNative().apply { vocab = arrayOf("<|endoftext|>", "Ġder") }
-        engine(native).use { engine ->
-            engine.loadModel("/data/model.gguf")
-            assertEquals(2, engine.getVocabDebug().size)
-            assertEquals("<|endoftext|>", engine.getVocabDebug()[0])
         }
     }
     
@@ -230,10 +128,9 @@ class LlamaNwpEngineTest {
         engine.loadModel("/data/model.gguf")
         engine.close()
         val afterClose = native.calls.size
-        assertEquals(-1, engine.syncContext("text"))
-        assertEquals("", engine.predictNextWords("", 3))
-        assertEquals(-1f, engine.getLastTop1Probability())
-        assertEquals(0, engine.getVocabDebug().size)
+        assertEquals(FormScores.Unavailable, engine.scoreForms("mit dem", listOf("Kind")))
+        engine.cancelScoring()
+        engine.unload()
         assertEquals(false, engine.loadModel("/data/model.gguf"))
         assertEquals(afterClose, native.calls.size)
     }
@@ -256,9 +153,8 @@ class LlamaNwpEngineTest {
         val native = FakeNative()
         engine(native).use { engine ->
             engine.loadModel("/data/model.gguf")
-            engine.syncContext("Der ")
-            engine.predictNextWords("", 3)
-            engine.getVocabDebug()
+            engine.scoreForms("mit dem", listOf("Kind"))
+            engine.cpuVariant()
             engine.close()
             // Everything rode the ONE single executor thread, and it is a daemon.
             assertEquals(1, native.threadIds.size)

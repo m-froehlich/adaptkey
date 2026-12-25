@@ -21,6 +21,7 @@ object Tier3RuntimeState {
     
     private const val PREFS = "adaptkey_tier3_runtime"
     private const val KEY_PROVIDER_BUILD = "provider_build"
+    private const val KEY_TOO_SLOW = "too_slow"
     
     /** Stored values: [BUILT] when the provider started, [FAILED_PREFIX] plus the error when not. */
     private const val BUILT = "built"
@@ -58,6 +59,24 @@ object Tier3RuntimeState {
     }
     
     /**
+     * D-694: records whether the mini-LLM pauses because the phone is too slow, so that the model screen can say so.
+     *
+     * @param context any valid context
+     * @param paused true once it pauses, false when a new process starts
+     */
+    fun recordTooSlow(context: Context, paused: Boolean) {
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putBoolean(KEY_TOO_SLOW, paused).apply()
+    }
+    
+    /**
+     * @param context any valid context
+     * @return true while the mini-LLM pauses because the phone is too slow
+     */
+    fun isTooSlow(context: Context): Boolean {
+        return context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(KEY_TOO_SLOW, false)
+    }
+    
+    /**
      * Clears the whole runtime record - called when the model is removed, so neither a stale failure
      * nor a generation-health history outlives its model.
      *
@@ -66,6 +85,7 @@ object Tier3RuntimeState {
     fun clear(context: Context) {
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
             .remove(KEY_PROVIDER_BUILD)
+            .remove(KEY_TOO_SLOW)
             .remove(KEY_GENERATION_ATTEMPT)
             .remove(KEY_GENERATION_CRASH_STREAK)
             .apply()

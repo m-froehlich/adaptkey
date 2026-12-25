@@ -208,12 +208,6 @@
     <string name="d500_auto_capitalisation_summary">Автоматично пише з великої літери перше слово речень і слова, що існують лише як іменники (напр. німецькі іменники). Коли вимкнено, нічого не пишеться з великої літери, якщо ви самі не набрали це Shift або Caps Lock. Автокорекція та підказки працюють за власними налаштуваннями.</string>
     <string name="c10_title">Без початку речення після рядка з комою</string>
     <string name="c10_summary">Після рядка, що закінчується комою (наприклад, привітання в листі), наступний рядок не починається з великої літери.</string>
-    <string name="c06_title">Поріг LLM</string>
-    <string name="c06_summary">Наскільки охоче запитується міні-LLM, або Вимк., щоб повністю вимкнути її навіть за встановленої моделі.</string>
-    <string name="c06_threshold_disabled">Вимк.</string>
-    <string name="c06_threshold_low">Низький</string>
-    <string name="c06_threshold_medium">Середній</string>
-    <string name="c06_threshold_high">Високий</string>
     <string name="c06_model_pref_title">Міні-LLM (рівень 3)</string>
     <string name="c06_model_pref_summary">Використовує контекст речення, а не лише статистику, щоб доповнювати непевні підказки та розв’язувати неоднозначний регістр (C-06).</string>
     <string name="c06_model_pref_ready">Готово</string>
@@ -449,7 +443,6 @@
     <string name="d621_tip_nextword_chip">✨ Панель підказує ваше наступне слово - достатньо торкнутися.</string>
     <string name="d622_tip_language_chip">✨ Відтепер %1$s - AdaptKey пішов за вашою зміною мови. Змахніть по пробілу, щоб змінити вручну.</string>
     <string name="d623_tip_glide_chip">✨ Це був глайд: ваш росчерк став «%1$s».</string>
-    <string name="d624_tip_tier3_chip">✨ Мінімовна модель тепер вгадує разом з вами - більше підказок у панелі.</string>
     <string name="onboarding_gestures_title">Жести: один змах достатньо</string>
     <string name="onboarding_gestures_body">AdaptKey повний жестів - п\'ять на щодня:\\n• Змахніть по клавіатурі: перемикання між буквами та символами\\n• Змахніть по backspace: видалити ціле слово\\n• Утримуйте пробіл: керування курсором і виділенням\\n• Змахніть по пробілу: змінити мову\\n• Змахніть вниз: сховати клавіатуру\\n\\nБільше жестів і хитрощів - на сторінці «Що вміє AdaptKey» (у налаштуваннях).</string>
     <string name="d626_tip_gesture_page_swipe">✨ Змахніть по клавіатурі - так перемикаються між буквами та символами.</string>
@@ -481,7 +474,6 @@
     <string name="d647_tip_case_change_chip">✨ Подвійне натискання Shift змінює регістр набраного слова - знову і знову; підказки та вивчене слідують за ним.</string>
     <string name="d647_tip_reclaim_case_chip">✨ Хочете щось виправити після? Поверніть слово й двічі натисніть Shift - регістр зміниться.</string>
     <string name="d641_tip_tier3_nextword_chip">✨ Бурштинові чипи надходять від мінімовної моделі - одне торкання робить їх вашими.</string>
-    <string name="d641_llm_nextword_suggestions_title">Підказки слів від LLM</string>
     <string name="d641_llm_nextword_suggestions_summary">Після слова мінімовна модель пропонує відмінкові відповідні продовження (бурштинові). Вимкнено - залишаються прості передбачення наступного слова. У режимі економії батареї модель зупиняється сама.</string>
     <string name="learned_words_export_button">Експортувати як базовий TSV</string>
     <string name="learned_words_export_done">Експортовано: %1$d записів.</string>
@@ -496,6 +488,7 @@
     <string name="c06_model_pref_installed">Встановлено</string>
     <string name="c06_model_pref_runtime_failed">Не вдалося запустити</string>
     <string name="c06_model_runtime_failed">Модель встановлено, але запустити її не вдалося.</string>
+    <string name="d694_llm_too_slow">Міні-LLM призупинено, бо цей телефон відповідає надто повільно. Після перезапуску клавіатури вона спробує знову.</string>
     <string name="c06_model_import_wrong_file">Цей файл не є моделлю Qwen3 GGUF. Будь ласка, виберіть завантажений файл моделі (він починається з підпису формату GGUF).</string>
     <string name="c06_model_imported_freed">Модель імпортовано. Старий файл моделі видалено автоматично (звільнено %1$s).</string>
     <string name="c06_model_legacy_hint">Встановлено старий файл моделі, але нова виконувана основа потребує Qwen3 GGUF. Завантажте її (~378 МБ) та імпортуйте - старий файл видаляється автоматично, і його пам\'ять звільняється.</string>

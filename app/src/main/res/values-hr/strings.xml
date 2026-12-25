@@ -208,12 +208,6 @@
     <string name="d500_auto_capitalisation_summary">Automatski piše velikim slovom prvu riječ rečenica i riječi koje postoje samo kao imenice (npr. njemačke imenice). Isključeno, ništa se ne piše velikim slovom osim ako to sami ne ukucate Shiftom ili Caps Lockom. Autokorekcija i prijedlozi rade prema postavkama.</string>
     <string name="c10_title">Bez početka rečenice nakon retka sa zarezom</string>
     <string name="c10_summary">Nakon retka koji završava zarezom (npr. oslovljavanje u e-pošti) sljedeći redak ne počinje velikim slovom.</string>
-    <string name="c06_title">Prag LLM-a</string>
-    <string name="c06_summary">Koliko se revno mini-LLM konzultira, ili Isključeno da ga se potpuno isključi čak i s instaliranim modelom.</string>
-    <string name="c06_threshold_disabled">Isključeno</string>
-    <string name="c06_threshold_low">Nizak</string>
-    <string name="c06_threshold_medium">Srednji</string>
-    <string name="c06_threshold_high">Visok</string>
     <string name="c06_model_pref_title">Mini-LLM (razina 3)</string>
     <string name="c06_model_pref_summary">Koristi kontekst rečenice, a ne samo statistiku, za dovršavanje nesigurnih prijedloga i rješavanje dvosmislenih velikih/malih slova (C-06).</string>
     <string name="c06_model_pref_ready">Spremno</string>
@@ -449,7 +443,6 @@
     <string name="d621_tip_nextword_chip">✨ Traka prijedloga predlaže vašu sljedeću riječ - dovoljan je dodir.</string>
     <string name="d622_tip_language_chip">✨ Od sada %1$s - AdaptKey slijedio je vašu promjenu jezika. Prevucite po razmaku za ručnu promjenu.</string>
     <string name="d623_tip_glide_chip">✨ To je bio glide: vaš potez postao je „%1$s”.</string>
-    <string name="d624_tip_tier3_chip">✨ Mini jezični model sada pogađa s vama - više prijedloga na traci.</string>
     <string name="onboarding_gestures_title">Geste: jedan potez je dovoljan</string>
     <string name="onboarding_gestures_body">AdaptKey pun je gesta - pet za svaki dan:\\n• Prevucite po tipkovnici: prebacivanje između slova i simbola\\n• Prevucite po backspace: briše cijelu riječ\\n• Držite razmaknicu: upravljanje kursorom i odabirom\\n• Prevucite po razmaku: promjena jezika\\n• Prevucite dolje: sakrijte tipkovnicu\\n\\nViše gesta i trikova na stranici „Što AdaptKey umije” (u postavkama).</string>
     <string name="d626_tip_gesture_page_swipe">✨ Prevucite po tipkovnici - tako prebacujete između slova i simbola.</string>
@@ -481,7 +474,6 @@
     <string name="d647_tip_case_change_chip">✨ Dvostruki dodir na Shift preokreće veličinu slova upisane riječi - iznova i iznova; prijedlozi i naučene riječi prate.</string>
     <string name="d647_tip_reclaim_case_chip">✨ Želite li nešto popraviti naknadno? Vratite riječ i dvaput dodirnite Shift - veličina slova se preokreće.</string>
     <string name="d641_tip_tier3_nextword_chip">✨ Amber čipovi dolaze iz mini jezičkog modela - jedan dodir čini ih vašima.</string>
-    <string name="d641_llm_nextword_suggestions_title">Prijedlozi riječi od LLM-a</string>
     <string name="d641_llm_nextword_suggestions_summary">Nakon riječi, mini jezički model predlaže nastavke koji odgovaraju padežu (amber). Isključeno ostaju obične predikcije sljedeće riječi. U režimu štednje baterije model samostalno staje.</string>
     <string name="learned_words_export_button">Izvezi kao stock TSV</string>
     <string name="learned_words_export_done">Izvezeno: %1$d unosa.</string>
@@ -496,6 +488,7 @@
     <string name="c06_model_pref_installed">Instalirano</string>
     <string name="c06_model_pref_runtime_failed">Pokretanje nije uspjelo</string>
     <string name="c06_model_runtime_failed">Model je instaliran, ali ga pokretanje nije uspjelo.</string>
+    <string name="d694_llm_too_slow">Mini-LLM je pauziran jer ovaj telefon odgovara presporo. Pokušat će ponovno nakon ponovnog pokretanja tipkovnice.</string>
     <string name="c06_model_import_wrong_file">Ta datoteka nije Qwen3 GGUF model. Odaberi preuzetu datoteku modela (počinje potpisom formata GGUF).</string>
     <string name="c06_model_imported_freed">Model uvezen. Stara datoteka modela automatski je uklonjena (%1$s oslobođeno).</string>
     <string name="c06_model_legacy_hint">Stara datoteka modela instalirana je, ali nova izvedbena podloga traži Qwen3 GGUF. Preuzmi ga (~378 MB) i uvezi - stara datoteka uklanja se automatski i njen prostor se oslobađa.</string>

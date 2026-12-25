@@ -81,4 +81,15 @@ class Tier3ModelStatusRoboTest {
             statusOf()
         )
     }
+    
+    @Test
+    fun aPhoneThatIsTooSlowIsNamed() {
+        val app = RuntimeEnvironment.getApplication()
+        installFakeModel()
+        Tier3RuntimeState.recordBuild(app, null)
+        Tier3RuntimeState.recordTooSlow(app, true)
+        assertEquals(app.getString(R.string.d694_llm_too_slow), statusOf())
+        Tier3RuntimeState.recordTooSlow(app, false)
+        assertEquals(app.getString(R.string.c06_model_present), statusOf())
+    }
 }

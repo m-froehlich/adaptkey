@@ -53,16 +53,17 @@ class LlmSession(
      *
      * @param text the text before the word, without a trailing space
      * @param forms the existing forms, at most [LlamaNwpEngine.MAX_FORMS] different ones
+     * @param limitMs the time limit in milliseconds
      *
      * @return the scores, or why there are none
      */
     @Synchronized
-    fun score(text: String, forms: List<String>): FormScores {
+    fun score(text: String, forms: List<String>, limitMs: Int = LlamaNwpEngine.SCORE_LIMIT_MS): FormScores {
         if (isPaused) {
             return FormScores.Unavailable
         }
         lastUse = now()
-        val answer = engine.scoreForms(text, forms)
+        val answer = engine.scoreForms(text, forms, limitMs)
         when (answer) {
             // Right after loading, the weights still come from the storage. That says nothing about the phone's speed.
             is FormScores.Late -> if (!firstAnswer) lateInARow++
@@ -83,6 +84,13 @@ class LlmSession(
     /** Frees the memory of the model. The next [warmUp] loads it again. */
     @Synchronized
     fun release() = engine.unload()
+    
+    /** @return the ARM level of the CPU library in use, for the diagnostic log */
+    fun cpuVariant(): String = engine.cpuVariant()
+    
+    /** Ends the session for good. */
+    @Synchronized
+    fun close() = engine.close()
     
     /**
      * Frees the memory of the model if nothing was asked for [IDLE_MS].

@@ -208,12 +208,6 @@
     <string name="d500_auto_capitalisation_summary">Scrive automaticamente con la maiuscola la prima parola delle frasi e le parole che esistono solo come nomi (es. i nomi tedeschi). Disattivata, nulla viene scritto in maiuscolo se non lo scrivi tu con Maiusc o Bloc Maiusc. La correzione automatica e i suggerimenti funzionano secondo le loro impostazioni.</string>
     <string name="c10_title">Niente inizio di frase dopo una riga con virgola</string>
     <string name="c10_summary">Dopo una riga che termina con una virgola (ad es. un saluto in un\'e-mail), la riga successiva non inizia con la maiuscola.</string>
-    <string name="c06_title">Soglia del LLM</string>
-    <string name="c06_summary">Con quanta decisione viene consultato il mini-LLM, oppure Disattivato per spegnerlo del tutto anche con un modello installato.</string>
-    <string name="c06_threshold_disabled">Disattivato</string>
-    <string name="c06_threshold_low">Bassa</string>
-    <string name="c06_threshold_medium">Media</string>
-    <string name="c06_threshold_high">Alta</string>
     <string name="c06_model_pref_title">Mini-LLM (livello 3)</string>
     <string name="c06_model_pref_summary">Usa il contesto della frase, non solo le statistiche, per completare suggerimenti incerti e risolvere maiuscole ambigue (C-06).</string>
     <string name="c06_model_pref_ready">Pronto</string>
@@ -449,7 +443,6 @@
     <string name="d621_tip_nextword_chip">✨ La barra suggerisce la tua parola successiva - basta toccarla.</string>
     <string name="d622_tip_language_chip">✨ Da adesso %1$s - AdaptKey ha seguito il tuo cambio di lingua. Scorri sulla barra spaziatrice per cambiare manualmente.</string>
     <string name="d623_tip_glide_chip">✨ Era glide: il tuo tratto è diventato «%1$s».</string>
-    <string name="d624_tip_tier3_chip">✨ Il minimodello linguistico ora indovina con te - più suggerimenti nella barra.</string>
     <string name="onboarding_gestures_title">Gesti: uno swipe basta</string>
     <string name="onboarding_gestures_body">AdaptKey è pieno di gesti - i cinque di ogni giorno:\\n• Scorri sulla tastiera: passa tra lettere e simboli\\n• Scorri su backspace: cancella la parola intera\\n• Tieni premuta la barra spaziatrice: controlla cursore e selezione\\n• Scorri sulla barra spaziatrice: cambia lingua\\n• Scorri verso il basso: nascondi la tastiera\\n\\nAltri gesti e trucchi sono nella pagina "Cosa sa fare AdaptKey" (nelle impostazioni).</string>
     <string name="d626_tip_gesture_page_swipe">✨ Scorri sulla tastiera - così passi tra lettere e simboli.</string>
@@ -481,7 +474,6 @@
     <string name="d647_tip_case_change_chip">✨ Un doppio tocco su Maiusc inverte la maiuscola della parola scritta - ancora e ancora; suggerimenti e apprendimenti la seguono.</string>
     <string name="d647_tip_reclaim_case_chip">✨ Vuoi corregere qualcosa dopo? Recupera la parola e tocca due volte Maiusc - la maiuscola si inverte.</string>
     <string name="d641_tip_tier3_nextword_chip">✨ I chip ambra arrivano dal mini modello linguistico - un tocco li rende tuoi.</string>
-    <string name="d641_llm_nextword_suggestions_title">Suggerimenti di parole dall’LLM</string>
     <string name="d641_llm_nextword_suggestions_summary">Dopo una parola, il mini modello linguistico propone continuazioni adatte al caso (ambra). Disattivo restano le semplici previsioni della parola successiva. In risparmio energetico il modello si mette in pausa da solo.</string>
     <string name="learned_words_export_button">Esporta come TSV di base</string>
     <string name="learned_words_export_done">Esportate: %1$d voci.</string>
@@ -496,6 +488,7 @@
     <string name="c06_model_pref_installed">Installato</string>
     <string name="c06_model_pref_runtime_failed">Avvio non riuscito</string>
     <string name="c06_model_runtime_failed">Modello installato, ma l’avvio non è riuscito.</string>
+    <string name="d694_llm_too_slow">Il mini-LLM è in pausa perché questo telefono risponde troppo lentamente. Riproverà dopo il riavvio della tastiera.</string>
     <string name="c06_model_import_wrong_file">Quel file non è un modello GGUF Qwen3. Scegli il file del modello che hai scaricato (inizia con la firma del formato GGUF).</string>
     <string name="c06_model_imported_freed">Modello importato. Il vecchio file del modello è stato rimosso automaticamente (%1$s liberati).</string>
     <string name="c06_model_legacy_hint">Un vecchio file del modello è installato, ma il nuovo motore di esecuzione richiede il GGUF Qwen3. Scaricalo (~378 MB) e importalo: il vecchio file viene rimosso automaticamente e il suo spazio liberato.</string>

@@ -539,6 +539,10 @@ class SuggestionBarView @JvmOverloads constructor(
     // True from ACTION_DOWN until the gesture ends; see setItems.
     private var touchActive = false
     
+    /** D-694: true while a finger is on the bar; no chip may change under it. */
+    val isTouched: Boolean
+        get() = touchActive
+    
     // D-655: the tap-rescue state, recorded at ACTION_DOWN in dispatchTouchEvent - the one level that
     // sees every event regardless of who ends up owning the stream. The chip under the touch is the
     // rescue candidate; a release that drifted below [tapRescueFloorPx] without any claim taking the

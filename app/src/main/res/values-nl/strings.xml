@@ -208,12 +208,6 @@
     <string name="d500_auto_capitalisation_summary">Schrijft automatisch met een hoofdletter het eerste woord van zinnen en woorden die alleen als zelfstandig naamwoord bestaan (bijv. Duitse zelfstandige naamwoorden). Uitgeschakeld wordt niets met een hoofdletter geschreven tenzij je dat zelf met Shift of Caps Lock typt. Autocorrectie en suggesties werken volgens hun instelling.</string>
     <string name="c10_title">Geen zinsbegin na een regel met komma</string>
     <string name="c10_summary">Na een regel die op een komma eindigt (bijv. een aanhef in een mail) begint de volgende regel niet met een hoofdletter.</string>
-    <string name="c06_title">Drempel voor de LLM</string>
-    <string name="c06_summary">Hoe gretig de mini-LLM wordt geraadpleegd, of Uit om hem helemaal uit te schakelen, ook met een geïnstalleerd model.</string>
-    <string name="c06_threshold_disabled">Uit</string>
-    <string name="c06_threshold_low">Laag</string>
-    <string name="c06_threshold_medium">Gemiddeld</string>
-    <string name="c06_threshold_high">Hoog</string>
     <string name="c06_model_pref_title">Mini-LLM (niveau 3)</string>
     <string name="c06_model_pref_summary">Gebruikt de zinscontext, niet alleen statistiek, om onzekere suggesties aan te vullen en dubbelzinnige hoofdlettergeving op te lossen (C-06).</string>
     <string name="c06_model_pref_ready">Gereed</string>
@@ -449,7 +443,6 @@
     <string name="d621_tip_nextword_chip">✨ De balk suggereert je volgende woord - tikken is genoeg.</string>
     <string name="d622_tip_language_chip">✨ Vanaf nu %1$s - AdaptKey volgde je taalwissel. Veeg over de spatiebalk om handmatig te wisselen.</string>
     <string name="d623_tip_glide_chip">✨ Dat was glide: je veeg werd “%1$s”.</string>
-    <string name="d624_tip_tier3_chip">✨ Het minitaalmodel gokt nu mee - meer suggesties in de balk.</string>
     <string name="onboarding_gestures_title">Gebaren: één swipe is genoeg</string>
     <string name="onboarding_gestures_body">AdaptKey staat vol met gebaren - de vijf van elke dag:\\n• Veeg over het toetsenbord: wissel tussen letters en symbolen\\n• Veeg op backspace: verwijder het hele woord\\n• Houd de spatiebalk ingedrukt: bedien cursor en selectie\\n• Veeg op de spatiebalk: wissel van taal\\n• Veeg naar beneden: verberg het toetsenbord\\n\\nMeer gebaren en trucjes staan op de pagina "Wat AdaptKey kan" (in de instellingen).</string>
     <string name="d626_tip_gesture_page_swipe">✨ Veeg over het toetsenbord - zo wissel je tussen letters en symbolen.</string>
@@ -481,7 +474,6 @@
     <string name="d647_tip_case_change_chip">✨ Een dubbeltik op Shift wisselt het hoofdlettergebruik van het getypte woord - telkens opnieuw; suggesties en geleerde woorden volgen.</string>
     <string name="d647_tip_reclaim_case_chip">✨ Iets achteraf aanpassen? Haal het woord terug en tik twee keer op Shift - het hoofdlettergebruik wisselt.</string>
     <string name="d641_tip_tier3_nextword_chip">✨ Amber-chips komen van het minitaalmodel - één tik maakt ze tot die van jou.</string>
-    <string name="d641_llm_nextword_suggestions_title">Woordsuggesties door de LLM</string>
     <string name="d641_llm_nextword_suggestions_summary">Na een woord stelt het minitaalmodel casus-passende vervolgen voor (amber). Uit blijven de gewone volgende-woord-voorspellingen. In batterijbesparingsmodus pauzeert het model vanzelf.</string>
     <string name="learned_words_export_button">Exporteren als stock-TSV</string>
     <string name="learned_words_export_done">Geëxporteerd: %1$d items.</string>
@@ -496,6 +488,7 @@
     <string name="c06_model_pref_installed">Geïnstalleerd</string>
     <string name="c06_model_pref_runtime_failed">Starten mislukt</string>
     <string name="c06_model_runtime_failed">Model geïnstalleerd, maar het starten is mislukt.</string>
+    <string name="d694_llm_too_slow">De mini-LLM is gepauzeerd omdat deze telefoon te langzaam antwoordt. Na een herstart van het toetsenbord probeert hij het opnieuw.</string>
     <string name="c06_model_import_wrong_file">Dat bestand is geen Qwen3 GGUF-model. Kies het gedownloade modelbestand (het begint met de GGUF-formaathandtekening).</string>
     <string name="c06_model_imported_freed">Model geïmporteerd. Het oude modelbestand is automatisch verwijderd (%1$s vrijgemaakt).</string>
     <string name="c06_model_legacy_hint">Er is een oud modelbestand geïnstalleerd, maar de nieuwe runtime vraagt om het Qwen3 GGUF. Download het (~378 MB) en importeer het - het oude bestand wordt automatisch verwijderd en de ruimte komt vrij.</string>

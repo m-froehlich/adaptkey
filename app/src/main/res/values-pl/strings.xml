@@ -208,12 +208,6 @@
     <string name="d500_auto_capitalisation_summary">Automatycznie pisze wielką literą pierwsze słowo zdań oraz słowa istniejące tylko jako rzeczowniki (np. niemieckie rzeczowniki). Gdy wyłączone, nic nie jest pisane wielką literą, chyba że sam napiszesz to klawiszem Shift lub Caps Lock. Autokorekta i podpowiedzi działają według ustawień.</string>
     <string name="c10_title">Brak początku zdania po wierszu z przecinkiem</string>
     <string name="c10_summary">Po wierszu kończącym się przecinkiem (np. zwrot grzecznościowy w e-mailu) następny wiersz nie zaczyna się wielką literą.</string>
-    <string name="c06_title">Próg LLM</string>
-    <string name="c06_summary">Jak chętnie konsultowany jest mini-LLM, albo Wyłączone, by całkiem go wyłączyć nawet przy zainstalowanym modelu.</string>
-    <string name="c06_threshold_disabled">Wyłączone</string>
-    <string name="c06_threshold_low">Niski</string>
-    <string name="c06_threshold_medium">Średni</string>
-    <string name="c06_threshold_high">Wysoki</string>
     <string name="c06_model_pref_title">Mini-LLM (poziom 3)</string>
     <string name="c06_model_pref_summary">Używa kontekstu zdania, a nie tylko statystyki, by uzupełniać niepewne sugestie i rozstrzygać niejednoznaczną wielkość liter (C-06).</string>
     <string name="c06_model_pref_ready">Gotowe</string>
@@ -449,7 +443,6 @@
     <string name="d621_tip_nextword_chip">✨ Pasek podpowiada Twoje następne słowo - wystarczy dotknąć.</string>
     <string name="d622_tip_language_chip">✨ Od teraz %1$s - AdaptKey poszedł za Twoją zmianą języka. Przesuń po spacji, aby zmienić ręcznie.</string>
     <string name="d623_tip_glide_chip">✨ To był glide: Twoje przesunięcie stało się „%1$s”.</string>
-    <string name="d624_tip_tier3_chip">✨ Mini model językowy teraz zgaduje razem z Tobą - więcej podpowiedzi na pasku.</string>
     <string name="onboarding_gestures_title">Gesty: jedno przesunięcie wystarczy</string>
     <string name="onboarding_gestures_body">AdaptKey pełen jest gestów - pięć na każdy dzień:\\n• Przesuń po klawiaturze: przełączanie między literami a symbolami\\n• Przesuń po backspace: usuwa całe słowo\\n• Przytrzymaj spację: sterowanie kursorem i zaznaczeniem\\n• Przesuń po spacji: zmiana języka\\n• Przesuń w dół: ukryj klawiaturę\\n\\nWięcej gestów i trików na stronie „Co potrafi AdaptKey” (w ustawieniach).</string>
     <string name="d626_tip_gesture_page_swipe">✨ Przesuń po klawiaturze - tak przełączasz między literami a symbolami.</string>
@@ -481,7 +474,6 @@
     <string name="d647_tip_case_change_chip">✨ Podwójne dotknięcie Shift odwraca wielkość liter wpisanego wyrazu - raz za razem; podpowiedzi i wyuczone słowa podążają.</string>
     <string name="d647_tip_reclaim_case_chip">✨ Chcesz poprawić już wpisane? Przywróć wyraz i dotknij Shift dwa razy - wielkość liter się odwraca.</string>
     <string name="d641_tip_tier3_nextword_chip">✨ Bursztynowe chipy pochodzą z mini modelu językowego - jedno dotknięcie czyni je Twoimi.</string>
-    <string name="d641_llm_nextword_suggestions_title">Sugestie słów od LLM</string>
     <string name="d641_llm_nextword_suggestions_summary">Po słowie mini model językowy proponuje kontynuacje pasujące do przypadka (bursztynowe). Wyłączone pozostają zwykłe przewidywania następnego słowa. W trybie oszczędzania baterii model sam się zatrzymuje.</string>
     <string name="learned_words_export_button">Eksportuj jako stockowy TSV</string>
     <string name="learned_words_export_done">Wyeksportowano: %1$d wpisów.</string>
@@ -496,6 +488,7 @@
     <string name="c06_model_pref_installed">Zainstalowany</string>
     <string name="c06_model_pref_runtime_failed">Uruchamianie nie powiodło się</string>
     <string name="c06_model_runtime_failed">Model zainstalowany, ale jego uruchomienie nie powiodło się.</string>
+    <string name="d694_llm_too_slow">Mini-LLM jest wstrzymany, ponieważ ten telefon odpowiada zbyt wolno. Spróbuje ponownie po ponownym uruchomieniu klawiatury.</string>
     <string name="c06_model_import_wrong_file">Ten plik nie jest modelem Qwen3 GGUF. Wybierz pobrany plik modelu (zaczyna się od sygnatury formatu GGUF).</string>
     <string name="c06_model_imported_freed">Model zaimportowany. Stary plik modelu został automatycznie usunięty (zwolniono %1$s).</string>
     <string name="c06_model_legacy_hint">Zainstalowany jest stary plik modelu, ale nowy silnik uruchamiania wymaga Qwen3 GGUF. Pobierz go (~378 MB) i zaimportuj - stary plik usuwa się automatycznie, a jego miejsce zwalnia.</string>

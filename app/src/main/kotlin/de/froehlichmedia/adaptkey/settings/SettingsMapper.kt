@@ -15,7 +15,6 @@ import de.froehlichmedia.adaptkey.keyboard.CombinedKeyMode
 import de.froehlichmedia.adaptkey.keyboard.KeyProportions
 import de.froehlichmedia.adaptkey.keyboard.KeyboardHeightPreset
 import de.froehlichmedia.adaptkey.keyboard.KeyboardLayout
-import de.froehlichmedia.adaptkey.prediction.LlmActivationThreshold
 import de.froehlichmedia.adaptkey.suggestion.SuggestionConfig
 import de.froehlichmedia.adaptkey.theme.KeyboardSkin
 
@@ -37,15 +36,12 @@ data class RawSettings(
     val highlightEnabled: Boolean = SuggestionConfig().highlightEnabled,
     val highlightColor: Int = SuggestionConfig.DEFAULT_HIGHLIGHT_COLOR,
     val showVerbatimChip: Boolean = SuggestionConfig().showVerbatimChip,
-    // D-641 M2: the next-word LLM requests' own setting (§2a: default ON - the battery protection
-    // rides the battery-saver pause, not a dark launch). Gates the word-end dispatch only.
-    val llmNextWordSuggestions: Boolean = true,
+    val llmEnabled: Boolean = true,
     val showNumberRow: Boolean = true,
     val letterHints: Map<Char, String> = KeyboardLayout.DEFAULT_LETTER_HINTS,
     val abbreviations: Set<String> = Abbreviations.GERMAN,
     val shiftGraceWindowMs: Long = AdaptSettings.DEFAULT_SHIFT_GRACE_WINDOW_MS,
     val commaLineNotSentenceStart: Boolean = true,
-    val llmThresholdKey: String? = null,
     val keySoundEnabled: Boolean = false,
     val keyHapticsEnabled: Boolean = false,
     val longPressDelayMs: Long = AdaptSettings.DEFAULT_LONGPRESS_DELAY_MS,
@@ -267,17 +263,6 @@ object SettingsMapper {
     }
     
     /**
-     * Resolves the C-06 mini-LLM activation threshold, falling back to the spec default for an unknown,
-     * blank or missing stored value (the validation point for this enum-valued setting; §9 / §10).
-     * 
-     * @param raw the raw stored values
-     * @return the resolved [LlmActivationThreshold]
-     */
-    fun toLlmActivationThreshold(raw: RawSettings): LlmActivationThreshold {
-        return LlmActivationThreshold.fromKey(raw.llmThresholdKey)
-    }
-    
-    /**
      * Resolves the apostrophe-key mode. A stored value always wins (clamped via [ApostropheKeyMode.fromKey]);
      * only while it has never been written does D-515's legacy boolean decide (true = [ApostropheKeyMode.ALL],
      * false = [ApostropheKeyMode.ENGLISH_ONLY], the default).
@@ -406,8 +391,7 @@ object SettingsMapper {
             abbreviations = raw.abbreviations.takeIf { it.isNotEmpty() } ?: Abbreviations.GERMAN,
             shiftGraceWindowMs = shiftGraceWindowMs(raw),
             commaLineNotSentenceStart = raw.commaLineNotSentenceStart,
-            llmActivationThreshold = toLlmActivationThreshold(raw),
-            llmNextWordSuggestions = raw.llmNextWordSuggestions,
+            llmEnabled = raw.llmEnabled,
             keySoundEnabled = raw.keySoundEnabled,
             keyHapticsEnabled = raw.keyHapticsEnabled,
             longPressDelayMs = raw.longPressDelayMs.coerceIn(MIN_LONGPRESS_DELAY_MS, MAX_LONGPRESS_DELAY_MS),

@@ -208,12 +208,6 @@
     <string name="d500_auto_capitalisation_summary">Automātiski raksta ar lielo burtu teikumu pirmo vārdu un vārdus, kas pastāv tikai kā lietvārdi (piem., vācu lietvārdus). Izslēgts nekas netiek rakstīts ar lielo burtu, ja vien pats to nerakstāt ar Shift vai Caps Lock. Autokorekcija un ieteikumi darbojas pēc iestatījumiem.</string>
     <string name="c10_title">Nav teikuma sākuma pēc rindas ar komatu</string>
     <string name="c10_summary">Pēc rindas, kas beidzas ar komatu (piem., e-pasta uzruna), nākamā rinda nesākas ar lielo burtu.</string>
-    <string name="c06_title">LLM slieksnis</string>
-    <string name="c06_summary">Cik dedzīgi tiek konsultēts mini-LLM, vai Izslēgts, lai to pilnībā izslēgtu pat ar instalētu modeli.</string>
-    <string name="c06_threshold_disabled">Izslēgts</string>
-    <string name="c06_threshold_low">Zems</string>
-    <string name="c06_threshold_medium">Vidējs</string>
-    <string name="c06_threshold_high">Augsts</string>
     <string name="c06_model_pref_title">Mini-LLM (3. līmenis)</string>
     <string name="c06_model_pref_summary">Izmanto teikuma kontekstu, ne tikai statistiku, lai pabeigtu neskaidrus ieteikumus un atrisinātu neviennozīmīgu reģistru (C-06).</string>
     <string name="c06_model_pref_ready">Gatavs</string>
@@ -449,7 +443,6 @@
     <string name="d621_tip_nextword_chip">✨ Josla ieteic jūsu nākamo vārdu - pietiek ar pieskārienu.</string>
     <string name="d622_tip_language_chip">✨ No šī brīža %1$s - AdaptKey sekoja jūsu valodas maiņai. Manuālai maiņai velciet pa atstarpes taustiņu.</string>
     <string name="d623_tip_glide_chip">✨ Tas bija glide: jūsu vilkums kļuva par “%1$s”.</string>
-    <string name="d624_tip_tier3_chip">✨ Mini valodas modelis tagad min kopā ar jums - vairāk ieteikumu joslā.</string>
     <string name="onboarding_gestures_title">Gesti: viens vilciens pietiek</string>
     <string name="onboarding_gestures_body">AdaptKey ir pilns ar gestiem - pieci katrai dienai:\\n• Velciet pa tastatūru: pārslēgšanās starp burtiem un simboliem\\n• Velciet pa atkāpšanas taustiņu: izdzēš visu vārdu\\n• Turiet atstarpes taustiņu: vada kursoru un iezīmēšanu\\n• Velciet pa atstarpes taustiņu: maina valodu\\n• Velciet uz leju: paslēpj tastatūru\\n\\nVairāk gestu un triku lapā „Ko prot AdaptKey” (iestatījumos).</string>
     <string name="d626_tip_gesture_page_swipe">✨ Velciet pa tastatūru - tā pārslēdzaties starp burtiem un simboliem.</string>
@@ -481,7 +474,6 @@
     <string name="d647_tip_case_change_chip">✨ Dubultpieskāriens Shift apgriež ierakstītā vārda reģistru - atkal un atkal; ieteikumi un iemācītais seko līdzi.</string>
     <string name="d647_tip_reclaim_case_chip">✨ Vai vēlaties kaut ko labot vēlāk? Atgrieziet vārdu un divreiz pieskarieties Shift - reģistrs apgriežas.</string>
     <string name="d641_tip_tier3_nextword_chip">✨ Dzeganta čipi nāk no mini valodas modeļa - viens piesitiens padara tos par jūsu pašiem.</string>
-    <string name="d641_llm_nextword_suggestions_title">Vārdu ieteikumi no LLM</string>
     <string name="d641_llm_nextword_suggestions_summary">Pēc vārda mini valodas modelis piedāvā locījumam atbilstošus turpinājumus (dzeganta). Izslēgts - paliek vienkāršās nākamā vārda prognozes. Akumulatora taupīšanas režīmā modelis apstājas pats.</string>
     <string name="learned_words_export_button">Eksportēt kā stock TSV</string>
     <string name="learned_words_export_done">Eksportēts: %1$d ierakstu.</string>
@@ -496,6 +488,7 @@
     <string name="c06_model_pref_installed">Instalēts</string>
     <string name="c06_model_pref_runtime_failed">Startēšana neizdevās</string>
     <string name="c06_model_runtime_failed">Modelis instalēts, taču to neizdevās startēt.</string>
+    <string name="d694_llm_too_slow">Mini-LLM ir apturēts, jo šis tālrunis atbild pārāk lēni. Tas mēģinās vēlreiz pēc tastatūras restartēšanas.</string>
     <string name="c06_model_import_wrong_file">Šis fails nav Qwen3 GGUF modelis. Lūdzu, izvēlieties lejupielādēto modeļa failu (tas sākas ar GGUF formāta parakstu).</string>
     <string name="c06_model_imported_freed">Modelis importēts. Vecais modeļa fails tika automātiski noņemts (%1$s atbrīvoti).</string>
     <string name="c06_model_legacy_hint">Ir uzstādīts vecs modeļa fails, bet jaunajai izpildes pamatnei vajag Qwen3 GGUF. Lejupielādējiet to (~378 MB) un importējiet - vecais fails tiek noņemts automātiski, un tā vieta tiek atbrīvota.</string>

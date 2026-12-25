@@ -208,12 +208,6 @@
     <string name="d500_auto_capitalisation_summary">Cümlələrin ilk sözünü və yalnız isim kimi mövcud olan sözləri (məs. alman isimləri) avtomatik böyük hərflə yazır. Söndürüldükdə Shift və ya Caps Lock ilə özünüz yazmadığınız heç nə böyük hərflə yazılmır. Avtodüzəliş və təkliflər quraşdırıldığı kimi işləyir.</string>
     <string name="c10_title">Vergüllü sətirdən sonra cümlə başlanğıcı olmasın</string>
     <string name="c10_summary">Vergüllə bitən sətirdən sonra (məs. e-poçtda salamlama) növbəti sətir böyük hərflə başlamır.</string>
-    <string name="c06_title">LLM həddi</string>
-    <string name="c06_summary">Mini-LLM-in nə qədər həvəslə məsləhətləşdirildiyi və ya quraşdırılmış model olsa belə tamamilə söndürmək üçün Söndürülüb.</string>
-    <string name="c06_threshold_disabled">Söndürülüb</string>
-    <string name="c06_threshold_low">Aşağı</string>
-    <string name="c06_threshold_medium">Orta</string>
-    <string name="c06_threshold_high">Yüksək</string>
     <string name="c06_model_pref_title">Mini-LLM (səviyyə 3)</string>
     <string name="c06_model_pref_summary">Qeyri-müəyyən təklifləri tamamlamaq və birmənalı olmayan böyük/kiçik hərf halını həll etmək üçün yalnız statistikanı yox, cümlə kontekstini istifadə edir (C-06).</string>
     <string name="c06_model_pref_ready">Hazırdır</string>
@@ -449,7 +443,6 @@
     <string name="d621_tip_nextword_chip">✨ Panel növbəti sözünüzü təklif edir - toxunmaq kifayətdir.</string>
     <string name="d622_tip_language_chip">✨ Bundan sonra %1$s - AdaptKey dil dəyişmənizi izlədi. Əl ilə dəyişmək üçün boşluq düyməsində sürüşdürün.</string>
     <string name="d623_tip_glide_chip">✨ Bu glide idi: sürüşdürməniz «%1$s» oldu.</string>
-    <string name="d624_tip_tier3_chip">✨ Mini dil modeli artıq sizinlə birlikdə tapanır - paneldə daha çox təklif.</string>
     <string name="onboarding_gestures_title">Gestlər: bir sürüşdürmə kifayətdir</string>
     <string name="onboarding_gestures_body">AdaptKey gestlərlə dolu - hər günün beşi:\\n• Klaviaturada sürüşdürün: hərflər və simvollar arasında keçid\\n• Backspace-də sürüşdürün: bütün sözü silir\\n• Boşluq düyməsini basılı tutun: kursoru və seçimi idarə edir\\n• Boşluq düyməsində sürüşdürün: dili dəyişir\\n• Aşağı sürüşdürün: klaviaturanı gizlədir\\n\\nDaha çox gest və fəndlər "AdaptKey nələr edə bilir" səhifəsində (tənzimləmələrdə).</string>
     <string name="d626_tip_gesture_page_swipe">✨ Klaviaturada sürüşdürün - hərflər və simvollar arasında belə keçirsiniz.</string>
@@ -481,7 +474,6 @@
     <string name="d647_tip_case_change_chip">✨ Shift-ə iki dəfə toxunmaq yazılan sözün böyüklüyünü dəyişir - dəfələrlə; təkliflər və öyrənilənlər onu izləyir.</string>
     <string name="d647_tip_reclaim_case_chip">✨ Sonradan nəsə düzəltmək istəyirsiniz? Sözü geri qaytarın və Shift-ə iki dəfə toxunun - böyüklük dəyişir.</string>
     <string name="d641_tip_tier3_nextword_chip">✨ Kəhrəba çipləri mini dil modelindən gəlir - bir toxunuş onları sizə aid edir.</string>
-    <string name="d641_llm_nextword_suggestions_title">LLM söz təklifləri</string>
     <string name="d641_llm_nextword_suggestions_summary">Sözdən sonra mini dil modeli hal uyğun davamları təklif edir (kəhrəba). Bağlı olanda sadə növbəti söz proqnozları qalır. Batareya qənaət rejimində model özü dayanır.</string>
     <string name="learned_words_export_button">Stock TSV kimi ixrac et</string>
     <string name="learned_words_export_done">İxrac edildi: %1$d giriş.</string>
@@ -496,6 +488,7 @@
     <string name="c06_model_pref_installed">Quraşdırılıb</string>
     <string name="c06_model_pref_runtime_failed">İşə salma alınmadı</string>
     <string name="c06_model_runtime_failed">Model quraşdırılıb, lakin işə salma alınmadı.</string>
+    <string name="d694_llm_too_slow">Mini-LLM dayandırılıb, çünki bu telefon çox yavaş cavab verir. Klaviatura yenidən başladıqdan sonra yenidən cəhd edəcək.</string>
     <string name="c06_model_import_wrong_file">Bu fayl Qwen3 GGUF modeli deyil. Zəhmət olmasa, yüklədiyiniz model faylını seçin (o, GGUF format imzası ilə başlayır).</string>
     <string name="c06_model_imported_freed">Model idxal edildi. Köhnə model faylı avtomatik silindi (%1$s yer açıldı).</string>
     <string name="c06_model_legacy_hint">Köhnə model faylı quraşdırılıb, lakin yeni icra mühərriki Qwen3 GGUF tələb edir. Onu (~378 MB) yükləyib idxal edin - köhnə fayl avtomatik silinir və yeri boşalır.</string>

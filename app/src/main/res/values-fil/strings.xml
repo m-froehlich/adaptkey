@@ -208,12 +208,6 @@
     <string name="d500_auto_capitalisation_summary">Awtomatikong isinusulat nang malaking titik ang unang salita ng mga pangungusap at mga salitang pangngalan lamang (hal. mga pangngalan sa Aleman). Kapag naka-off, walang awtomatikong malaking titik maliban sa iyong sariling pag-type gamit ang Shift o Caps Lock. Ang autocorrect at mga suhestiyon ay gumagana ayon sa setting.</string>
     <string name="c10_title">Walang simula ng pangungusap pagkatapos ng linyang may kuwit</string>
     <string name="c10_summary">Pagkatapos ng linyang nagtatapos sa kuwit (hal. bati sa isang email), ang susunod na linya ay hindi nagsisimula sa malaking letra.</string>
-    <string name="c06_title">Threshold ng LLM</string>
-    <string name="c06_summary">Gaano kasabik kinokonsulta ang mini-LLM, o Naka-off para tuluyan itong i-disable kahit may naka-install na model.</string>
-    <string name="c06_threshold_disabled">Naka-off</string>
-    <string name="c06_threshold_low">Mababa</string>
-    <string name="c06_threshold_medium">Katamtaman</string>
-    <string name="c06_threshold_high">Mataas</string>
     <string name="c06_model_pref_title">Mini-LLM (tier 3)</string>
     <string name="c06_model_pref_summary">Gumagamit ng konteksto ng pangungusap, hindi lang estadistika, para kumpletuhin ang mga di-tiyak na mungkahi at lutasin ang malabong laki ng letra (C-06).</string>
     <string name="c06_model_pref_ready">Handa</string>
@@ -449,7 +443,6 @@
     <string name="d621_tip_nextword_chip">✨ Inirerekomenda ng bar ang susunod mong salita - isang pindot lang.</string>
     <string name="d622_tip_language_chip">✨ Mula ngayon %1$s - sinunod ng AdaptKey ang paglipat mo ng wika. I-swipe sa space bar para manuwal na magpalit.</string>
     <string name="d623_tip_glide_chip">✨ Iyon ay glide: naging “%1$s” ang iyong swipe.</string>
-    <string name="d624_tip_tier3_chip">✨ Gumagaya na ang mini language model - mas maraming suhestiyon sa bar.</string>
     <string name="onboarding_gestures_title">Mga galaw: isang swipe ay sapat na</string>
     <string name="onboarding_gestures_body">Puno ng galaw ang AdaptKey - ang lima para sa araw-araw:\\n• Mag-swipe sa keyboard: paglipat sa pagitan ng mga letra at simbolo\\n• Mag-swipe sa backspace: buburahin ang buong salita\\n• Pindutin nang matagal ang space bar: pagkontrol ng cursor at selection\\n• Mag-swipe sa space bar: pagpalit ng wika\\n• Mag-swipe pababa: itago ang keyboard\\n\\nIba pang galaw at trick nasa page na "Anong kayang gawin ng AdaptKey" (sa mga setting).</string>
     <string name="d626_tip_gesture_page_swipe">✨ Mag-swipe sa keyboard - ganyan ka pala lumipat sa mga letra at simbolo.</string>
@@ -481,7 +474,6 @@
     <string name="d647_tip_case_change_chip">✨ I-double-tap ang Shift para baligtarin ang laki ng letra ng na-type na salita - paulit-ulit; ang mga suhestiyon at natutunan ay sumusunod.</string>
     <string name="d647_tip_reclaim_case_chip">✨ Gusto mo bang itama pagkatapos? Ibalik ang salita at i-double-tap ang Shift - babaliktarin ang laki ng letra.</string>
     <string name="d641_tip_tier3_nextword_chip">✨ Galing sa mini language model ang mga amber chip - isang pindot at sa iyo na ang mga ito.</string>
-    <string name="d641_llm_nextword_suggestions_title">Mga mungkahi ng salita mula sa LLM</string>
     <string name="d641_llm_nextword_suggestions_summary">Pagkatapos ng isang salita, nagmumungkahi ang mini language model ng mga continuasyon na angkop sa kasus (amber). Kapag naka-off, mananatili ang simpleng next-word na prediksyon. Sa battery-saver mode, humihinto ang modelo mag-isa.</string>
     <string name="learned_words_export_button">I-export bilang stock TSV</string>
     <string name="learned_words_export_done">Na-export: %1$d na entry.</string>
@@ -496,6 +488,7 @@
     <string name="c06_model_pref_installed">Naka-install</string>
     <string name="c06_model_pref_runtime_failed">Nabigo ang pag-start</string>
     <string name="c06_model_runtime_failed">Naka-install ang model, ngunit nabigo itong i-start.</string>
+    <string name="d694_llm_too_slow">Naka-pause ang mini-LLM dahil masyadong mabagal sumagot ang teleponong ito. Susubok itong muli kapag nag-restart ang keyboard.</string>
     <string name="c06_model_import_wrong_file">Ang file na iyan ay hindi Qwen3 GGUF model. Pakipiliin ang na-download na model file (nagsisimula ito sa GGUF format signature).</string>
     <string name="c06_model_imported_freed">Na-import ang model. Ang lumang model file ay awtomatikong tinanggal (%1$s ang naiwalang-baya).</string>
     <string name="c06_model_legacy_hint">May naka-install na lumang model file, ngunit kailangan ng bagong runtime ang Qwen3 GGUF. I-download ito (~378 MB) at i-import - awtomatikong aalis ang lumang file at magbabakante ang espasyo nito.</string>

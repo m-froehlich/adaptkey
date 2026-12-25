@@ -15,7 +15,6 @@ import de.froehlichmedia.adaptkey.keyboard.CombinedKeyMode
 import de.froehlichmedia.adaptkey.keyboard.KeyProportions
 import de.froehlichmedia.adaptkey.keyboard.KeyboardHeightPreset
 import de.froehlichmedia.adaptkey.keyboard.KeyboardLayout
-import de.froehlichmedia.adaptkey.prediction.LlmActivationThreshold
 import de.froehlichmedia.adaptkey.suggestion.SuggestionConfig
 import de.froehlichmedia.adaptkey.theme.KeyboardSkin
 
@@ -42,8 +41,8 @@ import de.froehlichmedia.adaptkey.theme.KeyboardSkin
  *           0-500 ms); persisted only, the consuming logic does not exist yet
  * @property commaLineNotSentenceStart whether the content line after a comma-terminated line is not a
  *           sentence start (§6, e-mail salutation; C-10, default on)
- * @property llmActivationThreshold the C-06 tier-1 confidence below which the mini-LLM (tier 3) is
- *           consulted (§9); drives the tier-3 orchestration, inert while the backend is the no-op stub
+ * @property llmEnabled D-694: the one switch for the mini-LLM, in the settings and in the extra row (default on; without an
+ *           installed model it has no effect)
  * @property keySoundEnabled whether a click sound plays on each key press (D-05, default off)
  * @property keyHapticsEnabled whether a short vibration fires on each key press (D-06, default off)
  * @property extraSpaceBelowNumberRowDp extra vertical spacing (dp) inserted below the number row (D-55,
@@ -220,12 +219,7 @@ data class AdaptSettings(
     val abbreviations: Set<String> = Abbreviations.GERMAN,
     val shiftGraceWindowMs: Long = DEFAULT_SHIFT_GRACE_WINDOW_MS,
     val commaLineNotSentenceStart: Boolean = true,
-    val llmActivationThreshold: LlmActivationThreshold = LlmActivationThreshold.DEFAULT,
-    // D-641 M2: whether the word-end next-word requests to the mini-LLM fire at all (the plan's
-    // battery setting, §2a call: default ON - the battery protection rides the battery-saver pause
-    // and the small decode budgets, not a dark launch). Off means the next-word bar stays exactly
-    // the tier-1 window (the composing-refine path answers to C-06 alone, untouched by this switch).
-    val llmNextWordSuggestions: Boolean = true,
+    val llmEnabled: Boolean = true,
     val keySoundEnabled: Boolean = false,
     val keyHapticsEnabled: Boolean = false,
     val longPressDelayMs: Long = DEFAULT_LONGPRESS_DELAY_MS,

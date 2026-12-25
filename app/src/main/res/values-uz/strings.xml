@@ -208,12 +208,6 @@
     <string name="d500_auto_capitalisation_summary">Gaplarning birinchi so\'zini va faqat ot sifatida mavjud bo\'lgan so\'zlarni (masalan, nemis otlarini) avtomatik katta harf bilan yozadi. O\'chirilganda, o\'zingiz Shift yoki Caps Lock bilan yozmaganingizcha hech narsa katta harf bilan yozilmaydi. Avto-tuzatish va takliflar o\'z sozlamalariga muvofiq ishlaydi.</string>
     <string name="c10_title">Vergulli qatordan keyin gap boshi bo‘lmasin</string>
     <string name="c10_summary">Vergul bilan tugagan qatordan keyin (masalan, e-pochtadagi salomlashuv) keyingi qator bosh harf bilan boshlanmaydi.</string>
-    <string name="c06_title">LLM chegarasi</string>
-    <string name="c06_summary">Mini-LLM’ga qanchalik ishtiyoq bilan murojaat qilinishi yoki model o‘rnatilgan bo‘lsa ham butunlay o‘chirish uchun O‘chiq.</string>
-    <string name="c06_threshold_disabled">O‘chiq</string>
-    <string name="c06_threshold_low">Past</string>
-    <string name="c06_threshold_medium">O‘rta</string>
-    <string name="c06_threshold_high">Yuqori</string>
     <string name="c06_model_pref_title">Mini-LLM (3-daraja)</string>
     <string name="c06_model_pref_summary">Noaniq takliflarni to‘ldirish va noaniq registrni hal qilish uchun faqat statistikani emas, gap kontekstini ham ishlatadi (C-06).</string>
     <string name="c06_model_pref_ready">Tayyor</string>
@@ -449,7 +443,6 @@
     <string name="d621_tip_nextword_chip">✨ Panel keyingi so‘zingizni taklif qiladi - bosish kifaya.</string>
     <string name="d622_tip_language_chip">✨ Endilikda %1$s - AdaptKey til almashganuvingizni kuzatdi. Qo‘lda almashtirish uchun probeldan suring.</string>
     <string name="d623_tip_glide_chip">✨ Bu glide edi: suringiz “%1$s” bo‘ldi.</string>
-    <string name="d624_tip_tier3_chip">✨ Mini til modeli endi siz bilan birga topadi - panelda ko‘proq takliflar.</string>
     <string name="onboarding_gestures_title">Imo-ishoralar: bir surish kifaya</string>
     <string name="onboarding_gestures_body">AdaptKey imo-ishoralarga boy - har kunning beshitasi:\\n• Klaviaturada suriing: harflar va belgilar o‘rtasida o‘tish\\n• Backspace da suring: butun so‘zni o‘chiradi\\n• Probeldni bosib turing: kursor va tanlovni boshqaradi\\n• Probeldsuring: tilni almashtiradi\\n• Pastga suring: klaviaturani yashiradi\\n\\nBoshqa imo-ishoralar va fokuslar "AdaptKey nimalar qila oladi" sahifasida (sozlamalarda).</string>
     <string name="d626_tip_gesture_page_swipe">✨ Klaviaturada suring - harflar va belgilar o‘rtasida shunday o‘tasiz.</string>
@@ -481,7 +474,6 @@
     <string name="d647_tip_case_change_chip">✨ Shift\'ni ikki marta bosish yozilgan so‘z registrini almashtiradi - yana va yana; takliflar va o‘rganilganlar ergashadi.</string>
     <string name="d647_tip_reclaim_case_chip">✨ Keyinroq tuzatmoqchimisiz? So‘zni qaytaring va Shift\'ni ikki marta bosing - registr almashadi.</string>
     <string name="d641_tip_tier3_nextword_chip">✨ Kehroba chiplar mini til modelidan keladi - bir bosish ularni o‘zinikiga aylantiradi.</string>
-    <string name="d641_llm_nextword_suggestions_title">LLM dan so‘z takliflari</string>
     <string name="d641_llm_nextword_suggestions_summary">So‘zdan so‘ng mini til modeli kelisiga mos davomlarni taklif qiladi (kehroba). O‘chirilgan holatda oddiy keyingi so‘z bashoratlari qoladi. Batareya tejash rejimida model o‘zi to‘xtaydi.</string>
     <string name="learned_words_export_button">Stock TSV sifatida eksport qilish</string>
     <string name="learned_words_export_done">Eksport qilindi: %1$d yozuv.</string>
@@ -496,6 +488,7 @@
     <string name="c06_model_pref_installed">O‘rnatilgan</string>
     <string name="c06_model_pref_runtime_failed">Ishga tushirish amalga oshmadi</string>
     <string name="c06_model_runtime_failed">Model o‘rnatilgan, lekin ishga tushirish amalga oshmadi.</string>
+    <string name="d694_llm_too_slow">Mini-LLM toʻxtatib turildi, chunki bu telefon juda sekin javob bermoqda. Klaviatura qayta ishga tushgach, yana urinib koʻradi.</string>
     <string name="c06_model_import_wrong_file">Bu fayl Qwen3 GGUF modeli emas. Iltimos, yuklab olingan model faylini tanlang (u GGUF format imzosi bilan boshlanadi).</string>
     <string name="c06_model_imported_freed">Model import qilindi. Eski model fayli avtomatik olib tashlandi (%1$s bolshatildi).</string>
     <string name="c06_model_legacy_hint">Eski model fayli ornatilgan, ammo yangi bajarish yadrosi Qwen3 GGUF talab qiladi. Uni (~378 MB) yuklab olib, import qiling - eski fayl avtomatik olib tashlanadi va joyi bolshatiladi.</string>

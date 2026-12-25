@@ -208,12 +208,6 @@
     <string name="d500_auto_capitalisation_summary">Scrie automat cu majusculă primul cuvânt al frazelor și cuvintele care există doar ca substantive (de ex. substantivele germane). Dezactivat, nimic nu se scrie cu majusculă dacă nu îl tastați singur cu Shift sau Caps Lock. Corectarea automată și sugestiile funcționează conform setărilor.</string>
     <string name="c10_title">Fără început de propoziție după o linie cu virgulă</string>
     <string name="c10_summary">După o linie care se termină cu virgulă (de ex. o formulă de adresare într-un e-mail), linia următoare nu începe cu majusculă.</string>
-    <string name="c06_title">Prag LLM</string>
-    <string name="c06_summary">Cât de zelos este consultat mini-LLM, sau Dezactivat pentru a-l opri complet chiar și cu un model instalat.</string>
-    <string name="c06_threshold_disabled">Dezactivat</string>
-    <string name="c06_threshold_low">Scăzut</string>
-    <string name="c06_threshold_medium">Mediu</string>
-    <string name="c06_threshold_high">Ridicat</string>
     <string name="c06_model_pref_title">Mini-LLM (nivelul 3)</string>
     <string name="c06_model_pref_summary">Folosește contextul propoziției, nu doar statistica, pentru a completa sugestii nesigure și a rezolva majusculele ambigue (C-06).</string>
     <string name="c06_model_pref_ready">Gata</string>
@@ -449,7 +443,6 @@
     <string name="d621_tip_nextword_chip">✨ Bara îți sugerează următorul cuvânt - o simplă atingere este suficientă.</string>
     <string name="d622_tip_language_chip">✨ De acum %1$s - AdaptKey a urmat schimbarea ta de limbă. Glisează pe bara de spațiu pentru a schimba manual.</string>
     <string name="d623_tip_glide_chip">✨ Asta a fost glide: glisarea ta a devenit „%1$s”.</string>
-    <string name="d624_tip_tier3_chip">✨ Mini-modelul de limbă ghicește acum cu tine - mai multe sugestii în bară.</string>
     <string name="onboarding_gestures_title">Geste: o singură glisare este suficientă</string>
     <string name="onboarding_gestures_body">AdaptKey este plin de geste - cele cinci de fiecare zi:\\n• Glisează peste tastatură: comută între litere și simboluri\\n• Glisează pe backspace: șterge tot cuvântul\\n• Ține apăsată bara de spațiu: controlează cursorul și selecția\\n• Glisează pe bara de spațiu: schimbă limba\\n• Glisează în jos: ascunde tastatura\\n\\nMai multe geste și trucuri pe pagina „Ce poate face AdaptKey” (în setări).</string>
     <string name="d626_tip_gesture_page_swipe">✨ Glisează peste tastatură - așa comuți între litere și simboluri.</string>
@@ -481,7 +474,6 @@
     <string name="d647_tip_case_change_chip">✨ O dublă atingere pe Shift inversează majuscula cuvântului tastat - iar și iar; sugestiile și cuvintele învățate urmează.</string>
     <string name="d647_tip_reclaim_case_chip">✨ Vrei să corectezi ceva ulterior? Recuperează cuvântul și atinge Shift de două ori - majuscula se inversează.</string>
     <string name="d641_tip_tier3_nextword_chip">✨ Chipurile chihlimbarii vin de la mini-modelul de limbă - o atingere le face ale dumneavoastră.</string>
-    <string name="d641_llm_nextword_suggestions_title">Sugestii de cuvinte de la LLM</string>
     <string name="d641_llm_nextword_suggestions_summary">După un cuvânt, mini-modelul de limbă propune continuări potrivite cazului (chihlimbar). Dezactivat rămân predicțiile simple ale cuvântului următor. În modul de economisire a bateriei modelul se oprește singur.</string>
     <string name="learned_words_export_button">Exportă ca TSV de bază</string>
     <string name="learned_words_export_done">Exportate: %1$d intrări.</string>
@@ -496,6 +488,7 @@
     <string name="c06_model_pref_installed">Instalat</string>
     <string name="c06_model_pref_runtime_failed">Pornirea a eșuat</string>
     <string name="c06_model_runtime_failed">Modelul este instalat, dar pornirea a eșuat.</string>
+    <string name="d694_llm_too_slow">Mini-LLM este în pauză deoarece acest telefon răspunde prea lent. Va încerca din nou după repornirea tastaturii.</string>
     <string name="c06_model_import_wrong_file">Fișierul acela nu este un model Qwen3 GGUF. Te rog alege fișierul modelului descărcat (începe cu semnătura formatului GGUF).</string>
     <string name="c06_model_imported_freed">Model importat. Vechiul fișier al modelului a fost eliminat automat (%1$s eliberați).</string>
     <string name="c06_model_legacy_hint">Un fișier vechi de model este instalat, dar noul motor de rulare cere Qwen3 GGUF. Descarcă-l (~378 MB) și importă-l - fișierul vechi se elimină automat, iar spațiul său se eliberează.</string>

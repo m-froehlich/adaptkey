@@ -208,12 +208,6 @@
     <string name="d500_auto_capitalisation_summary">Automatikusan nagybetűvel írja a mondatok első szavát és a csak főnévként létező szavakat (pl. német főnevek). Kikapcsolva semmit nem ír nagybetűvel, hacsak Ön maga nem írja Shifttel vagy Caps Lockkal. Az automatikus javítás és a javaslatok a beállítások szerint működnek.</string>
     <string name="c10_title">Nincs mondatkezdés vesszős sor után</string>
     <string name="c10_summary">Egy vesszővel végződő sor után (pl. egy levél megszólítása) a következő sor nem kezdődik nagybetűvel.</string>
-    <string name="c06_title">LLM-küszöb</string>
-    <string name="c06_summary">Milyen buzgón kérdezi meg a mini-LLM-et, vagy Ki, hogy teljesen kikapcsolja, akkor is, ha van telepített modell.</string>
-    <string name="c06_threshold_disabled">Ki</string>
-    <string name="c06_threshold_low">Alacsony</string>
-    <string name="c06_threshold_medium">Közepes</string>
-    <string name="c06_threshold_high">Magas</string>
     <string name="c06_model_pref_title">Mini-LLM (3. szint)</string>
     <string name="c06_model_pref_summary">A mondat kontextusát használja, nem csak statisztikát, a bizonytalan javaslatok kiegészítésére és a kétértelmű kis-/nagybetűzés eldöntésére (C-06).</string>
     <string name="c06_model_pref_ready">Kész</string>
@@ -449,7 +443,6 @@
     <string name="d621_tip_nextword_chip">✨ A sáv javasolja a következő szavadat - egy koppintás elég.</string>
     <string name="d622_tip_language_chip">✨ Mostantól %1$s - az AdaptKey követte a nyelvváltást. Húzd végig a szóközt a kézi váltáshoz.</string>
     <string name="d623_tip_glide_chip">✨ Ez volt a glide: a húzásodból „%1$s” lett.</string>
-    <string name="d624_tip_tier3_chip">✨ A mini nyelvi modell mostantól veled talál - több javaslat a sávban.</string>
     <string name="onboarding_gestures_title">Gesztusok: egy húzás elég</string>
     <string name="onboarding_gestures_body">Az AdaptKey tele van gesztusokkal - az öt minden napra:\\n• Húzz végig a billentyűzeten: váltás betűk és szimbólumok között\\n• Húzz a backspace-en: az egész szót törli\\n• Tartsd lenyomva a szóközt: kurzor és kijelölés irányítása\\n• Húzz a szóközön: nyelv váltása\\n• Húzz lefelé: elrejti a billentyűzetet\\n\\nTöbb gesztus és trükk a „Mit tud az AdaptKey” oldalon (a beállításokban).</string>
     <string name="d626_tip_gesture_page_swipe">✨ Húzz végig a billentyűzeten - így váltasz betűk és szimbólumok között.</string>
@@ -481,7 +474,6 @@
     <string name="d647_tip_case_change_chip">✨ Dupla koppintás a Shiftre megfordítja a beírt szó kis-/nagybetűjét - újra és újra; a javaslatok és a tanultak követik.</string>
     <string name="d647_tip_reclaim_case_chip">✨ Utólagos javítás? Hozd vissza a szót, és koppints kétszer a Shiftre - a kis-/nagybetű megfordul.</string>
     <string name="d641_tip_tier3_nextword_chip">✨ A borostyán chipek a mini nyelvi modelltől jönnek - egy koppintás a sajátjává teszi őket.</string>
-    <string name="d641_llm_nextword_suggestions_title">Szójavaslatok az LLM-től</string>
     <string name="d641_llm_nextword_suggestions_summary">Egy szó után a mini nyelvi modell esetmegfelelő folytatásokat javasol (borostyán). Kikapcsolva maradnak a sima következő szó előrejelzések. Akkumegtakarítás módban a modell magától szünetel.</string>
     <string name="learned_words_export_button">Exportálás stock TSV-ként</string>
     <string name="learned_words_export_done">Exportálva: %1$d bejegyzés.</string>
@@ -496,6 +488,7 @@
     <string name="c06_model_pref_installed">Telepítve</string>
     <string name="c06_model_pref_runtime_failed">Indítás sikertelen</string>
     <string name="c06_model_runtime_failed">A modell telepítve van, de az indítása nem sikerült.</string>
+    <string name="d694_llm_too_slow">A mini-LLM szünetel, mert ez a telefon túl lassan válaszol. A billentyűzet újraindulása után újra megpróbálja.</string>
     <string name="c06_model_import_wrong_file">Ez a fájl nem Qwen3 GGUF modell. Kérlek, válaszd ki a letöltött modellfájlt (a GGUF formátumjelzéssel kezdődik).</string>
     <string name="c06_model_imported_freed">A modell importálva. A régi modellfájl automatikusan eltávolításra került (%1$s felszabadítva).</string>
     <string name="c06_model_legacy_hint">Egy régi modellfájl telepítve van, de az új futtatómag a Qwen3 GGUF-ot igényli. Töltsd le (~378 MB), és importáld - a régi fájl automatikusan eltávolításra kerül, és a helye felszabadul.</string>

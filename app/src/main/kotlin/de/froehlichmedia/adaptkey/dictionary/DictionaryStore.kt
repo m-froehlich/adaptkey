@@ -219,11 +219,9 @@ interface DictionaryStore {
     /**
      * D-404: sets (or clears, when [lemma] is null) an already-learned word's own base-form link directly -
      * a plain update, touching nothing else about the entry (frequency, category, last-touched); a no-op
-     * when [word] is not currently a learned entry. Two callers: the Learned Words editor's own "Grundform"
+     * when [word] is not currently a learned entry. Called by the Learned Words editor's own "Grundform"
      * dropdown (a power user manually correcting or removing a link the conservative lookup missed or got
-     * wrong), and the with-LLM family-learning path ([de.froehlichmedia.adaptkey.AdaptKeyService] applying a
-     * [de.froehlichmedia.adaptkey.prediction.Tier3FamilyResult] - every non-lemma family member linked back
-     * to the lemma).
+     * wrong).
      *
      * @param word the learned word to (re)link (any case)
      * @param lemma the base form's own key to link to, or null to clear an existing link

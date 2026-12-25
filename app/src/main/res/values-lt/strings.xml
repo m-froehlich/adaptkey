@@ -208,12 +208,6 @@
     <string name="d500_auto_capitalisation_summary">Automatiškai rašo didžiąja raide sakinių pirmąjį žodį ir žodžius, kurie egzistuoja tik kaip daiktavardžiai (pvz., vokiški daiktavardžiai). Išjungus niekas nerašoma didžiąja raide, jei pats to neįrašote Shift arba Caps Lock klavišais. Autopataisa ir siūlymai veikia pagal nustatymus.</string>
     <string name="c10_title">Jokios sakinio pradžios po eilutės su kableliu</string>
     <string name="c10_summary">Po eilutės, pasibaigiančios kableliu (pvz., kreipinio laiške), kita eilutė nepradedama didžiąja raide.</string>
-    <string name="c06_title">LLM slenkstis</string>
-    <string name="c06_summary">Kaip uoliai konsultuojamasi su mini-LLM, arba Išjungta, kad jį visiškai išjungtumėte net su įdiegtu modeliu.</string>
-    <string name="c06_threshold_disabled">Išjungta</string>
-    <string name="c06_threshold_low">Žemas</string>
-    <string name="c06_threshold_medium">Vidutinis</string>
-    <string name="c06_threshold_high">Aukštas</string>
     <string name="c06_model_pref_title">Mini-LLM (3 lygis)</string>
     <string name="c06_model_pref_summary">Naudoja sakinio kontekstą, ne tik statistiką, neužtikrintiems pasiūlymams užbaigti ir dviprasmiškam registrui išspręsti (C-06).</string>
     <string name="c06_model_pref_ready">Paruošta</string>
@@ -449,7 +443,6 @@
     <string name="d621_tip_nextword_chip">✨ Juosta siūlo jūsų kitą žodį - užtenka paliesti.</string>
     <string name="d622_tip_language_chip">✨ Nuo šiol %1$s - AdaptKey sekė jūsų kalbos pakeitimą. Rankiniu būdu pakeisti - perbraukite tarpo klavišą.</string>
     <string name="d623_tip_glide_chip">✨ Tai buvo glide: jūsų brūkšnys tapo „%1$s“.</string>
-    <string name="d624_tip_tier3_chip">✨ Mini kalbos modelis dabar spėja kartu su jumis - daugiau pasiūlymų juostoje.</string>
     <string name="onboarding_gestures_title">Gestai: vienas brūkšnas pakanka</string>
     <string name="onboarding_gestures_body">AdaptKey pilnas gestų - penki kiekvienai dienai:\\n• Perbraukite klaviatūra: perjungimas tarp raidžių ir simbolių\\n• Perbraukite backspace: ištrina visą žodį\\n• Laikykite tarpo klavišą: valdo žymeklį ir žymėjimą\\n• Perbraukite tarpo klavišu: keičia kalbą\\n• Perbraukite žemyn: paslepia klaviatūrą\\n\\nDaugiau gestų ir gudrybių puslapyje „Ką moka AdaptKey“ (nustatymuose).</string>
     <string name="d626_tip_gesture_page_swipe">✨ Perbraukite klaviatūra - taip perjungiate tarp raidžių ir simbolių.</string>
@@ -481,7 +474,6 @@
     <string name="d647_tip_case_change_chip">✨ Dukart palietus Shift apverčiamas įrašyto žodžio registras - vėl ir vėl; siūlymai ir išmokta seka paskui.</string>
     <string name="d647_tip_reclaim_case_chip">✨ Norite kažką pataisyti vėliau? Grąžinkite žodį ir du kartus palieskite Shift - registras apverčiamas.</string>
     <string name="d641_tip_tier3_nextword_chip">✨ Gintariniai chipai kyla iš mini kalbos modelio - vienas bakstelėjimas juos padaro jūsų pačių.</string>
-    <string name="d641_llm_nextword_suggestions_title">Žodžių siūlymai iš LLM</string>
     <string name="d641_llm_nextword_suggestions_summary">Po žodžio mini kalbos modelis siūlo linksniui atinkančius tęsinius (gintaro). Išjungus lieka paprastos kito žodžio prognozės. Akumuliatoriaus taupymo režime modelis pats sustoja.</string>
     <string name="learned_words_export_button">Eksportuoti kaip stock TSV</string>
     <string name="learned_words_export_done">Eksportuota: %1$d įrašų.</string>
@@ -496,6 +488,7 @@
     <string name="c06_model_pref_installed">Įdiegta</string>
     <string name="c06_model_pref_runtime_failed">Nepavyko paleisti</string>
     <string name="c06_model_runtime_failed">Modelis įdiegtas, tačiau jo paleisti nepavyko.</string>
+    <string name="d694_llm_too_slow">Mini-LLM pristabdytas, nes šis telefonas atsako per lėtai. Jis bandys dar kartą, kai klaviatūra bus paleista iš naujo.</string>
     <string name="c06_model_import_wrong_file">Šis failas nėra Qwen3 GGUF modelis. Pasirinkite atsisiųstą modelio failą (jis prasideda GGUF formato parašu).</string>
     <string name="c06_model_imported_freed">Modelis importuotas. Senas modelio failas automatiškai pašalintas (%1$s atlaisvinta).</string>
     <string name="c06_model_legacy_hint">Senas modelio failas įdiegtas, tačiau naujajai veikimui skirtai posistemei reikia Qwen3 GGUF. Atsisiųskite jį (~378 MB) ir importuokite - senas failas pašalinamas automatiškai, jo vieta atlaisvinama.</string>

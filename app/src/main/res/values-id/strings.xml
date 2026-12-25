@@ -208,12 +208,6 @@
     <string name="d500_auto_capitalisation_summary">Mengkapitalisasi kata pertama kalimat dan kata yang hanya ada sebagai nomina (mis. nomina Jerman) secara otomatis. Saat nonaktif, tidak ada yang dikapitalisasi kecuali Anda mengetiknya sendiri dengan Shift atau Caps Lock. Koreksi otomatis dan saran berperilaku sesuai pengaturannya.</string>
     <string name="c10_title">Tanpa awal kalimat setelah baris berkoma</string>
     <string name="c10_summary">Setelah baris yang diakhiri koma (mis. salam pembuka email), baris berikutnya tidak diawali huruf besar.</string>
-    <string name="c06_title">Ambang LLM</string>
-    <string name="c06_summary">Seberapa bersemangat mini-LLM dikonsultasikan, atau Mati untuk menonaktifkannya sepenuhnya meski ada model terpasang.</string>
-    <string name="c06_threshold_disabled">Mati</string>
-    <string name="c06_threshold_low">Rendah</string>
-    <string name="c06_threshold_medium">Sedang</string>
-    <string name="c06_threshold_high">Tinggi</string>
     <string name="c06_model_pref_title">Mini-LLM (tingkat 3)</string>
     <string name="c06_model_pref_summary">Memakai konteks kalimat, bukan hanya statistik, untuk melengkapi saran yang belum pasti dan menyelesaikan kapitalisasi yang ambigu (C-06).</string>
     <string name="c06_model_pref_ready">Siap</string>
@@ -449,7 +443,6 @@
     <string name="d621_tip_nextword_chip">✨ Bilah menyarankan kata berikutnya Anda - cukup ketuk.</string>
     <string name="d622_tip_language_chip">✨ Mulai sekarang %1$s - AdaptKey mengikuti pergantian bahasa Anda. Geser pada bilah spasi untuk beralih manual.</string>
     <string name="d623_tip_glide_chip">✨ Itu adalah glide: usapan Anda menjadi “%1$s”.</string>
-    <string name="d624_tip_tier3_chip">✨ Model bahasa mini sekarang menebak bersama Anda - lebih banyak saran di bilah.</string>
     <string name="onboarding_gestures_title">Gestur: satu usapan cukup</string>
     <string name="onboarding_gestures_body">AdaptKey penuh dengan gestur - lima untuk setiap hari:\\n• Usap di papan ketik: beralih antara huruf dan simbol\\n• Usap di backspace: menghapus satu kata penuh\\n• Tahan bilah spasi: mengatur kursor dan seleksi\\n• Usap di bilah spasi: mengganti bahasa\\n• Usap ke bawah: sembunyikan papan ketik\\n\\nGestur dan trik lainnya ada di halaman "Apa yang bisa AdaptKey" (di pengaturan).</string>
     <string name="d626_tip_gesture_page_swipe">✨ Usap di papan ketik - begitulah cara beralih antara huruf dan simbol.</string>
@@ -481,7 +474,6 @@
     <string name="d647_tip_case_change_chip">✨ Ketuk dua kali Shift membalik kapitalisasi kata yang diketik - berulang kali; saran dan yang dipelajari mengikutinya.</string>
     <string name="d647_tip_reclaim_case_chip">✨ Ingin memperbaiki sesuatu setelahnya? Kembalikan kata dan ketuk dua kali Shift - kapitalisasi berbalik.</string>
     <string name="d641_tip_tier3_nextword_chip">✨ Chip amber berasal dari model bahasa mini - satu ketukan menjadikannya milik Anda.</string>
-    <string name="d641_llm_nextword_suggestions_title">Saran kata dari LLM</string>
     <string name="d641_llm_nextword_suggestions_summary">Setelah sebuah kata, model bahasa mini mengusulkan kelanjutan yang sesuai kasus (amber). Saat mati, prediksi kata berikutnya yang biasa tetap ada. Dalam mode penghematan baterai, model berhenti sendiri.</string>
     <string name="learned_words_export_button">Ekspor sebagai TSV stok</string>
     <string name="learned_words_export_done">Diekspor: %1$d entri.</string>
@@ -496,6 +488,7 @@
     <string name="c06_model_pref_installed">Terpasang</string>
     <string name="c06_model_pref_runtime_failed">Gagal memulai</string>
     <string name="c06_model_runtime_failed">Model terpasang, tetapi gagal dimulai.</string>
+    <string name="d694_llm_too_slow">Mini-LLM dijeda karena ponsel ini merespons terlalu lambat. Akan dicoba lagi setelah keyboard dimulai ulang.</string>
     <string name="c06_model_import_wrong_file">File itu bukan model Qwen3 GGUF. Silakan pilih file model yang kamu unduh (diawali tanda tangan format GGUF).</string>
     <string name="c06_model_imported_freed">Model diimpor. File model lama dihapus otomatis (%1$s dibebaskan).</string>
     <string name="c06_model_legacy_hint">File model lama terpasang, tetapi mesin jalan baru membutuhkan Qwen3 GGUF. Unduh (~378 MB) lalu impor - file lama dihapus otomatis dan tempatnya dibebaskan.</string>

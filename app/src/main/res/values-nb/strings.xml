@@ -208,12 +208,6 @@
     <string name="d500_auto_capitalisation_summary">Skriver automatisk med stor bokstav første ord i setninger og ord som bare finnes som substantiv (f.eks. tyske substantiv). Avslått skrives ingenting med stor bokstav med mindre du selv gjør det med Shift eller Caps Lock. Autokorrektur og forslag oppfører seg som innstilt.</string>
     <string name="c10_title">Ingen setningsstart etter en linje med komma</string>
     <string name="c10_summary">Etter en linje som ender med komma (f.eks. en hilsen i en e-post) begynner ikke neste linje med stor bokstav.</string>
-    <string name="c06_title">Terskel for LLM</string>
-    <string name="c06_summary">Hvor ivrig mini-LLM rådspørres, eller Av for å slå den helt av selv med en modell installert.</string>
-    <string name="c06_threshold_disabled">Av</string>
-    <string name="c06_threshold_low">Lav</string>
-    <string name="c06_threshold_medium">Middels</string>
-    <string name="c06_threshold_high">Høy</string>
     <string name="c06_model_pref_title">Mini-LLM (nivå 3)</string>
     <string name="c06_model_pref_summary">Bruker setningens sammenheng, ikke bare statistikk, til å fullføre usikre forslag og løse tvetydig bruk av store/små bokstaver (C-06).</string>
     <string name="c06_model_pref_ready">Klar</string>
@@ -449,7 +443,6 @@
     <string name="d621_tip_nextword_chip">✨ Raden foreslår ditt neste ord - ett trykk er nok.</string>
     <string name="d622_tip_language_chip">✨ Fra nå av %1$s - AdaptKey fulgte språkbyttet ditt. Sveip på mellomromstasten for å bytte manuelt.</string>
     <string name="d623_tip_glide_chip">✨ Det var glide: sveipet ditt ble «%1$s».</string>
-    <string name="d624_tip_tier3_chip">✨ Den lille språkmodellen gjetter nå med deg - flere forslag i forslagsraden.</string>
     <string name="onboarding_gestures_title">Gesturer: ett sveip er nok</string>
     <string name="onboarding_gestures_body">AdaptKey er fullt av gesturer - de fem til hver dag:\\n• Sveip over tastaturet: bytt mellom bokstaver og symboler\\n• Sveip på slettetasten: sletter hele ordet\\n• Hold mellomromstasten: styr markør og utvalg\\n• Sveip på mellomromstasten: bytt språk\\n• Sveip nedover: skjul tastaturet\\n\\nFlere gesturer og triks på siden "Hva AdaptKey kan" (i innstillingene).</string>
     <string name="d626_tip_gesture_page_swipe">✨ Sveip over tastaturet - slik bytter du mellom bokstaver og symboler.</string>
@@ -481,7 +474,6 @@
     <string name="d647_tip_case_change_chip">✨ Dobbelttrykk på Skift snur store/små bokstaver på det tastede ordet - igjen og igjen; forslag og innlæring følger med.</string>
     <string name="d647_tip_reclaim_case_chip">✨ Vil du endre noe i ettertid? Hent ordet tilbake og trykk to ganger på Skift - store/små bokstaver snus.</string>
     <string name="d641_tip_tier3_nextword_chip">✨ Ravfargede chips kommer fra minispråkmodellen - ett trykk gjør dem til dine egne.</string>
-    <string name="d641_llm_nextword_suggestions_title">Ordforslag fra LLM</string>
     <string name="d641_llm_nextword_suggestions_summary">Etter et ord foreslår minispråkmodellen kasus-tilpassede fortsettelser (ravfarget). Slått av forblir de vanlige neste-ord-forutseeningene. I batterisparmodus stopper modellen av seg selv.</string>
     <string name="learned_words_export_button">Eksporter som grunn-TSV</string>
     <string name="learned_words_export_done">Eksportert: %1$d oppføringer.</string>
@@ -496,6 +488,7 @@
     <string name="c06_model_pref_installed">Installert</string>
     <string name="c06_model_pref_runtime_failed">Starten mislyktes</string>
     <string name="c06_model_runtime_failed">Modellen er installert, men startet ikke.</string>
+    <string name="d694_llm_too_slow">Mini-LLM er satt på pause fordi denne telefonen svarer for sakte. Den prøver igjen når tastaturet har startet på nytt.</string>
     <string name="c06_model_import_wrong_file">Den filen er ikke en Qwen3 GGUF-modell. Velg den nedlastede modellfilen (den begynner med GGUF-formatsignaturen).</string>
     <string name="c06_model_imported_freed">Modellen er importert. Den gamle modellfilen ble fjernet automatisk (%1$s frigjort).</string>
     <string name="c06_model_legacy_hint">En gammel modellfil er installert, men den nye kjøretidsmotoren krever Qwen3 GGUF. Last den ned (~378 MB) og importer den - den gamle filen fjernes automatisk, og plassen dens frigjøres.</string>

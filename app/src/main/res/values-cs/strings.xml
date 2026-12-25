@@ -208,12 +208,6 @@
     <string name="d500_auto_capitalisation_summary">Automaticky píše velkým písmenem první slovo vět a slova existující jen jako podstatná jména (např. německá podstatná jména). Při vypnutí se nic nepíše velkým písmenem, pokud to sami nenapíšete pomocí Shift nebo Caps Lock. Autokorekce a návrhy se chovají podle nastavení.</string>
     <string name="c10_title">Žádný začátek věty po řádku s čárkou</string>
     <string name="c10_summary">Po řádku končícím čárkou (např. oslovení v e-mailu) další řádek nezačíná velkým písmenem.</string>
-    <string name="c06_title">Práh LLM</string>
-    <string name="c06_summary">Jak horlivě se konzultuje mini-LLM, nebo Vypnuto pro úplné vypnutí i s nainstalovaným modelem.</string>
-    <string name="c06_threshold_disabled">Vypnuto</string>
-    <string name="c06_threshold_low">Nízký</string>
-    <string name="c06_threshold_medium">Střední</string>
-    <string name="c06_threshold_high">Vysoký</string>
     <string name="c06_model_pref_title">Mini-LLM (úroveň 3)</string>
     <string name="c06_model_pref_summary">Používá kontext věty, nejen statistiku, k doplnění nejistých návrhů a rozhodnutí nejednoznačné velikosti písmen (C-06).</string>
     <string name="c06_model_pref_ready">Připraveno</string>
@@ -449,7 +443,6 @@
     <string name="d621_tip_nextword_chip">✨ Lišta navrhuje vaše další slovo - stačí klepnout.</string>
     <string name="d622_tip_language_chip">✨ Od teď %1$s - AdaptKey následoval vaši změnu jazyka. Přejeďte po mezerníku pro ruční změnu.</string>
     <string name="d623_tip_glide_chip">✨ To byl glide: váš tah se stal „%1$s”.</string>
-    <string name="d624_tip_tier3_chip">✨ Mini jazykový model teď hádá s vámi - více návrhů na liště.</string>
     <string name="onboarding_gestures_title">Gesta: jedno přejetí stačí</string>
     <string name="onboarding_gestures_body">AdaptKey je plný gest - pět pro každý den:\\n• Přejeďte po klávesnici: přepínání mezi písmeny a symboly\\n• Přejeďte po backspace: smaže celé slovo\\n• Podržte mezerník: ovládání kurzoru a výběru\\n• Přejeďte po mezerníku: změna jazyka\\n• Přejeďte dolů: skryje klávesnici\\n\\nVíce gest a triků na stránce „Co umí AdaptKey“ (v nastavení).</string>
     <string name="d626_tip_gesture_page_swipe">✨ Přejeďte po klávesnici - tak přepínáte mezi písmeny a symboly.</string>
@@ -481,7 +474,6 @@
     <string name="d647_tip_case_change_chip">✨ Dvojité klepnutí na Shift otočí velikost písmen napsaného slova - znovu a znovu; návrhy i naučené slova se přizpůsobí.</string>
     <string name="d647_tip_reclaim_case_chip">✨ Chcete něco opravit dodatečně? Vraťte slovo zpět a dvakrát klepněte na Shift - velikost písmen se otočí.</string>
     <string name="d641_tip_tier3_nextword_chip">✨ Jantarové čipy pocházejí z mini jazykového modelu - jedno klepnutí z nich dělá vaše vlastní.</string>
-    <string name="d641_llm_nextword_suggestions_title">Návrhy slov od LLM</string>
     <string name="d641_llm_nextword_suggestions_summary">Po slově navrhuje mini jazykový model pokračování odpovídající pádu (jantarová). Vypnuto zůstávají obyčejné předpovědi dalšího slova. V režimu úspory baterie se model sám zastaví.</string>
     <string name="learned_words_export_button">Exportovat jako stock TSV</string>
     <string name="learned_words_export_done">Exportováno: %1$d položek.</string>
@@ -496,6 +488,7 @@
     <string name="c06_model_pref_installed">Nainstalováno</string>
     <string name="c06_model_pref_runtime_failed">Spuštění se nezdařilo</string>
     <string name="c06_model_runtime_failed">Model je nainstalován, ale jeho spuštění se nezdařilo.</string>
+    <string name="d694_llm_too_slow">Mini-LLM je pozastaven, protože tento telefon odpovídá příliš pomalu. Zkusí to znovu po restartu klávesnice.</string>
     <string name="c06_model_import_wrong_file">Tento soubor není model Qwen3 GGUF. Vyberte prosím stažený soubor modelu (začíná podpisem formátu GGUF).</string>
     <string name="c06_model_imported_freed">Model importován. Starý soubor modelu byl automaticky odstraněn (uvolněno %1$s).</string>
     <string name="c06_model_legacy_hint">Starý soubor modelu je nainstalován, ale nová běhová vrstva vyžaduje Qwen3 GGUF. Stáhněte si jej (~378 MB) a importujte - starý soubor se odstraní automaticky a jeho úložiště se uvolní.</string>

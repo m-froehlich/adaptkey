@@ -9,9 +9,8 @@ import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicInteger
 
 /**
- * The llama.cpp (GGUF) next-word engine wrapper (the qwen3-model-transfer plan, M1) -
- * the native foundation behind the later `LlamaTier3Provider` (M2), with no keyboard
- * behaviour wired to it yet: a build with this class ships the dormant runtime only.
+ * The llama.cpp (GGUF) engine wrapper (the qwen3-model-transfer plan, M1; D-694): compares existing word forms as the
+ * continuation of a text.
  *
  * The engine owns the native handle's discipline:
  * - a single daemon-thread executor serializes every native call (the concept's own
@@ -44,18 +43,6 @@ class LlamaNwpEngine(
          */
         fun loadModel(path: String, nCtx: Int, nThreads: Int): Boolean
         
-        /** Returns the new resident token count, or -1 on failure (see the plan's
-         *  LCP-sync contract). */
-        fun syncContext(text: String): Int
-        
-        /** Returns the raw continuation text, empty when nothing usable was produced. */
-        fun predictNextWords(prefix: String, topK: Int): String
-        
-        /** Returns the last rollout's seed word-choice confidence (the top-1 softmax
-         *  probability of the first word-start decision, 0..1), or -1.0 when that rollout
-         *  produced no reading. Implementers must tolerate being called repeatedly. */
-        fun getLastTop1Probability(): Float
-        
         /**
          * D-694: scores [forms] as the next word after [text]. Gives up after [budgetMs] or once [request] is cancelled.
          *
@@ -68,9 +55,6 @@ class LlamaNwpEngine(
         
         /** D-694: returns the ARM level of the CPU library in use, e.g. "armv8.6_1". */
         fun getCpuVariant(): String
-        
-        /** Returns the debug vocab sample (possibly empty). */
-        fun getVocabDebug(): Array<String>
         
         /** Frees the native model. After this the native side fails cleanly until a
          *  successful [loadModel]. */
@@ -107,48 +91,6 @@ class LlamaNwpEngine(
             val ok = runCatching { native.loadModel(path, nCtx, nThreads) }.getOrDefault(false)
             available = ok
             ok
-        }).get()
-    }
-    
-    /**
-     * Syncs the persistent context to [text] (tokenize + token-window cap + LCP
-     * truncate + append-decode). Returns the new resident token count, or -1 on
-     * failure or while unavailable.
-     */
-    fun syncContext(text: String): Int {
-        if (closed || !available) {
-            return -1
-        }
-        return executor.submit(Callable {
-            runCatching { native.syncContext(text) }.getOrDefault(-1)
-        }).get()
-    }
-    
-    /**
-     * Rolls the synced context out into up to [topK] next words. Returns the RAW
-     * continuation text (empty when nothing usable was produced or while unavailable).
-     */
-    fun predictNextWords(prefix: String, topK: Int): String {
-        if (closed || !available) {
-            return ""
-        }
-        return executor.submit(Callable {
-            runCatching { native.predictNextWords(prefix, topK) }.getOrDefault("")
-        }).get()
-    }
-    
-    /**
-     * Returns the last rollout's seed word-choice confidence (the top-1 softmax probability
-     * of the first word-start decision, 0..1), or -1.0 when that rollout produced no reading
-     * or while unavailable. Read it right after [predictNextWords] - the value belongs to
-     * that call.
-     */
-    fun getLastTop1Probability(): Float {
-        if (closed || !available) {
-            return -1f
-        }
-        return executor.submit(Callable {
-            runCatching { native.getLastTop1Probability() }.getOrDefault(-1f)
         }).get()
     }
     
@@ -220,16 +162,6 @@ class LlamaNwpEngine(
         }).get()
     }
     
-    /** Returns the debug vocab sample of the loaded tokenizer (empty while unavailable). */
-    fun getVocabDebug(): Array<String> {
-        if (closed || !available) {
-            return arrayOf()
-        }
-        return executor.submit(Callable {
-            runCatching { native.getVocabDebug() }.getOrDefault(arrayOf())
-        }).get()
-    }
-    
     /**
      * Frees the native model and stops the executor. Idempotent; every call after
      * this short-circuits with the unavailable results.
@@ -256,8 +188,11 @@ class LlamaNwpEngine(
         /** The plan's battery discipline (n_threads=4, §3.7). */
         const val DEFAULT_N_THREADS = 4
         
-        /** D-694: after this time the answer is of no use any more. */
-        const val SCORE_LIMIT_MS = 300
+        /**
+         * D-694: after this time an answer at a word end comes too late. A Pixel 9a needs 230 to 330 ms in real typing, more than
+         * under the steady load of a measurement, since its cores are clocked down between two words.
+         */
+        const val SCORE_LIMIT_MS = 600
         
         /** D-694: so many different forms fit into one question (`FormScorer::MAX_SEQUENCES` minus the text itself). */
         const val MAX_FORMS = 39
@@ -299,18 +234,6 @@ private object RealNative : LlamaNwpEngine.Native {
         return jni.loadModel(path, nCtx, nThreads)
     }
     
-    override fun syncContext(text: String): Int {
-        return jni.syncContext(text)
-    }
-    
-    override fun predictNextWords(prefix: String, topK: Int): String {
-        return jni.predictNextWords(prefix, topK)
-    }
-    
-    override fun getLastTop1Probability(): Float {
-        return jni.getLastTop1Probability()
-    }
-    
     override fun scoreForms(text: String, forms: List<String>, budgetMs: Int, request: Int): FloatArray {
         return jni.scoreForms(text, forms.toTypedArray(), budgetMs, request)
     }
@@ -321,10 +244,6 @@ private object RealNative : LlamaNwpEngine.Native {
     
     override fun getCpuVariant(): String {
         return jni.getCpuVariant()
-    }
-    
-    override fun getVocabDebug(): Array<String> {
-        return jni.getVocabDebug()
     }
     
     override fun close() {

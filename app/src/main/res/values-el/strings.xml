@@ -230,12 +230,6 @@
     <string name="c10_title">Χωρίς αρχή πρότασης μετά από γραμμή με κόμμα</string>
     <string name="c10_summary">Μετά από γραμμή που τελειώνει με κόμμα (π.χ. προσφώνηση email), η επόμενη γραμμή δεν γράφεται με κεφαλαίο.</string>
 
-    <string name="c06_title">Κατώφλι LLM</string>
-    <string name="c06_summary">Πόσο πρόθυμα ενεργοποιείται το mini-LLM, ή Ανενεργό για πλήρη απενεργοποίηση, ακόμη κι αν έχει εγκατασταθεί μοντέλο.</string>
-    <string name="c06_threshold_disabled">Ανενεργό</string>
-    <string name="c06_threshold_low">Χαμηλό</string>
-    <string name="c06_threshold_medium">Μεσαίο</string>
-    <string name="c06_threshold_high">Υψηλό</string>
 
     <!-- C-06 tier-3 model management (browser download + file import). -->
     <string name="c06_model_pref_title">Μίνι-LLM (βαθμίδα 3)</string>
@@ -508,7 +502,6 @@
     <string name="d621_tip_nextword_chip">✨ Η μπάρα προτείνει την επόμενη λέξη σας - ένα άγγιγμα αρκεί.</string>
     <string name="d622_tip_language_chip">✨ Από εδώ και στο εξής %1$s - το AdaptKey ακολούθησε την αλλαγή γλώσσας. Σαρώστε το πλήκτρο διαστήματος για χειροκίνητη αλλαγή.</string>
     <string name="d623_tip_glide_chip">✨ Αυτό ήταν glide: η σάρωσή σας έγινε «%1$s».</string>
-    <string name="d624_tip_tier3_chip">✨ Το μίνι γλωσσικό μοντέλο μαντεύει πλέον μαζί σας - περισσότερες προτάσεις στη μπάρα.</string>
     <string name="onboarding_gestures_title">Χειρονομίες: μία σάρωση αρκεί</string>
     <string name="onboarding_gestures_body">Το AdaptKey είναι γεμάτο χειρονομίες - τις πέντε για κάθε μέρα:\\n• Σαρώστε πάνω από το πληκτρολόγιο: εναλλαγή μεταξύ γραμμάτων και συμβόλων\\n• Σαρώστε στο backspace: σβήνει ολόκληρη τη λέξη\\n• Κρατήστε το πλήκτρο διαστήματος: έλεγχος δρομέα και επιλογής\\n• Σαρώστε στο πλήκτρο διαστήματος: αλλαγή γλώσσας\\n• Σαρώστε προς τα κάτω: απόκρυψη του πληκτρολογίου\\n\\nΠερισσότερες χειρονομίες και κόλπα στη σελίδα «Τι μπορεί το AdaptKey» ( στις ρυθμίσεις).</string>
     <string name="d626_tip_gesture_page_swipe">✨ Σαρώστε πάνω από το πληκτρολόγιο - έτσι εναλλάσσετε γράμματα και σύμβολα.</string>
@@ -540,7 +533,6 @@
     <string name="d647_tip_case_change_chip">✨ Διπλό άγγιγμα στο Shift αναποδογυρίζει τα κεφαλαία της πληκτρολογημένης λέξης - ξανά και ξανά; οι προτάσεις και τα μαθημένα ακολουθούν.</string>
     <string name="d647_tip_reclaim_case_chip">✨ Θέλετε να διορθώσετε κάτι εκ των υστέρων; Επαναφέρετε τη λέξη και αγγίξτε δύο φορές το Shift - τα κεφαλαία αντιστρέφονται.</string>
     <string name="d641_tip_tier3_nextword_chip">✨ Τα κεχριμπαρένια chips προέρχονται από το μίνι γλωσσικό μοντέλο - ένα πάτημα τα κάνει δικά σας.</string>
-    <string name="d641_llm_nextword_suggestions_title">Προτάσεις λέξεων από το LLM</string>
     <string name="d641_llm_nextword_suggestions_summary">Μετά από μια λέξη, το μίνι γλωσσικό μοντέλο προτείνει continuations κατάλληλα για την πτώση (κεχριμπαρένια). Ανενεργό, μένουν οι απλές προβλέψεις επόμενης λέξης. Στην εξοικονόμηση μπαταρίας το μοντέλο σταματά από μόνο του.</string>
     <string name="learned_words_export_button">Εξαγωγή ως stock TSV</string>
     <string name="learned_words_export_done">Εξήχθησαν: %1$d καταχωρήσεις.</string>
@@ -555,6 +547,7 @@
     <string name="c06_model_pref_installed">Εγκαταστάθηκε</string>
     <string name="c06_model_pref_runtime_failed">Αποτυχία εκκίνησης</string>
     <string name="c06_model_runtime_failed">Το μοντέλο εγκαταστάθηκε, αλλά η εκκίνηση απέτυχε.</string>
+    <string name="d694_llm_too_slow">Το Μίνι-LLM έχει τεθεί σε παύση, επειδή αυτό το τηλέφωνο απαντά πολύ αργά. Θα δοκιμάσει ξανά μετά την επανεκκίνηση του πληκτρολογίου.</string>
     <string name="c06_model_import_wrong_file">Το αρχείο αυτό δεν είναι μοντέλο Qwen3 GGUF. Επίλεξε το αρχείο του μοντέλου που κατέβασες (ξεκινά με την υπογραφή της μορφής GGUF).</string>
     <string name="c06_model_imported_freed">Το μοντέλο εισήχθη. Το παλιό αρχείο του μοντέλου αφαιρέθηκε αυτόματα (%1$s ελευθερώθηκαν).</string>
     <string name="c06_model_legacy_hint">Ένα παλιό αρχείο μοντέλου είναι εγκατεστημένο, αλλά η νέα εκτελούμενη μηχανή απαιτεί το Qwen3 GGUF. Κατέβασέ το (~378 MB) και εισήγαγε το - το παλιό αρχείο αφαιρείται αυτόματα και ο χώρος του ελευθερώνεται.</string>

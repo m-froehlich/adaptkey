@@ -253,6 +253,7 @@ class Tier3ModelActivity : SettingsScreenActivity() {
             !installed && legacyPresent -> getString(R.string.c06_model_legacy_hint)
             !installed -> getString(R.string.c06_model_absent)
             failure != null -> getString(R.string.c06_model_runtime_failed) + "\n" + failure
+            Tier3RuntimeState.isTooSlow(this) -> getString(R.string.d694_llm_too_slow)
             else -> getString(R.string.c06_model_present)
         }
         removeButton.isEnabled = installed && !busy
