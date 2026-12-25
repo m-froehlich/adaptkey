@@ -10802,6 +10802,7 @@ L	Hitze	1	N	FEM
 L	Kunstmuse	29	N	NEUT
 L	Sudan	10	PROPN	MASC;PLACE
 L	Korps	32	N	NEUT
+L	PayPal	7	PROPN	
 L	Vorgeschichte	5	N	FEM
 L	flüssig	6	ADJ	
 L	Bauteil	62	N	MASC;NEUT
@@ -15007,6 +15008,7 @@ L	Wittenberger	33	ADJ
 L	Reformationszeit	0	N	FEM;*COMP
 L	Mine	27	PROPN	FEM;GIVEN
 L	Brühl	44	PROPN	MASC;FEM;SURNAME
+L	Luna	44	PROPN	MASC;FEM;SURNAME
 L	überholt	12	ADJ	
 L	behindert	6	ADJ	
 L	sinngemäß	12	ADJ	
@@ -27650,6 +27652,7 @@ L	Spieldaten	35	N	PLONLY;*COMP
 L	Kaufsache	1	N	FEM;*COMP
 L	Wiesd	110	N	NEUT;*COMP
 L	Kaff	41	N	NEUT;*RARE
+L	Habeck	24	PROPN	MASC;FEM;SURNAME
 L	Baumgarten	26	PROPN	MASC;FEM;SURNAME
 L	Juliette	65	PROPN	FEM;GIVEN
 L	Lilienthal	44	PROPN	MASC;FEM;SURNAME
@@ -30006,6 +30009,8 @@ L	Polizeichef	8	N	MASC
 L	Quereinsteiger	2	N	MASC
 L	Tofu	10	N	MASC
 L	Blackberry	8	N	NEUT
+L	Copilot	15	N	MASC
+L	Haiku	27	N	MASC;NEUT
 L	Tannenb	57	N	MASC
 L	Versicherungsschutz	38	N	MASC
 L	Zahnpast	60	N	FEM
@@ -30018,6 +30023,7 @@ L	Adipositas	5	N	FEM
 L	Bahncard	21	N	FEM
 L	Bim	21	N	FEM
 L	Breitbandausbau	41	N	MASC
+L	ChatGPT	7	PROPN	
 L	Cthulhu	5	N	MASC
 L	Darwinismus	5	N	MASC
 L	Dogon	17	N	NEUT
@@ -44952,7 +44958,6 @@ L	Blaupause	1	N	FEM
 L	Einzelkind	37	N	NEUT
 L	Fertigh	43	N	NEUT
 L	Flashmob	85	N	MASC
-L	Haiku	27	N	MASC;NEUT
 L	Messerstecherei	0	N	FEM
 L	Nachspeise	1	N	FEM
 L	Parallelunivers	29	N	NEUT
@@ -64410,7 +64415,6 @@ L	Büchersammlung	0	N	FEM
 L	Bürgergarde	1	N	FEM
 L	Cartoonist	15	N	MASC
 L	Chefideologe	19	N	MASC
-L	Copilot	15	N	MASC
 L	Crémant	8	N	MASC
 L	Cutaway	8	N	MASC
 L	Dachbalken	11	N	MASC
@@ -66813,6 +66817,7 @@ L	zielorientiert	12	ADJ
 L	Notgroschen	11	N	MASC
 L	Zweitwohnung	0	N	FEM
 L	entschleunig	14	V	
+L	Stundung	0	N	FEM
 L	Abfangjäger	2	N	MASC
 L	Abgeltungsteuer	1	N	FEM
 L	Affentheater	2	N	NEUT
@@ -68191,6 +68196,7 @@ L	Schläppchen	11	N	NEUT
 L	Turnschläppchen	11	N	NEUT
 L	Praxisteam	8	N	NEUT
 L	Retortenfleisch	7	N	NEUT
+L	Steuerstundung	0	N	FEM
 L	Aasgeier	2	N	MASC
 L	Abbrecher	2	N	MASC
 L	Abgasreinigung	0	N	FEM
@@ -72300,6 +72306,7 @@ L	Parthisch	48	N	NEUT
 L	Paschtunisch	48	N	NEUT
 L	Pastorale	1	N	FEM
 L	Pauschal	1999	N	FEM;NEUT
+L	Paypal	7	PROPN	
 L	Pedant	15	N	MASC
 L	Persephone	17	N	FEM
 L	Personaler	2	N	MASC

@@ -1,6 +1,6 @@
 # D-688: words the user had learned on the phone and that belong into the German dictionary, selected by hand from the export
 # (2026-12-24). Read by learned_words_d688.py. The export itself is private and never committed. Names of persons, places,
-# companies and products, typing slips and spellings that are plainly wrong stay out.
+# companies and products, typing slips and spellings that are plainly wrong stay out, except the names the user asked for.
 #
 #   word                        its forms are known to one of the sources
 #   word|gender|genitive|plural a noun spelled out as in domain_words_d688.txt
@@ -14,7 +14,7 @@ Juniordepot|n|Juniordepots|Juniordepots Einzelaktie Notgroschen Risikoprofil|n|R
 Kurswachstum|n|Kurswachstums|- Sektorwette|f|=|Sektorwetten Mischkalkulation|f|=|Mischkalkulationen Steuerrückzahlung Ausschüttung|f|=|Ausschüttungen ausschüttend~unbenutzbar~unbenutzbar~ausschüttend
 Bruttopreis Nettopreis ungefördert~unbenutzbar~unbenutzbar~ungefördert nachgelagert~unbenutzbar~unbenutzbar~nachgelagert handelbar bilanziell einzahlen MwSt/NOUN PKV|f|=|PKVs
 MSCI/PROPER_NOUN ESG/NOUN TER|f|=|- Riester-Rente|f|=|Riester-Renten rebalancen/VERB Rebalancing|n|Rebalancings|Rebalancings rabattieren Gesundheitskarte|f|=|Gesundheitskarten
-Fahrzeugschein|m|Fahrzeugscheins|Fahrzeugscheine Bestellerprinzip|n|Bestellerprinzips|- thesaurierend~unbenutzbar~unbenutzbar~thesaurierend Pauschbetrag Tranche
+Fahrzeugschein|m|Fahrzeugscheins|Fahrzeugscheine Bestellerprinzip|n|Bestellerprinzips|- thesaurierend~unbenutzbar~unbenutzbar~thesaurierend Pauschbetrag Tranche Steuerstundung|f|=|Steuerstundungen Stundung|f|=|Stundungen PAB/NOUN
 # --- IT
 LLM|n|LLMs|LLMs Default|m|Defaults|Defaults Backlog|n|Backlogs|Backlogs Overlay|n|Overlays|Overlays Reasoning|n|Reasonings|- Webapp|f|=|Webapps Classpath|m|Classpaths|Classpaths
 Jar|n|Jars|Jars Repo|n|Repos|Repos Workspace|m|Workspaces|Workspaces Prompt|m|Prompts|Prompts Systemprompt|m|Systemprompts|Systemprompts Commit Webinterface|n|Webinterfaces|Webinterfaces
@@ -36,6 +36,12 @@ Schläppchen|n|Schläppchens|= Turnschläppchen|n|Turnschläppchens|= Vollbad Ge
 Retortenfleisch|n|Retortenfleischs|- DIY/NOUN komischerweise/OTHER andermal/OTHER meinetwegen/OTHER rüber/OTHER puh/OTHER sieht's/OTHER morgig
 verschwitzt~unbenutzbar~unbenutzbar~verschwitzt körperbetont artfremd unredlich catchy/ADJECTIVE,OTHER deklassieren mitschneiden einsprechen einrichten
 sicherzugehen/VERB gegenrechnen vorhaben durchreichen tippen rauskopieren~einstudieren~einstudier~rauskopier rumliegen~herumliegen~herum~rum
+# Names the user asked for on 2026-12-25: politics, finance and the well-known language models with their companies. At least
+# NAME, because the word lists are older than most of them.
+[names]
+Habeck Habecks PayPal Riester World
+Anthropic Claude Haiku Sonnet Opus Fable Mythos OpenAI ChatGPT GPT Codex Sol Terra Luna Astra Zhipu GLM Qwen Gemini Gemma Llama Mistral
+DeepSeek Grok Kimi Copilot Perplexity
 # Learned words the dictionary had already, with an incomplete family: their missing forms that occur in wordfreq.
 [families]
 Eigenheim/N Rezept/N Zwischenlösung/N selbstklebend/ADJ herankommen/V Hautarzt/N splitten/V einchecken/V Rennradfahrer/N subventionieren/V lecker/ADJ zudecken/V

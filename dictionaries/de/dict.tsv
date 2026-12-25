@@ -227,7 +227,7 @@ Staaten	7622	NOUN	Staat
 Entwicklung	7615	NOUN
 befindet	7567	VERB	befinden
 häufig	7535	ADJECTIVE
-habe	29623	VERB	haben
+habe	29623	NOUN,VERB	haben
 weil	16020	OTHER
 soll	7412	NOUN,VERB
 König	7321	NOUN,PROPER_NOUN
@@ -2982,7 +2982,7 @@ erhaltenen	732	ADJECTIVE	erhalten
 Beschluss	732	NOUN
 Stadion	732	NOUN
 Wiedervereinigung	732	NOUN
-Mythos	732	NOUN
+Mythos	732	NOUN,PROPER_NOUN
 persönlich	731	ADJECTIVE
 Aktion	731	NOUN
 orthodoxe	731	ADJECTIVE	orthodox
@@ -3434,7 +3434,7 @@ vorgestellt	629	ADJECTIVE,VERB	vorstellen
 Kupfer	629	NOUN
 restlichen	629	ADJECTIVE	restlich
 erweiterte	629	ADJECTIVE,VERB	erweitern
-Codex	629	NOUN
+Codex	629	NOUN,PROPER_NOUN
 abgebaut	627	ADJECTIVE,VERB	abbauen
 Löwen	626	NOUN,PROPER_NOUN
 solches	626	ADJECTIVE,OTHER	solch
@@ -6663,7 +6663,7 @@ Friedensvertrag	303	NOUN
 Betriebssysteme	303	NOUN	Betriebssystem
 Entwürfe	303	NOUN	Entwurf
 verteilen	303	VERB
-Opus	303	NOUN
+Opus	303	NOUN,PROPER_NOUN
 Diego	303	NOUN,PROPER_NOUN
 Thai	303	NOUN
 JHWH	303	NOUN,PROPER_NOUN
@@ -13676,7 +13676,7 @@ geholt	372	ADJECTIVE,VERB	holen
 vollstreckt	129	VERB	vollstrecken
 Kostengründen	129	NOUN
 kühl	129	ADJECTIVE,VERB
-Terra	129	NOUN
+Terra	129	PROPER_NOUN
 Landesinneren	129	NOUN	Landesinneres
 überlagert	129	ADJECTIVE,VERB	überlagern
 Byron	129	NOUN,PROPER_NOUN
@@ -17102,7 +17102,7 @@ adaptiert	97	VERB	adaptieren
 ville	97	OTHER
 Kontexten	97	NOUN	Kontext
 Ceres	97	NOUN
-Sol	97	NOUN,OTHER
+Sol	97	PROPER_NOUN
 nachgesagt	97	ADJECTIVE,VERB	nachsagen
 ausweichen	97	NOUN,VERB
 Vorhersage	97	NOUN
@@ -24625,7 +24625,7 @@ gewartet	212	ADJECTIVE,VERB	warten
 Arianismus	61	NOUN
 auseinanderzusetzen	61	VERB	auseinandersetzen
 Tusk	61	NOUN,PROPER_NOUN
-Astra	61	NOUN,PROPER_NOUN
+Astra	61	PROPER_NOUN
 plastischen	61	ADJECTIVE	plastisch
 Ölkrise	61	NOUN
 Umkehrfunktion	61	NOUN
@@ -36950,7 +36950,7 @@ Gómez	36	NOUN,PROPER_NOUN
 Kakteen	36	NOUN	Kaktus
 Cerro	36	NOUN,PROPER_NOUN
 Fristenregelung	36	NOUN
-Mistral	36	NOUN
+Mistral	36	NOUN,PROPER_NOUN
 LS	36	NOUN,PROPER_NOUN,OTHER
 unbegrenzten	36	ADJECTIVE	unbegrenzt
 zusammenstellen	36	VERB
@@ -47479,7 +47479,7 @@ Behinderter	26	NOUN,ADJECTIVE
 gentilhomme	26	OTHER
 Kontingenz	26	NOUN
 eingehenden	26	ADJECTIVE	eingehen
-GPT	26	NOUN,PROPER_NOUN
+GPT	30	NOUN,PROPER_NOUN
 langgestreckt	26	ADJECTIVE
 Feindbild	26	NOUN
 nepalesischen	26	ADJECTIVE	nepalesisch
@@ -69921,7 +69921,7 @@ Meereslebewesen	15	NOUN
 angezettelt	15	ADJECTIVE,VERB	anzetteln
 Kompositionsunterricht	15	NOUN
 Furore	15	NOUN
-Haiku	15	NOUN
+Haiku	30	NOUN,PROPER_NOUN
 Releases	15	NOUN	Release
 Vorgängerversion	15	NOUN
 Portierungen	15	NOUN	Portierung
@@ -75688,7 +75688,7 @@ Vollmilch	14	NOUN
 Magermilch	14	NOUN
 pasteurisierte	14	VERB
 Verbrauchers	14	NOUN	Verbraucher
-Gemma	14	NOUN,PROPER_NOUN
+Gemma	30	NOUN,PROPER_NOUN
 Norgay	14	NOUN,PROPER_NOUN
 Sherpas	14	NOUN	Sherpa
 Südgipfel	14	NOUN,PROPER_NOUN
@@ -78634,7 +78634,7 @@ emanzipatorischen	13	ADJECTIVE	emanzipatorisch
 Urprinzipien	13	NOUN,PROPER_NOUN
 Barons	13	NOUN	Baron
 Hinweisschilder	13	NOUN	Hinweisschild
-OpenAI	13	NOUN,PROPER_NOUN
+OpenAI	30	NOUN,PROPER_NOUN
 Territorialpolitik	13	NOUN
 Säge	37	NOUN
 Hüttenwerk	13	NOUN
@@ -105967,7 +105967,7 @@ Teilergebnisse	9	NOUN
 Maränen	9	NOUN
 Wehrdienstleistenden	9	NOUN
 Tanzform	9	NOUN
-Kimi	9	NOUN,PROPER_NOUN
+Kimi	30	NOUN,PROPER_NOUN
 Perlenohrring	9	NOUN,PROPER_NOUN
 Hurrelmann	9	NOUN,PROPER_NOUN
 Methodenstreit	9	NOUN
@@ -194347,7 +194347,7 @@ Chosen	8	NOUN	Chose
 Christkindlmarkt	8	NOUN
 Closing	8	NOUN
 Cocktailbar	8	NOUN
-Copilot	8	NOUN
+Copilot	30	NOUN,PROPER_NOUN
 Coworking	8	NOUN
 Coyote	8	NOUN
 Cranberry	8	NOUN
@@ -208483,3 +208483,25 @@ holzwerkst	2	VERB	holzwerken
 holzwerkt	2	VERB	holzwerken
 holzwerkte	2	VERB	holzwerken
 holzwerkten	2	VERB	holzwerken
+PayPal	203	PROPER_NOUN
+Luna	107	PROPER_NOUN
+Riester	67	PROPER_NOUN
+Habeck	35	PROPER_NOUN
+Anthropic	30	PROPER_NOUN
+ChatGPT	30	PROPER_NOUN
+DeepSeek	30	PROPER_NOUN
+Fable	30	PROPER_NOUN
+GLM	30	PROPER_NOUN
+Grok	30	PROPER_NOUN
+Habecks	30	PROPER_NOUN	Habeck
+Llama	30	PROPER_NOUN
+Perplexity	30	PROPER_NOUN
+Qwen	30	PROPER_NOUN
+Sonnet	30	PROPER_NOUN
+World	30	PROPER_NOUN
+Zhipu	30	PROPER_NOUN
+PAB	5	NOUN
+Steuerstundung	5	NOUN
+Steuerstundungen	2	NOUN	Steuerstundung
+Stundung	7	NOUN
+Stundungen	2	NOUN	Stundung

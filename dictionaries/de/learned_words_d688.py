@@ -23,7 +23,7 @@ import word_forms  # noqa: E402
 
 LISTS = vocabulary.HERE / "learned_words_d688.txt"
 EXTRA = vocabulary.HERE / "extra_paradigms.tsv"
-LEMMA, FORM, MOST = 5, 2, 400
+LEMMA, FORM, NAME, MOST = 5, 2, 30, 400
 OCCURS = 10
 
 
@@ -99,6 +99,15 @@ def main(write):
                 added[form] = [form, frequency(form, FORM), vocabulary.TAGS[pos], lemma]
                 keys.add(form.casefold())
         touched.add(lemma)
+
+    for word in (w for line in lists["names"] for w in line.split()):
+        if word.casefold() not in keys:
+            # "World" is only wanted after "MSCI"; its frequency in wordfreq is that of the English word.
+            added[word] = [word, NAME if word == "World" else frequency(word, NAME), "PROPER_NOUN"]
+            keys.add(word.casefold())
+        else:
+            row = next(r for r in rows if r[0].casefold() == word.casefold())
+            row[1] = str(max(int(row[1]), NAME))
 
     for token in (t for line in lists["words"] for t in line.split()):
         if "/" in token and "|" not in token:

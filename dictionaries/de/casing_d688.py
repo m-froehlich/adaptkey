@@ -189,7 +189,7 @@ def categories(word, tags, counts, sources):
         nominal = ["NOUN"]
     if "PREPOSITION" in other:
         return nominal + other
-    if other == ["OTHER"] and "OTHER" in known:
+    if other and "VERB" not in other and "OTHER" in known:
         # "eine" is also a form of "einen", but nobody would call it a verb.
         return nominal + [t for t in known if t != "VERB"]
     verb = lower in sources.infinitives and below >= USED * above and (below >= ENOUGH or below and upper not in sources.own_nouns)
