@@ -2971,6 +2971,11 @@ After a dictionary update, learned words are deleted that match the stock entry 
 letter; deliberate changes with an effect, other capitals ("TK") and names stay. The setting "Remove stock duplicates
 thoroughly" (default on) also deletes entries the stock spells or categorises differently; names always stay.
 
+D-692: in the edit dialog, ticking categories adapts the first letter's case at once: small without a noun or name reading, capital
+if the word is only that (OTHER does not count). In languages other than German, only a name is capitalised. Words with a capital
+further inside ("TK", "iPhone") are left alone. An "Aa" button beside the field switches the first letter; from then on, or once the
+user has typed in the field, the categories no longer change it. Nothing is stored before Save.
+
 ### W-02 - Variable Learn-Promotion Threshold
 A word is ordinarily promoted from "pending" to permanently learned after 2 uncorrected occurrences. A token
 recognised as a suspected unsplit compound, or one carrying an embedded mid-word capital, instead requires 4

@@ -61,3 +61,16 @@ After every dictionary update the purge (D-639) deletes learned words the stock 
 ## 5. Deliberately unchanged
 
 - Words linked to a base form are still not listed on their own (D-404), so they show no mark either.
+
+## 6. Case of the first letter (D-692 (Learned-Word Case Switch))
+
+**Status: IMPLEMENTED — 2026-12-25, checked by tests, not yet on the phone.** Requested by the user, who keeps the thorough deletion
+switched off and therefore corrects learned words by hand. They chose the automatism together with the button.
+
+- `LearnedWordCasing.adapt` follows the ticked categories, `toggle` serves the button "Aa".
+- **No reading as a noun or name:** small. **Nothing but that, except OTHER:** capital. **Both readings, or no category at all:**
+  unchanged, since the keyboard offers both cases.
+- **Outside German** a noun alone changes nothing, because only German capitalises its nouns.
+- **Special spellings** ("TK", "iPhone") stay. So does a word whose lower-cased form would change (Turkish "I"), as the store would
+  no longer find it.
+- **The user has the last word:** after the button or typing in the field, categories no longer touch the spelling.

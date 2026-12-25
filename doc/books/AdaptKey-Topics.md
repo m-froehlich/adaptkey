@@ -816,4 +816,6 @@ Conventions:
 
 | D-691 | Learned-Word Stock Marks | the Learned Words editor marks every word that is also in the stock dictionary, in colour and whatever its categories or capitalisation, and marks the categories that differ from the stock entry | ← User request 2026-12-24, plan `learned-words-stock-marking.md` |
 
-**Next free number: D-692.** (Highest assigned: D-691.)
+| D-692 | Learned-Word Case Switch | in the edit dialog of the Learned Words editor, the first letter follows the ticked categories, and an "Aa" button switches it | ← User request 2026-12-25, plan `learned-words-stock-marking.md`, section 6 |
+
+**Next free number: D-693.** (Highest assigned: D-692.)
