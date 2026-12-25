@@ -449,7 +449,8 @@ See §6.
   data therefore never reaches a build, a test run or a push of the app.
 - **On that branch only** `dictionaries/`, `CREDITS.md`, this plan and the dictionary journal are changed, for English also
   `app/src/main/assets/en/`. App code, catalogue, zips and version stay untouched until M7, so that the merge has no conflicts.
-- **The raw dumps** stay in the main checkout under `dictionaries/dumps/`; the worktree has a link to them.
+- **The raw dumps** lie in `dictionaries/dumps/` of both folders as hard links, so they take no extra space and removing the worktree
+  does not delete them in the main checkout.
 - **Each session does:** source and licence check, extraction with features, links, form layer, invented forms, hidden
   capitalisation and proper names, vocabulary, measurement before and after, quality gate.
 - **Its result (in this plan) contains:** numbers before and after, sources with licence, which ledger classes were really done, which
