@@ -57,6 +57,8 @@ class WordFormConsumersTest {
         assertEquals("Tagen", DictionarySuggestionProvider(store(false, *words)).autocorrectFor("tages", null))
         assertNull(DictionarySuggestionProvider(store(true, *words)).autocorrectFor("tages", null))
         assertEquals("Tagen", DictionarySuggestionProvider(store(true, *words)).autocorrectFor("tagem", null))
+        val blacklisted = store(true, *words).apply { blacklist("tages", BlacklistCategory.USER, BlacklistOrigin.UNKNOWN, 0L) }
+        assertEquals("Tagen", DictionarySuggestionProvider(blacklisted).autocorrectFor("tages", null))
     }
     
     @Test

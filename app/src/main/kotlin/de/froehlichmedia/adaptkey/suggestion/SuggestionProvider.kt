@@ -213,7 +213,7 @@ interface SuggestionProvider {
     /**
      * @param word the typed word, whatever its casing
      *
-     * @return D-688: whether [word] is a real inflected form, even if the word list does not contain it
+     * @return D-688: whether [word] is a real inflected form, even if the word list does not contain it; false if blacklisted
      */
     fun isUsualForm(word: String): Boolean = false
     

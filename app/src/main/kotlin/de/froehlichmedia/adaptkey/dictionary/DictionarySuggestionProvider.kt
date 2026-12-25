@@ -1171,7 +1171,7 @@ class DictionarySuggestionProvider(
             // during the scan above, to every candidate) with a single confidence check on the winner - see
             // CorrectionConfidence/AutocorrectAggressiveness for the graduated measure and its calibration.
             return null
-        } else if (store.isUsualForm(token)) {
+        } else if (isUsualForm(token)) {
             // D-688: a real inflected form the word list does not contain ("verziehst") is no typo.
             return null
         }
@@ -1252,7 +1252,8 @@ class DictionarySuggestionProvider(
         return confidence >= aggressiveness.autoApplyThreshold && !store.shareLexeme(wordLower, candidateLower)
     }
     
-    override fun isUsualForm(word: String): Boolean = store.isUsualForm(word)
+    // Like a known word (A-01), a blacklisted form has no protection.
+    override fun isUsualForm(word: String): Boolean = !store.isBlacklisted(word) && store.isUsualForm(word)
     
     /**
      * D-404 Tier 2: whether [wordLower] and [candidateLower] resolve to the same D-412 word family - either

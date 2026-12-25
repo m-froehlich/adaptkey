@@ -14,6 +14,7 @@ import java.util.Random
  * D-688: compares variants of the German dictionary on everyday sentences (`german_typing_corpus.txt`), to see what a data
  * round does to typing before it ships. A measuring tool, not a pin: it only runs with the environment variable
  * `ADAPTKEY_TYPING_DICTS` (dict.tsv files, separated by `;`) and writes its table next to the first one.
+ * A file `<name>.forms.tsv` next to `<name>.tsv` is loaded as the form layer of that variant.
  *
  * Per variant, with the preceding words as context:
  * - **letters**: after how many typed letters the word is among the first three chips (its full length if never),
@@ -94,6 +95,7 @@ class TypingComparisonTest {
         GermanRules.bundledConfusablesBlacklist().forEach {
             store.blacklist(it, BlacklistCategory.BUNDLED, BlacklistOrigin.BUNDLED_SEED, 0L)
         }
+        File(file.path.removeSuffix(".tsv") + ".forms.tsv").takeIf { it.exists() }?.let { store.importForms(it.reader()) }
         val pairs = DictionaryAssetParser.parseBigrams(bigrams.readText())
         pairs.forEach { store.putBigram(it.previousWord, it.word, it.count) }
         val provider = DictionarySuggestionProvider(IndexedStore(store, words, pairs), languageRules = GermanRules, diacriticFolding = Umlaut)
