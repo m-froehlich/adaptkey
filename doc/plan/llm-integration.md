@@ -1,0 +1,287 @@
+# AdaptKey — Plan: LLM Integration 1.6.0 — correct casus in chips and completions
+
+**Status: OPEN, D-694 (LLM Integration), discussed with the user and agreed on 2026-12-25. M0 and M2 are done, M1 is in
+progress. The German data for M3 exist (`dictionary-word-forms.md`). This plan replaces the open rest of
+`llm-casus-engine.md` and lifts the HARD-OFF of History §690.**
+
+## 0. Summary
+
+- **The LLM chooses, it never invents.** The dictionary supplies the existing forms of a word; the LLM only decides
+  which one fits the sentence.
+- **One question per finished word.** At the word end the LLM determines the case that the next noun will need. The
+  answer serves the next-word chips and every noun completion of the word typed next. No LLM call per keystroke.
+- **The bar never waits.** The chips stand immediately, as today. A correction arrives afterwards or not at all.
+- **Amber shows what the LLM changed**, and only that.
+- **The LLM is needed less over time**, because confirmed cases are learned.
+- The model stays Qwen3 0.6B Base (Q4_K_M, 397 MB), fully offline.
+
+## 1. Decisions
+
+By the user:
+
+1. Next words are never invented freely. At most, existing bigram chips are re-ranked, if a measurement shows a gain.
+2. Qwen3 0.6B Base stays.
+3. The fast ARM instructions must be used.
+4. The LLM topic is released as 1.6.0.
+5. The hardcoded German genitive code is removed and the HARD-OFF is reverted.
+6. The extra row gets an LLM toggle labelled "LLM". From right to left: settings, touch zones, LLM, glide.
+7. Missing word families are generated and stored.
+8. Learned knowledge pushes the LLM back step by step.
+9. Order: measurement and test set, dictionary, chips/completion/amber/toggle, word families, learning, then
+   proofreading, autocorrect and glide.
+
+10. The chip rule of §4.3, and one single LLM switch instead of the two settings (§4.6).
+11. 1.6.0 contains chips, completion, amber and toggle (M3); word families and learning follow in 1.6.x.
+12. When the caret is put into an existing word, its case is determined once from the text before it (§4.2).
+
+## 2. What the phone measurement says
+
+### First measurement (measuring app 1.0.0)
+
+Pixel 9a (Tensor G4, Android 17), 2026-12-24. "Word end" = read the finished word (1 token) plus
+the compact case probe (12 tokens). All values in ms.
+
+| Variant | Threads | Word end, median | 90 % below | Max | 8 chips compared directly | Own RAM |
+|---|---|---|---|---|---|---|
+| armv8.0 (today's build) | 2 | 426 | 454 | 468 | 1057 | 182 MB |
+| armv8.0 (today's build) | 4 | 306 | 317 | 332 | 655 | 182 MB |
+| armv8.2 (dotprod) | 2 | 192 | 2054 | 3045 | 436 | 554 MB |
+| armv8.2 (dotprod) | 4 | 178 | 192 | 219 | 299 | 554 MB |
+| armv8.6 (+i8mm) | 2 | 178 | 190 | 2976 | 417 | 554 MB |
+| armv8.6 (+i8mm) | 4 | 170 | 189 | 236 | 255 | 554 MB |
+| armv9.0 (+SVE2) | 2 | 178 | 203 | 2995 | 408 | 554 MB |
+| armv9.0 (+SVE2) | 4 | 171 | 193 | 201 | 251 | 554 MB |
+
+Own RAM comes on top of the memory-mapped model file (about 420 MB).
+
+- **Speed: usable.** With the 4 threads the app already uses, armv8.6 needs 170 instead of 306 ms for a word end and
+  255 instead of 655 ms for eight chips. SVE2 adds nothing.
+- **Target:** known within 150 ms, at the latest after 300 ms. Reached in the second measurement.
+- **Sustained typing** (one word per second, 3 minutes): median 173–218 ms, 90 % below 239–280 ms. No throttling,
+  battery temperature 29.2 to 34.5 °C over the whole run.
+- **Battery, rough:** 139 mA idle, 512 mA under load, so about 0.1 mAh per word. One hour of uninterrupted typing at
+  that pace costs about 370 mAh.
+- **Quality on the phone:** compact 81, thorough 79, lean 76, direct 73 of 88. The three probe nouns were chosen on the
+  same 88 sentences; the larger test set below confirms them.
+- **Larger test set** (desktop, same C++ code, 2026-12-24), noun forms with Mann/Kind/Frau and no margin:
+
+  | Sentences | Correct | Correct forms made wrong | Wrong forms corrected |
+  |---|---|---|---|
+  | first set (88) | 80 | 1 of 27 | 54 of 61 |
+  | set A (142), for choosing | 133 | 2 of 63 | 72 of 79 |
+  | set B (147), unseen | 135 (92 %) | 3 of 58 | 80 of 89 (90 %) |
+
+  Compared directly: adjectives 30/30, weak nouns 28/30. Comparing a noun's own forms directly is no better on the new
+  sets (A 133, B 135) and worse on the first one (74), at a higher price per chip. With Tier instead of Kind, set B
+  gives 1 of 58 made wrong and 77 of 89 corrected. The differences are a few sentences, so the choice stays open. The
+  sentences are hand-written by one author; real typing will be less tidy.
+- **What is still wrong** is partly impossible grammar: "der Direktor des Museen", "in unserem Dörfer", "diese beiden
+  Wörtern". The article features of the dictionary plan rule such cells out before the LLM's answer counts (§3).
+
+- **Outliers:** in the quality run (armv8.6, 4 threads) at least 10 % of the word ends took 3.4 s or more, the slowest
+  5.7 s. Similar maxima of about 3 s appeared with 2 threads, only with the fast variants.
+
+### Second measurement (measuring app 1.1.0)
+
+Same phone, same day. "Fixed threads" = one thread pool for the whole run instead of new threads for every computation.
+"Joined" = word and case probe in one batch. armv8.6 unless noted; values in ms, 24 words per cell.
+
+| Setup | Separate: median / 90 % / max | Joined: median / 90 % / max | Own RAM |
+|---|---|---|---|
+| armv8.0 (today's build) | 286 / 303 / 361 | 244 / 281 / 319 | 165 MB |
+| armv8.2 | 166 / 183 / 247 | 140 / 171 / 185 | 538 MB |
+| armv8.2, no weight copy | 231 / 265 / 312 | 198 / 211 / 260 | 165 MB |
+| 4 threads | 164 / 179 / 278 | 125 / 138 / 143 | 538 MB |
+| no weight copy | 201 / 212 / 262 | 197 / 223 / 266 | 165 MB |
+| **fixed threads** | 104 / 108 / 109 | **91 / 101 / 112** | 538 MB |
+| **fixed threads, no weight copy** | **141 / 147 / 157** | 163 / 166 / 174 | **165 MB** |
+| no memory mapping | 155 / 179 / 219 | 135 / 167 / 199 | 661 MB |
+| fixed threads, 3 | 120 / 124 / 130 | 108 / 117 / 126 | 537 MB |
+| fixed threads, 2 | 146 / 153 / 157 | 141 / 148 / 161 | 538 MB |
+
+- **Fixed threads are the biggest gain** (164 to 104 ms) and make the times very even.
+- **No weight copy is good enough:** 141 ms, at most 157 ms, with the same own RAM as today's build.
+- **Joining** helps with the weight copy; with fixed threads and no weight copy, separate batches are faster.
+- **Long run** over all 377 sentences (fixed threads, weight copy): median 94 ms, 90 % below 102 ms, maximum 114 ms,
+  346 of 377 correct (desktop: 348). Battery temperature at the end 34.1 °C, no throttling.
+- **Battery, rough:** 151 mA idle, 730 mA under load at almost two words per second, again about 0.1 mAh per word.
+- **The outliers did not come back**, not even when the first run was repeated with its original setup (88 words, at
+  most 271 ms). Their cause is therefore **not proven**. With fixed threads no word end out of 569 took longer than 174
+  ms. Abort and time limit (M1) stay mandatory.
+- Not measured without the weight copy: the direct comparison of eight chips and reading 32 tokens at once.
+
+**Consequence:** armv8.6 or armv8.2 with fixed threads and **without** the weight copy. Proofreading reads much more
+text; it may load the model with the weight copy while its panel is open (0.6 s) and release it afterwards.
+
+## 3. How the case is determined
+
+1. The context is the current line up to the finished word, prefixed with a line break, without a trailing space.
+2. For one probe noun per gender (Mann, Kind, Frau) the LLM scores the existing forms as the next word. All forms share
+   one token trie and are decoded in one batch.
+3. Per gender this yields the best cell: singular base, genitive singular, plural, dative plural.
+4. Cells that the article or pronoun directly before the noun excludes are dropped ("des" allows only the genitive
+   singular). This uses the article features from the dictionary, not rules in the code.
+5. The dictionary supplies the gender of the actual noun and its form for that cell.
+
+Consequences and limits:
+
+- **The probe is language data.** It belongs to `LanguageRules`. A language without probe data gets no case engine;
+  nothing German is hardcoded in the service.
+- **Weak masculine nouns** (der Junge, den Jungen) are not covered by the four cells, because their accusative and
+  dative singular differ from the base form. Their own forms are compared directly.
+- **Adjectives and verbs** are also compared directly (desktop: 19/20 and 14/15). This costs more per chip, so it runs
+  only for the visible chips and after the nouns.
+- **Ambiguous words** (several genders or families) change only if all readings lead to the same form.
+- **Uncertain result:** if the best cell leads by less than a margin, the base form stays. The test set sets the margin.
+
+## 4. Behaviour in the keyboard
+
+### 4.1 Word end
+The bar appears at once from bigrams and dictionary. The case question runs in the background. At a sentence start,
+after a paragraph break and in password fields it is not asked. If the next word end arrives first, the running
+question is aborted.
+
+### 4.2 While typing
+The case is normally known by the first or second letter. Noun completions are shown in the right form from the start,
+without a further LLM call.
+
+The same applies when the user returns to a finished word: a tap into the word asks the case question **once**, for the
+text before that word. From then on its completions and alternatives appear in the right form, exactly as in the flow of
+typing. The answer is stored with the text it belongs to and is asked anew only if that text changes. Merely moving the
+caret through the text asks nothing: the question waits until the caret has rested in a word for a moment. The jump
+backwards costs more than a word end, because the line up to the word may have to be read again (32 tokens: about 150 ms
+with the weight copy, not measured without); the tapped word shows its usual chips until then and follows the rule for
+"known after display".
+
+### 4.3 Chip rule
+- **Case known before display** (completions, later also learned cases): one chip per word family, in the right form.
+  Base forms are dropped and the freed slots go to the next best words.
+- **Case known after display** (next-word chips): the form is swapped in its own slot, nothing moves. If that creates a
+  duplicate, the later slot is filled with the next best word.
+- **Case uncertain:** the base form stays.
+- A chip never changes while a finger is on the bar.
+
+### 4.4 Amber
+Only the letters that the LLM changed are amber. A form the bar would have shown anyway is not coloured. The existing
+`Tier3OriginMarking` is reused.
+
+### 4.5 No silent changes
+The LLM changes chips, never committed text. Autocorrect stays independent of it until its own plan says otherwise.
+
+### 4.6 The LLM toggle
+- One switch for everything, in the extra row and in the settings, with one stored value. The button follows the glide
+  toggle's pattern (`toggleGlideTypingFromExtraRow`).
+- "LLM threshold" and "Word suggestions by the LLM" are removed; both controlled mechanisms that no longer exist. A
+  stored threshold of "Off" becomes "LLM off".
+- Without an installed model a tap opens the model screen.
+- Space: with the fourth button on the right the row needs 316 dp, in URL fields 360 dp (36 dp buttons, 8 dp gaps).
+  That just fits a 360 dp wide phone; below that the gaps in URL fields have to shrink.
+- In battery-saver mode the LLM pauses, as today.
+
+## 5. Milestones
+
+### M0 — second measurement and larger test set (outside the app)
+- Measuring app 1.1: done, results in §2.
+- Test set of at least 300 sentences: done, 377 with nouns and 60 with adjectives and weak nouns (results in §2). It
+  lies in `../adapt-key-bench/host/`. One part chooses probe nouns and margin, the other only measures.
+- Desktop measurement for next words: does re-ranking the bigram chips help, and from which sentence length on? No clear
+  gain means it is dropped.
+- **Gate:** 90 % of the word ends below 300 ms; at most 2 % of correct forms made
+  wrong and at least 75 % of wrong forms corrected on the unseen half. State 2026-12-25, with the article features of the
+  dictionary applied to the stored scores (adjectives between article and noun are skipped): 140 of 147 correct, 84 of 89
+  corrected (94 %), 2 of 58 made wrong. Both remaining cases follow a contraction ("ans", "ins"), which the form layer does
+  not know yet. With the contractions simulated: 142 of 147 correct, 0 of 58 made wrong, so the gate is met.
+- **Needed from the dictionary:** the contractions ("am", "im", "zum", "zur", "vom", "beim", "ins", "ans") with case, number
+  and gender. "manch", "solch" and "beide" have forms but no adjective type, so they are not recognised as determiners.
+
+### M1 — native foundation
+- Several CPU variants in one APK, chosen at runtime: armv8.0, armv8.2 and armv8.6. SVE2 is left out. About 0.9 MB per
+  variant. 32-bit ARM keeps today's build.
+- This needs shared libraries instead of the single static one, and therefore `libc++_shared.so`. **Every** library must
+  keep the reproducible-build treatment of D-660 (no build id, no `.comment`, relative paths, 16-KB pages), otherwise
+  F-Droid rejects the release.
+- One fixed thread pool with 4 threads that sleeps between two words (`poll = 0`), no weight copy
+  (`use_extra_bufts = false`), word and case probe in separate batches.
+- New native call: score a list of forms after a context. `n_outputs_max` must not be smaller than `n_seq_max`.
+- Every decode can be aborted (`llama_set_abort_callback`), because the outliers of §2 are unexplained, and has a hard
+  limit of 300 ms. A late answer is dropped.
+- If a phone misses the limit repeatedly, the LLM pauses until the next start of the service, and the model screen says
+  so.
+- The model is loaded when typing starts and released under memory pressure or after a longer pause (loading: about 0.3
+  s).
+- The crash guard stays.
+- Independent of the dictionary; the LLM stays switched off for the user until M3.
+
+### M2 — dictionary query (delivered by the dictionary plan)
+The query exists since M2 of `dictionary-word-forms.md`: `DictionaryStore` returns `WordFormsResult`, which is one of
+"found" (every matching form of every word family), "unknown word" and "no data installed". Data follows with the German
+pilot (M3 there), including determiners with the adjective type they ask for.
+
+- "No data installed": the case engine stays off, everything else works as today.
+- Several matching forms: §3, "Ambiguous words".
+- The first query loads the inflection patterns (55 ms on the PC) and must not run on the main thread. It runs together
+  with loading the model.
+
+### M3 — chips, completion, amber, toggle (= 1.6.0)
+- New pure class for case probe and form choice, replacing the frame loop in `dispatchTier3Inflection` and the
+  generating refine path in `refreshSuggestions`.
+- Chip rule §4.3, amber §4.4, toggle §4.6 including the new button order.
+- Removed: `LLM_USAGE_HARD_OFF` with its gate, the block graying out the LLM settings in `SettingsActivity`,
+  `GenitivePromotion` with test and both call sites, `genitiveCaseKeys` in `LanguageRules` and `GermanRules` with its
+  tests, `Tier3Inflection`, and the refine persistence (`lastRefinePromotions`, `lastRefineWalkToken`).
+- Log lines: case, margin, duration, reason for skipping. Never the text itself.
+- Version 1.6.0 with the first build that has the LLM switched on; device rounds count on from there (1.6.1 and so on).
+
+### M4 — missing word families
+- For a learned word without a family the LLM compares candidate forms that the language rules build (gender via the
+  article, then genitive and plural). It does not write forms freely.
+- Desktop so far: gender 21/24, genitive 16/24 (another 4 were valid variants), plural 13/24. **The plural is not good
+  enough to be stored unchecked.** Only results with a clear lead are stored; all others stay open and are asked again
+  later.
+- Stored families are marked as generated. Their forms are amber until the user has used them once, and can be corrected
+  in the learned-words editor. A family set by the user is never overwritten.
+- Runs while the phone is charging and not in use. Never for words from password or incognito fields. This replaces
+  `Tier3FamilyPrompt` and the reprocessing on every model load.
+
+### M5 — pushing the LLM back
+- When the user commits a noun, the dictionary tells its case. The last one or two words before it are counted together
+  with that case ("mit dem": dative singular).
+- Once a context is frequent and clear enough, the case comes from this table and the LLM is not asked. The case is then
+  known before display, so the first chip rule applies.
+- Only forms the user committed count, never the LLM's own answers; otherwise it would confirm its own mistakes.
+- Contradicting use lowers the confidence again. Nothing is learned in incognito or password fields.
+- The settings show the share of word ends answered without the LLM, so that the effect is visible.
+
+### M6 — further uses, each with its own plan
+- Proofreading: `proofread-panel.md`. It builds on M1 and M2.
+- Autocorrect and glide: the LLM decides only close cases. Its own plan follows after desktop measurements.
+
+## 6. Tests
+
+- JVM: case choice from given scores, returning to a finished word, margin, ambiguous words, weak nouns, missing data,
+  both chip rules, amber, settings migration, learned contexts. The native side is replaced by a fake, as in
+  `LlamaNwpEngineTest`.
+- Desktop: the test set of M0 runs against the same C++ scoring code and is repeated whenever probe, model or
+  llama.cpp changes.
+- Reproducible build: two builds compared for every packaged library.
+- Phone: fast typing, pauses, tapping into finished words, tapping a chip during a swap, app switch, low memory,
+  battery saver, no model, old dictionary pack.
+
+## 7. Risks
+
+| Risk | Answer |
+|---|---|
+| The unexplained outliers return | fixed threads, hard limit and abort: the chips stay as they are |
+| RAM too high | no weight copy, release after a pause |
+| Weaker phones miss the time limit | the LLM pauses by itself; only the Pixel 9a has been measured so far |
+| Quality drops on the larger test set | other probe nouns or two per gender; the time budget has little room for it |
+| A correct form is made wrong | margin; base form when uncertain; amber makes it visible |
+| Chips change too late for fast typists | next-word chips profit little, completions still do; M5 closes the gap |
+| F-Droid build not reproducible | checked in M1, before any feature builds on it |
+
+## 8. Open points
+
+1. Proofreading with the LLM toggle off: `proofread-panel.md` recommends allowing it, because the user starts it
+   explicitly. Recommended here as well; the toggle then switches off only what runs by itself.
+2. The dictionary packs of all 32 languages are published together, so the public release of 1.6.0 waits for them.
+   Development and device rounds can start after the German pilot.
