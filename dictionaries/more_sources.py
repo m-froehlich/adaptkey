@@ -955,6 +955,14 @@ def grow_romance(code):
             short = SHORTENED.get(code, {}).get(lemma)
             if short and pos == "ADJ":
                 grown[short].add("POS;MASC;SG")
+        if pos == "DET" and code != "ro":
+            # "mio, mia, miei, mie": the headword has no function of its own, "mia" no number. French "ma" is itself the feminine.
+            genders = {g for s, bundles in cells.items() if s != lemma for b in bundles if "PL" not in b for g in gender_of(b.split(";"))}
+            if len(genders) == 1 and not cells.get(lemma, set()) - {"UNSPEC"}:
+                grown[lemma].add("FEM;SG" if genders == {"MASC"} else "MASC;SG")
+            for surface, bundles in cells.items():
+                if bundles & {"FEM", "MASC"}:
+                    grown[surface] |= {b + ";SG" for b in bundles & {"FEM", "MASC"}}
         if pos == "V" and lemma[-1] not in "oai" or pos == "V" and code == "ro":
             for surface, bundles in cells.items():
                 if not bundles & {"PTCP;PST", "PTCP", "MASC;PTCP;PST;SG"}:

@@ -5306,7 +5306,7 @@ L	конгрес	4	N	MASC
 L	пост	1072	N	MASC
 L	пројек	705	N	MASC
 L	поступ	64	N	MASC
-L	плућ	1436	N	NEUT;PLONLY
+L	плућ	1436	N	NEUT
 L	привремен	193	ADJ	
 L	жив	1324	ADJ	
 L	власништ	253	N	NEUT
@@ -7882,7 +7882,7 @@ L	спа	2693	V
 L	задовољ	69	V	
 L	четвртин	1	N	FEM
 L	бес	77	N	MASC
-L	хал	1	N	FEM;PLONLY
+L	хал	1	N	FEM
 L	кнегињ	1	N	FEM
 L	допада	296	V	
 L	погубљењ	3	N	NEUT
@@ -49302,7 +49302,7 @@ L	Филипи	21	PROPN	MASC
 L	Филипин	0	PROPN	FEM
 L	Филипин	5	PROPN	MASC
 L	Филипин	6	PROPN	FEM
-L	Филипин	2166	PROPN	MASC;PLONLY
+L	Филипин	2166	PROPN	MASC
 L	Филипов	19	ADJ	
 L	Филипович	0	PROPN	FEM
 L	Филипович	2	PROPN	MASC

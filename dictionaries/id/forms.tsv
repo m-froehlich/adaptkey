@@ -7505,7 +7505,7 @@ L	tomat	0	N
 L	aksa	2304	V	
 L	juang	2353	V	
 L	paroki	0	N	
-L	bas	1456	N	PLONLY
+L	bas	1456	N	
 L	bea	1	V	
 L	karaoke	4	V	
 L	cabut	601	V	
@@ -8821,7 +8821,7 @@ L	telegram	1	V
 L	banyak	168	V	
 L	awak	145	V	
 L	lanskap	0	N	
-L	zakat	436	N	PLONLY
+L	zakat	436	N	
 L	elamat	31	N	
 L	sosialis	26	N	
 L	bayar	145	V	
@@ -9233,7 +9233,7 @@ L	bersihkan	14	V
 L	endemik	1	V	
 L	faham	60	V	
 L	keranjang	13	N	
-L	kiper	436	N	PLONLY
+L	kiper	436	N	
 L	perbesar	10	V	
 L	rangkap	51	V	
 L	rekonsiliasi	0	N	
@@ -11388,7 +11388,7 @@ L	demo	60	V
 L	cirikan	55	V	
 L	digitalisasi	0	N	
 L	hadirkan	12	V	
-L	joker	436	N	PLONLY
+L	joker	436	N	
 L	kuping	11	V	
 L	pakta	0	N	
 L	pegasus	0	N	
@@ -24808,7 +24808,7 @@ L	rumit	270	V
 L	mir	1551	V	
 L	nazar	13	N	
 L	netral	1	V	
-L	nitrogen	436	N	PLONLY
+L	nitrogen	436	N	
 L	otomatis	1	V	
 L	pedoman	13	N	
 L	lalau	27	N	

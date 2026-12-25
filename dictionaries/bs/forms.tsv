@@ -4073,7 +4073,7 @@ L	učestv	2206	V
 L	pacijen	2353	N	MASC
 L	dvojic	516	N	FEM
 L	čel	836	N	NEUT
-L	pluć	1263	N	NEUT;PLONLY
+L	pluć	1263	N	NEUT
 L	moć	242	N	FEM
 L	vo	1615	V	
 L	musliman	4	N	MASC
@@ -5813,7 +5813,7 @@ L	zatraž	95	V
 L	uspostavlja	16	V	
 L	tor	1442	N	MASC
 L	remi	89	N	MASC
-L	rin	1689	N	MASC;PLONLY
+L	rin	1689	N	MASC
 L	sposob	422	ADJ	
 L	upozorenj	2	N	NEUT
 L	din	0	N	FEM
@@ -6472,7 +6472,7 @@ L	običaj	18	N	MASC
 L	adaptacij	0	N	FEM
 L	dominacij	0	N	FEM
 L	blizan	716	N	MASC
-L	hal	0	N	FEM;PLONLY
+L	hal	0	N	FEM
 L	božanst	32	N	NEUT
 L	cjelin	0	N	FEM
 L	col	1239	N	
@@ -12686,7 +12686,7 @@ L	konte	1	N	MASC
 L	kontranapad	3	N	MASC
 L	mljevenj	2	N	NEUT
 L	obrađen	507	ADJ	
-L	pank	61	N	MASC;PLONLY
+L	pank	61	N	MASC
 L	personifikacij	0	N	FEM
 L	pišanj	2	N	NEUT
 L	plagijat	3	N	MASC
@@ -15517,7 +15517,7 @@ L	pokrić	2	N	NEUT
 L	uzdizanj	2	N	NEUT
 L	gus	826	N	FEM;PLONLY
 L	odbojno	8	N	FEM
-L	pelin	3	N	MASC;PLONLY
+L	pelin	3	N	MASC
 L	akumuliranj	2	N	NEUT
 L	armad	0	N	FEM
 L	bilježenj	2	N	NEUT
@@ -21301,7 +21301,7 @@ L	pederast	5	N
 L	savršeno	8	N	FEM
 L	sebično	8	N	FEM
 L	snalažljivo	8	N	FEM
-L	tantr	11	N	FEM;PLONLY
+L	tantr	11	N	FEM
 L	tupo	8	N	FEM
 L	zloćudno	8	N	FEM
 L	aluvij	18	N	MASC
@@ -23141,7 +23141,7 @@ L	dalmatiner	36	N	MASC
 L	dernjav	0	N	FEM
 L	diskriminira	16	V	
 L	dokrajč	158	V	
-L	doprva	12	N	MASC;PLONLY
+L	doprva	12	N	MASC
 L	džehenem	3	N	MASC
 L	džingl	61	N	MASC
 L	džins	29	N	MASC
@@ -26112,7 +26112,7 @@ L	Filipi	37	PROPN	MASC
 L	Filipin	1	PROPN	FEM
 L	Filipin	4	PROPN	MASC
 L	Filipin	6	PROPN	FEM
-L	Filipin	1821	PROPN	MASC;PLONLY
+L	Filipin	1821	PROPN	MASC
 L	Filipopolj	82	PROPN	
 L	Filipov	43	ADJ	
 L	Filipović	9	PROPN	MASC

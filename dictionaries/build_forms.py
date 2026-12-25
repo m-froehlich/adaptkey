@@ -48,6 +48,15 @@ class Dictionary:
         return self.words.get(word, 0)
 
 
+def without_false_mark(paradigm):
+    """A noun is no plural-only word (PLONLY) once a singular is known, from another source or by rule."""
+    lemma, pos, features, cells = paradigm
+    parts = features.split(";")
+    if "PLONLY" in parts and any("SG" in b.split(";") for bundles in cells.values() for b in bundles):
+        features = ";".join(part for part in parts if part != "PLONLY")
+    return lemma, pos, features, cells
+
+
 def select(paradigms, dictionary, config):
     """Returns the paradigms to ship, see step 1 above."""
     chosen = [p for p in paradigms if p[0].lower() in dictionary.lower]
@@ -334,7 +343,11 @@ def main(code, compounds_only):
     # Words no source has ("Webhook"), written by hand.
     extra = word_forms.BASE / code / "extra_paradigms.tsv"
     if extra.exists():
-        paradigms += word_forms.read_paradigms(extra)
+        added = list(word_forms.read_paradigms(extra))
+        # Determiners written by hand replace what the source says about these words as determiners: its tables mix articles up.
+        by_hand = {surface.lower() for p in added if p[1] == "DET" for surface in p[3]}
+        paradigms = [p for p in paradigms if p[1] != "DET" or p[0].lower() not in by_hand] + added
+    paradigms = [without_false_mark(p) for p in paradigms]
     chosen = select(paradigms, dictionary, config)
     if compounds_only:
         check_compounds(chosen, dictionary, config)

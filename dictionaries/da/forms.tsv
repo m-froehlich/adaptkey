@@ -1625,7 +1625,7 @@ L	år	8	N
 L	nå	248	V	
 L	dansk	561	N	
 L	dansk	51	ADJ	
-L	dansk	305	N	PLONLY
+L	dansk	305	N	
 L	nog	985	PRO	
 L	de	1150	PRO	
 L	selv	11	N	
@@ -1697,14 +1697,14 @@ L	søn	100	N
 L	hjem	66	N	
 L	medlem	74	N	
 L	begynd	19	V	
-L	bedste	190	N	PLONLY
+L	bedste	190	N	
 L	bedste	1	N	*RARE
 L	tro	248	V	
 L	tro	33	ADJ	
 L	tro	2	N	*RARE
 L		1047	ADJ	
 L	sted	7	N	
-L	penge	79	N	PLONLY
+L	penge	79	N	
 L	hver	552	PRO	
 L	område	15	N	
 L	meter	101	N	
@@ -1809,7 +1809,7 @@ L	betydning	0	N
 L	s	142	V	
 L	europæisk	9	ADJ	
 L	tysk	51	ADJ	
-L	tysk	305	N	PLONLY;*RARE
+L	tysk	305	N	*RARE
 L	blot	7	N	
 L	blot	138	ADJ	
 L	virk	116	V	
@@ -2123,7 +2123,7 @@ L	fest	0	N
 L	spansk	9	ADJ	
 L	beskrivelse	1	N	
 L	århundrede	144	N	
-L	forældre	79	N	PLONLY
+L	forældre	79	N	
 L	el	242	N	
 L	mandlig	37	ADJ	
 L	information	0	N	
@@ -2513,7 +2513,7 @@ L	salg	8	N
 L	base	1	N	
 L	handl	3	V	
 L	forsker	5	N	
-L	hundrede	844	N	PLONLY
+L	hundrede	844	N	
 L	oplev	3	V	
 L	str	1307	V	
 L	elektrisk	12	ADJ	
@@ -2806,7 +2806,7 @@ L	græsk	14	ADJ
 L	afhængig	6	ADJ	
 L	spise	1	N	
 L	ave	218	N	*RARE
-L	græsk	305	N	PLONLY;*RARE
+L	græsk	305	N	*RARE
 L	ansvarlig	37	ADJ	
 L	fag	8	N	
 L	adskil	280	V	
@@ -2942,7 +2942,7 @@ L	fange	1	N	*RARE
 L	hjerne	1	N	
 L	oplag	8	N	
 L	es	652	N	
-L	bukser	79	N	PLONLY
+L	bukser	79	N	
 L	fing	52	N	
 L	restaurant	766	N	
 L	indt	83	V	
@@ -3986,7 +3986,7 @@ L	skeln	3	V
 L	kage	1	N	
 L	rigdom	56	N	
 L	rap	741	ADJ	
-L	rap	176	N	PLONLY
+L	rap	176	N	
 L	kedelig	217	ADJ	
 L	forb	536	V	
 L	regelmæssig	257	ADJ	
@@ -3994,7 +3994,7 @@ L	bekostning	0	N
 L	villig	16	ADJ	
 L	tilsyn	8	N	
 L	mile	1	N	
-L	mile	412	N	PLONLY
+L	mile	412	N	
 L	koncept	182	N	
 L	tab	8	N	
 L	sejr	3	V	
@@ -4954,7 +4954,7 @@ L	kuffert	0	N
 L	funk	2	N	
 L	knægt	4	N	
 L	sigt	3	V	
-L	dagpenge	176	N	PLONLY
+L	dagpenge	176	N	
 L	sigte	15	N	
 L	sigte	1	N	
 L	udleje	10	N	*RARE
@@ -5019,7 +5019,7 @@ L	skrog	8	N
 L	granat	0	N	
 L	lærd	428	ADJ	
 L	indeks	103	N	
-L	nødder	247	N	PLONLY
+L	nødder	247	N	
 L	forn	981	V	
 L	oversætter	5	N	
 L	regist	488	N	
@@ -5244,7 +5244,7 @@ L	kollaps	3	V
 L	atomvåb	337	N	
 L	ideal	6	ADJ	
 L	rebel	54	N	
-L	kontanter	79	N	PLONLY
+L	kontanter	79	N	
 L	spræng	19	V	
 L	tiltal	19	V	
 L	marine	1	N	
@@ -5890,7 +5890,7 @@ L	overbygning	0	N
 L	bornholmsk	9	ADJ	
 L	krudt	11	N	
 L	nysgerrighed	2	N	
-L	bornholmsk	190	N	PLONLY
+L	bornholmsk	190	N	
 L	danmarkshistorie	1	N	
 L	filminstruktør	0	N	
 L	gut	28	N	
@@ -5909,7 +5909,7 @@ L	appetit	97	N
 L	slavisk	24	ADJ	
 L	fryd	2	N	
 L	vippe	1	N	
-L	hertz	176	N	PLONLY
+L	hertz	176	N	
 L	tænker	5	N	
 L	opkøb	19	V	
 L	gavn	18	V	
@@ -6025,7 +6025,7 @@ L	ideologisk	14	ADJ
 L	nybygge	34	ADJ	
 L	faglighed	0	N	
 L	konfrontation	32	N	
-L	underbukser	79	N	PLONLY
+L	underbukser	79	N	
 L	deprimere	34	ADJ	
 L	sæl	8	N	*RARE
 L	gang	3	V	
@@ -6050,7 +6050,7 @@ L	klippe	1	N
 L	syntetisk	9	ADJ	
 L	harmonisk	12	ADJ	
 L	forklæde	15	N	
-L	tømmermænd	140	N	PLONLY
+L	tømmermænd	140	N	
 L	stadighed	2	N	
 L	overst	349	V	
 L	fremkald	73	V	
@@ -6151,7 +6151,7 @@ L	ekspertise	221	N
 L	malaria	21	N	
 L	apropos	299	N	
 L	herrens	255	ADJ	
-L	kopper	79	N	PLONLY
+L	kopper	79	N	
 L	skaber	5	N	
 L	fører	5	N	
 L	samler	5	N	
@@ -6345,7 +6345,7 @@ L	marsvin	8	N
 L	sus	82	N	
 L	mobilitet	2	N	
 L	overvægt	2	N	
-L	hundreder	845	N	PLONLY
+L	hundreder	845	N	
 L	påfaldende	33	ADJ	
 L	safari	0	N	
 L	overvær	3	V	
@@ -6437,7 +6437,7 @@ L	garage	43	N
 L	termisk	9	ADJ	
 L	brint	2	N	
 L	overtro	2	N	
-L	optøjer	247	N	PLONLY
+L	optøjer	247	N	
 L	ton	13	V	
 L	infanteri	45	N	
 L	irrelevant	12	ADJ	
@@ -6551,7 +6551,7 @@ L	iværksætteri	7	N
 L	antisemitisme	10	N	
 L	kvadratkilometer	101	N	
 L	spionage	46	N	
-L		878	N	PLONLY
+L		878	N	
 L	forstyrre	26	ADJ	
 L	motivere	26	ADJ	
 L	d	1426	V	
@@ -6657,11 +6657,11 @@ L	opstand	4	N
 L	dir	284	V	
 L	fridag	4	N	
 L	håndled	38	N	
-L	levevilkår	140	N	PLONLY
+L	levevilkår	140	N	
 L	badekar	61	N	
 L	ranch	0	N	
 L	lus	81	N	
-L	bug	695	N	PLONLY
+L	bug	695	N	
 L	lang	3	V	
 L	udslet	130	V	
 L	lugt	4	N	
@@ -7013,7 +7013,7 @@ L	ammoniak	42	N
 L	hengivenhed	2	N	
 L	kernevåb	337	N	
 L	skeptisk	12	ADJ	
-L	småting	672	N	PLONLY
+L	småting	672	N	
 L	misvisende	33	ADJ	
 L	nam	11	N	
 L	håndboldspiller	5	N	
@@ -7428,7 +7428,7 @@ L	kalium	30	N
 L	velvilje	10	N	
 L	halm	2	N	
 L	muld	2	N	
-L	bullet	412	N	PLONLY
+L	bullet	412	N	
 L	svinekød	45	N	
 L	utryghed	2	N	
 L	brunch	32	N	
@@ -7616,7 +7616,7 @@ L	symbiose	1	N
 L	ære	10	N	
 L	forkøle	40	ADJ	
 L	lind	20	ADJ	
-L	hundred	843	N	PLONLY
+L	hundred	843	N	
 L	juster	3	V	
 L	population	0	N	
 L	debattør	0	N	
@@ -8447,7 +8447,7 @@ L	velskrev	1031	ADJ
 L	deo	0	N	
 L	mægling	0	N	
 L	raffinere	34	ADJ	
-L	sharia	176	N	PLONLY
+L	sharia	176	N	
 L	taks	81	N	
 L	vænge	15	N	
 L	os	93	N	*RARE
@@ -8648,7 +8648,7 @@ L	meteorologisk	9	ADJ
 L	entusiastisk	9	ADJ	
 L	morskab	2	N	
 L	sexliv	8	N	
-L	gen	1265	N	PLONLY
+L	gen	1265	N	
 L	hysterisk	24	ADJ	
 L	knusende	53	ADJ	
 L	konfirmere	40	ADJ	
@@ -8763,7 +8763,7 @@ L	jævn	71	V
 L	spalt	3	V	
 L	afbrænd	73	V	
 L	fløjt	3	V	
-L	kår	140	N	PLONLY
+L	kår	140	N	
 L	canadier	5	N	
 L	valkyrie	1	N	
 L	begær	3	V	
@@ -9383,7 +9383,7 @@ L	dømmekraft	2	N
 L	erotik	42	N	
 L	metallurgi	2	N	
 L	modvind	2	N	
-L	mæslinger	79	N	PLONLY
+L	mæslinger	79	N	
 L	nøgenhed	2	N	
 L	ontologi	2	N	
 L	sameksistens	2	N	
@@ -9393,7 +9393,7 @@ L	ortodoksi	2	N
 L	kartografi	32	N	
 L	efterlysning	0	N	
 L	folkedans	4	N	
-L	drikkepenge	79	N	PLONLY
+L	drikkepenge	79	N	
 L	spærre	701	N	
 L	led	229	ADJ	
 L	skalle	1	N	
@@ -9792,7 +9792,7 @@ L	ypperlig	16	ADJ
 L	protestant	0	N	
 L	bedøv	3	V	
 L	porøs	426	ADJ	
-L	vegne	79	N	PLONLY
+L	vegne	79	N	
 L	forkynd	85	V	
 L	kirkeklokke	1	N	
 L	varsl	3	V	
@@ -9963,7 +9963,7 @@ L	sølvsmed	4	N
 L	tryllekunstner	5	N	
 L	immateriel	89	ADJ	
 L	løn	244	N	
-L	daner	79	N	PLONLY
+L	daner	79	N	
 L	folkestyre	15	N	
 L	bagkrop	608	N	
 L	hærd	44	V	
@@ -11089,7 +11089,7 @@ L	degenerere	40	ADJ
 L	ferskvandsfisk	25	N	
 L	frastødende	33	ADJ	
 L	hinde	1	N	
-L	hovedserien	190	N	PLONLY
+L	hovedserien	190	N	
 L	husgerning	2	N	
 L	kolonisation	0	N	
 L	vigende	255	ADJ	
@@ -11429,7 +11429,7 @@ L	forkvinde	1	N
 L	konst	32	N	
 L	kulilte	10	N	
 L	kultivere	26	ADJ	
-L	malware	176	N	PLONLY
+L	malware	176	N	
 L	radikalisering	0	N	
 L	tugt	2	N	
 L	utidssvarende	33	ADJ	
@@ -11679,7 +11679,7 @@ L	gehør	45	N
 L	talg	21	N	
 L	drot	28	N	
 L	ekspres	33	ADJ	
-L	emmer	176	N	PLONLY
+L	emmer	176	N	
 L	opfyldning	0	N	
 L	rokke	43	N	
 L	rok	68	V	*RARE
@@ -11810,7 +11810,7 @@ L	beherskelse	10	N
 L	bevægelsesfrihed	2	N	
 L	børnearbejde	47	N	
 L	difteri	2	N	
-L	ekskrementer	79	N	PLONLY
+L	ekskrementer	79	N	
 L	fruktose	10	N	
 L	grundforskning	2	N	
 L	kernefysik	42	N	
@@ -11960,7 +11960,7 @@ L	cæsium	30	N
 L	fejhed	2	N	
 L	gine	1	N	
 L	ledsagelse	10	N	
-L	løjer	79	N	PLONLY
+L	løjer	79	N	
 L	moro	2	N	
 L	rimelighed	2	N	
 L	slitage	10	N	
@@ -12769,7 +12769,7 @@ L	fortryllelse	1	N
 L	hamster	5	N	
 L	jernbaneoverskæring	0	N	
 L	sukkerraffinaderi	7	N	
-L	chips	808	N	PLONLY
+L	chips	808	N	
 L	detonation	0	N	
 L	dug	240	N	
 L	forbier	5	N	
@@ -12913,7 +12913,7 @@ L	actinium	30	N
 L	arbejdsomhed	2	N	
 L	beruselse	10	N	
 L	bismuth	2	N	
-L	bulldozer	662	N	PLONLY
+L	bulldozer	662	N	
 L	dystopisk	12	ADJ	
 L	elskværdighed	2	N	
 L	gruppeteori	2	N	
@@ -14205,7 +14205,7 @@ L	afgudsdyrkelse	10	N
 L	alkalisk	12	ADJ	
 L	bakteriologi	2	N	
 L	calcit	97	N	
-L	cowboybukser	79	N	PLONLY
+L	cowboybukser	79	N	
 L	dødvægt	2	N	
 L	døvblindhed	2	N	
 L	eftergivenhed	2	N	
@@ -14223,7 +14223,7 @@ L	kombinatorik	42	N
 L	kvartssand	11	N	
 L	kviksand	11	N	
 L	kyndelmisse	10	N	
-L	leveomkostninger	79	N	PLONLY
+L	leveomkostninger	79	N	
 L	lutetium	30	N	
 L	prædestination	2	N	
 L	rhodium	30	N	
@@ -14537,13 +14537,13 @@ L	gruppearbejde	47	N
 L	guatemalansk	14	ADJ	
 L	guldfisk	220	N	
 L	hamskifte	15	N	
-L	hvedebrødsdage	79	N	PLONLY
+L	hvedebrødsdage	79	N	
 L	hæderlighed	2	N	
 L	højdeskræk	42	N	
 L	ildhu	2	N	
 L	isvin	2	N	
 L	lanthan	11	N	
-L	leveforhold	140	N	PLONLY
+L	leveforhold	140	N	
 L	natmad	2	N	
 L	nattøj	11	N	
 L	oxalsyre	10	N	
@@ -14572,7 +14572,7 @@ L	hvalolie	1	N
 L	irreversib	91	ADJ	
 L	kultveilte	10	N	
 L	kvælstoffikserende	53	ADJ	
-L	meloner	247	N	PLONLY
+L	meloner	247	N	
 L	måneskin	787	N	
 L	omklædning	0	N	
 L	psykopati	2	N	
@@ -15009,7 +15009,7 @@ L	rødme	10	N
 L	troslære	46	N	
 L	afholdsm	35	N	
 L	antisocialistisk	12	ADJ	
-L	benklæder	79	N	PLONLY
+L	benklæder	79	N	
 L	billard	78	N	
 L	forhæng	8	N	
 L	hjærte	15	N	
@@ -15336,7 +15336,7 @@ L	absolutisme	10	N
 L	agronomi	2	N	
 L	agtpågivenhed	2	N	
 L	astat	11	N	
-L	badebukser	79	N	PLONLY
+L	badebukser	79	N	
 L	dekompression	2	N	
 L	druesukker	11	N	
 L	dysleksi	2	N	
@@ -15680,7 +15680,7 @@ L	mulat	28	N
 L	månedlang	6	ADJ	
 L	natportier	294	N	
 L	navlestreng	4	N	
-L	olden	807	N	PLONLY
+L	olden	807	N	
 L	opvaskemaskine	1	N	
 L	orkestergrav	4	N	
 L	pantelåner	5	N	
@@ -15824,7 +15824,7 @@ L	inkonsekvent	12	ADJ
 L	isslag	11	N	
 L	julemusik	42	N	
 L	kanadisk	9	ADJ	
-L	klø	140	N	PLONLY
+L	klø	140	N	
 L	kognatisk	12	ADJ	
 L	koldblodighed	2	N	
 L	koldskål	2	N	
@@ -15856,7 +15856,7 @@ L	røræg	814	N
 L	sandfærdighed	2	N	
 L	selvhævdelse	10	N	
 L	smertelindring	2	N	
-L	spam	190	N	PLONLY
+L	spam	190	N	
 L	srilankansk	14	ADJ	
 L	stavgang	2	N	
 L	sterilitet	2	N	
@@ -15892,8 +15892,8 @@ L	aseksualitet	21	N
 L	bentonit	414	N	
 L	bopælspligt	21	N	
 L	bulder	45	N	
-L	castiliansk	190	N	PLONLY
-L	fagter	691	N	PLONLY
+L	castiliansk	190	N	
+L	fagter	691	N	
 L	iste	21	N	
 L	kvindfolk	90	N	
 L	pli	21	N	
@@ -16180,7 +16180,7 @@ L	forstørrelsesglas	114	N
 L	afbigt	2	N	
 L	altergang	2	N	
 L	badevand	11	N	
-L	bakkenbarter	79	N	PLONLY
+L	bakkenbarter	79	N	
 L	betagelse	10	N	
 L	bændeltang	199	N	
 L	despotisme	10	N	
@@ -16606,7 +16606,7 @@ L	mendelevium	30	N
 L	mikrofinansiering	2	N	
 L	misantropi	2	N	
 L	moscovium	30	N	
-L	musikfolk	140	N	PLONLY
+L	musikfolk	140	N	
 L	natarbejde	47	N	
 L	nobelium	30	N	
 L	nynazisme	10	N	
@@ -16651,7 +16651,7 @@ L	teint	21	N
 L	tølt	21	N	
 L	virak	157	N	
 L	æblesyre	46	N	
-L	øjendråber	247	N	PLONLY
+L	øjendråber	247	N	
 L	envejs	33	ADJ	
 L	konfliktsky	33	ADJ	
 L	malagassisk	31	PROPN	PLONLY
@@ -16741,7 +16741,7 @@ L	sking	490	ADJ
 L	skyr	2	N	
 L	smøg	3	V	
 L	solbad	18	V	
-L	stryg	140	N	PLONLY
+L	stryg	140	N	
 L	svedig	174	ADJ	
 L	træskonæb	433	N	
 L	r	1419	V	
@@ -17354,7 +17354,7 @@ L	rumpe	43	N
 L	skank	32	N	
 L	sædblære	43	N	
 L	tombak	678	N	
-L	danglish	190	N	PLONLY
+L	danglish	190	N	
 L	dogmatisme	46	N	
 L	ganja	21	N	
 L	guargummi	21	N	
@@ -17365,14 +17365,14 @@ L	panseksualitet	21	N
 L	rabalder	45	N	
 L	støkiometri	21	N	
 L	talkum	687	N	
-L	teskefuld	661	N	PLONLY
+L	teskefuld	661	N	
 L	tzatziki	21	N	
 L	uvæsen	45	N	
 L	volapyk	407	N	
 L	xanthangummi	21	N	
 L	afl	263	V	
 L		872	N	
-L	coitus	176	N	PLONLY
+L	coitus	176	N	
 L	danskvand	197	N	
 L	krumsab	77	N	
 L	kv	1296	V	
@@ -17781,7 +17781,7 @@ L	hallehus	22	N
 L	korthus	22	N	
 L	logr	946	V	
 L	er	1389	V	
-L	prygl	140	N	PLONLY
+L	prygl	140	N	
 L	skilderhus	22	N	
 L	smæk	60	N	
 L	sprut	76	N	
@@ -17939,7 +17939,7 @@ L	hjerneflugt	2	N
 L	hostesaft	2	N	
 L	hovedregning	2	N	
 L	hulahopring	156	N	
-L	husspektakler	79	N	PLONLY
+L	husspektakler	79	N	
 L	idoldyrkelse	10	N	
 L	industriaffald	11	N	
 L	jernbanefløjl	188	N	
@@ -17958,7 +17958,7 @@ L	letalitet	2	N
 L	livagtighed	2	N	
 L	lungekapacitet	2	N	
 L	lunkenhed	2	N	
-L	læsebriller	79	N	PLONLY
+L	læsebriller	79	N	
 L	mandschauvinisme	10	N	
 L	mundhygiejne	10	N	
 L	nedladenhed	2	N	
@@ -18091,7 +18091,7 @@ L	kaput	33	ADJ
 L	krank	17	ADJ	
 L	nævenyttig	6	ADJ	
 L	overarbejd	3	V	
-L	pokker	79	N	PLONLY
+L	pokker	79	N	
 L	skod	802	ADJ	
 L	sludder	11	N	
 L	smæk	27	N	
@@ -19517,7 +19517,7 @@ L	pulversne	2	N
 L	pur	285	V	
 L	påholdenhed	2	N	
 L	ragelse	47	N	
-L	regnbukser	79	N	PLONLY
+L	regnbukser	79	N	
 L	repeter	13	V	
 L	restriktivitet	2	N	
 L	rigelighed	2	N	
@@ -19539,7 +19539,7 @@ L	skarpsyn	11	N
 L	skånselsløshed	2	N	
 L	skånsomhed	2	N	
 L	smagløshed	2	N	
-L	smækbukser	79	N	PLONLY
+L	smækbukser	79	N	
 L	smækfed	173	ADJ	
 L	snork	13	V	
 L	somatik	42	N	
@@ -19567,7 +19567,7 @@ L	tvivlrådighed	2	N
 L	tyndtlagskromatografi	2	N	
 L	tyrkificering	2	N	
 L	tænksomhed	2	N	
-L	tæv	140	N	PLONLY
+L	tæv	140	N	
 L	ubestandighed	2	N	
 L	uhøflighed	2	N	
 L	ulidelighed	2	N	
@@ -20209,7 +20209,7 @@ L	ræd	461	V
 L	rædde	1	N	
 L	skort	2	N	
 L	skræv	8	N	
-L	skænd	140	N	PLONLY
+L	skænd	140	N	
 L	småregn	2	N	
 L	sveder	5	N	
 L	ulejlig	6	ADJ	

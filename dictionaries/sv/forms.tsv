@@ -1764,7 +1764,7 @@ L	träff	5	V
 L	stat	0	N	
 L	video	17	N	
 L	henry	21	N	
-L	kläder	53	N	PLONLY
+L	kläder	53	N	
 L	språk	2	N	
 L	kropp	1	N	
 L	band	2	N	
@@ -2024,7 +2024,7 @@ L	foto	12	N
 L	åsikt	0	N	
 L	konstnär	0	N	
 L	medborgar	8	N	
-L	islam	192	N	PLONLY
+L	islam	192	N	
 L	avtal	2	N	
 L	varm	9	ADJ	
 L	bakgrund	0	N	
@@ -3399,7 +3399,7 @@ L	journalistik	3	N
 L	propagand	4	N	
 L	grunda	11	ADJ	
 L	befälhavar	8	N	
-L	pers	147	N	PLONLY
+L	pers	147	N	
 L	pers	22	N	
 L	pers	15	N	
 L	uppdatera	11	ADJ	
@@ -3639,7 +3639,7 @@ L	brottslighet	3	N
 L	organiser	5	V	
 L	våldsam	40	ADJ	
 L	arbetsmarknad	0	N	
-L	glasögon	176	N	PLONLY
+L	glasögon	176	N	
 L	föreståndar	8	N	
 L	fåtal	2	N	
 L	finansier	5	V	
@@ -3750,7 +3750,7 @@ L	lärande	28	N	*RARE
 L	stöt	51	V	
 L	plattform	1	N	
 L	komiker	21	N	
-L	jeans	147	N	PLONLY
+L	jeans	147	N	
 L	begär	74	V	
 L	cykling	1	N	
 L	inspirer	5	V	
@@ -3977,7 +3977,7 @@ L	tempo	12	N
 L	geni	29	N	
 L	livsstil	1	N	
 L	lev	2	N	
-L	lev	563	N	PLONLY
+L	lev	563	N	
 L	lev	1	N	*RARE
 L	musk	62	N	
 L	avsky	61	V	
@@ -4037,7 +4037,7 @@ L	fat	2	N
 L	skoj	2	N	
 L	medverkan	48	N	
 L	föreställning	1	N	
-L	kontanter	53	N	PLONLY
+L	kontanter	53	N	
 L	förnek	5	V	
 L	melodi	16	N	
 L	årsskifte	12	N	
@@ -4136,7 +4136,7 @@ L	uttryck	2	N
 L	grun	57	ADJ	
 L	grund	2	N	
 L	förhandling	1	N	
-L	kids	147	N	PLONLY
+L	kids	147	N	
 L	palm	0	N	
 L	prestation	0	N	
 L	human	9	ADJ	
@@ -4327,7 +4327,7 @@ L	ambulans	15	N
 L	gas	15	N	
 L	förteckning	1	N	
 L	est	0	N	
-L		669	N	PLONLY
+L		669	N	
 L	gas	3	N	
 L	dödlig	9	ADJ	
 L	pensionär	0	N	
@@ -5161,7 +5161,7 @@ L	historiker	21	N
 L	rekommendation	0	N	
 L	nederlag	2	N	
 L	fysiker	21	N	
-L	underkläder	53	N	PLONLY
+L	underkläder	53	N	
 L	mordförsök	2	N	
 L	heroin	13	N	
 L	bakterie	17	N	
@@ -5384,7 +5384,7 @@ L	kunnig	9	ADJ
 L	högtalar	8	N	
 L	väx	20	N	
 L	försvarar	8	N	
-L	shorts	147	N	PLONLY
+L	shorts	147	N	
 L	teologi	10	N	
 L	släktskap	513	N	
 L	vår	70	V	
@@ -5711,7 +5711,7 @@ L	streck	2	N
 L	mick	1	N	
 L	redskap	2	N	
 L	kreditkort	2	N	
-L	stålar	53	N	PLONLY
+L	stålar	53	N	
 L	kollaps	15	N	
 L	assyrisk	4	N	
 L	brygg	5	V	
@@ -7439,7 +7439,7 @@ L	trafikolyck	4	N
 L	magnitud	0	N	
 L	bokföring	1	N	
 L	tum	517	N	
-L	solglasögon	176	N	PLONLY
+L	solglasögon	176	N	
 L	eskort	0	N	
 L	bläck	13	N	
 L	skruv	1	N	
@@ -7447,7 +7447,7 @@ L	revansch	0	N
 L	framfart	0	N	
 L	kål	3	N	
 L	migrän	3	N	
-L	textilier	53	N	PLONLY
+L	textilier	53	N	
 L	vidareutveckling	1	N	
 L	litteraturvetenskap	3	N	
 L	anus	22	N	
@@ -7703,7 +7703,7 @@ L	violin	0	N
 L	elektriker	21	N	
 L	främjande	28	N	
 L	fotgängar	8	N	
-L	sjuklövern	192	N	PLONLY
+L	sjuklövern	192	N	
 L	självporträtt	2	N	
 L	förbundsordförande	21	N	
 L	främjande	35	ADJ	
@@ -8414,7 +8414,7 @@ L	karate	10	N
 L	definiera	11	ADJ	
 L	förenkla	698	ADJ	
 L	klimatpåverk	66	N	
-L	ränker	53	N	PLONLY
+L	ränker	53	N	
 L	wc	134	N	
 L	mörk	5	V	
 L	temporär	6	ADJ	
@@ -9371,7 +9371,7 @@ L	tappning	1	N
 L	huss	14	N	
 L	ström	89	ADJ	
 L	törst	3	N	
-L	joner	53	N	PLONLY
+L	joner	53	N	
 L	udd	1	N	
 L	tallrik	60	ADJ	*RARE
 L	försvag	5	V	
@@ -10484,7 +10484,7 @@ L	attrahera	11	ADJ
 L	barnporr	3	N	
 L	blockera	11	ADJ	
 L	meck	37	V	
-L	mygg	176	N	PLONLY
+L	mygg	176	N	
 L	påfyllning	1	N	
 L	renodla	11	ADJ	
 L	vrålhungrig	9	ADJ	
@@ -11183,7 +11183,7 @@ L	tvångsvård	3	N
 L	upphängning	1	N	
 L	övervåld	13	N	
 L	lungcancer	10	N	
-L	arbetskläder	53	N	PLONLY
+L	arbetskläder	53	N	
 L	barnsäng	1	N	
 L	blåtir	4	N	
 L	fruntim	73	N	
@@ -12026,7 +12026,7 @@ L	befruktning	1	N
 L	dykning	1	N	
 L	avbetalning	1	N	
 L	fink	1	N	
-L	albatross	565	N	PLONLY
+L	albatross	565	N	
 L	innevånar	8	N	
 L	kärlekshistori	177	N	
 L	stuteri	29	N	
@@ -12363,7 +12363,7 @@ L	kulturmiljö	16	N
 L	sand	5	V	
 L	skitnödig	9	ADJ	
 L	penetrer	5	V	
-L	brillor	53	N	PLONLY
+L	brillor	53	N	
 L	evidensbasera	11	ADJ	
 L	delg	728	V	
 L	memorer	5	V	
@@ -12398,7 +12398,7 @@ L	nyckelharp	4	N
 L	typografi	16	N	
 L	bur	5	V	
 L	medeldistans	15	N	
-L	sängkläder	53	N	PLONLY
+L	sängkläder	53	N	
 L	dödsbädd	1	N	
 L	effektivisering	1	N	
 L	gängkriminalitet	3	N	
@@ -12633,7 +12633,7 @@ L	språkvetenskap	3	N
 L	fjärrvärme	10	N	
 L	hyss	22	N	
 L	lätthet	3	N	
-L	smittkoppor	53	N	PLONLY
+L	smittkoppor	53	N	
 L	ungdomsvård	3	N	
 L	vävning	1	N	
 L	gynekologi	10	N	
@@ -12645,7 +12645,7 @@ L	skräpmat	3	N
 L	svartpeppar	10	N	
 L	syfilis	3	N	
 L	återvandring	3	N	
-L	albin	883	N	PLONLY
+L	albin	883	N	
 L	dogg	1	N	
 L	utlösning	1	N	
 L	falaf	20	N	
@@ -13019,7 +13019,7 @@ L	malaysisk	4	N
 L	puckl	18	V	
 L	skruva	11	ADJ	
 L	skönhetssömn	3	N	
-L	solbrillor	53	N	PLONLY
+L	solbrillor	53	N	
 L	susning	1	N	
 L	vattn	70	V	
 L	visa	11	ADJ	
@@ -13431,7 +13431,7 @@ L	swahili	10	N
 L	tidspress	33	N	
 L	avsmak	3	N	
 L	frisbee	54	N	
-L	tapas	147	N	PLONLY
+L	tapas	147	N	
 L	verklighetsuppfattning	1	N	
 L	civilisera	11	ADJ	
 L	fippl	18	V	
@@ -14620,7 +14620,7 @@ L	självförsörjning	3	N
 L	harr	1	N	
 L	vanvård	3	N	
 L	klagan	48	N	
-L	askar	571	N	PLONLY
+L	askar	571	N	
 L	aspacka	11	ADJ	
 L	framförhållning	1	N	
 L	hurts	19	N	
@@ -15888,7 +15888,7 @@ L	vaselin	13	N
 L	hutt	1	N	
 L	osökt	27	ADJ	
 L	sågning	1	N	
-L	ramadan	192	N	PLONLY
+L	ramadan	192	N	
 L	baka	11	ADJ	
 L	basketboll	1	N	
 L	besluta	11	ADJ	
@@ -16203,7 +16203,7 @@ L	skrivkramp	0	N
 L	stickspår	2	N	
 L	surfing	3	N	
 L	tankfartyg	2	N	
-L	ytterkläder	53	N	PLONLY
+L	ytterkläder	53	N	
 L	blixtnedslag	2	N	
 L	båtklubb	1	N	
 L	odödlighet	3	N	
@@ -16643,7 +16643,7 @@ L	filmvetenskap	3	N
 L	futurum	13	N	
 L	hudcancer	10	N	
 L	hudvård	3	N	
-L	kortbyxor	53	N	PLONLY
+L	kortbyxor	53	N	
 L	psykopati	10	N	
 L	självbevarelsedrift	3	N	
 L	skyddsäng	20	N	
@@ -16666,7 +16666,7 @@ L	filmkväll	1	N
 L	förbluffa	11	ADJ	
 L	garv	2	N	
 L	halländsk	4	N	
-L	inlines	147	N	PLONLY
+L	inlines	147	N	
 L	kenyansk	4	N	
 L	kneg	2	N	
 L	kollo	12	N	
@@ -17070,7 +17070,7 @@ L	sälg	1	N
 L	tramadol	3	N	
 L	upptrappning	1	N	
 L	valfläsk	13	N	
-L	vattkoppor	53	N	PLONLY
+L	vattkoppor	53	N	
 L	briljans	33	N	
 L	brudklänning	1	N	
 L	fragmentering	1	N	
@@ -17171,7 +17171,7 @@ L	extremistisk	6	ADJ
 L	g	839	V	
 L	morr	18	V	
 L	stämningsfull	9	ADJ	
-L	svear	53	N	PLONLY
+L	svear	53	N	
 L	hutlös	6	ADJ	
 L	fullskalig	6	ADJ	
 L	klysch	4	N	
@@ -19781,7 +19781,7 @@ L	puls	19	N
 L	pungspark	1	N	
 L	påstigning	1	N	
 L	rasblandning	1	N	
-L	regnkläder	53	N	PLONLY
+L	regnkläder	53	N	
 L	rotting	1	N	
 L	sextonåring	1	N	
 L	sjukvårdsförsäkring	1	N	
@@ -19796,7 +19796,7 @@ L	upplåning	1	N
 L	uppryckning	1	N	
 L	utkörning	1	N	
 L	vak	1	N	
-L	vak	567	N	PLONLY
+L	vak	567	N	
 L	validering	1	N	
 L	vänstersväng	1	N	
 L	snabb	18	V	*RARE
@@ -21109,7 +21109,7 @@ L	avgudadyrkan	48	N
 L	bergspredikan	48	PROPN	
 L	diskvalificering	1	N	
 L	generalöverst	14	N	
-L	mammon	192	N	PLONLY
+L	mammon	192	N	
 L	mundering	1	N	
 L	skräckblandad	80	V	
 L	ackreditering	1	N	
@@ -21987,7 +21987,7 @@ L	utvecklingsbiologi	10	N
 L	v	367	V	
 L	armering	1	N	
 L	blåaktig	60	ADJ	
-L	chinos	147	N	PLONLY
+L	chinos	147	N	
 L	flamländsk	6	ADJ	
 L	fräckis	19	N	
 L	förhöjning	1	N	
@@ -22052,10 +22052,10 @@ L	kontaminering	1	N
 L	korresponderande	35	ADJ	
 L	kuggfråg	4	N	
 L	lump	97	N	
-L	läsglasögon	176	N	PLONLY
+L	läsglasögon	176	N	
 L	lövbiff	1	N	
 L	mansgris	19	N	
-L	maracas	586	N	PLONLY
+L	maracas	586	N	
 L	mellanstadi	46	N	
 L	misstroendeomröstning	1	N	
 L	muck	3	N	
@@ -22098,7 +22098,7 @@ L	tillrättavisning	1	N
 L	trettonåring	1	N	
 L	underskattning	1	N	
 L	utandning	1	N	
-L	vegetabilier	53	N	PLONLY
+L	vegetabilier	53	N	
 L	verifiering	1	N	
 L	vinsch	1	N	
 L	åldersdiskriminering	1	N	
@@ -24005,7 +24005,7 @@ L	solsting	13	N
 L	sorl	13	N	
 L	straffrihet	3	N	
 L	styckning	1	N	
-L	subsidier	53	N	PLONLY
+L	subsidier	53	N	
 L	surfning	3	N	
 L	svavelväte	28	N	
 L	sällhet	3	N	
@@ -24026,7 +24026,7 @@ L	autofokus	33	N
 L	banhoppning	1	N	
 L	enstöring	1	N	
 L	hittegods	41	N	
-L	insignier	53	N	PLONLY
+L	insignier	53	N	
 L	jut	14	N	
 L	kalops	33	N	
 L	krafs	41	N	
@@ -25079,7 +25079,7 @@ L	frontal	6	ADJ
 L	fäkt	24	V	
 L	fåraherd	14	N	
 L	förvaltarskap	13	N	
-L	genitalier	53	N	PLONLY
+L	genitalier	53	N	
 L	glitch	19	N	
 L	gärdsmyg	1	N	
 L	jonisering	3	N	
@@ -25256,7 +25256,7 @@ L	vattenrall	1	N
 L	färskost	1	N	
 L	militärförläggning	1	N	
 L	ormvråk	1	N	
-L	reggaeton	192	N	PLONLY
+L	reggaeton	192	N	
 L	led	1081	N	
 L	skrattmås	19	N	
 L	åkallan	48	N	
@@ -25278,7 +25278,7 @@ L	dirigera	11	ADJ
 L	distansera	11	ADJ	
 L	dr	363	V	
 L	drunkna	11	ADJ	
-L	druser	53	N	PLONLY
+L	druser	53	N	
 L	dörrknackning	1	N	
 L	ersättningsbuss	19	N	
 L	eskortera	11	ADJ	
@@ -26265,7 +26265,7 @@ L	flickebarn	2	N
 L	flottning	1	N	
 L	flygförbud	2	N	
 L	flyglarm	2	N	
-L	flygstridskrafter	53	N	PLONLY
+L	flygstridskrafter	53	N	
 L	flyktingkommissariat	2	N	
 L	flyttblock	2	N	
 L	fläns	19	N	
@@ -26764,7 +26764,7 @@ L	elljus	22	N
 L	exfru	54	N	
 L	fackpamp	1	N	
 L	fasthållning	1	N	
-L	fekalier	53	N	PLONLY
+L	fekalier	53	N	
 L	fix	19	N	
 L	fjärt	1	N	
 L	forcera	11	ADJ	
@@ -28004,7 +28004,7 @@ L	servo	10	N
 L	sexsäljar	8	N	
 L	simsätt	2	N	
 L	självmordsattentat	2	N	
-L	sjöstridskrafter	53	N	PLONLY
+L	sjöstridskrafter	53	N	
 L	skandalomsusa	11	ADJ	
 L	skarpladda	11	ADJ	
 L	skatteindrivar	8	N	
@@ -28153,7 +28153,7 @@ L	plock	2	N
 L	puck	20	N	
 L	pytonorm	1	N	
 L	pål	14	N	
-L	regalier	53	N	PLONLY
+L	regalier	53	N	
 L	reglerbar	6	ADJ	
 L	resehandb	56	N	
 L	rockklubb	1	N	
@@ -30348,7 +30348,7 @@ L	vitlökspulv	43	N
 L	voyeurism	3	N	
 L	vägunderhåll	13	N	
 L	välkomst	3	N	
-L	vänstersympatier	53	N	PLONLY
+L	vänstersympatier	53	N	
 L	vätebindning	1	N	
 L	xenofobi	10	N	
 L	äggläggning	1	N	
@@ -30627,7 +30627,7 @@ L	sammanflätning	1	N
 L	sammanvägning	1	N	
 L	sarre	10	N	
 L	schweizerfranc	100	N	
-L	simglasögon	176	N	PLONLY
+L	simglasögon	176	N	
 L	sjundedel	1	N	
 L	självmedicinering	1	N	
 L	skank	1	N	
@@ -32393,7 +32393,7 @@ L	lybsk	6	ADJ
 L	lymfa	10	N	
 L	manövrerbar	6	ADJ	
 L	marinbiologisk	6	ADJ	
-L	markstridskrafter	53	N	PLONLY
+L	markstridskrafter	53	N	
 L	maskinteknisk	6	ADJ	
 L	meddelarfrihet	3	N	
 L	medellös	6	ADJ	
@@ -32703,7 +32703,7 @@ L	litteraturstöd	13	N
 L	livfullhet	3	N	
 L	logi	886	N	
 L	lokaltid	3	N	
-L	luftstridskrafter	53	N	PLONLY
+L	luftstridskrafter	53	N	
 L	lungkapacitet	3	N	
 L	lungpest	3	N	
 L	länkar	8	N	
@@ -33233,7 +33233,7 @@ L	binnikemask	1	N
 L	björktrast	1	N	
 L	bleking	1	N	
 L	blinka	11	ADJ	
-L	blodspengar	53	N	PLONLY
+L	blodspengar	53	N	
 L	bloggning	1	N	
 L	bodybuilder	300	N	
 L	boff	5	V	
@@ -33322,7 +33322,7 @@ L	gråal	1	N
 L	gummiboll	1	N	
 L	gäck	1	N	
 L	hemförlossning	1	N	
-L	herrunderkläder	53	N	PLONLY
+L	herrunderkläder	53	N	
 L	hibiskus	19	N	
 L	hjon	2	N	
 L	homogenisering	1	N	
@@ -33376,7 +33376,7 @@ L	kransnedläggning	1	N
 L	kraschlandning	1	N	
 L	kristallisering	1	N	
 L	kroppsmålning	1	N	
-L	kråkfötter	53	N	PLONLY
+L	kråkfötter	53	N	
 L	kulig	9	ADJ	
 L	kulspruteskytt	1	N	
 L	kus	4	N	
@@ -33386,7 +33386,7 @@ L	kuwaitisk	4	N
 L	kvadriljon	0	NUM	
 L	kånkelbär	2	N	
 L	köpehandling	1	N	
-L	larvfötter	53	N	PLONLY
+L	larvfötter	53	N	
 L	laserbehandling	1	N	
 L	lemlästning	1	N	
 L	lervälling	1	N	
@@ -33398,7 +33398,7 @@ L	lösegendom	3	N
 L	madagaskisk	4	N	
 L	maldivisk	4	N	
 L	malström	47	N	
-L	mamelucker	53	N	PLONLY
+L	mamelucker	53	N	
 L	martyrdom	3	N	
 L	marulk	1	N	
 L	matjessill	1	N	
@@ -39718,7 +39718,7 @@ L	agalmatofili	10	N
 L	agglomerering	3	N	
 L	agitatorisk	6	ADJ	
 L	agrafi	10	N	
-L	akajer	53	N	PLONLY
+L	akajer	53	N	
 L	akalkyli	10	N	
 L	akkadiska	10	N	
 L	akribi	10	N	
@@ -39797,7 +39797,7 @@ L	antändbar	6	ADJ
 L	antändlig	6	ADJ	
 L	antändlighet	3	N	
 L	apelsinlikör	3	N	
-L	apkoppor	53	N	PLONLY
+L	apkoppor	53	N	
 L	apotekspersonal	3	N	
 L	apoteosering	3	N	
 L	arabisering	3	N	
@@ -39822,7 +39822,7 @@ L	atomisk	6	ADJ
 L	atonalitet	3	N	
 L	attisk	6	ADJ	
 L	auskultering	3	N	
-L	auspicier	53	N	PLONLY
+L	auspicier	53	N	
 L	autarki	10	N	
 L	autodidaktisk	6	ADJ	
 L	autogynefili	10	N	
@@ -39901,7 +39901,7 @@ L	betsock	43	N
 L	beviljandegrad	3	N	
 L	bevisbar	6	ADJ	
 L	bijektiv	6	ADJ	
-L	bijouterier	53	N	PLONLY
+L	bijouterier	53	N	
 L	bilabial	6	ADJ	
 L	bildhuggarkonst	3	N	
 L	bildskärpa	10	N	
@@ -39930,7 +39930,7 @@ L	blåelse	10	N
 L	blåhet	3	N	
 L	blåhårig	6	ADJ	
 L	blåklintsblå	55	ADJ	
-L	blånor	53	N	PLONLY
+L	blånor	53	N	
 L	blåsur	6	ADJ	
 L	blåträ	13	N	
 L	blåved	3	N	
@@ -40081,7 +40081,7 @@ L	diskontinuerlig	6	ADJ
 L	diskuskastning	3	N	
 L	diskvatt	82	N	
 L	distributiv	6	ADJ	
-L	divalater	53	N	PLONLY
+L	divalater	53	N	
 L	djupsinne	28	N	
 L	djuriskhet	3	N	
 L	djurtandvård	3	N	
@@ -40204,7 +40204,7 @@ L	exkommunikation	3	N
 L	exogami	10	N	
 L	exoterisk	6	ADJ	
 L	exotermisk	6	ADJ	
-L	expenser	53	N	PLONLY
+L	expenser	53	N	
 L	experimentstadi	186	N	
 L	expressivitet	3	N	
 L	exterritorialitet	3	N	
@@ -40624,7 +40624,7 @@ L	hänförlig	6	ADJ
 L	hänsynsfullhet	3	N	
 L	hänthet	3	N	
 L	härledbar	6	ADJ	
-L	härskarlater	53	N	PLONLY
+L	härskarlater	53	N	
 L	härsklystnad	3	N	
 L	hässlebrodd	3	N	
 L	hävdelse	10	N	
@@ -40636,7 +40636,7 @@ L	hårdpornografisk	6	ADJ
 L	hårighet	3	N	
 L	hårlöshet	3	N	
 L	högerhänthet	3	N	
-L	högersympatier	53	N	PLONLY
+L	högersympatier	53	N	
 L	högervrid	25	ADJ	
 L	högkyrklighet	3	N	
 L	högljuddhet	3	N	
@@ -40728,7 +40728,7 @@ L	javanesiska	10	N
 L	javanska	10	N	
 L	jodd	58	N	
 L	johanneisk	6	ADJ	
-L	jonier	53	N	PLONLY
+L	jonier	53	N	
 L	jordbrukspolitisk	6	ADJ	
 L	jordighet	3	N	
 L	judaisering	3	N	
@@ -40859,7 +40859,7 @@ L	knölaktig	6	ADJ
 L	knölnate	10	N	
 L	knöltång	3	N	
 L	kokainhandel	10	N	
-L	kokoppor	53	N	PLONLY
+L	kokoppor	53	N	
 L	kokosnötsolja	10	N	
 L	kollegialitet	3	N	
 L	kolorism	3	N	
@@ -41020,7 +41020,7 @@ L	lagakraftvunn	141	ADJ
 L	lagstridig	6	ADJ	
 L	lamhet	3	N	
 L	landlös	6	ADJ	
-L	landstridskrafter	53	N	PLONLY
+L	landstridskrafter	53	N	
 L	lansettformig	6	ADJ	
 L	lantlighet	3	N	
 L	laotiska	10	N	
@@ -41062,7 +41062,7 @@ L	lojhet	3	N
 L	lokalpatriotism	3	N	
 L	lomhör	23	ADJ	
 L	lomhördhet	3	N	
-L	lotofager	53	N	PLONLY
+L	lotofager	53	N	
 L	luftighet	3	N	
 L	luftvärdighet	3	N	
 L	luggslit	25	ADJ	
@@ -41133,7 +41133,7 @@ L	mannagrynsgröt	3	N
 L	mannamod	13	N	
 L	manschauvinistisk	6	ADJ	
 L	mardrömsaktig	6	ADJ	
-L	marinstridskrafter	53	N	PLONLY
+L	marinstridskrafter	53	N	
 L	marmeladkonfekt	3	N	
 L	marsiansk	6	ADJ	
 L	maskinläsbar	6	ADJ	
@@ -41821,7 +41821,7 @@ L	saftrik	6	ADJ
 L	sagatid	3	N	
 L	sagoaktig	6	ADJ	
 L	sakkunnighet	3	N	
-L	sakramentalier	53	N	PLONLY
+L	sakramentalier	53	N	
 L	sakrättslig	6	ADJ	
 L	saktfärdighet	3	N	
 L	saktmod	13	N	
@@ -41842,7 +41842,7 @@ L	sammansatthet	3	N
 L	sammanvävning	3	N	
 L	sammetsklä	49	ADJ	
 L	samvetsagg	13	N	
-L	samvetsbetänkligheter	53	N	PLONLY
+L	samvetsbetänkligheter	53	N	
 L	samvetslöshet	3	N	
 L	sangvinisk	6	ADJ	
 L	sannfärdighet	3	N	
@@ -43256,13 +43256,13 @@ L	partisprängning	1	N
 L	paternoster	253	N	
 L	prutg	116	N	
 L	pungräv	1	N	
-L	pölse	570	N	PLONLY
+L	pölse	570	N	
 L	refektori	46	N	
 L	roskarl	1	N	
 L	räddhågad	255	ADJ	
 L	röksvamp	1	N	
 L	rörsopp	1	N	
-L	saturnalier	569	N	PLONLY
+L	saturnalier	569	N	
 L	sipp	6	ADJ	
 L	självförtröstan	48	N	
 L	skräling	1	N	
@@ -43451,7 +43451,7 @@ L	badhandduk	1	N
 L	badmintonboll	1	N	
 L	badmintonracket	1	N	
 L	badrumsvåg	1	N	
-L	badshorts	147	N	PLONLY
+L	badshorts	147	N	
 L	badsvamp	1	N	
 L	bakform	1	N	
 L	bakk	193	V	
@@ -43494,7 +43494,7 @@ L	bergkull	14	N
 L	bergsknall	14	N	
 L	bergås	19	N	
 L	besegla	11	ADJ	
-L	beskyddarpengar	53	N	PLONLY
+L	beskyddarpengar	53	N	
 L	besk	286	V	
 L	beslagt	196	V	
 L	besudla	11	ADJ	
@@ -43721,7 +43721,7 @@ L	doppning	1	N
 L	dragharmonik	4	N	
 L	drakbåt	1	N	
 L	drejar	8	N	
-L	drickspengar	53	N	PLONLY
+L	drickspengar	53	N	
 L	drinkpinn	14	N	
 L	drivankar	182	N	
 L	droppsten	1	N	
@@ -44017,7 +44017,7 @@ L	gäspning	1	N
 L	gåsgam	1	N	
 L	gåskarl	1	N	
 L	gåstol	1	N	
-L	gåsögon	176	N	PLONLY
+L	gåsögon	176	N	
 L	gödselhög	1	N	
 L	gödselstack	1	N	
 L	göteborgsvits	19	N	
@@ -44552,7 +44552,7 @@ L	nummerplåt	1	N
 L	nying	1	N	
 L	nypning	1	N	
 L	nyspråklig	6	ADJ	
-L	nysrötter	53	N	PLONLY
+L	nysrötter	53	N	
 L	näpst	98	V	
 L	näringslivsfrämjande	35	ADJ	
 L	näsving	14	N	
@@ -44895,7 +44895,7 @@ L	skurhink	1	N
 L	skurkärring	1	N	
 L	skvallertidning	1	N	
 L	skyddshjälm	1	N	
-L	skyddspengar	53	N	PLONLY
+L	skyddspengar	53	N	
 L	skyddsväg	1	N	
 L	skyfallsliknande	35	ADJ	
 L	skylift	1	N	
@@ -45129,7 +45129,7 @@ L	tempoväxling	1	N
 L	tennisarm	1	N	
 L	teoretisering	1	N	
 L	terawattimm	14	N	
-L	glasögon	1090	N	PLONLY
+L	glasögon	1090	N	
 L	teros	126	N	
 L	terrorbombning	1	N	
 L	terroriserande	35	ADJ	
@@ -45187,7 +45187,7 @@ L	trotjänarinn	4	N
 L	trotsa	11	ADJ	
 L	trumpetstek	1	N	
 L	trumpetstöt	1	N	
-L	trumpinnefingrar	53	N	PLONLY
+L	trumpinnefingrar	53	N	
 L	trumslagarpojk	14	N	
 L	trumstock	1	N	
 L	tryckfelsniss	14	N	
@@ -45391,7 +45391,7 @@ L	östanvind	1	N
 L	östdansk	1	N	
 L	österlänning	1	N	
 L	överarbetning	1	N	
-L	överdragskläder	53	N	PLONLY
+L	överdragskläder	53	N	
 L	överklasspojk	14	N	
 L	överkörning	1	N	
 L	överlevnadskniv	1	N	

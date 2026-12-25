@@ -4532,7 +4532,7 @@ L	eri	672	ADJ
 L	ehita	16	V	
 L	isiklik	2097	ADJ	
 L	suurim	2055	ADJ	
-L	meet	2709	N	PLONLY
+L	meet	2709	N	
 L	suurem	2057	ADJ	
 L	saar	973	N	
 L	ma	955	V	
@@ -4590,7 +4590,7 @@ L	abikaasa	28	N
 L	rahvusvaheli	387	ADJ	
 L	leping	27	N	
 L	tõl	465	V	
-L	loend	663	N	PLONLY
+L	loend	663	N	
 L	helilooja	7	N	
 L	maj	2252	N	
 L	oluli	3218	ADJ	
@@ -4682,7 +4682,7 @@ L	kirjastus	493	N
 L	haridus	18	N	
 L	meist	41	N	
 L	rahva	156	N	
-L	rahvaloendus	1919	N	PLONLY
+L	rahvaloendus	1919	N	
 L	kolma	935	ADJ	
 L	kolma	1355	NUM	
 L	parlamen	146	N	
@@ -4705,7 +4705,7 @@ L	mõ	3643	V
 L	teos	979	N	
 L	mar	341	N	
 L	lavastaja	7	N	
-L	arhitekt	1858	N	PLONLY
+L	arhitekt	1858	N	
 L	tek	3084	V	
 L	osavõtja	308	N	
 L	erial	821	N	
@@ -4797,7 +4797,7 @@ L	suhteli	163	ADJ
 L	tõlkija	0	N	
 L	olümpiavõitja	0	N	
 L	filosoofia	7	N	
-L	tagajär	2773	N	PLONLY
+L	tagajär	2773	N	
 L	punkt	6	N	
 L	osakon	1166	N	
 L	sündmus	1970	N	
@@ -4825,7 +4825,7 @@ L	maini	16	V
 L	ajaloola	77	N	
 L	kaasautor	5	N	
 L	eestla	519	N	
-L	filosoof	1869	N	PLONLY
+L	filosoof	1869	N	
 L	dünastia	0	N	
 L	sugukon	2474	N	
 L	majandus	18	N	
@@ -4947,7 +4947,7 @@ L	rühm	1482	N
 L	piira	110	V	
 L	hoi	456	V	
 L	or	2757	N	
-L	ettevõtja	1444	N	PLONLY
+L	ettevõtja	1444	N	
 L	edu	23	N	
 L	programm	1044	N	
 L	areng	27	N	
@@ -5075,7 +5075,7 @@ L	üliõpila	905	N
 L	looduskaitse	178	N	
 L	esinda	16	V	
 L	materjal	1027	N	
-L	medal	1990	N	PLONLY
+L	medal	1990	N	
 L	mer	2828	N	
 L	firma	28	N	
 L	maailmameistrivõistlus	1197	N	
@@ -5262,7 +5262,7 @@ L	jaga	16	V
 L	sini	294	ADJ	
 L	sini	204	N	
 L	laialda	13	ADJ	
-L	asukoh	3555	N	PLONLY
+L	asukoh	3555	N	
 L	matemaatika	7	N	
 L	vahetu	113	ADJ	
 L	henri	9	N	
@@ -5476,7 +5476,7 @@ L	intervjuu	78	N
 L	arreteeri	16	V	
 L	täitevkomite	51	N	
 L	vabasta	16	V	
-L	helme	531	N	PLONLY
+L	helme	531	N	
 L	pataljon	50	N	
 L	mär	465	V	
 L	sõ	2368	N	
@@ -5618,7 +5618,7 @@ L	rahvamaj	2244	N	*COMP
 L	leksikon	50	N	
 L	seni	3168	N	
 L	seni	916	ADJ	
-L	rubla	2208	N	PLONLY
+L	rubla	2208	N	
 L	konflikt	1863	N	
 L	büro	295	N	
 L	kai	624	N	
@@ -5903,7 +5903,7 @@ L	väljenda	16	V
 L	peatreener	5	N	
 L	konkreet	3206	ADJ	
 L	etap	3390	N	
-L	katedraal	136	N	PLONLY
+L	katedraal	136	N	
 L	nõunik	490	N	
 L	talupo	1199	N	
 L	okupeeri	15	V	
@@ -5935,7 +5935,7 @@ L	kuue	362	ADJ
 L	kuue	435	NUM	
 L	lin	2438	N	
 L	allu	15	V	
-L	arhiiv	1855	N	PLONLY
+L	arhiiv	1855	N	
 L	varian	146	N	
 L	ehitami	1	N	
 L	mustve	3479	N	*COMP
@@ -6090,7 +6090,7 @@ L	vaivar	152	N	*COMP
 L	seleta	16	V	
 L	staa	144	N	
 L	tüdruk	27	N	
-L	sekund	663	N	PLONLY
+L	sekund	663	N	
 L	profiil	60	N	
 L	raudsep	1331	N	
 L	põle	16	V	
@@ -6148,7 +6148,7 @@ L	kava	369	N
 L	käs	3083	V	
 L	basskitarr	3	N	
 L	strateegia	7	N	
-L	tii	2349	N	PLONLY
+L	tii	2349	N	
 L	kujunda	15	V	
 L	positiiv	3263	ADJ	
 L	samanimeli	13	ADJ	
@@ -6190,7 +6190,7 @@ L	lav	2250	N
 L	määratle	15	V	
 L	takista	15	V	
 L	kaasne	15	V	
-L	kotka	531	N	PLONLY
+L	kotka	531	N	
 L	turism	3	N	
 L	näidend	19	N	
 L	paigalda	15	V	
@@ -6382,8 +6382,8 @@ L	a	2929	V
 L	vikerkaar	39	N	
 L	loeng	1726	N	
 L	inspireeri	16	V	
-L	peatük	3059	N	PLONLY
-L	krahvinna	627	N	PLONLY
+L	peatük	3059	N	
+L	krahvinna	627	N	
 L	ravim	637	N	
 L	stipendium	1026	N	
 L	sõjandus	4	N	
@@ -6398,7 +6398,7 @@ L	erakorrali	1324	ADJ
 L	põi	101	N	
 L	järelsõn	309	N	
 L	rõhuta	15	V	
-L	määrus	1921	N	PLONLY
+L	määrus	1921	N	
 L	kunagi	3306	ADJ	
 L	tüümus	8	N	
 L	juhtu	16	V	
@@ -6470,7 +6470,7 @@ L	opositsioon	6	N
 L	alpinist	60	N	
 L	mulje	0	N	
 L	tor	242	N	
-L	luule	233	N	PLONLY
+L	luule	233	N	
 L	mehaanika	0	N	
 L	kantselei	46	N	
 L	pill	6	N	
@@ -6497,7 +6497,7 @@ L	risti	120	N
 L	tal	169	N	
 L	sade	2030	N	
 L	kaitseministeerium	171	N	*COMP
-L	pa	2333	N	PLONLY
+L	pa	2333	N	
 L	pärnamä	63	N	*COMP
 L	raske	2195	ADJ	
 L	pension	111	N	
@@ -6511,7 +6511,7 @@ L	pressiesindaja	0	N
 L	kes	260	N	
 L	kriitik	2039	N	
 L	maadlus	8	N	
-L	sanskrit	2015	N	PLONLY
+L	sanskrit	2015	N	
 L	koopia	0	N	
 L	seisukoh	3556	N	
 L	reisija	477	N	
@@ -6536,7 +6536,7 @@ L	mõistlik	806	ADJ
 L	ametikoh	3558	N	
 L	kaamera	7	N	
 L	reguleeri	15	V	
-L	orbii	3578	N	PLONLY
+L	orbii	3578	N	
 L	peadirektor	5	N	
 L	jäähoki	178	N	
 L	läheda	3305	ADJ	
@@ -6675,9 +6675,9 @@ L	hooldajaõpetaja	7	N	*COMP
 L	last	1633	N	
 L	tõsi	294	ADJ	
 L	slove	231	N	*COMP
-L	loo	2536	N	PLONLY
+L	loo	2536	N	
 L	halliste	0	N	*COMP
-L	loode	1445	N	PLONLY
+L	loode	1445	N	
 L	joo	3091	V	
 L	samm	45	N	
 L	sisemi	163	ADJ	
@@ -6833,7 +6833,7 @@ L	sage	237	ADJ
 L	tüv	2833	N	
 L	koondu	15	V	
 L	stsenaarium	1824	N	
-L	brigaad	136	N	PLONLY
+L	brigaad	136	N	
 L	elua	137	N	
 L	töörahva	734	N	*COMP
 L	geograaf	3	N	*COMP
@@ -6872,7 +6872,7 @@ L	kristlus	325	N
 L	miil	6	N	
 L	poeglast	994	N	*COMP
 L	koreograaf	3	N	
-L	võime	1443	N	PLONLY
+L	võime	1443	N	
 L	postkontor	5	N	
 L	plats	6	N	
 L	kultuurikeskus	172	N	
@@ -6961,7 +6961,7 @@ L	kunstiajaloola	77	N	*COMP
 L	riigikantselei	46	N	*COMP
 L	ametiühing	27	N	
 L	usuteadus	17	N	*COMP
-L	tähtkuju	447	N	PLONLY
+L	tähtkuju	447	N	
 L	haige	2196	ADJ	
 L	haige	668	N	
 L	pealik	1718	N	
@@ -6994,7 +6994,7 @@ L	närvisüsteem	3	N
 L	vastutasu	23	N	*COMP
 L	kultuuriakadeemia	0	N	*COMP
 L	vähendami	1	N	
-L	koh	3707	N	PLONLY
+L	koh	3707	N	
 L	varaja	3294	ADJ	
 L	sõjategevus	151	N	
 L	sär	188	N	
@@ -7020,7 +7020,7 @@ L	põhios	2271	N
 L	analüüsi	16	V	
 L	arvuta	16	V	
 L	raket	3602	N	
-L	enesetap	3387	N	PLONLY
+L	enesetap	3387	N	
 L	riigikoh	476	N	
 L	pedagoogika	0	N	
 L	vabakutseli	13	ADJ	
@@ -7085,7 +7085,7 @@ L	koosa	9	N
 L	põleta	16	V	
 L	kursus	1953	N	
 L	soodusta	15	V	
-L	konstan	739	N	PLONLY
+L	konstan	739	N	
 L	bürgermeist	25	N	
 L	tutvustus	4	N	
 L	teatav	2144	ADJ	
@@ -7170,7 +7170,7 @@ L	andmeko	57	N	*COMP
 L	julgeolekunõuko	57	N	*COMP
 L	eespool	328	N	*COMP
 L	nok	462	N	
-L	asundus	1920	N	PLONLY
+L	asundus	1920	N	
 L	kahekorruseli	13	ADJ	
 L	ametia	356	N	
 L	juhuslik	2169	ADJ	
@@ -7255,7 +7255,7 @@ L	kestus	8	N
 L	paljand	5	N	
 L	mär	590	V	
 L	u	3089	N	
-L	tädi	1111	N	PLONLY
+L	tädi	1111	N	
 L	vastastiku	1320	ADJ	
 L	sääst	240	ADJ	
 L	meloodia	0	N	
@@ -7376,7 +7376,7 @@ L	planeerimi	1	N
 L	jäähokikoondis	222	N	*COMP
 L	talurahva	937	N	
 L	mur	3415	N	
-L	draama	627	N	PLONLY
+L	draama	627	N	
 L	platvorm	1871	N	
 L	kahjustus	553	N	
 L	koosolek	1078	N	
@@ -7437,7 +7437,7 @@ L	elukutseli	1	N
 L	lähim	36	N	
 L	lähim	24	ADJ	
 L	novaator	5	N	
-L	saarestik	2216	N	PLONLY
+L	saarestik	2216	N	
 L	armastatu	0	N	
 L	tõm	1143	V	
 L	sõltuvus	396	N	
@@ -7480,7 +7480,7 @@ L	sotsiaalmeedia	0	N
 L	nooremteadur	5	N	
 L	aug	170	N	PLONLY
 L	pin	2988	N	
-L	kontor	663	N	PLONLY
+L	kontor	663	N	
 L	suurrist	3	N	
 L	horison	125	N	
 L	kõnel	2689	V	
@@ -7591,7 +7591,7 @@ L	korrali	13	ADJ
 L	korrali	1	N	
 L	tutvu	16	V	
 L	riigipöör	239	N	
-L	kõrgharidus	1108	N	PLONLY
+L	kõrgharidus	1108	N	
 L	hagi	11	N	
 L	muusikateadla	77	N	*COMP
 L	elutööpreemia	0	N	*COMP
@@ -7698,7 +7698,7 @@ L	haridustegela	1	N
 L	ma	848	N	
 L	domeen	1046	N	
 L	külgne	16	V	
-L	kirurg	136	N	PLONLY
+L	kirurg	136	N	
 L	energeetika	0	N	
 L	toitaine	748	N	
 L	töörühm	135	N	
@@ -7780,7 +7780,7 @@ L	lõi	590	V
 L	sõiduk	768	N	
 L	domineeri	15	V	
 L	välisrii	2993	N	*COMP
-L	fassaad	1843	N	PLONLY
+L	fassaad	1843	N	
 L	vasallilinnus	20	N	
 L	sugupu	70	N	
 L	pööra	110	V	
@@ -7791,7 +7791,7 @@ L	võrdu	16	V
 L	likvideerimi	1	N	
 L	katoliiklik	812	ADJ	
 L	edutu	21	ADJ	
-L	uraan	136	N	PLONLY
+L	uraan	136	N	
 L	politoloogia	0	N	
 L	informaatika	0	N	
 L	muusikaprodutsen	14	N	
@@ -7814,7 +7814,7 @@ L	sul	2746	N
 L	sündimi	1	N	
 L	kogupikkus	8	N	
 L	mah	3537	N	*RARE
-L	serv	99	N	PLONLY;*RARE
+L	serv	99	N	*RARE
 L	koo	2362	N	
 L	algoritm	6	N	
 L	suurepära	220	ADJ	
@@ -7893,7 +7893,7 @@ L	konstruktsioon	651	N
 L	viiul	5	N	
 L	loominguli	599	ADJ	
 L	vabanemi	1	N	
-L	külaasundus	656	N	PLONLY;*COMP
+L	külaasundus	656	N	*COMP
 L	intervall	60	N	
 L	isamaasõ	353	N	
 L	kultuuriministeerium	88	N	
@@ -7979,7 +7979,7 @@ L	muusikaakadeemia	0	N
 L	aktsia	748	N	
 L	esindus	18	N	
 L	kirjanduslik	215	ADJ	
-L	maakoh	256	N	PLONLY;*COMP
+L	maakoh	256	N	*COMP
 L	kalm	1892	N	
 L	keskkonnakaitse	178	N	
 L	tobia	64	N	
@@ -8029,7 +8029,7 @@ L	kujundami	1	N
 L	maagaas	133	N	
 L	tuvastami	1	N	
 L	ket	566	N	
-L	juu	3447	N	PLONLY
+L	juu	3447	N	
 L	esiliigaklu	1148	N	*COMP
 L	pedagoogikaülikool	35	N	*COMP
 L	notar	5	N	
@@ -8160,7 +8160,7 @@ L	maavalitsus	4	N
 L	karus	20	N	
 L	mõisahoone	7	N	*COMP
 L	kiirte	51	N	
-L	proosa	364	N	PLONLY
+L	proosa	364	N	
 L	saaga	9	N	
 L	võõra	608	ADJ	
 L	võõra	156	N	
@@ -8335,7 +8335,7 @@ L	volinik	284	N
 L	punalip	338	N	
 L	projektijuh	37	N	
 L	asepeaminist	41	N	*COMP
-L	haam	694	N	PLONLY
+L	haam	694	N	
 L	ballet	944	N	
 L	nuk	888	N	
 L	paus	6	N	
@@ -8420,7 +8420,7 @@ L	üldjoon	972	N	*COMP
 L	kõr	2346	N	
 L	talupidaja	0	N	
 L	peadirigen	14	N	
-L	küberneetika	233	N	PLONLY
+L	küberneetika	233	N	
 L	kõr	2359	ADJ	
 L	kõr	1142	N	
 L	maanõuko	57	N	*COMP
@@ -8721,7 +8721,7 @@ L	raadioajakirjanik	22	N
 L	sik	159	N	
 L	maael	440	N	
 L	vaataja	1092	N	
-L	pidami	910	N	PLONLY
+L	pidami	910	N	
 L	indiaanla	1299	N	
 L	usaldus	4	N	
 L	vaste	0	N	
@@ -8908,7 +8908,7 @@ L	hül	1221	V
 L	fraas	6	N	
 L	põrand	47	N	
 L	vasall	1850	N	
-L	käskkir	2880	N	PLONLY
+L	käskkir	2880	N	
 L	vaatenur	2962	N	
 L	staadium	1024	N	
 L	kuiva	15	V	
@@ -9033,7 +9033,7 @@ L	loh	3019	N
 L	vastuoluli	13	ADJ	
 L	rahvalii	534	N	*COMP
 L	ernesaks	754	N	*COMP
-L	paradiis	136	N	PLONLY
+L	paradiis	136	N	
 L	teraapia	0	N	
 L	teatrikunstnik	22	N	
 L	ülemko	57	N	*COMP
@@ -9067,7 +9067,7 @@ L	majanduskriis	3	N
 L	koeratõu	290	N	
 L	holokaust	3	N	
 L	tiheasustus	4	N	*COMP
-L	tennis	1050	N	PLONLY
+L	tennis	1050	N	
 L	kik	825	N	
 L	lemb	25	N	
 L	varasta	16	V	
@@ -9106,7 +9106,7 @@ L	põlisrahva	3464	N
 L	põhjarannik	27	N	*COMP
 L	kaugushüp	167	N	
 L	ülisuurslaalom	5	N	
-L	digitaalarhiiv	99	N	PLONLY;*COMP
+L	digitaalarhiiv	99	N	*COMP
 L	mitmekord	12	ADJ	
 L	massimõrv	94	N	
 L	looduskaitsja	7	N	*COMP
@@ -9173,7 +9173,7 @@ L	akustili	13	ADJ
 L	kirjame	90	N	
 L	superstaar	3	N	
 L	analoog	60	N	
-L	sünagoog	136	N	PLONLY
+L	sünagoog	136	N	
 L	raja	2504	N	
 L	karm	2083	ADJ	
 L	karm	1745	N	
@@ -9205,7 +9205,7 @@ L	planeering	10	N
 L	teleseriaal	487	N	
 L	tehnikateadus	17	N	*COMP
 L	e-post	800	N	
-L	tellija	1442	N	PLONLY
+L	tellija	1442	N	
 L	mägisma	81	N	
 L	patroon	3	N	
 L	poolven	141	N	
@@ -9236,11 +9236,11 @@ L	salvestami	1	N
 L	mutatsioon	283	N	
 L	meeskonnalii	381	N	
 L	normann	3	N	
-L	müü	3570	N	PLONLY
+L	müü	3570	N	
 L	põhiõigus	268	N	
 L	tõnismä	63	N	*COMP
 L	välissuh	75	N	*COMP
-L	kaun	1814	N	PLONLY
+L	kaun	1814	N	
 L	telekommunikatsioon	3	N	
 L	sporditulemus	18	N	*COMP
 L	koguarv	52	N	
@@ -9280,7 +9280,7 @@ L	hariduskäi	101	N
 L	men	232	N	PLONLY
 L	genotsiid	6	N	
 L	rahastami	1	N	
-L	kavand	223	N	PLONLY
+L	kavand	223	N	
 L	põgenemi	1	N	
 L	ringhääling	10	N	
 L	induktsioon	3	N	
@@ -9324,7 +9324,7 @@ L	kosmoselaev	647	N
 L	amplituud	3	N	
 L	filmikunst	800	N	
 L	piirivalveamet	19	N	*COMP
-L	õuekoh	256	N	PLONLY;*COMP
+L	õuekoh	256	N	*COMP
 L	naismaletaja	0	N	*COMP
 L	ühteko	1228	N	*COMP
 L	ülesvool	166	N	*COMP
@@ -9435,7 +9435,7 @@ L	sepiko	251	N
 L	kahevõistleja	0	N	
 L	mär	216	N	
 L	lei	2449	N	
-L	lei	2509	N	PLONLY
+L	lei	2509	N	
 L	meierei	78	N	
 L	pikaeali	91	ADJ	
 L	pikaeali	44	N	
@@ -9657,7 +9657,7 @@ L	lahinguväl	130	N
 L	ühisstar	14	N	
 L	talvi	918	ADJ	
 L	ilukirjandus	83	N	
-L	tagatii	2348	N	PLONLY;*COMP
+L	tagatii	2348	N	*COMP
 L	põhjakül	253	N	*COMP
 L	esiplaan	6	N	*COMP
 L	põhimäärus	8	N	
@@ -9709,7 +9709,7 @@ L	häälda	15	V
 L	tundlikkus	8	N	
 L	kontserdisaal	487	N	
 L	hävitaja	0	N	
-L	linnaasundus	656	N	PLONLY;*COMP
+L	linnaasundus	656	N	*COMP
 L	tumepruun	3	N	*COMP
 L	autonäitus	8	N	
 L	purskkaev	52	N	
@@ -9759,7 +9759,7 @@ L	hiinla	519	N
 L	hili	3254	ADJ	
 L	organiseerimi	1	N	
 L	eraldami	1	N	
-L	re	1225	N	PLONLY
+L	re	1225	N	
 L	reis	1648	N	
 L	kultuuril	3697	N	
 L	tagakiusami	1	N	
@@ -9864,7 +9864,7 @@ L	julm	804	ADJ
 L	äi	1477	N	
 L	tähis	1053	N	
 L	troopili	3292	ADJ	
-L	tunnistaja	1446	N	PLONLY
+L	tunnistaja	1446	N	
 L	voorus	798	N	
 L	linnaelanik	1712	N	*COMP
 L	standard	12	ADJ	
@@ -10003,7 +10003,7 @@ L	õhuniiskus	8	N
 L	vaarao	46	N	
 L	rok	2996	N	
 L	palvela	0	N	
-L	kättemaksukontor	223	N	PLONLY;*COMP
+L	kättemaksukontor	223	N	*COMP
 L	iid	1303	ADJ	
 L	professionaal	219	ADJ	
 L	õrn	2069	ADJ	
@@ -10301,7 +10301,7 @@ L	a	2548	N
 L	kondensaator	19	N	
 L	põletik	490	N	
 L	tabamus	4	N	
-L	doktriin	1032	N	PLONLY
+L	doktriin	1032	N	
 L	merekool	3	N	
 L	linnamuuseum	88	N	
 L	punakaspruun	3	N	
@@ -10357,7 +10357,7 @@ L	maarajoon	6	N	*COMP
 L	kuluka	56	ADJ	
 L	vastaskandidaa	125	N	
 L	sõjaväeakadeemia	0	N	
-L	konstitutsioonikoh	256	N	PLONLY;*COMP
+L	konstitutsioonikoh	256	N	*COMP
 L	asevalitseja	0	N	
 L	kultuurileh	147	N	
 L	pandeemia	0	N	
@@ -10905,7 +10905,7 @@ L	pealtnägija	0	N
 L	murdumisnäitaja	0	N	
 L	spiik	25	N	
 L	asekuninga	79	N	*COMP
-L	plaatina	233	N	PLONLY
+L	plaatina	233	N	
 L	tantsuõpetaja	7	N	*COMP
 L	skisma	9	N	
 L	ultraheli	11	N	
@@ -10979,7 +10979,7 @@ L	oikumeenili	13	ADJ
 L	koorijuhtimi	1	N	*COMP
 L	projektijuhtimi	1	N	*COMP
 L	paviljon	50	N	
-L	kompass	136	N	PLONLY
+L	kompass	136	N	
 L	terviseamet	5	N	
 L	lõunaka	57	N	*COMP
 L	kaver	5	N	
@@ -11300,7 +11300,7 @@ L	hiiglaslik	215	ADJ
 L	läänerin	69	N	*COMP
 L	sattumi	1	N	
 L	langev	346	ADJ	
-L	ülestõusmi	1290	N	PLONLY
+L	ülestõusmi	1290	N	
 L	õitseng	10	N	
 L	riigikor	573	N	
 L	üliõpilaskon	26	N	
@@ -11657,7 +11657,7 @@ L	trend	6	N
 L	panusta	15	V	
 L	kirst	45	N	
 L	psühhoanalüüs	6	N	
-L	prooton	1983	N	PLONLY
+L	prooton	1983	N	
 L	sääs	886	N	
 L	katalüsaator	2001	N	
 L	piirial	1133	N	
@@ -11692,7 +11692,7 @@ L	pil	169	N
 L	muraka	79	N	
 L	naatrium	235	N	
 L	parandus	4	N	
-L	lennuõnnetus	656	N	PLONLY
+L	lennuõnnetus	656	N	
 L	dekoratiiv	12	ADJ	
 L	maatük	1271	N	
 L	mässaja	0	N	
@@ -11706,7 +11706,7 @@ L	menuka	56	ADJ
 L	konstruktor	5	N	
 L	mikrofon	50	N	
 L	kadet	342	N	
-L	kvarts	136	N	PLONLY
+L	kvarts	136	N	
 L	meremuuseum	88	N	
 L	paavstlik	34	ADJ	
 L	han	216	N	
@@ -11761,7 +11761,7 @@ L	tsütoplasma	9	N
 L	helilooming	10	N	
 L	ringra	352	N	
 L	ringjoon	39	N	*COMP
-L	ajalooarhiiv	136	N	PLONLY;*COMP
+L	ajalooarhiiv	136	N	*COMP
 L	korrutami	1	N	
 L	varn	94	N	
 L	maailmamer	422	N	
@@ -11952,7 +11952,7 @@ L	jäätu	16	V
 L	eripedagoogika	7	N	
 L	hiljuti	387	ADJ	
 L	etenda	15	V	
-L	põleng	557	N	PLONLY
+L	põleng	557	N	
 L	kolmapäev	38	N	
 L	idapiir	3	N	
 L	näitami	1	N	
@@ -12107,7 +12107,7 @@ L	matk	1806	N
 L	linnavolinik	1915	N	
 L	veebipõhi	30	ADJ	
 L	kirjaoskus	83	N	
-L	kokaiin	136	N	PLONLY
+L	kokaiin	136	N	
 L	ulmekirjandus	4	N	
 L	ketiklass	43	N	*COMP
 L	põldver	68	N	*COMP
@@ -12142,7 +12142,7 @@ L	okupatsioonivä	63	N	*COMP
 L	portfell	3	N	
 L	termili	13	ADJ	
 L	tuumik	10	N	
-L	hobujõu	2390	N	PLONLY
+L	hobujõu	2390	N	
 L	astang	10	N	
 L	helisignaal	3	N	
 L	piirissaar	39	N	*COMP
@@ -12287,7 +12287,7 @@ L	laad	2022	N
 L	tajumi	1	N	
 L	põhjapiir	35	N	*COMP
 L	hukkumi	1	N	
-L	komee	739	N	PLONLY
+L	komee	739	N	
 L	välismaailm	94	N	
 L	taastumi	1	N	
 L	kartus	172	N	
@@ -12619,7 +12619,7 @@ L	suutmatus	4	N
 L	dielektrili	13	ADJ	
 L	finaalseeria	0	N	
 L	problemaatili	13	ADJ	
-L	maastikuarhitekt	99	N	PLONLY;*COMP
+L	maastikuarhitekt	99	N	*COMP
 L	kurisu	0	N	
 L	puudutus	4	N	
 L	teadusdirektor	5	N	*COMP
@@ -12661,7 +12661,7 @@ L	kineetili	13	ADJ
 L	kompenseeri	15	V	
 L	tsüklili	13	ADJ	
 L	ess	1008	N	
-L	homoseksuaalsus	491	N	PLONLY
+L	homoseksuaalsus	491	N	
 L	läänepiir	3	N	
 L	kubermangugümnaasium	88	N	
 L	üldistus	4	N	
@@ -13020,11 +13020,11 @@ L	nugis	20	N
 L	sõjakuberner	50	N	
 L	kiltma	81	N	
 L	tung	1073	N	
-L	teadusfilosoof	99	N	PLONLY;*COMP
+L	teadusfilosoof	99	N	*COMP
 L	rüü	46	N	
 L	turismisihtkoh	1376	N	*COMP
 L	politseiülem	24	ADJ	
-L	kress	136	N	PLONLY
+L	kress	136	N	
 L	teedeminist	41	N	*COMP
 L	energiakulu	11	N	
 L	aps	31	N	
@@ -13111,7 +13111,7 @@ L	eesko	251	N
 L	rai	2766	N	
 L	maamõõtja	0	N	
 L	ii	200	N	
-L	trammipeatus	491	N	PLONLY
+L	trammipeatus	491	N	
 L	rumal	305	ADJ	
 L	moraalifilosoofia	0	N	
 L	andmeside	301	N	*COMP
@@ -13303,7 +13303,7 @@ L	suguelund	5	N	*COMP
 L	seondumi	1	N	
 L	vaimsus	8	N	
 L	sõjasaa	2991	N	*COMP
-L	eestii	452	N	PLONLY;*COMP
+L	eestii	452	N	*COMP
 L	mägironija	0	N	
 L	teoreetik	10	N	
 L	aurulaev	94	N	
@@ -13351,7 +13351,7 @@ L	raudteesõlm	322	N	*COMP
 L	usklik	399	ADJ	
 L	ülemsugukon	141	N	*COMP
 L	kunstikoguja	0	N	
-L	rah	2630	N	PLONLY
+L	rah	2630	N	
 L	liidunõuko	57	N	*COMP
 L	kobra	9	N	
 L	ida-saksamaal	53	N	*COMP
@@ -13458,7 +13458,7 @@ L	majandusühendus	4	N
 L	kille	9	N	
 L	laktoos	3	N	
 L	maastikuarhitektuur	3	N	
-L	mangaan	136	N	PLONLY
+L	mangaan	136	N	
 L	peasissekäi	101	N	
 L	tulika	64	N	
 L	center	2242	N	*COMP
@@ -13473,7 +13473,7 @@ L	malekohtunik	22	N	*COMP
 L	inspektsioon	3	N	
 L	joomi	3171	N	
 L	kaubajaam	344	N	*COMP
-L	linnakoh	256	N	PLONLY;*COMP
+L	linnakoh	256	N	*COMP
 L	linnameeskon	82	N	*COMP
 L	kohtujurist	3	N	*COMP
 L	tumesini	30	ADJ	
@@ -13694,7 +13694,7 @@ L	tootmishoone	0	N
 L	vastureformatsioon	3	N	
 L	kalevivabrik	27	N	*COMP
 L	rataskaev	166	N	*COMP
-L	jalaväebrigaad	136	N	PLONLY;*COMP
+L	jalaväebrigaad	136	N	*COMP
 L	keskagentuur	3	N	*COMP
 L	spordiehitis	18	N	*COMP
 L	intellektuaalomand	5	N	*COMP
@@ -13843,7 +13843,7 @@ L	allegro	9	N
 L	juhtkomite	51	N	
 L	kiskja	0	N	
 L	kiskja	21	ADJ	
-L	koma	447	N	PLONLY
+L	koma	447	N	
 L	kostja	0	N	
 L	kuldmun	1126	N	
 L	kõhuvalu	11	N	
@@ -13880,7 +13880,7 @@ L	põgenikelaag	862	N
 L	ärkami	1	N	
 L	vau	46	N	
 L	majandusministeerium	88	N	
-L	küsimär	3028	N	PLONLY
+L	küsimär	3028	N	
 L	tippkeskus	8	N	
 L	saarepee	198	N	*COMP
 L	fernan	69	N	*COMP
@@ -13955,7 +13955,7 @@ L	sisetur	583	N	*COMP
 L	maineka	56	ADJ	
 L	asümmeetrili	13	ADJ	
 L	suurvõim	52	N	
-L	kõneviis	136	N	PLONLY
+L	kõneviis	136	N	
 L	spordiühing	10	N	*COMP
 L	politseipataljon	50	N	
 L	hoog	723	ADJ	
@@ -13977,7 +13977,7 @@ L	sikupill	43	N	*COMP
 L	ojaver	68	N	*COMP
 L	vabatehnikasõi	86	N	*COMP
 L	kalevlast	71	N	*COMP
-L	mant	2673	N	PLONLY
+L	mant	2673	N	
 L	sanglep	1343	N	
 L	liigirik	407	ADJ	
 L	imperaator	5	N	
@@ -14064,7 +14064,7 @@ L	kohtuvõim	52	N
 L	koostööleping	10	N	
 L	kuubik	10	N	
 L	päästeteenistus	4	N	
-L	siid	136	N	PLONLY
+L	siid	136	N	
 L	soonis	20	N	
 L	trull	3	N	
 L	töötervishoi	224	N	
@@ -14241,7 +14241,7 @@ L	ekspressionism	3	N
 L	savonlinn	192	N	*COMP
 L	polarisatsioon	3	N	
 L	kihlatu	0	N	
-L	kroom	136	N	PLONLY
+L	kroom	136	N	
 L	kuldvillak	10	N	
 L	kuu	30	ADJ	
 L	mõõtkav	249	N	
@@ -14341,7 +14341,7 @@ L	andmekandja	308	N
 L	lavakujundus	4	N	
 L	päkapik	159	N	
 L	meistritiit	61	N	
-L	teatmeteos	1918	N	PLONLY
+L	teatmeteos	1918	N	
 L	autotööstus	8	N	
 L	ministeeriumikool	3	N	
 L	tõotus	8	N	
@@ -14386,12 +14386,12 @@ L	nukufilm	3	N
 L	vahtkon	26	N	
 L	linnaja	2813	N	
 L	tisler	5	N	
-L	siluet	3595	N	PLONLY
+L	siluet	3595	N	
 L	tulemi	1	N	
 L	peaosatäitja	0	N	
 L	kuldrist	3	N	
 L	õppekeskus	17	N	*COMP
-L	linnaarhitekt	136	N	PLONLY;*COMP
+L	linnaarhitekt	136	N	*COMP
 L	abikirik	177	N	*COMP
 L	ristluslaev	59	N	
 L	sagedusriba	11	N	
@@ -14528,7 +14528,7 @@ L	suurtükitul	877	N
 L	kurvitsalis	20	N	*COMP
 L	kommertsgümnaasium	88	N	
 L	kunstiharidus	118	N	*COMP
-L	loendus	491	N	PLONLY
+L	loendus	491	N	
 L	erandjuh	1374	N	*COMP
 L	koorikloom	1504	N	*COMP
 L	eestirootsla	77	N	*COMP
@@ -14593,7 +14593,7 @@ L	väärika	64	N
 L	seitsmekord	189	N	*COMP
 L	kuldliiga	120	N	*COMP
 L	silmapaistvamaks	103	N	*COMP
-L	juubelimedal	223	N	PLONLY;*COMP
+L	juubelimedal	223	N	*COMP
 L	koduklu	129	N	*COMP
 L	rool	6	N	
 L	käivitu	16	V	
@@ -14602,7 +14602,7 @@ L	kapsa	156	N
 L	iroonia	7	N	
 L	paganlik	1104	ADJ	
 L	ilming	495	N	
-L	saa	1146	N	PLONLY
+L	saa	1146	N	
 L	lõpmatus	151	N	
 L	abivahend	5	N	
 L	patogeen	652	N	
@@ -14655,7 +14655,7 @@ L	õhtusöö	188	N
 L	sidur	19	N	
 L	menüü	78	N	
 L	meditsiiniõ	688	N	
-L	vanadeko	2568	N	PLONLY
+L	vanadeko	2568	N	
 L	rahuläbirääkimis	2653	N	PLONLY
 L	kesa	23	N	
 L	keraamili	919	ADJ	
@@ -14886,7 +14886,7 @@ L	muusikapal	1131	N
 L	soomets	135	N	
 L	väravatorn	35	N	*COMP
 L	parteili	91	ADJ	
-L	apellatsioonikoh	256	N	PLONLY;*COMP
+L	apellatsioonikoh	256	N	*COMP
 L	halastamatu	21	ADJ	
 L	kruv	1241	N	
 L	romans	1353	N	
@@ -14963,7 +14963,7 @@ L	psoriaas	3	N
 L	puidutööstus	8	N	
 L	tonni	30	ADJ	
 L	veterinaarmeditsiin	3	N	
-L	kriminaalkoh	256	N	PLONLY;*COMP
+L	kriminaalkoh	256	N	*COMP
 L	keisrivõim	265	N	*COMP
 L	dallas	703	N	*COMP
 L	tagamõis	257	N	*COMP
@@ -15051,7 +15051,7 @@ L	natüürmor	612	N
 L	lastekoor	1595	N	*COMP
 L	taaskasutus	151	N	
 L	riigiettevõt	75	N	*COMP
-L	raamatupo	1327	N	PLONLY
+L	raamatupo	1327	N	
 L	toi	46	N	
 L	autopomm	3	N	
 L	inventuur	3	N	
@@ -15062,7 +15062,7 @@ L	vormitu	21	ADJ
 L	rannikuve	1361	N	*COMP
 L	kassinurm	134	N	*COMP
 L	ilmjärv	322	N	*COMP
-L	vahekoh	256	N	PLONLY;*COMP
+L	vahekoh	256	N	*COMP
 L	mais-juuni	1095	N	*COMP
 L	eelromaan	43	N	*COMP
 L	teadusauhin	93	N	*COMP
@@ -15233,7 +15233,7 @@ L	magnetism	3	N
 L	oboe	46	N	
 L	hammustus	4	N	
 L	turse	0	N	
-L	kerjus	491	N	PLONLY
+L	kerjus	491	N	
 L	reaal	3	N	
 L	füüsikaõpetaja	7	N	*COMP
 L	elektrikitarr	3	N	
@@ -15241,7 +15241,7 @@ L	naiiv	12	ADJ
 L	esmamainimi	1	N	*COMP
 L	eripedagoog	2	N	*COMP
 L	teller	5	N	
-L	biograaf	99	N	PLONLY
+L	biograaf	99	N	
 L	loor	60	N	
 L	laulustuudio	0	N	*COMP
 L	flamingo	9	N	
@@ -15615,7 +15615,7 @@ L	anisotroopia	0	N
 L	biofüüsika	0	N	
 L	gerbera	0	N	
 L	kahjutasu	11	N	
-L	krae	1447	N	PLONLY
+L	krae	1447	N	
 L	krae	2223	ADJ	
 L	küberkaitse	0	N	
 L	lahend	80	N	
@@ -15933,7 +15933,7 @@ L	vooluring	35	N	*COMP
 L	autoritaar	12	ADJ	
 L	kordami	1	N	
 L	sisehoov	3	N	
-L	riigiarhiiv	136	N	PLONLY;*COMP
+L	riigiarhiiv	136	N	*COMP
 L	brauser	5	N	
 L	keetmi	1	N	
 L	ülanur	511	N	*COMP
@@ -16036,7 +16036,7 @@ L	linnanõunik	22	N
 L	maksuvab	451	ADJ	
 L	merineits	2886	N	
 L	pallon	5	N	
-L	reha	447	N	PLONLY
+L	reha	447	N	
 L	tallmeist	25	N	
 L	tipi	9	N	
 L	tombak	5	N	
@@ -16283,7 +16283,7 @@ L	kujundujumi	1	N
 L	emama	81	N	
 L	kaasesime	379	N	*COMP
 L	kirme	0	N	
-L	sperma	364	N	PLONLY
+L	sperma	364	N	
 L	ülevaatenäitus	108	N	*COMP
 L	põhivärvus	816	N	*COMP
 L	jõesadam	36	N	
@@ -16398,7 +16398,7 @@ L	lahingulaev	94	N
 L	keemiarelv	106	N	*COMP
 L	automaatkäigukast	3	N	
 L	austaja	0	N	
-L	koobalt	223	N	PLONLY
+L	koobalt	223	N	
 L	lahusus	4	N	
 L	pet	343	N	
 L	regat	37	N	
@@ -16608,7 +16608,7 @@ L	puulõi	216	N
 L	maakonnanõuko	57	N	*COMP
 L	kapellmeist	41	N	*COMP
 L	seitsmevõistleja	0	N	*COMP
-L	petersell	136	N	PLONLY
+L	petersell	136	N	
 L	lemm	660	N	
 L	külalislektor	5	N	
 L	võitlusgrup	230	N	*COMP
@@ -16657,7 +16657,7 @@ L	pitsa	28	N
 L	elektrivõr	361	N	
 L	inimsusvasta	3249	ADJ	
 L	paiknevat	1385	N	*COMP
-L	rehv	1032	N	PLONLY
+L	rehv	1032	N	
 L	riputa	15	V	
 L	aastasa	2515	N	
 L	hin	69	N	
@@ -16701,7 +16701,7 @@ L	voorime	90	N
 L	spordigümnaasium	88	N	
 L	energeetili	13	ADJ	
 L	tormijooks	52	N	
-L	noorkotka	531	N	PLONLY;*COMP
+L	noorkotka	531	N	*COMP
 L	rebasheinalis	20	N	*COMP
 L	arest	3	N	
 L	massiarv	31	N	
@@ -16762,7 +16762,7 @@ L	nelijärv	134	N	*COMP
 L	suur-kloost	861	N	*COMP
 L	täispikkus	17	N	*COMP
 L	rahvamuusikaansamb	61	N	*COMP
-L	rahukoh	256	N	PLONLY;*COMP
+L	rahukoh	256	N	*COMP
 L	üksiknumb	41	N	*COMP
 L	erandkor	250	N	*COMP
 L	suguhaigus	17	N	*COMP
@@ -16849,7 +16849,7 @@ L	fluor	6	N
 L	vit	320	N	
 L	sõnavõt	1387	N	
 L	otseülekan	69	N	
-L	tõekspidami	3160	N	PLONLY;*COMP
+L	tõekspidami	3160	N	*COMP
 L	mürgita	15	V	
 L	soojenda	15	V	
 L	mikroskoopili	13	ADJ	
@@ -16859,7 +16859,7 @@ L	läbivaatami	1	N
 L	tööohutus	245	N	
 L	jeen	6	N	
 L	sisestami	1	N	
-L	kontinen	3574	N	PLONLY
+L	kontinen	3574	N	
 L	koolitami	1	N	
 L	pain	2631	N	
 L	rusu	11	N	
@@ -16906,7 +16906,7 @@ L	ah	2339	ADJ
 L	olümpiastaadion	128	N	
 L	läänekonverents	43	N	*COMP
 L	impressionism	3	N	
-L	kriips	1885	N	PLONLY
+L	kriips	1885	N	
 L	maailmamajandus	118	N	*COMP
 L	tervishoiuasutus	18	N	*COMP
 L	kaneel	3	N	
@@ -17166,7 +17166,7 @@ L	tribüün	3	N
 L	maakitsus	8	N	
 L	ebaregulaar	12	ADJ	
 L	remiks	3	N	
-L	huviorbii	739	N	PLONLY;*COMP
+L	huviorbii	739	N	*COMP
 L	keldrikorrus	48	N	*COMP
 L	sok	227	N	
 L	tähtedevaheli	599	ADJ	
@@ -17183,7 +17183,7 @@ L	malevõistlus	480	N	*COMP
 L	digitaalsignaal	3	N	
 L	kahtlustus	4	N	
 L	kontinentaal	12	ADJ	
-L	arseen	136	N	PLONLY
+L	arseen	136	N	
 L	interpretatsioon	3	N	
 L	reetur	5	N	
 L	gladiaator	5	N	
@@ -17197,8 +17197,8 @@ L	dinaar	3	N
 L	feodalism	3	N	
 L	fööniks	5	N	
 L	ha	510	N	
-L	liir	136	N	PLONLY
-L	menstruatsioon	136	N	PLONLY
+L	liir	136	N	
+L	menstruatsioon	136	N	
 L	morfiin	3	N	
 L	optimism	3	N	
 L	ordurii	54	N	
@@ -17537,7 +17537,7 @@ L	kuu	144	N
 L	klassijuhataja	7	N	
 L	riskant	176	ADJ	
 L	jõeäär	522	ADJ	
-L	grusiin	1853	N	PLONLY
+L	grusiin	1853	N	
 L	katkestami	1	N	
 L	lisasead	84	N	*COMP
 L	amiin	3	N	
@@ -17822,7 +17822,7 @@ L	oopus	8	N
 L	asendusreaktsioon	2	N	
 L	koolitulistami	1	N	
 L	seaduspär	272	N	
-L	kunde	364	N	PLONLY
+L	kunde	364	N	
 L	bioeetika	0	N	
 L	blond	60	N	
 L	blond	2160	ADJ	
@@ -17879,7 +17879,7 @@ L	teatridirektor	5	N	*COMP
 L	elektrotehnikateadla	143	N	*COMP
 L	maaeluminist	154	N	*COMP
 L	saalist	180	N	*COMP
-L	lennuettevõtja	233	N	PLONLY;*COMP
+L	lennuettevõtja	233	N	*COMP
 L	leskkuninganna	28	N	*COMP
 L	sobolev	36	N	*COMP
 L	tervisekassa	9	N	*COMP
@@ -17954,7 +17954,7 @@ L	märgistami	1	N
 L	sirgjooneli	13	ADJ	
 L	koondisemäng	45	N	*COMP
 L	jalgrattasõi	614	N	
-L	nanomeet	694	N	PLONLY;*COMP
+L	nanomeet	694	N	*COMP
 L	lähtepunkt	2	N	
 L	esikaa	388	N	
 L	tantsimi	1	N	
@@ -17973,7 +17973,7 @@ L	fosforii	125	N
 L	radiaator	5	N	
 L	ühiskonnakorraldus	4	N	*COMP
 L	läbikäimi	44	N	
-L	keskarhiiv	136	N	PLONLY;*COMP
+L	keskarhiiv	136	N	*COMP
 L	muda	30	ADJ	
 L	karjakasvatus	83	N	
 L	viimistlus	4	N	
@@ -18046,7 +18046,7 @@ L	pikisuun	274	N	*COMP
 L	uus-sadam	324	N	*COMP
 L	lauljakarjäär	35	N	*COMP
 L	chapell	104	N	*COMP
-L	isopre	1225	N	PLONLY;*COMP
+L	isopre	1225	N	*COMP
 L	eelistami	1	N	
 L	muutkon	26	N	
 L	teguviis	3	N	
@@ -18185,7 +18185,7 @@ L	kaplinn	344	N	*COMP
 L	aurumasin	36	N	
 L	veelah	690	N	*COMP
 L	hirvepar	58	N	*COMP
-L	patrioo	437	N	PLONLY
+L	patrioo	437	N	
 L	võistlusklass	6	N	*COMP
 L	karjatami	1	N	
 L	tunnetuslik	326	ADJ	
@@ -18237,7 +18237,7 @@ L	artrii	14	N
 L	jup	3389	N	
 L	lihakombinaa	14	N	
 L	omalaad	12	ADJ	
-L	imaam	136	N	PLONLY
+L	imaam	136	N	
 L	muu	3587	N	
 L	arhitektuurikonkurs	296	N	*COMP
 L	ratsamonumen	40	N	*COMP
@@ -18409,7 +18409,7 @@ L	kunstiselts	43	N	*COMP
 L	kultuuromavalitsus	4	N	*COMP
 L	sotsiaalkomisjon	50	N	*COMP
 L	liikmemaks	966	N	*COMP
-L	põhjakotka	531	N	PLONLY;*COMP
+L	põhjakotka	531	N	*COMP
 L	meditsiiniteenistus	4	N	*COMP
 L	luurevalitsus	18	N	*COMP
 L	kuresaar	213	N	*COMP
@@ -18439,7 +18439,7 @@ L	sard	3	N
 L	pihtimus	4	N	
 L	hoonekompleks	3	N	*COMP
 L	kloostrikompleks	3	N	*COMP
-L	rahvakoh	256	N	PLONLY;*COMP
+L	rahvakoh	256	N	*COMP
 L	riigivar	272	N	
 L	järeldoktor	5	N	
 L	lõputseremoonia	0	N	
@@ -18597,7 +18597,7 @@ L	kontrollitav	450	N	*COMP
 L	kõrgpunkt	3	N	
 L	liigirikkus	8	N	
 L	närvikiu	2502	N	
-L	spiraal	136	N	PLONLY
+L	spiraal	136	N	
 L	kogukondlik	34	ADJ	
 L	õppelaev	49	N	*COMP
 L	maksumäär	67	N	
@@ -18661,7 +18661,7 @@ L	erioma	30	ADJ
 L	seadusloome	0	N	
 L	onkoloog	2	N	
 L	tähistaja	0	N	
-L	am	2353	N	PLONLY
+L	am	2353	N	
 L	ajukasvaja	32	N	
 L	ajukasvaja	21	ADJ	
 L	dingo	9	N	
@@ -18739,7 +18739,7 @@ L	moldovla	72	N
 L	valitsusväli	30	ADJ	
 L	ammu	3271	ADJ	
 L	dinosaurus	17	N	
-L	tel	3035	N	PLONLY
+L	tel	3035	N	
 L	riitus	172	N	
 L	meisterlik	34	ADJ	
 L	metallili	13	ADJ	
@@ -18752,7 +18752,7 @@ L	naftasaadus	268	N	*COMP
 L	väikerii	54	N	
 L	tänavanim	155	N	*COMP
 L	lek	3085	V	
-L	motet	3594	N	PLONLY
+L	motet	3594	N	
 L	juhtnöör	71	N	*COMP
 L	ülevaatus	8	N	
 L	komplekteerimi	1	N	
@@ -18840,7 +18840,7 @@ L	terroriohv	41	N	*COMP
 L	tsiviilseadustik	22	N	*COMP
 L	silver	68	N	*COMP
 L	kahekau	602	N	*COMP
-L	üldmäärus	491	N	PLONLY;*COMP
+L	üldmäärus	491	N	*COMP
 L	liikumispuu	175	N	*COMP
 L	toom-kuninga	3467	N	*COMP
 L	põllumajandustehnikum	50	N	*COMP
@@ -18908,7 +18908,7 @@ L	horoskoo	150	N
 L	kuumalaine	0	N	
 L	viiulikontser	40	N	*COMP
 L	linnusekrahv	6	N	*COMP
-L	erootika	233	N	PLONLY
+L	erootika	233	N	
 L	armaada	9	N	
 L	armul	158	N	
 L	autondus	4	N	
@@ -18962,7 +18962,7 @@ L	tuumafüüsik	643	N	*COMP
 L	ust-l	619	N	*COMP
 L	läbirändaja	32	N	*COMP
 L	alternatiivraha	23	N	*COMP
-L	õigusvõime	233	N	PLONLY;*COMP
+L	õigusvõime	233	N	*COMP
 L	fotogalerii	78	N	*COMP
 L	noorteliiga	120	N	*COMP
 L	kaitsenõuko	57	N	*COMP
@@ -19034,7 +19034,7 @@ L	k	3688	V
 L	väljavaa	96	N	
 L	dendrii	14	N	
 L	käsikirjali	13	ADJ	
-L	põll	2020	N	PLONLY
+L	põll	2020	N	
 L	kindlaksmäärami	1	N	*COMP
 L	vastuhääl	39	N	*COMP
 L	ajakirjandusvabadus	4	N	
@@ -19063,7 +19063,7 @@ L	tööstuskool	3	N
 L	kaubarong	6	N	*COMP
 L	näitejuhtimi	1	N	*COMP
 L	kohmaka	56	ADJ	
-L	mät	1141	N	PLONLY
+L	mät	1141	N	
 L	piirpin	93	N	
 L	vaimuhaigla	0	N	
 L	esinevat	438	N	*COMP
@@ -19271,7 +19271,7 @@ L	arengupartei	78	N	*COMP
 L	mõistetele	9	N	*COMP
 L	uudelep	337	N	*COMP
 L	vesilin	453	N	*COMP
-L	usutunnistaja	233	N	PLONLY;*COMP
+L	usutunnistaja	233	N	*COMP
 L	kokassaar	126	N	*COMP
 L	loodusreservaa	14	N	*COMP
 L	sulling	31	N	*COMP
@@ -19345,7 +19345,7 @@ L	automar	54	N
 L	ebamõistlik	34	ADJ	
 L	ionosfäär	170	N	PLONLY
 L	konjunktsioon	3	N	
-L	molübdeen	136	N	PLONLY
+L	molübdeen	136	N	
 L	pärisel	42	N	
 L	vastupanuvõime	0	N	
 L	näidissovhoos	3	N	*COMP
@@ -19387,7 +19387,7 @@ L	telliselööv	2	N
 L	järellii	96	N	
 L	kehakuju	11	N	
 L	käsundusohvitser	33	N	
-L	kaljukotka	531	N	PLONLY
+L	kaljukotka	531	N	
 L	mõra	11	N	
 L	materjaliteadla	143	N	*COMP
 L	agrokeemia	0	N	
@@ -19590,7 +19590,7 @@ L	majandusuuring	10	N	*COMP
 L	toom-kool	43	N	*COMP
 L	kaubandusettevõt	75	N	*COMP
 L	islamiorganisatsioon	35	N	*COMP
-L	lõim	1981	N	PLONLY
+L	lõim	1981	N	
 L	termomeet	25	N	
 L	fagot	342	N	
 L	meediakajastus	4	N	
@@ -19613,7 +19613,7 @@ L	veetav	29	N	*COMP
 L	koosseisuli	13	ADJ	
 L	tegevuspai	168	N	
 L	raskuskes	260	N	*COMP
-L	minaret	3593	N	PLONLY
+L	minaret	3593	N	
 L	usurpaator	5	N	
 L	inert	12	ADJ	
 L	kirikla	0	N	
@@ -19630,7 +19630,7 @@ L	assembler	5	N
 L	jõelaev	59	N	
 L	supelran	93	N	
 L	absoluutväärtus	8	N	*COMP
-L	reaktsioonivõime	233	N	PLONLY;*COMP
+L	reaktsioonivõime	233	N	*COMP
 L	asendumi	1	N	
 L	hundinui	1781	N	
 L	magistran	14	N	
@@ -19720,7 +19720,7 @@ L	puuluu	924	N	*COMP
 L	tammesal	42	N	*COMP
 L	alamringkon	26	N	*COMP
 L	nelipüh	270	N	*COMP
-L	videoarhiiv	99	N	PLONLY;*COMP
+L	videoarhiiv	99	N	*COMP
 L	arvutimaailm	103	N	*COMP
 L	kuuluvan	29	N	*COMP
 L	paunaste	32	N	*COMP
@@ -19775,7 +19775,7 @@ L	väärtushinnang	27	N
 L	ärrita	15	V	
 L	istandus	493	N	
 L	manööv	25	N	
-L	salat	663	N	PLONLY
+L	salat	663	N	
 L	uim	65	N	
 L	puna	23	N	
 L	kordus	268	N	
@@ -19847,7 +19847,7 @@ L	joonestami	1	N
 L	manuaalkäigukast	2	N	
 L	psühhedeel	12	ADJ	
 L	metallurg	3	N	
-L	täk	3014	N	PLONLY
+L	täk	3014	N	
 L	mööbliese	73	N	
 L	tõukami	1	N	
 L	peptiidside	121	N	*COMP
@@ -19877,7 +19877,7 @@ L	disjunktsioon	3	N
 L	dokumendihaldus	8	N	
 L	e-õp	167	N	
 L	infootsing	10	N	
-L	ligniin	136	N	PLONLY
+L	ligniin	136	N	
 L	lihaka	56	ADJ	
 L	linavabrik	10	N	
 L	magnetosfäär	3	N	
@@ -19922,7 +19922,7 @@ L	looderin	69	N	*COMP
 L	elektrivarustus	4	N	*COMP
 L	masinkood	43	N	*COMP
 L	puhkeolek	10	N	*COMP
-L	islamikoh	3709	N	PLONLY;*COMP
+L	islamikoh	3709	N	*COMP
 L	infotur	200	N	*COMP
 L	kriminaalsar	107	N	*COMP
 L	sügishooa	354	N	*COMP
@@ -19939,7 +19939,7 @@ L	jõhvika	64	N
 L	muretu	21	ADJ	
 L	sama	30	ADJ	
 L	usujuh	37	N	
-L	üldkoh	256	N	PLONLY;*COMP
+L	üldkoh	256	N	*COMP
 L	koiot	37	N	
 L	halvustav	29	N	*COMP
 L	regressioon	3	N	
@@ -20095,7 +20095,7 @@ L	regilaul	52	N
 L	istutami	1	N	
 L	maapõu	1980	N	
 L	matkaja	401	N	
-L	diagonaal	136	N	PLONLY
+L	diagonaal	136	N	
 L	ebaharilik	34	ADJ	
 L	kan	69	N	
 L	lubami	1	N	
@@ -20142,7 +20142,7 @@ L	käsitletav	29	N	*COMP
 L	hiiessaar	213	N	*COMP
 L	suur-määr	964	N	*COMP
 L	kirjasüsteem	35	N	*COMP
-L	sõjakoh	256	N	PLONLY;*COMP
+L	sõjakoh	256	N	*COMP
 L	novembrirevolutsioon	35	N	*COMP
 L	turkme	231	N	*COMP
 L	lähiaasta	1429	N	*COMP
@@ -20161,14 +20161,14 @@ L	lopsaka	56	ADJ
 L	sõpruskon	26	N	
 L	uudsus	8	N	
 L	pöialpois	3445	N	
-L	sinep	223	N	PLONLY
+L	sinep	223	N	
 L	veekeskus	8	N	
 L	vigursuusatami	1	N	
 L	vihmasa	849	N	
 L	nekroos	3	N	
 L	seljauim	285	N	
 L	helitu	21	ADJ	
-L	mut	1390	N	PLONLY
+L	mut	1390	N	
 L	moll	104	N	
 L	naisterahva	156	N	
 L	sfinks	2	N	
@@ -20270,7 +20270,7 @@ L	profülaktika	7	N
 L	papagoi	78	N	
 L	kük	424	N	
 L	nokkloom	1454	N	
-L	talgu	842	N	PLONLY
+L	talgu	842	N	
 L	tünn	6	N	
 L	tobi	23	N	
 L	ventilaator	5	N	
@@ -20303,7 +20303,7 @@ L	tõsielusar	130	N
 L	aineli	13	ADJ	
 L	eksponeerimi	1	N	
 L	linnavaa	96	N	
-L	pingviin	99	N	PLONLY
+L	pingviin	99	N	
 L	vir	3068	ADJ	
 L	tõmbami	1	N	
 L	äravõtmi	1	N	*COMP
@@ -20366,10 +20366,10 @@ L	kihili	13	ADJ
 L	skanner	5	N	
 L	mängur	664	N	
 L	roosia	578	N	
-L	tegumo	1327	N	PLONLY
+L	tegumo	1327	N	
 L	triller	5	N	
 L	mäemassiiv	2	N	
-L	ostujõu	2501	N	PLONLY
+L	ostujõu	2501	N	
 L	pikemaajali	13	ADJ	
 L	alajaam	94	N	
 L	algtekst	3	N	
@@ -20416,7 +20416,7 @@ L	liivimaalast	71	N	*COMP
 L	keskjuhatus	4	N	*COMP
 L	igapäev	106	N	*COMP
 L	verevool	166	N	*COMP
-L	topelttagajär	2772	N	PLONLY;*COMP
+L	topelttagajär	2772	N	*COMP
 L	viisistanu	11	N	*COMP
 L	uuetur	583	N	*COMP
 L	uus-jaan	43	N	*COMP
@@ -20700,7 +20700,7 @@ L	murene	15	V
 L	ortodoks	12	ADJ	
 L	perenim	195	N	
 L	seadistami	1	N	
-L	vallakoh	256	N	PLONLY;*COMP
+L	vallakoh	256	N	*COMP
 L	ülisuur	1101	ADJ	
 L	vähkkasvaja	623	N	*COMP
 L	kaitsetorn	35	N	*COMP
@@ -20712,7 +20712,7 @@ L	muundumi	1	N
 L	päevakiv	182	N	
 L	käevõr	191	N	
 L	militaar	12	ADJ	
-L	suveniir	1842	N	PLONLY
+L	suveniir	1842	N	
 L	teenindussektor	19	N	*COMP
 L	katki	91	ADJ	
 L	liikumapanev	24	ADJ	
@@ -20801,7 +20801,7 @@ L	otse-eet	25	N	*COMP
 L	despootkonn	106	N	*COMP
 L	keelutsoon	35	N	*COMP
 L	kurvitslast	71	N	*COMP
-L	meeskoh	256	N	PLONLY;*COMP
+L	meeskoh	256	N	*COMP
 L	kiudpilv	65	N	*COMP
 L	militaarsõiduk	19	N	*COMP
 L	kujundusgraafik	10	N	*COMP
@@ -20971,7 +20971,7 @@ L	skalaarkorrutis	4	N	*COMP
 L	fotoajakirjanik	164	N	*COMP
 L	maramure	120	N	*COMP
 L	hõbemär	196	N	*COMP
-L	majandusküberneetika	233	N	PLONLY;*COMP
+L	majandusküberneetika	233	N	*COMP
 L	klintaine	7	N	*COMP
 L	gailtal	293	N	*COMP
 L	karistusmakse	0	N	*COMP
@@ -20991,7 +20991,7 @@ L	aara	28	N
 L	dokumentaal	12	ADJ	
 L	innovaatili	13	ADJ	
 L	trükkplaa	14	N	
-L	süüdla	1290	N	PLONLY
+L	süüdla	1290	N	
 L	erisugu	30	ADJ	
 L	meediaväljaan	1289	N	*COMP
 L	küpsis	20	N	
@@ -21197,7 +21197,7 @@ L	lae	1222	N
 L	mund	41	N	
 L	tablet	949	N	
 L	tööala	30	ADJ	
-L	pur	3029	N	PLONLY
+L	pur	3029	N	
 L	stereotüü	3354	N	
 L	energiatase	73	N	
 L	välispin	207	N	*COMP
@@ -21454,7 +21454,7 @@ L	arhimandrii	14	N
 L	sissejuhatav	24	ADJ	
 L	tänavavõr	101	N	
 L	kirikuval	202	N	*COMP
-L	dofään	99	N	PLONLY
+L	dofään	99	N	
 L	andante	9	N	
 L	antiikfilosoofia	0	N	
 L	arvutusmatemaatika	0	N	
@@ -22105,7 +22105,7 @@ L	sonn	104	N
 L	tundmaõppimi	1	N	
 L	valmistoo	149	N	*COMP
 L	müratase	73	N	
-L	ümbrik	1905	N	PLONLY
+L	ümbrik	1905	N	
 L	ärevushäire	7	N	*COMP
 L	akuut	12	ADJ	
 L	arenguprogramm	3	N	
@@ -22143,7 +22143,7 @@ L	raskesuurtükivä	194	N	*COMP
 L	erruminek	10	N	*COMP
 L	väljalaskmi	44	N	*COMP
 L	mererannik	27	N	*COMP
-L	kreisikoh	256	N	PLONLY;*COMP
+L	kreisikoh	256	N	*COMP
 L	valimisvoor	166	N	*COMP
 L	trame	1361	N	*COMP
 L	arvamusl	139	N	*COMP
@@ -22314,7 +22314,7 @@ L	andmestruktuur	2	N
 L	biokütus	20	N	
 L	kopsuhaigus	8	N	
 L	kääritami	1	N	
-L	andesiid	136	N	PLONLY;*COMP
+L	andesiid	136	N	*COMP
 L	suurlinnapiirkon	82	N	*COMP
 L	vaenupool	259	N	*COMP
 L	kvalifikatsioonivõi	533	N	*COMP
@@ -22360,7 +22360,7 @@ L	sissesõi	614	N
 L	teatami	1	N	
 L	õpikeskkon	26	N	
 L	üldpõhimõt	75	N	*COMP
-L	läänefassaad	136	N	PLONLY;*COMP
+L	läänefassaad	136	N	*COMP
 L	nutisead	84	N	*COMP
 L	eeltö	95	N	
 L	hunnik	10	N	
@@ -22412,7 +22412,7 @@ L	punahirv	109	N
 L	raps	3	N	
 L	saksofonist	2	N	
 L	salakaubave	505	N	
-L	seleen	136	N	PLONLY
+L	seleen	136	N	
 L	simuleerimi	1	N	
 L	tagantvaa	96	N	
 L	tem	3356	N	
@@ -22560,8 +22560,8 @@ L	sihili	13	ADJ
 L	ülevaatlik	34	ADJ	
 L	nimetatav	29	N	*COMP
 L	kirjastus-ühisus	4	N	*COMP
-L	kiosk	223	N	PLONLY
-L	safiir	99	N	PLONLY
+L	kiosk	223	N	
+L	safiir	99	N	
 L	abstsess	2	N	
 L	agrotehnika	0	N	
 L	arvamusliid	25	N	
@@ -22709,7 +22709,7 @@ L	tellisgootika	0	N	*COMP
 L	missioonipreemia	0	N	*COMP
 L	tunnustuspreemia	0	N	*COMP
 L	atraktiivsemaks	103	N	*COMP
-L	vandekoh	620	N	PLONLY;*COMP
+L	vandekoh	620	N	*COMP
 L	kuivnõel	632	N	*COMP
 L	padjaklu	129	N	*COMP
 L	braslav	29	N	*COMP
@@ -22822,7 +22822,7 @@ L	juhatami	1	N
 L	süstematiseerimi	1	N	
 L	rahvusrekord	303	N	*COMP
 L	tervisekahjustus	4	N	
-L	ülikon	2465	N	PLONLY
+L	ülikon	2465	N	
 L	idasein	266	N	*COMP
 L	suusata	15	V	
 L	keskinstituu	198	N	*COMP
@@ -22848,7 +22848,7 @@ L	seedehäire	7	N	*COMP
 L	laevandusettevõt	75	N	*COMP
 L	kalibreerimi	1	N	
 L	kiiritus	4	N	
-L	pürii	739	N	PLONLY
+L	pürii	739	N	
 L	biolagunev	24	ADJ	
 L	kaaluka	56	ADJ	
 L	sündinu	0	N	
@@ -23107,8 +23107,8 @@ L	päikesekell	38	N	*COMP
 L	vastuluurevalitsus	18	N	*COMP
 L	suusapiirkon	82	N	*COMP
 L	lapsnäitleja	7	N	*COMP
-L	härrasme	2718	N	PLONLY
-L	küpress	99	N	PLONLY
+L	härrasme	2718	N	
+L	küpress	99	N	
 L	aeronautika	0	N	
 L	ahenemi	1	N	
 L	apaatia	0	N	
@@ -23354,7 +23354,7 @@ L	silmahaigus	17	N	*COMP
 L	kahjustumi	1	N	
 L	gaasifaas	2	N	*COMP
 L	dendriitrak	100	N	*COMP
-L	esifassaad	136	N	PLONLY;*COMP
+L	esifassaad	136	N	*COMP
 L	arstlik	34	ADJ	
 L	vih	343	N	
 L	üllata	15	V	
@@ -23670,7 +23670,7 @@ L	galaktikaparv	285	N
 L	kinnitumi	1	N	
 L	lahustumi	1	N	
 L	teedrajav	24	ADJ	
-L	bandii	437	N	PLONLY
+L	bandii	437	N	
 L	ühtekuuluvus	4	N	*COMP
 L	panek	10	N	
 L	tootmismah	255	N	
@@ -23693,7 +23693,7 @@ L	õhuhapnik	783	N	*COMP
 L	arhitektuuriteaduskon	26	N	*COMP
 L	haagis	20	N	
 L	veerem	5	N	
-L	millisekund	223	N	PLONLY;*COMP
+L	millisekund	223	N	*COMP
 L	tootmisvahend	19	N	*COMP
 L	ringrajasõi	86	N	*COMP
 L	aktsiakapital	33	N	
@@ -23704,7 +23704,7 @@ L	kultuurikat	693	N	*COMP
 L	lumelau	2452	N	*COMP
 L	filmikool	43	N	*COMP
 L	happesus	4	N	
-L	helilaad	136	N	PLONLY
+L	helilaad	136	N	
 L	keevitami	1	N	
 L	suvepäev	67	N	
 L	linnapiirkon	1153	N	*COMP
@@ -23854,12 +23854,12 @@ L	füüsikateaduskon	26	N	*COMP
 L	kodanikupal	1268	N	*COMP
 L	väravatevah	313	N	*COMP
 L	sprindisõi	86	N	*COMP
-L	kuldraama	1448	N	PLONLY;*COMP
+L	kuldraama	1448	N	*COMP
 L	lisaenergia	7	N	*COMP
 L	esitul	357	N	*COMP
 L	universaalker	275	N	*COMP
 L	metsateenija	0	N	*COMP
-L	kaspa	2332	N	PLONLY;*COMP
+L	kaspa	2332	N	*COMP
 L	tugikiirte	51	N	*COMP
 L	regionaalosakon	26	N	*COMP
 L	rahvusmõt	854	N	*COMP
@@ -23913,7 +23913,7 @@ L	jätkväljaan	69	N
 L	paekal	592	N	
 L	suverään	3	N	
 L	valents	3	N	
-L	suurtükiväebrigaad	136	N	PLONLY;*COMP
+L	suurtükiväebrigaad	136	N	*COMP
 L	trip	131	N	
 L	jet	615	N	
 L	katik	10	N	
@@ -23931,7 +23931,7 @@ L	eelvä	194	N
 L	kloriid	3	N	
 L	nimivõimsus	8	N	
 L	pilvisus	4	N	
-L	valgepea-merikotka	531	N	PLONLY
+L	valgepea-merikotka	531	N	
 L	õmblemi	1	N	
 L	voogedastus	4	N	*COMP
 L	ülemdiakon	5	N	*COMP
@@ -24166,7 +24166,7 @@ L	ühekrooni	62	N	*COMP
 L	rongisõi	941	N	*COMP
 L	kiiratav	29	N	*COMP
 L	operatsioonvõimend	80	N	*COMP
-L	tankibrigaad	99	N	PLONLY;*COMP
+L	tankibrigaad	99	N	*COMP
 L	tatralist	180	N	*COMP
 L	koolitants	302	N	*COMP
 L	filiaalimaks	103	N	*COMP
@@ -24206,7 +24206,7 @@ L	vainokiv	105	N	*COMP
 L	allper	153	N	*COMP
 L	vetelpääste	0	N	*COMP
 L	masking	116	N	*COMP
-L	seisundimäärus	491	N	PLONLY;*COMP
+L	seisundimäärus	491	N	*COMP
 L	kasutusjuhend	5	N	*COMP
 L	hypertranspor	254	N	*COMP
 L	peateadur	5	N	*COMP
@@ -24240,7 +24240,7 @@ L	ülbe	2220	ADJ
 L	sufiks	5	N	
 L	külmkap	230	N	
 L	kasin	174	ADJ	
-L	sigaret	2016	N	PLONLY
+L	sigaret	2016	N	
 L	talveun	2874	N	
 L	fenool	3	N	
 L	morfeem	3	N	
@@ -24597,7 +24597,7 @@ L	hittsing	61	N	*COMP
 L	fotovõistlus	17	N	*COMP
 L	majandusnõunik	22	N	*COMP
 L	raviarst	6	N	*COMP
-L	koristaja	233	N	PLONLY
+L	koristaja	233	N	
 L	abiprokurör	33	N	
 L	aed	539	N	
 L	aerjalalis	288	N	
@@ -24652,7 +24652,7 @@ L	kortermeist	25	N
 L	kreemja	56	ADJ	
 L	kuldrubla	304	N	
 L	kurekell	67	N	
-L	kusejuha	447	N	PLONLY
+L	kusejuha	447	N	
 L	käputäi	434	N	
 L	kümnik	22	N	
 L	laevaühendus	4	N	
@@ -24798,7 +24798,7 @@ L	arhiivikoopia	0	N	*COMP
 L	revidentmetsaülem	36	N	*COMP
 L	langebraun	59	N	*COMP
 L	välihaubits	36	N	*COMP
-L	ujukoma	447	N	PLONLY;*COMP
+L	ujukoma	447	N	*COMP
 L	murusal	42	N	*COMP
 L	animastuudio	0	N	*COMP
 L	panthers	461	N	*COMP
@@ -24823,7 +24823,7 @@ L	turismileh	279	N	*COMP
 L	eksporttapamaj	92	N	*COMP
 L	käsipalliklu	129	N	*COMP
 L	bluusilaulja	7	N	*COMP
-L	õigusfilosoof	99	N	PLONLY;*COMP
+L	õigusfilosoof	99	N	*COMP
 L	saksakulm	302	N	*COMP
 L	ooperilavastaja	7	N	*COMP
 L	originaalversioon	2	N	*COMP
@@ -24874,7 +24874,7 @@ L	magusta	16	V
 L	mehi	220	ADJ	
 L	tihke	113	ADJ	
 L	samet	19	N	
-L	jõehobu	1111	N	PLONLY
+L	jõehobu	1111	N	
 L	kauboi	78	N	
 L	pigi	23	N	
 L	rula	2214	N	
@@ -25468,7 +25468,7 @@ L	kolmekau	602	N	*COMP
 L	farmaatsiatööstus	17	N	*COMP
 L	algver	68	N	*COMP
 L	lähivõitlus	17	N	*COMP
-L	linnusekoh	256	N	PLONLY;*COMP
+L	linnusekoh	256	N	*COMP
 L	kunsthall	71	N	*COMP
 L	kergejõustikutreening	10	N	*COMP
 L	asepresidendikandidaa	14	N	*COMP
@@ -25514,7 +25514,7 @@ L	halduskolleegium	88	N	*COMP
 L	oissaar	213	N	*COMP
 L	vaiver	68	N	*COMP
 L	välisturist	6	N	*COMP
-L	vabadusmedal	223	N	PLONLY;*COMP
+L	vabadusmedal	223	N	*COMP
 L	raamatukaubandus	118	N	*COMP
 L	märgistav	29	N	*COMP
 L	liigitatav	29	N	*COMP
@@ -25604,7 +25604,7 @@ L	satanism	2	N
 L	suktsessioon	2	N	
 L	veebikeskkon	26	N	
 L	vesp	2706	N	
-L	merejalaväebrigaad	99	N	PLONLY;*COMP
+L	merejalaväebrigaad	99	N	*COMP
 L	ametisolev	36	N	*COMP
 L	filharmooniaorkest	41	N	*COMP
 L	vasaklii	86	N	*COMP
@@ -25663,7 +25663,7 @@ L	redutseerumi	1	N
 L	ringkäi	101	N	
 L	õlak	10	N	
 L	standardiorganisatsioon	6	N	*COMP
-L	suura	364	N	PLONLY
+L	suura	364	N	
 L	adresseerimi	1	N	
 L	aie	0	N	
 L	akrobaatika	0	N	
@@ -25904,7 +25904,7 @@ L	meelekindlus	108	N	*COMP
 L	kiirgusvoo	866	N	*COMP
 L	juhtimisteadla	143	N	*COMP
 L	vernalis	20	N	*COMP
-L	eristusvõime	233	N	PLONLY;*COMP
+L	eristusvõime	233	N	*COMP
 L	sommer	276	N	*COMP
 L	tuulmets	116	N	*COMP
 L	ristimets	116	N	*COMP
@@ -26120,7 +26120,7 @@ L	õnnetusjuhtum	5	N	*COMP
 L	viibivat	536	N	*COMP
 L	telekommunikatsiooniettevõt	75	N	*COMP
 L	ristisõdala	1	N	*COMP
-L	idatii	452	N	PLONLY;*COMP
+L	idatii	452	N	*COMP
 L	püsirepertuaar	3	N	*COMP
 L	puupuhkpill	2	N	*COMP
 L	tuuleturbiin	2	N	
@@ -26331,7 +26331,7 @@ L	siseturvalisus	236	N	*COMP
 L	kurnataks	104	N	*COMP
 L	vangistanu	11	N	*COMP
 L	üleminut	19	N	*COMP
-L	sillakoh	256	N	PLONLY;*COMP
+L	sillakoh	256	N	*COMP
 L	rakendusliides	20	N	*COMP
 L	õigusruum	6	N	*COMP
 L	maanoor	39	N	*COMP
@@ -26426,7 +26426,7 @@ L	suitsusaun	59	N
 L	ühiskondlik-poliitili	13	ADJ	
 L	aatomnumb	154	N	*COMP
 L	esitusviis	6	N	*COMP
-L	orjapidami	910	N	PLONLY;*COMP
+L	orjapidami	910	N	*COMP
 L	jõeran	207	N	*COMP
 L	suurkhaan	2	N	*COMP
 L	ligimesearmastus	4	N	
@@ -26689,7 +26689,7 @@ L	personaalnimestik	22	N	*COMP
 L	koduhiir	1610	N	*COMP
 L	sõjaväejuh	190	N	*COMP
 L	abistav	29	N	*COMP
-L	võitlusvõime	233	N	PLONLY;*COMP
+L	võitlusvõime	233	N	*COMP
 L	ainehul	1263	N	*COMP
 L	üldkirurgia	0	N	*COMP
 L	rheinmetall	53	N	*COMP
@@ -26860,7 +26860,7 @@ L	hulgipöördus	8	N	*COMP
 L	materjalitehnika	0	N	*COMP
 L	jaagosil	310	N	*COMP
 L	tulbimaania	0	N	*COMP
-L	tegevusvõime	233	N	PLONLY;*COMP
+L	tegevusvõime	233	N	*COMP
 L	venna	3429	N	*RARE
 L	esseist	2	N	*RARE
 L	kilbis	20	N	*RARE
@@ -26920,7 +26920,7 @@ L	fagotsütoos	3	N
 L	jaaniö	95	N	
 L	kinnistami	1	N	
 L	kohtuväli	30	ADJ	
-L	kärn	1813	N	PLONLY
+L	kärn	1813	N	
 L	laineal	74	N	
 L	linnavärav	36	N	
 L	lõiv	52	N	
@@ -27076,7 +27076,7 @@ L	postimuuseum	111	N	*COMP
 L	klaverimuusika	7	N	*COMP
 L	antiikmütoloogia	32	N	*COMP
 L	üliõpilasteat	41	N	*COMP
-L	spinat	223	N	PLONLY
+L	spinat	223	N	
 L	teadja	113	ADJ	
 L	ajaraamat	10	N	
 L	allikakriitika	0	N	
@@ -27330,7 +27330,7 @@ L	rühmateooria	7	N
 L	ülalõualu	391	N	
 L	hobuserau	273	N	
 L	juhil	743	N	
-L	laatsaret	2032	N	PLONLY
+L	laatsaret	2032	N	
 L	sigita	16	V	
 L	euroopium	89	N	
 L	adjektiiv	6	N	
@@ -27635,7 +27635,7 @@ L	saksa-juu	40	N	*COMP
 L	võrguliiklus	8	N	*COMP
 L	psühholoogiaosakon	26	N	*COMP
 L	rannave	3473	N	*COMP
-L	usudoktriin	99	N	PLONLY;*COMP
+L	usudoktriin	99	N	*COMP
 L	eelisjärjekor	312	N	*COMP
 L	koolila	529	N	*COMP
 L	talvekorter	19	N	*COMP
@@ -27711,14 +27711,14 @@ L	alusmüür	6	N	*COMP
 L	silikaatbetoon	6	N	*COMP
 L	asunikekoloonia	7	N	*COMP
 L	tehnikaosakon	26	N	*COMP
-L	tänumedal	223	N	PLONLY;*COMP
+L	tänumedal	223	N	*COMP
 L	tagasimaksmi	1	N	*COMP
 L	toestav	29	N	*COMP
 L	liiman	14	N	*COMP
 L	tadvaris	20	N	*COMP
 L	ehitusmalev	47	N	*COMP
 L	raudbetoonkonstruktsioon	2	N	*COMP
-L	rakenduskõrgharidus	1108	N	PLONLY;*COMP
+L	rakenduskõrgharidus	1108	N	*COMP
 L	vikaarpiiskopkon	26	N	*COMP
 L	maomahl	49	N	*COMP
 L	lennundustegela	72	N	*COMP
@@ -27732,7 +27732,7 @@ L	tiivasoon	39	N	*COMP
 L	aju-uuring	10	N	*COMP
 L	nanoskaala	9	N	*COMP
 L	meistrivõistlus	984	N	*COMP
-L	jaoskonnakoh	620	N	PLONLY;*COMP
+L	jaoskonnakoh	620	N	*COMP
 L	metsalii	58	N	*COMP
 L	vabapääs	84	N	*COMP
 L	sporditunnustus	4	N	*COMP
@@ -27764,7 +27764,7 @@ L	kampal	74	N	*COMP
 L	haldusleping	27	N	*COMP
 L	hüdrasiin	2	N	*COMP
 L	alampiir	2	N	
-L	maapähk	2682	N	PLONLY
+L	maapähk	2682	N	
 L	nukuvalitsus	4	N	
 L	pürolüüs	2	N	
 L	tsaarivalitsus	4	N	
@@ -27834,7 +27834,7 @@ L	krüsanteem	6	N
 L	mõõdistami	1	N	
 L	skemaatili	13	ADJ	
 L	taskukoha	30	ADJ	
-L	sarm	99	N	PLONLY
+L	sarm	99	N	
 L	ahvileivapu	70	N	
 L	ainekav	249	N	
 L	ajujah	37	N	
@@ -28109,11 +28109,11 @@ L	soomusristleja	0	N	*COMP
 L	loengukonspekt	2	N	*COMP
 L	kitarrimängija	0	N	*COMP
 L	kirjandusteoreetik	10	N	*COMP
-L	kütibrigaad	99	N	PLONLY;*COMP
+L	kütibrigaad	99	N	*COMP
 L	kindluskirik	27	N	*COMP
 L	veepuhastus	4	N	*COMP
 L	teadusorganisaator	5	N	*COMP
-L	poliitikafilosoof	99	N	PLONLY;*COMP
+L	poliitikafilosoof	99	N	*COMP
 L	harting	31	N	*COMP
 L	ehituspataljon	33	N	*COMP
 L	liikumisviis	6	N	*COMP
@@ -28128,7 +28128,7 @@ L	rattist	142	N	*COMP
 L	eeslinnastumi	1	N	*COMP
 L	tuletõrjemuuseum	111	N	*COMP
 L	meerus	260	N	*COMP
-L	loodusfilosoof	99	N	PLONLY;*COMP
+L	loodusfilosoof	99	N	*COMP
 L	aktiivseim	2	N	*COMP
 L	hiidlinnastu	0	N	*COMP
 L	klindilah	124	N	*COMP
@@ -28182,7 +28182,7 @@ L	pressisõ	682	N	*COMP
 L	pronksbüst	2	N	*COMP
 L	küberkaitsekoostö	541	N	*COMP
 L	kergejõustikuklu	129	N	*COMP
-L	raemedal	223	N	PLONLY;*COMP
+L	raemedal	223	N	*COMP
 L	sadamaraudte	123	N	*COMP
 L	ideoloogiasekretär	127	N	*COMP
 L	kergejõustikuhall	281	N	*COMP
@@ -28205,7 +28205,7 @@ L	kodutuvi	23	N	*COMP
 L	koduelektroonika	0	N	*COMP
 L	lilleväl	76	N	*COMP
 L	soasep	209	N	*COMP
-L	õppimisvõime	233	N	PLONLY;*COMP
+L	õppimisvõime	233	N	*COMP
 L	gripipandeemia	0	N	*COMP
 L	joonsal	42	N	*COMP
 L	klassitsismiajastu	0	N	*COMP
@@ -28345,7 +28345,7 @@ L	usuliikumi	1	N
 L	põhiühik	27	N	*COMP
 L	antiikmaailm	49	N	*COMP
 L	vastass	139	N	*COMP
-L	kattetii	452	N	PLONLY;*COMP
+L	kattetii	452	N	*COMP
 L	teadusühing	10	N	*COMP
 L	finantsasutus	18	N	*COMP
 L	suguhormoon	2	N	*COMP
@@ -28554,7 +28554,7 @@ L	zululan	14	N	*COMP
 L	vilpul	892	N	*COMP
 L	nägemishäire	7	N	*COMP
 L	räsifunktsioon	6	N	*COMP
-L	kapsiid	99	N	PLONLY;*COMP
+L	kapsiid	99	N	*COMP
 L	haridusamet	19	N	*COMP
 L	kuumuskil	144	N	*COMP
 L	acir	316	N	*COMP
@@ -28578,7 +28578,7 @@ L	pärlimõis	234	N	*COMP
 L	metsamõis	234	N	*COMP
 L	makseteenus	17	N	*COMP
 L	puhaspuistu	0	N	*COMP
-L	nimetalgu	842	N	PLONLY;*COMP
+L	nimetalgu	842	N	*COMP
 L	haridusorganisatsioon	6	N	*COMP
 L	paiskuva	11	N	*COMP
 L	skolastik	100	N	*COMP
@@ -28621,7 +28621,7 @@ L	seehul	218	N	*COMP
 L	kolmask	6	N	*COMP
 L	rändrahva	156	N	*COMP
 L	rahanappus	8	N	*COMP
-L	digiarhiiv	99	N	PLONLY;*COMP
+L	digiarhiiv	99	N	*COMP
 L	telefonivõr	241	N	*COMP
 L	eelleping	27	N	*COMP
 L	surmapäev	38	N	*COMP
@@ -28693,7 +28693,7 @@ L	pikapäev	38	N	*COMP
 L	kivistik	100	N	*COMP
 L	vaimuteadus	17	N	*COMP
 L	mõisteajal	139	N	*COMP
-L	pealtii	452	N	PLONLY;*COMP
+L	pealtii	452	N	*COMP
 L	lõunaobservatoorium	111	N	*COMP
 L	planeerimisosakon	26	N	*COMP
 L	lennuroo	187	N	*COMP
@@ -28779,9 +28779,9 @@ L	jalgpallikool	6	N	*COMP
 L	õppelennuk	19	N	*COMP
 L	ujumisklu	129	N	*COMP
 L	metaanalüüs	6	N	*COMP
-L	apatii	437	N	PLONLY
-L	malahhii	437	N	PLONLY
-L	kiir	2495	N	PLONLY
+L	apatii	437	N	
+L	malahhii	437	N	
+L	kiir	2495	N	
 L	agoraa	46	N	
 L	ahjusu	958	N	
 L	ajataju	247	N	
@@ -28844,7 +28844,7 @@ L	kindlameel	12	ADJ
 L	koeraham	386	N	
 L	kokkupandav	24	ADJ	
 L	koonusja	56	ADJ	
-L	koo	3581	N	PLONLY
+L	koo	3581	N	
 L	kopsusamblik	22	N	
 L	krep	131	N	
 L	ksenofoobia	178	N	
@@ -29088,7 +29088,7 @@ L	riitsaar	6	N	*COMP
 L	veermets	38	N	*COMP
 L	kulasal	42	N	*COMP
 L	sundling	31	N	*COMP
-L	markkrahvinna	627	N	PLONLY;*COMP
+L	markkrahvinna	627	N	*COMP
 L	aastatoodang	10	N	*COMP
 L	teadustegela	72	N	*COMP
 L	nõmmist	142	N	*COMP
@@ -29128,7 +29128,7 @@ L	jäänukmõis	234	N	*COMP
 L	veebisisu	23	N	*COMP
 L	geotehnika	0	N	*COMP
 L	süüteokatse	7	N	*COMP
-L	maakaitsebrigaad	99	N	PLONLY;*COMP
+L	maakaitsebrigaad	99	N	*COMP
 L	pilootlaine	7	N	*COMP
 L	kontingentset	119	N	*COMP
 L	esseekogumik	22	N	*COMP
@@ -29178,7 +29178,7 @@ L	agrotehnikateadla	77	N	*COMP
 L	riigireetur	5	N	*COMP
 L	rahvanõuko	57	N	*COMP
 L	suusakahevõistleja	0	N	*COMP
-L	ajaloofilosoof	99	N	PLONLY;*COMP
+L	ajaloofilosoof	99	N	*COMP
 L	telefonside	121	N	*COMP
 L	kaitsekih	37	N	*COMP
 L	prikas	277	N	*COMP
@@ -29196,7 +29196,7 @@ L	laupäevaleh	147	N	*COMP
 L	politseileh	124	N	*COMP
 L	üliinime	72	N	*COMP
 L	haraldssoni	11	N	*COMP
-L	lõunafassaad	99	N	PLONLY;*COMP
+L	lõunafassaad	99	N	*COMP
 L	eeljooksud-finaal	2	N	*COMP
 L	klientrakendus	4	N	*COMP
 L	tuusula	23	N	*COMP
@@ -29242,7 +29242,7 @@ L	ehitusminist	41	N	*COMP
 L	värviraamat	27	N	*COMP
 L	kultuurikoostö	541	N	*COMP
 L	dhammapa	1177	N	*COMP
-L	ratsaväebrigaad	99	N	PLONLY;*COMP
+L	ratsaväebrigaad	99	N	*COMP
 L	kultuuritehas	48	N	*COMP
 L	portselanimaalija	0	N	*COMP
 L	roostal	169	N	*COMP
@@ -29510,7 +29510,7 @@ L	humoraal	12	ADJ
 L	laululin	186	N	
 L	loodusloomuuseum	111	N	*COMP
 L	põõsarin	69	N	*COMP
-L	hoki	364	N	PLONLY
+L	hoki	364	N	
 L	ahjukül	315	N	
 L	altarisein	214	N	
 L	alusheli	11	N	
@@ -29739,7 +29739,7 @@ L	intronei	224	N	*COMP
 L	õunaviks	2	N	*COMP
 L	kirjastusosakon	26	N	*COMP
 L	kaitsekäi	241	N	*COMP
-L	gaasikonstan	946	N	PLONLY;*COMP
+L	gaasikonstan	946	N	*COMP
 L	hüdrogeoloog	133	N	*COMP
 L	avasal	42	N	*COMP
 L	püssirohukeld	41	N	*COMP
@@ -29763,7 +29763,7 @@ L	koostööfilm	6	N	*COMP
 L	tubakavabrik	27	N	*COMP
 L	matkasportla	44	N	*COMP
 L	muusikalinäitleja	7	N	*COMP
-L	kihelkonnakoh	620	N	PLONLY;*COMP
+L	kihelkonnakoh	620	N	*COMP
 L	hallikassini	204	N	*COMP
 L	külaplats	6	N	*COMP
 L	postiaurik	27	N	*COMP
@@ -29926,7 +29926,7 @@ L	presumptsioon	2	N
 L	prominent	12	ADJ	
 L	puursüdamik	22	N	
 L	raamistus	4	N	
-L	radoon	99	N	PLONLY
+L	radoon	99	N	
 L	rän	1170	N	
 L	salaküt	37	N	
 L	seemnis	8	N	
@@ -30031,7 +30031,7 @@ L	jalaväelas	100	N	*COMP
 L	joonistuskool	6	N	*COMP
 L	lahutusmeetod	5	N	*COMP
 L	violan	14	N	*COMP
-L	mõttetalgu	842	N	PLONLY;*COMP
+L	mõttetalgu	842	N	*COMP
 L	pudelikael	299	N	*COMP
 L	enesetäiendami	1	N	*COMP
 L	põhjarahva	156	N	*COMP
@@ -30126,7 +30126,7 @@ L	hariduslii	86	N	*COMP
 L	gammar	191	N	*COMP
 L	rakenduskunstnik	87	N	*COMP
 L	kõrvalehoidmi	1	N	*COMP
-L	laskurbrigaad	99	N	PLONLY;*COMP
+L	laskurbrigaad	99	N	*COMP
 L	ülemkih	37	N	*COMP
 L	maismaataim	65	N	*COMP
 L	majandusinstituu	40	N	*COMP
@@ -30349,10 +30349,10 @@ L	varjutus	4	N
 L	majanduslii	86	N	*COMP
 L	vaherahuleping	27	N	*COMP
 L	kogumikplaa	40	N	*COMP
-L	tap	3386	N	PLONLY
+L	tap	3386	N	
 L	halii	232	N	PLONLY
-L	jaspis	1050	N	PLONLY
-L	serpentiin	99	N	PLONLY
+L	jaspis	1050	N	
+L	serpentiin	99	N	
 L	adraraha	11	N	
 L	adventism	2	N	
 L	ainukord	12	ADJ	
@@ -30693,7 +30693,7 @@ L	tamleh	124	N	*COMP
 L	klaasimuuseum	111	N	*COMP
 L	ratasaurik	27	N	*COMP
 L	maaligalerii	78	N	*COMP
-L	kiiruskonstan	946	N	PLONLY;*COMP
+L	kiiruskonstan	946	N	*COMP
 L	meediatähelepanu	644	N	*COMP
 L	arendusprorektor	5	N	*COMP
 L	maadlusklu	129	N	*COMP
@@ -30735,7 +30735,7 @@ L	kivinugis	20	N	*COMP
 L	regalis	20	N	*COMP
 L	undulatus	18	N	*COMP
 L	teatriatelje	51	N	*COMP
-L	kaubakontor	223	N	PLONLY;*COMP
+L	kaubakontor	223	N	*COMP
 L	kallemets	38	N	*COMP
 L	kaaliumpäevakiv	182	N	*COMP
 L	tankikonstruktor	5	N	*COMP
@@ -31007,7 +31007,7 @@ L	lühendami	1	N
 L	ühendvä	63	N	*COMP
 L	valentselektron	33	N	*COMP
 L	ususõ	287	N	*COMP
-L	metsapõleng	557	N	PLONLY;*COMP
+L	metsapõleng	557	N	*COMP
 L	poksikohtunik	22	N	*COMP
 L	laagerkastell	2	N	*COMP
 L	võimekama	23	N	*COMP
@@ -31040,7 +31040,7 @@ L	lepitami	1	N
 L	vaesla	472	N	
 L	rahvusvärv	323	N	*COMP
 L	uurimisretk	300	N	*COMP
-L	konserv	99	N	PLONLY;*COMP
+L	konserv	99	N	*COMP
 L	jõesuu	855	N	*COMP
 L	relvaüksus	8	N	*COMP
 L	koosviibimi	911	N	*COMP
@@ -31178,7 +31178,7 @@ L	uriinieritus	4	N	*COMP
 L	biorelv	38	N	*COMP
 L	naisteühendus	18	N	*COMP
 L	sõjasula	909	N	*COMP
-L	kuldsaa	1146	N	PLONLY;*COMP
+L	kuldsaa	1146	N	*COMP
 L	viigimäng	45	N	*COMP
 L	philolaos	20	N	*COMP
 L	võistluspäev	38	N	*COMP
@@ -31508,7 +31508,7 @@ L	mälurak	100	N	*COMP
 L	andmeteadus	17	N	*COMP
 L	protsessikaev	45	N	*COMP
 L	ankee	14	N	
-L	jalalaba	447	N	PLONLY
+L	jalalaba	447	N	
 L	käändelõp	338	N	
 L	majakavah	37	N	
 L	muusikalavastus	371	N	
@@ -31545,7 +31545,7 @@ L	äratami	1	N
 L	kiigemä	63	N	*COMP
 L	kindluslinn	49	N	*COMP
 L	suurklu	129	N	*COMP
-L	hoonetii	452	N	PLONLY;*COMP
+L	hoonetii	452	N	*COMP
 L	idapataljon	33	N	*COMP
 L	piirivalveteenistus	4	N	*COMP
 L	tööstusministeerium	111	N	*COMP
@@ -32110,12 +32110,12 @@ L	põhjasil	202	N	*COMP
 L	ringside	121	N	*COMP
 L	päästeauto	28	N	*COMP
 L	tehnikamagist	25	N	*COMP
-L	ihavõime	233	N	PLONLY;*COMP
+L	ihavõime	233	N	*COMP
 L	võimendustegur	5	N	*COMP
 L	rahvaauhin	93	N	*COMP
 L	peasil	384	N	*COMP
 L	rannikupatarei	46	N	*COMP
-L	dissotsiatsioonikonstan	946	N	PLONLY;*COMP
+L	dissotsiatsioonikonstan	946	N	*COMP
 L	ebaselgus	17	N	*COMP
 L	kartvel	1238	N	*COMP
 L	maailmanõuko	57	N	*COMP
@@ -32215,7 +32215,7 @@ L	mudilaste	32	N	*COMP
 L	naisansamb	61	N	*COMP
 L	lastekirjanduspreemia	0	N	*COMP
 L	tiigikonn	38	N	*COMP
-L	antiikfilosoof	99	N	PLONLY;*COMP
+L	antiikfilosoof	99	N	*COMP
 L	saaring	6	N	*COMP
 L	jaanikiv	105	N	*COMP
 L	kasarmuhoone	7	N	*COMP
@@ -32291,10 +32291,10 @@ L	laagrijaoskon	26	N	*COMP
 L	päraparlamen	40	N	*COMP
 L	pallasfoto	28	N	*COMP
 L	olemusfoto	28	N	*COMP
-L	rajoonikoh	620	N	PLONLY;*COMP
+L	rajoonikoh	620	N	*COMP
 L	idaringte	123	N	*COMP
 L	reinkrahvkon	26	N	*COMP
-L	inosperma	364	N	PLONLY;*COMP
+L	inosperma	364	N	*COMP
 L	rühmalii	58	N	*COMP
 L	koormusjaotur	5	N	*COMP
 L	loome	7	N	*RARE
@@ -32345,7 +32345,7 @@ L	tootmisettevõt	75	N	*COMP
 L	ujumisvõistlus	634	N	*COMP
 L	pindalaühik	27	N	*COMP
 L	neeruhaigus	17	N	*COMP
-L	põhjatii	452	N	PLONLY;*COMP
+L	põhjatii	452	N	*COMP
 L	telereklaam	323	N	*COMP
 L	elujär	253	N	*COMP
 L	aktiivtsent	25	N	*COMP
@@ -32412,7 +32412,7 @@ L	liivsavimulla	9	N	*COMP
 L	rahvusköö	58	N	*COMP
 L	lutter	348	N	*COMP
 L	dubleer	6	N	*COMP
-L	kaaresekund	223	N	PLONLY;*COMP
+L	kaaresekund	223	N	*COMP
 L	põllumajandustootja	542	N	*COMP
 L	jumalarii	58	N	*COMP
 L	toimetulemi	1	N	*COMP
@@ -32590,8 +32590,8 @@ L	sõnumisaladus	18	N	*COMP
 L	mäluasutus	18	N	*COMP
 L	arendusprotsess	2	N	*COMP
 L	keskperiood	2	N	*COMP
-L	perimeet	694	N	PLONLY;*COMP
-L	tuletõrjebrigaad	99	N	PLONLY;*COMP
+L	perimeet	694	N	*COMP
+L	tuletõrjebrigaad	99	N	*COMP
 L	eraldusriba	23	N	*COMP
 L	elektroonikateadla	77	N	*COMP
 L	meistrisar	107	N	*COMP
@@ -32871,7 +32871,7 @@ L	eristipendium	128	N	*COMP
 L	saadavaks	59	N	*COMP
 L	jutukogumik	22	N	*COMP
 L	taastulek	27	N	*COMP
-L	südamekirurg	99	N	PLONLY;*COMP
+L	südamekirurg	99	N	*COMP
 L	tööealise	73	N	*COMP
 L	vagunitehas	48	N	*COMP
 L	hiievesk	162	N	*COMP
@@ -32920,7 +32920,7 @@ L	vallimäe-mar	58	N	*COMP
 L	tähetolm	45	N	*COMP
 L	evelin	29	N	*COMP
 L	õlivabrik	27	N	*COMP
-L	kiirabibrigaad	99	N	PLONLY;*COMP
+L	kiirabibrigaad	99	N	*COMP
 L	kasvulav	29	N	*COMP
 L	pullisaar	39	N	*COMP
 L	ringvall	6	N	*COMP
@@ -32934,7 +32934,7 @@ L	revolutsiooniarme	123	N	*COMP
 L	ässtrompetist	2	N	*COMP
 L	salakuulaja	0	N	*COMP
 L	sambomaadleja	0	N	*COMP
-L	perlmut	1390	N	PLONLY;*COMP
+L	perlmut	1390	N	*COMP
 L	vägivallalaine	7	N	*COMP
 L	nuttall	65	N	*COMP
 L	ruusalep	209	N	*COMP
@@ -33066,7 +33066,7 @@ L	tsiviilarhitektuur	2	N	*COMP
 L	maailmaliiga	120	N	*COMP
 L	projektikava	369	N	*COMP
 L	ikooninur	218	N	*COMP
-L	ründebrigaad	99	N	PLONLY;*COMP
+L	ründebrigaad	99	N	*COMP
 L	osakonnakeskus	17	N	*COMP
 L	rgalest	67	N	*COMP
 L	ennstal	293	N	*COMP
@@ -33156,8 +33156,8 @@ L	otspunkt	6	N	*COMP
 L	nullimäng	45	N	*COMP
 L	sadamatehas	48	N	*COMP
 L	nanotraa	40	N	*COMP
-L	salaühing	557	N	PLONLY
-L	sandaal	99	N	PLONLY
+L	salaühing	557	N	
+L	sandaal	99	N	
 L	alajahtumi	1	N	
 L	annak	10	N	
 L	arvusüsteem	2	N	
@@ -33191,7 +33191,7 @@ L	üleajateenija	0	N
 L	peenenda	317	V	
 L	säutsu	317	V	
 L	energiaressurs	296	N	*COMP
-L	maastikupõleng	557	N	PLONLY;*COMP
+L	maastikupõleng	557	N	*COMP
 L	hundiseadus	17	N	*COMP
 L	lindaliin	6	N	*COMP
 L	materialis	20	N	*COMP
@@ -33219,7 +33219,7 @@ L	sotsiaalkindlustussüsteem	6	N	*COMP
 L	eeriksaar	39	N	*COMP
 L	jaanimõis	234	N	*COMP
 L	kivitamm	300	N	*COMP
-L	mustmät	1141	N	PLONLY;*COMP
+L	mustmät	1141	N	*COMP
 L	pariver	114	N	*COMP
 L	päriver	114	N	*COMP
 L	roosisaar	39	N	*COMP
@@ -33417,7 +33417,7 @@ L	taskuhäälingusaa	149	N	*COMP
 L	munitsipaalmoodustis	4	N	*COMP
 L	väinalinn	49	N	*COMP
 L	vanapar	58	N	*COMP
-L	kattevõime	233	N	PLONLY;*COMP
+L	kattevõime	233	N	*COMP
 L	salm-salm	554	N	*COMP
 L	laentüv	1233	N	*COMP
 L	koopaorav	47	N	*COMP
@@ -33461,7 +33461,7 @@ L	kahuritul	357	N	*COMP
 L	sortimen	232	N	PLONLY;*COMP
 L	söögipul	226	N	*COMP
 L	täidetav	29	N	*COMP
-L	keelefilosoof	99	N	PLONLY;*COMP
+L	keelefilosoof	99	N	*COMP
 L	kultuuriinime	72	N	*COMP
 L	geoloogiateenistus	4	N	*COMP
 L	tüvipüramiid	2	N	*COMP
@@ -33490,7 +33490,7 @@ L	kalatoo	149	N	*COMP
 L	finantsettevõt	75	N	*COMP
 L	mõjujõu	238	N	*COMP
 L	tüliküsimus	18	N	*COMP
-L	mikrosekund	223	N	PLONLY;*COMP
+L	mikrosekund	223	N	*COMP
 L	segaasustus	4	N	*COMP
 L	reisivagun	19	N	*COMP
 L	langustrend	6	N	*COMP
@@ -33553,7 +33553,7 @@ L	võistlustul	2827	N	*COMP
 L	tarkvararaamistik	22	N	*COMP
 L	pfaltskrahvkonn	38	N	*COMP
 L	takamats	31	N	*COMP
-L	kvartsiid	99	N	PLONLY;*COMP
+L	kvartsiid	99	N	*COMP
 L	misjonijaam	49	N	*COMP
 L	valgekaar	40	N	*COMP
 L	üldskoor	2	N	*COMP
@@ -33624,7 +33624,7 @@ L	kutseoskus	17	N	*COMP
 L	kaklast	6	N	*COMP
 L	digirii	58	N	*COMP
 L	allaandmi	1	N	*COMP
-L	läänetii	452	N	PLONLY;*COMP
+L	läänetii	452	N	*COMP
 L	pangalii	86	N	*COMP
 L	tavamoraal	2	N	*COMP
 L	vahter	348	N	*COMP
@@ -33748,7 +33748,7 @@ L	majandusvalitsus	18	N	*COMP
 L	linnamaj	122	N	*COMP
 L	kinnisvaraarendus	4	N	*COMP
 L	heteroseksuaalsus	280	N	PLONLY
-L	veinikeld	694	N	PLONLY
+L	veinikeld	694	N	
 L	abisõn	309	N	
 L	aegumatu	21	ADJ	
 L	aherainemä	194	N	
@@ -34601,7 +34601,7 @@ L	roosimöld	41	N	*COMP
 L	kinnipüüdmi	1	N	*COMP
 L	vastakad	5	N	*COMP
 L	aasamets	38	N	*COMP
-L	maakrahvinna	627	N	PLONLY;*COMP
+L	maakrahvinna	627	N	*COMP
 L	superpositsiooniprintsii	144	N	*COMP
 L	madukael	299	N	*COMP
 L	esindavale	28	N	*COMP
@@ -34763,10 +34763,10 @@ L	tekiila	120	N
 L	rööp	176	ADJ	
 L	hädasignaal	6	N	
 L	mikrolaineah	873	N	
-L	söögilau	2461	N	PLONLY
+L	söögilau	2461	N	
 L	rai	2364	N	
 L	bakalaureuseast	142	N	*COMP
-L	hüvitus	656	N	PLONLY
+L	hüvitus	656	N	
 L	anamnees	2	N	
 L	bituumen	5	N	
 L	filmikaamera	0	N	
@@ -34970,7 +34970,7 @@ L	mahuprotsen	146	N	*COMP
 L	valitsusagentuur	2	N	*COMP
 L	sisemembraan	2	N	*COMP
 L	ristsuun	274	N	*COMP
-L	veebiarhiiv	99	N	PLONLY;*COMP
+L	veebiarhiiv	99	N	*COMP
 L	kunstiala	62	N	*COMP
 L	tükkhaa	408	N	*COMP
 L	tõestusmaterjal	33	N	*COMP
@@ -35004,7 +35004,7 @@ L	puhkekompleks	2	N	*COMP
 L	kaasomand	5	N	*COMP
 L	kõrvalliin	6	N	*COMP
 L	veeputuka	1356	N	*COMP
-L	talupidami	910	N	PLONLY;*COMP
+L	talupidami	910	N	*COMP
 L	kätteandmi	1	N	*COMP
 L	teadusnõuko	251	N	*COMP
 L	maltoos	2	N	*COMP
@@ -35102,7 +35102,7 @@ L	määruskaebus	8	N	*COMP
 L	klikipealkir	76	N	*COMP
 L	väikeklass	6	N	*COMP
 L	sulasool	38	N	*COMP
-L	sül	437	N	PLONLY
+L	sül	437	N	
 L	ahjuluu	2462	N	
 L	ajakonstan	14	N	
 L	ajakuluka	56	ADJ	
@@ -35486,7 +35486,7 @@ L	koolileh	124	N	*COMP
 L	jänes-kap	230	N	*COMP
 L	kaljuveer	39	N	*COMP
 L	vananurm	65	N	*COMP
-L	kubermanguarhitekt	99	N	PLONLY;*COMP
+L	kubermanguarhitekt	99	N	*COMP
 L	lepasal	42	N	*COMP
 L	keitele	9	N	*COMP
 L	loodavale	28	N	*COMP
@@ -35576,7 +35576,7 @@ L	duchen	318	N	*COMP
 L	ditmar	76	N	*COMP
 L	sünteesitav	29	N	*COMP
 L	harpede	28	N	*COMP
-L	wappenkunde	364	N	PLONLY;*COMP
+L	wappenkunde	364	N	*COMP
 L	mudeliseeria	0	N	*COMP
 L	tehnoloogiajuh	85	N	*COMP
 L	koduteat	41	N	*COMP
@@ -35605,7 +35605,7 @@ L	suurmets	38	N	*COMP
 L	rosenitele	9	N	*COMP
 L	lillekäp	209	N	*COMP
 L	logistilist	2	N	*COMP
-L	sõjaväekoh	620	N	PLONLY;*COMP
+L	sõjaväekoh	620	N	*COMP
 L	kinnisvaraärime	90	N	*COMP
 L	vallareformist	2	N	*COMP
 L	rosental	293	N	*COMP
@@ -35688,7 +35688,7 @@ L	silmakirjalik	307	ADJ
 L	lühinägelik	1085	ADJ	
 L	kiila	608	ADJ	
 L	kõ	2380	N	
-L	hermafrodii	437	N	PLONLY
+L	hermafrodii	437	N	
 L	brünet	3627	ADJ	
 L	brünet	85	N	
 L	kida	11	N	
@@ -35731,13 +35731,13 @@ L	adru	28	N
 L	ihar	174	ADJ	
 L	maskuliin	176	ADJ	
 L	lapsik	1089	ADJ	
-L	märgend	223	N	PLONLY
-L	sohila	3407	N	PLONLY
-L	korund	99	N	PLONLY
+L	märgend	223	N	
+L	sohila	3407	N	
+L	korund	99	N	
 L	sisseütlev	346	ADJ	
 L	küünarnuk	97	N	
 L	libekal	74	N	
-L	lörts	99	N	PLONLY
+L	lörts	99	N	
 L	lörts	31	N	
 L	lörts	193	ADJ	
 L	mustlui	2933	N	PLONLY
@@ -35766,9 +35766,9 @@ L	onomatopöa	78	N
 L	libedik	1697	N	
 L	tobe	306	ADJ	
 L	ööliblika	3416	N	PLONLY
-L	kiisu	364	N	PLONLY
+L	kiisu	364	N	
 L	lantaan	170	N	PLONLY
-L	suuseks	99	N	PLONLY
+L	suuseks	99	N	
 L	galenii	232	N	PLONLY
 L	substantiiv	2	N	
 L	tobe	282	N	
@@ -35820,13 +35820,13 @@ L	triikrau	273	N
 L	sünnipäevap	2912	N	
 L	rüsa	23	N	
 L	või	853	N	
-L	miniseelik	557	N	PLONLY
-L	äk	2614	N	PLONLY
+L	miniseelik	557	N	
+L	äk	2614	N	
 L	ilmaütlev	346	ADJ	
 L	kaasaütlev	346	ADJ	
 L	logitsism	170	N	PLONLY
 L	seesütlev	346	ADJ	
-L	turvaseks	99	N	PLONLY
+L	turvaseks	99	N	
 L	allergilisem	201	ADJ	
 L	ilmaütlev	36	N	
 L	kaasaütlev	36	N	
@@ -35892,19 +35892,19 @@ L	var	408	N
 L	joonlau	273	N	
 L	mastir	2902	N	
 L	oh	2844	N	
-L	kompvek	2026	N	PLONLY
+L	kompvek	2026	N	
 L	leh	2938	N	
 L	rasvaimu	1116	N	
 L	kruustang	1249	N	PLONLY
 L	peie	1172	N	PLONLY
 L	õdus	1100	ADJ	
 L	aseksuaalsus	280	N	PLONLY
-L	karter	223	N	PLONLY
-L	käsnkõrvits	1775	N	PLONLY
+L	karter	223	N	
+L	käsnkõrvits	1775	N	
 L	väet	2890	ADJ	
-L	amiid	99	N	PLONLY
+L	amiid	99	N	
 L	rämps	1420	ADJ	
-L	vapiti	364	N	PLONLY
+L	vapiti	364	N	
 L	ahtam	201	ADJ	
 L	eht	672	ADJ	
 L	klaustrofoobia	0	N	
@@ -35915,7 +35915,7 @@ L	tuhande	362	ADJ
 L	tuhande	435	NUM	
 L	väet	162	N	
 L	ät	85	N	
-L	ät	3592	N	PLONLY
+L	ät	3592	N	
 L	munaham	430	N	*COMP
 L	vahejahut	80	N	*COMP
 L	kerja	110	V	
@@ -36029,9 +36029,9 @@ L	kasula	529	N
 L	tänavala	529	N	
 L	nokkloomi	336	N	*COMP
 L	hau	898	V	
-L	kohor	437	N	PLONLY
-L	krüolii	437	N	PLONLY
-L	semikoolon	223	N	PLONLY
+L	kohor	437	N	
+L	krüolii	437	N	
+L	semikoolon	223	N	
 L	alaltütlev	346	ADJ	
 L	alaleütlev	1413	ADJ	
 L	alaltütlev	36	N	
@@ -36106,7 +36106,7 @@ L	sünnitushaigla	7	N
 L	tulekustut	162	N	
 L	värdja	79	N	
 L	tegevusnim	155	N	
-L	ülekäigura	2526	N	PLONLY
+L	ülekäigura	2526	N	
 L	mesitar	242	N	
 L	vananaistesuv	155	N	
 L	vigle	28	N	
@@ -36114,12 +36114,12 @@ L	laudlin	29	N
 L	vasikalih	2261	N	
 L	ke	610	N	
 L	alusteadmi	77	N	*COMP
-L	möir	2613	N	PLONLY
+L	möir	2613	N	
 L	seladon	442	N	PLONLY
-L	sugutäk	3011	N	PLONLY
+L	sugutäk	3011	N	
 L	sõge	306	ADJ	
-L	monarhism	99	N	PLONLY
-L	seinakell	1816	N	PLONLY
+L	monarhism	99	N	
+L	seinakell	1816	N	
 L	jobi	670	N	PLONLY
 L	jobi	23	N	
 L	kaelaside	73	N	
@@ -36199,7 +36199,7 @@ L	tööriistariba	23	N
 L	ariaanlus	444	N	
 L	kuprii	232	N	PLONLY
 L	rooja	220	ADJ	
-L	veriapelsin	1825	N	PLONLY
+L	veriapelsin	1825	N	
 L	juhtkoer	1501	N	
 L	juhtkoer	2156	ADJ	
 L	lõdvem	201	ADJ	
@@ -36357,11 +36357,11 @@ L	hämu	23	N
 L	kih	100	N	
 L	tai	2744	N	
 L	süga	15	V	
-L	küberseks	99	N	PLONLY
+L	küberseks	99	N	
 L	pentagoon	170	N	PLONLY
-L	siuts	1047	N	PLONLY
-L	süüme	233	N	PLONLY
-L	tsitrusvil	2881	N	PLONLY
+L	siuts	1047	N	
+L	süüme	233	N	
+L	tsitrusvil	2881	N	
 L	tüma	2184	ADJ	
 L	hasar	14	N	
 L	hõbekuus	464	N	
@@ -36500,10 +36500,10 @@ L	maia	3468	N
 L	maia	3470	ADJ	
 L	jäl	3078	ADJ	
 L	lüsergiinh	2322	N	PLONLY
-L	puhastusvahend	223	N	PLONLY
+L	puhastusvahend	223	N	
 L	animatroonika	206	N	PLONLY
 L	sürjektsioon	170	N	PLONLY
-L	tantsusamm	1047	N	PLONLY
+L	tantsusamm	1047	N	
 L	tsee	543	N	PLONLY
 L	tsiibethüään	170	N	PLONLY
 L	aamissepess	31	N	*COMP
@@ -36986,7 +36986,7 @@ L	puks	2	N
 L	pääsu	9	N	
 L	raal	53	N	
 L	raki	9	N	
-L	rasu	447	N	PLONLY
+L	rasu	447	N	
 L	riive	0	N	
 L	roo	46	N	
 L	rumba	9	N	

@@ -4772,7 +4772,7 @@ L		3882	PRO
 L	j	4174	N	
 L	j	4179	ADJ	
 L	lehe	3741	V	
-L	két	1648	N	PLONLY
+L	két	1648	N	
 L	lett	565	V	
 L	lett	2672	ADJ	*RARE
 L	lett	986	N	*RARE
@@ -4926,7 +4926,7 @@ L	alá	2	N
 L	alá	2791	PRO	
 L	közötti	13	ADJ	
 L	mód	38	N	
-L	vissz	2994	N	PLONLY
+L	vissz	2994	N	
 L	ország	734	N	
 L	lán	28	N	
 L	fontos	33	ADJ	
@@ -8737,7 +8737,7 @@ L	képzőművészet	16	N
 L	japán	130	ADJ	
 L	romos	25	ADJ	
 L	teljesül	2207	V	
-L	mindennap	1656	N	PLONLY
+L	mindennap	1656	N	
 L	színvonalas	59	ADJ	
 L	tizennyolc	355	NUM	
 L	csehszlovák	553	ADJ	
@@ -9147,7 +9147,7 @@ L	süket	259	ADJ
 L	pazar	2740	ADJ	
 L	fix	2664	ADJ	
 L	fix	613	N	
-L	szánt	1144	N	PLONLY
+L	szánt	1144	N	
 L	ugyanilye	3514	PRO	
 L	szobrás	36	N	
 L	döntő	9	N	
@@ -9290,7 +9290,7 @@ L	anatómiai	6	ADJ
 L	körzeti	13	ADJ	
 L	viharos	25	ADJ	
 L	vétel	96	N	
-L	java	3481	N	PLONLY
+L	java	3481	N	
 L	ünneplő	296	ADJ	
 L	ünneplő	9	N	*RARE
 L	szikl	0	N	
@@ -12917,7 +12917,7 @@ L	rohamos	59	ADJ
 L	vadul	76	V	
 L	használhatatlan	53	ADJ	*RARE
 L	lévő	90	V	*RARE
-L	bát	3569	N	PLONLY;*RARE
+L	bát	3569	N	*RARE
 L	ballad	0	N	
 L	villamosmérnök	146	N	
 L	tengernag	333	N	
@@ -18234,7 +18234,7 @@ L	nyelv	11	N	*RARE
 L	egység	11	N	*RARE
 L	visszatérő	411	V	*RARE
 L	felhasználói	30	N	PLONLY;*RARE
-L	fordított	1406	N	PLONLY;*RARE
+L	fordított	1406	N	*RARE
 L	erdei	44	N	PLONLY;*RARE
 L	ivó	2	N	*RARE
 L	lenyoma	860	V	*RARE
@@ -20673,7 +20673,7 @@ L	felver	367	V
 L	r	4301	V	
 L	mor	3527	V	
 L	tankol	162	V	
-L	aknamez	4238	N	PLONLY
+L	aknamez	4238	N	
 L	elenyés	4038	V	
 L	galeri	751	N	
 L	hazatalál	76	V	
@@ -26317,7 +26317,7 @@ L	barátságosság	519	N
 L	fon	386	N	
 L	huszitizmus	467	N	
 L	közérthetőség	618	N	
-L	mézeshet	3076	N	PLONLY
+L	mézeshet	3076	N	
 L	önérzet	479	N	
 L	köröz	1035	V	
 L	sarjad	48	N	
@@ -27086,7 +27086,7 @@ L	radikálisabb	4	ADJ	*RARE
 L	rendszeresebb	7	ADJ	*RARE
 L	repülhe	3842	V	*RARE
 L	szerencsésebb	7	ADJ	*RARE
-L	szerett	3039	N	PLONLY;*RARE
+L	szerett	3039	N	*RARE
 L	szerényebb	10	ADJ	*RARE
 L	tartalmazó	412	V	*RARE
 L	tete	189	V	*RARE
@@ -30880,7 +30880,7 @@ L	ötleteid	537	N	PLONLY
 L	ötletem	78	N	
 L	üdítő	379	ADJ	
 L	ügyfeleink	98	N	PLONLY
-L	üzelme	3480	N	PLONLY
+L	üzelme	3480	N	
 L	asszonyom	337	N	
 L	atletizálás	467	N	
 L	bakom	337	N	
@@ -32797,7 +32797,7 @@ L	érinthetetlen	65	ADJ	*RARE
 L	írt	83	V	*RARE
 L	önállóbb	3	ADJ	*RARE
 L	baljós	1	N	*RARE
-L	bukt	2998	N	PLONLY;*RARE
+L	bukt	2998	N	*RARE
 L	burk	8	N	*RARE
 L	csaló	2	N	*RARE
 L	csukás	1	N	*RARE
@@ -36809,7 +36809,7 @@ L	jutó	134	V	*RARE
 L	járhatatlanabb	4	ADJ	*RARE
 L	járhatóbb	3	ADJ	*RARE
 L	járt	83	V	*RARE
-L	járt	1144	N	PLONLY;*RARE
+L	járt	1144	N	*RARE
 L	jártasabb	3	ADJ	*RARE
 L	játszhatóbb	3	ADJ	*RARE
 L	játszott	93	V	*RARE
@@ -38630,7 +38630,7 @@ L	lomhább	4	ADJ	*RARE
 L	lovagiasabb	3	ADJ	*RARE
 L	lovagiatlanabb	4	ADJ	*RARE
 L	lustább	4	ADJ	*RARE
-L	láb	4121	N	PLONLY;*RARE
+L	láb	4121	N	*RARE
 L	lágyabb	343	ADJ	*RARE
 L	lányosabb	3	ADJ	*RARE
 L	láthatatlanabb	4	ADJ	*RARE

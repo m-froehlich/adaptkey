@@ -2693,7 +2693,7 @@ L	spoločnos	16	N	FEM
 L	zač	992	V	
 L	film	40	N	MASC
 L	patr	1263	V	
-L	roč	2053	N	NEUT;PLONLY
+L	roč	2053	N	NEUT
 L	mus	1165	V	
 L	k	644	PRO	
 L	obyvate	51	N	MASC
@@ -2722,12 +2722,12 @@ L	ži	1927	V
 L	s	1028	PRO	
 L	st	983	V	FEM
 L	sta	123	N	FEM
-L	jún	531	N	MASC;PLONLY
+L	jún	531	N	MASC
 L		1529	PRO	
 L	strán	10	N	FEM
 L	apríl	162	N	MASC
 L		1675	V	
-L	júl	531	N	MASC;PLONLY
+L	júl	531	N	MASC
 L	možn	0	ADJ	
 L	novemb	107	N	MASC
 L	smr	16	N	FEM
@@ -3065,7 +3065,7 @@ L	lietad	58	N
 L	východ	2	N	MASC
 L	povrch	17	N	MASC
 L	jednoduch	679	ADJ	
-L		1423	N	NEUT;PLONLY
+L		1423	N	NEUT
 L	radšej	850	ADJ	
 L	najväčš	39	ADJ	
 L	spojen	7	N	NEUT
@@ -3454,7 +3454,7 @@ L	nech	957	V
 L	galéri	6	N	
 L	cintorín	37	N	MASC
 L	štart	86	N	MASC
-L	dievč	886	N	NEUT;PLONLY
+L	dievč	886	N	NEUT
 L	akci	6	N	FEM
 L	zimn	0	ADJ	
 L	odmiet	610	V	
@@ -4702,7 +4702,7 @@ L	zaslúži	61	V
 L	zráž	10	N	FEM
 L	prezidentsk	0	ADJ	
 L	samovr	558	N	FEM
-L	uhlík	855	N	PLONLY
+L	uhlík	855	N	
 L	znen	7	N	NEUT
 L	nastáva	487	V	
 L	obed	37	N	MASC
@@ -5071,7 +5071,7 @@ L	prijíma	101	V
 L	hráva	385	V	
 L	záchran	21	N	FEM
 L	povedom	8	N	
-L		1535	N	NEUT;PLONLY
+L		1535	N	NEUT
 L	výkonn	12	ADJ	
 L	prítomn	0	ADJ	MASC
 L	vô	1892	N	FEM
@@ -7847,7 +7847,7 @@ L	zimomriavky	290	N	FEM
 L	úväz	38	N	
 L	moslimsk	0	ADJ	
 L	posúva	59	V	
-L	dvojč	540	N	PLONLY
+L	dvojč	540	N	
 L	každodenn	0	ADJ	
 L	motocyk	428	N	
 L	ťaž	28	V	
@@ -11328,7 +11328,7 @@ L	logi	19	N
 L	bankársk	36	ADJ	
 L	sluhovsk	3	ADJ	
 L	jezuitsk	0	ADJ	
-L	pras	889	N	PLONLY
+L	pras	889	N	
 L	kláštorn	0	ADJ	
 L	zvlnen	0	ADJ	
 L	gradient	2	N	
@@ -12722,7 +12722,7 @@ L	povšimnut	8	N
 L	severoamerick	1800	ADJ	
 L	u	1272	V	
 L	zákonodarst	45	N	NEUT
-L	špenát	291	N	PLONLY
+L	špenát	291	N	
 L	žiariac	592	ADJ	
 L	koreláci	6	N	
 L	podchod	2	N	
@@ -13186,7 +13186,7 @@ L	lén	121	N	NEUT
 L	lies	10	N	FEM
 L	dôstojn	109	ADJ	
 L	odevn	3	ADJ	
-L	dojč	540	N	PLONLY
+L	dojč	540	N	
 L	aristokratick	3	ADJ	
 L	kremenn	3	ADJ	
 L	genóm	40	N	
@@ -13579,7 +13579,7 @@ L	nazeran	7	N
 L	truh	607	N	
 L	škoric	41	N	
 L	vegetariánstv	187	N	
-L	bestseller	824	N	MASC;PLONLY
+L	bestseller	824	N	MASC
 L	kľ	211	N	
 L	milisek	647	N	
 L	testosterón	291	N	
@@ -14616,7 +14616,7 @@ L	sýt	312	ADJ
 L	jalov	3	ADJ	
 L	lukratívn	36	ADJ	
 L	pristav	131	V	
-L	jah	1903	N	PLONLY
+L	jah	1903	N	
 L	žehn	154	V	
 L	konzervačn	3	ADJ	
 L	rámcov	92	ADJ	
@@ -16525,7 +16525,7 @@ L	medvie	695	N	PLONLY
 L	povoľn	93	ADJ	
 L	vykonateľn	93	ADJ	
 L	výbojn	93	ADJ	
-L	vĺč	900	N	NEUT;PLONLY
+L	vĺč	900	N	NEUT
 L	adolescenčn	3	ADJ	
 L	aperitívov	3	ADJ	
 L	arbitrárn	36	ADJ	
@@ -16811,7 +16811,7 @@ L	vyk	236	V
 L	beštiáln	311	ADJ	
 L	brblav	116	ADJ	
 L	britk	116	ADJ	
-L	chlapč	887	N	NEUT;PLONLY
+L	chlapč	887	N	NEUT
 L	chvályhodn	116	ADJ	
 L	hnil	1741	ADJ	
 L	hojiv	116	ADJ	
@@ -16819,7 +16819,7 @@ L	holúb	667	N	PLONLY
 L	há	695	N	PLONLY
 L	hús	545	N	PLONLY
 L	impotentn	1725	ADJ	
-L	levíč	901	N	NEUT;PLONLY
+L	levíč	901	N	NEUT
 L	márnomyseľn	116	ADJ	
 L	mĺkv	311	ADJ	
 L	neprístojn	93	ADJ	
@@ -17559,7 +17559,7 @@ L	Barbados	47	PROPN
 L	Barb	172	PROPN	
 L	Barb	225	PROPN	
 L	Barborík	1	PROPN	PLONLY
-L	Bardejov	197	PROPN	PLONLY
+L	Bardejov	197	PROPN	
 L	Bariak	1	PROPN	PLONLY
 L	Bart	4	PROPN	PLONLY
 L	Bartakovič	1	PROPN	PLONLY
@@ -18031,7 +18031,7 @@ L	Dul	4	PROPN	PLONLY
 L	Dulk	4	PROPN	PLONLY
 L	Dulík	1	PROPN	PLONLY
 L	Dun	4	PROPN	PLONLY
-L	Dunaj	532	PROPN	PLONLY
+L	Dunaj	532	PROPN	
 L	Dunaj	565	PROPN	
 L	Dunk	4	PROPN	PLONLY
 L	Dunčk	15	PROPN	PLONLY
@@ -18519,7 +18519,7 @@ L	Izab	173	PROPN
 L	Izidor	13	PROPN	
 L	Izi	641	PROPN	
 L	Iz	60	PROPN	
-L	Izrael	856	PROPN	PLONLY
+L	Izrael	856	PROPN	
 L	Izrael	1	PROPN	PLONLY
 L	Izraelčan	5	N	
 L	Izák	13	PROPN	
@@ -18601,7 +18601,7 @@ L	Jonáš	13	PROPN
 L	Jop	1	PROPN	PLONLY
 L	Jordán	285	PROPN	
 L	Jordánsk	128	PROPN	
-L	Jozef	804	PROPN	PLONLY
+L	Jozef	804	PROPN	
 L	Jozefovič	1	PROPN	PLONLY
 L	Jozefín	11	PROPN	
 L	Jošk	4	PROPN	PLONLY
@@ -19072,7 +19072,7 @@ L	Lusak	63	PROPN
 L	Lutk	4	PROPN	PLONLY
 L	Luxemburg	47	PROPN	
 L	Luxembursk	128	PROPN	
-L	Lučen	1041	PROPN	PLONLY
+L	Lučen	1041	PROPN	
 L	Luňák	1	PROPN	PLONLY
 L	Lušňák	1	PROPN	PLONLY
 L	Luž	24	PROPN	
@@ -19404,7 +19404,7 @@ L	Nikol	113	PROPN
 L	Nikózi	20	PROPN	
 L	N	33	PROPN	
 L	Nistor	1	PROPN	PLONLY
-L	Nitr	293	PROPN	PLONLY
+L	Nitr	293	PROPN	
 L	Nitriansk	142	PROPN	
 L	Niňaj	1	PROPN	PLONLY
 L	Nižňansk	18	PROPN	
@@ -19664,7 +19664,7 @@ L	Pravoslav	13	PROPN
 L	Prašnick	18	PROPN	
 L	Pražan	87	N	
 L	Pretóri	20	PROPN	
-L	Prešov	197	PROPN	PLONLY
+L	Prešov	197	PROPN	
 L	Prešovsk	18	PROPN	
 L	Prešpor	1411	PROPN	
 L	Prievidz	41	PROPN	
@@ -19798,7 +19798,7 @@ L	Ružansk	18	PROPN
 L	Ruž	137	PROPN	
 L	Ružinsk	18	PROPN	
 L	Ružičk	4	PROPN	PLONLY
-L	Ružomber	1421	PROPN	PLONLY
+L	Ružomber	1421	PROPN	
 L	Ryb	4	PROPN	PLONLY
 L	Rybnikár	1	PROPN	PLONLY
 L	Rybák	1	PROPN	PLONLY
@@ -19813,7 +19813,7 @@ L	Ráb	64	PROPN
 L	Rábik	1	PROPN	PLONLY
 L	Rázg	4	PROPN	PLONLY
 L	Rázus	1	PROPN	PLONLY
-L	Rím	197	PROPN	PLONLY
+L	Rím	197	PROPN	
 L	Róbert	13	PROPN	
 L	bert	2004	PROPN	
 L	Róm	180	N	
@@ -19908,7 +19908,7 @@ L	Slovin	42	N
 L	Slovin	5	N	
 L	Slovinsk	108	PROPN	
 L	Slová	19	N	
-L	Slová	1278	PROPN	PLONLY
+L	Slová	1278	PROPN	
 L	Slovákov	50	PROPN	
 L	Slovík	1	PROPN	PLONLY
 L	Sluk	4	PROPN	PLONLY
@@ -19948,7 +19948,7 @@ L	So	74	PROPN
 L	Spiš	390	PROPN	
 L	Spišák	1	PROPN	PLONLY
 L	Srb	9	N	
-L	Srb	515	PROPN	PLONLY
+L	Srb	515	PROPN	
 L	Srbsk	108	PROPN	
 L	Sršeň	1	PROPN	PLONLY
 L	Stach	1	PROPN	PLONLY
@@ -20027,7 +20027,7 @@ L	Tadžikistan	104	PROPN
 L	Taiwan	736	PROPN	PLONLY
 L	Tajovsk	18	PROPN	
 L	Talian	9	N	
-L	Talian	515	PROPN	PLONLY
+L	Talian	515	PROPN	
 L	Taliansk	108	PROPN	
 L	Talig	4	PROPN	PLONLY
 L	Tallinn	47	PROPN	
@@ -20094,10 +20094,10 @@ L	Toront	127	PROPN
 L	Toráč	1	PROPN	PLONLY
 L	Tošk	4	PROPN	PLONLY
 L	Trabalík	1	PROPN	PLONLY
-L	Trebišov	197	PROPN	PLONLY
+L	Trebišov	197	PROPN	
 L	Trebišovsk	18	PROPN	
 L	Trenčiansk	142	PROPN	
-L	Trenčín	197	PROPN	PLONLY
+L	Trenčín	197	PROPN	
 L	Trimaj	1	PROPN	PLONLY
 L	Tripolis	47	PROPN	
 L	Trlík	1	PROPN	PLONLY
@@ -20198,7 +20198,7 @@ L	Varjú	1	PROPN	PLONLY
 L	Varn	105	PROPN	
 L	Varšav	170	PROPN	PLONLY
 L	Vasil	13	PROPN	
-L	Vatikán	291	PROPN	PLONLY
+L	Vatikán	291	PROPN	
 L	Vavrek	1	PROPN	PLONLY
 L	Vavrin	567	PROPN	
 L	Vavris	1	PROPN	PLONLY
@@ -20372,7 +20372,7 @@ L	Zuzan	5	PROPN
 L	Zuz	5	PROPN	
 L	Zvalen	50	PROPN	
 L	Zvalen	18	PROPN	
-L	Zvolen	197	PROPN	PLONLY
+L	Zvolen	197	PROPN	
 L	Zvonár	1	PROPN	PLONLY
 L	Zvonček	340	PROPN	PLONLY
 L	Zvončekov	50	PROPN	
@@ -20427,7 +20427,7 @@ L	Ódor	1	PROPN	PLONLY
 L	Čach	15	PROPN	PLONLY
 L	Čad	64	PROPN	
 L	Čad	4	PROPN	PLONLY
-L	Čadc	920	PROPN	PLONLY
+L	Čadc	920	PROPN	
 L	Čajkovič	1	PROPN	PLONLY
 L	Čajkovsk	18	PROPN	
 L	Čakloš	1	PROPN	PLONLY
@@ -20446,7 +20446,7 @@ L	Čarnogursk	18	PROPN
 L	Čarňansk	18	PROPN	
 L	Čatloš	1	PROPN	PLONLY
 L	Če	201	N	
-L	Če	1000	PROPN	PLONLY
+L	Če	1000	PROPN	
 L	ech	2072	PROPN	
 L	Čekovsk	50	PROPN	
 L	Čekovsk	18	PROPN	
@@ -20672,7 +20672,7 @@ L	Žigmund	13	PROPN
 L	Žigmund	1	PROPN	PLONLY
 L	Žig	15	PROPN	PLONLY
 L	Žil	4	PROPN	PLONLY
-L	Žilin	293	PROPN	PLONLY
+L	Žilin	293	PROPN	
 L	Žilin	4	PROPN	PLONLY
 L	Žilinsk	50	PROPN	
 L	Žilinsk	18	PROPN	

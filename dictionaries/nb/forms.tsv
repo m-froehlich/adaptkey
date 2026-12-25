@@ -1501,7 +1501,7 @@ L	hjem	340	N
 L	måte	2	N	
 L	politi	15	N	
 L	politi	0	N	*RARE
-L	penge	65	N	PLONLY
+L	penge	65	N	
 L	vanskelig	31	ADJ	
 L	innbygger	3	N	
 L	land	225	N	
@@ -2604,7 +2604,7 @@ L	lei	199	V
 L	lei	26	N	
 L	lei	7	N	
 L	sukker	136	N	
-L	or	479	N	PLONLY
+L	or	479	N	
 L	skjul	8	V	
 L	medalje	2	N	
 L	olympisk	1	ADJ	
@@ -3935,7 +3935,7 @@ L	senator	0	N
 L	oppfordring	5	N	
 L	stolthet	5	N	
 L	sjekklist	14	N	
-L	spenn	462	N	PLONLY
+L	spenn	462	N	
 L	spenn	4	N	*RARE
 L	eier	3	N	
 L	prioriter	8	V	
@@ -4226,7 +4226,7 @@ L	frigj	96	V
 L	løk	0	N	
 L	kollektiv	18	N	
 L	revolusjonær	0	N	
-L	løk	593	N	PLONLY
+L	løk	593	N	
 L	regim	29	N	
 L	framstil	63	V	
 L	ire	2	N	
@@ -4280,7 +4280,7 @@ L	sprit	6	N
 L	skr	294	V	
 L	levetid	5	N	
 L	jomfru	35	N	
-L	kontante	65	N	PLONLY
+L	kontante	65	N	
 L	solidaritet	6	N	
 L	meningsløs	11	ADJ	
 L	grunnskole	2	N	
@@ -4422,7 +4422,7 @@ L	forkortelse	2	N
 L	privatliv	4	N	
 L	vanvittig	1	ADJ	
 L	adferd	5	N	
-L	bompenge	65	N	PLONLY
+L	bompenge	65	N	
 L	ruin	0	N	
 L	vassdrag	9	N	
 L	formue	2	N	
@@ -6926,7 +6926,7 @@ L	råde	2	N
 L	kopper	15	N	
 L	gratuler	156	V	
 L	burt	57	V	
-L	koppe	65	N	PLONLY
+L	koppe	65	N	
 L	stormakt	5	N	
 L	gris	16	N	
 L	flyger	3	N	
@@ -7985,7 +7985,7 @@ L	maksimer	8	V
 L	sjøfart	6	N	
 L	juledag	0	N	
 L	pronomen	18	N	
-L	memoare	65	N	PLONLY
+L	memoare	65	N	
 L	trampoline	2	N	
 L	prosti	13	N	
 L	mosaikk	0	N	
@@ -8653,7 +8653,7 @@ L	røy	7	N
 L	trof	1161	N	
 L	jetfly	9	N	
 L	høyhet	10	N	
-L	løsepenge	65	N	PLONLY
+L	løsepenge	65	N	
 L	meningsfylt	12	ADJ	
 L	tallmessig	1	ADJ	
 L	utmattelse	19	N	
@@ -9955,7 +9955,7 @@ L	plutonium	15	N
 L	firehjulsdrift	21	N	
 L	partall	4	N	
 L	uhindre	23	ADJ	
-L	småpenge	65	N	PLONLY
+L	småpenge	65	N	
 L	tyfus	40	N	
 L	entr	110	N	
 L	kafe	0	N	
@@ -10365,7 +10365,7 @@ L	vokabular	13	N
 L	metropol	0	N	
 L	ugress	39	N	
 L	plen	114	N	
-L	feriepenge	65	N	PLONLY
+L	feriepenge	65	N	
 L	hvitvin	0	N	
 L	røkelse	2	N	
 L	flaggbærer	3	N	
@@ -10638,7 +10638,7 @@ L	ubehandle	23	ADJ
 L	meteorologi	6	N	
 L	dysenteri	6	N	
 L	ingenmannsland	15	N	
-L	meslinge	65	N	PLONLY
+L	meslinge	65	N	
 L	industrialisert	1	ADJ	
 L	svingete	28	ADJ	
 L	tanke	2	N	*RARE
@@ -11564,13 +11564,13 @@ L	saltsyr	59	N
 L	shuffle	187	V	
 L	baskisk	6	N	
 L	fonetikk	6	N	
-L	lommepenge	65	N	PLONLY
+L	lommepenge	65	N	
 L	malayalam	6	N	
 L	smijern	15	N	
 L	østlandsk	6	N	
 L	blivende	81	ADJ	
 L	dødsens	28	ADJ	
-L	genitalie	65	N	PLONLY
+L	genitalie	65	N	
 L	karre	0	N	
 L	musserende	28	ADJ	
 L	trampett	0	N	
@@ -13042,7 +13042,7 @@ L	provinsiel	34	ADJ
 L	sammenføyning	5	N	
 L	ekteskapelig	1	ADJ	
 L	elliptisk	1	ADJ	
-L	høns	478	N	PLONLY
+L	høns	478	N	
 L	karrig	74	ADJ	
 L	kryptisk	1	ADJ	
 L	mørkegrøn	102	ADJ	
@@ -14335,7 +14335,7 @@ L	polyuretan	15	N
 L	skarlagensfeber	6	N	
 L	stift	4	N	
 L	sukrose	19	N	
-L	vannkoppe	65	N	PLONLY
+L	vannkoppe	65	N	
 L	vemod	15	N	
 L	favn	4	N	
 L	flipper	3	N	
@@ -14702,7 +14702,7 @@ L	enst	57	V
 L	flesket	1	ADJ	
 L	fleske	46	V	
 L	fridom	42	N	
-L	genitali	345	N	PLONLY
+L	genitali	345	N	
 L	godmorg	827	N	
 L	kremete	28	ADJ	
 L	müsli	6	N	
@@ -15530,7 +15530,7 @@ L	vannløp	4	N
 L	vindpust	4	N	
 L	ytterplagg	4	N	
 L	øresus	39	N	
-L	arbeidsklær	323	N	PLONLY
+L	arbeidsklær	323	N	
 L	bardus	11	ADJ	
 L	dobbeltsidig	1	ADJ	
 L	døgnvil	34	ADJ	
@@ -15577,7 +15577,7 @@ L	turkmensk	6	N
 L	tørk	7	N	
 L	udramatisk	1	ADJ	
 L	upasteurisert	1	ADJ	
-L	utenrikssake	65	N	PLONLY
+L	utenrikssake	65	N	
 L	arketype	2	N	
 L	b-moll	0	N	
 L	ciss-moll	0	N	
@@ -17245,7 +17245,7 @@ L	sammenliknbar	11	ADJ
 L	sykn	50	V	
 L	avfallsforbrenning	30	N	
 L	bunkersolj	59	N	
-L	burhøn	1073	N	PLONLY
+L	burhøn	1073	N	
 L	differensial	18	N	
 L	dim	1011	V	
 L	driftsmessig	12	ADJ	
@@ -17266,7 +17266,7 @@ L	millibar	64	N
 L	mugg	14	N	
 L	pasteurisering	30	N	
 L	pottask	59	N	
-L	regalie	65	N	PLONLY
+L	regalie	65	N	
 L	singaporsk	1	ADJ	
 L	sjy	6	N	
 L	teobromin	58	N	
@@ -17344,7 +17344,7 @@ L	krysningsspor	4	N
 L	landkode	2	N	
 L	lytta	48	V	
 L	malme	2	N	
-L	naturalie	65	N	PLONLY
+L	naturalie	65	N	
 L	prompte	28	ADJ	
 L	reile	2	N	
 L	sjukeheim	0	N	
@@ -17830,7 +17830,7 @@ L	småfal	250	ADJ
 L	snøblindhet	30	N	
 L	solbading	30	N	
 L	subarktisk	12	ADJ	
-L	svear	323	N	PLONLY
+L	svear	323	N	
 L	syrlighet	30	N	
 L	tannemalje	19	N	
 L	trinidadisk	1	ADJ	
@@ -17853,7 +17853,7 @@ L	anomi	6	N
 L	austronesisk	6	N	
 L	balkansk	1	ADJ	
 L	biotitt	6	N	
-L	bjarme	65	N	PLONLY
+L	bjarme	65	N	
 L	diatonisk	12	ADJ	
 L	dielektrisk	12	ADJ	
 L	dvalemodus	40	N	
@@ -17895,7 +17895,7 @@ L	naturgeografi	6	N
 L	niob	15	N	
 L	nitrogenholdig	12	ADJ	
 L	nonchalant	12	ADJ	
-L	nuperelle	65	N	PLONLY
+L	nuperelle	65	N	
 L	obstipasjon	6	N	
 L	omansk	1	ADJ	
 L	overgrepsmateriale	72	N	
@@ -19465,7 +19465,7 @@ L	kopperfarge	41	ADJ
 L	krime	2	N	
 L	kult	71	V	
 L	kålrotstapp	59	N	
-L	landsm	1043	N	PLONLY
+L	landsm	1043	N	
 L	langsmal	20	ADJ	
 L	lattermild	20	ADJ	
 L	lavlønne	41	ADJ	
@@ -19584,7 +19584,7 @@ L	apheli	33	N
 L	arkeisk	12	ADJ	
 L	armodsdom	115	N	
 L	astat	15	N	
-L	auspisie	65	N	PLONLY
+L	auspisie	65	N	
 L	avarisk	12	ADJ	
 L	avfallspapir	15	N	
 L	bahamansk	1	ADJ	
@@ -19592,7 +19592,7 @@ L	bahrainsk	1	ADJ
 L	baluchi	6	N	
 L	balutsji	6	N	
 L	barbadisk	1	ADJ	
-L	barneprostituert	467	N	PLONLY
+L	barneprostituert	467	N	
 L	basaltisk	12	ADJ	
 L	bedragerisk	12	ADJ	
 L	begerblad	9	N	
@@ -19651,7 +19651,7 @@ L	fjærlett	1	ADJ
 L	flok	982	V	
 L	foliert	12	ADJ	
 L	folkeetymologisk	12	ADJ	
-L	formali	346	N	PLONLY
+L	formali	346	N	
 L	forplantningsdyktig	12	ADJ	
 L	fosforescens	40	N	
 L	fregnet	1	ADJ	
@@ -19691,7 +19691,7 @@ L	hydrosfære	19	N
 L	hypnotisme	19	N	
 L	imbesil	20	ADJ	
 L	imbesil	986	ADJ	
-L	immobili	345	N	PLONLY
+L	immobili	345	N	
 L	inkontinent	1	ADJ	
 L	inuittisk	1	ADJ	
 L	irr	44	V	
@@ -19764,7 +19764,7 @@ L	middelhøytysk	12	ADJ
 L	middelhøytysk	6	N	
 L	migmatitt	6	N	
 L	mikronesisk	1	ADJ	
-L	mobilie	65	N	PLONLY
+L	mobilie	65	N	
 L	monegaskisk	1	ADJ	
 L	morgenkvalme	19	N	
 L	morse	19	N	
@@ -19776,7 +19776,7 @@ L	motebevisst	1	ADJ
 L	moteverden	6	N	
 L	munn-til-munn-metode	19	N	
 L	munnhygiene	19	N	
-L	musikalie	65	N	PLONLY
+L	musikalie	65	N	
 L	mysli	6	N	
 L	møllspist	1	ADJ	
 L	natriumhydrogenkarbonat	15	N	
@@ -19814,7 +19814,7 @@ L	planetologi	6	N
 L	plask	4	N	
 L	plattysk	1	ADJ	
 L	plattysk	6	N	
-L	pontifikalie	65	N	PLONLY
+L	pontifikalie	65	N	
 L	prisbevisst	1	ADJ	
 L	prismatisk	12	ADJ	
 L	påskesøndag	6	N	
@@ -19880,7 +19880,7 @@ L	tidevannsenergi	6	N
 L	tilgivelig	1	ADJ	
 L	tjor	0	N	
 L	togolesisk	1	ADJ	
-L	tomatbønne	65	N	PLONLY
+L	tomatbønne	65	N	
 L	tongansk	1	ADJ	
 L	tongansk	6	N	
 L	transitorisk	1	ADJ	
@@ -19903,7 +19903,7 @@ L	ulevelig	12	ADJ
 L	ultralett	1	ADJ	
 L	umøblert	1	ADJ	
 L	undermotorisert	1	ADJ	
-L	universalie	65	N	PLONLY
+L	universalie	65	N	
 L	uopplagt	1	ADJ	
 L	uoppløst	12	ADJ	
 L	uoversatt	12	ADJ	
@@ -19936,7 +19936,7 @@ L	ytterbium	15	N
 L	zoonotisk	12	ADJ	
 L	ålandsk	1	ADJ	
 L	økonomikk	6	N	
-L	øredråpe	65	N	PLONLY
+L	øredråpe	65	N	
 L	øremerk	26	N	
 L	øvst	12	ADJ	
 L	abominab	180	ADJ	
@@ -20018,8 +20018,8 @@ L	pikking	10	N
 L	påbydd	57	V	
 L	pålsmess	78	N	
 L	pålsmess	7	N	
-L	reali	346	N	PLONLY
-L	realie	65	N	PLONLY
+L	reali	346	N	
+L	realie	65	N	
 L	reil	0	N	
 L	ribb	14	N	
 L	ribbete	81	ADJ	

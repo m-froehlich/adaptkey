@@ -7,6 +7,7 @@
 
 import unittest
 
+import build_forms
 import more_sources
 import more_tables
 from more_sources import Joined
@@ -146,6 +147,15 @@ class OtherGrowth(unittest.TestCase):
     def test_french_participle_agrees(self):
         grown = functions(more_sources.grow_romance("fr")("voir", "V", set(), {"voir": {"NFIN"}, "vu": {"PTCP;PST"}}))
         self.assertEqual({"vues"}, grown["FEM;PTCP;PST;PL"])
+
+    def test_possessives_agree(self):
+        grown = functions(more_sources.grow_romance("it")("mio", "DET", set(), {"mia": {"FEM"}, "miei": {"MASC;PL"}}))
+        self.assertEqual({"mio"}, grown["MASC;SG"])
+        self.assertEqual({"mia"}, grown["FEM;SG"])
+
+    def test_no_plural_only_mark_beside_a_singular(self):
+        self.assertEqual("MASC", build_forms.without_false_mark(("mod", "N", "MASC;PLONLY", {"mod": ["SG"], "moduri": ["PL"]}))[2])
+        self.assertEqual("PLONLY", build_forms.without_false_mark(("forbici", "N", "PLONLY", {"forbici": ["PL"]}))[2])
 
     def test_italian_stress_marks(self):
         self.assertEqual("danno", more_sources.without_inner_stress("dànno"))

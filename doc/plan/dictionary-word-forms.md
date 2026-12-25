@@ -564,6 +564,16 @@ like adjectives and leave the ending to what stands before them ("viele alte", "
 show that uninflected "manch" and "solch" ask for a strong adjective, that usage varies after "manche", and that "einigem" often takes a weak one.
 Test pack 70.
 
+**Articles and contractions of other languages, 2026-12-25** (user request). `extra_paradigms.tsv` of Italian, Portuguese, French, Spanish, Greek, Romanian and
+Dutch lists the articles by hand, and the words a preposition and an article have merged into ("della", "nas", "aux", "del", "στην", "într-o"), one word
+family per preposition; Portuguese also with "deste, nessa, àquele". A determiner in that file replaces what the source says about its words as determiners.
+Gender, number and (Greek, Romanian) case agree with the treebanks in 99.9 to 100 % of 14,573 places; before, in 9 % (Portuguese) to 72 % (Greek),
+Romanian was right already. Dutch could not be measured. Not included: forms with an apostrophe ("dell'", "l'"), since the dictionaries do not have them.
+Possessives and the like got the missing function of their base form ("mio"). `PLONLY` (no singular) was also on nouns whose singular had been added later, in Spanish,
+Italian and Dutch on tens of thousands; it is removed there. Test packs 71.
+
+**When M7 happens (user decision, 2026-12-25):** the branch is merged into `main` after the LLM work is finished. The go-ahead is given; the user pushes.
+
 ### M7 — bundling and publication
 - Build the packs with `build_pack.py <code> <version>`. English comes with the app: raise `BUNDLED_DICTIONARY_VERSION`.
 - Merge the branch `dictionary-languages`. Then ledger, catalogue (version, quality, core-missing set, data level), `CREDITS.md`, zips. Checksums too if

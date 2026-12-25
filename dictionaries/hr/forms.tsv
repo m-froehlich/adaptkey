@@ -5469,7 +5469,7 @@ L	pukovni	12	N	MASC
 L	zamjeni	12	N	MASC
 L	prizna	2693	V	
 L	intervju	58	N	MASC
-L	pluć	1405	N	NEUT;PLONLY
+L	pluć	1405	N	NEUT
 L	zašti	2843	V	
 L	iznos	4	N	MASC
 L	draž	2106	V	
@@ -6592,7 +6592,7 @@ L	publikacij	1	N	FEM
 L	djevojčic	35	N	FEM
 L	groznic	35	N	FEM
 L	link	75	N	MASC
-L	rin	1902	N	MASC;PLONLY
+L	rin	1902	N	MASC
 L	file	147	N	MASC
 L	ta	346	N	MASC
 L	ta	2265	N	
@@ -6832,7 +6832,7 @@ L	tes	921	N	FEM
 L	prim	33	N	MASC
 L	komercijal	422	ADJ	
 L	adaptacij	1	N	FEM
-L	hal	1	N	FEM;PLONLY
+L	hal	1	N	FEM
 L	dominacij	1	N	FEM
 L	blizan	778	N	MASC
 L	cjelin	1	N	FEM
@@ -11995,7 +11995,7 @@ L	reis	82	N	MASC
 L	uvertir	1	N	FEM
 L	šamar	31	N	MASC
 L	planinarenj	3	N	NEUT
-L	pelin	4	N	MASC;PLONLY
+L	pelin	4	N	MASC
 L	otpust	4	N	MASC
 L	generalsk	83	ADJ	
 L	i	2855	PRO	
@@ -13410,7 +13410,7 @@ L	koč	1	N	FEM
 L	kredibilitet	61	N	MASC
 L	likvidiranj	3	N	NEUT
 L	mement	151	N	MASC
-L	pank	75	N	MASC;PLONLY
+L	pank	75	N	MASC
 L	pokoj	15	N	MASC
 L	polubrać	28	N	FEM
 L	prekovremen	14	ADJ	
@@ -13651,7 +13651,7 @@ L	meteorsk	14	ADJ
 L	strojnic	35	N	FEM
 L	dik	1	N	MASC
 L	prehlad	1	N	FEM
-L	doprva	12	N	MASC;PLONLY
+L	doprva	12	N	MASC
 L	izmjer	1	N	FEM
 L	potpal	1	N	FEM
 L	sudnj	208	ADJ	
@@ -24896,7 +24896,7 @@ L	osamljeno	9	N	FEM
 L	uzbuđeno	9	N	FEM
 L	kožar	47	N	MASC
 L	nesebično	9	N	FEM
-L	tantr	13	N	FEM;PLONLY
+L	tantr	13	N	FEM
 L	zrnato	9	N	FEM
 L	baždarenj	3	N	NEUT
 L	deranj	3	N	NEUT
@@ -32667,7 +32667,7 @@ L	Filipi	20	PROPN	MASC
 L	Filipin	0	PROPN	FEM
 L	Filipin	5	PROPN	MASC
 L	Filipin	6	PROPN	FEM
-L	Filipin	2035	PROPN	MASC;PLONLY
+L	Filipin	2035	PROPN	MASC
 L	Filipov	26	ADJ	
 L	Filipović	8	PROPN	MASC
 L	Filipović	0	PROPN	FEM

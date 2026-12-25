@@ -8391,7 +8391,7 @@ L	pozyc	17	N	FEM
 L	wciąż	446	N	MASC
 L	nagr	294	N	FEM
 L	istni	3548	V	
-L	centr	71	N	NEUT;PLONLY
+L	centr	71	N	NEUT
 L	sytuac	17	N	FEM
 L	lini	11	N	FEM
 L		3636	ADJ	
@@ -8399,7 +8399,7 @@ L	rozpocz	6667	V
 L	prac	1984	V	
 L	wyda	5522	V	
 L	wynik	18	N	MASC
-L	muze	71	N	NEUT;PLONLY
+L	muze	71	N	NEUT
 L	cel	2684	N	MASC
 L	mecz	2683	N	MASC
 L	program	4	N	MASC
@@ -8617,7 +8617,7 @@ L	nauczyciel	1015	N	MASC
 L	francus	521	ADJ	
 L	mus	3748	V	
 L	przyjaci	1755	N	MASC
-L	imperi	71	N	NEUT;PLONLY
+L	imperi	71	N	NEUT
 L	por	106	N	PLONLY
 L	projek	8	N	MASC
 L	odb	6257	V	
@@ -8710,7 +8710,7 @@ L	zawod	106	N	PLONLY
 L	nazywa	6731	V	
 L	wysp	6	N	FEM
 L	zmie	4261	V	
-L	gimnazj	71	N	NEUT;PLONLY
+L	gimnazj	71	N	NEUT
 L	oddzi	3138	N	MASC
 L	jasn	544	N	NEUT
 L	mam	6	N	FEM
@@ -8822,7 +8822,7 @@ L	kontrak	8	N	MASC
 L	konkurenc	1322	N	FEM
 L	włoch	343	N	MASC
 L	widok	18	N	MASC
-L	lice	71	N	NEUT;PLONLY
+L	lice	71	N	NEUT
 L	przyrod	236	N	FEM
 L	polityczn	167	ADJ	
 L	polityczn	53	N	
@@ -8840,7 +8840,7 @@ L	po	1401	N	MASC
 L	kontak	8	N	MASC
 L	wiecz	6539	N	MASC
 L	składa	6884	V	
-L	terytori	71	N	NEUT;PLONLY
+L	terytori	71	N	NEUT
 L	parafi	11	N	FEM
 L	po	5206	N	MASC
 L	reprezentac	17	N	FEM
@@ -8861,7 +8861,7 @@ L	bł	886	N	MASC
 L	pokaz	6119	V	
 L	sąd	56	N	MASC
 L	jedyn	544	N	NEUT
-L	for	71	N	NEUT;PLONLY
+L	for	71	N	NEUT
 L	powodze	10	N	NEUT
 L	czerw	4543	ADJ	
 L	czerwon	5941	N	MASC
@@ -9101,7 +9101,7 @@ L	dokumen	5320	N	MASC
 L	ryzyk	88	N	NEUT
 L	zakaz	4	N	MASC
 L	skór	26	N	FEM
-L	seminari	71	N	NEUT;PLONLY
+L	seminari	71	N	NEUT
 L	więks	566	ADJ	
 L	meksyk	18	N	
 L	rozgryw	1	N	FEM
@@ -9367,7 +9367,7 @@ L	konieczn	861	ADJ
 L	odpowiedzialn	5854	ADJ	
 L	odpowiedzialn	53	N	
 L	górn	1461	ADJ	
-L	archiw	71	N	NEUT;PLONLY
+L	archiw	71	N	NEUT
 L	egzemplarz	91	N	MASC
 L	cmentarz	262	N	MASC
 L	dowódc	72	N	MASC
@@ -9497,7 +9497,7 @@ L	par	36	N	MASC
 L	wybrzeż	125	N	NEUT
 L	id	258	N	PLONLY
 L	węg	494	N	MASC
-L	referend	71	N	NEUT;PLONLY
+L	referend	71	N	NEUT
 L	czwar	2052	ADJ	
 L	czwart	274	N	
 L	promoc	17	N	FEM
@@ -9561,7 +9561,7 @@ L	pieś	7263	N	FEM
 L	nadzie	292	N	FEM
 L	ból	2375	N	*RARE
 L	drzew	38	N	NEUT
-L	minim	71	N	NEUT;PLONLY
+L	minim	71	N	NEUT
 L	tam	5371	PRO	
 L	wy	5267	V	
 L	lokaln	150	ADJ	
@@ -9594,7 +9594,7 @@ L	r	4669	V
 L	termin	4	N	MASC
 L	zakład	106	N	PLONLY
 L	pas	4910	V	
-L	kolegi	71	N	NEUT;PLONLY
+L	kolegi	71	N	NEUT
 L	stat	67	N	MASC
 L	nagra	10	N	NEUT
 L	krakows	1093	ADJ	
@@ -9677,7 +9677,7 @@ L	zabyt	67	N	MASC
 L	departamen	8	N	MASC
 L	urządze	10	N	NEUT
 L	srebrn	973	ADJ	
-L	podi	71	N	NEUT;PLONLY
+L	podi	71	N	NEUT
 L	srebrn	53	N	
 L	dosta	5516	V	
 L	ta	232	N	MASC
@@ -9755,7 +9755,7 @@ L	zagra	2318	V
 L	kalib	391	N	MASC
 L	opc	17	N	FEM
 L	czyta	10	N	NEUT
-L	studi	71	N	NEUT;PLONLY
+L	studi	71	N	NEUT
 L	fundusz	153	N	MASC
 L	podlega	6820	V	
 L	owoc	116	N	MASC
@@ -10182,7 +10182,7 @@ L	popraw	6	N	FEM
 L	skró	8	N	MASC
 L	wyzwa	10	N	NEUT
 L	nawiąz	130	V	
-L	stadi	71	N	NEUT;PLONLY
+L	stadi	71	N	NEUT
 L	młod	492	N	NEUT
 L	premier	26	N	FEM
 L	wypraw	6	N	FEM
@@ -10439,7 +10439,7 @@ L	bateri	11	N	FEM
 L	pocz	6662	V	
 L	kolan	38	N	NEUT
 L	ford	211	N	MASC
-L	sanktuari	71	N	NEUT;PLONLY
+L	sanktuari	71	N	NEUT
 L	trakta	8	N	MASC
 L	eksploatacj	11	N	
 L	nob	1758	N	MASC
@@ -10535,7 +10535,7 @@ L	wysyła	6799	V
 L	od	3379	V	
 L	korzystani	0	N	NEUT
 L	zaangażowani	0	N	NEUT
-L	laboratori	71	N	NEUT;PLONLY
+L	laboratori	71	N	NEUT
 L	sąsi	2980	N	MASC
 L	klasyczn	5792	ADJ	
 L	zajebi	5251	ADJ	
@@ -10873,7 +10873,7 @@ L	ładn	5720	ADJ
 L	mechanizm	4	N	
 L	wykład	56	N	MASC
 L	per	26	N	
-L	stypendi	71	N	NEUT;PLONLY
+L	stypendi	71	N	NEUT
 L	zapis	3081	V	
 L	tury	31	N	MASC
 L	ubezpiecze	10	N	NEUT
@@ -10904,7 +10904,7 @@ L	czyn	4	N	MASC
 L	porozmawia	1007	V	
 L	nauczyciel	1	N	FEM
 L	och	1201	N	MASC;PLONLY
-L	medi	71	N	NEUT;PLONLY
+L	medi	71	N	NEUT
 L	speł	4266	V	
 L	dostarcza	6718	V	
 L	drobn	5711	ADJ	
@@ -10951,7 +10951,7 @@ L	fun	97	N	MASC
 L	ogranicz	6224	V	
 L	zarys	4	N	MASC
 L	pa	7335	V	
-L	obserwatori	71	N	NEUT;PLONLY
+L	obserwatori	71	N	NEUT
 L	odbud	273	N	FEM
 L	prefektur	26	N	FEM
 L	oce	4277	V	
@@ -11321,7 +11321,7 @@ L	żeńs	748	ADJ
 L	napastni	12	N	MASC
 L	różnorodnoś	22	N	FEM
 L	rozmieszcze	10	N	NEUT
-L	technik	71	N	NEUT;PLONLY
+L	technik	71	N	NEUT
 L	popraw	1	N	FEM
 L	uwolni	6979	V	
 L	an	28	N	FEM
@@ -11715,7 +11715,7 @@ L	łacińs	4141	ADJ
 L	sportow	227	N	MASC
 L	przemian	6	N	FEM
 L	korzystn	5682	ADJ	
-L	spektr	71	N	NEUT;PLONLY
+L	spektr	71	N	NEUT
 L	niżs	2243	ADJ	
 L	łącz	6234	V	
 L	zatwierd	2233	V	
@@ -12242,7 +12242,7 @@ L	bied	33	N	FEM
 L	jąd	595	N	NEUT
 L	wnuk	2470	N	MASC
 L	zawiesze	10	N	
-L	kryteri	71	N	NEUT;PLONLY
+L	kryteri	71	N	NEUT
 L	zapowied	903	N	FEM
 L	przekr	2248	N	MASC
 L	przestrzegani	0	N	NEUT
@@ -12335,7 +12335,7 @@ L	łap	6	N	FEM
 L	zagraża	6838	V	
 L	wiktori	11	N	FEM
 L	chorąż	245	N	MASC
-L	prezydi	71	N	NEUT;PLONLY
+L	prezydi	71	N	NEUT
 L	znik	4323	V	
 L	australijs	1330	ADJ	
 L	autonomiczn	1147	ADJ	
@@ -13469,7 +13469,7 @@ L	kupn	50	N
 L	zaszczy	8	N	MASC
 L	przytomnoś	22	N	FEM
 L	aaron	2549	N	
-L	konsorcj	71	N	NEUT;PLONLY
+L	konsorcj	71	N	NEUT
 L	canon	37	N	MASC
 L	karn	5568	N	MASC
 L	luźn	53	N	
@@ -13584,7 +13584,7 @@ L	wydajnoś	22	N	FEM
 L	słodycz	182	N	MASC
 L	osto	292	N	FEM
 L	uzależni	1362	ADJ	
-L	prezbiteri	71	N	NEUT;PLONLY
+L	prezbiteri	71	N	NEUT
 L	ma	7094	N	FEM
 L	gruziński	212	N	MASC
 L	słodycz	617	N	FEM
@@ -13655,7 +13655,7 @@ L	słownictw	50	N	NEUT
 L	przeliczeni	0	N	NEUT
 L	dat	49	V	
 L	deficy	112	N	MASC
-L	sanatori	71	N	NEUT;PLONLY
+L	sanatori	71	N	NEUT
 L	mig	18	N	
 L	mig	32	N	
 L	perfum	75	N	PLONLY
@@ -13759,7 +13759,7 @@ L	doskonaleni	0	N	NEUT
 L	potom	27	N	MASC
 L	wojowni	12	N	MASC
 L	zagłębi	108	N	NEUT
-L	uniwers	71	N	NEUT;PLONLY
+L	uniwers	71	N	NEUT
 L	dorosł	76	N	
 L	skocz	1754	N	MASC
 L	skocz	3438	N	MASC
@@ -14168,7 +14168,7 @@ L	zróżnicowa	10	N	NEUT
 L	dylema	8	N	MASC
 L	folk	345	N	MASC
 L	nokau	8	N	MASC
-L	kalendari	71	N	NEUT;PLONLY
+L	kalendari	71	N	NEUT
 L	automatyczn	355	ADJ	
 L	natychmiastow	2101	ADJ	
 L	ogarn	6648	V	
@@ -14262,7 +14262,7 @@ L	śledzeni	0	N
 L	ubi	198	N	
 L	zapaś	506	N	FEM
 L	pseud	525	N	NEUT
-L	wot	71	N	NEUT;PLONLY
+L	wot	71	N	NEUT
 L	najmłods	399	ADJ	
 L	zmienn	76	N	FEM
 L	apostoł	1201	N	PLONLY;*RARE
@@ -14539,7 +14539,7 @@ L	heter	26	N	FEM
 L	tomik	1662	N	MASC
 L	starostw	38	N	NEUT
 L	krop	4175	N	PLONLY
-L	starostw	1359	N	MASC;PLONLY
+L	starostw	1359	N	MASC
 L	zaskocz	1501	V	
 L	lubus	3	ADJ	
 L	sieciow	318	ADJ	
@@ -14750,7 +14750,7 @@ L	dżem	4	N	MASC
 L	wr	4677	N	PLONLY
 L	typ	200	N	MASC
 L	krawczyk	163	N	
-L	genitali	2968	N	PLONLY
+L	genitali	2968	N	
 L	przejrz	3558	V	*RARE
 L	formaln	216	ADJ	
 L	żart	296	V	
@@ -14795,7 +14795,7 @@ L	ziom	27	N	MASC
 L	klejno	8	N	MASC
 L	doping	18	N	MASC
 L	wgląd	56	N	
-L	akwari	71	N	NEUT;PLONLY
+L	akwari	71	N	NEUT
 L	w	6681	N	MASC
 L	mer	36	N	MASC
 L	biał	70	N	NEUT
@@ -15593,9 +15593,9 @@ L	dojrzewani	0	N
 L	uniknięci	0	N	NEUT
 L	ari	11	N	FEM
 L	l	3484	N	MASC
-L	maksim	71	N	NEUT;PLONLY
+L	maksim	71	N	NEUT
 L	march	577	N	FEM
-L	oratori	71	N	NEUT;PLONLY
+L	oratori	71	N	NEUT
 L	kondolenc	1325	N	PLONLY
 L	nóż	133	N	PLONLY
 L	łączeni	0	N	
@@ -15844,7 +15844,7 @@ L	tik	83	N	MASC
 L	notes	4	N	MASC
 L	mlecz	70	N	NEUT
 L	stycznoś	22	N	FEM
-L	mauzole	71	N	NEUT;PLONLY
+L	mauzole	71	N	NEUT
 L	idol	2405	N	MASC
 L	idol	1643	N	MASC
 L	kor	29	N	MASC
@@ -15881,7 +15881,7 @@ L	ja	645	N
 L	odsyła	568	V	
 L	mydlan	51	ADJ	
 L	magistral	94	N	
-L	insygni	71	N	NEUT;PLONLY
+L	insygni	71	N	NEUT
 L	aneks	17	N	FEM
 L	poddani	0	N	NEUT
 L	pożąda	10	N	NEUT
@@ -16654,7 +16654,7 @@ L	jakubows	380	ADJ
 L	orędzi	108	N	NEUT
 L	filantrop	52	N	MASC
 L	bezrobotn	2120	ADJ	
-L	peso	2797	N	NEUT;PLONLY
+L	peso	2797	N	NEUT
 L	sputnik	19	N	MASC
 L	jani	0	N	NEUT
 L	comes	14	N	MASC
@@ -16738,7 +16738,7 @@ L	lam	6	N	FEM
 L	p	3737	N	MASC
 L	zmienn	5813	ADJ	
 L	op	1757	N	MASC
-L	sympozj	71	N	MASC;PLONLY
+L	sympozj	71	N	MASC
 L	hamle	48	N	MASC
 L	nab	198	N	
 L	antonim	4	N	MASC
@@ -16907,7 +16907,7 @@ L	samson	161	N	MASC
 L	ga	55	N	
 L	pentagon	4	N	MASC
 L	ariel	310	N	MASC
-L	ultimat	71	N	NEUT;PLONLY
+L	ultimat	71	N	NEUT
 L	aron	4	N	
 L	atakując	604	N	MASC
 L	hehesz	133	N	PLONLY
@@ -16981,7 +16981,7 @@ L	bristol	137	N
 L	kwadrans	2597	N	MASC
 L	monar	188	N	MASC
 L	rozpoznawalnoś	24	N	FEM
-L	domini	71	N	NEUT;PLONLY
+L	domini	71	N	NEUT
 L	gong	32	N	
 L	jantar	36	N	MASC
 L	pasz	205	N	MASC
@@ -17352,7 +17352,7 @@ L	panams	4100	ADJ
 L	bosch	246	N	MASC
 L	zaścian	29	N	MASC
 L	tall	135	N	MASC
-L	apoge	71	N	NEUT;PLONLY
+L	apoge	71	N	NEUT
 L	mnisz	27	N	MASC
 L	albański	212	N	MASC
 L	cache	1629	N	MASC
@@ -17459,7 +17459,7 @@ L	jarosz	790	N	MASC
 L	dokop	332	V	
 L	less	4	N	MASC
 L	rozpis	130	V	
-L	konserwatori	71	N	NEUT;PLONLY
+L	konserwatori	71	N	NEUT
 L	zarad	2238	V	
 L	dziw	38	N	
 L	grubsz	60	N	PLONLY
@@ -17565,7 +17565,7 @@ L	spoiler	39	N
 L	słusznoś	15	N	
 L	osiemdziesi	996	NUM	
 L	paw	664	N	MASC
-L	repozytori	71	N	NEUT;PLONLY
+L	repozytori	71	N	NEUT
 L	cel	226	N	FEM
 L	star	6313	N	MASC
 L	fawory	48	N	MASC
@@ -17939,7 +17939,7 @@ L	świecz	1	N	FEM
 L	kuzyn	1	N	FEM
 L	pośmiertn	114	ADJ	
 L	południowokoreańs	941	ADJ	
-L	akcesori	71	N	NEUT;PLONLY
+L	akcesori	71	N	NEUT
 L	cew	1	N	MASC
 L	bezcenn	143	ADJ	
 L	zduńs	3	ADJ	
@@ -18143,7 +18143,7 @@ L	kris	4	N	MASC
 L	siedmior	392	NUM	
 L	balans	4	N	
 L	yama	3666	N	FEM
-L	arboret	71	N	NEUT;PLONLY
+L	arboret	71	N	NEUT
 L	survival	668	N	MASC
 L	ameryk	104	N	MASC
 L	aliment	85	N	PLONLY
@@ -18251,9 +18251,9 @@ L	ułaskawie	10	N	NEUT
 L	si	289	N	NEUT
 L	uspraw	303	V	
 L	chief	14	N	MASC
-L	hospicj	71	N	NEUT;PLONLY
-L	preludi	71	N	NEUT;PLONLY
-L	plen	71	N	NEUT;PLONLY
+L	hospicj	71	N	NEUT
+L	preludi	71	N	NEUT
+L	plen	71	N	NEUT
 L	starusz	27	N	MASC
 L	fryz	4	N	
 L	graf	14	N	MASC
@@ -19012,7 +19012,7 @@ L	sceptyczn	364	ADJ
 L	obrzydzeni	0	N	NEUT
 L	przeświadcze	10	N	NEUT
 L	grod	1165	N	
-L	misteri	71	N	NEUT;PLONLY
+L	misteri	71	N	NEUT
 L	bucz	29	N	MASC
 L	kompozytor	1	N	FEM
 L	przestaw	126	V	
@@ -19458,7 +19458,7 @@ L	egoizm	64	N	MASC
 L	zdziała	1520	V	
 L	mi	2017	N	MASC
 L	cynizm	20	N	MASC
-L	kajdan	4071	N	PLONLY
+L	kajdan	4071	N	
 L	legalnoś	15	N	FEM
 L	umiejscowieni	0	N	
 L	jaworzyn	35	N	FEM
@@ -19467,7 +19467,7 @@ L	piętn	38	N	NEUT
 L	gra	240	N	FEM
 L	żywotnoś	15	N	FEM
 L	spustosze	10	N	
-L	epitafi	71	N	NEUT;PLONLY
+L	epitafi	71	N	NEUT
 L	jupiter	39	N	MASC
 L	schol	94	N	FEM
 L	trial	137	N	MASC
@@ -19782,8 +19782,8 @@ L	brzemi	507	N	NEUT
 L	regres	4	N	MASC
 L	początkując	5769	ADJ	
 L	wiceprzewodnicząc	76	N	
-L	memorand	71	N	NEUT;PLONLY
-L	planetari	71	N	NEUT;PLONLY
+L	memorand	71	N	NEUT
+L	planetari	71	N	NEUT
 L	podgląd	56	N	
 L	niepamię	22	N	
 L	shak	1736	N	
@@ -20533,7 +20533,7 @@ L	przygłup	1209	N	MASC
 L	queer	342	N	MASC;NEUT
 L	skrę	97	N	
 L	knu	164	N	MASC
-L	kompendi	71	N	NEUT;PLONLY
+L	kompendi	71	N	NEUT
 L	buga	630	N	
 L	KRUS	512	N	MASC;FEM
 L	ciemniejs	566	ADJ	
@@ -20751,7 +20751,7 @@ L	malbor	1	N	FEM
 L	zoom	4	N	MASC
 L	bagatel	11	N	FEM
 L	zaniepokojeni	0	N	NEUT
-L	absolutori	71	N	NEUT;PLONLY
+L	absolutori	71	N	NEUT
 L	zachęceni	0	N	
 L	warze	78	N	
 L	skip	4	N	MASC
@@ -21200,7 +21200,7 @@ L	tytan	52	N	MASC
 L	fie	228	N	
 L	zrekompens	41	V	
 L	nadwrażliwoś	22	N	FEM
-L	krematori	71	N	NEUT;PLONLY
+L	krematori	71	N	NEUT
 L	pokier	41	V	
 L	tchórzostw	38	N	NEUT
 L	ewentualnoś	15	N	FEM
@@ -21209,7 +21209,7 @@ L	pendolin	38	N	NEUT
 L	kop	3594	N	MASC
 L	napalm	64	N	MASC
 L	rydz	246	N	MASC
-L	epicentr	71	N	NEUT;PLONLY
+L	epicentr	71	N	NEUT
 L	gros	69	N	MASC
 L	ton	6	N	FEM
 L	osw	499	V	
@@ -21431,7 +21431,7 @@ L	or	415	N	MASC
 L	wysila	23	V	
 L	wynos	4	N	MASC
 L	wylesiani	0	N	NEUT
-L	audytori	71	N	NEUT;PLONLY
+L	audytori	71	N	NEUT
 L	zakłopotani	0	N	NEUT
 L	z	3525	N	
 L	czarnuch	5	N	MASC
@@ -21918,7 +21918,7 @@ L	akademi	12	N	MASC
 L	aktywizm	20	N	
 L	pilch	341	N	MASC
 L	braterstw	38	N	NEUT
-L	atri	71	N	NEUT;PLONLY
+L	atri	71	N	NEUT
 L	fus	121	N	
 L	mech	341	N	MASC
 L	wy	1069	N	MASC
@@ -22468,7 +22468,7 @@ L	fidel	2754	N	FEM
 L	patri	11	N	FEM
 L	postrach	154	N	
 L	zombi	1673	N	MASC
-L	ambulatori	71	N	NEUT;PLONLY
+L	ambulatori	71	N	NEUT
 L	anonim	4	N	MASC
 L	dar	97	N	MASC
 L	dziewięcior	392	NUM	
@@ -22778,7 +22778,7 @@ L	bas	161	N	MASC
 L	prequ	3461	N	
 L	chandr	26	N	FEM
 L	summ	6	N	
-L	tabernakul	71	N	NEUT;PLONLY
+L	tabernakul	71	N	NEUT
 L	kod	33	N	FEM
 L	promyk	19	N	
 L	sprost	41	V	
@@ -23827,7 +23827,7 @@ L	kij	29	N
 L	kmie	1549	N	MASC
 L	weganizm	20	N	MASC
 L	kim	6	N	FEM
-L	solari	71	N	NEUT;PLONLY
+L	solari	71	N	NEUT
 L	set	7435	NUM	
 L	eufemizm	4	N	
 L	pampers	52	N	MASC
@@ -24609,7 +24609,7 @@ L	mięciut	278	ADJ
 L	wyrozumiałoś	15	N	FEM
 L	pomidorow	297	ADJ	
 L	sorg	88	N	NEUT
-L	antidot	71	N	NEUT;PLONLY
+L	antidot	71	N	NEUT
 L	nieśmiałoś	22	N	FEM
 L	pomieszani	0	N	
 L	historycz	1	N	FEM
@@ -24622,7 +24622,7 @@ L	nasion	38	N	NEUT
 L	niedosy	112	N	MASC
 L	zdemask	41	V	
 L	żmud	33	N	
-L	panace	71	N	NEUT;PLONLY
+L	panace	71	N	NEUT
 L	NOP	301	N	MASC
 L	bandzior	342	N	MASC
 L	bandzior	77	N	MASC
@@ -25059,7 +25059,7 @@ L	kokos	85	N	PLONLY
 L	lataw	3718	N	MASC
 L	lataw	3704	N	MASC
 L	lataw	306	N	
-L	metr	71	N	NEUT;PLONLY
+L	metr	71	N	NEUT
 L	najszczęśliws	1509	ADJ	
 L	najtwards	1509	ADJ	
 L	nur	201	N	MASC
@@ -25423,7 +25423,7 @@ L	udusze	10	N
 L	ulubie	550	N	MASC
 L	wstawi	283	ADJ	
 L	łucznictw	50	N	NEUT
-L	archiwali	71	N	NEUT;PLONLY
+L	archiwali	71	N	NEUT
 L	chrzcielnic	21	N	FEM
 L	czar	49	V	
 L	doładowa	10	N	
@@ -26802,7 +26802,7 @@ L	bobow	600	ADJ
 L	izol	4718	V	
 L	kajman	37	N	MASC
 L	krwotok	18	N	MASC
-L	mitochondri	71	N	NEUT;PLONLY
+L	mitochondri	71	N	NEUT
 L	onkolo	84	N	MASC
 L	przyziemn	143	ADJ	
 L	wojownicz	222	ADJ	
@@ -27196,7 +27196,7 @@ L	ghańs	25	ADJ
 L	korow	180	N	MASC
 L	krobi	57	N	
 L	małoletni	2796	ADJ	
-L	optim	71	N	NEUT;PLONLY
+L	optim	71	N	NEUT
 L	aut	70	N	NEUT
 L	bol	302	N	MASC
 L	cif	4	N	MASC
@@ -27858,7 +27858,7 @@ L	zapoda	7062	V
 L	bogdan	1	N	FEM
 L	futer	70	N	NEUT
 L	grip	69	N	MASC
-L	indywidu	71	N	NEUT;PLONLY
+L	indywidu	71	N	NEUT
 L	kab	69	N	MASC
 L	kup	334	N	MASC
 L	ostrzeliw	1714	V	
@@ -27917,11 +27917,11 @@ L	zielsk	88	N	NEUT
 L	armin	35	N	FEM
 L	bolivar	77	N	MASC
 L	ciemnogr	180	N	MASC
-L	kolokwi	71	N	NEUT;PLONLY
+L	kolokwi	71	N	NEUT
 L	koper	67	N	
 L	magen	249	N	FEM
-L	oficj	71	N	NEUT;PLONLY
-L	repetytori	71	N	NEUT;PLONLY
+L	oficj	71	N	NEUT
+L	repetytori	71	N	NEUT
 L	współlokator	1	N	
 L	wszys	5370	ADJ	
 L	dol	490	V	
@@ -28597,7 +28597,7 @@ L	bażan	97	N	MASC
 L	chlani	0	N	NEUT
 L	chłam	4	N	
 L	dopłaca	23	V	
-L	fat	71	N	NEUT;PLONLY
+L	fat	71	N	NEUT
 L	gonciarz	93	N	
 L	gołuchows	3	ADJ	
 L	gujańs	278	ADJ	
@@ -28701,7 +28701,7 @@ L	populizm	4	N	MASC
 L	przeciętnoś	22	N	FEM
 L	zaci	643	V	
 L	dra	42	N	FEM
-L	kurioz	71	N	NEUT;PLONLY
+L	kurioz	71	N	NEUT
 L	podgardl	333	N	
 L	rotor	39	N	
 L	samozwa	944	N	MASC
@@ -29574,7 +29574,7 @@ L	wir	46	N
 L	borowin	6	N	
 L	drapani	0	N	NEUT
 L	konfucjanizm	20	N	
-L	monstr	71	N	NEUT;PLONLY
+L	monstr	71	N	NEUT
 L	podstaw	3827	V	
 L	satanizm	20	N	
 L	zamierani	0	N	NEUT
@@ -29583,7 +29583,7 @@ L	lincz	116	N	MASC
 L	miel	4617	V	
 L	oportunizm	20	N	MASC
 L	poprzesta	784	V	
-L	remedi	71	N	NEUT;PLONLY
+L	remedi	71	N	NEUT
 L	baw	2258	N	MASC
 L	chwytak	19	N	
 L	gąsior	46	N	
@@ -30564,7 +30564,7 @@ L	kłusownictw	50	N
 L	obłąkan	172	ADJ	
 L	antykomunizm	64	N	MASC
 L	dwuznacznoś	24	N	FEM
-L	moratori	71	N	NEUT;PLONLY
+L	moratori	71	N	NEUT
 L	piercing	104	N	MASC
 L	podmie	303	V	
 L	przepęd	225	V	
@@ -31668,10 +31668,10 @@ L	stronniczoś	22	N	FEM
 L	zasobnoś	24	N	FEM
 L	śmig	7233	ADJ	
 L	baobab	4	N	MASC
-L	kondomini	71	N	NEUT;PLONLY
+L	kondomini	71	N	NEUT
 L	kraken	37	N	MASC
 L	menadżer	1	N	
-L	peryge	71	N	NEUT;PLONLY
+L	peryge	71	N	NEUT
 L	przegrup	41	V	
 L	sadyzm	20	N	
 L	tchnie	10	N	NEUT
@@ -32446,7 +32446,7 @@ L	seps	35	N	FEM
 L	spadkodawc	72	N	MASC
 L	stru	55	N	FEM
 L	stylist	1	N	
-L	subsydi	71	N	NEUT;PLONLY
+L	subsydi	71	N	NEUT
 L	szczypior	67	N	MASC
 L	tande	28	N	FEM
 L	tasak	19	N	MASC
@@ -32931,11 +32931,11 @@ L	su	589	N
 L	acetylosalicylow	40	ADJ	
 L	antyklerykalizm	20	N	MASC
 L	ataksj	16	N	
-L	ekstrem	71	N	NEUT;PLONLY
+L	ekstrem	71	N	NEUT
 L	gnęb	628	V	
 L	hiragan	35	N	FEM
 L	klimatolo	84	N	
-L	oceanari	71	N	NEUT;PLONLY
+L	oceanari	71	N	NEUT
 L	olszan	1	N	
 L	outsourcing	104	N	
 L	pacyfizm	20	N	
@@ -34343,7 +34343,7 @@ L	spudł	642	V
 L	syzyfow	2	ADJ	
 L	udław	126	V	
 L	zrówn	2196	V	
-L	baptysteri	71	N	NEUT;PLONLY
+L	baptysteri	71	N	NEUT
 L	blef	4	N	MASC
 L	deflacj	11	N	FEM
 L	dyfuzor	39	N	MASC
@@ -34353,11 +34353,11 @@ L	krótkowłos	51	ADJ
 L	lejc	1274	N	PLONLY
 L	mesjanizm	20	N	MASC
 L	nihilizm	20	N	
-L	ossuari	71	N	NEUT;PLONLY
+L	ossuari	71	N	NEUT
 L	polędwic	21	N	FEM
 L	postrzyżyn	75	N	PLONLY
-L	postscript	71	N	NEUT;PLONLY
-L	prosektori	71	N	NEUT;PLONLY
+L	postscript	71	N	NEUT
+L	prosektori	71	N	NEUT
 L	prostowani	0	N	
 L	przytulan	1	N	
 L	skowy	221	N	MASC
@@ -34434,7 +34434,7 @@ L	siud	236	N	FEM
 L	tradycjonalizm	20	N	
 L	uiszcza	23	V	
 L	załom	4	N	
-L	astrolabi	71	N	NEUT;PLONLY
+L	astrolabi	71	N	NEUT
 L	asump	8	N	MASC
 L	breakdan	3195	N	MASC
 L	chłodnik	19	N	MASC
@@ -34516,7 +34516,7 @@ L	omam	126	V
 L	osób	1	N	
 L	osłupieni	0	N	
 L	pandemoni	160	N	NEUT;PLONLY
-L	pens	71	N	NEUT;PLONLY
+L	pens	71	N	NEUT
 L	piętnastolat	243	N	MASC
 L	piętnastolat	46	N	MASC
 L	podr	1102	V	
@@ -36010,7 +36010,7 @@ L	cew	6	N	FEM
 L	cykori	11	N	
 L	czakr	26	N	
 L	dociska	23	V	
-L	dormitori	71	N	NEUT;PLONLY
+L	dormitori	71	N	NEUT
 L	dostaw	126	V	
 L	dyskredyt	49	V	
 L	etyl	102	N	
@@ -36044,7 +36044,7 @@ L	odzieni	0	N	NEUT
 L	opał	1	N	FEM
 L	oszukan	229	ADJ	
 L	osł	294	N	
-L	peryheli	71	N	NEUT;PLONLY
+L	peryheli	71	N	NEUT
 L	pies	1867	ADJ	
 L	pikanteri	11	N	
 L	pisem	70	N	
@@ -38088,7 +38088,7 @@ L	wol	28	N	FEM
 L	współwystęp	49	V	
 L	wstrzymywani	0	N	NEUT
 L	wtrącani	0	N	NEUT
-L	wujostw	1359	N	MASC;PLONLY
+L	wujostw	1359	N	MASC
 L	wygładzani	0	N	NEUT
 L	wyizol	41	V	
 L	wyliczani	0	N	NEUT
@@ -38155,7 +38155,7 @@ L	komunikatywnoś	15	N	FEM
 L	kołysani	0	N	NEUT
 L	kreatyn	45	N	FEM
 L	kucz	21	N	
-L	linole	71	N	NEUT;PLONLY
+L	linole	71	N	NEUT
 L	liryzm	20	N	
 L	luminescencj	16	N	
 L	maceracj	16	N	
@@ -38491,7 +38491,7 @@ L	buła	214	N	MASC
 L	chwalb	6	N	FEM
 L	dek	494	N	
 L	doszukiwani	0	N	
-L	empori	5503	N	NEUT;PLONLY
+L	empori	5503	N	NEUT
 L	gamra	48	N	
 L	history	1251	N	
 L	interludi	71	N	
@@ -40229,7 +40229,7 @@ L	ciap	1	N
 L	cyn	29	N	
 L	dagerotyp	4	N	MASC
 L	darowani	0	N	NEUT
-L	decor	71	N	NEUT;PLONLY
+L	decor	71	N	NEUT
 L	dążnoś	15	N	FEM
 L	efemeryd	33	N	FEM
 L	egzystencjalizm	20	N	MASC
@@ -40438,7 +40438,7 @@ L	chloroform	64	N	MASC
 L	czwartorzęd	184	N	MASC
 L	dekonspiracj	11	N	
 L	delegowani	0	N	NEUT
-L	delfinari	71	N	MASC;PLONLY
+L	delfinari	71	N	MASC
 L	diazepam	64	N	MASC
 L	dokarmiani	0	N	NEUT
 L	dokładani	0	N	NEUT
@@ -40454,11 +40454,11 @@ L	eksplorowani	0	N	NEUT
 L	entalpi	11	N	FEM
 L	erygowani	0	N	NEUT
 L	erysty	122	N	FEM
-L	estuari	71	N	NEUT;PLONLY
+L	estuari	71	N	NEUT
 L	etykietowani	0	N	NEUT
 L	ewakuowani	0	N	NEUT
 L	faworyzowani	0	N	NEUT
-L	fokari	71	N	NEUT;PLONLY
+L	fokari	71	N	NEUT
 L	garbowani	0	N	NEUT
 L	grywalnoś	15	N	FEM
 L	guwerner	34	N	MASC
@@ -40478,7 +40478,7 @@ L	knowa	10	N
 L	kobieciarz	261	N	MASC
 L	kolein	6	N	
 L	kolektywizm	1654	N	MASC
-L	kolumbari	71	N	NEUT;PLONLY
+L	kolumbari	71	N	NEUT
 L	kolędowani	0	N	NEUT
 L	kompensator	39	N	
 L	koniuch	1212	N	MASC
@@ -43582,7 +43582,7 @@ L	śnie	386	N	FEM
 L	kwater	49	V	
 L	literaln	237	ADJ	
 L	abstrakcjonizm	20	N	MASC
-L	addend	71	N	MASC;PLONLY
+L	addend	71	N	MASC
 L	adenin	45	N	FEM
 L	adrenergiczn	68	ADJ	
 L	aglutynacj	16	N	FEM
@@ -43600,7 +43600,7 @@ L	astryld	106	N	PLONLY
 L	autokreacj	11	N	FEM
 L	balneologi	16	N	FEM
 L	bania	2031	ADJ	
-L	beneficj	71	N	NEUT;PLONLY
+L	beneficj	71	N	NEUT
 L	bil	915	N	MASC
 L	biskajs	25	ADJ	
 L	bujnoś	15	N	FEM
@@ -43649,7 +43649,7 @@ L	klaskani	0	N	NEUT
 L	klinik	19	N	MASC
 L	kmiec	866	ADJ	
 L	kompleksowoś	15	N	FEM
-L	konsyli	71	N	NEUT;PLONLY
+L	konsyli	71	N	NEUT
 L	kopalnictw	4376	N	NEUT
 L	kopułow	68	ADJ	
 L	koronkarstw	50	N	NEUT
@@ -44622,7 +44622,7 @@ L	stowarzyszani	0	N
 L	streamer	34	N	MASC
 L	strącani	0	N	
 L	stwierdzani	0	N	
-L	suburbi	71	N	NEUT;PLONLY
+L	suburbi	71	N	NEUT
 L	symetrycznoś	24	N	FEM
 L	synchronicznoś	22	N	FEM
 L	synopty	12	N	
@@ -44934,7 +44934,7 @@ L	żarliwoś	22	N
 L	żołnierzyk	2612	N	MASC
 L	U	2827	N	FEM
 L	abor	8	N	MASC
-L	absurd	71	N	NEUT;PLONLY
+L	absurd	71	N	NEUT
 L	acyklowir	183	N	
 L	adamas	1027	N	
 L	adiant	71	N	
@@ -45176,8 +45176,8 @@ L	osyp	4	N
 L	owsic	21	N	
 L	pajd	33	N	FEM
 L	paliwod	1689	N	MASC
-L	panoptik	71	N	NEUT;PLONLY
-L	paparazz	4420	N	MASC;PLONLY
+L	panoptik	71	N	NEUT
+L	paparazz	4420	N	MASC
 L	pap	4418	N	MASC
 L	parostat	67	N	MASC
 L	parzyd	144	N	
@@ -59094,7 +59094,7 @@ L	ahins	35	N	FEM
 L	akonityn	45	N	FEM
 L	akordy	122	N	FEM
 L	akrolein	45	N	FEM
-L	akroteri	71	N	NEUT;PLONLY
+L	akroteri	71	N	NEUT
 L	aksjomaty	741	N	FEM
 L	aktomiozyn	45	N	FEM
 L	aktynomikoz	35	N	FEM
@@ -59105,7 +59105,7 @@ L	alergicznoś	15	N	FEM
 L	alfabetycznoś	15	N	FEM
 L	alizaryn	35	N	FEM
 L	alpinisty	54	N	FEM
-L	aluwi	71	N	NEUT;PLONLY
+L	aluwi	71	N	NEUT
 L	amantadyn	35	N	FEM
 L	ambitnoś	15	N	FEM
 L	amoralnoś	15	N	FEM
@@ -59116,18 +59116,18 @@ L	androginicznoś	15	N	FEM
 L	anim	1286	N	MASC
 L	anizotropowoś	15	N	FEM
 L	ankyloz	45	N	FEM
-L	antycentr	71	N	NEUT;PLONLY
+L	antycentr	71	N	NEUT
 L	antykw	35	N	FEM
 L	antypiryn	45	N	FEM
 L	antypolskoś	15	N	FEM
 L	antypowieś	15	N	FEM
-L	apelatiw	71	N	NEUT;PLONLY
+L	apelatiw	71	N	NEUT
 L	aplikatur	176	N	FEM
-L	appellativ	71	N	NEUT;PLONLY
+L	appellativ	71	N	NEUT
 L	arabi	54	N	FEM
 L	arabszczy	309	N	FEM
 L	archaicznoś	15	N	FEM
-L	arcosoli	71	N	NEUT;PLONLY
+L	arcosoli	71	N	NEUT
 L	artemizyn	45	N	FEM
 L	arterioskleroz	45	N	FEM
 L	ashwagand	3669	N	FEM
@@ -59197,7 +59197,7 @@ L	ciżb	6	N	FEM
 L	collectiv	160	N	NEUT;PLONLY
 L	curios	160	N	NEUT;PLONLY
 L	cybernety	12	N	MASC
-L	cybori	71	N	NEUT;PLONLY
+L	cybori	71	N	NEUT
 L	cynaryn	35	N	FEM
 L	cyproheptadyn	45	N	FEM
 L	cytyzyn	35	N	FEM
@@ -59247,15 +59247,15 @@ L	ekisty	54	N	FEM
 L	ekologicznoś	15	N	FEM
 L	ekspresyjnoś	15	N	FEM
 L	ekwilibrysty	54	N	FEM
-L	ekwinokcj	71	N	NEUT;PLONLY
+L	ekwinokcj	71	N	NEUT
 L	elanobawełn	45	N	FEM
 L	elasmoteri	160	N	NEUT;PLONLY
 L	elektromechani	12	N	MASC
 L	elektromechani	122	N	FEM
 L	elektroujemnoś	15	N	FEM
 L	epi	12	N	MASC
-L	epitalami	71	N	NEUT;PLONLY
-L	eremitori	71	N	NEUT;PLONLY
+L	epitalami	71	N	NEUT
+L	eremitori	71	N	NEUT
 L	ergonomicznoś	15	N	FEM
 L	ergotamin	45	N	FEM
 L	estetycznoś	15	N	FEM
@@ -59411,7 +59411,7 @@ L	lansad	33	N	FEM
 L	larari	160	N	NEUT;PLONLY
 L	latyfundi	160	N	NEUT;PLONLY
 L	legionelloz	35	N	FEM
-L	leprozori	71	N	NEUT;PLONLY
+L	leprozori	71	N	NEUT
 L	lewor	46	N	MASC
 L	litworow	40	ADJ	
 L	loratadyn	35	N	FEM
@@ -59629,7 +59629,7 @@ L	promienic	21	N	FEM
 L	promienioczułoś	15	N	FEM
 L	promienistoś	15	N	FEM
 L	promiennoś	15	N	FEM
-L	propri	71	N	NEUT;PLONLY
+L	propri	71	N	NEUT
 L	prospektywnoś	15	N	FEM
 L	prostacz	27	N	MASC
 L	prostacz	1	N	FEM
@@ -59698,7 +59698,7 @@ L	rekurencyjnoś	15	N	FEM
 L	relatywnoś	15	N	FEM
 L	renesansowoś	15	N	FEM
 L	rentgenodiagnosty	122	N	FEM
-L	responsori	71	N	NEUT;PLONLY
+L	responsori	71	N	NEUT
 L	responsywnoś	15	N	FEM
 L	retor	284	N	MASC
 L	retrospektywnoś	15	N	FEM
@@ -59747,7 +59747,7 @@ L	smacznoś	15	N	FEM
 L	smakowitoś	15	N	FEM
 L	soba	42	N	FEM
 L	socjalnoś	15	N	FEM
-L	solilokwi	71	N	NEUT;PLONLY
+L	solilokwi	71	N	NEUT
 L	spawalnoś	15	N	FEM
 L	spermidyn	35	N	FEM
 L	spermin	35	N	FEM
@@ -59764,7 +59764,7 @@ L	sulfadiazyn	35	N	FEM
 L	superlatyw	4	N	MASC
 L	surrealistycznoś	15	N	FEM
 L	sułtan	27	N	MASC
-L	syncyti	71	N	NEUT;PLONLY
+L	syncyti	71	N	NEUT
 L	synonimicznoś	15	N	FEM
 L	szacownoś	15	N	FEM
 L	szczerbatoś	15	N	FEM
@@ -59839,7 +59839,7 @@ L	wiernopoddańczoś	15	N	FEM
 L	wiewiórczak	32	N	MASC
 L	wieśniacz	27	N	MASC
 L	wirtualnoś	15	N	FEM
-L	wiwari	71	N	NEUT;PLONLY
+L	wiwari	71	N	NEUT
 L	wnęk	13	N	MASC
 L	wojacz	27	N	MASC
 L	womitori	160	N	NEUT;PLONLY
@@ -64766,7 +64766,7 @@ L	bławatnik	32	N	MASC
 L	błonkowa	1128	ADJ	
 L	błotniar	1	N	
 L	cali	209	N	FEM
-L	cannol	4419	N	NEUT;PLONLY
+L	cannol	4419	N	NEUT
 L	cechowni	57	N	
 L	cenotaf	4	N	MASC
 L	checz	540	N	FEM
@@ -65168,7 +65168,7 @@ L	oniksztyńs	3	ADJ
 L	opancerz	86	V	
 L	opina	23	V	
 L	ordyńs	186	ADJ	
-L	organell	71	N	NEUT;PLONLY
+L	organell	71	N	NEUT
 L	orlicz	1	N	
 L	ortograf	14	N	MASC
 L	orzechow	287	N	
@@ -66373,7 +66373,7 @@ L	barglik	32	N
 L	bariatr	26	N	FEM
 L	barkarol	226	N	FEM
 L	barometryczn	40	ADJ	
-L	baronostw	1359	N	MASC;PLONLY
+L	baronostw	1359	N	MASC
 L	baronostw	4423	N	NEUT
 L	bartnic	21	N	
 L	barwen	6	N	FEM
@@ -67107,7 +67107,7 @@ L	handel	732	N
 L	hanzea	96	N	
 L	harbuz	170	N	
 L	harmonist	1	N	
-L	harmoni	71	N	NEUT;PLONLY
+L	harmoni	71	N	NEUT
 L	hasłow	53	N	
 L	hazarski	212	N	MASC
 L	hałaśliwoś	22	N	
@@ -69160,7 +69160,7 @@ L	wpeł	6447	V
 L	wprawieni	0	N	
 L	wroni	259	N	
 L	wrot	1	N	FEM
-L	wrot	1	N	PLONLY
+L	wrot	1	N	
 L	wrzaskliw	2	ADJ	
 L	wrzeci	6613	N	MASC
 L	wrześniak	32	N	MASC
@@ -76393,7 +76393,7 @@ L	Komornick	47	PROPN
 L	Komornic	9	PROPN	
 L	Komorowsk	47	PROPN	
 L	Komorows	9	PROPN	
-L	Komor	5567	PROPN	PLONLY
+L	Komor	5567	PROPN	
 L	Komoryjczy	12	N	MASC
 L	Komorz	375	PROPN	NEUT
 L	Komos	58	PROPN	

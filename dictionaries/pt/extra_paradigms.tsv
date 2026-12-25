@@ -1,0 +1,15 @@
+o	DET	DEF;ART	o=MASC;SG a=FEM;SG os=MASC;PL as=FEM;PL
+um	DET	INDF;ART	um=MASC;SG uma=FEM;SG uns=MASC;PL umas=FEM;PL
+do	DET	DEF;ART	do=MASC;SG da=FEM;SG dos=MASC;PL das=FEM;PL
+no	DET	DEF;ART	no=MASC;SG na=FEM;SG nos=MASC;PL nas=FEM;PL
+ao	DET	DEF;ART	ao=MASC;SG à=FEM;SG aos=MASC;PL às=FEM;PL
+pelo	DET	DEF;ART	pelo=MASC;SG pela=FEM;SG pelos=MASC;PL pelas=FEM;PL
+num	DET	INDF;ART	num=MASC;SG numa=FEM;SG nuns=MASC;PL numas=FEM;PL
+dum	DET	INDF;ART	dum=MASC;SG duma=FEM;SG duns=MASC;PL dumas=FEM;PL
+deste	DET	DEM	deste=MASC;SG desta=FEM;SG destes=MASC;PL destas=FEM;PL
+desse	DET	DEM	desse=MASC;SG dessa=FEM;SG desses=MASC;PL dessas=FEM;PL
+daquele	DET	DEM	daquele=MASC;SG daquela=FEM;SG daqueles=MASC;PL daquelas=FEM;PL
+neste	DET	DEM	neste=MASC;SG nesta=FEM;SG nestes=MASC;PL nestas=FEM;PL
+nesse	DET	DEM	nesse=MASC;SG nessa=FEM;SG nesses=MASC;PL nessas=FEM;PL
+naquele	DET	DEM	naquele=MASC;SG naquela=FEM;SG naqueles=MASC;PL naquelas=FEM;PL
+àquele	DET	DEM	àquele=MASC;SG àquela=FEM;SG àqueles=MASC;PL àquelas=FEM;PL

@@ -5033,7 +5033,7 @@ L	pr	3204	N	MASC
 L	fotografi	3	N	FEM
 L	obsah	439	V	
 L	kni	104	N	FEM
-L	paní	639	N	FEM;PLONLY
+L	paní	639	N	FEM
 L	průbě	96	N	MASC
 L	vě	12	N	MASC
 L	parlament	71	N	MASC
@@ -14071,7 +14071,7 @@ L	pedagož	1	N	FEM
 L	věhlas	1342	N	
 L	výherní	7	ADJ	
 L	truc	961	N	MASC
-L	orgi	3	N	FEM;PLONLY
+L	orgi	3	N	FEM
 L	bob	893	N	MASC
 L	hladí	12	N	MASC
 L	rybaření	29	N	NEUT
@@ -20333,7 +20333,7 @@ L	dram	0	N	MASC
 L	opíj	332	V	
 L	retrográdní	9	ADJ	
 L	ší	48	N	
-L	preceden	2975	N	NEUT;PLONLY
+L	preceden	2975	N	NEUT
 L	stupňování	6	N	NEUT
 L	šestinedělí	29	N	NEUT
 L	hlazení	29	N	NEUT
@@ -30762,7 +30762,7 @@ L	abdominální	9	ADJ
 L	bioaktivní	10	ADJ	
 L	boxer	1	N	FEM
 L	brániční	7	ADJ	
-L	budižkničem	3094	N	MASC;FEM;NEUT;PLONLY
+L	budižkničem	3094	N	MASC;FEM;NEUT
 L	cerebrální	9	ADJ	
 L	doubravní	12	N	MASC
 L	dálnopis	56	N	
@@ -47075,7 +47075,7 @@ L	Mátl	5	PROPN
 L	Mázl	5	PROPN	
 L	Máčal	11	PROPN	
 L	Má	503	PROPN	
-L	Máří	639	N	FEM;PLONLY
+L	Máří	639	N	FEM
 L	Máš	119	PROPN	
 L	Má	1188	N	FEM
 L	Má	3811	N	MASC

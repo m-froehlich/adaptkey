@@ -2775,7 +2775,7 @@ L	pagrindin	10	ADJ
 L	gal	1524	V	
 L	suk	1245	V	
 L	rinktin	7	N	FEM
-L	piet	1615	N	MASC;PLONLY
+L	piet	1615	N	MASC
 L	taut	3	N	FEM
 L	did	733	ADJ	
 L	did	710	ADJ	*RARE
@@ -2944,7 +2944,7 @@ L	pavard	52	N	FEM
 L	link	924	V	
 L	už	670	V	
 L	sal	3	N	FEM
-L	varžyb	97	N	FEM;PLONLY
+L	varžyb	97	N	FEM
 L	kryp	44	N	FEM
 L	švietim	0	N	MASC
 L	vyriausyb	4	N	FEM
@@ -3018,7 +3018,7 @@ L	transport	0	N	MASC
 L	versij	1	N	FEM
 L	trener	6	N	MASC
 L	kar	16	N	
-L	min	1155	N	FEM;PLONLY
+L	min	1155	N	FEM
 L	stal	0	N	MASC
 L	aišk	1275	ADJ	
 L	medžiag	3	N	FEM
@@ -3196,7 +3196,7 @@ L	šven	905	ADJ
 L	struktūr	1	N	FEM
 L	sekretori	80	N	MASC
 L	rank	3	N	FEM
-L	tiksl	478	N	MASC;PLONLY
+L	tiksl	478	N	MASC
 L	popieži	37	N	
 L	žin	802	V	
 L	at	567	V	
@@ -3217,7 +3217,7 @@ L	gynyb	3	N
 L	sulauk	994	V	
 L	tarnyb	3	N	FEM
 L	gamin	934	V	
-L	rinkim	70	N	MASC;PLONLY
+L	rinkim	70	N	MASC
 L	šven	39	N	FEM
 L	teorij	3	N	FEM
 L	atminim	2	N	MASC
@@ -3237,7 +3237,7 @@ L	aprašym	0	N	MASC
 L	pavyk	988	V	
 L	prasm	4	N	FEM
 L	lengv	361	ADJ	
-L	atrank	3	N	PLONLY
+L	atrank	3	N	
 L	sk	709	V	
 L	švies	3	N	FEM
 L	krikščion	5	N	MASC
@@ -3356,7 +3356,7 @@ L	vėj	36	N	MASC
 L	organiz	1226	V	
 L	koj	311	N	FEM
 L	žied	0	N	
-L	raudon	3	N	PLONLY
+L	raudon	3	N	
 L	užduo	44	N	FEM
 L	laik	1401	V	
 L	ordin	2	N	MASC
@@ -3514,7 +3514,7 @@ L	į	573	V
 L	vakar	216	N	
 L	jaun	417	ADJ	
 L	mok	1474	V	
-L	vestuv	173	N	FEM;PLONLY
+L	vestuv	173	N	FEM
 L	angl	51	N	
 L	atlikėj	1	N	FEM
 L	dailinink	0	N	
@@ -3556,10 +3556,10 @@ L	būta	306	V
 L	susij	1591	V	
 L	susij	1574	ADJ	
 L	kunigaikš	18	N	
-L	prūs	60	N	PLONLY
+L	prūs	60	N	
 L	rung	58	N	FEM
 L	leidykl	3	N	FEM
-L	juod	3	N	PLONLY
+L	juod	3	N	
 L	vietov	7	N	FEM
 L	sąlyg	3	N	FEM
 L	el	643	V	
@@ -3663,7 +3663,7 @@ L	elit	2	N	MASC
 L	bruož	0	N	MASC
 L	paskir	58	N	FEM
 L	sal	4	N	FEM
-L	sal	4	N	PLONLY
+L	sal	4	N	
 L	suteikt	1	N	FEM
 L	serial	2	N	MASC
 L	ra	853	V	
@@ -3746,10 +3746,10 @@ L	artim	403	ADJ	MASC
 L	byl	3	N	
 L	artim	0	N	MASC;*RARE
 L	piln	187	ADJ	
-L	pajam	97	N	FEM;PLONLY
+L	pajam	97	N	FEM
 L	atmin	973	V	
 L	pasiūlym	0	N	MASC
-L	turist	60	N	PLONLY
+L	turist	60	N	
 L	lėš	57	N	FEM;PLONLY
 L	gyventoj	36	N	MASC
 L	sprendim	0	N	MASC
@@ -3860,7 +3860,7 @@ L	tibet	2	N	MASC
 L	var	25	N	
 L	paruoš	982	V	
 L	archyv	0	N	
-L	smegen	274	N	FEM;PLONLY
+L	smegen	274	N	FEM
 L	botanik	3	N	
 L	koncentracij	3	N	
 L	žini	3	N	FEM
@@ -3935,7 +3935,7 @@ L	dirbin	33	N	MASC
 L	mer	0	N	MASC
 L	žingsn	6	N	MASC
 L	žol	4	N	
-L	mari	97	N	FEM;PLONLY
+L	mari	97	N	FEM
 L	kompiuter	6	N	MASC
 L	korpus	2	N	MASC
 L	rink	3	N	FEM
@@ -3948,7 +3948,7 @@ L	religin	10	ADJ
 L	demokratin	10	ADJ	
 L	šilum	1	N	FEM
 L	link	1530	V	
-L	slav	60	N	PLONLY
+L	slav	60	N	
 L	žvalgyb	1	N	FEM
 L	kongres	2	N	MASC
 L	atskir	38	V	
@@ -4263,7 +4263,7 @@ L	tremtin	33	N	MASC
 L	stačiatik	6	N	
 L	gen	44	N	FEM
 L	reiškin	33	N	MASC
-L	atostog	97	N	FEM;PLONLY
+L	atostog	97	N	FEM
 L	baltym	2	N	MASC
 L	atgimim	2	N	MASC
 L	atidar	277	V	
@@ -4421,7 +4421,7 @@ L	sektori	37	N	MASC
 L	reakcij	1	N	FEM
 L	duon	1	N	FEM
 L	vargon	22	N	PLONLY
-L	riebal	70	N	MASC;PLONLY
+L	riebal	70	N	MASC
 L	pranciškon	2	N	MASC
 L	personal	2	N	MASC
 L	kamp	0	N	
@@ -4656,7 +4656,7 @@ L	apraš	1392	V
 L	bals	6	N	
 L	populiacij	1	N	FEM
 L	klaus	1468	V	
-L	pilk	3	N	PLONLY
+L	pilk	3	N	
 L	įrašym	2	N	MASC
 L	didė	62	V	
 L	vadybinink	2	N	MASC
@@ -4791,7 +4791,7 @@ L	įsitvirtin	1136	V
 L	nukri	863	V	
 L	main	323	N	MASC
 L	tank	1328	ADJ	
-L	kortel	4	N	PLONLY
+L	kortel	4	N	
 L	kortel	7	N	FEM
 L	stieb	2	N	MASC
 L	džiaug	1162	V	
@@ -4981,11 +4981,11 @@ L	nuotol	5	N	MASC
 L	ištis	376	ADJ	
 L	prašym	0	N	MASC
 L	koncepcij	1	N	FEM
-L	lub	97	N	FEM;PLONLY
+L	lub	97	N	FEM
 L	pusiasal	6	N	
 L	klan	0	N	
 L	pasisten	632	V	
-L	vakar	70	N	MASC;PLONLY
+L	vakar	70	N	MASC
 L	divizij	1	N	FEM
 L	plis	54	V	
 L	būgn	2	N	MASC
@@ -5095,7 +5095,7 @@ L	gim	907	ADJ
 L	takel	5	N	MASC
 L	abėcėl	4	N	
 L	k	1594	V	
-L	kepen	274	N	FEM;PLONLY
+L	kepen	274	N	FEM
 L	devyni	91	NUM	
 L	sprogim	0	N	MASC
 L	miestie	32	N	MASC
@@ -5103,7 +5103,7 @@ L	kurtis	42	V
 L	meniu	42	N	MASC
 L	surinkt	1	N	FEM
 L	metalin	10	ADJ	
-L	keln	173	N	FEM;PLONLY
+L	keln	173	N	FEM
 L	bėd	1	N	FEM
 L	nesutarim	2	N	MASC
 L	viking	2	N	MASC
@@ -5170,7 +5170,7 @@ L	užsidirb	50	V
 L	vys	256	V	
 L	berž	0	N	
 L	pol	5	N	MASC
-L	marškini	70	N	MASC;PLONLY
+L	marškini	70	N	MASC
 L	tyrinėjim	2	N	MASC
 L	kolūk	6	N	MASC
 L	kvartal	2	N	MASC
@@ -5210,7 +5210,7 @@ L	darbuotoj	3	N
 L	suvaldy	23	V	
 L	egzamin	0	N	MASC
 L	žvyr	0	N	
-L	atom	60	N	PLONLY
+L	atom	60	N	
 L	david	2	N	MASC
 L	koalicij	1	N	FEM
 L	masaž	2	N	MASC
@@ -5572,7 +5572,7 @@ L	papuošal	0	N
 L	plokštum	312	N	
 L	įregistr	165	V	
 L	emigrant	2	N	MASC
-L	ryt	70	N	MASC;PLONLY
+L	ryt	70	N	MASC
 L	apval	1274	ADJ	
 L	aplinkyb	4	N	FEM
 L	neapykant	1	N	FEM
@@ -5623,7 +5623,7 @@ L	keliuk	2	N	MASC
 L	varp	3	N	
 L	suprojektuot	1	N	FEM
 L	kosmin	5	N	MASC
-L	graf	60	N	PLONLY
+L	graf	60	N	
 L	apskaiči	1213	V	
 L	pajėgum	2	N	MASC
 L	židin	33	N	MASC
@@ -5678,7 +5678,7 @@ L	naikintuv	0	N
 L	rūb	2	N	MASC
 L	koral	0	N	
 L	koncern	2	N	MASC
-L	akini	70	N	MASC;PLONLY
+L	akini	70	N	MASC
 L	bendravim	0	N	MASC
 L	sindrom	2	N	MASC
 L	netikėt	1	N	FEM
@@ -5759,7 +5759,7 @@ L	tikrov	7	N	FEM
 L	nuostat	2	N	MASC
 L	diet	1	N	FEM
 L	prielaid	1	N	FEM
-L	daž	70	N	MASC;PLONLY
+L	daž	70	N	MASC
 L	staliuk	0	N	MASC
 L	nepasitenkinim	2	N	MASC
 L	pasidary	253	V	
@@ -6441,7 +6441,7 @@ L	įspė	99	V
 L	galingum	2	N	MASC
 L	viešin	23	V	
 L	apibrėžt	24	ADJ	
-L	oranžin	4	N	PLONLY
+L	oranžin	4	N	
 L	suprantam	56	ADJ	
 L	suprantam	526	V	*RARE
 L	puodel	5	N	MASC
@@ -6650,7 +6650,7 @@ L	tapytoj	45	N	MASC
 L	etnografin	5	N	MASC
 L	išvar	278	V	
 L	užsirašy	100	V	
-L	recept	60	N	PLONLY
+L	recept	60	N	
 L	recept	2	N	MASC
 L	spėlio	23	V	
 L	technologin	10	ADJ	
@@ -6673,7 +6673,7 @@ L	gelm	7	N	FEM
 L	gėr	5	N	MASC
 L	uran	9	N	MASC
 L	priesag	1	N	FEM
-L	papūg	3	N	PLONLY
+L	papūg	3	N	
 L	gir	3	N	
 L	strategin	10	ADJ	
 L	vaistin	10	ADJ	
@@ -6984,7 +6984,7 @@ L	kanon	2	N	MASC
 L	augintoj	45	N	MASC
 L	infliacij	3	N	
 L	apgalvo	38	V	
-L	žirkl	173	N	FEM;PLONLY
+L	žirkl	173	N	FEM
 L	virš	1446	V	
 L	pasikvies	160	V	
 L	susiet	1	N	FEM
@@ -7064,7 +7064,7 @@ L	t	662	V
 L	lopšel	5	N	MASC
 L	alkan	0	N	
 L	duodam	27	V	
-L	plaukik	60	N	PLONLY
+L	plaukik	60	N	
 L	plaukik	0	N	
 L	duodam	121	V	*RARE
 L	dešimt	544	ADJ	
@@ -7587,7 +7587,7 @@ L	peržiūr	1	N	FEM
 L	skrybėl	7	N	FEM
 L	ištar	231	V	
 L	prostat	3	N	
-L	tuštum	3	N	PLONLY
+L	tuštum	3	N	
 L	diding	1	N	FEM
 L	grub	1359	N	
 L	užtemim	0	N	
@@ -7841,7 +7841,7 @@ L	mar	249	N
 L	plut	3	N	
 L	senatv	7	N	
 L	ieškin	16	N	
-L	mikrofon	60	N	PLONLY
+L	mikrofon	60	N	
 L	trigub	1	N	FEM
 L	nukirs	54	V	
 L	mitologin	7	N	FEM
@@ -7849,7 +7849,7 @@ L	juvelyrik	1	N
 L	izoliacij	1	N	FEM
 L	smalsum	2	N	MASC
 L	pasitikrin	1133	V	
-L	saksofon	60	N	PLONLY
+L	saksofon	60	N	
 L	abud	1202	DET	
 L	grįst	1	N	FEM
 L	teis	1271	ADJ	
@@ -7893,7 +7893,7 @@ L	rašytin	20	ADJ
 L	grafin	7	N	FEM
 L	centralizuot	1	N	FEM
 L	patikimum	2	N	MASC
-L	liturgij	3	N	PLONLY
+L	liturgij	3	N	
 L	puot	1	N	FEM
 L	biust	2	N	MASC
 L	kištis	42	V	
@@ -8154,7 +8154,7 @@ L	kar	1179	ADJ
 L	lęš	6	N	MASC
 L	juvelyr	0	N	
 L	eskadril	7	N	FEM
-L	klij	70	N	MASC;PLONLY
+L	klij	70	N	MASC
 L	saulėgrąž	3	N	FEM
 L	air	6	N	MASC
 L	tyr	1	N	FEM
@@ -8216,7 +8216,7 @@ L	paklo	23	V
 L	gyvensen	1	N	FEM
 L	volfram	9	N	
 L	amerikietišk	2	N	MASC
-L	dingim	60	N	PLONLY
+L	dingim	60	N	
 L	nepavojing	24	ADJ	
 L	savisaug	1	N	FEM
 L	kinie	18	N	
@@ -8294,7 +8294,7 @@ L	vilkik	2	N	MASC
 L	citat	1	N	FEM
 L	šviestuv	2	N	MASC
 L	berkl	25	N	
-L	kirmin	60	N	PLONLY
+L	kirmin	60	N	
 L	tikin	98	V	
 L	pagund	1	N	FEM
 L	prestiž	2	N	MASC
@@ -8514,14 +8514,14 @@ L	nacizm	13	N	MASC
 L	minim	2	N	MASC
 L	tingin	16	N	
 L	kailini	22	N	PLONLY
-L	blizges	16	N	PLONLY
+L	blizges	16	N	
 L	užgrobt	1	N	FEM
 L	švilpuk	0	N	
 L	pade	613	V	
 L	nepanaš	87	ADJ	
 L	laik	1495	V	
 L	niūrus	59	ADJ	
-L	plauči	70	N	MASC;PLONLY
+L	plauči	70	N	MASC
 L	įgyt	1	N	FEM
 L	vės	1295	ADJ	
 L	menišk	49	ADJ	
@@ -8637,7 +8637,7 @@ L	buk	0	N	MASC
 L	pinig	0	N	MASC
 L	dėl	4	N	FEM
 L	datul	4	N	
-L	tauk	70	N	MASC;PLONLY
+L	tauk	70	N	MASC
 L	kiemel	6	N	
 L	put	1	N	FEM
 L	liemenėl	4	N	
@@ -8658,7 +8658,7 @@ L	traktat	2	N	MASC
 L	kaimišk	1	N	FEM
 L	semb	1	N	FEM
 L	menk	4	N	FEM
-L	išmat	97	N	FEM;PLONLY
+L	išmat	97	N	FEM
 L	kalbėjim	2	N	MASC
 L	diding	2	N	MASC
 L	priedang	1	N	FEM
@@ -8955,10 +8955,10 @@ L	visuotin	20	ADJ
 L	pašėl	1577	ADJ	
 L	vanil	7	N	FEM
 L	reglamentavim	2	N	MASC
-L	vat	3	N	PLONLY
+L	vat	3	N	
 L	suom	4	N	
 L	integr	1238	V	
-L	gelt	3	N	PLONLY
+L	gelt	3	N	
 L	negalim	56	ADJ	
 L	seksualin	7	N	FEM
 L	smurtau	23	V	
@@ -8987,7 +8987,7 @@ L	tikrinim	2	N	MASC
 L	pajėg	87	ADJ	
 L	nuslopin	23	V	
 L	pasyv	72	ADJ	
-L	atol	60	N	PLONLY
+L	atol	60	N	
 L	atol	0	N	
 L	gestap	0	PROPN	
 L	patirt	1	N	FEM
@@ -9104,7 +9104,7 @@ L	čiulp	132	V
 L	velsie	18	N	
 L	muziejininkyst	34	N	
 L	šariat	9	N	
-L	vegetar	60	N	PLONLY
+L	vegetar	60	N	
 L	miškotvark	1	N	
 L	kabal	3	N	
 L	neatpaž	683	V	
@@ -10359,7 +10359,7 @@ L	uošv	4	N	FEM
 L	miligram	0	N	
 L	puik	3	N	
 L	aklum	9	N	
-L	ksilofon	60	N	PLONLY
+L	ksilofon	60	N	
 L	kaltindam	27	V	
 L	pritardam	27	V	
 L	serbišk	43	ADJ	
@@ -10374,7 +10374,7 @@ L	krap	13	N	MASC
 L	vaivor	0	N	
 L	antidalel	4	N	
 L	opšr	63	N	
-L	prūs	4	N	PLONLY
+L	prūs	4	N	
 L	ruten	25	N	
 L	baln	363	ADJ	
 L	armėnišk	43	ADJ	
@@ -10882,7 +10882,7 @@ L	kilstel	175	V
 L	landžio	128	V	
 L	skubin	98	V	
 L	tarmėtyr	1	N	
-L	dupin	60	N	PLONLY
+L	dupin	60	N	
 L	ert	94	ADJ	
 L	americ	5	N	
 L	ašm	55	N	
@@ -10989,9 +10989,9 @@ L	brė	776	V
 L	v	663	V	
 L	šlam	118	V	
 L	maik	4	N	
-L	barzdel	4	N	PLONLY
+L	barzdel	4	N	
 L	maltie	161	N	PLONLY
-L	pu	17	N	PLONLY
+L	pu	17	N	
 L	azerbaidžanie	17	N	
 L	išnaudotoj	3	N	
 L	krikštaduk	17	N	
@@ -11140,7 +11140,7 @@ L	įsižei	858	V
 L	andorie	161	N	PLONLY
 L	bekrauj	143	ADJ	
 L	graf	3	N	
-L	milisekund	52	N	PLONLY
+L	milisekund	52	N	
 L	sekundė	1655	N	
 L	apgaudam	27	V	
 L	apkeliaudam	27	V	
