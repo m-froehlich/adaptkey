@@ -32,3 +32,6 @@ dictionaries/ru/bigram.tsv
 
 # D-688: compressed raw source dumps for the word-form extraction (hundreds of MB each, one folder per language).
 dictionaries/dumps/
+
+# Notes that belong to the project history but are private, such as names from a learned-words export.
+/doc/private/

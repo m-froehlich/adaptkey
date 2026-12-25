@@ -11,6 +11,8 @@ root causes, rejected alternatives, and the reasoning behind each choice.
   [`AdaptKey-Progress.md`](AdaptKey-Progress.md).
 - Every `D-xxx` topic's short label lives in
   [`AdaptKey-Topics.md`](AdaptKey-Topics.md); a topic is cited as `D-xxx (Short Label)`.
+- Since 2026-12-24 the **content of the dictionaries** has its own journal,
+  [`AdaptKey-Dictionary.md`](AdaptKey-Dictionary.md).
 - This file is deliberately never rewritten or condensed — a later entry may supersede an earlier one's
   conclusion, but the earlier entry stays as-written. Append new `## §N - ...` sections here; never edit or
   fold an existing one.

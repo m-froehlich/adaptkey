@@ -20,7 +20,8 @@ Format: `word<TAB>frequency<TAB>categories<TAB>base form`. The last two may be e
 typed the word, so never copy it into the dictionary.
 
 **Privacy:** nothing from the export that was not taken over may appear in a committed file, a commit message or a test. That
-includes lists of rejected words: names of family members and places are typical entries.
+includes lists of rejected words: names of family members and places are typical entries. They go into the private journal, see
+step 8.
 
 ## 2. Sort by relation to the stock
 
@@ -109,7 +110,12 @@ Bigrams go into `bigram.tsv` in lower case. Both words need a row in `dict.tsv`.
   first. Remind the user to make a backup.
 - Report: how many entries were in stock, added and left out; what was changed beyond the wish; where you decided against a wish,
   and why.
-- Record the round in the plan, without private words. The user deletes the export when they like; the committed list is enough to
+- Record the round in the dictionary journal `doc/books/AdaptKey-Dictionary.md`: numbers, new rules with their reason, the user's
+  decisions, lessons. Its head says what belongs there.
+- Record what is private in `doc/private/AdaptKey-Dictionary-Private.md`, under the same date: the words left out and why, and what
+  personal abbreviations mean. The public journal only says "n private entries, see the private journal". The file is ignored by Git;
+  check with `git check-ignore` before writing, and create it if this machine has none.
+- The user deletes the export when they like; the committed list is enough to
   repeat the run.
 
 ## Pitfalls

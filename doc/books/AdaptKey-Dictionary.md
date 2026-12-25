@@ -1,0 +1,102 @@
+# AdaptKey — Dictionary Journal
+
+The decision journal for the content of the dictionaries, for all languages: what went in or out, which rules exist, why, and what the
+user decided. Started on 2026-12-25 with the German rounds of D-688 (Dictionary Word Forms). Earlier dictionary work is in
+`AdaptKey-History.md`.
+
+- **Append only.** A new round goes to the end. A later round may correct an earlier one, but the earlier entry stays.
+- **What belongs here:** date, language, pack version, sources, numbers before and after, new rules and their reason, decisions,
+  mistakes and what they taught, open points.
+- **What does not:** complete word lists. They are in `dictionaries/<code>/`; name the file. The plan `dictionary-word-forms.md`
+  holds the technical detail.
+- **Private matters** (names, places, personal abbreviations from a user's export) never go here. Write "n private entries, see the
+  private journal". That is `doc/private/AdaptKey-Dictionary-Private.md`, which Git ignores and which exists only on the
+  maintainer's machine.
+- **The procedure** for handling an export of learned words is the recipe `learned-words-intake.md`.
+
+## Standing decisions
+
+| Decision | By, since |
+|---|---|
+| No device may be left with an incomplete dictionary (data level) | user, 2026-12-24 |
+| A licence must never endanger F-Droid | user, 2026-12-24 |
+| Invented forms go, vocabulary growth is welcome | user, 2026-12-24 |
+| All 32 languages get the same treatment, German first | user, 2026-12-24 |
+| Finance, politics and IT count as everyday vocabulary | user, 2026-12-24 |
+| A word that is a noun only by nominalisation is written small ("anfassen") | user, 2026-12-24 |
+| OTHER means adverbs, pronouns, conjunctions and the like, not the adverbial use of an adjective | session, 2026-12-24 |
+| No names of persons, places, companies or products, unless well known and asked for | D-504 and D-610; the exception by the user, 2026-12-25 |
+| Everything published has version 65 until all languages are done; test packs count up from there | session, 2026-12-24 |
+
+## German
+
+| Pack | Rows | State |
+|---|---|---|
+| 65 | 183,195 | published |
+| 65, first test pack | 208,539 | word families, new vocabulary, first learned words |
+| 66 | 208,510 | spelling and categories, first round |
+| 67 | 208,485 | categories derived from the sources |
+| 68 | 208,507 | the user's additions; confirmed on the phone on 2026-12-25 |
+
+### 2026-12-24 — Word families and links
+
+- Each word family now has its forms with case, number, gender, person and so on (`forms.tsv`), from German Wiktionary.
+- **Why:** to a word and a case, the app must be able to find the right form. Before, a word only had a link to its base form, and
+  many links were missing or wrong.
+- 24,437 links added, 4,548 changed; 3,702 base forms added whose inflected forms were already there.
+- 1,062 questions with answers written beforehand: 95.2 % right before, 99.2 % after. The answers have not been checked by a second
+  person.
+
+### 2026-12-24 — Invented forms removed
+
+- 2,366 rows such as "Publikan", which old rule scripts had generated (`invented_forms_d688.tsv`). Approved by the user.
+- **Lesson:** "Wiktionary does not know it" is not enough to remove a word. The rows also had the exact frequency those scripts
+  assigned, stood in no bigram, and had a known base form.
+- Later the same day 23 more of this kind ("gegreifbart").
+
+### 2026-12-24 — Second source and vocabulary
+
+- `german-pos-dict` as an independent second source, `wordfreq` for frequencies. Both are credited in `CREDITS.md`.
+- 23,179 words added: everyday words, inflected forms, and finance, politics and IT.
+- 4,965 everyday words raised, none lowered ("hast" from 127 to 3,425). The dictionary had been built from Wikipedia, which hardly
+  uses the second person.
+- Typing 120 everyday sentences: 3.59 instead of 3.91 letters per word, 202 instead of 181 of 402 slips repaired, no correct word
+  changed any more (5 before).
+- **Lessons:** "dein" had been missing since D-610 (Plain-Noun Noise Purge (de)), which had taken it for a noun. And "lecker" was
+  reported as added although the selection had dropped it: look every named word up in the final file.
+
+### 2026-12-24 — The user's learned words
+
+- 629 entries: 156 in stock with the same spelling, 205 with other capitals, 268 missing. 164 of the missing ones are covered since,
+  104 were left out (private entries among them, see the private journal).
+- 680 rows for 242 families (`learned_words_d688.txt`). The export has no base forms, so the families were rebuilt from the sources.
+- 23 rows were wrong themselves ("GiB" for "gib", "schaue" as an adjective).
+- **Lesson:** "lecker" had come without "leckere". The vocabulary script has to run until it finds nothing new; that brought 149 rows.
+- The editor now marks words that are in stock: D-691 (Learned-Word Stock Marks).
+
+### 2026-12-24 — Spelling and categories, two rounds
+
+- **Trigger:** the user noticed "Anfassen" with a capital, "Cool" as a noun and "agentisch" as OTHER; after the first round "Weg" as a
+  verb, "Recht" as a name and "id" in small letters.
+- **Cause:** the spellings came from Wikipedia, whose writers nominalise a lot, and the categories from an automatic tagger.
+- **Rule:** 495,313 example sentences decide between the two spellings. The sources decide the categories. Decisions by hand have the
+  last word (`readings_pins_d688.txt`).
+- About 1,770 spellings and 50,000 categories changed in both rounds together, counting each change.
+- **Lesson:** every reported word stood for a class. None of the existing checks had found these, because they look for damage, not
+  for implausible categories. The class is now Q24 in the plan's quality ledger, for all languages.
+- "Much" and "za" removed at the user's request.
+
+### 2026-12-25 — Names and additions
+
+- Names the user asked for: Habeck, Riester, PayPal, and well-known language models with their companies. Also "Steuerstundung", "PAB"
+  and the bigram "MSCI World".
+- "habe" got its noun reading. The session had advised against it, because both spellings now take a place in the suggestions of a
+  very common word. The user decided for it.
+- Pack 68 tried on the phone by the user: "Das neue Paket war jetzt super."
+
+### Open
+
+- Import time and query time on the phone have not been measured.
+- The 63 casus cases of the LLM work.
+- 31 rare, mostly foreign words keep a doubtful spelling ("Such", "Vim"), because the confusables check would otherwise fail.
+- Foreign words left over from Wikipedia have not been reviewed.
