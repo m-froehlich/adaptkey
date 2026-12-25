@@ -5,6 +5,8 @@ package de.froehlichmedia.adaptkey.prediction
 
 import de.froehlichmedia.adaptkey.dictionary.DictionaryStore
 import de.froehlichmedia.adaptkey.dictionary.InMemoryDictionaryStore
+import de.froehlichmedia.adaptkey.dictionary.PartOfSpeech
+import de.froehlichmedia.adaptkey.dictionary.WordEntry
 import de.froehlichmedia.adaptkey.language.CaseProbe
 import de.froehlichmedia.adaptkey.language.GermanRules
 import de.froehlichmedia.adaptkey.suggestion.Suggestion
@@ -90,6 +92,8 @@ class CasusEngineTest {
     fun `the article rules out what the model prefers`() {
         assertEquals(listOf("Hauses"), answer("Das Dach des", "Mann").words("", "Haus"))
         assertEquals(listOf("Hauses"), answer("Das Dach des großen", "Mann").words("", "Haus"))
+        // No form of a feminine noun fits, so nothing changes.
+        assertEquals(listOf("Republik"), answer("Die Tür des", "Männer").words("", "Republik"))
         // A comma ends the influence of the article.
         assertEquals(listOf("Haus"), answer("wegen des,", "Mann").words("", "Haus"))
     }
@@ -119,6 +123,30 @@ class CasusEngineTest {
     }
     
     @Test
+    fun `a learned noun follows, but no other unknown word`() {
+        val entries = mapOf(
+            "Testpaket" to setOf(PartOfSpeech.NOUN), "Blorx" to setOf(PartOfSpeech.NOUN), "Testmann" to setOf(PartOfSpeech.NOUN, PartOfSpeech.PROPER_NOUN),
+            "Testweg" to emptySet(), "deswegen" to setOf(PartOfSpeech.OTHER), "Prüfpaket" to setOf(PartOfSpeech.NOUN)
+        )
+        val learned = object : DictionaryStore by STORE {
+            override fun entryOf(word: String): WordEntry? = entries[word]?.let { WordEntry(word, 5, it) }
+            override fun learnedCasingOf(word: String): String? = word.takeIf { it in entries && it != "Prüfpaket" }
+        }
+        val engine = checkNotNull(CasusEngine.create(GermanRules.caseProbe(), learned))
+        fun form(text: String, noun: String, word: String): String {
+            val answer = engine.questionFor(text).withNouns(engine.nounForms.map { if (it == noun) 0f else -5f })
+            return answer.apply(listOf(Suggestion(word, 1.0)), "").first.single().word
+        }
+        assertEquals("Testpaketen", form("Wir arbeiten mit den", "Männern", "Testpaket"))
+        assertEquals("Testpakets", form("Der Inhalt des", "Mannes", "Testpaket"))
+        assertEquals("Testmann", form("Wir arbeiten mit den", "Männern", "Testmann"))
+        // No noun, not learned, or no known kind of word.
+        listOf("Blorx", "Testweg", "deswegen", "Deswegen", "Prüfpaket").forEach { word ->
+            assertEquals(word, form("Wir arbeiten mit den", "Männern", word))
+        }
+    }
+    
+    @Test
     fun `weak nouns change in the singular too`() {
         assertEquals(listOf("Jungen"), answer("Wir helfen dem", "Mann").words("", "Junge"))
         assertEquals(listOf("Junge"), answer("Da kommt der", "Mann").words("", "Junge"))
@@ -138,7 +166,7 @@ class CasusEngineTest {
         assertEquals(listOf("der", "ging", "Xyzzy"), answer("Das Dach des", "Mannes").words("", "der", "ging", "Xyzzy"))
     }
     
-    private companion object {
+    companion object {
         
         /** Another file can be tried with the environment variable. */
         val STORE: DictionaryStore = InMemoryDictionaryStore().apply {

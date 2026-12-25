@@ -12,6 +12,7 @@ import android.view.inputmethod.ExtractedText
 import android.view.inputmethod.ExtractedTextRequest
 import android.view.inputmethod.SurroundingText
 import de.froehlichmedia.adaptkey.dictionary.InMemoryDictionaryStore
+import de.froehlichmedia.adaptkey.dictionary.PartOfSpeech
 import de.froehlichmedia.adaptkey.dictionary.WordEntry
 import de.froehlichmedia.adaptkey.emoji.EmojiDatasetLoader
 import de.froehlichmedia.adaptkey.keyboard.AdaptKeyboardView
@@ -98,6 +99,9 @@ class CasusServiceRoboTest {
         for (word in listOf("mit", "den", "dem", "Kind", "Kinder", "Hund", "und", "neue", "wir", "gehen")) {
             store.putWord(WordEntry(word, 1000L))
         }
+        store.putWord(WordEntry("prüf", 1000L, setOf(PartOfSpeech.NOUN)))
+        store.putWord(WordEntry("deswegen", 1000L, setOf(PartOfSpeech.OTHER)))
+        repeat(4) { store.learn("Testpaket", null, categoryHint = PartOfSpeech.NOUN) }
         store.putBigram("den", "Kind", 30L)
         store.putBigram("den", "Hund", 20L)
         store.putBigram("den", "und", 10L)
@@ -172,6 +176,31 @@ class CasusServiceRoboTest {
         type("ki")
         assertEquals(asked, native.asked.size)
         assertEquals(listOf("Kindern"), bar().map { it.word }.filter { it.startsWith("Kind") })
+    }
+    
+    @Test
+    fun `a learned noun appears in the right form, an unknown small word stays`() {
+        type("wir gehen mit den ")
+        type("testp")
+        assertEquals(listOf("Testpaketen"), bar().map { it.word }.filter { it.startsWith("Test") })
+        type(" den ")
+        type("desw")
+        assertEquals(listOf("deswegen"), bar().map { it.word }.filter { it.lowercase().startsWith("desw") })
+    }
+    
+    @Test
+    fun `a compound typed four times is offered in the right form`() {
+        // This tiny dictionary would split the word in two.
+        val settings = field("settings") as de.froehlichmedia.adaptkey.settings.AdaptSettings
+        inject(AdaptKeyService::class.java, "settings", settings.copy(autoSplitMode = de.froehlichmedia.adaptkey.dictionary.AutoSplitMode.OFF))
+        val learned = (1..4).map {
+            type("wir gehen mit dem Prüfhund und ")
+            (field("dictionaryStore") as de.froehlichmedia.adaptkey.dictionary.DictionaryStore).learnedCasingOf("Prüfhund")
+        }
+        assertEquals(listOf(null, null, null, "Prüfhund"), learned)
+        type("wir gehen mit den ")
+        type("Prüfh")
+        assertEquals(listOf("Prüfhunden"), bar().map { it.word }.filter { it.startsWith("Prüf") })
     }
     
     @Test

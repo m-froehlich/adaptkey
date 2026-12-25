@@ -93,6 +93,8 @@ class WordFormsRoboTest {
                 assertEquals(readable(reference.forms(word, setOf(feature))), readable(store.forms(word, setOf(feature))))
             }
         }
+        listOf(1, 100).forEach { limit -> assertEquals(reference.lexemes("N", limit), store.lexemes("N", limit)) }
+        assertEquals("Junge", store.lexemes("N", 1).single().lemma)
         store.close()
     }
     

@@ -11,5 +11,7 @@ package de.froehlichmedia.adaptkey.language
  * @property nouns common nouns, at least one per gender. The first one of a gender decides for the nouns of that gender; all
  *           of them together decide where its forms look alike, e.g. "Kunde" between nominative and accusative.
  * @property adjective a common adjective whose declined forms are all distinct
+ * @property compoundLinks how the first part of a compound noun may differ from a word of its own, see
+ *           [de.froehlichmedia.adaptkey.dictionary.WordFamilies]. Empty if unknown nouns keep their form.
  */
-data class CaseProbe(val nouns: List<String>, val adjective: String)
+data class CaseProbe(val nouns: List<String>, val adjective: String, val compoundLinks: List<Pair<String, String>> = emptyList())

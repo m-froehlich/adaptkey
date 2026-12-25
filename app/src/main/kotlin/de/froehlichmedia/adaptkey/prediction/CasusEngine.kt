@@ -6,6 +6,8 @@ package de.froehlichmedia.adaptkey.prediction
 import de.froehlichmedia.adaptkey.dictionary.DictionaryStore
 import de.froehlichmedia.adaptkey.dictionary.FormPatterns
 import de.froehlichmedia.adaptkey.dictionary.Lexeme
+import de.froehlichmedia.adaptkey.dictionary.PartOfSpeech
+import de.froehlichmedia.adaptkey.dictionary.WordFamilies
 import de.froehlichmedia.adaptkey.dictionary.WordForm
 import de.froehlichmedia.adaptkey.dictionary.WordFormsResult
 import de.froehlichmedia.adaptkey.language.CaseProbe
@@ -19,7 +21,8 @@ import kotlin.math.roundToInt
  *
  * The mini-LLM scores the forms of a few probe words as the next word ([nounForms], [adjectiveForms]). Together with what the
  * article before the word allows, this tells which grammatical function the next word has, and the dictionary supplies the form
- * of any other word for it. No form is ever made up: without a clear answer from the dictionary a word stays as it is.
+ * of any other word for it. For a noun it does not know, [WordFamilies] derives the forms from those it knows. Without a clear
+ * answer a word stays as it is.
  *
  * Feature names follow the dictionary's form layer ("DAT", "PL", "GOV.WEAK"); nothing here is specific to a language.
  *
@@ -28,7 +31,8 @@ import kotlin.math.roundToInt
 class CasusEngine private constructor(
     private val store: DictionaryStore,
     private val nounProbes: List<Probe>,
-    private val adjectiveProbe: Probe
+    private val adjectiveProbe: Probe,
+    private val families: WordFamilies?
 ) {
     
     /** One form of a word with one of its grammatical functions. */
@@ -88,12 +92,13 @@ class CasusEngine private constructor(
          * The best cell of a noun. The probe word of its own gender counts most; the others help where that one is undecided
          * ("Ich helfe den Nachbarn") or where its forms look alike ("den Jungen").
          */
-        private fun nounForm(lexeme: Lexeme, scores: Map<String, Float>): String? {
+        private fun nounForm(lexeme: Lexeme, forms: List<WordForm>, scores: Map<String, Float>): String? {
             val gender = lexeme.features intersect GENDERS
-            val cells = usualCells(store.formsOf(lexeme)).filter { it.features.any { f -> f in CASES } }
+            val cells = usualCells(forms).filter { it.features.any { f -> f in CASES } }
             // Nouns made of adjectives ("der Bekannte", "ein Bekannter") are declined like them: strong without an article.
             val declined = if (determiners.isEmpty()) cells.filter { !contradict(it.features, STRONG) } else cells
-            val possible = declined.filter { allowed(it.features + gender) }.ifEmpty { declined }
+            // Nothing fits after "des" if the noun is feminine; then the word stays as it is.
+            val possible = declined.filter { allowed(it.features + gender) }
             val own = nounProbes.firstOrNull { it.features.any { f -> f in gender } }
             return possible.maxByOrNull { cell ->
                 rounded(nounProbes.sumOf { it.score(cell.features, scores) * if (it === own) 1.0 else OTHER_PROBES_WEIGHT })
@@ -112,8 +117,26 @@ class CasusEngine private constructor(
                 .firstOrNull { (_, features) -> features.containsAll(functions) }?.key
         }
         
+        /** A learned noun the form layer does not know. Everything else keeps its form: "deswegen" is no kind of "Wegen". */
+        private fun findUnknown(word: String): WordForm? {
+            val scores = nounScores ?: return null
+            if (families == null || store.learnedCasingOf(word) != word) {
+                return null
+            }
+            val categories = store.entryOf(word)?.partsOfSpeech.orEmpty()
+            if (PartOfSpeech.NOUN !in categories || PartOfSpeech.PROPER_NOUN in categories) {
+                return null
+            }
+            val family = families.of(word) ?: return null
+            return nounForm(family.reading.lexeme, family.forms, scores)?.let { family.reading.copy(text = it) }
+        }
+        
         private fun find(word: String): WordForm? {
-            val readings = (store.readingsOf(word) as? WordFormsResult.Found)?.forms.orEmpty().filter {
+            val result = store.readingsOf(word)
+            if (result == WordFormsResult.UnknownWord) {
+                return findUnknown(word)
+            }
+            val readings = (result as? WordFormsResult.Found)?.forms.orEmpty().filter {
                 it.text == word && FormPatterns.RARE !in it.lexeme.features && it.lexeme.partOfSpeech != PROPER_NOUN && usualCells(listOf(it)).isNotEmpty()
             }
             // "Essen" is the food rather than a form of "Esse".
@@ -126,7 +149,7 @@ class CasusEngine private constructor(
                     val gender = reading.lexeme.features intersect GENDERS
                     usualCells(store.formsOf(reading.lexeme)).any { allowed(it.features + gender) }
                 } ?: lemmas.first()
-                return nounForm(reading.lexeme, scores)?.let { reading.copy(text = it) }
+                return nounForm(reading.lexeme, store.formsOf(reading.lexeme), scores)?.let { reading.copy(text = it) }
             }
             if (lemmas.isNotEmpty() && lemmas.all { it.lexeme.partOfSpeech == ADJECTIVE && isDeclined(it) }) {
                 val scores = adjectiveScores ?: return null
@@ -224,6 +247,11 @@ class CasusEngine private constructor(
         return emptyList()
     }
     
+    /** Prepares the derivation of unknown nouns, see [WordFamilies.prepare]. */
+    fun prepareUnknownNouns() {
+        families?.prepare()
+    }
+    
     companion object {
         
         private const val NOUN = "N"
@@ -232,7 +260,7 @@ class CasusEngine private constructor(
         private const val GOVERNS = "GOV."
         private const val MAX_WORDS_BACK = 5
         
-        private val GENDERS = setOf("MASC", "FEM", "NEUT")
+        private val GENDERS = WordFamilies.GENDERS
         private val CASES = setOf("NOM", "ACC", "DAT", "GEN", "INS", "LOC", "VOC")
         private val STRONG = setOf("STR")
         private const val BASIC_DEGREE = "POS"
@@ -287,7 +315,8 @@ class CasusEngine private constructor(
             if (cells.isEmpty() || nouns.any { it.cells.isEmpty() }) {
                 return null
             }
-            return CasusEngine(store, nouns, Probe(emptySet(), cells))
+            val families = if (probe.compoundLinks.isEmpty()) null else WordFamilies(store, probe.compoundLinks)
+            return CasusEngine(store, nouns, Probe(emptySet(), cells), families)
         }
     }
 }

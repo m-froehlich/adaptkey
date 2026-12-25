@@ -1418,8 +1418,12 @@ class AdaptKeyService : InputMethodService() {
             llmWarm = true
             val engine = casusEngine()
             runLlm {
-                if (engine() != null) {
+                val casusEngine = engine()
+                if (casusEngine != null) {
                     loadLlm()
+                    val startedAt = SystemClock.elapsedRealtime()
+                    casusEngine.prepareUnknownNouns()
+                    diag("AdaptKeySuggest") { "casus: endings ms=${SystemClock.elapsedRealtime() - startedAt}" }
                 }
             }
         }
@@ -1618,6 +1622,8 @@ class AdaptKeyService : InputMethodService() {
     private fun installStores(newStores: Map<Language, DictionaryStore>) {
         stores = newStores
         casusEngines.clear()
+        // The next word prepares the new engine; a loaded model stays loaded.
+        llmWarm = false
         contactNameStores = newStores.mapValues { (_, store) -> ContactNameDictionaryStore(store, contactNameLexicon) }
         diacriticFoldings = newStores.mapValues { (language, _) -> SettingsStore.loadDiacriticFolding(this, language) }
         autocorrectAggressiveness = settings.autocorrectAggressiveness

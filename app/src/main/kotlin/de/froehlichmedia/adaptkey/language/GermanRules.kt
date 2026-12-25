@@ -82,7 +82,13 @@ object GermanRules : LanguageRules {
      */
     override fun caseProbe(): CaseProbe = CASE_PROBE
     
-    private val CASE_PROBE = CaseProbe(nouns = listOf("Mann", "Kind", "Frau", "Kunde"), adjective = "neu")
+    // The first parts of "Testpaket", "Zahlungsart", "Schulbus" ("Schule") and "Waschbecken" ("waschen"). Linking elements that
+    // are endings as well ("Hundeleine", "Kinderbett") need no entry.
+    private val CASE_PROBE = CaseProbe(
+        nouns = listOf("Mann", "Kind", "Frau", "Kunde"),
+        adjective = "neu",
+        compoundLinks = listOf("" to "", "s" to "", "" to "e", "" to "en")
+    )
     
     /**
      * D-503-followup: see [pinnedContinuationStopwords]. Stored lower-cased; the caller matches

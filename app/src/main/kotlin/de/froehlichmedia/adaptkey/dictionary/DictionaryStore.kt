@@ -37,6 +37,16 @@ interface DictionaryStore {
     fun formsOf(lexeme: Lexeme): List<WordForm> = emptyList()
     
     /**
+     * D-694: the most common word families of one part of speech.
+     *
+     * @param partOfSpeech the form layer's own code, e.g. "N"
+     * @param limit how many families at most
+     *
+     * @return the families from common to rare, or an empty list if the installed dictionary has no form layer
+     */
+    fun lexemes(partOfSpeech: String, limit: Int): List<Lexeme> = emptyList()
+    
+    /**
      * D-688: the forms of [word] that have the wanted function, e.g. "Kinder" with "DAT" and "PL" gives "Kindern".
      *
      * @param word any form of the word

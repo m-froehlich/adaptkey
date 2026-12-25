@@ -529,24 +529,24 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
         return builder.build()
     }
     
-    private fun lexemesByStem(stems: Set<String>): List<LexemeRow> {
+    private fun readLexemes(query: String, arguments: Array<String>): List<LexemeRow> {
         val result = ArrayList<LexemeRow>()
-        // SQLite allows 999 arguments per statement; a word of ordinary length has a handful of possible stems.
-        stems.chunked(MAX_SQL_ARGUMENTS).forEach { part ->
-            db.rawQuery(
-                "SELECT stem, pattern, pos, features, rank FROM $TABLE_LEXEMES WHERE stemkey IN (${part.joinToString(",") { "?" }})",
-                part.toTypedArray()
-            ).use { cursor ->
-                while (cursor.moveToNext()) {
-                    result.add(
-                        LexemeRow(
-                            cursor.getString(0), cursor.getInt(1), cursor.getString(2), cursor.getString(3), cursor.getInt(4)
-                        )
-                    )
-                }
+        db.rawQuery(query, arguments).use { cursor ->
+            while (cursor.moveToNext()) {
+                result.add(LexemeRow(cursor.getString(0), cursor.getInt(1), cursor.getString(2), cursor.getString(3), cursor.getInt(4)))
             }
         }
         return result
+    }
+    
+    private fun lexemesByStem(stems: Set<String>): List<LexemeRow> {
+        // SQLite allows 999 arguments per statement; a word of ordinary length has a handful of possible stems.
+        return stems.chunked(MAX_SQL_ARGUMENTS).flatMap { part ->
+            readLexemes(
+                "SELECT stem, pattern, pos, features, rank FROM $TABLE_LEXEMES WHERE stemkey IN (${part.joinToString(",") { "?" }})",
+                part.toTypedArray()
+            )
+        }
     }
     
     override fun readingsOf(word: String): WordFormsResult = withForms { patterns ->
@@ -558,6 +558,12 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
     fun hasWordForms(): Boolean = meta(META_KEY_FORMS_COMPLETE) != null
     
     override fun formsOf(lexeme: Lexeme): List<WordForm> = formPatterns()?.formsOf(lexeme) ?: emptyList()
+    
+    override fun lexemes(partOfSpeech: String, limit: Int): List<Lexeme> {
+        val patterns = formPatterns() ?: return emptyList()
+        val query = "SELECT stem, pattern, pos, features, rank FROM $TABLE_LEXEMES WHERE pos = ? ORDER BY rank LIMIT $limit"
+        return readLexemes(query, arrayOf(partOfSpeech)).mapNotNull(patterns::lexemeOf)
+    }
     
     override fun forms(word: String, features: Set<String>): WordFormsResult = withForms { patterns ->
         patterns.forms(word, features, ::lexemesByStem)
