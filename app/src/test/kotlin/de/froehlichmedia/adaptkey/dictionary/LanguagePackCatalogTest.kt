@@ -54,7 +54,9 @@ class LanguagePackCatalogTest {
                 Language.GERMAN,
                 isInstalled = true,
                 installedVersion = entry.version - 1,
-                suppressedCatalogVersion = 0
+                suppressedCatalogVersion = 0,
+                installedDataLevel = entry.dataLevel,
+                suppressedCatalogDataLevel = LanguagePackDataLevel.BASIC
             )
         )
     }
@@ -67,7 +69,9 @@ class LanguagePackCatalogTest {
                 Language.GERMAN,
                 isInstalled = true,
                 installedVersion = entry.version,
-                suppressedCatalogVersion = 0
+                suppressedCatalogVersion = 0,
+                installedDataLevel = entry.dataLevel,
+                suppressedCatalogDataLevel = LanguagePackDataLevel.BASIC
             )
         )
         // A locally newer install (the stale-hosted-archive case from the other direction) is current too.
@@ -76,7 +80,9 @@ class LanguagePackCatalogTest {
                 Language.GERMAN,
                 isInstalled = true,
                 installedVersion = entry.version + 1,
-                suppressedCatalogVersion = 0
+                suppressedCatalogVersion = 0,
+                installedDataLevel = entry.dataLevel,
+                suppressedCatalogDataLevel = LanguagePackDataLevel.BASIC
             )
         )
     }
@@ -89,7 +95,9 @@ class LanguagePackCatalogTest {
                 Language.GERMAN,
                 isInstalled = false,
                 installedVersion = entry.version - 1,
-                suppressedCatalogVersion = 0
+                suppressedCatalogVersion = 0,
+                installedDataLevel = entry.dataLevel,
+                suppressedCatalogDataLevel = LanguagePackDataLevel.BASIC
             )
         )
     }
@@ -102,7 +110,9 @@ class LanguagePackCatalogTest {
                 Language.GERMAN,
                 isInstalled = true,
                 installedVersion = entry.version - 1,
-                suppressedCatalogVersion = entry.version
+                suppressedCatalogVersion = entry.version,
+                installedDataLevel = entry.dataLevel,
+                suppressedCatalogDataLevel = entry.dataLevel
             )
         )
         assertFalse(
@@ -110,7 +120,9 @@ class LanguagePackCatalogTest {
                 Language.GERMAN,
                 isInstalled = true,
                 installedVersion = entry.version - 1,
-                suppressedCatalogVersion = entry.version + 1
+                suppressedCatalogVersion = entry.version + 1,
+                installedDataLevel = entry.dataLevel,
+                suppressedCatalogDataLevel = entry.dataLevel
             )
         )
         assertTrue(
@@ -118,7 +130,23 @@ class LanguagePackCatalogTest {
                 Language.GERMAN,
                 isInstalled = true,
                 installedVersion = entry.version - 1,
-                suppressedCatalogVersion = entry.version - 1
+                suppressedCatalogVersion = entry.version - 1,
+                installedDataLevel = entry.dataLevel,
+                suppressedCatalogDataLevel = entry.dataLevel
+            )
+        )
+    }
+    
+    @Test
+    fun `D-688 the current version without the word families of the catalog marks`() {
+        // An app that does not know `forms.tsv` skips it; its successor offers the same version again.
+        val entry = LanguagePackCatalog.entryFor(Language.GERMAN)!!
+        assertTrue(
+            LanguagePackCatalog.updateAvailableFor(
+                Language.GERMAN,
+                isInstalled = true,
+                installedVersion = entry.version,
+                suppressedCatalogVersion = 0
             )
         )
     }

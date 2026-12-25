@@ -705,8 +705,11 @@ object LanguagePackCatalog {
             // "dank dem Zufall" is never force-capitalised). 183,195 rows in, 183,195 rows out,
             // LF-only preserved; version.txt 64 -> 65, pack rebuilt and byte-verified after unzip
             // (dict.tsv and bigram.tsv byte-equal to the sources, version 65 read back).
-            version = 65,
-            quality = 44,
+            // D-688: word families (`forms.tsv`, data level 2), repaired base-form links and revised frequencies; the word pairs are
+            // cleaned. All packs were published together as version 74, above every test pack. Numbers: `dictionary-word-forms.md`.
+            version = 74,
+            quality = 68,
+            dataLevel = LanguagePackDataLevel.WORD_FORMS,
             // D-600: German is the base-notice reference - it has every German-booked core class by
             // definition, so its missing set is always empty (the TSV derivation says the same; the
             // explicit emptySet() documents the intent and keeps the pin's German assertion honest).
@@ -843,8 +846,11 @@ object LanguagePackCatalog {
             //
             // `dictionaries/el/version.txt` 6 -> 7, pack rebuilt and verified byte-identical after unzip,
             // `LanguagePackCatalog` version 6 -> 7. Data-only; no Kotlin touched.
-            version = 7,
-            quality = 16,
+            // D-688: word families (`forms.tsv`, data level 2), repaired base-form links and revised frequencies; the word pairs are
+            // cleaned. All packs were published together as version 74, above every test pack. Numbers: `dictionary-word-forms.md`.
+            version = 74,
+            quality = 34,
+            dataLevel = LanguagePackDataLevel.WORD_FORMS,
             // D-600: Greek has the Q01 noise sweep (D-425/D-426) but none of the other German-booked
             // core classes - its notice set is the reference minus Q01 (the default would overstate
             // the gap by Q01). D-584: the reference widened by Q11 (bigram hygiene), Greek has not
@@ -968,8 +974,11 @@ object LanguagePackCatalog {
             // D-497-followup (§519, v1.2.78): a â / e é,è,ê,ë / i î,ï / u ù,û variants (the old one-hint workaround hints on t/w/y/z/k stay - deliberate duplication) - dictionaries/fr/version.txt 3 -> 4, this Entry 3 -> 4.
             // D-513 (Alt-Belegungs-Reform section 7.5): hints.tsv rewritten as a union-merge delta - the stale German-derived symbols (b=* c=÷ d=° l=~/ñ m=- n=+ v=/, fr w=è) dropped, every language's own letters kept verbatim. version.txt 4 -> 5, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 4 -> 5.
             // D-605 (Alt assignment follow-up): the stale German-derived base copy f=ƒ dropped from the delta - f now releases the base's * with the ƒ as its code-side left corner. version.txt 5 -> 6, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 5 -> 6.
-            version = 6,
-            quality = 12
+            // D-688: word families (`forms.tsv`, data level 2), repaired base-form links and revised frequencies; the word pairs are
+            // cleaned. All packs were published together as version 74, above every test pack. Numbers: `dictionary-word-forms.md`.
+            version = 74,
+            quality = 30,
+            dataLevel = LanguagePackDataLevel.WORD_FORMS
         ),
         Entry(
             Language.SPANISH,
@@ -1104,8 +1113,11 @@ object LanguagePackCatalog {
             // `LanguagePackCatalog` version 2 -> 3. Data-only; no Kotlin touched.
             // D-513 (Alt-Belegungs-Reform section 7.5): hints.tsv rewritten as a union-merge delta - the stale German-derived symbols (b=* c=÷ d=° l=~/ñ m=- n=+ v=/, fr w=è) dropped, every language's own letters kept verbatim. version.txt 3 -> 4, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 3 -> 4.
             // D-605 (Alt assignment follow-up): the stale German-derived base copy f=ƒ dropped from the delta - f now releases the base's * with the ƒ as its code-side left corner. version.txt 4 -> 5, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 4 -> 5.
-            version = 5,
-            quality = 12
+            // D-688: word families (`forms.tsv`, data level 2), repaired base-form links and revised frequencies; the word pairs are
+            // cleaned. All packs were published together as version 74, above every test pack. Numbers: `dictionary-word-forms.md`.
+            version = 74,
+            quality = 30,
+            dataLevel = LanguagePackDataLevel.WORD_FORMS
         ),
         Entry(
             Language.PORTUGUESE,
@@ -1231,8 +1243,11 @@ object LanguagePackCatalog {
             // D-497-followup (§519, v1.2.78): a á,ã,â,à / e é,ê / o ó,õ,ô variants (corner glyphs of a/o now lead with á/ó) - dictionaries/pt/version.txt 3 -> 4, this Entry 3 -> 4.
             // D-513 (Alt-Belegungs-Reform section 7.5): hints.tsv rewritten as a union-merge delta - the stale German-derived symbols (b=* c=÷ d=° l=~/ñ m=- n=+ v=/, fr w=è) dropped, every language's own letters kept verbatim. version.txt 4 -> 5, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 4 -> 5.
             // D-605 (Alt assignment follow-up): the stale German-derived base copy f=ƒ dropped from the delta - f now releases the base's * with the ƒ as its code-side left corner. version.txt 5 -> 6, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 5 -> 6.
-            version = 6,
-            quality = 13
+            // D-688: word families (`forms.tsv`, data level 2), repaired base-form links and revised frequencies; the word pairs are
+            // cleaned. All packs were published together as version 74, above every test pack. Numbers: `dictionary-word-forms.md`.
+            version = 74,
+            quality = 31,
+            dataLevel = LanguagePackDataLevel.WORD_FORMS
         ),
         Entry(
             Language.ITALIAN,
@@ -1316,8 +1331,11 @@ object LanguagePackCatalog {
             // D-497-followup (§519, v1.2.78): e è,é / o ò,ó / u ù,ú variants - dictionaries/it/version.txt 2 -> 3, this Entry 2 -> 3.
             // D-513 (Alt-Belegungs-Reform section 7.5): hints.tsv rewritten as a union-merge delta - the stale German-derived symbols (b=* c=÷ d=° l=~/ñ m=- n=+ v=/, fr w=è) dropped, every language's own letters kept verbatim. version.txt 3 -> 4, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 3 -> 4.
             // D-605 (Alt assignment follow-up): the stale German-derived base copy f=ƒ dropped from the delta - f now releases the base's * with the ƒ as its code-side left corner. version.txt 4 -> 5, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 4 -> 5.
-            version = 5,
-            quality = 12
+            // D-688: word families (`forms.tsv`, data level 2), repaired base-form links and revised frequencies; the word pairs are
+            // cleaned. All packs were published together as version 74, above every test pack. Numbers: `dictionary-word-forms.md`.
+            version = 74,
+            quality = 30,
+            dataLevel = LanguagePackDataLevel.WORD_FORMS
         ),
         Entry(
             Language.DUTCH,
@@ -1419,8 +1437,11 @@ object LanguagePackCatalog {
             // `LanguagePackCatalog` version 1 -> 2. Data-only; no Kotlin touched.
             // D-513 (Alt-Belegungs-Reform section 7.5): hints.tsv rewritten as a union-merge delta - the stale German-derived symbols (b=* c=÷ d=° l=~/ñ m=- n=+ v=/, fr w=è) dropped, every language's own letters kept verbatim. version.txt 2 -> 3, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 2 -> 3.
             // D-605 (Alt assignment follow-up): the stale German-derived base copy f=ƒ dropped from the delta - f now releases the base's * with the ƒ as its code-side left corner. version.txt 3 -> 4, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 3 -> 4.
-            version = 4,
-            quality = 12
+            // D-688: word families (`forms.tsv`, data level 2), repaired base-form links and revised frequencies; the word pairs are
+            // cleaned. All packs were published together as version 74, above every test pack. Numbers: `dictionary-word-forms.md`.
+            version = 74,
+            quality = 30,
+            dataLevel = LanguagePackDataLevel.WORD_FORMS
         ),
         Entry(
             Language.POLISH,
@@ -1519,8 +1540,11 @@ object LanguagePackCatalog {
             // D-497-followup (§519, v1.2.78): z ż,ź variant - dictionaries/pl/version.txt 2 -> 3, this Entry 2 -> 3.
             // D-513 (Alt-Belegungs-Reform section 7.5): hints.tsv rewritten as a union-merge delta - the stale German-derived symbols (b=* c=÷ d=° l=~/ñ m=- n=+ v=/, fr w=è) dropped, every language's own letters kept verbatim. version.txt 3 -> 4, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 3 -> 4.
             // D-605 (Alt assignment follow-up): the stale German-derived base copy f=ƒ dropped from the delta - f now releases the base's * with the ƒ as its code-side left corner. version.txt 4 -> 5, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 4 -> 5.
-            version = 5,
-            quality = 12
+            // D-688: word families (`forms.tsv`, data level 2), repaired base-form links and revised frequencies; the word pairs are
+            // cleaned. All packs were published together as version 74, above every test pack. Numbers: `dictionary-word-forms.md`.
+            version = 74,
+            quality = 33,
+            dataLevel = LanguagePackDataLevel.WORD_FORMS
         ),
         Entry(
             Language.TURKISH,
@@ -1661,8 +1685,11 @@ object LanguagePackCatalog {
             // `LanguagePackCatalog` version 1 -> 2. Data-only; no Kotlin touched.
             // D-513 (Alt-Belegungs-Reform section 7.5): hints.tsv rewritten as a union-merge delta - the stale German-derived symbols (b=* c=÷ d=° l=~/ñ m=- n=+ v=/, fr w=è) dropped, every language's own letters kept verbatim. version.txt 2 -> 3, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 2 -> 3.
             // D-605 (Alt assignment follow-up): the stale German-derived base copy f=ƒ dropped from the delta - f now releases the base's * with the ƒ as its code-side left corner. version.txt 3 -> 4, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 3 -> 4.
-            version = 4,
-            quality = 12
+            // D-688: word families (`forms.tsv`, data level 2), repaired base-form links and revised frequencies; the word pairs are
+            // cleaned. All packs were published together as version 74, above every test pack. Numbers: `dictionary-word-forms.md`.
+            version = 74,
+            quality = 30,
+            dataLevel = LanguagePackDataLevel.WORD_FORMS
         ),
         Entry(
             Language.SWEDISH,
@@ -1765,8 +1792,11 @@ object LanguagePackCatalog {
             // D-497-followup (§519, v1.2.78): a ä,å variant - dictionaries/sv/version.txt 2 -> 3, this Entry 2 -> 3.
             // D-513 (Alt-Belegungs-Reform section 7.5): hints.tsv rewritten as a union-merge delta - the stale German-derived symbols (b=* c=÷ d=° l=~/ñ m=- n=+ v=/, fr w=è) dropped, every language's own letters kept verbatim. version.txt 3 -> 4, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 3 -> 4.
             // D-605 (Alt assignment follow-up): the stale German-derived base copy f=ƒ dropped from the delta - f now releases the base's * with the ƒ as its code-side left corner. version.txt 4 -> 5, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 4 -> 5.
-            version = 5,
-            quality = 12
+            // D-688: word families (`forms.tsv`, data level 2), repaired base-form links and revised frequencies; the word pairs are
+            // cleaned. All packs were published together as version 74, above every test pack. Numbers: `dictionary-word-forms.md`.
+            version = 74,
+            quality = 30,
+            dataLevel = LanguagePackDataLevel.WORD_FORMS
         ),
         Entry(
             Language.NORWEGIAN,
@@ -1856,8 +1886,11 @@ object LanguagePackCatalog {
             // D-497-followup (§519, v1.2.78): a å,æ variant - dictionaries/nb/version.txt 2 -> 3, this Entry 2 -> 3.
             // D-513 (Alt-Belegungs-Reform section 7.5): hints.tsv rewritten as a union-merge delta - the stale German-derived symbols (b=* c=÷ d=° l=~/ñ m=- n=+ v=/, fr w=è) dropped, every language's own letters kept verbatim. version.txt 3 -> 4, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 3 -> 4.
             // D-605 (Alt assignment follow-up): the stale German-derived base copy f=ƒ dropped from the delta - f now releases the base's * with the ƒ as its code-side left corner. version.txt 4 -> 5, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 4 -> 5.
-            version = 5,
-            quality = 12
+            // D-688: word families (`forms.tsv`, data level 2), repaired base-form links and revised frequencies; the word pairs are
+            // cleaned. All packs were published together as version 74, above every test pack. Numbers: `dictionary-word-forms.md`.
+            version = 74,
+            quality = 30,
+            dataLevel = LanguagePackDataLevel.WORD_FORMS
         ),
         Entry(
             Language.DANISH,
@@ -1939,8 +1972,11 @@ object LanguagePackCatalog {
             // D-497-followup (§519, v1.2.78): a å,æ variant - dictionaries/da/version.txt 2 -> 3, this Entry 2 -> 3.
             // D-513 (Alt-Belegungs-Reform section 7.5): hints.tsv rewritten as a union-merge delta - the stale German-derived symbols (b=* c=÷ d=° l=~/ñ m=- n=+ v=/, fr w=è) dropped, every language's own letters kept verbatim. version.txt 3 -> 4, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 3 -> 4.
             // D-605 (Alt assignment follow-up): the stale German-derived base copy f=ƒ dropped from the delta - f now releases the base's * with the ƒ as its code-side left corner. version.txt 4 -> 5, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 4 -> 5.
-            version = 5,
-            quality = 12
+            // D-688: word families (`forms.tsv`, data level 2), repaired base-form links and revised frequencies; the word pairs are
+            // cleaned. All packs were published together as version 74, above every test pack. Numbers: `dictionary-word-forms.md`.
+            version = 74,
+            quality = 30,
+            dataLevel = LanguagePackDataLevel.WORD_FORMS
         ),
         Entry(
             Language.FINNISH,
@@ -2057,8 +2093,11 @@ object LanguagePackCatalog {
             // D-497-followup (§519, v1.2.78): a ä,å variant (the confirmed optional one) - dictionaries/fi/version.txt 2 -> 3, this Entry 2 -> 3.
             // D-513 (Alt-Belegungs-Reform section 7.5): hints.tsv rewritten as a union-merge delta - the stale German-derived symbols (b=* c=÷ d=° l=~/ñ m=- n=+ v=/, fr w=è) dropped, every language's own letters kept verbatim. version.txt 3 -> 4, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 3 -> 4.
             // D-605 (Alt assignment follow-up): the stale German-derived base copy f=ƒ dropped from the delta - f now releases the base's * with the ƒ as its code-side left corner. version.txt 4 -> 5, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 4 -> 5.
-            version = 5,
-            quality = 12
+            // D-688: word families (`forms.tsv`, data level 2), repaired base-form links and revised frequencies; the word pairs are
+            // cleaned. All packs were published together as version 74, above every test pack. Numbers: `dictionary-word-forms.md`.
+            version = 74,
+            quality = 30,
+            dataLevel = LanguagePackDataLevel.WORD_FORMS
         ),
         Entry(
             Language.CZECH,
@@ -2152,8 +2191,11 @@ object LanguagePackCatalog {
             // D-497-followup (§519, v1.2.78): e é,ě / u ú,ů variants - dictionaries/cs/version.txt 2 -> 3, this Entry 2 -> 3.
             // D-513 (Alt-Belegungs-Reform section 7.5): hints.tsv rewritten as a union-merge delta - the stale German-derived symbols (b=* c=÷ d=° l=~/ñ m=- n=+ v=/, fr w=è) dropped, every language's own letters kept verbatim. version.txt 3 -> 4, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 3 -> 4.
             // D-605 (Alt assignment follow-up): the stale German-derived base copy f=ƒ dropped from the delta - f now releases the base's * with the ƒ as its code-side left corner. version.txt 4 -> 5, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 4 -> 5.
-            version = 5,
-            quality = 12
+            // D-688: word families (`forms.tsv`, data level 2), repaired base-form links and revised frequencies; the word pairs are
+            // cleaned. All packs were published together as version 74, above every test pack. Numbers: `dictionary-word-forms.md`.
+            version = 74,
+            quality = 30,
+            dataLevel = LanguagePackDataLevel.WORD_FORMS
         ),
         Entry(
             Language.SLOVAK,
@@ -2261,8 +2303,11 @@ object LanguagePackCatalog {
             // D-497-followup (§519, v1.2.78): a á,ä / o ó,ô / l ľ,ĺ variants (ĺ the confirmed optional one) - dictionaries/sk/version.txt 2 -> 3, this Entry 2 -> 3.
             // D-513 (Alt-Belegungs-Reform section 7.5): hints.tsv rewritten as a union-merge delta - the stale German-derived symbols (b=* c=÷ d=° l=~/ñ m=- n=+ v=/, fr w=è) dropped, every language's own letters kept verbatim. version.txt 3 -> 4, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 3 -> 4.
             // D-605 (Alt assignment follow-up): the stale German-derived base copy f=ƒ dropped from the delta - f now releases the base's * with the ƒ as its code-side left corner. version.txt 4 -> 5, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 4 -> 5.
-            version = 5,
-            quality = 12
+            // D-688: word families (`forms.tsv`, data level 2), repaired base-form links and revised frequencies; the word pairs are
+            // cleaned. All packs were published together as version 74, above every test pack. Numbers: `dictionary-word-forms.md`.
+            version = 74,
+            quality = 30,
+            dataLevel = LanguagePackDataLevel.WORD_FORMS
         ),
         Entry(
             Language.HUNGARIAN,
@@ -2384,8 +2429,11 @@ object LanguagePackCatalog {
             // D-497-followup (§519, v1.2.78): o ó,ö,ő / u ú,ü,ű variants (the one genuine 3-variant case) - dictionaries/hu/version.txt 2 -> 3, this Entry 2 -> 3.
             // D-513 (Alt-Belegungs-Reform section 7.5): hints.tsv rewritten as a union-merge delta - the stale German-derived symbols (b=* c=÷ d=° l=~/ñ m=- n=+ v=/, fr w=è) dropped, every language's own letters kept verbatim. version.txt 3 -> 4, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 3 -> 4.
             // D-605 (Alt assignment follow-up): the stale German-derived base copy f=ƒ dropped from the delta - f now releases the base's * with the ƒ as its code-side left corner. version.txt 4 -> 5, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 4 -> 5.
-            version = 5,
-            quality = 12
+            // D-688: word families (`forms.tsv`, data level 2), repaired base-form links and revised frequencies; the word pairs are
+            // cleaned. All packs were published together as version 74, above every test pack. Numbers: `dictionary-word-forms.md`.
+            version = 74,
+            quality = 30,
+            dataLevel = LanguagePackDataLevel.WORD_FORMS
         ),
         Entry(
             Language.ROMANIAN,
@@ -2478,8 +2526,11 @@ object LanguagePackCatalog {
             // D-497-followup (§519, v1.2.78): a ă,â variant - dictionaries/ro/version.txt 2 -> 3, this Entry 2 -> 3.
             // D-513 (Alt-Belegungs-Reform section 7.5): hints.tsv rewritten as a union-merge delta - the stale German-derived symbols (b=* c=÷ d=° l=~/ñ m=- n=+ v=/, fr w=è) dropped, every language's own letters kept verbatim. version.txt 3 -> 4, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 3 -> 4.
             // D-605 (Alt assignment follow-up): the stale German-derived base copy f=ƒ dropped from the delta - f now releases the base's * with the ƒ as its code-side left corner. version.txt 4 -> 5, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 4 -> 5.
-            version = 5,
-            quality = 12
+            // D-688: word families (`forms.tsv`, data level 2), repaired base-form links and revised frequencies; the word pairs are
+            // cleaned. All packs were published together as version 74, above every test pack. Numbers: `dictionary-word-forms.md`.
+            version = 74,
+            quality = 30,
+            dataLevel = LanguagePackDataLevel.WORD_FORMS
         ),
         Entry(
             Language.CROATIAN,
@@ -2599,8 +2650,11 @@ object LanguagePackCatalog {
             // D-497-followup (§519, v1.2.78): c č,ć variant - dictionaries/hr/version.txt 2 -> 3, this Entry 2 -> 3.
             // D-513 (Alt-Belegungs-Reform section 7.5): hints.tsv rewritten as a union-merge delta - the stale German-derived symbols (b=* c=÷ d=° l=~/ñ m=- n=+ v=/, fr w=è) dropped, every language's own letters kept verbatim. version.txt 3 -> 4, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 3 -> 4.
             // D-605 (Alt assignment follow-up): the stale German-derived base copy f=ƒ dropped from the delta - f now releases the base's * with the ƒ as its code-side left corner. version.txt 4 -> 5, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 4 -> 5.
-            version = 5,
-            quality = 12
+            // D-688: word families (`forms.tsv`, data level 2), repaired base-form links and revised frequencies; the word pairs are
+            // cleaned. All packs were published together as version 74, above every test pack. Numbers: `dictionary-word-forms.md`.
+            version = 74,
+            quality = 30,
+            dataLevel = LanguagePackDataLevel.WORD_FORMS
         ),
         Entry(
             Language.BOSNIAN,
@@ -2689,8 +2743,11 @@ object LanguagePackCatalog {
             // D-497-followup (§519, v1.2.78): c č,ć variant - dictionaries/bs/version.txt 2 -> 3, this Entry 2 -> 3.
             // D-513 (Alt-Belegungs-Reform section 7.5): hints.tsv rewritten as a union-merge delta - the stale German-derived symbols (b=* c=÷ d=° l=~/ñ m=- n=+ v=/, fr w=è) dropped, every language's own letters kept verbatim. version.txt 3 -> 4, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 3 -> 4.
             // D-605 (Alt assignment follow-up): the stale German-derived base copy f=ƒ dropped from the delta - f now releases the base's * with the ƒ as its code-side left corner. version.txt 4 -> 5, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 4 -> 5.
-            version = 5,
-            quality = 12
+            // D-688: word families (`forms.tsv`, data level 2), repaired base-form links and revised frequencies; the word pairs are
+            // cleaned. All packs were published together as version 74, above every test pack. Numbers: `dictionary-word-forms.md`.
+            version = 74,
+            quality = 30,
+            dataLevel = LanguagePackDataLevel.WORD_FORMS
         ),
         Entry(
             Language.ESTONIAN,
@@ -2767,8 +2824,11 @@ object LanguagePackCatalog {
             // D-497-followup (§519, v1.2.78): o õ,ö variant - dictionaries/et/version.txt 2 -> 3, this Entry 2 -> 3.
             // D-513 (Alt-Belegungs-Reform section 7.5): hints.tsv rewritten as a union-merge delta - the stale German-derived symbols (b=* c=÷ d=° l=~/ñ m=- n=+ v=/, fr w=è) dropped, every language's own letters kept verbatim. version.txt 3 -> 4, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 3 -> 4.
             // D-605 (Alt assignment follow-up): the stale German-derived base copy f=ƒ dropped from the delta - f now releases the base's * with the ƒ as its code-side left corner. version.txt 4 -> 5, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 4 -> 5.
-            version = 5,
-            quality = 12
+            // D-688: word families (`forms.tsv`, data level 2), repaired base-form links and revised frequencies; the word pairs are
+            // cleaned. All packs were published together as version 74, above every test pack. Numbers: `dictionary-word-forms.md`.
+            version = 74,
+            quality = 22,
+            dataLevel = LanguagePackDataLevel.WORD_FORMS
         ),
         Entry(
             Language.LATVIAN,
@@ -2845,8 +2905,11 @@ object LanguagePackCatalog {
             // `dictionaries/lv/version.txt` 1 -> 2, pack rebuilt and verified byte-identical after unzip,
             // `LanguagePackCatalog` version 1 -> 2. Data-only; no Kotlin touched.
             // D-513 (Alt-Belegungs-Reform section 7.5): hints.tsv rewritten as a union-merge delta - the stale German-derived symbols (b=* c=÷ d=° l=~/ñ m=- n=+ v=/, fr w=è) dropped, every language's own letters kept verbatim. version.txt 2 -> 3, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 2 -> 3.
-            version = 3,
-            quality = 12
+            // D-688: word families (`forms.tsv`, data level 2), repaired base-form links and revised frequencies; the word pairs are
+            // cleaned. All packs were published together as version 74, above every test pack. Numbers: `dictionary-word-forms.md`.
+            version = 74,
+            quality = 30,
+            dataLevel = LanguagePackDataLevel.WORD_FORMS
         ),
         Entry(
             Language.LITHUANIAN,
@@ -2931,8 +2994,11 @@ object LanguagePackCatalog {
             // `dictionaries/lt/version.txt` 2 -> 3, pack rebuilt, this Entry 2 -> 3.
             // D-513 (Alt-Belegungs-Reform section 7.5): hints.tsv rewritten as a union-merge delta - the stale German-derived symbols (b=* c=÷ d=° l=~/ñ m=- n=+ v=/, fr w=è) dropped, every language's own letters kept verbatim. version.txt 3 -> 4, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 3 -> 4.
             // D-605 (Alt assignment follow-up): the stale German-derived base copy f=ƒ dropped from the delta - f now releases the base's * with the ƒ as its code-side left corner. version.txt 4 -> 5, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 4 -> 5.
-            version = 5,
-            quality = 12
+            // D-688: word families (`forms.tsv`, data level 2), repaired base-form links and revised frequencies; the word pairs are
+            // cleaned. All packs were published together as version 74, above every test pack. Numbers: `dictionary-word-forms.md`.
+            version = 74,
+            quality = 30,
+            dataLevel = LanguagePackDataLevel.WORD_FORMS
         ),
         Entry(
             Language.MALAY,
@@ -3024,8 +3090,11 @@ object LanguagePackCatalog {
             // `LanguagePackCatalog` version 1 -> 2. Data-only; no Kotlin touched.
             // D-513 (Alt-Belegungs-Reform section 7.5): hints.tsv rewritten as a union-merge delta - the stale German-derived symbols (b=* c=÷ d=° l=~/ñ m=- n=+ v=/, fr w=è) dropped, every language's own letters kept verbatim. version.txt 2 -> 3, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 2 -> 3.
             // D-605 (Alt assignment follow-up): the stale German-derived base copy f=ƒ dropped from the delta - f now releases the base's * with the ƒ as its code-side left corner. version.txt 3 -> 4, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 3 -> 4.
-            version = 4,
-            quality = 12
+            // D-688: word families (`forms.tsv`, data level 2), repaired base-form links and revised frequencies; the word pairs are
+            // cleaned. All packs were published together as version 74, above every test pack. Numbers: `dictionary-word-forms.md`.
+            version = 74,
+            quality = 28,
+            dataLevel = LanguagePackDataLevel.WORD_FORMS
         ),
         Entry(
             Language.INDONESIAN,
@@ -3131,8 +3200,11 @@ object LanguagePackCatalog {
             // `LanguagePackCatalog` version 1 -> 2. Data-only; no Kotlin touched.
             // D-513 (Alt-Belegungs-Reform section 7.5): hints.tsv rewritten as a union-merge delta - the stale German-derived symbols (b=* c=÷ d=° l=~/ñ m=- n=+ v=/, fr w=è) dropped, every language's own letters kept verbatim. version.txt 2 -> 3, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 2 -> 3.
             // D-605 (Alt assignment follow-up): the stale German-derived base copy f=ƒ dropped from the delta - f now releases the base's * with the ƒ as its code-side left corner. version.txt 3 -> 4, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 3 -> 4.
-            version = 4,
-            quality = 12
+            // D-688: word families (`forms.tsv`, data level 2), repaired base-form links and revised frequencies; the word pairs are
+            // cleaned. All packs were published together as version 74, above every test pack. Numbers: `dictionary-word-forms.md`.
+            version = 74,
+            quality = 28,
+            dataLevel = LanguagePackDataLevel.WORD_FORMS
         ),
         Entry(
             Language.SWAHILI,
@@ -3224,8 +3296,11 @@ object LanguagePackCatalog {
             // `LanguagePackCatalog` version 1 -> 2. Data-only; no Kotlin touched.
             // D-513 (Alt-Belegungs-Reform section 7.5): hints.tsv rewritten as a union-merge delta - the stale German-derived symbols (b=* c=÷ d=° l=~/ñ m=- n=+ v=/, fr w=è) dropped, every language's own letters kept verbatim. version.txt 2 -> 3, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 2 -> 3.
             // D-605 (Alt assignment follow-up): the stale German-derived base copy f=ƒ dropped from the delta - f now releases the base's * with the ƒ as its code-side left corner. version.txt 3 -> 4, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 3 -> 4.
-            version = 4,
-            quality = 12
+            // D-688: word families (`forms.tsv`, data level 2), repaired base-form links and revised frequencies; the word pairs are
+            // cleaned. All packs were published together as version 74, above every test pack. Numbers: `dictionary-word-forms.md`.
+            version = 74,
+            quality = 20,
+            dataLevel = LanguagePackDataLevel.WORD_FORMS
         ),
         Entry(
             Language.TAGALOG,
@@ -3316,8 +3391,11 @@ object LanguagePackCatalog {
             // `LanguagePackCatalog` version 1 -> 2. Data-only; no Kotlin touched.
             // D-513 (Alt-Belegungs-Reform section 7.5): hints.tsv rewritten as a union-merge delta - the stale German-derived symbols (b=* c=÷ d=° l=~/ñ m=- n=+ v=/, fr w=è) dropped, every language's own letters kept verbatim. version.txt 2 -> 3, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 2 -> 3.
             // D-605 (Alt assignment follow-up): the stale German-derived base copy f=ƒ dropped from the delta - f now releases the base's * with the ƒ as its code-side left corner. version.txt 3 -> 4, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 3 -> 4.
-            version = 4,
-            quality = 12
+            // D-688: word families (`forms.tsv`, data level 2), repaired base-form links and revised frequencies; the word pairs are
+            // cleaned. All packs were published together as version 74, above every test pack. Numbers: `dictionary-word-forms.md`.
+            version = 74,
+            quality = 28,
+            dataLevel = LanguagePackDataLevel.WORD_FORMS
         ),
         Entry(
             Language.SERBIAN,
@@ -3443,8 +3521,11 @@ object LanguagePackCatalog {
             //
             // `dictionaries/sr/version.txt` 1 -> 2, pack rebuilt and verified byte-identical after unzip,
             // `LanguagePackCatalog` version 1 -> 2. Data-only; no Kotlin touched.
-            version = 2,
-            quality = 11
+            // D-688: word families (`forms.tsv`, data level 2), repaired base-form links and revised frequencies; the word pairs are
+            // cleaned. All packs were published together as version 74, above every test pack. Numbers: `dictionary-word-forms.md`.
+            version = 74,
+            quality = 29,
+            dataLevel = LanguagePackDataLevel.WORD_FORMS
         ),
         Entry(
             Language.RUSSIAN,
@@ -3551,8 +3632,11 @@ object LanguagePackCatalog {
             //
             // `dictionaries/ru/version.txt` 1 -> 2, pack rebuilt and verified byte-identical after unzip,
             // `LanguagePackCatalog` version 1 -> 2. Data-only; no Kotlin touched.
-            version = 2,
-            quality = 11
+            // D-688: word families (`forms.tsv`, data level 2), repaired base-form links and revised frequencies; the word pairs are
+            // cleaned. All packs were published together as version 74, above every test pack. Numbers: `dictionary-word-forms.md`.
+            version = 74,
+            quality = 29,
+            dataLevel = LanguagePackDataLevel.WORD_FORMS
         ),
         Entry(
             Language.UKRAINIAN,
@@ -3636,8 +3720,11 @@ object LanguagePackCatalog {
             //
             // `dictionaries/uk/version.txt` 1 -> 2, pack rebuilt and verified byte-identical after unzip,
             // `LanguagePackCatalog` version 1 -> 2. Data-only; no Kotlin touched.
-            version = 2,
-            quality = 11
+            // D-688: word families (`forms.tsv`, data level 2), repaired base-form links and revised frequencies; the word pairs are
+            // cleaned. All packs were published together as version 74, above every test pack. Numbers: `dictionary-word-forms.md`.
+            version = 74,
+            quality = 29,
+            dataLevel = LanguagePackDataLevel.WORD_FORMS
         ),
         Entry(
             Language.AZERBAIJANI,
@@ -3746,8 +3833,11 @@ object LanguagePackCatalog {
             //
             // `dictionaries/az/version.txt` 1 -> 2, pack rebuilt and verified byte-identical after unzip,
             // `LanguagePackCatalog` version 1 -> 2. Data-only; no Kotlin touched.
-            version = 2,
-            quality = 11
+            // D-688: word families (`forms.tsv`, data level 2), repaired base-form links and revised frequencies; the word pairs are
+            // cleaned. All packs were published together as version 74, above every test pack. Numbers: `dictionary-word-forms.md`.
+            version = 74,
+            quality = 19,
+            dataLevel = LanguagePackDataLevel.WORD_FORMS
         ),
         Entry(
             Language.UZBEK,
@@ -3867,8 +3957,11 @@ object LanguagePackCatalog {
             // `LanguagePackCatalog` version 1 -> 2. Data-only; no Kotlin touched.
             // D-513 (Alt-Belegungs-Reform section 7.5): hints.tsv rewritten as a union-merge delta - the stale German-derived symbols (b=* c=÷ d=° l=~/ñ m=- n=+ v=/, fr w=è) dropped, every language's own letters kept verbatim. version.txt 2 -> 3, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 2 -> 3.
             // D-605 (Alt assignment follow-up): the stale German-derived base copy f=ƒ dropped from the delta - f now releases the base's * with the ƒ as its code-side left corner. version.txt 3 -> 4, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 3 -> 4.
-            version = 4,
-            quality = 12
+            // D-688: word families (`forms.tsv`, data level 2), repaired base-form links and revised frequencies; the word pairs are
+            // cleaned. All packs were published together as version 74, above every test pack. Numbers: `dictionary-word-forms.md`.
+            version = 74,
+            quality = 20,
+            dataLevel = LanguagePackDataLevel.WORD_FORMS
         )
     )
     
@@ -3901,9 +3994,9 @@ object LanguagePackCatalog {
      * the packs screen's built-in row next to
      * `de.froehlichmedia.adaptkey.dictionary.DictionaryLoader.BUNDLED_DICTIONARY_VERSION` as
      * `v6 · Q42` - the user call (2026-11-28 device round) asked for both values on the built-in
-     * row, not only on installable packs.
+     * row, not only on installable packs. D-688: 42 -> 52, the form layer (Q20) and the calibrated frequencies (Q25).
      */
-    const val BUNDLED_ENGLISH_QUALITY = 42
+    const val BUNDLED_ENGLISH_QUALITY = 52
     
     /**
      * D-593: the catalog entry for [language], or null when the language has no hosted pack

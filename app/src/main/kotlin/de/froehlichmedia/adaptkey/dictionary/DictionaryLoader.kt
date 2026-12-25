@@ -80,8 +80,9 @@ object DictionaryLoader {
      * completion (Q04/en, 76 genuine forms minted from the calibrated D-422 ratios; the Q07/en
      * intake closed as the documented `n`) - en's ledger sum lands at its structural ceiling,
      * `v7 · Q42` on the built-in row now.
+     * D-688: bumped again - English got its word families (`forms.tsv`), calibrated frequencies and lost its German leftovers.
      */
-    const val BUNDLED_DICTIONARY_VERSION = 7
+    const val BUNDLED_DICTIONARY_VERSION = 8
     
     /**
      * D-186: bump to force a one-time [SqliteDictionaryStore.purgeBundledDuplicatesFromLearned] on every

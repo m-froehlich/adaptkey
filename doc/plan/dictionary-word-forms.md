@@ -2,7 +2,7 @@
 
 **Status: OPEN — plan created 2026-12-24 (D-688). Discussed with the user in three rounds on the same day; the user's
 decisions are listed in §1. M1 (tools and format), M2 (app foundation), M4 (consumers) and M5 (procedure) are implemented, M3
-(German) but for the phone measurement; the app code is complete. M6 (the other languages) has its first round for all languages, M7 follows. Results
+(German); the app code is complete. M6 (the other languages) has four rounds, M7 is prepared: everything lies in `main` and reaches the users with the push. Results
 and open points in §5. `llm-integration.md` (planned for 1.6.0) needs M1 to M3 of this
 plan for its dictionary query.**
 
@@ -622,9 +622,7 @@ A Tagalog treebank word that is unknown is mostly English ("report, team"), whic
 - **In the app** (an exception to section 6, asked for by the user): Turkish names with an ending, and "I" and "İ" looked up the Turkish way. Before,
   "Irak" was unknown and would have become "orak". Tested with 200 name forms from Tatoeba: none is changed any more, 198 are recognised.
 
-**Still open after the fourth round:** Finnish declined participles belong to the participle, not the verb; import and memory on the phone.
-
-**When M7 happens (user decision, 2026-12-25):** the branch is merged into `main` after the LLM work is finished. The go-ahead is given; the user pushes.
+**Still open after the fourth round:** Finnish declined participles belong to the participle, not the verb.
 
 ### M7 — bundling and publication
 - Build the packs with `build_pack.py <code> <version>`. English comes with the app: raise `BUNDLED_DICTIONARY_VERSION`.
@@ -634,6 +632,16 @@ A Tagalog treebank word that is unknown is mostly English ("report, team"), whic
   update to the new app, then the hint and the import with an equal version.
 - Phone: load time and memory with the largest packs (ru, fi, uk, pl, it).
 - The user pushes. From that moment old app versions load the new packs too.
+
+**Implemented 2026-12-25, not pushed.**
+- Merged into `main` with version 1.6.3, no conflicts, full suite green.
+- All 31 packs have version **74**, above every test pack, and data level 2; English is version 8. No checksums, `catalog-checksum-verification.md` has not landed.
+- **Ledger:** Q20 (form layer) for all 32. Q19 (links) for all but English. Q21 (invented forms) only for German and Polish, the only ones whose list was
+  reviewed. Q22 (hidden readings) where names were looked for, so not for Azerbaijani, Indonesian, Malay, Swahili, Tagalog and Uzbek. Q23 and Q25 not for Azerbaijani,
+  Estonian, Swahili and Uzbek, which have no second corpus; Q23 not for English either. Q24 only for German.
+- **Old apps:** the installers and parsers of 1.5.48 and 1.5.61 themselves were run on all 31 new packs: version read, installed, every row of words and pairs accepted, 
+  `forms.tsv` skipped. The new app then offers the same version again, because the data level is missing (`LanguagePackCatalogTest`).
+- **Phone:** the Russian pack, the largest one, was imported by the user: "Lief zügig." Memory was not measured.
 
 ---
 

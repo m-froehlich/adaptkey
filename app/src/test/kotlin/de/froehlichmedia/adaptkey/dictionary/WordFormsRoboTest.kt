@@ -210,7 +210,8 @@ class WordFormsRoboTest {
         assertTrue(offered(LanguagePackDataLevel.BASIC, LanguagePackDataLevel.BASIC, dismissedVersion = 0))
         assertFalse(offered(LanguagePackDataLevel.BASIC, LanguagePackDataLevel.WORD_FORMS))
         assertFalse(offered(LanguagePackDataLevel.WORD_FORMS, LanguagePackDataLevel.BASIC, dismissedVersion = 0))
-        assertFalse(LanguagePackCatalog.isUpdate(entry, entry.version, 0, LanguagePackDataLevel.BASIC, LanguagePackDataLevel.BASIC))
+        val basic = entry.copy(dataLevel = LanguagePackDataLevel.BASIC)
+        assertFalse(LanguagePackCatalog.isUpdate(basic, entry.version, 0, LanguagePackDataLevel.BASIC, LanguagePackDataLevel.BASIC))
     }
     
     @Test
