@@ -51,8 +51,8 @@ class EnglishDictionaryQualityEvaluationTest {
 
         /** D-568: the clean function-word top 25 the artefact sweep produced - pinned exactly. */
         private val PINNED_TOP_25 = listOf(
-            "the", "of", "and", "in", "to", "is", "as", "was", "for", "by", "that", "with", "on",
-            "from", "his", "are", "it", "an", "at", "he", "or", "which", "be", "were", "this",
+            "the", "of", "and", "in", "to", "it", "is", "as", "was", "for", "by", "that", "this", "with",
+            "on", "have", "not", "from", "but", "his", "are", "you", "an", "at", "he",
         )
 
         private fun find(vararg candidates: String): File? =

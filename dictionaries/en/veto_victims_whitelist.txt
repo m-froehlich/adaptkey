@@ -77,7 +77,24 @@ hab
 gratis
 partie
 Heft
-# German leftovers, to be removed from the English dictionary in the English round of D-688:
+ums
+Kaisers
+# D-688, frequencies calibrated: the same, all at 20 or lower in English.
+esse
+Kita
+Fonds
+bombe
+WG
+WLAN
+HOL
+Doktor
+genial
+Bande
+TSV
+salat
+ZB
+Pech
+# German leftovers, removed from the English dictionary in its round of D-688 (kept here for the record):
 Heim
 OHR
 FRAG

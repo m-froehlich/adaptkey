@@ -20,12 +20,13 @@
 # A real word that was safe from being corrected into a neighbour stays safe: it keeps 1/75 of the neighbour (D-586's rule).
 #
 # `forms_config.json` may contain "calibrate": {"wordfreq": <list name>, "layout": <confusables_scan layout>, "lower": "linked",
-# "max_raise": 10}.
+# "max_raise": 10, "accepted_confusables": [words]}.
 # "linked" lowers only words with a lemma link: in German and English, earlier rounds set the frequency of everyday words by hand.
 
 import math
 import statistics
 import sys
+import tempfile
 import unicodedata
 
 import confusables_scan
@@ -112,6 +113,25 @@ def keep_safe(before, after, real, layout):
     return lifted
 
 
+def keep_all_safe(rows, layout, accepted):
+    """
+    For a dictionary that passed the confusables audit (Q10): lifts every word that a neighbour would silently replace, whatever its
+    state was before. `accepted` are the pairs the audit left on purpose.
+    """
+    by_word = {row[0]: row for row in rows}
+    lifted = 0
+    with tempfile.TemporaryDirectory() as folder:
+        path = word_forms.Path(folder) / "dict.tsv"
+        while True:
+            path.write_text("".join("\t".join(row) + "\n" for row in rows), encoding="utf-8")
+            risky = [f for f in confusables_scan.scan(str(path), layout, 1) if f[0] >= 0.70 and f[1].casefold() not in accepted]
+            if not risky:
+                return lifted
+            for _, word, count, _, frequent in risky:
+                by_word[word][1] = str(max(int(count) + 1, math.ceil(frequent / SAFE_RATIO)))
+                lifted += 1
+
+
 def main(code, target):
     path = word_forms.dictionary_path(code)
     global to_latin
@@ -133,6 +153,8 @@ def main(code, target):
     lifted = keep_safe(before, after, lambda w: key(w) in frequencies or bool(forms.lexemes_of(w)), options.get("layout", "qwerty"))
     for row in rows:
         row[1] = str(after[row[0].lower()])
+    if "accepted_confusables" in options:
+        lifted += keep_all_safe(rows, options.get("layout", "qwerty"), set(options["accepted_confusables"]))
     target.write_bytes(("\n".join("\t".join(row) for row in rows) + "\n").encode("utf-8"))
     print(f"scale {factor:.4f}, {sum(1 for r, _ in changes if r < 1)} lowered, {sum(1 for r, _ in changes if r > 1)} raised, "
           f"{lifted} kept safe from a neighbour")
