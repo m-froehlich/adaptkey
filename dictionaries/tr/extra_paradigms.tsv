@@ -1,0 +1,2 @@
+var	ADJ		var=POS|IND;PRS;3;SG vardır=IND;PRS;3;SG vardı=IND;PST;3;SG varsa=COND;PRS;3;SG varmış=IND;PST;3;SG;EVID varken=CONV
+yok	ADJ		yok=POS;NEG|NEG;IND;PRS;3;SG yoktur=NEG;IND;PRS;3;SG yoktu=NEG;IND;PST;3;SG yoksa=NEG;COND;PRS;3;SG yokmuş=NEG;IND;PST;3;SG;EVID yokken=CONV;NEG

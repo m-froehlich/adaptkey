@@ -125,5 +125,8 @@
             ]
         }
     },
+    "several_forms": [
+        "CONV"
+    ],
     "script": "^[A-Za-zÀ-ɏḀ-ỿʻʼ'’-]+$"
 }
