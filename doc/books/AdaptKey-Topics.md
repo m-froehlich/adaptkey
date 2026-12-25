@@ -820,6 +820,6 @@ Conventions:
 
 | D-693 | Word Donation | the Learned Words editor asks for words the dictionary lacks, once there are 100 of them, and hands the user's selection over to a form on GitHub | ← User request 2026-12-25, plan `word-donation.md` |
 
-| D-694 | LLM Integration | the mini-LLM only chooses among forms the dictionary supplies: it determines the case the next noun needs once per finished word, so that next-word chips and completions appear in the right form, with changed letters in amber; one LLM toggle in the Extra Row and the settings; CPU variants chosen at runtime, fixed threads and a hard time limit; later missing word families and learned contexts that replace the LLM step by step; version 1.6.0, lifts the HARD-OFF | ← Planning chat 2026-12-24, plan `llm-integration.md` |
+| D-694 | LLM Integration | the mini-LLM only chooses among forms the dictionary supplies: it determines the case the next noun needs once per finished word, so that next-word chips and completions appear in the right form, with changed letters in amber; one LLM toggle in the Extra Row and the settings; CPU variants chosen at runtime, fixed threads and a hard time limit; forms of unknown nouns derived from known ones, without the LLM; later learned contexts that replace the LLM step by step; version 1.6.0, lifts the HARD-OFF | ← Planning chat 2026-12-24, plan `llm-integration.md` |
 
 **Next free number: D-695.** (Highest assigned: D-694.)

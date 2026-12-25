@@ -3992,7 +3992,7 @@ user, who has no reason to open this screen at all) - the rough edge above was a
 than building a "reveal hidden family members" affordance for it.
 
 **With-LLM path (removed, D-694).** The mini-LLM was meant to write whole word families as text; it never produced a usable one.
-Families for learned words are planned as a comparison of candidate forms (`llm-integration.md`, M4).
+The forms of learned nouns are now derived from known ones while typing (§53), without the mini-LLM and without storing them.
 
 ---
 
@@ -4631,9 +4631,13 @@ dictionary's word families (D-688) supply the form of any other word for it. The
 So far that is every language but German.
 
 - **What the article excludes** is dropped first ("des" allows only the genitive singular). Adjectives between article and word
-  are skipped.
+  are skipped. If the article excludes every form of a noun, the noun stays as it is.
 - **Which words change:** nouns, and adjectives that already have an ending. "gut" stays, since it may be an adverb; "schöner"
-  stays, since it may be a comparative. Verbs, names and unknown words stay.
+  stays, since it may be a comparative. Verbs and names stay.
+- **Learned nouns the word families do not know** (tagged as noun, not as proper noun) get their forms derived from known nouns (`WordFamilies`): from the
+  last part of a compound ("Testpaket" like "Paket", if "Test" is a word too) or from an ending that nearly always behaves the same
+  ("-ung"). If two readings lead to different forms, or none is found ("Blorx"), the word stays as it is. The mini-LLM has no part in
+  this, and nothing is stored: a better dictionary replaces the derivation by itself.
 - **One suggestion per word family**, in the right form and in the best place of the family.
 - **When it is asked:** once at every word end, except at a sentence start. The bar stands at once; the words change in their
   places when the answer arrives. The same answer serves the completions of the next word. Whoever taps into a word triggers one
