@@ -39,5 +39,8 @@
     ],
     "unspecified": [
         "V"
-    ]
+    ],
+    "repair_links": false,
+    "find_names": false,
+    "add_vocabulary": false
 }

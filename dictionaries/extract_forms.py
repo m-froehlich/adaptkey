@@ -339,16 +339,34 @@ class Extractor:
                     break
 
 
-def build_cache(raw, cache, lang_code):
+def other_variant(entry, variant):
+    """
+    One source for several standard languages (Croatian, Bosnian, Serbian): whether the entry belongs to another one.
+    `variant` is {"own": <region>, "regions": [all regions], "not": [dialects and pronunciations that do not belong here]}.
+    """
+    marks = set(entry.get("tags", []))
+    for part in entry.get("senses", []) + [f for f in entry.get("forms", []) if "canonical" in f.get("tags", [])]:
+        marks |= set(part.get("tags", []))
+    regions = marks & set(variant["regions"])
+    return bool(regions) and variant["own"] not in regions or bool(marks & set(variant["not"]))
+
+
+def build_cache(raw, cache, lang_code, variant=None):
     """Keeps only this language's entries that carry forms: every later run reads a fraction of the dump."""
     spellings = (f'"lang_code": "{lang_code}"', f'"lang_code":"{lang_code}"')
     kept = 0
+    headwords = set()
     partial = cache.with_suffix(".part")
     with gzip.open(partial, "wt", encoding="utf-8", compresslevel=3) as target:
         for line in (line for path in raw for line in gzip.open(path, "rt", encoding="utf-8")):
-            if '"forms"' not in line or not any(s in line for s in spellings):
+            if not any(s in line for s in spellings):
                 continue
             entry = json.loads(line)
+            if variant and other_variant(entry, variant):
+                continue
+            if entry.get("lang_code") == lang_code and entry.get("word") and "form-of" not in entry.get("tags", []) \
+                    and not all({"form-of", "alternative"} & set(sense.get("tags", [])) for sense in entry.get("senses", [{}])):
+                headwords.add((entry["word"], entry.get("pos", "")))
             if entry.get("lang_code") != lang_code or not entry.get("forms"):
                 continue
             slim = {k: entry[k] for k in ("word", "pos", "pos_title", "tags", "raw_tags", "forms") if k in entry}
@@ -357,6 +375,8 @@ def build_cache(raw, cache, lang_code):
             target.write(json.dumps(slim, ensure_ascii=False) + "\n")
             kept += 1
     partial.replace(cache)
+    # Every base form the source has, also those without a table (adverbs, particles): what is an ordinary word, what a name.
+    cache.with_name("headwords.tsv").write_bytes("".join(f"{word}\t{pos}\n" for word, pos in sorted(headwords)).encode("utf-8"))
     print(f"cache: {kept} entries -> {cache}", file=sys.stderr)
 
 
@@ -432,8 +452,8 @@ def main(code, refresh):
     config = load_config(code)
     folder = BASE / "dumps" / code
     cache = folder / "entries.jsonl.gz"
-    if refresh or not cache.exists():
-        build_cache([folder / name for name in [config["dump"], *config.get("more_dumps", [])]], cache, config["lang_code"])
+    if refresh or not cache.exists() or not cache.with_name("headwords.tsv").exists():
+        build_cache([folder / name for name in [config["dump"], *config.get("more_dumps", [])]], cache, config["lang_code"], config.get("variant"))
     found = defaultdict(list)
     dropped = Counter()
     samples = defaultdict(list)

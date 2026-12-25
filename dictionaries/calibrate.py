@@ -19,12 +19,14 @@
 #
 # A real word that was safe from being corrected into a neighbour stays safe: it keeps 1/75 of the neighbour (D-586's rule).
 #
-# `forms_config.json` may contain "calibrate": {"wordfreq": <list name>, "layout": <confusables_scan layout>, "lower": "linked"}.
+# `forms_config.json` may contain "calibrate": {"wordfreq": <list name>, "layout": <confusables_scan layout>, "lower": "linked",
+# "max_raise": 10}.
 # "linked" lowers only words with a lemma link: in German and English, earlier rounds set the frequency of everyday words by hand.
 
 import math
 import statistics
 import sys
+import unicodedata
 
 import confusables_scan
 import second_sources
@@ -51,6 +53,16 @@ def countable(word):
     return word.isalpha() and "ß" not in word and "ss" != word
 
 
+def accented_twins(frequencies):
+    """{word without its accents and apostrophes: frequency of the accented spelling}: "todavia" is no word of its own, but "todavía" typed fast."""
+    result = {}
+    for word, frequency in frequencies.items():
+        plain = "".join(ch for ch in unicodedata.normalize("NFD", word) if not unicodedata.combining(ch) and ch != "'")
+        if plain != word and result.get(plain, 0) < frequency:
+            result[plain] = frequency
+    return result
+
+
 def scale(rows, frequencies):
     """The median ratio of base forms that are frequent enough to say anything."""
     return statistics.median(int(row[1]) / frequencies[key(row[0])] for row in rows
@@ -58,15 +70,20 @@ def scale(rows, frequencies):
 
 
 def calibrated(word, old, linked, known, sharp, settings):
-    """Returns the new frequency; `settings` is (frequencies, english, factor, smallest, lower only linked words)."""
-    frequencies, english, factor, smallest, only_linked = settings
+    """Returns the new frequency; `settings` is (frequencies, english, factor, smallest, lower only linked, most a word may rise,
+    accented_twins)."""
+    frequencies, english, factor, smallest, only_linked, max_raise, twins = settings
     seen = frequencies.get(key(word), 0)
+    careless = not known and twins.get(key(word), 0) > seen
     if not countable(word) or sharp or key(word) + "'" in frequencies:
         return old
     expected = (seen or smallest / 2) * factor
     ratio = old / expected
+    # Croatian, Bosnian and Serbian share one list: what is rare in the own corpus is probably a word of the neighbours.
+    ratio = max(ratio, 1 / max_raise)
+    expected = old / ratio
     if ratio > MIN_RATIO and (linked or not only_linked) or \
-            seen and ratio < 1 / MIN_RATIO and expected >= 5 and (known or english.get(key(word), 0) < 10 * seen):
+            seen and not careless and ratio < 1 / MIN_RATIO and expected >= 5 and (known or english.get(key(word), 0) < 10 * seen):
         return max(1, round(expected * ratio ** (1 - WEIGHT)))
     return old
 
@@ -108,7 +125,7 @@ def main(code, target):
     if code == "de":
         folded = {row[0].casefold() for row in rows if "ß" in row[0]}
     factor = scale(rows, frequencies)
-    settings = (frequencies, english, factor, min(frequencies.values()), options.get("lower") == "linked")
+    settings = (frequencies, english, factor, min(frequencies.values()), options.get("lower") == "linked", options.get("max_raise", 1e9), accented_twins(frequencies))
     before = {row[0].lower(): int(row[1]) for row in rows}
     after = {row[0].lower(): calibrated(row[0], int(row[1]), len(row) > 3 and row[3], bool(forms.lexemes_of(row[0])),
                                         row[0].casefold() in folded, settings) for row in rows}

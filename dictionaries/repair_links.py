@@ -42,8 +42,15 @@ def plausible(forms, lexeme, word, tags, words):
     return support * 10 >= words[word.lower()][1]
 
 
-def best_lemma(forms, word, tags, allowed, words):
-    """Returns (known, lemma or None): whether the form layer can judge the word, and its link."""
+def best_lemma(forms, word, tags, allowed, words, min_share=0):
+    """
+    Returns (known, lemma or None): whether the form layer can judge the word, and its link. With `min_share`, a base form far rarer
+    than the word itself is none: French "comme" is no form of the forgotten verb "commer".
+    """
+    if min_share:
+        for lexeme in forms.lexemes_of(word):
+            if forms.lemma(lexeme) == word and tags & set(allowed.get(lexeme[2], ())) and "*RARE" not in lexeme[3].split(";"):
+                return True, participle_verb(forms, word, words) if lexeme[2] == "ADJ" else None
     for lexeme in forms.lexemes_of(word):
         bundles = forms.cells(lexeme).get(word)
         lemma = forms.lemma(lexeme)
@@ -54,9 +61,11 @@ def best_lemma(forms, word, tags, allowed, words):
         if lemma == word:
             return True, participle_verb(forms, word, words) if lexeme[2] == "ADJ" else None
         # An imperative alone proves nothing: "schon", "fast" and "weil" are imperatives too.
-        if all("*" in b or b == "IMP;2;SG" for b in bundles) or not plausible(forms, lexeme, word, tags, words):
+        if all("*" in b or "IMP" in b.split(";") and "PL" not in b.split(";") for b in bundles) or not plausible(forms, lexeme, word, tags, words):
             continue
         if lemma.lower() in words:
+            if words[lemma.lower()][1] < min_share * words[word.lower()][1]:
+                continue
             return True, words[lemma.lower()][0]
         # The base form itself is missing: leave the word as it is, an old link may still tie its family together.
         return False, None
@@ -95,7 +104,8 @@ def repair_once(rows, forms, config, exceptions):
     for row in rows:
         old = row[3] if len(row) > 3 else ""
         if len(row) > 2 and row[0] not in kept:
-            known, new = best_lemma(forms, row[0], set(row[2].split(",")), allowed, words)
+            known, new = best_lemma(forms, row[0], set(row[2].split(",")), allowed, words,
+                                    config.get("min_lemma_share", 0))
             if known and not (old and confirmed(forms, row[0], old, words)):
                 old = new or ""
         if old:

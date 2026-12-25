@@ -17,9 +17,26 @@
     "calibrate": {
         "wordfreq": "sh",
         "layout": "serbian_cyrillic",
-        "latin": true
+        "latin": true,
+        "max_raise": 10
     },
     "unspecified": [
         "V"
-    ]
+    ],
+    "variant": {
+        "own": "Serbia",
+        "regions": [
+            "Croatia",
+            "Bosnia",
+            "Serbia",
+            "Montenegro"
+        ],
+        "not": [
+            "Torlakian",
+            "Kajkavian",
+            "Chakavian",
+            "Ikavian",
+            "Ijekavian"
+        ]
+    }
 }

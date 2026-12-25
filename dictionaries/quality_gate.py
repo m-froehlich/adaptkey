@@ -214,7 +214,7 @@ def forms_checks(dict_path, rows, forms_path=None):
     used = {feature for bundles in forms.bundles for b in bundles for feature in b.split(";")}
     used |= {feature for lexeme in forms.lexemes for feature in lexeme[3].split(";") if feature}
     open_links = []
-    if os.path.exists(config_path):
+    if os.path.exists(config_path) and config.get("repair_links", True):
         import repair_links
         plain = [[word, str(frequency), tags] + ([lemma] if lemma else []) for word, frequency, tags, lemma in
                  ((w, f, ",".join(sorted(pos)), lemma) for w, f, pos, lemma in rows)]

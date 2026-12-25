@@ -56,6 +56,14 @@ Additional sources of the **German** dictionary (D-688):
   from http://www.opensubtitles.org/) and the freely available SUBTLEX word lists, among them SUBTLEX-DE, by Marc Brysbaert
   et al. (http://crr.ugent.be/programs-data/subtitle-frequencies).
 
+Additional sources of the **other** dictionaries (D-688):
+
+- **Word families** (`forms.tsv`, lemma links, categories): Wiktionary via kaikki.org, dumps of 2026-10-30, CC BY-SA 4.0. The exact file
+  is the `source` in each `dictionaries/<code>/forms_config.json`; Indonesian, Malay and Portuguese additionally use the
+  English edition's file of the language. Croatian, Bosnian and Serbian share the Serbo-Croatian one.
+- **Frequencies and everyday words**: wordfreq 3.1.1, see above, CC BY-SA 4.0. Not for Azerbaijani, Estonian, Swahili and Uzbek, which it
+  does not have.
+
 The extraction scripts (`dictionaries/<code>/extract_wiki_dump.py`, `extract_wiktionary.py`,
 `merge_dict.py`, `merge_wiktionary.py`) are kept in this repository, one set per language, rather than as
 a single throwaway builder - each language's own real orthography (stress marks, casing rules, apostrophe

@@ -7,5 +7,8 @@
     "unspecified": [
         "V"
     ],
-    "script": "^[A-Za-zÀ-ɏḀ-ỿʻʼ'’-]+$"
+    "script": "^[A-Za-zÀ-ɏḀ-ỿʻʼ'’-]+$",
+    "calibrate": {
+        "wordfreq": null
+    }
 }

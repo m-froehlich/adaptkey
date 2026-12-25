@@ -15,9 +15,26 @@
         ]
     ],
     "calibrate": {
-        "wordfreq": "sh"
+        "wordfreq": "sh",
+        "max_raise": 10
     },
     "unspecified": [
         "V"
-    ]
+    ],
+    "variant": {
+        "own": "Bosnia",
+        "regions": [
+            "Croatia",
+            "Bosnia",
+            "Serbia",
+            "Montenegro"
+        ],
+        "not": [
+            "Torlakian",
+            "Kajkavian",
+            "Chakavian",
+            "Ikavian",
+            "Ekavian"
+        ]
+    }
 }

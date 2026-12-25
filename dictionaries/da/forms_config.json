@@ -3,5 +3,8 @@
     "dump": "da-extract.jsonl.gz",
     "source": "https://kaikki.org/dictionary/Danish/kaikki.org-dictionary-Danish.jsonl.gz",
     "lang_code": "da",
-    "complete": []
+    "complete": [],
+    "not_forms": [
+        "da"
+    ]
 }

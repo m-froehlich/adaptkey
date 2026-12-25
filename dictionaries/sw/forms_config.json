@@ -12,5 +12,6 @@
         "N",
         "ADJ"
     ],
-    "script": "^[A-Za-zÀ-ɏḀ-ỿʻʼ'’-]+$"
+    "script": "^[A-Za-zÀ-ɏḀ-ỿʻʼ'’-]+$",
+    "find_names": false
 }

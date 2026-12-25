@@ -8,5 +8,12 @@
         "N",
         "ADJ"
     ],
-    "script": "^[A-Za-zÀ-ɏḀ-ỿʻʼ'’-]+$"
+    "script": "^[A-Za-zÀ-ɏḀ-ỿ']+$",
+    "find_names": false,
+    "more_dumps": [
+        "id-en-extract.jsonl.gz"
+    ],
+    "drop_tags": [
+        "root"
+    ]
 }

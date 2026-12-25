@@ -18,6 +18,7 @@
     ],
     "skip_entry_tags": ["form-of"],
     "expand": ["case", "number", "person"],
+    "min_lemma_share": 0.005,
     "link_pos": ["N", "PROPN", "ADJ", "V", "NUM"],
     "dictionary_tags": {
         "N": ["NOUN"],
