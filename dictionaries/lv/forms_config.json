@@ -1,0 +1,33 @@
+{
+    "common": true,
+    "dump": "lv-extract.jsonl.gz",
+    "source": "https://kaikki.org/dictionary/Latvian/kaikki.org-dictionary-Latvian.jsonl.gz",
+    "lang_code": "lv",
+    "strip_accents": [
+        [
+            "̀́̂̃",
+            "aeiouyąęėįųūlmnrģķļņčšž"
+        ]
+    ],
+    "drop_tags": [],
+    "unspecified": [
+        "V"
+    ],
+    "not_forms": [
+        "es",
+        "tu",
+        "viņš",
+        "viņa",
+        "mēs",
+        "jūs",
+        "viņi",
+        "viņas",
+        "lai",
+        "conjugation"
+    ],
+    "unspecified_tags": [
+        "debitive",
+        "renarrative"
+    ],
+    "script": "^[A-Za-zÀ-ɏḀ-ỿʻʼ'’-]+$"
+}

@@ -17,10 +17,10 @@
 # "link_pos" (determiners, pronouns) are not linked: this column drives autocorrect, and those short words are too close to
 # each other there. Their families are in forms.tsv.
 
-import json
 import sys
 
 import word_forms
+from extract_forms import load_config
 
 
 def participle_verb(forms, word, words):
@@ -119,7 +119,7 @@ def repair_once(rows, forms, config, exceptions):
 
 def main(code, write):
     path = word_forms.dictionary_path(code)
-    config = json.loads((word_forms.BASE / code / "forms_config.json").read_text(encoding="utf-8"))
+    config = load_config(code)
     text = path.read_bytes().decode("utf-8")
     assert "\r" not in text
     rows = [line.split("\t") for line in text.split("\n") if line]

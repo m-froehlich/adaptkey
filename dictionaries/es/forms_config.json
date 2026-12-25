@@ -1,0 +1,54 @@
+{
+    "common": true,
+    "dump": "es-extract.jsonl.gz",
+    "source": "https://kaikki.org/dictionary/downloads/es/es-extract.jsonl.gz",
+    "lang_code": "es",
+    "combine_tags": [
+        [
+            [
+                "past",
+                "imperfect"
+            ],
+            "IPFV"
+        ],
+        [
+            [
+                "present",
+                "perfect"
+            ],
+            "PST"
+        ]
+    ],
+    "ignore_tags": [
+        "vos-form",
+        "compound",
+        "impersonal"
+    ],
+    "complete": [
+        [
+            "N",
+            "LEMMA",
+            "$",
+            "",
+            "SG",
+            "PL"
+        ],
+        [
+            "ADJ",
+            "LEMMA",
+            "$",
+            "",
+            "POS",
+            "CMPR|SPRL|POS;PL|POS;FEM;SG|POS;FEM"
+        ]
+    ],
+    "unspecified": [
+        "V"
+    ],
+    "drop_tags": [
+        "anterior"
+    ],
+    "lemma_must_be": {
+        "V": "NFIN"
+    }
+}

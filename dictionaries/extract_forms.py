@@ -3,7 +3,8 @@
 #
 # D-688 (Dictionary Word Forms, plan `dictionary-word-forms.md`): reads a kaikki.org/wiktextract dump as a stream and
 # writes every inflected form together with its grammatical features. One script for all languages: whatever differs per
-# language lives in `dictionaries/<code>/forms_config.json`, never in here.
+# language lives in `dictionaries/<code>/forms_config.json`, never in here. What most languages have in common is in
+# `forms_common.json`; a config with `"common": true` builds on it (lists are joined, "required" and single values replaced).
 #
 #   python extract_forms.py <code>             reads dumps/<code>/entries.jsonl.gz if present, else the raw dump
 #   python extract_forms.py <code> --refresh   rebuilds that cache from the raw dump first
@@ -43,6 +44,11 @@ TAG_FEATURES = {
     "present": "PRS", "past": "PST", "imperfect": "IPFV", "future": "FUT",
     "indicative": "IND", "subjunctive": "SBJV", "conditional": "COND", "imperative": "IMP",
     "infinitive": "NFIN", "participle": "PTCP", "gerund": "GER", "passive": "PASS",
+    "inessive": "INE", "elative": "ELA", "illative": "ILL", "adessive": "ADE", "allative": "ALL", "essive": "ESS",
+    "translative": "TRL", "abessive": "ABE", "comitative": "COMI", "instructive": "INST", "terminative": "TER",
+    "superessive": "SUPE", "delative": "DEL", "sublative": "SUBL", "causal-final": "CAUF", "essive-formal": "ESSF",
+    "short-form": "SHORT", "adverbial": "CONV", "transgressive": "CONV", "converb": "CONV", "supine": "SUP",
+    "aorist": "AOR", "preterite": "PST", "impersonal": "IMPRS", "negative": "NEG",
 }
 
 # Usage marks. They ride inside the bundle with a leading asterisk, so a query can tell them from grammar.
@@ -52,7 +58,8 @@ TAG_MARKS = {
 }
 
 CATEGORIES = {
-    "case": {"NOM", "GEN", "DAT", "ACC", "VOC", "INS", "LOC", "PREP", "PRT", "ABL"},
+    "case": {"NOM", "GEN", "DAT", "ACC", "VOC", "INS", "LOC", "PREP", "PRT", "ABL", "INE", "ELA", "ILL", "ADE", "ALL", "ESS",
+             "TRL", "ABE", "COMI", "INST", "TER", "SUPE", "DEL", "SUBL", "CAUF", "ESSF"},
     "number": {"SG", "PL", "DU"},
     "gender": {"MASC", "FEM", "NEUT", "COM"},
     "animacy": {"ANIM", "INAN"},
@@ -61,18 +68,21 @@ CATEGORIES = {
     "predicative": {"PRED"},
     "definiteness": {"DEF", "INDF"},
     "person": {"1", "2", "3"},
-    "tense": {"PRS", "PST", "IPFV", "FUT"},
+    "tense": {"PRS", "PST", "IPFV", "FUT", "AOR"},
     "mood": {"IND", "SBJV", "COND", "IMP"},
     "imperative": {"IMP"},
-    "nonfinite": {"NFIN", "PTCP", "GER"},
+    "nonfinite": {"NFIN", "PTCP", "GER", "CONV", "SUP"},
+    "impersonal": {"IMPRS"},
+    "short": {"SHORT"},
 }
 
 # Fixed order inside a bundle, so that equal bundles are equal strings.
 ORDER = ["POS", "CMPR", "SPRL", "PRED", "STR", "WEAK", "MIX", "DEF", "INDF",
-         "NOM", "GEN", "DAT", "ACC", "VOC", "INS", "LOC", "PREP", "PRT", "ABL",
+         "NOM", "GEN", "DAT", "ACC", "VOC", "INS", "LOC", "PREP", "PRT", "ABL", "INE", "ELA", "ILL", "ADE", "ALL",
+         "ESS", "TRL", "ABE", "COMI", "INST", "TER", "SUPE", "DEL", "SUBL", "CAUF", "ESSF", "SHORT",
          "MASC", "FEM", "NEUT", "COM", "ANIM", "INAN",
-         "NFIN", "PTCP", "GER", "PASS", "IND", "SBJV", "COND", "IMP", "PRS", "PST", "IPFV", "FUT", "1", "2", "3",
-         "SG", "PL", "DU"]
+         "NFIN", "PTCP", "GER", "CONV", "SUP", "PASS", "NEG", "IMPRS", "IND", "SBJV", "COND", "IMP", "PRS", "PST", "IPFV", "FUT", "AOR", "1", "2", "3",
+         "SG", "PL", "DU", "UNSPEC"]
 RANK = {feature: i for i, feature in enumerate(ORDER)}
 
 
@@ -81,9 +91,26 @@ def bundle(features):
     return ";".join(sorted(features, key=lambda f: (f.startswith("*"), RANK.get(f, len(ORDER)), f)))
 
 
+def merged(base, own):
+    """The language's config on top of the common one."""
+    if isinstance(base, dict) and isinstance(own, dict):
+        return {k: own[k] if k == "required" and k in own else merged(base[k], own[k]) if k in base and k in own
+                else own.get(k, base.get(k)) for k in {**base, **own}}
+    return own + base if isinstance(base, list) and isinstance(own, list) else own
+
+
+def load_config(code):
+    """`code` is a language's folder name or the path of a folder with a forms_config.json."""
+    config = json.loads((BASE / code / "forms_config.json").read_text(encoding="utf-8"))
+    if config.get("common"):
+        config = merged(json.loads((BASE / "forms_common.json").read_text(encoding="utf-8")), config)
+    return config
+
+
 def config_features(config):
     """Every feature a language's config introduces on its own."""
     texts = [features for _, features in config.get("combine_tags", [])]
+    texts += [features for *_, features in config.get("surface_features", [])]
     for section in ("raw_tags", "pronouns", "titles"):
         texts += config.get(section, {}).values()
     for lemmas in config.get("lexeme_features", {}).values():
@@ -108,8 +135,35 @@ class Extractor:
         self.raw_tags = {tag: features.split(";") for tag, features in config.get("raw_tags", {}).items()}
         self.pronouns = {p: features.split(";") for p, features in config.get("pronouns", {}).items()}
         self.titles = {title: features.split(";") for title, features in config.get("titles", {}).items()}
+        self.accents = {(letter, mark) for marks, letters in config.get("strip_accents", []) for mark in marks for letter in letters}
+        self.surface_features = [(pos, set(needed.split(";")), re.compile(pattern), features.split(";"))
+                                 for pos, needed, pattern, features in config.get("surface_features", [])]
+        self.skipped = set(config.get("skip_entry_tags", []))
+        self.script = re.compile(config["script"]) if "script" in config else None
+        self.unspecified_tags = set(config.get("unspecified_tags", []))
+        self.drop -= self.unspecified_tags
+        self.unspecified_raw = re.compile(config.get("unspecified_raw", "$^"))
+        self.ignore_pattern = re.compile(config.get("ignore_pattern", "$^"))
+        self.prefixes = [(prefix, features.split(";")) for prefix, features in
+                         sorted(config.get("prefix_features", {}).items(), key=lambda item: -len(item[0]))]
+        self.split_on = config.get("split_on", [])
+        self.not_forms = set(config.get("not_forms", []))
         self.dropped = Counter()
         self.samples = defaultdict(list)
+
+    def plain(self, text):
+        """Without the stress marks a dictionary prints but nobody types; letters such as "ć" or "й" stay."""
+        if not self.accents:
+            return text
+        result = []
+        base = ""
+        for ch in unicodedata.normalize("NFD", text):
+            if not unicodedata.combining(ch):
+                base = ch.lower()
+            elif (base, ch) in self.accents:
+                continue
+            result.append(ch)
+        return unicodedata.normalize("NFC", "".join(result))
 
     def reject(self, reason, word, form):
         self.dropped[reason] += 1
@@ -118,12 +172,14 @@ class Extractor:
 
     def surface(self, form, rules):
         """Strips what a table prints around the form (pronoun, article, exclamation mark)."""
-        text = form.strip().rstrip("!").strip()
+        text = form.strip().rstrip("!").rstrip(self.config.get("strip_chars", "")).strip()
         for prefix in rules.get("strip_prefixes", []):
             if text.startswith(prefix + " "):
                 text = text[len(prefix) + 1:]
                 break
-        return text.replace("’", "'")
+        for old, new in self.config.get("replace", {}).items():
+            text = text.replace(old, new)
+        return self.plain(text.replace("’", "'"))
 
     def features(self, form, rules, person=()):
         """Returns (features, None) or (None, reason). `person` is what the table's pronoun column adds."""
@@ -137,7 +193,7 @@ class Extractor:
             if tag in self.drop:
                 return None, f"tag not wanted: {tag}"
         for tag in tags:
-            if tag in self.ignore:
+            if tag in self.ignore or self.ignore_pattern.search(tag):
                 continue
             if tag in TAG_FEATURES:
                 found.add(TAG_FEATURES[tag])
@@ -151,13 +207,15 @@ class Extractor:
 
     def normalise(self, found, rules):
         # "defaults": a table that prints only "positive" or "present" leaves out what is obvious to a reader.
-        for having, lacking, add in rules.get("defaults", []):
+        for having, lacking, add in rules.get("defaults", []) if found else ():
             if all(found & CATEGORIES[c] for c in having) and not any(found & CATEGORIES[c] for c in lacking):
                 found = found | set(add)
         for when, remove, add in rules.get("normalise", []):
             if set(when) <= found:
                 found = (found - set(remove)) | set(add)
         for category in rules.get("single", ["case", "number", "tense", "mood", "person", "degree", "type"]):
+            if category in self.config.get("expand", []):
+                continue
             if len(found & CATEGORIES[category]) > 1:
                 return None, f"contradicting {category}"
         for required in rules["required"]:
@@ -165,28 +223,91 @@ class Extractor:
                 return found, None
         return None, "features incomplete"
 
+    def expanded(self, features):
+        """"accusative, nominative, singular" is one cell with two functions: one feature set for each."""
+        parts = [set(features)]
+        for category in self.config.get("expand", []):
+            values = features & CATEGORIES[category]
+            if len(values) > 1:
+                parts = [part - values | {value} for part in parts for value in values]
+        return parts
+
+    def inflected_page(self, lemma, code, cells):
+        """Some editions repeat the paradigm on the page of every form: "chiens" has the one of "chien"."""
+        needed = self.config.get("lemma_must_be", {}).get(code)
+        if not needed:
+            return False
+        surfaces = {surface for surface, bundles in cells.items() for b in bundles if set(needed.split(";")) <= set(b.split(";"))}
+        return bool(surfaces) and lemma not in surfaces
+
+    def function_unknown(self, form, code, reason):
+        tags = set(form.get("tags", []))
+        if tags & self.drop or not tags - self.ignore:
+            return False
+        return "error-unrecognized-form" in tags or bool(tags & self.unspecified_tags) or \
+            any(self.unspecified_raw.search(raw) for raw in form.get("raw_tags", [])) or \
+            bool(reason) and bool(tags) and code in self.config.get("unspecified", [])
+
+    def untagged_table(self, entry):
+        """
+        Some tables arrive as a plain list: "singular", "plural", "nominative", "strýc", "strýcovia", "genitive", ... The function
+        is only certain where a case is followed by exactly one word per number.
+        """
+        texts = [form.get("form", "") for form in entry.get("forms", []) if not form.get("tags")]
+        numbers = [t for t in texts if t in ("singular", "plural")]
+        table, case = defaultdict(list), None
+        for text in texts:
+            if TAG_FEATURES.get(text) in CATEGORIES["case"]:
+                case = text
+            elif case:
+                table[case].append(text)
+        if not 0 < len(numbers) < 3:
+            return []
+        return [{"form": word, "tags": [case, number]} for case, words in table.items() if len(words) == len(numbers)
+                for number, word in zip(numbers, words)] + \
+            [{"form": word, "tags": ["error-unrecognized-form"]} for words in table.values() if len(words) != len(numbers) for word in words]
+
     def entry(self, entry):
         """Returns (lemma, pos, lexeme features, {surface: {bundle}}) or None."""
         code = self.pos.get(entry.get("pos"))
-        if code is None:
+        if code is None or self.skipped & set(entry.get("tags", [])):
             return None
         rules = self.config["rules"][code]
-        lemma = entry["word"].replace("’", "'")
-        if not is_word(lemma):
+        lemma = self.surface(entry["word"], {})
+        if not is_word(lemma) or self.script and not self.script.search(lemma):
             return None
         cells = defaultdict(set)
+        variants = self.untagged_table(entry) if self.config.get("untagged_tables") else []
         for form in entry.get("forms", []):
+            for separator in self.split_on:
+                if separator in form.get("form", ""):
+                    variants += [{**form, "form": part} for part in form["form"].split(separator)]
+                    break
+            else:
+                variants.append(form)
+        for form in variants:
             persons = [self.pronouns[p] for p in form.get("pronouns", []) if p in self.pronouns]
+            for prefix, features in self.prefixes:
+                if form.get("form", "").startswith(prefix):
+                    form = {**form, "form": form["form"][len(prefix):]}
+                    persons = [features]
+                    break
             text = self.surface(form.get("form", ""), rules)
             for person in persons or [()]:
                 features, reason = self.features(form, rules, person)
+                if is_word(text) and features != {"UNSPEC"} and self.function_unknown(form, code, reason):
+                    # A real form whose function the source does not tell. No question for a function ever finds it.
+                    features = {"UNSPEC"}
                 if features is None:
                     self.reject(f"{code} {reason}", lemma, form.get("form", ""))
-                elif not is_word(text):
+                elif not is_word(text) or text in self.not_forms or self.script and not self.script.search(text):
                     self.reject(f"{code} not one word", lemma, form.get("form", ""))
                 else:
-                    cells[text].add(bundle(features))
-        if not cells:
+                    for pos, needed, pattern, more in self.surface_features:
+                        if pos == code and needed <= features and pattern.search(text):
+                            features = features | set(more)
+                    cells[text].update(bundle(part) for part in self.expanded(features))
+        if not cells or self.inflected_page(lemma, code, cells):
             return None
         declined = any("NOM" in b.split(";") for bundles in cells.values() for b in bundles)
         if entry["pos"] in self.config.get("only_if_declined", []) and not declined:
@@ -207,8 +328,9 @@ class Extractor:
     def complete(self, lemma, code, cells):
         """Adds what a short table leaves out, by the rules of the config; never touches a function that has a form."""
         present = {b for bundles in cells.values() for b in bundles}
-        for pos, source, pattern, replacement, target in self.config.get("complete", []):
-            if pos != code or target in present:
+        for pos, source, pattern, replacement, target, *needed in self.config.get("complete", []):
+            # An optional sixth value names a function that must exist, so that a plural-only noun gets no singular.
+            if pos != code or target in present or needed and not present & set(needed[0].split("|")):
                 continue
             for surface in ([lemma] if source == "LEMMA" else [s for s, bundles in cells.items() if source in bundles]):
                 if re.search(pattern, surface):
@@ -222,9 +344,8 @@ def build_cache(raw, cache, lang_code):
     spellings = (f'"lang_code": "{lang_code}"', f'"lang_code":"{lang_code}"')
     kept = 0
     partial = cache.with_suffix(".part")
-    with gzip.open(raw, "rt", encoding="utf-8") as source, \
-            gzip.open(partial, "wt", encoding="utf-8", compresslevel=3) as target:
-        for line in source:
+    with gzip.open(partial, "wt", encoding="utf-8", compresslevel=3) as target:
+        for line in (line for path in raw for line in gzip.open(path, "rt", encoding="utf-8")):
             if '"forms"' not in line or not any(s in line for s in spellings):
                 continue
             entry = json.loads(line)
@@ -308,11 +429,11 @@ def drop_inflected_lemmas(found, config):
 
 
 def main(code, refresh):
-    config = json.loads((BASE / code / "forms_config.json").read_text(encoding="utf-8"))
+    config = load_config(code)
     folder = BASE / "dumps" / code
     cache = folder / "entries.jsonl.gz"
     if refresh or not cache.exists():
-        build_cache(folder / config["dump"], cache, config["lang_code"])
+        build_cache([folder / name for name in [config["dump"], *config.get("more_dumps", [])]], cache, config["lang_code"])
     found = defaultdict(list)
     dropped = Counter()
     samples = defaultdict(list)

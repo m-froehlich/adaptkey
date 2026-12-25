@@ -17,13 +17,12 @@
 # 4. Ranking: lexemes from common to rare. A lexeme is judged by the forms that are its own; the verb "schönen" shares its
 #    infinitive with "schön" and has no other form in the dictionary. Such hardly used homographs get the feature *RARE.
 
-import json
 import random
 import sys
 from collections import Counter, defaultdict
 
 import word_forms
-from extract_forms import bundle
+from extract_forms import bundle, load_config
 
 # Below this share of the best variant's frequency a variant counts as hardly used ...
 RARE_SHARE = 0.02
@@ -326,7 +325,7 @@ def check_compounds(paradigms, dictionary, config):
 
 
 def main(code, compounds_only):
-    config = json.loads((word_forms.BASE / code / "forms_config.json").read_text(encoding="utf-8"))
+    config = load_config(code)
     dictionary = Dictionary(word_forms.dictionary_path(code))
     paradigms = list(word_forms.read_paradigms(word_forms.BASE / "dumps" / code / "paradigms.tsv"))
     # Words no source has ("Webhook"), written by hand.

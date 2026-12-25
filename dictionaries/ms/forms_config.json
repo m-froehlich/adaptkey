@@ -1,0 +1,12 @@
+{
+    "common": true,
+    "dump": "ms-extract.jsonl.gz",
+    "source": "https://kaikki.org/dictionary/downloads/ms/ms-extract.jsonl.gz",
+    "lang_code": "ms",
+    "unspecified": [
+        "V",
+        "N",
+        "ADJ"
+    ],
+    "script": "^[A-Za-zÀ-ɏḀ-ỿʻʼ'’-]+$"
+}

@@ -1,0 +1,11 @@
+{
+    "common": true,
+    "dump": "et-extract.jsonl.gz",
+    "source": "https://kaikki.org/dictionary/Estonian/kaikki.org-dictionary-Estonian.jsonl.gz",
+    "lang_code": "et",
+    "ignore_pattern": "^infinitive-|^short-form$|^long-form$|^quotative$",
+    "unspecified": [
+        "V"
+    ],
+    "script": "^[A-Za-zÀ-ɏḀ-ỿʻʼ'’-]+$"
+}

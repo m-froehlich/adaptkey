@@ -1,0 +1,12 @@
+{
+    "common": true,
+    "dump": "id-extract.jsonl.gz",
+    "source": "https://kaikki.org/dictionary/downloads/id/id-extract.jsonl.gz",
+    "lang_code": "id",
+    "unspecified": [
+        "V",
+        "N",
+        "ADJ"
+    ],
+    "script": "^[A-Za-zÀ-ɏḀ-ỿʻʼ'’-]+$"
+}

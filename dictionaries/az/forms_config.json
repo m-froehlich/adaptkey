@@ -1,0 +1,17 @@
+{
+    "common": true,
+    "dump": "az-extract.jsonl.gz",
+    "source": "https://kaikki.org/dictionary/Azerbaijani/kaikki.org-dictionary-Azerbaijani.jsonl.gz",
+    "lang_code": "az",
+    "calibrate": {
+        "wordfreq": null,
+        "layout": "azerbaijani"
+    },
+    "unspecified_tags": [
+        "possessive"
+    ],
+    "unspecified": [
+        "V"
+    ],
+    "script": "^[A-Za-zÀ-ɏḀ-ỿʻʼ'’-]+$"
+}

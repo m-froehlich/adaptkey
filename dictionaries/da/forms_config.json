@@ -1,0 +1,7 @@
+{
+    "common": true,
+    "dump": "da-extract.jsonl.gz",
+    "source": "https://kaikki.org/dictionary/Danish/kaikki.org-dictionary-Danish.jsonl.gz",
+    "lang_code": "da",
+    "complete": []
+}

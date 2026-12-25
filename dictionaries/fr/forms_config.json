@@ -1,0 +1,67 @@
+{
+    "common": true,
+    "dump": "fr-extract.jsonl.gz",
+    "source": "https://kaikki.org/dictionary/downloads/fr/fr-extract.jsonl.gz",
+    "lang_code": "fr",
+    "calibrate": {
+        "layout": "azerty"
+    },
+    "prefix_features": {
+        "je ": "1;SG",
+        "j'": "1;SG",
+        "j’": "1;SG",
+        "tu ": "2;SG",
+        "il/elle/on ": "3;SG",
+        "nous ": "1;PL",
+        "vous ": "2;PL",
+        "ils/elles ": "3;PL",
+        "que je ": "1;SG",
+        "que j'": "1;SG",
+        "que j’": "1;SG",
+        "que tu ": "2;SG",
+        "qu'il/elle/on ": "3;SG",
+        "que nous ": "1;PL",
+        "que vous ": "2;PL",
+        "qu'ils/elles ": "3;PL",
+        "qu’il/elle/on ": "3;SG",
+        "qu’ils/elles ": "3;PL"
+    },
+    "drop_tags": [
+        "pronominal",
+        "anterior"
+    ],
+    "complete": [
+        [
+            "N",
+            "LEMMA",
+            "$",
+            "",
+            "SG",
+            "PL"
+        ],
+        [
+            "ADJ",
+            "LEMMA",
+            "$",
+            "",
+            "POS",
+            "CMPR|SPRL|POS;PL|POS;FEM;SG|POS;FEM"
+        ]
+    ],
+    "rules": {
+        "V": {
+            "strip_prefixes": [
+                "en"
+            ]
+        }
+    },
+    "ignore_tags": [
+        "invariable"
+    ],
+    "unspecified": [],
+    "lemma_must_be": {
+        "V": "NFIN",
+        "N": "SG",
+        "ADJ": "MASC;SG"
+    }
+}

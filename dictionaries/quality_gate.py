@@ -209,8 +209,7 @@ def forms_checks(dict_path, rows, forms_path=None):
     known = set(extract_forms.ORDER) | set(extract_forms.TAG_MARKS.values()) | {"PLONLY", "*COMP"}
     config_path = os.path.join(folder, "forms_config.json")
     if os.path.exists(config_path):
-        with open(config_path, encoding="utf-8") as f:
-            config = json.load(f)
+        config = extract_forms.load_config(folder)
         known |= extract_forms.config_features(config)
     used = {feature for bundles in forms.bundles for b in bundles for feature in b.split(";")}
     used |= {feature for lexeme in forms.lexemes for feature in lexeme[3].split(";") if feature}

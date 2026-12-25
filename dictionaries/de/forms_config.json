@@ -2,6 +2,7 @@
     "dump": "de-extract.jsonl.gz",
     "source": "https://kaikki.org/dictionary/downloads/de/de-extract.jsonl.gz",
     "lang_code": "de",
+    "calibrate": {"layout": "qwertz", "lower": "linked"},
     "pos": {
         "noun": "N",
         "name": "PROPN",

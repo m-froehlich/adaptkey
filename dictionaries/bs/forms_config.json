@@ -1,0 +1,23 @@
+{
+    "common": true,
+    "dump": "../sh-extract.jsonl.gz",
+    "source": "https://kaikki.org/dictionary/Serbo-Croatian/kaikki.org-dictionary-SerboCroatian.jsonl",
+    "lang_code": "sh",
+    "script": "^[A-Za-zčćđšžČĆĐŠŽ-]+$",
+    "strip_accents": [
+        [
+            "̀́̏̑̄̂",
+            "aeiour"
+        ],
+        [
+            "̀́̏̑̄̂",
+            "аеиоур"
+        ]
+    ],
+    "calibrate": {
+        "wordfreq": "sh"
+    },
+    "unspecified": [
+        "V"
+    ]
+}

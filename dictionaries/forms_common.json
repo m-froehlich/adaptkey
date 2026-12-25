@@ -1,0 +1,46 @@
+{
+    "pos": {"noun": "N", "name": "PROPN", "adj": "ADJ", "verb": "V", "pron": "PRO", "det": "DET", "article": "DET", "num": "NUM"},
+    "ignore_tags": ["no-table-tags", "active", "transitive", "intransitive",
+        "qualitative", "perfective", "imperfective", "stressed", "unstressed", "neutral", "personal", "person"],
+    "drop_tags": ["canonical", "romanization", "transliteration", "Latin", "Cyrillic", "Arabic", "alternative", "diminutive", "augmentative",
+        "endearing", "pejorative", "depreciative", "abbreviation", "symbol", "perfect", "pluperfect", "multiword-construction",
+        "inflection-template", "table-tags", "class", "adverb", "adjective", "noun", "verb", "relational", "possessive",
+        "noun-from-verb", "nonstandard", "misspelling", "ironic", "poetic", "metaphoric", "Baybayin", "Jawi", "Rumi", "also", "variant", "derogatory"],
+    "combine_tags": [
+        [["participle", "past", "passive"], "PTCP;PST;PASS"],
+        [["participle", "past", "active"], "PTCP;PST;ACT"],
+        [["participle", "present", "active"], "PTCP;PRS;ACT"],
+        [["participle", "present", "passive"], "PTCP;PRS;PASS"],
+        [["participle", "active"], "PTCP;ACT"]
+    ],
+    "complete": [
+        ["V", "LEMMA", "$", "", "NFIN"]
+    ],
+    "skip_entry_tags": ["form-of"],
+    "expand": ["case", "number", "person"],
+    "link_pos": ["N", "PROPN", "ADJ", "V", "NUM"],
+    "dictionary_tags": {
+        "N": ["NOUN"],
+        "PROPN": ["PROPER_NOUN"],
+        "ADJ": ["ADJECTIVE", "OTHER"],
+        "V": ["VERB", "ADJECTIVE", "OTHER"],
+        "NUM": ["OTHER"],
+        "PRO": ["OTHER"],
+        "DET": ["OTHER"]
+    },
+    "rules": {
+        "N": {"required": [["number"], ["case"], ["definiteness"]], "inherent_gender": true},
+        "PROPN": {"required": [["number"], ["case"], ["definiteness"]], "inherent_gender": true},
+        "ADJ": {
+            "required": [["case"], ["number"], ["gender"], ["degree"], ["definiteness"], ["short"]],
+            "defaults": [[[], ["degree"], ["POS"]]]
+        },
+        "V": {
+            "required": [["person", "number"], ["nonfinite"], ["mood"], ["imperative"], ["impersonal"], ["tense"]],
+            "defaults": [[["case"], ["nonfinite"], ["PTCP"]], [["tense"], ["mood", "nonfinite"], ["IND"]]]
+        },
+        "PRO": {"required": [["case"], ["number"], ["gender"]]},
+        "DET": {"required": [["case"], ["number"], ["gender"]]},
+        "NUM": {"required": [["case"], ["number"], ["gender"]]}
+    }
+}

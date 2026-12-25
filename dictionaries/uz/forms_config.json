@@ -1,0 +1,17 @@
+{
+    "common": true,
+    "dump": "uz-extract.jsonl.gz",
+    "source": "https://kaikki.org/dictionary/Uzbek/kaikki.org-dictionary-Uzbek.jsonl.gz",
+    "lang_code": "uz",
+    "calibrate": {
+        "wordfreq": null
+    },
+    "unspecified_tags": [
+        "possessive"
+    ],
+    "unspecified": [
+        "V"
+    ],
+    "drop_tags": [],
+    "script": "^[A-Za-zÀ-ɏḀ-ỿʻʼ'’-]+$"
+}

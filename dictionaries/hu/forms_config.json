@@ -1,0 +1,22 @@
+{
+    "common": true,
+    "dump": "hu-extract.jsonl.gz",
+    "source": "https://kaikki.org/dictionary/Hungarian/kaikki.org-dictionary-Hungarian.jsonl.gz",
+    "lang_code": "hu",
+    "unspecified_tags": [
+        "possessive"
+    ],
+    "ignore_pattern": "^essive-modal$|^object-",
+    "unspecified": [
+        "V"
+    ],
+    "combine_tags": [
+        [
+            [
+                "noun-from-verb"
+            ],
+            "NFIN;NMLZ"
+        ]
+    ],
+    "script": "^[A-Za-zÀ-ɏḀ-ỿʻʼ'’-]+$"
+}

@@ -1,0 +1,21 @@
+{
+    "common": true,
+    "dump": "tl-extract.jsonl.gz",
+    "source": "https://kaikki.org/dictionary/Tagalog/kaikki.org-dictionary-Tagalog.jsonl.gz",
+    "lang_code": "tl",
+    "calibrate": {
+        "wordfreq": "fil"
+    },
+    "strip_accents": [
+        [
+            "̀́̂",
+            "aeiou"
+        ]
+    ],
+    "unspecified": [
+        "V",
+        "N",
+        "ADJ"
+    ],
+    "script": "^[A-Za-zÀ-ɏḀ-ỿʻʼ'’-]+$"
+}

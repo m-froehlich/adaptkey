@@ -1,0 +1,129 @@
+{
+    "common": true,
+    "dump": "tr-extract.jsonl.gz",
+    "source": "https://kaikki.org/dictionary/downloads/tr/tr-extract.jsonl.gz",
+    "lang_code": "tr",
+    "calibrate": {
+        "layout": "qwerty"
+    },
+    "unspecified_raw": "tekil|çoğul|kişi|benim|onlar",
+    "unspecified": [
+        "V"
+    ],
+    "ignore_tags": [
+        "positive"
+    ],
+    "combine_tags": [
+        [
+            [
+                "definite",
+                "past",
+                "conditional"
+            ],
+            "COND;PST"
+        ],
+        [
+            [
+                "indefinite",
+                "past",
+                "conditional"
+            ],
+            "COND;PST;EVID"
+        ],
+        [
+            [
+                "necessitative"
+            ],
+            "NEC;IND"
+        ],
+        [
+            [
+                "singular",
+                "nominative"
+            ],
+            "PL;NOM"
+        ],
+        [
+            [
+                "singular",
+                "accusative"
+            ],
+            "PL;ACC"
+        ],
+        [
+            [
+                "singular",
+                "dative"
+            ],
+            "PL;DAT"
+        ],
+        [
+            [
+                "singular",
+                "locative"
+            ],
+            "PL;LOC"
+        ],
+        [
+            [
+                "singular",
+                "ablative"
+            ],
+            "PL;ABL"
+        ],
+        [
+            [
+                "singular",
+                "genitive"
+            ],
+            "PL;GEN"
+        ],
+        [
+            [
+                "definite",
+                "past"
+            ],
+            "IND;PST"
+        ],
+        [
+            [
+                "indefinite",
+                "past"
+            ],
+            "IND;PST;EVID"
+        ]
+    ],
+    "rules": {
+        "N": {
+            "defaults": [
+                [
+                    [
+                        "case"
+                    ],
+                    [
+                        "number"
+                    ],
+                    [
+                        "SG"
+                    ]
+                ]
+            ]
+        },
+        "PROPN": {
+            "defaults": [
+                [
+                    [
+                        "case"
+                    ],
+                    [
+                        "number"
+                    ],
+                    [
+                        "SG"
+                    ]
+                ]
+            ]
+        }
+    },
+    "script": "^[A-Za-zÀ-ɏḀ-ỿʻʼ'’-]+$"
+}

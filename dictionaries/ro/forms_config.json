@@ -1,0 +1,31 @@
+{
+    "common": true,
+    "dump": "ro-extract.jsonl.gz",
+    "source": "https://kaikki.org/dictionary/Romanian/kaikki.org-dictionary-Romanian.jsonl.gz",
+    "lang_code": "ro",
+    "split_on": [],
+    "strip_prefix": [],
+    "combine_tags": [
+        [
+            [
+                "perfect"
+            ],
+            "PST"
+        ],
+        [
+            [
+                "pluperfect"
+            ],
+            "PST;PLUP"
+        ]
+    ],
+    "rules": {
+        "V": {
+            "strip_prefixes": [
+                "a",
+                "să"
+            ]
+        }
+    },
+    "script": "^[A-Za-zÀ-ɏḀ-ỿʻʼ'’-]+$"
+}

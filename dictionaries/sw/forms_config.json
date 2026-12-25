@@ -1,0 +1,16 @@
+{
+    "common": true,
+    "dump": "sw-extract.jsonl.gz",
+    "source": "https://kaikki.org/dictionary/Swahili/kaikki.org-dictionary-Swahili.jsonl.gz",
+    "lang_code": "sw",
+    "calibrate": {
+        "wordfreq": null
+    },
+    "ignore_pattern": "^class|-form$|^gnomic$|^consecutive$|^object-|^relative$|^habitual$|^general",
+    "unspecified": [
+        "V",
+        "N",
+        "ADJ"
+    ],
+    "script": "^[A-Za-zÀ-ɏḀ-ỿʻʼ'’-]+$"
+}

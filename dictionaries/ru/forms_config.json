@@ -1,0 +1,38 @@
+{
+    "common": true,
+    "dump": "ru-extract.jsonl.gz",
+    "source": "https://kaikki.org/dictionary/downloads/ru/ru-extract.jsonl.gz",
+    "lang_code": "ru",
+    "strip_accents": [
+        [
+            "́̀",
+            "аеиоуыэюяіїєё"
+        ]
+    ],
+    "calibrate": {
+        "layout": "russian_jcuken"
+    },
+    "combine_tags": [
+        [
+            [
+                "adverbial",
+                "participle",
+                "present"
+            ],
+            "CONV;PRS"
+        ],
+        [
+            [
+                "adverbial",
+                "participle",
+                "past"
+            ],
+            "CONV;PST"
+        ]
+    ],
+    "strip_chars": "^△*",
+    "split_on": [
+        "//",
+        " / "
+    ]
+}

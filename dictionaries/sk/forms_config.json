@@ -1,0 +1,66 @@
+{
+    "common": true,
+    "dump": "sk-extract.jsonl.gz",
+    "source": "https://kaikki.org/dictionary/Slovak/kaikki.org-dictionary-Slovak.jsonl.gz",
+    "lang_code": "sk",
+    "ignore_tags": [
+        "l-participle",
+        "singular-only"
+    ],
+    "untagged_tables": true,
+    "unspecified": [
+        "V"
+    ],
+    "combine_tags": [
+        [
+            [
+                "virile"
+            ],
+            "VIR"
+        ],
+        [
+            [
+                "nonvirile"
+            ],
+            "NVIR"
+        ],
+        [
+            [
+                "participle",
+                "past",
+                "active"
+            ],
+            "PTCP;PST;ACT"
+        ],
+        [
+            [
+                "infinitive",
+                "past"
+            ],
+            "IND;PST"
+        ]
+    ],
+    "rules": {
+        "V": {
+            "normalise": [
+                [
+                    [
+                        "PST",
+                        "IND"
+                    ],
+                    [
+                        "1",
+                        "2",
+                        "3",
+                        "SG",
+                        "PL",
+                        "PRS"
+                    ],
+                    [
+                        "UNSPEC"
+                    ]
+                ]
+            ]
+        }
+    }
+}

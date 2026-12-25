@@ -1,0 +1,37 @@
+{
+    "common": true,
+    "dump": "el-extract.jsonl.gz",
+    "source": "https://kaikki.org/dictionary/downloads/el/el-extract.jsonl.gz",
+    "lang_code": "el",
+    "calibrate": {
+        "layout": "greek"
+    },
+    "unspecified": [
+        "V"
+    ],
+    "ignore_tags": [
+        "form-of",
+        "singular-only",
+        "invariable"
+    ],
+    "combine_tags": [
+        [
+            [
+                "participle"
+            ],
+            "PTCP"
+        ],
+        [
+            [
+                "imperfect"
+            ],
+            "IPFV"
+        ]
+    ],
+    "drop_tags": [],
+    "lemma_must_be": {
+        "N": "NOM;SG",
+        "PROPN": "NOM;SG",
+        "ADJ": "NOM;MASC;SG"
+    }
+}

@@ -1,0 +1,67 @@
+{
+    "common": true,
+    "dump": "cs-extract.jsonl.gz",
+    "source": "https://kaikki.org/dictionary/downloads/cs/cs-extract.jsonl.gz",
+    "lang_code": "cs",
+    "ignore_tags": [
+        "imperfect",
+        "literary",
+        "colloquially"
+    ],
+    "combine_tags": [
+        [
+            [
+                "participle",
+                "active"
+            ],
+            "PTCP;PST;ACT"
+        ],
+        [
+            [
+                "participle",
+                "passive"
+            ],
+            "PTCP;PASS"
+        ],
+        [
+            [
+                "transgressive",
+                "present"
+            ],
+            "CONV;PRS"
+        ],
+        [
+            [
+                "transgressive",
+                "past"
+            ],
+            "CONV;PST"
+        ]
+    ],
+    "complete": [
+        [
+            "N",
+            "LEMMA",
+            "$",
+            "",
+            "NOM;SG",
+            "GEN;SG|INS;SG|LOC;SG|DAT;SG"
+        ],
+        [
+            "PROPN",
+            "LEMMA",
+            "$",
+            "",
+            "NOM;SG",
+            "GEN;SG|INS;SG|LOC;SG|DAT;SG"
+        ],
+        [
+            "ADJ",
+            "LEMMA",
+            "$",
+            "",
+            "POS;NOM;MASC;SG",
+            "POS;NOM;FEM;SG"
+        ]
+    ]
+}

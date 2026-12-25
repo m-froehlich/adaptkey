@@ -1,0 +1,60 @@
+{
+    "common": true,
+    "dump": "pt-extract.jsonl.gz",
+    "source": "https://kaikki.org/dictionary/downloads/pt/pt-extract.jsonl.gz",
+    "lang_code": "pt",
+    "combine_tags": [
+        [
+            [
+                "past",
+                "continuative"
+            ],
+            "IPFV"
+        ],
+        [
+            [
+                "pluperfect"
+            ],
+            "PST;PLUP"
+        ],
+        [
+            [
+                "conjunctive"
+            ],
+            "SBJV"
+        ]
+    ],
+    "ignore_tags": [
+        "affirmative",
+        "absolute",
+        "relative"
+    ],
+    "drop_tags": [],
+    "complete": [
+        [
+            "N",
+            "LEMMA",
+            "$",
+            "",
+            "SG",
+            "PL"
+        ],
+        [
+            "ADJ",
+            "LEMMA",
+            "$",
+            "",
+            "POS",
+            "CMPR|SPRL|POS;PL|POS;FEM;SG|POS;FEM"
+        ]
+    ],
+    "more_dumps": [
+        "pt-en-extract.jsonl.gz"
+    ],
+    "unspecified": [
+        "V"
+    ],
+    "lemma_must_be": {
+        "V": "NFIN"
+    }
+}

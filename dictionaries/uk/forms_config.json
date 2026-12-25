@@ -1,0 +1,45 @@
+{
+    "common": true,
+    "dump": "uk-extract.jsonl.gz",
+    "source": "https://kaikki.org/dictionary/Ukrainian/kaikki.org-dictionary-Ukrainian.jsonl.gz",
+    "lang_code": "uk",
+    "strip_accents": [
+        [
+            "́̀",
+            "аеиоуыэюяіїєё"
+        ]
+    ],
+    "drop_tags": [],
+    "calibrate": {
+        "layout": "ukrainian_jcuken"
+    },
+    "unspecified": [
+        "V"
+    ],
+    "combine_tags": [
+        [
+            [
+                "adverbial",
+                "present"
+            ],
+            "CONV;PRS"
+        ],
+        [
+            [
+                "adverbial",
+                "past"
+            ],
+            "CONV;PST"
+        ],
+        [
+            [
+                "impersonal",
+                "past"
+            ],
+            "IMPRS;PST"
+        ]
+    ],
+    "unspecified_tags": [
+        "possessive"
+    ]
+}

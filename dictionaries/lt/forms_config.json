@@ -1,0 +1,32 @@
+{
+    "common": true,
+    "dump": "lt-extract.jsonl.gz",
+    "source": "https://kaikki.org/dictionary/Lithuanian/kaikki.org-dictionary-Lithuanian.jsonl.gz",
+    "lang_code": "lt",
+    "strip_accents": [
+        [
+            "̀́̃",
+            "aeiouyąęėįųūlmnr"
+        ],
+        [
+            "̇",
+            "ij"
+        ]
+    ],
+    "drop_tags": [],
+    "unspecified": [
+        "V"
+    ],
+    "ignore_tags": [
+        "stress-pattern-1"
+    ],
+    "combine_tags": [
+        [
+            [
+                "half-participle"
+            ],
+            "PTCP;HALF"
+        ]
+    ],
+    "script": "^[A-Za-zÀ-ɏḀ-ỿʻʼ'’-]+$"
+}

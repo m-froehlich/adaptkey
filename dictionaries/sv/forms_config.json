@@ -1,0 +1,16 @@
+{
+    "common": true,
+    "dump": "sv-extract.jsonl.gz",
+    "source": "https://kaikki.org/dictionary/Swedish/kaikki.org-dictionary-Swedish.jsonl.gz",
+    "lang_code": "sv",
+    "combine_tags": [
+        [
+            [
+                "participle",
+                "past",
+                "present"
+            ],
+            "PTCP;PRS"
+        ]
+    ]
+}

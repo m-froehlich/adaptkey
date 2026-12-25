@@ -1,0 +1,20 @@
+{
+    "common": true,
+    "dump": "fi-extract.jsonl.gz",
+    "source": "https://kaikki.org/dictionary/Finnish/kaikki.org-dictionary-Finnish.jsonl.gz",
+    "lang_code": "fi",
+    "drop_tags": [
+        "singular-possessive",
+        "plural-possessive"
+    ],
+    "combine_tags": [
+        [
+            [
+                "potential"
+            ],
+            "POT"
+        ]
+    ],
+    "ignore_pattern": "^infinitive-|^noun-from-verb|^agent$|^connegative$",
+    "script": "^[A-Za-zÀ-ɏḀ-ỿʻʼ'’-]+$"
+}

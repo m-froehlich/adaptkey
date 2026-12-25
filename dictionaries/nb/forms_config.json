@@ -1,0 +1,19 @@
+{
+    "common": true,
+    "dump": "nb-extract.jsonl.gz",
+    "source": "https://kaikki.org/dictionary/Norwegian%20Bokm%C3%A5l/kaikki.org-dictionary-NorwegianBokm%C3%A5l.jsonl.gz",
+    "lang_code": "nb",
+    "complete": [
+        [
+            "N",
+            "LEMMA",
+            "$",
+            "",
+            "INDF;SG",
+            "DEF;SG"
+        ]
+    ],
+    "unspecified": [
+        "V"
+    ]
+}
