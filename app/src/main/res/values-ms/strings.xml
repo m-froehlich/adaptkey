@@ -486,6 +486,13 @@
     <string name="learned_words_export_button">Eksport sebagai TSV stok</string>
     <string name="learned_words_export_done">Dieksport: %1$d entri.</string>
     <string name="learned_words_export_failed">Eksport gagal.</string>
+    <string name="d693_title">Kongsi perkataan anda?</string>
+    <string name="d693_message">Perkataan yang dipelajari tetapi tiada dalam kamus: %1$d.\n\nJika anda berkongsi, menaip menjadi lebih baik untuk semua. Anda memilih yang mana; nama yang mungkin tidak ditanda. Pilihan anda menjadi umum di GitHub, dan akaun diperlukan di sana.</string>
+    <string name="d693_choose">Pilih perkataan</string>
+    <string name="d693_never">Jangan tanya lagi</string>
+    <string name="d693_public">Akan menjadi umum: %1$d</string>
+    <string name="d693_copied">Disalin: %1$d. Sekarang tampalkan senarai ke dalam borang.</string>
+    <string name="d693_untick">Buang semua tanda</string>
     <string name="c06_model_pref_installed">Dipasang</string>
     <string name="c06_model_pref_runtime_failed">Permulaan gagal</string>
     <string name="c06_model_runtime_failed">Model dipasang, tetapi gagal dimulakan.</string>

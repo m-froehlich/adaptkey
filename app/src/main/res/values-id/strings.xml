@@ -486,6 +486,13 @@
     <string name="learned_words_export_button">Ekspor sebagai TSV stok</string>
     <string name="learned_words_export_done">Diekspor: %1$d entri.</string>
     <string name="learned_words_export_failed">Ekspor gagal.</string>
+    <string name="d693_title">Bagikan kata-katamu?</string>
+    <string name="d693_message">Kata yang dipelajari dan belum ada di kamus: %1$d.\n\nJika kamu membagikannya, mengetik jadi lebih baik untuk semua. Kamu memilih yang mana; kemungkinan nama tidak dicentang. Pilihanmu menjadi publik di GitHub, dan di sana perlu akun.</string>
+    <string name="d693_choose">Pilih kata</string>
+    <string name="d693_never">Jangan tanya lagi</string>
+    <string name="d693_public">Akan menjadi publik: %1$d</string>
+    <string name="d693_copied">Disalin: %1$d. Sekarang tempelkan daftar ke formulir.</string>
+    <string name="d693_untick">Hapus semua centang</string>
     <string name="c06_model_pref_installed">Terpasang</string>
     <string name="c06_model_pref_runtime_failed">Gagal memulai</string>
     <string name="c06_model_runtime_failed">Model terpasang, tetapi gagal dimulai.</string>

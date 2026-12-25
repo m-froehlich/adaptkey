@@ -486,6 +486,13 @@
     <string name="learned_words_export_button">I-export bilang stock TSV</string>
     <string name="learned_words_export_done">Na-export: %1$d na entry.</string>
     <string name="learned_words_export_failed">Nabigo ang pag-export.</string>
+    <string name="d693_title">Ibahagi ang mga salita mo?</string>
+    <string name="d693_message">Mga natutunang salita na wala sa diksyunaryo: %1$d.\n\nKung ibabahagi mo ang mga ito, gaganda ang pagta-type para sa lahat. Ikaw ang pipili kung alin; hindi naka-check ang mga posibleng pangalan. Magiging pampubliko sa GitHub ang napili mo, at kailangan doon ng account.</string>
+    <string name="d693_choose">Pumili ng mga salita</string>
+    <string name="d693_never">Huwag nang itanong</string>
+    <string name="d693_public">Magiging pampubliko: %1$d</string>
+    <string name="d693_copied">Nakopya: %1$d. I-paste na ngayon ang listahan sa form.</string>
+    <string name="d693_untick">Alisin lahat ng check</string>
     <string name="c06_model_pref_installed">Naka-install</string>
     <string name="c06_model_pref_runtime_failed">Nabigo ang pag-start</string>
     <string name="c06_model_runtime_failed">Naka-install ang model, ngunit nabigo itong i-start.</string>

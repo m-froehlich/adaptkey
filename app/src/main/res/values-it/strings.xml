@@ -486,6 +486,13 @@
     <string name="learned_words_export_button">Esporta come TSV di base</string>
     <string name="learned_words_export_done">Esportate: %1$d voci.</string>
     <string name="learned_words_export_failed">Esportazione non riuscita.</string>
+    <string name="d693_title">Condividere le tue parole?</string>
+    <string name="d693_message">Parole apprese che mancano nel dizionario: %1$d.\n\nSe le condividi, la scrittura migliora per tutti. Scegli tu quali; i possibili nomi non sono selezionati. La tua selezione diventa pubblica su GitHub, dove serve un account.</string>
+    <string name="d693_choose">Scegli le parole</string>
+    <string name="d693_never">Non chiedere più</string>
+    <string name="d693_public">Saranno pubbliche: %1$d</string>
+    <string name="d693_copied">Copiate: %1$d. Ora incolla l\'elenco nel modulo.</string>
+    <string name="d693_untick">Deseleziona tutto</string>
     <string name="c06_model_pref_installed">Installato</string>
     <string name="c06_model_pref_runtime_failed">Avvio non riuscito</string>
     <string name="c06_model_runtime_failed">Modello installato, ma l’avvio non è riuscito.</string>

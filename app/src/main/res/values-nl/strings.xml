@@ -486,6 +486,13 @@
     <string name="learned_words_export_button">Exporteren als stock-TSV</string>
     <string name="learned_words_export_done">Geëxporteerd: %1$d items.</string>
     <string name="learned_words_export_failed">Exporteren mislukt.</string>
+    <string name="d693_title">Je woorden delen?</string>
+    <string name="d693_message">Geleerde woorden die in het woordenboek ontbreken: %1$d.\n\nAls je ze deelt, wordt typen voor iedereen beter. Jij kiest welke; mogelijke namen zijn niet aangevinkt. Je selectie wordt openbaar op GitHub, waar je een account nodig hebt.</string>
+    <string name="d693_choose">Woorden kiezen</string>
+    <string name="d693_never">Niet meer vragen</string>
+    <string name="d693_public">Wordt openbaar: %1$d</string>
+    <string name="d693_copied">Gekopieerd: %1$d. Plak de lijst nu in het formulier.</string>
+    <string name="d693_untick">Alles uitvinken</string>
     <string name="c06_model_pref_installed">Geïnstalleerd</string>
     <string name="c06_model_pref_runtime_failed">Starten mislukt</string>
     <string name="c06_model_runtime_failed">Model geïnstalleerd, maar het starten is mislukt.</string>

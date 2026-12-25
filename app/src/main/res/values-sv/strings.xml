@@ -486,6 +486,13 @@
     <string name="learned_words_export_button">Exportera som bas-TSV</string>
     <string name="learned_words_export_done">Exporterade: %1$d poster.</string>
     <string name="learned_words_export_failed">Exporten misslyckades.</string>
+    <string name="d693_title">Dela dina ord?</string>
+    <string name="d693_message">Inlärda ord som saknas i ordlistan: %1$d.\n\nOm du delar dem blir det bättre att skriva för alla. Du väljer vilka; möjliga namn är inte markerade. Ditt urval blir offentligt på GitHub, där du behöver ett konto.</string>
+    <string name="d693_choose">Välj ord</string>
+    <string name="d693_never">Fråga inte igen</string>
+    <string name="d693_public">Blir offentliga: %1$d</string>
+    <string name="d693_copied">Kopierade: %1$d. Klistra nu in listan i formuläret.</string>
+    <string name="d693_untick">Avmarkera alla</string>
     <string name="c06_model_pref_installed">Installerad</string>
     <string name="c06_model_pref_runtime_failed">Starten misslyckades</string>
     <string name="c06_model_runtime_failed">Modellen är installerad, men startningen misslyckades.</string>

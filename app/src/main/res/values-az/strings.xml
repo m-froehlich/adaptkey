@@ -486,6 +486,13 @@
     <string name="learned_words_export_button">Stock TSV kimi ixrac et</string>
     <string name="learned_words_export_done">İxrac edildi: %1$d giriş.</string>
     <string name="learned_words_export_failed">İxrac alınmadı.</string>
+    <string name="d693_title">Sözlərini paylaşmaq istəyirsən?</string>
+    <string name="d693_message">Lüğətdə olmayan öyrənilmiş sözlər: %1$d.\n\nOnları paylaşsan, yazmaq hamı üçün asanlaşar. Hansıları paylaşacağını özün seçirsən; mümkün adlar işarələnməyib. Seçimin GitHub-da hamıya açıq olacaq və orada hesab lazımdır.</string>
+    <string name="d693_choose">Sözləri seç</string>
+    <string name="d693_never">Bir daha soruşma</string>
+    <string name="d693_public">Hamıya açıq olacaq: %1$d</string>
+    <string name="d693_copied">Kopyalandı: %1$d. İndi siyahını formaya yapışdır.</string>
+    <string name="d693_untick">Bütün işarələri götür</string>
     <string name="c06_model_pref_installed">Quraşdırılıb</string>
     <string name="c06_model_pref_runtime_failed">İşə salma alınmadı</string>
     <string name="c06_model_runtime_failed">Model quraşdırılıb, lakin işə salma alınmadı.</string>

@@ -486,6 +486,13 @@
     <string name="learned_words_export_button">Exportă ca TSV de bază</string>
     <string name="learned_words_export_done">Exportate: %1$d intrări.</string>
     <string name="learned_words_export_failed">Exportul a eșuat.</string>
+    <string name="d693_title">Vrei să îți împarți cuvintele?</string>
+    <string name="d693_message">Cuvinte învățate care lipsesc din dicționar: %1$d.\n\nDacă le împarți, scrisul devine mai bun pentru toți. Tu alegi care; numele posibile nu sunt bifate. Selecția ta devine publică pe GitHub, unde ai nevoie de un cont.</string>
+    <string name="d693_choose">Alege cuvintele</string>
+    <string name="d693_never">Nu mai întreba</string>
+    <string name="d693_public">Vor fi publice: %1$d</string>
+    <string name="d693_copied">Copiate: %1$d. Acum lipește lista în formular.</string>
+    <string name="d693_untick">Debifează tot</string>
     <string name="c06_model_pref_installed">Instalat</string>
     <string name="c06_model_pref_runtime_failed">Pornirea a eșuat</string>
     <string name="c06_model_runtime_failed">Modelul este instalat, dar pornirea a eșuat.</string>

@@ -486,6 +486,13 @@
     <string name="learned_words_export_button">Vie stock-TSV:nä</string>
     <string name="learned_words_export_done">Viety: %1$d riviä.</string>
     <string name="learned_words_export_failed">Vienti epäonnistui.</string>
+    <string name="d693_title">Jaetaanko sanasi?</string>
+    <string name="d693_message">Opitut sanat, jotka puuttuvat sanakirjasta: %1$d.\n\nKun jaat ne, kirjoittaminen paranee kaikilla. Sinä valitset, mitkä; mahdollisia nimiä ei ole valittu. Valintasi tulee julkiseksi GitHubissa, jossa tarvitset tilin.</string>
+    <string name="d693_choose">Valitse sanat</string>
+    <string name="d693_never">Älä kysy uudelleen</string>
+    <string name="d693_public">Tulee julkiseksi: %1$d</string>
+    <string name="d693_copied">Kopioitu: %1$d. Liitä luettelo nyt lomakkeeseen.</string>
+    <string name="d693_untick">Poista kaikki valinnat</string>
     <string name="c06_model_pref_installed">Asennettu</string>
     <string name="c06_model_pref_runtime_failed">Käynnistys epäonnistui</string>
     <string name="c06_model_runtime_failed">Malli on asennettu, mutta sen käynnistys epäonnistui.</string>

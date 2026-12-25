@@ -486,6 +486,13 @@
     <string name="learned_words_export_button">Exportálás stock TSV-ként</string>
     <string name="learned_words_export_done">Exportálva: %1$d bejegyzés.</string>
     <string name="learned_words_export_failed">Az exportálás nem sikerült.</string>
+    <string name="d693_title">Megosztod a szavaidat?</string>
+    <string name="d693_message">Megtanult szavak, amelyek hiányoznak a szótárból: %1$d.\n\nHa megosztod őket, mindenkinek jobb lesz a gépelés. Te választod ki, melyeket; a lehetséges nevek nincsenek bejelölve. A választásod nyilvános lesz a GitHubon, ahol fiókra van szükség.</string>
+    <string name="d693_choose">Szavak kiválasztása</string>
+    <string name="d693_never">Ne kérdezze többet</string>
+    <string name="d693_public">Nyilvános lesz: %1$d</string>
+    <string name="d693_copied">Másolva: %1$d. Most illeszd be a listát az űrlapba.</string>
+    <string name="d693_untick">Jelölések törlése</string>
     <string name="c06_model_pref_installed">Telepítve</string>
     <string name="c06_model_pref_runtime_failed">Indítás sikertelen</string>
     <string name="c06_model_runtime_failed">A modell telepítve van, de az indítása nem sikerült.</string>

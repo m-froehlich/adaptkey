@@ -486,6 +486,13 @@
     <string name="learned_words_export_button">Exportar como TSV base</string>
     <string name="learned_words_export_done">Exportadas: %1$d entradas.</string>
     <string name="learned_words_export_failed">Error al exportar.</string>
+    <string name="d693_title">¿Compartir tus palabras?</string>
+    <string name="d693_message">Palabras aprendidas que faltan en el diccionario: %1$d.\n\nSi las compartes, escribir será mejor para todos. Tú eliges cuáles; los posibles nombres no están marcados. Tu selección será pública en GitHub, donde necesitas una cuenta.</string>
+    <string name="d693_choose">Elegir palabras</string>
+    <string name="d693_never">No volver a preguntar</string>
+    <string name="d693_public">Serán públicas: %1$d</string>
+    <string name="d693_copied">Copiadas: %1$d. Ahora pega la lista en el formulario.</string>
+    <string name="d693_untick">Desmarcar todo</string>
     <string name="c06_model_pref_installed">Instalado</string>
     <string name="c06_model_pref_runtime_failed">Error al iniciar</string>
     <string name="c06_model_runtime_failed">Modelo instalado, pero no se pudo iniciar.</string>

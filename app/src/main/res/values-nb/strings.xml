@@ -486,6 +486,13 @@
     <string name="learned_words_export_button">Eksporter som grunn-TSV</string>
     <string name="learned_words_export_done">Eksportert: %1$d oppføringer.</string>
     <string name="learned_words_export_failed">Eksporten mislyktes.</string>
+    <string name="d693_title">Dele ordene dine?</string>
+    <string name="d693_message">Innlærte ord som mangler i ordboken: %1$d.\n\nHvis du deler dem, blir det bedre å skrive for alle. Du velger hvilke; mulige navn er ikke krysset av. Utvalget ditt blir offentlig på GitHub, der du trenger en konto.</string>
+    <string name="d693_choose">Velg ord</string>
+    <string name="d693_never">Ikke spør igjen</string>
+    <string name="d693_public">Blir offentlige: %1$d</string>
+    <string name="d693_copied">Kopiert: %1$d. Lim nå listen inn i skjemaet.</string>
+    <string name="d693_untick">Fjern alle kryss</string>
     <string name="c06_model_pref_installed">Installert</string>
     <string name="c06_model_pref_runtime_failed">Starten mislyktes</string>
     <string name="c06_model_runtime_failed">Modellen er installert, men startet ikke.</string>

@@ -486,6 +486,13 @@
     <string name="learned_words_export_button">Exportovat jako stock TSV</string>
     <string name="learned_words_export_done">Exportováno: %1$d položek.</string>
     <string name="learned_words_export_failed">Export se nezdařil.</string>
+    <string name="d693_title">Sdílet vaše slova?</string>
+    <string name="d693_message">Naučená slova, která ve slovníku chybí: %1$d.\n\nKdyž je nasdílíte, bude se všem lépe psát. Vyberete si která; možná jména nejsou zaškrtnutá. Váš výběr bude veřejný na GitHubu, kde potřebujete účet.</string>
+    <string name="d693_choose">Vybrat slova</string>
+    <string name="d693_never">Už se neptat</string>
+    <string name="d693_public">Bude veřejné: %1$d</string>
+    <string name="d693_copied">Zkopírováno: %1$d. Teď vložte seznam do formuláře.</string>
+    <string name="d693_untick">Zrušit výběr</string>
     <string name="c06_model_pref_installed">Nainstalováno</string>
     <string name="c06_model_pref_runtime_failed">Spuštění se nezdařilo</string>
     <string name="c06_model_runtime_failed">Model je nainstalován, ale jeho spuštění se nezdařilo.</string>

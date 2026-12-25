@@ -618,6 +618,13 @@
     <string name="learned_words_export_button">Export as stock TSV</string>
     <string name="learned_words_export_done">Exported: %1$d entries.</string>
     <string name="learned_words_export_failed">Export failed.</string>
+    <string name="d693_title">Share your words?</string>
+    <string name="d693_message">Your learned words that the dictionary lacks: %1$d.\n\nIf you share them, typing gets better for everyone. You choose which ones; possible names are not ticked. Your selection becomes public on GitHub, where you need an account.</string>
+    <string name="d693_choose">Choose words</string>
+    <string name="d693_never">Don\'t ask again</string>
+    <string name="d693_public">Will be public: %1$d</string>
+    <string name="d693_copied">Copied: %1$d. Now paste the list into the form.</string>
+    <string name="d693_untick">Untick all</string>
     <string name="c06_model_pref_installed">Installed</string>
     <string name="c06_model_pref_runtime_failed">Start failed</string>
     <string name="c06_model_runtime_failed">Model installed, but starting it failed.</string>

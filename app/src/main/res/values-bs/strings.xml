@@ -486,6 +486,13 @@
     <string name="learned_words_export_button">Izvezi kao stock TSV</string>
     <string name="learned_words_export_done">Izvezeno: %1$d unosa.</string>
     <string name="learned_words_export_failed">Izvoz nije uspio.</string>
+    <string name="d693_title">Podijeliti svoje riječi?</string>
+    <string name="d693_message">Naučene riječi koje nedostaju u rječniku: %1$d.\n\nAko ih podijelite, svima će biti lakše pisati. Vi birate koje; moguća imena nisu označena. Vaš izbor postaje javan na GitHubu, gdje vam treba račun.</string>
+    <string name="d693_choose">Izaberi riječi</string>
+    <string name="d693_never">Ne pitaj više</string>
+    <string name="d693_public">Postaje javno: %1$d</string>
+    <string name="d693_copied">Kopirano: %1$d. Sada zalijepite spisak u obrazac.</string>
+    <string name="d693_untick">Poništi izbor</string>
     <string name="c06_model_pref_installed">Instalirano</string>
     <string name="c06_model_pref_runtime_failed">Pokretanje nije uspjelo</string>
     <string name="c06_model_runtime_failed">Model je instaliran, ali ga pokretanje nije uspjelo.</string>

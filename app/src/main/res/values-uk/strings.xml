@@ -486,6 +486,13 @@
     <string name="learned_words_export_button">Експортувати як базовий TSV</string>
     <string name="learned_words_export_done">Експортовано: %1$d записів.</string>
     <string name="learned_words_export_failed">Не вдалося експортувати.</string>
+    <string name="d693_title">Поділитися словами?</string>
+    <string name="d693_message">Запам’ятані слова, яких немає у словнику: %1$d.\n\nЯкщо поділитися ними, друкувати стане зручніше всім. Ви самі обираєте, якими; можливі імена не позначені. Ваш вибір стане загальнодоступним на GitHub, де потрібен обліковий запис.</string>
+    <string name="d693_choose">Вибрати слова</string>
+    <string name="d693_never">Більше не питати</string>
+    <string name="d693_public">Стануть загальнодоступними: %1$d</string>
+    <string name="d693_copied">Скопійовано: %1$d. Тепер вставте список у форму.</string>
+    <string name="d693_untick">Зняти всі позначки</string>
     <string name="c06_model_pref_installed">Встановлено</string>
     <string name="c06_model_pref_runtime_failed">Не вдалося запустити</string>
     <string name="c06_model_runtime_failed">Модель встановлено, але запустити її не вдалося.</string>

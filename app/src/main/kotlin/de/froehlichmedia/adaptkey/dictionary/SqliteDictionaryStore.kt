@@ -562,6 +562,9 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
         if (readings.isEmpty()) WordFormsResult.UnknownWord else WordFormsResult.Found(readings)
     }
     
+    /** @return D-693: whether the dictionary has a complete form layer, which only the revised packs of D-688 have */
+    fun hasWordForms(): Boolean = meta(META_KEY_FORMS_COMPLETE) != null
+    
     override fun formsOf(lexeme: Lexeme): List<WordForm> = formPatterns()?.formsOf(lexeme) ?: emptyList()
     
     override fun forms(word: String, features: Set<String>): WordFormsResult = withForms { patterns ->

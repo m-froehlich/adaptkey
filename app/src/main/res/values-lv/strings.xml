@@ -486,6 +486,13 @@
     <string name="learned_words_export_button">Eksportēt kā stock TSV</string>
     <string name="learned_words_export_done">Eksportēts: %1$d ierakstu.</string>
     <string name="learned_words_export_failed">Eksports neizdevās.</string>
+    <string name="d693_title">Dalīties ar saviem vārdiem?</string>
+    <string name="d693_message">Apgūtie vārdi, kuru trūkst vārdnīcā: %1$d.\n\nJa dalīsieties ar tiem, rakstīt kļūs labāk visiem. Jūs izvēlaties, kurus; iespējamie vārdi un uzvārdi nav atzīmēti. Jūsu izvēle kļūs publiska vietnē GitHub, kur nepieciešams konts.</string>
+    <string name="d693_choose">Izvēlēties vārdus</string>
+    <string name="d693_never">Vairs nejautāt</string>
+    <string name="d693_public">Kļūs publiski: %1$d</string>
+    <string name="d693_copied">Nokopēts: %1$d. Tagad ielīmējiet sarakstu veidlapā.</string>
+    <string name="d693_untick">Noņemt visas atzīmes</string>
     <string name="c06_model_pref_installed">Instalēts</string>
     <string name="c06_model_pref_runtime_failed">Startēšana neizdevās</string>
     <string name="c06_model_runtime_failed">Modelis instalēts, taču to neizdevās startēt.</string>

@@ -545,6 +545,13 @@
     <string name="learned_words_export_button">Εξαγωγή ως stock TSV</string>
     <string name="learned_words_export_done">Εξήχθησαν: %1$d καταχωρήσεις.</string>
     <string name="learned_words_export_failed">Η εξαγωγή απέτυχε.</string>
+    <string name="d693_title">Να μοιραστείτε τις λέξεις σας;</string>
+    <string name="d693_message">Λέξεις που έμαθε το πληκτρολόγιο και λείπουν από το λεξικό: %1$d.\n\nΑν τις μοιραστείτε, η πληκτρολόγηση βελτιώνεται για όλους. Εσείς επιλέγετε ποιες· πιθανά ονόματα δεν είναι επιλεγμένα. Η επιλογή σας γίνεται δημόσια στο GitHub, όπου χρειάζεστε λογαριασμό.</string>
+    <string name="d693_choose">Επιλογή λέξεων</string>
+    <string name="d693_never">Να μη με ξαναρωτήσεις</string>
+    <string name="d693_public">Θα γίνουν δημόσιες: %1$d</string>
+    <string name="d693_copied">Αντιγράφηκαν: %1$d. Τώρα επικολλήστε τη λίστα στη φόρμα.</string>
+    <string name="d693_untick">Αποεπιλογή όλων</string>
     <string name="c06_model_pref_installed">Εγκαταστάθηκε</string>
     <string name="c06_model_pref_runtime_failed">Αποτυχία εκκίνησης</string>
     <string name="c06_model_runtime_failed">Το μοντέλο εγκαταστάθηκε, αλλά η εκκίνηση απέτυχε.</string>

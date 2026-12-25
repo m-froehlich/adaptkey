@@ -486,6 +486,13 @@
     <string name="learned_words_export_button">Stock TSV sifatida eksport qilish</string>
     <string name="learned_words_export_done">Eksport qilindi: %1$d yozuv.</string>
     <string name="learned_words_export_failed">Eksport amalga oshmadi.</string>
+    <string name="d693_title">So‘zlaringizni ulashasizmi?</string>
+    <string name="d693_message">Lug‘atda yo‘q o‘rganilgan so‘zlar: %1$d.\n\nUlarni ulashsangiz, yozish hamma uchun yaxshilanadi. Qaysilarini ulashishni o‘zingiz tanlaysiz; ism bo‘lishi mumkin bo‘lganlar belgilanmagan. Tanlovingiz GitHub’da hammaga ochiq bo‘ladi, u yerda hisob kerak.</string>
+    <string name="d693_choose">So‘zlarni tanlash</string>
+    <string name="d693_never">Boshqa so‘ralmasin</string>
+    <string name="d693_public">Hammaga ochiq bo‘ladi: %1$d</string>
+    <string name="d693_copied">Nusxalandi: %1$d. Endi ro‘yxatni shaklga joylashtiring.</string>
+    <string name="d693_untick">Barcha belgilarni olib tashlash</string>
     <string name="c06_model_pref_installed">O‘rnatilgan</string>
     <string name="c06_model_pref_runtime_failed">Ishga tushirish amalga oshmadi</string>
     <string name="c06_model_runtime_failed">Model o‘rnatilgan, lekin ishga tushirish amalga oshmadi.</string>

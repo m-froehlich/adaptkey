@@ -548,6 +548,13 @@
     <string name="learned_words_export_button">Als Stock-TSV exportieren</string>
     <string name="learned_words_export_done">Exportiert: %1$d Einträge.</string>
     <string name="learned_words_export_failed">Export fehlgeschlagen.</string>
+    <string name="d693_title">Wörter spenden?</string>
+    <string name="d693_message">Gelernte Wörter, die im Wörterbuch fehlen: %1$d.\n\nWenn du sie teilst, wird das Tippen für alle besser. Du wählst aus, welche; mögliche Namen sind nicht angehakt. Deine Auswahl wird auf GitHub öffentlich. Du brauchst dort ein Konto.</string>
+    <string name="d693_choose">Wörter auswählen</string>
+    <string name="d693_never">Nicht mehr fragen</string>
+    <string name="d693_public">Wird öffentlich: %1$d</string>
+    <string name="d693_copied">Kopiert: %1$d. Füge die Liste jetzt in das Formular ein.</string>
+    <string name="d693_untick">Alle abwählen</string>
     <string name="c06_model_pref_installed">Installiert</string>
     <string name="c06_model_pref_runtime_failed">Start fehlgeschlagen</string>
     <string name="c06_model_runtime_failed">Modell installiert, aber der Start ist fehlgeschlagen.</string>
