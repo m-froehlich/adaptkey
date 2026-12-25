@@ -1,7 +1,7 @@
 # AdaptKey — Plan: Learned-Words Warning When Removing a Language (D-689)
 
-**Status: OPEN — plan created 2026-12-24 (D-689). Requested by the user in the planning round of
-`dictionary-word-forms.md`; independent of it and small enough to ship on its own. Nothing implemented yet.**
+**Status: IMPLEMENTED — 2026-12-25 (D-689), checked by tests, not yet on the phone. Requested by the user in the planning round
+of `dictionary-word-forms.md`.**
 
 ## 0. Summary
 
@@ -43,6 +43,10 @@ save them first.
 - `LanguagePacksActivity`: dialog with three buttons, `CreateDocument("application/json")` as in `BackupActivity`, file
   name `adaptkey-backup-<code>-<timestamp>.json`. The pending language must survive a recreation of the activity.
 - New texts in all string files, the count as a plural resource.
+
+**Implemented differently:** the text reads "Also deleted: Learned words (123), Blacklist (4)". It reuses the existing translated names
+and needs no plural forms in 32 languages. Blacklist entries are named beside learned words, not only without them. After a failed
+backup the question comes back too, with the note that saving failed. Translations were not checked by native speakers.
 
 ## 4. Tests
 

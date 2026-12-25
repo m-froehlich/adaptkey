@@ -1,8 +1,9 @@
 # AdaptKey — Plan: Dictionary Word Forms (word families with case, number and gender, all 32 languages, D-688)
 
 **Status: OPEN — plan created 2026-12-24 (D-688). Discussed with the user in three rounds on the same day; the user's
-decisions are listed in §1. M1 (tools and format) and M2 (app
-foundation) are implemented, M3 (German) for the most part; results and open points in §5. `llm-integration.md` (planned for 1.6.0) needs M1 to M3 of this
+decisions are listed in §1. M1 (tools and format), M2 (app foundation), M4 (consumers) and M5 (procedure) are implemented, M3
+(German) but for the phone measurement; the app code is complete. M6 (the other languages) is in progress, M7 follows. Results
+and open points in §5. `llm-integration.md` (planned for 1.6.0) needs M1 to M3 of this
 plan for its dictionary query.**
 
 ---
@@ -401,10 +402,30 @@ together, and everything pushed to `main` reaches the users at once.
   that gets worse stays on the lemma column.
 - Without form data the lemma column remains the fallback.
 
+**Implemented 2026-12-25.** Measured over the complete German dictionary, not only with samples:
+
+| Consumer | Result |
+|---|---|
+| Veto of D-404 (Learned Flooding: Three-Tier Plan) | switched: the lemma link **or** a shared lexeme protects. Of 849 known words autocorrect overrides, 12 are decided differently, mostly for the better ("sprächen" no longer becomes "Sprachen"; "gerat" no longer becomes "Gerät"). |
+| Learned-word linking | switched: the form layer decides where it knows the word ("Häuser" to "Haus"), the endings remain for unknown words. Words it knows to be unrelated are no longer linked. |
+| Ranking of D-590 (Lemma-Family Ranking) | **stays on the lemma column.** With all families a form inherits from the wrong one ("wies" from "wie"). Since M3 the column is filled from the same data with the single best link, and it costs no additional lookup per suggestion. |
+
+**New consumer, found while measuring:** real forms that the word list lacks. The form layer knows 128,600 of them for German. In a
+sample of 12,000, autocorrect silently replaced 771 ("neurotischem" by "neurotischen", "aufgebäumt" by "aufgeräumt"); now none.
+- The same holds for automatic splitting ("auswichen") and for the correction by touch position without strong evidence.
+- Price in the typing comparison: 1 of 402 slips is no longer repaired ("muttre", an imperative of "muttern"); the intended word
+  stays in the suggestions. All other values are unchanged.
+- For the other languages this matters more than for German, whose verb endings were already protected by a rule.
+- `store.isUsualForm` skips hardly used homographs and forms with a usage mark. The patterns are loaded in the background right after the
+  dictionaries, so no key waits for them.
+
 ### M5 — procedure and ledger
 - Write the five classes of §8 into `dictionaries/quality_ledger.tsv` and the Language Contribution Guide, with what the
   pilot taught. Correct the collision rule in the guide's Q03 section: existing rows are linked, not skipped.
 - Book German. Write the brief for the language sessions (§6).
+
+**Implemented 2026-12-25.** Q19 to Q24 are in the ledger, all still at `-`; the guide has one section for the six, which is also the
+brief. German is booked in M7 together with the catalogue, since `PackQualityLedgerTest` ties the ledger to the published quality.
 
 ### M6 — the other 31 languages
 See §6.
@@ -421,14 +442,17 @@ See §6.
 
 ## 6. The language sessions
 
-- **One session at a time**, started from the planning session. The next one starts when the previous result has been
-  checked, so that each finding helps the next language.
-- **A session only changes** `dictionaries/<code>/` (English also `app/src/main/assets/en/`) and writes its result note.
-  Ledger, catalogue, guide, `CREDITS.md`, shared scripts and zips are changed only in the planning session. A problem in
-  a shared script is reported, not worked around locally.
+- **One language at a time.** The next one starts when the previous result has been
+  checked, so that each finding helps the next language. Since 2026-12-25 this happens in the dictionary session itself.
+- **Separate from the app work (user decision, 2026-12-25).** The languages are worked on in the Git worktree
+  `../adapt-key-dictionaries` on the branch `dictionary-languages`; the app goes on in the main checkout on `main`. Half-finished
+  data therefore never reaches a build, a test run or a push of the app.
+- **On that branch only** `dictionaries/`, `CREDITS.md`, this plan and the dictionary journal are changed, for English also
+  `app/src/main/assets/en/`. App code, catalogue, zips and version stay untouched until M7, so that the merge has no conflicts.
+- **The raw dumps** stay in the main checkout under `dictionaries/dumps/`; the worktree has a link to them.
 - **Each session does:** source and licence check, extraction with features, links, form layer, invented forms, hidden
   capitalisation and proper names, vocabulary, measurement before and after, quality gate.
-- **Its result note contains:** numbers before and after, sources with licence, which ledger classes were really done, which
+- **Its result (in this plan) contains:** numbers before and after, sources with licence, which ledger classes were really done, which
   are not applicable and why, and what remains uncertain.
 - **Nothing is pushed** before M7. Commits stay local.
 - **English** additionally: remove the German leftovers listed at the end of `dictionaries/en/veto_victims_whitelist.txt`.

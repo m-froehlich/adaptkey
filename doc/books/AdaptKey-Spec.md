@@ -2023,6 +2023,10 @@ handling at all.
 ## 7. Autocorrect Policy
 
 ### A-01 - Valid Words Are Protected, With a Bounded Override
+D-688: a real inflected form is protected like this too, even if the word list does not contain it ("neurotischem"): never
+autocorrected, never split. It needs a language pack with word forms. Rare homographs and archaic forms do not count, and a
+blacklisted form has no protection. A known word is also never replaced by one that shares a word family with it.
+
 If the typed word exists in the dictionary, no automatic substitution occurs by default - even if a similar
 word is more frequent. This is not an absolute veto: a known word can be overridden by a correction
 candidate that is (a) a cost-1 (single adjacent-key) edit, **and** (b) confident enough per D-353's own
@@ -2830,7 +2834,10 @@ identical in shape to every other language's (a flag glyph + bold endonym headin
 permanently disabled button reading "Built-in" in place of the usual status text and install/remove/download
 buttons, since it can be neither installed nor removed. Every row - English included - is sorted into one
 list: available-for-typing-right-now (English, or an installed pack) before everything else, each half then
-alphabetical by the language's own endonym. Removing an installed pack now asks for confirmation first. Every
+alphabetical by the language's own endonym. Removing an installed pack now asks for confirmation first.
+D-689: the question names how many learned words and blacklist entries go with the language, and "Back up first" saves exactly that
+language's personal data to a file. The language is only ever removed by the button "Remove". The file is imported on the backup
+screen once the language is installed again. Every
 row's heading is preceded by a single, editorially-chosen flag glyph (two for English - the UK's and the
 US's, shown together rather than picking one) - not a claim about where a language is actually spoken, just a
 recognisable per-row visual anchor; which single country stands in for a language with no obviously "correct"
@@ -2972,7 +2979,7 @@ letter; deliberate changes with an effect, other capitals ("TK") and names stay.
 thoroughly" (default on) also deletes entries the stock spells or categorises differently; names always stay.
 
 D-692: in the edit dialog, ticking categories adapts the first letter's case at once: small without a noun or name reading, capital
-if the word is only that (OTHER does not count). In languages other than German, only a name is capitalised. Words with a capital
+if the word is only that (OTHER does not count). In languages other than German, only a name is capitalised, there and while typing. Words with a capital
 further inside ("TK", "iPhone") are left alone. An "Aa" button beside the field switches the first letter; from then on, or once the
 user has typed in the field, the categories no longer change it. Nothing is stored before Save.
 
