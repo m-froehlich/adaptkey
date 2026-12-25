@@ -76,6 +76,11 @@ CATEGORIES = {
     "short": {"SHORT"},
 }
 
+# Features only more_sources.py gives: reported speech, obligation (Latvian), habitual past (Lithuanian); the aspects and the focus of Tagalog
+# verbs; for Malay and Indonesian the stem, the root, the suffixes "-ku, -mu, -nya", "-lah", "-kah" and "-pun".
+MORE_FEATURES = {"QUOT", "DEB", "FREQ", "HALF", "VIR", "NVIR", "COMPL", "PROG", "CONT", "OBJ", "BEN", "DIR", "CAUS", "ACT", "BASE", "ROOT",
+                 "PSS1", "PSS2", "PSS3", "EMPH", "INT", "PUN"}
+
 # Fixed order inside a bundle, so that equal bundles are equal strings.
 ORDER = ["POS", "CMPR", "SPRL", "PRED", "STR", "WEAK", "MIX", "DEF", "INDF",
          "NOM", "GEN", "DAT", "ACC", "VOC", "INS", "LOC", "PREP", "PRT", "ABL", "INE", "ELA", "ILL", "ADE", "ALL",

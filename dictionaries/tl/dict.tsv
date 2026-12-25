@@ -6515,7 +6515,7 @@ tuluy-tuloy	125	OTHER
 palawakin	125	OTHER
 pagtitiwala	125	OTHER
 kaliwanagan	125	NOUN,OTHER
-nakapagtapos	125	OTHER
+nakapagtapos	125	OTHER	tapusin
 doble	125	NOUN,ADJECTIVE
 halamanan	125	NOUN,OTHER
 pagpopondo	125	OTHER
@@ -6930,7 +6930,7 @@ kumokontrol	115	OTHER
 sanlibutan	115	NOUN,OTHER
 hinamon	115	VERB	hamunin
 sinapupunan	115	NOUN,OTHER
-nasundan	115	OTHER
+nasundan	115	OTHER	sumunod
 kinubkob	115	OTHER
 pintura	115	NOUN,OTHER
 pilato	115	PROPER_NOUN
@@ -7030,7 +7030,7 @@ gab	113	OTHER
 masisira	113	VERB	masira
 purefoods	113	OTHER
 karami	113	OTHER
-katatapos	113	OTHER	magtapos
+katatapos	113	OTHER	matapos
 bati	113	NOUN,ADJECTIVE	magbati
 umagang	113	OTHER
 lilipat	113	OTHER
@@ -7438,7 +7438,7 @@ tagapagsanay	104	OTHER
 palaman	104	NOUN,OTHER
 mirasol	104	NOUN,OTHER
 mahiyain	104	ADJECTIVE
-bilangin	104	VERB,ADJECTIVE	magbilang
+bilangin	104	VERB,ADJECTIVE
 pla	104	OTHER
 soo	104	OTHER
 nagluluto	104	VERB	magluto
@@ -7487,7 +7487,7 @@ hinabol	103	VERB	habulin
 kisame	103	NOUN,OTHER
 sawsawan	103	NOUN,VERB
 tumanda	103	VERB
-makakagawa	103	OTHER	makagawa
+makakagawa	103	OTHER	gawin
 naglakad	103	VERB	maglakad
 itulak	103	VERB	tumulak
 magpapadala	103	OTHER	dalhin
@@ -7540,7 +7540,7 @@ sagad	102	NOUN,ADJECTIVE
 agaw	102	NOUN,OTHER	agawin
 babanggitin	102	VERB	banggitin
 mahuhulog	102	VERB	mahulog
-masusunod	102	VERB
+masusunod	102	VERB	sumunod
 maiyak	102	VERB	umiyak
 xs	101	OTHER
 pinagmulang	101	OTHER
@@ -7845,7 +7845,7 @@ kakausapin	97	VERB	kausapin
 nagsisisi	97	VERB	magsisi
 kabog	97	NOUN,ADJECTIVE,OTHER
 kesyo	97	NOUN,OTHER
-kakatapos	97	VERB	magtapos
+kakatapos	97	VERB	matapos
 rinig	97	VERB	marinig
 estilong	96	OTHER
 biyetnam	96	PROPER_NOUN
@@ -9244,7 +9244,7 @@ palit	77	NOUN,OTHER	palitan
 inabutan	77	VERB	abutan
 pagdaanan	77	VERB	dumaan
 punuin	77	VERB	mapuno
-inalam	77	VERB
+inalam	77	VERB	alamin
 kagagaling	77	VERB	gumaling
 nasubukan	77	VERB	subukan
 nakakaiyak	77	VERB	umiyak
@@ -9318,7 +9318,7 @@ tokhang	76	NOUN,OTHER
 nakakabasa	76	VERB	mabasa
 subscribe	76	VERB	mag-subscribe
 napapangiti	76	VERB	ngumiti
-nasunod	76	VERB
+nasunod	76	VERB	sumunod
 nakaugaliang	75	OTHER
 heswita	75	NOUN,ADJECTIVE
 organismong	75	OTHER
@@ -10137,7 +10137,7 @@ sinasalungat	66	OTHER
 pagkabuo	66	OTHER
 ikawalo	66	NOUN,ADJECTIVE
 eufrates	66	OTHER
-napapabilang	66	OTHER
+napapabilang	66	OTHER	bilangin
 josefa	66	OTHER
 cortes	66	PROPER_NOUN
 namana	66	OTHER
@@ -10232,7 +10232,7 @@ dinaan	66	VERB	dumaan
 humahanap	66	VERB	hanapin
 magtanggal	66	VERB	ipatanggal
 kakaisip	66	VERB	mag-isip
-nasabihan	66	VERB
+nasabihan	66	VERB	sabihin
 napatawa	66	VERB	tumawa
 flo	65	OTHER
 etimolohiya	65	NOUN,OTHER
@@ -10430,7 +10430,7 @@ naglilinis	64	VERB	maglinis
 pamumunuan	64	VERB	pamunuan
 baduy	64	ADJECTIVE
 babawi	64	VERB	bawian
-pinapagawa	64	VERB
+pinapagawa	64	VERB	gumawa
 nainom	64	VERB	uminom
 sero	63	NOUN,OTHER
 turko	63	NOUN,ADJECTIVE
@@ -10549,7 +10549,7 @@ nakasagot	63	VERB	sumagot
 nagkabalikan	63	VERB	magkabalikan
 nginitian	63	VERB	ngumiti
 magpapalit	63	VERB	palitan
-isusunod	63	VERB
+isusunod	63	VERB	sumunod
 mauwi	63	VERB	umuwi
 kabiserang	62	OTHER
 malta	62	PROPER_NOUN
@@ -11432,7 +11432,7 @@ kurakot	57	NOUN,ADJECTIVE,OTHER
 pancit	57	NOUN,OTHER
 sori	57	OTHER
 binabato	57	VERB	mabato
-nakasunod	57	VERB
+nakasunod	57	VERB	sumunod
 itatawag	57	VERB	tumawag
 wikidata	56	OTHER
 bersyong	56	OTHER
@@ -11703,7 +11703,7 @@ soho	54	PROPER_NOUN
 pinagpalang	54	OTHER
 pardo	54	OTHER
 banahaw	54	OTHER
-ibinibilang	54	VERB	magbilang
+ibinibilang	54	VERB	bilangin
 mauunawaan	54	OTHER
 paghula	54	OTHER
 pagpapahalagang	54	OTHER
@@ -11818,7 +11818,7 @@ tatalunin	54	VERB	manalo
 tatanda	54	VERB	tumanda
 yehey	54	OTHER
 tinapon	54	VERB	ipatapon
-lalapitan	54	VERB
+lalapitan	54	VERB	lumapit
 patawa	54	VERB	patawanin
 kobayashi	53	OTHER
 olimpikong	53	OTHER
@@ -12270,8 +12270,8 @@ maglalayag	51	VERB	maglayag
 tatawa	51	VERB	tumawa
 orig	51	ADJECTIVE
 pwes	51	OTHER
-pinagagawa	51	VERB
-nagawan	51	VERB
+pinagagawa	51	VERB	gumawa
+nagawan	51	VERB	gawin
 nagpapatawa	51	VERB	tumawa
 talababa	50	NOUN,OTHER
 organong	50	OTHER
@@ -12556,7 +12556,7 @@ pusta	49	NOUN,OTHER
 inaantok	49	VERB,ADJECTIVE	antukin
 pumuti	49	VERB
 henerala	49	NOUN,OTHER	heneral
-inaawitan	49	VERB	umawit
+inaawitan	49	VERB	awitin
 iawit	49	VERB	umawit
 iniaawit	49	VERB	umawit
 ipagpaawit	49	VERB	umawit
@@ -12565,8 +12565,8 @@ ipinapagpaawit	49	VERB	umawit
 ikapagpaawit	49	VERB	umawit
 ikinapagpapaawit	49	VERB	umawit
 ikinakapagpaawit	49	VERB	umawit
-maawitan	49	VERB	umawit
-naaawitan	49	VERB	umawit
+maawitan	49	VERB	awitin
+naaawitan	49	VERB	awitin
 maiawit	49	VERB	umawit
 naiaawit	49	VERB	umawit
 maikaawit	49	VERB	umawit
@@ -12885,7 +12885,7 @@ pang-ukol	47	NOUN,OTHER
 pangkasalukuyan	47	OTHER
 katawanin	47	VERB,ADJECTIVE
 ingat-yaman	47	NOUN,OTHER
-isinunod	47	OTHER
+isinunod	47	OTHER	sumunod
 pagsimula	47	OTHER
 pagpapakawala	47	OTHER
 yuko	47	NOUN,ADJECTIVE	yumuko
@@ -13023,14 +13023,14 @@ hingal	47	NOUN,VERB,ADJECTIVE,OTHER	hingalin
 masok	47	VERB
 basin	47	VERB
 nakakabili	47	VERB	bumili
-makakabalik	47	VERB
+makakabalik	47	VERB	bumalik
 dinatnan	47	VERB
 makakasagot	47	VERB
 kinakasama	47	VERB
 makalapit	47	VERB
 nakalapit	47	VERB
 naluha	47	VERB	lumuha
-makasunod	47	VERB
+makasunod	47	VERB	sumunod
 pinatawag	47	VERB	tumawag
 maitutulong	47	VERB	tumulong
 plotarea	46	OTHER
@@ -13277,7 +13277,7 @@ pagtira	45	OTHER
 pagkadismaya	45	OTHER
 katanungang	45	OTHER
 di-pormal	45	OTHER
-mabibilang	45	OTHER
+mabibilang	45	OTHER	bilangin
 magnakaw	45	VERB
 pumapabor	45	OTHER
 nakakapinsala	45	OTHER
@@ -13779,13 +13779,13 @@ holdap	43	NOUN,VERB,OTHER
 imbita	43	NOUN,OTHER
 nuwebe	43	OTHER
 utol	43	NOUN,OTHER
-aalamin	43	VERB
+aalamin	43	VERB	alamin
 bumabatikos	43	VERB	batikusin
 nabaon	43	VERB	magbaon
 mabigay	43	VERB	bumigay
 napalapit	43	VERB
 makapagsabi	43	VERB
-nagpatalo	43	VERB	pagtalunan
+nagpatalo	43	VERB	manalo
 magtatanggol	43	VERB	magtanggol
 pinagkakaguluhan	43	VERB
 naputulan	43	VERB	pumutol
@@ -13847,7 +13847,7 @@ mailap	42	ADJECTIVE
 dinadaanan	42	VERB	dumaan
 balangay	42	NOUN,OTHER
 limbag	42	NOUN,ADJECTIVE
-nilapitan	42	OTHER
+nilapitan	42	OTHER	lumapit
 daza	42	OTHER
 kagyat	42	ADJECTIVE
 pag-aampon	42	OTHER
@@ -13862,7 +13862,7 @@ gradong	42	OTHER
 talukap	42	NOUN,OTHER
 nj	42	OTHER
 igiit	42	OTHER
-nakahihigit	42	OTHER
+nakahihigit	42	OTHER	humigit
 nakakasakit	42	OTHER
 solano	42	PROPER_NOUN
 burador	42	OTHER
@@ -14542,7 +14542,7 @@ makipagpatulong	40	VERB	tumulong
 nakikipagpatulong	40	VERB	tumulong
 maliliwanag	40	ADJECTIVE	maliwanag
 praning	40	ADJECTIVE
-napapadalas	40	VERB
+napapadalas	40	VERB	dalasan
 bigayan	40	VERB	ibigay
 naiihi	40	VERB	ihian
 caussols	39	OTHER
@@ -14983,15 +14983,15 @@ siyete	38	NOUN,OTHER
 tuwina	38	OTHER
 pinababa	38	VERB	bumaba
 makaganti	38	VERB	gantihan
-magagawan	38	VERB
+magagawan	38	VERB	gawin
 makahabol	38	VERB	habulin
-ilalaban	38	VERB
+ilalaban	38	VERB	lumaban
 babatuhin	38	VERB
 ibato	38	VERB
 paglakbay	38	VERB	maglakbay
 pagtapon	38	VERB	magtapon
 napapahiya	38	VERB	mapahiya
-pupunuin	38	VERB
+pupunuin	38	VERB	mapuno
 pinapaalala	38	VERB	paalala
 pinagkaguluhan	38	VERB
 pumara	38	VERB
@@ -15038,7 +15038,7 @@ audiencia	37	OTHER
 palacio	37	OTHER
 pook-palatandaan	37	OTHER
 mananakay	37	NOUN,OTHER
-kinukunan	37	VERB	kunan
+kinukunan	37	VERB	ipakuha
 balayan	37	PROPER_NOUN
 nakatalagang	37	OTHER
 mitra	37	OTHER
@@ -15253,7 +15253,7 @@ sinisipsip	37	VERB	sumipsip
 mabababaw	37	ADJECTIVE	mababaw
 mararami	37	ADJECTIVE	marami
 binibiro	37	VERB	biruin
-sasabay	37	VERB
+sasabay	37	VERB	sumabay
 sinisigaw	37	VERB	sumigaw
 basilika	36	NOUN,OTHER
 urata	36	OTHER
@@ -15550,7 +15550,7 @@ sasaya	36	VERB	sumaya
 tinaasan	36	VERB	taasan
 matatalino	36	ADJECTIVE	matalino
 awra	36	NOUN,OTHER
-ipinagbigay	36	VERB
+ipinagbigay	36	VERB	bigyan
 kamustahin	36	VERB
 amerikanang	35	OTHER
 lombardo	35	OTHER
@@ -15882,7 +15882,7 @@ maseselang	35	ADJECTIVE	maselang
 pahahalagahan	35	VERB
 makikisama	35	VERB
 nakisama	35	VERB
-nananakot	35	VERB
+nananakot	35	VERB	takutin
 magpatulong	35	VERB	tumulong
 matutulungan	35	VERB	tumulong
 iiyakan	35	VERB	umiyak
@@ -16373,7 +16373,7 @@ umaangat	33	OTHER
 nakaumbok	33	ADJECTIVE
 inedit	33	OTHER
 pershing	33	OTHER
-nagpapakain	33	VERB	magpakain
+nagpapakain	33	VERB	kumain
 leda	33	OTHER
 renner	33	OTHER
 jared	33	OTHER
@@ -16541,7 +16541,7 @@ naghugas	33	VERB	maghugas
 madamay	33	VERB
 ilapit	33	VERB	lumapit
 bayo	33	NOUN,ADJECTIVE	ibayo
-magpakain	33	VERB
+magpakain	33	VERB	kumain
 keri	33	ADJECTIVE
 maligaw	33	VERB
 tawang	33	PROPER_NOUN
@@ -16832,7 +16832,7 @@ dalahin	33	VERB
 makadaan	33	VERB
 nakapagdudulot	33	VERB	magdulot
 pinapadala	33	VERB	padala
-masusundan	33	VERB
+masusundan	33	VERB	sumunod
 delle	32	OTHER
 bulebar	32	NOUN,OTHER
 toscana	32	OTHER
@@ -17030,7 +17030,7 @@ nazarbayev	32	OTHER
 mabuhanging	32	OTHER
 greta	32	OTHER
 wilma	32	PROPER_NOUN
-gagampanan	32	OTHER
+gagampanan	32	OTHER	naganap
 rashidun	32	OTHER
 paramilitar	32	OTHER
 subtitle	32	OTHER
@@ -17196,7 +17196,7 @@ lam-ang	32	OTHER
 tk	32	OTHER
 buluan	32	PROPER_NOUN
 kamboyano	32	OTHER
-bumubukas	32	OTHER
+bumubukas	32	OTHER	buksan
 belluno	32	OTHER
 ikinambal	32	OTHER
 gela	32	OTHER
@@ -17618,9 +17618,9 @@ aakay	32	VERB	akayin
 aatake	32	VERB	atakihin
 mabubura	32	VERB	burahin
 makapagpadala	32	VERB	dalhin
-madadaanan	32	VERB
+madadaanan	32	VERB	dumaan
 gaganti	32	VERB	gantihan
-kakasuhan	32	VERB
+kakasuhan	32	VERB	kasuhan
 magpalagay	32	VERB	lagyan
 paglalagyan	32	VERB	lagyan
 makalaban	32	VERB
@@ -17710,7 +17710,7 @@ sinampahan	31	OTHER
 lim-napoles	31	OTHER
 submarinong	31	OTHER
 calzado	31	OTHER
-nilaro	31	OTHER
+nilaro	31	OTHER	maglaro
 barilan	31	NOUN,OTHER
 pumaslang	31	OTHER
 kasalukyang	31	OTHER
@@ -18602,7 +18602,7 @@ antropologong	30	OTHER
 kooperasyong	30	OTHER
 lgu	30	OTHER
 mestiso	30	NOUN,ADJECTIVE
-nag-aayos	30	OTHER
+nag-aayos	30	OTHER	ayusin
 tinatakan	30	VERB	tatakan
 napalilibutan	30	OTHER
 humahati	30	OTHER
@@ -18693,7 +18693,7 @@ pagkaakit	30	OTHER
 waltz	30	OTHER
 pagpapahid	30	OTHER
 kasayahan	30	NOUN,OTHER
-itinawag	30	OTHER
+itinawag	30	OTHER	tumawag
 pasiglahin	30	VERB
 pagawain	30	OTHER
 iranun	30	OTHER
@@ -19137,8 +19137,8 @@ sabunutan	30	NOUN,VERB,OTHER
 topak	30	NOUN,OTHER
 nagbantay	30	VERB	bantayan
 bibiguin	30	VERB	biguin
-pinagbuksan	30	VERB
-pagkukunan	30	VERB
+pinagbuksan	30	VERB	buksan
+pagkukunan	30	VERB	ipakuha
 lumunok	30	VERB	lunukin
 pinatuloy	30	VERB	patuloy
 iniiyakan	30	VERB	umiyak
@@ -19222,7 +19222,7 @@ kwantika	29	OTHER
 kiling	29	NOUN,ADJECTIVE
 polimero	29	OTHER
 quintos	29	PROPER_NOUN
-winika	29	OTHER
+winika	29	OTHER	wikain
 tumuntong	29	OTHER
 tapyas	29	NOUN,ADJECTIVE
 ricarte	29	PROPER_NOUN
@@ -19484,7 +19484,7 @@ edirne	29	OTHER
 pira-pirasong	29	OTHER
 natibidad	29	OTHER
 itc	29	OTHER
-pakita	29	NOUN,OTHER
+pakita	29	NOUN,OTHER	magpakita
 haunted	29	OTHER
 oas	29	PROPER_NOUN
 binalonan	29	OTHER
@@ -20956,7 +20956,7 @@ tapa	28	NOUN,ADJECTIVE
 linggwista	28	OTHER
 abkhaz	28	OTHER
 georgi	28	OTHER
-nag-ayos	28	OTHER
+nag-ayos	28	OTHER	ayusin
 pagkakapare-pareho	28	OTHER
 csi	28	OTHER
 rae	28	OTHER
@@ -20964,7 +20964,7 @@ pang-angkop	28	NOUN,OTHER
 pagkalinga	28	OTHER
 tabing-ilog	28	NOUN,OTHER
 tisang	28	OTHER
-ibinilang	28	OTHER
+ibinilang	28	OTHER	bilangin
 wikisource	28	OTHER
 fist	28	OTHER
 obesidad	28	OTHER
@@ -21267,7 +21267,7 @@ dipa	28	NOUN,OTHER
 lagas	28	NOUN,ADJECTIVE
 kupal	28	NOUN,ADJECTIVE
 lulong	28	NOUN,ADJECTIVE
-mabalik	28	VERB
+mabalik	28	VERB	bumalik
 dehado	28	NOUN,ADJECTIVE
 magtipid	28	VERB
 imik	28	NOUN,OTHER	umimik
@@ -21742,7 +21742,7 @@ sabak	27	NOUN,OTHER
 protektorado	27	NOUN,OTHER
 taish	27	OTHER
 tektoniko	27	OTHER
-natulungan	27	OTHER
+natulungan	27	OTHER	tumulong
 origami	27	OTHER
 yukio	27	OTHER
 dinebelop	27	OTHER
@@ -22036,7 +22036,7 @@ strandong	27	OTHER
 hydroheno	27	OTHER
 kemoterapiya	27	OTHER
 katiyakang	27	OTHER
-natamaan	27	OTHER
+natamaan	27	OTHER	tumama
 cbc	27	OTHER
 perkins	27	OTHER
 naipapakita	27	OTHER
@@ -22099,7 +22099,7 @@ isnag	27	OTHER
 damong-dagat	27	NOUN,OTHER
 olympian	27	OTHER
 mujeres	27	OTHER
-nabilang	27	OTHER
+nabilang	27	OTHER	bilangin
 nagpanalo	27	OTHER
 pagbangga	27	OTHER
 greenwood	27	OTHER
@@ -22550,12 +22550,12 @@ matikas	27	ADJECTIVE
 onse	27	NOUN,OTHER
 pentagon	27	NOUN,OTHER
 makaahon	27	VERB
-makakabuo	27	VERB
+makakabuo	27	VERB	bumuo
 gumaganti	27	VERB	gantihan
 ipapagawa	27	VERB
 nagpahiram	27	VERB	humiram
 kinagisnan	27	VERB
-mapakain	27	VERB
+mapakain	27	VERB	kumain
 mapalaganap	27	VERB	lumaganap
 ibabato	27	VERB
 dinulot	27	VERB	magdulot
@@ -22838,7 +22838,7 @@ binilang	26	VERB	magbilang
 pigsa	26	NOUN,ADJECTIVE
 lalagyang	26	OTHER
 kaasiman	26	NOUN,OTHER
-makapagbibigay	26	OTHER
+makapagbibigay	26	OTHER	magbigay
 naipakitang	26	OTHER
 ccr	26	OTHER
 na-diagnose	26	OTHER
@@ -23102,7 +23102,7 @@ inspirado	26	ADJECTIVE
 debosyonal	26	OTHER
 jian	26	OTHER
 carrot	26	OTHER
-nakapagdulot	26	OTHER
+nakapagdulot	26	OTHER	magdulot
 ronquillo	26	PROPER_NOUN
 goblin	26	OTHER
 pagbubuno	26	OTHER
@@ -23302,7 +23302,7 @@ lunok	26	NOUN,OTHER	lunukin
 pagala	26	NOUN,OTHER
 dilaan	26	NOUN,VERB
 kurot	26	NOUN,OTHER
-pagtawanan	26	VERB	tumawa
+pagtawanan	26	VERB
 tiis	26	NOUN,OTHER	tiisin
 isumbong	26	VERB
 tampo	26	NOUN,OTHER
@@ -23515,13 +23515,13 @@ obserba	26	NOUN,OTHER
 samot	26	NOUN,OTHER
 sinabunutan	26	VERB	sabunutan
 trese	26	OTHER
-nagpabili	26	VERB
+nagpabili	26	VERB	bumili
 kararating	26	VERB
 hahabol	26	VERB	habulin
 mahiga	26	VERB	humiga
 napahinto	26	VERB	huminto
 magpainit	26	VERB
-nagpapainit	26	VERB
+nagpapainit	26	VERB	initan
 nalunok	26	VERB	lunukin
 nagbabakasakali	26	VERB
 naglalako	26	VERB
@@ -23746,7 +23746,7 @@ itinatapon	25	VERB	itapon
 maimpluwensyahan	25	OTHER
 neandertal	25	OTHER
 afarensis	25	OTHER
-naipadala	25	OTHER
+naipadala	25	OTHER	dalhin
 apendiks	25	OTHER
 nagpapasuso	25	OTHER
 nakokontrol	25	OTHER
@@ -23758,7 +23758,7 @@ hawking	25	OTHER
 probabilistikong	25	OTHER
 pagbibigkis	25	OTHER
 nakaimbento	25	OTHER
-maisusulat	25	OTHER
+maisusulat	25	OTHER	sulatin
 inpormal	25	OTHER
 etnolohiya	25	OTHER
 barmm	25	OTHER
@@ -23800,7 +23800,7 @@ sampamahalaang	25	OTHER
 sangandaang	25	OTHER
 rockwell	25	OTHER
 ika-dalawampung	25	OTHER
-bumibilang	25	OTHER
+bumibilang	25	OTHER	bilangin
 cena	25	OTHER
 bislig	25	NOUN,OTHER
 escalante	25	PROPER_NOUN
@@ -24328,7 +24328,7 @@ bey	25	NOUN,OTHER
 salop	25	NOUN,OTHER
 sanayan	25	NOUN,OTHER
 isumpa	25	VERB
-tahan	25	NOUN,ADJECTIVE
+tahan	25	NOUN,ADJECTIVE	tahanan
 manggulo	25	VERB
 naghahasik	25	VERB	maghasik
 maghirap	25	VERB
@@ -24507,18 +24507,18 @@ masisigla	25	ADJECTIVE	masigla
 ansarap	25	OTHER
 paramdam	25	VERB
 makahawak	25	VERB
-malalapitan	25	VERB
+malalapitan	25	VERB	lumapit
 nagaalala	25	VERB	mag-alala
 kaiisip	25	VERB
 kakahintay	25	VERB	maghintay
-magpapatalo	25	VERB	pagtalunan
+magpapatalo	25	VERB	manalo
 sapakin	25	VERB
 sinapak	25	VERB
 panggulo	25	VERB	manggulo
 nanloko	25	VERB	manloko
 magpapatakbo	25	VERB	takbuhin
-pinatatamaan	25	VERB
-napapatingin	25	VERB
+pinatatamaan	25	VERB	tumama
+napapatingin	25	VERB	tumingin
 anarkismo	24	NOUN,OTHER
 pangmadla	24	OTHER
 asteroyd	24	NOUN,OTHER
@@ -24974,7 +24974,7 @@ pagdurog	24	OTHER
 transmutasyon	24	OTHER
 alkimika	24	OTHER
 nabulok	24	OTHER
-naipanalo	24	OTHER
+naipanalo	24	OTHER	manalo
 diomedes	24	OTHER
 cpsu	24	OTHER
 humadlang	24	VERB
@@ -25049,7 +25049,7 @@ panglimang	24	OTHER
 nagpapabago	24	OTHER
 drc	24	OTHER
 seko	24	ADJECTIVE
-ibilang	24	VERB	magbilang
+ibilang	24	VERB	bilangin
 plankton	24	OTHER
 clips	24	OTHER
 meh	24	OTHER
@@ -25418,7 +25418,7 @@ atraso	24	NOUN,OTHER
 matangos	24	ADJECTIVE
 tirahin	24	VERB
 mataray	24	ADJECTIVE
-matay	24	NOUN,OTHER
+matay	24	NOUN,OTHER	mamatay
 magpakumbaba	24	VERB
 himbing	24	NOUN,OTHER
 pisil	24	NOUN,OTHER
@@ -25750,10 +25750,10 @@ nakapagpahinga	24	VERB	huminga
 inggitera	24	NOUN,OTHER
 iniisa	24	VERB	isahin
 kinakapa	24	VERB
-ipapakain	24	VERB
+ipapakain	24	VERB	kumain
 nakaluhod	24	VERB	luhuran
 palaguin	24	VERB	lumago
-napapalapit	24	VERB
+napapalapit	24	VERB	lumapit
 naglihi	24	VERB
 nagngangalit	24	VERB
 namahinga	24	VERB	magpahinga
@@ -25761,7 +25761,7 @@ nagpapapansin	24	VERB
 inireklamo	24	VERB	magreklamo
 nagsaliksik	24	VERB	magsaliksik
 nakuryente	24	VERB
-maipanalo	24	VERB
+maipanalo	24	VERB	manalo
 nangangagat	24	VERB
 nakapangingilabot	24	VERB
 sinisigawan	24	VERB	sumigaw
@@ -27032,18 +27032,18 @@ kadyot	23	NOUN,OTHER
 makakalimutin	23	ADJECTIVE
 solb	23	NOUN,ADJECTIVE,OTHER
 tuwad	23	NOUN,ADJECTIVE,OTHER
-makakapagbigay	23	VERB
+makakapagbigay	23	VERB	magbigay
 bumilang	23	VERB
-papadalhan	23	VERB
-idinaan	23	VERB
-nagampanan	23	VERB
+papadalhan	23	VERB	dalhin
+idinaan	23	VERB	dumaan
+nagampanan	23	VERB	naganap
 nakahabol	23	VERB	habulin
 naghukay	23	VERB	hukayin
 hinadlangan	23	VERB	humadlang
-nahigitan	23	VERB
+nahigitan	23	VERB	humigit
 magtatanggal	23	VERB	ipatanggal
 inisa	23	VERB	isahin
-makasuhan	23	VERB
+makasuhan	23	VERB	kasuhan
 malago	23	VERB	lumago
 maluha	23	VERB	lumuha
 nabibigatan	23	VERB
@@ -27351,7 +27351,7 @@ macquarie	22	OTHER
 upanija	22	OTHER
 vojvodina	22	OTHER
 ikawalang	22	OTHER
-nagpapautang	22	VERB	magpautang
+nagpapautang	22	VERB	mangutang
 katanghalian	22	OTHER
 evangeline	22	PROPER_NOUN
 naangkop	22	OTHER
@@ -27504,7 +27504,7 @@ adenosine	22	OTHER
 okupado	22	ADJECTIVE
 pagkagutom	22	OTHER
 transcriptase	22	OTHER
-nagamot	22	OTHER
+nagamot	22	OTHER	gamutin
 nef	22	OTHER
 isinamang	22	OTHER
 maputol	22	VERB	pumutol
@@ -27723,7 +27723,7 @@ obelisk	22	OTHER
 purdue	22	OTHER
 kirov	22	OTHER
 sipaang-bola	22	OTHER
-malalaro	22	OTHER
+malalaro	22	OTHER	maglaro
 diwatang	22	OTHER
 herakles	22	OTHER
 nililinyahan	22	OTHER
@@ -27802,7 +27802,7 @@ schloss	22	OTHER
 umangkin	22	OTHER
 shinigami	22	OTHER
 pangkusina	22	OTHER
-daraanan	22	VERB	dumaan
+daraanan	22	VERB	daanan
 rubin	22	OTHER
 mojo	22	OTHER
 giselle	22	OTHER
@@ -28561,9 +28561,9 @@ matatayog	22	ADJECTIVE	matayog
 itey	22	OTHER
 iyot	22	NOUN,ADJECTIVE,OTHER
 paasa	22	NOUN,VERB,OTHER
-lalaruin	22	VERB
+lalaruin	22	VERB	maglaro
 kasasabi	22	VERB
-nakapagpapataas	22	VERB
+nakapagpapataas	22	VERB	taasan
 kakaiyak	22	VERB	umiyak
 ukranyo	21	OTHER
 sibiko	21	OTHER
@@ -28815,7 +28815,7 @@ escu	21	OTHER
 caltanissetta	21	OTHER
 kannada	21	OTHER
 cerreto	21	OTHER
-nagbabanggit	21	OTHER
+nagbabanggit	21	OTHER	banggitin
 zeno	21	OTHER
 lohikang	21	OTHER
 nilarawan	21	OTHER
@@ -31864,7 +31864,7 @@ barnett	19	OTHER
 gabon	19	PROPER_NOUN
 nairobi	19	OTHER
 komputasyonal	19	OTHER
-napangalanan	19	OTHER
+napangalanan	19	OTHER	pangalanan
 pagmamapa	19	OTHER
 agra	19	OTHER
 mus	19	OTHER
@@ -32454,7 +32454,7 @@ ooo	19	VERB	umoo
 buling-buling	19	PROPER_NOUN
 tirintas	19	NOUN,OTHER
 kamunduhan	19	NOUN,OTHER
-simba	19	NOUN,OTHER
+simba	19	NOUN,OTHER	magsimba
 pasada	19	NOUN,OTHER
 mapagkamalan	19	VERB
 hapit	19	NOUN,ADJECTIVE
@@ -33159,7 +33159,7 @@ dibersidad	18	NOUN,OTHER
 medan	18	OTHER
 iono	18	OTHER
 morga	18	OTHER
-pinaglabanan	18	OTHER
+pinaglabanan	18	OTHER	lumaban
 calder	18	OTHER
 madagaskar	18	PROPER_NOUN
 courtney	18	OTHER
@@ -33873,9 +33873,9 @@ inaapatan	18	VERB	apatan
 aapatan	18	VERB	apatan
 inaaway	18	VERB	mag-away
 binali	18	VERB	bumali
-binilangan	18	VERB	magbilang
-binibilangan	18	VERB	magbilang
-bibilangan	18	VERB	magbilang
+binilangan	18	VERB	bilangin
+binibilangan	18	VERB	bilangin
+bibilangan	18	VERB	bilangin
 inabilang	18	VERB	magbilang
 inabilangan	18	VERB	magbilang
 pagbilangan	18	VERB	magbilang
@@ -33890,13 +33890,13 @@ ipinapagpabilang	18	VERB	magbilang
 ikapagpabilang	18	VERB	magbilang
 ikinapagpapabilang	18	VERB	magbilang
 ikinakapagpabilang	18	VERB	magbilang
-nabibilangan	18	VERB	magbilang
-maibilang	18	VERB	magbilang
-naibibilang	18	VERB	magbilang
-maikabilang	18	VERB	magbilang
-naikabibilang	18	VERB	magbilang
-naikakabilang	18	VERB	magbilang
-naiikabilang	18	VERB	magbilang
+nabibilangan	18	VERB	bilangin
+maibilang	18	VERB	bilangin
+naibibilang	18	VERB	bilangin
+maikabilang	18	VERB	bilangin
+naikabibilang	18	VERB	bilangin
+naikakabilang	18	VERB	bilangin
+naiikabilang	18	VERB	bilangin
 mapagbilangan	18	VERB	magbilang
 napagbibilangan	18	VERB	magbilang
 napapagbilangan	18	VERB	magbilang
@@ -34123,7 +34123,7 @@ makiliko	18	VERB	lumiko
 nakikiliko	18	VERB	lumiko
 makipagpaliko	18	VERB	lumiko
 nakikipagpaliko	18	VERB	lumiko
-mababalik	18	VERB	mabalik
+mababalik	18	VERB	bumalik
 nabato	18	VERB	mabato
 nababato	18	VERB	mabato
 mababato	18	VERB	mabato
@@ -39331,7 +39331,7 @@ ima	14	NOUN,OTHER
 plawta	14	NOUN,OTHER
 maghabi	14	VERB
 gitang	14	NOUN,OTHER
-bilangan	14	NOUN,VERB	magbilang
+bilangan	14	NOUN,VERB	bilangin
 tutuldok	14	NOUN,VERB	tumuldok
 masinsinan	14	ADJECTIVE
 madiin	14	VERB
@@ -39633,7 +39633,7 @@ ibibili	14	VERB	bilhan
 inililikas	14	VERB	ilikas
 ililikas	14	VERB	ilikas
 ipinagkait	14	VERB	ipagkait
-nabalik	14	VERB	mabalik
+nabalik	14	VERB	bumalik
 nagbilang	14	VERB	magbilang
 magbibilang	14	VERB	magbilang
 ipagbilang	14	VERB	magbilang
@@ -39655,7 +39655,7 @@ nakipag-away	14	VERB	mag-away
 makikipag-away	14	VERB	mag-away
 nakikipagsapalaran	14	VERB	makipagsapalaran
 makikipagsapalaran	14	VERB	makipagsapalaran
-makukunan	14	VERB	makunan
+makukunan	14	VERB	ipakuha
 namaril	14	VERB	mamaril
 namamaril	14	VERB	mamaril
 mamamaril	14	VERB	mamaril
@@ -39667,7 +39667,7 @@ manghihingi	14	VERB	manghingi
 maninindigan	14	VERB	manindigan
 papabalikin	14	VERB	pabalikin
 pinadalhan	14	VERB	padalhan
-pinapadali	14	VERB	padaliin
+pinapadali	14	VERB	dumali
 papadaliin	14	VERB	padaliin
 pinairal	14	VERB	pairalin
 pinapairal	14	VERB	pairalin
@@ -40857,7 +40857,7 @@ lungmuluklok	12	VERB	lumuklok
 mag-uumpisa	12	VERB	mag-umpisa
 magumpisa	12	VERB	mag-umpisa
 nagumumpisa	12	VERB	mag-umpisa
-maghahati	12	VERB	maghati
+maghahati	12	VERB	hatiin
 nagrekomenda	12	VERB	irekomenda
 nagrerekomenda	12	VERB	irekomenda
 magrerekomenda	12	VERB	irekomenda
@@ -41206,7 +41206,7 @@ kyut	11	ADJECTIVE
 cabangon	11	PROPER_NOUN
 ukay-ukay	11	NOUN,ADJECTIVE
 gamaba	11	PROPER_NOUN
-kukunan	11	NOUN,VERB	kunan
+kukunan	11	NOUN,VERB	ipakuha
 eere	11	VERB	umere
 sinasanto	11	VERB
 agas	11	NOUN,ADJECTIVE
@@ -41470,7 +41470,7 @@ mapang-abuso	10	ADJECTIVE
 kutamaya	10	NOUN,OTHER
 kamping	10	NOUN,OTHER
 equis	10	NOUN,OTHER
-danas	10	NOUN,OTHER
+danas	10	NOUN,OTHER	maranasan
 macuja	10	PROPER_NOUN
 ikay	10	NOUN,ADJECTIVE
 petmalu	10	ADJECTIVE
@@ -42012,7 +42012,7 @@ ataul	9	NOUN,OTHER
 konsiyensiya	9	NOUN,OTHER
 oligopolyo	9	NOUN,OTHER
 indiko	9	ADJECTIVE
-maghati	9	VERB
+maghati	9	VERB	hatiin
 akulturasyon	9	NOUN,OTHER
 kabaguntauhan	9	NOUN,OTHER
 aorta	9	NOUN,OTHER
@@ -42043,7 +42043,7 @@ pinansya	9	NOUN,OTHER
 absorsiyon	9	NOUN,OTHER
 orense	9	PROPER_NOUN
 felicity	9	PROPER_NOUN
-iwi	9	NOUN,OTHER
+iwi	9	NOUN,OTHER	iwan
 antarktiko	9	ADJECTIVE
 pinuhin	9	VERB
 bosnya	9	PROPER_NOUN
@@ -42737,8 +42737,8 @@ maghahawak	9	VERB	maghawak
 naghihinuha	9	VERB	maghinuha
 maghihinuha	9	VERB	maghinuha
 nagkukunwari	9	VERB	magkunwari
-nagpakain	9	VERB	magpakain
-magpapakain	9	VERB	magpakain
+nagpakain	9	VERB	kumain
+magpapakain	9	VERB	kumain
 nagsakripisyo	9	VERB	magsakripisyo
 nagsasakripisyo	9	VERB	magsakripisyo
 magsasakripisyo	9	VERB	magsakripisyo
@@ -43353,9 +43353,9 @@ ipagbibigay-alam	8	VERB	ipagbigay-alam
 ipinagkasundo	8	VERB	ipagkasundo
 ipinagkakasundo	8	VERB	ipagkasundo
 ipagkakasundo	8	VERB	ipagkasundo
-ipinagtatapat	8	VERB	magtapat
-ipagtatapat	8	VERB	magtapat
-pinagtatapat	8	VERB	magtapat
+ipinagtatapat	8	VERB	ipagtapat
+ipagtatapat	8	VERB	ipagtapat
+pinagtatapat	8	VERB	ipagtapat
 isinakay	8	VERB	sakyan
 isinasakay	8	VERB	sakyan
 isasakay	8	VERB	sakyan
@@ -43747,7 +43747,7 @@ jabonga	7	PROPER_NOUN
 bagumbong	7	PROPER_NOUN
 kalam	7	NOUN,OTHER
 rektanggulo	7	NOUN,ADJECTIVE
-dadaanin	7	NOUN,OTHER
+dadaanin	7	NOUN,OTHER	dumaan
 matinis	7	ADJECTIVE
 tabogon	7	PROPER_NOUN
 uga	7	NOUN,OTHER
@@ -44121,7 +44121,7 @@ arenda	6	NOUN,OTHER
 saha	6	NOUN,OTHER
 kampupot	6	NOUN,OTHER
 talusaling	6	ADJECTIVE
-ipagtapat	6	VERB	magtapat
+ipagtapat	6	VERB
 inipit	6	NOUN,VERB
 otso-otso	6	NOUN,OTHER
 taring	6	ADJECTIVE
@@ -45503,7 +45503,7 @@ isasaksak	5	VERB	saksakan
 isinapribado	5	VERB	isapribado
 isinasapribado	5	VERB	isapribado
 isasapribado	5	VERB	isapribado
-nababalik	5	VERB	mabalik
+nababalik	5	VERB	bumalik
 mamadaliin	5	VERB	madaliin
 nagbinata	5	VERB	magbinata
 magbibinata	5	VERB	magbinata
@@ -45950,7 +45950,7 @@ pukpok	4	NOUN,OTHER
 mikmik	4	ADJECTIVE
 pansara	4	NOUN,OTHER
 koa	4	PROPER_NOUN
-luklok	4	NOUN,OTHER
+luklok	4	NOUN,OTHER	luklukan
 sadsad	4	NOUN,ADJECTIVE	sumadsad
 manatad	4	PROPER_NOUN
 yabes	4	PROPER_NOUN
@@ -46062,7 +46062,7 @@ mabuway	4	ADJECTIVE
 tarak	4	NOUN,OTHER	tarakan
 luksa	4	NOUN,ADJECTIVE
 masagwa	4	ADJECTIVE
-dalo	4	NOUN,OTHER
+dalo	4	NOUN,OTHER	dumalo
 buriko	4	NOUN,OTHER
 boya	4	NOUN,OTHER
 bilot	4	NOUN,ADJECTIVE
@@ -46268,7 +46268,7 @@ bubumbunan	4	VERB	bumbunan
 dinuluhan	4	VERB	duluhan
 dinuduluhan	4	VERB	duluhan
 duduluhan	4	VERB	duluhan
-dumidilim	4	VERB	dumilim
+dumidilim	4	VERB	diliman
 didilim	4	VERB	dumilim
 dungmidilim	4	VERB	dumilim
 dudugo	4	VERB	dumugo
@@ -46881,25 +46881,25 @@ pinapagkaitan	4	VERB	pagkaitan
 papagkaitan	4	VERB	pagkaitan
 pinagkakaitan	4	VERB	pagkaitan
 pinapagtawanan	4	VERB	tumawa
-ipagtawa	4	VERB	tumawa
-ipinapagtawa	4	VERB	tumawa
+ipagtawa	4	VERB	pagtawanan
+ipinapagtawa	4	VERB	pagtawanan
 ipagpatawa	4	VERB	tumawa
 ipinagpapatawa	4	VERB	tumawa
 ipinapagpatawa	4	VERB	tumawa
 ikapagpatawa	4	VERB	tumawa
 ikinapagpapatawa	4	VERB	tumawa
 ikinakapagpatawa	4	VERB	tumawa
-mapagtawanan	4	VERB	tumawa
-napagtatawanan	4	VERB	tumawa
+mapagtawanan	4	VERB	pagtawanan
+napagtatawanan	4	VERB	pagtawanan
 napapagtawanan	4	VERB	tumawa
-maipagtawa	4	VERB	tumawa
-naipagtatawa	4	VERB	tumawa
-naipapagtawa	4	VERB	tumawa
-naiipagtawa	4	VERB	tumawa
-maikapagtawa	4	VERB	tumawa
-naikapagtatawa	4	VERB	tumawa
-naikapapagtawa	4	VERB	tumawa
-naiikapagtawa	4	VERB	tumawa
+maipagtawa	4	VERB	pagtawanan
+naipagtatawa	4	VERB	pagtawanan
+naipapagtawa	4	VERB	pagtawanan
+naiipagtawa	4	VERB	pagtawanan
+maikapagtawa	4	VERB	pagtawanan
+naikapagtatawa	4	VERB	pagtawanan
+naikapapagtawa	4	VERB	pagtawanan
+naiikapagtawa	4	VERB	pagtawanan
 mapagtawaan	4	VERB	tumawa
 napagtatawaan	4	VERB	tumawa
 napapagtawaan	4	VERB	tumawa
@@ -46917,7 +46917,7 @@ napapagpatawanan	4	VERB	tumawa
 mapapagtawanan	4	VERB	tumawa
 napapapagtawanan	4	VERB	tumawa
 makipagtawa	4	VERB	tumawa
-nakikipagtawa	4	VERB	tumawa
+nakikipagtawa	4	VERB	pagtawanan
 makitawa	4	VERB	tumawa
 nakikitawa	4	VERB	tumawa
 makipagpatawa	4	VERB	tumawa
@@ -48455,7 +48455,7 @@ nag-imprenta	3	VERB	mag-imprenta
 nag-iimprenta	3	VERB	mag-imprenta
 mag-iimprenta	3	VERB	mag-imprenta
 nag-opera	3	VERB	mag-opera
-nag-oopera	3	VERB	mag-opera
+nag-oopera	3	VERB	magpaopera
 mag-oopera	3	VERB	mag-opera
 nagbabati	3	VERB	magbati
 nagbilad	3	VERB	magbilad
@@ -49954,7 +49954,7 @@ magdawit	2	VERB
 apelado	2	NOUN,OTHER
 lamang-kati	2	NOUN,OTHER
 barkilyos	2	NOUN,OTHER
-lusob	2	NOUN,OTHER
+lusob	2	NOUN,OTHER	lusubin
 wakwak	2	NOUN,ADJECTIVE
 linok	2	NOUN,OTHER
 suob	2	NOUN,OTHER
@@ -49965,7 +49965,7 @@ meyk-ap	2	NOUN,OTHER
 teruko	2	PROPER_NOUN
 tumuldok	2	VERB
 villamin	2	PROPER_NOUN
-tarangka	2	NOUN,OTHER
+tarangka	2	NOUN,OTHER	tarangkahan
 insulado	2	ADJECTIVE
 sakang	2	NOUN,ADJECTIVE
 diyadema	2	NOUN,OTHER
@@ -50002,7 +50002,7 @@ sikdo	2	NOUN,OTHER
 nanlilimahid	2	VERB,ADJECTIVE
 panaog	2	NOUN,OTHER
 hitso	2	NOUN,OTHER
-hinagkan	2	VERB
+hinagkan	2	VERB	hagkan
 panulukang-bato	2	NOUN,OTHER
 pangko	2	NOUN,ADJECTIVE
 lugami	2	NOUN,ADJECTIVE
@@ -50057,7 +50057,7 @@ taob	2	NOUN,ADJECTIVE
 lagumba	2	NOUN,OTHER
 lagunlong	2	NOUN,OTHER
 eskandaloso	2	ADJECTIVE
-umiintindi	2	VERB
+umiintindi	2	VERB	intindihin
 paturuan	2	NOUN,VERB
 lawin-lawinan	2	NOUN,OTHER
 wisik	2	NOUN,OTHER
@@ -50202,7 +50202,7 @@ arcega	2	PROPER_NOUN
 bulwak	2	NOUN,OTHER
 kalambre	2	NOUN,OTHER
 tsaleko	2	NOUN,OTHER
-langoy	2	NOUN,OTHER
+langoy	2	NOUN,OTHER	lumangoy
 utilitaryo	2	NOUN,ADJECTIVE
 lalad	2	ADJECTIVE
 ibutod	2	NOUN,OTHER
@@ -50268,7 +50268,7 @@ bater	2	NOUN,OTHER
 palaaway	2	ADJECTIVE
 hibaybay	2	NOUN,OTHER
 pahiramin	2	VERB
-protekta	2	NOUN,OTHER
+protekta	2	NOUN,OTHER	protektahan
 andador	2	NOUN,OTHER
 adhesibo	2	ADJECTIVE
 tsonggo	2	NOUN,OTHER
@@ -50281,7 +50281,7 @@ praksis	2	NOUN,OTHER
 malumay	2	ADJECTIVE
 aanim	2	ADJECTIVE
 dambong	2	NOUN,ADJECTIVE
-hambing	2	NOUN,OTHER
+hambing	2	NOUN,OTHER	ihambing
 anod	2	NOUN,OTHER
 awtonomus	2	ADJECTIVE
 di-patas	2	ADJECTIVE
@@ -50366,7 +50366,7 @@ paletada	2	NOUN,OTHER
 tangis	2	NOUN,OTHER	tumangis
 pinapawisan	2	VERB	pawisan
 maggagatas	2	NOUN,OTHER
-nagbabaon	2	VERB
+nagbabaon	2	VERB	magbaon
 amistoso	2	ADJECTIVE
 kumpuni	2	NOUN,OTHER
 rekargo	2	NOUN,OTHER
@@ -50970,7 +50970,7 @@ sipay	1	NOUN,OTHER
 siao	1	PROPER_NOUN
 suhi	1	NOUN,ADJECTIVE
 villarino	1	PROPER_NOUN
-tuligsa	1	NOUN,OTHER
+tuligsa	1	NOUN,OTHER	tuligsain
 alpahol	1	NOUN,OTHER
 gumban	1	NOUN,OTHER
 mausig	1	PROPER_NOUN
@@ -51091,7 +51091,7 @@ masigalot	1	ADJECTIVE
 pamilyaridad	1	NOUN,OTHER
 tatal	1	NOUN,OTHER
 mulala	1	NOUN,ADJECTIVE
-hagis	1	NOUN,OTHER
+hagis	1	NOUN,OTHER	ihagis
 hara-kiri	1	NOUN,OTHER
 kabiling	1	PROPER_NOUN
 likhang-kamay	1	NOUN,OTHER
@@ -51450,7 +51450,7 @@ lumanlan	1	PROPER_NOUN
 lumanog	1	PROPER_NOUN
 lumanta	1	VERB
 mababangloob	1	PROPER_NOUN
-mabilangan	1	VERB,PROPER_NOUN	magbilang
+mabilangan	1	VERB,PROPER_NOUN	bilangin
 macalalad	1	PROPER_NOUN
 macalincag	1	PROPER_NOUN
 macalindong	1	PROPER_NOUN
@@ -52072,7 +52072,7 @@ mahumaling	1	VERB
 aneksiyon	1	NOUN,OTHER
 suwelduhan	1	NOUN,VERB
 sanib-puwersa	1	ADJECTIVE
-himpil	1	NOUN,OTHER
+himpil	1	NOUN,OTHER	himpilan
 pagsuyuin	1	PROPER_NOUN
 bungot	1	NOUN,OTHER
 byolohiya	1	NOUN,OTHER
@@ -52163,7 +52163,7 @@ agamahan	1	NOUN,OTHER
 inaamyendahan	1	VERB
 mandanas	1	PROPER_NOUN
 malahukuman	1	ADJECTIVE
-panatili	1	NOUN,OTHER
+panatili	1	NOUN,OTHER	magpanatili
 zavalla	1	PROPER_NOUN
 basang-basa	1	ADJECTIVE
 multuhin	1	VERB
@@ -52173,7 +52173,7 @@ adwanero	1	NOUN,OTHER
 magtanan	1	VERB
 makulog	1	ADJECTIVE
 laguyo	1	NOUN,OTHER
-pag-awayan	1	VERB	mag-away
+pag-awayan	1	VERB
 ikuha	1	VERB	kumuha
 magsibak	1	VERB
 mag-aararo	1	NOUN,VERB	mag-araro
@@ -52818,7 +52818,7 @@ ipinapagpakuha	1	VERB	kumuha
 ikapagpakuha	1	VERB	kumuha
 ikinapagpapakuha	1	VERB	kumuha
 ikinakapagpakuha	1	VERB	kumuha
-nakukunan	1	VERB	kumuha
+nakukunan	1	VERB	ipakuha
 maikuha	1	VERB	kumuha
 naikukuha	1	VERB	kumuha
 maikakuha	1	VERB	kumuha
@@ -53966,7 +53966,7 @@ nanloob	1	VERB	manloob
 nanloloob	1	VERB	manloob
 manloloob	1	VERB	manloob
 nanuhol	1	VERB	manuhol
-nanunuhol	1	VERB	manuhol
+nanunuhol	1	VERB	suhulan
 manunuhol	1	VERB	manuhol
 nanulat	1	VERB	manulat
 nanunulat	1	VERB	manulat
@@ -54115,7 +54115,7 @@ paaasahin	1	VERB	paasahin
 pinapaasa	1	VERB	paasa
 pinadadalhan	1	VERB	padalhan
 pinag-awayan	1	VERB	mag-away
-papag-away	1	VERB	mag-away
+papag-away	1	VERB	pag-awayan
 pinapagbasehan	1	VERB	pagbasehan
 pinagkakaisahan	1	VERB	pagkaisahan
 pagkakaisahan	1	VERB	pagkaisahan

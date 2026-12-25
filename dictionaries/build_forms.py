@@ -80,8 +80,10 @@ class Compounds:
         self.rules = rules
         self.dictionary = dictionary
         self.heads = defaultdict(list)
+        # Only German writes its nouns with a capital.
+        self.small = rules.get("small", False)
         for lemma, pos, features, cells in paradigms:
-            if pos == rules["pos"] and lemma[0].isupper():
+            if pos == rules["pos"] and lemma[0].isupper() != self.small:
                 for surface in cells:
                     self.heads[surface.lower()].append((lemma, features, cells))
 
@@ -116,7 +118,7 @@ class Compounds:
         hyphen = first.endswith("-")
 
         def join(surface):
-            return first + (surface if hyphen else surface[0].lower() + surface[1:])
+            return first + (surface if hyphen or self.small else surface[0].lower() + surface[1:])
 
         return (join(lemma), self.rules["pos"], bundle(set(filter(None, features.split(";"))) | {"*COMP"}),
                 {join(surface): bundles for surface, bundles in cells.items()})
@@ -128,8 +130,9 @@ def add_compounds(paradigms, dictionary, config):
     explained = {surface.lower() for p in paradigms for surface in p[3]}
     compounds = Compounds(paradigms, dictionary, config["compounds"])
     added = {}
+    small = config["compounds"].get("small", False)
     for word, tags in dictionary.tags.items():
-        if "NOUN" in tags and "PROPER_NOUN" not in tags and word.lower() not in explained and word[0].isupper():
+        if ("NOUN" in tags or small and tags == {"OTHER"}) and "PROPER_NOUN" not in tags and word.lower() not in explained and word[0].isupper() != small:
             paradigm = compounds.paradigm(word)
             # "Wissenschafts" is a fragment of a word that is well known, not a genitive of "Wissen" + "Schaft".
             if paradigm and paradigm[0].lower() not in explained:
@@ -299,7 +302,7 @@ def check_compounds(paradigms, dictionary, config):
             verdict = "not split"
         elif built[0] != lemma:
             verdict = "wrong lemma"
-        elif set(built[2].split(";")) - {"*COMP"} != set(features.split(";")):
+        elif set(built[2].split(";")) - {"*COMP", ""} != set(features.split(";")) - {""}:
             verdict = "other gender"
         else:
             functions = defaultdict(set)

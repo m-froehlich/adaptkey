@@ -10,5 +10,14 @@
     "script": "^[A-Za-zÀ-ɏḀ-ỿʻʼ'’-]+$",
     "calibrate": {
         "wordfreq": null
+    },
+    "compounds": {
+        "pos": "N",
+        "joints": [
+            ""
+        ],
+        "min_first": 3,
+        "min_head": 4,
+        "small": true
     }
 }

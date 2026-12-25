@@ -63,6 +63,17 @@ Additional sources of the **other** dictionaries (D-688):
   English edition's file of the language. Croatian, Bosnian and Serbian share the Serbo-Croatian one.
 - **Frequencies and everyday words**: wordfreq 3.1.1, see above, CC BY-SA 4.0. Not for Azerbaijani, Estonian, Swahili and Uzbek, which it
   does not have.
+- **More word families** (`forms.tsv`, read by `dictionaries/more_sources.py`):
+  - Croatian and Bosnian: **Inflectional lexicon hrLex 1.3**, Serbian: **Inflectional lexicon srLex 1.3** (put into Cyrillic), by Nikola Ljubešić,
+    CLARIN.SI, http://hdl.handle.net/11356/1232 and http://hdl.handle.net/11356/1233. Licence: CC BY-SA 4.0.
+  - Latvian: **Tēzaurs.lv 2026 (Summer Edition)**, © Artificial Intelligence Laboratory, IMCS, University of Latvia, 2009–2026,
+    http://hdl.handle.net/20.500.12574/160. Licence: CC BY-SA 4.0.
+  - Estonian, Slovak, Serbian, Indonesian and Malay: **Wikidata lexemes**, https://www.wikidata.org/wiki/Wikidata:Lexicographical_data,
+    dump of 2026-12-23. Licence: CC0 1.0.
+  - Slovak and Lithuanian: the training parts of the **Universal Dependencies** treebanks Slovak SNK and Lithuanian ALKSNIS,
+    https://universaldependencies.org/treebanks/sk_snk and https://universaldependencies.org/treebanks/lt_alksnis. Licence: CC BY-SA 4.0.
+  - Malay and Indonesian: **MALINDO Morph** by Hiroki Nomoto, Hannah Choi, David Moeljadi and Francis Bond (LREC 2018),
+    https://github.com/matbahasa/MALINDO_Morph. Licence: CC BY 4.0. Changed: only its printed-dictionary words and their regular forms are used.
 
 The extraction scripts (`dictionaries/<code>/extract_wiki_dump.py`, `extract_wiktionary.py`,
 `merge_dict.py`, `merge_wiktionary.py`) are kept in this repository, one set per language, rather than as

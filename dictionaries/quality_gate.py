@@ -206,7 +206,7 @@ def forms_checks(dict_path, rows, forms_path=None):
         forms = word_forms.read(forms_path)
     except ValueError as error:
         return 0, str(error), [], []
-    known = set(extract_forms.ORDER) | set(extract_forms.TAG_MARKS.values()) | {"PLONLY", "*COMP"}
+    known = set(extract_forms.ORDER) | set(extract_forms.TAG_MARKS.values()) | extract_forms.MORE_FEATURES | {"PLONLY", "*COMP"}
     config_path = os.path.join(folder, "forms_config.json")
     if os.path.exists(config_path):
         config = extract_forms.load_config(folder)
@@ -290,7 +290,8 @@ def main(path, capitalises_nouns=False, lang_en=False):
     artefacts = [r for r in rows if lang_en and r[0] in KNOWN_ARTEFACTS]
 
     # D-581 base checks (language-neutral)
-    markup_artefacts = [r for r in rows if r[0] in MARKUP_ARTEFACTS]
+    # A form of a word is no artefact: Latvian "deg" (burns) belongs to "degt".
+    markup_artefacts = [r for r in rows if r[0] in MARKUP_ARTEFACTS and not r[3]]
     nontypable = [r for r in rows
                   if " " in r[0] or "(" in r[0] or ")" in r[0] or "\u00a0" in r[0]]
     # D-581 capitalisation-language checks (--capitalises-nouns)
