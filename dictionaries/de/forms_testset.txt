@@ -350,6 +350,10 @@ Q dem|DET|NOM;MASC;SG|der
 Q der|DET|DAT;MASC;SG|dem
 Q der|DET|GEN;NEUT;SG|des
 Q der|DET|DAT;PL|den
+Q am|DET|DAT;MASC;SG|am
+Q im|DET|DAT;NEUT;SG|im
+Q zur|DET|DAT;FEM;SG|zur
+Q ins|DET|ACC;NEUT;SG|ins
 Q ein|DET|DAT;FEM;SG|einer
 Q ein|DET|ACC;MASC;SG|einen
 Q mein|PRO|DAT;MASC;SG;ATTR|meinem

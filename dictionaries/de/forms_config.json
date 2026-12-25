@@ -133,6 +133,10 @@
             "derselbe": "GOV.WEAK",
             "derjenige": "GOV.WEAK",
             "aller": "GOV.WEAK",
+            "manch": "GOV.WEAK",
+            "solch": "GOV.WEAK",
+            "mehrere": "GOV.STR",
+            "irgendein": "GOV.MIX",
             "kein": "GOV.MIX",
             "mein": "GOV.MIX",
             "dein": "GOV.MIX",
@@ -140,6 +144,13 @@
             "ihr": "GOV.MIX",
             "unser": "GOV.MIX",
             "euer": "GOV.MIX"
+        },
+        "NUM": {
+            "beide": "GOV.WEAK",
+            "einige": "GOV.STR"
+        },
+        "ADJ": {
+            "sämtlich": "GOV.WEAK"
         }
     },
     "rules": {

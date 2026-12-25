@@ -554,6 +554,16 @@ Swahili, Tagalog and Bosnian. German reached 98 % for all three without a change
 **Known limits of the second round:** Estonian compounds are derived (95 % right on compounds the source knows). Tagalog has functions only where the
 table names them. Uzbek and Azerbaijani adjectives have no entry, since they do not inflect. Nobody who speaks these languages has checked them.
 
+**User decision, 2026-12-25:** the user speaks none of these languages and cannot test them. A check by speakers is therefore no condition for
+publishing; the measurements above and the app tests have to suffice, and corrections come from users afterwards.
+
+**German determiners, 2026-12-25** (requested by the LLM work): "am, im, zum, zur, vom, beim, ins, ans, aufs, fürs, durchs, übers, ums, unterm, vorm" are
+word families of their own (`DET`, `DEF;ART;GOV.WEAK`) with the case and gender they contain. `GOV.WEAK` also for "manch", "solch", "beide", "sämtlich";
+`GOV.MIX` for "irgendein"; the new `GOV.STR` for "einige", "mehrere" ("einige alte Häuser"). "viel" and "wenig" get none: they are inflected
+like adjectives and leave the ending to what stands before them ("viele alte", "die vielen alten"). The mark is one per word family, so it does not
+show that uninflected "manch" and "solch" ask for a strong adjective, that usage varies after "manche", and that "einigem" often takes a weak one.
+Test pack 70.
+
 ### M7 — bundling and publication
 - Build the packs with `build_pack.py <code> <version>`. English comes with the app: raise `BUNDLED_DICTIONARY_VERSION`.
 - Merge the branch `dictionary-languages`. Then ledger, catalogue (version, quality, core-missing set, data level), `CREDITS.md`, zips. Checksums too if
