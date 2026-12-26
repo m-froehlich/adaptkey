@@ -164,3 +164,11 @@ user decided. Started on 2026-12-25 with the German rounds of D-688 (Dictionary 
   - News texts in Tagalog are full of English. Words from them count only if they are more common in Tagalog than in English.
   - Python and Kotlin make two characters of "İ" in lower case. Use `word_forms.lower` and, in the app, `formKey`.
 - **Open:** as before, a check by native speakers.
+
+### 2026-12-26 — Do the other languages have the German gap? (D-696)
+- **Tool:** `gap_check.py <code> <dumps folder>` lists common missing words and whether a source knows them. It changes nothing. The table with a
+  recommendation per language is in `doc/analysis/dictionary-gaps-languages.md`.
+- **Result:** English has the same gap ("tonight", "oops"). Ukrainian lacks a fifth of its common words with "є". Lithuanian, Slovak, Tagalog, Danish and
+  Norwegian lack words because their sources do. Uninflected words are no general problem.
+- **Lesson:** count missing words per letter of the alphabet. That is how the fault with "є" showed, which no other check had found.
+- **Open:** the user's approval. No dictionary but the German one was changed.
