@@ -3,7 +3,7 @@
 **Status: OPEN, D-695 (LLM Choice for Glide). Stage 1 (glide) is implemented in version 1.6.7; feedback comes from the community. Stage
 2 (a brake for autocorrect) is implemented in 1.6.8, device test passed on 2026-12-26. Both work in further languages since 1.6.10 (D-697, §7).
 Stage 3 (equally close corrections), swapped letters (§6) and the case of nouns in five Slavic languages (§7.3) are implemented in 1.6.12
-(D-698); their device test is open.** This is the plan announced under M6 of `llm-integration.md`, which owns the
+(D-698); device test passed on 2026-12-26, except for the Slavic languages, which the user does not speak.** This is the plan announced under M6 of `llm-integration.md`, which owns the
 model, the queue, the time limits and the LLM switch.
 
 ## 1. Idea
@@ -102,7 +102,7 @@ candidates for the dictionary.
 
 ## 5. Stage 3: the choice between equally close corrections
 
-**Implemented (2026-12-26, version 1.6.12, D-698); device test open.** If several words are exactly as close to the typed one, only the
+**Implemented (2026-12-26, version 1.6.12, D-698); device test passed on 2026-12-26.** If several words are exactly as close to the typed one, only the
 frequency decided. Now the question of the brake contains up to two of the others, and the model may prefer one of them with a lead of 4.
 The brake decides first, with the same words as before, so it keeps and corrects exactly what it did. Only the target can change.
 
@@ -118,7 +118,7 @@ brake (Tagalog). The samples outside German are small.
 
 ## 6. Swapped letters, without the LLM
 
-**Implemented (2026-12-26, version 1.6.12, D-698); device test open.** "nahc" became "nahm" instead of "nach", because a swap counted as two
+**Implemented (2026-12-26, version 1.6.12, D-698); device test passed on 2026-12-26.** "nahc" became "nahm" instead of "nach", because a swap counted as two
 wrong letters. It now costs as much as one missing letter. Swapped first letters need an additional look into the dictionary, since the
 search starts from the first letter.
 
@@ -221,7 +221,7 @@ the cases. Letters typed until the right word is among the first four chips:
 | one form, as in German | 4.17 | 3.93 | 4.36 | 4.86 | 4.49 | 4.38 | 4.66 | 3.72 |
 | right form first, the others behind it | 3.69 | 3.63 | 3.37 | 3.74 | 3.76 | 3.29 | 3.74 | 3.23 |
 
-**The last row is implemented for five languages (2026-12-26, version 1.6.12, D-698); device test open.** Changes against the measurement
+**The last row is implemented for five languages (2026-12-26, version 1.6.12, D-698); not tried on the phone in these languages.** Changes against the measurement
 above: two probe words instead of four, because the question would take too long otherwise (on the desktop 1.4 to 1.8 times the German one);
 only while typing, not for predictions; and only with a lead of 2 over the offered form. Checked with 360 new nouns per language:
 
