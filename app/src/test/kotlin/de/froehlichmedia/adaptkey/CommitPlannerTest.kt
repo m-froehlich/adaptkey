@@ -43,10 +43,14 @@ class CommitPlannerTest {
         ambiguous: Set<Int> = emptySet(),
         contextSuppresses: Boolean = false,
         provider: DictionarySuggestionProvider = germanProvider,
-        stores: Map<Language, DictionaryStore> = this.stores
+        stores: Map<Language, DictionaryStore> = this.stores,
+        textBefore: String = "",
+        taps: Map<String, Double> = emptyMap(),
+        tokenLanguage: Language = Language.GERMAN
     ) = PipelineSnapshot(
-        Language.GERMAN, Language.GERMAN, contextSuppresses, provider, german, repair, providers, stores,
-        previousWord, null, autocorrectEnabled, autoSplitMode, autoCapitalisation = true, spaceAmbiguousIndices = ambiguous
+        tokenLanguage, Language.GERMAN, contextSuppresses, provider, german, repair, providers, stores,
+        previousWord, null, autocorrectEnabled, autoSplitMode, autoCapitalisation = true, spaceAmbiguousIndices = ambiguous,
+        tapAlternatives = taps, textBefore = textBefore
     )
     
     /** The synchronous chain's steps, in finalizeAndCommit's order, without the raw-coordinate fallback. */
@@ -112,6 +116,45 @@ class CommitPlannerTest {
         // Blacklisted in the token language's own store: the shield is waived (D-164).
         german.blacklist("word", BlacklistCategory.BUNDLED)
         assertFalse(CommitPlanner.plan(snapshot, "word", clock)!!.knownElsewhere)
+    }
+    
+    /** Plans [typed] with "bitte" and "das" as frequent German words and "bite", "day", "good" and "nice" as English ones. */
+    private fun nearMissPlan(typed: String, textBefore: String = "", taps: Map<String, Double> = emptyMap(), snapshot: PipelineSnapshot = snapshot(textBefore = textBefore, taps = taps)): CommitPlan {
+        listOf("bitte" to 15_000L, "das" to 250_000L, "ich" to 300_000L, "nice" to 2500L).forEach { (word, frequency) -> german.putWord(WordEntry(word, frequency)) }
+        listOf("bite" to 450L, "day" to 11_920L, "good" to 9000L, "nice" to 900L).forEach { (word, frequency) -> english.putWord(WordEntry(word, frequency)) }
+        return CommitPlanner.plan(snapshot, typed, clock)!!
+    }
+    
+    @Test
+    fun `D-687 - a foreign word one slip away from a common one is corrected and still known as foreign`() {
+        val plan = nearMissPlan("bite")
+        assertEquals(listOf("bitte", "bitte"), listOf(plan.bestCorrection?.word, plan.expectedCorrected))
+        assertTrue(plan.knownElsewhere, "learning asks this question")
+        assertFalse(plan.splitComputed)
+    }
+    
+    @Test
+    fun `D-687 - a neighbouring key is corrected with evidence from the tap only`() {
+        assertNull(nearMissPlan("day").bestCorrection)
+        assertEquals("das", nearMissPlan("day", taps = mapOf("das" to -0.5)).bestCorrection?.word)
+    }
+    
+    @Test
+    fun `D-687 - the last telling word of the sentence protects a foreign word`() {
+        assertNull(nearMissPlan("bite", "ich good ").bestCorrection)
+        assertNull(nearMissPlan("bite", "ich good nice ").bestCorrection, "both languages know nice")
+        assertEquals("bitte", nearMissPlan("bite", "good ich ").bestCorrection?.word)
+        assertEquals("bitte", nearMissPlan("bite", "good. ").bestCorrection?.word)
+    }
+    
+    @Test
+    fun `D-687 - nothing is decided where nothing may be corrected`() {
+        assertNull(nearMissPlan("BITE").nearMiss)
+        assertNull(nearMissPlan("bite", snapshot = snapshot(autocorrectEnabled = false)).nearMiss)
+        assertNull(nearMissPlan("bite", snapshot = snapshot(contextSuppresses = true)).nearMiss)
+        assertNull(nearMissPlan("bite", snapshot = snapshot(tokenLanguage = Language.ENGLISH)).nearMiss)
+        german.putWord(WordEntry("bite", 1L))
+        assertNull(nearMissPlan("bite").nearMiss, "a word German knows itself")
     }
     
     @Test

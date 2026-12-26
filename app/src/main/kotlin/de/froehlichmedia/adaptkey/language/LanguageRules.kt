@@ -174,6 +174,20 @@ interface LanguageRules {
      * @return true where the measurement found more right corrections and hardly any wrong ones
      */
     fun llmChoosesCorrection(): Boolean = false
+    
+    /**
+     * D-687: whether a foreign word one slip away from a common word of this language may be corrected, see
+     * [de.froehlichmedia.adaptkey.suggestion.ForeignNearMiss].
+     *
+     * @return true where the word pairs have been reviewed
+     */
+    fun correctsForeignNearMisses(): Boolean = false
+    
+    /**
+     * @return D-687: words that were on [bundledConfusablesBlacklist] in earlier versions and have to disappear from existing
+     *         installations
+     */
+    fun retiredConfusablesBlacklist(): Set<String> = emptySet()
 }
 
 /** D-410: the default - no language-specific grammar/orthography rule applies. */

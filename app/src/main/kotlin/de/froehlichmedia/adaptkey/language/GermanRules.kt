@@ -59,6 +59,10 @@ object GermanRules : LanguageRules {
     
     override fun llmChoosesCorrection(): Boolean = true
     
+    override fun correctsForeignNearMisses(): Boolean = true
+    
+    override fun retiredConfusablesBlacklist(): Set<String> = setOf("due")
+    
     /**
      * D-503-followup: German's function words after which D-503's n-gram pinning is switched off
      * entirely - see [LanguageRules.pinnedContinuationStopwords] for the mechanism and the rationale.
@@ -228,7 +232,9 @@ object GermanRules : LanguageRules {
     // genuine German words whose casing-repair renames (Alte, Maa, Beste - real substantivized nouns) made
     // them cost-1 silent-pair neighbours of other real words; the pairs are legit-word-vs-legit-word, so the
     // curated waiver is the correct tool (the D-586/D-587 precedent), not a data change.
+    // D-687 removed "due": it is a near miss of "die" like many others now. "sue" stays, because German knows "Sue" too, and
+    // giving up the protection of words both languages know would rewrite "vpn" to "von" and "kit" to "mit".
     private val BUNDLED_CONFUSABLES_BLACKLIST = setOf(
-        "due", "sue", "ddr", "aks", "alge", "maa", "beete"
+        "sue", "ddr", "aks", "alge", "maa", "beete"
     )
 }

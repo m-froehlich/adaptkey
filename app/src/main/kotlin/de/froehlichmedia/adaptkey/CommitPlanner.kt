@@ -8,8 +8,10 @@ import de.froehlichmedia.adaptkey.dictionary.CorrectionConfidence
 import de.froehlichmedia.adaptkey.dictionary.DictionaryStore
 import de.froehlichmedia.adaptkey.dictionary.SplitResult
 import de.froehlichmedia.adaptkey.dictionary.TokenRepair
+import de.froehlichmedia.adaptkey.language.DiacriticFoldingRegistry
 import de.froehlichmedia.adaptkey.language.Language
 import de.froehlichmedia.adaptkey.suggestion.Correction
+import de.froehlichmedia.adaptkey.suggestion.ForeignNearMiss
 import de.froehlichmedia.adaptkey.suggestion.SuggestionProvider
 
 /**
@@ -33,6 +35,9 @@ import de.froehlichmedia.adaptkey.suggestion.SuggestionProvider
  * @property bundledOnly D-669: whether the focused field is incognito-effective - the provider answers
  *        come from the bundled data only (captured per token, so the background passes and the commit
  *        plan see the same mode the snapshot was taken under)
+ * @property tapAlternatives D-687: the token with one letter replaced by that of the next-best key for its tap, in lower case, and
+ *           the gap between the two keys (see [de.froehlichmedia.adaptkey.suggestion.RawCoordinateCorrection.Respelling])
+ * @property textBefore D-687: the text before the token
  */
 internal class PipelineSnapshot(
     val tokenLanguage: Language,
@@ -49,7 +54,9 @@ internal class PipelineSnapshot(
     val autoSplitMode: AutoSplitMode,
     val autoCapitalisation: Boolean,
     val spaceAmbiguousIndices: Set<Int>,
-    val bundledOnly: Boolean = false
+    val bundledOnly: Boolean = false,
+    val tapAlternatives: Map<String, Double> = emptyMap(),
+    val textBefore: String = ""
 ) {
 
     /**
@@ -117,6 +124,7 @@ internal class PipelineIdentity(private vararg val parts: Any) {
  * recomputed for its word.
  *
  * @property generation the summed store write generation the plan was computed against
+ * @property nearMiss D-687: the decision about a word another language knows; if it is to be corrected, [bestCorrection] does so
  * @property split the confidence-cleared split, computed only when [splitComputed]
  * @property expectedCorrected the word the chain commits unless the raw-coordinate fallback fires
  * @property tier1KnewExpected whether the provider knew [expectedCorrected] before this commit
@@ -129,6 +137,7 @@ internal class CommitPlan(
     val key: CommitPlanKey,
     val generation: Long,
     val knownElsewhere: Boolean,
+    val nearMiss: ForeignNearMiss.Result?,
     val diacriticWord: String?,
     val bestCorrection: Correction?,
     val splitComputed: Boolean,
@@ -209,6 +218,61 @@ internal object CommitPlanner {
         }
     }
 
+    /**
+     * D-687: the decision about [typed], a word another language knows ([knownElsewhere]).
+     *
+     * @param snapshot the token's pipeline
+     * @param typed the word as typed
+     *
+     * @return null if it is not one slip away from a common word, or if nothing may be corrected here
+     */
+    fun nearMiss(snapshot: PipelineSnapshot, typed: String): ForeignNearMiss.Result? {
+        if (!snapshot.autocorrectEnabled || snapshot.contextSuppressesAutocorrect || snapshot.tokenLanguage != snapshot.activeLanguage) {
+            return null
+        }
+        val targets = snapshot.provider.foreignNearMisses(typed, snapshot.bundledOnly)
+        if (targets.isEmpty()) {
+            return null
+        }
+        val folding = DiacriticFoldingRegistry.foldingFor(snapshot.activeLanguage)
+        val taps = snapshot.tapAlternatives.mapKeys { folding.fold(it.key) }
+        val others = snapshot.providers.filterKeys { it != snapshot.activeLanguage }.values
+        return ForeignNearMiss.judge(
+            others.filter { it.isKnownWord(typed) }.maxOfOrNull { it.frequencyOf(typed) } ?: 0L,
+            targets,
+            tapGapOf = { taps[folding.fold(it.word.lowercase())] },
+            isForeignContext = { isForeignContext(snapshot.textBefore, snapshot.provider, others) }
+        )
+    }
+    
+    /**
+     * D-687 §3.3: whether the last telling word of the unfinished sentence belongs to another language only. A word both languages
+     * know, or neither, says nothing.
+     */
+    private fun isForeignContext(textBefore: String, active: SuggestionProvider, others: Collection<SuggestionProvider>): Boolean {
+        val sentence = textBefore.substring(textBefore.indexOfLast { it in SENTENCE_ENDS } + 1)
+        for (word in WORD.findAll(sentence).map { it.value }.toList().takeLast(MAX_CONTEXT_WORDS).asReversed()) {
+            val isActive = active.isKnownWord(word)
+            val isForeign = others.any { it.isKnownWord(word) && it.frequencyOf(word) >= CorrectionConfidence.VETO_FOREIGN_FREQUENCY }
+            if (isActive != isForeign) {
+                return isForeign
+            }
+        }
+        return false
+    }
+    
+    /** @return what the mini-LLM may be asked about [nearMiss], a correction or only an offer; null if the word is protected */
+    fun nearMissCandidate(nearMiss: ForeignNearMiss.Result?): Correction? {
+        return nearMiss?.takeIf { it.verdict != ForeignNearMiss.Verdict.PROTECT }?.let { Correction(it.target.word, highConfidence = true, nearMiss = it) }
+    }
+    
+    /** @return the correction [nearMiss] demands, or null if the word stays for now */
+    fun nearMissCorrection(nearMiss: ForeignNearMiss.Result?): Correction? = nearMissCandidate(nearMiss)?.takeUnless { it.isOffer }
+    
+    private const val SENTENCE_ENDS = ".!?\n"
+    private const val MAX_CONTEXT_WORDS = 4
+    private val WORD = Regex("[\\p{L}'’]+")
+    
     /** D-404/D-473/D-352: a split is only tried once every safer correction found nothing. */
     fun splitAllowed(
         diacriticWord: String?,
@@ -277,7 +341,8 @@ internal object CommitPlanner {
             return null
         }
         val bestStartedAt = clock()
-        val bestCorrection = bestCorrection(
+        val nearMiss = if (knownElsewhere && diacriticWord == null) nearMiss(snapshot, typed) else null
+        val bestCorrection = nearMissCorrection(nearMiss) ?: bestCorrection(
             typed, previous, snapshot.provider, diacriticWord, suppress, isCancelled, snapshot.bundledOnly
         )
         val bestCorrectionMs = clock() - bestStartedAt
@@ -301,7 +366,7 @@ internal object CommitPlanner {
             return null
         }
         return CommitPlan(
-            snapshot.planKey(typed, revertConfirmed = false), generation, knownElsewhere, diacriticWord, bestCorrection,
+            snapshot.planKey(typed, revertConfirmed = false), generation, knownElsewhere, nearMiss, diacriticWord, bestCorrection,
             splitComputed, split, expected, tier1Knew, competitorComputed, competitor,
             bestCorrectionMs, clock() - startedAt, startedAt
         )

@@ -193,6 +193,7 @@ import de.froehlichmedia.adaptkey.suggestion.LearnedCasingConfirmationRequest
 import de.froehlichmedia.adaptkey.suggestion.LearnedCasingConfirmationResult
 import de.froehlichmedia.adaptkey.suggestion.ClipboardExtraction
 import de.froehlichmedia.adaptkey.suggestion.ClipboardPreview
+import de.froehlichmedia.adaptkey.suggestion.ForeignNearMiss
 import de.froehlichmedia.adaptkey.suggestion.KeyboardProximityRegistry
 import de.froehlichmedia.adaptkey.suggestion.MissedBackspaceRecovery
 import de.froehlichmedia.adaptkey.suggestion.PendingPreview
@@ -411,8 +412,12 @@ class AdaptKeyService : InputMethodService() {
     
     private val llmStatistics by lazy { LlmStatistics.of(this) }
     
-    /** D-695: a correction the mini-LLM is asked about. */
-    private data class BrakeQuestion(val text: String, val typed: String, val corrections: List<String>)
+    /**
+     * D-695: a correction the mini-LLM is asked about.
+     *
+     * @property isOffer D-687: the word stays without an answer, only the model can bring the correction about
+     */
+    private data class BrakeQuestion(val text: String, val typed: String, val corrections: List<String>, val isOffer: Boolean)
     
     /** The latest question; an older one still waiting is dropped. */
     @Volatile
@@ -1478,8 +1483,8 @@ class AdaptKeyService : InputMethodService() {
             return
         }
         val rules = LanguageRulesRegistry.rulesFor(activeLanguage)
-        val lead = rules.llmBrakeLead() ?: return
-        val question = BrakeQuestion(textBeforeToken() ?: return, typed, listOf(correction.word) + if (rules.llmChoosesCorrection()) correction.alternatives else emptyList())
+        val lead = correction.nearMiss?.let(AutocorrectBrake::leadFor) ?: rules.llmBrakeLead() ?: return
+        val question = BrakeQuestion(textBeforeToken() ?: return, typed, listOf(correction.word) + if (rules.llmChoosesCorrection()) correction.alternatives else emptyList(), correction.isOffer)
         if (question == brakeQuestion) {
             return
         }
@@ -1501,11 +1506,12 @@ class AdaptKeyService : InputMethodService() {
     
     private fun onBrakeAnswer(question: BrakeQuestion, result: String) {
         diag("AdaptKeySuggest") { "brake: ${question.typed} -> ${question.corrections} keeps=${result == question.typed} result=$result" }
-        if (result == question.corrections.first() || brakeQuestion !== question || composing.toString() != question.typed) {
+        val isDefault = result == if (question.isOffer) question.typed else question.corrections.first()
+        if (isDefault || brakeQuestion !== question || composing.toString() != question.typed) {
             return
         }
         brakeAnswer = question to result
-        val words = typedWords?.takeIf { it.input == question.typed && it.pending != null } ?: return
+        val words = typedWords?.takeIf { it.input == question.typed && (question.isOffer || it.pending != null) } ?: return
         // The bar no longer announces the correction, or another one. A capital letter that is due stays announced.
         words.pending = capitalisation.capitalise(result, contextFor(words.input)).takeIf { it != words.input }
         controller.update(words.input, fitCasus(casusWhileTyping(words.input), words.candidates, words.input) + words.extras, words.pending)
@@ -1515,12 +1521,15 @@ class AdaptKeyService : InputMethodService() {
     /** The correction the mini-LLM prefers for the word being typed (lower-cased) and the one it replaces, for the amber letters. */
     private fun chosenCorrection(): Map<String, String> {
         val (question, result) = brakeAnswer ?: return emptyMap()
-        return if (result == question.typed || question.typed != composing.toString()) emptyMap() else mapOf(result.lowercase() to question.corrections.first())
+        return if (result == question.typed || question.typed != composing.toString()) emptyMap() else mapOf(result.lowercase() to if (question.isOffer) question.typed else question.corrections.first())
     }
     
-    /** What the mini-LLM wants instead of this correction: the typed word or an equally close correction; null if it agrees or has not answered. */
+    /**
+     * What the mini-LLM wants instead of this correction: the typed word or an equally close correction; null if it agrees or has not
+     * answered. D-687: without a correction, the one it was offered and found clearly better.
+     */
     private fun llmInsteadOf(typed: String, correction: String?): String? =
-        brakeAnswer?.takeIf { (question, _) -> question.typed == typed && question.corrections.first() == correction }?.second
+        brakeAnswer?.takeIf { (question, _) -> question.typed == typed && correction == if (question.isOffer) null else question.corrections.first() }?.second
     
     /** The engine of the active dictionary. The returned function reads the dictionary and belongs in the background. */
     private fun casusEngine(): () -> CasusEngine? {
@@ -1923,6 +1932,12 @@ class AdaptKeyService : InputMethodService() {
             // original one regardless (blacklist()'s contract), so a reseed can never reset an entry's
             // age or origin.
             store.blacklist(word, BlacklistCategory.BUNDLED, BlacklistOrigin.BUNDLED_SEED, System.currentTimeMillis())
+        }
+        // D-687: an entry the user has made has another category and stays.
+        for (word in LanguageRulesRegistry.rulesFor(language).retiredConfusablesBlacklist()) {
+            if (store.blacklistCategory(word) == BlacklistCategory.BUNDLED) {
+                store.unblacklist(word)
+            }
         }
     }
     
@@ -7835,10 +7850,18 @@ class AdaptKeyService : InputMethodService() {
         // suppressAutocorrect, as the old highConfidenceWord alone was) - split is vetoed by diacriticWord
         // regardless, so computing this at all in that case was already pure waste.
         val bestCorrectionStartedAt = SystemClock.uptimeMillis()
+        // D-687: a word another language knows, but one slip away from a common one.
+        val nearMiss = if (plan != null) {
+            plan.nearMiss
+        } else if (knownElsewhere && diacriticWord == null && !revertConfirmed) {
+            CommitPlanner.nearMiss(commitSnapshot, typed)
+        } else {
+            null
+        }
         val bestCorrection = if (plan != null) {
             plan.bestCorrection
         } else {
-            CommitPlanner.bestCorrection(typed, previousWord, provider, diacriticWord, suppressAutocorrect, bundledOnly = incognitoEffective)
+            CommitPlanner.nearMissCorrection(nearMiss) ?: CommitPlanner.bestCorrection(typed, previousWord, provider, diacriticWord, suppressAutocorrect, bundledOnly = incognitoEffective)
         }
         val bestCorrectionMs = SystemClock.uptimeMillis() - bestCorrectionStartedAt
         val bgBestCorrectionMs = plan?.bestCorrectionMs ?: 0L
@@ -7855,7 +7878,7 @@ class AdaptKeyService : InputMethodService() {
         // as a last resort once a split had already had its own, unprotected chance to win) - see trySplit's
         // own gating comment right below for why.
         // D-695: the mini-LLM prefers the typed word. Then no other search may rewrite it either.
-        val preferred = llmInsteadOf(typed, bestCorrection?.word)
+        val preferred = if (bestCorrection == null && nearMiss?.verdict != ForeignNearMiss.Verdict.OFFER) null else llmInsteadOf(typed, bestCorrection?.word)
         val braked = preferred == typed
         val autocorrected = (preferred ?: bestCorrection?.word)?.takeUnless { braked }
         val rawCorrectedStartedAt = SystemClock.uptimeMillis()
@@ -7929,8 +7952,14 @@ class AdaptKeyService : InputMethodService() {
         }
         
         val corrected = diacriticWord ?: autocorrected ?: rawCorrected ?: typed
-        if (bestCorrection != null) {
+        if (bestCorrection != null || autocorrected != null) {
             countCorrection(braked)
+        }
+        if (nearMiss != null) {
+            diag("AdaptKeyJitter") {
+                "nearMiss: typed=$typed target=${nearMiss.target.word} kind=${nearMiss.target.kind} verdict=${nearMiss.verdict} " +
+                    "reason=${nearMiss.reason} llm=$preferred corrected=$corrected taps=${commitSnapshot.tapAlternatives}"
+            }
         }
         // D-172 (temporary diagnostic): reported that an unknown-but-clearly-close-to-a-common-word token
         // (e.g. "aks" -> "als") sometimes never autocorrects at all, despite every gate traced by hand
@@ -9624,8 +9653,20 @@ class AdaptKeyService : InputMethodService() {
             autoSplitMode = settings.autoSplitMode,
             autoCapitalisation = settings.autoCapitalisation,
             spaceAmbiguousIndices = spaceAmbiguousIndices(),
-            bundledOnly = incognitoEffective
+            bundledOnly = incognitoEffective,
+            tapAlternatives = tapAlternatives(),
+            textBefore = tokenContextBefore
         )
+    }
+    
+    /** D-687: the word being typed with the next-best key for each tap, see [PipelineSnapshot.tapAlternatives]. */
+    private fun tapAlternatives(): Map<String, Double> {
+        val model = offsetModel
+        val keys = keyboardView?.charResolveCandidates()
+        if (model == null || keys == null || !LanguageRulesRegistry.rulesFor(activeLanguage).correctsForeignNearMisses()) {
+            return emptyMap()
+        }
+        return RawCoordinateCorrection.respellings(composing.toString(), composingTaps, keys, model).associate { it.word.lowercase() to it.gap }
     }
     
     /**
@@ -9648,9 +9689,11 @@ class AdaptKeyService : InputMethodService() {
         }
         commitPlanExecutor.execute(task)
         commitPlanExecutor.execute {
-            // As long as the letters are the beginning of a known word, the word is probably unfinished.
-            val correction = runCatching { task.get() }.getOrNull()?.bestCorrection
-            if (correction != null && snapshot.store.unigramsByPrefix(input, 1).isEmpty()) {
+            val plan = runCatching { task.get() }.getOrNull()
+            val correction = plan?.bestCorrection ?: CommitPlanner.nearMissCandidate(plan?.nearMiss)
+            // As long as the letters are the beginning of a known word, the word is probably unfinished. D-687: a foreign word is a
+            // whole word itself, only very short ones are too often the beginning of another.
+            if (correction != null && if (correction.nearMiss != null) input.length >= MIN_NEAR_MISS_QUESTION_LENGTH else snapshot.store.unigramsByPrefix(input, 1).isEmpty()) {
                 handler.post { askBrake(input, correction) }
             }
         }
@@ -9739,7 +9782,7 @@ class AdaptKeyService : InputMethodService() {
                         includeExpensiveFallbacks = true,
                         precomputedExpensiveCandidates = expanded,
                         precomputedAmbiguousCasing = ambiguousCasing,
-                        precomputedPendingCandidate = pendingCandidate?.word,
+                        precomputedPendingCandidate = pendingCandidate?.takeUnless { it.isOffer }?.word,
                         precomputedHasObviousCandidate = hasObviousCandidate
                     )
                 }
@@ -9759,7 +9802,8 @@ class AdaptKeyService : InputMethodService() {
      * @param input the composing token to search a replacement for
      * @param previousWord the preceding word for n-gram tie-breaking, or null at a fresh start
      * @param snapshot the token's pipeline, taken on the main thread (providers, store, active language)
-     * @return the replacement word in its own canonical case, or null when none applies
+     * @return the replacement word in its own canonical case, or null when none applies; D-687: one that is only an offer
+     *         ([Correction.isOffer]) must not be announced
      */
     private fun pendingCorrectionCandidate(input: String, previousWord: String?, snapshot: PipelineSnapshot): Correction? {
         val language = snapshot.activeLanguage
@@ -9780,7 +9824,11 @@ class AdaptKeyService : InputMethodService() {
             return Correction(diacriticCandidate, highConfidence = true)
         }
         val knownElsewhere = CommitPlanner.knownElsewhere(input, snapshot.store, snapshot.providers, language)
-        return if (knownElsewhere) null else snapshot.provider.bestCorrectionFor(input, previousWord, snapshot.bundledOnly)
+        return if (knownElsewhere) {
+            CommitPlanner.nearMissCandidate(CommitPlanner.nearMiss(snapshot, input))
+        } else {
+            snapshot.provider.bestCorrectionFor(input, previousWord, snapshot.bundledOnly)
+        }
     }
     
     /**
@@ -12070,8 +12118,8 @@ class AdaptKeyService : InputMethodService() {
      * D-157/D-164/D-176: a token blacklisted (A-04) in the *currently active* language's own store waives
      * this shield - originally a short hardcoded exception list ([CROSS_LANGUAGE_CONFUSABLES], now
      * removed), redesigned per direct instruction into a real, data-driven `BlacklistCategory.BUNDLED`
-     * entry in the active dictionary itself: "due"/"sue" are blacklisted in German so they lose to
-     * "die"/"sie" while German is active, without touching their own standing as real, fully protected
+     * entry in the active dictionary itself: "sue" is blacklisted in German so it loses to
+     * "sie" while German is active ("due" until D-687, see [ForeignNearMiss]), without touching their own standing as real, fully protected
      * English words the moment English actually becomes the active language for a token - `dictionaryStore`
      * at this point in the call always already reflects [DictChoice.language] (see
      * [selectActiveDictionary]), so the check is inherently scoped to whichever language is active for
@@ -12659,6 +12707,9 @@ class AdaptKeyService : InputMethodService() {
         private const val INCOGNITO_ROW_CLOSE_DELAY_MS = 350L
         
         private const val MAX_CONTEXT_LOOKBACK = 80
+        
+        /** D-687: from this length on the mini-LLM is asked about a foreign word while it is being typed. */
+        private const val MIN_NEAR_MISS_QUESTION_LENGTH = 3
         // Bounded reclaim read (API 31+): before leaves well over MAX_CONTEXT_LOOKBACK of context beside a
         // word, since a reclaim takes tokenContextBefore from it; a word reaching either edge re-reads the
         // whole text (EditorSnapshot.reclaimTouchesEdge).

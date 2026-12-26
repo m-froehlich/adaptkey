@@ -125,7 +125,7 @@ class LanguageRulesTest {
     
     @Test
     fun `German curates a non-empty bundled blacklist`() {
-        assertTrue(GermanRules.bundledConfusablesBlacklist().containsAll(setOf("due", "sue", "ddr", "aks", "alge", "maa", "beete")))
+        assertTrue(GermanRules.bundledConfusablesBlacklist().containsAll(setOf("sue", "ddr", "aks", "alge", "maa", "beete")))
     }
 
     @Test
@@ -137,9 +137,10 @@ class LanguageRulesTest {
         // alge/maa/beete: the casing-repair renames (Alte/Maa/Beste) created cost-1 neighbours
         // of other real words - waived word-vs-word pairs, both sides still typeable.
         assertEquals(
-            setOf("due", "sue", "ddr", "aks", "alge", "maa", "beete"),
+            setOf("sue", "ddr", "aks", "alge", "maa", "beete"),
             GermanRules.bundledConfusablesBlacklist(),
         )
+        assertTrue(GermanRules.bundledConfusablesBlacklist().intersect(GermanRules.retiredConfusablesBlacklist()).isEmpty())
     }
     
     @Test

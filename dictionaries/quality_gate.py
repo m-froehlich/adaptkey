@@ -175,7 +175,7 @@ BIGRAM_OTHER_DICT = {
 # real words - legit-word-vs-legit-word pairs, waived like the originals.
 CONFUSABLES_LAYOUT = "qwertz"
 CONFUSABLES_SILENT_BAR = 0.70  # AutocorrectAggressiveness.AGGRESSIVE.autoApplyThreshold
-GERMAN_CONFUSABLES_BLACKLIST = {"due", "sue", "ddr", "aks", "alge", "maa", "beete"}
+GERMAN_CONFUSABLES_BLACKLIST = {"sue", "ddr", "aks", "alge", "maa", "beete"}
 
 # the scan lives next to this script; import it lazily by path so the gate keeps working
 # from any working directory (the Guide calls it as `python ../quality_gate.py ...`)

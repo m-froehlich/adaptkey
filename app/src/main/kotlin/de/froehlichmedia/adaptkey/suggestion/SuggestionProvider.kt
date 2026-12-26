@@ -218,6 +218,16 @@ interface SuggestionProvider {
     fun isUsualForm(word: String): Boolean = false
     
     /**
+     * D-687: the common words of this language that are one slip away from [input], see [ForeignNearMiss].
+     *
+     * @param input the typed word, known in another language
+     * @param bundledOnly whether learned words must not be used (D-669)
+     *
+     * @return the words; empty if this language knows [input] itself, or does not correct such words
+     */
+    fun foreignNearMisses(input: String, bundledOnly: Boolean = false): List<ForeignNearMiss.Target> = emptyList()
+    
+    /**
      * D-558: a competing, far more frequent lowercase reading of a noun-only [input], or null.
      *
      * §6 rule 3 force-capitalises a word that exists only as a noun - a rule that is deliberately

@@ -330,6 +330,60 @@ class CasusServiceRoboTest {
         assertTrue(typeWithTwoCorrections("ziesig").substringAfter(' ').startsWith("ziesig*"))
     }
     
+    /** Types "wir gehen" and an English word with "bitte" and "das" in the German dictionary, pauses, and ends the word. */
+    private fun typeNearMiss(typed: String, preferred: String): String {
+        native.preferred = setOf(preferred)
+        native.disliked = setOf(typed, typed.replaceFirstChar { it.uppercaseChar() }).minus(preferred)
+        type("wir gehen ")
+        @Suppress("UNCHECKED_CAST")
+        val stores = field("stores") as Map<Language, InMemoryDictionaryStore>
+        listOf("bitte" to 15_000L, "das" to 250_000L).forEach { (word, frequency) -> stores.getValue(Language.GERMAN).putWord(WordEntry(word, frequency)) }
+        listOf("bite" to 450L, "day" to 11_920L).forEach { (word, frequency) -> stores.getValue(Language.ENGLISH).putWord(WordEntry(word, frequency)) }
+        type(typed)
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(500))
+        settle()
+        shadowOf(Looper.getMainLooper()).idle()
+        type(" ")
+        return connection.editable.toString().trim().substringAfterLast(' ')
+    }
+    
+    @Test
+    fun `D-687 a missing double consonant is corrected unless the English word fits better`() {
+        assertEquals("bitte", typeNearMiss("bite", "bitte"))
+        assertEquals("bite", typeNearMiss("bite", "bite"))
+    }
+    
+    @Test
+    fun `D-687 a neighbouring key is corrected only if the German word fits clearly better`() {
+        assertEquals("day", typeNearMiss("day", "day"))
+        assertEquals("das", typeNearMiss("day", "das"))
+    }
+    
+    @Test
+    fun `D-687 without the model a neighbouring key stays and a double consonant is corrected`() {
+        val settings = field("settings") as de.froehlichmedia.adaptkey.settings.AdaptSettings
+        inject(AdaptKeyService::class.java, "settings", settings.copy(llmEnabled = false))
+        assertEquals(listOf("day", "bitte"), listOf(typeNearMiss("day", "das"), typeNearMiss("bite", "bite")))
+    }
+    
+    @Test
+    fun `D-687 a word taken back stays as typed`() {
+        assertEquals("bitte", typeNearMiss("bite", "bitte"))
+        assertEquals(true, call("performAutocorrectUndo", connection, false))
+        assertEquals("wir gehen bite ", connection.editable.toString())
+        type("bite ")
+        assertEquals("wir gehen bite bite ", connection.editable.toString())
+    }
+    
+    @Test
+    fun `D-687 a retired entry of the shipped blacklist disappears, the user's own stays`() {
+        val shipped = InMemoryDictionaryStore().apply { blacklist("due", de.froehlichmedia.adaptkey.dictionary.BlacklistCategory.BUNDLED) }
+        val own = InMemoryDictionaryStore().apply { blacklist("due", de.froehlichmedia.adaptkey.dictionary.BlacklistCategory.USER) }
+        call("seedBundledBlacklist", Language.GERMAN, shipped)
+        call("seedBundledBlacklist", Language.GERMAN, own)
+        assertEquals(listOf(false, true, true), listOf(shipped.isBlacklisted("due"), own.isBlacklisted("due"), shipped.isBlacklisted("sue")))
+    }
+    
     /** Types an unknown word into the English dictionary, which has no word forms. */
     private fun typeInEnglish(preferred: String): String {
         val english = InMemoryDictionaryStore()

@@ -10,6 +10,7 @@ import de.froehlichmedia.adaptkey.suggestion.Acronym
 import de.froehlichmedia.adaptkey.suggestion.Correction
 import de.froehlichmedia.adaptkey.suggestion.DiacriticFolding
 import de.froehlichmedia.adaptkey.suggestion.EditDistance
+import de.froehlichmedia.adaptkey.suggestion.ForeignNearMiss
 import de.froehlichmedia.adaptkey.suggestion.KeyboardProximity
 import de.froehlichmedia.adaptkey.suggestion.KeyboardProximityQwertz
 import de.froehlichmedia.adaptkey.suggestion.NoOpDiacriticFolding
@@ -1297,6 +1298,31 @@ class DictionarySuggestionProvider(
         // D-688: the form layer also knows families the single lemma link cannot express ("sprächen"/"Sprachen"). Asked
         // last, because it is the most expensive question and most words never get here.
         return confidence >= aggressiveness.autoApplyThreshold && !store.shareLexeme(wordLower, candidateLower)
+    }
+    
+    override fun foreignNearMisses(input: String, bundledOnly: Boolean): List<ForeignNearMiss.Target> {
+        val token = languageRules.lowercase(input)
+        // Real forms count, but not merely plausible ones as in bestCorrection(): "bite" would pass for a form of "bien".
+        if (!languageRules.correctsForeignNearMisses() || token.length < MIN_AUTOCORRECT_LENGTH || Acronym.isAcronym(input) || isKnownWord(token) || isUsualForm(token)) {
+            return emptyList()
+        }
+        val folded = diacriticFolding.fold(token)
+        val doubled = doubledConsonantPrefixVariants(folded).toSet()
+        return similarWords(token).distinct().mapNotNull { candidate ->
+            val lower = candidate.lowercase()
+            val kind = when {
+                diacriticFolding.fold(lower) in doubled -> ForeignNearMiss.Kind.DOUBLE_CONSONANT
+                correctionCost(folded, lower, ADJACENT_SUB_COST) == ADJACENT_SUB_COST -> ForeignNearMiss.Kind.ADJACENT_KEY
+                else -> return@mapNotNull null
+            }
+            val frequency = store.entryOf(candidate)?.frequency ?: 0L
+            if (frequency < ForeignNearMiss.MIN_TARGET_FREQUENCY || store.isBlacklisted(candidate) || (bundledOnly && !store.isBundledWord(candidate))) {
+                return@mapNotNull null
+            }
+            // A missing double consonant is trusted like a neighbouring key.
+            val confidence = candidateConfidence(token, candidate, lower, ADJACENT_SUB_COST)
+            ForeignNearMiss.Target(candidate, frequency, kind, confidence >= aggressiveness.autoApplyThreshold)
+        }
     }
     
     // Like a known word (A-01), a blacklisted form has no protection.

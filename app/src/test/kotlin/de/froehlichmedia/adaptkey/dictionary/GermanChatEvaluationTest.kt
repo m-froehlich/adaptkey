@@ -5,6 +5,7 @@ package de.froehlichmedia.adaptkey.dictionary
 
 import de.froehlichmedia.adaptkey.language.EnglishRules
 import de.froehlichmedia.adaptkey.language.GermanRules
+import de.froehlichmedia.adaptkey.suggestion.ForeignNearMiss
 import de.froehlichmedia.adaptkey.suggestion.KeyboardProximityQwerty
 import de.froehlichmedia.adaptkey.suggestion.Suggestion
 import de.froehlichmedia.adaptkey.suggestion.Umlaut
@@ -182,7 +183,7 @@ class GermanChatEvaluationTest {
      * ([CorrectionConfidence.VETO_FOREIGN_FREQUENCY]; the device consults every installed language,
      * this harness the bundled EN cut) - with the veto's own first branch mirrored: a token
      * blacklisted in the ACTIVE language waives the veto outright (D-157/D-164/D-176 - the curated
-     * confusables sue/due/ddr/aks lose to their German targets), then the provider's own
+     * confusables sue/ddr/aks lose to their German targets), then the provider's own
      * correction at the spec-default aggressiveness.
      */
     private fun silent(c: Case): String? =
@@ -192,11 +193,15 @@ class GermanChatEvaluationTest {
             } else if (enProvider.isKnownWord(c.typed) &&
                 enProvider.frequencyOf(c.typed) >= CorrectionConfidence.VETO_FOREIGN_FREQUENCY
             ) {
-                null
+                nearMiss(c.typed)?.takeIf { it.verdict == ForeignNearMiss.Verdict.CORRECT }?.target?.word
             } else {
                 deProvider.autocorrectFor(c.typed, c.prev())
             }
 
+    /** D-687, without evidence from the taps and without a sentence. */
+    private fun nearMiss(typed: String): ForeignNearMiss.Result? =
+        ForeignNearMiss.judge(enProvider.frequencyOf(typed), deProvider.foreignNearMisses(typed), { null }, { false })
+    
     private fun nextWords(c: Case): List<Suggestion> = deProvider.nextWordSuggestions(c.prev()!!, c.prev2())
 
     private fun List<Suggestion>.hits(expected: String, within: Int): Boolean =
@@ -274,6 +279,21 @@ class GermanChatEvaluationTest {
         }
     }.trimEnd()
 
+    @Test
+    fun `D-687 foreign near-miss words are decided as reviewed`() {
+        val corrected = listOf(
+            "bite" to "bitte", "hate" to "hatte", "kan" to "kann", "stat" to "statt", "heist" to "heißt", "bet" to "Bett", "begin" to "Beginn",
+            "due" to "die"
+        )
+        assertEquals(corrected, corrected.map { (typed, _) -> typed to nearMiss(typed)?.takeIf { it.verdict == ForeignNearMiss.Verdict.CORRECT }?.target?.word })
+        val offered = listOf("day" to "das", "word" to "wird", "sort" to "dort", "fork" to "Form", "inline" to "online", "has" to "Hass", "of" to "Off", "program" to "Programm")
+        assertEquals(offered, offered.map { (typed, _) -> typed to nearMiss(typed)?.takeIf { it.verdict == ForeignNearMiss.Verdict.OFFER }?.target?.word })
+        val forms = InMemoryDictionaryStore().apply { importForms(find("../dictionaries/de/forms.tsv", "dictionaries/de/forms.tsv")!!.reader()) }
+        assertEquals(emptyList<String>(), (corrected + offered).map { it.first }.filter(forms::isUsualForm), "the form layer would protect them")
+        // Words German knows too, and foreign words without a common neighbour, stay out of it.
+        assertEquals(emptyList<String>(), listOf("vpn", "kit", "wine", "gab", "people", "because").filter { nearMiss(it) != null })
+    }
+    
     // ---------------------------------------------------------------- safety (exact)
 
     @Test
