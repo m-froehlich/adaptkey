@@ -1,0 +1,6 @@
+# Words whose lemma link deliberately deviates from forms.tsv (word, lemma or nothing, reason).
+hesablamam		keeps "hesablama" linked to "hesablamaq" (D-696)
+müəlliməm		keeps "müəllimə" linked to "müəllim" (D-696)
+müəllimən		keeps "müəllimə" linked to "müəllim" (D-696)
+müəlliməmiz		keeps "müəllimə" linked to "müəllim" (D-696)
+müəlliməniz		keeps "müəllimə" linked to "müəllim" (D-696)

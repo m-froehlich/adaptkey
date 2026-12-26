@@ -1144,6 +1144,7 @@ bažnyčioje	3223	NOUN,OTHER	bažnyčia
 šiol	3222	OTHER
 grupių	3220	NOUN,OTHER	grupė
 bendrovė	3219	NOUN,OTHER
+minutes	3219	NOUN,OTHER
 japonų	3217	NOUN,OTHER	japonas
 modelis	3216	OTHER
 karalystės	3213	NOUN,OTHER	karalystė
@@ -4949,6 +4950,7 @@ santuoka	809	NOUN,OTHER
 kvapą	809	NOUN,OTHER	kvapas
 laiškus	809	NOUN,OTHER	laiškas
 pasirodys	809	OTHER	pasirodyti
+sužinojau	809	OTHER
 būdų	808	NOUN,OTHER	būdas
 sukuria	808	OTHER	sukurti
 kapitalo	808	OTHER
@@ -5196,6 +5198,7 @@ ginti	772	VERB
 kadencijai	772	OTHER
 ekonomiką	772	NOUN,OTHER	ekonomika
 seminariją	772	OTHER
+būtume	772	VERB	būti
 karininkas	771	NOUN,OTHER
 sandara	771	NOUN,OTHER
 padėjėjas	771	OTHER
@@ -5966,6 +5969,8 @@ bandymai	673	NOUN,OTHER	bandymas
 tikslai	673	NOUN,OTHER	tikslas
 jankauskas	673	PROPER_NOUN
 altoriaus	673	NOUN,OTHER	altorius
+dėkinga	673	OTHER
+perskaičiau	673	OTHER
 minsko	672	OTHER
 įtrauktos	672	OTHER	įtraukti
 krantą	672	NOUN,OTHER	krantas
@@ -6099,6 +6104,7 @@ partizanas	657	NOUN,OTHER
 šunų	657	OTHER
 svečias	657	NOUN,ADJECTIVE
 restorane	657	NOUN,OTHER	restoranas
+nusipirkau	657	OTHER
 filosofai	656	OTHER
 visuomeninė	656	ADJECTIVE	visuomeninis
 vartoja	656	VERB	vartoti
@@ -6764,6 +6770,7 @@ skatinti	586	OTHER
 likimą	586	NOUN,OTHER	likimas
 jausmų	586	NOUN,OTHER	jausmas
 negalės	586	OTHER	galėti
+vertėtų	586	OTHER
 žaidėju	585	NOUN,OTHER	žaidėjas
 šiomis	585	OTHER
 cezario	585	OTHER
@@ -7513,6 +7520,7 @@ redaktoriaus	522	OTHER
 spaudimas	522	OTHER
 neveikia	522	OTHER	veikti
 sėdėti	522	VERB
+tikėjausi	522	OTHER
 kolumbijos	521	OTHER
 tautinė	521	ADJECTIVE	tautinis
 nustatoma	521	OTHER	nustatyti
@@ -8025,6 +8033,7 @@ mače	487	NOUN,OTHER	mačas
 vykusiuose	487	OTHER	vykti
 finišavo	487	OTHER
 šoną	487	NOUN,OTHER	šonas
+paklausiau	487	OTHER
 nemuną	486	OTHER
 pienas	486	NOUN,OTHER
 veikalas	486	NOUN,OTHER
@@ -8186,6 +8195,7 @@ vėžiu	476	NOUN,OTHER	vėžys
 aistra	476	OTHER
 prisiminimų	476	OTHER
 įdėti	476	OTHER
+džiaugiamės	476	OTHER
 čempionė	475	NOUN,OTHER
 savarankiško	475	OTHER	savarankiškas
 danguje	475	NOUN,OTHER	dangus
@@ -8526,6 +8536,7 @@ priemiestyje	455	NOUN,OTHER	priemiestis
 sodybą	455	NOUN,OTHER	sodyba
 ok	455	OTHER
 maloniai	455	ADJECTIVE	malonus
+pajutau	455	OTHER
 užsieniečiai	454	NOUN,OTHER	užsienietis
 pateiktas	454	OTHER	pateikti
 ženklais	454	NOUN,OTHER	ženklas
@@ -8701,6 +8712,8 @@ laužo	444	NOUN,OTHER	laužas
 užsidirbti	444	OTHER
 klausė	444	VERB	klausti
 derėtų	444	OTHER	derėti
+nejaugi	444	OTHER
+pasirūpins	444	OTHER
 dviejuose	443	OTHER	du
 socialiniai	443	ADJECTIVE	socialinis
 sluoksniai	443	OTHER
@@ -9495,6 +9508,7 @@ peiliu	405	NOUN,OTHER	peilis
 greita	405	ADJECTIVE	greitas
 pabūti	405	VERB
 džiugu	405	OTHER
+kalbamės	405	OTHER
 ru	404	OTHER
 džordžo	404	OTHER
 pažinti	404	VERB
@@ -9696,6 +9710,9 @@ režisieriumi	396	NOUN,OTHER	režisierius
 vedėjai	396	NOUN,OTHER	vedėjas
 stipriau	396	ADJECTIVE	stiprus
 cigarečių	396	NOUN,OTHER	cigaretė
+apsirengti	396	OTHER
+nebereikės	396	OTHER
+papasakos	396	OTHER
 velso	395	OTHER
 genų	395	OTHER
 gavusi	395	OTHER	gauti
@@ -9898,6 +9915,7 @@ konfliktai	387	OTHER
 pradinis	387	ADJECTIVE
 trečdalis	387	OTHER
 foto	387	OTHER
+neįsivaizduoju	387	VERB
 michailas	386	PROPER_NOUN
 klaidingai	386	OTHER	klaidingas
 paprastų	386	ADJECTIVE	paprastas
@@ -10545,6 +10563,9 @@ išmokyti	361	OTHER
 kokiais	361	ADJECTIVE	koks
 sugalvoti	361	OTHER
 palaukti	361	VERB
+nereiktų	361	OTHER
+pamatys	361	OTHER
+susipažinau	361	OTHER
 mitologijoje	360	NOUN,OTHER	mitologija
 paveldėjo	360	OTHER
 edukologijos	360	OTHER
@@ -11221,6 +11242,9 @@ pyragas	337	NOUN,OTHER
 lauk	337	OTHER
 girdi	337	VERB	girdėti
 padėkoti	337	OTHER
+kreipkitės	337	OTHER
+mėgaukitės	337	OTHER
+sužinojome	337	OTHER
 lankos	336	OTHER
 kunigaikščiai	336	NOUN,OTHER	kunigaikštis
 išsivystė	336	OTHER
@@ -11671,6 +11695,11 @@ rusnės	322	OTHER
 laikrodį	322	NOUN,OTHER	laikrodis
 elgėsi	322	VERB	elgtis
 vaikiną	322	NOUN,OTHER	vaikinas
+jauku	322	OTHER
+nepamenu	322	OTHER
+nieks	322	NOUN,OTHER
+pasimėgauti	322	OTHER
+susipažinome	322	OTHER
 šiauriniame	321	OTHER
 henriko	321	OTHER
 sekretoriumi	321	OTHER
@@ -11886,6 +11915,7 @@ vyšnių	315	NOUN,OTHER	vyšnia
 antri	315	ADJECTIVE	antras
 rūpestis	315	OTHER
 vakarui	315	NOUN,OTHER	vakaras
+nesitikėjau	315	OTHER
 mirtys	314	NOUN,OTHER	mirtis
 tokijo	314	OTHER
 tiesioginio	314	OTHER	tiesioginis
@@ -12137,6 +12167,7 @@ neįtikėtinai	307	OTHER
 neduoda	307	OTHER	duoti
 skambučių	307	OTHER
 patenkinta	307	OTHER	patenkintas
+patyriau	307	OTHER
 sinagogos	306	NOUN,OTHER	sinagoga
 tautoms	306	NOUN,OTHER	tauta
 etika	306	OTHER
@@ -12369,6 +12400,9 @@ sijos	300	OTHER
 profilio	300	OTHER
 mintimis	300	OTHER
 veiks	300	OTHER	veikti
+nerealiai	300	ADJECTIVE	nerealus
+pagalvoju	300	OTHER
+pamaniau	300	OTHER
 panamos	299	PROPER_NOUN
 bendri	299	ADJECTIVE	bendras
 balsio	299	NOUN,OTHER	balsis
@@ -12546,6 +12580,8 @@ pilkasis	294	ADJECTIVE	pilkas
 stipendiją	294	OTHER
 skuba	294	VERB	skubėti
 neatrodo	294	OTHER	atrodyti
+išbandžiau	294	OTHER
+sužinos	294	OTHER
 vargonininkas	293	OTHER
 tarybinis	293	ADJECTIVE
 vadinta	293	OTHER	vadinti
@@ -13062,6 +13098,8 @@ neturės	280	OTHER	turėti
 paragauti	280	OTHER
 durims	280	NOUN,OTHER	durys
 duryse	280	NOUN,OTHER	durys
+kalbėjomės	280	OTHER
+šaunu	280	OTHER
 susijungė	279	OTHER
 teodoras	279	OTHER
 lvovo	279	OTHER
@@ -13295,6 +13333,8 @@ kilogramų	274	NOUN,OTHER	kilogramas
 atsidurti	274	OTHER
 kaltinti	274	VERB
 nuostabu	274	ADJECTIVE	nuostabus
+džinsus	274	OTHER
+nuspręs	274	OTHER
 imperijai	273	NOUN,OTHER	imperija
 bajoras	273	NOUN,OTHER
 majų	273	OTHER
@@ -13867,6 +13907,7 @@ pavyktų	262	OTHER	pavykti
 pačio	262	OTHER
 bandys	262	OTHER	bandyti
 tądien	262	OTHER
+sugalvojau	262	OTHER
 sėkmingų	261	ADJECTIVE	sėkmingas
 požymius	261	OTHER
 sunaikintos	261	OTHER	sunaikinti
@@ -14119,6 +14160,11 @@ asilas	256	NOUN,OTHER
 mieliau	256	ADJECTIVE	mielas
 svajones	256	NOUN,OTHER	svajonė
 malonumu	256	NOUN,OTHER	malonumas
+nepakartojama	256	OTHER
+seksualus	256	OTHER
+stalčių	256	NOUN,OTHER	stalčius
+striukę	256	OTHER
+tikėkimės	256	OTHER
 artistas	255	OTHER
 suskirstyta	255	OTHER
 skysčių	255	NOUN,OTHER	skystis
@@ -14704,6 +14750,9 @@ labo	244	NOUN,OTHER	labas
 reikalą	244	NOUN,OTHER	reikalas
 tabletės	244	OTHER
 telefone	244	NOUN,OTHER	telefonas
+atsikvėpti	244	OTHER
+nerimauja	244	OTHER
+pasitiks	244	OTHER
 varpinė	243	OTHER
 divizija	243	OTHER
 šlaite	243	OTHER
@@ -15306,6 +15355,8 @@ linksmai	233	ADJECTIVE	linksmas
 sveikinimai	233	OTHER
 neleis	233	OTHER	leisti
 nežinome	233	OTHER	žinoti
+nešioju	233	OTHER
+prisipažinsiu	233	OTHER
 išskiriamos	232	OTHER	išskirti
 rekonstruotas	232	OTHER	rekonstruoti
 egiptiečiai	232	NOUN,OTHER	egiptietis
@@ -15581,6 +15632,7 @@ ištarti	228	VERB
 ignoruoti	228	OTHER
 galvose	228	NOUN,OTHER	galva
 palikime	228	NOUN,OTHER	palikimas
+šaunus	228	OTHER
 altitudė	227	OTHER
 žemutinės	227	OTHER
 girininkijos	227	OTHER
@@ -15846,6 +15898,10 @@ tarė	223	VERB	tarti
 sklandžiai	223	OTHER
 netekti	223	OTHER	tekti
 šansą	223	NOUN,OTHER	šansas
+pasiūlys	223	OTHER
+ruošiatės	223	OTHER
+tikitės	223	OTHER
+šitiek	223	OTHER
 orlaiviai	222	NOUN,OTHER	orlaivis
 rungtys	222	OTHER
 ugnikalnio	222	NOUN,OTHER	ugnikalnis
@@ -16142,6 +16198,10 @@ sriubą	218	NOUN,OTHER	sriuba
 nuostabių	218	ADJECTIVE	nuostabus
 skubėti	218	VERB
 senokai	218	OTHER
+pasirinkote	218	OTHER
+susisiekite	218	OTHER
+tikėjomės	218	OTHER
+velniškai	218	OTHER
 ežeru	217	NOUN,OTHER	ežeras
 giedraičių	217	OTHER
 naujovių	217	OTHER
@@ -16471,6 +16531,9 @@ kvalifikacijoje	213	OTHER
 sumokėta	213	OTHER	sumokėti
 širdys	213	NOUN,OTHER	širdis
 pristatymą	213	OTHER
+išrašyti	213	OTHER
+norėtųsi	213	OTHER
+žavinga	213	OTHER
 pasuka	212	OTHER
 joniškėlio	212	OTHER
 aloyzas	212	PROPER_NOUN
@@ -16801,6 +16864,12 @@ atsiminti	208	VERB
 dedasi	208	VERB	dėtis
 buvom	208	OTHER
 pasakai	208	NOUN,OTHER	pasaka
+išgelbės	208	OTHER
+kačiukas	208	OTHER
+klausinėjo	208	OTHER
+pagalvoji	208	OTHER
+pakvies	208	OTHER
+pažvelgė	208	OTHER
 nikolajaus	207	OTHER
 veiksmažodžio	207	NOUN,OTHER	veiksmažodis
 ul	207	OTHER
@@ -17150,6 +17219,9 @@ skambina	203	VERB	skambinti
 sukels	203	OTHER	sukelti
 šukuosena	203	OTHER
 pietums	203	NOUN,OTHER	pietūs
+nejauku	203	OTHER
+nusifotografuoti	203	OTHER
+pažiūrėjo	203	OTHER
 urugvajaus	202	OTHER
 suklestėjo	202	OTHER
 linkuvos	202	OTHER
@@ -17470,6 +17542,11 @@ paslaptinga	198	ADJECTIVE	paslaptingas
 gausime	198	OTHER	gauti
 akinių	198	NOUN,OTHER	akiniai
 šiukšles	198	NOUN,OTHER	šiukšlė
+fantastiškai	198	OTHER
+nepatogumus	198	OTHER
+prisistatyti	198	OTHER
+susirinks	198	OTHER
+vežtis	198	OTHER
 leistas	197	VERB	leisti
 hercegovinos	197	PROPER_NOUN
 dunojaus	197	OTHER
@@ -17786,6 +17863,10 @@ testų	194	OTHER
 užkandžių	194	OTHER
 katę	194	NOUN,OTHER	katė
 susitiks	194	OTHER	susitikti
+atsipūsti	194	OTHER
+nejaukiai	194	OTHER
+nusišypsojo	194	OTHER
+pabandžiau	194	OTHER
 išnašos	193	OTHER
 prūsijoje	193	OTHER
 hercogo	193	OTHER
@@ -18134,6 +18215,16 @@ bilieto	190	NOUN,OTHER	bilietas
 lažybų	190	OTHER
 ket	190	OTHER
 mudu	190	OTHER
+džiaugiausi	190	OTHER
+gailėtis	190	OTHER
+išgirs	190	OTHER
+išlindo	190	OTHER
+kelnaičių	190	OTHER
+neprisimenu	190	VERB
+neužilgo	190	OTHER
+pasivažinėti	190	OTHER
+suklysti	190	OTHER
+įsivaizduojate	190	OTHER
 praha	189	PROPER_NOUN
 scenaristas	189	OTHER
 treniravo	189	VERB	treniruoti
@@ -18556,6 +18647,13 @@ kitko	185	OTHER
 klientą	185	NOUN,OTHER	klientas
 kambariui	185	NOUN,OTHER	kambarys
 kambary	185	NOUN,OTHER	kambarys
+atsiųskite	185	OTHER
+beprasmiška	185	OTHER
+fantastiška	185	OTHER
+išpardavimas	185	OTHER
+mylėtis	185	OTHER
+rūpinsis	185	OTHER
+suspėti	185	OTHER
 suskirstymas	184	OTHER
 marino	184	OTHER
 užėmusios	184	OTHER
@@ -18900,6 +18998,15 @@ nuojauta	181	OTHER
 verkti	181	VERB
 natūralu	181	OTHER	natūralus
 smulkmenų	181	NOUN,OTHER	smulkmena
+atsinešti	181	OTHER
+džiugina	181	OTHER
+klausinėti	181	OTHER
+nustebęs	181	OTHER
+suoliuko	181	OTHER
+susivokti	181	OTHER
+viliuosi	181	OTHER
+įsigijau	181	OTHER
+įstojau	181	OTHER
 kronikoje	180	OTHER
 visuomenininkas	180	OTHER
 buityje	180	OTHER
@@ -19236,6 +19343,11 @@ lėkštę	177	NOUN,OTHER	lėkštė
 veidui	177	NOUN,OTHER	veidas
 patikti	177	VERB
 išeis	177	OTHER	išeiti
+loterijoje	177	OTHER
+nepasikeis	177	OTHER
+paėmiau	177	OTHER
+valgyt	177	OTHER
+šaunuoliai	177	OTHER
 frydrichas	176	OTHER
 nk	176	OTHER
 valų	176	NOUN,OTHER	valai
@@ -19585,6 +19697,9 @@ gimti	173	VERB,ADJECTIVE
 žvilgsniu	173	OTHER
 drąsūs	173	ADJECTIVE	drąsus
 matant	173	VERB	matyti
+pamatėme	173	OTHER
+pavaišinti	173	OTHER
+susisieksime	173	OTHER
 titulai	172	OTHER
 ašmenos	172	OTHER
 priklausęs	172	VERB	priklausyti
@@ -19974,6 +20089,8 @@ apklausti	169	OTHER
 atsistoti	169	OTHER
 pasimokyti	169	OTHER
 privalai	169	OTHER	privalėti
+moteriškė	169	OTHER
+pasijuokti	169	OTHER
 altajaus	168	OTHER
 fransua	168	OTHER
 iširo	168	OTHER
@@ -20396,6 +20513,14 @@ kavinę	165	NOUN,OTHER	kavinė
 aha	165	OTHER
 skambučius	165	OTHER
 atvažiuoti	165	OTHER
+gyvent	165	OTHER
+nejau	165	OTHER
+nuėjome	165	OTHER
+paskambinkite	165	OTHER
+pažiūrėjau	165	OTHER
+perspėjimas	165	OTHER
+susidūriau	165	OTHER
+suveikė	165	OTHER
 vitebsko	164	OTHER
 ankstyvieji	164	OTHER
 pandėlio	164	OTHER
@@ -20789,6 +20914,14 @@ virs	161	OTHER	virsti
 atsargūs	161	OTHER
 nieką	161	NOUN,OTHER	niekas
 šilčiau	161	ADJECTIVE	šiltas
+atsidūriau	161	OTHER
+atskleis	161	OTHER
+nekreipti	161	OTHER
+nesitiki	161	OTHER
+nuolankiai	161	OTHER
+pasijutau	161	OTHER
+pertraukėlės	161	OTHER
+rūpinamės	161	OTHER
 ng	160	OTHER
 mušamieji	160	OTHER
 apsakymai	160	OTHER
@@ -21109,6 +21242,13 @@ smagus	158	ADJECTIVE
 važiuos	158	OTHER	važiuoti
 atsiliepti	158	OTHER
 skanūs	158	ADJECTIVE	skanus
+išsimiegoti	158	OTHER
+kartelį	158	OTHER
+nebūtume	158	VERB
+saugokitės	158	OTHER
+susiradau	158	OTHER
+susisieks	158	OTHER
+užrakinti	158	OTHER
 pervadintas	157	OTHER
 inkų	157	OTHER
 aptinkamos	157	OTHER	aptikti
@@ -21555,6 +21695,17 @@ mažyliai	154	OTHER
 mačiusi	154	OTHER	matyti
 draugiška	154	OTHER	draugiškas
 smulkmenos	154	NOUN,OTHER	smulkmena
+atvažiuos	154	OTHER
+džiaugsis	154	OTHER
+lankiausi	154	OTHER
+megztinį	154	OTHER
+pamąstyti	154	OTHER
+pasidariau	154	OTHER
+pasimatuoti	154	OTHER
+skalbinių	154	OTHER
+striukės	154	OTHER
+žaviuosi	154	OTHER
+žiūrėt	154	OTHER
 apskritį	153	NOUN,OTHER	apskritis
 lemiamos	153	OTHER	lemti
 prūsija	153	PROPER_NOUN
@@ -21899,6 +22050,15 @@ skambės	151	OTHER	skambėti
 atspėti	151	OTHER
 paaiškės	151	OTHER
 šūdas	151	NOUN,OTHER
+padainuoti	151	OTHER
+pasiaiškinti	151	OTHER
+pasiėmiau	151	OTHER
+patyrėme	151	OTHER
+susirinkome	151	OTHER
+susitarę	151	OTHER
+tėvelio	151	OTHER
+užaugs	151	OTHER
+užsisakiau	151	OTHER
 nepalo	150	OTHER
 toro	150	OTHER
 šviesmečių	150	NOUN,OTHER	šviesmetis
@@ -22340,6 +22500,16 @@ pažadas	147	NOUN,OTHER
 kame	147	OTHER
 priprasti	147	VERB
 akimirkas	147	OTHER
+atsargiau	147	ADJECTIVE	atsargus
+bagažinę	147	OTHER
+dribsnių	147	NOUN,OTHER	dribsniai
+išsitraukė	147	OTHER
+kreipiausi	147	OTHER
+nepatogiai	147	ADJECTIVE	nepatogus
+pažiūrėjus	147	OTHER
+pirkinių	147	OTHER
+vairavimas	147	OTHER
+vizitinė	147	OTHER
 gubernijoje	146	OTHER
 neolito	146	OTHER
 irkutsko	146	OTHER
@@ -22720,6 +22890,11 @@ baimes	144	NOUN,OTHER	baimė
 nepastebi	144	OTHER	pastebėti
 padėk	144	OTHER
 randu	144	NOUN,OTHER	randas
+atsisuko	144	OTHER
+pamėginkite	144	OTHER
+pasitikiu	144	OTHER
+užbaigs	144	OTHER
+įsivaizdavau	144	OTHER
 lyguma	143	OTHER
 finalai	143	NOUN,OTHER	finalas
 griovys	143	OTHER
@@ -23117,6 +23292,13 @@ atidžiau	141	ADJECTIVE	atidus
 juokingas	141	OTHER
 užtruks	141	OTHER
 pakalbėti	141	VERB
+atvažiavau	141	OTHER
+džiaukitės	141	OTHER
+išspausti	141	OTHER
+parsivežti	141	OTHER
+patalynę	141	OTHER
+pridaryti	141	OTHER
+statymus	141	OTHER
 antarktidos	140	OTHER
 pelkėse	140	NOUN,OTHER	pelkė
 aleksandrijos	140	OTHER
@@ -23637,6 +23819,15 @@ auto	137	NOUN,OTHER	autas
 gimtadieniui	137	NOUN,OTHER	gimtadienis
 išgirstas	137	VERB	išgirsti
 išgirdus	137	VERB	išgirsti
+gražuolis	137	OTHER
+išsipildys	137	OTHER
+išsivalyti	137	OTHER
+kibirą	137	NOUN,OTHER	kibiras
+negražiai	137	ADJECTIVE	negražus
+paaiškins	137	OTHER
+paskambinau	137	OTHER
+skaityt	137	OTHER
+taikosi	137	OTHER
 tiurkų	136	OTHER
 tapytojai	136	OTHER
 bendraautoris	136	OTHER
@@ -24076,6 +24267,24 @@ padanga	134	NOUN,OTHER
 krepšio	134	NOUN,OTHER	krepšys
 reikiant	134	VERB	reikėti
 baisaus	134	ADJECTIVE	baisus
+dalinamės	134	OTHER
+dėkingumą	134	OTHER
+jaukiai	134	ADJECTIVE	jaukus
+naudokitės	134	OTHER
+nereali	134	ADJECTIVE	nerealus
+nesirūpina	134	OTHER
+nuotraukoj	134	OTHER
+paguoda	134	OTHER
+pajusite	134	OTHER
+pasirūpina	134	OTHER
+pažadino	134	OTHER
+rašyt	134	OTHER
+seksuali	134	OTHER
+tvarkosi	134	OTHER
+uždavė	134	OTHER
+užtai	134	OTHER
+įsitikinau	134	OTHER
+žavėtis	134	OTHER
 jotvingiai	133	OTHER
 perkusija	133	OTHER
 prat	133	OTHER
@@ -24592,6 +24801,15 @@ sielai	131	NOUN,OTHER	siela
 žavisi	131	OTHER
 pakliūti	131	OTHER
 užeiti	131	OTHER
+aktyvuotas	131	OTHER
+alergiškas	131	OTHER
+grotuvą	131	OTHER
+išgąsdino	131	OTHER
+pasiilgau	131	OTHER
+pasižiūri	131	OTHER
+sudėjau	131	OTHER
+sužavėta	131	OTHER
+įpratęs	131	OTHER
 supertaurės	130	OTHER
 pailga	130	OTHER
 grafystė	130	NOUN,OTHER
@@ -25034,6 +25252,23 @@ girdėję	128	OTHER	girdėti
 bateliai	128	OTHER
 kantrybė	128	NOUN,OTHER
 nuobodu	128	ADJECTIVE	nuobodus
+dešrelių	128	OTHER
+fotografuotis	128	OTHER
+išvažiavau	128	OTHER
+klausinėja	128	OTHER
+neatsilikti	128	OTHER
+nebegalioja	128	OTHER
+nemaloniai	128	ADJECTIVE	nemalonus
+nenuspėjamas	128	OTHER
+nuskriausti	128	OTHER
+nuvažiavau	128	OTHER
+pasidalinsiu	128	OTHER
+prašosi	128	OTHER
+priminimas	128	OTHER
+užplūsta	128	OTHER
+važinėtis	128	OTHER
+vestuvinė	128	ADJECTIVE	vestuvinis
+šepetėlį	128	OTHER
 saugomu	127	OTHER	saugoti
 sapiega	127	OTHER
 žemdirbyste	127	NOUN,OTHER	žemdirbystė
@@ -25462,6 +25697,12 @@ paieškoti	125	VERB
 mere	125	NOUN,OTHER	meras
 vaizduose	125	NOUN,OTHER	vaizdas
 vištieną	125	NOUN,OTHER	vištiena
+išvykome	125	OTHER
+kreditinės	125	OTHER
+nepataikiau	125	OTHER
+paguldė	125	OTHER
+svaigalų	125	OTHER
+šaunuolis	125	OTHER
 girininkija	124	OTHER
 naugardo	124	OTHER
 papėdės	124	OTHER
@@ -25993,6 +26234,34 @@ iškils	122	OTHER	iškilti
 protingą	122	ADJECTIVE	protingas
 laikome	122	OTHER	laikyti
 bėdas	122	OTHER
+absurdiška	122	OTHER
+anekdotas	122	OTHER
+apsidrausti	122	OTHER
+atvėsti	122	OTHER
+aukotis	122	OTHER
+bagažinėje	122	OTHER
+batelių	122	NOUN,OTHER	batelis
+bejėgiai	122	OTHER
+garantuoju	122	OTHER
+išsimaudyti	122	OTHER
+išvys	122	OTHER
+kalbėt	122	OTHER
+kasdieną	122	OTHER
+netikėtumų	122	OTHER
+paaugo	122	OTHER
+pagalvos	122	OTHER
+pareikalaus	122	OTHER
+pasididžiavimą	122	OTHER
+pusdienį	122	OTHER
+ruošiuosi	122	OTHER
+sugedęs	122	OTHER
+tereikėjo	122	OTHER
+trūks	122	OTHER
+užkandžius	122	OTHER
+valgiaraštį	122	OTHER
+čiužinio	122	NOUN,OTHER	čiužinys
+čiužinį	122	NOUN,OTHER	čiužinys
+švelnumo	122	OTHER
 verčiamasi	121	OTHER
 turnyrinė	121	ADJECTIVE	turnyrinis
 salyne	121	NOUN,OTHER	salynas
@@ -26322,6 +26591,13 @@ augs	120	OTHER	augti
 instrukciją	120	NOUN,OTHER	instrukcija
 nebenori	120	OTHER
 klysti	120	VERB
+išbandėme	120	OTHER
+išvyks	120	OTHER
+pažiūrėt	120	OTHER
+skelbiu	120	OTHER
+susitvarkys	120	OTHER
+ėmiausi	120	OTHER
+žavingas	120	OTHER
 globalsportsarchive	119	OTHER
 genčiai	119	NOUN,OTHER	gentis
 šaukimu	119	OTHER
@@ -26827,6 +27103,30 @@ rožes	117	NOUN,OTHER	rožė
 rožėmis	117	NOUN,OTHER	rožė
 vakarėliai	117	NOUN,OTHER	vakarėlis
 vadinantis	117	VERB	vadinti
+apsivilkti	117	OTHER
+atlyginta	117	OTHER
+cituoju	117	OTHER
+gabaliuką	117	NOUN,OTHER	gabaliukas
+kilimėlį	117	OTHER
+lėkštutės	117	OTHER
+nepanašu	117	OTHER
+nesinaudoja	117	OTHER
+nuskambės	117	OTHER
+pakišti	117	OTHER
+patalynės	117	OTHER
+pinigėlių	117	OTHER
+pradžioj	117	OTHER
+sprendžiame	117	OTHER
+spūstys	117	OTHER
+užpakaliuką	117	OTHER
+užsispyrimas	117	OTHER
+užsispyręs	117	OTHER
+užsukite	117	OTHER
+vaikštau	117	OTHER
+valytis	117	OTHER
+vestuvinę	117	ADJECTIVE	vestuvinis
+viliojantis	117	OTHER
+šokiruoti	117	OTHER
 mianmaro	116	OTHER
 stanislavas	116	OTHER
 aukštumose	116	OTHER
@@ -27545,6 +27845,18 @@ eilinė	114	OTHER	eilinis
 šimtu	114	OTHER
 kiškį	114	NOUN,OTHER	kiškis
 meiles	114	NOUN,OTHER	meilė
+išnešė	114	OTHER
+išsikviesti	114	OTHER
+išvydau	114	OTHER
+liūdina	114	OTHER
+neįtikėtino	114	NOUN,OTHER
+nusiprausti	114	OTHER
+paguldyti	114	OTHER
+paplaukioti	114	OTHER
+rūpestingas	114	OTHER
+užsukęs	114	OTHER
+vadinas	114	OTHER
+vaikinukas	114	OTHER
 komunos	113	OTHER
 leid	113	OTHER
 rudolfas	113	OTHER
@@ -27880,6 +28192,20 @@ puokštę	112	NOUN,OTHER	puokštė
 bėgte	112	VERB	bėgti
 keisčiausia	112	ADJECTIVE	keistas
 puikiau	112	ADJECTIVE	puikus
+būkit	112	VERB	būti
+išmokys	112	OTHER
+išsiaiškinome	112	OTHER
+išsinešti	112	OTHER
+išvykau	112	OTHER
+nepasieks	112	OTHER
+nukentės	112	OTHER
+pasiruošusios	112	OTHER
+pažiūri	112	OTHER
+ruošiausi	112	OTHER
+skolingi	112	ADJECTIVE	skolingas
+stalčiuje	112	NOUN,OTHER	stalčius
+važiuot	112	OTHER
+įveiks	112	OTHER
 habsburgų	111	OTHER
 hidroelektrinės	111	OTHER
 rūdiškių	111	OTHER
@@ -28456,6 +28782,25 @@ taurėmis	109	NOUN,OTHER	taurė
 mielą	109	ADJECTIVE	mielas
 panašiau	109	ADJECTIVE	panašus
 šviesu	109	ADJECTIVE	šviesus
+atras	109	VERB
+atsidarys	109	OTHER
+bagažinė	109	OTHER
+fotografuoju	109	OTHER
+išsiskirs	109	OTHER
+jaudinasi	109	OTHER
+kreipsis	109	OTHER
+nevertėtų	109	OTHER
+nešiojau	109	OTHER
+nuostabos	109	OTHER
+nusiplauti	109	OTHER
+paprašys	109	OTHER
+pasididžiavimu	109	OTHER
+paslaugus	109	OTHER
+pastovėti	109	OTHER
+pinigėlius	109	OTHER
+susitvarko	109	OTHER
+ventiliatorių	109	OTHER
+visokiausių	109	OTHER
 gvatemalos	108	OTHER
 pogrupis	108	OTHER
 faraonas	108	NOUN,OTHER
@@ -28897,6 +29242,18 @@ genius	107	NOUN,OTHER	genys
 pirkėją	107	NOUN,OTHER	pirkėjas
 vidui	107	NOUN,OTHER	vidus
 menkiausio	107	ADJECTIVE	menkas
+apsidžiaugė	107	OTHER
+atsipalaidavęs	107	OTHER
+bateliais	107	NOUN,OTHER	batelis
+budrumą	107	OTHER
+džinsais	107	OTHER
+kepsnį	107	NOUN,OTHER	kepsnys
+maniškis	107	OTHER
+pasiliks	107	VERB	pasilikti
+pasinaudos	107	OTHER
+pasirašys	107	OTHER
+pasitikime	107	OTHER
+prižiūrės	107	OTHER
 parapinė	106	OTHER
 perleistas	106	OTHER
 debitas	106	OTHER
@@ -29504,6 +29861,18 @@ protus	104	NOUN,OTHER	protas
 turnyrams	104	NOUN,OTHER	turnyras
 turnyrais	104	NOUN,OTHER	turnyras
 klysta	104	VERB	klysti
+anekdotą	104	NOUN,OTHER	anekdotas
+kepsnių	104	NOUN,OTHER	kepsnys
+meškiukas	104	OTHER
+nebegrįš	104	OTHER
+pajudės	104	OTHER
+pamatyt	104	OTHER
+ruošėmės	104	OTHER
+skaitosi	104	OTHER
+statymai	104	OTHER
+stebiuosi	104	OTHER
+susikrauti	104	OTHER
+traškučių	104	OTHER
 viensėdis	103	OTHER
 lks	103	OTHER
 nepaprastasis	103	OTHER
@@ -29956,6 +30325,37 @@ pelnu	102	NOUN,OTHER	pelnas
 policininkams	102	NOUN,OTHER	policininkas
 geresniam	102	ADJECTIVE	geras
 pilnomis	102	ADJECTIVE	pilnas
+apačioj	102	OTHER
+apgaudinėti	102	OTHER
+aplankiau	102	OTHER
+apsidairyti	102	OTHER
+atmintinai	102	OTHER
+aukštakulniais	102	OTHER
+darbelį	102	OTHER
+išrašė	102	OTHER
+išsirinks	102	OTHER
+klostysis	102	OTHER
+meiliai	102	ADJECTIVE	meilus
+naudojatės	102	OTHER
+nepakartojami	102	OTHER
+nesiruošiu	102	OTHER
+pagirti	102	OTHER
+pasirinkome	102	OTHER
+pasivažinėjimas	102	OTHER
+pašalins	102	OTHER
+prekystalio	102	OTHER
+registratūroje	102	OTHER
+rytojų	102	OTHER
+susiduriame	102	OTHER
+susiduriu	102	OTHER
+sustojome	102	OTHER
+sutvarkys	102	OTHER
+tereikės	102	OTHER
+užsitarnauti	102	OTHER
+užšaldyti	102	OTHER
+čiužinių	102	NOUN,OTHER	čiužinys
+įkvėps	102	OTHER
+įsitikinus	102	OTHER
 angolos	101	PROPER_NOUN
 egzistavusi	101	OTHER	egzistuoti
 zur	101	OTHER
@@ -30606,6 +31006,12 @@ vyrukų	99	NOUN,OTHER	vyrukas
 šaunuolė	99	NOUN,OTHER
 žadu	99	NOUN,VERB,OTHER	žadėti
 žvakučių	99	NOUN,OTHER
+išsigandau	99	OTHER
+mėgaukis	99	OTHER
+naudojuosi	99	OTHER
+paskubėkite	99	OTHER
+rūpintųsi	99	OTHER
+šauksmą	99	OTHER
 paveikslėlio	98	OTHER
 provincijas	98	NOUN,OTHER	provincija
 frydricho	98	OTHER
@@ -31043,6 +31449,42 @@ veiklomis	97	NOUN,OTHER	veikla
 čempionatais	97	NOUN,OTHER	čempionatas
 karščiausios	97	ADJECTIVE	karštas
 kietesnis	97	ADJECTIVE	kietas
+apsidžiaugiau	97	OTHER
+asmeniška	97	OTHER
+atostogauja	97	OTHER
+atsineša	97	OTHER
+atsiųsime	97	OTHER
+būsim	97	VERB	būti
+dangtelį	97	OTHER
+fotosesiją	97	OTHER
+gardžiai	97	OTHER
+išjungimas	97	OTHER
+išleistuves	97	OTHER
+išsitraukti	97	OTHER
+komplimentų	97	OTHER
+nenutuokia	97	OTHER
+nesustoja	97	VERB
+norėjosi	97	OTHER
+nusipirkome	97	OTHER
+pagelbės	97	OTHER
+paguosti	97	OTHER
+pasidėti	97	OTHER
+pasiklysti	97	OTHER
+pasiruošus	97	OTHER
+pasitaikys	97	OTHER
+pasvajoti	97	OTHER
+pašnekovas	97	OTHER
+pažvelgus	97	OTHER
+pedalą	97	OTHER
+pirkinius	97	OTHER
+planšetę	97	OTHER
+skalbinius	97	OTHER
+skelbiame	97	OTHER
+stropiai	97	OTHER
+sujaudino	97	OTHER
+trupinių	97	OTHER
+tyliau	97	ADJECTIVE	tylus
+vienumoje	97	OTHER
 imperatoriai	96	NOUN,OTHER	imperatorius
 lygumose	96	OTHER
 finalininkai	96	OTHER
@@ -31569,6 +32011,16 @@ naudote	95	VERB	naudoti
 naudotinai	95	VERB	naudoti
 pratęs	95	VERB	prasti
 sąžininga	95	ADJECTIVE	sąžiningas
+atsarginę	95	ADJECTIVE	atsarginis
+išdžius	95	OTHER
+kvepalais	95	NOUN,OTHER	kvepalai
+pamanyti	95	OTHER
+parodžiau	95	OTHER
+pasiaukojimas	95	OTHER
+pasitikite	95	OTHER
+pažinojau	95	OTHER
+uždirbs	95	OTHER
+žvilgtelėti	95	OTHER
 vaivadijai	94	NOUN,OTHER	vaivadija
 gyvulininkyste	94	OTHER
 siaurojo	94	ADJECTIVE	siauras
@@ -32040,6 +32492,14 @@ pagavęs	93	VERB	pagauti
 skanios	93	ADJECTIVE	skanus
 sunkiam	93	ADJECTIVE	sunkus
 sunkiausią	93	ADJECTIVE	sunkus
+atsidūrėme	93	OTHER
+graužti	93	OTHER
+išsipildo	93	OTHER
+klasterių	93	OTHER
+nepaleidžia	93	OTHER
+simpatiška	93	OTHER
+simpatiškas	93	OTHER
+įstrigę	93	OTHER
 diskografija	92	OTHER
 chili	92	OTHER
 kalnakasybos	92	OTHER
@@ -32622,6 +33082,42 @@ rėkti	91	VERB
 nugaras	91	NOUN,OTHER	nugara
 stotie	91	NOUN,OTHER	stotis
 tėvuose	91	NOUN,OTHER	tėvas
+atitrūkti	91	OTHER
+aukštakulnius	91	OTHER
+dalinuosi	91	OTHER
+galvosūkis	91	OTHER
+grąžtas	91	OTHER
+inspektoriai	91	OTHER
+išrinks	91	OTHER
+ištirps	91	OTHER
+kėsinasi	91	OTHER
+matymas	91	OTHER
+naiviai	91	OTHER
+nepamirštama	91	OTHER
+neįsivaizduoja	91	OTHER
+nuojautą	91	OTHER
+nuostaba	91	OTHER
+nuėję	91	OTHER
+nušvito	91	OTHER
+pabėgioti	91	OTHER
+paklaus	91	OTHER
+pasisveikinti	91	OTHER
+paskambinęs	91	OTHER
+pašalpą	91	OTHER
+praktiška	91	OTHER
+ruošiame	91	OTHER
+skaudina	91	OTHER
+sukrėsti	91	OTHER
+sumokėjau	91	OTHER
+sutaisyti	91	OTHER
+tikiuos	91	OTHER
+tingiu	91	ADJECTIVE	tingus
+troškinį	91	OTHER
+užsidirba	91	OTHER
+užsispyrimo	91	OTHER
+užvirs	91	OTHER
+šviesiaplaukė	91	OTHER
+žadintuvas	91	OTHER
 mazovijos	90	OTHER
 atstovavę	90	OTHER	atstovauti
 čempionėmis	90	OTHER
@@ -33232,6 +33728,24 @@ karčiausiuosiuose	89	ADJECTIVE	kartus
 karčiausiojoje	89	ADJECTIVE	kartus
 karčiausiosiose	89	ADJECTIVE	kartus
 laimingus	89	ADJECTIVE	laimingas
+apgaudinėja	89	OTHER
+klausausi	89	OTHER
+klausiausi	89	OTHER
+leiskitės	89	OTHER
+nepakeliama	89	OTHER
+nevaikšto	89	OTHER
+nusivedė	89	OTHER
+pasimetęs	89	OTHER
+pasiteisinimas	89	OTHER
+pavadėlio	89	OTHER
+peržiūrėjau	89	OTHER
+rūpinkitės	89	OTHER
+skubotai	89	OTHER
+sugalvojome	89	OTHER
+tvarkoj	89	OTHER
+įsivaizduoji	89	OTHER
+šaukiasi	89	OTHER
+žavingai	89	OTHER
 mozūrų	88	OTHER
 mikėnas	88	OTHER
 minsk	88	OTHER
@@ -33834,6 +34348,20 @@ statte	87	VERB	statyti
 statytinai	87	VERB	statyti
 sutikdamas	87	VERB	sutikti
 stipresniu	87	ADJECTIVE	stiprus
+atsigaus	87	OTHER
+barbekiu	87	OTHER
+gyvuos	87	OTHER
+išgaravo	87	OTHER
+iškepė	87	OTHER
+kepsnius	87	NOUN,OTHER	kepsnys
+mažytę	87	OTHER
+nepamirš	87	OTHER
+nešiot	87	OTHER
+nuojautos	87	OTHER
+susidūrėme	87	OTHER
+tikėjotės	87	OTHER
+įtariamąjį	87	OTHER
+širdingai	87	OTHER
 valsčiui	86	OTHER
 bubių	86	OTHER
 debiutiniame	86	OTHER
@@ -34357,6 +34885,21 @@ profesoriuose	85	NOUN,OTHER	profesorius
 profesoriau	85	NOUN,OTHER	profesorius
 pyragus	85	NOUN,OTHER	pyragas
 tualetu	85	NOUN,OTHER	tualetas
+atsiduoda	85	OTHER
+atsidėkoti	85	OTHER
+batams	85	NOUN,OTHER	batas
+išsirinkau	85	OTHER
+išvadino	85	OTHER
+kačiuką	85	OTHER
+leidžiamės	85	OTHER
+mažutė	85	OTHER
+minėjote	85	OTHER
+mėgaujuosi	85	OTHER
+neįdomi	85	OTHER
+nusivyliau	85	OTHER
+pasiteisinimų	85	OTHER
+pralaimėjome	85	OTHER
+pykina	85	OTHER
 supertaurė	84	OTHER
 ančios	84	OTHER
 alpės	84	PROPER_NOUN
@@ -34948,6 +35491,44 @@ dalyvaute	83	VERB	dalyvauti
 dalyvautinai	83	VERB	dalyvauti
 įeinant	83	VERB	įeiti
 įėjus	83	VERB	įeiti
+atsidūsta	83	OTHER
+atsiųsiu	83	OTHER
+buhalteriją	83	OTHER
+dailios	83	ADJECTIVE	dailus
+dukrelę	83	OTHER
+džiaukis	83	OTHER
+grotuvo	83	OTHER
+išjungimo	83	OTHER
+išlaukti	83	OTHER
+išsispręs	83	OTHER
+jaukiau	83	ADJECTIVE	jaukus
+kalbėjausi	83	OTHER
+liukso	83	OTHER
+mokėtojai	83	OTHER
+naudosis	83	OTHER
+neparodo	83	VERB
+nuomotis	83	OTHER
+nuoširdumo	83	OTHER
+nuvažiavome	83	OTHER
+pagalvoja	83	OTHER
+panorėję	83	OTHER
+pasijausti	83	OTHER
+pasiteisinti	83	OTHER
+pasižvalgyti	83	OTHER
+pastarosiomis	83	OTHER
+polikliniką	83	OTHER
+prastumti	83	OTHER
+ramunėlių	83	OTHER
+sportbačiai	83	OTHER
+stiklainį	83	OTHER
+toksinus	83	OTHER
+tėveliai	83	OTHER
+vairavimą	83	OTHER
+įdomumo	83	OTHER
+įpusėjo	83	OTHER
+įsimintina	83	OTHER
+įvažiavo	83	OTHER
+šviesiaplaukis	83	OTHER
 lyvių	82	OTHER
 viensėdžiai	82	OTHER
 kiaušiniški	82	OTHER
@@ -35577,6 +36158,22 @@ kurtinai	81	VERB	kurti
 kvailai	81	ADJECTIVE	kvailas
 stipru	81	ADJECTIVE	stiprus
 švaru	81	ADJECTIVE	švarus
+apvertė	81	OTHER
+atvažiavome	81	OTHER
+išmuša	81	OTHER
+ištuštinti	81	OTHER
+nepasiseks	81	OTHER
+nesiskaito	81	OTHER
+neteisybė	81	OTHER
+numirusių	81	OTHER
+panorėjus	81	OTHER
+pašauti	81	OTHER
+registratūros	81	OTHER
+ryžtingas	81	OTHER
+susirūpinusi	81	OTHER
+susižeisti	81	OTHER
+trupiniai	81	OTHER
+šlamštas	81	OTHER
 filmografija	80	OTHER
 angis	80	NOUN,OTHER
 magdalenos	80	OTHER
@@ -36192,6 +36789,17 @@ gaute	79	VERB	gauti
 gautinai	79	VERB	gauti
 baisių	79	ADJECTIVE	baisus
 oficialiau	79	ADJECTIVE	oficialus
+asmeniškas	79	OTHER
+glostyti	79	OTHER
+išlydėti	79	OTHER
+nepranešė	79	OTHER
+nepranešęs	79	OTHER
+nusispjauti	79	OTHER
+panaudojau	79	OTHER
+paskubėti	79	OTHER
+sugalvos	79	OTHER
+užsispyrę	79	OTHER
+vaizdelį	79	OTHER
 imdb	78	OTHER
 dešimtmečiuose	78	NOUN,OTHER	dešimtmetis
 vfr	78	OTHER
@@ -36919,6 +37527,57 @@ neužtektų	77	VERB	užtekti
 įrodys	77	VERB	įrodyti
 švarku	77	NOUN,OTHER	švarkas
 žinojai	77	VERB	žinoti
+aktyvinti	77	OTHER
+atsigulė	77	OTHER
+atsiplėšti	77	OTHER
+aukštakulniai	77	OTHER
+banaliai	77	ADJECTIVE	banalus
+blizgučių	77	OTHER
+dėkingumas	77	OTHER
+dėvėjau	77	OTHER
+džiūgauja	77	OTHER
+egzotišką	77	OTHER
+išsigąsta	77	OTHER
+išsilaikys	77	OTHER
+išsitraukia	77	OTHER
+išsiversti	77	OTHER
+kampelį	77	OTHER
+kažkurią	77	OTHER
+mažylės	77	ADJECTIVE	mažylis
+moteriškės	77	OTHER
+mėšlungis	77	OTHER
+nepasikartotų	77	OTHER
+nepatyręs	77	OTHER
+nesitikėjome	77	OTHER
+nesklandumai	77	OTHER
+nešvarių	77	OTHER
+nusiteikimas	77	OTHER
+nušviečia	77	OTHER
+pasipuošęs	77	OTHER
+pasisvečiuoti	77	OTHER
+pasižiūriu	77	OTHER
+pašaudyti	77	OTHER
+pažvejoti	77	OTHER
+pilvuką	77	OTHER
+plojimų	77	OTHER
+prisiekiu	77	OTHER
+seksualios	77	OTHER
+siautėja	77	OTHER
+signalizaciją	77	OTHER
+skriaudžia	77	OTHER
+skylutė	77	OTHER
+stovėjimą	77	OTHER
+sumokėjęs	77	OTHER
+susilauks	77	OTHER
+susirūpinti	77	OTHER
+sutrikę	77	OTHER
+sutvarko	77	OTHER
+įgijau	77	OTHER
+įkūrėme	77	OTHER
+įstrigęs	77	OTHER
+įteiks	77	OTHER
+šildytuvą	77	OTHER
+žaist	77	OTHER
 rowspan	76	OTHER
 pilkalnio	76	OTHER
 asmenvardžio	76	NOUN,OTHER	asmenvardis
@@ -37621,6 +38280,28 @@ vilkėdama	75	VERB	vilkėti
 žengs	75	VERB	žengti
 žinotume	75	VERB	žinoti
 žinočiau	75	VERB	žinoti
+atkreipiau	75	OTHER
+atsargumas	75	OTHER
+bučiuotis	75	OTHER
+dalykėlių	75	OTHER
+dievaži	75	OTHER
+durnių	75	ADJECTIVE
+gabaliukas	75	OTHER
+išsigąsti	75	OTHER
+išsipildymas	75	OTHER
+juokingiausia	75	OTHER
+klausykitės	75	OTHER
+kokioj	75	OTHER
+mažiukas	75	OTHER
+nekvepia	75	OTHER
+pasimetė	75	OTHER
+paspaudė	75	OTHER
+paukšteliai	75	OTHER
+pražūtį	75	OTHER
+rūpinatės	75	OTHER
+užkalbinti	75	OTHER
+vestuvinis	75	OTHER
+įtikinėti	75	OTHER
 vietovardis	74	NOUN,OTHER
 aw	74	OTHER
 ostpreussen	74	OTHER
@@ -38011,6 +38692,22 @@ svarbiausiajame	74	ADJECTIVE	svarbus
 svarbiausiuosiuose	74	ADJECTIVE	svarbus
 svarbiausiojoje	74	ADJECTIVE	svarbus
 svarbiausiosiose	74	ADJECTIVE	svarbus
+anekdoto	74	NOUN,OTHER	anekdotas
+atšaukiamas	74	OTHER
+beldžiasi	74	OTHER
+kankintis	74	OTHER
+lašelį	74	OTHER
+nesiskundė	74	OTHER
+neįtikėtini	74	OTHER
+nusipirkom	74	OTHER
+nusitaikė	74	OTHER
+paminėjau	74	OTHER
+pasimetę	74	OTHER
+pyragėlius	74	OTHER
+susitarėme	74	OTHER
+sąlygom	74	OTHER
+užversti	74	OTHER
+įsitempę	74	OTHER
 sokulkos	73	OTHER
 nordliches	73	OTHER
 ortsnamenverzeichnis	73	OTHER
@@ -38793,6 +39490,27 @@ sulauksi	72	VERB	sulaukti
 tapsiu	72	VERB	tapti
 užkoduotas	72	VERB	užkoduoti
 žinosi	72	VERB	žinoti
+atpažins	72	OTHER
+fejerverkus	72	NOUN,OTHER	fejerverkas
+galvosūkį	72	OTHER
+garsenybė	72	OTHER
+glaudės	72	OTHER
+ištikrųjų	72	OTHER
+klaidžioja	72	OTHER
+kraunasi	72	OTHER
+kviečiasi	72	OTHER
+mėtosi	72	OTHER
+nusipirkt	72	OTHER
+pabaigoj	72	OTHER
+pasilikite	72	VERB	pasilikti
+pasimetusi	72	OTHER
+pasiskundė	72	OTHER
+rafinuoto	72	OTHER
+užkurti	72	OTHER
+vėjuota	72	OTHER
+įžeidimas	72	OTHER
+žingsnelis	72	OTHER
+žudytis	72	OTHER
 ligue	71	OTHER
 pelkėti	71	OTHER
 užtvenkus	71	OTHER
@@ -39515,6 +40233,70 @@ tars	70	VERB	tarti
 vertini	70	VERB	vertinti
 šitiems	70	OTHER
 šokoladinio	70	ADJECTIVE	šokoladinis
+adaptuotis	70	OTHER
+apsisprendžiau	70	OTHER
+atsigaivinti	70	OTHER
+dažnokai	70	OTHER
+gaivaus	70	ADJECTIVE	gaivus
+grakščiai	70	OTHER
+išbandys	70	OTHER
+iškeps	70	OTHER
+išsivežti	70	OTHER
+ištrintas	70	OTHER
+komplikacija	70	OTHER
+kupinos	70	OTHER
+kurjerį	70	OTHER
+kviestis	70	OTHER
+lankotės	70	OTHER
+lygiuotis	70	OTHER
+mankštintis	70	OTHER
+mažylei	70	ADJECTIVE	mažylis
+mylėtojas	70	OTHER
+nebegalėjau	70	OTHER
+negraži	70	OTHER
+nemažėja	70	OTHER
+nepajėgus	70	OTHER
+nepakartojamai	70	OTHER
+nuoskaudą	70	OTHER
+nuoširdumą	70	OTHER
+nusilenkti	70	OTHER
+nustebę	70	OTHER
+nuteikė	70	OTHER
+pagulėti	70	OTHER
+pakiša	70	OTHER
+pamestas	70	OTHER
+pamėgti	70	OTHER
+parodėme	70	OTHER
+pasidairyti	70	OTHER
+pasigauti	70	OTHER
+pelnytai	70	OTHER
+pergyventi	70	OTHER
+perpildyta	70	OTHER
+pertraukėlę	70	OTHER
+prabėga	70	OTHER
+rašinį	70	OTHER
+riedučiai	70	OTHER
+streikuoti	70	OTHER
+suformuokite	70	OTHER
+susidomėjau	70	OTHER
+susikibę	70	OTHER
+susimąsčiau	70	OTHER
+suėmimą	70	OTHER
+tarnaus	70	NOUN,OTHER
+užbaikite	70	OTHER
+užkandžiais	70	OTHER
+užsukau	70	OTHER
+vaikštinėja	70	OTHER
+čiužinys	70	OTHER
+įsiterpti	70	OTHER
+įtrauks	70	OTHER
+įžiebimo	70	OTHER
+įžvalgumas	70	OTHER
+šepetėlio	70	OTHER
+šepetėlis	70	OTHER
+šitokio	70	OTHER
+švelnumą	70	OTHER
+žvalgytis	70	OTHER
 rang	69	OTHER
 chorvedžiai	69	OTHER
 prefektūra	69	OTHER
@@ -39854,6 +40636,28 @@ vykdyte	69	VERB	vykdyti
 vykdytinai	69	VERB	vykdyti
 paskutinėms	69	ADJECTIVE	paskutinis
 vyresniam	69	ADJECTIVE	vyresnis
+apykaklę	69	OTHER
+gelbėtis	69	OTHER
+išleistuvės	69	OTHER
+išvažiavęs	69	OTHER
+jaudinosi	69	OTHER
+meldžiamės	69	OTHER
+muštis	69	OTHER
+neįsivaizdavau	69	OTHER
+nešvarūs	69	OTHER
+nusispjaut	69	OTHER
+nuvykau	69	OTHER
+paklaust	69	OTHER
+parsinešti	69	OTHER
+pasirinkai	69	OTHER
+patyrėte	69	OTHER
+perspėjimą	69	OTHER
+prispaudė	69	OTHER
+pultelį	69	OTHER
+rašiklį	69	OTHER
+ėrienos	69	OTHER
+švies	69	OTHER
+žibintuvėlis	69	OTHER
 gentyje	68	NOUN,OTHER	gentis
 gumbinės	68	OTHER
 kaštelionas	68	OTHER
@@ -40867,6 +41671,25 @@ verdu	67	VERB	virti
 vykdėme	67	VERB	vykdyti
 šitais	67	OTHER
 žaidžiate	67	VERB	žaisti
+atgaus	67	OTHER
+atsidavusi	67	OTHER
+būkim	67	VERB	būti
+imsimės	67	OTHER
+išradingas	67	OTHER
+komplimentą	67	OTHER
+lašelio	67	OTHER
+nenustebčiau	67	OTHER
+nepajutau	67	OTHER
+neįtikėtinus	67	NOUN,OTHER
+panikuoti	67	OTHER
+pažvelgęs	67	OTHER
+pridėjau	67	OTHER
+pyragėlių	67	OTHER
+suplanavę	67	OTHER
+užmokėti	67	OTHER
+vaikytis	67	OTHER
+įleido	67	OTHER
+šitokį	67	OTHER
 mogiliavo	66	OTHER
 andalūzijos	66	OTHER
 garbinama	66	OTHER	garbinti
@@ -41400,6 +42223,30 @@ pirmiausiojoje	66	ADJECTIVE	pirmas
 pirmiausiosiose	66	ADJECTIVE	pirmas
 skaniau	66	ADJECTIVE	skanus
 talentingi	66	ADJECTIVE	talentingas
+aukštybių	66	OTHER
+iškris	66	OTHER
+išpardavimą	66	OTHER
+išsinešimui	66	OTHER
+kankinasi	66	OTHER
+nenukentės	66	OTHER
+nepabandžius	66	OTHER
+neprasidėjo	66	OTHER
+nešvarius	66	OTHER
+niūrią	66	ADJECTIVE	niūrus
+normalias	66	ADJECTIVE	normalus
+nuolankus	66	OTHER
+nusileis	66	OTHER
+pasiilgstu	66	OTHER
+raminamųjų	66	OTHER
+skenavimas	66	OTHER
+suveiks	66	OTHER
+svetingi	66	OTHER
+svetingumą	66	OTHER
+užmigdyti	66	OTHER
+užsimaniau	66	OTHER
+užsispyrusi	66	OTHER
+šiurpą	66	OTHER
+žadintuvo	66	OTHER
 sembos	65	OTHER
 hegelmann	65	OTHER
 atvirųjų	65	OTHER
@@ -42725,6 +43572,98 @@ sės	64	VERB	sėti
 troškau	64	VERB	trokšti
 nevykusiai	64	VERB	vykti
 įspėtas	64	VERB	įspėti
+absurdiškas	64	OTHER
+alergiški	64	OTHER
+anoniminė	64	OTHER
+apdairiai	64	OTHER
+apdraustas	64	OTHER
+apklaustas	64	OTHER
+apmokamą	64	OTHER
+apvaizda	64	OTHER
+areštinę	64	OTHER
+atsiliepimą	64	OTHER
+atsiprašymo	64	OTHER
+atšaukia	64	OTHER
+autobusiuką	64	OTHER
+brokolių	64	OTHER
+dantukai	64	OTHER
+darbelių	64	OTHER
+dribsnius	64	NOUN,OTHER	dribsniai
+dukrelės	64	OTHER
+džiaugtųsi	64	OTHER
+fantastišką	64	OTHER
+gerbiamieji	64	OTHER
+grėstų	64	OTHER
+instinktyviai	64	OTHER
+kalbėsimės	64	OTHER
+karaliauja	64	OTHER
+krautis	64	OTHER
+kreipėmės	64	OTHER
+krikštynas	64	OTHER
+kuklumas	64	OTHER
+kvailystė	64	OTHER
+kūrybinga	64	OTHER
+megztinio	64	OTHER
+meškinas	64	OTHER
+mėsainių	64	OTHER
+nemalonią	64	ADJECTIVE	nemalonus
+nepakartojamos	64	OTHER
+nesibaigiančios	64	OTHER
+nesimatė	64	OTHER
+nesitraukia	64	OTHER
+neteisybės	64	OTHER
+neįdomūs	64	ADJECTIVE	neįdomus
+nuplėšti	64	OTHER
+nušvinta	64	OTHER
+nušvis	64	OTHER
+padėklas	64	OTHER
+padėklo	64	OTHER
+pagerėtų	64	OTHER
+pakeliauti	64	OTHER
+paprieštarauti	64	OTHER
+pasiilgo	64	OTHER
+pasikartoti	64	OTHER
+pasilikau	64	VERB	pasilikti
+pasirašiau	64	OTHER
+paskaičiau	64	OTHER
+patraukėme	64	OTHER
+paveiksliukai	64	OTHER
+pažadame	64	OTHER
+persvarstyti	64	OTHER
+pižamos	64	NOUN,OTHER	pižama
+praverčia	64	OTHER
+prisipažinimas	64	OTHER
+prisirišti	64	OTHER
+provokuoti	64	OTHER
+ratukais	64	OTHER
+rašomasis	64	VERB
+riedučiais	64	OTHER
+rūbinėje	64	OTHER
+seksualūs	64	OTHER
+skris	64	VERB
+skubėjimas	64	OTHER
+sukiojasi	64	OTHER
+susitaikymas	64	OTHER
+tobulybės	64	OTHER
+uždenkite	64	OTHER
+užkabino	64	OTHER
+užkrauti	64	OTHER
+užkrėtė	64	OTHER
+užsidėjusi	64	OTHER
+užsitraukia	64	OTHER
+užtrauktuku	64	NOUN,OTHER	užtrauktukas
+užtrauktuką	64	NOUN,OTHER	užtrauktukas
+vaišina	64	OTHER
+vartelius	64	OTHER
+viršuj	64	OTHER
+čiužiniu	64	NOUN,OTHER	čiužinys
+įsijungs	64	OTHER
+įsipareigoję	64	OTHER
+šaldytų	64	OTHER
+šlepetės	64	OTHER
+šokiruoja	64	OTHER
+švarkelį	64	OTHER
+švytinti	64	OTHER
 kalnagūbris	63	NOUN,OTHER
 vysokio	63	OTHER
 plv	63	OTHER
@@ -43591,6 +44530,28 @@ protingesni	63	ADJECTIVE	protingas
 įsitikinusiuosiuose	63	ADJECTIVE	įsitikinęs
 įsitikinusiojoje	63	ADJECTIVE	įsitikinęs
 įsitikinusiosiose	63	ADJECTIVE	įsitikinęs
+absurdiškai	63	OTHER
+atbėga	63	OTHER
+iškylą	63	OTHER
+išradinga	63	OTHER
+išvažiuos	63	OTHER
+keistuoliai	63	OTHER
+kreditinių	63	OTHER
+megztinius	63	OTHER
+neįtikėtinu	63	NOUN,OTHER
+nuėjom	63	OTHER
+padirbti	63	OTHER
+padirbėjo	63	OTHER
+pajaučiau	63	OTHER
+pakentėti	63	OTHER
+pasinaudojau	63	OTHER
+paskutinėj	63	OTHER
+pievelėje	63	OTHER
+prisipažįstu	63	OTHER
+sumaniau	63	OTHER
+taksistas	63	OTHER
+užsuks	63	OTHER
+šluostė	63	OTHER
 dėst	62	OTHER
 encyclopaedia	62	OTHER
 futbolininkės	62	OTHER
@@ -45593,6 +46554,28 @@ sutarsime	61	VERB	sutarti
 tirs	61	VERB	tirti
 įtartina	61	VERB	įtartinas
 žiūrėsiu	61	VERB	žiūrėti
+atšoko	61	OTHER
+išplauna	61	OTHER
+išsipildytų	61	OTHER
+išsiuntėme	61	OTHER
+išsiunčiau	61	OTHER
+ištraukiau	61	OTHER
+kepsnio	61	NOUN,OTHER	kepsnys
+laukiuosi	61	OTHER
+nepasirodys	61	OTHER
+nepasiseka	61	OTHER
+neįsivaizduojate	61	OTHER
+pabaigiau	61	OTHER
+pailsėjęs	61	OTHER
+prašmatnus	61	OTHER
+pyragaičių	61	OTHER
+sprendžiu	61	OTHER
+sukčiauti	61	OTHER
+susiklostys	61	OTHER
+tėvelį	61	OTHER
+užsisegti	61	OTHER
+įdomumas	61	OTHER
+žavėjausi	61	OTHER
 malajų	60	OTHER
 benino	60	OTHER
 gudijoje	60	OTHER
@@ -46355,6 +47338,41 @@ pagalbiniame	60	ADJECTIVE	pagalbinis
 pagalbiniuose	60	ADJECTIVE	pagalbinis
 pagalbinėje	60	ADJECTIVE	pagalbinis
 pagalbinėse	60	ADJECTIVE	pagalbinis
+apmokėta	60	OTHER
+atsikėliau	60	OTHER
+broliukas	60	OTHER
+detektoriaus	60	OTHER
+elgetos	60	NOUN,OTHER	elgeta
+išdavikai	60	NOUN,OTHER	išdavikas
+išprašyti	60	OTHER
+išsikapstyti	60	OTHER
+ištiesų	60	OTHER
+ketinimais	60	OTHER
+klausomės	60	OTHER
+maniškė	60	OTHER
+nepasiruošę	60	OTHER
+nesileidžia	60	OTHER
+nuspėjamas	60	OTHER
+pamatėm	60	OTHER
+pasidarbavo	60	OTHER
+pasveiks	60	OTHER
+pažadins	60	OTHER
+pažiūrėjęs	60	OTHER
+pykinimo	60	OTHER
+saviškius	60	OTHER
+skriausti	60	OTHER
+stuokos	60	OTHER
+sugedę	60	OTHER
+sustojau	60	OTHER
+taupiau	60	OTHER
+turtuoliai	60	OTHER
+tyčiojosi	60	OTHER
+užblokuotas	60	OTHER
+užprogramuotas	60	OTHER
+užsimanė	60	OTHER
+vagonėlis	60	OTHER
+įžengs	60	OTHER
+šlamštą	60	OTHER
 hinduizmo	59	OTHER
 hrsg	59	OTHER
 infobox	59	OTHER
@@ -47384,6 +48402,112 @@ veikiate	59	VERB	veikti
 vyruką	59	NOUN,OTHER	vyrukas
 šiandienai	59	NOUN,OTHER	šiandiena
 žadanti	59	VERB	žadėti
+aktyvuota	59	OTHER
+apsimetinėti	59	OTHER
+atsisuka	59	OTHER
+autoservisą	59	OTHER
+bėgiojo	59	OTHER
+dalijamės	59	OTHER
+dešimteriopai	59	OTHER
+dirželį	59	OTHER
+fantastiški	59	OTHER
+finansais	59	NOUN,OTHER	finansai
+girdėjosi	59	OTHER
+grąžto	59	OTHER
+guminius	59	OTHER
+gyvūnėlius	59	OTHER
+intriguoja	59	OTHER
+išganymas	59	OTHER
+išmes	59	OTHER
+išpildė	59	OTHER
+išveža	59	OTHER
+kambarėlį	59	OTHER
+kampelyje	59	OTHER
+keistenybė	59	OTHER
+keičiamės	59	OTHER
+kepsniai	59	NOUN,OTHER	kepsnys
+kilimėlio	59	OTHER
+knygutės	59	OTHER
+kreipsimės	59	OTHER
+lengvabūdiškai	59	OTHER
+lošimus	59	OTHER
+matuotis	59	OTHER
+matysis	59	OTHER
+neapsimoka	59	OTHER
+nebeliktų	59	OTHER
+nebrangiai	59	OTHER
+negalavimas	59	OTHER
+neginčijama	59	OTHER
+nekilnojamuoju	59	OTHER
+nenuspėjama	59	OTHER
+nepakeliamas	59	OTHER
+nepanaši	59	OTHER
+nepraeis	59	OTHER
+nerealios	59	ADJECTIVE	nerealus
+nesikandžioja	59	OTHER
+nevaisingumo	59	OTHER
+nežinioje	59	OTHER
+nežinojimas	59	OTHER
+niuansų	59	OTHER
+nukelkite	59	OTHER
+nuoskaudos	59	OTHER
+nuošaly	59	OTHER
+nusirengti	59	OTHER
+optimistiškai	59	OTHER
+pageidavimų	59	OTHER
+pajuokos	59	OTHER
+pajėgs	59	OTHER
+pakabuko	59	OTHER
+palaistyti	59	OTHER
+pasijunti	59	OTHER
+pasikelti	59	OTHER
+pasilenkė	59	OTHER
+pasipuošusi	59	OTHER
+pasireikš	59	OTHER
+pasitikslinti	59	OTHER
+pataikauti	59	OTHER
+patraukiau	59	OTHER
+paveiksliukas	59	OTHER
+pašnekovė	59	OTHER
+pašnekėti	59	OTHER
+pažymos	59	OTHER
+pilvukas	59	OTHER
+pradžiugins	59	OTHER
+priimamajame	59	VERB
+pripildė	59	OTHER
+prisiminęs	59	OTHER
+pritrūksta	59	OTHER
+purkštuvą	59	OTHER
+pūkuotas	59	OTHER
+rutuliukus	59	OTHER
+rūpestinga	59	OTHER
+silikonas	59	OTHER
+sportbačius	59	OTHER
+subtilybių	59	OTHER
+sugrįžau	59	OTHER
+sukrėtimas	59	OTHER
+surengėme	59	OTHER
+susidomės	59	OTHER
+suskambės	59	OTHER
+sužibėti	59	OTHER
+sveikinasi	59	OTHER
+sveikinimus	59	OTHER
+svečiuojasi	59	OTHER
+traškučius	59	OTHER
+užkietėjęs	59	OTHER
+užklijuoti	59	OTHER
+užprogramuoti	59	OTHER
+vaikštinėti	59	OTHER
+valgiaraščio	59	OTHER
+valytojos	59	NOUN,OTHER
+veidrodėlį	59	OTHER
+ventiliaciją	59	OTHER
+vyriai	59	ADJECTIVE
+įbrėžimas	59	OTHER
+įkarštis	59	OTHER
+šaukštelio	59	OTHER
+šildytuvus	59	OTHER
+šluostės	59	OTHER
 kolūkiai	58	NOUN,OTHER	kolūkis
 pereinamosios	58	OTHER
 fran	58	OTHER
@@ -49374,6 +50498,28 @@ varom	57	VERB	varyti
 vykdykite	57	VERB	vykdyti
 įvertink	57	VERB
 šypsausi	57	VERB	šypsotis
+asmeniško	57	OTHER
+dažytis	57	OTHER
+iškels	57	OTHER
+lažybas	57	OTHER
+monitoriuje	57	OTHER
+neaiškaus	57	ADJECTIVE	neaiškus
+nepageidaujama	57	OTHER
+nesirūpinti	57	OTHER
+nesusitvarko	57	OTHER
+nuliūdino	57	OTHER
+nuskausminamųjų	57	OTHER
+padėklą	57	OTHER
+paklausęs	57	OTHER
+panorėsite	57	OTHER
+pataikiau	57	OTHER
+prarają	57	OTHER
+prisijungiau	57	OTHER
+rakteliai	57	OTHER
+sujaudinti	57	OTHER
+užpakaliukas	57	OTHER
+šauktis	57	OTHER
+širdim	57	OTHER
 tūkstantmečiu	56	NOUN,ADJECTIVE	tūkstantmetis
 toplyga	56	OTHER
 zambruvo	56	OTHER
@@ -50560,6 +51706,43 @@ traukiu	56	VERB	traukti
 užtekę	56	VERB	užtekti
 įtartini	56	VERB	įtartinas
 žinosiu	56	VERB	žinoti
+atkirtį	56	OTHER
+beprasmiškai	56	OTHER
+dalinsimės	56	OTHER
+džiaugiuos	56	OTHER
+išmanau	56	OTHER
+išmonė	56	OTHER
+išsiųs	56	OTHER
+išvažiuoju	56	OTHER
+kuklumo	56	OTHER
+mažylę	56	OTHER
+meldžiuosi	56	OTHER
+neišgelbės	56	OTHER
+nesužinos	56	OTHER
+nuovoką	56	OTHER
+nusivalyti	56	OTHER
+nuspėjama	56	OTHER
+nutikimas	56	OTHER
+pasirašėme	56	OTHER
+pasisamdyti	56	OTHER
+pasisuks	56	OTHER
+pasukau	56	OTHER
+pavadėlį	56	OTHER
+rimtumą	56	OTHER
+saugokis	56	OTHER
+sausakimša	56	OTHER
+skanumynų	56	OTHER
+skiriamės	56	OTHER
+sugrąžins	56	OTHER
+susijungs	56	OTHER
+susirgau	56	OTHER
+svetingumas	56	OTHER
+užsidegimas	56	OTHER
+vestuvinį	56	ADJECTIVE	vestuvinis
+viliojančiai	56	OTHER
+įsivelti	56	OTHER
+įvykdys	56	OTHER
+šiurpas	56	OTHER
 migravo	55	OTHER
 kombinatas	55	OTHER
 trama	55	OTHER
@@ -51608,6 +52791,36 @@ tarybines	55	ADJECTIVE	tarybinis
 tarybinėmis	55	ADJECTIVE	tarybinis
 tarybiniuose	55	ADJECTIVE	tarybinis
 tarybinėse	55	ADJECTIVE	tarybinis
+atgims	55	OTHER
+atsparius	55	ADJECTIVE	atsparus
+intymiai	55	OTHER
+iškylos	55	OTHER
+išsilieti	55	OTHER
+išvalymas	55	OTHER
+komisinius	55	OTHER
+kreditinę	55	OTHER
+mišrainės	55	OTHER
+nepaklausė	55	OTHER
+nepasiruošęs	55	OTHER
+neteisūs	55	ADJECTIVE
+nurodinėti	55	OTHER
+pajusi	55	OTHER
+pamėgink	55	OTHER
+parekomenduoti	55	OTHER
+pasidaryt	55	OTHER
+pasikabinti	55	OTHER
+pasikalbėjome	55	OTHER
+pasiliktų	55	VERB	pasilikti
+praktikuotis	55	OTHER
+raudonuoti	55	OTHER
+sudomintų	55	OTHER
+sugedusį	55	OTHER
+užrakintos	55	OTHER
+užraktą	55	NOUN,OTHER	užraktas
+užsidarę	55	OTHER
+užvertė	55	OTHER
+šiurpuliukai	55	OTHER
+švytėjo	55	OTHER
 tallinn	54	OTHER
 korespondencinių	54	OTHER
 saugė	54	OTHER
@@ -53919,6 +55132,39 @@ sužinot	53	VERB	sužinoti
 užtikau	53	VERB	užtikti
 valgom	53	VERB	valgyti
 nežiūrėjo	53	VERB	žiūrėti
+džiaugiesi	53	OTHER
+gražuoliai	53	ADJECTIVE	gražuolis
+išdidumas	53	OTHER
+išsinešė	53	OTHER
+išsireikšti	53	OTHER
+išsirinkote	53	OTHER
+ištrinta	53	OTHER
+išvirs	53	OTHER
+juokeliai	53	OTHER
+kontroliuos	53	OTHER
+nenutuokė	53	OTHER
+nepatogumas	53	OTHER
+nepažinojo	53	OTHER
+nevykėliai	53	OTHER
+nujautė	53	OTHER
+nykštuko	53	NOUN,OTHER	nykštukas
+pagaliukų	53	OTHER
+pakabuką	53	OTHER
+pasisaugoti	53	OTHER
+pasitreniruoti	53	OTHER
+pasižiūrėjau	53	OTHER
+prasibrovė	53	OTHER
+prašėsi	53	OTHER
+prisirišęs	53	OTHER
+prislėgta	53	OTHER
+pritrūks	53	OTHER
+pykstasi	53	OTHER
+saugotojai	53	OTHER
+sąsiuvinio	53	NOUN,OTHER	sąsiuvinis
+sėdėt	53	OTHER
+užsikabinti	53	OTHER
+užtraukė	53	OTHER
+žmogutis	53	OTHER
 bahreino	52	OTHER
 paribyje	52	OTHER
 gimimų	52	NOUN,OTHER	gimimas
@@ -55268,6 +56514,39 @@ valgėm	52	VERB	valgyti
 vykau	52	VERB	vykti
 nežadu	52	VERB	žadėti
 težino	52	VERB
+apsipirkinėti	52	OTHER
+atgalinis	52	OTHER
+atsistojau	52	OTHER
+bailiai	52	NOUN,OTHER	bailys
+broliukai	52	OTHER
+būtumėt	52	VERB	būti
+išklausys	52	OTHER
+išsisprendė	52	OTHER
+išskėstomis	52	OTHER
+kiaušinienę	52	OTHER
+klasiokai	52	OTHER
+kūdikėlis	52	OTHER
+lemtingos	52	OTHER
+nebeturės	52	OTHER
+neprošal	52	OTHER
+nesitikiu	52	OTHER
+nutukusių	52	OTHER
+paplepėti	52	OTHER
+parduot	52	OTHER
+pasiruošia	52	OTHER
+pasitiksime	52	OTHER
+pažiūriu	52	OTHER
+peiliuku	52	OTHER
+pociūtė	52	OTHER
+raktelius	52	OTHER
+skrudintos	52	OTHER
+sulaužytas	52	OTHER
+sutapimų	52	OTHER
+suveikti	52	OTHER
+tėveliui	52	OTHER
+vaikosi	52	OTHER
+vakarykščio	52	OTHER
+įsidarbinau	52	OTHER
 dirvožemiai	51	OTHER
 užšąla	51	OTHER
 geschichte	51	OTHER
@@ -56624,6 +57903,149 @@ vykstu	51	VERB	vykti
 šaukiu	51	VERB	šaukti
 šuoliui	51	NOUN,OTHER	šuolis
 šviestų	51	VERB	šviesti
+apmokėtas	51	OTHER
+apsivilkęs	51	OTHER
+atidėlioti	51	OTHER
+atitaisyti	51	OTHER
+atkaklumą	51	OTHER
+atpalaiduoti	51	OTHER
+atsikelia	51	OTHER
+atsipalaidavo	51	OTHER
+atsiremti	51	OTHER
+atsistoję	51	OTHER
+auginame	51	OTHER
+aukštakulnių	51	OTHER
+bankrutuoti	51	OTHER
+bebūtum	51	OTHER
+dalinomės	51	OTHER
+draugiškumo	51	OTHER
+drožlės	51	OTHER
+dėjimas	51	OTHER
+dėkingos	51	OTHER
+džiaugėmės	51	OTHER
+egzotiška	51	OTHER
+gauruotas	51	OTHER
+gobtuvas	51	OTHER
+grūdinto	51	OTHER
+gyvūnėlis	51	OTHER
+išleistuvėms	51	OTHER
+išpildo	51	OTHER
+išrinktoji	51	VERB
+išsigydyti	51	OTHER
+išsikalbėti	51	OTHER
+išsipasakoti	51	OTHER
+išvažiavimas	51	OTHER
+išvažiavome	51	OTHER
+jaukumo	51	OTHER
+jausmingai	51	OTHER
+kalorijos	51	OTHER
+kažkuria	51	OTHER
+keistenybių	51	OTHER
+kepenėlių	51	OTHER
+klausymas	51	OTHER
+klausėmės	51	OTHER
+kojytė	51	OTHER
+kopijuoja	51	OTHER
+kurstymo	51	OTHER
+kvėpuojantis	51	OTHER
+laistyti	51	OTHER
+laiškelį	51	OTHER
+lankomės	51	OTHER
+lašišą	51	OTHER
+lygintis	51	OTHER
+miegojimo	51	OTHER
+mobiliaisiais	51	ADJECTIVE	mobilus
+motoro	51	NOUN,OTHER	motoras
+mėgėja	51	OTHER
+mėsainiai	51	OTHER
+nebemato	51	VERB
+neišgali	51	OTHER
+neišsigąskite	51	OTHER
+nemalonūs	51	ADJECTIVE	nemalonus
+nepakenkė	51	OTHER
+nesimoko	51	OTHER
+nesiskundžia	51	OTHER
+neužsiminė	51	OTHER
+neįsivaizduojame	51	OTHER
+neįtakoja	51	OTHER
+nešvarios	51	OTHER
+nežinomybė	51	OTHER
+niūrios	51	ADJECTIVE	niūrus
+nuoskaudų	51	OTHER
+nuotakai	51	OTHER
+nuovokos	51	OTHER
+nusilpęs	51	OTHER
+nusivylimų	51	OTHER
+nuskriaustas	51	OTHER
+nuskusti	51	OTHER
+nuteikti	51	OTHER
+paaiškėtų	51	OTHER
+pagaliuko	51	OTHER
+paguldyta	51	OTHER
+paguodą	51	OTHER
+pajustų	51	OTHER
+paklusnus	51	OTHER
+pamokys	51	OTHER
+pamėginsiu	51	OTHER
+paryčių	51	OTHER
+pasiginčyti	51	OTHER
+pasikartosiu	51	OTHER
+pasirenku	51	OTHER
+pasitikinti	51	OTHER
+paskatinimas	51	OTHER
+pastūmėti	51	OTHER
+pasvarstyti	51	OTHER
+patrauktų	51	OTHER
+pavažiuoti	51	OTHER
+pažeminimą	51	OTHER
+persiuntė	51	OTHER
+persėsti	51	OTHER
+plojimais	51	OTHER
+pradedantysis	51	VERB
+pradžiugino	51	OTHER
+priminimą	51	OTHER
+prisipildė	51	OTHER
+prislėgti	51	OTHER
+prižiūrime	51	OTHER
+pyragaičius	51	OTHER
+rankogaliai	51	OTHER
+raštiško	51	OTHER
+rezervuotas	51	OTHER
+ruošiesi	51	OTHER
+rūpinuosi	51	OTHER
+skaudžiau	51	OTHER
+sklindantį	51	OTHER
+sportuoju	51	OTHER
+stalčiuose	51	NOUN,OTHER	stalčius
+stebėjausi	51	OTHER
+stilingą	51	OTHER
+stovyklauti	51	OTHER
+sukontroliuoti	51	OTHER
+supažindins	51	OTHER
+susitaikymą	51	OTHER
+suspaudė	51	OTHER
+sustiprės	51	OTHER
+sutvarkome	51	OTHER
+utėlių	51	NOUN,OTHER	utėlė
+užsidaręs	51	OTHER
+užsidėjau	51	OTHER
+užsidėjus	51	OTHER
+užsimesti	51	OTHER
+užsisako	51	OTHER
+užspausti	51	OTHER
+užsuku	51	OTHER
+užtraukia	51	OTHER
+vadžias	51	OTHER
+vaikštinėjo	51	OTHER
+verdiktas	51	OTHER
+vibratorių	51	OTHER
+viliojanti	51	OTHER
+viršijimą	51	OTHER
+įkeisti	51	OTHER
+įsirašyti	51	OTHER
+įsitempęs	51	OTHER
+šypsodamasis	51	OTHER
+žingsnelį	51	OTHER
 glžk	50	OTHER
 fokker	50	OTHER
 rotten	50	OTHER
@@ -57878,6 +59300,34 @@ sąžiningi	50	ADJECTIVE	sąžiningas
 šviesiausiuosiuose	50	ADJECTIVE	šviesus
 šviesiausiojoje	50	ADJECTIVE	šviesus
 šviesiausiosiose	50	ADJECTIVE	šviesus
+atpalaiduos	50	OTHER
+didenybė	50	OTHER
+implantų	50	OTHER
+iškepiau	50	OTHER
+jaudinausi	50	OTHER
+kokiom	50	OTHER
+lankėtės	50	OTHER
+mažumėlę	50	OTHER
+mėgavausi	50	OTHER
+nepamatė	50	OTHER
+nuotolinį	50	OTHER
+pakrypsta	50	OTHER
+pasaugoti	50	OTHER
+pašėlę	50	OTHER
+pažvelgia	50	OTHER
+plastikiniuose	50	ADJECTIVE	plastikinis
+pustrečių	50	OTHER
+rytojui	50	NOUN,OTHER	rytojus
+ryžtinga	50	OTHER
+susipažįstant	50	OTHER
+sužinojote	50	OTHER
+trukdžiai	50	OTHER
+užsiminiau	50	OTHER
+užsuk	50	OTHER
+vaikštome	50	OTHER
+vėlavimą	50	OTHER
+šaltakraujiškai	50	OTHER
+šnekėtis	50	OTHER
 įlankų	49	NOUN,OTHER	įlanka
 stažavo	49	OTHER
 padalijimą	49	OTHER
@@ -59727,6 +61177,41 @@ vizijoje	49	NOUN,OTHER	vizija
 vykdau	49	VERB	vykdyti
 neįrodo	49	VERB	įrodyti
 žiūrėdavau	49	VERB	žiūrėti
+anekdotus	49	NOUN,OTHER	anekdotas
+apšilimas	49	OTHER
+blėsta	49	OTHER
+ekstremalų	49	OTHER
+galingieji	49	VERB	galingas
+ilgiuosi	49	OTHER
+išsiskyrėme	49	OTHER
+ištrina	49	OTHER
+juokelių	49	OTHER
+kastuvu	49	OTHER
+keistokas	49	OTHER
+kraustosi	49	OTHER
+krautuvėlė	49	OTHER
+laimikiu	49	OTHER
+meškiuko	49	OTHER
+neatsiliepė	49	OTHER
+nesiskundžiu	49	OTHER
+nusiunčiau	49	OTHER
+pasidomėjau	49	OTHER
+pasikeičiau	49	OTHER
+pašėlusiai	49	OTHER
+perpildytas	49	OTHER
+priešpiečių	49	OTHER
+savaitėm	49	OTHER
+stengiuos	49	OTHER
+susipažinote	49	OTHER
+suskambėjo	49	OTHER
+terorizuoja	49	OTHER
+traškus	49	OTHER
+užsukusi	49	OTHER
+šiukšliadėžę	49	OTHER
+šventėm	49	OTHER
+žadintuvą	49	OTHER
+žaislinis	49	OTHER
+žvėriškai	49	ADJECTIVE	žvėriškas
 suteka	48	OTHER
 olimpija	48	OTHER
 bratislava	48	PROPER_NOUN
@@ -61074,6 +62559,35 @@ vyktumėte	48	VERB	vykti
 nežavi	48	VERB	žavėti
 žiūrėtume	48	VERB	žiūrėti
 žvakutę	48	NOUN,OTHER
+apsinuodijo	48	OTHER
+apsvaigus	48	OTHER
+atsiliekame	48	OTHER
+atvažiuoju	48	OTHER
+būsit	48	VERB	būti
+daugiafunkcinė	48	OTHER
+egzotiškus	48	OTHER
+eterinį	48	OTHER
+gerbėjos	48	NOUN,OTHER
+išlindęs	48	OTHER
+išstudijuoti	48	OTHER
+kaltinamąjį	48	OTHER
+kryžiažodžius	48	OTHER
+nenuspėjami	48	OTHER
+nepagarbiai	48	OTHER
+nepažinojau	48	OTHER
+nesam	48	VERB	nesi
+pasikartos	48	OTHER
+pirmakursiai	48	OTHER
+priemonėm	48	OTHER
+ryžtingą	48	OTHER
+sugroti	48	OTHER
+sveiksta	48	OTHER
+užsidėjęs	48	OTHER
+įsiteikti	48	OTHER
+įžvalgus	48	OTHER
+šokiruotas	48	OTHER
+žemaitienė	48	OTHER
+žuvelę	48	OTHER
 anduose	47	OTHER
 amazonijos	47	OTHER
 labguvos	47	OTHER
@@ -62829,6 +64343,39 @@ nevalgė	47	VERB	valgyti
 verčiu	47	VERB	versti
 viriau	47	VERB	virti
 šuneliai	47	NOUN,OTHER	šunelis
+apmokės	47	OTHER
+aprūpins	47	OTHER
+apsikabinti	47	OTHER
+apsėsti	47	OTHER
+atsargesni	47	ADJECTIVE	atsargus
+atsikeliu	47	OTHER
+budėjimą	47	OTHER
+dosnumą	47	OTHER
+išdrįstų	47	OTHER
+išsitraukiau	47	OTHER
+klausomasi	47	OTHER
+korumpuoti	47	OTHER
+kramtomosios	47	VERB
+linksmumo	47	OTHER
+nepasikartos	47	OTHER
+neprieštarautų	47	OTHER
+nesamonė	47	OTHER
+nesvarumo	47	OTHER
+oligarchai	47	NOUN,OTHER	oligarchas
+operuoja	47	OTHER
+pasiaukoti	47	OTHER
+pasijaučiau	47	OTHER
+pasimylėti	47	OTHER
+pasisektų	47	OTHER
+pavalgęs	47	OTHER
+senutės	47	OTHER
+slaugytojas	47	OTHER
+stikliuką	47	OTHER
+suklaidino	47	OTHER
+triumfuoja	47	OTHER
+vaikštai	47	OTHER
+vežioja	47	OTHER
+įsileido	47	OTHER
 vandenvardinis	46	OTHER
 čartoriskis	46	PROPER_NOUN
 aukštikalnių	46	OTHER
@@ -66130,6 +67677,209 @@ sutiktą	45	VERB	sutikti
 tiriame	45	VERB	tirti
 neverk	45	VERB
 vogtų	45	VERB	vogti
+analitikė	45	OTHER
+antkaklis	45	OTHER
+antrankiais	45	OTHER
+apsilankiau	45	OTHER
+apsistojome	45	OTHER
+apsukas	45	OTHER
+apsvaigę	45	OTHER
+apšilti	45	OTHER
+apžiūrinėti	45	OTHER
+atgalios	45	OTHER
+atsidavimu	45	OTHER
+atsiklausti	45	OTHER
+atsikratykite	45	OTHER
+atsikėlusi	45	OTHER
+atsiprašinėti	45	OTHER
+atsistatyti	45	OTHER
+atsitiktinumų	45	OTHER
+atvažiuotų	45	OTHER
+atšaukimas	45	OTHER
+auginau	45	OTHER
+augintinis	45	OTHER
+ausytės	45	OTHER
+autobusiuko	45	OTHER
+autodalių	45	OTHER
+bankrutuoja	45	OTHER
+bejėgiškai	45	OTHER
+beribės	45	ADJECTIVE	beribis
+besąlygiška	45	OTHER
+biurokratai	45	OTHER
+blizgučiais	45	OTHER
+blokuojamas	45	OTHER
+dantukus	45	OTHER
+daviklius	45	OTHER
+didelėm	45	OTHER
+didžius	45	NOUN,OTHER	didis
+diskomfortą	45	OTHER
+dubenėlį	45	OTHER
+dulkinimas	45	OTHER
+džiovintuvas	45	OTHER
+efektinga	45	OTHER
+fejerverkais	45	NOUN,OTHER	fejerverkas
+galvojimas	45	OTHER
+gardaus	45	NOUN,OTHER
+gražuolį	45	OTHER
+griovimas	45	OTHER
+grūdintas	45	OTHER
+gyvenimiška	45	OTHER
+idealių	45	ADJECTIVE	idealus
+išdidūs	45	OTHER
+išdrįs	45	OTHER
+išeit	45	OTHER
+išgertuvių	45	OTHER
+išklauso	45	OTHER
+išleidžiame	45	OTHER
+išmanantis	45	OTHER
+išmanome	45	OTHER
+išradingi	45	OTHER
+išsaugos	45	OTHER
+išsikepti	45	OTHER
+išsirinkome	45	OTHER
+išskalbti	45	OTHER
+išskirs	45	OTHER
+išvydome	45	OTHER
+kalbinti	45	OTHER
+kažkuri	45	OTHER
+kažkuriam	45	OTHER
+kibirus	45	NOUN,OTHER	kibiras
+knygutė	45	OTHER
+krikštynų	45	OTHER
+lankstinukų	45	OTHER
+liepsnoja	45	OTHER
+linksmybėms	45	OTHER
+lošėjų	45	OTHER
+marinuotų	45	OTHER
+megztinių	45	OTHER
+mečiai	45	OTHER
+minėjęs	45	OTHER
+mirtingojo	45	OTHER
+mylimiausią	45	OTHER
+naudojausi	45	OTHER
+nebaisus	45	OTHER
+nedidukas	45	OTHER
+nekilnojamas	45	OTHER
+nenusiminkite	45	OTHER
+nepajėgs	45	OTHER
+nepakartojamo	45	OTHER
+nepakartojamu	45	OTHER
+nesikeis	45	OTHER
+nesimatytų	45	OTHER
+nesitikėkite	45	OTHER
+nesustos	45	VERB
+nesuveikė	45	OTHER
+neįsivaizduojama	45	OTHER
+nežinios	45	OTHER
+nubraukti	45	OTHER
+nuleidimas	45	OTHER
+nuomininko	45	OTHER
+nusprendžiu	45	OTHER
+nutikimą	45	OTHER
+nuvykome	45	OTHER
+nėrimas	45	OTHER
+pajaus	45	OTHER
+paklusnūs	45	OTHER
+palydės	45	OTHER
+parsisiunčiau	45	OTHER
+pasigailėti	45	OTHER
+pasiplaukiojimas	45	OTHER
+pasirengusios	45	OTHER
+pasiryžimas	45	OTHER
+paskubėk	45	OTHER
+paslėps	45	OTHER
+patalynė	45	OTHER
+paėmusi	45	OTHER
+pedalas	45	NOUN,OTHER
+persikėlėme	45	OTHER
+perskaitėte	45	OTHER
+pievelės	45	OTHER
+piktinasi	45	OTHER
+plakimą	45	OTHER
+pokylio	45	OTHER
+popierėlis	45	OTHER
+pozityvus	45	OTHER
+praskaidrinti	45	OTHER
+priaugti	45	OTHER
+priemokos	45	OTHER
+prievartavimas	45	OTHER
+priklijuoti	45	OTHER
+prisirišę	45	OTHER
+privažiavo	45	OTHER
+puikuotis	45	OTHER
+purkštuvas	45	OTHER
+rankinukas	45	OTHER
+raštišką	45	OTHER
+registratūra	45	OTHER
+reikalingumas	45	OTHER
+rožine	45	ADJECTIVE	rožinis
+rožinę	45	ADJECTIVE	rožinis
+skambiai	45	OTHER
+skautus	45	OTHER
+skolininkų	45	OTHER
+skrupulų	45	OTHER
+skubotų	45	OTHER
+spontaniškas	45	OTHER
+sprendžiate	45	OTHER
+stojasi	45	OTHER
+suabejojau	45	OTHER
+subsidiją	45	OTHER
+sudainuoti	45	OTHER
+sudėjęs	45	OTHER
+sugalvotų	45	OTHER
+sukramtyti	45	OTHER
+sumaišyk	45	OTHER
+supyksta	45	OTHER
+susidariau	45	OTHER
+susipažins	45	OTHER
+susivaldyti	45	OTHER
+susižavėję	45	OTHER
+suskaičiavus	45	OTHER
+sutvėrė	45	OTHER
+sveikti	45	OTHER
+svetimkūnis	45	OTHER
+sėdėjimas	45	OTHER
+taisytis	45	OTHER
+taktiškai	45	OTHER
+taupyklė	45	OTHER
+trupinius	45	OTHER
+tėvystę	45	OTHER
+uždėjau	45	OTHER
+užkandžio	45	OTHER
+užkrečiamas	45	OTHER
+užsideda	45	OTHER
+užsirišti	45	OTHER
+užsukę	45	OTHER
+valytuvai	45	OTHER
+vekselį	45	OTHER
+vizitinės	45	OTHER
+čiužinius	45	NOUN,OTHER	čiužinys
+įbrėžimus	45	OTHER
+įbrėžimų	45	OTHER
+įgaliojimo	45	OTHER
+įgaliojimą	45	OTHER
+įlaipinimo	45	OTHER
+įmoka	45	OTHER
+įpratusi	45	OTHER
+įsigijote	45	OTHER
+įsikibęs	45	OTHER
+įsileidžia	45	OTHER
+įvairiom	45	OTHER
+šaukėsi	45	OTHER
+šaukštelius	45	OTHER
+šeimyninio	45	ADJECTIVE	šeimyninis
+šilkinė	45	OTHER
+šiltnamį	45	OTHER
+širšių	45	NOUN,OTHER	širšė
+šiurpi	45	OTHER
+šmeižtą	45	NOUN,OTHER	šmeižtas
+žemiškas	45	OTHER
+ženkliuką	45	OTHER
+žingsneliais	45	OTHER
+žingsnelių	45	OTHER
+žmoniškumą	45	OTHER
+žvelgiame	45	OTHER
+žymeklį	45	OTHER
 žoržas	44	OTHER
 volfgangas	44	OTHER
 kalnyne	44	NOUN,OTHER	kalnynas
@@ -67889,6 +69639,34 @@ vairuos	44	VERB	vairuoti
 valandėlei	44	NOUN,OTHER	valandėlė
 šikną	44	NOUN,OTHER	šikna
 žinojom	44	VERB	žinoti
+beprasmė	44	OTHER
+bučiau	44	OTHER
+griausmas	44	OTHER
+gyvūnėlį	44	OTHER
+iškrova	44	OTHER
+išsikrauti	44	OTHER
+išsprūdo	44	OTHER
+kabinėtis	44	OTHER
+kalbėkitės	44	OTHER
+mokinti	44	VERB
+nenumanė	44	OTHER
+nenusakomas	44	OTHER
+nesidžiaugia	44	OTHER
+nesugalvojau	44	OTHER
+pamatėte	44	OTHER
+panašėja	44	OTHER
+paragavęs	44	OTHER
+pažeminta	44	OTHER
+plėšia	44	OTHER
+prisilietė	44	OTHER
+savimeilę	44	NOUN,OTHER	savimeilė
+sudaryt	44	OTHER
+suskaičiavau	44	OTHER
+užkandinės	44	OTHER
+užkratą	44	OTHER
+užverti	44	OTHER
+vestuvinio	44	ADJECTIVE	vestuvinis
+įsibrauti	44	OTHER
 gorskis	43	OTHER
 rn	43	OTHER
 rodūnios	43	OTHER
@@ -69819,6 +71597,42 @@ vyriškiu	43	NOUN,OTHER	vyriškis
 vyrukus	43	NOUN,OTHER	vyrukas
 šituose	43	OTHER
 žiūrėsite	43	VERB	žiūrėti
+alsavimą	43	OTHER
+atgausite	43	OTHER
+atšoka	43	OTHER
+dvejoja	43	OTHER
+egzotiško	43	OTHER
+instruktažą	43	OTHER
+isteriją	43	NOUN,OTHER	isterija
+išaiškės	43	OTHER
+išdidi	43	OTHER
+išgydo	43	OTHER
+išpildys	43	OTHER
+kempiniukas	43	OTHER
+kontraceptikų	43	OTHER
+motorą	43	NOUN,OTHER	motoras
+mėsainius	43	OTHER
+nebegalėtų	43	OTHER
+nepraleis	43	OTHER
+nubėgau	43	OTHER
+nukritimo	43	OTHER
+padebesiais	43	OTHER
+pagyros	43	OTHER
+pasiklydo	43	OTHER
+pranešiau	43	OTHER
+priaugau	43	OTHER
+prisiims	43	OTHER
+skalbyklos	43	OTHER
+snaudžia	43	OTHER
+spontaniška	43	OTHER
+sutapimai	43	OTHER
+troškinio	43	OTHER
+užlipęs	43	OTHER
+vilkėjau	43	OTHER
+įkalbinėti	43	OTHER
+įleidžia	43	OTHER
+šeria	43	OTHER
+šlovina	43	OTHER
 panonijos	42	OTHER
 litewskiego	42	OTHER
 laivybai	42	OTHER
@@ -71634,6 +73448,51 @@ specialiausiuosiuose	42	ADJECTIVE	specialus
 specialiausiojoje	42	ADJECTIVE	specialus
 specialiausiosiose	42	ADJECTIVE	specialus
 žavūs	42	ADJECTIVE	žavus
+antkaklį	42	OTHER
+atsipalaidavus	42	OTHER
+benutiktų	42	VERB
+broliuką	42	OTHER
+dvejoti	42	OTHER
+ikrais	42	OTHER
+išsiblaškęs	42	OTHER
+išsisuko	42	OTHER
+jaudinuosi	42	OTHER
+klaidžiojo	42	OTHER
+kraštutiniu	42	OTHER
+kvėpavo	42	OTHER
+mobiliu	42	ADJECTIVE	mobilus
+narvelį	42	OTHER
+nenešioju	42	OTHER
+nepamačiau	42	OTHER
+nesibaigtų	42	OTHER
+nesimatys	42	OTHER
+nesugalvojo	42	OTHER
+nesvarbūs	42	ADJECTIVE	nesvarbus
+numiršta	42	OTHER
+nusidėjėliai	42	OTHER
+pametęs	42	OTHER
+pamėginau	42	OTHER
+pašėlti	42	OTHER
+pobūvį	42	OTHER
+prabėgs	42	OTHER
+prapuolė	42	OTHER
+priartės	42	OTHER
+priimamąjį	42	VERB
+prisidėjau	42	OTHER
+prisilietimų	42	OTHER
+pykinti	42	OTHER
+skruzdės	42	OTHER
+sugrius	42	OTHER
+suteikėme	42	OTHER
+testuoja	42	OTHER
+trupučiuką	42	OTHER
+tuštybė	42	OTHER
+užrakinta	42	OTHER
+užtrukau	42	OTHER
+vizitinę	42	OTHER
+įdėjome	42	OTHER
+įžeidžia	42	OTHER
+šypsenėlė	42	OTHER
 dialektų	41	OTHER
 sueco	41	OTHER
 vėlyvuoju	41	OTHER
@@ -73900,6 +75759,72 @@ septintiausiosiose	41	ADJECTIVE	septintas
 žemiausiojoje	41	ADJECTIVE	žemas
 žemiausiosiose	41	ADJECTIVE	žemas
 žmogiškų	41	ADJECTIVE	žmogiškas
+aprengtas	41	OTHER
+audiovizualinės	41	OTHER
+durniai	41	ADJECTIVE
+durnius	41	ADJECTIVE
+glamonių	41	OTHER
+hormoninės	41	OTHER
+išdidumo	41	OTHER
+išdrįsau	41	OTHER
+išdykęs	41	OTHER
+iškvėpkite	41	OTHER
+išlaisvins	41	OTHER
+išsekusi	41	OTHER
+išsireiškimas	41	OTHER
+išsisukinėti	41	OTHER
+išvirė	41	OTHER
+juokelius	41	OTHER
+kartosis	41	OTHER
+kibirkštį	41	OTHER
+lenkiasi	41	OTHER
+loteriją	41	OTHER
+mažyte	41	OTHER
+mergaitiška	41	OTHER
+milijardierių	41	OTHER
+mėgstamiausio	41	OTHER
+nakvojo	41	OTHER
+nebedirba	41	VERB
+nedaugiau	41	OTHER
+nenormaliai	41	OTHER
+nepamatys	41	OTHER
+nešvarų	41	OTHER
+nuliūdinti	41	OTHER
+nusinešti	41	OTHER
+nusisukti	41	OTHER
+nuėmiau	41	OTHER
+nušvitimas	41	OTHER
+pabėgs	41	OTHER
+pamėginkime	41	OTHER
+pasielgiau	41	OTHER
+pasilaikyti	41	OTHER
+pasilieku	41	OTHER
+pavyzdingas	41	OTHER
+pažemino	41	OTHER
+peržiūrės	41	OTHER
+prasiblaškyti	41	OTHER
+prievartavimo	41	OTHER
+prisipažins	41	OTHER
+rašiklio	41	OTHER
+rašikliu	41	OTHER
+sekliai	41	OTHER
+seniūnaitis	41	OTHER
+situacijoj	41	OTHER
+skaudinti	41	OTHER
+sujaudintas	41	OTHER
+sujaukti	41	OTHER
+surašiau	41	OTHER
+sveikintis	41	OTHER
+tikroviška	41	OTHER
+truputėli	41	OTHER
+turtingesnė	41	OTHER
+užkandinė	41	OTHER
+užsidarys	41	OTHER
+įskaudino	41	OTHER
+įstrigusi	41	OTHER
+šakutę	41	NOUN,OTHER	šakutė
+šokiruota	41	OTHER
+žvilga	41	OTHER
 neįsitvirtino	40	OTHER
 patvinsta	40	OTHER
 dramaturgai	40	OTHER

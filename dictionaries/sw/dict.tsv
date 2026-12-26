@@ -785,6 +785,7 @@ tamthilia	1884	NOUN,OTHER
 vyake	1878	ADJECTIVE
 ile	1868	ADJECTIVE
 mfupi	1865	ADJECTIVE
+nitakuwa	1864	VERB	wa
 kuzaliwa	1859	OTHER
 kusoma	1857	VERB	soma
 alihitimu	1857	OTHER
@@ -1172,6 +1173,7 @@ ama	1123	OTHER
 mawaziri	1123	NOUN,OTHER	waziri
 ulimwenguni	1120	OTHER
 kibiashara	1119	ADJECTIVE
+unafikiria	1119	VERB	fikiria
 waarabu	1117	NOUN,OTHER	mwarabu
 pande	1115	NOUN,OTHER
 jipya	1115	ADJECTIVE
@@ -1346,6 +1348,9 @@ nyeusi	935	ADJECTIVE
 rafiki	932	NOUN,OTHER
 magazeti	932	NOUN,OTHER	gazeti
 hisia	932	NOUN,OTHER
+nashangaa	932	VERB
+nilinunua	932	VERB
+unafikiri	932	VERB
 mapato	930	NOUN,OTHER	pato
 mavazi	929	NOUN,OTHER	vazi
 manispaa	929	NOUN,OTHER
@@ -1599,6 +1604,7 @@ ngono	748	NOUN,OTHER
 vikosi	747	NOUN,OTHER	kikosi
 maafisa	747	NOUN,OTHER	afisa
 ilishinda	747	OTHER	shinda
+hujambo	746	OTHER
 kiyahudi	745	ADJECTIVE
 uliofuata	744	OTHER	fuata
 kupita	742	VERB	pita
@@ -1960,6 +1966,14 @@ alitangazwa	562	OTHER
 farasi	561	NOUN,OTHER
 athi-galana-sabaki	561	OTHER
 ushindani	560	NOUN,OTHER
+chajio	560	NOUN,OTHER
+kwaheri	560	OTHER
+niletee	560	VERB
+nilikwenda	560	VERB	enda
+samahani	560	OTHER
+sebuleni	560	NOUN,OTHER
+unaenda	560	VERB	enda
+unapendeza	560	VERB
 wito	559	NOUN,OTHER
 funguvisiwa	559	OTHER
 lahaja	558	NOUN,OTHER
@@ -2606,6 +2620,14 @@ manyoya	374	NOUN,OTHER	unyoya
 drc	374	OTHER
 jinai	373	NOUN,OTHER
 uvimbe	373	NOUN,VERB	vimba
+aisee	373	OTHER
+alilia	373	VERB	lia
+laiti	373	OTHER
+maktabani	373	OTHER
+nafikiri	373	VERB
+nashindwa	373	VERB
+nyinyi	373	OTHER
+sielewi	373	VERB
 mkatoliki	372	NOUN,OTHER
 mkufunzi	372	NOUN,OTHER
 astronomia	371	NOUN,OTHER
@@ -3044,7 +3066,7 @@ figo	296	NOUN,OTHER
 afrocrowd	296	OTHER
 ulisababisha	295	OTHER
 zima	295	VERB,ADJECTIVE
-unaonyesha	295	OTHER
+unaonyesha	295	OTHER	onyesha
 pdf	295	OTHER
 matano	295	ADJECTIVE
 kivita	295	ADJECTIVE
@@ -3175,7 +3197,7 @@ mabwawa	277	NOUN,OTHER	bwawa
 waraka	277	NOUN,OTHER
 siaya	277	OTHER
 limetokana	276	OTHER
-zinaonyesha	276	OTHER
+zinaonyesha	276	OTHER	onyesha
 luka	276	PROPER_NOUN
 chui	276	NOUN,OTHER
 kidato	276	NOUN,OTHER
@@ -3232,7 +3254,7 @@ alifaulu	269	OTHER	faulu
 dei	269	NOUN,OTHER
 hedhi	269	NOUN,OTHER
 hakimu	268	NOUN,VERB
-kupitisha	268	OTHER
+kupitisha	268	OTHER	pitisha
 kukatwa	268	OTHER
 uongo	268	NOUN,OTHER
 umakini	268	NOUN,OTHER
@@ -3390,7 +3412,7 @@ kutengenezwa	252	OTHER
 shina	252	OTHER
 msituni	252	OTHER
 ukuu	252	NOUN,OTHER
-huonyesha	252	OTHER
+huonyesha	252	OTHER	onyesha
 mabomu	252	NOUN,OTHER	bomu
 mchapishaji	252	NOUN,OTHER
 hufanywa	251	OTHER
@@ -3634,7 +3656,7 @@ inategemea	227	OTHER	tegemea
 nguruwe	227	NOUN,OTHER
 nasa	227	VERB
 magofu	227	NOUN,OTHER	gofu
-alibadilisha	227	OTHER
+alibadilisha	227	OTHER	badilisha
 unategemea	227	VERB	tegemea
 wamebaki	227	OTHER	baki
 alitambuliwa	227	OTHER
@@ -3845,7 +3867,7 @@ undani	207	OTHER
 dhamana	207	NOUN,OTHER
 kupitishwa	207	OTHER
 kusali	207	VERB	sali
-hupunguza	207	OTHER
+hupunguza	207	OTHER	punguza
 jomo	207	OTHER
 odinga	207	PROPER_NOUN
 madarasa	207	NOUN,OTHER	darasa
@@ -3880,7 +3902,7 @@ walemavu	205	NOUN,OTHER	mlemavu
 mwanamazingira	205	OTHER
 aliyepata	204	OTHER	pata
 maungano	204	OTHER
-kusikiliza	204	OTHER
+kusikiliza	204	OTHER	sikiliza
 wizi	204	NOUN,OTHER
 shilingi	204	NOUN,OTHER
 kurudia	204	VERB	rudia
@@ -4013,7 +4035,7 @@ ngao	195	NOUN,OTHER
 sikio	195	NOUN,OTHER
 antoni	195	OTHER
 uke	195	NOUN,OTHER
-kukamilika	195	OTHER
+kukamilika	195	OTHER	kamilika
 bayern	195	OTHER
 iliyoshinda	195	OTHER	shinda
 gbm	195	OTHER
@@ -4073,7 +4095,7 @@ wavu	191	NOUN,OTHER
 laga	191	OTHER
 pango	190	NOUN,OTHER
 kuvamia	190	OTHER
-ikionyesha	190	OTHER
+ikionyesha	190	OTHER	onyesha
 uhamasishaji	190	NOUN,OTHER
 zilizoendelea	190	OTHER	endelea
 hidrojeni	190	NOUN,OTHER
@@ -4132,8 +4154,41 @@ wwe	186	OTHER
 riaa	186	OTHER
 anayehudumu	186	OTHER	hudumu
 haiti	186	VERB	ta
+fikiria	186	VERB
+freshi	186	OTHER
+haitishi	186	VERB	tisha
+hamjambo	186	OTHER
+hatupaswi	186	VERB
+huchomeka	186	VERB
+huharibika	186	VERB
+jumlisha	186	VERB
+kishikio	186	NOUN,OTHER
+kuibwa	186	VERB
+kukuambia	186	VERB	kuambia
+kuogofya	186	VERB
+kupandia	186	VERB
+kuwazia	186	VERB
+lililopita	186	ADJECTIVE	pita
+mamlakani	186	NOUN,OTHER
+masikioni	186	NOUN,OTHER
+mkutanoni	186	NOUN,OTHER
+mlikuwa	186	VERB	wa
+mzembe	186	ADJECTIVE	zembe
+nafikiria	186	VERB	fikiria
+ninaanza	186	VERB
+ninapendekeza	186	VERB
+nipigie	186	VERB
+sikiliza	186	VERB
+sitakuwa	186	VERB	wa
+tofaa	186	NOUN,OTHER
+tunaenda	186	VERB	enda
+unakaribia	186	VERB	karibia
+waangalifu	186	ADJECTIVE
+wanapendana	186	VERB
+wanawasha	186	VERB
+wapotevu	186	NOUN,ADJECTIVE,OTHER
 popote	185	ADJECTIVE
-kufikiria	185	OTHER
+kufikiria	185	OTHER	fikiria
 yalitokea	185	OTHER	tokea
 waya	185	NOUN,OTHER
 ukomunisti	185	NOUN,OTHER
@@ -4511,7 +4566,7 @@ zilizotolewa	163	OTHER
 sinodi	163	NOUN,OTHER
 uhuishaji	163	NOUN,OTHER
 mapigo	162	NOUN,OTHER	pigo
-inayoonyesha	162	OTHER
+inayoonyesha	162	OTHER	onyesha
 refu	162	ADJECTIVE
 singapuri	162	OTHER
 ilitumia	162	OTHER	tumia
@@ -4690,7 +4745,7 @@ odi	154	OTHER
 anayocheza	154	OTHER
 inayotumia	154	OTHER	tumia
 hutoka	154	VERB	toka
-ilionyesha	154	OTHER
+ilionyesha	154	OTHER	onyesha
 kelele	154	NOUN,OTHER
 wakomunisti	154	NOUN,OTHER	mkomunisti
 kujieleza	154	OTHER
@@ -4700,7 +4755,7 @@ hippo	154	OTHER
 mikondo	154	NOUN,OTHER	mkondo
 punde	154	OTHER
 kuvimba	154	VERB	vimba
-ulionyesha	154	OTHER
+ulionyesha	154	OTHER	onyesha
 gamba	154	NOUN,OTHER
 excerpt	154	OTHER
 fahari	154	NOUN,ADJECTIVE
@@ -5004,7 +5059,7 @@ changamano	141	OTHER
 nacho	141	PREPOSITION
 tufe	141	NOUN,VERB	fa
 kuheshimu	141	VERB	heshimu
-kusherehekea	141	OTHER
+kusherehekea	141	OTHER	sherehekea
 unabii	141	NOUN,OTHER
 lililojengwa	141	OTHER
 baltiki	141	PROPER_NOUN
@@ -5039,7 +5094,7 @@ siti	140	NOUN,OTHER
 ameteuliwa	140	OTHER
 ngo	140	OTHER
 bunda	140	OTHER
-inashughulikia	140	OTHER
+inashughulikia	140	OTHER	shughulikia
 muuzaji	140	OTHER
 espa	140	OTHER
 pingili	140	OTHER
@@ -5189,7 +5244,7 @@ iliyojengwa	134	OTHER
 kumshinda	134	OTHER	shinda
 kuwaua	134	OTHER	ua
 ukutani	134	OTHER
-kusitisha	134	OTHER
+kusitisha	134	OTHER	sitisha
 akimaliza	134	OTHER	maliza
 unaanza	134	OTHER	anza
 magamba	134	NOUN,OTHER	gamba
@@ -5446,7 +5501,7 @@ wanafizikia	125	NOUN,OTHER	mwanafizikia
 uhamaji	125	NOUN,OTHER
 meupe	125	ADJECTIVE
 kuwinda	125	OTHER
-yanaonyesha	125	OTHER
+yanaonyesha	125	OTHER	onyesha
 mwai	125	OTHER
 kusimulia	125	OTHER
 geschichte	125	OTHER
@@ -5764,7 +5819,7 @@ inakabiliwa	116	OTHER
 mariam	116	OTHER
 mbiu	116	OTHER
 udeni	116	OTHER
-akionyesha	116	OTHER
+akionyesha	116	OTHER	onyesha
 ilimpa	116	OTHER
 handeni	116	OTHER
 tunduru	116	OTHER
@@ -5780,7 +5835,7 @@ guru	116	NOUN,OTHER
 tha	116	OTHER
 amehusika	116	OTHER	husika
 raja	116	OTHER
-aliwaunganisha	116	OTHER
+aliwaunganisha	116	OTHER	unganisha
 milolongo	116	NOUN,OTHER	mlolongo
 nyuchi	116	NOUN,OTHER	uchi
 sv	115	OTHER
@@ -5843,7 +5898,7 @@ lez	114	OTHER
 cuckoo	114	OTHER
 kamji	114	OTHER
 mpangaji	114	NOUN,OTHER
-mazembe	114	OTHER
+mazembe	114	OTHER	zembe
 mayuge	114	OTHER
 kamwenge	114	OTHER
 etrang	114	OTHER
@@ -6245,7 +6300,7 @@ sengerema	104	OTHER
 jonas	104	OTHER
 ngara	104	OTHER
 bab	104	OTHER
-ilibadilisha	104	OTHER
+ilibadilisha	104	OTHER	badilisha
 miinuko	104	NOUN,OTHER	mwinuko
 inasimamia	104	OTHER
 mahdi	104	OTHER
@@ -6419,7 +6474,7 @@ vera	100	OTHER
 hanang	100	OTHER
 uhakiki	100	NOUN,VERB	hakiki
 mageuko	100	NOUN,OTHER	geuko
-inayounganisha	100	OTHER
+inayounganisha	100	OTHER	unganisha
 emi	100	OTHER
 brill	100	OTHER
 habib	100	OTHER
@@ -6737,7 +6792,7 @@ mkimbizi	93	NOUN,OTHER
 ulipatikana	93	OTHER	patikana
 unyogovu	93	OTHER
 vivian	93	OTHER
-zilionyesha	93	OTHER
+zilionyesha	93	OTHER	onyesha
 fremu	93	NOUN,OTHER
 jouni	93	OTHER
 kipenzi	93	NOUN,OTHER
@@ -6754,7 +6809,7 @@ augsburg	93	OTHER
 sina	93	OTHER	kuwa
 unahusu	93	VERB	husu
 kikushi	93	OTHER
-umeonyesha	93	OTHER
+umeonyesha	93	OTHER	onyesha
 kufuatiwa	93	OTHER
 huweka	93	VERB	weka
 nguchiro	93	NOUN,OTHER
@@ -7420,7 +7475,7 @@ vipofu	81	NOUN,OTHER	kipofu
 tazara	81	OTHER
 mifupi	81	ADJECTIVE
 kwasababu	81	OTHER
-linaonyesha	81	OTHER
+linaonyesha	81	OTHER	onyesha
 walioshiriki	81	OTHER	shiriki
 alizeti	81	NOUN,OTHER
 kilichotengenezwa	81	OTHER
@@ -7629,7 +7684,7 @@ kalifornia	79	OTHER
 inayotokea	79	OTHER	tokea
 wakaendelea	79	OTHER	endelea
 kujiandikisha	79	OTHER
-zinazoonyesha	79	OTHER
+zinazoonyesha	79	OTHER	onyesha
 kinachotengenezwa	79	OTHER
 kipokezi	79	OTHER
 hutiririka	79	VERB	tiririka
@@ -7839,7 +7894,7 @@ kuteua	76	VERB	teua
 undp	76	OTHER
 alielekeza	76	OTHER	elekeza
 lilipewa	76	OTHER
-walionyesha	76	OTHER
+walionyesha	76	OTHER	onyesha
 sauli	76	OTHER
 ufunguo	76	NOUN,OTHER
 obote	76	OTHER
@@ -8067,7 +8122,7 @@ cle	73	OTHER
 rb	73	OTHER
 waasisi	73	NOUN,VERB	asisi
 kupatana	73	OTHER
-inaunganisha	73	OTHER
+inaunganisha	73	OTHER	unganisha
 mez	73	OTHER
 kujiita	73	OTHER	ita
 makumi	73	NOUN,OTHER	kumi
@@ -8126,7 +8181,7 @@ forecasts	72	OTHER
 aliporejea	72	OTHER
 anakuja	72	VERB	ja
 haikuweza	72	OTHER	weza
-aliunganisha	72	OTHER
+aliunganisha	72	OTHER	unganisha
 ngong	72	OTHER
 eropleni	72	NOUN,OTHER
 kurugenzi	72	NOUN,OTHER
@@ -8237,7 +8292,7 @@ louisa	71	OTHER
 bonaventura	71	OTHER
 alitekwa	71	OTHER
 alibadilishwa	71	OTHER
-ameonyesha	71	OTHER
+ameonyesha	71	OTHER	onyesha
 mer	71	OTHER
 anayefahamika	71	OTHER
 wakanoni	71	OTHER
@@ -8292,7 +8347,7 @@ uliweza	70	OTHER	weza
 ilidai	70	OTHER	dai
 wino	70	NOUN,OTHER
 hutafuta	70	VERB	tafuta
-unaoonyesha	70	OTHER
+unaoonyesha	70	OTHER	onyesha
 kujifanya	70	OTHER	fanya
 rozari	70	OTHER
 kufukuza	70	VERB	fukuza
@@ -8536,7 +8591,7 @@ inaandikwa	68	OTHER
 kutafiti	68	VERB	tafiti
 williamson	68	OTHER
 sanasana	68	OTHER
-hubadilisha	68	OTHER
+hubadilisha	68	OTHER	badilisha
 hajj	68	OTHER
 msimulizi	68	NOUN,OTHER
 kuwaokoa	68	OTHER	okoa
@@ -8653,7 +8708,7 @@ kakao	67	NOUN,OTHER
 ru	67	OTHER
 kujitafutia	67	OTHER
 waliopinga	67	OTHER	pinga
-anayeshughulikia	67	OTHER
+anayeshughulikia	67	OTHER	shughulikia
 dictionnaire	67	OTHER
 iliripoti	67	OTHER	ripoti
 kumuunga	67	OTHER
@@ -9031,7 +9086,7 @@ microvan	64	OTHER
 vibonyezo	64	NOUN,OTHER	kibonyezo
 makuti	64	NOUN,OTHER	kuti
 ts	63	OTHER
-hushughulikia	63	OTHER
+hushughulikia	63	OTHER	shughulikia
 dhaka	63	OTHER
 palau	63	OTHER
 haitoshi	63	OTHER	tosha
@@ -9052,7 +9107,7 @@ wakidai	63	OTHER	dai
 huuzwa	63	OTHER
 url	63	OTHER
 iliyounganishwa	63	OTHER
-kuidhinisha	63	OTHER
+kuidhinisha	63	OTHER	idhinisha
 kuendana	63	OTHER
 kutulia	63	OTHER	lia
 uadui	63	NOUN,OTHER
@@ -9283,7 +9338,7 @@ mcheshi	61	NOUN,OTHER
 lazaro	61	OTHER
 kirangi	61	OTHER
 hillary	61	OTHER
-yalionyesha	61	OTHER
+yalionyesha	61	OTHER	onyesha
 walisafiri	61	OTHER	safiri
 kupokelewa	61	OTHER
 bernardino	61	OTHER
@@ -9445,7 +9500,7 @@ jani	60	NOUN,OTHER
 anasimamia	60	OTHER
 lund	60	OTHER
 kamal	60	OTHER
-anaonyesha	60	OTHER
+anaonyesha	60	OTHER	onyesha
 nkomo	60	OTHER
 dizionario	60	OTHER
 mtengeneza	60	OTHER
@@ -9672,7 +9727,7 @@ ky	58	OTHER
 pf	58	OTHER
 suti	58	NOUN,OTHER
 manukato	58	OTHER
-alishughulikia	58	OTHER
+alishughulikia	58	OTHER	shughulikia
 girolamo	58	OTHER
 amesoma	58	OTHER	soma
 mcgill	58	OTHER
@@ -9848,13 +9903,13 @@ kuwapeleka	56	OTHER	peleka
 uliamua	56	OTHER	amua
 unrwa	56	OTHER
 ujanani	56	OTHER
-kukumbwa	56	OTHER
+kukumbwa	56	OTHER	kumbwa
 inayochunguza	56	OTHER	chunguza
 newark	56	OTHER
 umepakana	56	OTHER	pakana
 polis	56	OTHER
 kuwahamasisha	56	OTHER
-kuwaunganisha	56	OTHER
+kuwaunganisha	56	OTHER	unganisha
 unachangia	56	OTHER
 mabano	56	NOUN,OTHER	bano
 udzungwa	56	OTHER
@@ -9940,7 +9995,7 @@ sportive	56	OTHER
 namayingo	56	OTHER
 botola	56	OTHER
 anesthesiology	56	OTHER
-zimeonyesha	56	OTHER
+zimeonyesha	56	OTHER	onyesha
 mal	56	OTHER
 tbilisi	56	OTHER
 taipei	56	OTHER
@@ -10139,7 +10194,7 @@ jammeh	55	OTHER
 barton	55	OTHER
 bani	55	OTHER
 ville	55	OTHER
-alisikiliza	55	OTHER
+alisikiliza	55	OTHER	sikiliza
 yanayotolewa	55	OTHER
 rieure	55	OTHER
 ponta	55	OTHER
@@ -10216,7 +10271,7 @@ wanaokula	54	OTHER	la
 talib	54	OTHER
 handaki	54	NOUN,OTHER
 kijito	54	OTHER
-ukionyesha	54	OTHER
+ukionyesha	54	OTHER	onyesha
 umepewa	54	OTHER
 chennai	54	OTHER
 jamuhuri	54	OTHER
@@ -10238,7 +10293,7 @@ greene	54	OTHER
 inashirikiana	54	OTHER
 gwiji	54	NOUN,OTHER
 ulioanza	54	OTHER	anza
-ilikumbwa	54	OTHER
+ilikumbwa	54	OTHER	kumbwa
 yanayosababisha	54	OTHER
 tumbili	54	NOUN,OTHER
 kudungwa	54	OTHER
@@ -10603,7 +10658,7 @@ marjorie	52	OTHER
 donati	52	PROPER_NOUN
 secolo	52	OTHER
 kimalayalam	52	OTHER
-inapunguza	52	OTHER
+inapunguza	52	OTHER	punguza
 uppsala	52	OTHER
 zinazotengenezwa	52	OTHER
 mholanzi	52	NOUN,OTHER
@@ -10756,7 +10811,7 @@ donge	51	OTHER
 jojo	51	OTHER
 angakusi	51	OTHER
 kan	51	OTHER
-yaonyesha	51	OTHER
+yaonyesha	51	OTHER	onyesha
 adan	51	OTHER
 hargeisa	51	OTHER
 mkato	51	NOUN,OTHER
@@ -11188,7 +11243,7 @@ hamza	48	OTHER
 shutuma	48	NOUN,OTHER
 limetajwa	48	OTHER
 kuzitumia	48	OTHER	tumia
-ilipitisha	48	OTHER
+ilipitisha	48	OTHER	pitisha
 black-headed	48	OTHER
 martyrdom	48	OTHER
 wosia	48	NOUN,OTHER
@@ -11348,7 +11403,7 @@ walidhani	47	OTHER	dhani
 ndiwe	47	VERB
 waliokaa	47	OTHER	kaa
 walizidi	47	OTHER	zidi
-unaounganisha	47	OTHER
+unaounganisha	47	OTHER	unganisha
 wanakubaliana	47	OTHER
 huruka	47	VERB	ruka
 alimwita	47	OTHER	ita
@@ -11501,7 +11556,7 @@ waongo	47	NOUN,OTHER	mwongo
 maparoko	47	NOUN,OTHER	paroko
 matikiti	47	NOUN,OTHER	tikiti
 ulianzisha	46	OTHER
-kujumlisha	46	OTHER
+kujumlisha	46	OTHER	jumlisha
 komoro	46	OTHER
 tirana	46	OTHER
 bucharest	46	OTHER
@@ -11525,11 +11580,11 @@ unyama	46	NOUN,OTHER
 dhihaka	46	NOUN,OTHER
 hajui	46	VERB	jua
 zinazozungumza	46	OTHER	zungumza
-unaunganisha	46	OTHER
+unaunganisha	46	OTHER	unganisha
 lilianzisha	46	OTHER
 zilifuata	46	OTHER	fuata
 hukusanyika	46	OTHER
-kinaonyesha	46	OTHER
+kinaonyesha	46	OTHER	onyesha
 taveta	46	OTHER
 wanaaminika	46	OTHER
 mikwaju	46	NOUN,OTHER	mkwaju
@@ -11576,7 +11631,7 @@ unaongezeka	46	OTHER
 mwajiri	46	NOUN,VERB	jiri
 waliimba	46	OTHER	mba
 unaohusisha	46	OTHER
-linaloonyesha	46	OTHER
+linaloonyesha	46	OTHER	onyesha
 chotara	46	NOUN,OTHER
 axel	46	OTHER
 lester	46	OTHER
@@ -11820,7 +11875,7 @@ ze	45	OTHER
 aliombwa	45	OTHER
 aondoke	45	VERB	ondoka
 vit	45	OTHER
-huunganisha	45	OTHER
+huunganisha	45	OTHER	unganisha
 masanduku	45	NOUN,OTHER	sanduku
 sho	45	OTHER
 kaloleni	45	OTHER
@@ -11894,7 +11949,7 @@ mikasi	45	NOUN,OTHER	mkasi
 mikato	45	NOUN,OTHER	mkato
 wanatafuta	44	VERB	tafuta
 iliyopitishwa	44	OTHER
-walibadilisha	44	OTHER
+walibadilisha	44	OTHER	badilisha
 jean-jacques	44	OTHER
 huwakilisha	44	VERB	wakilisha
 anachunguza	44	VERB	chunguza
@@ -12050,7 +12105,7 @@ gabrielle	44	OTHER
 ios	44	OTHER
 megan	44	OTHER
 randolph	44	OTHER
-inayoshughulikia	44	OTHER
+inayoshughulikia	44	OTHER	shughulikia
 kathryn	44	OTHER
 hugharimu	44	VERB	gharimu
 stargate	44	OTHER
@@ -12328,8 +12383,8 @@ miungano	43	NOUN,OTHER	muungano
 kileleni	43	OTHER
 marangu	43	OTHER
 ngiri	43	NOUN,OTHER
-iliunganisha	43	OTHER
-vinaonyesha	43	OTHER
+iliunganisha	43	OTHER	unganisha
+vinaonyesha	43	OTHER	onyesha
 mikusanyo	43	OTHER
 kamilifu	43	ADJECTIVE
 unatofautiana	43	OTHER
@@ -12406,7 +12461,7 @@ ug	43	OTHER
 foley	43	OTHER
 iliyohifadhiwa	43	OTHER
 maluku	43	OTHER
-ulikamilika	43	OTHER
+ulikamilika	43	OTHER	kamilika
 valenciennes	43	OTHER
 indica	43	OTHER
 krisostomo	43	OTHER
@@ -12573,11 +12628,11 @@ barr	42	OTHER
 unafanyika	42	OTHER
 kiniloti	42	OTHER
 uhunzi	42	NOUN,OTHER
-zikionyesha	42	OTHER
+zikionyesha	42	OTHER	onyesha
 yemeni	42	OTHER
 kuakisi	42	VERB	akisi
 walijitokeza	42	OTHER	tokeza
-kuibadilisha	42	OTHER
+kuibadilisha	42	OTHER	badilisha
 yaliyoendelea	42	OTHER	endelea
 horst	42	OTHER
 hulala	42	VERB	la
@@ -12977,7 +13032,7 @@ ruff	41	OTHER
 majivuno	41	NOUN,OTHER
 kwasasa	41	OTHER
 derrick	41	OTHER
-waliokamilika	41	OTHER
+waliokamilika	41	OTHER	kamilika
 clube	41	OTHER
 planktoni	41	OTHER
 miguso	41	OTHER
@@ -13860,7 +13915,7 @@ inayochangia	37	OTHER
 yanayotoka	37	OTHER	toka
 alipojaribu	37	OTHER
 kupokewa	37	OTHER
-alikumbwa	37	OTHER
+alikumbwa	37	OTHER	kumbwa
 musique	37	OTHER
 basra	37	OTHER
 gizani	37	OTHER
@@ -14165,7 +14220,7 @@ haikuwahi	36	OTHER	wahi
 nazareth	36	OTHER
 huhifadhi	36	VERB	hifadhi
 zilileta	36	OTHER	leta
-lilipitisha	36	OTHER
+lilipitisha	36	OTHER	pitisha
 arnaldo	36	OTHER
 walihisi	36	OTHER	hisi
 piga	36	VERB
@@ -14708,7 +14763,7 @@ kuripotiwa	34	OTHER
 taabu	34	NOUN,OTHER
 iliyoweka	34	OTHER	weka
 inatawaliwa	34	OTHER
-lilionyesha	34	OTHER
+lilionyesha	34	OTHER	onyesha
 inayounda	34	OTHER	unda
 tendi	34	OTHER
 reuben	34	OTHER
@@ -14789,7 +14844,7 @@ unachanganya	34	VERB	changanya
 long-billed	34	OTHER
 uliomalizika	34	OTHER
 likaendelea	34	OTHER	endelea
-iliyokamilika	34	OTHER
+iliyokamilika	34	OTHER	kamilika
 mwezini	34	OTHER
 zinasema	34	OTHER	sema
 justus	34	OTHER
@@ -15013,7 +15068,7 @@ mibuyu	34	NOUN,OTHER	mbuyu
 watunzaji	34	NOUN,OTHER	mtunzaji
 miangwi	34	NOUN,OTHER	mwangwi
 mazeze	34	NOUN,OTHER	zeze
-ulikumbwa	34	VERB
+ulikumbwa	34	VERB	kumbwa
 kimepakana	34	VERB	pakana
 kilichotokana	34	VERB
 waliunga	34	VERB	unga
@@ -15174,7 +15229,7 @@ trentino-alto	33	OTHER
 nde	33	OTHER
 homme	33	OTHER
 unakabiliwa	33	OTHER
-ilikamilika	33	OTHER
+ilikamilika	33	OTHER	kamilika
 phalacrocorax	33	OTHER
 slothi	33	NOUN,OTHER
 penelope	33	OTHER
@@ -15400,7 +15455,7 @@ ghandi	32	OTHER
 waoromo	32	OTHER
 airtel	32	OTHER
 iliyofika	32	OTHER	fika
-zinazounganisha	32	OTHER
+zinazounganisha	32	OTHER	unganisha
 wasioweza	32	OTHER	weza
 hatamu	32	NOUN,OTHER
 wakatoa	32	OTHER	toa
@@ -15613,7 +15668,7 @@ kilijengwa	32	OTHER
 kukamilishwa	32	OTHER
 watunga	32	VERB	tunga
 globu	32	NOUN,OTHER
-ilipunguza	32	OTHER
+ilipunguza	32	OTHER	punguza
 kutoshiriki	32	VERB	shiriki
 testosteroni	32	NOUN,OTHER
 kikabari	32	OTHER
@@ -15826,7 +15881,7 @@ therese	31	OTHER
 yaitwayo	31	OTHER
 wakifurahia	31	OTHER
 kumshukuru	31	OTHER	shukuru
-imeonyesha	31	OTHER
+imeonyesha	31	OTHER	onyesha
 plinio	31	OTHER
 jeune	31	OTHER
 linachukuliwa	31	OTHER
@@ -15904,7 +15959,7 @@ imezidi	31	OTHER	zidi
 takr	31	OTHER
 opold	31	OTHER
 umejaa	31	OTHER	jaa
-yanayoonyesha	31	OTHER
+yanayoonyesha	31	OTHER	onyesha
 yanayofaa	31	OTHER	faa
 inavyoweza	31	OTHER
 bathurst	31	OTHER
@@ -15996,7 +16051,7 @@ russ	31	OTHER
 nottinghamshire	31	OTHER
 abkhazia	31	OTHER
 kimaori	31	OTHER
-kufupisha	31	OTHER
+kufupisha	31	OTHER	fupisha
 yanafanyika	31	OTHER
 gaye	31	OTHER
 kumpendeza	31	OTHER
@@ -16188,7 +16243,7 @@ eplf	31	OTHER
 georgina	31	OTHER
 kutopata	31	VERB	pata
 germain	31	OTHER
-kubakia	31	OTHER
+kubakia	31	OTHER	bakia
 umefanywa	31	OTHER
 lawi	31	OTHER
 nyemelezi	31	OTHER
@@ -16300,7 +16355,7 @@ alam	31	OTHER
 salesiana	31	OTHER
 loveland	31	OTHER
 imakulata	31	OTHER
-akishughulikia	31	OTHER
+akishughulikia	31	OTHER	shughulikia
 kalmar	31	OTHER
 zitakuwa	31	OTHER	wa
 shinto	31	OTHER
@@ -17214,7 +17269,7 @@ borja	29	OTHER
 sahib	29	OTHER
 aguilar	29	OTHER
 promo	29	OTHER
-akisikiliza	29	OTHER
+akisikiliza	29	OTHER	sikiliza
 zisizoweza	29	OTHER	weza
 kiukraine	29	OTHER
 wahan	29	OTHER
@@ -17263,7 +17318,7 @@ matairi	29	NOUN,OTHER	tairi
 ilishirikisha	29	OTHER
 tendaguru	29	OTHER
 mero	29	OTHER
-wameonyesha	29	OTHER
+wameonyesha	29	OTHER	onyesha
 fischeri	29	OTHER
 tes	29	OTHER
 ajiuzulu	29	OTHER
@@ -17928,7 +17983,7 @@ likijumuisha	28	OTHER
 chembamba	28	OTHER
 ami	28	NOUN,OTHER
 kukesha	28	VERB	kesha
-kumsikiliza	28	OTHER
+kumsikiliza	28	OTHER	sikiliza
 mafungamano	28	NOUN,OTHER	fungamano
 umeathiri	28	OTHER	athiri
 husoma	28	VERB	soma
@@ -18018,14 +18073,14 @@ deutsches	28	OTHER
 kinacholiwa	28	OTHER
 castanea	28	OTHER
 cinerea	28	OTHER
-imekumbwa	28	OTHER
+imekumbwa	28	OTHER	kumbwa
 iliyotawaliwa	28	OTHER
 castel	28	OTHER
 rieti	28	OTHER
 zilipewa	28	OTHER
 lilifanywa	28	OTHER
 madaba	28	OTHER
-wanaonyesha	28	OTHER
+wanaonyesha	28	OTHER	onyesha
 souk	28	OTHER
 akabatizwa	28	OTHER
 kuokoka	28	OTHER
@@ -18076,7 +18131,7 @@ hujaa	28	VERB	jaa
 waetruski	28	OTHER
 kimkoa	28	OTHER
 dola-mji	28	OTHER
-linalounganisha	28	OTHER
+linalounganisha	28	OTHER	unganisha
 mandinka	28	OTHER
 deutschland	28	OTHER
 mabegani	28	OTHER
@@ -18403,7 +18458,7 @@ inajiunga	28	VERB
 hukabiliwa	28	VERB
 hukaliwa	28	VERB
 kukatishwa	28	VERB
-waliokumbwa	28	VERB
+waliokumbwa	28	VERB	kumbwa
 kikiongozwa	28	VERB
 ziliongozwa	28	VERB
 inayoshughulika	28	VERB	shughulika
@@ -18423,7 +18478,7 @@ vilipoanza	27	OTHER
 walitoroka	27	OTHER	toroka
 italiano	27	OTHER
 uonevu	27	OTHER
-hupitisha	27	OTHER
+hupitisha	27	OTHER	pitisha
 matako	27	NOUN,OTHER	tako
 ilifuta	27	OTHER	futa
 muhsin	27	OTHER
@@ -18434,11 +18489,11 @@ tyndale	27	OTHER
 catechism	27	OTHER
 servetus	27	OTHER
 wanormani	27	OTHER
-kunyanyua	27	OTHER
+kunyanyua	27	OTHER	nyanyua
 jabal	27	OTHER
 wasaliti	27	NOUN,VERB	saliti
 kadhi	27	NOUN,OTHER
-linaunganisha	27	OTHER
+linaunganisha	27	OTHER	unganisha
 umeleta	27	OTHER	leta
 waliopita	27	OTHER	pita
 watwa	27	OTHER
@@ -18628,7 +18683,7 @@ rainbirder	27	OTHER
 mwanamasumbwi	27	OTHER
 wagoma	27	VERB	goma
 kualikwa	27	OTHER
-alibakia	27	OTHER
+alibakia	27	OTHER	bakia
 tumbawe	27	NOUN,OTHER
 mpimbwe	27	OTHER
 walijihusisha	27	OTHER
@@ -18980,7 +19035,7 @@ afer	26	OTHER
 baumann	26	OTHER
 wanasemekana	26	OTHER
 ndewe	26	NOUN,OTHER
-haionyeshi	26	OTHER
+haionyeshi	26	OTHER	onyesha
 mawenzi	26	OTHER
 vinajulikana	26	OTHER	julikana
 tab	26	OTHER
@@ -19075,7 +19130,7 @@ ilipanuka	26	OTHER
 mkhize	26	OTHER
 waliathiriwa	26	OTHER
 mwalikwa	26	OTHER
-lilibadilisha	26	OTHER
+lilibadilisha	26	OTHER	badilisha
 katharina	26	OTHER
 oscars	26	OTHER
 kuiondoa	26	OTHER	ondoa
@@ -19276,7 +19331,7 @@ mbunguo	26	OTHER
 caritas	26	OTHER
 vicar	26	OTHER
 tabasamu	26	VERB
-alipitisha	26	OTHER
+alipitisha	26	OTHER	pitisha
 wanamheshimu	26	OTHER	heshimu
 antique	26	OTHER
 baragumu	26	NOUN,OTHER
@@ -19583,9 +19638,9 @@ aliyeingia	25	OTHER	ingia
 kihesabu	25	OTHER	hesabu
 vizuia	25	OTHER
 mwendokasi	25	NOUN,OTHER
-hubakia	25	OTHER
+hubakia	25	OTHER	bakia
 yaliyokuwepo	25	OTHER
-kuwaonyesha	25	OTHER
+kuwaonyesha	25	OTHER	onyesha
 kusulubiwa	25	OTHER
 ahmadiyya	25	OTHER
 umejulikana	25	OTHER	julikana
@@ -21897,7 +21952,7 @@ fumo	24	OTHER
 yucatan	24	OTHER
 ilidaiwa	24	OTHER
 vinaunda	24	OTHER	unda
-iliyoonyesha	24	OTHER
+iliyoonyesha	24	OTHER	onyesha
 chobe	24	OTHER
 magomeni	24	OTHER
 waliojenga	24	OTHER	jenga
@@ -22410,7 +22465,7 @@ edn	23	OTHER
 metafizikia	23	NOUN,OTHER
 kuhuisha	23	OTHER
 tabakamwamba	23	OTHER
-iliyounganisha	23	OTHER
+iliyounganisha	23	OTHER	unganisha
 kimakonde	23	NOUN,OTHER
 maharaja	23	OTHER
 anaacha	23	VERB	acha
@@ -22430,7 +22485,7 @@ lumi	23	OTHER
 ipp	23	OTHER
 uelekezaji	23	OTHER
 vpn	23	OTHER
-hukumbwa	23	OTHER
+hukumbwa	23	OTHER	kumbwa
 wanablogu	23	NOUN,OTHER	mwanablogu
 lema	23	OTHER
 kiburu	23	OTHER
@@ -22441,9 +22496,9 @@ elmina	23	OTHER
 diogo	23	OTHER
 waghana	23	NOUN,OTHER	mghana
 abedi	23	OTHER
-ikiunganisha	23	OTHER
+ikiunganisha	23	OTHER	unganisha
 hiplife	23	OTHER
-inabakia	23	OTHER
+inabakia	23	OTHER	bakia
 iliwezekana	23	OTHER
 akaba	23	VERB	kaba
 zilizoendeshwa	23	OTHER
@@ -22859,7 +22914,7 @@ rummel	23	OTHER
 inna	23	OTHER
 kinachohusiana	23	OTHER
 akifikia	23	OTHER
-kuvalia	23	OTHER
+kuvalia	23	OTHER	valia
 lakota	23	OTHER
 gretchen	23	OTHER
 boriti	23	NOUN,OTHER
@@ -23158,7 +23213,7 @@ gredi	22	NOUN,OTHER
 kcse	22	OTHER
 imeshiriki	22	OTHER	shiriki
 kukatizwa	22	OTHER
-zinazoshughulikia	22	OTHER
+zinazoshughulikia	22	OTHER	shughulikia
 liligawiwa	22	OTHER
 walipohamia	22	OTHER
 anao	22	OTHER
@@ -23175,7 +23230,7 @@ mialiko	22	NOUN,OTHER	mwaliko
 kimethodisti	22	OTHER
 nakisi	22	NOUN,VERB
 discografia	22	OTHER
-ulibadilisha	22	OTHER
+ulibadilisha	22	OTHER	badilisha
 kirasmi	22	OTHER
 cath	22	OTHER
 ilikabidhiwa	22	OTHER
@@ -23237,7 +23292,7 @@ kukingiwa	22	OTHER
 alighieri	22	OTHER
 inayoishia	22	OTHER
 walioleta	22	OTHER	leta
-inabadilisha	22	OTHER
+inabadilisha	22	OTHER	badilisha
 wanavyoweza	22	OTHER
 dmitri	22	OTHER
 unahusika	22	OTHER	husika
@@ -23357,7 +23412,7 @@ alikataza	22	OTHER
 rebeka	22	OTHER
 baird	22	OTHER
 alivyotaka	22	OTHER
-kuwashughulikia	22	OTHER
+kuwashughulikia	22	OTHER	shughulikia
 pamir	22	OTHER
 gobi	22	OTHER
 armadilo	22	OTHER
@@ -24028,7 +24083,7 @@ washtakiwa	21	NOUN,OTHER	mshtakiwa
 huganda	21	VERB	ganda
 watswana	21	OTHER
 kitswana	21	NOUN,OTHER
-yakionyesha	21	OTHER
+yakionyesha	21	OTHER	onyesha
 anawajibika	21	OTHER
 nungunungu	21	NOUN,OTHER
 kukatiza	21	OTHER
@@ -25295,7 +25350,7 @@ anajikita	21	VERB
 unajiunga	21	VERB
 wakijiunga	21	VERB
 inayokaliwa	21	VERB
-kilikumbwa	21	VERB
+kilikumbwa	21	VERB	kumbwa
 unakutana	21	VERB	kutana
 kinalingana	21	VERB
 linalolingana	21	VERB
@@ -25493,7 +25548,7 @@ utazamaji	20	OTHER
 vinavyozunguka	20	OTHER	zunguka
 sayari-nje	20	OTHER
 parsek	20	OTHER
-alipunguza	20	OTHER
+alipunguza	20	OTHER	punguza
 achaguliwe	20	OTHER
 viapo	20	NOUN,OTHER	kiapo
 thoni	20	OTHER
@@ -26372,7 +26427,7 @@ iliyokusanywa	19	OTHER
 kikavu	19	OTHER	kavu
 waliopiga	19	OTHER	piga
 kuuita	19	OTHER	ita
-kujibadilisha	19	OTHER
+kujibadilisha	19	OTHER	badilisha
 kinachozuia	19	OTHER	zuia
 uboho	19	NOUN,OTHER
 imepoteza	19	OTHER
@@ -26441,7 +26496,7 @@ stica	19	OTHER
 linabaki	19	OTHER	baki
 aliyetunga	19	OTHER	tunga
 aliyoandika	19	OTHER
-akabadilisha	19	OTHER
+akabadilisha	19	OTHER	badilisha
 yangeweza	19	OTHER	weza
 masharifu	19	NOUN,OTHER	sharifu
 iendelee	19	OTHER	endelea
@@ -26863,7 +26918,7 @@ limeanza	19	OTHER	anza
 huiga	19	VERB	iga
 lordi	19	OTHER
 mchungwa	19	NOUN,OTHER
-aliyekamilika	19	OTHER
+aliyekamilika	19	OTHER	kamilika
 chrysococcyx	19	OTHER
 bukit	19	OTHER
 glakoma	19	NOUN,OTHER
@@ -27391,7 +27446,7 @@ wajiunge	19	OTHER	unga
 imeathiri	19	OTHER	athiri
 limepata	19	OTHER	pata
 wamejifunza	19	OTHER	funza
-anashughulikia	19	OTHER
+anashughulikia	19	OTHER	shughulikia
 donga	19	OTHER
 aliyoyafanya	19	OTHER
 kisomo	19	OTHER
@@ -27778,7 +27833,7 @@ tringa	19	OTHER
 vj	19	OTHER
 mwigaji	19	NOUN,OTHER
 nyi	19	OTHER
-kujionyesha	19	OTHER
+kujionyesha	19	OTHER	onyesha
 rolfe	19	OTHER
 perugino	19	OTHER
 inaenda	19	OTHER	enda
@@ -28132,7 +28187,7 @@ herv	19	OTHER
 berenice	19	OTHER
 bas-empire	19	OTHER
 telecel	19	OTHER
-lililoonyesha	19	OTHER
+lililoonyesha	19	OTHER	onyesha
 barraba	19	OTHER
 geingob	19	OTHER
 gnassingb	19	OTHER
@@ -28240,7 +28295,7 @@ hailingani	19	VERB
 mkaazi	19	NOUN,OTHER
 mshituko	19	NOUN,OTHER
 mtetemeko	19	NOUN,OTHER
-hawaonyeshi	19	VERB
+hawaonyeshi	19	VERB	onyesha
 zinazoorodheshwa	19	VERB
 unaopeleka	19	VERB	peleka
 zilizopitishwa	19	VERB
@@ -28346,7 +28401,7 @@ aliyeaga	18	VERB	aga
 akiandamana	18	VERB
 ameandamana	18	VERB
 yaliathiriwa	18	VERB
-kilibadilisha	18	VERB
+kilibadilisha	18	VERB	badilisha
 lililobuniwa	18	VERB
 imechanganywa	18	VERB
 uliochanganywa	18	VERB
@@ -28376,7 +28431,7 @@ ikikadiriwa	18	VERB
 lililokaliwa	18	VERB
 yaliyokaliwa	18	VERB
 yaki	18	VERB
-ikikumbwa	18	VERB
+ikikumbwa	18	VERB	kumbwa
 ilikutana	18	VERB	kutana
 ulikutana	18	VERB	kutana
 iliyoletwa	18	VERB
@@ -30289,6 +30344,7 @@ mapunguzo	13	NOUN,OTHER	punguzo
 matufaha	13	NOUN,OTHER	tufaha
 makucha	13	NOUN,OTHER	ukucha
 nyungo	13	NOUN,OTHER	ungo
+julia	13	VERB
 utungo	12	NOUN,OTHER
 kijaluo	12	NOUN,OTHER
 ibuka	12	VERB
@@ -32581,6 +32637,7 @@ mipera	9	NOUN,OTHER	mpera
 wethiopia	9	NOUN,OTHER	mwethiopia
 maopereta	9	NOUN,OTHER	opereta
 mashaibu	9	NOUN,OTHER	shaibu
+fiti	9	OTHER
 nakiri	8	VERB,PROPER_NOUN	kiri
 faraji	8	PROPER_NOUN
 upwa	8	NOUN,OTHER
@@ -35093,6 +35150,213 @@ vyazua	8	VERB	zua
 zazua	8	VERB	zua
 kwazua	8	VERB	zua
 pazua	8	VERB	zua
+afadhaike	8	VERB
+agombee	8	VERB
+aibisha	8	VERB
+ajaye	8	ADJECTIVE	ijayo
+anafikiri	8	VERB
+anahojiwa	8	VERB
+anahusiana	8	VERB
+anakumbushia	8	VERB
+analazimisha	8	VERB
+ananguruma	8	VERB
+anapigana	8	VERB
+anashukiwa	8	VERB
+anasikiliza	8	VERB	sikiliza
+anatafutwa	8	VERB
+anatawaliwa	8	VERB
+anatuhumiwa	8	VERB
+asahihishe	8	VERB
+asanteni	8	OTHER
+atapenda	8	VERB	penda
+badilisha	8	VERB
+bakia	8	VERB
+darini	8	NOUN,OTHER
+fupisha	8	VERB
+getini	8	NOUN,OTHER
+glovu	8	NOUN,OTHER
+haheshimiwi	8	VERB	heshimiwa
+hahimili	8	VERB
+hapendezi	8	VERB
+hapigani	8	VERB
+hasikilizi	8	VERB	sikiliza
+hatuonani	8	VERB
+hawaletei	8	VERB
+hebu	8	OTHER
+huelekezwa	8	VERB
+hufikiria	8	VERB	fikiria
+hugeukia	8	VERB
+huharibiwa	8	VERB
+huhofia	8	VERB
+hujia	8	VERB
+hukasirika	8	VERB
+hulalia	8	VERB
+hulilia	8	VERB
+hulipia	8	VERB
+hunyakua	8	VERB
+hupandisha	8	VERB
+hupaswi	8	VERB
+huteleza	8	VERB
+hutengana	8	VERB
+hutupwa	8	VERB
+huvalia	8	VERB	valia
+idhinisha	8	VERB
+jamani	8	OTHER
+kamilika	8	VERB
+kijumba	8	NOUN,OTHER
+komesha	8	VERB
+kuambia	8	VERB
+kubakisha	8	VERB
+kucheleweshwa	8	VERB
+kuchumbiana	8	VERB
+kufagia	8	VERB,OTHER
+kufananishwa	8	VERB
+kufulia	8	VERB
+kuhongwa	8	VERB
+kuhuzunisha	8	VERB
+kukaribishwa	8	VERB
+kukodishwa	8	VERB
+kukumbatiana	8	VERB
+kumbwa	8	VERB
+kungojea	8	VERB
+kununulia	8	VERB
+kunyooka	8	VERB
+kuongelea	8	VERB
+kupotelea	8	VERB
+kusubiria	8	VERB
+kutaabisha	8	VERB
+kutikisika	8	VERB
+kutishwa	8	VERB
+kutoeleweka	8	VERB
+kutopea	8	VERB	pea
+kutuhumiwa	8	VERB
+kutulizwa	8	VERB
+kuvuruta	8	VERB
+kuwadi	8	NOUN,OTHER
+lipi	8	OTHER
+maadamu	8	OTHER
+maangamizo	8	NOUN,OTHER
+mamoja	8	ADJECTIVE
+mchungu	8	ADJECTIVE	chungu
+mihadarati	8	NOUN,OTHER
+mnyanyue	8	VERB	nyanyua
+mnyoofu	8	ADJECTIVE
+mshughulikie	8	VERB	shughulikia
+mwosha	8	NOUN,OTHER
+nafurahia	8	VERB
+nahofia	8	VERB
+napaswa	8	VERB
+napendekeza	8	VERB
+natazamia	8	VERB	tazamia
+nianzishe	8	VERB
+nieleze	8	VERB
+nifundishe	8	VERB
+nijulishe	8	VERB
+nikimbilie	8	VERB
+nilizaliwa	8	VERB
+ninabadilisha	8	VERB	badilisha
+ninaelewa	8	VERB
+ninaenda	8	VERB	enda
+ninafikiria	8	VERB	fikiria
+ninafunzwa	8	VERB
+ninaitwa	8	VERB
+ninakusudia	8	VERB
+ninasikiliza	8	VERB	sikiliza
+ninathamini	8	VERB
+nishughulikie	8	VERB	shughulikia
+niwie	8	VERB
+nyanyua	8	VERB
+onyesha	8	VERB
+paspoti	8	NOUN,OTHER
+pitisha	8	VERB
+poka	8	VERB
+punguza	8	VERB
+risiti	8	NOUN,OTHER
+sherehekea	8	VERB
+shikamana	8	VERB
+shindilia	8	VERB
+shitaka	8	NOUN,OTHER
+shughulikia	8	VERB
+sifikirii	8	VERB	fikiria
+sifurahii	8	VERB
+sigeuki	8	VERB
+sijalishi	8	VERB
+sisikilizi	8	VERB	sikiliza
+sitisha	8	VERB
+taksi	8	NOUN,OTHER
+tuachane	8	VERB	achana
+tuandikie	8	VERB
+tubadilishe	8	VERB	badilisha
+tuchukulie	8	VERB
+tuelimishe	8	VERB
+tukutane	8	VERB	kutana
+tumalizie	8	VERB
+tunaeleza	8	VERB
+tunafikiria	8	VERB	fikiria
+tunapendekeza	8	VERB
+tunasaidiana	8	VERB
+tunatazamia	8	VERB	tazamia
+tunawajibika	8	VERB
+tuonane	8	VERB,OTHER
+tuonyeshe	8	VERB	onyesha
+tupatie	8	VERB
+tupoteze	8	VERB
+tusitishe	8	VERB	tisha
+tutakuwa	8	VERB	wa
+tutamatishe	8	VERB
+tutaonana	8	VERB
+tutulie	8	VERB
+ubadilishe	8	VERB	badilisha
+uchukuliwe	8	VERB
+ukabiliane	8	VERB
+ukaguliwe	8	VERB
+ukojoe	8	VERB
+unabadilisha	8	VERB	badilisha
+unabishana	8	VERB
+unafungika	8	VERB
+unafurahia	8	VERB
+unajipenda	8	VERB
+unanufaisha	8	VERB
+unapotea	8	VERB
+unapoteza	8	VERB
+unashangilia	8	VERB
+unashirikiana	8	VERB
+unasisitiza	8	VERB
+unasitisha	8	VERB	sitisha
+unasumbuliwa	8	VERB
+unavalia	8	VERB	valia
+unganisha	8	VERB
+upigie	8	VERB
+usemwe	8	VERB
+ushuzi	8	NOUN,OTHER
+ustahimili	8	VERB
+utekelezwe	8	VERB
+uteleze	8	VERB
+utembelee	8	VERB
+uteo	8	NOUN,OTHER
+valia	8	VERB
+vichwani	8	NOUN,OTHER
+vinene	8	ADJECTIVE	nene
+wafurahie	8	VERB
+wakubaliana	8	VERB
+wanabadilisha	8	VERB	badilisha
+wanaelewa	8	VERB
+wanafahamiana	8	VERB
+wanafikiria	8	VERB	fikiria
+wanahitajika	8	VERB
+wanalalamika	8	VERB
+wanalaumu	8	VERB
+wanangojea	8	VERB
+wanaomboleza	8	VERB
+wanaota	8	VERB	ta
+wanasahihisha	8	VERB
+wanasherehekea	8	VERB	sherehekea
+wanasomea	8	VERB
+wanathamini	8	VERB
+wanathibitisha	8	VERB
+wanawazia	8	VERB
+wanazungumzia	8	VERB
+wasaidiane	8	VERB
 taathira	7	NOUN,OTHER
 kufuru	7	NOUN,VERB
 kikokotozi	7	NOUN,OTHER

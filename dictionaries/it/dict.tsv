@@ -434,6 +434,7 @@ posizione	6303	NOUN,OTHER
 casi	6295	NOUN,OTHER	caso
 c'era	6293	NOUN,OTHER
 musica	6291	NOUN,VERB,ADJECTIVE
+post	6275	NOUN,OTHER
 singolo	6273	NOUN,ADJECTIVE
 sicurezza	6271	NOUN,OTHER
 prova	6267	NOUN,VERB
@@ -1938,6 +1939,7 @@ raccoglie	1542	VERB	raccogliere
 arrivano	1542	VERB	arrivare
 all'ospedale	1541	NOUN,OTHER
 nell'ambito	1540	NOUN,OTHER
+mail	1540	NOUN,OTHER
 tipi	1539	NOUN,OTHER	tipo
 aggiunto	1537	NOUN,VERB,ADJECTIVE
 concorso	1536	NOUN,VERB	concorrere
@@ -2773,6 +2775,7 @@ resa	1067	NOUN,ADJECTIVE	rendere
 bari	1067	NOUN,VERB,PROPER_NOUN	barare
 collana	1066	NOUN,OTHER
 offrire	1066	VERB
+email	1066	NOUN,OTHER
 campionati	1065	NOUN,ADJECTIVE	campionare
 avvenuto	1065	NOUN,VERB,ADJECTIVE	avvenire
 scienza	1065	NOUN,OTHER
@@ -3363,6 +3366,7 @@ progettato	866	VERB,ADJECTIVE	progettare
 avanzata	866	NOUN,ADJECTIVE	avanzare
 all'altro	866	NOUN,OTHER
 all'ultimo	866	NOUN,OTHER
+vabbè	866	OTHER
 passò	865	VERB	passare
 ministri	865	NOUN,OTHER	ministro
 oceano	864	NOUN,OTHER
@@ -7432,6 +7436,7 @@ nega	337	VERB	negare
 perle	337	NOUN,OTHER	perla
 dell'attuale	337	OTHER
 dell'energia	337	NOUN,OTHER
+laser	337	NOUN,OTHER
 beat	336	NOUN,OTHER
 elisa	336	ADJECTIVE,PROPER_NOUN	elidere
 sfruttando	336	VERB	sfruttare
@@ -7848,6 +7853,7 @@ all'opera	314	NOUN,OTHER
 all'uomo	314	NOUN,OTHER
 dell'accademia	314	NOUN,OTHER
 dell'istruzione	314	NOUN,OTHER
+ahah	314	OTHER
 eseguite	313	VERB,ADJECTIVE	eseguire
 detenuto	313	NOUN,VERB,ADJECTIVE
 sorteggio	313	NOUN,VERB	sorteggiare
@@ -13471,6 +13477,7 @@ starebbe	151	VERB	stare
 mollare	151	VERB
 stavamo	151	VERB	stare
 l'asciugamano	151	NOUN,OTHER
+spiegarmi	151	VERB
 olimpiade	150	NOUN,OTHER
 formò	150	VERB	formare
 voll	150	OTHER
@@ -14744,6 +14751,7 @@ scherza	134	VERB	scherzare
 all'azienda	134	NOUN,OTHER
 dell'euro	134	NOUN,OTHER
 dell'onu	134	OTHER
+aiutarvi	134	VERB
 confina	133	VERB	confinare
 nacquero	133	VERB	nascere
 agata	133	NOUN,OTHER
@@ -15241,6 +15249,7 @@ dell'applicazione	128	NOUN,OTHER
 dell'atto	128	NOUN,OTHER
 dell'occidente	128	NOUN,OTHER
 quell'altro	128	NOUN,OTHER
+tenermi	128	VERB
 marcatori	127	NOUN,OTHER	marcatore
 pinna	127	NOUN,OTHER
 firmando	127	VERB	firmare
@@ -17119,6 +17128,7 @@ dell'assistenza	109	NOUN,OTHER
 dell'insegnamento	109	NOUN,OTHER
 nell'anima	109	NOUN,OTHER
 sull'immigrazione	109	NOUN,OTHER
+spiegami	109	VERB
 bobina	108	NOUN,OTHER
 arcade	108	NOUN,ADJECTIVE
 archeologo	108	NOUN,OTHER
@@ -17340,6 +17350,8 @@ dell'importanza	107	NOUN,OTHER
 dell'italiano	107	NOUN,OTHER
 l'aeroplano	107	NOUN,OTHER
 nell'organizzazione	107	NOUN,OTHER
+comprarmi	107	VERB
+seguirmi	107	VERB
 astronomo	106	NOUN,OTHER
 costituì	106	VERB	costituire
 adattamenti	106	NOUN,OTHER	adattamento
@@ -18633,6 +18645,7 @@ dell'autonomia	97	NOUN,OTHER
 dell'oggetto	97	NOUN,OTHER
 dell'uscita	97	NOUN,OTHER
 nell'Europa	97	OTHER
+dicci	97	VERB
 uninominale	96	ADJECTIVE
 formatosi	96	OTHER	formarsi
 basale	96	ADJECTIVE
@@ -18899,6 +18912,7 @@ mantenete	95	VERB	mantenere
 all'agenzia	95	NOUN,OTHER
 all'insegnamento	95	NOUN,OTHER
 quest'altro	95	NOUN,OTHER
+eccovi	95	OTHER
 filmografia	94	NOUN,OTHER
 ambientati	94	ADJECTIVE	ambientare
 stoccarda	94	PROPER_NOUN
@@ -19183,6 +19197,8 @@ dall'isola	93	NOUN,OTHER
 dell'armata	93	NOUN,OTHER
 dell'organismo	93	NOUN,OTHER
 l'occhiolino	93	OTHER
+dicendomi	93	VERB
+prepararmi	93	VERB
 oklahoma	92	PROPER_NOUN
 terminando	92	VERB	terminare
 casata	92	NOUN,OTHER
@@ -19501,6 +19517,9 @@ l'orlo	91	NOUN,OTHER
 nell'atmosfera	91	NOUN,OTHER
 nell'età	91	NOUN,OTHER
 nell'università	91	NOUN,OTHER
+convincermi	91	VERB
+fidarmi	91	VERB
+qualcosina	91	OTHER
 spareggio	90	NOUN,OTHER
 afroamericani	90	NOUN,ADJECTIVE	afroamericano
 pareggi	90	NOUN,VERB	pareggiare
@@ -19789,6 +19808,7 @@ dell'odio	89	NOUN,OTHER
 nell'ottica	89	NOUN,OTHER
 nell'uomo	89	NOUN,OTHER
 sant'angelo	89	NOUN,OTHER
+fagli	89	VERB
 corolla	88	NOUN,OTHER
 altopiano	88	NOUN,OTHER
 arrangiamenti	88	NOUN,OTHER	arrangiamento
@@ -21215,6 +21235,7 @@ un'assassina	81	NOUN,OTHER
 un'impressione	81	NOUN,OTHER
 un'iniezione	81	NOUN,OTHER
 un'intelligenza	81	NOUN,OTHER
+godermi	81	VERB
 copa	80	OTHER
 prestò	80	VERB	prestare
 spostò	80	VERB	spostare
@@ -21581,6 +21602,7 @@ dell'esercizio	79	NOUN,OTHER
 dell'esplosione	79	NOUN,OTHER
 dell'ingresso	79	NOUN,OTHER
 nell'immagine	79	NOUN,OTHER
+trasferirmi	79	VERB
 cincinnati	78	PROPER_NOUN
 featuring	78	NOUN,OTHER
 clarinetto	78	NOUN,OTHER
@@ -22375,6 +22397,7 @@ un'istruzione	75	NOUN,OTHER
 un'oca	75	NOUN,OTHER
 un'ondata	75	NOUN,OTHER
 un'unità	75	NOUN,OTHER
+lamentarmi	75	VERB
 disputate	74	VERB	disputare
 hannover	74	PROPER_NOUN
 oceania	74	PROPER_NOUN
@@ -22606,6 +22629,9 @@ quest'idea	74	NOUN,OTHER
 sull'ambiente	74	NOUN,OTHER
 sull'attività	74	NOUN,OTHER
 tutt'altra	74	OTHER
+ammettilo	74	VERB
+fateci	74	VERB
+opus	74	NOUN,OTHER
 sassofono	73	NOUN,OTHER
 sconfisse	73	VERB	sconfiggere
 uci	73	OTHER
@@ -23463,6 +23489,7 @@ dell'arcipelago	70	NOUN,OTHER
 dell'innovazione	70	NOUN,OTHER
 sant'Anna	70	OTHER
 sull'amore	70	NOUN,OTHER
+chiedervi	70	VERB
 milita	69	VERB	militare
 gonfalone	69	NOUN,OTHER
 svincolato	69	VERB,ADJECTIVE	svincolare
@@ -23750,6 +23777,8 @@ un'applicazione	69	NOUN,OTHER
 un'eroina	69	NOUN,OTHER
 un'interprete	69	NOUN,OTHER
 un'ombra	69	NOUN,OTHER
+chiedendomi	69	VERB
+dovermi	69	VERB
 cacciatorpediniere	68	NOUN,OTHER
 caetani	68	OTHER
 corazzate	68	NOUN,VERB,ADJECTIVE	corazzare
@@ -24195,6 +24224,10 @@ all'edizione	67	NOUN,OTHER
 dall'area	67	NOUN,OTHER
 dell'autunno	67	NOUN,OTHER
 sull'onda	67	NOUN,OTHER
+boulevard	67	NOUN,OTHER
+ringraziarti	67	VERB
+sbagliarmi	67	VERB
+venirmi	67	VERB
 wrestler	66	NOUN,OTHER
 squadriglia	66	NOUN,OTHER
 baritono	66	NOUN,ADJECTIVE
@@ -24455,6 +24488,9 @@ dell'ignoranza	66	NOUN,OTHER
 nell'alto	66	OTHER
 nell'analisi	66	NOUN,OTHER
 nell'antica	66	OTHER
+buttarmi	66	VERB
+fartelo	66	VERB
+menomale	66	OTHER
 altieri	65	OTHER	altiero
 orchestre	65	NOUN,OTHER	orchestra
 friburgo	65	PROPER_NOUN
@@ -25022,6 +25058,8 @@ un'autobiografia	64	NOUN,OTHER
 un'emozione	64	NOUN,OTHER
 un'oasi	64	NOUN,OTHER
 un'oliva	64	NOUN,OTHER
+rispondermi	64	VERB
+sentirvi	64	VERB
 arrondissement	63	OTHER
 affrontò	63	VERB	affrontare
 montepremi	63	NOUN,OTHER
@@ -25276,6 +25314,8 @@ dell'autostrada	63	NOUN,OTHER
 nell'ex	63	NOUN,OTHER
 sant'Egidio	63	OTHER
 sull'uomo	63	NOUN,OTHER
+aiutateci	63	VERB
+austerity	63	NOUN,OTHER
 podi	62	OTHER
 loira	62	OTHER
 ospitò	62	VERB	ospitare
@@ -25810,6 +25850,7 @@ nell'America	61	OTHER
 nell'armadietto	61	OTHER
 quest'ultimi	61	NOUN,OTHER
 sull'importanza	61	NOUN,OTHER
+parlarvi	61	VERB
 verdetti	60	NOUN,OTHER	verdetto
 verlag	60	OTHER
 svolsero	60	VERB	svolgere
@@ -26176,6 +26217,9 @@ un'alla	60	NOUN,OTHER
 un'ecco	60	NOUN,OTHER
 un'origine	60	NOUN,OTHER
 un'ufficiale	60	NOUN,OTHER
+fateli	60	VERB
+occuparci	60	VERB
+starmi	60	VERB
 vinsero	59	VERB	vincere
 sommergibile	59	NOUN,ADJECTIVE
 fornì	59	OTHER	fornire
@@ -26487,6 +26531,9 @@ l'amaranto	59	NOUN,OTHER
 nell'immaginario	59	NOUN,OTHER
 nell'ufficiale	59	NOUN,OTHER
 quest'ottica	59	NOUN,OTHER
+piacermi	59	VERB
+scrivermi	59	VERB
+seguirci	59	VERB
 affluenti	58	NOUN,ADJECTIVE	affluire
 esordiente	58	NOUN,VERB,ADJECTIVE	esordire
 organista	58	NOUN,OTHER
@@ -27153,6 +27200,8 @@ l'arrestato	57	NOUN,OTHER
 l'insediamento	57	NOUN,OTHER
 nell'arena	57	NOUN,OTHER
 quell'età	57	NOUN,OTHER
+lasciateli	57	VERB
+raccontaci	57	VERB
 presbitero	56	NOUN,OTHER
 ginnasta	56	NOUN,OTHER
 pubblicarono	56	VERB	pubblicare
@@ -27457,6 +27506,8 @@ dell'orario	56	NOUN,OTHER
 l'argentino	56	NOUN,OTHER
 l'istituito	56	NOUN,OTHER
 nell'introduzione	56	NOUN,OTHER
+evvai	56	OTHER
+presentarmi	56	VERB
 magnitudine	55	NOUN,OTHER
 combatté	55	VERB	combattere
 giocatrici	55	NOUN,OTHER	giocatrice
@@ -27795,6 +27846,9 @@ dell'unico	55	NOUN,OTHER
 l'ozio	55	NOUN,OTHER
 nell'attività	55	NOUN,OTHER
 nell'ecco	55	NOUN,OTHER
+farmelo	55	VERB
+mettiamola	55	VERB
+techno	55	NOUN,OTHER
 conseguì	54	VERB	conseguire
 lambda	54	NOUN,OTHER
 pallamano	54	NOUN,OTHER
@@ -28468,6 +28522,8 @@ nell'intervista	53	NOUN,OTHER
 nell'orecchio	53	NOUN,OTHER
 nell'ue	53	OTHER
 sull'autostrada	53	NOUN,OTHER
+spiegarci	53	VERB
+vestirmi	53	VERB
 piazzamenti	52	NOUN,OTHER	piazzamento
 retrocesso	52	OTHER	retrocedere
 metropolita	52	NOUN,ADJECTIVE
@@ -28866,6 +28922,9 @@ un'offesa	52	NOUN,OTHER
 un'onda	52	NOUN,OTHER
 un'oretta	52	OTHER
 un'orfana	52	NOUN,OTHER
+contattarmi	52	VERB
+lavarmi	52	VERB
+prepararci	52	VERB
 nuotatore	51	NOUN,OTHER
 recitò	51	VERB	recitare
 jugoslavo	51	NOUN,ADJECTIVE
@@ -29239,6 +29298,8 @@ l'annuale	51	NOUN,OTHER
 l'apparizione	51	NOUN,OTHER
 nell'azione	51	NOUN,OTHER
 nell'incontro	51	NOUN,OTHER
+andarcene	51	VERB
+incontrarci	51	VERB
 organigramma	50	NOUN,OTHER
 incrociatori	50	NOUN,OTHER	incrociatore
 estone	50	NOUN,ADJECTIVE
@@ -29620,6 +29681,10 @@ dell'onda	50	NOUN,OTHER
 l'alchimista	50	NOUN,OTHER
 l'anticipo	50	NOUN,OTHER
 sull'origine	50	NOUN,OTHER
+fategli	50	VERB
+raccontarmi	50	VERB
+raccontarvi	50	VERB
+rivolgermi	50	VERB
 utilizzò	49	VERB	utilizzare
 ber	49	OTHER	bere
 toponimi	49	NOUN,OTHER	toponimo
@@ -30009,6 +30074,13 @@ l'elettronica	49	NOUN,OTHER
 quest'epoca	49	NOUN,OTHER
 sull'asse	49	NOUN,OTHER
 sull'intero	49	NOUN,OTHER
+farmene	49	VERB
+guardalo	49	VERB
+iscrivermi	49	VERB
+multimedia	49	NOUN,ADJECTIVE,OTHER
+offrirvi	49	VERB
+presentarvi	49	VERB
+ricordarvi	49	VERB
 neozelandese	48	NOUN,ADJECTIVE
 aderì	48	VERB	aderire
 rinunciò	48	VERB	rinunciare
@@ -30404,6 +30476,7 @@ sant'agata	48	NOUN,OTHER
 sull'idea	48	NOUN,OTHER
 sull'internet	48	NOUN,OTHER
 sull'omicidio	48	NOUN,OTHER
+conoscerci	48	VERB
 disputando	47	VERB	disputare
 loser	47	OTHER
 interpretò	47	VERB	interpretare
@@ -30797,6 +30870,10 @@ nell'intero	47	NOUN,OTHER
 sull'asfalto	47	NOUN,OTHER
 sull'aspetto	47	NOUN,OTHER
 un'occidentale	47	NOUN,OTHER
+impegnarmi	47	VERB
+mostrarvi	47	VERB
+pagarmi	47	VERB
+parlaci	47	VERB
 nad	46	OTHER
 comportò	46	VERB	comportare
 tallinn	46	OTHER
@@ -31733,6 +31810,10 @@ nell'argento	45	NOUN,OTHER
 nell'inverno	45	NOUN,OTHER
 nell'ipotesi	45	NOUN,OTHER
 sull'andamento	45	NOUN,OTHER
+farmela	45	VERB
+provalo	45	VERB
+tirarmi	45	VERB
+zeta	45	NOUN,OTHER
 lemmon	44	OTHER
 tassonomia	44	NOUN,OTHER
 laureò	44	VERB	laureare
@@ -32194,7 +32275,7 @@ commemorative	44	ADJECTIVE	commemorativo
 romance	44	ADJECTIVE	romancio
 alzarti	44	VERB
 assicuratevi	44	VERB	assicurarsi
-chiacchere	44	NOUN,OTHER
+chiacchere	44	NOUN,OTHER	chiacchera
 fregarsene	44	VERB
 indossavo	44	VERB	indossare
 ì	44	VERB
@@ -32210,6 +32291,8 @@ sull'azione	44	NOUN,OTHER
 sull'esistenza	44	NOUN,OTHER
 sull'ufficiale	44	NOUN,OTHER
 un'avvocatessa	44	NOUN,OTHER
+guardatelo	44	VERB
+ritrovarmi	44	VERB
 ricoprì	43	VERB	ricoprire
 primera	43	OTHER
 fucilieri	43	NOUN,OTHER	fuciliere
@@ -32672,6 +32755,8 @@ dell'ottobre	43	NOUN,OTHER
 nell'avere	43	NOUN,OTHER
 sull'Europa	43	OTHER
 sull'attenzione	43	NOUN,OTHER
+guardandomi	43	VERB
+rompermi	43	VERB
 evi	42	NOUN,OTHER	evo
 iscrisse	42	VERB	iscrivere
 tome	42	NOUN,OTHER	toma
@@ -33141,6 +33226,8 @@ nell'opinione	42	NOUN,OTHER
 nell'unico	42	NOUN,OTHER
 sull'esperienza	42	NOUN,OTHER
 un'andata	42	NOUN,OTHER
+chiedigli	42	VERB
+leggermi	42	VERB
 areale	41	NOUN,ADJECTIVE
 completò	41	VERB	completare
 naturalizzato	41	OTHER
@@ -33689,6 +33776,9 @@ quest'ordine	41	NOUN,OTHER
 sull'ecco	41	NOUN,OTHER
 sull'occasione	41	NOUN,OTHER
 sull'ultimo	41	NOUN,OTHER
+facendoti	41	VERB
+rilassarmi	41	VERB
+trattenermi	41	VERB
 nen	40	OTHER
 aquitania	40	OTHER
 scartamento	40	NOUN,OTHER
@@ -34897,6 +34987,8 @@ sull'articolo	39	NOUN,OTHER
 sull'evoluzione	39	NOUN,OTHER
 tutt'intorno	39	NOUN,OTHER
 un'inferiore	39	NOUN,OTHER
+interessarmi	39	VERB
+ricordatelo	39	VERB
 ludovisi	38	OTHER
 campionesse	38	NOUN,OTHER	campionessa
 precedendo	38	VERB	precedere
@@ -35469,6 +35561,8 @@ nell'occidentale	38	NOUN,OTHER
 nell'operazione	38	NOUN,OTHER
 nell'orto	38	NOUN,OTHER
 sull'immagine	38	NOUN,OTHER
+distrarmi	38	VERB
+tagliarmi	38	VERB
 sconfiggendo	37	VERB	sconfiggere
 fern	37	OTHER
 spp	37	OTHER
@@ -36072,6 +36166,8 @@ nell'acquisto	37	NOUN,OTHER
 nell'orbita	37	NOUN,OTHER
 nell'ordinamento	37	NOUN,OTHER
 nell'orientale	37	NOUN,OTHER
+contattaci	37	VERB
+ringraziarvi	37	VERB
 semiasse	36	NOUN,OTHER
 lez	36	OTHER
 spareggi	36	OTHER
@@ -36673,6 +36769,13 @@ l'acquolina	36	NOUN,OTHER
 l'esordio	36	NOUN,OTHER
 sull'area	36	NOUN,OTHER
 tutt'e	36	OTHER
+allenarmi	36	VERB
+conoscervi	36	VERB
+doverti	36	VERB
+immaginarmi	36	VERB
+lasciamoli	36	VERB
+ritrovarci	36	VERB
+sposarci	36	VERB
 taxa	35	NOUN,OTHER	taxon
 impollinazione	35	NOUN,OTHER
 campanaria	35	OTHER	campanario
@@ -37458,6 +37561,10 @@ un'obiezione	35	NOUN,OTHER
 un'ospite	35	NOUN,OTHER
 un'osteria	35	NOUN,OTHER
 un'utopia	35	NOUN,OTHER
+comande	35	NOUN,OTHER
+goderci	35	VERB
+informarvi	35	VERB
+riprenderci	35	VERB
 debuttò	34	VERB	debuttare
 antropica	34	ADJECTIVE	antropico
 retrocessa	34	OTHER	retrocedere
@@ -38160,6 +38267,15 @@ sull'argento	34	NOUN,OTHER
 sull'intera	34	OTHER
 sull'organizzazione	34	NOUN,OTHER
 un'utile	34	NOUN,OTHER
+accordissimo	34	NOUN,OTHER
+altroché	34	OTHER
+ascoltarmi	34	VERB
+avermelo	34	VERB
+consigliarmi	34	VERB
+fatele	34	VERB
+informarmi	34	VERB
+mettila	34	VERB
+venirti	34	VERB
 palmarès	33	NOUN,OTHER
 brattee	33	OTHER
 sedicesimi	33	ADJECTIVE	sedicesimo
@@ -38944,6 +39060,13 @@ nell'albo	33	NOUN,OTHER
 nell'esperanto	33	NOUN,OTHER
 sull'opera	33	NOUN,OTHER
 sull'ultima	33	VERB,OTHER
+dirvelo	33	VERB
+permettetemi	33	VERB
+rifarmi	33	VERB
+ripetermi	33	VERB
+risica	33	VERB
+starmene	33	VERB
+unirci	33	VERB
 disputò	32	VERB	disputare
 progettò	32	VERB	progettare
 schierò	32	VERB	schierare
@@ -39738,6 +39861,11 @@ nell'esempio	32	NOUN,OTHER
 nell'impianto	32	NOUN,OTHER
 sull'identità	32	NOUN,OTHER
 un'energia	32	NOUN,OTHER
+avvicinarmi	32	VERB
+contattami	32	VERB
+dandomi	32	VERB
+lamentarci	32	VERB
+mandatemi	32	VERB
 iata	31	OTHER
 retrocesse	31	OTHER	retrocedere
 ereditò	31	VERB	ereditare
@@ -40578,6 +40706,11 @@ quell'amore	31	NOUN,OTHER
 quell'esperienza	31	NOUN,OTHER
 sull'agricoltura	31	NOUN,OTHER
 sull'educazione	31	NOUN,OTHER
+abituarmi	31	VERB
+ammettiamolo	31	VERB
+battermi	31	VERB
+calmarmi	31	VERB
+leggilo	31	VERB
 carpegna	30	OTHER
 nicol	30	OTHER
 antere	30	NOUN,OTHER	antera
@@ -41444,6 +41577,13 @@ nell'americano	30	NOUN,OTHER
 nell'appunto	30	NOUN,OTHER
 nell'aver	30	OTHER
 sull'amaca	30	NOUN,OTHER
+chiedile	30	VERB
+diamogli	30	VERB
+eureka	30	OTHER
+fattelo	30	VERB
+fidarci	30	VERB
+insultarmi	30	VERB
+proteggermi	30	VERB
 acquisì	29	VERB	acquisire
 gemellaggi	29	NOUN,OTHER	gemellaggio
 doppiatrice	29	NOUN,OTHER
@@ -42485,6 +42625,12 @@ un'intesa	29	NOUN,OTHER
 un'introduzione	29	NOUN,OTHER
 un'istruttrice	29	OTHER
 un'onta	29	NOUN,OTHER
+confrontarci	29	VERB
+ditemelo	29	VERB
+invitarti	29	VERB
+mostrarmi	29	VERB
+rivederci	29	VERB
+scusarmi	29	VERB
 tackle	28	NOUN,OTHER
 sanvitale	28	OTHER
 pappo	28	NOUN,OTHER
@@ -43398,6 +43544,11 @@ sull'intorno	28	NOUN,OTHER
 sull'occidentale	28	NOUN,OTHER
 sull'occupazione	28	NOUN,OTHER
 sull'orientale	28	NOUN,OTHER
+aprirmi	28	VERB
+buttarci	28	VERB
+haiku	28	NOUN,OTHER
+insegnarti	28	VERB
+rimettermi	28	VERB
 eclittica	27	NOUN,ADJECTIVE	eclittico
 nxt	27	OTHER
 infiorescenza	27	NOUN,OTHER
@@ -44320,6 +44471,23 @@ nell'ucciso	27	NOUN,OTHER
 nell'utile	27	NOUN,OTHER
 quell'aria	27	NOUN,OTHER
 sant'Elia	27	OTHER
+allontanarmi	27	VERB
+basandomi	27	VERB
+cambiarmi	27	VERB
+chiedetemi	27	VERB
+contattarci	27	VERB
+fatemelo	27	VERB
+indicarmi	27	VERB
+lasciamolo	27	VERB
+lasciatela	27	VERB
+mettetelo	27	VERB
+perdio	27	OTHER
+recarmi	27	VERB
+rovinarmi	27	VERB
+seguici	27	VERB
+spiegarvi	27	VERB
+stupirmi	27	VERB
+toglierci	27	VERB
 pallavolista	26	NOUN,OTHER
 mastering	26	OTHER
 motociclistico	26	ADJECTIVE
@@ -45346,7 +45514,7 @@ venderebbero	26	VERB	vendere
 auguste	26	ADJECTIVE	augusteo
 inclusive	26	ADJECTIVE	incluso
 fattela	26	VERB
-strafiga	26	ADJECTIVE
+strafiga	26	ADJECTIVE	strafigo
 toppato	26	VERB,ADJECTIVE
 all'apprendimento	26	NOUN,OTHER
 all'avvio	26	NOUN,OTHER
@@ -45382,6 +45550,20 @@ sull'applicazione	26	NOUN,OTHER
 sull'estate	26	NOUN,OTHER
 sull'istruzione	26	NOUN,OTHER
 tutt'al	26	OTHER
+aiutiamoli	26	VERB
+avercelo	26	VERB
+baciarmi	26	VERB
+dada	26	NOUN,OTHER
+divertirvi	26	VERB
+fammelo	26	VERB
+inviarci	26	VERB
+lanciarmi	26	VERB
+preoccuparvi	26	VERB
+scambiarci	26	VERB
+seguiteci	26	VERB
+spararmi	26	VERB
+spostarmi	26	VERB
+vantarmi	26	VERB
 gro	25	OTHER
 accorpato	25	VERB	accorpare
 thé	25	OTHER
@@ -46455,6 +46637,14 @@ sull'andata	25	NOUN,OTHER
 sull'app	25	NOUN,OTHER
 sull'ordine	25	NOUN,OTHER
 un'iguana	25	NOUN,OTHER
+dandoti	25	VERB
+dedicarci	25	VERB
+lamentarvi	25	VERB
+perdonali	25	VERB
+ricordiamolo	25	VERB
+sfogarmi	25	VERB
+tirarci	25	VERB
+vergognarmi	25	VERB
 missaggio	24	NOUN,OTHER
 segunda	24	OTHER
 sankt	24	OTHER
@@ -47701,6 +47891,17 @@ quest'operazione	24	NOUN,OTHER
 sull'accademia	24	NOUN,OTHER
 sull'amministrazione	24	NOUN,OTHER
 sull'inferiore	24	NOUN,OTHER
+ammazzarmi	24	VERB
+andarmi	24	VERB
+assicurarvi	24	VERB
+dividerci	24	VERB
+facciamogli	24	VERB
+inuit	24	NOUN,ADJECTIVE,OTHER
+lasciandomi	24	VERB
+passarmi	24	VERB
+scrivici	24	VERB
+svendo	24	VERB	svendere
+uccidetemi	24	VERB
 professionistica	23	ADJECTIVE	professionistico
 classificandosi	23	OTHER	classificarsi
 subentrando	23	VERB	subentrare
@@ -49231,6 +49432,18 @@ un'orgia	23	NOUN,OTHER
 un'osservazione	23	NOUN,OTHER
 un'ossessione	23	NOUN,OTHER
 un'uscita	23	NOUN,OTHER
+accorgermene	23	VERB
+andateci	23	VERB
+dircelo	23	VERB
+mangiarmi	23	VERB
+mettili	23	VERB
+offrirmi	23	VERB
+pormi	23	VERB
+salutarmi	23	VERB
+sorprendermi	23	VERB
+tienilo	23	VERB
+toglietemi	23	VERB
+unirvi	23	VERB
 sottofamiglia	22	NOUN,OTHER
 ulderico	22	PROPER_NOUN
 piazzandosi	22	OTHER	piazzarsi
@@ -50526,6 +50739,16 @@ sull'americano	22	NOUN,OTHER
 sull'eletto	22	NOUN,OTHER
 sull'europea	22	NOUN,OTHER
 un'indipendenza	22	NOUN,OTHER
+convincerci	22	VERB
+guardala	22	VERB
+guardali	22	VERB
+insegnarmi	22	VERB
+portalo	22	VERB
+sappilo	22	VERB
+scusaci	22	VERB
+servirci	22	VERB
+spallucce	22	NOUN,OTHER
+votarli	22	VERB
 criterium	21	OTHER
 qualificandosi	21	OTHER	qualificarsi
 sconfissero	21	VERB	sconfiggere
@@ -51953,6 +52176,13 @@ sull'etichetta	21	NOUN,OTHER
 un'alcolizzata	21	NOUN,OTHER
 un'entrata	21	NOUN,OTHER
 un'insolazione	21	NOUN,OTHER
+aereoporto	21	NOUN,OTHER
+aspettarselo	21	VERB
+chiedetelo	21	VERB
+comportarci	21	VERB
+invitarvi	21	VERB
+ringraziarmi	21	VERB
+rivedervi	21	VERB
 nell	20	OTHER
 dall	20	OTHER
 sull	20	OTHER
@@ -53500,6 +53730,19 @@ sull'impiego	20	NOUN,OTHER
 sull'ucciso	20	NOUN,OTHER
 sull'usato	20	NOUN,OTHER
 sull'utile	20	NOUN,OTHER
+aprirci	20	VERB
+chiamaci	20	VERB
+crearmi	20	VERB
+deluderti	20	VERB
+facciamoli	20	VERB
+levarmi	20	VERB
+rivolgerci	20	VERB
+salutarci	20	VERB
+sentendomi	20	VERB
+spiegartelo	20	VERB
+staccarmi	20	VERB
+ubriacarmi	20	VERB
+vendermi	20	VERB
 oise	19	OTHER
 federato	19	VERB,ADJECTIVE	federare
 tranvia	19	NOUN,OTHER
@@ -55271,6 +55514,28 @@ sull'oggetto	19	NOUN,OTHER
 sull'opportunità	19	NOUN,OTHER
 sull'utilità	19	NOUN,OTHER
 un'acciuga	19	NOUN,OTHER
+attaccarmi	19	VERB
+chiamatela	19	VERB
+chiudermi	19	VERB
+concedermi	19	VERB
+confrontarmi	19	VERB
+considerarmi	19	VERB
+diteci	19	VERB
+farcelo	19	VERB
+guardarvi	19	VERB
+inventarmi	19	VERB
+inviarmi	19	VERB
+massì	19	OTHER
+perdervi	19	VERB
+procurarmi	19	VERB
+rendermene	19	VERB
+ricordarmelo	19	VERB
+rubarci	19	VERB
+rumi	19	VERB
+scoprilo	19	VERB
+servirmi	19	VERB
+soldoni	19	NOUN,OTHER
+tachipirina	19	NOUN,OTHER
 aggiudicò	18	VERB	aggiudicare
 antefatti	18	NOUN,OTHER	antefatto
 série	18	OTHER
@@ -57121,6 +57386,17 @@ sull'incarico	18	NOUN,OTHER
 sull'iniziato	18	NOUN,OTHER
 sull'ottimo	18	NOUN,OTHER
 sull'unione	18	NOUN,OTHER
+accontentarmi	18	VERB
+chiamarci	18	VERB
+chiamiamola	18	VERB
+congratularmi	18	VERB
+costruirmi	18	VERB
+dimenticarci	18	VERB
+laurearmi	18	VERB
+pendi	18	VERB	pendere
+prendermela	18	VERB
+regalarmi	18	VERB
+regà	18	NOUN,OTHER
 subsp	17	OTHER
 cronosquadre	17	OTHER
 playhouse	17	OTHER
@@ -59387,6 +59663,21 @@ un'oscurità	17	NOUN,OTHER
 un'udienza	17	NOUN,OTHER
 un'ulcera	17	NOUN,OTHER
 un'unghia	17	NOUN,OTHER
+annoiarmi	17	VERB
+aspettarvi	17	VERB
+chiamali	17	VERB
+credermi	17	VERB
+dicendoti	17	VERB
+fornirmi	17	VERB
+mantenermi	17	VERB
+meritarmi	17	VERB
+mettendomi	17	VERB
+obbiettivamente	17	OTHER
+organizzarmi	17	VERB
+pentirete	17	VERB
+propormi	17	VERB
+provala	17	VERB
+rilassarci	17	VERB
 classificò	16	VERB	classificare
 sciatrice	16	NOUN,OTHER
 laureandosi	16	OTHER	laurearsi
@@ -61546,6 +61837,24 @@ sull'aumento	16	NOUN,OTHER
 sull'esempio	16	NOUN,OTHER
 sull'ipotesi	16	NOUN,OTHER
 sull'operazione	16	NOUN,OTHER
+accompagnarmi	16	VERB
+accorgermi	16	VERB
+affidarmi	16	VERB
+chiedermelo	16	VERB
+essendomi	16	VERB
+fornirvi	16	VERB
+interrogarmi	16	VERB
+mandalo	16	VERB
+mettetele	16	VERB
+metteteli	16	VERB
+mettimi	16	VERB
+novax	16	ADJECTIVE
+odiarmi	16	VERB
+perdonarmi	16	VERB
+portaci	16	VERB
+riposarmi	16	VERB
+sbattermi	16	VERB
+tardissimo	16	OTHER
 ois	15	OTHER
 gineceo	15	NOUN,OTHER
 rk	15	OTHER
@@ -63961,6 +64270,37 @@ sull'effetto	15	NOUN,OTHER
 un'ammiratrice	15	NOUN,OTHER
 un'elezione	15	NOUN,OTHER
 un'eliminazione	15	NOUN,OTHER
+abbracciarmi	15	VERB
+andarti	15	VERB
+andarvene	15	VERB
+ascoltatemi	15	VERB
+avoja	15	OTHER
+comunicarvi	15	VERB
+decidermi	15	VERB
+dimostrarmi	15	VERB
+distrarci	15	VERB
+girarmi	15	VERB
+godervi	15	VERB
+guardatela	15	VERB
+hubble	15	NOUN,OTHER
+ignorarmi	15	VERB
+incontrarmi	15	VERB
+inventarci	15	VERB
+maluccio	15	OTHER
+mettetela	15	VERB
+nasconderci	15	VERB
+pagarci	15	VERB
+passatemi	15	VERB
+permettermelo	15	VERB
+regalarci	15	VERB
+ringraziarci	15	VERB
+rivedermi	15	VERB
+rubarmi	15	VERB
+scrivetemi	15	VERB
+seguilo	15	VERB
+spogliarmi	15	VERB
+spostarci	15	VERB
+tenetemi	15	VERB
 neat	14	OTHER
 división	14	OTHER
 aise	14	OTHER
@@ -66615,6 +66955,32 @@ sull'omosessualità	14	NOUN,OTHER
 un'agricoltura	14	NOUN,OTHER
 un'assistenza	14	NOUN,OTHER
 un'ingegneria	14	NOUN,OTHER
+affidarci	14	VERB
+chiedertelo	14	VERB
+complementarietà	14	NOUN,OTHER
+compralo	14	VERB
+consolarmi	14	VERB
+definirmi	14	VERB
+domandarmi	14	VERB
+farmeli	14	VERB
+fatene	14	VERB
+fissarmi	14	VERB
+fraintendermi	14	VERB
+infilarci	14	VERB
+mandaci	14	VERB
+organizzarci	14	VERB
+permettervi	14	VERB
+proporvi	14	VERB
+ricordalo	14	VERB
+soffermarmi	14	VERB
+spingermi	14	VERB
+strapparmi	14	VERB
+suicidarmi	14	VERB
+tenetelo	14	VERB
+tirchia	14	NOUN,ADJECTIVE,OTHER	tirchio
+togliervi	14	VERB
+trattarmi	14	VERB
+trovatemi	14	VERB
 supergigante	13	OTHER
 clade	13	NOUN,OTHER
 paluzzi	13	OTHER
@@ -69371,7 +69737,7 @@ masturbarti	13	VERB
 pensarti	13	VERB
 raccontai	13	VERB	raccontare
 raccontavo	13	VERB	raccontare
-ricapita	13	VERB
+ricapita	13	VERB	ricapitare
 riempirti	13	VERB
 rifarti	13	VERB
 ristorantino	13	NOUN,OTHER
@@ -69521,6 +69887,34 @@ un'avanzata	13	NOUN,OTHER
 un'erede	13	NOUN,OTHER
 un'evidenza	13	NOUN,OTHER
 un'intenzione	13	NOUN,OTHER
+amarvi	13	VERB
+buttarle	13	VERB
+cavarmela	13	VERB
+collegarmi	13	VERB
+dicendoci	13	VERB
+ditele	13	VERB
+ditino	13	NOUN,OTHER
+epperò	13	OTHER
+farcene	13	VERB
+farvelo	13	VERB
+indicarci	13	VERB
+interessarvi	13	VERB
+iscrivervi	13	VERB
+lasciaci	13	VERB
+lasciale	13	VERB
+lasciamola	13	VERB
+limitarmi	13	VERB
+mangiarci	13	VERB
+mostrami	13	VERB
+parlatemi	13	VERB
+rivenuto	13	VERB
+salvarvi	13	VERB
+scommetterci	13	VERB
+sembrarti	13	VERB
+servirvi	13	VERB
+starvi	13	VERB
+stupirci	13	VERB
+vedendomi	13	VERB
 espa	12	OTHER
 acheni	12	NOUN,OTHER	achenio
 atlético	12	OTHER
@@ -72695,7 +73089,7 @@ obbligarti	12	VERB
 organizzarti	12	VERB
 perdonarti	12	VERB
 piangersi	12	VERB
-riempe	12	VERB
+riempe	12	VERB	riempiere
 rimetterti	12	VERB
 ripeterti	12	VERB
 riposarti	12	VERB
@@ -73465,6 +73859,34 @@ un'umile	12	NOUN,OTHER
 un'ungherese	12	NOUN,OTHER
 un'unione	12	NOUN,OTHER
 un'urna	12	NOUN,OTHER
+abbracciarli	12	VERB
+accontentarci	12	VERB
+accorgendo	12	VERB
+aggiungici	12	VERB
+andiam	12	VERB
+annunciarvi	12	VERB
+ascoltarci	12	VERB
+capacitarmi	12	VERB
+chiedendoti	12	VERB
+costringermi	12	VERB
+curarmi	12	VERB
+distruggermi	12	VERB
+giudicarmi	12	VERB
+guardandoti	12	VERB
+indurci	12	VERB
+infilarmi	12	VERB
+mettetemi	12	VERB
+migliorarmi	12	VERB
+pensala	12	VERB
+riderci	12	VERB
+riecco	12	OTHER
+ritenermi	12	VERB
+rivolgervi	12	VERB
+salutarvi	12	VERB
+scherzarci	12	VERB
+sdraiarmi	12	VERB
+sforzarmi	12	VERB
+suggerirti	12	VERB
 heavyweight	11	OTHER
 quarant	11	OTHER
 debuttando	11	VERB	debuttare
@@ -77083,7 +77505,7 @@ bimbiminkia	11	NOUN,OTHER	bimbominkia
 carpiato	11	ADJECTIVE
 confessarti	11	VERB
 coprirti	11	VERB
-crasha	11	VERB
+crasha	11	VERB	crashare
 dilungo	11	VERB
 faticaccia	11	NOUN,OTHER
 fregar	11	VERB	fregare
@@ -77279,6 +77701,39 @@ un'appartenente	11	NOUN,OTHER
 un'esportatrice	11	NOUN,OTHER
 un'immigrazione	11	NOUN,OTHER
 un'istrice	11	NOUN,OTHER
+allontanarci	11	VERB
+arrabbiarmi	11	VERB
+avvisarmi	11	VERB
+avvisarti	11	VERB
+candidarmi	11	VERB
+controllarci	11	VERB
+dichiararmi	11	VERB
+dilungarmi	11	VERB
+dimentichiamolo	11	VERB
+facciamone	11	VERB
+ferirmi	11	VERB
+fermarvi	11	VERB
+fidarvi	11	VERB
+imbattiamo	11	VERB
+invitarmi	11	VERB
+lagga	11	VERB
+mancarmi	11	VERB
+mettile	11	VERB
+offendermi	11	VERB
+pentirò	11	VERB
+portandomi	11	VERB
+portateli	11	VERB
+prendervela	11	VERB
+prendetemi	11	VERB
+ribadirlo	11	VERB
+saperci	11	VERB
+scaricarmi	11	VERB
+scusateci	11	VERB
+sentirselo	11	VERB
+sprecarla	11	VERB
+suggerirmi	11	VERB
+tirami	11	VERB
+torturarmi	11	VERB
 cronotassi	10	NOUN,OTHER
 campeonato	10	OTHER
 jes	10	OTHER
@@ -81079,7 +81534,7 @@ suoniamo	10	VERB	suonare
 sorprenderà	10	VERB	sorprendere
 saperli	10	OTHER
 hah	10	OTHER
-manganellate	10	OTHER
+manganellate	10	OTHER	manganellare
 accomodati	10	VERB	accomodarsi
 indico	10	VERB
 mollata	10	OTHER	mollare
@@ -81463,7 +81918,7 @@ facilissimi	10	ADJECTIVE	facilissimo
 ficcata	10	VERB	ficcare
 fottersi	10	VERB
 furbetta	10	ADJECTIVE	furbetto
-grandicelli	10	ADJECTIVE
+grandicelli	10	ADJECTIVE	grandicello
 gruzzoletto	10	NOUN,OTHER
 indicarti	10	VERB
 linko	10	VERB	linkare
@@ -81484,7 +81939,7 @@ sbirciatina	10	NOUN,OTHER
 sbroccato	10	VERB	sbroccare
 sbrocco	10	VERB	sbroccare
 shottino	10	NOUN,OTHER
-smanettoni	10	NOUN,OTHER
+smanettoni	10	NOUN,OTHER	smanettone
 stattene	10	VERB
 sughetto	10	NOUN,OTHER
 suicidarti	10	VERB
@@ -81662,6 +82117,53 @@ un'ancona	10	NOUN,OTHER
 un'ascesa	10	NOUN,OTHER
 un'averla	10	NOUN,OTHER
 un'offensiva	10	NOUN,OTHER
+abbandonarci	10	VERB
+abituarci	10	VERB
+accompagnarvi	10	VERB
+andiamoci	10	VERB
+arrivarmi	10	VERB
+ascoltarvi	10	VERB
+ascoltatelo	10	VERB
+assumermi	10	VERB
+augurarvi	10	VERB
+avvisarci	10	VERB
+cercalo	10	VERB
+chiamateci	10	VERB
+chiamateli	10	VERB
+comprarci	10	VERB
+consigliarvi	10	VERB
+consigliatemi	10	VERB
+convincervi	10	VERB
+costringerci	10	VERB
+diccelo	10	VERB
+dimostrarvi	10	VERB
+diteglielo	10	VERB
+domandarci	10	VERB
+faglielo	10	VERB
+farteli	10	VERB
+fregarmi	10	VERB
+lasciandoti	10	VERB
+offenderla	10	VERB
+pentirmi	10	VERB
+piacervi	10	VERB
+picchiarmi	10	VERB
+portatelo	10	VERB
+provatelo	10	VERB
+rassegnarmi	10	VERB
+riconoscerci	10	VERB
+riconoscermi	10	VERB
+rieccoci	10	OTHER
+riempirmi	10	VERB
+riferirmi	10	VERB
+rilassarvi	10	VERB
+ritrovarvi	10	VERB
+soffermarci	10	VERB
+spiegaci	10	VERB
+stringermi	10	VERB
+trovandomi	10	VERB
+vendicarmi	10	VERB
+venitemi	10	VERB
+vestirci	10	VERB
 hepworth	9	OTHER
 metacritic	9	OTHER
 cestisti	9	NOUN,OTHER	cestista
@@ -86670,7 +87172,7 @@ decidetevi	9	VERB	decidersi
 domandarti	9	VERB
 domiciliazione	9	NOUN,OTHER
 fattoni	9	NOUN,OTHER	fattone
-fazzolettini	9	NOUN,OTHER
+fazzolettini	9	NOUN,OTHER	fazzolettino
 fornirò	9	VERB	fornire
 friendzonato	9	VERB
 giocarti	9	VERB
@@ -86704,7 +87206,7 @@ sorbirsi	9	VERB
 spiegone	9	NOUN,OTHER
 spogliarti	9	VERB
 stampiamo	9	VERB	stampare
-strapagati	9	VERB,ADJECTIVE
+strapagati	9	VERB,ADJECTIVE	strapagato
 trasferisciti	9	VERB
 vaccate	9	NOUN,OTHER	vaccata
 vasellina	9	NOUN,OTHER
@@ -86947,6 +87449,64 @@ un'amichevole	9	NOUN,OTHER
 un'anteprima	9	NOUN,OTHER
 un'approvazione	9	NOUN,OTHER
 un'escrescenza	9	NOUN,OTHER
+accorgertene	9	VERB
+accusarmi	9	VERB
+adattarmi	9	VERB
+alzarci	9	VERB
+arrenderci	9	VERB
+assaggiarlo	9	VERB
+beccarmi	9	VERB
+bermi	9	VERB
+buttalo	9	VERB
+cestinata	9	VERB	cestinare
+chiamiamoli	9	VERB
+complimentarmi	9	VERB
+confondermi	9	VERB
+crick	9	NOUN,OTHER
+dartelo	9	VERB
+davero	9	OTHER
+deludermi	9	VERB
+distruggerci	9	VERB
+drogarmi	9	VERB
+espormi	9	VERB
+farmele	9	VERB
+giocarmi	9	VERB
+guardateli	9	VERB
+immergermi	9	VERB
+impormi	9	VERB
+interessarci	9	VERB
+leggila	9	VERB
+mandatelo	9	VERB
+opporci	9	VERB
+orientarmi	9	VERB
+permettertelo	9	VERB
+privarmi	9	VERB
+raccontatemi	9	VERB
+raggiungermi	9	VERB
+ragà	9	NOUN,OTHER
+recarvi	9	VERB
+rendendoci	9	VERB
+ricredermi	9	VERB
+ridateci	9	VERB
+rieccomi	9	OTHER
+rispondetemi	9	VERB
+riviene	9	VERB
+scriveteci	9	VERB
+sederci	9	VERB
+sorprenderci	9	VERB
+spiegarglielo	9	VERB
+spiegarmelo	9	VERB
+sposarvi	9	VERB
+stancarmi	9	VERB
+statemi	9	VERB
+svegliarci	9	VERB
+tarro	9	NOUN,OTHER
+termi	9	NOUN,OTHER
+tienila	9	VERB
+trasferirci	9	VERB
+trasformarmi	9	VERB
+vergognarvi	9	VERB
+vogliam	9	VERB
 rajon	8	OTHER
 cinquant	8	OTHER
 citro	8	OTHER
@@ -92704,7 +93264,7 @@ bravino	8	ADJECTIVE
 cafonata	8	NOUN,OTHER
 calmarti	8	VERB
 calmissimo	8	ADJECTIVE
-campioncini	8	NOUN,OTHER
+campioncini	8	NOUN,OTHER	campioncino
 carinissimi	8	ADJECTIVE	carinissimo
 cascasse	8	VERB	cascare
 chiaccherata	8	NOUN,OTHER
@@ -92741,7 +93301,7 @@ pulirti	8	VERB
 razzola	8	VERB	razzolare
 ricordar	8	VERB	ricordare
 rifiutarti	8	VERB
-rimangio	8	VERB
+rimangio	8	VERB	rimangiare
 salsina	8	NOUN,OTHER
 sbellicare	8	VERB
 sciallo	8	ADJECTIVE
@@ -93063,6 +93623,81 @@ un'alfa	8	NOUN,OTHER
 un'artiglieria	8	NOUN,OTHER
 un'inchiesta	8	NOUN,OTHER
 un'informatica	8	NOUN,OTHER
+accompagnarci	8	VERB
+aggiornarmi	8	VERB
+aggiungermi	8	VERB
+alzarvi	8	VERB
+ammazzarli	8	VERB
+aprilo	8	VERB
+arrestarci	8	VERB
+ascoltalo	8	VERB
+beccarlo	8	VERB
+cambialo	8	VERB
+cercarci	8	VERB
+chiamarvi	8	VERB
+chiederli	8	VERB
+chiudiamola	8	VERB
+citarmi	8	VERB
+concederci	8	VERB
+connettermi	8	VERB
+conoscendomi	8	VERB
+considerarci	8	VERB
+contattarvi	8	VERB
+controllarmi	8	VERB
+darmela	8	VERB
+dartela	8	VERB
+documentarmi	8	VERB
+esercitarmi	8	VERB
+essermene	8	VERB
+evitarmi	8	VERB
+facciamole	8	VERB
+fammela	8	VERB
+fartele	8	VERB
+farvela	8	VERB
+fermatelo	8	VERB
+illudermi	8	VERB
+lasciatemelo	8	VERB
+lavarci	8	VERB
+levami	8	VERB
+licenziarmi	8	VERB
+malino	8	VERB
+mantenerci	8	VERB
+masturbarmi	8	VERB
+mettendoti	8	VERB
+mettigli	8	VERB
+oppormi	8	VERB
+orsono	8	OTHER
+passalo	8	VERB
+porcellina	8	NOUN,OTHER
+portatela	8	VERB
+potermene	8	VERB
+prepararvi	8	VERB
+prestarmi	8	VERB
+procurarci	8	VERB
+raghi	8	NOUN,OTHER	raga
+ragionarci	8	VERB
+rappresentarci	8	VERB
+regalarvi	8	VERB
+registrarmi	8	VERB
+rendendomi	8	VERB
+ricordartelo	8	VERB
+rigirarsi	8	VERB
+ripensaci	8	VERB
+ritirarci	8	VERB
+rotolini	8	NOUN,OTHER
+salvatemi	8	VERB
+scordatelo	8	VERB
+scottex	8	NOUN,OTHER
+seguila	8	VERB
+seguitelo	8	VERB
+sorbirmi	8	VERB
+supportarti	8	VERB
+tarallucci	8	NOUN,OTHER
+toccarci	8	VERB
+toglietegli	8	VERB
+trattalo	8	VERB
+uffi	8	OTHER
+votarla	8	VERB
 wildcard	7	OTHER
 nwa	7	OTHER
 paluzzo	7	OTHER
@@ -99497,7 +100132,7 @@ durello	7	OTHER
 rinfrescato	7	VERB	rinfrescare
 inghippo	7	NOUN,OTHER
 santifica	7	VERB	santificare
-neopatentati	7	OTHER
+neopatentati	7	OTHER	neopatentato
 appagati	7	VERB,ADJECTIVE	appagare
 inorridire	7	VERB
 prevarranno	7	OTHER	prevalere
@@ -99512,7 +100147,7 @@ demagogico	7	ADJECTIVE
 pignoramenti	7	NOUN,OTHER	pignoramento
 stabiliamo	7	VERB	stabilire
 skb	7	OTHER
-strafighe	7	OTHER
+strafighe	7	OTHER	strafigo
 sess	7	OTHER
 pappe	7	NOUN,OTHER	pappa
 chieder	7	OTHER	chiedere
@@ -100574,6 +101209,86 @@ un'integrazione	7	NOUN,OTHER
 un'ironia	7	NOUN,OTHER
 un'istante	7	NOUN,OTHER
 un'ubriacona	7	NOUN,OTHER
+accettalo	7	VERB
+accettarmi	7	VERB
+addentrarci	7	VERB
+aggiornami	7	VERB
+aggiornarci	7	VERB
+aggiornarvi	7	VERB
+ammalarmi	7	VERB
+anvedi	7	OTHER
+ascoltaci	7	VERB
+ascoltala	7	VERB
+assaggiarla	7	VERB
+attenerci	7	VERB
+avvertirmi	7	VERB
+avvisarvi	7	VERB
+bloccarmi	7	VERB
+burrocacao	7	NOUN,OTHER
+cacciarmi	7	VERB
+capitarmi	7	VERB
+chiedetegli	7	VERB
+collegarci	7	VERB
+colpirmi	7	VERB
+concedimi	7	VERB
+confidarmi	7	VERB
+conoscendoti	7	VERB
+consideralo	7	VERB
+contraddirmi	7	VERB
+crearci	7	VERB
+curarci	7	VERB
+dammelo	7	VERB
+deprimermi	7	VERB
+difendervi	7	VERB
+dimostrami	7	VERB
+dimostrarci	7	VERB
+disintossicarmi	7	VERB
+faccelo	7	VERB
+garantirvi	7	VERB
+giustificarmi	7	VERB
+illuminarci	7	VERB
+illuminarmi	7	VERB
+immaginarvi	7	VERB
+immergervi	7	VERB
+impedirci	7	VERB
+impiccarmi	7	VERB
+imporci	7	VERB
+ingannarmi	7	VERB
+inserirmi	7	VERB
+mettercela	7	VERB
+migliorarci	7	VERB
+mollarlo	7	VERB
+muovervi	7	VERB
+odiarli	7	VERB
+precompilata	7	VERB
+prendendomi	7	VERB
+prendetela	7	VERB
+prendili	7	VERB
+ricordatemi	7	VERB
+ricordatevelo	7	VERB
+rifarci	7	VERB
+riguardarlo	7	VERB
+ripetilo	7	VERB
+rivelarci	7	VERB
+romperci	7	VERB
+sbatterci	7	VERB
+scaricarti	7	VERB
+scrivile	7	VERB
+segnarmi	7	VERB
+separarmi	7	VERB
+sistemarmi	7	VERB
+spaccarmi	7	VERB
+striscie	7	NOUN,OTHER
+svegliarvi	7	VERB
+svende	7	VERB	svendere
+tenendomi	7	VERB
+tirarvi	7	VERB
+tiratemi	7	VERB
+tornarmene	7	VERB
+trattarci	7	VERB
+urlarmi	7	VERB
+vocine	7	NOUN,OTHER	vocina
+voltarmi	7	VERB
 sottotribù	6	OTHER
 voivodato	6	OTHER
 disambigua	6	VERB	disambiguare
@@ -108667,7 +109382,7 @@ dipendiamo	6	OTHER	dipendere
 nazion	6	OTHER
 ridammi	6	OTHER
 tacciano	6	VERB	tacciare
-pindarici	6	OTHER
+pindarici	6	OTHER	pindarico
 percorri	6	VERB	percorrere
 ielts	6	OTHER
 grigliare	6	VERB
@@ -109709,6 +110424,124 @@ un'orbita	6	NOUN,OTHER
 un'ottica	6	NOUN,OTHER
 un'uigura	6	NOUN,OTHER
 un'urgenza	6	NOUN,OTHER
+accertarmi	6	VERB
+accorgercene	6	VERB
+aggiungilo	6	VERB
+aiutalo	6	VERB
+aiutandoci	6	VERB
+allenarci	6	VERB
+assumerci	6	VERB
+attenderci	6	VERB
+augurarmi	6	VERB
+avvertirti	6	VERB
+basandoti	6	VERB
+bestemmioni	6	NOUN,OTHER	bestemmione
+biasimarli	6	VERB
+bruciarmi	6	VERB
+buchetto	6	NOUN,OTHER
+cagarmi	6	VERB
+calmiamoci	6	VERB	calmarsi
+calzette	6	NOUN,OTHER	calzetta
+cancellarmi	6	VERB
+cattivissima	6	ADJECTIVE
+cercala	6	VERB
+chiarirci	6	VERB
+chiarirmi	6	VERB
+chiarirti	6	VERB
+comportarvi	6	VERB
+comunicarmi	6	VERB
+comunicarti	6	VERB
+concedetemi	6	VERB
+concentrarvi	6	VERB
+condurmi	6	VERB
+confessarmi	6	VERB
+consolarci	6	VERB
+contarci	6	VERB
+credeteci	6	VERB
+dedicarvi	6	VERB
+definirci	6	VERB
+deludervi	6	VERB
+descriverci	6	VERB
+dimenticarle	6	VERB
+dimenticarli	6	VERB
+dimettermi	6	VERB
+divertentissimi	6	ADJECTIVE	divertentissimo
+donarmi	6	VERB
+espanderci	6	VERB
+esprimerci	6	VERB
+farmici	6	VERB
+farsele	6	VERB
+fregarci	6	VERB
+gambine	6	NOUN,OTHER	gambina
+garantirci	6	VERB
+giocarcela	6	VERB
+guadagnarmi	6	VERB
+guarirmi	6	VERB
+imbarcarmi	6	VERB
+immaginarci	6	VERB
+infischia	6	VERB
+lavarvi	6	VERB
+lavorone	6	NOUN,OTHER
+leggimi	6	VERB
+liberarvi	6	VERB
+mandateli	6	VERB
+menati	6	VERB	menare
+mettiamolo	6	VERB
+mostraci	6	VERB
+occuparvi	6	VERB
+ohibò	6	OTHER
+pigiamino	6	NOUN,OTHER
+procurarvi	6	VERB
+proporci	6	VERB
+proteggervi	6	VERB
+provocarmi	6	VERB
+rapirmi	6	VERB
+rassegnarci	6	VERB
+recarci	6	VERB
+relazionarmi	6	VERB
+rialzarmi	6	VERB
+ricordandomi	6	VERB
+ridurmi	6	VERB
+riflettendoci	6	VERB
+riportarmi	6	VERB
+riposarci	6	VERB
+risparmiarci	6	VERB
+rovinarci	6	VERB
+rovinarvi	6	VERB
+sappiatelo	6	VERB
+schierarmi	6	VERB
+sclerando	6	VERB	sclerare
+scordarmi	6	VERB
+sedervi	6	VERB
+sembrarmi	6	VERB
+sentirtelo	6	VERB
+sforzarci	6	VERB
+soloni	6	NOUN,OTHER	solone
+sopportarmi	6	VERB
+sottrarci	6	VERB
+sottrarmi	6	VERB
+spammano	6	VERB	spammare
+specificarlo	6	VERB
+sperarlo	6	VERB
+spiegagli	6	VERB
+spiegalo	6	VERB
+studiarmi	6	VERB
+succhiarlo	6	VERB
+toglietelo	6	VERB
+toglilo	6	VERB
+tornarti	6	VERB
+tradirti	6	VERB
+trasformarti	6	VERB
+truccarmi	6	VERB
+tuffarmi	6	VERB
+uccidervi	6	VERB
+vedendoti	6	VERB
+vedergli	6	VERB
+vediamolo	6	VERB
+vergognarci	6	VERB
+verificheremo	6	VERB	verificare
+viverle	6	VERB
+zozzerie	6	NOUN,OTHER	zozzeria
 spacewatch	5	OTHER
 kov	5	OTHER
 androceo	5	NOUN,OTHER
@@ -116915,7 +117748,7 @@ doberman	5	OTHER
 weston-super-mare	5	OTHER
 congratulano	5	VERB	congratulare
 sharingan	5	OTHER
-mordicchio	5	OTHER
+mordicchio	5	OTHER	mordicchiare
 quon	5	OTHER
 mellal-khénifra	5	OTHER
 cyanogenmod	5	OTHER
@@ -119955,7 +120788,7 @@ meritocratica	5	OTHER	meritocratico
 sbancato	5	VERB	sbancare
 terracqueo	5	ADJECTIVE
 idratato	5	VERB	idratare
-traumatizzante	5	ADJECTIVE
+traumatizzante	5	ADJECTIVE	traumatizzare
 varicocele	5	NOUN,OTHER
 piroetta	5	NOUN,OTHER
 confermeranno	5	VERB	confermare
@@ -120223,7 +121056,7 @@ dilungarsi	5	VERB
 custodisca	5	VERB	custodire
 preamboli	5	NOUN,OTHER	preambolo
 svolgerlo	5	OTHER
-stravince	5	OTHER
+stravince	5	OTHER	stravincere
 zuccherati	5	OTHER	zuccherato
 consuntivi	5	NOUN,ADJECTIVE	consuntivo
 richiamarli	5	OTHER
@@ -122242,6 +123075,303 @@ un'interazione	5	NOUN,OTHER
 un'interiezione	5	NOUN,OTHER
 un'orale	5	NOUN,OTHER
 un'uccisione	5	NOUN,OTHER
+abbassarmi	5	VERB
+abbracciarci	5	VERB
+abituiamoci	5	VERB	abituarsi
+accarezzati	5	VERB	accarezzare
+accettarti	5	VERB
+accingiamo	5	VERB
+accontentarvi	5	VERB
+accordarci	5	VERB
+accorgerci	5	VERB
+adattarci	5	VERB
+addentrarmi	5	VERB
+aggiornarti	5	VERB
+aggrapparmi	5	VERB
+aimè	5	OTHER
+aiutandomi	5	VERB
+aiutatela	5	VERB
+aiutatelo	5	VERB
+allenarvi	5	VERB
+allontanatevi	5	VERB	allontanarsi
+altolà	5	NOUN,OTHER
+andatevi	5	VERB
+annoiarvi	5	VERB
+appoggiarmi	5	VERB
+arrestarmi	5	VERB
+asciugarli	5	VERB
+asciugarmi	5	VERB
+ascoltar	5	VERB	ascoltare
+augurarci	5	VERB
+averceli	5	VERB
+avertelo	5	VERB
+badilate	5	NOUN,OTHER	badilata
+banalissima	5	ADJECTIVE
+barattolino	5	NOUN,OTHER
+basarci	5	VERB
+battutacce	5	NOUN,OTHER	battutaccia
+bavosi	5	ADJECTIVE	bavoso
+bestemmione	5	NOUN,OTHER
+bevilo	5	VERB
+biasimarlo	5	VERB
+bottoncino	5	NOUN,OTHER
+brodino	5	NOUN,OTHER
+bruciarti	5	VERB
+buttala	5	VERB
+cagnesco	5	ADJECTIVE
+cambiarci	5	VERB
+campioncino	5	NOUN,OTHER
+caratterino	5	NOUN,OTHER
+carrozzoni	5	NOUN,OTHER	carrozzone
+cartelletta	5	NOUN,OTHER
+caruccia	5	ADJECTIVE	caruccio
+casuccia	5	NOUN,OTHER
+cavarmi	5	VERB
+chiamandomi	5	VERB
+chiedendoci	5	VERB
+chiediglielo	5	VERB
+chiuderci	5	VERB
+cicciottelle	5	ADJECTIVE	cicciottello
+cinghiate	5	NOUN,VERB,OTHER
+combiniamo	5	VERB	combinare
+commuovermi	5	VERB
+compierà	5	VERB	compiere
+compratevi	5	VERB	comprarsi
+concedervi	5	VERB
+concentrandomi	5	VERB
+conoscendoli	5	VERB
+conquistarmi	5	VERB
+consigliatissima	5	ADJECTIVE	consigliatissimo
+copripiumino	5	NOUN,OTHER
+coprirmi	5	VERB
+costarti	5	VERB
+costringendomi	5	VERB
+crashare	5	VERB
+creditoria	5	ADJECTIVE
+dammela	5	VERB
+darmelo	5	VERB
+darmene	5	VERB
+dartene	5	VERB
+degnati	5	VERB	degnare
+deprimerti	5	VERB
+descrivervi	5	VERB
+diamole	5	VERB
+dicendovi	5	VERB
+diciamola	5	VERB
+dimenticarmene	5	VERB
+dipendo	5	VERB	dipendere
+dirigerci	5	VERB
+dirtela	5	VERB
+disinformati	5	VERB,ADJECTIVE	disinformare
+divertentissime	5	ADJECTIVE	divertentissimo
+dividiamoci	5	VERB	dividersi
+domandine	5	NOUN,OTHER	domandina
+eliminerei	5	VERB	eliminare
+esimermi	5	VERB
+esprimervi	5	VERB
+facepalm	5	NOUN,OTHER
+fagliela	5	VERB
+farceli	5	VERB
+farvene	5	VERB
+fattele	5	VERB
+fatteli	5	VERB
+fazzolettino	5	NOUN,OTHER
+fermatela	5	VERB
+ficata	5	NOUN,OTHER
+fichetta	5	NOUN,OTHER
+figone	5	NOUN,OTHER	figona
+fingermi	5	VERB
+fiondo	5	VERB
+fischiavano	5	VERB	fischiare
+formarmi	5	VERB
+formissima	5	NOUN,OTHER
+freschino	5	NOUN,VERB,OTHER
+fumarsi	5	VERB
+garantirmi	5	VERB
+geniaccio	5	NOUN,OTHER
+gentilissime	5	ADJECTIVE	gentilissimo
+gestirmi	5	VERB
+gettarmi	5	VERB
+giurello	5	NOUN,OTHER
+grandicello	5	ADJECTIVE
+grattarmi	5	VERB
+grattini	5	NOUN,OTHER
+grossissimi	5	ADJECTIVE	grossissimo
+guardaci	5	VERB
+guardale	5	VERB
+guardandoci	5	VERB
+guidarvi	5	VERB
+ignorarti	5	VERB
+illuderci	5	VERB
+imbattermi	5	VERB
+immedesimarmi	5	VERB
+impararle	5	VERB
+impegnarvi	5	VERB
+incammino	5	VERB
+incavolato	5	VERB,ADJECTIVE
+inchinatevi	5	VERB	inchinarsi
+incommentabile	5	ADJECTIVE
+indicami	5	VERB
+indosserebbe	5	VERB	indossare
+ingannarci	5	VERB
+insegnagli	5	VERB
+intascano	5	VERB	intascare
+intromettermi	5	VERB
+invitarci	5	VERB
+isolarmi	5	VERB
+ispirarmi	5	VERB
+lasciamole	5	VERB
+laurearti	5	VERB
+lavarle	5	VERB
+legarmi	5	VERB
+leggerci	5	VERB
+levarci	5	VERB
+liberarmene	5	VERB
+liberiamoci	5	VERB	liberarsi
+limitatevi	5	VERB	limitarsi
+maglioncini	5	NOUN,OTHER	maglioncino
+mandale	5	VERB
+mandandomi	5	VERB
+manganellare	5	VERB
+maschioni	5	NOUN,OTHER	maschione
+mesiversario	5	NOUN,OTHER
+mettiamoli	5	VERB
+mettine	5	VERB
+micetto	5	NOUN,OTHER
+micina	5	NOUN,OTHER
+micino	5	NOUN,OTHER
+nonnine	5	NOUN,OTHER	nonnina
+nutrirmi	5	VERB
+obbligarmi	5	VERB
+occhiatacce	5	NOUN,OTHER	occhiataccia
+occhiataccia	5	NOUN,OTHER
+occupatevi	5	VERB	occuparsi
+occupiamoci	5	VERB	occuparsi
+odiarci	5	VERB
+operarmi	5	VERB
+orientarti	5	VERB
+pagami	5	VERB
+pagarvi	5	VERB
+paginette	5	NOUN,OTHER	paginetta
+paragonarli	5	VERB
+parnasi	5	NOUN,OTHER	parnaso
+passeggiatina	5	NOUN,OTHER
+pellaccia	5	NOUN,OTHER
+pennivendoli	5	NOUN,OTHER
+pentitevi	5	VERB	pentirsi
+perdonarci	5	VERB
+perdonateci	5	VERB
+piangerci	5	VERB
+piantiamola	5	VERB	piantarla
+pigliati	5	VERB	pigliare
+pindarico	5	ADJECTIVE
+pioggerellina	5	NOUN,OTHER
+pipponi	5	NOUN,OTHER	pippone
+pischelli	5	NOUN,OTHER	pischello
+polstrada	5	NOUN,OTHER
+pornazzo	5	NOUN,OTHER
+portandoti	5	VERB
+portartelo	5	VERB
+portierato	5	NOUN,OTHER
+poverine	5	NOUN,OTHER	poverina
+precisarlo	5	VERB
+prendiamola	5	VERB
+prendile	5	VERB
+preparatissimo	5	ADJECTIVE
+privarti	5	VERB
+procuratevi	5	VERB	procurarsi
+professoroni	5	NOUN,OTHER	professorone
+promettermi	5	VERB
+prontissimi	5	ADJECTIVE
+provali	5	VERB
+provarsi	5	VERB
+puah	5	OTHER
+pulitissima	5	ADJECTIVE	pulitissimo
+pussa	5	VERB
+raccoglilo	5	VERB
+regolarmi	5	VERB
+rendertene	5	VERB
+riaccenderlo	5	VERB
+rialzarti	5	VERB
+ribellarci	5	VERB
+ricordarglielo	5	VERB
+ridarci	5	VERB
+ridurci	5	VERB
+riempirci	5	VERB
+riferendomi	5	VERB
+rifiutarmi	5	VERB
+rifugiarmi	5	VERB
+rimproverarmi	5	VERB
+rinchiudermi	5	VERB
+ripeterci	5	VERB
+rispondigli	5	VERB
+ritirarti	5	VERB
+rivederle	5	VERB
+santiddio	5	OTHER
+sapermi	5	VERB
+sbatterli	5	VERB
+sbrigarmi	5	VERB
+sbronzarsi	5	VERB
+scaldarmi	5	VERB
+scannarsi	5	VERB
+scolata	5	VERB	scolare
+scrivigli	5	VERB
+segnalarti	5	VERB
+segnatevi	5	VERB	segnarsi
+sembrarlo	5	VERB
+sentiamoci	5	VERB	sentirsi
+seratina	5	NOUN,OTHER
+sfatiamo	5	VERB	sfatare
+simpatizzo	5	VERB	simpatizzare
+smanettone	5	NOUN,OTHER
+smentisca	5	VERB	smentire
+sognarlo	5	VERB
+sopportarli	5	VERB
+sorbirci	5	VERB
+sorpresona	5	NOUN,OTHER
+sottopormi	5	VERB
+spaccargli	5	VERB
+spaccarti	5	VERB
+spammando	5	VERB	spammare
+spammato	5	VERB	spammare
+spaventarmi	5	VERB
+spenderne	5	VERB
+sporcarmi	5	VERB
+spostatevi	5	VERB	spostarsi
+spulciato	5	VERB	spulciare
+starnutito	5	VERB	starnutire
+stendermi	5	VERB
+strafigo	5	ADJECTIVE
+stramaledetta	5	VERB,ADJECTIVE	stramaledetto
+stramaledetto	5	VERB,ADJECTIVE
+stranissimi	5	ADJECTIVE
+strapagato	5	VERB,ADJECTIVE
+strapieni	5	ADJECTIVE	strapieno
+stringerci	5	VERB
+stringiamoci	5	VERB	stringersi
+strozzando	5	VERB	strozzare
+struccante	5	VERB
+stupirvi	5	VERB
+tenermela	5	VERB
+tenetela	5	VERB
+terrapiattisti	5	NOUN,OTHER	terrapiattista
+tienili	5	VERB
+tirarsela	5	VERB
+togliermela	5	VERB
+togliermelo	5	VERB
+trascinarti	5	VERB
+trattala	5	VERB
+trattenerci	5	VERB
+truzzo	5	NOUN,ADJECTIVE,OTHER
+usarci	5	VERB
+vaglielo	5	VERB
+vecchissimi	5	ADJECTIVE	vecchissimo
+vedemo	5	VERB
+vendicarti	5	VERB
+vergognata	5	VERB	vergognare
+vigileremo	5	VERB	vigilare
+viverli	5	VERB
+vocione	5	NOUN,OTHER
 sebasti	4	OTHER
 rebiba	4	OTHER
 araneae	4	OTHER
@@ -126797,7 +127927,7 @@ assegnarlo	4	OTHER
 cerini	4	NOUN,OTHER	cerino
 macroscopicamente	4	OTHER
 ditirambo	4	NOUN,OTHER
-ravano	4	OTHER
+ravano	4	OTHER	ravanare
 lionesi	4	ADJECTIVE	lionese
 uds	4	OTHER
 saint-mandé	4	OTHER
@@ -136688,7 +137818,7 @@ giocherebbe	4	VERB	giocare
 disinformato	4	ADJECTIVE
 nestlè	4	OTHER
 bloccherebbe	4	VERB	bloccare
-sopraindicati	4	OTHER
+sopraindicati	4	OTHER	sopraindicato
 infornati	4	OTHER	infornare
 smontarlo	4	OTHER
 messaggeria	4	NOUN,OTHER
@@ -136792,7 +137922,7 @@ difendano	4	VERB	difendere
 fuora	4	OTHER
 capotavola	4	NOUN,OTHER
 vieterebbe	4	VERB	vietare
-pregustando	4	OTHER
+pregustando	4	OTHER	pregustare
 uao	4	OTHER
 eccitava	4	VERB	eccitare
 alzarlo	4	OTHER
@@ -139343,6 +140473,427 @@ un'ortodontista	4	OTHER
 un'unificazione	4	NOUN,OTHER
 un'urbanistica	4	NOUN,OTHER
 un'uva	4	NOUN,OTHER
+abbandonarvi	4	VERB
+abbella	4	VERB
+abbracciarvi	4	VERB
+accarezzarmi	4	VERB
+accoccolati	4	VERB,ADJECTIVE	accoccolato
+accodo	4	VERB	accodare
+accogliermi	4	VERB
+accontentiamoci	4	VERB	accontentarsi
+accusarti	4	VERB
+acquistalo	4	VERB
+adattissimo	4	ADJECTIVE	adatto
+addolcitore	4	NOUN,OTHER
+adeguarci	4	VERB
+adeguarmi	4	VERB
+affaracci	4	NOUN,OTHER
+affezionarmi	4	VERB
+affezionarti	4	VERB
+affidatevi	4	VERB	affidarsi
+aggiudicatrici	4	NOUN,ADJECTIVE,OTHER	aggiudicatrice
+agitatissima	4	ADJECTIVE	agitatissimo
+agitatissimo	4	ADJECTIVE
+aiutali	4	VERB
+altroieri	4	NOUN,OTHER
+amarle	4	VERB
+ammazzarci	4	VERB
+anticellulite	4	ADJECTIVE
+apritelo	4	VERB
+aridaje	4	OTHER
+armatevi	4	VERB	armarsi
+arrangiarmi	4	VERB
+arrangiarti	4	VERB
+arrestateli	4	VERB
+arricciacapelli	4	NOUN,OTHER
+arrivar	4	VERB	arrivare
+arrivarti	4	VERB
+asciugarle	4	VERB
+aspettandomi	4	VERB
+aspettarne	4	VERB
+aspettatemi	4	VERB
+assaggiarli	4	VERB
+assecondarli	4	VERB
+assentarmi	4	VERB
+astenerci	4	VERB
+attaccarvi	4	VERB
+attendermi	4	VERB
+attenermi	4	VERB
+automunito	4	ADJECTIVE
+avvalgo	4	VERB
+avvertimi	4	VERB
+avvertirci	4	VERB
+avvicinarvi	4	VERB
+azzardarti	4	VERB
+bacetti	4	NOUN,OTHER	bacetto
+baciarci	4	VERB
+baciatevi	4	VERB	baciarsi
+bagnarmi	4	VERB
+bannano	4	VERB	bannare
+basarmi	4	VERB
+battutaccia	4	NOUN,OTHER
+beccarci	4	VERB
+bestioline	4	NOUN,OTHER	bestiolina
+birrette	4	NOUN,OTHER	birretta
+buttali	4	VERB
+buttarvi	4	VERB
+buttatevi	4	VERB	buttarsi
+caderci	4	VERB
+candelina	4	NOUN,OTHER
+cannetta	4	NOUN,OTHER
+carinissime	4	ADJECTIVE	carinissimo
+caspiterina	4	OTHER
+cattivello	4	ADJECTIVE
+celebrali	4	ADJECTIVE	celebrale
+censurarlo	4	VERB
+centinai	4	VERB
+centrifugati	4	NOUN,VERB,OTHER
+cervellino	4	NOUN,OTHER
+chiacchera	4	NOUN,VERB,OTHER
+chiamale	4	VERB
+chiamiamole	4	VERB
+chiarirlo	4	VERB
+chiedimelo	4	VERB
+chiudetevi	4	VERB	chiudersi
+citarti	4	VERB
+civilissima	4	ADJECTIVE
+coccolosi	4	ADJECTIVE	coccoloso
+commentarla	4	VERB
+compiacermi	4	VERB
+comportiamoci	4	VERB	comportarsi
+comprale	4	VERB
+condurti	4	VERB
+confermarci	4	VERB
+confessarvi	4	VERB
+confidarti	4	VERB
+confonderci	4	VERB
+confonderti	4	VERB
+connetterci	4	VERB
+conquistarti	4	VERB
+consentitemi	4	VERB
+consigliarci	4	VERB
+consoliamoci	4	VERB	consolarsi
+contarsi	4	VERB
+contenermi	4	VERB
+controllarti	4	VERB
+converrai	4	VERB	convenire
+costumino	4	VERB
+crashato	4	VERB	crashare
+crostatine	4	NOUN,OTHER	crostatina
+cucinarla	4	VERB
+datela	4	VERB
+datelo	4	VERB
+denunciarmi	4	VERB
+depilati	4	VERB	depilare
+desiderarlo	4	VERB
+detraibilità	4	NOUN,OTHER
+dimenticarvi	4	VERB
+dipendi	4	VERB	dipendere
+dirigermi	4	VERB
+disinformare	4	VERB
+dispiacerti	4	VERB
+distinguerci	4	VERB
+distinguerti	4	VERB
+documentarti	4	VERB
+doglianza	4	NOUN,OTHER
+donami	4	VERB
+donnette	4	NOUN,OTHER	donnetta
+efficente	4	ADJECTIVE
+eliminarci	4	VERB
+eliminerò	4	VERB	eliminare
+emozionarmi	4	VERB
+entrarmi	4	VERB
+esibirci	4	VERB
+essermela	4	VERB
+essermelo	4	VERB
+facilissime	4	ADJECTIVE	facilissimo
+fasciatoio	4	NOUN,OTHER
+fastidiosissimo	4	ADJECTIVE	fastidioso
+festicciole	4	NOUN,OTHER	festicciola
+ficcatelo	4	VERB
+fichissima	4	ADJECTIVE	fichissimo
+fierissima	4	ADJECTIVE
+filmone	4	NOUN,OTHER
+foodporn	4	NOUN,OTHER
+formarci	4	VERB
+forzarmi	4	VERB
+forzarti	4	VERB
+frittatina	4	NOUN,OTHER
+fumarmi	4	VERB
+garantirlo	4	VERB
+giocattolini	4	NOUN,OTHER	giocattolino
+gioiellini	4	NOUN,OTHER	gioiellino
+giratevi	4	VERB	girarsi
+giretti	4	NOUN,OTHER	giretto
+giriamoci	4	VERB	girarsi
+giudicarci	4	VERB
+giustizialisti	4	NOUN,ADJECTIVE,OTHER	giustizialista
+guardarne	4	VERB
+identificarmi	4	VERB
+imbatti	4	NOUN,VERB,OTHER	imbatto
+immergerci	4	VERB
+immergiti	4	VERB
+impalla	4	VERB
+incavolata	4	VERB,ADJECTIVE	incavolato
+inchinati	4	VERB,ADJECTIVE	inchinare
+incoraggiarmi	4	VERB
+incoraggiarti	4	VERB
+indirizzarmi	4	VERB
+indossai	4	VERB	indossare
+indosserai	4	VERB	indossare
+indurmi	4	VERB
+infastidirmi	4	VERB
+infilargli	4	VERB
+ingozzarsi	4	VERB
+innamorarci	4	VERB
+innervosirmi	4	VERB
+insalatona	4	NOUN,OTHER
+insalatone	4	NOUN,OTHER	insalatona
+inserirci	4	VERB
+insultarci	4	VERB
+integrarmi	4	VERB
+interagiamo	4	VERB	interagire
+interagisco	4	VERB	interagire
+interagite	4	VERB	interagire
+interrogarci	4	VERB
+intestarsi	4	VERB
+intrattenerci	4	VERB
+intrattenervi	4	VERB
+intravvede	4	VERB	intravvedere
+intravvedere	4	VERB
+inviatemi	4	VERB
+invidiati	4	VERB,ADJECTIVE	invidiare
+isolarti	4	VERB
+lacrimoni	4	NOUN,OTHER
+languorino	4	NOUN,OTHER
+larghissime	4	ADJECTIVE	larghissimo
+lasciagli	4	VERB
+lasciamelo	4	VERB
+latitano	4	VERB	latitare
+leccarmi	4	VERB
+liberarcene	4	VERB
+limpidissimo	4	ADJECTIVE	limpido
+linkate	4	VERB	linkare
+macchinoni	4	NOUN,OTHER	macchinone
+magnato	4	VERB
+maledettissimo	4	ADJECTIVE
+mancar	4	VERB	mancare
+mangialo	4	VERB
+marpione	4	NOUN,OTHER
+maschione	4	NOUN,OTHER
+mecojoni	4	OTHER
+meravigliamo	4	VERB	meravigliare
+meravigliarci	4	VERB
+meraviglierei	4	VERB	meravigliare
+mestruata	4	VERB
+mettermelo	4	VERB
+metterselo	4	VERB
+mignolino	4	VERB
+mollalo	4	VERB
+morbidissima	4	ADJECTIVE	morbidissimo
+morbidissimi	4	ADJECTIVE	morbidissimo
+morderti	4	VERB
+mostrandomi	4	VERB
+negarmi	4	VERB
+nessunissima	4	ADJECTIVE	nessunissimo
+nuocciono	4	VERB	nuocere
+obbligarci	4	VERB
+occhiatina	4	NOUN,OTHER
+occupandoci	4	VERB
+occupandomi	4	VERB
+oggettini	4	NOUN,OTHER	oggettino
+onestissima	4	ADJECTIVE	onestissimo
+onestissimo	4	ADJECTIVE
+onoratissimo	4	ADJECTIVE
+opporvi	4	VERB
+ordinarla	4	VERB
+osservarti	4	VERB
+paragonarmi	4	VERB
+parlagli	4	VERB
+parlandomi	4	VERB
+partitone	4	NOUN,OTHER
+passala	4	VERB
+pazzerello	4	ADJECTIVE
+pensarne	4	VERB
+pensarvi	4	VERB
+perdonalo	4	VERB
+permettendomi	4	VERB
+petaloso	4	ADJECTIVE
+pezzotto	4	NOUN,OTHER
+piacerci	4	VERB
+piaciono	4	VERB
+piattone	4	NOUN,OTHER
+piegarmi	4	VERB
+piegarti	4	VERB
+pisolini	4	NOUN,OTHER	pisolino
+portapenne	4	NOUN,OTHER
+portarmelo	4	VERB
+portartela	4	VERB
+portateci	4	VERB
+prendendoci	4	VERB	prenderci
+prendendoti	4	VERB
+prendercela	4	VERB
+prendiamolo	4	VERB
+prendiamone	4	VERB
+prevenirle	4	VERB
+professorone	4	NOUN,OTHER
+propi	4	ADJECTIVE,OTHER	propio
+prosit	4	OTHER
+pulirle	4	VERB
+punirmi	4	VERB
+puzzette	4	NOUN,OTHER	puzzetta
+racconterai	4	VERB	raccontare
+racconterei	4	VERB	raccontare
+raccontiamoci	4	VERB	raccontarsi
+radermi	4	VERB
+raggiungimi	4	VERB
+rallegrarci	4	VERB
+rallegrarmi	4	VERB
+rappresentarmi	4	VERB
+rassegnarti	4	VERB
+rassicurarti	4	VERB
+registrandoti	4	VERB
+registrarvi	4	VERB
+registratevi	4	VERB	registrarsi
+regolatevi	4	VERB	regolarsi
+relazionarci	4	VERB
+relazionarti	4	VERB
+rendendoti	4	VERB
+rendercene	4	VERB
+rendila	4	VERB
+rendilo	4	VERB
+restituirmi	4	VERB
+restituirti	4	VERB
+riaccendi	4	VERB	riaccendere
+riappropriarci	4	VERB
+ricapiti	4	VERB	ricapitare
+ricattabili	4	ADJECTIVE	ricattabile
+richiamarmi	4	VERB
+ricordandoti	4	VERB
+ricordandovi	4	VERB
+ridacci	4	VERB
+ridarmi	4	VERB
+ridurti	4	VERB
+rifallo	4	VERB
+rifarle	4	VERB
+rifarli	4	VERB
+riguardarmi	4	VERB
+rimangiare	4	VERB
+rimangiato	4	VERB	rimangiare
+rimboccati	4	VERB	rimboccare
+rincarato	4	VERB,ADJECTIVE	rincarare
+riparliamone	4	VERB
+riportarti	4	VERB
+riposatevi	4	VERB	riposarsi
+riprendervi	4	VERB
+riscaldarti	4	VERB
+risentirci	4	VERB
+risparmiarmi	4	VERB
+rispettabilissimo	4	ADJECTIVE
+risposo	4	VERB	risposare
+risvegliarmi	4	VERB
+risvoltino	4	VERB
+ritenerci	4	VERB
+rivendo	4	VERB	rivendere
+rosicata	4	VERB	rosicare
+röntgen	4	NOUN,OTHER
+sacrificarmi	4	VERB
+salatissime	4	ADJECTIVE	salatissimo
+salatissimo	4	ADJECTIVE
+saltarmi	4	VERB
+sapientoni	4	NOUN,OTHER	sapientone
+sbattergli	4	VERB
+sbattimenti	4	NOUN,OTHER	sbattimento
+sbucata	4	VERB	sbucare
+scaldarti	4	VERB
+scaricalo	4	VERB
+scegliermi	4	VERB
+sciogliermi	4	VERB
+scippare	4	VERB
+scusarci	4	VERB
+scusarvi	4	VERB
+seccando	4	VERB	seccare
+segnalarmi	4	VERB
+segnalarvi	4	VERB
+seguitela	4	VERB
+seguiteli	4	VERB
+sembrarvi	4	VERB
+sfondarsi	4	VERB
+sforzandomi	4	VERB
+sforzatevi	4	VERB	sforzarsi
+sgommando	4	VERB	sgommare
+shottini	4	NOUN,OTHER	shottino
+sistemarti	4	VERB
+smacchiare	4	VERB
+smamma	4	VERB
+smentisco	4	VERB	smentire
+sonnecchia	4	VERB	sonnecchiare
+sorprendervi	4	VERB
+sorridermi	4	VERB
+sorrisetti	4	NOUN,OTHER	sorrisetto
+sostituirmi	4	VERB
+sottoporvi	4	VERB
+spammo	4	VERB	spammare
+spassosissimo	4	ADJECTIVE
+spedirmi	4	VERB
+spenderci	4	VERB
+spiegoni	4	NOUN,OTHER	spiegone
+spingervi	4	VERB
+sporcaccioni	4	NOUN,ADJECTIVE,OTHER	sporcaccione
+sporcarti	4	VERB
+sprecarlo	4	VERB
+stamparli	4	VERB
+statene	4	VERB
+stendino	4	NOUN,OTHER
+stivaloni	4	NOUN,OTHER
+stravincere	4	VERB
+subirla	4	VERB
+succedermi	4	VERB
+succhiarti	4	VERB
+suggerirvi	4	VERB
+supportarci	4	VERB
+svegliandomi	4	VERB
+svelarti	4	VERB
+svelarvi	4	VERB
+svendono	4	VERB	svendere
+taroccati	4	VERB,ADJECTIVE	taroccare
+tempaccio	4	NOUN,OTHER
+tenerissimi	4	ADJECTIVE	tenerissimo
+tenerseli	4	VERB
+teneteli	4	VERB
+tifavo	4	VERB	tifare
+tiragli	4	VERB
+tiratela	4	VERB
+toglieteli	4	VERB
+toglila	4	VERB
+tornarmi	4	VERB
+tranquillizzarmi	4	VERB
+trasformarci	4	VERB
+trasmettermi	4	VERB
+trasmettervi	4	VERB
+tredicine	4	NOUN,OTHER	tredicina
+trovalo	4	VERB
+trovane	4	VERB
+truccarti	4	VERB
+uccidilo	4	VERB
+urgono	4	VERB	urgere
+usarmi	4	VERB
+validissime	4	ADJECTIVE	validissimo
+vammi	4	VERB
+vantarci	4	VERB
+vattelapesca	4	OTHER
+vediamola	4	VERB
+vediamoli	4	VERB
+velocissimamente	4	OTHER
+venderci	4	VERB
+vendila	4	VERB
+vestirvi	4	VERB
+vineria	4	NOUN,OTHER
+visitarci	4	VERB
+visitarmi	4	VERB
+vitaccia	4	NOUN,OTHER
+vivissime	4	ADJECTIVE	vivissimo
+zittita	4	VERB	zittire
 colspan	3	OTHER
 mathbf	3	OTHER
 loneos	3	OTHER
@@ -147431,7 +148982,7 @@ onenote	3	OTHER
 gabber	3	NOUN,OTHER
 andreuccio	3	OTHER
 eul	3	OTHER
-immunodepressi	3	OTHER
+immunodepressi	3	OTHER	immunodepresso
 nectar	3	OTHER
 tramadolo	3	NOUN,OTHER
 thermo	3	OTHER
@@ -164201,6 +165752,668 @@ un'organica	3	NOUN,OTHER
 un'ovale	3	NOUN,OTHER
 un'ubicazione	3	NOUN,OTHER
 un'uguaglianza	3	NOUN,OTHER
+abbassarle	3	VERB
+abbattermi	3	VERB
+abbonarmi	3	VERB
+abbonarti	3	VERB
+abituatevi	3	VERB	abituarsi
+accapo	3	NOUN,OTHER
+accarezzarla	3	VERB
+accarezzarle	3	VERB
+accoccolato	3	VERB,ADJECTIVE
+accoglierci	3	VERB
+accontentatevi	3	VERB	accontentarsi
+accordarti	3	VERB
+accorgervi	3	VERB
+addormentarci	3	VERB
+aggiornatissimo	3	ADJECTIVE
+aggiudicatore	3	NOUN,ADJECTIVE,OTHER
+aggiudicatori	3	NOUN,ADJECTIVE,OTHER	aggiudicatore
+aggiustarsi	3	VERB
+agitarmi	3	VERB
+agitarti	3	VERB
+aiutala	3	VERB
+aiutateli	3	VERB
+aiutiamolo	3	VERB
+aiutini	3	NOUN,OTHER
+allacciarmi	3	VERB
+allarmista	3	NOUN,OTHER
+allarmisti	3	NOUN,OTHER	allarmista
+allearci	3	VERB
+allenza	3	NOUN,OTHER
+allontanarvi	3	VERB
+alzala	3	VERB
+ambientarmi	3	VERB
+amicissimi	3	ADJECTIVE	amicissimo
+ammirarli	3	VERB
+ammortizzabili	3	ADJECTIVE
+anonimizzati	3	VERB
+ansiogena	3	ADJECTIVE	ansiogeno
+anticasta	3	ADJECTIVE
+antieuropeista	3	NOUN,OTHER
+apertissima	3	ADJECTIVE	apertissimo
+appassionarmi	3	VERB
+appoggiarci	3	VERB
+apprezzarti	3	VERB
+approposito	3	ADJECTIVE,OTHER
+apritevi	3	VERB	aprirsi
+arrampicarmi	3	VERB
+arrestarti	3	VERB
+arrossita	3	VERB	arrossire
+ascoltatela	3	VERB
+ascoltiamolo	3	VERB
+aspettaci	3	VERB
+aspettandoti	3	VERB
+aspettarmelo	3	VERB
+assicurandomi	3	VERB
+associarmi	3	VERB
+attaccatevi	3	VERB	attaccarsi
+attendervi	3	VERB
+attentissima	3	ADJECTIVE
+attentissimi	3	ADJECTIVE
+attualissima	3	ADJECTIVE
+augurandomi	3	VERB
+autodichiarazione	3	NOUN,OTHER
+avvalermi	3	VERB
+avventurarmi	3	VERB
+avvertirvi	3	VERB
+avvicinandomi	3	VERB
+bagnarti	3	VERB
+basarti	3	VERB
+batterti	3	VERB
+beccarli	3	VERB
+belline	3	ADJECTIVE	bellino
+benaltrismo	3	NOUN,OTHER
+bersaniani	3	ADJECTIVE
+bestiacce	3	NOUN,OTHER	bestiaccia
+bestiaccia	3	NOUN,OTHER
+bestiolina	3	NOUN,OTHER
+beviti	3	VERB
+biasimarla	3	VERB
+biciclettata	3	NOUN,OTHER
+bimbetti	3	NOUN,OTHER	bimbetto
+bisognini	3	NOUN,OTHER
+bocia	3	NOUN,VERB,OTHER
+bottigliate	3	NOUN,OTHER
+braccine	3	NOUN,OTHER
+bruscolini	3	NOUN,OTHER
+bruttine	3	ADJECTIVE	bruttino
+buttargli	3	VERB
+buttarne	3	VERB
+buttateli	3	VERB
+cacciarci	3	VERB
+cadermi	3	VERB
+cagarti	3	VERB
+calmarvi	3	VERB
+cambiala	3	VERB
+cambiarvi	3	VERB
+capirvi	3	VERB
+capocciata	3	NOUN,OTHER
+caramente	3	OTHER
+caricarmi	3	VERB
+carnevalata	3	NOUN,VERB,OTHER
+carotina	3	NOUN,OTHER
+cartelline	3	NOUN,OTHER	cartellina
+cascava	3	VERB	cascare
+cattivella	3	ADJECTIVE	cattivello
+cazziata	3	NOUN,VERB,OTHER
+cercatela	3	VERB
+cerette	3	NOUN,OTHER	ceretta
+chiariamoci	3	VERB	chiarirsi
+chiarirvi	3	VERB
+chiedercelo	3	VERB
+chiederselo	3	VERB
+cimentarmi	3	VERB
+cinesino	3	NOUN,OTHER
+ciondola	3	VERB	ciondolare
+circondarti	3	VERB
+citarle	3	VERB
+cliccarci	3	VERB
+coccolarlo	3	VERB
+coccolarsi	3	VERB
+coccolarti	3	VERB
+coglierle	3	VERB
+collegarvi	3	VERB
+collegatevi	3	VERB	collegarsi
+colmarlo	3	VERB
+colpirci	3	VERB
+commentarli	3	VERB
+complicarmi	3	VERB
+complottari	3	NOUN,OTHER
+comprarmene	3	VERB
+comprarvi	3	VERB
+comprendermi	3	VERB
+concedetevi	3	VERB	concedersi
+condannarmi	3	VERB
+confermarmi	3	VERB
+confermarvi	3	VERB
+confidati	3	VERB	confidare
+congratularci	3	VERB
+conquistarci	3	VERB
+consegnarci	3	VERB
+consegnarmi	3	VERB
+consentimi	3	VERB
+considerami	3	VERB
+consolarvi	3	VERB
+constatarlo	3	VERB
+contentini	3	NOUN,OTHER
+controfiocchi	3	NOUN,OTHER
+controricorso	3	NOUN,OTHER
+convertirmi	3	VERB
+convertitevi	3	VERB	convertirsi
+convincimi	3	VERB
+coprirci	3	VERB
+copritelo	3	VERB
+copritevi	3	VERB	coprirsi
+coricarmi	3	VERB
+coscie	3	NOUN,OTHER
+costatazione	3	NOUN,OTHER
+credendoci	3	VERB
+criticone	3	NOUN,OTHER
+crostatina	3	NOUN,OTHER
+cullata	3	VERB	cullare
+curarvi	3	VERB
+dammene	3	VERB
+darcene	3	VERB
+darmeli	3	VERB
+darteli	3	VERB
+darvene	3	VERB
+dateli	3	VERB
+datemelo	3	VERB
+deboluccio	3	ADJECTIVE
+decapottabile	3	NOUN,ADJECTIVE,OTHER
+decontribuzione	3	NOUN,OTHER
+decoupage	3	NOUN,OTHER
+degnata	3	VERB	degnare
+deluderci	3	VERB
+demagogici	3	ADJECTIVE	demagogico
+depilarmi	3	VERB
+depilatoria	3	ADJECTIVE
+depurarsi	3	VERB
+descrivimi	3	VERB
+dichi	3	VERB
+dichiararci	3	VERB
+dirmela	3	VERB
+discuterla	3	VERB
+discutiamone	3	VERB
+disgustosamente	3	OTHER
+disinformata	3	VERB,ADJECTIVE	disinformare
+disinstalla	3	VERB	disinstallare
+dispiacermi	3	VERB
+distendermi	3	VERB
+disturbarli	3	VERB
+disvalori	3	NOUN,VERB,OTHER	disvalore
+diversissima	3	ADJECTIVE	diversissimo
+divertendomi	3	VERB
+divorzile	3	ADJECTIVE
+débâcle	3	NOUN,OTHER
+eccitatissima	3	ADJECTIVE	eccitatissimo
+eccitatissimo	3	ADJECTIVE
+eccitatore	3	NOUN,ADJECTIVE,OTHER
+educhi	3	VERB	educare
+educhiamo	3	VERB	educare
+effemminati	3	VERB,ADJECTIVE	effemminato
+elencarle	3	VERB
+eliminarmi	3	VERB
+escita	3	NOUN,VERB,OTHER
+espertissimi	3	ADJECTIVE	espertissimo
+espiantati	3	VERB	espiantare
+esporci	3	VERB
+evitarci	3	VERB
+evolverci	3	VERB
+facchinaggio	3	NOUN,OTHER
+facciamocene	3	VERB	farsene
+famigliole	3	NOUN,OTHER	famigliola
+fammeli	3	VERB
+fantozziana	3	ADJECTIVE
+fatemela	3	VERB
+faticosissimo	3	ADJECTIVE
+fattona	3	NOUN,OTHER
+fatturata	3	VERB,ADJECTIVE
+fermandomi	3	VERB
+fermaporta	3	NOUN,OTHER
+fermar	3	VERB	fermare
+fermateli	3	VERB
+fermissima	3	ADJECTIVE
+ficcarsi	3	VERB
+fideiussoria	3	ADJECTIVE
+fidejussioni	3	NOUN,OTHER	fidejussione
+figona	3	NOUN,OTHER
+fingerti	3	VERB
+fingiti	3	VERB
+fiondato	3	VERB
+fissarci	3	VERB
+flaconcini	3	NOUN,OTHER	flaconcino
+frequentarci	3	VERB
+freschissime	3	ADJECTIVE
+furbizie	3	NOUN,OTHER	furbizia
+garbano	3	VERB
+giovincelli	3	NOUN,OTHER	giovincello
+girala	3	VERB
+girarli	3	VERB
+giudicabile	3	NOUN,ADJECTIVE,OTHER
+goccino	3	VERB
+goderla	3	VERB
+godermelo	3	VERB
+gommisti	3	NOUN,OTHER	gommista
+grandina	3	VERB,ADJECTIVE	grandinare
+grattandosi	3	VERB	grattarsi
+graziosissima	3	ADJECTIVE	graziosissimo
+graziosissimo	3	ADJECTIVE
+gridolini	3	NOUN,OTHER
+grige	3	ADJECTIVE
+guancie	3	NOUN,OTHER
+guardandovi	3	VERB
+gufare	3	VERB
+ignobilmente	3	OTHER
+ignorarci	3	VERB
+illudetevi	3	VERB	illudersi
+illudiamoci	3	VERB	illudersi
+imbattei	3	VERB
+immaginarmelo	3	VERB
+immaginarselo	3	VERB
+immaginiamoci	3	VERB	immaginarsi
+immantinente	3	OTHER
+impallato	3	VERB
+impallinato	3	VERB,ADJECTIVE
+imparagonabile	3	ADJECTIVE
+impedirvi	3	VERB
+implorata	3	VERB	implorare
+impuntato	3	VERB
+incapienti	3	ADJECTIVE	incapiente
+incarnita	3	VERB,ADJECTIVE
+incasinarsi	3	VERB
+incedibile	3	ADJECTIVE
+indicarvi	3	VERB
+indignarci	3	VERB
+indignatevi	3	VERB	indignarsi
+indirizzarti	3	VERB
+indosserei	3	VERB	indossare
+indovinarlo	3	VERB
+infanga	3	VERB	infangare
+infattibile	3	ADJECTIVE
+infilarle	3	VERB
+infilarli	3	VERB
+infischiano	3	VERB
+informatissimo	3	ADJECTIVE
+insegnatemi	3	VERB
+inseguirti	3	VERB
+integrarti	3	VERB
+internazione	3	ADJECTIVE
+interrompermi	3	VERB
+intrattenermi	3	VERB
+introdurci	3	VERB
+inventarla	3	VERB
+investirci	3	VERB
+investirne	3	VERB
+ionizzatore	3	NOUN,OTHER
+irresponsabilmente	3	OTHER
+irriconoscente	3	ADJECTIVE
+iscriverci	3	VERB
+isterismi	3	NOUN,OTHER	isterismo
+legarci	3	VERB
+leggendoti	3	VERB
+liberar	3	VERB	liberare
+limitandoci	3	VERB
+limitandomi	3	VERB
+limonando	3	VERB	limonare
+lussato	3	VERB
+maledettissima	3	ADJECTIVE	maledettissimo
+mancarvi	3	VERB
+mandatela	3	VERB
+mangiala	3	VERB
+mangiali	3	VERB
+mangiarvi	3	VERB
+masturbati	3	VERB	masturbare
+mazziati	3	VERB
+melamina	3	NOUN,OTHER
+mentirmi	3	VERB
+mentirti	3	VERB
+meravigliarti	3	VERB
+meritarci	3	VERB
+meritatissima	3	ADJECTIVE	meritatissimo
+metterglielo	3	VERB
+mettiamole	3	VERB
+mettitelo	3	VERB
+micetta	3	NOUN,OTHER
+micetti	3	NOUN,OTHER	micetto
+migli	3	NOUN,OTHER
+minacciarmi	3	VERB
+moccoli	3	NOUN,OTHER	moccolo
+mollarti	3	VERB
+momentino	3	NOUN,OTHER
+montarci	3	VERB
+morbidissimo	3	ADJECTIVE
+mostrale	3	VERB
+mostrandovi	3	VERB
+mostratevi	3	VERB	mostrarsi
+muoverli	3	VERB
+nebbione	3	NOUN,OTHER
+negarti	3	VERB
+neodiplomati	3	NOUN,ADJECTIVE,OTHER	neodiplomato
+neomamme	3	NOUN,OTHER
+neopatentato	3	ADJECTIVE
+nervosetto	3	ADJECTIVE
+nervosissima	3	ADJECTIVE
+nessunissimo	3	ADJECTIVE,OTHER
+noiosissime	3	ADJECTIVE	noiosissimo
+nonnetto	3	NOUN,OTHER
+nossignore	3	OTHER
+notarli	3	VERB
+numeretto	3	NOUN,OTHER
+nutrirci	3	VERB
+occhiolini	3	NOUN,OTHER	occhiolino
+occuparmene	3	VERB
+offenderli	3	VERB
+offendervi	3	VERB
+oibò	3	OTHER
+olgettine	3	NOUN,OTHER
+omosex	3	NOUN,ADJECTIVE,OTHER
+organizzatevi	3	VERB	organizzarsi
+orgasmico	3	ADJECTIVE
+orgogli	3	NOUN,VERB,OTHER	orgoglio
+orientarci	3	VERB
+osservarmi	3	VERB
+padellino	3	NOUN,VERB,OTHER
+paginate	3	NOUN,VERB,OTHER
+pancarrè	3	NOUN,OTHER
+panciolle	3	OTHER
+panineria	3	NOUN,OTHER
+pappetta	3	NOUN,OTHER
+paragonarle	3	VERB
+pararti	3	VERB
+pargoletti	3	NOUN,ADJECTIVE,OTHER	pargoletto
+parlarmene	3	VERB
+parlarvene	3	VERB
+passacarte	3	NOUN,OTHER
+passaci	3	VERB
+passarne	3	VERB
+passettino	3	NOUN,OTHER
+patentata	3	VERB,ADJECTIVE	patentato
+pazzerelli	3	ADJECTIVE	pazzerello
+pelapatate	3	NOUN,OTHER
+pensarle	3	VERB
+pensarmi	3	VERB
+percome	3	NOUN,OTHER
+perdetelo	3	VERB
+perdiana	3	OTHER
+perfettino	3	NOUN,ADJECTIVE,OTHER
+permettendoti	3	VERB
+permettercelo	3	VERB
+personalissime	3	ADJECTIVE	personalissimo
+pesarmi	3	VERB
+piacione	3	NOUN,OTHER
+piangerti	3	VERB
+piazzarla	3	VERB
+pigliata	3	VERB	pigliare
+portaombrelli	3	NOUN,OTHER
+portarcelo	3	VERB
+portarmela	3	VERB
+portiamoci	3	VERB	portarsi
+portiamoli	3	VERB
+posarlo	3	VERB
+postala	3	VERB
+postalo	3	VERB
+posticini	3	NOUN,OTHER	posticino
+potemo	3	VERB	potere
+pregustare	3	VERB
+prendercene	3	VERB
+prendiamocela	3	VERB	prendersela
+prenditori	3	NOUN,OTHER	prenditore
+prendon	3	VERB
+preoccupatissimi	3	ADJECTIVE	preoccupatissimo
+preparatissima	3	ADJECTIVE	preparatissimo
+presentatevi	3	VERB	presentarsi
+prestarti	3	VERB
+pretenderlo	3	VERB
+privarci	3	VERB
+procedibile	3	ADJECTIVE
+professorino	3	NOUN,OTHER
+prometterti	3	VERB
+pronunciarle	3	VERB
+pronunciarmi	3	VERB
+proteggilo	3	VERB
+protestati	3	VERB	protestare
+provami	3	VERB
+provarmi	3	VERB
+provisione	3	NOUN,OTHER
+pulirmi	3	VERB
+pulitissimi	3	ADJECTIVE	pulitissimo
+pultroppo	3	OTHER
+punirti	3	VERB
+puntualissima	3	ADJECTIVE	puntualissimo
+puntualissimo	3	ADJECTIVE
+puzzetta	3	NOUN,OTHER
+qualcheduno	3	OTHER
+qualsia	3	ADJECTIVE
+raccontandomi	3	VERB
+raccontarli	3	VERB
+raccontavamo	3	VERB	raccontare
+raddrizzati	3	VERB,ADJECTIVE	raddrizzare
+raggiunger	3	VERB	raggiungere
+rallegriamoci	3	VERB	rallegrarsi
+rassegnatevi	3	VERB	rassegnarsi
+rassicurarmi	3	VERB
+reggermi	3	VERB
+registreremo	3	VERB	registrare
+rendiamolo	3	VERB
+resisterti	3	VERB
+responsabilizza	3	VERB	responsabilizzare
+riaccendo	3	VERB	riaccendere
+ribellarmi	3	VERB
+ricapitare	3	VERB
+ricapiterà	3	VERB	ricapitare
+richiuderla	3	VERB
+ricomprarlo	3	VERB
+ricordamelo	3	VERB
+ricordarcelo	3	VERB
+ricordarmene	3	VERB
+ricordarvelo	3	VERB
+riempilo	3	VERB
+riempirvi	3	VERB
+rientrarci	3	VERB
+rifletteteci	3	VERB
+riflettici	3	VERB
+rigirano	3	VERB	rigirare
+rileggermi	3	VERB
+rileggersi	3	VERB
+rileggiti	3	VERB
+riluce	3	VERB	rilucere
+rimboccarci	3	VERB
+rimettervi	3	VERB
+rimproverarsi	3	VERB
+rinchiuderti	3	VERB
+rinchiudetelo	3	VERB
+rinco	3	ADJECTIVE
+rinfrescarvi	3	VERB
+ripararmi	3	VERB
+riparlerà	3	VERB	riparlare
+ripetervi	3	VERB
+riportalo	3	VERB
+riposarvi	3	VERB
+riposiamoci	3	VERB	riposarsi
+riprendetevi	3	VERB	riprendersi
+riscaldarmi	3	VERB
+risentirla	3	VERB
+risentirti	3	VERB
+risolvermi	3	VERB
+risponderci	3	VERB
+ristorantini	3	NOUN,OTHER	ristorantino
+ritagliarmi	3	VERB
+ritenerti	3	VERB
+riunirci	3	VERB
+rivelarmi	3	VERB
+rivelarti	3	VERB
+rivolete	3	VERB	rivolere
+rivorrei	3	VERB	rivolere
+romanticherie	3	NOUN,OTHER
+rompervi	3	VERB
+saccio	3	VERB
+saltarlo	3	VERB
+sapervi	3	VERB
+sbagliarci	3	VERB
+sballottati	3	VERB,ADJECTIVE	sballottato
+sbandierati	3	VERB	sbandierare
+sbatterla	3	VERB
+sbilanciarmi	3	VERB
+sbloccarmi	3	VERB
+sbloccarti	3	VERB
+sbrigarci	3	VERB
+sbrighiamoci	3	VERB	sbrigarsi
+scaldarci	3	VERB
+scannati	3	VERB,ADJECTIVE	scannare
+scansarsi	3	VERB
+scaricala	3	VERB
+scassati	3	VERB,ADJECTIVE	scassare
+sceglierci	3	VERB
+scegliti	3	VERB
+schiarirmi	3	VERB
+sciacquarsi	3	VERB
+scimmioni	3	NOUN,OTHER	scimmione
+scolaretti	3	NOUN,OTHER	scolaretto
+scontatissimo	3	ADJECTIVE
+scoprirmi	3	VERB
+scoprirti	3	VERB
+scovolino	3	NOUN,OTHER
+scribacchini	3	NOUN,OTHER	scribacchino
+scusandomi	3	VERB
+sdebitarmi	3	VERB
+segnalarci	3	VERB
+seguili	3	VERB
+sensualissima	3	ADJECTIVE
+sentendoti	3	VERB
+sentimi	3	VERB
+serataccia	3	NOUN,OTHER
+servitevi	3	VERB	servirsi
+sfidarmi	3	VERB
+sfiorarlo	3	VERB
+sfogliatine	3	NOUN,OTHER
+sfrecciavano	3	VERB	sfrecciare
+sgommare	3	VERB
+sgonfiata	3	VERB,ADJECTIVE	sgonfiare
+shakerato	3	VERB	shakerare
+sicurissimi	3	ADJECTIVE	sicurissimo
+simpaticissime	3	ADJECTIVE	simpaticissimo
+sintonizzatevi	3	VERB	sintonizzarsi
+smentirmi	3	VERB
+soddisfarmi	3	VERB
+soddisfarti	3	VERB
+soddisfattissimo	3	ADJECTIVE
+soffocarmi	3	VERB
+sognamo	3	VERB
+sollevarmi	3	VERB
+sopportarle	3	VERB
+sopportarti	3	VERB
+sostituirci	3	VERB
+sostituirti	3	VERB
+sottovalutarti	3	VERB
+sottrarti	3	VERB
+sovraprezzo	3	NOUN,OTHER
+spararci	3	VERB
+sparlano	3	VERB	sparlare
+sparlato	3	VERB	sparlare
+spassionatamente	3	OTHER
+spaventatevi	3	VERB	spaventarsi
+specializzarmi	3	VERB
+specializzarti	3	VERB
+spedirti	3	VERB
+spenderla	3	VERB
+spenderle	3	VERB
+spenge	3	VERB	spengere
+spezzarmi	3	VERB
+spiaccicata	3	VERB	spiaccicare
+spiarti	3	VERB
+spiegaglielo	3	VERB
+sporcarci	3	VERB
+spostiamoci	3	VERB	spostarsi
+sputargli	3	VERB
+squisitezze	3	NOUN,OTHER	squisitezza
+staccarci	3	VERB
+stakanovista	3	NOUN,ADJECTIVE,OTHER
+starcene	3	VERB
+starlo	3	VERB
+statalisti	3	NOUN,ADJECTIVE,OTHER	statalista
+stecchetto	3	NOUN,OTHER
+stendibiancheria	3	NOUN,OTHER
+stiracchiata	3	VERB,ADJECTIVE	stiracchiare
+strabene	3	OTHER
+strafelice	3	ADJECTIVE
+stramaledetti	3	VERB,ADJECTIVE	stramaledetto
+strapiene	3	ADJECTIVE	strapieno
+strapparci	3	VERB
+struccata	3	VERB,ADJECTIVE
+strusciarsi	3	VERB
+studentello	3	NOUN,OTHER
+studiarti	3	VERB
+stuprarmi	3	VERB
+succederti	3	VERB
+succhiata	3	VERB	succhiare
+suggerirci	3	VERB
+suicidando	3	VERB	suicidare
+suindicati	3	ADJECTIVE	suindicato
+superarmi	3	VERB
+supportarmi	3	VERB
+svegliatemi	3	VERB
+svenarsi	3	VERB
+svendersi	3	VERB
+svenduta	3	VERB	svendere
+tagliarvi	3	VERB
+taglietto	3	NOUN,OTHER
+telefonarmi	3	VERB
+tendenziali	3	ADJECTIVE	tendenziale
+tenercelo	3	VERB
+tenermelo	3	VERB
+tenerone	3	NOUN,OTHER
+tenertela	3	VERB
+tesorini	3	NOUN,OTHER	tesorino
+testoline	3	NOUN,OTHER	testolina
+tienile	3	VERB
+tifiamo	3	VERB	tifare
+tiragraffi	3	NOUN,OTHER
+tiralo	3	VERB
+toccarvi	3	VERB
+trascinarmi	3	VERB
+trasmetterti	3	VERB
+trastulla	3	VERB
+trastullarsi	3	VERB
+trattali	3	VERB
+trattenervi	3	VERB
+traumatizzare	3	VERB
+traveggole	3	NOUN,OTHER
+tristissime	3	ADJECTIVE	tristissimo
+trovala	3	VERB
+trovali	3	VERB
+tuffarci	3	VERB
+tuffarti	3	VERB
+tuffata	3	VERB	tuffare
+ubriacarti	3	VERB
+umiliarmi	3	VERB
+urgentissima	3	ADJECTIVE
+urlarlo	3	VERB
+urlarti	3	VERB
+usarti	3	VERB
+vecchine	3	NOUN,OTHER	vecchina
+vecchissime	3	ADJECTIVE	vecchissimo
+vedendoci	3	VERB	vederci
+vediamone	3	VERB
+vediti	3	VERB
+vendervi	3	VERB
+vergognando	3	VERB	vergognare
+vergognasse	3	VERB	vergognare
+verificarle	3	VERB
+vietarle	3	VERB
+vigilerà	3	VERB	vigilare
+visitarvi	3	VERB
+vituperata	3	VERB	vituperare
+vivaddio	3	OTHER
+volemose	3	VERB
+volermene	3	VERB
+voltarci	3	VERB
+vomitata	3	VERB	vomitare
+votarmi	3	VERB
+votarti	3	VERB
+zozzeria	3	NOUN,OTHER
+zozzona	3	NOUN,OTHER
 mathrm	2	OTHER
 ller	2	OTHER
 ndez	2	OTHER
@@ -179015,7 +181228,7 @@ trascrivono	2	VERB	trascrivere
 danzate	2	VERB	danzare
 posticci	2	NOUN,ADJECTIVE	posticcio
 abilitano	2	VERB	abilitare
-traspirante	2	OTHER
+traspirante	2	OTHER	traspirare
 twinkie	2	OTHER
 contraddisse	2	VERB	contraddire
 baratono	2	OTHER
@@ -183186,7 +185399,7 @@ laconicum	2	OTHER
 bossio	2	OTHER
 precettoria	2	OTHER
 notarsi	2	OTHER
-ravana	2	OTHER
+ravana	2	OTHER	ravanare
 vhdl	2	OTHER
 lanzinger	2	OTHER
 editum	2	OTHER
@@ -198122,7 +200335,7 @@ ammazzò	2	VERB	ammazzare
 inviatigli	2	OTHER
 démodé	2	ADJECTIVE
 monat	2	OTHER
-ravani	2	OTHER
+ravani	2	OTHER	ravanare
 cooperman	2	OTHER
 shar-kali-sharri	2	OTHER
 rim-sin	2	OTHER
@@ -200394,7 +202607,7 @@ stabilizzarla	2	OTHER
 samen	2	OTHER
 uomini-bestia	2	OTHER
 letargico	2	NOUN,ADJECTIVE
-traspiranti	2	OTHER	traspirante
+traspiranti	2	OTHER	traspirare
 pelta	2	NOUN,OTHER
 tassos	2	OTHER
 rono	2	OTHER
@@ -215641,6 +217854,1048 @@ un'urina	2	NOUN,OTHER
 un'usanza	2	NOUN,OTHER
 un'utenza	2	NOUN,OTHER
 un'utilizzazione	2	NOUN,OTHER
+abbinarci	2	VERB
+abbocchi	2	NOUN,VERB,OTHER	abboccare
+abbracciala	2	VERB
+abbronza	2	VERB	abbronzare
+abbronzarmi	2	VERB
+abbuffarmi	2	VERB
+abituarmici	2	VERB
+abituarvi	2	VERB
+accadermi	2	VERB
+accamparci	2	VERB
+accaparrarmi	2	VERB
+accarezzargli	2	VERB
+accarezzarli	2	VERB
+accarezzarti	2	VERB
+accenderli	2	VERB
+accertarci	2	VERB
+accertarsene	2	VERB
+accertarti	2	VERB
+accertatore	2	NOUN,OTHER
+accettarci	2	VERB
+accettatelo	2	VERB
+accoccolata	2	VERB,ADJECTIVE	accoccolato
+accomodarvi	2	VERB
+accordarmi	2	VERB
+accorgervene	2	VERB
+accuccia	2	VERB
+accusarci	2	VERB
+adattarvi	2	VERB
+adattissima	2	ADJECTIVE
+adorarti	2	VERB
+affatichi	2	VERB	affaticare
+affettuosissimo	2	ADJECTIVE	affettuoso
+affidarvi	2	VERB
+afflittiva	2	ADJECTIVE
+affrettarmi	2	VERB
+affrettiamoci	2	VERB	affrettarsi
+affrontarti	2	VERB
+aggiudicatari	2	NOUN,OTHER	aggiudicatario
+aggiungeteci	2	VERB
+aggradano	2	VERB
+agitatevi	2	VERB	agitarsi
+agroindustriali	2	ADJECTIVE	agroindustriale
+aiutandoti	2	VERB
+aiutiamoci	2	VERB	aiutarsi
+allarmarvi	2	VERB
+allontanandomi	2	VERB
+allontaniamoci	2	VERB	allontanarsi
+alzarle	2	VERB
+alziamoci	2	VERB	alzarsi
+ambientarti	2	VERB
+ammazzarvi	2	VERB
+andatelo	2	VERB
+anestetizzata	2	VERB	anestetizzare
+annullarli	2	VERB
+annusata	2	VERB	annusare
+antiberlusconismo	2	NOUN,OTHER
+anticato	2	VERB,ADJECTIVE
+antipulci	2	ADJECTIVE
+antistupro	2	ADJECTIVE
+apertissimo	2	ADJECTIVE
+apistica	2	ADJECTIVE	apistico
+appellarti	2	VERB
+appenderli	2	VERB
+applicarmi	2	VERB
+appoggialo	2	VERB
+apprezzarmi	2	VERB
+approfondirla	2	VERB
+approfondirlo	2	VERB
+arbëreshe	2	NOUN,ADJECTIVE,OTHER
+arbëreshë	2	NOUN,ADJECTIVE,OTHER
+areoporto	2	NOUN,OTHER
+arredarla	2	VERB
+arrestatelo	2	VERB
+arricchirmi	2	VERB
+arricchirti	2	VERB
+arrivarne	2	VERB
+arrivederla	2	OTHER
+arrovellarsi	2	VERB
+asciugarlo	2	VERB
+ascoltandoli	2	VERB
+ascoltatevi	2	VERB	ascoltarsi
+assaggiarle	2	VERB
+assaggiarne	2	VERB
+assaporata	2	VERB	assaporare
+assentati	2	VERB
+assicurandoti	2	VERB
+assistermi	2	VERB
+assisterti	2	VERB
+assumervi	2	VERB
+astensionisti	2	NOUN,OTHER	astensionista
+attenerti	2	VERB
+attivarmi	2	VERB
+attribuirmi	2	VERB
+augurandovi	2	VERB
+aumentarli	2	VERB
+autodistruggerà	2	VERB	autodistruggere
+autolettura	2	NOUN,OTHER
+autoscontri	2	NOUN,OTHER	autoscontro
+avendomi	2	VERB
+avendoti	2	VERB
+avvalla	2	VERB
+avviarci	2	VERB
+avvicinandoci	2	VERB
+avviciniamoci	2	VERB	avvicinarsi
+avvinghiata	2	VERB	avvinghiare
+azzardatevi	2	VERB	azzardarsi
+bacialo	2	VERB
+baciarli	2	VERB
+baciarvi	2	VERB
+badarci	2	VERB
+badilata	2	NOUN,OTHER
+bagnarla	2	VERB
+balenata	2	VERB	balenare
+bambinoni	2	NOUN,OTHER	bambinone
+banconista	2	NOUN,OTHER
+bannate	2	VERB	bannare
+bavette	2	NOUN,OTHER	bavetta
+beccarla	2	VERB
+bevici	2	VERB
+biasimarmi	2	VERB
+biasimarti	2	VERB
+bidelle	2	NOUN,OTHER	bidella
+bigliettoni	2	NOUN,OTHER
+bimbetta	2	NOUN,OTHER
+bloccala	2	VERB
+boccione	2	NOUN,OTHER
+botteguccia	2	NOUN,OTHER
+briaco	2	ADJECTIVE
+brufolosi	2	ADJECTIVE	brufoloso
+brufoloso	2	ADJECTIVE
+bruscandoli	2	NOUN,OTHER
+brûlé	2	ADJECTIVE
+buchetti	2	NOUN,OTHER	buchetto
+buchini	2	NOUN,OTHER
+bucio	2	NOUN,OTHER
+buffona	2	NOUN,VERB,OTHER
+buoniste	2	NOUN,ADJECTIVE,OTHER	buonista
+burrosa	2	ADJECTIVE	burroso
+burrosi	2	ADJECTIVE	burroso
+buttandoci	2	VERB
+buttatela	2	VERB
+buttatelo	2	VERB
+cacciarvi	2	VERB
+cagarci	2	VERB
+cagarella	2	NOUN,OTHER
+cagnotti	2	NOUN,OTHER	cagnotto
+calarci	2	VERB
+caldissimi	2	ADJECTIVE
+calmissima	2	ADJECTIVE	calmissimo
+camperisti	2	NOUN,OTHER
+cancellabili	2	ADJECTIVE	cancellabile
+cannette	2	NOUN,OTHER	cannetta
+cantarmi	2	VERB
+cantarti	2	VERB
+capacissimo	2	ADJECTIVE	capace
+capetto	2	NOUN,OTHER
+cappottini	2	NOUN,OTHER
+carabi	2	NOUN,OTHER	carabo
+caricarci	2	VERB
+carotine	2	NOUN,OTHER	carotina
+caschiamo	2	VERB	cascare
+cattocomunisti	2	NOUN,ADJECTIVE,OTHER	cattocomunista
+cavarcela	2	VERB
+cenette	2	NOUN,OTHER	cenetta
+centrarlo	2	VERB
+cercali	2	VERB
+cercateli	2	VERB
+cercatelo	2	VERB
+cercatemi	2	VERB
+cercatevi	2	VERB	cercarsi
+chiedendovi	2	VERB
+chiedetemelo	2	VERB
+chirografario	2	NOUN,ADJECTIVE,OTHER
+chiudervi	2	VERB
+chiudila	2	VERB
+chiudili	2	VERB
+chiudilo	2	VERB
+ciaspolata	2	NOUN,OTHER
+ciliegini	2	NOUN,OTHER	ciliegino
+cimentarti	2	VERB
+cincin	2	NOUN,OTHER
+cinesini	2	NOUN,OTHER	cinesino
+ciondolante	2	VERB	ciondolare
+circondarmi	2	VERB
+civilissimi	2	ADJECTIVE
+civilità	2	NOUN,OTHER
+cliccati	2	VERB,ADJECTIVE	cliccare
+coccolarla	2	VERB
+coglierti	2	VERB
+coinvolgermi	2	VERB
+coinvolgerti	2	VERB
+colapasta	2	NOUN,OTHER
+colleghiamoci	2	VERB	collegarsi
+colpir	2	VERB	colpire
+coltissima	2	ADJECTIVE	coltissimo
+comandarmi	2	VERB
+cominciarne	2	VERB
+commentarle	2	VERB
+comodatario	2	NOUN,OTHER
+compilarla	2	VERB
+comprala	2	VERB
+comprali	2	VERB
+comprenderci	2	VERB
+comprendervi	2	VERB
+concedeteci	2	VERB
+concentratissimo	2	ADJECTIVE
+concepirla	2	VERB
+concessomi	2	VERB
+concessorio	2	ADJECTIVE
+conclusivamente	2	OTHER
+condannarsi	2	VERB
+confermarti	2	VERB
+confettata	2	VERB
+confortarmi	2	VERB
+confortarti	2	VERB
+confrontarvi	2	VERB
+congedarmi	2	VERB
+consegnarvi	2	VERB
+consentirmi	2	VERB
+consentirvi	2	VERB
+considerala	2	VERB
+considerarvi	2	VERB
+consigliami	2	VERB
+consigliarne	2	VERB
+consigliatissimi	2	ADJECTIVE	consigliatissimo
+consultarmi	2	VERB
+contestarla	2	VERB
+converrete	2	VERB	convenire
+convincili	2	VERB
+convinciti	2	VERB
+copiarmi	2	VERB
+correrle	2	VERB
+cosetto	2	NOUN,OTHER
+costringendoci	2	VERB
+crazie	2	NOUN,OTHER	crazia
+cremini	2	NOUN,OTHER
+cremosità	2	NOUN,OTHER
+criticarle	2	VERB
+criticarti	2	VERB
+crostoni	2	NOUN,OTHER
+cuccioletto	2	NOUN,OTHER
+cumulabilità	2	NOUN,OTHER
+dagliela	2	VERB
+daglielo	2	VERB
+danneggiarti	2	VERB
+dargliele	2	VERB
+datami	2	VERB
+datemela	2	VERB
+datomi	2	VERB
+deciderci	2	VERB
+decolorati	2	VERB	decolorare
+dedicatevi	2	VERB	dedicarsi
+defaillance	2	NOUN,OTHER
+dehor	2	NOUN,OTHER
+deresponsabilizzazione	2	NOUN,OTHER
+descrivermi	2	VERB
+descrivilo	2	VERB
+desumersi	2	VERB
+diamolo	2	VERB
+dichiararvi	2	VERB
+dicibile	2	ADJECTIVE
+difettuccio	2	NOUN,OTHER
+diffamatore	2	NOUN,OTHER
+dilungherò	2	VERB
+dimenticandomi	2	VERB
+dimmela	2	VERB
+dimonio	2	NOUN,OTHER
+dipartito	2	VERB
+dirgliene	2	VERB
+disabilitarlo	2	VERB
+discorsetti	2	NOUN,OTHER	discorsetto
+discuterle	2	VERB
+discuterli	2	VERB
+discuterlo	2	VERB
+disinfestatori	2	NOUN,OTHER	disinfestatore
+disparve	2	VERB
+disperatissimo	2	ADJECTIVE
+dispostissimo	2	ADJECTIVE
+disprezzarli	2	VERB
+distaccarmi	2	VERB
+distinguermi	2	VERB
+distrarvi	2	VERB
+disturbarci	2	VERB
+disturbarmi	2	VERB
+dividermi	2	VERB
+dividerti	2	VERB
+domandandomi	2	VERB
+domandarle	2	VERB
+domandarlo	2	VERB
+domandarvi	2	VERB
+domarla	2	VERB
+donnone	2	NOUN,OTHER
+doparsi	2	VERB
+dovertelo	2	VERB
+ebetino	2	VERB
+eccitarmi	2	VERB
+eccitarti	2	VERB
+eccovene	2	OTHER
+ecomostri	2	NOUN,OTHER	ecomostro
+eliminarti	2	VERB
+elimineremo	2	VERB	eliminare
+emanarsi	2	VERB
+entrargli	2	VERB
+entrarti	2	VERB
+esaltarti	2	VERB
+escile	2	VERB
+eserciziario	2	NOUN,OTHER
+esimerci	2	VERB
+espertissima	2	ADJECTIVE	espertissimo
+essertene	2	VERB
+etterno	2	VERB
+faccela	2	VERB
+faciamo	2	VERB	fare
+facilitarti	2	VERB
+fallati	2	VERB,ADJECTIVE	fallato
+fammele	2	VERB
+fammene	2	VERB
+fammici	2	VERB
+fantasmini	2	NOUN,OTHER	fantasmino
+farveli	2	VERB
+fastidiosissima	2	ADJECTIVE
+fateglielo	2	VERB
+faticosissima	2	ADJECTIVE	faticosissimo
+febbrone	2	NOUN,OTHER
+ferirci	2	VERB
+fermandoci	2	VERB
+fessacchiotto	2	NOUN,OTHER
+ficcarci	2	VERB
+ficcarmi	2	VERB
+ficcarti	2	VERB
+fidandomi	2	VERB
+fidanzarmi	2	VERB
+fidanzarti	2	VERB
+fidanzi	2	VERB	fidanzare
+fidiamoci	2	VERB	fidarsi
+finirmi	2	VERB
+finirne	2	VERB
+fiondano	2	VERB
+fiondata	2	VERB
+fiondati	2	VERB
+fisicato	2	ADJECTIVE
+fissandomi	2	VERB
+flûte	2	NOUN,OTHER
+focalizzarci	2	VERB
+focalizzarmi	2	VERB
+focalizzarti	2	VERB
+foraggiato	2	VERB	foraggiare
+forchettata	2	NOUN,OTHER
+formarti	2	VERB
+formichine	2	NOUN,OTHER
+fornirai	2	VERB	fornire
+fortunatissimi	2	ADJECTIVE
+fotina	2	NOUN,OTHER
+fragilissimo	2	ADJECTIVE	fragile
+fregarli	2	VERB
+frenarmi	2	VERB
+fresatore	2	NOUN,OTHER
+fricchettone	2	NOUN,OTHER
+friggerle	2	VERB
+frignone	2	NOUN,OTHER
+fuggenti	2	VERB,ADJECTIVE
+furbissimo	2	ADJECTIVE
+fustelle	2	NOUN,OTHER	fustella
+garantirla	2	VERB
+gattili	2	NOUN,OTHER	gattile
+generosissima	2	ADJECTIVE
+generosissimo	2	ADJECTIVE	generoso
+geniacci	2	NOUN,OTHER	geniaccio
+gettarci	2	VERB
+gettarti	2	VERB
+ghingheri	2	NOUN,OTHER
+giornalaccio	2	NOUN,OTHER
+giralo	2	VERB
+giudicarvi	2	VERB
+giuoca	2	VERB
+giurami	2	VERB
+giustificarle	2	VERB
+giustificarli	2	VERB
+goccetto	2	NOUN,OTHER
+godendomi	2	VERB
+godermela	2	VERB
+goderseli	2	VERB
+godertela	2	VERB
+godibilissimo	2	ADJECTIVE
+godurioso	2	ADJECTIVE
+golosissima	2	ADJECTIVE
+graditissima	2	ADJECTIVE	graditissimo
+graditissimi	2	ADJECTIVE	graditissimo
+grandicella	2	ADJECTIVE	grandicello
+grossissime	2	ADJECTIVE	grossissimo
+grugnisce	2	VERB	grugnire
+guadagnandoci	2	VERB	guadagnarci
+guadagnarli	2	VERB
+guadagnarsela	2	VERB
+guadagnarti	2	VERB
+gufata	2	VERB	gufare
+gufetto	2	NOUN,OTHER
+guidarmi	2	VERB
+hackerate	2	VERB,ADJECTIVE	hackerato
+identificarci	2	VERB
+igienicamente	2	OTHER
+ignorarsi	2	VERB
+illuminarla	2	VERB
+imbarcarci	2	VERB
+imbarcarti	2	VERB
+imbatterci	2	VERB
+imborghesito	2	VERB
+imbustato	2	VERB
+immaginandomi	2	VERB
+immergetevi	2	VERB	immergersi
+immischiarmi	2	VERB
+immunodepresso	2	ADJECTIVE
+impararli	2	VERB
+impastatrici	2	NOUN,OTHER	impastatrice
+impedendomi	2	VERB
+impiegarci	2	VERB
+importarne	2	VERB
+imporvi	2	VERB
+improcedibile	2	ADJECTIVE
+improrogabilmente	2	OTHER
+impugnarla	2	VERB
+impuntata	2	VERB
+incacchiato	2	VERB
+incasinarmi	2	VERB
+inchinarci	2	VERB
+inchinarmi	2	VERB
+indennizzabile	2	ADJECTIVE
+indicandoci	2	VERB
+indicandomi	2	VERB
+indignarmi	2	VERB
+indosseremo	2	VERB	indossare
+inedificabilità	2	NOUN,OTHER
+infamità	2	NOUN,OTHER
+infastidirti	2	VERB
+infilarla	2	VERB
+infiltrarti	2	VERB
+infischiarsene	2	VERB
+informandomi	2	VERB
+innaffiata	2	NOUN,VERB,OTHER
+innamorarvi	2	VERB
+innamoratissimi	2	ADJECTIVE	innamoratissimo
+innovarsi	2	VERB
+insegnandoci	2	VERB
+insegnandomi	2	VERB
+integrarci	2	VERB
+intellettualoidi	2	NOUN,ADJECTIVE,OTHER
+intelligentissimi	2	ADJECTIVE
+intenderla	2	VERB
+interrogarti	2	VERB
+intimidirci	2	VERB
+intracomunitarie	2	ADJECTIVE
+intrippato	2	VERB,ADJECTIVE
+introdurti	2	VERB
+intuirlo	2	VERB
+inventarvi	2	VERB
+invitandomi	2	VERB
+ipercritica	2	NOUN,ADJECTIVE,OTHER
+irretiti	2	VERB	irretire
+irricevibili	2	ADJECTIVE	irricevibile
+irritarmi	2	VERB
+iscrivendomi	2	VERB
+iscrivendoti	2	VERB
+iscrivendovi	2	VERB
+ispirarci	2	VERB
+ispirarti	2	VERB
+istallazioni	2	NOUN,OTHER	istallazione
+lagnano	2	VERB
+lamentandomi	2	VERB
+lanciarci	2	VERB
+lanciatissimo	2	ADJECTIVE
+lanetta	2	NOUN,OTHER
+laonde	2	OTHER
+larghissimi	2	ADJECTIVE	larghissimo
+lavarsene	2	VERB
+lavorarsi	2	VERB
+legalizzarla	2	VERB
+legarti	2	VERB
+legatelo	2	VERB
+leggerissimamente	2	OTHER
+leggile	2	VERB
+leggili	2	VERB
+levalo	2	VERB
+levarvi	2	VERB
+levataccia	2	NOUN,OTHER
+leviamoci	2	VERB	levarsi
+lezioncine	2	NOUN,OTHER	lezioncina
+liberandoci	2	VERB
+liberartene	2	VERB
+liberatevi	2	VERB	liberarsi
+libriamoci	2	VERB	librarsi
+licenziabile	2	ADJECTIVE
+lietissima	2	ADJECTIVE
+lietissimo	2	ADJECTIVE	lieto
+limoniamo	2	VERB	limonare
+linkata	2	VERB	linkare
+liquerizia	2	NOUN,OTHER
+liscie	2	ADJECTIVE
+lovvo	2	VERB
+lupacchiotto	2	NOUN,OTHER
+maciullati	2	VERB	maciullare
+magrissime	2	ADJECTIVE	magrissimo
+mammane	2	NOUN,OTHER	mammana
+mammoletta	2	NOUN,OTHER
+mancarci	2	VERB
+mancarle	2	VERB
+mandandoti	2	VERB
+mangiasoldi	2	ADJECTIVE
+mangiucchiare	2	VERB
+mantecatura	2	NOUN,OTHER
+mariuoli	2	NOUN,OTHER	mariuolo
+massaggiarti	2	VERB
+masticarla	2	VERB
+masturbata	2	VERB	masturbare
+matriciana	2	ADJECTIVE
+matrioske	2	NOUN,OTHER	matrioska
+mazzancolle	2	NOUN,OTHER	mazzancolla
+meravigliarmi	2	VERB
+meringata	2	NOUN,OTHER
+meschinamente	2	OTHER
+mescolarlo	2	VERB
+mesetti	2	NOUN,OTHER	mesetto
+mettermela	2	VERB
+micini	2	NOUN,OTHER	micino
+millantata	2	VERB,ADJECTIVE	millantare
+minorazioni	2	NOUN,OTHER	minorazione
+minutino	2	NOUN,VERB,ADJECTIVE,OTHER
+miserrima	2	ADJECTIVE
+mistificata	2	VERB	mistificare
+mollarmi	2	VERB
+momentaccio	2	NOUN,OTHER
+montarmi	2	VERB
+montarti	2	VERB
+moralizzatori	2	NOUN,ADJECTIVE,OTHER	moralizzatore
+mordicchia	2	VERB	mordicchiare
+mordicchiare	2	VERB
+mortadelle	2	NOUN,OTHER	mortadella
+mostragli	2	VERB
+multicanalità	2	NOUN,OTHER
+munitevi	2	VERB	munirsi
+musichette	2	NOUN,OTHER	musichetta
+musona	2	NOUN,OTHER
+nascondetevi	2	VERB	nascondersi
+negandolo	2	VERB
+negarci	2	VERB
+negarglielo	2	VERB
+neodiplomato	2	NOUN,ADJECTIVE,OTHER
+nerissimi	2	ADJECTIVE
+nervetti	2	NOUN,OTHER
+nervosissimo	2	ADJECTIVE	nervoso
+noiosissimi	2	ADJECTIVE	noiosissimo
+nonnini	2	NOUN,OTHER	nonnino
+normo	2	VERB	normare
+obbligarvi	2	VERB
+occuparcene	2	VERB
+occupatissimo	2	ADJECTIVE
+odiarvi	2	VERB
+odiosamente	2	OTHER
+offrendoci	2	VERB
+offrendomi	2	VERB
+offrendoti	2	VERB
+offriti	2	VERB
+oggettino	2	NOUN,OTHER
+ombrellini	2	NOUN,OTHER	ombrellino
+onestissimi	2	ADJECTIVE	onestissimo
+onorarti	2	VERB
+organizziamoci	2	VERB	organizzarsi
+orgogliosissima	2	ADJECTIVE
+orgogliosissimo	2	ADJECTIVE	orgoglioso
+orticelli	2	NOUN,OTHER	orticello
+osteopatica	2	NOUN,ADJECTIVE,OTHER
+padellata	2	NOUN,VERB,OTHER
+padroncini	2	NOUN,OTHER	padroncino
+paesetti	2	NOUN,OTHER	paesetto
+pagatemi	2	VERB
+pagliaccetto	2	NOUN,OTHER
+pallidissima	2	ADJECTIVE
+palpeggiata	2	NOUN,VERB,OTHER
+pandispagna	2	NOUN,OTHER
+paparazzata	2	ADJECTIVE
+paragonarti	2	VERB
+parcometri	2	NOUN,OTHER
+parlartene	2	VERB
+parrucconi	2	NOUN,OTHER	parruccone
+patatino	2	NOUN,OTHER
+pazzerella	2	ADJECTIVE	pazzerello
+pelosetti	2	ADJECTIVE
+pensalo	2	VERB
+pensarli	2	VERB
+pentirei	2	VERB
+pentiremo	2	VERB
+pentirvi	2	VERB
+peposo	2	NOUN,OTHER
+perculo	2	VERB	perculare
+perdinci	2	OTHER
+perdindirindina	2	OTHER
+perdonala	2	VERB
+perequativo	2	ADJECTIVE
+permettersele	2	VERB
+perplime	2	VERB
+persuadermi	2	VERB
+pettinarmi	2	VERB
+pettinarti	2	VERB
+pezzone	2	NOUN,OTHER
+piacevolissime	2	ADJECTIVE	piacevolissimo
+piagnona	2	NOUN,OTHER
+piallare	2	VERB
+pianamente	2	OTHER
+piangermi	2	VERB
+piantarli	2	VERB
+piazzarci	2	VERB
+piazzarmi	2	VERB
+picchiarci	2	VERB
+pidioti	2	NOUN,OTHER
+piennolo	2	NOUN,OTHER
+pigiamini	2	NOUN,OTHER	pigiamino
+pigrona	2	NOUN,OTHER
+pillolina	2	NOUN,OTHER
+pincopallino	2	NOUN,OTHER
+pischella	2	NOUN,OTHER
+polpettina	2	NOUN,OTHER
+pomiciato	2	VERB	pomiciare
+pornazzi	2	NOUN,OTHER	pornazzo
+portarcela	2	VERB
+portatele	2	VERB
+portatemela	2	VERB
+portatemelo	2	VERB
+portiamola	2	VERB
+portiamolo	2	VERB
+posizionatevi	2	VERB	posizionarsi
+pranzetti	2	NOUN,OTHER	pranzetto
+prediligi	2	VERB	prediligere
+pregarti	2	VERB
+pregusto	2	VERB	pregustare
+preiscrizioni	2	NOUN,OTHER
+prendermene	2	VERB
+prendetene	2	VERB
+prenditene	2	VERB
+prenotabile	2	ADJECTIVE
+prenotarmi	2	VERB
+preparandomi	2	VERB
+preparatissimi	2	ADJECTIVE	preparatissimo
+prescriverti	2	VERB
+preselettiva	2	ADJECTIVE
+presentandomi	2	VERB
+pressoterapia	2	NOUN,OTHER
+prestarci	2	VERB
+prevederla	2	VERB
+principessine	2	NOUN,OTHER	principessina
+proforma	2	NOUN,ADJECTIVE,OTHER
+prometterlo	2	VERB
+promettimelo	2	VERB
+propinata	2	VERB	propinare
+propinati	2	VERB	propinare
+proponendomi	2	VERB
+proteggiti	2	VERB
+provale	2	VERB
+provocarci	2	VERB
+pulitissime	2	ADJECTIVE	pulitissimo
+puntarelle	2	NOUN,OTHER
+puntualissimi	2	ADJECTIVE	puntualissimo
+purgati	2	VERB,ADJECTIVE	purgare
+purificarmi	2	VERB
+quadrilocale	2	NOUN,OTHER
+qualificarci	2	VERB
+racchettoni	2	NOUN,OTHER
+raccomandarmi	2	VERB
+raccomandarti	2	VERB
+raccontandoci	2	VERB
+racconterebbe	2	VERB	raccontare
+raggiungervi	2	VERB
+rallegrarti	2	VERB
+rallegrarvi	2	VERB
+rammollita	2	NOUN,VERB,ADJECTIVE,OTHER
+rapportarmi	2	VERB
+rasaerba	2	NOUN,OTHER
+rassicurarvi	2	VERB
+ravanare	2	VERB
+razzolano	2	VERB	razzolare
+recchie	2	NOUN,OTHER	recchia
+recriminazione	2	NOUN,OTHER
+redarre	2	VERB
+regalatomi	2	VERB
+reggerti	2	VERB
+registrerò	2	VERB	registrare
+regolabarba	2	NOUN,ADJECTIVE,OTHER
+regolarla	2	VERB
+remittente	2	ADJECTIVE
+rendervene	2	VERB
+rendici	2	VERB
+rendicontazioni	2	NOUN,OTHER	rendicontazione
+restarmi	2	VERB
+riabituarsi	2	VERB
+riaddormentarmi	2	VERB
+riaddormentato	2	VERB
+riaddormento	2	VERB
+rialzarci	2	VERB
+ribaltoni	2	NOUN,OTHER	ribaltone
+ricaderci	2	VERB
+ricadranno	2	VERB	ricadere
+ricaricarmi	2	VERB
+ricaricarti	2	VERB
+ricasca	2	VERB
+ricascato	2	VERB
+ricasco	2	VERB
+ricettare	2	VERB
+ricevermi	2	VERB
+riceverti	2	VERB
+richiamarci	2	VERB
+richiederli	2	VERB
+ricollocamenti	2	NOUN,OTHER	ricollocamento
+ricontatto	2	VERB	ricontattare
+riconvenzionale	2	ADJECTIVE
+ricordale	2	VERB
+ricordarmela	2	VERB
+ricordini	2	NOUN,OTHER
+ricorrendone	2	VERB
+ricreduta	2	VERB	ricredere
+ridarella	2	NOUN,ADJECTIVE,OTHER
+rieccolo	2	OTHER
+riempiere	2	VERB
+rifar	2	VERB	rifare
+rifarvi	2	VERB
+rifatevi	2	VERB	rifarsi
+riferirvi	2	VERB
+rifilarti	2	VERB
+rifiutarvi	2	VERB
+riflettiamoci	2	VERB	riflettersi
+rifuggo	2	VERB	rifuggire
+rigirarmi	2	VERB
+riguardarti	2	VERB
+rimandarle	2	VERB
+rimandarmi	2	VERB
+rimanerlo	2	VERB
+rimangi	2	VERB	rimangiare
+rimbalzati	2	VERB	rimbalzare
+rimediabile	2	ADJECTIVE
+rimettetevi	2	VERB	rimettersi
+rimodulazioni	2	NOUN,OTHER	rimodulazione
+rimpatriarli	2	VERB
+rimproverarti	2	VERB
+rincoglionendo	2	VERB
+rinfrescarmi	2	VERB
+rinfrescarti	2	VERB
+ringraziandovi	2	VERB
+ripararci	2	VERB
+ripararti	2	VERB
+ripetergli	2	VERB
+riportami	2	VERB
+riposanti	2	VERB,ADJECTIVE
+riprovaci	2	VERB
+ripulirli	2	VERB
+riscaricare	2	VERB
+risollevarmi	2	VERB
+risparmiaci	2	VERB
+risparmiarvi	2	VERB
+risparmiatevi	2	VERB	risparmiarsi
+rispettabilissima	2	ADJECTIVE	rispettabilissimo
+rispettarci	2	VERB
+rispiegare	2	VERB
+rispiego	2	VERB	rispiegare
+rispondersi	2	VERB
+risponditore	2	NOUN,OTHER
+ristudiare	2	VERB
+rivendi	2	VERB	rivendere
+rivolgendomi	2	VERB
+rodiato	2	VERB,ADJECTIVE
+romanzetti	2	NOUN,OTHER	romanzetto
+rompimento	2	NOUN,OTHER
+roteò	2	VERB	roteare
+rotoloni	2	NOUN,OTHER	rotolone
+rughetta	2	NOUN,OTHER
+rughette	2	NOUN,OTHER	rughetta
+sabbietta	2	NOUN,OTHER
+salirmi	2	VERB
+salsine	2	NOUN,OTHER	salsina
+saltarli	2	VERB
+saltarti	2	VERB
+salutalo	2	VERB
+salutarle	2	VERB
+salvatela	2	VERB
+salvatelo	2	VERB
+salvatevi	2	VERB	salvarsi
+sapientone	2	NOUN,OTHER
+sbagliatissima	2	ADJECTIVE	sbagliatissimo
+sbarazzarmi	2	VERB
+sbarazzo	2	NOUN,VERB,OTHER
+sbellicarsi	2	VERB
+sbilanciano	2	VERB	sbilanciare
+sbizzarritevi	2	VERB	sbizzarrirsi
+sborsati	2	VERB	sborsare
+sbottonati	2	VERB,ADJECTIVE	sbottonare
+sbraccia	2	VERB
+sbrigarti	2	VERB
+scacciacani	2	NOUN,OTHER
+scaldavivande	2	NOUN,OTHER
+scambiamoci	2	VERB	scambiarsi
+scambiarti	2	VERB
+scandolo	2	NOUN,OTHER
+scarabocchiando	2	VERB	scarabocchiare
+scari	2	NOUN,OTHER	scaro
+scaricarci	2	VERB
+scatenatevi	2	VERB	scatenarsi
+scervellando	2	VERB
+schiacciarle	2	VERB
+schiacciarmi	2	VERB
+schiacciarsi	2	VERB
+schierarti	2	VERB
+schioda	2	VERB
+sciocchina	2	NOUN,ADJECTIVE,OTHER
+scioglierti	2	VERB
+sciogliti	2	VERB
+sclerata	2	VERB	sclerare
+scomodissimi	2	ADJECTIVE	scomodissimo
+scomodissimo	2	ADJECTIVE
+scontatissimi	2	ADJECTIVE	scontatissimo
+scontrarci	2	VERB
+scontrarmi	2	VERB
+sconvolgermi	2	VERB
+sconvolgerti	2	VERB
+scoprir	2	VERB	scoprire
+scoraggiarmi	2	VERB
+scoraggiatevi	2	VERB	scoraggiarsi
+scordandosi	2	VERB	scordarsi
+scordarci	2	VERB
+scottarti	2	VERB
+scribacchiare	2	VERB
+scrivila	2	VERB
+scrollarmi	2	VERB
+scruti	2	VERB	scrutare
+sdraiarti	2	VERB
+seccarmi	2	VERB
+secchino	2	VERB	seccare
+secretate	2	VERB
+segarsi	2	VERB
+segnarti	2	VERB
+sensatamente	2	OTHER
+sentendoci	2	VERB	sentirci
+sentenziano	2	VERB	sentenziare
+sentirgli	2	VERB
+sentitelo	2	VERB
+separarvi	2	VERB
+serissime	2	ADJECTIVE
+servendoci	2	VERB
+sfacchinata	2	NOUN,VERB,OTHER
+sferruzzare	2	VERB
+sfibrati	2	VERB,ADJECTIVE	sfibrare
+sfiorarla	2	VERB
+sfiorarle	2	VERB
+sfiorarmi	2	VERB
+sfitta	2	VERB,ADJECTIVE	sfitto
+sforziamoci	2	VERB	sforzarsi
+sfrecciava	2	VERB	sfrecciare
+sfuggirci	2	VERB
+sfuocate	2	VERB,ADJECTIVE	sfuocare
+sgamata	2	VERB	sgamare
+sgambata	2	NOUN,VERB,ADJECTIVE,OTHER
+sganassoni	2	NOUN,OTHER
+sgranchirsi	2	VERB
+sgridarlo	2	VERB
+sgridarmi	2	VERB
+sgualciti	2	VERB,ADJECTIVE	sgualcito
+simpaticona	2	NOUN,OTHER
+sindachessa	2	NOUN,OTHER
+slabbrata	2	VERB
+slacciati	2	VERB	slacciare
+smentisci	2	VERB	smentire
+smielata	2	VERB
+smielato	2	VERB
+smontarle	2	VERB
+socialdemocrazie	2	NOUN,OTHER	socialdemocrazia
+soddisfarvi	2	VERB
+soffermarti	2	VERB
+sofficini	2	NOUN,OTHER
+soffocarti	2	VERB
+sognarla	2	VERB
+solidissime	2	ADJECTIVE
+solvendo	2	VERB
+sommetta	2	VERB
+somministri	2	VERB	somministrare
+sopraffine	2	ADJECTIVE	sopraffino
+sopraindicato	2	ADJECTIVE
+sorbirti	2	VERB
+sorridergli	2	VERB
+sorrisini	2	NOUN,OTHER
+sorsata	2	NOUN,VERB,OTHER
+sorseggiato	2	VERB	sorseggiare
+sorseggio	2	VERB	sorseggiare
+sospettarlo	2	VERB
+sottecchi	2	OTHER
+sottometterci	2	VERB
+sottoporti	2	VERB
+sottovalutarli	2	VERB
+sottovalutarmi	2	VERB
+spacciarla	2	VERB
+spacconate	2	NOUN,OTHER	spacconata
+spaghettoni	2	NOUN,OTHER
+spaventarci	2	VERB
+spegnerli	2	VERB
+spegnermi	2	VERB
+spegnilo	2	VERB
+spelacchiata	2	VERB,ADJECTIVE	spelacchiato
+spelacchio	2	VERB
+spengi	2	VERB	spengere
+sperabilmente	2	OTHER
+spermiogramma	2	NOUN,OTHER
+spiarci	2	VERB
+spiarmi	2	VERB
+spiccicare	2	VERB
+spiegale	2	VERB
+spiegandomi	2	VERB
+spogliarci	2	VERB
+spogliatevi	2	VERB	spogliarsi
+sportellate	2	VERB,ADJECTIVE
+spostandomi	2	VERB
+spulcio	2	VERB	spulciare
+spumoso	2	ADJECTIVE
+spuntature	2	NOUN,OTHER
+sputar	2	VERB	sputare
+stabilirmi	2	VERB
+staccarli	2	VERB
+stamperò	2	VERB	stampare
+standoci	2	VERB
+stappata	2	VERB	stappare
+starnutisci	2	VERB	starnutire
+starnutisco	2	VERB	starnutire
+starvene	2	VERB
+statevi	2	VERB	starsi
+stenderla	2	VERB
+stipendiale	2	ADJECTIVE
+stitica	2	ADJECTIVE	stitico
+stockisti	2	NOUN,OTHER
+strabiliato	2	VERB
+straborda	2	VERB
+stracciarsi	2	VERB
+stracciona	2	NOUN,OTHER
+strapparvi	2	VERB
+straricchi	2	ADJECTIVE	straricco
+straricco	2	ADJECTIVE
+stringerli	2	VERB
+strizzatina	2	NOUN,OTHER
+strombazzata	2	VERB	strombazzare
+strozzarsi	2	VERB
+studiarci	2	VERB
+stupidino	2	ADJECTIVE
+sturbo	2	NOUN,VERB,OTHER
+subirlo	2	VERB
+sucate	2	VERB
+succhiarmi	2	VERB
+succhiatrice	2	NOUN,OTHER
+sudice	2	ADJECTIVE	sudicio
+suffumigi	2	NOUN,OTHER
+suindicata	2	ADJECTIVE	suindicato
+superarci	2	VERB
+sussurrargli	2	VERB
+svagarmi	2	VERB
+svelarci	2	VERB
+taffettà	2	NOUN,OTHER
+taggano	2	VERB	taggare
+tagliali	2	VERB
+tantini	2	ADJECTIVE,OTHER
+taroccata	2	VERB,ADJECTIVE	taroccare
+tarpato	2	VERB	tarpare
+tautologico	2	ADJECTIVE
+telefonarti	2	VERB
+teletrasportarci	2	VERB
+teletrasportarmi	2	VERB
+tenendoti	2	VERB
+tenercela	2	VERB
+tenerissime	2	ADJECTIVE	tenerissimo
+tenertelo	2	VERB
+tenetele	2	VERB
+teniamola	2	VERB
+terrapiattista	2	NOUN,OTHER
+terratetto	2	NOUN,OTHER
+tessero	2	VERB	tesserare
+tifavano	2	VERB	tifare
+tiferò	2	VERB	tifare
+timidezze	2	NOUN,OTHER	timidezza
+timidone	2	NOUN,ADJECTIVE,OTHER
+tipaccio	2	NOUN,OTHER
+tirala	2	VERB
+tirateli	2	VERB
+tiratelo	2	VERB
+tiratevi	2	VERB	tirarsi
+titol	2	NOUN,OTHER
+toccatevi	2	VERB	toccarsi
+togliendomi	2	VERB
+togliertelo	2	VERB
+tonnarelli	2	NOUN,OTHER
+totalizzazione	2	NOUN,OTHER
+tranquillissimi	2	ADJECTIVE
+tranquillizzarti	2	VERB
+transattiva	2	ADJECTIVE	transattivo
+trascinandomi	2	VERB
+trascinarci	2	VERB
+trasferitevi	2	VERB	trasferirsi
+trasformarvi	2	VERB
+trasmetterci	2	VERB
+traspirare	2	VERB
+trasportarci	2	VERB
+trattami	2	VERB
+trattarvi	2	VERB
+trattatelo	2	VERB
+trattieniti	2	VERB
+tricologica	2	ADJECTIVE
+trifolati	2	VERB,ADJECTIVE
+trilocali	2	NOUN,OTHER	trilocale
+trovateli	2	VERB
+truzza	2	NOUN,ADJECTIVE,OTHER
+tutelarci	2	VERB
+tutelarmi	2	VERB
+twitto	2	VERB	twittare
+uccidetelo	2	VERB
+uccidiamoli	2	VERB
+ucciditi	2	VERB
+ultrasettantenni	2	NOUN,ADJECTIVE,OTHER	ultrasettantenne
+umanissima	2	ADJECTIVE	umanissimo
+umilissimo	2	ADJECTIVE
+undicenni	2	NOUN,ADJECTIVE,OTHER	undicenne
+urlarle	2	VERB
+uscirmi	2	VERB
+valutarsi	2	VERB
+vediamole	2	VERB
+vengan	2	VERB
+verdurine	2	NOUN,OTHER
+vergogniamo	2	VERB	vergognare
+vergognino	2	VERB	vergognare
+verificherò	2	VERB	verificare
+verissime	2	ADJECTIVE	verissimo
+verminaio	2	NOUN,OTHER
+versarci	2	VERB
+vestirli	2	VERB
+viaggetti	2	NOUN,OTHER	viaggetto
+visetto	2	NOUN,OTHER
+visitarti	2	VERB
+volentierissimo	2	OTHER
+volgarissimo	2	ADJECTIVE
+voltatevi	2	VERB	voltarsi
+votar	2	VERB	votare
+vucumprà	2	NOUN,OTHER
+zittirmi	2	VERB
+zittiti	2	VERB	zittire
 nther	1	OTHER
 dellarrondissement	1	OTHER
 allsvenskan	1	OTHER
@@ -294453,7 +297708,7 @@ colceresa	1	OTHER
 pistor	1	OTHER
 articolerà	1	VERB	articolare
 pasin	1	OTHER
-rimangia	1	OTHER
+rimangia	1	OTHER	rimangiare
 pieropan	1	OTHER
 abbandonandoli	1	OTHER
 ceradini	1	OTHER
@@ -301257,7 +304512,7 @@ penede	1	OTHER
 pirner	1	OTHER
 grez	1	OTHER
 eurabia	1	OTHER
-traumatizzò	1	OTHER
+traumatizzò	1	OTHER	traumatizzare
 abacha	1	OTHER
 inseguirle	1	OTHER
 aussa	1	OTHER
@@ -312014,7 +315269,7 @@ duorum	1	OTHER
 umayado	1	OTHER
 aspinwall	1	OTHER
 yousuf	1	OTHER
-pregusta	1	OTHER
+pregusta	1	OTHER	pregustare
 riedle	1	OTHER
 servendolo	1	OTHER
 sainte-odile	1	OTHER
@@ -360138,7 +363393,7 @@ cassettino	1	NOUN,OTHER
 statuiva	1	VERB	statuire
 moesiae	1	OTHER
 arenatosi	1	OTHER	arenarsi
-giudicabili	1	OTHER
+giudicabili	1	OTHER	giudicabile
 bilde	1	OTHER
 poieto	1	OTHER
 falsterbo	1	OTHER
@@ -360337,7 +363592,7 @@ mitic	1	OTHER
 quatu	1	OTHER
 millimetrici	1	OTHER	millimetrico
 circolabilità	1	OTHER
-manganella	1	OTHER
+manganella	1	OTHER	manganellare
 infarcite	1	VERB	infarcire
 efesina	1	OTHER	efesino
 nessundorma	1	OTHER
@@ -360660,7 +363915,7 @@ volrico	1	OTHER
 kolok	1	OTHER
 mundarten	1	OTHER
 ruata	1	OTHER
-infischiandosene	1	OTHER
+infischiandosene	1	OTHER	infischiarsene
 raccordavano	1	OTHER	raccordare
 casermaggio	1	OTHER
 andonno	1	OTHER
@@ -367141,7 +370396,7 @@ ostracizzare	1	VERB
 bettinetti	1	OTHER
 fill-in	1	OTHER
 sfinire	1	VERB
-chirografari	1	OTHER
+chirografari	1	OTHER	chirografario
 simmetricità	1	OTHER
 paretimologie	1	NOUN,OTHER	paretimologia
 yrardów	1	OTHER
@@ -371829,7 +375084,7 @@ archegoni	1	OTHER
 giovà	1	OTHER
 adenomero	1	OTHER
 nacn	1	OTHER
-stravinse	1	OTHER
+stravinse	1	OTHER	stravincere
 hardy-weinberg	1	OTHER
 complices	1	OTHER
 appris	1	OTHER
@@ -373319,7 +376574,7 @@ acharnes	1	OTHER
 cuntu	1	OTHER
 pomara	1	OTHER
 lanuginose	1	OTHER	lanuginoso
-scippa	1	OTHER
+scippa	1	OTHER	scippare
 pacileo	1	OTHER
 scorzo	1	OTHER
 riferentisi	1	OTHER
@@ -373415,7 +376670,7 @@ arricchendoli	1	OTHER
 morichelli	1	OTHER
 innocenziana	1	OTHER
 molette	1	OTHER
-tautologica	1	OTHER
+tautologica	1	OTHER	tautologico
 arzarello	1	OTHER
 economico-agraria	1	OTHER
 ormaneto	1	OTHER
@@ -375795,7 +379050,7 @@ midnattsol	1	OTHER
 herzer	1	OTHER
 dncg	1	OTHER
 hauppauge	1	OTHER
-spumosa	1	OTHER
+spumosa	1	OTHER	spumoso
 armut	1	OTHER
 sokoban	1	OTHER
 perzy	1	OTHER
@@ -381095,7 +384350,7 @@ soundfont	1	OTHER
 sovraccaricati	1	ADJECTIVE	sovraccaricato
 ofélia	1	OTHER
 franze	1	OTHER
-umilissime	1	OTHER
+umilissime	1	OTHER	umilissimo
 dairen	1	OTHER
 orpa	1	OTHER
 rezm	1	OTHER
@@ -381500,7 +384755,7 @@ kuvma	1	OTHER
 iestyn	1	OTHER
 dapertutto	1	OTHER
 abusanti	1	OTHER	abusare
-traumatizza	1	OTHER
+traumatizza	1	OTHER	traumatizzare
 karkh	1	OTHER
 semi-rurale	1	OTHER
 frema	1	VERB	fremere
@@ -387014,7 +390269,7 @@ aniconico	1	OTHER
 concubini	1	NOUN,OTHER	concubino
 alternandole	1	OTHER
 tsukemono	1	OTHER
-pindarica	1	OTHER
+pindarica	1	OTHER	pindarico
 gualterotti	1	OTHER
 haisch	1	OTHER
 gerole	1	OTHER
@@ -395635,7 +398890,7 @@ pirolo	1	OTHER
 reinga	1	OTHER
 sullamerican	1	OTHER
 balian	1	OTHER
-eccitatrice	1	OTHER
+eccitatrice	1	OTHER	eccitatore
 orkdal	1	OTHER
 edey	1	OTHER
 seffner	1	OTHER
@@ -395682,7 +398937,7 @@ pianum	1	OTHER
 centoz	1	OTHER
 venerò	1	VERB	venerare
 inimico	1	OTHER
-condannandosi	1	OTHER
+condannandosi	1	OTHER	condannarsi
 adorarono	1	VERB	adorare
 esclamative	1	ADJECTIVE	esclamativo
 rapisca	1	VERB	rapire
@@ -398528,7 +401783,7 @@ timony	1	OTHER
 hayt	1	OTHER
 rifamicine	1	OTHER
 friston	1	OTHER
-orgasmica	1	OTHER
+orgasmica	1	OTHER	orgasmico
 cerebellum	1	OTHER
 akima	1	OTHER
 sanctity	1	OTHER
@@ -411732,7 +414987,7 @@ tundu	1	OTHER
 pietraborga	1	OTHER
 vishap	1	OTHER
 i-n	1	OTHER
-umilissima	1	OTHER
+umilissima	1	OTHER	umilissimo
 ultramontane	1	OTHER	ultramontano
 nexgen	1	OTHER
 paleoantropologico	1	ADJECTIVE
@@ -431992,7 +435247,7 @@ riquewihr	1	OTHER
 pensierosi	1	ADJECTIVE	pensieroso
 rmm	1	OTHER
 overpowered	1	OTHER
-sopraindicate	1	OTHER
+sopraindicate	1	OTHER	sopraindicato
 al-gharqad	1	OTHER
 vedro	1	OTHER
 chagigah	1	OTHER
@@ -435571,7 +438826,7 @@ concannon	1	OTHER
 genovieffa	1	OTHER
 melodrammatico-sentimentale	1	OTHER
 piaac	1	OTHER
-cattivelli	1	OTHER
+cattivelli	1	OTHER	cattivello
 puriscal	1	OTHER
 shimatsu	1	OTHER
 cankarjeva	1	OTHER
@@ -452504,7 +455759,7 @@ tolói	1	OTHER
 kaviedes	1	OTHER
 economico-amministrativa	1	OTHER
 archiviarono	1	VERB	archiviare
-salatissima	1	OTHER
+salatissima	1	OTHER	salatissimo
 manneh	1	OTHER
 posizionatisi	1	OTHER
 gelain	1	OTHER
@@ -458064,7 +461319,7 @@ brett-surman	1	OTHER
 linearizzato	1	OTHER
 carnasciali	1	OTHER
 minamimaki	1	OTHER
-perfettina	1	OTHER
+perfettina	1	OTHER	perfettino
 seisakusho	1	OTHER
 echelles	1	OTHER
 pppp	1	OTHER
@@ -463703,7 +466958,7 @@ zemirot	1	OTHER
 necrologico	1	OTHER
 chiudendogli	1	OTHER
 paramignya	1	OTHER
-prenotabili	1	OTHER
+prenotabili	1	OTHER	prenotabile
 heeney	1	OTHER
 lakehead	1	OTHER
 relativit	1	OTHER
@@ -484271,7 +487526,7 @@ insolentire	1	VERB
 deschetto	1	NOUN,OTHER
 incidentemente	1	VERB
 mongoloidismo	1	NOUN,OTHER
-marpioni	1	NOUN,OTHER
+marpioni	1	NOUN,OTHER	marpione
 frascatese	1	NOUN,ADJECTIVE
 microgonna	1	NOUN,OTHER
 graffettatrice	1	NOUN,OTHER
@@ -629969,7 +633224,7 @@ trasòlate	1	ADJECTIVE	traslato
 trasognati	1	ADJECTIVE	trasognato
 trasognate	1	ADJECTIVE	trasognato
 trasudata	1	ADJECTIVE	trasudare
-traumatizzanti	1	ADJECTIVE	traumatizzante
+traumatizzanti	1	ADJECTIVE	traumatizzare
 traumatologici	1	ADJECTIVE	traumatologico
 traumatologiche	1	ADJECTIVE	traumatologico
 tremebondi	1	ADJECTIVE	tremebondo

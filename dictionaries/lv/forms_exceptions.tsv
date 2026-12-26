@@ -1,0 +1,6 @@
+# Words whose lemma link deliberately deviates from forms.tsv (word, lemma or nothing, reason).
+kārtis	kārt	keeps "kārts" linked to "kārt" (D-696)
+kārtīm	kārt	keeps "kārts" linked to "kārt" (D-696)
+kārtij	kārt	keeps "kārts" linked to "kārt" (D-696)
+kārtī	kārt	keeps "kārts" linked to "kārt" (D-696)
+kārtīs	kārt	keeps "kārts" linked to "kārt" (D-696)

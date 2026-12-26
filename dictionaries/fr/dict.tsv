@@ -13694,7 +13694,7 @@ infantile	92	ADJECTIVE
 saint-sébastien	92	PROPER_NOUN
 pragmatique	92	NOUN,ADJECTIVE
 nevada	92	PROPER_NOUN
-ossements	92	NOUN,OTHER
+ossements	92	NOUN,OTHER	ossement
 estampes	92	NOUN,VERB,PROPER_NOUN	estamper
 porsche	92	NOUN,OTHER
 entraîneurs	92	NOUN,ADJECTIVE	entraîneur
@@ -17288,7 +17288,7 @@ distribue	65	VERB	distribuer
 baignade	65	NOUN,OTHER
 concertation	65	NOUN,OTHER
 curiosités	65	NOUN,OTHER	curiosité
-sapiens	65	NOUN,ADJECTIVE
+sapiens	65	NOUN,ADJECTIVE	sapien
 avant-guerre	65	NOUN,OTHER
 habileté	65	NOUN,OTHER
 grilles	65	NOUN,VERB	griller
@@ -21381,6 +21381,8 @@ rolls	48	NOUN,OTHER
 boot	48	NOUN,OTHER
 d'uriner	48	VERB,OTHER
 s'ennuient	48	VERB,OTHER	ennuyer
+matrimoine	48	NOUN,OTHER
+porge	48	NOUN,OTHER
 partial	47	ADJECTIVE
 redécoupage	47	NOUN,OTHER
 argileux	47	ADJECTIVE
@@ -22987,6 +22989,7 @@ l'obligé	43	NOUN,OTHER
 l'universitaire	43	NOUN,OTHER
 m'assois	43	VERB,OTHER	asseoir
 n'osons	43	VERB,OTHER
+aprem	43	NOUN,OTHER
 jumelage	42	NOUN,OTHER
 rayonnements	42	NOUN,OTHER	rayonnement
 mortimer	42	OTHER
@@ -24118,6 +24121,7 @@ orion	40	NOUN,OTHER
 ppp	40	NOUN,OTHER
 l'urbaine	40	NOUN,OTHER
 s'enfuient	40	VERB,OTHER	s'enfuir
+panière	40	NOUN,OTHER
 participa	39	VERB	participer
 fam	39	NOUN,OTHER
 funès	39	OTHER
@@ -26763,6 +26767,8 @@ d'électrique	34	NOUN,OTHER
 l'adopté	34	NOUN,OTHER
 l'indépendant	34	NOUN,OTHER
 l'isabelle	34	NOUN,OTHER
+matche	34	VERB	matcher
+merco	34	NOUN,OTHER
 vectoriel	33	ADJECTIVE
 hellénistique	33	ADJECTIVE
 algébrique	33	ADJECTIVE
@@ -27845,7 +27851,7 @@ coquine	32	NOUN,ADJECTIVE
 apéro	32	NOUN,OTHER
 câlin	32	NOUN,ADJECTIVE
 sympas	32	ADJECTIVE	sympa
-fringues	32	NOUN,VERB
+fringues	32	NOUN,VERB	fringue
 coeurs	32	NOUN,OTHER	coeur
 cherchais	32	VERB	chercher
 voeux	32	NOUN,OTHER	voeu
@@ -28427,6 +28433,7 @@ m'obligez	31	VERB,OTHER
 n'accepterai	31	VERB,OTHER
 s'échappa	31	VERB,OTHER	s'échapper
 t'écrirai	31	VERB,OTHER
+bouf	31	NOUN,OTHER
 cartographiques	30	ADJECTIVE	cartographique
 vernaculaire	30	NOUN,ADJECTIVE
 herbacée	30	NOUN,ADJECTIVE	herbacé
@@ -28941,6 +28948,7 @@ l'aimiez	30	VERB,OTHER
 l'efficace	30	NOUN,OTHER
 l'ingratitude	30	NOUN,OTHER
 n'abats	30	NOUN,OTHER
+matché	30	VERB	matcher
 toponyme	29	NOUN,OTHER
 jumelée	29	ADJECTIVE	jumeler
 oloron	29	PROPER_NOUN
@@ -37598,7 +37606,7 @@ essayais	20	VERB	essayer
 revenez	20	VERB	revenir
 ricains	20	ADJECTIVE	ricain
 comptais	20	VERB	compter
-lisée	20	VERB
+lisée	20	VERB	liser
 gueuler	20	VERB
 louper	20	VERB
 étonnes	20	VERB	étonner
@@ -38726,6 +38734,7 @@ l'évolué	19	NOUN,OTHER
 m'accusez	19	VERB,OTHER
 s'entrer	19	VERB,OTHER
 s'éteignit	19	VERB,OTHER	s'éteindre
+envis	19	NOUN,OTHER	envi
 cfb	18	OTHER
 gâtinais	18	ADJECTIVE
 caius	18	OTHER
@@ -40005,7 +40014,7 @@ soûler	18	VERB
 spammer	18	NOUN,VERB,OTHER
 vape	18	NOUN,VERB,OTHER
 v'là	18	VERB,ADJECTIVE,OTHER
-écoeurant	18	VERB,ADJECTIVE,OTHER
+écoeurant	18	VERB,ADJECTIVE,OTHER	écoeurer
 engueulé	18	VERB	engueuler
 subs	18	NOUN,OTHER	sub
 d'accords	18	NOUN,OTHER
@@ -40039,6 +40048,7 @@ s'approchaient	18	VERB,OTHER	s'approcher
 s'endorme	18	VERB,OTHER	s'endormir
 s'immisce	18	VERB,OTHER	s'immiscer
 s'éviter	18	VERB,OTHER
+gasse	18	VERB
 palissy	17	PROPER_NOUN
 oïl	17	NOUN,OTHER
 hydrologique	17	ADJECTIVE
@@ -43505,6 +43515,7 @@ t'était	16	VERB,OTHER
 t'étonne	16	VERB,OTHER
 t'évanouir	16	VERB,OTHER
 t'évoque	16	VERB,OTHER
+couet	16	NOUN,OTHER
 drainée	15	VERB	drainer
 sismicité	15	NOUN,OTHER
 jumelages	15	NOUN,OTHER	jumelage
@@ -45694,7 +45705,7 @@ sesame	14	OTHER
 chaînette	14	NOUN,OTHER
 bragelonne	14	OTHER
 grandet	14	ADJECTIVE,PROPER_NOUN
-cense	14	OTHER
+cense	14	OTHER	censer
 strabisme	14	NOUN,OTHER
 dunkerquois	14	NOUN,ADJECTIVE
 FFR	14	PROPER_NOUN
@@ -47002,6 +47013,7 @@ s'officier	14	VERB,OTHER
 s'étendaient	14	VERB,OTHER	s'étendre
 s'étranger	14	VERB,OTHER
 t'aiderais	14	VERB,OTHER	s'aider
+magazins	14	NOUN,OTHER	magazin
 faunistique	13	NOUN,ADJECTIVE
 montagnardes	13	NOUN,ADJECTIVE	montagnarde
 phylogénétique	13	NOUN,ADJECTIVE
@@ -49038,6 +49050,7 @@ s'adaptera	13	VERB,OTHER	s'adapter
 s'obscurcit	13	VERB,OTHER	s'obscurcir
 t'abandonnerai	13	VERB,OTHER
 t'apporterai	13	VERB,OTHER
+pourir	13	VERB
 bissextile	12	ADJECTIVE	bissextil
 zoologiste	12	NOUN,OTHER
 MRP	12	PROPER_NOUN
@@ -52139,6 +52152,7 @@ t'écraser	12	VERB,OTHER
 t'élever	12	VERB,OTHER
 t'éloignes	12	VERB,OTHER	s'éloigner
 t'étonner	12	VERB,OTHER
+rable	12	NOUN,OTHER
 catégorisée	11	VERB	catégoriser
 taxon	11	NOUN,OTHER
 subsp	11	OTHER
@@ -57628,7 +57642,7 @@ voc	10	NOUN,VERB,OTHER
 végé	10	NOUN,ADJECTIVE,OTHER
 chialé	10	VERB	chialer
 narcos	10	NOUN,OTHER	narco
-retweets	10	NOUN,OTHER
+retweets	10	NOUN,OTHER	retweet
 d'accusé	10	NOUN,OTHER
 d'age	10	NOUN,OTHER
 d'aires	10	NOUN,OTHER
@@ -57702,6 +57716,8 @@ s'enfonça	10	VERB,OTHER	s'enfoncer
 s'essuya	10	VERB,OTHER
 s'égarent	10	VERB,OTHER	s'égarer
 t'emmènerai	10	VERB,OTHER
+chacuns	10	NOUN,OTHER	chacun
+niquel	10	ADJECTIVE
 zonages	9	NOUN,OTHER	zonage
 venté	9	VERB,ADJECTIVE	venter
 csb	9	OTHER
@@ -59813,7 +59829,7 @@ entonne	9	VERB	entonner
 cheminements	9	NOUN,OTHER	cheminement
 codent	9	VERB	coder
 exila	9	VERB	exiler
-briefe	9	OTHER
+briefe	9	OTHER	briefer
 torrens	9	OTHER
 pennac	9	OTHER
 richier	9	PROPER_NOUN
@@ -61041,7 +61057,7 @@ quatres	9	ADJECTIVE
 matiere	9	NOUN,OTHER
 ennuies	9	VERB	ennuyer
 remplacez	9	VERB	remplacer
-scotché	9	VERB
+scotché	9	VERB	scotcher
 appuies	9	VERB	appuyer
 resterais	9	VERB	rester
 manquerai	9	VERB	manquer
@@ -61217,7 +61233,7 @@ disante	9	ADJECTIVE
 efs	9	NOUN,OTHER	ef
 escorts	9	NOUN,OTHER	escort
 précommandes	9	NOUN,VERB,OTHER	précommande
-retweeté	9	VERB
+retweeté	9	VERB	retweeter
 rps	9	NOUN,OTHER	rp
 c'qui	9	OTHER
 d'achète	9	NOUN,OTHER
@@ -61322,6 +61338,7 @@ s'envolait	9	VERB,OTHER	envoler
 s'envolera	9	VERB,OTHER	envoler
 s'inclina	9	VERB,OTHER	s'incliner
 s'évadent	9	VERB,OTHER	évader
+varon	9	NOUN,OTHER
 canche	8	NOUN,OTHER
 titulature	8	NOUN,OTHER
 eucaryotes	8	NOUN,ADJECTIVE	eucaryote
@@ -65462,7 +65479,7 @@ largent	8	VERB
 occuperai	8	VERB	occuper
 oeuvrant	8	VERB	oeuvrer
 opensource	8	VERB
-politicards	8	NOUN,ADJECTIVE,OTHER
+politicards	8	NOUN,ADJECTIVE,OTHER	politicard
 qualifs	8	NOUN,OTHER	qualif
 répéterai	8	VERB	répéter
 éviterai	8	VERB	éviter
@@ -67063,6 +67080,8 @@ t'étaient	8	VERB,OTHER
 t'étendre	8	VERB,OTHER
 t'étrangle	8	VERB,OTHER
 t'ôter	8	VERB,OTHER
+devans	8	NOUN,OTHER
+loral	8	ADJECTIVE
 rattachements	7	NOUN,OTHER	rattachement
 ternois	7	NOUN,ADJECTIVE
 toponymique	7	ADJECTIVE
@@ -71868,7 +71887,7 @@ rouquin	7	NOUN,ADJECTIVE
 trainent	7	VERB	trainer
 vexée	7	ADJECTIVE	vexer
 tremblait	7	VERB	trembler
-écœurant	7	NOUN,VERB,ADJECTIVE
+écœurant	7	NOUN,VERB,ADJECTIVE	écœurer
 surprendra	7	VERB	surprendre
 réveillera	7	VERB	réveiller
 épaté	7	VERB,ADJECTIVE	épater
@@ -72413,6 +72432,8 @@ t'entraînes	7	VERB,OTHER	s'entraîner
 t'inviterais	7	VERB,OTHER	s'inviter
 t'offrais	7	VERB,OTHER	s'offrir
 t'opposes	7	VERB,OTHER	s'opposer
+ambiguité	7	NOUN,OTHER
+matcher	7	VERB
 subdélégation	6	NOUN,OTHER
 boukharine	6	PROPER_NOUN
 saqqarah	6	PROPER_NOUN
@@ -78390,7 +78411,7 @@ garderais	6	VERB	garder
 tombons	6	VERB	tomber
 perfs	6	NOUN,OTHER	perf
 assoie	6	VERB	asseoir
-écoeuré	6	VERB
+écoeuré	6	VERB	écoeurer
 organises	6	VERB	organiser
 hésiterai	6	VERB	hésiter
 dégommer	6	VERB
@@ -78929,6 +78950,31 @@ s'étira	6	VERB,OTHER	s'étirer
 s'éveilla	6	VERB,OTHER	s'éveiller
 t'embêtes	6	VERB,OTHER
 t'habillais	6	VERB,OTHER	s'habiller
+afterwork	6	NOUN,OTHER
+athlé	6	NOUN,OTHER
+autotune	6	NOUN,OTHER
+bastons	6	NOUN,VERB,OTHER
+bizness	6	NOUN,OTHER
+choupette	6	NOUN,OTHER
+devops	6	NOUN,OTHER
+dégeu	6	ADJECTIVE
+démago	6	NOUN,ADJECTIVE,OTHER
+fintech	6	NOUN,OTHER
+folichon	6	ADJECTIVE
+futon	6	NOUN,OTHER
+gauler	6	VERB
+japonnais	6	VERB
+lousse	6	NOUN,VERB,ADJECTIVE,OTHER
+matata	6	NOUN,OTHER
+mektoub	6	NOUN,OTHER
+modifs	6	NOUN,OTHER	modif
+moune	6	NOUN,OTHER
+posay	6	ADJECTIVE
+retweet	6	NOUN,VERB,ADJECTIVE,OTHER
+soumissionnaires	6	NOUN,OTHER	soumissionnaire
+uploader	6	VERB
+vibro	6	NOUN,OTHER
+écoeure	6	VERB	écoeurer
 qu	5	NOUN,OTHER
 bgcolor	5	OTHER
 anthroponyme	5	NOUN,OTHER
@@ -80617,7 +80663,7 @@ edizione	5	OTHER
 mimolette	5	NOUN,OTHER
 armee	5	OTHER
 digger	5	OTHER
-censes	5	OTHER
+censes	5	OTHER	censer
 osprey	5	OTHER
 autevielle-saint-martin-bideren	5	PROPER_NOUN
 ACME	5	PROPER_NOUN
@@ -86023,7 +86069,7 @@ pépiniéristes	5	NOUN,ADJECTIVE	pépiniériste
 mouy	5	PROPER_NOUN
 ps-prg	5	OTHER
 geoffroy-guichard	5	OTHER
-rebiffe	5	VERB
+rebiffe	5	VERB	rebiffer
 absorbants	5	NOUN,ADJECTIVE	absorber
 al-mulk	5	PROPER_NOUN
 j-p	5	OTHER
@@ -87059,7 +87105,7 @@ bobards	5	NOUN,OTHER	bobard
 gabegie	5	NOUN,OTHER
 jase	5	VERB	jaser
 interro	5	NOUN,OTHER
-dégoulinant	5	VERB,ADJECTIVE
+dégoulinant	5	VERB,ADJECTIVE	dégouliner
 redressa	5	VERB	redresser
 regarderait	5	VERB	regarder
 mouise	5	NOUN,OTHER
@@ -87166,7 +87212,7 @@ réouvrir	5	VERB
 dévisage	5	VERB	dévisager
 parleras	5	VERB	parler
 impolitesse	5	NOUN,OTHER
-jarretelles	5	NOUN,OTHER
+jarretelles	5	NOUN,OTHER	jarretelle
 emmerdeurs	5	NOUN,OTHER	emmerdeur
 oeuvré	5	VERB	oeuvrer
 balek	5	OTHER
@@ -87195,7 +87241,7 @@ craignos	5	ADJECTIVE
 pavaner	5	VERB
 tignasse	5	NOUN,OTHER
 promenais	5	VERB	promener
-dégouline	5	VERB
+dégouline	5	VERB	dégouliner
 broutilles	5	NOUN,OTHER	broutille
 dressez	5	VERB	dresser
 angoisser	5	VERB
@@ -87219,7 +87265,7 @@ stoppez	5	VERB	stopper
 inintéressante	5	ADJECTIVE	inintéressant
 attrapez	5	VERB	attraper
 trompais	5	VERB	tromper
-démérité	5	VERB
+démérité	5	VERB	démériter
 maudis	5	VERB	maudire
 battais	5	VERB	batter
 tradi	5	NOUN,ADJECTIVE
@@ -88104,6 +88150,101 @@ t'embrasserait	5	VERB,OTHER
 t'entêtes	5	NOUN,OTHER	s'entêter
 t'façon	5	NOUN,OTHER
 t'obstines	5	VERB,OTHER	obstiner
+adorerai	5	VERB	adorer
+anglos	5	NOUN,OTHER	anglo
+antis	5	NOUN,OTHER
+assumerai	5	VERB	assumer
+blagounette	5	NOUN,OTHER
+bouquiner	5	VERB
+bénéf	5	NOUN,OTHER
+carolo	5	NOUN,ADJECTIVE,OTHER
+carto	5	NOUN,OTHER
+cauchemard	5	NOUN,OTHER
+chemtrails	5	NOUN,OTHER
+chialent	5	VERB	chialer
+choupi	5	NOUN,ADJECTIVE,OTHER
+churros	5	NOUN,OTHER
+cocooning	5	NOUN,OTHER
+comico	5	NOUN,OTHER
+contrecoeur	5	OTHER
+crevard	5	NOUN,ADJECTIVE,OTHER
+dorloter	5	VERB
+durif	5	NOUN,OTHER
+dégrisement	5	NOUN,OTHER
+dégueuler	5	VERB
+dégueux	5	ADJECTIVE	dégueu
+déradicalisation	5	NOUN,OTHER
+dévoration	5	NOUN,OTHER
+envolez	5	VERB
+facepalm	5	NOUN,OTHER
+fairplay	5	NOUN,OTHER
+fastoche	5	ADJECTIVE
+flocage	5	NOUN,OTHER
+fringue	5	NOUN,VERB,OTHER
+fréro	5	NOUN,OTHER
+glousser	5	VERB
+hager	5	NOUN,OTHER
+histo	5	NOUN,OTHER
+hoverboard	5	NOUN,OTHER
+imputabilité	5	NOUN,OTHER
+investiguer	5	VERB
+kasher	5	ADJECTIVE
+kikoo	5	NOUN,OTHER
+lapinou	5	NOUN,OTHER
+lolilol	5	OTHER
+lucha	5	VERB
+malgrés	5	PREPOSITION
+marineland	5	NOUN,OTHER
+mentaliste	5	NOUN,ADJECTIVE,OTHER
+metalleux	5	NOUN,ADJECTIVE,OTHER
+microbrasseries	5	NOUN,OTHER	microbrasserie
+minibar	5	NOUN,OTHER
+minimas	5	NOUN,VERB,OTHER
+mordiller	5	VERB
+morflé	5	VERB	morfler
+mouarf	5	OTHER
+médio	5	NOUN,OTHER
+méprends	5	VERB	méprendre
+nauséeux	5	ADJECTIVE
+notif	5	NOUN,OTHER
+oeillères	5	OTHER
+ouija	5	NOUN,OTHER
+papaoutai	5	VERB
+performe	5	VERB	performer
+picolé	5	VERB	picoler
+placo	5	NOUN,OTHER
+plaiz	5	NOUN,OTHER
+plussoie	5	VERB
+pogner	5	VERB
+pogné	5	VERB,ADJECTIVE
+porque	5	NOUN,VERB,OTHER
+prods	5	NOUN,OTHER	prod
+projo	5	NOUN,OTHER
+psst	5	OTHER
+putaclic	5	NOUN,ADJECTIVE,OTHER
+rameuter	5	VERB
+rapidos	5	OTHER
+raquer	5	VERB
+redécorer	5	VERB
+registraire	5	NOUN,OTHER
+reposte	5	VERB	reposter
+revoter	5	VERB
+satanés	5	VERB,ADJECTIVE	satané
+scotchée	5	VERB	scotcher
+scuse	5	OTHER
+talis	5	NOUN,OTHER
+tention	5	OTHER
+testo	5	NOUN,OTHER
+texter	5	VERB
+thalasso	5	NOUN,OTHER
+transexuelle	5	NOUN,ADJECTIVE,OTHER
+transphobes	5	NOUN,ADJECTIVE,OTHER	transphobe
+tripotée	5	NOUN,VERB,OTHER
+twerk	5	NOUN,OTHER
+vapes	5	NOUN,VERB,OTHER	vape
+voiturage	5	NOUN,OTHER
+webdesign	5	NOUN,OTHER
+évaluateur	5	NOUN,OTHER
 artificialisés	4	VERB,ADJECTIVE	artificialiser
 zsc	4	OTHER
 tillandsia	4	NOUN,OTHER
@@ -96194,7 +96335,7 @@ concurrencées	4	VERB	concurrencer
 lugné-poe	4	OTHER
 jonchée	4	NOUN,VERB
 trente-deuxième	4	NOUN,ADJECTIVE
-lacanienne	4	OTHER
+lacanienne	4	OTHER	lacanien
 trabant	4	NOUN,OTHER
 directionnelles	4	ADJECTIVE	directionnel
 ifi	4	OTHER
@@ -97630,7 +97771,7 @@ chauffes	4	NOUN,VERB	chauffer
 patauger	4	VERB
 attendrons	4	VERB	attendre
 plafonnier	4	NOUN,OTHER
-fauté	4	VERB
+fauté	4	VERB	fauter
 peiner	4	VERB
 palpite	4	VERB	palpiter
 outrecuidance	4	NOUN,OTHER
@@ -97653,7 +97794,7 @@ supporteront	4	VERB	supporter
 mentons	4	NOUN,VERB	menton
 intenables	4	ADJECTIVE	intenable
 caressent	4	VERB	caresser
-décoiffe	4	VERB
+décoiffe	4	VERB	décoiffer
 tapoter	4	VERB
 éclairera	4	VERB	éclairer
 macronistes	4	NOUN,ADJECTIVE	macroniste
@@ -97956,7 +98097,7 @@ boirai	4	VERB	boire
 crachez	4	VERB	cracher
 cambrousse	4	NOUN,OTHER
 impressionnable	4	ADJECTIVE
-crevards	4	NOUN,OTHER
+crevards	4	NOUN,OTHER	crevard
 applaudissez	4	VERB	applaudir
 fournissez	4	VERB	fournir
 dégoûtent	4	VERB	dégoûter
@@ -99182,6 +99323,153 @@ s'épuisait	4	VERB,OTHER	s'épuiser
 s'éveillait	4	VERB,OTHER	s'éveiller
 s'évoluer	4	VERB,OTHER
 t'échapperas	4	VERB,OTHER	s'échapper
+accompagnerai	4	VERB	accompagner
+agrafeuse	4	NOUN,OTHER
+aled	4	OTHER
+appro	4	NOUN,OTHER
+archéo	4	NOUN,ADJECTIVE,OTHER
+arrangerai	4	VERB	arranger
+asseoit	4	VERB
+assermentation	4	NOUN,OTHER
+baffer	4	VERB
+bamiléké	4	NOUN,ADJECTIVE,OTHER
+bandy	4	NOUN,OTHER
+bankable	4	ADJECTIVE
+basher	4	VERB
+bibli	4	NOUN,OTHER
+bienêtre	4	NOUN,OTHER
+bierre	4	NOUN,OTHER
+bigre	4	NOUN,OTHER
+bloquage	4	NOUN,OTHER
+bluffée	4	VERB	bluffer
+boote	4	NOUN,VERB,OTHER
+braquo	4	NOUN,OTHER
+bronzette	4	NOUN,OTHER
+broue	4	NOUN,OTHER
+bulgari	4	NOUN,OTHER
+cavet	4	NOUN,OTHER
+chacunes	4	NOUN,OTHER	chacune
+charcuter	4	VERB
+chicos	4	NOUN,ADJECTIVE,OTHER
+chiller	4	NOUN,VERB,OTHER
+chouine	4	NOUN,VERB,OTHER
+clasher	4	VERB
+classieux	4	NOUN,ADJECTIVE,OTHER
+contrefiche	4	NOUN,VERB,OTHER
+copin	4	NOUN,OTHER
+coudonc	4	OTHER
+covoit	4	NOUN,OTHER
+creampie	4	NOUN,OTHER
+cunni	4	NOUN,OTHER
+curation	4	NOUN,OTHER
+darknet	4	NOUN,OTHER
+derche	4	NOUN,OTHER
+diplomation	4	NOUN,OTHER
+disants	4	ADJECTIVE
+dition	4	NOUN,OTHER
+dolbeau	4	NOUN,OTHER
+dorne	4	NOUN,OTHER
+dosse	4	NOUN,OTHER
+douiller	4	VERB
+débarasse	4	VERB	débarasser
+débecte	4	VERB
+décoincer	4	VERB
+décriminalisation	4	NOUN,OTHER
+décrocheurs	4	NOUN,OTHER	décrocheur
+dégoté	4	VERB	dégoter
+dégressivité	4	NOUN,OTHER
+déontologue	4	NOUN,OTHER
+dépote	4	VERB
+déremboursement	4	NOUN,OTHER
+embêtés	4	VERB,ADJECTIVE
+ennuierai	4	VERB	ennuyer
+essayai	4	VERB	essayer
+fablabs	4	NOUN,OTHER	fablab
+fanboys	4	NOUN,OTHER	fanboy
+farfouiller	4	VERB
+fashionistas	4	NOUN,OTHER
+feignasses	4	NOUN,ADJECTIVE,OTHER	feignasse
+figurément	4	OTHER
+finito	4	NOUN,OTHER
+floqué	4	VERB
+foetale	4	OTHER
+fourguer	4	VERB
+friqués	4	ADJECTIVE	friqué
+gaché	4	VERB
+génialissime	4	ADJECTIVE
+houlà	4	OTHER
+instrus	4	NOUN,ADJECTIVE,OTHER	instru
+killa	4	VERB
+konbini	4	NOUN,OTHER
+lalala	4	OTHER
+lourdingue	4	NOUN,ADJECTIVE,OTHER
+mandrier	4	NOUN,OTHER
+marsault	4	NOUN,OTHER
+minimalement	4	OTHER
+mocheté	4	NOUN,OTHER
+modou	4	NOUN,OTHER
+moman	4	NOUN,OTHER
+momento	4	OTHER
+monop	4	NOUN,ADJECTIVE,OTHER
+mozza	4	NOUN,OTHER
+mumuse	4	NOUN,OTHER
+mylord	4	NOUN,OTHER
+méfies	4	VERB
+méfions	4	VERB
+môman	4	NOUN,OTHER
+nominées	4	VERB,ADJECTIVE
+oblast	4	NOUN,OTHER
+orangis	4	VERB
+panpan	4	NOUN,OTHER
+papouilles	4	NOUN,VERB,OTHER
+percutés	4	VERB	percuter
+performé	4	VERB	performer
+phono	4	NOUN,OTHER
+piquetage	4	NOUN,OTHER
+pkoi	4	OTHER
+plop	4	NOUN,OTHER
+pourrave	4	VERB,ADJECTIVE
+préféreriez	4	VERB	préférer
+puterie	4	NOUN,OTHER
+rancoeurs	4	NOUN,OTHER	rancoeur
+repentez	4	VERB
+repro	4	NOUN,OTHER
+resse	4	NOUN,OTHER
+ressourcement	4	NOUN,OTHER
+romanée	4	NOUN,OTHER
+rushs	4	NOUN,OTHER	rush
+réinformation	4	NOUN,OTHER
+répondus	4	VERB	répondre
+schizophrénique	4	NOUN,ADJECTIVE,OTHER
+scotcher	4	VERB
+scotchés	4	VERB	scotcher
+scrapper	4	VERB
+shaykh	4	NOUN,OTHER
+sheva	4	NOUN,OTHER
+showrunner	4	NOUN,OTHER
+smicard	4	NOUN,OTHER
+soucies	4	VERB	soucier
+stormtrooper	4	NOUN,OTHER
+streetwear	4	NOUN,OTHER
+sundae	4	NOUN,OTHER
+sympatoche	4	ADJECTIVE
+tamponneuses	4	NOUN,ADJECTIVE,OTHER
+tarage	4	NOUN,OTHER
+tilter	4	VERB
+transexuel	4	NOUN,ADJECTIVE,OTHER
+tringler	4	VERB
+trippe	4	NOUN,VERB,OTHER
+vapoteurs	4	NOUN,OTHER	vapoteur
+venet	4	NOUN,OTHER
+ventoline	4	NOUN,OTHER
+vidéoprotection	4	NOUN,OTHER
+vérif	4	NOUN,VERB,OTHER
+ylang	4	NOUN,OTHER
+zigouiller	4	VERB
+zouma	4	NOUN,VERB,OTHER
+écarteur	4	NOUN,OTHER
+épiloguer	4	VERB
+évaluateurs	4	NOUN,OTHER	évaluateur
 ogée	3	OTHER
 égyptologique	3	ADJECTIVE
 binominal	3	ADJECTIVE
@@ -102166,7 +102454,7 @@ nobuyuki	3	OTHER
 frampton	3	PROPER_NOUN
 healey	3	PROPER_NOUN
 figgis	3	OTHER
-prescriptive	3	ADJECTIVE
+prescriptive	3	ADJECTIVE	prescriptif
 géniques	3	ADJECTIVE	génique
 stipulées	3	VERB	stipuler
 interrégionales	3	ADJECTIVE	interrégional
@@ -105381,7 +105669,7 @@ décoche	3	VERB	décocher
 ecclésiologie	3	NOUN,OTHER
 khôl	3	NOUN,OTHER
 steeple-chase	3	NOUN,OTHER
-pilotables	3	OTHER
+pilotables	3	OTHER	pilotable
 surestime	3	VERB	surestimer
 pie-ix	3	OTHER
 sbr	3	PROPER_NOUN
@@ -110015,7 +110303,7 @@ SOFICA	3	PROPER_NOUN
 abn	3	OTHER
 sonorisé	3	VERB	sonoriser
 état-membre	3	OTHER
-plastifiants	3	NOUN,ADJECTIVE	plastifiant
+plastifiants	3	NOUN,ADJECTIVE	plastifier
 tanches	3	NOUN,PROPER_NOUN	tanche
 nivel	3	OTHER
 nicaraguayenne	3	NOUN,ADJECTIVE
@@ -111502,7 +111790,7 @@ vizzavona	3	PROPER_NOUN
 arrière-pensées	3	NOUN,OTHER	arrière-pensée
 brocciu	3	NOUN,OTHER
 devînt	3	VERB	devenir
-castagna	3	OTHER
+castagna	3	OTHER	castagner
 tessy-bocage	3	PROPER_NOUN
 jean-éric	3	PROPER_NOUN
 ruchers	3	NOUN,OTHER	rucher
@@ -111714,7 +112002,7 @@ chansonnettes	3	NOUN,OTHER	chansonnette
 besser	3	OTHER
 domont	3	PROPER_NOUN
 saint-martin-boulogne	3	PROPER_NOUN
-intersexes	3	OTHER
+intersexes	3	OTHER	intersexe
 matriarcales	3	ADJECTIVE	matriarcal
 hampson	3	OTHER
 artificialité	3	NOUN,OTHER
@@ -115071,7 +115359,7 @@ prolos	3	NOUN,ADJECTIVE	prolo
 travelo	3	NOUN,OTHER
 ravissants	3	ADJECTIVE	ravir
 loupée	3	VERB	louper
-écœure	3	VERB
+écœure	3	VERB	écœurer
 casserait	3	VERB	casser
 tanguer	3	VERB
 entendions	3	VERB	entendre
@@ -115083,7 +115371,7 @@ hocher	3	VERB
 infame	3	VERB
 abjects	3	NOUN,ADJECTIVE	abject
 entêter	3	VERB
-gouré	3	VERB
+gouré	3	VERB	gourer
 sempiternel	3	NOUN,ADJECTIVE
 vengerai	3	VERB	venger
 insultaient	3	VERB	insulter
@@ -115257,7 +115545,7 @@ ajustez	3	VERB	ajuster
 faufilé	3	VERB	faufiler
 imposons	3	VERB	imposer
 pouffer	3	VERB
-pleurnicheries	3	NOUN,OTHER
+pleurnicheries	3	NOUN,OTHER	pleurnicherie
 repérez	3	VERB	repérer
 hésitons	3	VERB	hésiter
 déculottée	3	NOUN,VERB
@@ -116849,6 +117137,286 @@ s'étiolent	3	VERB,OTHER
 s'évertuait	3	VERB,OTHER
 t'attrapera	3	VERB,OTHER
 t'exploiteront	3	VERB,OTHER
+afrobeat	3	NOUN,OTHER
+agrave	3	VERB
+agrobusiness	3	NOUN,OTHER
+aimai	3	VERB	aimer
+aleph	3	NOUN,OTHER
+alpaguer	3	VERB
+andro	3	NOUN,OTHER
+annif	3	NOUN,OTHER
+apperçu	3	VERB	appercevoir
+arnaquent	3	VERB	arnaquer
+audioguide	3	NOUN,OTHER
+baballe	3	NOUN,OTHER
+babos	3	NOUN,OTHER
+bachi	3	NOUN,OTHER
+baclofène	3	NOUN,OTHER
+badaboum	3	NOUN,OTHER
+balaises	3	NOUN,ADJECTIVE,OTHER	balaise
+balon	3	NOUN,OTHER
+banzai	3	OTHER
+basmati	3	NOUN,OTHER
+bassiner	3	VERB
+beatmaker	3	NOUN,OTHER
+berlinette	3	NOUN,OTHER
+bichonner	3	VERB
+bilou	3	NOUN,OTHER
+bisoux	3	NOUN,OTHER
+biturbo	3	ADJECTIVE
+bogoss	3	NOUN,OTHER
+boostée	3	VERB	booster
+boostés	3	VERB	booster
+booter	3	VERB
+botnet	3	NOUN,OTHER
+botteur	3	NOUN,OTHER
+bouffés	3	VERB	bouffer
+briscard	3	NOUN,OTHER
+brossette	3	NOUN,OTHER
+bruncher	3	VERB
+bugué	3	VERB
+cacharel	3	NOUN,OTHER
+camba	3	VERB
+casquer	3	VERB
+caudalie	3	NOUN,OTHER
+celleux	3	OTHER
+cembre	3	NOUN,OTHER
+chiales	3	VERB	chialer
+chocottes	3	NOUN,VERB,OTHER
+cholo	3	NOUN,OTHER
+choré	3	NOUN,VERB,OTHER
+christianophobie	3	NOUN,OTHER
+clopinettes	3	NOUN,OTHER
+compostables	3	ADJECTIVE	compostable
+compétitionner	3	VERB
+confiscatoire	3	ADJECTIVE
+considérerais	3	VERB	considérer
+consoeur	3	OTHER
+consoeurs	3	NOUN,OTHER	consoeur
+contrefous	3	VERB
+couchsurfing	3	NOUN,OTHER
+cracra	3	NOUN,ADJECTIVE,OTHER
+croqueuse	3	NOUN,OTHER
+cryothérapie	3	NOUN,OTHER
+cryptos	3	NOUN,OTHER	crypto
+cumulable	3	ADJECTIVE
+custos	3	NOUN,OTHER
+dealeurs	3	NOUN,OTHER	dealeur
+denti	3	NOUN,OTHER
+derecho	3	NOUN,OTHER
+deuxio	3	OTHER
+dificile	3	ADJECTIVE
+digicode	3	NOUN,OTHER
+dirlo	3	NOUN,OTHER
+dothraki	3	NOUN,OTHER
+dunker	3	NOUN,VERB,OTHER
+débarassé	3	VERB	débarasser
+décoiffer	3	VERB
+défrise	3	VERB	défriser
+dégueule	3	VERB	dégueuler
+dénichée	3	VERB	dénicher
+dénucléarisation	3	NOUN,OTHER
+déresponsabilisation	3	NOUN,OTHER
+dérouiller	3	VERB
+déstresser	3	VERB
+détraqueurs	3	NOUN,OTHER	détraqueur
+effiloché	3	NOUN,VERB,ADJECTIVE,OTHER
+embêtée	3	VERB,ADJECTIVE
+empanadas	3	NOUN,OTHER
+enquiquiner	3	VERB
+enrhumer	3	VERB
+entérologie	3	NOUN,OTHER
+excellentissime	3	ADJECTIVE
+extrascolaires	3	ADJECTIVE	extrascolaire
+exérèse	3	NOUN,OTHER
+fajitas	3	NOUN,OTHER
+falque	3	NOUN,VERB,OTHER
+fichtrement	3	OTHER
+flashball	3	NOUN,OTHER
+flashmob	3	NOUN,OTHER
+flicaille	3	NOUN,VERB,OTHER
+flyboard	3	NOUN,OTHER
+foodporn	3	NOUN,OTHER
+fotos	3	NOUN,OTHER	foto
+foultitude	3	NOUN,OTHER
+freemium	3	NOUN,OTHER
+gamberger	3	VERB
+gamification	3	NOUN,OTHER
+garonnais	3	NOUN,ADJECTIVE,OTHER
+gigote	3	VERB	gigoter
+gigoter	3	VERB
+globalisée	3	VERB	globaliser
+gores	3	NOUN,OTHER	gore
+gringe	3	ADJECTIVE
+grinta	3	NOUN,OTHER
+gôche	3	NOUN,OTHER
+hardstyle	3	NOUN,OTHER
+hollandisme	3	NOUN,OTHER
+horcruxe	3	NOUN,OTHER
+hyperloop	3	NOUN,OTHER
+hypers	3	NOUN,OTHER	hyper
+hélix	3	NOUN,OTHER
+inspi	3	NOUN,OTHER
+instits	3	NOUN,OTHER	instit
+jamar	3	NOUN,OTHER
+justicia	3	VERB	justicier
+kairos	3	NOUN,OTHER
+kalach	3	NOUN,OTHER
+kamoulox	3	NOUN,OTHER
+kiffant	3	VERB,ADJECTIVE	kiffer
+kizomba	3	NOUN,VERB,OTHER
+laise	3	NOUN,OTHER
+landre	3	NOUN,OTHER
+laparotomie	3	NOUN,OTHER
+laïcisme	3	NOUN,OTHER
+leaké	3	VERB
+litté	3	NOUN,OTHER
+louloute	3	NOUN,OTHER
+macronien	3	NOUN,ADJECTIVE,OTHER
+manips	3	NOUN,OTHER	manip
+marketeurs	3	NOUN,OTHER	marketeur
+masia	3	NOUN,OTHER
+matante	3	NOUN,OTHER
+mateur	3	NOUN,OTHER
+meccano	3	NOUN,OTHER
+mesurettes	3	NOUN,OTHER
+mesureur	3	NOUN,ADJECTIVE,OTHER
+millenials	3	NOUN,OTHER
+millette	3	NOUN,OTHER
+mirin	3	NOUN,OTHER
+mirta	3	NOUN,OTHER
+monnoyes	3	NOUN,OTHER	monnoye
+mononcle	3	NOUN,OTHER
+moonwalk	3	NOUN,OTHER
+moussaka	3	NOUN,OTHER
+médic	3	NOUN,OTHER
+métalleux	3	NOUN,ADJECTIVE,OTHER
+môssieur	3	NOUN,OTHER
+nauséeuse	3	ADJECTIVE	nauséeux
+nettie	3	VERB
+niark	3	OTHER
+niquée	3	VERB	niquer
+niqués	3	VERB	niquer
+notifs	3	NOUN,OTHER	notif
+nénés	3	NOUN,OTHER	néné
+onctuosité	3	NOUN,OTHER
+organiserai	3	VERB	organiser
+outch	3	OTHER
+paillote	3	NOUN,OTHER
+palanquée	3	NOUN,VERB,OTHER
+pancetta	3	NOUN,OTHER
+panna	3	VERB
+papounet	3	NOUN,OTHER
+paritarisme	3	NOUN,OTHER
+patoche	3	NOUN,OTHER
+paumer	3	VERB
+peinturer	3	VERB
+performent	3	VERB	performer
+perme	3	NOUN,OTHER
+piétonnisation	3	NOUN,OTHER
+plastoc	3	NOUN,OTHER
+pneumo	3	NOUN,OTHER
+pointeuse	3	NOUN,OTHER
+politicard	3	NOUN,ADJECTIVE,OTHER
+poque	3	NOUN,VERB,OTHER
+porcinet	3	NOUN,OTHER
+postulation	3	NOUN,OTHER
+pouic	3	NOUN,OTHER
+poupette	3	NOUN,OTHER
+professionalisme	3	NOUN,OTHER
+projeteur	3	NOUN,OTHER
+précommander	3	VERB
+présaison	3	NOUN,OTHER
+pédopornographiques	3	ADJECTIVE	pédopornographique
+quesque	3	OTHER
+quétaine	3	NOUN,ADJECTIVE,OTHER
+ragequit	3	NOUN,VERB,OTHER
+ramette	3	NOUN,OTHER
+rappliquer	3	VERB
+rattrapper	3	VERB
+ravioles	3	NOUN,OTHER
+rebelotte	3	VERB,OTHER
+rebooster	3	VERB
+rebooter	3	VERB
+recta	3	OTHER
+remigration	3	NOUN,OTHER
+reposter	3	VERB
+restaus	3	NOUN,OTHER	restau
+retweeter	3	VERB
+revoyure	3	NOUN,OTHER
+roupiller	3	VERB
+rroms	3	NOUN,ADJECTIVE,OTHER
+réadmission	3	NOUN,OTHER
+réchauffeur	3	NOUN,OTHER
+réexpliquer	3	VERB
+révulse	3	VERB
+salissage	3	NOUN,OTHER
+sanne	3	NOUN,OTHER
+saoûle	3	VERB,ADJECTIVE	saoûl
+saupoudrage	3	NOUN,OTHER
+sauterie	3	NOUN,OTHER
+scoreur	3	NOUN,OTHER
+scusez	3	OTHER
+sectionnés	3	VERB	sectionner
+seder	3	NOUN,OTHER
+sexfriend	3	NOUN,OTHER
+sextos	3	NOUN,OTHER	sexto
+sexualiser	3	VERB
+shitstorm	3	NOUN,OTHER
+shojo	3	NOUN,OTHER
+simplissime	3	ADJECTIVE
+socia	3	VERB
+sociabiliser	3	VERB
+sociofinancement	3	NOUN,OTHER
+souciera	3	VERB	soucier
+soutifs	3	NOUN,OTHER	soutif
+speedrun	3	NOUN,OTHER
+sponso	3	NOUN,OTHER
+spritz	3	NOUN,OTHER
+stormtroopers	3	NOUN,OTHER	stormtrooper
+subrogation	3	NOUN,OTHER
+suppo	3	NOUN,OTHER
+surcote	3	NOUN,VERB,OTHER
+tagliatelles	3	NOUN,OTHER
+tards	3	ADJECTIVE	tard
+tchoupi	3	NOUN,ADJECTIVE,OTHER
+tempura	3	NOUN,OTHER
+tengu	3	NOUN,OTHER
+terro	3	NOUN,OTHER
+tilté	3	VERB	tilter
+tmtc	3	OTHER
+toutim	3	NOUN,OTHER
+transexuels	3	NOUN,ADJECTIVE,OTHER	transexuel
+transmédia	3	NOUN,ADJECTIVE,OTHER
+trattoria	3	NOUN,OTHER
+traçable	3	ADJECTIVE
+trilby	3	NOUN,OTHER
+triper	3	VERB
+trémousser	3	VERB
+turfu	3	NOUN,OTHER
+téloche	3	NOUN,OTHER
+ultralibéralisme	3	NOUN,OTHER
+urbex	3	NOUN,OTHER
+vener	3	VERB,ADJECTIVE
+vicelard	3	NOUN,ADJECTIVE,OTHER
+viendez	3	VERB,OTHER
+viets	3	NOUN,ADJECTIVE,OTHER	viet
+vinyls	3	NOUN,OTHER
+violement	3	NOUN,OTHER
+waifu	3	NOUN,OTHER
+watercooling	3	NOUN,OTHER
+webdesigner	3	NOUN,OTHER
+wurst	3	NOUN,OTHER
+yazidis	3	NOUN,ADJECTIVE,OTHER
+écarteurs	3	NOUN,OTHER	écarteur
+écoeurante	3	ADJECTIVE,OTHER	écoeurer
+écoeurement	3	OTHER
+écoeurer	3	OTHER
+écoeurés	3	VERB	écoeurer
+écœurer	3	VERB
+égoûts	3	NOUN,OTHER	égoût
+épouserai	3	VERB	épouser
+étudierai	3	VERB	étudier
 mathrm	2	OTHER
 drias	2	NOUN,OTHER
 conflue	2	VERB	confluer
@@ -122706,7 +123274,7 @@ genrées	2	ADJECTIVE	genré
 occultent	2	VERB	occulter
 jalalabad	2	PROPER_NOUN
 contre-guérilla	2	OTHER
-baloutches	2	OTHER
+baloutches	2	OTHER	baloutche
 devès	2	OTHER
 sapinières	2	NOUN,OTHER	sapinière
 éditait	2	VERB	éditer
@@ -122818,7 +123386,7 @@ watashi	2	OTHER
 bas-francique	2	OTHER
 wohl	2	OTHER
 jetzt	2	OTHER
-précliniques	2	OTHER
+précliniques	2	OTHER	préclinique
 harri	2	OTHER
 dupaty	2	OTHER
 iad	2	OTHER
@@ -122891,7 +123459,7 @@ allouche	2	OTHER
 masked	2	OTHER
 qatariens	2	NOUN,ADJECTIVE	qatarien
 redistribuée	2	VERB	redistribuer
-multiconfessionnelle	2	OTHER
+multiconfessionnelle	2	OTHER	multiconfessionnel
 codifiant	2	VERB	codifier
 spahi	2	NOUN,OTHER
 masisi	2	OTHER
@@ -124844,7 +125412,7 @@ delord	2	PROPER_NOUN
 epargne	2	OTHER
 pauliniennes	2	NOUN,ADJECTIVE	paulinienne
 bellinger	2	OTHER
-plastifiée	2	OTHER
+plastifiée	2	OTHER	plastifier
 matriciels	2	ADJECTIVE	matriciel
 itératives	2	ADJECTIVE	itératif
 en-ligne	2	ADJECTIVE
@@ -129497,7 +130065,7 @@ currys	2	NOUN,OTHER	curry
 ressortissent	2	VERB	ressortir
 calédoniennes	2	NOUN,ADJECTIVE	calédonienne
 carret	2	NOUN,PROPER_NOUN
-ditions	2	NOUN,OTHER
+ditions	2	NOUN,OTHER	dition
 inconvenante	2	ADJECTIVE	inconvenant
 acousticien	2	NOUN,OTHER
 contestèrent	2	VERB	contester
@@ -131987,7 +132555,7 @@ fioriture	2	NOUN,OTHER
 hennuyers	2	NOUN,ADJECTIVE	hennuyer
 rebellèrent	2	VERB
 bélemnites	2	NOUN,OTHER	bélemnite
-tambourine	2	NOUN,VERB
+tambourine	2	NOUN,VERB	tambouriner
 colifichets	2	NOUN,OTHER	colifichet
 blâmant	2	VERB	blâmer
 bandée	2	NOUN,VERB,ADJECTIVE	bander
@@ -132114,7 +132682,7 @@ bronchodilatateurs	2	NOUN,ADJECTIVE	bronchodilatateur
 fractionnés	2	NOUN,ADJECTIVE	fractionner
 multifonctionnelle	2	ADJECTIVE	multifonctionnel
 éditera	2	VERB	éditer
-sexualisée	2	VERB
+sexualisée	2	VERB	sexualiser
 échangera	2	VERB	échanger
 compagnonnages	2	NOUN,OTHER	compagnonnage
 rober	2	VERB
@@ -132661,7 +133229,7 @@ montre-bracelet	2	NOUN,OTHER
 siffleurs	2	NOUN,ADJECTIVE	siffleur
 butanol	2	NOUN,OTHER
 suralimenté	2	VERB,ADJECTIVE
-plastifiant	2	NOUN,VERB,ADJECTIVE
+plastifiant	2	NOUN,VERB,ADJECTIVE	plastifier
 néo-démocrates	2	NOUN,ADJECTIVE	néo-démocrate
 radjah	2	NOUN,OTHER
 lainage	2	NOUN,OTHER
@@ -133329,7 +133897,7 @@ cloîtrées	2	VERB,ADJECTIVE	cloîtrer
 suicidées	2	VERB	suicider
 discréditées	2	VERB,ADJECTIVE	discréditer
 neuropsychiatrie	2	NOUN,OTHER
-append	2	VERB
+append	2	VERB	appendre
 oratrice	2	NOUN,OTHER
 matés	2	NOUN,VERB	mater
 primait	2	VERB	primer
@@ -138019,6 +138587,1344 @@ t'enseignerai	2	VERB,OTHER
 t'faire	2	NOUN,OTHER
 t'habitueras	2	VERB,OTHER	s'habituer
 t'égares	2	VERB,OTHER	s'égarer
+abassi	2	NOUN,OTHER
+abatage	2	NOUN,OTHER
+abbassi	2	NOUN,OTHER
+aborderai	2	VERB	aborder
+acceptai	2	VERB	accepter
+accoter	2	VERB
+accueillerai	2	VERB	accueillir
+achetai	2	VERB	acheter
+actua	2	VERB
+acuta	2	NOUN,OTHER
+adamantium	2	NOUN,OTHER
+addons	2	VERB
+admettrai	2	VERB	admettre
+adorablement	2	OTHER
+affiler	2	VERB
+afférant	2	VERB
+agger	2	NOUN,OTHER
+agreg	2	NOUN,OTHER
+ahmadis	2	NOUN,ADJECTIVE,OTHER
+aillez	2	VERB
+albacore	2	NOUN,OTHER
+alcolo	2	ADJECTIVE
+alcoologie	2	NOUN,OTHER
+alcoolos	2	NOUN,ADJECTIVE,OTHER	alcoolo
+alprazolam	2	NOUN,OTHER
+ambiancer	2	VERB
+amochée	2	VERB,ADJECTIVE
+amochés	2	VERB,ADJECTIVE
+amoralité	2	NOUN,OTHER
+ampérage	2	NOUN,OTHER
+amuserai	2	VERB	amuser
+amènerai	2	VERB	amener
+ansible	2	NOUN,OTHER
+antara	2	NOUN,OTHER
+anthropo	2	NOUN,OTHER
+anthropologiquement	2	OTHER
+anticernes	2	NOUN,ADJECTIVE,OTHER
+antimafia	2	NOUN,ADJECTIVE,OTHER
+antipasti	2	NOUN,OTHER
+antispam	2	NOUN,ADJECTIVE,OTHER
+antistress	2	NOUN,ADJECTIVE,OTHER
+apartement	2	NOUN,OTHER
+apatridie	2	NOUN,OTHER
+appaise	2	VERB
+appelai	2	VERB	appeler
+appellons	2	VERB	appeller
+appendre	2	VERB
+appercevoir	2	VERB
+apperçoit	2	VERB	appercevoir
+approchai	2	VERB	approcher
+apprécierai	2	VERB	apprécier
+appuierai	2	VERB	appuyer
+aquabike	2	NOUN,OTHER
+araba	2	NOUN,OTHER
+arabité	2	NOUN,OTHER
+archimage	2	NOUN,OTHER
+ariary	2	NOUN,OTHER
+arnaquée	2	VERB	arnaquer
+artémisinine	2	NOUN,OTHER
+arvin	2	NOUN,ADJECTIVE,OTHER
+asseois	2	VERB
+assisterai	2	VERB	assister
+assoce	2	NOUN,OTHER
+associable	2	ADJECTIVE
+assurerai	2	VERB	assurer
+attaquerai	2	VERB	attaquer
+atterrant	2	VERB,ADJECTIVE
+attiéké	2	NOUN,OTHER
+attérir	2	VERB
+audiophiles	2	NOUN,OTHER
+aujourdui	2	OTHER
+austéritaire	2	ADJECTIVE
+autodétruit	2	VERB	autodétruire
+autoflagellation	2	NOUN,OTHER
+autoriserai	2	VERB	autoriser
+autoédition	2	NOUN,OTHER
+autoévaluation	2	NOUN,OTHER
+avertin	2	NOUN,OTHER
+aviserai	2	VERB	aviser
+azizi	2	NOUN,OTHER
+babyphone	2	NOUN,OTHER
+baclé	2	VERB	bacler
+bagagerie	2	NOUN,OTHER
+baila	2	NOUN,OTHER
+baladée	2	VERB	balader
+balloune	2	NOUN,OTHER
+baloutche	2	NOUN,ADJECTIVE,OTHER
+banksters	2	NOUN,OTHER
+barbec	2	NOUN,OTHER
+barbeuc	2	NOUN,OTHER
+barbo	2	NOUN,OTHER
+barcamp	2	NOUN,OTHER
+barettes	2	NOUN,OTHER	barette
+barou	2	NOUN,OTHER
+barraque	2	NOUN,OTHER
+bassiné	2	VERB	bassiner
+bayal	2	NOUN,OTHER
+beatmakers	2	NOUN,OTHER	beatmaker
+beauferie	2	NOUN,OTHER
+beliebers	2	NOUN,OTHER
+bellevilloise	2	NOUN,ADJECTIVE,OTHER
+benner	2	VERB
+bessis	2	NOUN,OTHER
+besta	2	NOUN,OTHER
+bichot	2	NOUN,OTHER
+bides	2	NOUN,VERB,OTHER	bide
+bidonner	2	VERB
+bidouilleurs	2	NOUN,ADJECTIVE,OTHER
+bienfondé	2	NOUN,OTHER
+bienpensance	2	NOUN,OTHER
+bientraitance	2	NOUN,OTHER
+billeterie	2	NOUN,OTHER
+billettique	2	NOUN,ADJECTIVE,OTHER
+billevesées	2	NOUN,OTHER
+biloute	2	NOUN,OTHER
+binarité	2	NOUN,OTHER
+binouze	2	NOUN,OTHER
+biodôme	2	NOUN,OTHER
+biosimilaires	2	NOUN,ADJECTIVE,OTHER
+biosourcés	2	VERB,ADJECTIVE
+bioéconomie	2	NOUN,OTHER
+bismillah	2	NOUN,OTHER
+bissap	2	NOUN,OTHER
+bitcher	2	VERB
+bitumeux	2	ADJECTIVE
+bizarroïde	2	ADJECTIVE
+blablater	2	VERB
+blagounettes	2	NOUN,OTHER	blagounette
+bleuettes	2	NOUN,OTHER
+bloggeur	2	NOUN,OTHER
+bloggeurs	2	NOUN,OTHER	bloggeur
+bloggeuse	2	NOUN,OTHER
+bluets	2	NOUN,OTHER
+boccia	2	NOUN,OTHER
+bochet	2	NOUN,OTHER
+bogard	2	NOUN,OTHER
+bokeh	2	NOUN,OTHER
+bolosse	2	NOUN,VERB,OTHER
+bombonne	2	NOUN,OTHER
+bonniche	2	NOUN,OTHER
+boogaloo	2	NOUN,OTHER
+bootable	2	ADJECTIVE
+bootloader	2	NOUN,OTHER
+botnets	2	NOUN,OTHER	botnet
+bouillard	2	NOUN,OTHER
+boulgour	2	NOUN,OTHER
+bouma	2	VERB
+bourgin	2	NOUN,OTHER
+boutis	2	NOUN,OTHER
+boutisme	2	NOUN,OTHER
+boutte	2	NOUN,OTHER
+bouze	2	NOUN,OTHER
+boîteux	2	NOUN,ADJECTIVE,OTHER
+bradée	2	VERB	brader
+bragard	2	NOUN,ADJECTIVE,OTHER
+branchouille	2	NOUN,VERB,ADJECTIVE,OTHER
+branda	2	VERB
+brandade	2	NOUN,OTHER
+brane	2	NOUN,OTHER
+branque	2	NOUN,VERB,ADJECTIVE,OTHER
+branques	2	NOUN,VERB,ADJECTIVE,OTHER	branque
+branquignoles	2	NOUN,OTHER
+brassin	2	NOUN,OTHER
+bravissimo	2	OTHER
+breau	2	NOUN,OTHER
+brenier	2	NOUN,OTHER
+bretonnerie	2	NOUN,OTHER
+bricard	2	NOUN,OTHER
+bricolo	2	NOUN,OTHER
+briefer	2	VERB
+briefé	2	VERB	briefer
+bruschetta	2	NOUN,OTHER
+budgété	2	VERB
+buret	2	NOUN,OTHER
+burkas	2	NOUN,OTHER	burka
+burqua	2	VERB
+burrata	2	NOUN,OTHER
+busway	2	NOUN,OTHER
+béatement	2	OTHER
+bébelles	2	NOUN,OTHER
+bégueule	2	NOUN,ADJECTIVE,OTHER
+bétadine	2	VERB
+bêtabloquants	2	NOUN,OTHER
+cachère	2	NOUN,ADJECTIVE,OTHER
+caffé	2	NOUN,OTHER
+cafouillé	2	VERB
+cagole	2	NOUN,VERB,OTHER
+calandra	2	VERB
+caleta	2	VERB
+calzone	2	NOUN,OTHER
+camgirl	2	NOUN,OTHER
+canarder	2	VERB
+caner	2	VERB
+cannabidiol	2	NOUN,OTHER
+cannabinoïdes	2	NOUN,ADJECTIVE,OTHER
+caouette	2	NOUN,OTHER
+capela	2	VERB
+capotage	2	NOUN,OTHER
+capuccino	2	NOUN,OTHER
+capéo	2	NOUN,OTHER
+carbonite	2	NOUN,OTHER
+carbu	2	NOUN,OTHER
+carna	2	VERB
+carolin	2	NOUN,ADJECTIVE,OTHER
+carolos	2	NOUN,ADJECTIVE,OTHER	carolo
+carosse	2	NOUN,OTHER
+carottage	2	NOUN,OTHER
+cartagène	2	NOUN,OTHER
+carteron	2	NOUN,OTHER
+castagner	2	VERB
+castine	2	NOUN,ADJECTIVE,OTHER
+casée	2	VERB	caser
+cauchemarder	2	VERB
+cauchemards	2	NOUN,OTHER	cauchemard
+caudines	2	ADJECTIVE
+cazier	2	NOUN,OTHER
+cdlt	2	OTHER
+cennes	2	NOUN,OTHER	cenne
+censer	2	VERB
+centile	2	NOUN,OTHER
+centrique	2	NOUN,ADJECTIVE,OTHER
+chaabi	2	NOUN,OTHER
+chaillé	2	VERB
+chambrage	2	NOUN,OTHER
+chammal	2	NOUN,OTHER
+chane	2	NOUN,OTHER
+changelin	2	NOUN,OTHER
+chanmé	2	ADJECTIVE
+chans	2	NOUN,OTHER	chan
+chapka	2	NOUN,OTHER
+charcutage	2	NOUN,OTHER
+chaudasses	2	NOUN,VERB,ADJECTIVE,OTHER	chaudasse
+chava	2	VERB
+chave	2	VERB
+cheaté	2	VERB
+cheloue	2	ADJECTIVE	chelou
+chevals	2	NOUN,OTHER
+chevaucheur	2	NOUN,OTHER
+chevé	2	VERB
+chialait	2	VERB	chialer
+chialant	2	VERB	chialer
+chibanis	2	NOUN,OTHER
+chicanos	2	NOUN,ADJECTIVE,OTHER
+chiffe	2	NOUN,VERB,OTHER
+chiffonner	2	VERB
+chipotes	2	VERB	chipoter
+chippendales	2	NOUN,OTHER
+chiro	2	NOUN,OTHER
+chita	2	NOUN,OTHER
+chlorpromazine	2	NOUN,OTHER
+chocos	2	NOUN,OTHER	choco
+chopés	2	VERB	choper
+chorba	2	NOUN,OTHER
+chouchoutés	2	VERB	chouchouter
+chouilla	2	VERB
+chouille	2	NOUN,VERB,OTHER
+chouinent	2	VERB	chouiner
+choupinet	2	NOUN,OTHER
+choupinette	2	NOUN,OTHER
+choupinou	2	NOUN,ADJECTIVE,OTHER
+chous	2	NOUN,OTHER
+chromatophores	2	NOUN,ADJECTIVE,OTHER
+chromo	2	NOUN,OTHER
+chtarbé	2	ADJECTIVE
+chèvrerie	2	NOUN,OTHER
+cicadelle	2	NOUN,OTHER
+circuitant	2	VERB	circuiter
+circuité	2	VERB	circuiter
+citra	2	NOUN,OTHER
+clapot	2	NOUN,OTHER
+clashe	2	VERB	clasher
+claustro	2	NOUN,OTHER
+clavet	2	NOUN,OTHER
+cleantech	2	NOUN,ADJECTIVE,OTHER
+cligno	2	NOUN,OTHER
+clima	2	NOUN,OTHER
+clubber	2	NOUN,VERB,OTHER
+clubbers	2	NOUN,OTHER	clubber
+clébards	2	NOUN,OTHER	clébard
+cocci	2	NOUN,OTHER
+cocréation	2	NOUN,OTHER
+codir	2	NOUN,OTHER
+codébiteurs	2	NOUN,OTHER
+codécision	2	NOUN,OTHER
+codéveloppement	2	NOUN,OTHER
+cokéfaction	2	NOUN,OTHER
+combishort	2	NOUN,OTHER
+commodo	2	NOUN,OTHER
+communautarisation	2	NOUN,OTHER
+communiquants	2	ADJECTIVE
+communité	2	NOUN,OTHER
+compartimentage	2	NOUN,OTHER
+compostable	2	ADJECTIVE
+conatus	2	NOUN,OTHER
+concasseur	2	NOUN,ADJECTIVE,OTHER
+concetto	2	NOUN,OTHER
+concon	2	ADJECTIVE
+condi	2	NOUN,OTHER
+conditionnalité	2	NOUN,OTHER
+congel	2	NOUN,OTHER
+congratule	2	VERB	congratuler
+congratuler	2	VERB
+consol	2	NOUN,OTHER
+consonnance	2	NOUN,OTHER
+conspi	2	NOUN,OTHER
+contracteur	2	NOUN,OTHER
+contracteurs	2	NOUN,OTHER	contracteur
+contrepouvoir	2	NOUN,OTHER
+contrib	2	NOUN,OTHER
+convecteur	2	NOUN,OTHER
+convecteurs	2	NOUN,OTHER	convecteur
+convulse	2	VERB	convulser
+convulser	2	VERB
+coparentalité	2	NOUN,OTHER
+copil	2	NOUN,OTHER
+copiner	2	VERB
+copro	2	NOUN,OTHER
+coquillard	2	NOUN,ADJECTIVE,OTHER
+cortico	2	NOUN,OTHER
+costé	2	NOUN,ADJECTIVE,OTHER
+coucougnettes	2	NOUN,OTHER
+couinement	2	NOUN,OTHER
+couinements	2	NOUN,OTHER	couinement
+coulure	2	NOUN,OTHER
+coulures	2	NOUN,OTHER	coulure
+courbaturé	2	VERB,ADJECTIVE
+covoitureurs	2	NOUN,OTHER
+coéducation	2	NOUN,OTHER
+creusage	2	NOUN,OTHER
+criminaliste	2	NOUN,ADJECTIVE,OTHER
+criquette	2	VERB
+criser	2	VERB
+croqueurs	2	NOUN,OTHER
+crosser	2	VERB
+crosseur	2	NOUN,OTHER
+crosseurs	2	NOUN,OTHER	crosseur
+crowdlending	2	NOUN,OTHER
+cryogénisation	2	NOUN,OTHER
+crâner	2	VERB
+crêpage	2	NOUN,OTHER
+cuisto	2	NOUN,OTHER
+cumulables	2	ADJECTIVE	cumulable
+cupro	2	NOUN,OTHER
+cutes	2	VERB
+cyclocross	2	NOUN,OTHER
+cyclophosphamide	2	NOUN,OTHER
+cyclosportive	2	NOUN,ADJECTIVE,OTHER
+cynips	2	NOUN,OTHER
+céderons	2	VERB	céder
+célébrerons	2	VERB	célébrer
+céphalorachidien	2	ADJECTIVE
+cétogène	2	ADJECTIVE
+daille	2	NOUN,VERB,OTHER
+daltons	2	NOUN,OTHER	dalton
+dandiner	2	VERB
+darou	2	NOUN,OTHER
+dashcam	2	NOUN,OTHER
+dateur	2	NOUN,ADJECTIVE,OTHER
+decrescendo	2	NOUN,OTHER
+derechos	2	NOUN,OTHER	derecho
+derri	2	NOUN,OTHER
+dessaignes	2	VERB
+dessouder	2	VERB
+deuzio	2	OTHER
+diabétologie	2	NOUN,OTHER
+diaconie	2	NOUN,OTHER
+diagnostiqueur	2	NOUN,OTHER
+dictat	2	NOUN,OTHER
+dictats	2	NOUN,OTHER	dictat
+didactisme	2	NOUN,OTHER
+digeon	2	NOUN,OTHER
+digestat	2	NOUN,OTHER
+digitaliser	2	VERB
+digitalisé	2	VERB	digitaliser
+dilemne	2	NOUN,OTHER
+dimier	2	ADJECTIVE
+dinguerie	2	NOUN,OTHER
+dircab	2	NOUN,OTHER
+dircom	2	NOUN,OTHER
+disantes	2	ADJECTIVE
+disfonctionnement	2	NOUN,OTHER
+dispensables	2	ADJECTIVE	dispensable
+distingo	2	NOUN,OTHER
+divis	2	NOUN,ADJECTIVE,OTHER
+dixaines	2	NOUN,OTHER
+djemaa	2	NOUN,OTHER
+docétaxel	2	NOUN,OTHER
+dolma	2	NOUN,OTHER
+douillé	2	VERB,ADJECTIVE
+doula	2	NOUN,OTHER
+douzes	2	NOUN,ADJECTIVE,OTHER	douze
+downloader	2	VERB
+dragibus	2	NOUN,OTHER
+dropshipping	2	NOUN,OTHER
+duits	2	NOUN,OTHER	duire
+dumper	2	NOUN,VERB,OTHER
+dunan	2	NOUN,OTHER
+duquet	2	NOUN,OTHER
+dussé	2	VERB
+débilos	2	ADJECTIVE
+débine	2	NOUN,VERB,OTHER
+déblayage	2	NOUN,OTHER
+débord	2	NOUN,OTHER
+décalaminage	2	NOUN,OTHER
+décarcasse	2	VERB
+déclanche	2	VERB	déclancher
+déclancher	2	VERB
+déclanché	2	VERB	déclancher
+décoiffant	2	VERB,ADJECTIVE	décoiffer
+décole	2	VERB
+décolonial	2	NOUN,ADJECTIVE,OTHER
+déconstruite	2	VERB	déconstruire
+découpeur	2	NOUN,OTHER
+décriminaliser	2	VERB
+décrocheur	2	NOUN,OTHER
+dédiaboliser	2	VERB
+déferré	2	VERB
+défiscalisées	2	VERB	défiscaliser
+défraiement	2	NOUN,OTHER
+défrisage	2	NOUN,OTHER
+défriser	2	VERB
+dégagisme	2	NOUN,OTHER
+dégelée	2	NOUN,VERB,OTHER
+dégoulinait	2	VERB	dégouliner
+dégoulinent	2	VERB	dégouliner
+dégouliner	2	VERB
+dégoutté	2	VERB
+dégrisé	2	VERB
+dégueulis	2	NOUN,OTHER
+dégueus	2	ADJECTIVE	dégueu
+délirium	2	NOUN,OTHER
+délégant	2	NOUN,OTHER
+démagos	2	NOUN,ADJECTIVE,OTHER	démago
+démériter	2	VERB
+déneigeuse	2	NOUN,OTHER
+dépatouiller	2	VERB
+dératé	2	NOUN,VERB,ADJECTIVE,OTHER
+dérembourser	2	VERB
+dérouillée	2	NOUN,VERB,OTHER
+dérèglementation	2	NOUN,OTHER
+déréférencement	2	NOUN,OTHER
+désencerclement	2	NOUN,OTHER
+désindexation	2	NOUN,OTHER
+désinflation	2	NOUN,OTHER
+désinscription	2	NOUN,OTHER
+désintermédiation	2	NOUN,OTHER
+déstresse	2	VERB	déstresser
+détaler	2	VERB
+détourage	2	NOUN,OTHER
+détraqueur	2	NOUN,OTHER
+döner	2	NOUN,OTHER
+ecsta	2	NOUN,OTHER
+efendi	2	NOUN,OTHER
+embarassant	2	VERB
+embarassé	2	VERB
+embolisation	2	NOUN,OTHER
+embourbés	2	VERB,ADJECTIVE	embourber
+emboîtage	2	NOUN,OTHER
+embrunais	2	NOUN,ADJECTIVE,OTHER
+emmitouflés	2	VERB,ADJECTIVE
+emporterai	2	VERB	emporter
+emprunterai	2	VERB	emprunter
+empêcherai	2	VERB	empêcher
+encollage	2	NOUN,OTHER
+enfaîte	2	VERB
+enfonçais	2	VERB	enfoncer
+enfonçons	2	VERB	enfoncer
+engourdir	2	VERB
+enquiller	2	VERB
+entournures	2	NOUN,OTHER
+entraînerai	2	VERB	entraîner
+entremet	2	VERB
+entérologue	2	NOUN,OTHER
+entérovirus	2	NOUN,OTHER
+enviro	2	NOUN,OTHER
+envisagerai	2	VERB	envisager
+ergoter	2	VERB
+esbrouffe	2	NOUN,VERB,OTHER
+esgourdes	2	NOUN,VERB,OTHER
+esker	2	NOUN,OTHER
+espérai	2	VERB	espérer
+essentialisation	2	NOUN,OTHER
+estait	2	VERB	ester
+esthétisation	2	NOUN,OTHER
+estis	2	NOUN,OTHER	esti
+estomaquée	2	VERB,ADJECTIVE	estomaqué
+europhobe	2	ADJECTIVE
+europhobes	2	ADJECTIVE	europhobe
+ewondo	2	NOUN,ADJECTIVE,OTHER
+excuserai	2	VERB	excuser
+exigerai	2	VERB	exiger
+exotica	2	NOUN,OTHER
+exprimerai	2	VERB	exprimer
+expérientiel	2	ADJECTIVE
+extracorporelle	2	ADJECTIVE
+extrascolaire	2	ADJECTIVE
+extrasensorielle	2	ADJECTIVE
+fachisme	2	NOUN,OTHER
+fanclub	2	NOUN,OTHER
+fanfics	2	NOUN,OTHER
+fastfood	2	NOUN,OTHER
+faufilée	2	VERB	faufiler
+fauter	2	VERB
+fenua	2	NOUN,OTHER
+festoche	2	NOUN,OTHER
+fibro	2	NOUN,OTHER
+finca	2	NOUN,OTHER
+fixie	2	NOUN,OTHER
+flamboyance	2	NOUN,OTHER
+flavescence	2	NOUN,OTHER
+flexisécurité	2	NOUN,OTHER
+flicka	2	VERB
+flingués	2	VERB	flinguer
+flooder	2	VERB
+floppée	2	NOUN,OTHER
+floqués	2	VERB
+florez	2	VERB
+floutage	2	NOUN,OTHER
+foirée	2	VERB	foirer
+folklo	2	ADJECTIVE
+fooding	2	NOUN,OTHER
+forceur	2	NOUN,OTHER
+fouilli	2	NOUN,OTHER
+fricadelle	2	NOUN,OTHER
+fricote	2	VERB	fricoter
+fricoter	2	VERB
+frics	2	NOUN,OTHER	fric
+frigorifiée	2	VERB,ADJECTIVE	frigorifier
+fringuer	2	VERB
+fringué	2	VERB	fringuer
+friqué	2	VERB,ADJECTIVE
+friquée	2	ADJECTIVE	friqué
+funai	2	VERB
+fuschia	2	NOUN,OTHER
+fuster	2	VERB
+futal	2	NOUN,OTHER
+fédés	2	NOUN,OTHER	fédé
+gaget	2	NOUN,OTHER
+gaijin	2	NOUN,OTHER
+galinette	2	NOUN,OTHER
+galérais	2	VERB	galérer
+galérait	2	VERB	galérer
+gamepad	2	NOUN,OTHER
+gaminerie	2	NOUN,OTHER
+gandin	2	NOUN,ADJECTIVE,OTHER
+garba	2	NOUN,OTHER
+gardy	2	NOUN,OTHER
+garnotte	2	NOUN,VERB,OTHER
+gauffre	2	NOUN,OTHER
+gazoil	2	NOUN,OTHER
+gazou	2	NOUN,OTHER
+geeker	2	VERB
+geekette	2	NOUN,OTHER
+gemelli	2	NOUN,OTHER
+gestantes	2	ADJECTIVE
+giffle	2	NOUN,OTHER
+gigahertz	2	NOUN,OTHER
+gigatonnes	2	NOUN,OTHER
+gigawatts	2	NOUN,OTHER
+glousse	2	NOUN,VERB,OTHER
+goder	2	VERB
+golazo	2	NOUN,OTHER
+goleador	2	NOUN,OTHER
+golgoth	2	NOUN,OTHER
+golri	2	VERB,ADJECTIVE
+gorka	2	NOUN,OTHER
+goudou	2	NOUN,OTHER
+gourer	2	VERB
+gourré	2	VERB
+goyette	2	NOUN,OTHER
+grapiller	2	VERB
+grapin	2	NOUN,OTHER
+grassois	2	NOUN,ADJECTIVE,OTHER
+gresset	2	NOUN,OTHER
+grièche	2	ADJECTIVE
+groleau	2	NOUN,OTHER
+grosbill	2	NOUN,OTHER
+groupage	2	NOUN,OTHER
+grumier	2	NOUN,OTHER
+guajira	2	NOUN,OTHER
+guerrab	2	NOUN,OTHER
+guingois	2	NOUN,OTHER
+gutta	2	NOUN,OTHER
+guérette	2	VERB
+gémeau	2	NOUN,OTHER
+génito	2	NOUN,OTHER
+générez	2	VERB	générer
+gériatre	2	NOUN,OTHER
+habiterai	2	VERB	habiter
+hackerspace	2	NOUN,OTHER
+halfpipe	2	NOUN,OTHER
+hamal	2	NOUN,OTHER
+hamri	2	NOUN,OTHER
+hanafi	2	NOUN,OTHER
+harakiri	2	NOUN,OTHER
+haredim	2	ADJECTIVE
+hatte	2	NOUN,OTHER
+helpdesk	2	NOUN,OTHER
+highline	2	NOUN,OTHER
+hightech	2	ADJECTIVE
+hoho	2	OTHER
+homoparentale	2	ADJECTIVE
+homoparentales	2	ADJECTIVE
+homéo	2	NOUN,OTHER
+houba	2	OTHER
+houhou	2	NOUN,OTHER
+houin	2	NOUN,OTHER
+houlala	2	OTHER
+houra	2	OTHER
+houzeau	2	NOUN,OTHER
+hsiang	2	NOUN,OTHER
+hydrophone	2	NOUN,OTHER
+hydrophones	2	NOUN,OTHER	hydrophone
+hydroxychloroquine	2	NOUN,OTHER
+hypersexualité	2	NOUN,OTHER
+hypra	2	OTHER
+hystéro	2	NOUN,ADJECTIVE,OTHER
+hélicobite	2	NOUN,OTHER
+ictus	2	NOUN,OTHER
+idéation	2	NOUN,OTHER
+iframe	2	NOUN,OTHER
+iftar	2	NOUN,OTHER
+ignorai	2	VERB	ignorer
+immat	2	NOUN,OTHER
+immigrationniste	2	NOUN,ADJECTIVE,OTHER
+immigrationnistes	2	NOUN,ADJECTIVE,OTHER	immigrationniste
+immiscée	2	VERB	s'immiscer
+impensé	2	NOUN,ADJECTIVE,OTHER
+impros	2	NOUN,OTHER	impro
+inclusivité	2	NOUN,OTHER
+inculturation	2	NOUN,OTHER
+indis	2	VERB
+indou	2	NOUN,ADJECTIVE,OTHER
+indous	2	NOUN,ADJECTIVE,OTHER	indou
+infodivertissement	2	NOUN,OTHER
+infolettre	2	NOUN,OTHER
+infonuagique	2	NOUN,ADJECTIVE,OTHER
+informerai	2	VERB	informer
+inquiéterais	2	VERB	inquiéter
+inratable	2	ADJECTIVE
+inscrirai	2	VERB	inscrire
+inshallah	2	OTHER
+insisterai	2	VERB	insister
+inspir	2	NOUN,OTHER
+installai	2	VERB	installer
+installerai	2	VERB	installer
+instrumentum	2	NOUN,OTHER
+insupportablement	2	OTHER
+insécure	2	ADJECTIVE
+interco	2	NOUN,OTHER
+interculturalité	2	NOUN,OTHER
+interdirai	2	VERB	interdire
+internation	2	NOUN,OTHER
+interniste	2	NOUN,OTHER
+interpelée	2	VERB	interpeler
+interpelés	2	VERB	interpeler
+interressante	2	ADJECTIVE	interressant
+intersectionnelle	2	ADJECTIVE
+intersexe	2	NOUN,ADJECTIVE,OTHER
+interviendrai	2	VERB	intervenir
+invisibilisation	2	NOUN,OTHER
+inévitabilité	2	NOUN,OTHER
+isatis	2	NOUN,OTHER
+ischios	2	NOUN,OTHER	ischio
+isekai	2	NOUN,OTHER
+izzat	2	NOUN,OTHER
+jacot	2	NOUN,OTHER
+jacter	2	VERB
+jalonnement	2	NOUN,OTHER
+jarretelle	2	NOUN,OTHER
+jarter	2	VERB
+jetlag	2	NOUN,OTHER
+jetski	2	NOUN,OTHER
+jettez	2	VERB	jetter
+jilbab	2	NOUN,OTHER
+jocko	2	NOUN,OTHER
+joran	2	NOUN,OTHER
+jousselin	2	NOUN,OTHER
+jugeotte	2	NOUN,OTHER
+julep	2	NOUN,OTHER
+juppéiste	2	NOUN,OTHER
+juppéistes	2	NOUN,OTHER	juppéiste
+kafala	2	NOUN,OTHER
+kamba	2	NOUN,ADJECTIVE,OTHER
+kanban	2	NOUN,OTHER
+kasba	2	NOUN,OTHER
+kasha	2	NOUN,OTHER
+katiba	2	NOUN,OTHER
+kawaï	2	ADJECTIVE
+kazoo	2	NOUN,OTHER
+kaïra	2	NOUN,OTHER
+kefta	2	NOUN,OTHER
+kenavo	2	OTHER
+khazars	2	NOUN,ADJECTIVE,OTHER
+kheys	2	NOUN,OTHER
+kiffais	2	VERB	kiffer
+kikoolol	2	NOUN,OTHER
+kitai	2	VERB
+kitchenette	2	NOUN,OTHER
+kitsuné	2	NOUN,OTHER
+knacki	2	NOUN,OTHER
+koudou	2	NOUN,OTHER
+kouffars	2	NOUN,OTHER	kouffar
+kouri	2	NOUN,OTHER
+kraal	2	NOUN,OTHER
+krokodil	2	NOUN,OTHER
+kryptonien	2	ADJECTIVE
+kuduro	2	NOUN,OTHER
+kumite	2	NOUN,OTHER
+kwassa	2	NOUN,OTHER
+lacanien	2	NOUN,ADJECTIVE,OTHER
+lambi	2	NOUN,OTHER
+lamellé	2	VERB,ADJECTIVE
+lampée	2	NOUN,VERB,OTHER
+laparoscopie	2	NOUN,OTHER
+lapinous	2	NOUN,OTHER	lapinou
+lappe	2	VERB
+larga	2	NOUN,OTHER
+larmichette	2	NOUN,OTHER
+larmoiement	2	NOUN,OTHER
+larmée	2	VERB,ADJECTIVE
+lassi	2	NOUN,OTHER
+laçage	2	NOUN,OTHER
+laïcards	2	NOUN,ADJECTIVE,OTHER
+lectura	2	VERB
+lesbo	2	NOUN,ADJECTIVE,OTHER
+lesbophobie	2	NOUN,OTHER
+levade	2	NOUN,OTHER
+lexis	2	NOUN,OTHER
+libristes	2	NOUN,ADJECTIVE,OTHER
+lichette	2	NOUN,OTHER
+licéité	2	NOUN,OTHER
+lienne	2	NOUN,OTHER
+limoncello	2	NOUN,OTHER
+lindor	2	NOUN,OTHER
+linguine	2	NOUN,OTHER
+liquette	2	NOUN,OTHER
+liser	2	VERB
+listrac	2	NOUN,OTHER
+lites	2	VERB
+lolcats	2	NOUN,OTHER
+loots	2	NOUN,OTHER	loot
+louloutes	2	NOUN,OTHER	louloute
+lourdingues	2	NOUN,ADJECTIVE,OTHER	lourdingue
+lubrifiée	2	VERB	lubrifier
+lungo	2	NOUN,OTHER
+lusitanos	2	NOUN,OTHER
+luter	2	VERB
+lâcheur	2	NOUN,OTHER
+lénifiant	2	VERB,ADJECTIVE
+macarel	2	NOUN,OTHER
+maclure	2	NOUN,OTHER
+macoutes	2	NOUN,ADJECTIVE,OTHER
+macronienne	2	NOUN,ADJECTIVE,OTHER
+madelinots	2	NOUN,ADJECTIVE,OTHER
+maffieux	2	NOUN,ADJECTIVE,OTHER
+mafiosa	2	NOUN,OTHER
+makossa	2	NOUN,OTHER
+malaisante	2	ADJECTIVE	malaisant
+mamoune	2	NOUN,OTHER
+mamour	2	NOUN,OTHER
+managés	2	VERB	manager
+manolas	2	NOUN,OTHER
+manseng	2	NOUN,OTHER
+manucurés	2	VERB,ADJECTIVE	manucuré
+manzana	2	NOUN,OTHER
+maraud	2	NOUN,OTHER
+marcato	2	OTHER
+mariachis	2	NOUN,OTHER
+mariolle	2	NOUN,ADJECTIVE,OTHER
+marketeur	2	NOUN,OTHER
+maroco	2	NOUN,OTHER
+marrone	2	VERB
+marrés	2	VERB	marrer
+masseria	2	NOUN,OTHER
+massothérapeute	2	NOUN,OTHER
+massothérapie	2	NOUN,OTHER
+masturbatoire	2	ADJECTIVE
+maternage	2	NOUN,OTHER
+mercii	2	OTHER
+merki	2	OTHER
+merluche	2	NOUN,OTHER
+microfibre	2	NOUN,OTHER
+microfibres	2	NOUN,OTHER	microfibre
+microfiches	2	NOUN,VERB,OTHER	microfiche
+microonde	2	NOUN,VERB,OTHER
+microondes	2	NOUN,VERB,OTHER	microonde
+midazolam	2	NOUN,OTHER
+mijaurée	2	NOUN,OTHER
+militaria	2	NOUN,OTHER
+minouche	2	VERB
+minéralité	2	NOUN,OTHER
+miscellanées	2	NOUN,OTHER
+mitigeur	2	NOUN,OTHER
+mitoyenneté	2	NOUN,OTHER
+mitsva	2	NOUN,OTHER
+mnésique	2	ADJECTIVE
+mnésiques	2	ADJECTIVE	mnésique
+mobinautes	2	NOUN,OTHER
+modder	2	VERB
+modeuse	2	NOUN,ADJECTIVE,OTHER
+modeuses	2	NOUN,ADJECTIVE,OTHER	modeuse
+monneron	2	NOUN,OTHER
+monstration	2	NOUN,OTHER
+morasse	2	NOUN,OTHER
+mordeur	2	NOUN,ADJECTIVE,OTHER
+moulte	2	NOUN,ADJECTIVE,OTHER
+moults	2	NOUN,ADJECTIVE,OTHER	moult
+moumoune	2	NOUN,ADJECTIVE,OTHER
+mouri	2	ADJECTIVE
+mouride	2	NOUN,ADJECTIVE,OTHER
+mourides	2	NOUN,ADJECTIVE,OTHER	mouride
+mouru	2	VERB
+mouscronnois	2	NOUN,ADJECTIVE,OTHER
+mouve	2	VERB
+muchas	2	VERB
+muche	2	NOUN,VERB,OTHER
+multiconfessionnel	2	ADJECTIVE
+multirisque	2	ADJECTIVE
+multis	2	NOUN,OTHER	multi
+multiservices	2	ADJECTIVE
+murge	2	NOUN,VERB,OTHER
+mécha	2	VERB
+médicine	2	VERB
+méfierais	2	VERB
+méprenne	2	VERB	méprendre
+mérule	2	NOUN,VERB,OTHER
+mésothéliome	2	NOUN,OTHER
+métallerie	2	NOUN,OTHER
+métas	2	NOUN,ADJECTIVE,OTHER	méta
+méthodo	2	NOUN,OTHER
+méthylphénidate	2	NOUN,OTHER
+mölkky	2	NOUN,OTHER
+nanon	2	NOUN,OTHER
+nazillon	2	NOUN,ADJECTIVE,OTHER
+nazillons	2	NOUN,ADJECTIVE,OTHER	nazillon
+negroni	2	NOUN,OTHER
+netbook	2	NOUN,OTHER
+neurofeedback	2	NOUN,OTHER
+neuropsychologique	2	ADJECTIVE
+niaisage	2	NOUN,OTHER
+niaque	2	NOUN,VERB,OTHER
+nisan	2	NOUN,OTHER
+nissart	2	NOUN,ADJECTIVE,OTHER
+noname	2	ADJECTIVE
+nonon	2	NOUN,OTHER
+notionnel	2	NOUN,ADJECTIVE,OTHER
+notionnels	2	NOUN,ADJECTIVE,OTHER	notionnel
+novillo	2	NOUN,OTHER
+nullard	2	NOUN,ADJECTIVE,OTHER
+nullissime	2	ADJECTIVE
+nécro	2	NOUN,OTHER
+négativisme	2	NOUN,OTHER
+négawatt	2	NOUN,OTHER
+néocons	2	NOUN,ADJECTIVE,OTHER
+observai	2	VERB	observer
+obstinez	2	VERB
+obstrués	2	VERB,ADJECTIVE	obstruer
+obéirai	2	VERB	obéir
+occurences	2	NOUN,OTHER	occurence
+oeils	2	OTHER
+oenologue	2	OTHER
+oenotourisme	2	OTHER
+oeuvrons	2	VERB,OTHER	oeuvrer
+olivera	2	VERB	oliver
+omertà	2	NOUN,OTHER
+omnicanal	2	NOUN,ADJECTIVE,OTHER
+onder	2	VERB
+optométriste	2	NOUN,OTHER
+optométristes	2	NOUN,OTHER	optométriste
+orien	2	NOUN,ADJECTIVE,OTHER
+oriens	2	NOUN,ADJECTIVE,OTHER	orien
+ossement	2	NOUN,OTHER
+padrone	2	NOUN,OTHER
+pageau	2	NOUN,OTHER
+pageot	2	NOUN,OTHER
+paiment	2	NOUN,OTHER
+palisson	2	NOUN,OTHER
+palucher	2	VERB
+pancanadien	2	ADJECTIVE
+pancanadienne	2	ADJECTIVE	pancanadien
+panta	2	VERB
+panéliste	2	NOUN,OTHER
+panélistes	2	NOUN,OTHER	panéliste
+paparazzo	2	NOUN,OTHER
+papattes	2	NOUN,OTHER
+papotage	2	NOUN,OTHER
+paquito	2	NOUN,OTHER
+parasitage	2	NOUN,OTHER
+pardonneur	2	NOUN,ADJECTIVE,OTHER
+parebrise	2	NOUN,OTHER
+paritairement	2	OTHER
+parlotte	2	NOUN,VERB,OTHER
+parsa	2	VERB
+partement	2	NOUN,OTHER
+passepoil	2	NOUN,OTHER
+patapon	2	OTHER
+patcher	2	VERB
+patché	2	VERB	patcher
+paupiettes	2	NOUN,OTHER
+pelos	2	NOUN,OTHER	pelo
+pentures	2	NOUN,OTHER
+pernette	2	NOUN,OTHER
+perpette	2	NOUN,OTHER
+phablette	2	NOUN,OTHER
+phasage	2	NOUN,OTHER
+photocall	2	NOUN,OTHER
+photoshoppé	2	VERB
+piailler	2	VERB
+pianoter	2	VERB
+picolent	2	VERB	picoler
+picto	2	NOUN,OTHER
+pierrotin	2	NOUN,ADJECTIVE,OTHER
+pieuter	2	VERB
+piffrer	2	VERB
+pikmin	2	NOUN,OTHER
+pilotable	2	ADJECTIVE
+pinchas	2	VERB
+pinton	2	NOUN,OTHER
+pionce	2	VERB	pioncer
+pistonner	2	VERB
+pixelisé	2	VERB,ADJECTIVE
+pizzaïolo	2	NOUN,OTHER
+planquez	2	VERB	planquer
+plastie	2	NOUN,OTHER
+plastifier	2	VERB
+platebandes	2	NOUN,OTHER
+pleurnicherie	2	NOUN,OTHER
+plexi	2	NOUN,OTHER
+plogue	2	NOUN,VERB,OTHER
+ploum	2	NOUN,OTHER
+pneux	2	NOUN,OTHER
+pognée	2	VERB	pogner
+pognés	2	VERB,ADJECTIVE	pogner
+poigné	2	VERB
+poilade	2	NOUN,OTHER
+poilant	2	VERB,ADJECTIVE
+poivrots	2	NOUN,OTHER	poivrot
+polochon	2	NOUN,OTHER
+popstar	2	NOUN,OTHER
+populasse	2	VERB
+postdoctorale	2	ADJECTIVE
+postélectorale	2	ADJECTIVE
+potain	2	NOUN,OTHER
+potelets	2	NOUN,OTHER
+pouponner	2	VERB
+prana	2	NOUN,OTHER
+prescriptif	2	ADJECTIVE
+presseur	2	NOUN,ADJECTIVE,OTHER
+preums	2	NOUN,OTHER
+problématisation	2	NOUN,OTHER
+processionnaires	2	NOUN,ADJECTIVE,OTHER
+proco	2	NOUN,OTHER
+prostitutionnel	2	ADJECTIVE
+proustien	2	ADJECTIVE
+proustienne	2	ADJECTIVE	proustien
+provisionnement	2	NOUN,OTHER
+préclinique	2	ADJECTIVE
+préco	2	NOUN,VERB,OTHER
+précognition	2	NOUN,OTHER
+précommandé	2	VERB	précommander
+préenregistrés	2	VERB
+préférerez	2	VERB	préférer
+préférerions	2	VERB	préférer
+prérentrée	2	NOUN,OTHER
+préélectoral	2	ADJECTIVE
+psoas	2	NOUN,OTHER
+psychoter	2	VERB
+psychoéducation	2	NOUN,OTHER
+publiciser	2	VERB
+publireportage	2	NOUN,OTHER
+pulaar	2	NOUN,ADJECTIVE,OTHER
+pécore	2	NOUN,OTHER
+pédago	2	NOUN,OTHER
+pédigrée	2	NOUN,OTHER
+pédopornographique	2	ADJECTIVE
+pélos	2	NOUN,OTHER	pélo
+pépette	2	NOUN,OTHER
+pépettes	2	NOUN,OTHER	pépette
+péquenots	2	NOUN,ADJECTIVE,OTHER
+périmer	2	VERB
+pérot	2	NOUN,OTHER
+pétromonarchies	2	NOUN,OTHER
+pétéchies	2	NOUN,OTHER
+pétées	2	NOUN,VERB,ADJECTIVE,OTHER	péter
+quartanier	2	NOUN,OTHER
+quentinois	2	NOUN,ADJECTIVE,OTHER
+questionnable	2	ADJECTIVE
+quette	2	NOUN,VERB,OTHER
+raah	2	OTHER
+ramadhan	2	NOUN,OTHER
+ramazan	2	NOUN,OTHER
+ramens	2	NOUN,OTHER	ramen
+rameuté	2	VERB	rameuter
+rançais	2	NOUN,VERB,OTHER
+rapiécer	2	VERB
+raplapla	2	ADJECTIVE
+rappliquent	2	VERB	rappliquer
+ratatiner	2	VERB
+ratatiné	2	VERB,ADJECTIVE
+rationnaliser	2	VERB
+rattrapable	2	ADJECTIVE
+raval	2	NOUN,OTHER
+razon	2	NOUN,OTHER
+rebiffer	2	VERB
+rebranche	2	VERB	rebrancher
+rebranché	2	VERB	rebrancher
+recalage	2	NOUN,OTHER
+recalibrer	2	VERB
+rechausser	2	VERB
+recherchiste	2	NOUN,OTHER
+recontre	2	VERB	recontrer
+recontrer	2	VERB
+reconventionnelle	2	ADJECTIVE
+recos	2	NOUN,OTHER	reco
+recyclerie	2	NOUN,OTHER
+redescente	2	NOUN,OTHER
+redevabilité	2	NOUN,OTHER
+redif	2	NOUN,OTHER
+redécoré	2	VERB	redécorer
+refilée	2	VERB	refiler
+refonctionne	2	VERB
+refoutre	2	VERB
+regardable	2	ADJECTIVE
+rejouabilité	2	NOUN,OTHER
+relevable	2	ADJECTIVE
+religionnaires	2	NOUN,OTHER
+relookée	2	VERB	relooker
+remanger	2	VERB
+rempotage	2	NOUN,OTHER
+renfermement	2	NOUN,OTHER
+reposté	2	VERB	reposter
+repré	2	NOUN,OTHER
+repréciser	2	VERB
+représaille	2	NOUN,VERB,OTHER
+ressourcerie	2	NOUN,OTHER
+restylé	2	VERB
+resucée	2	NOUN,VERB,ADJECTIVE,OTHER
+retapée	2	VERB	retaper
+retargeting	2	NOUN,OTHER
+retex	2	NOUN,OTHER
+retourneur	2	NOUN,OTHER
+retracement	2	NOUN,OTHER
+reubeu	2	NOUN,OTHER
+revalidation	2	NOUN,OTHER
+revirer	2	VERB
+rhinois	2	NOUN,ADJECTIVE,OTHER
+riblon	2	NOUN,OTHER
+richou	2	NOUN,OTHER
+ringuette	2	NOUN,OTHER
+risperdal	2	NOUN,OTHER
+rogatien	2	NOUN,ADJECTIVE,OTHER
+rombière	2	NOUN,OTHER
+romulien	2	ADJECTIVE
+romuliens	2	ADJECTIVE	romulien
+rondon	2	NOUN,OTHER
+rooibos	2	NOUN,OTHER
+rooter	2	NOUN,VERB,OTHER
+rossinante	2	NOUN,OTHER
+rouchon	2	NOUN,ADJECTIVE,OTHER
+roumi	2	NOUN,ADJECTIVE,OTHER
+roupille	2	NOUN,VERB,OTHER
+rouspéter	2	VERB
+routourne	2	NOUN,OTHER
+royne	2	NOUN,OTHER
+rugbystique	2	ADJECTIVE
+ryokan	2	NOUN,OTHER
+réchauffeurs	2	NOUN,OTHER	réchauffeur
+récrée	2	VERB	récréer
+réducs	2	NOUN,OTHER	réduc
+réenchanter	2	VERB
+réexplique	2	VERB	réexpliquer
+régalade	2	NOUN,OTHER
+réglette	2	NOUN,OTHER
+régleur	2	NOUN,OTHER
+régul	2	NOUN,ADJECTIVE,OTHER
+réinfection	2	NOUN,OTHER
+réingénierie	2	NOUN,OTHER
+réméré	2	NOUN,VERB,OTHER
+réouverte	2	VERB	réouvrir
+réseauter	2	VERB
+réservataire	2	NOUN,ADJECTIVE,OTHER
+réservataires	2	NOUN,ADJECTIVE,OTHER	réservataire
+réveillonner	2	VERB
+révocabilité	2	NOUN,OTHER
+rééquipement	2	NOUN,OTHER
+sadomaso	2	NOUN,ADJECTIVE,OTHER
+salak	2	NOUN,OTHER
+salarier	2	VERB
+sanctuarisation	2	NOUN,OTHER
+sangiovese	2	NOUN,OTHER
+saoudi	2	ADJECTIVE
+saoûl	2	ADJECTIVE
+sapien	2	NOUN,ADJECTIVE,OTHER
+saquet	2	NOUN,OTHER
+sardoche	2	NOUN,OTHER
+satori	2	NOUN,OTHER
+sauton	2	NOUN,OTHER
+sayan	2	NOUN,OTHER
+sayyed	2	NOUN,OTHER
+scarificateur	2	NOUN,ADJECTIVE,OTHER
+scato	2	ADJECTIVE
+schade	2	VERB
+schlag	2	NOUN,OTHER
+scirocco	2	NOUN,OTHER
+scripté	2	VERB
+scroller	2	VERB
+scénaristiquement	2	OTHER
+sectionnées	2	VERB	sectionner
+semel	2	OTHER
+septs	2	NOUN,OTHER	sept
+sertão	2	NOUN,OTHER
+sexage	2	NOUN,OTHER
+sexshop	2	NOUN,OTHER
+sexta	2	VERB
+sexte	2	NOUN,VERB,OTHER
+señorita	2	NOUN,OTHER
+shama	2	NOUN,OTHER
+sheitan	2	NOUN,OTHER
+shoegaze	2	NOUN,OTHER
+shooteur	2	NOUN,OTHER
+shôjo	2	NOUN,OTHER
+signaleur	2	NOUN,OTHER
+signaleurs	2	NOUN,OTHER	signaleur
+significativité	2	NOUN,OTHER
+silat	2	NOUN,OTHER
+sildénafil	2	NOUN,OTHER
+silico	2	OTHER
+siouplait	2	OTHER
+sirat	2	NOUN,OTHER
+sista	2	NOUN,OTHER
+skiathlon	2	NOUN,OTHER
+skicross	2	NOUN,OTHER
+slameur	2	NOUN,OTHER
+slibard	2	NOUN,OTHER
+slims	2	NOUN,OTHER	slim
+snapback	2	NOUN,OTHER
+snowboardcross	2	NOUN,OTHER
+sociodémographiques	2	ADJECTIVE
+socié	2	VERB
+solages	2	NOUN,OTHER
+solier	2	NOUN,OTHER
+solut	2	VERB	soudre
+soucions	2	VERB	soucier
+soudoyés	2	VERB	soudoyer
+soufferts	2	VERB	souffrir
+soussou	2	NOUN,OTHER
+souviennes	2	VERB
+soûlée	2	VERB	soûler
+spamme	2	VERB	spammer
+spammé	2	VERB	spammer
+specie	2	NOUN,OTHER
+speculoos	2	NOUN,OTHER
+speeder	2	VERB
+spliff	2	NOUN,OTHER
+spéculos	2	NOUN,OTHER
+squamish	2	NOUN,OTHER
+stadier	2	NOUN,ADJECTIVE,OTHER
+stadiers	2	NOUN,ADJECTIVE,OTHER	stadier
+stadistes	2	ADJECTIVE
+steuplé	2	OTHER
+stratégiste	2	NOUN,OTHER
+suggérerais	2	VERB	suggérer
+sulfateuse	2	NOUN,OTHER
+suomi	2	NOUN,OTHER
+superchargeurs	2	NOUN,OTHER
+suprema	2	NOUN,OTHER
+suprématisme	2	NOUN,OTHER
+suprématiste	2	NOUN,ADJECTIVE,OTHER
+suprématistes	2	NOUN,ADJECTIVE,OTHER	suprématiste
+surbooké	2	VERB,ADJECTIVE
+surbrillance	2	NOUN,OTHER
+surclassement	2	NOUN,OTHER
+suren	2	NOUN,OTHER
+surfacturé	2	VERB
+surjouer	2	VERB
+surlignage	2	NOUN,OTHER
+surperformance	2	NOUN,OTHER
+surpuissance	2	NOUN,OTHER
+surqualifié	2	VERB,ADJECTIVE
+survalorisation	2	NOUN,OTHER
+survendu	2	VERB
+survitaminé	2	VERB,ADJECTIVE
+susurrer	2	VERB
+syphon	2	NOUN,OTHER
+sysadmin	2	NOUN,OTHER
+sécure	2	ADJECTIVE
+sécurit	2	NOUN,OTHER
+sémitisme	2	NOUN,OTHER
+tabaski	2	NOUN,OTHER
+tahini	2	NOUN,OTHER
+taiko	2	NOUN,OTHER
+taillage	2	NOUN,OTHER
+talens	2	NOUN,OTHER
+talibés	2	NOUN,ADJECTIVE,OTHER
+tamari	2	NOUN,OTHER
+tambouriner	2	VERB
+tanuki	2	NOUN,OTHER
+tapiner	2	VERB
+tauler	2	VERB
+tcherkesses	2	NOUN,ADJECTIVE,OTHER
+tchip	2	NOUN,OTHER
+tchouang	2	NOUN,ADJECTIVE,OTHER
+teambuilding	2	NOUN,OTHER
+technocentre	2	NOUN,OTHER
+tecktonik	2	NOUN,OTHER
+teeshirt	2	NOUN,OTHER
+teille	2	NOUN,VERB,OTHER
+tempranillo	2	NOUN,OTHER
+tendeur	2	NOUN,OTHER
+tendeurs	2	NOUN,OTHER	tendeur
+teranga	2	NOUN,OTHER
+tercio	2	NOUN,OTHER
+thala	2	NOUN,ADJECTIVE,OTHER
+thoracotomie	2	NOUN,OTHER
+thouarsais	2	NOUN,ADJECTIVE,OTHER
+tiquet	2	NOUN,OTHER
+tokyoïte	2	NOUN,ADJECTIVE,OTHER
+tolérerai	2	VERB	tolérer
+tolérerons	2	VERB	tolérer
+tomie	2	NOUN,OTHER
+tonfa	2	NOUN,OTHER
+tongo	2	NOUN,OTHER
+topissime	2	ADJECTIVE
+torchée	2	NOUN,VERB,OTHER
+torchés	2	VERB	torcher
+toucas	2	NOUN,OTHER
+tounsi	2	ADJECTIVE
+touraille	2	NOUN,VERB,OTHER
+tourista	2	NOUN,OTHER
+tournedos	2	NOUN,OTHER
+tournemain	2	NOUN,OTHER
+tourrette	2	NOUN,OTHER
+trabendo	2	NOUN,OTHER
+traditionnaliste	2	NOUN,ADJECTIVE,OTHER
+traditionnalistes	2	NOUN,ADJECTIVE,OTHER	traditionnaliste
+trasher	2	VERB
+traçables	2	ADJECTIVE	traçable
+tribuna	2	VERB
+tricard	2	NOUN,VERB,ADJECTIVE,OTHER
+triclosan	2	NOUN,OTHER
+trifouiller	2	VERB
+trigone	2	NOUN,ADJECTIVE,OTHER
+trimballent	2	VERB	trimballer
+trimballé	2	VERB	trimballer
+tripatouiller	2	VERB
+tripotage	2	NOUN,OTHER
+trippes	2	NOUN,VERB,OTHER	tripper
+trottiner	2	VERB
+troufions	2	NOUN,OTHER	troufion
+trouillet	2	NOUN,OTHER
+trova	2	NOUN,OTHER
+tryhard	2	VERB
+turbinage	2	NOUN,OTHER
+turpe	2	ADJECTIVE
+tweener	2	NOUN,OTHER
+tweetée	2	VERB	tweeter
+twerker	2	VERB
+tzatziki	2	NOUN,OTHER
+téléassistance	2	NOUN,OTHER
+télésérie	2	NOUN,OTHER
+tétard	2	NOUN,OTHER
+ultrabook	2	NOUN,OTHER
+ultradroite	2	NOUN,OTHER
+ultralibéral	2	NOUN,ADJECTIVE,OTHER
+ultralibérale	2	ADJECTIVE	ultralibéral
+ultrarapide	2	ADJECTIVE
+ultraviolence	2	NOUN,OTHER
+ulémas	2	NOUN,OTHER
+unilinguisme	2	NOUN,OTHER
+upcycling	2	NOUN,OTHER
+upgrader	2	NOUN,VERB,OTHER
+uploadé	2	VERB	uploader
+vales	2	VERB
+vallsistes	2	NOUN,OTHER
+vampiriser	2	VERB
+vancomycine	2	NOUN,OTHER
+vaper	2	VERB
+vaporisée	2	VERB	vaporiser
+varietur	2	OTHER
+ventirad	2	NOUN,OTHER
+verdière	2	NOUN,OTHER
+verdot	2	NOUN,OTHER
+vernois	2	NOUN,ADJECTIVE,OTHER
+verviétois	2	NOUN,ADJECTIVE,OTHER
+vigilent	2	VERB
+villeurbannais	2	NOUN,ADJECTIVE,OTHER
+vitivinicole	2	ADJECTIVE
+vodou	2	NOUN,ADJECTIVE,OTHER
+voilement	2	NOUN,OTHER
+vomie	2	VERB	vomir
+vrmt	2	OTHER
+véner	2	ADJECTIVE
+vérolé	2	NOUN,VERB,ADJECTIVE,OTHER
+vététiste	2	NOUN,ADJECTIVE,OTHER
+vététistes	2	NOUN,ADJECTIVE,OTHER	vététiste
+walkies	2	NOUN,OTHER	walkie
+webdiffusion	2	NOUN,OTHER
+webséries	2	NOUN,OTHER	websérie
+wenge	2	NOUN,OTHER
+wingsuit	2	NOUN,OTHER
+xième	2	NOUN,ADJECTIVE,OTHER
+yanomami	2	NOUN,ADJECTIVE,OTHER
+yatch	2	NOUN,OTHER
+yokai	2	NOUN,OTHER
+zaatar	2	NOUN,OTHER
+zieute	2	VERB	zieuter
+zieuter	2	VERB
+zigoto	2	NOUN,OTHER
+zigotos	2	NOUN,OTHER	zigoto
+zigounette	2	NOUN,OTHER
+zique	2	NOUN,OTHER
+zouglou	2	NOUN,OTHER
+zénitude	2	NOUN,OTHER
+âgisme	2	NOUN,OTHER
+échangerai	2	VERB	échanger
+écoeurée	2	VERB	écoeurer
+éconduite	2	NOUN,VERB,OTHER
+éconduits	2	VERB	éconduire
+écoutable	2	ADJECTIVE
+écumeurs	2	NOUN,OTHER	écumeur
+éditorialisation	2	NOUN,OTHER
+éducationnel	2	ADJECTIVE
+égosiller	2	VERB
+égoût	2	NOUN,OTHER
+égrenage	2	NOUN,OTHER
+élanceront	2	VERB	élancer
+électros	2	NOUN,OTHER	électro
+émoustillée	2	VERB	émoustiller
+énormissime	2	ADJECTIVE
+épargnerai	2	VERB	épargner
+épeurant	2	VERB,ADJECTIVE
+épousseter	2	VERB
+étayage	2	NOUN,OTHER
+étendrai	2	VERB	étendre
+étran	2	NOUN,OTHER
+éveilleur	2	NOUN,OTHER
+évoquerai	2	VERB	évoquer
 mathcal	1	OTHER
 mathbb	1	OTHER
 colspan	1	OTHER
@@ -148528,7 +150434,7 @@ masseform	1	OTHER
 tempfusion	1	OTHER
 brevifolia	1	OTHER
 niloticus	1	OTHER
-salaria	1	OTHER
+salaria	1	OTHER	salarier
 orelle	1	PROPER_NOUN
 bozel	1	PROPER_NOUN
 paronymie	1	NOUN,OTHER
@@ -164300,7 +166206,7 @@ camaïeux	1	NOUN,OTHER	camaïeu
 prestidigitateurs	1	NOUN,ADJECTIVE	prestidigitateur
 pied-de-biche	1	NOUN,OTHER
 sextuors	1	NOUN,OTHER	sextuor
-jacta	1	VERB
+jacta	1	VERB	jacter
 rétrécissent	1	VERB	rétrécir
 recueillirent	1	VERB	recueillir
 monacales	1	ADJECTIVE	monacal
@@ -164919,7 +166825,7 @@ schuss	1	NOUN,OTHER
 réexaminé	1	VERB	réexaminer
 colin-maillard	1	NOUN,OTHER
 drape	1	VERB	draper
-forceurs	1	NOUN,OTHER
+forceurs	1	NOUN,OTHER	forceur
 accommodé	1	VERB	accommoder
 ridiculisent	1	VERB	ridiculiser
 récupèrera	1	VERB	récupérer
@@ -170418,7 +172324,7 @@ impressionnaient	1	VERB	impressionner
 tunas	1	VERB	tuner
 matadors	1	NOUN,OTHER	matador
 retravaillant	1	VERB	retravailler
-sexualisés	1	VERB
+sexualisés	1	VERB	sexualiser
 relocalisées	1	VERB	relocaliser
 salaryman	1	NOUN,OTHER
 déglaçage	1	NOUN,OTHER
@@ -172388,7 +174294,7 @@ revivifié	1	VERB	revivifier
 immobilisa	1	VERB	immobiliser
 législatrice	1	NOUN,ADJECTIVE
 voilant	1	VERB	voiler
-plastifié	1	VERB
+plastifié	1	VERB	plastifier
 andouiller	1	NOUN,OTHER
 arachnéen	1	ADJECTIVE
 nervuré	1	VERB,ADJECTIVE
@@ -172655,7 +174561,7 @@ ressaisie	1	VERB	ressaisir
 métafiction	1	NOUN,OTHER
 écœurés	1	VERB,ADJECTIVE	écœuré
 consommeraient	1	VERB	consommer
-sexualisées	1	VERB
+sexualisées	1	VERB	sexualiser
 masculiniste	1	NOUN,ADJECTIVE
 appréhendant	1	VERB	appréhender
 prosaïsme	1	NOUN,OTHER
@@ -174875,7 +176781,7 @@ chaviste	1	NOUN,ADJECTIVE
 décochée	1	VERB	décocher
 rôdaient	1	VERB	rôder
 téléguidée	1	VERB,ADJECTIVE	téléguider
-rebiffent	1	VERB
+rebiffent	1	VERB	rebiffer
 décomptant	1	VERB	décompter
 dérivatifs	1	NOUN,ADJECTIVE	dérivatif
 collationner	1	VERB
@@ -178423,7 +180329,7 @@ pimentées	1	VERB,ADJECTIVE	pimenter
 hydrothérapique	1	ADJECTIVE
 foulure	1	NOUN,OTHER
 inarticulés	1	ADJECTIVE	inarticulé
-sexualisé	1	VERB
+sexualisé	1	VERB	sexualiser
 tarissant	1	VERB,ADJECTIVE	tarir
 autoérotique	1	ADJECTIVE
 crépie	1	VERB	crépir
@@ -179005,7 +180911,7 @@ zircons	1	NOUN,OTHER	zircon
 fourbi	1	NOUN,VERB,ADJECTIVE	fourbir
 blacklisté	1	NOUN,VERB,ADJECTIVE
 vocifère	1	VERB	vociférer
-masturbatoires	1	ADJECTIVE
+masturbatoires	1	ADJECTIVE	masturbatoire
 congédia	1	VERB	congédier
 stigmatisait	1	VERB	stigmatiser
 acharnant	1	VERB	acharner
@@ -182434,7 +184340,7 @@ encéphalogrammes	1	NOUN,OTHER	encéphalogramme
 consentirait	1	VERB	consentir
 cachetée	1	ADJECTIVE	cacheter
 déplient	1	VERB	déplier
-écœurante	1	NOUN,ADJECTIVE	écœurant
+écœurante	1	NOUN,ADJECTIVE	écœurer
 quincailler	1	NOUN,ADJECTIVE
 nous-autres	1	OTHER
 eugéniques	1	ADJECTIVE	eugénique
@@ -183981,7 +185887,7 @@ andantes	1	NOUN,OTHER	andante
 aséité	1	NOUN,OTHER
 assourdissante	1	ADJECTIVE	assourdir
 séismologie	1	NOUN,OTHER
-enrhume	1	VERB
+enrhume	1	VERB	enrhumer
 susnommée	1	ADJECTIVE	susnommé
 édouardiens	1	NOUN,ADJECTIVE	édouardien
 femme-renarde	1	NOUN,OTHER
@@ -184058,7 +185964,7 @@ observatrices	1	NOUN,ADJECTIVE	observatrice
 diaclase	1	NOUN,OTHER
 caponnières	1	NOUN,OTHER	caponnière
 incommutable	1	ADJECTIVE
-engourdit	1	VERB
+engourdit	1	VERB	engourdir
 gérontophilie	1	NOUN,OTHER
 discrétiser	1	VERB
 électrisations	1	NOUN,OTHER	électrisation
@@ -185907,7 +187813,7 @@ séroprotéines	1	NOUN,OTHER
 blanc-manger	1	NOUN,OTHER
 bûchettes	1	NOUN,OTHER	bûchette
 glycolipide	1	NOUN,OTHER
-périme	1	VERB
+périme	1	VERB	périmer
 anomère	1	NOUN,ADJECTIVE
 hémiacétalique	1	ADJECTIVE
 invertir	1	VERB
@@ -186023,7 +187929,7 @@ traques	1	NOUN,VERB	traquer
 teintait	1	VERB	teinter
 rabiques	1	ADJECTIVE	rabique
 pudibond	1	NOUN,ADJECTIVE
-dégoulinantes	1	ADJECTIVE	dégoulinant
+dégoulinantes	1	ADJECTIVE	dégouliner
 dénoyautés	1	VERB	dénoyauter
 orthochromatique	1	ADJECTIVE
 décompressés	1	VERB	décompresser
@@ -186116,7 +188022,7 @@ engorgées	1	VERB,ADJECTIVE	engorger
 admirèrent	1	VERB	admirer
 sprinteuses	1	NOUN,OTHER	sprinteuse
 vilipendés	1	VERB	vilipender
-dessoude	1	VERB
+dessoude	1	VERB	dessouder
 grenues	1	ADJECTIVE	grenu
 zonés	1	VERB,ADJECTIVE	zoner
 basèrent	1	VERB	baser
@@ -189604,7 +191510,7 @@ labiovélaire	1	ADJECTIVE
 accumulerait	1	VERB	accumuler
 amuré	1	VERB,PROPER_NOUN
 tussack	1	NOUN,OTHER
-dandinant	1	VERB
+dandinant	1	VERB	dandiner
 détersifs	1	NOUN,ADJECTIVE	détersif
 fanant	1	VERB	faner
 séméiotique	1	NOUN,ADJECTIVE
@@ -191712,7 +193618,7 @@ cardant	1	VERB	carder
 profanèrent	1	VERB	profaner
 balisiers	1	NOUN,OTHER	balisier
 testimoniales	1	ADJECTIVE	testimonial
-lénifiantes	1	ADJECTIVE
+lénifiantes	1	ADJECTIVE	lénifiant
 révoltera	1	VERB	révolter
 prononçât	1	VERB	prononcer
 délitèrent	1	VERB	déliter
@@ -191838,7 +193744,7 @@ leurrent	1	VERB	leurrer
 éprenne	1	VERB	éprendre
 cellas	1	NOUN,OTHER	cella
 gymnosophiste	1	NOUN,OTHER
-gaula	1	VERB
+gaula	1	VERB	gauler
 éliminons	1	VERB	éliminer
 visionnables	1	ADJECTIVE	visionnable
 zwinglienne	1	ADJECTIVE	zwinglien
@@ -192098,7 +194004,7 @@ serre-joint	1	NOUN,OTHER
 satisfît	1	VERB	satisfaire
 intègrerait	1	VERB	intégrer
 émondé	1	VERB	émonder
-lénifiante	1	ADJECTIVE
+lénifiante	1	ADJECTIVE	lénifiant
 belluaires	1	NOUN,OTHER	belluaire
 tinte	1	VERB,PROPER_NOUN	tinter
 paléopathologique	1	ADJECTIVE
@@ -194006,7 +195912,7 @@ sublimations	1	NOUN,OTHER	sublimation
 pompière	1	NOUN,ADJECTIVE
 nouez	1	VERB	nouer
 moléculairement	1	OTHER
-mordillent	1	VERB
+mordillent	1	VERB	mordiller
 démentait	1	VERB	démentir
 oxylithe	1	NOUN,OTHER
 scléroprotéine	1	NOUN,OTHER
@@ -194085,7 +195991,7 @@ addictologues	1	NOUN,OTHER	addictologue
 encensées	1	VERB	encenser
 maralpin	1	NOUN,ADJECTIVE
 joailleries	1	NOUN,OTHER	joaillerie
-sémitismes	1	NOUN,OTHER
+sémitismes	1	NOUN,OTHER	sémitisme
 flambeuse	1	NOUN,OTHER
 déposerait	1	VERB	déposer
 combinera	1	VERB	combiner
@@ -194356,7 +196262,7 @@ endeuillent	1	VERB
 bullée	1	VERB,ADJECTIVE	buller
 souvenirs-écrans	1	NOUN,OTHER	souvenir-écran
 récusera	1	VERB	récuser
-lénifiants	1	ADJECTIVE
+lénifiants	1	ADJECTIVE	lénifiant
 idolâtries	1	NOUN,OTHER	idolâtrie
 regardeur	1	NOUN,OTHER
 tigrées	1	ADJECTIVE	tigré
@@ -194447,7 +196353,7 @@ crêper	1	VERB
 toilettés	1	VERB	toiletter
 hipparion	1	NOUN,OTHER
 anthéridie	1	NOUN,OTHER
-dorlote	1	VERB
+dorlote	1	VERB	dorloter
 rotant	1	VERB	roter
 embroussaillées	1	ADJECTIVE	embroussaillé
 paludarium	1	NOUN,OTHER
@@ -194518,7 +196424,7 @@ rassasiant	1	VERB,ADJECTIVE	rassasier
 budgétairement	1	OTHER
 réutiliserait	1	VERB	réutiliser
 odoriférant	1	ADJECTIVE
-trottinant	1	VERB,ADJECTIVE
+trottinant	1	VERB,ADJECTIVE	trottiner
 piaillements	1	NOUN,OTHER	piaillement
 arquent	1	VERB	arquer
 barographe	1	NOUN,OTHER
@@ -194627,7 +196533,7 @@ pepsines	1	NOUN,OTHER	pepsine
 décrètera	1	VERB	décréter
 bureaucratiser	1	VERB
 frileusement	1	OTHER
-vérolés	1	ADJECTIVE
+vérolés	1	ADJECTIVE	vérolé
 mystificatrice	1	NOUN,ADJECTIVE
 raccommode	1	VERB	raccommoder
 chaude-pisse	1	NOUN,OTHER
@@ -194790,7 +196696,7 @@ purgeaient	1	VERB	purger
 colisage	1	NOUN,OTHER
 misées	1	VERB	miser
 élasticités	1	NOUN,OTHER	élasticité
-briscards	1	NOUN,OTHER
+briscards	1	NOUN,OTHER	briscard
 contreviendraient	1	VERB	contrevenir
 parallélisée	1	VERB	paralléliser
 virilement	1	OTHER
@@ -195089,7 +196995,7 @@ ravitailla	1	VERB	ravitailler
 entrepreneuriaux	1	ADJECTIVE	entrepreneurial
 dévièrent	1	VERB	dévier
 yoyos	1	NOUN,OTHER	yoyo
-charcuté	1	VERB
+charcuté	1	VERB	charcuter
 essoufflera	1	VERB	essouffler
 irréparablement	1	OTHER
 prame	1	NOUN,OTHER
@@ -195143,7 +197049,7 @@ tînt	1	VERB	tenir
 tranquillisantes	1	ADJECTIVE	tranquilliser
 neutralisateurs	1	NOUN,ADJECTIVE	neutralisateur
 adsorbeur	1	NOUN,OTHER
-bombonnes	1	NOUN,OTHER
+bombonnes	1	NOUN,OTHER	bombonne
 réhydratés	1	VERB	réhydrater
 délocalisable	1	ADJECTIVE
 brodaient	1	VERB	broder
@@ -195602,7 +197508,7 @@ toutoune	1	NOUN,OTHER
 resitue	1	VERB	resituer
 supposerons	1	VERB	supposer
 ossianique	1	ADJECTIVE
-mordillant	1	VERB
+mordillant	1	VERB	mordiller
 concourraient	1	VERB	concourir
 arbitrait	1	VERB	arbitrer
 tabagies	1	NOUN,OTHER	tabagie
@@ -196020,7 +197926,7 @@ claudiquant	1	VERB,ADJECTIVE
 fétidité	1	NOUN,OTHER
 adulescents	1	NOUN,ADJECTIVE	adulescent
 frissung	1	PROPER_NOUN
-bassinée	1	VERB
+bassinée	1	VERB	bassiner
 requerraient	1	VERB	requérir
 psychopédagogique	1	ADJECTIVE
 préleveur	1	NOUN,OTHER
@@ -196079,7 +197985,7 @@ gerçure	1	NOUN,OTHER
 houseaux	1	NOUN,OTHER
 casquées	1	VERB,ADJECTIVE	casqué
 caoutchouté	1	VERB,ADJECTIVE
-déméritent	1	VERB
+déméritent	1	VERB	démériter
 duodénales	1	ADJECTIVE	duodénal
 voisinaient	1	VERB	voisiner
 myéloblaste	1	NOUN,OTHER
@@ -196157,7 +198063,7 @@ surutilisation	1	NOUN,OTHER
 autocentrée	1	NOUN,ADJECTIVE
 actinomycète	1	NOUN,OTHER
 beauceronnes	1	ADJECTIVE	beauceron
-multirisques	1	ADJECTIVE
+multirisques	1	ADJECTIVE	multirisque
 manitobaine	1	NOUN,ADJECTIVE
 aéroélastiques	1	ADJECTIVE	aéroélastique
 mignonnette	1	NOUN,OTHER
@@ -196402,7 +198308,7 @@ ectasie	1	NOUN,OTHER
 colifichet	1	NOUN,OTHER
 métapodes	1	NOUN,OTHER	métapode
 prospectée	1	VERB	prospecter
-goure	1	NOUN,VERB
+goure	1	NOUN,VERB	gourer
 machinales	1	ADJECTIVE	machinal
 maliciel	1	NOUN,OTHER
 ables	1	NOUN,OTHER	able
@@ -197494,7 +199400,7 @@ publiants	1	NOUN,OTHER	publier
 tarines	1	NOUN,ADJECTIVE	tarin
 bichettes	1	NOUN,OTHER	bichette
 auspicieuses	1	ADJECTIVE	auspicieux
-surjoue	1	VERB
+surjoue	1	VERB	surjouer
 compatissantes	1	ADJECTIVE	compatir
 conjurent	1	VERB	conjurer
 helvétismes	1	NOUN,OTHER	helvétisme
@@ -198018,7 +199924,7 @@ vaccinologie	1	NOUN,OTHER
 enculeurs	1	NOUN,OTHER	enculeur
 spéculativement	1	OTHER
 antirachitique	1	ADJECTIVE
-susurrant	1	VERB,ADJECTIVE
+susurrant	1	VERB,ADJECTIVE	susurrer
 mâcheur	1	NOUN,OTHER
 buveuses	1	NOUN,OTHER	buveuse
 galopaient	1	VERB	galoper
@@ -198181,7 +200087,7 @@ libéralisées	1	VERB	libéraliser
 incarcérant	1	VERB	incarcérer
 résisterons	1	VERB	résister
 bigler	1	VERB
-dorloté	1	VERB
+dorloté	1	VERB	dorloter
 honoreront	1	VERB	honorer
 couvres	1	VERB	couvrir
 sextupler	1	VERB
@@ -198219,7 +200125,7 @@ wiktionnaires	1	PROPER_NOUN
 catalytiquement	1	OTHER
 pipéridines	1	NOUN,OTHER	pipéridine
 déboucheurs	1	NOUN,OTHER	déboucheur
-défrisant	1	VERB
+défrisant	1	VERB	défriser
 molluscum	1	NOUN,OTHER
 indésiré	1	ADJECTIVE
 stéréochimiques	1	ADJECTIVE	stéréochimique
@@ -198705,7 +200611,7 @@ calez	1	VERB	caler
 durillon	1	NOUN,ADJECTIVE
 biterroises	1	NOUN,ADJECTIVE	biterroise
 merderons	1	VERB	merder
-trémoussant	1	VERB
+trémoussant	1	VERB	trémousser
 carhaisien	1	NOUN,ADJECTIVE
 quimpéroises	1	NOUN,ADJECTIVE	quimpéroise
 margerai	1	VERB
@@ -198828,7 +200734,7 @@ stéréotypiquement	1	OTHER
 disparaissons	1	VERB	disparaitre
 ptérodactyles	1	NOUN,ADJECTIVE	ptérodactyle
 autostrades	1	NOUN,OTHER	autostrade
-ratatinent	1	VERB
+ratatinent	1	VERB	ratatiner
 putréfiées	1	ADJECTIVE	putréfier
 apprivoisent	1	VERB	apprivoiser
 unanimiste	1	NOUN,ADJECTIVE
@@ -199015,7 +200921,7 @@ délassant	1	VERB,ADJECTIVE	délasser
 feuillerat	1	PROPER_NOUN
 associationiste	1	NOUN,ADJECTIVE
 bicornes	1	NOUN,ADJECTIVE	bicorne
-pognant	1	VERB
+pognant	1	VERB	pogner
 trièdres	1	NOUN,ADJECTIVE	trièdre
 deveniez	1	VERB	devenir
 marquons	1	VERB	marquer
@@ -199261,7 +201167,7 @@ esquifs	1	NOUN,OTHER	esquif
 frictionnés	1	VERB	frictionner
 brulez	1	VERB	bruler
 acoquine	1	VERB	acoquiner
-susurre	1	VERB
+susurre	1	VERB	susurrer
 grondaient	1	VERB	gronder
 béasse	1	VERB	béer
 sargasse	1	NOUN,OTHER
@@ -199301,7 +201207,7 @@ essoreuse	1	NOUN,OTHER
 brayes	1	NOUN,VERB	brayer
 lamprophyre	1	NOUN,OTHER
 égayant	1	VERB,ADJECTIVE	égayer
-chiffes	1	NOUN,OTHER
+chiffes	1	NOUN,OTHER	chiffe
 donnâmes	1	VERB	donner
 pissotière	1	NOUN,OTHER
 sardineries	1	NOUN,OTHER	sardinerie
@@ -199358,7 +201264,7 @@ truquait	1	VERB	truquer
 ceindrait	1	VERB	ceindre
 pavera	1	VERB	paver
 refleurisse	1	VERB	refleurir
-smicards	1	NOUN,OTHER
+smicards	1	NOUN,OTHER	smicard
 externalisations	1	NOUN,OTHER	externalisation
 updater	1	VERB
 dézoomer	1	VERB
@@ -201439,7 +203345,7 @@ relocalisant	1	VERB	relocaliser
 réexprimer	1	VERB
 bannissaient	1	VERB	bannir
 corruptibilité	1	NOUN,OTHER
-piaillent	1	VERB
+piaillent	1	VERB	piailler
 inscrivons	1	VERB	inscrire
 résina	1	VERB
 horodaté	1	VERB,ADJECTIVE
@@ -201569,7 +203475,7 @@ cicatrisés	1	VERB	cicatriser
 paucisymptomatiques	1	ADJECTIVE	paucisymptomatique
 constipant	1	VERB,ADJECTIVE
 connûmes	1	VERB	connaitre
-sexualise	1	VERB
+sexualise	1	VERB	sexualiser
 endimanchée	1	ADJECTIVE	endimancher
 évasivement	1	OTHER
 auréola	1	VERB	auréoler
@@ -201776,7 +203682,7 @@ opératoirement	1	OTHER
 chaudronnées	1	NOUN,VERB	chaudronnée
 bromé	1	VERB,ADJECTIVE
 dépolitisée	1	ADJECTIVE	dépolitiser
-vampirisé	1	VERB
+vampirisé	1	VERB	vampiriser
 cervoises	1	NOUN,OTHER	cervoise
 désaltérantes	1	ADJECTIVE	désaltérer
 approcheraient	1	VERB	approcher
@@ -202019,7 +203925,7 @@ collégialités	1	NOUN,OTHER	collégialité
 sanctifient	1	VERB	sanctifier
 amenuisée	1	VERB,ADJECTIVE	amenuiser
 puisette	1	NOUN,OTHER
-gamineries	1	NOUN,OTHER
+gamineries	1	NOUN,OTHER	gaminerie
 minutages	1	NOUN,OTHER	minutage
 dératiser	1	VERB
 gangrenées	1	ADJECTIVE	gangrené
@@ -202360,7 +204266,7 @@ concertait	1	VERB	concerter
 taclant	1	VERB	tacler
 didière	1	PROPER_NOUN
 ménageaient	1	VERB	ménager
-ergotent	1	VERB
+ergotent	1	VERB	ergoter
 laryngologue	1	NOUN,OTHER
 nigaude	1	NOUN,VERB,ADJECTIVE
 slicés	1	VERB	slicer
@@ -202577,12 +204483,12 @@ entacheront	1	VERB	entacher
 lobulé	1	ADJECTIVE
 hispides	1	ADJECTIVE	hispide
 pollinisant	1	VERB	polliniser
-vampirisent	1	VERB
+vampirisent	1	VERB	vampiriser
 désespérantes	1	ADJECTIVE	désespérer
 reconstructionnistes	1	ADJECTIVE	reconstructionniste
 lambdacisme	1	NOUN,OTHER
 kashrout	1	NOUN,OTHER
-tambourinant	1	VERB,ADJECTIVE
+tambourinant	1	VERB,ADJECTIVE	tambouriner
 dormiront	1	VERB	dormir
 bluffeur	1	NOUN,ADJECTIVE
 partidaire	1	ADJECTIVE
@@ -203055,7 +204961,7 @@ coucoumelle	1	NOUN,OTHER
 laccase	1	NOUN,OTHER
 wagons-foudres	1	NOUN,OTHER	wagon-foudre
 œillade	1	NOUN,OTHER
-affile	1	VERB,PROPER_NOUN
+affile	1	VERB,PROPER_NOUN	affiler
 cautionnaient	1	VERB	cautionner
 excitons	1	NOUN,VERB	exciton
 volettent	1	VERB	voleter
@@ -203081,7 +204987,7 @@ météorologiquement	1	OTHER
 indivisions	1	NOUN,OTHER	indivision
 racés	1	ADJECTIVE	racer
 atomiseurs	1	NOUN,OTHER	atomiseur
-dégoulinants	1	ADJECTIVE	dégoulinant
+dégoulinants	1	ADJECTIVE	dégouliner
 reconcentre	1	VERB	reconcentrer
 aiguisoir	1	NOUN,OTHER
 talquer	1	VERB
@@ -203205,7 +205111,7 @@ pétitionné	1	VERB	pétitionner
 proférait	1	VERB	proférer
 faneurs	1	NOUN,OTHER	faneur
 éjectez	1	VERB	éjecter
-sexualisant	1	VERB
+sexualisant	1	VERB	sexualiser
 parlassent	1	VERB	parler
 rentrantes	1	ADJECTIVE	rentrer
 antigravitationnelle	1	ADJECTIVE	antigravitationnel
@@ -203343,7 +205249,7 @@ designe	1	VERB	designer
 comploterait	1	VERB	comploter
 replieront	1	VERB	replier
 dessales	1	VERB	dessaler
-pianote	1	VERB
+pianote	1	VERB	pianoter
 refroidissaient	1	VERB	refroidir
 réfugies	1	VERB	réfugier
 graviterait	1	VERB	graviter
@@ -203634,7 +205540,7 @@ pylones	1	NOUN,OTHER	pylone
 prédestiner	1	VERB
 snas	1	PROPER_NOUN
 réaccélérer	1	VERB
-farfouillent	1	VERB
+farfouillent	1	VERB	farfouiller
 marginalisations	1	NOUN,OTHER	marginalisation
 domicilia	1	VERB	domicilier
 cassoulets	1	NOUN,OTHER	cassoulet
@@ -203836,7 +205742,7 @@ surprendront	1	VERB	surprendre
 paratomie	1	NOUN,OTHER
 pseudogamie	1	NOUN,OTHER
 cœlomiques	1	ADJECTIVE	cœlomique
-bidonné	1	VERB
+bidonné	1	VERB	bidonner
 prolongeons	1	VERB	prolonger
 magnétiser	1	VERB
 glycogéniques	1	ADJECTIVE	glycogénique
@@ -204306,7 +206212,7 @@ antéflexion	1	NOUN,OTHER
 striation	1	NOUN,OTHER
 myomes	1	NOUN,OTHER	myome
 blanchets	1	NOUN,ADJECTIVE	blanchet
-publireportages	1	NOUN,OTHER
+publireportages	1	NOUN,OTHER	publireportage
 défolie	1	VERB	défolier
 pyrotechnicien	1	NOUN,OTHER
 écriés	1	VERB	s'écrier
@@ -204414,7 +206320,7 @@ mésorectum	1	NOUN,OTHER
 tridermique	1	ADJECTIVE
 obturations	1	NOUN,OTHER	obturation
 stéatopygie	1	NOUN,OTHER
-baffant	1	VERB
+baffant	1	VERB	baffer
 péteurs	1	NOUN,ADJECTIVE	péteur
 patentée	1	NOUN,ADJECTIVE
 tangéroise	1	NOUN,ADJECTIVE	tangérois
@@ -204472,7 +206378,7 @@ microscopiquement	1	OTHER
 multipropriété	1	NOUN,OTHER
 remastérises	1	VERB	remastériser
 sermonnent	1	VERB	sermonner
-détale	1	VERB
+détale	1	VERB	détaler
 solderaient	1	VERB	solder
 éthoxyéthane	1	NOUN,OTHER
 fourragèrent	1	VERB	fourrager
@@ -204664,7 +206570,7 @@ victuaille	1	NOUN,OTHER
 nivèle	1	VERB	niveler
 affament	1	VERB	affamer
 limnigraphe	1	NOUN,OTHER
-bassinées	1	VERB
+bassinées	1	VERB	bassiner
 écluser	1	VERB
 busquée	1	ADJECTIVE	busqué
 kurdophones	1	NOUN,ADJECTIVE
@@ -204693,7 +206599,7 @@ transpolaires	1	ADJECTIVE	transpolaire
 thériomorphe	1	ADJECTIVE
 intradiégétiques	1	ADJECTIVE	intradiégétique
 devineresses	1	NOUN,OTHER	devineresse
-ratatinée	1	ADJECTIVE
+ratatinée	1	ADJECTIVE	ratatiner
 emmêlant	1	VERB	emmêler
 dianes	1	NOUN,OTHER	diane
 vengées	1	VERB	venger
@@ -205209,7 +207115,7 @@ chamelières	1	NOUN,ADJECTIVE	chamelier
 hâlée	1	ADJECTIVE	hâler
 férons	1	NOUN,OTHER	féron
 refermerait	1	VERB	refermer
-pédigrées	1	NOUN,OTHER
+pédigrées	1	NOUN,OTHER	pédigrée
 lucois	1	NOUN,ADJECTIVE
 barje	1	ADJECTIVE
 dégénéraient	1	VERB	dégénérer
@@ -205580,7 +207486,7 @@ chutée	1	VERB	chuter
 encroûtés	1	VERB,ADJECTIVE	encroûter
 géométrisés	1	VERB
 dissolvante	1	ADJECTIVE	dissoudre
-gloussant	1	VERB,ADJECTIVE
+gloussant	1	VERB,ADJECTIVE	glousser
 dépeigne	1	VERB	dépeindre
 sermonnant	1	VERB	sermonner
 pourfendent	1	VERB	pourfendre
@@ -205634,7 +207540,7 @@ souahéli	1	NOUN,ADJECTIVE
 costumade	1	NOUN,OTHER
 décussation	1	NOUN,OTHER
 bourriche	1	NOUN,OTHER
-ratatinés	1	ADJECTIVE
+ratatinés	1	ADJECTIVE	ratatiner
 assemblera	1	VERB	assembler
 stroboscopie	1	NOUN,OTHER
 bétonneuse	1	NOUN,OTHER
@@ -206121,7 +208027,7 @@ mycorhizal	1	ADJECTIVE
 faverole	1	NOUN,OTHER
 itaconique	1	ADJECTIVE
 éluent	1	VERB	éluer
-tambouriné	1	VERB
+tambouriné	1	VERB	tambouriner
 vaudevillistes	1	NOUN,OTHER	vaudevilliste
 retardaient	1	VERB	retarder
 ouvrirez	1	VERB	ouvrir
@@ -206210,7 +208116,7 @@ maquillaient	1	VERB	maquiller
 antipelliculaires	1	ADJECTIVE	antipelliculaire
 macamic	1	PROPER_NOUN
 filialisent	1	VERB	filialiser
-mordille	1	VERB
+mordille	1	VERB	mordiller
 recenseur	1	NOUN,OTHER
 coprésidentes	1	NOUN,OTHER	coprésidente
 légato	1	NOUN,OTHER
@@ -206275,7 +208181,7 @@ transpalette	1	NOUN,OTHER
 handicapeur	1	NOUN,OTHER
 nonante-neuf	1	NOUN,OTHER
 piaulements	1	NOUN,OTHER	piaulement
-réveillonne	1	VERB
+réveillonne	1	VERB	réveillonner
 nonante-six	1	NOUN,OTHER
 nonante-sept	1	NOUN,OTHER
 oléiques	1	ADJECTIVE	oléique
@@ -206391,7 +208297,7 @@ gaffa	1	VERB	gaffer
 hautesse	1	NOUN,OTHER
 croconique	1	ADJECTIVE
 obsessifs	1	ADJECTIVE	obsessif
-détalent	1	VERB
+détalent	1	VERB	détaler
 vêture	1	NOUN,OTHER
 rédie	1	NOUN,OTHER
 jet-lag	1	NOUN,OTHER
@@ -206425,7 +208331,7 @@ hypocaloriques	1	ADJECTIVE	hypocalorique
 psychotechniques	1	NOUN,ADJECTIVE	psychotechnique
 calus	1	NOUN,OTHER
 aberré	1	VERB
-trottine	1	VERB
+trottine	1	VERB	trottiner
 aimantaient	1	VERB	aimanter
 clouait	1	VERB	clouer
 entoureraient	1	VERB	entourer
@@ -206600,7 +208506,7 @@ interlobaire	1	ADJECTIVE
 acineuse	1	ADJECTIVE
 mésocarpes	1	NOUN,OTHER	mésocarpe
 biospéléologie	1	NOUN,OTHER
-papotages	1	NOUN,OTHER
+papotages	1	NOUN,OTHER	papotage
 cuivreuses	1	ADJECTIVE	cuivreux
 liquéfactions	1	NOUN,OTHER	liquéfaction
 amibien	1	ADJECTIVE
@@ -206668,7 +208574,7 @@ pitarlet	1	PROPER_NOUN
 lapège	1	PROPER_NOUN
 gschwind	1	PROPER_NOUN
 renchérie	1	NOUN,VERB
-saoudie	1	ADJECTIVE
+saoudie	1	ADJECTIVE	saoudi
 houthie	1	ADJECTIVE	houthi
 antigue-et-barbude	1	PROPER_NOUN
 antiguayens	1	NOUN,ADJECTIVE	antiguayen
@@ -206861,7 +208767,7 @@ acétylures	1	NOUN,OTHER	acétylure
 malaye	1	NOUN,ADJECTIVE	malay
 concupiscent	1	ADJECTIVE
 avalons	1	VERB	avaler
-jactant	1	VERB
+jactant	1	VERB	jacter
 bafouilleur	1	NOUN,OTHER
 excepta	1	VERB	excepter
 pauvretés	1	NOUN,OTHER	pauvreté
@@ -207153,7 +209059,7 @@ alésés	1	VERB,ADJECTIVE	aléser
 ragés	1	VERB	rager
 polydentés	1	ADJECTIVE
 mutagenèses	1	NOUN,OTHER	mutagenèse
-austéritaires	1	ADJECTIVE
+austéritaires	1	ADJECTIVE	austéritaire
 consentes	1	VERB,ADJECTIVE	consentir
 micromiroirs	1	NOUN,OTHER
 damais	1	VERB	damer
@@ -207744,7 +209650,7 @@ diluaient	1	VERB	diluer
 calomelas	1	NOUN,OTHER
 turbith	1	NOUN,OTHER
 néapolitain	1	ADJECTIVE
-engourdissait	1	VERB
+engourdissait	1	VERB	engourdir
 repentirait	1	VERB
 sensitivité	1	NOUN,OTHER
 insérable	1	ADJECTIVE
@@ -207916,7 +209822,7 @@ empuse	1	NOUN,OTHER
 obsédaient	1	VERB	obséder
 sucèrent	1	VERB	sucer
 tenailler	1	VERB
-vampirisées	1	VERB
+vampirisées	1	VERB	vampiriser
 redivisé	1	VERB	rediviser
 examineras	1	VERB	examiner
 pythonisses	1	NOUN,OTHER	pythonisse
@@ -208585,7 +210491,7 @@ regratterie	1	NOUN,OTHER
 intermodalités	1	NOUN,OTHER	intermodalité
 dépareraient	1	VERB
 moulai	1	VERB	mouler
-fautée	1	VERB
+fautée	1	VERB	fauter
 prémunissant	1	VERB	prémunir
 comateuses	1	ADJECTIVE	comateux
 anatomiser	1	VERB
@@ -208812,7 +210718,7 @@ malrucienne	1	ADJECTIVE	malrucien
 batté	1	VERB	batter
 immiscions	1	VERB	immiscer
 microdisquette	1	NOUN,OTHER
-périma	1	VERB
+périma	1	VERB	périmer
 intercédèrent	1	VERB	intercéder
 ethnographiées	1	VERB
 conditionneraient	1	VERB	conditionner
@@ -208996,7 +210902,7 @@ diiodure	1	NOUN,OTHER
 hydrofluorure	1	NOUN,OTHER
 encager	1	VERB
 biorécepteur	1	NOUN,OTHER
-bizarroïdes	1	ADJECTIVE
+bizarroïdes	1	ADJECTIVE	bizarroïde
 imprimeront	1	VERB	imprimer
 assujettissez	1	VERB	assujettir
 dominez	1	VERB	dominer
@@ -209086,7 +210992,7 @@ braconnait	1	VERB	braconner
 demi-douzaines	1	NOUN,OTHER	demi-douzaine
 autoréplicatives	1	ADJECTIVE	autoréplicatif
 entretuées	1	VERB	entretuer
-vampirisés	1	VERB
+vampirisés	1	VERB	vampiriser
 défonçait	1	VERB	défoncer
 entachait	1	VERB	entacher
 recommanderait	1	VERB	recommander
@@ -209301,7 +211207,7 @@ joufflues	1	NOUN,ADJECTIVE	joufflue
 ronflaient	1	VERB	ronfler
 tâtent	1	VERB	tâter
 déballages	1	NOUN,OTHER	déballage
-gourez	1	VERB
+gourez	1	VERB	gourer
 médicastre	1	NOUN,OTHER
 construirez	1	VERB	construire
 putréfactions	1	NOUN,OTHER	putréfaction
@@ -209462,7 +211368,7 @@ starisées	1	VERB
 bêtifiant	1	VERB,ADJECTIVE
 vapoteuse	1	NOUN,OTHER
 tondreau	1	PROPER_NOUN
-raquez	1	VERB
+raquez	1	VERB	raquer
 brodait	1	VERB	broder
 potassant	1	VERB	potasser
 humecta	1	VERB	humecter
@@ -209826,7 +211732,7 @@ convulsivement	1	OTHER
 exhortèrent	1	VERB	exhorter
 optés	1	VERB	opter
 franchouillardes	1	ADJECTIVE	franchouillard
-écœurants	1	NOUN,ADJECTIVE	écœurant
+écœurants	1	NOUN,ADJECTIVE	écœurer
 océanologiques	1	ADJECTIVE	océanologique
 mineront	1	VERB	miner
 kayakeurs	1	NOUN,OTHER
@@ -209994,7 +211900,7 @@ hyperconjugaison	1	NOUN,OTHER
 tétrazines	1	NOUN,OTHER
 cornemuseux	1	NOUN,OTHER
 shrapnell	1	NOUN,OTHER
-vampirisée	1	VERB
+vampirisée	1	VERB	vampiriser
 zurnas	1	NOUN,OTHER
 pinais	1	VERB	piner
 aurifié	1	VERB
@@ -210307,7 +212213,7 @@ glucoserie	1	NOUN,OTHER
 zippos	1	NOUN,OTHER
 glutineuses	1	ADJECTIVE	glutineux
 hydrochimique	1	ADJECTIVE
-baffé	1	VERB
+baffé	1	VERB	baffer
 soustractifs	1	ADJECTIVE	soustractif
 babyboom	1	NOUN,OTHER
 décentralisations	1	NOUN,OTHER	décentralisation
@@ -210325,7 +212231,7 @@ villardois	1	NOUN,ADJECTIVE
 solidarisée	1	VERB	solidariser
 relâcheront	1	VERB	relâcher
 évoquai	1	VERB	évoquer
-dificiles	1	ADJECTIVE
+dificiles	1	ADJECTIVE	dificile
 obérées	1	VERB,ADJECTIVE	obérer
 bimestre	1	NOUN,OTHER
 ergastule	1	NOUN,OTHER
@@ -211047,7 +212953,7 @@ ensablant	1	VERB	ensabler
 délabreront	1	VERB	délabrer
 empresses	1	VERB	empresser
 télépathies	1	NOUN,OTHER	télépathie
-surjoué	1	VERB
+surjoué	1	VERB	surjouer
 trillent	1	VERB	triller
 pilleuses	1	NOUN,ADJECTIVE	pilleuse
 sevrées	1	ADJECTIVE	sevrer
@@ -211231,7 +213137,7 @@ ptyalisme	1	NOUN,OTHER
 acidogène	1	ADJECTIVE
 étouffais	1	VERB	étouffer
 voguaient	1	VERB	voguer
-cauchemarde	1	VERB
+cauchemarde	1	VERB	cauchemarder
 grand-oncles	1	NOUN,OTHER	grand-oncle
 génialement	1	OTHER
 refleurissement	1	NOUN,OTHER
@@ -211626,7 +213532,7 @@ rebattent	1	VERB	rebattre
 florissent	1	VERB	florir
 tyrannisa	1	VERB	tyranniser
 débutais	1	VERB	débuter
-bonniches	1	NOUN,OTHER
+bonniches	1	NOUN,OTHER	bonniche
 déstabilisait	1	VERB	déstabiliser
 sulfhydryles	1	NOUN,OTHER	sulfhydryle
 alerteront	1	VERB	alerter
@@ -211735,7 +213641,7 @@ rutacée	1	NOUN,OTHER
 envasées	1	VERB	envaser
 pouffiasses	1	NOUN,OTHER
 saleurs	1	NOUN,OTHER	saleur
-bassinas	1	VERB
+bassinas	1	VERB	bassiner
 ennoblie	1	VERB,ADJECTIVE	ennoblir
 catarrhinien	1	NOUN,ADJECTIVE
 casât	1	VERB	caser
@@ -211797,7 +213703,7 @@ satellisant	1	VERB	satelliser
 raccrochait	1	VERB	raccrocher
 trépassèrent	1	VERB	trépasser
 crispait	1	VERB	crisper
-tambourinait	1	VERB
+tambourinait	1	VERB	tambouriner
 désherbe	1	VERB	désherber
 canotant	1	VERB	canoter
 attablent	1	VERB	attabler
@@ -211833,7 +213739,7 @@ lantanier	1	NOUN,OTHER
 blackbouler	1	VERB
 distinguât	1	VERB	distinguer
 ricocha	1	VERB	ricocher
-épilogua	1	VERB
+épilogua	1	VERB	épiloguer
 décapitaliser	1	VERB
 équilibraient	1	VERB	équilibrer
 infantilisés	1	VERB	infantiliser
@@ -211941,7 +213847,7 @@ façonnables	1	ADJECTIVE	façonnable
 aillerons	1	VERB
 ciselets	1	NOUN,OTHER	ciselet
 nouraghes	1	NOUN,OTHER	nouraghe
-déméritait	1	VERB
+déméritait	1	VERB	démériter
 répugnances	1	NOUN,OTHER	répugnance
 pastophores	1	NOUN,OTHER
 cérithe	1	NOUN,OTHER
@@ -211987,7 +213893,7 @@ garrotte	1	VERB	garrotter
 succintement	1	OTHER
 diplomatiste	1	NOUN,OTHER
 vitupéré	1	VERB	vitupérer
-bassinez	1	VERB
+bassinez	1	VERB	bassiner
 vaporisez	1	VERB	vaporiser
 mégasécheresse	1	NOUN,OTHER
 assècheront	1	VERB	assécher
@@ -212364,7 +214270,7 @@ cinématographié	1	VERB
 autophoto	1	NOUN,OTHER
 polymérisait	1	VERB	polymériser
 antiadhérents	1	ADJECTIVE
-marauds	1	NOUN,OTHER
+marauds	1	NOUN,OTHER	maraud
 cochaient	1	VERB	cocher
 minai	1	VERB	miner
 impacterait	1	VERB	impacter
@@ -212487,7 +214393,7 @@ canadianisent	1	VERB
 campanologues	1	NOUN,OTHER
 œstroprogestatives	1	ADJECTIVE
 engendrons	1	VERB	engendrer
-regardables	1	ADJECTIVE
+regardables	1	ADJECTIVE	regardable
 scarifie	1	VERB	scarifier
 défonceuses	1	NOUN,OTHER	défonceuse
 bineuses	1	NOUN,ADJECTIVE	bineuse
@@ -212776,7 +214682,7 @@ hypotaupes	1	NOUN,OTHER	hypotaupe
 érigeras	1	VERB	ériger
 perditions	1	NOUN,OTHER	perdition
 rectifiera	1	VERB	rectifier
-alpaguée	1	VERB
+alpaguée	1	VERB	alpaguer
 lianescentes	1	ADJECTIVE
 contamineraient	1	VERB	contaminer
 anisique	1	ADJECTIVE
@@ -212950,7 +214856,7 @@ méphistophélique	1	ADJECTIVE
 postules	1	VERB	postuler
 joindras	1	VERB	joindre
 oindras	1	VERB	oindre
-dessoudées	1	VERB
+dessoudées	1	VERB	dessouder
 protase	1	NOUN,OTHER
 réglisses	1	NOUN,OTHER	réglisse
 situons	1	VERB	situer
@@ -213036,7 +214942,7 @@ conflua	1	VERB	confluer
 déprogrammées	1	VERB	déprogrammer
 épellera	1	VERB	épeler
 capilliculteurs	1	NOUN,OTHER
-défrisé	1	VERB
+défrisé	1	VERB	défriser
 cadenette	1	NOUN,OTHER
 arabisera	1	VERB	arabiser
 tarbouches	1	NOUN,OTHER	tarbouche
@@ -213347,7 +215253,7 @@ libéros	1	NOUN,OTHER	libéro
 smashés	1	VERB	smasher
 feintée	1	VERB	feinter
 anathématisés	1	VERB	anathématiser
-dégueules	1	VERB
+dégueules	1	VERB	dégueuler
 instituons	1	VERB	instituer
 étalonne	1	VERB	étalonner
 cribla	1	VERB	cribler
@@ -213433,7 +215339,7 @@ actionnèrent	1	VERB	actionner
 transplanta	1	VERB	transplanter
 monophylles	1	ADJECTIVE	monophylle
 bradent	1	VERB	brader
-rombières	1	NOUN,OTHER
+rombières	1	NOUN,OTHER	rombière
 adjoignaient	1	VERB	adjoindre
 parcelliser	1	VERB
 triangulées	1	VERB,ADJECTIVE	trianguler
@@ -213964,7 +215870,7 @@ pitits	1	NOUN,OTHER	pitit
 alcyoniens	1	ADJECTIVE	alcyonien
 rumstecks	1	NOUN,OTHER	rumsteck
 faux-filets	1	NOUN,OTHER	faux-filet
-questionnables	1	ADJECTIVE
+questionnables	1	ADJECTIVE	questionnable
 barbouilla	1	VERB	barbouiller
 byzantinologue	1	NOUN,OTHER
 barbions	1	VERB	barber
@@ -213996,7 +215902,7 @@ macropode	1	ADJECTIVE
 endocarpes	1	NOUN,OTHER	endocarpe
 syngaméons	1	NOUN,OTHER
 transperçaient	1	VERB	transpercer
-plastifie	1	VERB
+plastifie	1	VERB	plastifier
 oua-oua	1	NOUN,OTHER
 agrammaticaux	1	ADJECTIVE	agrammatical
 mêlai	1	VERB	mêler
@@ -214129,7 +216035,7 @@ recourons	1	VERB	recourir
 polysomies	1	NOUN,OTHER
 polysomiques	1	ADJECTIVE
 monoploïdie	1	NOUN,OTHER
-centriques	1	ADJECTIVE
+centriques	1	ADJECTIVE	centrique
 atrophiques	1	ADJECTIVE	atrophique
 gastroentérologues	1	NOUN,OTHER	gastroentérologue
 hétérosomes	1	NOUN,OTHER	hétérosome
@@ -214543,7 +216449,7 @@ coursez	1	VERB	courser
 phlébologues	1	NOUN,OTHER	phlébologue
 caressantes	1	ADJECTIVE	caresser
 girafeau	1	NOUN,OTHER
-mordillé	1	VERB
+mordillé	1	VERB	mordiller
 prétendrais	1	VERB	prétendre
 gérontocraties	1	NOUN,OTHER	gérontocratie
 drupacée	1	ADJECTIVE	drupacé
@@ -214857,7 +216763,7 @@ stratocratie	1	NOUN,OTHER
 boulevardiers	1	NOUN,ADJECTIVE	boulevardier
 descelles	1	VERB	desceller
 phérécrate	1	PROPER_NOUN
-baffa	1	VERB
+baffa	1	VERB	baffer
 préparatrices	1	NOUN,OTHER	préparatrice
 frottera	1	VERB	frotter
 lutéines	1	NOUN,OTHER	lutéine
@@ -214891,7 +216797,7 @@ appella	1	VERB	appeller
 réverbérée	1	VERB	réverbérer
 photophobes	1	ADJECTIVE	photophobe
 terraformées	1	VERB	terraformer
-canardés	1	VERB
+canardés	1	VERB	canarder
 offusquées	1	VERB	offusquer
 déversera	1	VERB	déverser
 amoindrira	1	VERB	amoindrir
@@ -215360,7 +217266,7 @@ toparchies	1	NOUN,OTHER	toparchie
 planifierait	1	VERB	planifier
 pédestrement	1	OTHER
 retournerez	1	VERB	retourner
-rebiffa	1	VERB
+rebiffa	1	VERB	rebiffer
 chiliarchie	1	NOUN,OTHER
 reformait	1	VERB	reformer
 distinguerons	1	VERB	distinguer
@@ -215603,7 +217509,7 @@ patrouillèrent	1	VERB	patrouiller
 appaisa	1	VERB
 intercédât	1	VERB	intercéder
 collapses	1	NOUN,VERB	collapse
-dégoulinante	1	ADJECTIVE	dégoulinant
+dégoulinante	1	ADJECTIVE	dégouliner
 posthomérique	1	ADJECTIVE
 phallocentrique	1	ADJECTIVE
 apocopa	1	VERB
@@ -215774,7 +217680,7 @@ dézinguer	1	VERB
 catoptriques	1	NOUN,ADJECTIVE	catoptrique
 prérégler	1	VERB
 abasourdit	1	VERB
-rapplique	1	VERB
+rapplique	1	VERB	rappliquer
 brouteuses	1	NOUN,ADJECTIVE	brouteuse
 pâturera	1	VERB	pâturer
 barbiches	1	NOUN,OTHER	barbiche
@@ -215917,7 +217823,7 @@ peinturlurés	1	VERB,ADJECTIVE	peinturluré
 redemandant	1	VERB	redemander
 bridera	1	VERB	brider
 lâcherons	1	VERB	lâcher
-déméritera	1	VERB
+déméritera	1	VERB	démériter
 repiquait	1	VERB	repiquer
 monocépages	1	NOUN,OTHER	monocépage
 délègues	1	VERB	déléguer
@@ -216014,7 +217920,7 @@ phénologiquement	1	OTHER
 canonnées	1	VERB	canonner
 captatrice	1	NOUN,OTHER
 incuries	1	NOUN,OTHER	incurie
-dandinaient	1	VERB
+dandinaient	1	VERB	dandiner
 pensionnée	1	NOUN,VERB,ADJECTIVE
 gargot	1	NOUN,OTHER
 titrèrent	1	VERB	titrer
@@ -216109,7 +218015,7 @@ redynamisée	1	VERB	redynamiser
 préqualifications	1	NOUN,OTHER	préqualification
 névropathie	1	NOUN,OTHER
 sonothèque	1	NOUN,OTHER
-canardent	1	VERB
+canardent	1	VERB	canarder
 trombine	1	NOUN,OTHER
 hyparque	1	NOUN,OTHER
 imprévoyants	1	NOUN,ADJECTIVE	imprévoyant
@@ -216458,7 +218364,7 @@ heuristiquement	1	OTHER
 floriculteur	1	NOUN,OTHER
 alvéolites	1	NOUN,OTHER	alvéolite
 juvénilité	1	NOUN,OTHER
-bichonné	1	VERB
+bichonné	1	VERB	bichonner
 trisannuelles	1	ADJECTIVE	trisannuel
 publicitairement	1	OTHER
 mamelukes	1	ADJECTIVE	mameluk
@@ -216846,7 +218752,7 @@ paucisymptomatique	1	ADJECTIVE
 boulevardière	1	NOUN,ADJECTIVE
 fuies	1	NOUN,VERB	fuir
 épouillées	1	VERB	épouiller
-bidonnés	1	VERB
+bidonnés	1	VERB	bidonner
 lamée	1	VERB,ADJECTIVE	lamer
 apiculées	1	ADJECTIVE	apiculé
 indéterministes	1	NOUN,OTHER	indéterministe
@@ -216988,7 +218894,7 @@ entrecuisses	1	NOUN,OTHER
 trentièmes	1	NOUN,ADJECTIVE	trentième
 émargent	1	VERB	émarger
 taquinons	1	VERB	taquiner
-épilogué	1	VERB
+épilogué	1	VERB	épiloguer
 geignait	1	VERB	geindre
 déchirez	1	VERB	déchirer
 maccarthystes	1	ADJECTIVE	maccarthyste
@@ -217014,7 +218920,7 @@ déplumer	1	VERB
 dessaoulé	1	VERB	dessaouler
 oscillons	1	VERB	osciller
 flemmarde	1	NOUN,VERB,ADJECTIVE
-ergote	1	VERB
+ergote	1	VERB	ergoter
 questionneuse	1	NOUN,ADJECTIVE
 répondeuse	1	NOUN,ADJECTIVE
 vaqué	1	VERB	vaquer
@@ -217068,13 +218974,13 @@ orthodromies	1	NOUN,OTHER	orthodromie
 monosexualité	1	NOUN,OTHER
 amatonormativité	1	NOUN,OTHER
 bitonal	1	ADJECTIVE
-mordillée	1	VERB
+mordillée	1	VERB	mordiller
 lentiformes	1	ADJECTIVE
 diffractifs	1	ADJECTIVE
 superlentille	1	NOUN,OTHER
 surpayé	1	VERB	surpayer
 perciforme	1	NOUN,ADJECTIVE
-dandinent	1	VERB
+dandinent	1	VERB	dandiner
 amphiptère	1	NOUN,OTHER
 indénombrabilité	1	NOUN,OTHER
 augmentatrice	1	NOUN,ADJECTIVE
@@ -217092,7 +218998,7 @@ enclenchait	1	VERB	enclencher
 thanatophobie	1	NOUN,OTHER
 argelas	1	NOUN,OTHER
 engrava	1	VERB	engraver
-charcutée	1	VERB
+charcutée	1	VERB	charcuter
 devinées	1	VERB	deviner
 wallaces	1	NOUN,OTHER	wallace
 empochèrent	1	VERB	empocher
@@ -217346,7 +219252,7 @@ terebellum	1	NOUN,OTHER
 galéra	1	VERB	galérer
 giflera	1	VERB	gifler
 rapiéçage	1	NOUN,OTHER
-nécros	1	NOUN,OTHER
+nécros	1	NOUN,OTHER	nécro
 ajournèrent	1	VERB	ajourner
 bourraient	1	VERB	bourrer
 épatait	1	VERB	épater
@@ -217420,12 +219326,12 @@ malchanceuses	1	NOUN,ADJECTIVE	malchanceuse
 posséderais	1	VERB	posséder
 philanthropies	1	NOUN,OTHER	philanthropie
 classons	1	VERB	classer
-pianotées	1	VERB
+pianotées	1	VERB	pianoter
 bluffes	1	VERB	bluffer
 choya	1	VERB	choyer
 fausserait	1	VERB	fausser
 divergera	1	VERB	diverger
-brunchez	1	VERB
+brunchez	1	VERB	bruncher
 cachotteries	1	NOUN,OTHER
 bocs	1	NOUN,OTHER	boc
 anticoncordataire	1	ADJECTIVE
@@ -217733,7 +219639,7 @@ sifflerait	1	VERB	siffler
 encaissèrent	1	VERB	encaisser
 philosophait	1	VERB	philosopher
 pantoise	1	ADJECTIVE	pantois
-rappliquât	1	VERB
+rappliquât	1	VERB	rappliquer
 aperçût	1	VERB	apercevoir
 oeillets	1	NOUN,OTHER
 cogité	1	VERB	cogiter
@@ -217864,7 +219770,7 @@ ictérique	1	ADJECTIVE
 dysérythropoïèses	1	NOUN,OTHER	dysérythropoïèse
 érythroblastose	1	NOUN,OTHER
 vectoriser	1	VERB
-tripatouille	1	VERB
+tripatouille	1	VERB	tripatouiller
 cuvages	1	NOUN,OTHER	cuvage
 alouane	1	PROPER_NOUN
 réversibilités	1	NOUN,OTHER	réversibilité
@@ -218005,7 +219911,7 @@ concluraient	1	VERB	conclure
 canné	1	VERB,ADJECTIVE	canner
 herniaires	1	NOUN,ADJECTIVE	herniaire
 pluriquotidienne	1	ADJECTIVE	pluriquotidien
-dandinés	1	VERB
+dandinés	1	VERB	dandiner
 faillant	1	VERB	faillir
 vomissaient	1	VERB	vomir
 villardienne	1	NOUN,ADJECTIVE
@@ -218204,7 +220110,7 @@ avalisera	1	VERB	avaliser
 admettrais	1	VERB	admettre
 extrabudgétaires	1	ADJECTIVE
 ophiolâtrie	1	NOUN,OTHER
-crosserons	1	VERB
+crosserons	1	VERB	crosser
 songeraient	1	VERB	songer
 ennuyèrent	1	VERB	ennuyer
 étirables	1	ADJECTIVE	étirable
@@ -218413,7 +220319,7 @@ gasconismes	1	NOUN,OTHER
 acculturé	1	VERB	acculturer
 survirer	1	VERB
 inaltérées	1	ADJECTIVE	inaltéré
-chiffonnes	1	VERB
+chiffonnes	1	VERB	chiffonner
 maillas	1	VERB,PROPER_NOUN	mailler
 déchanteur	1	NOUN,OTHER
 fructifiera	1	VERB	fructifier
@@ -218874,7 +220780,7 @@ remaniez	1	VERB	remanier
 raisonnez	1	VERB	raisonner
 bouillonnez	1	VERB	bouillonner
 barines	1	NOUN,OTHER	barine
-décoiffante	1	ADJECTIVE
+décoiffante	1	ADJECTIVE	décoiffer
 concluions	1	VERB	conclure
 rediscute	1	VERB	rediscuter
 gouvernons	1	VERB	gouverner
@@ -218913,14 +220819,14 @@ défions	1	VERB	défier
 subvienne	1	VERB	subvenir
 racolées	1	VERB	racoler
 médusent	1	VERB	méduser
-tambourinés	1	VERB
+tambourinés	1	VERB	tambouriner
 lopette	1	NOUN,OTHER
 jaquemarts	1	NOUN,OTHER	jaquemart
 répugnât	1	VERB	répugner
 complue	1	VERB	complaire
 prostituerait	1	VERB	prostituer
 attacherais	1	VERB	attacher
-excellentissimes	1	ADJECTIVE
+excellentissimes	1	ADJECTIVE	excellentissime
 inspectera	1	VERB	inspecter
 pécherait	1	VERB	pécher
 comprît	1	VERB	comprendre
@@ -218977,7 +220883,7 @@ dessiller	1	VERB
 grégariaptes	1	ADJECTIVE
 merelles	1	NOUN,OTHER	merelle
 garrochés	1	VERB	garrocher
-vampirisant	1	VERB
+vampirisant	1	VERB	vampiriser
 fraisées	1	ADJECTIVE	fraiser
 autogènes	1	ADJECTIVE	autogène
 mandatèrent	1	VERB	mandater
@@ -218995,7 +220901,7 @@ ergomètres	1	NOUN,OTHER	ergomètre
 concevront	1	VERB	concevoir
 solutréennes	1	NOUN,ADJECTIVE	solutréenne
 biphasée	1	ADJECTIVE	biphasé
-trémousse	1	VERB
+trémousse	1	VERB	trémousser
 vrombissements	1	NOUN,OTHER	vrombissement
 ronronnant	1	VERB,ADJECTIVE	ronronner
 niaisement	1	OTHER
@@ -219028,7 +220934,7 @@ corrigeable	1	ADJECTIVE
 férules	1	NOUN,OTHER	férule
 réinterprétèrent	1	VERB	réinterpréter
 parèrent	1	VERB	parer
-fringuant	1	VERB
+fringuant	1	VERB	fringuer
 muserolles	1	NOUN,OTHER	muserolle
 bobineur	1	NOUN,OTHER
 populacier	1	ADJECTIVE
@@ -219139,7 +221045,7 @@ oueilloux	1	PROPER_NOUN
 makimono	1	NOUN,OTHER
 ameuté	1	VERB	ameuter
 conseilleraient	1	VERB	conseiller
-mordillées	1	VERB
+mordillées	1	VERB	mordiller
 élatérine	1	NOUN,OTHER
 curant	1	VERB	curer
 oxfordiennes	1	NOUN,ADJECTIVE	oxfordien
@@ -219417,7 +221323,7 @@ assourdissants	1	ADJECTIVE	assourdir
 obstructionnistes	1	NOUN,OTHER
 aluminiage	1	NOUN,OTHER
 extrudant	1	VERB	extruder
-surjouant	1	VERB
+surjouant	1	VERB	surjouer
 embourgeoisées	1	VERB,ADJECTIVE	embourgeoiser
 réclamantes	1	NOUN,OTHER	réclamante
 affalent	1	VERB	affaler
@@ -219432,7 +221338,7 @@ flânent	1	VERB	flâner
 rhumatismaux	1	ADJECTIVE	rhumatismal
 amasserait	1	VERB	amasser
 déplume	1	VERB	déplumer
-rouspète	1	VERB
+rouspète	1	VERB	rouspéter
 hystérétique	1	ADJECTIVE
 séculairement	1	OTHER
 pâmées	1	VERB,ADJECTIVE	pâmer
@@ -219505,7 +221411,7 @@ disciplinas	1	VERB	discipliner
 patronnèrent	1	VERB	patronner
 aérolarguée	1	ADJECTIVE	aérolargué
 contractualisent	1	VERB	contractualiser
-susurré	1	VERB
+susurré	1	VERB	susurrer
 démontrât	1	VERB	démontrer
 toisées	1	VERB	toiser
 tombas	1	VERB	tomber
@@ -219539,7 +221445,7 @@ fourras	1	VERB	fourrer
 dysentériques	1	NOUN,ADJECTIVE	dysentérique
 gélosées	1	ADJECTIVE	gélosé
 compassionnels	1	ADJECTIVE	compassionnel
-gigotaient	1	VERB
+gigotaient	1	VERB	gigoter
 ajacciennes	1	NOUN,ADJECTIVE	ajaccienne
 bégayera	1	VERB	bégayer
 enchaineront	1	VERB	enchaîner
@@ -220657,7 +222563,7 @@ séchantes	1	ADJECTIVE	sécher
 tombiez	1	VERB	tomber
 sortiez	1	VERB	sortir
 reperdre	1	VERB
-chiffonnent	1	VERB
+chiffonnent	1	VERB	chiffonner
 aquaplaning	1	NOUN,OTHER
 boitent	1	VERB	boiter
 raccrochera	1	VERB	raccrocher
@@ -221123,7 +223029,7 @@ maltes	1	VERB	malter
 éternisé	1	VERB	éterniser
 auxiliateur	1	ADJECTIVE
 périssons	1	VERB	périr
-folichonnes	1	ADJECTIVE
+folichonnes	1	ADJECTIVE	folichon
 redémarrèrent	1	VERB	redémarrer
 métamorphosera	1	VERB	métamorphoser
 anconé	1	NOUN,ADJECTIVE
@@ -221151,7 +223057,7 @@ exfiltrait	1	VERB	exfiltrer
 engoncées	1	ADJECTIVE	engoncé
 sablent	1	VERB	sabler
 arnaquait	1	VERB	arnaquer
-paumez	1	VERB
+paumez	1	VERB	paumer
 réactiveraient	1	VERB	réactiver
 infusèrent	1	VERB	infuser
 médicalisations	1	NOUN,OTHER	médicalisation
@@ -221271,13 +223177,13 @@ censuels	1	ADJECTIVE	censuel
 archichapelains	1	NOUN,OTHER	archichapelain
 visitateur	1	NOUN,OTHER
 paragenèses	1	NOUN,OTHER	paragenèse
-enrhument	1	VERB
+enrhument	1	VERB	enrhumer
 flé	1	NOUN,OTHER
 aigrisse	1	VERB	aigrir
 réserveront	1	VERB	réserver
 calepins	1	NOUN,OTHER	calepin
 raffoler	1	VERB
-fauta	1	VERB
+fauta	1	VERB	fauter
 serpillères	1	NOUN,OTHER	serpillère
 trimoléculaire	1	ADJECTIVE
 trimoléculaires	1	ADJECTIVE	trimoléculaire
@@ -221497,7 +223403,7 @@ papilloté	1	VERB
 expatriaient	1	VERB	expatrier
 effeuilleur	1	NOUN,OTHER
 déclassera	1	VERB	déclasser
-lâcheurs	1	NOUN,OTHER
+lâcheurs	1	NOUN,OTHER	lâcheur
 nunuches	1	NOUN,ADJECTIVE	nunuche
 désapprouverait	1	VERB	désapprouver
 microjupe	1	NOUN,OTHER
@@ -221518,7 +223424,7 @@ désertons	1	VERB	déserter
 négligerions	1	VERB	négliger
 découlée	1	VERB	découler
 étanchement	1	NOUN,OTHER
-décoincé	1	VERB
+décoincé	1	VERB	décoincer
 affouillée	1	VERB
 inclinerais	1	VERB	incliner
 crincrin	1	NOUN,OTHER
@@ -221604,7 +223510,7 @@ hiverneraient	1	VERB	hiverner
 maudiront	1	VERB	maudire
 désintoxications	1	NOUN,OTHER	désintoxication
 thridace	1	NOUN,OTHER
-écœurantes	1	NOUN,ADJECTIVE	écœurant
+écœurantes	1	NOUN,ADJECTIVE	écœurer
 immisça	1	VERB	immiscer
 réplicon	1	NOUN,OTHER
 préromaines	1	ADJECTIVE	préromain
@@ -221725,7 +223631,7 @@ agrégants	1	NOUN,ADJECTIVE	agrégant
 récusèrent	1	VERB	récuser
 solutionnés	1	VERB	solutionner
 chuchoteur	1	NOUN,ADJECTIVE
-bichonnés	1	VERB
+bichonnés	1	VERB	bichonner
 lardant	1	VERB	larder
 pourfendit	1	VERB	pourfendre
 mastiquaient	1	VERB	mastiquer
@@ -221856,7 +223762,7 @@ zénana	1	NOUN,OTHER
 homoérotisent	1	VERB
 pionne	1	NOUN,VERB,ADJECTIVE	pionner
 réanimations	1	NOUN,OTHER	réanimation
-pauma	1	VERB
+pauma	1	VERB	paumer
 soignons	1	VERB	soigner
 tentiez	1	VERB	tenter
 synthétisaient	1	VERB	synthétiser
@@ -221957,7 +223863,7 @@ redécollera	1	VERB	redécoller
 tétrahydrofuranne	1	NOUN,OTHER
 écranter	1	VERB
 monomodale	1	ADJECTIVE
-tambourinée	1	VERB
+tambourinée	1	VERB	tambouriner
 couinant	1	VERB	couiner
 guerroieront	1	VERB	guerroyer
 sténographié	1	VERB	sténographier
@@ -221984,7 +223890,7 @@ réoxydé	1	VERB	réoxyder
 cathodiquement	1	OTHER
 supporteuse	1	NOUN,OTHER
 fuitée	1	VERB	fuiter
-alpagués	1	VERB
+alpagués	1	VERB	alpaguer
 ozonateur	1	NOUN,OTHER
 essaimait	1	VERB	essaimer
 lésina	1	VERB	lésiner
@@ -222065,7 +223971,7 @@ anisophylle	1	ADJECTIVE
 abrogera	1	VERB	abroger
 estomperont	1	VERB	estomper
 hodographe	1	NOUN,OTHER
-dessouda	1	VERB
+dessouda	1	VERB	dessouder
 ébéniers	1	NOUN,OTHER	ébénier
 commandantes	1	NOUN,ADJECTIVE	commandante
 déréférencent	1	VERB	déréférencer
@@ -223111,11 +225017,11 @@ granulées	1	ADJECTIVE	granulé
 ptérygoïdiens	1	ADJECTIVE
 grimpes	1	NOUN,VERB	grimper
 marmonnent	1	VERB	marmonner
-farfouillant	1	VERB
+farfouillant	1	VERB	farfouiller
 auxiliairement	1	OTHER
 skiait	1	VERB	skier
 assenés	1	VERB	assener
-rappliqueront	1	VERB
+rappliqueront	1	VERB	rappliquer
 confirmerai	1	VERB	confirmer
 moulas	1	VERB,PROPER_NOUN	mouler
 soulés	1	VERB
@@ -223161,7 +225067,7 @@ persécuteront	1	VERB	persécuter
 abolissons	1	VERB	abolir
 parachronisme	1	NOUN,OTHER
 mégaséisme	1	NOUN,OTHER
-agrafeuses	1	NOUN,OTHER
+agrafeuses	1	NOUN,OTHER	agrafeuse
 invaginé	1	VERB,ADJECTIVE
 adextré	1	ADJECTIVE
 glucosane	1	NOUN,OTHER
@@ -223737,7 +225643,7 @@ effrayât	1	VERB	effrayer
 déchirassent	1	VERB	déchirer
 glanera	1	VERB	glaner
 légumiers	1	NOUN,ADJECTIVE	légumier
-vampirise	1	VERB
+vampirise	1	VERB	vampiriser
 ressuyé	1	VERB	ressuyer
 avaloir	1	NOUN,OTHER
 amiantées	1	ADJECTIVE
@@ -224169,7 +226075,7 @@ rédies	1	NOUN,OTHER	rédie
 mésoparasites	1	NOUN,OTHER
 aunées	1	NOUN,VERB,ADJECTIVE	auner
 vidamie	1	NOUN,OTHER
-paumons	1	VERB
+paumons	1	VERB	paumer
 coorganisées	1	VERB	coorganiser
 délogeaient	1	VERB	déloger
 ludois	1	NOUN,ADJECTIVE
@@ -224449,7 +226355,7 @@ poéticité	1	NOUN,OTHER
 peyresaube	1	PROPER_NOUN
 peyresaubes	1	PROPER_NOUN
 renfiler	1	VERB
-dandinée	1	VERB
+dandinée	1	VERB	dandiner
 mytilicultures	1	NOUN,OTHER	mytiliculture
 rubiacée	1	NOUN,OTHER
 manipulez	1	VERB	manipuler
@@ -224758,7 +226664,7 @@ déchirerait	1	VERB	déchirer
 hute	1	PROPER_NOUN
 chromatisées	1	VERB
 madite	1	OTHER
-trémoussait	1	VERB
+trémoussait	1	VERB	trémousser
 succédât	1	VERB	succéder
 dévoyait	1	VERB	dévoyer
 grabot	1	NOUN,OTHER
@@ -380226,9 +382132,9 @@ glossatrices	1	ADJECTIVE	glossateur
 glougloutants	1	ADJECTIVE	glouglouter
 glougloutante	1	ADJECTIVE	glouglouter
 glougloutantes	1	ADJECTIVE	glouglouter
-gloussants	1	ADJECTIVE	gloussant
-gloussante	1	ADJECTIVE	gloussant
-gloussantes	1	ADJECTIVE	gloussant
+gloussants	1	ADJECTIVE	glousser
+gloussante	1	ADJECTIVE	glousser
+gloussantes	1	ADJECTIVE	glousser
 gluconiques	1	ADJECTIVE	gluconique
 glucosés	1	ADJECTIVE	glucosé
 glucosées	1	ADJECTIVE	glucosé
@@ -382242,8 +384148,8 @@ planaises	1	ADJECTIVE	planais
 planctophages	1	ADJECTIVE	planctophage
 planimétriques	1	ADJECTIVE	planimétrique
 plasmagènes	1	ADJECTIVE	plasmagène
-plastifiante	1	ADJECTIVE	plastifiant
-plastifiantes	1	ADJECTIVE	plastifiant
+plastifiante	1	ADJECTIVE	plastifier
+plastifiantes	1	ADJECTIVE	plastifier
 pleurante	1	ADJECTIVE	pleurer
 pleurantes	1	ADJECTIVE	pleurer
 pleurées	1	ADJECTIVE	pleurer
@@ -383505,9 +385411,9 @@ susienne	1	ADJECTIVE	susien
 susiennes	1	ADJECTIVE	susien
 suspenseuse	1	ADJECTIVE	suspenseur
 suspenseuses	1	ADJECTIVE	suspenseur
-susurrants	1	ADJECTIVE	susurrant
-susurrante	1	ADJECTIVE	susurrant
-susurrantes	1	ADJECTIVE	susurrant
+susurrants	1	ADJECTIVE	susurrer
+susurrante	1	ADJECTIVE	susurrer
+susurrantes	1	ADJECTIVE	susurrer
 susvisés	1	ADJECTIVE	susvisé
 susvisées	1	ADJECTIVE	susvisé
 swatis	1	ADJECTIVE	swati
@@ -383568,9 +385474,9 @@ talonnaises	1	ADJECTIVE	talonnais
 tamazights	1	ADJECTIVE	tamazight
 tamazighte	1	ADJECTIVE	tamazight
 tamazightes	1	ADJECTIVE	tamazight
-tambourinants	1	ADJECTIVE	tambourinant
-tambourinante	1	ADJECTIVE	tambourinant
-tambourinantes	1	ADJECTIVE	tambourinant
+tambourinants	1	ADJECTIVE	tambouriner
+tambourinante	1	ADJECTIVE	tambouriner
+tambourinantes	1	ADJECTIVE	tambouriner
 tamisants	1	ADJECTIVE	tamiser
 tamisante	1	ADJECTIVE	tamiser
 tamisantes	1	ADJECTIVE	tamiser
@@ -383890,9 +385796,9 @@ trivalves	1	ADJECTIVE	trivalve
 trochléens	1	ADJECTIVE	trochléen
 trochléennes	1	ADJECTIVE	trochléen
 tronçonnés	1	ADJECTIVE	tronçonner
-trottinants	1	ADJECTIVE	trottinant
-trottinante	1	ADJECTIVE	trottinant
-trottinantes	1	ADJECTIVE	trottinant
+trottinants	1	ADJECTIVE	trottiner
+trottinante	1	ADJECTIVE	trottiner
+trottinantes	1	ADJECTIVE	trottiner
 troupière	1	ADJECTIVE	troupier
 troupières	1	ADJECTIVE	troupier
 truandes	1	ADJECTIVE	truand

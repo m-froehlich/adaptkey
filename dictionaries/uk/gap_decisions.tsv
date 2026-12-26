@@ -1,0 +1,395 @@
+# D-696: decisions made when reading the selection of gap_fill.py (word, "keep" or "drop", reason).
+соболєв	drop	a surname
+соболєва	drop	a surname
+коболєв	drop	a surname
+медведєв	drop	a surname
+гонтарєва	drop	a surname
+афанасьєв	drop	a surname
+коболєва	drop	a surname
+медведєва	drop	a surname
+лебедєва	drop	a surname
+ніколаєва	drop	a surname
+васильєв	drop	a surname
+лебедєв	drop	a surname
+васильєва	drop	a surname
+верняєв	drop	a surname
+гундяєв	drop	a surname
+ніколаєв	drop	a surname
+тімірязєва	drop	a surname
+яковлєва	drop	a surname
+алексєєва	drop	a surname
+афанасьєва	drop	a surname
+яковлєв	drop	a surname
+козирєва	drop	a surname
+менделєєва	drop	a surname
+гуляєв	drop	a surname
+назарбаєв	drop	a surname
+алексєєв	drop	a surname
+дмитрієва	drop	a surname
+дмитрієв	drop	a surname
+збіґнєв	drop	a surname
+шепелєв	drop	a surname
+лазарєв	drop	a surname
+сергеєв	drop	a surname
+тургенєва	drop	a surname
+губарєв	drop	a surname
+менделєєв	drop	a surname
+звичаєве	drop	a surname
+насіннєва	drop	a surname
+насіннєвої	drop	a surname
+насіннєве	drop	a surname
+кальцієва	drop	a surname
+пожиттєве	drop	a surname
+краєвої	drop	a surname
+соєвої	drop	a surname
+звичаєвим	drop	a surname
+кальцієвої	drop	a surname
+калієва	drop	a surname
+кремнієву	drop	a surname
+несуттєвим	drop	a surname
+прижиттєве	drop	a surname
+сміттєве	drop	a surname
+кацапії	drop	a slur
+лугандонії	drop	a slur
+зрадофіли	drop	a slur
+жидо	drop	a slur
+совок	drop	a slur
+российскою	drop	Russian
+значіт	drop	Russian
+пека	drop	Russian
+пеці	drop	Russian
+сірожа	drop	Russian
+повині	drop	Russian
+совєтському	drop	Russian
+совєтській	drop	Russian
+значіть	drop	Russian
+взнаєш	drop	Russian
+взнаєте	drop	Russian
+камере	drop	Russian
+карточку	drop	Russian
+контекста	drop	Russian
+кабінета	drop	Russian
+злочина	drop	Russian
+наркотика	drop	Russian
+природнє	drop	a slip
+надприроднє	drop	a slip
+агенстві	drop	a slip
+будівельно	drop	first part of a compound with a hyphen
+диверсійно	drop	first part of a compound with a hyphen
+сергієнко	drop	first part of a compound with a hyphen
+осінньо	drop	first part of a compound with a hyphen
+кваліфікаційно	drop	first part of a compound with a hyphen
+харківсько	drop	first part of a compound with a hyphen
+цивілізовано	drop	first part of a compound with a hyphen
+львівсько	drop	first part of a compound with a hyphen
+філософсько	drop	first part of a compound with a hyphen
+ракетно	drop	first part of a compound with a hyphen
+широкіно	drop	first part of a compound with a hyphen
+пізнавально	drop	first part of a compound with a hyphen
+іменно	drop	first part of a compound with a hyphen
+слідчо	drop	first part of a compound with a hyphen
+комінтерново	drop	first part of a compound with a hyphen
+ніколаєнко	drop	first part of a compound with a hyphen
+гуманітарно	drop	first part of a compound with a hyphen
+розвідувально	drop	first part of a compound with a hyphen
+знайомо	drop	first part of a compound with a hyphen
+піщано	drop	first part of a compound with a hyphen
+тернопільсько	drop	first part of a compound with a hyphen
+фізкультурно	drop	first part of a compound with a hyphen
+порівняльно	drop	first part of a compound with a hyphen
+закортіло	drop	first part of a compound with a hyphen
+партійно	drop	first part of a compound with a hyphen
+ірано	drop	first part of a compound with a hyphen
+кароліно	drop	first part of a compound with a hyphen
+татаро	drop	first part of a compound with a hyphen
+дніпровсько	drop	first part of a compound with a hyphen
+бібліотечно	drop	first part of a compound with a hyphen
+англійсько	drop	first part of a compound with a hyphen
+львівтеплоенерго	drop	first part of a compound with a hyphen
+лікеро	drop	first part of a compound with a hyphen
+жидо	drop	first part of a compound with a hyphen
+мінерально	drop	first part of a compound with a hyphen
+робітничо	drop	first part of a compound with a hyphen
+фінно	drop	first part of a compound with a hyphen
+азіатсько	drop	first part of a compound with a hyphen
+залізно	drop	first part of a compound with a hyphen
+надоїло	drop	first part of a compound with a hyphen
+мідно	drop	first part of a compound with a hyphen
+шкірно	drop	first part of a compound with a hyphen
+обліково	drop	first part of a compound with a hyphen
+ризикнемо	drop	first part of a compound with a hyphen
+срібно	drop	first part of a compound with a hyphen
+взагаліто	drop	first part of a compound with a hyphen
+вугільно	drop	first part of a compound with a hyphen
+автомобільно	drop	first part of a compound with a hyphen
+фігово	drop	first part of a compound with a hyphen
+лірико	drop	first part of a compound with a hyphen
+плодово	drop	first part of a compound with a hyphen
+мінно	drop	first part of a compound with a hyphen
+аналітико	drop	first part of a compound with a hyphen
+героїко	drop	first part of a compound with a hyphen
+побажаймо	drop	first part of a compound with a hyphen
+генно	drop	first part of a compound with a hyphen
+потемніло	drop	first part of a compound with a hyphen
+вірмено	drop	first part of a compound with a hyphen
+різдвяно	drop	first part of a compound with a hyphen
+лунко	drop	first part of a compound with a hyphen
+славімо	drop	first part of a compound with a hyphen
+комуно	drop	first part of a compound with a hyphen
+посадимо	drop	first part of a compound with a hyphen
+пуско	drop	first part of a compound with a hyphen
+іонно	drop	first part of a compound with a hyphen
+архангело	drop	first part of a compound with a hyphen
+обходимо	drop	first part of a compound with a hyphen
+сільгосппідприємство	drop	first part of a compound with a hyphen
+балико	drop	first part of a compound with a hyphen
+газово	drop	first part of a compound with a hyphen
+герміоно	drop	first part of a compound with a hyphen
+пасажиро	drop	first part of a compound with a hyphen
+асфальто	drop	first part of a compound with a hyphen
+вершково	drop	first part of a compound with a hyphen
+обрядово	drop	first part of a compound with a hyphen
+постимо	drop	first part of a compound with a hyphen
+походимо	drop	first part of a compound with a hyphen
+сербо	drop	first part of a compound with a hyphen
+циліндро	drop	first part of a compound with a hyphen
+портніков	drop	a surname
+афанасьєв	drop	a surname
+гонтарєва	drop	a surname
+бігуса	drop	a surname
+марушевської	drop	a surname
+сергієнко	drop	a surname
+ніколаєнко	drop	a surname
+ісаєнко	drop	a surname
+англійськи	drop	a slip
+німецьки	drop	a slip
+французьки	drop	a slip
+Києва	keep	a name in a case form with "є", which was lost when the texts were first read
+Києвом	keep	a name in a case form with "є", which was lost when the texts were first read
+Миколаєві	keep	a name in a case form with "є", which was lost when the texts were first read
+Миколаєва	keep	a name in a case form with "є", which was lost when the texts were first read
+Сергієм	keep	a name in a case form with "є", which was lost when the texts were first read
+Маріє	keep	a name in a case form with "є", which was lost when the texts were first read
+Андрієм	keep	a name in a case form with "є", which was lost when the texts were first read
+Юрієм	keep	a name in a case form with "є", which was lost when the texts were first read
+Києву	keep	a name in a case form with "є", which was lost when the texts were first read
+Китаєм	keep	a name in a case form with "є", which was lost when the texts were first read
+Євангеліє	keep	a name in a case form with "є", which was lost when the texts were first read
+Японією	keep	a name in a case form with "є", which was lost when the texts were first read
+Румунією	keep	a name in a case form with "є", which was lost when the texts were first read
+Юлією	keep	a name in a case form with "є", which was lost when the texts were first read
+Московією	keep	a name in a case form with "є", which was lost when the texts were first read
+Сєвєродонецьк	keep	a name in a case form with "є", which was lost when the texts were first read
+Анатолієм	keep	a name in a case form with "є", which was lost when the texts were first read
+Віталієм	keep	a name in a case form with "є", which was lost when the texts were first read
+Олексієм	keep	a name in a case form with "є", which was lost when the texts were first read
+Наталією	keep	a name in a case form with "є", which was lost when the texts were first read
+Грузією	keep	a name in a case form with "є", which was lost when the texts were first read
+Марією	keep	a name in a case form with "є", which was lost when the texts were first read
+Францією	keep	a name in a case form with "є", which was lost when the texts were first read
+Англією	keep	a name in a case form with "є", which was lost when the texts were first read
+Австрією	keep	a name in a case form with "є", which was lost when the texts were first read
+Іспанією	keep	a name in a case form with "є", which was lost when the texts were first read
+Кореєю	keep	a name in a case form with "є", which was lost when the texts were first read
+Троєщині	keep	a name in a case form with "є", which was lost when the texts were first read
+Сирією	keep	a name in a case form with "є", which was lost when the texts were first read
+Фінляндією	keep	a name in a case form with "є", which was lost when the texts were first read
+Швейцарією	keep	a name in a case form with "є", which was lost when the texts were first read
+Цельсієм	keep	a name in a case form with "є", which was lost when the texts were first read
+Троєщина	keep	a name in a case form with "є", which was lost when the texts were first read
+Норвегією	keep	a name in a case form with "є", which was lost when the texts were first read
+Софією	keep	a name in a case form with "є", which was lost when the texts were first read
+Валерієм	keep	a name in a case form with "є", which was lost when the texts were first read
+Вікторією	keep	a name in a case form with "є", which was lost when the texts were first read
+Італією	keep	a name in a case form with "є", which was lost when the texts were first read
+Григорієм	keep	a name in a case form with "є", which was lost when the texts were first read
+Британією	keep	a name in a case form with "є", which was lost when the texts were first read
+Чугуєва	keep	a name in a case form with "є", which was lost when the texts were first read
+Індією	keep	a name in a case form with "є", which was lost when the texts were first read
+Дунаєм	keep	a name in a case form with "є", which was lost when the texts were first read
+Миколаєм	keep	a name in a case form with "є", which was lost when the texts were first read
+Чугуєві	keep	a name in a case form with "є", which was lost when the texts were first read
+Євгенією	keep	a name in a case form with "є", which was lost when the texts were first read
+Швецією	keep	a name in a case form with "є", which was lost when the texts were first read
+Естонією	keep	a name in a case form with "є", which was lost when the texts were first read
+Ірландією	keep	a name in a case form with "є", which was lost when the texts were first read
+Почаєві	keep	a name in a case form with "є", which was lost when the texts were first read
+Візантією	keep	a name in a case form with "є", which was lost when the texts were first read
+Грецією	keep	a name in a case form with "є", which was lost when the texts were first read
+Латвією	keep	a name in a case form with "є", which was lost when the texts were first read
+Чорногорією	keep	a name in a case form with "є", which was lost when the texts were first read
+Лідією	keep	a name in a case form with "є", which was lost when the texts were first read
+Геннадієм	keep	a name in a case form with "є", which was lost when the texts were first read
+Георгієм	keep	a name in a case form with "є", which was lost when the texts were first read
+Азією	keep	a name in a case form with "є", which was lost when the texts were first read
+єрусалимський	keep	a name in a case form with "є", which was lost when the texts were first read
+Мойсеєм	keep	a name in a case form with "є", which was lost when the texts were first read
+Анастасією	keep	a name in a case form with "є", which was lost when the texts were first read
+Чехією	keep	a name in a case form with "є", which was lost when the texts were first read
+Києве	keep	a name in a case form with "є", which was lost when the texts were first read
+Біблією	keep	a name in a case form with "є", which was lost when the texts were first read
+Сербією	keep	a name in a case form with "є", which was lost when the texts were first read
+Болгарією	keep	a name in a case form with "є", which was lost when the texts were first read
+Миколаєвом	keep	a name in a case form with "є", which was lost when the texts were first read
+Троєщини	keep	a name in a case form with "є", which was lost when the texts were first read
+Трієста	keep	a name in a case form with "є", which was lost when the texts were first read
+Аравією	keep	a name in a case form with "є", which was lost when the texts were first read
+Сараєво	keep	a name in a case form with "є", which was lost when the texts were first read
+Євангелієм	keep	a name in a case form with "є", which was lost when the texts were first read
+Хорватією	keep	a name in a case form with "є", which was lost when the texts were first read
+дунаєвецький	keep	a name in a case form with "є", which was lost when the texts were first read
+Австралією	keep	a name in a case form with "є", which was lost when the texts were first read
+Данією	keep	a name in a case form with "є", which was lost when the texts were first read
+Єнакієве	keep	a name in a case form with "є", which was lost when the texts were first read
+Почаєва	keep	a name in a case form with "є", which was lost when the texts were first read
+Андрієві	keep	a name in a case form with "є", which was lost when the texts were first read
+Вікіпедією	keep	a name in a case form with "є", which was lost when the texts were first read
+Емілією	keep	a name in a case form with "є", which was lost when the texts were first read
+Македонією	keep	a name in a case form with "є", which was lost when the texts were first read
+Вифлеємі	keep	a name in a case form with "є", which was lost when the texts were first read
+євангельський	keep	a name in a case form with "є", which was lost when the texts were first read
+Бєлгород	keep	a name in a case form with "є", which was lost when the texts were first read
+Арсенієм	keep	a name in a case form with "є", which was lost when the texts were first read
+Гренландією	keep	a name in a case form with "є", which was lost when the texts were first read
+Венецією	keep	a name in a case form with "є", which was lost when the texts were first read
+Євгенієм	keep	a name in a case form with "є", which was lost when the texts were first read
+Вірменією	keep	a name in a case form with "є", which was lost when the texts were first read
+Бельгією	keep	a name in a case form with "є", which was lost when the texts were first read
+Бразилією	keep	a name in a case form with "є", which was lost when the texts were first read
+Португалією	keep	a name in a case form with "є", which was lost when the texts were first read
+Валерією	keep	a name in a case form with "є", which was lost when the texts were first read
+Сергієві	keep	a name in a case form with "є", which was lost when the texts were first read
+Баварією	keep	a name in a case form with "є", which was lost when the texts were first read
+Варфоломієм	keep	a name in a case form with "є", which was lost when the texts were first read
+Албанією	keep	a name in a case form with "є", which was lost when the texts were first read
+Докучаєвськ	keep	a name in a case form with "є", which was lost when the texts were first read
+Докучаєвська	keep	a name in a case form with "є", which was lost when the texts were first read
+Докучаєвську	keep	a name in a case form with "є", which was lost when the texts were first read
+Лівією	keep	a name in a case form with "є", which was lost when the texts were first read
+Олександрією	keep	a name in a case form with "є", which was lost when the texts were first read
+Словенією	keep	a name in a case form with "є", which was lost when the texts were first read
+Йорданією	keep	a name in a case form with "є", which was lost when the texts were first read
+Євразією	keep	a name in a case form with "є", which was lost when the texts were first read
+Єнакієвого	keep	a name in a case form with "є", which was lost when the texts were first read
+Ісландією	keep	a name in a case form with "є", which was lost when the texts were first read
+єлисаветградський	keep	a name in a case form with "є", which was lost when the texts were first read
+Юрієві	keep	a name in a case form with "є", which was lost when the texts were first read
+Матвієм	keep	a name in a case form with "є", which was lost when the texts were first read
+Юлієм	keep	a name in a case form with "є", which was lost when the texts were first read
+Юліє	keep	a name in a case form with "є", which was lost when the texts were first read
+Єнакієвому	keep	a name in a case form with "є", which was lost when the texts were first read
+Зоєю	keep	a name in a case form with "є", which was lost when the texts were first read
+підгаєцький	keep	a name in a case form with "є", which was lost when the texts were first read
+Мойсеєві	keep	a name in a case form with "є", which was lost when the texts were first read
+Трієст	keep	a name in a case form with "є", which was lost when the texts were first read
+Тимофієм	keep	a name in a case form with "є", which was lost when the texts were first read
+Сієна	keep	a name in a case form with "є", which was lost when the texts were first read
+Таврією	keep	a name in a case form with "є", which was lost when the texts were first read
+євпаторійський	keep	a name in a case form with "є", which was lost when the texts were first read
+Вікторіє	keep	a name in a case form with "є", which was lost when the texts were first read
+Сєвєр	keep	a name in a case form with "є", which was lost when the texts were first read
+Китаєві	keep	a name in a case form with "є", which was lost when the texts were first read
+Вифлеєм	keep	a name in a case form with "є", which was lost when the texts were first read
+Вифлеєму	keep	a name in a case form with "є", which was lost when the texts were first read
+Голландією	keep	a name in a case form with "є", which was lost when the texts were first read
+сараєві	keep	a name in a case form with "є", which was lost when the texts were first read
+Югославією	keep	a name in a case form with "є", which was lost when the texts were first read
+вифлеємський	keep	a name in a case form with "є", which was lost when the texts were first read
+Дарієм	keep	a name in a case form with "є", which was lost when the texts were first read
+Трієсті	keep	a name in a case form with "є", which was lost when the texts were first read
+єнакіївський	keep	a name in a case form with "є", which was lost when the texts were first read
+Абхазією	keep	a name in a case form with "є", which was lost when the texts were first read
+Персією	keep	a name in a case form with "є", which was lost when the texts were first read
+Бєлгорода	keep	a name in a case form with "є", which was lost when the texts were first read
+Дунаєві	keep	a name in a case form with "є", which was lost when the texts were first read
+Колумбією	keep	a name in a case form with "є", which was lost when the texts were first read
+Малайзією	keep	a name in a case form with "є", which was lost when the texts were first read
+Севільєю	keep	a name in a case form with "є", which was lost when the texts were first read
+Соломією	keep	a name in a case form with "є", which was lost when the texts were first read
+Шотландією	keep	a name in a case form with "є", which was lost when the texts were first read
+Троєщину	keep	a name in a case form with "є", which was lost when the texts were first read
+Уругваєм	keep	a name in a case form with "є", which was lost when the texts were first read
+Європи	keep	a name with "Є", which was lost when the texts were first read
+Європі	keep	a name with "Є", which was lost when the texts were first read
+Євген	keep	a name with "Є", which was lost when the texts were first read
+Європа	keep	a name with "Є", which was lost when the texts were first read
+Європу	keep	a name with "Є", which was lost when the texts were first read
+Євросоюзу	keep	a name with "Є", which was lost when the texts were first read
+Євгена	keep	a name with "Є", which was lost when the texts were first read
+Євробачення	keep	a name with "Є", which was lost when the texts were first read
+Єгипет	keep	a name with "Є", which was lost when the texts were first read
+Єгипту	keep	a name with "Є", which was lost when the texts were first read
+Євромайдану	keep	a name with "Є", which was lost when the texts were first read
+Єгипті	keep	a name with "Є", which was lost when the texts were first read
+Євгенія	keep	a name with "Є", which was lost when the texts were first read
+Європою	keep	a name with "Є", which was lost when the texts were first read
+Євросоюз	keep	a name with "Є", which was lost when the texts were first read
+Єгор	keep	a name with "Є", which was lost when the texts were first read
+Єрусалим	keep	a name with "Є", which was lost when the texts were first read
+Євгеній	keep	a name with "Є", which was lost when the texts were first read
+Євромайдан	keep	a name with "Є", which was lost when the texts were first read
+Єрусалимі	keep	a name with "Є", which was lost when the texts were first read
+Єва	keep	a name with "Є", which was lost when the texts were first read
+Євробаченні	keep	a name with "Є", which was lost when the texts were first read
+Єрусалиму	keep	a name with "Є", which was lost when the texts were first read
+Євангелія	keep	a name with "Є", which was lost when the texts were first read
+Євразії	keep	a name with "Є", which was lost when the texts were first read
+Ємену	keep	a name with "Є", which was lost when the texts were first read
+Єлизавета	keep	a name with "Є", which was lost when the texts were first read
+Євпаторії	keep	a name with "Є", which was lost when the texts were first read
+Єлизавети	keep	a name with "Є", which was lost when the texts were first read
+Євгенії	keep	a name with "Є", which was lost when the texts were first read
+Євросоюзом	keep	a name with "Є", which was lost when the texts were first read
+Єревані	keep	a name with "Є", which was lost when the texts were first read
+Євгенович	keep	a name with "Є", which was lost when the texts were first read
+Ємен	keep	a name with "Є", which was lost when the texts were first read
+Ємені	keep	a name with "Є", which was lost when the texts were first read
+Єгора	keep	a name with "Є", which was lost when the texts were first read
+Євросоюзі	keep	a name with "Є", which was lost when the texts were first read
+Євразія	keep	a name with "Є", which was lost when the texts were first read
+Єрмак	keep	a name with "Є", which was lost when the texts were first read
+Єрмака	keep	a name with "Є", which was lost when the texts were first read
+Євромайдані	keep	a name with "Є", which was lost when the texts were first read
+Євгеном	keep	a name with "Є", which was lost when the texts were first read
+Євгенівна	keep	a name with "Є", which was lost when the texts were first read
+Євангелії	keep	a name with "Є", which was lost when the texts were first read
+Євпаторія	keep	a name with "Є", which was lost when the texts were first read
+Єрусалима	keep	a name with "Є", which was lost when the texts were first read
+Єви	keep	a name with "Є", which was lost when the texts were first read
+Євгену	keep	a name with "Є", which was lost when the texts were first read
+Єву	keep	a name with "Є", which was lost when the texts were first read
+Єреван	keep	a name with "Є", which was lost when the texts were first read
+Єгиптом	keep	a name with "Є", which was lost when the texts were first read
+Євою	keep	a name with "Є", which was lost when the texts were first read
+Євдокія	keep	a name with "Є", which was lost when the texts were first read
+Єлисаветград	keep	a name with "Є", which was lost when the texts were first read
+Єфименко	keep	a name with "Є", which was lost when the texts were first read
+Євангелій	keep	a name with "Є", which was lost when the texts were first read
+Єгором	keep	a name with "Є", which was lost when the texts were first read
+Євгенію	keep	a name with "Є", which was lost when the texts were first read
+Єлисаветграді	keep	a name with "Є", which was lost when the texts were first read
+Єлизавету	keep	a name with "Є", which was lost when the texts were first read
+Євдокії	keep	a name with "Є", which was lost when the texts were first read
+Єлизаветою	keep	a name with "Є", which was lost when the texts were first read
+Єльського	keep	a name with "Є", which was lost when the texts were first read
+Єлизаветі	keep	a name with "Є", which was lost when the texts were first read
+Єві	keep	a name with "Є", which was lost when the texts were first read
+Єрусалимом	keep	a name with "Є", which was lost when the texts were first read
+Єлисавета	keep	a name with "Є", which was lost when the texts were first read
+Євангеліях	keep	a name with "Є", which was lost when the texts were first read
+Євфрату	keep	a name with "Є", which was lost when the texts were first read
+Єменом	keep	a name with "Є", which was lost when the texts were first read
+Єревана	keep	a name with "Є", which was lost when the texts were first read
+Єлисей	keep	a name with "Є", which was lost when the texts were first read
+Єлисаветграда	keep	a name with "Є", which was lost when the texts were first read
+Євгеновича	keep	a name with "Є", which was lost when the texts were first read
+Євсевій	keep	a name with "Є", which was lost when the texts were first read
+Євгене	keep	a name with "Є", which was lost when the texts were first read
+Євсевія	keep	a name with "Є", which was lost when the texts were first read
+Євфрат	keep	a name with "Є", which was lost when the texts were first read
+Єгорівна	keep	a name with "Є", which was lost when the texts were first read
+Євгенові	keep	a name with "Є", which was lost when the texts were first read
+Єлисея	keep	a name with "Є", which was lost when the texts were first read
+Єревану	keep	a name with "Є", which was lost when the texts were first read
+Євангелію	keep	a name with "Є", which was lost when the texts were first read
+Євдокію	keep	a name with "Є", which was lost when the texts were first read

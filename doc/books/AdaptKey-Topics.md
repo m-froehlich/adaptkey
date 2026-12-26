@@ -824,6 +824,6 @@ Conventions:
 
 | D-695 | LLM Choice for Glide and Autocorrect | glide typing looks at all words between the stroke's first and last letter instead of the 2000 most frequent ones; where several have nearly the same shape, the mini-LLM picks the one that fits the sentence, in amber; in autocorrect it keeps a fitting word the dictionary does not know from being replaced | ← M6 of `llm-integration.md`, plan `llm-autocorrect-glide.md` |
 
-| D-696 | Dictionary Gaps | 14,950 everyday German words that were missing and were therefore changed by autocorrect ("drinnen" to "dringen"): uninflected words, participles, and words the frequency limit of D-688 had left out; then a check whether the other languages have the same gap | ← Measurement of D-695, user approval 2026-12-26, journal `AdaptKey-Dictionary.md` |
+| D-696 | Dictionary Gaps | 14,950 everyday German words that were missing and were therefore changed by autocorrect ("drinnen" to "dringen"): uninflected words, participles, and words the frequency limit of D-688 had left out; then the same for 24 other languages, with tools that find and fill such gaps | ← Measurement of D-695, user approval 2026-12-26, journal `AdaptKey-Dictionary.md` |
 
 **Next free number: D-697.** (Highest assigned: D-696.)

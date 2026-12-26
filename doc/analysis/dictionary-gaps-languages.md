@@ -73,3 +73,53 @@ words up in the raw Wiktionary dumps, the lexicons and the Wikidata lexemes.
 | later | fi, cs, pl, ru, es, sv | rare words with little effect; Finnish endings are a question of file size |
 | nothing | fr, pt, nl, hu, ro, el, tr, id, ms, hr, bs, sr | gap too small or not measurable below 1,000 per billion |
 | no sufficient source | az, sw, uz | a frequency list of everyday language is needed first |
+
+## What was done (2026-12-26)
+
+The user asked for all languages without further questions. `dictionaries/gap_fill.py` chose the words, `<code>/gap_words.tsv` lists them with their
+evidence, `<code>/gap_decisions.tsv` holds what was decided by hand. No old row was removed, and no frequency or category of one changed.
+The packs have version 75, English is version 9.
+
+| Language | Words added | Right words changed, before → after | Slips repaired, before → after |
+|---|---|---|---|
+| en | 15,494 | 29 → 18 of 7,487 | 1,336 → 1,332 of 3,014 |
+| uk | 2,121 | 32 → 12 of 4,759 | 990 → 1,001 of 1,838 |
+| lv | 799 | 268 → 256 of 8,244 | 1,254 → 1,256 of 3,070 |
+| sk | 664 | 89 → 90 of 5,946 | 1,395 → 1,395 of 2,943 |
+| lt | 1,925 | 222 → 224 of 6,840 | 1,039 → 1,043 of 2,355 |
+| tl | 506 | 359 → 353 of 7,903 | 1,272 → 1,273 of 3,301 |
+| et | 2,792 | 205 → 70 of 6,634 | 939 → 966 of 2,556 |
+| it | 3,255 | 29 → 29 of 3,882 | 825 → 825 of 1,966 |
+| cs | 21,708 | 45 → 36 of 6,164 | 735 → 734 of 2,003 |
+| es | 3,246 | 4 → 4 of 14,024 | 1,371 → 1,370 of 3,503 |
+| fr | 1,906 | 8 → 8 of 4,108 | 556 → 556 of 1,358 |
+| pt | 1,127 | 23 → 23 of 9,834 | 1,418 → 1,417 of 3,272 |
+| nl | 2,433 | 9 → 9 of 6,100 | 766 → 765 of 1,962 |
+| sv | 5,011 | 22 → 20 of 11,137 | 1,277 → 1,277 of 3,351 |
+| nb | 8,070 | 33 → 30 of 8,520 | 1,251 → 1,251 of 3,225 |
+| da | 77 | 28 → 27 of 4,851 | 706 → 706 of 1,772 |
+| tr | 124 | 134 → 132 of 6,958 | 1,101 → 1,102 of 3,179 |
+| el | 71 | 26 → 27 of 5,516 | 938 → 939 of 2,172 |
+| sw | 264 | 27 → 26 of 997 | 154 → 154 of 358 |
+| pl | 6,839 | 23 → 19 of 3,905 | 997 → 995 of 2,730 |
+| ru | 6,362 | 4 → 4 of 4,646 | 762 → 762 of 1,975 |
+| fi | 19,979 | not measured | not measured |
+| az, uz | 215 / 23 | not measured | not measured |
+
+Measured with the app's own code on sentences of the Universal Dependencies treebanks, without word pairs. **These are news and literature,** where the
+missing everyday words are rare, so the gain while chatting should be larger. The Estonian numbers are too good: part of its words were
+found in the same treebank. The lists changed a little after some of these runs (names in Ukrainian, slips in Estonian).
+
+English words that are common in German as well ("mythos", "tora") were left out: an English row keeps German slips from being corrected, and a test
+guards that.
+
+**Left as they are:** hr, bs, sr, hu, ro and id, where fewer than 50 mostly colloquial words were left, and ms, whose list was mostly chat spelling.
+
+**Causes found on the way**
+- **Ukrainian:** the texts were first read without the letter "є", so the original dictionary had not one word with it. D-688 brought back the more common
+  ones the sources know, but no names: "Європа", "Києва", "Євген" and "Андрієм" were still missing. They are in now.
+- **Danish, Lithuanian, Slovak, Tagalog:** words no source has were taken if they follow from a known word by rule, or are common and look like the
+  language. In the samples nearly all of them were right.
+
+**Still open:** a check by native speakers. Lithuanian still lacks many forms: 593 of 6,840 words of the treebank are unknown. Danish and Norwegian
+need a second source. Azerbaijani, Swahili, Uzbek and Estonian need a frequency list of everyday language.

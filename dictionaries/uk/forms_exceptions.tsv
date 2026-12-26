@@ -1,0 +1,5 @@
+# Words whose lemma link deliberately deviates from forms.tsv (word, lemma or nothing, reason).
+Києва		keeps "київ" linked to "кий" (D-696)
+Києвом		keeps "київ" linked to "кий" (D-696)
+Києву		keeps "київ" linked to "кий" (D-696)
+Києве		keeps "київ" linked to "кий" (D-696)

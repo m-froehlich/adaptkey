@@ -1832,6 +1832,7 @@ sesini	2225	OTHER
 kanat	2224	NOUN,OTHER
 romantik	2223	NOUN,OTHER
 bağlantılar	2221	NOUN,OTHER	bağlantı
+sizce	2221	OTHER
 süresi	2219	OTHER
 adil	2219	ADJECTIVE
 bas	2216	NOUN,OTHER
@@ -3069,6 +3070,7 @@ ağırlık	1308	NOUN,OTHER
 güvenliği	1308	NOUN,OTHER	güvenlik
 zamanlı	1308	ADJECTIVE
 tasarlanmış	1308	OTHER
+neymiş	1308	ADJECTIVE	ne
 nedenlerden	1307	NOUN,OTHER	neden
 larda	1306	OTHER
 polonya	1306	PROPER_NOUN
@@ -4023,6 +4025,7 @@ devri	992	NOUN,ADJECTIVE
 testi	992	NOUN,OTHER
 adres	992	NOUN,OTHER
 almadan	992	NOUN,OTHER	almak
+buyrun	992	OTHER
 davranış	991	NOUN,OTHER
 cinsi	991	NOUN,ADJECTIVE	cins
 global	991	ADJECTIVE
@@ -6495,6 +6498,7 @@ tarihin	598	NOUN,OTHER	tarih
 görmektedir	598	OTHER	görmek
 rejim	598	NOUN,OTHER
 getirecek	598	VERB	getirmek
+düşünsene	598	VERB
 kaleyi	597	NOUN,OTHER	kale
 görüntüleme	597	NOUN,OTHER
 devamlı	597	ADJECTIVE
@@ -7533,6 +7537,7 @@ fan	509	NOUN,OTHER
 ameliyatı	509	NOUN,OTHER	ameliyat
 istemek	509	VERB
 olmamalıydı	509	VERB	olmak
+ağrıyor	509	VERB
 hac	508	NOUN,OTHER
 ülkelerinin	508	NOUN,OTHER	ülke
 musul	508	NOUN,OTHER
@@ -9920,6 +9925,7 @@ par	377	VERB
 sesleniyorum	377	VERB	seslenmek
 öneriyorum	377	VERB	önermek
 öğrencilerimize	377	NOUN,OTHER	öğrenci
+söylesene	377	VERB
 öğrenen	376	OTHER	öğrenmek
 logosu	376	NOUN,OTHER	logo
 eczacılık	376	NOUN,OTHER
@@ -10312,6 +10318,7 @@ derdim	360	VERB	demek
 kullan	360	OTHER
 hâl	360	NOUN,OTHER
 gittiğimiz	360	NOUN,VERB,OTHER	gitmek
+gelsene	360	VERB
 kapasite	359	NOUN,OTHER
 ne-et-loire	359	OTHER
 dönüşen	359	OTHER	dönüşmek
@@ -10710,6 +10717,7 @@ komple	344	ADJECTIVE
 izliyorum	344	VERB	izlemek
 zekâ	344	NOUN,OTHER
 uyandığımda	344	VERB	uyanmak
+sağolun	344	NOUN,OTHER	sağol
 fire	343	NOUN,ADJECTIVE
 kazanmaya	343	NOUN,VERB	kazanmak
 geçmesine	343	NOUN,OTHER	geçmek
@@ -12118,6 +12126,7 @@ yaşayacak	300	VERB	yaşamak
 buyurdu	300	VERB
 olabilirim	300	OTHER	olmak
 hemde	300	OTHER
+lâzım	300	ADJECTIVE
 oluşuyordu	299	OTHER	oluşmak
 tanıtılan	299	OTHER
 isviçreli	299	PROPER_NOUN
@@ -13137,6 +13146,7 @@ saçlarım	273	NOUN,OTHER	saç
 seviyorsan	273	VERB	sevmek
 sorarım	273	VERB	sormak
 tanıştık	273	VERB	tanışmak
+versene	273	VERB
 yugoslavya	272	PROPER_NOUN
 geçirmiştir	272	OTHER	geçirmek
 seslendirdi	272	OTHER	seslendirmek
@@ -13397,6 +13407,7 @@ düşünemiyorum	267	VERB	düşünmek
 etrafımda	267	NOUN,OTHER	etraf
 insanlarız	267	NOUN,OTHER	insan
 oynadık	267	VERB	oynamak
+anlatsana	267	VERB
 liderliğindeki	266	OTHER
 ındiana	266	OTHER
 kongo	266	PROPER_NOUN
@@ -17058,6 +17069,8 @@ aklınızda	203	NOUN,OTHER	akıl
 altıma	203	NOUN,OTHER	alt
 amını	203	NOUN,OTHER	am
 ülkemde	203	NOUN,OTHER	ülke
+miydin	203	OTHER
+nasıldır	203	OTHER
 sayımına	202	NOUN,OTHER	sayım
 ribaund	202	NOUN,OTHER
 ova	202	NOUN,OTHER
@@ -17456,6 +17469,7 @@ tanıdığın	198	NOUN,VERB,OTHER	tanımak
 vardın	198	VERB	varmak
 yaptırıyor	198	VERB	yaptırmak
 üyelerimiz	198	NOUN,OTHER	üye
+ahlâk	198	NOUN,OTHER
 kültürde	197	NOUN,OTHER	kültür
 halifesi	197	NOUN,OTHER	halife
 bölgedir	197	OTHER
@@ -18165,6 +18179,7 @@ yazabilirsiniz	189	VERB	yazmak
 özlemişim	189	VERB	özlemek
 öğret	189	VERB
 şehitlerimizi	189	NOUN,OTHER	şehit
+nasıldı	189	OTHER
 portekizce	188	ADJECTIVE
 metredir	188	OTHER
 kiliseler	188	NOUN,OTHER	kilise
@@ -18469,6 +18484,7 @@ bayanlara	185	NOUN,OTHER	bayan
 ellerime	185	NOUN,OTHER	el
 baksın	185	VERB	bakmak
 istemiyorsanız	185	VERB	istemek
+buymuş	185	ADJECTIVE	bu
 rika	184	OTHER
 versiyonları	184	OTHER
 içerebilir	184	OTHER	içermek
@@ -18818,6 +18834,7 @@ hakkım	181	NOUN,OTHER	hak
 aradığınız	181	OTHER	aramak
 durumumu	181	NOUN,OTHER	durum
 dünyanızı	181	NOUN,OTHER	dünya
+düşünsenize	181	VERB
 bavyera	180	PROPER_NOUN
 lizbon	180	PROPER_NOUN
 giray	180	NOUN,OTHER
@@ -19298,6 +19315,7 @@ yapmadığım	176	NOUN,VERB,OTHER	yapmak
 yazdığınız	176	NOUN,VERB,OTHER	yazmak
 zannediyor	176	VERB	zannetmek
 çıktığın	176	NOUN,VERB,OTHER	çıkmak
+kalbimle	176	NOUN,OTHER
 mezunudur	175	OTHER
 çevrilmiştir	175	OTHER	çevrilmek
 havalimanları	175	NOUN,OTHER	havalimanı
@@ -19695,6 +19713,7 @@ vampire	172	NOUN,OTHER	vampir
 yapacağımızı	172	NOUN,VERB,OTHER	yapmak
 yapacağın	172	NOUN,VERB,OTHER	yapmak
 şaşırmadım	172	VERB	şaşırmak
+miydiniz	172	OTHER
 partizan	171	NOUN,OTHER
 tottenham	171	OTHER
 öldürülür	171	VERB	öldürülmek
@@ -20006,6 +20025,7 @@ geçmişimiz	169	NOUN,OTHER	geçmek
 karnım	169	NOUN,OTHER	karın
 şehrimize	169	NOUN,OTHER	şehir
 gelirsen	169	VERB	gelmek
+tabiî	169	ADJECTIVE,OTHER
 helsinki	168	PROPER_NOUN
 kazasının	168	NOUN,OTHER	kaza
 turnuvayı	168	NOUN,OTHER	turnuva
@@ -20420,6 +20440,7 @@ gitmem	165	NOUN,VERB	gitmek
 bayanı	165	NOUN,OTHER	bayan
 günümün	165	NOUN,OTHER	gün
 üstümü	165	NOUN,OTHER	üst
+öyleyim	165	ADJECTIVE	öyle
 yarışmacıları	164	OTHER
 sürülmüştür	164	OTHER	sürülmek
 ressamlar	164	NOUN,OTHER	ressam
@@ -21298,6 +21319,8 @@ yakıştı	157	VERB
 zannettim	157	VERB	zannetmek
 çattı	157	VERB	çatmak
 şehitlerimize	157	NOUN,OTHER	şehit
+varsınız	157	ADJECTIVE	var
+şanslıyım	157	ADJECTIVE	şanslı
 vilayeti	156	NOUN,OTHER	vilayet
 kanserinden	156	OTHER
 uganda	156	PROPER_NOUN
@@ -23466,6 +23489,7 @@ topladım	140	VERB	toplamak
 umursamıyorum	140	VERB	umursamak
 zannediyorum	140	VERB	zannetmek
 şehitlerimiz	140	NOUN,OTHER	şehit
+bileli	140	VERB
 türdür	139	OTHER
 memeliler	139	NOUN,OTHER
 romancı	139	NOUN,OTHER
@@ -24385,6 +24409,8 @@ yıkılıyor	134	VERB	yıkılmak
 üzülüyor	134	VERB	üzülmek
 şaşırtıyor	134	VERB	şaşırtmak
 şerefsizin	134	NOUN,OTHER	şerefsiz
+anneciğim	134	NOUN,OTHER
+yapsana	134	VERB
 komünleri	133	OTHER
 mahalledir	133	OTHER
 taslakları	133	OTHER
@@ -24917,6 +24943,7 @@ vazgeçin	131	VERB	vazgeçmek
 yapacağınızı	131	NOUN,VERB,OTHER	yapmak
 öğrendin	131	VERB	öğrenmek
 şükranlarımı	131	NOUN,OTHER	şükran
+peşindeyiz	131	ADJECTIVE	peşinde
 normandiya	130	PROPER_NOUN
 olimpiyatı	130	NOUN,OTHER	olimpiyat
 hintçe	130	ADJECTIVE
@@ -25483,6 +25510,7 @@ yaptır	128	VERB
 yapıştı	128	VERB	yapışmak
 çevremde	128	NOUN,OTHER	çevre
 çıktığımda	128	NOUN,VERB,OTHER	çıkmak
+etsene	128	VERB
 nikolay	127	OTHER
 ekvador	127	PROPER_NOUN
 oltu	127	PROPER_NOUN
@@ -26240,6 +26268,7 @@ yakalandım	125	VERB	yakalanmak
 yediğiniz	125	NOUN,VERB,OTHER	yemek
 yüzünüzden	125	NOUN,OTHER	yüz
 çıkamıyorum	125	VERB	çıkmak
+şanslısın	125	ADJECTIVE	şanslı
 oyuncudur	124	OTHER
 halefi	124	NOUN,OTHER	halef
 adlandırılmıştır	124	OTHER	adlandırılmak
@@ -26742,6 +26771,7 @@ veremiyor	122	VERB	vermek
 çocukluğumda	122	NOUN,OTHER	çocukluk
 ödeniyor	122	VERB	ödenmek
 şuana	122	NOUN,OTHER	şua
+yapıcam	122	VERB
 paraguay	121	PROPER_NOUN
 tarihlenen	121	OTHER
 prodüktör	121	NOUN,OTHER
@@ -27249,6 +27279,8 @@ zormuş	119	ADJECTIVE	zor
 çocuksun	119	NOUN,OTHER	çocuk
 öğreniyorsun	119	VERB	öğrenmek
 şükret	119	VERB
+baksanıza	119	VERB
+şanslısınız	119	ADJECTIVE	şanslı
 carey	118	OTHER
 sonbaharında	118	NOUN,OTHER	sonbahar
 kleopatra	118	OTHER
@@ -27572,6 +27604,7 @@ konuşsak	117	VERB	konuşmak
 takın	117	VERB	takmak
 yerdik	117	VERB	yemek
 çalışırsanız	117	VERB	çalışmak
+seviyormuş	117	VERB
 şarkıcıları	116	NOUN,OTHER	şarkıcı
 kıtalararası	116	OTHER
 dillerinin	116	NOUN,OTHER	dil
@@ -28180,6 +28213,7 @@ sevgilerimi	114	NOUN,OTHER	sevgi
 unutmayınız	114	VERB	unutmak
 uyuyup	114	VERB	uyumak
 özleyeceğim	114	VERB	özlemek
+peşindeyim	114	ADJECTIVE	peşinde
 adlandırılmış	113	OTHER	adlandırılmak
 yayınlamıştır	113	OTHER	yayınlamak
 etkilenmiştir	113	OTHER	etkilenmek
@@ -28827,6 +28861,8 @@ yüreğimi	111	NOUN,OTHER	yürek
 ölebilirim	111	VERB	ölmek
 öğrenemedim	111	VERB	öğrenmek
 öğretmenlerimize	111	NOUN,OTHER	öğretmen
+moralim	111	NOUN,OTHER	moral
+peşindesin	111	ADJECTIVE	peşinde
 enstrümantal	110	ADJECTIVE
 albümlerini	110	NOUN,OTHER	albüm
 abdülmecid	110	OTHER
@@ -29211,6 +29247,7 @@ uzaklaş	109	VERB
 yaşatıyor	109	VERB	yaşatmak
 yiyebilirsiniz	109	VERB	yimek
 şükranla	109	NOUN,OTHER	şükran
+mıydın	109	OTHER
 yazarıdır	108	OTHER
 taarruzu	108	NOUN,OTHER	taarruz
 peron	108	NOUN,OTHER
@@ -29843,6 +29880,7 @@ yanılmışım	106	VERB	yanılmak
 yarattın	106	VERB	yaratmak
 yazımız	106	NOUN,OTHER	yazı
 üşüdüm	106	VERB	üşümek
+buyum	106	ADJECTIVE	bu
 direktörler	105	NOUN,OTHER	direktör
 kiralandı	105	OTHER	kiralanmak
 ragbi	105	NOUN,OTHER
@@ -30288,6 +30326,10 @@ yattığım	104	VERB	yatmak
 yazabilirim	104	VERB	yazmak
 çalıştığın	104	NOUN,VERB,OTHER	çalışmak
 çektiğimi	104	NOUN,VERB,OTHER	çekmek
+geleli	104	VERB
+içindeler	104	ADJECTIVE
+mıymış	104	OTHER
+öylesin	104	ADJECTIVE	öyle
 filmografi	103	NOUN,OTHER
 galaksidir	103	OTHER
 komşudur	103	OTHER
@@ -30949,6 +30991,9 @@ etmemeliyseler	102	VERB	etmek
 etmemelilerse	102	VERB	etmek
 gidecektik	102	VERB	gitmek
 saklıyorum	102	VERB	saklamak
+doluyum	102	ADJECTIVE	dolu
+müyüm	102	OTHER
+olsana	102	VERB
 basketbolcular	101	NOUN,OTHER	basketbolcu
 ein	101	OTHER
 macos	101	OTHER
@@ -31593,6 +31638,7 @@ yaşadığımızı	99	NOUN,VERB,OTHER	yaşamak
 âlemde	99	NOUN,ADJECTIVE,OTHER	âlem
 çevrenizde	99	NOUN,OTHER	çevre
 üşüyor	99	VERB	üşümek
+nerelisin	99	ADJECTIVE	nereli
 mahk	98	OTHER
 prömiyeri	98	NOUN,OTHER	prömiyer
 yıkılmıştır	98	OTHER	yıkılmak
@@ -32143,6 +32189,8 @@ yüzümüzü	97	NOUN,OTHER	yüz
 özelikle	97	NOUN,OTHER	özelik
 üzecek	97	VERB	üzmek
 şansıma	97	NOUN,OTHER	şans
+ilâhî	97	NOUN,ADJECTIVE,OTHER
+şanslıyız	97	ADJECTIVE	şanslı
 euphorbia	96	OTHER
 honduras	96	PROPER_NOUN
 malmö	96	OTHER
@@ -32719,6 +32767,7 @@ yazdığımı	95	NOUN,VERB,OTHER	yazmak
 çıkamıyor	95	VERB	çıkmak
 öperim	95	VERB	öpmek
 öğrencimiz	95	NOUN,OTHER	öğrenci
+kararlıyız	95	ADJECTIVE	kararlı
 parishler	94	OTHER
 defnedilenler	94	OTHER	defnedilmek
 eyaletleri	94	NOUN,OTHER	eyalet
@@ -34149,6 +34198,8 @@ zihnimde	90	NOUN,OTHER	zihin
 çiziyorum	90	VERB	çizmek
 öğrenciyim	90	NOUN,OTHER	öğrenci
 şaşırmam	90	NOUN,VERB,OTHER	şaşırmak
+alsana	90	VERB
+mıydım	90	OTHER
 diskografi	89	NOUN,OTHER
 familyasıdır	89	OTHER
 fiji	89	PROPER_NOUN
@@ -35386,6 +35437,7 @@ yokuz	86	ADJECTIVE
 üyelerimize	86	NOUN,OTHER	üye
 şişti	86	VERB	şişmek
 şunların	86	OTHER
+annecim	86	NOUN,OTHER
 herschel	85	OTHER
 pgc	85	OTHER
 bilbao	85	OTHER
@@ -36232,6 +36284,9 @@ veremezsin	84	VERB	vermek
 özgürüm	84	ADJECTIVE	özgür
 öğrensin	84	VERB
 şehidimiz	84	NOUN,OTHER	şehit
+maddî	84	ADJECTIVE
+nolur	84	VERB
+yapıcaz	84	VERB
 demografi	83	NOUN,OTHER
 rüzg	83	OTHER
 lübnanlı	83	NOUN,ADJECTIVE
@@ -36657,6 +36712,9 @@ gitseniz	83	VERB	gitmek
 gitmiyorsa	83	VERB	gitmek
 kaybetmeyin	83	VERB	kaybetmek
 sürdüreceğiz	83	VERB	sürdürmek
+güçlüyüm	83	ADJECTIVE	güçlü
+güçlüyüz	83	ADJECTIVE	güçlü
+peşindeler	83	ADJECTIVE	peşinde
 bğmsz	82	OTHER
 beldeleri	82	OTHER
 atletleri	82	NOUN,OTHER	atlet
@@ -38202,6 +38260,7 @@ yüzümün	79	NOUN,OTHER	yüz
 çaremiz	79	NOUN,OTHER	çare
 şansınızı	79	NOUN,OTHER	şans
 şifremi	79	NOUN,OTHER	şifre
+başlayalı	79	VERB
 carabus	78	OTHER
 tramvayı	78	NOUN,OTHER	tramvay
 hatayspor	78	OTHER
@@ -38876,6 +38935,9 @@ yarrağı	77	NOUN,OTHER	yarrak
 özgürüz	77	ADJECTIVE	özgür
 öğrenirsiniz	77	VERB	öğrenmek
 şaşıracaksınız	77	VERB	şaşırmak
+böylesin	77	ADJECTIVE	böyle
+güçlüsün	77	ADJECTIVE	güçlü
+utanılacak	77	VERB
 güreşçileri	76	NOUN,OTHER	güreşçi
 silene	76	OTHER	silmek
 btp	76	OTHER
@@ -39848,6 +39910,9 @@ yazdıklarım	75	NOUN,OTHER
 yoruldun	75	VERB	yorulmak
 zannediyorsunuz	75	VERB	zannetmek
 şaşırdık	75	VERB	şaşırmak
+aynısınız	75	ADJECTIVE
+görmeyeli	75	VERB
+çıkalı	75	VERB
 shy	74	OTHER
 çekya	74	PROPER_NOUN
 habenaria	74	OTHER
@@ -40345,6 +40410,8 @@ düşüyorum	74	VERB	düşmek
 ölmüyorsun	74	VERB	ölmek
 ölmüyor	74	VERB	ölmek
 ölmeyecek	74	VERB	ölmek
+emeklilere	74	NOUN,OTHER	emekli
+mıydınız	74	OTHER
 eucalyptus	73	OTHER
 muharebeleri	73	NOUN,OTHER	muharebe
 rie	73	OTHER
@@ -44782,6 +44849,8 @@ zorlandım	70	VERB	zorlanmak
 ödediğim	70	VERB	ödemek
 önemsiyoruz	70	VERB	önemsemek
 şükranlarımızı	70	NOUN,OTHER	şükran
+böyleyse	70	ADJECTIVE	böyle
+oğlumla	70	NOUN,OTHER
 ressamları	69	OTHER
 incelenmemiş	69	VERB	incelenmek
 ssc	69	OTHER
@@ -45650,6 +45719,8 @@ zekiyim	69	ADJECTIVE	zeki
 çiğneyip	69	VERB	çiğnemek
 öğrencilerimizle	69	NOUN,OTHER	öğrenci
 üzülürüm	69	VERB	üzülmek
+aşıktım	69	ADJECTIVE	aşık
+miydik	69	OTHER
 sosyaldemokrat	68	OTHER
 hanlığı	68	NOUN,OTHER	hanlık
 dioscorea	68	OTHER
@@ -47566,6 +47637,9 @@ zannediyorlar	67	VERB	zannetmek
 öğrenmeniz	67	NOUN,VERB,OTHER	öğrenmek
 üstadım	67	NOUN,OTHER	üstat
 üzülmüştüm	67	VERB	üzülmek
+düşünmemek	67	VERB
+gelsenize	67	VERB
+olalı	67	VERB
 mirasları	66	OTHER
 herpetolog	66	OTHER
 teoremi	66	NOUN,OTHER	teorem
@@ -48823,6 +48897,7 @@ yemesin	66	VERB	yemek
 yemeyiniz	66	VERB	yemek
 yemesinler	66	VERB	yemek
 yollayın	66	VERB	yollamak
+öyleymiş	66	ADJECTIVE	öyle
 schefflera	65	OTHER
 berberis	65	OTHER
 ğıt	65	OTHER
@@ -51313,6 +51388,9 @@ yaşayabilirim	64	VERB	yaşamak
 özlüyoruz	64	VERB	özlemek
 öğrettim	64	VERB	öğretmek
 şaşıyorum	64	VERB	şaşmak
+içindesiniz	64	ADJECTIVE
+sorsana	64	VERB
+uçuşuyor	64	VERB
 pok	63	OTHER
 türetilmiştir	63	OTHER	türetilmek
 holokost	63	NOUN,OTHER
@@ -52618,6 +52696,10 @@ zihnim	63	NOUN,OTHER	zihin
 çıkamazsın	63	VERB	çıkmak
 öğrenecekler	63	VERB	öğrenmek
 üretiyoruz	63	VERB	üretmek
+farzet	63	VERB
+keyifliydi	63	ADJECTIVE	keyifli
+miymiş	63	OTHER
+peşindesiniz	63	ADJECTIVE	peşinde
 cermen	62	PROPER_NOUN
 heidelberg	62	OTHER
 görüntülediği	62	OTHER	görüntülemek
@@ -55707,6 +55789,9 @@ zannediyordum	61	VERB	zannetmek
 şaşırmıştım	61	VERB	şaşırmak
 şaşırt	61	VERB
 şüpheliyim	61	NOUN,ADJECTIVE,OTHER	şüpheli
+içindesin	61	ADJECTIVE
+kalbinle	61	NOUN,OTHER
+nasılmış	61	OTHER
 okyanusya	60	PROPER_NOUN
 nehirdir	60	OTHER
 bohemya	60	OTHER
@@ -56795,6 +56880,10 @@ yattığın	60	VERB	yatmak
 üzülüyorsun	60	VERB	üzülmek
 şansımızı	60	NOUN,OTHER	şans
 şeklim	60	NOUN,OTHER	şekil
+anneyim	60	NOUN,OTHER
+atsana	60	VERB
+azcık	60	ADJECTIVE,OTHER
+şöförü	60	NOUN,OTHER	şöför
 yürütmüştür	59	OTHER	yürütmek
 pandemisinden	59	NOUN,OTHER	pandemi
 zur	59	OTHER
@@ -60016,6 +60105,8 @@ yüreklere	58	NOUN,OTHER	yürek
 çıkamazsınız	58	VERB	çıkmak
 üretiyorlar	58	VERB	üretmek
 üyelerimizle	58	NOUN,OTHER	üye
+gururluyum	58	ADJECTIVE	gururlu
+sorumluyuz	58	ADJECTIVE	sorumlu
 piyemonte	57	OTHER
 aaaaaa	57	OTHER
 zelandalı	57	OTHER
@@ -62369,6 +62460,9 @@ zekisin	57	ADJECTIVE	zeki
 üyelerimizi	57	NOUN,OTHER	üye
 şaşırdınız	57	VERB	şaşırmak
 şifrenizi	57	NOUN,OTHER	şifre
+ayrılalı	57	VERB
+açsana	57	VERB
+moralin	57	NOUN,OTHER	moral
 belirsizdir	56	OTHER
 başpiskoposu	56	NOUN,OTHER	başpiskopos
 caf	56	OTHER
@@ -64655,6 +64749,7 @@ ziyaretime	56	NOUN,OTHER	ziyaret
 âlimleri	56	NOUN,OTHER	âlim
 çaldığım	56	VERB	çalmak
 öğreniyorlar	56	VERB	öğrenmek
+endişeliyim	56	ADJECTIVE	endişeli
 galiçya	55	OTHER
 tallinn	55	PROPER_NOUN
 güreşçidir	55	OTHER
@@ -66469,6 +66564,10 @@ kesmesinler	55	VERB	kesmek
 seyrettim	55	VERB	seyretmek
 takıldım	55	VERB	takılmak
 yatarım	55	VERB	yatmak
+alalı	55	VERB
+hayallerle	55	NOUN,OTHER
+kararlıyım	55	ADJECTIVE	kararlı
+konuşmamak	55	VERB
 ky	54	OTHER
 futtoboru	54	OTHER
 kiros	54	OTHER
@@ -70206,6 +70305,8 @@ yurdumuz	53	NOUN,OTHER	yurt
 ısmarla	53	VERB
 şeklimiz	53	NOUN,OTHER	şekil
 şıkkı	53	NOUN,OTHER	şık
+moralimi	53	NOUN,OTHER	moral
+söylememek	53	VERB
 spurs	52	OTHER
 editörlüğünü	52	OTHER
 chiba	52	OTHER
@@ -72716,6 +72817,10 @@ yırttım	52	VERB	yırtmak
 özleyeceksin	52	VERB	özlemek
 öğrencilerime	52	NOUN,OTHER	öğrenci
 şaşırdın	52	VERB	şaşırmak
+sorumlusunuz	52	ADJECTIVE	sorumlu
+söylesenize	52	VERB
+tanıdıklarım	52	NOUN,OTHER
+şaşkınım	52	ADJECTIVE	şaşkın
 stadyumları	51	NOUN,OTHER	stadyum
 metleri	51	OTHER
 thecla	51	OTHER
@@ -76652,6 +76757,9 @@ zıplıyor	50	VERB	zıplamak
 ölüyüm	50	NOUN,OTHER	ölü
 öve	50	VERB	övmek
 üzüldün	50	VERB	üzülmek
+aynıyız	50	ADJECTIVE
+işsizim	50	ADJECTIVE	işsiz
+şeysi	50	NOUN,OTHER
 starr	49	OTHER
 manuil	49	OTHER
 nahiyesi	49	OTHER
@@ -80286,6 +80394,10 @@ yüreğiniz	49	NOUN,OTHER	yürek
 önerimiz	49	NOUN,OTHER	öneri
 özleyeceğiz	49	VERB	özlemek
 öğrenemedik	49	VERB	öğrenmek
+bağlıyız	49	ADJECTIVE	bağlı
+duymamak	49	VERB
+efenim	49	OTHER
+şanslılar	49	ADJECTIVE	şanslı
 izlandalı	48	ADJECTIVE
 naibi	48	NOUN,OTHER	naib
 türkçedeki	48	OTHER
@@ -87413,6 +87525,8 @@ takmıyor	47	VERB	takmak
 çıkarmasın	47	VERB	çıkarmak
 çıkarmayınız	47	VERB	çıkarmak
 çıkarmasınlar	47	VERB	çıkarmak
+dercesine	47	VERB
+sorumlusun	47	ADJECTIVE	sorumlu
 cava	46	OTHER
 georgios	46	OTHER
 hertha	46	OTHER
@@ -90099,6 +90213,8 @@ istemeyiniz	46	VERB	istemek
 istemesinler	46	VERB	istemek
 sikiyor	46	VERB	sikmek
 takmam	46	VERB	takmak
+gururluyuz	46	ADJECTIVE	gururlu
+kamaştırıyor	46	VERB
 sürümler	45	NOUN,OTHER	sürüm
 rosario	45	OTHER
 antropolog	45	NOUN,OTHER
@@ -92873,6 +92989,9 @@ tutmamalılarsa	45	VERB	tutmak
 tutmasın	45	VERB	tutmak
 tutmayınız	45	VERB	tutmak
 tutmasınlar	45	VERB	tutmak
+anlasana	45	VERB
+merhametlidir	45	ADJECTIVE	merhametli
+sevmemek	45	VERB
 eleştirmiştir	44	OTHER	eleştirmek
 gezegenimsi	44	NOUN,ADJECTIVE
 bhutan	44	PROPER_NOUN
@@ -95419,6 +95538,9 @@ takalım	44	VERB	takmak
 yaklaştık	44	VERB	yaklaşmak
 yaklaşıyoruz	44	VERB	yaklaşmak
 yanıyorum	44	VERB	yanmak
+borçlusun	44	ADJECTIVE	borçlu
+endişeliyiz	44	ADJECTIVE	endişeli
+konuşsana	44	VERB
 metinlerinde	43	NOUN,OTHER	metin
 gamba	43	NOUN,OTHER
 efefef	43	OTHER
@@ -99581,6 +99703,8 @@ tanımasınlar	43	VERB	tanımak
 öldürmesin	43	VERB	öldürmek
 öldürmeyiniz	43	VERB	öldürmek
 öldürmesinler	43	VERB	öldürmek
+inanmamak	43	VERB
+şaşırmamak	43	VERB
 vasal	42	OTHER
 veritabanları	42	NOUN,OTHER
 jülyen	42	ADJECTIVE

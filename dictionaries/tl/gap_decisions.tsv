@@ -1,0 +1,31 @@
+# D-696: decisions made when reading the selection of gap_fill.py (word, "keep" or "drop", reason).
+mapag	drop	part of a word with a hyphen
+kamag	drop	part of a word with a hyphen
+magpa	drop	part of a word with a hyphen
+magka	drop	part of a word with a hyphen
+nagka	drop	part of a word with a hyphen
+pagkaka	drop	part of a word with a hyphen
+pagmamay	drop	part of a word with a hyphen
+pagsang	drop	part of a word with a hyphen
+isinaalang	drop	part of a word with a hyphen
+isasaalang	drop	part of a word with a hyphen
+nagdadalawang	drop	part of a word with a hyphen
+aaway	drop	part of a word with a hyphen
+manlang	drop	two words
+sakanila	drop	two words
+hihihi	drop	laughter
+hehehe	drop	laughter
+hahaha	drop	laughter
+nagpa	drop	part of a word with a hyphen
+nagmamay	drop	part of a word with a hyphen
+pagkakatawang	drop	part of a word with a hyphen
+pagpapa	drop	part of a word with a hyphen
+mangilan	drop	part of a word with a hyphen
+kalaking	drop	part of a word with a hyphen
+sumasang	drop	part of a word with a hyphen
+pagkakasunud	drop	part of a word with a hyphen
+mike	drop	a name
+indian	drop	a name
+mars	drop	a name
+indi	drop	a name
+jet	drop	a name

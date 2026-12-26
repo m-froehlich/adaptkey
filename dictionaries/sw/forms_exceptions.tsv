@@ -1,0 +1,10 @@
+# Words whose lemma link deliberately deviates from forms.tsv (word, lemma or nothing, reason).
+kuonyesha		far more common than "onyesha" (D-696)
+kubadilisha		far more common than "badilisha" (D-696)
+kuunganisha		far more common than "unganisha" (D-696)
+inaonyesha		far more common than "onyesha" (D-696)
+kushughulikia		far more common than "shughulikia" (D-696)
+alionyesha		far more common than "onyesha" (D-696)
+kuwazia		keeps "wazia" linked to "zia" (D-696)
+wanawazia		keeps "wazia" linked to "zia" (D-696)
+niwie		keeps "wia" linked to "mwia" (D-696)

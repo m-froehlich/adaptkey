@@ -935,6 +935,7 @@ cirkev	2359	NOUN,OTHER
 nr	2356	OTHER
 zákona	2351	OTHER
 city	2349	NOUN,OTHER	cit
+online	2348	OTHER
 pôvodu	2347	NOUN,OTHER	pôvod
 ulici	2345	NOUN,OTHER	ulica
 dvoma	2343	OTHER
@@ -2364,6 +2365,7 @@ los	1099	NOUN,OTHER
 moment	1099	NOUN,OTHER
 priemerný	1098	OTHER
 sila	1098	OTHER
+pošlite	1098	OTHER
 tomuto	1097	OTHER
 administratívne	1097	OTHER
 dejinách	1097	NOUN,OTHER	dejiny
@@ -4819,6 +4821,7 @@ humor	551	NOUN,OTHER
 vlna	550	NOUN,OTHER
 strelec	550	NOUN,OTHER
 podobná	550	OTHER	podobný
+nenechajte	550	OTHER
 zahŕňajú	549	OTHER	zahŕňať
 hlboko	549	ADJECTIVE	hlboký
 technická	549	OTHER	technický
@@ -5170,6 +5173,7 @@ miera	514	OTHER
 pokles	514	OTHER
 zistil	514	OTHER	zistiť
 vaši	514	OTHER
+pripravte	514	VERB	pripraviť
 obrana	513	NOUN,OTHER
 zimné	513	OTHER	zimný
 napísala	513	VERB	napísať
@@ -5508,6 +5512,7 @@ platia	479	VERB	platiť
 šiel	479	VERB	ísť
 klient	479	OTHER
 levy	479	NOUN,OTHER	lev
+skontrolujte	479	OTHER
 umožnil	478	OTHER	umožniť
 výrazné	478	OTHER	výrazný
 bratislavského	478	OTHER	bratislavský
@@ -7507,6 +7512,7 @@ pery	347	NOUN,OTHER	pera
 akokoľvek	347	OTHER
 dňami	347	NOUN,OTHER	deň
 zastavte	347	VERB	zastaviť
+odporúčam	347	OTHER
 podobnú	346	OTHER	podobný
 vonkajšieho	346	OTHER	vonkajší
 platnosť	346	OTHER
@@ -7827,6 +7833,7 @@ sexy	332	NOUN,OTHER	sex
 chystám	332	VERB	chystať
 dovolím	332	VERB	dovoliť
 jazz	332	NOUN,OTHER
+minule	332	OTHER
 vrchoch	331	NOUN,OTHER	vrch
 literárny	331	NOUN,OTHER
 hudobníci	331	NOUN,OTHER	hudobník
@@ -8514,6 +8521,8 @@ románe	302	OTHER
 vyšné	302	OTHER
 mužovi	302	NOUN,OTHER	muž
 nemusel	302	OTHER	musieť
+ktovie	302	OTHER
+pozriete	302	VERB	pozrieť
 gréckeho	301	ADJECTIVE	grécky
 bojoch	301	NOUN,OTHER	boj
 tvarom	301	OTHER
@@ -9233,6 +9242,7 @@ hračka	276	NOUN,OTHER
 neuveriteľné	276	OTHER
 y	276	NOUN,OTHER	zob
 pokúsim	276	VERB	pokúsiť
+oceňujem	276	OTHER
 klíma	275	OTHER
 väzni	275	NOUN,OTHER	väzeň
 lekárov	275	NOUN,OTHER	lekár
@@ -10220,6 +10230,8 @@ plánujete	246	VERB	plánovať
 nepotrebujem	246	VERB	potrebovať
 radar	246	NOUN,OTHER
 stretávam	246	VERB	stretávať
+madame	246	OTHER
+pridajte	246	OTHER
 biskupom	245	NOUN,OTHER	biskup
 železničné	245	OTHER	železničný
 mandát	245	OTHER
@@ -10654,6 +10666,7 @@ hanbiť	235	VERB
 opera	235	NOUN,OTHER
 prečítajte	235	VERB	prečítať
 tortu	235	NOUN,OTHER	torta
+popravde	235	OTHER
 spisovatelia	234	NOUN,OTHER	spisovateľ
 geografia	234	NOUN,OTHER
 masív	234	OTHER
@@ -10930,6 +10943,7 @@ náhoda	229	OTHER
 pomôžu	229	VERB	pomôcť
 chodíme	229	VERB	chodiť
 chodíte	229	VERB	chodiť
+dneska	229	OTHER
 omše	228	OTHER
 porážka	228	OTHER
 dagmar	228	OTHER
@@ -11345,6 +11359,7 @@ vrátia	219	VERB	vrátiť
 blbosť	219	NOUN,OTHER
 kľude	219	NOUN,OTHER	kľud
 panel	219	NOUN,OTHER
+mamina	219	OTHER
 povýšený	218	OTHER
 cupu	218	OTHER
 fotografii	218	NOUN,OTHER	fotografia
@@ -11822,6 +11837,7 @@ práčke	209	NOUN,OTHER	práčka
 punk	209	NOUN,OTHER
 tváriť	209	VERB
 nevadilo	209	VERB	vadiť
+dozvieme	209	OTHER
 povodí	208	OTHER
 letectvo	208	OTHER
 sčítania	208	NOUN,OTHER	sčítanie
@@ -12553,6 +12569,7 @@ očakávam	195	VERB	očakávať
 pozývam	195	VERB	pozývať
 rum	195	NOUN,OTHER
 nečakala	195	VERB	čakať
+priznávam	195	OTHER
 osemfinále	194	OTHER
 zväze	194	NOUN,OTHER	zväz
 snem	194	OTHER
@@ -13324,6 +13341,7 @@ boss	182	NOUN,OTHER
 nepotrebujeme	182	VERB	potrebovať
 nepoznáte	182	VERB	poznať
 uvidíš	182	VERB	uvidieť
+karate	182	OTHER
 tokom	181	NOUN,OTHER	tok
 fyziku	181	NOUN,OTHER	fyzika
 kss	181	OTHER
@@ -14694,6 +14712,7 @@ dovolí	162	OTHER	dovoliť
 vskutku	162	OTHER
 zvedavý	162	OTHER
 celí	162	ADJECTIVE	celý
+nezabúdajte	162	OTHER
 dramatik	161	OTHER
 koncertné	161	OTHER	koncertný
 fw	161	OTHER
@@ -14918,6 +14937,7 @@ prejdem	159	VERB	prejsť
 dozviete	159	VERB	dozvedieť
 postupujte	159	VERB	postupovať
 zaplatia	159	VERB	zaplatiť
+skúšam	159	OTHER
 kozmickej	158	OTHER
 sovietskom	158	ADJECTIVE	sovietsky
 literárna	158	OTHER	literárny
@@ -15288,6 +15308,7 @@ nerada	155	ADJECTIVE	nerád
 porozprávali	155	VERB	porozprávať
 premýšľam	155	VERB	premýšľať
 užila	155	VERB	užiť
+vyberieme	155	OTHER
 mytológii	154	NOUN,OTHER	mytológia
 štvorhre	154	OTHER
 sn	154	OTHER
@@ -15564,6 +15585,11 @@ prinášam	152	VERB	prinášať
 neverila	152	VERB	veriť
 vravela	152	VERB	vravieť
 žiadam	152	VERB	žiadať
+fotiť	152	OTHER
+pokúste	152	OTHER
+verne	152	OTHER
+vyskúšam	152	OTHER
+vítam	152	VERB	vítať
 súhvezdie	151	NOUN,OTHER
 teológ	151	NOUN,OTHER
 cher	151	OTHER
@@ -15906,6 +15932,7 @@ nerobte	148	VERB	robiť
 solidarity	148	NOUN,OTHER	solidarita
 sľubujem	148	VERB	sľubovať
 začínate	148	VERB	začínať
+neprekáža	148	OTHER
 kronika	147	OTHER
 kniežaťa	147	OTHER
 ukrajinská	147	ADJECTIVE	ukrajinský
@@ -16544,6 +16571,9 @@ nahlásiť	141	OTHER
 predo	141	OTHER
 zájsť	141	VERB
 porozprávať	141	OTHER
+načase	141	OTHER
+nebodaj	141	OTHER
+oddychovať	141	OTHER
 juhovýchodne	140	OTHER
 partizáni	140	NOUN,OTHER	partizán
 teológiu	140	NOUN,OTHER	teológia
@@ -16831,6 +16861,8 @@ rozoberať	138	VERB
 thriller	138	NOUN,OTHER
 zvedaví	138	ADJECTIVE	zvedavý
 nešli	138	VERB	ísť
+dúfajme	138	OTHER
+použijem	138	OTHER
 dvojhre	137	OTHER
 lomu	137	OTHER
 grékov	137	NOUN,OTHER	grék
@@ -17130,6 +17162,8 @@ spoznáte	135	VERB	spoznať
 spávať	135	VERB
 tablet	135	NOUN,OTHER
 špinu	135	NOUN,OTHER	špina
+citujem	135	VERB	citovať
+domnievam	135	OTHER
 basketbale	134	NOUN,OTHER	basketbal
 rebríčkoch	134	OTHER
 velil	134	OTHER
@@ -17465,6 +17499,8 @@ veríte	132	VERB	veriť
 vyskúšajte	132	VERB	vyskúšať
 nečaká	132	VERB	čakať
 nečudujem	132	VERB	čudovať
+prekvapuje	132	OTHER
+vecičky	132	OTHER
 atén	131	OTHER
 galaxií	131	NOUN,OTHER	galaxia
 obežnú	131	OTHER	obežný
@@ -17798,6 +17834,10 @@ tvojmu	129	OTHER
 vítame	129	VERB	vítať
 zobudila	129	VERB	zobudiť
 ľutujem	129	VERB	ľutovať
+nechávam	129	OTHER
+relaxovať	129	OTHER
+spýtajte	129	VERB	spýtať
+vyberiem	129	OTHER
 vrchoviny	128	OTHER
 kandidoval	128	OTHER
 sovietskym	128	ADJECTIVE	sovietsky
@@ -18221,6 +18261,8 @@ prečítaj	126	VERB
 propaganda	126	NOUN,OTHER
 smiali	126	VERB	smiať
 vážime	126	VERB	vážiť
+vyberám	126	OTHER
+zoznámte	126	OTHER
 catalina	125	OTHER
 maliari	125	NOUN,OTHER	maliar
 spoluautor	125	OTHER
@@ -18602,6 +18644,11 @@ pripravíme	123	VERB	pripraviť
 riešim	123	VERB	riešiť
 tvojím	123	OTHER
 študujem	123	VERB	študovať
+kabelke	123	NOUN,OTHER	kabelka
+preboha	123	OTHER
+spoločensko	123	OTHER
+vydajte	123	OTHER
+zhlboka	123	OTHER
 družice	122	OTHER
 medzilaborce	122	OTHER
 pseudonymom	122	OTHER
@@ -18967,6 +19014,7 @@ vysvetlím	120	VERB	vysvetliť
 výpredaj	120	NOUN,OTHER
 úžasným	120	ADJECTIVE	úžasný
 štipku	120	NOUN,OTHER	štipka
+nadávať	120	OTHER
 byzantskej	119	OTHER	byzantský
 hradec	119	OTHER
 kategorizácie	119	OTHER
@@ -19248,6 +19296,8 @@ usmievať	118	VERB
 uvedomíte	118	VERB	uvedomiť
 neznášajú	118	VERB	znášať
 čudujem	118	VERB	čudovať
+pripojte	118	OTHER
+zaručene	118	OTHER
 kardinálov	117	OTHER
 režiséri	117	NOUN,OTHER	režisér
 brod	117	NOUN,OTHER
@@ -19642,6 +19692,10 @@ nevidíte	115	VERB	vidieť
 zimomriavky	115	NOUN,OTHER
 zistíš	115	VERB	zistiť
 úžasného	115	ADJECTIVE	úžasný
+pozdravujem	115	OTHER
+prezrite	115	VERB	prezrieť
+vymýšľať	115	OTHER
+zvyknem	115	VERB	zvyknúť
 filmoví	114	OTHER	filmový
 hádzaná	114	NOUN,OTHER
 juhovýchod	114	OTHER
@@ -20081,6 +20135,8 @@ skúsime	112	VERB	skúsiť
 upokojí	112	VERB	upokojiť
 výhovorky	112	NOUN,OTHER	výhovorka
 šampón	112	NOUN,OTHER
+chráňte	112	OTHER
+chvalabohu	112	OTHER
 talianski	111	ADJECTIVE	taliansky
 prídavného	111	OTHER
 pegas	111	OTHER
@@ -20382,6 +20438,10 @@ nepáčia	110	VERB	páčiť
 staráme	110	VERB	starať
 tabletiek	110	NOUN,OTHER	tabletka
 zistím	110	VERB	zistiť
+bohužial	110	OTHER
+preferujem	110	VERB	preferovať
+skontaktovať	110	OTHER
+telke	110	OTHER
 dynastia	109	NOUN,OTHER
 pozemného	109	OTHER
 ssr	109	OTHER
@@ -20865,6 +20925,10 @@ rozmýšľali	107	VERB	rozmýšľať
 strávite	107	VERB	stráviť
 nečakajte	107	VERB	čakať
 šatníka	107	NOUN,OTHER	šatník
+makať	107	OTHER
+využijem	107	OTHER
+výchovno	107	OTHER
+zisťujem	107	VERB	zisťovať
 pôdoryse	106	NOUN,OTHER	pôdorys
 gejza	106	PROPER_NOUN
 magura	106	OTHER
@@ -21199,6 +21263,7 @@ nohavičiek	105	NOUN,OTHER	nohavičky
 pochádzam	105	VERB	pochádzať
 nezaberie	105	VERB	zabrať
 čudovať	105	VERB
+vyberiete	105	OTHER
 henricha	104	PROPER_NOUN
 latinské	104	OTHER	latinský
 textár	104	OTHER
@@ -21734,6 +21799,9 @@ kúsku	102	OTHER
 nechaj	102	OTHER
 neurobí	102	OTHER	urobiť
 zvýšte	102	VERB	zvýšiť
+ešteže	102	OTHER
+prekvapene	102	OTHER
+vyrážame	102	OTHER
 básnici	101	NOUN,OTHER	básnik
 vysočina	101	OTHER
 vládcovia	101	NOUN,OTHER	vládca
@@ -22116,6 +22184,9 @@ neveríte	100	VERB	veriť
 vybavíme	100	VERB	vybaviť
 vysvetlíme	100	VERB	vysvetliť
 zaťažovať	100	VERB
+opýtajte	100	VERB	opýtať
+prekážať	100	OTHER
+práveže	100	OTHER
 medvedica	99	NOUN,OTHER
 cára	99	NOUN,OTHER	cár
 antického	99	OTHER	antický
@@ -22454,6 +22525,11 @@ mávam	98	VERB	mávať
 prijímame	98	VERB	prijímať
 rozprávam	98	VERB	rozprávať
 uškodiť	98	VERB
+dozvieš	98	OTHER
+nenechajú	98	OTHER
+okej	98	OTHER
+oznámte	98	OTHER
+vychutnajte	98	OTHER
 patriarcha	97	OTHER
 rodáci	97	OTHER
 prezidenti	97	NOUN,OTHER	prezident
@@ -22823,6 +22899,8 @@ slogan	96	NOUN,OTHER
 spoznáme	96	VERB	spoznať
 tvoji	96	OTHER
 zobudiť	96	VERB
+odpoviem	96	OTHER
+zamyslite	96	VERB	zamyslieť
 provincií	95	OTHER
 štiavnické	95	OTHER	štiavnický
 vrcholné	95	OTHER
@@ -23550,6 +23628,10 @@ tajomstvách	93	NOUN,OTHER	tajomstvo
 tajomstvami	93	NOUN,OTHER	tajomstvo
 hovorme	93	VERB	hovoriť
 zastavím	93	VERB	zastaviť
+mňam	93	OTHER
+nenechávajte	93	OTHER
+osviežujúce	93	OTHER
+zamerajte	93	OTHER
 tenisti	92	OTHER
 korunovaný	92	OTHER
 panovania	92	OTHER
@@ -23996,6 +24078,9 @@ nevyrieši	91	VERB	vyriešiť
 nevyzeralo	91	VERB	vyzerať
 nevšimli	91	VERB	všimnúť
 úľava	91	NOUN,OTHER
+naschvál	91	OTHER
+odstráňte	91	OTHER
+papuče	91	OTHER
 premenovaná	90	OTHER
 labem	90	PROPER_NOUN
 rovnica	90	OTHER
@@ -24391,6 +24476,10 @@ nepovedali	89	VERB	povedať
 titan	89	NOUN,OTHER
 vydáme	89	VERB	vydať
 vzrušujúci	89	ADJECTIVE
+nahovoriť	89	OTHER
+nepoužívajte	89	OTHER
+prať	89	OTHER
+činenia	89	OTHER
 národní	88	ADJECTIVE	národný
 vysielala	88	OTHER	vysielať
 filozofický	88	NOUN,OTHER
@@ -24848,6 +24937,11 @@ nepovedia	87	VERB	povedať
 pozbierať	87	VERB
 prezradím	87	VERB	prezradiť
 rating	87	NOUN,OTHER
+kamarátke	87	NOUN,OTHER	kamarátka
+kúpelne	87	OTHER
+nenechať	87	OTHER
+neváhajte	87	OTHER
+vstúpte	87	OTHER
 škótsky	86	ADJECTIVE
 hsľs	86	OTHER
 ová	86	OTHER
@@ -25308,6 +25402,9 @@ posadiť	85	VERB
 pozorujem	85	VERB	pozorovať
 zaplať	85	VERB
 úžasnej	85	ADJECTIVE	úžasný
+naliať	85	OTHER
+pobaviť	85	OTHER
+spomeňte	85	OTHER
 sankt	84	OTHER
 sovietski	84	ADJECTIVE	sovietsky
 minnesota	84	PROPER_NOUN
@@ -25726,6 +25823,12 @@ nepoužívam	83	VERB	používať
 priateľskí	83	ADJECTIVE	priateľský
 utekala	83	VERB	utekať
 neverte	83	VERB	veriť
+isteže	83	OTHER
+nechutné	83	OTHER
+nechávame	83	OTHER
+opýta	83	VERB	opýtať
+uvoľnite	83	OTHER
+ušetrite	83	OTHER
 neat	82	OTHER
 spacewatch	82	OTHER
 kantón	82	OTHER
@@ -26239,6 +26342,7 @@ smial	81	VERB	smiať
 swing	81	NOUN,OTHER
 vyriešia	81	VERB	vyriešiť
 útulné	81	ADJECTIVE	útulný
+vykonajte	81	OTHER
 zdanlivá	80	OTHER	zdanlivý
 svätci	80	OTHER
 priečelie	80	OTHER
@@ -26491,6 +26595,12 @@ nezaplatí	80	VERB	zaplatiť
 zaujímam	80	VERB	zaujímať
 nezažila	80	VERB	zažiť
 žiariť	80	VERB
+bojíme	80	VERB
+nenormálne	80	OTHER
+podozrivo	80	OTHER
+ponúknite	80	OTHER
+popracovať	80	OTHER
+preháňať	80	OTHER
 liberec	79	OTHER
 exilu	79	NOUN,OTHER	exil
 erupcie	79	NOUN,OTHER	erupcia
@@ -26999,6 +27109,9 @@ počkáme	78	VERB	počkať
 predstavujeme	78	VERB	predstavovať
 nesmieš	78	VERB	smieť
 nestratí	78	VERB	stratiť
+pomaličky	78	OTHER
+popriať	78	OTHER
+vydýchnuť	78	OTHER
 ehf	77	OTHER
 kozmonautov	77	OTHER
 kniežatstva	77	OTHER
@@ -27585,6 +27698,12 @@ vybehnúť	76	VERB
 vydáte	76	VERB	vydať
 zaujímate	76	VERB	zaujímať
 neznesie	76	VERB	zniesť
+namočiť	76	OTHER
+naťahovať	76	OTHER
+obťažovať	76	OTHER
+požiadajte	76	OTHER
+skladačky	76	OTHER
+vyťahovať	76	OTHER
 kniežatstvo	75	OTHER
 kompilácie	75	OTHER
 byzantského	75	OTHER	byzantský
@@ -28179,6 +28298,11 @@ včerajšieho	74	ADJECTIVE	včerajší
 nezaslúži	74	VERB	zaslúžiť
 zavrela	74	VERB	zavrieť
 závan	74	NOUN,OTHER
+ochutnajte	74	OTHER
+presvedčte	74	OTHER
+toľkokrát	74	OTHER
+vyhadzovať	74	OTHER
+vyzývam	74	OTHER
 podcelku	73	OTHER
 konštanta	73	OTHER
 javorníky	73	OTHER
@@ -28446,6 +28570,11 @@ nespomínam	73	VERB	spomínať
 tabletku	73	NOUN,OTHER	tabletka
 neurobíte	73	VERB	urobiť
 usmieval	73	VERB	usmievať
+porozpráva	73	OTHER
+prespať	73	OTHER
+vyskúšaj	73	OTHER
+využite	73	OTHER
+zajazdiť	73	OTHER
 tarn	72	OTHER
 fyzici	72	NOUN,OTHER	fyzik
 hv	72	OTHER
@@ -29028,6 +29157,12 @@ trojku	71	NOUN,OTHER	trojka
 ublížil	71	VERB	ublížiť
 zaoberám	71	VERB	zaoberať
 žiarovku	71	NOUN,OTHER	žiarovka
+kamarátkami	71	NOUN,OTHER	kamarátka
+načúvať	71	OTHER
+podvádzanie	71	OTHER
+stihnem	71	VERB	stihnúť
+vypočujte	71	OTHER
+účtovať	71	OTHER
 premenovaný	70	OTHER
 podstatného	70	OTHER	podstatný
 cisárskej	70	ADJECTIVE	cisársky
@@ -29625,6 +29760,12 @@ zamyslel	69	VERB	zamyslieť
 neznie	69	VERB	znieť
 zásuvke	69	NOUN,OTHER	zásuvka
 úlovok	69	NOUN,OTHER
+inšpirujúce	69	OTHER
+prikrývku	69	NOUN,OTHER	prikrývka
+spravené	69	OTHER
+tuná	69	OTHER
+urážať	69	OTHER
+uzde	69	OTHER
 kantóny	68	OTHER
 rajóne	68	OTHER
 hádzanársky	68	NOUN,OTHER
@@ -29978,6 +30119,10 @@ nevšimne	68	VERB	všimnúť
 úžasní	68	ADJECTIVE	úžasný
 šanci	68	NOUN,OTHER	šanca
 žiadate	68	VERB	žiadať
+prekáža	68	OTHER
+sústreďte	68	OTHER
+zdieľame	68	OTHER
+zohriať	68	OTHER
 žofia	67	PROPER_NOUN
 htm	67	OTHER
 sociológ	67	NOUN,OTHER
@@ -30622,6 +30767,14 @@ výdavok	66	NOUN,OTHER
 nezdalo	66	VERB	zdať
 zmätená	66	ADJECTIVE	zmätený
 ľahol	66	VERB	ľahnúť
+nepredstaviteľné	66	OTHER
+nečudo	66	OTHER
+príšerne	66	OTHER
+telku	66	OTHER
+ubezpečiť	66	OTHER
+užívajte	66	OTHER
+zhodneme	66	VERB	zhodnúť
+čudne	66	OTHER
 kantónu	65	OTHER
 loire	65	OTHER
 diskografia	65	NOUN,OTHER
@@ -30964,6 +31117,16 @@ zaoberáme	65	VERB	zaoberať
 zopakujte	65	VERB	zopakovať
 zábavnejšie	65	ADJECTIVE	zábavný
 ťahala	65	VERB	ťahať
+dozviem	65	OTHER
+kreditnú	65	OTHER
+miláčika	65	NOUN,OTHER	miláčik
+nepekné	65	OTHER
+neváhaj	65	OTHER
+odpúšťať	65	OTHER
+osviežiť	65	OTHER
+schladiť	65	OTHER
+skúšame	65	OTHER
+surfovať	65	OTHER
 powiat	64	OTHER
 bibliografia	64	NOUN,OTHER
 oise	64	OTHER
@@ -31842,6 +32005,15 @@ vyriešime	63	VERB	vyriešiť
 vyrábame	63	VERB	vyrábať
 využívam	63	VERB	využívať
 workshop	63	NOUN,OTHER
+bohvie	63	OTHER
+hocijaký	63	OTHER
+mamine	63	OTHER
+potuchy	63	OTHER
+skontrolovali	63	OTHER
+smejem	63	OTHER
+stresujúce	63	OTHER
+toľkými	63	OTHER
+vyberieš	63	OTHER
 ľavostranný	62	OTHER
 pravostranný	62	OTHER
 vojvodstvo	62	OTHER
@@ -32214,6 +32386,14 @@ zaslúžite	62	VERB	zaslúžiť
 zasmiať	62	VERB
 nezmenia	62	VERB	zmeniť
 zopakujem	62	VERB	zopakovať
+alba	62	NOUN,OTHER
+kaziť	62	OTHER
+minútky	62	OTHER
+natrieť	62	OTHER
+ostrihať	62	OTHER
+predvčerom	62	OTHER
+priznajme	62	OTHER
+vytočiť	62	OTHER
 aisne	61	OTHER
 patriarchu	61	OTHER
 panovníkom	61	OTHER
@@ -32954,6 +33134,12 @@ uži	60	VERB
 nevyzerajú	60	VERB	vyzerať
 včerajšej	60	ADJECTIVE	včerajší
 zareaguje	60	VERB	zareagovať
+kdeže	60	OTHER
+kiežby	60	OTHER
+možnože	60	OTHER
+nieže	60	OTHER
+ohromujúce	60	ADJECTIVE	ohromujúci
+zamilovať	60	OTHER
 basová	59	OTHER
 lotrinsko	59	OTHER
 prítoky	59	NOUN,OTHER	prítok
@@ -33393,6 +33579,12 @@ steaky	59	NOUN,OTHER	steak
 trhať	59	VERB
 vtáčiky	59	NOUN,OTHER	vtáčik
 nezaujímalo	59	VERB	zaujímať
+nesklame	59	OTHER
+nevládzem	59	OTHER
+obliečky	59	OTHER
+províziu	59	OTHER
+zasadačke	59	OTHER
+závidieť	59	OTHER
 calvados	58	OTHER
 moselle	58	OTHER
 planétok	58	OTHER
@@ -33801,6 +33993,12 @@ zobudili	58	VERB	zobudiť
 nečíta	58	VERB	čítať
 špinavú	58	ADJECTIVE	špinavý
 šťavnaté	58	ADJECTIVE	šťavnatý
+domnievame	58	OTHER
+modriny	58	OTHER
+pretiahnuť	58	OTHER
+prežijete	58	OTHER
+vŕtať	58	OTHER
+zaplávať	58	OTHER
 powiatu	57	OTHER
 podcelok	57	OTHER
 burgundsko	57	OTHER
@@ -34631,6 +34829,13 @@ vstúpite	56	VERB	vstúpiť
 vypnutá	56	ADJECTIVE	vypnúť
 zbavíme	56	VERB	zbaviť
 znepokojuje	56	VERB	znepokojovať
+bozkávanie	56	OTHER
+lízať	56	OTHER
+obhliadku	56	OTHER
+pokecať	56	OTHER
+porozumel	56	VERB
+prijmete	56	OTHER
+retiazku	56	OTHER
 bgcolor	55	OTHER
 štvorhra	55	OTHER
 helmicou	55	OTHER
@@ -35045,6 +35250,18 @@ vyhýbam	55	VERB	vyhýbať
 zaplatíme	55	VERB	zaplatiť
 zbavia	55	VERB	zbaviť
 nezistili	55	VERB	zistiť
+nahodiť	55	OTHER
+naliehavú	55	OTHER
+nepozdáva	55	OTHER
+nezabúda	55	OTHER
+odovzdajte	55	OTHER
+okúpať	55	OTHER
+používajte	55	OTHER
+suvenír	55	OTHER
+vodičák	55	OTHER
+vyčistite	55	OTHER
+zdvihnite	55	VERB	zdvihnúť
+zoženiete	55	OTHER
 dordogne	54	OTHER
 fffff	54	OTHER
 skladatelia	54	OTHER
@@ -35491,6 +35708,14 @@ zopakujeme	54	VERB	zopakovať
 nejdeme	54	VERB	ísť
 úsmevy	54	NOUN,OTHER	úsmev
 nečítali	54	VERB	čítať
+nakopnúť	54	OTHER
+nezabúdajme	54	OTHER
+opuchnuté	54	OTHER
+posedieť	54	OTHER
+stretko	54	OTHER
+vyberáme	54	OTHER
+zaželať	54	OTHER
+zháňam	54	OTHER
 značený	53	OTHER
 vosges	53	OTHER
 zaniknuté	53	OTHER	zaniknutý
@@ -35948,6 +36173,15 @@ nezvládne	53	VERB	zvládnuť
 zákusky	53	NOUN,OTHER	zákusok
 záruke	53	NOUN,OTHER	záruka
 čokoládovú	53	ADJECTIVE	čokoládový
+arašidové	53	OTHER
+dohodnite	53	VERB	dohodnúť
+kúzelné	53	OTHER
+meditovať	53	OTHER
+podceňovať	53	OTHER
+popíjať	53	OTHER
+pozrieš	53	VERB	pozrieť
+reštartovať	53	OTHER
+využi	53	OTHER
 geomorfologické	52	OTHER
 gers	52	OTHER
 mathbf	52	OTHER
@@ -36848,6 +37082,17 @@ neznamenajú	51	VERB	znamenať
 štipka	51	NOUN,OTHER
 šunku	51	NOUN,OTHER	šunka
 žalovať	51	VERB
+debatovať	51	OTHER
+dusiť	51	OTHER
+navariť	51	OTHER
+porozmýšľať	51	OTHER
+prekrásnu	51	ADJECTIVE	prekrásny
+práčovne	51	OTHER
+uľaviť	51	OTHER
+vyskúšame	51	OTHER
+vyznať	51	OTHER
+zahriať	51	OTHER
+zapíšte	51	OTHER
 aube	50	OTHER
 supraphon	50	OTHER
 auvergne	50	OTHER
@@ -37310,6 +37555,23 @@ vytváram	50	VERB	vytvárať
 zaplatím	50	VERB	zaplatiť
 zjete	50	VERB	zjesť
 zvažujem	50	VERB	zvažovať
+bach	50	OTHER
+dovolať	50	OTHER
+maminu	50	OTHER
+minú	50	VERB	minúť
+mrazničke	50	OTHER
+nazrieť	50	OTHER
+nedozvieme	50	OTHER
+neprekvapuje	50	OTHER
+panvicu	50	OTHER
+pochybách	50	OTHER
+poskytnem	50	VERB	poskytnúť
+tíško	50	OTHER
+vyprať	50	OTHER
+vďačím	50	OTHER
+zatancovať	50	OTHER
+ďaleka	50	OTHER
+šéfkuchára	50	OTHER
 subsp	49	OTHER
 siding	49	OTHER
 gy	49	OTHER
@@ -37824,6 +38086,14 @@ zvončeky	49	NOUN,OTHER	zvonček
 nezáležalo	49	VERB	záležať
 nečítam	49	VERB	čítať
 nežijeme	49	VERB	žiť
+natvrdo	49	OTHER
+obchodno	49	OTHER
+pasovať	49	OTHER
+slamky	49	OTHER
+slnečno	49	OTHER
+vysvetlite	49	OTHER
+všimnú	49	VERB	všimnúť
+zabehať	49	OTHER
 sarthe	48	OTHER
 rímskokatolícki	48	OTHER	rímskokatolícky
 hviezdokopa	48	NOUN,OTHER
@@ -38327,6 +38597,19 @@ nezlepší	48	VERB	zlepšiť
 špecialitu	48	NOUN,OTHER	špecialita
 špinou	48	NOUN,OTHER	špina
 šľahačku	48	NOUN,OTHER	šľahačka
+geniálna	48	OTHER
+informačno	48	OTHER
+nalejte	48	OTHER
+navigovať	48	OTHER
+naštartuje	48	OTHER
+neovplyvní	48	OTHER
+opýtam	48	VERB	opýtať
+podráždená	48	OTHER
+porušovať	48	OTHER
+vychutnávať	48	OTHER
+zapamätajte	48	OTHER
+čochvíľa	48	OTHER
+žrať	48	OTHER
 stadion	47	OTHER
 tisícovky	47	OTHER
 loiret	47	OTHER
@@ -39255,6 +39538,11 @@ uverila	47	VERB	uveriť
 vysnívaný	47	ADJECTIVE
 zúfalí	47	ADJECTIVE	zúfalý
 najšťastnejší	47	ADJECTIVE	šťastný
+odhlásiť	47	OTHER
+prezliecť	47	OTHER
+uzdu	47	OTHER
+zaistíme	47	VERB	zaistiť
+zamiešať	47	OTHER
 kvalifikovali	46	OTHER
 korlevi	46	OTHER
 vienne	46	OTHER
@@ -40220,6 +40508,23 @@ neznášala	46	VERB	znášať
 únosca	46	NOUN,OTHER
 čelíme	46	VERB	čeliť
 šarmom	46	NOUN,OTHER	šarm
+frustrujúce	46	OTHER
+hrozivo	46	OTHER
+konferenčný	46	OTHER
+načisto	46	OTHER
+neodolateľný	46	OTHER
+nevydržia	46	OTHER
+náramne	46	OTHER
+odsudzovať	46	OTHER
+opateru	46	OTHER
+prediskutovať	46	OTHER
+pripojíte	46	VERB	pripojiť
+rozdať	46	OTHER
+spovedať	46	OTHER
+vyznelo	46	OTHER
+zabúdajú	46	VERB
+zakrývať	46	OTHER
+zažijete	46	OTHER
 matematici	45	NOUN,OTHER	matematik
 systematika	45	OTHER
 rímsou	45	NOUN,OTHER	rímsa
@@ -41137,6 +41442,23 @@ zostávame	45	VERB	zostávať
 úžasnom	45	ADJECTIVE	úžasný
 ľútosťou	45	NOUN,OTHER	ľútosť
 šťavnatý	45	ADJECTIVE
+bolestivo	45	OTHER
+fyzikálno	45	OTHER
+hľadia	45	OTHER
+neodporúčam	45	OTHER
+nestrácajte	45	OTHER
+ohrievač	45	OTHER
+povzbudivé	45	OTHER
+povzbudzujúce	45	OTHER
+sadnem	45	VERB	sadnúť
+sadnú	45	VERB	sadnúť
+servírovať	45	OTHER
+stresovať	45	OTHER
+tušenia	45	NOUN,OTHER	tušenie
+vyznie	45	OTHER
+zanechajte	45	OTHER
+zaparkované	45	OTHER
+zvládam	45	OTHER
 panamerických	44	OTHER
 finist	44	OTHER
 panamerické	44	OTHER
@@ -42160,6 +42482,24 @@ zbláznil	44	VERB	zblázniť
 zobudím	44	VERB	zobudiť
 záchode	44	NOUN,OTHER	záchod
 špine	44	NOUN,OTHER	špina
+ekonomicko	44	OTHER
+krájať	44	OTHER
+nadčasy	44	OTHER
+naisto	44	OTHER
+odpovedzte	44	OTHER
+okúsiť	44	OTHER
+počať	44	OTHER
+prilepené	44	OTHER
+sadnite	44	VERB	sadnúť
+spolupracujem	44	VERB	spolupracovať
+spýtate	44	VERB	spýtať
+vravíš	44	OTHER
+vrecúško	44	NOUN,OTHER
+zamračené	44	OTHER
+zamýšľam	44	OTHER
+zažiariť	44	OTHER
+zmyť	44	OTHER
+zmätene	44	OTHER
 olympionici	43	OTHER
 hokejoví	43	OTHER	hokejový
 morbihan	43	OTHER
@@ -43144,6 +43484,26 @@ zbavíte	43	VERB	zbaviť
 nezistí	43	VERB	zistiť
 nezmizne	43	VERB	zmiznúť
 ľutujeme	43	VERB	ľutovať
+exkurziu	43	OTHER
+kalórie	43	OTHER
+neskúšal	43	OTHER
+oddýchnite	43	OTHER
+odhadujem	43	VERB	odhadovať
+odoprieť	43	OTHER
+pomyslení	43	OTHER
+ponúkneme	43	OTHER
+prijmeme	43	OTHER
+privítame	43	VERB	privítať
+sebazáchovy	43	OTHER
+stierače	43	OTHER
+sušienok	43	OTHER
+súložiť	43	OTHER
+uvoľnene	43	OTHER
+vsadiť	43	OTHER
+zabúdame	43	OTHER
+zlyhávajú	43	OTHER
+zvrátené	43	OTHER
+šialených	43	ADJECTIVE	šialený
 rn	42	OTHER
 plotdata	42	OTHER
 gilmour	42	OTHER
@@ -44263,6 +44623,17 @@ vystupujeme	42	VERB	vystupovať
 všímam	42	VERB	všímať
 zaplatený	42	ADJECTIVE
 zavrie	42	VERB	zavrieť
+augustus	42	NOUN,OTHER
+hotovosťou	42	OTHER
+minútku	42	OTHER
+nakupujem	42	OTHER
+naštastie	42	OTHER
+objednajte	42	OTHER
+príšerné	42	OTHER
+sadnete	42	VERB	sadnúť
+spoznávam	42	OTHER
+zdieľam	42	OTHER
+šetrite	42	OTHER
 stratovulkán	41	OTHER
 polygonálnym	41	OTHER
 ebíč	41	OTHER
@@ -45417,6 +45788,15 @@ zrušia	41	VERB	zrušiť
 úžasnými	41	ADJECTIVE	úžasný
 čakaním	41	NOUN,OTHER	čakanie
 šunkou	41	NOUN,OTHER	šunka
+dobehne	41	VERB	dobehnúť
+maľujem	41	VERB	maľovať
+neposielajte	41	OTHER
+schovávať	41	OTHER
+uspať	41	OTHER
+vchádzame	41	OTHER
+vyhovárať	41	OTHER
+vyhýbajte	41	OTHER
+zmraziť	41	OTHER
 kvalifikovalo	40	OTHER
 popoví	40	OTHER	popový
 univerzitní	40	ADJECTIVE	univerzitný
@@ -46468,6 +46848,27 @@ veselú	40	ADJECTIVE	veselý
 vyriešite	40	VERB	vyriešiť
 zblázniť	40	VERB
 najúžasnejšie	40	ADJECTIVE	úžasný
+dennodenne	40	OTHER
+kartičku	40	OTHER
+kútiku	40	OTHER
+loďky	40	OTHER
+miláčikovia	40	OTHER
+nezvláda	40	OTHER
+opaľovací	40	OTHER
+očariť	40	OTHER
+polici	40	OTHER
+predpísal	40	OTHER
+preháňa	40	OTHER
+pretlačiť	40	OTHER
+prežijem	40	OTHER
+prichytiť	40	OTHER
+provokovať	40	OTHER
+skenovať	40	OTHER
+uvediem	40	OTHER
+vyrezať	40	OTHER
+zapamätá	40	OTHER
+zasunúť	40	OTHER
+zaváhania	40	OTHER
 podrad	39	OTHER
 jazykovedec	39	NOUN,OTHER
 tvoriacou	39	OTHER	tvoriť
@@ -47739,6 +48140,19 @@ zaujímavejší	39	ADJECTIVE	zaujímavý
 zlyhať	39	VERB
 zostávam	39	VERB	zostávať
 nežiada	39	VERB	žiadať
+doriešiť	39	OTHER
+hosťovskej	39	OTHER
+krotiť	39	OTHER
+nahnevaní	39	OTHER
+namiešať	39	OTHER
+neskúšala	39	OTHER
+podráždený	39	OTHER
+prinajlepšom	39	OTHER
+seriózna	39	OTHER
+vravíte	39	OTHER
+vykročiť	39	OTHER
+zažívame	39	OTHER
+zdvíhať	39	OTHER
 baráž	38	OTHER
 chrudim	38	OTHER
 severovýchodným	38	OTHER	severovýchodný
@@ -48989,6 +49403,16 @@ zlepšia	38	VERB	zlepšiť
 zvedavé	38	ADJECTIVE	zvedavý
 šijací	38	ADJECTIVE
 šnúrka	38	NOUN,OTHER
+dovoľujem	38	OTHER
+klaňať	38	OTHER
+podvádzať	38	OTHER
+pribrať	38	OTHER
+prichystané	38	OTHER
+skontrolujeme	38	OTHER
+spomenú	38	OTHER
+stužkovú	38	OTHER
+uzavrite	38	VERB	uzavrieť
+vynechajte	38	OTHER
 kozmický	37	OTHER
 publicisti	37	OTHER
 sq	37	OTHER
@@ -50309,6 +50733,24 @@ vláčiť	37	VERB
 vreckovku	37	NOUN,OTHER	vreckovka
 zapôsobí	37	VERB	zapôsobiť
 zverejníme	37	VERB	zverejniť
+boľavé	37	OTHER
+hocikoho	37	OTHER
+hriešnici	37	OTHER
+neodpovie	37	OTHER
+odporúčame	37	OTHER
+odstrihnúť	37	OTHER
+okoreniť	37	OTHER
+poistiť	37	OTHER
+pouvažovať	37	OTHER
+premýšľajte	37	OTHER
+preplatiť	37	OTHER
+pridlho	37	OTHER
+stavebno	37	OTHER
+stihnú	37	VERB	stihnúť
+vyspovedať	37	OTHER
+vystrašiť	37	OTHER
+zažijeme	37	OTHER
+zháňajú	37	OTHER
 monastier	36	OTHER
 vojvodstva	36	OTHER
 herakles	36	PROPER_NOUN
@@ -51768,6 +52210,46 @@ nezažili	36	VERB	zažiť
 zbalil	36	VERB	zbaliť
 zbalili	36	VERB	zbaliť
 nečakajú	36	VERB	čakať
+delikátne	36	OTHER
+doháňať	36	OTHER
+dotknú	36	VERB	dotknúť
+férovo	36	OTHER
+korektúry	36	OTHER
+kúpelni	36	OTHER
+mikrovlnke	36	OTHER
+nakrájať	36	OTHER
+nazmar	36	OTHER
+neprekážalo	36	OTHER
+nevyspytateľné	36	OTHER
+nezabúdaj	36	OTHER
+nádejne	36	OTHER
+obťažuje	36	OTHER
+opatrovateľ	36	OTHER
+podnájom	36	OTHER
+podporte	36	OTHER
+porozumeli	36	VERB
+preháňajú	36	OTHER
+prečistiť	36	OTHER
+príjazdovej	36	OTHER
+rozosmiať	36	OTHER
+sprchovať	36	OTHER
+testujem	36	VERB	testovať
+topiť	36	OTHER
+uprene	36	OTHER
+uzavrieme	36	VERB	uzavrieť
+vitálne	36	OTHER
+vychutnávam	36	OTHER
+vyfotiť	36	OTHER
+vyjasniť	36	OTHER
+vypočujem	36	OTHER
+vyvedie	36	OTHER
+zabehnúť	36	OTHER
+zažívam	36	OTHER
+zháňa	36	OTHER
+zviazať	36	OTHER
+zábavne	36	OTHER
+únavné	36	OTHER
+šokovať	36	OTHER
 byzantských	35	OTHER	byzantský
 watanabe	35	OTHER
 división	35	OTHER
@@ -53281,6 +53763,25 @@ zvyklo	35	VERB	zvyknúť
 škrabanie	35	NOUN,OTHER
 šrot	35	NOUN,OTHER
 štartujeme	35	VERB	štartovať
+doprajte	35	OTHER
+gratulácie	35	OTHER
+hladovať	35	OTHER
+hosťovská	35	OTHER
+inštruktáž	35	OTHER
+knižnično	35	OTHER
+matne	35	OTHER
+narážam	35	OTHER
+neprežije	35	OTHER
+ochorieť	35	OTHER
+požiarnikov	35	OTHER
+prežijeme	35	OTHER
+tehotenský	35	OTHER
+titulke	35	OTHER
+vybehne	35	VERB	vybehnúť
+vyberáte	35	OTHER
+vymaľovať	35	OTHER
+zakončiť	35	OTHER
+zmazané	35	OTHER
 štátnik	34	OTHER
 odvodňujú	34	OTHER
 bronzoví	34	ADJECTIVE	bronzový
@@ -54906,6 +55407,24 @@ zobudíte	34	VERB	zobudiť
 zverejním	34	VERB	zverejniť
 zúbky	34	NOUN,OTHER	zúbok
 šokujúci	34	ADJECTIVE
+nahláste	34	OTHER
+nepreháňajte	34	OTHER
+odnesú	34	OTHER
+odniekiaľ	34	OTHER
+odpovieme	34	OTHER
+ohodnotiť	34	OTHER
+očakávajte	34	OTHER
+povoziť	34	OTHER
+prijmi	34	VERB
+rozmýšlam	34	OTHER
+servítku	34	OTHER
+tisícku	34	OTHER
+vešať	34	OTHER
+vyhrážať	34	OTHER
+vystrihnúť	34	OTHER
+zavolaj	34	OTHER
+zavretá	34	OTHER
+zákerné	34	OTHER
 kliment	33	PROPER_NOUN
 vojt	33	OTHER
 firs	33	OTHER
@@ -56696,6 +57215,21 @@ zaviazaní	33	ADJECTIVE	zaviazaný
 zbláznila	33	VERB	zblázniť
 zmanipulovať	33	VERB
 neísť	33	VERB	ísť
+hrôzostrašné	33	OTHER
+izbová	33	ADJECTIVE	izbový
+mizerne	33	OTHER
+nadváhu	33	OTHER
+nezvyknem	33	OTHER
+odkladám	33	VERB	odkladať
+odpoviete	33	OTHER
+prepočítať	33	OTHER
+prevetrať	33	OTHER
+ryžový	33	OTHER
+smejeme	33	OTHER
+starajte	33	OTHER
+trčať	33	OTHER
+vymyslia	33	OTHER
+vymýšľam	33	OTHER
 avia	32	OTHER
 sláčikové	32	OTHER
 konštantínopolu	32	OTHER
@@ -58595,6 +59129,47 @@ zásielke	32	NOUN,OTHER	zásielka
 ľutovala	32	VERB	ľutovať
 šeku	32	NOUN,OTHER	šek
 šéfky	32	NOUN,OTHER	šéfka
+administratívno	32	OTHER
+krabiciach	32	NOUN,OTHER	krabica
+miláčikov	32	NOUN,OTHER	miláčik
+nahovárať	32	OTHER
+namáhať	32	OTHER
+narodky	32	OTHER
+neprofesionálne	32	OTHER
+neskúšajte	32	OTHER
+nesnažia	32	OTHER
+nevzdávajte	32	OTHER
+nezmestí	32	OTHER
+ochutnávku	32	OTHER
+odbehnúť	32	OTHER
+odovzdávam	32	OTHER
+okradnúť	32	OTHER
+osvieženie	32	OTHER
+pobehovať	32	OTHER
+podarené	32	OTHER
+policu	32	OTHER
+porozprávam	32	OTHER
+prasknúť	32	OTHER
+predpísať	32	OTHER
+preháňam	32	OTHER
+skútri	32	OTHER
+spadnutie	32	OTHER
+tisíckach	32	OTHER
+upratané	32	OTHER
+usudzujem	32	OTHER
+uzrieť	32	OTHER
+užívaj	32	OTHER
+vyhadzuje	32	OTHER
+vyhadzujú	32	OTHER
+vymýšľajú	32	OTHER
+vysušiť	32	OTHER
+zacieliť	32	OTHER
+zapáčilo	32	OTHER
+zdržovať	32	OTHER
+zvádzanie	32	OTHER
+zákerná	32	OTHER
+závidia	32	OTHER
+žalostne	32	OTHER
 lidové	31	OTHER
 provinciách	31	OTHER
 pallas	31	OTHER
@@ -61429,6 +62004,22 @@ vydatými	31	ADJECTIVE	vydatá
 najžltší	31	ADJECTIVE	žltý
 žltému	31	ADJECTIVE	žltý
 žltí	31	ADJECTIVE	žltý
+dohadovať	31	OTHER
+lepiacu	31	VERB
+odvezú	31	OTHER
+ohnúť	31	OTHER
+pripájam	31	OTHER
+pritlačiť	31	OTHER
+sklame	31	OTHER
+toľkým	31	OTHER
+uveriteľné	31	OTHER
+voľačo	31	OTHER
+zatočiť	31	OTHER
+zradné	31	OTHER
+úctivo	31	OTHER
+červenať	31	OTHER
+ľahnite	31	VERB	ľahnúť
+šialenej	31	ADJECTIVE	šialený
 renesancia	30	OTHER
 schr	30	OTHER
 fyziológia	30	NOUN,OTHER
@@ -63650,6 +64241,35 @@ striebornému	30	ADJECTIVE	strieborný
 životopisnou	30	ADJECTIVE	životopisný
 životopisní	30	ADJECTIVE	životopisný
 životopisnými	30	ADJECTIVE	životopisný
+chrápanie	30	VERB
+konieckoncov	30	OTHER
+kúpelňa	30	OTHER
+lepiaca	30	VERB
+mihnutia	30	OTHER
+modrín	30	OTHER
+naliehavá	30	OTHER
+nepokúšajte	30	OTHER
+nevoľno	30	OTHER
+odkiaľkoľvek	30	OTHER
+oplatiť	30	OTHER
+podpalubia	30	OTHER
+poučovať	30	OTHER
+prihovoriť	30	OTHER
+prinajhoršom	30	OTHER
+skomplikovať	30	OTHER
+skúšajte	30	OTHER
+smútiť	30	OTHER
+striekať	30	OTHER
+svieža	30	OTHER
+ubrať	30	OTHER
+uviazať	30	OTHER
+vyhľadajte	30	OTHER
+vynahradiť	30	OTHER
+vypočujete	30	OTHER
+zablahoželať	30	OTHER
+zažívať	30	OTHER
+zdvihnú	30	VERB	zdvihnúť
+záchranku	30	OTHER
 zeitung	29	OTHER
 naturalizované	29	OTHER
 dizertačnú	29	OTHER
@@ -66019,6 +66639,33 @@ najčinnejší	29	ADJECTIVE	činný
 činnú	29	ADJECTIVE	činný
 činnom	29	ADJECTIVE	činný
 činnou	29	ADJECTIVE	činný
+delikátna	29	OTHER
+dospeláci	29	OTHER
+dozaista	29	OTHER
+grilovačku	29	OTHER
+hladkať	29	OTHER
+hľadím	29	OTHER
+nafotiť	29	OTHER
+nakuknúť	29	OTHER
+napadajú	29	OTHER
+nenecháva	29	OTHER
+poistkou	29	OTHER
+pánty	29	OTHER
+rozprávajte	29	OTHER
+spoznaj	29	OTHER
+strachovať	29	OTHER
+trepať	29	OTHER
+uvarila	29	VERB
+uvarí	29	VERB
+vyhovoriť	29	OTHER
+zabúdam	29	OTHER
+zajtrajší	29	OTHER
+zapamätal	29	OTHER
+zoženiem	29	OTHER
+zvoniť	29	OTHER
+úpenlivo	29	OTHER
+šliapať	29	OTHER
+ťahajte	29	OTHER
 abdikoval	28	OTHER
 xaver	28	OTHER
 patriarchát	28	OTHER
@@ -68481,6 +69128,23 @@ trinásti	28	ADJECTIVE	trinásty
 trinástych	28	ADJECTIVE	trinásty
 trinástymi	28	ADJECTIVE	trinásty
 ôsmemu	28	ADJECTIVE	ôsmy
+doporučenie	28	OTHER
+dosiahnem	28	VERB	dosiahnúť
+hospodársko	28	OTHER
+kurací	28	OTHER
+meškať	28	OTHER
+opýtate	28	VERB	opýtať
+pozretie	28	OTHER
+predvídateľný	28	OTHER
+prehliadli	28	OTHER
+pripomeňte	28	OTHER
+pritiahnuté	28	OTHER
+privodiť	28	OTHER
+smetisku	28	OTHER
+vlečie	28	OTHER
+vlámaniu	28	OTHER
+zamerajú	28	VERB	zamerať
+zmazal	28	OTHER
 poitiers	27	OTHER
 berlínskej	27	OTHER
 enklávy	27	NOUN,OTHER	enkláva

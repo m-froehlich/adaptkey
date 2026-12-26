@@ -1,0 +1,5 @@
+# D-696: decisions made when reading the selection of gap_fill.py (word, "keep" or "drop", reason).
+lumii	drop	a slip
+reservace	drop	a slip
+bakalovi	drop	a name
+führer	drop	a name

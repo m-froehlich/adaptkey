@@ -1,0 +1,8 @@
+# D-696: decisions made when reading the selection of gap_fill.py (word, "keep" or "drop", reason).
+odrazu	drop	a slip
+poraz	drop	a slip
+narazie	drop	a slip
+ziemii	drop	a slip
+przypierdolił	drop	a coarse word
+przypierdoli	drop	a coarse word
+rozpieprzył	drop	a coarse word

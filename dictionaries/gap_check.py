@@ -3,16 +3,16 @@
 #
 # D-696 (Dictionary Gaps): which common real words a dictionary lacks. It only measures, no dictionary is changed.
 #
-#   python gap_check.py <code> <dumps folder> [<dict.tsv>]     writes <code>.json and <code>.tsv to gap_check/ below this folder's dumps/
+#   python gap_check.py <code> <dumps folder> [<dict.tsv>]     writes <code>.json and <code>.tsv to dumps/gap_check/
 #
 # A missing word counts if wordfreq has it at least LOWEST times per billion words and a source of the language knows it: the Wiktionary
 # dumps (every headword and every printed form, read raw, so that nothing the extraction for word forms skips is lost here), and the
 # lexicons and Wikidata lexemes of more_sources.py. Two causes are told apart:
 #   uninflected   an adverb, interjection, numeral, conjunction and the like (UNINFLECTED), which a source made for inflection may lack
 #   limit         any other word less common than the limit of the data round ("limit": MIN_NEW of language_round.py, scaled back)
-# "above" are other words that are more common than that limit and still missing; their reason has to be looked at.
+# "coarse" and "old" words are listed apart. "above" are other words that are more common than that limit and still missing; their reason has to be looked at.
 # "unknown" are words no source has: names, English and slips, but in a language with a thin source also real words. Read a sample.
-# Not counted: names (also words that are a name as well), abbreviations, vulgar and obsolete words, slips without their accents, and English words.
+# Not counted: names (also words that are a name as well), abbreviations, slips without their accents, and English words.
 #
 # The small lists of wordfreq end at about 1,000 per billion. A language that only has such a list cannot be measured below that.
 # Languages without any list are measured with the sentences of Tatoeba and Universal Dependencies, as far as there are any.
@@ -33,7 +33,8 @@ from language_round import MIN_NEW, NO_WORDS, foreign
 
 LOWEST = 50
 UNINFLECTED = {"adv", "intj", "num", "particle", "conj", "prep", "postp", "det", "pron", "article", "contraction", "adv_phrase", "circumpos"}
-UNWANTED = {"vulgar", "slur", "offensive", "obsolete", "archaic", "misspelling", "dated", "outdated", "dialectal", "abbreviation"}
+COARSE = {"vulgar", "slur", "offensive"}
+UNUSED = {"obsolete", "archaic", "misspelling", "dated", "outdated", "dialectal", "abbreviation", "nonstandard", "pronunciation-spelling"}
 OLD_FORM = {"obsolete", "archaic", "misspelling", "dated", "nonstandard", "romanization", "outdated"}
 WORD = re.compile(rb'"word": "([^"\\]+)"')
 POS = re.compile(rb'"pos": "([^"]+)"')
@@ -100,34 +101,45 @@ def lexicon_words(code, dumps):
                     yield form, "form", kind
 
 
-def usable(entry):
-    """Whether at least one sense is neither vulgar nor out of use."""
+def usage(entry):
+    """"coarse" if at least half of the senses are, "old" if every other one is out of use or no standard spelling, else ""."""
     senses = [set(sense.get("tags", [])) for sense in entry.get("senses", [])] or [set()]
-    return any(not tags & UNWANTED for tags in senses)
+    coarse = [tags for tags in senses if tags & COARSE]
+    if 2 * len(coarse) >= len(senses) or senses[0] & COARSE:
+        return "coarse"
+    return "old" if all(tags & (UNUSED | COARSE) for tags in senses) else ""
 
 
-def dump_words(paths, language, wanted, plain):
+def dump_words(paths, language, wanted, plain, coarse_heads):
     mark = f'"lang_code": "{language}"'.encode()
+
+    def hits_of(pattern, line):
+        return {text for text in set(pattern.findall(line)) if b" " not in text and word_forms.lower(plain(text.decode("utf-8", "ignore"))) in wanted}
+
     for path in paths:
         with gzip.open(path, "rb") as lines:
             for line in lines:
                 if mark not in line:
                     continue
-                head = WORD.search(line)
-                hits = {text for text in set(FORM.findall(line)) if b" " not in text and word_forms.lower(plain(text.decode("utf-8", "ignore"))) in wanted}
-                known = head and word_forms.lower(plain(head.group(1).decode("utf-8", "ignore"))) in wanted
-                if not hits and not known:
+                # Derived and related words are listed with "word", too: which one is the headword only the parsed line tells.
+                if any(f'"{tag}"'.encode() in line for tag in COARSE):
+                    entry = json.loads(line)
+                    if entry.get("lang_code") == language and usage(entry) == "coarse":
+                        coarse_heads.add(word_forms.lower(plain(entry.get("word", ""))))
+                heads, hits = hits_of(WORD, line), hits_of(FORM, line)
+                if not hits and not heads:
                     continue
                 entry = json.loads(line)
-                if entry.get("lang_code") != language or entry.get("pos") in NO_WORDS | {"abbreviation"} or not usable(entry):
+                word = entry.get("word", "")
+                if entry.get("lang_code") != language or entry.get("pos") in NO_WORDS | {"abbreviation"} or word.encode() not in heads and not hits:
                     continue
-                kind = entry.get("pos", "")
-                if plain(entry["word"]).lower() in wanted or known:
-                    yield plain(entry["word"]), "head", kind
+                kind = usage(entry) or entry.get("pos", "")
+                if word.encode() in heads:
+                    yield plain(word), "head", kind
                 for form in entry.get("forms", []):
                     text = form.get("form", "")
-                    if text.encode() in hits and not OLD_FORM & set(form.get("tags", [])):
-                        yield plain(text), "form", kind
+                    if text.encode() in hits:
+                        yield plain(text), "form", "old" if OLD_FORM & set(form.get("tags", [])) else kind
 
 
 def main(code, dumps, dictionary):
@@ -159,9 +171,9 @@ def main(code, dumps, dictionary):
     paths = [dumps / "sh-extract.jsonl.gz"] if config["lang_code"] == "sh" else [
         path for path in (dumps / code / f"{code}-extract.jsonl.gz", dumps / code / f"{code}-en-extract.jsonl.gz") if path.exists()]
     script = re.compile(config["script"]) if config.get("script") else None
-    evidence = defaultdict(set)
+    evidence, coarse_heads = defaultdict(set), set()
     spelling = defaultdict(Counter)
-    for source in (dump_words(paths, config["lang_code"], wanted, lambda text: extractor.surface(text, {})), lexicon_words(code, dumps)):
+    for source in (dump_words(paths, config["lang_code"], wanted, lambda text: extractor.surface(text, {}), coarse_heads), lexicon_words(code, dumps)):
         for word, how, kind in source:
             low = word_forms.lower(word)
             if low in wanted and (not script or script.search(word)):
@@ -173,13 +185,18 @@ def main(code, dumps, dictionary):
         kinds = {kind for _, kind in found}
         if not found:
             group = "unknown"
+        elif "coarse" in kinds:
+            group = "coarse"
+        elif kinds == {"old"}:
+            group = "old"
         elif "name" in kinds or code != "de" and all(text[0].isupper() for text in spelling[word]):
             group = "name"
         elif any(how == "head" and kind in UNINFLECTED for how, kind in found):
             group = "uninflected"
         else:
             group = "limit" if n < limit else "above"
-        groups[group].append((spelling[word].most_common(1)[0][0] if found else word, round(n), " ".join(sorted(kinds))))
+        small = next((text for text in spelling[word] if text[0].islower()), None)
+        groups[group].append((small or (spelling[word].most_common(1)[0][0] if found else word), round(n), " ".join(sorted(kinds))))
     result = {"code": code, "rows": len(rows), "limit": round(limit), "lowest": round(max(LOWEST, min(frequencies.values()))), "sentences": total,
               "groups": {name: {"words": len(words), "per_million": round(sum(n for _, n, _ in words) / 1000), "at_least_100": sum(n >= 100 for _, n, _ in words),
                                 "at_least_1000": sum(n >= 1000 for _, n, _ in words)} for name, words in groups.items()}}
@@ -187,6 +204,7 @@ def main(code, dumps, dictionary):
     target.mkdir(parents=True, exist_ok=True)
     (target / f"{code}.json").write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
     (target / f"{code}.tsv").write_text("".join(f"{name}\t{word}\t{n}\t{kinds}\n" for name, words in groups.items() for word, n, kinds in words), encoding="utf-8")
+    (target / f"{code}.coarse.txt").write_text("\n".join(sorted(coarse_heads)) + "\n", encoding="utf-8")
     print(json.dumps(result, ensure_ascii=False))
 
 

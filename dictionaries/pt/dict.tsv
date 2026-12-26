@@ -14513,6 +14513,7 @@ pea	73	OTHER
 PDA	73	PROPER_NOUN
 vossas	73	OTHER
 quartel-generais	73	NOUN,OTHER	quartel-general
+amir	73	NOUN,OTHER
 consistia	72	VERB	consistir
 eclesiástica	72	OTHER	eclesiástico
 antioquia	72	PROPER_NOUN
@@ -15551,6 +15552,7 @@ defendê	66	VERB
 matrix	66	NOUN,OTHER
 cuzinho	66	NOUN,OTHER
 fudendo	66	VERB	fuder
+rouge	66	NOUN,VERB,OTHER
 roteiristas	65	OTHER	roteirista
 certificações	65	OTHER
 comercialmente	65	OTHER
@@ -22317,7 +22319,7 @@ apareciam	38	VERB	aparecer
 diógenes	38	PROPER_NOUN
 paródias	38	OTHER	paródia
 áridas	38	OTHER	árido
-escombros	38	NOUN,OTHER
+escombros	38	NOUN,OTHER	escombro
 conciliação	38	NOUN,OTHER
 antero	38	PROPER_NOUN
 resgata	38	VERB	resgatar
@@ -24645,6 +24647,7 @@ altar-mores	33	NOUN,OTHER	altar-mor
 denovo	33	OTHER
 clan	33	NOUN,OTHER
 prontinho	33	ADJECTIVE
+peraí	33	OTHER
 wta	32	OTHER
 aglomerados	32	OTHER	aglomerar
 bitola	32	NOUN,VERB	bitolar
@@ -25127,6 +25130,7 @@ terias	32	VERB	ter
 visses	32	VERB	ver
 tranqüilo	32	ADJECTIVE
 pulse	32	VERB	pulsar
+dynamite	32	NOUN,VERB,OTHER
 ferroviárias	31	OTHER	ferroviário
 monarcas	31	OTHER	monarca
 duques	31	OTHER	duque
@@ -33723,7 +33727,7 @@ separá	20	VERB
 clusters	20	NOUN,OTHER	cluster
 conduzi	20	VERB	conduzir
 fudido	20	VERB
-molhadinha	20	ADJECTIVE
+molhadinha	20	ADJECTIVE	molhadinho
 subseqüentes	20	ADJECTIVE	subseqüente
 techno	20	NOUN,OTHER
 traduzi	20	VERB	traduzir
@@ -34745,6 +34749,7 @@ gracinhas	19	NOUN,OTHER	gracinha
 igualzinha	19	ADJECTIVE	igualzinho
 todinha	19	ADJECTIVE	todinho
 viadinho	19	NOUN,OTHER
+friozinho	19	ADJECTIVE
 declinação	18	NOUN,OTHER
 luisiana	18	PROPER_NOUN
 lombardia	18	PROPER_NOUN
@@ -37032,7 +37037,7 @@ instigante	17	ADJECTIVE
 necessite	17	VERB	necessitar
 detona	17	VERB	detonar
 abençoa	17	VERB	abençoar
-traumatizado	17	OTHER
+traumatizado	17	OTHER	traumatizar
 diabético	17	NOUN,ADJECTIVE
 objectiva	17	NOUN,VERB,ADJECTIVE
 iphones	17	OTHER
@@ -37224,6 +37229,8 @@ desistimos	17	VERB	desistir
 minutinho	17	NOUN,OTHER
 piadinha	17	NOUN,OTHER
 seqüestrado	17	VERB
+erasmus	17	NOUN,OTHER
+gostosinha	17	ADJECTIVE
 subtropicais	16	OTHER	subtropical
 bizantinos	16	OTHER	bizantino
 subespécie	16	NOUN,OTHER
@@ -38590,6 +38597,7 @@ novinhos	16	NOUN,ADJECTIVE,OTHER	novinha
 porreira	16	ADJECTIVE	porreiro
 pouquinhos	16	NOUN,OTHER	pouquinho
 quietinha	16	ADJECTIVE	quietinho
+lerda	16	ADJECTIVE	lerdo
 ambientados	15	OTHER	ambientado
 metacritic	15	OTHER
 zur	15	OTHER
@@ -41515,7 +41523,7 @@ logs	14	OTHER
 doleiro	14	NOUN,ADJECTIVE
 gat	14	OTHER
 delatores	14	OTHER	delator
-traumatizada	14	OTHER
+traumatizada	14	OTHER	traumatizar
 camuflado	14	VERB,ADJECTIVE
 bypass	14	NOUN,OTHER
 morgue	14	NOUN,OTHER
@@ -41819,6 +41827,7 @@ gordinhas	14	ADJECTIVE	gordinho
 pezinhos	14	NOUN,OTHER	pezinho
 seqüências	14	NOUN,OTHER	seqüência
 sketches	14	NOUN,OTHER	sketch
+retweet	14	NOUN,OTHER
 palomar	13	OTHER
 aquitânia	13	PROPER_NOUN
 saboia	13	OTHER
@@ -43790,6 +43799,8 @@ lixada	13	VERB,ADJECTIVE	lixar
 loops	13	NOUN,OTHER	loop
 musiquinha	13	NOUN,OTHER
 palavrinhas	13	NOUN,OTHER	palavrinha
+gostosinho	13	ADJECTIVE
+lindinho	13	ADJECTIVE
 neerlandês	12	NOUN,ADJECTIVE
 espa	12	OTHER
 palmarés	12	OTHER
@@ -43975,7 +43986,7 @@ mattel	12	OTHER
 evolutivos	12	ADJECTIVE	evolutivo
 amx	12	OTHER
 texte	12	OTHER
-festo	12	OTHER
+festo	12	OTHER	festar
 sustentaram	12	VERB	sustentar
 lucratividade	12	OTHER
 categorizar	12	VERB
@@ -45980,6 +45991,7 @@ níqueis	12	NOUN,OTHER	níquel
 seqüestrada	12	VERB	seqüestrado
 trabalhinho	12	NOUN,OTHER
 viraliza	12	VERB	viralizar
+peitão	12	NOUN,OTHER
 desambiguação	11	NOUN,OTHER
 endémica	11	OTHER	endémico
 contrarrelógio	11	OTHER
@@ -48294,7 +48306,7 @@ namoram	11	VERB	namorar
 delineador	11	NOUN,ADJECTIVE
 cicatrizar	11	VERB
 contarmos	11	VERB	contar
-pauzinhos	11	NOUN,OTHER
+pauzinhos	11	NOUN,OTHER	pauzinho
 actualizar	11	VERB
 sortear	11	VERB
 desanimar	11	VERB
@@ -48498,7 +48510,7 @@ arrepiada	11	VERB,ADJECTIVE	arrepiar
 bobinha	11	NOUN,ADJECTIVE,OTHER
 coraçãozinho	11	NOUN,OTHER
 inteirinho	11	ADJECTIVE
-lisinha	11	ADJECTIVE
+lisinha	11	ADJECTIVE	lisinho
 oiçam	11	VERB	ouvir
 postarei	11	VERB	postar
 probleminhas	11	NOUN,OTHER	probleminha
@@ -51295,6 +51307,8 @@ pequenininha	10	ADJECTIVE	pequenininho
 salinha	10	NOUN,OTHER
 tuíta	10	VERB	tuitar
 tweeta	10	VERB	tweetar
+loirinho	10	ADJECTIVE
+sorrisinho	10	NOUN,OTHER
 subfamília	9	OTHER
 lepidoptera	9	OTHER
 sch	9	OTHER
@@ -54188,7 +54202,7 @@ maçaneta	9	NOUN,OTHER
 bebedeiras	9	OTHER	bebedeira
 acometem	9	VERB	acometer
 recicla	9	VERB	reciclar
-trampa	9	NOUN,OTHER
+trampa	9	NOUN,OTHER	trampar
 pintadinha	9	OTHER
 objetivam	9	VERB	objetivar
 principiante	9	NOUN,ADJECTIVE
@@ -54720,6 +54734,7 @@ perninhas	9	NOUN,OTHER	perninha
 pirralha	9	NOUN,OTHER
 pulinho	9	NOUN,VERB,OTHER
 trabalhão	9	NOUN,OTHER
+atoa	9	VERB
 silla	8	OTHER
 allmusic	8	OTHER
 seq	8	OTHER
@@ -56900,7 +56915,7 @@ machi	8	OTHER
 êmbolo	8	NOUN,OTHER
 ombreiras	8	OTHER	ombreira
 firebird	8	OTHER
-stresse	8	OTHER
+stresse	8	OTHER	stressar
 riboflavina	8	NOUN,OTHER
 radha	8	OTHER
 solana	8	OTHER
@@ -57998,7 +58013,7 @@ carf	8	OTHER
 tentadora	8	OTHER	tentador
 encaracolado	8	VERB,ADJECTIVE
 palpáveis	8	VERB	palpar
-clarinha	8	OTHER
+clarinha	8	OTHER	clarinho
 ortopedista	8	NOUN,OTHER
 vieste	8	VERB	vir
 desenrolando	8	VERB	desenrolar
@@ -58623,8 +58638,10 @@ retrasada	8	ADJECTIVE	retrasado
 rodinha	8	NOUN,OTHER
 sangüínea	8	ADJECTIVE	sangüíneo
 sortudas	8	NOUN,ADJECTIVE,OTHER	sortudo
-stressada	8	VERB,ADJECTIVE
+stressada	8	VERB,ADJECTIVE	stressado
 transava	8	VERB	transar
+apertadinho	8	ADJECTIVE
+mortinho	8	ADJECTIVE
 ibne	7	OTHER
 freq	7	OTHER
 coleoptera	7	OTHER
@@ -59788,7 +59805,7 @@ matriculando-se	7	OTHER
 nav	7	OTHER
 rbr	7	OTHER
 bloods	7	OTHER
-dede	7	OTHER
+dede	7	OTHER	dedar
 apink	7	OTHER
 werther	7	OTHER
 bib	7	OTHER
@@ -61006,7 +61023,7 @@ adenocarcinoma	7	NOUN,OTHER
 dodds	7	OTHER
 provocante	7	ADJECTIVE
 janson	7	OTHER
-altona	7	OTHER
+altona	7	OTHER	altão
 raziel	7	OTHER
 volei	7	OTHER
 biscuit	7	OTHER
@@ -63382,6 +63399,10 @@ gringas	7	NOUN,OTHER	gringa
 idiotices	7	NOUN,OTHER	idiotice
 fodidos	7	NOUN,VERB,ADJECTIVE	foder
 peitinhos	7	NOUN,OTHER	peitinho
+aleph	7	NOUN,OTHER
+bonzão	7	ADJECTIVE
+churrascão	7	NOUN,OTHER
+taria	7	VERB	tar
 orchidaceae	6	OTHER
 coleópteros	6	OTHER	coleóptero
 topônimos	6	OTHER	topônimo
@@ -69039,6 +69060,46 @@ batatinhas	6	NOUN,OTHER	batatinha
 conas	6	NOUN,OTHER	cona
 fofoqueiros	6	NOUN,ADJECTIVE	fofoqueiro
 viados	6	NOUN,ADJECTIVE	viado
+ahahah	6	OTHER
+animaizinhos	6	NOUN,OTHER	animalzinho
+asquerosa	6	ADJECTIVE	asqueroso
+barrigão	6	NOUN,OTHER
+bichona	6	NOUN,ADJECTIVE,OTHER
+bonitona	6	NOUN,ADJECTIVE,OTHER
+coitadinhos	6	NOUN,OTHER	coitadinho
+comidinhas	6	NOUN,OTHER	comidinha
+cordinha	6	NOUN,OTHER
+dentinhos	6	NOUN,OTHER	dentinho
+depilada	6	VERB,ADJECTIVE	depilar
+desamarra	6	VERB	desamarrar
+diacho	6	NOUN,OTHER
+espertinha	6	NOUN,ADJECTIVE,OTHER	espertinho
+fedidos	6	VERB,ADJECTIVE	feder
+ficante	6	NOUN,ADJECTIVE,OTHER
+filhão	6	NOUN,OTHER
+grandinho	6	ADJECTIVE
+gripada	6	VERB,ADJECTIVE	gripado
+indignar	6	VERB
+inteirinha	6	ADJECTIVE	inteirinho
+invisto	6	VERB	investir
+logada	6	VERB	logar
+logados	6	VERB	logar
+lorota	6	NOUN,VERB,OTHER
+marquinha	6	NOUN,OTHER
+peidos	6	NOUN,OTHER
+prontinha	6	ADJECTIVE	prontinho
+queixarem	6	VERB	queixar
+quentinhos	6	ADJECTIVE	quentinho
+redondamente	6	OTHER
+rescrever	6	VERB
+revirou	6	VERB	revirar
+soltinho	6	ADJECTIVE
+sopinha	6	NOUN,OTHER
+suspeitei	6	VERB	suspeitar
+tavam	6	VERB	tar
+transaram	6	VERB	transar
+tristonha	6	ADJECTIVE	tristonho
+velinhas	6	NOUN,OTHER	velinha
 ncbi	5	OTHER
 subsp	5	OTHER
 gastrópodes	5	OTHER	gastrópode
@@ -75617,7 +75678,7 @@ rebaixa	5	VERB	rebaixar
 impôr	5	OTHER
 charmosos	5	OTHER	charmoso
 mias	5	VERB	miar
-traumatizados	5	OTHER
+traumatizados	5	OTHER	traumatizar
 unos	5	OTHER	unar
 vestisse	5	VERB	vestir
 iglu	5	NOUN,OTHER
@@ -76864,6 +76925,65 @@ chatices	5	NOUN,OTHER	chatice
 bucetas	5	NOUN,OTHER	buceta
 cretinos	5	NOUN,ADJECTIVE	cretino
 beijocas	5	NOUN,OTHER	beijoca
+achismo	5	NOUN,OTHER
+anestesiada	5	VERB,ADJECTIVE
+apetitosa	5	ADJECTIVE	apetitoso
+atarefada	5	VERB,ADJECTIVE	atarefado
+baratinhos	5	ADJECTIVE	baratinho
+bebezinha	5	NOUN,OTHER
+briguinha	5	NOUN,OTHER
+cabelão	5	NOUN,OTHER
+cartinhas	5	NOUN,OTHER	cartinha
+caríssima	5	ADJECTIVE	caríssimo
+certinhos	5	ADJECTIVE	certinho
+chazinho	5	NOUN,OTHER
+cheirosas	5	ADJECTIVE	cheiroso
+corridinha	5	NOUN,OTHER
+curtinha	5	ADJECTIVE	curtinho
+dorzinha	5	NOUN,OTHER
+durex	5	NOUN,OTHER
+empinada	5	VERB
+encarecidamente	5	OTHER
+feiosa	5	NOUN,ADJECTIVE,OTHER
+filminho	5	NOUN,OTHER
+garrafinhas	5	NOUN,OTHER	garrafinha
+geladinha	5	ADJECTIVE	geladinho
+grandinha	5	ADJECTIVE	grandinho
+grandona	5	ADJECTIVE	grandão
+guito	5	NOUN,OTHER
+horrorosas	5	ADJECTIVE	horroroso
+jeitoso	5	ADJECTIVE
+lindíssimas	5	ADJECTIVE	lindíssimo
+lisinho	5	ADJECTIVE
+magina	5	OTHER
+manhãzinha	5	NOUN,OTHER
+molhadinho	5	ADJECTIVE
+otária	5	NOUN,ADJECTIVE,OTHER
+pelinhos	5	NOUN,OTHER	pelinho
+perguntinhas	5	NOUN,OTHER	perguntinha
+picadinha	5	ADJECTIVE	picadinho
+plantinha	5	NOUN,OTHER
+plantinhas	5	NOUN,OTHER	plantinha
+pobrezinha	5	ADJECTIVE	pobrezinho
+pobrezinho	5	NOUN,ADJECTIVE,OTHER
+pontinhas	5	NOUN,OTHER	pontinha
+postem	5	VERB	postar
+pratinho	5	NOUN,OTHER
+precinho	5	NOUN,OTHER
+problemão	5	NOUN,OTHER
+reencontramos	5	VERB	reencontrar
+reencontrei	5	VERB	reencontrar
+revirei	5	VERB	revirar
+robozinho	5	NOUN,OTHER
+saidinha	5	NOUN,OTHER
+showzinho	5	NOUN,OTHER
+sucrilhos	5	NOUN,OTHER
+sumidos	5	NOUN,VERB,ADJECTIVE,OTHER	sumir
+supimpa	5	ADJECTIVE
+tadinha	5	ADJECTIVE	tadinho
+traduzo	5	VERB	traduzir
+velhota	5	NOUN,ADJECTIVE,OTHER
+zilhões	5	NOUN,OTHER	zilhão
 haleakala	4	OTHER
 europaea	4	OTHER
 lepidópteros	4	OTHER	lepidóptero
@@ -87635,6 +87755,92 @@ centígrados	4	ADJECTIVE	centígrado
 paneleiros	4	NOUN,ADJECTIVE	paneleiro
 asinhas	4	NOUN,OTHER	asinha
 petralhas	4	NOUN,OTHER	petralha
+agoniada	4	VERB,ADJECTIVE	agoniado
+aprece	4	VERB
+aquariano	4	NOUN,ADJECTIVE,OTHER
+arrumadinha	4	ADJECTIVE	arrumadinho
+autuadas	4	VERB	autuado
+bambis	4	NOUN,OTHER	bambi
+bichinhas	4	NOUN,OTHER	bichinho
+birita	4	NOUN,VERB,OTHER
+boazinhas	4	ADJECTIVE	bonzinho
+botãozinho	4	NOUN,OTHER
+bracinhos	4	NOUN,OTHER	bracinho
+bundona	4	NOUN,ADJECTIVE,OTHER
+caidinha	4	ADJECTIVE	caidinho
+calorão	4	NOUN,OTHER
+canceriano	4	NOUN,ADJECTIVE,OTHER
+carrões	4	NOUN,OTHER	carrão
+ceguinho	4	NOUN,ADJECTIVE,OTHER
+certíssima	4	ADJECTIVE	certíssimo
+chatinha	4	ADJECTIVE
+chatinho	4	ADJECTIVE
+clarinho	4	ADJECTIVE
+conhe	4	VERB
+constipada	4	VERB,ADJECTIVE	constipado
+corujinha	4	NOUN,OTHER
+criaturinhas	4	NOUN,OTHER
+curtinhas	4	ADJECTIVE	curtinho
+desactivar	4	VERB
+desistirei	4	VERB	desistir
+divertidíssimo	4	ADJECTIVE
+doppelgänger	4	NOUN,OTHER
+dorminhoca	4	NOUN,ADJECTIVE,OTHER
+engasgada	4	VERB	engasgar
+esfomeada	4	NOUN,VERB,ADJECTIVE,OTHER
+estreiou	4	VERB	estreiar
+euzinha	4	OTHER
+exigi	4	VERB	exigir
+fabricamos	4	VERB	fabricar
+facinho	4	ADJECTIVE
+fofuras	4	NOUN,OTHER	fofura
+formigando	4	VERB	formigar
+freela	4	NOUN,OTHER
+garfada	4	NOUN,OTHER
+gentinha	4	NOUN,OTHER
+gotinhas	4	NOUN,OTHER	gotinha
+horinha	4	NOUN,OTHER
+horinhas	4	NOUN,OTHER	horinha
+invejosas	4	ADJECTIVE	invejoso
+irmãozinhos	4	NOUN,OTHER	irmãozinho
+japas	4	NOUN,ADJECTIVE,OTHER	japa
+jeitosa	4	ADJECTIVE	jeitoso
+joinha	4	NOUN,ADJECTIVE,OTHER
+levinho	4	ADJECTIVE
+magoadas	4	VERB,ADJECTIVE	magoar
+manchinhas	4	NOUN,OTHER	manchinha
+maquilhar	4	VERB
+maître	4	NOUN,OTHER
+mãezona	4	NOUN,OTHER
+negões	4	NOUN,OTHER	negão
+nham	4	OTHER
+noitinha	4	NOUN,OTHER
+népia	4	NOUN,OTHER
+palitinho	4	NOUN,OTHER
+palitinhos	4	NOUN,OTHER	palitinho
+paninho	4	NOUN,OTHER
+pauzinho	4	NOUN,OTHER
+pessimamente	4	OTHER
+portinha	4	NOUN,OTHER
+postaremos	4	VERB	postar
+pozinho	4	NOUN,OTHER
+prenha	4	VERB,ADJECTIVE
+própio	4	ADJECTIVE,OTHER
+recarregue	4	VERB	recarregar
+redirecionamentos	4	NOUN,OTHER	redirecionamento
+redondinho	4	NOUN,ADJECTIVE,OTHER
+rogação	4	NOUN,OTHER
+sanduba	4	NOUN,OTHER
+saudamos	4	VERB	saudar
+segundinho	4	NOUN,OTHER
+sequinha	4	ADJECTIVE	sequinho
+stressante	4	ADJECTIVE
+subestimem	4	VERB	subestimar
+tortinha	4	NOUN,ADJECTIVE,OTHER
+traduzimos	4	VERB	traduzir
+transaria	4	VERB	transar
+tugas	4	NOUN,ADJECTIVE,OTHER	tuga
+zoação	4	NOUN,OTHER
 fafafa	3	OTHER
 spacewatch	3	OTHER
 basquetebolistas	3	OTHER	basquetebolista
@@ -97800,7 +98006,7 @@ habilitando	3	VERB,ADJECTIVE	habilitar
 electrodomésticos	3	OTHER
 upas	3	VERB	upar
 bha	3	OTHER
-indignou	3	OTHER
+indignou	3	OTHER	indignar
 brockton	3	OTHER
 perseguirem	3	VERB	perseguir
 antiéticas	3	OTHER	antiético
@@ -102187,7 +102393,7 @@ gritasse	3	VERB	gritar
 desinformado	3	VERB
 desata	3	VERB	desatar
 anoréxica	3	OTHER	anoréxico
-equivoco	3	OTHER
+equivoco	3	OTHER	equivocar
 aviãozinho	3	OTHER
 maltratam	3	VERB	maltratar
 frustação	3	OTHER
@@ -103850,6 +104056,162 @@ coitadas	3	NOUN,OTHER	coitado
 magrinhas	3	NOUN,OTHER	magrinho
 ovinhos	3	NOUN,OTHER	ovinho
 tuiteiros	3	NOUN,OTHER	tuiteiro
+achismos	3	NOUN,OTHER	achismo
+agradecidas	3	VERB,ADJECTIVE	agradecer
+alegrenses	3	NOUN,ADJECTIVE,OTHER	alegrense
+analizando	3	VERB	analizar
+anjinha	3	NOUN,OTHER
+aquarianos	3	NOUN,ADJECTIVE,OTHER	aquariano
+ateh	3	PREPOSITION,OTHER
+aulinha	3	NOUN,OTHER
+azulzinho	3	NOUN,ADJECTIVE,OTHER
+babada	3	VERB,ADJECTIVE	babar
+bafafá	3	NOUN,OTHER
+batidinha	3	NOUN,OTHER
+bebezinhos	3	NOUN,OTHER	bebezinho
+boazona	3	NOUN,ADJECTIVE,OTHER
+boquiaberta	3	ADJECTIVE	boquiaberto
+bêbeda	3	NOUN,ADJECTIVE,OTHER	bêbedo
+caidinho	3	ADJECTIVE
+capricorniano	3	NOUN,ADJECTIVE,OTHER
+caríssimas	3	ADJECTIVE	caríssimo
+castrada	3	VERB
+chavala	3	NOUN,OTHER
+chavalo	3	NOUN,OTHER
+churrasqueiro	3	NOUN,ADJECTIVE,OTHER
+cigarrinho	3	NOUN,OTHER
+ciumentas	3	ADJECTIVE	ciumento
+civilizadamente	3	OTHER
+climão	3	NOUN,OTHER
+colchonete	3	NOUN,OTHER
+colinho	3	NOUN,OTHER
+competi	3	VERB	competir
+conduzimos	3	VERB	conduzir
+conduzo	3	VERB	conduzir
+constipado	3	VERB,ADJECTIVE
+coraçõezinhos	3	NOUN,OTHER	coraçãozinho
+correntinha	3	NOUN,OTHER
+crianção	3	NOUN,OTHER
+cuspida	3	VERB,ADJECTIVE	cuspir
+cutucada	3	VERB	cutucar
+dentuça	3	NOUN,ADJECTIVE,OTHER
+desactivadas	3	VERB,ADJECTIVE	desactivado
+desamarrar	3	VERB
+desgraçadas	3	VERB,ADJECTIVE	desgraçado
+deslavada	3	VERB,ADJECTIVE
+despropositada	3	ADJECTIVE
+diabinha	3	NOUN,OTHER
+digníssimo	3	ADJECTIVE
+dinheirão	3	NOUN,OTHER
+direitinha	3	ADJECTIVE	direitinho
+emburrada	3	VERB,ADJECTIVE	emburrado
+emburrado	3	VERB,ADJECTIVE
+empolgadas	3	VERB,ADJECTIVE	empolgado
+enjoados	3	VERB,ADJECTIVE	enjoado
+equivocou	3	VERB	equivocar
+escapadela	3	NOUN,OTHER
+escorpiano	3	NOUN,ADJECTIVE,OTHER
+espertalhões	3	NOUN,OTHER	espertalhão
+espertinhos	3	NOUN,ADJECTIVE,OTHER	espertinho
+estarrecedor	3	ADJECTIVE
+estarrecida	3	VERB,ADJECTIVE
+estreiar	3	VERB
+estufada	3	VERB	estufar
+evoluí	3	VERB	evoluir
+facílimo	3	ADJECTIVE
+fadinhas	3	NOUN,OTHER	fadinha
+fajuta	3	ADJECTIVE	fajuto
+faquinha	3	NOUN,OTHER
+fedidas	3	VERB,ADJECTIVE	feder
+festar	3	VERB
+fichinha	3	NOUN,ADJECTIVE,OTHER
+finzinho	3	NOUN,OTHER
+fodões	3	NOUN,ADJECTIVE,OTHER	fodão
+fotinhas	3	NOUN,OTHER	fotinha
+fotinho	3	NOUN,OTHER
+fotinhos	3	NOUN,OTHER	fotinho
+freguesa	3	NOUN,OTHER
+garotinhos	3	NOUN,OTHER	garotinho
+gatona	3	NOUN,OTHER
+grandões	3	ADJECTIVE	grandão
+gritinhos	3	NOUN,OTHER	gritinho
+ingratas	3	NOUN,ADJECTIVE,OTHER
+interessantíssimo	3	ADJECTIVE	interessante
+irra	3	OTHER
+jalapeño	3	NOUN,OTHER
+kibes	3	NOUN,VERB,OTHER	kibar
+kitnet	3	NOUN,OTHER
+lacinhos	3	NOUN,OTHER	lacinho
+lamen	3	NOUN,OTHER
+lanchinhos	3	NOUN,OTHER	lanchinho
+legalzinho	3	ADJECTIVE
+limpada	3	VERB	limpar
+limpinhos	3	ADJECTIVE	limpinho
+lindíssimos	3	ADJECTIVE	lindíssimo
+lixados	3	VERB,ADJECTIVE	lixar
+manés	3	NOUN,OTHER	mané
+marquinhas	3	NOUN,OTHER	marquinha
+masoquistas	3	NOUN,ADJECTIVE,OTHER	masoquista
+masturbador	3	NOUN,OTHER
+mealheiro	3	NOUN,OTHER
+meninão	3	NOUN,OTHER
+modelito	3	NOUN,OTHER
+mofada	3	VERB,ADJECTIVE	mofado
+molinho	3	VERB,ADJECTIVE
+mozão	3	NOUN,OTHER
+musiquinhas	3	NOUN,OTHER	musiquinha
+nadica	3	OTHER
+negona	3	NOUN,OTHER
+neuras	3	NOUN,ADJECTIVE,OTHER	neura
+ovelhinha	3	NOUN,OTHER
+paranóias	3	NOUN,OTHER	paranóia
+pausadamente	3	OTHER
+pequenininhos	3	ADJECTIVE	pequenininho
+pessoinha	3	NOUN,OTHER
+pessoinhas	3	NOUN,OTHER	pessoinha
+pestinhas	3	NOUN,OTHER	pestinha
+pisciano	3	NOUN,ADJECTIVE,OTHER
+potinhos	3	NOUN,OTHER	potinho
+prendada	3	VERB,ADJECTIVE
+prestativos	3	ADJECTIVE	prestativo
+própia	3	ADJECTIVE	própio
+pulinhos	3	NOUN,OTHER	pulinho
+queijinho	3	NOUN,OTHER
+recalcada	3	VERB,ADJECTIVE	recalcar
+refrescada	3	VERB	refrescar
+regrinhas	3	NOUN,OTHER	regrinha
+repugna	3	VERB	repugnar
+respirada	3	VERB	respirar
+ressuscitei	3	VERB	ressuscitar
+rostinhos	3	NOUN,OTHER	rostinho
+sagitariano	3	NOUN,OTHER
+sagitarianos	3	NOUN,OTHER	sagitariano
+sainha	3	NOUN,OTHER
+sapatênis	3	NOUN,OTHER
+semaninha	3	NOUN,OTHER
+solzinho	3	NOUN,OTHER
+streamings	3	NOUN,OTHER	streaming
+stressado	3	VERB,ADJECTIVE
+stressar	3	VERB
+suquinho	3	NOUN,OTHER
+suspeitaria	3	VERB	suspeitar
+terceirizações	3	NOUN,OTHER	terceirização
+tiozinho	3	NOUN,OTHER
+tiozão	3	NOUN,OTHER
+trabalhinhos	3	NOUN,OTHER	trabalhinho
+traumatizar	3	VERB
+tremida	3	VERB	tremer
+trituradora	3	NOUN,ADJECTIVE,OTHER
+trocentas	3	NOUN,OTHER	trocentos
+tuiteira	3	NOUN,ADJECTIVE,OTHER
+turbinar	3	VERB
+valew	3	OTHER
+velinha	3	NOUN,OTHER
+vermelhinho	3	NOUN,ADJECTIVE,OTHER
+viadinhos	3	NOUN,OTHER	viadinho
+vidinhas	3	NOUN,OTHER	vidinha
+vidrinho	3	NOUN,OTHER
+zoada	3	NOUN,VERB,OTHER
 loneos	2	OTHER
 mathbf	2	OTHER
 desambiguações	2	OTHER
@@ -109934,7 +110296,7 @@ branden	2	OTHER
 luki	2	OTHER
 neisseria	2	OTHER
 dieser	2	OTHER
-feste	2	OTHER
+feste	2	OTHER	festar
 lumberjack	2	OTHER
 rne	2	OTHER
 rohirrim	2	OTHER
@@ -115535,7 +115897,7 @@ durand-ruel	2	OTHER
 giannazi	2	OTHER
 solly	2	OTHER
 sul-osseta	2	OTHER
-requebra	2	OTHER
+requebra	2	OTHER	requebrar
 linnea	2	OTHER
 aguardadas	2	OTHER	aguardar
 amestrados	2	OTHER	amestrar
@@ -118382,7 +118744,7 @@ emotividade	2	OTHER
 desajuste	2	VERB	desajustar
 teleco	2	OTHER
 koman	2	OTHER
-solarenga	2	OTHER
+solarenga	2	OTHER	solarengo
 globalidade	2	OTHER
 mostruário	2	NOUN,OTHER
 observasse	2	VERB	observar
@@ -121524,7 +121886,7 @@ mult	2	OTHER
 galanteria	2	OTHER
 clps	2	OTHER
 computerworld	2	OTHER
-deda	2	OTHER
+deda	2	OTHER	dedar
 misfit	2	OTHER
 auditado	2	VERB	auditar
 mariá	2	OTHER
@@ -127783,7 +128145,7 @@ consol	2	OTHER
 dolf	2	OTHER
 guarulhense	2	NOUN,ADJECTIVE
 gastarem	2	VERB	gastar
-reclináveis	2	OTHER
+reclináveis	2	OTHER	reclinar
 desmanchado	2	VERB,ADJECTIVE	desmanchar
 trans-europe	2	OTHER
 angier	2	OTHER
@@ -134546,6 +134908,771 @@ caixeiro-viajantes	2	NOUN,OTHER	caixeiro-viajante
 bijus	2	NOUN,OTHER	biju
 buchos	2	NOUN,OTHER	bucho
 varoas	2	NOUN,OTHER	varão
+abarrotada	2	VERB,ADJECTIVE	abarrotar
+abelhinhas	2	NOUN,OTHER	abelhinha
+abençôo	2	VERB	abençoar
+abilidade	2	NOUN,OTHER
+abismada	2	VERB,ADJECTIVE	abismado
+abotoada	2	VERB	abotoar
+acarretados	2	VERB	acarretar
+aconchegada	2	VERB	aconchegar
+acumuladora	2	NOUN,ADJECTIVE,OTHER
+adeusinho	2	NOUN,OTHER
+aditivada	2	ADJECTIVE
+adoravelmente	2	OTHER
+afiador	2	NOUN,OTHER
+afinou	2	VERB	afinar
+aflorada	2	VERB	aflorar
+aflorados	2	VERB	aflorar
+afobada	2	VERB,ADJECTIVE	afobar
+agasalhada	2	VERB,ADJECTIVE	agasalhar
+aguinha	2	NOUN,OTHER
+ajeitada	2	VERB,ADJECTIVE	ajeitar
+alargador	2	NOUN,OTHER
+aldrabões	2	NOUN,OTHER	aldrabão
+alergista	2	NOUN,OTHER
+alfinetada	2	VERB,ADJECTIVE	alfinetar
+aloka	2	OTHER
+altão	2	ADJECTIVE
+amarelinhos	2	ADJECTIVE	amarelinho
+amarguradas	2	VERB,ADJECTIVE	amargurado
+amarrotada	2	VERB,ADJECTIVE	amarrotar
+amedrontador	2	ADJECTIVE
+ameei	2	VERB	amear
+amigona	2	NOUN,OTHER
+amoreco	2	NOUN,OTHER
+ampère	2	NOUN,OTHER
+ampères	2	NOUN,OTHER	ampère
+amuada	2	VERB,ADJECTIVE	amuar
+analiza	2	VERB	analizar
+ananases	2	NOUN,OTHER	ananás
+andada	2	VERB	andar
+andarilha	2	NOUN,OTHER
+animadinho	2	ADJECTIVE
+animadíssima	2	ADJECTIVE
+animadíssimo	2	ADJECTIVE
+anoréxicas	2	NOUN,ADJECTIVE,OTHER
+antenada	2	ADJECTIVE	antenado
+antiinflamatório	2	NOUN,ADJECTIVE,OTHER
+antitetânica	2	ADJECTIVE
+apalpada	2	VERB	apalpar
+apavorantes	2	ADJECTIVE	apavorante
+apetitosas	2	ADJECTIVE	apetitoso
+aprisco	2	NOUN,OTHER
+aproveitadora	2	NOUN,OTHER
+aquariana	2	NOUN,ADJECTIVE,OTHER	aquariano
+aromatizador	2	NOUN,OTHER
+arranhadas	2	VERB,ADJECTIVE	arranhar
+arrebatadas	2	VERB,ADJECTIVE	arrebatar
+arrebentada	2	VERB,ADJECTIVE	arrebentar
+arreganha	2	VERB
+arreganhada	2	VERB,ADJECTIVE
+arregaçada	2	VERB,ADJECTIVE	arregaçar
+arrumadinhas	2	ADJECTIVE	arrumadinho
+arrumações	2	NOUN,OTHER	arrumação
+arteira	2	ADJECTIVE	arteiro
+arzinho	2	NOUN,OTHER
+assanhadas	2	VERB,ADJECTIVE	assanhar
+aterrisagem	2	NOUN,OTHER
+aterrizagem	2	NOUN,OTHER
+atravez	2	OTHER
+aturá	2	NOUN,OTHER
+atéia	2	NOUN,ADJECTIVE,OTHER
+aulinhas	2	NOUN,OTHER	aulinha
+aventurei	2	VERB	aventurar
+avioneta	2	NOUN,OTHER
+aviõezinhos	2	NOUN,OTHER	aviãozinho
+babete	2	NOUN,OTHER
+baderneiro	2	NOUN,OTHER
+bagunçadas	2	VERB,ADJECTIVE	bagunçado
+baladeiro	2	NOUN,ADJECTIVE,OTHER
+baladeiros	2	NOUN,ADJECTIVE,OTHER	baladeiro
+balofa	2	NOUN,ADJECTIVE,OTHER	balofo
+balãozinho	2	NOUN,OTHER
+bambuzal	2	NOUN,OTHER
+bandidinho	2	NOUN,OTHER
+baralhada	2	NOUN,VERB,OTHER
+baratinhas	2	NOUN,ADJECTIVE,OTHER	baratinho
+barquinhos	2	NOUN,OTHER	barquinho
+barraqueira	2	NOUN,ADJECTIVE,OTHER
+barraqueiros	2	NOUN,ADJECTIVE,OTHER	barraqueiro
+barulhinhos	2	NOUN,OTHER	barulhinho
+bazinga	2	OTHER
+bebêzinho	2	NOUN,OTHER
+beijadas	2	VERB,ADJECTIVE	beijar
+beijável	2	ADJECTIVE
+belezuras	2	NOUN,OTHER	belezura
+beliscões	2	NOUN,OTHER	beliscão
+belê	2	NOUN,OTHER
+bemestar	2	NOUN,OTHER
+beneficiente	2	NOUN,ADJECTIVE,OTHER
+bengaleiro	2	NOUN,OTHER
+bença	2	NOUN,OTHER
+benções	2	NOUN,OTHER	benção
+bichão	2	NOUN,OTHER
+bidões	2	NOUN,OTHER	bidão
+bifinho	2	NOUN,OTHER
+biquinhos	2	NOUN,OTHER	biquinho
+birrenta	2	ADJECTIVE
+bitaites	2	NOUN,VERB,OTHER
+blablablá	2	NOUN,OTHER
+blocão	2	NOUN,OTHER
+blogando	2	VERB	blogar
+blusões	2	NOUN,OTHER	blusão
+bobine	2	NOUN,VERB,OTHER
+bobinhas	2	NOUN,ADJECTIVE,OTHER	bobinha
+bobona	2	NOUN,OTHER
+bobões	2	NOUN,OTHER	bobão
+bocada	2	NOUN,OTHER
+bochechudo	2	ADJECTIVE
+boleira	2	NOUN,VERB,OTHER
+bolhinhas	2	NOUN,OTHER
+bolsinhas	2	NOUN,OTHER	bolsinha
+bolsominions	2	NOUN,OTHER	bolsominion
+bonequinhas	2	NOUN,OTHER	bonequinha
+bonitões	2	NOUN,ADJECTIVE,OTHER	bonitão
+borboletinha	2	NOUN,OTHER
+boyzinho	2	NOUN,OTHER
+bracinho	2	NOUN,OTHER
+bravinho	2	ADJECTIVE
+bravíssimo	2	ADJECTIVE	bravo
+brigadão	2	OTHER
+briguinhas	2	NOUN,OTHER	briguinha
+brigões	2	NOUN,ADJECTIVE,OTHER	brigão
+brochante	2	NOUN,ADJECTIVE,OTHER
+bulhufas	2	OTHER
+burguers	2	NOUN,OTHER	burguer
+burrinhos	2	NOUN,ADJECTIVE,OTHER	burrinho
+bêbedas	2	NOUN,ADJECTIVE,OTHER	bêbedo
+bófia	2	NOUN,OTHER
+cabeleireiras	2	NOUN,OTHER	cabeleireiro
+cabelinhos	2	NOUN,OTHER	cabelinho
+cabideiro	2	NOUN,OTHER
+cabisbaixa	2	ADJECTIVE	cabisbaixo
+caboverdianos	2	NOUN,OTHER	caboverdiano
+cabum	2	OTHER
+caloira	2	NOUN,OTHER
+calzones	2	NOUN,OTHER	calzone
+caminhoneta	2	NOUN,OTHER
+caminhãozinho	2	NOUN,OTHER
+canceriana	2	NOUN,ADJECTIVE,OTHER
+cancerianos	2	NOUN,ADJECTIVE,OTHER	canceriano
+canetada	2	NOUN,VERB,OTHER
+cantinhos	2	NOUN,OTHER	cantinho
+canudinhos	2	NOUN,OTHER	canudinho
+caolha	2	NOUN,ADJECTIVE,OTHER	caolho
+capciosa	2	ADJECTIVE	capcioso
+capotagem	2	NOUN,OTHER
+capricorniana	2	NOUN,ADJECTIVE,OTHER
+capricornianos	2	NOUN,ADJECTIVE,OTHER	capricorniano
+caquinha	2	NOUN,OTHER
+caranga	2	VERB
+carango	2	NOUN,OTHER
+carninha	2	NOUN,OTHER
+carteirinhas	2	NOUN,OTHER	carteirinha
+ceifada	2	VERB	ceifar
+ceifadas	2	VERB	ceifar
+cervas	2	NOUN,OTHER	cerva
+cervejinhas	2	NOUN,OTHER	cervejinha
+chacoalhada	2	VERB	chacoalhar
+chagada	2	VERB	chagar
+chaveirinho	2	NOUN,OTHER
+checadas	2	VERB	checar
+cheeseburguer	2	NOUN,OTHER
+chefona	2	NOUN,OTHER
+cheirada	2	VERB	cheirar
+chiqueirinho	2	NOUN,OTHER
+chiquinhas	2	NOUN,OTHER	chiquinha
+chopps	2	NOUN,OTHER	chopp
+chular	2	VERB
+churrascada	2	VERB
+cibernautas	2	NOUN,OTHER
+cidadezinhas	2	NOUN,OTHER	cidadezinha
+cidadões	2	NOUN,OTHER
+cieiro	2	NOUN,OTHER
+cifrões	2	NOUN,OTHER	cifrão
+cobradora	2	NOUN,ADJECTIVE,OTHER	cobrador
+cochilada	2	VERB	cochilar
+coitadinhas	2	NOUN,OTHER	coitadinho
+colherzinha	2	NOUN,OTHER
+comilona	2	NOUN,OTHER
+comovedora	2	ADJECTIVE
+compele	2	VERB	compelir
+competimos	2	VERB	competir
+comível	2	ADJECTIVE
+conchavos	2	NOUN,OTHER
+conchinhas	2	NOUN,OTHER	conchinha
+condi	2	VERB
+contagiada	2	VERB	contagiar
+contrafacção	2	NOUN,OTHER
+conversados	2	VERB	conversar
+cordinhas	2	NOUN,OTHER	cordinha
+corujinhas	2	NOUN,OTHER	corujinha
+cosquinha	2	NOUN,OTHER
+cosquinhas	2	NOUN,OTHER	cosquinha
+cotoco	2	NOUN,OTHER
+cremosas	2	ADJECTIVE	cremoso
+crespa	2	ADJECTIVE	crespo
+cretinas	2	NOUN,ADJECTIVE,OTHER	cretina
+crucio	2	VERB
+cucu	2	NOUN,OTHER
+cuequinha	2	NOUN,OTHER
+culhões	2	NOUN,OTHER	culhão
+curtinhos	2	ADJECTIVE	curtinho
+cuscar	2	VERB
+cutucadas	2	VERB	cutucar
+cárdio	2	NOUN,OTHER
+daora	2	ADJECTIVE
+decotada	2	VERB,ADJECTIVE	decotado
+decotadas	2	VERB,ADJECTIVE	decotado
+dedar	2	VERB
+dedurar	2	VERB
+dedões	2	NOUN,OTHER	dedão
+delatados	2	VERB	delatar
+depiladas	2	VERB,ADJECTIVE	depilar
+desacelere	2	VERB	desacelerar
+desacerto	2	VERB
+desamarrado	2	VERB
+desapega	2	VERB	desapegar
+desapegados	2	VERB	desapegar
+desapegue	2	VERB	desapegar
+descabelada	2	VERB,ADJECTIVE	descabelado
+descabelado	2	VERB,ADJECTIVE
+descabelar	2	VERB
+descabidas	2	ADJECTIVE	descabido
+descalçar	2	VERB
+descarrilhamento	2	NOUN,OTHER
+desconcertada	2	VERB,ADJECTIVE
+desconsolada	2	VERB,ADJECTIVE	desconsolado
+desculpada	2	VERB	desculpar
+desembrulhar	2	VERB
+desencanta	2	VERB	desencantar
+desentendida	2	VERB	desentender
+desfalecida	2	VERB,ADJECTIVE	desfalecer
+desfibrilhador	2	NOUN,OTHER
+desinchar	2	VERB
+desistes	2	VERB	desistir
+desistiremos	2	VERB	desistir
+desistires	2	VERB	desistir
+desistirmos	2	VERB	desistir
+deslumbrados	2	VERB,ADJECTIVE	deslumbrado
+desmarcada	2	VERB	desmarcar
+desmiolada	2	NOUN,ADJECTIVE,OTHER	desmiolado
+desmotivador	2	NOUN,ADJECTIVE,OTHER
+desonestamente	2	OTHER
+despenteada	2	VERB,ADJECTIVE	despenteado
+destemperado	2	VERB
+destempero	2	NOUN,VERB,OTHER
+destrave	2	VERB	destravar
+destravou	2	VERB	destravar
+digníssima	2	ADJECTIVE	digníssimo
+dinheirama	2	NOUN,OTHER
+direitinhos	2	ADJECTIVE	direitinho
+disléxica	2	NOUN,ADJECTIVE,OTHER
+disparatada	2	ADJECTIVE
+disparatadas	2	ADJECTIVE
+distracções	2	NOUN,OTHER	distracção
+docinha	2	ADJECTIVE	docinho
+doidões	2	NOUN,ADJECTIVE,OTHER	doidão
+domingueira	2	NOUN,ADJECTIVE,OTHER
+dorida	2	ADJECTIVE	dorido
+douradinhos	2	NOUN,OTHER	douradinho
+duronas	2	NOUN,ADJECTIVE,OTHER	durão
+ecobag	2	NOUN,OTHER
+embaçadas	2	VERB,ADJECTIVE	embaçado
+empacada	2	VERB,ADJECTIVE	empacar
+empilhador	2	NOUN,OTHER
+empinados	2	VERB
+encabulada	2	VERB	encabulado
+encardida	2	NOUN,VERB,ADJECTIVE,OTHER	encardido
+encerados	2	NOUN,VERB,ADJECTIVE,OTHER	encerar
+encrencado	2	VERB
+encrencados	2	VERB	encrencado
+encucado	2	VERB,ADJECTIVE
+endiabrada	2	ADJECTIVE
+enervada	2	VERB	enervar
+enfumaçado	2	VERB,ADJECTIVE
+enganações	2	NOUN,OTHER	enganação
+engomada	2	VERB,ADJECTIVE	engomar
+engraçadinhas	2	NOUN,ADJECTIVE,OTHER	engraçadinho
+enguiçado	2	VERB
+enguiçou	2	VERB
+enjoadas	2	VERB,ADJECTIVE	enjoado
+enroscada	2	VERB	enroscar
+ensandecida	2	VERB	ensandecer
+ensurdecedora	2	ADJECTIVE	ensurdecedor
+entrosada	2	VERB	entrosar
+entrosados	2	VERB	entrosar
+entrosando	2	VERB	entrosar
+entubada	2	VERB	entubar
+entupidas	2	VERB,ADJECTIVE	entupido
+enxerida	2	ADJECTIVE	enxerido
+equivocar	2	VERB
+equivocaram	2	VERB	equivocar
+equivoquei	2	VERB	equivocar
+esbaldar	2	VERB
+esbarrão	2	NOUN,OTHER
+escalfados	2	VERB
+escancaradamente	2	OTHER
+escancaradas	2	VERB,ADJECTIVE	escancarar
+escandaliza	2	VERB	escandalizar
+escombro	2	NOUN,OTHER
+escorpianos	2	NOUN,ADJECTIVE,OTHER	escorpiano
+escorrida	2	VERB,ADJECTIVE	escorrer
+escovada	2	NOUN,VERB,ADJECTIVE,OTHER
+escovados	2	VERB,ADJECTIVE	escovar
+esculhambar	2	VERB
+esculhambação	2	NOUN,OTHER
+esfomeadas	2	NOUN,VERB,ADJECTIVE,OTHER
+esfriada	2	VERB	esfriar
+esgotante	2	ADJECTIVE
+espantadas	2	VERB,ADJECTIVE	espantar
+esparramada	2	VERB	esparramar
+espertamente	2	OTHER
+espigadas	2	VERB,ADJECTIVE
+esposinha	2	NOUN,OTHER
+esquizofrénico	2	NOUN,ADJECTIVE,OTHER
+estabanada	2	ADJECTIVE	estabanado
+estalada	2	VERB	estalar
+estaladiça	2	ADJECTIVE	estaladiço
+estaladiço	2	ADJECTIVE
+estancada	2	VERB	estancar
+estarrecedora	2	ADJECTIVE	estarrecedor
+estranhíssima	2	ADJECTIVE	estranhíssimo
+estranhíssimo	2	ADJECTIVE
+estreiando	2	VERB	estreiar
+estupefata	2	ADJECTIVE	estupefato
+estupendas	2	ADJECTIVE	estupendo
+euzinho	2	NOUN,OTHER
+exigirmos	2	VERB	exigir
+explicadora	2	NOUN,ADJECTIVE,OTHER
+fajutas	2	ADJECTIVE	fajuto
+famosinha	2	ADJECTIVE
+famosinho	2	ADJECTIVE
+fanfarrões	2	NOUN,ADJECTIVE,OTHER	fanfarrão
+faqueiro	2	NOUN,OTHER
+fardada	2	VERB,ADJECTIVE	fardado
+fedelha	2	NOUN,OTHER
+fedorentas	2	NOUN,ADJECTIVE,OTHER	fedorento
+feijãozinho	2	NOUN,OTHER
+feinho	2	ADJECTIVE
+feiosas	2	NOUN,ADJECTIVE,OTHER	feioso
+ferradas	2	VERB,ADJECTIVE	ferrar
+festona	2	NOUN,VERB,OTHER
+ficados	2	VERB	ficar
+ficantes	2	NOUN,OTHER	ficante
+filhinhas	2	NOUN,OTHER	filhinha
+filminhos	2	NOUN,OTHER	filminho
+fininhas	2	ADJECTIVE	fininho
+finíssimas	2	ADJECTIVE	finíssimo
+fiozinho	2	NOUN,OTHER
+fofoqueiras	2	NOUN,ADJECTIVE,OTHER
+fofíssimo	2	ADJECTIVE	fofo
+formigar	2	VERB
+formiguinhas	2	NOUN,OTHER	formiguinha
+fortinho	2	ADJECTIVE
+fortões	2	ADJECTIVE	fortão
+fotinha	2	NOUN,OTHER
+fotogénica	2	ADJECTIVE	fotogénico
+fracote	2	NOUN,OTHER
+franguinha	2	NOUN,OTHER
+fraquinhas	2	ADJECTIVE	fraquinho
+fraquinhos	2	NOUN,ADJECTIVE,OTHER	fraquinho
+frasquinho	2	NOUN,OTHER
+freelas	2	NOUN,OTHER	freela
+friorenta	2	ADJECTIVE	friorento
+fumadora	2	NOUN,OTHER
+gabardine	2	NOUN,OTHER
+gamada	2	VERB,ADJECTIVE	gamar
+ganzas	2	NOUN,VERB,OTHER	ganza
+garfadas	2	NOUN,OTHER	garfada
+garotões	2	NOUN,OTHER	garotão
+garrafeira	2	NOUN,OTHER
+gatonas	2	NOUN,OTHER	gatão
+gelataria	2	NOUN,OTHER
+gladiadora	2	NOUN,OTHER
+gonza	2	ADJECTIVE	gonzo
+gordice	2	NOUN,OTHER
+gordices	2	NOUN,OTHER	gordice
+gordona	2	NOUN,ADJECTIVE,OTHER	gordão
+gorducha	2	NOUN,ADJECTIVE,OTHER	gorducho
+gorfei	2	VERB
+gosmento	2	ADJECTIVE
+gostosinhas	2	ADJECTIVE
+gostosonas	2	NOUN,ADJECTIVE,OTHER	gostosão
+gramar	2	VERB
+grandinhos	2	ADJECTIVE	grandinho
+gratinada	2	VERB	gratinar
+gratinadas	2	VERB	gratinar
+graúda	2	ADJECTIVE	graúdo
+gritinho	2	NOUN,OTHER
+grudentas	2	ADJECTIVE	grudento
+hidratações	2	NOUN,OTHER	hidratação
+hipertensa	2	NOUN,ADJECTIVE,OTHER
+hipocondríaca	2	NOUN,ADJECTIVE,OTHER
+hortinha	2	NOUN,OTHER
+hotelzinho	2	NOUN,OTHER
+iludidas	2	VERB	iludir
+imprimida	2	VERB	imprimir
+inabilitada	2	ADJECTIVE
+indignam	2	VERB	indignar
+indignações	2	NOUN,OTHER	indignação
+inebriado	2	VERB
+infeccionada	2	VERB	infeccionar
+ingerimos	2	VERB	ingerir
+injustiçadas	2	VERB	injustiçado
+inomináveis	2	ADJECTIVE
+inteligentíssimo	2	ADJECTIVE
+intoxica	2	VERB	intoxicar
+intrometidas	2	VERB,ADJECTIVE	intrometer
+investirmos	2	VERB	investir
+iorquinas	2	NOUN,ADJECTIVE,OTHER	iorquino
+irritadiça	2	ADJECTIVE	irritadiço
+janelinhas	2	NOUN,OTHER	janelinha
+judiação	2	NOUN,OTHER
+jujubinha	2	NOUN,OTHER
+justinho	2	ADJECTIVE
+justíssimo	2	ADJECTIVE	justo
+labradora	2	NOUN,OTHER
+lacradora	2	NOUN,ADJECTIVE,OTHER
+lambuzada	2	VERB	lambuzar
+lanchando	2	VERB	lanchar
+lantejoula	2	NOUN,OTHER
+laroca	2	NOUN,ADJECTIVE,OTHER
+lavável	2	ADJECTIVE
+lesionei	2	VERB	lesionar
+letrinha	2	NOUN,OTHER
+levinha	2	ADJECTIVE	levinho
+limpinhas	2	ADJECTIVE	limpinho
+limpíssimo	2	ADJECTIVE
+linchada	2	VERB	linchado
+lindonas	2	ADJECTIVE	lindão
+listão	2	NOUN,OTHER
+lixadas	2	VERB,ADJECTIVE	lixar
+lixadeira	2	NOUN,OTHER
+loirinhas	2	NOUN,OTHER	loirinha
+lorotas	2	NOUN,VERB,OTHER	lorota
+ludibriada	2	VERB,ADJECTIVE	ludibriar
+lulopetismo	2	NOUN,OTHER
+lutinha	2	NOUN,OTHER
+líbido	2	NOUN,OTHER
+macaquices	2	NOUN,OTHER
+macaquinha	2	NOUN,OTHER
+magnânima	2	ADJECTIVE	magnânimo
+magrelos	2	NOUN,ADJECTIVE,OTHER	magrelo
+magrinhos	2	NOUN,ADJECTIVE,OTHER	magrinho
+malandramente	2	OTHER
+malandras	2	NOUN,VERB,ADJECTIVE,OTHER	malandro
+maldisposta	2	ADJECTIVE	maldisposto
+maldisposto	2	ADJECTIVE
+maloqueiro	2	NOUN,OTHER
+malvadez	2	NOUN,OTHER
+mancadas	2	NOUN,VERB,OTHER	mancada
+manhosas	2	NOUN,ADJECTIVE,OTHER	manhoso
+manjada	2	VERB,ADJECTIVE	manjar
+mapeamos	2	VERB	mapear
+maquiadas	2	VERB	maquiar
+maquilhada	2	VERB	maquilhar
+maratonar	2	VERB
+marketeiro	2	NOUN,OTHER
+marotas	2	ADJECTIVE	maroto
+mascarpone	2	NOUN,OTHER
+massageador	2	NOUN,ADJECTIVE,OTHER
+massajar	2	VERB
+massinhas	2	NOUN,OTHER	massinha
+mauricinhos	2	NOUN,OTHER	mauricinho
+mauzinho	2	ADJECTIVE
+mazinha	2	ADJECTIVE	mauzinho
+mecham	2	VERB
+mechendo	2	VERB
+medrosas	2	ADJECTIVE	medroso
+melhorzinho	2	ADJECTIVE
+menininhos	2	NOUN,OTHER	menininho
+merchan	2	NOUN,OTHER
+mermão	2	NOUN,OTHER
+mesmíssima	2	ADJECTIVE	mesmíssimo
+mesmíssimo	2	ADJECTIVE
+mijona	2	NOUN,ADJECTIVE,OTHER	mijão
+milico	2	NOUN,OTHER
+milicos	2	NOUN,OTHER	milico
+misturadora	2	NOUN,OTHER
+mistureba	2	NOUN,OTHER
+mobilizadoras	2	NOUN,ADJECTIVE,OTHER	mobilizador
+mochileira	2	NOUN,OTHER
+mochilinha	2	NOUN,OTHER
+mocoronga	2	ADJECTIVE	mocorongo
+moderninha	2	NOUN,ADJECTIVE,OTHER	moderninho
+moderninho	2	NOUN,ADJECTIVE,OTHER
+molhadinhas	2	ADJECTIVE	molhadinho
+monstrengo	2	NOUN,OTHER
+monstruosamente	2	OTHER
+mosquinha	2	NOUN,OTHER
+mosquitinho	2	NOUN,OTHER
+motinha	2	NOUN,OTHER
+motivante	2	ADJECTIVE
+mucilon	2	NOUN,OTHER
+muitíssima	2	ADJECTIVE	muitíssimo
+mulatinho	2	ADJECTIVE
+musculados	2	ADJECTIVE	musculado
+mãezinhas	2	NOUN,OTHER	mãezinha
+namoradinhas	2	NOUN,OTHER	namoradinha
+namoradinhos	2	NOUN,OTHER	namoradinho
+namorido	2	NOUN,ADJECTIVE,OTHER
+necessaire	2	NOUN,OTHER
+netinhos	2	NOUN,OTHER	netinho
+nunquinha	2	OTHER
+nuvenzinha	2	NOUN,OTHER
+níver	2	NOUN,OTHER
+oinc	2	OTHER
+ombrear	2	VERB
+orégãos	2	NOUN,OTHER	orégão
+otárias	2	NOUN,ADJECTIVE,OTHER	otário
+ovelhinhas	2	NOUN,OTHER	ovelhinha
+ovulando	2	VERB	ovular
+pacificadoras	2	NOUN,ADJECTIVE,OTHER	pacificador
+paetê	2	NOUN,OTHER
+palhaças	2	NOUN,ADJECTIVE,OTHER	palhaço
+papeizinhos	2	NOUN,OTHER	papelzinho
+papões	2	NOUN,OTHER	papão
+parabrisas	2	NOUN,OTHER
+paranóicas	2	ADJECTIVE	paranóico
+parcelamos	2	VERB	parcelar
+parcele	2	VERB	parcelar
+pasmada	2	VERB,ADJECTIVE	pasmar
+passeada	2	VERB	passear
+patetice	2	NOUN,OTHER
+patola	2	NOUN,VERB,OTHER
+pavorosas	2	ADJECTIVE	pavoroso
+pedrado	2	NOUN,ADJECTIVE,OTHER
+pelinho	2	NOUN,OTHER
+pendurá	2	VERB
+pequenininhas	2	ADJECTIVE	pequenininho
+pequenita	2	ADJECTIVE
+perigosíssima	2	ADJECTIVE	perigoso
+perigosíssimo	2	ADJECTIVE	perigoso
+pescocinho	2	NOUN,OTHER
+pichadora	2	NOUN,OTHER
+picuinha	2	NOUN,OTHER
+pigarro	2	NOUN,OTHER
+pijaminha	2	NOUN,OTHER
+pince	2	VERB
+pinguço	2	NOUN,ADJECTIVE,OTHER
+pintinhas	2	NOUN,OTHER
+pintão	2	NOUN,OTHER
+pipoquinha	2	NOUN,OTHER
+piração	2	NOUN,OTHER
+pisciana	2	NOUN,ADJECTIVE,OTHER
+piscianos	2	NOUN,ADJECTIVE,OTHER	pisciano
+pitadinha	2	NOUN,OTHER
+placo	2	VERB	placar
+planetóide	2	NOUN,OTHER
+plastificada	2	VERB	plastificar
+pneuzinhos	2	NOUN,OTHER
+pobrezinhos	2	NOUN,ADJECTIVE,OTHER	pobrezinho
+podólogo	2	NOUN,OTHER
+poeirenta	2	ADJECTIVE	poeirento
+pombinho	2	NOUN,ADJECTIVE,OTHER
+poney	2	NOUN,OTHER
+popozudas	2	ADJECTIVE
+popozão	2	NOUN,OTHER
+populaça	2	NOUN,OTHER
+porcamente	2	OTHER
+porreiras	2	ADJECTIVE	porreiro
+posers	2	NOUN,OTHER	poser
+possessa	2	NOUN,ADJECTIVE,OTHER	possesso
+postaria	2	VERB	postar
+postarmos	2	VERB	postar
+postasse	2	VERB	postar
+pratinhos	2	NOUN,OTHER	pratinho
+precavida	2	VERB,ADJECTIVE	precaver
+predestinadas	2	VERB,ADJECTIVE	predestinado
+preguicinha	2	NOUN,OTHER
+preju	2	NOUN,OTHER
+preocupadíssimo	2	ADJECTIVE
+previlégio	2	NOUN,OTHER
+priorizei	2	VERB	priorizar
+priorizo	2	VERB	priorizar
+problematizações	2	NOUN,OTHER
+profes	2	NOUN,OTHER	profe
+prontinhos	2	ADJECTIVE	prontinho
+própios	2	ADJECTIVE	própio
+puft	2	OTHER
+pulsava	2	VERB	pulsar
+puxadinhos	2	NOUN,OTHER	puxadinho
+pífias	2	ADJECTIVE	pífio
+quadrilhão	2	NOUN,OTHER
+quarentona	2	NOUN,OTHER
+quarentões	2	NOUN,OTHER	quarentão
+queixe	2	VERB	queixar
+queixei	2	VERB	queixar
+queixem	2	VERB	queixar
+queixes	2	VERB	queixar
+queixinhas	2	NOUN,OTHER
+queridíssima	2	ADJECTIVE
+queridíssimo	2	ADJECTIVE
+quietinhas	2	ADJECTIVE	quietinho
+quíntuplos	2	NOUN,ADJECTIVE,OTHER	quíntuplo
+radinho	2	NOUN,OTHER
+raiando	2	VERB	raiar
+ranhosa	2	ADJECTIVE	ranhoso
+ranhoso	2	ADJECTIVE
+rapidíssimo	2	ADJECTIVE
+raqueta	2	NOUN,OTHER
+rascunhar	2	VERB
+rasgões	2	NOUN,OTHER
+reabri	2	VERB	reabrir
+reabrirá	2	VERB	reabrir
+rebolada	2	VERB	rebolar
+recalcadas	2	VERB,ADJECTIVE	recalcar
+recarregam	2	VERB	recarregar
+recarregou	2	VERB	recarregar
+reclamona	2	NOUN,ADJECTIVE,OTHER
+reclamão	2	NOUN,ADJECTIVE,OTHER
+reclinar	2	VERB
+refilar	2	VERB
+refis	2	NOUN,OTHER	refil
+refrigera	2	VERB	refrigerar
+regressámos	2	VERB	regressar
+regrinha	2	NOUN,OTHER
+regularizarem	2	VERB	regularizar
+rejuvenesce	2	VERB	rejuvenescer
+rejuvenescendo	2	VERB	rejuvenescer
+remanejar	2	VERB
+rematrícula	2	NOUN,OTHER
+rendado	2	VERB
+repeli	2	VERB	repelir
+repensadas	2	VERB	repensar
+requebrando	2	VERB	requebrar
+requebrar	2	VERB
+requentada	2	VERB	requentado
+requentado	2	VERB
+reseta	2	VERB	resetar
+resplandeça	2	VERB	resplandecer
+ressecadas	2	VERB	ressecado
+ressequida	2	ADJECTIVE	ressequido
+ressuscitarem	2	VERB	ressuscitar
+ressuscite	2	VERB	ressuscitar
+retorcendo	2	VERB
+retuitado	2	VERB
+reviraram	2	VERB	revirar
+revirava	2	VERB	revirar
+ricaça	2	NOUN,ADJECTIVE,OTHER
+riquinha	2	NOUN,OTHER
+rockeira	2	NOUN,OTHER
+rockeiros	2	NOUN,OTHER	rockeiro
+rodopia	2	VERB	rodopiar
+rosinhas	2	NOUN,ADJECTIVE,OTHER	rosinha
+roçada	2	VERB	roçar
+ruazinha	2	NOUN,OTHER
+sabichona	2	NOUN,ADJECTIVE,OTHER
+sabichões	2	NOUN,ADJECTIVE,OTHER	sabichão
+sabidão	2	NOUN,ADJECTIVE,OTHER
+saboneteira	2	NOUN,OTHER
+sagitariana	2	NOUN,OTHER
+saidinhas	2	NOUN,OTHER	saidinha
+salsichinha	2	NOUN,OTHER
+saltada	2	VERB	saltar
+sandubas	2	NOUN,OTHER	sanduba
+sapatões	2	NOUN,OTHER	sapatão
+saradas	2	VERB,ADJECTIVE	sarar
+sarrando	2	VERB
+saudavelmente	2	OTHER
+sebento	2	ADJECTIVE
+sebosa	2	NOUN,ADJECTIVE,OTHER	seboso
+segundamente	2	OTHER
+sementinhas	2	NOUN,OTHER	sementinha
+senhorinhas	2	NOUN,OTHER	senhorinha
+senhorzinho	2	NOUN,OTHER
+sequinho	2	ADJECTIVE
+serzinho	2	NOUN,OTHER
+showmício	2	NOUN,OTHER
+shoyo	2	NOUN,OTHER
+siliconada	2	ADJECTIVE
+sinalize	2	VERB	sinalizar
+sinistramente	2	OTHER
+socorra	2	VERB	socorrer
+socorram	2	VERB	socorrer
+socorrem	2	VERB	socorrer
+solarengo	2	ADJECTIVE
+sombrancelhas	2	NOUN,OTHER
+sonegados	2	VERB	sonegar
+sonhadas	2	VERB	sonhar
+soquinho	2	NOUN,OTHER
+sortidos	2	VERB,ADJECTIVE	sortir
+sorvetinho	2	NOUN,OTHER
+sossegadas	2	VERB,ADJECTIVE	sossegado
+soutiens	2	NOUN,OTHER	soutien
+subestimei	2	VERB	subestimar
+sumidas	2	NOUN,VERB,ADJECTIVE,OTHER	sumir
+supercola	2	NOUN,OTHER
+surradas	2	VERB	surrar
+surtada	2	VERB	surtar
+suspeitamos	2	VERB	suspeitar
+sustância	2	NOUN,OTHER
+suvaco	2	NOUN,OTHER
+tacanha	2	ADJECTIVE	tacanho
+tapetinho	2	NOUN,OTHER
+tapão	2	NOUN,OTHER
+tardezinha	2	NOUN,OTHER
+tartaruguinha	2	NOUN,OTHER
+taróloga	2	NOUN,OTHER
+tavas	2	VERB	estar
+tcharam	2	OTHER
+telespectadora	2	NOUN,OTHER
+temakeria	2	NOUN,OTHER
+termóstato	2	NOUN,OTHER
+textinho	2	NOUN,OTHER
+timeco	2	NOUN,OTHER
+timinho	2	NOUN,OTHER
+tipinho	2	NOUN,OTHER
+toalhetes	2	NOUN,OTHER
+tolhidos	2	VERB	tolher
+tomatinho	2	NOUN,OTHER
+topada	2	VERB	topar
+torrencialmente	2	OTHER
+tortinhas	2	NOUN,ADJECTIVE,OTHER	tortinha
+torturantes	2	ADJECTIVE	torturante
+tragadas	2	VERB	tragar
+trampar	2	VERB
+trancafiada	2	VERB	trancafiar
+transada	2	VERB	transar
+transarem	2	VERB	transar
+tremidas	2	VERB	tremer
+triliões	2	NOUN,OTHER
+trincada	2	VERB,ADJECTIVE	trincar
+tristinha	2	ADJECTIVE
+tritura	2	VERB	triturar
+trocámos	2	VERB	trocar
+trovejando	2	VERB	trovejar
+tuitada	2	VERB	tuitar
+tuitado	2	VERB
+turistando	2	VERB	turistar
+turistar	2	VERB
+twittada	2	VERB	twittar
+uhul	2	OTHER
+utilizadoras	2	NOUN,ADJECTIVE,OTHER	utilizador
+vacilações	2	NOUN,OTHER
+vagaba	2	NOUN,OTHER
+vedante	2	ADJECTIVE
+velhotas	2	NOUN,ADJECTIVE,OTHER	velhota
+velhão	2	ADJECTIVE
+verdinhos	2	NOUN,ADJECTIVE,OTHER	verdinho
+verificámos	2	VERB	verificar
+vermelhinha	2	ADJECTIVE	vermelhinho
+vermelhinhos	2	NOUN,ADJECTIVE,OTHER	vermelhinho
+vidrinhos	2	NOUN,OTHER	vidrinho
+visca	2	VERB
+vish	2	OTHER
+vitimiza	2	VERB	vitimizar
+vitimizar	2	VERB
+vivinha	2	ADJECTIVE	vivinho
+vixi	2	OTHER
+vlogueira	2	NOUN,OTHER
+vomitada	2	VERB,ADJECTIVE	vomitar
+vosmecê	2	OTHER
+xingada	2	VERB	xingar
+yogurte	2	NOUN,OTHER
+zuera	2	NOUN,ADJECTIVE,OTHER
 brangane	1	OTHER
 mathrm	1	OTHER
 coleophoridae	1	OTHER
@@ -151265,7 +152392,7 @@ nonagésima	1	OTHER	nonagésimo
 cunhando	1	VERB	cunhar
 fotobiografia	1	OTHER
 senigália	1	OTHER
-rescrito	1	OTHER
+rescrito	1	OTHER	rescrever
 florenz	1	OTHER
 poy	1	OTHER
 fontinhas	1	OTHER
@@ -203500,7 +204627,7 @@ srpske	1	OTHER
 sebastia	1	OTHER
 konquest	1	OTHER
 swedien	1	OTHER
-equivoca	1	OTHER
+equivoca	1	OTHER	equivocar
 onobrychis	1	OTHER
 meixner	1	OTHER
 spei	1	OTHER
@@ -205222,7 +206349,7 @@ discóbolo	1	NOUN,OTHER
 wilpert	1	OTHER
 sublinharam	1	VERB	sublinhar
 nieders	1	OTHER
-traumatizou	1	OTHER
+traumatizou	1	OTHER	traumatizar
 cmpa	1	OTHER
 azerbeijão	1	PROPER_NOUN
 uruk-hai	1	OTHER
@@ -208833,7 +209960,7 @@ musikalischen	1	OTHER
 eireli	1	OTHER
 desist	1	OTHER
 turntablism	1	OTHER
-trampas	1	OTHER	trampa
+trampas	1	OTHER	trampar
 seguinda	1	OTHER
 digenis	1	OTHER
 thumbelina	1	OTHER
@@ -213766,7 +214893,7 @@ homegrown	1	OTHER
 potenciam	1	VERB	potenciar
 acarinhado	1	VERB	acarinhar
 brotava	1	VERB	brotar
-solarengas	1	OTHER
+solarengas	1	OTHER	solarengo
 botado	1	VERB	botar
 itumirim	1	PROPER_NOUN
 activadas	1	OTHER	activar
@@ -214227,7 +215354,7 @@ gomarus	1	OTHER
 peliwo	1	OTHER
 jancsó	1	OTHER
 zote	1	NOUN,ADJECTIVE
-formigais	1	OTHER
+formigais	1	OTHER	formigar
 mayon	1	OTHER
 jlund	1	OTHER
 gioseffo	1	OTHER
@@ -228196,7 +229323,7 @@ esperienza	1	OTHER
 leuschner	1	OTHER
 hartheim	1	OTHER
 bioatividade	1	OTHER
-traumatizadas	1	OTHER
+traumatizadas	1	OTHER	traumatizar
 guardadores	1	OTHER	guardador
 dissipe	1	VERB	dissipar
 desfalcar	1	VERB
@@ -232252,7 +233379,7 @@ geodesics	1	OTHER
 impensado	1	ADJECTIVE
 apilastrados	1	OTHER
 examinassem	1	VERB	examinar
-indignaram	1	OTHER
+indignaram	1	OTHER	indignar
 curiati	1	OTHER
 achou-a	1	OTHER
 hrubesch	1	OTHER
@@ -253546,7 +254673,7 @@ jokovi	1	OTHER
 minéralogie	1	OTHER
 skellington	1	OTHER
 cornavin	1	OTHER
-antiinflamatórios	1	OTHER
+antiinflamatórios	1	OTHER	antiinflamatório
 pacifastacus	1	OTHER
 silurus	1	OTHER
 evrard	1	OTHER
@@ -253979,7 +255106,7 @@ thomasii	1	OTHER
 cherise	1	OTHER
 clubul	1	OTHER
 soderstr	1	OTHER
-maratone	1	OTHER
+maratone	1	OTHER	maratonar
 bagyidaw	1	OTHER
 empodera	1	VERB	empoderar
 mineirinhas	1	OTHER
@@ -254144,7 +255271,7 @@ deiniol	1	OTHER
 opiates	1	OTHER
 knapdale	1	OTHER
 farmacóforo	1	OTHER
-sebenta	1	OTHER
+sebenta	1	OTHER	sebento
 ozomatli	1	OTHER
 aspca	1	OTHER
 perdicula	1	OTHER
@@ -262356,7 +263483,7 @@ willaumez	1	OTHER
 wrens	1	OTHER
 cintrão	1	OTHER
 adestrado	1	NOUN,VERB,ADJECTIVE	adestrar
-rascunhou	1	OTHER
+rascunhou	1	OTHER	rascunhar
 scoticus	1	OTHER
 perpianho	1	NOUN,OTHER
 palmeta	1	OTHER
@@ -267332,7 +268459,7 @@ menounos	1	OTHER
 louvavam	1	VERB	louvar
 charrúa	1	OTHER
 escolarizada	1	OTHER	escolarizar
-indignou-se	1	OTHER
+indignou-se	1	OTHER	indignar
 puniria	1	VERB	punir
 médice	1	OTHER
 copesul	1	OTHER
@@ -279709,7 +280836,7 @@ autointitula	1	OTHER
 idaltu	1	OTHER
 elefantes-asiáticos	1	OTHER
 cardais	1	VERB	cardar
-digníssimos	1	OTHER
+digníssimos	1	OTHER	digníssimo
 periurbano	1	OTHER
 refiram-se	1	OTHER
 geneta	1	NOUN,OTHER
@@ -285975,7 +287102,7 @@ contráctil	1	OTHER
 percetíveis	1	OTHER	percetível
 maíras	1	PROPER_NOUN	maíra
 desinteligências	1	OTHER	desinteligência
-rendada	1	OTHER
+rendada	1	OTHER	rendado
 associando-as	1	OTHER
 espalhava-se	1	OTHER
 sucunduri	1	OTHER
@@ -287788,7 +288915,7 @@ jong-soo	1	OTHER
 merendeira	1	NOUN,OTHER
 clarete	1	ADJECTIVE
 hortelão	1	NOUN,OTHER
-rendadas	1	OTHER
+rendadas	1	OTHER	rendado
 siebenberg	1	OTHER
 tirbey	1	OTHER
 olivato	1	OTHER
@@ -310542,7 +311669,7 @@ manyara	1	OTHER
 fussell	1	OTHER
 floridita	1	OTHER
 magnetizar	1	VERB
-rescritos	1	OTHER
+rescritos	1	OTHER	rescrever
 paternae	1	OTHER
 benignus	1	OTHER
 biomed	1	OTHER
@@ -311387,7 +312514,7 @@ cérico	1	OTHER
 euse	1	OTHER
 soret	1	OTHER
 tornavam-no	1	OTHER
-vedantes	1	OTHER
+vedantes	1	OTHER	vedante
 wusong	1	OTHER
 longhua	1	OTHER
 atribui-se-lhe	1	OTHER
@@ -326144,7 +327271,7 @@ paramense	1	NOUN,ADJECTIVE
 esparramar	1	VERB
 megalômano	1	NOUN,ADJECTIVE
 vómer	1	NOUN,OTHER
-formigos	1	NOUN,OTHER	formigo
+formigos	1	NOUN,OTHER	formigar
 cartaxense	1	NOUN,ADJECTIVE
 burundês	1	NOUN,ADJECTIVE
 oceanólogo	1	NOUN,OTHER
@@ -327748,7 +328875,7 @@ sonograma	1	NOUN,OTHER
 quissanje	1	NOUN,OTHER
 escolopendra	1	NOUN,OTHER
 crotalária	1	NOUN,OTHER
-formigo	1	NOUN,ADJECTIVE
+formigo	1	NOUN,ADJECTIVE	formigar
 liquidificar	1	VERB
 perspetivar	1	VERB
 sobrecomum	1	ADJECTIVE
@@ -328821,7 +329948,7 @@ menear	1	VERB
 desenganchar	1	VERB
 contraparente	1	NOUN,OTHER
 bitácula	1	NOUN,OTHER
-atéias	1	NOUN,OTHER
+atéias	1	NOUN,OTHER	atéia
 murraça	1	NOUN,OTHER
 encastoado	1	VERB,ADJECTIVE	encastoar
 infenso	1	ADJECTIVE

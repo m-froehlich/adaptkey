@@ -394,7 +394,7 @@ test pack, or the user's phone would refuse it.
 
 **Missing everyday words (2026-12-26, D-696 (Dictionary Gaps), pack 76):** 14,950 words added, among them the uninflected ones ("drinnen"), which
 `paradigms.tsv` lacks because it was extracted for inflection. `dictionaries/de/gap_words_d696.py` holds the selection; numbers, rules and
-decisions are in the dictionary journal. The form layer grew from 69,966 to 73,297 families, the test set stays at 99.2 %.
+decisions are in the dictionary journal. 24 other languages followed the same day, see `doc/analysis/dictionary-gaps-languages.md`. The German form layer grew from 69,966 to 73,297 families, the test set stays at 99.2 %.
 
 **Publication:** version, catalogue and the zip in `language-packs/` stay at 65 until M7. `DeploymentPinsTest` ties the three
 together, and everything pushed to `main` reaches the users at once.

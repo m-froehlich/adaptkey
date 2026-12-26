@@ -1729,6 +1729,7 @@ muddat	2484	NOUN,OTHER
 galereya	2484	OTHER
 vaqtning	2484	NOUN,OTHER	vaqt
 oʻtkir	2482	OTHER
+xohlaysiz	2482	VERB
 aloqalar	2479	NOUN,OTHER	aloqa
 yurish	2478	OTHER
 akademiyasining	2476	OTHER
@@ -2529,6 +2530,7 @@ qoʻllangan	1655	OTHER
 yozuvi	1655	NOUN,OTHER	yozuv
 yakka	1655	OTHER
 shveysariyaning	1655	OTHER
+xohlaysan	1655	VERB
 germaniyada	1654	NOUN,OTHER	germaniya
 qarorgohi	1652	OTHER
 rangi	1651	NOUN,OTHER	rang
@@ -4751,6 +4753,7 @@ islohotlar	828	NOUN,OTHER	islohot
 toʻplamlari	828	OTHER
 abadiy	828	ADJECTIVE
 qismdan	828	OTHER
+kelishsa	828	VERB
 armanlar	827	NOUN,OTHER	arman
 kamayib	827	OTHER
 lg	827	OTHER
@@ -78328,6 +78331,7 @@ yormoqchisiz	26	VERB	yormoq
 yormoqchi	26	VERB	yormoq
 yormoqchilar	26	VERB	yormoq
 falsafiyroq	26	ADJECTIVE	falsafiy
+qilay	26	VERB
 adventistlari	25	OTHER
 yesli	25	OTHER
 miletlik	25	OTHER
@@ -128750,6 +128754,25 @@ tartibliroq	8	ADJECTIVE	tartibli
 yalangʻochroq	8	ADJECTIVE	yalangʻoch
 yoqutroq	8	ADJECTIVE	yoqut
 yoʻgʻonroq	8	ADJECTIVE	yoʻgʻon
+abjir	8	OTHER
+anglamadi	8	VERB
+beray	8	VERB
+boringiz	8	VERB	bormoq
+boshlaylik	8	VERB	boshlamoq
+eding	8	VERB
+kelishingiz	8	VERB
+ketmasin	8	VERB
+ochaylik	8	VERB	ochmoq
+olingiz	8	VERB	olmoq
+otliqni	8	NOUN,OTHER	otliq
+qandoq	8	OTHER
+qilingiz	8	VERB	qilmoq
+qiyoslayapsan	8	VERB
+sarflading	8	VERB
+sezadilar	8	VERB
+sezyapman	8	VERB
+tayyorladingiz	8	VERB
+tushuntirdim	8	VERB
 uzoqova	7	PROPER_NOUN
 zehniy	7	ADJECTIVE
 noumid	7	ADJECTIVE
