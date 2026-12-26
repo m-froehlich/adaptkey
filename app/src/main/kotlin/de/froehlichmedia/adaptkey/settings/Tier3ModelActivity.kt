@@ -7,10 +7,16 @@ import android.app.AlertDialog
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
+import android.graphics.Typeface
 import android.net.Uri
 import android.os.BatteryManager
 import android.os.Bundle
 import android.provider.OpenableColumns
+import android.text.Annotation
+import android.text.SpannableString
+import android.text.Spanned
+import android.text.style.ForegroundColorSpan
+import android.text.style.StyleSpan
 import android.util.Log
 import android.view.View
 import android.widget.Button
@@ -315,6 +321,22 @@ class Tier3ModelActivity : SettingsScreenActivity() {
             "https://huggingface.co/mradermacher/Qwen3-0.6B-Base-GGUF/resolve/main/Qwen3-0.6B-Base.Q4_K_M.gguf?download=true"
         
         /**
+         * @param context any valid context
+         *
+         * @return the explanation of the mini-LLM, with the word for amber in that colour (`<annotation style="amber">`)
+         */
+        internal fun details(context: Context): CharSequence {
+            val text = SpannableString(context.getText(R.string.c06_model_details))
+            for (mark in text.getSpans(0, text.length, Annotation::class.java).filter { it.value == "amber" }) {
+                val start = text.getSpanStart(mark)
+                val end = text.getSpanEnd(mark)
+                text.setSpan(ForegroundColorSpan(context.getColor(R.color.suggestion_tier3_text)), start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+                text.setSpan(StyleSpan(Typeface.BOLD), start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+            }
+            return text
+        }
+        
+        /**
          * D-433-followup: the mini-LLM's full value-proposition explanation, shown as a plain dialog rather
          * than a navigation to another screen (this is one self-contained block of text, not [FeatureCatalog]'s
          * own repeating list) - callable from [Tier3ModelPreference]'s own "Mehr erfahren" button directly in
@@ -323,7 +345,7 @@ class Tier3ModelActivity : SettingsScreenActivity() {
         fun showDetailsDialog(context: Context) {
             AlertDialog.Builder(context)
                 .setTitle(R.string.c06_model_details_title)
-                .setMessage(R.string.c06_model_details)
+                .setMessage(details(context))
                 .setPositiveButton(android.R.string.ok, null)
                 .show()
         }

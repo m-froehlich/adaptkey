@@ -3,6 +3,9 @@
 
 package de.froehlichmedia.adaptkey.settings
 
+import android.content.res.Configuration
+import android.text.Spanned
+import android.text.style.ForegroundColorSpan
 import android.widget.TextView
 import de.froehlichmedia.adaptkey.R
 import de.froehlichmedia.adaptkey.prediction.LlmStatistics
@@ -10,6 +13,7 @@ import de.froehlichmedia.adaptkey.prediction.Tier3ModelFiles
 import de.froehlichmedia.adaptkey.prediction.onnx.Tier3ModelStorage
 import de.froehlichmedia.adaptkey.prediction.onnx.Tier3RuntimeState
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.Robolectric
@@ -17,6 +21,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import java.io.File
+import java.util.Locale
 
 /**
  * Robolectric pins on the tier-3 model screen's honest status line (D-641 finding 3): the file state
@@ -104,6 +109,20 @@ class Tier3ModelStatusRoboTest {
             ),
             view.text.toString().lines()
         )
+    }
+    
+    @Test
+    fun theWordAmberIsAmberInEveryLanguage() {
+        val app = RuntimeEnvironment.getApplication()
+        val tags = File("src/main/res").listFiles()!!.filter { File(it, "strings.xml").exists() }.map { it.name.removePrefix("values").removePrefix("-").ifEmpty { "en" } }
+        assertEquals(32, tags.size)
+        for (tag in tags) {
+            val context = app.createConfigurationContext(Configuration(app.resources.configuration).apply { setLocale(Locale.forLanguageTag(tag)) })
+            val text = Tier3ModelActivity.details(context) as Spanned
+            val span = text.getSpans(0, text.length, ForegroundColorSpan::class.java).single()
+            assertEquals(tag, context.getColor(R.color.suggestion_tier3_text), span.foregroundColor)
+            assertTrue(tag, text.getSpanEnd(span) - text.getSpanStart(span) in 5..25)
+        }
     }
     
     @Test
