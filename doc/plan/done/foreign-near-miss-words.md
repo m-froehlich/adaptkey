@@ -1,6 +1,6 @@
 # AdaptKey — Plan: Foreign Near-Miss Words (D-687)
 
-**Status: IMPLEMENTED in 1.6.14 (2026-12-26), device round pending. The prerequisite (§2) is in since 1.6.13. §11 records what
+**Status: DONE. Implemented in 1.6.14, device test passed on 2026-12-26. The prerequisite (§2) is in since 1.6.13. §11 records what
 was measured and decided; where it differs from §3, §4 or §9, §11 holds.**
 
 Origin: the user typed "bitte", the second "t" did not register, and "bite" stayed uncorrected because it

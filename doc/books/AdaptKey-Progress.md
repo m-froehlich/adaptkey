@@ -1244,7 +1244,7 @@ its note lives under Older Rounds). Never read this section in full - locate per
   installiert; ohne Kill unverändert; Picker-Abbruch bleibt still. Push fährt der Nutzer.
 
 
-- **D-687 [Foreign Near-Miss Words] - IMPLEMENTED (1.6.14), device round pending:** an English word one slip away from a common
+- **D-687 [Foreign Near-Miss Words] - RESOLVED (1.6.14), device-confirmed 2026-12-26:** an English word one slip away from a common
   German one is corrected if something speaks for the slip: "bite" gives "bitte", "kan" "kann", "due" "die", and "day" "das" with a tap near
   the border. Otherwise the mini-LLM decides, but only with a clear lead. `ForeignNearMiss` holds the rules, `CommitPlanner.nearMiss` finds
   the sentence's language, and `AutocorrectBrake.leadFor` the measured leads. "due" left the shipped blacklist, also in existing
