@@ -1,0 +1,5 @@
+# Words whose lemma link deliberately deviates from forms.tsv (word, lemma or nothing, reason).
+laburos		keeps "laburo" linked to "laburar" (D-696)
+drogos		keeps "drogo" linked to "drogar" (D-696)
+chamuyos		keeps "chamuyo" linked to "chamuyar" (D-696)
+regateos		keeps "regateo" linked to "regatear" (D-696)

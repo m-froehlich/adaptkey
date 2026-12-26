@@ -441,6 +441,7 @@ ay	8473	NOUN,OTHER
 bunun	8461	OTHER
 rol	8443	OTHER
 kitab	8441	NOUN,OTHER
+sənlə	8431	VERB
 ermənistan	8410	PROPER_NOUN
 ölkə	8409	NOUN,OTHER
 qafqaz	8367	PROPER_NOUN
@@ -1066,6 +1067,7 @@ etdirir	3883	OTHER	etdirmək
 gəlinir	3883	OTHER
 şərəfinə	3880	NOUN,OTHER	şərəf
 dövrün	3871	NOUN,OTHER	dövr
+lütfən	3864	OTHER
 atasının	3854	NOUN,OTHER	ata
 evi	3833	NOUN,OTHER	ev
 qalır	3829	VERB	qalmaq
@@ -1668,6 +1670,9 @@ adından	2463	NOUN,OTHER	ad
 ildəki	2462	OTHER
 nəticəsi	2461	NOUN,OTHER	nəticə
 özbəkistan	2460	PROPER_NOUN
+istədiyinizi	2459	VERB	istəmək
+yığışdırmaqdan	2459	VERB	yığışdırmaq
+çimdiklədi	2459	VERB
 dəstəyi	2458	NOUN,OTHER	dəstək
 nəfərdən	2454	NOUN,OTHER	nəfər
 üzü	2454	NOUN,OTHER	üz
@@ -1944,6 +1949,10 @@ normal	2117	ADJECTIVE
 kamal	2110	NOUN,OTHER
 dostluq	2108	NOUN,OTHER
 noyabrın	2108	NOUN,OTHER	noyabr
+danışacam	2108	VERB
+gedəcəm	2108	VERB
+gətirəcəm	2108	VERB
+olmayacam	2108	VERB
 olduqda	2107	OTHER	olmaq
 ədalət	2107	NOUN,OTHER
 bakıya	2107	OTHER
@@ -2354,6 +2363,10 @@ fəhlə	1758	NOUN,OTHER
 ənvər	1758	OTHER
 amea-nın	1757	OTHER
 ınsee	1757	OTHER
+deyəcəm	1757	VERB
+edəcəyimi	1757	VERB	etmək
+etməyəcəm	1757	VERB
+vecimə	1757	NOUN,OTHER	vec
 istilik	1756	NOUN,OTHER
 qrupa	1756	NOUN,OTHER	qrup
 formalı	1756	OTHER
@@ -2922,6 +2935,11 @@ icraiyyə	1408	OTHER
 səlim	1407	OTHER
 ordusuna	1406	NOUN,OTHER	ordu
 tovuz	1405	NOUN,OTHER
+gülməkdən	1405	VERB	gülmək
+işləyəcəm	1405	VERB
+mənimkindən	1405	OTHER
+qalacam	1405	VERB
+sağol	1405	NOUN,OTHER
 karyerasına	1403	OTHER
 söhbət	1401	NOUN,OTHER
 növdür	1401	OTHER
@@ -3797,6 +3815,16 @@ illərə	1054	NOUN,OTHER	il
 qəzası	1054	NOUN,OTHER	qəza
 əlizadə	1054	OTHER
 fərhad	1054	PROPER_NOUN
+biləcəyimi	1054	VERB	bilmək
+danışdığım	1054	VERB	danışmaq
+görüşəcəm	1054	VERB
+göstərəcəm	1054	VERB
+gülməlidir	1054	VERB	gülmək
+gülməyi	1054	VERB	gülmək
+gəldiyiniz	1054	VERB	gəlmək
+qədeş	1054	NOUN,OTHER
+yağacaq	1054	VERB
+çıxart	1054	VERB
 günlük	1052	OTHER
 səfirliyi	1052	NOUN,OTHER	səfirlik
 kağız	1052	NOUN,OTHER
@@ -5556,6 +5584,25 @@ adaya	703	NOUN,OTHER	ada
 yevgeni	703	PROPER_NOUN
 oksigen	703	NOUN,OTHER
 versiya	703	OTHER
+anasın	703	VERB
+boğuldum	703	VERB
+gecikəcəm	703	VERB
+göndərdiyimiz	703	VERB	göndərmək
+itirməyəcəm	703	VERB
+müəlliməm	703	NOUN,OTHER
+nəyimiz	703	OTHER
+qatarımızı	703	NOUN,OTHER	qatar
+qoşul	703	VERB
+sevdiyiniz	703	VERB	sevmək
+söyür	703	VERB	söymək
+türmədən	703	NOUN,OTHER
+türməyə	703	NOUN,OTHER
+uyğunlaşacaqsan	703	VERB	uyğunlaşmaq
+xalam	703	NOUN,OTHER	xala
+yazacam	703	VERB
+yağsa	703	VERB
+çatmışıq	703	VERB	çatmaq
+üzürəm	703	VERB	üzmək
 sözügedən	702	ADJECTIVE
 gəminin	702	NOUN,OTHER	gəm
 obyektiv	702	OTHER
@@ -9937,6 +9984,74 @@ gəncənin	352	OTHER
 katolikləri	352	NOUN,OTHER	katolik
 benqal	352	OTHER
 muzeyinə	352	NOUN,OTHER	muzey
+alacam	352	VERB
+axtardığın	352	VERB	axtarmaq
+axtardığınız	352	VERB	axtarmaq
+ayaqlarım	352	NOUN,OTHER	ayaq
+bacınla	352	NOUN,OTHER	bacı
+bağlamanı	352	NOUN,OTHER	bağlamaq
+bağlanmayıb	352	VERB	bağlanmaq
+bağımda	352	NOUN,OTHER	bağ
+bildiyimə	352	VERB	bilmək
+bizik	352	OTHER
+boşla	352	VERB
+cəmlə	352	VERB
+cəmləyin	352	VERB	cəmləmək
+dalınızca	352	PREPOSITION
+danışdığımı	352	VERB	danışmaq
+dayanacam	352	VERB
+dediyimi	352	VERB	demək
+dönəcəm	352	VERB
+dəlisən	352	VERB
+etdiklərim	352	NOUN,OTHER
+etdiyinizi	352	VERB	etmək
+etmədiyimi	352	VERB	etmək
+eşitdiyimə	352	VERB	eşitmək
+getməyəcəm	352	VERB
+götürəcəm	352	VERB
+gözlədiyim	352	VERB	gözləmək
+gündəliyimizlə	352	NOUN,OTHER	gündəlik
+gələcəm	352	VERB
+haralarda	352	OTHER
+harasında	352	OTHER
+həri	352	OTHER
+ikimizin	352	OTHER
+ikinizə	352	OTHER
+istədiyinizə	352	VERB	istəmək
+içməni	352	VERB	içmək
+işədim	352	VERB
+müəllimən	352	NOUN,OTHER
+neçəyə	352	OTHER
+osturağa	352	NOUN,OTHER
+oxuyacam	352	VERB
+oxşayırsan	352	VERB	oxşamaq
+oynayacam	352	VERB
+qardaşımla	352	NOUN,OTHER	qardaş
+qoşulun	352	VERB	qoşulmaq
+qəzəbləndirməkdən	352	VERB	qəzəbləndirmək
+səninki	352	OTHER
+toxunuldu	352	VERB
+udacam	352	VERB
+uçaqda	352	VERB
+vuracam	352	VERB
+vurmaqdan	352	VERB	vurmaq
+xalamın	352	NOUN,OTHER	xala
+xərcləməməyə	352	VERB	xərcləmək
+yaralanmışam	352	VERB
+yaralıyam	352	VERB
+yaxalayacaqlar	352	VERB	yaxalamaq
+yeyəcəm	352	VERB
+zirinin	352	NOUN,OTHER	zir
+çalıram	352	VERB	çalmaq
+çatacaqlar	352	VERB	çatmaq
+çatacaqsan	352	VERB	çatmaq
+çatacağıq	352	VERB	çatmaq
+çağıracam	352	VERB
+çərx	352	NOUN,OTHER
+üşüyürük	352	VERB
+şifrənizi	352	NOUN,OTHER	şifrə
+şükr	352	NOUN,OTHER
+əsəbiləşdi	352	VERB
 yaymaq	351	VERB
 prinsiplərini	351	OTHER
 tətbiqinə	351	OTHER
@@ -85048,6 +85163,7 @@ görünəmmə	26	VERB	görünmək
 görünəmməsin	26	VERB	görünmək
 görünəmməyin	26	VERB	görünmək
 görünəmməsinlər	26	VERB	görünmək
+ayrılın	26	VERB	ayrılmaq
 berners-li	25	OTHER
 ünvanın	25	NOUN,OTHER	ünvan
 basın	25	VERB	basmaq
@@ -135539,6 +135655,7 @@ sənədləşdirammasınlar	18	VERB	sənədləşdirmək
 əyləndirəmməsin	18	VERB	əyləndirmək
 əyləndirəmməyin	18	VERB	əyləndirmək
 əyləndirəmməsinlər	18	VERB	əyləndirmək
+tutular	18	VERB
 bilgilərin	17	NOUN,OTHER	bilgi
 sürətləndirməyə	17	VERB	sürətləndirmək
 darpa	17	OTHER
@@ -176666,6 +176783,7 @@ dondurmalarımızın	14	ADJECTIVE	dondurma
 dondurmanızın	14	ADJECTIVE	dondurmaq
 dondurmalarınızın	14	ADJECTIVE	dondurma
 dumduru	14	ADJECTIVE	duru
+zərə	14	NOUN,OTHER	zər
 uğursuzluqlarla	13	OTHER
 maarifpərvəri	13	OTHER
 parçalandıqda	13	OTHER
@@ -237307,6 +237425,103 @@ yorulamma	8	VERB	yorulmaq
 yorulammasın	8	VERB	yorulmaq
 yorulammayın	8	VERB	yorulmaq
 yorulammasınlar	8	VERB	yorulmaq
+acqarına	8	OTHER
+alırsız	8	VERB
+ayağım	8	NOUN,OTHER	ayaq
+ayrıl	8	VERB
+ağlatmaq	8	VERB
+ağrıyırdı	8	VERB
+bardan	8	NOUN,OTHER	bar
+bağlan	8	VERB
+birazdan	8	OTHER
+boğulurdu	8	VERB
+bölünmürük	8	VERB
+bələmək	8	VERB
+cələsə	8	NOUN,OTHER
+dindirdi	8	VERB	dindirmək
+dostyana	8	OTHER
+etdirməliyik	8	VERB	etdirmək
+eşidilməyə	8	VERB
+gileylənir	8	VERB
+görməmişin	8	NOUN,OTHER
+görüşənədək	8	OTHER
+gözlətmədi	8	VERB
+gərəkdi	8	VERB
+haralı	8	OTHER
+hesablamam	8	NOUN,OTHER
+hirslənməyə	8	VERB
+ikiniz	8	OTHER
+işəyin	8	VERB
+işəyir	8	VERB
+kifdə	8	NOUN,OTHER	kif
+kifini	8	NOUN,OTHER	kif
+kiminləsə	8	OTHER
+kimləsə	8	OTHER
+kişnəyir	8	VERB
+kəsildim	8	VERB	kəsilmək
+kəsiləcəksən	8	VERB	kəsilmək
+müəlliməmiz	8	NOUN,OTHER
+müəlliməniz	8	NOUN,OTHER
+məhşur	8	ADJECTIVE
+mənimkinin	8	OTHER
+neynədim	8	VERB
+neynəyirsən	8	VERB
+nələrsə	8	OTHER
+nəğd	8	NOUN,ADJECTIVE,OTHER
+onunku	8	OTHER
+onunkundan	8	OTHER
+osturan	8	VERB
+osturağın	8	NOUN,OTHER
+osturma	8	VERB
+osturub	8	VERB
+oxşayam	8	VERB	oxşamaq
+paylaşıram	8	VERB	paylaşmaq
+qaraltma	8	VERB
+qaraltmayın	8	VERB
+qatarlardan	8	NOUN,OTHER	qatar
+qatarımız	8	NOUN,OTHER	qatar
+qatılın	8	VERB	qatılmaq
+qovularam	8	VERB
+qovulmamışdı	8	VERB
+qoşulaq	8	VERB	qoşulmaq
+qılınmalıdır	8	VERB
+qırpmadı	8	VERB	qırpmaq
+sarılıb	8	VERB
+seçilmişəm	8	VERB	seçilmək
+sizinki	8	OTHER
+srağagün	8	OTHER
+söydü	8	VERB	söymək
+süngərdən	8	NOUN,OTHER	süngər
+toxunularaq	8	VERB
+vecinizə	8	NOUN,OTHER
+vəhşiləşdi	8	VERB
+yandıranın	8	NOUN,OTHER	yandırmaq
+yaralanmısan	8	VERB
+yağmasa	8	VERB
+yağmayacaq	8	VERB
+yağmışdı	8	VERB
+yeyiləcək	8	VERB
+yıxıldım	8	VERB
+yəhərlə	8	VERB
+zinanı	8	NOUN,OTHER	zina
+çalmışdı	8	VERB	çalmaq
+çarpmaz	8	VERB
+çevrilməsin	8	VERB
+çəkmələrimi	8	NOUN,OTHER
+çəkmələrin	8	NOUN,OTHER
+çəkmələriniz	8	NOUN,OTHER
+özünüzdən	8	OTHER
+özünüzün	8	OTHER
+üzmürdük	8	VERB	üzmək
+üzməyib	8	VERB	üzmək
+üşüyür	8	VERB
+üşüyürlər	8	VERB
+üşüyürəm	8	VERB
+əsəbiləşdin	8	VERB
+əsəbiləşmə	8	VERB
+əsəbiləşməyin	8	VERB
+əsəbiləşməyə	8	VERB
+əzməsi	8	NOUN,OTHER	əzmək
 eşidirəm	7	VERB	eşitmək
 dağsiçanı	7	NOUN,OTHER
 adda-budda	7	ADJECTIVE

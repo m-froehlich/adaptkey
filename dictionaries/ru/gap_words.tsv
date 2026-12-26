@@ -1,0 +1,6362 @@
+денек	79	NOUN,OTHER	денька	family
+ведешь	51	VERB	ведуть	family
+висло	49	VERB		source
+продаем	47	VERB	продать	family
+смеешься	40	VERB	сметься	rule
+психолого	39	ADJECTIVE	психологий	family
+всмысле	34	ADJECTIVE,PREPOSITION,OTHER		source
+каиды	34	NOUN,OTHER	каида	family
+сашины	32	ADJECTIVE,OTHER		source
+клевая	30	ADJECTIVE	клевый	family
+смеетесь	28	VERB	сметься	rule
+жжет	27	VERB		source
+писаю	27	VERB		source
+эколого	27	ADJECTIVE	экологий	family
+вернешь	26	VERB	вернуть	family
+поныть	25	VERB		source
+остаешься	24	VERB		source
+отстаем	24	VERB	отстать	family
+правится	24	VERB		source
+возьмете	23	VERB		source
+проснешься	23	VERB	проснуться	family
+ваще	22	OTHER		source
+дергать	21	VERB		source
+заныла	21	VERB		source
+вернетесь	20	VERB	вернуться	family
+повернется	20	VERB	повернуться	family
+серьезна	20	ADJECTIVE	серьезный	family
+отдаешь	19	VERB	отдать	family
+отдохнем	19	VERB	отдохнуть	family
+улыбнется	19	VERB	улыбнуться	family
+встаешь	18	VERB		source
+дергаться	18	VERB		source
+испански	18	OTHER		source
+перестаешь	18	VERB	перестать	family
+смеемся	18	VERB	сметься	rule
+зовешь	17	VERB		source
+пеленки	17	NOUN,OTHER	пеленок	family
+жует	16	VERB	жуть	family
+клевые	16	ADJECTIVE	клевый	family
+клюет	16	VERB		source
+нипочем	16	OTHER		source
+орущие	16	VERB		source
+задаешь	15	VERB		source
+заныл	15	VERB		source
+создаете	15	VERB	создать	family
+грызет	14	VERB	грызть	family
+отдаете	14	VERB	отдать	family
+самотек	14	NOUN,OTHER		source
+сдаем	14	VERB	сдать	family
+создаешь	14	VERB	создать	family
+взахлеб	13	OTHER		source
+задаем	13	VERB		source
+задаете	13	VERB		source
+мерзнуть	13	VERB		source
+обнадеживает	13	VERB	обнадеживать	family
+отдохнет	13	VERB	отдохнуть	family
+песик	13	NOUN,OTHER		source
+побьет	13	VERB		source
+развернется	13	VERB	развернуться	family
+расстаемся	13	VERB	расстаться	family
+рискнет	13	VERB	рискнуть	family
+сестренку	13	NOUN,OTHER	сестренка	family
+хошь	13	VERB		source
+елочка	12	NOUN,OTHER	елочек	family
+нафига	12	OTHER		source
+остаетесь	12	VERB		source
+подаем	12	VERB	подать	family
+разобьется	12	VERB		source
+спять	12	VERB		source
+треп	12	NOUN,OTHER		source
+уснет	12	VERB	уснуть	family
+устаешь	12	VERB	устать	family
+щечки	12	NOUN,OTHER	щечка	family
+волонтерам	11	NOUN,OTHER	волонтер	family
+дергается	11	VERB	дергаться	family
+елке	11	NOUN,OTHER		source
+елочки	11	NOUN,OTHER	елочка	family
+здарова	11	ADJECTIVE,OTHER		source
+кремлевская	11	ADJECTIVE	кремлевский	family
+поосторожнее	11	OTHER		source
+продаете	11	VERB	продать	family
+рванет	11	VERB	рвануть	family
+свернет	11	VERB	свернуть	family
+селедку	11	NOUN,OTHER	селедка	family
+сережку	11	NOUN,OTHER	сережка	family
+скать	11	VERB		source
+счас	11	OTHER		source
+атинской	10	ADJECTIVE	атинский	family
+бьем	10	VERB		source
+бьешь	10	VERB		source
+гривни	10	NOUN,OTHER	гривень	family
+замерзнет	10	VERB	замерзнуть	family
+заныли	10	VERB		source
+колесиках	10	NOUN,OTHER	колесико	family
+ночевкой	10	NOUN,OTHER	ночевка	family
+поете	10	VERB	поть	family
+сережу	10	NOUN,OTHER	серёж	family
+биолого	9	ADJECTIVE	биологий	family
+вареная	9	ADJECTIVE	вареный	family
+встаем	9	VERB	встать	family
+гнездышко	9	NOUN,OTHER		source
+девченка	9	NOUN,OTHER	девченок	family
+муженек	9	NOUN,OTHER		source
+напряжен	9	ADJECTIVE	напряженный	family
+отвернется	9	VERB	отвернуться	family
+пеленок	9	NOUN,OTHER	пеленка	family
+перерасчет	9	NOUN,OTHER		source
+перышки	9	NOUN,OTHER	перышко	family
+призовет	9	VERB		source
+провозились	9	VERB		source
+продаешь	9	VERB	продать	family
+разберешься	9	VERB	разберуться	family
+сережей	9	NOUN,OTHER	серёж	family
+скольки	9	OTHER		source
+сожжет	9	VERB		source
+столкнемся	9	VERB	столкнуться	family
+тертый	9	VERB,ADJECTIVE		source
+украдет	9	VERB		source
+уснешь	9	VERB	уснуть	family
+черноземного	9	ADJECTIVE	черноземный	family
+щечку	9	NOUN,OTHER	щечка	family
+бьемся	8	VERB		source
+возмущенно	8	ADJECTIVE,OTHER		source
+гребенку	8	NOUN,OTHER	гребенка	family
+девченки	8	NOUN,OTHER	девченка	family
+дерзать	8	VERB		source
+дернуть	8	VERB		source
+джентельмены	8	NOUN,OTHER	джентельмен	family
+елочку	8	NOUN,OTHER	елочка	family
+зажжет	8	VERB		source
+заснет	8	VERB	заснуть	family
+игорек	8	NOUN,OTHER	игорька	family
+налетчики	8	NOUN,OTHER	налетчик	family
+никчемной	8	ADJECTIVE	никчемный	family
+никчемные	8	ADJECTIVE	никчемный	family
+никчемный	8	ADJECTIVE		source
+отдохнешь	8	VERB	отдохнуть	family
+перевернет	8	VERB	перевернуть	family
+перестаем	8	VERB	перестать	family
+печеный	8	ADJECTIVE		source
+платежки	8	NOUN,OTHER	платежка	family
+повернет	8	VERB	повернуть	family
+прийду	8	VERB	прийти	family
+прыг	8	ADJECTIVE		source
+расхлебывать	8	VERB		source
+расческа	8	NOUN,OTHER	расчесок	family
+расческу	8	NOUN,OTHER	расческа	family
+сдаемся	8	VERB	сдаться	family
+сдаешь	8	VERB	сдать	family
+сестренкой	8	NOUN,OTHER	сестренка	family
+сосете	8	VERB		source
+трехкомнатной	8	ADJECTIVE	трехкомнатный	family
+щелкать	8	VERB		source
+баторе	7	NOUN,OTHER	батор	family
+вареного	7	ADJECTIVE	вареный	family
+вареное	7	ADJECTIVE	вареный	family
+вареную	7	ADJECTIVE	вареный	family
+вернете	7	VERB	вернуть	family
+выдаем	7	VERB	выдать	family
+гнется	7	VERB	гнуться	family
+деремся	7	VERB	деруться	family
+додавить	7	VERB		source
+заснешь	7	VERB	заснуть	family
+клевое	7	ADJECTIVE	клевый	family
+ликером	7	NOUN,OTHER	ликер	family
+малазийского	7	ADJECTIVE	малазийский	family
+ночевка	7	NOUN,OTHER		source
+обреченно	7	ADJECTIVE,OTHER		source
+отвертку	7	NOUN,OTHER	отвертка	family
+перевернется	7	VERB	перевернуться	family
+посмеемся	7	VERB	посметься	rule
+потек	7	NOUN,OTHER		source
+проснетесь	7	VERB	проснуться	family
+пчелки	7	NOUN,OTHER	пчелка	family
+пятерок	7	NOUN,OTHER	пятерка	family
+решенным	7	VERB	решить	family
+робей	7	VERB		source
+самолетик	7	NOUN,OTHER		source
+сереже	7	NOUN,OTHER	серёж	family
+спасешь	7	VERB	спасть	family
+сулить	7	VERB		source
+удивленным	7	VERB	удивить	family
+челку	7	NOUN,OTHER	челка	family
+шестеренки	7	NOUN,OTHER	шестеренка	family
+шлепать	7	VERB		source
+авивского	6	ADJECTIVE	авивский	family
+атинская	6	ADJECTIVE	атинский	family
+атинского	6	ADJECTIVE	атинский	family
+беремся	6	VERB	беруться	family
+ботиночки	6	NOUN,OTHER		source
+веревочке	6	NOUN,OTHER	веревочка	family
+визитеров	6	NOUN,OTHER	визитер	family
+возбужденно	6	ADJECTIVE,OTHER		source
+вычеркивать	6	VERB		source
+достаем	6	VERB	достать	family
+достаешь	6	VERB	достать	family
+дуреха	6	NOUN,OTHER		source
+ежика	6	NOUN,OTHER	ежик	family
+елочные	6	ADJECTIVE	елочный	family
+задолбали	6	VERB		source
+запнулся	6	VERB		source
+засмеют	6	VERB		source
+зачету	6	NOUN,OTHER	зачет	family
+колесики	6	NOUN,OTHER	колесико	family
+кремлевскую	6	ADJECTIVE	кремлевский	family
+манатки	6	NOUN,OTHER		source
+накосячил	6	VERB		source
+неслабо	6	OTHER		source
+никчемная	6	ADJECTIVE	никчемный	family
+одежке	6	NOUN,OTHER	одежка	family
+очнется	6	VERB	очнуться	family
+подаете	6	VERB	подать	family
+подвернется	6	VERB	подвернуться	family
+подох	6	VERB		source
+подтолкнет	6	VERB	подтолкнуть	family
+подчеркиваем	6	VERB	подчеркивать	family
+подчеркнем	6	VERB	подчеркнуть	family
+подчеркнет	6	VERB	подчеркнуть	family
+потрепанный	6	VERB,ADJECTIVE		source
+придаем	6	VERB	придать	family
+примчалась	6	VERB		source
+проснемся	6	VERB	проснуться	family
+простыла	6	VERB		source
+работенка	6	NOUN,OTHER		source
+разведен	6	ADJECTIVE	разведенный	family
+разведенные	6	ADJECTIVE	разведенный	family
+разведенных	6	ADJECTIVE	разведенный	family
+распродает	6	VERB	распродать	family
+сдаешься	6	VERB	сдаться	family
+селедкой	6	NOUN,OTHER	селедка	family
+семерке	6	NOUN,OTHER	семерка	family
+сережек	6	NOUN,OTHER	сережка	family
+серьез	6	NOUN,OTHER		source
+сестренке	6	NOUN,OTHER	сестренка	family
+славненько	6	OTHER		source
+сожжем	6	VERB		source
+стрижет	6	VERB		source
+телкой	6	NOUN,OTHER	телка	family
+тертым	6	ADJECTIVE	тертый	family
+трехкомнатную	6	ADJECTIVE	трехкомнатный	family
+троечку	6	NOUN,OTHER		source
+упада	6	NOUN,OTHER		source
+фантазер	6	NOUN,OTHER		source
+фолловеров	6	NOUN,OTHER		source
+хмыкнул	6	VERB		source
+челкой	6	NOUN,OTHER	челка	family
+адресок	5	NOUN,OTHER		source
+алеше	5	NOUN,OTHER	алеш	family
+амебы	5	NOUN,OTHER	амеба	family
+апчхи	5	OTHER		source
+артемовском	5	ADJECTIVE	артемовский	family
+балдею	5	VERB		source
+бережем	5	VERB		source
+беретесь	5	VERB	беруться	family
+берешься	5	VERB	беруться	family
+библиотекарша	5	NOUN,OTHER		source
+бодрячком	5	NOUN,OTHER		source
+бошку	5	NOUN,OTHER		source
+бубнит	5	VERB		source
+бьете	5	VERB		source
+бьешься	5	VERB		source
+веревочки	5	NOUN,OTHER	веревочка	family
+взашей	5	OTHER		source
+взбрело	5	VERB		source
+визитеры	5	NOUN,OTHER	визитер	family
+вкусности	5	NOUN,OTHER		source
+влепил	5	VERB		source
+внучок	5	NOUN,OTHER		source
+войдете	5	VERB		source
+волнительный	5	ADJECTIVE		source
+восхищенно	5	ADJECTIVE,OTHER		source
+встрял	5	VERB		source
+вывалил	5	VERB		source
+газетку	5	NOUN,OTHER		source
+гумпомощью	5	NOUN,OTHER		source
+даешься	5	VERB	даться	family
+данке	5	NOUN,OTHER	данк	family
+дергался	5	VERB	дергаться	family
+деревенски	5	OTHER		source
+доигрался	5	VERB		source
+допила	5	VERB		source
+допью	5	VERB		source
+дрыхнуть	5	VERB		source
+дурашка	5	NOUN,OTHER		source
+дурят	5	VERB		source
+желоб	5	NOUN,OTHER		source
+житуха	5	NOUN,OTHER		source
+жмутся	5	VERB		source
+заволновалась	5	VERB		source
+задаешься	5	VERB		source
+заделался	5	VERB		source
+задолбало	5	VERB		source
+заждалась	5	VERB		source
+заждался	5	VERB		source
+заигрался	5	VERB		source
+закралась	5	VERB		source
+замерзнешь	5	VERB	замерзнуть	family
+замерзнут	5	VERB	замерзнуть	family
+замерзшая	5	VERB	замерзнуть	family
+заморочек	5	NOUN,OTHER		source
+заорать	5	VERB		source
+запамятовал	5	VERB		source
+запеченная	5	ADJECTIVE	запеченный	family
+запостил	5	VERB		source
+заревел	5	VERB		source
+зарыдала	5	VERB		source
+засиделись	5	VERB		source
+заткнет	5	VERB	заткнуть	family
+зачастил	5	VERB		source
+зашевелился	5	VERB		source
+зябко	5	ADJECTIVE,OTHER		source
+извращенное	5	ADJECTIVE	извращенный	family
+имечко	5	NOUN,OTHER		source
+интересненько	5	ADJECTIVE,OTHER		source
+кастрюльку	5	NOUN,OTHER		source
+копится	5	VERB		source
+копченого	5	ADJECTIVE	копченый	family
+кремлевским	5	ADJECTIVE	кремлевский	family
+кузькину	5	OTHER		source
+кулек	5	NOUN,OTHER	кулька	family
+курьезные	5	ADJECTIVE	курьезный	family
+лакмусовая	5	ADJECTIVE		source
+лешей	5	VERB	леший	family
+магниткой	5	NOUN,OTHER		source
+мамином	5	ADJECTIVE,OTHER		source
+медсестрам	5	NOUN,OTHER	медсестра	family
+мечталось	5	VERB		source
+молчок	5	NOUN,OTHER		source
+муторно	5	ADJECTIVE,OTHER		source
+мучаешь	5	VERB		source
+накатила	5	VERB		source
+накипело	5	VERB		source
+накурился	5	VERB		source
+наличку	5	NOUN,OTHER		source
+наломать	5	VERB		source
+наплакал	5	VERB		source
+напропалую	5	OTHER		source
+нарезаем	5	VERB		source
+нарисовалась	5	VERB		source
+наркополицейские	5	NOUN,OTHER		source
+нарываться	5	VERB		source
+нарыть	5	VERB		source
+наслушалась	5	VERB		source
+наслышана	5	ADJECTIVE		source
+натерпелся	5	VERB		source
+нахлынуло	5	VERB		source
+нахмурился	5	VERB		source
+начитался	5	VERB		source
+небезразличен	5	ADJECTIVE		source
+недалекие	5	ADJECTIVE	недалекий	family
+немерено	5	OTHER		source
+непередаваемые	5	ADJECTIVE	непередаваемый	rule
+несерьезный	5	ADJECTIVE		source
+нехилый	5	ADJECTIVE		source
+никчемным	5	ADJECTIVE	никчемный	family
+никчемных	5	ADJECTIVE	никчемный	family
+обновки	5	NOUN,OTHER		source
+обсушить	5	VERB		source
+огорчилась	5	VERB		source
+ослышался	5	VERB		source
+осточертело	5	VERB		source
+отвалили	5	VERB		source
+отвалить	5	VERB		source
+отгремели	5	VERB		source
+отмазку	5	NOUN,OTHER		source
+отпил	5	VERB		source
+отпугнет	5	VERB	отпугнуть	family
+отрубился	5	VERB		source
+отсосал	5	VERB		source
+отсосала	5	VERB		source
+отшибло	5	VERB		source
+папиного	5	ADJECTIVE,OTHER		source
+папину	5	ADJECTIVE,OTHER		source
+переклинило	5	VERB		source
+перепало	5	VERB		source
+перестаете	5	VERB	перестать	family
+песика	5	NOUN,OTHER	песик	family
+петах	5	NOUN,OTHER	пета	family
+печенку	5	NOUN,OTHER	печенка	family
+пиджачок	5	NOUN,OTHER		source
+писают	5	VERB		source
+поболе	5	OTHER		source
+поболее	5	OTHER		source
+побрякушки	5	NOUN,OTHER		source
+повелись	5	VERB		source
+погреть	5	VERB		source
+подачку	5	NOUN,OTHER		source
+подержаться	5	VERB		source
+подешевело	5	VERB		source
+подкачал	5	VERB		source
+подохнешь	5	VERB		source
+подустал	5	VERB		source
+подфартило	5	VERB		source
+поздоровится	5	VERB		source
+покатится	5	VERB		source
+полвосьмого	5	NOUN,OTHER		source
+полюбопытствовать	5	VERB		source
+помощнее	5	ADJECTIVE		source
+поперхнулась	5	VERB		source
+посмеется	5	VERB		source
+построже	5	OTHER		source
+поторговаться	5	VERB		source
+потягивая	5	VERB		source
+поубивают	5	VERB		source
+прибрано	5	VERB		source
+привалило	5	VERB		source
+приполз	5	VERB		source
+приспичит	5	VERB		source
+притихла	5	VERB		source
+приуныл	5	VERB		source
+прищурился	5	VERB		source
+провериться	5	VERB		source
+провозился	5	VERB		source
+продол	5	NOUN,OTHER		source
+продохнуть	5	VERB		source
+проек	5	NOUN,OTHER	проко	family
+прозевал	5	VERB		source
+прощеное	5	ADJECTIVE	прощеный	family
+психует	5	VERB		source
+пыхтит	5	VERB		source
+разберетесь	5	VERB	разберуться	family
+развернет	5	VERB	развернуть	family
+разволновалась	5	VERB		source
+разгрести	5	VERB		source
+раздаем	5	VERB	раздать	family
+разревелась	5	VERB		source
+разрыдаться	5	VERB		source
+раскис	5	VERB		source
+распухла	5	VERB		source
+расстаешься	5	VERB	расстаться	family
+режиссерам	5	NOUN,OTHER	режиссер	family
+решенное	5	VERB	решить	family
+рискнем	5	VERB	рискнуть	family
+рублевую	5	ADJECTIVE	рублевый	family
+рублевый	5	ADJECTIVE		source
+рябит	5	VERB		source
+свернем	5	VERB	свернуть	family
+свински	5	ADJECTIVE,OTHER		source
+сереги	5	NOUN,OTHER	серега	family
+серегу	5	NOUN,OTHER	серега	family
+скукотища	5	NOUN,OTHER		source
+слабовато	5	ADJECTIVE,OTHER		source
+соблаговолите	5	VERB		source
+спелись	5	VERB		source
+спецборт	5	NOUN,OTHER		source
+староват	5	ADJECTIVE		source
+стеклышко	5	NOUN,OTHER		source
+стряпать	5	VERB		source
+сумашедшая	5	VERB	сумашедший	family
+сунется	5	VERB		source
+сунуться	5	VERB		source
+сынуля	5	NOUN,OTHER		source
+тертого	5	ADJECTIVE	тертый	family
+тетушке	5	NOUN,OTHER	тетушка	family
+тетушку	5	NOUN,OTHER	тетушка	family
+травматики	5	NOUN,OTHER		source
+трехкомнатная	5	ADJECTIVE	трехкомнатный	family
+триком	5	NOUN,OTHER	трико	rule
+труселя	5	NOUN,OTHER		source
+туговато	5	ADJECTIVE,OTHER		source
+тушеная	5	ADJECTIVE	тушеный	family
+удивленной	5	VERB	удивить	family
+удивленные	5	VERB	удивить	family
+уладится	5	VERB		source
+устаканится	5	VERB		source
+утомилась	5	VERB		source
+ухмыльнулся	5	VERB		source
+финпомощи	5	NOUN,OTHER		source
+фыркнул	5	VERB		source
+хлопотное	5	ADJECTIVE		source
+хлюпик	5	NOUN,OTHER		source
+хозяйски	5	OTHER		source
+царски	5	ADJECTIVE,OTHER		source
+чистенько	5	OTHER		source
+шалунишка	5	NOUN,OTHER		source
+шастать	5	VERB		source
+шахтеру	5	NOUN,OTHER	шахтер	family
+щемит	5	VERB		source
+авиабезопасности	4	NOUN,OTHER		source
+агась	4	OTHER		source
+амурчан	4	NOUN,OTHER		source
+ангелок	4	NOUN,OTHER		source
+банкъ	4	NOUN,OTHER		source
+барсой	4	NOUN,OTHER	барса	family
+бешенный	4	ADJECTIVE		source
+блеснет	4	VERB	блеснуть	family
+блесток	4	NOUN,OTHER	блестка	family
+большущая	4	ADJECTIVE		source
+бубнить	4	VERB		source
+валерьянки	4	NOUN,OTHER		source
+вахтера	4	NOUN,OTHER		source
+веревочка	4	NOUN,OTHER	веревочек	family
+веревочку	4	NOUN,OTHER	веревочка	family
+вериться	4	VERB		source
+вестимо	4	OTHER		source
+взбесилась	4	VERB		source
+взбесились	4	VERB		source
+виснет	4	VERB		source
+вкуснейший	4	ADJECTIVE		source
+вкусностей	4	NOUN,OTHER		source
+влепила	4	VERB		source
+влепили	4	VERB		source
+влепить	4	VERB		source
+вмазал	4	VERB		source
+вмененный	4	VERB	вменить	family
+внесенному	4	ADJECTIVE	внесенный	family
+внимай	4	VERB		source
+внимайте	4	VERB		source
+волосики	4	NOUN,OTHER		source
+ворочался	4	VERB		source
+врубил	4	VERB		source
+всплакнула	4	VERB		source
+всполошились	4	VERB		source
+встаете	4	VERB	встать	family
+вусмерть	4	OTHER		source
+вчерась	4	OTHER		source
+вывалила	4	VERB		source
+выветрился	4	VERB		source
+выдастся	4	VERB		source
+выдергивать	4	VERB		source
+выкусите	4	VERB		source
+вымахал	4	VERB		source
+вымоталась	4	VERB		source
+выпалил	4	VERB		source
+выплакаться	4	VERB		source
+выплескивать	4	VERB		source
+гастролеры	4	NOUN,OTHER	гастролер	family
+гейская	4	ADJECTIVE		source
+гейские	4	ADJECTIVE		source
+гейское	4	ADJECTIVE		source
+глоточек	4	NOUN,OTHER		source
+глуповато	4	ADJECTIVE,OTHER		source
+гнобить	4	VERB		source
+горячись	4	VERB		source
+горячиться	4	VERB		source
+госзакупкам	4	NOUN,OTHER		source
+гривня	4	NOUN,OTHER	гривень	family
+гробить	4	VERB		source
+грохнулась	4	VERB		source
+гумпомощь	4	NOUN,OTHER		source
+девченок	4	NOUN,OTHER	девченка	family
+девчёнка	4	NOUN,OTHER	девчёнок	family
+деньжищи	4	NOUN,OTHER		source
+дергайся	4	VERB	дергаться	family
+дзинь	4	OTHER		source
+дискомфортно	4	ADJECTIVE,OTHER		source
+длиннющие	4	ADJECTIVE		source
+доигрались	4	VERB		source
+должница	4	NOUN,OTHER		source
+дорогущие	4	ADJECTIVE		source
+ежиком	4	NOUN,OTHER	ежик	family
+емкая	4	ADJECTIVE	емкий	family
+емкое	4	ADJECTIVE	емкий	family
+жевачку	4	NOUN,OTHER		source
+желтому	4	ADJECTIVE	желтый	family
+жуешь	4	VERB	жуть	family
+завалялась	4	VERB		source
+завалялось	4	VERB		source
+завалялся	4	VERB		source
+завернутое	4	VERB	завернуть	family
+завизжала	4	VERB		source
+завопил	4	VERB		source
+загрустила	4	VERB		source
+загрязненный	4	VERB		source
+загулял	4	VERB		source
+задаемся	4	VERB		source
+задарма	4	OTHER		source
+задохнется	4	VERB	задохнуться	family
+заезженная	4	VERB,ADJECTIVE		source
+зазнался	4	VERB		source
+заигрались	4	VERB		source
+заикнулся	4	VERB		source
+заикнуться	4	VERB		source
+закругляться	4	VERB		source
+закружится	4	VERB		source
+замерзну	4	VERB	замерзнуть	family
+замутим	4	VERB		source
+замучает	4	VERB		source
+заорали	4	VERB		source
+запихал	4	VERB		source
+заработался	4	VERB		source
+заревела	4	VERB		source
+засиделась	4	VERB		source
+зассал	4	VERB		source
+засыпаем	4	VERB		source
+затевалось	4	VERB		source
+затесался	4	VERB		source
+затихнет	4	VERB		source
+затошнило	4	VERB		source
+зернышки	4	NOUN,OTHER	зернышко	family
+зовете	4	VERB		source
+зятек	4	NOUN,OTHER	зятька	family
+избившего	4	VERB		source
+извращенная	4	ADJECTIVE	извращенный	family
+изощренная	4	ADJECTIVE	изощренный	family
+искушенный	4	VERB,ADJECTIVE		source
+истерить	4	VERB		source
+ихнего	4	ADJECTIVE,OTHER		source
+ихней	4	ADJECTIVE,OTHER		source
+ихнему	4	ADJECTIVE,OTHER		source
+ихних	4	ADJECTIVE,OTHER		source
+каиде	4	NOUN,OTHER	каида	family
+каиду	4	NOUN,OTHER	каида	family
+качнул	4	VERB		source
+клевой	4	ADJECTIVE	клевый	family
+клевым	4	ADJECTIVE	клевый	family
+клевых	4	ADJECTIVE	клевый	family
+клеился	4	VERB		source
+колбасит	4	VERB		source
+коленка	4	NOUN,OTHER		source
+коленкой	4	NOUN,OTHER		source
+кольнуло	4	VERB		source
+копченое	4	ADJECTIVE	копченый	family
+копченую	4	ADJECTIVE	копченый	family
+копченые	4	ADJECTIVE	копченый	family
+косметичку	4	NOUN,OTHER		source
+коснешься	4	VERB	коснуться	family
+кошмарить	4	VERB		source
+кредиткой	4	NOUN,OTHER		source
+крепчал	4	VERB		source
+кряхтит	4	VERB		source
+кряхтя	4	VERB		source
+кутузку	4	NOUN,OTHER		source
+лапуля	4	NOUN,OTHER		source
+льготникам	4	NOUN,OTHER		source
+махнем	4	VERB	махнуть	family
+маями	4	NOUN,OTHER		source
+метнулся	4	VERB		source
+минералку	4	NOUN,OTHER		source
+морщится	4	VERB		source
+мучайте	4	VERB		source
+мучаю	4	VERB		source
+мямлить	4	VERB		source
+набежало	4	VERB		source
+набито	4	VERB,ADJECTIVE		source
+наболело	4	VERB		source
+наврали	4	VERB		source
+наврать	4	VERB		source
+наглоталась	4	VERB		source
+надумаете	4	VERB		source
+наживное	4	ADJECTIVE		source
+нажито	4	VERB		source
+назубок	4	OTHER		source
+наигрался	4	VERB		source
+накатило	4	VERB		source
+накрасилась	4	VERB		source
+накраситься	4	VERB		source
+наладиться	4	VERB		source
+налетчик	4	NOUN,OTHER		source
+налетчика	4	NOUN,OTHER	налетчик	family
+налички	4	NOUN,OTHER		source
+наломали	4	VERB		source
+намешано	4	VERB		source
+наперсток	4	NOUN,OTHER		source
+напугалась	4	VERB		source
+напутали	4	VERB		source
+напялить	4	VERB		source
+нарыл	4	VERB		source
+нарыли	4	VERB		source
+наслушались	4	VERB		source
+натерпелись	4	VERB		source
+наутек	4	OTHER		source
+нахлынула	4	VERB		source
+нашинковать	4	VERB		source
+невеселая	4	ADJECTIVE	невеселый	family
+невовремя	4	OTHER		source
+недочет	4	NOUN,OTHER		source
+незнамо	4	OTHER		source
+нелишним	4	ADJECTIVE		source
+непередаваемое	4	ADJECTIVE	непередаваемый	rule
+нервотрепка	4	NOUN,OTHER		source
+несерьезная	4	ADJECTIVE	несерьезный	family
+несерьезным	4	ADJECTIVE	несерьезный	family
+нестрашно	4	OTHER		source
+нехватало	4	VERB		source
+никчемную	4	ADJECTIVE	никчемный	family
+нисколечко	4	OTHER		source
+новить	4	VERB		source
+нонче	4	OTHER		source
+обалденные	4	ADJECTIVE		source
+обессудьте	4	VERB		source
+обзываться	4	VERB		source
+обкурился	4	VERB		source
+облепили	4	VERB		source
+обмолвилась	4	VERB		source
+обмолвились	4	VERB		source
+ободряюще	4	OTHER		source
+обшарил	4	VERB		source
+общедомовые	4	ADJECTIVE		source
+объедаться	4	VERB		source
+объятьями	4	NOUN,OTHER		source
+овчинка	4	NOUN,OTHER		source
+одежки	4	NOUN,OTHER	одежка	family
+одежку	4	NOUN,OTHER	одежка	family
+однушки	4	NOUN,OTHER		source
+однушку	4	NOUN,OTHER		source
+околесицу	4	NOUN,OTHER		source
+операционки	4	NOUN,OTHER		source
+описался	4	VERB		source
+осужденную	4	ADJECTIVE	осужденный	family
+отвисла	4	VERB		source
+отдохнете	4	VERB	отдохнуть	family
+отрубилась	4	VERB		source
+отсасывает	4	VERB		source
+отсасывать	4	VERB		source
+оттолкнет	4	VERB	оттолкнуть	family
+оттяпать	4	VERB		source
+отшил	4	VERB		source
+охрип	4	VERB		source
+очаровашка	4	NOUN,OTHER		source
+очухался	4	VERB		source
+ошалел	4	VERB		source
+паленой	4	ADJECTIVE	паленый	family
+пахнуло	4	VERB		source
+перевернем	4	VERB	перевернуть	family
+перегара	4	NOUN,OTHER		source
+переел	4	VERB		source
+перенервничала	4	VERB		source
+перепуга	4	NOUN,OTHER		source
+перепуталось	4	VERB		source
+перерасчета	4	NOUN,OTHER	перерасчет	family
+переться	4	VERB		source
+печеные	4	ADJECTIVE	печеный	family
+печенюшки	4	NOUN,OTHER		source
+пирожочек	4	NOUN,OTHER		source
+планшетника	4	NOUN,OTHER		source
+платежеспособного	4	ADJECTIVE	платежеспособный	family
+платежеспособный	4	ADJECTIVE		source
+плюется	4	VERB	плеваться	family
+плюхнулся	4	VERB		source
+побьем	4	VERB		source
+погорячилась	4	VERB		source
+погорячились	4	VERB		source
+погуглил	4	VERB		source
+погуглила	4	VERB		source
+погуглить	4	VERB		source
+поддать	4	VERB		source
+подите	4	VERB	подуть	family
+подкачала	4	VERB		source
+подкачать	4	VERB		source
+подкашиваются	4	VERB		source
+подкосил	4	VERB		source
+подмигнула	4	VERB		source
+подохнет	4	VERB		source
+пожелтели	4	VERB		source
+поигрывая	4	VERB		source
+пойнте	4	NOUN,OTHER	пойнт	rule
+покакать	4	VERB		source
+покатил	4	VERB		source
+покатили	4	VERB		source
+покатилось	4	VERB		source
+покатит	4	VERB		source
+полапать	4	VERB		source
+поленились	4	VERB		source
+поленитесь	4	VERB		source
+полизать	4	VERB		source
+положь	4	VERB		source
+поломался	4	VERB		source
+полпятого	4	NOUN,OTHER		source
+полседьмого	4	NOUN,OTHER		source
+полтретьего	4	NOUN,OTHER		source
+полшестого	4	NOUN,OTHER		source
+понастроили	4	VERB		source
+понятненько	4	ADJECTIVE,OTHER		source
+попивать	4	VERB		source
+поплохело	4	VERB		source
+поправочка	4	NOUN,OTHER		source
+порешать	4	VERB		source
+поселят	4	VERB		source
+посмею	4	VERB		source
+постельку	4	NOUN,OTHER		source
+постеснялась	4	VERB		source
+постить	4	VERB		source
+потискать	4	VERB		source
+потрахаемся	4	VERB		source
+потрепанной	4	VERB	потрепать	family
+потрох	4	NOUN,OTHER		source
+потрошить	4	VERB		source
+потрясные	4	ADJECTIVE		source
+потухнет	4	VERB		source
+поубивать	4	VERB		source
+почтят	4	VERB		source
+пошуметь	4	VERB		source
+пощечин	4	NOUN,OTHER	пощечина	family
+пощечиной	4	NOUN,OTHER	пощечина	family
+правосеков	4	NOUN,OTHER		source
+прибегут	4	VERB		source
+приволокли	4	VERB		source
+прийдёт	4	VERB	прийти	family
+прикидкам	4	NOUN,OTHER		source
+прикусила	4	VERB		source
+прирожденные	4	ADJECTIVE	прирожденный	family
+приуныли	4	VERB		source
+провалялся	4	VERB		source
+прозвенит	4	VERB		source
+промямлил	4	VERB		source
+проорал	4	VERB		source
+пропах	4	VERB		source
+прорвет	4	VERB		source
+просветленный	4	VERB,ADJECTIVE		source
+проторенной	4	VERB	проторить	family
+психую	4	VERB		source
+пятизвездочном	4	ADJECTIVE	пятизвездочный	family
+разведенная	4	ADJECTIVE	разведенный	family
+разведенной	4	ADJECTIVE	разведенный	family
+разведенным	4	ADJECTIVE	разведенный	family
+раздраженной	4	VERB	раздражить	family
+раздраженным	4	VERB	раздражить	family
+размажет	4	VERB		source
+размерчик	4	NOUN,OTHER		source
+раскаленную	4	VERB	раскалить	family
+расклеился	4	VERB		source
+расстегнута	4	VERB	расстегнуть	family
+расстегнутой	4	VERB	расстегнуть	family
+растеклась	4	VERB		source
+расческой	4	NOUN,OTHER	расческа	family
+рехнулись	4	VERB		source
+решенные	4	VERB	решить	family
+ручонками	4	NOUN,OTHER		source
+сбережет	4	VERB		source
+свободовец	4	NOUN,OTHER		source
+сгниет	4	VERB	сгнить	family
+сдаете	4	VERB	сдать	family
+сдела	4	VERB		source
+сдурел	4	VERB		source
+селекторное	4	ADJECTIVE		source
+сибас	4	NOUN,OTHER		source
+сиганул	4	VERB		source
+сигаретки	4	NOUN,OTHER		source
+сиделось	4	VERB		source
+слетелись	4	VERB		source
+слинял	4	VERB		source
+слинять	4	VERB		source
+слиплись	4	VERB		source
+смекнули	4	VERB		source
+сметет	4	VERB		source
+сморозил	4	VERB		source
+соболезнует	4	VERB		source
+сосешь	4	VERB		source
+социалку	4	NOUN,OTHER		source
+соцстраха	4	NOUN,OTHER		source
+соцстрахования	4	NOUN,OTHER		source
+спалился	4	VERB		source
+спереть	4	VERB		source
+сплоченные	4	VERB	сплотить	family
+спойте	4	VERB		source
+споки	4	NOUN,OTHER	спока	family
+спохватилась	4	VERB		source
+спроста	4	ADJECTIVE,OTHER		source
+старит	4	VERB		source
+строчит	4	VERB		source
+струсили	4	VERB		source
+стукнулась	4	VERB		source
+стырил	4	VERB		source
+стырить	4	VERB		source
+сунулся	4	VERB		source
+сунутся	4	VERB		source
+сучонок	4	NOUN,OTHER		source
+сфоткать	4	VERB		source
+схлопотать	4	VERB		source
+счетчиками	4	NOUN,OTHER	счетчик	family
+счетчику	4	NOUN,OTHER	счетчик	family
+съеби	4	VERB		source
+сыпется	4	VERB		source
+таблеточки	4	NOUN,OTHER		source
+тарталетки	4	NOUN,OTHER		source
+телочек	4	NOUN,OTHER		source
+термобелье	4	NOUN,OTHER		source
+треники	4	NOUN,OTHER		source
+трепло	4	NOUN,VERB,OTHER		source
+трехколесный	4	ADJECTIVE		source
+трешка	4	NOUN,OTHER		source
+тройничок	4	NOUN,OTHER		source
+трусишка	4	NOUN,OTHER		source
+тупизм	4	NOUN,OTHER		source
+тусили	4	VERB		source
+тушеной	4	ADJECTIVE	тушеный	family
+тюменцам	4	NOUN,OTHER		source
+угомонитесь	4	VERB		source
+угомонится	4	VERB		source
+угомониться	4	VERB		source
+удумал	4	VERB		source
+укатила	4	VERB		source
+укачало	4	VERB		source
+улыбнешься	4	VERB	улыбнуться	family
+умудриться	4	VERB		source
+умудрялась	4	VERB		source
+унесенных	4	ADJECTIVE	унесенный	family
+ускользнет	4	VERB	ускользнуть	family
+утомились	4	VERB		source
+утомлен	4	VERB	утомить	family
+уточненной	4	VERB	уточнить	family
+ухажеров	4	NOUN,OTHER	ухажер	family
+учетным	4	ADJECTIVE	учетный	family
+ушибся	4	VERB		source
+халявный	4	NOUN,ADJECTIVE,OTHER		source
+хахаха	4	OTHER		source
+хватились	4	VERB		source
+хвать	4	OTHER		source
+хихикнул	4	VERB		source
+хлебушек	4	NOUN,OTHER		source
+хлюпает	4	VERB		source
+хорошеет	4	VERB		source
+хрустнула	4	VERB		source
+хрустнуло	4	VERB		source
+целеустремленные	4	ADJECTIVE	целеустремленный	family
+целеустремленных	4	ADJECTIVE	целеустремленный	family
+часика	4	NOUN,OTHER		source
+черствым	4	ADJECTIVE	черствый	family
+чертяка	4	NOUN,OTHER		source
+чистенькие	4	NOUN,ADJECTIVE,OTHER		source
+чмошник	4	NOUN,OTHER		source
+чокнулись	4	VERB		source
+чокнулся	4	VERB		source
+чокнуться	4	VERB		source
+шастают	4	VERB		source
+шелестит	4	VERB		source
+шлеп	4	OTHER		source
+шлепнуть	4	VERB		source
+шлите	4	VERB		source
+шоферу	4	NOUN,OTHER		source
+щеночки	4	NOUN,OTHER		source
+экий	4	ADJECTIVE,OTHER		source
+электрокара	4	NOUN,OTHER		source
+эсэмэски	4	NOUN,OTHER		source
+авиаотрасли	3	NOUN,OTHER		source
+ажно	3	OTHER		source
+айпады	3	NOUN,OTHER		source
+айтишник	3	NOUN,OTHER		source
+аксану	3	NOUN,OTHER	аксан	family
+амеба	3	NOUN,OTHER		source
+аналого	3	ADJECTIVE	аналогий	family
+анджелесского	3	ADJECTIVE	анджелесский	family
+анджелесской	3	ADJECTIVE	анджелесский	family
+анджелесском	3	ADJECTIVE	анджелесский	family
+археолого	3	ADJECTIVE	археологий	family
+ахинея	3	NOUN,OTHER		source
+бабенка	3	NOUN,OTHER		source
+бабоньки	3	NOUN,OTHER		source
+бедрам	3	NOUN,OTHER	бедра	family
+бельишко	3	NOUN,OTHER		source
+бережешь	3	VERB		source
+бигмак	3	NOUN,OTHER		source
+блокнотик	3	NOUN,OTHER		source
+блюет	3	VERB	блевать	family
+большущие	3	ADJECTIVE		source
+брависсимо	3	OTHER		source
+брешет	3	VERB		source
+брякнул	3	VERB		source
+быстренькому	3	ADJECTIVE		source
+вареным	3	ADJECTIVE	вареный	family
+вгонять	3	VERB		source
+вдуть	3	VERB		source
+ведрах	3	NOUN,OTHER	ведр	family
+велотренажере	3	NOUN,OTHER	велотренажер	family
+веселенький	3	ADJECTIVE		source
+веселенькое	3	ADJECTIVE	веселенький	family
+вздохнет	3	VERB	вздохнуть	family
+вздумаешь	3	VERB		source
+видеорегистраторами	3	NOUN,OTHER		source
+вкуснейшие	3	ADJECTIVE		source
+вкусностями	3	NOUN,OTHER		source
+вкуснота	3	NOUN,OTHER		source
+влюбленному	3	VERB	влюбить	family
+вмазать	3	VERB		source
+внаглую	3	ADJECTIVE,OTHER		source
+внатуре	3	OTHER		source
+водочку	3	NOUN,OTHER		source
+возбужденной	3	ADJECTIVE	возбужденный	family
+воздается	3	VERB	воздаться	rule
+возмущенное	3	ADJECTIVE	возмущенный	family
+воркуют	3	VERB		source
+ворочается	3	VERB		source
+ворочаться	3	VERB		source
+воспаленный	3	VERB,ADJECTIVE		source
+впаривать	3	VERB		source
+врубить	3	VERB		source
+врунишка	3	NOUN,OTHER		source
+врушка	3	NOUN,OTHER		source
+всемером	3	OTHER		source
+вскладчину	3	OTHER		source
+вспомнится	3	VERB		source
+всухомятку	3	OTHER		source
+всхлип	3	NOUN,OTHER		source
+всхлипывает	3	VERB		source
+втюрилась	3	VERB		source
+втюхать	3	VERB		source
+вывалили	3	VERB		source
+выветрится	3	VERB		source
+выволочку	3	NOUN,OTHER		source
+выделываться	3	VERB		source
+вылазит	3	VERB		source
+вымотался	3	VERB		source
+вырезаем	3	VERB		source
+вырезаю	3	VERB		source
+выручалочка	3	NOUN,OTHER		source
+высветился	3	VERB		source
+высыпаюсь	3	VERB		source
+вякнул	3	VERB		source
+газетки	3	NOUN,OTHER		source
+гастролеров	3	NOUN,OTHER	гастролер	family
+гейского	3	ADJECTIVE		source
+глазенки	3	NOUN,OTHER		source
+глупи	3	VERB		source
+горяченького	3	NOUN,ADJECTIVE,OTHER		source
+горячится	3	VERB		source
+грезах	3	NOUN,OTHER	греза	family
+грудничков	3	NOUN,OTHER		source
+групповуха	3	NOUN,OTHER		source
+девченку	3	NOUN,OTHER	девченка	family
+делишек	3	NOUN,OTHER		source
+делишках	3	NOUN,OTHER		source
+дергаются	3	VERB	дергаться	family
+дешевому	3	ADJECTIVE	дешевый	family
+длиннющий	3	ADJECTIVE		source
+днепропетровцы	3	NOUN,OTHER		source
+доконала	3	VERB		source
+допили	3	VERB		source
+дорвался	3	VERB		source
+дорогущий	3	ADJECTIVE		source
+досидеть	3	VERB		source
+драпать	3	VERB		source
+дрейфь	3	VERB		source
+дубленку	3	NOUN,OTHER	дубленок	family
+евромайдановцев	3	NOUN,OTHER		source
+едине	3	NOUN,OTHER	едина	family
+едрить	3	VERB		source
+едьте	3	VERB		source
+ежики	3	NOUN,OTHER	ежик	family
+елками	3	NOUN,OTHER	елок	family
+елочкой	3	NOUN,OTHER	елочка	family
+емкие	3	ADJECTIVE	емкий	family
+емким	3	ADJECTIVE	емкий	family
+емкой	3	ADJECTIVE	емкий	family
+жадничать	3	VERB		source
+жариться	3	VERB		source
+жевачки	3	NOUN,OTHER		source
+желобу	3	NOUN,OTHER	желоб	family
+живенько	3	OTHER		source
+живодер	3	NOUN,OTHER	живодера	family
+жирдяй	3	NOUN,OTHER		source
+жирка	3	NOUN,OTHER		source
+жирком	3	NOUN,OTHER		source
+жрачка	3	NOUN,VERB,OTHER		source
+забесплатно	3	OTHER		source
+забрезжил	3	VERB		source
+заведенные	3	ADJECTIVE	заведенный	family
+завернутая	3	VERB	завернуть	family
+завизжали	3	VERB		source
+заврался	3	VERB		source
+завыли	3	VERB		source
+завянет	3	VERB		source
+завянут	3	VERB		source
+загадили	3	VERB		source
+загнется	3	VERB	загнуться	family
+загребли	3	VERB		source
+задолбала	3	VERB		source
+задолбался	3	VERB		source
+задрожала	3	VERB		source
+зажженными	3	ADJECTIVE	зажженный	family
+зазвенел	3	VERB		source
+закапать	3	VERB		source
+закачаешься	3	VERB		source
+закинуться	3	VERB		source
+закружились	3	VERB		source
+заладил	3	VERB		source
+зализывать	3	VERB		source
+замерзшую	3	VERB	замерзнуть	family
+замешкалась	3	VERB		source
+заминировании	3	NOUN,OTHER		source
+замкнется	3	VERB	замкнуться	family
+замотался	3	VERB		source
+замутила	3	VERB		source
+замутили	3	VERB		source
+замучают	3	VERB		source
+замялся	3	VERB		source
+занервничала	3	VERB		source
+занервничали	3	VERB		source
+заорет	3	VERB		source
+запалил	3	VERB		source
+запалили	3	VERB		source
+запахнет	3	VERB		source
+запашок	3	NOUN,OTHER		source
+запечатленных	3	VERB	запечатлить	family
+запеченной	3	ADJECTIVE	запеченный	family
+запнулась	3	VERB		source
+запостила	3	VERB		source
+запостить	3	VERB		source
+запрещенном	3	ADJECTIVE	запрещенный	family
+запропастился	3	VERB		source
+запыхался	3	VERB		source
+зарвавшихся	3	VERB		source
+заржали	3	VERB		source
+зарядит	3	VERB		source
+засмущался	3	VERB		source
+застегивать	3	VERB		source
+застежку	3	NOUN,OTHER	застежка	family
+застеснялся	3	VERB		source
+засыпаете	3	VERB		source
+засыпайте	3	VERB		source
+заткнется	3	VERB	заткнуться	family
+затряслись	3	VERB		source
+затусить	3	VERB		source
+зауважал	3	VERB		source
+захлебнется	3	VERB	захлебнуться	family
+захлопал	3	VERB		source
+заценил	3	VERB		source
+заценим	3	VERB		source
+зачастила	3	VERB		source
+зашагал	3	VERB		source
+звездочке	3	NOUN,OTHER	звездочка	family
+зернышка	3	NOUN,OTHER	зернышко	family
+зернышку	3	NOUN,OTHER	зернышко	family
+идейку	3	NOUN,OTHER		source
+идиотина	3	NOUN,OTHER		source
+идиотски	3	OTHER		source
+избаловали	3	VERB		source
+избивших	3	VERB		source
+извелась	3	VERB		source
+извращенного	3	ADJECTIVE	извращенный	family
+извращенных	3	ADJECTIVE	извращенный	family
+изощренными	3	ADJECTIVE	изощренный	family
+изумлен	3	VERB	изумить	family
+изумленно	3	ADJECTIVE,OTHER		source
+искушенные	3	VERB	искусить	family
+исписал	3	VERB		source
+испоганили	3	VERB		source
+испоганить	3	VERB		source
+иссиня	3	OTHER		source
+ихнее	3	ADJECTIVE,OTHER		source
+ихняя	3	ADJECTIVE,OTHER		source
+казать	3	VERB		source
+казнокрадов	3	NOUN,OTHER		source
+калининградцы	3	NOUN,OTHER		source
+карачках	3	NOUN,OTHER		source
+кастрюльке	3	NOUN,OTHER		source
+кастрюльки	3	NOUN,OTHER		source
+качнулась	3	VERB		source
+кашлянул	3	VERB		source
+кипятись	3	VERB		source
+кишмя	3	OTHER		source
+клеиться	3	VERB		source
+кликуха	3	NOUN,OTHER		source
+клинит	3	VERB		source
+коленок	3	NOUN,OTHER		source
+колесиками	3	NOUN,OTHER	колесико	family
+колотилось	3	VERB		source
+колотиться	3	VERB		source
+коньячку	3	NOUN,OTHER		source
+копченым	3	ADJECTIVE	копченый	family
+копятся	3	VERB		source
+кормежка	3	NOUN,OTHER		source
+костерок	3	NOUN,OTHER		source
+кошелка	3	NOUN,OTHER		source
+кредитками	3	NOUN,OTHER		source
+кремлевскими	3	ADJECTIVE	кремлевский	family
+кремлевское	3	ADJECTIVE	кремлевский	family
+кровушки	3	NOUN,OTHER		source
+крутейший	3	ADJECTIVE		source
+крышуют	3	VERB		source
+купилась	3	VERB		source
+купились	3	VERB		source
+курнуть	3	VERB		source
+куснуть	3	VERB		source
+кутаться	3	VERB		source
+кутаясь	3	VERB		source
+ладилось	3	VERB		source
+лажал	3	VERB		source
+лажать	3	VERB		source
+лишку	3	NOUN,OTHER		source
+лопочет	3	VERB		source
+малазийские	3	ADJECTIVE	малазийский	family
+маминому	3	ADJECTIVE,OTHER		source
+марафет	3	NOUN,OTHER		source
+мармеладки	3	NOUN,OTHER		source
+матерински	3	OTHER		source
+матерые	3	ADJECTIVE	матерой	rule
+матрешек	3	NOUN,OTHER	матрешка	family
+матрешку	3	NOUN,OTHER	матрешка	family
+махнет	3	VERB	махнуть	family
+межсирийские	3	ADJECTIVE		source
+мерзавка	3	NOUN,OTHER		source
+месхетинцев	3	NOUN,OTHER		source
+микрозаймы	3	NOUN,OTHER		source
+мимолетная	3	ADJECTIVE	мимолетный	family
+мимолетного	3	ADJECTIVE	мимолетный	family
+мимолетным	3	ADJECTIVE	мимолетный	family
+минералка	3	NOUN,OTHER		source
+мирозданья	3	NOUN,OTHER		source
+младшенький	3	ADJECTIVE		source
+мозолить	3	VERB		source
+молчком	3	OTHER		source
+мудозвон	3	NOUN,OTHER		source
+мусолить	3	VERB		source
+мучаете	3	VERB		source
+мучал	3	VERB		source
+набегут	3	VERB		source
+набежала	3	VERB		source
+набежит	3	VERB		source
+набилось	3	VERB		source
+навалил	3	VERB		source
+навешать	3	VERB		source
+нависли	3	VERB		source
+наводнен	3	VERB	наводнить	family
+наворачивались	3	VERB		source
+наворотов	3	NOUN,OTHER		source
+наготовила	3	VERB		source
+надрался	3	VERB		source
+наедаться	3	VERB		source
+наигрались	3	VERB		source
+накатал	3	VERB		source
+накачался	3	VERB		source
+накуриться	3	VERB		source
+наломал	3	VERB		source
+наплевательски	3	OTHER		source
+наплел	3	VERB	наплесть	rule
+напоит	3	VERB		source
+напридумывала	3	VERB		source
+напридумывали	3	VERB		source
+напугался	3	VERB		source
+напутала	3	VERB		source
+напялила	3	VERB		source
+нарисовались	3	VERB		source
+нарожать	3	VERB		source
+наружи	3	OTHER		source
+нарыла	3	VERB		source
+наслажденье	3	NOUN,OTHER		source
+натерпелась	3	VERB		source
+наткнется	3	VERB	наткнуться	family
+нахватался	3	VERB		source
+нацгвардейцы	3	NOUN,OTHER		source
+невеселые	3	ADJECTIVE	невеселый	family
+негуманно	3	ADJECTIVE,OTHER		source
+недалеких	3	ADJECTIVE	недалекий	family
+недоговаривает	3	VERB		source
+недоносок	3	NOUN,OTHER		source
+недопонял	3	VERB		source
+недотепа	3	NOUN,OTHER		source
+нексия	3	NOUN,OTHER		source
+ненадежен	3	ADJECTIVE	ненадежный	family
+ненадежна	3	ADJECTIVE	ненадежный	family
+непередаваемо	3	OTHER		source
+непонятки	3	NOUN,OTHER		source
+непрочь	3	OTHER		source
+нерожденных	3	ADJECTIVE	нерожденный	family
+несбыточных	3	ADJECTIVE		source
+несвежие	3	ADJECTIVE		source
+несерьезное	3	ADJECTIVE	несерьезный	family
+несерьезные	3	ADJECTIVE	несерьезный	family
+неслабый	3	ADJECTIVE		source
+несолидно	3	ADJECTIVE,OTHER		source
+нетушки	3	OTHER		source
+неувязочка	3	NOUN,OTHER		source
+неудовлетворенной	3	ADJECTIVE	неудовлетворенный	family
+неуемной	3	ADJECTIVE	неуемный	family
+неужель	3	OTHER		source
+неучтенные	3	ADJECTIVE	неучтенный	family
+нечеловечески	3	OTHER		source
+нижайше	3	OTHER		source
+никчемное	3	ADJECTIVE	никчемный	family
+никчемность	3	NOUN,OTHER		source
+ниспошли	3	VERB		source
+новоиспеченная	3	ADJECTIVE	новоиспеченный	family
+новоиспеченные	3	ADJECTIVE	новоиспеченный	family
+новосибирцам	3	NOUN,OTHER		source
+норковую	3	ADJECTIVE		source
+носочек	3	NOUN,OTHER		source
+ночнушке	3	NOUN,OTHER		source
+обалденное	3	ADJECTIVE		source
+обдать	3	VERB		source
+обделен	3	VERB	обделить	family
+обделенным	3	VERB	обделить	family
+обделила	3	VERB		source
+обделили	3	VERB		source
+обессудь	3	VERB		source
+обжигаясь	3	VERB		source
+обламывать	3	VERB		source
+облокотился	3	VERB		source
+обнадеживать	3	VERB		source
+обнадеживают	3	VERB	обнадеживать	family
+обновку	3	NOUN,OTHER		source
+обозлился	3	VERB		source
+обознался	3	VERB		source
+обомлел	3	VERB		source
+оборзел	3	VERB		source
+обоссал	3	VERB		source
+обсохнуть	3	VERB		source
+обхохочешься	3	VERB		source
+общедомовых	3	ADJECTIVE		source
+оголенные	3	VERB	оголить	family
+оголенный	3	VERB	оголить	family
+огорошил	3	VERB		source
+огорчились	3	VERB		source
+огорчительно	3	ADJECTIVE		source
+одежка	3	NOUN,OTHER	одежек	family
+одеялко	3	NOUN,OTHER		source
+одухотворенные	3	VERB	одухотворить	family
+озадаченно	3	ADJECTIVE,OTHER		source
+озверел	3	VERB		source
+озверели	3	VERB		source
+оклемался	3	VERB		source
+оладушки	3	NOUN,OTHER		source
+оперся	3	VERB		source
+оплошал	3	VERB		source
+ординаторской	3	NOUN,ADJECTIVE,OTHER		source
+орете	3	VERB		source
+орущих	3	VERB		source
+осведомленных	3	VERB		source
+оскорбленной	3	VERB	оскорбить	family
+остервенело	3	VERB,OTHER		source
+осторожненько	3	OTHER		source
+осточертели	3	VERB		source
+отвалит	3	VERB		source
+отдирать	3	VERB		source
+отмазался	3	VERB		source
+отмывается	3	VERB		source
+отношен	3	VERB		source
+отошлю	3	VERB		source
+отплясывать	3	VERB		source
+отпрашиваться	3	VERB		source
+отсасывают	3	VERB		source
+отсосите	3	VERB		source
+отсохнет	3	VERB		source
+отстраненные	3	VERB	отстранить	family
+отсыпается	3	VERB		source
+отсюдова	3	OTHER		source
+отходняк	3	NOUN,OTHER		source
+охлажденная	3	ADJECTIVE	охлажденный	family
+охлажденное	3	ADJECTIVE	охлажденный	family
+охренительный	3	ADJECTIVE		source
+очумел	3	VERB		source
+очуметь	3	VERB		source
+очухается	3	VERB		source
+ошивается	3	VERB		source
+ошиваются	3	VERB		source
+пеленках	3	NOUN,OTHER	пеленок	family
+перва	3	NOUN,OTHER	перво	family
+первы	3	NOUN,OTHER	перва	family
+переволновалась	3	VERB		source
+переволновался	3	VERB		source
+перегар	3	NOUN,OTHER		source
+переглядываются	3	VERB		source
+передаешь	3	VERB	передать	family
+передрались	3	VERB		source
+перезванивать	3	VERB		source
+перекурить	3	VERB		source
+перелетах	3	NOUN,OTHER	перелет	family
+перепадает	3	VERB		source
+перепостов	3	NOUN,OTHER		source
+перерасчете	3	NOUN,OTHER	перерасчет	family
+переселят	3	VERB		source
+переспросила	3	VERB		source
+перешлю	3	VERB		source
+першит	3	VERB		source
+печалька	3	NOUN,OTHER		source
+печенках	3	NOUN,OTHER	печенка	family
+печенкой	3	NOUN,OTHER	печенка	family
+печеного	3	ADJECTIVE	печеный	family
+печенюшек	3	NOUN,OTHER		source
+пешочком	3	OTHER		source
+пиариться	3	VERB		source
+писька	3	NOUN,OTHER		source
+питьем	3	NOUN,OTHER	питье	family
+пичкать	3	VERB		source
+пичкают	3	VERB		source
+планерке	3	NOUN,OTHER	планерок	family
+планерки	3	NOUN,OTHER	планерок	family
+платежном	3	ADJECTIVE	платежный	family
+племяш	3	NOUN,OTHER		source
+плиз	3	OTHER		source
+плошай	3	VERB		source
+поблажку	3	NOUN,OTHER		source
+побледнела	3	VERB		source
+побледнели	3	VERB		source
+повадились	3	VERB		source
+повернем	3	VERB	повернуть	family
+повернешь	3	VERB	повернуть	family
+поглаживает	3	VERB		source
+погугли	3	VERB		source
+подаешь	3	VERB	подать	family
+подачка	3	NOUN,OTHER		source
+подачками	3	NOUN,OTHER		source
+подешевеют	3	VERB		source
+подледного	3	ADJECTIVE	подледный	family
+подлила	3	VERB		source
+подмигнуть	3	VERB		source
+поднапрячься	3	VERB		source
+подобрел	3	VERB		source
+подобру	3	OTHER		source
+подохли	3	VERB		source
+подохну	3	VERB		source
+подскользнулась	3	VERB		source
+подсобить	3	VERB		source
+подставился	3	VERB		source
+подсуетился	3	VERB		source
+подсчетами	3	NOUN,OTHER	подсчет	family
+подъемах	3	NOUN,OTHER	подъем	family
+подъемнике	3	NOUN,OTHER	подъемник	family
+подымет	3	VERB		source
+пожадничал	3	VERB		source
+позарился	3	VERB		source
+познанья	3	NOUN,OTHER		source
+покеда	3	OTHER		source
+покосился	3	VERB		source
+полвторого	3	NOUN,OTHER		source
+полдвенадцатого	3	NOUN,OTHER		source
+полдевятого	3	NOUN,OTHER		source
+полдесятого	3	NOUN,OTHER		source
+поленилась	3	VERB		source
+полечить	3	VERB		source
+политинформации	3	NOUN,OTHER		source
+политкорректно	3	ADJECTIVE,OTHER		source
+поллов	3	NOUN,OTHER	полл	family
+поллы	3	NOUN,OTHER	полл	family
+полосочку	3	NOUN,OTHER		source
+полпервого	3	NOUN,OTHER		source
+польются	3	VERB		source
+помедленней	3	ADJECTIVE		source
+померкли	3	VERB		source
+помешались	3	VERB		source
+помотала	3	VERB		source
+помчится	3	VERB		source
+понаехавших	3	VERB		source
+пообниматься	3	VERB		source
+попенять	3	VERB		source
+попивает	3	VERB		source
+поразилась	3	VERB		source
+поросенком	3	NOUN,OTHER	поросенок	family
+посимпатичнее	3	OTHER		source
+поскупились	3	VERB		source
+посмей	3	VERB		source
+поспрашивать	3	VERB		source
+постельке	3	NOUN,OTHER		source
+постеснялись	3	VERB		source
+постит	3	VERB		source
+постят	3	VERB		source
+посыпьте	3	VERB		source
+потертый	3	VERB,ADJECTIVE		source
+потирают	3	VERB		source
+потребленной	3	VERB	потребить	family
+потруднее	3	OTHER		source
+потряхивает	3	VERB		source
+потягивать	3	VERB		source
+похорошел	3	VERB		source
+пошлёшь	3	VERB		source
+пощипать	3	VERB		source
+правосеки	3	NOUN,OTHER		source
+преходяще	3	ADJECTIVE		source
+приглянется	3	VERB		source
+пригрел	3	VERB		source
+придаете	3	VERB	придать	family
+прийди	3	VERB		source
+прийдут	3	VERB	прийти	family
+прикатили	3	VERB		source
+приколоться	3	VERB		source
+прикусить	3	VERB		source
+прилете	3	NOUN,OTHER	прилет	family
+приобнял	3	VERB		source
+припекает	3	VERB		source
+припекло	3	VERB		source
+присосался	3	VERB		source
+притащился	3	VERB		source
+причесон	3	NOUN,OTHER		source
+причиненное	3	VERB	причинить	family
+прищуром	3	NOUN,OTHER		source
+проблемки	3	NOUN,OTHER		source
+пробормотала	3	VERB		source
+провозилась	3	VERB		source
+прогнило	3	VERB		source
+прогремит	3	VERB		source
+прожевать	3	VERB		source
+прозевали	3	VERB		source
+прокололся	3	VERB		source
+промелькнул	3	VERB		source
+промелькнули	3	VERB		source
+проморгал	3	VERB		source
+промочить	3	VERB		source
+проняло	3	VERB		source
+пропахла	3	VERB		source
+просадил	3	VERB		source
+просвещенная	3	ADJECTIVE	просвещенный	family
+просвистел	3	VERB		source
+проспорил	3	VERB		source
+простенько	3	OTHER		source
+просчетом	3	NOUN,OTHER	просчет	family
+протертые	3	ADJECTIVE	протертый	family
+проформы	3	NOUN,OTHER		source
+профукал	3	VERB		source
+прохлаждаться	3	VERB		source
+пузико	3	NOUN,OTHER		source
+пукнуть	3	VERB		source
+пустяковое	3	ADJECTIVE		source
+путевками	3	NOUN,OTHER	путевка	family
+пучит	3	VERB		source
+пчелам	3	NOUN,OTHER	пчела	family
+пьяненький	3	ADJECTIVE		source
+пятерками	3	NOUN,OTHER	пятерка	family
+разбазаривать	3	VERB		source
+разверзлись	3	VERB		source
+развернем	3	VERB	развернуть	family
+раздета	3	VERB,ADJECTIVE		source
+раздетой	3	VERB,ADJECTIVE		source
+раздраженная	3	VERB	раздражить	family
+раздулся	3	VERB		source
+разнервничалась	3	VERB		source
+разношерстная	3	ADJECTIVE	разношерстный	family
+разрази	3	VERB		source
+раскаленная	3	VERB	раскалить	family
+раскисать	3	VERB		source
+расклеилась	3	VERB		source
+распахнет	3	VERB	распахнуть	family
+расплылся	3	VERB		source
+распоясались	3	VERB		source
+распух	3	VERB		source
+распухло	3	VERB		source
+расселся	3	VERB		source
+расстегивать	3	VERB		source
+расхватали	3	VERB		source
+расцарапала	3	VERB		source
+расцелую	3	VERB		source
+расчлененное	3	VERB	расчленить	family
+расщедрился	3	VERB		source
+ребзя	3	NOUN,OTHER		source
+режиссерским	3	ADJECTIVE	режиссерский	family
+резались	3	VERB		source
+рехнулась	3	VERB		source
+рехнуться	3	VERB		source
+решенье	3	NOUN,OTHER		source
+рискнешь	3	VERB	рискнуть	family
+ровненько	3	OTHER		source
+рыбешка	3	NOUN,OTHER		source
+савеловская	3	ADJECTIVE	савеловский	family
+самолетики	3	NOUN,OTHER	самолетик	family
+сберкнижку	3	NOUN,OTHER		source
+сбрызнуть	3	VERB		source
+сварганить	3	VERB		source
+свеже	3	ADJECTIVE,OTHER		source
+свеженькие	3	ADJECTIVE		source
+свеженький	3	ADJECTIVE		source
+свербит	3	VERB		source
+свободовцев	3	NOUN,OTHER		source
+свободовцы	3	NOUN,OTHER		source
+свойски	3	OTHER		source
+сдурела	3	VERB		source
+секретик	3	NOUN,OTHER		source
+семеркой	3	NOUN,OTHER	семерка	family
+сереге	3	NOUN,OTHER	серега	family
+серегой	3	NOUN,OTHER	серега	family
+сережкой	3	NOUN,OTHER	сережка	family
+серьезнейшим	3	VERB	серьезнейший	family
+серьезнейших	3	VERB	серьезнейший	family
+сеструха	3	NOUN,OTHER		source
+сжирает	3	VERB		source
+сибаса	3	NOUN,OTHER		source
+сигареткой	3	NOUN,OTHER		source
+силища	3	NOUN,OTHER		source
+силясь	3	VERB		source
+сисечки	3	NOUN,OTHER		source
+сказанул	3	VERB		source
+скинемся	3	VERB		source
+складочки	3	NOUN,OTHER		source
+скромненько	3	ADJECTIVE,OTHER		source
+скромничает	3	VERB		source
+скромничать	3	VERB		source
+слету	3	NOUN,OTHER	слет	family
+слоеное	3	ADJECTIVE	слоеный	family
+слопал	3	VERB		source
+слопать	3	VERB		source
+сматываться	3	VERB		source
+смекаешь	3	VERB		source
+смекнул	3	VERB		source
+смолкают	3	VERB		source
+смолчать	3	VERB		source
+сморкаться	3	VERB		source
+смотался	3	VERB		source
+смска	3	NOUN,OTHER		source
+смыслят	3	VERB		source
+сожаленью	3	NOUN,OTHER		source
+созовет	3	VERB		source
+соснуть	3	VERB		source
+соцвыплаты	3	NOUN,OTHER		source
+соцразвития	3	NOUN,OTHER		source
+сошлют	3	VERB		source
+спасете	3	VERB	спасть	family
+спасешься	3	VERB	спасться	family
+спеху	3	NOUN,OTHER		source
+списочек	3	NOUN,OTHER		source
+сплеча	3	OTHER		source
+сплоховал	3	VERB		source
+спокой	3	NOUN,OTHER		source
+спокуха	3	NOUN,OTHER		source
+спорится	3	VERB		source
+споткнется	3	VERB	споткнуться	family
+спятила	3	VERB		source
+старушенция	3	NOUN,OTHER		source
+стеклам	3	NOUN,OTHER	стекл	family
+стеночку	3	NOUN,OTHER		source
+стервец	3	NOUN,OTHER		source
+стертые	3	ADJECTIVE	стертый	family
+стиснуть	3	VERB		source
+столкнетесь	3	VERB	столкнуться	family
+страшненькая	3	ADJECTIVE		source
+стриптизерш	3	NOUN,OTHER	стриптизерша	family
+строгача	3	NOUN,OTHER		source
+строчат	3	VERB		source
+стынут	3	VERB		source
+суешь	3	VERB	суть	family
+сумасшедше	3	ADJECTIVE,OTHER		source
+сумашедшие	3	VERB	сумашедший	family
+суперская	3	ADJECTIVE		source
+суперски	3	OTHER		source
+сутенером	3	NOUN,OTHER	сутенер	family
+сутенеры	3	NOUN,OTHER	сутенер	family
+сушеными	3	ADJECTIVE	сушеный	family
+сфоткаемся	3	VERB		source
+сфоткай	3	VERB		source
+сфоткаться	3	VERB		source
+таблеточку	3	NOUN,OTHER		source
+таежного	3	ADJECTIVE	таежный	family
+танцульки	3	NOUN,OTHER		source
+татушка	3	NOUN,OTHER		source
+татушку	3	NOUN,OTHER		source
+твитнул	3	VERB		source
+телочки	3	NOUN,OTHER	телочек	rule
+терияки	3	NOUN,OTHER		source
+тетеньки	3	NOUN,OTHER	тетенька	family
+тетушкой	3	NOUN,OTHER	тетушка	family
+толкнет	3	VERB	толкнуть	family
+толкутся	3	VERB		source
+томительное	3	ADJECTIVE		source
+тормознул	3	VERB		source
+тормознули	3	VERB		source
+тормознуть	3	VERB		source
+травиться	3	VERB		source
+трехдневным	3	ADJECTIVE	трехдневный	family
+трику	3	NOUN,OTHER	трико	rule
+трошки	3	OTHER		source
+трусишки	3	NOUN,OTHER		source
+трындеть	3	VERB		source
+трындец	3	NOUN,OTHER		source
+туркомпании	3	NOUN,OTHER		source
+туротрасли	3	NOUN,OTHER		source
+тусил	3	VERB		source
+тушеную	3	ADJECTIVE	тушеный	family
+тюменец	3	NOUN,OTHER		source
+убежденно	3	ADJECTIVE,OTHER		source
+убивалась	3	VERB		source
+убивался	3	VERB		source
+уволок	3	VERB		source
+угомонились	3	VERB		source
+угоняемых	3	VERB		source
+угорелый	3	ADJECTIVE		source
+уделала	3	VERB		source
+удивленное	3	VERB	удивить	family
+удовлетворенно	3	OTHER		source
+удовлетворенной	3	VERB	удовлетворить	family
+удовлетворенные	3	VERB	удовлетворить	family
+удовлетворенным	3	VERB	удовлетворить	family
+удосужилась	3	VERB		source
+удумали	3	VERB		source
+уймитесь	3	VERB		source
+укатили	3	VERB		source
+укоризненно	3	ADJECTIVE,OTHER		source
+уладилось	3	VERB		source
+уличенных	3	VERB	уличить	family
+умильно	3	ADJECTIVE,OTHER		source
+умненькая	3	ADJECTIVE		source
+умчалась	3	VERB		source
+умчались	3	VERB		source
+умчаться	3	VERB		source
+унимается	3	VERB		source
+унимался	3	VERB		source
+упертые	3	ADJECTIVE	упертый	family
+упиться	3	VERB		source
+урезает	3	VERB		source
+уродилась	3	VERB		source
+уродские	3	ADJECTIVE		source
+устаем	3	VERB	устать	family
+устаете	3	VERB	устать	family
+утепленные	3	VERB	утеплить	family
+уткнулась	3	VERB		source
+уткнуться	3	VERB		source
+утомленная	3	VERB	утомить	family
+утомленных	3	VERB	утомить	family
+уточненная	3	VERB	уточнить	family
+ухажером	3	NOUN,OTHER	ухажер	family
+ушибла	3	VERB		source
+уютненько	3	OTHER		source
+фигушки	3	OTHER		source
+физлицами	3	NOUN,OTHER		source
+фильмец	3	NOUN,OTHER		source
+фразочки	3	NOUN,OTHER		source
+фыркнула	3	VERB		source
+хакнули	3	VERB		source
+халявная	3	ADJECTIVE		source
+халявное	3	ADJECTIVE		source
+халявные	3	ADJECTIVE		source
+хваленая	3	ADJECTIVE	хваленый	family
+хватила	3	VERB		source
+химоружием	3	NOUN,OTHER		source
+хлебушка	3	NOUN,OTHER		source
+хмельные	3	ADJECTIVE		source
+хмыкает	3	VERB		source
+хнык	3	NOUN,OTHER		source
+холмисто	3	ADJECTIVE		source
+хопом	3	NOUN,OTHER	хоп	rule
+хрущевке	3	NOUN,OTHER	хрущевка	family
+хрясь	3	OTHER		source
+цацки	3	NOUN,OTHER		source
+челки	3	NOUN,OTHER	челка	family
+человече	3	NOUN,OTHER		source
+черноземной	3	ADJECTIVE	черноземный	family
+черноземном	3	ADJECTIVE	черноземный	family
+чистеньким	3	ADJECTIVE		source
+чмокнула	3	VERB		source
+чокнулась	3	VERB		source
+чувачок	3	NOUN,OTHER		source
+чулочки	3	NOUN,OTHER		source
+шастает	3	VERB		source
+шизик	3	NOUN,OTHER		source
+шлёп	3	OTHER		source
+шмыгает	3	VERB		source
+шоферы	3	NOUN,OTHER	шофер	family
+щелковская	3	ADJECTIVE	щелковский	family
+щелковском	3	ADJECTIVE	щелковский	family
+щечками	3	NOUN,OTHER	щечка	family
+экзотично	3	ADJECTIVE,OTHER		source
+электронке	3	NOUN,OTHER		source
+энное	3	ADJECTIVE		source
+юльку	3	NOUN,OTHER	юлька	family
+ялтинцы	3	NOUN,OTHER		source
+аварийка	2	NOUN,OTHER		source
+аварийку	2	NOUN,OTHER		source
+аватарку	2	NOUN,OTHER		source
+авиадебошира	2	NOUN,OTHER		source
+авивском	2	ADJECTIVE	авивский	family
+автоворов	2	NOUN,OTHER		source
+автогражданке	2	NOUN,OTHER		source
+автогражданки	2	NOUN,OTHER		source
+автомобилестроители	2	NOUN,OTHER		source
+автомототранспорта	2	NOUN,OTHER		source
+автомототранспортных	2	ADJECTIVE		source
+автономеров	2	NOUN,OTHER		source
+автопокрышки	2	NOUN,OTHER		source
+автошин	2	NOUN,OTHER		source
+автоюристы	2	NOUN,OTHER		source
+адовой	2	ADJECTIVE,OTHER		source
+адову	2	OTHER		source
+адовы	2	ADJECTIVE,OTHER		source
+адью	2	OTHER		source
+айпада	2	NOUN,OTHER		source
+айпаде	2	NOUN,OTHER		source
+айпадов	2	NOUN,OTHER		source
+айпадом	2	NOUN,OTHER		source
+айподе	2	NOUN,OTHER		source
+айпэд	2	NOUN,OTHER		source
+айтишника	2	NOUN,OTHER		source
+айтишники	2	NOUN,OTHER		source
+айтишников	2	NOUN,OTHER		source
+актерскими	2	ADJECTIVE	актерский	family
+активничать	2	VERB		source
+алешей	2	NOUN,OTHER	алеш	family
+алкашка	2	NOUN,OTHER		source
+аллергик	2	NOUN,OTHER		source
+амурчане	2	NOUN,OTHER		source
+ангельски	2	OTHER		source
+антимайдановцев	2	NOUN,OTHER		source
+антимайдановцы	2	NOUN,OTHER		source
+антимонопольщики	2	NOUN,OTHER		source
+антисанкции	2	NOUN,OTHER		source
+антисанкций	2	NOUN,OTHER		source
+апплодисменты	2	NOUN,OTHER		source
+атинском	2	ADJECTIVE	атинский	family
+аукается	2	VERB		source
+аукнулось	2	VERB		source
+аукнутся	2	VERB		source
+аукнуться	2	VERB		source
+афёра	2	NOUN,OTHER		source
+ахиллесову	2	OTHER		source
+ахнула	2	VERB		source
+ахнут	2	VERB		source
+ахнуть	2	VERB		source
+бабахнет	2	VERB		source
+бабахнуло	2	VERB		source
+бабулечка	2	NOUN,OTHER		source
+бабушкиному	2	ADJECTIVE,OTHER		source
+балдеет	2	VERB		source
+балдеж	2	NOUN,OTHER		source
+балдеть	2	VERB		source
+балдеют	2	VERB		source
+банальщина	2	NOUN,OTHER		source
+бананчик	2	NOUN,OTHER		source
+бандеровщины	2	NOUN,OTHER		source
+бандюга	2	NOUN,OTHER		source
+бандюган	2	NOUN,OTHER		source
+бандюги	2	NOUN,OTHER		source
+бандюки	2	NOUN,OTHER		source
+бандюков	2	NOUN,OTHER		source
+банкротятся	2	VERB		source
+барахлишко	2	NOUN,OTHER		source
+барыжит	2	VERB		source
+бдительнее	2	ADJECTIVE,OTHER		source
+бедняжечка	2	NOUN,OTHER		source
+безвыходные	2	ADJECTIVE		source
+бездельница	2	NOUN,OTHER		source
+беззлобно	2	ADJECTIVE,OTHER		source
+безотлагательное	2	ADJECTIVE		source
+безотлагательном	2	ADJECTIVE		source
+безотлагательные	2	ADJECTIVE		source
+безустанно	2	OTHER		source
+белгородец	2	NOUN,OTHER		source
+белгородцам	2	NOUN,OTHER		source
+белохвост	2	ADJECTIVE	белохвостый	family
+бензоколонкой	2	NOUN,OTHER		source
+бережете	2	VERB		source
+березками	2	NOUN,OTHER	березка	family
+березке	2	NOUN,OTHER	березка	family
+березку	2	NOUN,OTHER	березка	family
+березовом	2	ADJECTIVE	березовый	family
+березовую	2	ADJECTIVE	березовый	family
+березок	2	NOUN,OTHER	березка	family
+беснующихся	2	VERB		source
+бесправен	2	ADJECTIVE		source
+беспредельничать	2	VERB		source
+бессилья	2	NOUN,OTHER		source
+бечевка	2	NOUN,OTHER		source
+бешенная	2	ADJECTIVE		source
+бешенные	2	ADJECTIVE		source
+библиотекарши	2	NOUN,OTHER		source
+бигмака	2	NOUN,OTHER		source
+биенье	2	NOUN,OTHER		source
+бифокальные	2	ADJECTIVE		source
+благоденствует	2	VERB		source
+благоденствуют	2	VERB		source
+блакитные	2	ADJECTIVE	блакитный	family
+блекджек	2	NOUN,OTHER		source
+блестках	2	NOUN,OTHER	блестка	family
+бликует	2	VERB		source
+блудливый	2	ADJECTIVE		source
+блютуз	2	NOUN,OTHER		source
+бодренько	2	OTHER		source
+бодрячок	2	NOUN,OTHER		source
+бодяга	2	NOUN,OTHER		source
+бодягу	2	NOUN,OTHER		source
+боксерским	2	ADJECTIVE	боксерский	family
+болванчик	2	NOUN,OTHER		source
+болезный	2	ADJECTIVE		source
+болтлива	2	ADJECTIVE		source
+большущее	2	ADJECTIVE		source
+большущей	2	ADJECTIVE		source
+большущим	2	ADJECTIVE		source
+большущую	2	ADJECTIVE		source
+бомбежках	2	NOUN,OTHER	бомбежка	family
+бомжара	2	NOUN,OTHER		source
+бомжатник	2	NOUN,OTHER		source
+бомжевать	2	VERB		source
+ботиночках	2	NOUN,OTHER		source
+бошка	2	NOUN,OTHER		source
+брателло	2	NOUN,OTHER		source
+брестчане	2	NOUN,OTHER		source
+брехать	2	VERB		source
+брехло	2	NOUN,OTHER		source
+брешешь	2	NOUN,VERB,OTHER		source
+брешут	2	VERB		source
+бровастый	2	ADJECTIVE		source
+броник	2	NOUN,OTHER		source
+броники	2	NOUN,OTHER		source
+бросовые	2	ADJECTIVE		source
+брусочками	2	NOUN,OTHER		source
+брызгаться	2	VERB		source
+брюлики	2	NOUN,OTHER		source
+брякнула	2	VERB		source
+бряцанье	2	NOUN,OTHER		source
+бтрами	2	NOUN,OTHER	бтра	family
+бубнил	2	VERB		source
+бузить	2	VERB		source
+буркнул	2	VERB		source
+бутербродик	2	NOUN,OTHER		source
+вайфай	2	NOUN,OTHER		source
+валерьянка	2	NOUN,OTHER		source
+валерьянкой	2	NOUN,OTHER		source
+валерьянку	2	NOUN,OTHER		source
+варено	2	VERB		source
+вареном	2	ADJECTIVE	вареный	family
+вахтером	2	NOUN,OTHER		source
+вахтеры	2	NOUN,OTHER		source
+вбухали	2	VERB		source
+ввалилась	2	VERB		source
+ввалились	2	VERB		source
+ввалился	2	VERB		source
+ввезенные	2	ADJECTIVE	ввезенный	family
+вгоняют	2	VERB		source
+вдавил	2	VERB		source
+вдавить	2	VERB		source
+вдалбливали	2	VERB		source
+вдалбливать	2	VERB		source
+вдохнем	2	VERB	вдохнуть	family
+вдохнет	2	VERB	вдохнуть	family
+вдохнешь	2	VERB	вдохнуть	family
+вегетососудистой	2	ADJECTIVE		source
+ведерке	2	NOUN,OTHER	ведерок	family
+ведерки	2	NOUN,OTHER	ведерок	family
+ведерком	2	NOUN,OTHER	ведерок	family
+ведерок	2	NOUN,OTHER	ведерка	family
+везший	2	VERB	везти	family
+великоват	2	ADJECTIVE		source
+великовата	2	ADJECTIVE		source
+великоваты	2	ADJECTIVE		source
+венерологический	2	ADJECTIVE		source
+венерологического	2	ADJECTIVE	венерологический	rule
+венчальные	2	ADJECTIVE		source
+веревкам	2	NOUN,OTHER	веревка	family
+веревочкой	2	NOUN,OTHER	веревочка	family
+веревочные	2	ADJECTIVE	веревочный	family
+веревочных	2	ADJECTIVE	веревочный	family
+вертухай	2	NOUN,OTHER		source
+верховодит	2	VERB		source
+верховодить	2	VERB		source
+верховодят	2	VERB		source
+вершатся	2	VERB		source
+веселенькая	2	ADJECTIVE	веселенький	family
+веселенькие	2	ADJECTIVE	веселенький	family
+веселенькой	2	ADJECTIVE	веселенький	family
+вечерело	2	VERB		source
+веще	2	ADJECTIVE,OTHER		source
+вживлен	2	VERB	вживить	family
+взаимоприемлемого	2	ADJECTIVE		source
+взаимоприемлемые	2	ADJECTIVE		source
+взаимоприемлемых	2	ADJECTIVE		source
+взбесится	2	VERB		source
+взбудоражена	2	VERB		source
+взбудоражены	2	VERB		source
+взвеситься	2	VERB		source
+взвешивался	2	VERB		source
+взвешиваться	2	VERB		source
+взвились	2	VERB		source
+взвыла	2	VERB		source
+взвыли	2	VERB		source
+взгрустнулось	2	VERB		source
+вздернуть	2	VERB		source
+вздохнем	2	VERB	вздохнуть	family
+вздохнешь	2	VERB	вздохнуть	family
+вздумаете	2	VERB		source
+взлетами	2	VERB	взлетай	rule
+взлетные	2	ADJECTIVE	взлетный	family
+взметнулись	2	VERB		source
+взметнулось	2	VERB		source
+взмок	2	VERB		source
+взревел	2	VERB		source
+взрос	2	VERB		source
+взъелись	2	VERB		source
+взъелся	2	VERB		source
+взыграла	2	VERB		source
+взыграло	2	VERB		source
+видеоинженера	2	NOUN,OTHER		source
+видеонаблюдении	2	NOUN,OTHER		source
+видывали	2	VERB		source
+визжащих	2	VERB		source
+визитера	2	NOUN,OTHER	визитер	family
+визитерам	2	NOUN,OTHER	визитер	family
+вильнула	2	VERB		source
+вискарь	2	NOUN,OTHER		source
+вискаря	2	NOUN,OTHER		source
+виснут	2	VERB		source
+виснуть	2	VERB		source
+виталиком	2	NOUN,OTHER	виталик	family
+вишнёво	2	ADJECTIVE		source
+вкатился	2	VERB		source
+включенному	2	VERB	включить	family
+вколотил	2	VERB		source
+вкривь	2	OTHER		source
+вкрутить	2	VERB		source
+вкуснейшая	2	ADJECTIVE		source
+вкуснейшего	2	ADJECTIVE		source
+вкуснейшее	2	ADJECTIVE		source
+вкуснейшей	2	ADJECTIVE		source
+вкуснейшим	2	ADJECTIVE		source
+вкуснейших	2	ADJECTIVE		source
+влазит	2	VERB		source
+влазить	2	VERB		source
+влепят	2	VERB		source
+влетал	2	VERB		source
+влетало	2	VERB		source
+влетать	2	VERB		source
+влом	2	ADJECTIVE,OTHER		source
+вломить	2	VERB		source
+влюбленна	2	ADJECTIVE	влюбленный	family
+влюбленное	2	VERB	влюбить	family
+влюбленном	2	VERB	влюбить	family
+внакладе	2	OTHER		source
+внедренной	2	VERB	внедрить	family
+внедренным	2	VERB	внедрить	family
+внемлите	2	VERB		source
+внемлю	2	VERB		source
+внемля	2	VERB		source
+внереализационных	2	ADJECTIVE	внереализационный	rule
+внесенном	2	ADJECTIVE	внесенный	family
+внесенную	2	ADJECTIVE	внесенный	family
+внеурочных	2	ADJECTIVE		source
+внимаю	2	VERB		source
+внутрикорпоративной	2	ADJECTIVE		source
+внутрирегиональных	2	ADJECTIVE		source
+водоему	2	NOUN,OTHER	водоем	family
+водочка	2	NOUN,OTHER		source
+водочкой	2	NOUN,OTHER		source
+возбужденная	2	ADJECTIVE	возбужденный	family
+возбужденными	2	ADJECTIVE	возбужденный	family
+воззри	2	VERB		source
+возмещаться	2	VERB		source
+возмужали	2	VERB		source
+возмущенным	2	ADJECTIVE	возмущенный	family
+возмущенными	2	ADJECTIVE	возмущенный	family
+волгоградец	2	NOUN,OTHER		source
+волгоградцам	2	NOUN,OTHER		source
+волнительная	2	ADJECTIVE		source
+волнительное	2	ADJECTIVE		source
+волнительные	2	ADJECTIVE		source
+волнительным	2	ADJECTIVE		source
+волонтерах	2	NOUN,OTHER	волонтер	family
+волонтерском	2	ADJECTIVE	волонтерский	family
+волонтеру	2	NOUN,OTHER	волонтер	family
+волосиками	2	NOUN,OTHER		source
+волосинки	2	NOUN,OTHER		source
+волосья	2	NOUN,OTHER		source
+волчара	2	NOUN,OTHER		source
+вольники	2	NOUN,OTHER		source
+вонзилась	2	VERB		source
+вонзились	2	VERB		source
+вонзится	2	VERB		source
+вонища	2	NOUN,OTHER		source
+воображенье	2	NOUN,OTHER		source
+воображенья	2	NOUN,OTHER		source
+вопиют	2	VERB		source
+вопросики	2	NOUN,OTHER		source
+ворковать	2	VERB		source
+воркует	2	VERB		source
+воробьем	2	NOUN,OTHER	воробье	family
+ворочалась	2	VERB		source
+ворочаюсь	2	VERB		source
+воспаленное	2	ADJECTIVE	воспаленный	family
+воспаленной	2	ADJECTIVE	воспаленный	family
+воспаленном	2	ADJECTIVE	воспаленный	family
+воспаленные	2	ADJECTIVE	воспаленный	family
+воспаленным	2	ADJECTIVE	воспаленный	family
+воспаленных	2	ADJECTIVE	воспаленный	family
+воспоминая	2	VERB		source
+воспрял	2	VERB		source
+воспряла	2	VERB		source
+воспряли	2	VERB		source
+востребовать	2	VERB		source
+восхищенной	2	VERB		source
+восхищенных	2	VERB		source
+воткнет	2	VERB	воткнуть	family
+впаривают	2	VERB		source
+впаяли	2	VERB		source
+впаять	2	VERB		source
+впечатался	2	VERB		source
+впихивать	2	VERB		source
+впихивают	2	VERB		source
+вплелись	2	VERB		source
+вповалку	2	OTHER		source
+вполглаза	2	OTHER		source
+вприкуску	2	OTHER		source
+впритирку	2	OTHER		source
+впрягся	2	VERB		source
+вразвалочку	2	OTHER		source
+вредничать	2	VERB		source
+времянок	2	NOUN,OTHER		source
+вросли	2	VERB		source
+врубать	2	VERB		source
+вруби	2	VERB		source
+врубила	2	VERB		source
+врубили	2	VERB		source
+врунья	2	NOUN,OTHER		source
+вскинула	2	VERB		source
+вскинуть	2	VERB		source
+вскопать	2	VERB		source
+всплакнул	2	VERB		source
+всплакнуть	2	VERB		source
+всполошился	2	VERB		source
+вспорхнула	2	VERB		source
+встрепенулась	2	VERB		source
+встрепенулись	2	VERB		source
+встрепенулся	2	VERB		source
+встряла	2	VERB		source
+встрять	2	VERB		source
+всхлипывания	2	NOUN,OTHER		source
+всхлипывая	2	VERB		source
+всыпьте	2	VERB		source
+втаптывать	2	VERB		source
+втолкнул	2	VERB		source
+втолкнули	2	VERB		source
+вторичка	2	NOUN,OTHER		source
+вторичке	2	NOUN,OTHER		source
+втрескалась	2	VERB		source
+втюрился	2	VERB		source
+втюхивать	2	VERB		source
+вшили	2	VERB		source
+вшить	2	VERB		source
+въедается	2	VERB		source
+въелась	2	VERB		source
+въелись	2	VERB		source
+въелся	2	VERB		source
+выбесил	2	VERB		source
+выбесить	2	VERB		source
+выбешивает	2	VERB		source
+выболтал	2	VERB		source
+вывалить	2	VERB		source
+выветрилась	2	VERB		source
+выветрились	2	VERB		source
+выветрилось	2	VERB		source
+выгладить	2	VERB		source
+выдаете	2	VERB	выдать	family
+выдаешь	2	VERB	выдать	family
+выделенки	2	NOUN,OTHER		source
+выделываются	2	VERB		source
+выдохнется	2	VERB		source
+выжрал	2	VERB		source
+вызубрил	2	VERB		source
+вызубрить	2	VERB		source
+выискался	2	VERB		source
+выкарабкиваться	2	VERB		source
+выкатилась	2	VERB		source
+выкатились	2	VERB		source
+выкатилось	2	VERB		source
+выкатывать	2	VERB		source
+выкатывают	2	VERB		source
+выкини	2	VERB	выкинуть	family
+выклянчить	2	VERB		source
+вылазить	2	VERB		source
+вылазь	2	VERB		source
+вылазят	2	VERB		source
+вылакал	2	VERB		source
+вылезть	2	VERB		source
+вымахала	2	VERB		source
+вымахали	2	VERB		source
+вымок	2	VERB		source
+вымокла	2	VERB		source
+вымокли	2	VERB		source
+вымораживает	2	VERB		source
+вымотались	2	VERB		source
+вымочить	2	VERB		source
+выпалила	2	VERB		source
+выпалить	2	VERB		source
+выпер	2	VERB		source
+выпихнул	2	VERB		source
+выпихнуть	2	VERB		source
+выплевывать	2	VERB		source
+выплескиваться	2	VERB		source
+выправится	2	VERB		source
+выпроваживать	2	VERB		source
+выпрут	2	VERB		source
+выпучив	2	VERB		source
+выпятить	2	VERB		source
+вырезаешь	2	VERB		source
+вырубилось	2	VERB		source
+вырубится	2	VERB		source
+вырубиться	2	VERB		source
+вырублюсь	2	VERB		source
+выручалочкой	2	NOUN,OTHER		source
+вырядилась	2	VERB		source
+вырядился	2	VERB		source
+высветилась	2	VERB		source
+высветились	2	VERB		source
+высветилось	2	VERB		source
+высморкался	2	VERB		source
+высморкаться	2	VERB		source
+высокодоходный	2	ADJECTIVE		source
+высыпаешься	2	VERB		source
+вытаращился	2	VERB		source
+вытаскивается	2	VERB		source
+выцепить	2	VERB		source
+вычищена	2	VERB		source
+вычищено	2	VERB		source
+вышагивает	2	VERB		source
+вякать	2	VERB		source
+вякнет	2	VERB		source
+вякнуть	2	VERB		source
+гадский	2	ADJECTIVE		source
+газетка	2	NOUN,OTHER		source
+газетке	2	NOUN,OTHER		source
+газеткой	2	NOUN,OTHER		source
+газку	2	NOUN,OTHER		source
+газопотребления	2	NOUN,OTHER		source
+галдят	2	VERB		source
+галерка	2	NOUN,OTHER		source
+галлагеров	2	NOUN,OTHER	галлагер	family
+галлагеры	2	NOUN,OTHER	галлагер	family
+галстучек	2	NOUN,OTHER		source
+гаркнул	2	VERB		source
+гастролер	2	NOUN,OTHER		source
+гейским	2	ADJECTIVE		source
+гейских	2	ADJECTIVE		source
+гейской	2	ADJECTIVE		source
+гейскую	2	ADJECTIVE		source
+гейства	2	NOUN,OTHER		source
+гейство	2	NOUN,OTHER		source
+гелендваген	2	NOUN,OTHER		source
+гемор	2	NOUN,OTHER		source
+гендир	2	NOUN,OTHER		source
+гендиректоров	2	NOUN,OTHER		source
+генконсульству	2	NOUN,OTHER		source
+генсовет	2	NOUN,OTHER		source
+геостратегических	2	ADJECTIVE	геостратегический	rule
+гиблые	2	ADJECTIVE		source
+гидрометцентре	2	NOUN,OTHER		source
+гимнастерках	2	NOUN,OTHER	гимнастерок	family
+гимнастерку	2	NOUN,OTHER	гимнастерок	family
+гипертоник	2	NOUN,OTHER		source
+гипертоников	2	NOUN,OTHER		source
+гипнотизера	2	NOUN,OTHER	гипнотизер	family
+гипнотизеры	2	NOUN,OTHER	гипнотизер	family
+гипсокартоном	2	NOUN,OTHER		source
+глазища	2	NOUN,OTHER		source
+глазищами	2	NOUN,OTHER		source
+глазищи	2	NOUN,OTHER		source
+глобалистов	2	NOUN,OTHER		source
+глобалисты	2	NOUN,OTHER		source
+глоточку	2	NOUN,OTHER		source
+глядится	2	VERB		source
+гнездышка	2	NOUN,OTHER	гнездышко	family
+гнездышке	2	NOUN,OTHER	гнездышко	family
+гнетут	2	VERB		source
+гнилье	2	NOUN,OTHER		source
+гнобили	2	VERB		source
+гнобят	2	VERB		source
+гнуснее	2	ADJECTIVE		source
+говорильня	2	NOUN,OTHER		source
+гогочет	2	VERB		source
+головняк	2	NOUN,OTHER		source
+головомойку	2	NOUN,OTHER		source
+горбатиться	2	VERB		source
+горланили	2	VERB		source
+горланить	2	VERB		source
+горланят	2	VERB		source
+городишь	2	VERB		source
+горяченький	2	ADJECTIVE		source
+горячительного	2	ADJECTIVE		source
+горячительные	2	ADJECTIVE		source
+горячительных	2	ADJECTIVE		source
+горячитесь	2	VERB		source
+госактивов	2	NOUN,OTHER		source
+госгарантии	2	NOUN,OTHER		source
+госгарантий	2	NOUN,OTHER		source
+госзакупками	2	NOUN,OTHER		source
+госнаграды	2	NOUN,OTHER		source
+гособеспечении	2	NOUN,OTHER		source
+гостайной	2	NOUN,OTHER		source
+гостинную	2	ADJECTIVE	гостинный	family
+госчиновники	2	NOUN,OTHER		source
+госчиновников	2	NOUN,OTHER		source
+готовенькое	2	ADJECTIVE		source
+грабануть	2	VERB		source
+гражданочка	2	NOUN,OTHER		source
+граненого	2	ADJECTIVE	граненый	family
+грезой	2	NOUN,OTHER	греза	family
+гривню	2	NOUN,OTHER	гривень	family
+гримера	2	NOUN,OTHER	гример	family
+гробит	2	VERB		source
+гробят	2	VERB		source
+грозиться	2	VERB		source
+громадье	2	NOUN,OTHER		source
+громоздятся	2	VERB		source
+громыхнуло	2	VERB		source
+грохнется	2	VERB		source
+грохнулись	2	VERB		source
+грохнуться	2	VERB		source
+грудничка	2	NOUN,OTHER		source
+грудничок	2	NOUN,OTHER		source
+груженная	2	VERB		source
+груженого	2	ADJECTIVE	груженый	family
+груженые	2	ADJECTIVE	груженый	family
+групповухи	2	NOUN,OTHER		source
+групповуху	2	NOUN,OTHER		source
+групповушка	2	NOUN,OTHER		source
+групповушку	2	NOUN,OTHER		source
+грустновато	2	OTHER		source
+грызешь	2	VERB	грызть	family
+грызлись	2	VERB		source
+грызться	2	VERB		source
+грязища	2	NOUN,OTHER		source
+губернаторъ	2	NOUN,OTHER		source
+гудящим	2	VERB		source
+гульнуть	2	VERB		source
+гуляша	2	NOUN,OTHER		source
+гуманитарки	2	NOUN,OTHER		source
+гуманитарку	2	NOUN,OTHER		source
+гумконвой	2	NOUN,OTHER		source
+гумконвоя	2	NOUN,OTHER		source
+давалка	2	NOUN,OTHER		source
+дамокловым	2	ADJECTIVE		source
+данны	2	ADJECTIVE	данный	family
+дарена	2	VERB		source
+двига	2	NOUN,OTHER		source
+двинутая	2	VERB		source
+двоеженство	2	NOUN,OTHER		source
+двоечку	2	NOUN,OTHER		source
+двуспальная	2	ADJECTIVE		source
+двуспальной	2	ADJECTIVE		source
+двуспальную	2	ADJECTIVE		source
+двухколесные	2	ADJECTIVE	двухколесный	family
+дебилизм	2	NOUN,OTHER		source
+дебилка	2	NOUN,OTHER		source
+девахи	2	NOUN,OTHER		source
+деваху	2	NOUN,OTHER		source
+девченками	2	NOUN,OTHER	девченка	family
+девченкой	2	NOUN,OTHER	девченка	family
+девчёнки	2	NOUN,OTHER	девчёнка	family
+девчёнку	2	NOUN,OTHER	девчёнка	family
+девчёнок	2	NOUN,OTHER	девчёнка	family
+девятерым	2	OTHER		source
+дедушкиной	2	ADJECTIVE,OTHER		source
+дедушкину	2	ADJECTIVE,OTHER		source
+дележка	2	NOUN,OTHER		source
+делишкам	2	NOUN,OTHER		source
+делишками	2	NOUN,OTHER		source
+деньжата	2	NOUN,OTHER		source
+денюжки	2	NOUN,OTHER		source
+дептранса	2	NOUN,OTHER		source
+дергаешься	2	VERB	дергаться	family
+дергайтесь	2	VERB	дергаться	family
+дергалась	2	VERB	дергаться	family
+дергались	2	VERB	дергаться	family
+дергаюсь	2	VERB	дергаться	family
+дерешься	2	VERB	деруться	family
+дерзал	2	VERB		source
+дерну	2	NOUN,OTHER	дерн	family
+дерьмецо	2	NOUN,OTHER		source
+деснами	2	NOUN,OTHER	десна	family
+деснах	2	NOUN,OTHER	десна	family
+десятерым	2	OTHER		source
+детдомовцы	2	NOUN,OTHER		source
+детсадовцев	2	NOUN,OTHER		source
+детсадовцы	2	NOUN,OTHER		source
+дефилировать	2	VERB		source
+дешевеющей	2	VERB		source
+джампинг	2	NOUN,OTHER		source
+джаны	2	NOUN,OTHER	джан	rule
+джентельмена	2	NOUN,OTHER	джентельмен	family
+джентельменов	2	NOUN,OTHER	джентельмен	family
+джентельмену	2	NOUN,OTHER	джентельмен	family
+джентльменски	2	OTHER		source
+дивидендной	2	ADJECTIVE		source
+дивидендных	2	ADJECTIVE		source
+дивиди	2	NOUN,OTHER		source
+диканя	2	NOUN,OTHER		source
+дикторша	2	NOUN,OTHER		source
+дилетантски	2	OTHER		source
+динамить	2	VERB		source
+дирижерской	2	ADJECTIVE	дирижерский	family
+длиннющую	2	ADJECTIVE		source
+доведенного	2	ADJECTIVE	доведенный	family
+доведись	2	VERB		source
+доверье	2	NOUN,OTHER		source
+дождинки	2	NOUN,OTHER		source
+доиграешься	2	VERB		source
+доигралась	2	VERB		source
+дойную	2	ADJECTIVE		source
+дойные	2	ADJECTIVE		source
+доказательственное	2	ADJECTIVE	доказательственный	rule
+доказательственной	2	ADJECTIVE	доказательственный	rule
+докладчица	2	NOUN,OTHER		source
+доконает	2	VERB		source
+доконал	2	VERB		source
+доконали	2	VERB		source
+доконать	2	VERB		source
+документики	2	NOUN,OTHER		source
+докурить	2	VERB		source
+докурю	2	VERB		source
+должницы	2	NOUN,OTHER		source
+донеслось	2	VERB		source
+допекать	2	VERB		source
+допивает	2	VERB		source
+допивай	2	VERB		source
+допивать	2	VERB		source
+допиваю	2	VERB		source
+допился	2	VERB		source
+допинговом	2	ADJECTIVE	допинговый	rule
+допросишься	2	VERB		source
+допрыгались	2	VERB		source
+допрыгался	2	VERB		source
+допёрло	2	VERB		source
+дорваться	2	VERB		source
+дорогущее	2	ADJECTIVE		source
+дорогущей	2	ADJECTIVE		source
+дорогущих	2	ADJECTIVE		source
+дорогущую	2	ADJECTIVE		source
+досвидос	2	OTHER		source
+досидел	2	VERB		source
+достаете	2	VERB	достать	family
+досудебному	2	ADJECTIVE		source
+досчитались	2	VERB		source
+досчитался	2	VERB		source
+досюда	2	OTHER		source
+дотемна	2	OTHER		source
+дохляк	2	NOUN,OTHER		source
+дразнится	2	VERB		source
+драйвов	2	NOUN,OTHER		source
+драйвы	2	NOUN,OTHER		source
+драчка	2	NOUN,OTHER		source
+дрему	2	NOUN,OTHER	дрема	rule
+дружб	2	NOUN,OTHER		source
+дрыгать	2	VERB		source
+дрыхнешь	2	VERB		source
+дрыхнут	2	VERB		source
+дрючит	2	VERB		source
+дрючить	2	VERB		source
+дряхлеет	2	VERB		source
+дубасить	2	VERB		source
+дубленка	2	NOUN,OTHER	дубленок	family
+дубленке	2	NOUN,OTHER	дубленок	family
+дубленки	2	NOUN,OTHER	дубленок	family
+дунет	2	VERB		source
+дунула	2	VERB		source
+дурачек	2	NOUN,OTHER	дурачка	family
+дурачина	2	NOUN,OTHER		source
+дурили	2	VERB		source
+дурища	2	NOUN,OTHER		source
+дурманит	2	VERB		source
+дутая	2	VERB		source
+душещипательная	2	ADJECTIVE		source
+душновато	2	ADJECTIVE,OTHER		source
+дыхни	2	VERB		source
+дыхнул	2	VERB		source
+дыхнуть	2	VERB		source
+дышалось	2	VERB		source
+еврогруппы	2	NOUN,OTHER		source
+евромайдановцы	2	NOUN,OTHER		source
+европротокола	2	NOUN,OTHER		source
+едали	2	VERB		source
+единорос	2	NOUN,OTHER		source
+еженощно	2	ADJECTIVE,OTHER		source
+ежику	2	NOUN,OTHER	ежик	family
+екает	2	VERB		source
+елках	2	NOUN,OTHER	елок	family
+елозить	2	VERB		source
+елочек	2	NOUN,OTHER	елочка	family
+елочке	2	NOUN,OTHER	елочка	family
+елочная	2	ADJECTIVE	елочный	family
+елочной	2	ADJECTIVE	елочный	family
+елочную	2	ADJECTIVE	елочный	family
+елочных	2	ADJECTIVE	елочный	family
+емейл	2	NOUN,OTHER		source
+емких	2	ADJECTIVE	емкий	family
+емкостного	2	ADJECTIVE	емкостный	family
+емкостями	2	NOUN,OTHER	емкость	family
+емкую	2	ADJECTIVE	емкий	family
+ерзать	2	VERB		source
+етить	2	VERB		source
+жадничает	2	VERB		source
+жадничай	2	VERB		source
+жались	2	VERB		source
+жалостливо	2	ADJECTIVE,OTHER		source
+жалось	2	VERB		source
+жарился	2	VERB		source
+жаться	2	VERB		source
+жахнул	2	VERB		source
+жахнуть	2	VERB		source
+жгуче	2	OTHER		source
+жевачка	2	NOUN,OTHER		source
+желобе	2	NOUN,OTHER	желоб	family
+желтенькие	2	ADJECTIVE	желтенький	family
+женатики	2	NOUN,OTHER		source
+женина	2	ADJECTIVE,OTHER		source
+женишок	2	NOUN,OTHER		source
+живодера	2	NOUN,OTHER	живодер	family
+живодеры	2	NOUN,OTHER	живодер	family
+жигало	2	VERB		source
+жигуль	2	NOUN,OTHER		source
+жиденький	2	ADJECTIVE		source
+жизнеустройства	2	NOUN,OTHER		source
+жиреет	2	VERB		source
+жиреть	2	VERB		source
+жиреют	2	VERB		source
+жиробас	2	NOUN,OTHER		source
+жируют	2	VERB		source
+житейски	2	OTHER		source
+жмись	2	VERB		source
+жмурится	2	VERB		source
+жонглеров	2	NOUN,OTHER	жонглер	family
+жрачки	2	NOUN,OTHER		source
+жрачку	2	NOUN,OTHER		source
+жулье	2	NOUN,OTHER		source
+жулья	2	NOUN,OTHER		source
+журавлем	2	NOUN,OTHER	журавль	family
+жэков	2	NOUN,OTHER		source
+забалуешь	2	VERB		source
+забинтована	2	VERB		source
+заблестели	2	VERB		source
+заблестит	2	VERB		source
+заболталась	2	VERB		source
+заболтались	2	VERB		source
+заболтался	2	VERB		source
+заболтать	2	VERB		source
+заболят	2	VERB		source
+забрезжила	2	VERB		source
+забрезжит	2	VERB		source
+забрести	2	VERB		source
+забрызгал	2	VERB		source
+забрызгать	2	VERB		source
+забурлила	2	VERB		source
+завалялись	2	VERB		source
+заварилась	2	VERB		source
+заварится	2	VERB		source
+заведенная	2	ADJECTIVE	заведенный	family
+заведенного	2	ADJECTIVE	заведенный	family
+заведенное	2	ADJECTIVE	заведенный	family
+заведенной	2	ADJECTIVE	заведенный	family
+заведенному	2	ADJECTIVE	заведенный	family
+заведенным	2	ADJECTIVE	заведенный	family
+заведенных	2	ADJECTIVE	заведенный	family
+заверещала	2	VERB		source
+завернет	2	VERB	завернуть	family
+завернута	2	VERB	завернуть	family
+завернутого	2	VERB	завернуть	family
+завернутую	2	VERB	завернуть	family
+завертелись	2	VERB		source
+завертелся	2	VERB		source
+завибрировал	2	VERB		source
+завизжал	2	VERB		source
+завизжать	2	VERB		source
+завоет	2	VERB		source
+завоняло	2	VERB		source
+завопила	2	VERB		source
+заворожен	2	VERB	заворожить	family
+завороженная	2	VERB	заворожить	family
+завороженные	2	VERB	заворожить	family
+завоют	2	VERB		source
+завралась	2	VERB		source
+завыл	2	VERB		source
+завыла	2	VERB		source
+завыть	2	VERB		source
+завял	2	VERB		source
+завяла	2	VERB		source
+загадил	2	VERB		source
+загадить	2	VERB		source
+загашнике	2	NOUN,OTHER		source
+загляделся	2	VERB		source
+загоняется	2	VERB		source
+загоняются	2	VERB		source
+загран	2	NOUN,OTHER		source
+загребут	2	VERB		source
+загребущие	2	ADJECTIVE		source
+загремела	2	VERB		source
+загремели	2	VERB		source
+загремит	2	VERB		source
+загремишь	2	VERB		source
+загремят	2	VERB		source
+загрузим	2	VERB		source
+загрузят	2	VERB		source
+загрустили	2	VERB		source
+загуглил	2	VERB		source
+загуглила	2	VERB		source
+загудели	2	VERB		source
+загуляла	2	VERB		source
+загулять	2	VERB		source
+задвигает	2	VERB		source
+задвигал	2	VERB		source
+задвигать	2	VERB		source
+заделалась	2	VERB		source
+заделались	2	VERB		source
+заделаться	2	VERB		source
+задолжать	2	VERB		source
+задорого	2	ADJECTIVE,OTHER		source
+задралась	2	VERB		source
+задранной	2	VERB		source
+задремали	2	VERB		source
+задремать	2	VERB		source
+задрожат	2	VERB		source
+задрожит	2	VERB		source
+задувал	2	VERB		source
+задувать	2	VERB		source
+задымилась	2	VERB		source
+задымился	2	VERB		source
+задышал	2	VERB		source
+задышала	2	VERB		source
+заели	2	VERB		source
+заемными	2	ADJECTIVE	заемный	family
+заест	2	VERB		source
+заесть	2	VERB		source
+заешь	2	VERB		source
+зажевал	2	VERB		source
+зажженного	2	ADJECTIVE	зажженный	family
+зажженной	2	ADJECTIVE	зажженный	family
+зажженную	2	ADJECTIVE	зажженный	family
+зажженных	2	ADJECTIVE	зажженный	family
+зажмурился	2	VERB		source
+зажмуриться	2	VERB		source
+зажравшиеся	2	VERB		source
+зажравшихся	2	VERB		source
+зажрались	2	VERB		source
+зажрался	2	VERB		source
+зазвенит	2	VERB		source
+зазеваешься	2	VERB		source
+зазевался	2	VERB		source
+зазеленела	2	VERB		source
+зазнались	2	VERB		source
+заигралась	2	VERB		source
+заиграться	2	VERB		source
+заикнулась	2	VERB		source
+закаленная	2	VERB	закалить	family
+закаленное	2	VERB	закалить	family
+закапал	2	VERB		source
+закапала	2	VERB		source
+закапали	2	VERB		source
+закашлялась	2	VERB		source
+закашлялся	2	VERB		source
+закивал	2	VERB		source
+закидонов	2	NOUN,OTHER		source
+закидоны	2	NOUN,OTHER		source
+закинулся	2	VERB		source
+заколачивает	2	VERB		source
+заколачивать	2	VERB		source
+заколачивают	2	VERB		source
+закосить	2	VERB		source
+закрались	2	VERB		source
+закралось	2	VERB		source
+закреп	2	NOUN,OTHER		source
+закругляйся	2	VERB		source
+закружился	2	VERB		source
+закружиться	2	VERB		source
+закусон	2	NOUN,OTHER		source
+закусь	2	NOUN,OTHER		source
+закуталась	2	VERB		source
+закутаться	2	VERB		source
+заладила	2	VERB		source
+заладили	2	VERB		source
+заладится	2	VERB		source
+залазить	2	VERB		source
+залазь	2	VERB		source
+заледенел	2	VERB		source
+залейся	2	VERB		source
+заливисто	2	ADJECTIVE,OTHER		source
+залилась	2	VERB		source
+залился	2	VERB		source
+заломил	2	VERB		source
+заломили	2	VERB		source
+залысинами	2	NOUN,OTHER		source
+залысины	2	NOUN,OTHER		source
+залюбовалась	2	VERB		source
+залюбовался	2	VERB		source
+заляпана	2	VERB		source
+заляпанный	2	VERB		source
+заляпаны	2	VERB		source
+замазано	2	VERB		source
+замануха	2	NOUN,OTHER		source
+заматерел	2	VERB		source
+замахал	2	VERB		source
+замахали	2	VERB		source
+замахнется	2	VERB	замахнуться	family
+замаячил	2	VERB		source
+замаячила	2	VERB		source
+замел	2	VERB	заметь	rule
+замелькали	2	VERB		source
+замерзнем	2	VERB	замерзнуть	family
+замерзнете	2	VERB	замерзнуть	family
+замерзнув	2	VERB	замерзнуть	family
+замерзшему	2	VERB	замерзнуть	family
+замерзшими	2	VERB	замерзнуть	family
+замершей	2	VERB		source
+замершие	2	VERB		source
+замерших	2	VERB		source
+замечталась	2	VERB		source
+замечтался	2	VERB		source
+замешкались	2	VERB		source
+замкнет	2	VERB	замкнуть	family
+заморочками	2	NOUN,OTHER		source
+замоталась	2	VERB		source
+замотивировать	2	VERB		source
+замурлыкала	2	VERB		source
+замучаешься	2	VERB		source
+замучилась	2	VERB		source
+замучились	2	VERB		source
+замучился	2	VERB		source
+занесенное	2	ADJECTIVE	занесенный	family
+заныкал	2	VERB		source
+заору	2	VERB		source
+заорёт	2	VERB		source
+запаковали	2	VERB		source
+запаковать	2	VERB		source
+запалить	2	VERB		source
+запамятовала	2	VERB		source
+запамятовали	2	VERB		source
+запарил	2	VERB		source
+запарился	2	VERB		source
+запарка	2	NOUN,OTHER		source
+запарке	2	NOUN,OTHER		source
+запеклась	2	VERB		source
+запершило	2	VERB		source
+запестрели	2	VERB		source
+запеченного	2	ADJECTIVE	запеченный	family
+запеченное	2	ADJECTIVE	запеченный	family
+запеченную	2	ADJECTIVE	запеченный	family
+запеченным	2	ADJECTIVE	запеченный	family
+запихала	2	VERB		source
+запихали	2	VERB		source
+запихаю	2	VERB		source
+запищал	2	VERB		source
+запищала	2	VERB		source
+заплетающимся	2	VERB		source
+заплутал	2	VERB		source
+заплутали	2	VERB		source
+заполыхал	2	VERB		source
+запостили	2	VERB		source
+запотевшее	2	VERB		source
+запотели	2	VERB		source
+запрещенному	2	ADJECTIVE	запрещенный	family
+запропастилась	2	VERB		source
+запропастились	2	VERB		source
+запросился	2	VERB		source
+запрыгал	2	VERB		source
+запудрить	2	VERB		source
+запылала	2	VERB		source
+запылился	2	VERB		source
+запыхалась	2	VERB		source
+заработалась	2	VERB		source
+зараженное	2	VERB	заразить	family
+заране	2	OTHER		source
+зарвавшегося	2	VERB		source
+зарвавшийся	2	VERB		source
+зарвался	2	VERB		source
+зарделась	2	VERB		source
+зареветь	2	VERB		source
+зарекался	2	VERB		source
+зарекаться	2	VERB		source
+зареклась	2	VERB		source
+зарею	2	VERB		source
+заржала	2	VERB		source
+зарится	2	VERB		source
+зарыдать	2	VERB		source
+зарычал	2	VERB		source
+засверкает	2	VERB		source
+засверкал	2	VERB		source
+засверкала	2	VERB		source
+заселят	2	VERB		source
+засидеться	2	VERB		source
+заслушаешься	2	VERB		source
+заслушался	2	VERB		source
+заслушана	2	VERB		source
+засматриваться	2	VERB		source
+засматриваются	2	VERB		source
+засмотрелась	2	VERB		source
+засмущалась	2	VERB		source
+заснете	2	VERB	заснуть	family
+засобирался	2	VERB		source
+заспанная	2	VERB,ADJECTIVE		source
+заспанный	2	VERB,ADJECTIVE		source
+заспорили	2	VERB		source
+заставлено	2	VERB		source
+застегнута	2	VERB	застегнуть	family
+застегнутой	2	VERB	застегнуть	family
+застегнуты	2	VERB	застегнуть	family
+застежке	2	NOUN,OTHER	застежка	family
+застеснялась	2	VERB		source
+застит	2	VERB		source
+застонал	2	VERB		source
+застонала	2	VERB		source
+застоялся	2	VERB		source
+засуетились	2	VERB		source
+засуетился	2	VERB		source
+засучить	2	VERB		source
+засыпьте	2	VERB		source
+затаенной	2	ADJECTIVE		source
+заталкивать	2	VERB		source
+затарился	2	VERB		source
+затариться	2	VERB		source
+затаскают	2	VERB		source
+затекают	2	VERB		source
+затемненной	2	VERB	затемнить	family
+затеплилась	2	VERB		source
+затереть	2	VERB		source
+затесалась	2	VERB		source
+затесались	2	VERB		source
+затихнут	2	VERB		source
+затихнуть	2	VERB		source
+заткнем	2	VERB	заткнуть	family
+заткнешь	2	VERB	заткнуть	family
+затосковала	2	VERB		source
+затрахал	2	VERB		source
+затрахали	2	VERB		source
+затрепетало	2	VERB		source
+затрещали	2	VERB		source
+затряслась	2	VERB		source
+затрясло	2	VERB		source
+затрясся	2	VERB		source
+затусим	2	VERB		source
+затыкается	2	VERB		source
+зауважали	2	VERB		source
+заулыбалась	2	VERB		source
+заулыбались	2	VERB		source
+захапать	2	VERB		source
+захворала	2	VERB		source
+захихикал	2	VERB		source
+захихикала	2	VERB		source
+захламлять	2	VERB		source
+захлебываться	2	VERB		source
+захлестнут	2	VERB		source
+захлопали	2	VERB		source
+захлопнется	2	VERB		source
+захлопнулись	2	VERB		source
+захлопнуться	2	VERB		source
+заходится	2	VERB		source
+захомутать	2	VERB		source
+захохотал	2	VERB		source
+заценила	2	VERB		source
+заценили	2	VERB		source
+заценю	2	VERB		source
+зацепер	2	NOUN,OTHER		source
+зацеперов	2	NOUN,OTHER		source
+зачарована	2	VERB		source
+зачеркивать	2	VERB		source
+зачесались	2	VERB		source
+зачесалось	2	VERB		source
+зачетам	2	NOUN,OTHER	зачет	family
+зачитался	2	VERB		source
+зачтётся	2	VERB		source
+зашевелилась	2	VERB		source
+зашевелилось	2	VERB		source
+зашевелится	2	VERB		source
+зашибать	2	VERB		source
+зашипела	2	VERB		source
+зашкалил	2	VERB		source
+зашкалило	2	VERB		source
+зашнуровать	2	VERB		source
+зашумели	2	VERB		source
+защелку	2	NOUN,OTHER	защелка	family
+заяву	2	NOUN,OTHER		source
+звездолетов	2	NOUN,OTHER	звездолет	family
+звездолетом	2	NOUN,OTHER	звездолет	family
+звездолеты	2	NOUN,OTHER	звездолет	family
+звереет	2	VERB		source
+звереют	2	VERB		source
+зверствовать	2	VERB		source
+зверьем	2	ADJECTIVE		source
+звякну	2	VERB		source
+звякнул	2	VERB		source
+звякнуть	2	VERB		source
+звёздно	2	OTHER		source
+здоровенький	2	ADJECTIVE		source
+здоровится	2	VERB		source
+здоровская	2	ADJECTIVE		source
+здоровски	2	OTHER		source
+здоровские	2	ADJECTIVE		source
+здоровский	2	ADJECTIVE		source
+здрава	2	ADJECTIVE		source
+зевнула	2	VERB		source
+зевнуть	2	VERB		source
+зелененькие	2	ADJECTIVE	зелененький	family
+зернышек	2	NOUN,OTHER	зернышко	family
+злющая	2	ADJECTIVE		source
+злющий	2	ADJECTIVE		source
+знавала	2	VERB		source
+знавали	2	VERB		source
+знаково	2	ADJECTIVE		source
+значек	2	NOUN,OTHER	значка	family
+значимее	2	ADJECTIVE	значимый	family
+золотится	2	VERB		source
+зрите	2	VERB		source
+зришь	2	VERB		source
+зубастого	2	ADJECTIVE		source
+игнорит	2	VERB		source
+игнорить	2	VERB		source
+иголочка	2	NOUN,OTHER		source
+иголочкой	2	NOUN,OTHER		source
+идейки	2	NOUN,OTHER		source
+избаловала	2	VERB		source
+избаловать	2	VERB		source
+избивавших	2	VERB		source
+избившие	2	VERB		source
+извелись	2	VERB		source
+извернуться	2	VERB		source
+известково	2	ADJECTIVE		source
+извин	2	NOUN,OTHER		source
+изврат	2	NOUN,OTHER		source
+извращенном	2	ADJECTIVE	извращенный	family
+извращенную	2	ADJECTIVE	извращенный	family
+извращенными	2	ADJECTIVE	извращенный	family
+изгадил	2	VERB		source
+изгадили	2	VERB		source
+изгадить	2	VERB		source
+изголодались	2	VERB		source
+издаем	2	VERB	издать	family
+издохла	2	VERB		source
+излечима	2	ADJECTIVE		source
+излечимо	2	ADJECTIVE		source
+изловчиться	2	VERB		source
+измазал	2	VERB		source
+измазали	2	VERB		source
+измазался	2	VERB		source
+измазать	2	VERB		source
+измельченными	2	VERB	измельчить	family
+изменщик	2	NOUN,OTHER		source
+изменщица	2	NOUN,OTHER		source
+изможденной	2	ADJECTIVE	изможденный	family
+изможденные	2	ADJECTIVE	изможденный	family
+изможденным	2	ADJECTIVE	изможденный	family
+измучил	2	VERB		source
+измучила	2	VERB		source
+измучилась	2	VERB		source
+измучили	2	VERB		source
+измучился	2	VERB		source
+износился	2	VERB		source
+изнурен	2	ADJECTIVE	изнуренный	family
+изнуренные	2	ADJECTIVE	изнуренный	family
+изнывать	2	VERB		source
+изнывают	2	VERB		source
+изобличен	2	VERB	изобличить	family
+изощренного	2	ADJECTIVE	изощренный	family
+изощренное	2	ADJECTIVE	изощренный	family
+изощренную	2	ADJECTIVE	изощренный	family
+изрешетил	2	VERB		source
+изрисовали	2	VERB		source
+изувеченным	2	VERB		source
+изумилась	2	VERB		source
+изумился	2	VERB		source
+изумленной	2	VERB	изумить	family
+изумленные	2	VERB	изумить	family
+изумленный	2	VERB,ADJECTIVE		source
+изумленных	2	VERB	изумить	family
+изумлять	2	VERB		source
+изумляют	2	VERB		source
+изымаемых	2	VERB		source
+изыскиваются	2	VERB		source
+икнул	2	VERB		source
+икрах	2	NOUN,OTHER		source
+илимском	2	ADJECTIVE	илимский	family
+илюше	2	NOUN,OTHER	илюша	family
+илюшей	2	NOUN,OTHER	илюша	family
+илюшу	2	NOUN,OTHER	илюша	family
+имбецил	2	NOUN,OTHER		source
+имбецилов	2	NOUN,OTHER		source
+имбецилы	2	NOUN,OTHER		source
+импортерам	2	NOUN,OTHER	импортер	family
+инвентаризационная	2	ADJECTIVE		source
+инвестфорума	2	NOUN,OTHER		source
+инвестфоруме	2	NOUN,OTHER		source
+иностран	2	ADJECTIVE	иностранный	family
+интернетах	2	NOUN,OTHER		source
+информбезопасности	2	NOUN,OTHER		source
+информполитики	2	NOUN,OTHER		source
+иншалла	2	OTHER		source
+искореженного	2	ADJECTIVE	искореженный	family
+искореженные	2	ADJECTIVE	искореженный	family
+искривлен	2	VERB	искривить	family
+искривленным	2	VERB	искривить	family
+искрит	2	VERB		source
+искрометного	2	ADJECTIVE	искрометный	family
+искрометные	2	ADJECTIVE	искрометный	family
+искрометным	2	ADJECTIVE	искрометный	family
+искусал	2	VERB		source
+искусала	2	VERB		source
+искусали	2	VERB		source
+искушен	2	VERB	искусить	family
+искушенная	2	VERB	искусить	family
+искушенного	2	VERB	искусить	family
+искушенным	2	VERB	искусить	family
+испарина	2	NOUN,OTHER		source
+испеченный	2	VERB		source
+исписала	2	VERB		source
+исписали	2	VERB		source
+исписать	2	VERB		source
+испоганил	2	VERB		source
+испоганила	2	VERB		source
+исправимо	2	ADJECTIVE		source
+иссох	2	VERB		source
+истерзанное	2	VERB		source
+истосковались	2	VERB		source
+истощатся	2	VERB		source
+истощенной	2	VERB	истощить	family
+истощенным	2	VERB	истощить	family
+исхудала	2	VERB		source
+исцарапала	2	VERB		source
+исцелен	2	VERB	исцелить	family
+ихнем	2	ADJECTIVE,OTHER		source
+ихним	2	ADJECTIVE,OTHER		source
+ихними	2	ADJECTIVE,OTHER		source
+ихнюю	2	ADJECTIVE,OTHER		source
+ишачить	2	VERB		source
+кажды	2	ADJECTIVE	каждый	family
+кажут	2	VERB		source
+кайфануть	2	VERB		source
+калининградцев	2	NOUN,OTHER		source
+канает	2	VERB		source
+капвложений	2	NOUN,OTHER		source
+капиталоемких	2	ADJECTIVE	капиталоемкий	family
+капиталь	2	VERB		source
+капризуля	2	NOUN,OTHER		source
+картофан	2	NOUN,OTHER		source
+картоха	2	NOUN,OTHER		source
+картохи	2	NOUN,OTHER		source
+кастрюлька	2	NOUN,OTHER		source
+катастрофично	2	ADJECTIVE,OTHER		source
+катастрофичны	2	ADJECTIVE		source
+катнул	2	VERB		source
+качнула	2	VERB		source
+качнулись	2	VERB		source
+качнуло	2	VERB		source
+качнуть	2	VERB		source
+качнуться	2	VERB		source
+кашлянуть	2	VERB		source
+квартиросъемщик	2	NOUN,OTHER		source
+квасить	2	VERB		source
+кексиков	2	NOUN,OTHER		source
+кемеровчан	2	NOUN,OTHER		source
+кибератаках	2	NOUN,OTHER		source
+киберпреступления	2	NOUN,OTHER		source
+киноактером	2	NOUN,OTHER	киноактер	family
+кинопленка	2	NOUN,OTHER		source
+кинцо	2	NOUN,OTHER		source
+кипишуй	2	VERB		source
+кипятится	2	VERB		source
+кипятиться	2	VERB		source
+кипятишься	2	VERB		source
+кирзовых	2	ADJECTIVE		source
+кировчанам	2	NOUN,OTHER		source
+кировчанин	2	NOUN,OTHER		source
+киселем	2	NOUN,OTHER	кисель	family
+классники	2	NOUN,OTHER	классник	family
+классников	2	NOUN,OTHER	классник	family
+клевого	2	ADJECTIVE	клевый	family
+клевую	2	ADJECTIVE	клевый	family
+клевыми	2	ADJECTIVE	клевый	family
+клееная	2	ADJECTIVE	клееный	family
+клеилась	2	VERB		source
+клеились	2	VERB		source
+клеилось	2	VERB		source
+клекот	2	NOUN,OTHER		source
+клеятся	2	VERB		source
+клиентоориентированность	2	NOUN,OTHER		source
+кликуху	2	NOUN,OTHER		source
+клининговой	2	ADJECTIVE		source
+клининговых	2	ADJECTIVE		source
+ключично	2	ADJECTIVE		source
+книжонки	2	NOUN,OTHER		source
+кобелем	2	NOUN,OTHER	кобель	family
+коверкать	2	VERB		source
+коверкают	2	VERB		source
+колготы	2	NOUN,OTHER		source
+колдобинам	2	NOUN,OTHER		source
+колдобины	2	NOUN,OTHER		source
+коленкам	2	NOUN,OTHER		source
+колесиком	2	NOUN,OTHER	колесико	family
+коммуняк	2	NOUN,OTHER		source
+коммуняки	2	NOUN,OTHER		source
+комнатушка	2	NOUN,OTHER		source
+комнатушку	2	NOUN,OTHER		source
+комплексовал	2	VERB		source
+комплексовать	2	VERB		source
+компульсивным	2	ADJECTIVE		source
+кондачка	2	NOUN,OTHER		source
+консерв	2	NOUN,OTHER		source
+консерва	2	NOUN,OTHER		source
+конспектировать	2	VERB		source
+контролерам	2	NOUN,OTHER	контролер	family
+контролерами	2	NOUN,OTHER	контролер	family
+контуженные	2	VERB		source
+коньячком	2	NOUN,OTHER		source
+коньячок	2	NOUN,OTHER		source
+кооперационные	2	ADJECTIVE		source
+координационно	2	ADJECTIVE		source
+копилась	2	VERB		source
+копились	2	VERB		source
+копилось	2	VERB		source
+копченых	2	ADJECTIVE	копченый	family
+коробило	2	VERB		source
+коротенько	2	OTHER		source
+корридор	2	NOUN,OTHER		source
+корячиться	2	VERB		source
+косметичка	2	NOUN,OTHER		source
+косметичке	2	NOUN,OTHER		source
+косметички	2	NOUN,OTHER		source
+коснемся	2	VERB	коснуться	family
+костелах	2	NOUN,OTHER	костел	family
+котятки	2	NOUN,OTHER		source
+кофеек	2	NOUN,OTHER		source
+кофеёк	2	NOUN,OTHER		source
+кошелки	2	NOUN,OTHER	кошелка	family
+кошелку	2	NOUN,OTHER	кошелка	family
+краденные	2	VERB		source
+красивше	2	ADJECTIVE		source
+краснодарцам	2	NOUN,OTHER		source
+кредиткам	2	NOUN,OTHER		source
+кредитке	2	NOUN,OTHER		source
+кредитоваться	2	VERB		source
+кредиторскую	2	ADJECTIVE		source
+кредитуется	2	VERB		source
+кредитуются	2	VERB		source
+кремлевскому	2	ADJECTIVE	кремлевский	family
+крендельки	2	NOUN,OTHER		source
+крепенький	2	ADJECTIVE		source
+крестьянски	2	OTHER		source
+кривится	2	VERB		source
+кривовато	2	ADJECTIVE,OTHER		source
+кричаще	2	ADJECTIVE,OTHER		source
+кровит	2	VERB		source
+кровоподтек	2	NOUN,OTHER		source
+кровушка	2	NOUN,OTHER		source
+кровушку	2	NOUN,OTHER		source
+круженье	2	NOUN,OTHER		source
+крузейру	2	NOUN,OTHER	крузейро	rule
+крутанулся	2	VERB		source
+крутануть	2	VERB		source
+крутейшая	2	ADJECTIVE	крутейший	rule
+крутейшим	2	ADJECTIVE	крутейший	rule
+крутейших	2	ADJECTIVE	крутейший	rule
+крутота	2	NOUN,OTHER		source
+крутотень	2	NOUN,ADJECTIVE,OTHER		source
+крышевал	2	VERB		source
+крышевать	2	VERB		source
+крючочки	2	NOUN,OTHER		source
+крякнул	2	VERB		source
+кряхтеть	2	VERB		source
+кряхтят	2	VERB		source
+кубаны	2	NOUN,OTHER	кубан	family
+кулечек	2	NOUN,OTHER		source
+кулончик	2	NOUN,OTHER		source
+кумовья	2	NOUN,OTHER		source
+купится	2	VERB		source
+куплюсь	2	VERB		source
+куражиться	2	VERB		source
+курицами	2	NOUN,OTHER		source
+курнул	2	NOUN,VERB,OTHER		source
+курьеза	2	NOUN,OTHER	курьез	family
+курьезная	2	ADJECTIVE	курьезный	family
+курьезное	2	ADJECTIVE	курьезный	family
+курьезной	2	ADJECTIVE	курьезный	family
+курьезным	2	ADJECTIVE	курьезный	family
+кусачие	2	ADJECTIVE		source
+куснул	2	VERB		source
+кутеж	2	NOUN,OTHER		source
+кутузке	2	NOUN,OTHER		source
+кухонька	2	NOUN,OTHER		source
+кухоньке	2	NOUN,OTHER		source
+кыргызстанцев	2	NOUN,OTHER		source
+лагает	2	VERB		source
+лажает	2	VERB		source
+лажаю	2	VERB		source
+лажают	2	VERB		source
+ласкательно	2	ADJECTIVE,OTHER		source
+ласкательные	2	ADJECTIVE		source
+ластится	2	VERB		source
+латание	2	NOUN,VERB,OTHER		source
+лебедке	2	NOUN,OTHER	лебедка	family
+легкомыслен	2	ADJECTIVE		source
+легочными	2	ADJECTIVE	легочный	family
+ленно	2	ADJECTIVE		source
+ленско	2	ADJECTIVE		source
+лепешками	2	NOUN,OTHER	лепешко	family
+лепешке	2	NOUN,OTHER	лепешка	family
+лепешкой	2	NOUN,OTHER	лепешка	family
+лепится	2	VERB		source
+лепятся	2	VERB		source
+лесба	2	NOUN,OTHER		source
+летчицей	2	NOUN,OTHER	летчица	family
+летчицу	2	NOUN,OTHER	летчица	family
+лизаться	2	VERB		source
+липнуть	2	VERB		source
+липчане	2	NOUN,OTHER		source
+лишенному	2	VERB	лишить	family
+ломанулись	2	VERB		source
+ломанулся	2	VERB		source
+лососевая	2	ADJECTIVE	лососевый	family
+лососевой	2	ADJECTIVE	лососевый	family
+лоханулся	2	VERB		source
+лохушка	2	NOUN,OTHER		source
+лучится	2	VERB		source
+лыбится	2	VERB		source
+лыбиться	2	VERB		source
+лыбишься	2	VERB		source
+льнут	2	VERB		source
+любопытствующие	2	VERB		source
+люстрировать	2	VERB		source
+лютует	2	VERB		source
+лютуют	2	VERB		source
+маечка	2	NOUN,OTHER		source
+маечке	2	NOUN,OTHER		source
+маечки	2	NOUN,OTHER		source
+маечку	2	NOUN,OTHER		source
+мажоритарщиков	2	NOUN,OTHER		source
+майнкрафт	2	NOUN,OTHER		source
+макбук	2	NOUN,OTHER		source
+макнул	2	VERB		source
+макрорегионального	2	ADJECTIVE	макрорегиональный	rule
+макрофинансовой	2	ADJECTIVE		source
+максимку	2	NOUN,OTHER		source
+макутов	2	NOUN,OTHER	макут	family
+малазийским	2	ADJECTIVE	малазийский	family
+маловажно	2	ADJECTIVE,OTHER		source
+малознакомого	2	NOUN,ADJECTIVE,OTHER		source
+малознакомые	2	NOUN,ADJECTIVE,OTHER		source
+малознакомым	2	NOUN,ADJECTIVE,OTHER		source
+малознакомыми	2	NOUN,ADJECTIVE,OTHER		source
+малолюдно	2	ADJECTIVE,OTHER		source
+малооблачно	2	ADJECTIVE,OTHER		source
+мальчишески	2	OTHER		source
+мальчишество	2	NOUN,OTHER		source
+мальчишечка	2	NOUN,OTHER		source
+мамана	2	NOUN,OTHER	маман	rule
+мамашка	2	NOUN,OTHER		source
+мамиными	2	ADJECTIVE,OTHER		source
+мамулечка	2	NOUN,OTHER		source
+маньячка	2	NOUN,OTHER		source
+мармеладку	2	NOUN,OTHER		source
+мармеладок	2	NOUN,OTHER		source
+мародера	2	NOUN,OTHER	мародер	family
+мародерам	2	NOUN,OTHER	мародер	family
+маслица	2	NOUN,OTHER		source
+маслицем	2	NOUN,OTHER		source
+масляно	2	ADJECTIVE,OTHER		source
+матерком	2	NOUN,OTHER		source
+матерого	2	ADJECTIVE	матерой	rule
+матерым	2	ADJECTIVE	матерой	rule
+матерых	2	ADJECTIVE	матерой	rule
+матерьял	2	NOUN,OTHER		source
+матрешками	2	NOUN,OTHER	матрешка	family
+махнемся	2	VERB	махнуться	family
+медальки	2	NOUN,OTHER		source
+медальку	2	NOUN,OTHER		source
+медпрепаратов	2	NOUN,OTHER		source
+медпрепараты	2	NOUN,OTHER		source
+медсестричка	2	NOUN,OTHER		source
+медстраховка	2	NOUN,OTHER		source
+медстраховки	2	NOUN,OTHER		source
+медстраховку	2	NOUN,OTHER		source
+медцентре	2	NOUN,OTHER		source
+медяки	2	NOUN,OTHER		source
+межбанк	2	NOUN,OTHER		source
+межбанка	2	NOUN,OTHER		source
+межзвездную	2	ADJECTIVE	межзвездный	family
+межправкомиссии	2	NOUN,OTHER		source
+мелькнет	2	VERB	мелькнуть	family
+мельтешит	2	VERB		source
+мерзла	2	ADJECTIVE	мерзлый	family
+мерзлая	2	ADJECTIVE	мерзлый	family
+мертворожденных	2	ADJECTIVE	мертворожденный	family
+месхетинцы	2	NOUN,OTHER		source
+месяцок	2	NOUN,OTHER		source
+метают	2	VERB		source
+метелкой	2	NOUN,OTHER	метелка	family
+метлами	2	NOUN,OTHER	метла	family
+метнулась	2	VERB		source
+мефодиевского	2	ADJECTIVE	мефодиевской	family
+мечтается	2	VERB		source
+мечтанья	2	NOUN,OTHER		source
+мигнул	2	VERB		source
+микрозайма	2	NOUN,OTHER		source
+милосердствует	2	VERB		source
+мимолетна	2	ADJECTIVE	мимолетный	family
+минералкой	2	NOUN,OTHER		source
+минометном	2	ADJECTIVE	минометный	family
+минометному	2	ADJECTIVE	минометный	family
+минометными	2	ADJECTIVE	минометный	family
+минометчиков	2	NOUN,OTHER	минометчик	family
+минул	2	VERB		source
+минуть	2	VERB		source
+мисочки	2	NOUN,OTHER		source
+мисочку	2	NOUN,OTHER		source
+митек	2	NOUN,OTHER	митька	family
+младшенькая	2	ADJECTIVE		source
+младшенького	2	ADJECTIVE		source
+млеет	2	VERB		source
+млеют	2	VERB		source
+мненье	2	NOUN,OTHER		source
+модельки	2	NOUN,OTHER		source
+можется	2	VERB		source
+мозолил	2	VERB		source
+мозолит	2	VERB		source
+молодежке	2	NOUN,OTHER	молодежка	family
+молодежкой	2	NOUN,OTHER	молодежка	family
+молодит	2	VERB		source
+молодожен	2	NOUN,OTHER	молодожена	family
+молодоженами	2	NOUN,OTHER	молодожен	family
+молодчага	2	NOUN,OTHER		source
+молчаньи	2	NOUN,OTHER	молчанья	family
+моментик	2	NOUN,OTHER		source
+моргнет	2	VERB	моргнуть	family
+мордастый	2	ADJECTIVE		source
+мордатый	2	ADJECTIVE		source
+моросящим	2	VERB		source
+морщась	2	VERB		source
+морщит	2	VERB		source
+морщить	2	VERB		source
+морщиться	2	VERB		source
+мотнул	2	VERB		source
+мотосезона	2	NOUN,OTHER		source
+мочей	2	NOUN,OTHER		source
+мудачье	2	NOUN,OTHER		source
+мудреные	2	ADJECTIVE	мудреный	family
+мудреный	2	ADJECTIVE		source
+мудрствуя	2	VERB		source
+мужайся	2	VERB		source
+мужицки	2	OTHER		source
+мужчинка	2	NOUN,OTHER		source
+муравьем	2	NOUN,OTHER	муравье	family
+мурманчане	2	NOUN,OTHER		source
+мусорник	2	NOUN,OTHER		source
+мутится	2	VERB		source
+мухлевать	2	VERB		source
+мучаем	2	VERB		source
+мучала	2	VERB		source
+мчать	2	VERB		source
+мыкаться	2	VERB		source
+мьюзикл	2	NOUN,OTHER		source
+мямлил	2	VERB		source
+мямлит	2	VERB		source
+набегался	2	VERB		source
+набедокурил	2	VERB		source
+набежал	2	VERB		source
+набиваться	2	VERB		source
+набиваются	2	VERB		source
+наболтал	2	VERB		source
+набрела	2	VERB		source
+набухли	2	VERB		source
+наважденье	2	NOUN,OTHER		source
+навалено	2	VERB		source
+навалены	2	VERB		source
+навалили	2	VERB		source
+навалило	2	VERB		source
+навалить	2	VERB		source
+навернулась	2	VERB		source
+навернулся	2	VERB		source
+навешал	2	VERB		source
+навешали	2	VERB		source
+навидался	2	VERB		source
+нависло	2	VERB		source
+нависнет	2	VERB		source
+наворовал	2	VERB		source
+наворованное	2	VERB		source
+наворотами	2	NOUN,OTHER		source
+наворотили	2	VERB		source
+наворотить	2	VERB		source
+навороты	2	NOUN,OTHER		source
+навострил	2	VERB		source
+навострила	2	VERB		source
+наглеть	2	VERB		source
+наглеют	2	VERB		source
+наглотался	2	VERB		source
+наглотаться	2	VERB		source
+наговорились	2	VERB		source
+наговориться	2	VERB		source
+наготовили	2	VERB		source
+нагрешил	2	VERB		source
+нагулялся	2	VERB		source
+надирать	2	VERB		source
+надломилось	2	VERB		source
+надломился	2	VERB		source
+надобны	2	ADJECTIVE		source
+надоеда	2	NOUN,OTHER		source
+надорвалась	2	VERB		source
+надорвался	2	VERB		source
+надорваться	2	VERB		source
+надоть	2	ADJECTIVE		source
+надоумила	2	VERB		source
+надраться	2	VERB		source
+надрывать	2	VERB		source
+надумает	2	VERB		source
+надумаю	2	VERB		source
+надумают	2	VERB		source
+надурить	2	VERB		source
+надушился	2	VERB		source
+надцать	2	OTHER		source
+надыбал	2	VERB		source
+надыбать	2	VERB		source
+надысь	2	OTHER		source
+наемная	2	ADJECTIVE	наемный	family
+наемниках	2	NOUN,OTHER	наемник	family
+наемнику	2	NOUN,OTHER	наемник	family
+наемному	2	ADJECTIVE	наемный	family
+нажаловалась	2	VERB		source
+нажаловались	2	VERB		source
+нажаловался	2	VERB		source
+нажаловаться	2	VERB		source
+нажираться	2	VERB		source
+наигралась	2	VERB		source
+наигранная	2	VERB,ADJECTIVE		source
+наигранные	2	VERB,ADJECTIVE		source
+наигранным	2	VERB,ADJECTIVE		source
+наиграно	2	VERB		source
+наиграться	2	VERB		source
+накакал	2	VERB		source
+накаленной	2	VERB	накалить	family
+накапать	2	VERB		source
+накаркал	2	VERB		source
+накатала	2	VERB		source
+накатали	2	VERB		source
+накатать	2	VERB		source
+накатил	2	VERB		source
+накатили	2	VERB		source
+накатим	2	VERB		source
+накатит	2	VERB		source
+накатить	2	VERB		source
+накачаться	2	VERB		source
+накидал	2	VERB		source
+накидали	2	VERB		source
+накидать	2	VERB		source
+накостылять	2	VERB		source
+накося	2	OTHER		source
+накосячила	2	VERB		source
+накосячили	2	VERB		source
+накосячить	2	VERB		source
+накурилась	2	VERB		source
+накурились	2	VERB		source
+наладился	2	VERB		source
+наладятся	2	VERB		source
+налезает	2	VERB		source
+налезет	2	VERB		source
+налечь	2	VERB		source
+нализался	2	VERB		source
+налились	2	VERB		source
+наличка	2	NOUN,OTHER		source
+наловчились	2	VERB		source
+наловчился	2	VERB		source
+налогооблагаемая	2	ADJECTIVE	налогооблагаемый	rule
+наломала	2	VERB		source
+намазалась	2	VERB		source
+намазаться	2	VERB		source
+намаялся	2	VERB		source
+намекам	2	NOUN,OTHER	намека	family
+намеках	2	NOUN,OTHER	намека	family
+намеке	2	NOUN,OTHER	намека	family
+намекнет	2	VERB	намекнуть	family
+намешал	2	VERB		source
+намучилась	2	VERB		source
+намучился	2	VERB		source
+намылил	2	VERB		source
+намылилась	2	VERB		source
+намылился	2	VERB		source
+намылить	2	VERB		source
+нанюхался	2	VERB		source
+наобещал	2	VERB		source
+наобещали	2	VERB		source
+написалось	2	VERB		source
+напихал	2	VERB		source
+напихали	2	VERB		source
+напихать	2	VERB		source
+напишется	2	VERB		source
+наплывает	2	VERB		source
+наподдать	2	VERB		source
+напоим	2	VERB		source
+напоминалка	2	NOUN,OTHER		source
+напоят	2	VERB		source
+напридумывал	2	VERB		source
+напророчил	2	VERB		source
+напугались	2	VERB		source
+напутать	2	VERB		source
+напутственные	2	ADJECTIVE	напутственный	rule
+напяливать	2	VERB		source
+напялили	2	VERB		source
+наработано	2	VERB		source
+нарезаю	2	VERB		source
+нарисовалось	2	VERB		source
+нарисуется	2	VERB		source
+наркогруппировки	2	NOUN,OTHER		source
+наркоманский	2	NOUN,ADJECTIVE,OTHER		source
+наркоша	2	NOUN,OTHER		source
+наркоши	2	NOUN,OTHER		source
+нарожала	2	VERB		source
+нарываетесь	2	VERB		source
+нарывайся	2	VERB		source
+нарывался	2	VERB		source
+нарываюсь	2	VERB		source
+нарываются	2	VERB		source
+насиженного	2	VERB		source
+наслажденьем	2	NOUN,OTHER		source
+наслажденья	2	NOUN,OTHER		source
+наследил	2	VERB		source
+наследили	2	VERB		source
+наследить	2	VERB		source
+наслушаешься	2	VERB		source
+наслушаться	2	VERB		source
+наслышке	2	NOUN,OTHER		source
+наснимал	2	VERB		source
+наснимали	2	VERB		source
+насочинял	2	VERB		source
+нассали	2	VERB		source
+нассать	2	VERB		source
+нассу	2	VERB		source
+настаиваться	2	VERB		source
+настают	2	VERB		source
+настоль	2	OTHER		source
+настрадалась	2	VERB		source
+настрадались	2	VERB		source
+настрадался	2	VERB		source
+настрелял	2	VERB		source
+настроенье	2	NOUN,OTHER		source
+настрочил	2	VERB		source
+насыпьте	2	VERB		source
+натаскивали	2	VERB		source
+натаскивать	2	VERB		source
+натертого	2	ADJECTIVE	натертый	family
+натертой	2	ADJECTIVE	натертый	family
+натертую	2	ADJECTIVE	натертый	family
+наткнешься	2	VERB	наткнуться	family
+натовцев	2	NOUN,OTHER		source
+натовцы	2	NOUN,OTHER		source
+натуги	2	NOUN,OTHER		source
+нафаршировать	2	VERB		source
+нахамил	2	VERB		source
+нахлынет	2	VERB		source
+нахлынувшие	2	VERB		source
+нахлынут	2	VERB		source
+нахмурившись	2	VERB		source
+нахмурилась	2	VERB		source
+нахрапом	2	NOUN,OTHER		source
+нацвалюты	2	NOUN,OTHER		source
+начинен	2	VERB		source
+начиненная	2	VERB		source
+начиненную	2	VERB		source
+начиненные	2	VERB		source
+начиталась	2	VERB		source
+начитались	2	VERB		source
+начихать	2	VERB		source
+начудил	2	VERB		source
+нашептывать	2	VERB		source
+неадекват	2	NOUN,OTHER		source
+небезразличные	2	ADJECTIVE		source
+небезразличных	2	ADJECTIVE		source
+неблагонадежные	2	ADJECTIVE	неблагонадежный	family
+неблагонадежным	2	ADJECTIVE	неблагонадежный	family
+небоскребах	2	NOUN,OTHER	небоскреба	family
+неброско	2	ADJECTIVE,OTHER		source
+небыстро	2	OTHER		source
+невежливые	2	ADJECTIVE		source
+невеликие	2	ADJECTIVE		source
+невеликий	2	ADJECTIVE		source
+невесел	2	ADJECTIVE		source
+невеселое	2	ADJECTIVE	невеселый	family
+невеселый	2	ADJECTIVE		source
+невеселых	2	ADJECTIVE	невеселый	family
+невестушка	2	NOUN,OTHER		source
+невидно	2	ADJECTIVE		source
+неволить	2	VERB		source
+невооруженному	2	ADJECTIVE	невооруженный	family
+невысказанной	2	ADJECTIVE	невысказанный	rule
+невысказанные	2	ADJECTIVE	невысказанный	rule
+невысказанных	2	ADJECTIVE	невысказанный	rule
+невыспавшийся	2	ADJECTIVE		source
+негигиенично	2	ADJECTIVE,OTHER		source
+негодница	2	NOUN,OTHER		source
+негодяйка	2	NOUN,OTHER		source
+недалекая	2	ADJECTIVE	недалекий	family
+недалеким	2	ADJECTIVE	недалекий	family
+недалекими	2	ADJECTIVE	недалекий	family
+недалече	2	OTHER		source
+недешевая	2	ADJECTIVE	недешевый	family
+недешевое	2	ADJECTIVE	недешевый	family
+недешевые	2	ADJECTIVE	недешевый	family
+недогадливый	2	ADJECTIVE		source
+недоглядел	2	VERB		source
+недоговаривают	2	VERB		source
+недодали	2	VERB		source
+недоноска	2	NOUN,OTHER		source
+недопитый	2	VERB,ADJECTIVE		source
+недоплатили	2	VERB		source
+недоплачивают	2	VERB		source
+недополучает	2	VERB		source
+недопонимаю	2	VERB		source
+недопоняли	2	VERB		source
+недоработал	2	VERB		source
+недосказанного	2	VERB		source
+недосмотрел	2	VERB		source
+недосчитался	2	VERB		source
+недотепы	2	NOUN,OTHER	недотепа	family
+недочетами	2	NOUN,OTHER	недочет	family
+недочетах	2	NOUN,OTHER	недочет	family
+недурен	2	ADJECTIVE		source
+недурственно	2	ADJECTIVE,OTHER		source
+нежирная	2	ADJECTIVE		source
+нежирные	2	ADJECTIVE		source
+нежирным	2	ADJECTIVE		source
+незаживающая	2	ADJECTIVE	незаживающий	rule
+незалежность	2	NOUN,OTHER		source
+незащищенное	2	ADJECTIVE	незащищенный	family
+незащищенную	2	ADJECTIVE	незащищенный	family
+нездоровилось	2	VERB		source
+неискушенного	2	ADJECTIVE	неискушенный	family
+неискушенных	2	ADJECTIVE	неискушенный	family
+неисполненные	2	ADJECTIVE		source
+нейрохирургу	2	NOUN,OTHER		source
+некоторы	2	ADJECTIVE	некоторый	family
+неладен	2	ADJECTIVE		source
+неладна	2	ADJECTIVE		source
+неласково	2	ADJECTIVE,OTHER		source
+нелегкими	2	ADJECTIVE	нелегкий	family
+нелегкого	2	ADJECTIVE	нелегкий	family
+неликвид	2	NOUN,OTHER		source
+немигающим	2	ADJECTIVE	немигающий	rule
+ненадежное	2	ADJECTIVE	ненадежный	family
+необозримым	2	ADJECTIVE		source
+необход	2	NOUN,OTHER		source
+неоплата	2	NOUN,OTHER		source
+неосновательное	2	ADJECTIVE		source
+неосязаемое	2	ADJECTIVE		source
+неотесанного	2	ADJECTIVE	неотесанный	family
+неотесанные	2	ADJECTIVE	неотесанный	family
+неотесанных	2	ADJECTIVE	неотесанный	family
+неотразимость	2	NOUN,OTHER		source
+неоценимо	2	ADJECTIVE,OTHER		source
+неоценимы	2	ADJECTIVE		source
+непатриотично	2	ADJECTIVE,OTHER		source
+непередаваемая	2	ADJECTIVE	непередаваемый	rule
+неповинные	2	ADJECTIVE	неповинный	rule
+неподтвержденная	2	ADJECTIVE	неподтвержденный	family
+неподъемной	2	ADJECTIVE	неподъемный	family
+неподъемные	2	ADJECTIVE	неподъемный	family
+неподъемный	2	ADJECTIVE		source
+неположенное	2	VERB		source
+неполученные	2	ADJECTIVE	неполученный	rule
+непонимающе	2	OTHER		source
+непонимающим	2	ADJECTIVE	непонимающий	rule
+непонятках	2	NOUN,OTHER		source
+непонятливый	2	ADJECTIVE		source
+непонятливых	2	ADJECTIVE		source
+непосвященным	2	VERB	непосвященный	family
+непотребное	2	ADJECTIVE		source
+непотребные	2	ADJECTIVE		source
+непотребных	2	ADJECTIVE		source
+непревзойденных	2	ADJECTIVE	непревзойденный	family
+неприкосновенен	2	ADJECTIVE		source
+непринципиально	2	ADJECTIVE		source
+непробиваемая	2	ADJECTIVE	непробиваемый	rule
+непробиваемую	2	ADJECTIVE	непробиваемый	rule
+непробиваемые	2	ADJECTIVE	непробиваемый	rule
+непроглядная	2	ADJECTIVE		source
+непродовольственными	2	ADJECTIVE		source
+непролазная	2	ADJECTIVE		source
+непутевая	2	ADJECTIVE	непутевый	family
+непутевого	2	ADJECTIVE	непутевый	family
+непутевой	2	ADJECTIVE	непутевый	family
+непутевые	2	ADJECTIVE	непутевый	family
+непутевый	2	ADJECTIVE		source
+непутевых	2	ADJECTIVE	непутевый	family
+непыльная	2	ADJECTIVE		source
+неразгаданная	2	ADJECTIVE	неразгаданный	rule
+неразрешенной	2	ADJECTIVE	неразрешенный	family
+неразрешенные	2	ADJECTIVE	неразрешенный	family
+неразрешенным	2	ADJECTIVE	неразрешенный	family
+неразрешенными	2	ADJECTIVE	неразрешенный	family
+неразрешенных	2	ADJECTIVE	неразрешенный	family
+нерастраченной	2	ADJECTIVE	нерастраченный	rule
+нерешаемых	2	ADJECTIVE		source
+нерешенная	2	ADJECTIVE	нерешенный	family
+нерешенный	2	ADJECTIVE		source
+несбыточное	2	ADJECTIVE		source
+несбыточном	2	ADJECTIVE		source
+несбыточным	2	ADJECTIVE		source
+несвежая	2	ADJECTIVE		source
+несвежей	2	ADJECTIVE		source
+несвежим	2	ADJECTIVE		source
+несвежих	2	ADJECTIVE		source
+несерьезного	2	ADJECTIVE	несерьезный	family
+несерьезной	2	ADJECTIVE	несерьезный	family
+несерьезными	2	ADJECTIVE	несерьезный	family
+несерьезных	2	ADJECTIVE	несерьезный	family
+неслабая	2	ADJECTIVE		source
+неслабые	2	ADJECTIVE		source
+несмываемым	2	ADJECTIVE	несмываемый	rule
+несовременно	2	OTHER		source
+несолоно	2	OTHER		source
+несопоставимые	2	ADJECTIVE		source
+несочетаемое	2	ADJECTIVE	несочетаемый	rule
+несущаяся	2	VERB		source
+несущейся	2	VERB		source
+несущиеся	2	VERB		source
+несчастьи	2	NOUN,OTHER	несчастья	family
+нетактично	2	ADJECTIVE,OTHER		source
+нетерпеньем	2	NOUN,OTHER		source
+нетути	2	OTHER		source
+неубитого	2	ADJECTIVE	неубитый	rule
+неуверенна	2	ADJECTIVE		source
+неуверенны	2	ADJECTIVE		source
+неудовлетворен	2	ADJECTIVE	неудовлетворенный	family
+неудовлетворенная	2	ADJECTIVE	неудовлетворенный	family
+неудовлетворенного	2	ADJECTIVE	неудовлетворенный	family
+неудовлетворенные	2	ADJECTIVE	неудовлетворенный	family
+неудовлетворенными	2	ADJECTIVE	неудовлетворенный	family
+неудовлетворенных	2	ADJECTIVE	неудовлетворенный	family
+неуемная	2	ADJECTIVE	неуемный	family
+неуемное	2	ADJECTIVE	неуемный	family
+неуемный	2	ADJECTIVE		source
+неузнаваемой	2	ADJECTIVE		source
+неукоснительном	2	ADJECTIVE		source
+неуправляема	2	ADJECTIVE		source
+неухоженные	2	ADJECTIVE	неухоженный	rule
+неучтенного	2	ADJECTIVE	неучтенный	family
+неучтенное	2	ADJECTIVE	неучтенный	family
+нехватило	2	VERB		source
+нехилая	2	ADJECTIVE		source
+нехилые	2	ADJECTIVE		source
+нечетными	2	ADJECTIVE	нечетный	family
+неэстетично	2	OTHER		source
+низенько	2	OTHER		source
+никчемного	2	ADJECTIVE	никчемный	family
+никчемными	2	ADJECTIVE	никчемный	family
+нищает	2	VERB		source
+нобелевку	2	NOUN,OTHER		source
+новичек	2	NOUN,OTHER	новичка	family
+новоиспеченному	2	ADJECTIVE	новоиспеченный	family
+новоиспеченным	2	ADJECTIVE	новоиспеченный	family
+новоиспеченных	2	ADJECTIVE	новоиспеченный	family
+новостройкам	2	NOUN,OTHER		source
+ноженьки	2	NOUN,OTHER		source
+норковая	2	ADJECTIVE		source
+норковой	2	ADJECTIVE		source
+норковые	2	ADJECTIVE		source
+норковых	2	ADJECTIVE		source
+норовил	2	VERB		source
+норовили	2	VERB		source
+норовишь	2	VERB		source
+норовя	2	VERB		source
+носильные	2	ADJECTIVE		source
+ночевке	2	NOUN,OTHER	ночевка	family
+ночнушка	2	NOUN,OTHER		source
+нравит	2	VERB		source
+нудит	2	VERB		source
+нудить	2	VERB		source
+нутые	2	VERB	нуть	family
+нутый	2	VERB	нуть	family
+нырнет	2	VERB	нырнуть	family
+нюхнул	2	VERB		source
+нюхнуть	2	VERB		source
+нямка	2	NOUN,OTHER		source
+обалденной	2	ADJECTIVE		source
+обаять	2	VERB		source
+обвиненная	2	VERB	обвинить	family
+обвиненной	2	VERB	обвинить	family
+обвисла	2	VERB		source
+обвисли	2	VERB		source
+обвисшие	2	VERB		source
+обгадился	2	VERB		source
+обговаривается	2	VERB		source
+обдало	2	VERB		source
+обделать	2	VERB		source
+обделенные	2	VERB	обделить	family
+обделенный	2	VERB	обделить	family
+обделенными	2	VERB	обделить	family
+обделенных	2	VERB	обделить	family
+обделил	2	VERB		source
+обдираловка	2	NOUN,OTHER		source
+обдолбался	2	VERB		source
+обедненным	2	VERB	обеднить	family
+обернешься	2	VERB	обернуться	family
+обернута	2	VERB	обернуть	family
+обернутые	2	VERB	обернуть	family
+обернутый	2	VERB	обернуть	family
+оберткой	2	NOUN,OTHER	обертка	family
+оберток	2	NOUN,OTHER	обертка	family
+обескураживающе	2	OTHER		source
+обеспокоилась	2	VERB		source
+обессилела	2	VERB		source
+обещанье	2	NOUN,OTHER		source
+обещанья	2	NOUN,OTHER		source
+обжигался	2	VERB		source
+обжог	2	NOUN,OTHER		source
+обзавидуются	2	VERB		source
+обзывается	2	VERB		source
+обидчив	2	ADJECTIVE		source
+обидчивая	2	ADJECTIVE		source
+обидчивы	2	ADJECTIVE		source
+обидчивые	2	ADJECTIVE		source
+обидчивым	2	ADJECTIVE		source
+обкакался	2	VERB		source
+обклеили	2	VERB		source
+обклеить	2	VERB		source
+обкуренная	2	VERB	обкуренный	rule
+обкуренные	2	VERB	обкуренный	rule
+обкурилась	2	VERB		source
+обкурились	2	VERB		source
+облазил	2	VERB		source
+облазили	2	VERB		source
+обламывает	2	VERB		source
+облаченная	2	VERB	облачить	family
+облаченных	2	VERB	облачить	family
+облегченье	2	NOUN,OTHER		source
+обледеневшей	2	VERB		source
+обледенели	2	VERB		source
+облезла	2	VERB		source
+обленились	2	VERB		source
+обленился	2	VERB		source
+облеченных	2	ADJECTIVE	облеченный	family
+облизнул	2	VERB		source
+облизнулся	2	VERB		source
+облитая	2	VERB		source
+облитые	2	VERB		source
+обличьи	2	ADJECTIVE	обличий	family
+обломался	2	VERB		source
+обломаны	2	VERB		source
+облправительства	2	NOUN,OTHER		source
+облупленного	2	VERB,ADJECTIVE		source
+обматерил	2	VERB		source
+обмозговать	2	VERB		source
+обмолвиться	2	VERB		source
+обмочился	2	VERB		source
+обмяк	2	VERB		source
+обнаглела	2	VERB		source
+обнадеживающее	2	VERB	обнадеживать	family
+обнадеживающим	2	VERB	обнадеживать	family
+обнадеживающими	2	VERB	обнадеживать	family
+обнадеживающих	2	VERB	обнадеживать	family
+обнадежить	2	VERB		source
+обнажен	2	VERB	обнажить	family
+обнимания	2	NOUN,OTHER		source
+обнимашками	2	NOUN,OTHER		source
+обнищали	2	VERB		source
+обновка	2	NOUN,OTHER		source
+обновкой	2	NOUN,OTHER		source
+обновок	2	NOUN,OTHER		source
+обогащенное	2	ADJECTIVE	обогащенный	family
+обожженная	2	ADJECTIVE	обожженный	family
+обожрался	2	VERB		source
+обозленные	2	ADJECTIVE	обозленный	family
+обозлились	2	VERB		source
+обозналась	2	VERB		source
+обомлела	2	VERB		source
+обомлели	2	VERB		source
+оборзели	2	VERB		source
+обормот	2	NOUN,OTHER		source
+обоснуется	2	VERB		source
+обоссали	2	VERB		source
+обостренной	2	VERB	обострить	family
+обостренные	2	VERB	обострить	family
+обратку	2	NOUN,OTHER		source
+обремененного	2	VERB	обременить	family
+обретенного	2	ADJECTIVE	обретенный	family
+обретенную	2	ADJECTIVE	обретенный	family
+обретшие	2	VERB		source
+обреченное	2	ADJECTIVE	обреченный	family
+обреченную	2	ADJECTIVE	обреченный	family
+обреченными	2	ADJECTIVE	обреченный	family
+обскакал	2	VERB		source
+обсохло	2	VERB		source
+обуревают	2	VERB		source
+обходимо	2	VERB		source
+обшарила	2	VERB		source
+обшарили	2	VERB		source
+объедался	2	VERB		source
+объеденье	2	NOUN,OTHER		source
+объятье	2	NOUN,OTHER		source
+обязаловка	2	NOUN,OTHER		source
+обязуют	2	VERB		source
+овеяны	2	VERB		source
+оглушен	2	VERB	оглушить	family
+оглядывает	2	VERB		source
+оглядывая	2	VERB		source
+огнеметом	2	NOUN,OTHER	огнемет	family
+оголенным	2	VERB	оголить	family
+оголенными	2	VERB	оголить	family
+оголодавшие	2	ADJECTIVE	оголодавший	rule
+оголтело	2	VERB,ADJECTIVE,OTHER		source
+огородик	2	NOUN,OTHER		source
+огорошила	2	VERB		source
+огорошить	2	VERB		source
+огорченный	2	VERB,ADJECTIVE		source
+огорчится	2	VERB		source
+огорчиться	2	VERB		source
+огрел	2	VERB		source
+огрели	2	VERB		source
+огрести	2	VERB		source
+огреть	2	VERB		source
+огроменный	2	ADJECTIVE		source
+огрызнулась	2	VERB		source
+огрызнулся	2	VERB		source
+огрызнуться	2	VERB		source
+огульного	2	ADJECTIVE		source
+одежек	2	NOUN,OTHER	одежка	family
+одергивать	2	VERB		source
+одернуть	2	VERB		source
+одичала	2	VERB		source
+одичать	2	VERB		source
+однорукие	2	ADJECTIVE		source
+одноруких	2	ADJECTIVE		source
+однушка	2	NOUN,OTHER		source
+однушке	2	NOUN,OTHER		source
+одобрямс	2	NOUN,OTHER		source
+одурел	2	VERB		source
+одурели	2	VERB		source
+одурения	2	NOUN,OTHER		source
+одуреть	2	VERB		source
+одухотворенным	2	VERB	одухотворить	family
+одёжке	2	NOUN,OTHER		source
+ожесточает	2	VERB		source
+оживленному	2	VERB	оживить	family
+озадачилась	2	VERB		source
+озадачился	2	VERB		source
+озадачиться	2	VERB		source
+озарилась	2	VERB		source
+озарилось	2	VERB		source
+озарится	2	VERB		source
+озверела	2	VERB		source
+оздоравливает	2	VERB		source
+озелененных	2	VERB	озеленить	family
+озирается	2	VERB		source
+озирался	2	VERB		source
+озираться	2	VERB		source
+озолотить	2	VERB		source
+озолотиться	2	VERB		source
+окатил	2	VERB		source
+окатила	2	VERB		source
+окатили	2	VERB		source
+окатило	2	VERB		source
+окатить	2	VERB		source
+океюшки	2	OTHER		source
+окидывает	2	VERB		source
+оклемается	2	VERB		source
+оклематься	2	VERB		source
+околачивался	2	VERB		source
+околачиваться	2	VERB		source
+околел	2	VERB		source
+околела	2	VERB		source
+окорочков	2	NOUN,OTHER		source
+окорочок	2	NOUN,OTHER		source
+окоченел	2	VERB		source
+окоченели	2	VERB		source
+окрасится	2	VERB		source
+округлившийся	2	VERB		source
+округлились	2	VERB		source
+окрутить	2	VERB		source
+окрылен	2	VERB	окрылить	family
+окрыленная	2	VERB	окрылить	family
+окрыленные	2	VERB	окрылить	family
+окрыляют	2	VERB		source
+окстись	2	VERB		source
+окунемся	2	VERB	окунуться	family
+окунется	2	VERB	окунуться	family
+оладушек	2	NOUN,OTHER		source
+онемело	2	VERB,OTHER		source
+онкобольные	2	ADJECTIVE		source
+онкозаболеваниями	2	NOUN,OTHER		source
+опадут	2	VERB		source
+опасливо	2	ADJECTIVE,OTHER		source
+опачки	2	OTHER		source
+операционист	2	NOUN,OTHER		source
+операциониста	2	NOUN,OTHER		source
+операционка	2	NOUN,OTHER		source
+операционку	2	NOUN,OTHER		source
+опечатанные	2	VERB		source
+опешила	2	VERB		source
+опешили	2	VERB		source
+описалась	2	VERB		source
+описаюсь	2	VERB		source
+оплошать	2	VERB		source
+опля	2	OTHER		source
+опознается	2	VERB		source
+опошлить	2	VERB		source
+оппозиционерка	2	NOUN,OTHER		source
+оппой	2	NOUN,OTHER	оппа	family
+опупенно	2	ADJECTIVE		source
+опустошенными	2	VERB	опустошить	family
+опционные	2	ADJECTIVE	опционный	rule
+опьянен	2	VERB	опьянить	family
+опьяненные	2	VERB	опьянить	family
+опьяненный	2	VERB	опьянить	family
+ординаторскую	2	NOUN,ADJECTIVE,OTHER		source
+ориентационная	2	ADJECTIVE	ориентационный	family
+орущего	2	VERB		source
+орущей	2	VERB		source
+орущим	2	VERB		source
+орущими	2	VERB		source
+осадочек	2	NOUN,OTHER		source
+осведомленного	2	VERB		source
+осведомленным	2	VERB		source
+осведомленными	2	VERB		source
+освобожденному	2	ADJECTIVE	освобожденный	family
+оскверненный	2	VERB	осквернить	family
+оскорбленного	2	VERB	оскорбить	family
+оскорбленную	2	VERB	оскорбить	family
+оскорбленными	2	VERB	оскорбить	family
+оскудеет	2	VERB		source
+ослепленные	2	VERB	ослепить	family
+ослышалась	2	VERB		source
+ослышались	2	VERB		source
+основанья	2	NOUN,OTHER		source
+особен	2	ADJECTIVE		source
+осталь	2	VERB		source
+остерегись	2	VERB		source
+осточертел	2	VERB		source
+осточертела	2	VERB		source
+острастки	2	NOUN,OTHER		source
+острей	2	VERB	острий	family
+остренькие	2	ADJECTIVE		source
+осунулся	2	VERB		source
+отваливает	2	VERB		source
+отвалила	2	VERB		source
+отвалят	2	VERB		source
+отведенным	2	VERB	отвесть	family
+отвернешься	2	VERB	отвернуться	family
+отверток	2	NOUN,OTHER	отвертка	family
+ответку	2	NOUN,OTHER		source
+ответчица	2	NOUN,OTHER		source
+ответчицы	2	NOUN,OTHER		source
+отвешивает	2	VERB		source
+отвисли	2	VERB		source
+отвисшей	2	VERB		source
+отвлечен	2	ADJECTIVE	отвлеченный	family
+отвлеченная	2	ADJECTIVE	отвлеченный	family
+отвлеченным	2	ADJECTIVE	отвлеченный	family
+отворилась	2	VERB		source
+отвянь	2	VERB		source
+отгремел	2	VERB		source
+отгремела	2	VERB		source
+отгрохал	2	VERB		source
+отгрохали	2	VERB		source
+отгулять	2	VERB		source
+отдаешься	2	VERB	отдаться	family
+отдыхается	2	VERB		source
+отеками	2	NOUN,OTHER	отека	family
+отеках	2	NOUN,OTHER	отека	family
+отекают	2	VERB		source
+отеке	2	NOUN,OTHER	отека	family
+отекли	2	VERB		source
+отеку	2	VERB		source
+отжечь	2	VERB		source
+отжил	2	VERB		source
+отжила	2	VERB		source
+отжили	2	VERB		source
+отжёг	2	VERB		source
+отзвонился	2	VERB		source
+откашливается	2	VERB		source
+откашляться	2	VERB		source
+откель	2	OTHER		source
+отклеился	2	VERB		source
+отключенный	2	VERB	отключить	family
+отключенными	2	VERB	отключить	family
+отключки	2	NOUN,OTHER		source
+открыточку	2	NOUN,OTHER		source
+откушать	2	VERB		source
+отлежал	2	VERB		source
+отлупил	2	VERB		source
+отлупить	2	VERB		source
+отмазок	2	NOUN,OTHER		source
+отмазывать	2	VERB		source
+отмазываться	2	VERB		source
+отменилась	2	VERB		source
+отменилось	2	VERB		source
+отмерено	2	VERB		source
+отметается	2	VERB		source
+отмолчаться	2	VERB		source
+отмочил	2	VERB		source
+отмочить	2	VERB		source
+отмывались	2	VERB		source
+отмываться	2	VERB		source
+отмываются	2	VERB		source
+отнекиваться	2	VERB		source
+отогреваться	2	VERB		source
+отож	2	OTHER		source
+отожгли	2	VERB		source
+оторопела	2	VERB		source
+оторые	2	ADJECTIVE	оторый	family
+отпадные	2	ADJECTIVE		source
+отпадный	2	ADJECTIVE		source
+отпаивать	2	VERB		source
+отпихнул	2	VERB		source
+отплясывали	2	VERB		source
+отползать	2	VERB		source
+отпрянул	2	VERB		source
+отпускного	2	ADJECTIVE		source
+отпускное	2	ADJECTIVE		source
+отрезаем	2	VERB		source
+отрезвел	2	VERB		source
+отрезвляет	2	VERB		source
+отрезвляюще	2	ADJECTIVE,OTHER		source
+отрезвляющий	2	VERB,ADJECTIVE		source
+отречешься	2	VERB		source
+отрешенный	2	VERB,ADJECTIVE		source
+отрешенным	2	VERB	отрешить	family
+отрубается	2	VERB		source
+отрубиться	2	VERB		source
+отряхнулся	2	VERB		source
+отряхнуть	2	VERB		source
+отряхнуться	2	VERB		source
+отсвечивает	2	VERB		source
+отсвечивать	2	VERB		source
+отсиживать	2	VERB		source
+отсмотрел	2	VERB		source
+отсмотреть	2	VERB		source
+отсосали	2	VERB		source
+отсосёт	2	VERB		source
+отсох	2	VERB		source
+отсохли	2	VERB		source
+отстаете	2	VERB	отстать	family
+отстегивать	2	VERB		source
+отстирывается	2	VERB		source
+отстраненная	2	VERB	отстранить	family
+отстраненное	2	VERB	отстранить	family
+отсыпаюсь	2	VERB		source
+отсыпаются	2	VERB		source
+отсыпь	2	NOUN,VERB,OTHER		source
+отсырел	2	VERB		source
+оттрахал	2	VERB		source
+оттрахали	2	VERB		source
+оттрахать	2	VERB		source
+оттудова	2	OTHER		source
+оттяпал	2	VERB		source
+оттяпали	2	VERB		source
+отхлебнул	2	VERB		source
+отхлебнуть	2	VERB		source
+отходчив	2	ADJECTIVE	отходчивый	family
+отцветает	2	VERB		source
+отцовски	2	OTHER		source
+отчаяньи	2	NOUN,OTHER	отчаянья	family
+отчетливей	2	ADJECTIVE	отчетливый	family
+отчетное	2	ADJECTIVE	отчетный	family
+отшатнулся	2	VERB		source
+отшвырнул	2	VERB		source
+отшили	2	VERB		source
+отшучиваться	2	VERB		source
+отщипнуть	2	VERB		source
+отъем	2	VERB		source
+отыскался	2	VERB		source
+отягощен	2	ADJECTIVE	отягощенный	family
+отягощенная	2	ADJECTIVE	отягощенный	family
+отягощенные	2	ADJECTIVE	отягощенный	family
+офигительная	2	ADJECTIVE	офигительный	rule
+офигительные	2	ADJECTIVE	офигительный	rule
+охает	2	VERB		source
+охать	2	VERB		source
+охают	2	VERB		source
+охлажденном	2	ADJECTIVE	охлажденный	family
+охлажденную	2	ADJECTIVE	охлажденный	family
+охнуть	2	VERB		source
+охренительная	2	ADJECTIVE		source
+охренительные	2	ADJECTIVE		source
+охрипла	2	VERB		source
+оценивающе	2	OTHER		source
+очаровашки	2	NOUN,OTHER		source
+оченно	2	OTHER		source
+очередникам	2	NOUN,OTHER		source
+очертанья	2	NOUN,OTHER		source
+очнешься	2	VERB	очнуться	family
+очухались	2	VERB		source
+очухаться	2	VERB		source
+ошалевший	2	VERB		source
+ошалела	2	VERB		source
+ошалели	2	VERB		source
+ошарашена	2	VERB		source
+ошарашенно	2	OTHER		source
+ошарашенные	2	VERB		source
+ошарашивает	2	VERB		source
+ошивался	2	VERB		source
+ошиваться	2	VERB		source
+ошмётки	2	NOUN,OTHER		source
+ощущенье	2	NOUN,OTHER		source
+паленая	2	ADJECTIVE	паленый	family
+паленого	2	ADJECTIVE	паленый	family
+паленым	2	ADJECTIVE	паленый	family
+пались	2	VERB		source
+панамку	2	NOUN,OTHER		source
+панибратства	2	NOUN,OTHER		source
+панибратство	2	NOUN,OTHER		source
+паникеров	2	NOUN,OTHER	паникер	family
+паникеры	2	NOUN,OTHER	паникер	family
+папином	2	ADJECTIVE,OTHER		source
+папиным	2	ADJECTIVE,OTHER		source
+парламентеры	2	NOUN,OTHER	парламентер	family
+партейку	2	NOUN,OTHER		source
+партизанов	2	NOUN,OTHER	партизан	family
+партнерским	2	ADJECTIVE	партнерский	family
+партнерш	2	NOUN,OTHER	партнерша	family
+паскудно	2	ADJECTIVE,OTHER		source
+паскудство	2	NOUN,OTHER		source
+патетично	2	ADJECTIVE,OTHER		source
+патолого	2	ADJECTIVE	патологий	family
+пашкой	2	NOUN,OTHER	пашка	family
+пейнтболу	2	NOUN,OTHER		source
+пеленальный	2	ADJECTIVE		source
+пеленками	2	NOUN,OTHER	пеленок	family
+пеленку	2	NOUN,OTHER	пеленок	family
+пельмешек	2	NOUN,OTHER		source
+пельмешки	2	NOUN,OTHER		source
+пепловых	2	ADJECTIVE	пепловый	rule
+первички	2	NOUN,OTHER		source
+перебарщивает	2	VERB		source
+перебарщивать	2	VERB		source
+перебдеть	2	VERB		source
+перебесится	2	VERB		source
+перебросился	2	VERB		source
+переброситься	2	VERB		source
+переваливается	2	VERB		source
+перевернешь	2	VERB	перевернуть	family
+перевертышей	2	NOUN,OTHER	перевертыш	family
+перевертыши	2	NOUN,OTHER	перевертыш	family
+переволновались	2	VERB		source
+переврал	2	VERB		source
+переврали	2	VERB		source
+переглядываемся	2	VERB		source
+переглядывались	2	VERB		source
+перегорают	2	VERB		source
+передавил	2	VERB		source
+передавили	2	VERB		source
+передавить	2	VERB		source
+передаете	2	VERB	передать	family
+передачки	2	NOUN,OTHER		source
+передергивать	2	VERB		source
+передернуть	2	VERB		source
+передерутся	2	VERB		source
+переела	2	VERB		source
+переженились	2	VERB		source
+перезваниваешь	2	VERB		source
+перезванивались	2	VERB		source
+перезваниваю	2	VERB		source
+перезванивают	2	VERB		source
+перекантоваться	2	VERB		source
+перекантуюсь	2	VERB		source
+перекрикивая	2	VERB		source
+перелетами	2	VERB	перелетай	rule
+перелету	2	NOUN,OTHER	перелет	family
+переломанные	2	VERB		source
+переломанными	2	VERB		source
+перелопатить	2	VERB		source
+перемкнуло	2	VERB		source
+перемолвиться	2	VERB		source
+перемудрил	2	VERB		source
+перемыть	2	VERB		source
+перенервничал	2	VERB		source
+перенесшего	2	VERB	перенесший	family
+перенесшей	2	VERB	перенесший	family
+перенесшие	2	VERB	перенесший	family
+перенесшим	2	VERB	перенесший	family
+перепадало	2	VERB		source
+перепились	2	VERB		source
+переполнился	2	VERB		source
+переполошил	2	VERB		source
+переполошились	2	VERB		source
+перепост	2	NOUN,OTHER		source
+перепостил	2	VERB		source
+перепосты	2	NOUN,OTHER		source
+переправят	2	VERB		source
+переросток	2	NOUN,OTHER		source
+переругались	2	VERB		source
+перерывчик	2	NOUN,OTHER		source
+пересажать	2	VERB		source
+пересекся	2	VERB		source
+переспросить	2	VERB		source
+перестраховка	2	NOUN,OTHER		source
+пересчетом	2	NOUN,OTHER	пересчет	family
+пересчету	2	NOUN,OTHER	пересчет	family
+перетрут	2	VERB		source
+переуступка	2	NOUN,OTHER		source
+переуступки	2	NOUN,OTHER		source
+переутомляться	2	VERB		source
+перечеркнет	2	VERB	перечеркнуть	family
+перечеркнуты	2	VERB	перечеркнуть	family
+перечеркнутый	2	VERB	перечеркнуть	family
+перешагнет	2	VERB	перешагнуть	family
+перешлите	2	VERB		source
+перчим	2	VERB		source
+перышком	2	NOUN,OTHER	перышко	family
+песиком	2	NOUN,OTHER	песик	family
+печеная	2	ADJECTIVE	печеный	family
+печеное	2	ADJECTIVE	печеный	family
+печеной	2	ADJECTIVE	печеный	family
+печенок	2	NOUN,OTHER	печенка	family
+печеную	2	ADJECTIVE	печеный	family
+печеным	2	ADJECTIVE	печеный	family
+печеными	2	ADJECTIVE	печеный	family
+печеных	2	ADJECTIVE	печеный	family
+печенюшка	2	NOUN,OTHER		source
+печенюшку	2	NOUN,OTHER		source
+пиарится	2	VERB		source
+пиарятся	2	VERB		source
+пивасик	2	NOUN,OTHER		source
+пивнушка	2	NOUN,OTHER		source
+пивнушке	2	NOUN,OTHER		source
+пивнушки	2	NOUN,OTHER		source
+пижамка	2	NOUN,OTHER		source
+пижамке	2	NOUN,OTHER		source
+пижамку	2	NOUN,OTHER		source
+пикает	2	VERB		source
+пикничок	2	NOUN,OTHER		source
+пинетки	2	NOUN,OTHER		source
+пироженки	2	NOUN,OTHER		source
+писаешь	2	VERB		source
+пискнул	2	VERB		source
+пискнула	2	VERB		source
+письки	2	NOUN,OTHER		source
+письку	2	NOUN,OTHER		source
+питерцам	2	NOUN,OTHER		source
+пиццой	2	NOUN,OTHER	пицца	family
+пичкали	2	VERB		source
+плазменно	2	ADJECTIVE		source
+плакатик	2	NOUN,OTHER		source
+планерка	2	NOUN,OTHER	планерок	family
+планерку	2	NOUN,OTHER	планерок	family
+планшетники	2	NOUN,OTHER		source
+планшетников	2	NOUN,OTHER		source
+платежек	2	NOUN,OTHER	платежка	family
+платежеспособным	2	ADJECTIVE	платежеспособный	family
+платежеспособных	2	ADJECTIVE	платежеспособный	family
+платежка	2	NOUN,OTHER	платежек	family
+платежках	2	NOUN,OTHER	платежка	family
+платежку	2	NOUN,OTHER	платежка	family
+платежному	2	ADJECTIVE	платежный	family
+платьишко	2	NOUN,OTHER		source
+племяшка	2	NOUN,OTHER		source
+плетеную	2	ADJECTIVE	плетеный	family
+плутать	2	VERB		source
+плюсик	2	NOUN,OTHER		source
+плюхается	2	VERB		source
+плюхнулась	2	VERB		source
+плюхнуться	2	VERB		source
+плющит	2	VERB		source
+побазарить	2	VERB		source
+побаливать	2	VERB		source
+побесить	2	VERB		source
+поблажка	2	NOUN,OTHER		source
+побледнеть	2	VERB		source
+поблескивает	2	VERB		source
+пободаться	2	VERB		source
+побрезговал	2	VERB		source
+побрызгал	2	VERB		source
+побрызгать	2	VERB		source
+побрякушек	2	NOUN,OTHER		source
+побрякушками	2	NOUN,OTHER		source
+побьешь	2	VERB		source
+повадился	2	VERB		source
+повадно	2	ADJECTIVE,OTHER		source
+поважней	2	VERB		source
+поведусь	2	VERB		source
+поведёшься	2	VERB		source
+повеет	2	VERB		source
+повежливее	2	ADJECTIVE,OTHER		source
+повернешься	2	VERB	повернуться	family
+повертел	2	VERB		source
+повертеть	2	VERB		source
+повестись	2	VERB		source
+повздорить	2	VERB		source
+поволок	2	NOUN,VERB,OTHER		source
+поволокой	2	NOUN,OTHER		source
+повспоминать	2	VERB		source
+повторенный	2	VERB		source
+повылазили	2	VERB		source
+повылезали	2	VERB		source
+повылетали	2	VERB		source
+повыскакивали	2	VERB		source
+повыходили	2	VERB		source
+повёлся	2	VERB		source
+поганить	2	VERB		source
+поглаживать	2	VERB		source
+поглощенные	2	ADJECTIVE	поглощенный	family
+поглупел	2	VERB		source
+погнул	2	VERB		source
+погодить	2	VERB		source
+погорела	2	VERB		source
+погорело	2	VERB		source
+погореть	2	VERB		source
+погранконтроля	2	NOUN,OTHER		source
+погрустнел	2	VERB		source
+погрязшие	2	VERB		source
+погублена	2	VERB		source
+погуглите	2	VERB		source
+погуглю	2	VERB		source
+подачкой	2	NOUN,OTHER		source
+подвалил	2	VERB		source
+подвернулись	2	VERB		source
+подвернулось	2	VERB		source
+подвис	2	VERB		source
+подвывать	2	VERB		source
+подвывая	2	VERB		source
+подвязать	2	VERB		source
+поддаемся	2	VERB	поддаться	family
+поддаетесь	2	VERB	поддаться	family
+поддаешься	2	VERB	поддаться	family
+поддал	2	VERB		source
+подданые	2	ADJECTIVE	подданый	family
+подданых	2	ADJECTIVE	подданый	family
+подевалось	2	VERB		source
+подергать	2	VERB		source
+подзадорить	2	VERB		source
+подискутировать	2	VERB		source
+подкатился	2	VERB		source
+подкачает	2	VERB		source
+подкачай	2	VERB		source
+подкачали	2	VERB		source
+подкачало	2	VERB		source
+подковыркой	2	NOUN,OTHER		source
+подколок	2	NOUN,OTHER		source
+подкопаешься	2	VERB		source
+подкопаться	2	VERB		source
+подкопить	2	VERB		source
+подкосить	2	VERB		source
+подлатать	2	VERB		source
+подледной	2	ADJECTIVE	подледный	family
+подлезть	2	VERB		source
+подлянки	2	NOUN,OTHER		source
+подлянку	2	NOUN,OTHER		source
+подменен	2	ADJECTIVE	подменный	rule
+подмигнули	2	VERB		source
+подморозило	2	VERB		source
+поднадоел	2	VERB		source
+поднадоели	2	VERB		source
+поднадоело	2	VERB		source
+поднаторел	2	VERB		source
+подновить	2	VERB		source
+подобрела	2	VERB		source
+подотчетными	2	ADJECTIVE	подотчетный	family
+подохла	2	VERB		source
+подохнем	2	VERB		source
+подохнут	2	VERB		source
+подрал	2	VERB		source
+подремонтировать	2	VERB		source
+подровнять	2	VERB		source
+подростково	2	ADJECTIVE		source
+подскользнуться	2	VERB		source
+подсоби	2	VERB		source
+подсобите	2	VERB		source
+подсоединен	2	VERB	подсоединить	family
+подсолить	2	VERB		source
+подставились	2	VERB		source
+подставиться	2	VERB		source
+подстегивать	2	VERB		source
+подстегнет	2	VERB	подстегнуть	family
+подстелил	2	VERB		source
+подстелить	2	VERB		source
+подсудное	2	ADJECTIVE		source
+подсуетились	2	VERB		source
+подсуетиться	2	VERB		source
+подсыпают	2	VERB		source
+подташнивать	2	VERB		source
+подтаял	2	VERB		source
+подтереть	2	VERB		source
+подтирает	2	VERB		source
+подтирать	2	VERB		source
+подустала	2	VERB		source
+подустали	2	VERB		source
+подъемами	2	NOUN,OTHER	подъем	family
+подымем	2	VERB		source
+подыми	2	VERB		source
+подымить	2	VERB		source
+подымут	2	VERB		source
+поедом	2	OTHER		source
+пожелтел	2	VERB		source
+пожелтела	2	VERB		source
+пожурил	2	VERB		source
+пожурили	2	VERB		source
+пожурить	2	VERB		source
+позавчерашнего	2	ADJECTIVE		source
+позавчерашний	2	ADJECTIVE		source
+позакрывали	2	VERB		source
+позарились	2	VERB		source
+позарится	2	VERB		source
+поздоровилось	2	VERB		source
+поземка	2	NOUN,OTHER		source
+позер	2	NOUN,OTHER		source
+поигрывает	2	VERB		source
+поигрывать	2	VERB		source
+пойнтов	2	NOUN,OTHER	пойнт	rule
+показушно	2	ADJECTIVE,OTHER		source
+покакал	2	VERB		source
+покакала	2	VERB		source
+покатила	2	VERB		source
+покатиться	2	VERB		source
+покатятся	2	VERB		source
+покачнулась	2	VERB		source
+покедова	2	OTHER		source
+поклевать	2	VERB		source
+поковырялся	2	VERB		source
+поковыряться	2	VERB		source
+поколдовать	2	VERB		source
+покопать	2	VERB		source
+покоробило	2	VERB		source
+покосилась	2	VERB		source
+покрасилась	2	VERB		source
+покраситься	2	VERB		source
+покрошить	2	VERB		source
+покрупней	2	VERB		source
+покрутилась	2	VERB		source
+покрутился	2	VERB		source
+покрутиться	2	VERB		source
+покупаемого	2	VERB		source
+покуражиться	2	VERB		source
+покуривает	2	VERB		source
+покуривал	2	VERB		source
+полазить	2	VERB		source
+поласкать	2	VERB		source
+полбанки	2	NOUN,OTHER		source
+полгодика	2	NOUN,OTHER		source
+полегоньку	2	OTHER		source
+полениться	2	VERB		source
+полилось	2	VERB		source
+полился	2	VERB		source
+политзаключенной	2	ADJECTIVE	политзаключенный	family
+политзаключенными	2	ADJECTIVE	политзаключенный	family
+политинформацию	2	NOUN,OTHER		source
+политкорректные	2	ADJECTIVE		source
+полиэстр	2	NOUN,OTHER		source
+полненькая	2	ADJECTIVE		source
+полночной	2	ADJECTIVE		source
+полночном	2	ADJECTIVE		source
+полночных	2	ADJECTIVE		source
+полнятся	2	VERB		source
+поломалась	2	VERB		source
+поломались	2	VERB		source
+полопались	2	VERB		source
+полосочки	2	NOUN,OTHER		source
+полста	2	OTHER		source
+полтос	2	NOUN,OTHER		source
+полтриллиона	2	NOUN,OTHER		source
+полуобнаженная	2	ADJECTIVE	полуобнаженной	family
+полуобнаженной	2	NOUN,OTHER	полуобнаженная	family
+полуобнаженные	2	ADJECTIVE	полуобнаженной	family
+полусогнутых	2	ADJECTIVE	полусогнутый	rule
+полуторагодовалого	2	ADJECTIVE		source
+полчашки	2	NOUN,OTHER		source
+полыхнуло	2	VERB		source
+польстился	2	VERB		source
+польётся	2	VERB		source
+полюбопытствовал	2	VERB		source
+поманил	2	VERB		source
+поманили	2	VERB		source
+поманит	2	VERB		source
+поманить	2	VERB		source
+помассировать	2	VERB		source
+поматросил	2	VERB		source
+померкло	2	VERB		source
+померкнут	2	VERB		source
+помесячной	2	ADJECTIVE	помесячный	rule
+пометом	2	NOUN,OTHER	помет	family
+помидорки	2	NOUN,OTHER		source
+помидорчик	2	NOUN,OTHER		source
+помидорчики	2	NOUN,OTHER		source
+помога	2	NOUN,OTHER		source
+помотал	2	VERB		source
+помутилось	2	VERB		source
+помучается	2	VERB		source
+помучаться	2	VERB		source
+помчали	2	VERB		source
+помчаться	2	VERB		source
+помчимся	2	VERB		source
+понаделали	2	VERB		source
+понаехавшие	2	VERB		source
+понаехало	2	VERB		source
+понаставили	2	VERB		source
+поностальгировать	2	VERB		source
+понырять	2	VERB		source
+понятья	2	NOUN,OTHER		source
+пообсуждать	2	VERB		source
+попахивало	2	VERB		source
+попенял	2	VERB		source
+попивал	2	VERB		source
+попивали	2	VERB		source
+попивают	2	VERB		source
+попинать	2	VERB		source
+попирается	2	VERB		source
+попираются	2	VERB		source
+пописал	2	VERB		source
+пописаю	2	VERB		source
+попишу	2	VERB		source
+поплескаться	2	VERB		source
+поползу	2	VERB		source
+поползут	2	VERB		source
+пополнел	2	VERB		source
+пополнела	2	VERB		source
+попомни	2	VERB		source
+попомните	2	VERB		source
+попочка	2	NOUN,OTHER		source
+поправимое	2	ADJECTIVE		source
+поприкалываться	2	VERB		source
+попрятали	2	VERB		source
+попускает	2	VERB		source
+попустил	2	VERB		source
+попустит	2	VERB		source
+попутали	2	VERB		source
+попыт	2	NOUN,OTHER		source
+попёр	2	VERB		source
+попёрли	2	VERB		source
+порабощен	2	ADJECTIVE	порабощенный	family
+поразвлекаться	2	VERB		source
+поразились	2	VERB		source
+поразиться	2	VERB		source
+пораскинуть	2	VERB		source
+порешаем	2	VERB		source
+порозовели	2	VERB		source
+порток	2	NOUN,OTHER		source
+порубочные	2	ADJECTIVE	порубочный	rule
+порушили	2	VERB		source
+порушить	2	VERB		source
+порывалась	2	VERB		source
+порядочек	2	NOUN,OTHER		source
+посасывая	2	VERB		source
+посвистывает	2	VERB		source
+посигналил	2	VERB		source
+посигналить	2	VERB		source
+поскакала	2	VERB		source
+поскакать	2	VERB		source
+поскандалить	2	VERB		source
+поскачет	2	VERB		source
+поскользнется	2	VERB	поскользнуться	family
+поскупилась	2	VERB		source
+поскупился	2	VERB		source
+поскучать	2	VERB		source
+посланье	2	NOUN,OTHER		source
+послепослезавтра	2	OTHER		source
+послышится	2	VERB		source
+посмаковать	2	VERB		source
+посмеетесь	2	VERB	посметься	rule
+посмеешься	2	VERB	посметься	rule
+посмейте	2	VERB		source
+посметь	2	VERB		source
+посмотрелась	2	VERB		source
+посмотреться	2	VERB		source
+посовещаться	2	VERB		source
+поспрашивайте	2	VERB		source
+поссу	2	VERB		source
+постанывая	2	VERB		source
+постелька	2	NOUN,OTHER		source
+постельки	2	NOUN,OTHER		source
+постесняется	2	VERB		source
+постесняюсь	2	VERB		source
+постижимо	2	ADJECTIVE		source
+постил	2	VERB		source
+постили	2	VERB		source
+постреливают	2	VERB		source
+постыдились	2	VERB		source
+постыдился	2	VERB		source
+посудачить	2	VERB		source
+посуточно	2	OTHER		source
+посушить	2	VERB		source
+посылочка	2	NOUN,OTHER		source
+посылочку	2	NOUN,OTHER		source
+посыпаем	2	VERB		source
+посыпь	2	VERB		source
+посыпятся	2	VERB		source
+посягнет	2	VERB	посягнуть	family
+потаенного	2	ADJECTIVE	потаенный	family
+потаенный	2	VERB,ADJECTIVE		source
+потаенных	2	ADJECTIVE	потаенный	family
+потаскать	2	VERB		source
+потащился	2	VERB		source
+потемкинская	2	ADJECTIVE	потемкинский	family
+потемкинские	2	ADJECTIVE	потемкинский	family
+потертая	2	ADJECTIVE	потертый	family
+потертого	2	ADJECTIVE	потертый	family
+потертой	2	ADJECTIVE	потертый	family
+потертые	2	ADJECTIVE	потертый	family
+потирать	2	VERB		source
+потопал	2	VERB		source
+потопала	2	VERB		source
+потопали	2	VERB		source
+потоптался	2	VERB		source
+поторапливаться	2	VERB		source
+поточить	2	VERB		source
+потрахались	2	VERB		source
+потрахался	2	VERB		source
+потребительски	2	OTHER		source
+потребленного	2	VERB	потребить	family
+потребленную	2	VERB	потребить	family
+потребленные	2	VERB	потребить	family
+потребленных	2	VERB	потребить	family
+потрепанная	2	VERB	потрепать	family
+потрепанном	2	VERB	потрепать	family
+потрепанную	2	VERB	потрепать	family
+потрепанным	2	VERB	потрепать	family
+потрепанных	2	VERB	потрепать	family
+потрясенной	2	ADJECTIVE	потрясенный	family
+потрясное	2	ADJECTIVE		source
+потрясную	2	ADJECTIVE		source
+потуг	2	NOUN,OTHER		source
+потугами	2	NOUN,OTHER		source
+потусили	2	VERB		source
+потусим	2	VERB		source
+потускнеет	2	VERB		source
+потухает	2	VERB		source
+потухла	2	VERB		source
+потухли	2	VERB		source
+потухло	2	VERB		source
+потухнуть	2	VERB		source
+потыкал	2	VERB		source
+потыкать	2	VERB		source
+потягивает	2	VERB		source
+потягивается	2	VERB		source
+потягивали	2	VERB		source
+потяжелел	2	VERB		source
+поубавится	2	VERB		source
+поубивал	2	VERB		source
+поубиваю	2	VERB		source
+поутих	2	VERB		source
+поутихли	2	VERB		source
+пофамильно	2	OTHER		source
+похабщину	2	NOUN,OTHER		source
+похавать	2	VERB		source
+похватали	2	VERB		source
+похеру	2	OTHER		source
+похлопывать	2	VERB		source
+похлопывая	2	VERB		source
+похмелиться	2	VERB		source
+похолодело	2	VERB		source
+похорошели	2	VERB		source
+похрапывает	2	VERB		source
+поцапались	2	VERB		source
+поцарапан	2	VERB		source
+поцарапана	2	VERB		source
+почищены	2	VERB		source
+почудится	2	VERB		source
+пошаливает	2	VERB		source
+пошаливают	2	VERB		source
+пошарить	2	VERB		source
+пошатнет	2	VERB	пошатнуть	family
+пошатнется	2	VERB	пошатнуться	family
+пошевеливайся	2	VERB		source
+пошевельнуться	2	VERB		source
+пошептаться	2	VERB		source
+пошловато	2	ADJECTIVE,OTHER		source
+пошлятина	2	NOUN,ADJECTIVE,OTHER		source
+пошумел	2	VERB		source
+пошумели	2	VERB		source
+пошумим	2	VERB		source
+пошумят	2	VERB		source
+пощипывает	2	VERB		source
+правдоруб	2	NOUN,OTHER		source
+праздничком	2	NOUN,OTHER		source
+пребольшой	2	ADJECTIVE		source
+пребуду	2	VERB		source
+предаем	2	VERB	предать	family
+предвидятся	2	VERB		source
+предвкушаешь	2	VERB		source
+предвкушал	2	VERB		source
+предвкушали	2	VERB		source
+предвкушать	2	VERB		source
+преддверье	2	NOUN,OTHER		source
+преддефолтного	2	ADJECTIVE		source
+предержащие	2	ADJECTIVE		source
+предложенье	2	NOUN,OTHER		source
+преду	2	NOUN,OTHER	преда	family
+преды	2	NOUN,OTHER	преда	family
+презик	2	NOUN,OTHER		source
+презики	2	NOUN,OTHER		source
+презренье	2	NOUN,OTHER		source
+презреньем	2	NOUN,OTHER		source
+преминет	2	VERB		source
+преминут	2	VERB		source
+преподаем	2	VERB	преподать	family
+преподаете	2	VERB	преподать	family
+преподаешь	2	VERB	преподать	family
+пресытился	2	VERB		source
+приаэродромной	2	ADJECTIVE	приаэродромный	rule
+прибамбасами	2	NOUN,OTHER		source
+прибамбасов	2	NOUN,OTHER		source
+прибамбасы	2	NOUN,OTHER		source
+прибедняйся	2	VERB		source
+прибедняться	2	VERB		source
+приболели	2	VERB		source
+приборка	2	NOUN,OTHER		source
+приборку	2	NOUN,OTHER		source
+привередничать	2	VERB		source
+приветливее	2	ADJECTIVE	приветливый	family
+привлеченная	2	ADJECTIVE	привлеченный	family
+приволокла	2	VERB		source
+приговоренному	2	VERB	приговорить	family
+пригождается	2	VERB		source
+пригорело	2	VERB		source
+пригреет	2	VERB		source
+пригрела	2	VERB		source
+пригрели	2	VERB		source
+пригрело	2	VERB		source
+пригреть	2	VERB		source
+пригубил	2	VERB		source
+пригубить	2	VERB		source
+придаешь	2	VERB	придать	family
+придумывается	2	VERB		source
+придурь	2	NOUN,OTHER		source
+придурью	2	NOUN,OTHER		source
+призванье	2	NOUN,OTHER		source
+приземленная	2	VERB	приземлить	family
+приземленные	2	VERB	приземлить	family
+приземленный	2	VERB	приземлить	family
+приземленным	2	VERB	приземлить	family
+призерам	2	NOUN,OTHER	призер	family
+призерах	2	NOUN,OTHER	призер	family
+признанье	2	NOUN,OTHER		source
+признанья	2	NOUN,OTHER		source
+прикатил	2	VERB		source
+прикидки	2	NOUN,OTHER		source
+прикипел	2	VERB		source
+прикипела	2	VERB		source
+приключается	2	VERB		source
+приколист	2	NOUN,OTHER		source
+приколись	2	VERB		source
+прикололся	2	VERB		source
+прикормленные	2	VERB		source
+прикорнуть	2	VERB		source
+прикоснешься	2	VERB	прикоснуться	family
+прикрепленном	2	VERB	прикрепить	family
+прикрепят	2	VERB		source
+прикрикнуть	2	VERB		source
+прикуривает	2	VERB		source
+прикуси	2	VERB		source
+прилетов	2	NOUN,OTHER	прилет	family
+прилетом	2	NOUN,OTHER	прилет	family
+прилету	2	NOUN,OTHER	прилет	family
+прилипчивая	2	ADJECTIVE		source
+прильнул	2	VERB		source
+прильнули	2	VERB		source
+прильнуть	2	VERB		source
+примелькались	2	VERB		source
+примкнет	2	VERB	примкнуть	family
+примостился	2	VERB		source
+примчаться	2	VERB		source
+примчится	2	VERB		source
+принарядились	2	VERB		source
+принарядиться	2	VERB		source
+принесенную	2	ADJECTIVE	принесенный	family
+принесенным	2	ADJECTIVE	принесенный	family
+приник	2	VERB		source
+принцесска	2	NOUN,OTHER		source
+принюхивается	2	VERB		source
+принюхиваться	2	VERB		source
+приобнять	2	VERB		source
+приободрились	2	VERB		source
+приободриться	2	VERB		source
+приобщен	2	VERB	приобщить	family
+приодели	2	VERB		source
+приоделся	2	VERB		source
+приодеть	2	VERB		source
+приодеться	2	VERB		source
+приоткрылась	2	VERB		source
+припарка	2	NOUN,OTHER		source
+припекать	2	VERB		source
+припереть	2	VERB		source
+припечатал	2	VERB		source
+приплачивать	2	VERB		source
+приплели	2	VERB		source
+приплести	2	VERB		source
+приплетать	2	VERB		source
+припозднилась	2	VERB		source
+припозднились	2	VERB		source
+припозднился	2	VERB		source
+приползла	2	VERB		source
+приползти	2	VERB		source
+приползут	2	VERB		source
+припоминается	2	VERB		source
+припустил	2	VERB		source
+припёрлась	2	VERB		source
+припёрлись	2	VERB		source
+припёрся	2	VERB		source
+приревновала	2	VERB		source
+прирожденная	2	ADJECTIVE	прирожденный	family
+прирожденного	2	ADJECTIVE	прирожденный	family
+прирожденными	2	ADJECTIVE	прирожденный	family
+прирожденных	2	ADJECTIVE	прирожденный	family
+прирученные	2	VERB	приручить	family
+прискакала	2	VERB		source
+прискакали	2	VERB		source
+прискачет	2	VERB		source
+прискорбию	2	NOUN,OTHER		source
+присобачить	2	VERB		source
+присосалась	2	VERB		source
+присосались	2	VERB		source
+присосаться	2	VERB		source
+приставучая	2	ADJECTIVE		source
+приставучий	2	ADJECTIVE		source
+пристаешь	2	VERB		source
+пристегнута	2	VERB	пристегнуть	family
+пристегнуты	2	VERB	пристегнуть	family
+пристегнутый	2	VERB	пристегнуть	family
+пристегнутым	2	VERB	пристегнуть	family
+присунул	2	VERB		source
+присунуть	2	VERB		source
+присылается	2	VERB		source
+притащилась	2	VERB		source
+приткнуть	2	VERB		source
+приткнуться	2	VERB		source
+притомился	2	VERB		source
+притупилась	2	VERB		source
+притупились	2	VERB		source
+притупилось	2	VERB		source
+притупляют	2	VERB		source
+приуныла	2	VERB		source
+приучиться	2	VERB		source
+прицениться	2	VERB		source
+причесался	2	VERB		source
+причесанный	2	VERB	причесать	family
+причесаться	2	VERB		source
+прическах	2	NOUN,OTHER	прическа	family
+причесывать	2	VERB		source
+причесываться	2	VERB		source
+причиндалами	2	NOUN,OTHER		source
+причиндалы	2	NOUN,OTHER		source
+причиненном	2	VERB	причинить	family
+причиненную	2	VERB	причинить	family
+причмокивая	2	VERB		source
+прищур	2	NOUN,OTHER		source
+прищурившись	2	VERB		source
+прищучить	2	VERB		source
+прият	2	VERB		source
+приятельски	2	OTHER		source
+приёмчиков	2	NOUN,OTHER		source
+проболтается	2	VERB		source
+проболталась	2	VERB		source
+проболтали	2	VERB		source
+проболтаться	2	VERB		source
+пробрало	2	VERB		source
+пробубнил	2	VERB		source
+пробурчал	2	VERB		source
+пробывал	2	VERB		source
+провалялась	2	VERB		source
+проваляться	2	VERB		source
+провонял	2	VERB		source
+провоняла	2	VERB		source
+проворовавшихся	2	VERB	проворовавшийся	rule
+проворонил	2	VERB		source
+проворонили	2	VERB		source
+прогадаешь	2	VERB		source
+прогадала	2	VERB		source
+прогадали	2	VERB		source
+прогадать	2	VERB		source
+проглянет	2	VERB		source
+прогнется	2	VERB	прогнуться	family
+прогнила	2	VERB		source
+прогремят	2	VERB		source
+прогулочка	2	NOUN,OTHER		source
+продинамил	2	VERB		source
+продинамила	2	VERB		source
+продленный	2	VERB	продлить	family
+продленным	2	VERB	продлить	family
+продрал	2	VERB		source
+продрог	2	VERB		source
+продуваемом	2	VERB		source
+продыху	2	NOUN,OTHER		source
+проедает	2	VERB		source
+проедать	2	VERB		source
+прожженные	2	VERB	прожженный	family
+прожужжал	2	VERB		source
+прожужжала	2	VERB		source
+прожужжали	2	VERB		source
+прозевала	2	VERB		source
+прозевать	2	VERB		source
+прознают	2	VERB		source
+произнесенным	2	ADJECTIVE	произнесенный	family
+прокаженная	2	ADJECTIVE	прокаженный	family
+прокаженного	2	ADJECTIVE	прокаженный	family
+прокаженные	2	ADJECTIVE	прокаженный	family
+проканает	2	VERB		source
+прокисшее	2	VERB		source
+прокисшим	2	VERB		source
+проклинающих	2	VERB		source
+прокололась	2	VERB		source
+прокололись	2	VERB		source
+проколот	2	VERB		source
+проколото	2	VERB		source
+проколотым	2	VERB		source
+прокремлевских	2	ADJECTIVE	прокремлевский	family
+прокремлевского	2	ADJECTIVE	прокремлевский	family
+прокуренной	2	VERB,ADJECTIVE		source
+прокуренном	2	VERB,ADJECTIVE		source
+прокуренный	2	VERB,ADJECTIVE		source
+прокуренных	2	VERB,ADJECTIVE		source
+пролепетала	2	VERB		source
+проломленной	2	VERB		source
+проломленным	2	VERB		source
+проматывать	2	VERB		source
+промахнется	2	VERB	промахнуться	family
+промахнешься	2	VERB	промахнуться	family
+промелькнет	2	VERB	промелькнуть	family
+промокает	2	VERB		source
+промокают	2	VERB		source
+проморгали	2	VERB		source
+проморгать	2	VERB		source
+промочил	2	VERB		source
+промочила	2	VERB		source
+пронюхал	2	VERB		source
+пронюхали	2	VERB		source
+пронял	2	VERB		source
+пронять	2	VERB		source
+пропахли	2	VERB		source
+пропахло	2	VERB		source
+пропахший	2	VERB		source
+пропиариться	2	VERB		source
+проплакал	2	VERB		source
+проплатил	2	VERB		source
+проплешины	2	NOUN,OTHER		source
+прополоть	2	VERB		source
+пропотеть	2	VERB		source
+прорезиненные	2	VERB	прорезиненный	rule
+прорыдала	2	VERB		source
+просадить	2	VERB		source
+просак	2	NOUN,OTHER		source
+просветленные	2	ADJECTIVE	просветленный	family
+просветленным	2	ADJECTIVE	просветленный	family
+просветляется	2	VERB		source
+просвещен	2	ADJECTIVE	просвещенный	family
+просвещенное	2	ADJECTIVE	просвещенный	family
+просвистела	2	VERB		source
+просекла	2	VERB		source
+просекли	2	VERB		source
+проселков	2	NOUN,OTHER	проселок	family
+проселочную	2	ADJECTIVE	проселочной	family
+прослышали	2	VERB		source
+проставиться	2	VERB		source
+простецки	2	OTHER		source
+простецкий	2	ADJECTIVE		source
+простонал	2	VERB		source
+простужаться	2	VERB		source
+простужаются	2	VERB		source
+простыть	2	VERB		source
+просчета	2	NOUN,OTHER	просчет	family
+просчетами	2	NOUN,OTHER	просчет	family
+просчетах	2	NOUN,OTHER	просчет	family
+просчиталась	2	VERB		source
+просы	2	NOUN,OTHER	прос	family
+просыпал	2	VERB		source
+протертых	2	ADJECTIVE	протертый	family
+противопаводковые	2	ADJECTIVE	противопаводковый	rule
+противотуманки	2	NOUN,OTHER		source
+проторенному	2	VERB	проторить	family
+проторенных	2	VERB	проторить	family
+проторчал	2	VERB		source
+проторчала	2	VERB		source
+проторчать	2	VERB		source
+протух	2	VERB		source
+профессионалки	2	NOUN,OTHER		source
+профмастерства	2	NOUN,OTHER		source
+профукала	2	VERB		source
+профукали	2	VERB		source
+профукать	2	VERB		source
+прохладцей	2	NOUN,OTHER		source
+прохлаждается	2	VERB		source
+прохрипел	2	VERB		source
+прохудилась	2	VERB		source
+прошагал	2	VERB		source
+прошагали	2	VERB		source
+прошвырнуться	2	VERB		source
+прошествовал	2	VERB		source
+прошибает	2	VERB		source
+прошибло	2	VERB		source
+прошипел	2	VERB		source
+прошляпил	2	VERB		source
+прошляпили	2	VERB		source
+прошмыгнуть	2	VERB		source
+проштрафившегося	2	VERB		source
+проштрафился	2	VERB		source
+прощенным	2	ADJECTIVE	прощенный	family
+прощупывался	2	VERB		source
+проясниться	2	VERB		source
+прояснятся	2	VERB		source
+прутся	2	VERB		source
+психану	2	VERB		source
+психануть	2	VERB		source
+психовал	2	VERB		source
+психовала	2	VERB		source
+психотерапевтам	2	NOUN,OTHER		source
+психуешь	2	VERB		source
+психуй	2	VERB		source
+психуют	2	VERB		source
+пугалки	2	NOUN,OTHER		source
+пузырики	2	NOUN,OTHER		source
+пукнула	2	VERB		source
+пупырышками	2	NOUN,OTHER		source
+пупырышки	2	NOUN,OTHER		source
+пустяковая	2	ADJECTIVE		source
+пустяковые	2	ADJECTIVE		source
+пустяковый	2	NOUN,ADJECTIVE,OTHER		source
+путано	2	VERB,ADJECTIVE,OTHER		source
+пчелах	2	NOUN,OTHER	пчела	family
+пчелку	2	NOUN,OTHER	пчелка	family
+пчелок	2	NOUN,OTHER	пчелка	family
+пыжиться	2	VERB		source
+пылища	2	NOUN,OTHER		source
+пыхтел	2	VERB		source
+пыхтеть	2	VERB		source
+пыхтя	2	VERB		source
+пыхтят	2	VERB		source
+пышечка	2	NOUN,OTHER		source
+пышногрудая	2	ADJECTIVE		source
+пюрировать	2	VERB		source
+пялил	2	VERB		source
+пялит	2	VERB		source
+пялить	2	VERB		source
+пятизвездочные	2	ADJECTIVE	пятизвездочный	family
+пятиклассница	2	NOUN,OTHER		source
+пятиста	2	OTHER		source
+пятитысячную	2	OTHER		source
+пятитысячных	2	OTHER		source
+пятновыводитель	2	NOUN,OTHER		source
+пяточки	2	NOUN,OTHER		source
+равнодушнее	2	ADJECTIVE	равнодушный	family
+разбазарить	2	VERB		source
+разби	2	VERB	разбить	family
+разболелись	2	VERB		source
+разболелось	2	VERB		source
+разболтались	2	VERB		source
+разболтался	2	VERB		source
+разбрызгал	2	VERB		source
+разбуженных	2	VERB		source
+разбушевавшихся	2	VERB		source
+развалена	2	VERB		source
+разведенного	2	ADJECTIVE	разведенный	family
+разведенными	2	ADJECTIVE	разведенный	family
+разверзнется	2	VERB		source
+развернешься	2	VERB	развернуться	family
+развеселая	2	ADJECTIVE	развеселый	family
+развешанных	2	VERB		source
+развидеть	2	VERB		source
+развлекуха	2	NOUN,OTHER		source
+разволновались	2	VERB		source
+разворовывается	2	VERB		source
+разворовываются	2	VERB		source
+разворотил	2	VERB		source
+разворотили	2	VERB		source
+разворотило	2	VERB		source
+разворошил	2	VERB		source
+разворошить	2	VERB		source
+развращен	2	ADJECTIVE	развращенный	family
+разглаживает	2	VERB		source
+разгоряченная	2	ADJECTIVE	разгоряченный	family
+разгоряченные	2	ADJECTIVE	разгоряченный	family
+разгоряченных	2	ADJECTIVE	разгоряченный	family
+разгорячился	2	VERB		source
+разгрузочное	2	ADJECTIVE	разгрузочный	rule
+раздаете	2	VERB	раздать	family
+раздаешь	2	VERB	раздать	family
+раздарил	2	VERB		source
+раздвоился	2	VERB		source
+раздвоиться	2	VERB		source
+разделочную	2	ADJECTIVE		source
+раздолбал	2	VERB		source
+раздолбали	2	VERB		source
+раздосадованы	2	VERB,ADJECTIVE		source
+раздраженное	2	VERB	раздражить	family
+раздраженных	2	VERB	раздражить	family
+раздрай	2	NOUN,OTHER		source
+раздулась	2	VERB		source
+раздулись	2	VERB		source
+раздулось	2	VERB		source
+раздумала	2	VERB		source
+разжигается	2	VERB		source
+разжирел	2	VERB		source
+разладилось	2	VERB		source
+разлеглась	2	VERB		source
+разленился	2	VERB		source
+размажу	2	VERB		source
+размазала	2	VERB		source
+размазалась	2	VERB		source
+размазали	2	VERB		source
+размазало	2	VERB		source
+размазан	2	VERB		source
+размазана	2	VERB		source
+размазанной	2	VERB		source
+размазанный	2	VERB		source
+размазаны	2	VERB		source
+размазывается	2	VERB		source
+размахнулся	2	VERB		source
+размахнуться	2	VERB		source
+размечтались	2	VERB		source
+размещающих	2	VERB		source
+размягченное	2	VERB	размягчить	family
+размяк	2	VERB		source
+размякла	2	VERB		source
+разнервничался	2	VERB		source
+разнеслось	2	VERB		source
+разнесся	2	VERB		source
+разношерстной	2	ADJECTIVE	разношерстный	family
+разношерстный	2	ADJECTIVE		source
+разношерстных	2	ADJECTIVE	разношерстный	family
+разнюхать	2	VERB		source
+разодетая	2	VERB,ADJECTIVE		source
+разодетые	2	VERB,ADJECTIVE		source
+разодетых	2	VERB,ADJECTIVE		source
+разодрана	2	VERB		source
+разозлен	2	VERB	разозлить	family
+разонравилась	2	VERB		source
+разонравилось	2	VERB		source
+разонравился	2	VERB		source
+разоткровенничалась	2	VERB		source
+разоткровенничался	2	VERB		source
+разошли	2	VERB		source
+разревелся	2	VERB		source
+разреветься	2	VERB		source
+разревусь	2	VERB		source
+разрешенном	2	VERB	разрешить	family
+разрыдается	2	VERB		source
+разрыдаюсь	2	VERB		source
+разрядит	2	VERB		source
+разумовское	2	ADJECTIVE	разумовский	family
+разуться	2	VERB		source
+разъела	2	VERB		source
+разъярен	2	VERB	разъярить	family
+разъяренную	2	VERB	разъярить	family
+разъяренным	2	VERB	разъярить	family
+разъяснен	2	VERB		source
+разъяснилось	2	VERB		source
+разъяснится	2	VERB		source
+раненько	2	OTHER		source
+раскаленное	2	VERB	раскалить	family
+раскаленном	2	VERB	раскалить	family
+раскалился	2	VERB		source
+раскаляется	2	VERB		source
+раскидываться	2	VERB		source
+раскинется	2	VERB		source
+раскисай	2	VERB		source
+раскисла	2	VERB		source
+раскланивается	2	VERB		source
+расклеенные	2	VERB		source
+расклеились	2	VERB		source
+расклеиться	2	VERB		source
+раскошеливаться	2	VERB		source
+раскрепощенной	2	ADJECTIVE	раскрепощенный	family
+раскрепощенные	2	ADJECTIVE	раскрепощенный	family
+раскричался	2	VERB		source
+раскроил	2	VERB		source
+раскроить	2	VERB		source
+раскудрявый	2	ADJECTIVE		source
+раскупят	2	VERB		source
+распаляет	2	VERB		source
+распашонки	2	NOUN,OTHER		source
+распереживался	2	VERB		source
+распинался	2	VERB		source
+распинаться	2	VERB		source
+распинаюсь	2	VERB		source
+распихать	2	VERB		source
+расплылась	2	VERB		source
+распогодилось	2	VERB		source
+распоясался	2	VERB		source
+распробовал	2	VERB		source
+распробовали	2	VERB		source
+распробовать	2	VERB		source
+распухшей	2	VERB		source
+распухшие	2	VERB		source
+распылен	2	VERB	распылить	family
+расселась	2	VERB		source
+расселенных	2	VERB	расселить	family
+расселят	2	VERB		source
+рассиживаться	2	VERB		source
+расстаетесь	2	VERB	расстаться	family
+расстегнулся	2	VERB		source
+расстегнутом	2	VERB	расстегнуть	family
+расступается	2	VERB		source
+рассчеты	2	NOUN,OTHER	рассчет	family
+рассыпавшиеся	2	VERB		source
+рассыпется	2	VERB		source
+растрепанная	2	VERB	растрепать	family
+растрепанной	2	VERB	растрепать	family
+растрепанные	2	VERB	растрепать	family
+растрепанный	2	VERB,ADJECTIVE		source
+растрепанными	2	VERB	растрепать	family
+растрогалась	2	VERB		source
+растрогался	2	VERB		source
+растрогана	2	VERB		source
+раструбили	2	VERB		source
+растрясти	2	VERB		source
+расхватают	2	VERB		source
+расхватывают	2	VERB		source
+расхотел	2	VERB		source
+расцарапал	2	VERB		source
+расцарапать	2	VERB		source
+расцеловала	2	VERB		source
+расческе	2	NOUN,OTHER	расческа	family
+расчетливая	2	ADJECTIVE	расчетливый	family
+расчетливого	2	ADJECTIVE	расчетливый	family
+расчетливой	2	ADJECTIVE	расчетливый	family
+расчетливые	2	ADJECTIVE	расчетливый	family
+расчетливым	2	ADJECTIVE	расчетливый	family
+расчетному	2	ADJECTIVE	расчетный	family
+расчлененных	2	VERB	расчленить	family
+расшатанной	2	VERB		source
+расшатанные	2	VERB		source
+расшатаны	2	VERB		source
+расшиб	2	NOUN,VERB,OTHER		source
+расшумелись	2	VERB		source
+расщедрилась	2	VERB		source
+рванем	2	VERB	рвануть	family
+рвущаяся	2	VERB		source
+рвущие	2	VERB		source
+ревущей	2	VERB		source
+режиссерах	2	NOUN,OTHER	режиссер	family
+режиссерскому	2	ADJECTIVE	режиссерский	family
+резался	2	VERB		source
+резанные	2	VERB		source
+резанул	2	VERB		source
+резануло	2	VERB		source
+резаться	2	VERB		source
+ресторанно	2	ADJECTIVE		source
+рецептик	2	NOUN,OTHER		source
+решенная	2	VERB	решить	family
+решенном	2	VERB	решить	family
+решенную	2	VERB	решить	family
+решенными	2	VERB	решить	family
+решенных	2	VERB	решить	family
+решенья	2	NOUN,OTHER		source
+ржачно	2	ADJECTIVE		source
+ржунимагу	2	OTHER		source
+риканского	2	ADJECTIVE	риканский	family
+риканской	2	ADJECTIVE	риканский	family
+римейка	2	NOUN,OTHER	римейк	family
+рискнете	2	VERB	рискнуть	family
+рисково	2	OTHER		source
+рифленой	2	ADJECTIVE	рифленый	family
+риэлторских	2	ADJECTIVE		source
+робейте	2	VERB		source
+робею	2	VERB		source
+робея	2	VERB		source
+ровняться	2	VERB		source
+родственничков	2	NOUN,OTHER		source
+рожденному	2	ADJECTIVE	рожденный	family
+рожденную	2	ADJECTIVE	рожденный	family
+ройсе	2	NOUN,OTHER	ройс	family
+ройсов	2	NOUN,OTHER	ройс	family
+ролльная	2	ADJECTIVE	ролльный	family
+ролльной	2	ADJECTIVE	ролльный	family
+рольщик	2	NOUN,OTHER		source
+ромки	2	NOUN,OTHER		source
+росточек	2	NOUN,OTHER		source
+рубанул	2	VERB		source
+рубануть	2	VERB		source
+рубиново	2	OTHER		source
+рубликов	2	NOUN,OTHER		source
+рулады	2	NOUN,OTHER		source
+румяней	2	VERB		source
+рученьки	2	NOUN,OTHER		source
+ручищами	2	NOUN,OTHER		source
+ручищи	2	NOUN,OTHER		source
+ручонку	2	NOUN,OTHER		source
+рыбопосадочного	2	ADJECTIVE	рыбопосадочный	rule
+рыгает	2	VERB		source
+рыгать	2	VERB		source
+рыгнул	2	VERB		source
+рыданья	2	NOUN,OTHER		source
+рыженькой	2	ADJECTIVE		source
+рыженькую	2	ADJECTIVE		source
+рыскает	2	VERB		source
+рыскают	2	VERB		source
+рыцарски	2	ADJECTIVE,OTHER		source
+рюмашку	2	NOUN,OTHER		source
+рябило	2	VERB		source
+рявкает	2	VERB		source
+рявкнул	2	VERB		source
+рявкнула	2	VERB		source
+савеловского	2	ADJECTIVE	савеловский	family
+савеловской	2	ADJECTIVE	савеловский	family
+савеловском	2	ADJECTIVE	савеловский	family
+саднит	2	VERB		source
+садомазо	2	NOUN,OTHER		source
+салфеточки	2	NOUN,OTHER		source
+самобранка	2	NOUN,OTHER		source
+самовлюбленная	2	ADJECTIVE	самовлюбленный	family
+самовлюбленного	2	ADJECTIVE	самовлюбленный	family
+самовлюбленной	2	ADJECTIVE	самовлюбленный	family
+самовлюбленные	2	ADJECTIVE	самовлюбленный	family
+самовлюбленным	2	ADJECTIVE	самовлюбленный	family
+самовлюбленных	2	ADJECTIVE	самовлюбленный	family
+самогонка	2	NOUN,OTHER		source
+самогонки	2	NOUN,OTHER		source
+самогонку	2	NOUN,OTHER		source
+самолетиков	2	NOUN,OTHER	самолетик	family
+самопровозглашенные	2	ADJECTIVE	самопровозглашенный	family
+самоуспокоения	2	NOUN,OTHER		source
+сапен	2	ADJECTIVE	сапный	rule
+сашиной	2	ADJECTIVE,OTHER		source
+сбегутся	2	VERB		source
+сбежалась	2	VERB		source
+сберкнижке	2	NOUN,OTHER		source
+сберкнижки	2	NOUN,OTHER		source
+сбирается	2	VERB		source
+сбрендили	2	VERB		source
+сваленные	2	VERB		source
+свалял	2	VERB		source
+сварганил	2	VERB		source
+сварганили	2	VERB		source
+сведенья	2	NOUN,OTHER		source
+свежак	2	NOUN,OTHER		source
+свежачок	2	NOUN,OTHER		source
+свежеиспеченного	2	ADJECTIVE	свежеиспеченный	family
+свежемолотый	2	ADJECTIVE		source
+свежемороженой	2	ADJECTIVE	свежемороженый	rule
+свеженьким	2	ADJECTIVE		source
+свеженьких	2	ADJECTIVE		source
+свеженького	2	ADJECTIVE		source
+свеженькое	2	ADJECTIVE		source
+свеженькой	2	ADJECTIVE		source
+свеженькую	2	ADJECTIVE		source
+свежескошенной	2	ADJECTIVE		source
+сверкнул	2	VERB		source
+сверкнули	2	VERB		source
+сверкнуло	2	VERB		source
+сверкнуть	2	VERB		source
+свернется	2	VERB	свернуться	family
+свернешь	2	VERB	свернуть	family
+свернутую	2	VERB	свернуть	family
+сверстать	2	VERB		source
+свертке	2	NOUN,OTHER	сверток	family
+свертков	2	NOUN,OTHER	сверток	family
+свертком	2	NOUN,OTHER	сверток	family
+сверхнормативные	2	ADJECTIVE	сверхнормативный	rule
+сверхтонкие	2	ADJECTIVE		source
+свершаются	2	VERB		source
+свесил	2	VERB		source
+светленькая	2	ADJECTIVE	светленький	rule
+свидомых	2	ADJECTIVE		source
+свининки	2	NOUN,OTHER		source
+свинтил	2	VERB		source
+сволота	2	NOUN,OTHER		source
+сглатывает	2	VERB		source
+сглатывая	2	VERB		source
+сглотнуть	2	VERB		source
+сглупил	2	VERB		source
+сглупила	2	VERB		source
+сгниешь	2	VERB	сгнить	family
+сгноить	2	VERB		source
+сгодился	2	VERB		source
+сгодиться	2	VERB		source
+сгодятся	2	VERB		source
+сгожусь	2	VERB		source
+сготовить	2	VERB		source
+сгребли	2	VERB		source
+сгрести	2	VERB		source
+сгущенка	2	NOUN,OTHER		source
+сгущенным	2	VERB	сгустить	family
+сдернуть	2	VERB		source
+сдобрить	2	VERB		source
+сдобровать	2	VERB		source
+сдуваются	2	VERB		source
+сдуется	2	VERB		source
+сдулась	2	VERB		source
+сдулись	2	VERB		source
+сдурели	2	VERB		source
+сдюжит	2	VERB		source
+секретики	2	NOUN,OTHER		source
+секутся	2	VERB		source
+селекторного	2	ADJECTIVE		source
+селекторном	2	ADJECTIVE		source
+семерок	2	NOUN,OTHER	семерка	family
+семиместного	2	ADJECTIVE	семиместный	rule
+серебрится	2	VERB		source
+серебрянная	2	ADJECTIVE	серебрянный	family
+серебрянную	2	ADJECTIVE	серебрянный	family
+сережками	2	NOUN,OTHER	сережка	family
+сережках	2	NOUN,OTHER	сережка	family
+серийник	2	NOUN,OTHER		source
+серчай	2	VERB		source
+серьезнейшая	2	ADJECTIVE	серьезнейший	family
+серьезнейшее	2	ADJECTIVE	серьезнейший	family
+серьезнейшей	2	ADJECTIVE	серьезнейший	family
+серьезнейшие	2	VERB	серьезнейший	family
+серьезнейший	2	ADJECTIVE		source
+серьёзке	2	NOUN,OTHER		source
+сестренок	2	NOUN,OTHER	сестренка	family
+сетевики	2	NOUN,OTHER		source
+сетевиков	2	NOUN,OTHER		source
+сжевал	2	VERB		source
+сжился	2	VERB		source
+сжирают	2	VERB		source
+сжиться	2	VERB		source
+сиганула	2	VERB		source
+сигануть	2	VERB		source
+сигаретка	2	NOUN,OTHER		source
+сигать	2	VERB		source
+сиденьи	2	NOUN,OTHER	сиденья	family
+симпотная	2	ADJECTIVE		source
+симпотный	2	ADJECTIVE		source
+сиренево	2	ADJECTIVE,OTHER		source
+сисястая	2	ADJECTIVE		source
+сифилитик	2	NOUN,OTHER		source
+скакнул	2	VERB		source
+скакнули	2	VERB		source
+скалит	2	VERB		source
+скалится	2	VERB		source
+скандалистка	2	NOUN,OTHER		source
+сквознячок	2	NOUN,OTHER		source
+скидочку	2	NOUN,OTHER		source
+скидываемся	2	VERB		source
+скидывались	2	VERB		source
+скидываться	2	VERB		source
+скидываются	2	VERB		source
+скинутся	2	VERB		source
+скисли	2	VERB		source
+скисло	2	VERB		source
+склеились	2	VERB		source
+склизкие	2	ADJECTIVE		source
+склизкий	2	ADJECTIVE		source
+скорбить	2	VERB		source
+скоренько	2	OTHER		source
+скорчил	2	VERB		source
+скорчила	2	VERB		source
+скотски	2	OTHER		source
+скрам	2	NOUN,OTHER	скра	family
+скрепленная	2	VERB	скрепить	family
+скривился	2	VERB		source
+скрипнул	2	VERB		source
+скрипнула	2	VERB		source
+скромничай	2	VERB		source
+скромничайте	2	VERB		source
+скромняга	2	NOUN,OTHER		source
+скрупулезное	2	ADJECTIVE	скрупулезный	family
+скрупулезной	2	ADJECTIVE	скрупулезный	family
+скрюченные	2	VERB		source
+скрючило	2	VERB		source
+скрючился	2	VERB		source
+скудеет	2	VERB		source
+скукожилась	2	VERB		source
+скурил	2	VERB		source
+скутерист	2	NOUN,OTHER		source
+скучища	2	NOUN,OTHER		source
+скучнейший	2	ADJECTIVE		source
+слабачка	2	NOUN,OTHER		source
+слабинку	2	NOUN,OTHER		source
+слабовата	2	ADJECTIVE		source
+слабоваты	2	ADJECTIVE		source
+сладилось	2	VERB		source
+слазил	2	VERB		source
+слазить	2	VERB		source
+слазь	2	VERB		source
+слегонца	2	OTHER		source
+следак	2	NOUN,OTHER		source
+следкома	2	NOUN,OTHER		source
+следущая	2	ADJECTIVE	следущий	family
+следущую	2	ADJECTIVE	следущий	family
+слезная	2	ADJECTIVE	слезный	family
+слезные	2	ADJECTIVE	слезный	family
+слетятся	2	VERB		source
+слиняла	2	VERB		source
+слиняли	2	VERB		source
+слипшиеся	2	VERB		source
+словоблудие	2	NOUN,OTHER		source
+словоблудием	2	NOUN,OTHER		source
+словоблудия	2	NOUN,OTHER		source
+сложносочиненные	2	VERB	сложносочиненный	family
+слопает	2	VERB		source
+слопала	2	VERB		source
+слопали	2	VERB		source
+слукавил	2	VERB		source
+слыхивал	2	VERB		source
+слыхивали	2	VERB		source
+слышан	2	VERB		source
+слышьте	2	VERB		source
+слэнг	2	NOUN,OTHER		source
+слюбится	2	VERB		source
+смачный	2	ADJECTIVE		source
+смежники	2	NOUN,OTHER		source
+смекнула	2	VERB		source
+смехота	2	NOUN,OTHER		source
+смилуется	2	VERB		source
+смолкали	2	VERB		source
+смолчал	2	VERB		source
+сморкается	2	VERB		source
+сморкался	2	VERB		source
+сморозила	2	VERB		source
+сморщилась	2	VERB		source
+сморщились	2	VERB		source
+смоталась	2	VERB		source
+смотались	2	VERB		source
+смотаюсь	2	VERB		source
+смсками	2	NOUN,OTHER		source
+смской	2	NOUN,OTHER		source
+смсок	2	NOUN,OTHER		source
+смурной	2	ADJECTIVE		source
+смутились	2	VERB		source
+смущенная	2	ADJECTIVE	смущенный	family
+смущенной	2	ADJECTIVE	смущенный	family
+смущенным	2	ADJECTIVE	смущенный	family
+смыслил	2	VERB		source
+смыслите	2	VERB		source
+смыслишь	2	VERB		source
+смышленая	2	ADJECTIVE	смышленый	family
+смышленые	2	ADJECTIVE	смышленый	family
+смышленым	2	ADJECTIVE	смышленый	family
+смягченный	2	VERB	смягчить	family
+снегоуборщика	2	NOUN,OTHER		source
+сникли	2	VERB		source
+собачим	2	VERB		source
+собачиться	2	VERB		source
+соблаговолит	2	VERB		source
+соболезновать	2	VERB		source
+соболезнуем	2	VERB		source
+собстве	2	NOUN,OTHER		source
+совершеннейшая	2	ADJECTIVE		source
+совершеннейшее	2	ADJECTIVE		source
+совковой	2	ADJECTIVE		source
+согласье	2	NOUN,OTHER		source
+согласья	2	NOUN,OTHER		source
+согнется	2	VERB	согнуться	family
+согрет	2	VERB		source
+согрета	2	VERB		source
+согреты	2	VERB		source
+согретые	2	VERB		source
+содранной	2	VERB		source
+содрогнется	2	VERB	содрогнуться	family
+сожаленья	2	NOUN,OTHER		source
+сожженное	2	ADJECTIVE	сожженный	family
+сожженную	2	ADJECTIVE	сожженный	family
+сожженными	2	ADJECTIVE	сожженный	family
+сокрушен	2	VERB	сокрушить	family
+сокрушенно	2	ADJECTIVE,OTHER		source
+солено	2	VERB		source
+соленьями	2	NOUN,OTHER		source
+солим	2	VERB		source
+солнцепек	2	NOUN,OTHER		source
+сопела	2	VERB		source
+сопеть	2	VERB		source
+сопоставьте	2	VERB		source
+сопрут	2	VERB		source
+сопят	2	VERB		source
+соседушка	2	NOUN,OTHER		source
+соседушки	2	NOUN,OTHER		source
+сосем	2	VERB		source
+соскрести	2	VERB		source
+состраданье	2	NOUN,OTHER		source
+сострил	2	VERB		source
+состроил	2	VERB		source
+сосчитаны	2	VERB		source
+сотворенного	2	VERB	сотворить	family
+сотворенное	2	VERB	сотворить	family
+сотворенный	2	VERB	сотворить	family
+сотрясли	2	VERB		source
+сохраненную	2	VERB	сохранить	family
+соцвыплат	2	NOUN,OTHER		source
+социалка	2	NOUN,OTHER		source
+социалке	2	NOUN,OTHER		source
+социалки	2	NOUN,OTHER		source
+соцнормы	2	NOUN,OTHER		source
+соцобязательства	2	NOUN,OTHER		source
+соцполитики	2	NOUN,OTHER		source
+соцстрах	2	NOUN,OTHER		source
+соцсферы	2	NOUN,OTHER		source
+спалилась	2	VERB		source
+спалились	2	VERB		source
+спалиться	2	VERB		source
+спасемся	2	VERB	спасться	family
+спасенную	2	ADJECTIVE	спасенный	family
+спасенным	2	ADJECTIVE	спасенный	family
+спасенными	2	ADJECTIVE	спасенный	family
+спецагенты	2	NOUN,OTHER		source
+спецкомиссию	2	NOUN,OTHER		source
+спецпредложение	2	NOUN,OTHER		source
+спецпредложения	2	NOUN,OTHER		source
+спецтехникой	2	NOUN,OTHER		source
+спиногрызы	2	NOUN,OTHER		source
+сплоченное	2	VERB	сплотить	family
+сплоченными	2	VERB	сплотить	family
+сплошняком	2	NOUN,OTHER		source
+сплыло	2	VERB		source
+сплюнь	2	VERB		source
+спозаранок	2	OTHER		source
+сползая	2	VERB		source
+споткнешься	2	VERB	споткнуться	family
+спохватиться	2	VERB		source
+спохватывается	2	VERB		source
+справочку	2	NOUN,OTHER		source
+спросится	2	VERB		source
+спросонок	2	OTHER		source
+спуталась	2	VERB		source
+спутались	2	VERB		source
+спутался	2	VERB		source
+спятили	2	VERB		source
+спятить	2	VERB		source
+спёрла	2	VERB		source
+спёрли	2	VERB		source
+срамота	2	NOUN,OTHER		source
+среднедушевых	2	ADJECTIVE		source
+средненький	2	ADJECTIVE		source
+средненько	2	ADJECTIVE,OTHER		source
+срезаем	2	VERB		source
+срезаю	2	VERB		source
+стабфонда	2	NOUN,OTHER		source
+стажерам	2	NOUN,OTHER	стажер	family
+стажеру	2	NOUN,OTHER	стажер	family
+станови	2	VERB		source
+становит	2	VERB		source
+становить	2	VERB		source
+старанья	2	NOUN,OTHER		source
+стариковски	2	ADJECTIVE,OTHER		source
+старовата	2	ADJECTIVE		source
+стартаперов	2	NOUN,OTHER		source
+стартаперы	2	NOUN,OTHER		source
+старшенький	2	ADJECTIVE		source
+старьевщик	2	NOUN,OTHER		source
+старьевщика	2	NOUN,OTHER		source
+старят	2	VERB		source
+статы	2	NOUN,OTHER		source
+стебелек	2	NOUN,OTHER		source
+стеганые	2	VERB	стеганый	family
+стенает	2	VERB		source
+стенать	2	VERB		source
+стеночке	2	NOUN,OTHER		source
+стеночки	2	NOUN,OTHER		source
+стерпится	2	VERB		source
+стертой	2	ADJECTIVE	стертый	family
+стертый	2	VERB,ADJECTIVE		source
+стертых	2	ADJECTIVE	стертый	family
+стеснен	2	VERB	стеснить	family
+стиралка	2	NOUN,OTHER		source
+стиралки	2	NOUN,OTHER		source
+стиралку	2	NOUN,OTHER		source
+стисни	2	VERB		source
+стиснул	2	VERB		source
+столкнет	2	VERB	столкнуть	family
+столкнешься	2	VERB	столкнуться	family
+стопэ	2	OTHER		source
+страшат	2	VERB		source
+страшненькие	2	ADJECTIVE		source
+страшненький	2	ADJECTIVE		source
+стрельнет	2	VERB	стрельнуть	family
+стремная	2	ADJECTIVE	стремный	family
+стремное	2	ADJECTIVE	стремный	family
+стремные	2	ADJECTIVE	стремный	family
+стремным	2	ADJECTIVE	стремный	family
+стриптизершу	2	NOUN,OTHER	стриптизерша	family
+стройнит	2	VERB		source
+стройфирмы	2	NOUN,OTHER		source
+строчишь	2	VERB		source
+стружечных	2	ADJECTIVE		source
+струнки	2	NOUN,OTHER		source
+струнку	2	NOUN,OTHER		source
+струсила	2	VERB		source
+струсит	2	VERB		source
+струсить	2	VERB		source
+струсишь	2	VERB		source
+струхнул	2	VERB		source
+стряпает	2	VERB		source
+стряпала	2	VERB		source
+стряслась	2	VERB		source
+студентик	2	NOUN,OTHER		source
+студеную	2	ADJECTIVE	студеный	family
+стукнулись	2	VERB		source
+стукнуться	2	VERB		source
+стучащие	2	VERB		source
+стушевался	2	VERB		source
+стыдного	2	ADJECTIVE		source
+стыдным	2	ADJECTIVE		source
+стырила	2	VERB		source
+стырили	2	VERB		source
+субсидированные	2	VERB		source
+суденышко	2	NOUN,OTHER		source
+сумашедшего	2	VERB	сумашедший	family
+сумашедшей	2	VERB	сумашедший	family
+сунешься	2	VERB		source
+сунулась	2	VERB		source
+сунулись	2	VERB		source
+суперский	2	ADJECTIVE		source
+сурдинку	2	NOUN,OTHER		source
+сухпайки	2	NOUN,OTHER		source
+сучары	2	NOUN,OTHER		source
+сушеное	2	ADJECTIVE	сушеный	family
+сушеным	2	ADJECTIVE	сушеный	family
+сфоткал	2	VERB		source
+сфоткала	2	VERB		source
+сфоткаю	2	VERB		source
+схлопнется	2	VERB		source
+схлопочешь	2	VERB		source
+схлынет	2	VERB		source
+схлынул	2	VERB		source
+схлынула	2	VERB		source
+сходняк	2	NOUN,OTHER		source
+сцапали	2	VERB		source
+сцапать	2	VERB		source
+счастливою	2	ADJECTIVE		source
+счетчикам	2	NOUN,OTHER	счетчик	family
+счетчике	2	NOUN,OTHER	счетчик	family
+съемное	2	ADJECTIVE	съемный	family
+съемном	2	ADJECTIVE	съемный	family
+съемочным	2	ADJECTIVE	съемочный	family
+съемщик	2	NOUN,OTHER		source
+сыкло	2	NOUN,OTHER		source
+сымай	2	VERB		source
+сыпет	2	VERB		source
+сыроват	2	ADJECTIVE		source
+сыровато	2	ADJECTIVE,OTHER		source
+сыроподобных	2	ADJECTIVE	сыроподобный	rule
+сыщется	2	VERB		source
+сэконд	2	NOUN,OTHER		source
+сюсюканье	2	NOUN,OTHER		source
+сюсюкать	2	VERB		source
+сюсюкаться	2	VERB		source
+тадам	2	NOUN,OTHER	тада	family
+таежном	2	ADJECTIVE	таежный	family
+талдычат	2	VERB		source
+талдычит	2	VERB		source
+талончик	2	NOUN,OTHER		source
+талончики	2	NOUN,OTHER		source
+тамбовчане	2	NOUN,OTHER		source
+тарахтит	2	VERB		source
+таращит	2	VERB		source
+таскается	2	VERB		source
+таскались	2	VERB		source
+таскался	2	VERB		source
+таскаются	2	VERB		source
+татуха	2	NOUN,OTHER		source
+татухи	2	NOUN,OTHER		source
+татуху	2	NOUN,OTHER		source
+татушки	2	NOUN,OTHER		source
+твитит	2	VERB		source
+твитить	2	VERB		source
+твитнула	2	VERB		source
+твитнуть	2	VERB		source
+телевиденье	2	NOUN,OTHER		source
+теленком	2	NOUN,OTHER	теленок	family
+телеприставка	2	NOUN,OTHER		source
+телестройки	2	NOUN,OTHER		source
+телочка	2	NOUN,OTHER	телочек	rule
+телочку	2	NOUN,OTHER	телочек	rule
+темечко	2	NOUN,OTHER		source
+темненькая	2	ADJECTIVE	темненький	rule
+темпура	2	NOUN,OTHER		source
+теперича	2	OTHER		source
+тепленькая	2	ADJECTIVE	тепленький	family
+тепленькие	2	ADJECTIVE	тепленький	family
+тепленьким	2	ADJECTIVE	тепленький	family
+тепленькими	2	ADJECTIVE	тепленький	family
+тепленькое	2	ADJECTIVE	тепленький	family
+теплопотребления	2	NOUN,OTHER		source
+тертая	2	ADJECTIVE	тертый	family
+тертой	2	ADJECTIVE	тертый	family
+тетеньке	2	NOUN,OTHER	тетенька	family
+теткам	2	NOUN,OTHER	тетка	family
+тетками	2	NOUN,OTHER	тетка	family
+тетрадочку	2	NOUN,OTHER		source
+тетушек	2	NOUN,OTHER	тетушка	family
+техпаспорта	2	NOUN,OTHER		source
+типчик	2	NOUN,OTHER		source
+тиснул	2	VERB		source
+титушка	2	NOUN,OTHER		source
+титушкам	2	NOUN,OTHER		source
+ткнет	2	VERB	ткнуть	family
+ткнулась	2	VERB		source
+товарищески	2	ADJECTIVE,OTHER		source
+товаропроводящей	2	ADJECTIVE	товаропроводящий	rule
+толстенькая	2	ADJECTIVE		source
+толстенькие	2	ADJECTIVE		source
+тоненько	2	OTHER		source
+топленом	2	ADJECTIVE	топленый	family
+топленым	2	ADJECTIVE	топленый	family
+топнул	2	VERB		source
+топнуть	2	VERB		source
+топорщится	2	VERB		source
+торкает	2	VERB		source
+торкнуло	2	VERB		source
+тормознутый	2	ADJECTIVE		source
+тормошить	2	VERB		source
+точеная	2	ADJECTIVE	точеный	family
+точеные	2	ADJECTIVE	точеный	family
+точеный	2	ADJECTIVE		source
+точечки	2	NOUN,OTHER		source
+тпру	2	OTHER		source
+травились	2	VERB		source
+травился	2	VERB		source
+травятся	2	VERB		source
+транспортере	2	NOUN,OTHER	транспортер	family
+транспортером	2	NOUN,OTHER	транспортер	family
+трансфертное	2	ADJECTIVE	трансфертный	rule
+трапезничать	2	VERB		source
+треволнений	2	NOUN,OTHER		source
+трезветь	2	VERB		source
+трезвонить	2	VERB		source
+трезвонят	2	VERB		source
+треклятый	2	ADJECTIVE		source
+тренажером	2	NOUN,OTHER	тренажер	family
+трепались	2	VERB		source
+трепался	2	VERB		source
+трепач	2	NOUN,OTHER		source
+треплется	2	VERB		source
+треплются	2	VERB		source
+трескать	2	VERB		source
+трехзначные	2	ADJECTIVE	трехзначный	family
+трехзначных	2	ADJECTIVE	трехзначный	family
+трехколесном	2	ADJECTIVE	трехколесный	family
+трехколесных	2	ADJECTIVE	трехколесный	family
+трехкомнатные	2	ADJECTIVE	трехкомнатный	family
+трехкомнатных	2	ADJECTIVE	трехкомнатный	family
+трехкратном	2	ADJECTIVE	трехкратный	family
+трехлитровую	2	ADJECTIVE	трехлитровый	family
+трехлитровые	2	ADJECTIVE	трехлитровый	family
+трехлитровый	2	ADJECTIVE		source
+трехмесячная	2	ADJECTIVE	трехмесячный	family
+трехметровой	2	ADJECTIVE	трехметровый	family
+трехметровую	2	ADJECTIVE	трехметровый	family
+трехстороннюю	2	ADJECTIVE	трехсторонний	family
+трехступенчатого	2	ADJECTIVE	трехступенчатый	family
+трехцветным	2	ADJECTIVE	трехцветный	family
+трехчасовая	2	ADJECTIVE		source
+трехчасовую	2	ADJECTIVE		source
+трехчасовые	2	ADJECTIVE		source
+триков	2	ADJECTIVE		source
+троечка	2	NOUN,OTHER		source
+трожьте	2	VERB		source
+троими	2	OTHER		source
+трудоемкое	2	ADJECTIVE	трудоемкий	family
+трудоустраивать	2	VERB		source
+трудоустраивают	2	VERB		source
+труселях	2	NOUN,OTHER		source
+трюфельным	2	ADJECTIVE		source
+тряпицу	2	NOUN,OTHER		source
+тряхануло	2	VERB		source
+тряхнем	2	VERB	тряхнуть	family
+тряхнет	2	VERB	тряхнуть	family
+тужится	2	VERB		source
+тужиться	2	VERB		source
+тужьтесь	2	VERB		source
+туманит	2	VERB		source
+тупеют	2	VERB		source
+туркомпаний	2	NOUN,OTHER		source
+туркомпания	2	NOUN,OTHER		source
+турнули	2	VERB		source
+турпоездки	2	NOUN,OTHER		source
+тусила	2	VERB		source
+тусим	2	VERB		source
+тусит	2	VERB		source
+тусишь	2	VERB		source
+туску	2	NOUN,OTHER		source
+тусят	2	VERB		source
+тухляк	2	NOUN,OTHER		source
+тухлятиной	2	NOUN,OTHER		source
+тушеного	2	ADJECTIVE	тушеный	family
+тушеным	2	ADJECTIVE	тушеный	family
+тысячекратно	2	ADJECTIVE,OTHER		source
+тьмою	2	NOUN,OTHER		source
+тягомотина	2	NOUN,OTHER		source
+тягомотину	2	NOUN,OTHER		source
+тяжеленная	2	ADJECTIVE		source
+тяжеленные	2	ADJECTIVE		source
+тяжеленный	2	ADJECTIVE		source
+тяжеловат	2	ADJECTIVE		source
+тяпнул	2	VERB		source
+тяпнуть	2	VERB		source
+тёлочек	2	NOUN,OTHER		source
+тёлочка	2	NOUN,OTHER		source
+тёлочки	2	NOUN,OTHER		source
+тёлочку	2	NOUN,OTHER		source
+убиваешься	2	VERB		source
+убивайся	2	VERB		source
+убиваюсь	2	VERB		source
+ублажения	2	NOUN,OTHER		source
+уболтал	2	VERB		source
+уболтать	2	VERB		source
+увеличи	2	VERB	увеличить	family
+увлажненной	2	VERB	увлажнить	family
+увлеченной	2	ADJECTIVE	увлеченный	family
+уволокли	2	VERB		source
+увязалась	2	VERB		source
+увязались	2	VERB		source
+угнетен	2	ADJECTIVE	угнетенный	family
+угнетенное	2	ADJECTIVE	угнетенный	family
+угнетенной	2	ADJECTIVE	угнетенный	family
+угнетенный	2	VERB,ADJECTIVE		source
+уголовка	2	NOUN,OTHER		source
+уголовки	2	NOUN,OTHER		source
+уголовку	2	NOUN,OTHER		source
+уголочке	2	NOUN,OTHER		source
+угомонилась	2	VERB		source
+угомонился	2	VERB		source
+угомонишься	2	VERB		source
+угомонятся	2	VERB		source
+угорел	2	VERB,ADJECTIVE		source
+угорелая	2	ADJECTIVE		source
+угорелые	2	ADJECTIVE		source
+уготованы	2	VERB		source
+угрохали	2	VERB		source
+угум	2	OTHER		source
+уделаем	2	VERB		source
+уделает	2	VERB		source
+уделали	2	VERB		source
+уделать	2	VERB		source
+уделывает	2	VERB		source
+удивленного	2	VERB	удивить	family
+удивленными	2	VERB	удивить	family
+удивленных	2	VERB	удивить	family
+удивленье	2	NOUN,OTHER		source
+удовлетворенными	2	VERB	удовлетворить	family
+удовлетворенных	2	VERB	удовлетворить	family
+удружил	2	VERB		source
+удручают	2	VERB		source
+удумала	2	VERB		source
+удэнского	2	ADJECTIVE	удэнский	family
+удэнском	2	ADJECTIVE	удэнский	family
+уединенные	2	ADJECTIVE	уединенный	family
+уединенье	2	NOUN,OTHER		source
+уесть	2	VERB		source
+ужаснейшая	2	ADJECTIVE		source
+ужаснейшее	2	ADJECTIVE		source
+ужаснейший	2	ADJECTIVE		source
+ужаснейших	2	ADJECTIVE		source
+ужаться	2	VERB		source
+ужимок	2	NOUN,OTHER		source
+уймутся	2	VERB		source
+укатали	2	VERB		source
+укатилась	2	VERB		source
+укатился	2	VERB		source
+укатить	2	VERB		source
+укольчик	2	NOUN,OTHER		source
+украдем	2	VERB		source
+украдешь	2	VERB		source
+укутанная	2	VERB		source
+укутаться	2	VERB		source
+уламывать	2	VERB		source
+улетная	2	ADJECTIVE	улетный	family
+уличающие	2	VERB		source
+уличенного	2	VERB	уличить	family
+уличенный	2	VERB	уличить	family
+уличенным	2	VERB	уличить	family
+умаслить	2	VERB		source
+уматывай	2	VERB		source
+умаялся	2	VERB		source
+умеючи	2	VERB,OTHER		source
+умилился	2	VERB		source
+умиротворенная	2	VERB	умиротворить	family
+умиротворенной	2	VERB	умиротворить	family
+умиротворенный	2	VERB	умиротворить	family
+умиротворенным	2	VERB	умиротворить	family
+умиротворяюще	2	OTHER		source
+умишком	2	NOUN,OTHER		source
+умнеет	2	VERB		source
+умнейшая	2	ADJECTIVE	умнейший	rule
+умнейшего	2	ADJECTIVE	умнейший	rule
+умнейшие	2	ADJECTIVE	умнейший	rule
+умнейшим	2	ADJECTIVE	умнейший	rule
+умненький	2	ADJECTIVE		source
+умнеют	2	VERB		source
+умножится	2	VERB		source
+умотал	2	VERB		source
+умотала	2	VERB		source
+умотать	2	VERB		source
+умудренные	2	ADJECTIVE	умудренный	family
+умудрится	2	VERB		source
+умудряемся	2	VERB		source
+умудряетесь	2	VERB		source
+унего	2	ADJECTIVE	уний	family
+унималась	2	VERB		source
+унимались	2	VERB		source
+унимаются	2	VERB		source
+упертая	2	ADJECTIVE	упертый	family
+упертым	2	ADJECTIVE	упертый	family
+упорхнула	2	VERB		source
+упрекнет	2	VERB	упрекнуть	family
+упрекнешь	2	VERB	упрекнуть	family
+упростится	2	VERB		source
+упрощенному	2	ADJECTIVE	упрощенный	family
+урезают	2	VERB		source
+урезая	2	VERB		source
+уродились	2	VERB		source
+уродилось	2	VERB		source
+уродится	2	VERB		source
+уродская	2	ADJECTIVE		source
+уродский	2	ADJECTIVE		source
+уродской	2	ADJECTIVE		source
+усекла	2	VERB		source
+усекли	2	VERB		source
+усеченном	2	ADJECTIVE	усеченный	family
+уснем	2	VERB	уснуть	family
+уснете	2	VERB	уснуть	family
+усохла	2	VERB		source
+устаканилось	2	VERB		source
+устремленная	2	VERB	устремить	family
+устремленных	2	VERB	устремить	family
+устремляя	2	VERB		source
+усыновленными	2	VERB	усыновить	family
+утепленный	2	VERB	утеплить	family
+утесу	2	NOUN,OTHER	утес	family
+утечь	2	VERB		source
+утилизационного	2	ADJECTIVE	утилизационный	rule
+утирает	2	VERB		source
+утирать	2	VERB		source
+утирая	2	VERB		source
+утихнут	2	VERB		source
+утихнуть	2	VERB		source
+уткнулись	2	VERB		source
+утомленное	2	VERB	утомить	family
+утомленной	2	VERB	утомить	family
+утомленным	2	VERB	утомить	family
+утомленными	2	VERB	утомить	family
+уточненного	2	VERB	уточнить	family
+уточненную	2	VERB	уточнить	family
+уточненных	2	VERB	уточнить	family
+утреца	2	NOUN,OTHER		source
+утроится	2	VERB		source
+утряслось	2	VERB		source
+утягивающее	2	VERB	утягивающий	rule
+ухает	2	VERB		source
+ухажеры	2	NOUN,OTHER	ухажер	family
+ухали	2	VERB		source
+ухать	2	VERB		source
+ухают	2	VERB		source
+ухитряются	2	VERB		source
+ухмыльнувшись	2	VERB		source
+ухмыльнулась	2	VERB		source
+ухнул	2	VERB		source
+уцененных	2	VERB	уценить	family
+участился	2	VERB		source
+участливо	2	ADJECTIVE,OTHER		source
+учетный	2	ADJECTIVE		source
+учиненной	2	VERB	учинить	family
+учудил	2	VERB		source
+учудить	2	VERB		source
+ушиблась	2	VERB		source
+ушибленное	2	VERB		source
+ушиблись	2	VERB		source
+ушить	2	VERB		source
+ушлёпок	2	NOUN,OTHER		source
+ущемленным	2	VERB	ущемить	family
+уязвленное	2	VERB	уязвить	family
+файло	2	NOUN,OTHER		source
+фанатеет	2	VERB		source
+фанател	2	VERB		source
+фанатею	2	VERB		source
+фартит	2	VERB		source
+фашиствующие	2	ADJECTIVE		source
+фашиствующих	2	ADJECTIVE		source
+феерически	2	ADJECTIVE,OTHER		source
+феерично	2	ADJECTIVE,OTHER		source
+фееричное	2	ADJECTIVE		source
+фееричный	2	ADJECTIVE		source
+фееричным	2	ADJECTIVE		source
+феттучини	2	NOUN,OTHER		source
+фигею	2	VERB		source
+фиговину	2	NOUN,OTHER		source
+фигуристая	2	ADJECTIVE		source
+физиолого	2	ADJECTIVE	физиологий	family
+физлицам	2	NOUN,OTHER		source
+физраствора	2	NOUN,OTHER		source
+финпомощь	2	NOUN,OTHER		source
+фонит	2	VERB		source
+фонтанирует	2	VERB		source
+форумчане	2	NOUN,OTHER		source
+фоткать	2	VERB		source
+фоткаться	2	VERB		source
+фотовидеофиксации	2	NOUN,OTHER		source
+фотопленка	2	NOUN,OTHER		source
+фотосервис	2	NOUN,OTHER		source
+фотосъемке	2	NOUN,OTHER	фотосъемка	family
+фотосъемок	2	NOUN,OTHER	фотосъемка	family
+фразочка	2	NOUN,OTHER		source
+фраппучино	2	NOUN,OTHER		source
+фригидной	2	ADJECTIVE		source
+фталаты	2	NOUN,OTHER		source
+фьють	2	OTHER		source
+хавает	2	VERB		source
+хавальник	2	NOUN,VERB,OTHER		source
+хавать	2	VERB		source
+хавка	2	NOUN,VERB,OTHER		source
+хакнул	2	VERB		source
+хакнуть	2	VERB		source
+халатике	2	NOUN,OTHER		source
+халявного	2	ADJECTIVE		source
+халявной	2	ADJECTIVE		source
+халявную	2	ADJECTIVE		source
+халявных	2	ADJECTIVE		source
+хапнуть	2	VERB		source
+хардсаба	2	NOUN,OTHER		source
+харкать	2	VERB		source
+харош	2	ADJECTIVE,OTHER		source
+хаханьки	2	NOUN,OTHER		source
+хаять	2	VERB		source
+хваленый	2	ADJECTIVE		source
+хвати	2	VERB		source
+хватили	2	VERB		source
+хватился	2	VERB		source
+хватится	2	VERB		source
+хватятся	2	VERB		source
+херотень	2	NOUN,OTHER		source
+химатаке	2	NOUN,OTHER		source
+химоружию	2	NOUN,OTHER		source
+хитрющий	2	ADJECTIVE		source
+хихикнула	2	VERB		source
+хлебушком	2	NOUN,OTHER		source
+хлесткие	2	ADJECTIVE	хлесткий	family
+хлесткий	2	ADJECTIVE		source
+хлестким	2	ADJECTIVE	хлесткий	family
+хлопотный	2	ADJECTIVE		source
+хлюпать	2	VERB		source
+хлюпики	2	NOUN,OTHER		source
+хмельным	2	ADJECTIVE		source
+хмурит	2	VERB		source
+холеный	2	ADJECTIVE		source
+холодит	2	VERB		source
+холодненького	2	ADJECTIVE		source
+хорошеешь	2	VERB		source
+хорошенечко	2	OTHER		source
+хорошисты	2	NOUN,OTHER		source
+хотелки	2	NOUN,OTHER		source
+хохотнул	2	VERB		source
+хренушки	2	OTHER		source
+хрусталем	2	NOUN,OTHER	хрусталь	family
+хрустнул	2	VERB		source
+хрущевках	2	NOUN,OTHER	хрущевок	family
+хрюкнул	2	VERB		source
+худеющих	2	VERB		source
+худющая	2	ADJECTIVE		source
+хучь	2	OTHER		source
+хэштегами	2	NOUN,OTHER		source
+хэштегов	2	NOUN,OTHER		source
+хэштегу	2	NOUN,OTHER		source
+цапнул	2	VERB		source
+цапнула	2	VERB		source
+цапнуть	2	VERB		source
+царапинки	2	NOUN,OTHER		source
+царевой	2	NOUN,OTHER	царева	family
+цацкаться	2	VERB		source
+целеустремленной	2	ADJECTIVE	целеустремленный	family
+цементирует	2	VERB		source
+цивилизовано	2	VERB		source
+цокает	2	VERB		source
+цыгански	2	ADJECTIVE,OTHER		source
+цыплятки	2	NOUN,OTHER		source
+чавканье	2	NOUN,OTHER		source
+чадит	2	VERB		source
+чайничек	2	NOUN,OTHER		source
+чарующе	2	OTHER		source
+человечишко	2	NOUN,OTHER		source
+чемоданное	2	ADJECTIVE		source
+чепецком	2	ADJECTIVE	чепецкий	family
+червивые	2	ADJECTIVE		source
+черепашьим	2	ADJECTIVE		source
+череповчане	2	NOUN,OTHER		source
+черепушка	2	NOUN,OTHER		source
+черепушке	2	NOUN,OTHER		source
+черепушки	2	NOUN,OTHER		source
+черепушку	2	NOUN,OTHER		source
+черкни	2	VERB		source
+черкнуть	2	VERB		source
+черлидеры	2	NOUN,OTHER	черлидер	rule
+черненькая	2	ADJECTIVE	черненький	family
+черненький	2	ADJECTIVE		source
+черноземами	2	NOUN,OTHER	чернозем	family
+черноземная	2	ADJECTIVE	черноземный	family
+черноземные	2	ADJECTIVE	черноземный	family
+черноземных	2	ADJECTIVE	черноземный	family
+черноземом	2	NOUN,OTHER	чернозем	family
+черствая	2	ADJECTIVE	черствый	family
+черствого	2	ADJECTIVE	черствый	family
+черствое	2	ADJECTIVE	черствый	family
+черствой	2	ADJECTIVE	черствый	family
+черствость	2	NOUN,OTHER		source
+черствые	2	ADJECTIVE	черствый	family
+черствыми	2	ADJECTIVE	черствый	family
+чертежные	2	ADJECTIVE	чертежный	family
+черточкой	2	NOUN,OTHER	черточка	family
+черточку	2	NOUN,OTHER	черточка	family
+четками	2	NOUN,OTHER	четок	family
+четными	2	ADJECTIVE	четный	family
+четырехдневная	2	ADJECTIVE	четырехдневный	family
+четырехдневной	2	ADJECTIVE	четырехдневный	family
+четырехдневную	2	ADJECTIVE	четырехдневный	family
+четырехкратного	2	ADJECTIVE	четырехкратный	family
+четырехкратное	2	ADJECTIVE	четырехкратный	family
+четырехкратной	2	ADJECTIVE	четырехкратный	family
+четырехлетнему	2	ADJECTIVE	четырехлетний	family
+четырехлетние	2	ADJECTIVE	четырехлетний	family
+четырехлетних	2	ADJECTIVE	четырехлетний	family
+четырехмесячного	2	ADJECTIVE	четырехмесячный	family
+четырехмесячной	2	ADJECTIVE	четырехмесячный	family
+четырехэтажного	2	ADJECTIVE	четырехэтажный	family
+четырехэтажном	2	ADJECTIVE	четырехэтажный	family
+чечетка	2	NOUN,OTHER		source
+чжуанском	2	ADJECTIVE		source
+чиркнул	2	VERB		source
+чиркнула	2	VERB		source
+чиркнуть	2	VERB		source
+чистенькими	2	ADJECTIVE		source
+чистенькой	2	ADJECTIVE		source
+членораздельно	2	ADJECTIVE,OTHER		source
+чмокает	2	VERB		source
+чмокнуть	2	VERB		source
+чокнемся	2	VERB		source
+чокнусь	2	VERB		source
+чувачки	2	NOUN,OTHER		source
+чудесатее	2	ADJECTIVE		source
+чудеснейший	2	ADJECTIVE		source
+чумовое	2	ADJECTIVE	чумовой	rule
+шагнет	2	VERB	шагнуть	family
+шампусик	2	NOUN,OTHER		source
+шарахнет	2	VERB		source
+шарахнул	2	VERB		source
+шарахнуло	2	VERB		source
+шарахнулся	2	VERB		source
+шарахнуть	2	VERB		source
+шарился	2	VERB		source
+шарится	2	VERB		source
+шариться	2	VERB		source
+шастал	2	VERB		source
+шастали	2	VERB		source
+шахтерах	2	NOUN,OTHER	шахтер	family
+шашечки	2	NOUN,OTHER		source
+шевельнется	2	VERB	шевельнуться	family
+шевельнуть	2	VERB		source
+шелестя	2	VERB		source
+шелохнулся	2	VERB		source
+шелохнуться	2	VERB		source
+шельмец	2	NOUN,OTHER		source
+шепнет	2	VERB	шепнуть	family
+шепоток	2	NOUN,OTHER		source
+шерстить	2	VERB		source
+шерстка	2	NOUN,OTHER		source
+шестеренка	2	NOUN,OTHER		source
+шестеренками	2	NOUN,OTHER	шестеренка	family
+шестеренок	2	NOUN,OTHER	шестеренка	family
+шестерками	2	NOUN,OTHER	шестерка	family
+шибануло	2	VERB		source
+шибче	2	ADJECTIVE		source
+шизанутая	2	ADJECTIVE		source
+шизика	2	NOUN,OTHER		source
+шизики	2	NOUN,OTHER		source
+шизиков	2	NOUN,OTHER		source
+шикардос	2	NOUN,ADJECTIVE,OTHER		source
+шикать	2	VERB		source
+шиковать	2	VERB		source
+шиномонтажа	2	NOUN,OTHER		source
+широченные	2	ADJECTIVE		source
+широченный	2	ADJECTIVE		source
+шифоньер	2	NOUN,OTHER		source
+школота	2	NOUN,OTHER		source
+шлёпки	2	NOUN,OTHER		source
+шлёпнул	2	VERB		source
+шлёпнулся	2	VERB		source
+шлёшь	2	VERB		source
+шмотье	2	NOUN,OTHER		source
+шмыгать	2	VERB		source
+шмыгая	2	VERB		source
+шныряет	2	VERB		source
+шныряли	2	VERB		source
+шнырять	2	VERB		source
+шныряют	2	VERB		source
+шпарит	2	VERB		source
+шпынять	2	VERB		source
+шпыняют	2	VERB		source
+штамповочное	2	ADJECTIVE	штамповочный	rule
+штоб	2	OTHER		source
+штобы	2	OTHER		source
+штришок	2	NOUN,OTHER		source
+шуруй	2	VERB		source
+шуршанье	2	NOUN,OTHER		source
+шушукаются	2	VERB		source
+щекастый	2	ADJECTIVE		source
+щелбан	2	NOUN,OTHER		source
+щелковской	2	ADJECTIVE	щелковский	family
+щелку	2	NOUN,OTHER	щелок	family
+щелок	2	NOUN,OTHER	щелка	family
+щемить	2	VERB		source
+щеночков	2	NOUN,OTHER		source
+щетке	2	NOUN,OTHER	щетка	family
+щеточка	2	NOUN,OTHER		source
+щечках	2	NOUN,OTHER	щечка	family
+щитовидка	2	NOUN,OTHER		source
+щитовидке	2	NOUN,OTHER		source
+щитовидкой	2	NOUN,OTHER		source
+щитовидку	2	NOUN,OTHER		source
+щёчку	2	NOUN,OTHER		source
+экзотически	2	OTHER		source
+экранчик	2	NOUN,OTHER		source
+экспат	2	NOUN,OTHER		source
+экспаты	2	NOUN,OTHER		source
+экспедиторские	2	ADJECTIVE		source
+экспортерах	2	NOUN,OTHER	экспортер	family
+электрокабеля	2	NOUN,OTHER		source
+электромонтеров	2	NOUN,OTHER	электромонтер	family
+электромонтеры	2	NOUN,OTHER	электромонтер	family
+электронку	2	NOUN,OTHER		source
+электроопору	2	NOUN,OTHER		source
+энергоемкие	2	ADJECTIVE	энергоемкий	family
+энергорынка	2	NOUN,OTHER		source
+энергоснабжающей	2	ADJECTIVE	энергоснабжающий	rule
+эсэмэс	2	NOUN,OTHER		source
+эсэмэску	2	NOUN,OTHER		source
+ювелирка	2	NOUN,OTHER		source
+югорчан	2	NOUN,OTHER		source
+югорчане	2	NOUN,OTHER		source
+юлькой	2	NOUN,OTHER	юлька	family
+юморной	2	ADJECTIVE		source
+ющего	2	VERB	ющий	family
+ядрена	2	ADJECTIVE	ядреный	family
+ядреная	2	ADJECTIVE	ядреный	family
+ядреный	2	ADJECTIVE		source
+якшается	2	VERB		source
+якшаться	2	VERB		source
+ялтинцев	2	NOUN,OTHER		source
+яреме	2	NOUN,OTHER	ярема	family
+ёпта	2	OTHER		source

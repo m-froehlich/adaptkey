@@ -1,0 +1,11 @@
+# Words whose lemma link deliberately deviates from forms.tsv (word, lemma or nothing, reason).
+mörtar		keeps "mört" linked to "mör" (D-696)
+finkan		far more common than "finka" (D-696)
+kyssarna		keeps "kyss" linked to "kyssa" (D-696)
+dödaren		keeps "dödare" linked to "död" (D-696)
+designerns		keeps "designer" linked to "design" (D-696)
+frysarna		keeps "frys" linked to "frysa" (D-696)
+baskrar		keeps "basker" linked to "bask" (D-696)
+skrällarna		keeps "skräll" linked to "skrälla" (D-696)
+sprättar		keeps "sprätt" linked to "sprätta" (D-696)
+liktornar		keeps "liktorn" linked to "liktor" (D-696)

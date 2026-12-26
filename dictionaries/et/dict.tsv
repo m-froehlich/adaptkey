@@ -274,6 +274,7 @@ keel	9364	NOUN,OTHER
 sellele	9362	OTHER
 taani	9335	PROPER_NOUN
 ilmus	9334	NOUN,VERB	ilm
+suht	9293	OTHER
 võttis	9275	VERB	võtma
 päritolu	9267	OTHER
 läks	9199	VERB	minema
@@ -553,6 +554,7 @@ tegutses	5338	OTHER	tegutsema
 martin	5337	PROPER_NOUN
 kaitse	5317	NOUN,VERB
 ühendriikides	5311	OTHER
+tegelt	5310	OTHER
 vähem	5300	OTHER
 ilmunud	5295	VERB	ilmuma
 naiste	5282	NOUN,OTHER	naine
@@ -1014,6 +1016,7 @@ kaldal	3050	NOUN,OTHER	kallas
 arst	3045	NOUN,OTHER
 vähe	3045	OTHER
 serbia	3041	PROPER_NOUN
+hobiviroloog	3034	NOUN,OTHER
 teater	3033	NOUN,OTHER
 mainitud	3029	VERB	mainima
 ajaloolane	3027	NOUN,OTHER
@@ -1663,6 +1666,8 @@ kuulutati	1897	VERB	kuulutama
 sisaldavad	1897	OTHER	sisaldama
 paar	1896	NOUN,OTHER
 juhitud	1896	VERB	juhtima
+ennem	1896	OTHER
+muideks	1896	OTHER
 mujal	1892	OTHER
 haldusreformi	1890	OTHER
 ajalehe	1889	NOUN,OTHER	ajaleht
@@ -1852,6 +1857,9 @@ suleti	1710	VERB	sulgema
 loobus	1709	OTHER	loobuma
 loodes	1709	NOUN,OTHER	loode
 külastas	1709	VERB	külastama
+popipäev	1707	OTHER
+professor	1707	OTHER
+viitsi	1707	VERB,OTHER
 roomas	1706	OTHER
 laiali	1705	OTHER
 eestist	1705	PROPER_NOUN
@@ -2124,6 +2132,9 @@ ekp	1519	OTHER
 laine	1519	NOUN,OTHER
 grupp	1519	NOUN,OTHER
 senise	1518	OTHER	senine
+kirjandi	1517	OTHER
+okei	1517	OTHER
+viitsinud	1517	VERB,OTHER
 nimetuse	1516	NOUN,OTHER	nimetus
 toimuvad	1516	VERB	toimuma
 kestnud	1515	VERB	kestma
@@ -2421,6 +2432,10 @@ põhikool	1327	NOUN,OTHER
 punktiga	1327	NOUN,OTHER	punkt
 teataja	1327	OTHER
 täht	1327	NOUN,OTHER
+lamelliga	1327	OTHER
+niiet	1327	OTHER
+nojah	1327	OTHER
+ülesse	1327	OTHER
 kasutamiseks	1326	OTHER
 näeb	1325	VERB	nägema
 peamiseks	1322	ADJECTIVE	peamine
@@ -2827,6 +2842,10 @@ vajalikud	1139	ADJECTIVE	vajalik
 laulukirjutaja	1139	OTHER
 edukas	1139	ADJECTIVE
 võimud	1138	NOUN,OTHER	võim
+info	1138	OTHER
+lamell	1138	OTHER
+puudumisi	1138	OTHER
+satun	1138	OTHER	sattuma
 sõltumatu	1137	VERB,ADJECTIVE	sõltuma
 mõjul	1137	NOUN,OTHER	mõju
 tööliste	1137	NOUN,OTHER	tööline
@@ -3428,6 +3447,9 @@ saku	948	OTHER
 keskendub	948	VERB	keskenduma
 teadaolevalt	948	OTHER	teadaolev
 hertsogkond	948	OTHER
+iseasi	948	OTHER
+nõustun	948	OTHER	nõustuma
+rullnokk	948	OTHER
 liiv	947	NOUN,OTHER
 teenelised	947	OTHER	teeneline
 kukk	947	NOUN,OTHER
@@ -4278,6 +4300,15 @@ majanduslik	758	OTHER
 post	758	NOUN,OTHER
 poolsaar	758	NOUN,OTHER
 eesmärkide	758	NOUN,OTHER	eesmärk
+ausambaid	758	OTHER
+foorumist	758	OTHER
+koguaeg	758	OTHER
+kurda	758	OTHER
+lamellid	758	OTHER
+lamellidega	758	OTHER
+metsmaasika	758	OTHER
+punni	758	OTHER
+sääste	758	OTHER
 vahetas	757	VERB	vahetama
 tuleviku	757	NOUN,OTHER	tulevik
 stackelberg	757	OTHER
@@ -5725,6 +5756,24 @@ nurga	569	NOUN,OTHER	nurk
 kilomeetril	569	OTHER
 geeni	569	OTHER
 kliendi	569	NOUN,OTHER	klient
+ajamasinat	569	OTHER
+duši	569	NOUN,OTHER
+eeldan	569	OTHER	eeldama
+foori	569	OTHER
+ilusasti	569	OTHER
+konspekti	569	OTHER
+krõbin	569	OTHER
+lollus	569	OTHER
+miskid	569	OTHER
+njah	569	OTHER
+puupeade	569	OTHER
+rullnoka	569	OTHER
+tagatulesid	569	OTHER
+telekast	569	OTHER
+telklaagri	569	OTHER
+tänades	569	VERB,OTHER	tänama
+välistan	569	OTHER	välistama
+šokolaadi	569	NOUN,OTHER	šokolaad
 töötama	568	VERB
 püüti	568	VERB	püüdma
 mehaanika	568	OTHER
@@ -8497,6 +8546,59 @@ käsutusse	379	OTHER
 savisaar	379	PROPER_NOUN
 tänaseks	379	OTHER	tänane
 taliolümpiamängud	379	OTHER
+ahjaa	379	OTHER
+dieedil	379	OTHER
+eluvesi	379	OTHER
+hauguvad	379	OTHER	haukuma
+hullusti	379	OTHER
+igapäev	379	OTHER
+igatsen	379	OTHER
+imestab	379	OTHER
+kahtlustan	379	OTHER	kahtlustama
+kavatsed	379	OTHER
+kiirusta	379	OTHER
+kirjutuslaua	379	OTHER
+klõbin	379	OTHER
+kopeeri	379	OTHER	kopeerima
+kurvastab	379	OTHER
+kuumaasikaid	379	OTHER
+kuumaasikas	379	OTHER
+laadisin	379	OTHER	laadima
+leebemate	379	ADJECTIVE	leebe
+misasja	379	OTHER
+miskeid	379	OTHER
+miskipärast	379	OTHER
+mnjah	379	OTHER
+mõtlesingi	379	NOUN,OTHER
+müügikuulutuses	379	OTHER
+müügikuulutusi	379	OTHER
+naast	379	OTHER
+netis	379	OTHER
+netist	379	OTHER
+nihu	379	OTHER
+niiskeks	379	OTHER	niiske
+pallingu	379	OTHER
+pereringis	379	OTHER
+plaanite	379	OTHER	plaanima
+popipäeva	379	OTHER
+prügiauto	379	OTHER
+prügimägi	379	OTHER
+põldoa	379	OTHER
+saast	379	NOUN,OTHER
+saatanast	379	OTHER
+sattusin	379	OTHER	sattuma
+silmapilgul	379	OTHER
+sügavkülma	379	OTHER
+telklaager	379	OTHER
+toetan	379	OTHER	toetama
+totter	379	OTHER
+umbluud	379	OTHER
+uuendasin	379	OTHER	uuendama
+valguskiirusel	379	NOUN,OTHER
+vastupidiselt	379	OTHER	vastupidine
+viitsib	379	VERB,OTHER
+õitsvat	379	OTHER	õitsema
+ükspäev	379	OTHER
 koostamisel	378	OTHER
 masinad	378	NOUN,OTHER	masin
 argentinas	378	PROPER_NOUN
@@ -16247,6 +16349,232 @@ kaevu	190	NOUN,OTHER	kaev
 hudsoni	190	OTHER
 animaator	190	OTHER
 naja	190	OTHER
+absurd	190	OTHER
+ahelkirju	190	OTHER
+ahsoo	190	OTHER
+ajumahuga	190	OTHER
+alapealkirjad	190	OTHER
+alternatiivmark	190	NOUN,OTHER
+armuande	190	OTHER
+arvasingi	190	NOUN,OTHER
+asjaliku	190	OTHER	asjalik
+assembleris	190	OTHER
+atsihh	190	OTHER
+ausammast	190	OTHER
+automarke	190	OTHER
+autut	190	OTHER
+avariisid	190	OTHER
+avariivaba	190	ADJECTIVE
+avarustest	190	OTHER
+avitab	190	OTHER
+burgerit	190	OTHER
+dogma	190	OTHER
+edutamata	190	OTHER
+eemaldud	190	OTHER	eemalduma
+eilse	190	OTHER	eilne
+einoh	190	OTHER
+eksootikat	190	OTHER
+elektriarve	190	OTHER
+elektrikuks	190	OTHER
+enamikel	190	OTHER
+erasektoriga	190	OTHER
+eriskummalist	190	OTHER
+esilehele	190	OTHER
+finantsvaba	190	ADJECTIVE
+footonitest	190	OTHER
+grotesksete	190	OTHER
+harvendada	190	OTHER
+haugub	190	OTHER	haukuma
+haukus	190	OTHER	haukuma
+heasüdamlikud	190	OTHER	heasüdamlik
+hingeldades	190	OTHER
+ignoreerid	190	OTHER	ignoreerima
+ikoonidega	190	OTHER
+imeasju	190	OTHER
+imestan	190	OTHER
+infomess	190	OTHER
+inglisekeele	190	NOUN,OTHER
+isesugune	190	OTHER
+jabur	190	OTHER
+jahuma	190	OTHER
+jalutasid	190	OTHER	jalutama
+jamade	190	OTHER	jama
+joomisest	190	OTHER
+julgesti	190	OTHER
+julgustavalt	190	OTHER
+juurevõsud	190	OTHER
+kaagutada	190	VERB,OTHER
+kaeta	190	OTHER	katma
+kaikad	190	OTHER
+kattevideo	190	NOUN,OTHER
+keelestruktuurid	190	NOUN,OTHER
+kiirustage	190	OTHER
+kilemajas	190	NOUN,OTHER
+kilost	190	OTHER
+kindlamini	190	OTHER
+kirjandis	190	OTHER
+kirjandite	190	OTHER
+kirjaviga	190	OTHER
+kirjutajatel	190	OTHER
+kiusu	190	OTHER
+kodutööd	190	OTHER
+kojamehed	190	OTHER
+konspekte	190	OTHER
+kopeerin	190	OTHER	kopeerima
+kopsukatku	190	OTHER
+koputas	190	OTHER
+kosmoselaevas	190	OTHER
+kostub	190	OTHER
+kottimine	190	VERB
+kraavis	190	OTHER
+kriisides	190	OTHER
+kulutasin	190	OTHER	kulutama
+kurgitaimed	190	NOUN,OTHER
+kursusetäit	190	ADJECTIVE
+käepaela	190	OTHER
+käitumismuster	190	OTHER
+kõrin	190	OTHER
+kõriseb	190	OTHER
+kõvemini	190	OTHER
+lamelle	190	OTHER
+lamellidest	190	OTHER
+lamellis	190	OTHER
+lemmikjook	190	NOUN,OTHER
+lemmikkirjanikke	190	NOUN,OTHER
+limased	190	OTHER	limane
+logige	190	OTHER
+loopida	190	OTHER	loopima
+lõpukirjand	190	OTHER
+maasturiga	190	OTHER
+maitsetud	190	VERB,OTHER	maitsetu
+mantlis	190	OTHER
+metsmaasikad	190	OTHER
+metsmaasikaid	190	OTHER
+miljonärid	190	OTHER
+mineja	190	OTHER
+minestasin	190	OTHER
+missioonitundest	190	OTHER
+mnjaa	190	OTHER
+naastrehv	190	OTHER
+naljatilk	190	OTHER
+narrin	190	OTHER
+nartsissitark	190	NOUN,ADJECTIVE
+neetida	190	OTHER
+niipidi	190	OTHER
+nimetad	190	VERB,OTHER	nimetama
+nipsti	190	OTHER
+njaa	190	OTHER
+noid	190	OTHER
+nujah	190	OTHER
+nunnu	190	OTHER
+nägemiseni	190	NOUN,OTHER	nägemine
+näitata	190	VERB
+nõrgemas	190	ADJECTIVE	nõrk
+olijale	190	OTHER
+organism	190	OTHER
+otsimisest	190	OTHER
+otsimootorid	190	OTHER
+paastulaagrit	190	OTHER
+pahalase	190	VERB
+peakeste	190	OTHER
+pealesurutud	190	VERB
+pealsed	190	OTHER
+pees	190	OTHER
+penikoorma	190	OTHER
+pidime	190	VERB,OTHER	pidama
+piilume	190	OTHER
+pilvepiiril	190	OTHER
+pinguta	190	OTHER	pingutama
+poogitud	190	OTHER
+pookida	190	OTHER
+portsu	190	OTHER
+pragunema	190	OTHER
+praktikumides	190	OTHER
+pretendenti	190	OTHER
+prognoosin	190	OTHER
+prognoosisin	190	OTHER
+proovirühm	190	NOUN,OTHER
+prügiveo	190	OTHER
+puhkame	190	OTHER	puhkama
+puhtandile	190	OTHER
+põdesin	190	OTHER
+põed	190	OTHER
+põntsu	190	OTHER
+raamatupoodides	190	OTHER
+rahakotiga	190	NOUN,OTHER	rahakott
+rahakotile	190	NOUN,OTHER	rahakott
+raporteeris	190	OTHER
+referaadi	190	OTHER
+reosta	190	OTHER
+reostada	190	OTHER
+restoranikett	190	NOUN,OTHER
+riigieksam	190	OTHER
+risu	190	OTHER
+rohida	190	OTHER
+rosmariini	190	OTHER
+rullnokad	190	OTHER
+räigelt	190	OTHER
+rääkimisest	190	OTHER
+saapale	190	OTHER
+satud	190	OTHER	sattuma
+seadistused	190	OTHER
+siinsamas	190	OTHER
+sinuni	190	OTHER
+sinuta	190	OTHER
+solgitoru	190	OTHER
+solvasin	190	OTHER
+soodustust	190	OTHER
+spets	190	OTHER
+suguhaigustest	190	OTHER
+sulaselge	190	OTHER
+suts	190	OTHER
+sürr	190	NOUN,ADJECTIVE,OTHER
+süžee	190	OTHER
+targutada	190	OTHER
+targutama	190	OTHER
+tarvitad	190	OTHER	tarvitama
+teehoiuks	190	OTHER
+tegelen	190	OTHER	tegelema
+tenniseturniiril	190	OTHER
+terviseametile	190	OTHER
+tiksuma	190	OTHER
+tilliseemned	190	NOUN,OTHER
+toidupoed	190	OTHER
+toidupoes	190	OTHER
+toksida	190	OTHER
+tomatitaimed	190	NOUN,OTHER
+toppida	190	OTHER
+trennist	190	OTHER
+trollile	190	OTHER
+tuhastatakse	190	OTHER
+turri	190	OTHER
+tähevalguse	190	OTHER
+tähtajalisel	190	OTHER	tähtajaline
+täisnime	190	OTHER
+tõtates	190	VERB,OTHER	tõttama
+tühistasin	190	OTHER	tühistama
+tüütab	190	OTHER
+ulmekaid	190	OTHER
+unustades	190	VERB,OTHER	unustama
+vahitakse	190	OTHER
+vaiksemalt	190	ADJECTIVE	vaikne
+vaimuvaene	190	OTHER
+veateate	190	OTHER
+veebe	190	OTHER
+veebidesse	190	OTHER
+veebimeister	190	NOUN,OTHER
+vesised	190	OTHER	vesine
+viitsiks	190	VERB,OTHER
+virised	190	OTHER
+väntasin	190	OTHER
+värvatakse	190	OTHER	värbama
+väsisid	190	OTHER
+väärilised	190	OTHER	vääriline
+võõramaine	190	NOUN,OTHER
+ärikas	190	OTHER
+ühinen	190	OTHER	ühinema
+ülearu	190	OTHER
+ülehomme	190	OTHER
 jagades	189	OTHER	jagama
 riigieelarve	189	OTHER
 internationale	189	OTHER
@@ -45892,6 +46220,7 @@ puuvillavabriku	58	OTHER
 cuda	58	OTHER
 huddersfield	58	OTHER
 wesson	58	OTHER
+kolkas	58	OTHER
 erakogudes	57	OTHER
 veehoidlad	57	OTHER
 pliid	57	NOUN,OTHER	plii
@@ -47525,6 +47854,7 @@ vahipataljon	56	OTHER
 oü-s	56	OTHER
 canche	56	OTHER
 suvilapiirkonnana	56	OTHER
+saavutad	56	OTHER	saavutama
 keelelised	55	OTHER	keeleline
 monarhiat	55	NOUN,OTHER	monarhia
 vahed	55	NOUN,OTHER	vahe
@@ -49828,6 +50158,7 @@ muruna	53	NOUN,OTHER	muru
 matan	53	VERB	matma
 vajuks	53	VERB	vajuma
 vaju	53	VERB	vajuma
+liitud	53	OTHER	liituma
 järjepideva	52	OTHER	järjepidev
 jahipidamine	52	OTHER
 olulisele	52	ADJECTIVE	oluline
@@ -74841,6 +75172,7 @@ pauwels	32	OTHER
 rubtsova	32	OTHER
 all-rookie	32	OTHER
 mutis	32	NOUN,OTHER	mutt
+korraldad	32	OTHER	korraldama
 sõnavabadust	31	NOUN,OTHER	sõnavabadus
 tegutsemisele	31	OTHER
 kabul	31	PROPER_NOUN
@@ -86045,6 +86377,7 @@ usuteaduslikus	28	ADJECTIVE	usuteaduslik
 veresaunade	28	NOUN,OTHER	veresaun
 üheksateistkümnest	28	ADJECTIVE,OTHER	üheksateist
 üksühesesse	28	ADJECTIVE	üksühene
+pakib	28	OTHER
 ilmuvat	27	VERB	ilmuma
 põhielemendid	27	OTHER
 keskvõimule	27	OTHER
@@ -92792,6 +93125,7 @@ vandana	26	NOUN,OTHER	vannas
 veendub	26	VERB	veenduma
 veenduge	26	VERB	veenduma
 õisikuks	26	NOUN,OTHER	õisik
+kõrbema	26	OTHER
 allikatega	25	NOUN,OTHER	allikas
 meediakanalites	25	OTHER
 usaldavad	25	VERB	usaldama
@@ -105794,7 +106128,7 @@ selleaegne	22	OTHER
 kiidusõnu	22	OTHER
 polüskleroosi	22	OTHER
 südameataki	22	OTHER
-mööduva	22	OTHER
+mööduva	22	OTHER	mööduma
 sünnitavad	22	VERB	sünnitama
 kurikuulsaks	22	OTHER	kurikuulus
 znamja	22	OTHER
@@ -110927,6 +111261,7 @@ toredatega	22	ADJECTIVE	tore
 õrnadeta	22	ADJECTIVE	õrn
 õrnaga	22	ADJECTIVE	õrn
 õrnadega	22	ADJECTIVE	õrn
+kujutan	22	OTHER	kujutama
 jutustamine	21	OTHER
 paleoliitikum	21	OTHER
 rääkimast	21	VERB	rääkima
@@ -160198,6 +160533,7 @@ mõrudata	15	ADJECTIVE	mõru
 mõrudateta	15	ADJECTIVE	mõru
 mõrudaga	15	ADJECTIVE	mõru
 mõrudatega	15	ADJECTIVE	mõru
+nuhid	15	OTHER
 perioodideks	14	OTHER
 inimrühmad	14	OTHER
 intervjueerib	14	OTHER
@@ -166451,6 +166787,9 @@ surematutega	14	ADJECTIVE	surema
 ülevenemaalisil	14	ADJECTIVE	ülevenemaaline
 ülevenemaalisilt	14	ADJECTIVE	ülevenemaaline
 ülevenemaalisiks	14	ADJECTIVE	ülevenemaaline
+pinnu	14	NOUN,OTHER
+sonib	14	OTHER
+toimin	14	OTHER	toimima
 lihtsamas	13	OTHER	lihtne
 teadusharusid	13	OTHER
 islamiga	13	NOUN,OTHER	islam
@@ -172823,7 +173162,7 @@ iwaszkiewicz	13	OTHER
 parteikonverentsil	13	OTHER
 dokumentidesse	13	NOUN,OTHER	dokument
 tagasitoomise	13	OTHER
-mööduvate	13	OTHER
+mööduvate	13	OTHER	mööduma
 rakkaus	13	OTHER
 klin	13	OTHER
 kultuuriteoreetikud	13	OTHER
@@ -179488,6 +179827,10 @@ tervislikkudega	13	ADJECTIVE	tervislik
 õõnsaga	13	ADJECTIVE	õõnes
 õõnsatega	13	ADJECTIVE	õõnes
 õõnest	13	ADJECTIVE	õõnes
+kolmed	13	OTHER	kolm
+komad	13	OTHER
+mokk	13	OTHER
+ületan	13	OTHER	ületama
 autobiograafiad	12	OTHER
 formaatides	12	OTHER
 standardiorganisatsiooni	12	OTHER
@@ -188050,6 +188393,8 @@ veidratega	12	ADJECTIVE	veider
 üllatavateta	12	ADJECTIVE	üllatama
 üllatavaga	12	ADJECTIVE	üllatama
 üllatavatega	12	ADJECTIVE	üllatama
+muga	12	OTHER
+nälgida	12	OTHER
 sõltlane	11	NOUN,OTHER
 pidur	11	NOUN,OTHER
 kõblas	11	NOUN,OTHER
@@ -190620,6 +190965,9 @@ pöördumatuga	11	ADJECTIVE	pöördumatu
 pöördumatutega	11	ADJECTIVE	pöördumatu
 usklikum	11	ADJECTIVE	usklik
 usklikem	11	ADJECTIVE	usklik
+maril	11	NOUN,OTHER	mari
+nõustud	11	OTHER	nõustuma
+ulus	11	OTHER
 aprikoos	10	NOUN,OTHER
 albaanlane	10	NOUN,OTHER
 higistama	10	VERB
@@ -193129,6 +193477,7 @@ põlevata	10	ADJECTIVE	põlema
 põlevateta	10	ADJECTIVE	põlema
 põlevaga	10	ADJECTIVE	põlema
 põlevatega	10	ADJECTIVE	põlema
+tuima	10	OTHER	tuim
 onomatopöa	9	NOUN,OTHER
 lainevool	9	PROPER_NOUN
 livviko	9	NOUN,ADJECTIVE
@@ -195894,6 +196243,9 @@ vallalisem	9	ADJECTIVE	vallaline
 ühesuunalisteta	9	ADJECTIVE	ühesuunaline
 ühesuunalisega	9	ADJECTIVE	ühesuunaline
 ühesuunalistega	9	ADJECTIVE	ühesuunaline
+kaunade	9	OTHER
+kohustised	9	OTHER
+kotja	9	OTHER
 diktofon	8	NOUN,OTHER
 ümbritsema	8	VERB
 käskima	8	VERB
@@ -199653,6 +200005,2446 @@ vägevata	8	ADJECTIVE	vägev
 vägevateta	8	ADJECTIVE	vägev
 vägevaga	8	ADJECTIVE	vägev
 vägevatega	8	ADJECTIVE	vägev
+aatelisi	8	OTHER
+abimehed	8	OTHER
+absurdist	8	OTHER
+admiral	8	OTHER
+adruvalle	8	OTHER
+advendiajal	8	OTHER
+aedmaasikad	8	OTHER
+aedoal	8	OTHER
+aeglustanuks	8	OTHER
+aegumatuks	8	OTHER	aegumatu
+aegumatust	8	OTHER	aegumatu
+aeleda	8	OTHER
+aeroobikas	8	OTHER
+ahah	8	OTHER
+ahelkiri	8	OTHER
+ahelkirja	8	OTHER
+ahelkirjad	8	OTHER
+ahvatlevad	8	OTHER	ahvatlev
+ahvib	8	OTHER
+aialapile	8	OTHER
+ainukene	8	OTHER
+ainuõiged	8	OTHER	ainuõige
+aitamist	8	OTHER
+ajaleheveergudele	8	OTHER
+ajapiiridesse	8	OTHER
+ajateenijatega	8	OTHER
+ajatud	8	OTHER	ajatu
+ajupoolkerade	8	OTHER
+ajurakke	8	OTHER
+ajurakkudeni	8	OTHER
+ajutegevuse	8	OTHER
+ajuvabalt	8	OTHER
+aktsepteerite	8	OTHER	aktsepteerima
+alahindad	8	OTHER
+alahinnatakse	8	OTHER
+alailma	8	OTHER
+alamklassile	8	OTHER
+alamõõdulise	8	OTHER
+alarmi	8	OTHER
+alatutele	8	OTHER	alatu
+algatuseks	8	OTHER
+algatustesse	8	OTHER
+algklassidel	8	OTHER
+algosadest	8	OTHER
+alkohoolsetest	8	OTHER	alkohoolne
+allahindlused	8	OTHER
+allahindlust	8	OTHER
+allkorruse	8	OTHER
+altruismist	8	OTHER
+alusmüüride	8	OTHER
+alustata	8	OTHER	alustama
+ametimehele	8	OTHER
+ametiülesannete	8	OTHER
+ammuli	8	OTHER
+ammutad	8	OTHER	ammutama
+ampermeetri	8	OTHER
+andestaks	8	OTHER	andestama
+anemooni	8	OTHER
+anemoonid	8	OTHER
+antikristust	8	OTHER
+anuda	8	OTHER	anuma
+aplausid	8	OTHER
+argentiinlase	8	OTHER
+arglikud	8	OTHER	arglik
+argumenteerida	8	OTHER
+arguses	8	OTHER
+armastuslaule	8	OTHER
+armastustunne	8	OTHER
+armsake	8	OTHER
+armulaualeivana	8	OTHER
+arutleta	8	OTHER	arutlema
+arutult	8	OTHER
+arvatagi	8	OTHER
+arvestatavatest	8	OTHER	arvestama
+arvutilauale	8	OTHER
+arvutusest	8	OTHER
+asjaarmastaja	8	OTHER
+asjalikud	8	OTHER	asjalik
+asjandus	8	OTHER
+asjatundliku	8	OTHER	asjatundlik
+aupaklikult	8	OTHER
+aurustada	8	OTHER
+ausammaste	8	OTHER
+austrid	8	OTHER
+ausõna	8	OTHER
+autofirmade	8	OTHER
+automaatidega	8	OTHER
+automaatpiloodil	8	OTHER
+automargi	8	OTHER
+automarkidest	8	OTHER
+autonäitusele	8	OTHER
+autoomaniku	8	OTHER
+autoroolis	8	OTHER
+autotootjaid	8	OTHER
+autuga	8	OTHER
+avalehe	8	OTHER
+avalehele	8	OTHER
+avamaalt	8	OTHER
+avariilist	8	OTHER
+avitaks	8	OTHER
+bajonetti	8	OTHER
+barette	8	OTHER
+beibeks	8	OTHER
+binaararv	8	OTHER
+boksis	8	OTHER
+bosoneid	8	OTHER
+bosonit	8	OTHER
+brauserist	8	OTHER
+bulgaarlane	8	OTHER
+daamilt	8	OTHER
+degradeeritaks	8	OTHER
+dekadentlikus	8	OTHER
+dekoltee	8	OTHER
+desinfitseeriksid	8	OTHER
+desinfitseerivad	8	OTHER
+devalveerunud	8	OTHER
+dieediga	8	OTHER
+dikteeri	8	OTHER
+dimensioonidest	8	OTHER
+dissonantne	8	OTHER
+distsipliiniga	8	OTHER
+dogmaks	8	OTHER
+džempri	8	NOUN,OTHER
+džungli	8	OTHER
+ealeski	8	OTHER
+ebaeetiline	8	OTHER
+ebainimlik	8	OTHER
+ebajumala	8	OTHER
+ebakõlad	8	OTHER
+ebaloogiliselt	8	OTHER
+ebaloogilistele	8	OTHER
+ebapädeva	8	OTHER
+ebapädevate	8	OTHER
+ebasoodsasse	8	OTHER	ebasoodne
+ebaterve	8	OTHER
+ebaõnnestusin	8	OTHER
+eduseisu	8	OTHER
+eduseisul	8	OTHER
+eeldasin	8	OTHER	eeldama
+eelnevatega	8	OTHER	eelnema
+eeltoodu	8	OTHER
+eemaldun	8	OTHER	eemalduma
+eesruumis	8	OTHER
+eestiline	8	OTHER
+eestipärase	8	OTHER	eestipärane
+eestpalve	8	OTHER
+eestpalveid	8	OTHER
+ehee	8	OTHER
+ehituspoed	8	OTHER
+ehituspoes	8	OTHER
+ehituspoodidest	8	OTHER
+ehitustanner	8	OTHER
+ehmatus	8	OTHER
+eideke	8	OTHER
+eikellegimaad	8	OTHER
+eilseks	8	OTHER	eilne
+eilset	8	OTHER	eilne
+eitusele	8	OTHER
+eksamikomisjon	8	OTHER
+eksitab	8	OTHER	eksitama
+eksituses	8	OTHER
+eksperimenteerib	8	OTHER	eksperimenteerima
+eksponendi	8	OTHER
+ekspressiivsed	8	OTHER	ekspressiivne
+ekstreemumi	8	OTHER
+elavdab	8	OTHER
+elektriarved	8	OTHER
+elektriarvetega	8	OTHER
+elektrikud	8	OTHER
+elektrikule	8	OTHER
+elektripliidi	8	OTHER
+elementaarosakeses	8	OTHER
+elementaarosakesest	8	OTHER
+elementaarosakesteks	8	OTHER
+ellusuhtumisest	8	OTHER
+eluasemelaenud	8	OTHER
+elukalliduse	8	OTHER
+elukogemuse	8	OTHER
+elupuudel	8	OTHER
+elusast	8	OTHER	elus
+elustab	8	OTHER
+elustandarditele	8	OTHER
+eluvee	8	OTHER
+eluveena	8	OTHER
+eluõiguse	8	OTHER
+emailile	8	OTHER
+enamused	8	OTHER
+energeetikat	8	OTHER
+enesealalhoiuinstinkt	8	OTHER
+enesekindlatega	8	OTHER	enesekindel
+enesekindlusel	8	OTHER
+eneseusaldusest	8	OTHER
+eneseusu	8	OTHER
+eneseületamine	8	OTHER
+ennetavaid	8	OTHER	ennetav
+ennusta	8	OTHER	ennustama
+ennustajad	8	OTHER
+ennustajaga	8	OTHER
+ennustajaid	8	OTHER
+ennustan	8	OTHER	ennustama
+ennustasin	8	OTHER	ennustama
+eputasid	8	OTHER
+erandita	8	OTHER
+erandjuhte	8	OTHER
+erasektorist	8	OTHER
+eriolukorraga	8	OTHER
+eriskummaline	8	OTHER
+erisoov	8	OTHER
+erituse	8	OTHER
+erudeeritud	8	OTHER
+eruta	8	OTHER
+erutu	8	OTHER
+esilehe	8	OTHER
+esilehega	8	OTHER
+esilehel	8	OTHER
+esiotsast	8	OTHER
+esireketile	8	OTHER
+esisilla	8	OTHER
+esperantot	8	OTHER
+ettemääratusest	8	OTHER
+ettenägelik	8	OTHER
+ettenägematute	8	OTHER
+ettevaatuse	8	OTHER
+evangeelseid	8	OTHER	evangeelne
+failiks	8	OTHER
+fanatism	8	OTHER
+fataalsetel	8	OTHER
+fikseerinud	8	OTHER
+fikseeruma	8	OTHER
+finaalkohtumises	8	OTHER
+fondidesse	8	OTHER
+foorumeid	8	OTHER
+foorumitest	8	OTHER
+fotokaameraga	8	OTHER
+fotokad	8	NOUN,OTHER
+friik	8	OTHER
+friike	8	OTHER
+frukt	8	OTHER
+fungitsiidist	8	OTHER
+füüsikaseaduste	8	OTHER
+füüsist	8	OTHER
+gallialaste	8	OTHER
+galopeerivad	8	OTHER
+galoppe	8	OTHER
+garaaži	8	NOUN,OTHER
+garaažist	8	NOUN,OTHER
+garantiiga	8	OTHER
+garantiis	8	OTHER
+garantiisse	8	OTHER
+generatsioonidega	8	OTHER
+geoblokeeringust	8	OTHER
+golfikäru	8	OTHER
+graafikata	8	OTHER
+gravitatsioonile	8	OTHER
+grillahju	8	OTHER
+grillide	8	OTHER
+grillis	8	OTHER
+gripihaigeid	8	OTHER
+gripihooaega	8	OTHER
+gripilainega	8	OTHER
+guugeldada	8	OTHER
+guugeldades	8	OTHER
+guugeldage	8	OTHER
+hahaa	8	OTHER
+haigestu	8	OTHER
+haigestumiste	8	OTHER
+haigestunut	8	OTHER
+haigestunutest	8	OTHER
+haiglased	8	OTHER	haiglane
+haigustunnuste	8	OTHER
+haletsetakse	8	OTHER
+haletsust	8	OTHER
+halvustada	8	OTHER
+hammustad	8	OTHER
+hammustanud	8	OTHER
+hamstrid	8	OTHER
+hamstritele	8	OTHER
+hanerasv	8	OTHER
+hanerasva	8	OTHER
+hanerasvast	8	OTHER
+harjub	8	OTHER
+harmoniseerimata	8	OTHER
+harmoniseeritud	8	OTHER
+harrast	8	OTHER
+harrasta	8	OTHER	harrastama
+heaoluks	8	OTHER
+heatujuline	8	OTHER
+heauskselt	8	OTHER
+heerosed	8	OTHER
+heietada	8	OTHER
+heitluse	8	OTHER
+heitlusi	8	OTHER
+hekis	8	OTHER
+hektarist	8	OTHER
+hektaritest	8	OTHER
+heldinult	8	OTHER
+hellebard	8	OTHER
+hellitada	8	OTHER
+hellitanud	8	OTHER
+hernekärsaka	8	OTHER
+hernemähkuri	8	OTHER
+hiidlained	8	OTHER
+hiiglasuure	8	OTHER
+hilissuvega	8	OTHER
+hindajaga	8	OTHER
+hingamisaparaadi	8	OTHER
+hingamishäiretega	8	OTHER
+hingemattev	8	OTHER
+hingetõmbeid	8	OTHER
+hinnatõusude	8	OTHER
+hinnavahe	8	OTHER
+hirmsad	8	ADJECTIVE,OTHER	hirmus
+hirmsalt	8	ADJECTIVE,OTHER	hirmus
+hirmsasti	8	OTHER
+hiromant	8	OTHER
+hoiuks	8	OTHER
+hoogustab	8	OTHER
+hooldekodudes	8	OTHER
+hooldekodusid	8	OTHER
+hoolitsevale	8	OTHER
+hoopidega	8	OTHER
+hoopistükkis	8	OTHER
+hordid	8	OTHER
+hosteli	8	OTHER
+hukas	8	OTHER
+hullemini	8	OTHER
+hulljulgeid	8	OTHER	hulljulge
+humaansele	8	OTHER
+hunniku	8	OTHER
+hunnikud	8	OTHER
+hurraaga	8	OTHER
+huvipakkuvateks	8	OTHER	huvipakkuv
+huvituksid	8	OTHER	huvituma
+häbematud	8	OTHER
+häbened	8	OTHER
+häbenesin	8	OTHER
+häbiasi	8	OTHER
+häbitu	8	OTHER
+häbitunnet	8	OTHER
+hädalda	8	OTHER
+hädaldab	8	OTHER
+hädaldades	8	OTHER
+hädapärast	8	OTHER
+hängimas	8	OTHER
+hängin	8	OTHER
+hävitasin	8	VERB,OTHER	hävitama
+hääldad	8	OTHER	hääldama
+hääldasin	8	OTHER	hääldama
+hääldate	8	OTHER	hääldama
+hääletusse	8	OTHER	hääletu
+hõrgu	8	OTHER
+hõrgutis	8	OTHER
+hõrgutise	8	OTHER
+hõõgniidis	8	OTHER
+hõõgniiti	8	OTHER
+hõõrdumistest	8	OTHER
+hõõrub	8	OTHER
+hüdrogeenitud	8	OTHER
+hüsteerias	8	OTHER
+hüüatas	8	OTHER
+idablokk	8	OTHER
+idealiseerida	8	OTHER
+idioodist	8	OTHER
+idiootsus	8	OTHER
+idiootsust	8	OTHER
+idiotism	8	OTHER
+igakord	8	OTHER
+igatpidi	8	OTHER
+igatsema	8	OTHER
+igatsevad	8	OTHER
+ignoreeri	8	OTHER	ignoreerima
+ignoreerin	8	OTHER	ignoreerima
+ilkuma	8	OTHER
+illusioonideta	8	OTHER
+ilmaaegu	8	OTHER
+ilmaasjata	8	OTHER
+ilmaennustuse	8	OTHER
+ilmakaar	8	OTHER
+ilmakaared	8	OTHER
+ilmateadustaja	8	OTHER
+ilmsesti	8	OTHER
+ilustav	8	OTHER
+imeilusaid	8	OTHER	imeilus
+imekähku	8	OTHER
+imendumata	8	OTHER
+imepisike	8	OTHER
+imerelv	8	OTHER
+imesta	8	OTHER
+imestaks	8	OTHER
+imetilluke	8	OTHER
+imiteerinud	8	OTHER
+imperialistlik	8	OTHER
+impordime	8	OTHER	importima
+impulsimomenti	8	OTHER
+impulssidele	8	OTHER
+impulssidest	8	OTHER
+infi	8	OTHER
+infoajastul	8	OTHER
+infomüra	8	OTHER
+informatiivse	8	OTHER	informatiivne
+informeerinud	8	OTHER
+inimgrupid	8	OTHER
+inimgruppide	8	OTHER
+inimkeelse	8	OTHER
+inimliha	8	OTHER
+inimpõlv	8	OTHER
+inimrass	8	OTHER
+inimväärse	8	OTHER
+inisema	8	OTHER
+insektitsiide	8	OTHER
+insektitsiidide	8	OTHER
+internetita	8	OTHER
+intressiks	8	OTHER
+iriseda	8	OTHER
+isekülvi	8	OTHER
+iseteeninduse	8	OTHER
+iseteenindusse	8	OTHER
+isikupäraseks	8	OTHER	isikupärane
+islamimaa	8	OTHER
+istak	8	OTHER
+istutab	8	OTHER	istutama
+istutades	8	OTHER	istutama
+istutan	8	OTHER	istutama
+istutasin	8	OTHER	istutama
+itsitas	8	VERB,OTHER
+jaburad	8	OTHER
+jaguvat	8	OTHER
+jajah	8	OTHER
+jakiga	8	OTHER
+jalaraudu	8	OTHER
+jalaseen	8	OTHER
+jalkas	8	NOUN,OTHER	jalka
+jalutab	8	OTHER	jalutama
+jalutage	8	OTHER	jalutama
+jalutame	8	OTHER	jalutama
+jalutan	8	OTHER	jalutama
+jalutasin	8	OTHER	jalutama
+jalutuskäike	8	OTHER
+jamada	8	OTHER
+jamaks	8	OTHER	jama
+jaurata	8	OTHER
+jobukakk	8	OTHER
+jobusid	8	NOUN,OTHER	jobu
+jokk	8	OTHER
+jokkis	8	OTHER
+jonnin	8	OTHER
+jooksmiseks	8	OTHER
+jooksujalu	8	OTHER
+jooksutasid	8	OTHER
+joomisega	8	OTHER
+joonistusega	8	OTHER
+jopanud	8	OTHER
+jubedusi	8	NOUN,OTHER
+jubeduste	8	NOUN,OTHER
+jubinad	8	OTHER
+juhatajas	8	OTHER
+juhitavusega	8	OTHER
+julgeksin	8	OTHER
+julgevad	8	OTHER
+julgusega	8	OTHER
+jumalateenrite	8	OTHER
+jumalateotusega	8	OTHER
+jupi	8	OTHER
+jupikaupa	8	OTHER
+jupike	8	OTHER
+juppide	8	OTHER
+jurada	8	OTHER
+jurakas	8	OTHER
+jurasid	8	OTHER
+justnimelt	8	OTHER
+jutukad	8	OTHER
+jutumärkide	8	OTHER
+jutustajate	8	OTHER
+jututeema	8	OTHER
+juunikuul	8	OTHER
+juurekava	8	OTHER
+juuremügarad	8	OTHER
+juurestikule	8	OTHER
+juurevõsust	8	OTHER
+juustuburgeri	8	OTHER
+jäle	8	OTHER
+jälgita	8	OTHER	jälgima
+järan	8	OTHER
+järeldame	8	OTHER
+järelt	8	NOUN,OTHER
+järgige	8	OTHER	järgima
+järgiksin	8	OTHER	järgima
+järjekordades	8	OTHER
+järjekordsele	8	OTHER	järjekordne
+järjekordsesse	8	OTHER	järjekordne
+järjestikuselt	8	OTHER	järjestikune
+järka	8	OTHER
+jäänu	8	OTHER
+jäänustelt	8	OTHER
+jäärajale	8	OTHER
+jõle	8	OTHER
+jõuetuna	8	OTHER	jõuetu
+jõulisena	8	OTHER	jõuline
+jõuluajast	8	OTHER
+kaadrile	8	OTHER
+kaalutlusele	8	OTHER
+kadakane	8	OTHER
+kadunukesele	8	OTHER
+kaelakett	8	OTHER
+kaenlaalused	8	OTHER
+kahekorra	8	OTHER
+kaheksajalad	8	OTHER
+kahetised	8	OTHER	kahetine
+kahetsusväärne	8	OTHER
+kahevahel	8	OTHER
+kahjustame	8	OTHER	kahjustama
+kahtlasest	8	OTHER	kahtlane
+kahtlasi	8	OTHER	kahtlane
+kahtlustasin	8	OTHER	kahtlustama
+kahtlustavalt	8	OTHER
+kaissu	8	OTHER
+kaitsmised	8	OTHER
+kajastata	8	OTHER	kajastama
+kajastuda	8	OTHER
+kakerda	8	OTHER
+kalambuuri	8	OTHER
+kaldun	8	OTHER	kalduma
+kaljukindel	8	OTHER
+kallakud	8	OTHER	kallak
+kallakuid	8	OTHER	kallak
+kallakul	8	OTHER	kallak
+kallakust	8	OTHER	kallak
+kallikesed	8	OTHER
+kallinevad	8	OTHER
+kallit	8	NOUN,OTHER
+kambajõmme	8	OTHER
+kambast	8	OTHER
+kanadalase	8	OTHER
+kanadalasega	8	OTHER
+kanarbikku	8	OTHER
+kanarbikud	8	OTHER
+kanarbikule	8	OTHER
+kanister	8	OTHER
+kannatliku	8	OTHER	kannatlik
+kannatusteta	8	OTHER
+kannused	8	OTHER
+kannuste	8	OTHER
+kapoga	8	OTHER
+karantiinide	8	OTHER
+karantiinist	8	OTHER
+karke	8	OTHER
+karmistame	8	OTHER
+kassadesse	8	OTHER
+kassast	8	OTHER
+kasvumaja	8	OTHER
+kasvumajas	8	OTHER
+katkiseid	8	OTHER	katkine
+katkiste	8	OTHER	katkine
+katsetan	8	OTHER	katsetama
+kaubaartiklid	8	OTHER
+kaugenevad	8	OTHER
+kaunu	8	OTHER
+kavalpea	8	OTHER
+kavandame	8	OTHER	kavandama
+kavatsete	8	OTHER
+kavatsustele	8	OTHER
+keeleoskajad	8	OTHER
+keeleoskusest	8	OTHER
+keeleteadlaseks	8	OTHER
+keeletuks	8	OTHER
+keeluni	8	OTHER
+keerlevad	8	OTHER	keerlema
+keevitus	8	OTHER
+kehtestage	8	OTHER	kehtestama
+kehvaks	8	OTHER	kehv
+kehvavõitu	8	OTHER
+kellaajale	8	OTHER
+kellessegi	8	OTHER
+kentsakad	8	OTHER
+kerid	8	OTHER
+kerisime	8	OTHER
+kesiseks	8	OTHER	kesine
+keskealiste	8	OTHER	keskealine
+keskmetes	8	OTHER
+ketsiga	8	OTHER
+kidur	8	OTHER
+kihlvedude	8	OTHER
+kihutajad	8	OTHER
+kiiduavaldused	8	OTHER
+kiilasjääl	8	OTHER
+kiilunud	8	OTHER
+kiirustasin	8	OTHER
+kiljuma	8	OTHER
+kiljuv	8	OTHER
+kilone	8	OTHER
+kilttursa	8	OTHER
+kimonos	8	OTHER
+kindlustaks	8	OTHER	kindlustama
+kinnistuga	8	OTHER
+kirglikke	8	OTHER	kirglik
+kirjandeid	8	OTHER
+kirjandiga	8	OTHER
+kirjandit	8	OTHER
+kirjanditest	8	OTHER
+kirjapandu	8	OTHER
+kirjasõpru	8	OTHER
+kirjavigu	8	OTHER
+kirjutajale	8	OTHER
+kirjutuslaual	8	OTHER
+kirjutuslaud	8	OTHER
+kirkade	8	OTHER
+kisu	8	OTHER	kiskuma
+kiusan	8	OTHER	kiusama
+kiusatakse	8	OTHER	kiusama
+kiusatusele	8	OTHER
+klaasitäit	8	OTHER
+klammerdas	8	OTHER
+klammerduvad	8	OTHER
+klapib	8	OTHER
+klassikaaslaste	8	OTHER
+klassivendadega	8	OTHER
+klassiõde	8	OTHER
+klattima	8	OTHER
+klatši	8	OTHER
+klaverimängijaks	8	OTHER
+klikke	8	OTHER
+klikkides	8	OTHER
+klišeed	8	OTHER
+klišeedes	8	OTHER
+klots	8	OTHER
+klõbiseb	8	OTHER
+klõpsates	8	OTHER
+kobiseda	8	VERB,OTHER
+koduaeda	8	OTHER
+kodukal	8	OTHER
+kodutöid	8	OTHER
+kodutöö	8	OTHER
+kodutööde	8	OTHER
+kogesin	8	OTHER	kogema
+kohanesin	8	OTHER	kohanema
+koheselt	8	OTHER	kohene
+kohtinguid	8	OTHER
+kohtingule	8	OTHER
+kohtled	8	OTHER	kohtlema
+kohtlen	8	OTHER	kohtlema
+kohutavast	8	OTHER	kohutav
+koidab	8	OTHER
+koirohtu	8	NOUN,OTHER	koirohi
+koksad	8	OTHER
+kokutasin	8	OTHER
+kolad	8	OTHER
+kolakas	8	OTHER
+kolame	8	OTHER
+koldega	8	OTHER
+koldest	8	OTHER
+koleduse	8	OTHER
+kolhoosnikud	8	OTHER
+kolinal	8	OTHER
+koliseb	8	OTHER
+kollektiivsetele	8	OTHER	kollektiivne
+kolletama	8	OTHER
+kolmene	8	OTHER
+komavigu	8	OTHER
+kombekohaselt	8	OTHER
+kombineerima	8	OTHER
+kombitsatega	8	OTHER
+kommentaarist	8	OTHER
+kompaktkaameras	8	OTHER
+komplektset	8	OTHER
+komplimendi	8	OTHER
+komplimenti	8	OTHER
+kompostiks	8	OTHER
+kompostis	8	OTHER
+konarlikuks	8	OTHER	konarlik
+kondenspiimaga	8	OTHER
+konkureeriks	8	OTHER	konkureerima
+konnatiigi	8	OTHER
+konspekteerinud	8	OTHER
+konspekteerisin	8	OTHER
+konstruktiivses	8	OTHER	konstruktiivne
+konsultatsioonides	8	OTHER
+konsultatsioonis	8	OTHER
+konteineritesse	8	OTHER
+kontrabassil	8	OTHER
+kontrolltöö	8	OTHER
+kontrolltööde	8	OTHER
+kontrolöri	8	OTHER
+konveiereilt	8	OTHER
+koogutamas	8	OTHER
+kookonid	8	OTHER
+koolast	8	OTHER
+koolibussidel	8	OTHER
+koolieksami	8	OTHER
+koolieksamit	8	OTHER
+koolifüüsikas	8	OTHER
+koolikaaslastega	8	OTHER
+koolipingist	8	OTHER
+koolipinki	8	OTHER
+koolitusest	8	OTHER
+koolivaheaeg	8	OTHER
+koolivaheajal	8	OTHER
+koolivennale	8	OTHER
+kooliõpik	8	OTHER
+koond	8	OTHER
+koonerdada	8	OTHER
+koopainimese	8	OTHER
+koopias	8	OTHER
+koopiatest	8	OTHER
+koorima	8	OTHER
+koorisin	8	OTHER
+koorus	8	OTHER
+kooserdama	8	OTHER
+kopsukatkul	8	OTHER
+kopsukude	8	OTHER
+koputad	8	OTHER
+koputatakse	8	OTHER
+korduvkasuta	8	OTHER
+korduvkasutage	8	OTHER
+korduvkasutatavat	8	OTHER
+koroonakriisist	8	OTHER
+koroonal	8	OTHER
+koroonas	8	OTHER
+korraldatavat	8	OTHER	korraldama
+korstnapühkijad	8	OTHER
+korteriühistuna	8	OTHER
+korvitäis	8	OTHER
+kosmosereisile	8	OTHER
+kostad	8	OTHER	kostma
+kotib	8	VERB,OTHER
+krabasid	8	OTHER
+kramplik	8	OTHER
+kriim	8	OTHER
+kriimu	8	OTHER
+kriimude	8	OTHER
+kriimustaks	8	OTHER
+kriitikal	8	OTHER
+kripeldama	8	OTHER
+kristlasel	8	OTHER
+kritselduse	8	OTHER
+krobelised	8	OTHER	krobeline
+krokodilliga	8	OTHER
+kronoloogilist	8	OTHER	kronoloogiline
+krundiga	8	OTHER
+krussis	8	OTHER
+kruvidest	8	OTHER
+kräsu	8	OTHER
+kräsuga	8	OTHER
+krõbinaga	8	OTHER
+krõbinas	8	OTHER
+krõbiseb	8	OTHER
+krõbistada	8	OTHER
+kubiseb	8	OTHER
+kubises	8	OTHER
+kudrutasime	8	OTHER
+kuhikmürkleid	8	OTHER
+kuhila	8	OTHER
+kuhugile	8	OTHER
+kuidagipidi	8	OTHER
+kuigipalju	8	OTHER
+kuivatanud	8	OTHER
+kuivpärmi	8	OTHER
+kujundusse	8	OTHER
+kujutage	8	OTHER	kujutama
+kujutamas	8	OTHER	kujutama
+kukeseened	8	OTHER
+kukutatakse	8	OTHER	kukutama
+kultuursele	8	OTHER
+kuluhüvitised	8	OTHER
+kulutusteks	8	OTHER
+kummardab	8	OTHER	kummardama
+kummardas	8	OTHER	kummardama
+kummituslugusid	8	OTHER
+kundelt	8	OTHER
+kupatad	8	OTHER
+kuramuse	8	OTHER
+kurdavad	8	OTHER
+kurgid	8	NOUN,OTHER	kurk
+kurgirohtu	8	OTHER
+kuritegelikult	8	OTHER	kuritegelik
+kurjakuulutav	8	OTHER
+kurjusega	8	OTHER
+kurseeris	8	OTHER
+kusikutele	8	OTHER
+kustu	8	OTHER
+kustumas	8	OTHER
+kustutuskummi	8	OTHER
+kustuvat	8	OTHER
+kutsekeskkoolist	8	OTHER
+kuulajaks	8	OTHER
+kuulamised	8	OTHER
+kuulamisi	8	OTHER
+kuuldut	8	OTHER
+kuulujuttudest	8	OTHER
+kuumaasika	8	OTHER
+kuuvanuses	8	OTHER
+kuvades	8	OTHER
+kuvama	8	OTHER
+kuvata	8	OTHER
+kvantarvutil	8	OTHER
+kvantarvutile	8	OTHER
+käekott	8	NOUN,OTHER
+käepidemeid	8	OTHER
+käeraudu	8	OTHER
+käiatakse	8	OTHER
+käitumismall	8	OTHER
+käitumismustrit	8	OTHER
+kännumampel	8	OTHER
+kännuseeni	8	OTHER
+kännuvõsud	8	OTHER
+käputäie	8	OTHER
+käratsesime	8	OTHER
+kärbuvad	8	OTHER
+kärestikus	8	OTHER
+kärntõve	8	OTHER
+kärntõvega	8	OTHER
+kärpima	8	OTHER
+kärutada	8	OTHER
+käsipagasiga	8	OTHER
+kässariga	8	NOUN,OTHER
+kässarit	8	NOUN,OTHER
+kästakse	8	OTHER	käskima
+käänulised	8	OTHER	käänuline
+käänulist	8	OTHER	käänuline
+kõhulahtisusse	8	OTHER
+kõhutunde	8	OTHER
+kõhutuul	8	NOUN,OTHER
+kõhutäide	8	OTHER
+kõiguta	8	OTHER	kõikuma
+kõigutada	8	OTHER
+kõikse	8	OTHER
+kõikuvat	8	OTHER	kõikuma
+kõikvõimsana	8	OTHER	kõikvõimas
+kõksu	8	OTHER
+kõlaritest	8	OTHER
+kõnekeskus	8	OTHER
+kõnekäändudele	8	OTHER
+kõneledes	8	VERB,OTHER	kõnelema
+kõneosav	8	OTHER
+kõnevõistlus	8	OTHER
+kõnniteelt	8	OTHER
+kõrgendus	8	OTHER
+kõrgpeenrasse	8	OTHER
+kõrinat	8	OTHER
+kõrisevat	8	OTHER
+kõrvaldatama	8	OTHER	kõrvaldama
+kõrvalekalletega	8	OTHER
+kõrvalepõikena	8	OTHER
+kõrvaltoimet	8	OTHER
+kõrvaotsad	8	OTHER
+kõrvutatav	8	OTHER
+köhisid	8	OTHER
+köhiv	8	OTHER
+köida	8	OTHER
+kössitades	8	OTHER
+kühveldab	8	OTHER
+kükitad	8	OTHER
+külastamisest	8	OTHER
+külib	8	OTHER
+küllakutseid	8	OTHER
+küllakutset	8	OTHER
+külmu	8	OTHER
+kümnene	8	OTHER
+künad	8	OTHER
+küpsetas	8	OTHER
+küpsetasid	8	OTHER
+küünarnukid	8	OTHER
+küündi	8	OTHER
+küündimatu	8	OTHER
+laadung	8	OTHER
+labastame	8	OTHER
+laboratooriumist	8	OTHER
+ladestanud	8	OTHER
+laenad	8	VERB,OTHER	laenama
+laenasin	8	VERB,OTHER	laenama
+laevafirmad	8	OTHER
+lagastanud	8	OTHER
+lagipähe	8	OTHER
+lahinguline	8	OTHER
+lahmida	8	OTHER
+lahter	8	OTHER
+lahtistest	8	OTHER	lahtine
+lahtisti	8	OTHER
+lahtrite	8	OTHER
+lahtrites	8	OTHER
+lahustuvat	8	OTHER
+lahutuseni	8	OTHER
+laiama	8	OTHER
+laienduseks	8	OTHER
+laikpõletiku	8	OTHER
+laiselda	8	OTHER
+laitmatud	8	OTHER	laitmatu
+laiutama	8	OTHER
+lakkad	8	OTHER
+laksan	8	OTHER
+laksuga	8	OTHER
+laksust	8	OTHER
+lambukesi	8	OTHER
+lamelli	8	OTHER
+lamellile	8	OTHER
+lamellrehvide	8	OTHER
+landitud	8	OTHER
+langetate	8	OTHER	langetama
+langused	8	OTHER
+lapsemäng	8	OTHER
+laskepesas	8	OTHER
+laskesektoritesse	8	OTHER
+laskutakse	8	OTHER	laskuma
+lasteaialapsed	8	OTHER
+lastehaigus	8	OTHER
+lauajupi	8	OTHER
+lauslollus	8	OTHER
+lauslollused	8	OTHER
+leemekulbi	8	OTHER
+legitiimselt	8	OTHER	legitiimne
+lehekõdu	8	OTHER
+leiutagu	8	OTHER
+leiutata	8	OTHER	leiutama
+leiutatakse	8	OTHER	leiutama
+leivanumbriga	8	OTHER
+leivasabas	8	OTHER
+lektorist	8	OTHER
+lektüüriks	8	OTHER
+lemmiktegevuse	8	OTHER
+lendlus	8	OTHER
+lennukisõit	8	OTHER
+leotama	8	OTHER
+lepapuu	8	OTHER
+lepavõsa	8	OTHER
+leppetrahv	8	OTHER
+leviks	8	OTHER	levima
+levimas	8	OTHER	levima
+libastub	8	OTHER
+libedasõiduga	8	OTHER
+libeduse	8	OTHER
+libisenud	8	OTHER
+libisesin	8	OTHER
+lihtlabane	8	OTHER
+liigitasin	8	OTHER
+liigvesi	8	OTHER
+liikluskultuur	8	OTHER
+liiklusraevu	8	OTHER
+liiliate	8	OTHER
+liistude	8	OTHER
+liitekohtadesse	8	OTHER
+liivapinnas	8	OTHER
+lilleilu	8	OTHER
+lindistasid	8	OTHER	lindistama
+lingvistiliste	8	OTHER	lingvistiline
+linkidega	8	OTHER
+linkidele	8	OTHER
+linkidest	8	OTHER
+linkiv	8	OTHER
+linnaisadega	8	OTHER
+linnamaa	8	OTHER
+linnavahel	8	OTHER
+linnavalitsusest	8	OTHER
+linttraktor	8	OTHER
+liputame	8	OTHER
+lisainfota	8	OTHER
+lisatööna	8	OTHER
+lisavarustusest	8	OTHER
+lisaväärtuseks	8	OTHER
+listis	8	OTHER
+litsakas	8	OTHER
+liuelda	8	OTHER
+lobisedes	8	OTHER
+loetamatu	8	OTHER
+loetlesin	8	OTHER
+logaritme	8	OTHER
+login	8	OTHER
+logini	8	OTHER
+logisevad	8	OTHER
+logisid	8	OTHER
+logodeks	8	OTHER
+logosid	8	OTHER
+loguks	8	OTHER
+lohakalt	8	OTHER
+lohakas	8	OTHER
+lohkudesse	8	OTHER
+loksub	8	OTHER
+lollakad	8	OTHER
+lollakas	8	OTHER
+lolluse	8	OTHER
+lollusega	8	OTHER
+lollusest	8	OTHER
+lollusi	8	OTHER
+lonka	8	OTHER
+lonkab	8	OTHER
+loobiks	8	OTHER	loopima
+loomapoed	8	OTHER
+lootustandvatest	8	OTHER	lootustandev
+loraga	8	OTHER
+loteriiga	8	OTHER
+lotopileti	8	OTHER
+lugupidavalt	8	OTHER
+lugupidavasse	8	OTHER
+luiskavad	8	OTHER
+luksusmaks	8	OTHER
+luksusvilla	8	OTHER
+lumepalli	8	OTHER
+lumisel	8	OTHER	lumine
+lunastanud	8	OTHER
+lupiinil	8	OTHER
+lutti	8	OTHER
+luumassi	8	OTHER
+luurasid	8	OTHER
+lähinädalatel	8	OTHER
+läkitanud	8	OTHER
+lärmas	8	OTHER
+lõbutse	8	OTHER
+lõhun	8	OTHER	lõhkuma
+lõikajad	8	OTHER
+lõikuda	8	OTHER
+lõimisega	8	OTHER
+lõkkeplatside	8	OTHER
+lõkketule	8	OTHER
+lõpmatuseks	8	OTHER
+lõpuaegasid	8	OTHER
+lõpueksam	8	OTHER
+lõpueksamina	8	OTHER
+lõpukirjandid	8	OTHER
+lõpukirjandit	8	OTHER
+lõpukirjandite	8	OTHER
+lõputunnistusele	8	OTHER
+lõputööd	8	OTHER
+lõunamaades	8	OTHER
+lõõritada	8	OTHER
+lörri	8	OTHER
+lösutasin	8	OTHER
+lüpsja	8	OTHER
+maagilisel	8	OTHER	maagiline
+maailmalõpp	8	OTHER
+maailmalõppu	8	OTHER
+maailmavaluga	8	OTHER
+maalapile	8	OTHER
+maalapse	8	OTHER
+maapirni	8	OTHER
+maasikapõllul	8	OTHER
+maavaradega	8	OTHER
+madistama	8	OTHER
+magajat	8	OTHER	magaja
+maitsema	8	VERB,OTHER
+maitsemeele	8	OTHER
+maitsen	8	VERB,OTHER	maitsma
+maiustada	8	OTHER
+maiustatud	8	OTHER
+majandades	8	OTHER
+maksevõimeline	8	OTHER
+maksmises	8	OTHER
+maksumaksjatele	8	OTHER
+mamps	8	OTHER
+mangot	8	OTHER
+maniakina	8	OTHER
+marginaali	8	OTHER
+markeerin	8	OTHER
+masendavad	8	OTHER	masendav
+masinapargist	8	OTHER
+masinaõli	8	OTHER
+massikommunikatsioonist	8	OTHER
+massita	8	OTHER
+massiüritusest	8	OTHER
+materdada	8	OTHER
+matjaile	8	OTHER
+matkama	8	OTHER
+matusebüroodes	8	OTHER
+matši	8	NOUN,OTHER
+meditsiinitöötajatele	8	OTHER
+meediamull	8	OTHER
+meediamullist	8	OTHER
+meedikuid	8	OTHER
+meeldetuletused	8	OTHER
+meeldetuletuseks	8	OTHER
+meeltesegaduses	8	OTHER
+mega	8	OTHER
+meiliaadress	8	OTHER
+meilitsi	8	OTHER
+meisse	8	OTHER
+meisterdas	8	OTHER
+mekib	8	VERB,OTHER
+merehaige	8	OTHER
+mereriik	8	OTHER
+merevaadet	8	OTHER
+mereääre	8	OTHER
+mereääres	8	OTHER
+meteoor	8	OTHER
+meteoori	8	OTHER
+metsaservast	8	OTHER
+metsavahel	8	OTHER
+metsaveer	8	OTHER
+metsistuks	8	OTHER
+metskaptenid	8	OTHER
+metsmaasikat	8	OTHER
+metsmaasikatest	8	OTHER
+mikroobisid	8	OTHER
+millede	8	OTHER
+milliselt	8	OTHER
+minejad	8	OTHER
+minemisega	8	OTHER
+minemisest	8	OTHER
+mineraliseerida	8	OTHER
+mingel	8	NOUN,OTHER	mink
+mingisugusele	8	OTHER	mingisugune
+mingisuguste	8	OTHER	mingisugune
+mingisugustest	8	OTHER	mingisugune
+mingiteks	8	OTHER
+mingitesse	8	OTHER
+minuna	8	OTHER
+minuni	8	OTHER
+minupärast	8	OTHER
+minusugused	8	OTHER
+misasi	8	OTHER
+missioonitunde	8	OTHER
+mittemõistmine	8	OTHER
+modereerida	8	OTHER
+mokalaat	8	OTHER
+mokassiine	8	OTHER
+mokkamööda	8	OTHER
+mokkasid	8	OTHER
+monarhil	8	OTHER
+monoloogis	8	OTHER
+monotoonseks	8	OTHER	monotoonne
+moosiriiulid	8	OTHER
+mosaiiki	8	OTHER
+mudeldasid	8	OTHER
+muhe	8	OTHER
+mullune	8	OTHER
+multšiks	8	OTHER
+multšitud	8	OTHER
+munarestid	8	OTHER
+mungalille	8	OTHER
+murdun	8	OTHER
+mureküsimusi	8	OTHER
+murelikult	8	OTHER	murelik
+mustandist	8	OTHER
+mustemat	8	ADJECTIVE	must
+mustköömen	8	OTHER
+mutatsioonideks	8	OTHER
+muteeru	8	OTHER
+muteeruda	8	OTHER
+mutikesed	8	OTHER
+mädarõigast	8	OTHER
+mänguväljakul	8	OTHER
+märatsema	8	OTHER
+märjukesi	8	OTHER
+märksõnadest	8	OTHER
+märtritega	8	OTHER
+mässata	8	OTHER	mässama
+määraksite	8	OTHER	määrama
+mõjusin	8	OTHER	mõjuma
+mõlgid	8	OTHER
+mõmiseb	8	OTHER
+mõningaste	8	OTHER
+mõnitada	8	OTHER
+mõnitanud	8	OTHER
+mõnitati	8	OTHER
+mõnitavad	8	OTHER
+mõnules	8	OTHER
+mõnusale	8	OTHER
+mõrkjad	8	OTHER	mõrkjas
+mõtlemisainet	8	OTHER
+mõtlemisvõimeline	8	OTHER
+mõtlemisvõimet	8	OTHER
+mõttelend	8	OTHER
+mõttepausid	8	OTHER
+mõttetera	8	OTHER
+möirgas	8	OTHER
+mölakas	8	OTHER
+möödujaid	8	OTHER
+mööduvatele	8	OTHER	mööduma
+mürgiseen	8	OTHER
+mürin	8	OTHER
+mürkainetest	8	OTHER
+müsteeriumiks	8	OTHER
+müsteeriumitele	8	OTHER
+müügiletulek	8	OTHER
+naaberrahva	8	OTHER
+naaberriigile	8	OTHER
+naabrinaisel	8	OTHER
+naabrusest	8	OTHER
+naadid	8	OTHER
+naaste	8	OTHER
+naastrehvide	8	OTHER
+naastude	8	OTHER
+naastudega	8	OTHER
+naastudesse	8	OTHER
+naastuga	8	OTHER
+naastule	8	OTHER
+naate	8	OTHER
+naatide	8	OTHER
+naatidega	8	OTHER
+naatidele	8	OTHER
+naelrehve	8	OTHER
+naeratades	8	VERB,OTHER	naeratama
+naerukoht	8	OTHER
+naeruväärsed	8	OTHER	naeruväärne
+naiivsete	8	OTHER	naiivne
+naistemees	8	OTHER
+naisterahvast	8	NOUN,OTHER	naisterahvas
+nakatumisohtu	8	OTHER
+nakatumistel	8	OTHER
+naljakoht	8	OTHER
+naljanumber	8	OTHER
+nanosekundi	8	OTHER
+napisõnaliselt	8	OTHER
+napsasin	8	OTHER
+naril	8	OTHER
+narkarid	8	NOUN,OTHER
+narkodiiler	8	OTHER
+nartsisse	8	OTHER
+nartsissidele	8	OTHER
+nartsissidest	8	OTHER
+natsa	8	OTHER
+natukeseks	8	NOUN,OTHER	natuke
+navigatsiooniks	8	OTHER
+needsin	8	OTHER
+needuseid	8	OTHER
+neetidega	8	OTHER
+niheles	8	OTHER
+nihverdasin	8	OTHER
+niiditõmbajad	8	OTHER
+niiskesse	8	OTHER	niiske
+niitjateks	8	OTHER	niitjas
+niiväga	8	OTHER
+ninaotsast	8	OTHER
+ninapidi	8	OTHER
+nipid	8	OTHER
+nipp	8	OTHER
+niuhti	8	OTHER
+nobenäppudel	8	OTHER
+nobenäpud	8	OTHER
+nokitsevad	8	OTHER
+nonsenss	8	OTHER
+noodiga	8	NOUN,OTHER	noot
+noogutas	8	OTHER
+noogutasin	8	OTHER
+nooruspõlvest	8	OTHER
+nopiks	8	OTHER
+norida	8	OTHER
+novellikirjanik	8	OTHER
+nuhtleb	8	OTHER
+nuiad	8	OTHER
+numbrimärkidega	8	OTHER
+numeratsiooniga	8	OTHER
+nuputas	8	OTHER
+nuputatud	8	OTHER
+nuputelefoniga	8	OTHER
+nurgatagusesse	8	OTHER
+nurin	8	OTHER
+nurisevad	8	OTHER
+nurisünnitis	8	OTHER
+nurrub	8	OTHER
+nutune	8	OTHER
+nähvavad	8	OTHER
+näidikuplokk	8	OTHER
+näitlikult	8	OTHER	näitlik
+näitu	8	OTHER
+näksinud	8	OTHER
+nälgid	8	OTHER
+nälgima	8	OTHER
+nälgivad	8	OTHER
+näppinud	8	VERB,OTHER
+närbub	8	OTHER
+närimisest	8	OTHER
+närimist	8	OTHER
+närtsinud	8	OTHER
+närveerige	8	OTHER
+närvidele	8	OTHER
+närvikavaga	8	OTHER
+närviliselt	8	OTHER	närviline
+närviliste	8	OTHER	närviline
+närvirakkudest	8	OTHER
+närvitsema	8	OTHER
+närvitses	8	OTHER
+nässakad	8	OTHER
+näägutavad	8	OTHER
+nõjatus	8	OTHER
+nõrguda	8	OTHER
+nõrguke	8	OTHER
+nõristasin	8	OTHER
+nõuandjate	8	OTHER
+nõudepesu	8	OTHER
+nõukaaja	8	OTHER
+nõutust	8	OTHER
+odavnevad	8	OTHER
+ogar	8	OTHER
+ogarusele	8	OTHER
+ohoo	8	OTHER
+ohuallikaks	8	OTHER
+oijah	8	OTHER
+olematul	8	OTHER
+oliividest	8	OTHER
+olija	8	OTHER
+olijatest	8	OTHER
+olmepraht	8	OTHER
+omajuursed	8	OTHER
+omamaiste	8	OTHER
+omatarbeks	8	OTHER
+omikroni	8	OTHER
+ooteruumis	8	OTHER
+oponeerib	8	OTHER
+organisatoorselt	8	OTHER
+orgunni	8	OTHER
+orgunnida	8	OTHER
+orienteeruvalt	8	OTHER
+originaalilähedaselt	8	OTHER
+osaduseks	8	OTHER
+osavate	8	OTHER	osav
+osavõtuks	8	OTHER
+osjal	8	OTHER
+ossid	8	OTHER
+ostetava	8	OTHER
+ostjana	8	OTHER
+ostjatega	8	OTHER
+ostjatel	8	OTHER
+ostjates	8	OTHER
+ostjatest	8	OTHER
+ostuhinnale	8	OTHER
+ostukärud	8	OTHER
+ostusoov	8	OTHER
+osutit	8	OTHER
+osutuksid	8	OTHER
+osutuma	8	OTHER
+otsekoheselt	8	OTHER	otsekohene
+otsekorralduse	8	OTHER
+otsemaid	8	OTHER	otse
+otsisõnu	8	OTHER
+paadimaks	8	OTHER
+paagist	8	OTHER
+paagitäis	8	OTHER
+paanitsege	8	OTHER
+paarutamas	8	OTHER
+paastud	8	OTHER
+paastule	8	OTHER
+paastume	8	OTHER
+paastusid	8	OTHER
+paaviani	8	OTHER
+paberkandjale	8	OTHER
+padavai	8	OTHER
+pagasita	8	OTHER
+pahanda	8	OTHER
+pahandused	8	OTHER
+pahasti	8	OTHER
+pahategu	8	OTHER
+pahnad	8	OTHER
+pahtel	8	OTHER
+pahteldada	8	OTHER
+paigaldusega	8	OTHER
+paiguta	8	OTHER	paigutama
+paigutused	8	OTHER
+painama	8	OTHER
+painates	8	OTHER
+painutavad	8	OTHER
+paiska	8	OTHER
+paiskamata	8	OTHER
+paiskasid	8	OTHER
+pajaroog	8	OTHER
+pakil	8	NOUN,OTHER	pakk
+pakilt	8	NOUN,OTHER	pakk
+pakirobotiga	8	OTHER
+paklas	8	OTHER
+pakutut	8	OTHER
+paladele	8	OTHER
+palgaraha	8	OTHER
+palgatase	8	OTHER
+palgataset	8	OTHER
+palgatõus	8	OTHER
+palgatõusust	8	OTHER
+paljastusi	8	OTHER
+paljulubav	8	OTHER
+paljundusmaterjali	8	OTHER
+paljususest	8	OTHER
+palkasin	8	OTHER	palkama
+pallimängu	8	OTHER
+palvetan	8	OTHER	palvetama
+palvetanud	8	OTHER	palvetama
+pandadeks	8	OTHER
+pandeemiasse	8	OTHER
+pandeemiast	8	OTHER
+pandeemiat	8	OTHER
+paneeritud	8	OTHER
+panemisega	8	OTHER
+paraadist	8	OTHER
+paralleelidega	8	OTHER
+parkimiskorraldaja	8	OTHER
+parkimiskorraldajal	8	OTHER
+parkimist	8	OTHER
+parkimistasud	8	OTHER
+parkimistrahvi	8	OTHER
+parteikontorist	8	OTHER
+parteiliselt	8	OTHER	parteiline
+pasaseks	8	OTHER
+passist	8	OTHER
+pasundavad	8	OTHER
+patareidelt	8	OTHER
+patriootlikuks	8	OTHER	patriootlik
+patrullid	8	OTHER
+peadpidi	8	OTHER
+peakesed	8	OTHER
+peakesi	8	OTHER
+pealekauba	8	OTHER
+pealesõidul	8	OTHER
+pealevool	8	OTHER
+peapõrutus	8	OTHER
+pedantlik	8	OTHER
+pedofiilid	8	OTHER
+pedofiilide	8	OTHER
+pedofiilidest	8	OTHER
+peegelkaameras	8	OTHER
+peegelkaamerast	8	OTHER
+peenravaip	8	OTHER
+peldiku	8	NOUN,OTHER
+peldikud	8	NOUN,OTHER
+peletama	8	OTHER
+peletis	8	OTHER
+pelikanidel	8	OTHER
+pensionieelikud	8	OTHER
+pepu	8	NOUN,OTHER
+peput	8	NOUN,OTHER	pepu
+perearstidel	8	OTHER
+pereautoga	8	OTHER
+pereautoks	8	OTHER
+perepilet	8	OTHER
+pereringi	8	OTHER
+peretraditsioone	8	OTHER
+peretuttava	8	OTHER
+perverdist	8	OTHER
+pervert	8	OTHER
+pesakondadena	8	OTHER
+pesulõkse	8	OTHER
+pesupulbrit	8	OTHER
+pesusooda	8	OTHER
+petised	8	OTHER	petis
+petiste	8	OTHER	petis
+petuskeemid	8	OTHER
+pianist	8	OTHER
+pidite	8	VERB,OTHER	pidama
+pidupäeval	8	OTHER
+pidurdades	8	OTHER	pidurdama
+pidžaamas	8	OTHER
+pigistatud	8	OTHER
+piiblisalmis	8	OTHER
+piimakari	8	OTHER
+piirjoonega	8	OTHER
+piirsituatsioonides	8	OTHER
+piisknakkuse	8	OTHER
+piisknakkuste	8	OTHER
+pikajuukseline	8	OTHER
+pikemini	8	OTHER
+pikivahe	8	OTHER
+pikivahet	8	OTHER
+piknikku	8	OTHER
+piknikukorvist	8	OTHER
+pildistamas	8	OTHER	pildistama
+piletikontrollil	8	OTHER
+pilgus	8	OTHER
+pilgutanud	8	OTHER
+piljardilaud	8	OTHER
+pilusilmade	8	NOUN,OTHER
+pimesikk	8	OTHER
+pimestas	8	OTHER
+pinnima	8	OTHER
+pinsist	8	OTHER
+piparkooke	8	OTHER
+pirakas	8	OTHER
+piruka	8	OTHER
+pisiasjaga	8	OTHER
+pisikuid	8	OTHER
+pissida	8	OTHER
+pissile	8	NOUN,OTHER
+pisteliselt	8	OTHER
+pistokstega	8	OTHER
+plaanime	8	OTHER	plaanima
+plaanisime	8	OTHER	plaanima
+plahvataks	8	OTHER	plahvatama
+plaksutab	8	OTHER
+planeerivad	8	OTHER	planeerima
+plekib	8	OTHER
+plekimõlkimist	8	OTHER
+plekkima	8	OTHER
+plusse	8	OTHER
+plärad	8	OTHER
+poelettidel	8	OTHER
+poetavad	8	OTHER
+pohmell	8	OTHER
+pohmelliga	8	OTHER
+pointist	8	OTHER
+pojuke	8	OTHER
+poliitkorrektne	8	OTHER
+poliitkorrektsuse	8	OTHER
+pontsakad	8	OTHER
+pooldan	8	OTHER	pooldama
+poolitama	8	OTHER
+poolitamata	8	OTHER
+poolkirjaoskamatust	8	OTHER
+poolteisemeetrine	8	OTHER
+pooltoone	8	OTHER
+popipäevad	8	OTHER
+poritiibu	8	OTHER
+pornostaar	8	OTHER
+posijaks	8	OTHER
+postiindeks	8	OTHER
+postiljoni	8	OTHER
+postitab	8	OTHER	postitama
+postitan	8	OTHER	postitama
+postitusel	8	OTHER
+postitusest	8	OTHER
+potentsiaalsetes	8	OTHER	potentsiaalne
+potides	8	OTHER
+praadida	8	OTHER
+praekartul	8	OTHER
+praekartuleid	8	OTHER
+praktikute	8	OTHER
+prao	8	NOUN,OTHER	pragu
+presenteerivad	8	OTHER
+pretendente	8	OTHER
+printis	8	OTHER
+pritsid	8	OTHER
+pritsiks	8	OTHER
+pritsima	8	OTHER
+pritsimisvedelikele	8	OTHER
+pritsisin	8	OTHER
+professoriteks	8	OTHER
+professoritelt	8	OTHER
+profiidi	8	OTHER
+profiilile	8	OTHER
+profiiti	8	OTHER
+progedel	8	OTHER
+prognoosib	8	OTHER
+prognoosiga	8	OTHER
+prognoosist	8	OTHER
+programmeerijaks	8	OTHER
+prominentsel	8	OTHER	prominentne
+promoga	8	OTHER
+proovieksamitega	8	OTHER
+proovisõiduks	8	OTHER
+protesteerite	8	OTHER
+pruukida	8	OTHER
+prügikonteinerisse	8	OTHER
+prügimäed	8	OTHER
+prügimäena	8	OTHER
+prügimägesid	8	OTHER
+prügiurnidesse	8	OTHER
+prügivedajad	8	OTHER
+prügivedu	8	OTHER
+pseudoprobleeme	8	OTHER
+pseudoprobleemidega	8	OTHER
+pude	8	OTHER
+pudeliavaja	8	OTHER
+pudist	8	OTHER
+pudulojused	8	OTHER
+puhevil	8	OTHER
+puhkaks	8	OTHER	puhkama
+puhur	8	OTHER
+puhuriga	8	OTHER
+pukkide	8	OTHER
+pulmapilti	8	OTHER
+punastad	8	OTHER
+punastas	8	OTHER
+pundile	8	OTHER
+pungid	8	OTHER
+punktisummat	8	OTHER
+punne	8	OTHER
+punnima	8	OTHER
+punte	8	OTHER
+purustav	8	OTHER	purustama
+puterdasin	8	OTHER
+puudumised	8	OTHER
+puuduses	8	OTHER
+puuseen	8	OTHER
+puuseeni	8	OTHER
+päevakübarat	8	OTHER
+päevaliiliat	8	OTHER
+päevitas	8	OTHER
+päikesesüsteemid	8	OTHER
+päikesevari	8	OTHER
+pälvi	8	OTHER
+põdedes	8	OTHER
+põdema	8	OTHER
+põhimaanteedel	8	OTHER
+põhiolemuseks	8	OTHER
+põhipalgad	8	OTHER
+põhisüüdlasi	8	OTHER
+põhjamaadel	8	OTHER
+põhjenda	8	OTHER	põhjendama
+põhjendamatute	8	OTHER	põhjendamatu
+põigata	8	OTHER
+põikpäised	8	OTHER
+põletusse	8	OTHER
+põlistel	8	OTHER	põline
+põlvekõrgused	8	OTHER
+põnevaks	8	OTHER	põnev
+põnevalt	8	OTHER	põnev
+põnevasse	8	OTHER	põnev
+põnevatest	8	OTHER	põnev
+põnevil	8	OTHER
+põrgulised	8	OTHER
+põrkama	8	OTHER
+põrkasin	8	OTHER
+põrusid	8	OTHER
+põrutades	8	OTHER
+pööbel	8	OTHER
+pööningute	8	OTHER
+pöördugem	8	OTHER	pöörduma
+püksisäärt	8	OTHER
+püramiide	8	OTHER
+püstijalu	8	OTHER
+püvilille	8	OTHER
+püvilillega	8	OTHER
+püüdmistest	8	OTHER
+püünele	8	OTHER
+raatsi	8	OTHER
+raatsib	8	OTHER
+rahalisse	8	OTHER	rahaline
+rahatute	8	OTHER
+rahavarud	8	OTHER
+rahune	8	OTHER
+rahuneda	8	OTHER
+rahustavalt	8	OTHER
+rahustavat	8	OTHER
+rahusteid	8	OTHER
+rahvaeepos	8	OTHER
+rahvarikastes	8	OTHER
+rahvusromantiliselt	8	OTHER
+rajakatega	8	OTHER
+raketiteadus	8	OTHER
+rammusat	8	OTHER
+rapiti	8	OTHER
+raporteeritud	8	OTHER
+raputades	8	VERB,OTHER	raputama
+ratsanikule	8	OTHER
+ratsutamisel	8	OTHER
+ravimisest	8	OTHER
+reageerin	8	OTHER	reageerima
+realiseerinud	8	OTHER
+realist	8	OTHER
+reastada	8	OTHER
+referaadiga	8	OTHER
+referaadiks	8	OTHER
+referaati	8	OTHER
+referaatidega	8	OTHER
+registreeru	8	OTHER
+registreeruge	8	OTHER
+rehvidele	8	OTHER
+rehviga	8	OTHER
+rehvis	8	OTHER
+reipal	8	OTHER
+reisilennukiga	8	OTHER
+reisimisele	8	OTHER
+reisimisest	8	OTHER
+reisimisse	8	OTHER
+remargi	8	OTHER
+remondita	8	OTHER	remontima
+remondivad	8	OTHER	remontima
+remontisid	8	OTHER	remontima
+renoveeritakse	8	OTHER	renoveerima
+reostab	8	OTHER
+resonantsina	8	OTHER
+restos	8	NOUN,OTHER
+rets	8	OTHER
+režiimis	8	NOUN,OTHER
+rihtida	8	OTHER
+riigieksamilt	8	OTHER
+riigieksamitega	8	OTHER
+riigikaitsesse	8	OTHER
+riigikogulane	8	OTHER
+riigikogulase	8	OTHER
+riigikontrolliga	8	OTHER
+riigikordi	8	OTHER
+rikkur	8	OTHER
+rinnakõrguselt	8	OTHER
+ripakil	8	OTHER
+riskeerida	8	OTHER
+ristsugutis	8	OTHER
+ristsugutise	8	OTHER
+risud	8	OTHER
+risustatud	8	OTHER
+robotile	8	OTHER
+robustsete	8	OTHER	robustne
+rohekaid	8	OTHER	rohekas
+rohkemad	8	OTHER	rohkem
+rohkemaga	8	OTHER	rohkem
+roimad	8	NOUN,OTHER
+rondid	8	OTHER
+ronigu	8	OTHER
+ronisin	8	OTHER	ronima
+roostetab	8	OTHER
+roostetav	8	OTHER
+ropendada	8	OTHER
+roppust	8	OTHER
+ropult	8	OTHER	ropp
+rullnokal	8	OTHER
+rullnokale	8	OTHER
+rullnokka	8	OTHER
+rullnokkade	8	OTHER
+rullnokkadest	8	OTHER
+rumalusega	8	OTHER
+rumalusteta	8	OTHER
+ruulib	8	OTHER
+ruulime	8	OTHER
+ruutmeetriga	8	OTHER
+ruutmeetrist	8	OTHER
+räme	8	OTHER
+rändtsirkus	8	OTHER
+räuskavad	8	OTHER
+rääkimatagi	8	OTHER
+rõhutaksin	8	OTHER	rõhutama
+rõhutan	8	OTHER	rõhutama
+rõvedalt	8	OTHER
+rõvetsenud	8	OTHER
+rõõmsameelset	8	OTHER	rõõmsameelne
+rögast	8	OTHER
+röntgenit	8	OTHER
+röstida	8	OTHER
+röökis	8	OTHER
+rühkides	8	OTHER
+rünnatavatele	8	OTHER
+rüüpab	8	VERB,OTHER
+saabel	8	OTHER
+saareelanikud	8	OTHER
+saaremaalased	8	OTHER
+saastame	8	OTHER
+saastemaks	8	OTHER
+sahkerdades	8	OTHER
+saidis	8	OTHER
+saitidega	8	OTHER
+saitidel	8	OTHER
+sakramentides	8	OTHER
+salaamit	8	OTHER
+salakäik	8	OTHER
+salapärasele	8	OTHER	salapärane
+salata	8	OTHER
+sallimatud	8	OTHER	sallima
+sallivas	8	OTHER	sallima
+samalaadsel	8	OTHER	samalaadne
+samastudes	8	OTHER
+sammun	8	OTHER
+seadusevastaselt	8	OTHER
+seaduslikel	8	OTHER	seaduslik
+seagripi	8	OTHER
+seakisa	8	OTHER
+seapesa	8	OTHER
+sebisid	8	OTHER
+sebivad	8	OTHER
+sedapidi	8	OTHER
+seebikat	8	OTHER
+seebimull	8	OTHER
+seedima	8	OTHER
+seelikukütt	8	OTHER
+seemikuid	8	OTHER
+seemnekartulit	8	OTHER
+seeneline	8	OTHER
+seenelise	8	OTHER
+seenelistega	8	OTHER
+seeniorile	8	OTHER
+seeriaautona	8	OTHER
+seibid	8	OTHER
+seismiseks	8	OTHER
+seisval	8	VERB	seisma
+seksima	8	OTHER
+sekulaarsel	8	OTHER	sekulaarne
+selekteerib	8	OTHER
+seletamatuid	8	OTHER
+selgeltnägemine	8	OTHER
+sellid	8	OTHER
+seltsiline	8	OTHER
+seltskondlikel	8	OTHER	seltskondlik
+seniilse	8	OTHER
+senikauaks	8	OTHER
+sensitiiv	8	OTHER
+sensor	8	OTHER
+sensuaalne	8	OTHER
+seondus	8	OTHER	seonduma
+serveeriti	8	OTHER
+servigeimi	8	OTHER
+siblivad	8	OTHER
+sidrunimahl	8	OTHER
+sidrunipuude	8	OTHER
+sigadus	8	OTHER
+sigadust	8	OTHER
+sigrimigrit	8	OTHER
+sihtotstarbelise	8	OTHER
+sihukesi	8	OTHER
+sihukestest	8	OTHER
+siiber	8	OTHER
+siiberdab	8	OTHER
+siinsel	8	OTHER	siinne
+siinsetest	8	OTHER	siinne
+sillastendi	8	OTHER
+silmailu	8	OTHER
+silmaring	8	OTHER
+silmaterad	8	OTHER
+silmnähtava	8	OTHER
+silub	8	OTHER
+simuleerides	8	OTHER
+sinatama	8	VERB,OTHER
+sinivaalad	8	OTHER
+sinusugune	8	OTHER
+sinusugused	8	OTHER
+sinusuguseid	8	OTHER
+sipelgaõgija	8	OTHER
+siputasin	8	OTHER
+sirakad	8	OTHER
+sirgusin	8	OTHER
+sirguvad	8	OTHER
+siristavad	8	OTHER
+sirmikud	8	OTHER
+sirmikut	8	OTHER
+sirutub	8	OTHER
+sirvi	8	OTHER
+sisaldanuks	8	OTHER	sisaldama
+sisendatud	8	OTHER
+siseneks	8	OTHER	sisenema
+sisenen	8	OTHER	sisenema
+sisesest	8	OTHER	sisene
+sisetunne	8	OTHER
+sisetunnet	8	OTHER
+sisseastumiseks	8	OTHER
+sisseastumisel	8	OTHER
+sisseoste	8	OTHER
+sisulises	8	OTHER	sisuline
+sisutühi	8	OTHER
+sitamaja	8	OTHER
+sitasti	8	OTHER
+skoore	8	OTHER
+skooriks	8	OTHER
+sobilikul	8	OTHER	sobilik
+sobilikus	8	OTHER	sobilik
+sobitasin	8	OTHER	sobitama
+soetamata	8	OTHER
+sogad	8	OTHER
+sokutatakse	8	OTHER
+sokutati	8	OTHER
+solvugu	8	OTHER
+soojaarvega	8	OTHER
+soojapuhurit	8	OTHER
+soojendust	8	OTHER
+soojenema	8	OTHER
+sookaseks	8	OTHER
+soomukist	8	OTHER
+soomusmasinateta	8	OTHER
+soomustorik	8	OTHER
+soomustorikut	8	OTHER
+sooritan	8	OTHER	sooritama
+soovitavalt	8	OTHER
+soovmõtlemise	8	OTHER
+sorri	8	OTHER
+sortside	8	OTHER
+sosistad	8	OTHER
+sosistavad	8	OTHER
+sotsiaalmeediaga	8	OTHER
+sotsiaalteadustest	8	OTHER
+sotsiaaltööga	8	OTHER
+sotsialiseeruda	8	OTHER
+sotsmeedia	8	OTHER
+sousti	8	OTHER
+spagette	8	OTHER
+sparglit	8	OTHER
+spetsid	8	OTHER
+spikri	8	OTHER
+stabilisaatorist	8	OTHER
+stabilisaatorit	8	OTHER
+stampides	8	OTHER
+stereotüüpne	8	OTHER
+stoilisest	8	OTHER
+stoppi	8	OTHER
+stratifitseerima	8	OTHER
+sugenenud	8	OTHER
+sugulasrahvastest	8	OTHER
+suhkruhaigus	8	OTHER
+suhtu	8	OTHER	suhtuma
+suhtud	8	OTHER	suhtuma
+suhtudes	8	OTHER	suhtuma
+suitsetamisega	8	OTHER
+suitsulõhet	8	OTHER
+suitsuvaba	8	OTHER
+suju	8	OTHER
+sukasääres	8	OTHER
+sulandab	8	OTHER
+sulava	8	OTHER	sulama
+sult	8	OTHER
+sumas	8	OTHER
+sumbusid	8	OTHER
+sumbuti	8	OTHER
+superhäid	8	OTHER
+suremusest	8	OTHER
+suretada	8	OTHER
+surina	8	OTHER
+surmkindlalt	8	OTHER
+surutisega	8	OTHER
+suruõhuvasarate	8	OTHER
+survevett	8	OTHER
+suuliseta	8	OTHER	suuline
+suulistele	8	OTHER	suuline
+suurnimesid	8	OTHER
+suurtükile	8	OTHER
+suurusjärkudest	8	OTHER
+suvalisele	8	OTHER	suvaline
+suvalistele	8	OTHER	suvaline
+suvalistest	8	OTHER	suvaline
+suvalt	8	OTHER	suva
+suvatse	8	OTHER
+suverehviga	8	OTHER
+suvetööl	8	OTHER
+svamm	8	OTHER
+säherdune	8	OTHER
+säherdused	8	OTHER
+sähvatusega	8	OTHER
+säilivat	8	OTHER	säilima
+säravatest	8	OTHER	särama
+sätendav	8	OTHER
+sätestaks	8	OTHER
+sätitud	8	OTHER
+sättinud	8	OTHER
+säästad	8	OTHER
+säästudega	8	OTHER
+sõbrapäevaks	8	OTHER
+sõidukorras	8	OTHER
+sõiduoskus	8	OTHER
+sõiduoskusest	8	OTHER
+sõidustiiliga	8	OTHER
+sõidustiilist	8	OTHER
+sõidutama	8	OTHER
+sõidutanud	8	OTHER
+sõiduvahendiga	8	OTHER
+sõim	8	OTHER
+sõimusõna	8	OTHER
+sõjakat	8	OTHER	sõjakas
+sõjalisega	8	OTHER	sõjaline
+sõnab	8	OTHER
+sõnada	8	OTHER
+sõnakuulelikud	8	OTHER
+sõnavõttudest	8	OTHER
+sõnaõiguse	8	OTHER
+sõõrikud	8	OTHER
+söandame	8	OTHER
+söögikordade	8	OTHER
+söögiseened	8	OTHER
+söögiseeni	8	OTHER
+sööjaid	8	OTHER
+südametemurdja	8	OTHER
+südametule	8	OTHER
+sügades	8	OTHER	sügama
+sügavkülm	8	OTHER
+sügavkülmik	8	OTHER
+sügelevad	8	OTHER
+sümboolses	8	OTHER	sümboolne
+sünnipäevakingitus	8	OTHER
+sürri	8	NOUN,ADJECTIVE,OTHER	sürr
+süüdista	8	OTHER	süüdistama
+süüdistad	8	OTHER	süüdistama
+süüdistan	8	OTHER	süüdistama
+süüdistasin	8	OTHER	süüdistama
+taandarengut	8	OTHER
+taburetile	8	OTHER
+taburetilt	8	OTHER
+tagaaknal	8	OTHER
+tagakiusu	8	OTHER
+tagaots	8	OTHER
+tagapõhjaga	8	OTHER
+tagavarad	8	OTHER
+tagavedu	8	OTHER
+tagumistelt	8	OTHER	tagumine
+taguots	8	OTHER
+taguseid	8	OTHER	tagune
+tagustest	8	OTHER	tagune
+tahaplaanile	8	OTHER
+tahenema	8	OTHER
+tahtejõust	8	OTHER
+taidlevad	8	OTHER
+taiest	8	OTHER
+taiestest	8	OTHER
+tainaid	8	OTHER
+tainapead	8	OTHER
+tajusin	8	OTHER	tajuma
+talletavad	8	OTHER
+talumatud	8	OTHER	talumatu
+talupojatarkusega	8	OTHER
+tambib	8	OTHER
+tambime	8	OTHER
+tandemina	8	OTHER
+tankides	8	OTHER
+tankilahinguid	8	OTHER
+tankistide	8	OTHER
+tankitõrjes	8	OTHER
+taod	8	OTHER	taguma
+tarbijaskonnale	8	OTHER
+tarbimiskoha	8	OTHER
+tarbimiskohta	8	OTHER
+tarida	8	OTHER
+tarkused	8	NOUN,OTHER	tarkus
+tarkusehambad	8	NOUN,OTHER
+tasakaalustub	8	OTHER
+taskuvargad	8	OTHER
+tassida	8	OTHER
+tassitud	8	OTHER
+tasun	8	OTHER	tasuma
+tasustatakse	8	OTHER
+tatitõbi	8	OTHER
+taunitavat	8	OTHER	taunitav
+taustainfot	8	OTHER
+taustauuringu	8	OTHER
+taustsüsteemiks	8	OTHER
+tavai	8	OTHER
+tavainimesest	8	OTHER
+teadagi	8	OTHER
+teadmamees	8	OTHER
+teadupärast	8	OTHER
+teadusajakirjast	8	OTHER
+teatajaid	8	OTHER
+teatripäev	8	OTHER
+teavita	8	OTHER	teavitama
+teemaarendus	8	OTHER
+teemaarendusi	8	OTHER
+teenustasuga	8	OTHER
+teeolud	8	OTHER
+teeoludele	8	OTHER
+teepakid	8	OTHER
+teeservas	8	OTHER
+tegelesin	8	OTHER	tegelema
+tegevusalas	8	OTHER
+tegevustoetusena	8	OTHER
+tehiskeskkond	8	OTHER
+tehislikule	8	NOUN,OTHER	tehislik
+tehismaailmu	8	OTHER
+tehnikameeste	8	OTHER
+tehnikuid	8	OTHER
+tehnilisse	8	OTHER	tehniline
+tehnoloogid	8	OTHER
+teisitimõtlejateks	8	OTHER	teisitimõtleja
+teisitimõtlemiselt	8	OTHER
+teismeeast	8	OTHER
+teklid	8	OTHER
+teleka	8	OTHER
+telekat	8	OTHER
+telenäole	8	OTHER
+teleporteerudes	8	OTHER
+telest	8	OTHER
+telklaagrisse	8	OTHER
+temakese	8	OTHER
+teolisteks	8	OTHER
+teoreeme	8	OTHER
+terake	8	OTHER
+termos	8	OTHER
+tervendada	8	OTHER
+tervendavad	8	OTHER	tervendav
+testita	8	OTHER	testima
+tibatilluke	8	OTHER
+tihendis	8	OTHER
+tihka	8	OTHER
+tikutulega	8	OTHER
+tilguteid	8	OTHER
+tilgutist	8	OTHER
+tilgutit	8	OTHER
+timmid	8	OTHER
+tindikuid	8	OTHER
+tindikut	8	OTHER
+tinutada	8	OTHER
+tipphetkest	8	OTHER
+tippkommunistid	8	OTHER
+tited	8	OTHER
+tituleeritavat	8	OTHER
+tjah	8	OTHER
+tohoh	8	OTHER
+tohtri	8	NOUN,OTHER
+tohututele	8	OTHER	tohutu
+toidukuller	8	OTHER
+toidupoest	8	OTHER
+toiduõliks	8	OTHER
+toimekas	8	OTHER
+toitval	8	OTHER
+toksata	8	OTHER
+toksima	8	OTHER
+tolgus	8	OTHER
+tollega	8	OTHER
+tontide	8	OTHER
+toonklaas	8	OTHER
+topeltviga	8	OTHER
+topiti	8	OTHER
+toppis	8	OTHER
+torisen	8	OTHER
+tormates	8	OTHER
+torustikust	8	OTHER
+totrust	8	OTHER
+totud	8	OTHER	totu
+traav	8	OTHER
+traave	8	OTHER
+trampis	8	OTHER
+transpordifirmad	8	OTHER
+transportööre	8	OTHER
+treenimata	8	OTHER	treenima
+treid	8	OTHER
+trolliks	8	OTHER
+tromboonil	8	OTHER
+troonivad	8	OTHER
+trossid	8	OTHER
+trügida	8	OTHER
+trüginud	8	OTHER
+tsau	8	OTHER
+tsenseerib	8	OTHER
+tsenseerisin	8	OTHER
+tsitaadis	8	OTHER
+tsiteeri	8	OTHER
+tsiteerida	8	OTHER
+tsiteerimata	8	OTHER
+tuhvli	8	OTHER
+tuimalt	8	OTHER	tuim
+tulehakatiseks	8	OTHER
+tulejõult	8	OTHER
+tulekera	8	OTHER
+tuleval	8	OTHER	tulema
+tulevikuplaanide	8	OTHER
+tulijatele	8	OTHER
+tulikad	8	OTHER
+tulikaid	8	OTHER
+tulikat	8	OTHER
+tulitama	8	OTHER
+tulnukat	8	OTHER
+tuludesse	8	NOUN,OTHER	tulu
+tulumaksuga	8	OTHER
+tunnustavalt	8	OTHER
+turnime	8	OTHER
+turvarihmad	8	OTHER
+turvavööta	8	OTHER
+tuulepargist	8	OTHER
+tuunida	8	OTHER
+tuvastatuks	8	OTHER	tuvastama
+tähelepaneku	8	OTHER
+tähtajalisele	8	OTHER	tähtajaline
+täiskõhutunde	8	OTHER
+täislauseid	8	OTHER
+täisnimest	8	OTHER
+täisvereliseks	8	OTHER	täisvereline
+täitan	8	OTHER
+täitepinnase	8	OTHER
+täke	8	OTHER
+tänavaautoga	8	OTHER
+tänaõhtuse	8	OTHER
+tänutundes	8	OTHER
+tänutunne	8	OTHER
+tänuväärse	8	OTHER
+täpipealt	8	OTHER
+täpsustaks	8	OTHER	täpsustama
+täpsustasin	8	OTHER	täpsustama
+tõekspidamine	8	OTHER
+tõekspidamise	8	OTHER
+tõepärast	8	OTHER	tõepärane
+tõepõhja	8	OTHER
+tõlkeraamatu	8	OTHER
+tõrjega	8	OTHER
+tõrkuma	8	OTHER
+tõsimeeli	8	OTHER
+tõusmete	8	OTHER
+tööjõukulu	8	OTHER
+tööjõuturult	8	OTHER
+töökindla	8	OTHER	töökindel
+töökohustusest	8	OTHER
+tööreisid	8	OTHER
+tööstaažist	8	OTHER
+töötamiseta	8	OTHER
+töötut	8	OTHER	töötu
+tüdruksõbrast	8	OTHER
+tühisena	8	OTHER	tühine
+tühistaks	8	OTHER	tühistama
+tühistan	8	OTHER	tühistama
+tühiste	8	OTHER	tühine
+tükihinnaks	8	OTHER
+tülita	8	OTHER
+tülitas	8	OTHER
+tümakas	8	OTHER
+türmis	8	OTHER
+tütartaimedega	8	OTHER
+tütartaimi	8	OTHER
+tüükad	8	OTHER
+tüüpvead	8	OTHER
+tüüta	8	OTHER
+tüütas	8	OTHER
+tšekiga	8	NOUN,OTHER	tšekk
+tšekk	8	NOUN,OTHER
+udustatud	8	OTHER
+ufodelt	8	OTHER
+uhavad	8	OTHER
+uhkustama	8	OTHER
+uimade	8	NOUN,OTHER	uim
+uimase	8	OTHER
+uinutagem	8	OTHER
+ujutada	8	OTHER	ujutama
+ulata	8	OTHER
+ulatama	8	OTHER
+ullikeste	8	OTHER
+ullikestele	8	OTHER
+ulmefilmide	8	OTHER
+ulmefilmides	8	OTHER
+ulmeliseks	8	OTHER	ulmeline
+umbrohtuvad	8	OTHER
+umbsed	8	OTHER
+unelaulu	8	OTHER
+unimüts	8	OTHER
+unimütsid	8	OTHER
+untsu	8	OTHER
+uriseb	8	OTHER
+urisevad	8	OTHER
+urnide	8	OTHER
+urniga	8	OTHER
+usuhullud	8	OTHER
+usuhullus	8	OTHER
+usukannataja	8	OTHER
+usumehed	8	OTHER
+utiili	8	OTHER
+utiliseerida	8	OTHER
+uudishimuga	8	OTHER
+uudistega	8	OTHER
+uudisteos	8	OTHER
+uuestisünniga	8	OTHER
+uunikumi	8	OTHER
+uuskasutus	8	OTHER
+vaaraosid	8	OTHER
+vaaritan	8	OTHER
+vaarus	8	OTHER
+vaaterattaga	8	OTHER
+vaatlusaluse	8	OTHER
+vabakäigul	8	OTHER
+vabanemisena	8	OTHER
+vabanen	8	OTHER	vabanema
+vadistavat	8	OTHER
+vaevaks	8	OTHER
+vaevlevad	8	OTHER
+vahendajat	8	OTHER
+vahendajatelt	8	OTHER
+vahendajateta	8	OTHER
+vahetuskaup	8	OTHER
+vahetuskursid	8	OTHER
+vahib	8	OTHER
+vahin	8	OTHER
+vahistataks	8	OTHER	vahistama
+vahivad	8	OTHER
+vahtimas	8	OTHER
+vahukommid	8	OTHER
+vahutav	8	OTHER
+vaibumas	8	OTHER
+vaided	8	OTHER
+vaidlustama	8	OTHER
+vaiet	8	OTHER
+vaimustav	8	OTHER
+vaimuvaeseid	8	OTHER
+vakantsi	8	OTHER
+valikuvõimalused	8	OTHER
+valikuvõimalust	8	OTHER
+valimisliidul	8	OTHER
+valjemini	8	OTHER
+valjuhääldist	8	OTHER
+vallandasime	8	OTHER
+valmiksid	8	OTHER	valmima
+valuvaigistit	8	OTHER
+valuveljed	8	OTHER
+valvurist	8	OTHER
+vanakest	8	OTHER
+vanameest	8	OTHER
+vanamehega	8	OTHER
+vanamehel	8	OTHER
+vanamoeline	8	OTHER
+vanamoodi	8	OTHER
+vanatädil	8	OTHER
+vanatüdrukud	8	OTHER
+vanavanaemalt	8	OTHER
+vandiraiujad	8	OTHER
+vangilaagritest	8	OTHER
+vanuri	8	OTHER
+vanurit	8	OTHER
+vanuritele	8	OTHER
+vanutatud	8	OTHER
+vappub	8	OTHER
+vapustav	8	OTHER
+varama	8	OTHER
+vargile	8	OTHER
+varisere	8	OTHER
+varitsust	8	OTHER
+varjad	8	VERB,OTHER	varjama
+varjulisse	8	OTHER
+varjutaks	8	OTHER	varjuma
+varjutust	8	OTHER
+varmalt	8	OTHER
+varumata	8	OTHER
+varustamaks	8	OTHER	varustama
+varuvarju	8	OTHER
+vaskvitriol	8	OTHER
+vaskvitrioliga	8	OTHER
+vastajatele	8	OTHER
+vastlakuklid	8	OTHER
+vastumeelseks	8	OTHER	vastumeelne
+vasturääkivaks	8	OTHER
+vasturääkivate	8	OTHER
+vedelevad	8	OTHER
+vedelväetisega	8	OTHER
+vedelväetist	8	OTHER
+vedrulõkse	8	OTHER
+veebidega	8	OTHER
+veebiga	8	OTHER
+veebisaitidesse	8	OTHER
+veebiserverist	8	OTHER
+veerandfinaaliga	8	OTHER
+veereda	8	OTHER
+veeremas	8	OTHER
+veeresin	8	OTHER
+veesoon	8	OTHER
+veesõja	8	OTHER
+vehklemisega	8	OTHER
+veidikene	8	OTHER
+veidrikke	8	OTHER
+veljega	8	NOUN,OTHER	veli
+venitasin	8	OTHER
+vennike	8	OTHER
+verandal	8	OTHER
+veritseb	8	OTHER
+veritsevad	8	OTHER
+vesiseks	8	OTHER	vesine
+vestelnud	8	OTHER
+vettpidavad	8	OTHER
+vibreerib	8	OTHER	vibreerima
+vidina	8	OTHER
+vidinatest	8	OTHER
+vihapurse	8	OTHER
+vihmamantli	8	OTHER
+vihmapausi	8	OTHER
+viiestega	8	OTHER
+viietärnihotellis	8	OTHER
+viikingitel	8	OTHER
+viirushaigustesse	8	OTHER
+viisikus	8	OTHER
+viisikust	8	OTHER
+viitenumbrit	8	OTHER
+viitsimist	8	OTHER
+viitsivad	8	VERB,OTHER
+viksida	8	OTHER
+viletsalt	8	OTHER	vilets
+vilus	8	OTHER	vilu
+vinge	8	NOUN,OTHER	ving
+vinnas	8	OTHER
+vinnid	8	OTHER
+virutas	8	OTHER
+visioone	8	OTHER
+vitrioli	8	OTHER
+vitsaks	8	OTHER
+vohavad	8	OTHER	vohama
+vokki	8	OTHER
+voorida	8	OTHER
+vormistasime	8	OTHER
+vormistus	8	OTHER
+vuih	8	OTHER
+vussi	8	OTHER
+väheke	8	OTHER
+vähevõitu	8	OTHER
+vähimaks	8	OTHER	vähim
+vähktõbi	8	OTHER
+väldin	8	OTHER	vältima
+väliskülalisi	8	OTHER
+välistagu	8	OTHER
+väljakannatamatu	8	OTHER
+väljaspoolt	8	OTHER
+väljaütlemises	8	OTHER
+väljundita	8	OTHER
+värdjalik	8	OTHER
+värgiga	8	NOUN,OTHER	värk
+väristavad	8	OTHER
+värki	8	NOUN,OTHER	värk
+värvates	8	OTHER	värbama
+värvime	8	OTHER
+värvipimedad	8	OTHER
+värvivad	8	OTHER
+värvumas	8	OTHER
+värvusetud	8	OTHER	värvusetu
+väsitab	8	OTHER
+väärakas	8	OTHER
+väärin	8	OTHER
+võhiklikkus	8	OTHER
+võhivõõrale	8	OTHER
+võileivahinnaga	8	OTHER
+võimleb	8	OTHER
+võiseened	8	OTHER
+võistkondadesse	8	OTHER
+võlgnevust	8	OTHER
+võltsitav	8	OTHER
+võrdlusalust	8	OTHER
+võrdsusega	8	OTHER
+võrdõiguslikkusest	8	OTHER
+võtmesõnadega	8	OTHER
+võtmesõnaks	8	OTHER
+äkist	8	OTHER
+äpardusi	8	OTHER
+äpude	8	OTHER
+äraootaval	8	OTHER
+ärastas	8	OTHER
+ärgem	8	VERB
+ärgitavad	8	OTHER
+äriajamist	8	OTHER
+äripartneriga	8	OTHER
+ärritasime	8	OTHER	ärritama
+ääretu	8	OTHER
+äärmus	8	OTHER
+äärmuses	8	OTHER
+äärmusest	8	OTHER
+äärmusrühmitused	8	OTHER
+õhema	8	OTHER	õhem
+õhkõrna	8	OTHER
+õhukaitseks	8	OTHER
+õiendama	8	OTHER
+õitsvad	8	OTHER	õitsema
+õkva	8	OTHER
+õlgkübar	8	OTHER
+õllejooja	8	OTHER
+õnnitleda	8	OTHER
+õnnitlused	8	OTHER
+õpetajaameti	8	OTHER
+õppealajuhatajale	8	OTHER
+õppelaenud	8	OTHER
+öökülm	8	OTHER
+öömajaga	8	OTHER
+öömajata	8	OTHER
+üheksakümmend	8	OTHER
+üheksateistkümnene	8	ADJECTIVE
+üheteistkümnendikud	8	OTHER
+ühissõidukites	8	OTHER
+üksteisel	8	OTHER
+ülearusest	8	OTHER	ülearune
+ülehomseni	8	OTHER
+ülehomsest	8	OTHER
+ülejõu	8	OTHER
+ülemiselt	8	OTHER	ülemine
+ülemusega	8	OTHER
+ülemust	8	OTHER
+ületamatult	8	OTHER	ületamatu
+ületamatut	8	OTHER	ületamatu
+ülisuuri	8	OTHER	ülisuur
+üllad	8	OTHER	üllas
+üllast	8	OTHER	üllas
+ümberpööramist	8	OTHER
+ümbrusesse	8	OTHER
+üürilepingust	8	OTHER
+šamaan	8	NOUN,OTHER
+šampust	8	NOUN,OTHER
+šimpansid	8	OTHER
+šokolaad	8	NOUN,OTHER
+šokolaadijäätis	8	OTHER
+šveitslane	8	OTHER
+šveitslase	8	OTHER
+žürii	8	NOUN,OTHER
 peenendus	7	NOUN,OTHER
 kastekann	7	NOUN,OTHER
 lehvima	7	VERB

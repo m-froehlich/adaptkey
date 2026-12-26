@@ -1,0 +1,7 @@
+# Words whose lemma link deliberately deviates from forms.tsv (word, lemma or nothing, reason).
+représailles		far more common than "représaille" (D-696)
+minimas		keeps "minima" linked to "minimum" (D-696)
+nominées		keeps "nominé" linked to "nominer" (D-696)
+amochée		keeps "amoché" linked to "amocher" (D-696)
+amochés		keeps "amoché" linked to "amocher" (D-696)
+écœurante	écœurant	as before (D-696)

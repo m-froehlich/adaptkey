@@ -850,7 +850,8 @@ object LanguagePackCatalog {
             // `LanguagePackCatalog` version 6 -> 7. Data-only; no Kotlin touched.
             // D-688: word families (`forms.tsv`, data level 2), repaired base-form links and revised frequencies; the word pairs are
             // cleaned. All packs were published together as version 74, above every test pack. Numbers: `dictionary-word-forms.md`.
-            version = 74,
+            // D-696: common words that were missing, see `dictionary-gaps-languages.md`.
+            version = 75,
             quality = 34,
             dataLevel = LanguagePackDataLevel.WORD_FORMS,
             // D-600: Greek has the Q01 noise sweep (D-425/D-426) but none of the other German-booked
@@ -978,7 +979,8 @@ object LanguagePackCatalog {
             // D-605 (Alt assignment follow-up): the stale German-derived base copy f=ƒ dropped from the delta - f now releases the base's * with the ƒ as its code-side left corner. version.txt 5 -> 6, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 5 -> 6.
             // D-688: word families (`forms.tsv`, data level 2), repaired base-form links and revised frequencies; the word pairs are
             // cleaned. All packs were published together as version 74, above every test pack. Numbers: `dictionary-word-forms.md`.
-            version = 74,
+            // D-696: common words that were missing, see `dictionary-gaps-languages.md`.
+            version = 75,
             quality = 30,
             dataLevel = LanguagePackDataLevel.WORD_FORMS
         ),
@@ -1117,7 +1119,8 @@ object LanguagePackCatalog {
             // D-605 (Alt assignment follow-up): the stale German-derived base copy f=ƒ dropped from the delta - f now releases the base's * with the ƒ as its code-side left corner. version.txt 4 -> 5, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 4 -> 5.
             // D-688: word families (`forms.tsv`, data level 2), repaired base-form links and revised frequencies; the word pairs are
             // cleaned. All packs were published together as version 74, above every test pack. Numbers: `dictionary-word-forms.md`.
-            version = 74,
+            // D-696: common words that were missing, see `dictionary-gaps-languages.md`.
+            version = 75,
             quality = 30,
             dataLevel = LanguagePackDataLevel.WORD_FORMS
         ),
@@ -1247,7 +1250,8 @@ object LanguagePackCatalog {
             // D-605 (Alt assignment follow-up): the stale German-derived base copy f=ƒ dropped from the delta - f now releases the base's * with the ƒ as its code-side left corner. version.txt 5 -> 6, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 5 -> 6.
             // D-688: word families (`forms.tsv`, data level 2), repaired base-form links and revised frequencies; the word pairs are
             // cleaned. All packs were published together as version 74, above every test pack. Numbers: `dictionary-word-forms.md`.
-            version = 74,
+            // D-696: common words that were missing, see `dictionary-gaps-languages.md`.
+            version = 75,
             quality = 31,
             dataLevel = LanguagePackDataLevel.WORD_FORMS
         ),
@@ -1335,7 +1339,8 @@ object LanguagePackCatalog {
             // D-605 (Alt assignment follow-up): the stale German-derived base copy f=ƒ dropped from the delta - f now releases the base's * with the ƒ as its code-side left corner. version.txt 4 -> 5, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 4 -> 5.
             // D-688: word families (`forms.tsv`, data level 2), repaired base-form links and revised frequencies; the word pairs are
             // cleaned. All packs were published together as version 74, above every test pack. Numbers: `dictionary-word-forms.md`.
-            version = 74,
+            // D-696: common words that were missing, see `dictionary-gaps-languages.md`.
+            version = 75,
             quality = 30,
             dataLevel = LanguagePackDataLevel.WORD_FORMS
         ),
@@ -1441,7 +1446,8 @@ object LanguagePackCatalog {
             // D-605 (Alt assignment follow-up): the stale German-derived base copy f=ƒ dropped from the delta - f now releases the base's * with the ƒ as its code-side left corner. version.txt 3 -> 4, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 3 -> 4.
             // D-688: word families (`forms.tsv`, data level 2), repaired base-form links and revised frequencies; the word pairs are
             // cleaned. All packs were published together as version 74, above every test pack. Numbers: `dictionary-word-forms.md`.
-            version = 74,
+            // D-696: common words that were missing, see `dictionary-gaps-languages.md`.
+            version = 75,
             quality = 30,
             dataLevel = LanguagePackDataLevel.WORD_FORMS
         ),
@@ -1544,7 +1550,8 @@ object LanguagePackCatalog {
             // D-605 (Alt assignment follow-up): the stale German-derived base copy f=ƒ dropped from the delta - f now releases the base's * with the ƒ as its code-side left corner. version.txt 4 -> 5, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 4 -> 5.
             // D-688: word families (`forms.tsv`, data level 2), repaired base-form links and revised frequencies; the word pairs are
             // cleaned. All packs were published together as version 74, above every test pack. Numbers: `dictionary-word-forms.md`.
-            version = 74,
+            // D-696: common words that were missing, see `dictionary-gaps-languages.md`.
+            version = 75,
             quality = 33,
             dataLevel = LanguagePackDataLevel.WORD_FORMS
         ),
@@ -1689,7 +1696,8 @@ object LanguagePackCatalog {
             // D-605 (Alt assignment follow-up): the stale German-derived base copy f=ƒ dropped from the delta - f now releases the base's * with the ƒ as its code-side left corner. version.txt 3 -> 4, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 3 -> 4.
             // D-688: word families (`forms.tsv`, data level 2), repaired base-form links and revised frequencies; the word pairs are
             // cleaned. All packs were published together as version 74, above every test pack. Numbers: `dictionary-word-forms.md`.
-            version = 74,
+            // D-696: common words that were missing, see `dictionary-gaps-languages.md`.
+            version = 75,
             quality = 30,
             dataLevel = LanguagePackDataLevel.WORD_FORMS
         ),
@@ -1796,7 +1804,8 @@ object LanguagePackCatalog {
             // D-605 (Alt assignment follow-up): the stale German-derived base copy f=ƒ dropped from the delta - f now releases the base's * with the ƒ as its code-side left corner. version.txt 4 -> 5, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 4 -> 5.
             // D-688: word families (`forms.tsv`, data level 2), repaired base-form links and revised frequencies; the word pairs are
             // cleaned. All packs were published together as version 74, above every test pack. Numbers: `dictionary-word-forms.md`.
-            version = 74,
+            // D-696: common words that were missing, see `dictionary-gaps-languages.md`.
+            version = 75,
             quality = 30,
             dataLevel = LanguagePackDataLevel.WORD_FORMS
         ),
@@ -1890,7 +1899,8 @@ object LanguagePackCatalog {
             // D-605 (Alt assignment follow-up): the stale German-derived base copy f=ƒ dropped from the delta - f now releases the base's * with the ƒ as its code-side left corner. version.txt 4 -> 5, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 4 -> 5.
             // D-688: word families (`forms.tsv`, data level 2), repaired base-form links and revised frequencies; the word pairs are
             // cleaned. All packs were published together as version 74, above every test pack. Numbers: `dictionary-word-forms.md`.
-            version = 74,
+            // D-696: common words that were missing, see `dictionary-gaps-languages.md`.
+            version = 75,
             quality = 30,
             dataLevel = LanguagePackDataLevel.WORD_FORMS
         ),
@@ -1976,7 +1986,8 @@ object LanguagePackCatalog {
             // D-605 (Alt assignment follow-up): the stale German-derived base copy f=ƒ dropped from the delta - f now releases the base's * with the ƒ as its code-side left corner. version.txt 4 -> 5, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 4 -> 5.
             // D-688: word families (`forms.tsv`, data level 2), repaired base-form links and revised frequencies; the word pairs are
             // cleaned. All packs were published together as version 74, above every test pack. Numbers: `dictionary-word-forms.md`.
-            version = 74,
+            // D-696: common words that were missing, see `dictionary-gaps-languages.md`.
+            version = 75,
             quality = 30,
             dataLevel = LanguagePackDataLevel.WORD_FORMS
         ),
@@ -2097,7 +2108,8 @@ object LanguagePackCatalog {
             // D-605 (Alt assignment follow-up): the stale German-derived base copy f=ƒ dropped from the delta - f now releases the base's * with the ƒ as its code-side left corner. version.txt 4 -> 5, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 4 -> 5.
             // D-688: word families (`forms.tsv`, data level 2), repaired base-form links and revised frequencies; the word pairs are
             // cleaned. All packs were published together as version 74, above every test pack. Numbers: `dictionary-word-forms.md`.
-            version = 74,
+            // D-696: common words that were missing, see `dictionary-gaps-languages.md`.
+            version = 75,
             quality = 30,
             dataLevel = LanguagePackDataLevel.WORD_FORMS
         ),
@@ -2195,7 +2207,8 @@ object LanguagePackCatalog {
             // D-605 (Alt assignment follow-up): the stale German-derived base copy f=ƒ dropped from the delta - f now releases the base's * with the ƒ as its code-side left corner. version.txt 4 -> 5, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 4 -> 5.
             // D-688: word families (`forms.tsv`, data level 2), repaired base-form links and revised frequencies; the word pairs are
             // cleaned. All packs were published together as version 74, above every test pack. Numbers: `dictionary-word-forms.md`.
-            version = 74,
+            // D-696: common words that were missing, see `dictionary-gaps-languages.md`.
+            version = 75,
             quality = 30,
             dataLevel = LanguagePackDataLevel.WORD_FORMS
         ),
@@ -2307,7 +2320,8 @@ object LanguagePackCatalog {
             // D-605 (Alt assignment follow-up): the stale German-derived base copy f=ƒ dropped from the delta - f now releases the base's * with the ƒ as its code-side left corner. version.txt 4 -> 5, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 4 -> 5.
             // D-688: word families (`forms.tsv`, data level 2), repaired base-form links and revised frequencies; the word pairs are
             // cleaned. All packs were published together as version 74, above every test pack. Numbers: `dictionary-word-forms.md`.
-            version = 74,
+            // D-696: common words that were missing, see `dictionary-gaps-languages.md`.
+            version = 75,
             quality = 30,
             dataLevel = LanguagePackDataLevel.WORD_FORMS
         ),
@@ -2828,7 +2842,8 @@ object LanguagePackCatalog {
             // D-605 (Alt assignment follow-up): the stale German-derived base copy f=ƒ dropped from the delta - f now releases the base's * with the ƒ as its code-side left corner. version.txt 4 -> 5, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 4 -> 5.
             // D-688: word families (`forms.tsv`, data level 2), repaired base-form links and revised frequencies; the word pairs are
             // cleaned. All packs were published together as version 74, above every test pack. Numbers: `dictionary-word-forms.md`.
-            version = 74,
+            // D-696: common words that were missing, see `dictionary-gaps-languages.md`.
+            version = 75,
             quality = 22,
             dataLevel = LanguagePackDataLevel.WORD_FORMS
         ),
@@ -2909,7 +2924,8 @@ object LanguagePackCatalog {
             // D-513 (Alt-Belegungs-Reform section 7.5): hints.tsv rewritten as a union-merge delta - the stale German-derived symbols (b=* c=÷ d=° l=~/ñ m=- n=+ v=/, fr w=è) dropped, every language's own letters kept verbatim. version.txt 2 -> 3, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 2 -> 3.
             // D-688: word families (`forms.tsv`, data level 2), repaired base-form links and revised frequencies; the word pairs are
             // cleaned. All packs were published together as version 74, above every test pack. Numbers: `dictionary-word-forms.md`.
-            version = 74,
+            // D-696: common words that were missing, see `dictionary-gaps-languages.md`.
+            version = 75,
             quality = 30,
             dataLevel = LanguagePackDataLevel.WORD_FORMS
         ),
@@ -2998,7 +3014,8 @@ object LanguagePackCatalog {
             // D-605 (Alt assignment follow-up): the stale German-derived base copy f=ƒ dropped from the delta - f now releases the base's * with the ƒ as its code-side left corner. version.txt 4 -> 5, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 4 -> 5.
             // D-688: word families (`forms.tsv`, data level 2), repaired base-form links and revised frequencies; the word pairs are
             // cleaned. All packs were published together as version 74, above every test pack. Numbers: `dictionary-word-forms.md`.
-            version = 74,
+            // D-696: common words that were missing, see `dictionary-gaps-languages.md`.
+            version = 75,
             quality = 30,
             dataLevel = LanguagePackDataLevel.WORD_FORMS
         ),
@@ -3300,7 +3317,8 @@ object LanguagePackCatalog {
             // D-605 (Alt assignment follow-up): the stale German-derived base copy f=ƒ dropped from the delta - f now releases the base's * with the ƒ as its code-side left corner. version.txt 3 -> 4, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 3 -> 4.
             // D-688: word families (`forms.tsv`, data level 2), repaired base-form links and revised frequencies; the word pairs are
             // cleaned. All packs were published together as version 74, above every test pack. Numbers: `dictionary-word-forms.md`.
-            version = 74,
+            // D-696: common words that were missing, see `dictionary-gaps-languages.md`.
+            version = 75,
             quality = 20,
             dataLevel = LanguagePackDataLevel.WORD_FORMS
         ),
@@ -3395,7 +3413,8 @@ object LanguagePackCatalog {
             // D-605 (Alt assignment follow-up): the stale German-derived base copy f=ƒ dropped from the delta - f now releases the base's * with the ƒ as its code-side left corner. version.txt 3 -> 4, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 3 -> 4.
             // D-688: word families (`forms.tsv`, data level 2), repaired base-form links and revised frequencies; the word pairs are
             // cleaned. All packs were published together as version 74, above every test pack. Numbers: `dictionary-word-forms.md`.
-            version = 74,
+            // D-696: common words that were missing, see `dictionary-gaps-languages.md`.
+            version = 75,
             quality = 28,
             dataLevel = LanguagePackDataLevel.WORD_FORMS
         ),
@@ -3636,7 +3655,8 @@ object LanguagePackCatalog {
             // `LanguagePackCatalog` version 1 -> 2. Data-only; no Kotlin touched.
             // D-688: word families (`forms.tsv`, data level 2), repaired base-form links and revised frequencies; the word pairs are
             // cleaned. All packs were published together as version 74, above every test pack. Numbers: `dictionary-word-forms.md`.
-            version = 74,
+            // D-696: common words that were missing, see `dictionary-gaps-languages.md`.
+            version = 75,
             quality = 29,
             dataLevel = LanguagePackDataLevel.WORD_FORMS
         ),
@@ -3724,7 +3744,8 @@ object LanguagePackCatalog {
             // `LanguagePackCatalog` version 1 -> 2. Data-only; no Kotlin touched.
             // D-688: word families (`forms.tsv`, data level 2), repaired base-form links and revised frequencies; the word pairs are
             // cleaned. All packs were published together as version 74, above every test pack. Numbers: `dictionary-word-forms.md`.
-            version = 74,
+            // D-696: common words that were missing, see `dictionary-gaps-languages.md`.
+            version = 75,
             quality = 29,
             dataLevel = LanguagePackDataLevel.WORD_FORMS
         ),
@@ -3837,7 +3858,8 @@ object LanguagePackCatalog {
             // `LanguagePackCatalog` version 1 -> 2. Data-only; no Kotlin touched.
             // D-688: word families (`forms.tsv`, data level 2), repaired base-form links and revised frequencies; the word pairs are
             // cleaned. All packs were published together as version 74, above every test pack. Numbers: `dictionary-word-forms.md`.
-            version = 74,
+            // D-696: common words that were missing, see `dictionary-gaps-languages.md`.
+            version = 75,
             quality = 19,
             dataLevel = LanguagePackDataLevel.WORD_FORMS
         ),
@@ -3961,7 +3983,8 @@ object LanguagePackCatalog {
             // D-605 (Alt assignment follow-up): the stale German-derived base copy f=ƒ dropped from the delta - f now releases the base's * with the ƒ as its code-side left corner. version.txt 3 -> 4, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 3 -> 4.
             // D-688: word families (`forms.tsv`, data level 2), repaired base-form links and revised frequencies; the word pairs are
             // cleaned. All packs were published together as version 74, above every test pack. Numbers: `dictionary-word-forms.md`.
-            version = 74,
+            // D-696: common words that were missing, see `dictionary-gaps-languages.md`.
+            version = 75,
             quality = 20,
             dataLevel = LanguagePackDataLevel.WORD_FORMS
         )
@@ -3997,8 +4020,9 @@ object LanguagePackCatalog {
      * `de.froehlichmedia.adaptkey.dictionary.DictionaryLoader.BUNDLED_DICTIONARY_VERSION` as
      * `v6 · Q42` - the user call (2026-11-28 device round) asked for both values on the built-in
      * row, not only on installable packs. D-688: 42 -> 52, the form layer (Q20) and the calibrated frequencies (Q25).
+     * D-696: 52 -> 55, vocabulary growth by frequency from a second corpus (Q23).
      */
-    const val BUNDLED_ENGLISH_QUALITY = 52
+    const val BUNDLED_ENGLISH_QUALITY = 55
     
     /**
      * D-593: the catalog entry for [language], or null when the language has no hosted pack

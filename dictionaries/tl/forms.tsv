@@ -378,11 +378,11 @@ P	+:28 na+:13
 P	+:38 a+:30 ina+:25 in+:33
 P	ib+:14 ibinub+:6 ibin+:13 ibub+:10
 P	m+:22 mab+:12 nab+:3 n+:17
-P	m+:22 map+:12 nap+:3 n+:17
 P	m+:54 mas+:53
 P	s+in:14 sas+in:10 sin+:13 sinas+:6
 P	+a:0 +o:322
 P	ig+:14 igag+:10 iginag+:6 igin+:13
+P	m+:22 map+:12 nap+:3 n+:17
 P	m+:22 mas+:12 n+:17 nas+:3
 P	m+:9 mat+:11 n+:15 nat+:4
 P	m+:14 mah+:10 nah+:6 n+:13
@@ -398,12 +398,12 @@ P	ipa+:14 ipapa+:10 ipinahi+:6 ipinapa+:6 ipina+:13
 P	is+:14 isin+:13 isinus+:6 isus+:10
 P	it+:14 itin+:13 itinut+:6 itut+:10
 P	m+:9 mab+:11 nab+:4 n+:15
+P	m+:14 map+:10 nap+:6 n+:13
 P	m+:54 map+:53
 P	ma+:22 mabu+:12 nabu+:3 na+:17
 P	ma+:54 malu+:53
 P	pag+:9 pagsa+:11 pinag+:15 pinagsa+:4 pinapag+:4
 P	il+:14 ilal+:10 ilin+:13 inilal+:6
-P	m+:14 map+:10 nap+:6 n+:13
 P	m+:14 mat+:10 n+:13 nat+:6
 P	mai+:14 maiba+:10 naiba+:6 nai+:13
 P	p+in:14 pap+in:10 pin+:13 pinap+:6
@@ -2750,7 +2750,7 @@ P	m+ka:22 m+taka:12 n+ka:17 n+taka:3
 P	m+ka:14 m+suka:10 n+ka:13 n+suka:6
 P	m+kabasag:22 +ctor:2 b+sag:2 m+kakabasag:1 m+kababasag:12 n+kababasag:3 n+kakabasag:3 n+kabasag:17
 P	m+kagawa:22 g+wa:2 +ctor:2 m+kakagawa:2 m+kagagawa:12 n+kakagawa:3 n+kagagawa:3 n+kagawa:17
-P	m+kain:36 +ctor:2 k+in:2 k+kakain:1 m+kakain:34 n+kain:29 n+kakain:35 n+kakaing:77
+P	m+kain:22 +ctor:2 k+in:2 k+kakain:1 m+kakain:12 n+kain:17 n+kakain:3 n+kakaing:63
 P	m+kaisa:22 is+:2 +ctor:2 m+kakaisa:12 m+kaiisa:12 n+kaiisa:3 n+kakaisa:3 n+kaisa:17
 P	m+kakain:22 +ctor:2 k+in:2 m+kakakain:12 n+kakain:17 n+kakaing:67 n+kakakain:3
 P	m+kakita:22 kit+:2 +ctor:2 m+kakakita:2 m+kakikita:12 n+kakakita:3 n+kakikita:3 n+kakita:17
@@ -6273,7 +6273,7 @@ L	a	1958	V
 L	ligtas	87	ADJ	
 L	ligtas	624	V	
 L	ligtas	0	N	
-L	awad	60	V	
+L	awad	59	V	
 L	resulta	3045	V	
 L	instrumento	2	N	
 L	produksiyon	3	N	
@@ -6931,7 +6931,7 @@ L	kahon	3	N
 L	a	2658	V	
 L	kayarian	3	N	
 L	sementeryo	2	N	
-L	apanganib	76	ADJ	
+L	apanganib	77	ADJ	
 L	pampubliko	4	ADJ	
 L	pampubliko	2	N	
 L	patalastas	0	N	
@@ -7076,7 +7076,7 @@ L	kontrobersiya	2	N
 L	kapakanan	3	N	
 L	asyal	3221	V	
 L	katahimikan	0	N	
-L	asalimuot	57	ADJ	
+L	asalimuot	56	ADJ	
 L	asalimuot	61	V	
 L	pasyalan	3	N	
 L	taal	1	ADJ	
@@ -7452,7 +7452,7 @@ L	salot	0	N
 L	barkada	0	N	
 L	magnanakaw	0	N	
 L	lupit	48	V	
-L	lupit	78	ADJ	
+L	lupit	79	ADJ	
 L	niyebe	0	N	
 L	pilosopo	4	ADJ	
 L	pilosopo	2	N	
@@ -7823,7 +7823,7 @@ L	paliwanag	50	V
 L	bulag	1	ADJ	
 L	bulag	0	N	
 L	a	2361	V	
-L	luwag	78	ADJ	
+L	luwag	79	ADJ	
 L	luwag	48	V	
 L	pasensya	0	N	
 L	ube	1	ADJ	
@@ -8383,7 +8383,7 @@ L	puwit	0	N
 L	uhay	353	V	
 L	a	2451	V	
 L	arkahan	432	V	
-L	alang	60	V	
+L	alang	59	V	
 L	masagana	4	ADJ	
 L	utas	404	V	
 L	diktador	13	N	PLONLY
@@ -8563,7 +8563,7 @@ L	lata	2	N
 L	alagkit	31	ADJ	
 L	alagkit	97	V	
 L	malagkit	0	N	
-L	lusog	78	ADJ	
+L	lusog	79	ADJ	
 L	lusog	48	V	
 L	iling	123	V	
 L	patibay	22	V	
@@ -8648,7 +8648,7 @@ L	sunt	1058	V
 L	suntok	0	N	
 L	hirap	2937	ADJ	
 L	igil	532	V	
-L	apasaya	56	V	
+L	apasaya	60	V	
 L	sagana	4	ADJ	
 L	ada	0	N	
 L	apartment	0	N	
@@ -8767,7 +8767,7 @@ L	tesis	0	N
 L	aad	46	V	
 L	ala	1800	V	
 L	ak	3740	V	
-L	anay	58	V	
+L	anay	57	V	
 L	arest	1045	V	
 L	ehersisyo	2	N	
 L	ansela	283	V	
@@ -9065,7 +9065,7 @@ L	asam	636	V
 L	dahan-dahan	8	ADJ	
 L	niwala	3354	V	
 L	ayang	3576	V	
-L	apatawad	81	V	
+L	apatawad	76	V	
 L	agi	2049	V	
 L	nasyon	3	N	
 L	animal	0	N	
@@ -9198,7 +9198,7 @@ L	anggihan	156	V
 L	alut	89	V	*RARE
 L	aluti	1246	V	*RARE
 L	a	2199	V	
-L	apasailalim	56	V	
+L	apasailalim	60	V	
 L	organisa	194	V	
 L	pang-ibaba	2	N	
 L	anga	124	V	
@@ -9407,7 +9407,7 @@ L	balot	1	ADJ
 L	balot	0	N	
 L	dale	0	N	
 L	kakaw	0	N	
-L	buksan	77	V	
+L	buksan	78	V	
 L	mano	2	N	
 L	moog	0	N	
 L	paglaya	0	N	
@@ -9533,7 +9533,7 @@ L	kamote	2	N
 L	lulan	8	ADJ	
 L	lulan	3	N	
 L	ani	2675	V	
-L	apapatay	81	V	
+L	apapatay	76	V	
 L	mati	1039	ADJ	
 L	ati	2627	V	
 L	pagbati	0	N	
@@ -9579,7 +9579,7 @@ L	und	3585	V
 L	a	3638	V	
 L		861	V	
 L	a	2377	V	
-L	apatalsik	81	V	
+L	apatalsik	76	V	
 L	iba	895	V	
 L	aalaala	20	V	
 L	ir	3692	V	
@@ -9937,7 +9937,7 @@ L	pamatay	1	ADJ
 L	pamatay	0	N	
 L	atawad	23	V	
 L	patawad	0	N	
-L	prangk	59	ADJ	
+L	prangk	58	ADJ	
 L	prangka	1	ADJ	
 L	sobre	0	N	
 L	sopas	0	N	
@@ -9963,7 +9963,7 @@ L	kalkulasyon	0	N
 L	lagim	0	N	
 L	makasalanan	8	ADJ	
 L	makasalanan	3	N	
-L	asaklap	57	ADJ	
+L	asaklap	56	ADJ	
 L	asaklap	61	V	
 L	munggo	0	N	
 L	neto	4	ADJ	
@@ -10006,7 +10006,7 @@ L	karate	0	N
 L	kinaumagahan	0	N	
 L	bilang	176	V	
 L	apalad	221	V	
-L	apalad	76	ADJ	
+L	apalad	77	ADJ	
 L	nabubulok	1	ADJ	
 L	pagsuway	0	N	
 L	pagtatagpo	0	N	
@@ -10376,7 +10376,7 @@ L	sambayanan	3	N
 L	t	1118	V	
 L	imperyalismo	2	N	
 L	konsulado	2	N	
-L	primer	59	ADJ	
+L	primer	58	ADJ	
 L	muni	2	N	
 L	alyado	4	ADJ	
 L	alyado	2	N	
@@ -10540,7 +10540,7 @@ L	asakit	41	V	*RARE
 L	ari	3219	V	*RARE
 L	isi	3635	V	
 L	akapasok	11	V	
-L	alungat	58	V	
+L	alungat	57	V	
 L	a	2291	V	
 L	asarapan	136	V	
 L	alis	119	V	
@@ -10642,7 +10642,7 @@ L	adalas	130	V	*RARE
 L	ura	1224	V	
 L	ira	3537	V	
 L	ub	345	V	
-L	apasa	81	V	
+L	apasa	76	V	
 L	atupag	38	V	
 L	kasabay	21	V	
 L	agtu	2521	V	
@@ -10668,7 +10668,7 @@ L	kumbinsi	0	N
 L	linis	577	V	
 L	linis	1	ADJ	
 L	linis	0	N	
-L	apasama	56	V	
+L	apasama	60	V	
 L	opisyales	0	N	
 L	pagkabilanggo	0	N	
 L	pagkukuwento	0	N	
@@ -10845,7 +10845,7 @@ L	kasundu	3428	V
 L	asdan	2066	V	
 L	aya	343	V	
 L	alayo	2121	V	
-L	apawi	56	V	
+L	apawi	76	V	
 L	makatao	4	ADJ	
 L	telenobela	2	N	
 L	lisensyado	2	N	
@@ -11360,7 +11360,7 @@ L	dukha	1	ADJ
 L	dukha	0	N	
 L	dyos	0	N	
 L	huni	0	N	
-L	anap	60	V	
+L	anap	59	V	
 L	ilustrado	1	ADJ	
 L	ilustrado	0	N	
 L	kamahalan	0	N	
@@ -11500,7 +11500,7 @@ L	anti	1392	V
 L	ganti	2	N	
 L	henerala	0	N	
 L	uo	54	V	
-L	amit	60	V	
+L	amit	59	V	
 L	inaantok	1	ADJ	
 L	indeks	0	N	
 L	abu	1686	V	
@@ -11750,7 +11750,7 @@ L	damot	2914	ADJ
 L	malasakit	0	N	
 L	apapagod	14	V	
 L	asamahan	136	V	
-L	samahan	79	V	
+L	samahan	80	V	
 L	pagsasabatas	0	N	
 L	pakana	0	N	
 L	pamaypay	0	N	
@@ -11786,7 +11786,7 @@ L	a	2379	V
 L	badya	738	V	
 L	akapinsala	2063	V	
 L	umpa	1780	V	
-L	aad	58	V	
+L	aad	57	V	
 L	aya	202	V	
 L	umbi	1896	V	
 L	ukod	54	V	
@@ -11825,7 +11825,7 @@ L	lugi	0	N
 L	abanggit	27	V	
 L	magat	0	N	
 L	mapagbigay	1	ADJ	
-L	asahol	57	ADJ	
+L	asahol	56	ADJ	
 L	asahol	61	V	
 L	mekaniko	0	N	
 L	multa	0	N	
@@ -11928,7 +11928,7 @@ L	away	3067	V
 L	abi	3106	V	
 L	agsa	2551	V	
 L	ahawa	96	V	
-L	apaunlad	56	V	
+L	apaunlad	60	V	
 L	tata	2	N	
 L	abayaan	3277	V	
 L	ur	531	V	
@@ -11977,7 +11977,7 @@ L	analasa	132	V
 L	maru	1029	ADJ	
 L	milyonaryo	1	ADJ	
 L	milyonaryo	0	N	
-L	moren	59	ADJ	
+L	moren	58	ADJ	
 L	moren	29	N	PLONLY
 L	morena	1	ADJ	
 L	morena	0	N	
@@ -12105,7 +12105,7 @@ L	sagasa	680	V
 L	a	2279	V	
 L	a	3817	V	
 L	ap	1912	V	
-L	ambit	58	V	
+L	ambit	57	V	
 L	olekta	400	V	
 L	a	3646	V	
 L	alo	66	V	
@@ -12462,7 +12462,7 @@ L	anipula	2397	V
 L	umpiska	214	V	
 L	agu	2512	V	
 L	planado	4	ADJ	
-L	apit	58	V	
+L	apit	57	V	
 L	mangha	329	V	
 L	adama	219	V	
 L	misyonaryo	2	N	
@@ -13088,7 +13088,7 @@ L	kitapon	5	V
 L	kitira	5	V	
 L	kituwid	5	V	
 L	alabanan	294	V	
-L	lumanay	78	ADJ	
+L	lumanay	79	ADJ	
 L	lumanay	48	V	
 L	angga	2750	V	
 L	apagkainan	36	V	
@@ -13116,7 +13116,7 @@ L	pagbayo	0	N
 L	halilihan	184	V	
 L	kainan	510	V	
 L	agkainan	28	V	
-L	saksakan	79	V	
+L	saksakan	80	V	
 L	pagsisinungaling	0	N	
 L	tapunan	51	V	
 L	pasan	563	V	
@@ -13427,7 +13427,7 @@ L	akantahan	135	V
 L	kikanta	7	V	
 L	makinilya	0	N	
 L	kitalo	5	V	
-L	maldit	59	ADJ	
+L	maldit	58	ADJ	
 L	maldit	29	N	PLONLY
 L	maldita	1	ADJ	
 L	maldita	0	N	
@@ -13494,7 +13494,7 @@ L	agsa	1311	V
 L	burol	468	V	
 L	aramdam	23	V	
 L	un	1250	V	
-L	aliksik	58	V	
+L	aliksik	57	V	
 L	ulpot	3631	V	
 L	atas	38	V	
 L	pamalas	15	V	
@@ -13785,7 +13785,7 @@ L	ali	1591	V
 L	poon	3	N	
 L	agpi	2633	V	
 L	uwi	836	V	
-L	apanglaw	76	ADJ	
+L	apanglaw	77	ADJ	
 L	a	2538	V	
 L	alarma	0	N	
 L	alga	0	N	
@@ -13827,7 +13827,7 @@ L	hulma	0	N
 L	asag	24	V	
 L	isita	90	V	
 L	ukas	54	V	
-L	awa	60	V	
+L	awa	59	V	
 L	imik	0	N	
 L	inahin	3	N	
 L	inspeksiyon	0	N	
@@ -13892,7 +13892,7 @@ L	malabnaw	1	ADJ
 L	manyak	0	N	
 L	mapusok	1	ADJ	
 L	marapat	1	ADJ	
-L	asaklaw	57	ADJ	
+L	asaklaw	56	ADJ	
 L	masunurin	1	ADJ	
 L	mayonesa	0	N	
 L	mayumi	1	ADJ	
@@ -14157,7 +14157,7 @@ L	a	2366	V
 L		1012	V	
 L	insult	3153	V	
 L	ut	3343	V	
-L	bulok	77	V	
+L	bulok	78	V	
 L	uy	3601	V	
 L	iwanan	139	V	
 L	alhebra	2	N	
@@ -14250,7 +14250,7 @@ L	kipagtambak	5	V
 L	kitambak	5	V	
 L	linta	49	ADJ	
 L	linta	102	V	
-L	luwang	78	ADJ	
+L	luwang	79	ADJ	
 L	luwang	48	V	
 L	mandarambong	0	N	
 L	atambakan	62	V	
@@ -14309,7 +14309,7 @@ L	mandatoryo	4	ADJ
 L	nulat	461	V	
 L	tibay	2964	ADJ	
 L	ayat	155	V	
-L	apak	58	V	
+L	apak	57	V	
 L	bantaan	3392	V	
 L	baskagan	3	N	
 L	kapantay	21	V	
@@ -14379,7 +14379,7 @@ L	kipagbayad	5	V
 L	kisubok	5	V	
 L	maligamgam	1	ADJ	
 L	manukan	0	N	
-L	apangahas	76	ADJ	
+L	apangahas	77	ADJ	
 L	apangahas	14	V	
 L	mapurol	1	ADJ	
 L	maralita	1	ADJ	
@@ -14602,7 +14602,7 @@ L	pagbabalik-loob	0	N
 L	isipan	3395	V	
 L	kampihan	154	V	
 L	pagmamalasakit	0	N	
-L	salakayan	79	V	
+L	salakayan	80	V	
 L	agsisisihan	28	V	
 L	pagsisisihan	0	N	
 L	agsulatan	28	V	
@@ -14925,7 +14925,7 @@ L	halang	1	ADJ
 L	irang	267	V	
 L	holdaper	0	N	
 L	anggit	24	V	
-L	amot	60	V	
+L	amot	59	V	
 L	igi	0	N	
 L	interyor	1	ADJ	
 L	interyor	0	N	
@@ -15284,7 +15284,7 @@ L	panlikuran	8	ADJ
 L	patago	4	ADJ	
 L	pinilakan	8	ADJ	
 L	prekwensiya	2	N	
-L	agip	58	V	
+L	agip	57	V	
 L	telegrapo	2	N	
 L	an	892	V	
 L	atay	24	V	
@@ -15390,7 +15390,7 @@ L	kidiwang	7	V
 L	kipagbilog	5	V	
 L	kipagdiwang	5	V	
 L	kitunaw	5	V	
-L	lumbay	78	ADJ	
+L	lumbay	79	ADJ	
 L	mang-aagaw	0	N	
 L	manunuklas	0	N	
 L	mapanlikha	1	ADJ	
@@ -15809,7 +15809,7 @@ L	hungkag	0	N
 L	hunyango	0	N	
 L	alas	70	V	
 L	idolatriya	0	N	
-L	astos	60	V	
+L	astos	59	V	
 L	impormante	0	N	
 L	inanak	0	N	
 L	instansiya	0	N	
@@ -16018,7 +16018,7 @@ L	a	2014	V
 L	a	2025	V	
 L	anaw	529	V	
 L	onsidera	1580	V	
-L	alin	58	V	
+L	alin	57	V	
 L	a	3824	V	
 L	apat	1803	V	
 L	alalay	119	V	
@@ -16123,7 +16123,7 @@ L	aligtad	24	V
 L	ib	955	V	
 L	ibis	0	N	
 L	idroheno	0	N	
-L	apang	60	V	
+L	apang	59	V	
 L	ikalabindalawa	4	ADJ	
 L	ikalabindalawa	2	N	
 L	opya	1587	V	
@@ -16354,7 +16354,7 @@ L	agtas	89	V
 L	anghal	3728	V	
 L	makaawa	3035	V	
 L	luhaan	797	V	
-L	apagpatawad	76	ADJ	
+L	apagpatawad	77	ADJ	
 L	abyador	0	N	
 L	adbiyento	0	N	
 L	adyenda	0	N	
@@ -16822,7 +16822,7 @@ L	alansa	293	V
 L	lunok	303	V	
 L	manedyer	0	N	
 L	maniobra	0	N	
-L	aparada	81	V	
+L	aparada	76	V	
 L	arahan	222	ADJ	
 L	araha	2563	V	
 L	marihuwana	0	N	
@@ -17187,7 +17187,7 @@ L	hugpong	0	N
 L	ahing	24	V	
 L	awi	24	V	
 L	identipikasyon	0	N	
-L	alaw	60	V	
+L	alaw	59	V	
 L	ignorante	1	ADJ	
 L	ikalabintatlo	4	ADJ	
 L	ikalabintatlo	2	N	
@@ -17482,7 +17482,7 @@ L	usok	138	V
 L	utak	145	ADJ	
 L	utak	138	V	
 L	merengge	0	N	
-L	mestis	59	ADJ	
+L	mestis	58	ADJ	
 L	mestis	29	N	PLONLY
 L	mestisa	1	ADJ	
 L	mestisa	0	N	
@@ -17662,8 +17662,8 @@ L	alawig	26	V
 L	luwalhati	2957	ADJ	
 L	luwalhati	2804	V	
 L	aril	3135	V	
-L	aparaan	76	ADJ	
-L	aparaan	81	V	
+L	aparaan	77	ADJ	
+L	aparaan	76	V	
 L	tumal	233	ADJ	
 L	tumal	225	V	
 L	mililitro	0	N	
@@ -17907,7 +17907,7 @@ L	diligan	183	V
 L	kargahan	154	V	
 L	pagkayamot	0	N	
 L	agsagutan	28	V	
-L	sagutan	79	V	
+L	sagutan	80	V	
 L	pagsasabansa	0	N	
 L	pagsisiyam	0	N	
 L	agsusu	3228	V	
@@ -17970,7 +17970,7 @@ L	isiplina	1347	V
 L	anggalang	1781	V	
 L	anag	3348	V	
 L	a	3815	V	
-L	butas	77	V	
+L	butas	78	V	
 L	ak	1111	V	
 L	alaon	26	V	
 L	r	1528	V	
@@ -18049,7 +18049,7 @@ L	gonorea	0	N
 L	haywey	0	N	
 L	higanti	0	N	
 L	hurisprudensya	0	N	
-L	anti	60	V	
+L	anti	59	V	
 L	halili	1538	V	
 L	ikatatlumpu	1	ADJ	
 L	ikatatlumpu	0	N	
@@ -18192,7 +18192,7 @@ L	gantihan	112	V
 L	hamakan	184	V	
 L	paghimas	0	N	
 L	pagpapakatao	0	N	
-L	sakripisyuhan	79	V	
+L	sakripisyuhan	80	V	
 L	pagsasatao	0	N	
 L	pagsasauli	0	N	
 L	sugalan	188	V	
@@ -19287,7 +19287,7 @@ L	granate	0	N
 L	gulangan	0	N	
 L	gunimbilang	0	N	
 L	guno	2	N	
-L	guwap	59	ADJ	
+L	guwap	58	ADJ	
 L	guwapa	1	ADJ	
 L	guwapa	0	N	
 L	habhab	1	ADJ	
@@ -19418,7 +19418,7 @@ L	businahan	153	V
 L	pagkaulila	0	N	
 L	pagmamalupit	0	N	
 L	pagpapraktis	0	N	
-L	salsalan	79	V	
+L	salsalan	80	V	
 L	pakipot	1	ADJ	
 L	pakitang-tao	0	N	
 L	palalo	1	ADJ	
@@ -19471,7 +19471,7 @@ L	salitre	0	N
 L	saliwa	1	ADJ	
 L	alpok	189	V	
 L	salpok	0	N	
-L	alsal	58	V	
+L	alsal	57	V	
 L	saltik	0	N	
 L	sambong	0	N	
 L	sandugo	0	N	
@@ -19738,7 +19738,7 @@ L	gliserina	0	N
 L	golondrina	0	N	
 L	gramatiko	1	ADJ	
 L	gramatiko	0	N	
-L	gwap	59	ADJ	
+L	gwap	58	ADJ	
 L	gwapa	1	ADJ	
 L	gwapa	0	N	
 L	haban	8	ADJ	
@@ -19927,17 +19927,17 @@ L	maoy	0	N
 L	mapagmalasakit	1	ADJ	
 L	apagtawanan	14	V	
 L	apapagtawanan	14	V	
-L	apatag	81	V	
+L	apatag	76	V	
 L	marak	1	ADJ	
 L	marites	0	N	
 L	maron	1	ADJ	
 L	maron	0	N	
 L	asabat	41	V	
 L	masabaw	1	ADJ	
-L	asagwa	57	ADJ	
+L	asagwa	56	ADJ	
 L	asagwa	61	V	
 L	asakal	41	V	
-L	asaksi	57	ADJ	
+L	asaksi	56	ADJ	
 L	asaksi	61	V	
 L	simbahan	140	V	
 L	atanggalan	62	V	
@@ -19977,8 +19977,8 @@ L	katigan	154	V
 L	maniobrahan	3408	V	
 L	pagpapasadya	0	N	
 L	patagan	240	V	
-L	sabatan	79	V	
-L	sakalan	79	V	
+L	sabatan	80	V	
+L	sakalan	80	V	
 L	simbahan	187	V	
 L	tanggalan	51	V	
 L	tugisan	241	V	
@@ -20039,7 +20039,7 @@ L	retaso	0	N
 L	retribusyon	0	N	
 L	reunyon	0	N	
 L	rigodon	0	N	
-L	abat	58	V	
+L	abat	57	V	
 L	sadsad	1	ADJ	
 L	sadsad	0	N	
 L	salimao	0	N	
@@ -20556,7 +20556,7 @@ L	aarkila	20	V
 L	aasinta	20	V	
 L	abantuan	55	V	
 L	abatak	27	V	
-L	bulag	77	V	
+L	bulag	78	V	
 L	bulagan	174	V	
 L	adalisay	219	V	
 L	madrastra	0	N	
@@ -20643,7 +20643,7 @@ L	alapastangan	137	V
 L	malilimutin	1	ADJ	
 L	maliputo	0	N	
 L	luhuran	459	V	
-L	luningning	78	ADJ	
+L	luningning	79	ADJ	
 L	luningning	48	V	
 L	amamangka	40	V	
 L	mamamangka	0	N	
@@ -20655,16 +20655,16 @@ L	maningas	0	N
 L	manunugal	0	N	
 L	apabalik	14	V	
 L	mapag-aruga	1	ADJ	
-L	apakla	76	ADJ	
+L	apakla	77	ADJ	
 L	apakla	14	V	
-L	apapel	76	ADJ	
-L	apapel	56	V	
-L	aparian	56	V	
+L	apapel	77	ADJ	
+L	apapel	60	V	
+L	aparian	60	V	
 L	mapatse	0	N	
 L	renta	2879	V	
 L	margarin	0	N	
 L	mariwasa	1	ADJ	
-L	asabon	57	ADJ	
+L	asabon	56	ADJ	
 L	asampal	41	V	
 L	sigid	110	ADJ	
 L	sigid	103	V	
@@ -20721,7 +20721,7 @@ L	hithitan	185	V
 L	lapastanganan	239	V	
 L	pagpapalinaw	0	N	
 L	rentahan	315	V	
-L	sampalan	79	V	
+L	sampalan	80	V	
 L	tindahan	316	V	
 L	pagupitan	0	N	
 L	ahamak	16	V	
@@ -20921,7 +20921,7 @@ L	amantala	3145	V
 L	alegorik	10	ADJ	
 L	eskandalos	10	ADJ	
 L	arampot	1811	ADJ	
-L	karinyos	59	ADJ	
+L	karinyos	58	ADJ	
 L	aanim	1	ADJ	
 L	abalang-abala	1	ADJ	
 L	abarisya	0	N	
@@ -21447,7 +21447,7 @@ L	ligoy	49	ADJ
 L	ligoy	101	V	
 L	linggit	49	ADJ	
 L	linggit	102	V	
-L	lumay	78	ADJ	
+L	lumay	79	ADJ	
 L	lumay	48	V	
 L	mamak	0	N	
 L	mamamakyaw	0	N	
@@ -21462,7 +21462,7 @@ L	manikurista	0	N
 L	manikyur	0	N	
 L	manlilingkis	0	N	
 L	mantala	0	N	
-L	apamahiin	76	ADJ	
+L	apamahiin	77	ADJ	
 L	apamahiin	14	V	
 L	masamang-loob	0	N	
 L	masikhay	1	ADJ	
@@ -21861,7 +21861,7 @@ L	a	2580	V
 L	a	2590	V	
 L		1020	V	
 L		1024	V	
-L	aparam	56	V	
+L	aparam	60	V	
 L	sikmura	103	V	
 L	silaw	2859	V	
 L	a	2725	V	
@@ -23024,7 +23024,7 @@ L	linisan	464	V
 L	malmag	0	N	
 L	lutuan	465	V	
 L	malutuan	0	N	
-L	luwat	78	ADJ	
+L	luwat	79	ADJ	
 L	mamasan	0	N	
 L	mambababae	0	N	
 L	mamumuslit	0	N	
@@ -23047,13 +23047,13 @@ L	manunuhol	0	N
 L	operahan	2831	V	
 L	mapaniwalain	1	ADJ	
 L	mardyinal	1	ADJ	
-L	asagabal	57	ADJ	
+L	asagabal	56	ADJ	
 L	masalapi	1	ADJ	
-L	asangay	57	ADJ	
+L	asangay	56	ADJ	
 L	asangay	61	V	
-L	asapot	57	ADJ	
+L	asapot	56	ADJ	
 L	asapot	61	V	
-L	asatsat	57	ADJ	
+L	asatsat	56	ADJ	
 L	asatsat	2078	V	
 L	masayap	1	ADJ	
 L	sibak	103	V	
@@ -23776,11 +23776,11 @@ L	Ruman	9	N	PLONLY
 L	Rus	9	N	PLONLY
 L	San	545	N	PLONLY
 L	San	1089	N	PLONLY
-L	Sant	59	ADJ	
+L	Sant	58	ADJ	
 L	Sant	9	N	PLONLY
 L	Sant	10	ADJ	
 L	Sebwan	29	N	PLONLY
-L	Sebwan	59	ADJ	
+L	Sebwan	58	ADJ	
 L	Sebwan	9	N	PLONLY
 L	Sebwan	10	ADJ	
 L	Sultan	13	N	PLONLY
@@ -23882,21 +23882,21 @@ L	abi	2694	V
 L	buhangin	2906	ADJ	
 L	buhangin	2795	V	
 L	buhok	2907	ADJ	
-L	buhok	77	V	
+L	buhok	78	V	
 L	bula	2908	ADJ	
 L	abu	2469	V	
 L	bulaklak	2909	ADJ	
-L	bulaklak	77	V	
+L	bulaklak	78	V	
 L	bunga	2910	ADJ	
 L	bunga	2796	V	
 L	bunyi	2889	ADJ	
-L	bunyi	77	V	
+L	bunyi	78	V	
 L	busisi	2890	ADJ	
-L	busisi	77	V	
+L	busisi	78	V	
 L	buto	2913	ADJ	
 L	abu	2741	V	
 L	buway	2891	ADJ	
-L	buway	77	V	
+L	buway	78	V	
 L	dagta	2918	ADJ	
 L	adagta	130	V	
 L	dahon	2919	ADJ	
@@ -24013,7 +24013,7 @@ L	ait	3159	ADJ
 L	apait	14	V	
 L	apantayan	36	V	
 L	apantaya	2562	V	
-L	apapasok	81	V	
+L	apapasok	76	V	
 L	apapatunayan	2074	V	
 L	pigil	2877	V	
 L	apu	2575	V	
@@ -24167,17 +24167,17 @@ L	akalat	1584	V	*RARE
 L	asal	206	V	*RARE
 L	u	1588	V	*RARE
 L	ukuha	1586	V	*RARE
-L	abag	80	V	*RARE
-L	aban	80	V	*RARE
+L	abag	81	V	*RARE
+L	aban	81	V	*RARE
 L	laganap	1536	V	*RARE
-L	agda	80	V	*RARE
-L	ago	80	V	*RARE
-L	aktaw	80	V	*RARE
+L	agda	81	V	*RARE
+L	ago	81	V	*RARE
+L	aktaw	81	V	*RARE
 L	lalaban	270	V	*RARE
 L	lalabas	270	V	*RARE
-L	angoy	80	V	*RARE
-L	apastangan	80	V	*RARE
-L	ayas	80	V	*RARE
+L	angoy	81	V	*RARE
+L	apastangan	81	V	*RARE
+L	ayas	81	V	*RARE
 L	lik	1551	V	*RARE
 L	uhod	274	V	*RARE
 L	undag	274	V	*RARE
@@ -24415,9 +24415,9 @@ L	apapako	14	V	*RARE
 L	apapanatili	2076	V	*RARE
 L	apapanganib	14	V	*RARE
 L	apapansin	2047	V	*RARE
-L	apapatawad	56	V	*RARE
-L	apapawi	56	V	*RARE
-L	apapayapa	56	V	*RARE
+L	apapatawad	60	V	*RARE
+L	apapawi	60	V	*RARE
+L	apapayapa	60	V	*RARE
 L	apipi	2496	V	*RARE
 L	a	2701	V	*RARE
 L	asasama	2106	V	*RARE

@@ -25,7 +25,8 @@
 #  10. D-591    scratchpad/d591_apply.py                     (the colloquial register floors,
 #               chip-approved review list scratchpad/d591_review_list.md; 14 lifts + 11 adds,
 #               documented floors = the gate's COLLOQUIAL_FLOORS)
-#  11. verify   THIS SCRIPT (gates + invariants + sha256 record)
+#  11. D-696    gap_check.py + gap_fill.py en (common words that were missing; list: gap_words.tsv)
+#  12. verify   THIS SCRIPT (gates + invariants + sha256 record)
 #
 # The pre-D-422 base dictionary no longer exists, so stages 2-9 are not re-runnable from scratch
 # against the original sources; they ARE deterministic on their inputs (each script asserts its

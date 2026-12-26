@@ -703,6 +703,8 @@ lower-case row.
 
 **Q23 — vocabulary (weight 3).** Frequent words of a second corpus that are missing. Take only words a dictionary source confirms,
 otherwise names, foreign words and typos come in. New words change autocorrect: run the confusables check afterwards.
+`gap_check.py <code> <dumps folder>` lists what is missing and which source knows it, `gap_fill.py <code> select` chooses, `apply` adds. Read the list
+in between, and write what is wrong into `<code>/gap_decisions.tsv`.
 
 **Q24 — spelling and categories (weight 3).** Categories come from the sources, spelling from real sentences. Capitalised words
 that are no names are the typical error outside German ("Kitchen" from a title), nouns that are verbs first the German one.

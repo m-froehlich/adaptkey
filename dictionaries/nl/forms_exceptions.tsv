@@ -1,0 +1,13 @@
+# Words whose lemma link deliberately deviates from forms.tsv (word, lemma or nothing, reason).
+gelijker		keeps "gelijk" linked to "gelijken" (D-696)
+benieuwd		far more common than "benieuwen" (D-696)
+bevoegden		keeps "bevoegde" linked to "bevoegd" (D-696)
+fleurtje		keeps "fleur" linked to "fleuren" (D-696)
+bibbers		keeps "bibber" linked to "bibberen" (D-696)
+gegraaid		keeps "graaien" linked to "graai" (D-696)
+graaide		keeps "graaien" linked to "graai" (D-696)
+graaiende		keeps "graaien" linked to "graai" (D-696)
+graait		keeps "graaien" linked to "graai" (D-696)
+hoogbejaarden		keeps "hoogbejaarde" linked to "hoogbejaard" (D-696)
+tript		keeps "trippen" linked to "trip" (D-696)
+hooggeschoolden		keeps "hooggeschoolde" linked to "hooggeschoold" (D-696)

@@ -1,0 +1,12 @@
+# D-696: decisions made when reading the selection of gap_fill.py (word, "keep" or "drop", reason).
+ďaľší	drop	a slip for "ďalší"
+ďaľšia	drop	a slip for "ďalší"
+ďaľšiu	drop	a slip for "ďalší"
+ďaľšieho	drop	a slip for "ďalší"
+týžden	drop	a slip
+nejakí	drop	a slip
+doporučujem	drop	Czech
+prehlasujem	drop	Czech
+for	drop	English word
+live	drop	English word
+get	drop	English word

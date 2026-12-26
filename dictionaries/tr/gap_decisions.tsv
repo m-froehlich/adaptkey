@@ -1,0 +1,14 @@
+# D-696: decisions made when reading the selection of gap_fill.py (word, "keep" or "drop", reason).
+olsada	drop	a slip
+olmasada	drop	a slip
+hiçbirşeyi	drop	a slip
+hiçbirşeye	drop	a slip
+hiçbirşey	drop	a slip
+müsadenizle	drop	a slip
+dışarda	drop	a slip
+açıkcası	drop	a slip
+bırakta	drop	a slip
+domaltıp	drop	a coarse word
+jedi	drop	a name or foreign
+lang	drop	a name or foreign
+pasha	drop	a name or foreign

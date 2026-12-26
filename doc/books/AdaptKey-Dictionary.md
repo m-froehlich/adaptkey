@@ -172,3 +172,16 @@ user decided. Started on 2026-12-25 with the German rounds of D-688 (Dictionary 
   Norwegian lack words because their sources do. Uninflected words are no general problem.
 - **Lesson:** count missing words per letter of the alphabet. That is how the fault with "є" showed, which no other check had found.
 - **Open:** the user's approval. No dictionary but the German one was changed.
+
+### 2026-12-26 — Common words added in 24 languages (D-696)
+- **Decision of the user:** English and Ukrainian first, then the others, without further questions. So the lists were not approved word by word.
+- **Tool:** `gap_fill.py <code> select`, then `apply`. Numbers and measurements are in `doc/analysis/dictionary-gaps-languages.md`. Packs of version 75, English 9.
+- **Not changed:** Croatian, Bosnian, Serbian, Hungarian, Romanian, Indonesian and Malay.
+- **Rules that came out of mistakes:**
+  - "ł", "ø", "đ" and "ı" are letters of their own to Unicode. A search for forgotten accents has to name them, otherwise Polish "slowo" is taken for a word.
+  - A source can list a misspelling without marking it. A word that differs by an accent only from one 20 times as common is left out, in Spanish also
+    one that sounds the same ("huviera").
+  - wordfreq splits at the hyphen. Russian and Ukrainian words ending in "-о" that no source has are mostly the first half of a compound.
+  - A stem with several endings in the dictionary need not be a word: Swedish "kvinn".
+  - Search patterns for coarse words also hit harmless ones ("хлебушек"). Read the hits.
+- **Open:** see the analysis.

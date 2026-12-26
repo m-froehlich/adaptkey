@@ -1442,6 +1442,7 @@ flickor	1655	NOUN,OTHER	flicka
 saken	1654	NOUN,OTHER	sak
 undrar	1654	VERB	undra
 effekt	1653	NOUN,OTHER
+jäkla	1650	ADJECTIVE
 da	1649	NOUN,OTHER
 främsta	1648	ADJECTIVE
 vitt	1648	NOUN,ADJECTIVE	vid
@@ -2451,6 +2452,7 @@ linköpings	929	PROPER_NOUN
 jämförelse	929	NOUN,OTHER
 kvarteret	928	NOUN,OTHER	kvarter
 nyss	928	OTHER
+asså	928	OTHER
 musiken	927	NOUN,OTHER	musik
 färdig	927	ADJECTIVE
 tomt	927	NOUN,ADJECTIVE
@@ -3742,6 +3744,7 @@ stress	572	NOUN,OTHER
 nyhet	572	NOUN,OTHER
 cash	572	NOUN,OTHER
 cigg	572	NOUN,OTHER
+cola	572	NOUN,OTHER
 avgick	571	VERB	avgå
 liga	571	NOUN,OTHER
 sports-reference	571	OTHER
@@ -4080,6 +4083,7 @@ hd	522	NOUN,OTHER
 milano	522	PROPER_NOUN
 samarbetar	522	VERB	samarbeta
 gräva	522	VERB
+jättemycket	522	OTHER
 förhållanden	521	NOUN,OTHER	förhålla
 specifikt	521	ADJECTIVE	specifik
 sjunker	521	VERB	sjunka
@@ -5805,6 +5809,7 @@ peka	345	VERB
 tuffa	345	VERB
 invandringen	345	OTHER
 jävlar	345	OTHER
+jisses	345	OTHER
 landsbygden	344	NOUN,OTHER	landsbygd
 handbok	344	NOUN,OTHER
 uttagen	344	NOUN,OTHER	uttag
@@ -6714,6 +6719,8 @@ tu	287	OTHER
 hits	287	NOUN,OTHER	hit
 jäveln	287	NOUN,OTHER	jävel
 torsdags	287	NOUN,OTHER	torsdag
+förövrigt	287	OTHER
+jasså	287	OTHER
 nederländska	286	NOUN,ADJECTIVE
 aten	286	PROPER_NOUN
 föreställningar	286	OTHER
@@ -7452,6 +7459,7 @@ kontot	250	NOUN,OTHER	konto
 hyfsat	250	VERB,ADJECTIVE	hyfsa
 deg	250	NOUN,OTHER
 moské	250	NOUN,OTHER
+hörru	250	OTHER
 eklund	249	PROPER_NOUN
 toner	249	OTHER
 flykten	249	NOUN,OTHER	flykt
@@ -7844,6 +7852,7 @@ obehagligt	233	ADJECTIVE	obehaglig
 skitsamma	233	OTHER
 jävlarna	233	NOUN,OTHER	jävel
 käkat	233	VERB	käka
+imorrn	233	OTHER
 taiwan	232	PROPER_NOUN
 kolonier	232	NOUN,OTHER	koloni
 rosen	232	NOUN,OTHER	ros
@@ -8364,6 +8373,7 @@ biter	213	VERB	bita
 cigaretter	213	NOUN,OTHER	cigarett
 förbannade	213	VERB,ADJECTIVE	förbanna
 fixade	213	VERB,ADJECTIVE	fixa
+representation	213	NOUN,OTHER
 honan	212	NOUN,OTHER	hona
 illinois	212	PROPER_NOUN
 översatte	212	VERB	översätta
@@ -8893,6 +8903,7 @@ utesluta	198	VERB
 receptet	198	NOUN,OTHER	recept
 parfym	198	NOUN,OTHER
 moskéer	198	NOUN,OTHER	moské
+jepp	198	OTHER
 dykare	197	NOUN,OTHER
 lok	197	NOUN,OTHER
 industrin	197	NOUN,OTHER	industri
@@ -10239,6 +10250,7 @@ ovant	165	ADJECTIVE	ovan
 buffé	165	NOUN,OTHER
 snabbis	165	NOUN,OTHER
 fanskapet	165	NOUN,OTHER	fanskap
+massinvandringen	165	NOUN,OTHER	massinvandring
 ätten	164	NOUN,OTHER	ätt
 ljusdals	164	OTHER
 australiens	164	PROPER_NOUN
@@ -11375,6 +11387,8 @@ relations	144	NOUN,OTHER	relation
 drös	144	NOUN,OTHER
 jadu	144	OTHER
 mysko	144	ADJECTIVE,OTHER
+förfan	144	OTHER
+jätteroligt	144	ADJECTIVE
 vanns	143	VERB	vinna
 uppbyggnad	143	NOUN,OTHER
 bing	143	OTHER
@@ -12584,6 +12598,9 @@ pallar	125	OTHER	palla
 maila	125	OTHER
 mailen	125	NOUN,OTHER	mail
 tuttarna	125	NOUN,OTHER	tutt
+jättemånga	125	OTHER
+slogan	125	NOUN,OTHER
+varsågoda	125	OTHER
 osmanska	124	NOUN,ADJECTIVE
 kyrkoherden	124	OTHER
 utgivning	124	NOUN,OTHER
@@ -12809,6 +12826,7 @@ ateljé	122	NOUN,OTHER
 igentligen	122	OTHER
 coolare	122	ADJECTIVE	cool
 ostbågar	122	NOUN,OTHER	ostbåge
+observation	122	NOUN,OTHER
 eleonora	121	PROPER_NOUN
 världscupen	121	OTHER
 världsarv	121	OTHER
@@ -13481,7 +13499,7 @@ skita	114	VERB
 nästs	114	NOUN,VERB	näst
 hojta	114	VERB
 månne	114	OTHER
-jättesvårt	114	ADJECTIVE
+jättesvårt	114	ADJECTIVE	jättesvår
 framfördes	113	VERB	framföra
 petri	113	OTHER
 estniska	113	NOUN,ADJECTIVE
@@ -13655,6 +13673,7 @@ kalorier	112	OTHER
 ledsna	112	VERB,ADJECTIVE
 formats	112	NOUN,VERB	forma
 alternative	112	ADJECTIVE	alternativ
+litegrann	112	OTHER
 dramatiker	111	NOUN,OTHER
 bodens	111	OTHER
 sovjetunionens	111	OTHER
@@ -13926,6 +13945,7 @@ kåt	109	OTHER
 finale	109	ADJECTIVE	final
 blire	109	OTHER
 haffa	109	VERB
+jättegärna	109	OTHER
 östtyskland	108	PROPER_NOUN
 gro	108	VERB
 sträckning	108	NOUN,OTHER
@@ -14107,6 +14127,7 @@ kylskåpet	107	NOUN,OTHER	kylskåp
 gullig	107	OTHER
 grejerna	107	NOUN,OTHER	grej
 påminn	107	VERB	påminna
+installation	107	NOUN,OTHER
 malmöhus	106	OTHER
 ätt	106	NOUN,OTHER
 sydliga	106	OTHER
@@ -14935,6 +14956,7 @@ rock'n'roll	99	NOUN,OTHER
 stenkoll	99	NOUN,OTHER
 förkylningen	99	NOUN,OTHER	förkylning
 slanten	99	NOUN,OTHER	slant
+diplomat	99	NOUN,OTHER
 alumner	98	NOUN,OTHER	alumn
 bohus	98	OTHER
 hannover	98	OTHER
@@ -15150,6 +15172,7 @@ premier	97	NOUN,OTHER	premie
 sinnessjukt	97	ADJECTIVE	sinnessjuk
 åtminstonde	97	OTHER
 pillar	97	NOUN,VERB,OTHER	pilla
+liggandes	97	VERB
 magnitud	96	NOUN,OTHER
 påträffats	96	VERB	påträffa
 emery	96	OTHER
@@ -15385,6 +15408,8 @@ peppad	95	VERB,ADJECTIVE	peppa
 vikings	95	NOUN,OTHER	viking
 snorungar	95	NOUN,OTHER	snorunge
 tempen	95	NOUN,OTHER	temp
+jättegott	95	ADJECTIVE
+vintras	95	NOUN,OTHER
 syrsor	94	NOUN,OTHER	syrsa
 mart	94	OTHER
 zhang	94	OTHER
@@ -15834,6 +15859,7 @@ chokladbollar	91	NOUN,OTHER	chokladboll
 comics	91	NOUN,OTHER	comic
 helsike	91	NOUN,OTHER
 lirade	91	VERB	lira
+bilbränder	91	OTHER
 framträdde	90	VERB	framträda
 nordamerikanska	90	NOUN,ADJECTIVE
 fastställdes	90	VERB	fastställa
@@ -16095,6 +16121,7 @@ pratats	89	VERB	prata
 sjuklövern	89	NOUN,OTHER
 span	89	NOUN,OTHER	spa
 skådisar	89	NOUN,OTHER	skådis
+vänstermänniskor	89	NOUN,OTHER
 studioalbum	88	OTHER
 utökades	88	VERB	utöka
 stadsfullmäktige	88	OTHER
@@ -16615,6 +16642,7 @@ fjortisar	85	NOUN,OTHER	fjortis
 päronen	85	NOUN,OTHER	päron
 rumpor	85	NOUN,OTHER	rumpa
 städningen	85	NOUN,OTHER	städning
+huvudtaget	85	NOUN,ADJECTIVE
 avrinningsområde	84	OTHER
 tammerfors	84	PROPER_NOUN
 omtalas	84	OTHER	omtala
@@ -16898,6 +16926,8 @@ sprillans	83	OTHER
 vetja	83	OTHER
 pallade	83	VERB	palla
 puckon	83	NOUN,OTHER	pucko
+jättelänge	83	OTHER
+systemkollaps	83	NOUN,OTHER
 skärgårdshavet	82	OTHER
 nyland	82	PROPER_NOUN
 planerades	82	VERB	planera
@@ -17192,6 +17222,8 @@ kontentan	81	NOUN,OTHER
 mjukisbyxor	81	NOUN,OTHER
 tjafsar	81	VERB	tjafsa
 watts	81	NOUN,OTHER	watt
+busskort	81	NOUN,ADJECTIVE
+shoppar	81	VERB
 indelningar	80	OTHER
 uppslagsbok	80	NOUN,OTHER
 folkräkning	80	NOUN,OTHER
@@ -17520,6 +17552,7 @@ magstarkt	79	ADJECTIVE
 rubbet	79	NOUN,OTHER
 tjejs	79	NOUN,OTHER	tjej
 vovven	79	NOUN,OTHER	vovve
+segment	79	NOUN,OTHER
 jokkmokks	78	PROPER_NOUN
 födan	78	NOUN,OTHER	föda
 frederik	78	OTHER
@@ -17862,6 +17895,8 @@ traska	77	VERB
 förmiddags	77	NOUN,OTHER	förmiddag
 köttbullarna	77	NOUN,OTHER	köttbulle
 polar	77	VERB	pola
+föresten	77	NOUN,OTHER
+hörrni	77	OTHER
 hercegovina	76	OTHER
 merrill	76	OTHER
 utdöd	76	ADJECTIVE
@@ -18208,6 +18243,8 @@ lister	75	NOUN,OTHER	list
 förstärk	75	VERB	förstärka
 jänkarna	75	NOUN,OTHER	jänkare
 jävliga	75	ADJECTIVE	jävlig
+anmälningsbenägenheten	75	OTHER
+rabattkoder	75	NOUN,OTHER
 läte	74	NOUN,OTHER
 nederländsk	74	ADJECTIVE
 läroverk	74	NOUN,OTHER
@@ -18737,6 +18774,7 @@ fjortis	72	NOUN,OTHER
 fuffens	72	NOUN,OTHER
 zappa	72	VERB
 torskar	72	NOUN,VERB,OTHER	torsk
+chemtrails	72	NOUN,OTHER	chemtrail
 landskommun	71	NOUN,OTHER
 grafiker	71	OTHER
 sydkoreanska	71	NOUN,ADJECTIVE
@@ -19339,6 +19377,7 @@ ciggen	69	NOUN,OTHER	cigg
 dissar	69	NOUN,VERB,OTHER	dissa
 lurarna	69	NOUN,OTHER	lur
 tjejens	69	NOUN,OTHER	tjej
+jättekonstigt	69	ADJECTIVE
 fotnoter	68	NOUN,OTHER	fotnot
 ämbetsman	68	NOUN,OTHER
 guerrero	68	OTHER
@@ -19719,6 +19758,7 @@ burgaren	67	NOUN,OTHER	burgare
 måsten	67	NOUN,OTHER	måste
 snutar	67	NOUN,OTHER	snut
 störigt	67	ADJECTIVE	störig
+jättetrevligt	67	ADJECTIVE
 lövskog	66	NOUN,OTHER
 chiles	66	PROPER_NOUN
 andalusien	66	PROPER_NOUN
@@ -19904,6 +19944,7 @@ fuckade	66	VERB	fucka
 moppen	66	NOUN,OTHER	moppe
 snubbarna	66	NOUN,OTHER	snubbe
 säjer	66	VERB	säja
+processor	66	NOUN,OTHER
 iucn	65	OTHER
 riksdags	65	OTHER
 paraguay	65	PROPER_NOUN
@@ -20307,6 +20348,8 @@ vafalls	64	OTHER
 vettefan	64	OTHER
 bajsat	64	VERB	bajsa
 skitsnacket	64	NOUN,OTHER	skitsnack
+dejtingsajt	64	NOUN,OTHER
+verklighetsfrånvända	64	OTHER
 kantonen	63	NOUN,OTHER	kanton
 systematik	63	OTHER
 racerförare	63	OTHER
@@ -21004,6 +21047,7 @@ mumsigt	61	ADJECTIVE	mumsig
 orkidéer	61	NOUN,OTHER	orkidé
 sunkigt	61	ADJECTIVE	sunkig
 överstökat	61	ADJECTIVE	överstökad
+förrut	61	OTHER
 arrondissementet	60	NOUN,OTHER	arrondissement
 qu	60	OTHER
 bronsåldern	60	NOUN,OTHER	bronsålder
@@ -21280,11 +21324,12 @@ fikar	60	VERB	fika
 greja	60	VERB
 jajamen	60	OTHER
 fejkar	60	VERB	fejka
-frissan	60	NOUN,OTHER
+frissan	60	NOUN,OTHER	frissa
 morsans	60	NOUN,OTHER	morsa
-ovärt	60	ADJECTIVE
+ovärt	60	ADJECTIVE	ovärd
 pröjsar	60	VERB	pröjsa
 skitungar	60	NOUN,OTHER	skitunge
+jätteduktig	60	ADJECTIVE
 grevskapet	59	NOUN,OTHER	grevskap
 stjärnbilden	59	OTHER
 invigda	59	ADJECTIVE	inviga
@@ -21525,7 +21570,7 @@ slipp	59	VERB	slippa
 vrid	59	VERB	vrida
 frulle	59	NOUN,OTHER
 tjoho	59	OTHER
-bökigt	59	ADJECTIVE
+bökigt	59	ADJECTIVE	bökig
 kaféet	59	NOUN,OTHER	kafé
 minen	59	NOUN,OTHER	min
 nyllet	59	NOUN,OTHER	nylle
@@ -22060,6 +22105,7 @@ löning	57	NOUN,OTHER
 caféet	57	NOUN,OTHER	café
 kaféer	57	NOUN,OTHER	kafé
 pattar	57	NOUN,OTHER	patte
+vänsterfolk	57	NOUN,OTHER
 australisk	56	ADJECTIVE
 argentinska	56	NOUN,ADJECTIVE
 organist	56	NOUN,OTHER
@@ -22311,7 +22357,8 @@ tjejkompis	56	NOUN,OTHER
 tjomme	56	NOUN,OTHER
 fejjan	56	NOUN,OTHER
 impad	56	VERB	impa
-skämmigt	56	ADJECTIVE
+skämmigt	56	ADJECTIVE	skämmig
+soundtrack	56	NOUN,OTHER
 huvudort	55	NOUN,OTHER
 inloppet	55	NOUN,OTHER	inlopp
 benämnd	55	VERB,ADJECTIVE	benämna
@@ -22590,6 +22637,8 @@ måndagens	55	NOUN,OTHER	måndag
 pajar	55	VERB	paja
 pushar	55	VERB	pusha
 skjutsen	55	NOUN,OTHER
+allafall	55	NOUN,VERB
+nåns	55	OTHER
 operor	54	NOUN,OTHER	opera
 älvdalens	54	OTHER
 slagverk	54	OTHER
@@ -23801,6 +23850,8 @@ kuddarna	51	NOUN,OTHER	kudde
 muppar	51	NOUN,OTHER	mupp
 polares	51	NOUN,OTHER	polare
 smarrigt	51	ADJECTIVE	smarrig
+jättegod	51	OTHER
+skitjobb	51	NOUN,OTHER
 sluttar	50	VERB	slutta
 kräldjur	50	NOUN,OTHER
 countyt	50	OTHER
@@ -24155,6 +24206,9 @@ bene	50	NOUN,OTHER	ben
 brallorna	50	NOUN,OTHER
 foajén	50	NOUN,OTHER	foajé
 gamlingarna	50	NOUN,OTHER	gamling
+bakgrundsbild	50	NOUN,OTHER
+påhoppad	50	VERB
+skitsnygg	50	ADJECTIVE
 bras	49	OTHER
 kommunalförbundet	49	OTHER
 arvidsjaurs	49	OTHER
@@ -24478,6 +24532,9 @@ hojen	49	NOUN,OTHER	hoj
 pissade	49	VERB	pissa
 storkovan	49	NOUN,OTHER
 tjockisar	49	NOUN,OTHER	tjockis
+imorron	49	OTHER
+jättedåligt	49	ADJECTIVE	jättedålig
+tiggeriförbud	49	NOUN,OTHER
 skenbar	48	ADJECTIVE
 kyrkby	48	NOUN,OTHER
 paz	48	OTHER
@@ -24854,6 +24911,7 @@ busenkelt	48	ADJECTIVE
 måndagskvällen	48	NOUN,OTHER	måndagskväll
 söndagskvällen	48	NOUN,OTHER	söndagskväll
 traskar	48	VERB	traska
+skitdåligt	48	ADJECTIVE
 astronomen	47	NOUN,OTHER	astronom
 befordrades	47	VERB	befordra
 volleybollspelare	47	OTHER
@@ -25963,6 +26021,9 @@ proffsig	45	ADJECTIVE
 missminner	45	VERB
 parkeringsböter	45	NOUN,OTHER	parkeringsbot
 sockar	45	NOUN,OTHER	sock
+bortblåst	45	NOUN,VERB
+jättesöt	45	OTHER
+långpromenad	45	NOUN,OTHER
 bec	44	OTHER
 filmregissör	44	NOUN,OTHER
 riksrådet	44	OTHER
@@ -26332,6 +26393,10 @@ fjantar	44	NOUN,VERB,OTHER	fjant
 kommittéer	44	NOUN,OTHER	kommitté
 nässpray	44	NOUN,OTHER
 syrrans	44	NOUN,OTHER	syrra
+fanders	44	NOUN,OTHER
+flyktingboenden	44	NOUN,OTHER
+shoppat	44	VERB
+vettja	44	OTHER
 kräftdjur	43	NOUN,OTHER
 romanförfattare	43	NOUN,OTHER
 företog	43	VERB	företa
@@ -26738,6 +26803,9 @@ europé	43	NOUN,OTHER
 lyxa	43	VERB
 exet	43	NOUN,OTHER	ex
 grejade	43	VERB	greja
+brottsstatistik	43	NOUN,OTHER
+humanist	43	NOUN,OTHER
+hängandes	43	VERB
 bibliografi	42	NOUN,OTHER
 loire	42	OTHER
 eugenia	42	PROPER_NOUN
@@ -27191,6 +27259,15 @@ snackis	42	NOUN,OTHER
 casinot	42	NOUN,OTHER	casino
 foliehattar	42	NOUN,OTHER	foliehatt
 tandborsten	42	NOUN,OTHER	tandborste
+ansökningsdag	42	OTHER
+direktlänk	42	NOUN,OTHER
+favoritfärg	42	NOUN,OTHER
+fredagkväll	42	NOUN,OTHER
+jättelätt	42	ADJECTIVE
+jätteskönt	42	ADJECTIVE
+lessen	42	ADJECTIVE
+nobba	42	VERB
+skitjobbigt	42	ADJECTIVE
 strandlinjen	41	OTHER
 huvudorten	41	NOUN,OTHER	huvudort
 malar	41	OTHER
@@ -27664,6 +27741,16 @@ galningarna	41	NOUN,OTHER	galning
 logos	41	NOUN,OTHER
 sunkiga	41	ADJECTIVE	sunkig
 vinklingar	41	NOUN,OTHER	vinkling
+alliansregering	41	NOUN,OTHER
+anmälningsbenägenhet	41	OTHER
+förtiden	41	NOUN,OTHER	förtid
+hästlängder	41	NOUN,OTHER
+högskoleprov	41	NOUN,OTHER
+jätterolig	41	ADJECTIVE
+jättetrevlig	41	ADJECTIVE
+långhelg	41	NOUN,OTHER
+pseudonym	41	NOUN,OTHER
+värnskatten	41	OTHER
 bergig	40	ADJECTIVE
 veracruz	40	OTHER
 ombildades	40	VERB	ombilda
@@ -28158,13 +28245,16 @@ stammis	40	NOUN,OTHER
 avocado	40	NOUN,OTHER
 gylfen	40	NOUN,OTHER	gylf
 kondis	40	NOUN,OTHER
-krisar	40	VERB
+krisar	40	VERB	krisa
 kuggade	40	VERB	kugga
 messar	40	VERB	messa
 pajasar	40	NOUN,OTHER	pajas
 slappar	40	VERB	slappa
 svinkallt	40	ADJECTIVE
 sötnosar	40	NOUN,OTHER	sötnos
+helskotta	40	NOUN,OTHER
+jättejobbigt	40	ADJECTIVE
+speltips	40	NOUN,OTHER
 lac	39	OTHER
 koret	39	NOUN,OTHER	kor
 zeelands	39	OTHER
@@ -28637,6 +28727,8 @@ gulligaste	39	ADJECTIVE	gullig
 skådisen	39	NOUN,OTHER	skådis
 slutklämmen	39	NOUN,OTHER	slutkläm
 solglasögonen	39	NOUN,OTHER	solglasögon
+mailadress	39	NOUN,OTHER
+skräckexempel	39	NOUN,OTHER
 diskografi	38	OTHER
 samlingsalbum	38	NOUN,OTHER
 försågs	38	VERB	förse
@@ -29133,6 +29225,10 @@ nördigt	38	ADJECTIVE	nördig
 peppande	38	VERB	peppa
 pinkat	38	VERB	pinka
 pöjk	38	NOUN,OTHER
+alternativmedia	38	NOUN,OTHER
+förevigt	38	VERB,ADJECTIVE
+förräns	38	OTHER
+strejkrätten	38	NOUN,OTHER
 gräsmarker	37	OTHER
 savolax	37	OTHER
 ller	37	OTHER
@@ -29652,6 +29748,8 @@ kukhuvud	37	NOUN,OTHER
 regga	37	VERB
 rockärmen	37	NOUN,OTHER	rockärm
 upphandlare	37	NOUN,OTHER
+mattelärare	37	NOUN,OTHER
+tjejkväll	37	NOUN,OTHER
 kyrkobyggnader	36	OTHER
 blandskog	36	NOUN,OTHER
 socknens	36	OTHER
@@ -30262,6 +30360,8 @@ onsdagskvällen	36	NOUN,OTHER	onsdagskväll
 pissigt	36	ADJECTIVE
 sjukdagar	36	NOUN,OTHER	sjukdag
 triggade	36	VERB	trigga
+förtroendeingivande	36	OTHER
+shoppade	36	VERB
 nuevo	35	OTHER
 tillhörigheten	35	NOUN,OTHER	tillhörighet
 pastoratet	35	NOUN,OTHER	pastorat
@@ -30871,9 +30971,12 @@ storhandla	35	VERB
 torska	35	VERB
 brorsans	35	NOUN,OTHER	brorsa
 entréer	35	NOUN,OTHER	entré
-oproffsigt	35	ADJECTIVE
+oproffsigt	35	ADJECTIVE	oproffsig
 slantarna	35	NOUN,OTHER	slant
 slängar	35	NOUN,OTHER	släng
+jättegoda	35	ADJECTIVE
+konsekvensanalys	35	NOUN,OTHER
+svindyra	35	ADJECTIVE	svindyr
 chiapas	34	OTHER
 oaxaca	34	OTHER
 invaldes	34	OTHER
@@ -31501,11 +31604,19 @@ kompisens	34	NOUN,OTHER	kompis
 laptopen	34	NOUN,OTHER	laptop
 omständigt	34	ADJECTIVE	omständig
 pirrigt	34	ADJECTIVE	pirrig
-stödstrumpor	34	NOUN,OTHER
+stödstrumpor	34	NOUN,OTHER	stödstrumpa
 svennebanan	34	NOUN,OTHER
 turnéer	34	NOUN,OTHER	turné
 våldtäktsmännen	34	NOUN,OTHER	våldtäktsman
 årings	34	NOUN,OTHER	åring
+arbetsintervju	34	NOUN,OTHER
+fattigpensionärer	34	NOUN,OTHER
+grundproblemet	34	NOUN,OTHER
+magnetröntgen	34	NOUN,OTHER
+mejade	34	VERB	meja
+migrationsfrågan	34	NOUN,OTHER
+rasistkortet	34	NOUN,OTHER
+ståendes	34	VERB
 småort	33	OTHER
 juris	33	OTHER
 flygflottilj	33	NOUN,OTHER
@@ -32153,6 +32264,10 @@ prylen	33	NOUN,OTHER	pryl
 swishar	33	VERB	swisha
 tallrikarna	33	NOUN,OTHER	tallrik
 tuffast	33	ADJECTIVE	tuff
+sjysst	33	ADJECTIVE
+skitsvårt	33	ADJECTIVE
+springandes	33	VERB
+ögonskugga	33	NOUN,VERB
 medaljörer	32	NOUN,OTHER	medaljör
 prout	32	OTHER
 tyskspråkiga	32	ADJECTIVE	tyskspråkig
@@ -32803,6 +32918,8 @@ arméerna	32	NOUN,OTHER	armé
 knarkat	32	VERB	knarka
 löpsedlarna	32	NOUN,OTHER	löpsedel
 praktikanten	32	NOUN,OTHER	praktikant
+förlåtet	32	VERB
+skittråkigt	32	ADJECTIVE
 fiskart	31	NOUN,OTHER
 guldmedaljörer	31	NOUN,OTHER	guldmedaljör
 runinskrifter	31	OTHER
@@ -33523,13 +33640,22 @@ jävligaste	31	ADJECTIVE	jävlig
 loggor	31	NOUN,OTHER	logga
 maffiga	31	ADJECTIVE	maffig
 maxat	31	VERB	maxa
-minstingen	31	NOUN,OTHER
+minstingen	31	NOUN,OTHER	minsting
 pillade	31	VERB	pilla
 puckat	31	ADJECTIVE	puckad
 skygglappar	31	NOUN,OTHER	skygglapp
 smaskigt	31	ADJECTIVE	smaskig
 tajmingen	31	NOUN,OTHER	tajming
 vasken	31	NOUN,OTHER	vask
+brottsstatistiken	31	NOUN,OTHER
+dagisbarn	31	NOUN,OTHER
+dubbelsäng	31	NOUN,OTHER
+jädrar	31	OTHER
+jättesnygg	31	ADJECTIVE
+kvällskvisten	31	NOUN,OTHER
+landsproblem	31	NOUN,OTHER
+lördagkväll	31	NOUN,OTHER
+skitdålig	31	ADJECTIVE
 växtart	30	NOUN,OTHER
 reproducerande	30	VERB	reproducera
 domsaga	30	NOUN,OTHER
@@ -34339,6 +34465,14 @@ krypskytten	30	NOUN,OTHER	krypskytt
 kväljningar	30	NOUN,OTHER	kväljning
 pattarna	30	NOUN,OTHER	patte
 ploppar	30	VERB	ploppa
+hurså	30	OTHER
+jätteintressant	30	ADJECTIVE
+jättemysigt	30	ADJECTIVE
+kosher	30	ADJECTIVE
+lassar	30	VERB	lassa
+livskvalité	30	NOUN,OTHER
+stormsteg	30	NOUN,VERB
+uthängd	30	VERB
 yyyy	29	OTHER
 provincia	29	OTHER
 tingslag	29	OTHER
@@ -35135,6 +35269,13 @@ timmas	29	NOUN,OTHER	timma
 torskade	29	VERB	torska
 veklingar	29	NOUN,OTHER	vekling
 ölburkar	29	NOUN,OTHER	ölburk
+doftljus	29	NOUN,ADJECTIVE
+företagsklimatet	29	NOUN,OTHER
+förrförra	29	ADJECTIVE
+ingångslöner	29	NOUN,OTHER
+julas	29	NOUN,OTHER
+lönesättning	29	NOUN,OTHER
+tolkningsfråga	29	NOUN,VERB
 fjärilsart	28	OTHER
 ärtväxter	28	OTHER
 musikalbum	28	OTHER
@@ -35950,6 +36091,13 @@ proffsiga	28	ADJECTIVE	proffsig
 skannar	28	VERB	skanna
 skippat	28	VERB	skippa
 snyggingen	28	NOUN,OTHER	snygging
+hundvakt	28	NOUN,OTHER
+jättesnäll	28	ADJECTIVE
+jättetrött	28	ADJECTIVE
+matteprov	28	NOUN,OTHER
+morgonkvisten	28	NOUN,OTHER
+rättsystem	28	NOUN,OTHER
+våldsvänstern	28	NOUN,OTHER
 avrinningsområden	27	OTHER
 musikgrupper	27	NOUN,OTHER	musikgrupp
 kyrkobyggnad	27	OTHER
@@ -36799,6 +36947,12 @@ skitnödiga	27	ADJECTIVE	skitnödig
 skymten	27	NOUN,OTHER
 smaskiga	27	ADJECTIVE	smaskig
 sötnosen	27	NOUN,OTHER	sötnos
+favoritprogram	27	NOUN,OTHER
+patientsäkerheten	27	NOUN,OTHER
+straffrabatt	27	NOUN,OTHER
+superfint	27	NOUN,ADJECTIVE
+trisslott	27	NOUN,OTHER
+överlyckliga	27	ADJECTIVE	överlycklig
 hidalgo	26	OTHER
 licentiat	26	NOUN,OTHER
 vindelns	26	OTHER
@@ -37731,9 +37885,9 @@ ungdommar	26	NOUN,OTHER
 milfs	26	NOUN,OTHER	milf
 fajten	26	NOUN,OTHER	fajt
 flashiga	26	ADJECTIVE	flashig
-hiskeligt	26	ADJECTIVE
+hiskeligt	26	ADJECTIVE	hiskelig
 inlämningar	26	NOUN,OTHER	inlämning
-körigt	26	ADJECTIVE
+körigt	26	ADJECTIVE	körig
 likande	26	VERB	lika
 luftkonditioneringen	26	NOUN,OTHER	luftkonditionering
 mapparna	26	NOUN,OTHER	mapp
@@ -37744,6 +37898,16 @@ synkade	26	VERB	synka
 särskriver	26	VERB	särskriva
 tjockisen	26	NOUN,OTHER	tjockis
 trofén	26	NOUN,OTHER	trofé
+bästaste	26	ADJECTIVE
+jättenöjd	26	VERB,ADJECTIVE
+klassförakt	26	NOUN,OTHER
+klimatsmarta	26	ADJECTIVE
+långpass	26	NOUN,OTHER
+mejladress	26	NOUN,OTHER
+supernöjd	26	VERB,ADJECTIVE
+svartjobb	26	NOUN,OTHER
+vänstermedia	26	NOUN,OTHER
+världsbäst	26	ADJECTIVE
 rödlistan	25	OTHER
 caf	25	OTHER
 häradshövding	25	NOUN,OTHER
@@ -38649,6 +38813,10 @@ köksbänken	25	NOUN,OTHER	köksbänk
 plåtade	25	VERB	plåta
 varningens	25	NOUN,OTHER	varning
 vädergudarna	25	NOUN,OTHER
+betygssystemet	25	NOUN,OTHER
+jätteledsen	25	ADJECTIVE
+jättespännande	25	VERB,ADJECTIVE
+toppjobb	25	NOUN,OTHER
 vattenytor	24	NOUN,OTHER	vattenyta
 spindeldjur	24	NOUN,OTHER
 kärlväxter	24	NOUN,OTHER	kärlväxt
@@ -39737,7 +39905,7 @@ gängvåldet	24	NOUN,OTHER	gängvåld
 horungar	24	NOUN,OTHER	horunge
 hymlar	24	VERB	hymla
 incheckningen	24	NOUN,OTHER	incheckning
-jättesnabbt	24	ADJECTIVE
+jättesnabbt	24	ADJECTIVE	jättesnabb
 loppisar	24	NOUN,OTHER	loppis
 maxad	24	VERB	maxa
 omväxlings	24	NOUN,OTHER	omväxling
@@ -39747,6 +39915,11 @@ tramsar	24	VERB	tramsa
 troféer	24	NOUN,OTHER	trofé
 trucken	24	NOUN,OTHER	truck
 tönten	24	NOUN,OTHER	tönt
+anhöriginvandrare	24	NOUN,OTHER
+fullbokat	24	ADJECTIVE	fullbokad
+mammaledig	24	ADJECTIVE
+supertrevlig	24	ADJECTIVE
+underbetalda	24	ADJECTIVE
 andr	23	OTHER
 cerro	23	OTHER
 skulptörer	23	NOUN,OTHER	skulptör
@@ -40665,7 +40838,7 @@ testad	23	VERB	testa
 darla	23	OTHER
 mopeden	23	NOUN,OTHER	moped
 sanningsenligt	23	ADJECTIVE	sanningsenlig
-gafflar	23	OTHER
+gafflar	23	OTHER	gaffla
 årsinkomst	23	NOUN,OTHER
 solarium	23	NOUN,OTHER
 fastighetsskatten	23	NOUN,OTHER	fastighetsskatt
@@ -40874,6 +41047,18 @@ puckot	23	NOUN,OTHER	pucko
 russinen	23	NOUN,OTHER	russin
 spöat	23	VERB	spöa
 vinklingen	23	NOUN,OTHER	vinkling
+beslutsångest	23	NOUN,OTHER
+bloggpost	23	NOUN,OTHER
+havremjölk	23	NOUN,OTHER
+hotellfrukost	23	NOUN,OTHER
+hundskit	23	NOUN,VERB
+jobbintervju	23	NOUN,OTHER
+jobbsökande	23	NOUN,VERB,ADJECTIVE
+kunskapskraven	23	NOUN,OTHER
+skitroligt	23	ADJECTIVE
+städfirma	23	NOUN,OTHER
+superglad	23	ADJECTIVE
+svindyrt	23	ADJECTIVE	svindyr
 robotskapade	22	OTHER
 insee	22	OTHER
 underarten	22	OTHER
@@ -42133,12 +42318,26 @@ korvstroganoff	22	NOUN,OTHER
 medtag	22	VERB
 mjukisar	22	NOUN,OTHER	mjukis
 negerbollar	22	NOUN,OTHER	negerboll
-nobbar	22	VERB
+nobbar	22	VERB	nobba
 norsken	22	NOUN,OTHER	norsk
 ostkrokar	22	NOUN,OTHER
 pengen	22	NOUN,OTHER	peng
 sjukfrånvaron	22	NOUN,OTHER	sjukfrånvaro
 tatueringarna	22	NOUN,OTHER	tatuering
+djurägare	22	NOUN,OTHER
+faktan	22	NOUN,OTHER
+flyttstädning	22	NOUN,OTHER
+fosterställning	22	NOUN,OTHER
+försörjningskrav	22	NOUN,OTHER
+garantipension	22	NOUN,OTHER
+globalister	22	NOUN,OTHER
+inflyttningsfest	22	NOUN,OTHER
+jätteduktiga	22	ADJECTIVE
+predator	22	NOUN,OTHER
+rättssamhälle	22	NOUN,OTHER
+småungar	22	NOUN,OTHER
+sportdryck	22	NOUN,OTHER
+överfallsvåldtäkter	22	NOUN,OTHER
 avvattnas	21	OTHER
 basgitarr	21	OTHER
 representanthus	21	NOUN,OTHER
@@ -43419,11 +43618,24 @@ knäppgökar	21	NOUN,OTHER	knäppgök
 loppisen	21	NOUN,OTHER	loppis
 maxade	21	VERB	maxa
 pissiga	21	ADJECTIVE
-pjåkigt	21	ADJECTIVE
+pjåkigt	21	ADJECTIVE	pjåkig
 sjyst	21	ADJECTIVE
 skygglapparna	21	NOUN,OTHER	skygglapp
 tygpåsar	21	NOUN,OTHER	tygpåse
 återvinningscentralen	21	NOUN,OTHER	återvinningscentral
+allianspartier	21	NOUN,OTHER
+biståndshandläggare	21	NOUN,OTHER
+gifflar	21	NOUN,OTHER	giffel
+gråtandes	21	VERB
+konsekvenstänk	21	VERB
+kvinnohatande	21	NOUN,OTHER
+mobilskal	21	NOUN,OTHER
+sinnesjukt	21	ADJECTIVE
+skrikandes	21	VERB
+småbarnsförälder	21	NOUN,OTHER
+superenkelt	21	ADJECTIVE
+varannat	21	OTHER
+vinterskor	21	NOUN,VERB
 delavrinningsområde	20	OTHER
 gråsuggor	20	NOUN,OTHER	gråsugga
 tättingar	20	OTHER
@@ -44852,16 +45064,26 @@ foppatofflor	20	NOUN,OTHER
 godbitarna	20	NOUN,OTHER	godbit
 hundringen	20	NOUN,OTHER	hundring
 lillbrorsan	20	NOUN,OTHER
-lillebrorsan	20	NOUN,OTHER
+lillebrorsan	20	NOUN,OTHER	lillebrorsa
 maxar	20	NOUN,VERB,OTHER	max
 ngra	20	OTHER
-nyanställningar	20	NOUN,OTHER
+nyanställningar	20	NOUN,OTHER	nyanställning
 småttingar	20	NOUN,OTHER	småtting
 stålarna	20	NOUN,OTHER	stålar
 synkar	20	VERB	synka
 tweetar	20	NOUN,OTHER	tweet
 vadderat	20	VERB
 värkarna	20	NOUN,OTHER	värk
+debattklimat	20	NOUN,OTHER
+glasklar	20	ADJECTIVE
+halvliter	20	NOUN,OTHER
+invandringsfrågan	20	NOUN,OTHER
+jättefort	20	NOUN,OTHER
+jättekonstig	20	ADJECTIVE
+jätterädd	20	ADJECTIVE
+jättetråkigt	20	ADJECTIVE
+storpack	20	NOUN,OTHER
+ångar	20	VERB
 nattflyn	19	OTHER
 avvattnar	19	OTHER
 filmografi	19	NOUN,OTHER
@@ -46187,7 +46409,7 @@ kaffebryggare	19	NOUN,OTHER
 invandringskritiska	19	OTHER
 regnbågar	19	OTHER
 förhud	19	NOUN,OTHER
-nobbade	19	OTHER
+nobbade	19	OTHER	nobba
 pannbenet	19	NOUN,OTHER	pannben
 sundare	19	ADJECTIVE	sund
 dödsskjutningar	19	OTHER
@@ -46362,7 +46584,7 @@ schas	19	OTHER
 seminarie	19	NOUN,OTHER
 skithål	19	NOUN,OTHER
 assistansersättningen	19	NOUN,OTHER	assistansersättning
-bögigt	19	ADJECTIVE
+bögigt	19	ADJECTIVE	bögig
 chipspåsar	19	NOUN,OTHER	chipspåse
 coolast	19	ADJECTIVE	cool
 filmningar	19	NOUN,OTHER	filmning
@@ -46383,12 +46605,33 @@ sjukskrivningen	19	NOUN,OTHER	sjukskrivning
 skattehöjningen	19	NOUN,OTHER	skattehöjning
 snackades	19	VERB	snacka
 strutar	19	NOUN,OTHER	strut
-styrkekramar	19	NOUN,OTHER
+styrkekramar	19	NOUN,OTHER	styrkekram
 succéer	19	NOUN,OTHER	succé
-taffligt	19	ADJECTIVE
+taffligt	19	ADJECTIVE	tafflig
 tentorna	19	NOUN,OTHER	tenta
 vinken	19	NOUN,OTHER	vink
-överjävligt	19	ADJECTIVE
+överjävligt	19	ADJECTIVE	överjävlig
+aftonhoran	19	NOUN,OTHER
+blockpolitik	19	NOUN,OTHER
+chokladtårta	19	NOUN,VERB
+dragandes	19	VERB
+flyktingboende	19	NOUN,VERB,ADJECTIVE
+historielektion	19	NOUN,OTHER
+inlämningsuppgifter	19	NOUN,OTHER
+jätteproblem	19	NOUN,OTHER
+lägstanivå	19	NOUN,OTHER
+nättroll	19	NOUN,OTHER
+olästa	19	ADJECTIVE	oläst
+onlinepizza	19	NOUN,OTHER
+prioriteringarna	19	NOUN,OTHER
+skitland	19	NOUN,OTHER
+skoltrött	19	ADJECTIVE
+sovandes	19	VERB
+specialkost	19	NOUN,OTHER
+supergott	19	ADJECTIVE
+trisslotter	19	NOUN,OTHER
+vapenägare	19	NOUN,OTHER
+våldtäckt	19	VERB
 prefektur	18	OTHER
 blomflugor	18	NOUN,OTHER	blomfluga
 rez	18	OTHER
@@ -47988,6 +48231,23 @@ sjuklöverns	18	NOUN,OTHER	sjuklövern
 softar	18	VERB	softa
 solstolen	18	NOUN,OTHER	solstol
 svartskallar	18	NOUN,OTHER	svartskalle
+borgliga	18	NOUN,OTHER
+fönsterputs	18	NOUN,OTHER
+helhetsbilden	18	NOUN,OTHER
+hytte	18	VERB	hytta
+identitetspolitiska	18	ADJECTIVE
+klassfråga	18	NOUN,VERB
+kvinnosynen	18	NOUN,OTHER
+kvällsfika	18	NOUN,VERB
+miljömedvetna	18	ADJECTIVE
+närodlat	18	ADJECTIVE	närodlad
+ompysslad	18	VERB
+profilbilder	18	NOUN,OTHER
+stortrivs	18	VERB
+superlätt	18	ADJECTIVE
+vibration	18	NOUN,OTHER
+vitlöksbröd	18	NOUN,OTHER
+vägda	18	ADJECTIVE
 sporsäcksvampar	17	OTHER
 provinshuvudstaden	17	NOUN,OTHER	provinshuvudstad
 nordstjärneorden	17	OTHER
@@ -49881,7 +50141,7 @@ agnarna	17	NOUN,OTHER	agn
 ateljéer	17	NOUN,OTHER	ateljé
 barnleken	17	NOUN,OTHER	barnlek
 borstarna	17	NOUN,OTHER	borste
-chaffisen	17	NOUN,OTHER
+chaffisen	17	NOUN,OTHER	chaffis
 engångsgrillar	17	NOUN,OTHER	engångsgrill
 frallor	17	NOUN,OTHER	fralla
 hajade	17	VERB	haja
@@ -49889,12 +50149,36 @@ joinar	17	VERB	joina
 liraren	17	NOUN,OTHER	lirare
 magrutor	17	NOUN,OTHER
 miljoners	17	OTHER	miljon
-porriga	17	ADJECTIVE
+porriga	17	ADJECTIVE	porrig
 skådisarna	17	NOUN,OTHER	skådis
 svanken	17	NOUN,OTHER	svank
 tugget	17	NOUN,OTHER	tugg
 vårbudgeten	17	NOUN,OTHER	vårbudget
 ösregnar	17	VERB
+blockgränsen	17	NOUN,OTHER
+bostadsinbrott	17	NOUN,OTHER
+fullpris	17	NOUN,OTHER
+jättesmart	17	ADJECTIVE
+klagas	17	VERB	klaga
+kulturmarxister	17	NOUN,OTHER
+lönecheck	17	NOUN,OTHER
+manshatande	17	NOUN,OTHER
+nostalgitripp	17	NOUN,OTHER
+papprena	17	VERB,ADJECTIVE
+personalrummet	17	NOUN,OTHER
+populismen	17	NOUN,OTHER
+rattfull	17	ADJECTIVE
+skattekrona	17	NOUN,OTHER
+skolresultaten	17	NOUN,OTHER
+sänggavel	17	NOUN,OTHER
+tomatsoppa	17	NOUN,OTHER
+underhållsstöd	17	NOUN,VERB
+undertiden	17	NOUN,OTHER
+varligt	17	ADJECTIVE,OTHER
+vemsomhelst	17	OTHER
+vilseledda	17	ADJECTIVE
+vinstuttag	17	NOUN,OTHER
+våldtäktsfall	17	NOUN,VERB
 jawa	16	OTHER
 obefolkad	16	ADJECTIVE
 förbundslandet	16	OTHER
@@ -51794,7 +52078,7 @@ asgarva	16	VERB
 dödsknark	16	NOUN,OTHER
 finlir	16	NOUN,OTHER
 grundidé	16	NOUN,OTHER
-hutlöst	16	ADJECTIVE,OTHER
+hutlöst	16	ADJECTIVE,OTHER	hutlös
 kirra	16	VERB
 påtänd	16	ADJECTIVE
 smutta	16	VERB,ADJECTIVE
@@ -51805,7 +52089,7 @@ brottsregistret	16	NOUN,OTHER	brottsregister
 chokladbitar	16	NOUN,OTHER	chokladbit
 haffad	16	VERB	haffa
 kutade	16	VERB	kuta
-lillsyrran	16	NOUN,OTHER
+lillsyrran	16	NOUN,OTHER	lillsyrra
 ljusglimtar	16	NOUN,OTHER	ljusglimt
 meckigt	16	ADJECTIVE
 mesen	16	NOUN,OTHER	mes
@@ -51816,6 +52100,24 @@ rassar	16	NOUN,OTHER	rasse
 särskrivningen	16	NOUN,OTHER	särskrivning
 tusenlappen	16	NOUN,OTHER	tusenlapp
 ungjävlarna	16	NOUN,OTHER	ungjävel
+avsugen	16	VERB
+behållt	16	VERB	behålla
+jättenära	16	VERB,ADJECTIVE
+jättesugen	16	VERB
+månadsbrev	16	NOUN,OTHER
+polisradion	16	NOUN,OTHER
+pressbild	16	NOUN,OTHER
+problemformulering	16	NOUN,OTHER
+röstmeddelande	16	NOUN,VERB
+samhällskunskapen	16	NOUN,OTHER
+skidresa	16	NOUN,VERB
+skitförbannad	16	VERB,ADJECTIVE
+skitsnyggt	16	ADJECTIVE
+skärmskydd	16	NOUN,VERB
+spelkväll	16	NOUN,OTHER
+storvinsten	16	NOUN,OTHER
+superfina	16	ADJECTIVE
+söndagsmiddag	16	NOUN,OTHER
 silvermedaljörer	15	NOUN,OTHER	silvermedaljör
 riksdelen	15	OTHER
 australis	15	OTHER
@@ -52892,7 +53194,7 @@ trut	15	NOUN,OTHER
 åskådaren	15	NOUN,OTHER	åskådare
 ingift	15	ADJECTIVE
 quinto	15	OTHER
-kramgoa	15	OTHER
+kramgoa	15	OTHER	kramgo
 försumbar	15	ADJECTIVE
 sturkö	15	OTHER
 hushållning	15	NOUN,OTHER
@@ -54149,7 +54451,7 @@ bangade	15	VERB	banga
 bebisarna	15	NOUN,OTHER	bebis
 biffiga	15	ADJECTIVE	biffig
 böveln	15	NOUN,OTHER
-fransoserna	15	NOUN,OTHER
+fransoserna	15	NOUN,OTHER	fransos
 frysboxen	15	NOUN,OTHER	frysbox
 fuckad	15	VERB	fucka
 godispåsar	15	NOUN,OTHER	godispåse
@@ -54167,6 +54469,42 @@ sviniga	15	ADJECTIVE	svinig
 trendar	15	VERB
 uteserveringarna	15	NOUN,OTHER	uteservering
 älsklingens	15	NOUN,OTHER	älskling
+alliansparti	15	NOUN,OTHER
+bakbundna	15	ADJECTIVE
+bloggdesign	15	NOUN,OTHER
+braskamin	15	NOUN,OTHER
+bredbandet	15	NOUN,OTHER
+deltidsjobb	15	NOUN,OTHER
+deportation	15	NOUN,OTHER
+extratjänster	15	NOUN,OTHER
+friatider	15	NOUN,OTHER
+fräschar	15	VERB
+handlingsförlamad	15	VERB,ADJECTIVE
+hejvilt	15	OTHER
+hämd	15	VERB	hämma
+invandringskritik	15	NOUN,OTHER
+jogg	15	VERB	jogga
+jättehögt	15	ADJECTIVE
+jättevarmt	15	ADJECTIVE
+konflikträdd	15	ADJECTIVE
+lunchrummet	15	NOUN,OTHER
+lördagsmorgon	15	NOUN,OTHER
+minusränta	15	NOUN,OTHER
+mobilcasino	15	NOUN,OTHER
+orderingång	15	NOUN,OTHER
+platsannonser	15	NOUN,OTHER
+profilkläder	15	NOUN,VERB
+registreringsbevis	15	NOUN,OTHER
+röstkortet	15	NOUN,OTHER
+skrill	15	VERB
+skyddsskäl	15	NOUN,OTHER
+smygreklam	15	NOUN,OTHER
+sommarkläder	15	NOUN,VERB
+stryktipset	15	NOUN,OTHER
+teoriprov	15	NOUN,OTHER
+trollkonto	15	NOUN,OTHER
+ätare	15	NOUN,OTHER
+överraskningsfest	15	NOUN,OTHER
 steklar	14	NOUN,OTHER	stekel
 sankmarker	14	NOUN,OTHER	sankmark
 naturskyddsområden	14	OTHER
@@ -56682,6 +57020,24 @@ traskat	14	VERB	traska
 urvattna	14	VERB
 utdelningarna	14	NOUN,OTHER	utdelning
 vägspärrarna	14	NOUN,OTHER	vägspärr
+blockat	14	VERB
+bussbiljett	14	NOUN,OTHER
+favoritplats	14	NOUN,OTHER
+lärarbrist	14	NOUN,VERB
+lärarlönerna	14	NOUN,OTHER
+matteprovet	14	NOUN,OTHER
+ofan	14	OTHER
+plåtburk	14	NOUN,OTHER
+provsvar	14	NOUN,OTHER
+rutinkontroll	14	NOUN,OTHER
+salladsblad	14	NOUN,OTHER
+självvalt	14	VERB,ADJECTIVE
+skolpengen	14	NOUN,OTHER
+språktest	14	NOUN,OTHER
+storvinst	14	NOUN,OTHER
+söndagkväll	14	NOUN,OTHER
+ålderstester	14	NOUN,OTHER
+överskottsmålet	14	NOUN,OTHER
 barat	13	OTHER
 sportklubbar	13	OTHER
 nusa	13	OTHER
@@ -57648,7 +58004,7 @@ cfr	13	OTHER
 namnunderskrifter	13	NOUN,OTHER	namnunderskrift
 antikrist	13	NOUN,OTHER
 hollande	13	OTHER
-klaffar	13	OTHER
+klaffar	13	OTHER	klaffa
 borgarklassen	13	OTHER
 midsommardagen	13	OTHER
 westport	13	OTHER
@@ -59510,7 +59866,7 @@ hojar	13	NOUN,OTHER	hoj
 hyrbilen	13	NOUN,OTHER	hyrbil
 hörselkåpor	13	NOUN,OTHER
 inlämningen	13	NOUN,OTHER	inlämning
-juckar	13	VERB
+juckar	13	VERB	jucka
 kassarna	13	NOUN,OTHER	kasse
 klapparna	13	NOUN,OTHER	klapp
 knockat	13	VERB	knocka
@@ -59525,7 +59881,7 @@ parkerings	13	NOUN,OTHER	parkering
 peakade	13	VERB
 plastpåsen	13	NOUN,OTHER	plastpåse
 plåtat	13	VERB	plåta
-porrigt	13	ADJECTIVE
+porrigt	13	ADJECTIVE	porrig
 pusselbitarna	13	NOUN,OTHER	pusselbit
 pyttelilla	13	ADJECTIVE	pytteliten
 rökat	13	NOUN,OTHER	röka
@@ -59539,7 +59895,49 @@ tolvåringar	13	NOUN,OTHER	tolvåring
 tonårskillar	13	NOUN,OTHER	tonårskille
 tutten	13	NOUN,OTHER	tutt
 utekvällar	13	NOUN,OTHER	utekväll
-överbetalda	13	ADJECTIVE
+överbetalda	13	ADJECTIVE	överbetald
+badrumsgolvet	13	NOUN,OTHER
+campingar	13	NOUN,OTHER
+chefsjobb	13	NOUN,OTHER
+faktaresistens	13	NOUN,OTHER
+fotbollsfans	13	NOUN,OTHER
+fotbollspelare	13	NOUN,OTHER
+gästinlägg	13	NOUN,OTHER
+halvmara	13	NOUN,OTHER
+hockeymatch	13	NOUN,OTHER
+hårdträning	13	NOUN,OTHER
+informationsmöte	13	NOUN,OTHER
+inlämningsuppgift	13	NOUN,OTHER
+jobbmöjligheter	13	NOUN,OTHER
+kafferast	13	NOUN,OTHER
+kontorsjobb	13	NOUN,OTHER
+kvinnodominerade	13	VERB,ADJECTIVE
+långklänning	13	NOUN,OTHER
+lönesamtal	13	NOUN,OTHER
+mammaledighet	13	NOUN,OTHER
+misshandelsfall	13	NOUN,VERB
+nyhetstorka	13	NOUN,VERB
+ordvitsen	13	NOUN,OTHER	ordvits
+polisnärvaro	13	NOUN,OTHER
+riskettan	13	NOUN,OTHER
+rubriksättning	13	NOUN,OTHER
+röstfiske	13	NOUN,OTHER
+semesterersättning	13	NOUN,OTHER
+shoppingrunda	13	NOUN,VERB,ADJECTIVE
+skitfull	13	ADJECTIVE
+skitsnygga	13	VERB,ADJECTIVE
+skolarbeten	13	NOUN,OTHER
+skottläge	13	NOUN,OTHER
+socialkontor	13	NOUN,OTHER
+språkkrav	13	NOUN,OTHER
+straffrabatten	13	NOUN,OTHER
+straffskatt	13	NOUN,OTHER
+styrdokumenten	13	NOUN,OTHER
+vardagsrasism	13	NOUN,OTHER
+viftas	13	VERB
+vänsterskalan	13	NOUN,OTHER
+värdegrundsarbete	13	NOUN,OTHER
+överfallsvåldtäkt	13	NOUN,OTHER
 långhorningar	12	OTHER
 naturvårdsunionen	12	OTHER
 delstatshuvudstaden	12	OTHER
@@ -62540,7 +62938,7 @@ hundvalpar	12	NOUN,OTHER	hundvalp
 högafflar	12	NOUN,OTHER	högaffel
 inkasserare	12	NOUN,OTHER
 julstämningen	12	NOUN,OTHER	julstämning
-kalufsen	12	NOUN,OTHER
+kalufsen	12	NOUN,OTHER	kalufs
 kanelbullens	12	NOUN,OTHER	kanelbulle
 knaperstekt	12	VERB
 kopparna	12	NOUN,OTHER	kopp
@@ -62558,6 +62956,46 @@ symptomatiskt	12	ADJECTIVE
 sötisar	12	NOUN,OTHER	sötis
 transor	12	NOUN,OTHER	transa
 tvättkorgen	12	NOUN,OTHER	tvättkorg
+arbetserfarenhet	12	NOUN,OTHER
+avtalsrörelsen	12	NOUN,OTHER
+bombgruppen	12	NOUN,OTHER
+drömresa	12	NOUN,VERB
+flytthjälp	12	NOUN,VERB
+framrutan	12	NOUN,OTHER
+frukostseminarium	12	NOUN,OTHER
+hörrö	12	OTHER
+idrottar	12	VERB
+intervallträning	12	NOUN,OTHER
+jättefarligt	12	ADJECTIVE
+jättehärligt	12	ADJECTIVE
+kvinnoförtryckande	12	NOUN,OTHER
+kycklinggryta	12	NOUN,OTHER
+livspusslet	12	NOUN,OTHER
+lärarbristen	12	NOUN,OTHER
+marknadshyra	12	NOUN,VERB
+mobiltäckning	12	NOUN,OTHER
+måndagsmorgonen	12	NOUN,OTHER
+nattpass	12	NOUN,OTHER
+naturgodis	12	NOUN,OTHER
+pappaledig	12	ADJECTIVE
+plastmatta	12	NOUN,VERB,ADJECTIVE
+rekryteringsprocess	12	NOUN,OTHER
+ringklockan	12	NOUN,OTHER
+röstbrevlåda	12	NOUN,OTHER
+semestervecka	12	NOUN,VERB
+servicenivå	12	NOUN,OTHER
+sjukhusbesök	12	NOUN,VERB
+skitkass	12	NOUN,OTHER
+skolfoto	12	NOUN,OTHER
+sockerberoende	12	NOUN,VERB,ADJECTIVE
+specialerbjudanden	12	NOUN,OTHER
+uppklädd	12	VERB
+utlämningsställe	12	NOUN,OTHER
+videokameran	12	NOUN,OTHER
+vänsterhåll	12	NOUN,VERB
+vänsteråsikter	12	NOUN,OTHER
+ångerrätt	12	NOUN,ADJECTIVE
+överfallslarm	12	NOUN,OTHER
 insektsart	11	NOUN,OTHER
 svampart	11	OTHER
 gravsatta	11	OTHER
@@ -66213,7 +66651,7 @@ fläktarna	11	NOUN,OTHER	fläka
 fyraåringen	11	NOUN,OTHER	fyraåring
 fönsterkarmen	11	NOUN,OTHER	fönsterkarm
 hundringar	11	NOUN,OTHER	hundring
-hutlösa	11	ADJECTIVE
+hutlösa	11	ADJECTIVE	hutlös
 hyresvärdens	11	NOUN,OTHER	hyresvärd
 höstbudgeten	11	NOUN,OTHER	höstbudget
 inkvoterad	11	VERB
@@ -66223,7 +66661,7 @@ klittan	11	NOUN,OTHER
 korrigeringen	11	NOUN,OTHER	korrigering
 kukarna	11	NOUN,OTHER	kuk
 litern	11	NOUN,OTHER	liter
-lökigt	11	ADJECTIVE
+lökigt	11	ADJECTIVE	lökig
 middags	11	NOUN,OTHER	middag
 moskéerna	11	NOUN,OTHER	moské
 nästippen	11	NOUN,OTHER	nästipp
@@ -66242,11 +66680,81 @@ sängkläderna	11	NOUN,OTHER	sängkläder
 tioåringar	11	NOUN,OTHER	tioåring
 tjötar	11	VERB	tjöta
 torskat	11	VERB	torska
-tradigt	11	ADJECTIVE
+tradigt	11	ADJECTIVE	tradig
 tråkmånsar	11	NOUN,OTHER	tråkmåns
 zappar	11	VERB	zappa
 äskar	11	VERB	äska
 överläggningen	11	NOUN,OTHER	överläggning
+allianspolitik	11	NOUN,OTHER
+astmamedicin	11	NOUN,OTHER
+bedömningsfråga	11	NOUN,VERB
+bloggposten	11	NOUN,OTHER
+bonussystem	11	NOUN,OTHER
+demensboende	11	NOUN,VERB,ADJECTIVE
+ekonomiassistent	11	NOUN,OTHER
+favoritrestaurang	11	NOUN,OTHER
+favoriträtt	11	NOUN,ADJECTIVE
+favoritserie	11	NOUN,OTHER
+fokusen	11	NOUN,OTHER	fokus
+frukostmöte	11	NOUN,OTHER
+galej	11	NOUN,OTHER
+gratisreklam	11	NOUN,OTHER
+grundkunskaper	11	NOUN,OTHER
+gruppvåldtagen	11	VERB
+halvtomt	11	NOUN,ADJECTIVE
+helhetsansvar	11	NOUN,OTHER
+huvudnyhet	11	NOUN,OTHER
+högermänniskor	11	NOUN,OTHER
+icketroende	11	NOUN,VERB,ADJECTIVE
+inredningsbutik	11	NOUN,OTHER
+invandringskritisk	11	ADJECTIVE
+invandringskritiskt	11	ADJECTIVE
+jackfickan	11	NOUN,OTHER
+jobberbjudanden	11	NOUN,OTHER
+jättemysig	11	ADJECTIVE
+jättetrevliga	11	ADJECTIVE
+kanonjobb	11	NOUN,OTHER
+klippkort	11	NOUN,ADJECTIVE
+kravmärkt	11	VERB,ADJECTIVE
+kundbemötande	11	NOUN,VERB
+kundnummer	11	NOUN,OTHER
+kunduppgifter	11	NOUN,OTHER
+kvinnoförnedrande	11	VERB
+loppisfynd	11	NOUN,OTHER
+lunchar	11	VERB
+långbord	11	NOUN,OTHER
+lönebildningen	11	NOUN,OTHER
+mikroplaster	11	NOUN,OTHER
+miljöchef	11	NOUN,OTHER
+miljötänk	11	VERB
+moralpoliser	11	NOUN,OTHER
+narkotikapolis	11	NOUN,OTHER
+nattjobb	11	NOUN,OTHER
+personrösta	11	VERB
+porrsida	11	NOUN,VERB
+rackar	11	VERB	racka
+redovisningskonsult	11	NOUN,OTHER
+rotor	11	NOUN,OTHER
+rumsservice	11	NOUN,OTHER
+samhällskostnader	11	NOUN,OTHER
+sedär	11	OTHER
+servicetekniker	11	NOUN,OTHER
+singellivet	11	NOUN,OTHER
+skatteplanerar	11	VERB
+snabbmakaroner	11	NOUN,OTHER
+startbesked	11	NOUN,OTHER
+studentfest	11	NOUN,OTHER
+superviktigt	11	ADJECTIVE
+taxiresor	11	NOUN,OTHER
+tilläggsbelopp	11	NOUN,OTHER
+tjejmiddag	11	NOUN,OTHER
+träningsskor	11	NOUN,VERB
+vinstchanser	11	NOUN,OTHER
+vänsterpropaganda	11	NOUN,OTHER
+världsturné	11	NOUN,OTHER
+weekendresa	11	NOUN,VERB
+ämnesövergripande	11	ADJECTIVE
+ålderskontroller	11	NOUN,OTHER
 skalbaggsart	10	OTHER
 medelhöjden	10	OTHER
 städsegrön	10	OTHER
@@ -69608,7 +70116,7 @@ melodikrysset	10	NOUN,OTHER	melodikryss
 antibiotikan	10	NOUN,OTHER	antibiotika
 sektliknande	10	OTHER
 uträttar	10	VERB	uträtta
-finhackad	10	ADJECTIVE
+finhackad	10	ADJECTIVE	finhacka
 kattungen	10	OTHER
 rämnar	10	VERB	rämna
 omskakande	10	VERB,ADJECTIVE	omskaka
@@ -70213,7 +70721,7 @@ kylar	10	NOUN,OTHER	kyl
 lyxar	10	VERB	lyxa
 missarna	10	NOUN,OTHER	miss
 nischat	10	ADJECTIVE	nischad
-nobbat	10	VERB
+nobbat	10	VERB	nobba
 orkidén	10	NOUN,OTHER	orkidé
 pisset	10	NOUN,OTHER	piss
 plånböckerna	10	NOUN,OTHER	plånbok
@@ -70229,13 +70737,75 @@ stukning	10	NOUN,OTHER
 särbehandlingen	10	NOUN,OTHER	särbehandling
 teskedar	10	NOUN,OTHER	tesked
 tisdagarna	10	NOUN,OTHER	tisdag
-toarullar	10	NOUN,OTHER
+toarullar	10	NOUN,OTHER	toarulle
 traskade	10	VERB	traska
 tågvärden	10	NOUN,OTHER	tågvärd
 töser	10	NOUN,OTHER	tös
 yoghurten	10	NOUN,OTHER	yoghurt
 övervinster	10	NOUN,OTHER
 övervärderad	10	VERB
+asylmottagande	10	NOUN,OTHER
+asylmottagandet	10	NOUN,OTHER
+avkastningskrav	10	NOUN,OTHER
+backpage	10	NOUN,OTHER
+bebiskläder	10	NOUN,VERB
+biblioteksplan	10	NOUN,ADJECTIVE
+bubbelplast	10	NOUN,OTHER
+budar	10	VERB	buda
+busskortet	10	NOUN,OTHER
+cancervård	10	NOUN,OTHER
+cirkelträning	10	NOUN,OTHER
+cykelbyxor	10	NOUN,OTHER
+dejtingsidor	10	NOUN,OTHER
+fastighetschef	10	NOUN,OTHER
+filmtips	10	NOUN,OTHER
+fritidspedagoger	10	NOUN,OTHER
+grillkorv	10	NOUN,OTHER
+gruppkram	10	NOUN,ADJECTIVE
+gymnasiebetyg	10	NOUN,OTHER
+halvklart	10	ADJECTIVE
+högertroll	10	NOUN,OTHER
+incitamentsprogram	10	NOUN,OTHER
+industrijobb	10	NOUN,OTHER
+investeringsbudget	10	NOUN,OTHER
+jobbskapande	10	NOUN,VERB,ADJECTIVE
+jämställdhetsarbetet	10	NOUN,OTHER
+jätteroliga	10	ADJECTIVE
+kilometerskatt	10	NOUN,OTHER
+klassfest	10	NOUN,OTHER
+kulturmarxist	10	NOUN,OTHER
+kulturskolans	10	NOUN,OTHER
+kusingifte	10	NOUN,VERB,ADJECTIVE
+kvinnofientlig	10	ADJECTIVE
+landsbygdsprogrammet	10	NOUN,OTHER
+miljömärkta	10	ADJECTIVE
+nätverksträff	10	NOUN,OTHER
+orderingången	10	VERB,ADJECTIVE
+procentsatser	10	NOUN,OTHER
+rökigt	10	ADJECTIVE	rökig
+servicekänsla	10	NOUN,OTHER
+sistonde	10	ADJECTIVE
+skinnjackan	10	NOUN,OTHER
+skitrolig	10	ADJECTIVE
+skitstor	10	ADJECTIVE
+socionomprogrammet	10	NOUN,OTHER
+specialbehandling	10	NOUN,OTHER
+språkutvecklande	10	VERB
+stenkastande	10	NOUN,OTHER
+strejkrätt	10	NOUN,ADJECTIVE
+superintressant	10	ADJECTIVE
+supernöjda	10	ADJECTIVE
+syrenivån	10	NOUN,OTHER
+träningsvecka	10	NOUN,VERB
+träningsverk	10	NOUN,OTHER
+valpkurs	10	NOUN,OTHER
+vareviga	10	VERB,ADJECTIVE
+veckobrev	10	NOUN,OTHER
+verksamhetsplanering	10	NOUN,OTHER
+vinstskatt	10	NOUN,OTHER
+vitlöksklyftor	10	NOUN,OTHER
+välfärdsland	10	NOUN,OTHER
+vänstermänniska	10	NOUN,OTHER
 praktfjärilar	9	OTHER
 spindelart	9	OTHER
 bronsmedaljörer	9	NOUN,OTHER	bronsmedaljör
@@ -75256,6 +75826,69 @@ ungjäveln	9	NOUN,OTHER	ungjävel
 uppoffringen	9	NOUN,OTHER	uppoffring
 utförsäljningar	9	NOUN,OTHER	utförsäljning
 övervärderade	9	VERB
+alkoholreklam	9	NOUN,OTHER
+bankuppgifter	9	NOUN,OTHER
+bomberjacka	9	NOUN,OTHER
+bonuskoden	9	NOUN,OTHER
+bästkusten	9	NOUN,OTHER
+cirkelmodellen	9	NOUN,OTHER
+dialogmöte	9	NOUN,OTHER
+däckbyte	9	NOUN,OTHER
+enerverande	9	VERB
+flumskolan	9	NOUN,OTHER
+fossiloberoende	9	NOUN,ADJECTIVE
+fransförlängning	9	NOUN,OTHER
+friskluft	9	NOUN,OTHER
+fuskpäls	9	NOUN,OTHER
+fönsterplats	9	NOUN,OTHER
+förstahand	9	NOUN,OTHER
+förtroendekapital	9	NOUN,ADJECTIVE
+gripne	9	ADJECTIVE
+gymnasiearbetet	9	NOUN,OTHER
+hemmablind	9	ADJECTIVE
+hemmapremiär	9	NOUN,OTHER
+imorgonkväll	9	NOUN,OTHER
+jättesnyggt	9	ADJECTIVE
+kalibers	9	NOUN,OTHER	kaliber
+krisplan	9	NOUN,ADJECTIVE
+kundbesök	9	NOUN,VERB
+kursutveckling	9	NOUN,OTHER
+lunchmöte	9	NOUN,OTHER
+löneavdrag	9	NOUN,OTHER
+lördagmorgon	9	NOUN,OTHER
+matlagningsgrädde	9	NOUN,OTHER
+medelande	9	NOUN,OTHER
+nyhetsplats	9	NOUN,OTHER
+nyhetstips	9	NOUN,OTHER
+parkeringsavgifter	9	NOUN,OTHER
+personpåhopp	9	NOUN,OTHER
+postgiro	9	NOUN,OTHER
+prisklassen	9	NOUN,OTHER
+påskmiddag	9	NOUN,OTHER
+rutet	9	VERB
+rödgrönrosa	9	NOUN,VERB,ADJECTIVE
+samhällsfara	9	NOUN,VERB
+semesterbilder	9	NOUN,OTHER
+skiträdd	9	ADJECTIVE
+släktkalas	9	NOUN,OTHER
+snaska	9	VERB
+stalkar	9	VERB
+storsatsar	9	VERB
+stödgruppen	9	NOUN,OTHER
+superstark	9	ADJECTIVE
+surdegsbröd	9	NOUN,OTHER
+sverigevänliga	9	NOUN,OTHER
+säkerhetsskull	9	NOUN,OTHER
+söktryck	9	NOUN,VERB
+tjejgänget	9	NOUN,OTHER
+trafikpoliser	9	NOUN,OTHER
+tröttaste	9	ADJECTIVE
+utanförskapsområde	9	NOUN,OTHER
+utförsäkrade	9	VERB
+vaniljstång	9	NOUN,OTHER
+villainbrott	9	NOUN,OTHER
+vinstförbud	9	NOUN,OTHER
+ångande	9	VERB	ånga
 huvudbältet	8	OTHER
 havsborstmaskar	8	OTHER
 nominatformen	8	OTHER
@@ -77550,7 +78183,7 @@ högmässa	8	OTHER
 klätterväxter	8	NOUN,OTHER	klätterväxt
 förskjutits	8	VERB	förskjuta
 inkomplett	8	OTHER
-betagen	8	ADJECTIVE
+betagen	8	ADJECTIVE	beta
 outvecklade	8	ADJECTIVE	outvecklad
 uppsökande	8	VERB	uppsöka
 räderna	8	NOUN,OTHER	räd
@@ -79726,7 +80359,7 @@ lekarna	8	OTHER
 föreviga	8	VERB
 stocker	8	OTHER
 självdestruktiva	8	OTHER
-krökar	8	OTHER
+krökar	8	OTHER	kröka
 byggarna	8	NOUN,OTHER	byggare
 grob	8	OTHER
 exporterat	8	VERB,ADJECTIVE	exportera
@@ -79880,7 +80513,7 @@ pickupen	8	NOUN,OTHER	pickup
 barnspel	8	OTHER
 knuffat	8	VERB	knuffa
 mates	8	NOUN,OTHER	mate
-krisande	8	OTHER
+krisande	8	OTHER	krisa
 textad	8	VERB	texta
 cabe	8	OTHER
 kosan	8	NOUN,OTHER	kosa
@@ -80895,8 +81528,8 @@ favvisar	8	NOUN,OTHER	favvis
 femåringen	8	NOUN,OTHER	femåring
 filtarna	8	NOUN,OTHER	filt
 fixeringen	8	NOUN,OTHER	fixering
-fjuttiga	8	ADJECTIVE
-fransoser	8	NOUN,OTHER
+fjuttiga	8	ADJECTIVE	fjuttig
+fransoser	8	NOUN,OTHER	fransos
 förjävliga	8	ADJECTIVE	förjävlig
 geggan	8	NOUN,OTHER	gegga
 gulingen	8	NOUN,OTHER	guling
@@ -80910,7 +81543,7 @@ jordnötterna	8	NOUN,OTHER	jordnöt
 kakburken	8	NOUN,OTHER	kakburk
 kamphundar	8	NOUN,OTHER	kamphund
 knytnävarna	8	NOUN,OTHER	knytnäve
-knökfullt	8	ADJECTIVE
+knökfullt	8	ADJECTIVE	knökfull
 kostymnissar	8	NOUN,OTHER
 käket	8	NOUN,OTHER	käk
 känningar	8	NOUN,OTHER	känning
@@ -80931,7 +81564,7 @@ passningarna	8	NOUN,OTHER	passning
 picklad	8	VERB
 piercings	8	NOUN,OTHER	piercing
 potäter	8	NOUN,OTHER
-pundar	8	VERB
+pundar	8	VERB	punda
 registrerings	8	NOUN,OTHER	registrering
 sexåringen	8	NOUN,OTHER	sexåring
 släktträffar	8	NOUN,OTHER	släktträff
@@ -80942,7 +81575,7 @@ snutten	8	NOUN,OTHER	snutt
 stekar	8	NOUN,OTHER	stek
 swishade	8	VERB	swisha
 syltburken	8	NOUN,OTHER
-taffliga	8	ADJECTIVE
+taffliga	8	ADJECTIVE	tafflig
 triggande	8	VERB	trigga
 triggat	8	VERB	trigga
 underbetald	8	VERB
@@ -80950,6 +81583,89 @@ upphandlingarna	8	NOUN,OTHER	upphandling
 utbildningarnas	8	NOUN,OTHER	utbildning
 vaccineringen	8	NOUN,OTHER	vaccinering
 vibbarna	8	NOUN,OTHER
+avslutningsfest	8	NOUN,OTHER
+barngrupperna	8	NOUN,OTHER
+batterisyra	8	NOUN,VERB
+befolkningsmängd	8	NOUN,VERB
+beställningssortimentet	8	NOUN,OTHER
+chokladglass	8	NOUN,OTHER
+citygross	8	NOUN,OTHER
+dagsformen	8	NOUN,OTHER
+dejtbara	8	ADJECTIVE
+detaljstyrning	8	NOUN,OTHER
+dödsfälla	8	NOUN,VERB
+faktakolla	8	VERB
+finlandsfärjan	8	NOUN,OTHER	finlandsfärja
+firmafest	8	NOUN,OTHER
+frihetskänsla	8	NOUN,OTHER
+fritidsverksamheten	8	NOUN,OTHER
+företagsbesök	8	NOUN,VERB
+förrns	8	OTHER
+genomstekt	8	VERB,ADJECTIVE
+gruppchatt	8	NOUN,OTHER
+gruppvåldtar	8	VERB
+gängbråk	8	NOUN,OTHER
+halvfart	8	NOUN,OTHER
+heltidstjänster	8	NOUN,OTHER
+hemmaträning	8	NOUN,OTHER
+ickemuslimer	8	NOUN,OTHER
+integrationsproblemen	8	NOUN,OTHER
+kallsvettig	8	ADJECTIVE
+klankultur	8	NOUN,OTHER
+klimatdebatten	8	NOUN,OTHER
+kostymbyxor	8	NOUN,OTHER
+krashade	8	VERB
+kreditkortsnummer	8	NOUN,OTHER
+kurirens	8	NOUN,OTHER
+körkortsteori	8	NOUN,OTHER
+lagsdebut	8	NOUN,OTHER
+ljudmiljö	8	NOUN,OTHER
+lärarprogrammet	8	NOUN,OTHER
+lärarrummet	8	NOUN,OTHER
+lärartäthet	8	NOUN,OTHER
+långhelgen	8	NOUN,OTHER
+lönekonto	8	NOUN,OTHER
+löneskatt	8	NOUN,OTHER
+middagstips	8	NOUN,OTHER
+miljardbelopp	8	NOUN,OTHER
+miljömuppar	8	NOUN,OTHER
+mjukiskläder	8	NOUN,VERB
+obegåvade	8	ADJECTIVE
+personbevis	8	NOUN,OTHER
+pipsvängen	8	NOUN,OTHER
+portot	8	NOUN,OTHER
+premiepensionen	8	NOUN,OTHER
+printar	8	VERB
+provsvaren	8	NOUN,OTHER
+påskhelg	8	NOUN,OTHER
+regeringsplanet	8	NOUN,OTHER
+reservplats	8	NOUN,OTHER
+skolkurator	8	NOUN,OTHER
+skolvecka	8	NOUN,VERB
+skolveckan	8	NOUN,OTHER
+socialkontoret	8	NOUN,OTHER
+statusuppdatering	8	NOUN,OTHER
+stentuff	8	NOUN,OTHER
+studentpresent	8	NOUN,OTHER
+störningsmoment	8	NOUN,OTHER
+svennejävel	8	NOUN,OTHER
+säljchef	8	NOUN,OTHER
+tackkort	8	NOUN,ADJECTIVE
+tankebanor	8	NOUN,OTHER
+tillväxtbolag	8	NOUN,OTHER
+tjejgäng	8	NOUN,OTHER
+torrschampo	8	NOUN,OTHER
+undertexterna	8	NOUN,OTHER
+ungdomsidrotten	8	NOUN,OTHER
+utmattningsdepression	8	NOUN,OTHER
+vaktbolag	8	NOUN,OTHER
+vattenkrig	8	NOUN,OTHER
+väggklocka	8	NOUN,VERB
+välfärdsföretag	8	NOUN,VERB
+våldtäktskulturen	8	NOUN,OTHER
+vårdyrken	8	NOUN,OTHER
+ålderskontroll	8	NOUN,OTHER
+övertidsersättning	8	NOUN,OTHER
 tvåvingeart	7	OTHER
 sjöprocent	7	OTHER
 tvåhjärtbladig	7	OTHER
@@ -88380,6 +89096,122 @@ uppkäftiga	7	ADJECTIVE	uppkäftig
 vanvettigt	7	ADJECTIVE	vanvettig
 vreda	7	ADJECTIVE	vred
 ärofyllt	7	ADJECTIVE	ärofylld
+andrahand	7	NOUN,OTHER
+backintervaller	7	NOUN,OTHER
+backträning	7	NOUN,OTHER
+besöksrekord	7	NOUN,OTHER
+betygssättning	7	NOUN,OTHER
+biljettsystemet	7	NOUN,OTHER
+bladspenat	7	NOUN,OTHER
+boendekostnader	7	NOUN,OTHER
+budgetposter	7	NOUN,OTHER
+chefekonom	7	NOUN,OTHER
+cykelavstånd	7	NOUN,OTHER
+ekonomienheten	7	NOUN,OTHER
+energidricka	7	NOUN,VERB
+exportberoende	7	NOUN,VERB,ADJECTIVE
+familjebilder	7	NOUN,OTHER
+fastlåst	7	VERB,ADJECTIVE
+fattigpensionär	7	NOUN,OTHER
+favoritbilder	7	NOUN,OTHER
+favoritkaraktär	7	NOUN,OTHER
+favoritämne	7	NOUN,OTHER
+felstavningar	7	NOUN,OTHER
+fiskgryta	7	NOUN,OTHER
+flyttstäd	7	NOUN,OTHER
+fullpackat	7	VERB,ADJECTIVE
+födelsedagskort	7	NOUN,ADJECTIVE
+gnagets	7	VERB
+golvläggning	7	NOUN,OTHER
+grillchips	7	NOUN,OTHER
+grillförbud	7	NOUN,OTHER
+guldstriden	7	NOUN,OTHER
+halvdöda	7	ADJECTIVE	halvdöd
+handkräm	7	NOUN,OTHER
+hälsoundersökning	7	NOUN,OTHER
+hästskit	7	NOUN,VERB
+ingångslönerna	7	NOUN,OTHER
+instoppad	7	VERB
+jaktbrott	7	NOUN,OTHER
+jobbpass	7	NOUN,OTHER
+jobbvecka	7	NOUN,VERB
+jättefull	7	ADJECTIVE
+jättetydligt	7	ADJECTIVE
+jättevacker	7	ADJECTIVE
+jävlaranamma	7	VERB
+kattskit	7	NOUN,VERB
+kickstarta	7	VERB
+klassperspektiv	7	NOUN,OTHER
+klimatklivet	7	NOUN,OTHER
+klimatnytta	7	NOUN,OTHER
+konsumentmakt	7	NOUN,OTHER
+kontaktinformation	7	NOUN,OTHER
+kramkalas	7	NOUN,OTHER
+krisberedskapen	7	NOUN,OTHER
+kundsupport	7	NOUN,OTHER
+kundtjänstmedarbetare	7	NOUN,OTHER
+kvartalsrapporten	7	NOUN,OTHER
+könsuppdelad	7	VERB
+köttkonsumtion	7	NOUN,OTHER
+livscoach	7	NOUN,OTHER
+livskvalitén	7	NOUN,OTHER
+lokalproducerat	7	VERB
+lärarledd	7	NOUN,VERB
+lärarstudent	7	NOUN,OTHER
+lättroad	7	VERB,ADJECTIVE
+lösviktsgodis	7	NOUN,OTHER
+mobilförbud	7	NOUN,OTHER
+mobilkamera	7	NOUN,OTHER
+mobilladdare	7	NOUN,OTHER
+morgonpass	7	NOUN,OTHER
+månadsgivare	7	NOUN,OTHER
+måndagsmorgon	7	NOUN,OTHER
+naturgräs	7	NOUN,OTHER
+nubben	7	NOUN,OTHER	nubbe
+nystartsjobb	7	NOUN,OTHER
+personalförsörjning	7	NOUN,OTHER
+planeringsmöte	7	NOUN,OTHER
+poddavsnitt	7	NOUN,OTHER
+prispress	7	NOUN,OTHER
+processat	7	VERB	processa
+påskgodis	7	NOUN,OTHER
+resursslöseri	7	NOUN,OTHER
+rikssnittet	7	NOUN,OTHER
+samhällsfråga	7	NOUN,VERB
+seriepremiär	7	NOUN,OTHER
+skattereglerna	7	NOUN,OTHER
+skidspåret	7	NOUN,OTHER
+skitfula	7	ADJECTIVE
+skitföretag	7	NOUN,VERB
+skitgott	7	ADJECTIVE
+skolsköterskan	7	NOUN,OTHER
+skrivtips	7	NOUN,OTHER
+skytteklubb	7	NOUN,OTHER
+slutlekt	7	VERB
+smygtitta	7	VERB
+snabbkurs	7	NOUN,OTHER
+sommarkänsla	7	NOUN,OTHER
+spartips	7	NOUN,OTHER
+straffrabatter	7	NOUN,OTHER
+studieavgifter	7	NOUN,OTHER
+supermjuk	7	ADJECTIVE
+svarsfrekvens	7	NOUN,OTHER
+säkerhetskraven	7	NOUN,OTHER
+telefonsupport	7	NOUN,OTHER
+teoriprovet	7	NOUN,OTHER
+trafiksäkert	7	ADJECTIVE
+travronden	7	NOUN,OTHER
+tredjepart	7	NOUN,OTHER
+truckkort	7	NOUN,ADJECTIVE
+vapenskåp	7	NOUN,OTHER
+vardagskväll	7	NOUN,OTHER
+vindpark	7	NOUN,OTHER
+vinstlotten	7	NOUN,PROPER_NOUN
+vänsterfeminister	7	NOUN,OTHER
+väntandes	7	VERB
+värdemätare	7	NOUN,OTHER
+vårdenheter	7	VERB
+yrkesstolthet	7	NOUN,OTHER
 orkid	6	OTHER
 stekelart	6	OTHER
 dyntaxa	6	OTHER
@@ -97569,6 +98401,157 @@ välformulerade	6	ADJECTIVE	välformulerad
 världsfrånvända	6	ADJECTIVE	världsfrånvänd
 övermänskligt	6	ADJECTIVE	övermänsklig
 övertydligt	6	ADJECTIVE	övertydlig
+arbetandes	6	VERB
+arbetsplatsbesök	6	NOUN,VERB
+attitydförändring	6	NOUN,OTHER
+balkongdörr	6	NOUN,OTHER
+bananpannkakor	6	NOUN,OTHER
+bankdosa	6	NOUN,OTHER
+barngifte	6	NOUN,VERB,ADJECTIVE
+bekants	6	NOUN,OTHER	bekant
+bilddagbok	6	NOUN,OTHER
+blockgränserna	6	NOUN,OTHER
+blodcentralen	6	NOUN,OTHER
+bootsen	6	NOUN,OTHER	boots
+bostadstillägg	6	NOUN,VERB
+bruttomarginal	6	NOUN,OTHER
+bröllopsfotografering	6	NOUN,OTHER
+butikssäljare	6	NOUN,OTHER
+dagerlind	6	NOUN,OTHER
+datadriven	6	VERB,ADJECTIVE
+egenodlade	6	VERB
+elevinflytande	6	NOUN,VERB,ADJECTIVE
+enkelresa	6	NOUN,VERB
+etableringsersättning	6	NOUN,OTHER
+familjemiddag	6	NOUN,OTHER
+favoritbild	6	NOUN,OTHER
+favoritsaker	6	NOUN,OTHER
+flygandes	6	VERB
+fordonsskatten	6	NOUN,OTHER
+friktionsdäck	6	NOUN,OTHER
+fullpackad	6	VERB,ADJECTIVE
+förhandlingsläge	6	NOUN,OTHER
+förskottsbetalning	6	NOUN,OTHER
+genomsvettig	6	ADJECTIVE
+genuspedagoger	6	NOUN,OTHER
+glasklara	6	ADJECTIVE
+grillkrydda	6	NOUN,VERB
+grundfrågan	6	NOUN,OTHER
+gruppvåldta	6	VERB
+grönvitt	6	NOUN,ADJECTIVE
+halvgalen	6	VERB,ADJECTIVE
+halvsover	6	VERB
+halvtaskig	6	ADJECTIVE
+havrekakor	6	NOUN,OTHER
+hedersbrott	6	NOUN,OTHER
+hjärtmedicin	6	NOUN,OTHER
+hundhalsband	6	NOUN,OTHER
+hundjävel	6	NOUN,OTHER
+högtidsstund	6	NOUN,OTHER
+höstkläder	6	NOUN,VERB
+inflyttningspresent	6	NOUN,OTHER
+innesäljare	6	NOUN,OTHER
+intensivkurs	6	NOUN,OTHER
+intågande	6	NOUN,OTHER
+jobbpolitik	6	NOUN,OTHER
+juristlinjen	6	NOUN,OTHER
+jättechans	6	NOUN,OTHER
+jätteenkelt	6	ADJECTIVE
+jättehäftigt	6	ADJECTIVE
+jättehårt	6	ADJECTIVE
+jätteintresserad	6	VERB
+jättekliv	6	NOUN,VERB
+jättenervös	6	ADJECTIVE
+jätteskoj	6	NOUN,OTHER
+kontorsmaterial	6	NOUN,OTHER
+kontrollavgift	6	NOUN,OTHER
+krigsrubriker	6	NOUN,OTHER
+kunskapsnivån	6	NOUN,OTHER
+kvinnojouren	6	NOUN,OTHER	kvinnojour
+könsuppdelade	6	VERB
+körkortstillstånd	6	NOUN,OTHER
+lagskontrakt	6	NOUN,OTHER
+lammstek	6	NOUN,VERB
+luciabeslut	6	NOUN,VERB
+lunchmeny	6	NOUN,OTHER
+lunchstängt	6	VERB,ADJECTIVE
+lönekuvertet	6	NOUN,OTHER
+mailadresser	6	NOUN,OTHER
+massövervakning	6	NOUN,OTHER
+mikroplast	6	NOUN,OTHER
+miljonprojekt	6	NOUN,OTHER
+miljömedveten	6	ADJECTIVE
+miljöperspektiv	6	NOUN,OTHER
+minutrarna	6	NOUN,OTHER
+mjölkersättning	6	NOUN,OTHER
+nattöppet	6	ADJECTIVE
+nobelkommittén	6	NOUN,OTHER
+ohygieniskt	6	ADJECTIVE
+opinionsbilda	6	VERB
+opinionsläget	6	NOUN,OTHER
+osäkrad	6	VERB
+outar	6	VERB
+paketöppning	6	NOUN,OTHER
+pendlingsavstånd	6	NOUN,OTHER
+personkemi	6	NOUN,OTHER
+pilsk	6	ADJECTIVE
+plastmugg	6	NOUN,OTHER
+postfack	6	NOUN,OTHER
+praktikplatsen	6	NOUN,OTHER
+pressinbjudan	6	NOUN,OTHER
+prestigelöst	6	VERB,ADJECTIVE
+problemområdena	6	NOUN,OTHER
+ringade	6	VERB
+riskbeteende	6	NOUN,VERB
+rättstat	6	NOUN,OTHER
+röntgensjuksköterska	6	NOUN,OTHER
+samboavtal	6	NOUN,OTHER
+samtalsklimat	6	NOUN,OTHER
+sanningsministeriet	6	NOUN,OTHER
+semesterveckan	6	NOUN,OTHER
+sjuklingar	6	NOUN,OTHER
+sjukvårdskostnader	6	NOUN,OTHER
+skolbesök	6	NOUN,VERB
+skolkommun	6	NOUN,OTHER
+smsen	6	NOUN,OTHER	sms
+smygtitt	6	NOUN,OTHER
+smörpaket	6	NOUN,OTHER
+sommarturné	6	NOUN,OTHER
+sparkrav	6	NOUN,OTHER
+speldator	6	NOUN,OTHER
+starttider	6	NOUN,OTHER
+stormtrivs	6	VERB
+storys	6	NOUN,OTHER
+straffavgifter	6	NOUN,OTHER
+strömlöst	6	ADJECTIVE
+studentrabatt	6	NOUN,OTHER
+stödmedlem	6	NOUN,OTHER
+supersnygg	6	ADJECTIVE
+säkerhetsavstånd	6	NOUN,OTHER
+söndagmorgon	6	NOUN,OTHER
+söndagsångest	6	NOUN,OTHER
+telefonintervjuer	6	NOUN,OTHER
+tisdagkväll	6	NOUN,OTHER
+toppstyrning	6	NOUN,OTHER
+trafikkontroll	6	NOUN,OTHER
+trendspaning	6	NOUN,OTHER
+tröskeleffekt	6	NOUN,OTHER
+underbetyg	6	NOUN,OTHER
+uppassad	6	VERB
+uteslutningsmetoden	6	NOUN,OTHER
+utförsäkrad	6	VERB
+utomhusträning	6	NOUN,OTHER
+uträkningarna	6	NOUN,OTHER	uträkning
+vapenägande	6	NOUN,VERB
+vardagsrumsgolvet	6	NOUN,OTHER
+vinstjakten	6	NOUN,OTHER
+vinstlott	6	NOUN,OTHER
+vithetsnormen	6	NOUN,OTHER
+vänstervåldet	6	NOUN,OTHER
+värdfamiljen	6	NOUN,OTHER
+vårdkostnader	6	NOUN,OTHER
+webbpublicering	6	NOUN,OTHER
+återbetalningsskyldig	6	ADJECTIVE
 kladogram	5	OTHER
 brokparasitsteklar	5	OTHER
 linegrey	5	OTHER
@@ -109754,6 +110737,293 @@ värdefullast	5	ADJECTIVE	värdefull
 ömtåligare	5	ADJECTIVE	ömtålig
 överbefolkat	5	ADJECTIVE	överbefolkad
 överlägsne	5	ADJECTIVE	överlägsen
+adrenalinkick	5	NOUN,OTHER
+affärsbeslut	5	NOUN,VERB
+akutvården	5	NOUN,OTHER
+alkoholvanor	5	NOUN,OTHER
+alliansledarna	5	NOUN,OTHER
+amerikaners	5	NOUN,OTHER	amerikan
+anställnings	5	NOUN,OTHER	anställning
+ansvarskänsla	5	NOUN,OTHER
+arbetsmarknadsåtgärder	5	NOUN,OTHER
+armégrupp	5	NOUN,OTHER
+avelsstrategi	5	NOUN,OTHER
+avskedsfest	5	NOUN,OTHER
+bamsekram	5	NOUN,ADJECTIVE
+barncancer	5	NOUN,OTHER
+barndomsdröm	5	NOUN,VERB
+begåvningsreserven	5	NOUN,OTHER
+bekräftelsebehov	5	NOUN,OTHER
+blockas	5	VERB
+bonusarna	5	NOUN,OTHER	bonus
+bortgjord	5	NOUN,VERB,ADJECTIVE
+bortplockade	5	VERB
+bostadsgaranti	5	NOUN,OTHER
+brandbilarna	5	NOUN,OTHER	brandbil
+brandflyg	5	NOUN,VERB
+brottstatistiken	5	NOUN,OTHER
+budgetansvar	5	NOUN,OTHER
+budgetförhandlingarna	5	NOUN,OTHER	budgetförhandling
+bögiga	5	ADJECTIVE	bögig
+börsveckan	5	NOUN,OTHER
+chefläkare	5	NOUN,OTHER
+cyklandes	5	VERB
+dagsaktuell	5	ADJECTIVE
+dansuppvisning	5	NOUN,OTHER
+datorkunskap	5	NOUN,OTHER
+datorspelande	5	NOUN,OTHER
+detaljstyra	5	VERB
+dollarsedlar	5	NOUN,OTHER
+domarkåren	5	NOUN,OTHER
+dunderhonung	5	NOUN,OTHER
+däran	5	OTHER
+dödslängtan	5	NOUN,OTHER
+erektionsproblem	5	NOUN,OTHER
+familjefest	5	NOUN,OTHER
+favoritartist	5	NOUN,OTHER
+favoritdjur	5	NOUN,OTHER
+fikabordet	5	NOUN,OTHER
+filistéerna	5	NOUN,OTHER
+flytet	5	NOUN,OTHER
+fordonsbranschen	5	NOUN,OTHER
+fotbollsfest	5	NOUN,OTHER
+frisörsalong	5	NOUN,OTHER
+fräschat	5	VERB
+förlängningssladd	5	NOUN,OTHER
+förskyld	5	VERB
+förstaklass	5	NOUN,OTHER
+försvarsdebatten	5	NOUN,OTHER
+förvaltningsavgift	5	NOUN,OTHER
+garantipensionen	5	NOUN,OTHER
+geléhallon	5	NOUN,OTHER
+glutenintolerant	5	ADJECTIVE
+godispapper	5	NOUN,OTHER
+godissugen	5	VERB
+grabbkväll	5	NOUN,OTHER
+gratisbiljetter	5	NOUN,OTHER
+grundavdraget	5	NOUN,OTHER
+gruppmöten	5	NOUN,OTHER
+gymnasiebehörighet	5	NOUN,OTHER
+hacket	5	NOUN,OTHER	hack
+hallgolvet	5	NOUN,OTHER
+handbagaget	5	NOUN,OTHER
+havsluft	5	NOUN,OTHER
+heroinmissbrukare	5	NOUN,OTHER
+hockeyns	5	NOUN,OTHER	hockey
+hotellbaren	5	NOUN,OTHER
+huvudnyckel	5	NOUN,OTHER
+hyveln	5	NOUN,OTHER	hyvel
+hälsoresa	5	NOUN,VERB
+hästjobb	5	NOUN,OTHER
+höstjacka	5	NOUN,OTHER
+insiderinformation	5	NOUN,OTHER
+instagrambilder	5	NOUN,OTHER
+jobbcoach	5	NOUN,OTHER
+jobbhelg	5	NOUN,OTHER
+jobbsökare	5	NOUN,OTHER
+jordbruksstöd	5	NOUN,VERB
+jordgubbs	5	NOUN,OTHER	jordgubb
+jordgubbstårta	5	NOUN,VERB
+jämrans	5	ADJECTIVE,OTHER
+jättebilligt	5	ADJECTIVE
+jättedumt	5	ADJECTIVE
+jättedyrt	5	ADJECTIVE
+jättegammal	5	ADJECTIVE
+jättehemskt	5	ADJECTIVE
+jättehungrig	5	ADJECTIVE
+jättehöga	5	VERB,ADJECTIVE
+jättekallt	5	ADJECTIVE
+jättemärkligt	5	ADJECTIVE
+jättesnygga	5	VERB,ADJECTIVE
+jättesnälla	5	ADJECTIVE
+jättestolt	5	ADJECTIVE
+jättetrist	5	ADJECTIVE
+jättevackert	5	ADJECTIVE
+kaffebord	5	NOUN,OTHER
+kaffemugg	5	NOUN,OTHER
+kanonstart	5	NOUN,OTHER
+karriärstegen	5	NOUN,OTHER
+kattbilder	5	NOUN,OTHER
+klicks	5	NOUN,OTHER	klick
+klippningar	5	NOUN,OTHER	klippning
+klumparna	5	NOUN,OTHER	klump
+knivattack	5	NOUN,OTHER
+kolakakor	5	NOUN,OTHER
+kommunikationssätt	5	NOUN,VERB
+kompetenshöjning	5	NOUN,OTHER
+kravlista	5	NOUN,VERB
+krypandes	5	VERB
+kulturskillnader	5	NOUN,OTHER
+kulturvänstern	5	NOUN,OTHER
+kundkontakt	5	NOUN,OTHER
+kvartalsrapporter	5	NOUN,OTHER
+laktosfria	5	VERB,ADJECTIVE
+laktosfritt	5	ADJECTIVE
+lantchips	5	NOUN,OTHER
+larmsystemet	5	NOUN,OTHER
+lasersvärd	5	NOUN,ADJECTIVE
+lunchställe	5	NOUN,OTHER
+lägenhetsnummer	5	NOUN,OTHER
+långlunch	5	NOUN,OTHER
+löneanspråk	5	NOUN,OTHER
+lönebesked	5	NOUN,OTHER
+lönekostnaden	5	NOUN,OTHER
+lönestatistik	5	NOUN,OTHER
+lösningsförslag	5	NOUN,OTHER
+matchbiljetter	5	NOUN,OTHER
+mattelektionerna	5	NOUN,OTHER
+matteläraren	5	NOUN,OTHER
+mejas	5	VERB	meja
+meritvärde	5	NOUN,ADJECTIVE
+mjölkbonde	5	NOUN,OTHER
+mjölkbönderna	5	NOUN,OTHER
+morgonluft	5	NOUN,OTHER
+morgonträning	5	NOUN,OTHER
+mulliga	5	ADJECTIVE	mullig
+musiktips	5	NOUN,OTHER
+märkpenna	5	NOUN,OTHER
+månadshyra	5	NOUN,VERB
+månadssparande	5	VERB
+måndagmorgon	5	NOUN,OTHER
+nappen	5	NOUN,OTHER	napp
+nerförsbacke	5	NOUN,OTHER
+nikotintuggummi	5	NOUN,OTHER
+nollresultat	5	NOUN,OTHER
+normalviktig	5	ADJECTIVE
+normalviktiga	5	ADJECTIVE
+nödutgången	5	NOUN,OTHER	nödutgång
+obehagskänslor	5	NOUN,OTHER
+odyssé	5	NOUN,OTHER
+omsättningskrav	5	NOUN,OTHER
+onlinecasinon	5	NOUN,OTHER
+onsdagkväll	5	NOUN,OTHER
+outat	5	VERB
+pallrar	5	VERB	pallra
+pappaledighet	5	NOUN,OTHER
+parkeringstillstånd	5	NOUN,OTHER
+partikassan	5	NOUN,OTHER
+passfoto	5	NOUN,OTHER
+patientregistret	5	NOUN,OTHER
+platsbanken	5	NOUN,OTHER
+plusmeny	5	NOUN,OTHER
+plussidan	5	NOUN,OTHER
+pojkvasker	5	NOUN,OTHER
+polisbrist	5	NOUN,VERB
+pommesen	5	NOUN,OTHER	pommes
+porrsidor	5	NOUN,OTHER
+porttelefonen	5	NOUN,OTHER
+postadresser	5	NOUN,OTHER
+postmeddelande	5	NOUN,VERB
+poängtapp	5	NOUN,OTHER
+praktexemplar	5	NOUN,OTHER
+presenningen	5	NOUN,OTHER	presenning
+provträna	5	VERB
+publiksuccé	5	NOUN,OTHER
+påverkanskampanj	5	NOUN,OTHER
+registreringsbeviset	5	NOUN,OTHER
+riksdagskandidater	5	NOUN,OTHER
+riktkurs	5	NOUN,OTHER
+rippa	5	VERB
+rollspela	5	VERB
+rostbröd	5	NOUN,OTHER
+ryggsäckarna	5	NOUN,OTHER	ryggsäck
+rättningen	5	NOUN,OTHER
+salladsbaren	5	NOUN,OTHER
+samhällsbygge	5	NOUN,OTHER
+samtalsklimatet	5	NOUN,OTHER
+samtalston	5	NOUN,OTHER
+semesterresan	5	NOUN,OTHER
+serviceyrken	5	NOUN,OTHER
+silversked	5	NOUN,OTHER
+singelkvinnor	5	NOUN,OTHER
+sjuåringar	5	NOUN,OTHER	sjuåring
+självledarskap	5	NOUN,OTHER
+skattekontot	5	NOUN,OTHER
+skitdåliga	5	ADJECTIVE
+skitfint	5	NOUN,ADJECTIVE
+skitgrej	5	NOUN,OTHER
+skitlätt	5	ADJECTIVE
+skitprogram	5	NOUN,OTHER
+skitspel	5	NOUN,OTHER
+skittrött	5	ADJECTIVE
+skitäckligt	5	ADJECTIVE
+skoldebatten	5	NOUN,OTHER
+skolfotot	5	NOUN,OTHER
+skolkatalog	5	NOUN,OTHER
+skolsyster	5	NOUN,OTHER
+skumtomtar	5	VERB
+skvallertidningar	5	NOUN,OTHER	skvallertidning
+slutpriset	5	NOUN,OTHER
+slutprovet	5	NOUN,OTHER
+slutreplik	5	NOUN,OTHER
+sniglarna	5	NOUN,OTHER	snigel
+socialfall	5	NOUN,OTHER
+solidtango	5	NOUN,OTHER
+sovrumsfönster	5	NOUN,OTHER
+specialerbjudande	5	NOUN,VERB
+specialpedagogen	5	NOUN,OTHER
+spritsmugglare	5	NOUN,OTHER
+stadsfesten	5	NOUN,OTHER
+startpaket	5	NOUN,OTHER
+statusrapport	5	NOUN,OTHER
+stilpoäng	5	NOUN,OTHER
+stormatch	5	NOUN,OTHER
+storstryk	5	NOUN,VERB
+stresstest	5	NOUN,OTHER
+stucket	5	VERB
+studentbostad	5	NOUN,OTHER
+studentklänning	5	NOUN,OTHER
+studentkorridor	5	NOUN,OTHER
+studentlägenhet	5	NOUN,OTHER
+studiegrupp	5	NOUN,OTHER
+studiegruppen	5	NOUN,OTHER
+studiehandledare	5	NOUN,OTHER
+studietakt	5	NOUN,OTHER
+städjobb	5	NOUN,OTHER
+subventionen	5	NOUN,OTHER
+supertalangen	5	NOUN,OTHER
+supervalåret	5	NOUN,OTHER
+surfmängd	5	NOUN,VERB
+svejs	5	OTHER
+säkerhetstänk	5	VERB
+sänggående	5	NOUN,VERB,ADJECTIVE
+taxiresa	5	NOUN,VERB
+tigerbalsam	5	NOUN,OTHER
+tjalla	5	VERB
+tjenixen	5	OTHER
+toppkvalitet	5	NOUN,OTHER
+toppskick	5	NOUN,OTHER
+trollkonton	5	NOUN,OTHER
+trosskydd	5	NOUN,VERB
+tröck	5	VERB
+trötter	5	VERB	trötta
+tumsskärm	5	NOUN,OTHER
+tvättiden	5	NOUN,OTHER
+underhållningsvärdet	5	NOUN,OTHER
+underskåp	5	NOUN,OTHER
+ungjävlar	5	NOUN,OTHER	ungjävel
+uppvaket	5	NOUN,OTHER
+urvalsgrupp	5	NOUN,OTHER
+urvalsgruppen	5	NOUN,OTHER
+utvecklingskurva	5	NOUN,OTHER
+vaniljsmak	5	NOUN,OTHER
+vardagshjälte	5	NOUN,OTHER
+verklighetsförankrat	5	VERB,ADJECTIVE
+vidaresändning	5	NOUN,OTHER
+vinare	5	NOUN,OTHER
+vinstdrivna	5	ADJECTIVE
+vispen	5	NOUN,OTHER	visp
+vloggen	5	NOUN,OTHER	vlogg
+vänsterpacket	5	NOUN,OTHER
+vänstertomte	5	NOUN,OTHER
+våldföra	5	VERB
+våldtäktsbrott	5	NOUN,OTHER
+våningssängar	5	NOUN,OTHER	våningssäng
+vårdfokus	5	NOUN,OTHER
+webbsändning	5	NOUN,OTHER
+åsiktsfråga	5	NOUN,VERB
+återbruket	5	NOUN,OTHER
+övernattningslägenhet	5	NOUN,OTHER
 plotdata	4	OTHER
 björnspinnare	4	OTHER
 kräftdjursart	4	OTHER
@@ -127616,6 +128886,633 @@ våtaste	4	ADJECTIVE	våt
 ödmjukaste	4	ADJECTIVE	ödmjuk
 överskådliga	4	ADJECTIVE	överskådlig
 övertydliga	4	ADJECTIVE	övertydlig
+actionkamera	4	NOUN,OTHER
+addar	4	VERB	adda
+adressfältet	4	NOUN,OTHER
+advokatkostnader	4	NOUN,OTHER
+affärsmöjlighet	4	NOUN,OTHER
+affärsrelation	4	NOUN,OTHER
+ajabaja	4	OTHER
+aktieutdelningar	4	NOUN,OTHER	aktieutdelning
+allergin	4	NOUN,OTHER	allergi
+ambitionsnivån	4	NOUN,OTHER
+amorteringen	4	NOUN,OTHER	amortering
+analysförmåga	4	NOUN,OTHER
+andelslägenhet	4	NOUN,OTHER
+andningspaus	4	NOUN,OTHER
+anmälningen	4	NOUN,OTHER	anmälning
+arbetaryrken	4	NOUN,OTHER
+arbetsmoralen	4	NOUN,OTHER
+arbetsprover	4	NOUN,OTHER
+arbetsvisum	4	NOUN,OTHER
+arméchefen	4	NOUN,OTHER
+armékåren	4	NOUN,OTHER
+armés	4	NOUN,OTHER	armé
+askkoppar	4	NOUN,OTHER	askkopp
+attraktionslagen	4	NOUN,VERB
+avvisningar	4	NOUN,OTHER	avvisning
+badbyxorna	4	NOUN,OTHER
+bajamajor	4	NOUN,OTHER	bajamaja
+bakochfram	4	OTHER
+bandypuls	4	NOUN,OTHER
+banköverföring	4	NOUN,OTHER
+barnskrik	4	NOUN,VERB
+befolkningsutbytet	4	NOUN,OTHER
+befrielsearmé	4	NOUN,OTHER
+behandlings	4	NOUN,OTHER	behandling
+bensinbilar	4	NOUN,OTHER	bensinbil
+beställningssortiment	4	NOUN,OTHER
+biljettsläpp	4	NOUN,OTHER
+bläh	4	OTHER
+bodelningen	4	NOUN,OTHER	bodelning
+boendekostnad	4	NOUN,OTHER
+boendeplatser	4	NOUN,OTHER
+bortdömda	4	ADJECTIVE
+borttappat	4	VERB
+bortvald	4	VERB,ADJECTIVE
+bostadsbubbla	4	VERB
+bostadsministern	4	NOUN,OTHER
+bostadssituation	4	NOUN,OTHER
+bostadsägare	4	NOUN,OTHER
+brorsorna	4	NOUN,OTHER	brorsa
+brödfödan	4	NOUN,OTHER
+brödkniv	4	NOUN,OTHER
+busschaffisen	4	NOUN,OTHER
+byxlinningen	4	NOUN,OTHER
+bärsen	4	NOUN,OTHER
+bävrarna	4	NOUN,OTHER	bäver
+bögarnas	4	NOUN,OTHER	bög
+cateringfirma	4	NOUN,OTHER
+cellgift	4	NOUN,VERB,ADJECTIVE
+chaffis	4	NOUN,OTHER
+charken	4	NOUN,OTHER	chark
+chefsredaktör	4	NOUN,OTHER
+chippade	4	ADJECTIVE	chippad
+cigarretter	4	NOUN,OTHER	cigarrett
+cykelkläder	4	NOUN,VERB
+dataskärm	4	NOUN,OTHER
+datasystemet	4	NOUN,OTHER
+datorvana	4	NOUN,ADJECTIVE
+debattnivån	4	NOUN,OTHER
+dejtingsida	4	NOUN,VERB
+dessbättre	4	ADJECTIVE
+dillchips	4	NOUN,OTHER
+diskussionsämne	4	NOUN,OTHER
+djungelordspråk	4	NOUN,OTHER
+djäkla	4	ADJECTIVE
+driftar	4	VERB
+driftsform	4	NOUN,OTHER
+dumburken	4	NOUN,OTHER
+dygna	4	VERB
+dörrstopp	4	NOUN,OTHER
+ekonomiutbildning	4	NOUN,OTHER
+elcykeln	4	NOUN,OTHER	elcykel
+energiflödet	4	NOUN,OTHER
+energifylld	4	VERB,ADJECTIVE
+energifält	4	NOUN,OTHER
+ersättningssystem	4	NOUN,OTHER
+européernas	4	NOUN,OTHER	europé
+exets	4	NOUN,OTHER	ex
+expertområde	4	NOUN,OTHER
+extraarbete	4	NOUN,OTHER
+extrasäng	4	NOUN,OTHER
+extremare	4	ADJECTIVE
+facebooka	4	VERB
+fajter	4	NOUN,OTHER	fajt
+faktatext	4	NOUN,OTHER
+familjesemester	4	NOUN,OTHER
+fantasifoster	4	NOUN,OTHER
+farsas	4	NOUN,OTHER	farsa
+fastighetsavgiften	4	NOUN,OTHER
+fastlåsta	4	ADJECTIVE
+favoritdrink	4	NOUN,OTHER
+favoritleksak	4	NOUN,OTHER
+favoritmusik	4	NOUN,OTHER
+favoritperson	4	NOUN,OTHER
+favoritsport	4	NOUN,OTHER
+favoritsyssla	4	NOUN,VERB
+favoritämnen	4	NOUN,OTHER
+faxar	4	NOUN,OTHER	fax
+fiskelina	4	NOUN,OTHER
+fiskmåsarna	4	NOUN,OTHER	fiskmås
+fista	4	VERB
+flashigt	4	ADJECTIVE	flashig
+flirtande	4	NOUN,VERB,OTHER	flirta
+flygplansläge	4	NOUN,OTHER
+flygsäkerheten	4	NOUN,OTHER
+flygtider	4	NOUN,OTHER
+flyktingorgan	4	NOUN,OTHER
+flytvästen	4	NOUN,OTHER	flytväst
+fläskläpp	4	NOUN,OTHER
+flådiga	4	ADJECTIVE	flådig
+flådigt	4	ADJECTIVE,OTHER	flådig
+foldern	4	NOUN,OTHER	folder
+folkis	4	NOUN,OTHER
+formateringen	4	NOUN,OTHER	formatering
+fototips	4	NOUN,OTHER
+fraktkostnaden	4	NOUN,OTHER
+framgångsreceptet	4	NOUN,OTHER
+fransos	4	NOUN,OTHER
+frihetskänslan	4	NOUN,OTHER
+friskar	4	VERB
+friskvårdsbidrag	4	NOUN,VERB
+fruktstund	4	NOUN,OTHER
+fryspåsar	4	NOUN,OTHER	fryspåse
+fylleslag	4	NOUN,OTHER
+fyllot	4	NOUN,OTHER	fyllo
+fågelunge	4	NOUN,ADJECTIVE
+fåntrattar	4	NOUN,OTHER	fåntratt
+födelsedagsmiddag	4	NOUN,OTHER
+förhårdnader	4	NOUN,OTHER
+försörjda	4	ADJECTIVE
+förväntningen	4	NOUN,OTHER	förväntning
+galgar	4	NOUN,OTHER	galge
+gatuhörn	4	NOUN,OTHER
+genomförkyld	4	VERB
+genomkorrupt	4	ADJECTIVE
+genustrams	4	NOUN,OTHER
+gladligen	4	OTHER
+glasstårta	4	NOUN,VERB
+gluggen	4	NOUN,OTHER	glugg
+gnällbältet	4	NOUN,OTHER
+godisaffär	4	NOUN,OTHER
+grabbarnas	4	NOUN,OTHER	grabb
+granskarna	4	NOUN,OTHER	granskare
+grillningen	4	NOUN,OTHER	grillning
+gripenplan	4	NOUN,ADJECTIVE
+grisblod	4	NOUN,OTHER
+groggen	4	NOUN,OTHER	grogg
+grovsopor	4	NOUN,OTHER
+grunnar	4	VERB	grunna
+gräsklippning	4	NOUN,OTHER
+gråsossar	4	NOUN,OTHER
+grönsaksbuljong	4	NOUN,OTHER
+gudskelov	4	OTHER
+guldkort	4	NOUN,ADJECTIVE
+gullungar	4	NOUN,OTHER	gullunge
+gästkrönika	4	NOUN,OTHER
+hajat	4	VERB	haja
+halshuggningar	4	NOUN,OTHER	halshuggning
+halvlekens	4	NOUN,OTHER	halvlek
+halvtaskiga	4	ADJECTIVE
+halvtaskigt	4	ADJECTIVE,OTHER
+hamburgerbröd	4	NOUN,OTHER
+hammocken	4	NOUN,OTHER	hammock
+handikappat	4	ADJECTIVE	handikappad
+handlings	4	NOUN,OTHER	handling
+handlingsförlamade	4	VERB,ADJECTIVE
+handplockat	4	VERB	handplocka
+helatiden	4	NOUN,OTHER
+hemlisar	4	NOUN,OTHER	hemlis
+hinkarna	4	NOUN,OTHER	hink
+hockeyfrilla	4	NOUN,OTHER
+hockeymatchen	4	NOUN,OTHER
+hockeymatcher	4	NOUN,OTHER
+hockeypuls	4	NOUN,OTHER
+hundgodis	4	NOUN,OTHER
+hundkex	4	NOUN,OTHER
+hutlös	4	ADJECTIVE
+huvudkudden	4	NOUN,OTHER	huvudkudde
+hypat	4	VERB
+hyresvärdarna	4	NOUN,OTHER	hyresvärd
+hängavtal	4	NOUN,OTHER
+härnere	4	OTHER
+häromnatten	4	OTHER
+hästsvansen	4	NOUN,OTHER	hästsvans
+hårklyverier	4	NOUN,OTHER	hårklyveri
+högerfoten	4	NOUN,OTHER
+högskoleutbildad	4	VERB
+ickerökare	4	NOUN,OTHER
+identitetspolitiskt	4	ADJECTIVE
+idérik	4	ADJECTIVE
+idévärlden	4	NOUN,OTHER	idévärld
+ihopsydda	4	VERB
+ilandsproblem	4	NOUN,OTHER
+inbetalningen	4	NOUN,OTHER	inbetalning
+inbrottstjuvarna	4	NOUN,OTHER	inbrottstjuv
+incheckad	4	VERB
+informationsflöde	4	NOUN,OTHER
+informationskrig	4	NOUN,OTHER
+ingenvart	4	OTHER
+ingångsvärden	4	NOUN,OTHER
+inkassobolag	4	NOUN,OTHER
+inkastad	4	NOUN,OTHER
+inkorgen	4	NOUN,OTHER	inkorg
+innebandymatch	4	NOUN,OTHER
+inneklimat	4	NOUN,OTHER
+inplanerat	4	VERB,ADJECTIVE
+insupa	4	VERB
+integritetsfrågor	4	NOUN,OTHER
+internetcafé	4	NOUN,OTHER
+internetsäkerhet	4	NOUN,OTHER
+intressantast	4	ADJECTIVE
+jaktlicens	4	NOUN,OTHER
+jaktsäsongen	4	NOUN,OTHER
+jalapeños	4	NOUN,OTHER	jalapeño
+jobbintervjuer	4	NOUN,OTHER
+jobbsökandet	4	NOUN,OTHER
+joinat	4	VERB	joina
+jointen	4	NOUN,OTHER	joint
+jordgubbsglass	4	NOUN,OTHER
+jucka	4	VERB
+jularna	4	NOUN,OTHER	jul
+jädrigt	4	ADJECTIVE
+jäkeln	4	NOUN,OTHER	jäkel
+jämställdhetsbonus	4	NOUN,OTHER
+järnkoll	4	NOUN,OTHER
+järnvägsunderhåll	4	NOUN,VERB
+järvar	4	NOUN,OTHER	järv
+jättearga	4	ADJECTIVE
+jättebebis	4	NOUN,OTHER
+jättelite	4	ADJECTIVE
+jätteorolig	4	ADJECTIVE
+jättesjuk	4	ADJECTIVE
+jättesnällt	4	ADJECTIVE
+jättestark	4	ADJECTIVE
+jättesvår	4	ADJECTIVE
+jättetaggad	4	VERB
+jättevanligt	4	ADJECTIVE
+kaldéer	4	NOUN,OTHER
+karensdagar	4	NOUN,OTHER	karensdag
+karriärtjänster	4	NOUN,OTHER
+kilopris	4	NOUN,OTHER
+klabbet	4	NOUN,OTHER
+klimatomställning	4	NOUN,OTHER
+klisterlappar	4	VERB
+klubbchefen	4	NOUN,OTHER
+klubbägaren	4	NOUN,OTHER
+klumpeduns	4	NOUN,OTHER
+kneget	4	NOUN,OTHER	kneg
+knivbeväpnad	4	VERB,ADJECTIVE
+knuffen	4	NOUN,OTHER	knuff
+knähundar	4	NOUN,OTHER	knähund
+knäppskallar	4	NOUN,OTHER	knäppskalle
+knäskålar	4	NOUN,OTHER	knäskål
+kompetensregnet	4	NOUN,OTHER
+konferenssamtal	4	NOUN,OTHER
+kontaktlista	4	NOUN,VERB
+kontorsarbetare	4	NOUN,OTHER
+kontorsstol	4	NOUN,OTHER
+kontrollstation	4	NOUN,OTHER
+kortbetalningar	4	NOUN,OTHER	kortbetalning
+kortuppgifter	4	NOUN,OTHER
+kramare	4	NOUN,OTHER
+kreditvärdig	4	ADJECTIVE
+krisa	4	VERB
+kryddningen	4	NOUN,OTHER	kryddning
+kuggad	4	VERB	kugga
+kuggat	4	VERB	kugga
+kulturnatt	4	NOUN,OTHER
+kunskapstest	4	NOUN,OTHER
+kursmaterialet	4	NOUN,OTHER
+kutat	4	VERB	kuta
+kvarting	4	NOUN,OTHER
+kvinnojourerna	4	NOUN,OTHER	kvinnojour
+kvinnolobby	4	NOUN,OTHER
+kvinnoproblem	4	NOUN,OTHER
+kärringarna	4	NOUN,OTHER	kärring
+kåkfarare	4	NOUN,OTHER
+kölapp	4	NOUN,OTHER
+könsapartheid	4	NOUN,OTHER
+köttbullen	4	NOUN,OTHER	köttbulle
+köttfria	4	VERB,ADJECTIVE
+kötthalt	4	NOUN,ADJECTIVE
+köttkonsumtionen	4	NOUN,OTHER
+labbarna	4	NOUN,OTHER	labb
+labbrapport	4	NOUN,OTHER
+lagförda	4	ADJECTIVE
+landslagsuppehåll	4	NOUN,VERB
+landställe	4	NOUN,OTHER
+larmtjänst	4	NOUN,OTHER
+leveransdatum	4	NOUN,OTHER
+lillemans	4	NOUN,OTHER
+linsgryta	4	NOUN,OTHER
+linslus	4	NOUN,OTHER
+litteraturtips	4	NOUN,OTHER
+livskunskap	4	NOUN,OTHER
+livsstilsval	4	NOUN,ADJECTIVE
+lunchdejt	4	NOUN,OTHER
+lustigheter	4	VERB
+lustigkurrar	4	NOUN,OTHER	lustigkurre
+lägenhetsvisning	4	NOUN,OTHER
+läspar	4	VERB
+löneadministratör	4	NOUN,OTHER
+löneförhandling	4	NOUN,OTHER
+lönehöjningar	4	NOUN,OTHER	lönehöjning
+lönespridning	4	NOUN,OTHER
+löneökningen	4	NOUN,OTHER	löneökning
+lördagsnatt	4	NOUN,OTHER
+machokultur	4	NOUN,OTHER
+machokulturen	4	NOUN,OTHER
+mackapär	4	NOUN,OTHER
+mackarna	4	NOUN,OTHER	mack
+magarna	4	NOUN,OTHER	mage
+mailutskick	4	NOUN,OTHER
+malliga	4	ADJECTIVE	mallig
+mandlarna	4	NOUN,OTHER	mandel
+manicken	4	NOUN,OTHER	manick
+mardrömmarna	4	NOUN,OTHER	mardröm
+markkontakt	4	NOUN,OTHER
+marknadskrafter	4	NOUN,OTHER
+massagesalong	4	NOUN,OTHER
+massutmaning	4	NOUN,OTHER
+matlagningskurs	4	NOUN,OTHER
+matsäcken	4	NOUN,OTHER	matsäck
+matvrak	4	NOUN,OTHER
+mediaföretag	4	NOUN,VERB
+mediebilden	4	NOUN,OTHER
+mediehusen	4	NOUN,OTHER
+mensblod	4	NOUN,OTHER
+middagsgäster	4	NOUN,OTHER
+miljardindustri	4	NOUN,OTHER
+miljövänner	4	NOUN,OTHER
+missbruksproblematik	4	NOUN,OTHER
+missfärgad	4	VERB
+mittplan	4	NOUN,ADJECTIVE
+mobildata	4	NOUN,OTHER
+mobilsajt	4	NOUN,OTHER
+modevecka	4	NOUN,VERB
+modeveckan	4	NOUN,OTHER
+morgonljuset	4	NOUN,OTHER
+morsning	4	OTHER
+mottagningssystemet	4	NOUN,OTHER
+mumsiga	4	ADJECTIVE	mumsig
+munnarna	4	NOUN,OTHER	mun
+månadsavgiften	4	NOUN,OTHER
+måndagkväll	4	NOUN,OTHER
+mötesrummet	4	NOUN,OTHER
+nagelband	4	NOUN,VERB
+namnskyltar	4	NOUN,OTHER	namnskylt
+nattlampa	4	NOUN,OTHER
+nattvandra	4	VERB
+naturkompaniet	4	NOUN,OTHER
+nikotinplåster	4	NOUN,OTHER
+nybäddad	4	ADJECTIVE
+nyhetssidor	4	NOUN,OTHER
+närodlade	4	ADJECTIVE	närodlad
+någonslags	4	NOUN,OTHER
+nöff	4	OTHER
+obönhörligen	4	OTHER
+oljebyte	4	NOUN,OTHER
+opinionsmätningen	4	NOUN,OTHER	opinionsmätning
+ordningsfråga	4	NOUN,VERB
+originalbilden	4	NOUN,OTHER
+orkidéerna	4	NOUN,OTHER	orkidé
+ostoppbara	4	ADJECTIVE	ostoppbar
+pacemakern	4	NOUN,OTHER	pacemaker
+pannbiffar	4	NOUN,OTHER	pannbiff
+parallellklass	4	NOUN,OTHER
+partaja	4	VERB
+partikultur	4	NOUN,OTHER
+peakar	4	VERB
+peddo	4	NOUN,OTHER
+pensionsgrundande	4	VERB
+personalfest	4	NOUN,OTHER
+pissoaren	4	NOUN,OTHER	pissoar
+pissväder	4	NOUN,OTHER
+pjåkig	4	ADJECTIVE
+plinten	4	NOUN,OTHER	plint
+plockare	4	NOUN,OTHER
+ploppade	4	VERB	ploppa
+plåtningen	4	NOUN,OTHER	plåtning
+polisbilarna	4	NOUN,OTHER	polisbil
+polisrapporten	4	NOUN,OTHER
+poolparty	4	NOUN,OTHER
+porttelefon	4	NOUN,OTHER
+postmeddelanden	4	NOUN,OTHER
+premiärseger	4	NOUN,OTHER
+pressinformatör	4	NOUN,OTHER
+prestationskrav	4	NOUN,OTHER
+printas	4	VERB
+printat	4	VERB
+problembeskrivning	4	NOUN,OTHER
+processar	4	VERB	processa
+propagandamaskinen	4	NOUN,OTHER
+propparna	4	NOUN,OTHER	propp
+proteinkällor	4	NOUN,OTHER
+proteinshake	4	NOUN,OTHER
+provledare	4	NOUN,ADJECTIVE
+psykossjukdom	4	NOUN,OTHER
+publikhavet	4	NOUN,OTHER
+puckarna	4	NOUN,OTHER	puck
+puddingen	4	NOUN,OTHER	pudding
+pushade	4	VERB,ADJECTIVE	pusha
+pushat	4	VERB,ADJECTIVE	pusha
+pusslar	4	VERB	pussla
+pärmarna	4	NOUN,OTHER	pärm
+påtända	4	ADJECTIVE	påtänd
+raringar	4	NOUN,OTHER	raring
+rasiststämpel	4	NOUN,OTHER
+rastgården	4	NOUN,OTHER	rastgård
+rattfulla	4	ADJECTIVE
+reflexvästar	4	NOUN,OTHER	reflexväst
+registerutdrag	4	NOUN,OTHER
+rehabträning	4	NOUN,OTHER
+relationsstatus	4	NOUN,OTHER
+renoveringsobjekt	4	NOUN,OTHER
+reservdelarna	4	NOUN,OTHER	reservdel
+restaurangchefen	4	NOUN,OTHER
+returbiljett	4	NOUN,OTHER
+revanschsugna	4	ADJECTIVE
+rikskändis	4	NOUN,OTHER
+ringmuskeln	4	NOUN,OTHER	ringmuskel
+riskkapitalisterna	4	NOUN,OTHER
+rullandes	4	VERB
+ryggan	4	NOUN,OTHER	rygga
+ryggmassage	4	NOUN,OTHER
+rännskita	4	NOUN,OTHER
+rättsystemet	4	NOUN,OTHER
+rödvinet	4	NOUN,OTHER	rödvin
+röjar	4	VERB	röja
+röntgenbilderna	4	NOUN,OTHER
+röstbrevlådan	4	NOUN,OTHER
+röstmottagare	4	NOUN,OTHER
+salladsdressing	4	NOUN,OTHER
+scanningen	4	NOUN,OTHER	scanning
+semestrarna	4	NOUN,OTHER	semester
+seriekrock	4	NOUN,OTHER
+silkesvantar	4	NOUN,OTHER
+silverfiskar	4	NOUN,OTHER	silverfisk
+silverlake	4	NOUN,OTHER
+singelmamma	4	NOUN,OTHER
+sjas	4	OTHER
+sjukhuskläder	4	NOUN,VERB
+skannern	4	NOUN,OTHER	skanner
+skateparken	4	NOUN,OTHER
+skattekonto	4	NOUN,OTHER
+skattelättnad	4	NOUN,OTHER
+skatteåterbäringen	4	NOUN,OTHER	skatteåterbäring
+skattmasen	4	NOUN,OTHER
+skiktröntgen	4	NOUN,OTHER
+skitfult	4	ADJECTIVE
+skitjobbig	4	ADJECTIVE
+skitkallt	4	ADJECTIVE
+skitsmart	4	ADJECTIVE
+skitstora	4	NOUN,OTHER
+skitstorm	4	NOUN,OTHER
+skittrist	4	ADJECTIVE
+skittråkiga	4	ADJECTIVE
+skolkatalogen	4	NOUN,OTHER
+skolplan	4	NOUN,ADJECTIVE
+skuffen	4	NOUN,OTHER	skuff
+skugg	4	VERB	skugga
+skumbad	4	NOUN,OTHER
+skyddsänglar	4	NOUN,OTHER	skyddsängel
+skyddsåtgärd	4	NOUN,OTHER
+slagningar	4	NOUN,OTHER	slagning
+slutbetyget	4	NOUN,OTHER
+slutspelat	4	VERB
+släckare	4	NOUN,OTHER
+smakprover	4	NOUN,OTHER
+smakstart	4	NOUN,OTHER
+smarriga	4	ADJECTIVE	smarrig
+smartskaft	4	NOUN,OTHER
+smockfullt	4	ADJECTIVE	smockfull
+smutsade	4	VERB,ADJECTIVE	smutsa
+smutsat	4	VERB,ADJECTIVE	smutsa
+snabbnudlar	4	NOUN,OTHER
+snackats	4	VERB	snacka
+snapsar	4	NOUN,VERB,OTHER	snaps
+snarkningar	4	NOUN,OTHER	snarkning
+snicksnack	4	NOUN,OTHER
+snippan	4	NOUN,OTHER	snippa
+snortar	4	VERB	snorta
+snögubbar	4	NOUN,OTHER	snögubbe
+soluppgångar	4	NOUN,OTHER	soluppgång
+somligt	4	ADJECTIVE,OTHER
+sommarvikarier	4	NOUN,OTHER
+spargrisen	4	NOUN,OTHER	spargris
+sparkarna	4	NOUN,OTHER	spark
+sparrisen	4	NOUN,OTHER	sparris
+specialbeställa	4	VERB
+spelförslag	4	NOUN,OTHER
+spelreklam	4	NOUN,OTHER
+spelstopp	4	NOUN,OTHER
+spelsugen	4	VERB
+splittar	4	NOUN,OTHER	split
+spotifylista	4	NOUN,VERB
+sprejade	4	VERB	spreja
+språkcafé	4	NOUN,OTHER
+standardförfarande	4	NOUN,VERB
+startkablar	4	NOUN,OTHER	startkabel
+stendött	4	VERB,ADJECTIVE
+stengolvet	4	NOUN,OTHER
+storbild	4	NOUN,OTHER
+storebrors	4	NOUN,OTHER	storebror
+stormförtjust	4	VERB,ADJECTIVE
+storstads	4	NOUN,OTHER	storstad
+stressfaktor	4	NOUN,OTHER
+strippklubben	4	NOUN,OTHER	strippklubb
+studentfesten	4	NOUN,OTHER
+studentfester	4	NOUN,OTHER
+studielånet	4	NOUN,OTHER
+stuvningen	4	NOUN,OTHER	stuvning
+styrkekram	4	NOUN,OTHER
+städpersonal	4	NOUN,OTHER
+stöddiga	4	ADJECTIVE	stöddig
+störtsköna	4	ADJECTIVE	störtskön
+superfort	4	NOUN,OTHER
+superhemliga	4	ADJECTIVE
+superrika	4	ADJECTIVE
+supersmart	4	ADJECTIVE
+supertalang	4	NOUN,OTHER
+svartmögel	4	NOUN,OTHER
+systemtekniker	4	NOUN,OTHER
+systerpartier	4	NOUN,OTHER
+säkerhetskopia	4	NOUN,OTHER
+sängläge	4	NOUN,OTHER
+sökfunktionen	4	NOUN,OTHER
+sönderstressad	4	VERB
+sörru	4	OTHER
+sötsliskig	4	ADJECTIVE
+tacokrydda	4	NOUN,VERB
+tankekontroll	4	NOUN,OTHER
+tasken	4	NOUN,OTHER
+taxichaffis	4	NOUN,OTHER
+telefonintervju	4	NOUN,OTHER
+telefonkonferens	4	NOUN,OTHER
+telefonkort	4	NOUN,ADJECTIVE
+telefonmöte	4	NOUN,OTHER
+telefonräkning	4	NOUN,OTHER
+tennisskor	4	NOUN,OTHER
+tepåsar	4	NOUN,OTHER	tepåse
+terminsstart	4	NOUN,OTHER
+terrorfinansiering	4	NOUN,OTHER
+tightare	4	ADJECTIVE
+tipptopp	4	ADJECTIVE
+tittandes	4	VERB
+tjacka	4	VERB
+tjafsat	4	VERB	tjafsa
+tjallare	4	NOUN,OTHER
+tjejnamn	4	NOUN,OTHER
+tjurruset	4	NOUN,OTHER
+toalettartiklar	4	NOUN,OTHER
+toarullen	4	NOUN,OTHER	toarulle
+toleransnivå	4	NOUN,OTHER
+toppmatch	4	NOUN,OTHER
+toppnyhet	4	NOUN,OTHER
+trackar	4	VERB	tracka
+tradig	4	ADJECTIVE
+trafikfara	4	NOUN,VERB
+traggla	4	VERB
+tranbärsjuice	4	NOUN,OTHER
+tretti	4	OTHER
+trotsåldern	4	NOUN,OTHER
+trottoarkant	4	NOUN,OTHER
+trottoarkanten	4	NOUN,OTHER
+trädgårdsmässan	4	NOUN,OTHER
+trädgårdsmöblerna	4	NOUN,OTHER
+träningsbyxor	4	NOUN,OTHER
+träningshelg	4	NOUN,OTHER
+tuffhet	4	NOUN,OTHER
+turnébuss	4	NOUN,OTHER
+tvååringen	4	NOUN,OTHER	tvååring
+tömmarna	4	NOUN,OTHER
+töntarna	4	NOUN,OTHER	tönt
+uppfälld	4	VERB
+uppförsbacken	4	NOUN,OTHER	uppförsbacke
+upphovsrättsindustrin	4	NOUN,OTHER
+upphovsrättsinnehavaren	4	NOUN,OTHER
+uppladdningar	4	NOUN,OTHER
+uppätet	4	ADJECTIVE
+utbölingar	4	NOUN,OTHER	utböling
+utekvällen	4	NOUN,OTHER	utekväll
+utjämningen	4	NOUN,OTHER	utjämning
+utlämningsstället	4	NOUN,OTHER
+utredningsenheten	4	NOUN,OTHER
+utredningstjänst	4	NOUN,OTHER
+uttröttande	4	VERB
+vaktmästeriet	4	NOUN,OTHER	vaktmästeri
+vanföreställningen	4	NOUN,OTHER	vanföreställning
+vapenskåpet	4	NOUN,OTHER
+vardagsrutiner	4	NOUN,OTHER
+varmchoklad	4	NOUN,OTHER
+vattendunkar	4	VERB
+vattenstämpel	4	NOUN,OTHER
+vattuman	4	NOUN,OTHER
+veckopengen	4	NOUN,OTHER	veckopeng
+vegankost	4	NOUN,OTHER
+videoövervakning	4	NOUN,OTHER
+vinschen	4	NOUN,OTHER	vinsch
+visdomständerna	4	NOUN,OTHER	visdomstand
+vitamintillskott	4	NOUN,OTHER
+vovvar	4	NOUN,OTHER	vovve
+vänsterblivna	4	ADJECTIVE
+värdeminskningen	4	NOUN,OTHER	värdeminskning
+värdeökningen	4	NOUN,OTHER	värdeökning
+värdlandsavtalet	4	NOUN,OTHER
+världspolis	4	NOUN,OTHER
+värvare	4	NOUN,OTHER
+våffeldagen	4	NOUN,OTHER	våffeldag
+våldshandling	4	NOUN,OTHER
+yrkesarmé	4	NOUN,OTHER
+ätandes	4	NOUN,OTHER
+ålderstest	4	NOUN,OTHER
+ångerrätten	4	NOUN,OTHER
+ångestladdat	4	VERB
+återbäringen	4	NOUN,OTHER	återbäring
+öppensinnade	4	ADJECTIVE
+överjävlig	4	ADJECTIVE
 rovflugor	3	OTHER
 styltflugor	3	OTHER
 bladmossart	3	OTHER
@@ -153999,7 +155896,7 @@ belåtna	3	ADJECTIVE	belåten
 berömvärt	3	ADJECTIVE	berömvärd
 berömvärda	3	ADJECTIVE	berömvärd
 beskare	3	ADJECTIVE	besk
-betagna	3	ADJECTIVE	betagen
+betagna	3	ADJECTIVE	beta
 bitet	3	ADJECTIVE	bita
 blanke	3	ADJECTIVE	blank
 blekast	3	ADJECTIVE	blek
@@ -154040,7 +155937,7 @@ erotiske	3	ADJECTIVE	erotisk
 fasansfulle	3	ADJECTIVE	fasansfull
 fiberoptiskt	3	ADJECTIVE	fiberoptisk
 filosofiske	3	ADJECTIVE	filosofisk
-finhackade	3	ADJECTIVE	finhackad
+finhackade	3	ADJECTIVE	finhacka
 fjolligt	3	ADJECTIVE	fjollig
 flintskalliga	3	ADJECTIVE	flintskallig
 fluffigare	3	ADJECTIVE	fluffig
@@ -154377,6 +156274,1089 @@ ytligaste	3	ADJECTIVE	ytlig
 öppne	3	ADJECTIVE	öppen
 överkänsligt	3	ADJECTIVE	överkänslig
 översållat	3	ADJECTIVE	översållad
+addade	3	VERB	adda
+administrationsavgift	3	NOUN,OTHER
+affärsavtal	3	NOUN,OTHER
+affärsmöten	3	NOUN,OTHER
+ajöss	3	OTHER
+alfahane	3	NOUN,OTHER
+allergimedicin	3	NOUN,OTHER
+allesamman	3	OTHER
+allianspolitiker	3	NOUN,OTHER
+allégatan	3	NOUN,OTHER
+amerikanarnas	3	NOUN,OTHER	amerikanare
+anläggare	3	NOUN,OTHER
+annonsplatser	3	NOUN,OTHER
+anställningarna	3	NOUN,OTHER	anställning
+anställningsbevis	3	NOUN,OTHER
+antagningar	3	NOUN,OTHER	antagning
+antagningsbesked	3	NOUN,OTHER
+antagningsbeskedet	3	NOUN,OTHER	antagningsbesked
+arbetarbakgrund	3	NOUN,OTHER
+arbetskläderna	3	NOUN,OTHER	arbetskläder
+arbetsvägran	3	NOUN,OTHER
+armémuseum	3	NOUN,OTHER
+arméofficer	3	NOUN,OTHER
+asylindustrin	3	NOUN,OTHER
+asyllagen	3	NOUN,OTHER	asyllag
+asylreglerna	3	NOUN,OTHER
+asylstopp	3	NOUN,OTHER
+ateljéerna	3	NOUN,OTHER	ateljé
+automatväxlad	3	VERB
+avfallskvarn	3	NOUN,OTHER
+avgångselever	3	NOUN,OTHER
+avlösare	3	NOUN,OTHER
+avskedsmiddag	3	NOUN,OTHER
+avslutningsmiddag	3	NOUN,OTHER
+avsläppt	3	VERB
+avvisningen	3	NOUN,OTHER	avvisning
+axellångt	3	ADJECTIVE
+babykläder	3	NOUN,VERB
+badrockar	3	NOUN,OTHER	badrock
+bajskorvar	3	NOUN,OTHER	bajskorv
+bakdelar	3	NOUN,OTHER	bakdel
+bananpannkaka	3	NOUN,OTHER
+banestation	3	NOUN,OTHER
+bangat	3	VERB	banga
+bankkortet	3	NOUN,OTHER
+bankskatt	3	NOUN,OTHER
+barnidrott	3	NOUN,OTHER
+barnstolen	3	NOUN,OTHER	barnstol
+barnvåldtäkter	3	NOUN,OTHER
+basketmatch	3	NOUN,OTHER
+batikhäxorna	3	NOUN,OTHER	batikhäxa
+batterinivå	3	NOUN,OTHER
+befolkningsmängden	3	NOUN,OTHER
+befrielsearmén	3	NOUN,OTHER	befrielsearmé
+besparingen	3	NOUN,OTHER	besparing
+betonggolv	3	NOUN,OTHER
+betygar	3	VERB	betyga
+bibliotekskort	3	NOUN,ADJECTIVE
+bidragsbrott	3	NOUN,OTHER
+bildläraren	3	NOUN,OTHER
+bildsökning	3	NOUN,OTHER
+biljettkontroll	3	NOUN,OTHER
+bilradion	3	NOUN,OTHER	bilradio
+bilringar	3	NOUN,OTHER	bilring
+bjudningen	3	NOUN,OTHER	bjudning
+blickstilla	3	OTHER
+blockkedja	3	NOUN,VERB
+blodsmak	3	NOUN,OTHER
+blodtrycksmedicin	3	NOUN,OTHER
+blodådror	3	NOUN,OTHER	blodåder
+blåbärsmuffins	3	NOUN,OTHER
+blåvalar	3	NOUN,OTHER	blåval
+blödningarna	3	NOUN,OTHER	blödning
+boendekostnaden	3	NOUN,OTHER
+bombare	3	NOUN,OTHER
+bombaren	3	NOUN,OTHER	bombare
+bomberjackor	3	NOUN,OTHER
+bombgrupp	3	NOUN,OTHER
+bombhotade	3	VERB
+bombtekniker	3	NOUN,OTHER
+bongar	3	NOUN,OTHER	bong
+bonnläppar	3	NOUN,OTHER	bonnläpp
+bonusfråga	3	NOUN,VERB
+bordskanten	3	NOUN,OTHER
+bortasektionen	3	NOUN,OTHER
+bortasupportrar	3	NOUN,OTHER
+bortjagade	3	VERB
+bortkopplade	3	VERB,ADJECTIVE
+bortslösade	3	VERB
+borttagningen	3	NOUN,OTHER	borttagning
+bostadsobligationer	3	NOUN,OTHER
+bostadsrättsmarknaden	3	NOUN,OTHER
+brakförlust	3	NOUN,OTHER
+brandalarm	3	NOUN,OTHER
+brandmännens	3	NOUN,OTHER	brandman
+brottslingars	3	NOUN,OTHER	brottsling
+brottsmisstänkt	3	VERB,ADJECTIVE
+brunsmeta	3	VERB
+brushan	3	NOUN,OTHER
+brusreducering	3	NOUN,OTHER
+bruttan	3	NOUN,OTHER	brutta
+bruttolönen	3	NOUN,OTHER
+bränslepumpen	3	NOUN,OTHER	bränslepump
+bråkstakarna	3	NOUN,OTHER	bråkstake
+bråvallafestivalen	3	NOUN,OTHER
+bröla	3	VERB
+brölar	3	VERB	bröla
+budgetmotion	3	NOUN,OTHER
+bufféer	3	NOUN,OTHER	buffé
+bultpistol	3	NOUN,OTHER
+bunken	3	NOUN,OTHER	bunke
+busfrö	3	NOUN,OTHER
+busslaster	3	NOUN,OTHER
+busungar	3	NOUN,OTHER	busunge
+byggjobb	3	NOUN,OTHER
+byggtakten	3	NOUN,OTHER
+bängen	3	NOUN,OTHER	bäng
+bärgaren	3	NOUN,OTHER	bärgare
+bästavänner	3	NOUN,OTHER
+bästisen	3	NOUN,OTHER	bästis
+bögig	3	ADJECTIVE
+bökiga	3	ADJECTIVE	bökig
+böngroddar	3	NOUN,OTHER
+cancerpatient	3	NOUN,OTHER
+cellprov	3	NOUN,OTHER
+centralkommitté	3	NOUN,OTHER
+centralkommittén	3	NOUN,OTHER	centralkommitté
+chefsrollen	3	NOUN,OTHER
+chiligryta	3	NOUN,OTHER
+chillade	3	VERB	chilla
+chippad	3	ADJECTIVE
+chipspåsen	3	NOUN,OTHER	chipspåse
+chokladbollarna	3	NOUN,OTHER	chokladboll
+cirkusdjur	3	NOUN,OTHER
+cykelfält	3	NOUN,OTHER
+cykelhjälmen	3	NOUN,OTHER	cykelhjälm
+cykelinfrastruktur	3	NOUN,OTHER
+cykelolyckor	3	NOUN,OTHER
+danskurs	3	NOUN,OTHER
+danslektion	3	NOUN,OTHER
+dansskor	3	NOUN,VERB
+dasspapper	3	NOUN,OTHER
+datakunskap	3	NOUN,OTHER
+dedikerar	3	VERB
+definitionsfråga	3	NOUN,VERB
+deltidsbrandmän	3	NOUN,OTHER	deltidsbrandman
+deppade	3	VERB,ADJECTIVE	deppa
+depåerna	3	NOUN,OTHER	depå
+diarréer	3	NOUN,OTHER	diarré
+dieselskatt	3	NOUN,OTHER
+dillkött	3	NOUN,OTHER
+direktbetalning	3	NOUN,OTHER
+direktlänkar	3	VERB
+direktnummer	3	NOUN,OTHER
+diskrimineringsgrund	3	NOUN,ADJECTIVE
+diskrimineringsgrunderna	3	NOUN,OTHER
+distansskott	3	NOUN,VERB
+distriktsstämma	3	NOUN,VERB
+dithän	3	OTHER
+djungelvrål	3	NOUN,OTHER
+djurklinik	3	NOUN,OTHER
+dojor	3	NOUN,OTHER	doja
+dollarna	3	NOUN,OTHER	dollar
+domarnivån	3	NOUN,OTHER
+dricksa	3	VERB
+drogvanor	3	NOUN,OTHER
+drömläge	3	NOUN,OTHER
+drömyrke	3	NOUN,OTHER
+dugges	3	VERB	dugga
+dundersuccé	3	NOUN,OTHER
+dyrgripar	3	NOUN,OTHER	dyrgrip
+dödaren	3	NOUN,OTHER
+dödtid	3	NOUN,OTHER
+dötrist	3	ADJECTIVE
+effektiviseringen	3	NOUN,OTHER	effektivisering
+efterjobbet	3	NOUN,OTHER
+eftersnacket	3	NOUN,OTHER	eftersnack
+egendoms	3	NOUN,OTHER	egendom
+egenremiss	3	NOUN,OTHER
+egenutgivare	3	NOUN,OTHER
+endorfinerna	3	NOUN,OTHER	endorfin
+energiingenjör	3	NOUN,OTHER
+ensamhushåll	3	NOUN,OTHER
+entreprenörsanda	3	NOUN,OTHER
+entréhall	3	NOUN,OTHER
+ersättningsbussar	3	NOUN,OTHER	ersättningsbuss
+examens	3	NOUN,OTHER	examen
+examinatorn	3	NOUN,OTHER
+experthjälp	3	NOUN,VERB
+extrasändning	3	NOUN,OTHER
+fackanslutna	3	ADJECTIVE
+faktagranska	3	VERB
+faktakollar	3	NOUN,OTHER	faktakoll
+falafeln	3	NOUN,OTHER	falafel
+familjeföreställning	3	NOUN,OTHER
+familjehögtid	3	NOUN,OTHER
+fanet	3	NOUN,OTHER	fan
+fariséerna	3	NOUN,OTHER
+fastanställd	3	VERB,ADJECTIVE
+fastpris	3	NOUN,OTHER
+fastskruvad	3	VERB
+fattigdomsgräns	3	NOUN,OTHER
+favoritavsnitt	3	NOUN,OTHER
+favoritcitat	3	NOUN,OTHER
+favoritgodis	3	NOUN,OTHER
+felciterad	3	VERB
+felplacerade	3	VERB,ADJECTIVE
+femtielva	3	ADJECTIVE
+fetton	3	NOUN,OTHER	fetto
+fettskatt	3	NOUN,OTHER
+fifflande	3	VERB	fiffla
+fikonspråk	3	NOUN,OTHER
+filmklubben	3	NOUN,OTHER	filmklubb
+finka	3	NOUN,OTHER
+fipplar	3	VERB	fippla
+firre	3	NOUN,OTHER
+fisketuren	3	NOUN,OTHER
+fixaren	3	NOUN,OTHER	fixare
+fjuttigt	3	ADJECTIVE	fjuttig
+flarra	3	NOUN,OTHER
+flexpension	3	NOUN,OTHER
+flummar	3	VERB	flumma
+flygbladsutdelning	3	NOUN,OTHER
+flygrädsla	3	NOUN,OTHER
+flyktingförläggningen	3	NOUN,OTHER	flyktingförläggning
+flyktingmottagningen	3	NOUN,OTHER	flyktingmottagning
+flyktrisk	3	NOUN,OTHER
+flärpen	3	NOUN,OTHER	flärp
+fläskiga	3	ADJECTIVE	fläskig
+foderbrist	3	NOUN,VERB
+folksjukdom	3	NOUN,OTHER
+fondkonto	3	NOUN,OTHER
+fordonsregistret	3	NOUN,OTHER
+formstarkt	3	ADJECTIVE
+fotbollskväll	3	NOUN,OTHER
+fotoaffär	3	NOUN,OTHER
+fotosession	3	NOUN,OTHER
+fraktbolag	3	NOUN,OTHER
+framficka	3	NOUN,OTHER
+framgångsrecept	3	NOUN,OTHER
+framtidsyrke	3	NOUN,OTHER
+fransosen	3	NOUN,OTHER	fransos
+fredagsmorgon	3	NOUN,OTHER
+frissa	3	NOUN,OTHER
+frisörsalonger	3	NOUN,OTHER
+fritidsgårdarna	3	NOUN,OTHER	fritidsgård
+frullen	3	NOUN,OTHER	frulle
+frånkopplat	3	VERB,ADJECTIVE
+fyrhjulingen	3	NOUN,OTHER	fyrhjuling
+fängelseplatser	3	NOUN,OTHER
+färdigbehandlade	3	VERB,ADJECTIVE
+färdigutbildade	3	VERB
+föraningar	3	NOUN,OTHER	föraning
+förbrukningsvara	3	NOUN,VERB
+fördomen	3	NOUN,OTHER	fördom
+föreläsningssalen	3	NOUN,OTHER	föreläsningssal
+förjäkla	3	OTHER
+förkylningsvirus	3	NOUN,OTHER
+förlovningsringar	3	NOUN,OTHER	förlovningsring
+förlovningsringen	3	NOUN,OTHER	förlovningsring
+förolämpningarna	3	NOUN,OTHER	förolämpning
+förslutna	3	ADJECTIVE
+förstakedjan	3	NOUN,OTHER
+försäkringsbrev	3	NOUN,OTHER
+försäljningssuccé	3	NOUN,OTHER
+förtidspensionerad	3	VERB
+förtidspensionärer	3	NOUN,OTHER
+förtidsröstningen	3	NOUN,OTHER	förtidsröstning
+förtroendesiffror	3	NOUN,OTHER
+förvaringsskåp	3	NOUN,OTHER
+gaffla	3	VERB
+gafflarna	3	NOUN,OTHER	gaffel
+galenpanna	3	NOUN,OTHER
+gallskrika	3	VERB
+garageuppfarten	3	NOUN,OTHER
+geggig	3	ADJECTIVE
+geggigt	3	ADJECTIVE	geggig
+gelégodis	3	NOUN,OTHER
+geniknölarna	3	NOUN,OTHER	geniknöl
+genomsnäll	3	ADJECTIVE
+genomsvett	3	NOUN,VERB
+genusperspektivet	3	NOUN,OTHER
+gjutjärnspanna	3	NOUN,OTHER
+glasspinnar	3	NOUN,OTHER	glasspinne
+glutenallergiker	3	NOUN,OTHER
+glädjerika	3	ADJECTIVE
+godisbiten	3	VERB,ADJECTIVE
+gratisprover	3	NOUN,OTHER
+grensle	3	OTHER
+grundlönen	3	NOUN,OTHER
+grundproblem	3	NOUN,OTHER
+grunnat	3	VERB	grunna
+gruppfoto	3	NOUN,OTHER
+gruppmöte	3	NOUN,OTHER
+grupprummet	3	NOUN,OTHER
+gränsle	3	OTHER
+grönalund	3	NOUN,OTHER
+grönbete	3	NOUN,VERB
+gubbjäveln	3	NOUN,OTHER	gubbjävel
+guldhjärtat	3	NOUN,OTHER
+guldpengar	3	NOUN,OTHER	guldpeng
+gullegris	3	NOUN,OTHER
+gullmars	3	NOUN,OTHER
+gymnasiekurser	3	NOUN,OTHER
+gympadojor	3	NOUN,OTHER
+gängrelaterat	3	VERB
+gäststugan	3	NOUN,OTHER
+halskedja	3	NOUN,VERB
+halsmandlar	3	NOUN,OTHER	halsmandel
+halvdålig	3	ADJECTIVE
+halvkass	3	NOUN,OTHER
+halvkilo	3	NOUN,OTHER
+halvsida	3	NOUN,VERB
+halvsova	3	VERB
+hamnkaptenen	3	NOUN,OTHER
+handikappanpassning	3	NOUN,OTHER
+handikapporganisationer	3	NOUN,OTHER
+handjobb	3	NOUN,OTHER
+handplocka	3	VERB
+handtralla	3	NOUN,OTHER
+hatthylla	3	NOUN,VERB
+havsluften	3	NOUN,OTHER
+hebréerna	3	NOUN,OTHER
+hedersrelaterade	3	VERB
+heldagsutbildning	3	NOUN,OTHER
+helsingborgare	3	NOUN,OTHER
+hemtentor	3	NOUN,OTHER	hemtenta
+hijabuppropet	3	NOUN,OTHER
+hiskelig	3	ADJECTIVE
+hispig	3	ADJECTIVE
+hjärtsjuka	3	NOUN,ADJECTIVE
+hockeysäsongen	3	NOUN,OTHER
+hojarna	3	NOUN,OTHER	hoj
+hoppandes	3	VERB
+hotellboende	3	NOUN,VERB,ADJECTIVE
+hundmänniska	3	NOUN,OTHER
+hushållskassan	3	NOUN,OTHER
+husvagnarna	3	NOUN,OTHER	husvagn
+huvudskadan	3	NOUN,OTHER
+häcklare	3	NOUN,OTHER
+hälsomyndigheten	3	NOUN,OTHER
+händelserapporter	3	NOUN,OTHER
+häromsistens	3	OTHER
+håltimmar	3	NOUN,OTHER	håltimme
+hårbollar	3	NOUN,OTHER	hårboll
+hårklyveri	3	NOUN,OTHER
+hårtorken	3	NOUN,OTHER	hårtork
+höfthållare	3	NOUN,OTHER
+högersosse	3	NOUN,OTHER
+hönsmamma	3	NOUN,OTHER
+höstturné	3	NOUN,OTHER
+ickesvensk	3	NOUN,ADJECTIVE
+idiotjävel	3	NOUN,OTHER
+influensers	3	NOUN,OTHER
+infomöte	3	NOUN,OTHER
+informationsinsamling	3	NOUN,OTHER
+informationskanaler	3	NOUN,OTHER
+informationssamhälle	3	NOUN,OTHER
+ingångslönen	3	NOUN,OTHER
+inloggningen	3	NOUN,OTHER	inloggning
+innebandyklubba	3	NOUN,VERB
+innovationstävling	3	NOUN,OTHER
+inredaren	3	NOUN,OTHER	inredare
+instagramkonton	3	NOUN,OTHER
+instegsjobb	3	NOUN,OTHER
+inträdesbiljett	3	NOUN,OTHER
+invandrarelever	3	NOUN,VERB
+invandringskritiker	3	NOUN,OTHER
+invandringsproblem	3	NOUN,OTHER
+iphoneskal	3	NOUN,OTHER
+ivägskickad	3	VERB,ADJECTIVE
+jackficka	3	NOUN,OTHER
+jaktlycka	3	NOUN,VERB
+jaktresa	3	NOUN,VERB
+jaktsäsong	3	NOUN,OTHER
+jeansshorts	3	NOUN,OTHER
+jeppes	3	NOUN,OTHER	jeppe
+jobbchanser	3	NOUN,OTHER
+jobbresa	3	NOUN,VERB
+jobbresor	3	NOUN,OTHER
+jobbtelefon	3	NOUN,OTHER
+joinade	3	VERB	joina
+jordsnurr	3	NOUN,OTHER
+julbelysningen	3	NOUN,OTHER	julbelysning
+juldekorationer	3	NOUN,OTHER
+jämställdhetsdebatten	3	NOUN,OTHER
+jämställdhetsmyndighet	3	NOUN,OTHER
+järnvägsunderhållet	3	NOUN,OTHER
+jättedyra	3	ADJECTIVE
+jättedåliga	3	ADJECTIVE	jättedålig
+jätteförvånad	3	VERB,ADJECTIVE
+jättelugnt	3	ADJECTIVE
+jätteläge	3	NOUN,OTHER
+jätteläskigt	3	ADJECTIVE
+jättelånga	3	ADJECTIVE	jättelång
+jättenoga	3	ADJECTIVE
+jättepinsamt	3	ADJECTIVE
+jättesynd	3	NOUN,OTHER
+jättesöta	3	VERB,ADJECTIVE
+jättetack	3	NOUN,OTHER
+jättevackra	3	ADJECTIVE
+jättevarm	3	ADJECTIVE
+jätteviktiga	3	ADJECTIVE	jätteviktig
+jävlighet	3	NOUN,OTHER
+kabarén	3	NOUN,OTHER	kabaré
+kaffeautomaten	3	NOUN,OTHER
+kafét	3	NOUN,OTHER	kafé
+kalasbra	3	ADJECTIVE
+kamerabevakning	3	NOUN,OTHER
+kanelbullarna	3	NOUN,OTHER	kanelbulle
+kanelbullen	3	NOUN,OTHER	kanelbulle
+karensdagen	3	NOUN,OTHER	karensdag
+karriärsval	3	NOUN,ADJECTIVE
+karré	3	NOUN,OTHER
+kassalådan	3	NOUN,OTHER
+kebabkött	3	NOUN,OTHER
+kiknade	3	VERB
+kilopriset	3	NOUN,OTHER
+kindtand	3	NOUN,OTHER
+kirrar	3	VERB	kirra
+kissekatt	3	NOUN,OTHER
+kissnödiga	3	ADJECTIVE	kissnödig
+klaffa	3	VERB
+klassresor	3	NOUN,OTHER
+klimatavtalet	3	NOUN,OTHER
+klimatkompensera	3	VERB
+klimatmötet	3	NOUN,OTHER
+klimatneutral	3	ADJECTIVE
+klimatneutralt	3	ADJECTIVE
+klisterlapp	3	NOUN,OTHER
+klubbdirektören	3	NOUN,OTHER
+klätterställningen	3	NOUN,OTHER	klätterställning
+knarkhandlare	3	NOUN,OTHER
+knatar	3	VERB	knata
+knäskålarna	3	NOUN,OTHER	knäskål
+koffertar	3	NOUN,OTHER	koffert
+kofoten	3	NOUN,OTHER	kofot
+kokosbollar	3	NOUN,OTHER	kokosboll
+kolesterolvärde	3	NOUN,ADJECTIVE
+kollot	3	NOUN,OTHER	kollo
+kommunanställda	3	ADJECTIVE
+kommunikationsenheten	3	NOUN,OTHER
+kommunkontoret	3	NOUN,OTHER
+konfliktdrabbade	3	VERB,ADJECTIVE
+konflikträdda	3	VERB,ADJECTIVE
+kontaktinfo	3	NOUN,OTHER
+kontorstider	3	NOUN,OTHER
+kontrollfrågor	3	NOUN,OTHER
+kopplingsschema	3	NOUN,OTHER
+korsryggen	3	NOUN,OTHER	korsrygg
+kortkommando	3	NOUN,OTHER
+korttids	3	NOUN,OTHER
+korvgrillning	3	NOUN,OTHER
+korvgubben	3	NOUN,OTHER	korvgubbe
+kostcirkeln	3	NOUN,OTHER
+kostnadsfråga	3	NOUN,VERB
+kostnadsmässigt	3	ADJECTIVE
+kostnadsökningen	3	NOUN,OTHER	kostnadsökning
+kraftslag	3	NOUN,OTHER
+kramgo	3	ADJECTIVE
+kravbild	3	NOUN,OTHER
+kravlistan	3	NOUN,OTHER
+kravställning	3	NOUN,OTHER
+kreditkortsföretag	3	NOUN,VERB
+krockkudden	3	NOUN,OTHER	krockkudde
+kroppspråk	3	NOUN,OTHER
+kubbar	3	VERB
+kufar	3	NOUN,OTHER	kuf
+kulturattaché	3	NOUN,OTHER
+kulturveckan	3	NOUN,OTHER
+kundunderlag	3	NOUN,OTHER
+kupéer	3	NOUN,OTHER	kupé
+kursstart	3	NOUN,OTHER
+kvalstrecket	3	NOUN,OTHER
+kvartar	3	NOUN,VERB,OTHER	kvart
+kvinnovåld	3	NOUN,OTHER
+kvällsljus	3	NOUN,ADJECTIVE
+kycklingbuljong	3	NOUN,OTHER
+käftsmällar	3	NOUN,OTHER	käftsmäll
+kämparglöd	3	NOUN,VERB
+käpparna	3	NOUN,OTHER	käpp
+kärleksbekymmer	3	NOUN,OTHER
+kärleksbudskap	3	NOUN,OTHER
+kärleksproblem	3	NOUN,OTHER
+kådisar	3	NOUN,OTHER
+könsmönster	3	NOUN,OTHER
+kötträtt	3	NOUN,ADJECTIVE
+laddningsstationer	3	NOUN,OTHER
+laddstolpar	3	NOUN,OTHER	laddstolpe
+lagningen	3	NOUN,OTHER	lagning
+lajbans	3	ADJECTIVE
+lampskärmen	3	NOUN,OTHER	lampskärm
+landstingsanställda	3	ADJECTIVE
+langningen	3	NOUN,OTHER	langning
+lantisarna	3	NOUN,OTHER	lantis
+lapplisa	3	NOUN,OTHER
+laxarna	3	NOUN,OTHER	lax
+leksaksvapen	3	NOUN,OTHER
+lektionsförslag	3	NOUN,OTHER
+leverfläckar	3	NOUN,OTHER	leverfläck
+levnadskostnaderna	3	NOUN,OTHER
+licensansökan	3	NOUN,OTHER
+liktornar	3	NOUN,OTHER
+lillsyrra	3	NOUN,OTHER
+lingongrova	3	ADJECTIVE
+livförsäkringen	3	NOUN,OTHER	livförsäkring
+livsfrågorna	3	NOUN,OTHER
+livsgnistan	3	NOUN,OTHER
+livslögn	3	NOUN,OTHER
+livsnjutning	3	NOUN,OTHER
+livsvilja	3	NOUN,VERB
+livsvisdom	3	NOUN,OTHER
+ljugarbänken	3	NOUN,OTHER	ljugarbänk
+lokaljournalistik	3	NOUN,OTHER
+lokalnyheterna	3	NOUN,OTHER
+lokalproducerad	3	VERB
+lokalvård	3	NOUN,OTHER
+lovskola	3	NOUN,VERB
+lunchgäster	3	NOUN,OTHER
+läbbiga	3	ADJECTIVE
+lägereldar	3	NOUN,OTHER	lägereld
+lägstanivån	3	NOUN,OTHER
+läkemedelsbranschen	3	NOUN,OTHER
+lämpligtvis	3	OTHER
+lärarassistenter	3	NOUN,OTHER
+lärarjobb	3	NOUN,OTHER
+lärlingsplats	3	NOUN,OTHER
+lättirriterad	3	VERB
+lågoddsare	3	NOUN,OTHER
+långbollar	3	VERB
+långhelger	3	NOUN,OTHER
+långledig	3	ADJECTIVE
+långtids	3	NOUN,OTHER
+lökig	3	ADJECTIVE
+lökiga	3	ADJECTIVE	lökig
+lönekostnad	3	NOUN,OTHER
+lönelyft	3	NOUN,VERB,ADJECTIVE
+löneläget	3	NOUN,OTHER
+löningen	3	NOUN,OTHER	löning
+lördagsmorgonen	3	NOUN,OTHER
+lördagsöppet	3	ADJECTIVE
+maggropen	3	NOUN,OTHER
+majssirap	3	NOUN,OTHER
+maktanalys	3	NOUN,OTHER
+mammaknullare	3	NOUN,OTHER
+mangon	3	NOUN,OTHER	mango
+manskropp	3	NOUN,OTHER
+maskeraddräkt	3	NOUN,OTHER
+massövervakningen	3	NOUN,OTHER
+matchbiljett	3	NOUN,OTHER
+matchrapport	3	NOUN,OTHER
+matchreferat	3	NOUN,OTHER
+matchvikt	3	NOUN,VERB
+matematikkunskaper	3	NOUN,OTHER
+matförgiftad	3	VERB
+matpengar	3	NOUN,OTHER
+meckar	3	VERB	mecka
+meddetsamma	3	OTHER
+medens	3	NOUN,OTHER	med
+mediadrevet	3	NOUN,OTHER
+mediakanaler	3	NOUN,OTHER
+medieklimatet	3	NOUN,OTHER
+medieträning	3	NOUN,OTHER
+mejladressen	3	NOUN,OTHER
+mellanmålet	3	NOUN,OTHER	mellanmål
+messat	3	VERB,ADJECTIVE	messa
+miffon	3	NOUN,OTHER	miffo
+miljardtals	3	NOUN,OTHER
+miljöbovar	3	NOUN,OTHER	miljöbov
+miljölagar	3	VERB
+miljövänlighet	3	NOUN,OTHER
+minnesproblem	3	NOUN,OTHER
+minsting	3	NOUN,OTHER
+mintsmak	3	NOUN,OTHER
+minusräntan	3	NOUN,OTHER
+mirakelkvinnan	3	NOUN,OTHER
+mirakelmedicin	3	NOUN,OTHER
+missbruksvården	3	NOUN,OTHER
+misshandelsbrott	3	NOUN,OTHER
+misshandlare	3	NOUN,OTHER
+missleda	3	NOUN,VERB,ADJECTIVE
+missnöjesrösta	3	VERB
+mjölkpriset	3	NOUN,OTHER
+mobilkameror	3	NOUN,OTHER
+mobilmast	3	NOUN,OTHER
+mobilmaster	3	NOUN,OTHER
+mobilsvar	3	NOUN,OTHER
+modevisningen	3	NOUN,OTHER	modevisning
+mojänger	3	NOUN,OTHER	mojäng
+mordmisstänkta	3	ADJECTIVE
+morgonmänniska	3	NOUN,OTHER
+morgonmöte	3	NOUN,OTHER
+morgonmötet	3	NOUN,OTHER
+morgontrafiken	3	NOUN,OTHER
+morsas	3	NOUN,VERB,OTHER	morsa
+moskéns	3	NOUN,OTHER	moské
+mothårs	3	OTHER
+muffen	3	NOUN,OTHER	muff
+mugghållare	3	NOUN,OTHER
+munsbitar	3	NOUN,OTHER	munsbit
+murvlar	3	NOUN,OTHER
+musikblogg	3	NOUN,OTHER
+muskelbil	3	NOUN,OTHER
+målsmans	3	NOUN,OTHER	målsman
+målsnöret	3	NOUN,OTHER
+månadsspara	3	VERB
+mördarsniglar	3	NOUN,OTHER	mördarsnigel
+mörkermän	3	NOUN,OTHER
+mörkrostat	3	VERB
+narkotikapåverkad	3	VERB,ADJECTIVE
+nattmänniska	3	NOUN,OTHER
+nattstad	3	NOUN,OTHER
+naturhänsyn	3	NOUN,OTHER
+negligé	3	NOUN,OTHER
+nikotinberoende	3	NOUN,VERB,ADJECTIVE
+nioåringar	3	NOUN,OTHER	nioåring
+nioåringen	3	NOUN,OTHER	nioåring
+nobbad	3	VERB	nobba
+nojar	3	VERB
+nojiga	3	ADJECTIVE	nojig
+normalpris	3	NOUN,OTHER
+normalvikt	3	NOUN,VERB
+nummerlapp	3	NOUN,OTHER
+nyckelringar	3	NOUN,OTHER	nyckelring
+nyckelringen	3	NOUN,OTHER	nyckelring
+nyhetsvärdet	3	NOUN,OTHER
+nyårsfesten	3	NOUN,OTHER
+nålsögat	3	NOUN,OTHER	nålsöga
+oblast	3	NOUN,OTHER
+odyssén	3	NOUN,OTHER	odyssé
+oktoberfesten	3	NOUN,OTHER
+oliktänkare	3	NOUN,OTHER
+oljerigg	3	NOUN,OTHER
+omboka	3	VERB
+ombytt	3	VERB
+omplaceringen	3	NOUN,OTHER	omplacering
+onlinekasinon	3	NOUN,OTHER
+opinionsundersökningen	3	NOUN,OTHER	opinionsundersökning
+oproffsig	3	ADJECTIVE
+ordningsproblem	3	NOUN,OTHER
+oäktingar	3	NOUN,OTHER	oäkting
+oätligt	3	ADJECTIVE
+oåtkomligt	3	ADJECTIVE	oåtkomlig
+pallarna	3	NOUN,OTHER	pall
+pamparna	3	NOUN,OTHER	pamp
+panikångestattack	3	NOUN,OTHER
+papperskopior	3	NOUN,OTHER
+pappersmugg	3	NOUN,OTHER
+papperstallrikar	3	NOUN,OTHER	papperstallrik
+paragrafryttare	3	NOUN,OTHER
+parkbänken	3	NOUN,OTHER	parkbänk
+parkeringsruta	3	NOUN,OTHER
+patientkontakt	3	NOUN,OTHER
+patientnämnden	3	NOUN,OTHER
+pensionsfonderna	3	NOUN,OTHER
+pensionsplan	3	NOUN,ADJECTIVE
+personalansvar	3	NOUN,OTHER
+personalansvarig	3	ADJECTIVE
+personalbristen	3	NOUN,OTHER
+personalrabatt	3	NOUN,OTHER
+personkemin	3	NOUN,OTHER
+personkonto	3	NOUN,OTHER
+pinkar	3	VERB	pinka
+pistage	3	NOUN,OTHER
+pistolliknande	3	VERB,ADJECTIVE
+placeboeffekt	3	NOUN,OTHER
+plastkort	3	NOUN,ADJECTIVE
+plastlåda	3	NOUN,VERB
+plättlätt	3	ADJECTIVE
+plåtad	3	VERB	plåta
+polisbeskydd	3	NOUN,OTHER
+poliskris	3	NOUN,OTHER
+polismördare	3	NOUN,OTHER
+politiseringen	3	NOUN,OTHER	politisering
+pollenallergiker	3	NOUN,OTHER
+populismens	3	NOUN,OTHER
+porrskådis	3	NOUN,OTHER
+postprogram	3	NOUN,OTHER
+postväxel	3	NOUN,OTHER
+potatisklyftor	3	NOUN,OTHER
+potatisstärkelse	3	NOUN,OTHER
+pottkanten	3	NOUN,OTHER
+prackar	3	VERB
+pratsjuk	3	ADJECTIVE
+pratstunder	3	NOUN,OTHER
+pressetisk	3	ADJECTIVE
+prilla	3	NOUN,OTHER
+principskiss	3	NOUN,OTHER
+principskäl	3	NOUN,OTHER
+prinskorvar	3	NOUN,OTHER	prinskorv
+printade	3	VERB
+prioriteringslista	3	NOUN,VERB
+prishöjningen	3	NOUN,OTHER	prishöjning
+prissatta	3	ADJECTIVE
+prisökningen	3	NOUN,OTHER	prisökning
+privatiseringarna	3	NOUN,OTHER	privatisering
+privatläkare	3	NOUN,OTHER
+processad	3	VERB	processa
+produktionsbortfall	3	NOUN,VERB
+profilbilden	3	NOUN,OTHER
+programidén	3	NOUN,OTHER
+provresultaten	3	NOUN,OTHER
+provsvaret	3	NOUN,OTHER
+pröjs	3	NOUN,OTHER
+pröjsade	3	VERB	pröjsa
+psykologhjälp	3	NOUN,VERB
+pullan	3	NOUN,OTHER	pulla
+punda	3	VERB
+pungkulorna	3	NOUN,OTHER	pungkula
+purjolökssoppa	3	NOUN,OTHER
+pyjamasar	3	NOUN,OTHER	pyjamas
+påkopplad	3	VERB
+påskas	3	NOUN,OTHER
+rabattkort	3	NOUN,ADJECTIVE
+raggmunkar	3	NOUN,OTHER	raggmunk
+raketfart	3	NOUN,OTHER
+rattarna	3	NOUN,OTHER	ratt
+regeländringarna	3	NOUN,OTHER	regeländring
+regeringsduglighet	3	NOUN,OTHER
+reglarna	3	NOUN,OTHER
+regndans	3	NOUN,OTHER
+rekade	3	VERB	reka
+rekat	3	VERB	reka
+rekryteringsmyndigheten	3	NOUN,OTHER
+relaxa	3	VERB
+resecheckar	3	NOUN,OTHER	resecheck
+resurssvaga	3	ADJECTIVE
+rippad	3	VERB	rippa
+rippat	3	VERB	rippa
+riskbruk	3	NOUN,OTHER
+rosenbuske	3	NOUN,OTHER
+rostbiffen	3	NOUN,OTHER	rostbiff
+rusningar	3	NOUN,OTHER	rusning
+ryssens	3	NOUN,OTHER	ryss
+räligt	3	ADJECTIVE
+räntehöjningar	3	NOUN,OTHER	räntehöjning
+rättningar	3	NOUN,OTHER
+rättsapparaten	3	NOUN,OTHER
+rättstavat	3	VERB
+rättsäkerhet	3	NOUN,OTHER
+rådgivningen	3	NOUN,OTHER	rådgivning
+rökar	3	NOUN,OTHER
+rökskador	3	NOUN,OTHER
+röstlokalen	3	NOUN,OTHER
+röstsedlarna	3	NOUN,OTHER	röstsedel
+saltsten	3	NOUN,OTHER
+samhällsnyttig	3	ADJECTIVE
+samhällsorientering	3	NOUN,OTHER
+samtalskontakt	3	NOUN,OTHER
+samtalsterapeut	3	NOUN,OTHER
+sexar	3	VERB	sexa
+sextiofem	3	OTHER
+shockad	3	VERB
+signalhornet	3	NOUN,OTHER
+silverbestick	3	NOUN,VERB
+simuleringarna	3	NOUN,OTHER	simulering
+singelhushåll	3	NOUN,OTHER
+sistaminuten	3	NOUN,OTHER
+situationsrummet	3	NOUN,OTHER
+sjujäkla	3	OTHER
+sjujävla	3	OTHER
+sjukhusdirektören	3	NOUN,OTHER
+sjukhussängen	3	NOUN,OTHER	sjukhussäng
+sjukpensionär	3	NOUN,OTHER
+sjukvårdsförsäkringar	3	NOUN,OTHER	sjukvårdsförsäkring
+sjuåringen	3	NOUN,OTHER	sjuåring
+sjysta	3	ADJECTIVE	sjyst
+självförbättring	3	NOUN,OTHER
+självlärande	3	NOUN,VERB,ADJECTIVE
+självmordsrisk	3	NOUN,OTHER
+självtester	3	NOUN,OTHER
+skalfördelar	3	VERB
+skattekvot	3	NOUN,OTHER
+skattesedel	3	NOUN,OTHER
+skatteunderlaget	3	NOUN,OTHER
+skedarna	3	NOUN,OTHER	sked
+skinnväst	3	NOUN,VERB
+skitdumt	3	ADJECTIVE
+skitenkelt	3	ADJECTIVE
+skitfina	3	ADJECTIVE
+skitglad	3	ADJECTIVE
+skitjobben	3	NOUN,OTHER
+skitjobbet	3	NOUN,OTHER
+skitjobbiga	3	ADJECTIVE
+skitläskigt	3	ADJECTIVE
+skitlång	3	ADJECTIVE
+skitmusik	3	NOUN,OTHER
+skitnöjd	3	VERB,ADJECTIVE
+skitprat	3	NOUN,OTHER
+skitställe	3	NOUN,OTHER
+skitsura	3	NOUN,VERB,ADJECTIVE
+skittråkig	3	ADJECTIVE
+skitungarna	3	NOUN,OTHER	skitunge
+skitungen	3	NOUN,OTHER	skitunge
+skolavgifter	3	NOUN,OTHER
+skolböckerna	3	NOUN,OTHER	skolbok
+skolchefen	3	NOUN,OTHER
+skoldator	3	NOUN,OTHER
+skolfoton	3	NOUN,OTHER
+skollunchen	3	NOUN,OTHER
+skolsaker	3	NOUN,OTHER
+skolutflykt	3	NOUN,OTHER
+skolväska	3	NOUN,OTHER
+skottlossningarna	3	NOUN,OTHER	skottlossning
+skrivbordslådan	3	NOUN,OTHER
+skrockade	3	VERB	skrocka
+skrockar	3	VERB	skrocka
+skrotbilar	3	VERB
+skruttiga	3	ADJECTIVE	skruttig
+skummisar	3	NOUN,OTHER	skummis
+skurarna	3	NOUN,OTHER	skur
+skämtartiklar	3	NOUN,OTHER
+skänken	3	NOUN,OTHER
+sköning	3	NOUN,OTHER
+slagborr	3	NOUN,OTHER
+slappade	3	VERB	slappa
+slumpgenerator	3	NOUN,OTHER
+slutdebatten	3	NOUN,OTHER
+slutförvaret	3	NOUN,OTHER
+slutsignal	3	NOUN,OTHER
+smittrisk	3	NOUN,OTHER
+smuttade	3	VERB	smutta
+smörpapper	3	NOUN,OTHER
+snabbkoll	3	NOUN,OTHER
+snabbtitt	3	NOUN,OTHER
+sniskan	3	NOUN,OTHER
+snitsig	3	ADJECTIVE
+snitsigt	3	ADJECTIVE,OTHER	snitsig
+snorungarna	3	NOUN,OTHER	snorunge
+snorungen	3	NOUN,OTHER	snorunge
+snorvalp	3	NOUN,OTHER
+snubbes	3	NOUN,OTHER	snubbe
+snuskhummer	3	NOUN,OTHER
+sockarna	3	NOUN,OTHER	sock
+sockerintag	3	NOUN,VERB
+sockervatten	3	NOUN,OTHER
+sojafärs	3	NOUN,OTHER
+sojaprodukter	3	NOUN,OTHER
+solbrillorna	3	NOUN,OTHER	solbrillor
+sommarkursen	3	NOUN,OTHER
+sopbilar	3	NOUN,OTHER	sopbil
+sophämtningen	3	NOUN,OTHER	sophämtning
+sovrumsfönstret	3	NOUN,OTHER
+spaningar	3	NOUN,OTHER	spaning
+spaningsarbete	3	NOUN,OTHER
+sparform	3	NOUN,OTHER
+sparkcyklar	3	NOUN,OTHER	sparkcykel
+sparkdräkt	3	NOUN,OTHER
+specialbeställning	3	NOUN,OTHER
+specialité	3	NOUN,OTHER
+speedade	3	ADJECTIVE	speedad
+spelartyper	3	NOUN,OTHER
+spelbutik	3	NOUN,OTHER
+spettet	3	NOUN,OTHER	spett
+spoilervarning	3	NOUN,OTHER
+sponken	3	NOUN,OTHER
+sportbaren	3	NOUN,OTHER
+sportlunch	3	NOUN,OTHER
+sprejar	3	VERB	spreja
+sprutt	3	NOUN,OTHER
+spårningen	3	NOUN,OTHER	spårning
+stabsläge	3	NOUN,OTHER
+stadskassan	3	NOUN,OTHER
+stadskontoret	3	NOUN,OTHER
+stadskörning	3	NOUN,OTHER
+stalkat	3	VERB
+standardsvar	3	NOUN,OTHER
+startavgiften	3	NOUN,OTHER
+starthjälp	3	NOUN,VERB
+startknappen	3	NOUN,OTHER	startknapp
+startmenyn	3	NOUN,OTHER
+startsignal	3	NOUN,OTHER
+statsanställd	3	VERB,ADJECTIVE
+stekspaden	3	NOUN,OTHER	stekspade
+stenskott	3	NOUN,VERB
+stensäker	3	ADJECTIVE
+stickmönster	3	NOUN,OTHER
+stilettklackar	3	NOUN,OTHER	stilettklack
+stirrandes	3	VERB
+stolligheter	3	NOUN,OTHER
+stolsryggen	3	NOUN,OTHER	stolsrygg
+stoppningen	3	NOUN,OTHER	stoppning
+storregion	3	NOUN,OTHER
+storstädning	3	NOUN,OTHER
+streckgubbar	3	NOUN,OTHER	streckgubbe
+stressmoment	3	NOUN,OTHER
+strumplästen	3	NOUN,OTHER
+struttar	3	VERB
+strössla	3	VERB
+strösslar	3	VERB	strössla
+studentbalen	3	NOUN,OTHER
+studentflak	3	NOUN,OTHER
+studentkortet	3	NOUN,OTHER
+studentveckan	3	NOUN,OTHER
+städbolag	3	NOUN,OTHER
+städskåpet	3	NOUN,OTHER
+ställningsbyggare	3	NOUN,OTHER
+stämpelkort	3	NOUN,ADJECTIVE
+ståpäls	3	NOUN,OTHER
+stödstrumpa	3	NOUN,OTHER
+stödtelefon	3	NOUN,OTHER
+superbilligt	3	ADJECTIVE
+supercool	3	ADJECTIVE
+superfräsch	3	ADJECTIVE
+superhäftigt	3	ADJECTIVE
+supersnabb	3	ADJECTIVE
+superstor	3	ADJECTIVE
+supertrevliga	3	ADJECTIVE
+superviktig	3	ADJECTIVE
+svarsfrekvensen	3	NOUN,OTHER
+svetta	3	ADJECTIVE	svett
+svintrött	3	ADJECTIVE
+svordomarna	3	NOUN,OTHER	svordom
+svängdörrar	3	NOUN,OTHER	svängdörr
+svärmorsdröm	3	NOUN,OTHER
+svångremmen	3	NOUN,OTHER	svångrem
+synkat	3	VERB,ADJECTIVE	synka
+synkning	3	NOUN,OTHER
+systemingenjör	3	NOUN,OTHER
+säkerhetsglas	3	NOUN,OTHER
+säkerhetsklassad	3	VERB
+säkerhetskopiera	3	VERB
+säljargument	3	NOUN,OTHER
+sällskapsrummet	3	NOUN,OTHER
+sängens	3	NOUN,OTHER	säng
+såsar	3	VERB
+såssarna	3	NOUN,OTHER
+söndagsstek	3	NOUN,VERB
+sönderslaget	3	NOUN,OTHER
+sönderslitna	3	ADJECTIVE
+tacktack	3	NOUN,OTHER
+tacofredag	3	NOUN,OTHER
+tandproblem	3	NOUN,OTHER
+tandröntgen	3	NOUN,OTHER
+tankeläsning	3	NOUN,OTHER
+tankeprocess	3	NOUN,OTHER
+tankeverksamheten	3	NOUN,OTHER
+teknikchef	3	NOUN,OTHER
+tekoppen	3	NOUN,OTHER	tekopp
+tentaplugga	3	VERB
+terawattimmar	3	NOUN,OTHER	terawattimme
+terminsavgiften	3	NOUN,OTHER
+terrornätverk	3	NOUN,OTHER
+testköra	3	VERB
+testresultatet	3	NOUN,OTHER
+tevespel	3	NOUN,OTHER
+tidningsbudet	3	NOUN,OTHER
+tidsaspekten	3	NOUN,OTHER
+tidsbokning	3	NOUN,OTHER
+tidsstämpel	3	NOUN,OTHER
+tillgjorda	3	ADJECTIVE	tillgjord
+tiondelen	3	NOUN,OTHER	tiondel
+tiptop	3	ADJECTIVE
+tisdagskvällar	3	NOUN,OTHER	tisdagskväll
+tisdagskvällen	3	NOUN,OTHER	tisdagskväll
+titten	3	NOUN,OTHER	titt
+tjacket	3	NOUN,OTHER	tjack
+tjafsade	3	VERB	tjafsa
+tjatas	3	VERB	tjata
+tjejkläder	3	NOUN,VERB
+tjolahopp	3	OTHER
+tjommen	3	NOUN,OTHER	tjomme
+tjosan	3	NOUN,OTHER
+tjuvens	3	NOUN,OTHER	tjuv
+toarulle	3	NOUN,OTHER
+tomatjuice	3	NOUN,OTHER
+tomtedräkt	3	NOUN,OTHER
+tonårings	3	NOUN,OTHER	tonåring
+tonårsdottern	3	NOUN,OTHER
+toppenkväll	3	NOUN,OTHER
+torrjäst	3	NOUN,VERB
+torskfilé	3	NOUN,OTHER
+tortyrliknande	3	VERB,ADJECTIVE
+trafikkameror	3	NOUN,OTHER
+trafikkaoset	3	NOUN,OTHER
+trafikledare	3	NOUN,ADJECTIVE
+triggad	3	VERB	trigga
+trixande	3	NOUN,OTHER
+trollslag	3	NOUN,OTHER
+träffpunkten	3	NOUN,OTHER
+träligt	3	ADJECTIVE
+trängselavgifter	3	NOUN,OTHER
+träningsväska	3	NOUN,OTHER
+trögfattad	3	ADJECTIVE
+tummetott	3	NOUN,OTHER
+turnéerna	3	NOUN,OTHER	turné
+tursamma	3	ADJECTIVE
+tvättlapp	3	NOUN,OTHER
+tvättrummet	3	NOUN,OTHER
+tvålade	3	VERB	tvåla
+tyckanden	3	NOUN,OTHER
+tågvagnen	3	NOUN,OTHER	tågvagn
+tårtbiten	3	NOUN,OTHER	tårtbit
+tölpar	3	NOUN,OTHER	tölp
+undanstoppad	3	VERB
+undanstoppade	3	VERB
+underfinansierad	3	VERB,ADJECTIVE
+underhållspersonal	3	NOUN,OTHER
+undersökare	3	NOUN,OTHER
+ungdomspolitiker	3	NOUN,OTHER
+uppkopplingar	3	NOUN,OTHER	uppkoppling
+urinprovet	3	NOUN,OTHER
+ursprungsfrågan	3	NOUN,OTHER
+utfallssteg	3	NOUN,VERB
+utgångspris	3	NOUN,OTHER
+utlämningar	3	NOUN,OTHER	utlämning
+utpressningen	3	NOUN,OTHER	utpressning
+utpressningsbrev	3	NOUN,OTHER
+utropspris	3	NOUN,OTHER
+utvisningsbåset	3	NOUN,OTHER
+vabruari	3	NOUN,OTHER
+vajsing	3	NOUN,OTHER
+vaktbolaget	3	NOUN,OTHER
+vaktis	3	NOUN,OTHER
+vapendelar	3	VERB
+vapendirektivet	3	NOUN,OTHER
+vapenhandeln	3	NOUN,OTHER
+vapenvåld	3	NOUN,OTHER
+varandes	3	VERB
+vardagspuls	3	NOUN,OTHER
+varmrätten	3	NOUN,OTHER	varmrätt
+varningsflaggor	3	NOUN,OTHER
+vattenballonger	3	NOUN,OTHER
+vattenlåset	3	NOUN,OTHER
+verkligenheten	3	NOUN,OTHER
+verklighetsbeskrivning	3	NOUN,OTHER
+vetandes	3	VERB
+vider	3	NOUN,OTHER
+viktväktarna	3	NOUN,OTHER
+viljekraft	3	NOUN,OTHER
+viltolycka	3	NOUN,OTHER
+vindjacka	3	NOUN,OTHER
+vinstbegränsning	3	NOUN,OTHER
+vinstjakt	3	NOUN,OTHER
+vinstmaskin	3	NOUN,OTHER
+virre	3	NOUN,OTHER
+visakort	3	NOUN,ADJECTIVE
+vräkningen	3	NOUN,OTHER	vräkning
+vrålet	3	NOUN,OTHER	vrål
+vrålåk	3	NOUN,OTHER
+vrångstrupen	3	NOUN,OTHER
+vägskyltarna	3	NOUN,OTHER	vägskylt
+vänaste	3	ADJECTIVE
+vänsterregeringen	3	NOUN,OTHER	vänsterregering
+vänstersida	3	NOUN,VERB
+värdepartiet	3	NOUN,OTHER
+världsdominans	3	NOUN,OTHER
+värstingar	3	NOUN,OTHER	värsting
+vårdinsatser	3	NOUN,OTHER
+vårdkrisen	3	NOUN,OTHER
+vårdsystem	3	NOUN,OTHER
+webbkameran	3	NOUN,OTHER
+webbpanel	3	NOUN,OTHER
+wikitext	3	NOUN,OTHER
+ylletröja	3	NOUN,OTHER
+ynkryggar	3	NOUN,OTHER	ynkrygg
+ynnesten	3	NOUN,OTHER	ynnest
+ytterbackarna	3	NOUN,OTHER	ytterback
+ytterdörrarna	3	NOUN,OTHER	ytterdörr
+zappade	3	VERB	zappa
+äktenskapsliknande	3	VERB,ADJECTIVE
+äldreförsörjningsstöd	3	NOUN,OTHER
+älsklingarna	3	NOUN,OTHER	älskling
+äpplemos	3	NOUN,OTHER
+åkandes	3	VERB
+ålderskris	3	NOUN,OTHER
+ålderstesta	3	VERB
+ångat	3	VERB	ånga
+åratals	3	NOUN,OTHER	åratal
+åsidosatta	3	ADJECTIVE
+återrapportera	3	VERB
+återupprepar	3	VERB	återupprepa
+åttaåringar	3	NOUN,OTHER	åttaåring
+ögoninfektion	3	NOUN,OTHER
+ögonoperation	3	NOUN,OTHER
+ökningarna	3	NOUN,OTHER	ökning
+önskedrömmar	3	NOUN,OTHER	önskedröm
+överförfriskade	3	ADJECTIVE	överförfriskad
+överföringarna	3	NOUN,OTHER	överföring
+övernattningen	3	NOUN,OTHER	övernattning
+övervakningssamhället	3	NOUN,OTHER
+övervakningsutrustning	3	NOUN,OTHER
+övervärderat	3	VERB,ADJECTIVE
 schlechter	2	OTHER
 korallart	2	OTHER
 malpigiaordningen	2	OTHER
@@ -207630,6 +210610,2037 @@ yvigare	2	ADJECTIVE	yvig
 övertänt	2	ADJECTIVE	övertänd
 överviktige	2	ADJECTIVE	överviktig
 övrige	2	ADJECTIVE	övrig
+adelsmärke	2	NOUN,OTHER
+affärsbekanta	2	VERB,ADJECTIVE
+affärschef	2	NOUN,OTHER
+affärslunch	2	NOUN,OTHER
+affärsmöte	2	NOUN,OTHER
+affärsuppgörelser	2	NOUN,OTHER
+airbagen	2	NOUN,OTHER	airbag
+aktiedepå	2	NOUN,OTHER
+akutfall	2	NOUN,VERB
+akutmottagningarna	2	NOUN,OTHER	akutmottagning
+alkisen	2	NOUN,OTHER	alkis
+alkoholmonopolet	2	NOUN,OTHER
+alkoholskador	2	NOUN,OTHER
+allergitabletter	2	NOUN,OTHER
+alliansbudget	2	NOUN,OTHER
+allmänmänskligt	2	ADJECTIVE	allmänmänsklig
+alternativhöger	2	NOUN,ADJECTIVE
+ambulanssjuksköterska	2	NOUN,OTHER
+amningen	2	NOUN,OTHER	amning
+amorteringarna	2	NOUN,OTHER	amortering
+ananasjuice	2	NOUN,OTHER
+andraklass	2	NOUN,OTHER
+andravärldskriget	2	NOUN,OTHER
+anfallsstjärna	2	NOUN,OTHER
+annonsplats	2	NOUN,OTHER
+anställningsstopp	2	NOUN,OTHER
+antager	2	VERB	antaga
+användaruppgifter	2	NOUN,OTHER
+apartheidstat	2	NOUN,OTHER
+apelsinsmak	2	NOUN,OTHER
+arbetsförhållande	2	NOUN,VERB
+arbetsintervjuer	2	NOUN,OTHER
+arbetsintervjun	2	NOUN,OTHER
+arbetsklimat	2	NOUN,OTHER
+arbetskultur	2	NOUN,OTHER
+arbetsköpare	2	NOUN,OTHER
+arbetsköparna	2	NOUN,OTHER	arbetsköpare
+arbetslöshetssiffrorna	2	NOUN,OTHER
+arbetsmarknadsåtgärd	2	NOUN,OTHER
+arbetsoförmögen	2	ADJECTIVE
+arbetsorder	2	NOUN,OTHER
+arbetsrelaterad	2	VERB
+arbetsskor	2	NOUN,VERB
+arbetstimmarna	2	NOUN,OTHER	arbetstimme
+armbandsklocka	2	NOUN,VERB
+armhävningarna	2	NOUN,OTHER	armhävning
+arméchef	2	NOUN,OTHER
+arméförband	2	NOUN,OTHER
+armégeneral	2	NOUN,OTHER
+artikeltexten	2	NOUN,OTHER
+asylkaoset	2	NOUN,OTHER
+asylsystem	2	NOUN,OTHER
+attitydproblem	2	NOUN,OTHER
+automatspel	2	NOUN,OTHER
+avbockad	2	VERB
+avbokningar	2	NOUN,OTHER	avbokning
+avfölja	2	VERB
+avföringsprov	2	NOUN,OTHER
+avgrundsdjupa	2	ADJECTIVE
+avgångs	2	NOUN,OTHER	avgång
+avhysningar	2	NOUN,OTHER	avhysning
+avhysningen	2	NOUN,OTHER	avhysning
+avloppsrören	2	NOUN,OTHER
+avskedsturné	2	NOUN,OTHER
+avslutnings	2	NOUN,OTHER	avslutning
+avstämningar	2	NOUN,OTHER	avstämning
+avundsvärd	2	NOUN,ADJECTIVE
+avundsvärda	2	ADJECTIVE
+axelhöjd	2	NOUN,VERB,ADJECTIVE
+axelvaddar	2	NOUN,OTHER	axelvadd
+babyolja	2	NOUN,VERB
+babyshower	2	NOUN,OTHER
+backpacka	2	NOUN,VERB
+backspeglarna	2	NOUN,OTHER	backspegel
+baddaren	2	NOUN,OTHER	baddare
+badkruka	2	NOUN,OTHER
+bajamajorna	2	NOUN,OTHER	bajamaja
+bakgrundsbilden	2	NOUN,OTHER
+bakgrundsbilder	2	NOUN,OTHER
+bakåtvända	2	NOUN,VERB
+bakåtvänt	2	VERB
+ballaste	2	ADJECTIVE
+bamsen	2	NOUN,OTHER	bamse
+bananbröd	2	NOUN,OTHER
+banansmak	2	NOUN,OTHER
+banestationen	2	NOUN,OTHER
+bankaffärer	2	NOUN,OTHER
+bankchefer	2	NOUN,OTHER
+bankomatkort	2	NOUN,ADJECTIVE
+banksekretessen	2	NOUN,OTHER
+bantningen	2	NOUN,OTHER	bantning
+baristan	2	NOUN,OTHER
+barnpoolen	2	NOUN,OTHER
+barnsängen	2	NOUN,OTHER	barnsäng
+basketbollar	2	NOUN,OTHER	basketboll
+baskrar	2	NOUN,OTHER
+bassar	2	NOUN,OTHER	basse
+bebisspråk	2	NOUN,OTHER
+beckmörkt	2	ADJECTIVE
+begagnatmarknaden	2	NOUN,OTHER
+begravningskostnader	2	NOUN,OTHER
+behovsprövade	2	VERB
+behovsprövning	2	NOUN,OTHER
+behörighetsnivå	2	NOUN,OTHER
+bemärkelsedagen	2	NOUN,OTHER	bemärkelsedag
+bensinkort	2	NOUN,ADJECTIVE
+benstommen	2	NOUN,OTHER	benstomme
+bensträckare	2	NOUN,OTHER
+beredvilligt	2	ADJECTIVE
+beroendesjukdom	2	NOUN,OTHER
+beroendevården	2	NOUN,OTHER
+berusningen	2	NOUN,OTHER	berusning
+bestämdaste	2	ADJECTIVE
+bestämmanderätten	2	NOUN,OTHER
+besökstider	2	NOUN,OTHER
+betagande	2	VERB	beta
+betalningsansvar	2	NOUN,OTHER
+betalningsansvariga	2	ADJECTIVE
+betalningsmetod	2	NOUN,OTHER
+betalningsplan	2	NOUN,ADJECTIVE
+betuttad	2	ADJECTIVE
+betygsdokument	2	NOUN,OTHER
+betygskriterierna	2	NOUN,OTHER
+betygssnitt	2	NOUN,OTHER
+bevattningsförbud	2	NOUN,OTHER
+bevisläget	2	NOUN,OTHER
+bevisvärdering	2	NOUN,OTHER
+bidragsparasiter	2	NOUN,OTHER
+bildgoogla	2	VERB
+bildskärmarna	2	NOUN,OTHER	bildskärm
+biljettinfo	2	NOUN,OTHER
+biljettinformation	2	NOUN,OTHER
+biljettkontoret	2	NOUN,OTHER
+biltvättar	2	NOUN,OTHER	biltvätt
+bilvägarna	2	NOUN,OTHER	bilväg
+bitare	2	NOUN,OTHER
+bitterfitta	2	NOUN,OTHER
+bittida	2	OTHER
+biverkningen	2	NOUN,OTHER	biverkning
+björkpollen	2	NOUN,OTHER
+blockchoklad	2	NOUN,OTHER
+blockkedjor	2	NOUN,OTHER
+blodproppen	2	NOUN,OTHER	blodpropp
+blodpuddingen	2	NOUN,OTHER	blodpudding
+blodsprängda	2	ADJECTIVE
+blodådrorna	2	NOUN,OTHER	blodåder
+bloggerska	2	NOUN,OTHER
+bloggtext	2	NOUN,OTHER
+blåsjobb	2	NOUN,OTHER
+boendekostnaderna	2	NOUN,OTHER
+boendesituation	2	NOUN,OTHER
+boendesituationen	2	NOUN,OTHER
+boendestöd	2	NOUN,VERB
+bokningarna	2	NOUN,OTHER	bokning
+bokstavstroende	2	NOUN,VERB,ADJECTIVE
+bollkänsla	2	NOUN,OTHER
+bombmattor	2	NOUN,OTHER
+bombskyddet	2	NOUN,OTHER
+bomullspinne	2	NOUN,OTHER
+bomullstussar	2	NOUN,OTHER	bomullstuss
+bonnläpp	2	NOUN,OTHER
+bonuscheck	2	NOUN,OTHER
+bordsplacering	2	NOUN,OTHER
+bordstabletter	2	NOUN,OTHER
+borgensmannen	2	NOUN,OTHER	borgensman
+borgensmän	2	NOUN,OTHER	borgensman
+borrhammare	2	NOUN,OTHER
+bortaresa	2	NOUN,VERB
+bortkopplat	2	VERB,ADJECTIVE
+bortkörd	2	VERB,ADJECTIVE
+bortkörda	2	ADJECTIVE
+bortopererad	2	VERB
+bortvalda	2	ADJECTIVE
+bostadsbehovet	2	NOUN,OTHER
+bostadssökande	2	NOUN,VERB,ADJECTIVE
+bowlingbana	2	NOUN,VERB
+bowlinghallar	2	NOUN,OTHER	bowlinghall
+brakfest	2	NOUN,OTHER
+brasklappen	2	NOUN,OTHER	brasklapp
+bridgeblandning	2	NOUN,OTHER
+bromsklossar	2	NOUN,OTHER	bromskloss
+brottscentralen	2	NOUN,OTHER
+brottskategorier	2	NOUN,OTHER
+brottslingens	2	NOUN,OTHER	brottsling
+brottsmisstänkta	2	ADJECTIVE
+brudklänningar	2	NOUN,OTHER	brudklänning
+brudnäbb	2	NOUN,OTHER
+bruds	2	NOUN,OTHER	brud
+brunnsvatten	2	NOUN,OTHER
+brunte	2	NOUN,OTHER
+brädade	2	VERB	bräda
+brännmärkta	2	ADJECTIVE
+bråkdels	2	NOUN,OTHER	bråkdel
+bröllopsdagar	2	NOUN,OTHER	bröllopsdag
+bröllopsfoto	2	NOUN,OTHER
+bröllopsfoton	2	NOUN,OTHER
+bröstmusklerna	2	NOUN,OTHER
+bröstoperation	2	NOUN,OTHER
+budgetalternativ	2	NOUN,ADJECTIVE
+budgetarna	2	NOUN,OTHER	budget
+budgetdebatten	2	NOUN,OTHER
+buffrar	2	VERB
+buggarna	2	NOUN,OTHER	bugg
+buljongtärningar	2	NOUN,OTHER	buljongtärning
+bussbiljetter	2	NOUN,OTHER
+bussiga	2	ADJECTIVE	bussig
+bussigt	2	ADJECTIVE	bussig
+bussjäveln	2	NOUN,OTHER
+busslast	2	NOUN,OTHER
+bussturen	2	NOUN,OTHER
+busväder	2	NOUN,OTHER
+byggingenjör	2	NOUN,OTHER
+byggnormer	2	NOUN,OTHER
+bärgningsbilen	2	NOUN,OTHER	bärgningsbil
+bögsex	2	NOUN,OTHER
+böjen	2	NOUN,OTHER
+bökig	2	ADJECTIVE
+bökigare	2	ADJECTIVE	bökig
+bönhörd	2	VERB
+campingutrustning	2	NOUN,OTHER
+cancerrisk	2	NOUN,OTHER
+cancerrisken	2	NOUN,OTHER
+cancertumör	2	NOUN,OTHER
+cannabiskrysset	2	NOUN,OTHER
+casinostugan	2	NOUN,OTHER
+centerstämman	2	NOUN,OTHER
+chaffisar	2	NOUN,OTHER	chaffis
+chansningar	2	NOUN,OTHER	chansning
+chefsläkaren	2	NOUN,OTHER
+choken	2	NOUN,OTHER
+chokladaskar	2	NOUN,OTHER	chokladask
+chokladasken	2	NOUN,OTHER	chokladask
+chokladbiten	2	NOUN,OTHER	chokladbit
+chokladsmak	2	NOUN,OTHER
+cigarrett	2	NOUN,OTHER
+ciggpaket	2	NOUN,OTHER
+cirkuskonster	2	NOUN,OTHER
+citronskiva	2	NOUN,VERB
+citronsmak	2	NOUN,OTHER
+civilingenjörsprogrammen	2	NOUN,OTHER
+cutta	2	VERB
+cykelförråd	2	NOUN,VERB
+cykelpassager	2	NOUN,OTHER
+cykelsemester	2	NOUN,OTHER
+cykelstad	2	NOUN,OTHER
+dagisplats	2	NOUN,OTHER
+dagsaktuellt	2	ADJECTIVE
+dagsfärsk	2	ADJECTIVE
+dagsfärskt	2	ADJECTIVE
+dagskassan	2	NOUN,OTHER
+dagsresa	2	NOUN,VERB
+dagsutflykt	2	NOUN,OTHER
+daimtårta	2	NOUN,VERB
+dammsugar	2	VERB	dammsuga
+dansklasser	2	NOUN,OTHER
+dansstudion	2	NOUN,OTHER
+dassigt	2	ADJECTIVE	dassig
+dataföretag	2	NOUN,VERB
+datakort	2	NOUN,ADJECTIVE
+datanördar	2	NOUN,OTHER	datanörd
+datapunkterna	2	NOUN,OTHER
+datarummet	2	NOUN,OTHER
+datatrafiken	2	NOUN,OTHER
+datordelar	2	VERB
+datornörd	2	NOUN,OTHER
+debattledare	2	NOUN,ADJECTIVE
+debattsidor	2	NOUN,OTHER
+dejtingsajter	2	NOUN,OTHER
+delbetalningen	2	NOUN,OTHER	delbetalning
+delgivningen	2	NOUN,OTHER	delgivning
+deltidare	2	NOUN,OTHER
+deltidsarbetande	2	VERB
+designerns	2	NOUN,OTHER
+dieselskatten	2	NOUN,OTHER
+diffar	2	VERB
+diktatorerna	2	NOUN,OTHER	diktator
+direktrapport	2	NOUN,OTHER
+direktskott	2	NOUN,VERB
+discokula	2	NOUN,OTHER
+diskrimineringslag	2	NOUN,OTHER
+diskusen	2	NOUN,OTHER	diskus
+distansavtal	2	NOUN,OTHER
+djurkliniken	2	NOUN,OTHER
+djurporr	2	NOUN,OTHER
+djurskyddslagar	2	NOUN,OTHER	djurskyddslag
+djurtester	2	NOUN,OTHER
+djurtransporter	2	NOUN,OTHER
+djurälskare	2	NOUN,OTHER
+dojorna	2	NOUN,OTHER	doja
+domarinsats	2	NOUN,OTHER
+donationsregistret	2	NOUN,OTHER
+doningar	2	NOUN,OTHER
+dressyrhäst	2	NOUN,OTHER
+drogpolitik	2	NOUN,OTHER
+drogtesta	2	VERB
+drulle	2	NOUN,OTHER
+drömbild	2	NOUN,OTHER
+drömbröllop	2	NOUN,OTHER
+drömkille	2	NOUN,OTHER
+drömkvinna	2	NOUN,OTHER
+drömland	2	NOUN,OTHER
+dubbarna	2	NOUN,OTHER	dubb
+dubbdäcksförbud	2	NOUN,OTHER
+dubbelpass	2	NOUN,OTHER
+dubbelslag	2	NOUN,OTHER
+dubletter	2	NOUN,OTHER
+dukningen	2	NOUN,OTHER	dukning
+dumstruten	2	NOUN,OTHER	dumstrut
+dunsen	2	NOUN,OTHER	duns
+duschdraperiet	2	NOUN,OTHER	duschdraperi
+dussintalet	2	NOUN,OTHER
+dygnsvila	2	NOUN,VERB
+dyngraka	2	ADJECTIVE	dyngrak
+däckbytet	2	NOUN,OTHER
+dänger	2	VERB	dänga
+därikring	2	OTHER
+dödsfällor	2	NOUN,OTHER
+dödshotade	2	VERB
+dörrförsäljare	2	NOUN,OTHER
+dörrposten	2	NOUN,OTHER
+döskalle	2	NOUN,OTHER
+efterlevandepension	2	NOUN,OTHER
+efterlevandes	2	VERB
+eftertanken	2	NOUN,OTHER	eftertanke
+egenansvar	2	NOUN,OTHER
+egengjord	2	NOUN,VERB,ADJECTIVE
+ekonomichefen	2	NOUN,OTHER
+ekonomiekot	2	NOUN,OTHER
+elaking	2	NOUN,OTHER
+elektronikaffär	2	NOUN,OTHER
+elektronikbutik	2	NOUN,OTHER
+elevombudet	2	NOUN,OTHER
+elräkningar	2	NOUN,OTHER	elräkning
+energibrist	2	NOUN,VERB
+energifrågan	2	NOUN,OTHER
+energikonsumtion	2	NOUN,OTHER
+energiskog	2	NOUN,OTHER
+ensamvargar	2	NOUN,OTHER	ensamvarg
+entréplan	2	NOUN,ADJECTIVE
+ersättnings	2	NOUN,OTHER	ersättning
+eskortfirma	2	NOUN,OTHER
+estimerad	2	VERB
+etableringsplan	2	NOUN,ADJECTIVE
+etableringsreformen	2	NOUN,OTHER
+evinnerligen	2	OTHER
+examensfest	2	NOUN,OTHER
+examenspresent	2	NOUN,OTHER
+exfrun	2	NOUN,OTHER	exfru
+extrahjälp	2	NOUN,VERB
+extrapass	2	NOUN,OTHER
+extrapersonal	2	NOUN,OTHER
+fabriksgolvet	2	NOUN,OTHER
+fackombud	2	NOUN,OTHER
+fackordförande	2	NOUN,OTHER
+fagert	2	ADJECTIVE	fager
+faktakunskaper	2	NOUN,OTHER
+fallgroparna	2	NOUN,OTHER	fallgrop
+fallskydd	2	NOUN,VERB
+falskleg	2	NOUN,OTHER
+familjebild	2	NOUN,OTHER
+familjefoto	2	NOUN,OTHER
+familjefoton	2	NOUN,OTHER
+familjeläkare	2	NOUN,OTHER
+familjesituationen	2	NOUN,OTHER
+familjetradition	2	NOUN,OTHER
+familjevänlig	2	ADJECTIVE
+fartdåre	2	NOUN,OTHER
+fartränder	2	NOUN,OTHER	fartrand
+fastfrusen	2	VERB,ADJECTIVE
+fasthållningar	2	NOUN,OTHER	fasthållning
+fastighetsaffär	2	NOUN,OTHER
+fastighetsavgift	2	NOUN,OTHER
+fastighetsnytt	2	ADJECTIVE
+fastighetsvärdet	2	NOUN,OTHER
+fastklistrad	2	VERB
+fattiglappar	2	NOUN,OTHER	fattiglapp
+fattigmans	2	NOUN,OTHER
+fattigpensionärerna	2	NOUN,OTHER
+favoritartister	2	NOUN,OTHER
+favoritblomma	2	NOUN,VERB
+favoritblommor	2	NOUN,OTHER
+favoritdryck	2	NOUN,OTHER
+favoritfärger	2	NOUN,OTHER
+favoritglass	2	NOUN,OTHER
+favorithögtid	2	NOUN,OTHER
+favoritklubb	2	NOUN,OTHER
+favoritlärare	2	NOUN,OTHER
+favoritmänniskor	2	NOUN,OTHER
+favoritmärke	2	NOUN,OTHER
+favoritscen	2	NOUN,OTHER
+favoritskor	2	NOUN,VERB
+favoritsmak	2	NOUN,OTHER
+favoritsysselsättning	2	NOUN,OTHER
+favoritsång	2	NOUN,OTHER
+favorituttryck	2	NOUN,VERB
+fejknyhet	2	NOUN,OTHER
+felbedömningar	2	NOUN,OTHER	felbedömning
+femtioelfte	2	ADJECTIVE
+femtonåringar	2	NOUN,OTHER	femtonåring
+festivalpass	2	NOUN,OTHER
+festklädda	2	ADJECTIVE
+festkläder	2	NOUN,VERB
+festkommittén	2	NOUN,OTHER
+festkväll	2	NOUN,OTHER
+feststämning	2	NOUN,OTHER
+fettfria	2	VERB,ADJECTIVE
+fettförbränning	2	NOUN,OTHER
+fettot	2	NOUN,OTHER	fetto
+fifflade	2	VERB	fiffla
+filmkvällen	2	NOUN,OTHER	filmkväll
+filmtrailer	2	NOUN,OTHER
+filéerna	2	NOUN,OTHER	filé
+fimparna	2	NOUN,OTHER	fimp
+fingeravtrycksläsare	2	NOUN,OTHER
+fingerfärg	2	NOUN,OTHER
+fingersättning	2	NOUN,OTHER
+finhacka	2	VERB
+firmafesten	2	NOUN,OTHER
+firren	2	NOUN,OTHER	firre
+fiskeresa	2	NOUN,VERB
+fiskeresor	2	NOUN,OTHER
+fisketurer	2	NOUN,OTHER
+fixen	2	NOUN,OTHER	fix
+fjanterier	2	NOUN,OTHER
+fjuttig	2	ADJECTIVE
+flinten	2	NOUN,OTHER	flint
+flintis	2	NOUN,ADJECTIVE,OTHER
+flirtat	2	VERB	flirta
+flirten	2	NOUN,OTHER	flirt
+flockledare	2	NOUN,ADJECTIVE
+flummade	2	VERB	flumma
+flyktingkonvention	2	NOUN,OTHER
+flyttgubbar	2	NOUN,OTHER	flyttgubbe
+flyttgubbe	2	NOUN,OTHER
+fläskig	2	ADJECTIVE
+flådig	2	ADJECTIVE
+foliehatten	2	NOUN,OTHER	foliehatt
+fondsparande	2	VERB
+fordonstekniker	2	NOUN,OTHER
+formelsamling	2	NOUN,OTHER
+formstarkaste	2	ADJECTIVE
+fortfar	2	VERB
+foruminlägg	2	NOUN,OTHER
+fossingarna	2	NOUN,OTHER
+fosterfamiljen	2	NOUN,OTHER
+fostermamma	2	NOUN,OTHER
+fotbolldirekt	2	ADJECTIVE
+fotbollsexpert	2	NOUN,OTHER
+fotbollsintresserad	2	VERB
+fotbollsläger	2	NOUN,OTHER
+fotoateljé	2	NOUN,OTHER
+fotojobb	2	NOUN,OTHER
+fotosida	2	NOUN,VERB
+fototillfälle	2	NOUN,OTHER
+fraktfritt	2	ADJECTIVE
+fraktkostnader	2	NOUN,OTHER
+frallan	2	NOUN,OTHER	fralla
+framdäck	2	NOUN,OTHER
+framgångens	2	NOUN,OTHER	framgång
+framkörning	2	NOUN,OTHER
+framledes	2	OTHER
+framruta	2	NOUN,OTHER
+framtidsbild	2	NOUN,OTHER
+framtidsplan	2	NOUN,ADJECTIVE
+framtidsspaning	2	NOUN,OTHER
+framtidssäkra	2	VERB,ADJECTIVE
+frankt	2	ADJECTIVE
+fredagseftermiddag	2	NOUN,OTHER
+fredagskänsla	2	NOUN,OTHER
+fredagsmorgonen	2	NOUN,OTHER
+frenetiska	2	ADJECTIVE
+frikopplade	2	VERB	frikoppla
+frikopplat	2	VERB	frikoppla
+frilansjobb	2	NOUN,OTHER
+friställer	2	VERB	friställa
+frisörsalongen	2	NOUN,OTHER
+fritidssyssla	2	NOUN,VERB
+frotté	2	NOUN,OTHER
+fruktkaka	2	NOUN,OTHER
+fruktsoda	2	NOUN,OTHER
+frysarna	2	NOUN,OTHER
+fryspåse	2	NOUN,OTHER
+fryste	2	VERB	frysa
+fräschas	2	VERB
+frånkopplade	2	VERB,ADJECTIVE
+fuktskada	2	NOUN,VERB
+fullblodsproffs	2	NOUN,OTHER
+fullmäktigegrupp	2	NOUN,OTHER
+fullpackade	2	VERB,ADJECTIVE
+fullskärm	2	NOUN,OTHER
+fullsmockat	2	ADJECTIVE
+fulltecknad	2	VERB
+funkisar	2	NOUN,OTHER	funkis
+fyllekäk	2	NOUN,OTHER
+fyrdubblas	2	VERB	fyrdubbla
+fällkniven	2	NOUN,OTHER	fällkniv
+färdiglagade	2	VERB
+färdiglagat	2	VERB
+färdskrivaren	2	NOUN,OTHER
+färdsättet	2	NOUN,OTHER
+färskpotatisen	2	NOUN,OTHER	färskpotatis
+fågelburen	2	NOUN,OTHER	fågelbur
+fågelskit	2	NOUN,VERB
+fånerier	2	NOUN,OTHER
+fånigare	2	ADJECTIVE	fånig
+fårskallar	2	NOUN,OTHER
+följdeffekter	2	NOUN,OTHER
+förbenade	2	ADJECTIVE
+förbudsskyltar	2	VERB
+förbättringsförslag	2	NOUN,OTHER
+föredettingar	2	NOUN,OTHER	föredetting
+föreläsningsturné	2	NOUN,OTHER
+föressten	2	NOUN,OTHER
+företagsledningar	2	NOUN,OTHER	företagsledning
+förevändningar	2	NOUN,OTHER	förevändning
+förhandlings	2	NOUN,OTHER	förhandling
+förhandsbokade	2	VERB,ADJECTIVE
+förhoppnings	2	NOUN,OTHER	förhoppning
+förhoppningsfull	2	ADJECTIVE
+förlossningsdepression	2	NOUN,OTHER
+förlossningsskador	2	NOUN,OTHER
+förlovnings	2	NOUN,OTHER	förlovning
+förlovningsfest	2	NOUN,OTHER
+förmånsbeskattas	2	VERB
+förmånsbeskattning	2	NOUN,OTHER
+försats	2	VERB
+försnack	2	NOUN,OTHER
+förstelnad	2	VERB
+försvarspel	2	NOUN,OTHER
+försvarsspray	2	NOUN,OTHER
+försvarsutgifterna	2	NOUN,OTHER
+försäkringsbedrägerier	2	NOUN,OTHER
+försäkringsnummer	2	NOUN,OTHER
+försäkringspremie	2	NOUN,OTHER
+försäkringspremier	2	NOUN,OTHER
+försäkringssystem	2	NOUN,OTHER
+försäkringsvillkor	2	NOUN,OTHER
+försörjningsansvar	2	NOUN,OTHER
+försörjningsbördan	2	NOUN,OTHER
+förtidspensionerade	2	VERB
+förtidspensionering	2	NOUN,OTHER
+förvarings	2	NOUN,OTHER	förvaring
+förvarsplatser	2	NOUN,OTHER
+förvånadsvärt	2	ADJECTIVE
+föräldrarmöte	2	NOUN,OTHER
+galamiddag	2	NOUN,OTHER
+galenpannor	2	NOUN,OTHER	galenpanna
+gallren	2	NOUN,OTHER	galler
+gallskriker	2	VERB	gallskrika
+garageplats	2	NOUN,OTHER
+gardinstänger	2	NOUN,OTHER	gardinstång
+geggiga	2	ADJECTIVE	geggig
+generationsfråga	2	NOUN,VERB
+genustänk	2	VERB
+getingboet	2	NOUN,OTHER	getingbo
+giftemålet	2	NOUN,OTHER
+gillningar	2	NOUN,OTHER
+gjutjärnsgryta	2	NOUN,OTHER
+glansdagarna	2	NOUN,OTHER	glansdag
+glasdörr	2	NOUN,OTHER
+glesbygdskommuner	2	NOUN,OTHER
+glidningar	2	NOUN,OTHER	glidning
+globalfond	2	NOUN,OTHER
+glufsa	2	VERB
+glykos	2	NOUN,OTHER
+glädjebeskedet	2	NOUN,OTHER
+glädjeflickor	2	NOUN,OTHER
+gnäggar	2	VERB
+goare	2	NOUN,ADJECTIVE,OTHER	go
+godbiten	2	NOUN,OTHER	godbit
+goddagens	2	OTHER
+godingarna	2	NOUN,OTHER	goding
+godisförbud	2	NOUN,OTHER
+golfproffs	2	NOUN,OTHER
+golvbrunnen	2	NOUN,OTHER	golvbrunn
+grabbgäng	2	NOUN,OTHER
+grabbgänget	2	NOUN,OTHER
+gradersmålet	2	NOUN,OTHER
+grannkommun	2	NOUN,OTHER
+grapefruktjuice	2	NOUN,OTHER
+gratisarbete	2	NOUN,OTHER
+gratisfestival	2	NOUN,OTHER
+gratisprov	2	NOUN,OTHER
+grillparty	2	NOUN,OTHER
+grisfarm	2	NOUN,OTHER
+grisiga	2	ADJECTIVE
+groggvirke	2	NOUN,OTHER
+grovsalt	2	NOUN,ADJECTIVE
+grovtarmen	2	NOUN,OTHER	grovtarm
+grundidéer	2	NOUN,OTHER	grundidé
+grundkurser	2	NOUN,OTHER
+grundlagsskyddet	2	NOUN,OTHER
+grundträning	2	NOUN,OTHER
+grupparbetet	2	NOUN,OTHER
+gruppbilden	2	NOUN,OTHER
+gruppfinal	2	NOUN,ADJECTIVE
+gruppvåldtog	2	VERB
+grytlappar	2	NOUN,OTHER	grytlapp
+gräddhyllan	2	NOUN,OTHER
+gränsskydd	2	NOUN,VERB
+gräspollen	2	NOUN,OTHER
+gröngölingar	2	NOUN,OTHER	gröngöling
+gubbjävlar	2	NOUN,OTHER	gubbjävel
+guldhalsband	2	NOUN,OTHER
+gullungen	2	NOUN,OTHER	gullunge
+gummibåten	2	NOUN,OTHER	gummibåt
+gummislang	2	NOUN,OTHER
+gummisnoddar	2	NOUN,OTHER	gummisnodd
+gummistövlarna	2	NOUN,OTHER	gummistövel
+gymnasieminister	2	NOUN,OTHER
+gängrelaterade	2	VERB
+gäris	2	NOUN,OTHER
+gäspningar	2	NOUN,OTHER	gäspning
+gästboken	2	NOUN,OTHER	gästbok
+gångvägarna	2	NOUN,OTHER	gångväg
+hafsigt	2	ADJECTIVE
+hagelbössor	2	NOUN,OTHER	hagelbössa
+hagelskur	2	NOUN,OTHER
+haglet	2	NOUN,OTHER	hagel
+hakarna	2	NOUN,OTHER	hake
+haklappen	2	NOUN,OTHER	haklapp
+hallonsmak	2	NOUN,OTHER
+hallonsoda	2	NOUN,OTHER
+hallontårta	2	NOUN,VERB
+halmbalar	2	NOUN,OTHER	halmbal
+halsmandlarna	2	NOUN,OTHER	halsmandel
+halvkassa	2	NOUN,OTHER
+halvminut	2	NOUN,OTHER
+halvstora	2	NOUN,OTHER
+halvtomma	2	ADJECTIVE
+hamburgerkedja	2	NOUN,VERB
+hamsterhjulet	2	NOUN,OTHER
+handdiskmedel	2	NOUN,OTHER
+handrullade	2	VERB
+handrörelse	2	NOUN,OTHER
+handskakningen	2	NOUN,OTHER	handskakning
+handstilar	2	NOUN,OTHER
+handtecken	2	NOUN,OTHER
+hanteln	2	NOUN,OTHER	hantel
+hanteringsavgift	2	NOUN,OTHER
+hararna	2	NOUN,OTHER	hare
+havregröt	2	NOUN,OTHER
+hejarklacken	2	NOUN,OTHER	hejarklack
+helgardera	2	VERB
+helgjobb	2	NOUN,OTHER
+helgläsning	2	NOUN,OTHER
+helhetslösning	2	NOUN,OTHER
+helikopterplattan	2	NOUN,OTHER
+helrör	2	NOUN,OTHER
+helsikes	2	NOUN,OTHER	helsike
+heltidsstuderande	2	NOUN,VERB
+hemländerna	2	NOUN,OTHER	hemland
+hemmalagad	2	VERB
+hemnummer	2	NOUN,OTHER
+herrmiddag	2	NOUN,OTHER
+herrtoan	2	NOUN,OTHER
+hinkvis	2	OTHER
+hippaste	2	ADJECTIVE	hipp
+hiskeliga	2	ADJECTIVE	hiskelig
+historieintresserad	2	VERB
+historielektioner	2	NOUN,OTHER
+historielektionerna	2	NOUN,OTHER
+hjälplinje	2	NOUN,OTHER
+hjälteinsats	2	NOUN,OTHER
+hjärtljud	2	NOUN,VERB
+hjärtläkare	2	NOUN,OTHER
+hjärtpatienter	2	NOUN,OTHER
+hjärtverksamhet	2	NOUN,OTHER
+hobbynivå	2	NOUN,OTHER
+hockeyspelarna	2	NOUN,OTHER
+hopvikt	2	VERB
+hormonbalans	2	NOUN,OTHER
+hormonstinna	2	ADJECTIVE
+hostningar	2	NOUN,OTHER	hostning
+hotellpersonalen	2	NOUN,OTHER
+humorbefriad	2	VERB,ADJECTIVE
+hundgård	2	NOUN,OTHER
+hundraåring	2	NOUN,OTHER
+hundstallet	2	NOUN,OTHER
+hundvalpen	2	NOUN,OTHER	hundvalp
+husses	2	NOUN,OTHER	husse
+husvagnssemester	2	NOUN,OTHER
+huvudarmén	2	NOUN,OTHER
+huvuddator	2	NOUN,OTHER
+huvudkortet	2	NOUN,OTHER
+huvudrubrik	2	NOUN,OTHER
+huvudsäkring	2	NOUN,OTHER
+huvudtanken	2	NOUN,OTHER	huvudtanke
+hygglo	2	NOUN,ADJECTIVE,OTHER
+hyressättningen	2	NOUN,OTHER	hyressättning
+häktningsförhandlingen	2	NOUN,OTHER	häktningsförhandling
+hälsobranschen	2	NOUN,OTHER
+hälsoperspektiv	2	NOUN,OTHER
+hälsovårdsmyndigheten	2	NOUN,OTHER
+hämningarna	2	NOUN,OTHER	hämning
+händelserapport	2	NOUN,OTHER
+händemark	2	NOUN,OTHER
+hängbröst	2	NOUN,OTHER
+hästgödsel	2	NOUN,OTHER
+hårgelé	2	NOUN,OTHER
+höbalar	2	NOUN,OTHER	höbal
+högaffeln	2	NOUN,OTHER	högaffel
+höjdaren	2	NOUN,OTHER	höjdare
+höstkvällar	2	NOUN,OTHER	höstkväll
+höstkänsla	2	NOUN,OTHER
+ickefråga	2	NOUN,VERB
+idagsläget	2	NOUN,OTHER
+idiotsäker	2	ADJECTIVE
+idiotsäkert	2	ADJECTIVE	idiotsäker
+idrottslektioner	2	NOUN,OTHER
+idrottslektionerna	2	NOUN,OTHER
+idrottsläraren	2	NOUN,OTHER
+idéburna	2	ADJECTIVE
+idéhistoriker	2	NOUN,OTHER
+idéhistorikern	2	NOUN,OTHER	idéhistoriker
+idéhistoriska	2	ADJECTIVE
+idévärld	2	NOUN,OTHER
+igelkottarna	2	NOUN,OTHER	igelkott
+igentäppt	2	VERB
+ihjälkörd	2	VERB,ADJECTIVE
+impade	2	VERB	impa
+inbetalningarna	2	NOUN,OTHER	inbetalning
+inbillningar	2	NOUN,OTHER	inbillning
+incheckat	2	VERB,ADJECTIVE
+industrination	2	NOUN,OTHER
+informationsdisken	2	NOUN,OTHER	informationsdisk
+informationsplikt	2	NOUN,OTHER
+informationsplikten	2	NOUN,OTHER
+ingenjörsstudenter	2	NOUN,OTHER
+ingenjörsyrket	2	NOUN,OTHER
+ingångs	2	NOUN,OTHER	ingång
+inkassobolaget	2	NOUN,OTHER
+inkassokrav	2	NOUN,OTHER
+inkomstklyftor	2	NOUN,OTHER
+inkomstklyftorna	2	NOUN,OTHER
+inringd	2	VERB
+insektsgift	2	NOUN,VERB,ADJECTIVE
+inspirationskväll	2	NOUN,OTHER
+instagrambild	2	NOUN,OTHER
+insydd	2	VERB
+insättningarna	2	NOUN,OTHER	insättning
+integrationsarbetet	2	NOUN,OTHER
+integritetskänsliga	2	ADJECTIVE
+intelligensbefriade	2	ADJECTIVE
+intensivvårdsavdelningen	2	NOUN,OTHER	intensivvårdsavdelning
+internetkafé	2	NOUN,OTHER
+internetleverantörerna	2	NOUN,OTHER
+internetvanor	2	NOUN,OTHER
+inträdeskrav	2	NOUN,OTHER
+invandrarfientliga	2	ADJECTIVE
+invandrarfientlighet	2	NOUN,OTHER
+invandrarkvinna	2	NOUN,OTHER
+invandrarpolitik	2	NOUN,OTHER
+invigningsfest	2	NOUN,OTHER
+isbitarna	2	NOUN,OTHER	isbit
+jagandes	2	VERB
+jakttorn	2	NOUN,OTHER
+jobbcoacher	2	NOUN,OTHER
+jobbdator	2	NOUN,OTHER
+jobbmail	2	NOUN,OTHER
+jobbrelaterat	2	VERB
+jobbtillfällen	2	NOUN,OTHER
+jobbtips	2	NOUN,OTHER
+juckade	2	VERB	jucka
+juicebaren	2	NOUN,OTHER
+juletiden	2	NOUN,OTHER	juletid
+juliga	2	ADJECTIVE	julig
+jyckar	2	NOUN,OTHER	jycke
+jäklarna	2	NOUN,OTHER	jäkel
+jämfota	2	OTHER
+jämställdhetsfrågan	2	NOUN,OTHER
+järnaffären	2	NOUN,OTHER
+järnröret	2	NOUN,OTHER
+jättecool	2	ADJECTIVE
+jätteförtjust	2	VERB,ADJECTIVE
+jättehäftig	2	ADJECTIVE
+jätteimponerad	2	VERB
+jättejobbig	2	ADJECTIVE
+jättekonstiga	2	ADJECTIVE
+jättelycklig	2	ADJECTIVE
+jätterädda	2	VERB,ADJECTIVE
+jättesent	2	ADJECTIVE
+jättesnabb	2	ADJECTIVE
+jättesuccé	2	NOUN,OTHER
+jättesött	2	ADJECTIVE
+jättetidigt	2	ADJECTIVE
+jättetungt	2	ADJECTIVE
+kaffeautomat	2	NOUN,OTHER
+kaffebordet	2	NOUN,OTHER
+kafferasten	2	NOUN,OTHER
+kaffesmak	2	NOUN,OTHER
+kaffesorter	2	NOUN,OTHER
+kaféerna	2	NOUN,OTHER	kafé
+kallsvettas	2	VERB
+kalufs	2	NOUN,OTHER
+kalvfond	2	NOUN,OTHER
+kamerateam	2	NOUN,OTHER
+kameravinkeln	2	NOUN,OTHER
+kameraövervakningslagen	2	NOUN,VERB
+kampanjfilm	2	NOUN,OTHER
+kanalpaket	2	NOUN,OTHER
+kanelstång	2	NOUN,OTHER
+kapet	2	NOUN,OTHER
+kappvändning	2	NOUN,OTHER
+karamellfärg	2	NOUN,OTHER
+karriärkvinnor	2	NOUN,OTHER
+karvade	2	VERB
+kassasuccé	2	NOUN,OTHER
+kastvindar	2	VERB
+kattägare	2	NOUN,OTHER
+kattälskare	2	NOUN,OTHER
+keffa	2	ADJECTIVE	keff
+kemtvätten	2	NOUN,OTHER	kemtvätt
+kepsarna	2	NOUN,OTHER	keps
+kilometerskatten	2	NOUN,OTHER
+kiltar	2	NOUN,OTHER	kilt
+kissemiss	2	NOUN,OTHER
+klassföreståndaren	2	NOUN,OTHER
+klasskompisarna	2	NOUN,OTHER	klasskompis
+klasspelare	2	NOUN,OTHER
+klassträff	2	NOUN,OTHER
+klimateffekter	2	NOUN,OTHER
+klimatflyktingar	2	NOUN,OTHER	klimatflykting
+klimatkatastrof	2	NOUN,OTHER
+klimatkompenserar	2	VERB
+klimatkontroll	2	NOUN,OTHER
+klimatperspektiv	2	NOUN,OTHER
+klimatproblemen	2	NOUN,OTHER
+klimatvetenskap	2	NOUN,OTHER
+klitorisar	2	NOUN,OTHER	klitoris
+klunken	2	NOUN,OTHER	klunk
+klämdagar	2	NOUN,OTHER	klämdag
+knarkaren	2	NOUN,OTHER	knarkare
+knasbollar	2	NOUN,OTHER	knasboll
+knipövningar	2	NOUN,OTHER	knipövning
+knivattacken	2	NOUN,OTHER
+knivigare	2	ADJECTIVE	knivig
+knivmannen	2	NOUN,OTHER	knivman
+knivskador	2	NOUN,OTHER
+knivskärningar	2	NOUN,OTHER	knivskärning
+knökfull	2	ADJECTIVE
+knökfulla	2	ADJECTIVE	knökfull
+kokosflingor	2	NOUN,OTHER
+kokosvatten	2	NOUN,OTHER
+koldioxidneutral	2	ADJECTIVE
+kometkarriär	2	NOUN,OTHER
+kommentarfältet	2	NOUN,OTHER
+kommentatorsfältet	2	NOUN,OTHER
+kommunanställd	2	VERB,ADJECTIVE
+kommunchefen	2	NOUN,OTHER
+kompar	2	VERB	kompa
+kompisarnas	2	NOUN,OTHER	kompis
+konfliktlinjen	2	NOUN,OTHER
+konkurrensutsätta	2	VERB
+konsekvensneutrala	2	ADJECTIVE
+konsertturné	2	NOUN,OTHER
+konstaplarna	2	NOUN,OTHER	konstapel
+konsumtionsvanor	2	NOUN,OTHER
+kontaktlistan	2	NOUN,OTHER
+kontaktombud	2	NOUN,OTHER
+kontaktpersonen	2	NOUN,OTHER
+kontantkortet	2	NOUN,OTHER
+kontantlösa	2	VERB,ADJECTIVE
+kontantlöst	2	VERB,ADJECTIVE
+kontinentalarmén	2	NOUN,OTHER
+kontoinnehavare	2	NOUN,OTHER
+kontoinnehavaren	2	NOUN,OTHER
+kontouppgifter	2	NOUN,OTHER
+kontrollapparat	2	NOUN,OTHER
+konungsliga	2	NOUN,OTHER
+kopiatorn	2	NOUN,OTHER
+kopparnätet	2	NOUN,OTHER
+kopplingston	2	NOUN,OTHER
+kortavgift	2	NOUN,OTHER
+korthållare	2	NOUN,OTHER
+kortnumret	2	NOUN,OTHER
+korvgubbe	2	NOUN,OTHER
+korvören	2	NOUN,OTHER
+kranförare	2	NOUN,OTHER
+kreditgränsen	2	NOUN,OTHER
+kreditupplysningar	2	NOUN,OTHER	kreditupplysning
+krigsledare	2	NOUN,ADJECTIVE
+krigsmaskin	2	NOUN,OTHER
+krisberedskapsveckan	2	NOUN,OTHER
+krisplanen	2	NOUN,OTHER
+kristallklara	2	ADJECTIVE
+kroppsformer	2	NOUN,OTHER
+krumbukter	2	NOUN,OTHER
+krypteringsnyckel	2	NOUN,OTHER
+krökat	2	VERB	kröka
+kulturbidrag	2	NOUN,VERB
+kulturkrocken	2	NOUN,OTHER	kulturkrock
+kundmöte	2	NOUN,OTHER
+kunskapsnivåer	2	NOUN,OTHER
+kunskapsprovet	2	NOUN,OTHER
+kvalitetsstämpel	2	NOUN,OTHER
+kvarstannar	2	VERB
+kvartalsrapport	2	NOUN,OTHER
+kvartssamtal	2	NOUN,OTHER
+kvinnodominerat	2	VERB,ADJECTIVE
+kvinnofolk	2	NOUN,OTHER
+kvinnofråga	2	NOUN,VERB
+kvinnoförakt	2	NOUN,OTHER
+kvinnolöner	2	NOUN,OTHER
+kvinnomord	2	NOUN,OTHER
+kvällsläsning	2	NOUN,OTHER
+kvävda	2	ADJECTIVE
+kycklinglever	2	NOUN,VERB
+kyssarna	2	NOUN,OTHER
+käftarna	2	NOUN,OTHER	käft
+källardörren	2	NOUN,OTHER	källardörr
+kämpig	2	ADJECTIVE
+känsloyttringar	2	NOUN,OTHER	känsloyttring
+kärnkraftsolycka	2	NOUN,OTHER
+kärringjävel	2	NOUN,OTHER
+kåkstäderna	2	NOUN,OTHER	kåkstad
+köksdörren	2	NOUN,OTHER	köksdörr
+könsrelaterat	2	VERB
+könsstereotyper	2	NOUN,OTHER
+köpenhamnspolisen	2	NOUN,OTHER
+körig	2	ADJECTIVE
+körkortsinnehavare	2	NOUN,OTHER
+körkortsutbildning	2	NOUN,OTHER
+köttade	2	VERB	kötta
+köttfritt	2	ADJECTIVE
+köttkvarnen	2	NOUN,OTHER	köttkvarn
+köttsoppa	2	NOUN,OTHER
+labbets	2	NOUN,OTHER	labb
+labbrock	2	NOUN,OTHER
+lackskor	2	NOUN,VERB
+lagerhålla	2	VERB
+lagerutrymme	2	NOUN,OTHER
+lagrarna	2	NOUN,OTHER
+lagsmatch	2	NOUN,OTHER
+lagvidrigt	2	ADJECTIVE
+lagården	2	NOUN,OTHER
+lagårn	2	NOUN,OTHER
+landningarna	2	NOUN,OTHER	landning
+landsatt	2	VERB	landsätta
+landsbygdspolitik	2	NOUN,OTHER
+landslagströjor	2	NOUN,OTHER
+landstingsnivå	2	NOUN,OTHER
+larmknapp	2	NOUN,ADJECTIVE
+larmsignal	2	NOUN,OTHER
+lasergame	2	NOUN,OTHER
+laseroperation	2	NOUN,OTHER
+lastgammal	2	ADJECTIVE
+ledarskapsförmåga	2	NOUN,OTHER
+legget	2	NOUN,OTHER	leg
+lekmans	2	NOUN,OTHER	lekman
+lessna	2	VERB,ADJECTIVE
+leveransadress	2	NOUN,OTHER
+levnadssituation	2	NOUN,OTHER
+likhetsprincipen	2	NOUN,OTHER
+lillebrorsa	2	NOUN,OTHER
+lillpojken	2	NOUN,OTHER	lillpojke
+limningen	2	NOUN,OTHER	limning
+lingondricka	2	NOUN,VERB
+litegrand	2	NOUN,OTHER
+livsbeslut	2	NOUN,VERB
+livsgnista	2	NOUN,OTHER
+livslevande	2	VERB,ADJECTIVE
+ljudkvalitén	2	NOUN,OTHER
+ljusförhållandena	2	NOUN,OTHER
+ljushuvuden	2	NOUN,OTHER	ljushuvud
+ljusshow	2	NOUN,OTHER
+lockpris	2	NOUN,OTHER
+loggorna	2	NOUN,OTHER	logga
+lokalblaskan	2	NOUN,OTHER
+lokalhyra	2	NOUN,VERB
+lokalkostnader	2	NOUN,OTHER
+lokalpolisen	2	NOUN,OTHER
+luftfartslagen	2	NOUN,VERB
+luftficka	2	NOUN,OTHER
+luftfiltret	2	NOUN,OTHER
+luftfräschare	2	ADJECTIVE
+luftföroreningarna	2	NOUN,OTHER	luftförorening
+luftkvalitén	2	NOUN,OTHER
+luftslang	2	NOUN,OTHER
+lunchföreläsning	2	NOUN,OTHER
+lurkar	2	NOUN,OTHER	lurk
+lustens	2	NOUN,OTHER	lust
+lyktstolparna	2	NOUN,OTHER	lyktstolpe
+lyktstolpen	2	NOUN,OTHER	lyktstolpe
+lyllos	2	NOUN,OTHER
+läderbyxor	2	NOUN,OTHER
+läderstövlar	2	NOUN,VERB
+lägenhetsbråk	2	NOUN,OTHER
+lägenhetsinnehavaren	2	NOUN,OTHER
+lägrade	2	VERB
+lägrar	2	VERB
+lägstalöner	2	NOUN,OTHER
+länkningen	2	NOUN,OTHER	länkning
+läpparnas	2	NOUN,OTHER	läpp
+lärandemiljöer	2	NOUN,OTHER
+lärarfacket	2	NOUN,OTHER
+lärarjobbet	2	NOUN,OTHER
+läskeblask	2	NOUN,OTHER
+lättförtjänta	2	ADJECTIVE
+lättköpt	2	VERB
+lättretad	2	VERB
+lågbetalda	2	ADJECTIVE
+långdistansförhållande	2	NOUN,VERB
+långsikt	2	NOUN,OTHER
+långvården	2	NOUN,OTHER
+lårbenshalsen	2	NOUN,OTHER	lårbenshals
+låtsaskompisar	2	NOUN,OTHER	låtsaskompis
+låtsasvänner	2	NOUN,OTHER
+låtsasvärld	2	NOUN,OTHER
+lönearbeta	2	VERB
+löneavgiften	2	NOUN,OTHER
+lönefrågan	2	NOUN,OTHER
+löneförhöjningar	2	NOUN,OTHER	löneförhöjning
+lönehelg	2	NOUN,OTHER
+lönekontoret	2	NOUN,OTHER
+lönekontot	2	NOUN,OTHER
+lönekuvert	2	NOUN,OTHER
+löneväxling	2	NOUN,OTHER
+lördagseftermiddag	2	NOUN,OTHER
+lösenordsskyddad	2	VERB,ADJECTIVE
+lösenordsskyddat	2	VERB,ADJECTIVE
+magnetfälten	2	NOUN,OTHER
+mailadressen	2	NOUN,OTHER
+mailserver	2	NOUN,OTHER
+majja	2	NOUN,OTHER
+makramé	2	NOUN,OTHER
+makthunger	2	NOUN,OTHER
+makthungriga	2	ADJECTIVE
+mandelkubb	2	NOUN,OTHER
+mansideal	2	NOUN,ADJECTIVE
+mantelrörelse	2	NOUN,OTHER
+mardrömsscenario	2	NOUN,OTHER
+mardrömsstart	2	NOUN,OTHER
+markpriserna	2	NOUN,OTHER
+maskeringen	2	NOUN,OTHER	maskering
+maskindiskmedel	2	NOUN,OTHER
+massageterapeut	2	NOUN,OTHER
+masskjutningar	2	NOUN,OTHER	masskjutning
+massmördar	2	VERB
+massutrotning	2	NOUN,OTHER
+matgäster	2	NOUN,OTHER
+mattant	2	NOUN,OTHER
+mattecentrum	2	NOUN,OTHER
+matteläxan	2	NOUN,OTHER
+meckat	2	VERB	mecka
+medelålderskris	2	NOUN,OTHER
+mediadrev	2	NOUN,VERB
+mediastorm	2	NOUN,OTHER
+mediebolagen	2	NOUN,OTHER
+medieutrymme	2	NOUN,OTHER
+medlemslista	2	NOUN,VERB
+mejladresser	2	NOUN,OTHER
+mellanhänderna	2	NOUN,OTHER	mellanhand
+menings	2	NOUN,OTHER	mening
+menscykel	2	NOUN,OTHER
+menssmärtor	2	NOUN,OTHER
+metangasen	2	NOUN,OTHER
+metropolisen	2	NOUN,OTHER
+mickarna	2	NOUN,OTHER	mick
+migrationsavtal	2	NOUN,OTHER
+migrationskostnaderna	2	NOUN,OTHER
+migreringen	2	NOUN,OTHER	migrering
+mildreds	2	VERB
+militärattaché	2	NOUN,OTHER
+militärkläder	2	NOUN,VERB
+miljonvinst	2	NOUN,OTHER
+miljöaspekten	2	NOUN,OTHER
+miljöbästa	2	ADJECTIVE
+miljökämpar	2	NOUN,OTHER	miljökämpe
+miljösatsning	2	NOUN,OTHER
+miljövinst	2	NOUN,OTHER
+miljözoner	2	NOUN,OTHER
+millimetern	2	NOUN,OTHER	millimeter
+minerna	2	NOUN,OTHER	min
+mingelbilder	2	NOUN,OTHER
+minkarna	2	NOUN,OTHER	mink
+minnesbank	2	NOUN,OTHER
+minoritetsregeringar	2	NOUN,OTHER	minoritetsregering
+mintchoklad	2	NOUN,OTHER
+mirakelmedel	2	NOUN,OTHER
+missfärgat	2	VERB
+misstolkningar	2	NOUN,OTHER	misstolkning
+mittenregering	2	NOUN,OTHER
+mjukstart	2	NOUN,OTHER
+mjölkallergiker	2	NOUN,OTHER
+mjölktänderna	2	NOUN,OTHER	mjölktand
+mobboffer	2	NOUN,OTHER
+mobilkameran	2	NOUN,OTHER
+mobilmarknaden	2	NOUN,OTHER
+mobilräkning	2	NOUN,OTHER
+mockarutor	2	NOUN,OTHER
+moderskänslor	2	NOUN,OTHER
+modetips	2	NOUN,OTHER
+mojängen	2	NOUN,OTHER	mojäng
+molntäcket	2	NOUN,OTHER
+moona	2	VERB
+morgondimman	2	NOUN,OTHER
+morgonljus	2	NOUN,ADJECTIVE
+morgonrockar	2	NOUN,OTHER	morgonrock
+morgonrutin	2	NOUN,OTHER
+morgontåget	2	NOUN,OTHER
+morots	2	NOUN,OTHER	morot
+moskébyggen	2	NOUN,OTHER
+motionscykel	2	NOUN,OTHER
+motorljudet	2	NOUN,OTHER
+mottagningarna	2	NOUN,OTHER	mottagning
+mulade	2	VERB	mula
+muntras	2	VERB	muntra
+muppen	2	NOUN,OTHER	mupp
+musiklektionen	2	NOUN,OTHER
+muskelberg	2	NOUN,OTHER
+mustaschkampen	2	NOUN,OTHER
+myndighetspost	2	NOUN,OTHER
+myndighetsutövare	2	NOUN,OTHER
+mysas	2	VERB	mysa
+människofientlig	2	ADJECTIVE
+människokännare	2	NOUN,OTHER
+människorasen	2	NOUN,OTHER
+mänskorna	2	NOUN,OTHER	mänska
+mättnadskänsla	2	NOUN,OTHER
+målisen	2	NOUN,OTHER	målis
+målvaktsträning	2	NOUN,OTHER
+månadsavgifter	2	NOUN,OTHER
+månadshyror	2	NOUN,OTHER
+mördarmaskiner	2	NOUN,OTHER
+mörklagda	2	ADJECTIVE
+mörkläggningar	2	NOUN,OTHER	mörkläggning
+mörkläggningsgardiner	2	NOUN,OTHER
+mörkrost	2	NOUN,OTHER
+mörtar	2	NOUN,OTHER
+nagelsalong	2	NOUN,OTHER
+nakenchock	2	NOUN,OTHER
+nallarna	2	NOUN,OTHER	nalle
+nallat	2	VERB	nalla
+namnlappar	2	NOUN,OTHER
+nanogram	2	NOUN,OTHER
+narkotikarelaterade	2	VERB
+nattlampan	2	NOUN,OTHER
+nattskräck	2	NOUN,OTHER
+nattsömnen	2	NOUN,OTHER
+nattvandrar	2	VERB
+naturprogrammet	2	NOUN,OTHER
+nazistdemonstration	2	NOUN,OTHER
+nedladdat	2	VERB,ADJECTIVE
+nedsmutsad	2	VERB
+nerladdad	2	VERB
+nerladdningen	2	NOUN,OTHER	nerladdning
+nervbanorna	2	NOUN,OTHER
+njurstenar	2	NOUN,OTHER	njursten
+njutningens	2	NOUN,OTHER	njutning
+njutnings	2	NOUN,OTHER	njutning
+nordjobb	2	NOUN,OTHER
+normalbegåvad	2	ADJECTIVE
+normalbegåvade	2	ADJECTIVE
+normalläget	2	NOUN,OTHER
+normallång	2	ADJECTIVE
+normalstort	2	ADJECTIVE
+normkritiken	2	NOUN,OTHER
+norpade	2	VERB	norpa
+norpar	2	VERB	norpa
+norrlänningarna	2	NOUN,OTHER	norrlänning
+norrlänningen	2	NOUN,OTHER	norrlänning
+norskar	2	NOUN,OTHER	norsk
+nummerplåten	2	NOUN,OTHER	nummerplåt
+nyanställning	2	NOUN,OTHER
+nybakt	2	ADJECTIVE
+nycklen	2	NOUN,OTHER
+nyhetschefen	2	NOUN,OTHER
+närhetsprincipen	2	NOUN,OTHER
+nätters	2	NOUN,OTHER	natt
+nättrollen	2	NOUN,OTHER
+nävertorp	2	NOUN,OTHER
+nöjesresa	2	NOUN,VERB
+ockerpriser	2	NOUN,OTHER
+okvädningsord	2	NOUN,OTHER
+oldboys	2	NOUN,OTHER	oldboy
+oljepanna	2	NOUN,OTHER
+omkörningen	2	NOUN,OTHER	omkörning
+områdesansvar	2	NOUN,OTHER
+områdesbehörighet	2	NOUN,OTHER
+omställningarna	2	NOUN,OTHER	omställning
+omöblerat	2	ADJECTIVE
+ondgjort	2	VERB
+onlinebutiker	2	NOUN,OTHER
+onlinecasino	2	NOUN,OTHER
+onsdagarna	2	NOUN,OTHER	onsdag
+onyanserade	2	ADJECTIVE
+operationsrummet	2	NOUN,OTHER
+oppositionspolitik	2	NOUN,OTHER
+ordleken	2	NOUN,OTHER	ordlek
+ordnarnas	2	NOUN,OTHER
+ordningsstörningar	2	NOUN,OTHER	ordningsstörning
+ordväxlingen	2	NOUN,OTHER	ordväxling
+organisationskommittén	2	NOUN,OTHER
+oroshärdar	2	NOUN,OTHER	oroshärd
+osnyggt	2	ADJECTIVE
+ostbågarna	2	NOUN,OTHER	ostbåge
+otillbörligen	2	OTHER
+outade	2	VERB
+ovärd	2	ADJECTIVE
+oväsentligheter	2	NOUN,OTHER
+oxfilén	2	NOUN,OTHER	oxfilé
+oövervinnerliga	2	ADJECTIVE	oövervinnerlig
+oövervinnlig	2	ADJECTIVE
+packningarna	2	NOUN,OTHER	packning
+paffa	2	ADJECTIVE	paff
+paketpris	2	NOUN,OTHER
+palten	2	NOUN,OTHER	palt
+pansarvagnen	2	NOUN,OTHER	pansarvagn
+papperskorgarna	2	NOUN,OTHER	papperskorg
+pappskallar	2	NOUN,OTHER	pappskalle
+paralella	2	ADJECTIVE
+parkbänkarna	2	NOUN,OTHER	parkbänk
+parkeringsavgift	2	NOUN,OTHER
+parkeringsbiljett	2	NOUN,OTHER
+parkeringsbromsen	2	NOUN,OTHER	parkeringsbroms
+parkeringsservice	2	NOUN,OTHER
+parmaskinka	2	NOUN,OTHER
+partnerbyte	2	NOUN,OTHER
+partytält	2	NOUN,OTHER
+passformen	2	NOUN,OTHER
+passkontroller	2	NOUN,OTHER
+passnummer	2	NOUN,OTHER
+pastarätt	2	NOUN,ADJECTIVE
+pastavatten	2	NOUN,OTHER
+pastavattnet	2	NOUN,OTHER
+patientavgifter	2	NOUN,OTHER	patientavgift
+patientsäkert	2	ADJECTIVE
+pedantiskt	2	ADJECTIVE	pedantisk
+penisbilder	2	NOUN,OTHER
+penisstorlek	2	NOUN,OTHER
+pensionsavgift	2	NOUN,OTHER
+pensionsfonden	2	NOUN,OTHER
+pensionärsskatten	2	NOUN,OTHER
+pepparkaksgubben	2	NOUN,OTHER	pepparkaksgubbe
+personalkooperativ	2	NOUN,ADJECTIVE
+personalkostnaderna	2	NOUN,OTHER
+personalomsättningen	2	NOUN,OTHER	personalomsättning
+petterniklas	2	NOUN,OTHER
+picknickar	2	NOUN,OTHER	picknick
+picknickkorg	2	NOUN,OTHER
+piffiga	2	ADJECTIVE
+piggade	2	VERB
+piggarna	2	NOUN,OTHER	pigg
+piggas	2	VERB
+pillrena	2	VERB,ADJECTIVE
+pilsnern	2	NOUN,OTHER	pilsner
+pingisbollar	2	NOUN,OTHER	pingisboll
+pingisen	2	NOUN,OTHER	pingis
+pinkade	2	VERB	pinka
+piratkopierad	2	VERB
+piratkopierar	2	VERB
+pistagenötter	2	NOUN,OTHER
+plakatpolitik	2	NOUN,OTHER
+plastbiten	2	VERB,ADJECTIVE
+plastglas	2	NOUN,OTHER
+plastpåsarna	2	NOUN,OTHER	plastpåse
+plastsäck	2	NOUN,OTHER
+platformen	2	NOUN,OTHER
+platsannons	2	NOUN,OTHER
+platsannonserna	2	NOUN,OTHER
+plattformer	2	NOUN,OTHER
+plogbilen	2	NOUN,OTHER	plogbil
+plutonchefen	2	NOUN,OTHER
+plätten	2	NOUN,OTHER	plätt
+plåtas	2	VERB	plåta
+plåtlåda	2	NOUN,VERB
+pokerbordet	2	NOUN,OTHER
+pokerkväll	2	NOUN,OTHER
+polisbristen	2	NOUN,OTHER
+poliskvinnan	2	NOUN,OTHER
+polismannens	2	NOUN,OTHER	polisman
+polisregister	2	NOUN,OTHER
+polisresurser	2	NOUN,OTHER
+polistillstånd	2	NOUN,OTHER
+polisärende	2	NOUN,OTHER
+popularitetstävling	2	NOUN,OTHER
+populisterna	2	NOUN,OTHER
+porrig	2	ADJECTIVE
+porrskådisar	2	NOUN,OTHER	porrskådis
+porslinsfigurer	2	NOUN,OTHER
+portkoden	2	NOUN,OTHER	portkod
+postförskott	2	NOUN,OTHER
+posthantering	2	NOUN,OTHER
+postkonto	2	NOUN,OTHER
+postpaket	2	NOUN,OTHER
+postsystem	2	NOUN,OTHER
+posttraumatiska	2	ADJECTIVE
+praktarsle	2	NOUN,OTHER
+praktikanterna	2	NOUN,OTHER	praktikant
+praoade	2	VERB	praoa
+pratandes	2	VERB
+pratkvarn	2	NOUN,OTHER
+pratstunden	2	NOUN,OTHER
+presskåren	2	NOUN,OTHER
+prestigeprojekt	2	NOUN,OTHER
+pretentioner	2	NOUN,OTHER
+principprogrammet	2	NOUN,OTHER
+prioriteringslistan	2	NOUN,OTHER
+prislappar	2	NOUN,OTHER	prislapp
+prisskillnad	2	NOUN,OTHER
+prisutveckling	2	NOUN,OTHER
+privatlektion	2	NOUN,OTHER
+privatpersons	2	NOUN,OTHER
+problembild	2	NOUN,OTHER
+problembilden	2	NOUN,OTHER
+proffsigare	2	ADJECTIVE	proffsig
+proffsnivå	2	NOUN,OTHER
+programmerings	2	NOUN,OTHER	programmering
+programmeringskunskaper	2	NOUN,OTHER
+programuppdatering	2	NOUN,OTHER
+projektanställning	2	NOUN,OTHER
+promillehalt	2	NOUN,ADJECTIVE
+propagandister	2	NOUN,OTHER
+protegé	2	NOUN,OTHER
+proteinbars	2	NOUN,VERB
+proteinbrist	2	NOUN,VERB
+proteinintag	2	NOUN,VERB
+provanställd	2	VERB,ADJECTIVE
+provjobba	2	VERB
+provskjuta	2	VERB
+pruttljud	2	NOUN,VERB
+psykiskohälsa	2	NOUN,OTHER
+psykologiprofessor	2	NOUN,OTHER
+publiktrycket	2	NOUN,OTHER
+pulsmätare	2	NOUN,OTHER
+pulveriserade	2	VERB,ADJECTIVE
+punkteringen	2	NOUN,OTHER	punktering
+punktform	2	NOUN,OTHER
+purjolöken	2	NOUN,OTHER	purjolök
+purken	2	ADJECTIVE
+pussen	2	NOUN,OTHER	puss
+pusslade	2	VERB	pussla
+pusslat	2	VERB	pussla
+pygmé	2	NOUN,OTHER
+pytsar	2	NOUN,VERB,OTHER
+påfyllningen	2	NOUN,OTHER	påfyllning
+pågens	2	NOUN,OTHER	påg
+påken	2	NOUN,OTHER	påk
+påkört	2	ADJECTIVE
+påminnelseavgift	2	NOUN,OTHER
+påminnelseavgifter	2	NOUN,OTHER
+påskledigheten	2	NOUN,OTHER
+quizkampen	2	NOUN,OTHER
+rabattkoden	2	NOUN,OTHER
+radbrytningar	2	NOUN,OTHER	radbrytning
+raderingen	2	NOUN,OTHER	radering
+radiobilar	2	NOUN,OTHER	radiobil
+raggning	2	NOUN,OTHER
+ramslöken	2	NOUN,OTHER	ramslök
+reallöneökningar	2	NOUN,OTHER
+receptionister	2	NOUN,OTHER
+regeringsplan	2	NOUN,ADJECTIVE
+regionkommittén	2	NOUN,OTHER
+reglerkraft	2	NOUN,OTHER
+rehabiliterings	2	NOUN,OTHER	rehabilitering
+reklambilder	2	NOUN,OTHER
+reklamfritt	2	ADJECTIVE
+rekordsiffror	2	NOUN,OTHER
+rekordvinst	2	NOUN,OTHER
+rekryterings	2	NOUN,OTHER	rekrytering
+rekryteringsproblem	2	NOUN,OTHER
+relationsvåld	2	NOUN,OTHER
+religöst	2	ADJECTIVE	religös
+rengöringsmedlet	2	NOUN,OTHER
+researcha	2	VERB
+reservdäck	2	NOUN,OTHER
+restaurangmomsen	2	NOUN,OTHER
+returadress	2	NOUN,OTHER
+riggarna	2	NOUN,OTHER	rigg
+riksangelägenhet	2	NOUN,OTHER
+rikskrim	2	NOUN,ADJECTIVE
+rikskuponger	2	NOUN,OTHER
+ringningar	2	NOUN,OTHER	ringning
+rippade	2	VERB	rippa
+riskbeteenden	2	NOUN,OTHER
+riskmoment	2	NOUN,OTHER
+riskspridning	2	NOUN,OTHER
+rockarna	2	NOUN,OTHER	rock
+rollspelar	2	VERB
+rosengårdsskolan	2	NOUN,OTHER
+ruljansen	2	NOUN,OTHER
+rumporna	2	NOUN,OTHER	rumpa
+rundvisning	2	NOUN,OTHER
+russinet	2	NOUN,OTHER	russin
+räddningsledaren	2	NOUN,OTHER
+rättsmedvetandet	2	NOUN,OTHER
+rättsuppfattning	2	NOUN,OTHER
+rättsäkerheten	2	NOUN,OTHER
+råskinn	2	NOUN,OTHER
+rödingarna	2	NOUN,OTHER	röding
+röntgenbilden	2	NOUN,OTHER
+rörelseförmågan	2	NOUN,OTHER
+rörelsesensor	2	NOUN,OTHER
+röstigenkänning	2	NOUN,OTHER
+röstmottagarna	2	NOUN,OTHER
+röstnings	2	NOUN,OTHER	röstning
+röstprov	2	NOUN,OTHER
+sadelväska	2	NOUN,OTHER
+salivprov	2	NOUN,OTHER
+saltgruvan	2	NOUN,OTHER
+saltöknen	2	NOUN,OTHER	saltöken
+samhällsbärande	2	VERB,ADJECTIVE
+samhällsmodell	2	NOUN,OTHER
+samhällsmoral	2	NOUN,OTHER
+samhällsnyttigt	2	ADJECTIVE
+samhällsresurser	2	NOUN,OTHER
+samhällsservicen	2	NOUN,OTHER
+samhällsstegen	2	NOUN,OTHER
+sammankopplingar	2	NOUN,OTHER	sammankoppling
+sammanräknat	2	VERB
+samurajsvärd	2	NOUN,OTHER
+samvarierar	2	VERB
+sandersons	2	NOUN,OTHER
+sanningssökande	2	NOUN,VERB
+satarna	2	NOUN,OTHER
+scenkanten	2	NOUN,OTHER
+schabbla	2	VERB
+schampoflaskor	2	NOUN,OTHER
+schlagerfestivalen	2	NOUN,OTHER
+sebra	2	NOUN,OTHER
+sektmedlemmar	2	NOUN,OTHER	sektmedlem
+semesterparadis	2	NOUN,OTHER
+serveringspersonalen	2	NOUN,OTHER
+servicebranschen	2	NOUN,OTHER
+servicestation	2	NOUN,OTHER
+serviceyrke	2	NOUN,OTHER
+sexbrottslingar	2	NOUN,OTHER	sexbrottsling
+sexklubbar	2	NOUN,OTHER	sexklubb
+sharialagarna	2	NOUN,OTHER	sharialag
+shoppande	2	VERB
+shoppinglista	2	NOUN,OTHER
+shottar	2	NOUN,OTHER	shot
+sidogata	2	NOUN,OTHER
+signalvärde	2	NOUN,ADJECTIVE
+silkespapper	2	NOUN,OTHER
+silverkulor	2	NOUN,OTHER
+sinnesjuka	2	NOUN,ADJECTIVE
+sinusrytm	2	NOUN,OTHER
+sitsar	2	NOUN,OTHER	sits
+situationsanpassat	2	VERB,ADJECTIVE
+sjukdomsinsikt	2	NOUN,OTHER
+sjukhuschefen	2	NOUN,OTHER
+sjukskrivne	2	ADJECTIVE
+sjuksyrra	2	NOUN,OTHER
+sjuktalen	2	NOUN,OTHER
+sjukvårdskostnaderna	2	NOUN,OTHER
+sjuttiosju	2	OTHER
+självförklarande	2	VERB
+självintresse	2	NOUN,OTHER
+självmordslinjen	2	NOUN,OTHER
+självrapporterade	2	VERB
+självskada	2	NOUN,VERB
+självupplevd	2	VERB
+skadegörelsebrott	2	NOUN,OTHER
+skadelidande	2	ADJECTIVE
+skalmans	2	NOUN,OTHER
+skamfullt	2	ADJECTIVE
+skamkultur	2	NOUN,OTHER
+skannad	2	VERB	skanna
+skanningen	2	NOUN,OTHER	skanning
+skatteavdraget	2	NOUN,OTHER
+skattebasen	2	NOUN,OTHER
+skattebedrägeri	2	NOUN,OTHER
+skattedeklaration	2	NOUN,OTHER
+skatteinkomsterna	2	NOUN,OTHER
+skattejurist	2	NOUN,OTHER
+skattekontoret	2	NOUN,OTHER
+skattekontroll	2	NOUN,OTHER
+skattemedlen	2	NOUN,OTHER
+skatteplikt	2	NOUN,OTHER
+skatterabatt	2	NOUN,OTHER
+skattesmäll	2	NOUN,VERB
+skattesänkningen	2	NOUN,OTHER	skattesänkning
+skattetabell	2	NOUN,OTHER
+skatteunderlag	2	NOUN,OTHER
+skattsedel	2	NOUN,OTHER
+skickligheter	2	VERB
+skidmask	2	NOUN,OTHER
+skidresan	2	NOUN,OTHER
+skidresor	2	NOUN,OTHER
+skiftbyte	2	NOUN,OTHER
+skiftnycklar	2	NOUN,OTHER	skiftnyckel
+skiljsmässa	2	NOUN,VERB
+skippas	2	VERB	skippa
+skitcool	2	ADJECTIVE
+skitdyrt	2	ADJECTIVE
+skitfilm	2	NOUN,OTHER
+skitgoda	2	ADJECTIVE
+skitgrym	2	ADJECTIVE
+skitläskig	2	ADJECTIVE
+skitlångt	2	ADJECTIVE
+skitlöjligt	2	ADJECTIVE
+skitmatch	2	NOUN,OTHER
+skitnervös	2	ADJECTIVE
+skitroliga	2	ADJECTIVE
+skitskumt	2	ADJECTIVE
+skitstad	2	NOUN,OTHER
+skitstaden	2	NOUN,OTHER
+skitviktigt	2	ADJECTIVE
+skjutdörren	2	NOUN,OTHER	skjutdörr
+skolfotografering	2	NOUN,OTHER
+skolfrågan	2	NOUN,OTHER
+skolidrotten	2	NOUN,OTHER
+skolpersonalen	2	NOUN,OTHER
+skolplanen	2	NOUN,OTHER
+skolpsykologen	2	NOUN,OTHER
+skolresan	2	NOUN,OTHER
+skoltrötta	2	VERB
+skolväskan	2	NOUN,OTHER
+skolålder	2	NOUN,OTHER
+skorven	2	NOUN,OTHER	skorv
+skottgluggen	2	NOUN,OTHER	skottglugg
+skraja	2	ADJECTIVE	skraj
+skrattandes	2	VERB
+skrivbordsbakgrund	2	NOUN,OTHER
+skrivbordsjobb	2	NOUN,OTHER
+skrivbordslåda	2	NOUN,VERB
+skrocka	2	VERB
+skruvmejseln	2	NOUN,OTHER	skruvmejsel
+skrällarna	2	NOUN,OTHER
+skrället	2	NOUN,OTHER
+skuggningen	2	NOUN,OTHER	skuggning
+skuldbördan	2	NOUN,OTHER
+skummis	2	NOUN,OTHER
+skumpan	2	NOUN,OTHER	skumpa
+skäggolja	2	NOUN,VERB
+skämmig	2	ADJECTIVE
+skämthumör	2	NOUN,OTHER
+skökor	2	NOUN,OTHER	sköka
+sköningar	2	NOUN,OTHER	sköning
+skönmålning	2	NOUN,OTHER
+skötbord	2	NOUN,OTHER
+slades	2	VERB	slägga
+slafsigt	2	ADJECTIVE
+slaktavfall	2	NOUN,VERB
+slappat	2	VERB	slappa
+slukhålet	2	NOUN,OTHER	slukhål
+slutdatumet	2	NOUN,OTHER
+slutdiskuterat	2	VERB,ADJECTIVE
+slutlönen	2	NOUN,OTHER
+slutplädering	2	NOUN,OTHER
+slutövning	2	NOUN,OTHER
+släpandes	2	VERB
+sminkningen	2	NOUN,OTHER	sminkning
+sminkväska	2	NOUN,OTHER
+smitare	2	NOUN,OTHER
+smittrisken	2	NOUN,OTHER	smittrisk
+smockfull	2	ADJECTIVE
+smokingen	2	NOUN,OTHER	smoking
+smutskastningen	2	NOUN,OTHER	smutskastning
+smygfilma	2	VERB
+smyglyssna	2	VERB
+smällfet	2	ADJECTIVE
+smärtlindringen	2	NOUN,OTHER	smärtlindring
+småbarnsmamma	2	NOUN,OTHER
+småstads	2	NOUN,OTHER	småstad
+småsystrar	2	NOUN,OTHER
+smörknivar	2	NOUN,OTHER	smörkniv
+smörkniven	2	NOUN,OTHER	smörkniv
+smörkola	2	NOUN,VERB
+snabbanalys	2	NOUN,OTHER
+snabbdusch	2	NOUN,OTHER
+snabbguiden	2	NOUN,OTHER
+snabblärd	2	VERB,ADJECTIVE
+snabbmatsställen	2	NOUN,OTHER
+snabbtest	2	NOUN,OTHER
+snaskig	2	ADJECTIVE
+snedfördelning	2	NOUN,OTHER
+snitsen	2	NOUN,OTHER
+snittinkomst	2	NOUN,OTHER
+snorkråka	2	NOUN,OTHER
+snorkråkor	2	NOUN,OTHER	snorkråka
+snortade	2	VERB	snorta
+snuskprat	2	NOUN,OTHER
+snyftare	2	NOUN,OTHER
+snyftningar	2	NOUN,OTHER	snyftning
+snyggingarna	2	NOUN,OTHER	snygging
+snöplogen	2	NOUN,OTHER	snöplog
+soaré	2	NOUN,OTHER
+soaréer	2	NOUN,OTHER	soaré
+socialbyrå	2	NOUN,OTHER
+sockerkick	2	NOUN,OTHER
+softare	2	ADJECTIVE	soft
+sojakorv	2	NOUN,OTHER
+sojamjöl	2	NOUN,OTHER
+sojaprotein	2	NOUN,OTHER
+solarna	2	NOUN,OTHER	sol
+solrosorna	2	NOUN,OTHER	solros
+solstolar	2	NOUN,OTHER	solstol
+sommarcafé	2	NOUN,OTHER
+sommartemperaturer	2	NOUN,OTHER
+sommarturnén	2	NOUN,OTHER
+sophögen	2	NOUN,OTHER	sophög
+sopkorgen	2	NOUN,OTHER	sopkorg
+sopsäcken	2	NOUN,OTHER	sopsäck
+sovjetarmén	2	NOUN,OTHER
+sovsalen	2	NOUN,OTHER	sovsal
+spadarna	2	NOUN,OTHER	spade
+spaet	2	NOUN,OTHER	spa
+sparformer	2	NOUN,OTHER
+sparkcykeln	2	NOUN,OTHER	sparkcykel
+specialbeställd	2	VERB,ADJECTIVE
+specialbutik	2	NOUN,OTHER
+specialgrupp	2	NOUN,OTHER
+specialkunskap	2	NOUN,OTHER
+specialtillverkat	2	VERB
+speedad	2	ADJECTIVE
+spelarbetyg	2	NOUN,OTHER
+spelarbudget	2	NOUN,OTHER
+spelborden	2	NOUN,OTHER
+spelbutiker	2	NOUN,OTHER
+spelfält	2	NOUN,OTHER
+spellicensen	2	NOUN,OTHER
+spelprogrammering	2	NOUN,OTHER
+spelsajter	2	NOUN,OTHER
+spelsidor	2	NOUN,OTHER
+spelutrymme	2	NOUN,OTHER
+spelvändning	2	NOUN,OTHER
+spelvärt	2	ADJECTIVE
+spetstrosor	2	NOUN,OTHER
+spetten	2	NOUN,OTHER	spett
+spillvärmen	2	NOUN,OTHER
+spindelfobi	2	NOUN,OTHER
+splitt	2	OTHER
+sportextra	2	ADJECTIVE
+sprejas	2	VERB	spreja
+sprejat	2	VERB	spreja
+spritflaskor	2	NOUN,OTHER
+sprättade	2	VERB,ADJECTIVE
+sprättar	2	NOUN,VERB,OTHER
+spåmän	2	NOUN,OTHER	spåman
+spårsändare	2	NOUN,OTHER
+spöktimmen	2	NOUN,OTHER
+stalkade	2	VERB
+stallplatser	2	NOUN,OTHER
+stambyte	2	NOUN,OTHER
+stammisarna	2	NOUN,OTHER	stammis
+standardglas	2	NOUN,OTHER
+standardlösning	2	NOUN,OTHER
+startavgift	2	NOUN,OTHER
+startsignalen	2	NOUN,OTHER
+statistikdatabas	2	NOUN,OTHER
+statstelevision	2	NOUN,OTHER
+stavnings	2	NOUN,OTHER	stavning
+stegarna	2	NOUN,OTHER
+stenvägg	2	NOUN,OTHER
+steriliseringen	2	NOUN,OTHER	sterilisering
+stollarna	2	NOUN,OTHER	stolle
+stoppljus	2	NOUN,ADJECTIVE
+storbolagen	2	NOUN,OTHER
+storebrodern	2	NOUN,OTHER	storebror
+storebröder	2	NOUN,OTHER	storebror
+storhelg	2	NOUN,OTHER
+storkillen	2	NOUN,OTHER
+storleks	2	NOUN,OTHER	storlek
+stormatcher	2	NOUN,OTHER
+stormötet	2	NOUN,OTHER
+storsegern	2	NOUN,OTHER
+stortrivas	2	VERB
+straffsatser	2	NOUN,OTHER
+strafftider	2	NOUN,OTHER
+strandvilla	2	NOUN,OTHER
+stresshantering	2	NOUN,OTHER
+stressrelaterat	2	VERB
+striktaste	2	ADJECTIVE	strikt
+strukturreformer	2	NOUN,OTHER
+struntsamma	2	NOUN,VERB
+strypningen	2	NOUN,OTHER	strypning
+strömkrets	2	NOUN,OTHER
+studentfirande	2	NOUN,VERB
+studentrabatter	2	NOUN,OTHER
+studentvisum	2	NOUN,OTHER
+studielånen	2	NOUN,OTHER
+studiemotivation	2	NOUN,OTHER
+studiemotiverad	2	VERB
+studiemotiverade	2	VERB
+studsen	2	NOUN,OTHER	studs
+stuprännan	2	NOUN,OTHER
+stutar	2	NOUN,OTHER	stut
+stympningen	2	NOUN,OTHER	stympning
+styrkta	2	ADJECTIVE
+städfirman	2	NOUN,OTHER
+städskåp	2	NOUN,OTHER
+stämpelklocka	2	NOUN,VERB
+stålplatta	2	NOUN,VERB,ADJECTIVE
+stödassistent	2	NOUN,OTHER
+stödboende	2	NOUN,VERB,ADJECTIVE
+stödmaterialet	2	NOUN,OTHER
+stödpedagog	2	NOUN,OTHER
+stöldbrott	2	NOUN,OTHER
+störningsjouren	2	NOUN,OTHER
+störtlöjligt	2	ADJECTIVE
+subventionering	2	NOUN,OTHER
+succéerna	2	NOUN,OTHER	succé
+sucken	2	NOUN,OTHER	suck
+sufflé	2	NOUN,OTHER
+supar	2	NOUN,OTHER
+superbillig	2	ADJECTIVE
+superfonden	2	NOUN,OTHER
+superkonstigt	2	ADJECTIVE
+supermänniskor	2	NOUN,OTHER
+supermåne	2	NOUN,OTHER
+supersmarta	2	ADJECTIVE
+supersnabba	2	VERB,ADJECTIVE
+supersnabbt	2	ADJECTIVE
+superstarka	2	ADJECTIVE
+superstat	2	NOUN,OTHER
+supersvårt	2	ADJECTIVE
+supertrevligt	2	ADJECTIVE
+superviktiga	2	ADJECTIVE
+surfvanor	2	NOUN,OTHER
+svartjobben	2	NOUN,OTHER
+svenskalärare	2	NOUN,OTHER
+svenskaspel	2	NOUN,OTHER
+svenskproducerad	2	VERB
+svetsningen	2	NOUN,OTHER	svetsning
+svinaktigt	2	ADJECTIVE
+svingott	2	ADJECTIVE
+svordomen	2	NOUN,OTHER	svordom
+svulla	2	VERB
+svältgränsen	2	NOUN,OTHER
+svålen	2	NOUN,OTHER	svål
+symbolhandlingar	2	NOUN,OTHER	symbolhandling
+sympatiröster	2	NOUN,OTHER
+symptomer	2	NOUN,OTHER
+synkad	2	VERB	synka
+systemanalys	2	NOUN,OTHER
+sägandes	2	VERB
+säkerhetsanordning	2	NOUN,OTHER
+säkerhetsansvariga	2	ADJECTIVE
+säkerhetsbolag	2	NOUN,OTHER
+säkerhetsklassade	2	VERB
+säkerhetsnålar	2	NOUN,OTHER	säkerhetsnål
+säkerhetsreglerna	2	NOUN,OTHER
+sändnings	2	NOUN,OTHER	sändning
+sängbordet	2	NOUN,OTHER
+säsongsbiljett	2	NOUN,OTHER
+söndagsutflykt	2	NOUN,OTHER
+söndagsångesten	2	NOUN,OTHER
+sönderbränd	2	VERB
+sönderriven	2	VERB
+sönderstressade	2	VERB
+sötnosarna	2	NOUN,OTHER	sötnos
+sötpotatisen	2	NOUN,OTHER	sötpotatis
+sötsliskiga	2	ADJECTIVE	sötsliskig
+tafflig	2	ADJECTIVE
+tampen	2	NOUN,OTHER	tamp
+tandställningar	2	NOUN,OTHER	tandställning
+tandtroll	2	NOUN,OTHER
+tandvårdsförsäkring	2	NOUN,OTHER
+tangentbordslayout	2	NOUN,OTHER
+tankbilen	2	NOUN,OTHER	tankbil
+taxibranschen	2	NOUN,OTHER
+taxichaffisen	2	NOUN,OTHER	taxichaffis
+taxiförbundet	2	NOUN,ADJECTIVE
+taxiföretag	2	NOUN,VERB
+taxiresan	2	NOUN,OTHER
+taxiverksamhet	2	NOUN,OTHER
+teaterbiljetter	2	NOUN,OTHER
+tegelstenen	2	NOUN,OTHER	tegelsten
+teknikintresse	2	NOUN,OTHER
+teknikneutral	2	ADJECTIVE
+tekningar	2	NOUN,OTHER	tekning
+tekopparna	2	NOUN,OTHER	tekopp
+telebolag	2	NOUN,OTHER
+telefonkontakt	2	NOUN,OTHER
+telefonlista	2	NOUN,VERB
+telefonluren	2	NOUN,OTHER	telefonlur
+telefonsäljare	2	NOUN,OTHER
+tentavecka	2	NOUN,VERB
+terapisamtal	2	NOUN,OTHER
+terapisession	2	NOUN,OTHER
+terminsstarten	2	NOUN,OTHER
+terrorforskare	2	NOUN,OTHER
+testgrupp	2	NOUN,OTHER
+testperioden	2	NOUN,OTHER
+teveapparater	2	NOUN,OTHER
+tidseffektivt	2	ADJECTIVE
+tidsvinst	2	NOUN,OTHER
+tiggeriförbudet	2	NOUN,OTHER
+tikarna	2	NOUN,OTHER	tik
+tillståndsmyndigheten	2	NOUN,OTHER
+tillsynsnämnden	2	NOUN,OTHER
+tillväxthormoner	2	NOUN,OTHER
+tillväxtkommun	2	NOUN,OTHER
+timmarsregeln	2	NOUN,OTHER
+tingad	2	VERB	tinga
+tingestar	2	NOUN,OTHER	tingest
+tioåringen	2	NOUN,OTHER	tioåring
+tippningen	2	NOUN,OTHER	tippning
+tipstack	2	NOUN,OTHER
+tishan	2	NOUN,OTHER	tisha
+tjafsande	2	VERB	tjafsa
+tjallar	2	VERB	tjalla
+tjejfilm	2	NOUN,OTHER
+tjoflöjt	2	OTHER
+toalettbord	2	NOUN,OTHER
+toalettsitsen	2	NOUN,OTHER	toalettsits
+tokstollen	2	NOUN,OTHER	tokstolle
+tolvåringen	2	NOUN,OTHER	tolvåring
+tomrummen	2	NOUN,OTHER	tomrum
+tomtenissarna	2	NOUN,OTHER	tomtenisse
+tonåringens	2	NOUN,OTHER	tonåring
+tonårsproblem	2	NOUN,OTHER
+toppenhumör	2	NOUN,OTHER
+toppenjobb	2	NOUN,OTHER
+toppless	2	ADJECTIVE
+toppstyrt	2	VERB,ADJECTIVE
+topptippade	2	VERB
+torsdagarna	2	NOUN,OTHER	torsdag
+torskarna	2	NOUN,OTHER	torsk
+tossdan	2	NOUN,OTHER
+tossiga	2	ADJECTIVE
+totalsågar	2	VERB
+totalvägrar	2	VERB
+trafikfarligt	2	ADJECTIVE
+trafikinfo	2	NOUN,OTHER
+trafikvett	2	NOUN,VERB
+tralala	2	OTHER
+transen	2	NOUN,OTHER	trans
+transexuell	2	ADJECTIVE
+transplanteras	2	VERB	transplantera
+transportbil	2	NOUN,OTHER
+transsexualitet	2	NOUN,OTHER
+trattisar	2	NOUN,OTHER
+tredjeparts	2	NOUN,OTHER
+trehjulingen	2	NOUN,OTHER	trehjuling
+trendlinjen	2	NOUN,OTHER
+trettioett	2	OTHER
+trisslotten	2	NOUN,PROPER_NOUN
+trollstavar	2	NOUN,OTHER	trollstav
+truckarna	2	NOUN,OTHER	truck
+tryckförband	2	NOUN,VERB
+tryckpunkter	2	NOUN,OTHER
+trygghetskameror	2	NOUN,OTHER
+trygghetspartiet	2	NOUN,OTHER
+trygghetsundersökning	2	NOUN,OTHER
+träbiten	2	NOUN,OTHER	träbit
+trädgårdsfest	2	NOUN,OTHER
+träningslokalen	2	NOUN,OTHER
+träningsprogrammet	2	NOUN,OTHER
+träningsschema	2	NOUN,OTHER
+träningsväskan	2	NOUN,OTHER
+trådskaparen	2	NOUN,OTHER
+tubsockor	2	NOUN,OTHER
+tuffingar	2	NOUN,OTHER	tuffing
+tuggummipaket	2	NOUN,OTHER
+tumnageln	2	NOUN,OTHER	tumnagel
+tumskruvarna	2	NOUN,OTHER	tumskruv
+tuppjuck	2	NOUN,OTHER
+tupplurar	2	NOUN,OTHER	tupplur
+tuppluren	2	NOUN,OTHER	tupplur
+turistbroschyrer	2	NOUN,OTHER
+turnéledare	2	NOUN,ADJECTIVE
+turnélivet	2	NOUN,OTHER
+tvillingpojkar	2	NOUN,OTHER	tvillingpojke
+tvillingsjäl	2	NOUN,OTHER
+tvättlappar	2	VERB
+tvättsvampar	2	NOUN,OTHER	tvättsvamp
+tvålarna	2	NOUN,OTHER	tvål
+tvångshandlingar	2	NOUN,OTHER	tvångshandling
+tvångsintagen	2	NOUN,VERB
+tygpåsen	2	NOUN,OTHER	tygpåse
+tändhattar	2	NOUN,OTHER	tändhatt
+tävlingsmänniska	2	NOUN,OTHER
+tågvärdar	2	NOUN,OTHER	tågvärd
+tåler	2	VERB
+töserna	2	NOUN,OTHER	tös
+umgängesrätt	2	NOUN,ADJECTIVE
+undanstoppat	2	VERB
+underentreprenörer	2	NOUN,OTHER
+underforum	2	NOUN,OTHER
+underprivilegierade	2	VERB,ADJECTIVE
+underström	2	NOUN,ADJECTIVE
+undersökningsrummet	2	NOUN,OTHER
+ungtuppar	2	NOUN,OTHER	ungtupp
+universitetsutbildade	2	VERB
+uppesittarkvällen	2	NOUN,OTHER	uppesittarkväll
+upphämtningen	2	NOUN,OTHER	upphämtning
+upplysningsvis	2	OTHER
+uppläxad	2	VERB
+uppsnack	2	NOUN,OTHER
+uppspärrade	2	VERB,ADJECTIVE
+uppstyrt	2	ADJECTIVE
+uppställningsplatsen	2	NOUN,OTHER
+urspårningar	2	NOUN,OTHER	urspårning
+urstarka	2	ADJECTIVE	urstark
+urstarkt	2	ADJECTIVE	urstark
+urvattnas	2	VERB	urvattna
+uskor	2	NOUN,OTHER
+utbytesstudier	2	NOUN,OTHER
+utcheckningen	2	NOUN,OTHER	utcheckning
+utdömer	2	VERB	utdöma
+utfälld	2	VERB
+utgiftspost	2	NOUN,OTHER
+utgångs	2	NOUN,OTHER	utgång
+utgångspriset	2	NOUN,OTHER
+utlåningsränta	2	NOUN,OTHER
+utmätningen	2	NOUN,OTHER	utmätning
+utomlandsresa	2	NOUN,VERB
+utredningsgruppen	2	NOUN,OTHER
+utropspriset	2	NOUN,OTHER
+utryckningen	2	NOUN,OTHER	utryckning
+utryckte	2	VERB
+utseendefixering	2	NOUN,OTHER
+utskällningar	2	NOUN,OTHER	utskällning
+utsuddad	2	VERB
+utvärderingarna	2	NOUN,OTHER	utvärdering
+valutakursen	2	NOUN,OTHER
+vanedjur	2	NOUN,OTHER
+vansinnesfärd	2	NOUN,OTHER
+vapendirektiv	2	NOUN,OTHER
+vardagsmotion	2	NOUN,OTHER
+vardagssysslor	2	NOUN,OTHER
+varmkorvar	2	NOUN,OTHER	varmkorv
+varmkorven	2	NOUN,OTHER	varmkorv
+varningsflagga	2	NOUN,VERB
+varningslampa	2	NOUN,OTHER
+varningslampan	2	NOUN,OTHER
+varningslampor	2	NOUN,OTHER
+varningstriangel	2	NOUN,OTHER
+varukorgen	2	NOUN,OTHER	varukorg
+vattenfast	2	ADJECTIVE
+vattenfilter	2	NOUN,OTHER
+vattenförbrukning	2	NOUN,OTHER
+vattenkoppor	2	NOUN,OTHER
+vattenprover	2	NOUN,OTHER
+vattenslangen	2	NOUN,OTHER	vattenslang
+veckonummer	2	NOUN,OTHER
+vedboden	2	NOUN,OTHER	vedbod
+verifieringen	2	NOUN,OTHER	verifiering
+verklighetsbaserat	2	VERB,ADJECTIVE
+verklighetsförankrad	2	VERB,ADJECTIVE
+vetegräs	2	NOUN,OTHER
+vettvillingar	2	NOUN,OTHER	vettvilling
+vibben	2	NOUN,OTHER
+videochatt	2	NOUN,OTHER
+videogranskning	2	NOUN,OTHER
+viktuppgången	2	NOUN,OTHER	viktuppgång
+villaträdgård	2	NOUN,OTHER
+villkorstrappan	2	NOUN,OTHER
+viltstängsel	2	NOUN,OTHER
+viltvårdare	2	NOUN,OTHER
+vinddraget	2	NOUN,OTHER
+vinningen	2	NOUN,OTHER	vinning
+vinstchans	2	NOUN,OTHER
+vinstvarning	2	NOUN,OTHER
+vintermarknad	2	NOUN,OTHER
+vinylspelare	2	NOUN,OTHER
+virrpanna	2	NOUN,OTHER
+visering	2	NOUN,VERB
+vitkålssallad	2	NOUN,OTHER
+vittvätt	2	VERB
+volontärarbeta	2	VERB
+volontärarbetare	2	NOUN,OTHER
+voteringarna	2	NOUN,OTHER	votering
+vuxenfilm	2	NOUN,OTHER
+väderberoende	2	NOUN,VERB,ADJECTIVE
+vägglössen	2	NOUN,OTHER	vägglus
+välfärdsbolag	2	NOUN,OTHER
+välfärdsmodellen	2	NOUN,OTHER
+vänsteragenda	2	NOUN,OTHER
+vänsterjournalister	2	NOUN,OTHER
+vänsterlogik	2	NOUN,OTHER
+vänsterprassel	2	NOUN,OTHER
+värdeladdade	2	VERB
+värdsliga	2	NOUN,OTHER
+världsbefolkningen	2	NOUN,OTHER	världsbefolkning
+världsreligion	2	NOUN,OTHER
+världsturnén	2	NOUN,OTHER
+världsunikt	2	ADJECTIVE
+värmelampor	2	NOUN,OTHER
+värmeskåp	2	NOUN,OTHER
+västerlänningarna	2	NOUN,OTHER	västerlänning
+våldförde	2	VERB
+våldfört	2	VERB
+våldsoffer	2	NOUN,OTHER
+våldtäktsdömda	2	ADJECTIVE
+våldtäktsskämt	2	NOUN,VERB,ADJECTIVE
+vårdkostnaderna	2	NOUN,OTHER
+vårdplats	2	NOUN,OTHER
+webbradion	2	NOUN,OTHER
+wenngarn	2	NOUN,OTHER
+wienerkorv	2	NOUN,OTHER
+yrkesetiken	2	NOUN,OTHER
+yrkeskompetens	2	NOUN,OTHER
+yttervänstern	2	NOUN,OTHER
+äggnudlar	2	NOUN,OTHER
+ägodelarna	2	NOUN,OTHER	ägodel
+ämneskunskap	2	NOUN,OTHER
+ämneskunskaper	2	NOUN,OTHER
+ändor	2	NOUN,OTHER	ända
+änklingar	2	NOUN,OTHER	änkling
+äppelskrutt	2	NOUN,OTHER
+ärendenummer	2	NOUN,OTHER
+åldersspann	2	NOUN,VERB
+åldringarna	2	NOUN,OTHER	åldring
+åringars	2	NOUN,OTHER	åring
+årsdagar	2	NOUN,OTHER	årsdag
+årstaskolan	2	NOUN,OTHER
+återbetald	2	VERB
+återbetalningar	2	NOUN,OTHER	återbetalning
+återhörande	2	NOUN,VERB
+återsamling	2	NOUN,OTHER
+åtgärdsförslag	2	NOUN,OTHER
+önskningen	2	NOUN,OTHER	önskning
+öppningsanförande	2	NOUN,VERB
+öronsnäckor	2	NOUN,OTHER
+örsnibbarna	2	NOUN,OTHER	örsnibb
+örsnibben	2	NOUN,OTHER	örsnibb
+ösregnade	2	VERB
+ösregnat	2	VERB
+östeuropéer	2	NOUN,OTHER
+överarmar	2	NOUN,OTHER	överarm
+överarmarna	2	NOUN,OTHER	överarm
+överbetald	2	ADJECTIVE
+överförfriskad	2	ADJECTIVE
+övergångs	2	NOUN,OTHER	övergång
+överlevnadsförmåga	2	NOUN,OTHER
+överlevnadsstrategi	2	NOUN,OTHER
+överrasknings	2	NOUN,OTHER	överraskning
+översköljdes	2	VERB
+översköljs	2	VERB
+övertolkar	2	VERB	övertolka
+övervakaren	2	NOUN,OTHER	övervakare
+övervakarna	2	NOUN,OTHER	övervakare
+övervakningsprogram	2	NOUN,OTHER
+övervakningssamhälle	2	NOUN,OTHER
+övervakningssystemet	2	NOUN,OTHER
+övervärderar	2	VERB
 pozna	1	OTHER
 plattdubbelfotingar	1	OTHER
 uraniidae	1	OTHER
@@ -511010,8 +516021,8 @@ besynnerligare	1	ADJECTIVE	besynnerlig
 besynnerligast	1	ADJECTIVE	besynnerlig
 besynnerlige	1	ADJECTIVE	besynnerlig
 besynnerligaste	1	ADJECTIVE	besynnerlig
-betaget	1	ADJECTIVE	betagen
-betagne	1	ADJECTIVE	betagen
+betaget	1	ADJECTIVE	beta
+betagne	1	ADJECTIVE	beta
 betalningsskyldigt	1	ADJECTIVE	betalningsskyldig
 betalningsskyldiga	1	ADJECTIVE	betalningsskyldig
 betalningsskyldige	1	ADJECTIVE	betalningsskyldig
@@ -512286,7 +517297,7 @@ finansrättslige	1	ADJECTIVE	finansrättslig
 fingerfärdigt	1	ADJECTIVE	fingerfärdig
 fingerfärdiga	1	ADJECTIVE	fingerfärdig
 fingerfärdige	1	ADJECTIVE	fingerfärdig
-finhackat	1	ADJECTIVE	finhackad
+finhackat	1	ADJECTIVE	finhacka
 finkornigare	1	ADJECTIVE	finkornig
 finkornigast	1	ADJECTIVE	finkornig
 finkornige	1	ADJECTIVE	finkornig

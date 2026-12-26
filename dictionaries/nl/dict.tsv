@@ -7904,6 +7904,7 @@ voorbije	129	ADJECTIVE	voorbij
 adviseert	129	VERB	adviseren
 hoelang	129	OTHER
 richards	129	NOUN,OTHER	richard
+alpha	129	NOUN,OTHER
 gerestaureerd	128	VERB	restaureren
 catharina	128	PROPER_NOUN
 oeuvre	128	NOUN,OTHER
@@ -16828,6 +16829,7 @@ weien	45	NOUN,OTHER	wei
 verdwijn	45	VERB	verdwijnen
 verlaag	45	VERB	verlagen
 covid	45	NOUN,OTHER
+reset	45	VERB
 gro	44	OTHER
 naamgeving	44	NOUN,OTHER
 profvoetballer	44	NOUN,OTHER
@@ -18344,7 +18346,7 @@ ivm	40	OTHER
 weekendje	40	NOUN,OTHER	weekend
 godsnaam	40	NOUN,OTHER
 joi	40	OTHER
-jok	40	OTHER
+jok	40	OTHER	jokken
 bloggen	40	VERB
 neuk	40	VERB	neuken
 mailen	40	VERB
@@ -21920,6 +21922,7 @@ geks	31	ADJECTIVE	gek
 gemogen	31	VERB	mogen
 schema's	31	NOUN,OTHER	schema
 torpedo's	31	NOUN,OTHER	torpedo
+woonoppervlakte	31	NOUN,OTHER
 inwonertal	30	NOUN,OTHER
 televisieseries	30	NOUN,OTHER	televisieserie
 wielerwedstrijd	30	NOUN,OTHER
@@ -24096,6 +24099,7 @@ aparts	27	ADJECTIVE	apart
 eigens	27	ADJECTIVE	eigen
 profitorganisatie	27	NOUN,OTHER
 embryo's	27	NOUN,OTHER	embryo
+tsja	27	OTHER
 genus	26	NOUN,OTHER
 allegro	26	NOUN,OTHER
 jaartelling	26	NOUN,OTHER
@@ -24711,6 +24715,7 @@ non-stops	26	ADJECTIVE	non-stop
 opens	26	ADJECTIVE	open
 maîtresse	26	NOUN,OTHER
 tietjes	26	NOUN,OTHER	tiet
+vanalles	26	OTHER
 taxonomie	25	NOUN,OTHER
 zur	25	OTHER
 roeier	25	NOUN,OTHER
@@ -26891,6 +26896,7 @@ kadootje	23	NOUN,OTHER
 panty's	23	NOUN,OTHER	panty
 puppy's	23	NOUN,OTHER	puppy
 techneuten	23	NOUN,OTHER	techneut
+getagd	23	VERB
 verzetsstrijder	22	NOUN,OTHER
 société	22	OTHER
 spp	22	OTHER
@@ -29375,7 +29381,7 @@ sirenes	20	OTHER
 zelfmoorden	20	NOUN,OTHER	zelfmoord
 gloednieuw	20	ADJECTIVE
 lesbienne	20	NOUN,OTHER
-sync	20	OTHER
+sync	20	OTHER	syncen
 deugdelijk	20	ADJECTIVE
 telfort	20	OTHER
 donut	20	NOUN,OTHER
@@ -29489,6 +29495,7 @@ lama's	20	NOUN,OTHER	lama
 penalty's	20	NOUN,OTHER	penalty
 pist	20	VERB	pissen
 pyjama's	20	NOUN,OTHER	pyjama
+perceeloppervlakte	20	NOUN,OTHER
 enkelspel	19	NOUN,OTHER
 voetbalcoach	19	NOUN,OTHER
 doorverwijspagina	19	NOUN,OTHER
@@ -30515,6 +30522,7 @@ greens	19	NOUN,OTHER	green
 röntgenfoto's	19	NOUN,OTHER	röntgenfoto
 sjieke	19	ADJECTIVE	sjiek
 spareribs	19	NOUN,OTHER
+afvraag	19	VERB
 oriëntaals	18	ADJECTIVE
 cvp	18	OTHER
 philipp	18	PROPER_NOUN
@@ -31665,6 +31673,7 @@ opera's	18	NOUN,OTHER	opera
 rechtzaal	18	NOUN,OTHER
 ufo's	18	NOUN,OTHER	ufo
 v's	18	NOUN,OTHER
+inzit	18	VERB
 discografie	17	NOUN,OTHER
 iucn	17	OTHER
 landkreis	17	OTHER
@@ -32852,6 +32861,8 @@ cao's	17	NOUN,OTHER	cao
 enquêtes	17	NOUN,OTHER	enquête
 kompleet	17	ADJECTIVE
 wolfs	17	ADJECTIVE
+bedrijfsuitje	17	NOUN,OTHER
+thuisontvangst	17	NOUN,OTHER
 bestuurslaag	16	NOUN,OTHER
 volkstellingen	16	NOUN,OTHER	volkstelling
 hernoemd	16	VERB	hernoemen
@@ -34798,7 +34809,7 @@ plaatsjes	15	NOUN,OTHER	plaats
 sobota	15	OTHER
 handmatige	15	ADJECTIVE	handmatig
 doortje	15	PROPER_NOUN
-nak	15	OTHER
+nak	15	OTHER	nakken
 rx	15	OTHER
 spreekwoord	15	NOUN,OTHER
 twitch	15	OTHER
@@ -37490,6 +37501,8 @@ paddo's	14	NOUN,OTHER	paddo
 paraplu's	14	NOUN,OTHER	paraplu
 royalty's	14	NOUN,OTHER	royalty
 veels	14	NOUN,OTHER
+ikje	14	NOUN,OTHER
+lekkerland	14	NOUN,VERB
 boktorren	13	NOUN,OTHER	boktor
 spoorwegstation	13	NOUN,OTHER
 aanhangsels	13	OTHER
@@ -39364,12 +39377,14 @@ buitenlamp	13	NOUN,OTHER
 doeg	13	OTHER
 gadver	13	OTHER
 mafketel	13	NOUN,OTHER
-pleur	13	NOUN,VERB,OTHER
+pleur	13	NOUN,VERB,OTHER	pleuren
 seksverhaal	13	NOUN,OTHER
 kassa's	13	NOUN,OTHER	kassa
 para's	13	NOUN,OTHER	para
 retweette	13	VERB	retweeten
 strooi	13	VERB	strooien
+blogbericht	13	NOUN,OTHER
+klantcontact	13	NOUN,OTHER
 onderfamilie	12	NOUN,OTHER
 église	12	OTHER
 seds	12	OTHER
@@ -41533,7 +41548,9 @@ replica's	12	NOUN,OTHER	replica
 soa's	12	NOUN,OTHER	soa
 tornado's	12	NOUN,OTHER	tornado
 truuk	12	NOUN,OTHER
-welgemeende	12	ADJECTIVE
+welgemeende	12	ADJECTIVE	welgemeend
+bijgepraat	12	VERB
+meezit	12	VERB
 spanners	11	NOUN,OTHER	spanner
 televisiefilm	11	OTHER
 dramafilm	11	NOUN,OTHER
@@ -44059,6 +44076,8 @@ sauna's	11	NOUN,OTHER	sauna
 solo's	11	NOUN,OTHER	solo
 tortilla's	11	NOUN,OTHER	tortilla
 veiligheidsrisico's	11	NOUN,OTHER	veiligheidsrisico
+seksdate	11	NOUN,VERB
+seksdating	11	NOUN,OTHER
 taxonomische	10	ADJECTIVE	taxonomisch
 ois	10	OTHER
 kreeftachtigen	10	NOUN,OTHER	kreeftachtige
@@ -47074,6 +47093,13 @@ verluid	10	VERB
 vervelender	10	ADJECTIVE	vervelen
 whisky's	10	NOUN,OTHER	whisky
 wildvreemde	10	NOUN,ADJECTIVE,OTHER
+achtergekomen	10	VERB
+alletwee	10	OTHER
+musthave	10	NOUN,OTHER
+ordernummer	10	NOUN,VERB
+starterslening	10	NOUN,OTHER
+stukke	10	ADJECTIVE
+teamuitje	10	NOUN,OTHER
 keversoort	9	OTHER
 loopkevers	9	NOUN,OTHER	loopkever
 tweeslachtig	9	ADJECTIVE
@@ -50590,6 +50616,11 @@ tosti's	9	NOUN,OTHER	tosti
 trio's	9	NOUN,OTHER	trio
 trouwfoto's	9	NOUN,OTHER	trouwfoto
 voorpagina's	9	NOUN,OTHER	voorpagina
+broem	9	NOUN,OTHER
+drietjes	9	NOUN,OTHER
+kijkplezier	9	NOUN,OTHER
+mailmarketing	9	NOUN,OTHER
+weltrusten	9	NOUN,VERB
 hymenoptera	8	OTHER
 mondopening	8	OTHER
 gesegmenteerd	8	VERB	segmenteren
@@ -54587,7 +54618,7 @@ emo's	8	NOUN,OTHER	emo
 gefikst	8	VERB
 gallerij	8	NOUN,OTHER
 groendak	8	NOUN,OTHER
-ijsklontjes	8	NOUN,OTHER
+ijsklontjes	8	NOUN,OTHER	ijsklontje
 jonguh	8	NOUN,OTHER
 kado's	8	NOUN,OTHER	kado
 kikkerlandje	8	NOUN,OTHER
@@ -54603,6 +54634,12 @@ tsunami's	8	NOUN,OTHER	tsunami
 turbo's	8	NOUN,OTHER	turbo
 vakantiefoto's	8	NOUN,OTHER	vakantiefoto
 wasje	8	NOUN,OTHER
+bietsen	8	VERB
+blogartikel	8	NOUN,OTHER
+gajes	8	NOUN,OTHER
+gehaaid	8	VERB,ADJECTIVE
+massagewereld	8	NOUN,OTHER
+rekentoets	8	NOUN,VERB
 straalvinnige	7	NOUN,OTHER
 muziekalbum	7	OTHER
 sluipwespen	7	NOUN,OTHER	sluipwesp
@@ -59722,6 +59759,14 @@ veiligs	7	ADJECTIVE	veilig
 viezer	7	ADJECTIVE	vies
 vreemdere	7	ADJECTIVE	vreemd
 vuiler	7	ADJECTIVE	vuil
+interieurbouw	7	NOUN,VERB
+loopschoenen	7	NOUN,OTHER
+meekijkt	7	VERB
+productiemedewerker	7	NOUN,OTHER
+resultaatgericht	7	NOUN,VERB,ADJECTIVE
+shoptegoed	7	NOUN,OTHER
+showt	7	VERB
+verkoopmedewerker	7	NOUN,OTHER
 vissensoort	6	OTHER
 filmografie	6	NOUN,OTHER
 antennen	6	NOUN,OTHER	antenne
@@ -66360,6 +66405,24 @@ up-to-dateste	6	ADJECTIVE	up-to-date
 up-to-dates	6	ADJECTIVE	up-to-date
 up-to-daters	6	ADJECTIVE	up-to-date
 verzorgder	6	ADJECTIVE	verzorgen
+beveiligingsteam	6	NOUN,OTHER
+hooggevoeligheid	6	NOUN,OTHER
+jaarcongres	6	NOUN,OTHER
+klantbeleving	6	NOUN,OTHER
+langsgeweest	6	VERB
+mwah	6	OTHER
+nagelstudio	6	NOUN,OTHER
+netwerkbijeenkomst	6	NOUN,OTHER
+opiniepanel	6	NOUN,OTHER
+raamdecoratie	6	NOUN,OTHER
+rijnkanaal	6	NOUN,OTHER
+teamplayer	6	NOUN,OTHER
+twaalven	6	NOUN,OTHER
+vantevoren	6	OTHER
+verkeersschool	6	NOUN,VERB
+voedingsadvies	6	NOUN,OTHER
+weekmenu	6	NOUN,OTHER
+woonwensen	6	NOUN,VERB
 increment	5	NOUN,OTHER
 platworm	5	NOUN,OTHER
 bladrollers	5	NOUN,OTHER	bladroller
@@ -75314,6 +75377,59 @@ welkoms	5	ADJECTIVE	welkom
 west-indischer	5	ADJECTIVE	west-indisch
 west-indischere	5	ADJECTIVE	west-indisch
 west-indischers	5	ADJECTIVE	west-indisch
+aankijk	5	VERB
+alsjeblief	5	OTHER
+banenafspraak	5	NOUN,OTHER
+bezwete	5	VERB,ADJECTIVE
+contentmarketing	5	NOUN,OTHER
+contractmanagement	5	NOUN,OTHER
+cursusdag	5	NOUN,OTHER
+dichts	5	ADJECTIVE	dicht
+eerdaags	5	OTHER
+fabrieksinstellingen	5	NOUN,OTHER
+financieringsmogelijkheden	5	NOUN,OTHER
+gangendiner	5	NOUN,OTHER
+gangers	5	NOUN,OTHER	ganger
+gistermorgen	5	OTHER
+hihihi	5	OTHER
+hoelaat	5	OTHER
+interieuradvies	5	NOUN,OTHER
+klantervaring	5	NOUN,OTHER
+knakker	5	NOUN,OTHER
+kondig	5	VERB	kondigen
+kookworkshop	5	NOUN,OTHER
+kotsmisselijk	5	ADJECTIVE
+kwaliteitskader	5	NOUN,VERB
+kwartaalcijfers	5	NOUN,OTHER
+linkbuilding	5	NOUN,OTHER
+medior	5	NOUN,ADJECTIVE,OTHER
+milieustraat	5	NOUN,OTHER
+moslimland	5	NOUN,VERB
+oersaai	5	ADJECTIVE
+onderga	5	VERB	ondergaan
+origineels	5	ADJECTIVE	origineel
+parkeerboetes	5	NOUN,OTHER	parkeerboete
+personeelsdiensten	5	NOUN,OTHER
+pooltafel	5	NOUN,OTHER
+reservekopie	5	NOUN,OTHER
+rotgevoel	5	NOUN,OTHER
+ruggegraat	5	NOUN,OTHER
+scrol	5	VERB
+sexshop	5	NOUN,OTHER
+señor	5	NOUN,OTHER
+skûtsje	5	NOUN,OTHER
+socialemedia	5	NOUN,OTHER
+speelplezier	5	NOUN,OTHER
+stijltang	5	NOUN,OTHER
+stoeipoes	5	NOUN,OTHER
+superveel	5	OTHER
+terrorismelijst	5	NOUN,VERB
+themabijeenkomst	5	NOUN,OTHER
+uppie	5	NOUN,OTHER
+videoverslag	5	NOUN,OTHER
+vijfsterren	5	NOUN,OTHER
+volspuiten	5	VERB
+warmpjes	5	NOUN,ADJECTIVE,OTHER
 slakkensoort	4	OTHER
 hemelobject	4	NOUN,OTHER
 pgc	4	OTHER
@@ -87293,6 +87409,119 @@ zakelijks	4	ADJECTIVE	zakelijk
 zieks	4	ADJECTIVE	ziek
 zinvols	4	ADJECTIVE	zinvol
 zweterige	4	ADJECTIVE	zweterig
+aangevinkt	4	VERB
+actievoorwaarden	4	NOUN,OTHER
+airmiles	4	NOUN,OTHER
+asbestdaken	4	NOUN,OTHER
+autoservice	4	NOUN,OTHER
+bedrijfsomschrijving	4	NOUN,OTHER
+bepakt	4	VERB
+beroerder	4	ADJECTIVE	beroeren
+besodemieterd	4	VERB,ADJECTIVE	besodemieteren
+beursstand	4	NOUN,VERB
+bevestigingsmail	4	NOUN,OTHER
+binken	4	NOUN,OTHER	bink
+blitse	4	ADJECTIVE	blits
+blogberichten	4	NOUN,VERB
+buikspieroefeningen	4	NOUN,OTHER
+buurtzorg	4	NOUN,VERB
+crêpe	4	NOUN,OTHER
+dagaanbiedingen	4	NOUN,OTHER	dagaanbieding
+dealtje	4	NOUN,OTHER
+doortrekt	4	VERB	doortrekken
+edoch	4	OTHER
+efkes	4	OTHER
+eindklant	4	NOUN,OTHER
+errug	4	ADJECTIVE,OTHER
+examentraining	4	NOUN,OTHER
+fietsplezier	4	NOUN,OTHER
+gedachtengang	4	NOUN,OTHER
+gefixt	4	VERB
+gekkerd	4	NOUN,OTHER
+gewichtsconsulent	4	NOUN,OTHER
+gezwam	4	NOUN,OTHER
+gisterenmiddag	4	OTHER
+gisternacht	4	OTHER
+goedeavond	4	OTHER
+goeiedag	4	NOUN,OTHER
+gymschoenen	4	NOUN,OTHER
+homescreen	4	VERB
+hupsakee	4	OTHER
+inloopavond	4	NOUN,OTHER
+intrapt	4	VERB
+kalmpjes	4	OTHER
+keizersnee	4	NOUN,OTHER
+kippenvleugels	4	NOUN,OTHER
+klanttevredenheidsonderzoek	4	NOUN,OTHER
+kleuradvies	4	NOUN,OTHER
+kloffie	4	NOUN,OTHER
+kontgat	4	NOUN,OTHER
+kostenloos	4	ADJECTIVE
+kraamcadeau	4	NOUN,OTHER
+krasje	4	NOUN,OTHER
+kusser	4	NOUN,OTHER
+leermoment	4	NOUN,OTHER
+mafketels	4	NOUN,OTHER	mafketel
+mamablog	4	NOUN,VERB
+misdaadonderzoek	4	NOUN,VERB
+muisspel	4	NOUN,VERB
+muursticker	4	NOUN,VERB
+nakken	4	NOUN,VERB,OTHER
+natellen	4	VERB
+netwerkborrel	4	NOUN,VERB
+nietmeer	4	NOUN,VERB
+opkrassen	4	VERB
+overprikkeld	4	VERB
+parkeerboete	4	NOUN,OTHER
+parkeergeld	4	NOUN,VERB
+platjes	4	NOUN,OTHER
+plussen	4	NOUN,VERB,OTHER
+pornovideo	4	NOUN,OTHER
+prijsgarantie	4	NOUN,OTHER
+proefabonnement	4	NOUN,OTHER
+proefpakket	4	NOUN,OTHER
+puinzooi	4	NOUN,OTHER
+quoten	4	NOUN,OTHER
+reakties	4	NOUN,OTHER
+retouren	4	NOUN,OTHER	retour
+sfeerimpressie	4	NOUN,OTHER
+shinen	4	VERB
+skûtsjesilen	4	NOUN,OTHER
+snars	4	NOUN,OTHER
+snelstart	4	NOUN,VERB
+snowboots	4	NOUN,OTHER
+staatsecretaris	4	NOUN,OTHER
+startersfunctie	4	NOUN,OTHER
+subiet	4	OTHER
+subsidiemogelijkheden	4	NOUN,OTHER
+superfijn	4	ADJECTIVE
+supergeil	4	ADJECTIVE
+supergezellig	4	ADJECTIVE
+supertof	4	ADJECTIVE
+terrasoverkapping	4	NOUN,OTHER
+thuisvoelen	4	VERB
+toastjes	4	NOUN,OTHER	toast
+toedeloe	4	OTHER
+toetsweek	4	NOUN,OTHER
+tsjonge	4	OTHER
+twinkel	4	VERB	twinkelen
+uitgekotst	4	VERB
+verrassingsfeestje	4	NOUN,OTHER
+vervelends	4	VERB,ADJECTIVE	vervelen
+vervelendste	4	ADJECTIVE	vervelen
+viertjes	4	NOUN,OTHER
+vloerisolatie	4	NOUN,OTHER
+voetbalprimeur	4	NOUN,OTHER
+volgespoten	4	VERB
+voorinschrijving	4	NOUN,OTHER
+vreemdgaande	4	VERB	vreemdgaan
+vriendlief	4	NOUN,ADJECTIVE
+vrijwilligerscentrale	4	NOUN,ADJECTIVE
+warempel	4	OTHER
+wiebel	4	VERB	wiebelen
+winterklaar	4	VERB,ADJECTIVE
+zorgvisie	4	NOUN,OTHER
+zwakjes	4	NOUN,OTHER
 hampson	3	OTHER
 mierensoort	3	OTHER
 interlandcarrière	3	NOUN,OTHER
@@ -94226,7 +94455,7 @@ oosteind	3	OTHER
 lapjes	3	NOUN,OTHER	lap
 gearceerde	3	OTHER	arceren
 lindelaan	3	NOUN,OTHER
-deadlift	3	OTHER
+deadlift	3	OTHER	deadliften
 montalcino	3	OTHER
 trunks	3	OTHER
 vn-operatie	3	OTHER
@@ -99603,7 +99832,7 @@ borelli	3	OTHER
 acadia	3	OTHER
 letteroefeningen	3	OTHER
 lumbale	3	ADJECTIVE	lumbaal
-pleure	3	OTHER
+pleure	3	OTHER	pleuren
 mccutcheon	3	OTHER
 franklyn	3	OTHER
 riso	3	OTHER
@@ -105497,6 +105726,285 @@ zogenoemds	3	ADJECTIVE	zogenoemd
 zonnigs	3	ADJECTIVE	zonnig
 zorgwekkender	3	ADJECTIVE	zorgwekkend
 zwangers	3	ADJECTIVE	zwanger
+accountgegevens	3	NOUN,OTHER
+adblocker	3	NOUN,OTHER
+afgetraind	3	VERB
+afkickverschijnselen	3	NOUN,OTHER
+afzakkertje	3	NOUN,OTHER
+akties	3	NOUN,OTHER	aktie
+aparthotel	3	NOUN,OTHER
+arbeidsgehandicapten	3	NOUN,OTHER
+asjeblief	3	OTHER
+autolader	3	NOUN,OTHER
+babynamen	3	NOUN,VERB,PROPER_NOUN
+babyspullen	3	NOUN,OTHER
+badslippers	3	NOUN,OTHER
+batenanalyse	3	NOUN,OTHER
+bedbank	3	NOUN,OTHER
+bedriegende	3	VERB	bedriegen
+bedrijfsobligaties	3	NOUN,OTHER
+bedrijfsuitjes	3	NOUN,OTHER
+bedrijvengids	3	NOUN,OTHER
+belastingcenten	3	NOUN,OTHER
+beroerdste	3	ADJECTIVE	beroeren
+bestandje	3	NOUN,OTHER
+betonlook	3	NOUN,OTHER
+bewandel	3	VERB	bewandelen
+bewegingsdetector	3	NOUN,OTHER
+bijdehandje	3	NOUN,OTHER
+bijlange	3	OTHER
+binnenstapte	3	VERB
+bleekjes	3	NOUN,OTHER
+blousje	3	NOUN,OTHER
+boekstart	3	NOUN,VERB
+borstklopperij	3	NOUN,OTHER
+botergeil	3	ADJECTIVE
+bronzer	3	NOUN,ADJECTIVE,OTHER
+bruidsreportage	3	NOUN,OTHER
+buitenseks	3	NOUN,VERB
+camperplaatsen	3	NOUN,VERB
+coachende	3	VERB	coachen
+dagaanbieding	3	NOUN,OTHER
+dameshorloge	3	NOUN,OTHER
+ditjes	3	NOUN,OTHER
+doodervaring	3	NOUN,OTHER
+doordrammen	3	VERB
+doorgroeimogelijkheden	3	NOUN,OTHER
+doormiddel	3	NOUN,OTHER
+doorzie	3	VERB	doorzien
+dronkelap	3	NOUN,OTHER
+droogshampoo	3	NOUN,OTHER
+droomwoning	3	NOUN,OTHER
+ebolapatiënt	3	NOUN,OTHER
+eigenhuis	3	NOUN,VERB
+eiwitdieet	3	NOUN,VERB
+electromagnetische	3	ADJECTIVE
+electronisch	3	ADJECTIVE
+enquêtecommissie	3	NOUN,OTHER
+entreekaarten	3	NOUN,VERB
+ervanuit	3	OTHER
+ervaringsverhalen	3	NOUN,VERB
+facebooken	3	VERB
+faillissementsverslag	3	NOUN,OTHER
+fantasieland	3	NOUN,VERB
+façades	3	NOUN,OTHER	façade
+flansen	3	VERB
+foutcode	3	NOUN,OTHER
+gebeukt	3	VERB	beuken
+geblondeerd	3	VERB
+gebruind	3	VERB
+gefileerd	3	VERB	fileren
+geflanst	3	VERB	flansen
+geflipte	3	VERB,ADJECTIVE	flippen
+geklooi	3	NOUN,OTHER
+gemoet	3	VERB
+gepimpte	3	VERB,ADJECTIVE	pimpen
+gevelrenovatie	3	NOUN,OTHER
+gevreten	3	VERB	vreten
+gisterenochtend	3	OTHER
+glaskralen	3	NOUN,VERB,ADJECTIVE
+glunderen	3	VERB
+goedenmorgen	3	NOUN,OTHER
+goeieavond	3	OTHER
+grammer	3	ADJECTIVE	gram
+groenrijk	3	NOUN,ADJECTIVE
+groepsuitje	3	NOUN,OTHER
+halfjaarcijfers	3	NOUN,OTHER
+hardcase	3	NOUN,OTHER
+hardeschijf	3	NOUN,OTHER
+harses	3	NOUN,OTHER
+hoihoi	3	OTHER
+homeknop	3	NOUN,OTHER
+homosexualiteit	3	NOUN,OTHER
+hondenkoekjes	3	NOUN,OTHER
+hopenlijk	3	NOUN,OTHER
+huidverbetering	3	NOUN,OTHER
+inbeeld	3	VERB
+infoblad	3	NOUN,OTHER
+infosessies	3	NOUN,OTHER	infosessie
+ingedaald	3	VERB
+ingeregeld	3	VERB
+inspiratiesessie	3	NOUN,OTHER
+intypt	3	VERB
+inzat	3	VERB
+inzoomt	3	VERB
+jaarprogramma	3	NOUN,OTHER
+jakkie	3	NOUN,OTHER
+jeej	3	OTHER
+jeugdbestuur	3	NOUN,VERB
+kaartnummer	3	NOUN,VERB
+kaboem	3	OTHER
+kapwoning	3	NOUN,OTHER
+keigoed	3	ADJECTIVE
+kennissessie	3	NOUN,OTHER
+keukenblad	3	NOUN,OTHER
+keuzedelen	3	NOUN,VERB
+kikkerland	3	NOUN,OTHER
+kippevel	3	NOUN,OTHER
+klusbedrijf	3	NOUN,VERB
+koersdoel	3	NOUN,VERB
+kookstudio	3	NOUN,OTHER
+kookworkshops	3	NOUN,OTHER
+kortbij	3	PREPOSITION,OTHER
+kortegolf	3	NOUN,OTHER
+krachtpatsers	3	NOUN,OTHER	krachtpatser
+kredietlimiet	3	NOUN,OTHER
+krijtverf	3	NOUN,VERB
+kwaliteitverhouding	3	NOUN,OTHER
+laags	3	ADJECTIVE	laag
+laatstleden	3	ADJECTIVE
+lactosevrije	3	VERB,ADJECTIVE
+ladderzat	3	ADJECTIVE
+leverdatum	3	NOUN,OTHER
+lieffie	3	NOUN,OTHER
+likker	3	NOUN,OTHER
+lockscreen	3	VERB
+loodgieterswerk	3	NOUN,VERB
+loopbaanadvies	3	NOUN,OTHER
+loopbaancoach	3	NOUN,VERB
+looptraining	3	NOUN,OTHER
+lulverhaal	3	NOUN,OTHER
+mailaccount	3	NOUN,OTHER
+manipulerende	3	VERB	manipuleren
+massagetherapie	3	NOUN,OTHER
+masterbate	3	VERB
+meerendeel	3	NOUN,VERB
+meerjaren	3	NOUN,OTHER
+meidenavond	3	NOUN,OTHER
+mesjogge	3	ADJECTIVE
+mijnerzijds	3	OTHER
+milieucoördinator	3	NOUN,OTHER
+ministerpresident	3	NOUN,OTHER
+minkukel	3	NOUN,OTHER
+mokkels	3	NOUN,OTHER	mokkel
+mondhygiëniste	3	NOUN,OTHER
+motivatiebrief	3	NOUN,OTHER
+motorscooter	3	NOUN,OTHER
+natmaken	3	VERB
+nieteens	3	ADJECTIVE
+normaalgesproken	3	OTHER
+ocharme	3	OTHER
+oerlelijk	3	ADJECTIVE
+okido	3	OTHER
+omhooggevallen	3	VERB,ADJECTIVE
+onsje	3	NOUN,OTHER
+ontstressen	3	VERB
+opgetut	3	VERB
+opgevreten	3	VERB	opvreten
+opleidingsmanager	3	NOUN,OTHER
+oproepkrachten	3	NOUN,OTHER
+opzoekwerk	3	NOUN,VERB
+origineler	3	ADJECTIVE	origineel
+paardebloem	3	NOUN,OTHER
+paasbrunch	3	NOUN,OTHER
+panterprint	3	NOUN,VERB
+papierbak	3	NOUN,OTHER
+parkeerhulp	3	NOUN,OTHER
+partnerprogramma	3	NOUN,OTHER
+pasgeleden	3	OTHER
+pashokje	3	NOUN,OTHER
+personeelsdossiers	3	NOUN,OTHER
+piesen	3	VERB
+plusje	3	NOUN,OTHER
+polisnummer	3	NOUN,VERB
+prijzenpakket	3	NOUN,OTHER
+prikkende	3	VERB,ADJECTIVE	prikken
+privacyregels	3	NOUN,OTHER
+procesbegeleider	3	NOUN,OTHER
+profitorganisaties	3	NOUN,OTHER	profitorganisatie
+projectweek	3	NOUN,VERB,ADJECTIVE
+promotiecode	3	NOUN,OTHER
+puppycursus	3	NOUN,OTHER
+pusht	3	VERB	pushen
+randzaken	3	NOUN,OTHER
+reistips	3	NOUN,ADJECTIVE
+rendeert	3	VERB	renderen
+saampjes	3	OTHER
+schakelmateriaal	3	NOUN,OTHER
+schattiger	3	ADJECTIVE	schattig
+schoolregels	3	NOUN,OTHER
+seizoenkaart	3	NOUN,VERB
+seksvideo	3	NOUN,OTHER
+selectielijst	3	NOUN,VERB
+serverruimte	3	NOUN,OTHER
+shortje	3	NOUN,OTHER
+sleutelmaker	3	NOUN,OTHER
+slimpie	3	NOUN,OTHER
+slimsten	3	NOUN,OTHER
+smartschool	3	NOUN,VERB
+sneeuwhoogte	3	NOUN,OTHER
+sneeuwvlokjes	3	NOUN,OTHER	sneeuwvlokje
+snelcursus	3	NOUN,OTHER
+softshell	3	NOUN,OTHER
+somatiek	3	NOUN,OTHER
+speedtest	3	NOUN,VERB
+spooktocht	3	NOUN,VERB
+sporthorloge	3	NOUN,OTHER
+sportimpuls	3	NOUN,OTHER
+sportmassage	3	NOUN,OTHER
+stamrecht	3	NOUN,VERB,ADJECTIVE
+standbouw	3	NOUN,VERB
+startbijeenkomst	3	NOUN,OTHER
+starterspakket	3	NOUN,OTHER
+statusupdate	3	NOUN,OTHER
+stekkerdoos	3	NOUN,OTHER
+strakblauwe	3	ADJECTIVE
+strakjes	3	OTHER
+struin	3	VERB	struinen
+studiegids	3	NOUN,OTHER
+superlief	3	ADJECTIVE
+suprême	3	ADJECTIVE
+syncen	3	VERB
+teamprestatie	3	NOUN,OTHER
+tekstbureau	3	NOUN,OTHER
+terugluisteren	3	VERB
+tevredenheidsonderzoek	3	NOUN,OTHER
+toasten	3	VERB
+toastje	3	NOUN,OTHER
+trainingsruimte	3	NOUN,OTHER
+treinticket	3	NOUN,OTHER
+truukje	3	NOUN,OTHER
+tukje	3	NOUN,OTHER
+twerk	3	VERB
+uitgedokterd	3	VERB
+uitruimen	3	VERB
+uitvaartzorg	3	NOUN,VERB
+vakantieplannen	3	NOUN,OTHER
+verassende	3	VERB	verassen
+verhip	3	VERB
+verkoopadviseur	3	NOUN,OTHER
+verkoopadviseurs	3	NOUN,OTHER
+verkoopteam	3	NOUN,OTHER
+verwarmende	3	VERB	verwarmen
+vingert	3	VERB
+vliegtuigtickets	3	NOUN,OTHER
+voedingsschema	3	NOUN,OTHER
+volslank	3	ADJECTIVE
+volslanke	3	ADJECTIVE	volslank
+vrijwilligersbeleid	3	NOUN,OTHER
+vrouwlief	3	NOUN,ADJECTIVE
+wablief	3	OTHER
+wagenbouwers	3	NOUN,OTHER
+watergevecht	3	NOUN,OTHER
+waxinelichtje	3	NOUN,OTHER
+weddingplanner	3	NOUN,OTHER
+wedstrijdzaken	3	NOUN,OTHER
+welgemeend	3	ADJECTIVE
+welkomstpakket	3	NOUN,OTHER
+werkgeluk	3	NOUN,VERB
+werkkostenregeling	3	NOUN,OTHER
+werkplein	3	NOUN,OTHER
+winkelmedewerker	3	NOUN,OTHER
+woningbezitters	3	NOUN,OTHER
+woonvisie	3	NOUN,OTHER
+zaaknummer	3	NOUN,VERB
+zelfregie	3	NOUN,OTHER
+zeten	3	NOUN,OTHER
+ziekjes	3	ADJECTIVE,OTHER
+zonnestudio	3	NOUN,OTHER
+zorginkoop	3	NOUN,VERB
+zorgpolis	3	NOUN,OTHER
+zuipschuit	3	NOUN,OTHER
 vliesvleugelig	2	ADJECTIVE
 spinnensoort	2	OTHER
 vliesvleugeligen	2	NOUN,OTHER	vliesvleugelige
@@ -116808,7 +117316,7 @@ uitkijkpunten	2	NOUN,OTHER	uitkijkpunt
 bekerhouder	2	NOUN,OTHER
 stradale	2	OTHER
 begrotingscommissie	2	NOUN,OTHER
-kwebbel	2	OTHER
+kwebbel	2	OTHER	kwebbelen
 tijgermug	2	NOUN,OTHER
 avar	2	NOUN,OTHER
 fitchburg	2	OTHER
@@ -137912,7 +138420,7 @@ sponning	2	NOUN,OTHER
 coudekerque-branche	2	OTHER
 toekeerde	2	OTHER
 sint-pieters-bandenkerk	2	OTHER
-achterstond	2	OTHER
+achterstond	2	OTHER	achterstaan
 lwd	2	OTHER
 jobe	2	OTHER
 massa-immigratie	2	NOUN,OTHER
@@ -142264,6 +142772,1931 @@ zuidwestelijks	2	ADJECTIVE	zuidwestelijk
 zuivers	2	ADJECTIVE	zuiver
 zwaarders	2	ADJECTIVE	zwaar
 zwart-geels	2	ADJECTIVE	zwart-geel
+aangereikte	2	VERB	aanreiken
+aangewerkt	2	VERB
+aanklooien	2	VERB
+aanrekening	2	NOUN,OTHER
+aanvliegroutes	2	NOUN,OTHER
+aardetinten	2	NOUN,OTHER
+accountview	2	NOUN,OTHER
+accuduur	2	NOUN,VERB,ADJECTIVE
+achterstaan	2	VERB
+achterstaat	2	VERB	achterstaan
+actiegame	2	NOUN,VERB
+actieprijs	2	NOUN,OTHER
+actieprijzen	2	NOUN,OTHER	actieprijs
+activiteitenagenda	2	NOUN,OTHER
+advertentieplatform	2	NOUN,OTHER
+advieswijzer	2	NOUN,ADJECTIVE
+afgebonden	2	VERB
+afgedwaalde	2	VERB,ADJECTIVE	afdwalen
+afgeholpen	2	VERB
+afgeknapt	2	VERB
+afgepeigerd	2	VERB,ADJECTIVE
+afgeraffeld	2	VERB
+afgeslachte	2	VERB	afslachten
+afgetrapte	2	ADJECTIVE	aftrappen
+afgezeken	2	VERB	afzeiken
+aflassen	2	VERB
+afleveringskosten	2	NOUN,VERB
+afprinten	2	VERB
+afrader	2	NOUN,OTHER
+afrossen	2	VERB
+afscheidsbijeenkomst	2	NOUN,OTHER
+afterpil	2	NOUN,OTHER
+afvalkalender	2	NOUN,OTHER
+afwijs	2	VERB
+afzetpalen	2	NOUN,VERB
+aircoservice	2	NOUN,OTHER
+ajuus	2	OTHER
+allergietest	2	NOUN,VERB
+allergoedkoopste	2	ADJECTIVE
+allersterkste	2	ADJECTIVE
+alstublief	2	OTHER
+amateurhoer	2	NOUN,VERB
+ambulancevoorziening	2	NOUN,OTHER
+ammehoela	2	OTHER
+analyserapport	2	NOUN,OTHER
+animatieteam	2	NOUN,OTHER
+antiterreur	2	NOUN,OTHER
+appelcake	2	NOUN,OTHER
+appelcider	2	NOUN,OTHER
+applicatieontwikkelaar	2	NOUN,OTHER
+applicatieontwikkeling	2	NOUN,OTHER
+appte	2	VERB	appen
+aquaclean	2	ADJECTIVE
+arbeidsmarktregio	2	NOUN,OTHER
+asbestsanering	2	NOUN,OTHER
+asielkinderen	2	NOUN,OTHER
+asielmigranten	2	NOUN,OTHER
+assie	2	NOUN,OTHER
+attendeer	2	VERB	attenderen
+autoblog	2	NOUN,VERB
+autodrop	2	NOUN,VERB
+autoindustrie	2	NOUN,OTHER
+automaterialen	2	NOUN,OTHER
+autonieuws	2	NOUN,ADJECTIVE
+autotechnicus	2	NOUN,OTHER
+autoveiling	2	NOUN,OTHER
+avondgasten	2	NOUN,VERB
+baanverlies	2	NOUN,VERB
+baarlijke	2	ADJECTIVE
+babydoekjes	2	NOUN,OTHER
+babygebaren	2	NOUN,VERB
+babymassage	2	NOUN,OTHER
+babynaam	2	NOUN,OTHER
+bachelorproef	2	NOUN,OTHER
+bakkies	2	NOUN,OTHER	bakkie
+bandenmonteur	2	NOUN,OTHER
+banenbeurs	2	NOUN,OTHER
+banenjacht	2	NOUN,OTHER
+banenmotor	2	NOUN,OTHER
+barensweeën	2	NOUN,OTHER
+basisdiploma	2	NOUN,OTHER
+basispoort	2	NOUN,OTHER
+basisscholieren	2	NOUN,OTHER
+basketbalpaal	2	NOUN,OTHER
+beautyblog	2	NOUN,VERB
+beautyproducten	2	NOUN,OTHER
+bedenktermijn	2	NOUN,OTHER
+bediendeel	2	NOUN,VERB
+bedieningsplaat	2	NOUN,OTHER
+bedrijfsadvies	2	NOUN,OTHER
+bedrijfsdata	2	NOUN,OTHER
+bedrijfsevent	2	NOUN,OTHER
+bedrijfsimago	2	NOUN,OTHER
+bedrijfsoverdracht	2	NOUN,OTHER
+bedrijfsvideo	2	NOUN,OTHER
+bedrijfsvloeren	2	NOUN,VERB
+beelddenker	2	NOUN,OTHER
+beelddenkers	2	NOUN,OTHER
+beeldredactie	2	NOUN,OTHER
+behandelgroep	2	NOUN,OTHER
+beheersverordening	2	NOUN,OTHER
+bekeer	2	VERB	bekeren
+belastingsgeld	2	NOUN,OTHER
+bellende	2	VERB	bellen
+bemoeials	2	NOUN,OTHER	bemoeial
+benenwagen	2	NOUN,OTHER
+benieuwen	2	VERB
+benieuwt	2	VERB	benieuwen
+beoordelingskader	2	NOUN,VERB
+bepotelen	2	VERB
+beraadt	2	VERB	beraden
+bergingsteam	2	NOUN,OTHER
+bernardusabdij	2	NOUN,OTHER
+beroepsdeformatie	2	NOUN,OTHER
+besnuffeld	2	VERB
+besodemieteren	2	VERB
+besodemietert	2	VERB	besodemieteren
+bespaartips	2	NOUN,ADJECTIVE
+besteldatum	2	NOUN,OTHER
+bestelknop	2	NOUN,OTHER
+besturingstechniek	2	NOUN,OTHER
+betalingsrechten	2	NOUN,VERB
+beukeveld	2	NOUN,OTHER
+beveiligingsadvies	2	NOUN,OTHER
+beveiligingscode	2	NOUN,OTHER
+beveiligingstechniek	2	NOUN,OTHER
+bevoegden	2	NOUN,OTHER
+bevolkingszorg	2	NOUN,VERB
+bevraagde	2	VERB	bevragen
+bewonersavond	2	NOUN,OTHER
+bewonersinitiatief	2	NOUN,OTHER
+bewustzijnsontwikkeling	2	NOUN,OTHER
+bezorgmoment	2	NOUN,OTHER
+bezorgtijd	2	NOUN,OTHER
+bezuinigingsvoorstellen	2	NOUN,OTHER
+bezwaarcommissie	2	NOUN,OTHER
+bibberende	2	VERB,ADJECTIVE	bibberen
+bibbers	2	NOUN,OTHER
+bibliotheekblad	2	NOUN,OTHER
+bijenhouden	2	VERB
+bijgeboekt	2	VERB
+bijgekletst	2	VERB
+bijgespijkerd	2	VERB
+bijverdient	2	VERB
+billendoekjes	2	NOUN,OTHER
+binnengeraakt	2	VERB
+binnensmonds	2	ADJECTIVE,OTHER
+binnenwandelt	2	VERB
+bioscoopbon	2	NOUN,OTHER
+bioscoopkaartje	2	NOUN,OTHER
+bioscoopkaartjes	2	NOUN,OTHER
+bitterkoekjes	2	NOUN,OTHER
+blijleven	2	NOUN,VERB
+bloedgeil	2	ADJECTIVE
+bloedprikken	2	NOUN,VERB
+bloeduitslagen	2	NOUN,OTHER
+bloemenprint	2	NOUN,VERB
+bloemkoolrijst	2	NOUN,VERB
+blogartikelen	2	NOUN,OTHER
+blogsite	2	NOUN,OTHER
+blogwereld	2	NOUN,OTHER
+blokkenschema	2	NOUN,OTHER
+bodembeweging	2	NOUN,OTHER
+boekenblog	2	NOUN,VERB
+boekentips	2	NOUN,ADJECTIVE
+boeklancering	2	NOUN,OTHER
+boekske	2	NOUN,OTHER
+boekvoorstelling	2	NOUN,OTHER
+boerengolf	2	NOUN,VERB
+boerennatuur	2	NOUN,VERB
+bohémien	2	NOUN,OTHER
+boodschappenbriefje	2	NOUN,OTHER
+bootschoenen	2	NOUN,OTHER
+borstkankerpatiënten	2	NOUN,OTHER
+borstvoedende	2	VERB
+bosvruchten	2	NOUN,OTHER
+boterhamzakje	2	NOUN,OTHER
+bouwadvies	2	NOUN,OTHER
+bouwbegeleiding	2	NOUN,OTHER
+bouwbord	2	NOUN,OTHER
+bouwborden	2	NOUN,OTHER
+bouwmaat	2	NOUN,OTHER
+bozig	2	ADJECTIVE
+brainstorms	2	NOUN,OTHER
+bredeschool	2	NOUN,VERB
+breingeheimen	2	NOUN,OTHER
+broerlief	2	NOUN,ADJECTIVE
+broodfonds	2	NOUN,OTHER
+browsergeschiedenis	2	NOUN,OTHER
+browservenster	2	NOUN,OTHER
+bruidsbeurs	2	NOUN,ADJECTIVE
+bruidsfotograaf	2	NOUN,OTHER
+bruidskapsel	2	NOUN,OTHER
+buffelen	2	VERB
+buitenbrand	2	NOUN,VERB
+buitenkamer	2	NOUN,OTHER
+burgerhulpverlening	2	NOUN,OTHER
+burgerkracht	2	NOUN,OTHER
+burgerpanel	2	NOUN,OTHER
+buskaartje	2	NOUN,OTHER
+buskaartjes	2	NOUN,OTHER	buskaartje
+buurtinitiatieven	2	NOUN,OTHER
+buurtmoestuin	2	NOUN,OTHER
+buurtrestaurant	2	NOUN,OTHER
+buurtteam	2	NOUN,OTHER
+buurtteams	2	NOUN,OTHER
+cadeaucheque	2	NOUN,OTHER
+cadeaupakket	2	NOUN,OTHER
+cadeautip	2	NOUN,OTHER
+carnavalsweekend	2	NOUN,OTHER
+cateringmedewerker	2	NOUN,OTHER
+chagerijnig	2	ADJECTIVE
+chatfunctie	2	NOUN,OTHER
+chatroulette	2	NOUN,OTHER
+chickies	2	NOUN,VERB,ADJECTIVE
+citotoets	2	NOUN,VERB
+clubheld	2	NOUN,OTHER
+coachgesprek	2	NOUN,OTHER
+codeslot	2	NOUN,OTHER
+collegebanken	2	NOUN,OTHER
+combimagnetron	2	NOUN,OTHER
+combiticket	2	NOUN,OTHER
+combivoordeel	2	NOUN,OTHER
+communicatieprofessional	2	NOUN,OTHER
+communicatieprofessionals	2	NOUN,OTHER
+competitiezaken	2	NOUN,OTHER
+computerclub	2	NOUN,OTHER
+concertkaartjes	2	NOUN,OTHER
+conflicteert	2	VERB
+connecten	2	VERB
+contactenlijst	2	NOUN,VERB
+contentstrategie	2	NOUN,OTHER
+contractmanager	2	NOUN,OTHER
+contractvormen	2	NOUN,VERB
+corporatiewoningen	2	NOUN,OTHER
+countert	2	VERB	counteren
+crimineels	2	ADJECTIVE	crimineel
+crisiskaart	2	NOUN,VERB
+crowdfund	2	VERB
+crowdfundingplatform	2	NOUN,OTHER
+crêpes	2	NOUN,OTHER	crêpe
+cultuurmarkt	2	NOUN,OTHER
+cultuurweek	2	NOUN,VERB,ADJECTIVE
+cursusdagen	2	NOUN,OTHER	cursusdag
+cyberdreigingen	2	NOUN,OTHER
+daarginds	2	OTHER
+daarjuist	2	OTHER
+dagentijd	2	NOUN,OTHER
+daggasten	2	NOUN,OTHER
+dagretour	2	NOUN,OTHER
+dalijk	2	OTHER
+damesjas	2	NOUN,OTHER
+damespruik	2	NOUN,OTHER
+damesring	2	NOUN,VERB
+danskleding	2	NOUN,OTHER
+dansworkshop	2	NOUN,OTHER
+darmgezondheid	2	NOUN,OTHER
+datagebruik	2	NOUN,VERB
+datagedreven	2	VERB,ADJECTIVE
+datakwaliteit	2	NOUN,OTHER
+datingprofiel	2	NOUN,OTHER
+datingtips	2	NOUN,ADJECTIVE
+deadliften	2	VERB
+debateren	2	NOUN,VERB
+deelsessie	2	NOUN,OTHER
+deelvraag	2	NOUN,OTHER
+dementiezorg	2	NOUN,VERB
+deïnstalleren	2	VERB
+diabeteszorg	2	NOUN,VERB
+diamantje	2	NOUN,OTHER
+dichtgeplakt	2	VERB
+dieetpillen	2	NOUN,OTHER
+dieetplan	2	NOUN,VERB
+dierenhulp	2	NOUN,OTHER
+dierenprint	2	NOUN,VERB
+dierenzorg	2	NOUN,VERB
+dinerbon	2	NOUN,OTHER
+dinercheque	2	NOUN,OTHER
+dinerkaart	2	NOUN,VERB
+diplomazwemmen	2	VERB
+diskwalificeert	2	VERB	diskwalificeren
+doelbedrag	2	NOUN,OTHER
+dolgedraaide	2	VERB,ADJECTIVE
+dolletje	2	NOUN,OTHER
+dolletjes	2	NOUN,OTHER	dolletje
+domeinnaamregistratie	2	NOUN,OTHER
+dommen	2	NOUN,OTHER
+dommere	2	ADJECTIVE	dom
+dommie	2	NOUN,OTHER
+donorregistratie	2	NOUN,OTHER
+doodervaringen	2	NOUN,OTHER
+doodgegooid	2	VERB
+doodgraag	2	OTHER
+doodschamen	2	VERB
+doodvermoeiend	2	ADJECTIVE
+doopdienst	2	NOUN,OTHER
+doorgeslapen	2	VERB
+doorgroei	2	VERB
+doorhakt	2	VERB
+doorleeft	2	VERB
+doorprikt	2	VERB	doorprikken
+doorrijder	2	NOUN,OTHER
+doorschiet	2	VERB	doorschieten
+doorschijnt	2	VERB
+doorsparen	2	NOUN,VERB
+doorspreken	2	VERB
+doorstromers	2	NOUN,OTHER
+doortrainen	2	VERB
+dordtselaan	2	NOUN,OTHER
+dorpsplan	2	NOUN,VERB
+dossierbeheerder	2	NOUN,OTHER
+downloadsites	2	NOUN,OTHER
+draaikont	2	NOUN,OTHER
+draaikonten	2	NOUN,OTHER	draaikont
+dressuurwedstrijd	2	NOUN,OTHER
+dreunt	2	VERB	dreunen
+driehoog	2	OTHER
+driekwartier	2	NOUN,OTHER
+drieëenheid	2	NOUN,OTHER
+driftkikker	2	NOUN,OTHER
+drinkpauze	2	NOUN,OTHER
+dronebeelden	2	NOUN,OTHER
+dronepiloot	2	NOUN,OTHER
+droombestemming	2	NOUN,OTHER
+droombruiloft	2	NOUN,OTHER
+drumschool	2	NOUN,VERB
+dubbeldate	2	NOUN,VERB
+ducktape	2	NOUN,VERB
+duikspullen	2	NOUN,OTHER
+duurbetaalde	2	ADJECTIVE
+duurtraining	2	NOUN,OTHER
+dwazer	2	ADJECTIVE	dwaas
+echie	2	NOUN,OTHER
+echtscheidingsadvocaat	2	NOUN,OTHER
+eenheidsstatuut	2	NOUN,OTHER
+eergister	2	OTHER
+eerstelijn	2	NOUN,VERB
+effies	2	OTHER
+eifeltoren	2	NOUN,VERB
+eindexamenleerlingen	2	NOUN,OTHER
+eindklanten	2	NOUN,OTHER
+einzelgänger	2	NOUN,OTHER
+ellemijn	2	NOUN,VERB
+emailadressen	2	NOUN,OTHER
+emissievrij	2	NOUN,VERB,ADJECTIVE
+energieadvies	2	NOUN,OTHER
+energieboost	2	NOUN,ADJECTIVE
+energiecontracten	2	NOUN,OTHER
+energiefonds	2	NOUN,OTHER
+energiehuis	2	NOUN,VERB
+energielasten	2	NOUN,VERB
+energiemeters	2	NOUN,OTHER	energiemeter
+energiepeil	2	NOUN,VERB
+energiereep	2	NOUN,VERB
+engelenvleugels	2	NOUN,OTHER
+enkellaars	2	NOUN,OTHER
+enkellaarzen	2	NOUN,OTHER
+enneh	2	OTHER
+entreekaartjes	2	NOUN,OTHER
+erectieproblemen	2	NOUN,OTHER
+erkenningsregeling	2	NOUN,OTHER
+eropaf	2	OTHER
+eruithalen	2	NOUN,VERB
+escorteert	2	VERB	escorteren
+euromaster	2	NOUN,OTHER
+evenementenbranche	2	NOUN,OTHER
+eventmanagement	2	NOUN,OTHER
+evenzogoed	2	OTHER
+examenbundel	2	NOUN,VERB
+examendag	2	NOUN,OTHER
+examenfeest	2	NOUN,OTHER
+examentrainingen	2	NOUN,OTHER
+executieveiling	2	NOUN,OTHER
+expertmeeting	2	NOUN,OTHER
+expertteam	2	NOUN,OTHER
+facetimen	2	VERB
+familiemens	2	NOUN,OTHER
+fashioncheque	2	NOUN,OTHER
+favorietje	2	NOUN,OTHER
+feestbeesten	2	NOUN,OTHER	feestbeest
+festivalinfo	2	NOUN,OTHER
+fietsaccessoires	2	NOUN,OTHER
+fietsbroek	2	NOUN,OTHER
+fietskrat	2	NOUN,OTHER
+fietsmaatjes	2	NOUN,OTHER
+fietstour	2	NOUN,VERB
+fietstraining	2	NOUN,OTHER
+fietsveiligheid	2	NOUN,OTHER
+fietsvoorzieningen	2	NOUN,OTHER
+fietsweekend	2	NOUN,OTHER
+fietsweer	2	NOUN,VERB
+fileert	2	VERB	fileren
+filmende	2	VERB	filmen
+finaleshow	2	NOUN,OTHER
+financieringsaanvraag	2	NOUN,VERB
+fitgirl	2	NOUN,OTHER
+flatteert	2	VERB
+flatterend	2	VERB
+fleecedeken	2	NOUN,OTHER
+fleurtje	2	NOUN,OTHER
+flexbranche	2	NOUN,OTHER
+flexmarkt	2	NOUN,OTHER
+flexplek	2	NOUN,OTHER
+flexplekken	2	NOUN,OTHER	flexplek
+flexpool	2	NOUN,VERB
+flexwerkplek	2	NOUN,OTHER
+flexwerkplekken	2	NOUN,OTHER
+floept	2	VERB
+floepte	2	VERB
+flyeren	2	VERB
+forelvissen	2	NOUN,VERB
+formateren	2	NOUN,VERB
+fotobehang	2	NOUN,VERB
+fotocursus	2	NOUN,OTHER
+fotokwaliteit	2	NOUN,OTHER
+fotoprint	2	NOUN,VERB
+fotostream	2	VERB
+fototas	2	NOUN,OTHER
+framehoogte	2	NOUN,OTHER
+framemaat	2	NOUN,OTHER
+fraudegevallen	2	NOUN,OTHER
+freubelen	2	VERB
+frontcamera	2	NOUN,OTHER
+frêle	2	ADJECTIVE
+fuckbuddy	2	NOUN,OTHER
+futureland	2	NOUN,VERB
+gangenmenu	2	NOUN,OTHER
+gappen	2	NOUN,VERB,OTHER
+garageverkoop	2	NOUN,VERB
+garçon	2	NOUN,OTHER
+gasterij	2	NOUN,OTHER
+geaborteerde	2	VERB	aborteren
+geappt	2	VERB
+gebedsgroep	2	NOUN,OTHER
+gebelde	2	VERB	bellen
+geblondeerde	2	VERB
+geboortekaarten	2	NOUN,VERB
+geboortetijd	2	NOUN,OTHER
+gebruikersdata	2	NOUN,OTHER
+gecounterd	2	VERB	counteren
+gedachtenlezer	2	NOUN,OTHER
+gedecodeerde	2	VERB	decoderen
+geelgouden	2	ADJECTIVE
+gegraaid	2	VERB
+gehandicaptenparkeerplaats	2	NOUN,OTHER
+gejatte	2	VERB
+gejengel	2	NOUN,OTHER
+gejokt	2	VERB	jokken
+gekkere	2	ADJECTIVE	gek
+gekleurden	2	NOUN,OTHER
+geknuffel	2	NOUN,OTHER
+geldcreatie	2	NOUN,OTHER
+gelieg	2	NOUN,OTHER
+gelijker	2	ADJECTIVE
+gelukspoppetjes	2	NOUN,OTHER
+gemeentegids	2	NOUN,OTHER
+gemeentenieuws	2	NOUN,ADJECTIVE
+geneer	2	VERB	generen
+genekt	2	VERB
+genietende	2	VERB,ADJECTIVE	genieten
+gepist	2	VERB	pissen
+gepoetste	2	VERB,ADJECTIVE	poetsen
+geposte	2	VERB	posten
+gepriegel	2	NOUN,OTHER
+gereedschapskoffer	2	NOUN,OTHER
+gerent	2	VERB
+gerstenat	2	NOUN,OTHER
+gerukte	2	VERB	rukken
+geruster	2	ADJECTIVE	rusten
+geschenkverpakkingen	2	NOUN,OTHER
+gesjeesde	2	VERB	sjezen
+gesmeerde	2	VERB,ADJECTIVE	smeren
+gespind	2	VERB
+gesprekstof	2	NOUN,OTHER
+getaserd	2	VERB
+getrouwden	2	NOUN,OTHER
+gevelpanelen	2	NOUN,OTHER
+gevilt	2	VERB
+gewaxt	2	VERB	waxen
+gezanik	2	NOUN,OTHER
+gezellie	2	ADJECTIVE
+gezichtsspieren	2	NOUN,OTHER
+gezondheidsvaardigheden	2	NOUN,OTHER
+gezondheidsverschillen	2	NOUN,VERB
+gifgroene	2	ADJECTIVE
+gisterennacht	2	OTHER
+glundert	2	VERB	glunderen
+godbetert	2	OTHER
+godganse	2	ADJECTIVE
+godgeklaagd	2	ADJECTIVE
+goeddunkt	2	VERB	goeddunken
+goededag	2	NOUN,OTHER
+goedgedaan	2	VERB
+goedgekomen	2	VERB
+goedgevuld	2	ADJECTIVE
+goeiendag	2	NOUN,OTHER
+gonsde	2	VERB	gonzen
+googlede	2	VERB	googlen
+gooiende	2	VERB	gooien
+graaide	2	VERB
+graaiende	2	VERB
+graait	2	VERB
+groeiambitie	2	NOUN,OTHER
+groeikansen	2	NOUN,OTHER
+groeilanden	2	NOUN,OTHER
+groenhorst	2	NOUN,OTHER
+groenlinkse	2	NOUN,ADJECTIVE
+groentezaden	2	NOUN,OTHER
+groepscursus	2	NOUN,OTHER
+groepsex	2	NOUN,OTHER
+groepskorting	2	NOUN,OTHER
+groepssex	2	NOUN,OTHER
+groffe	2	ADJECTIVE
+grondposities	2	NOUN,OTHER
+grootje	2	NOUN,OTHER
+guppies	2	NOUN,OTHER
+gympies	2	NOUN,OTHER
+gymtas	2	NOUN,OTHER
+haagsemarkt	2	NOUN,OTHER
+haaraccessoires	2	NOUN,OTHER
+haarmasker	2	NOUN,OTHER
+hagelnieuwe	2	ADJECTIVE
+hamsterkooi	2	NOUN,OTHER
+handbeschilderde	2	VERB
+handelingsdeel	2	NOUN,VERB
+handelingsperspectieven	2	NOUN,OTHER
+handenschudden	2	VERB
+handenvrij	2	NOUN,VERB,ADJECTIVE
+handhavingsplan	2	NOUN,VERB
+hangkast	2	NOUN,OTHER
+hangtieten	2	NOUN,OTHER
+hardlopende	2	VERB	hardlopen
+haringparty	2	NOUN,OTHER
+hartelust	2	NOUN,OTHER
+hartverzakking	2	NOUN,OTHER
+hatende	2	VERB	haten
+hatsjoe	2	OTHER
+havenzicht	2	NOUN,VERB
+havisten	2	NOUN,OTHER
+hedenavond	2	OTHER
+heenga	2	VERB
+heenging	2	VERB
+heenkijken	2	VERB
+heerenbroek	2	NOUN,OTHER
+heletijd	2	NOUN,OTHER
+herfstcollectie	2	NOUN,OTHER
+herin	2	OTHER
+herindicatie	2	NOUN,OTHER
+herrinner	2	NOUN,OTHER
+hielt	2	VERB
+hieperdepiep	2	OTHER
+hitten	2	NOUN,OTHER	hit
+hobbyen	2	VERB
+hobbykamer	2	NOUN,OTHER
+hobbywinkel	2	NOUN,VERB
+hockeyschoenen	2	NOUN,OTHER
+hoerenlopers	2	NOUN,OTHER	hoerenloper
+hollandsnieuwe	2	ADJECTIVE
+homecinema	2	NOUN,OTHER
+homofielen	2	NOUN,OTHER	homofiel
+hondenbed	2	NOUN,OTHER
+hondenbeleid	2	NOUN,OTHER
+hondenbrigade	2	NOUN,OTHER
+hondenbrokken	2	NOUN,OTHER
+hondeneigenaar	2	NOUN,OTHER
+hondenjaren	2	NOUN,OTHER
+hondenspeelgoed	2	NOUN,OTHER
+hondentraining	2	NOUN,OTHER
+honderduit	2	OTHER
+hoofdkabel	2	NOUN,OTHER
+hoofdmassage	2	NOUN,OTHER
+hoofdmonteur	2	NOUN,OTHER
+hoofdnieuws	2	NOUN,ADJECTIVE
+hoofdpost	2	NOUN,PREPOSITION
+hoofdslaapkamer	2	NOUN,OTHER
+hoofduitvoerder	2	NOUN,OTHER
+hoogbejaarden	2	NOUN,OTHER
+hoogenraad	2	NOUN,VERB
+hooggeschoolden	2	NOUN,OTHER
+horecaplein	2	NOUN,OTHER
+hormoonbalans	2	NOUN,OTHER
+hotste	2	VERB,ADJECTIVE	hot
+houtakker	2	NOUN,VERB
+houtrook	2	NOUN,VERB
+hufterige	2	ADJECTIVE
+huidtherapie	2	NOUN,OTHER
+huilie	2	OTHER
+huisautomatisering	2	NOUN,OTHER
+huisblad	2	NOUN,OTHER
+huisbladen	2	NOUN,OTHER
+huiskamerconcert	2	NOUN,OTHER
+huiswerkopdrachten	2	NOUN,OTHER
+hulpmiddelenzorg	2	NOUN,VERB
+hunkerende	2	VERB,ADJECTIVE	hunkeren
+huurvoorwaarden	2	NOUN,OTHER
+huurwagen	2	NOUN,OTHER
+hypotheekaanvraag	2	NOUN,VERB
+hypotheekaanvragen	2	NOUN,VERB
+hypotheekregels	2	NOUN,OTHER
+hypotheekshop	2	NOUN,OTHER
+hèhè	2	OTHER
+hüttenkäse	2	NOUN,OTHER
+icetea	2	NOUN,OTHER
+iegelijk	2	OTHER
+ieuw	2	OTHER
+ijscoupe	2	NOUN,OTHER
+ijscoupes	2	NOUN,OTHER	ijscoupe
+ijsklontje	2	NOUN,OTHER
+ikken	2	NOUN,OTHER
+ikoon	2	NOUN,OTHER
+illegaals	2	ADJECTIVE	illegaal
+inboezemt	2	VERB
+incassomachtiging	2	NOUN,OTHER
+infomoment	2	NOUN,OTHER
+informatiebeheerder	2	NOUN,OTHER
+informatiemiddag	2	NOUN,OTHER
+informatiespecialist	2	NOUN,OTHER
+infraroodsauna	2	NOUN,OTHER
+infraroodverwarming	2	NOUN,OTHER
+infratech	2	NOUN,OTHER
+infratechniek	2	NOUN,OTHER
+ingeboekt	2	VERB
+ingedekt	2	VERB
+ingetikt	2	VERB
+ingetuind	2	VERB
+inkijkexemplaar	2	NOUN,OTHER
+innovatieprojecten	2	NOUN,OTHER
+inpakservice	2	NOUN,OTHER
+insekt	2	NOUN,OTHER
+inspiratieboek	2	NOUN,VERB
+inspraakreactie	2	NOUN,OTHER
+integratiebedrijven	2	NOUN,VERB
+integratietraject	2	NOUN,OTHER
+integriteitscode	2	NOUN,OTHER
+interieurbouwer	2	NOUN,OTHER
+interieurtrends	2	NOUN,OTHER
+internetbundel	2	NOUN,VERB
+internetcriminelen	2	NOUN,OTHER
+internetporno	2	NOUN,OTHER
+internetsnelheid	2	NOUN,OTHER
+intikt	2	VERB
+invoelend	2	VERB
+iphoneclub	2	NOUN,OTHER
+irisscanner	2	NOUN,OTHER
+iriszorg	2	NOUN,VERB
+isolatiemaatregelen	2	NOUN,OTHER
+jaarafrekening	2	NOUN,OTHER
+jaarnota	2	NOUN,OTHER
+jaaropgave	2	NOUN,OTHER
+jahoor	2	OTHER
+janboel	2	NOUN,OTHER
+jankerd	2	NOUN,OTHER
+jarenplan	2	NOUN,VERB
+jeugdheld	2	NOUN,OTHER
+jeugdpsychiater	2	NOUN,OTHER
+jeugdpuistjes	2	NOUN,OTHER
+jeugdronde	2	NOUN,VERB,ADJECTIVE
+jeugdzorgwerker	2	NOUN,OTHER
+joekels	2	NOUN,OTHER	joekel
+joinen	2	VERB
+jokken	2	NOUN,VERB,OTHER
+jottem	2	OTHER
+jottum	2	OTHER
+jubileumcongres	2	NOUN,OTHER
+juffendag	2	NOUN,OTHER
+kaartleggen	2	NOUN,VERB
+kabinetsreactie	2	NOUN,OTHER
+kadernota	2	NOUN,OTHER
+kadobonnen	2	NOUN,OTHER
+kadoshop	2	NOUN,OTHER
+kakelvers	2	ADJECTIVE
+kalkverf	2	NOUN,VERB
+kamerappartement	2	NOUN,OTHER
+kantinedienst	2	NOUN,OTHER
+kantoorapparatuur	2	NOUN,OTHER
+kantoormanager	2	NOUN,OTHER
+kapwoningen	2	NOUN,OTHER	kapwoning
+karpervissen	2	NOUN,VERB
+kassasysteem	2	NOUN,OTHER
+kattenbrokken	2	NOUN,VERB
+kattenmand	2	NOUN,OTHER
+kattenmens	2	NOUN,OTHER
+keelneuken	2	VERB
+kennisdelen	2	NOUN,VERB
+kenniskaart	2	NOUN,VERB
+kennismakingsavond	2	NOUN,OTHER
+kennisnetwerk	2	NOUN,VERB
+kentekencheck	2	NOUN,VERB
+kentekenherkenning	2	NOUN,OTHER
+kentekenparkeren	2	VERB
+kentekenregistratie	2	NOUN,OTHER
+kernkwaliteit	2	NOUN,OTHER
+kersenhout	2	NOUN,OTHER
+kerstkoekjes	2	NOUN,OTHER
+kerstlichtjes	2	NOUN,OTHER
+kerstrecepten	2	NOUN,OTHER
+kerstshoppen	2	VERB
+kerstvrouw	2	NOUN,OTHER
+ketenbepaling	2	NOUN,OTHER
+keukenbrand	2	NOUN,VERB
+keukenkraan	2	NOUN,OTHER
+keukenla	2	NOUN,OTHER
+keukenspullen	2	NOUN,OTHER
+kickboks	2	VERB	kickboksen
+kickboxen	2	NOUN,OTHER
+kidsproof	2	NOUN,OTHER
+kieswijzer	2	NOUN,OTHER
+kijktijd	2	NOUN,OTHER
+kinderboekwinkel	2	NOUN,VERB
+kindercoaching	2	NOUN,OTHER
+kindermarketing	2	NOUN,OTHER
+kinderparadijs	2	NOUN,OTHER
+kinderproducten	2	NOUN,OTHER
+kinderraad	2	NOUN,VERB
+kindertafel	2	NOUN,OTHER
+kinderyoga	2	NOUN,OTHER
+kindpakket	2	NOUN,OTHER
+kindregelingen	2	NOUN,OTHER
+kipsalade	2	NOUN,OTHER
+klachtafhandeling	2	NOUN,OTHER
+klachtenafhandeling	2	NOUN,OTHER
+klachtenfunctionaris	2	NOUN,OTHER
+klachtenkompas	2	NOUN,OTHER
+klachtenmanagement	2	NOUN,OTHER
+klachtenvrij	2	NOUN,VERB,ADJECTIVE
+klantadviseur	2	NOUN,OTHER
+klantbelang	2	NOUN,VERB
+klantbeoordelingen	2	NOUN,OTHER
+klantdata	2	NOUN,OTHER
+klantenlijst	2	NOUN,VERB
+klantloyaliteit	2	NOUN,OTHER
+klantnaam	2	NOUN,OTHER
+klantspecifiek	2	ADJECTIVE
+klantvraag	2	NOUN,VERB
+klantwaarde	2	NOUN,VERB
+klapperende	2	VERB
+klasgroep	2	NOUN,OTHER
+kleddernat	2	ADJECTIVE
+kledingadvies	2	NOUN,OTHER
+klemgezet	2	VERB
+kletterende	2	VERB,ADJECTIVE	kletteren
+klettert	2	VERB	kletteren
+kleurlenzen	2	NOUN,VERB
+kleutergroepen	2	NOUN,OTHER
+klimaatinstallatie	2	NOUN,OTHER
+klimaatmaatregelen	2	NOUN,OTHER
+klimaattechniek	2	NOUN,OTHER
+klimboom	2	NOUN,OTHER
+klootjesvolk	2	NOUN,OTHER
+klotezooi	2	NOUN,OTHER
+klotsende	2	VERB,ADJECTIVE	klotsen
+kluissleutel	2	NOUN,VERB
+knagende	2	VERB,ADJECTIVE	knagen
+knarsende	2	VERB,ADJECTIVE	knarsen
+kniesoor	2	NOUN,OTHER
+knuffelkonijn	2	NOUN,OTHER
+koeioneren	2	VERB
+koekie	2	NOUN,OTHER
+koelvermogen	2	NOUN,VERB
+koffiecorner	2	NOUN,OTHER
+koffiemoment	2	NOUN,OTHER
+konijnenoren	2	NOUN,VERB
+kontakte	2	NOUN,OTHER
+kontzak	2	NOUN,OTHER
+kookstel	2	NOUN,OTHER
+koolsalade	2	NOUN,OTHER
+koopadvies	2	NOUN,OTHER
+koopkrachteffecten	2	NOUN,OTHER
+koopplein	2	NOUN,OTHER
+koopwijzer	2	NOUN,ADJECTIVE
+koopwoningmarkt	2	NOUN,OTHER
+koperdieven	2	NOUN,VERB
+kopieeren	2	NOUN,VERB
+kopies	2	NOUN,OTHER
+koptelefoonaansluiting	2	NOUN,OTHER
+kostenefficiënte	2	ADJECTIVE
+kostenoverzicht	2	NOUN,OTHER
+koudenhoorn	2	NOUN,OTHER
+koudetechniek	2	NOUN,OTHER
+kraantjeswater	2	NOUN,OTHER
+kraanverhuur	2	NOUN,VERB
+kredietverzekeraar	2	NOUN,OTHER
+kreperen	2	VERB
+kreunende	2	VERB,ADJECTIVE	kreunen
+krimpregio	2	NOUN,OTHER
+krioelende	2	VERB	krioelen
+kruidenolie	2	NOUN,VERB
+kunstlokaal	2	NOUN,ADJECTIVE
+kustwachtcentrum	2	NOUN,OTHER
+kutding	2	NOUN,OTHER
+kwaliteitsmanager	2	NOUN,OTHER
+kwaliteitsmedewerker	2	NOUN,OTHER
+kwaliteitsmerk	2	NOUN,VERB
+kwebbelen	2	VERB
+lactosevrij	2	NOUN,VERB,ADJECTIVE
+lamlul	2	NOUN,OTHER
+lampegiet	2	VERB
+lamzak	2	NOUN,OTHER
+landhotel	2	NOUN,OTHER
+landwinkel	2	NOUN,VERB
+laptopstandaard	2	NOUN,OTHER
+lasertechniek	2	NOUN,OTHER
+latertje	2	NOUN,OTHER
+lavalamp	2	NOUN,OTHER
+leaseprijs	2	NOUN,OTHER
+ledenbijeenkomst	2	NOUN,OTHER
+ledenvoordeel	2	NOUN,OTHER
+lederlook	2	NOUN,OTHER
+leegverkoop	2	NOUN,VERB
+leenbakker	2	NOUN,OTHER
+leerbaan	2	NOUN,VERB
+leerbanen	2	NOUN,VERB
+leerervaring	2	NOUN,OTHER
+leermomenten	2	NOUN,OTHER
+leerpark	2	NOUN,OTHER
+leerrendement	2	NOUN,OTHER
+leertrajecten	2	NOUN,OTHER
+leerwerkplek	2	NOUN,OTHER
+leesbeperking	2	NOUN,OTHER
+leeshoek	2	NOUN,OTHER
+leesplan	2	NOUN,VERB
+leesrooster	2	NOUN,VERB
+legerprint	2	NOUN,VERB
+legoblokjes	2	NOUN,OTHER
+lekkerding	2	NOUN,VERB
+lentegevoel	2	NOUN,VERB
+lenteschoonmaak	2	NOUN,VERB
+lenzenvloeistof	2	NOUN,OTHER
+lerarenregister	2	NOUN,VERB
+lesplan	2	NOUN,OTHER
+levensmissie	2	NOUN,OTHER
+levensplan	2	NOUN,VERB
+levenstijl	2	NOUN,OTHER
+levensveranderende	2	ADJECTIVE
+lichtjesavond	2	NOUN,OTHER
+liefdeverhouding	2	NOUN,OTHER
+lievensberg	2	NOUN,VERB
+lievers	2	ADJECTIVE	lief
+likkende	2	VERB	likken
+lingeriewinkel	2	NOUN,VERB
+linkpartners	2	NOUN,OTHER
+linkruil	2	NOUN,VERB
+livechat	2	NOUN,VERB
+livescore	2	NOUN,VERB
+locatiebezoek	2	NOUN,VERB
+longinhoud	2	NOUN,VERB
+longmachine	2	NOUN,OTHER
+loodgieterij	2	NOUN,OTHER
+loonsanctie	2	NOUN,OTHER
+loopbaanoriëntatie	2	NOUN,OTHER
+loopevenement	2	NOUN,OTHER
+losgeldbrief	2	NOUN,VERB
+losloopgebied	2	NOUN,OTHER
+losloopgebieden	2	NOUN,OTHER	losloopgebied
+lotjes	2	NOUN,OTHER	lot
+loveshoot	2	NOUN,OTHER
+luchthavenbesluit	2	NOUN,VERB
+luisterpaal	2	NOUN,VERB
+lulverhalen	2	NOUN,OTHER	lulverhaal
+lumens	2	NOUN,OTHER
+lunchbijeenkomst	2	NOUN,OTHER
+lunchcafé	2	NOUN,OTHER
+lunchkaart	2	NOUN,VERB
+lunchmenu	2	NOUN,OTHER
+maagband	2	NOUN,OTHER
+maaltijdboxen	2	NOUN,OTHER
+maandmenu	2	NOUN,OTHER
+maatregelingen	2	NOUN,OTHER
+machien	2	NOUN,OTHER
+machineveiligheid	2	NOUN,OTHER
+machtsspelletjes	2	NOUN,OTHER
+maffen	2	VERB
+mailaccounts	2	NOUN,OTHER
+mailprogramma	2	NOUN,OTHER
+mailverkeer	2	NOUN,VERB
+makelaarsland	2	NOUN,VERB
+mannenavond	2	NOUN,OTHER
+mannenpraat	2	NOUN,VERB
+mantelzorgcompliment	2	NOUN,OTHER
+marketingteam	2	NOUN,OTHER
+markplaats	2	NOUN,VERB
+marktkansen	2	NOUN,OTHER
+marktverkenning	2	NOUN,OTHER
+marktvisie	2	NOUN,OTHER
+massaverkrachtingen	2	NOUN,OTHER
+maximumfactuur	2	NOUN,OTHER
+maîtresses	2	NOUN,OTHER	maîtresse
+mediapartner	2	NOUN,OTHER
+mediastad	2	NOUN,OTHER
+mediastrategie	2	NOUN,OTHER
+mediateam	2	NOUN,OTHER
+mediawijs	2	NOUN,VERB,ADJECTIVE
+meebeleven	2	VERB
+meedenkende	2	VERB
+meegekeken	2	VERB
+meegepakt	2	VERB
+meegepikt	2	VERB	meepikken
+meelevende	2	VERB,ADJECTIVE
+meeleveren	2	VERB
+meergranen	2	NOUN,OTHER
+meerlanden	2	NOUN,VERB
+meestgestelde	2	ADJECTIVE
+meetdata	2	NOUN,OTHER
+megagadgets	2	NOUN,OTHER
+megascherm	2	NOUN,VERB
+megatrends	2	NOUN,OTHER
+meisjesschoenen	2	NOUN,OTHER
+mekaars	2	OTHER
+mensenhandelaar	2	NOUN,OTHER
+mensenhandelaren	2	NOUN,OTHER
+menswaardigheid	2	NOUN,OTHER
+merkbeleving	2	NOUN,OTHER
+merkwaarden	2	NOUN,VERB
+meschien	2	OTHER
+messenset	2	NOUN,OTHER
+mestsilo	2	NOUN,OTHER
+mestverwerking	2	NOUN,OTHER
+metaalunie	2	NOUN,OTHER
+metrokaart	2	NOUN,VERB
+middagsessie	2	NOUN,OTHER
+middelbrand	2	NOUN,VERB
+middenoosten	2	NOUN,OTHER
+mieterse	2	ADJECTIVE
+migrantenachtergrond	2	NOUN,OTHER
+migrantenkinderen	2	NOUN,OTHER
+migratiecrisis	2	NOUN,OTHER
+mijntafel	2	NOUN,OTHER
+mijnwebwinkel	2	NOUN,OTHER
+milieuprestaties	2	NOUN,OTHER
+miljaar	2	OTHER
+miljoentje	2	NOUN,OTHER
+mindfulnesstraining	2	NOUN,OTHER
+minicursus	2	NOUN,OTHER
+minimarkt	2	NOUN,OTHER
+minioren	2	NOUN,VERB
+minisymposium	2	NOUN,OTHER
+misdaadcijfer	2	NOUN,VERB
+misdaadgroep	2	NOUN,OTHER
+misslaat	2	VERB
+mobielvriendelijke	2	ADJECTIVE
+mobiliteitsonderzoek	2	NOUN,VERB
+mochte	2	VERB
+modekwartier	2	NOUN,OTHER
+modelburger	2	NOUN,OTHER
+moederpoes	2	NOUN,OTHER
+moestuinbakken	2	NOUN,VERB
+moestuinieren	2	NOUN,OTHER
+mohammedanen	2	NOUN,OTHER
+mokkeltje	2	NOUN,OTHER
+mondgezondheid	2	NOUN,OTHER
+monsterboard	2	NOUN,VERB
+montagebedrijf	2	NOUN,VERB
+moordneigingen	2	NOUN,OTHER
+morgennacht	2	OTHER
+moslimterroristen	2	NOUN,OTHER
+mosterdsaus	2	NOUN,VERB
+motoport	2	NOUN,VERB
+motorbeurs	2	NOUN,ADJECTIVE
+muggenbulten	2	NOUN,OTHER
+museumweek	2	NOUN,VERB,ADJECTIVE
+muurbeugel	2	NOUN,VERB
+muurstickers	2	NOUN,OTHER
+naarboven	2	ADJECTIVE,PREPOSITION
+naarbuiten	2	NOUN,PREPOSITION
+nabeurs	2	ADJECTIVE,OTHER
+nachtmode	2	NOUN,OTHER
+nachtmodus	2	NOUN,OTHER
+nagepraat	2	VERB
+nagewezen	2	VERB
+najaarsbijeenkomst	2	NOUN,OTHER
+namaakproducten	2	NOUN,OTHER
+namenlijk	2	OTHER
+natuurbegraven	2	VERB
+natuurspeeltuin	2	NOUN,OTHER
+neerploffen	2	VERB
+negenen	2	NOUN,OTHER
+negentienhonderd	2	OTHER
+negentigduizend	2	OTHER
+nepgeld	2	NOUN,OTHER
+netflixen	2	VERB
+netpanty	2	NOUN,OTHER
+netwerkbeheer	2	NOUN,VERB
+netwerkbijeenkomsten	2	NOUN,OTHER
+netwerkevenement	2	NOUN,OTHER
+netwerkevent	2	NOUN,VERB
+netwerkpartners	2	NOUN,OTHER
+netwerksamenleving	2	NOUN,OTHER
+neukbeurt	2	NOUN,OTHER
+neukende	2	VERB	neuken
+neukmachine	2	NOUN,OTHER
+neukpartij	2	NOUN,OTHER
+nietcommercieel	2	ADJECTIVE
+nieuwbrief	2	NOUN,VERB
+nieuwedijk	2	NOUN,VERB
+nieuwetijdskind	2	NOUN,OTHER
+nieuwsbegrip	2	NOUN,OTHER
+nieuwsteam	2	NOUN,OTHER
+nijverheidstraat	2	NOUN,OTHER
+noodprocedures	2	NOUN,OTHER
+noorderwind	2	NOUN,VERB
+notionele	2	ADJECTIVE
+nulletje	2	NOUN,OTHER
+nummerweergave	2	NOUN,OTHER
+ochtendmisselijkheid	2	NOUN,OTHER
+ochtendroutine	2	NOUN,OTHER
+oefenexamen	2	NOUN,OTHER
+oefenexamens	2	NOUN,OTHER	oefenexamen
+oergezellig	2	ADJECTIVE
+offerteaanvragen	2	NOUN,VERB
+olieresten	2	NOUN,VERB
+omgevingsmanager	2	NOUN,OTHER
+omgevlogen	2	VERB
+omspringt	2	VERB
+omzeil	2	VERB	omzeilen
+onaangenaamheden	2	NOUN,OTHER
+onderhou	2	VERB
+onderhoudsdienst	2	NOUN,OTHER
+onderhoudsgeld	2	NOUN,VERB
+onderhoudsplan	2	NOUN,VERB
+onderhoudsschilder	2	NOUN,VERB
+onderhoudstechnicus	2	NOUN,OTHER
+ondernemersfonds	2	NOUN,OTHER
+ondernemersgala	2	NOUN,OTHER
+ondernemersplan	2	NOUN,VERB
+ondernemersvertrouwen	2	NOUN,VERB
+ondersteuningsvraag	2	NOUN,VERB
+onderwerpregel	2	NOUN,VERB
+onderwijsland	2	NOUN,VERB
+onroerendgoed	2	NOUN,ADJECTIVE
+ontlucht	2	VERB	ontluchten
+ontmoedigende	2	VERB,ADJECTIVE	ontmoedigen
+ontschoten	2	VERB
+ontspanningsmassage	2	NOUN,OTHER
+ontvolgen	2	VERB
+ontwerpsoftware	2	NOUN,OTHER
+ontzorgt	2	VERB	ontzorgen
+oordelende	2	VERB	oordelen
+oordopje	2	NOUN,OTHER
+oorsuizingen	2	NOUN,OTHER
+oosteuropese	2	NOUN,ADJECTIVE
+opdrachtjes	2	NOUN,OTHER
+openbaarvervoer	2	NOUN,VERB
+opendeur	2	NOUN,OTHER
+openhaarden	2	NOUN,OTHER	openhaard
+openzet	2	VERB
+opfrisser	2	NOUN,OTHER
+opgeduikeld	2	VERB
+opgeluchte	2	VERB,ADJECTIVE	opgelucht
+opgepept	2	VERB
+opgeschoren	2	VERB
+opgewekter	2	ADJECTIVE	opwekken
+ophaaldienst	2	NOUN,OTHER
+ophoog	2	VERB
+oplossingsrichting	2	NOUN,PREPOSITION
+opnamesysteem	2	NOUN,OTHER
+opnoemde	2	VERB
+opnoemt	2	VERB
+oproepkracht	2	NOUN,OTHER
+oprotpremie	2	NOUN,OTHER
+opspeelt	2	VERB
+opteer	2	VERB	opteren
+optrede	2	NOUN,VERB,OTHER
+opvreet	2	VERB	opvreten
+opwindender	2	ADJECTIVE	opwinden
+opzadelt	2	VERB
+oranjefonds	2	NOUN,OTHER
+originelers	2	ADJECTIVE	origineel
+oudekerk	2	NOUN,OTHER
+oudercontact	2	NOUN,OTHER
+ouderinitiatief	2	NOUN,OTHER
+overbetaald	2	VERB
+overbetaalde	2	VERB
+overgangsklachten	2	NOUN,OTHER
+overgesneden	2	VERB
+overgewaardeerde	2	VERB
+overheidsobligaties	2	NOUN,OTHER
+overheidswebsites	2	NOUN,OTHER
+overkom	2	VERB	overkomen
+overlaatst	2	OTHER
+overschrijft	2	VERB	overschrijven
+overstapservice	2	NOUN,OTHER
+paardestaart	2	NOUN,OTHER
+paddentrek	2	NOUN,OTHER
+pageturner	2	NOUN,OTHER
+pakketbezorging	2	NOUN,OTHER
+pakketnummer	2	NOUN,VERB
+pamperen	2	VERB
+panelgesprek	2	NOUN,OTHER
+panikeer	2	VERB	panikeren
+paradeerde	2	VERB
+paradeert	2	VERB
+parelwitte	2	ADJECTIVE
+parkeerbedrijf	2	NOUN,VERB
+parkeeroverlast	2	NOUN,OTHER
+parkeerservice	2	NOUN,OTHER
+parkeerstand	2	NOUN,VERB
+parkeertarief	2	NOUN,OTHER
+parkeertarieven	2	NOUN,OTHER
+parkgebouw	2	NOUN,OTHER
+participatieplan	2	NOUN,VERB
+partnernetwerk	2	NOUN,VERB
+partycatering	2	NOUN,OTHER
+passagierskant	2	NOUN,VERB,ADJECTIVE
+pastasalade	2	NOUN,OTHER
+patiëntenplatform	2	NOUN,OTHER
+patiëntenportaal	2	NOUN,OTHER
+patiëntenstop	2	NOUN,VERB
+pensioenadvies	2	NOUN,OTHER
+pensioencommunicatie	2	NOUN,OTHER
+pensioenfederatie	2	NOUN,OTHER
+pensioengrondslag	2	NOUN,OTHER
+pensioensector	2	NOUN,OTHER
+pensioenwereld	2	NOUN,OTHER
+percies	2	ADJECTIVE,OTHER
+persinformatie	2	NOUN,OTHER
+personeelsdossier	2	NOUN,OTHER
+personeelsgegevens	2	NOUN,OTHER
+personeelsplanning	2	NOUN,OTHER
+personeelsvergadering	2	NOUN,OTHER
+perspectiefnota	2	NOUN,OTHER
+persreis	2	NOUN,VERB
+persvoorstelling	2	NOUN,OTHER
+perswijn	2	NOUN,OTHER
+pestende	2	VERB	pesten
+pesthekel	2	NOUN,OTHER
+pestprotocol	2	NOUN,OTHER
+peulenschil	2	NOUN,OTHER
+piekeraar	2	NOUN,OTHER
+piepelen	2	VERB
+pietsie	2	NOUN,OTHER
+pijnmedicatie	2	NOUN,OTHER
+pijpmondje	2	NOUN,OTHER
+pinkt	2	VERB
+pislink	2	ADJECTIVE
+piñata	2	NOUN,OTHER
+planbord	2	NOUN,OTHER
+platgegooid	2	VERB
+platgereden	2	VERB
+platgetreden	2	VERB
+pleepapier	2	NOUN,OTHER
+pleuren	2	VERB
+pleziert	2	VERB
+plopper	2	NOUN,OTHER
+pluktuin	2	NOUN,OTHER
+pluspakket	2	NOUN,OTHER
+podiuminfo	2	NOUN,OTHER
+poepdoos	2	NOUN,OTHER
+poepgat	2	NOUN,OTHER
+poephoofd	2	NOUN,OTHER
+poetshulp	2	NOUN,OTHER
+politiebericht	2	NOUN,OTHER
+politieberichten	2	NOUN,OTHER	politiebericht
+polshoogte	2	NOUN,OTHER
+polyfarmacie	2	NOUN,OTHER
+ponykamp	2	NOUN,VERB
+ponyrijden	2	VERB
+pookje	2	NOUN,OTHER
+pornostar	2	NOUN,ADJECTIVE
+portemonnaie	2	NOUN,OTHER
+postbezorgers	2	NOUN,OTHER	postbezorger
+postcoderoos	2	NOUN,ADJECTIVE
+postcrossing	2	NOUN,OTHER
+postercampagne	2	NOUN,OTHER
+potloodventer	2	NOUN,OTHER
+powerknop	2	NOUN,OTHER
+powerslim	2	ADJECTIVE
+powervrouw	2	NOUN,OTHER
+powervrouwen	2	NOUN,OTHER	powervrouw
+prach	2	VERB
+prachtplek	2	NOUN,VERB
+praktijkcase	2	NOUN,OTHER
+praktijkdagen	2	NOUN,VERB
+praktijkexamens	2	NOUN,OTHER	praktijkexamen
+praktijkleren	2	NOUN,VERB,ADJECTIVE
+praktijkroute	2	NOUN,OTHER
+prestatienormen	2	NOUN,OTHER
+pretendeer	2	VERB	pretenderen
+priemende	2	VERB,ADJECTIVE
+prijsvrij	2	NOUN,VERB,ADJECTIVE
+prinsheerlijk	2	ADJECTIVE,OTHER
+printkosten	2	NOUN,VERB
+printmedia	2	NOUN,OTHER
+printscreen	2	VERB
+procesverbaal	2	NOUN,ADJECTIVE
+productinnovaties	2	NOUN,OTHER
+productnieuws	2	NOUN,ADJECTIVE
+productspecialist	2	NOUN,OTHER
+productvideo	2	NOUN,OTHER
+proefmonsters	2	NOUN,OTHER
+proefnummer	2	NOUN,VERB
+proefstuderen	2	VERB
+profieltekst	2	NOUN,OTHER
+programeren	2	NOUN,VERB
+projectbegeleider	2	NOUN,OTHER
+projectkoor	2	NOUN,OTHER
+projectomschrijving	2	NOUN,OTHER
+projectteams	2	NOUN,OTHER
+promofilmpje	2	NOUN,OTHER
+promotiemedewerker	2	NOUN,OTHER
+promotieteam	2	NOUN,OTHER
+pruimenjam	2	NOUN,OTHER
+puberbrein	2	NOUN,OTHER
+publieksbalie	2	NOUN,OTHER
+pushbericht	2	NOUN,OTHER
+pushberichten	2	NOUN,OTHER	pushbericht
+quooker	2	NOUN,OTHER
+raadsvoorstel	2	NOUN,VERB
+raadsvragen	2	NOUN,VERB
+raamstickers	2	NOUN,OTHER
+raamtekening	2	NOUN,OTHER
+racefietsers	2	NOUN,OTHER
+rapportgesprekken	2	NOUN,OTHER
+reageerders	2	NOUN,OTHER
+reaguurders	2	NOUN,OTHER
+realestate	2	NOUN,OTHER
+realiteitsbesef	2	NOUN,VERB
+rechtenvrije	2	VERB,ADJECTIVE
+reclamebelasting	2	NOUN,OTHER
+recruteren	2	VERB
+regenbroek	2	NOUN,OTHER
+regendans	2	NOUN,OTHER
+regenhoes	2	NOUN,OTHER
+regiobijeenkomst	2	NOUN,OTHER
+regiobijeenkomsten	2	NOUN,OTHER
+regioplan	2	NOUN,VERB
+regioteam	2	NOUN,OTHER
+registratieprocedure	2	NOUN,OTHER
+reisaanbod	2	NOUN,OTHER
+reisinfo	2	NOUN,OTHER
+reismaatje	2	NOUN,OTHER
+rekenhulp	2	NOUN,OTHER
+rekenmodule	2	NOUN,OTHER
+rekenvaardigheden	2	NOUN,OTHER
+relatieadvies	2	NOUN,OTHER
+relatienummer	2	NOUN,VERB
+rendementsdenken	2	VERB
+rentederivaten	2	NOUN,OTHER
+reparatieverzoek	2	NOUN,VERB
+restaurantweek	2	NOUN,VERB,ADJECTIVE
+restyle	2	VERB
+retaildetail	2	NOUN,OTHER
+retourformulier	2	NOUN,OTHER
+revalidatiezorg	2	NOUN,VERB
+riedeltje	2	NOUN,OTHER
+rigoreus	2	ADJECTIVE,OTHER
+rijschoolhouder	2	NOUN,OTHER
+rioleringswerken	2	NOUN,VERB
+risicogestuurd	2	VERB
+ritmegevoel	2	NOUN,VERB
+riviercruise	2	NOUN,VERB
+rodenboog	2	NOUN,VERB
+roedelleider	2	NOUN,OTHER
+roekoe	2	VERB
+rollerbank	2	NOUN,OTHER
+rolstoelfiets	2	NOUN,VERB
+rondetafel	2	NOUN,OTHER
+rondgebracht	2	VERB
+rondsturen	2	NOUN,VERB
+roods	2	ADJECTIVE	rood
+roodwitte	2	VERB
+roofvogelshow	2	NOUN,OTHER
+rookbeleid	2	NOUN,OTHER
+rookdetectie	2	NOUN,OTHER
+rotding	2	NOUN,OTHER
+rotklus	2	NOUN,OTHER
+routinewerk	2	NOUN,VERB
+ruimtevolk	2	NOUN,OTHER
+rukje	2	NOUN,OTHER
+röntgenafdeling	2	NOUN,OTHER
+sacherijnig	2	ADJECTIVE
+salesafdeling	2	NOUN,OTHER
+salesteam	2	NOUN,OTHER
+salonfähig	2	ADJECTIVE
+samenzitten	2	VERB
+schadebedrijf	2	NOUN,VERB
+schadelast	2	NOUN,VERB
+schademeldingen	2	NOUN,OTHER
+schaderapport	2	NOUN,OTHER
+schaftenaar	2	ADJECTIVE,PREPOSITION
+schalt	2	VERB	schallen
+schatkistbankieren	2	VERB
+schenkingsvrijstelling	2	NOUN,OTHER
+schildersbedrijven	2	NOUN,VERB
+schilderwerkzaamheden	2	NOUN,OTHER
+schoenencollectie	2	NOUN,OTHER
+schoenenrek	2	NOUN,OTHER
+schoolartikelen	2	NOUN,OTHER
+schoolbeleid	2	NOUN,OTHER
+schoolgebeuren	2	NOUN,VERB
+schoolgegevens	2	NOUN,OTHER
+schoolkantine	2	NOUN,OTHER
+schoolvoetbaltoernooi	2	NOUN,OTHER
+schoonlikken	2	NOUN,VERB
+schoonmaakazijn	2	NOUN,OTHER
+schoonmaakmedewerker	2	NOUN,OTHER
+schoonmaakmedewerkers	2	NOUN,OTHER
+schoonmama	2	NOUN,OTHER
+schrijfonderwijs	2	NOUN,VERB
+schrijftips	2	NOUN,ADJECTIVE
+schroefmachine	2	NOUN,OTHER
+schudder	2	NOUN,OTHER
+schuifpui	2	NOUN,OTHER
+schuldenplafond	2	NOUN,OTHER
+schuldhulpverlener	2	NOUN,OTHER
+schurkt	2	VERB
+schutsloot	2	NOUN,VERB
+schuurplekken	2	NOUN,VERB
+scooterrijder	2	NOUN,OTHER
+sectorwerkstuk	2	NOUN,OTHER
+seffens	2	OTHER
+seizoenkaarten	2	NOUN,VERB
+seizoensafsluiting	2	NOUN,OTHER
+seksadvertenties	2	NOUN,OTHER
+seksbeest	2	NOUN,OTHER
+sekscontact	2	NOUN,OTHER
+seksgebied	2	NOUN,VERB
+seksmachine	2	NOUN,OTHER
+seksspelletjes	2	NOUN,OTHER
+seksverslaafd	2	ADJECTIVE
+seksverslaafde	2	NOUN,OTHER
+seksverslaafden	2	NOUN,OTHER	seksverslaafde
+selectiebureau	2	NOUN,OTHER
+selectiecriterium	2	NOUN,OTHER
+seniorenraad	2	NOUN,VERB
+sensortechnologie	2	NOUN,OTHER
+septemberfeest	2	NOUN,OTHER
+serviceafdeling	2	NOUN,OTHER
+servicegericht	2	NOUN,VERB,ADJECTIVE
+servicekantoor	2	NOUN,OTHER
+servicemedewerker	2	NOUN,OTHER
+serviceteam	2	NOUN,OTHER
+servicetechnicus	2	NOUN,OTHER
+señorita	2	NOUN,OTHER
+sfeerverslag	2	NOUN,OTHER
+shetlanders	2	NOUN,OTHER
+shiften	2	NOUN,OTHER
+shortjes	2	NOUN,OTHER
+shortlease	2	NOUN,VERB
+showballet	2	NOUN,OTHER
+sierkussen	2	NOUN,OTHER
+singletrack	2	NOUN,OTHER
+sitelinks	2	NOUN,ADJECTIVE
+sjoemelde	2	VERB	sjoemelen
+skûtsjes	2	NOUN,OTHER	skûtsje
+slaapcomfort	2	NOUN,OTHER
+slaapmedicatie	2	NOUN,OTHER
+slaaponderzoek	2	NOUN,VERB
+slaappatroon	2	NOUN,OTHER
+slaapvloek	2	NOUN,VERB
+slagvast	2	ADJECTIVE
+slechtgezind	2	ADJECTIVE
+sleutelhouder	2	NOUN,OTHER
+sleutelkaart	2	NOUN,VERB
+slijmerd	2	NOUN,OTHER
+slotbijeenkomst	2	NOUN,OTHER
+slurpende	2	VERB	slurpen
+slushie	2	NOUN,OTHER
+smaaktest	2	NOUN,VERB
+smachtende	2	VERB,ADJECTIVE	smachten
+smartalarm	2	NOUN,OTHER
+smarthome	2	NOUN,OTHER
+smartphonegebruik	2	NOUN,VERB
+smartphonegebruikers	2	NOUN,OTHER
+snelheidscontrole	2	NOUN,OTHER
+snellezen	2	NOUN,VERB
+sneren	2	NOUN,OTHER	sneer
+snoepreisje	2	NOUN,OTHER
+snoerloze	2	ADJECTIVE
+snufferd	2	NOUN,OTHER
+snurkende	2	VERB,ADJECTIVE	snurken
+somberen	2	VERB
+sommetje	2	NOUN,OTHER
+soundmaster	2	NOUN,OTHER
+spaarcentjes	2	NOUN,OTHER
+spaarprogramma	2	NOUN,OTHER
+spaghettisaus	2	NOUN,VERB
+spandiensten	2	NOUN,OTHER
+spartelende	2	VERB	spartelen
+spast	2	NOUN,OTHER
+speeddating	2	NOUN,OTHER
+speelgoedbeurs	2	NOUN,ADJECTIVE
+speelkleed	2	NOUN,VERB
+spelerspassen	2	VERB
+spelletjesavond	2	NOUN,OTHER
+spelletjesmiddag	2	NOUN,OTHER
+speltherapie	2	NOUN,OTHER
+spermaslet	2	NOUN,OTHER
+spiksplinter	2	ADJECTIVE
+spoedreparatie	2	NOUN,OTHER
+sponseren	2	NOUN,VERB
+sportfan	2	NOUN,OTHER
+sportfotografie	2	NOUN,OTHER
+sportfysiotherapie	2	NOUN,OTHER
+sporthorloges	2	NOUN,OTHER
+sporthotel	2	NOUN,OTHER
+sportkaart	2	NOUN,VERB
+sportklimaat	2	NOUN,OTHER
+sportline	2	NOUN,OTHER
+sportlink	2	NOUN,VERB,ADJECTIVE
+sportmaatje	2	NOUN,OTHER
+sportmarkt	2	NOUN,OTHER
+sportplezier	2	NOUN,OTHER
+sportsokken	2	NOUN,OTHER
+sportspullen	2	NOUN,OTHER
+sportvasten	2	NOUN,VERB
+spraakcomputer	2	NOUN,VERB
+spuiboulevard	2	NOUN,OTHER
+spuiforum	2	NOUN,OTHER
+stadslogistiek	2	NOUN,ADJECTIVE
+stagedag	2	NOUN,OTHER
+stagelopen	2	NOUN,VERB
+stageopdracht	2	NOUN,OTHER
+stagevergoeding	2	NOUN,OTHER
+stageverslag	2	NOUN,OTHER
+stalinrichting	2	NOUN,OTHER
+stalkte	2	VERB	stalken
+standnummer	2	NOUN,VERB
+standvast	2	ADJECTIVE
+stapelaar	2	NOUN,OTHER
+stapelaars	2	NOUN,OTHER
+startersaftrek	2	NOUN,VERB
+startersleningen	2	NOUN,OTHER
+starterswoning	2	NOUN,OTHER
+startprocedure	2	NOUN,OTHER
+startzondag	2	NOUN,OTHER
+statusupdates	2	NOUN,OTHER	statusupdate
+steigerbouw	2	NOUN,VERB
+steigerbouwer	2	NOUN,OTHER
+steigerhouten	2	NOUN,ADJECTIVE
+stelende	2	VERB	stelen
+stellingkasten	2	NOUN,VERB
+stempunt	2	NOUN,VERB
+stepstone	2	VERB
+sterrenkijken	2	VERB
+sterrenlaan	2	NOUN,OTHER
+stiekemerd	2	NOUN,OTHER
+stierlijk	2	OTHER
+stijfjes	2	OTHER
+stijladvies	2	NOUN,OTHER
+stofzuigerzakken	2	NOUN,VERB
+stomweg	2	OTHER
+stormparaplu	2	NOUN,OTHER
+straathoer	2	NOUN,VERB
+straatprijs	2	NOUN,OTHER
+strafstudie	2	NOUN,OTHER
+stralender	2	ADJECTIVE
+strandfestival	2	NOUN,OTHER
+strandtas	2	NOUN,OTHER
+strax	2	ADJECTIVE,OTHER
+streekblad	2	NOUN,OTHER
+streekmarkt	2	NOUN,OTHER
+stressbestendigheid	2	NOUN,OTHER
+stressgerelateerde	2	ADJECTIVE
+stresskip	2	NOUN,OTHER
+stressreductie	2	NOUN,OTHER
+strompel	2	VERB	strompelen
+strompelend	2	VERB	strompelen
+stroomnetwerk	2	NOUN,OTHER
+stroompanne	2	NOUN,OTHER
+studentenjob	2	NOUN,OTHER
+studentenkorting	2	NOUN,OTHER
+studentenwerk	2	NOUN,VERB
+studiegeld	2	NOUN,OTHER
+studiekeuzecheck	2	NOUN,OTHER
+studiemiddag	2	NOUN,OTHER
+stuurinformatie	2	NOUN,OTHER
+subsidieverlening	2	NOUN,OTHER
+sufferd	2	NOUN,OTHER
+sufferdje	2	NOUN,OTHER
+sufferds	2	NOUN,OTHER	sufferd
+suikervervanger	2	NOUN,OTHER
+suikerzakjes	2	NOUN,OTHER
+superbelangrijk	2	ADJECTIVE
+superdeal	2	NOUN,VERB,OTHER
+superdruk	2	ADJECTIVE
+supergezellige	2	ADJECTIVE
+supergoeie	2	ADJECTIVE
+supergraag	2	OTHER
+superhandige	2	ADJECTIVE
+superknap	2	NOUN,VERB,ADJECTIVE
+superkwaliteit	2	NOUN,OTHER
+superlang	2	ADJECTIVE
+superlieve	2	ADJECTIVE	superlief
+superservice	2	NOUN,OTHER
+supersexy	2	ADJECTIVE
+supersimpel	2	ADJECTIVE
+superslecht	2	ADJECTIVE
+superspannend	2	ADJECTIVE
+superspannende	2	ADJECTIVE	superspannend
+superstrak	2	ADJECTIVE
+superteam	2	NOUN,OTHER
+supertoffe	2	ADJECTIVE	supertof
+supervet	2	ADJECTIVE
+supervette	2	ADJECTIVE	supervet
+supportteam	2	NOUN,OTHER
+surveillerende	2	VERB
+sussende	2	VERB,ADJECTIVE	sussen
+systeeminstellingen	2	NOUN,OTHER
+systeemwereld	2	NOUN,OTHER
+taalcafé	2	NOUN,OTHER
+taalhuis	2	NOUN,VERB
+tabee	2	OTHER
+tabletmarkt	2	NOUN,OTHER
+talentmanagement	2	NOUN,OTHER
+tandartsbezoek	2	NOUN,OTHER
+tandartsverzekering	2	NOUN,OTHER
+tandtechniek	2	NOUN,OTHER
+taseren	2	VERB
+taxiservice	2	NOUN,OTHER
+teamcoördinator	2	NOUN,OTHER
+teamfoto	2	NOUN,OTHER
+teamgevoel	2	NOUN,VERB
+teamkleding	2	NOUN,OTHER
+teamtraining	2	NOUN,OTHER
+techgirl	2	NOUN,OTHER
+techniektraining	2	NOUN,OTHER
+tekkel	2	NOUN,OTHER
+telecompaper	2	NOUN,OTHER
+telefoonservice	2	NOUN,OTHER
+telesport	2	NOUN,VERB
+tellerstand	2	NOUN,VERB
+tenniselleboog	2	NOUN,OTHER
+tentamenweek	2	NOUN,OTHER
+tepelklemmen	2	NOUN,OTHER
+tergende	2	VERB,ADJECTIVE	tergen
+terugboeken	2	VERB
+teruggroeien	2	VERB
+teruglees	2	VERB
+terugpakt	2	VERB
+testgroep	2	NOUN,OTHER
+testmateriaal	2	NOUN,OTHER
+tevredenheidsgarantie	2	NOUN,OTHER
+theelichthouder	2	NOUN,OTHER
+themafeest	2	NOUN,OTHER
+themakleding	2	NOUN,OTHER
+themamiddag	2	NOUN,OTHER
+theorieboek	2	NOUN,VERB
+thrillerdebuut	2	NOUN,OTHER
+thuisbevalling	2	NOUN,OTHER
+thuiskapper	2	NOUN,OTHER
+thuisstudies	2	NOUN,OTHER
+thuisvoelt	2	VERB
+thuiswerkende	2	VERB
+thuiszitters	2	NOUN,OTHER
+thuiszorginstellingen	2	NOUN,OTHER
+thuiszorgmedewerkers	2	NOUN,OTHER
+tijdcode	2	NOUN,OTHER
+tijdsindicatie	2	NOUN,OTHER
+tijdsregistratie	2	NOUN,OTHER
+tijdsschema	2	NOUN,OTHER
+timmerdorp	2	NOUN,OTHER
+tjongejonge	2	OTHER
+toegeleefd	2	VERB
+toekeert	2	VERB
+toekomstvast	2	ADJECTIVE
+toekomstvaste	2	ADJECTIVE
+toercaravan	2	NOUN,OTHER
+toertje	2	NOUN,OTHER
+toestemmingsformulier	2	NOUN,OTHER
+toeterende	2	VERB,ADJECTIVE	toeteren
+toetsresultaten	2	NOUN,OTHER
+tongstrelende	2	ADJECTIVE
+tonijnsalade	2	NOUN,OTHER
+totaalbeleving	2	NOUN,OTHER
+totaalonderhoud	2	NOUN,OTHER
+totnutoe	2	OTHER
+trackingcode	2	NOUN,OTHER
+trackrecord	2	NOUN,OTHER
+trainingsavond	2	NOUN,OTHER
+trainingsdoelen	2	NOUN,VERB
+trainingsjack	2	NOUN,OTHER
+trainingsopbouw	2	NOUN,VERB
+trainingstraject	2	NOUN,OTHER
+trainingsweekend	2	NOUN,OTHER
+trajectbegeleiders	2	NOUN,OTHER
+transportplanner	2	NOUN,OTHER
+traumabehandeling	2	NOUN,OTHER
+treinkaart	2	NOUN,OTHER
+treintijden	2	NOUN,OTHER
+trekkingsrecht	2	NOUN,VERB,ADJECTIVE
+trendline	2	NOUN,OTHER
+trendrapport	2	NOUN,OTHER
+triggerde	2	VERB	triggeren
+tript	2	VERB
+trouwalbum	2	NOUN,OTHER
+trouwbeurs	2	NOUN,ADJECTIVE
+trouwschoenen	2	NOUN,OTHER
+trustsector	2	NOUN,OTHER
+truukjes	2	NOUN,OTHER	truukje
+tuimelt	2	VERB	tuimelen
+tuinideeën	2	NOUN,OTHER
+tuinkussens	2	NOUN,OTHER
+tuinseizoen	2	NOUN,OTHER
+tuintips	2	NOUN,ADJECTIVE
+tuinverbouwing	2	NOUN,OTHER
+tuinverlichting	2	NOUN,OTHER
+tuinvijver	2	NOUN,OTHER
+tukken	2	NOUN,VERB,OTHER
+tukkie	2	NOUN,OTHER
+tuktuks	2	NOUN,OTHER	tuktuk
+tweaken	2	VERB
+tweederangsburger	2	NOUN,OTHER
+tweekapper	2	NOUN,OTHER
+twerkende	2	VERB
+twinkelende	2	VERB	twinkelen
+twitterende	2	VERB	twitteren
+uitbuitende	2	VERB	uitbuiten
+uitgaansavond	2	NOUN,OTHER
+uitgegeten	2	VERB
+uitgekauwde	2	VERB
+uitgekookte	2	VERB,ADJECTIVE	uitkoken
+uitgemest	2	VERB
+uitgeraasd	2	VERB
+uitgeschopt	2	VERB
+uitgezakte	2	VERB	uitzakken
+uitnodigingsbrief	2	NOUN,VERB
+uitpuffen	2	VERB
+uitschreeuwt	2	VERB
+uitsluitingsclausule	2	NOUN,OTHER
+uitstort	2	VERB
+uitstuurt	2	VERB
+uitvaartbranche	2	NOUN,OTHER
+uitvaartverzekeringen	2	NOUN,OTHER
+uitzendinggemist	2	VERB
+urbex	2	VERB
+vaatwas	2	NOUN,OTHER
+vacaturekrant	2	NOUN,OTHER
+vacaturetekst	2	NOUN,OTHER
+vakantiekiekjes	2	NOUN,OTHER
+vakantieopvang	2	NOUN,OTHER
+vakantieveilingen	2	NOUN,OTHER
+vakantieverhuur	2	NOUN,VERB
+vakantieverlof	2	NOUN,OTHER
+valentijnscadeau	2	NOUN,OTHER
+valentijnskaart	2	NOUN,VERB
+valiezen	2	NOUN,OTHER	valies
+valleivogels	2	NOUN,OTHER
+vandebron	2	NOUN,OTHER
+vanderlande	2	VERB
+vandeweek	2	NOUN,VERB,ADJECTIVE
+vanvoor	2	OTHER
+varkensboer	2	NOUN,VERB
+varkenssector	2	NOUN,OTHER
+vastendieet	2	NOUN,VERB
+vastgehad	2	VERB
+vastgoedeigenaren	2	NOUN,OTHER
+vasthaken	2	NOUN,VERB
+veelte	2	NOUN,OTHER
+veiligheidsbeleving	2	NOUN,OTHER
+veiligheidscode	2	NOUN,OTHER
+veiligheidstips	2	NOUN,ADJECTIVE
+veiligheidswaarschuwing	2	NOUN,OTHER
+veldspuit	2	NOUN,VERB
+verandermanager	2	NOUN,OTHER
+verdeelmodel	2	NOUN,OTHER
+verdelgd	2	VERB	verdelgen
+verdiepingsvloeren	2	NOUN,VERB
+vergooit	2	VERB	vergooien
+verhuisdekens	2	NOUN,OTHER
+verhuisplannen	2	NOUN,VERB
+verjaardagsdiner	2	NOUN,OTHER
+verkeersinfo	2	NOUN,OTHER
+verkiezingsrace	2	NOUN,VERB
+verkleedfeest	2	NOUN,OTHER
+verkleedkleren	2	NOUN,OTHER
+verkoopervaring	2	NOUN,OTHER
+verkoopfacturen	2	NOUN,OTHER
+verkoopfactuur	2	NOUN,OTHER
+verkoopinformatie	2	NOUN,OTHER
+verkooppraatjes	2	NOUN,OTHER
+verkooptraining	2	NOUN,OTHER
+verkrachtende	2	VERB	verkrachten
+verkwikkende	2	VERB,ADJECTIVE	verkwikken
+verlangende	2	VERB,ADJECTIVE	verlangen
+verledentijd	2	NOUN,OTHER
+verlieft	2	VERB
+verman	2	VERB
+vermoeider	2	ADJECTIVE	vermoeien
+vermoeiender	2	ADJECTIVE
+vermogensfondsen	2	NOUN,OTHER
+vermogensplanning	2	NOUN,OTHER
+veroordelende	2	VERB	veroordelen
+verpakkingsbedrijf	2	NOUN,VERB
+verplaatsingsgedrag	2	NOUN,OTHER
+verrassends	2	VERB,ADJECTIVE	verrassen
+verrassingspakket	2	NOUN,OTHER
+versiertrucs	2	NOUN,OTHER
+verslaaft	2	VERB
+verslindende	2	VERB	verslinden
+verwendag	2	NOUN,OTHER
+verzekeringsbranche	2	NOUN,OTHER
+verzekeringspapieren	2	NOUN,VERB,ADJECTIVE
+verzenddoos	2	NOUN,OTHER
+vetgemeste	2	VERB	vetmesten
+vetrollen	2	NOUN,OTHER
+videodienst	2	NOUN,OTHER
+videomarketing	2	NOUN,OTHER
+viersterren	2	NOUN,OTHER
+viezig	2	ADJECTIVE
+vijfjarigen	2	NOUN,OTHER
+vijfjes	2	NOUN,OTHER	vijfje
+vijftigplus	2	NOUN,OTHER
+vingerde	2	VERB
+vitaminerijke	2	ADJECTIVE
+vleesvoeding	2	NOUN,OTHER
+vliegafstand	2	NOUN,OTHER
+vliegengordijn	2	NOUN,OTHER
+vliegkunsten	2	NOUN,OTHER
+vliegtuigstand	2	NOUN,VERB
+vloerlamp	2	NOUN,OTHER
+vloerlampen	2	NOUN,OTHER
+voedingsplan	2	NOUN,VERB
+voedselgevecht	2	NOUN,OTHER
+voedselproducenten	2	NOUN,OTHER
+voertuigbeheersing	2	NOUN,OTHER
+voertuiggegevens	2	NOUN,OTHER
+voetbalbroekje	2	NOUN,OTHER
+voetbalhumor	2	NOUN,OTHER
+voetbalkamp	2	NOUN,VERB
+voetbalmoeder	2	NOUN,OTHER
+voetbalplezier	2	NOUN,OTHER
+voetbalreis	2	NOUN,VERB
+voetbalshop	2	NOUN,OTHER
+voetbalsokken	2	NOUN,OTHER
+voetbaltas	2	NOUN,OTHER
+voetbalvrouw	2	NOUN,OTHER
+voetbalzone	2	NOUN,OTHER
+voetreflex	2	NOUN,OTHER
+vogelopvang	2	NOUN,VERB
+vogelzaad	2	NOUN,OTHER
+voicemailbericht	2	NOUN,OTHER
+voldoendes	2	NOUN,OTHER
+volgevreten	2	VERB
+volgooien	2	VERB
+volproppen	2	VERB
+voorbeeldgedrag	2	NOUN,OTHER
+voorbereidingstraject	2	NOUN,OTHER
+voorbeurs	2	ADJECTIVE
+voordeelverpakking	2	NOUN,OTHER
+voordekunst	2	NOUN,OTHER
+voorgesprek	2	NOUN,OTHER
+voorinschrijvingen	2	NOUN,OTHER	voorinschrijving
+voorjaarscollectie	2	NOUN,OTHER
+voorjaarsconcert	2	NOUN,OTHER
+voorjaarsvergadering	2	NOUN,OTHER
+voorkeursbeleid	2	NOUN,OTHER
+vooroverleg	2	NOUN,OTHER
+voorstelronde	2	NOUN,VERB,ADJECTIVE
+voorstrijk	2	NOUN,ADJECTIVE
+voortgangsrapport	2	NOUN,OTHER
+voorvrouw	2	NOUN,OTHER
+voorwedstrijd	2	NOUN,OTHER
+voorzaaien	2	VERB
+vraaguitval	2	NOUN,VERB
+vreemdelingendetentie	2	NOUN,OTHER
+vreetbuien	2	NOUN,OTHER
+vreetzak	2	NOUN,OTHER
+vriendinnengroep	2	NOUN,OTHER
+vriendschapsverzoek	2	NOUN,VERB
+vrijheidsdressuur	2	NOUN,OTHER
+vrijkom	2	VERB
+vrijwilligersactie	2	NOUN,OTHER
+vrijwilligersavond	2	NOUN,OTHER
+vrijwilligersfunctie	2	NOUN,OTHER
+vrijwilligersprijs	2	NOUN,OTHER
+vroegah	2	ADJECTIVE,OTHER
+vroegboekkortingen	2	NOUN,OTHER	vroegboekkorting
+vroem	2	VERB
+vrouwenfilms	2	NOUN,OTHER
+vrouwennetwerk	2	NOUN,VERB
+vrouwzijn	2	NOUN,VERB
+vullende	2	VERB	vullen
+vuurschaal	2	NOUN,VERB
+waalenburg	2	NOUN,OTHER
+waarneer	2	NOUN,OTHER
+wagenparkbeheer	2	NOUN,VERB
+wagensveld	2	NOUN,OTHER
+wallah	2	OTHER
+wandelarrangement	2	NOUN,OTHER
+wandelcoaching	2	NOUN,OTHER
+wandelgroep	2	NOUN,OTHER
+wandelweer	2	NOUN,OTHER
+wandhouder	2	NOUN,OTHER
+wasjes	2	NOUN,OTHER	wasje
+waterballonnen	2	NOUN,OTHER
+waterketen	2	NOUN,VERB
+waterlekkage	2	NOUN,OTHER
+waterpretpark	2	NOUN,OTHER
+waterprojecten	2	NOUN,OTHER
+waxinelichtjes	2	NOUN,OTHER	waxinelichtje
+webcambabe	2	NOUN,OTHER
+webcambabes	2	NOUN,OTHER
+webcamdames	2	NOUN,OTHER
+webcammodel	2	NOUN,OTHER
+webcamsite	2	NOUN,OTHER
+websiteverkeer	2	NOUN,VERB
+webwinkeliers	2	ADJECTIVE
+webwinkelkeur	2	NOUN,VERB
+wedstrijdkleding	2	NOUN,OTHER
+wedstrijdsecretaris	2	NOUN,OTHER
+wedstrijdshirt	2	NOUN,OTHER
+wedstrijdshirts	2	NOUN,OTHER
+wedstrijdteams	2	NOUN,OTHER
+wedstrijdvormen	2	NOUN,VERB
+weekbrief	2	NOUN,VERB
+weekendschool	2	NOUN,VERB
+weekendwerk	2	NOUN,VERB
+weekprijs	2	NOUN,OTHER
+weekprogramma	2	NOUN,OTHER
+weeromstandigheden	2	NOUN,OTHER
+wegdrinken	2	VERB
+weggebrand	2	VERB
+wegklikken	2	VERB
+wegmisbruikers	2	NOUN,OTHER
+wegtoveren	2	VERB
+wegvallende	2	VERB	wegvallen
+welaan	2	OTHER
+welingelichte	2	ADJECTIVE
+welzijnsinstelling	2	NOUN,OTHER
+wenkbrouwen	2	VERB
+werkbreedte	2	NOUN,OTHER
+werkcoach	2	NOUN,VERB
+werkplekleren	2	NOUN,VERB,ADJECTIVE
+werksessie	2	NOUN,OTHER
+werkspot	2	NOUN,VERB
+werktraject	2	NOUN,OTHER
+werkverantwoordelijke	2	NOUN,ADJECTIVE
+werkwoordspelling	2	NOUN,OTHER
+westfriezen	2	NOUN,OTHER
+whatsappje	2	NOUN,OTHER
+wiebelende	2	VERB,ADJECTIVE	wiebelen
+wiebelt	2	VERB	wiebelen
+wiegedood	2	NOUN,OTHER
+wietolie	2	NOUN,VERB
+wifispots	2	NOUN,OTHER
+wijkfeest	2	NOUN,OTHER
+wijkhuis	2	NOUN,VERB
+wijkzorg	2	NOUN,VERB
+wijnarrangement	2	NOUN,OTHER
+wijnclub	2	NOUN,OTHER
+wijnfeesten	2	NOUN,VERB
+wijnfestival	2	NOUN,OTHER
+wijnkennis	2	NOUN,OTHER
+wijnliefhebbers	2	NOUN,OTHER
+wildvreemden	2	NOUN,OTHER	wildvreemde
+winegums	2	NOUN,OTHER
+winkelplezier	2	NOUN,OTHER
+winkeltijden	2	NOUN,OTHER
+winterdip	2	NOUN,OTHER
+winterfeest	2	NOUN,OTHER
+winterschoenen	2	NOUN,OTHER
+wintersportbestemming	2	NOUN,OTHER
+wintertraining	2	NOUN,OTHER
+wisselbokaal	2	NOUN,OTHER
+wissellijst	2	NOUN,VERB
+wisselstoring	2	NOUN,OTHER
+witharige	2	ADJECTIVE
+witste	2	ADJECTIVE	wit
+wolfskin	2	NOUN,OTHER
+woningoverval	2	NOUN,OTHER
+woningverkopen	2	NOUN,VERB
+woonbedrijf	2	NOUN,VERB
+woonbegeleider	2	NOUN,OTHER
+woonconcept	2	NOUN,OTHER
+woondroom	2	NOUN,VERB
+woonfraude	2	NOUN,OTHER
+woongoed	2	NOUN,ADJECTIVE
+wooninspiratie	2	NOUN,OTHER
+woonmarkt	2	NOUN,OTHER
+woonoverlast	2	NOUN,OTHER
+woonpunt	2	NOUN,VERB
+woontrends	2	NOUN,OTHER
+woonwens	2	NOUN,VERB
+woordwaarde	2	NOUN,VERB
+zaaiende	2	VERB	zaaien
+zaakgericht	2	NOUN,VERB,ADJECTIVE
+zaantheater	2	NOUN,OTHER
+zalvende	2	VERB,ADJECTIVE	zalven
+zeeijs	2	NOUN,OTHER
+zeeklassen	2	NOUN,OTHER
+zeilcentrum	2	NOUN,OTHER
+zelfcompassie	2	NOUN,OTHER
+zelfzaak	2	NOUN,OTHER
+zenderlijst	2	NOUN,VERB
+zesje	2	NOUN,OTHER
+zeurkous	2	NOUN,OTHER
+zevenen	2	NOUN,OTHER
+ziekgemeld	2	VERB
+ziekmelden	2	VERB
+zielepiet	2	NOUN,OTHER
+zielepoot	2	NOUN,VERB
+zilverklei	2	NOUN,OTHER
+zoekgeschiedenis	2	NOUN,OTHER
+zoekkaart	2	NOUN,VERB
+zoekmachinemarketing	2	NOUN,OTHER
+zogauw	2	OTHER
+zomeractiviteiten	2	NOUN,OTHER
+zomerakkoord	2	NOUN,ADJECTIVE
+zomerbloemen	2	NOUN,OTHER
+zomerfruit	2	NOUN,VERB
+zomergevoel	2	NOUN,VERB
+zomermarkt	2	NOUN,OTHER
+zondermeer	2	NOUN,VERB
+zonneenergie	2	NOUN,OTHER
+zorgbelang	2	NOUN,VERB
+zorgboog	2	NOUN,VERB
+zorgfonds	2	NOUN,OTHER
+zorggebruik	2	NOUN,VERB
+zorghulp	2	NOUN,OTHER
+zorgkaart	2	NOUN,VERB
+zorgkwaliteit	2	NOUN,OTHER
+zorglandschap	2	NOUN,OTHER
+zorgondernemers	2	NOUN,OTHER
+zorgproces	2	NOUN,OTHER
+zorgtechnologie	2	NOUN,OTHER
+zuidzorg	2	NOUN,VERB
+zuiveringsslib	2	NOUN,VERB
+zuurverdiende	2	ADJECTIVE
+zuurvlees	2	NOUN,VERB
+zwakbegaafden	2	NOUN,OTHER
+zwartkleur	2	NOUN,VERB
+zweetsokken	2	NOUN,OTHER
+zwerende	2	VERB	zweren
+zwerfjongeren	2	NOUN,OTHER
+zwijnenburg	2	NOUN,OTHER
 sabelsprinkhanen	1	NOUN,OTHER	sabelsprinkhaan
 toernooischema	1	OTHER
 veldsprinkhanen	1	NOUN,OTHER	veldsprinkhaan
@@ -201351,7 +203784,7 @@ angelov	1	OTHER
 binswanger	1	OTHER
 ploegh	1	OTHER
 langhorne	1	OTHER
-jokke	1	OTHER
+jokke	1	OTHER	jokken
 jernej	1	OTHER
 muziekredacteur	1	OTHER
 benedictinessenklooster	1	OTHER
@@ -271646,7 +274079,7 @@ thonis	1	OTHER
 opstapplaats	1	NOUN,OTHER
 pangermanisme	1	OTHER
 dnsap	1	OTHER
-gehaaide	1	OTHER
+gehaaide	1	OTHER	gehaaid
 werkloosheidsgraad	1	NOUN,OTHER
 werkloosheidsverzekering	1	NOUN,OTHER
 niet-actieve	1	OTHER
@@ -327695,7 +330128,7 @@ devana	1	OTHER
 geurklier	1	OTHER
 jurtina	1	OTHER
 weggeschraapt	1	OTHER
-goedgevulde	1	OTHER
+goedgevulde	1	OTHER	goedgevuld
 devol	1	OTHER
 vlach	1	OTHER
 gecompromitteerde	1	OTHER	compromitteren
@@ -356740,7 +359173,7 @@ bobsleigh	1	OTHER
 didone	1	OTHER
 ghislanzoni	1	OTHER
 steekwoorden	1	OTHER
-piest	1	OTHER
+piest	1	OTHER	piesen
 communicans	1	OTHER
 poorts	1	OTHER
 ixil	1	OTHER
@@ -389897,7 +392330,7 @@ sfingosine	1	OTHER
 elbinger	1	OTHER
 smaragdduif	1	NOUN,OTHER
 philatelic	1	OTHER
-biets	1	OTHER
+biets	1	OTHER	bietsen
 dolga	1	OTHER
 subsecties	1	OTHER
 waterteunisbloem	1	NOUN,OTHER

@@ -500,6 +500,7 @@ paldies	7014	OTHER
 kārtas	6987	NOUN,OTHER	kārta
 zvaigžņu	6973	NOUN,OTHER	zvaigzne
 pašlaik	6963	OTHER
+radio	6959	NOUN,OTHER
 maskavas	6951	OTHER
 čempionāts	6918	OTHER
 visām	6914	OTHER
@@ -1373,6 +1374,7 @@ piemiņas	2979	OTHER
 vienīgā	2978	ADJECTIVE	vienīgs
 piedalīties	2974	OTHER
 situācija	2974	NOUN,OTHER
+labdien	2969	NOUN,OTHER
 pēkšņi	2965	ADJECTIVE	pēkšņs
 vairākiem	2957	OTHER	vairāki
 sevis	2956	OTHER
@@ -2087,6 +2089,7 @@ izmantotas	2015	VERB	izmantot
 iekārtas	2013	NOUN,OTHER	iekārta
 dobeles	2010	OTHER
 daudzumu	2007	NOUN,OTHER	daudzums
+iesaku	2007	NOUN,OTHER
 formu	2006	OTHER
 zini	2004	OTHER	zināt
 pozīcijā	2003	NOUN,OTHER	pozīcija
@@ -2666,6 +2669,7 @@ profils	1594	OTHER
 brāļi	1594	NOUN,OTHER	brālis
 nodeva	1594	VERB	nodot
 spārnu	1594	NOUN,OTHER	spārns
+vecīt	1594	NOUN,OTHER
 brīvu	1592	ADJECTIVE	brīvs
 universitāti	1591	NOUN,OTHER	universitāte
 vīna	1591	NOUN,OTHER	vīns
@@ -3353,6 +3357,7 @@ angliski	1269	OTHER
 emocijas	1269	NOUN,OTHER	emocija
 aleksandra	1266	PROPER_NOUN
 slēgta	1266	OTHER	slēgt
+euro	1266	NOUN,OTHER
 labākie	1265	ADJECTIVE	labs
 ordeni	1264	OTHER
 parakstīja	1264	VERB	parakstīt
@@ -3759,6 +3764,7 @@ savos	1129	OTHER
 dzelzceļš	1129	NOUN,OTHER
 pilnīga	1129	ADJECTIVE	pilnīgs
 ideāli	1129	NOUN,ADJECTIVE	ideāls
+knapi	1129	NOUN,OTHER
 piemēri	1128	NOUN,OTHER	piemērs
 jūlijam	1128	NOUN,OTHER	jūlijs
 valdīja	1127	VERB	valdīt
@@ -3986,6 +3992,8 @@ virsnieks	1053	NOUN,OTHER
 reakcijas	1053	OTHER
 cikla	1053	OTHER
 abrenes	1053	OTHER
+riebjas	1053	NOUN,OTHER
+smird	1053	NOUN,OTHER
 jūnijam	1052	NOUN,OTHER	jūnijs
 tikusi	1052	OTHER	tikt
 pašreizējā	1052	OTHER
@@ -4506,6 +4514,8 @@ mārupes	939	OTHER
 panāca	939	OTHER	panākt
 kurss	939	NOUN,OTHER
 ieiet	939	VERB
+metro	939	NOUN,OTHER
+nodomāju	939	NOUN,OTHER
 izmaiņām	938	OTHER
 veidoti	938	OTHER	veidot
 tikās	938	OTHER	tiks
@@ -4708,6 +4718,7 @@ iesniegt	896	OTHER
 zvani	896	NOUN,OTHER	zvans
 ieraudzīt	896	OTHER
 beigsies	896	OTHER	beigties
+tavuprāt	896	OTHER
 jautājumā	895	NOUN,OTHER	jautājums
 ļaut	895	VERB
 kategorijas	894	OTHER
@@ -4811,6 +4822,7 @@ nekādā	877	OTHER
 sveiki	877	ADJECTIVE	sveiks
 nodokļa	876	NOUN,OTHER	nodoklis
 īsta	876	ADJECTIVE	īsts
+paveicās	876	NOUN,OTHER
 karalistē	875	NOUN,OTHER	karaliste
 ziņojumu	875	NOUN,OTHER	ziņojums
 oficiālo	875	OTHER	oficiāls
@@ -5036,6 +5048,10 @@ dosies	838	VERB	doties
 eirovīzijas	837	OTHER
 rakstos	837	NOUN,OTHER	raksts
 pagātni	837	NOUN,OTHER	pagātne
+hallo	837	OTHER
+info	837	NOUN,OTHER
+nudien	837	OTHER
+pasteidzies	837	NOUN,OTHER
 sadalītas	836	OTHER	sadalīt
 saimes	836	NOUN,OTHER	saime
 studenti	836	NOUN,OTHER	students
@@ -5127,6 +5143,7 @@ ieteicams	819	VERB,ADJECTIVE
 tīru	819	VERB,ADJECTIVE	tīrīt
 uzrakstīt	818	OTHER
 vel	818	VERB	velt
+piestāv	818	NOUN,OTHER
 frontes	817	OTHER
 pārvaldi	817	NOUN,OTHER	pārvalde
 pāreja	817	NOUN,OTHER
@@ -5247,6 +5264,7 @@ fabrika	800	NOUN,OTHER
 autoriem	800	NOUN,OTHER	autors
 ietekmēt	800	OTHER
 stāvs	800	OTHER
+visādas	799	NOUN,OTHER
 sibīrijas	798	OTHER
 parki	798	NOUN,OTHER	parks
 grādus	798	OTHER
@@ -5365,6 +5383,7 @@ kandidātiem	781	OTHER
 burts	781	NOUN,VERB
 kanāli	781	NOUN,OTHER	kanāls
 skriet	781	VERB
+cikos	781	NOUN,OTHER
 ietekmēja	779	OTHER	ietekmēt
 pludmales	779	NOUN,OTHER	pludmale
 tautības	779	NOUN,OTHER	tautība
@@ -5743,6 +5762,8 @@ uzstādīti	729	OTHER	uzstādīt
 pasargāt	729	OTHER
 vannas	729	NOUN,OTHER	vanna
 neticami	729	VERB	ticēt
+gribējās	729	NOUN,OTHER
+negribas	729	NOUN,OTHER
 sākusi	728	VERB	sākt
 kazino	728	OTHER
 atmosfēra	728	NOUN,OTHER
@@ -6275,6 +6296,7 @@ poļi	666	NOUN,OTHER	polis
 kļuvu	666	VERB	kļūt
 uzvarējusi	665	OTHER	uzvarēt
 ziemassvētki	665	PROPER_NOUN
+čaļi	665	NOUN,OTHER
 jāveic	664	VERB	veikt
 parakstīts	664	VERB	parakstīt
 palielina	664	OTHER	palielināt
@@ -6441,6 +6463,7 @@ atgūt	649	OTHER
 spalvas	649	NOUN,OTHER	spalva
 filiāle	649	OTHER
 vēro	649	VERB	vērot
+dikti	649	NOUN,OTHER
 iedalīt	648	OTHER
 savienībai	648	NOUN,OTHER	savienība
 vairākums	648	NOUN,OTHER
@@ -6576,6 +6599,8 @@ ohaio	635	PROPER_NOUN
 puķu	635	NOUN,OTHER	puķe
 atļauja	635	OTHER
 papīru	635	NOUN,OTHER	papīrs
+audio	635	NOUN,OTHER
+baisi	635	NOUN,OTHER
 tipu	634	NOUN,OTHER	tips
 noslēdzot	634	OTHER	noslēgt
 prāgā	634	OTHER
@@ -7015,6 +7040,7 @@ ciematā	592	NOUN,OTHER	ciemats
 beigusi	592	OTHER	beigt
 vajadzēs	592	VERB	vajadzēt
 gudri	592	ADJECTIVE	gudrs
+manējais	592	NOUN,OTHER
 klašu	591	NOUN,OTHER	klase
 elektrības	591	NOUN,OTHER	elektrība
 filozofiju	591	NOUN,OTHER	filozofija
@@ -7170,6 +7196,8 @@ pašus	580	OTHER
 vajadzīgas	580	ADJECTIVE	vajadzīgs
 soma	580	NOUN,OTHER
 valdīšanas	579	OTHER
+darbiņš	579	OTHER
+čali	579	NOUN,OTHER
 mazākais	578	ADJECTIVE	mazs
 resursiem	578	OTHER
 ierīcēm	578	NOUN,OTHER	ierīce
@@ -7333,6 +7361,8 @@ zibens	566	NOUN,OTHER
 apdrošināšana	566	NOUN,OTHER
 riepas	566	OTHER
 receptes	566	NOUN,OTHER	recepte
+labunakti	566	NOUN,OTHER
+vakarnakt	566	OTHER
 nometņu	565	NOUN,OTHER	nometne
 pāru	565	NOUN,OTHER	pāris
 efekts	565	NOUN,OTHER
@@ -7624,6 +7654,8 @@ llu	540	OTHER
 visapkārt	540	OTHER
 staigā	540	VERB	staigāt
 sakars	540	NOUN,OTHER
+trio	540	NOUN,OTHER
+uztrauc	540	NOUN,OTHER
 barojas	539	OTHER	baroties
 novērojumu	539	OTHER
 sagrāva	539	OTHER	sagraut
@@ -7938,6 +7970,7 @@ sestdienas	516	NOUN,OTHER	sestdiena
 divatā	516	OTHER
 pārsteigts	516	OTHER
 kabatā	516	NOUN,OTHER	kabata
+iesakām	516	NOUN,OTHER
 elektriskās	515	ADJECTIVE	elektrisks
 izņēmums	515	OTHER
 maiju	515	NOUN,OTHER	maijs
@@ -8274,6 +8307,7 @@ mātīte	493	NOUN,OTHER
 gatavoties	493	OTHER
 negribēja	493	VERB	negribēt
 slima	493	ADJECTIVE	slims
+nepacietību	493	NOUN,OTHER
 apriņķis	492	OTHER
 konstantīns	492	PROPER_NOUN
 skaitam	492	NOUN,OTHER	skaits
@@ -8452,6 +8486,8 @@ ziedus	481	NOUN,OTHER	zieds
 medijiem	481	OTHER
 ielika	481	OTHER	ielikt
 baudīt	481	VERB
+mūsējie	481	NOUN,OTHER
+visādus	481	NOUN,OTHER
 komisiju	480	OTHER
 pasakas	480	NOUN,OTHER	pasaka
 portrets	480	OTHER
@@ -8800,6 +8836,7 @@ direktore	460	NOUN,OTHER
 viegla	460	ADJECTIVE	viegls
 ziedojumu	460	OTHER
 strādājat	460	VERB	strādāt
+satrauc	460	NOUN,OTHER
 studēja	459	VERB	studēt
 klasi	459	NOUN,OTHER	klase
 realitātes	459	NOUN,OTHER	realitāte
@@ -8981,6 +9018,8 @@ pedagogi	449	OTHER
 lūpas	449	NOUN,OTHER	lūpa
 ļaunu	449	ADJECTIVE	ļauns
 elpot	449	VERB
+nokavēju	449	NOUN,OTHER
+rītvakar	449	NOUN,OTHER
 izmēriem	448	OTHER
 pilsonības	448	NOUN,OTHER	pilsonība
 lapsa	448	NOUN,OTHER
@@ -9142,6 +9181,7 @@ noslēgt	439	OTHER
 komplekti	439	OTHER	komplekts
 iniciatīva	439	OTHER
 devējs	439	OTHER
+pagalam	439	OTHER
 tēviņš	438	NOUN,OTHER
 leģendas	438	NOUN,OTHER	leģenda
 cēlonis	438	NOUN,OTHER
@@ -9555,6 +9595,9 @@ ozoliņa	419	OTHER
 aptauju	419	OTHER
 labums	419	NOUN,OTHER
 visādi	419	OTHER
+mūsējiem	419	NOUN,OTHER
+nepavisam	419	OTHER
+āmen	419	OTHER
 neatkarīgās	418	ADJECTIVE	neatkarīgs
 aparatūras	418	OTHER
 definē	418	VERB	definēt
@@ -9738,6 +9781,7 @@ sakārtot	410	OTHER
 šauj	410	OTHER	šaut
 pieredzē	410	NOUN,OTHER	pieredze
 cerēt	410	VERB
+jūsuprāt	410	OTHER
 teritoriālās	409	OTHER	teritoriāls
 aizliedza	409	VERB	aizliegt
 ētikas	409	NOUN,OTHER	ētika
@@ -9944,6 +9988,7 @@ komentārus	400	OTHER
 kredīts	400	OTHER
 noslēpumus	400	NOUN,OTHER	noslēpums
 laimīgais	400	ADJECTIVE	laimīgs
+plaza	400	NOUN,OTHER
 nikolaja	399	OTHER
 dzejoļu	399	OTHER
 zīmēm	399	NOUN,OTHER	zīme
@@ -10137,6 +10182,11 @@ radīs	391	VERB	radīt
 netraucē	391	VERB	netraucēt
 vip	391	OTHER
 pārsteidz	391	OTHER	pārsteigt
+manējo	391	NOUN,OTHER
+meičas	391	NOUN,OTHER
+mēdzu	391	NOUN,OTHER
+neveicas	391	NOUN,OTHER
+paskat	391	NOUN,OTHER
 disciplīnā	390	NOUN,OTHER	disciplīna
 pazīme	390	NOUN,OTHER
 attiecīgo	390	OTHER
@@ -10344,6 +10394,7 @@ pamanīt	382	OTHER
 rotaļlietas	382	NOUN,OTHER	rotaļlieta
 sasniegs	382	VERB	sasniegt
 csdd	382	OTHER
+viesosies	382	NOUN,OTHER
 dienvidāfrikas	381	OTHER
 sens	381	ADJECTIVE
 paketes	381	OTHER
@@ -10546,6 +10597,9 @@ pagājis	374	OTHER	paiet
 gadīties	374	OTHER
 prasu	374	VERB	prasīt
 vainīga	374	ADJECTIVE	vainīgs
+neskaitās	374	NOUN,OTHER
+paveicies	374	NOUN,OTHER
+paveiksies	374	NOUN,OTHER
 saldūdens	373	NOUN,OTHER
 dibinātājiem	373	NOUN,OTHER	dibinātājs
 paraugs	373	OTHER
@@ -10768,6 +10822,7 @@ džefs	365	PROPER_NOUN
 svarīgāko	365	ADJECTIVE	svarīgs
 skatījās	365	VERB	skatīties
 rūp	365	OTHER
+noslēgusies	365	NOUN,OTHER
 memoriālā	364	OTHER	memoriāls
 tehnikā	364	NOUN,OTHER	tehnika
 savstarpējā	364	ADJECTIVE	savstarpējs
@@ -10989,6 +11044,8 @@ raiens	357	PROPER_NOUN
 advokātu	357	NOUN,OTHER	advokāts
 logus	357	NOUN,OTHER	logs
 jurā	357	NOUN,OTHER	jura
+diezin	357	OTHER
+veiksies	357	NOUN,OTHER
 attēlota	356	OTHER	attēlot
 signālus	356	OTHER
 saikni	356	OTHER
@@ -11199,6 +11256,10 @@ volvo	349	OTHER
 skatāma	349	VERB	skatāms
 resns	349	ADJECTIVE
 nebūsiet	349	VERB	nebūt
+alkst	349	NOUN,OTHER
+mūsējais	349	NOUN,OTHER
+piesakies	349	NOUN,OTHER
+skropstu	349	NOUN,OTHER
 pirmsākumi	348	OTHER
 katrīnas	348	OTHER
 ierīkota	348	OTHER	ierīkot
@@ -11944,6 +12005,9 @@ pateicību	325	NOUN,OTHER	pateicība
 kurp	325	OTHER
 aizvērt	325	VERB
 randiņu	325	NOUN,OTHER	randiņš
+darbiņu	325	OTHER
+manējā	325	NOUN,OTHER
+urrā	325	NOUN,OTHER
 uzplauka	324	OTHER
 minēto	324	OTHER	minēt
 kategoriju	324	OTHER
@@ -12171,6 +12235,8 @@ zvaniem	318	NOUN,OTHER	zvans
 pielikt	318	OTHER
 prasi	318	VERB	prasīt
 veicām	318	VERB	veikt
+jāzin	318	OTHER
+varen	318	OTHER
 floridas	317	PROPER_NOUN
 arābi	317	NOUN,OTHER	arābs
 noliedza	317	OTHER	noliegt
@@ -12408,6 +12474,9 @@ nerunājot	311	VERB	nerunāt
 draudzenei	311	NOUN,OTHER	draudzene
 noguris	311	VERB	nogurt
 dzīvoji	311	VERB	dzīvot
+cola	311	NOUN,OTHER
+neapvainojies	311	NOUN,OTHER
+rekur	311	OTHER
 saglabājās	310	OTHER	saglabāties
 katedrāles	310	NOUN,OTHER	katedrāle
 piesprieda	310	OTHER	piespriest
@@ -12668,6 +12737,9 @@ strādājam	304	VERB	strādāt
 liec	304	VERB	liekt
 ātros	304	ADJECTIVE	ātrs
 ātrajiem	304	ADJECTIVE	ātrs
+atsakies	304	NOUN,OTHER
+okei	304	OTHER
+čaļiem	304	NOUN,OTHER
 guberņas	303	OTHER
 kolonijas	303	NOUN,OTHER	kolonija
 kolhoza	303	NOUN,OTHER	kolhozs
@@ -12920,6 +12992,8 @@ nazis	297	NOUN,OTHER
 kādās	297	OTHER
 atvainojos	297	VERB	atvainoties
 svar	297	NOUN,OTHER	svars
+drošvien	297	OTHER
+nelaid	297	VERB
 gustava	296	OTHER
 celtņu	296	NOUN,OTHER	celtne
 ietverot	296	OTHER	ietvert
@@ -13192,6 +13266,10 @@ skaistās	290	ADJECTIVE	skaists
 šoferi	290	NOUN,OTHER	šoferis
 labam	290	ADJECTIVE	labs
 noderēt	290	VERB
+galvojumu	290	NOUN,OTHER
+ielūdz	290	NOUN,OTHER
+nuja	290	OTHER
+patreiz	290	OTHER
 karalisti	289	NOUN,OTHER	karaliste
 lielbritāniju	289	OTHER
 joma	289	OTHER
@@ -13446,6 +13524,9 @@ ceļ	283	NOUN,VERB	ceļš
 varēšu	283	VERB	varēt
 vērti	283	ADJECTIVE	vērt
 šausmīgi	283	ADJECTIVE	šausmīgs
+neuztrauc	283	NOUN,OTHER
+steidz	283	NOUN,OTHER
+tavējā	283	NOUN,OTHER
 apcietināja	282	OTHER	apcietināt
 reaģējot	282	OTHER	reaģēt
 mācībās	282	NOUN,OTHER	mācība
@@ -13490,6 +13571,7 @@ svešā	281	ADJECTIVE	svešs
 uzvedas	281	OTHER	uzvesties
 grozu	281	NOUN,VERB	grozs
 nepieņem	281	OTHER	pieņemt
+trīc	281	NOUN,OTHER
 platas	280	ADJECTIVE	plats
 novērojamas	280	OTHER	novērot
 teikas	280	NOUN,OTHER	teika
@@ -13677,6 +13759,11 @@ balsojiet	277	VERB	balsot
 meta	277	VERB	mest
 rakstīšu	277	VERB	rakstīt
 rakstīji	277	VERB	rakstīt
+gulētiešanas	277	NOUN,OTHER
+klusībā	277	NOUN,OTHER
+nemaldos	277	NOUN,OTHER
+nokavēji	277	NOUN,OTHER
+solās	277	NOUN,OTHER
 ādolfs	276	PROPER_NOUN
 skatījumu	276	OTHER
 toni	276	OTHER
@@ -13917,6 +14004,11 @@ neskaita	271	VERB	neskaitīt
 ķirbju	271	NOUN,OTHER	ķirbis
 alerģija	271	NOUN,OTHER
 plato	271	ADJECTIVE	plats
+aviobiļetes	271	NOUN,OTHER
+mazlietiņ	271	OTHER
+mūsējo	271	NOUN,OTHER
+visādiem	271	NOUN,OTHER
+visādu	271	NOUN,OTHER
 kņazs	270	NOUN,OTHER
 grāfs	270	NOUN,OTHER
 karos	270	NOUN,VERB	karš
@@ -14200,6 +14292,10 @@ izrādīties	265	OTHER
 jātur	265	VERB	turēt
 sakām	265	NOUN,VERB	sakas
 loki	265	NOUN,VERB	loks
+aplej	265	NOUN,OTHER
+bezcerīgi	265	NOUN,OTHER
+drusciņ	265	OTHER
+visādām	265	NOUN,OTHER
 komponisti	264	OTHER
 populācija	264	OTHER
 klasēm	264	NOUN,OTHER	klase
@@ -14453,6 +14549,9 @@ ellē	259	NOUN,OTHER	elle
 atbildēs	259	NOUN,VERB	atbilde
 iepazinos	259	VERB	iepazīties
 radām	259	VERB	radīt
+izsaku	259	NOUN,OTHER
+numuriņu	259	OTHER
+pieķēra	259	NOUN,OTHER
 esošajās	258	VERB	esošais
 atklājumiem	258	OTHER
 riņķo	258	OTHER	riņķot
@@ -14708,6 +14807,11 @@ mīļākās	253	OTHER	mīļākā
 maksās	253	NOUN,VERB	maksa
 domātu	253	VERB	domāt
 gribat	253	VERB	gribēt
+demo	253	NOUN,OTHER
+lietiņas	253	OTHER
+mierīgāk	253	OTHER
+neērtībām	253	NOUN,OTHER
+rullē	253	NOUN,OTHER
 ģerbonis	252	NOUN,OTHER
 kapela	252	NOUN,OTHER
 summas	252	OTHER
@@ -15037,6 +15141,10 @@ galdā	247	NOUN,OTHER	rāvējslēdzējs
 picu	247	NOUN,OTHER	pica
 jūtās	247	NOUN,OTHER	jūtas
 tiekat	247	VERB	tikt
+divtik	247	OTHER
+maksātājiem	247	NOUN,OTHER
+uznāk	247	NOUN,OTHER
+vēljoprojām	247	OTHER
 iedalās	246	OTHER
 arheologi	246	NOUN,OTHER	arheologs
 materiālos	246	NOUN,OTHER	materiāls
@@ -15330,6 +15438,8 @@ jautāju	241	VERB	jautāt
 gribētos	241	VERB	gribēt
 kāpjam	241	VERB	kāpt
 vēlēsies	241	VERB	vēlēties
+pieķēru	241	NOUN,OTHER
+uzmanīgāk	241	OTHER
 zu	240	OTHER
 ekonomists	240	NOUN,OTHER
 iztek	240	OTHER
@@ -15626,6 +15736,8 @@ neļaus	236	OTHER	ļaut
 dzīvojām	236	VERB	dzīvot
 sapņoju	236	VERB	sapņot
 turies	236	VERB	turēties
+fiksi	236	NOUN,OTHER
+piemaksas	236	NOUN,OTHER
 isbn	235	OTHER
 kritizēja	235	OTHER	kritizēt
 minhenē	235	OTHER
@@ -15947,6 +16059,8 @@ saldi	230	ADJECTIVE	salds
 zagt	230	VERB
 brīnišķīgu	230	OTHER	brīnišķīgs
 negribi	230	VERB	negribēt
+pašcieņu	230	NOUN,OTHER
+totāli	230	NOUN,OTHER
 škoda	229	OTHER
 uzbekistānas	229	OTHER
 avotus	229	NOUN,OTHER	avots
@@ -16231,6 +16345,11 @@ tip	225	NOUN,OTHER	tips
 ņems	225	VERB	ņemt
 ņemsim	225	VERB	ņemt
 ņemat	225	VERB	ņemt
+atskatoties	225	NOUN,OTHER
+brītiņu	225	NOUN,OTHER
+nākošreiz	225	OTHER
+paga	225	OTHER
+prātoju	225	NOUN,OTHER
 pārvaldīja	224	OTHER	pārvaldīt
 lēsts	224	OTHER
 spēlmaņu	224	OTHER
@@ -16568,6 +16687,11 @@ jaunumus	220	NOUN,OTHER	jaunums
 netrūkst	220	OTHER	trūkt
 godīgs	220	OTHER
 saņemat	220	VERB	saņemt
+kolosāli	220	NOUN,OTHER
+mulsina	220	NOUN,OTHER
+nelabi	220	NOUN,OTHER
+svecītes	220	NOUN,OTHER
+uznācis	220	NOUN,OTHER
 apmetnes	219	OTHER
 dalīšanas	219	NOUN,OTHER	dalīšana
 ģerboņa	219	NOUN,OTHER	ģerbonis
@@ -16858,6 +16982,12 @@ gudru	215	ADJECTIVE	gudrs
 atrodam	215	VERB	atrast
 neej	215	VERB	neiet
 jāpiekrīt	215	VERB	piekrist
+nelaikā	215	NOUN,OTHER
+neparko	215	OTHER
+nereāli	215	NOUN,OTHER
+pagājušonedēļ	215	OTHER
+prāto	215	NOUN,OTHER
+čalim	215	NOUN,OTHER
 maķedonijas	214	OTHER
 luksemburgas	214	OTHER
 nozīmīgākajām	214	OTHER	nozīmīgs
@@ -17230,6 +17360,10 @@ pietiktu	210	VERB	pietikt
 laimīgas	210	ADJECTIVE	laimīgs
 pensionāriem	210	OTHER
 jāguļ	210	VERB	gulēt
+pautus	210	NOUN,OTHER
+prasās	210	NOUN,OTHER
+uzkopšana	210	OTHER
+vafeles	210	NOUN,OTHER
 provinci	209	OTHER
 čīles	209	OTHER
 ļeņingradas	209	OTHER
@@ -17526,6 +17660,9 @@ skate	205	NOUN,OTHER
 visnotaļ	205	OTHER
 pierast	205	VERB
 izgājām	205	VERB	iziet
+piesakoties	205	NOUN,OTHER
+traci	205	NOUN,OTHER
+virmo	205	NOUN,OTHER
 pilskalnu	204	NOUN,OTHER	pilskalns
 tulkotājs	204	NOUN,OTHER
 komerciāli	204	OTHER	komerciāls
@@ -17792,6 +17929,9 @@ nodos	201	VERB	nodot
 jāuzmanās	201	OTHER	uzmanīties
 draudzeņu	201	NOUN,OTHER	draudzene
 stāstīs	201	VERB	stāstīt
+grasos	201	NOUN,OTHER
+paklau	201	OTHER
+pietam	201	NOUN,OTHER
 dienvidslāvijas	200	OTHER
 filozofi	200	NOUN,OTHER	filozofe
 johana	200	PROPER_NOUN
@@ -18100,6 +18240,12 @@ badā	196	NOUN,OTHER	bads
 radiem	196	NOUN,OTHER	rads
 tūliņ	196	OTHER
 sirdsapziņa	196	NOUN,OTHER
+meiču	196	NOUN,OTHER
+mēnešreizes	196	NOUN,OTHER
+pieteikšanos	196	OTHER
+sajucis	196	NOUN,OTHER
+skauž	196	NOUN,OTHER
+velkas	196	NOUN,OTHER
 piltenes	195	OTHER
 kapitāldaļu	195	OTHER
 karoja	195	VERB	karot
@@ -18434,6 +18580,13 @@ aizmigt	192	VERB
 nemaksā	192	VERB	nemaksāt
 neteikšu	192	VERB	neteikt
 mīļa	192	ADJECTIVE	mīļš
+baumo	192	NOUN,OTHER
+drāž	192	NOUN,OTHER
+lejuplādē	192	NOUN,OTHER
+nejēdz	192	NOUN,OTHER
+parāvis	192	NOUN,OTHER
+pautiem	192	NOUN,OTHER
+pārbijies	192	NOUN,OTHER
 bosnijas	191	OTHER
 bizantijas	191	OTHER
 oy	191	OTHER
@@ -18779,6 +18932,11 @@ apaviem	187	OTHER
 apskatītu	187	OTHER	apskatīt
 biksēm	187	NOUN,OTHER	bikses
 gūsi	187	VERB	gūt
+iederas	187	NOUN,OTHER
+ievērtē	187	OTHER
+pacieties	187	NOUN,OTHER
+vācies	187	NOUN,OTHER
+zombijs	187	OTHER
 anrī	186	PROPER_NOUN
 mitoloģijā	186	OTHER
 boļševiku	186	OTHER
@@ -19070,6 +19228,14 @@ netīrs	183	ADJECTIVE
 klusēt	183	VERB
 atbildei	183	NOUN,OTHER	atbilde
 moment	183	NOUN,OTHER	moments
+atsaucīgi	183	NOUN,OTHER
+burgeru	183	NOUN,OTHER
+gandarīti	183	NOUN,OTHER
+mazulīt	183	NOUN,OTHER
+mīlulīt	183	NOUN,OTHER
+necienīgi	183	NOUN,OTHER
+pieķer	183	NOUN,OTHER
+sasit	183	NOUN,OTHER
 pietekas	182	OTHER
 dienvidrietumiem	182	OTHER
 ievērojamākajiem	182	OTHER	ievērojams
@@ -19407,6 +19573,8 @@ teltī	179	NOUN,OTHER	telts
 gribēt	179	VERB
 atgriezāmies	179	VERB	atgriezties
 jāsēž	179	VERB	sēdēt
+dziedē	179	NOUN,OTHER
+skaistulīt	179	OTHER
 senkapi	178	OTHER
 stefans	178	PROPER_NOUN
 ekoloģija	178	NOUN,OTHER
@@ -19705,6 +19873,9 @@ jādzied	175	VERB	dziedāt
 sapratusi	175	VERB	saprast
 ticētu	175	VERB	ticēt
 baigi	175	ADJECTIVE	baigs
+izskanēs	175	NOUN,OTHER
+puslīdz	175	OTHER
+uzdzen	175	NOUN,OTHER
 autoceļi	174	OTHER
 frīdriha	174	OTHER
 ūdenskrātuves	174	NOUN,OTHER	ūdenskrātuve
@@ -20104,6 +20275,11 @@ pagaidīt	171	VERB
 pakaļa	171	NOUN,OTHER
 dzēru	171	VERB	dzert
 greizi	171	ADJECTIVE	greizs
+negribējās	171	NOUN,OTHER
+nepūlies	171	NOUN,OTHER
+nesteidzīgi	171	OTHER
+savējais	171	NOUN,OTHER
+ģimenīte	171	OTHER
 administratīvajām	170	OTHER	administratīvs
 tulk	170	NOUN,OTHER	tulks
 nepāra	170	OTHER
@@ -20425,6 +20601,10 @@ neredzēju	167	VERB	neredzēt
 ļauju	167	VERB	ļaut
 ļaujam	167	VERB	ļaut
 ļaujiet	167	VERB	ļaut
+majonēzi	167	NOUN,OTHER
+pārgurusi	167	NOUN,OTHER
+spogulīt	167	NOUN,OTHER
+važas	167	NOUN,OTHER
 desanta	166	OTHER
 indoeiropiešu	166	OTHER
 tituli	166	OTHER
@@ -20851,6 +21031,9 @@ skatītu	163	VERB	skatīt
 jāskata	163	VERB	skatīt
 labākam	163	ADJECTIVE	labs
 labākām	163	ADJECTIVE	labs
+atmaksājas	163	NOUN,OTHER
+neieredzu	163	NOUN,OTHER
+neizsakāmi	163	NOUN,OTHER
 līdzenumā	162	OTHER
 karavadonis	162	OTHER
 šveiciešu	162	NOUN,OTHER	šveiciete
@@ -21261,6 +21444,8 @@ ielūgums	159	OTHER
 kaudzēm	159	OTHER
 pagast	159	NOUN,OTHER	pagasts
 kļūsiet	159	VERB	kļūt
+balansu	159	NOUN,OTHER
+nejēdzīgi	159	NOUN,OTHER
 kaspijas	158	OTHER
 zvīņas	158	OTHER
 masačūsetsas	158	OTHER
@@ -21522,6 +21707,10 @@ spēlējos	156	VERB	spēlēties
 uztaisa	156	VERB	uztaisīt
 uztraukums	156	NOUN,OTHER
 šampūns	156	NOUN,OTHER
+izgāzos	156	NOUN,OTHER
+izlec	156	NOUN,OTHER
+laupa	156	NOUN,OTHER
+mētājas	156	NOUN,OTHER
 dzimtē	155	NOUN,OTHER	dzimte
 ieņēmusi	155	OTHER	ieņemt
 sēļu	155	OTHER
@@ -21954,6 +22143,11 @@ dzirdat	152	VERB	dzirdēt
 dzirdēsiet	152	VERB	dzirdēt
 dzirdētu	152	VERB	dzirdēt
 jādzird	152	VERB	dzirdēt
+domino	152	NOUN,OTHER
+hipotekāro	152	NOUN,OTHER
+lidinās	152	NOUN,OTHER
+neizsaka	152	NOUN,OTHER
+plauktiņiem	152	NOUN,OTHER
 altāris	151	NOUN,OTHER
 ng	151	OTHER
 rezervāta	151	OTHER
@@ -22276,6 +22470,11 @@ smuku	149	ADJECTIVE	smuks
 uztaisītu	149	VERB	uztaisīt
 nevēlēsies	149	VERB	vēlēties
 jāšauj	149	VERB	šaut
+apskāvienu	149	NOUN,OTHER
+iesaki	149	NOUN,OTHER
+prezervatīvu	149	NOUN,OTHER
+slīdi	149	NOUN,OTHER
+uzkodām	149	NOUN,OTHER
 pussalu	148	NOUN,OTHER	pussala
 gvardes	148	OTHER
 nostiprinājās	148	OTHER	nostiprināties
@@ -22686,6 +22885,11 @@ dieviešu	145	NOUN,OTHER	dieviete
 jakas	145	NOUN,OTHER	jaka
 radījām	145	VERB	radīt
 turos	145	VERB	turēties
+apskaužu	145	NOUN,OTHER
+iepirkšanos	145	OTHER
+nevietā	145	OTHER
+pagājušonakt	145	OTHER
+peldkostīmu	145	NOUN,OTHER
 dalasas	144	OTHER
 rakstība	144	NOUN,OTHER
 valentīns	144	PROPER_NOUN
@@ -23051,6 +23255,10 @@ režisoros	142	NOUN,OTHER	režisors
 režisor	142	NOUN,OTHER	režisors
 nestāsti	142	VERB	nestāstīt
 studēju	142	VERB	studēt
+bundžu	142	NOUN,OTHER
+sarūpējuši	142	NOUN,OTHER
+veto	142	NOUN,OTHER
+šokējoši	142	NOUN,OTHER
 narvas	141	OTHER
 ūnijas	141	OTHER
 franko	141	OTHER
@@ -23267,6 +23475,7 @@ salātus	140	NOUN,OTHER	salāts
 sveicienu	140	NOUN,OTHER	sveiciens
 bildēs	140	NOUN,OTHER	bilde
 pieradis	140	VERB	pierast
+nemo	140	NOUN,OTHER
 slēpotāji	139	OTHER
 pārspēti	139	OTHER	pārspēt
 ķauķis	139	NOUN,OTHER
@@ -23327,6 +23536,13 @@ tops	139	NOUN,OTHER
 uzzinu	139	VERB	uzzināt
 vācam	139	VERB	vākt
 vējoņa	139	NOUN,OTHER	vējonis
+bišķi	139	OTHER
+cietumnieki	139	NOUN,OTHER
+dekoltē	139	NOUN,OTHER
+neiesaku	139	NOUN,OTHER
+nepalaid	139	VERB
+pārmetumi	139	NOUN,OTHER
+veikaliņā	139	OTHER
 dzīvesgājums	138	OTHER
 sporas	138	NOUN,OTHER	spora
 brēmenes	138	OTHER
@@ -23745,6 +23961,15 @@ tīkamu	136	VERB	tīkams
 uzēst	136	VERB
 vaicāja	136	VERB	vaicāt
 ķibeles	136	NOUN,OTHER	ķibele
+aizrauj	136	NOUN,OTHER
+ielūdzu	136	NOUN,OTHER
+izdzirdēju	136	NOUN,OTHER
+norausies	136	NOUN,OTHER
+pagājušogad	136	OTHER
+papēžiem	136	NOUN,OTHER
+trāpīgi	136	NOUN,OTHER
+tupeles	136	NOUN,OTHER
+čipsi	136	NOUN,OTHER
 hronikā	135	OTHER
 pazudušie	135	OTHER	pazudis
 aprakstījis	135	OTHER	aprakstīt
@@ -24127,6 +24352,11 @@ svinēsim	133	VERB	svinēt
 trans	133	NOUN,OTHER
 uzsākam	133	VERB	uzsākt
 šīgada	133	NOUN,OTHER
+dāvaniņas	133	OTHER
+izsaki	133	NOUN,OTHER
+makulatūras	133	NOUN,OTHER
+raustās	133	NOUN,OTHER
+skatīšanos	133	OTHER
 klasificētas	132	OTHER	klasificēt
 zum	132	OTHER
 peldētājs	132	NOUN,OTHER
@@ -24504,6 +24734,7 @@ prokuroram	130	NOUN,OTHER	prokurors
 pārlasīt	130	VERB
 neriskē	130	VERB	riskēt
 virsraksti	130	NOUN,OTHER	virsraksts
+ģērbtuvē	130	NOUN,OTHER
 centrālajos	129	ADJECTIVE	centrāls
 ierobežoja	129	OTHER	ierobežot
 kursas	129	OTHER
@@ -24834,6 +25065,12 @@ neuzzināsim	127	VERB	uzzināt
 vinnē	127	VERB	vinnēt
 čomiem	127	NOUN,OTHER	čoms
 žetona	127	NOUN,OTHER	žetons
+codex	127	NOUN,OTHER
+gestapo	127	NOUN,OTHER
+nekaunīgi	127	NOUN,OTHER
+piekususi	127	NOUN,OTHER
+satīna	127	NOUN,OTHER
+zemesgrāmatas	127	NOUN,OTHER
 mongolijas	126	OTHER
 astronoms	126	NOUN,OTHER
 apgabali	126	OTHER
@@ -25244,6 +25481,13 @@ strīdaties	124	VERB	strīdēties
 tērēšana	124	NOUN,OTHER
 urbis	124	NOUN,OTHER
 vakanču	124	NOUN,OTHER	vakance
+mētājās	124	NOUN,OTHER
+pagodināta	124	NOUN,OTHER
+pazvani	124	NOUN,OTHER
+savējām	124	NOUN,OTHER
+takš	124	NOUN,OTHER
+veicies	124	NOUN,OTHER
+vērtēšanu	124	OTHER
 atomiem	123	NOUN,OTHER	atoms
 konfederācija	123	NOUN,OTHER
 greiema	123	OTHER
@@ -25694,6 +25938,15 @@ jāsamierinās	121	VERB	samierināties
 sāpe	121	NOUN,OTHER
 vienistabas	121	NOUN,OTHER
 ārdurvis	121	NOUN,OTHER
+attopies	121	NOUN,OTHER
+bikini	121	NOUN,OTHER
+kolīdz	121	OTHER
+mocības	121	NOUN,OTHER
+multfilmas	121	NOUN,OTHER
+neizpratnē	121	NOUN,OTHER
+piestāvētu	121	NOUN,OTHER
+sagribējās	121	NOUN,OTHER
+vārdiņu	121	NOUN,OTHER
 vārtsargi	120	NOUN,OTHER	vārtsargs
 atzars	120	OTHER
 apzīmētu	120	OTHER	apzīmēt
@@ -26047,6 +26300,11 @@ taisu	118	VERB	taisīt
 uztveram	118	VERB	uztvert
 skumja	118	ADJECTIVE	skumjš
 smalkais	118	ADJECTIVE	smalks
+omulīgi	118	NOUN,OTHER
+sabrauc	118	NOUN,OTHER
+tautastērpu	118	NOUN,OTHER
+tušas	118	NOUN,OTHER
+žēlsirdību	118	NOUN,OTHER
 ordas	117	OTHER
 alfreds	117	PROPER_NOUN
 mehiko	117	OTHER
@@ -26549,6 +26807,17 @@ staigāju	115	VERB	staigāt
 staigājam	115	VERB	staigāt
 staigājām	115	VERB	staigāt
 staigātu	115	VERB	staigāt
+burgeri	115	NOUN,OTHER
+cerīgi	115	NOUN,OTHER
+diodes	115	NOUN,OTHER
+hops	115	NOUN,OTHER
+pagrūti	115	NOUN,OTHER
+piepeši	115	NOUN,OTHER
+piestāvēs	115	NOUN,OTHER
+pālī	115	NOUN,OTHER
+pārmetumiem	115	NOUN,OTHER
+saplosa	115	NOUN,OTHER
+saudzīgi	115	NOUN,OTHER
 zf	114	OTHER
 kosmiskie	114	ADJECTIVE	kosmisks
 magnuss	114	OTHER
@@ -26901,6 +27170,11 @@ satraukties	113	VERB
 traipu	113	NOUN,OTHER	traips
 uzvedās	113	VERB	uzvesties
 ņirgājas	113	VERB	ņirgāties
+apzog	113	NOUN,OTHER
+klusēšanu	113	OTHER
+spītīgi	113	NOUN,OTHER
+svilst	113	NOUN,OTHER
+tušu	113	NOUN,OTHER
 nigērijas	112	OTHER
 meistares	112	OTHER
 turīnas	112	OTHER
@@ -27280,6 +27554,13 @@ interesantiem	110	ADJECTIVE	interesants
 interesantām	110	ADJECTIVE	interesants
 interesantā	110	ADJECTIVE	interesants
 interesanto	110	ADJECTIVE	interesants
+draudziņu	110	NOUN,OTHER
+gadīgs	110	OTHER
+istabiņā	110	OTHER
+končas	110	NOUN,OTHER
+pārbijos	110	NOUN,OTHER
+sader	110	NOUN,OTHER
+vilina	110	NOUN,OTHER
 izvietojies	109	OTHER	izvietoties
 aw	109	OTHER
 blaumanis	109	OTHER
@@ -27620,6 +27901,14 @@ jāsavācas	108	VERB	savākties
 uzņemsim	108	VERB	uzņemt
 ķertos	108	VERB	ķerties
 šitāds	108	OTHER
+adopciju	108	NOUN,OTHER
+drift	108	NOUN,OTHER
+gaužām	108	NOUN,OTHER
+kapučīno	108	NOUN,OTHER
+kārojas	108	NOUN,OTHER
+negodīgi	108	NOUN,OTHER
+čukst	108	NOUN,OTHER
+štokos	108	NOUN,OTHER
 vēlākajos	107	ADJECTIVE	vēls
 zīdītāji	107	NOUN,OTHER	zīdītājs
 nospēlējis	107	OTHER	nospēlēt
@@ -28123,6 +28412,12 @@ jāmāca	105	VERB	mācīt
 nestāsta	105	VERB	nestāstīt
 gardi	105	ADJECTIVE	gards
 smieklīga	105	ADJECTIVE	smieklīgs
+kamdēļ	105	OTHER
+klaiņo	105	NOUN,OTHER
+nodomāja	105	NOUN,OTHER
+rociņas	105	NOUN,OTHER
+sastrādājis	105	NOUN,OTHER
+zibenīgi	105	NOUN,OTHER
 sistemātika	104	OTHER
 dzimtām	104	NOUN,VERB	dzimt
 mošeja	104	NOUN,OTHER
@@ -28453,6 +28748,14 @@ sēdēšana	103	NOUN,OTHER
 traipi	103	NOUN,OTHER	traips
 uztraukumu	103	NOUN,OTHER	uztraukums
 čeks	103	NOUN,OTHER
+adekvāta	103	NOUN,OTHER
+aizkustinošs	103	NOUN,OTHER
+apsolos	103	NOUN,OTHER
+gandarīts	103	NOUN,OTHER
+iecerējusi	103	NOUN,OTHER
+krāc	103	NOUN,OTHER
+līksmi	103	NOUN,OTHER
+sajutos	103	NOUN,OTHER
 nekvalificējās	102	OTHER	kvalificēties
 nepālas	102	OTHER
 pireneju	102	OTHER
@@ -28832,6 +29135,13 @@ segments	101	NOUN,OTHER
 trakot	101	VERB
 trāpi	101	VERB	trāpīt
 uztaisīs	101	VERB	uztaisīt
+atjautības	101	NOUN,OTHER
+atraktīvi	101	NOUN,OTHER
+atslēdzos	101	OTHER
+gribētāju	101	NOUN,OTHER
+nepienākas	101	NOUN,OTHER
+nesatrauc	101	NOUN,OTHER
+sapīpējies	101	NOUN,OTHER
 apakšdzimta	100	OTHER
 fosilijas	100	OTHER
 dibināšanā	100	NOUN,OTHER	dibināšana
@@ -29183,6 +29493,20 @@ beidzat	98	VERB	beigt
 beigts	98	VERB	beigt
 neatradu	98	VERB	neatrast
 naivi	98	ADJECTIVE	naivs
+bistro	98	NOUN,OTHER
+gribējies	98	NOUN,OTHER
+iedur	98	NOUN,OTHER
+likumsargi	98	NOUN,OTHER
+malacīte	98	OTHER
+nobeigs	98	NOUN,OTHER
+nobijās	98	NOUN,OTHER
+noir	98	NOUN,OTHER
+pielec	98	NOUN,OTHER
+plaukumā	98	NOUN,OTHER
+sazin	98	OTHER
+sačakarēju	98	NOUN,OTHER
+slotiņas	98	NOUN,OTHER
+smirdēja	98	NOUN,OTHER
 dinastija	97	NOUN,OTHER
 pretpadomju	97	OTHER
 biotopi	97	OTHER
@@ -29605,6 +29929,15 @@ uzaicinājums	96	NOUN,OTHER
 uzdziedāt	96	VERB
 jāuztaisa	96	VERB	uztaisīt
 vēlējusies	96	VERB	vēlēties
+darbiņi	96	OTHER
+gurniem	96	NOUN,OTHER
+novietošanas	96	NOUN,OTHER
+numuriņā	96	OTHER
+pagadās	96	NOUN,OTHER
+pankūkām	96	NOUN,OTHER
+pavadīšanu	96	OTHER
+saldētavā	96	NOUN,OTHER
+savādāki	96	NOUN,OTHER
 šahista	95	OTHER
 armēnijā	95	OTHER
 tirzas	95	OTHER
@@ -30004,6 +30337,15 @@ uzsist	94	VERB
 vakance	94	NOUN,OTHER
 zinis	94	VERB
 šitās	94	OTHER
+apartamentos	94	NOUN,OTHER
+espresso	94	NOUN,OTHER
+iedomas	94	NOUN,OTHER
+ieslēdzās	94	NOUN,OTHER
+lotus	94	NOUN,OTHER
+nebūtībā	94	NOUN,OTHER
+promiļu	94	NOUN,OTHER
+reku	94	OTHER
+relaksējoša	94	NOUN,OTHER
 augšdaugavas	93	OTHER
 apriņķi	93	OTHER
 ģintī	93	NOUN,OTHER	ģints
@@ -30428,6 +30770,19 @@ neuzticas	92	VERB	uzticēties
 čučēt	92	VERB
 ņirgāties	92	VERB
 šitos	92	OTHER
+biezeni	92	NOUN,OTHER
+gardēžu	92	NOUN,OTHER
+gribasspēku	92	NOUN,OTHER
+ietriecies	92	NOUN,OTHER
+intriģējoši	92	NOUN,OTHER
+meičām	92	NOUN,OTHER
+neatpaliek	92	NOUN,OTHER
+nevien	92	OTHER
+nosalušas	92	NOUN,OTHER
+piesaki	92	NOUN,OTHER
+plāksteri	92	NOUN,OTHER
+secen	92	OTHER
+tviterī	92	NOUN,OTHER
 diskogrāfija	91	OTHER
 raits	91	OTHER
 sociālistisko	91	ADJECTIVE	sociālistisks
@@ -30716,6 +31071,13 @@ svinētu	90	VERB	svinēt
 viesību	90	NOUN,OTHER	viesības
 vēlviena	90	OTHER
 ēdnīcas	90	NOUN,OTHER	ēdnīca
+birsti	90	NOUN,OTHER
+krāpis	90	NOUN,OTHER
+nekādīgi	90	OTHER
+pārpildīts	90	NOUN,OTHER
+sprāgst	90	NOUN,OTHER
+tizli	90	NOUN,OTHER
+vieš	90	NOUN,OTHER
 singli	89	OTHER
 čehoslovākijas	89	OTHER
 olympedia	89	OTHER
@@ -31113,6 +31475,14 @@ neskumsti	88	VERB	skumt
 netērējiet	88	VERB	tērēt
 uzlabojies	88	VERB	uzlaboties
 uzrakstīs	88	VERB	uzrakstīt
+atskatās	88	NOUN,OTHER
+desiņas	88	NOUN,OTHER
+feini	88	NOUN,OTHER
+mūsuprāt	88	OTHER
+pavadīšana	88	OTHER
+pašsaprotami	88	NOUN,OTHER
+restes	88	NOUN,OTHER
+tuviniekus	88	NOUN,OTHER
 virsdzimta	87	OTHER
 areāls	87	OTHER
 aizmainīts	87	OTHER
@@ -31563,6 +31933,10 @@ vīr	86	NOUN,OTHER	vīrs
 čupa	86	NOUN,OTHER
 čīkst	86	VERB	čīkstēt
 nešķita	86	VERB	šķist
+aizķēries	86	NOUN,OTHER
+eleganci	86	NOUN,OTHER
+nummuru	86	NOUN,OTHER
+piegriezies	86	NOUN,OTHER
 kinokomēdijas	85	OTHER
 izteka	85	OTHER
 copa	85	OTHER
@@ -32067,6 +32441,17 @@ uzlieku	84	VERB	uzlikt
 vēstījumi	84	NOUN,OTHER	vēstījums
 zvaniņu	84	NOUN,OTHER	zvaniņš
 zāliens	84	NOUN,OTHER
+apzaga	84	NOUN,OTHER
+besī	84	NOUN,OTHER
+lentītes	84	NOUN,OTHER
+matiņus	84	NOUN,OTHER
+multenes	84	NOUN,OTHER
+nenokavē	84	NOUN,OTHER
+pisies	84	NOUN,OTHER
+plenārsēdē	84	NOUN,OTHER
+pofig	84	OTHER
+spēkavīru	84	NOUN,OTHER
+uzjautrinoši	84	NOUN,OTHER
 bibliogrāfija	83	OTHER
 arhipelāga	83	NOUN,OTHER	arhipelāgs
 apkaimēs	83	NOUN,OTHER	apkaime
@@ -32523,6 +32908,17 @@ satriecošu	82	VERB	satriecošs
 nesaņems	82	VERB	saņemt
 uzņemam	82	VERB	uzņemt
 vientuļam	82	ADJECTIVE	vientuļš
+blonda	82	NOUN,OTHER
+ikdienišķo	82	NOUN,OTHER
+krāmē	82	NOUN,OTHER
+mantiņas	82	NOUN,OTHER
+menti	82	NOUN,OTHER
+multfilmu	82	NOUN,OTHER
+necik	82	OTHER
+negribās	82	NOUN,OTHER
+pamuļķi	82	NOUN,OTHER
+rausta	82	NOUN,OTHER
+sinoptiķi	82	NOUN,OTHER
 antarktīdas	81	OTHER
 atveidoja	81	OTHER	atveidot
 osp	81	OTHER
@@ -32917,6 +33313,13 @@ uztaisīts	80	VERB	uztaisīt
 ķīla	80	NOUN,OTHER
 nešaubos	80	VERB	šaubīties
 žaketes	80	NOUN,OTHER	žakete
+aizvainojumu	80	NOUN,OTHER
+amigo	80	NOUN,OTHER
+ietaupījumus	80	NOUN,OTHER
+ingvera	80	NOUN,OTHER
+kalorijām	80	NOUN,OTHER
+mēdiji	80	NOUN,OTHER
+totāla	80	NOUN,OTHER
 chang	79	OTHER
 vācbaltieši	79	OTHER
 itālijai	79	OTHER
@@ -33956,6 +34359,11 @@ traipiem	78	NOUN,OTHER	traips
 uzlādē	78	VERB	uzlādēt
 vakarēdienu	78	NOUN,OTHER	vakarēdiens
 vienosimies	78	VERB	vienoties
+bankomātu	78	NOUN,OTHER
+cīsiņu	78	NOUN,OTHER
+herpes	78	NOUN,OTHER
+jaunnedēļ	78	OTHER
+čaļus	78	NOUN,OTHER
 austroungārijas	77	OTHER
 kņazu	77	NOUN,OTHER	kņazs
 panoramio	77	OTHER
@@ -35033,6 +35441,20 @@ visģeogrāfiskākais	76	ADJECTIVE	ģeogrāfisks
 ģeogrāfiskus	76	ADJECTIVE	ģeogrāfisks
 ģeogrāfiskajai	76	ADJECTIVE	ģeogrāfisks
 ģeogrāfiskajās	76	ADJECTIVE	ģeogrāfisks
+alerģiska	76	NOUN,OTHER
+baušļiem	76	NOUN,OTHER
+bībera	76	OTHER
+bļaģ	76	OTHER
+džakuzi	76	NOUN,OTHER
+fascinē	76	NOUN,OTHER
+izziņo	76	NOUN,OTHER
+nedroši	76	NOUN,OTHER
+noveco	76	NOUN,OTHER
+rabarberu	76	NOUN,OTHER
+sastapšanās	76	OTHER
+velosipēdistiem	76	NOUN,OTHER
+ēsmas	76	NOUN,OTHER
+žalūzijas	76	NOUN,OTHER
 grāfistē	75	NOUN,OTHER	grāfiste
 pusmuiža	75	OTHER
 pilskalni	75	NOUN,OTHER	pilskalns
@@ -35556,6 +35978,20 @@ smog	75	NOUN,OTHER	smogs
 tiesneses	75	NOUN,OTHER	tiesnese
 neved	75	VERB	vest
 šautu	75	VERB	šaut
+aizgulējos	75	NOUN,OTHER
+apbur	75	NOUN,OTHER
+apmaldījos	75	NOUN,OTHER
+blogus	75	NOUN,OTHER	blogs
+eņģes	75	NOUN,OTHER
+gaitenī	75	NOUN,OTHER
+glāzītes	75	NOUN,OTHER
+jāpiesakās	75	NOUN,OTHER
+makšķeri	75	NOUN,OTHER
+neapdomīgi	75	NOUN,OTHER
+nekaunības	75	NOUN,OTHER
+rakstās	75	NOUN,OTHER
+skādi	75	NOUN,OTHER
+uzpērk	75	NOUN,OTHER
 lielkņazs	74	NOUN,OTHER
 bīskapijas	74	NOUN,OTHER	bīskapija
 apriņķiem	74	OTHER
@@ -36813,6 +37249,27 @@ uzlieciet	73	VERB	uzlikt
 uzlūkot	73	VERB
 vizītkartes	73	NOUN,OTHER	vizītkarte
 ļautos	73	VERB	ļaut
+braši	73	NOUN,OTHER
+darās	73	NOUN,OTHER
+izpaliek	73	NOUN,OTHER
+izvācos	73	NOUN,OTHER
+kārtējie	73	NOUN,OTHER
+lampiņu	73	NOUN,OTHER
+malibu	73	NOUN,OTHER
+miķeļdienas	73	OTHER
+narkoloģijas	73	NOUN,OTHER
+nesakarīgi	73	NOUN,OTHER
+nesavtīgi	73	NOUN,OTHER
+nešaubīgi	73	NOUN,OTHER
+nostūrī	73	NOUN,OTHER
+papēdi	73	NOUN,OTHER
+pēdiņās	73	NOUN,OTHER
+skūpstījāmies	73	NOUN,OTHER
+starpbrīdī	73	NOUN,OTHER
+viedi	73	NOUN,OTHER
+vienkārš	73	OTHER
+čipu	73	OTHER
+čukstus	73	NOUN,OTHER
 scenāristi	72	OTHER
 vdr	72	OTHER
 reorganizēja	72	OTHER	reorganizēt
@@ -37579,6 +38036,22 @@ vislielākajiem	71	ADJECTIVE	liels
 vislielākajai	71	ADJECTIVE	liels
 vislielākajos	71	ADJECTIVE	liels
 vislielākajās	71	ADJECTIVE	liels
+apciemojumu	71	NOUN,OTHER
+ceļmalā	71	NOUN,OTHER
+ieskrien	71	NOUN,OTHER
+izredzēto	71	NOUN,OTHER
+klājās	71	NOUN,OTHER
+lutina	71	NOUN,OTHER
+nakšņošanai	71	OTHER
+palīdzīgu	71	NOUN,OTHER
+piegaršu	71	NOUN,OTHER
+pirmklasnieki	71	NOUN,OTHER
+puscenu	71	NOUN,OTHER
+riebumu	71	NOUN,OTHER
+tupi	71	NOUN,OTHER
+uzdrošinās	71	NOUN,OTHER
+vieglprātīgi	71	NOUN,OTHER
+vērīgi	71	NOUN,OTHER
 bgcolor	70	OTHER
 premjerlīgā	70	OTHER
 zobenbrāļu	70	OTHER
@@ -38331,6 +38804,24 @@ uzlikti	70	VERB	uzlikt
 uzpūst	70	VERB
 zoli	70	NOUN,OTHER	zole
 šefpavāra	70	NOUN,OTHER	šefpavārs
+apvainojies	70	NOUN,OTHER
+atkrīt	70	NOUN,OTHER
+batuta	70	NOUN,OTHER
+bezatbildīgi	70	NOUN,OTHER
+biķerniekos	70	OTHER
+burciņas	70	NOUN,OTHER
+dāvaniņu	70	OTHER
+hipotēkas	70	NOUN,OTHER
+izdzirdot	70	NOUN,OTHER
+izredzēm	70	NOUN,OTHER
+kodolraķešu	70	NOUN,OTHER
+miņas	70	NOUN,OTHER
+nežēlo	70	NOUN,OTHER
+potes	70	NOUN,OTHER
+prieciņš	70	OTHER
+pārvākšanās	70	OTHER
+sandales	70	NOUN,OTHER
+troļļu	70	NOUN,OTHER
 kinostudijas	69	OTHER
 šaurumu	69	OTHER
 zosēnos	69	OTHER
@@ -39789,6 +40280,17 @@ taciņa	68	NOUN,OTHER
 netrako	68	VERB	trakot
 uzmundrināt	68	VERB
 vaicāju	68	VERB	vaicāt
+bulciņu	68	NOUN,OTHER
+gauži	68	NOUN,OTHER
+iemaņām	68	NOUN,OTHER
+pazemīgi	68	NOUN,OTHER
+pieņemas	68	NOUN,OTHER
+prezervatīvi	68	NOUN,OTHER
+uzber	68	NOUN,OTHER
+uzpeldēja	68	NOUN,OTHER
+videokameru	68	NOUN,OTHER
+viltotas	68	NOUN,OTHER
+čābīgi	68	OTHER
 skrajciems	67	OTHER
 wim	67	OTHER
 problēmisti	67	OTHER
@@ -41311,6 +41813,25 @@ visveiklākajām	66	ADJECTIVE	veikls
 visveiklākajā	66	ADJECTIVE	veikls
 visveiklākajos	66	ADJECTIVE	veikls
 visveiklākajās	66	ADJECTIVE	veikls
+atgadās	66	NOUN,OTHER
+atlidoja	66	NOUN,OTHER
+dievīgi	66	NOUN,OTHER
+ielāgo	66	NOUN,OTHER
+ierastais	66	NOUN,OTHER
+kannas	66	NOUN,OTHER
+litra	66	NOUN,OTHER
+mazvērtības	66	NOUN,OTHER
+nekļūdīgi	66	NOUN,OTHER
+nepaveicās	66	NOUN,OTHER
+ovācijas	66	NOUN,OTHER
+padaudz	66	OTHER
+pornozvaigznes	66	OTHER
+punci	66	NOUN,OTHER
+putukrējumu	66	NOUN,OTHER
+savējās	66	NOUN,OTHER
+smirdīgu	66	NOUN,OTHER
+titāniku	66	OTHER
+želeju	66	NOUN,OTHER
 pārbūvēja	65	OTHER	pārbūvēt
 ligue	65	OTHER
 nemetropoles	65	OTHER
@@ -42247,6 +42768,17 @@ uzklausīs	65	VERB	uzklausīt
 valsi	65	NOUN,OTHER	valsis
 jāvelta	65	VERB	veltīt
 vēlējušies	65	VERB	vēlēties
+iederētos	65	NOUN,OTHER
+kataraktas	65	NOUN,OTHER
+kopdzīvi	65	NOUN,OTHER
+nospēra	65	NOUN,OTHER
+odziņas	65	NOUN,OTHER
+pūliņi	65	NOUN,OTHER
+sašutuši	65	NOUN,OTHER
+simtprocentīgi	65	NOUN,OTHER
+stundiņu	65	NOUN,OTHER
+veseļojies	65	NOUN,OTHER
+šaudās	65	NOUN,OTHER
 bundeslīga	64	OTHER
 monarhi	64	NOUN,OTHER	monarhs
 vidējciemi	64	OTHER
@@ -43909,6 +44441,22 @@ visresnākajām	63	ADJECTIVE	resns
 visresnākajā	63	ADJECTIVE	resns
 visresnākajos	63	ADJECTIVE	resns
 visresnākajās	63	ADJECTIVE	resns
+aizrijies	63	NOUN,OTHER
+aproču	63	NOUN,OTHER
+atmazgāšanas	63	NOUN,OTHER
+gaidībās	63	NOUN,OTHER
+ikkatru	63	OTHER
+karbonādi	63	NOUN,OTHER
+mirgo	63	NOUN,OTHER
+nobijies	63	NOUN,OTHER
+nogulēju	63	NOUN,OTHER
+nogāztu	63	NOUN,OTHER
+palikšana	63	VERB
+piespraudes	63	NOUN,OTHER
+sokas	63	NOUN,OTHER
+sumināti	63	NOUN,OTHER
+visādā	63	NOUN,OTHER
+zīmītē	63	NOUN,OTHER
 ģinti	62	NOUN,OTHER	ģints
 prefektūras	62	OTHER
 šahiste	62	OTHER
@@ -44154,6 +44702,17 @@ vajaga	62	NOUN,VERB,OTHER
 šarmam	62	NOUN,OTHER	šarms
 šļūtene	62	NOUN,OTHER
 šūpuļa	62	NOUN,OTHER	šūpulis
+izbrīnīti	62	NOUN,OTHER
+iztraucēja	62	NOUN,OTHER
+neiederas	62	NOUN,OTHER
+pasauca	62	NOUN,OTHER
+pārtapis	62	NOUN,OTHER
+santīmus	62	NOUN,OTHER
+sarūpējis	62	NOUN,OTHER
+sasmalcinātu	62	NOUN,OTHER
+saziedoti	62	NOUN,OTHER
+spēkosies	62	NOUN,OTHER
+steroīdus	62	NOUN,OTHER
 viskrievijas	61	OTHER
 neolīta	61	OTHER
 vidējciems	61	OTHER
@@ -45103,6 +45662,24 @@ veidojam	61	VERB	veidot
 viešņa	61	NOUN,OTHER
 viltība	61	NOUN,OTHER
 ķīmijterapija	61	NOUN,OTHER
+anestēziju	61	NOUN,OTHER
+atstarotāju	61	NOUN,OTHER
+gran	61	NOUN,OTHER
+grasījās	61	NOUN,OTHER
+gulstas	61	NOUN,OTHER
+iegribas	61	NOUN,OTHER
+izkārtnes	61	NOUN,OTHER
+katrreiz	61	OTHER
+nerūp	61	NOUN,OTHER
+pamanījās	61	NOUN,OTHER
+plīša	61	NOUN,OTHER
+sastrīdējos	61	NOUN,OTHER
+savāda	61	NOUN,OTHER
+tonālā	61	NOUN,OTHER
+traucas	61	NOUN,OTHER
+uzprasās	61	NOUN,OTHER
+vafeļu	61	NOUN,OTHER
+vilinoši	61	NOUN,OTHER
 luhanskas	60	OTHER
 geschichte	60	OTHER
 lejassilēzijas	60	OTHER
@@ -47062,6 +47639,15 @@ uzsildīt	59	VERB
 vienosies	59	VERB	vienoties
 čeki	59	NOUN,OTHER	čeks
 čigāns	59	NOUN,OTHER
+avansu	59	NOUN,OTHER
+drebuļi	59	NOUN,OTHER
+garderobi	59	NOUN,OTHER
+iedeguma	59	NOUN,OTHER
+kojas	59	NOUN,OTHER
+nemūžam	59	OTHER
+pretlikumīgi	59	NOUN,OTHER
+sačakarēts	59	NOUN,OTHER
+sašutis	59	NOUN,OTHER
 bernhards	58	OTHER
 bavārijā	58	OTHER
 galējos	58	OTHER
@@ -48000,6 +48586,20 @@ vilkšanu	58	NOUN,OTHER	vilkšana
 vērsīsies	58	VERB	vērsties
 zeķubikses	58	NOUN,OTHER
 ģērbjas	58	VERB	ģērbties
+apdegumi	58	NOUN,OTHER
+birst	58	NOUN,OTHER
+iesakiet	58	NOUN,OTHER
+izskalo	58	NOUN,OTHER
+jāizsaka	58	NOUN,OTHER
+neklājas	58	NOUN,OTHER
+netaisnīgi	58	NOUN,OTHER
+nākamsezon	58	OTHER
+pavērs	58	NOUN,OTHER
+piedāvāšanu	58	NOUN,OTHER
+sameta	58	NOUN,OTHER
+skrituļslidām	58	NOUN,OTHER
+veikaliņš	58	OTHER
+ņirgāšanās	58	OTHER
 kātiņš	57	OTHER
 centrālamerikas	57	OTHER
 ietekmīgākajiem	57	ADJECTIVE	ietekmīgs
@@ -49238,6 +49838,24 @@ vibrācija	57	NOUN,OTHER
 viesībām	57	NOUN,OTHER	viesības
 zālienu	57	NOUN,OTHER	zāliens
 īsziņa	57	NOUN,OTHER
+iekāres	57	NOUN,OTHER
+ierastu	57	NOUN,OTHER
+iesēdies	57	NOUN,OTHER
+izspiešanu	57	NOUN,OTHER
+kutina	57	NOUN,OTHER
+lietpratēji	57	NOUN,OTHER
+mājīguma	57	NOUN,OTHER
+nepazīšanai	57	NOUN,OTHER
+plūškoka	57	NOUN,OTHER
+pārkāpējus	57	NOUN,OTHER
+pārnāk	57	NOUN,OTHER
+rindiņām	57	NOUN,OTHER
+savādākas	57	NOUN,OTHER
+sliecas	57	NOUN,OTHER
+totālu	57	NOUN,OTHER
+vērotāju	57	OTHER
+ļautiņi	57	NOUN,OTHER
+šķībi	57	NOUN,OTHER
 brestas	56	OTHER
 jaungvinejas	56	OTHER
 aizsargājamie	56	OTHER	aizsargāt
@@ -51424,6 +52042,26 @@ zemākajai	55	ADJECTIVE	zems
 ātrajos	55	ADJECTIVE	ātrs
 ātrajās	55	ADJECTIVE	ātrs
 čakli	55	ADJECTIVE	čakls
+aizskrēja	55	NOUN,OTHER
+autiņbiksītes	55	NOUN,OTHER
+bezjēgā	55	OTHER
+cilvēciņiem	55	OTHER
+erudītu	55	NOUN,OTHER
+grandiozā	55	NOUN,OTHER
+gurnu	55	NOUN,OTHER
+iesils	55	NOUN,OTHER
+iesācies	55	NOUN,OTHER
+korekta	55	NOUN,OTHER
+maksātāji	55	NOUN,OTHER
+nogurdinoša	55	NOUN,OTHER
+opus	55	NOUN,OTHER
+pārnācis	55	NOUN,OTHER
+satraucoši	55	NOUN,OTHER
+tizla	55	NOUN,OTHER
+triumfē	55	NOUN,OTHER
+vidusceļu	55	NOUN,OTHER
+viroterapijas	55	NOUN,OTHER
+vērotājiem	55	OTHER
 plakums	54	OTHER
 cctld	54	OTHER
 rubins	54	OTHER
@@ -52608,6 +53246,20 @@ tikumība	54	NOUN,OTHER
 veģetārietis	54	NOUN,OTHER
 šedevri	54	NOUN,OTHER	šedevrs
 šļūteni	54	NOUN,OTHER	šļūtene
+aizkustinoši	54	NOUN,OTHER
+apgrozās	54	NOUN,OTHER
+dzirkstošo	54	NOUN,OTHER
+fenomenāli	54	NOUN,OTHER
+gribētāji	54	NOUN,OTHER
+ietiepīgi	54	NOUN,OTHER
+kašķi	54	NOUN,OTHER
+konfidenciāli	54	NOUN,OTHER
+lakoniski	54	NOUN,OTHER
+lietpratēju	54	NOUN,OTHER
+mazumiņu	54	NOUN,OTHER
+melš	54	NOUN,OTHER
+pagodināts	54	NOUN,OTHER
+salūza	54	NOUN,OTHER
 pretuzbrukumu	53	OTHER
 jāņuguns	53	OTHER
 pievedceļš	53	OTHER
@@ -53114,6 +53766,28 @@ vieslekcija	53	NOUN,OTHER
 ķibele	53	NOUN,OTHER
 ņirgājās	53	VERB	ņirgāties
 štrunts	53	NOUN,OTHER
+apjucis	53	NOUN,OTHER
+banāli	53	NOUN,OTHER
+brūk	53	NOUN,OTHER
+formalitātēm	53	NOUN,OTHER
+gadīgais	53	OTHER
+gūšanai	53	OTHER
+izpriecām	53	NOUN,OTHER
+jaunlaulātie	53	NOUN,OTHER
+jelkad	53	OTHER
+konfidenciālu	53	NOUN,OTHER
+kumosu	53	NOUN,OTHER
+kālab	53	OTHER
+mēnešreižu	53	NOUN,OTHER
+negrasās	53	NOUN,OTHER
+olimpiešu	53	NOUN,OTHER
+pieķerti	53	NOUN,OTHER
+rosīga	53	NOUN,OTHER
+sajūsmināti	53	NOUN,OTHER
+spinātu	53	NOUN,OTHER
+uzdrošinājās	53	NOUN,OTHER
+čempis	53	OTHER
+ķimikālijām	53	NOUN,OTHER
 līdzenumi	52	OTHER
 kazimira	52	OTHER
 turīnā	52	OTHER
@@ -54373,6 +55047,34 @@ visļaunākais	52	ADJECTIVE	ļauns
 šaurajām	52	ADJECTIVE	šaurs
 šaurajos	52	ADJECTIVE	šaurs
 šaurajās	52	ADJECTIVE	šaurs
+atcerās	52	OTHER
+deklarēts	52	NOUN,OTHER
+dienišķo	52	NOUN,ADJECTIVE,OTHER
+feisbukā	52	NOUN,OTHER
+fiasko	52	NOUN,OTHER
+glazūru	52	NOUN,OTHER
+godprātīgi	52	NOUN,OTHER
+gurni	52	NOUN,OTHER
+iecerējuši	52	NOUN,OTHER
+izpaušanu	52	OTHER
+izskrēja	52	NOUN,OTHER
+majonēzes	52	NOUN,OTHER
+mūždien	52	OTHER
+nesenās	52	NOUN,OTHER
+noguldījuma	52	NOUN,OTHER
+nostāk	52	OTHER
+nostūros	52	NOUN,OTHER
+pamatīgāk	52	OTHER
+pavairāk	52	OTHER
+pieklājas	52	NOUN,OTHER
+puķītes	52	NOUN,OTHER
+rolleri	52	NOUN,OTHER
+sametās	52	NOUN,OTHER
+skapīši	52	NOUN,OTHER
+ātrumposmiem	52	NOUN,OTHER
+čips	52	NOUN,OTHER
+ēstgribu	52	NOUN,OTHER
+īrnieki	52	NOUN,OTHER
 palestīnā	51	OTHER
 dēj	51	OTHER	dēt
 konstantinopolē	51	OTHER
@@ -56982,6 +57684,27 @@ vispolitiskākajām	50	ADJECTIVE	politisks
 vispolitiskākajā	50	ADJECTIVE	politisks
 vispolitiskākajos	50	ADJECTIVE	politisks
 vispolitiskākajās	50	ADJECTIVE	politisks
+atraida	50	NOUN,OTHER
+atsvaidzinošu	50	NOUN,OTHER
+autogrāfu	50	NOUN,OTHER
+bundžas	50	NOUN,OTHER
+hemoroīdi	50	NOUN,OTHER
+iederēsies	50	NOUN,OTHER
+lateksa	50	NOUN,OTHER
+masē	50	NOUN,OTHER
+mēdzam	50	NOUN,OTHER
+mūsējās	50	NOUN,OTHER
+necieņu	50	NOUN,OTHER
+nicina	50	NOUN,OTHER
+norīkojumu	50	NOUN,OTHER
+pašsaprotamu	50	NOUN,OTHER
+piekļūšanas	50	OTHER
+piereģistrējos	50	NOUN,OTHER
+pūliņus	50	NOUN,OTHER
+rotaslietām	50	NOUN,OTHER
+skoliņa	50	OTHER
+trekno	50	NOUN,OTHER
+uzkopšanai	50	OTHER
 arheoloģiskajos	49	ADJECTIVE	arheoloģisks
 rezultatīvo	49	ADJECTIVE	rezultatīvs
 mitau	49	OTHER
@@ -58356,6 +59079,29 @@ vismazākajās	49	ADJECTIVE	mazs
 ļaunākajā	49	ADJECTIVE	ļauns
 ļaunākajos	49	ADJECTIVE	ļauns
 ļaunākajās	49	ADJECTIVE	ļauns
+apvainojas	49	NOUN,OTHER
+brīžam	49	OTHER
+dvēselīte	49	OTHER
+ieskrēju	49	NOUN,OTHER
+ietin	49	NOUN,OTHER
+istabiņu	49	OTHER
+izpelnās	49	NOUN,OTHER
+krāpniecību	49	NOUN,OTHER
+labrītiņ	49	OTHER
+laižas	49	NOUN,OTHER
+lolo	49	NOUN,OTHER
+mūspusē	49	NOUN,OTHER
+netīrumu	49	NOUN,OTHER
+nevērīgi	49	NOUN,OTHER
+pielūdzēju	49	NOUN,OTHER
+piepūšamās	49	NOUN,OTHER
+pārpildīti	49	NOUN,OTHER
+pārticības	49	NOUN,OTHER
+sakopšanu	49	NOUN,OTHER
+saudzīga	49	NOUN,OTHER
+ticīgais	49	NOUN,OTHER
+vaibstus	49	NOUN,OTHER
+ēdamistabas	49	NOUN,OTHER
 melngaiļa	48	OTHER
 popularizēja	48	OTHER	popularizēt
 florencē	48	PROPER_NOUN
@@ -59775,6 +60521,38 @@ tīrajā	48	ADJECTIVE	tīrs
 tīrajos	48	ADJECTIVE	tīrs
 tīrajās	48	ADJECTIVE	tīrs
 zemiski	48	ADJECTIVE	zemisks
+apartamentu	48	NOUN,OTHER
+apvainojumu	48	NOUN,OTHER
+atminos	48	NOUN,OTHER
+avansa	48	NOUN,OTHER
+dzīvnieciņi	48	OTHER
+elementāri	48	NOUN,OTHER
+ilglaicīga	48	NOUN,OTHER
+izprintēt	48	OTHER
+komandējuma	48	NOUN,OTHER
+kruīzā	48	NOUN,OTHER
+kuplas	48	NOUN,OTHER
+līmlenti	48	NOUN,OTHER
+maiguma	48	NOUN,OTHER
+mūslaiku	48	NOUN,OTHER
+netīrumiem	48	NOUN,OTHER
+nolaidību	48	NOUN,OTHER
+noskaidrošana	48	OTHER
+pielūdzēji	48	NOUN,OTHER
+posies	48	NOUN,OTHER
+pārpārēm	48	OTHER
+sabojājusies	48	NOUN,OTHER
+sagribas	48	NOUN,OTHER
+saspringumu	48	NOUN,OTHER
+spēcina	48	NOUN,OTHER
+trauciņu	48	NOUN,OTHER
+treileru	48	NOUN,OTHER
+uzkrājumiem	48	NOUN,OTHER
+valdzina	48	NOUN,OTHER
+valodiņa	48	OTHER
+vizinās	48	NOUN,OTHER
+zemapziņā	48	NOUN,OTHER
+ātrumposmu	48	NOUN,OTHER
 sastapās	47	OTHER	sastapties
 guberņās	47	OTHER
 ekstremitātes	47	OTHER
@@ -61287,6 +62065,27 @@ visfiziskākajā	47	ADJECTIVE	fizisks
 visfiziskākajos	47	ADJECTIVE	fizisks
 visfiziskākajās	47	ADJECTIVE	fizisks
 vērtīgāka	47	ADJECTIVE	vērtīgs
+apartamentiem	47	NOUN,OTHER
+apklusa	47	NOUN,OTHER
+honorāru	47	NOUN,OTHER
+iedomāto	47	NOUN,OTHER
+iedzīvi	47	NOUN,OTHER
+iekāri	47	NOUN,OTHER
+kredītvēsture	47	OTHER
+nedrošas	47	NOUN,OTHER
+nepalaidiet	47	OTHER
+paralimpiskā	47	OTHER
+piesakieties	47	NOUN,OTHER
+pozitīvismu	47	NOUN,OTHER
+pāršalca	47	NOUN,OTHER
+sakārojās	47	NOUN,OTHER
+steiku	47	NOUN,OTHER
+svecīti	47	NOUN,OTHER
+uzaugu	47	NOUN,OTHER
+uzkrīt	47	NOUN,OTHER
+visvarenais	47	NOUN,OTHER
+visvienkāršāk	47	OTHER
+šautriņas	47	NOUN,OTHER
 nostiprināšanās	46	OTHER
 blaus	46	OTHER
 ekspansiju	46	OTHER

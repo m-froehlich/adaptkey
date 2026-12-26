@@ -1,0 +1,5 @@
+# Words whose lemma link deliberately deviates from forms.tsv (word, lemma or nothing, reason).
+отпускного		keeps "отпускной" linked to "отпускная" (D-696)
+отпускное		keeps "отпускной" linked to "отпускная" (D-696)
+следкома		keeps "следком" linked to "следок" (D-696)
+взрос		keeps "взрасти" linked to "взрастить" (D-696)

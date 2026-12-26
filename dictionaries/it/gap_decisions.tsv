@@ -1,0 +1,14 @@
+# D-696: decisions made when reading the selection of gap_fill.py (word, "keep" or "drop", reason).
+porcodio	drop	a coarse word
+porcoddio	drop	a coarse word
+sopratutto	drop	a slip
+daccordo	drop	a slip
+khan	drop	a name
+colin	drop	a name
+curtis	drop	a name
+superman	drop	a name
+nobel	drop	a name
+nasa	drop	a name
+papua	drop	a name
+mecca	drop	a name
+voltaire	drop	a name

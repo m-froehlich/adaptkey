@@ -1,0 +1,234 @@
+# D-696: decisions made when reading the selection of gap_fill.py (word, "keep" or "drop", reason).
+daddy	keep	an ordinary word that is also a name or has a coarse sense
+grandma	keep	an ordinary word that is also a name or has a coarse sense
+grandpa	keep	an ordinary word that is also a name or has a coarse sense
+mama	keep	an ordinary word that is also a name or has a coarse sense
+heck	keep	an ordinary word that is also a name or has a coarse sense
+gosh	keep	an ordinary word that is also a name or has a coarse sense
+ouch	keep	an ordinary word that is also a name or has a coarse sense
+cola	keep	an ordinary word that is also a name or has a coarse sense
+bacon	keep	an ordinary word that is also a name or has a coarse sense
+billboard	keep	an ordinary word that is also a name or has a coarse sense
+booze	keep	an ordinary word that is also a name or has a coarse sense
+hooker	keep	an ordinary word that is also a name or has a coarse sense
+babe	keep	an ordinary word that is also a name or has a coarse sense
+kitty	keep	an ordinary word that is also a name or has a coarse sense
+berry	keep	an ordinary word that is also a name or has a coarse sense
+bros	keep	an ordinary word that is also a name or has a coarse sense
+goodnight	keep	an ordinary word that is also a name or has a coarse sense
+vista	keep	an ordinary word that is also a name or has a coarse sense
+joker	keep	an ordinary word that is also a name or has a coarse sense
+dang	keep	an ordinary word that is also a name or has a coarse sense
+nana	keep	an ordinary word that is also a name or has a coarse sense
+parkway	keep	an ordinary word that is also a name or has a coarse sense
+pricey	keep	an ordinary word that is also a name or has a coarse sense
+eureka	keep	an ordinary word that is also a name or has a coarse sense
+shorty	keep	an ordinary word that is also a name or has a coarse sense
+muffin	keep	an ordinary word that is also a name or has a coarse sense
+scrum	keep	an ordinary word that is also a name or has a coarse sense
+tweed	keep	an ordinary word that is also a name or has a coarse sense
+sassy	keep	an ordinary word that is also a name or has a coarse sense
+lama	keep	an ordinary word that is also a name or has a coarse sense
+mascara	keep	an ordinary word that is also a name or has a coarse sense
+mesa	keep	an ordinary word that is also a name or has a coarse sense
+commodore	keep	an ordinary word that is also a name or has a coarse sense
+emirates	keep	an ordinary word that is also a name or has a coarse sense
+antifa	keep	an ordinary word that is also a name or has a coarse sense
+botox	keep	an ordinary word that is also a name or has a coarse sense
+munch	keep	an ordinary word that is also a name or has a coarse sense
+hehe	keep	an ordinary word that is also a name or has a coarse sense
+welp	keep	an ordinary word that is also a name or has a coarse sense
+playhouse	keep	an ordinary word that is also a name or has a coarse sense
+jacuzzi	keep	an ordinary word that is also a name or has a coarse sense
+saucepan	keep	an ordinary word that is also a name or has a coarse sense
+trusty	keep	an ordinary word that is also a name or has a coarse sense
+goody	keep	an ordinary word that is also a name or has a coarse sense
+crusher	keep	an ordinary word that is also a name or has a coarse sense
+buttery	keep	an ordinary word that is also a name or has a coarse sense
+scrabble	keep	an ordinary word that is also a name or has a coarse sense
+boozer	keep	an ordinary word that is also a name or has a coarse sense
+confederacy	keep	an ordinary word that is also a name or has a coarse sense
+enigma	keep	an ordinary word that is also a name or has a coarse sense
+craven	keep	an ordinary word that is also a name or has a coarse sense
+nightcap	keep	an ordinary word that is also a name or has a coarse sense
+odyssey	keep	an ordinary word that is also a name or has a coarse sense
+midlands	keep	an ordinary word that is also a name or has a coarse sense
+toro	keep	an ordinary word that is also a name or has a coarse sense
+alfalfa	keep	an ordinary word that is also a name or has a coarse sense
+antichrist	keep	an ordinary word that is also a name or has a coarse sense
+bustle	keep	an ordinary word that is also a name or has a coarse sense
+cinder	keep	an ordinary word that is also a name or has a coarse sense
+coliseum	keep	an ordinary word that is also a name or has a coarse sense
+mandarin	keep	an ordinary word that is also a name or has a coarse sense
+swinger	keep	an ordinary word that is also a name or has a coarse sense
+swingers	keep	an ordinary word that is also a name or has a coarse sense
+salami	keep	an ordinary word that is also a name or has a coarse sense
+fuchsia	keep	an ordinary word that is also a name or has a coarse sense
+darlings	keep	an ordinary word that is also a name or has a coarse sense
+scruffy	keep	an ordinary word that is also a name or has a coarse sense
+loopy	keep	an ordinary word that is also a name or has a coarse sense
+tardy	keep	an ordinary word that is also a name or has a coarse sense
+dipper	keep	an ordinary word that is also a name or has a coarse sense
+popper	keep	an ordinary word that is also a name or has a coarse sense
+doughty	keep	an ordinary word that is also a name or has a coarse sense
+whittle	keep	an ordinary word that is also a name or has a coarse sense
+scone	keep	an ordinary word that is also a name or has a coarse sense
+yolo	keep	an ordinary word that is also a name or has a coarse sense
+letterman	keep	an ordinary word that is also a name or has a coarse sense
+cabana	keep	an ordinary word that is also a name or has a coarse sense
+panini	keep	an ordinary word that is also a name or has a coarse sense
+daffodil	keep	an ordinary word that is also a name or has a coarse sense
+minotaur	keep	an ordinary word that is also a name or has a coarse sense
+sunbeam	keep	an ordinary word that is also a name or has a coarse sense
+thrasher	keep	an ordinary word that is also a name or has a coarse sense
+croak	keep	an ordinary word that is also a name or has a coarse sense
+settee	keep	an ordinary word that is also a name or has a coarse sense
+primavera	keep	an ordinary word that is also a name or has a coarse sense
+gaffer	keep	an ordinary word that is also a name or has a coarse sense
+coachman	keep	an ordinary word that is also a name or has a coarse sense
+footman	keep	an ordinary word that is also a name or has a coarse sense
+postman	keep	an ordinary word that is also a name or has a coarse sense
+leapfrog	keep	an ordinary word that is also a name or has a coarse sense
+poltergeist	keep	an ordinary word that is also a name or has a coarse sense
+crackpot	keep	an ordinary word that is also a name or has a coarse sense
+baloney	keep	an ordinary word that is also a name or has a coarse sense
+beachside	keep	an ordinary word that is also a name or has a coarse sense
+bayside	keep	an ordinary word that is also a name or has a coarse sense
+presto	keep	an ordinary word that is also a name or has a coarse sense
+baller	keep	an ordinary word that is also a name or has a coarse sense
+thistles	keep	an ordinary word that is also a name or has a coarse sense
+frocks	keep	an ordinary word that is also a name or has a coarse sense
+grater	keep	an ordinary word that is also a name or has a coarse sense
+vitals	keep	an ordinary word that is also a name or has a coarse sense
+wince	keep	an ordinary word that is also a name or has a coarse sense
+spud	keep	an ordinary word that is also a name or has a coarse sense
+spuds	keep	an ordinary word that is also a name or has a coarse sense
+rager	keep	an ordinary word that is also a name or has a coarse sense
+sidewinder	keep	an ordinary word that is also a name or has a coarse sense
+kiddy	keep	an ordinary word that is also a name or has a coarse sense
+kiddie	keep	an ordinary word that is also a name or has a coarse sense
+raffles	keep	an ordinary word that is also a name or has a coarse sense
+shill	keep	an ordinary word that is also a name or has a coarse sense
+shirk	keep	an ordinary word that is also a name or has a coarse sense
+dodges	keep	an ordinary word that is also a name or has a coarse sense
+gouge	keep	an ordinary word that is also a name or has a coarse sense
+prude	keep	an ordinary word that is also a name or has a coarse sense
+scurry	keep	an ordinary word that is also a name or has a coarse sense
+heckler	keep	an ordinary word that is also a name or has a coarse sense
+rummage	keep	an ordinary word that is also a name or has a coarse sense
+smock	keep	an ordinary word that is also a name or has a coarse sense
+stickler	keep	an ordinary word that is also a name or has a coarse sense
+wipers	keep	an ordinary word that is also a name or has a coarse sense
+comforter	keep	an ordinary word that is also a name or has a coarse sense
+dryers	keep	an ordinary word that is also a name or has a coarse sense
+kennels	keep	an ordinary word that is also a name or has a coarse sense
+bloop	keep	an ordinary word that is also a name or has a coarse sense
+goad	keep	an ordinary word that is also a name or has a coarse sense
+chews	keep	an ordinary word that is also a name or has a coarse sense
+tingle	keep	an ordinary word that is also a name or has a coarse sense
+tooting	keep	an ordinary word that is also a name or has a coarse sense
+walker	keep	an ordinary word that is also a name or has a coarse sense
+cape	keep	an ordinary word that is also a name or has a coarse sense
+bush	keep	an ordinary word that is also a name or has a coarse sense
+limerick	keep	an ordinary word that is also a name or has a coarse sense
+masher	keep	an ordinary word that is also a name or has a coarse sense
+falcons	keep	an ordinary word that is also a name or has a coarse sense
+hawks	keep	an ordinary word that is also a name or has a coarse sense
+cowboys	keep	an ordinary word that is also a name or has a coarse sense
+bruins	keep	an ordinary word that is also a name or has a coarse sense
+reds	keep	an ordinary word that is also a name or has a coarse sense
+bender	keep	an ordinary word that is also a name or has a coarse sense
+billow	keep	an ordinary word that is also a name or has a coarse sense
+boos	keep	an ordinary word that is also a name or has a coarse sense
+bonkers	keep	an ordinary word that is also a name or has a coarse sense
+cram	keep	an ordinary word that is also a name or has a coarse sense
+grange	keep	an ordinary word that is also a name or has a coarse sense
+gent	keep	an ordinary word that is also a name or has a coarse sense
+huff	keep	an ordinary word that is also a name or has a coarse sense
+hammock	keep	an ordinary word that is also a name or has a coarse sense
+scruff	keep	an ordinary word that is also a name or has a coarse sense
+limo	keep	an ordinary word that is also a name or has a coarse sense
+corgi	keep	an ordinary word that is also a name or has a coarse sense
+sparky	keep	an ordinary word that is also a name or has a coarse sense
+tapper	keep	an ordinary word that is also a name or has a coarse sense
+diehard	keep	an ordinary word that is also a name or has a coarse sense
+grader	keep	an ordinary word that is also a name or has a coarse sense
+roaches	keep	an ordinary word that is also a name or has a coarse sense
+scrooge	keep	an ordinary word that is also a name or has a coarse sense
+raglan	keep	an ordinary word that is also a name or has a coarse sense
+daffy	keep	an ordinary word that is also a name or has a coarse sense
+gobble	keep	an ordinary word that is also a name or has a coarse sense
+golly	keep	an ordinary word that is also a name or has a coarse sense
+dork	keep	an ordinary word that is also a name or has a coarse sense
+dorks	keep	an ordinary word that is also a name or has a coarse sense
+siesta	keep	an ordinary word that is also a name or has a coarse sense
+loony	keep	an ordinary word that is also a name or has a coarse sense
+bullocks	keep	an ordinary word that is also a name or has a coarse sense
+greenhorn	keep	an ordinary word that is also a name or has a coarse sense
+nipped	keep	an ordinary word that is also a name or has a coarse sense
+nipping	keep	an ordinary word that is also a name or has a coarse sense
+dings	keep	an ordinary word that is also a name or has a coarse sense
+paleolithic	keep	an ordinary word that is also a name or has a coarse sense
+freemasonry	keep	an ordinary word that is also a name or has a coarse sense
+carboniferous	keep	an ordinary word that is also a name or has a coarse sense
+sneaky	keep	an ordinary word that is also a name or has a coarse sense
+pandora	keep	an ordinary word that is also a name or has a coarse sense
+mongers	keep	an ordinary word that is also a name or has a coarse sense
+strider	keep	an ordinary word that is also a name or has a coarse sense
+pitchforks	keep	an ordinary word that is also a name or has a coarse sense
+sudo	keep	an ordinary word that is also a name or has a coarse sense
+mooch	keep	an ordinary word that is also a name or has a coarse sense
+cheerio	keep	an ordinary word that is also a name or has a coarse sense
+saucepans	keep	an ordinary word that is also a name or has a coarse sense
+seahawks	drop	a brand, a team or a title
+steelers	drop	a brand, a team or a title
+mets	drop	a brand, a team or a title
+sixers	drop	a brand, a team or a title
+cavs	drop	a brand, a team or a title
+craigslist	drop	a brand, a team or a title
+kickstarter	drop	a brand, a team or a title
+ubuntu	drop	a brand, a team or a title
+crossfit	drop	a brand, a team or a title
+warcraft	drop	a brand, a team or a title
+gundam	drop	a brand, a team or a title
+spiderman	drop	a brand, a team or a title
+deadpool	drop	a brand, a team or a title
+thankyou	drop	a brand, a team or a title
+everytime	drop	a brand, a team or a title
+highschool	drop	a brand, a team or a title
+chapstick	drop	a brand, a team or a title
+chromebook	drop	a brand, a team or a title
+tylenol	drop	a brand, a team or a title
+macarena	drop	a brand, a team or a title
+lakers	drop	a brand, a team or a title
+yankees	drop	a brand, a team or a title
+knicks	drop	a brand, a team or a title
+starcraft	drop	a brand, a team or a title
+hearthstone	drop	a brand, a team or a title
+uber	drop	a brand, a team or a title
+mashable	drop	a brand, a team or a title
+mythos	drop	a German word or a name; an English row would keep German slips from being corrected
+tora	drop	a German word or a name; an English row would keep German slips from being corrected
+bein	drop	a German word or a name; an English row would keep German slips from being corrected
+tote	drop	a German word or a name; an English row would keep German slips from being corrected
+henne	drop	a German word or a name; an English row would keep German slips from being corrected
+intendant	drop	a German word or a name; an English row would keep German slips from being corrected
+morgenstern	drop	a German word or a name; an English row would keep German slips from being corrected
+schilling	drop	a German word or a name; an English row would keep German slips from being corrected
+adrenalin	drop	a German word or a name; an English row would keep German slips from being corrected
+biograph	drop	a German word or a name; an English row would keep German slips from being corrected
+metamorphose	drop	a German word or a name; an English row would keep German slips from being corrected
+quadrate	drop	a German word or a name; an English row would keep German slips from being corrected
+rajon	drop	a German word or a name; an English row would keep German slips from being corrected
+adorno	drop	a German word or a name; an English row would keep German slips from being corrected
+principia	drop	a German word or a name; an English row would keep German slips from being corrected
+gallus	drop	a German word or a name; an English row would keep German slips from being corrected
+auguste	drop	a German word or a name; an English row would keep German slips from being corrected
+leone	drop	a German word or a name; an English row would keep German slips from being corrected
+popper	drop	a German word or a name; an English row would keep German slips from being corrected
+degas	drop	a German word or a name; an English row would keep German slips from being corrected
+arnis	drop	a German word or a name; an English row would keep German slips from being corrected
+banja	drop	a German word or a name; an English row would keep German slips from being corrected
+spacey	drop	a German word or a name; an English row would keep German slips from being corrected
+maharishi	drop	a German word or a name; an English row would keep German slips from being corrected
+yorker	drop	a German word or a name; an English row would keep German slips from being corrected

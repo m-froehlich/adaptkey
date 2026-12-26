@@ -1,0 +1,6 @@
+# D-696: decisions made when reading the selection of gap_fill.py (word, "keep" or "drop", reason).
+http	drop	English word
+homo	drop	English word
+rinkēviča	drop	a surname
+porziņģa	drop	a surname
+indrašis	drop	a surname

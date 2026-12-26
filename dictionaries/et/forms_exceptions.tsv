@@ -1,0 +1,3 @@
+# Words whose lemma link deliberately deviates from forms.tsv (word, lemma or nothing, reason).
+kallit		keeps "kalli" linked to "kallis" (D-696)
+mõnusale		keeps "mõnus" linked to "mõnu" (D-696)
