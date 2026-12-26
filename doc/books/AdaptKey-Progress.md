@@ -1244,6 +1244,12 @@ its note lives under Older Rounds). Never read this section in full - locate per
   installiert; ohne Kill unverändert; Picker-Abbruch bleibt still. Push fährt der Nutzer.
 
 
+- **D-687 [Foreign Near-Miss Words] - IMPLEMENTED (1.6.14), device round pending:** an English word one slip away from a common
+  German one is corrected if something speaks for the slip: "bite" gives "bitte", "kan" "kann", "due" "die", and "day" "das" with a tap near
+  the border. Otherwise the mini-LLM decides, but only with a clear lead. `ForeignNearMiss` holds the rules, `CommitPlanner.nearMiss` finds
+  the sentence's language, and `AutocorrectBrake.leadFor` the measured leads. "due" left the shipped blacklist, also in existing
+  installations; "sue" had to stay. Measurement, decisions and the device round are in §11 of `foreign-near-miss-words.md`. Spec A-01.
+
 - **D-039-followup [Known Words Stay ("ich"/"och")] - RESOLVED (1.6.13), device-confirmed 2026-12-26:** a correctly
   typed "ich" became "och" at the space bar. The raw-coordinate fallback scored the tap again without the
   direction-specific offset caps of `resolveKey()`, so a tap near the i/o border went to "o", and `gap >= 0` was

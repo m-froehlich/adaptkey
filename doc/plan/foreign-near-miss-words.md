@@ -1,7 +1,7 @@
 # AdaptKey — Plan: Foreign Near-Miss Words (D-687)
 
-**Status: OPEN — plan created 2026-12-24 (D-687), direction agreed with the user in the planning chat
-of the same day. No code yet. The prerequisite, the "ich"/"och" fix (§2), is in since 1.6.13, device test passed on 2026-12-26.**
+**Status: IMPLEMENTED in 1.6.14 (2026-12-26), device round pending. The prerequisite (§2) is in since 1.6.13. §11 records what
+was measured and decided; where it differs from §3, §4 or §9, §11 holds.**
 
 Origin: the user typed "bitte", the second "t" did not register, and "bite" stayed uncorrected because it
 is an English word. "day" for "das" is the same class. The user wants English words in German text to
@@ -193,3 +193,53 @@ as before.
 - Detecting smeared double taps in the touch data: recorded in `backlog.md`.
 - Any change to the A-03 classifier or the C-23 threshold.
 - Correcting German typos towards foreign words.
+
+## 11. What was measured, decided and built (2026-12-26)
+
+All frequencies were recalibrated after this plan was written (D-688, D-696), so the pair lists were made anew with the real key
+adjacency (English frequency 50 and more, unknown in German, German target 300 and more).
+
+**Decisions of the user:**
+- **Double consonants: only from twice the frequency on.** 23 pairs, among them of/Off, has/Hass and began/begann, which would be wrong.
+  Corrected are bite, hate, kan, stat, heist, begin, bet and eight others; program and debate are not.
+- **Neighbouring keys keep the ratio of 75,** although it now covers 65 pairs instead of 36, among them def/der, dad/das and seo/sei. "due" is at
+  75.6. The mini-LLM's brake checks each of them in the sentence.
+- **The mini-LLM may bring a correction about** where nothing else speaks for a slip.
+
+**Findings that changed the plan:**
+- **"sue" stays on the shipped blacklist.** German knows "Sue" as well. Correcting it by rule would mean giving up the protection of
+  words both languages know, and that would rewrite 175 of them: "vpn" to "von", "kit" to "mit", "wine" to "eine". Only "due" is removed.
+- **The doubled word wins over the neighbouring key** without looking at the frequency; otherwise "kan" would give "man" and "heist" "meist".
+- A merely plausible verb form (D-115) does not protect here: "bite" would pass for a form of "bien". Real forms do (D-688).
+- A tap counts as evidence within about an eighth of the key width of the border (gap of -1.5). To be checked on the device.
+
+**The mini-LLM, measured** on the desktop with the shipped scoring code. Slips: a German word in example sentences from Wiktionary and the
+UD treebank replaced by the English one. Kept: English words and names that really occur in German sentences, and 40 made-up
+everyday and IT sentences ("Ich schreibe den Brief lieber in Word").
+
+| Neighbouring key, lead | slips corrected, of 1400 | right words changed, of 247 |
+|---|---|---|
+| 4 | 88 % | 24 |
+| 6 | 75 % | 7 |
+| **8** | **59 %** | **1** |
+| 10 | 39 % | 1 |
+
+| Only the pairs from ratio 75 on, lead | slips corrected, of 201 | right words changed, of 21 |
+|---|---|---|
+| 4 (the usual brake) | 99 % | 9 |
+| **6** | **96 %** | **2** |
+
+| Double consonant from ratio 2 on, lead | slips corrected, of 158 | right words changed, of 7 |
+|---|---|---|
+| **2** | **92 %** | **3** |
+| 4 | 77 % | 2 |
+
+Double consonants below ratio 2 are offered with a lead of 8 too, which repairs few of them (7 of 85).
+
+**Cost:** about 5 more questions per 100 words. A foreign word is asked about from three letters on while typing, a shorter one after a pause.
+
+**Limits:** the leads were chosen on the same cases they are judged by; few examples of right words in the two smaller tables; the slips
+are synthetic.
+
+**Device round:** "bite", "hate" and "kan" in German; the same after an English word; undo. "day" with sloppy and with clean taps. "Word",
+"fork", "inline" and "sort" typed cleanly in a sentence that means them must stay, with and without the mini-LLM. The log line is `nearMiss:`.

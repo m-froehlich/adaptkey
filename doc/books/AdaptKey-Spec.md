@@ -2057,8 +2057,21 @@ same protection applies to an unknown-but-plausible regular adjective comparativ
 positive (e.g. "zuversichtlicher" from "zuversichtlich") - excluding a positive that resolves to a noun,
 since German nouns take no comparative/superlative degree at all. This
 protection is removed entirely for a blacklisted word (A-04) - the bundled blacklist deliberately includes a
-few cross-language confusables (e.g. `due`, `sue`, `ddr`, `aks`) specifically so ordinary autocorrect can win
+few cross-language confusables (e.g. `sue`, `ddr`, `aks`) specifically so ordinary autocorrect can win
 over them despite each being a genuine dictionary entry in some language.
+
+D-687: **a foreign word one slip away from a common German word is corrected if something speaks for the slip.** Otherwise a word
+that another installed language knows (frequency 50 and more) stays as typed. The exception needs a German word with a frequency of
+300 and more (`ForeignNearMiss`):
+- **One consonant typed once instead of twice** ("bite" gives "bitte"): corrected if the German word is at least twice as frequent. It wins
+  over a word with a neighbouring key, however frequent that is ("kan" gives "kann", not "man").
+- **A neighbouring key** ("day" gives "das"): corrected if the tap was near the border to that key, or if the German word is at least 75
+  times as frequent ("due" gives "die").
+- **Everything else** is left to the mini-LLM, see §53. Without it the word stays.
+- **Nothing is corrected** after a clearly foreign word: the last word of the sentence so far that only one of the languages knows
+  decides, looking back four words. The same holds for words in capitals, for a word German knows itself ("vpn", "kit"), and after an undo (A-07).
+- A foreign word is still never learned. The commit log shows the decision as `nearMiss:`.
+- Only in German; other languages need a review of their word pairs first (`LanguageRules.correctsForeignNearMisses`).
 
 D-403: the 100× override above never fires against a word the user has personally taught the keyboard -
 whether fully self-taught (W-01) or a deliberately different-cased override of an otherwise-bundled entry
@@ -2177,7 +2190,7 @@ that used to read as "sometimes no chips at all".
 ### A-04 - Blacklist for Unwanted Words
 Words can be permanently excluded from suggestions and autocorrect. The blacklist is persisted in SQLite and
 survives app updates, with a category distinction between a bundled entry and a user-added one. A small
-bundled cross-language-confusables set (`due`, `sue`, `ddr`, `aks`) is seeded by default (see A-01).
+bundled cross-language-confusables set (`sue`, `ddr`, `aks`, ...) is seeded by default (see A-01).
 Blacklisting keeps a word typeable/known while it can never surface as its own suggestion again. D-442:
 English curates its own small, separate bundled set too (`ij`, `iz`, `iy`, `ae`, `ne` - short tokens confirmed
 not to be real standalone English words, found via a real QWERTY-keyboard-adjacency confusables scan) - each
@@ -4687,7 +4700,7 @@ That is every language but German and the five of D-698 below; in ten others the
   next-word prediction has always learned, so deleting them there deletes them here.
 - **Adjectives** cost a second question, asked only if one is among the suggestions.
 - **Typed letters are never taken back,** but the vowel may change ("Hau" offers "Häuser" after "drei").
-- **No silent changes:** the mini-LLM never changes committed text and never makes a correction of its own.
+- **No silent changes:** the mini-LLM never changes committed text and never makes up a correction of its own.
 - **A brake for autocorrect** (D-695, `AutocorrectBrake`): before a word the dictionary does not know is corrected, the mini-LLM compares it
   with the correction in the sentence. Unless the correction is clearly better, the typed word stays, is not split either, and the bar
   no longer announces a correction. It is asked in the background once the letters are no longer the beginning of a known word, or after
@@ -4696,6 +4709,9 @@ That is every language but German and the five of D-698 below; in ten others the
   trustworthy, they are scored with the same question. One of them replaces the most frequent one if it is clearly better, and the bar
   announces it with amber letters. German, English, Spanish, French, Portuguese, Romanian, Russian, Greek, Polish, Indonesian
   (`LanguageRules.llmChoosesCorrection`). The brake decides first and as before.
+- **Foreign near-miss words** (D-687, A-01): the brake also works for them, but the correction needs a lead of 6 if only its frequency
+  speaks for it, and of 2 after a slip with a double consonant or a tap near the border. If nothing speaks for a slip ("word" or "wird"), the
+  mini-LLM may bring the correction about with a lead of 8. The bar then announces it with amber letters. Without an answer the word stays.
 - **Swapped letters** (D-698, without the mini-LLM): two neighbouring letters that changed places count as one slip with the cost of a
   missing letter, in autocorrect and in the bar ("nahc" gives "nach"), also at the start of a word ("ide" gives "die"). A slip to a
   neighbouring key still counts as closer, and a known word is never corrected this way.

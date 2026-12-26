@@ -660,7 +660,7 @@ PROPER_NOUN identically), so golden set Vorher = Nachher on every floor is the e
 not a failure - the payoff is the later curve split. (5) Sweep your own follow-ups: orphaned
 lemma links into dropped heads (de: 59 EN-plural forms), sibling-bigram hygiene per D-584
 (de: 508 rows), and NEW cost-1 silent pairs created by casing renames - legit-word-vs-legit-word
-pairs take the curated confusables waiver (de: alge/maa/beete joining due/sue/ddr/aks; mind the
+pairs take the curated confusables waiver (de: alge/maa/beete joining sue/ddr/aks; mind the
 gate's duplicate check - lower() puts ß-adjacent renames like Große next to große). (6) Gate must
 pass both cuts; ledger + version.txt + catalog + push per the §7c bump discipline. A language
 whose plain-NOUN class is smaller books less work - the procedure counts, not the yield.
