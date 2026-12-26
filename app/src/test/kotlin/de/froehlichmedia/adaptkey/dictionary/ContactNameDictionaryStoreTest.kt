@@ -46,6 +46,15 @@ class ContactNameDictionaryStoreTest {
     }
 
     @Test
+    fun `a glide stroke reaches contact names, each one once`() {
+        base.putWord(WordEntry("Sabine", 47L))
+        base.putWord(WordEntry("sagen", 1000L))
+        names("Sabine", "Simone", "Sandra")
+
+        assertEquals(listOf("Sabine", "Simone"), store.wordsBetween(setOf('s'), setOf('e')).map { it.word }.sorted())
+    }
+
+    @Test
     fun `a near miss of a contact name is offered the name`() {
         base.putWord(WordEntry("sagen", 1000L))
         names("Sabine")

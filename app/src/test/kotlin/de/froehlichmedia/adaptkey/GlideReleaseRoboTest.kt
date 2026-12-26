@@ -14,6 +14,8 @@ import de.froehlichmedia.adaptkey.emoji.EmojiDatasetLoader
 import de.froehlichmedia.adaptkey.glide.GlidePoint
 import de.froehlichmedia.adaptkey.keyboard.AdaptKeyboardView
 import de.froehlichmedia.adaptkey.language.Language
+import de.froehlichmedia.adaptkey.prediction.llama.LlamaNwpEngine
+import de.froehlichmedia.adaptkey.prediction.llama.LlmSession
 import de.froehlichmedia.adaptkey.suggestion.SuggestionController
 import org.junit.Assert.assertEquals
 import org.junit.Before
@@ -24,6 +26,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
+import java.time.Duration
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.ExecutorService
 
@@ -201,5 +204,118 @@ class GlideReleaseRoboTest {
         deliverResults()
         assertEquals("hell ", text())
         assertEquals("", composing())
+    }
+    
+    private class FakeNative(private val preferred: String) : LlamaNwpEngine.Native {
+        
+        val asked = ArrayList<List<String>>()
+        
+        override fun loadModel(path: String, nCtx: Int, nThreads: Int): Boolean = true
+        
+        override fun scoreForms(text: String, forms: List<String>, budgetMs: Int, request: Int): FloatArray {
+            asked.add(listOf(text) + forms)
+            return floatArrayOf(LlamaNwpEngine.STATUS_OK) + forms.map { if (it == preferred) 0f else -5f }
+        }
+        
+        override fun cancelScoring(request: Int) = Unit
+        
+        override fun getCpuVariant(): String = "test"
+        
+        override fun close() = Unit
+    }
+    
+    /** A German field with "ich warte auf " in it, "doch" and "dich" in the dictionary, and a model that prefers one word. */
+    private fun withModel(preferred: String): FakeNative {
+        val native = FakeNative(preferred)
+        val store = InMemoryDictionaryStore()
+        store.putWord(WordEntry("doch", 9000L))
+        store.putWord(WordEntry("dich", 1000L))
+        inject(AdaptKeyService::class.java, "activeLanguage", Language.GERMAN)
+        inject(AdaptKeyService::class.java, "llmSession", LlmSession(LlamaNwpEngine.create(native), { "/model.gguf" }, { 0L }))
+        call("installStores", mapOf(Language.ENGLISH to InMemoryDictionaryStore(), Language.GERMAN to store))
+        inject(AdaptKeyService::class.java, "activeLanguage", Language.GERMAN)
+        inject(AdaptKeyService::class.java, "dictionaryStore", store)
+        inject(AdaptKeyService::class.java, "llmModelStamp", 1L)
+        connection.commitText("ich warte auf ", 1)
+        return native
+    }
+    
+    /** A stroke whose third point lies between "o" and "i", so that both words fit equally well. */
+    private fun ambiguousStroke(): List<GlidePoint> {
+        val keys = view.glideKeyGeometry()
+        val (o, i) = keys.centerOf('o')!! to keys.centerOf('i')!!
+        val between = GlidePoint((o.x + i.x) / 2, (o.y + i.y) / 2)
+        val path = listOf(keys.centerOf('d')!!, between, keys.centerOf('c')!!, keys.centerOf('h')!!)
+        return path.zipWithNext().flatMap { (a, b) -> (0..10).map { GlidePoint(a.x + (b.x - a.x) * it / 10, a.y + (b.y - a.y) * it / 10) } }
+    }
+    
+    private fun awaitModel() {
+        (field(AdaptKeyService::class.java, "llmExecutor") as ExecutorService).submit {}.get()
+    }
+    
+    private fun glideAmbiguously() {
+        view.onGlideListener!!.onGlideStrokeStarted()
+        view.onGlideListener!!.onGlideUpdate(ambiguousStroke())
+        deliverResults()
+        assertEquals("doch", composing())
+        view.onGlideListener!!.onGlideReleased(ambiguousStroke(), "doch")
+        deliverResults()
+    }
+    
+    @Suppress("UNCHECKED_CAST")
+    private fun chips() = field(AdaptKeyService::class.java, "lastPushedSuggestionItems") as List<SuggestionController.DisplayItem>
+    
+    @Test
+    fun `the model decides between words of the same shape, in amber`() {
+        val native = withModel("dich")
+        glideAmbiguously()
+        awaitModel()
+        shadowOf(Looper.getMainLooper()).idle()
+        assertEquals("dich", composing())
+        assertEquals(listOf("dich", "doch"), chips().take(2).map { it.word })
+        assertEquals(listOf(true, false), chips().take(2).map { it.fromLlm })
+        assertEquals(listOf("\nich warte auf", "doch", "dich"), native.asked.last())
+        boundary()
+        assertEquals("ich warte auf dich ", text())
+    }
+    
+    @Test
+    fun `without a clear preference the best shape stays`() {
+        withModel("doch")
+        glideAmbiguously()
+        awaitModel()
+        shadowOf(Looper.getMainLooper()).idle()
+        assertEquals("doch", composing())
+        assertEquals(false, chips().any { it.fromLlm })
+    }
+    
+    @Test
+    fun `an answer after the word boundary changes nothing`() {
+        withModel("dich")
+        val blocker = CountDownLatch(1)
+        (field(AdaptKeyService::class.java, "llmExecutor") as ExecutorService).execute { blocker.await() }
+        glideAmbiguously()
+        boundary()
+        assertEquals("ich warte auf doch ", text())
+        blocker.countDown()
+        awaitModel()
+        shadowOf(Looper.getMainLooper()).idle()
+        assertEquals("ich warte auf doch ", text())
+    }
+    
+    @Test
+    fun `an answer after the waiting time still changes an unchanged preview`() {
+        withModel("dich")
+        val blocker = CountDownLatch(1)
+        (field(AdaptKeyService::class.java, "llmExecutor") as ExecutorService).execute { blocker.await() }
+        glideAmbiguously()
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(300))
+        assertEquals("doch", composing())
+        blocker.countDown()
+        awaitModel()
+        shadowOf(Looper.getMainLooper()).idle()
+        assertEquals("dich", composing())
+        boundary()
+        assertEquals("ich warte auf dich ", text())
     }
 }

@@ -107,6 +107,17 @@ class GlideRecognizerTest {
     }
 
     @Test
+    fun `a rare word is found among thousands of frequent ones with the same first letter`() {
+        val store = InMemoryDictionaryStore()
+        for (a in 'a'..'z') for (b in 'a'..'z') for (c in "aeiou") store.putWord(WordEntry("s$a$c$b", 5000L))
+        store.putWord(WordEntry("sofa", 3L))
+        store.learn("Selma", null)
+        val recognizer = GlideRecognizer(store, geometry, Umlaut)
+        assertTrue(recognizer.candidates(noisyTrace("sofa", sigma = 4.0, seed = 3L)).any { it.word == "sofa" })
+        assertEquals("Selma", recognizer.candidates(noisyTrace("selma", sigma = 4.0, seed = 4L)).first().word)
+    }
+    
+    @Test
     fun `heavier noise still keeps the right word at position 1 for a long word`() {
         val store = store(
             "vermutlich" to 2900L, "vermuten" to 2200L, "vermieten" to 900L,

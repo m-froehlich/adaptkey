@@ -83,6 +83,17 @@ class ContactNameDictionaryStore(
         return if (merged.size > limit) merged.subList(0, limit).toList() else merged
     }
 
+    override fun wordsBetween(first: Set<Char>, last: Set<Char>): List<WordEntry> {
+        val base = delegate.wordsBetween(first, last)
+        val names = names()
+        if (names.isEmpty()) {
+            return base
+        }
+        val known = base.mapTo(HashSet()) { it.word.lowercase() }
+        val matches = first.flatMap { names.byPrefix(it.toString(), names.size) }.filter { it.last().lowercaseChar() in last && known.add(it.lowercase()) }
+        return base + matches.map(::nameEntry)
+    }
+
     override fun isKnownWord(word: String): Boolean {
         return delegate.isKnownWord(word) || names().contains(word)
     }

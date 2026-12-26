@@ -310,6 +310,19 @@ class SqliteDictionaryStoreRoboTest {
     }
     
     @Test
+    fun wordsBetweenFindsEveryWordOnceWithTheLearnedSpellingD695() {
+        val store = store("between.db")
+        listOf("Hund" to 50L, "hand" to 20L, "Hunde" to 30L, "rund" to 9L, "Übel" to 5L).forEach { (word, frequency) -> store.putWord(WordEntry(word, frequency)) }
+        store.learn("HUND", null)
+        store.learn("Hild", null)
+        val words = store.wordsBetween(setOf('h'), setOf('d')).associate { it.word to it.frequency }
+        assertEquals(setOf("HUND", "hand", "Hild"), words.keys)
+        assertTrue(words.getValue("HUND") > 50L)
+        assertEquals(listOf("Übel"), store.wordsBetween(setOf('u', 'ü'), setOf('l')).map { it.word })
+        store.close()
+    }
+    
+    @Test
     fun learnedFollowersTellsOnlyWhatTheUserHasWrittenD694() {
         val store = store("learned-followers.db")
         store.putWord(WordEntry("Nachbar", 3L))

@@ -113,6 +113,7 @@ import de.froehlichmedia.adaptkey.gesture.SwipeDirection
 import de.froehlichmedia.adaptkey.gesture.WordBoundary
 import de.froehlichmedia.adaptkey.gesture.WordExtent
 import de.froehlichmedia.adaptkey.glide.GlideCandidate
+import de.froehlichmedia.adaptkey.glide.GlideChoice
 import de.froehlichmedia.adaptkey.glide.GlideCommitPolicy
 import de.froehlichmedia.adaptkey.glide.GlideKeyGeometry
 import de.froehlichmedia.adaptkey.glide.GlidePoint
@@ -1455,6 +1456,18 @@ class AdaptKeyService : InputMethodService() {
         }
     }
     
+    /** The text before the current word as the mini-LLM reads it, see [CasusContext.of]. */
+    private fun textBeforeToken(): String? {
+        // The token's own context is short; a longer text is read only once per place.
+        val short = tokenContextBefore.length < MAX_CONTEXT_LOOKBACK || '\n' in tokenContextBefore
+        val before = if (short || CasusContext.of(tokenContextBefore) == null) {
+            tokenContextBefore
+        } else {
+            currentInputConnection?.getTextBeforeCursor(CasusContext.LOOKBACK + composingCursor, 0)?.dropLast(composingCursor) ?: ""
+        }
+        return CasusContext.of(before)
+    }
+    
     /**
      * Asks for the case of the word being typed, unless that has happened already.
      *
@@ -1469,16 +1482,7 @@ class AdaptKeyService : InputMethodService() {
             return null
         }
         keepLlmWarm()
-        val text = asked ?: run {
-            // The token's own context is short; a longer text is read only once per place.
-            val short = tokenContextBefore.length < MAX_CONTEXT_LOOKBACK || '\n' in tokenContextBefore
-            val before = if (short || CasusContext.of(tokenContextBefore) == null) {
-                tokenContextBefore
-            } else {
-                currentInputConnection?.getTextBeforeCursor(CasusContext.LOOKBACK + composingCursor, 0)?.dropLast(composingCursor) ?: ""
-            }
-            CasusContext.of(before)
-        } ?: return null
+        val text = asked ?: textBeforeToken() ?: return null
         // The first letter means typing. A longer word was tapped into, and the finger may still be moving the caret.
         val restMs = if (input.length <= 1 || caretRests) 0L else CASUS_REST_MS
         casus.ask(text, casusEngine(), restMs, CASUS_LIMIT_WHILE_TYPING_MS, useLearned = !incognitoEffective)
@@ -5094,6 +5098,12 @@ class AdaptKeyService : InputMethodService() {
     @Volatile
     private var glideGeneration = 0
     private var glideLayout: GlideKeyGeometry? = null
+    
+    /** D-695: serves one stroke, only on [glideExecutor]; it keeps the words between the stroke's end keys. */
+    private var glideRecognizer: GlideRecognizer? = null
+    
+    /** D-695: the text before the stroke's word for the mini-LLM, or null if it is not to be asked. */
+    private var glideText: String? = null
     private var glideCandidates: List<GlideCandidate> = emptyList()
     
     /**
@@ -5120,13 +5130,26 @@ class AdaptKeyService : InputMethodService() {
      * @param inferredSequence the stroke's inferred letter sequence, the unknown-word fallback
      * @param upperArmed whether Shift was armed at the release (it is spent there)
      * @param preview the composing text at the release - a result only applies while it is unchanged
+     * @param text D-695: the text before the word if the mini-LLM may be asked, else null
      */
     private class GlideFinalPass(
         val task: FutureTask<List<GlideCandidate>>,
         val inferredSequence: String,
         val upperArmed: Boolean,
-        val preview: String
-    )
+        val preview: String,
+        val text: String?
+    ) {
+        
+        /** D-695: the word the mini-LLM prefers to the stroke's best one. */
+        var choice: String? = null
+        
+        /** The words shown and the word parked once the pass was applied; the parked one tells whether a late answer still matters. */
+        var results: List<GlideCandidate> = emptyList()
+        var pending: GlidePendingCommit? = null
+        
+        /** @return the words with the preferred one in front */
+        fun ranked(): List<GlideCandidate> = results.sortedByDescending { it.word == choice }
+    }
     
     // D-401-followup: the newline-based fallback path's own de-duplication, now that the view reports every
     // motion event rather than only the ones that changed these totals (the screen-space path needs the
@@ -5277,6 +5300,13 @@ class AdaptKeyService : InputMethodService() {
         captureTokenContext(ic)
         resetWordEndShift()
         reclaimSurroundingWord(ic, null)
+        glideRecognizer = glideLayout?.let { GlideRecognizer(dictionaryStore, it, diacriticFoldingFor(activeLanguage)) }
+        glideText = if (canAskLlm()) textBeforeToken() else null
+        glideText?.let { text ->
+            // Lets the model read the text while the finger is still moving; at the release only the words are left to compare.
+            keepLlmWarm()
+            runLlm { scoreForms(text, listOf(GLIDE_WARM_UP_WORD), LlamaNwpEngine.SCORE_LIMIT_MS) }
+        }
     }
     
     /**
@@ -5327,11 +5357,9 @@ class AdaptKeyService : InputMethodService() {
      * what went in, what came out, what was superseded.
      */
     private fun scheduleGlideRecognition(points: List<GlidePoint>) {
-        val layout = glideLayout ?: return
+        val recognizer = glideRecognizer ?: return
         val trace = GlideTrace.resample(points) ?: return
         val generation = ++glideGeneration
-        val store = dictionaryStore
-        val folding = diacriticFoldingFor(activeLanguage)
         val previous = previousWord
         val previousPrevious = previousPreviousWord
         diag(
@@ -5340,7 +5368,7 @@ class AdaptKeyService : InputMethodService() {
                 "prev=$previous prevPrev=$previousPrevious"
         )
         glideExecutor.execute {
-            val results = GlideRecognizer(store, layout, folding).candidates(
+            val results = recognizer.candidates(
                 trace, previous, previousPrevious, isCancelled = { generation != glideGeneration }
             )
             handler.post {
@@ -5367,7 +5395,7 @@ class AdaptKeyService : InputMethodService() {
      * exists). No candidates yet (the very first request still in flight): nothing is shown and
      * nothing is written.
      */
-    private fun applyGlidePreview(results: List<GlideCandidate>) {
+    private fun applyGlidePreview(results: List<GlideCandidate>, choice: String? = null) {
         val ic = currentInputConnection ?: return
         val top = results.firstOrNull() ?: return
         val word = top.word
@@ -5383,13 +5411,26 @@ class AdaptKeyService : InputMethodService() {
         // every tap-coordinate consumer already treats the length mismatch as "no candidates".
         composingCursor = composing.length
         updateComposing(ic)
+        showGlideChips(results, choice)
+    }
+    
+    /**
+     * Shows the words of a stroke.
+     *
+     * @param results the words, the one in the preview first
+     * @param choice D-695: the word the mini-LLM preferred; the letters that differ from the stroke's best word are amber
+     */
+    private fun showGlideChips(results: List<GlideCandidate>, choice: String?) {
+        val replaced = results.filter { it.word != choice }.maxByOrNull { it.score }?.word
         // The pinned live candidate ahead of its alternates (plan §3: S-01/S-06 alternate-content
         // precedence, pushed directly past the ordinary pipeline like every other takeover).
         val chips = results.take(GLIDE_BAR_CANDIDATES).mapIndexed { index, candidate ->
             SuggestionController.DisplayItem(
                 candidate.word,
                 if (index == 0) SuggestionController.Kind.GLIDE_CANDIDATE else SuggestionController.Kind.NORMAL,
-                candidate.word
+                candidate.word,
+                fromLlm = candidate.word == choice,
+                llmDiffStart = if (candidate.word == choice && replaced != null) Tier3OriginMarking.diffStart(replaced, candidate.word) else -1
             )
         }
         setSuggestionBarItems(chips)
@@ -5460,19 +5501,76 @@ class AdaptKeyService : InputMethodService() {
         val upperArmed = isUpperArmed()
         consumeShift()
         resolveGlideRelease(glideCandidates, inferredSequence, upperArmed)
-        val layout = glideLayout ?: return
+        val recognizer = glideRecognizer ?: return
+        val keyPitch = glideLayout?.minKeyPitch ?: return
         val trace = GlideTrace.resample(points) ?: return
-        val recognizer = GlideRecognizer(dictionaryStore, layout, diacriticFoldingFor(activeLanguage))
+        val store = dictionaryStore
         val previous = previousWord
         val previousPrevious = previousPreviousWord
         val pass = GlideFinalPass(
             FutureTask { recognizer.candidates(trace, previous, previousPrevious) },
-            inferredSequence, upperArmed, composing.toString()
+            inferredSequence, upperArmed, composing.toString(), glideText
         )
         glideFinalPass = pass
         glideExecutor.execute {
+            val startedAt = SystemClock.elapsedRealtime()
             pass.task.run()
-            handler.post { settleGlideFinalPass(pass) }
+            val passMs = SystemClock.elapsedRealtime() - startedAt
+            val close = if (pass.text == null) {
+                emptyList()
+            } else {
+                // The model does not know learned names. A word of the dictionary may be replaced, however often it was written.
+                GlideChoice.closeWords(runCatching { pass.task.get() }.getOrDefault(emptyList()), keyPitch) { !store.isBundledWord(it) }
+            }
+            handler.post {
+                diag("AdaptKeyGlide", "final: ms=$passMs close=$close")
+                askAboutGlide(pass, close)
+            }
+        }
+    }
+    
+    /**
+     * D-695: lets the mini-LLM decide a close case. The preview waits for it a moment, so that it changes only once after the
+     * release. A later answer still counts, see [onGlideChoice].
+     *
+     * @param pass the finished pass
+     * @param close the words to compare, empty if there is nothing to decide
+     */
+    private fun askAboutGlide(pass: GlideFinalPass, close: List<String>) {
+        val text = pass.text
+        if (close.isEmpty() || text == null || glideFinalPass !== pass) {
+            settleGlideFinalPass(pass)
+            return
+        }
+        handler.postDelayed({ if (glideFinalPass === pass) settleGlideFinalPass(pass) }, GLIDE_CHOICE_HOLD_MS)
+        runLlm {
+            val spellings = GlideChoice.spellings(close)
+            val scores = (scoreForms(text, spellings, LlamaNwpEngine.SCORE_LIMIT_MS) as? FormScores.Scored)?.values
+            val choice = scores?.let { GlideChoice.better(close, spellings.zip(it).toMap()) }
+            handler.post { onGlideChoice(pass, choice) }
+        }
+    }
+    
+    /**
+     * D-695: the mini-LLM's answer. In time it is applied together with the complete stroke. After that it still changes the
+     * preview if that has not changed since the release, otherwise only the chips. A committed or edited word stays.
+     *
+     * @param pass the pass of the stroke
+     * @param choice the better word, or null to keep the stroke's best one
+     */
+    private fun onGlideChoice(pass: GlideFinalPass, choice: String?) {
+        pass.choice = choice
+        diag("AdaptKeyGlide", "llm: choice=$choice late=${glideFinalPass !== pass}")
+        if (glideFinalPass === pass) {
+            settleGlideFinalPass(pass)
+        } else if (choice != null && pass.pending != null && glidePendingCommit === pass.pending) {
+            if (pass.results.first().word == pass.preview) {
+                applyGlidePreview(pass.ranked(), choice)
+                resolveGlideRelease(pass.ranked(), pass.inferredSequence, pass.upperArmed)
+            } else {
+                val ranked = pass.ranked()
+                showGlideChips(listOf(ranked[1], ranked[0]) + ranked.drop(2), choice)
+            }
         }
     }
     
@@ -5498,8 +5596,10 @@ class AdaptKeyService : InputMethodService() {
             emptyList()
         }
         if (results.isNotEmpty() && composing.toString() == pass.preview) {
-            applyGlidePreview(results)
-            resolveGlideRelease(results, pass.inferredSequence, pass.upperArmed)
+            pass.results = results
+            applyGlidePreview(pass.ranked(), pass.choice)
+            resolveGlideRelease(pass.ranked(), pass.inferredSequence, pass.upperArmed)
+            pass.pending = glidePendingCommit
         }
         // D-623: the stroke resolved to a real word - the "mein Wisch hat funktioniert" moment,
         // whatever path later commits it (the delimiter via finalizeAndCommit or the GLIDE_CANDIDATE
@@ -12531,6 +12631,12 @@ class AdaptKeyService : InputMethodService() {
         
         // D-690: how long a word boundary reached right after the release waits for the definitive pass.
         private const val GLIDE_FINAL_PASS_MAX_WAIT_MS = 100L
+        
+        /** D-695: so long the preview waits after the release for the mini-LLM's decision. */
+        private const val GLIDE_CHOICE_HOLD_MS = 250L
+        
+        /** D-695: any short word; asking about it makes the model read the text before. */
+        private const val GLIDE_WARM_UP_WORD = "und"
         
         // D-401-followup (§473): how many proposals driveCursorControlServo() may make for one target point
         // before giving up on it. Only ever reached by an editor whose reported caret positions do not

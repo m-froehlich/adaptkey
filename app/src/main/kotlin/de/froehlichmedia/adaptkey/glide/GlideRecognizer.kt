@@ -28,13 +28,11 @@ import kotlin.math.ln
  * per-word tables: the only per-candidate work is building the ideal polyline (cheap) and one
  * bounded DTW alignment.
  *
- * Candidate pool: a shortlist, never a full scan - the plan's bill. The pool is the most frequent
- * words sharing the stroke's start key (plus the start key's diacritic variants, so a trace over the
- * `a` key reaches `ä`-initial words), then prefiltered cheaply by the plan's two endpoint rules
- * (first and last folded letter must be the stroke's own start/end keys, actually near them) and a
- * length-ratio window, before any alignment runs. This keeps the pool's own frequency truncation
- * (the ordinary prefix scan's established trade-off, D-65/D-209) the known recall bound for
- * very rare words - R3's calibration round revisits if device use shows it binding.
+ * Candidate pool (D-695): every word whose first and last folded letter are the stroke's own start/end keys (diacritic variants
+ * included, so a trace over the `a` key reaches `ä`-initial words). Formerly only the 2000 most frequent words per first letter
+ * counted, which left out everyday words and nearly every learned one. A length-ratio window and a look at whether the stroke
+ * passes near every letter sort out most of them before any alignment runs. The words of a start/end pair are kept, so one
+ * recognizer serves a whole stroke; it is not thread-safe.
  *
  * Folding: geometry and candidates are computed entirely on folded forms ([DiacriticFolding.fold]),
  * so a stroke over `a` matches `ä` at zero geometric penalty - the "Umlauts Are Ordinary Characters"
@@ -52,9 +50,37 @@ class GlideRecognizer(
     private val store: DictionaryStore,
     private val layout: GlideKeyGeometry,
     private val folding: DiacriticFolding = NoOpDiacriticFolding,
-    private val poolLimit: Int = DEFAULT_POOL_LIMIT,
     private val now: () -> Long = { System.currentTimeMillis() }
 ) {
+
+    /** A word with the centres of its keys. */
+    private inner class Shape(val word: String, val frequency: Long, val waypoints: List<GlidePoint>, val arcLength: Double) {
+        
+        /** The path in large steps for the first look; null if it is too short for that. */
+        val coarse: List<GlidePoint>? by lazy(LazyThreadSafetyMode.NONE) { GlideTrace.resample(waypoints, coarseSpacing)?.points }
+    }
+    
+    private val coarseSpacing = COARSE_PITCHES * layout.minKeyPitch
+    
+    private val shapes = HashMap<Pair<Char, Char>, List<Shape>>()
+    
+    /** All words from one key to another that this layout can write. */
+    private fun shapesBetween(startKey: Char, endKey: Char): List<Shape> = shapes.getOrPut(startKey to endKey) {
+        store.wordsBetween(lettersOn(startKey), lettersOn(endKey)).mapNotNull { entry ->
+            val folded = folding.fold(entry.word.lowercase())
+            if (folded.length !in MIN_FOLDED_LENGTH..MAX_FOLDED_LENGTH || folded.first() != startKey || folded.last() != endKey || store.isBlacklisted(entry.word)) {
+                return@mapNotNull null
+            }
+            val waypoints = folded.map { layout.centerOf(it) ?: return@mapNotNull null }
+            Shape(entry.word, entry.frequency, waypoints, polylineLength(waypoints)).takeIf { it.arcLength > 0.0 }
+        }
+    }
+    
+    /** The letters written with a key: itself, its diacritic variants, and ß, which folds to "ss". */
+    private fun lettersOn(key: Char): Set<Char> {
+        val letters = folding.variantsOf(key) + key
+        return if (folding.fold("ß").endsWith(key)) letters + 'ß' else letters
+    }
 
     /**
      * Scores [trace] against the candidate pool and returns up to [maxCount] candidates, best
@@ -86,80 +112,48 @@ class GlideRecognizer(
         if (!isNearKey(trace.points.first(), startKey) || !isNearKey(trace.points.last(), endKey)) {
             return emptyList()
         }
-        val startPrefixes = LinkedHashSet<Char>()
-        startPrefixes.add(startKey)
-        startPrefixes.addAll(folding.variantsOf(startKey))
-        val pool = LinkedHashMap<String, Long>()
-        for (prefix in startPrefixes) {
-            for (entry in store.unigramsByPrefix(prefix.toString(), poolLimit)) {
-                if (store.isBlacklisted(entry.word)) {
-                    continue // A-04
-                }
-                pool.putIfAbsent(entry.word, entry.frequency)
-            }
-        }
         val traceSpacing = maxOf(
             GlideTrace.DEFAULT_SPACING_PX,
             trace.arcLength / MAX_PATH_POINTS
         )
-        val results = ArrayList<GlideCandidate>(pool.size)
-        for ((word, frequency) in pool) {
+        // Thousands of words share both end keys. In large steps the comparison costs a fraction; only the best get the exact one
+        // and their context, which takes up to three database queries per word.
+        val coarseTrace = GlideTrace.resample(trace.points, coarseSpacing)?.points
+        val rough = ArrayList<Pair<Shape, Double>>()
+        for (shape in shapesBetween(startKey, endKey)) {
             if (isCancelled()) {
-                break
+                return emptyList()
             }
-            val candidate = scoreCandidate(
-                word, frequency, trace, startKey, endKey, traceSpacing, previousWord, previousPreviousWord
-            )
-            if (candidate != null) {
-                results.add(candidate)
+            if (passes(shape, trace)) {
+                val coarse = shape.coarse
+                val cost = if (coarseTrace == null || coarse == null) 0.0 else alignmentCost(coarseTrace, coarse)
+                rough.add(shape to cost - frequencyPrior(shape.frequency))
             }
         }
-        return results.sortedByDescending { it.score }.take(maxCount)
+        rough.sortBy { it.second }
+        return rough.take(EXACT_CANDIDATES).mapNotNull { (shape, _) -> if (isCancelled()) null else scoreShape(shape, trace, traceSpacing) }
+            .map { it.copy(score = it.score + contextBonus(it.word, previousWord, previousPreviousWord)) }
+            .sortedByDescending { it.score }.take(maxCount)
     }
 
-    /**
-     * The full per-candidate pipeline: fold, endpoint prefilter, length-ratio window, alignment.
-     * Returns null for every candidate the cheap gates reject - the plan's shortlist discipline
-     * ("nur Kandidaten, die eine billige Vorfilterung überstehen").
-     */
-    private fun scoreCandidate(
-        word: String,
-        frequency: Long,
-        trace: GlideTrace,
-        startKey: Char,
-        endKey: Char,
-        traceSpacing: Double,
-        previousWord: String?,
-        previousPreviousWord: String?
-    ): GlideCandidate? {
-        val folded = folding.fold(word.lowercase())
-        if (folded.length < MIN_FOLDED_LENGTH || folded.length > MAX_FOLDED_LENGTH) {
-            return null
-        }
-        if (folded.first() != startKey || folded.last() != endKey) {
-            return null
-        }
-        val waypoints = ArrayList<GlidePoint>(folded.length)
-        for (c in folded) {
-            val center = layout.centerOf(c) ?: return null // not typeable on this layout
-            waypoints.add(center)
-        }
-        val idealArc = polylineLength(waypoints)
-        if (idealArc <= 0.0) {
-            return null
-        }
-        val ratio = idealArc / trace.arcLength
+    /** A cheap look: the length ratio, then whether the stroke passes near every letter. */
+    private fun passes(shape: Shape, trace: GlideTrace): Boolean {
+        val ratio = shape.arcLength / trace.arcLength
         if (ratio < MIN_ARC_RATIO || ratio > MAX_ARC_RATIO) {
-            return null
+            return false
         }
-        val idealSpacing = maxOf(traceSpacing, idealArc / MAX_PATH_POINTS)
-        val ideal = GlideTrace.resample(waypoints, idealSpacing) ?: return null
+        val maxDistance = LETTER_MAX_PITCHES * layout.minKeyPitch
+        return shape.waypoints.all { center -> trace.points.any { it.distanceTo(center) <= maxDistance } }
+    }
+
+    /** The score of a word without its context. */
+    private fun scoreShape(shape: Shape, trace: GlideTrace, traceSpacing: Double): GlideCandidate? {
+        val ratio = shape.arcLength / trace.arcLength
+        val idealSpacing = maxOf(traceSpacing, shape.arcLength / MAX_PATH_POINTS)
+        val ideal = GlideTrace.resample(shape.waypoints, idealSpacing) ?: return null
         val geometricCost = alignmentCost(trace.points, ideal.points)
         val lengthPenalty = LENGTH_PENALTY_WEIGHT * abs(ln(ratio)).coerceAtMost(MAX_LENGTH_PENALTY)
-        val total = geometricCost + lengthPenalty - frequencyPrior(frequency) - contextBonus(
-            word, previousWord, previousPreviousWord
-        )
-        return GlideCandidate(word = word, score = -total, geometricCost = geometricCost)
+        return GlideCandidate(shape.word, frequencyPrior(shape.frequency) - geometricCost - lengthPenalty, geometricCost)
     }
 
     /** Endpoint proximity: the raw endpoint must actually sit near the key it resolves to. */
@@ -194,10 +188,18 @@ class GlideRecognizer(
                 val diagonal = previousCost[j - 1]
                 val up = previousCost[j]
                 val left = currentCost[j - 1]
-                val (bestCost, bestCount) = when {
-                    diagonal <= up && diagonal <= left -> diagonal to previousCount[j - 1]
-                    up <= left -> up to previousCount[j]
-                    else -> left to currentCount[j - 1]
+                // No pair of cost and count here: this runs millions of times per stroke.
+                val bestCost: Double
+                val bestCount: Int
+                if (diagonal <= up && diagonal <= left) {
+                    bestCost = diagonal
+                    bestCount = previousCount[j - 1]
+                } else if (up <= left) {
+                    bestCost = up
+                    bestCount = previousCount[j]
+                } else {
+                    bestCost = left
+                    bestCount = currentCount[j - 1]
                 }
                 currentCost[j] = bestCost + observed[i].distanceTo(ideal[j])
                 currentCount[j] = bestCount + 1
@@ -271,13 +273,14 @@ class GlideRecognizer(
 
     companion object {
 
-        /**
-         * Candidate-pool cut per start-key prefix, mirroring `SqliteDictionaryStore`'s own
-         * CANDIDATE_LIMIT scale. Post-prefilter this lands at the plan's "a few hundred
-         * alignments" target; the pool's frequency truncation is the accepted recall bound for
-         * very rare words (see the class KDoc).
-         */
-        const val DEFAULT_POOL_LIMIT = 2000
+        /** How many words are compared exactly and looked up in their context after the first look. */
+        private const val EXACT_CANDIDATES = 100
+
+        /** The step of the first look, in minimum key pitches. */
+        private const val COARSE_PITCHES = 0.33
+
+        /** The stroke must pass this near to every letter of a word, in minimum key pitches. Measured, see the plan. */
+        private const val LETTER_MAX_PITCHES = 1.5
 
         /** The pinned live chip plus the alternates the bar shows need only a handful. */
         const val DEFAULT_MAX_CANDIDATES = 8

@@ -308,6 +308,18 @@ interface DictionaryStore {
     fun unigramsByPrefix(prefix: String, limit: Int): List<WordEntry>
     
     /**
+     * D-695: all words with one of the given first and one of the given last letters, without a limit. A glide stroke fixes both.
+     *
+     * @param first the possible first letters, lower-case
+     * @param last the possible last letters, lower-case
+     *
+     * @return the words in no particular order
+     */
+    fun wordsBetween(first: Set<Char>, last: Set<Char>): List<WordEntry> {
+        return first.flatMap { unigramsByPrefix(it.toString(), Int.MAX_VALUE) }.filter { it.word.last().lowercaseChar() in last }
+    }
+    
+    /**
      * @param previousWord the preceding word
      * @param word the following word
      * @return the stored bigram count, or 0 when unknown

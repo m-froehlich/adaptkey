@@ -1336,6 +1336,25 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
         return merged.values.sortedByDescending { it.frequency }.take(limit)
     }
     
+    override fun wordsBetween(first: Set<Char>, last: Set<Char>): List<WordEntry> {
+        val merged = HashMap<String, WordEntry>()
+        for (table in listOf(TABLE_WORDS, TABLE_LEARNED)) {
+            for (start in first) {
+                db.rawQuery(
+                    "SELECT word, freq, pos FROM $table WHERE wkey >= ? AND wkey < ? AND substr(wkey, -1) IN (${last.joinToString(",") { "?" }})",
+                    arrayOf(start.toString(), start + PREFIX_RANGE_END) + last.map { it.toString() }
+                ).use { cursor ->
+                    while (cursor.moveToNext()) {
+                        val entry = WordEntry(cursor.getString(0), cursor.getLong(1), parsePos(cursor.getString(2)))
+                        // As in [unigramsByPrefix]: the learned spelling wins, the frequencies add up.
+                        merged.merge(entry.word.lowercase(), entry) { bundled, learned -> learned.copy(frequency = bundled.frequency + learned.frequency) }
+                    }
+                }
+            }
+        }
+        return merged.values.toList()
+    }
+    
     private fun queryByPrefix(table: String, prefix: String, limit: Int): List<WordEntry> {
         val hasLemma = table == TABLE_WORDS
         val columns = if (hasLemma) "word, freq, pos, lemma" else "word, freq, pos"
