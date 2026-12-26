@@ -185,6 +185,7 @@ import de.froehlichmedia.adaptkey.suggestion.BlacklistConfirmation
 import de.froehlichmedia.adaptkey.suggestion.BlacklistConfirmationOutcome
 import de.froehlichmedia.adaptkey.suggestion.BlacklistConfirmationRequest
 import de.froehlichmedia.adaptkey.suggestion.BlacklistConfirmationResult
+import de.froehlichmedia.adaptkey.suggestion.Correction
 import de.froehlichmedia.adaptkey.suggestion.DiacriticFolding
 import de.froehlichmedia.adaptkey.suggestion.LearnedCasingConfirmation
 import de.froehlichmedia.adaptkey.suggestion.LearnedCasingConfirmationOutcome
@@ -389,7 +390,9 @@ class AdaptKeyService : InputMethodService() {
         SystemClock::elapsedRealtime
     )
     private val casus = CasusAssistant(
-        score = ::scoreForms,
+        score = { text, forms, limitMs ->
+            scoreForms(text, forms, limitMs, isOptional = LanguageRulesRegistry.rulesFor(activeLanguage).caseProbe()?.keepsOtherForms == true)
+        },
         abort = { llmSession.cancel() },
         inBackground = ::runLlm,
         onMain = { delayMs, task ->
@@ -409,14 +412,14 @@ class AdaptKeyService : InputMethodService() {
     private val llmStatistics by lazy { LlmStatistics.of(this) }
     
     /** D-695: a correction the mini-LLM is asked about. */
-    private data class BrakeQuestion(val text: String, val typed: String, val correction: String)
+    private data class BrakeQuestion(val text: String, val typed: String, val corrections: List<String>)
     
     /** The latest question; an older one still waiting is dropped. */
     @Volatile
     private var brakeQuestion: BrakeQuestion? = null
     
-    /** The question the mini-LLM has answered in favour of the typed word. */
-    private var brakeKept: BrakeQuestion? = null
+    /** The question to which the mini-LLM has answered with another word than autocorrect, and that word. */
+    private var brakeAnswer: Pair<BrakeQuestion, String>? = null
     
     /** The words in the bar at the last count, so that each one counts once as long as it stays there. */
     private var countedChips = emptySet<String>()
@@ -1403,14 +1406,14 @@ class AdaptKeyService : InputMethodService() {
         return loaded
     }
     
-    /** Asks the model and blocks, see [CasusAssistant]. */
-    private fun scoreForms(text: String, forms: List<String>, limitMs: Int): FormScores {
+    /** Asks the model and blocks, see [CasusAssistant] and [LlmSession.score]. */
+    private fun scoreForms(text: String, forms: List<String>, limitMs: Int, isOptional: Boolean = false): FormScores {
         if (!loadLlm()) {
             return FormScores.Unavailable
         }
         val startedAt = SystemClock.elapsedRealtime()
         noteGenerationAttempt()
-        val answer = llmSession.score(text, forms, limitMs)
+        val answer = llmSession.score(text, forms, limitMs, isOptional)
         llmStatistics.add(LlmStatistics.Count.MODEL_MS to SystemClock.elapsedRealtime() - startedAt)
         if (llmSession.isPaused) {
             Tier3RuntimeState.recordTooSlow(this, true)
@@ -1464,16 +1467,19 @@ class AdaptKeyService : InputMethodService() {
      * D-695: asks the mini-LLM whether the typed word should stay, see [AutocorrectBrake]. Nothing waits for the answer: a word
      * boundary that comes first corrects as before. Restored umlauts are not asked about; there the typed word is no word.
      *
+     * D-698: among several equally close corrections the model may also prefer another one than the most frequent.
+     *
      * @param typed the word as typed so far
-     * @param correction the word autocorrect would write instead
+     * @param correction what autocorrect would write instead
      */
-    private fun askBrake(typed: String, correction: String) {
+    private fun askBrake(typed: String, correction: Correction) {
         val folding = diacriticFoldingFor(activeLanguage)
-        if (composing.toString() != typed || !canAskLlm { it.llmBrakeLead() != null } || folding.fold(typed.lowercase()) == folding.fold(correction.lowercase())) {
+        if (composing.toString() != typed || !canAskLlm { it.llmBrakeLead() != null } || folding.fold(typed.lowercase()) == folding.fold(correction.word.lowercase())) {
             return
         }
-        val lead = LanguageRulesRegistry.rulesFor(activeLanguage).llmBrakeLead() ?: return
-        val question = BrakeQuestion(textBeforeToken() ?: return, typed, correction)
+        val rules = LanguageRulesRegistry.rulesFor(activeLanguage)
+        val lead = rules.llmBrakeLead() ?: return
+        val question = BrakeQuestion(textBeforeToken() ?: return, typed, listOf(correction.word) + if (rules.llmChoosesCorrection()) correction.alternatives else emptyList())
         if (question == brakeQuestion) {
             return
         }
@@ -1481,29 +1487,40 @@ class AdaptKeyService : InputMethodService() {
         keepLlmWarm()
         runLlm {
             if (brakeQuestion === question) {
-                val spellings = AutocorrectBrake.spellings(typed, correction)
+                val spellings = AutocorrectBrake.spellings(typed, question.corrections)
                 val scores = (scoreForms(question.text, spellings, LlamaNwpEngine.SCORE_LIMIT_MS) as? FormScores.Scored)?.values
-                val keeps = scores != null && AutocorrectBrake.keeps(typed, correction, spellings.zip(scores).toMap(), lead)
-                handler.post { onBrakeAnswer(question, keeps) }
+                if (scores != null) {
+                    val bySpelling = spellings.zip(scores).toMap()
+                    val keeps = AutocorrectBrake.keeps(typed, correction.word, bySpelling, lead)
+                    val result = if (keeps) typed else AutocorrectBrake.choose(question.corrections, bySpelling)
+                    handler.post { onBrakeAnswer(question, result) }
+                }
             }
         }
     }
     
-    private fun onBrakeAnswer(question: BrakeQuestion, keeps: Boolean) {
-        diag("AdaptKeySuggest") { "brake: ${question.typed} -> ${question.correction} keeps=$keeps" }
-        if (!keeps || brakeQuestion !== question || composing.toString() != question.typed) {
+    private fun onBrakeAnswer(question: BrakeQuestion, result: String) {
+        diag("AdaptKeySuggest") { "brake: ${question.typed} -> ${question.corrections} keeps=${result == question.typed} result=$result" }
+        if (result == question.corrections.first() || brakeQuestion !== question || composing.toString() != question.typed) {
             return
         }
-        brakeKept = question
+        brakeAnswer = question to result
         val words = typedWords?.takeIf { it.input == question.typed && it.pending != null } ?: return
-        // The bar no longer announces the correction. A capital letter that is due stays announced.
-        words.pending = capitalisation.capitalise(words.input, contextFor(words.input)).takeIf { it != words.input }
+        // The bar no longer announces the correction, or another one. A capital letter that is due stays announced.
+        words.pending = capitalisation.capitalise(result, contextFor(words.input)).takeIf { it != words.input }
         controller.update(words.input, fitCasus(casusWhileTyping(words.input), words.candidates, words.input) + words.extras, words.pending)
         showSuggestions()
     }
     
-    /** Whether the mini-LLM has decided that the typed word is not to be corrected into this one. */
-    private fun isBraked(typed: String, correction: String?): Boolean = brakeKept?.let { it.typed == typed && it.correction == correction } ?: false
+    /** The correction the mini-LLM prefers for the word being typed (lower-cased) and the one it replaces, for the amber letters. */
+    private fun chosenCorrection(): Map<String, String> {
+        val (question, result) = brakeAnswer ?: return emptyMap()
+        return if (result == question.typed || question.typed != composing.toString()) emptyMap() else mapOf(result.lowercase() to question.corrections.first())
+    }
+    
+    /** What the mini-LLM wants instead of this correction: the typed word or an equally close correction; null if it agrees or has not answered. */
+    private fun llmInsteadOf(typed: String, correction: String?): String? =
+        brakeAnswer?.takeIf { (question, _) -> question.typed == typed && question.corrections.first() == correction }?.second
     
     /** The engine of the active dictionary. The returned function reads the dictionary and belongs in the background. */
     private fun casusEngine(): () -> CasusEngine? {
@@ -4628,7 +4645,7 @@ class AdaptKeyService : InputMethodService() {
         glidePendingCommit = null
         glideFinalPass = null
         brakeQuestion = null
-        brakeKept = null
+        brakeAnswer = null
         // D-563: same rule - the feature tip dies with the field, never resumes in the next one (the
         // shown flag is already persisted, so nothing is ever re-shown because of this).
         featureTips.onFieldFinished()
@@ -7838,8 +7855,9 @@ class AdaptKeyService : InputMethodService() {
         // as a last resort once a split had already had its own, unprotected chance to win) - see trySplit's
         // own gating comment right below for why.
         // D-695: the mini-LLM prefers the typed word. Then no other search may rewrite it either.
-        val braked = bestCorrection != null && isBraked(typed, bestCorrection.word)
-        val autocorrected = bestCorrection?.word?.takeUnless { braked }
+        val preferred = llmInsteadOf(typed, bestCorrection?.word)
+        val braked = preferred == typed
+        val autocorrected = (preferred ?: bestCorrection?.word)?.takeUnless { braked }
         val rawCorrectedStartedAt = SystemClock.uptimeMillis()
         val rawCorrected = if (diacriticWord == null && !suppressAutocorrect && !braked && autocorrected == null) rawCoordinateCorrection(typed) else null
         val rawCorrectedMs = SystemClock.uptimeMillis() - rawCorrectedStartedAt
@@ -8880,7 +8898,7 @@ class AdaptKeyService : InputMethodService() {
         glideFinalPass = null
         // D-695: the answer belongs to this word in this sentence.
         brakeQuestion = null
-        brakeKept = null
+        brakeAnswer = null
         // §125 / D-194 / D-215: not required for correctness (composingPreviewFor/expensiveSuggestionSeq are
         // always checked against the current composing text/generation before use) but avoids leaving a
         // pointless callback scheduled for a token that no longer exists.
@@ -9512,7 +9530,7 @@ class AdaptKeyService : InputMethodService() {
             // exactly as before.
             PendingPreview.resolve(
                 input,
-                precomputedPendingCandidate.takeUnless { isBraked(input, it) },
+                (llmInsteadOf(input, precomputedPendingCandidate) ?: precomputedPendingCandidate).takeUnless { it == input },
                 foreignContext,
                 lowercaseCompetitor = if (includeExpensiveFallbacks) provider.competingLowercaseWord(input) else null
             ) {
@@ -9645,7 +9663,7 @@ class AdaptKeyService : InputMethodService() {
         commitPlanExecutor.execute(task)
         commitPlanExecutor.execute {
             // As long as the letters are the beginning of a known word, the word is probably unfinished.
-            val correction = runCatching { task.get() }.getOrNull()?.bestCorrection?.word
+            val correction = runCatching { task.get() }.getOrNull()?.bestCorrection
             if (correction != null && snapshot.store.unigramsByPrefix(input, 1).isEmpty()) {
                 handler.post { askBrake(input, correction) }
             }
@@ -9735,7 +9753,7 @@ class AdaptKeyService : InputMethodService() {
                         includeExpensiveFallbacks = true,
                         precomputedExpensiveCandidates = expanded,
                         precomputedAmbiguousCasing = ambiguousCasing,
-                        precomputedPendingCandidate = pendingCandidate,
+                        precomputedPendingCandidate = pendingCandidate?.word,
                         precomputedHasObviousCandidate = hasObviousCandidate
                     )
                 }
@@ -9757,7 +9775,7 @@ class AdaptKeyService : InputMethodService() {
      * @param snapshot the token's pipeline, taken on the main thread (providers, store, active language)
      * @return the replacement word in its own canonical case, or null when none applies
      */
-    private fun pendingCorrectionCandidate(input: String, previousWord: String?, snapshot: PipelineSnapshot): String? {
+    private fun pendingCorrectionCandidate(input: String, previousWord: String?, snapshot: PipelineSnapshot): Correction? {
         val language = snapshot.activeLanguage
         // D-204: mirrors finalizeAndCommit()'s own diacriticWord-first precedence - diacriticRestoration has
         // no confidence gate at all (D-114), while autocorrectFor()/bestCorrection() always applies one
@@ -9773,10 +9791,10 @@ class AdaptKeyService : InputMethodService() {
         // language (mandatory English + every G-01-cycle language) - the active language's own completions
         // are still shown as usual, only the impending-autocorrect chip is suppressed.
         if (diacriticCandidate != null) {
-            return diacriticCandidate
+            return Correction(diacriticCandidate, highConfidence = true)
         }
         val knownElsewhere = CommitPlanner.knownElsewhere(input, snapshot.store, snapshot.providers, language)
-        return if (knownElsewhere) null else snapshot.provider.autocorrectFor(input, previousWord, snapshot.bundledOnly)
+        return if (knownElsewhere) null else snapshot.provider.bestCorrectionFor(input, previousWord, snapshot.bundledOnly)
     }
     
     /**
@@ -10183,7 +10201,7 @@ class AdaptKeyService : InputMethodService() {
         // itself was already returning the correct casing before this step overwrote it.
         val context = contextFor(composing.toString())
         // D-694 / D-648: mark the words the mini-LLM changed before the casing re-derivation - the copy below preserves the mark.
-        val items = Tier3OriginMarking.marked(controller.displayed(), lastLlmCorrections).map { item ->
+        val items = Tier3OriginMarking.marked(controller.displayed(), lastLlmCorrections + chosenCorrection()).map { item ->
             // D-503 (v1.2.86): a PINNED continuation is exempt from the mid-word re-derivation - the typed
             // prefix only selected the partner, it says nothing about its casing (D-440's own
             // "explicitFirstUpper is meaningless for a prediction" reasoning, extended to the pinned case).

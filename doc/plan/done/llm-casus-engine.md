@@ -1,6 +1,10 @@
 # AdaptKey — Plan: the LLM Casus Engine — the next-word drop, the casus inflection of the delivered chips, the amber diff
 
-**Status: OPEN — plan created 2026-12-14 (D-654). M1 MEASURED (the reliability table lives in §4/M1;
+**Status: DONE — closed 2026-12-26 on the user's instruction. The open rest of this plan was replaced by
+`llm-integration.md` (D-694), which also lifted the HARD-OFF described below. What follows is the state of
+2026-12-17.**
+
+**Plan created 2026-12-14 (D-654). M1 MEASURED (the reliability table lives in §4/M1;
 the mechanic parameters decided: the head rule, the 3-letter head cap). The user's go for M3
 arrived on the reach data ("Ja, M3 bauen"). M2 (the next-word drop + the sentence-start output
 suppression) and M3+M4 (the inflection engine + the amber diff) IMPLEMENTED the same day

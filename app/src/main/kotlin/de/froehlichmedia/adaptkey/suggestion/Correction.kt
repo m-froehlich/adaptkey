@@ -10,8 +10,11 @@ package de.froehlichmedia.adaptkey.suggestion
  * @property word the proposed correction
  * @property highConfidence true when [word] would also qualify as [SuggestionProvider.highConfidenceCorrection]'s
  *           tighter cost budget
+ * @property alternatives D-698: other words exactly as close to the typed one and as trustworthy, the best first. [word] won only
+ *           by its frequency, so the mini-LLM may prefer one of them.
  */
 data class Correction(
     val word: String,
-    val highConfidence: Boolean
+    val highConfidence: Boolean,
+    val alternatives: List<String> = emptyList()
 )

@@ -166,6 +166,14 @@ interface LanguageRules {
      * @return the measured lead, or null where too many typing errors would stay or nothing has been measured
      */
     fun llmBrakeLead(): Float? = null
+    
+    /**
+     * D-698: whether the mini-LLM may choose among several corrections that are equally close to the typed word, see
+     * [de.froehlichmedia.adaptkey.prediction.AutocorrectBrake.choose]. Only used together with [llmBrakeLead].
+     *
+     * @return true where the measurement found more right corrections and hardly any wrong ones
+     */
+    fun llmChoosesCorrection(): Boolean = false
 }
 
 /** D-410: the default - no language-specific grammar/orthography rule applies. */

@@ -828,4 +828,6 @@ Conventions:
 
 | D-697 | LLM in Further Languages | the mini-LLM's choice between glide words and its brake for autocorrect also work outside German, each language with its own measured limit: glide typing in 8 more languages, the brake in 25; the case of nouns stays German only, since the bar got worse in the ten languages measured | ← User question "should that not be universal?" 2026-12-26, plan `llm-autocorrect-glide.md` |
 
-**Next free number: D-698.** (Highest assigned: D-697.)
+| D-698 | Swapped Letters and Close Corrections | swapped letters ("nahc") are repaired like a missing letter, also at the start of a word; among equally close corrections the mini-LLM picks the one that fits the sentence in ten languages; in Polish, Czech, Slovak, Croatian and Serbian the fitting form of a noun is placed before the others while it is typed | ← User decision "take the smaller points along as long as nothing gets worse" 2026-12-26, plan `llm-autocorrect-glide.md` |
+
+**Next free number: D-699.** (Highest assigned: D-698.)

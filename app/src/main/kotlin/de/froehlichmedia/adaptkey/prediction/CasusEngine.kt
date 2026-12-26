@@ -32,7 +32,8 @@ class CasusEngine private constructor(
     private val store: DictionaryStore,
     private val nounProbes: List<Probe>,
     private val adjectiveProbe: Probe,
-    private val families: WordFamilies?
+    private val families: WordFamilies?,
+    private val keepsOtherForms: Boolean
 ) {
     
     /** One form of a word with one of its grammatical functions. */
@@ -123,7 +124,7 @@ class CasusEngine private constructor(
          * The best cell of a noun. The probe word of its own gender counts most; the others help where that one is undecided
          * ("Ich helfe den Nachbarn") or where its forms look alike ("den Jungen").
          */
-        private fun nounForm(lexeme: Lexeme, forms: List<WordForm>, scores: Map<String, Float>): String? {
+        private fun nounForm(word: String, lexeme: Lexeme, forms: List<WordForm>, scores: Map<String, Float>): String? {
             val gender = lexeme.features intersect GENDERS
             val cells = usualCells(forms).filter { it.features.any { f -> f in CASES } }
             // Nouns made of adjectives ("der Bekannte", "ein Bekannter") are declined like them: strong without an article.
@@ -132,9 +133,15 @@ class CasusEngine private constructor(
             val possible = declined.filter { allowed(it.features + gender) }
             formUsedHere(possible)?.let { return it }
             val own = nounProbes.firstOrNull { it.features.any { f -> f in gender } }
-            return possible.maxByOrNull { cell ->
-                rounded(nounProbes.sumOf { it.score(cell.features, scores) * if (it === own) 1.0 else OTHER_PROBES_WEIGHT })
-            }?.text
+            fun score(cell: Cell): Int = rounded(nounProbes.sumOf { it.score(cell.features, scores) * if (it === own) 1.0 else OTHER_PROBES_WEIGHT })
+            val best = possible.maxByOrNull(::score) ?: return null
+            if (keepsOtherForms) {
+                val offered = possible.filter { it.text == word }.maxOfOrNull(::score)
+                if (offered != null && score(best) - offered < MIN_LEAD) {
+                    return word
+                }
+            }
+            return best.text
         }
         
         /** The form of an adjective that has all functions of the best form of the probe word, in the degree it has already. */
@@ -160,7 +167,7 @@ class CasusEngine private constructor(
                 return null
             }
             val family = families.of(word) ?: return null
-            return nounForm(family.reading.lexeme, family.forms, scores)?.let { family.reading.copy(text = it) }
+            return nounForm(word, family.reading.lexeme, family.forms, scores)?.let { family.reading.copy(text = it) }
         }
         
         private fun find(word: String): WordForm? {
@@ -178,7 +185,7 @@ class CasusEngine private constructor(
                     val gender = reading.lexeme.features intersect GENDERS
                     usualCells(store.formsOf(reading.lexeme)).any { allowed(it.features + gender) }
                 } ?: lemmas.first()
-                return nounForm(reading.lexeme, store.formsOf(reading.lexeme), scores)?.let { reading.copy(text = it) }
+                return nounForm(word, reading.lexeme, store.formsOf(reading.lexeme), scores)?.let { reading.copy(text = it) }
             }
             if (lemmas.isNotEmpty() && lemmas.all { it.lexeme.partOfSpeech == ADJECTIVE && isDeclined(it) }) {
                 val scores = adjectiveScores ?: return null
@@ -199,7 +206,7 @@ class CasusEngine private constructor(
          * @return true if the word may change its form here but the scores of the adjectives are still missing
          */
         fun needsAdjectives(word: String): Boolean {
-            if (adjectiveScores != null) {
+            if (adjectiveScores != null || keepsOtherForms) {
                 return false
             }
             val readings = (store.readingsOf(word) as? WordFormsResult.Found)?.forms.orEmpty().filter { it.text == word && FormPatterns.RARE !in it.lexeme.features }
@@ -217,7 +224,8 @@ class CasusEngine private constructor(
         fun rightForm(word: String): WordForm? = known.getOrPut(word) { Optional.ofNullable(find(word)) }.orElse(null)
         
         /**
-         * Puts the suggestions into the right form. Every word family is offered once, in its best place.
+         * Puts the suggestions into the right form. Every word family is offered once, in its best place. In a language that keeps
+         * the other forms, the right one is placed before them instead, and predictions stay as they are.
          *
          * @param suggestions the suggestions, the best one first
          * @param typed what the user has typed of the word so far, empty for a prediction. A form that takes back typed letters
@@ -227,6 +235,9 @@ class CasusEngine private constructor(
          *         among the suggestions anyway. Empty if the model had no part in it.
          */
         fun apply(suggestions: List<Suggestion>, typed: String): Pair<List<Suggestion>, Map<String, String>> {
+            if (keepsOtherForms && typed.isEmpty()) {
+                return suggestions to emptyMap()
+            }
             val offered = suggestions.mapTo(HashSet()) { it.word.lowercase() }
             val result = LinkedHashMap<String, Suggestion>()
             val changes = HashMap<String, String>()
@@ -240,6 +251,9 @@ class CasusEngine private constructor(
                     if (key !in offered && !isLearned && key !in followerKeys) {
                         changes[key] = suggestion.word
                     }
+                }
+                if (keepsOtherForms) {
+                    result.putIfAbsent(suggestion.word.lowercase(), suggestion)
                 }
             }
             return result.values.toList() to changes
@@ -255,9 +269,11 @@ class CasusEngine private constructor(
      * @return the answer, still without scores
      */
     fun questionFor(text: String, useLearned: Boolean = true): Answer {
+        // Whether the user's own texts tell the case has only been measured in German.
+        val learns = useLearned && !keepsOtherForms
         val lastWords = LAST_WORDS.find(text)?.value.orEmpty().split(' ').filter { it.isNotEmpty() }.takeLast(2)
-        val followers = if (useLearned && lastWords.size == 2) store.learnedFollowers(lastWords[0], lastWords[1], MAX_FOLLOWERS) else emptyList()
-        return Answer(text, determinersBefore(text), lastWords, useLearned, followers)
+        val followers = if (learns && lastWords.size == 2) store.learnedFollowers(lastWords[0], lastWords[1], MAX_FOLLOWERS) else emptyList()
+        return Answer(text, determinersBefore(text), lastWords, learns, followers)
     }
     
     /**
@@ -358,6 +374,9 @@ class CasusEngine private constructor(
         /** Measured with `german_casus_scores.tsv`: more help spoils correct forms, none misses dative plurals. */
         private const val OTHER_PROBES_WEIGHT = 0.15
         
+        /** D-698: so much better (in thousandths) than the offered form another one has to be to be placed before it. Measured, see the plan. */
+        private const val MIN_LEAD = 2000
+        
         /** A context is clear if so many different nouns agree, and so many more than would for another form. Measured, see the plan. */
         private const val MIN_LEARNED_NOUNS = 3
         private const val MIN_LEARNED_SHARE = 0.9
@@ -414,7 +433,7 @@ class CasusEngine private constructor(
                 return null
             }
             val families = if (probe.compoundLinks.isEmpty()) null else WordFamilies(store, probe.compoundLinks)
-            return CasusEngine(store, nouns, Probe(emptySet(), cells), families)
+            return CasusEngine(store, nouns, Probe(emptySet(), cells), families, probe.keepsOtherForms)
         }
     }
 }

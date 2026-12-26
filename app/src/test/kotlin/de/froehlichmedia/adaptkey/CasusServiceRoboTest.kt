@@ -53,6 +53,7 @@ class CasusServiceRoboTest {
     private class FakeNative : LlamaNwpEngine.Native {
         
         var preferred = setOf("Männern", "Kindern", "neuen")
+        var disliked = emptySet<String>()
         val asked = ArrayList<String>()
         var cancelled = 0
         
@@ -60,7 +61,7 @@ class CasusServiceRoboTest {
         
         override fun scoreForms(text: String, forms: List<String>, budgetMs: Int, request: Int): FloatArray {
             asked.add("$text|${forms.first()}")
-            return floatArrayOf(LlamaNwpEngine.STATUS_OK) + forms.map { if (it in preferred) 0f else -5f }
+            return floatArrayOf(LlamaNwpEngine.STATUS_OK) + forms.map { if (it in preferred) 0f else if (it in disliked) -10f else -5f }
         }
         
         override fun cancelScoring(request: Int) {
@@ -131,8 +132,8 @@ class CasusServiceRoboTest {
         owner.getDeclaredField(name).apply { isAccessible = true }.set(service, value)
     }
     
-    private fun call(name: String, vararg args: Any) {
-        AdaptKeyService::class.java.declaredMethods.single { it.name == name && it.parameterCount == args.size }
+    private fun call(name: String, vararg args: Any): Any? {
+        return AdaptKeyService::class.java.declaredMethods.single { it.name == name && it.parameterCount == args.size }
             .apply { isAccessible = true }
             .invoke(service, *args)
     }
@@ -160,7 +161,7 @@ class CasusServiceRoboTest {
     private fun bar(): List<SuggestionController.DisplayItem> {
         val controller = field("controller") as SuggestionController
         @Suppress("UNCHECKED_CAST")
-        val changes = field("lastLlmCorrections") as Map<String, String>
+        val changes = (field("lastLlmCorrections") as Map<String, String>) + (call("chosenCorrection") as Map<String, String>)
         return de.froehlichmedia.adaptkey.prediction.Tier3OriginMarking.marked(controller.displayed(), changes)
     }
     
@@ -294,6 +295,39 @@ class CasusServiceRoboTest {
     fun `an unknown word that fits the sentence stays as typed`() {
         assertEquals("tiesig", typeUnknownWord("tiesig"))
         assertEquals(listOf(1L, 1L), listOf(counted(LlmStatistics.Count.CORRECTIONS), counted(LlmStatistics.Count.PREVENTED_CORRECTIONS)))
+    }
+    
+    /** Types "wir gehen tiesig" with two equally close words in the dictionary, pauses, and ends the word. */
+    private fun typeWithTwoCorrections(preferred: String): String {
+        native.preferred = setOf(preferred)
+        native.disliked = setOf("tiesig", "Tiesig")
+        type("wir gehen ")
+        val stores = listOf(field("dictionaryStore"), field("dictionaryStore")).distinct()
+        stores.forEach { store -> listOf(WordEntry("riesig", 9000L), WordEntry("ziesig", 5000L)).forEach { (store as InMemoryDictionaryStore).putWord(it) } }
+        type("tiesig")
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(500))
+        settle()
+        shadowOf(Looper.getMainLooper()).idle()
+        val announced = bar().filter { it.word.lowercase() in setOf("riesig", "ziesig") }.joinToString(",") { it.word + if (it.fromLlm) "*" else "" }
+        type(" ")
+        return connection.editable.toString().trim().substringAfterLast(' ') + " " + announced
+    }
+    
+    @Test
+    fun `among equally close corrections the model may prefer the rarer one`() {
+        assertEquals("ziesig", typeWithTwoCorrections("ziesig").substringBefore(' '))
+        assertEquals(1L, counted(LlmStatistics.Count.CORRECTIONS))
+        assertEquals(0L, counted(LlmStatistics.Count.PREVENTED_CORRECTIONS))
+    }
+    
+    @Test
+    fun `without a preference the more frequent correction stays`() {
+        assertEquals("riesig", typeWithTwoCorrections("riesig").substringBefore(' '))
+    }
+    
+    @Test
+    fun `the preferred correction is announced in amber`() {
+        assertTrue(typeWithTwoCorrections("ziesig").substringAfter(' ').startsWith("ziesig*"))
     }
     
     /** Types an unknown word into the English dictionary, which has no word forms. */

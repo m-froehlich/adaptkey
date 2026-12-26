@@ -23,6 +23,7 @@ class LlmSession(
     
     private var lastUse = 0L
     private var lateInARow = 0
+    private var lateOptionalInARow = 0
     private var firstAnswer = true
     
     /** True once this phone has missed the time limit [LATE_LIMIT] times in a row. */
@@ -54,20 +55,24 @@ class LlmSession(
      * @param text the text before the word, without a trailing space
      * @param forms the existing forms, at most [LlamaNwpEngine.MAX_FORMS] different ones
      * @param limitMs the time limit in milliseconds
+     * @param isOptional D-698: true for a long question the phone may be too slow for although it manages the others. It is
+     *        counted on its own: after [LATE_LIMIT] late answers in a row only such questions are not asked any more.
      *
      * @return the scores, or why there are none
      */
     @Synchronized
-    fun score(text: String, forms: List<String>, limitMs: Int = LlamaNwpEngine.SCORE_LIMIT_MS): FormScores {
-        if (isPaused) {
+    fun score(text: String, forms: List<String>, limitMs: Int = LlamaNwpEngine.SCORE_LIMIT_MS, isOptional: Boolean = false): FormScores {
+        if (isPaused || isOptional && lateOptionalInARow >= LATE_LIMIT) {
             return FormScores.Unavailable
         }
         lastUse = now()
         val answer = engine.scoreForms(text, forms, limitMs)
         when (answer) {
             // Right after loading, the weights still come from the storage. That says nothing about the phone's speed.
-            is FormScores.Late -> if (!firstAnswer) lateInARow++
-            is FormScores.Scored -> lateInARow = 0
+            is FormScores.Late -> if (!firstAnswer) {
+                if (isOptional) lateOptionalInARow++ else lateInARow++
+            }
+            is FormScores.Scored -> if (isOptional) lateOptionalInARow = 0 else lateInARow = 0
             else -> return answer
         }
         firstAnswer = false

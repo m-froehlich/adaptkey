@@ -1079,10 +1079,24 @@ class LanguageRulesTest {
     }
     
     @Test
-    fun `only German has probe words for the case so far`() {
+    fun `a few languages have probe words for the case, all but German keep the other forms`() {
+        val probes = Language.entries.associateWith { LanguageRulesRegistry.rulesFor(it).caseProbe() }.filterValues { it != null }
+        val others = setOf(Language.POLISH, Language.CZECH, Language.SLOVAK, Language.CROATIAN, Language.SERBIAN)
+        assertEquals(others + Language.GERMAN, probes.keys)
+        assertEquals(others, probes.filterValues { it!!.keepsOtherForms }.keys)
         assertEquals("neu", LanguageRulesRegistry.rulesFor(Language.GERMAN).caseProbe()?.adjective)
         assertNull(LanguageRulesRegistry.rulesFor(Language.GREEK).caseProbe())
         assertNull(LanguageRulesRegistry.rulesFor(Language.ENGLISH).caseProbe())
+    }
+    
+    @Test
+    fun `the mini-LLM chooses among close corrections only where it has been measured to help`() {
+        val expected = setOf(
+            Language.GERMAN, Language.ENGLISH, Language.SPANISH, Language.FRENCH, Language.PORTUGUESE, Language.ROMANIAN,
+            Language.RUSSIAN, Language.GREEK, Language.POLISH, Language.INDONESIAN
+        )
+        assertEquals(expected, Language.entries.filter { LanguageRulesRegistry.rulesFor(it).llmChoosesCorrection() }.toSet())
+        assertTrue(expected.all { LanguageRulesRegistry.rulesFor(it).llmBrakeLead() != null })
     }
     
     @Test

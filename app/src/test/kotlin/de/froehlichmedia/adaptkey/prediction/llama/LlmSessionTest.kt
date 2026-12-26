@@ -106,6 +106,18 @@ class LlmSessionTest {
     }
     
     @Test
+    fun `optional questions that are late again and again stop alone`() {
+        session.warmUp()
+        session.score("mit dem", forms)
+        native.late = true
+        repeat(LlmSession.LATE_LIMIT) { assertEquals(FormScores.Late, session.score("s kniha", forms, isOptional = true)) }
+        native.late = false
+        assertEquals(FormScores.Unavailable, session.score("s kniha", forms, isOptional = true))
+        assertFalse(session.isPaused)
+        assertEquals(FormScores.Scored(listOf(-1f)), session.score("mit dem", forms))
+    }
+    
+    @Test
     fun `an answer in time resets the count`() {
         session.warmUp()
         repeat(3) {

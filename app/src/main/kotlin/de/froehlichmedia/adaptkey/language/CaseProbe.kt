@@ -13,5 +13,12 @@ package de.froehlichmedia.adaptkey.language
  * @property adjective a common adjective whose declined forms are all distinct
  * @property compoundLinks how the first part of a compound noun may differ from a word of its own, see
  *           [de.froehlichmedia.adaptkey.dictionary.WordFamilies]. Empty if unknown nouns keep their form.
+ * @property keepsOtherForms D-698: true for languages with many cases, in which the model errs too often to offer only one form.
+ *           The fitting form of a noun is then placed before the others instead of replacing them, and only while typing.
  */
-data class CaseProbe(val nouns: List<String>, val adjective: String, val compoundLinks: List<Pair<String, String>> = emptyList())
+data class CaseProbe(
+    val nouns: List<String>,
+    val adjective: String,
+    val compoundLinks: List<Pair<String, String>> = emptyList(),
+    val keepsOtherForms: Boolean = false
+)

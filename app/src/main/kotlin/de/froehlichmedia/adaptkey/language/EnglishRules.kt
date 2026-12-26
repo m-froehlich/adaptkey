@@ -55,6 +55,8 @@ object EnglishRules : LanguageRules {
     
     override fun llmBrakeLead(): Float = 4f
     
+    override fun llmChoosesCorrection(): Boolean = true
+    
     /**
      * D-572: English's function words after which D-503's n-gram pinning is switched off entirely -
      * see [LanguageRules.pinnedContinuationStopwords] for the mechanism and the rationale.

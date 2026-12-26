@@ -413,7 +413,7 @@ class DictionarySuggestionProvider(
         }
         val folded = diacriticFolding.fold(token)
         val result = ArrayList<Pair<String, Int>>()
-        for (candidate in store.correctionCandidates(token, candidateFirstChars(token))) {
+        for (candidate in similarWords(token)) {
             if (isCancelled()) {
                 break
             }
@@ -498,7 +498,7 @@ class DictionarySuggestionProvider(
         }
         val folded = diacriticFolding.fold(token)
         val result = ArrayList<Pair<String, Int>>()
-        for (candidate in store.correctionCandidates(token, candidateFirstChars(token))) {
+        for (candidate in similarWords(token)) {
             if (isCancelled()) {
                 break
             }
@@ -532,6 +532,23 @@ class DictionarySuggestionProvider(
         result.addAll(keyboardProximity.neighboursOf(first))
         result.addAll(diacriticFolding.variantsOf(first))
         return result
+    }
+    
+    /**
+     * The words that may be meant by [token]. The store finds them by their first letter; D-698 adds the one word whose first
+     * two letters are swapped ("ide" for "die"), which it would miss.
+     *
+     * @param token the lower-cased token
+     *
+     * @return the words in their dictionary spelling, not yet checked for their distance
+     */
+    private fun similarWords(token: String): List<String> {
+        val words = store.correctionCandidates(token, candidateFirstChars(token))
+        if (token.length < 2 || token[0] == token[1]) {
+            return words
+        }
+        val swapped = store.entryOf("${token[1]}${token[0]}${token.substring(2)}")?.word
+        return if (swapped == null || swapped in words) words else words + swapped
     }
     
     /**
@@ -604,13 +621,19 @@ class DictionarySuggestionProvider(
      * tokens. Callers must pass their own real ceiling, not a stand-in - a narrower one here than the one
      * actually compared against downstream would wrongly clip candidates that should have qualified.
      * 
+     * D-698: two swapped neighbouring letters are one slip and cost [SWAP_COST]. As two substitutions they were out of reach.
+     *
      * @param foldedToken the umlaut-folded, lower-cased typed token
      * @param candidateLower the lower-cased candidate word
      * @param maxCost the same cost ceiling the caller will compare the result against
      * @return the total weighted edit cost, or a value guaranteed to exceed [maxCost] when the true cost does
      */
     private fun correctionCost(foldedToken: String, candidateLower: String, maxCost: Int): Int {
-        return EditDistance.weightedDistance(foldedToken, diacriticFolding.fold(candidateLower), INDEL_COST, maxCost) { x, y ->
+        val foldedCandidate = diacriticFolding.fold(candidateLower)
+        if (maxCost >= SWAP_COST && EditDistance.isSwap(foldedToken, foldedCandidate)) {
+            return SWAP_COST
+        }
+        return EditDistance.weightedDistance(foldedToken, foldedCandidate, INDEL_COST, maxCost) { x, y ->
             when {
                 x == y -> 0
                 keyboardProximity.adjacent(x, y) -> ADJACENT_SUB_COST
@@ -643,6 +666,9 @@ class DictionarySuggestionProvider(
      * @return the exact weighted edit distance between the two literal spellings
      */
     private fun literalDistance(token: String, candidateLower: String): Int {
+        if (EditDistance.isSwap(token, candidateLower)) {
+            return SWAP_COST
+        }
         return EditDistance.weightedDistance(token, candidateLower, INDEL_COST) { x, y ->
             when {
                 x == y -> 0
@@ -1045,7 +1071,7 @@ class DictionarySuggestionProvider(
         isCancelled: () -> Boolean
     ): Correction? {
         val best = bestCorrection(input, previousWord, MAX_CORRECTION_COST, isCancelled, bundledOnly) ?: return null
-        return Correction(best.candidate, best.cost <= ADJACENT_SUB_COST)
+        return Correction(best.candidate, best.cost <= ADJACENT_SUB_COST, best.alternatives)
     }
     
     /**
@@ -1120,7 +1146,7 @@ class DictionarySuggestionProvider(
         // scan's winner is the lowest-cost candidate, so a known token never needs the wider budget.
         val tokenIsKnown = isKnownWord(token)
         val scanCost = if (tokenIsKnown) minOf(maxCost, ADJACENT_SUB_COST) else maxCost
-        val best = store.correctionCandidates(token, candidateFirstChars(token))
+        val ranked = similarWords(token)
             .asSequence()
             .takeWhile { !isCancelled() }
             .filter { it.lowercase() != token }
@@ -1150,8 +1176,9 @@ class DictionarySuggestionProvider(
                 val literalCost = literalDistance(token, candidate.lowercase())
                 CandidateCost(candidate, cost, literalCost, score(candidate, frequency, previousWord))
             }
-            .minWithOrNull(compareBy({ it.cost }, { it.literalCost }, { -it.score }))
-            ?: return null
+            .sortedWith(compareBy({ it.cost }, { it.literalCost }, { -it.score }))
+            .toList()
+        val best = ranked.firstOrNull() ?: return null
         if (isCancelled()) {
             return null
         }
@@ -1190,7 +1217,12 @@ class DictionarySuggestionProvider(
             // D-688: "Ankara'da" follows from the name; the apostrophe is typed on purpose.
             return null
         }
-        return best
+        if (tokenIsKnown) {
+            return best
+        }
+        val alternatives = ranked.takeWhile { it.cost == best.cost && it.literalCost == best.literalCost }.distinctBy { it.candidate.lowercase() }.drop(1)
+            .filter { candidateConfidence(token, it.candidate, it.candidate.lowercase(), it.cost) >= aggressiveness.autoApplyThreshold }
+        return best.copy(alternatives = alternatives.take(MAX_ALTERNATIVES).map { it.candidate })
     }
     
     /**
@@ -1397,8 +1429,15 @@ class DictionarySuggestionProvider(
      * @property cost the folded (umlaut/ß-insensitive) edit cost - the primary ranking key
      * @property literalCost D-356: the unfolded distance to what was literally typed - a tie-break only,
      *           consulted purely to order candidates that already share the same [cost]
+     * @property alternatives see [Correction.alternatives]; filled for the winner only
      */
-    private data class CandidateCost(val candidate: String, val cost: Int, val literalCost: Int, val score: Double)
+    private data class CandidateCost(
+        val candidate: String,
+        val cost: Int,
+        val literalCost: Int,
+        val score: Double,
+        val alternatives: List<String> = emptyList()
+    )
     
     /**
      * D-411: [frequency] (the caller's own already-merged bundled+learned figure, e.g. from [DictionaryStore.
@@ -1716,6 +1755,10 @@ class DictionarySuggestionProvider(
         private const val ADJACENT_SUB_COST = 1
         private const val SUB_COST = 2
         private const val INDEL_COST = 2
+        private const val SWAP_COST = 2
+        
+        /** Every further word costs the mini-LLM time; more than two hardly ever contain the right one. */
+        private const val MAX_ALTERNATIVES = 2
         private const val MAX_CORRECTION_COST = 2
         
         // D-117: a considered, not-yet-device-tuned starting point for the wider, suggestion-only fallback

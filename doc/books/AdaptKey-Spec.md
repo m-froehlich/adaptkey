@@ -4640,7 +4640,12 @@ The mini-LLM never writes a word. It is asked which form of a few probe words fi
 "Männer", ... and "neu", "neue", ...); from the best form follows the grammatical function of the next word, and the
 dictionary's word families (D-688) supply the form of any other word for it. The probe words are language data
 (`LanguageRules.caseProbe`); a language without them, or a dictionary without word families, works as if there were no mini-LLM.
-So far that is every language but German; in ten others the bar got worse with it (D-697).
+That is every language but German and the five of D-698 below; in ten others the bar got worse with it as in German (D-697).
+
+- **Polish, Czech, Slovak, Croatian, Serbian** (D-698, `CaseProbe.keepsOtherForms`): with many cases the model errs too often to offer one form
+  only. While a noun is typed, the form that fits is placed before the offered one, which stays behind it, and only if it is clearly
+  better. Predictions, adjectives and learned contexts are left out. The question is longer than the German one. A phone that is too
+  slow for it stops asking it after five late answers in a row; the other tasks go on.
 
 - **What the article excludes** is dropped first ("des" allows only the genitive singular). Adjectives between article and word
   are skipped. If the article excludes every form of a noun, the noun stays as it is.
@@ -4676,11 +4681,18 @@ So far that is every language but German; in ten others the bar got worse with i
   next-word prediction has always learned, so deleting them there deletes them here.
 - **Adjectives** cost a second question, asked only if one is among the suggestions.
 - **Typed letters are never taken back,** but the vowel may change ("Hau" offers "Häuser" after "drei").
-- **No silent changes:** the mini-LLM never changes committed text and never makes a correction.
+- **No silent changes:** the mini-LLM never changes committed text and never makes a correction of its own.
 - **A brake for autocorrect** (D-695, `AutocorrectBrake`): before a word the dictionary does not know is corrected, the mini-LLM compares it
   with the correction in the sentence. Unless the correction is clearly better, the typed word stays, is not split either, and the bar
   no longer announces a correction. It is asked in the background once the letters are no longer the beginning of a known word, or after
   a short pause. A word boundary never waits: without an answer the correction is made as before. Restored umlauts are exempt.
+- **Equally close corrections** (D-698, `Correction.alternatives`): if up to two other words are exactly as close to the typed one and as
+  trustworthy, they are scored with the same question. One of them replaces the most frequent one if it is clearly better, and the bar
+  announces it with amber letters. German, English, Spanish, French, Portuguese, Romanian, Russian, Greek, Polish, Indonesian
+  (`LanguageRules.llmChoosesCorrection`). The brake decides first and as before.
+- **Swapped letters** (D-698, without the mini-LLM): two neighbouring letters that changed places count as one slip with the cost of a
+  missing letter, in autocorrect and in the bar ("nahc" gives "nach"), also at the start of a word ("ide" gives "die"). A slip to a
+  neighbouring key still counts as closer, and a known word is never corrected this way.
 - **Other languages** (D-697): glide typing and the brake need no word forms, but the model knows the languages differently well. Each
   language has its own measured limits (`LanguageRules.llmGlideLead`, `llmBrakeLead`); null switches the task off. Glide typing: German,
   English, Greek, French, Italian, Portuguese, Spanish, Romanian, Indonesian. The brake: all languages except Estonian, Uzbek, Tagalog,

@@ -2,7 +2,8 @@
 
 **Status: OPEN, D-695 (LLM Choice for Glide). Stage 1 (glide) is implemented in version 1.6.7; feedback comes from the community. Stage
 2 (a brake for autocorrect) is implemented in 1.6.8, device test passed on 2026-12-26. Both work in further languages since 1.6.10 (D-697, §7).
-Stage 3 is a proposal the user has not approved yet.** This is the plan announced under M6 of `llm-integration.md`, which owns the
+Stage 3 (equally close corrections), swapped letters (§6) and the case of nouns in five Slavic languages (§7.3) are implemented in 1.6.12
+(D-698); their device test is open.** This is the plan announced under M6 of `llm-integration.md`, which owns the
 model, the queue, the time limits and the LLM switch.
 
 ## 1. Idea
@@ -15,6 +16,8 @@ text before the word and decides, but only between words the keyboard has found 
 1. After the finger is lifted, the preview may change **once** (2026-12-24).
 2. A word the LLM put first is **amber**, even if it was in the list already (2026-12-24).
 3. M6 goes on with glide, and after it with the rest of this plan without a device test of glide (2026-12-26).
+4. Stage 3, the swapped letters and the case in Slavic languages are done as well although each gains little, as long as nothing gets
+   worse (2026-12-26).
 
 ## 3. Stage 1: glide
 
@@ -97,11 +100,42 @@ The first, smaller test had chosen 4 as well and lost 4 of 1354 good corrections
 **Open:** whether the answer comes in time on the phone ("brake:" in the log), and the many unknown words the test has found, which are
 candidates for the dictionary.
 
-## 5. Stage 3, proposed: the choice between equally close corrections
-Measured: 66 typos of 3480 corrected better, 3 worse (38.9 → 40.7 %). The smallest gain of the three.
+## 5. Stage 3: the choice between equally close corrections
 
-## 6. Found on the way, without the LLM
-Swapped letters are hardly repaired: 63 of 855 ("nahc" becomes "nahm" instead of "nach"). Worth a task of its own.
+**Implemented (2026-12-26, version 1.6.12, D-698); device test open.** If several words are exactly as close to the typed one, only the
+frequency decided. Now the question of the brake contains up to two of the others, and the model may prefer one of them with a lead of 4.
+The brake decides first, with the same words as before, so it keeps and corrects exactly what it did. Only the target can change.
+
+Measured with the app's rules, including the swapped letters of §6, on 4,519 typos with several equally close corrections in 30 languages
+(German 900, the others up to 150 each). Better/worse corrections with a lead of 4:
+
+| de | en | es | fr | pt | ro | ru | el | pl | id | together |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 40/1 | 7/0 | 6/0 | 2/0 | 4/0 | 6/0 | 5/0 | 3/0 | 3/0 | 5/0 | 81/1 |
+
+All other languages stay without it: they gain nothing (Dutch 1/0, Czech 1/1), lose (Estonian 2/6, Slovak 7/8, Uzbek 2/4), or have no
+brake (Tagalog). The samples outside German are small.
+
+## 6. Swapped letters, without the LLM
+
+**Implemented (2026-12-26, version 1.6.12, D-698); device test open.** "nahc" became "nahm" instead of "nach", because a swap counted as two
+wrong letters. It now costs as much as one missing letter. Swapped first letters need an additional look into the dictionary, since the
+search starts from the first letter.
+
+Measured with random typos in 30 languages (share of typos corrected into the right word; German 2,500 sentences, the others 500 each):
+
+| | cases | before | now | better | worse |
+|---|---|---|---|---|---|
+| swapped inside the word | 8,864 | 11.2 % | 55.8 % | 3,949 | 0 |
+| swapped first letters | 2,850 | 7.7 % | 47.2 % | 1,125 | 0 |
+| wrong letter | 11,842 | 79.6 % | 79.6 % | 0 | 0 |
+| additional letter | 13,045 | 62.4 % | 62.4 % | 0 | 4 |
+| missing letter | 8,485 | 37.7 % | 37.6 % | 0 | 4 |
+| unknown words left as typed | 5,430 | 78.2 % | 78.1 % | 1 | 6 |
+
+Most of the 6 are typos in the texts themselves ("sellien", "mõtleisn"). Not taken: putting a swap before other equally close words (in German 52
+instead of 48 % inside the word, but 63 other corrections worse), and trusting it like a slip to a neighbouring key (62 %, but
+"unedel" becomes "unedle").
 
 ## 7. Further languages (D-697)
 
@@ -175,7 +209,7 @@ brake does little there, but no harm either. Where many right words are changed 
 **Limits of the measurement:** the lead was chosen on the same cases it is judged by; Italian, Azerbaijani and Swahili have few; synthetic strokes and
 typing errors; an empty user profile.
 
-### 7.3 The case of nouns stays German only
+### 7.3 The case of nouns
 Measured in Russian, Ukrainian, Polish, Czech, Slovak, Croatian, Serbian, Latvian, Lithuanian and Greek, 140 nouns each. The LLM finds the
 right form more often than the most frequent form is right (Czech 95 instead of 52, Croatian 111 instead of 61), except in Latvian and
 Lithuanian. Yet the bar gets worse, because it then offers one form per word instead of several, and that one is wrong in 20 to 41 % of
@@ -187,5 +221,17 @@ the cases. Letters typed until the right word is among the first four chips:
 | one form, as in German | 4.17 | 3.93 | 4.36 | 4.86 | 4.49 | 4.38 | 4.66 | 3.72 |
 | right form first, the others behind it | 3.69 | 3.63 | 3.37 | 3.74 | 3.76 | 3.29 | 3.74 | 3.23 |
 
-The last row is a possible next step: a small gain (0.1 to 0.4 letters per noun) for a question at every word end.
+**The last row is implemented for five languages (2026-12-26, version 1.6.12, D-698); device test open.** Changes against the measurement
+above: two probe words instead of four, because the question would take too long otherwise (on the desktop 1.4 to 1.8 times the German one);
+only while typing, not for predictions; and only with a lead of 2 over the offered form. Checked with 360 new nouns per language:
+
+| | pl | cs | hr | sk | sr | ru | uk |
+|---|---|---|---|---|---|---|---|
+| letters typed before | 4.25 | 4.03 | 4.24 | 3.32 | 3.49 | 3.09 | 3.38 |
+| letters typed now | 4.01 | 3.88 | 4.10 | 3.23 | 3.41 | 2.96 | 3.37 |
+| nouns with fewer/more letters | 54/11 | 30/7 | 33/7 | 20/4 | 18/3 | 35/12 | 2/0 |
+
+Russian (fewer than four better for one worse) and Ukrainian (no gain) stay off, Greek is too slow (three times the German question),
+Latvian and Lithuanian did not gain in the first sample. The time on the phone is estimated, not measured. If a phone is too slow, only this
+question stops after five late answers, not the other tasks.
 Finnish, Estonian, Hungarian and Turkish have 50 to 80 forms per word, too many to compare.

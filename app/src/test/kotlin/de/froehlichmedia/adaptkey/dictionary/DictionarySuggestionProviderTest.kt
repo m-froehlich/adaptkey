@@ -4,6 +4,7 @@
 package de.froehlichmedia.adaptkey.dictionary
 
 import de.froehlichmedia.adaptkey.language.NoOpLanguageRules
+import de.froehlichmedia.adaptkey.suggestion.Correction
 import de.froehlichmedia.adaptkey.suggestion.Umlaut
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
@@ -26,6 +27,45 @@ class DictionarySuggestionProviderTest {
         
         val words = provider.suggestionsFor("h", null).map { it.word }
         assertEquals(listOf("Haus", "Hund"), words)
+    }
+    
+    @Test
+    fun `D-698 swapped letters are corrected, also at the start of a word`() {
+        store.putWord(WordEntry("nach", 90_000L))
+        store.putWord(WordEntry("nahm", 5_000L))
+        store.putWord(WordEntry("die", 900_000L))
+        
+        assertEquals("nach", provider.autocorrectFor("nahc", null))
+        assertEquals("die", provider.autocorrectFor("ide", null))
+        assertTrue(provider.suggestionsFor("nahc", null).any { it.word == "nach" })
+    }
+    
+    @Test
+    fun `D-698 a slip to a neighbouring key still counts more than swapped letters`() {
+        store.putWord(WordEntry("nach", 90_000L))
+        store.putWord(WordEntry("nahv", 5_000L))
+        
+        assertEquals("nahv", provider.autocorrectFor("nahc", null))
+    }
+    
+    @Test
+    fun `D-698 a known word is not taken for one with swapped letters`() {
+        store.putWord(WordEntry("sei", 100L))
+        store.putWord(WordEntry("sie", 900_000L))
+        
+        assertNull(provider.autocorrectFor("sei", null))
+    }
+    
+    @Test
+    fun `D-698 equally close words are named as alternatives, rarer and farther ones are not`() {
+        store.putWord(WordEntry("nach", 90_000L))
+        store.putWord(WordEntry("nahm", 5_000L))
+        store.putWord(WordEntry("naht", 4_000L))
+        store.putWord(WordEntry("nahe", 3_000L))
+        
+        assertEquals(Correction("nach", false, listOf("nahm", "naht")), provider.bestCorrectionFor("nahc", null))
+        store.putWord(WordEntry("nahv", 50L))
+        assertEquals(Correction("nahv", true), provider.bestCorrectionFor("nahc", null))
     }
     
     @Test

@@ -48,4 +48,6 @@ object RussianRules : LanguageRules {
     override fun decimalCommaGluesDigits(): Boolean = true
     
     override fun llmBrakeLead(): Float = 4f
+    
+    override fun llmChoosesCorrection(): Boolean = true
 }

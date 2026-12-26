@@ -56,4 +56,6 @@ object SpanishRules : LanguageRules {
     override fun llmGlideLead(): Float = 6f
     
     override fun llmBrakeLead(): Float = 4f
+    
+    override fun llmChoosesCorrection(): Boolean = true
 }

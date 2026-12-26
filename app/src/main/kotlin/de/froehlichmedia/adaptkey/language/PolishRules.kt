@@ -44,5 +44,12 @@ object PolishRules : LanguageRules {
     /** Polish writes decimals with a comma ("3,14"), like German/French/Spanish/Portuguese/Italian/Dutch. */
     override fun decimalCommaGluesDigits(): Boolean = true
     
+    /** D-698: a masculine and one other noun; more of them would take the phone too long. */
+    override fun caseProbe(): CaseProbe = CASE_PROBE
+    
+    private val CASE_PROBE = CaseProbe(nouns = listOf("książka", "dom"), adjective = "nowy", keepsOtherForms = true)
+    
     override fun llmBrakeLead(): Float = 4f
+    
+    override fun llmChoosesCorrection(): Boolean = true
 }

@@ -52,4 +52,6 @@ object PortugueseRules : LanguageRules {
     override fun llmGlideLead(): Float = 4f
     
     override fun llmBrakeLead(): Float = 4f
+    
+    override fun llmChoosesCorrection(): Boolean = true
 }

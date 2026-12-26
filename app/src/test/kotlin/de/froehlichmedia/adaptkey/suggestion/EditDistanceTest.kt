@@ -14,6 +14,17 @@ import org.junit.jupiter.api.Test
 class EditDistanceTest {
     
     @Test
+    fun `a swap is exactly one pair of neighbouring letters that changed places`() {
+        assertTrue(EditDistance.isSwap("nahc", "nach"))
+        assertTrue(EditDistance.isSwap("ide", "die"))
+        assertFalse(EditDistance.isSwap("nach", "nach"))
+        assertFalse(EditDistance.isSwap("nhac", "nach".reversed()))
+        assertFalse(EditDistance.isSwap("nahcs", "nach"))
+        assertFalse(EditDistance.isSwap("anhc", "nach"))
+        assertFalse(EditDistance.isSwap("nacj", "nach"))
+    }
+    
+    @Test
     fun `equal strings are within one edit`() {
         assertTrue(EditDistance.atMostOne("der", "der"))
     }

@@ -8,6 +8,7 @@ import de.froehlichmedia.adaptkey.dictionary.InMemoryDictionaryStore
 import de.froehlichmedia.adaptkey.dictionary.PartOfSpeech
 import de.froehlichmedia.adaptkey.dictionary.WordEntry
 import de.froehlichmedia.adaptkey.language.CaseProbe
+import de.froehlichmedia.adaptkey.language.CzechRules
 import de.froehlichmedia.adaptkey.language.GermanRules
 import de.froehlichmedia.adaptkey.suggestion.Suggestion
 import org.junit.jupiter.api.Assertions.assertEquals
@@ -229,7 +230,37 @@ class CasusEngineTest {
         assertEquals(listOf("Berg"), question.withNouns(engine.nounForms.map { if (it == "Mann") 0f else -5f }).words("", "Berg"))
     }
     
+    /** Czech words after a text for which the model prefers the given form of the probe word. */
+    private fun czech(vararg preferred: Pair<String, Float>): CasusEngine.Answer {
+        val engine = checkNotNull(CasusEngine.create(CzechRules.caseProbe(), CZECH))
+        val scores = mapOf(*preferred)
+        return engine.questionFor("Vidím").withNouns(engine.nounForms.map { scores[it] ?: -9f })
+    }
+    
+    @Test
+    fun `with many cases the right form comes first and the others stay`() {
+        val answer = czech("knihu" to 0f, "kniha" to -5f, "muže" to 0f)
+        assertEquals(listOf("ženu", "žena", "ženy"), answer.words("že", "žena", "ženy"))
+        assertEquals(mapOf("ženu" to "žena"), answer.apply(listOf(Suggestion("žena", 9.0)), "že").second)
+    }
+    
+    @Test
+    fun `with many cases a small lead changes nothing`() {
+        assertEquals(listOf("žena", "ženy"), czech("knihu" to 0f, "kniha" to -1f, "knihy" to -1f, "muže" to 0f, "muž" to -1f).words("že", "žena", "ženy"))
+    }
+    
+    @Test
+    fun `with many cases predictions stay and adjectives are not asked about`() {
+        val answer = czech("knihu" to 0f)
+        assertEquals(listOf("žena"), answer.words("", "žena"))
+        assertFalse(answer.needsAdjectives("nová"))
+    }
+    
     companion object {
+        
+        val CZECH: DictionaryStore = InMemoryDictionaryStore().apply {
+            importForms(listOf("../dictionaries/cs/forms.tsv", "dictionaries/cs/forms.tsv").map(::File).first { it.isFile }.reader())
+        }
         
         /** Another file can be tried with the environment variable. */
         val STORE: DictionaryStore = InMemoryDictionaryStore().apply {

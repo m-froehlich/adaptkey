@@ -51,6 +51,22 @@ object EditDistance {
     }
     
     /**
+     * Checks whether two strings differ only by two neighbouring characters that have changed places, as in "nahc" and "nach".
+     *
+     * @param a the first string
+     * @param b the second string
+     *
+     * @return true if exactly one such pair is swapped and everything else is equal
+     */
+    fun isSwap(a: String, b: String): Boolean {
+        if (a.length != b.length) {
+            return false
+        }
+        val at = a.indices.firstOrNull { a[it] != b[it] } ?: return false
+        return at + 1 < a.length && a[at] == b[at + 1] && a[at + 1] == b[at] && a.regionMatches(at + 2, b, at + 2, a.length - at - 2)
+    }
+    
+    /**
      * The minimum weighted edit distance (Levenshtein) between [a] and [b] with a caller-supplied
      * per-substitution cost and a fixed insert/delete cost (D-28). This lets a typo on a neighbouring key
      * count as a cheap edit, so a proximity-aware correction can accept two adjacent-key slips while still
