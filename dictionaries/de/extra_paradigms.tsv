@@ -129,3 +129,34 @@ fürs	DET	DEF;ART;GOV.WEAK	fürs=ACC;NEUT;SG
 durchs	DET	DEF;ART;GOV.WEAK	durchs=ACC;NEUT;SG
 übers	DET	DEF;ART;GOV.WEAK	übers=ACC;NEUT;SG
 ums	DET	DEF;ART;GOV.WEAK	ums=ACC;NEUT;SG
+Mitfliegen	N	NEUT	Mitfliegen=NOM;SG|ACC;SG|DAT;SG Mitfliegens=GEN;SG
+Hinblättern	N	NEUT	Hinblättern=NOM;SG|ACC;SG|DAT;SG Hinblätterns=GEN;SG
+Rausstellen	N	NEUT	Rausstellen=NOM;SG|ACC;SG|DAT;SG Rausstellens=GEN;SG
+Auflachen	N	NEUT	Auflachen=NOM;SG|ACC;SG|DAT;SG Auflachens=GEN;SG
+Ausklinken	N	NEUT	Ausklinken=NOM;SG|ACC;SG|DAT;SG Ausklinkens=GEN;SG
+Aufquellen	N	NEUT	Aufquellen=NOM;SG|ACC;SG|DAT;SG Aufquellens=GEN;SG
+Aufschauen	N	NEUT	Aufschauen=NOM;SG|ACC;SG|DAT;SG Aufschauens=GEN;SG
+Auslüften	N	NEUT	Auslüften=NOM;SG|ACC;SG|DAT;SG Auslüftens=GEN;SG
+Aussieben	N	NEUT	Aussieben=NOM;SG|ACC;SG|DAT;SG Aussiebens=GEN;SG
+Ausstreichen	N	NEUT	Ausstreichen=NOM;SG|ACC;SG|DAT;SG Ausstreichens=GEN;SG
+Herumfliegen	N	NEUT	Herumfliegen=NOM;SG|ACC;SG|DAT;SG Herumfliegens=GEN;SG
+Kleinschneiden	N	NEUT	Kleinschneiden=NOM;SG|ACC;SG|DAT;SG Kleinschneidens=GEN;SG
+Aufschaukeln	N	NEUT	Aufschaukeln=NOM;SG|ACC;SG|DAT;SG Aufschaukelns=GEN;SG
+Auspendeln	N	NEUT	Auspendeln=NOM;SG|ACC;SG|DAT;SG Auspendelns=GEN;SG
+Dreinschauen	N	NEUT	Dreinschauen=NOM;SG|ACC;SG|DAT;SG Dreinschauens=GEN;SG
+Durchmessen	N	NEUT	Durchmessen=NOM;SG|ACC;SG|DAT;SG Durchmessens=GEN;SG
+Entgegensteuern	N	NEUT	Entgegensteuern=NOM;SG|ACC;SG|DAT;SG Entgegensteuerns=GEN;SG
+Herausspielen	N	NEUT	Herausspielen=NOM;SG|ACC;SG|DAT;SG Herausspielens=GEN;SG
+Herbeisehnen	N	NEUT	Herbeisehnen=NOM;SG|ACC;SG|DAT;SG Herbeisehnens=GEN;SG
+Herbeiwünschen	N	NEUT	Herbeiwünschen=NOM;SG|ACC;SG|DAT;SG Herbeiwünschens=GEN;SG
+Herumhängen	N	NEUT	Herumhängen=NOM;SG|ACC;SG|DAT;SG Herumhängens=GEN;SG
+Hinhängen	N	NEUT	Hinhängen=NOM;SG|ACC;SG|DAT;SG Hinhängens=GEN;SG
+Rausschauen	N	NEUT	Rausschauen=NOM;SG|ACC;SG|DAT;SG Rausschauens=GEN;SG
+Vollspritzen	N	NEUT	Vollspritzen=NOM;SG|ACC;SG|DAT;SG Vollspritzens=GEN;SG
+Gelnhäuser	N	MASC	Gelnhäuser=NOM;SG|ACC;SG|DAT;SG|NOM;PL|GEN;PL|ACC;PL Gelnhäusers=GEN;SG Gelnhäusern=DAT;PL
+Prämierung	N	FEM	Prämierung=NOM;SG|ACC;SG|DAT;SG|GEN;SG Prämierungen=NOM;PL|GEN;PL|ACC;PL|DAT;PL
+Wundertat	N	FEM	Wundertat=NOM;SG|ACC;SG|DAT;SG|GEN;SG Wundertaten=NOM;PL|GEN;PL|ACC;PL|DAT;PL
+Härtefall	N	MASC	Härtefall=NOM;SG|ACC;SG|DAT;SG Härtefalls=GEN;SG Härtefalles=GEN;SG Härtefälle=NOM;PL|GEN;PL|ACC;PL Härtefällen=DAT;PL
+Deckplatte	N	FEM	Deckplatte=NOM;SG|ACC;SG|DAT;SG|GEN;SG Deckplatten=NOM;PL|GEN;PL|ACC;PL|DAT;PL
+Cerealie	N	FEM	Cerealie=NOM;SG|ACC;SG|DAT;SG|GEN;SG Cerealien=NOM;PL|GEN;PL|ACC;PL|DAT;PL
+Nachklang	N	MASC	Nachklang=NOM;SG|ACC;SG|DAT;SG Nachklangs=GEN;SG Nachklanges=GEN;SG Nachklänge=NOM;PL|GEN;PL|ACC;PL Nachklängen=DAT;PL

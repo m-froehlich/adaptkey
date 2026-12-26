@@ -53,3 +53,11 @@ Sol PROPER_NOUN
 Terra PROPER_NOUN
 Luna PROPER_NOUN
 Astra PROPER_NOUN
+Pustekuchen OTHER
+Tschuldigung OTHER
+Heidewitzka OTHER
+hicks OTHER
+huckepack OTHER
+mittelst OTHER
+achttausend OTHER
+abertausend OTHER
