@@ -4649,6 +4649,24 @@ So far that is every language but German.
   places when the answer arrives. The same answer serves the completions of the next word. Whoever taps into a word triggers one
   question about the text before it as soon as the caret has rested for a moment; typing on in the word keeps it. While a finger
   drags the caret nothing is asked, and lifting it from the space-bar gesture counts as resting.
+- **The user's own texts come first** (`CasusEngine.learnedAnswer`). The learned word sequences already contain the case: whoever has
+  written several different nouns after "mit" has written them in the dative. If at least three nouns after the same two words, or
+  else after the same last word, agree on one form of every probe word (90 %, and three more than for the next best form), the
+  mini-LLM is not asked. Every noun counts once, so "in den Urlaub" alone is no rule. If at least eight different words, but no noun,
+  have followed there ("ich bin"), it is not asked either, and nouns stay as they are.
+- **The form written before wins:** if the user has written exactly one form of a noun after the same two words, that form is
+  offered, whatever the mini-LLM prefers ("in den Bergen"). Forms the article excludes never count.
+- **Amber marks only the mini-LLM's changes.** A form that comes from the user's own texts has the normal colour.
+- **The LLM button's letters are amber too,** a darker amber where the button is light. Its background shows on and off as with the
+  other buttons.
+- **A short amber line in the space bar** shows that the mini-LLM really works in this field: not in password fields, in battery-saver
+  mode, for a language it does not know, or after it has paused. It gives way to the dictionary update marker, which is blue, so that
+  amber stands for the mini-LLM only.
+- **The model screen shows statistics of the last 7 days** (`LlmStatistics`): how many suggested words the mini-LLM changed, how many of
+  the tapped ones, how many word forms were known from the user's own texts, and the estimated battery use per day. A word counts once
+  as long as it stays in the bar. The battery use is computing time (measured) times 1900 mA (measured roughly on a Pixel 9a), so other
+  phones may differ; loading the model is not included. Only numbers per day are stored. The word sequences are those the
+  next-word prediction has always learned, so deleting them there deletes them here.
 - **Adjectives** cost a second question, asked only if one is among the suggestions.
 - **Typed letters are never taken back,** but the vowel may change ("Hau" offers "Häuser" after "drei").
 - **No silent changes:** the mini-LLM changes suggestions only, never committed text or autocorrect.
@@ -4656,7 +4674,8 @@ So far that is every language but German.
   pauses until the keyboard restarts, and the model screen says so.
 - **Memory:** the model is loaded when typing starts (0.5 s) and given back after five minutes without a question or when the
   system runs short.
-- **Never** in password fields and in battery-saver mode. In incognito fields it works, since it only reads and learns nothing.
+- **Never** in password fields and in battery-saver mode. In incognito fields it works, since it only
+  reads and learns nothing, but the user's own texts are not used there.
 
 **Export.** The families leave the device in two shapes: the backup carries every learned word's
 lemma link as an optional field (older backups decode lemma-free; an import fills only EMPTY local

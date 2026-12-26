@@ -1,7 +1,7 @@
 # AdaptKey — Plan: LLM Integration 1.6.0 — correct casus in chips and completions
 
-**Status: OPEN, D-694 (LLM Integration), discussed with the user and agreed on 2026-12-25. M0 to M4 are done and
-confirmed on the phone, M5 is next. The German data for M3 exist (`dictionary-word-forms.md`). This plan replaces the open rest of
+**Status: OPEN, D-694 (LLM Integration), discussed with the user and agreed on 2026-12-25. M0 to M5 are done and
+confirmed on the phone; open is M6, further uses with a plan of their own. The German data for M3 exist (`dictionary-word-forms.md`). This plan replaces the open rest of
 `llm-casus-engine.md` and lifts the HARD-OFF of History §690.**
 
 ## 0. Summary
@@ -305,13 +305,42 @@ export, 14 were derived, all right. Names not tagged as such are the known weak 
 discards about four right answers per error found and costs two more questions per word.
 
 ### M5 — pushing the LLM back
-- When the user commits a noun, the dictionary tells its case. The last one or two words before it are counted together
-  with that case ("mit dem": dative singular).
-- Once a context is frequent and clear enough, the case comes from this table and the LLM is not asked. The case is then
-  known before display, so the first chip rule applies.
-- Only forms the user committed count, never the LLM's own answers; otherwise it would confirm its own mistakes.
-- Contradicting use lowers the confidence again. Nothing is learned in incognito or password fields.
-- The settings show the share of word ends answered without the LLM, so that the effect is visible.
+
+**Done and confirmed on the phone (2026-12-26, version 1.6.6).** The log of 1.6.4 still showed no answer from the user's own texts (15
+questions, all to the LLM, 115 to 306 ms); how often they answer in real use will show in the statistics.
+
+- **No table of its own.** The word sequences the keyboard has always learned (two words before, one word before) already contain the
+  case; the dictionary reads it from the noun. So the effect starts with everything learned so far, and incognito, backup, expiry
+  and deletion need no new rules.
+- **A context is clear** if at least three different nouns were written there and 90 % of them agree on one form of each probe word,
+  with a lead of three nouns over the next best form. Two words before count first, then one. Every noun counts once.
+- **No noun to be expected:** eight different followers and no noun among them ("ich bin") need no question either.
+- **The form written before wins** over the LLM if it is the only one of its family after the same two words.
+- Only text the user committed counts. A suggestion the LLM changed counts once the user has tapped it. Forms the article excludes
+  never count, so wrong forms from earlier days ("mit den Kind") do no harm.
+- The answer comes from the background, a moment after the bar, like the LLM's, only much sooner. Its chips are not amber.
+- **Statistics of the last 7 days** (the user's idea, version 1.6.5) on the model screen, from the first word on: chips changed by the LLM,
+  tapped ones among them, forms known from the user's own texts, and an estimated battery use per day. The computing time is measured,
+  the 1900 mA while computing come from the first measurement (373 mA more at one word per second and about 0.2 s of computing each).
+  The current itself is not measured in the keyboard: display and apps would drown out bursts of a quarter of a second.
+  1.6.4 showed one line from 50 answered questions on; the user did not find it.
+- **Texts and button** (1.6.5): the info text, its short forms, the amber tip and the onboarding sentence still promised words predicted by the
+  LLM; they now describe the choice of forms, in all languages. The letters of the LLM button are amber.
+- **Sign that the LLM is running** (1.6.6, chosen by the user from rendered pictures): a short amber line in the space bar. A frame around the
+  bar or the space bar was too loud. The dictionary update marker is blue instead of amber.
+
+**Measured** with 40,000 example sentences from Wiktionary, one learned after the other, every fifth one tested before. The sentences
+have nothing to do with each other, so a real user, who repeats themselves more, should do better.
+
+| | result |
+|---|---|
+| word ends answered without the LLM | 14 % after 5,000 sentences, 19 % after 40,000 |
+| places before a noun answered without the LLM | 29 % after 5,000 sentences, 35 % after 40,000 |
+| right form there, 900 places: own texts / LLM | 96.4 % / 96.1 % |
+| right form where the user has written the same noun before, 615 places: form written before / LLM | 99.2 % / 82.0 % |
+
+"Kindes" and "Kinds" count as the same form. Most of the remaining errors are a question of singular or plural that the text before the
+noun leaves open ("in Säcke").
 
 ### M6 — further uses, each with its own plan
 - Proofreading: `proofread-panel.md`. It builds on M1 and M2.
