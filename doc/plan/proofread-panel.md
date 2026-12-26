@@ -1,230 +1,319 @@
-# AdaptKey — Plan: the Proofread Panel — whole-field offline correction over the mini-LLM (D-673)
+# AdaptKey — Plan: the Proofread Panel ("Korrekturlesen") — whole-field offline proofreading by comparing alternatives with the mini-LLM (D-673)
 
-**Status: OPEN — plan created 2026-12-22 (D-673) out of the planning chat of 2026-12-21/22;
-no code yet. Phase 0 (the panel look) is deliberately undecided and lands as the first device
-round. Hard precondition M0: the first Qwen3 release with a live LLM (D-654 device-accepted AND
-the History §690 HARD-OFF lifted) — this plan is NOT a lever to re-open the LLM line. The
-model/runtime questions are owned jointly with the LLM line (`llm-casus-engine.md`).**
+**Status: OPEN — plan created 2026-12-22 (D-673), technique revised 2026-12-24 on the user's go ("Ja,
+proofread-panel.md nach den Empfehlungen überarbeiten"). No code yet, and none may start before BOTH hard
+preconditions of §2 stand: the LLM integration (`llm-integration.md`, planned for 1.6.0) and the dictionary
+extension (complete word families). Phase 0 (the panel look) is deliberately undecided and lands as the first
+device round.**
 
 Origin: the 2026-12-21 gap-analysis row "Rewrite/proofread selected text via the mini-LLM"
-(`doc/analysis/feature-gap-vs-mainstream-keyboards.md`, effort M post-D-654), evolved over two
-planning chat rounds. The bar-level micro-rewrite (selection popup, action chips, register
-variants) was dropped on the user's call — the real use case is a whole text (an email, a
-letter), and the right vessel is a full-surface review panel, not the suggestion bar:
-"Das Feature wird man vermutlich nicht nutzen, um eine kurze Chat-Nachricht probelesen zu
-lassen, sondern eher einen ganzen Text." The reference set the users know (Gboard's Pixel
-Proofread, Grammarly, Samsung Writing Assistant) matches the panel shape — highlight, review,
-apply — while this stays offline and FOSS, where the field is empty.
+(`doc/analysis/feature-gap-vs-mainstream-keyboards.md`), evolved over two planning chat rounds. The bar-level
+micro-rewrite (selection popup, action chips, register variants) was dropped on the user's call. The real use
+case is a whole text (an email, a letter), and the right vessel is a full-surface review panel: "Das Feature
+wird man vermutlich nicht nutzen, um eine kurze Chat-Nachricht probelesen zu lassen, sondern eher einen ganzen
+Text."
+
+**What the 2026-12-24 revision changed:** the LLM no longer WRITES a corrected sentence (few-shot generation
+plus diff). The app supplies the alternatives and the LLM only SCORES which sentence variant fits best. And
+because that still raises false alarms, corrections are no longer accepted by default. The measurements behind
+both changes are in §8.
 
 ---
 
 ## 0. Summary
 
-- **One button, one panel.** An Extra-Row button (an icon, no string) opens a full-surface
-  review panel — the layout references the onboarding full-screen pattern; the editor field
-  is no longer visible or reachable while the panel stands.
-- **Whole field in, sentence by sentence corrected.** The panel reads the ENTIRE field text,
-  then corrects it sentence by sentence with cascading context: the already-corrected text
-  enters every next sentence's prompt as context, the decode output stays one sentence.
-  Pure corrections only — no register, no reformulation.
-- **Progress is a bar, not the amber words.** A determinate bar (sentence n of N + cancel)
-  grows between the text block and the keyboard while the pipeline runs; a clean text must
-  not feel dead. Corrected words still appear amber as they land.
-- **The review is a bar pair.** Every corrected word defaults ACCEPTED (amber at word level
-  in the panel text). Focusing a word drives the suggestion bar: ORIGINAL (black) →
-  CORRECTION (amber); the original tap reverts the word, the correction tap re-accepts it.
-  "Next correction" navigates and selects the whole word — the editor caret never moves.
-- **The apply is diff-based.** Only the changed stretches return to the field, each as ONE
-  editor operation (`setSelection` over the stretch + `commitText`), batched — unchanged
-  text is never touched (the D-383 discipline), the original caret position is restored,
-  and nothing is learned from panel content. Behind a stale-snapshot guard and a one-shot
-  undo chip.
-- **Nothing proactively consumes the model.** The pipeline runs only when the user opens
-  the panel; the existing global gate set answers first.
+- **One button, one panel.** An Extra-Row button (an icon, no string) opens a full-surface review panel. The
+  editor field is neither visible nor reachable while the panel stands.
+- **Whole field in, sentence by sentence checked.** For each word the app generates a closed set of
+  alternatives (confusion sets, word family, casing, neighbours of unknown words). The LLM compares the
+  log-probabilities of the sentence variants. It can choose wrongly, but it cannot invent text.
+- **Findings are suggestions, not corrections.** Each finding is marked amber and starts as SUGGESTED. The user
+  accepts single ones or all at once. Narrow decisions are not shown at all: missing an error is better than
+  doubting correct text.
+- **Findings appear while the run continues** and are usable at once. A determinate progress bar (sentence n of
+  N, with cancel) shows that a clean text is being checked, too.
+- **The apply is diff-based.** Only accepted stretches return to the field, each as ONE editor operation;
+  unchanged text is never touched, nothing is learned. A stale-snapshot guard and a one-shot undo chip protect it.
+- **No free generation in V1.** Errors that need new text (missing words, word order) are knowingly not found.
+- **German first.** Every further language is unlocked by its own measurement.
 
-## 1. The decision record (the user's calls, 2026-12-21/22)
+## 1. The decision record
 
-1. **The panel, not the bar.** "Ich halte das für zu groß, um in eine Chipleiste gepresst zu
-   werden." A full-surface panel "wie im Onboarding", activated by an Extra-Row button. The
-   exact look is decided at Phase 0 ("so dass es schön aussieht") and stands undecided in
-   this plan on purpose.
+The user's calls of 2026-12-21/22, with the changes of 2026-12-24 marked:
+
+1. **The panel, not the bar.** "Ich halte das für zu groß, um in eine Chipleiste gepresst zu werden." A
+   full-surface panel "wie im Onboarding", opened by an Extra-Row button. The look is decided at Phase 0 ("so
+   dass es schön aussieht").
 2. **Whole texts, not chat lines.** The panel takes the whole field content.
-3. **Pure corrections only (F6).** "Ein Mini-LLM ist vermutlich vollkommen überfordert von
-   einer Umformulierung. Wir müssen uns auch reine Korrekturen beschränken." — no
-   "Formeller"/"Kürzer", no register variants; they stay dropped until the model line
-   proves otherwise.
-4. **The progress bar (the 2026-12-22 call).** The purlling amber words are not a progress
-   indicator: "Wenn nichts korrigiert werden muss, und es trotzdem 10 Sekunden dauert,
-   wirkt es tot. Ein Balken sollte zwischen Textblock und Tastatur wachsen."
-5. **Review-bar pair only (N10).** No dictionary-neighbour chips in V1: the hope is that
-   "das LLM diese Korrektur durch den guten und vollständigen Kontext und das vertippte
-   Wort selbst besser bewältigen kann als das Wörterbuch". (b)/(c) stay on file (§8).
-6. **Diff-based apply (N2).** Only changed stretches, one-op batches.
-7. **Read-only panel V1 (N3).**
-8. **Cancel semantics (N4).** Already-corrected sentences stay; the apply covers those only.
-9. **Active keyboard language V1 (N5).** Mixed-language texts are later.
-10. **The panel owns the screen (N6).** The user did not picture the original field visible
-    during the run — so there is no "text changed meanwhile" UX path; the stale check
-    survives only as a cheap technical guard.
-11. **Model/runtime questions ride with the LLM line (F3).** "Vielleicht braucht es doch
-    ein anderes LLM" — the panel plan records the frame; the measurements decide.
+3. **Pure corrections only (F6).** "Ein Mini-LLM ist vermutlich vollkommen überfordert von einer Umformulierung.
+   Wir müssen uns auch reine Korrekturen beschränken." No "Formeller"/"Kürzer", no register variants.
+4. **The progress bar.** "Wenn nichts korrigiert werden muss, und es trotzdem 10 Sekunden dauert, wirkt es tot.
+   Ein Balken sollte zwischen Textblock und Tastatur wachsen."
+5. **CHANGED — alternatives come from the app (was N10: the LLM corrects typo words itself, no
+   dictionary neighbours).** Generation got only 2 of 5 typos right in the measurement, the dictionary
+   neighbours plus scoring 4 of 5. The neighbours are therefore part of V1.
+6. **CHANGED — findings start as SUGGESTED (was: default ACCEPTED).** Reason: the false-alarm rate (§8).
+7. **Diff-based apply (N2).** Only changed stretches, one-op batches.
+8. **Read-only panel V1 (N3).**
+9. **Cancel (N4).** Already checked sentences keep their findings; the apply covers accepted ones only.
+10. **Active keyboard language V1 (N5).** Mixed-language texts are later.
+11. **The panel owns the screen (N6).** There is no "text changed meanwhile" UX path; the stale check is only a
+    cheap technical guard.
+12. **CHANGED — the model is settled:** Qwen3 0.6B Base (the user's call; 1.7B costs too much memory and
+    latency). Its runtime belongs to `llm-integration.md`.
+13. **NEW — the user-visible name is "Korrekturlesen"** wherever a name is shown (panel title, catalog).
 
-## 2. Precondition and gates
+## 2. Preconditions and gates
 
-- **M0 (hard):** the first Qwen3 release with a live LLM — D-654 device-accepted AND the
-  History §690 HARD-OFF (`LLM_USAGE_HARD_OFF`) lifted. Until then nothing builds here; the
-  topic is not a lever to re-open the LLM line.
-- **Per-open gates, checked fresh when the button is tapped:** a model installed, C-06 not
-  DISABLED, not in battery-saver mode (read fresh, never cached), never a password field
-  (the D-650 field concept — the button hides there entirely), and the §690 HARD-OFF
-  constant. The incognito stance follows the landed D-669 (Incognito Flag Compliance):
-  flagged fields keep the active mini-LLM running inference-only, and the panel is pure
-  inference on the user's own visible text — whether the WHOLE-field read fits that stance
-  is confirmed at Phase 0 (§11).
-- **Nothing learned:** panel content is editor foreign material, not typed input — no
-  learning, no bigram reinforcement, no log entries carrying field text (the D-650
-  principle, generalised beyond password fields).
+Two hard preconditions. Until both stand, nothing is built here:
+
+- **P1: the LLM integration, `llm-integration.md`.** It owns the shared base, which this plan only consumes and
+  never duplicates: lifting `LLM_USAGE_HARD_OFF`, the native scoring primitive with batched evaluation, the
+  runtime choice of the ARM variant, cancellation and time limits, the shared serialised queue, memory.
+  What the panel needs from it:
+  - score a set of complete sentence variants against a shared prefix, in batches over a token trie;
+  - the whole distribution after each token of the original sentence, so that first tokens of all alternatives
+    are read without an extra decode;
+  - cancellation in the middle of a sentence, and a time limit per call;
+  - the lowest queue priority: typing-related requests always go first.
+- **P2: the dictionary extension.** Complete word families including determiners and pronouns, several lexemes
+  per form, and enough features to tell tenses apart (§4.2). Today's lemma column is not enough: `meinem`, `geht`,
+  `neuen` and `neues` carry no link. If the installed pack has no form data (an old pack), the family source
+  yields nothing and the other sources still work.
+
+Gates checked fresh when the button is tapped: a model installed, C-06 not DISABLED, battery-saver mode off, the
+active language unlocked (§4.5), never a password field (D-650 (Password Field Hygiene); the button hides
+there). The incognito stance follows D-669 (Incognito Flag Compliance): inference on the user's own visible text is
+allowed; whether that covers a WHOLE-field read is confirmed at Phase 0 (§12).
+
+**Nothing learned:** panel content is foreign material, not typed input. No learning, no bigram reinforcement, no
+log entries carrying field text. Nothing runs proactively; the pipeline starts only when the user opens the panel.
 
 ## 3. Reading the field
 
-1. Primary: `InputConnection.getExtractedText(new ExtractedTextRequest(), 0)` — the full
-   text WITH offsets (`startOffset`), the foundation of the diff write-back. Editor support
-   is flaky (null results are common).
-2. Fallback: `getTextBeforeCursor` + `getTextAfterCursor` around the caret; offsets are
-   reconstructed (caret − beforeLength); the panel then covers only the readable window.
-3. Both null → the panel is simply not offered for that field; how the button behaves
-   there (inert vs. hidden) is a Phase 0 look point.
-4. Length cap (~10,000 chars; the concrete value is measured at M1): beyond it the panel
-   proofs the first N chars and states so (one string with a placeholder).
-5. The field snapshot (text + caret + offsets) is kept for the panel's whole lifetime; the
-   stale guard compares against it before the apply (§6).
+1. Primary: `InputConnection.getExtractedText(new ExtractedTextRequest(), 0)`, the full text WITH offsets
+   (`startOffset`). Editor support is flaky (null results are common).
+2. Fallback: `getTextBeforeCursor` + `getTextAfterCursor` around the caret; offsets are reconstructed (caret −
+   beforeLength); the panel then covers only the readable window.
+3. Both null: the panel is not offered for that field; inert vs. hidden button is a Phase 0 look point.
+4. Length cap (~10,000 chars as a start value, settled by the M2 latency): beyond it the panel checks the first
+   N chars and says so.
+5. The field snapshot (text + caret + offsets) is kept for the panel's lifetime (stale guard, §6).
 
-## 4. The sentence pipeline (processing state)
+## 4. The checking pipeline
 
-- Sentence segmentation reuses the existing sentence mechanics (the `sentenceAlignedWindow`
-  lineage incl. the D-651 committed-delimiter rules) — no new boundary machine.
-- For sentence i the prompt carries (a) the corrected text up to sentence i as context
-  (cap ~1,000 chars — a measurement value owned with the LLM line, §7) and (b) sentence i
-  as the object to correct. The model READS the full context but WRITES only sentence i —
-  the context window is not the constraint, decode time is (output scales with length).
-- KV-cache growth per the D-652 (Qwen3 Model Transfer) mechanics: each next sentence only
-  adds its own prefill (LCP truncation over the growing shared prefix), so the cascading
-  context stays cheap per sentence.
-- Prompt frames: BASE-model few-shot continuation pairs, NOT instruct prompts (the
-  Befund-10 lesson: base models ignore list instructions and echo). Stop strings;
-  temperature ≈ 0; `max_tokens` coupled to the input sentence length. Parser discipline
-  carries over from D-652: the echo filter, the loop filter, the Ġ word-boundary trims,
-  whitespace-normalised output.
-- The output diffs against the original sentence at word level; changed words render amber
-  and default ACCEPTED. A sentence whose output fails the filters (echo/garbage/empty)
-  stays untouched (safe-fail), no retry storm — the pipeline moves on.
-- **The progress bar**: determinate, sentence n of N (a locale-neutral "n/N" figure is
-  allowed), with a cancel control beside it. Cancel: already-corrected sentences stay, the
-  pipeline stops, the review state opens on what exists. A run with zero corrections ends
-  in the "no corrections found" note (one string) and the panel closes on its tap.
-- The pipeline runs on the existing single-thread LLM executor (never the IME main
-  thread); dispatches serialise with the casus engine (§7).
+### 4.1 Per sentence
+
+- Segmentation reuses the existing sentence mechanics (the `sentenceAlignedWindow` lineage incl. the D-651
+  committed-delimiter rules). No new boundary machine.
+- Context: the preceding sentence(s) in front of the sentence, as far as the context window allows. In the
+  measurement each sentence stood alone, and many false alarms sat at the sentence start (`Bis` > `Bus`). Whether
+  context fixes them is the first question of M2. Unaccepted findings never enter the context.
+- Step 1 scores the original sentence once. Step 2 looks up the alternatives of every word (§4.2) and drops those
+  that are already hopeless by their left context. Step 3 scores the few survivors to the end of the sentence,
+  because the right context often decides.
+- The finding is the best alternative whose advantage over the original exceeds the threshold (§4.4). At most one
+  finding per word. After a finding, neighbouring words are not re-scored against it in V1; overlapping findings in one
+  phrase (`ein schönen Kleid`: `ein` or `schönen`) show only the stronger one.
+
+### 4.2 Where the alternatives come from
+
+| Source | Example | Owner |
+|---|---|---|
+| Confusion sets per language | das/dass, seid/seit, den/denn, wen/wenn, wie/als, mir/mich | a data file per language, never code |
+| Word family | mein/meinem, Kinder/Kindern, kommen/kommt | the dictionary extension (P2) |
+| Casing | essen/Essen, abend/Abend | dictionary casing |
+| Neighbours of UNKNOWN words only | Termn/Termin | the existing autocorrect neighbour machinery |
+
+Rules that keep valid text untouched:
+
+- **No tense or mood switches.** `war`/`ist`, `hatte`/`habe` are often both right. Verb forms compare only within
+  the same tense, plus infinitive/participle (`verkaufen`/`verkauft`).
+- **Known words get no edit-distance neighbours.** `Packet` therefore stays unfound if the dictionary knows it; such
+  pairs belong in the confusion sets.
+- Words the user has learned, names, URLs, e-mail addresses, numbers and code-like tokens are skipped.
+
+### 4.3 What is knowingly not found in V1
+
+Missing words, word order, wrong auxiliary verbs (`habe`/`bin gegangen`), missing commas and doubled words. Two of them fit the closed-set
+idea later without generation: doubled words by a plain rule, commas as "with or without" variants in front of
+a per-language conjunction list (§9). Generation stays out: it repaired 6 of 9 such sentences, but it also changed the
+meaning of correct ones (§8).
+
+### 4.4 Threshold and uncertainty
+
+- One threshold per language, calibrated on the tuning half of the test set (§8). Decisions below it are not shown,
+  not even as "uncertain": there is no second marking level in V1.
+- If single sources turn out clearly more reliable than others, the threshold may differ per source.
+
+### 4.5 Languages
+
+German first. The active keyboard language decides; a language without confusion sets, form data and a passed
+measurement does not offer the button.
+
+### 4.6 Runtime, progress, cancel
+
+- Runs on the LLM executor of `llm-integration.md`, never on the IME main thread.
+- **Progress bar:** determinate, sentence n of N, with a cancel control. Findings land while it grows and can be
+  handled at once; a finished sentence is never reshuffled.
+- Cancel keeps the findings so far. A sentence that hits its time limit is skipped and the run moves on, without a
+  retry. If sentences were skipped, the end state says so instead of claiming a clean text.
+- A complete run without findings ends in the "no corrections found" note. The wording must not promise an error-free text.
+- Closing the panel or a field change cancels the run immediately.
 
 ## 5. The review state
 
-- Word state machine: ACCEPTED (default) / REVERTED. Amber marks the LLM-origin diff
-  portion (the D-648 (LLM Chips Amber) semantics, generalised from the chip diff to
-  word-level panel text). REVERTED words render as the original, uncoloured, and drop out
-  of the apply.
-- Focusing a word drives the suggestion bar as the review surface: ORIGINAL (black) →
-  CORRECTION (amber); the original tap reverts, the correction tap re-accepts. The bar
-  serves no other chips while the panel stands.
-- "Next correction" jumps to the following correction and SELECTS the whole word (the
-  selection is the visual confirmation and the action surface; a cursor-behind would invite
-  typing into the panel). The editor caret never moves during the panel's lifetime. A
+- Word state machine: SUGGESTED (initial; the text shows the original, marked amber) / ACCEPTED (the text shows the
+  correction, the changed portion amber as in D-648 (LLM Chips Amber)) / DISMISSED (the original, unmarked).
+- Focusing a word drives the suggestion bar as review surface: ORIGINAL (black) and CORRECTION (amber). Tapping
+  the correction accepts, tapping the original dismisses; both can be changed until the apply. The bar serves no other
+  chips while the panel stands.
+- "Next correction" jumps to the next SUGGESTED word and selects the whole word. The editor caret never moves. A
   "previous correction" counterpart is a Phase 0 look question.
-- "Reset all" reverts every word (local, cheap).
-- The panel is read-only V1 (N3): preview + per-word revert + reset all; an editable panel
-  is Phase 2 material.
+- **"Accept all"** accepts everything still SUGGESTED, never what was dismissed. **"Reset all"** returns every
+  word to SUGGESTED.
+- The panel is read-only in V1.
 
 ## 6. The apply (diff-based write-back)
 
-- One Apply tap. The accepted changes form word-level diffs over the original offset space
-  (from the extracted text's `startOffset`); contiguous changed words merge into stretches.
-- Per stretch: `setSelection(start, end)` + `commitText(corrected)` — ONE editor operation
-  (the editor deletes the selection itself as part of commitText; no separate
-  delete-then-reinsert pair, the D-383 lesson), all stretches inside one
-  `beginBatchEdit`/`endBatchEdit`, written by a background serialiser. Unchanged text is
-  never touched: the editor's own undo history, styles and markers survive as far as the
-  editor keeps them; the original caret position is restored afterwards.
-- **Stale guard:** the field snapshot (§3) is re-read before the apply and compared; a
-  changed field refuses the apply with the "text changed — reopen the panel" note (one
-  string). A field change (onStartInput/onFinishInput — also reachable via Recents/Home)
-  closes the panel WITHOUT applying.
-- One-shot undo chip in the bar after the apply (the original snapshot re-applied through
-  the same mechanism); it expires on the next field change. The existing undo string is
-  reused if the A-07 family already carries one.
-- Reverted words never reach the field; a run with everything reverted applies nothing.
+- One Apply tap, covering ACCEPTED words only; with none accepted it is inactive. SUGGESTED and DISMISSED words never
+  reach the field.
+- Contiguous changed words merge into stretches over the original offset space (`startOffset`). Per stretch:
+  `setSelection(start, end)` + `commitText(corrected)`, ONE editor operation (the D-383 lesson), from the last stretch to
+  the first so that earlier offsets stay valid, all inside one `beginBatchEdit`/`endBatchEdit`. The caret is restored, shifted by
+  the length changes in front of it.
+- **Stale guard:** the field is re-read before the apply and compared with the snapshot; a changed field refuses the
+  apply with the "text changed — reopen the panel" note. A field change (onStartInput/onFinishInput, also via
+  Recents/Home) closes the panel WITHOUT applying.
+- One-shot undo chip after the apply (the original stretches re-applied through the same mechanism); it expires on the
+  next field change.
 
-## 7. The model/runtime frame (owned with the LLM line)
+## 7. The Extra-Row button
 
-- Same runtime, one model context, one queue: the proofread run is its own job type on its
-  own KV sequence; the casus engine's keystroke cache idles while the panel stands (the
-  user is reviewing, not typing) and re-syncs via LCP after the panel closes.
-- The context cap (default ~1,000 chars), the per-sentence latency budget and the quality
-  verdict over real whole texts are MEASUREMENT questions, settled in the M2 device round
-  together with the LLM line (`llm-casus-engine.md`). The same measurements feed the
-  LLM-line decision whether 0.6B suffices for proofread frames — a model change is an
-  LLM-line decision, not a panel decision.
-- V1 language: the active keyboard language drives the prompt frames (German first; the
-  frames' language follows the active language DE/EN). Mixed-language texts are later (N5).
-- Amber is the D-648 tint; the bar pair carries it (original black, correction amber).
+- Buttons are 36 dp plus 8 dp margin, so eight of them need exactly 360 dp (`ExtraRowView.kt`, `slotMarginStart`).
+- With the LLM toggle of `llm-integration.md` the right side holds, from right to left: settings, touch zones, LLM,
+  glide. With 🔑, 🕶 and emoji on the left that makes seven.
+- The proofread button takes the eighth place, on the left next to emoji. In URL fields it is hidden: there the
+  URL-mode button needs the place, and proofreading a URL makes no sense.
+- On rows narrower than 360 dp (small phones, one-handed or split widths) it does not fit and is hidden. An alternative
+  entry point for those is a Phase 0 question.
 
-## 8. Deliberately out of scope (kept on file)
+## 8. Quality: measured so far, and the release gate
 
-- **Dictionary-neighbour chips** in the review bar (b): free via the autocorrect neighbour
-  machinery (zero decodes) — revisited if the LLM disappoints on typo words.
-- **On-demand "more suggestions"** (c): a chip on the focused word fetching 2–3 LLM
-  alternatives, user-initiated so decode costs stay opt-in ("Und mit einem Button auch
-  kosteneffizient, weil nur auf Wunsch ausgelöst"). Only worth it with HARD filtering —
-  "Frei phantasierte Wörter helfen hier niemandem"; if the pipeline ever finds a way to
-  surface context-sound word alternatives, "wäre das ein echter Mehrwert".
-- Panel editability, mixed-language detection, register variants
-  ("Formeller"/"Kürzer"/"Kürzer"-family), any proactive/passive auto-proofread.
+**Desktop, 2026-12-24, Qwen3 0.6B Base Q4_K_M.** Hand-written German sentences, one error each, every sentence without
+context. Small sets, not a representative benchmark. Alternatives were generated automatically, with word families from the
+Wiktionary tables (not from today's lemma column). Threshold: 3 (difference of the summed natural log-probabilities).
 
-## 9. Milestones
+| | Comparing | Few-shot generating |
+|---|---|---|
+| Coverable errors fixed, set A | 28 of 36 | 19 of 36 |
+| Coverable errors fixed, set B (written afterwards) | 13 of 18 | not measured |
+| Not coverable (§4.3) | 0 of 9 | 6 of 9 |
+| Damage to correct text | 11 false alarms in 928 words (A: 7 in 645, B: 4 in 283) | 15 of 85 sentences changed, 1 rightly |
 
-- **M0** — the precondition gate (§2); nothing builds before the first live-LLM release.
-- **Phase 0** — the look round: panel skeleton (Extra-Row button slot, field read,
-  read-only text view, close on field change) laid out on the device; the user decides the
-  arrangement (text block / progress zone / chip zone / margins) "so dass es schön
-  aussieht".
-- **M1** — field read + snapshot + length cap + exclusion gates.
-- **M2** — the sentence pipeline: frames, KV growth, progress bar, cancel, safe-fail; the
-  measurement round (quality over real texts, per-sentence latency, context cap) together
-  with the LLM line.
-- **M3** — the review state: word state machine, bar pair, next-correction navigation,
-  reset all.
-- **M4** — diff apply, stale guard, undo chip, caret restore.
-- **M5** — strings ×32, feature-catalog entry (the D-661 pattern) once the release slot is
-  known.
+- The tense rule of §4.2 was derived from set A, set B was not used for tuning.
+- Generation changed meaning ("endet gegen Mittag" became "endet gegen 17 Uhr"). Scoring its output afterwards is no
+  safety net: the model rated several such sentences higher than the original.
+- An earlier test with GIVEN alternatives got 16 of 16 right. It says nothing about false alarms.
 
-Size: **M–L** — the panel UI is the biggest new block (~4–6 rounds incl. Phase 0 and the
-measurement rounds), heavier than the gap-analysis's initial M.
+**Latency.** Comparing cost ~72 extra tokens per sentence on average (after pruning). On a Pixel 9a, trie scoring took 116 ms for 12
+tokens, 255 ms for 37 and 354 ms for 46 (armv8.6 variant, 4 threads). Extrapolated, that is roughly 0.6 to 0.8 s per
+sentence and about 10 s for 15 sentences. This is NOT measured: the pruning needs several smaller batches, and weaker
+phones are slower. Outliers of several seconds with an unknown cause were seen; hence the time limit and the cancel. Battery
+is unmeasured.
 
-## 10. Strings (32 locales)
+**The test set (M1).** Real, anonymised or self-written whole texts (emails, letters, longer chats) with natural error
+density, plus error-free texts, split into a tuning half and a final half that is never used for tuning. It runs on the
+desktop with the phone's exact model file before each device round.
 
-The button is an icon (no string); the cancel control is an icon where the look allows it.
-New strings: 1) the panel title ("Korrekturlesen"), 2) the length-cap note (with a
-placeholder), 3) "no corrections found", 4) the stale-refusal note, 5) "undo" — reused if
-the A-07 family already carries one. The feature-catalog entry joins at M5.
+**Release gate per language, on the final half:**
 
-## 11. Open points
+- at most 1 false alarm per 200 words of correct text (measured so far: about 2.4);
+- at least 70 % of the coverable errors found with the right correction;
+- the latency limit is set after the first measurement of the whole pipeline on the phone.
 
-- Phase 0: the panel look, the bar/progress placement, whether "previous correction"
-  exists, the not-offered state of the button on unreadable fields. The Extra-Row slot:
-  D-669 has meanwhile occupied slot 2 (🕶 beside 🔑) — the proofread button takes its own
-  slot, placement is a Phase 0 look point.
-- Incognito fields (D-669 landed meanwhile): the panel follows the inference-only stance,
-  but the WHOLE-field read goes one step beyond the casus engine's current-line read — the
-  user confirms the scope at Phase 0 (offer the panel vs. hide it in flagged fields).
-- M2 measurements: context cap, latency budget, quality verdict — together with the LLM
-  line.
-- Editor compatibility of the apply (which editors keep styles/undo across
-  setSelection+commitText) — verified per device round; the safe-fail and the diff-based
-  stretches keep the blast radius small.
+The false-alarm criterion was not met in the first measurement; for the second see §8.1. If context, better alternatives and the threshold do not reach it, the panel
+is not released, and the plan returns to the user.
+
+### 8.1 Second desktop measurement, 2026-12-26
+
+Same model. New: the real word families of the form layer (D-688), and **whole texts**: 14 self-written e-mails, letters and chats (1,336
+words, 49 errors), split into a tuning and a final half. In front of every sentence stands the text before it, as written, errors
+included, and a fixed German opening of two sentences.
+
+| Whole texts, limit 4 | errors fixed | false alarms per 200 words |
+|---|---|---|
+| tuning half | 17 of 24 (71 %) | 0.30 |
+| final half | 21 of 25 (84 %) | 0.00 |
+
+**The context decides.** With the same rules as before and a limit of 3, the false alarms fell from 4.19 to 0.75 per 200 words when the
+text before the sentence was given, and 82 instead of 73 % of the errors were found. Without it the model does not even know at the
+start of a sentence that the text is German. Where there is no text before, the fixed opening helps (single sentences of the first
+measurement: 1.14 instead of 5.31, with the new rules). The questions of §4.1 are answered: context helps, and errors earlier
+in the text do no visible harm.
+
+**New rules for the alternatives:** personal pronouns change their case only, never the person ("uns" does not become "mir"); for unknown
+words of eight letters or more, rare dictionary words count as neighbours too ("Abendschulle").
+
+**The gate is met for whole everyday texts, but not proven for real ones.** All of them have one author. The opposite extreme are 357 single
+example sentences from Wiktionary (3,727 words), written to show rare words and without any context: 1.93 false alarms per 200 words at
+limit 4. Some of them are real errors in the sentences ("Nimm das Wurm"), most are rare words ("bejahrt" > "bewahrt") and old or literary
+grammar. Before a release the test needs real texts by several people.
+
+**First real texts** (2026-12-26): five short messages of the user (352 words), first as written, then with 21 typical errors put in by hand. The
+limit was fixed before.
+
+| Limit | put-in errors fixed | false alarms in the corrected texts |
+|---|---|---|
+| 3 | 16 of 21 (76 %) | 4, i.e. 2.27 per 200 words |
+| 4 | 12 of 21 (57 %) | 4, i.e. 2.27 per 200 words |
+
+**So the gate is not met for real texts yet.** All four false alarms have two causes: names the dictionary does not know (2) and the greeting line of
+a letter (2, the same greeting twice). On the phone most names are learned words, which §4.2 skips; the measurement had no such list. A rule
+for names and for lines without a sentence would remove all four, but it is made from these texts, so it needs new ones as proof. Of the two real
+errors within reach, limit 3 finds one and limit 4 none. Out of reach, as expected: compounds written apart (3 times).
+
+**Still to improve:** two spellings of the same form ("Theaterstücks"/"Theaterstückes") must not count as a finding; unknown words
+need a higher limit than the others.
+
+**Cost:** about 190 extra tokens per sentence, more than twice the first measurement, because the word families are complete. Extrapolated
+for the Pixel 9a that is 1 to 1.5 s per sentence. Not measured on the phone, and the preselection can still be tightened.
+
+## 9. Deliberately out of scope (kept on file)
+
+- Doubled words by rule, comma variants (§4.3): the first candidates after V1.
+- Free generation for missing words and word order: only with a model that keeps the meaning, and never as a default.
+- On-demand "more suggestions" on a focused word: with closed sets this is the next-best scored alternatives, "nur auf Wunsch
+  ausgelöst".
+- Panel editability, mixed-language texts, register variants, any proactive proofreading.
+
+## 10. Milestones
+
+- **M0:** both preconditions of §2.
+- **M1:** test set, confusion sets for German, alternative generation as pure, unit-tested logic.
+- **M2:** the pipeline on the desktop, then on the phone: context effect, threshold, false alarms, latency. **Gate: without
+  the values of §8 no UI is built.**
+- **Phase 0:** the look round: panel skeleton (button slot, field read, read-only text, close on field change) on the
+  device; the user decides the arrangement.
+- **M3:** field read, snapshot, length cap, gates; progress bar, cancel, time limit.
+- **M4:** the review state: SUGGESTED/ACCEPTED/DISMISSED, bar pair, navigation, accept all, reset all.
+- **M5:** diff apply, stale guard, undo chip, caret restore.
+- **M6:** strings in all locales, feature-catalog entry (the D-661 pattern) once the release slot is known.
+
+## 11. Strings (all locales)
+
+The button is an icon; cancel, navigation and accept/reset are icons where the look allows it, with content descriptions.
+New strings: 1) the panel title ("Korrekturlesen"), 2) the length-cap note (placeholder), 3) "no corrections found",
+4) the note for skipped sentences, 5) the stale-refusal note, 6) "accept all", 7) "reset all", 8) "undo", reused if the A-07 family
+already carries one.
+
+## 12. Open points
+
+- Phase 0: the look, the bar/progress placement, "previous correction", the button on unreadable fields, the entry point on
+  narrow rows.
+- Phase 0: incognito fields (offer the panel vs. hide it). The whole-field read goes one step beyond the current-line read.
+- The LLM toggle switched OFF: may the panel still run? Recommendation: yes, because opening the panel is an explicit
+  request, and the toggle is meant for the influence on the chips. To be confirmed by the user.
+- M2: does the preceding context remove the false alarms at sentence starts; does an error earlier in the text spoil
+  later decisions.
+- Editor compatibility of the apply (styles and undo across `setSelection` + `commitText`), checked per device round.
