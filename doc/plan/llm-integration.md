@@ -344,7 +344,7 @@ noun leaves open ("in Säcke").
 
 ### M6 — further uses, each with its own plan
 - Proofreading: `proofread-panel.md`. It builds on M1 and M2.
-- Autocorrect and glide: the LLM decides only close cases. Its own plan follows after desktop measurements.
+- Glide and autocorrect: `llm-autocorrect-glide.md`. The LLM decides only close cases.
 
 ## 6. Tests
 

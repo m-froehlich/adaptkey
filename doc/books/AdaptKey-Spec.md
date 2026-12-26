@@ -1363,6 +1363,12 @@ uncommitted. Backspace, a chip tap or a field change in between drops the outsta
 (the D-536 list) waits for it, at most 100 ms, and otherwise commits the last live word; so does a pass that
 finds no candidate. A stroke released before any live result now gets its word from this pass too.
 
+**D-695 (LLM Choice for Glide): all words, and the mini-LLM for close cases.** Every word with the stroke's first and last letter counts,
+not only the 2000 most frequent ones per first letter; a rough comparison sorts out most of them. If several of the best words have nearly
+the same shape (0.15 key pitches), the mini-LLM scores them as the next word, and one with a clear lead goes to the front, in amber. A
+word only the user has taught is never replaced. The preview changes at most once after the release: it waits up to 250 ms for the
+answer, and a later one changes the preview only if that has not changed yet, otherwise the chips. Not at a sentence start.
+
 **D-532 addendum - the glide icon and the extra-row shortcut.** The feature has its own icon now: the
 wavy dash `〰` (U+3030) - the one continuous stroke drawn across the letters - used both as the
 settings switch's icon (`GlyphIconDrawable`, no bundled asset, the D-361-followup precedent; no
