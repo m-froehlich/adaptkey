@@ -29,8 +29,9 @@ erfordern (aktuell: GitLab-Kommentare an fdroiddata / Pipeline-Re-Runs dort).
    sind (lokal via Junction auf C:, siehe die M1-Doku). Der F-Droid-Bot-Build zieht den Native-Build
    automatisch mit dem Gradle-Build - kein fdroiddata-Handeingriff nötig; im Build-Log des Bots
    erscheinen die CMake-/Ninja-Stufen.** Bricht Gradle sofort mit "Unable to establish loopback
-   connection" ab, zeigt `TEMP` auf einen Windows-Kurzpfad (`MFROEH~1`): `TEMP` und `TMP` für den
-   Build auf ein Verzeichnis ohne Kurzpfad setzen.
+   connection" ab, liegt `TEMP` unter `AppData\Local`: Aus der Claude-App heraus kann Java dort keine interne
+   Verbindung öffnen, auch nicht mit ausgeschriebenem Pfad; außerhalb der App geht es. `TEMP` und `TMP` für den
+   Build auf `D:\tmp` setzen (seit 2026-12-26 in `~/.claude/settings.json` für neue Sitzungen eingetragen).
    **Hat sich seit dem letzten Release etwas am nativen Build geändert** (`app/src/main/cpp`, NDK,
    CMake, `packaging`), einen zweiten frischen Clone in einem anders tiefen Ordner ebenso bauen; beide
    APKs müssen byte-identisch sein.
