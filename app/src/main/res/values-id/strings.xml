@@ -209,12 +209,12 @@
     <string name="c10_title">Tanpa awal kalimat setelah baris berkoma</string>
     <string name="c10_summary">Setelah baris yang diakhiri koma (mis. salam pembuka email), baris berikutnya tidak diawali huruf besar.</string>
     <string name="c06_model_pref_title">Mini-LLM (tingkat 3)</string>
-    <string name="c06_model_pref_summary">Memakai konteks kalimat, bukan hanya statistik, untuk melengkapi saran yang belum pasti dan menyelesaikan kapitalisasi yang ambigu (C-06).</string>
+    <string name="c06_model_pref_summary">Menempatkan kata yang disarankan dalam bentuk yang cocok dengan kalimat. Sejauh ini hanya bahasa Jerman.</string>
     <string name="c06_model_pref_ready">Siap</string>
     <string name="c06_model_pref_setup_now">Siapkan sekarang</string>
     <string name="c06_model_title">Mini-LLM</string>
     <string name="c06_model_details_title">Mini-LLM secara rinci</string>
-    <string name="c06_model_details">Kamus biasa (tingkat 1) memprediksi kata murni secara statistik: dari pasangan/tiga serangkai kata yang sudah dipelajarinya, ditambah frekuensi mentah. Ia tidak «memahami» kalimat - urutan kata yang belum pernah dilihatnya dalam kombinasi persis itu tidak diprediksi dengan berguna, seberapa pun jelasnya bagi manusia.\n\nMini-LLM sebaliknya membaca seluruh kalimat yang sedang berjalan dan memprediksi kata darinya - bahkan untuk kombinasi yang belum pernah diketik sebelumnya. Ia hanya dikonsultasikan ketika tingkat 1 sendiri belum pasti; untuk prediksi yang yakin ia tetap tidak aktif, demi menghemat baterai.\n\nUntuk kata yang maknanya berubah menurut huruf besar/kecil (mis. «Weg»/«weg» dalam bahasa Jerman, kira-kira «jalan»/«pergi»), kamus biasa tidak bisa memutuskan sendiri - ia menawarkan kedua ejaan. Mini-LLM dapat menurunkan yang benar dari konteks kalimat sebenarnya, dan hanya bertindak bila sangat yakin.\n\nSaat sebuah kata baru dipelajari, heuristik berbasis daftar menurunkan bentuk dasarnya, kelas katanya, dan bentuk perubahan terpentingnya - ia hanya mengenal segelintir akhiran tetap dan tidak mengenali bentuk tak beraturan maupun kelas kata itu sendiri.\n\nSaat sebuah konfirmasi menerima saran mini-LLM yang belum diketahui tingkat 1, tingkat 1 langsung mempelajari kata itu. Seiring waktu mini-LLM makin jarang dibutuhkan, karena makin banyak kosakata Anda sendiri yang sudah tercakup.\n\nKoreksi ejaan, pemulihan umlaut, perbaikan pemisahan/penggabungan kata, dan pemulihan Backspace yang terlewat semuanya bekerja tanpa perubahan meski tanpa mini-LLM. Aplikasi tetap sepenuhnya luring dalam kedua kasus: model diunduh dan diimpor sekali melalui peramban, dan semua yang setelahnya berjalan hanya di perangkat.</string>
+    <string name="c06_model_details">Dalam bahasa Jerman, bentuk kata bergantung pada kalimat: “mit dem Kind”, tetapi “mit den Kindern”. Kamus mengenal semua bentuk, tetapi tidak tahu mana yang cocok.\n\nMini-LLM membaca teks sebelum kursor dan memilih bentuk yang cocok, untuk kata berikutnya dan untuk pelengkapan kata. Huruf yang diubahnya berwarna kuning sawo. Mini-LLM tidak mengarang kata dan tidak menyentuh teks yang sudah ditulis atau koreksi otomatis.\n\nTeks Anda sendiri didahulukan: yang sudah cukup sering Anda tulis diketahui tanpa Mini-LLM. Jadi, makin lama makin jarang diperlukan.\n\nSejauh ini hanya untuk bahasa Jerman. Mini-LLM memakai baterai dan sekitar 0,5 GB memori saat Anda mengetik. Mini-LLM tidak aktif di kolom sandi dan mode hemat baterai, dan Anda dapat mematikannya kapan saja.\n\nModel diunduh sekali di browser lalu diimpor. Setelah itu semuanya berjalan di perangkat, tanpa internet.</string>
     <string name="c06_model_intro">Mini-LLM tier-3 (C-06) bersifat opsional. Model (~378 MB, Qwen3 GGUF) tidak dibundelkan dalam aplikasi. Unduh sekali lalu impor - setelah itu aplikasi tetap berfungsi sepenuhnya offline. Model memakai sekitar 0,5 GB memori selagi papan tombol berjalan.</string>
     <string name="c06_model_present">Model terpasang.</string>
     <string name="c06_model_absent">Tidak ada model terpasang. Tingkat 3 tidak aktif; papan ketik berfungsi seperti biasa.</string>
@@ -265,7 +265,7 @@
     <string name="onboarding_language_action">Tambah bahasa</string>
     <string name="onboarding_language_action_suggested">Unduh %1$s</string>
     <string name="onboarding_model_title">Mini-AI opsional</string>
-    <string name="onboarding_model_body">Secara opsional, AI kecil (mini-LLM) dapat meningkatkan saran ketika model biasa tidak yakin - sepenuhnya di perangkat. Model (~378 MB, Qwen3 GGUF) tidak disertakan: kamu mengunduhnya sekali melalui browser lalu mengimpornya. Setelah itu semuanya tetap offline. Kamu bisa melewati ini sekarang dan menyelesaikannya kapan saja nanti.</string>
+    <string name="onboarding_model_body">Secara opsional, AI kecil (mini-LLM) menempatkan kata bahasa Jerman yang disarankan dalam bentuk yang cocok dengan kalimat - sepenuhnya di perangkat. Model (~378 MB, Qwen3 GGUF) tidak disertakan: kamu mengunduhnya sekali melalui browser lalu mengimpornya. Setelah itu semuanya tetap offline. Kamu bisa melewati ini sekarang dan menyelesaikannya kapan saja nanti.</string>
     <string name="onboarding_model_action">Siapkan model</string>
     <string name="onboarding_calibration_title">Bagaimana Anda mengetik?</string>
     <string name="onboarding_calibration_body">Terakhir, beri tahu AdaptKey bagaimana Anda biasanya mengetik. Ia langsung menyiapkan zona sentuh yang realistis untuk jari Anda, lalu menyempurnakannya dengan lembut saat Anda mengetik. Opsional dan dapat diubah kapan saja.</string>
@@ -473,8 +473,8 @@
     <string name="d642_tip_space_update_chip">✨ Ada pembaruan kamus menunggu: tahan bilah spasi untuk langsung membuka pengelolaan bahasa.</string>
     <string name="d647_tip_case_change_chip">✨ Ketuk dua kali Shift membalik kapitalisasi kata yang diketik - berulang kali; saran dan yang dipelajari mengikutinya.</string>
     <string name="d647_tip_reclaim_case_chip">✨ Ingin memperbaiki sesuatu setelahnya? Kembalikan kata dan ketuk dua kali Shift - kapitalisasi berbalik.</string>
-    <string name="d641_tip_tier3_nextword_chip">✨ Chip amber berasal dari model bahasa mini - satu ketukan menjadikannya milik Anda.</string>
-    <string name="d641_llm_nextword_suggestions_summary">Setelah sebuah kata, model bahasa mini mengusulkan kelanjutan yang sesuai kasus (amber). Saat mati, prediksi kata berikutnya yang biasa tetap ada. Dalam mode penghematan baterai, model berhenti sendiri.</string>
+    <string name="d641_tip_tier3_nextword_chip">✨ Huruf kuning sawo: Mini-LLM menyesuaikan kata ini dengan kalimat.</string>
+    <string name="d641_llm_nextword_suggestions_summary">Huruf yang diubah berwarna kuning sawo. Memakai sedikit baterai; berhenti sendiri dalam mode hemat baterai.</string>
     <string name="learned_words_export_button">Ekspor sebagai TSV stok</string>
     <string name="learned_words_export_done">Diekspor: %1$d entri.</string>
     <string name="learned_words_export_failed">Ekspor gagal.</string>
@@ -489,6 +489,12 @@
     <string name="c06_model_pref_runtime_failed">Gagal memulai</string>
     <string name="c06_model_runtime_failed">Model terpasang, tetapi gagal dimulai.</string>
     <string name="d694_llm_too_slow">Mini-LLM dijeda karena ponsel ini merespons terlalu lambat. Akan dicoba lagi setelah keyboard dimulai ulang.</string>
+    <string name="d694_stats_title">Statistik 7 hari terakhir</string>
+    <string name="d694_stats_none">Belum ada data. Ketik beberapa kata dengan Mini-LLM aktif.</string>
+    <string name="d694_stats_chips">Saran yang diubah Mini-LLM</string>
+    <string name="d694_stats_taps">Saran yang diketuk dan diubah Mini-LLM</string>
+    <string name="d694_stats_learned">Bentuk kata yang dikenal dari teks Anda sendiri, tanpa Mini-LLM</string>
+    <string name="d694_stats_battery">Perkiraan pemakaian baterai per hari (bagian dari daya penuh)</string>
     <string name="c06_model_import_wrong_file">File itu bukan model Qwen3 GGUF. Silakan pilih file model yang kamu unduh (diawali tanda tangan format GGUF).</string>
     <string name="c06_model_imported_freed">Model diimpor. File model lama dihapus otomatis (%1$s dibebaskan).</string>
     <string name="c06_model_legacy_hint">File model lama terpasang, tetapi mesin jalan baru membutuhkan Qwen3 GGUF. Unduh (~378 MB) lalu impor - file lama dihapus otomatis dan tempatnya dibebaskan.</string>

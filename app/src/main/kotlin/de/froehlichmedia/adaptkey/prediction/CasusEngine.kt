@@ -22,7 +22,7 @@ import kotlin.math.roundToInt
  * The mini-LLM scores the forms of a few probe words as the next word ([nounForms], [adjectiveForms]). Together with what the
  * article before the word allows, this tells which grammatical function the next word has, and the dictionary supplies the form
  * of any other word for it. For a noun it does not know, [WordFamilies] derives the forms from those it knows. Without a clear
- * answer a word stays as it is.
+ * answer a word stays as it is. Where the user's own texts tell the function already, the model is not needed ([learnedAnswer]).
  *
  * Feature names follow the dictionary's form layer ("DAT", "PL", "GOV.WEAK"); nothing here is specific to a language.
  *
@@ -50,6 +50,10 @@ class CasusEngine private constructor(
         }
     }
     
+    /** Whether a reading is worth considering at all. */
+    private fun isUsual(form: WordForm): Boolean =
+        FormPatterns.RARE !in form.lexeme.features && form.lexeme.partOfSpeech != PROPER_NOUN && usualCells(listOf(form)).isNotEmpty()
+    
     /** The forms for the question about nouns, each one once. */
     val nounForms: List<String> = nounProbes.flatMap { it.forms }.distinct()
     
@@ -61,13 +65,21 @@ class CasusEngine private constructor(
      * likewise ([withAdjectives]). An answer never changes, so it may be used from several threads.
      *
      * @property text the text before the word, as given to [questionFor]
+     * @property followers what the user has written after the same last two words so far; empty if that must not be used
+     * @property isLearned whether the answer comes from the user's own texts instead of the model
      */
     inner class Answer internal constructor(
         val text: String,
         private val determiners: List<Set<String>>,
+        internal val lastWords: List<String>,
+        internal val hasLearned: Boolean,
+        internal val followers: List<String>,
         private val nounScores: Map<String, Float>? = null,
-        private val adjectiveScores: Map<String, Float>? = null
+        private val adjectiveScores: Map<String, Float>? = null,
+        val isLearned: Boolean = false
     ) {
+        
+        private val followerKeys = followers.mapTo(HashSet()) { it.lowercase() }
         
         /** The words looked up so far; a word that stays as it is has no form. */
         private val known = ConcurrentHashMap<String, Optional<WordForm>>()
@@ -77,16 +89,35 @@ class CasusEngine private constructor(
          *
          * @return the answer with these scores
          */
-        fun withNouns(scores: List<Float>): Answer = Answer(text, determiners, nounForms.zip(scores).toMap(), adjectiveScores)
+        fun withNouns(scores: List<Float>): Answer =
+            Answer(text, determiners, lastWords, hasLearned, followers, nounForms.zip(scores).toMap(), adjectiveScores)
+        
+        /** The answer with the scores from the user's own texts; null if no noun is to be expected here. */
+        internal fun learned(scores: Map<String, Float>?): Answer =
+            Answer(text, determiners, lastWords, hasLearned, followers, scores, adjectiveScores, isLearned = true)
         
         /**
          * @param scores one score per entry of [adjectiveForms]
          *
          * @return the answer with these scores
          */
-        fun withAdjectives(scores: List<Float>): Answer = Answer(text, determiners, nounScores, adjectiveForms.zip(scores).toMap())
+        fun withAdjectives(scores: List<Float>): Answer =
+            Answer(text, determiners, lastWords, hasLearned, followers, nounScores, adjectiveForms.zip(scores).toMap(), isLearned)
         
-        private fun allowed(features: Set<String>): Boolean = determiners.isEmpty() || determiners.any { !contradict(it, features) }
+        internal fun allowed(features: Set<String>): Boolean = determiners.isEmpty() || determiners.any { !contradict(it, features) }
+        
+        /** The functions a noun the user has written here can have; empty for other words and for nouns the article excludes. */
+        internal fun functionsOf(word: String): List<Set<String>> {
+            val readings = usualReadings(word)
+            if (readings.any { it.lexeme.partOfSpeech != NOUN }) {
+                return emptyList()
+            }
+            return readings.flatMap { reading -> usualCells(listOf(reading)).map { it.features + (reading.lexeme.features intersect GENDERS) } }
+                .filter { features -> features.any { it in CASES } && allowed(features) }.map { it - GENDERS }.distinct()
+        }
+        
+        /** The only form of a noun the user has written here so far. It knows better than any rule whether it is "in den Berg" or "in den Bergen". */
+        private fun formUsedHere(possible: List<Cell>): String? = possible.map { it.text }.distinct().singleOrNull { it.lowercase() in followerKeys }
         
         /**
          * The best cell of a noun. The probe word of its own gender counts most; the others help where that one is undecided
@@ -99,6 +130,7 @@ class CasusEngine private constructor(
             val declined = if (determiners.isEmpty()) cells.filter { !contradict(it.features, STRONG) } else cells
             // Nothing fits after "des" if the noun is feminine; then the word stays as it is.
             val possible = declined.filter { allowed(it.features + gender) }
+            formUsedHere(possible)?.let { return it }
             val own = nounProbes.firstOrNull { it.features.any { f -> f in gender } }
             return possible.maxByOrNull { cell ->
                 rounded(nounProbes.sumOf { it.score(cell.features, scores) * if (it === own) 1.0 else OTHER_PROBES_WEIGHT })
@@ -132,13 +164,10 @@ class CasusEngine private constructor(
         }
         
         private fun find(word: String): WordForm? {
-            val result = store.readingsOf(word)
-            if (result == WordFormsResult.UnknownWord) {
+            if (store.readingsOf(word) == WordFormsResult.UnknownWord) {
                 return findUnknown(word)
             }
-            val readings = (result as? WordFormsResult.Found)?.forms.orEmpty().filter {
-                it.text == word && FormPatterns.RARE !in it.lexeme.features && it.lexeme.partOfSpeech != PROPER_NOUN && usualCells(listOf(it)).isNotEmpty()
-            }
+            val readings = usualReadings(word).filter { it.text == word }
             // "Essen" is the food rather than a form of "Esse".
             val lemmas = readings.filter { it.lexeme.partOfSpeech == NOUN && it.lexeme.lemma == word }.ifEmpty { readings }
             // Of several families the most common one counts, unless the article rules it out: "Kunde" is also a feminine noun,
@@ -195,7 +224,7 @@ class CasusEngine private constructor(
          *              is not offered.
          *
          * @return the suggestions, and for every changed word (lower-cased) the word it replaces, except for words that were
-         *         among the suggestions anyway
+         *         among the suggestions anyway. Empty if the model had no part in it.
          */
         fun apply(suggestions: List<Suggestion>, typed: String): Pair<List<Suggestion>, Map<String, String>> {
             val offered = suggestions.mapTo(HashSet()) { it.word.lowercase() }
@@ -208,7 +237,7 @@ class CasusEngine private constructor(
                 val key = word.lowercase()
                 if (key !in result) {
                     result[key] = if (word == suggestion.word) suggestion else suggestion.copy(word = word)
-                    if (key !in offered) {
+                    if (key !in offered && !isLearned && key !in followerKeys) {
                         changes[key] = suggestion.word
                     }
                 }
@@ -221,10 +250,70 @@ class CasusEngine private constructor(
      * Prepares the answer for one text.
      *
      * @param text the text before the word, without a trailing space
+     * @param useLearned whether the user's own texts may be used; false in incognito fields
      *
      * @return the answer, still without scores
      */
-    fun questionFor(text: String): Answer = Answer(text, determinersBefore(text))
+    fun questionFor(text: String, useLearned: Boolean = true): Answer {
+        val lastWords = LAST_WORDS.find(text)?.value.orEmpty().split(' ').filter { it.isNotEmpty() }.takeLast(2)
+        val followers = if (useLearned && lastWords.size == 2) store.learnedFollowers(lastWords[0], lastWords[1], MAX_FOLLOWERS) else emptyList()
+        return Answer(text, determinersBefore(text), lastWords, useLearned, followers)
+    }
+    
+    /**
+     * Completes an answer from what the user has written after the same last two words, or after the same last word, so that the
+     * model need not be asked. Every noun counts once: a frequent phrase ("in den Urlaub") is no rule. If the user has written
+     * many words there but never a noun, the words stay as they are.
+     *
+     * @param answer the prepared answer, see [questionFor]
+     *
+     * @return the complete answer, or null if the user's words are too few or do not tell the case clearly
+     */
+    fun learnedAnswer(answer: Answer): Answer? {
+        val last = answer.lastWords.lastOrNull() ?: return null
+        val afterOne = if (answer.hasLearned) store.learnedFollowers(null, last, MAX_FOLLOWERS) else return null
+        val scores = learnedScores(answer.followers, answer) ?: learnedScores(afterOne, answer)
+        if (scores != null) {
+            return answer.learned(scores)
+        }
+        val followers = answer.followers.takeIf { it.size >= MIN_WITHOUT_NOUN } ?: afterOne
+        return if (followers.size >= MIN_WITHOUT_NOUN && followers.none(::mayBeNoun)) answer.learned(null) else null
+    }
+    
+    private fun mayBeNoun(word: String): Boolean {
+        val categories = store.entryOf(word)?.partsOfSpeech ?: return usualReadings(word).any { it.lexeme.partOfSpeech == NOUN }
+        return PartOfSpeech.NOUN in categories || PartOfSpeech.PROPER_NOUN in categories
+    }
+    
+    /** The readings of a word that are neither rare nor a name. Learned words may have lost their capital ("kindern"). */
+    private fun usualReadings(word: String): List<WordForm> {
+        val readings = (store.readingsOf(word) as? WordFormsResult.Found)?.forms.orEmpty()
+        return readings.filter { it.text == word }.ifEmpty { readings }.filter { isUsual(it) }
+    }
+    
+    private fun learnedScores(followers: List<String>, answer: Answer): Map<String, Float>? {
+        val nouns = followers.asSequence().map { answer.functionsOf(it) }.filter { it.isNotEmpty() }.take(MAX_LEARNED_NOUNS).toList()
+        if (nouns.size < MIN_LEARNED_NOUNS) {
+            return null
+        }
+        val scores = HashMap<String, Float>()
+        var isClear = false
+        for (probe in nounProbes) {
+            // For every form of the probe word the number of nouns that may have had the same function.
+            val support = probe.cells.filter { answer.allowed(it.features + probe.features) }.groupBy { it.text }.mapValues { (_, cells) ->
+                nouns.count { functions -> functions.any { function -> cells.any { !contradict(it.features, function) } } }
+            }
+            val ranked = support.values.sortedDescending()
+            // The article may rule out a whole gender: after "mit der" nothing masculine follows.
+            val best = ranked.firstOrNull()?.takeIf { it > 0 } ?: continue
+            if (best < nouns.size * MIN_LEARNED_SHARE || best - (ranked.getOrNull(1) ?: 0) < MIN_LEARNED_NOUNS) {
+                return null
+            }
+            isClear = true
+            support.forEach { (form, count) -> scores[form] = count.toFloat() }
+        }
+        return if (isClear) nounForms.associateWith { scores[it] ?: 0f } else null
+    }
     
     /** What the article or pronoun before the next word allows; adjectives in between are skipped. Empty without one. */
     private fun determinersBefore(text: String): List<Set<String>> {
@@ -268,6 +357,15 @@ class CasusEngine private constructor(
         
         /** Measured with `german_casus_scores.tsv`: more help spoils correct forms, none misses dative plurals. */
         private const val OTHER_PROBES_WEIGHT = 0.15
+        
+        /** A context is clear if so many different nouns agree, and so many more than would for another form. Measured, see the plan. */
+        private const val MIN_LEARNED_NOUNS = 3
+        private const val MIN_LEARNED_SHARE = 0.9
+        private const val MAX_LEARNED_NOUNS = 30
+        
+        /** After so many different words without a noun, none is expected. */
+        private const val MIN_WITHOUT_NOUN = 8
+        private const val MAX_FOLLOWERS = 100
         
         /** Two functions exclude each other if they differ within one of these groups. */
         private val GROUPS = listOf(GENDERS, CASES, setOf("SG", "PL"), setOf("WEAK", "MIX", "STR"))

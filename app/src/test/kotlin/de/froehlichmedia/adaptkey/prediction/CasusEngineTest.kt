@@ -166,6 +166,69 @@ class CasusEngineTest {
         assertEquals(listOf("der", "ging", "Xyzzy"), answer("Das Dach des", "Mannes").words("", "der", "ging", "Xyzzy"))
     }
     
+    /** The dictionary after a user has written the followers after the words before them, each one once. */
+    private fun engineAfter(vararg texts: Pair<String, List<String>>): CasusEngine {
+        val learned = object : DictionaryStore by STORE {
+            override fun learnedFollowers(previousPreviousWord: String?, previousWord: String, limit: Int): List<String> {
+                val before = listOfNotNull(previousPreviousWord, previousWord).joinToString(" ")
+                return texts.filter { it.first == before || previousPreviousWord == null && it.first.endsWith(" $before") }.flatMap { it.second }.take(limit)
+            }
+        }
+        return checkNotNull(CasusEngine.create(GermanRules.caseProbe(), learned))
+    }
+    
+    private fun CasusEngine.learnedWords(text: String, vararg words: String): List<String>? =
+        learnedAnswer(questionFor(text))?.words("", *words)
+    
+    @Test
+    fun `what the user has written tells the case without the model`() {
+        val engine = engineAfter("arbeite mit" to listOf("Kollegen", "Freunden", "Kindern", "Büchern", "viel"))
+        assertEquals(listOf("Hunden", "Frauen"), engine.learnedWords("Ich arbeite mit", "Hund", "Frau"))
+        // The word before is enough if the one before that is new.
+        assertEquals(listOf("Hunden"), engine.learnedWords("Wir spielen mit", "Hund"))
+        assertNull(engine.learnedWords("Wir spielen ohne", "Hund"))
+        // Nothing is known across a comma.
+        assertNull(engine.learnedWords("Ich arbeite mit,", "Hund"))
+    }
+    
+    @Test
+    fun `few or contradicting nouns do not tell the case`() {
+        assertNull(engineAfter("in den" to listOf("Urlaub", "Garten")).learnedWords("Wir fahren in den", "Berg"))
+        assertNull(engineAfter("in den" to listOf("Urlaub", "Garten", "Keller", "Bergen", "Ferien", "Wäldern")).learnedWords("Wir fahren in den", "Hund"))
+        assertEquals(listOf("Hund"), engineAfter("in den" to listOf("Urlaub", "Garten", "Keller", "Wald")).learnedWords("Wir fahren in den", "Hund"))
+        // Wrong forms from earlier days do not count: "mit den" allows no singular.
+        assertNull(engineAfter("mit den" to listOf("Kind", "Hund", "Haus", "Auto")).learnedWords("Wir spielen mit den", "Tag"))
+    }
+    
+    @Test
+    fun `a form the user has written here wins over the model`() {
+        val engine = engineAfter("in den" to listOf("Bergen"))
+        val answer = engine.questionFor("Wir fahren in den").withNouns(engine.nounForms.map { if (it == "Mann") 0f else -5f })
+        val (suggestions, changes) = answer.apply(listOf(Suggestion("Berg", 2.0), Suggestion("Wälder", 1.0)), "")
+        assertEquals(listOf("Bergen", "Wald"), suggestions.map { it.word })
+        // Only what the model changed is marked.
+        assertEquals(mapOf("wald" to "Wälder"), changes)
+        // Both forms written: the model decides.
+        val both = engineAfter("in den" to listOf("Bergen", "Berg"))
+        assertEquals(listOf("Berg"), both.questionFor("Wir fahren in den").withNouns(both.nounForms.map { if (it == "Mann") 0f else -5f }).words("", "Bergen"))
+    }
+    
+    @Test
+    fun `where the user never writes a noun, words stay and the model is not asked`() {
+        val words = listOf("schon", "nicht", "gerade", "heute", "hier", "immer", "noch", "wieder")
+        assertEquals(listOf("Kinder"), engineAfter("ich bin" to words).learnedWords("ich bin", "Kinder"))
+        assertNull(engineAfter("ich bin" to words.drop(1)).learnedWords("ich bin", "Kinder"))
+        assertNull(engineAfter("ich bin" to words + "Lehrer").learnedWords("ich bin", "Kinder"))
+    }
+    
+    @Test
+    fun `an incognito field uses nothing the user has written`() {
+        val engine = engineAfter("arbeite mit" to listOf("Kollegen", "Freunden", "Kindern", "Büchern", "Bergen"))
+        val question = engine.questionFor("Ich arbeite mit", useLearned = false)
+        assertNull(engine.learnedAnswer(question))
+        assertEquals(listOf("Berg"), question.withNouns(engine.nounForms.map { if (it == "Mann") 0f else -5f }).words("", "Berg"))
+    }
+    
     companion object {
         
         /** Another file can be tried with the environment variable. */

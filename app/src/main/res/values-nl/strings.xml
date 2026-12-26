@@ -209,12 +209,12 @@
     <string name="c10_title">Geen zinsbegin na een regel met komma</string>
     <string name="c10_summary">Na een regel die op een komma eindigt (bijv. een aanhef in een mail) begint de volgende regel niet met een hoofdletter.</string>
     <string name="c06_model_pref_title">Mini-LLM (niveau 3)</string>
-    <string name="c06_model_pref_summary">Gebruikt de zinscontext, niet alleen statistiek, om onzekere suggesties aan te vullen en dubbelzinnige hoofdlettergeving op te lossen (C-06).</string>
+    <string name="c06_model_pref_summary">Zet voorgestelde woorden in de vorm die bij de zin past. Voorlopig alleen voor Duits.</string>
     <string name="c06_model_pref_ready">Gereed</string>
     <string name="c06_model_pref_setup_now">Nu instellen</string>
     <string name="c06_model_title">Mini-LLM</string>
     <string name="c06_model_details_title">De mini-LLM in detail</string>
-    <string name="c06_model_details">Het gewone woordenboek (niveau 1) voorspelt woorden puur statistisch: uit woordparen en -drietallen die het al heeft geleerd, plus de ruwe frequentie. Het «begrijpt» de zin niet - een woordreeks die het nog nooit in precies die combinatie heeft gezien wordt niet bruikbaar voorspeld, hoe vanzelfsprekend die voor een mens ook is.\n\nDe mini-LLM leest daarentegen de hele lopende zin en voorspelt woorden daaruit - ook voor combinaties die nog nooit zijn getypt. Hij wordt alleen geraadpleegd als niveau 1 zelf onzeker is; bij een zekere voorspelling blijft hij inactief, om batterij te sparen.\n\nBij een woord waarvan de betekenis met de hoofdletter verandert (bijv. het Duitse «Weg»/«weg», ongeveer «pad»/«weg»), kan het gewone woordenboek niet zelf beslissen - het biedt beide schrijfwijzen aan. De mini-LLM kan de juiste afleiden uit de werkelijke zinscontext en handelt alleen als hij er zeer zeker van is.\n\nWanneer een nieuw woord wordt geleerd, leidt een lijstgebaseerde heuristiek de basisvorm, het woordsoort en de belangrijkste verbuigde vormen ervan af - hij kent slechts een handvol vaste uitgangen en herkent noch onregelmatige vormen, noch het woordsoort zelf.\n\nAls een bevestiging een suggestie van de mini-LLM overneemt die niveau 1 nog niet kende, leert niveau 1 dat woord direct. Na verloop van tijd is de mini-LLM daardoor minder vaak nodig, omdat steeds meer van je eigen woordenschat al is gedekt.\n\nSpellingcorrectie, herstel van umlauten, herstel van gesplitste of samengevoegde woorden en het herstellen van een gemiste Backspace werken allemaal ongewijzigd zonder de mini-LLM. De app blijft in beide gevallen volledig offline: het model wordt eenmalig via de browser gedownload en geïmporteerd, en alles daarna draait uitsluitend op het apparaat.</string>
+    <string name="c06_model_details">In het Duits hangt de vorm van een woord af van de zin: “mit dem Kind”, maar “mit den Kindern”. Het woordenboek kent alle vormen, maar weet niet welke past.\n\nDe mini-LLM leest de tekst vóór de cursor en kiest uit die vormen de passende, voor de volgende woorden en voor aanvullingen. De letters die hij heeft veranderd, zijn amberkleurig. Hij verzint geen woorden en verandert niets aan geschreven tekst of autocorrectie.\n\nJe eigen teksten gaan voor: wat je vaak genoeg hebt geschreven, is ook zonder de mini-LLM bekend. Hij is dus steeds minder nodig.\n\nVoorlopig werkt hij alleen voor Duits. Hij kost batterij en gebruikt tijdens het typen ongeveer 0,5 GB geheugen. In wachtwoordvelden en in de batterijbesparing blijft hij uit, en je kunt hem altijd uitschakelen.\n\nHet model wordt één keer in de browser gedownload en geïmporteerd. Daarna draait alles op het apparaat, zonder internet.</string>
     <string name="c06_model_intro">De tier-3 mini-LLM (C-06) is optioneel. Het model (~378 MB, Qwen3 GGUF) zit niet in de app. Download het één keer en importeer het daarna - daarna blijft de app volledig offline werken. Het model gebruikt zo\'n 0,5 GB geheugen terwijl het toetsenbord draait.</string>
     <string name="c06_model_present">Model geïnstalleerd.</string>
     <string name="c06_model_absent">Geen model geïnstalleerd. Niveau 3 is inactief; het toetsenbord werkt zoals gewoonlijk.</string>
@@ -265,7 +265,7 @@
     <string name="onboarding_language_action">Een taal toevoegen</string>
     <string name="onboarding_language_action_suggested">%1$s downloaden</string>
     <string name="onboarding_model_title">Optionele mini-AI</string>
-    <string name="onboarding_model_body">Optioneel kan een kleine AI (mini-LLM) de suggesties verbeteren wanneer het gewone model onzeker is - volledig op het apparaat. Het model (~378 MB, Qwen3 GGUF) zit er niet bij: je downloadt het één keer via de browser en importeert het. Daarna blijft alles offline. Je kunt dit nu overslaan en later alsnog doen.</string>
+    <string name="onboarding_model_body">Optioneel zet een kleine AI (mini-LLM) voorgestelde Duitse woorden in de vorm die bij de zin past - volledig op het apparaat. Het model (~378 MB, Qwen3 GGUF) zit er niet bij: je downloadt het één keer via de browser en importeert het. Daarna blijft alles offline. Je kunt dit nu overslaan en later alsnog doen.</string>
     <string name="onboarding_model_action">Model instellen</string>
     <string name="onboarding_calibration_title">Hoe typ je?</string>
     <string name="onboarding_calibration_body">Vertel AdaptKey tot slot hoe je gewoonlijk typt. Het stelt meteen realistische aanraakzones voor je vingers in en verfijnt ze daarna zachtjes terwijl je typt. Optioneel en op elk moment te wijzigen.</string>
@@ -473,8 +473,8 @@
     <string name="d642_tip_space_update_chip">✨ Er staat een woordenboekupdate klaar: houd de spatiebalk ingedrukt om direct naar het taalbeheer te gaan.</string>
     <string name="d647_tip_case_change_chip">✨ Een dubbeltik op Shift wisselt het hoofdlettergebruik van het getypte woord - telkens opnieuw; suggesties en geleerde woorden volgen.</string>
     <string name="d647_tip_reclaim_case_chip">✨ Iets achteraf aanpassen? Haal het woord terug en tik twee keer op Shift - het hoofdlettergebruik wisselt.</string>
-    <string name="d641_tip_tier3_nextword_chip">✨ Amber-chips komen van het minitaalmodel - één tik maakt ze tot die van jou.</string>
-    <string name="d641_llm_nextword_suggestions_summary">Na een woord stelt het minitaalmodel casus-passende vervolgen voor (amber). Uit blijven de gewone volgende-woord-voorspellingen. In batterijbesparingsmodus pauzeert het model vanzelf.</string>
+    <string name="d641_tip_tier3_nextword_chip">✨ Amberkleurige letters: de mini-LLM heeft dit woord aan de zin aangepast.</string>
+    <string name="d641_llm_nextword_suggestions_summary">Veranderde letters zijn amberkleurig. Kost wat batterij; pauzeert vanzelf in de batterijbesparing.</string>
     <string name="learned_words_export_button">Exporteren als stock-TSV</string>
     <string name="learned_words_export_done">Geëxporteerd: %1$d items.</string>
     <string name="learned_words_export_failed">Exporteren mislukt.</string>
@@ -489,6 +489,12 @@
     <string name="c06_model_pref_runtime_failed">Starten mislukt</string>
     <string name="c06_model_runtime_failed">Model geïnstalleerd, maar het starten is mislukt.</string>
     <string name="d694_llm_too_slow">De mini-LLM is gepauzeerd omdat deze telefoon te langzaam antwoordt. Na een herstart van het toetsenbord probeert hij het opnieuw.</string>
+    <string name="d694_stats_title">Statistieken van de laatste 7 dagen</string>
+    <string name="d694_stats_none">Nog geen gegevens. Typ een paar woorden met de mini-LLM ingeschakeld.</string>
+    <string name="d694_stats_chips">Suggesties gewijzigd door de mini-LLM</string>
+    <string name="d694_stats_taps">Aangetikte suggesties die de mini-LLM heeft gewijzigd</string>
+    <string name="d694_stats_learned">Woordvormen bekend uit je eigen teksten, zonder de mini-LLM</string>
+    <string name="d694_stats_battery">Geschat batterijverbruik per dag (deel van een volle lading)</string>
     <string name="c06_model_import_wrong_file">Dat bestand is geen Qwen3 GGUF-model. Kies het gedownloade modelbestand (het begint met de GGUF-formaathandtekening).</string>
     <string name="c06_model_imported_freed">Model geïmporteerd. Het oude modelbestand is automatisch verwijderd (%1$s vrijgemaakt).</string>
     <string name="c06_model_legacy_hint">Er is een oud modelbestand geïnstalleerd, maar de nieuwe runtime vraagt om het Qwen3 GGUF. Download het (~378 MB) en importeer het - het oude bestand wordt automatisch verwijderd en de ruimte komt vrij.</string>

@@ -209,12 +209,12 @@
     <string name="c10_title">Nav teikuma sākuma pēc rindas ar komatu</string>
     <string name="c10_summary">Pēc rindas, kas beidzas ar komatu (piem., e-pasta uzruna), nākamā rinda nesākas ar lielo burtu.</string>
     <string name="c06_model_pref_title">Mini-LLM (3. līmenis)</string>
-    <string name="c06_model_pref_summary">Izmanto teikuma kontekstu, ne tikai statistiku, lai pabeigtu neskaidrus ieteikumus un atrisinātu neviennozīmīgu reģistru (C-06).</string>
+    <string name="c06_model_pref_summary">Ieteiktos vārdus liek teikumam piemērotā formā. Pagaidām tikai vācu valodā.</string>
     <string name="c06_model_pref_ready">Gatavs</string>
     <string name="c06_model_pref_setup_now">Iestatīt tagad</string>
     <string name="c06_model_title">Mini-LLM</string>
     <string name="c06_model_details_title">Mini-LLM sīkāk</string>
-    <string name="c06_model_details">Parastā vārdnīca (1. līmenis) prognozē vārdus tīri statistiski: no jau apgūtiem vārdu pāriem/trijniekiem, plus neapstrādātas biežuma. Tā «nesaprot» teikumu - vārdu virkni, ko tā nekad nav redzējusi tieši šajā kombinācijā, neprognozē lietderīgi, lai cik acīmredzama tā būtu cilvēkam.\n\nMini-LLM tā vietā lasa visu notiekošo teikumu un prognozē vārdus no tā - pat kombinācijām, kas nekad iepriekš nav rakstītas. Tas tiek konsultēts tikai tad, kad pats 1. līmenis ir neizlēmīgs; drošas prognozes gadījumā tas paliek neaktīvs, lai taupītu bateriju.\n\nVārdam, kura nozīme mainās līdz ar reģistru (piem., vācu «Weg»/«weg», aptuveni «ceļš»/«prom»), parastā vārdnīca pati nevar izlemt - tā piedāvā abas rakstības. Mini-LLM var izsecināt pareizo no faktiskā teikuma konteksta un darbojas tikai tad, kad ir ļoti pārliecināts.\n\nKad tiek iemācīts jauns vārds, sarakstā balstīta heuristika nosaka tā pamatformu, vārdšķi un svarīgākās locījuma formas - tā zina vien dažas fiksētas galotnes un neatzīst ne neregulārās formas, ne pašu vārdšķi.\n\nKad apstiprinājums pieņem mini-LLM ieteikumu, ko 1. līmenis vēl nepazina, 1. līmenis šo vārdu apgūst uzreiz. Laika gaitā mini-LLM vajag arvien retāk, jo arvien lielāka daļa jūsu paša vārdu krājuma jau ir segta.\n\nPareizrakstības labošana, umlautu atjaunošana, sadalīto/apvienoto vārdu labošana un izlaistas Atpakaļdzēses atgūšana darbojas nemainīgi arī bez mini-LLM. Lietotne abos gadījumos paliek pilnībā bezsaistē: modelis tiek vienreiz lejupielādēts un importēts pa pārlūku, un viss pēc tam darbojas tikai ierīcē.</string>
+    <string name="c06_model_details">Vācu valodā vārda forma ir atkarīga no teikuma: “mit dem Kind”, bet “mit den Kindern”. Vārdnīca zina visas formas, bet nezina, kura der.\n\nMini-LLM lasa tekstu pirms kursora un no šīm formām izvēlas piemēroto gan nākamajiem vārdiem, gan pabeigšanai. Tā mainītie burti ir dzintara krāsā. Tas neizdomā vārdus un neaiztiek ne uzrakstīto tekstu, ne automātisko labošanu.\n\nJūsu pašu teksti ir pirmajā vietā: pietiekami bieži rakstītais ir zināms arī bez Mini-LLM. Tāpēc tas vajadzīgs arvien retāk.\n\nPagaidām tas darbojas tikai vācu valodā. Tas tērē akumulatoru un rakstīšanas laikā aizņem apmēram 0,5 GB atmiņas. Paroļu laukos un enerģijas taupīšanas režīmā tas ir izslēgts, un jūs varat to izslēgt jebkurā laikā.\n\nModeli vienreiz lejupielādē pārlūkā un importē. Pēc tam viss darbojas ierīcē, bez interneta.</string>
     <string name="c06_model_intro">3. līmeņa mini-LLM (C-06) ir izvēles iespēja. Modelis (~378 MB, Qwen3 GGUF) nav iekļauts lietotnē. Lejupielādē to vienreiz un pēc tam importē - pēc tam lietotnē turpina strādāt pilnībā bezsaistē. Modelis aizņem apmēram 0,5 GB atmiņas, kamēr tastatūra darbojas.</string>
     <string name="c06_model_present">Modelis instalēts.</string>
     <string name="c06_model_absent">Nav instalēts neviens modelis. 3. līmenis ir neaktīvs; tastatūra darbojas kā parasti.</string>
@@ -265,7 +265,7 @@
     <string name="onboarding_language_action">Pievienot valodu</string>
     <string name="onboarding_language_action_suggested">Lejupielādēt %1$s</string>
     <string name="onboarding_model_title">Neobligāts mazais MI</string>
-    <string name="onboarding_model_body">Pēc izvēles neliels mākslīgais intelekts (mini-LLM) var uzlabot ieteikumus, kad parastais modelis nav pārliecināts - pilnībā ierīcē. Modelis (~378 MB, Qwen3 GGUF) nav iekļauts: to lejupielādē vienreiz pārlūkā un importē. Pēc tam viss paliek bezsaistē. To vari izlaist tagad un pabeigt jebkurā laikā vēlāk.</string>
+    <string name="onboarding_model_body">Pēc izvēles neliels mākslīgais intelekts (mini-LLM) liek ieteiktos vācu vārdus teikumam piemērotā formā - pilnībā ierīcē. Modelis (~378 MB, Qwen3 GGUF) nav iekļauts: to lejupielādē vienreiz pārlūkā un importē. Pēc tam viss paliek bezsaistē. To vari izlaist tagad un pabeigt jebkurā laikā vēlāk.</string>
     <string name="onboarding_model_action">Iestatīt modeli</string>
     <string name="onboarding_calibration_title">Kā jūs rakstāt?</string>
     <string name="onboarding_calibration_body">Visbeidzot pastāstiet AdaptKey, kā parasti rakstāt. Tas uzreiz iestata reālistiskas pieskāriena zonas jūsu pirkstiem un pēc tam maigi tās pilnveido, kamēr rakstāt. Neobligāti un jebkurā laikā maināmi.</string>
@@ -473,8 +473,8 @@
     <string name="d642_tip_space_update_chip">✨ Gaida vārdnīcas atjauninājumu: turiet atstarpi, lai tieši atvērtu valodu pārvaldību.</string>
     <string name="d647_tip_case_change_chip">✨ Dubultpieskāriens Shift apgriež ierakstītā vārda reģistru - atkal un atkal; ieteikumi un iemācītais seko līdzi.</string>
     <string name="d647_tip_reclaim_case_chip">✨ Vai vēlaties kaut ko labot vēlāk? Atgrieziet vārdu un divreiz pieskarieties Shift - reģistrs apgriežas.</string>
-    <string name="d641_tip_tier3_nextword_chip">✨ Dzeganta čipi nāk no mini valodas modeļa - viens piesitiens padara tos par jūsu pašiem.</string>
-    <string name="d641_llm_nextword_suggestions_summary">Pēc vārda mini valodas modelis piedāvā locījumam atbilstošus turpinājumus (dzeganta). Izslēgts - paliek vienkāršās nākamā vārda prognozes. Akumulatora taupīšanas režīmā modelis apstājas pats.</string>
+    <string name="d641_tip_tier3_nextword_chip">✨ Burti dzintara krāsā: Mini-LLM pielāgoja šo vārdu teikumam.</string>
+    <string name="d641_llm_nextword_suggestions_summary">Mainītie burti ir dzintara krāsā. Tērē nedaudz akumulatora; taupīšanas režīmā apstājas pats.</string>
     <string name="learned_words_export_button">Eksportēt kā stock TSV</string>
     <string name="learned_words_export_done">Eksportēts: %1$d ierakstu.</string>
     <string name="learned_words_export_failed">Eksports neizdevās.</string>
@@ -489,6 +489,12 @@
     <string name="c06_model_pref_runtime_failed">Startēšana neizdevās</string>
     <string name="c06_model_runtime_failed">Modelis instalēts, taču to neizdevās startēt.</string>
     <string name="d694_llm_too_slow">Mini-LLM ir apturēts, jo šis tālrunis atbild pārāk lēni. Tas mēģinās vēlreiz pēc tastatūras restartēšanas.</string>
+    <string name="d694_stats_title">Pēdējo 7 dienu statistika</string>
+    <string name="d694_stats_none">Datu vēl nav. Uzrakstiet dažus vārdus ar ieslēgtu Mini-LLM.</string>
+    <string name="d694_stats_chips">Mini-LLM mainītie ieteikumi</string>
+    <string name="d694_stats_taps">Izvēlētie ieteikumi, ko mainīja Mini-LLM</string>
+    <string name="d694_stats_learned">No jūsu pašu tekstiem zināmās vārdu formas, bez Mini-LLM</string>
+    <string name="d694_stats_battery">Aptuvenais akumulatora patēriņš dienā (daļa no pilnas uzlādes)</string>
     <string name="c06_model_import_wrong_file">Šis fails nav Qwen3 GGUF modelis. Lūdzu, izvēlieties lejupielādēto modeļa failu (tas sākas ar GGUF formāta parakstu).</string>
     <string name="c06_model_imported_freed">Modelis importēts. Vecais modeļa fails tika automātiski noņemts (%1$s atbrīvoti).</string>
     <string name="c06_model_legacy_hint">Ir uzstādīts vecs modeļa fails, bet jaunajai izpildes pamatnei vajag Qwen3 GGUF. Lejupielādējiet to (~378 MB) un importējiet - vecais fails tiek noņemts automātiski, un tā vieta tiek atbrīvota.</string>

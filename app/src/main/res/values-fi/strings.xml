@@ -209,12 +209,12 @@
     <string name="c10_title">Ei virkkeen alkua pilkkurivin jälkeen</string>
     <string name="c10_summary">Pilkkuun päättyvän rivin (esim. sähköpostin tervehdyksen) jälkeen seuraava rivi ei ala isolla kirjaimella.</string>
     <string name="c06_model_pref_title">Mini-LLM (taso 3)</string>
-    <string name="c06_model_pref_summary">Käyttää lauseen asiayhteyttä, ei vain tilastoja, epävarmojen ehdotusten täydentämiseen ja monitulkintaisen kirjainkoon ratkaisemiseen (C-06).</string>
+    <string name="c06_model_pref_summary">Taivuttaa ehdotetut sanat lauseeseen sopivaan muotoon. Toistaiseksi vain saksaksi.</string>
     <string name="c06_model_pref_ready">Valmis</string>
     <string name="c06_model_pref_setup_now">Määritä nyt</string>
     <string name="c06_model_title">Mini-LLM</string>
     <string name="c06_model_details_title">Mini-LLM tarkemmin</string>
-    <string name="c06_model_details">Tavallinen sanakirja (taso 1) ennustaa sanat puhtaasti tilastollisesti: jo oppimistaan sanapareista/-kolmikoista sekä raakataajuudesta. Se ei «ymmärrä» lausetta - sanajonoa, jota se ei ole koskaan nähnyt juuri tässä yhdistelmässä, ei ennusteta hyödyllisesti, vaikka se olisi ihmiselle kuinka ilmeinen.\n\nMini-LLM sen sijaan lukee koko käynnissä olevan lauseen ja ennustaa sanat sen perusteella - myös yhdistelmille, joita ei ole koskaan aiemmin kirjoitettu. Sitä kuullaan vain, kun taso 1 itse on epävarma; varman ennusteen kohdalla se pysyy passiivisena akun säästämiseksi.\n\nSanalle, jonka merkitys muuttuu kirjainkoon mukana (esim. saksan «Weg»/«weg», suunnilleen «tie»/«pois»), tavallinen sanakirja ei voi päättää yksin - se tarjoaa molemmat kirjoitusasut. Mini-LLM voi johtaa oikean todellisesta lauseyhteydestä ja toimii vain, kun se on erittäin varma.\n\nKun uusi sana opitaan, listapohjainen heuristiikka johtaa sen perusmuodon, sanaluokan ja tärkeimmät taivutusmuodot - se tuntee vain kourallisen kiinteitä päätteitä eikä tunnista epäsäännöllisiä muotoja eikä itse sanaluokkaa.\n\nKun vahvistus hyväksyy mini-LLM-ehdotuksen, jota taso 1 ei vielä tuntenut, taso 1 oppii sen sanan heti. Ajan myötä mini-LLM:ää tarvitaan yhä harvemmin, koska yhä suurempi osa omasta sanavarastostasi on jo katettu.\n\nOikeinkirjoituksen korjaus, umlautien palautus, jaettujen/yhdistettyjen sanojen korjaus ja väliin jääneen Askelpalauttimen palautus toimivat kaikki muuttumattomina ilman mini-LLM:ää. Sovellus pysyy molemmissa tapauksissa täysin offline: malli ladataan ja tuodaan kerran selaimen kautta, ja kaikki sen jälkeen toimii vain laitteella.</string>
+    <string name="c06_model_details">Saksassa sanan muoto riippuu lauseesta: ”mit dem Kind”, mutta ”mit den Kindern”. Sanakirja tuntee kaikki muodot, mutta ei tiedä, mikä sopii.\n\nMini-LLM lukee kohdistinta edeltävän tekstin ja valitsee näistä muodoista sopivan sekä seuraaville sanoille että täydennyksille. Sen muuttamat kirjaimet ovat meripihkan värisiä. Se ei keksi sanoja eikä koske kirjoitettuun tekstiin tai automaattiseen korjaukseen.\n\nOmat tekstisi ovat etusijalla: riittävän usein kirjoittamasi tiedetään ilman Mini-LLM:ää. Siksi sitä tarvitaan yhä harvemmin.\n\nToistaiseksi se toimii vain saksaksi. Se kuluttaa akkua ja vie kirjoittaessa noin 0,5 Gt muistia. Se on pois päältä salasanakentissä ja virransäästötilassa, ja voit poistaa sen käytöstä milloin tahansa.\n\nMalli ladataan kerran selaimella ja tuodaan. Sen jälkeen kaikki toimii laitteella ilman internetiä.</string>
     <string name="c06_model_intro">Tason 3 mini-LLM (C-06) on valinnainen. Mallia (~378 MB, Qwen3 GGUF) ei ole pakettina sovelluksessa. Lataa se kerran ja tuo se sen jälkeen - sen jälkeen sovellus toimii täysin offline-tilassa. Malli vie noin 0,5 GB muistia näppäimistön ollessa käynnissä.</string>
     <string name="c06_model_present">Malli asennettu.</string>
     <string name="c06_model_absent">Mallia ei ole asennettu. Taso 3 on ei-aktiivinen; näppäimistö toimii kuten aina.</string>
@@ -265,7 +265,7 @@
     <string name="onboarding_language_action">Lisää kieli</string>
     <string name="onboarding_language_action_suggested">Lataa %1$s</string>
     <string name="onboarding_model_title">Valinnainen minitekoäly</string>
-    <string name="onboarding_model_body">Valinnaisesti pieni tekoäly (mini-LLM) voi parantaa ehdotuksia, kun tavallinen malli on epävarma - täysin laitteella. Mallia (~378 MB, Qwen3 GGUF) ei ole mukana: lataat sen kerran selaimen kautta ja tuot sen. Sen jälkeen kaikki pysyy offline-tilassa. Voit ohittaa tämän nyt ja tehdä sen myöhemmin milloin tahansa.</string>
+    <string name="onboarding_model_body">Valinnaisesti pieni tekoäly (mini-LLM) taivuttaa ehdotetut saksan sanat lauseeseen sopivaan muotoon - täysin laitteella. Mallia (~378 MB, Qwen3 GGUF) ei ole mukana: lataat sen kerran selaimen kautta ja tuot sen. Sen jälkeen kaikki pysyy offline-tilassa. Voit ohittaa tämän nyt ja tehdä sen myöhemmin milloin tahansa.</string>
     <string name="onboarding_model_action">Määritä malli</string>
     <string name="onboarding_calibration_title">Miten kirjoitat?</string>
     <string name="onboarding_calibration_body">Kerro lopuksi AdaptKeylle, miten yleensä kirjoitat. Se asettaa heti realistiset kosketusvyöhykkeet sormillesi ja hioo niitä sitten hellästi kirjoittaessasi. Valinnainen ja muutettavissa milloin tahansa.</string>
@@ -473,8 +473,8 @@
     <string name="d642_tip_space_update_chip">✨ Sanakirjapäivitys odottaa: paina välilyöntiä pohjassa, niin kielenhallinta avautuu suoraan.</string>
     <string name="d647_tip_case_change_chip">✨ Shiftin kaksoisnapautus kääntää kirjoitetun sanan kirjainkoon - yhä uudelleen; ehdotukset ja opitut seuraavat mukaan.</string>
     <string name="d647_tip_reclaim_case_chip">✨ Haluatko korjata jotain jälkeenpäin? Palauta sana ja napauta Shiftiä kahdesti - kirjainkoko kääntyy.</string>
-    <string name="d641_tip_tier3_nextword_chip">✨ Meripihkraiset chipit tulevat minikielimallista - yksi napautus tekee niistä omiasi.</string>
-    <string name="d641_llm_nextword_suggestions_summary">Sanan jälkeen minikielimalli ehdottaa sijamuotoon sopivia jatkoja (meripihra). Pois käytöstä jäävät tavalliset seuraavan sanan ennusteet. Akunsäästötilassa malli pysähtyy itse.</string>
+    <string name="d641_tip_tier3_nextword_chip">✨ Meripihkan väriset kirjaimet: Mini-LLM sovitti tämän sanan lauseeseen.</string>
+    <string name="d641_llm_nextword_suggestions_summary">Muutetut kirjaimet ovat meripihkan värisiä. Kuluttaa hieman akkua ja pysähtyy itse virransäästötilassa.</string>
     <string name="learned_words_export_button">Vie stock-TSV:nä</string>
     <string name="learned_words_export_done">Viety: %1$d riviä.</string>
     <string name="learned_words_export_failed">Vienti epäonnistui.</string>
@@ -489,6 +489,12 @@
     <string name="c06_model_pref_runtime_failed">Käynnistys epäonnistui</string>
     <string name="c06_model_runtime_failed">Malli on asennettu, mutta sen käynnistys epäonnistui.</string>
     <string name="d694_llm_too_slow">Mini-LLM on tauolla, koska tämä puhelin vastaa liian hitaasti. Se yrittää uudelleen, kun näppäimistö käynnistyy uudelleen.</string>
+    <string name="d694_stats_title">Viimeisten 7 päivän tilastot</string>
+    <string name="d694_stats_none">Ei vielä tietoja. Kirjoita muutama sana Mini-LLM päällä.</string>
+    <string name="d694_stats_chips">Mini-LLM:n muuttamat ehdotukset</string>
+    <string name="d694_stats_taps">Napautetut ehdotukset, joita Mini-LLM muutti</string>
+    <string name="d694_stats_learned">Omista teksteistäsi tunnetut sanamuodot ilman Mini-LLM:ää</string>
+    <string name="d694_stats_battery">Arvioitu akunkulutus päivässä (osuus täydestä latauksesta)</string>
     <string name="c06_model_import_wrong_file">Tuo tiedosto ei ole Qwen3 GGUF -malli. Valitse lataamasi mallitiedosto (se alkaa GGUF-muodon tunnisteella).</string>
     <string name="c06_model_imported_freed">Malli tuotu. Vanha mallitiedosto poistettiin automaattisesti (%1$s vapautui).</string>
     <string name="c06_model_legacy_hint">Vanha mallitiedosto on asennettu, mutta uusi ajomoottori tarvitsee Qwen3 GGUF -mallin. Lataa se (~378 MB) ja tuo se - vanha tiedosto poistetaan automaattisesti ja sen tila vapautuu.</string>

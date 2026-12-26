@@ -209,12 +209,12 @@
     <string name="c10_title">Hakuna mwanzo wa sentensi baada ya mstari wenye koma</string>
     <string name="c10_summary">Baada ya mstari unaoishia kwa koma (mf. salamu ya barua pepe), mstari unaofuata hauanzi kwa herufi kubwa.</string>
     <string name="c06_model_pref_title">Mini-LLM (kiwango cha 3)</string>
-    <string name="c06_model_pref_summary">Hutumia muktadha wa sentensi, si takwimu tu, kukamilisha mapendekezo yasiyo na uhakika na kutatua ukubwa wa herufi wenye utata (C-06).</string>
+    <string name="c06_model_pref_summary">Huweka maneno yanayopendekezwa katika umbo linalofaa sentensi. Kwa sasa Kijerumani pekee.</string>
     <string name="c06_model_pref_ready">Tayari</string>
     <string name="c06_model_pref_setup_now">Sanidi sasa</string>
     <string name="c06_model_title">Mini-LLM</string>
     <string name="c06_model_details_title">Mini-LLM kwa undani</string>
-    <string name="c06_model_details">Kamusi ya kawaida (kiwango cha 1) hutabiri maneno kwa takwimu tupu: kutokana na jozi/utatu wa maneno ambayo tayari imejifunza, pamoja na marudio ghafi. Haielewi sentensi - mfuatano wa maneno ambao haujawahi kuuona katika mchanganyiko huo hasa haujatabiriwa kwa manufaa, hata ukiwa dhahiri kwa binadamu.\n\nMini-LLM badala yake husoma sentensi nzima inayoendelea na hutabiri maneno kutoka kwayo - hata kwa mchanganyiko ambao haujawahi kuandikwa hapo awali. Hushauriwa tu kiwango cha 1 chenyewe kinapokosa uhakika; kwa utabiri wenye uhakika hubaki bila kutumika, kuokoa betri.\n\nKwa neno ambalo maana yake hubadilika na ukubwa wa herufi (mf. «Weg»/«weg» ya Kijerumani, takriban «njia»/«mbali»), kamusi ya kawaida haiwezi kuamua yenyewe - hutoa tahajia zote mbili. Mini-LLM inaweza kupata sahihi kutoka kwa muktadha halisi wa sentensi, na hutenda tu ikiwa na uhakika mkubwa.\n\nWakati neno jipya linapojifunzwa, heuristiki inayotegemea orodha inabaini umbo lake la msingi, aina yake ya neno na maumbo yake muhimu zaidi ya mabadiliko - inayojua ni madoa machache tu ya mwisho thabiti na hailitambui wala maumbo yasiyo ya kawaida wala aina yenyewe ya neno.\n\nUthibitisho unapokubali pendekezo la mini-LLM ambalo kiwango cha 1 hakikuwa kinalijua bado, kiwango cha 1 hujifunza neno hilo mara moja. Kadri muda unavyopita mini-LLM huhitajika mara chache zaidi, kwa sababu sehemu kubwa zaidi ya msamiati wako mwenyewe tayari imefunikwa.\n\nUsahihishaji wa tahajia, urejeshaji wa umlaut, ukarabati wa maneno yaliyogawanywa/kuunganishwa, na urejeshaji wa Backspace iliyorukwa vyote hufanya kazi bila mabadiliko hata bila mini-LLM. Programu hubaki kabisa bila mtandao katika hali zote mbili: modeli hupakuliwa na kuingizwa mara moja kupitia kivinjari, na kila kitu baada ya hapo huendeshwa kwenye kifaa pekee.</string>
+    <string name="c06_model_details">Katika Kijerumani, umbo la neno hutegemea sentensi: “mit dem Kind”, lakini “mit den Kindern”. Kamusi inajua maumbo yote, lakini haijui lipi linafaa.\n\nMini-LLM husoma maandishi yaliyo kabla ya kishale na kuchagua umbo linalofaa, kwa maneno yanayofuata na kwa kukamilisha maneno. Herufi ilizobadilisha zina rangi ya kaharabu. Haibuni maneno wala haigusi maandishi yaliyoandikwa au usahihishaji otomatiki.\n\nMaandishi yako mwenyewe hutangulia: uliyoandika mara za kutosha yanajulikana bila Mini-LLM. Hivyo inahitajika kidogo zaidi kadiri muda unavyopita.\n\nKwa sasa inafanya kazi kwa Kijerumani pekee. Hutumia betri na takriban GB 0.5 ya kumbukumbu unapoandika. Huwa imezimwa katika sehemu za nenosiri na katika hali ya kuokoa betri, na unaweza kuizima wakati wowote.\n\nModeli hupakuliwa mara moja kwenye kivinjari na kuingizwa. Baada ya hapo kila kitu hufanya kazi kwenye kifaa, bila intaneti.</string>
     <string name="c06_model_intro">Mini-LLM ya tier-3 (C-06) ni ya hiari. Modeli (~378 MB, Qwen3 GGUF) haijajumuishwa katika programu. Pakua mara moja kisha iingize - baadaye programu inaendelea kufanya kazi bila mtandao kabisa. Modeli inatumia takriban GB 0.5 ya kumbukumbu wakati kibodi inafanya kazi.</string>
     <string name="c06_model_present">Modeli imesakinishwa.</string>
     <string name="c06_model_absent">Hakuna modeli iliyosakinishwa. Kiwango cha 3 hakitumiki; kibodi hufanya kazi kama kawaida.</string>
@@ -265,7 +265,7 @@
     <string name="onboarding_language_action">Ongeza lugha</string>
     <string name="onboarding_language_action_suggested">Pakua %1$s</string>
     <string name="onboarding_model_title">Mini-AI ya hiari</string>
-    <string name="onboarding_model_body">Kwa hiari, AI ndogo (mini-LLM) inaweza kuboresha mapendekezo wakati modeli ya kawaida haina uhakika - kabisa kwenye kifaa. Modeli (~378 MB, Qwen3 GGUF) haijajumuishwa: unaipakua mara moja kupitia kivinjari kisha unaingiza. Baadaye kila kitu kinabaki bila mtandao. Unaweza kuruka hivi sasa na kukamilisha wakati wowote baadaye.</string>
+    <string name="onboarding_model_body">Kwa hiari, AI ndogo (mini-LLM) huweka maneno ya Kijerumani yanayopendekezwa katika umbo linalofaa sentensi - kabisa kwenye kifaa. Modeli (~378 MB, Qwen3 GGUF) haijajumuishwa: unaipakua mara moja kupitia kivinjari kisha unaingiza. Baadaye kila kitu kinabaki bila mtandao. Unaweza kuruka hivi sasa na kukamilisha wakati wowote baadaye.</string>
     <string name="onboarding_model_action">Sanidi modeli</string>
     <string name="onboarding_calibration_title">Unaandikaje?</string>
     <string name="onboarding_calibration_body">Mwishowe, mwambie AdaptKey jinsi unavyoandika kwa kawaida. Huweka mara moja maeneo ya mguso yanayofanana na hali halisi kwa vidole vyako, kisha huyaboresha kwa upole unapoandika. Ni ya hiari na inaweza kubadilishwa wakati wowote.</string>
@@ -473,8 +473,8 @@
     <string name="d642_tip_space_update_chip">✨ Kuna sasisho la kamusi linasubiri: bonyeza na ushikilite upau wa nafasi ili ufike moja kwa moja kwenye usimamizi wa lugha.</string>
     <string name="d647_tip_case_change_chip">✨ Gusa Shift mara mbili kugeuza ukubwa wa herufi za neno uliloandika - mara kwa mara; mapendekezo na vilivyofunzwa vinafuata.</string>
     <string name="d647_tip_reclaim_case_chip">✨ Unataka kurekebisha baadaye? Rudisha neno na gusa Shift mara mbili - ukubwa wa herufi hugeuka.</string>
-    <string name="d641_tip_tier3_nextword_chip">✨ Chips za amber zinatoka kwa modeli mdogo wa lugha - kugusa mara moja kunazifanya zako.</string>
-    <string name="d641_llm_nextword_suggestions_summary">Baada ya neno, modeli ndogo ya lugha inapendekeza viendelezi vinavyolingana na kisi (amber). Ikiwa imezimwa, ubashiri wa kawaida wa neno lijalo unabaki. Katika hali ya kuokoa betri, modeli husimama yenyewe.</string>
+    <string name="d641_tip_tier3_nextword_chip">✨ Herufi za rangi ya kaharabu: Mini-LLM imelinganisha neno hili na sentensi.</string>
+    <string name="d641_llm_nextword_suggestions_summary">Herufi zilizobadilishwa zina rangi ya kaharabu. Hutumia betri kidogo; husimama yenyewe katika hali ya kuokoa betri.</string>
     <string name="learned_words_export_button">Hamisha kama TSV ya msingi</string>
     <string name="learned_words_export_done">Kuhamishwa: %1$d vifungu.</string>
     <string name="learned_words_export_failed">Kuhamisha kumeshindikana.</string>
@@ -489,6 +489,12 @@
     <string name="c06_model_pref_runtime_failed">Imeshindikuanza</string>
     <string name="c06_model_runtime_failed">Modeli imesakinishwa, ila kuanzisha kwake kumeshindikana.</string>
     <string name="d694_llm_too_slow">Mini-LLM imesitishwa kwa sababu simu hii inajibu polepole mno. Itajaribu tena baada ya kibodi kuanza upya.</string>
+    <string name="d694_stats_title">Takwimu za siku 7 zilizopita</string>
+    <string name="d694_stats_none">Bado hakuna data. Andika maneno machache Mini-LLM ikiwa imewashwa.</string>
+    <string name="d694_stats_chips">Mapendekezo yaliyobadilishwa na Mini-LLM</string>
+    <string name="d694_stats_taps">Mapendekezo yaliyoguswa yaliyobadilishwa na Mini-LLM</string>
+    <string name="d694_stats_learned">Maumbo ya maneno yanayojulikana kutoka maandishi yako mwenyewe, bila Mini-LLM</string>
+    <string name="d694_stats_battery">Makadirio ya matumizi ya betri kwa siku (sehemu ya chaji kamili)</string>
     <string name="c06_model_import_wrong_file">Faili hiyo si modeli ya Qwen3 GGUF. Tafadhali chagua faili ya modeli uliyopakua (inaanza na sahii ya muundo wa GGUF).</string>
     <string name="c06_model_imported_freed">Modeli imeingizwa. Faili ya zamani ya modeli imeondolewa kiotomatiki (%1$s zimeachishwa).</string>
     <string name="c06_model_legacy_hint">Faili ya zamani ya modeli imesakinishwa, lakini injini mpya ya utekelezaji inahitaji Qwen3 GGUF. Ipakue (~378 MB) kisha iingize - faili ya zamani huondolewa kiotomatiki na nafasi yake huachishwa.</string>

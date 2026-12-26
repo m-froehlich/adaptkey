@@ -1517,6 +1517,27 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
         return result
     }
     
+    override fun learnedFollowers(previousPreviousWord: String?, previousWord: String, limit: Int): List<String> {
+        val result = ArrayList<String>()
+        val cursor = if (previousPreviousWord == null) {
+            db.rawQuery(
+                "SELECT wkey FROM $TABLE_LEARNED_BIGRAMS WHERE prevkey = ? ORDER BY count DESC LIMIT ?",
+                arrayOf(previousWord.lowercase(), limit.toString())
+            )
+        } else {
+            db.rawQuery(
+                "SELECT wkey FROM $TABLE_LEARNED_TRIGRAMS WHERE w1key = ? AND w2key = ? ORDER BY count DESC LIMIT ?",
+                arrayOf(previousPreviousWord.lowercase(), previousWord.lowercase(), limit.toString())
+            )
+        }
+        cursor.use {
+            while (it.moveToNext()) {
+                result.add(canonicalWordFor(it.getString(0)))
+            }
+        }
+        return result
+    }
+    
     private fun canonicalWordFor(wkey: String): String {
         val rows = cachedRows(wkey)
         return rows.learned?.word ?: rows.bundled?.word ?: wkey

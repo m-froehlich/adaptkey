@@ -310,6 +310,23 @@ class SqliteDictionaryStoreRoboTest {
     }
     
     @Test
+    fun learnedFollowersTellsOnlyWhatTheUserHasWrittenD694() {
+        val store = store("learned-followers.db")
+        store.putWord(WordEntry("Nachbar", 3L))
+        store.putBigram("der", "Hund", 50L)
+        store.learn("Nachbar", "der", "ist")
+        store.learn("Nachbar", "der", "mit")
+        store.learnContext("tag", "der", "ist")
+        
+        assertEquals(listOf("Nachbar", "tag"), store.learnedFollowers(null, "Der", 10))
+        assertEquals(listOf("Nachbar"), store.learnedFollowers(null, "der", 1))
+        assertEquals(setOf("Nachbar", "tag"), store.learnedFollowers("ist", "der", 10).toSet())
+        assertEquals(listOf("Nachbar"), store.learnedFollowers("mit", "der", 10))
+        assertEquals(emptyList<String>(), store.learnedFollowers("von", "der", 10))
+        store.close()
+    }
+    
+    @Test
     fun trigramWithTimestampReturnsNullWhenNeverObservedD429() {
         val store = store("trigram-with-timestamp-null.db")
         assertEquals(null, store.trigramWithTimestamp("ist", "der", "Nachbar"))

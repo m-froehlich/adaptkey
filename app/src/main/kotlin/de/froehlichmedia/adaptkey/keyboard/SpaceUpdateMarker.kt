@@ -4,7 +4,7 @@
 package de.froehlichmedia.adaptkey.keyboard
 
 /**
- * D-593/D-594: the space bar's language-pack update marker - the amber full fill plus the two-line
+ * D-593/D-594: the space bar's language-pack update marker - the blue full fill plus the two-line
  * centred label (the language endonym raised, a localized "update available" line beneath it). Pure
  * policy and geometry, kept out of [AdaptKeyboardView] so both are unit-testable without an Android
  * dependency, the same way [SpaceSwipeHints] is.
@@ -44,7 +44,7 @@ object SpaceUpdateMarker {
      * @param languageLabelShown true when the space key currently carries the language label (the service
      *        has pushed a non-empty [AdaptKeyboardView.spaceLabel])
      * @param updateAvailable true when the service pushed [AdaptKeyboardView.spaceUpdateAvailable]
-     * @return whether the amber update marker belongs on the space key right now
+     * @return whether the update marker belongs on the space key right now
      */
     fun visible(
         surface: InputSurface,

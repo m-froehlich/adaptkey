@@ -384,6 +384,17 @@ class InMemoryDictionaryStore(private val clock: () -> Long = { System.currentTi
             .take(limit)
     }
     
+    override fun learnedFollowers(previousPreviousWord: String?, previousWord: String, limit: Int): List<String> {
+        val before = if (previousPreviousWord == null) "" else previousPreviousWord.lowercase() + BIGRAM_SEPARATOR
+        val prefix = before + previousWord.lowercase() + BIGRAM_SEPARATOR
+        return (if (previousPreviousWord == null) learnedBigrams else learnedTrigrams).entries
+            .filter { it.value > 0L && it.key.startsWith(prefix) }
+            .sortedByDescending { it.value }
+            .take(limit)
+            .map { it.key.substring(prefix.length) }
+            .map { follower -> learned[follower]?.word ?: unigrams[follower]?.word ?: follower }
+    }
+    
     override fun frequencyOf(word: String): Long {
         return entryOf(word)?.frequency ?: 0L
     }

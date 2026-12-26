@@ -3,9 +3,13 @@
 
 package de.froehlichmedia.adaptkey.keyboard
 
+import android.graphics.drawable.GradientDrawable
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
+import de.froehlichmedia.adaptkey.R
+import de.froehlichmedia.adaptkey.theme.KeyboardSkin
+import de.froehlichmedia.adaptkey.theme.SkinResolver
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -40,6 +44,25 @@ class ExtraRowViewRoboTest {
     @Test
     fun fromTheRightSettingsTouchZonesLlmGlide() {
         assertEquals(listOf("⚙", "🎯", "LLM", ExtraRowView.GLIDE_ICON), buttons(411, false).reversed().take(4).map { it.text.toString() })
+    }
+    
+    @Test
+    fun theLlmButtonHasTheShapeOfTheOthersAndReadableAmber() {
+        val context = RuntimeEnvironment.getApplication()
+        for (choice in KeyboardSkin.entries) {
+            val skin = SkinResolver.resolve(choice, context)
+            val row = ExtraRowView(context)
+            val content = row.getChildAt(0) as ViewGroup
+            val button = (0 until content.childCount).map { content.getChildAt(it) as TextView }.first { it.text.toString() == "LLM" }
+            row.applySkin(skin)
+            for (active in listOf(true, false)) {
+                row.llmActive = active
+                val background = button.background as GradientDrawable
+                assertEquals("$choice $active", skin.buttonCornerRadiusDp, background.cornerRadius)
+                assertEquals("$choice $active", if (active) skin.extraRowButtonActive else skin.extraRowButton, background.color!!.defaultColor)
+                assertEquals("$choice $active", context.getColor(R.color.llm_button_text_on_light), button.currentTextColor)
+            }
+        }
     }
     
     @Test

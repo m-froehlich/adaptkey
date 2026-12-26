@@ -209,12 +209,12 @@
     <string name="c10_title">Ingen sætningsstart efter en linje med komma</string>
     <string name="c10_summary">Efter en linje, der ender med komma (fx en hilsen i en mail), begynder næste linje ikke med stort bogstav.</string>
     <string name="c06_model_pref_title">Mini-LLM (niveau 3)</string>
-    <string name="c06_model_pref_summary">Bruger sætningens sammenhæng, ikke kun statistik, til at fuldføre usikre forslag og afgøre tvetydige store/små bogstaver (C-06).</string>
+    <string name="c06_model_pref_summary">Sætter foreslåede ord i den form, der passer til sætningen. Indtil videre kun for tysk.</string>
     <string name="c06_model_pref_ready">Klar</string>
     <string name="c06_model_pref_setup_now">Opsæt nu</string>
     <string name="c06_model_title">Mini-LLM</string>
     <string name="c06_model_details_title">Mini-LLM i detaljer</string>
-    <string name="c06_model_details">Den almindelige ordbog (niveau 1) forudsiger ord rent statistisk: ud fra ordpar/ordtripler, den allerede har lært, plus rå frekvens. Den «forstår» ikke sætningen - en ordfølge, den aldrig har set i netop den kombination, forudsiges ikke brugbart, uanset hvor indlysende den er for et menneske.\n\nMini-LLM\'en læser i stedet hele den igangværende sætning og forudsiger ord ud fra den - selv for kombinationer, der aldrig er skrevet før. Den rådspørges kun, når niveau 1 selv er usikker; ved en sikker forudsigelse forbliver den inaktiv for at spare batteri.\n\nFor et ord, hvis betydning ændres med store/små bogstaver (fx tyske «Weg»/«weg», nogenlunde «vej»/«væk»), kan den almindelige ordbog ikke selv afgøre det - den tilbyder begge stavemåder. Mini-LLM\'en kan udlede den rigtige ud fra sætningens faktiske sammenhæng og handler kun, når den er meget sikker.\n\nNår et nyt ord læres, udleder en listegebaseret heuristik dets grundform, ordklasse og dets vigtigste bøjningsformer - den kender kun et håndfuld faste endelser og genkender hverken uregelmæssige former eller selve ordklassen.\n\nNår en bekræftelse accepterer et mini-LLM-forslag, som niveau 1 endnu ikke kendte, lærer niveau 1 det ord med det samme. Med tiden er der mindre og mindre brug for mini-LLM\'en, fordi en større del af dit eget ordforråd allerede er dækket.\n\nStavekontrol, genskabelse af omlyd, reparation af delte/sammensmeltede ord og genopretning efter et sprunget over Tilbage fungerer alle uændret uden mini-LLM\'en. Appen forbliver fuldstændig offline i begge tilfælde: modellen hentes og importeres én gang via browseren, og alt derefter kører udelukkende på enheden.</string>
+    <string name="c06_model_details">På tysk afhænger et ords form af sætningen: „mit dem Kind“, men „mit den Kindern“. Ordbogen kender alle formerne, men ikke hvilken der passer.\n\nMini-LLM læser teksten før markøren og vælger den passende af disse former, både til de næste ord og til fuldførelser. De bogstaver, den har ændret, er ravfarvede. Den opfinder ingen ord og ændrer hverken skrevet tekst eller autokorrektur.\n\nDine egne tekster kommer først: Det, du har skrevet ofte nok, er kendt uden Mini-LLM. Derfor bruges den mindre og mindre.\n\nIndtil videre virker den kun for tysk. Den bruger batteri og optager ca. 0,5 GB hukommelse, mens du skriver. Den er slukket i adgangskodefelter og i strømsparetilstand, og du kan altid slå den fra.\n\nModellen hentes én gang i browseren og importeres. Derefter kører alt på enheden uden internet.</string>
     <string name="c06_model_intro">Tier-3 mini-LLM (C-06) er valgfri. Modellen (~378 MB, Qwen3 GGUF) følger ikke med i appen. Hent den én gang og importér den derefter - bagefter fungerer appen stadig fuldt offline. Modellen bruger omkring 0,5 GB hukommelse, mens tastaturet kører.</string>
     <string name="c06_model_present">Model installeret.</string>
     <string name="c06_model_absent">Ingen model installeret. Niveau 3 er inaktivt; tastaturet fungerer som normalt.</string>
@@ -265,7 +265,7 @@
     <string name="onboarding_language_action">Tilføj et sprog</string>
     <string name="onboarding_language_action_suggested">Hent %1$s</string>
     <string name="onboarding_model_title">Valgfri AI</string>
-    <string name="onboarding_model_body">Valgfrit kan en lille AI (mini-LLM) forbedre forslagene, når den almindelige model er usikker - helt på enheden. Modellen (~378 MB, Qwen3 GGUF) følger ikke med: du henter den én gang via browseren og importerer den. Bagefter forbliver alt offline. Du kan springe dette over nu og indhente det når som helst senere.</string>
+    <string name="onboarding_model_body">Valgfrit kan en lille AI (mini-LLM) sætte foreslåede tyske ord i den form, der passer til sætningen - helt på enheden. Modellen (~378 MB, Qwen3 GGUF) følger ikke med: du henter den én gang via browseren og importerer den. Bagefter forbliver alt offline. Du kan springe dette over nu og indhente det når som helst senere.</string>
     <string name="onboarding_model_action">Opsæt model</string>
     <string name="onboarding_calibration_title">Hvordan skriver du?</string>
     <string name="onboarding_calibration_body">Fortæl til sidst AdaptKey, hvordan du plejer at skrive. Det opsætter straks realistiske berøringszoner til dine fingre og finjusterer dem derefter forsigtigt, mens du skriver. Valgfrit og kan ændres når som helst.</string>
@@ -473,8 +473,8 @@
     <string name="d642_tip_space_update_chip">✨ Der venter en ordbogsopdatering: hold mellemrumstasten nede for at åbne sprogstyringen direkte.</string>
     <string name="d647_tip_case_change_chip">✨ Dobbelttryk på Skift vender store/små bogstaver på det indtastede ord - igen og igen; forslag og indlæring følger med.</string>
     <string name="d647_tip_reclaim_case_chip">✨ Vil du ændre noget bagefter? Hent ordet tilbage og tryk to gange på Skift - store/små bogstaver vender.</string>
-    <string name="d641_tip_tier3_nextword_chip">✨ Ravfarvede chips kommer fra minisprogmodellen - ét tryk gør dem til dine egne.</string>
-    <string name="d641_llm_nextword_suggestions_summary">Efter et ord foreslår minisprogmodellen kasus-tilpassede fortsættelser (ravfarvet). Slået fra beholdes de almindelige næste-ord-forudsigelser. I batterisparetilstand holder modellen selv op.</string>
+    <string name="d641_tip_tier3_nextword_chip">✨ Ravfarvede bogstaver: Mini-LLM har tilpasset dette ord til sætningen.</string>
+    <string name="d641_llm_nextword_suggestions_summary">Ændrede bogstaver er ravfarvede. Bruger lidt batteri og holder selv pause i strømsparetilstand.</string>
     <string name="learned_words_export_button">Eksporter som stock-TSV</string>
     <string name="learned_words_export_done">Eksporteret: %1$d poster.</string>
     <string name="learned_words_export_failed">Eksporten mislykkedes.</string>
@@ -489,6 +489,12 @@
     <string name="c06_model_pref_runtime_failed">Start mislykkedes</string>
     <string name="c06_model_runtime_failed">Modellen er installeret, men den kunne ikke startes.</string>
     <string name="d694_llm_too_slow">Mini-LLM er sat på pause, fordi denne telefon svarer for langsomt. Den prøver igen, når tastaturet er genstartet.</string>
+    <string name="d694_stats_title">Statistik for de seneste 7 dage</string>
+    <string name="d694_stats_none">Ingen data endnu. Skriv et par ord med Mini-LLM slået til.</string>
+    <string name="d694_stats_chips">Forslag ændret af Mini-LLM</string>
+    <string name="d694_stats_taps">Valgte forslag ændret af Mini-LLM</string>
+    <string name="d694_stats_learned">Ordformer kendt fra dine egne tekster, uden Mini-LLM</string>
+    <string name="d694_stats_battery">Anslået batteriforbrug pr. dag (andel af en fuld opladning)</string>
     <string name="c06_model_import_wrong_file">Den fil er ikke en Qwen3 GGUF-model. Vælg venligst den hentede modelfil (den starter med GGUF-formatsignaturen).</string>
     <string name="c06_model_imported_freed">Model importeret. Den gamle modelfil blev fjernet automatisk (%1$s frigjort).</string>
     <string name="c06_model_legacy_hint">En ældre modelfil er installeret, men den nye kørselsmotor kræver Qwen3 GGUF. Hent den (~378 MB) og importér den - den gamle fil fjernes automatisk, og dens lager frigøres.</string>

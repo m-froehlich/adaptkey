@@ -209,12 +209,12 @@
     <string name="c10_title">Fără început de propoziție după o linie cu virgulă</string>
     <string name="c10_summary">După o linie care se termină cu virgulă (de ex. o formulă de adresare într-un e-mail), linia următoare nu începe cu majusculă.</string>
     <string name="c06_model_pref_title">Mini-LLM (nivelul 3)</string>
-    <string name="c06_model_pref_summary">Folosește contextul propoziției, nu doar statistica, pentru a completa sugestii nesigure și a rezolva majusculele ambigue (C-06).</string>
+    <string name="c06_model_pref_summary">Pune cuvintele sugerate în forma potrivită propoziției. Deocamdată doar pentru germană.</string>
     <string name="c06_model_pref_ready">Gata</string>
     <string name="c06_model_pref_setup_now">Configurează acum</string>
     <string name="c06_model_title">Mini-LLM</string>
     <string name="c06_model_details_title">Mini-LLM în detaliu</string>
-    <string name="c06_model_details">Dicționarul obișnuit (nivelul 1) prezice cuvinte pur statistic: din perechi/triplete de cuvinte pe care le-a învățat deja, plus frecvența brută. Nu «înțelege» propoziția - o succesiune de cuvinte pe care n-a văzut-o niciodată exact în această combinație nu este prezisă util, oricât de evidentă ar fi pentru un om.\n\nMini-LLM citește în schimb întreaga propoziție în curs și prezice cuvinte pe baza ei - chiar și pentru combinații care n-au mai fost scrise niciodată. Este consultat doar când nivelul 1 însuși este nesigur; la o predicție sigură rămâne inactiv, ca să economisească bateria.\n\nPentru un cuvânt al cărui sens se schimbă odată cu majuscula (de ex. germanul «Weg»/«weg», aproximativ «drum»/«departe»), dicționarul obișnuit nu poate decide singur - oferă ambele grafii. Mini-LLM poate deduce grafia corectă din contextul real al propoziției și acționează doar când este foarte sigur.\n\nCând se învață un cuvânt nou, o euristică bazată pe liste îi stabilește forma de bază, partea de vorbire și cele mai importante forme flexionare - cunoaște doar câteva terminații fixe și nu recunoaște nici forme neregulate, nici partea de vorbire în sine.\n\nCând o confirmare acceptă o sugestie mini-LLM pe care nivelul 1 nu o cunoștea încă, nivelul 1 învață imediat acel cuvânt. Cu timpul, mini-LLM este necesar tot mai rar, fiindcă o parte tot mai mare din vocabularul tău este deja acoperită.\n\nCorectarea ortografiei, restabilirea tremelor, repararea cuvintelor despărțite/îmbinate și recuperarea după un Backspace omis funcționează toate neschimbat și fără mini-LLM. Aplicația rămâne complet offline în ambele cazuri: modelul este descărcat și importat o singură dată prin browser, iar tot ce urmează rulează exclusiv pe dispozitiv.</string>
+    <string name="c06_model_details">În germană, forma unui cuvânt depinde de propoziție: „mit dem Kind”, dar „mit den Kindern”. Dicționarul cunoaște toate formele, dar nu știe care se potrivește.\n\nMini-LLM citește textul dinaintea cursorului și alege forma potrivită, pentru cuvintele următoare și pentru completări. Literele pe care le-a schimbat sunt chihlimbarii. Nu inventează cuvinte și nu modifică textul scris sau corectarea automată.\n\nTextele tale au prioritate: ce ai scris destul de des este cunoscut și fără Mini-LLM. Așa că este nevoie de el tot mai rar.\n\nDeocamdată funcționează doar pentru germană. Consumă baterie și ocupă circa 0,5 GB de memorie în timp ce scrii. Rămâne oprit în câmpurile de parolă și în modul de economisire a bateriei și îl poți dezactiva oricând.\n\nModelul se descarcă o dată în browser și se importă. Apoi totul rulează pe dispozitiv, fără internet.</string>
     <string name="c06_model_intro">Mini-LLM-ul de nivel 3 (C-06) este opțional. Modelul (~378 MB, Qwen3 GGUF) nu este inclus în aplicație. Descarcă-l o dată, apoi importă-l - după aceea aplicația continuă să funcționeze complet offline. Modelul ocupă circa 0,5 GB de memorie cât timp tastatura rulează.</string>
     <string name="c06_model_present">Model instalat.</string>
     <string name="c06_model_absent">Niciun model instalat. Nivelul 3 este inactiv; tastatura funcționează ca de obicei.</string>
@@ -265,7 +265,7 @@
     <string name="onboarding_language_action">Adaugă o limbă</string>
     <string name="onboarding_language_action_suggested">Descarcă %1$s</string>
     <string name="onboarding_model_title">Mini-IA opțională</string>
-    <string name="onboarding_model_body">Opțional, o mică inteligență artificială (mini-LLM) poate îmbunătăți sugestiile când modelul normal nu este sigur - complet pe dispozitiv. Modelul (~378 MB, Qwen3 GGUF) nu este inclus: îl descarci o dată prin browser și îl imporți. După aceea totul rămâne offline. Poți sări peste asta acum și s-o recupera oricând mai târziu.</string>
+    <string name="onboarding_model_body">Opțional, o mică inteligență artificială (mini-LLM) pune cuvintele germane sugerate în forma potrivită propoziției - complet pe dispozitiv. Modelul (~378 MB, Qwen3 GGUF) nu este inclus: îl descarci o dată prin browser și îl imporți. După aceea totul rămâne offline. Poți sări peste asta acum și s-o recupera oricând mai târziu.</string>
     <string name="onboarding_model_action">Configurează modelul</string>
     <string name="onboarding_calibration_title">Cum scrii?</string>
     <string name="onboarding_calibration_body">În final, spune-i lui AdaptKey cum scrii de obicei. Configurează imediat zone de atingere realiste pentru degetele tale, apoi le rafinează blând pe măsură ce scrii. Opțional și modificabil oricând.</string>
@@ -473,8 +473,8 @@
     <string name="d642_tip_space_update_chip">✨ Te așteaptă o actualizare a dicționarului: ține apăsată bara de spațiu pentru a deschide direct administrarea limbilor.</string>
     <string name="d647_tip_case_change_chip">✨ O dublă atingere pe Shift inversează majuscula cuvântului tastat - iar și iar; sugestiile și cuvintele învățate urmează.</string>
     <string name="d647_tip_reclaim_case_chip">✨ Vrei să corectezi ceva ulterior? Recuperează cuvântul și atinge Shift de două ori - majuscula se inversează.</string>
-    <string name="d641_tip_tier3_nextword_chip">✨ Chipurile chihlimbarii vin de la mini-modelul de limbă - o atingere le face ale dumneavoastră.</string>
-    <string name="d641_llm_nextword_suggestions_summary">După un cuvânt, mini-modelul de limbă propune continuări potrivite cazului (chihlimbar). Dezactivat rămân predicțiile simple ale cuvântului următor. În modul de economisire a bateriei modelul se oprește singur.</string>
+    <string name="d641_tip_tier3_nextword_chip">✨ Litere chihlimbarii: Mini-LLM a adaptat acest cuvânt la propoziție.</string>
+    <string name="d641_llm_nextword_suggestions_summary">Literele schimbate sunt chihlimbarii. Consumă puțină baterie și se oprește singur în modul de economisire.</string>
     <string name="learned_words_export_button">Exportă ca TSV de bază</string>
     <string name="learned_words_export_done">Exportate: %1$d intrări.</string>
     <string name="learned_words_export_failed">Exportul a eșuat.</string>
@@ -489,6 +489,12 @@
     <string name="c06_model_pref_runtime_failed">Pornirea a eșuat</string>
     <string name="c06_model_runtime_failed">Modelul este instalat, dar pornirea a eșuat.</string>
     <string name="d694_llm_too_slow">Mini-LLM este în pauză deoarece acest telefon răspunde prea lent. Va încerca din nou după repornirea tastaturii.</string>
+    <string name="d694_stats_title">Statistica ultimelor 7 zile</string>
+    <string name="d694_stats_none">Încă nu există date. Scrie câteva cuvinte cu Mini-LLM activat.</string>
+    <string name="d694_stats_chips">Sugestii modificate de Mini-LLM</string>
+    <string name="d694_stats_taps">Sugestii atinse pe care le-a modificat Mini-LLM</string>
+    <string name="d694_stats_learned">Forme cunoscute din textele tale, fără Mini-LLM</string>
+    <string name="d694_stats_battery">Consum estimat de baterie pe zi (parte dintr-o încărcare completă)</string>
     <string name="c06_model_import_wrong_file">Fișierul acela nu este un model Qwen3 GGUF. Te rog alege fișierul modelului descărcat (începe cu semnătura formatului GGUF).</string>
     <string name="c06_model_imported_freed">Model importat. Vechiul fișier al modelului a fost eliminat automat (%1$s eliberați).</string>
     <string name="c06_model_legacy_hint">Un fișier vechi de model este instalat, dar noul motor de rulare cere Qwen3 GGUF. Descarcă-l (~378 MB) și importă-l - fișierul vechi se elimină automat, iar spațiul său se eliberează.</string>

@@ -209,12 +209,12 @@
     <string name="c10_title">Walang simula ng pangungusap pagkatapos ng linyang may kuwit</string>
     <string name="c10_summary">Pagkatapos ng linyang nagtatapos sa kuwit (hal. bati sa isang email), ang susunod na linya ay hindi nagsisimula sa malaking letra.</string>
     <string name="c06_model_pref_title">Mini-LLM (tier 3)</string>
-    <string name="c06_model_pref_summary">Gumagamit ng konteksto ng pangungusap, hindi lang estadistika, para kumpletuhin ang mga di-tiyak na mungkahi at lutasin ang malabong laki ng letra (C-06).</string>
+    <string name="c06_model_pref_summary">Inilalagay ang mga mungkahing salita sa anyong bagay sa pangungusap. Para sa German lang sa ngayon.</string>
     <string name="c06_model_pref_ready">Handa</string>
     <string name="c06_model_pref_setup_now">I-set up ngayon</string>
     <string name="c06_model_title">Mini-LLM</string>
     <string name="c06_model_details_title">Mini-LLM nang detalyado</string>
-    <string name="c06_model_details">Ang karaniwang diksyunaryo (tier 1) ay humuhula ng mga salita nang puro estadistika: mula sa mga pares/tatluhan ng salitang natutunan na nito, kasama ang hilaw na dalas. Hindi nito «naiintindihan» ang pangungusap - ang pagkakasunod-sunod ng salitang hindi pa nito nakikita sa eksaktong kombinasyong iyon ay hindi mahuhulaan nang kapaki-pakinabang, gaano man ito kalinaw sa isang tao.\n\nAng mini-LLM naman ay binabasa ang buong kasalukuyang pangungusap at humuhula ng mga salita mula rito - kahit para sa mga kombinasyong hindi pa nata-type kailanman. Kinokonsulta lang ito kapag ang tier 1 mismo ay hindi sigurado; para sa tiyak na hula ay nananatili itong hindi aktibo, para makatipid ng baterya.\n\nPara sa salitang nagbabago ang kahulugan depende sa laki ng letra (hal. ang German na «Weg»/«weg», halos «daan»/«malayo»), hindi makapagpasya nang mag-isa ang karaniwang diksyunaryo - inaalok nito ang parehong baybay. Makukuha ng mini-LLM ang tama mula sa aktwal na konteksto ng pangungusap, at kumikilos lang kapag lubos itong sigurado.\n\nKapag natutunan ang bagong salita, ang listahan-batay na heuristic ang humahalaw ng base form nito, part of speech, at mga pinakamahahalagang inflected form nito - ilang nakatakdang ending lamang ang alam nito at hindi nito kinikilala ani ang mga irregular na form ay ang mismong part of speech.\n\nKapag tinanggap ng isang kumpirmasyon ang mungkahi ng mini-LLM na hindi pa alam ng tier 1, agad na natututunan ng tier 1 ang salitang iyon. Sa paglipas ng panahon, mas bihira na lang kailanganin ang mini-LLM, dahil mas malaking bahagi ng sarili mong bokabularyo ang sakop na.\n\nAng pagwawasto ng baybay, pagbabalik ng umlaut, pag-aayos ng hinati/pinagsamang salita, at pagbawi mula sa nalampasang Backspace ay pawang gumagana nang walang pagbabago kahit walang mini-LLM. Nananatiling ganap na offline ang app sa parehong kaso: ang model ay dina-download at ini-import nang isang beses sa pamamagitan ng browser, at lahat ng susunod ay tumatakbo lamang sa device.</string>
+    <string name="c06_model_details">Sa German, nakadepende sa pangungusap ang anyo ng salita: “mit dem Kind”, pero “mit den Kindern”. Alam ng diksyunaryo ang lahat ng anyo, pero hindi kung alin ang bagay.\n\nBinabasa ng mini-LLM ang teksto bago ang cursor at pinipili ang bagay sa mga anyong ito, para sa mga susunod na salita at sa pagkumpleto ng salita. Kulay-amber ang mga titik na binago nito. Hindi ito nag-iimbento ng salita at hindi nito ginagalaw ang naisulat na teksto o ang autocorrect.\n\nNauuna ang sarili mong mga teksto: alam na kahit walang mini-LLM ang mga madalas mo nang isulat. Kaya paunti nang paunti ang pangangailangan dito.\n\nSa ngayon, para sa German lang ito. Kumokonsumo ito ng baterya at gumagamit ng mga 0.5 GB na memory habang nagta-type ka. Naka-off ito sa mga field ng password at sa battery saver, at maaari mo itong i-off anumang oras.\n\nIsang beses dina-download ang model sa browser at ini-import. Pagkatapos, tumatakbo ang lahat sa device, nang walang internet.</string>
     <string name="c06_model_intro">Ang tier-3 mini-LLM (C-06) ay opsyonal. Ang model (~378 MB, Qwen3 GGUF) ay hindi kasama sa app. I-download ito nang isang beses at pagkatapos ay i-import - pagkatapos, gumagana pa rin ang app nang buong offline. Aabot sa ~0.5 GB ng memory ang model habang gumagana ang keyboard.</string>
     <string name="c06_model_present">Naka-install ang model.</string>
     <string name="c06_model_absent">Walang naka-install na model. Hindi aktibo ang tier 3; gumagana ang keyboard gaya ng dati.</string>
@@ -265,7 +265,7 @@
     <string name="onboarding_language_action">Magdagdag ng wika</string>
     <string name="onboarding_language_action_suggested">I-download ang %1$s</string>
     <string name="onboarding_model_title">Opsyonal na mini-AI</string>
-    <string name="onboarding_model_body">Kung naisin, ang maliit na AI (mini-LLM) ay maaaring pagandahin ang mga suhestiyon kapag hindi sigurado ang karaniwang model - ganap sa device. Ang model (~378 MB, Qwen3 GGUF) ay hindi kasama: i-download mo ito nang isang beses sa browser at i-import. Pagkatapos, lahat ay nananatiling offline. Maaari mong laktawan ito ngayon at tapusin anumang oras sa susunod.</string>
+    <string name="onboarding_model_body">Kung nais mo, inilalagay ng maliit na AI (mini-LLM) ang mga mungkahing salitang German sa anyong bagay sa pangungusap - ganap sa device. Ang model (~378 MB, Qwen3 GGUF) ay hindi kasama: i-download mo ito nang isang beses sa browser at i-import. Pagkatapos, lahat ay nananatiling offline. Maaari mong laktawan ito ngayon at tapusin anumang oras sa susunod.</string>
     <string name="onboarding_model_action">I-set up ang model</string>
     <string name="onboarding_calibration_title">Paano ka nagta-type?</string>
     <string name="onboarding_calibration_body">Panghuli, sabihin sa AdaptKey kung paano ka karaniwang nagta-type. Agad nitong ise-set up ang makatotohanang touch zone para sa mga daliri mo, saka marahang pinapino habang nagta-type ka. Opsyonal at mababago anumang oras.</string>
@@ -473,8 +473,8 @@
     <string name="d642_tip_space_update_chip">✨ May naghihintay na update ng diksyunaryo: pindutin nang matagal ang space bar para direktang buksan ang pamamahala ng mga wika.</string>
     <string name="d647_tip_case_change_chip">✨ I-double-tap ang Shift para baligtarin ang laki ng letra ng na-type na salita - paulit-ulit; ang mga suhestiyon at natutunan ay sumusunod.</string>
     <string name="d647_tip_reclaim_case_chip">✨ Gusto mo bang itama pagkatapos? Ibalik ang salita at i-double-tap ang Shift - babaliktarin ang laki ng letra.</string>
-    <string name="d641_tip_tier3_nextword_chip">✨ Galing sa mini language model ang mga amber chip - isang pindot at sa iyo na ang mga ito.</string>
-    <string name="d641_llm_nextword_suggestions_summary">Pagkatapos ng isang salita, nagmumungkahi ang mini language model ng mga continuasyon na angkop sa kasus (amber). Kapag naka-off, mananatili ang simpleng next-word na prediksyon. Sa battery-saver mode, humihinto ang modelo mag-isa.</string>
+    <string name="d641_tip_tier3_nextword_chip">✨ Mga titik na kulay-amber: iniangkop ng mini-LLM ang salitang ito sa pangungusap.</string>
+    <string name="d641_llm_nextword_suggestions_summary">Kulay-amber ang mga binagong titik. Kumokonsumo ng kaunting baterya; kusang humihinto sa battery saver.</string>
     <string name="learned_words_export_button">I-export bilang stock TSV</string>
     <string name="learned_words_export_done">Na-export: %1$d na entry.</string>
     <string name="learned_words_export_failed">Nabigo ang pag-export.</string>
@@ -489,6 +489,12 @@
     <string name="c06_model_pref_runtime_failed">Nabigo ang pag-start</string>
     <string name="c06_model_runtime_failed">Naka-install ang model, ngunit nabigo itong i-start.</string>
     <string name="d694_llm_too_slow">Naka-pause ang mini-LLM dahil masyadong mabagal sumagot ang teleponong ito. Susubok itong muli kapag nag-restart ang keyboard.</string>
+    <string name="d694_stats_title">Estadistika ng huling 7 araw</string>
+    <string name="d694_stats_none">Wala pang datos. Mag-type ng ilang salita habang naka-on ang mini-LLM.</string>
+    <string name="d694_stats_chips">Mga mungkahing binago ng mini-LLM</string>
+    <string name="d694_stats_taps">Mga tinapik na mungkahing binago ng mini-LLM</string>
+    <string name="d694_stats_learned">Mga anyo ng salitang alam mula sa sarili mong mga teksto, nang walang mini-LLM</string>
+    <string name="d694_stats_battery">Tinatayang konsumo ng baterya bawat araw (bahagi ng buong karga)</string>
     <string name="c06_model_import_wrong_file">Ang file na iyan ay hindi Qwen3 GGUF model. Pakipiliin ang na-download na model file (nagsisimula ito sa GGUF format signature).</string>
     <string name="c06_model_imported_freed">Na-import ang model. Ang lumang model file ay awtomatikong tinanggal (%1$s ang naiwalang-baya).</string>
     <string name="c06_model_legacy_hint">May naka-install na lumang model file, ngunit kailangan ng bagong runtime ang Qwen3 GGUF. I-download ito (~378 MB) at i-import - awtomatikong aalis ang lumang file at magbabakante ang espasyo nito.</string>

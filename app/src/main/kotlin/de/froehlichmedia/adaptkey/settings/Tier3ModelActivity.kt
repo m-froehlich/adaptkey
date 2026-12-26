@@ -8,6 +8,7 @@ import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.os.BatteryManager
 import android.os.Bundle
 import android.provider.OpenableColumns
 import android.util.Log
@@ -21,10 +22,13 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import de.froehlichmedia.adaptkey.R
 import de.froehlichmedia.adaptkey.download.DownloadFileSupport
+import de.froehlichmedia.adaptkey.prediction.LlmStatistics
+import de.froehlichmedia.adaptkey.prediction.LlmStatistics.Count
 import de.froehlichmedia.adaptkey.prediction.Tier3ModelFiles
 import de.froehlichmedia.adaptkey.prediction.onnx.Tier3ModelInstaller
 import de.froehlichmedia.adaptkey.prediction.onnx.Tier3ModelStorage
 import de.froehlichmedia.adaptkey.prediction.onnx.Tier3RuntimeState
+import java.text.NumberFormat
 import java.util.Locale
 
 /**
@@ -53,6 +57,7 @@ import java.util.Locale
 class Tier3ModelActivity : SettingsScreenActivity() {
     
     private lateinit var statusView: TextView
+    private lateinit var statisticsView: TextView
     private lateinit var downloadButton: Button
     private lateinit var importButton: Button
     private lateinit var removeButton: Button
@@ -90,6 +95,7 @@ class Tier3ModelActivity : SettingsScreenActivity() {
         }
         
         statusView = findViewById(R.id.tier3_status)
+        statisticsView = findViewById(R.id.tier3_statistics)
         downloadButton = findViewById(R.id.tier3_download)
         importButton = findViewById(R.id.tier3_import)
         removeButton = findViewById(R.id.tier3_remove)
@@ -241,6 +247,45 @@ class Tier3ModelActivity : SettingsScreenActivity() {
         downloadButton.isEnabled = !value
         importButton.isEnabled = !value
         removeButton.isEnabled = !value
+    }
+    
+    /** The counters may have changed while the user was typing elsewhere. */
+    override fun onResume() {
+        super.onResume()
+        showStatistics()
+    }
+    
+    /** D-694: what the mini-LLM has contributed in the last days and what it has cost. */
+    private fun showStatistics() {
+        val summary = LlmStatistics.of(this).lastDays()
+        if (summary == null) {
+            statisticsView.setText(R.string.d694_stats_none)
+            return
+        }
+        val percent = NumberFormat.getPercentInstance().apply { maximumFractionDigits = 1 }
+        val integer = NumberFormat.getIntegerInstance()
+        fun share(label: Int, part: Long, whole: Long): String {
+            val share = if (whole == 0L) "" else " (${percent.format(part.toDouble() / whole)})"
+            return "${getString(label)}: ${integer.format(part)} / ${integer.format(whole)}$share"
+        }
+        val used = summary.milliampereHoursPerDay
+        val charge = batteryMilliampereHours()?.let { " (${percent.format(used / it)})" }.orEmpty()
+        val learned = summary[Count.LEARNED_ANSWERS]
+        statisticsView.text = listOf(
+            share(R.string.d694_stats_chips, summary[Count.LLM_CHIPS], summary[Count.CHIPS]),
+            share(R.string.d694_stats_taps, summary[Count.LLM_TAPS], summary[Count.TAPS]),
+            share(R.string.d694_stats_learned, learned, learned + summary[Count.LLM_ANSWERS]),
+            "${getString(R.string.d694_stats_battery)}: ${integer.format(used)} mAh$charge"
+        ).joinToString("\n")
+    }
+    
+    /** The charge of the full battery, estimated from the present one; null if the phone does not tell. */
+    private fun batteryMilliampereHours(): Double? {
+        val manager = getSystemService(BatteryManager::class.java) ?: return null
+        val percent = manager.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY)
+        val microampereHours = manager.getIntProperty(BatteryManager.BATTERY_PROPERTY_CHARGE_COUNTER)
+        // Some phones report nonsense here.
+        return if (percent in 1..100) (microampereHours / 10.0 / percent).takeIf { it in 1_000.0..20_000.0 } else null
     }
     
     private fun refresh() {

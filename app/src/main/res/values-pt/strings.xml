@@ -209,12 +209,12 @@
     <string name="c10_title">Sem início de frase após linha com vírgula</string>
     <string name="c10_summary">Depois de uma linha terminada em vírgula (p. ex. uma saudação de e-mail), a linha seguinte não começa em maiúscula.</string>
     <string name="c06_model_pref_title">Mini-LLM (nível 3)</string>
-    <string name="c06_model_pref_summary">Usa o contexto da frase, não só estatísticas, para completar sugestões incertas e resolver maiúsculas ambíguas (C-06).</string>
+    <string name="c06_model_pref_summary">Coloca as palavras sugeridas na forma adequada à frase. Por enquanto, só em alemão.</string>
     <string name="c06_model_pref_ready">Pronto</string>
     <string name="c06_model_pref_setup_now">Configurar agora</string>
     <string name="c06_model_title">Mini-LLM</string>
     <string name="c06_model_details_title">O mini-LLM em detalhe</string>
-    <string name="c06_model_details">O dicionário comum (nível 1) prevê palavras de forma puramente estatística: a partir de pares e trios de palavras que já aprendeu, mais a frequência bruta. Ele não «entende» a frase - uma sequência de palavras que nunca viu nessa combinação exata não é prevista de forma útil, por mais óbvia que seja para uma pessoa.\n\nJá o mini-LLM lê a frase inteira em andamento e prevê as palavras a partir dela - mesmo para combinações que nunca foram digitadas antes. Ele só é consultado quando o próprio nível 1 está incerto; diante de uma previsão segura, fica inativo, para poupar bateria.\n\nPara uma palavra cujo significado muda com a caixa (p. ex. o alemão «Weg»/«weg», mais ou menos «caminho»/«embora»), o dicionário comum não consegue decidir sozinho - oferece as duas grafias. O mini-LLM pode deduzir a correta a partir do contexto real da frase, e só age quando está muito seguro.\n\nQuando se aprende uma palavra nova, uma heurística baseada em listas calcula a sua forma base, a classe gramatical e as suas formas flexionadas mais importantes - conhece apenas umas quantas terminações fixas e não reconhece nem as formas irregulares nem a própria classe gramatical.\n\nQuando uma confirmação aceita uma sugestão do mini-LLM que o nível 1 ainda não conhecia, o nível 1 aprende essa palavra imediatamente. Com o tempo, o mini-LLM é necessário cada vez menos, porque mais do seu próprio vocabulário já está coberto.\n\nCorreção ortográfica, restauração de tremas, reparo de palavras divididas ou unidas e recuperação de um Backspace perdido funcionam todos sem alteração sem o mini-LLM. O aplicativo continua totalmente off-line nos dois casos: o modelo é baixado e importado uma vez pelo navegador, e tudo depois disso roda somente no dispositivo.</string>
+    <string name="c06_model_details">Em alemão, a forma de uma palavra depende da frase: “mit dem Kind”, mas “mit den Kindern”. O dicionário conhece todas as formas, mas não sabe qual é a adequada.\n\nO mini-LLM lê o texto antes do cursor e escolhe a forma adequada, para as palavras seguintes e para completar palavras. As letras que alterou ficam em âmbar. Não inventa palavras nem mexe no texto escrito ou na correção automática.\n\nOs seus próprios textos vêm primeiro: o que já escreveu com frequência suficiente é conhecido sem o mini-LLM. Por isso, ele é cada vez menos necessário.\n\nPor enquanto, só funciona em alemão. Gasta bateria e ocupa cerca de 0,5 GB de memória durante a digitação. Fica desligado em campos de senha e no modo de economia de bateria, e pode ser desligado a qualquer momento.\n\nO modelo é baixado uma vez no navegador e importado. Depois disso, tudo funciona no dispositivo, sem internet.</string>
     <string name="c06_model_intro">O mini-LLM de nível 3 (C-06) é opcional. O modelo (~378 MB, GGUF Qwen3) não vem incluído na app. Descarrega-o uma vez e depois importa-o - a app continua a funcionar totalmente offline. O modelo ocupa cerca de 0,5 GB de memória enquanto o teclado está a funcionar.</string>
     <string name="c06_model_present">Modelo instalado.</string>
     <string name="c06_model_absent">Nenhum modelo instalado. O nível 3 está inativo; o teclado funciona normalmente.</string>
@@ -265,7 +265,7 @@
     <string name="onboarding_language_action">Adicionar um idioma</string>
     <string name="onboarding_language_action_suggested">Baixar %1$s</string>
     <string name="onboarding_model_title">Mini-IA opcional</string>
-    <string name="onboarding_model_body">Opcionalmente, uma pequena IA (mini-LLM) pode melhorar as sugestões quando o modelo normal não tem certeza, totalmente no dispositivo. O modelo (~378 MB, GGUF Qwen3) não vem incluído: descarregas-te uma vez através do navegador e importas-te. Depois tudo continua offline. Podes saltar isto agora e completá-lo mais tarde quando quiseres.</string>
+    <string name="onboarding_model_body">Opcionalmente, uma pequena IA (mini-LLM) coloca as palavras alemãs sugeridas na forma adequada à frase, totalmente no dispositivo. O modelo (~378 MB, GGUF Qwen3) não vem incluído: descarregas-te uma vez através do navegador e importas-te. Depois tudo continua offline. Podes saltar isto agora e completá-lo mais tarde quando quiseres.</string>
     <string name="onboarding_model_action">Configurar o modelo</string>
     <string name="onboarding_calibration_title">Como você digita?</string>
     <string name="onboarding_calibration_body">Por fim, conte ao AdaptKey como você costuma digitar. Ele configura de imediato zonas de toque realistas para os seus dedos e depois as vai refinando com suavidade enquanto você digita. Opcional e alterável a qualquer momento.</string>
@@ -473,8 +473,8 @@
     <string name="d642_tip_space_update_chip">✨ Há uma atualização do dicionário à espera: mantenha premida a barra de espaço para ir direto à gestão de idiomas.</string>
     <string name="d647_tip_case_change_chip">✨ Um toque duplo no Shift inverte a caixa da palavra escrita - repetidamente; sugestões e aprendizados acompanham.</string>
     <string name="d647_tip_reclaim_case_chip">✨ Quer corrigir algo depois? Recupere a palavra e toque duas vezes no Shift - a caixa inverte.</string>
-    <string name="d641_tip_tier3_nextword_chip">✨ Os chips âmbar vêm do minimodelo de linguagem - um toque os torna seus.</string>
-    <string name="d641_llm_nextword_suggestions_summary">Depois de uma palavra, o minimodelo de linguagem propõe continuações adequadas ao caso (âmbar). Desligado ficam as previsões simples da palavra seguinte. Em modo de poupança de bateria o modelo pausa-se sozinho.</string>
+    <string name="d641_tip_tier3_nextword_chip">✨ Letras em âmbar: o mini-LLM adaptou esta palavra à frase.</string>
+    <string name="d641_llm_nextword_suggestions_summary">As letras alteradas ficam em âmbar. Gasta um pouco de bateria e pausa sozinho no modo de economia.</string>
     <string name="learned_words_export_button">Exportar como TSV base</string>
     <string name="learned_words_export_done">Exportadas: %1$d entradas.</string>
     <string name="learned_words_export_failed">Falha ao exportar.</string>
@@ -489,6 +489,12 @@
     <string name="c06_model_pref_runtime_failed">Falha ao iniciar</string>
     <string name="c06_model_runtime_failed">Modelo instalado, mas falhou ao iniciar.</string>
     <string name="d694_llm_too_slow">O mini-LLM está em pausa porque este telefone responde demasiado devagar. Tentará de novo após o reinício do teclado.</string>
+    <string name="d694_stats_title">Estatísticas dos últimos 7 dias</string>
+    <string name="d694_stats_none">Ainda não há dados. Digite algumas palavras com o mini-LLM ativado.</string>
+    <string name="d694_stats_chips">Sugestões alteradas pelo mini-LLM</string>
+    <string name="d694_stats_taps">Sugestões tocadas que o mini-LLM alterou</string>
+    <string name="d694_stats_learned">Formas conhecidas dos seus próprios textos, sem o mini-LLM</string>
+    <string name="d694_stats_battery">Consumo estimado de bateria por dia (parte de uma carga completa)</string>
     <string name="c06_model_import_wrong_file">Esse ficheiro não é um modelo GGUF Qwen3. Escolhe o ficheiro do modelo que descarregaste (começa com a assinatura do formato GGUF).</string>
     <string name="c06_model_imported_freed">Modelo importado. O ficheiro do modelo antigo foi removido automaticamente (%1$s libertados).</string>
     <string name="c06_model_legacy_hint">Está instalado um ficheiro de modelo antigo, mas o novo motor precisa do GGUF Qwen3. Descarrega-o (~378 MB) e importa-o - o ficheiro antigo é removido automaticamente e o seu espaço fica livre.</string>

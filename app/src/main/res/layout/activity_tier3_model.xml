@@ -22,6 +22,20 @@
             android:layout_marginTop="16dp"
             android:textStyle="bold" />
 
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/d694_stats_title"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tier3_statistics"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:lineSpacingExtra="4dp" />
+
         <Button
             android:id="@+id/tier3_download"
             android:layout_width="match_parent"

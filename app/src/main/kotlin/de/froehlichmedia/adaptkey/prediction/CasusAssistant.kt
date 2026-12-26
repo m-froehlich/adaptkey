@@ -20,13 +20,15 @@ import de.froehlichmedia.adaptkey.prediction.llama.FormScores
  * @param inBackground runs a task off the main thread, one after the other
  * @param onMain runs a task on the main thread after a delay in milliseconds; the returned function withdraws it
  * @param onAnswer called when the answer to the current text has become better
+ * @param onSource called for every question answered: true if the user's own texts were enough, false if the model was needed
  */
 class CasusAssistant(
     private val score: (String, List<String>, Int) -> FormScores,
     private val abort: () -> Unit,
     private val inBackground: (() -> Unit) -> Unit,
     private val onMain: (Long, () -> Unit) -> () -> Unit,
-    private val onAnswer: () -> Unit
+    private val onAnswer: () -> Unit,
+    private val onSource: (Boolean) -> Unit = {}
 ) {
     
     private class Question(val text: String, val isRepeated: Boolean) {
@@ -58,8 +60,9 @@ class CasusAssistant(
      * @param engine returns the engine of the language; called in the background
      * @param restMs so long nothing else may be asked before the question goes to the model
      * @param limitMs the time limit for the model
+     * @param useLearned whether the user's own texts may be used; false in incognito fields
      */
-    fun ask(text: String, engine: () -> CasusEngine?, restMs: Long, limitMs: Int) {
+    fun ask(text: String, engine: () -> CasusEngine?, restMs: Long, limitMs: Int, useLearned: Boolean = true) {
         val same = current?.takeIf { it.text == text }
         if (same != null && (!same.isLate || same.isRepeated)) {
             return
@@ -71,14 +74,19 @@ class CasusAssistant(
             question.running = true
             inBackground {
                 val casus = engine()
-                val answer = casus?.questionFor(text)
-                val scores = casus?.let { score(text, it.nounForms, limitMs) }
+                val answer = casus?.questionFor(text, useLearned)
+                val learned = answer?.let { casus.learnedAnswer(it) }
+                val scores = if (learned == null) casus?.let { score(text, it.nounForms, limitMs) } else null
                 onMain(0) {
                     question.running = false
                     question.isLate = scores is FormScores.Late
-                    if (current === question && answer != null && scores is FormScores.Scored) {
-                        question.answer = answer.withNouns(scores.values)
-                        onAnswer()
+                    val complete = learned ?: (scores as? FormScores.Scored)?.let { answer?.withNouns(it.values) }
+                    if (complete != null) {
+                        onSource(learned != null)
+                        if (current === question) {
+                            question.answer = complete
+                            onAnswer()
+                        }
                     }
                 }
             }
@@ -104,6 +112,9 @@ class CasusAssistant(
             val scores = engine()?.let { score(question.text, it.adjectiveForms, limitMs) }
             onMain(0) {
                 question.running = false
+                if (answer.isLearned && scores is FormScores.Scored) {
+                    onSource(false)
+                }
                 if (current === question && scores is FormScores.Scored) {
                     question.answer = answer.withAdjectives(scores.values)
                     onAnswer()

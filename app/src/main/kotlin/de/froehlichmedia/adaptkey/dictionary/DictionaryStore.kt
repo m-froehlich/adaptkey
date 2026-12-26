@@ -402,6 +402,17 @@ interface DictionaryStore {
     fun nextWordsTrigram(previousPreviousWord: String, previousWord: String, limit: Int): List<String> = emptyList()
     
     /**
+     * D-694 (LLM Integration): the words the user has put after a context so far. Only the user's own text counts, not the dictionary.
+     *
+     * @param previousPreviousWord the word two positions before (case-insensitive), or null if only the word before counts
+     * @param previousWord the word before (case-insensitive)
+     * @param limit the maximum number of words
+     *
+     * @return the words in canonical case, the most frequent one first
+     */
+    fun learnedFollowers(previousPreviousWord: String?, previousWord: String, limit: Int): List<String> = emptyList()
+    
+    /**
      * @param word the word to look up
      * @return the unigram frequency, or 0 when unknown
      */

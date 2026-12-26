@@ -209,12 +209,12 @@
     <string name="c10_title">Virgüllü satırdan sonra cümle başı yok</string>
     <string name="c10_summary">Virgülle biten bir satırdan sonra (ör. bir e-posta hitabı) sonraki satır büyük harfle başlamaz.</string>
     <string name="c06_model_pref_title">Mini-LLM (3. katman)</string>
-    <string name="c06_model_pref_summary">Belirsiz önerileri tamamlamak ve belirsiz büyük/küçük harf durumlarını çözmek için yalnızca istatistiği değil, cümle bağlamını kullanır (C-06).</string>
+    <string name="c06_model_pref_summary">Önerilen sözcükleri cümleye uyan biçime sokar. Şimdilik yalnızca Almanca.</string>
     <string name="c06_model_pref_ready">Hazır</string>
     <string name="c06_model_pref_setup_now">Şimdi kur</string>
     <string name="c06_model_title">Mini-LLM</string>
     <string name="c06_model_details_title">Mini-LLM ayrıntılı</string>
-    <string name="c06_model_details">Sıradan sözcük dağarcığı (1. katman) sözcükleri tamamen istatistiksel olarak tahmin eder: zaten öğrendiği sözcük çiftlerinden/üçlülerinden ve ham sıklıktan. Cümleyi «anlamaz» - bu tam kombinasyonda hiç görmediği bir sözcük dizisi, bir insan için ne kadar bariz olursa olsun, yararlı biçimde tahmin edilmez.\n\nMini-LLM ise akan cümlenin tamamını okur ve sözcükleri buna göre tahmin eder - daha önce hiç yazılmamış kombinasyonlar için bile. Yalnızca 1. katmanın kendisi emin olmadığında danışılır; güvenli bir tahminde pil tasarrufu için etkin olmaz.\n\nAnlamı büyük/küçük harfle değişen bir sözcük için (ör. Almanca «Weg»/«weg», yaklaşık «yol»/«uzakta»), sıradan sözlük tek başına karar veremez - iki yazımı da sunar. Mini-LLM doğru olanı gerçek cümle bağlamından çıkarabilir ve yalnızca çok emin olduğunda harekete geçer.\n\nYeni bir kelime öğrenildiğinde, listeye dayalı sezgisel yöntem onun kök biçimini, söz türünü ve en önemli çekim biçimlerini çıkarır - yalnızca bir avuç sabit eki bilir ve ne düzensiz biçimleri ne de söz türünün kendisini tanır.\n\nBir onay, 1. katmanın henüz bilmediği bir mini-LLM önerisini kabul ettiğinde, 1. katman o sözcüğü hemen öğrenir. Zamanla mini-LLM\'e daha az ihtiyaç duyulur, çünkü kendi sözcük dağarcığının daha büyük bir kısmı zaten kapsanmıştır.\n\nYazım düzeltme, ümlaut geri getirme, sözcük bölme/birleştirme onarımı ve atlanmış Geri Sil\'den kurtarma, mini-LLM olmadan da değişmeden çalışır. Uygulama her iki durumda da tamamen çevrimdışı kalır: model tarayıcı üzerinden bir kez indirilip içe aktarılır ve sonrasındaki her şey yalnızca cihazda çalışır.</string>
+    <string name="c06_model_details">Almancada bir sözcüğün biçimi cümleye bağlıdır: “mit dem Kind”, ama “mit den Kindern”. Sözlük bütün biçimleri bilir, ama hangisinin uyduğunu bilmez.\n\nMini-LLM imleçten önceki metni okur ve bu biçimlerden uygun olanı seçer; hem sonraki sözcükler hem de tamamlamalar için. Değiştirdiği harfler kehribar rengindedir. Sözcük uydurmaz, yazılmış metne ve otomatik düzeltmeye dokunmaz.\n\nKendi metinleriniz önce gelir: yeterince sık yazdıklarınız Mini-LLM olmadan da bilinir. Bu yüzden ona giderek daha az gerek duyulur.\n\nŞimdilik yalnızca Almanca için çalışır. Pil harcar ve siz yazarken yaklaşık 0,5 GB bellek kullanır. Parola alanlarında ve pil tasarrufu modunda kapalı kalır; dilediğiniz zaman kapatabilirsiniz.\n\nModel tarayıcıda bir kez indirilir ve içe aktarılır. Sonrasında her şey internetsiz, cihazda çalışır.</string>
     <string name="c06_model_intro">Tier-3 mini-LLM (C-06) isteğe bağlıdır. Model (~378 MB, Qwen3 GGUF) uygulamaya dahil değildir. Bir kez indirin ve sonra içe aktarın - bundan sonra uygulama tamamen çevrimdışı çalışmaya devam eder. Model, klavye çalışırken yaklaşık 0,5 GB bellek tutar.</string>
     <string name="c06_model_present">Model yüklü.</string>
     <string name="c06_model_absent">Yüklü model yok. 3. katman etkin değil; klavye her zamanki gibi çalışır.</string>
@@ -265,7 +265,7 @@
     <string name="onboarding_language_action">Dil ekle</string>
     <string name="onboarding_language_action_suggested">%1$s indir</string>
     <string name="onboarding_model_title">İsteğe bağlı mini yapay zeka</string>
-    <string name="onboarding_model_body">İsteğe bağlı olarak, küçük bir yapay zeka (mini-LLM), normal model emin olmadığında önerileri iyileştirebilir - tamamen cihazda. Model (~378 MB, Qwen3 GGUF) dahil değildir: bir kez tarayıcı üzerinden indirip içe aktarırsınız. Bundan sonra her şey çevrimdışı kalır. Bunu şimdi atlayabilir ve daha sonra istediğiniz zaman tamamlayabilirsiniz.</string>
+    <string name="onboarding_model_body">İsteğe bağlı olarak, küçük bir yapay zeka (mini-LLM) önerilen Almanca sözcükleri cümleye uyan biçime sokar - tamamen cihazda. Model (~378 MB, Qwen3 GGUF) dahil değildir: bir kez tarayıcı üzerinden indirip içe aktarırsınız. Bundan sonra her şey çevrimdışı kalır. Bunu şimdi atlayabilir ve daha sonra istediğiniz zaman tamamlayabilirsiniz.</string>
     <string name="onboarding_model_action">Modeli kur</string>
     <string name="onboarding_calibration_title">Nasıl yazıyorsun?</string>
     <string name="onboarding_calibration_body">Son olarak AdaptKey\'e genelde nasıl yazdığını söyle. Parmakların için hemen gerçekçi dokunma bölgeleri kurar, sonra sen yazdıkça onları yumuşakça inceltir. İsteğe bağlı ve istediğin zaman değiştirilebilir.</string>
@@ -473,8 +473,8 @@
     <string name="d642_tip_space_update_chip">✨ Bir sözlük güncellemesi bekliyor: dil yönetimine doğrudan gitmek için boşluk çubuğuna uzun basın.</string>
     <string name="d647_tip_case_change_chip">✨ Shift\'e çift dokunuş yazılan sözcüğün büyük/küçük harfini çevirir - tekrar tekrar; öneriler ve öğrenilenler izler.</string>
     <string name="d647_tip_reclaim_case_chip">✨ Sonradan bir şeyi düzeltmek mi istiyorsunuz? Sözcüğü geri alın ve Shift\'e iki kez dokunun - büyük/küçük harf çevrilir.</string>
-    <string name="d641_tip_tier3_nextword_chip">✨ Amber çipler mini dil modelinden geliyor - tek dokunuş onları kendinize ait kılıyor.</string>
-    <string name="d641_llm_nextword_suggestions_summary">Bir kelimeden sonra mini dil modeli duruma uygun devam önerir (amber). Kapalıyken sıradan sonraki kelime tahminleri kalır. Pil tasarrufu modunda model kendi kendine durur.</string>
+    <string name="d641_tip_tier3_nextword_chip">✨ Kehribar rengi harfler: Mini-LLM bu sözcüğü cümleye uydurdu.</string>
+    <string name="d641_llm_nextword_suggestions_summary">Değişen harfler kehribar rengindedir. Biraz pil harcar, pil tasarrufu modunda kendiliğinden durur.</string>
     <string name="learned_words_export_button">Stok TSV olarak dışa aktar</string>
     <string name="learned_words_export_done">Dışa aktarıldı: %1$d kayıt.</string>
     <string name="learned_words_export_failed">Dışa aktarma başarısız oldu.</string>
@@ -489,6 +489,12 @@
     <string name="c06_model_pref_runtime_failed">Başlatma başarısız</string>
     <string name="c06_model_runtime_failed">Model yüklendi, ancak başlatılamadı.</string>
     <string name="d694_llm_too_slow">Mini-LLM duraklatıldı, çünkü bu telefon çok yavaş yanıt veriyor. Klavye yeniden başladıktan sonra tekrar deneyecek.</string>
+    <string name="d694_stats_title">Son 7 günün istatistiği</string>
+    <string name="d694_stats_none">Henüz veri yok. Mini-LLM açıkken birkaç sözcük yazın.</string>
+    <string name="d694_stats_chips">Mini-LLM’nin değiştirdiği öneriler</string>
+    <string name="d694_stats_taps">Dokunulan önerilerden Mini-LLM’nin değiştirdikleri</string>
+    <string name="d694_stats_learned">Mini-LLM olmadan, kendi metinlerinizden bilinen sözcük biçimleri</string>
+    <string name="d694_stats_battery">Tahmini günlük pil kullanımı (tam şarjın payı)</string>
     <string name="c06_model_import_wrong_file">Bu dosya bir Qwen3 GGUF modeli değil. Lütfen indirdiğiniz model dosyasını seçin (GGUF biçim imzasıyla başlar).</string>
     <string name="c06_model_imported_freed">Model içe aktarıldı. Eski model dosyası otomatik olarak kaldırıldı (%1$s boşaltıldı).</string>
     <string name="c06_model_legacy_hint">Eski bir model dosyası kurulu, ancak yeni çalışma motoru Qwen3 GGUF istiyor. İndirin (~378 MB) ve içe aktarın - eski dosya otomatik olarak kaldırılır ve yeri boşaltılır.</string>

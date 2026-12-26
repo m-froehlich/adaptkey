@@ -201,6 +201,7 @@ class ExtraRowView @JvmOverloads constructor(
         set(value) {
             field = value
             llmToggleButton.background = credentialModeBackground(value)
+            llmToggleButton.setTextColor(llmTextColor(value))
         }
     
     /**
@@ -271,10 +272,11 @@ class ExtraRowView @JvmOverloads constructor(
     // the shortcut and the setting read as one function.
     private val glideToggleButton = buttonFor(GLIDE_ICON) { onGlideToggleClick?.onGlideToggleClick() }
     
-    // D-694: the mini-LLM's switch, labelled in letters because no glyph says it.
+    // D-694: the mini-LLM's switch, labelled in letters because no glyph says it, and in the amber of the words it changes.
     private val llmToggleButton = buttonFor(LLM_LABEL, R.string.c06_model_title) { onLlmToggleClick?.onLlmToggleClick() }.apply {
         setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f)
         setTypeface(typeface, Typeface.BOLD)
+        setTextColor(llmTextColor(false))
     }
     
     // D-669: the incognito toggle - second from the left, directly next to the credential-mode button
@@ -594,6 +596,12 @@ class ExtraRowView @JvmOverloads constructor(
         }
     }
     
+    /** The mini-LLM's amber, darker on a light button so that the small letters stay readable. */
+    private fun llmTextColor(active: Boolean): Int {
+        val isLight = Skin.luminance(if (active) skin.extraRowButtonActive else skin.extraRowButton) > 0.5f
+        return if (isLight) context.getColor(R.color.llm_button_text_on_light) else skin.barTier3Text
+    }
+    
     private fun buttonFor(glyph: String, onClick: () -> Unit): TextView {
         return TextView(context).apply {
             text = glyph
@@ -635,9 +643,10 @@ class ExtraRowView @JvmOverloads constructor(
         glideToggleButton.background = credentialModeBackground(glideTypingActive)
         llmToggleButton.background = credentialModeBackground(llmActive)
         incognitoToggleButton.background = credentialModeBackground(incognitoActive)
-        for (button in listOf(credentialModeButton, touchZoneToggleButton, urlModeToggleButton, glideToggleButton, llmToggleButton, incognitoToggleButton)) {
+        for (button in listOf(credentialModeButton, touchZoneToggleButton, urlModeToggleButton, glideToggleButton, incognitoToggleButton)) {
             button.setTextColor(newSkin.extraRowButtonText)
         }
+        llmToggleButton.setTextColor(llmTextColor(llmActive))
     }
     
     /**

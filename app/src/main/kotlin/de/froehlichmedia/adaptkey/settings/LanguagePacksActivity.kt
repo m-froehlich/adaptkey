@@ -232,7 +232,7 @@ class LanguagePacksActivity : SettingsScreenActivity() {
      * bronze-amber [R.color.pack_base_label] via a [ForegroundColorSpan]. Device call (2026-11-28,
      * §589): the original placement between the two columns read "Basis v3 · Q12", and the rating
      * groups better with the Q value it explains. Deliberately a coloured TEXT, never a full fill
-     * (the amber full fill stays the space-update-marker's own "update pending" signal, D-594).
+     * (the full fill, now blue, stays the space-update-marker's own "update pending" signal, D-594).
      * The caller decides from the catalog's coreMissing data whether the label belongs; this
      * helper only renders.
      */

@@ -162,6 +162,7 @@ import de.froehlichmedia.adaptkey.onboarding.OnboardingView
 import de.froehlichmedia.adaptkey.prediction.CasusAssistant
 import de.froehlichmedia.adaptkey.prediction.CasusContext
 import de.froehlichmedia.adaptkey.prediction.CasusEngine
+import de.froehlichmedia.adaptkey.prediction.LlmStatistics
 import de.froehlichmedia.adaptkey.prediction.Tier3OriginMarking
 import de.froehlichmedia.adaptkey.prediction.llama.FormScores
 import de.froehlichmedia.adaptkey.prediction.llama.LlamaNwpEngine
@@ -393,8 +394,19 @@ class AdaptKeyService : InputMethodService() {
             handler.postDelayed(runnable, delayMs);
             { handler.removeCallbacks(runnable) }
         },
-        onAnswer = ::onCasusAnswer
+        onAnswer = ::onCasusAnswer,
+        onSource = { learned ->
+            llmStatistics.add((if (learned) LlmStatistics.Count.LEARNED_ANSWERS else LlmStatistics.Count.LLM_ANSWERS) to 1L)
+            if (learned) {
+                diag("AdaptKeySuggest") { "casus: learned, without the llm" }
+            }
+        }
     )
+    
+    private val llmStatistics by lazy { LlmStatistics.of(this) }
+    
+    /** The words in the bar at the last count, so that each one counts once as long as it stays there. */
+    private var countedChips = emptySet<String>()
     
     /** One engine per dictionary; a dictionary without word forms has none. */
     private val casusEngines = ConcurrentHashMap<DictionaryStore, CasusEngine>()
@@ -1385,6 +1397,7 @@ class AdaptKeyService : InputMethodService() {
         val startedAt = SystemClock.elapsedRealtime()
         noteGenerationAttempt()
         val answer = llmSession.score(text, forms, limitMs)
+        llmStatistics.add(LlmStatistics.Count.MODEL_MS to SystemClock.elapsedRealtime() - startedAt)
         if (llmSession.isPaused) {
             Tier3RuntimeState.recordTooSlow(this, true)
         }
@@ -1401,6 +1414,19 @@ class AdaptKeyService : InputMethodService() {
         return settings.llmEnabled && llmModelStamp != 0L && !llmLoadFailed && !llmGenerationSuspended && !llmSession.isPaused &&
             !isPasswordField && LanguageRulesRegistry.rulesFor(activeLanguage).caseProbe() != null &&
             (getSystemService(Context.POWER_SERVICE) as? PowerManager)?.isPowerSaveMode != true
+    }
+    
+    /** Counts the words that are new in the bar, and those of them the mini-LLM changed. */
+    private fun countChips(items: List<SuggestionController.DisplayItem>) {
+        if (!settings.llmEnabled || llmModelStamp == 0L) {
+            return
+        }
+        val words = items.filter { it.kind in COUNTED_KINDS }
+        val added = words.filter { it.text !in countedChips }
+        countedChips = words.mapTo(HashSet()) { it.text }
+        if (added.isNotEmpty()) {
+            llmStatistics.add(LlmStatistics.Count.CHIPS to added.size.toLong(), LlmStatistics.Count.LLM_CHIPS to added.count { it.fromLlm }.toLong())
+        }
     }
     
     /** The engine of the active dictionary. The returned function reads the dictionary and belongs in the background. */
@@ -1455,7 +1481,7 @@ class AdaptKeyService : InputMethodService() {
         } ?: return null
         // The first letter means typing. A longer word was tapped into, and the finger may still be moving the caret.
         val restMs = if (input.length <= 1 || caretRests) 0L else CASUS_REST_MS
-        casus.ask(text, casusEngine(), restMs, CASUS_LIMIT_WHILE_TYPING_MS)
+        casus.ask(text, casusEngine(), restMs, CASUS_LIMIT_WHILE_TYPING_MS, useLearned = !incognitoEffective)
         return null
     }
     
@@ -4423,6 +4449,15 @@ class AdaptKeyService : InputMethodService() {
             }
         }
         extraRow?.llmActive = settings.llmEnabled && stamp != 0L
+        showWhetherLlmRuns()
+    }
+    
+    /**
+     * D-694: the line in the space bar. Unlike the button it follows what really happens: no line in password fields, in
+     * battery-saver mode, for a language without the mini-LLM, or after it has paused. Checked anew with every field and word.
+     */
+    private fun showWhetherLlmRuns() {
+        keyboardView?.llmRunning = canAskLlm()
     }
     
     /** D-694: gives the model's memory back when the system runs short; the next word loads it again. */
@@ -6303,6 +6338,7 @@ class AdaptKeyService : InputMethodService() {
         keyboardView?.languageSwipeAvailable = LanguageCycle.alternativeExists(InstalledLanguagesStore.load(this))
         val spaceUpdateAvailable = InstalledLanguagesStore.updateAvailable(this, activeLanguage)
         keyboardView?.spaceUpdateAvailable = spaceUpdateAvailable
+        showWhetherLlmRuns()
         maybeArmSpaceUpdateTip(
             SpaceUpdateMarker.visible(
                 surface,
@@ -6347,7 +6383,7 @@ class AdaptKeyService : InputMethodService() {
      *
      * Called from [onStartInputView] right after [updateSpaceLabel]: the marker has just been
      * recomputed (and after an install is already false), so the flash plays on the ordinary key and
-     * never fights the amber fill.
+     * never fights the marker's fill.
      */
     private fun maybeFlashSpaceInstalled() {
         if (!SpaceInstallFlashStore.isPending(this)) {
@@ -9693,7 +9729,7 @@ class AdaptKeyService : InputMethodService() {
     /**
      * D-642: the space-update-shortcut tip, armed at the space-bar update marker's first VISIBLE
      * switch-on - the trigger is the visible marker event (the frame the user actually sees the
-     * amber fill), never the catalog's mere knowledge of a pending update. [updateSpaceLabel] calls
+     * marker's fill), never the catalog's mere knowledge of a pending update. [updateSpaceLabel] calls
      * this right after its marker push, in the same refresh, gated behind [SpaceUpdateMarker.visible]
      * fed with the very values just pushed: exactly the condition the view's draw evaluates, so the
      * arming moment is the genuine visible transition. It hangs on the value recomputation, never on
@@ -10037,6 +10073,7 @@ class AdaptKeyService : InputMethodService() {
         }
         // D-457 (temporary diagnostic): see refreshSuggestions()'s own note.
         diag("AdaptKeySuggest") { "showSuggestions: items=${items.size} withAmbiguousCasing=${withAmbiguousCasing.size} withCompound=${withCompound.size} withLoading=${withLoading.size} withReclaim=${withReclaim.size} tookMs=${SystemClock.uptimeMillis() - showSuggestionsStartedAt} final=${withReclaim.map { it.text }}" }
+        countChips(withReclaim)
         setSuggestionBarItems(withReclaim)
         // D-50: the bar stays visible even when empty, so its slot never collapses and the keyboard below
         // it never jumps.
@@ -10237,6 +10274,7 @@ class AdaptKeyService : InputMethodService() {
      */
     private fun showNextWordPredictions(justPromoted: String? = null) {
         handler.removeCallbacks(resortRunnable)
+        showWhetherLlmRuns()
         val previous = previousWord
         // D-530: one shared lookback read feeds both just-typed-shape triggers - both patterns are
         // end-anchored, so a longer window is behaviour-identical for the speed-unit check and
@@ -10271,7 +10309,7 @@ class AdaptKeyService : InputMethodService() {
         val casusText = beforeCursor?.takeIf { previous != null && !atSentenceStart }?.let { CasusContext.of(it) }
         if (casusText != null && canAskLlm()) {
             keepLlmWarm()
-            casus.ask(casusText, casusEngine(), 0L, LlamaNwpEngine.SCORE_LIMIT_MS)
+            casus.ask(casusText, casusEngine(), 0L, LlamaNwpEngine.SCORE_LIMIT_MS, useLearned = !incognitoEffective)
         }
         showNextWords(NextWords(casusText, continuations, extraSuggestions, justPromoted))
     }
@@ -11198,6 +11236,9 @@ class AdaptKeyService : InputMethodService() {
             item.kind in STALE_BAR_WORD_KINDS
         ) {
             return
+        }
+        if (item.kind in COUNTED_KINDS && settings.llmEnabled && llmModelStamp != 0L) {
+            llmStatistics.add(LlmStatistics.Count.TAPS to 1L, LlmStatistics.Count.LLM_TAPS to if (item.fromLlm) 1L else 0L)
         }
         clearUndo()
         pendingMergeChar = null
@@ -12467,6 +12508,9 @@ class AdaptKeyService : InputMethodService() {
         
         // A plan older than this is redone/ignored: the learned-word boosts read the wall clock.
         private const val COMMIT_PLAN_MAX_AGE_MS = 60_000L
+        
+        /** D-694: the suggested words, which are what the mini-LLM may change. */
+        private val COUNTED_KINDS = setOf(SuggestionController.Kind.NORMAL, SuggestionController.Kind.AMBIGUOUS_CASE)
         
         // Chips that act on the composing text, ignored while the bar is behind it (see onSuggestionClicked).
         private val STALE_BAR_WORD_KINDS = setOf(

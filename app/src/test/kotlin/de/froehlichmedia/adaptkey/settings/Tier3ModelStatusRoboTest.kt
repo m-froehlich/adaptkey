@@ -5,6 +5,7 @@ package de.froehlichmedia.adaptkey.settings
 
 import android.widget.TextView
 import de.froehlichmedia.adaptkey.R
+import de.froehlichmedia.adaptkey.prediction.LlmStatistics
 import de.froehlichmedia.adaptkey.prediction.Tier3ModelFiles
 import de.froehlichmedia.adaptkey.prediction.onnx.Tier3ModelStorage
 import de.froehlichmedia.adaptkey.prediction.onnx.Tier3RuntimeState
@@ -79,6 +80,29 @@ class Tier3ModelStatusRoboTest {
         assertEquals(
             RuntimeEnvironment.getApplication().getString(R.string.c06_model_present),
             statusOf()
+        )
+    }
+    
+    @Test
+    fun statisticsAreShownFromTheFirstCountOn() {
+        val app = RuntimeEnvironment.getApplication()
+        val controller = Robolectric.buildActivity(Tier3ModelActivity::class.java).setup()
+        val view = controller.get().findViewById<TextView>(R.id.tier3_statistics)
+        assertEquals(app.getString(R.string.d694_stats_none), view.text.toString())
+        controller.pause()
+        LlmStatistics.of(app).add(
+            LlmStatistics.Count.CHIPS to 200L, LlmStatistics.Count.LLM_CHIPS to 25L,
+            LlmStatistics.Count.LEARNED_ANSWERS to 1L, LlmStatistics.Count.LLM_ANSWERS to 3L, LlmStatistics.Count.MODEL_MS to 36_000L
+        )
+        controller.resume()
+        assertEquals(
+            listOf(
+                app.getString(R.string.d694_stats_chips) + ": 25 / 200 (12.5%)",
+                app.getString(R.string.d694_stats_taps) + ": 0 / 0",
+                app.getString(R.string.d694_stats_learned) + ": 1 / 4 (25%)",
+                app.getString(R.string.d694_stats_battery) + ": 19 mAh"
+            ),
+            view.text.toString().lines()
         )
     }
     

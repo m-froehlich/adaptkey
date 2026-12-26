@@ -209,12 +209,12 @@
     <string name="c10_title">Vergulli qatordan keyin gap boshi bo‘lmasin</string>
     <string name="c10_summary">Vergul bilan tugagan qatordan keyin (masalan, e-pochtadagi salomlashuv) keyingi qator bosh harf bilan boshlanmaydi.</string>
     <string name="c06_model_pref_title">Mini-LLM (3-daraja)</string>
-    <string name="c06_model_pref_summary">Noaniq takliflarni to‘ldirish va noaniq registrni hal qilish uchun faqat statistikani emas, gap kontekstini ham ishlatadi (C-06).</string>
+    <string name="c06_model_pref_summary">Taklif qilingan soʻzlarni gapga mos shaklga keltiradi. Hozircha faqat nemis tili uchun.</string>
     <string name="c06_model_pref_ready">Tayyor</string>
     <string name="c06_model_pref_setup_now">Hozir sozlash</string>
     <string name="c06_model_title">Mini-LLM</string>
     <string name="c06_model_details_title">Mini-LLM batafsil</string>
-    <string name="c06_model_details">Standart lug‘at (1-daraja) so‘zlarni sof statistika bilan bashorat qiladi: allaqachon o‘rgangan so‘z juftlari/uchliklari va xom chastota asosida. U gapni «tushunmaydi» - aynan shu kombinatsiyada hech qachon ko‘rmagan so‘zlar ketma-ketligi, inson uchun ravshan bo‘lsa ham, foydali tarzda bashorat qilinmaydi.\n\nMini-LLM esa butun joriy gapni o‘qiydi va so‘zlarni undan kelib chiqib bashorat qiladi - avval hech qachon yozilmagan kombinatsiyalar uchun ham. Unga faqat 1-daraja o‘zi ishonchsiz bo‘lganda murojaat qilinadi; ishonchli bashoratlarda batareyani tejash uchun ishlamay turadi.\n\nMa’nosi registrga qarab o‘zgaradigan so‘z uchun (masalan, nemis tilida «Weg»/«weg», taxminan «yo‘l»/«uzoqda»), standart lug‘at o‘zi hal qila olmaydi - ikkala yozilishni taklif qiladi. Mini-LLM haqiqiy gap kontekstidan to‘g‘risini topa oladi va faqat juda ishonchli bo‘lganda harakat qiladi.\n\nYangi soz oorganilganda, royxatga asoslangan evristika uning asosiy shaklini, soz turkumini va eng muhim tuslanish shakllarini aniqlaydi - u faqat bir nechta qat\'iy qoshimchalarni biladi va na qoidabuzar shakllarni na soz turkumining ozini taniydi.\n\nTasdiq 1-daraja hali bilmagan mini-LLM taklifini qabul qilganda, 1-daraja o‘sha so‘zni darhol o‘rganadi. Vaqt o‘tishi bilan mini-LLM’ga ehtiyoj kamayib boradi, chunki o‘z lug‘atingizning tobora katta qismi allaqachon qamrab olingan.\n\nImlo tuzatish, umlautlarni tiklash, ajralgan/birlashgan so‘zlarni tuzatish va o‘tkazib yuborilgan Backspace’ni tiklash mini-LLM’siz ham o‘zgarishsiz ishlaydi. Ilova ikkala holatda ham butunlay oflayn qoladi: model brauzer orqali bir marta yuklab olinib import qilinadi, undan keyingi hamma narsa faqat qurilmada ishlaydi.</string>
+    <string name="c06_model_details">Nemis tilida soʻzning shakli gapga bogʻliq: “mit dem Kind”, lekin “mit den Kindern”. Lugʻat barcha shakllarni biladi, ammo qaysi biri mosligini bilmaydi.\n\nMini-LLM kursordan oldingi matnni oʻqiydi va keyingi soʻzlar hamda toʻldirishlar uchun shu shakllardan mosini tanlaydi. U oʻzgartirgan harflar qahrabo rangda. U soʻz oʻylab topmaydi, yozilgan matnga va avtotuzatishga tegmaydi.\n\nOʻz matnlaringiz birinchi oʻrinda: yetarlicha koʻp yozganlaringiz Mini-LLMsiz ham maʼlum. Shuning uchun u borgan sari kamroq kerak boʻladi.\n\nHozircha u faqat nemis tili uchun ishlaydi. Batareya sarflaydi va yozish paytida taxminan 0,5 GB xotira egallaydi. Parol maydonlarida va quvvat tejash rejimida oʻchiq turadi, uni istalgan vaqtda oʻzingiz ham oʻchirishingiz mumkin.\n\nModel brauzerda bir marta yuklab olinadi va import qilinadi. Shundan keyin hammasi qurilmada, internetsiz ishlaydi.</string>
     <string name="c06_model_intro">Tier-3 mini-LLM (C-06) ixtiyoriy. Model (~378 MB, Qwen3 GGUF) ilovaga kirmagan. Bir marta yuklab olib, keyin import qiling - shundan keyin ilova toliq oflayn ishlashda davom etadi. Model klaviatura ishlaganda taxminan 0.5 GB xotira egallaydi.</string>
     <string name="c06_model_present">Model o‘rnatilgan.</string>
     <string name="c06_model_absent">Model o‘rnatilmagan. 3-daraja nofaol; klaviatura odatdagidek ishlaydi.</string>
@@ -265,7 +265,7 @@
     <string name="onboarding_language_action">Til qo‘shish</string>
     <string name="onboarding_language_action_suggested">%1$s yuklab olish</string>
     <string name="onboarding_model_title">Ixtiyoriy mini-AI</string>
-    <string name="onboarding_model_body">Ixtiyoriy ravishda kichik AI (mini-LLM) oddiy model ishonchsiz bolganda takliflarni yaxshilashi mumkin - butunlay qurilmada. Model (~378 MB, Qwen3 GGUF) kirmagan: uni bir marta brauzer orqali yuklab olib, import qilasiz. Shundan keyin hammasi oflayn qoladi. Buni hozir otkazib yuborib, keyin istalgan vaqtda bajarishingiz mumkin.</string>
+    <string name="onboarding_model_body">Ixtiyoriy ravishda kichik AI (mini-LLM) taklif qilingan nemischa soʻzlarni gapga mos shaklga keltiradi - butunlay qurilmada. Model (~378 MB, Qwen3 GGUF) kirmagan: uni bir marta brauzer orqali yuklab olib, import qilasiz. Shundan keyin hammasi oflayn qoladi. Buni hozir otkazib yuborib, keyin istalgan vaqtda bajarishingiz mumkin.</string>
     <string name="onboarding_model_action">Modelni sozlash</string>
     <string name="onboarding_calibration_title">Qanday yozasiz?</string>
     <string name="onboarding_calibration_body">Nihoyat, AdaptKey’ga odatda qanday yozishingizni ayting. U barmoqlaringiz uchun real bosish zonalarini darhol sozlaydi, keyin yozganingiz sari muloyim aniqlashtiradi. Ixtiyoriy va istalgan vaqtda o‘zgartirish mumkin.</string>
@@ -473,8 +473,8 @@
     <string name="d642_tip_space_update_chip">✨ Lug‘at yangilanishi kutilmoqda: til boshqaruviga to‘g‘ridan-to‘g‘ri o‘tish uchun probel tugmasini bosib turing.</string>
     <string name="d647_tip_case_change_chip">✨ Shift\'ni ikki marta bosish yozilgan so‘z registrini almashtiradi - yana va yana; takliflar va o‘rganilganlar ergashadi.</string>
     <string name="d647_tip_reclaim_case_chip">✨ Keyinroq tuzatmoqchimisiz? So‘zni qaytaring va Shift\'ni ikki marta bosing - registr almashadi.</string>
-    <string name="d641_tip_tier3_nextword_chip">✨ Kehroba chiplar mini til modelidan keladi - bir bosish ularni o‘zinikiga aylantiradi.</string>
-    <string name="d641_llm_nextword_suggestions_summary">So‘zdan so‘ng mini til modeli kelisiga mos davomlarni taklif qiladi (kehroba). O‘chirilgan holatda oddiy keyingi so‘z bashoratlari qoladi. Batareya tejash rejimida model o‘zi to‘xtaydi.</string>
+    <string name="d641_tip_tier3_nextword_chip">✨ Qahrabo rangli harflar: Mini-LLM bu soʻzni gapga moslashtirdi.</string>
+    <string name="d641_llm_nextword_suggestions_summary">Oʻzgargan harflar qahrabo rangda. Biroz batareya sarflaydi, quvvat tejash rejimida oʻzi toʻxtaydi.</string>
     <string name="learned_words_export_button">Stock TSV sifatida eksport qilish</string>
     <string name="learned_words_export_done">Eksport qilindi: %1$d yozuv.</string>
     <string name="learned_words_export_failed">Eksport amalga oshmadi.</string>
@@ -489,6 +489,12 @@
     <string name="c06_model_pref_runtime_failed">Ishga tushirish amalga oshmadi</string>
     <string name="c06_model_runtime_failed">Model o‘rnatilgan, lekin ishga tushirish amalga oshmadi.</string>
     <string name="d694_llm_too_slow">Mini-LLM toʻxtatib turildi, chunki bu telefon juda sekin javob bermoqda. Klaviatura qayta ishga tushgach, yana urinib koʻradi.</string>
+    <string name="d694_stats_title">Soʻnggi 7 kun statistikasi</string>
+    <string name="d694_stats_none">Hozircha maʼlumot yoʻq. Mini-LLM yoqilgan holda bir necha soʻz yozing.</string>
+    <string name="d694_stats_chips">Mini-LLM oʻzgartirgan takliflar</string>
+    <string name="d694_stats_taps">Tanlangan takliflardan Mini-LLM oʻzgartirganlari</string>
+    <string name="d694_stats_learned">Mini-LLMsiz, oʻz matnlaringizdan maʼlum soʻz shakllari</string>
+    <string name="d694_stats_battery">Kuniga taxminiy batareya sarfi (toʻliq quvvat ulushi)</string>
     <string name="c06_model_import_wrong_file">Bu fayl Qwen3 GGUF modeli emas. Iltimos, yuklab olingan model faylini tanlang (u GGUF format imzosi bilan boshlanadi).</string>
     <string name="c06_model_imported_freed">Model import qilindi. Eski model fayli avtomatik olib tashlandi (%1$s bolshatildi).</string>
     <string name="c06_model_legacy_hint">Eski model fayli ornatilgan, ammo yangi bajarish yadrosi Qwen3 GGUF talab qiladi. Uni (~378 MB) yuklab olib, import qiling - eski fayl avtomatik olib tashlanadi va joyi bolshatiladi.</string>

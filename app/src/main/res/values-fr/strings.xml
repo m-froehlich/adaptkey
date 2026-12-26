@@ -209,12 +209,12 @@
     <string name="c10_title">Pas de début de phrase après une ligne à virgule</string>
     <string name="c10_summary">Après une ligne se terminant par une virgule (p. ex. une formule d\'appel dans un e-mail), la ligne suivante ne prend pas de majuscule.</string>
     <string name="c06_model_pref_title">Mini-LLM (niveau 3)</string>
-    <string name="c06_model_pref_summary">Utilise le contexte de la phrase, pas seulement des statistiques, pour compléter des suggestions incertaines et lever les ambiguïtés de casse (C-06).</string>
+    <string name="c06_model_pref_summary">Met les mots suggérés à la forme qui convient à la phrase. Pour l’instant, en allemand seulement.</string>
     <string name="c06_model_pref_ready">Prêt</string>
     <string name="c06_model_pref_setup_now">Configurer maintenant</string>
     <string name="c06_model_title">Mini-LLM</string>
     <string name="c06_model_details_title">Le mini-LLM en détail</string>
-    <string name="c06_model_details">Le dictionnaire ordinaire (niveau 1) prédit les mots de façon purement statistique : à partir des paires et triplets de mots qu\'il a déjà appris, plus la fréquence brute. Il ne « comprend » pas la phrase - une suite de mots qu\'il n\'a jamais vue dans cette combinaison exacte n\'est pas prédite de manière utile, aussi évidente soit-elle pour une personne.\n\nLe mini-LLM lit au contraire toute la phrase en cours et prédit les mots à partir d\'elle - même pour des combinaisons jamais tapées auparavant. Il n\'est consulté que lorsque le niveau 1 lui-même est incertain ; pour une prédiction sûre, il reste inactif afin d\'économiser la batterie.\n\nPour un mot dont le sens change avec la casse (p. ex. l\'allemand « Weg »/« weg », à peu près « chemin »/« loin »), le dictionnaire ordinaire ne peut pas trancher seul - il propose les deux graphies. Le mini-LLM peut déduire la bonne du contexte réel de la phrase, et n\'agit que lorsqu\'il en est très sûr.\n\nLorsqu\'un nouveau mot est appris, une heuristique basée sur des listes détermine sa forme de base, sa classe grammaticale et ses formes fléchies les plus importantes - elle ne connaît que quelques terminaisons fixes et ne reconnaît ni les formes irrégulières ni la classe grammaticale elle-même.\n\nQuand une validation confirme une suggestion du mini-LLM que le niveau 1 ne connaissait pas encore, le niveau 1 apprend ce mot immédiatement. Avec le temps, le mini-LLM devient moins souvent nécessaire, car une part croissante de votre propre vocabulaire est déjà couverte.\n\nLa correction orthographique, le rétablissement des trémas, la réparation des mots séparés ou fusionnés et la récupération d\'un Retour arrière manqué fonctionnent tous sans changement sans le mini-LLM. L\'application reste entièrement hors ligne dans les deux cas : le modèle est téléchargé et importé une fois via le navigateur, et tout le reste s\'exécute uniquement sur l\'appareil.</string>
+    <string name="c06_model_details">En allemand, la forme d’un mot dépend de la phrase : « mit dem Kind », mais « mit den Kindern ». Le dictionnaire connaît toutes les formes, mais pas celle qui convient.\n\nLe mini-LLM lit le texte avant le curseur et choisit la forme qui convient, pour les mots suivants comme pour la complétion. Les lettres qu’il a changées sont ambrées. Il n’invente aucun mot et ne touche ni au texte écrit ni à la correction automatique.\n\nVos propres textes passent avant : ce que vous avez écrit assez souvent est connu sans le mini-LLM. Il sert donc de moins en moins.\n\nPour l’instant, il ne fonctionne qu’en allemand. Il consomme de la batterie et occupe environ 0,5 Go de mémoire pendant la saisie. Il reste désactivé dans les champs de mot de passe et en mode économie d’énergie, et vous pouvez le désactiver à tout moment.\n\nLe modèle est téléchargé une fois dans le navigateur, puis importé. Ensuite, tout fonctionne sur l’appareil, sans internet.</string>
     <string name="c06_model_intro">Le mini-LLM de niveau 3 (C-06) est facultatif. Le modèle (~378 MB, GGUF Qwen3) n\'est pas intégré à l\'application. Télécharge-le une fois puis importe-le : ensuite, l\'application continue de fonctionner entièrement hors ligne. Le modèle occupe environ 0,5 Go de mémoire pendant que le clavier fonctionne.</string>
     <string name="c06_model_present">Modèle installé.</string>
     <string name="c06_model_absent">Aucun modèle installé. Le niveau 3 est inactif ; le clavier fonctionne comme d\'habitude.</string>
@@ -265,7 +265,7 @@
     <string name="onboarding_language_action">Ajouter une langue</string>
     <string name="onboarding_language_action_suggested">Télécharger %1$s</string>
     <string name="onboarding_model_title">Mini-IA facultative</string>
-    <string name="onboarding_model_body">En option, une petite IA (mini-LLM) peut améliorer les suggestions lorsque le modèle normal n\'est pas sûr - entièrement sur l\'appareil. Le modèle (~378 MB, GGUF Qwen3) n\'est pas inclus : tu le télécharges une fois via le navigateur et tu l\'importes. Ensuite, tout reste hors ligne. Tu peux ignorer cette étape maintenant et la rattraper plus tard, quand tu veux.</string>
+    <string name="onboarding_model_body">En option, une petite IA (mini-LLM) met les mots allemands suggérés à la forme qui convient à la phrase, entièrement sur l’appareil. Le modèle (~378 MB, GGUF Qwen3) n\'est pas inclus : tu le télécharges une fois via le navigateur et tu l\'importes. Ensuite, tout reste hors ligne. Tu peux ignorer cette étape maintenant et la rattraper plus tard, quand tu veux.</string>
     <string name="onboarding_model_action">Configurer le modèle</string>
     <string name="onboarding_calibration_title">Comment tapez-vous ?</string>
     <string name="onboarding_calibration_body">Pour finir, dites à AdaptKey comment vous tapez habituellement. Il configure tout de suite des zones de frappe réalistes pour vos doigts, puis les affine en douceur pendant que vous tapez. Facultatif et modifiable à tout moment.</string>
@@ -473,8 +473,8 @@
     <string name="d642_tip_space_update_chip">✨ Une mise à jour de dictionnaire attend : un appui long sur la barre d\'espace ouvre directement la gestion des langues.</string>
     <string name="d647_tip_case_change_chip">✨ Un double appui sur Maj inverse la casse du mot tapé - encore et encore ; suggestions et apprentissages suivent.</string>
     <string name="d647_tip_reclaim_case_chip">✨ Un mot déjà écrit à corriger ? Récupérez-le puis appuyez deux fois sur Maj - la casse bascule.</string>
-    <string name="d641_tip_tier3_nextword_chip">✨ Les puces ambre viennent du mini modèle de langue - un geste suffit à les rendre vôtres.</string>
-    <string name="d641_llm_nextword_suggestions_summary">Après un mot, le mini modèle de langue propose des continuations adaptées au cas (ambre). Désactivé, les simples prédictions du mot suivant restent. En mode économie d’énergie, le modèle se met en pause de lui-même.</string>
+    <string name="d641_tip_tier3_nextword_chip">✨ Lettres ambrées : le mini-LLM a adapté ce mot à la phrase.</string>
+    <string name="d641_llm_nextword_suggestions_summary">Les lettres changées sont ambrées. Consomme un peu de batterie et se met en pause en mode économie d’énergie.</string>
     <string name="learned_words_export_button">Exporter en TSV de base</string>
     <string name="learned_words_export_done">Exporté : %1$d entrées.</string>
     <string name="learned_words_export_failed">Échec de l’export.</string>
@@ -489,6 +489,12 @@
     <string name="c06_model_pref_runtime_failed">Échec du démarrage</string>
     <string name="c06_model_runtime_failed">Modèle installé, mais son démarrage a échoué.</string>
     <string name="d694_llm_too_slow">Le mini-LLM est en pause, car ce téléphone répond trop lentement. Il réessaiera après le redémarrage du clavier.</string>
+    <string name="d694_stats_title">Statistiques des 7 derniers jours</string>
+    <string name="d694_stats_none">Pas encore de données. Tapez quelques mots avec le mini-LLM activé.</string>
+    <string name="d694_stats_chips">Suggestions modifiées par le mini-LLM</string>
+    <string name="d694_stats_taps">Suggestions choisies que le mini-LLM a modifiées</string>
+    <string name="d694_stats_learned">Formes connues grâce à vos propres textes, sans le mini-LLM</string>
+    <string name="d694_stats_battery">Consommation de batterie estimée par jour (part d’une charge complète)</string>
     <string name="c06_model_import_wrong_file">Ce fichier n\'est pas un modèle GGUF Qwen3. Choisis le fichier de modèle que tu as téléchargé (il commence par la signature du format GGUF).</string>
     <string name="c06_model_imported_freed">Modèle importé. L\'ancien fichier de modèle a été supprimé automatiquement (%1$s libérés).</string>
     <string name="c06_model_legacy_hint">Un ancien fichier de modèle est installé, mais le nouveau moteur d\'exécution exige le GGUF Qwen3. Télécharge-le (~378 MB) et importe-le : l\'ancien fichier est supprimé automatiquement et son espace est libéré.</string>

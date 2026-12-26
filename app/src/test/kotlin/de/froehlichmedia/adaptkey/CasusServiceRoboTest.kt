@@ -19,12 +19,15 @@ import de.froehlichmedia.adaptkey.keyboard.AdaptKeyboardView
 import de.froehlichmedia.adaptkey.keyboard.Key
 import de.froehlichmedia.adaptkey.keyboard.KeyCode
 import de.froehlichmedia.adaptkey.language.Language
+import de.froehlichmedia.adaptkey.onboarding.FeatureTips
+import de.froehlichmedia.adaptkey.prediction.LlmStatistics
 import de.froehlichmedia.adaptkey.prediction.llama.LlamaNwpEngine
 import de.froehlichmedia.adaptkey.prediction.llama.LlmSession
 import de.froehlichmedia.adaptkey.suggestion.SuggestionController
 import de.froehlichmedia.adaptkey.touch.AmbiguityResult
 import de.froehlichmedia.adaptkey.touch.TapAmbiguity
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -204,12 +207,73 @@ class CasusServiceRoboTest {
     }
     
     @Test
+    fun `a case known from the user's own texts needs no question and no amber`() {
+        type("wir gehen mit ")
+        // The dictionary follows the language of the text, so it is only settled now.
+        val store = field("dictionaryStore") as de.froehlichmedia.adaptkey.dictionary.DictionaryStore
+        listOf("Freunden", "Hunden", "Tieren", "Autos").forEach { store.learnContext(it, "den", "mit") }
+        val asked = native.asked.size
+        type("den ")
+        assertEquals(asked, native.asked.size)
+        assertEquals(listOf("Kindern"), bar().map { it.word }.filter { it.startsWith("Kind") })
+        assertTrue(bar().all { it.llmDiffStart == -1 })
+        type("ki")
+        assertEquals(asked, native.asked.size)
+        assertEquals(listOf("Kindern"), bar().map { it.word }.filter { it.startsWith("Kind") })
+    }
+    
+    private fun counted(count: LlmStatistics.Count): Long = LlmStatistics.of(service).lastDays()?.get(count) ?: 0L
+    
+    @Test
+    fun `the statistics count answers, new chips and taps`() {
+        // The first change brings up the tip about the amber letters, which covers the bar.
+        type("wir gehen mit den ")
+        (field("featureTips") as FeatureTips).onTap()
+        type("wir gehen mit ")
+        val chips = counted(LlmStatistics.Count.CHIPS)
+        val changed = counted(LlmStatistics.Count.LLM_CHIPS)
+        val answers = counted(LlmStatistics.Count.LLM_ANSWERS)
+        type("den ")
+        assertEquals(answers + 1, counted(LlmStatistics.Count.LLM_ANSWERS))
+        assertEquals(changed + 2, counted(LlmStatistics.Count.LLM_CHIPS))
+        assertTrue(counted(LlmStatistics.Count.CHIPS) >= chips + 3)
+        val shown = counted(LlmStatistics.Count.CHIPS)
+        call("showSuggestions")
+        assertEquals("a chip that stays counts once", shown, counted(LlmStatistics.Count.CHIPS))
+        call("onSuggestionClicked", bar().first { it.fromLlm })
+        assertEquals(1L, counted(LlmStatistics.Count.TAPS))
+        assertEquals(1L, counted(LlmStatistics.Count.LLM_TAPS))
+    }
+    
+    @Test
+    fun `the line in the space bar shows whether the model really runs`() {
+        val view = field("keyboardView") as AdaptKeyboardView
+        type("wir ")
+        assertTrue(view.llmRunning)
+        inject(AdaptKeyService::class.java, "isPasswordField", true)
+        call("updateSpaceLabel")
+        assertFalse(view.llmRunning)
+        inject(AdaptKeyService::class.java, "isPasswordField", false)
+        inject(AdaptKeyService::class.java, "activeLanguage", Language.ENGLISH)
+        call("updateSpaceLabel")
+        assertFalse(view.llmRunning)
+        inject(AdaptKeyService::class.java, "activeLanguage", Language.GERMAN)
+        call("updateSpaceLabel")
+        assertTrue(view.llmRunning)
+        val settings = field("settings") as de.froehlichmedia.adaptkey.settings.AdaptSettings
+        inject(AdaptKeyService::class.java, "settings", settings.copy(llmEnabled = false))
+        call("updateSpaceLabel")
+        assertFalse(view.llmRunning)
+    }
+    
+    @Test
     fun `without the switch nothing is asked and nothing changes`() {
         val settings = field("settings") as de.froehlichmedia.adaptkey.settings.AdaptSettings
         inject(AdaptKeyService::class.java, "settings", settings.copy(llmEnabled = false))
         type("wir gehen mit den ")
         assertEquals(emptyList<String>(), native.asked)
         assertEquals(listOf("Kind", "Hund", "und"), bar().map { it.word })
+        assertEquals(0L, counted(LlmStatistics.Count.CHIPS))
     }
     
     @Test

@@ -392,7 +392,7 @@ class AdaptKeyboardView @JvmOverloads constructor(
     
     /**
      * D-594: whether the marker's two lines fit the space key's height ([SpaceUpdateMarker.fits]) -
-     * false means the marker draws as amber fill + endonym at the ordinary centred baseline only,
+     * false means the marker draws as blue fill + endonym at the ordinary centred baseline only,
      * never as a clipped second line.
      */
     private fun spaceMarkerTwoLinesFit(keyHeightPx: Float): Boolean {
@@ -516,7 +516,7 @@ class AdaptKeyboardView @JvmOverloads constructor(
      * D-593/D-594: whether the active input language's installed pack has a strictly newer catalog
      * version that the user has not already D-334-checked - the exact `LanguagePacksActivity.buildRow()`
      * predicate, pushed by the service from its own `updateSpaceLabel()` language-affordance choke point
-     * so every label refresh recomputes it. While true, the letters surface's space bar draws the amber
+     * so every label refresh recomputes it. While true, the letters surface's space bar draws the blue
      * update marker ([SpaceUpdateMarker]) and its long-press navigates to the language packs screen
      * ([onSpaceUpdateNavigateListener]) instead of arming the D-401 cursor control - until the pack is
      * installed and the next push clears it.
@@ -525,6 +525,18 @@ class AdaptKeyboardView @JvmOverloads constructor(
         set(value) {
             field = value
             invalidate()
+        }
+    
+    /**
+     * D-694: whether the mini-LLM works in the current field. While true, a short amber line lies in the space key, below its
+     * label. The update marker needs that room for its second line and hides it.
+     */
+    var llmRunning: Boolean = false
+        set(value) {
+            if (field != value) {
+                field = value
+                invalidate()
+            }
         }
     
     /** D-15: Caps Lock - persistent uppercase (engaged by a double-tap of Shift) until Shift is pressed again. */
@@ -1006,7 +1018,7 @@ class AdaptKeyboardView @JvmOverloads constructor(
     }
     
     // D-596: the one-shot green confirmation flash after a language-pack install - green in its correct
-    // role as the brief "done", never the persistent state (that is D-594's amber marker). Replaces the
+    // role as the brief "done", never the persistent state (that is D-594's blue marker). Replaces the
     // ordinary space-key fill for spaceInstalledFlashDurationMs; much longer than the D-04 press flash
     // because it must be read as an acknowledgement, not merely seen.
     private var spaceInstalledFlashActive = false
@@ -1329,8 +1341,8 @@ class AdaptKeyboardView @JvmOverloads constructor(
         textSize = dp(14f)
     }
     
-    // D-594: the space-bar update marker - a full amber fill plus the second line's own dark ink (a
-    // dedicated colour, not key_text: the night palette's light key_text would vanish on the amber).
+    // D-594: the space-bar update marker - a full blue fill plus the second line's own dark ink (a
+    // dedicated colour, not key_text: the night palette's light key_text would vanish on the blue).
     // The second line is sized between the corner hints (11dp) and the label (20dp), same
     // considered-starting-point precedent as every other visual constant in this file.
     private val spaceUpdateBackgroundPaint = Paint(Paint.ANTI_ALIAS_FLAG)
@@ -1338,6 +1350,7 @@ class AdaptKeyboardView @JvmOverloads constructor(
         textAlign = Paint.Align.CENTER
         textSize = dp(SpaceUpdateMarker.SUB_TEXT_SIZE_DP)
     }
+    private val llmLinePaint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val spaceUpdateMarkerText: String = context.getString(R.string.d594_space_update_label)
     
     // D-596: the one-shot green "install confirmed" fill, replacing the space key's ordinary paint for
@@ -1478,6 +1491,8 @@ class AdaptKeyboardView @JvmOverloads constructor(
         spaceSwipeHintPaint.color = newSkin.keyHint
         spaceUpdateBackgroundPaint.color = newSkin.spaceUpdateBackground
         spaceUpdateTextPaint.color = newSkin.spaceUpdateText
+        llmLinePaint.color = newSkin.barTier3Text
+        llmLinePaint.alpha = LLM_LINE_ALPHA
         spaceInstalledFlashPaint.color = newSkin.spaceInstalledFlash
         cursorControlCursorPaint.color = newSkin.cursorAccent
         cursorControlSelectionPaint.color = newSkin.barLearnedText
@@ -1716,7 +1731,7 @@ class AdaptKeyboardView @JvmOverloads constructor(
                 KeyStyle.SWITCH -> switchKeyPaint
                 KeyStyle.ACCENT -> accentKeyPaint
             }
-            // D-594: the space bar's amber update-marker fill - below the press feedback (a pressed
+            // D-594: the space bar's blue update-marker fill - below the press feedback (a pressed
             // space must keep its ordinary flash) but above the ordinary paints.
             val spaceMarker = showsSpaceUpdateMarker(key)
             val paint = when {
@@ -1767,6 +1782,12 @@ class AdaptKeyboardView @JvmOverloads constructor(
             // inserted eagerly (see pendingSpaceIndicator's own KDoc).
             if (key.code == KeyCode.SPACE && pendingSpaceIndicator) {
                 canvas.drawCircle(rect.centerX(), rect.top + dp8Px, dp2_5Px, pendingSpaceIndicatorPaint)
+            }
+            if (key.code == KeyCode.SPACE && llmRunning && !spaceMarker) {
+                val halfWidth = dp(LLM_LINE_WIDTH_DP) / 2
+                val bottom = rect.bottom - dp(LLM_LINE_BOTTOM_DP)
+                val height = dp(LLM_LINE_HEIGHT_DP)
+                canvas.drawRoundRect(rect.centerX() - halfWidth, bottom - height, rect.centerX() + halfWidth, bottom, height / 2, height / 2, llmLinePaint)
             }
             
             val label = labelFor(key)
@@ -2803,7 +2824,7 @@ class AdaptKeyboardView @JvmOverloads constructor(
         // feature-toggle-gated case - see that function's own KDoc).
         val isCursorControlCandidate = key.code == KeyCode.SPACE && cursorControlEnabled
         // D-595: while the active language's pack has a pending update, the space long-press is the
-        // amber marker's own navigation shortcut instead - D-401 stays paused until the pack is
+        // update marker's own navigation shortcut instead - D-401 stays paused until the pack is
         // installed, regardless of the cursor-control setting (Nutzer-Call 2026-11-28). Requires a live
         // listener so the emoji-search capture mode (which nulls it) schedules no space long-press at
         // all, exactly as before; after the install clears spaceUpdateAvailable, cursor control returns.
@@ -4404,6 +4425,12 @@ class AdaptKeyboardView @JvmOverloads constructor(
     }
     
     companion object {
+        
+        /** D-694: the line that shows a running mini-LLM. */
+        private const val LLM_LINE_WIDTH_DP = 28f
+        private const val LLM_LINE_HEIGHT_DP = 2f
+        private const val LLM_LINE_BOTTOM_DP = 4f
+        private const val LLM_LINE_ALPHA = 190
         
         // D-681: the base row height in dp - the multiplier-free Normal size the height presets scale.
         private const val BASE_ROW_HEIGHT_DP = 54f

@@ -209,12 +209,12 @@
     <string name="c10_title">Tiada permulaan ayat selepas baris berkoma</string>
     <string name="c10_summary">Selepas baris yang berakhir dengan koma (cth. salam pembuka e-mel), baris seterusnya tidak bermula dengan huruf besar.</string>
     <string name="c06_model_pref_title">Mini-LLM (peringkat 3)</string>
-    <string name="c06_model_pref_summary">Menggunakan konteks ayat, bukan sekadar statistik, untuk melengkapkan cadangan yang tidak pasti dan menyelesaikan huruf besar/kecil yang kabur (C-06).</string>
+    <string name="c06_model_pref_summary">Meletakkan perkataan yang dicadangkan dalam bentuk yang sesuai dengan ayat. Setakat ini hanya bahasa Jerman.</string>
     <string name="c06_model_pref_ready">Sedia</string>
     <string name="c06_model_pref_setup_now">Sediakan sekarang</string>
     <string name="c06_model_title">Mini-LLM</string>
     <string name="c06_model_details_title">Mini-LLM secara terperinci</string>
-    <string name="c06_model_details">Kamus biasa (peringkat 1) meramalkan perkataan secara statistik semata-mata: daripada pasangan/tiga serangkai perkataan yang sudah dipelajarinya, ditambah kekerapan mentah. Ia tidak «memahami» ayat - urutan perkataan yang tidak pernah dilihatnya dalam gabungan tepat itu tidak diramalkan dengan berguna, betapa jelas pun bagi manusia.\n\nMini-LLM sebaliknya membaca seluruh ayat yang sedang berjalan dan meramalkan perkataan daripadanya - malah untuk gabungan yang tidak pernah ditaip sebelum ini. Ia hanya dirujuk apabila peringkat 1 sendiri tidak pasti; untuk ramalan yang yakin ia kekal tidak aktif, untuk menjimatkan bateri.\n\nUntuk perkataan yang maknanya berubah dengan huruf besar/kecil (cth. «Weg»/«weg» dalam bahasa Jerman, lebih kurang «jalan»/«pergi»), kamus biasa tidak dapat memutuskan sendiri - ia menawarkan kedua-dua ejaan. Mini-LLM boleh menerbitkan yang betul daripada konteks ayat sebenar, dan hanya bertindak apabila sangat yakin.\n\nApabila perkataan baharu dipelajari, heuristik berasaskan senarai menentukan bentuk asasnya, kelas perkataannya dan bentuk infleksinya yang paling penting - ia hanya mengenal pasti beberapa akhiran tetap dan tidak mengenali bentuk tak teratur mahupun kelas perkataan itu sendiri.\n\nApabila satu pengesahan menerima cadangan mini-LLM yang belum diketahui peringkat 1, peringkat 1 mempelajari perkataan itu serta-merta. Lama-kelamaan mini-LLM diperlukan semakin jarang, kerana semakin banyak perbendaharaan kata anda sendiri sudah diliputi.\n\nPembetulan ejaan, pemulihan umlaut, pembaikan pemisahan/penggabungan perkataan dan pemulihan Backspace yang tertinggal semuanya berfungsi tanpa perubahan walaupun tanpa mini-LLM. Aplikasi kekal sepenuhnya luar talian dalam kedua-dua kes: model dimuat turun dan diimport sekali melalui pelayar, dan segala yang selepas itu berjalan hanya pada peranti.</string>
+    <string name="c06_model_details">Dalam bahasa Jerman, bentuk perkataan bergantung pada ayat: “mit dem Kind”, tetapi “mit den Kindern”. Kamus mengenali semua bentuk, tetapi tidak tahu yang mana sesuai.\n\nMini-LLM membaca teks sebelum kursor dan memilih bentuk yang sesuai, untuk perkataan seterusnya dan untuk pelengkapan perkataan. Huruf yang diubahnya berwarna ambar. Mini-LLM tidak mereka-reka perkataan dan tidak menyentuh teks yang ditulis atau pembetulan automatik.\n\nTeks anda sendiri didahulukan: apa yang cukup kerap anda tulis sudah diketahui tanpa Mini-LLM. Jadi ia semakin kurang diperlukan.\n\nSetakat ini ia hanya untuk bahasa Jerman. Ia menggunakan bateri dan kira-kira 0.5 GB memori semasa anda menaip. Ia dimatikan dalam medan kata laluan dan mod penjimatan bateri, dan anda boleh mematikannya pada bila-bila masa.\n\nModel dimuat turun sekali dalam pelayar dan diimport. Selepas itu semuanya berjalan pada peranti, tanpa internet.</string>
     <string name="c06_model_intro">Mini-LLM tier-3 (C-06) adalah pilihan. Model (~378 MB, Qwen3 GGUF) tidak dibundulkan dalam aplikasi. Muat turunnya sekali kemudian import - selepas itu aplikasi terus berfungsi sepenuhnya luar talian. Model mengambil kira-kira 0.5 GB memori sementara papan kekunci berjalan.</string>
     <string name="c06_model_present">Model dipasang.</string>
     <string name="c06_model_absent">Tiada model dipasang. Peringkat 3 tidak aktif; papan kekunci berfungsi seperti biasa.</string>
@@ -265,7 +265,7 @@
     <string name="onboarding_language_action">Tambah bahasa</string>
     <string name="onboarding_language_action_suggested">Muat turun %1$s</string>
     <string name="onboarding_model_title">Mini-AI pilihan</string>
-    <string name="onboarding_model_body">Secara pilihan, AI kecil (mini-LLM) boleh menambah baik cadangan apabila model biasa tidak pasti - sepenuhnya pada peranti. Model (~378 MB, Qwen3 GGUF) tidak disertakan: anda memuat turunnya sekali melalui pelayar kemudian mengimportnya. Selepas itu semuanya kekal luar talian. Anda boleh melangkau ini sekarang dan menambahnya bila-bila masa kemudian.</string>
+    <string name="onboarding_model_body">Secara pilihan, AI kecil (mini-LLM) meletakkan perkataan Jerman yang dicadangkan dalam bentuk yang sesuai dengan ayat - sepenuhnya pada peranti. Model (~378 MB, Qwen3 GGUF) tidak disertakan: anda memuat turunnya sekali melalui pelayar kemudian mengimportnya. Selepas itu semuanya kekal luar talian. Anda boleh melangkau ini sekarang dan menambahnya bila-bila masa kemudian.</string>
     <string name="onboarding_model_action">Sediakan model</string>
     <string name="onboarding_calibration_title">Bagaimana anda menaip?</string>
     <string name="onboarding_calibration_body">Akhir sekali, beritahu AdaptKey bagaimana anda biasanya menaip. Ia terus menyediakan zon sentuh yang realistik untuk jari anda, kemudian memperhalusinya dengan lembut semasa anda menaip. Pilihan dan boleh diubah pada bila-bila masa.</string>
@@ -473,8 +473,8 @@
     <string name="d642_tip_space_update_chip">✨ Ada kemasan kamus menunggu: tekan dan tahan bar ruang untuk terus ke pengurusan bahasa.</string>
     <string name="d647_tip_case_change_chip">✨ Ketik dua kali Shift membalikkan huruf besar/kecil perkataan yang ditaip - berulang kali; cadangan dan yang dipelajari mengikutinya.</string>
     <string name="d647_tip_reclaim_case_chip">✨ Nak pembetulan selepasnya? Kembalikan perkataan dan ketik dua kali Shift - huruf besar/kecil berbalik.</string>
-    <string name="d641_tip_tier3_nextword_chip">✨ Cip ambar datang dari model bahasa mini - satu ketukan menjadikannya milik anda.</string>
-    <string name="d641_llm_nextword_suggestions_summary">Selepas satu perkataan, model bahasa mini mencadangkan sambungan yang sesuai kes (ambar). Dimatikan, ramalan perkataan seterusnya yang biasa kekal. Dalam mod penjimatan bateri, model berhenti sendiri.</string>
+    <string name="d641_tip_tier3_nextword_chip">✨ Huruf berwarna ambar: Mini-LLM telah menyesuaikan perkataan ini dengan ayat.</string>
+    <string name="d641_llm_nextword_suggestions_summary">Huruf yang diubah berwarna ambar. Menggunakan sedikit bateri; berhenti sendiri dalam mod penjimatan bateri.</string>
     <string name="learned_words_export_button">Eksport sebagai TSV stok</string>
     <string name="learned_words_export_done">Dieksport: %1$d entri.</string>
     <string name="learned_words_export_failed">Eksport gagal.</string>
@@ -489,6 +489,12 @@
     <string name="c06_model_pref_runtime_failed">Permulaan gagal</string>
     <string name="c06_model_runtime_failed">Model dipasang, tetapi gagal dimulakan.</string>
     <string name="d694_llm_too_slow">Mini-LLM dijeda kerana telefon ini bertindak balas terlalu perlahan. Ia akan mencuba lagi selepas papan kekunci dimulakan semula.</string>
+    <string name="d694_stats_title">Statistik 7 hari terakhir</string>
+    <string name="d694_stats_none">Belum ada data. Taip beberapa perkataan dengan Mini-LLM dihidupkan.</string>
+    <string name="d694_stats_chips">Cadangan yang diubah oleh Mini-LLM</string>
+    <string name="d694_stats_taps">Cadangan yang diketuk dan diubah oleh Mini-LLM</string>
+    <string name="d694_stats_learned">Bentuk perkataan yang diketahui daripada teks anda sendiri, tanpa Mini-LLM</string>
+    <string name="d694_stats_battery">Anggaran penggunaan bateri sehari (bahagian daripada cas penuh)</string>
     <string name="c06_model_import_wrong_file">Fail itu bukan model Qwen3 GGUF. Sila pilih fail model yang anda muat turun (ia bermula dengan tandatangan format GGUF).</string>
     <string name="c06_model_imported_freed">Model diimport. Fail model lama dibuang secara automatik (%1$s dibebaskan).</string>
     <string name="c06_model_legacy_hint">Fail model lama dipasang, tetapi enjin jalan baharu memerlukan Qwen3 GGUF. Muat turunnya (~378 MB) dan import - fail lama dibuang secara automatik dan ruangnya dibebaskan.</string>

@@ -233,12 +233,12 @@
 
     <!-- C-06 tier-3 model management (browser download + file import). -->
     <string name="c06_model_pref_title">Mini-LLM (Tier 3)</string>
-    <string name="c06_model_pref_summary">Vervollständigt unsichere Vorschläge per Satzverständnis und löst mehrdeutige Groß-/Kleinschreibung auf (C-06).</string>
+    <string name="c06_model_pref_summary">Bringt vorgeschlagene Wörter in die Form, die zum Satz passt. Bisher nur für Deutsch.</string>
     <string name="c06_model_pref_ready">Bereit</string>
     <string name="c06_model_pref_setup_now">Jetzt einrichten</string>
     <string name="c06_model_title">Mini-LLM</string>
     <string name="c06_model_details_title">Mini-LLM im Detail</string>
-    <string name="c06_model_details">Das normale Wörterbuch (Tier 1) sagt Wörter rein statistisch voraus: aus bereits gelernten Wortpaaren/-tripeln und Häufigkeit. Es „versteht\" den Satz nicht – eine noch nie in dieser Kombination getippte Wortfolge sagt es nicht sinnvoll voraus, egal wie eindeutig sie für einen Menschen wäre.\n\nDas Mini-LLM liest stattdessen den ganzen bisherigen Satz und schlägt darauf basierend Wörter vor – auch für Kombinationen, die noch nie getippt wurden. Es wird gezielt nur befragt, wenn Tier 1 selbst unsicher ist; bei eindeutigen Vorhersagen bleibt es inaktiv, um Akku zu sparen.\n\nBei einem Wort, das je nach Bedeutung groß oder klein geschrieben wird (z. B. „Weg\" vs. „weg\"), kann das normale Wörterbuch nicht selbst entscheiden – es bietet beide Schreibweisen an. Das Mini-LLM kann aus dem tatsächlichen Satzzusammenhang die richtige Schreibweise ableiten, und wird dabei nur bei hoher Sicherheit tätig.\n\nWird ein neues Wort gelernt, ermittelt eine listenbasierte Heuristik dessen Grundform, Wortart und die wichtigsten Beugungsformen - sie kennt nur wenige feste Endungen und erkennt weder unregelmäßige Formen noch die Wortart selbst.\n\nBestätigt eine Eingabe einen Mini-LLM-Vorschlag, den Tier 1 noch nicht kannte, lernt Tier 1 dieses Wort direkt dazu. Dadurch wird das Mini-LLM mit der Zeit seltener gebraucht, je mehr der eigene Wortschatz bereits abgedeckt ist.\n\nRechtschreibkorrektur, Umlaut-Wiederherstellung, Wort-Trennung/-Zusammenführung und die Erkennung verpasster Backspace-Tasten funktionieren unverändert ohne das Mini-LLM. Die App bleibt in jedem Fall vollständig offline: Das Modell wird einmalig per Browser heruntergeladen und importiert, danach läuft alles ausschließlich auf dem Gerät.</string>
+    <string name="c06_model_details">Im Deutschen hängt die Form eines Wortes vom Satz ab: „mit dem Kind“, aber „mit den Kindern“. Das Wörterbuch kennt alle Formen, aber nicht, welche gerade passt.\n\nDas Mini-LLM liest den Text vor dem Cursor und wählt unter diesen Formen die passende aus, für die nächsten Wörter und für Vervollständigungen. Die Buchstaben, die es geändert hat, sind amber. Es erfindet keine Wörter und ändert weder geschriebenen Text noch die Autokorrektur.\n\nDeine eigenen Texte gehen vor: Was du oft genug geschrieben hast, weiß die Tastatur auch ohne das Mini-LLM. Es wird also immer seltener gebraucht.\n\nBisher funktioniert es nur für Deutsch. Es kostet Akku und belegt beim Tippen rund 0,5 GB Arbeitsspeicher. In Passwortfeldern und im Energiesparmodus bleibt es aus, und du kannst es jederzeit ausschalten.\n\nDas Modell wird einmal im Browser heruntergeladen und importiert. Danach läuft alles auf dem Gerät, ohne Internet.</string>
     <string name="c06_model_intro">Das Tier-3-Mini-LLM (C-06) ist optional. Das Modell (~378 MB, Qwen3-GGUF) ist nicht in der App enthalten. Lade es einmalig herunter und importiere es anschließend - danach arbeitet die App weiterhin vollständig offline. Das Modell belegt während des Tippens rund 0,5 GB Arbeitsspeicher.</string>
     <string name="c06_model_present">Modell installiert.</string>
     <string name="c06_model_absent">Kein Modell installiert. Tier 3 ist inaktiv, die Tastatur arbeitet wie gewohnt.</string>
@@ -296,7 +296,7 @@
     <string name="onboarding_language_action">Sprache hinzufügen</string>
     <string name="onboarding_language_action_suggested">%1$s herunterladen</string>
     <string name="onboarding_model_title">Optionale Mini-KI</string>
-    <string name="onboarding_model_body">Optional kann eine kleine KI (Mini-LLM) die Vorschläge verbessern, wenn das normale Modell unsicher ist - ausschließlich auf dem Gerät. Das Modell (~378 MB, Qwen3-GGUF) ist nicht enthalten: du lädst es einmalig über den Browser herunter und importierst es. Danach bleibt alles offline. Du kannst das jetzt überspringen und jederzeit später nachholen.</string>
+    <string name="onboarding_model_body">Optional bringt eine kleine KI (Mini-LLM) vorgeschlagene deutsche Wörter in die Form, die zum Satz passt - ausschließlich auf dem Gerät. Das Modell (~378 MB, Qwen3-GGUF) ist nicht enthalten: du lädst es einmalig über den Browser herunter und importierst es. Danach bleibt alles offline. Du kannst das jetzt überspringen und jederzeit später nachholen.</string>
     <string name="onboarding_model_action">Modell einrichten</string>
     <string name="onboarding_calibration_title">Wie tippst du?</string>
     <string name="onboarding_calibration_body">Zum Schluss verrätst du AdaptKey, wie du normalerweise tippst. Damit werden sofort realistische Trefferzonen für deine Finger eingerichtet und behutsam weiter verfeinert, während du tippst. Optional und jederzeit später änderbar.</string>
@@ -535,8 +535,8 @@
     <string name="d642_tip_space_update_chip">✨ Ein Wörterbuch-Update wartet: Lange auf die Leertaste drücken öffnet direkt die Sprachverwaltung.</string>
     <string name="d647_tip_case_change_chip">✨ Doppeltipp auf Umschalt kippt das getippte Wort groß/klein - auch mehrfach; Vorschläge und Gelerntes folgen.</string>
     <string name="d647_tip_reclaim_case_chip">✨ Nachträglich etwas ändern? Hol das Wort zurück und tipp zweimal auf Umschalt - es kippt groß/klein.</string>
-    <string name="d641_tip_tier3_nextword_chip">✨ Amber-Chips schlägt das Mini-Sprachmodell vor - ein Tipp macht sie zu deinen eigenen.</string>
-    <string name="d641_llm_nextword_suggestions_summary">Nach einem Wort schlägt das Mini-Sprachmodell kasuspassende Fortsetzungen vor (amber). Aus bleiben die schlichten Nächste-Wort-Vorhersagen. Im Akkusparmodus pausiert das Modell von selbst.</string>
+    <string name="d641_tip_tier3_nextword_chip">✨ Amberfarbene Buchstaben: Das Mini-LLM hat dieses Wort an den Satz angepasst.</string>
+    <string name="d641_llm_nextword_suggestions_summary">Geänderte Buchstaben sind amber. Kostet etwas Akku, im Energiesparmodus pausiert es von selbst.</string>
     <string name="learned_words_export_button">Als Stock-TSV exportieren</string>
     <string name="learned_words_export_done">Exportiert: %1$d Einträge.</string>
     <string name="learned_words_export_failed">Export fehlgeschlagen.</string>
@@ -551,6 +551,12 @@
     <string name="c06_model_pref_runtime_failed">Start fehlgeschlagen</string>
     <string name="c06_model_runtime_failed">Modell installiert, aber der Start ist fehlgeschlagen.</string>
     <string name="d694_llm_too_slow">Das Mini-LLM pausiert, weil dieses Handy zu langsam antwortet. Nach einem Neustart der Tastatur versucht es sich erneut.</string>
+    <string name="d694_stats_title">Statistik der letzten 7 Tage</string>
+    <string name="d694_stats_none">Noch keine Daten. Tippe ein paar Wörter mit eingeschaltetem Mini-LLM.</string>
+    <string name="d694_stats_chips">Vom Mini-LLM geänderte Chips</string>
+    <string name="d694_stats_taps">Angetippte Chips, die das Mini-LLM geändert hat</string>
+    <string name="d694_stats_learned">Wortformen aus deinen eigenen Texten, ohne Mini-LLM</string>
+    <string name="d694_stats_battery">Geschätzter Akkuverbrauch pro Tag (Anteil einer vollen Ladung)</string>
     <string name="c06_model_import_wrong_file">Diese Datei ist kein Qwen3-GGUF-Modell. Bitte wähle die heruntergeladene Modelldatei aus (sie beginnt mit der GGUF-Formatsignatur).</string>
     <string name="c06_model_imported_freed">Modell importiert. Die alte Modelldatei wurde automatisch entfernt (%1$s freigegeben).</string>
     <string name="c06_model_legacy_hint">Eine alte Modelldatei ist installiert, doch die neue Laufzeit benötigt das Qwen3-GGUF. Lade es (~378 MB) herunter und importiere es - die alte Datei wird automatisch entfernt und der Speicher freigegeben.</string>

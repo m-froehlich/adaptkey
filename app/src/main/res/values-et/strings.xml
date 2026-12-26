@@ -209,12 +209,12 @@
     <string name="c10_title">Ei lausealgust pärast komaga rida</string>
     <string name="c10_summary">Pärast komaga lõppevat rida (nt kirja pöördumine) ei alga järgmine rida suurtähega.</string>
     <string name="c06_model_pref_title">Mini-LLM (tase 3)</string>
-    <string name="c06_model_pref_summary">Kasutab lause konteksti, mitte ainult statistikat, ebakindlate soovituste täiendamiseks ja mitmetähendusliku suur-/väiketähelisuse lahendamiseks (C-06).</string>
+    <string name="c06_model_pref_summary">Paneb soovitatud sõnad lausesse sobivasse vormi. Praegu ainult saksa keeles.</string>
     <string name="c06_model_pref_ready">Valmis</string>
     <string name="c06_model_pref_setup_now">Seadista kohe</string>
     <string name="c06_model_title">Mini-LLM</string>
     <string name="c06_model_details_title">Mini-LLM üksikasjalikult</string>
-    <string name="c06_model_details">Tavaline sõnastik (tase 1) ennustab sõnu puhtalt statistiliselt: juba õpitud sõnapaaridest/-kolmikutest ja toorsagedusest. See ei «mõista» lauset - sõnajada, mida see pole kunagi täpselt selles kombinatsioonis näinud, ei ennustata kasulikult, olgu see inimesele kui tahes ilmne.\n\nMini-LLM loeb selle asemel kogu käimasoleva lause ja ennustab sõnu selle põhjal - ka kombinatsioonide jaoks, mida pole kunagi varem kirjutatud. Seda kaasatakse ainult siis, kui tase 1 ise on ebakindel; kindla ennustuse korral jääb see passiivseks, et akut säästa.\n\nSõna puhul, mille tähendus muutub suur-/väiketähelisusega (nt saksa «Weg»/«weg», umbes «tee»/«ära»), ei saa tavaline sõnastik ise otsustada - see pakub mõlemat kirjapilti. Mini-LLM oskab õige tuletada tegelikust lausekontekstist ja tegutseb ainult siis, kui on väga kindel.\n\nKui uus sõna õpitakse, tuletab loendipõhine heuristika selle põhivormi, sõnaliigi ja tähtsamad käändevormid - see tunneb vaid mõningaid kindlaid lõppe ning ei tunnista ei ebareeglipäraseid vorme ega sõnaliiki ennast.\n\nKui kinnitus võtab vastu mini-LLM-i soovituse, mida tase 1 veel ei tundnud, õpib tase 1 selle sõna kohe ära. Aja jooksul on mini-LLM-i vaja üha harvemini, sest üha suurem osa sinu enda sõnavarast on juba kaetud.\n\nÕigekirjaparandus, täpitähtede taastamine, lahutatud/liidetud sõnade parandus ja vahelejäänud Tagasilüke taastamine töötavad kõik muutumatult ka ilma mini-LLM-ita. Rakendus jääb mõlemal juhul täiesti võrguühenduseta: mudel laaditakse alla ja imporditakse ühe korra brauseri kaudu ning kõik pärast seda töötab ainult seadmes.</string>
+    <string name="c06_model_details">Saksa keeles sõltub sõna vorm lausest: „mit dem Kind“, aga „mit den Kindern“. Sõnastik tunneb kõiki vorme, kuid ei tea, milline sobib.\n\nMini-LLM loeb kursorile eelnevat teksti ja valib nende vormide seast sobiva, nii järgmiste sõnade kui ka lõpetamiste jaoks. Tähed, mida ta muutis, on merevaigukollased. Ta ei mõtle sõnu välja ega muuda kirjutatud teksti või automaatparandust.\n\nSinu enda tekstid on esikohal: mida oled piisavalt sageli kirjutanud, on teada ka ilma Mini-LLM-ita. Nii läheb seda aina vähem vaja.\n\nPraegu töötab see ainult saksa keeles. See kulutab akut ja võtab kirjutamise ajal umbes 0,5 GB mälu. Parooliväljadel ja akusäästurežiimis on see väljas ning saad selle igal ajal välja lülitada.\n\nMudel laaditakse brauseris üks kord alla ja imporditakse. Seejärel töötab kõik seadmes, ilma internetita.</string>
     <string name="c06_model_intro">3. taseme mini-LLM (C-06) on valikuline. Mudel (~378 MB, Qwen3 GGUF) ei ole rakenduses kaasas. Lae see ühe korra alla ja impordi see seejärel - pärast töötab rakendus ikka täielikult võrguühenduseta. Mudel hoiab klaviatuuri töötamisel umbes 0,5 GB mälu.</string>
     <string name="c06_model_present">Mudel installitud.</string>
     <string name="c06_model_absent">Mudelit pole installitud. Tase 3 on passiivne; klaviatuur töötab nagu tavaliselt.</string>
@@ -265,7 +265,7 @@
     <string name="onboarding_language_action">Lisa keel</string>
     <string name="onboarding_language_action_suggested">Laadi alla %1$s</string>
     <string name="onboarding_model_title">Valikuline mini-tehisaru</string>
-    <string name="onboarding_model_body">Soovi korral võib väike tehisintellekt (mini-LLM) parandada soovitusi, kui tavaline mudel on ebakindel - täiesti seadmes. Mudel (~378 MB, Qwen3 GGUF) ei ole kaasas: laed selle ühe korra alla brauseri kaudu ja impordid. Pärast jääb kõik võrguühenduseta. Võid selle praegu vahele jätta ja hiljem igal ajal järele teha.</string>
+    <string name="onboarding_model_body">Soovi korral paneb väike tehisintellekt (mini-LLM) soovitatud saksakeelsed sõnad lausesse sobivasse vormi - täiesti seadmes. Mudel (~378 MB, Qwen3 GGUF) ei ole kaasas: laed selle ühe korra alla brauseri kaudu ja impordid. Pärast jääb kõik võrguühenduseta. Võid selle praegu vahele jätta ja hiljem igal ajal järele teha.</string>
     <string name="onboarding_model_action">Seadista mudel</string>
     <string name="onboarding_calibration_title">Kuidas sa kirjutad?</string>
     <string name="onboarding_calibration_body">Lõpuks ütle AdaptKeyle, kuidas tavaliselt kirjutad. See seadistab kohe realistlikud puutetsoonid sinu sõrmedele ja täpsustab neid seejärel õrnalt, kui kirjutad. Valikuline ja igal ajal muudetav.</string>
@@ -473,8 +473,8 @@
     <string name="d642_tip_space_update_chip">✨ Sõnaraamatu värskendus ootab: hoidke tühikuklahvi all, siis avaneb keelhaldus kohe.</string>
     <string name="d647_tip_case_change_chip">✨ Shifti topeltpuudutus pöörab kirjutatud sõna suur-/väiketähelisust - ikka ja jälle; soovitused ja õpitu järgivad.</string>
     <string name="d647_tip_reclaim_case_chip">✨ Tahad midagi järelt parandada? Too sõna tagasi ja puuduta Shifti kaks korda - suur-/väiketähelisus pöördub.</string>
-    <string name="d641_tip_tier3_nextword_chip">✨ Amber kiibid tulevad minikeelemudelist - üks puudutus muudab need sinu omadeks.</string>
-    <string name="d641_llm_nextword_suggestions_summary">Pärast sõna pakub minikeelemudel käänele vastavaid jätkuvusi (amber). Välja lülitatuna jäävad tavalised järgmise sõna ennustused. Akku säästurežiimis peatub mudel iseseisvalt.</string>
+    <string name="d641_tip_tier3_nextword_chip">✨ Merevaigukollased tähed: Mini-LLM kohandas selle sõna lausega.</string>
+    <string name="d641_llm_nextword_suggestions_summary">Muudetud tähed on merevaigukollased. Kulutab veidi akut, akusäästurežiimis peatub ise.</string>
     <string name="learned_words_export_button">Ekspordi stock TSV-na</string>
     <string name="learned_words_export_done">Eksporditud: %1$d kirjet.</string>
     <string name="learned_words_export_failed">Eksport ebaõnnestus.</string>
@@ -489,6 +489,12 @@
     <string name="c06_model_pref_runtime_failed">Käivitamine ebaõnnestus</string>
     <string name="c06_model_runtime_failed">Mudel on paigaldatud, kuid selle käivitamine ebaõnnestus.</string>
     <string name="d694_llm_too_slow">Mini-LLM on peatatud, sest see telefon vastab liiga aeglaselt. Pärast klaviatuuri taaskäivitamist proovib see uuesti.</string>
+    <string name="d694_stats_title">Viimase 7 päeva statistika</string>
+    <string name="d694_stats_none">Andmeid veel pole. Kirjuta mõni sõna, kui Mini-LLM on sisse lülitatud.</string>
+    <string name="d694_stats_chips">Mini-LLM-i muudetud soovitused</string>
+    <string name="d694_stats_taps">Puudutatud soovitused, mida Mini-LLM muutis</string>
+    <string name="d694_stats_learned">Sinu enda tekstidest teada sõnavormid, ilma Mini-LLM-ita</string>
+    <string name="d694_stats_battery">Hinnanguline akukulu päevas (osa täislaadimisest)</string>
     <string name="c06_model_import_wrong_file">See fail ei ole Qwen3 GGUF mudel. Palun vali allalaaditud mudelifail (see algab GGUF-vormingu allkirjaga).</string>
     <string name="c06_model_imported_freed">Mudel imporditud. Vana mudelifail eemaldati automaatselt (%1$s vabastati).</string>
     <string name="c06_model_legacy_hint">Vana mudelifail on paigaldatud, kuid uus töötmootor vajab Qwen3 GGUF-i. Lae see (~378 MB) alla ja impordi - vana fail eemaldatakse automaatselt ja selle ruum vabastatakse.</string>

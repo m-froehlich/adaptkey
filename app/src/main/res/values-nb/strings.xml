@@ -209,12 +209,12 @@
     <string name="c10_title">Ingen setningsstart etter en linje med komma</string>
     <string name="c10_summary">Etter en linje som ender med komma (f.eks. en hilsen i en e-post) begynner ikke neste linje med stor bokstav.</string>
     <string name="c06_model_pref_title">Mini-LLM (nivå 3)</string>
-    <string name="c06_model_pref_summary">Bruker setningens sammenheng, ikke bare statistikk, til å fullføre usikre forslag og løse tvetydig bruk av store/små bokstaver (C-06).</string>
+    <string name="c06_model_pref_summary">Setter foreslåtte ord i den formen som passer til setningen. Foreløpig bare for tysk.</string>
     <string name="c06_model_pref_ready">Klar</string>
     <string name="c06_model_pref_setup_now">Sett opp nå</string>
     <string name="c06_model_title">Mini-LLM</string>
     <string name="c06_model_details_title">Mini-LLM i detalj</string>
-    <string name="c06_model_details">Den vanlige ordlisten (nivå 1) forutsier ord rent statistisk: ut fra ordpar/ordtripler den allerede har lært, pluss rå frekvens. Den «forstår» ikke setningen - en ordfølge den aldri har sett i akkurat den kombinasjonen, forutsies ikke på en nyttig måte, uansett hvor åpenbar den er for et menneske.\n\nMini-LLM leser i stedet hele den pågående setningen og forutsier ord ut fra den - selv for kombinasjoner som aldri er skrevet før. Den rådspørres bare når nivå 1 selv er usikker; ved en sikker forutsigelse forblir den inaktiv, for å spare batteri.\n\nFor et ord hvis betydning endres med store/små bokstaver (f.eks. tyske «Weg»/«weg», omtrent «vei»/«bort») kan den vanlige ordlisten ikke avgjøre selv - den tilbyr begge skrivemåtene. Mini-LLM kan utlede den riktige fra setningens faktiske sammenheng, og handler bare når den er svært sikker.\n\nNår et nytt ord læres, utleder en listebasert heuristikk dets grunnform, ordklasse og de viktigste bøyingsformene - den kjenner bare en håndfull faste endelser og gjenkjenner verken uregelmessige former eller selve ordklassen.\n\nNår en bekreftelse godtar et mini-LLM-forslag som nivå 1 ikke kjente ennå, lærer nivå 1 det ordet med en gang. Over tid trengs mini-LLM stadig sjeldnere, fordi en større del av ditt eget ordforråd allerede er dekket.\n\nStavekontroll, gjenoppretting av omlyder, reparasjon av delte/sammenslåtte ord og gjenoppretting etter en glemt Tilbake fungerer alle uendret uten mini-LLM. Appen forblir helt frakoblet i begge tilfeller: modellen lastes ned og importeres én gang via nettleseren, og alt etterpå kjører bare på enheten.</string>
+    <string name="c06_model_details">På tysk avhenger formen til et ord av setningen: «mit dem Kind», men «mit den Kindern». Ordboken kjenner alle formene, men ikke hvilken som passer.\n\nMini-LLM leser teksten før markøren og velger den passende av disse formene, både for de neste ordene og for fullføringer. Bokstavene den har endret, er ravfargede. Den finner ikke opp ord og rører verken skrevet tekst eller autokorrektur.\n\nDine egne tekster kommer først: Det du har skrevet ofte nok, er kjent uten Mini-LLM. Derfor trengs den stadig sjeldnere.\n\nForeløpig virker den bare for tysk. Den bruker batteri og tar omtrent 0,5 GB minne mens du skriver. Den er av i passordfelt og i strømsparingsmodus, og du kan slå den av når som helst.\n\nModellen lastes ned én gang i nettleseren og importeres. Etterpå kjører alt på enheten, uten internett.</string>
     <string name="c06_model_intro">Tier-3 mini-LLM (C-06) er valgfritt. Modellen (~378 MB, Qwen3 GGUF) følger ikke med i appen. Last den ned én gang og importer den etterpå - da fungerer appen fortsatt helt frakoblet. Modellen bruker rundt 0,5 GB minne mens tastaturet kjører.</string>
     <string name="c06_model_present">Modell installert.</string>
     <string name="c06_model_absent">Ingen modell installert. Nivå 3 er inaktivt; tastaturet fungerer som vanlig.</string>
@@ -265,7 +265,7 @@
     <string name="onboarding_language_action">Legg til et språk</string>
     <string name="onboarding_language_action_suggested">Last ned %1$s</string>
     <string name="onboarding_model_title">Valgfri KI</string>
-    <string name="onboarding_model_body">Valgfritt kan en liten AI (mini-LLM) forbedre forslagene når den vanlige modellen er usikker - helt på enheten. Modellen (~378 MB, Qwen3 GGUF) følger ikke med: du laster den ned én gang via nettleseren og importerer den. Etterpå forblir alt frakoblet. Du kan hoppe over dette nå og gjøre det ferdig når som helst senere.</string>
+    <string name="onboarding_model_body">Valgfritt kan en liten AI (mini-LLM) sette foreslåtte tyske ord i den formen som passer til setningen - helt på enheten. Modellen (~378 MB, Qwen3 GGUF) følger ikke med: du laster den ned én gang via nettleseren og importerer den. Etterpå forblir alt frakoblet. Du kan hoppe over dette nå og gjøre det ferdig når som helst senere.</string>
     <string name="onboarding_model_action">Sett opp modell</string>
     <string name="onboarding_calibration_title">Hvordan skriver du?</string>
     <string name="onboarding_calibration_body">Til slutt: fortell AdaptKey hvordan du vanligvis skriver. Det setter umiddelbart opp realistiske berøringssoner for fingrene dine og finjusterer dem deretter forsiktig mens du skriver. Valgfritt og kan endres når som helst.</string>
@@ -473,8 +473,8 @@
     <string name="d642_tip_space_update_chip">✨ Det venter en ordboksoppdatering: hold mellomromstasten nede for å åpne språkstyringen direkte.</string>
     <string name="d647_tip_case_change_chip">✨ Dobbelttrykk på Skift snur store/små bokstaver på det tastede ordet - igjen og igjen; forslag og innlæring følger med.</string>
     <string name="d647_tip_reclaim_case_chip">✨ Vil du endre noe i ettertid? Hent ordet tilbake og trykk to ganger på Skift - store/små bokstaver snus.</string>
-    <string name="d641_tip_tier3_nextword_chip">✨ Ravfargede chips kommer fra minispråkmodellen - ett trykk gjør dem til dine egne.</string>
-    <string name="d641_llm_nextword_suggestions_summary">Etter et ord foreslår minispråkmodellen kasus-tilpassede fortsettelser (ravfarget). Slått av forblir de vanlige neste-ord-forutseeningene. I batterisparmodus stopper modellen av seg selv.</string>
+    <string name="d641_tip_tier3_nextword_chip">✨ Ravfargede bokstaver: Mini-LLM har tilpasset dette ordet til setningen.</string>
+    <string name="d641_llm_nextword_suggestions_summary">Endrede bokstaver er ravfargede. Bruker litt batteri og tar pause av seg selv i strømsparingsmodus.</string>
     <string name="learned_words_export_button">Eksporter som grunn-TSV</string>
     <string name="learned_words_export_done">Eksportert: %1$d oppføringer.</string>
     <string name="learned_words_export_failed">Eksporten mislyktes.</string>
@@ -489,6 +489,12 @@
     <string name="c06_model_pref_runtime_failed">Starten mislyktes</string>
     <string name="c06_model_runtime_failed">Modellen er installert, men startet ikke.</string>
     <string name="d694_llm_too_slow">Mini-LLM er satt på pause fordi denne telefonen svarer for sakte. Den prøver igjen når tastaturet har startet på nytt.</string>
+    <string name="d694_stats_title">Statistikk for de siste 7 dagene</string>
+    <string name="d694_stats_none">Ingen data ennå. Skriv noen ord med Mini-LLM slått på.</string>
+    <string name="d694_stats_chips">Forslag endret av Mini-LLM</string>
+    <string name="d694_stats_taps">Valgte forslag endret av Mini-LLM</string>
+    <string name="d694_stats_learned">Ordformer kjent fra dine egne tekster, uten Mini-LLM</string>
+    <string name="d694_stats_battery">Anslått batteribruk per dag (andel av en full lading)</string>
     <string name="c06_model_import_wrong_file">Den filen er ikke en Qwen3 GGUF-modell. Velg den nedlastede modellfilen (den begynner med GGUF-formatsignaturen).</string>
     <string name="c06_model_imported_freed">Modellen er importert. Den gamle modellfilen ble fjernet automatisk (%1$s frigjort).</string>
     <string name="c06_model_legacy_hint">En gammel modellfil er installert, men den nye kjøretidsmotoren krever Qwen3 GGUF. Last den ned (~378 MB) og importer den - den gamle filen fjernes automatisk, og plassen dens frigjøres.</string>
