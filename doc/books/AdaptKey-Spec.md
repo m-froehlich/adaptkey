@@ -4675,7 +4675,11 @@ So far that is every language but German.
   next-word prediction has always learned, so deleting them there deletes them here.
 - **Adjectives** cost a second question, asked only if one is among the suggestions.
 - **Typed letters are never taken back,** but the vowel may change ("Hau" offers "Häuser" after "drei").
-- **No silent changes:** the mini-LLM changes suggestions only, never committed text or autocorrect.
+- **No silent changes:** the mini-LLM never changes committed text and never makes a correction.
+- **A brake for autocorrect** (D-695, `AutocorrectBrake`): before a word the dictionary does not know is corrected, the mini-LLM compares it
+  with the correction in the sentence. Unless the correction is clearly better, the typed word stays, is not split either, and the bar
+  no longer announces a correction. It is asked in the background once the letters are no longer the beginning of a known word, or after
+  a short pause. A word boundary never waits: without an answer the correction is made as before. Restored umlauts are exempt.
 - **Limits:** an answer after 600 ms is dropped, after a jump into a word 1.5 s. After five late answers in a row the mini-LLM
   pauses until the keyboard restarts, and the model screen says so.
 - **Memory:** the model is loaded when typing starts (0.5 s) and given back after five minutes without a question or when the

@@ -1,7 +1,7 @@
 # AdaptKey — Plan: the mini-LLM decides close cases of glide typing and autocorrect
 
-**Status: OPEN, D-695 (LLM Choice for Glide). Stage 1 (glide) is implemented in version 1.6.7; feedback comes from the community. Stages 2 and
-3 (autocorrect) are proposals the user has not approved yet.** This is the plan announced under M6 of `llm-integration.md`, which owns the
+**Status: OPEN, D-695 (LLM Choice for Glide). Stage 1 (glide) is implemented in version 1.6.7; feedback comes from the community. Stage
+2 (a brake for autocorrect) is implemented in 1.6.8 and waits for its device test. Stage 3 is a proposal the user has not approved yet.** This is the plan announced under M6 of `llm-integration.md`, which owns the
 model, the queue, the time limits and the LLM switch.
 
 ## 1. Idea
@@ -65,13 +65,36 @@ the absolute rate.
 ### 3.3 Open
 - Real strokes, time (`AdaptKeyGlide`: "final: ms=", "llm: choice=") and battery. The user does not glide well enough to judge it, so this has to
   come from the community after the release (2026-12-26).
-- The info text of the mini-LLM does not mention glide yet; to be added in all languages once the stage is confirmed.
 - Other languages need a measurement of their own.
 
-## 4. Stage 2, proposed: a brake for autocorrect
-Before a correction the LLM compares it with the typed word and keeps that unless the correction is better by 4. Measured: 17 of 21 wrong
-changes of correctly typed words prevented ("Rührei" → "rühren"), 4 of 1354 good corrections lost. 21 cases are few, so a larger test comes
-first. Open is the time: between the last letter and the space bar there is less of it than after a stroke.
+## 4. Stage 2: a brake for autocorrect
+
+**Implemented (2026-12-26, version 1.6.8); device test open.**
+
+The dictionary does not know every word. "gestelzt" became "gestellt", "hier drinnen" became "hier dringen". Before such a correction
+the LLM compares both words in the sentence. If the correction is not better by 4 (log probability), the typed word stays.
+
+- **When it is asked:** as soon as the letters are no longer the beginning of a known word, or after a short pause in typing. A word the
+  dictionary knows costs nothing, a typo 2 to 3 questions.
+- **Nothing waits:** the answer has the time between the last letter and the space bar. Without it the correction is made as before.
+- **A word that stays** is not split and not rewritten by the search over the touch points either. The bar no longer announces the correction.
+- **Not asked:** restored umlauts ("fur" → "für"), sentence starts, and wherever the LLM does not work.
+- Both words count in the better of their spellings with a small or a capital first letter.
+
+**Measured** with German example sentences from Wiktionary (39,485 sentences in several languages, the German ones filtered out) and one
+random typo per sentence:
+
+| Lead of the correction | right words kept, of 516 | good corrections lost, of 597 | wrong corrections of typos avoided, of 188 |
+|---|---|---|---|
+| 3 | 58 % | 0 | 24 % |
+| **4** | **66 %** | **0** | **28 %** |
+| 5 | 73 % | 1 | 35 % |
+| 6 | 79 % | 2 | 40 % |
+
+The first, smaller test had chosen 4 as well and lost 4 of 1354 good corrections. Every pair counts once.
+
+**Open:** whether the answer comes in time on the phone ("brake:" in the log), and the many unknown words the test has found, which are
+candidates for the dictionary.
 
 ## 5. Stage 3, proposed: the choice between equally close corrections
 Measured: 66 typos of 3480 corrected better, 3 worse (38.9 → 40.7 %). The smallest gain of the three.

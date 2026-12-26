@@ -822,6 +822,6 @@ Conventions:
 
 | D-694 | LLM Integration | the mini-LLM only chooses among forms the dictionary supplies: it determines the case the next noun needs once per finished word, so that next-word chips and completions appear in the right form, with changed letters in amber; one LLM toggle in the Extra Row and the settings; CPU variants chosen at runtime, fixed threads and a hard time limit; forms of unknown nouns derived from known ones, without the LLM; the user's own learned word sequences answer first and replace the LLM step by step; version 1.6.0, lifts the HARD-OFF | ← Planning chat 2026-12-24, plan `llm-integration.md` |
 
-| D-695 | LLM Choice for Glide | glide typing looks at all words between the stroke's first and last letter instead of the 2000 most frequent ones; where several have nearly the same shape, the mini-LLM picks the one that fits the sentence, in amber | ← M6 of `llm-integration.md`, plan `llm-autocorrect-glide.md` |
+| D-695 | LLM Choice for Glide and Autocorrect | glide typing looks at all words between the stroke's first and last letter instead of the 2000 most frequent ones; where several have nearly the same shape, the mini-LLM picks the one that fits the sentence, in amber; in autocorrect it keeps a fitting word the dictionary does not know from being replaced | ← M6 of `llm-integration.md`, plan `llm-autocorrect-glide.md` |
 
 **Next free number: D-696.** (Highest assigned: D-695.)
