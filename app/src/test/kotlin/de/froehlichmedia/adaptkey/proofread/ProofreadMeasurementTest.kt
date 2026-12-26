@@ -1,0 +1,210 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Froehlich Media
+
+package de.froehlichmedia.adaptkey.proofread
+
+import de.froehlichmedia.adaptkey.capitalisation.Abbreviations
+import de.froehlichmedia.adaptkey.dictionary.DictionaryAssetParser
+import de.froehlichmedia.adaptkey.dictionary.DictionaryStore
+import de.froehlichmedia.adaptkey.dictionary.InMemoryDictionaryStore
+import de.froehlichmedia.adaptkey.prediction.llama.FormScores
+import de.froehlichmedia.adaptkey.prediction.llama.LlamaNwpEngine
+import de.froehlichmedia.adaptkey.prediction.llama.SentenceVariant
+import org.junit.jupiter.api.Assumptions.assumeTrue
+import org.junit.jupiter.api.Test
+import java.io.BufferedReader
+import java.io.File
+import java.io.Writer
+import java.util.Locale
+
+/**
+ * D-673: measures proofreading on whole texts with the real model; the release gate of `proofread-panel.md`. Runs only if
+ * PROOFREAD_HOST names the program `scorer_server` of the measuring project and PROOFREAD_MODEL the model file.
+ *
+ * The texts: `proofread/de_texts.txt`, whose first half was used for choosing rules and limits, `proofread/de_texts_2.txt`, written
+ * later with names, lists and chat style, and the pairs with and without errors in `doc/examples/texts/de`. In the first two,
+ * "# name" starts a text and an error is written as [wrong|right].
+ */
+class ProofreadMeasurementTest {
+    
+    /** An error; [right] is null if it cannot be repaired by exchanging one word, e.g. a missing word or a comma. */
+    private class Mark(val start: Int, val wrong: String, val right: String?)
+    
+    private class Text(val set: String, val name: String, val written: String, val clean: String)
+    
+    private class Outcome(val set: String, val name: String, val words: Int, val marks: List<Mark>, val written: List<ProofreadFinding>, val clean: List<ProofreadFinding>)
+    
+    private class Host(program: String, model: String) : AutoCloseable {
+        
+        private val process = ProcessBuilder(program, model, System.getenv("PROOFREAD_THREADS") ?: "2")
+            .redirectErrorStream(false).start()
+        private val questions: Writer = process.outputStream.writer(Charsets.UTF_8)
+        private val answers: BufferedReader = process.inputStream.bufferedReader(Charsets.UTF_8)
+        var tokens = 0
+            private set
+        var millis = 0.0
+            private set
+        
+        fun score(before: String, sentence: String, variants: List<SentenceVariant>): FormScores {
+            fun bytes(from: Int, to: Int) = sentence.substring(from, to).toByteArray().size
+            val places = variants.flatMap { listOf(bytes(0, it.start), bytes(it.start, it.start + it.length), it.word) }
+            questions.write((listOf(before.replace("\n", "\\n"), sentence, LlamaNwpEngine.HOPELESS, LlamaNwpEngine.BEST) + places).joinToString("\t", postfix = "\n"))
+            questions.flush()
+            val answer = checkNotNull(answers.readLine()) { "the host has ended" }.split('\t')
+            if (answer.size != variants.size + 2) {
+                return FormScores.Failed
+            }
+            millis += answer[0].toDouble()
+            tokens += answer[1].toInt()
+            return FormScores.Scored(answer.drop(2).map { if (it == "-inf") Float.NEGATIVE_INFINITY else it.toFloat() })
+        }
+        
+        override fun close() {
+            questions.close()
+            process.waitFor()
+        }
+    }
+    
+    private val language = checkNotNull(ProofreadLanguage.parse(File("src/main/assets/proofread/de.tsv").readText()))
+    private val alternatives = ProofreadAlternatives(STORE, language)
+    
+    /** Every finding above 0, so that the limits can be compared afterwards. */
+    private fun check(text: String, host: Host): Pair<List<ProofreadFinding>, Int> {
+        val checker = ProofreadChecker(text, language, Abbreviations.GERMAN, alternatives, host::score)
+        val findings = checker.sentences.flatMap { sentence ->
+            when (val result = checker.check(sentence) { 1f }) {
+                is ProofreadResult.Checked -> result.findings
+                else -> error("no answer for: " + text.substring(sentence.start, sentence.end))
+            }
+        }
+        return findings to checker.sentences.size
+    }
+    
+    private fun marked(file: String, set: (Int, Int) -> String): List<Text> {
+        val blocks = File("src/test/resources/proofread/$file").readText().split(Regex("(?m)^# ")).drop(1)
+        val mark = Regex("\\[([^|\\]]*)\\|([^\\]]*)]")
+        return blocks.mapIndexed { i, block ->
+            val body = block.substringAfter('\n').trim()
+            Text(set(i, blocks.size), block.substringBefore(' '), mark.replace(body, "$1"), mark.replace(body, "$2"))
+        }
+    }
+    
+    private fun pairs(): List<Text> {
+        val files = listOf("../doc/examples/texts/de", "doc/examples/texts/de").map(::File).firstOrNull { it.isDirectory }?.listFiles().orEmpty()
+        return files.filter { it.name.endsWith(WITH_ERRORS) }.sorted().map { file ->
+            val name = file.name.removeSuffix(WITH_ERRORS)
+            Text("examples", name.take(2), file.readText().replace("\r", ""), File(file.parentFile, "$name.txt").readText().replace("\r", ""))
+        }
+    }
+    
+    /** The differences between both versions, found by the longest common sequence of words. */
+    private fun marks(text: Text): List<Mark> {
+        val written = Regex("\\S+").findAll(text.written).toList()
+        val clean = Regex("\\S+").findAll(text.clean).map { it.value }.toList()
+        val common = Array(written.size + 1) { IntArray(clean.size + 1) }
+        for (i in written.indices.reversed()) {
+            for (j in clean.indices.reversed()) {
+                common[i][j] = if (written[i].value == clean[j]) common[i + 1][j + 1] + 1 else maxOf(common[i + 1][j], common[i][j + 1])
+            }
+        }
+        val marks = ArrayList<Mark>()
+        var i = 0
+        var j = 0
+        while (i < written.size || j < clean.size) {
+            if (i < written.size && j < clean.size && written[i].value == clean[j]) {
+                i++
+                j++
+                continue
+            }
+            val (firstI, firstJ) = i to j
+            while ((i < written.size || j < clean.size) && !(i < written.size && j < clean.size && written[i].value == clean[j])) {
+                if (j >= clean.size || i < written.size && common[i + 1][j] >= common[i][j + 1]) i++ else j++
+            }
+            if (i - firstI == j - firstJ) {
+                (firstI until i).forEach { at -> marks.add(mark(written[at], clean[firstJ + at - firstI])) }
+            } else {
+                val at = written.getOrNull(firstI)
+                val wrong = written.subList(firstI, i).joinToString(" ") { it.value }
+                marks.add(Mark(at?.range?.first ?: text.written.length, "$wrong => " + clean.subList(firstJ, j).joinToString(" "), null))
+            }
+        }
+        return marks
+    }
+    
+    private fun mark(written: MatchResult, clean: String): Mark {
+        fun word(token: String) = token.trim { !it.isLetterOrDigit() }
+        val (wrong, right) = word(written.value) to word(clean)
+        val isWord = wrong != right && wrong.isNotEmpty() && right.isNotEmpty()
+        return if (isWord) Mark(written.range.first + written.value.indexOf(wrong), wrong, right) else Mark(written.range.first, "${written.value} => $clean", null)
+    }
+    
+    @Test
+    fun `whole texts`() {
+        val program = System.getenv("PROOFREAD_HOST")
+        assumeTrue(program != null, "PROOFREAD_HOST is not set")
+        val texts = marked("de_texts.txt") { i, size -> if (i < size / 2) "tuning" else "final" } + marked("de_texts_2.txt") { _, _ -> "later" } + pairs()
+        // The longest texts first, each to the program that has the least to do.
+        val loads = List(HOSTS) { ArrayList<Text>() }
+        texts.sortedByDescending { it.clean.length }.forEach { text -> loads.minBy { load -> load.sumOf { it.clean.length } }.add(text) }
+        val hosts = loads.map { Host(program, System.getenv("PROOFREAD_MODEL")) }
+        var sentences = 0
+        val outcomes = loads.indices.toList().parallelStream().map { at ->
+            loads[at].map { text ->
+                val (inWritten, writtenCount) = check(text.written, hosts[at])
+                val (inClean, cleanCount) = check(text.clean, hosts[at])
+                synchronized(this) { sentences += writtenCount + cleanCount }
+                Outcome(text.set, text.name, text.clean.split(Regex("\\s+")).size, marks(text), inWritten, inClean)
+            }
+        }.toList().flatten().sortedBy { outcome -> texts.indexOfFirst { it.name == outcome.name } }
+        hosts.forEach { it.close() }
+        println("per sentence: ${hosts.sumOf { it.tokens } / sentences} tokens, ${(hosts.sumOf { it.millis } / sentences).toInt()} ms")
+        for ((set, part) in outcomes.groupBy { it.set }) {
+            for (limit in listOf(3f, 4f, 5f)) {
+                for (extra in listOf(0f, 2f, 4f)) {
+                    report(set, part, limit, extra)
+                }
+            }
+        }
+        for (outcome in outcomes) {
+            val found = outcome.written.associateBy { it.word.start }
+            for (mark in outcome.marks) {
+                val finding = found[mark.start]
+                val verdict = if (mark.right == null) "BEYOND" else if (finding?.correction == mark.right) "OK" else "MISS"
+                println("[${outcome.name}] $verdict ${mark.wrong} -> ${mark.right}: ${show(finding)}")
+            }
+            outcome.clean.forEach { println("[${outcome.name}] FALSE ${show(it)}") }
+            outcome.written.filter { f -> outcome.marks.none { it.start == f.word.start } && outcome.clean.none { it.word.text == f.word.text } }
+                .forEach { println("[${outcome.name}] EXTRA ${show(it)}") }
+        }
+    }
+    
+    private fun show(finding: ProofreadFinding?): String =
+        finding?.let { "${it.word.text} > ${it.correction} ${"%.1f".format(Locale.ROOT, it.lead)} ${it.source}" } ?: "-"
+    
+    private fun report(label: String, outcomes: List<Outcome>, limit: Float, extra: Float) {
+        fun List<ProofreadFinding>.shown() = filter { it.lead >= limit + if (it.source == ProofreadAlternatives.Source.TYPO) extra else 0f }
+        val marks = outcomes.sumOf { outcome -> outcome.marks.count { it.right != null } }
+        val fixed = outcomes.sumOf { outcome ->
+            outcome.written.shown().count { f -> outcome.marks.any { it.start == f.word.start && it.right == f.correction } }
+        }
+        val wrong = outcomes.sumOf { it.clean.shown().size }
+        val words = outcomes.sumOf { it.words }
+        println("$label limit $limit typo +$extra: fixed $fixed/$marks = ${100 * fixed / maxOf(1, marks)} %, beyond ${outcomes.sumOf { it.marks.size } - marks}, false alarms $wrong in $words words = ${"%.2f".format(Locale.ROOT, 200.0 * wrong / words)} per 200")
+    }
+    
+    companion object {
+        
+        private const val WITH_ERRORS = "-tippfehler.txt"
+        private const val HOSTS = 5
+        
+        private fun dictionary(name: String): File = listOf("../dictionaries/de/$name", "dictionaries/de/$name").map(::File).first { it.isFile }
+        
+        /** The repository's German dictionary with words and forms. */
+        val STORE: DictionaryStore by lazy {
+            InMemoryDictionaryStore().apply {
+                DictionaryAssetParser.parseWords(dictionary("dict.tsv").readText()).forEach { putWord(it) }
+                importForms(dictionary("forms.tsv").reader())
+            }
+        }
+    }
+}

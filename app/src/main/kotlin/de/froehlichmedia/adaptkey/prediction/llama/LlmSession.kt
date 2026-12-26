@@ -83,6 +83,23 @@ class LlmSession(
         return answer
     }
     
+    /**
+     * D-673 (Proofread Panel): compares a sentence with variants of itself, see [LlamaNwpEngine.scoreSentence]. A late answer says
+     * nothing about the speed while typing, so it is not counted.
+     *
+     * @param before the text before the sentence, without a trailing space
+     * @param sentence the sentence as written, without line breaks
+     * @param variants the variants, each with one other word
+     * @param limitMs the time limit in milliseconds
+     *
+     * @return the lead of every variant, or why there is no answer
+     */
+    @Synchronized
+    fun scoreSentence(before: String, sentence: String, variants: List<SentenceVariant>, limitMs: Int): FormScores {
+        lastUse = now()
+        return if (isPaused) FormScores.Unavailable else engine.scoreSentence(before, sentence, variants, limitMs)
+    }
+    
     /** Withdraws all questions asked so far. Returns at once and may be called from any thread. */
     fun cancel() = engine.cancelScoring()
     

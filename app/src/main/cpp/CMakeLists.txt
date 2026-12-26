@@ -124,7 +124,7 @@ add_subdirectory(${LLAMA_DIR} llama.cpp.build)
 
 find_library(android-log-lib log)
 
-add_library(adaptkey_llm SHARED adaptkey-llm.cpp form-scorer.cpp)
+add_library(adaptkey_llm SHARED adaptkey-llm.cpp form-scorer.cpp sentence-scorer.cpp)
 
 target_link_libraries(adaptkey_llm
     PRIVATE

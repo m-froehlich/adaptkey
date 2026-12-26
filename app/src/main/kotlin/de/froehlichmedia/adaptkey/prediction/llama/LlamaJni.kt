@@ -32,6 +32,12 @@ internal class LlamaJni {
      *  (0 = ok, 1 = aborted, 2 = failed); only after 0 one score per form follows. */
     external fun scoreForms(text: String, forms: Array<String>, budgetMs: Int, request: Int): FloatArray
     
+    /** D-673: compares [sentence] after [before] with variants of itself. [places] holds start and length in bytes of the word
+     *  each of [words] replaces. Answers like [scoreForms], with the lead of every variant. */
+    external fun scoreSentence(
+        before: String, sentence: String, places: IntArray, words: Array<String>, hopeless: Float, best: Int, budgetMs: Int, request: Int
+    ): FloatArray
+    
     /** D-694: aborts [scoreForms] calls whose request number is at most [request]. The only call that may come from
      *  another thread while one is running. */
     external fun cancelScoring(request: Int)

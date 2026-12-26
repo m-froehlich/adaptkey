@@ -23,6 +23,7 @@
 #include <algorithm>
 #include <atomic>
 #include <chrono>
+#include <functional>
 #include <string>
 #include <vector>
 
@@ -86,6 +87,33 @@ std::string jstringToStd(JNIEnv * env, jstring value) {
     }
     std::string out(chars);
     env->ReleaseStringUTFChars(value, chars);
+    return out;
+}
+
+// Starts the clock of one question and runs it. The answer is the ScoreStatus, followed by the scores if it is OK.
+jfloatArray answer(JNIEnv * env, jint budgetMs, jint request, const std::function<ScoreStatus(std::vector<float> &)> & question) {
+    g_request = (int) request;
+    g_deadline = std::chrono::steady_clock::now() + std::chrono::milliseconds((int) budgetMs);
+    std::vector<float> scores;
+    g_scoring = true;
+    const ScoreStatus status = question(scores);
+    g_scoring = false;
+    scores.insert(scores.begin(), (float) (int) status);
+    jfloatArray result = env->NewFloatArray((jsize) scores.size());
+    if (result != nullptr) {
+        env->SetFloatArrayRegion(result, 0, (jsize) scores.size(), scores.data());
+    }
+    return result;
+}
+
+std::vector<std::string> toStrings(JNIEnv * env, jobjectArray values) {
+    std::vector<std::string> out;
+    const jsize count = values != nullptr ? env->GetArrayLength(values) : 0;
+    for (jsize i = 0; i < count; i++) {
+        auto value = (jstring) env->GetObjectArrayElement(values, i);
+        out.push_back(jstringToStd(env, value));
+        env->DeleteLocalRef(value);
+    }
     return out;
 }
 
@@ -229,25 +257,31 @@ Java_de_froehlichmedia_adaptkey_prediction_llama_LlamaJni_close(
 JNIEXPORT jfloatArray JNICALL
 Java_de_froehlichmedia_adaptkey_prediction_llama_LlamaJni_scoreForms(
     JNIEnv * env, jobject, jstring textJ, jobjectArray formsJ, jint budgetMs, jint request) {
-    std::vector<std::string> forms;
-    const jsize count = formsJ != nullptr ? env->GetArrayLength(formsJ) : 0;
-    for (jsize i = 0; i < count; i++) {
-        auto form = (jstring) env->GetObjectArrayElement(formsJ, i);
-        forms.push_back(jstringToStd(env, form));
-        env->DeleteLocalRef(form);
+    const std::string text = jstringToStd(env, textJ);
+    const std::vector<std::string> forms = toStrings(env, formsJ);
+    return answer(env, budgetMs, request, [&](std::vector<float> & scores) {
+        return g_scorer.score(text, forms, shouldAbort, scores);
+    });
+}
+
+// D-673: compares the sentence [sentenceJ] after [beforeJ] with variants of itself. [placesJ] holds the start and the length in
+// bytes of the word that each of [wordsJ] replaces. The answer has the form of scoreForms, with one lead per variant.
+JNIEXPORT jfloatArray JNICALL
+Java_de_froehlichmedia_adaptkey_prediction_llama_LlamaJni_scoreSentence(
+    JNIEnv * env, jobject, jstring beforeJ, jstring sentenceJ, jintArray placesJ, jobjectArray wordsJ, jfloat hopeless, jint best,
+    jint budgetMs, jint request) {
+    const std::string before = jstringToStd(env, beforeJ);
+    const std::string sentence = jstringToStd(env, sentenceJ);
+    const std::vector<std::string> words = toStrings(env, wordsJ);
+    std::vector<jint> places(words.size() * 2);
+    env->GetIntArrayRegion(placesJ, 0, (jsize) places.size(), places.data());
+    std::vector<SentenceVariant> variants;
+    for (size_t i = 0; i < words.size(); i++) {
+        variants.push_back({(size_t) places[2 * i], (size_t) places[2 * i + 1], words[i]});
     }
-    g_request = (int) request;
-    g_deadline = std::chrono::steady_clock::now() + std::chrono::milliseconds((int) budgetMs);
-    std::vector<float> scores;
-    g_scoring = true;
-    const ScoreStatus status = g_scorer.score(jstringToStd(env, textJ), forms, shouldAbort, scores);
-    g_scoring = false;
-    scores.insert(scores.begin(), (float) (int) status);
-    jfloatArray result = env->NewFloatArray((jsize) scores.size());
-    if (result != nullptr) {
-        env->SetFloatArrayRegion(result, 0, (jsize) scores.size(), scores.data());
-    }
-    return result;
+    return answer(env, budgetMs, request, [&](std::vector<float> & leads) {
+        return g_scorer.scoreSentence(before, sentence, variants, hopeless, best, shouldAbort, leads);
+    });
 }
 
 // D-694: stops the running form comparison if its request number is at most [request]. May be called from any thread.

@@ -50,6 +50,14 @@ class LlamaNwpEngine(
          */
         fun scoreForms(text: String, forms: List<String>, budgetMs: Int, request: Int): FloatArray
         
+        /**
+         * D-673: tells how much more likely [sentence] after [before] is with each of [variants]. Gives up like [scoreForms].
+         *
+         * @return [STATUS_OK] followed by one lead per variant, or only [STATUS_ABORTED] or another status
+         */
+        fun scoreSentence(before: String, sentence: String, variants: List<SentenceVariant>, budgetMs: Int, request: Int): FloatArray =
+            floatArrayOf()
+        
         /** D-694: aborts every [scoreForms] call with a number up to [request]. Called from any thread, returns at once. */
         fun cancelScoring(request: Int)
         
@@ -104,7 +112,24 @@ class LlamaNwpEngine(
      *
      * @return the scores, or why there are none
      */
-    fun scoreForms(text: String, forms: List<String>, limitMs: Int = SCORE_LIMIT_MS): FormScores {
+    fun scoreForms(text: String, forms: List<String>, limitMs: Int = SCORE_LIMIT_MS): FormScores =
+        ask(forms.size, limitMs) { left, request -> native.scoreForms(text, forms, left, request) }
+    
+    /**
+     * D-673 (Proofread Panel): compares a sentence with variants of itself.
+     *
+     * @param before the text before the sentence, without a trailing space
+     * @param sentence the sentence as written, without line breaks
+     * @param variants the variants, each with one other word
+     * @param limitMs the time limit in milliseconds, see [scoreForms]
+     *
+     * @return for every variant how much more likely the sentence is with it, as a difference of log probabilities; negative
+     *         infinity for a variant that was given up early. Or why there is no answer.
+     */
+    fun scoreSentence(before: String, sentence: String, variants: List<SentenceVariant>, limitMs: Int): FormScores =
+        ask(variants.size, limitMs) { left, request -> native.scoreSentence(before, sentence, variants, left, request) }
+    
+    private fun ask(count: Int, limitMs: Int, question: (Int, Int) -> FloatArray): FormScores {
         if (closed || !available) {
             return FormScores.Unavailable
         }
@@ -117,9 +142,9 @@ class LlamaNwpEngine(
                 request <= cancelledRequests.get() -> FormScores.Cancelled
                 left <= 0 -> FormScores.Late
                 else -> {
-                    val answer = runCatching { native.scoreForms(text, forms, left, request) }.getOrDefault(floatArrayOf())
+                    val answer = runCatching { question(left, request) }.getOrDefault(floatArrayOf())
                     when {
-                        answer.firstOrNull() == STATUS_OK && answer.size == forms.size + 1 -> FormScores.Scored(answer.drop(1))
+                        answer.firstOrNull() == STATUS_OK && answer.size == count + 1 -> FormScores.Scored(answer.drop(1))
                         answer.firstOrNull() != STATUS_ABORTED -> FormScores.Failed
                         request <= cancelledRequests.get() -> FormScores.Cancelled
                         else -> FormScores.Late
@@ -197,6 +222,10 @@ class LlamaNwpEngine(
         /** D-694: so many different forms fit into one question (`FormScorer::MAX_SEQUENCES` minus the text itself). */
         const val MAX_FORMS = 39
         
+        /** D-673: a variant that is worse by so much after the text up to its own end is given up, as are all but [BEST] of one word. */
+        const val HOPELESS = 5f
+        const val BEST = 2
+        
         /** D-694: the first element of a native answer, see `ScoreStatus` in `app/src/main/cpp/form-scorer.h`. */
         const val STATUS_OK = 0f
         const val STATUS_ABORTED = 1f
@@ -222,6 +251,15 @@ class LlamaNwpEngine(
 }
 
 /**
+ * D-673 (Proofread Panel): a sentence with another word at one place.
+ *
+ * @property start the place of the written word in the sentence
+ * @property length the length of the written word
+ * @property word the other word
+ */
+data class SentenceVariant(val start: Int, val length: Int, val word: String)
+
+/**
  * The real [LlamaNwpEngine.Native] over [LlamaJni]. The shared library loads on
  * first use only - constructing [LlamaNwpEngine] with a fake native (the tests) never
  * touches it.
@@ -236,6 +274,15 @@ private object RealNative : LlamaNwpEngine.Native {
     
     override fun scoreForms(text: String, forms: List<String>, budgetMs: Int, request: Int): FloatArray {
         return jni.scoreForms(text, forms.toTypedArray(), budgetMs, request)
+    }
+    
+    override fun scoreSentence(before: String, sentence: String, variants: List<SentenceVariant>, budgetMs: Int, request: Int): FloatArray {
+        val places = variants.flatMap { variant ->
+            val start = sentence.substring(0, variant.start).toByteArray().size
+            listOf(start, sentence.substring(variant.start, variant.start + variant.length).toByteArray().size)
+        }
+        val words = variants.map { it.word }.toTypedArray()
+        return jni.scoreSentence(before, sentence, places.toIntArray(), words, LlamaNwpEngine.HOPELESS, LlamaNwpEngine.BEST, budgetMs, request)
     }
     
     override fun cancelScoring(request: Int) {

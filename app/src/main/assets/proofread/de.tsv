@@ -1,0 +1,32 @@
+# D-673 (Proofread Panel): what proofreading knows about German besides the dictionary.
+# opening: the text the mini-LLM reads first, so that it expects careful German
+# title:   the word after one of these is a name
+# set:     words that are often confused with each other; also the cases of one personal pronoun, never another person
+opening	Dieser Text ist auf Deutsch geschrieben und wurde sorgfältig geprüft. Rechtschreibung und Grammatik sind richtig.
+title	Frau Herr Herrn Familie Dr Doktor Professor Prof Onkel Tante
+set	das dass
+set	seid seit
+set	den denn
+set	wen wenn wem wer
+set	wieder wider
+set	war wahr
+set	als wie
+set	ist isst
+set	hast hasst
+set	viel fiel
+set	im in ins
+set	am an ans
+set	zu zum zur
+set	man Mann
+set	der die das den dem des
+set	ich mich mir
+set	du dich dir
+set	er ihn ihm
+set	ihm ihn ihnen
+set	sie ihr
+set	es ihm
+set	wir uns
+set	ihr euch
+set	euch euer
+set	sie ihnen
+set	Sie Ihnen

@@ -19,6 +19,13 @@ enum class ScoreStatus {
     FAILED = 2
 };
 
+// D-673 (Proofread Panel): another word at one place of a sentence. The place is given in bytes.
+struct SentenceVariant {
+    size_t start;
+    size_t length;
+    std::string word;
+};
+
 class FormScorer {
 public:
     // Limits of one context: the forms share one batch, every form needs a sequence of its own.
@@ -35,7 +42,20 @@ public:
     ScoreStatus score(const std::string & text, const std::vector<std::string> & forms,
         const std::function<bool()> & shouldAbort, std::vector<float> & scores);
 
+    // D-673: tells for every variant how much more likely the whole sentence is with it than as written, as a difference of log
+    // probabilities. The sentence follows [before], which ends without a space. A variant that is worse by more than [hopeless]
+    // after the text up to its own end gets -infinity, just as all but the [best] ones of one place.
+    ScoreStatus scoreSentence(const std::string & before, const std::string & sentence, const std::vector<SentenceVariant> & variants,
+        float hopeless, int best, const std::function<bool()> & shouldAbort, std::vector<float> & leads);
+
 private:
+    struct Path;
+
+    double logSum(const float * row) const;
+    ScoreStatus readSentence(const std::vector<llama_token> & tokens, size_t from, std::vector<Path> & paths, std::vector<double> & written,
+        llama_batch_ext * batch, const std::function<bool()> & shouldAbort);
+    ScoreStatus readPaths(std::vector<Path *> & paths, bool isTail, llama_batch_ext * batch, const std::function<bool()> & shouldAbort);
+
     std::vector<llama_token> tokenize(const std::string & text) const;
     ScoreStatus decode(llama_batch_ext * batch, const std::function<bool()> & shouldAbort);
     ScoreStatus sync(const std::string & text, llama_batch_ext * batch, const std::function<bool()> & shouldAbort);

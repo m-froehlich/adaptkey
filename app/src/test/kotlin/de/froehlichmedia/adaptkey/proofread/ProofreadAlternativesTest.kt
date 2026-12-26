@@ -1,0 +1,80 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Froehlich Media
+
+package de.froehlichmedia.adaptkey.proofread
+
+import de.froehlichmedia.adaptkey.proofread.ProofreadAlternatives.Source
+import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertFalse
+import org.junit.jupiter.api.Assertions.assertNotNull
+import org.junit.jupiter.api.Assertions.assertNull
+import org.junit.jupiter.api.Assertions.assertTrue
+import org.junit.jupiter.api.Test
+import java.io.File
+
+/** D-673: the alternatives of German words, taken from the repository's dictionary and the shipped language file. */
+class ProofreadAlternativesTest {
+    
+    private val language = checkNotNull(ProofreadLanguage.parse(File("src/main/assets/proofread/de.tsv").readText()))
+    private val alternatives = ProofreadAlternatives(ProofreadMeasurementTest.STORE, language)
+    
+    private fun of(word: String, isFirst: Boolean = false) = alternatives.of(word, isFirst)
+    
+    @Test
+    fun `confused words`() {
+        assertEquals(Source.CONFUSED, of("das")["dass"])
+        assertEquals(Source.CONFUSED, of("Seit", isFirst = true)["Seid"])
+        assertEquals(Source.CONFUSED, of("mich")["mir"])
+        assertFalse("wir" in of("mich"))
+    }
+    
+    @Test
+    fun `other forms of the same word`() {
+        assertEquals(Source.FORM, of("mein")["meinem"])
+        assertEquals(Source.FORM, of("Kinder")["Kindern"])
+        assertEquals(Source.FORM, of("kommen")["kommt"])
+        assertEquals(Source.FORM, of("verkaufen")["verkauft"])
+        assertEquals(Source.FORM, of("neuen")["neues"])
+        assertEquals(Source.FORM, of("Ältere", isFirst = true)["Älteren"])
+    }
+    
+    @Test
+    fun `nothing that would be just as right`() {
+        // Another tense or mood, another degree, a second spelling of the same form, an old form.
+        assertFalse("ging" in of("geht"))
+        assertFalse("wäre" in of("war"))
+        assertFalse("größere" in of("große"))
+        assertFalse("Theaterstückes" in of("Theaterstücks"))
+        assertFalse("Hause" in of("Haus"))
+        assertFalse("Kinder" in of("Kinder"))
+    }
+    
+    @Test
+    fun `small and capital letters`() {
+        assertEquals(Source.CASING, of("essen")["Essen"])
+        assertEquals(Source.CASING, of("flur")["Flur"])
+        assertFalse("Der" in of("der"))
+        assertFalse("essen" in of("Essen", isFirst = true))
+    }
+    
+    @Test
+    fun `only unknown words have neighbours`() {
+        assertEquals(Source.TYPO, of("Termn")["Termin"])
+        assertEquals(Source.TYPO, of("nohc")["noch"])
+        assertEquals(Source.TYPO, of("Abendschulle")["Abendschule"])
+        assertFalse(of("Tisch").containsValue(Source.TYPO))
+        assertTrue(alternatives.isUnknown("Antwrot"))
+        assertFalse(alternatives.isUnknown("Antwort"))
+    }
+    
+    @Test
+    fun `a language file needs an opening`() {
+        assertNull(ProofreadLanguage.parse("# nothing\nset\tdas dass"))
+        val parsed = ProofreadLanguage.parse("opening\tHello there.\r\ntitle\tMr Mrs\r\nset\tits it's\r\nset\tits his\r\n")
+        assertNotNull(parsed)
+        assertEquals("Hello there.", parsed?.opening)
+        assertEquals(setOf("mr", "mrs"), parsed?.titles)
+        assertEquals(setOf("it's", "his"), parsed?.confusedWith("its"))
+        assertEquals(emptySet<String>(), parsed?.confusedWith("hers"))
+    }
+}
