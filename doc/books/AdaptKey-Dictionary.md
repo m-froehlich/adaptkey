@@ -37,6 +37,9 @@ user decided. Started on 2026-12-25 with the German rounds of D-688 (Dictionary 
 | 66 | 208,510 | spelling and categories, first round |
 | 67 | 208,485 | categories derived from the sources |
 | 68 | 208,507 | the user's additions; confirmed on the phone on 2026-12-25 |
+| 74 | 208,507 | calibrated frequencies, contractions; built for publication with all languages |
+| 75 | 223,445 | missing everyday words (D-696), test pack |
+| 76 | 223,457 | the same with twelve words in today's spelling |
 
 ### 2026-12-24 — Word families and links
 
@@ -94,6 +97,28 @@ user decided. Started on 2026-12-25 with the German rounds of D-688 (Dictionary 
   very common word. The user decided for it.
 - Pack 68 tried on the phone by the user: "Das neue Paket war jetzt super."
 
+### 2026-12-26 — Missing everyday words (D-696)
+
+- **Trigger:** a measurement for autocorrect. "drinnen" was missing and became "dringen", although it is four times as common.
+- **Two causes:** `paradigms.tsv` has almost no uninflected words, because it was extracted for inflection; and the selection of D-688
+  only took words from 100 occurrences per billion words.
+- **Selection:** 15,060 words approved by the user, 14,950 added: 466 uninflected words, the rest participles, adjective forms, nouns and verb
+  forms. The limit of 50 is deliberate: more words bring less and less and let more slips pass as real words.
+- **Files:** `de/gap_words_d696.tsv` (the approved list), `gap_decisions_d696.txt` (what was changed or left out), `gap_words_d696.py`.
+- **Left out, 110:** spelling before 1996 ("plaziert"), slips ("Kommision"), names and English words, and 23 datives such as "Flusse", where
+  the umlaut of "Flüsse" was forgotten far more often than the old dative is meant.
+- **Measured** with the app's own code on 14,000 sentences: right words changed 294 → 215 of 111,596, slips repaired 5,123 → 5,113 of 14,000,
+  slips turned into another word 1,915 → 1,910. The test set stays at 99.2 %.
+- **Rules that came out of mistakes:**
+  - wordfreq writes "ss" for every "ß". The list had "gestreßte" with the count of "gestresste", which was missing too.
+    Twelve such words are now taken in today's spelling. The first check overlooked that, because Python's `casefold` also turns "ß" into "ss":
+    look words up by `lower`.
+  - A rare word can take the link of a common one. The dictionary has one row per word, and a row others are linked to keeps no link:
+    "Gewanne" would have cost "gewann" its link to "gewinnen". About 110 such words have no link now (`forms_exceptions.tsv`). Compare the links of the
+    old rows after every round.
+  - A new base form can make an old word its participle: "verscheiden" claimed "verschieden".
+- **Open:** 29 further forms now qualify because their base form is there ("drinsteht", "abgeguckt"); not added without the user's approval.
+
 ### Open
 
 - Import time and query time on the phone have not been measured.
@@ -139,3 +164,11 @@ user decided. Started on 2026-12-25 with the German rounds of D-688 (Dictionary 
   - News texts in Tagalog are full of English. Words from them count only if they are more common in Tagalog than in English.
   - Python and Kotlin make two characters of "İ" in lower case. Use `word_forms.lower` and, in the app, `formKey`.
 - **Open:** as before, a check by native speakers.
+
+### 2026-12-26 — Do the other languages have the German gap? (D-696)
+- **Tool:** `gap_check.py <code> <dumps folder>` lists common missing words and whether a source knows them. It changes nothing. The table with a
+  recommendation per language is in `doc/analysis/dictionary-gaps-languages.md`.
+- **Result:** English has the same gap ("tonight", "oops"). Ukrainian lacks a fifth of its common words with "є". Lithuanian, Slovak, Tagalog, Danish and
+  Norwegian lack words because their sources do. Uninflected words are no general problem.
+- **Lesson:** count missing words per letter of the alphabet. That is how the fault with "є" showed, which no other check had found.
+- **Open:** the user's approval. No dictionary but the German one was changed.

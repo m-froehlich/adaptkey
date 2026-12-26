@@ -56,6 +56,6 @@ Q19	3	-	lemma-link repair against a source with grammatical features	D-688	Q19	x
 Q20	5	-	form layer: word families with case, number, gender, person and tense	D-688	Q20	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x
 Q21	3	-	invented forms removed (generated forms no source and no text knows)	D-688	Q21	-	-	-	-	x	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	x	-	-	-	-	-	-	-	-	-	-	-
 Q22	2	-	hidden readings: missing noun, name and base-form readings behind a row	D-688	Q22	-	x	x	x	x	x	-	x	x	x	x	x	x	-	x	x	x	-	x	x	x	x	x	x	x	x	x	-	-	x	x	-
-Q23	3	-	vocabulary growth by frequency from a second corpus	D-688	Q23	-	x	x	x	x	x	-	x	-	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	-	x	x	x	-
+Q23	3	-	vocabulary growth by frequency from a second corpus	D-688 / D-696 (de, uninflected words and lower limit)	Q23	-	x	x	x	x	x	-	x	-	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	-	x	x	x	-
 Q24	3	-	spelling and categories of words with several readings, decided from sources and example sentences	D-688	Q24	-	-	-	-	x	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
 Q25	5	-	frequencies calibrated with an independent corpus; missing everyday words found with it	D-688	Q25	-	x	x	x	x	x	x	x	-	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	-	x	x	x	-

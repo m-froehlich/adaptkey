@@ -707,7 +707,9 @@ object LanguagePackCatalog {
             // (dict.tsv and bigram.tsv byte-equal to the sources, version 65 read back).
             // D-688: word families (`forms.tsv`, data level 2), repaired base-form links and revised frequencies; the word pairs are
             // cleaned. All packs were published together as version 74, above every test pack. Numbers: `dictionary-word-forms.md`.
-            version = 74,
+            // D-696: 14,950 everyday words that were missing, so that autocorrect changed them ("drinnen" to "dringen"). Numbers and
+            // decisions: `AdaptKey-Dictionary.md`.
+            version = 76,
             quality = 68,
             dataLevel = LanguagePackDataLevel.WORD_FORMS,
             // D-600: German is the base-notice reference - it has every German-booked core class by

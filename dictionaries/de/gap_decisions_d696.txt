@@ -1,0 +1,56 @@
+# D-696 (German Dictionary Gaps): decisions made when looking through gap_words_d696.tsv, read by gap_words_d696.py.
+# Words are separated by spaces.
+
+# Spelling before 1996. wordfreq writes "ss" for every "ß", so the count belongs to today's spelling, which was missing as well.
+[spelling]
+gestreßte=gestresste gestreßten=gestressten gepreßter=gepresster vermißtes=vermisstes gehaßten=gehassten bepißt=bepisst
+eingefaßte=eingefasste eingepreßt=eingepresst mißverstandene=missverstandene mißverstandenen=missverstandenen
+schußsichere=schusssichere Schulstreß=Schulstress
+
+# Spelling before 1996 where today's is in the dictionary already.
+[old spelling]
+plaziert deplaziert Plazieren behende Brennessel Brennesseln Känguruh Karamel Rolladen Rolläden Stillegung rauhes Geheimtip Platitüden
+Cocain
+
+# Slips, missing accents and forms that do not exist.
+[wrong]
+Appartment Appartments Austellung Brillianten Entgeld Kommision Millenials Standarts Dekollete Variete holterdipolter
+Autore Imperatore Seniore Kollega Spasse Zusehens Jemande wenigere nähesten hälft frägst schausten mauerer achttausender
+loschen Kummern furchte klarte verwohnen verfuhrt heuten lämmert einhaus
+
+# Names, brands and foreign words that only look like a German form.
+[name or foreign]
+AirPods Labello Volvos Yukos Solidarnosc Oppenheimers Robbens Pickens Esthers Renes Abers Schwieger Mönckebergstraße Concentus
+Cocaine Actress Traffics Deuts Corden Losers Overs flies holdem primes serene taker frankes alberten schele
+bohnet gallet grillet hallet muret
+
+[slur or spelling with a capital inside]
+Bimbos Tunten BremerInnen
+
+# Adjectives that german-pos-dict lists as nouns.
+[small]
+Alphanumerischen Apparativen Biedern Hydrodynamischen Protektionistischen Staatseigenen Staatsfeindlichen Weltgeschichtlichen
+
+# wordfreq does not tell the language: most of these are English.
+[frequency]
+just=20
+
+# Base forms the selection got wrong, mostly because two verbs share a form ("anführe": "anführen", not "anfahren").
+[link]
+anführe=anführen anführst=anführen aufführe=aufführen durchführst=durchführen düngt=düngen einführe=einführen Heuerten=Heuern Sängen=singen
+lauere=lauern mitführt=mitführen wegführt=wegführen heranführt= entlangführt= tränkt=tränken tränkte=tränken staken=
+buchener= gellen= dunkele=dunkel besonnte= besonnten= mehreres= hicks= huckepack=
+Kameraleuten=Kameraleute
+
+# "Fragens" made "das Fragen" a word family of its own, which then took "Umweltfragen" and eight more from "Umweltfrage".
+[harms a common word]
+Fragens
+
+# Families build_forms.py would guess wrongly from the last part of the word ("Mitfliegen" as a plural of "Fliege"); written to
+# extra_paradigms.tsv. A word alone is a nominalised infinitive, the others are word|gender|genitive|plural as in domain_words_d688.txt.
+[families]
+Mitfliegen Hinblättern Rausstellen Auflachen Ausklinken Aufquellen Aufschauen Auslüften Aussieben Ausstreichen Herumfliegen Kleinschneiden
+Aufschaukeln Auspendeln Dreinschauen Durchmessen Entgegensteuern Herausspielen Herbeisehnen Herbeiwünschen Herumhängen Hinhängen
+Rausschauen Vollspritzen
+Gelnhäuser|m|Gelnhäusers|= Prämierung|f|=|Prämierungen Wundertat|f|=|Wundertaten Härtefall|m|Härtefalls/Härtefalles|Härtefälle
+Deckplatte|f|=|Deckplatten Cerealie|f|=|Cerealien Nachklang|m|Nachklangs/Nachklanges|Nachklänge
