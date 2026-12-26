@@ -38,7 +38,8 @@ user decided. Started on 2026-12-25 with the German rounds of D-688 (Dictionary 
 | 67 | 208,485 | categories derived from the sources |
 | 68 | 208,507 | the user's additions; confirmed on the phone on 2026-12-25 |
 | 74 | 208,507 | calibrated frequencies, contractions; built for publication with all languages |
-| 75 | 223,445 | missing everyday words (D-696) |
+| 75 | 223,445 | missing everyday words (D-696), test pack |
+| 76 | 223,457 | the same with twelve words in today's spelling |
 
 ### 2026-12-24 — Word families and links
 
@@ -101,15 +102,17 @@ user decided. Started on 2026-12-25 with the German rounds of D-688 (Dictionary 
 - **Trigger:** a measurement for autocorrect. "drinnen" was missing and became "dringen", although it is four times as common.
 - **Two causes:** `paradigms.tsv` has almost no uninflected words, because it was extracted for inflection; and the selection of D-688
   only took words from 100 occurrences per billion words.
-- **Selection:** 15,060 words approved by the user, 14,938 added: 466 uninflected words, the rest participles, adjective forms, nouns and verb
+- **Selection:** 15,060 words approved by the user, 14,950 added: 466 uninflected words, the rest participles, adjective forms, nouns and verb
   forms. The limit of 50 is deliberate: more words bring less and less and let more slips pass as real words.
 - **Files:** `de/gap_words_d696.tsv` (the approved list), `gap_decisions_d696.txt` (what was changed or left out), `gap_words_d696.py`.
-- **Left out, 122:** spelling before 1996 ("gestreßte"), slips ("Kommision"), names and English words, and 23 datives such as "Flusse", where
+- **Left out, 110:** spelling before 1996 ("plaziert"), slips ("Kommision"), names and English words, and 23 datives such as "Flusse", where
   the umlaut of "Flüsse" was forgotten far more often than the old dative is meant.
-- **Measured** with the app's own code on 14,000 sentences: right words changed 294 → 216 of 111,596, slips repaired 5,123 → 5,113 of 14,000,
+- **Measured** with the app's own code on 14,000 sentences: right words changed 294 → 215 of 111,596, slips repaired 5,123 → 5,113 of 14,000,
   slips turned into another word 1,915 → 1,910. The test set stays at 99.2 %.
 - **Rules that came out of mistakes:**
-  - wordfreq writes "ss" for every "ß". "gestreßte" therefore has the count of "gestresste"; look at every new word with "ß".
+  - wordfreq writes "ss" for every "ß". The list had "gestreßte" with the count of "gestresste", which was missing too.
+    Twelve such words are now taken in today's spelling. The first check overlooked that, because Python's `casefold` also turns "ß" into "ss":
+    look words up by `lower`.
   - A rare word can take the link of a common one. The dictionary has one row per word, and a row others are linked to keeps no link:
     "Gewanne" would have cost "gewann" its link to "gewinnen". About 110 such words have no link now (`forms_exceptions.tsv`). Compare the links of the
     old rows after every round.

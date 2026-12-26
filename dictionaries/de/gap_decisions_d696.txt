@@ -1,9 +1,14 @@
 # D-696 (German Dictionary Gaps): decisions made when looking through gap_words_d696.tsv, read by gap_words_d696.py.
 # Words are separated by spaces.
 
-# Spelling before 1996, although wordfreq counts it together with today's: it writes "ss" for every "ß".
+# Spelling before 1996. wordfreq writes "ss" for every "ß", so the count belongs to today's spelling, which was missing as well.
+[spelling]
+gestreßte=gestresste gestreßten=gestressten gepreßter=gepresster vermißtes=vermisstes gehaßten=gehassten bepißt=bepisst
+eingefaßte=eingefasste eingepreßt=eingepresst mißverstandene=missverstandene mißverstandenen=missverstandenen
+schußsichere=schusssichere Schulstreß=Schulstress
+
+# Spelling before 1996 where today's is in the dictionary already.
 [old spelling]
-gestreßte gestreßten gepreßter vermißtes gehaßten bepißt eingefaßte eingepreßt mißverstandene mißverstandenen schußsichere Schulstreß
 plaziert deplaziert Plazieren behende Brennessel Brennesseln Känguruh Karamel Rolladen Rolläden Stillegung rauhes Geheimtip Platitüden
 Cocain
 

@@ -59,6 +59,7 @@ def main(write):
     rows = read("dict.tsv")
     chosen = decisions()
     extra = families(chosen.pop("families"))
+    respelled = dict(token.split("=") for token in chosen.pop("spelling"))
     small, frequencies = set(chosen.pop("small")), dict(token.split("=") for token in chosen.pop("frequency"))
     links = dict(token.split("=") for token in chosen.pop("link"))
     # A new word gets no link that repair_links.py would have to take back, see the end of forms_exceptions.tsv.
@@ -66,7 +67,7 @@ def main(write):
     links |= {word: lemma for word, lemma in word_forms.exceptions(HERE / "forms_exceptions.tsv")}
     dropped = {word: section for section, words in chosen.items() for word in words}
     approved = read("gap_words_d696.tsv")
-    unknown = (set(dropped) | small | set(frequencies) | decided) - {row[0] for row in approved}
+    unknown = (set(dropped) | small | set(frequencies) | set(respelled) | decided) - {row[0] for row in approved}
     if unknown:
         sys.exit(f"decisions about words that are not in the list: {sorted(unknown)}")
     known = {row[0].casefold(): row for row in rows}
@@ -76,6 +77,7 @@ def main(write):
             with_umlaut[key.translate(PLAIN)] = max(with_umlaut[key.translate(PLAIN)], int(row[1]))
     left, added = defaultdict(list), {}
     for word, frequency, tags, *lemma in approved:
+        word = respelled.get(word, word)
         if word in links:
             lemma = [links[word]] if links[word] else []
         if word in dropped:

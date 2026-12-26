@@ -208846,6 +208846,7 @@ geplatzten	9	ADJECTIVE
 gerösteten	9	ADJECTIVE
 gerühmten	9	ADJECTIVE
 gesenktem	9	ADJECTIVE
+gestresste	9	ADJECTIVE
 glaubet	9	VERB	glauben
 hatschi	9	OTHER
 herausfordernde	9	ADJECTIVE
@@ -209298,6 +209299,7 @@ geschichtsträchtige	6	ADJECTIVE	geschichtsträchtig
 geschichtsträchtigen	6	ADJECTIVE	geschichtsträchtig
 gesetzeskonform	6	ADJECTIVE
 gespendete	6	ADJECTIVE
+gestressten	6	ADJECTIVE
 gestrickten	6	ADJECTIVE
 gestrige	6	ADJECTIVE	gestrig
 gestrigen	6	ADJECTIVE	gestrig
@@ -209702,6 +209704,7 @@ geheimgehalten	5	ADJECTIVE
 gekaufter	5	ADJECTIVE
 gelingende	5	ADJECTIVE
 gepolter	5	ADJECTIVE
+gepresster	5	ADJECTIVE
 gepriesene	5	ADJECTIVE
 geradeheraus	5	OTHER
 geratener	5	ADJECTIVE
@@ -209767,6 +209770,7 @@ lärmende	5	ADJECTIVE
 lärmenden	5	ADJECTIVE
 markigen	5	ADJECTIVE	markig
 marktüblichen	5	ADJECTIVE
+missverstandene	5	ADJECTIVE
 mordenden	5	ADJECTIVE
 mosern	5	VERB
 motivierenden	5	ADJECTIVE
@@ -210501,6 +210505,7 @@ schockierendes	4	ADJECTIVE
 schreibender	4	ADJECTIVE
 schreiendes	4	ADJECTIVE
 schuldunfähig	4	ADJECTIVE
+schusssichere	4	ADJECTIVE
 schwebender	4	ADJECTIVE
 schwerbehinderter	4	ADJECTIVE
 schwerkrank	4	ADJECTIVE
@@ -210586,6 +210591,7 @@ verkrusteten	4	ADJECTIVE,VERB	verkrustet
 verlaufene	4	ADJECTIVE
 verleibt	4	ADJECTIVE,VERB
 verleimt	4	ADJECTIVE,VERB
+vermisstes	4	ADJECTIVE
 verpacktes	4	ADJECTIVE
 verpfuscht	4	ADJECTIVE,VERB
 verregnete	4	ADJECTIVE,VERB
@@ -210888,6 +210894,7 @@ Schrippen	3	NOUN	Schrippe
 Schrägheck	3	NOUN
 Schulerfolg	3	NOUN
 Schulrektor	3	NOUN
+Schulstress	3	NOUN
 Schwäbin	3	NOUN
 Seitenteilen	3	NOUN
 Selbststeuerung	3	NOUN
@@ -211107,6 +211114,7 @@ beklagter	3	ADJECTIVE
 belebendes	3	ADJECTIVE
 bellende	3	ADJECTIVE
 bellenden	3	ADJECTIVE
+bepisst	3	ADJECTIVE,VERB
 berufsbezogene	3	ADJECTIVE
 berufsbezogenen	3	ADJECTIVE
 beschlich	3	VERB	beschleichen
@@ -211173,6 +211181,7 @@ eingearbeitete	3	ADJECTIVE
 eingeblendeten	3	ADJECTIVE
 eingedroschen	3	ADJECTIVE
 eingefahrene	3	ADJECTIVE
+eingefasste	3	ADJECTIVE
 eingeheiratet	3	ADJECTIVE,VERB	einheiraten
 eingeholten	3	ADJECTIVE
 eingekauften	3	ADJECTIVE
@@ -211289,6 +211298,7 @@ gegangener	3	ADJECTIVE
 geglättete	3	ADJECTIVE
 gehacktem	3	ADJECTIVE
 gehasste	3	ADJECTIVE
+gehassten	3	ADJECTIVE
 gehauene	3	ADJECTIVE
 gehauenen	3	ADJECTIVE
 gehegte	3	ADJECTIVE
@@ -211496,6 +211506,7 @@ menschenfreundlich	3	ADJECTIVE
 menschenfreundliche	3	ADJECTIVE
 ministerielle	3	ADJECTIVE
 ministeriellen	3	ADJECTIVE
+missverstandenen	3	ADJECTIVE
 mitfahrenden	3	ADJECTIVE
 mitgebrachtes	3	ADJECTIVE
 mitwirkender	3	ADJECTIVE
@@ -217716,6 +217727,7 @@ eingemachtes	2	ADJECTIVE
 eingemauerten	2	ADJECTIVE
 eingenetzt	2	ADJECTIVE,VERB	einnetzen
 eingepfarrt	2	ADJECTIVE,VERB
+eingepresst	2	ADJECTIVE,VERB
 eingerannt	2	ADJECTIVE,VERB	einrennen
 eingerastet	2	ADJECTIVE,VERB	einrasten
 eingereichter	2	ADJECTIVE
