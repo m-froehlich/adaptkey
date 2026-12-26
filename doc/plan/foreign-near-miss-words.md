@@ -1,7 +1,7 @@
 # AdaptKey — Plan: Foreign Near-Miss Words (D-687)
 
 **Status: OPEN — plan created 2026-12-24 (D-687), direction agreed with the user in the planning chat
-of the same day. No code yet. BLOCKED by a prerequisite: the "ich"/"och" fix (§2) must land first.**
+of the same day. No code yet. The prerequisite, the "ich"/"och" fix (§2), is in since 1.6.13; its device round is pending.**
 
 Origin: the user typed "bitte", the second "t" did not register, and "bite" stayed uncorrected because it
 is an English word. "day" for "das" is the same class. The user wants English words in German text to
@@ -51,19 +51,17 @@ deliberate English word.
 
 ## 2. Prerequisite: the "ich"/"och" fix
 
-**This plan must not be implemented before the wrong correction "ich" → "och" is fixed.** §3.2 uses the tap
-position as evidence, and exactly that evidence is currently unreliable:
+**Fixed in 1.6.13 (D-039-followup (Known Words Stay)), device round pending.** §3.2 uses the tap position as
+evidence, and exactly that evidence was unreliable:
 
 - `resolveKey()` scores a tap with narrow per-direction offset caps. `rawCoordinateCorrection()` (D-039
-  (Raw-Coordinate Per-Character Correction)) scores the same tap again through `charKeyGeometry()`, which
-  does not carry these caps, so the default of 0.5 applies. The second score can therefore prefer another
-  key than the one that was typed, although nothing new is known.
-- With `gap >= 0` the result is returned before the known-word protection is checked.
+  (Raw-Coordinate Per-Character Correction)) scored the same tap again through `charKeyGeometry()`, which
+  does not carry these caps, so the default of 0.5 applied. The second score could therefore prefer another
+  key than the one that was typed, although nothing new was known.
+- With `gap >= 0` the result was returned before the known-word protection was checked.
 
-Status 2026-12-24: cause analysed in a side session, a fix is drafted as a patch but neither applied,
-compiled nor tested, and it awaits the user's go. It runs as a follow-up to D-039, not under this number.
-What this plan needs from it: the evidence in §3.2 and the original key resolution must use the same
-candidates and caps.
+Both are corrected. §3.2 must take its evidence from `AdaptKeyboardView.charResolveCandidates()`, the same
+candidates and caps the key resolution uses.
 
 ## 3. The mechanism
 

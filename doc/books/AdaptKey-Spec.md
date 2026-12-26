@@ -634,11 +634,17 @@ not merely a borrowed cap: each candidate now also carries the exact gap between
 for the key actually resolved and its runner-up at that tap (previously computed only to *rank* candidates,
 then discarded). A non-negative gap - the touch model's own top pick for that exact tap already disagreed with
 what was resolved - is direct evidence about which key was actually pressed, not a guess from spelling
-closeness, and is trusted outright, past both the ordinary prefix-shift caution and A-01's known-word ratio
-requirement alike; this app's own founding touch-evidence signal (T-01/T-03) earns real weight for the first
-time here. An ordinary (negative) gap keeps exactly the previous ratio-based protection for an already-known
+closeness, and is trusted past the ordinary prefix-shift caution; this app's own founding touch-evidence
+signal (T-01/T-03) earns real weight for the first time here. An ordinary (negative) gap keeps exactly the previous ratio-based protection for an already-known
 typed word, and gains the same `prefixShiftsAway` cap every other correction mechanism already has for an
 unknown one.
+
+D-039-followup: **a real typed word is protected (A-01) whatever the gap says** - `"ich"` was silently replaced by
+`"och"`. This covers known words and the inflected forms only the form layer knows (D-688); as everywhere, a known
+word gives way only to a dramatically more frequent one. The gap itself was an artefact: the tap was scored again
+with the model's general 0.5 offset cap, while the original resolution had used the tighter direction-specific
+ones, so the same tap could go to another key. Both now score the same candidates
+(`AdaptKeyboardView.charResolveCandidates`), and a non-negative gap has become rare.
 
 ### T-04 - Typing Style (Explicit Selection, Load-Bearing for T-03)
 The typing style is **not** auto-detected from taps - it is chosen explicitly during onboarding/calibration

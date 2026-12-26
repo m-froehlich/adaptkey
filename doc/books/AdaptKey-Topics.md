@@ -60,6 +60,7 @@ Conventions:
 | D-037 | More Timid Word Learning | (dictionary, `learnWord`) |
 | D-038 | Correction Quality (First Char/Umlaut/Cost) | Correction Quality: First-Char, Umlaut-Initial, Cost-Ranked |
 | D-039 | Raw-Coordinate Per-Character Correction | Raw-Coordinate Per-Character Correction |
+| ↳ D-039-followup | Known Words Stay ("ich"/"och") | the tap is scored again with the same offset caps as at typing time, and strong touch evidence no longer replaces a real word |
 | D-040 | Digit in Word Is Kept | digit-in-word |
 | D-041 | Digits as Neighbours in Correction | Digits Are Ordinary Neighbour Characters in Correction |
 | D-042 | Number-Row Hit Zone Too Tall | Number-Row Hit Zone Too Tall *(bug)* |
