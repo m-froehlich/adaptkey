@@ -16,10 +16,12 @@ import java.io.BufferedReader
 import java.io.File
 import java.io.Writer
 import java.util.Locale
+import java.util.concurrent.ConcurrentHashMap
 
 /**
  * D-673: measures proofreading on whole texts with the real model; the release gate of `proofread-panel.md`. Runs only if
  * PROOFREAD_HOST names the program `scorer_server` of the measuring project and PROOFREAD_MODEL the model file.
+ * PROOFREAD_DUMP may name a file that receives the questions about the example texts and their answers, for the measuring app.
  *
  * The texts: `proofread/de_texts.txt`, whose first half was used for choosing rules and limits, `proofread/de_texts_2.txt`, written
  * later with names, lists and chat style, and the pairs with and without errors in `doc/examples/texts/de`. In the first two,
@@ -45,6 +47,9 @@ class ProofreadMeasurementTest {
         var millis = 0.0
             private set
         
+        /** Every question with its answer. */
+        val log = ArrayList<String>()
+        
         fun score(before: String, sentence: String, variants: List<SentenceVariant>): FormScores {
             fun bytes(from: Int, to: Int) = sentence.substring(from, to).toByteArray().size
             val places = variants.flatMap { listOf(bytes(0, it.start), bytes(it.start, it.start + it.length), it.word) }
@@ -56,6 +61,10 @@ class ProofreadMeasurementTest {
             }
             millis += answer[0].toDouble()
             tokens += answer[1].toInt()
+            log.add(listOf(
+                before.replace("\n", "\\n"), sentence, variants.joinToString("|") { "${it.start},${it.length},${it.word}" },
+                answer.drop(2).joinToString("|")
+            ).joinToString("\t"))
             return FormScores.Scored(answer.drop(2).map { if (it == "-inf") Float.NEGATIVE_INFINITY else it.toFloat() })
         }
         
@@ -89,11 +98,14 @@ class ProofreadMeasurementTest {
         }
     }
     
+    /** The files begin with a byte order mark and may have Windows line ends. */
+    private fun File.plainText(): String = readText().removePrefix("\uFEFF").replace("\r", "")
+    
     private fun pairs(): List<Text> {
         val files = listOf("../doc/examples/texts/de", "doc/examples/texts/de").map(::File).firstOrNull { it.isDirectory }?.listFiles().orEmpty()
         return files.filter { it.name.endsWith(WITH_ERRORS) }.sorted().map { file ->
             val name = file.name.removeSuffix(WITH_ERRORS)
-            Text("examples", name.take(2), file.readText().replace("\r", ""), File(file.parentFile, "$name.txt").readText().replace("\r", ""))
+            Text("examples", name.take(2), file.plainText(), File(file.parentFile, "$name.txt").plainText())
         }
     }
     
@@ -148,15 +160,23 @@ class ProofreadMeasurementTest {
         texts.sortedByDescending { it.clean.length }.forEach { text -> loads.minBy { load -> load.sumOf { it.clean.length } }.add(text) }
         val hosts = loads.map { Host(program, System.getenv("PROOFREAD_MODEL")) }
         var sentences = 0
+        val questions = ConcurrentHashMap<String, List<String>>()
         val outcomes = loads.indices.toList().parallelStream().map { at ->
             loads[at].map { text ->
+                val asked = hosts[at].log.size
                 val (inWritten, writtenCount) = check(text.written, hosts[at])
+                if (text.set == "examples") {
+                    questions[text.name] = hosts[at].log.drop(asked)
+                }
                 val (inClean, cleanCount) = check(text.clean, hosts[at])
                 synchronized(this) { sentences += writtenCount + cleanCount }
                 Outcome(text.set, text.name, text.clean.split(Regex("\\s+")).size, marks(text), inWritten, inClean)
             }
         }.toList().flatten().sortedBy { outcome -> texts.indexOfFirst { it.name == outcome.name } }
         hosts.forEach { it.close() }
+        System.getenv("PROOFREAD_DUMP")?.let { file ->
+            File(file).writeText(questions.toSortedMap().flatMap { (name, lines) -> lines.map { "$name\t$it" } }.joinToString("\n"))
+        }
         println("per sentence: ${hosts.sumOf { it.tokens } / sentences} tokens, ${(hosts.sumOf { it.millis } / sentences).toInt()} ms")
         for ((set, part) in outcomes.groupBy { it.set }) {
             for (limit in listOf(3f, 4f, 5f)) {
