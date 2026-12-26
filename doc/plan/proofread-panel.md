@@ -62,6 +62,8 @@ The user's calls of 2026-12-21/22, with the changes of 2026-12-24 marked:
 12. **CHANGED — the model is settled:** Qwen3 0.6B Base (the user's call; 1.7B costs too much memory and
     latency). Its runtime belongs to `llm-integration.md`.
 13. **NEW — the user-visible name is "Korrekturlesen"** wherever a name is shown (panel title, catalog).
+14. **The panel also runs with the LLM toggle switched OFF** (the user's call, 2026-12-26: "Ja, auch dann"). Opening
+    the panel is an explicit request; the toggle only governs the influence on typing. The gates of §2 still apply.
 
 ## 2. Preconditions and gates
 
@@ -312,8 +314,6 @@ already carries one.
 - Phase 0: the look, the bar/progress placement, "previous correction", the button on unreadable fields, the entry point on
   narrow rows.
 - Phase 0: incognito fields (offer the panel vs. hide it). The whole-field read goes one step beyond the current-line read.
-- The LLM toggle switched OFF: may the panel still run? Recommendation: yes, because opening the panel is an explicit
-  request, and the toggle is meant for the influence on the chips. To be confirmed by the user.
 - M2: does the preceding context remove the false alarms at sentence starts; does an error earlier in the text spoil
   later decisions.
 - Editor compatibility of the apply (styles and undo across `setSelection` + `commitText`), checked per device round.

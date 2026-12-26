@@ -373,7 +373,5 @@ noun leaves open ("in Säcke").
 
 ## 8. Open points
 
-1. Proofreading with the LLM toggle off: `proofread-panel.md` recommends allowing it, because the user starts it
-   explicitly. Recommended here as well; the toggle then switches off only what runs by itself.
-2. The dictionary packs of all 32 languages are published together, so the public release of 1.6.0 waits for them.
+1. The dictionary packs of all 32 languages are published together, so the public release of 1.6.0 waits for them.
    Development and device rounds can start after the German pilot.
