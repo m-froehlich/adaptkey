@@ -3999,6 +3999,31 @@ class AdaptKeyboardView @JvmOverloads constructor(
     }
     
     /**
+     * D-039-followup: the char keys exactly as [resolveKey] scores them - [charKeyGeometry] plus every
+     * direction-specific cap (D-133/D-233/D-397/D-649). Any re-scoring of a retained tap (T-02) must use this
+     * one: without the caps a learned offset counts further than it did at tap time, so the re-scoring could
+     * prefer a different key for the very same tap.
+     * 
+     * @return one capped [OffsetModel.Candidate] per char key; empty until the view is laid out
+     */
+    fun charResolveCandidates(): List<OffsetModel.Candidate> {
+        return keyRects
+            .filter { (key, _) -> key.code == KeyCode.CHAR }
+            .map { (key, rect) -> resolveCandidateFor(key, rect) }
+    }
+    
+    /** The candidate [resolveKey] scores for [key], with all direction-specific offset caps applied. */
+    private fun resolveCandidateFor(key: Key, rect: RectF): OffsetModel.Candidate {
+        return OffsetModel.Candidate(
+            key.id, rect.centerX(), rect.centerY(), rect.width() / 2f, rect.height() / 2f,
+            maxDownwardOffsetFactor = downwardOffsetFactorFor(key),
+            maxUpwardOffsetFactor = upwardOffsetFactorFor(key),
+            maxRightwardOffsetFactor = rightwardOffsetFactorFor(key),
+            maxLeftwardOffsetFactor = leftwardOffsetFactorFor(key)
+        )
+    }
+    
+    /**
      * D-377: Backspace's own geometry, for [de.froehlichmedia.adaptkey.suggestion.MissedBackspaceRecovery] -
      * mirrors [charKeyGeometry] exactly, just filtered to [KeyCode.DELETE] instead of [KeyCode.CHAR] (there is
      * always at most one). Null until the view is laid out, same as [charKeyGeometry] returning empty.
@@ -4346,15 +4371,7 @@ class AdaptKeyboardView @JvmOverloads constructor(
         }
         val model = offsetModel
         if (model != null) {
-            val candidates = keyRects.map { (key, rect) ->
-                OffsetModel.Candidate(
-                    key.id, rect.centerX(), rect.centerY(), rect.width() / 2f, rect.height() / 2f,
-                    maxDownwardOffsetFactor = downwardOffsetFactorFor(key),
-                    maxUpwardOffsetFactor = upwardOffsetFactorFor(key),
-                    maxRightwardOffsetFactor = rightwardOffsetFactorFor(key),
-                    maxLeftwardOffsetFactor = leftwardOffsetFactorFor(key)
-                )
-            }
+            val candidates = keyRects.map { (key, rect) -> resolveCandidateFor(key, rect) }
             val chosen = model.resolve(candidates, x, y)
             if (chosen != null) {
                 val match = keyRects.firstOrNull { it.first.id == chosen.id }

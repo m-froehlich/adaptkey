@@ -6,6 +6,7 @@ package de.froehlichmedia.adaptkey.suggestion
 import de.froehlichmedia.adaptkey.touch.OffsetModel
 import de.froehlichmedia.adaptkey.touch.TapPoint
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 
@@ -51,6 +52,40 @@ class RawCoordinateCorrectionTest {
         val gap = RawCoordinateCorrection.respellings("ax", taps, candidates, OffsetModel()).first().gap
         
         assertTrue(gap < 0.0)
+    }
+    
+    @Test
+    fun `D-039-followup - a protected known word is never replaced, even on strong touch evidence`() {
+        val match = RawCoordinateCorrection.Respelling("och", 0.11)
+        
+        assertFalse(RawCoordinateCorrection.mayApply(match, typedIsProtected = true, prefixShiftsAway = false, autoApplyThreshold = 0.75))
+    }
+    
+    @Test
+    fun `D-039-followup - known words and real inflected forms are protected, unless the candidate is far more frequent`() {
+        val provider = object : SuggestionProvider {
+            override fun suggestionsFor(input: String, previousWord: String?, previousPreviousWord: String?, includeExpensiveFallbacks: Boolean, bundledOnly: Boolean, isCancelled: () -> Boolean): List<Suggestion> = emptyList()
+            override fun frequencyOf(word: String): Long = 0L
+            override fun autocorrectFor(input: String, previousWord: String?, bundledOnly: Boolean): String? = null
+            override fun isKnownWord(word: String): Boolean = word == "ich" || word == "due"
+            override fun shouldOverrideKnownWord(word: String, candidate: String): Boolean = word == "due"
+            override fun isUsualForm(word: String): Boolean = word == "gestelzt"
+        }
+        
+        assertTrue(RawCoordinateCorrection.isProtected("ich", "och", provider))
+        assertTrue(RawCoordinateCorrection.isProtected("gestelzt", "gestellt", provider))
+        assertFalse(RawCoordinateCorrection.isProtected("due", "die", provider))
+        assertFalse(RawCoordinateCorrection.isProtected("ivh", "ich", provider))
+    }
+    
+    @Test
+    fun `D-473 - strong touch evidence on an unprotected token looks past the prefix caution, ordinary evidence does not`() {
+        val strong = RawCoordinateCorrection.Respelling("abspringen", 0.0)
+        val ordinary = RawCoordinateCorrection.Respelling("abspringen", -0.1)
+        
+        assertTrue(RawCoordinateCorrection.mayApply(strong, typedIsProtected = false, prefixShiftsAway = true, autoApplyThreshold = 0.75))
+        assertFalse(RawCoordinateCorrection.mayApply(ordinary, typedIsProtected = false, prefixShiftsAway = true, autoApplyThreshold = 0.75))
+        assertTrue(RawCoordinateCorrection.mayApply(ordinary, typedIsProtected = false, prefixShiftsAway = false, autoApplyThreshold = 0.75))
     }
     
     @Test

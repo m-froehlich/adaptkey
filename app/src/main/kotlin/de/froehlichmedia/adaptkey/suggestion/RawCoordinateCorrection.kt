@@ -3,6 +3,7 @@
 
 package de.froehlichmedia.adaptkey.suggestion
 
+import de.froehlichmedia.adaptkey.dictionary.CorrectionConfidence
 import de.froehlichmedia.adaptkey.touch.OffsetModel
 import de.froehlichmedia.adaptkey.touch.TapPoint
 
@@ -48,7 +49,8 @@ object RawCoordinateCorrection {
      * @param token the composing token as typed (original case preserved in the output)
      * @param taps the raw `ACTION_DOWN` tap for each character, same order and length as [token]; a length
      *   mismatch (e.g. a desync after an edit) yields no candidates rather than risk a wrong substitution
-     * @param keyCandidates every char key's geometry (id `"c:<char>"`), from the layout active while typing
+     * @param keyCandidates every char key's geometry (id `"c:<char>"`), from the layout active while typing,
+     *   with the same offset caps the original resolution used (D-039-followup)
      * @param offsetModel the personal offset model (T-03) used to score candidates; an untrained model still
      *   works (falls back to plain geometry, see [OffsetModel.rankedCandidates])
      * @return respellings ordered best-first; empty when the input is too short or inconsistent
@@ -80,6 +82,40 @@ object RawCoordinateCorrection {
             scored.add(Respelling(respelling, runnerUpScore - actualScore))
         }
         return scored.sortedByDescending { it.gap }
+    }
+    
+    /**
+     * A-01: whether [typed] is a real word that [candidate] may not replace. autocorrectFor enforces the same, but
+     * returns null for a protected word just like for "no correction found" - this fallback must not take that as
+     * "try harder". A known word loses its protection only (§44) if it is dramatically rarer than [candidate].
+     * 
+     * @param typed the token as typed
+     * @param candidate the known word that would replace it
+     * @param provider the dictionary of the active language
+     * 
+     * @return true when [typed] has to stay
+     */
+    fun isProtected(typed: String, candidate: String, provider: SuggestionProvider): Boolean {
+        return if (provider.isKnownWord(typed)) !provider.shouldOverrideKnownWord(typed, candidate) else provider.isUsualForm(typed)
+    }
+    
+    /**
+     * Whether [match] may silently replace the typed token. D-039-followup: a protected known word (A-01) is
+     * never replaced, whatever the touch evidence says ("ich" -> "och"). For any other token a non-negative
+     * [Respelling.gap] is trusted outright (D-473), an ordinary one has to clear [autoApplyThreshold].
+     * 
+     * @param match the candidate respelling, already verified to be a known word
+     * @param typedIsProtected [isProtected]'s result for this typed/candidate pair
+     * @param prefixShiftsAway [CorrectionConfidence.prefixShiftsAway]'s result for this typed/candidate pair
+     * @param autoApplyThreshold the active aggressiveness level's silent-apply threshold
+     * 
+     * @return true when the replacement may be applied
+     */
+    fun mayApply(match: Respelling, typedIsProtected: Boolean, prefixShiftsAway: Boolean, autoApplyThreshold: Double): Boolean {
+        if (typedIsProtected) {
+            return false
+        }
+        return match.gap >= 0.0 || CorrectionConfidence.forRawCoordinateCorrection(prefixShiftsAway) >= autoApplyThreshold
     }
     
     private fun keyId(c: Char): String {

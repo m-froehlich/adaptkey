@@ -8143,10 +8143,10 @@ class AdaptKeyService : InputMethodService() {
      * substitution ([provider.bestCorrectionFor] already declines this exact pair for that reason, at
      * confidence 0.55). Two tiers now, both keyed off [RawCoordinateCorrection.Respelling.gap]:
      * - **Strong touch evidence** (`gap >= 0` - the touch model's own top pick for that exact tap already
-     *   disagreed with what was resolved): trusted outright, past both the prefix caution below and A-01's
-     *   known-word ratio requirement alike - this is direct evidence about which key was actually pressed,
-     *   not a guess from spelling closeness, and this app's own founding signal (T-01/T-02/T-03) earns real
-     *   weight for it.
+     *   disagreed with what was resolved): trusted past the prefix caution below - this is direct evidence
+     *   about which key was actually pressed, not a guess from spelling closeness, and this app's own
+     *   founding signal (T-01/T-02/T-03) earns real weight for it. D-039-followup: no longer past A-01 - a
+     *   real word stays protected in both tiers ("ich" was replaced by "och").
      * - **Ordinary evidence** (`gap < 0`, ambiguous but not overturning): unchanged behaviour otherwise -
      *   [CorrectionConfidence.forRawCoordinateCorrection]'s own prefix cap for an unknown [typed], the
      *   existing [provider.shouldOverrideKnownWord] ratio check for a known one.
@@ -8156,31 +8156,17 @@ class AdaptKeyService : InputMethodService() {
      */
     private fun rawCoordinateCorrection(typed: String): String? {
         val model = offsetModel ?: return null
-        val geometry = keyboardView?.charKeyGeometry() ?: return null
+        val geometry = keyboardView?.charResolveCandidates() ?: return null
         val match = RawCoordinateCorrection.respellings(typed, composingTaps, geometry, model)
             .firstOrNull { provider.isKnownWord(it.word) } ?: return null
-        if (match.gap >= 0.0) {
-            return match.word
+        val typedIsProtected = RawCoordinateCorrection.isProtected(typed, match.word, provider)
+        val prefixShiftsAway = CorrectionConfidence.prefixShiftsAway(typed.lowercase(), match.word.lowercase())
+        val applies = RawCoordinateCorrection.mayApply(match, typedIsProtected, prefixShiftsAway, settings.autocorrectAggressiveness.autoApplyThreshold)
+        diag("AdaptKeyJitter") {
+            "rawCoordinateCorrection: typed=\"$typed\" candidate=\"${match.word}\" gap=${match.gap} " +
+                "typedIsProtected=$typedIsProtected prefixShiftsAway=$prefixShiftsAway applies=$applies"
         }
-        val confidence = CorrectionConfidence.forRawCoordinateCorrection(
-            CorrectionConfidence.prefixShiftsAway(typed.lowercase(), match.word.lowercase())
-        )
-        if (confidence < settings.autocorrectAggressiveness.autoApplyThreshold) {
-            return null
-        }
-        // A-01: never override a word that is already valid (autocorrectFor enforces this too, but it
-        // returns null for a known word just like it does for "no correction found" - this fallback must
-        // not then reinterpret that as "try harder") - except (§44) when the typed word is itself
-        // dramatically rarer than [candidate], matching autocorrectFor's own A-01 override so the two paths
-        // agree rather than one silently re-protecting what the other already decided to correct.
-        if (provider.isKnownWord(typed)) {
-            if (!provider.shouldOverrideKnownWord(typed, match.word)) {
-                return null
-            }
-        } else if (provider.isUsualForm(typed)) {
-            return null
-        }
-        return match.word
+        return if (applies) match.word else null
     }
     
     /**
