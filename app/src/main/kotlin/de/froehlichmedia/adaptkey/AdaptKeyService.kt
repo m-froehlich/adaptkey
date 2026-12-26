@@ -160,6 +160,7 @@ import de.froehlichmedia.adaptkey.onboarding.FeatureTipStore
 import de.froehlichmedia.adaptkey.onboarding.GestureTipQueue
 import de.froehlichmedia.adaptkey.onboarding.OnboardingStore
 import de.froehlichmedia.adaptkey.onboarding.OnboardingView
+import de.froehlichmedia.adaptkey.prediction.AutocorrectBrake
 import de.froehlichmedia.adaptkey.prediction.CasusAssistant
 import de.froehlichmedia.adaptkey.prediction.CasusContext
 import de.froehlichmedia.adaptkey.prediction.CasusEngine
@@ -406,6 +407,16 @@ class AdaptKeyService : InputMethodService() {
     
     private val llmStatistics by lazy { LlmStatistics.of(this) }
     
+    /** D-695: a correction the mini-LLM is asked about. */
+    private data class BrakeQuestion(val text: String, val typed: String, val correction: String)
+    
+    /** The latest question; an older one still waiting is dropped. */
+    @Volatile
+    private var brakeQuestion: BrakeQuestion? = null
+    
+    /** The question the mini-LLM has answered in favour of the typed word. */
+    private var brakeKept: BrakeQuestion? = null
+    
     /** The words in the bar at the last count, so that each one counts once as long as it stays there. */
     private var countedChips = emptySet<String>()
     
@@ -437,7 +448,7 @@ class AdaptKeyService : InputMethodService() {
         val input: String,
         val candidates: List<Suggestion>,
         val extras: List<Suggestion>,
-        val pending: String?,
+        var pending: String?,
         val ambiguousCasing: List<SuggestionController.DisplayItem>
     ) {
         
@@ -1429,6 +1440,50 @@ class AdaptKeyService : InputMethodService() {
             llmStatistics.add(LlmStatistics.Count.CHIPS to added.size.toLong(), LlmStatistics.Count.LLM_CHIPS to added.count { it.fromLlm }.toLong())
         }
     }
+    
+    /**
+     * D-695: asks the mini-LLM whether the typed word should stay, see [AutocorrectBrake]. Nothing waits for the answer: a word
+     * boundary that comes first corrects as before. Restored umlauts are not asked about; there the typed word is no word.
+     *
+     * @param typed the word as typed so far
+     * @param correction the word autocorrect would write instead
+     */
+    private fun askBrake(typed: String, correction: String) {
+        val folding = diacriticFoldingFor(activeLanguage)
+        if (composing.toString() != typed || !canAskLlm() || folding.fold(typed.lowercase()) == folding.fold(correction.lowercase())) {
+            return
+        }
+        val question = BrakeQuestion(textBeforeToken() ?: return, typed, correction)
+        if (question == brakeQuestion) {
+            return
+        }
+        brakeQuestion = question
+        keepLlmWarm()
+        runLlm {
+            if (brakeQuestion === question) {
+                val spellings = AutocorrectBrake.spellings(typed, correction)
+                val scores = (scoreForms(question.text, spellings, LlamaNwpEngine.SCORE_LIMIT_MS) as? FormScores.Scored)?.values
+                val keeps = scores != null && AutocorrectBrake.keeps(typed, correction, spellings.zip(scores).toMap())
+                handler.post { onBrakeAnswer(question, keeps) }
+            }
+        }
+    }
+    
+    private fun onBrakeAnswer(question: BrakeQuestion, keeps: Boolean) {
+        diag("AdaptKeySuggest") { "brake: ${question.typed} -> ${question.correction} keeps=$keeps" }
+        if (!keeps || brakeQuestion !== question || composing.toString() != question.typed) {
+            return
+        }
+        brakeKept = question
+        val words = typedWords?.takeIf { it.input == question.typed && it.pending != null } ?: return
+        // The bar no longer announces the correction. A capital letter that is due stays announced.
+        words.pending = capitalisation.capitalise(words.input, contextFor(words.input)).takeIf { it != words.input }
+        controller.update(words.input, fitCasus(casusWhileTyping(words.input), words.candidates, words.input) + words.extras, words.pending)
+        showSuggestions()
+    }
+    
+    /** Whether the mini-LLM has decided that the typed word is not to be corrected into this one. */
+    private fun isBraked(typed: String, correction: String?): Boolean = brakeKept?.let { it.typed == typed && it.correction == correction } ?: false
     
     /** The engine of the active dictionary. The returned function reads the dictionary and belongs in the background. */
     private fun casusEngine(): () -> CasusEngine? {
@@ -4547,6 +4602,8 @@ class AdaptKeyService : InputMethodService() {
         // D-536: same rule as clearComposing's own - the pending glide word dies with the field.
         glidePendingCommit = null
         glideFinalPass = null
+        brakeQuestion = null
+        brakeKept = null
         // D-563: same rule - the feature tip dies with the field, never resumes in the next one (the
         // shown flag is already persisted, so nothing is ever re-shown because of this).
         featureTips.onFieldFinished()
@@ -7754,9 +7811,11 @@ class AdaptKeyService : InputMethodService() {
         // D-404-followup: moved ahead of the split decision below (was previously computed only afterwards,
         // as a last resort once a split had already had its own, unprotected chance to win) - see trySplit's
         // own gating comment right below for why.
-        val autocorrected = bestCorrection?.word
+        // D-695: the mini-LLM prefers the typed word. Then no other search may rewrite it either.
+        val braked = bestCorrection != null && isBraked(typed, bestCorrection.word)
+        val autocorrected = bestCorrection?.word?.takeUnless { braked }
         val rawCorrectedStartedAt = SystemClock.uptimeMillis()
-        val rawCorrected = if (diacriticWord == null && !suppressAutocorrect && autocorrected == null) rawCoordinateCorrection(typed) else null
+        val rawCorrected = if (diacriticWord == null && !suppressAutocorrect && !braked && autocorrected == null) rawCoordinateCorrection(typed) else null
         val rawCorrectedMs = SystemClock.uptimeMillis() - rawCorrectedStartedAt
         val splitStartedAt = SystemClock.uptimeMillis()
         // D-226: suppressAutocorrect/knownElsewhere must veto a split exactly like it already vetoes
@@ -7784,7 +7843,7 @@ class AdaptKeyService : InputMethodService() {
         // autocorrected != null - any correction bestCorrection() actually returned already cleared that
         // exact threshold internally, so "found at all" and "confidence-cleared" are the same condition here.
         val split = if (
-            !CommitPlanner.splitAllowed(diacriticWord, autocorrected, rawCorrected, suppressAutocorrect, settings.autoSplitMode)
+            !CommitPlanner.splitAllowed(diacriticWord, autocorrected, rawCorrected, suppressAutocorrect || braked, settings.autoSplitMode)
         ) {
             null
         } else if (plan != null && plan.splitComputed) {
@@ -8790,6 +8849,9 @@ class AdaptKeyService : InputMethodService() {
         // (one edits without clearing the buffer, the other does not run clearComposing at all).
         glidePendingCommit = null
         glideFinalPass = null
+        // D-695: the answer belongs to this word in this sentence.
+        brakeQuestion = null
+        brakeKept = null
         // §125 / D-194 / D-215: not required for correctness (composingPreviewFor/expensiveSuggestionSeq are
         // always checked against the current composing text/generation before use) but avoids leaving a
         // pointless callback scheduled for a token that no longer exists.
@@ -9421,7 +9483,7 @@ class AdaptKeyService : InputMethodService() {
             // exactly as before.
             PendingPreview.resolve(
                 input,
-                precomputedPendingCandidate,
+                precomputedPendingCandidate.takeUnless { isBraked(input, it) },
                 foreignContext,
                 lowercaseCompetitor = if (includeExpensiveFallbacks) provider.competingLowercaseWord(input) else null
             ) {
@@ -9552,6 +9614,13 @@ class AdaptKeyService : InputMethodService() {
             CommitPlanner.plan(snapshot, input, SystemClock::uptimeMillis, isCancelled)
         }
         commitPlanExecutor.execute(task)
+        commitPlanExecutor.execute {
+            // As long as the letters are the beginning of a known word, the word is probably unfinished.
+            val correction = runCatching { task.get() }.getOrNull()?.bestCorrection?.word
+            if (correction != null && snapshot.store.unigramsByPrefix(input, 1).isEmpty()) {
+                handler.post { askBrake(input, correction) }
+            }
+        }
     }
     
     /**
@@ -9632,6 +9701,7 @@ class AdaptKeyService : InputMethodService() {
                     // D-346: the deferred search's result is about to be applied - the loading placeholder
                     // (if shown) will be replaced by the real results (or an empty bar) in refreshSuggestions.
                     expensiveSuggestionPending = false
+                    pendingCandidate?.let { askBrake(input, it) }
                     refreshSuggestions(
                         includeExpensiveFallbacks = true,
                         precomputedExpensiveCandidates = expanded,

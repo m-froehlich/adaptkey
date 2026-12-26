@@ -266,6 +266,31 @@ class CasusServiceRoboTest {
         assertFalse(view.llmRunning)
     }
     
+    /** Types "wir gehen diesig" with "riesig" in the dictionary, pauses, and ends the word. */
+    private fun typeUnknownWord(preferred: String): String {
+        native.preferred = setOf(preferred)
+        val store = field("dictionaryStore") as de.froehlichmedia.adaptkey.dictionary.DictionaryStore
+        type("wir gehen ")
+        listOf(store, field("dictionaryStore")).distinct().forEach { (it as InMemoryDictionaryStore).putWord(WordEntry("riesig", 9000L)) }
+        type("diesig")
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(500))
+        settle()
+        shadowOf(Looper.getMainLooper()).idle()
+        val pending = (field("controller") as SuggestionController).showsVerbatimChip
+        type(" ")
+        return connection.editable.toString().trim().substringAfterLast(' ') + if (pending) " announced" else ""
+    }
+    
+    @Test
+    fun `a correction the model finds much better is made`() {
+        assertEquals("riesig announced", typeUnknownWord("riesig"))
+    }
+    
+    @Test
+    fun `an unknown word that fits the sentence stays as typed`() {
+        assertEquals("diesig", typeUnknownWord("diesig"))
+    }
+    
     @Test
     fun `without the switch nothing is asked and nothing changes`() {
         val settings = field("settings") as de.froehlichmedia.adaptkey.settings.AdaptSettings
