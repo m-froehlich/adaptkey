@@ -482,6 +482,29 @@ in every prompt.
   publish phase of the cycle. GitHub release `v1.5.61` live with the asset exactly `AdaptKey.apk`
   (re-downloaded and sha256-verified byte-identical to the local build). F-Droid's bot is expected to
   generate the 746 entry MR on its next run (`AutoUpdateMode: Version`).
+- **2026-12-26: v1.6.14 (`versionCode` 769) released by RELEASE RECIPE** - 113 commits since v1.5.61 in
+  one step: the D-688 word-form layer rebuilt the dictionaries of all 32 languages (word families with
+  case/number/gender, calibrated frequencies, +17,549 German and +15,494 English everyday words,
+  2,366 invented forms removed), D-694 made the mini-LLM work across the board (case-correct chips and
+  completions, the autocorrect brake, glide-word choice, foreign near-miss corrections like
+  "bite" -> "bitte" - the round Claude Opus delivered the Qwen3 0.6B integration for), plus
+  D-690..D-698 and D-039 (glide stroke end, learned-word hygiene with stock-duplicate cleanup,
+  swapped-letter correction, space-bar protection, the learned-word donation form); versions
+  1.5.62-1.6.13 ride along untagged, untagged-intermediate precedent. Tag `v1.6.14` (annotated,
+  "AdaptKey 1.6.14") on `ea57699a`, the recipe/check-script commit after the D-687 closing docs
+  commit. Two fresh origin clones per the new recipe rule (native build changed since the last
+  release): `build/release-v1.6.14/` and - at a deliberately different depth -
+  `build/repro/deep/nested/second-clone-v1.6.14/`, both `--no-build-cache --no-configuration-cache`
+  with TEMP/TMP pinned to a short-path-free directory (the documented loopback trap); keystore copied
+  in and removed afterwards from both. The two APKs are byte-identical (sha256 932850ed...9fec20,
+  20,236,784 bytes) and `python doc/recipes/check_release_apk.py <A> <B>` ended PASSED: 925 zip
+  entries, ten native libraries all clean (no absolute or backslash paths, no .comment, no build-id,
+  16-KB pages on arm64; `libc++_shared.so` exempt as the NDK artifact) - the llama.cpp build now
+  ships split ggml/llama libraries with three armv8 CPU variants per ABI. versionCode 769/versionName
+  1.6.14 (aapt2-verified), cert `3201509b...ee3666e` unchanged (apksigner-verified), no
+  vcs/dependency-metadata block. GitHub release `v1.6.14` live with the asset exactly `AdaptKey.apk`
+  (re-downloaded and sha256-verified byte-identical to the local build). F-Droid's bot is expected to
+  generate the 769 entry MR on its next run (`AutoUpdateMode: Version`).
 - **Still open:**
   - The next release: tag it and follow the RELEASE RECIPE above - F-Droid picks up new tags automatically
     (`AutoUpdateMode: Version`, `UpdateCheckMode: Tags`), no new MR needed.
