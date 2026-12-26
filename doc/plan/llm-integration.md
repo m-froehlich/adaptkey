@@ -324,6 +324,8 @@ questions, all to the LLM, 115 to 306 ms); how often they answer in real use wil
   the 1900 mA while computing come from the first measurement (373 mA more at one word per second and about 0.2 s of computing each).
   The current itself is not measured in the keyboard: display and apps would drown out bursts of a quarter of a second.
   1.6.4 showed one line from 50 answered questions on; the user did not find it.
+  1.6.11 adds the prevented autocorrections, and the button in the settings that opens the screen is now called "Statistics & model"
+  instead of "Ready" or "Installed", which looked like a mere state.
 - **Texts and button** (1.6.5): the info text, its short forms, the amber tip and the onboarding sentence still promised words predicted by the
   LLM; they now describe the choice of forms, in all languages. The letters of the LLM button are amber.
 - **Sign that the LLM is running** (1.6.6, chosen by the user from rendered pictures): a short amber line in the space bar. A frame around the

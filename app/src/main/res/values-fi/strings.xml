@@ -210,7 +210,7 @@
     <string name="c10_summary">Pilkkuun päättyvän rivin (esim. sähköpostin tervehdyksen) jälkeen seuraava rivi ei ala isolla kirjaimella.</string>
     <string name="c06_model_pref_title">Mini-LLM (taso 3)</string>
     <string name="c06_model_pref_summary">Tarkistaa liukukirjoituksessa ja automaattisessa korjauksessa, mikä sana sopii lauseeseen. Saksassa se valitsee myös sanan muodon.</string>
-    <string name="c06_model_pref_ready">Valmis</string>
+    <string name="c06_model_pref_open">Tilastot ja malli</string>
     <string name="c06_model_pref_setup_now">Määritä nyt</string>
     <string name="c06_model_title">Mini-LLM</string>
     <string name="c06_model_details_title">Mini-LLM tarkemmin</string>
@@ -485,7 +485,6 @@
     <string name="d693_public">Tulee julkiseksi: %1$d</string>
     <string name="d693_copied">Kopioitu: %1$d. Liitä luettelo nyt lomakkeeseen.</string>
     <string name="d693_untick">Poista kaikki valinnat</string>
-    <string name="c06_model_pref_installed">Asennettu</string>
     <string name="c06_model_pref_runtime_failed">Käynnistys epäonnistui</string>
     <string name="c06_model_runtime_failed">Malli on asennettu, mutta sen käynnistys epäonnistui.</string>
     <string name="d694_llm_too_slow">Mini-LLM on tauolla, koska tämä puhelin vastaa liian hitaasti. Se yrittää uudelleen, kun näppäimistö käynnistyy uudelleen.</string>
@@ -494,6 +493,7 @@
     <string name="d694_stats_chips">Mini-LLM:n muuttamat ehdotukset</string>
     <string name="d694_stats_taps">Napautetut ehdotukset, joita Mini-LLM muutti</string>
     <string name="d694_stats_learned">Omista teksteistäsi tunnetut sanamuodot ilman Mini-LLM:ää</string>
+    <string name="d694_stats_prevented">Automaattiset korjaukset, jotka Mini-LLM esti</string>
     <string name="d694_stats_battery">Arvioitu akunkulutus päivässä (osuus täydestä latauksesta)</string>
     <string name="c06_model_import_wrong_file">Tuo tiedosto ei ole Qwen3 GGUF -malli. Valitse lataamasi mallitiedosto (se alkaa GGUF-muodon tunnisteella).</string>
     <string name="c06_model_imported_freed">Malli tuotu. Vanha mallitiedosto poistettiin automaattisesti (%1$s vapautui).</string>

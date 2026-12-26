@@ -210,7 +210,7 @@
     <string name="c10_summary">Vergul bilan tugagan qatordan keyin (masalan, e-pochtadagi salomlashuv) keyingi qator bosh harf bilan boshlanmaydi.</string>
     <string name="c06_model_pref_title">Mini-LLM (3-daraja)</string>
     <string name="c06_model_pref_summary">Surib yozishda va avtotuzatishda qaysi soʻz gapga mosligini tekshiradi. Nemis tilida soʻz shaklini ham tanlaydi.</string>
-    <string name="c06_model_pref_ready">Tayyor</string>
+    <string name="c06_model_pref_open">Statistika va model</string>
     <string name="c06_model_pref_setup_now">Hozir sozlash</string>
     <string name="c06_model_title">Mini-LLM</string>
     <string name="c06_model_details_title">Mini-LLM batafsil</string>
@@ -485,7 +485,6 @@
     <string name="d693_public">Hammaga ochiq bo‘ladi: %1$d</string>
     <string name="d693_copied">Nusxalandi: %1$d. Endi ro‘yxatni shaklga joylashtiring.</string>
     <string name="d693_untick">Barcha belgilarni olib tashlash</string>
-    <string name="c06_model_pref_installed">O‘rnatilgan</string>
     <string name="c06_model_pref_runtime_failed">Ishga tushirish amalga oshmadi</string>
     <string name="c06_model_runtime_failed">Model o‘rnatilgan, lekin ishga tushirish amalga oshmadi.</string>
     <string name="d694_llm_too_slow">Mini-LLM toʻxtatib turildi, chunki bu telefon juda sekin javob bermoqda. Klaviatura qayta ishga tushgach, yana urinib koʻradi.</string>
@@ -494,6 +493,7 @@
     <string name="d694_stats_chips">Mini-LLM oʻzgartirgan takliflar</string>
     <string name="d694_stats_taps">Tanlangan takliflardan Mini-LLM oʻzgartirganlari</string>
     <string name="d694_stats_learned">Mini-LLMsiz, oʻz matnlaringizdan maʼlum soʻz shakllari</string>
+    <string name="d694_stats_prevented">Mini-LLM oldini olgan avtotuzatishlar</string>
     <string name="d694_stats_battery">Kuniga taxminiy batareya sarfi (toʻliq quvvat ulushi)</string>
     <string name="c06_model_import_wrong_file">Bu fayl Qwen3 GGUF modeli emas. Iltimos, yuklab olingan model faylini tanlang (u GGUF format imzosi bilan boshlanadi).</string>
     <string name="c06_model_imported_freed">Model import qilindi. Eski model fayli avtomatik olib tashlandi (%1$s bolshatildi).</string>

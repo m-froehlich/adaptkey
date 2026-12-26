@@ -234,7 +234,7 @@
     <!-- C-06 tier-3 model management (browser download + file import). -->
     <string name="c06_model_pref_title">Mini-LLM (Tier 3)</string>
     <string name="c06_model_pref_summary">Prüft beim Glide-Typing und bei der Autokorrektur, welches Wort zum Satz passt. Im Deutschen wählt es auch die Wortform.</string>
-    <string name="c06_model_pref_ready">Bereit</string>
+    <string name="c06_model_pref_open">Statistik &amp; Modell</string>
     <string name="c06_model_pref_setup_now">Jetzt einrichten</string>
     <string name="c06_model_title">Mini-LLM</string>
     <string name="c06_model_details_title">Mini-LLM im Detail</string>
@@ -547,7 +547,6 @@
     <string name="d693_public">Wird öffentlich: %1$d</string>
     <string name="d693_copied">Kopiert: %1$d. Füge die Liste jetzt in das Formular ein.</string>
     <string name="d693_untick">Alle abwählen</string>
-    <string name="c06_model_pref_installed">Installiert</string>
     <string name="c06_model_pref_runtime_failed">Start fehlgeschlagen</string>
     <string name="c06_model_runtime_failed">Modell installiert, aber der Start ist fehlgeschlagen.</string>
     <string name="d694_llm_too_slow">Das Mini-LLM pausiert, weil dieses Handy zu langsam antwortet. Nach einem Neustart der Tastatur versucht es sich erneut.</string>
@@ -556,6 +555,7 @@
     <string name="d694_stats_chips">Vom Mini-LLM geänderte Chips</string>
     <string name="d694_stats_taps">Angetippte Chips, die das Mini-LLM geändert hat</string>
     <string name="d694_stats_learned">Wortformen aus deinen eigenen Texten, ohne Mini-LLM</string>
+    <string name="d694_stats_prevented">Vom Mini-LLM verhinderte Autokorrekturen</string>
     <string name="d694_stats_battery">Geschätzter Akkuverbrauch pro Tag (Anteil einer vollen Ladung)</string>
     <string name="c06_model_import_wrong_file">Diese Datei ist kein Qwen3-GGUF-Modell. Bitte wähle die heruntergeladene Modelldatei aus (sie beginnt mit der GGUF-Formatsignatur).</string>
     <string name="c06_model_imported_freed">Modell importiert. Die alte Modelldatei wurde automatisch entfernt (%1$s freigegeben).</string>

@@ -210,7 +210,7 @@
     <string name="c10_summary">Baada ya mstari unaoishia kwa koma (mf. salamu ya barua pepe), mstari unaofuata hauanzi kwa herufi kubwa.</string>
     <string name="c06_model_pref_title">Mini-LLM (kiwango cha 3)</string>
     <string name="c06_model_pref_summary">Katika uandishi wa kutelezesha na usahihishaji otomatiki, hukagua ni neno gani linalofaa sentensi. Kwa Kijerumani huchagua pia umbo la neno.</string>
-    <string name="c06_model_pref_ready">Tayari</string>
+    <string name="c06_model_pref_open">Takwimu na modeli</string>
     <string name="c06_model_pref_setup_now">Sanidi sasa</string>
     <string name="c06_model_title">Mini-LLM</string>
     <string name="c06_model_details_title">Mini-LLM kwa undani</string>
@@ -485,7 +485,6 @@
     <string name="d693_public">Yatakuwa ya umma: %1$d</string>
     <string name="d693_copied">Yamenakiliwa: %1$d. Sasa bandika orodha kwenye fomu.</string>
     <string name="d693_untick">Ondoa alama zote</string>
-    <string name="c06_model_pref_installed">Imesakinishwa</string>
     <string name="c06_model_pref_runtime_failed">Imeshindikuanza</string>
     <string name="c06_model_runtime_failed">Modeli imesakinishwa, ila kuanzisha kwake kumeshindikana.</string>
     <string name="d694_llm_too_slow">Mini-LLM imesitishwa kwa sababu simu hii inajibu polepole mno. Itajaribu tena baada ya kibodi kuanza upya.</string>
@@ -494,6 +493,7 @@
     <string name="d694_stats_chips">Mapendekezo yaliyobadilishwa na Mini-LLM</string>
     <string name="d694_stats_taps">Mapendekezo yaliyoguswa yaliyobadilishwa na Mini-LLM</string>
     <string name="d694_stats_learned">Maumbo ya maneno yanayojulikana kutoka maandishi yako mwenyewe, bila Mini-LLM</string>
+    <string name="d694_stats_prevented">Masahihisho ya otomatiki yaliyozuiwa na Mini-LLM</string>
     <string name="d694_stats_battery">Makadirio ya matumizi ya betri kwa siku (sehemu ya chaji kamili)</string>
     <string name="c06_model_import_wrong_file">Faili hiyo si modeli ya Qwen3 GGUF. Tafadhali chagua faili ya modeli uliyopakua (inaanza na sahii ya muundo wa GGUF).</string>
     <string name="c06_model_imported_freed">Modeli imeingizwa. Faili ya zamani ya modeli imeondolewa kiotomatiki (%1$s zimeachishwa).</string>

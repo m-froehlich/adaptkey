@@ -210,7 +210,7 @@
     <string name="c10_summary">Virgülle biten bir satırdan sonra (ör. bir e-posta hitabı) sonraki satır büyük harfle başlamaz.</string>
     <string name="c06_model_pref_title">Mini-LLM (3. katman)</string>
     <string name="c06_model_pref_summary">Kaydırarak yazarken ve otomatik düzeltmede hangi sözcüğün cümleye uyduğunu denetler. Almancada sözcüğün biçimini de seçer.</string>
-    <string name="c06_model_pref_ready">Hazır</string>
+    <string name="c06_model_pref_open">İstatistik ve model</string>
     <string name="c06_model_pref_setup_now">Şimdi kur</string>
     <string name="c06_model_title">Mini-LLM</string>
     <string name="c06_model_details_title">Mini-LLM ayrıntılı</string>
@@ -485,7 +485,6 @@
     <string name="d693_public">Herkese açık olacak: %1$d</string>
     <string name="d693_copied">Kopyalandı: %1$d. Şimdi listeyi forma yapıştır.</string>
     <string name="d693_untick">Tüm işaretleri kaldır</string>
-    <string name="c06_model_pref_installed">Yüklendi</string>
     <string name="c06_model_pref_runtime_failed">Başlatma başarısız</string>
     <string name="c06_model_runtime_failed">Model yüklendi, ancak başlatılamadı.</string>
     <string name="d694_llm_too_slow">Mini-LLM duraklatıldı, çünkü bu telefon çok yavaş yanıt veriyor. Klavye yeniden başladıktan sonra tekrar deneyecek.</string>
@@ -494,6 +493,7 @@
     <string name="d694_stats_chips">Mini-LLM’nin değiştirdiği öneriler</string>
     <string name="d694_stats_taps">Dokunulan önerilerden Mini-LLM’nin değiştirdikleri</string>
     <string name="d694_stats_learned">Mini-LLM olmadan, kendi metinlerinizden bilinen sözcük biçimleri</string>
+    <string name="d694_stats_prevented">Mini-LLM’nin engellediği otomatik düzeltmeler</string>
     <string name="d694_stats_battery">Tahmini günlük pil kullanımı (tam şarjın payı)</string>
     <string name="c06_model_import_wrong_file">Bu dosya bir Qwen3 GGUF modeli değil. Lütfen indirdiğiniz model dosyasını seçin (GGUF biçim imzasıyla başlar).</string>
     <string name="c06_model_imported_freed">Model içe aktarıldı. Eski model dosyası otomatik olarak kaldırıldı (%1$s boşaltıldı).</string>

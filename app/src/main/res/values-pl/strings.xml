@@ -210,7 +210,7 @@
     <string name="c10_summary">Po wierszu kończącym się przecinkiem (np. zwrot grzecznościowy w e-mailu) następny wiersz nie zaczyna się wielką literą.</string>
     <string name="c06_model_pref_title">Mini-LLM (poziom 3)</string>
     <string name="c06_model_pref_summary">Przy pisaniu gestem i w autokorekcie sprawdza, które słowo pasuje do zdania. W niemieckim wybiera też formę słowa.</string>
-    <string name="c06_model_pref_ready">Gotowe</string>
+    <string name="c06_model_pref_open">Statystyka i model</string>
     <string name="c06_model_pref_setup_now">Skonfiguruj teraz</string>
     <string name="c06_model_title">Mini-LLM</string>
     <string name="c06_model_details_title">Mini-LLM szczegółowo</string>
@@ -485,7 +485,6 @@
     <string name="d693_public">Będą publiczne: %1$d</string>
     <string name="d693_copied">Skopiowano: %1$d. Teraz wklej listę do formularza.</string>
     <string name="d693_untick">Odznacz wszystkie</string>
-    <string name="c06_model_pref_installed">Zainstalowany</string>
     <string name="c06_model_pref_runtime_failed">Uruchamianie nie powiodło się</string>
     <string name="c06_model_runtime_failed">Model zainstalowany, ale jego uruchomienie nie powiodło się.</string>
     <string name="d694_llm_too_slow">Mini-LLM jest wstrzymany, ponieważ ten telefon odpowiada zbyt wolno. Spróbuje ponownie po ponownym uruchomieniu klawiatury.</string>
@@ -494,6 +493,7 @@
     <string name="d694_stats_chips">Podpowiedzi zmienione przez Mini-LLM</string>
     <string name="d694_stats_taps">Wybrane podpowiedzi zmienione przez Mini-LLM</string>
     <string name="d694_stats_learned">Formy słów znane z Twoich tekstów, bez Mini-LLM</string>
+    <string name="d694_stats_prevented">Autokorekty, którym zapobiegł Mini-LLM</string>
     <string name="d694_stats_battery">Szacowane dzienne zużycie baterii (część pełnego naładowania)</string>
     <string name="c06_model_import_wrong_file">Ten plik nie jest modelem Qwen3 GGUF. Wybierz pobrany plik modelu (zaczyna się od sygnatury formatu GGUF).</string>
     <string name="c06_model_imported_freed">Model zaimportowany. Stary plik modelu został automatycznie usunięty (zwolniono %1$s).</string>

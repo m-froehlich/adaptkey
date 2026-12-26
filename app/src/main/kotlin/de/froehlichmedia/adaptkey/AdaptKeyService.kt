@@ -1436,6 +1436,17 @@ class AdaptKeyService : InputMethodService() {
     
     private fun canAskForCase(): Boolean = canAskLlm { it.caseProbe() != null }
     
+    /**
+     * Counts a finished word that autocorrect wanted to change.
+     *
+     * @param prevented whether the mini-LLM left it as typed
+     */
+    private fun countCorrection(prevented: Boolean) {
+        if (settings.llmEnabled && llmModelStamp != 0L) {
+            llmStatistics.add(LlmStatistics.Count.CORRECTIONS to 1L, LlmStatistics.Count.PREVENTED_CORRECTIONS to if (prevented) 1L else 0L)
+        }
+    }
+    
     /** Counts the words that are new in the bar, and those of them the mini-LLM changed. */
     private fun countChips(items: List<SuggestionController.DisplayItem>) {
         if (!settings.llmEnabled || llmModelStamp == 0L) {
@@ -7900,6 +7911,9 @@ class AdaptKeyService : InputMethodService() {
         }
         
         val corrected = diacriticWord ?: autocorrected ?: rawCorrected ?: typed
+        if (bestCorrection != null) {
+            countCorrection(braked)
+        }
         // D-172 (temporary diagnostic): reported that an unknown-but-clearly-close-to-a-common-word token
         // (e.g. "aks" -> "als") sometimes never autocorrects at all, despite every gate traced by hand
         // (cost, frequency, blacklist, foreign-language classification) looking like it should fire. The

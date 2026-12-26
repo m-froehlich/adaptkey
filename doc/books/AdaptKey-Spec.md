@@ -4669,7 +4669,8 @@ So far that is every language but German; in ten others the bar got worse with i
   mode, for a language it does not know, or after it has paused. It gives way to the dictionary update marker, which is blue, so that
   amber stands for the mini-LLM only.
 - **The model screen shows statistics of the last 7 days** (`LlmStatistics`): how many suggested words the mini-LLM changed, how many of
-  the tapped ones, how many word forms were known from the user's own texts, and the estimated battery use per day. A word counts once
+  the tapped ones, how many word forms were known from the user's own texts, how many of the
+  corrections autocorrect wanted to make at the end of a word it prevented, and the estimated battery use per day. A word counts once
   as long as it stays in the bar. The battery use is computing time (measured) times 1900 mA (measured roughly on a Pixel 9a), so other
   phones may differ; loading the model is not included. Only numbers per day are stored. The word sequences are those the
   next-word prediction has always learned, so deleting them there deletes them here.

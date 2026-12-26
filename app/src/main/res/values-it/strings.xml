@@ -210,7 +210,7 @@
     <string name="c10_summary">Dopo una riga che termina con una virgola (ad es. un saluto in un\'e-mail), la riga successiva non inizia con la maiuscola.</string>
     <string name="c06_model_pref_title">Mini-LLM (livello 3)</string>
     <string name="c06_model_pref_summary">Nella scrittura a scorrimento e nella correzione automatica controlla quale parola è adatta alla frase. In tedesco sceglie anche la forma della parola.</string>
-    <string name="c06_model_pref_ready">Pronto</string>
+    <string name="c06_model_pref_open">Statistiche e modello</string>
     <string name="c06_model_pref_setup_now">Configura ora</string>
     <string name="c06_model_title">Mini-LLM</string>
     <string name="c06_model_details_title">Il mini-LLM nel dettaglio</string>
@@ -485,7 +485,6 @@
     <string name="d693_public">Saranno pubbliche: %1$d</string>
     <string name="d693_copied">Copiate: %1$d. Ora incolla l\'elenco nel modulo.</string>
     <string name="d693_untick">Deseleziona tutto</string>
-    <string name="c06_model_pref_installed">Installato</string>
     <string name="c06_model_pref_runtime_failed">Avvio non riuscito</string>
     <string name="c06_model_runtime_failed">Modello installato, ma l’avvio non è riuscito.</string>
     <string name="d694_llm_too_slow">Il mini-LLM è in pausa perché questo telefono risponde troppo lentamente. Riproverà dopo il riavvio della tastiera.</string>
@@ -494,6 +493,7 @@
     <string name="d694_stats_chips">Suggerimenti modificati dal mini-LLM</string>
     <string name="d694_stats_taps">Suggerimenti toccati che il mini-LLM ha modificato</string>
     <string name="d694_stats_learned">Forme note dai tuoi testi, senza il mini-LLM</string>
+    <string name="d694_stats_prevented">Correzioni automatiche evitate dal mini-LLM</string>
     <string name="d694_stats_battery">Consumo stimato della batteria al giorno (quota di una carica completa)</string>
     <string name="c06_model_import_wrong_file">Quel file non è un modello GGUF Qwen3. Scegli il file del modello che hai scaricato (inizia con la firma del formato GGUF).</string>
     <string name="c06_model_imported_freed">Modello importato. Il vecchio file del modello è stato rimosso automaticamente (%1$s liberati).</string>

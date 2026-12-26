@@ -210,7 +210,7 @@
     <string name="c10_summary">Pagkatapos ng linyang nagtatapos sa kuwit (hal. bati sa isang email), ang susunod na linya ay hindi nagsisimula sa malaking letra.</string>
     <string name="c06_model_pref_title">Mini-LLM (tier 3)</string>
     <string name="c06_model_pref_summary">Sinusuri sa glide typing at autocorrect kung aling salita ang bagay sa pangungusap. Sa German, pinipili rin nito ang anyo ng salita.</string>
-    <string name="c06_model_pref_ready">Handa</string>
+    <string name="c06_model_pref_open">Estadistika at modelo</string>
     <string name="c06_model_pref_setup_now">I-set up ngayon</string>
     <string name="c06_model_title">Mini-LLM</string>
     <string name="c06_model_details_title">Mini-LLM nang detalyado</string>
@@ -485,7 +485,6 @@
     <string name="d693_public">Magiging pampubliko: %1$d</string>
     <string name="d693_copied">Nakopya: %1$d. I-paste na ngayon ang listahan sa form.</string>
     <string name="d693_untick">Alisin lahat ng check</string>
-    <string name="c06_model_pref_installed">Naka-install</string>
     <string name="c06_model_pref_runtime_failed">Nabigo ang pag-start</string>
     <string name="c06_model_runtime_failed">Naka-install ang model, ngunit nabigo itong i-start.</string>
     <string name="d694_llm_too_slow">Naka-pause ang mini-LLM dahil masyadong mabagal sumagot ang teleponong ito. Susubok itong muli kapag nag-restart ang keyboard.</string>
@@ -494,6 +493,7 @@
     <string name="d694_stats_chips">Mga mungkahing binago ng mini-LLM</string>
     <string name="d694_stats_taps">Mga tinapik na mungkahing binago ng mini-LLM</string>
     <string name="d694_stats_learned">Mga anyo ng salitang alam mula sa sarili mong mga teksto, nang walang mini-LLM</string>
+    <string name="d694_stats_prevented">Mga autocorrect na pinigilan ng mini-LLM</string>
     <string name="d694_stats_battery">Tinatayang konsumo ng baterya bawat araw (bahagi ng buong karga)</string>
     <string name="c06_model_import_wrong_file">Ang file na iyan ay hindi Qwen3 GGUF model. Pakipiliin ang na-download na model file (nagsisimula ito sa GGUF format signature).</string>
     <string name="c06_model_imported_freed">Na-import ang model. Ang lumang model file ay awtomatikong tinanggal (%1$s ang naiwalang-baya).</string>

@@ -210,7 +210,7 @@
     <string name="c10_summary">Po eilutės, pasibaigiančios kableliu (pvz., kreipinio laiške), kita eilutė nepradedama didžiąja raide.</string>
     <string name="c06_model_pref_title">Mini-LLM (3 lygis)</string>
     <string name="c06_model_pref_summary">Rašant braukimu ir taisant automatiškai tikrina, kuris žodis tinka sakiniui. Vokiečių kalba parenka ir žodžio formą.</string>
-    <string name="c06_model_pref_ready">Paruošta</string>
+    <string name="c06_model_pref_open">Statistika ir modelis</string>
     <string name="c06_model_pref_setup_now">Nustatyti dabar</string>
     <string name="c06_model_title">Mini-LLM</string>
     <string name="c06_model_details_title">Mini-LLM išsamiau</string>
@@ -485,7 +485,6 @@
     <string name="d693_public">Taps vieši: %1$d</string>
     <string name="d693_copied">Nukopijuota: %1$d. Dabar įklijuokite sąrašą į formą.</string>
     <string name="d693_untick">Atžymėti visus</string>
-    <string name="c06_model_pref_installed">Įdiegta</string>
     <string name="c06_model_pref_runtime_failed">Nepavyko paleisti</string>
     <string name="c06_model_runtime_failed">Modelis įdiegtas, tačiau jo paleisti nepavyko.</string>
     <string name="d694_llm_too_slow">Mini-LLM pristabdytas, nes šis telefonas atsako per lėtai. Jis bandys dar kartą, kai klaviatūra bus paleista iš naujo.</string>
@@ -494,6 +493,7 @@
     <string name="d694_stats_chips">Mini-LLM pakeisti pasiūlymai</string>
     <string name="d694_stats_taps">Paliesti pasiūlymai, kuriuos pakeitė Mini-LLM</string>
     <string name="d694_stats_learned">Iš jūsų pačių tekstų žinomos žodžių formos, be Mini-LLM</string>
+    <string name="d694_stats_prevented">Automatiniai taisymai, kuriems sutrukdė Mini-LLM</string>
     <string name="d694_stats_battery">Numatomos baterijos sąnaudos per dieną (visos įkrovos dalis)</string>
     <string name="c06_model_import_wrong_file">Šis failas nėra Qwen3 GGUF modelis. Pasirinkite atsisiųstą modelio failą (jis prasideda GGUF formato parašu).</string>
     <string name="c06_model_imported_freed">Modelis importuotas. Senas modelio failas automatiškai pašalintas (%1$s atlaisvinta).</string>

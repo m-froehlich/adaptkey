@@ -210,7 +210,7 @@
     <string name="c10_summary">Po řádku končícím čárkou (např. oslovení v e-mailu) další řádek nezačíná velkým písmenem.</string>
     <string name="c06_model_pref_title">Mini-LLM (úroveň 3)</string>
     <string name="c06_model_pref_summary">Při psaní tahem a u automatických oprav ověřuje, které slovo se hodí do věty. V němčině vybírá i tvar slova.</string>
-    <string name="c06_model_pref_ready">Připraveno</string>
+    <string name="c06_model_pref_open">Statistika a model</string>
     <string name="c06_model_pref_setup_now">Nastavit nyní</string>
     <string name="c06_model_title">Mini-LLM</string>
     <string name="c06_model_details_title">Mini-LLM podrobně</string>
@@ -485,7 +485,6 @@
     <string name="d693_public">Bude veřejné: %1$d</string>
     <string name="d693_copied">Zkopírováno: %1$d. Teď vložte seznam do formuláře.</string>
     <string name="d693_untick">Zrušit výběr</string>
-    <string name="c06_model_pref_installed">Nainstalováno</string>
     <string name="c06_model_pref_runtime_failed">Spuštění se nezdařilo</string>
     <string name="c06_model_runtime_failed">Model je nainstalován, ale jeho spuštění se nezdařilo.</string>
     <string name="d694_llm_too_slow">Mini-LLM je pozastaven, protože tento telefon odpovídá příliš pomalu. Zkusí to znovu po restartu klávesnice.</string>
@@ -494,6 +493,7 @@
     <string name="d694_stats_chips">Návrhy změněné Mini-LLM</string>
     <string name="d694_stats_taps">Klepnuté návrhy změněné Mini-LLM</string>
     <string name="d694_stats_learned">Tvary slov známé z vašich textů, bez Mini-LLM</string>
+    <string name="d694_stats_prevented">Automatické opravy, kterým zabránil Mini-LLM</string>
     <string name="d694_stats_battery">Odhadovaná denní spotřeba baterie (podíl plného nabití)</string>
     <string name="c06_model_import_wrong_file">Tento soubor není model Qwen3 GGUF. Vyberte prosím stažený soubor modelu (začíná podpisem formátu GGUF).</string>
     <string name="c06_model_imported_freed">Model importován. Starý soubor modelu byl automaticky odstraněn (uvolněno %1$s).</string>

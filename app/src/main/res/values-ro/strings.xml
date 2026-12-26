@@ -210,7 +210,7 @@
     <string name="c10_summary">După o linie care se termină cu virgulă (de ex. o formulă de adresare într-un e-mail), linia următoare nu începe cu majusculă.</string>
     <string name="c06_model_pref_title">Mini-LLM (nivelul 3)</string>
     <string name="c06_model_pref_summary">La tastarea prin glisare și la corectarea automată verifică ce cuvânt se potrivește propoziției. În germană alege și forma cuvântului.</string>
-    <string name="c06_model_pref_ready">Gata</string>
+    <string name="c06_model_pref_open">Statistică și model</string>
     <string name="c06_model_pref_setup_now">Configurează acum</string>
     <string name="c06_model_title">Mini-LLM</string>
     <string name="c06_model_details_title">Mini-LLM în detaliu</string>
@@ -485,7 +485,6 @@
     <string name="d693_public">Vor fi publice: %1$d</string>
     <string name="d693_copied">Copiate: %1$d. Acum lipește lista în formular.</string>
     <string name="d693_untick">Debifează tot</string>
-    <string name="c06_model_pref_installed">Instalat</string>
     <string name="c06_model_pref_runtime_failed">Pornirea a eșuat</string>
     <string name="c06_model_runtime_failed">Modelul este instalat, dar pornirea a eșuat.</string>
     <string name="d694_llm_too_slow">Mini-LLM este în pauză deoarece acest telefon răspunde prea lent. Va încerca din nou după repornirea tastaturii.</string>
@@ -494,6 +493,7 @@
     <string name="d694_stats_chips">Sugestii modificate de Mini-LLM</string>
     <string name="d694_stats_taps">Sugestii atinse pe care le-a modificat Mini-LLM</string>
     <string name="d694_stats_learned">Forme cunoscute din textele tale, fără Mini-LLM</string>
+    <string name="d694_stats_prevented">Autocorectări împiedicate de Mini-LLM</string>
     <string name="d694_stats_battery">Consum estimat de baterie pe zi (parte dintr-o încărcare completă)</string>
     <string name="c06_model_import_wrong_file">Fișierul acela nu este un model Qwen3 GGUF. Te rog alege fișierul modelului descărcat (începe cu semnătura formatului GGUF).</string>
     <string name="c06_model_imported_freed">Model importat. Vechiul fișier al modelului a fost eliminat automat (%1$s eliberați).</string>

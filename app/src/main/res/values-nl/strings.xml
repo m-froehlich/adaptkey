@@ -210,7 +210,7 @@
     <string name="c10_summary">Na een regel die op een komma eindigt (bijv. een aanhef in een mail) begint de volgende regel niet met een hoofdletter.</string>
     <string name="c06_model_pref_title">Mini-LLM (niveau 3)</string>
     <string name="c06_model_pref_summary">Controleert bij swipend typen en autocorrectie welk woord bij de zin past. In het Duits kiest hij ook de woordvorm.</string>
-    <string name="c06_model_pref_ready">Gereed</string>
+    <string name="c06_model_pref_open">Statistieken en model</string>
     <string name="c06_model_pref_setup_now">Nu instellen</string>
     <string name="c06_model_title">Mini-LLM</string>
     <string name="c06_model_details_title">De mini-LLM in detail</string>
@@ -485,7 +485,6 @@
     <string name="d693_public">Wordt openbaar: %1$d</string>
     <string name="d693_copied">Gekopieerd: %1$d. Plak de lijst nu in het formulier.</string>
     <string name="d693_untick">Alles uitvinken</string>
-    <string name="c06_model_pref_installed">Geïnstalleerd</string>
     <string name="c06_model_pref_runtime_failed">Starten mislukt</string>
     <string name="c06_model_runtime_failed">Model geïnstalleerd, maar het starten is mislukt.</string>
     <string name="d694_llm_too_slow">De mini-LLM is gepauzeerd omdat deze telefoon te langzaam antwoordt. Na een herstart van het toetsenbord probeert hij het opnieuw.</string>
@@ -494,6 +493,7 @@
     <string name="d694_stats_chips">Suggesties gewijzigd door de mini-LLM</string>
     <string name="d694_stats_taps">Aangetikte suggesties die de mini-LLM heeft gewijzigd</string>
     <string name="d694_stats_learned">Woordvormen bekend uit je eigen teksten, zonder de mini-LLM</string>
+    <string name="d694_stats_prevented">Autocorrecties voorkomen door de mini-LLM</string>
     <string name="d694_stats_battery">Geschat batterijverbruik per dag (deel van een volle lading)</string>
     <string name="c06_model_import_wrong_file">Dat bestand is geen Qwen3 GGUF-model. Kies het gedownloade modelbestand (het begint met de GGUF-formaathandtekening).</string>
     <string name="c06_model_imported_freed">Model geïmporteerd. Het oude modelbestand is automatisch verwijderd (%1$s vrijgemaakt).</string>

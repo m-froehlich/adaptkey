@@ -210,7 +210,7 @@
     <string name="c10_summary">Setelah baris yang diakhiri koma (mis. salam pembuka email), baris berikutnya tidak diawali huruf besar.</string>
     <string name="c06_model_pref_title">Mini-LLM (tingkat 3)</string>
     <string name="c06_model_pref_summary">Memeriksa kata mana yang cocok dengan kalimat saat mengetik dengan menggeser dan pada koreksi otomatis. Dalam bahasa Jerman, bentuk katanya juga dipilih.</string>
-    <string name="c06_model_pref_ready">Siap</string>
+    <string name="c06_model_pref_open">Statistik &amp; model</string>
     <string name="c06_model_pref_setup_now">Siapkan sekarang</string>
     <string name="c06_model_title">Mini-LLM</string>
     <string name="c06_model_details_title">Mini-LLM secara rinci</string>
@@ -485,7 +485,6 @@
     <string name="d693_public">Akan menjadi publik: %1$d</string>
     <string name="d693_copied">Disalin: %1$d. Sekarang tempelkan daftar ke formulir.</string>
     <string name="d693_untick">Hapus semua centang</string>
-    <string name="c06_model_pref_installed">Terpasang</string>
     <string name="c06_model_pref_runtime_failed">Gagal memulai</string>
     <string name="c06_model_runtime_failed">Model terpasang, tetapi gagal dimulai.</string>
     <string name="d694_llm_too_slow">Mini-LLM dijeda karena ponsel ini merespons terlalu lambat. Akan dicoba lagi setelah keyboard dimulai ulang.</string>
@@ -494,6 +493,7 @@
     <string name="d694_stats_chips">Saran yang diubah Mini-LLM</string>
     <string name="d694_stats_taps">Saran yang diketuk dan diubah Mini-LLM</string>
     <string name="d694_stats_learned">Bentuk kata yang dikenal dari teks Anda sendiri, tanpa Mini-LLM</string>
+    <string name="d694_stats_prevented">Koreksi otomatis yang dicegah Mini-LLM</string>
     <string name="d694_stats_battery">Perkiraan pemakaian baterai per hari (bagian dari daya penuh)</string>
     <string name="c06_model_import_wrong_file">File itu bukan model Qwen3 GGUF. Silakan pilih file model yang kamu unduh (diawali tanda tangan format GGUF).</string>
     <string name="c06_model_imported_freed">Model diimpor. File model lama dihapus otomatis (%1$s dibebaskan).</string>

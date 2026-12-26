@@ -288,7 +288,7 @@
     <!-- C-06 tier-3 model management (browser download + file import). -->
     <string name="c06_model_pref_title">Mini-LLM (tier 3)</string>
     <string name="c06_model_pref_summary">Checks in glide typing and autocorrect which word fits the sentence. In German it also chooses the word form.</string>
-    <string name="c06_model_pref_ready">Ready</string>
+    <string name="c06_model_pref_open">Statistics &amp; model</string>
     <string name="c06_model_pref_setup_now">Set up now</string>
     <string name="c06_model_title">Mini-LLM</string>
     <string name="c06_model_details_title">Mini-LLM in detail</string>
@@ -617,7 +617,6 @@
     <string name="d693_public">Will be public: %1$d</string>
     <string name="d693_copied">Copied: %1$d. Now paste the list into the form.</string>
     <string name="d693_untick">Untick all</string>
-    <string name="c06_model_pref_installed">Installed</string>
     <string name="c06_model_pref_runtime_failed">Start failed</string>
     <string name="c06_model_runtime_failed">Model installed, but starting it failed.</string>
     <string name="d694_llm_too_slow">The mini-LLM is paused because this phone answers too slowly. It tries again after the keyboard restarts.</string>
@@ -626,6 +625,7 @@
     <string name="d694_stats_chips">Suggested words changed by the mini-LLM</string>
     <string name="d694_stats_taps">Tapped suggestions changed by the mini-LLM</string>
     <string name="d694_stats_learned">Word forms known from your own texts, without the mini-LLM</string>
+    <string name="d694_stats_prevented">Autocorrections prevented by the mini-LLM</string>
     <string name="d694_stats_battery">Estimated battery use per day (share of a full charge)</string>
     <string name="c06_model_import_wrong_file">That file is not a Qwen3 GGUF model. Please pick the model file you downloaded (it starts with the GGUF format signature).</string>
     <string name="c06_model_imported_freed">Model imported. The old model file was removed automatically (%1$s freed).</string>

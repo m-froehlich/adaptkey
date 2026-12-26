@@ -281,6 +281,7 @@ class Tier3ModelActivity : SettingsScreenActivity() {
             share(R.string.d694_stats_chips, summary[Count.LLM_CHIPS], summary[Count.CHIPS]),
             share(R.string.d694_stats_taps, summary[Count.LLM_TAPS], summary[Count.TAPS]),
             share(R.string.d694_stats_learned, learned, learned + summary[Count.LLM_ANSWERS]),
+            share(R.string.d694_stats_prevented, summary[Count.PREVENTED_CORRECTIONS], summary[Count.CORRECTIONS]),
             "${getString(R.string.d694_stats_battery)}: ${integer.format(used)} mAh$charge"
         ).joinToString("\n")
     }

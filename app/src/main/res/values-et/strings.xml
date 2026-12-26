@@ -210,7 +210,7 @@
     <string name="c10_summary">Pärast komaga lõppevat rida (nt kirja pöördumine) ei alga järgmine rida suurtähega.</string>
     <string name="c06_model_pref_title">Mini-LLM (tase 3)</string>
     <string name="c06_model_pref_summary">Kontrollib libistades kirjutamisel ja automaatparanduses, milline sõna lausesse sobib. Saksa keeles valib ka sõna vormi.</string>
-    <string name="c06_model_pref_ready">Valmis</string>
+    <string name="c06_model_pref_open">Statistika ja mudel</string>
     <string name="c06_model_pref_setup_now">Seadista kohe</string>
     <string name="c06_model_title">Mini-LLM</string>
     <string name="c06_model_details_title">Mini-LLM üksikasjalikult</string>
@@ -485,7 +485,6 @@
     <string name="d693_public">Saab avalikuks: %1$d</string>
     <string name="d693_copied">Kopeeritud: %1$d. Kleebi nüüd loend vormi.</string>
     <string name="d693_untick">Eemalda kõik märked</string>
-    <string name="c06_model_pref_installed">Paigaldatud</string>
     <string name="c06_model_pref_runtime_failed">Käivitamine ebaõnnestus</string>
     <string name="c06_model_runtime_failed">Mudel on paigaldatud, kuid selle käivitamine ebaõnnestus.</string>
     <string name="d694_llm_too_slow">Mini-LLM on peatatud, sest see telefon vastab liiga aeglaselt. Pärast klaviatuuri taaskäivitamist proovib see uuesti.</string>
@@ -494,6 +493,7 @@
     <string name="d694_stats_chips">Mini-LLM-i muudetud soovitused</string>
     <string name="d694_stats_taps">Puudutatud soovitused, mida Mini-LLM muutis</string>
     <string name="d694_stats_learned">Sinu enda tekstidest teada sõnavormid, ilma Mini-LLM-ita</string>
+    <string name="d694_stats_prevented">Automaatparandused, mille Mini-LLM ära hoidis</string>
     <string name="d694_stats_battery">Hinnanguline akukulu päevas (osa täislaadimisest)</string>
     <string name="c06_model_import_wrong_file">See fail ei ole Qwen3 GGUF mudel. Palun vali allalaaditud mudelifail (see algab GGUF-vormingu allkirjaga).</string>
     <string name="c06_model_imported_freed">Mudel imporditud. Vana mudelifail eemaldati automaatselt (%1$s vabastati).</string>

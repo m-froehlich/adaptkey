@@ -210,7 +210,7 @@
     <string name="c10_summary">Después de una línea que termina en coma (p. ej. un saludo de correo), la línea siguiente no empieza en mayúscula.</string>
     <string name="c06_model_pref_title">Mini-LLM (nivel 3)</string>
     <string name="c06_model_pref_summary">Al escribir deslizando el dedo y en la autocorrección, comprueba qué palabra encaja en la frase. En alemán elige también la forma de la palabra.</string>
-    <string name="c06_model_pref_ready">Listo</string>
+    <string name="c06_model_pref_open">Estadísticas y modelo</string>
     <string name="c06_model_pref_setup_now">Configurar ahora</string>
     <string name="c06_model_title">Mini-LLM</string>
     <string name="c06_model_details_title">El mini-LLM en detalle</string>
@@ -485,7 +485,6 @@
     <string name="d693_public">Serán públicas: %1$d</string>
     <string name="d693_copied">Copiadas: %1$d. Ahora pega la lista en el formulario.</string>
     <string name="d693_untick">Desmarcar todo</string>
-    <string name="c06_model_pref_installed">Instalado</string>
     <string name="c06_model_pref_runtime_failed">Error al iniciar</string>
     <string name="c06_model_runtime_failed">Modelo instalado, pero no se pudo iniciar.</string>
     <string name="d694_llm_too_slow">El mini-LLM está en pausa porque este teléfono responde demasiado despacio. Lo intentará de nuevo cuando se reinicie el teclado.</string>
@@ -494,6 +493,7 @@
     <string name="d694_stats_chips">Sugerencias modificadas por el mini-LLM</string>
     <string name="d694_stats_taps">Sugerencias pulsadas que modificó el mini-LLM</string>
     <string name="d694_stats_learned">Formas conocidas por tus propios textos, sin el mini-LLM</string>
+    <string name="d694_stats_prevented">Autocorrecciones evitadas por el mini-LLM</string>
     <string name="d694_stats_battery">Consumo de batería estimado por día (parte de una carga completa)</string>
     <string name="c06_model_import_wrong_file">Ese archivo no es un modelo Qwen3 GGUF. Elige el archivo del modelo que descargaste (comienza con la firma del formato GGUF).</string>
     <string name="c06_model_imported_freed">Modelo importado. El archivo del modelo antiguo se eliminó automáticamente (%1$s liberados).</string>

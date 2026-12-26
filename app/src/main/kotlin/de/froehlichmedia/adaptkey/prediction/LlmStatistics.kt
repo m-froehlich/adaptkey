@@ -40,7 +40,13 @@ class LlmStatistics(private val prefs: SharedPreferences, private val today: () 
         LLM_TAPS,
         
         /** Milliseconds the model has computed, including answers that came too late. */
-        MODEL_MS
+        MODEL_MS,
+        
+        /** Finished words autocorrect wanted to change, whether the model prevented it or not. */
+        CORRECTIONS,
+        
+        /** Those of them the model left as typed. */
+        PREVENTED_CORRECTIONS
     }
     
     /**

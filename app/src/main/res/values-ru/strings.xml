@@ -210,7 +210,7 @@
     <string name="c10_summary">После строки, заканчивающейся запятой (например, приветствие в письме), следующая строка не начинается с заглавной буквы.</string>
     <string name="c06_model_pref_title">Мини-LLM (уровень 3)</string>
     <string name="c06_model_pref_summary">При непрерывном вводе и автозамене проверяет, какое слово подходит к предложению. В немецком выбирает и форму слова.</string>
-    <string name="c06_model_pref_ready">Готово</string>
+    <string name="c06_model_pref_open">Статистика и модель</string>
     <string name="c06_model_pref_setup_now">Настроить сейчас</string>
     <string name="c06_model_title">Мини-LLM</string>
     <string name="c06_model_details_title">Мини-LLM подробнее</string>
@@ -485,7 +485,6 @@
     <string name="d693_public">Станут общедоступными: %1$d</string>
     <string name="d693_copied">Скопировано: %1$d. Теперь вставьте список в форму.</string>
     <string name="d693_untick">Снять все отметки</string>
-    <string name="c06_model_pref_installed">Установлено</string>
     <string name="c06_model_pref_runtime_failed">Не удалось запустить</string>
     <string name="c06_model_runtime_failed">Модель установлена, но её запуск не удался.</string>
     <string name="d694_llm_too_slow">Мини-LLM приостановлена, потому что этот телефон отвечает слишком медленно. После перезапуска клавиатуры она попробует снова.</string>
@@ -494,6 +493,7 @@
     <string name="d694_stats_chips">Подсказки, изменённые мини-LLM</string>
     <string name="d694_stats_taps">Выбранные подсказки, изменённые мини-LLM</string>
     <string name="d694_stats_learned">Формы слов, известные из ваших текстов, без мини-LLM</string>
+    <string name="d694_stats_prevented">Автозамены, предотвращённые мини-LLM</string>
     <string name="d694_stats_battery">Примерный расход батареи в день (доля полного заряда)</string>
     <string name="c06_model_import_wrong_file">Этот файл не является моделью Qwen3 GGUF. Пожалуйста, выберите скачанный файл модели (он начинается с сигнатуры формата GGUF).</string>
     <string name="c06_model_imported_freed">Модель импортирована. Старый файл модели удалён автоматически (освобождено %1$s).</string>

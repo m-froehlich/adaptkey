@@ -234,7 +234,7 @@
     <!-- C-06 tier-3 model management (browser download + file import). -->
     <string name="c06_model_pref_title">Μίνι-LLM (βαθμίδα 3)</string>
     <string name="c06_model_pref_summary">Στην πληκτρολόγηση με ολίσθηση και στην αυτόματη διόρθωση ελέγχει ποια λέξη ταιριάζει στην πρόταση. Στα γερμανικά επιλέγει και τον τύπο της λέξης.</string>
-    <string name="c06_model_pref_ready">Έτοιμο</string>
+    <string name="c06_model_pref_open">Στατιστικά και μοντέλο</string>
     <string name="c06_model_pref_setup_now">Ρύθμιση τώρα</string>
     <string name="c06_model_title">Μίνι-LLM</string>
     <string name="c06_model_details_title">Το μίνι-LLM αναλυτικά</string>
@@ -544,7 +544,6 @@
     <string name="d693_public">Θα γίνουν δημόσιες: %1$d</string>
     <string name="d693_copied">Αντιγράφηκαν: %1$d. Τώρα επικολλήστε τη λίστα στη φόρμα.</string>
     <string name="d693_untick">Αποεπιλογή όλων</string>
-    <string name="c06_model_pref_installed">Εγκαταστάθηκε</string>
     <string name="c06_model_pref_runtime_failed">Αποτυχία εκκίνησης</string>
     <string name="c06_model_runtime_failed">Το μοντέλο εγκαταστάθηκε, αλλά η εκκίνηση απέτυχε.</string>
     <string name="d694_llm_too_slow">Το Μίνι-LLM έχει τεθεί σε παύση, επειδή αυτό το τηλέφωνο απαντά πολύ αργά. Θα δοκιμάσει ξανά μετά την επανεκκίνηση του πληκτρολογίου.</string>
@@ -553,6 +552,7 @@
     <string name="d694_stats_chips">Προτάσεις που άλλαξε το Μίνι-LLM</string>
     <string name="d694_stats_taps">Επιλεγμένες προτάσεις που άλλαξε το Μίνι-LLM</string>
     <string name="d694_stats_learned">Τύποι λέξεων γνωστοί από τα δικά σας κείμενα, χωρίς το Μίνι-LLM</string>
+    <string name="d694_stats_prevented">Αυτόματες διορθώσεις που απέτρεψε το Μίνι-LLM</string>
     <string name="d694_stats_battery">Εκτιμώμενη κατανάλωση μπαταρίας ανά ημέρα (μερίδιο πλήρους φόρτισης)</string>
     <string name="c06_model_import_wrong_file">Το αρχείο αυτό δεν είναι μοντέλο Qwen3 GGUF. Επίλεξε το αρχείο του μοντέλου που κατέβασες (ξεκινά με την υπογραφή της μορφής GGUF).</string>
     <string name="c06_model_imported_freed">Το μοντέλο εισήχθη. Το παλιό αρχείο του μοντέλου αφαιρέθηκε αυτόματα (%1$s ελευθερώθηκαν).</string>

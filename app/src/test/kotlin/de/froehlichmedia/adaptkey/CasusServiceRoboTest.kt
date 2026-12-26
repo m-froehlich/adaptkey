@@ -287,11 +287,13 @@ class CasusServiceRoboTest {
     @Test
     fun `a correction the model finds much better is made`() {
         assertEquals("riesig announced", typeUnknownWord("riesig"))
+        assertEquals(listOf(1L, 0L), listOf(counted(LlmStatistics.Count.CORRECTIONS), counted(LlmStatistics.Count.PREVENTED_CORRECTIONS)))
     }
     
     @Test
     fun `an unknown word that fits the sentence stays as typed`() {
         assertEquals("tiesig", typeUnknownWord("tiesig"))
+        assertEquals(listOf(1L, 1L), listOf(counted(LlmStatistics.Count.CORRECTIONS), counted(LlmStatistics.Count.PREVENTED_CORRECTIONS)))
     }
     
     /** Types an unknown word into the English dictionary, which has no word forms. */

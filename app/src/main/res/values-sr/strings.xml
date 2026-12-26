@@ -210,7 +210,7 @@
     <string name="c10_summary">Након реда који завршава зарезом (нпр. обраћање у е-пошти) следећи ред не почиње великим словом.</string>
     <string name="c06_model_pref_title">Мини-LLM (ниво 3)</string>
     <string name="c06_model_pref_summary">При писању клизањем и код аутоматске исправке проверава која реч одговара реченици. У немачком бира и облик речи.</string>
-    <string name="c06_model_pref_ready">Спремно</string>
+    <string name="c06_model_pref_open">Статистика и модел</string>
     <string name="c06_model_pref_setup_now">Подеси сада</string>
     <string name="c06_model_title">Мини-LLM</string>
     <string name="c06_model_details_title">Мини-LLM детаљно</string>
@@ -485,7 +485,6 @@
     <string name="d693_public">Постаје јавно: %1$d</string>
     <string name="d693_copied">Копирано: %1$d. Сада налепите списак у образац.</string>
     <string name="d693_untick">Поништи избор</string>
-    <string name="c06_model_pref_installed">Инсталиран</string>
     <string name="c06_model_pref_runtime_failed">Покретање није успело</string>
     <string name="c06_model_runtime_failed">Модел је инсталиран, али његово покретање није успело.</string>
     <string name="d694_llm_too_slow">Мини-LLM је паузиран јер овај телефон одговара преспоро. Покушаће поново након поновног покретања тастатуре.</string>
@@ -494,6 +493,7 @@
     <string name="d694_stats_chips">Предлози које је изменио Мини-LLM</string>
     <string name="d694_stats_taps">Додирнути предлози које је изменио Мини-LLM</string>
     <string name="d694_stats_learned">Облици речи познати из ваших текстова, без Мини-LLM-а</string>
+    <string name="d694_stats_prevented">Аутоматске исправке које је спречио Мини-LLM</string>
     <string name="d694_stats_battery">Процењена дневна потрошња батерије (удео пуног пуњења)</string>
     <string name="c06_model_import_wrong_file">Та датотека није Qwen3 GGUF модел. Изаберите преузету датотеку модела (почиње потписом формата GGUF).</string>
     <string name="c06_model_imported_freed">Модел увезен. Стара датотека модела је аутоматски уклоњена (%1$s ослобођено).</string>

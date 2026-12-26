@@ -39,6 +39,13 @@ class LlmStatisticsRoboTest {
     }
     
     @Test
+    fun `days stored before a counter existed count as zero`() {
+        prefs.edit().putString("day.1000", "1,2,3,4,5,6,7").apply()
+        statistics.add(Count.CORRECTIONS to 2L)
+        assertEquals(listOf(3L, 2L, 0L), listOf(Count.CHIPS, Count.CORRECTIONS, Count.PREVENTED_CORRECTIONS).map { statistics.lastDays()!![it] })
+    }
+    
+    @Test
     fun `the battery estimate is a mean over the days with typing`() {
         statistics.add(Count.MODEL_MS to 1_800_000L)
         day = 1003L

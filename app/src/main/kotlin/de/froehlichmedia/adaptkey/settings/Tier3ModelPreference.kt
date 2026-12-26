@@ -62,10 +62,9 @@ class Tier3ModelPreference @JvmOverloads constructor(
     companion object {
         
         /**
-         * D-641 finding 3: the button label's own three-way truth, extracted pure for the pin - the
-         * button says [R.string.c06_model_pref_ready] ("Bereit") ONLY when the runtime provider is
-         * actually built, never over a merely-present file; a failed build reads as failed, and an
-         * unverified file (no build attempt recorded yet) says installed without claiming readiness.
+         * D-641 finding 3: the button label's own three-way truth, extracted pure for the pin - a failed
+         * build reads as failed. D-694: otherwise the button names what it opens, the statistics and the
+         * model. It no longer claims readiness; the model screen shows the state.
          *
          * @param installed whether the model file is present
          * @param build the provider's last recorded build outcome
@@ -74,8 +73,7 @@ class Tier3ModelPreference @JvmOverloads constructor(
         fun setupLabelFor(installed: Boolean, build: Tier3RuntimeState.ProviderBuild): Int = when {
             !installed -> R.string.c06_model_pref_setup_now
             build == Tier3RuntimeState.ProviderBuild.FAILED -> R.string.c06_model_pref_runtime_failed
-            build == Tier3RuntimeState.ProviderBuild.BUILT -> R.string.c06_model_pref_ready
-            else -> R.string.c06_model_pref_installed
+            else -> R.string.c06_model_pref_open
         }
     }
 }

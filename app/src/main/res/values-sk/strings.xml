@@ -210,7 +210,7 @@
     <string name="c10_summary">Po riadku končiacom čiarkou (napr. oslovenie v e-maile) ďalší riadok nezačína veľkým písmenom.</string>
     <string name="c06_model_pref_title">Mini-LLM (úroveň 3)</string>
     <string name="c06_model_pref_summary">Pri písaní ťahom a pri automatických opravách overuje, ktoré slovo sa hodí do vety. V nemčine vyberá aj tvar slova.</string>
-    <string name="c06_model_pref_ready">Pripravené</string>
+    <string name="c06_model_pref_open">Štatistika a model</string>
     <string name="c06_model_pref_setup_now">Nastaviť teraz</string>
     <string name="c06_model_title">Mini-LLM</string>
     <string name="c06_model_details_title">Mini-LLM podrobne</string>
@@ -485,7 +485,6 @@
     <string name="d693_public">Bude verejné: %1$d</string>
     <string name="d693_copied">Skopírované: %1$d. Teraz vložte zoznam do formulára.</string>
     <string name="d693_untick">Zrušiť výber</string>
-    <string name="c06_model_pref_installed">Nainštalované</string>
     <string name="c06_model_pref_runtime_failed">Spustenie sa nepodarilo</string>
     <string name="c06_model_runtime_failed">Model je nainštalovaný, ale jeho spustenie sa nepodarilo.</string>
     <string name="d694_llm_too_slow">Mini-LLM je pozastavený, pretože tento telefón odpovedá príliš pomaly. Skúsi to znova po reštarte klávesnice.</string>
@@ -494,6 +493,7 @@
     <string name="d694_stats_chips">Návrhy zmenené Mini-LLM</string>
     <string name="d694_stats_taps">Ťuknuté návrhy zmenené Mini-LLM</string>
     <string name="d694_stats_learned">Tvary slov známe z vašich textov, bez Mini-LLM</string>
+    <string name="d694_stats_prevented">Automatické opravy, ktorým zabránil Mini-LLM</string>
     <string name="d694_stats_battery">Odhadovaná denná spotreba batérie (podiel plného nabitia)</string>
     <string name="c06_model_import_wrong_file">Tento súbor nie je model Qwen3 GGUF. Vyberte prosím stiahnutý súbor modelu (začína podpisom formátu GGUF).</string>
     <string name="c06_model_imported_freed">Model importovaný. Starý súbor modelu bol automaticky odstránený (uvoľnené %1$s).</string>

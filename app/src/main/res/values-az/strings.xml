@@ -210,7 +210,7 @@
     <string name="c10_summary">Vergüllə bitən sətirdən sonra (məs. e-poçtda salamlama) növbəti sətir böyük hərflə başlamır.</string>
     <string name="c06_model_pref_title">Mini-LLM (səviyyə 3)</string>
     <string name="c06_model_pref_summary">Sürüşdürərək yazanda və avtomatik düzəlişdə hansı sözün cümləyə uyğun olduğunu yoxlayır. Alman dilində sözün formasını da seçir.</string>
-    <string name="c06_model_pref_ready">Hazırdır</string>
+    <string name="c06_model_pref_open">Statistika və model</string>
     <string name="c06_model_pref_setup_now">İndi qur</string>
     <string name="c06_model_title">Mini-LLM</string>
     <string name="c06_model_details_title">Mini-LLM ətraflı</string>
@@ -485,7 +485,6 @@
     <string name="d693_public">Hamıya açıq olacaq: %1$d</string>
     <string name="d693_copied">Kopyalandı: %1$d. İndi siyahını formaya yapışdır.</string>
     <string name="d693_untick">Bütün işarələri götür</string>
-    <string name="c06_model_pref_installed">Quraşdırılıb</string>
     <string name="c06_model_pref_runtime_failed">İşə salma alınmadı</string>
     <string name="c06_model_runtime_failed">Model quraşdırılıb, lakin işə salma alınmadı.</string>
     <string name="d694_llm_too_slow">Mini-LLM dayandırılıb, çünki bu telefon çox yavaş cavab verir. Klaviatura yenidən başladıqdan sonra yenidən cəhd edəcək.</string>
@@ -494,6 +493,7 @@
     <string name="d694_stats_chips">Mini-LLM-in dəyişdiyi təkliflər</string>
     <string name="d694_stats_taps">Toxunulan təkliflərdən Mini-LLM-in dəyişdikləri</string>
     <string name="d694_stats_learned">Mini-LLM olmadan, öz mətnlərinizdən bilinən söz formaları</string>
+    <string name="d694_stats_prevented">Mini-LLM-in qarşısını aldığı avtomatik düzəlişlər</string>
     <string name="d694_stats_battery">Gündəlik təxmini batareya sərfi (tam enerjinin payı)</string>
     <string name="c06_model_import_wrong_file">Bu fayl Qwen3 GGUF modeli deyil. Zəhmət olmasa, yüklədiyiniz model faylını seçin (o, GGUF format imzası ilə başlayır).</string>
     <string name="c06_model_imported_freed">Model idxal edildi. Köhnə model faylı avtomatik silindi (%1$s yer açıldı).</string>

@@ -210,7 +210,7 @@
     <string name="c10_summary">Efter en linje, der ender med komma (fx en hilsen i en mail), begynder næste linje ikke med stort bogstav.</string>
     <string name="c06_model_pref_title">Mini-LLM (niveau 3)</string>
     <string name="c06_model_pref_summary">Tjekker ved swipeskrivning og autokorrektur, hvilket ord der passer til sætningen. På tysk vælger den også ordets form.</string>
-    <string name="c06_model_pref_ready">Klar</string>
+    <string name="c06_model_pref_open">Statistik og model</string>
     <string name="c06_model_pref_setup_now">Opsæt nu</string>
     <string name="c06_model_title">Mini-LLM</string>
     <string name="c06_model_details_title">Mini-LLM i detaljer</string>
@@ -485,7 +485,6 @@
     <string name="d693_public">Bliver offentlige: %1$d</string>
     <string name="d693_copied">Kopieret: %1$d. Indsæt nu listen i formularen.</string>
     <string name="d693_untick">Fravælg alle</string>
-    <string name="c06_model_pref_installed">Installeret</string>
     <string name="c06_model_pref_runtime_failed">Start mislykkedes</string>
     <string name="c06_model_runtime_failed">Modellen er installeret, men den kunne ikke startes.</string>
     <string name="d694_llm_too_slow">Mini-LLM er sat på pause, fordi denne telefon svarer for langsomt. Den prøver igen, når tastaturet er genstartet.</string>
@@ -494,6 +493,7 @@
     <string name="d694_stats_chips">Forslag ændret af Mini-LLM</string>
     <string name="d694_stats_taps">Valgte forslag ændret af Mini-LLM</string>
     <string name="d694_stats_learned">Ordformer kendt fra dine egne tekster, uden Mini-LLM</string>
+    <string name="d694_stats_prevented">Autokorrektioner forhindret af Mini-LLM</string>
     <string name="d694_stats_battery">Anslået batteriforbrug pr. dag (andel af en fuld opladning)</string>
     <string name="c06_model_import_wrong_file">Den fil er ikke en Qwen3 GGUF-model. Vælg venligst den hentede modelfil (den starter med GGUF-formatsignaturen).</string>
     <string name="c06_model_imported_freed">Model importeret. Den gamle modelfil blev fjernet automatisk (%1$s frigjort).</string>

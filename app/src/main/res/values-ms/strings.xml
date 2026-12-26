@@ -210,7 +210,7 @@
     <string name="c10_summary">Selepas baris yang berakhir dengan koma (cth. salam pembuka e-mel), baris seterusnya tidak bermula dengan huruf besar.</string>
     <string name="c06_model_pref_title">Mini-LLM (peringkat 3)</string>
     <string name="c06_model_pref_summary">Menyemak perkataan yang sesuai dengan ayat semasa menaip secara meluncur dan dalam pembetulan automatik. Dalam bahasa Jerman, bentuk perkataan juga dipilih.</string>
-    <string name="c06_model_pref_ready">Sedia</string>
+    <string name="c06_model_pref_open">Statistik &amp; model</string>
     <string name="c06_model_pref_setup_now">Sediakan sekarang</string>
     <string name="c06_model_title">Mini-LLM</string>
     <string name="c06_model_details_title">Mini-LLM secara terperinci</string>
@@ -485,7 +485,6 @@
     <string name="d693_public">Akan menjadi umum: %1$d</string>
     <string name="d693_copied">Disalin: %1$d. Sekarang tampalkan senarai ke dalam borang.</string>
     <string name="d693_untick">Buang semua tanda</string>
-    <string name="c06_model_pref_installed">Dipasang</string>
     <string name="c06_model_pref_runtime_failed">Permulaan gagal</string>
     <string name="c06_model_runtime_failed">Model dipasang, tetapi gagal dimulakan.</string>
     <string name="d694_llm_too_slow">Mini-LLM dijeda kerana telefon ini bertindak balas terlalu perlahan. Ia akan mencuba lagi selepas papan kekunci dimulakan semula.</string>
@@ -494,6 +493,7 @@
     <string name="d694_stats_chips">Cadangan yang diubah oleh Mini-LLM</string>
     <string name="d694_stats_taps">Cadangan yang diketuk dan diubah oleh Mini-LLM</string>
     <string name="d694_stats_learned">Bentuk perkataan yang diketahui daripada teks anda sendiri, tanpa Mini-LLM</string>
+    <string name="d694_stats_prevented">Pembetulan automatik yang dihalang oleh Mini-LLM</string>
     <string name="d694_stats_battery">Anggaran penggunaan bateri sehari (bahagian daripada cas penuh)</string>
     <string name="c06_model_import_wrong_file">Fail itu bukan model Qwen3 GGUF. Sila pilih fail model yang anda muat turun (ia bermula dengan tandatangan format GGUF).</string>
     <string name="c06_model_imported_freed">Model diimport. Fail model lama dibuang secara automatik (%1$s dibebaskan).</string>

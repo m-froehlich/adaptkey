@@ -27,7 +27,7 @@ import java.util.Locale
  * Robolectric pins on the tier-3 model screen's honest status line (D-641 finding 3): the file state
  * alone is no longer the whole truth - a model whose runtime provider build FAILED reads as failed
  * (with the short error under the status line), an unverified file keeps the plain installed wording,
- * a BUILT provider keeps it too (the row's own button carries the "Bereit" claim), and no file reads
+ * a BUILT provider keeps it too, and no file reads
  * absent. The exact gap finding 2 proved on the device - "Bereit" over a silently dead provider -
  * can never render again.
  */
@@ -97,7 +97,8 @@ class Tier3ModelStatusRoboTest {
         controller.pause()
         LlmStatistics.of(app).add(
             LlmStatistics.Count.CHIPS to 200L, LlmStatistics.Count.LLM_CHIPS to 25L,
-            LlmStatistics.Count.LEARNED_ANSWERS to 1L, LlmStatistics.Count.LLM_ANSWERS to 3L, LlmStatistics.Count.MODEL_MS to 36_000L
+            LlmStatistics.Count.LEARNED_ANSWERS to 1L, LlmStatistics.Count.LLM_ANSWERS to 3L, LlmStatistics.Count.MODEL_MS to 36_000L,
+            LlmStatistics.Count.CORRECTIONS to 8L, LlmStatistics.Count.PREVENTED_CORRECTIONS to 2L
         )
         controller.resume()
         assertEquals(
@@ -105,6 +106,7 @@ class Tier3ModelStatusRoboTest {
                 app.getString(R.string.d694_stats_chips) + ": 25 / 200 (12.5%)",
                 app.getString(R.string.d694_stats_taps) + ": 0 / 0",
                 app.getString(R.string.d694_stats_learned) + ": 1 / 4 (25%)",
+                app.getString(R.string.d694_stats_prevented) + ": 2 / 8 (25%)",
                 app.getString(R.string.d694_stats_battery) + ": 19 mAh"
             ),
             view.text.toString().lines()

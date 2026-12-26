@@ -210,7 +210,7 @@
     <string name="c10_summary">Après une ligne se terminant par une virgule (p. ex. une formule d\'appel dans un e-mail), la ligne suivante ne prend pas de majuscule.</string>
     <string name="c06_model_pref_title">Mini-LLM (niveau 3)</string>
     <string name="c06_model_pref_summary">Vérifie, lors de la saisie gestuelle et de la correction automatique, quel mot convient à la phrase. En allemand, il choisit aussi la forme du mot.</string>
-    <string name="c06_model_pref_ready">Prêt</string>
+    <string name="c06_model_pref_open">Statistiques et modèle</string>
     <string name="c06_model_pref_setup_now">Configurer maintenant</string>
     <string name="c06_model_title">Mini-LLM</string>
     <string name="c06_model_details_title">Le mini-LLM en détail</string>
@@ -485,7 +485,6 @@
     <string name="d693_public">Seront publics : %1$d</string>
     <string name="d693_copied">Copiés : %1$d. Collez maintenant la liste dans le formulaire.</string>
     <string name="d693_untick">Tout décocher</string>
-    <string name="c06_model_pref_installed">Installé</string>
     <string name="c06_model_pref_runtime_failed">Échec du démarrage</string>
     <string name="c06_model_runtime_failed">Modèle installé, mais son démarrage a échoué.</string>
     <string name="d694_llm_too_slow">Le mini-LLM est en pause, car ce téléphone répond trop lentement. Il réessaiera après le redémarrage du clavier.</string>
@@ -494,6 +493,7 @@
     <string name="d694_stats_chips">Suggestions modifiées par le mini-LLM</string>
     <string name="d694_stats_taps">Suggestions choisies que le mini-LLM a modifiées</string>
     <string name="d694_stats_learned">Formes connues grâce à vos propres textes, sans le mini-LLM</string>
+    <string name="d694_stats_prevented">Corrections automatiques évitées par le mini-LLM</string>
     <string name="d694_stats_battery">Consommation de batterie estimée par jour (part d’une charge complète)</string>
     <string name="c06_model_import_wrong_file">Ce fichier n\'est pas un modèle GGUF Qwen3. Choisis le fichier de modèle que tu as téléchargé (il commence par la signature du format GGUF).</string>
     <string name="c06_model_imported_freed">Modèle importé. L\'ancien fichier de modèle a été supprimé automatiquement (%1$s libérés).</string>

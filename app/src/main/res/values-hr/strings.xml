@@ -210,7 +210,7 @@
     <string name="c10_summary">Nakon retka koji završava zarezom (npr. oslovljavanje u e-pošti) sljedeći redak ne počinje velikim slovom.</string>
     <string name="c06_model_pref_title">Mini-LLM (razina 3)</string>
     <string name="c06_model_pref_summary">Pri pisanju klizanjem i kod automatskog ispravljanja provjerava koja riječ odgovara rečenici. U njemačkom bira i oblik riječi.</string>
-    <string name="c06_model_pref_ready">Spremno</string>
+    <string name="c06_model_pref_open">Statistika i model</string>
     <string name="c06_model_pref_setup_now">Postavi sada</string>
     <string name="c06_model_title">Mini-LLM</string>
     <string name="c06_model_details_title">Mini-LLM detaljno</string>
@@ -485,7 +485,6 @@
     <string name="d693_public">Postaje javno: %1$d</string>
     <string name="d693_copied">Kopirano: %1$d. Sada zalijepite popis u obrazac.</string>
     <string name="d693_untick">Poništi odabir</string>
-    <string name="c06_model_pref_installed">Instalirano</string>
     <string name="c06_model_pref_runtime_failed">Pokretanje nije uspjelo</string>
     <string name="c06_model_runtime_failed">Model je instaliran, ali ga pokretanje nije uspjelo.</string>
     <string name="d694_llm_too_slow">Mini-LLM je pauziran jer ovaj telefon odgovara presporo. Pokušat će ponovno nakon ponovnog pokretanja tipkovnice.</string>
@@ -494,6 +493,7 @@
     <string name="d694_stats_chips">Prijedlozi koje je izmijenio Mini-LLM</string>
     <string name="d694_stats_taps">Dodirnuti prijedlozi koje je izmijenio Mini-LLM</string>
     <string name="d694_stats_learned">Oblici riječi poznati iz vaših tekstova, bez Mini-LLM-a</string>
+    <string name="d694_stats_prevented">Automatski ispravci koje je spriječio Mini-LLM</string>
     <string name="d694_stats_battery">Procijenjena dnevna potrošnja baterije (udio punog punjenja)</string>
     <string name="c06_model_import_wrong_file">Ta datoteka nije Qwen3 GGUF model. Odaberi preuzetu datoteku modela (počinje potpisom formata GGUF).</string>
     <string name="c06_model_imported_freed">Model uvezen. Stara datoteka modela automatski je uklonjena (%1$s oslobođeno).</string>

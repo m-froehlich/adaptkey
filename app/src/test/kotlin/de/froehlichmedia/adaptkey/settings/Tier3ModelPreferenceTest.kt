@@ -9,10 +9,8 @@ import org.junit.Assert.assertEquals
 import org.junit.Test
 
 /**
- * The pure pin behind the Mini-LLM row's honest button label (D-641 finding 3): "Bereit" is claimed
- * ONLY over a provider that is actually BUILT - never over a merely-present file (that is the exact
- * gap finding 2 proved on the device: "Bereit" while the runtime build had failed). A failed build
- * reads as failed, an unverified file as installed, no file as the setup call.
+ * The pure pin behind the Mini-LLM row's button label (D-641 finding 3, D-694): a failed build reads as failed and no file
+ * as the setup call. Otherwise the button names what it opens, without claiming that the model is ready.
  */
 class Tier3ModelPreferenceTest {
 
@@ -23,8 +21,8 @@ class Tier3ModelPreferenceTest {
     }
 
     @Test
-    fun builtModelSaysReady() {
-        assertEquals(R.string.c06_model_pref_ready, Tier3ModelPreference.setupLabelFor(true, ProviderBuild.BUILT))
+    fun builtModelNamesWhatTheButtonOpens() {
+        assertEquals(R.string.c06_model_pref_open, Tier3ModelPreference.setupLabelFor(true, ProviderBuild.BUILT))
     }
 
     @Test
@@ -33,7 +31,7 @@ class Tier3ModelPreferenceTest {
     }
 
     @Test
-    fun unverifiedFileSaysInstalledNeverReady() {
-        assertEquals(R.string.c06_model_pref_installed, Tier3ModelPreference.setupLabelFor(true, ProviderBuild.UNKNOWN))
+    fun unverifiedFileNamesWhatTheButtonOpens() {
+        assertEquals(R.string.c06_model_pref_open, Tier3ModelPreference.setupLabelFor(true, ProviderBuild.UNKNOWN))
     }
 }
