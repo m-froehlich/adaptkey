@@ -1,10 +1,9 @@
 # AdaptKey — Plan: the Proofread Panel ("Korrekturlesen") — whole-field offline proofreading by comparing alternatives with the mini-LLM (D-673)
 
 **Status: OPEN — plan created 2026-12-22 (D-673), technique revised 2026-12-24 on the user's go ("Ja,
-proofread-panel.md nach den Empfehlungen überarbeiten"). No code yet, and none may start before BOTH hard
-preconditions of §2 stand: the LLM integration (`llm-integration.md`, planned for 1.6.0) and the dictionary
-extension (complete word families). Phase 0 (the panel look) is deliberately undecided and lands as the first
-device round.**
+proofread-panel.md nach den Empfehlungen überarbeiten"). Both preconditions of §2 stand. M1 and the desktop part of M2 are implemented since
+2026-12-26 (§8.2), without any effect in the app yet; the release gate of §8 is met on the desktop. Next: latency on the phone, then
+Phase 0 (the panel look), which is deliberately undecided and lands as the first device round.**
 
 Origin: the 2026-12-21 gap-analysis row "Rewrite/proofread selected text via the mini-LLM"
 (`doc/analysis/feature-gap-vs-mainstream-keyboards.md`), evolved over two planning chat rounds. The bar-level
@@ -281,6 +280,36 @@ need a higher limit than the others.
 **Cost:** about 190 extra tokens per sentence, more than twice the first measurement, because the word families are complete. Extrapolated
 for the Pixel 9a that is 1 to 1.5 s per sentence. Not measured on the phone, and the preselection can still be tightened.
 
+### 8.2 Third desktop measurement, 2026-12-26: the shipped code on real texts
+
+From here on the app's own code is measured: `ProofreadMeasurementTest` runs the Kotlin classes against `sentence-scorer.cpp` (program
+`scorer_server` in `../adapt-key-bench/host`). New texts: the pairs with and without typing errors in `doc/examples/texts/de`, ten of 30 to
+1,000 words, and six self-written ones with names, lists and chat style. Rules and limits (4, for words the dictionary does not know 6) were
+fixed before the new texts were read for the first time; nothing has been tuned on them.
+
+| Texts | errors fixed | false alarms per 200 words | words |
+|---|---|---|---|
+| `doc/examples/texts/de` | 261 of 330 (79 %) | 0.58 (10) | 3,475 |
+| self-written, tuning half | 17 of 24 (70 %) | 0.30 (1) | 662 |
+| self-written, final half | 20 of 25 (80 %) | 0.00 (0) | 674 |
+| self-written, later ones | 9 of 17 (52 %) | 0.49 (1) | 412 |
+
+**The gate is met on the example texts.** The later self-written ones miss the 70 %, but 17 errors say little. The 330 errors leave out 21
+that no exchange of one word can repair (mostly a missing space, "dieserStelle"). The five messages of §8.1 are not in the
+repository and were not measured again.
+
+**New rules, as announced in §8.1:** a second spelling of the same form is no alternative; salutation lines are not checked, nor the word
+after "Frau", "Herr" and the like, nor unknown capitalised words that come up twice.
+
+**What is still missed** is mostly one class: a missing umlaut or "ss" for "ß" that makes another real word ("schon" for "schön", "gezahlt" for
+"gezählt", "Strasse"). Pairs of this kind could be a source of their own. "hatte"/"hätte" is the danger there, since both are often right.
+
+**Cost:** 151 tokens per sentence. The sentence is read once and all variants of all words are compared in shared batches; asking for each word
+on its own took 566. With the 7.5 ms per token of a Pixel 9a that is about 1.1 s per sentence, extrapolated, not measured.
+
+**Code:** package `proofread` (`ProofreadText`: which words; `ProofreadAlternatives`: which alternatives; `ProofreadChecker`: findings),
+`assets/proofread/de.tsv` (confusion sets, opening, titles), `LlmSession.scoreSentence`.
+
 ## 9. Deliberately out of scope (kept on file)
 
 - Doubled words by rule, comma variants (§4.3): the first candidates after V1.
@@ -292,8 +321,8 @@ for the Pixel 9a that is 1 to 1.5 s per sentence. Not measured on the phone, and
 ## 10. Milestones
 
 - **M0:** both preconditions of §2.
-- **M1:** test set, confusion sets for German, alternative generation as pure, unit-tested logic.
-- **M2:** the pipeline on the desktop, then on the phone: context effect, threshold, false alarms, latency. **Gate: without
+- **M1 (done 2026-12-26):** test set, confusion sets for German, alternative generation as pure, unit-tested logic.
+- **M2 (desktop done, phone open):** the pipeline on the desktop, then on the phone: context effect, threshold, false alarms, latency. **Gate: without
   the values of §8 no UI is built.**
 - **Phase 0:** the look round: panel skeleton (button slot, field read, read-only text, close on field change) on the
   device; the user decides the arrangement.
@@ -314,6 +343,5 @@ already carries one.
 - Phase 0: the look, the bar/progress placement, "previous correction", the button on unreadable fields, the entry point on
   narrow rows.
 - Phase 0: incognito fields (offer the panel vs. hide it). The whole-field read goes one step beyond the current-line read.
-- M2: does the preceding context remove the false alarms at sentence starts; does an error earlier in the text spoil
-  later decisions.
+- M2: latency, outliers and heat on the phone for a whole text; umlaut pairs as a further source of alternatives (§8.2).
 - Editor compatibility of the apply (styles and undo across `setSelection` + `commitText`), checked per device round.
