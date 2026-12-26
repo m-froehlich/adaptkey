@@ -1,7 +1,7 @@
 # AdaptKey — Plan: Foreign Near-Miss Words (D-687)
 
 **Status: OPEN — plan created 2026-12-24 (D-687), direction agreed with the user in the planning chat
-of the same day. No code yet. The prerequisite, the "ich"/"och" fix (§2), is in since 1.6.13; its device round is pending.**
+of the same day. No code yet. The prerequisite, the "ich"/"och" fix (§2), is in since 1.6.13, device test passed on 2026-12-26.**
 
 Origin: the user typed "bitte", the second "t" did not register, and "bite" stayed uncorrected because it
 is an English word. "day" for "das" is the same class. The user wants English words in German text to
@@ -51,7 +51,7 @@ deliberate English word.
 
 ## 2. Prerequisite: the "ich"/"och" fix
 
-**Fixed in 1.6.13 (D-039-followup (Known Words Stay)), device round pending.** §3.2 uses the tap position as
+**Fixed in 1.6.13 (D-039-followup (Known Words Stay)), device test passed on 2026-12-26.** §3.2 uses the tap position as
 evidence, and exactly that evidence was unreliable:
 
 - `resolveKey()` scores a tap with narrow per-direction offset caps. `rawCoordinateCorrection()` (D-039

@@ -1244,12 +1244,12 @@ its note lives under Older Rounds). Never read this section in full - locate per
   installiert; ohne Kill unverändert; Picker-Abbruch bleibt still. Push fährt der Nutzer.
 
 
-- **D-039-followup [Known Words Stay ("ich"/"och")] - IMPLEMENTED (1.6.13), device round pending:** a correctly
+- **D-039-followup [Known Words Stay ("ich"/"och")] - RESOLVED (1.6.13), device-confirmed 2026-12-26:** a correctly
   typed "ich" became "och" at the space bar. The raw-coordinate fallback scored the tap again without the
   direction-specific offset caps of `resolveKey()`, so a tap near the i/o border went to "o", and `gap >= 0` was
   returned before the known-word check. Now both use `charResolveCandidates()`, and `RawCoordinateCorrection`
   decides in two pure functions (`isProtected`, `mayApply`) that a known word or a real inflected form stays.
-  The mini-LLM's brake never sees this path. Spec T-02. To check on the device: "ich" several times with the tap
+  The mini-LLM's brake never sees this path. Spec T-02. Checked on the device: "ich" several times with the tap
   at the right edge of the "i" stays "ich"; an unknown word with a slip to a neighbouring key is still corrected.
   The `AdaptKeyJitter` log shows `rawCoordinateCorrection:` with gap and decision. Unblocks D-687.
 
